@@ -88,7 +88,7 @@
     }
 
 // @early-stop
-RVA(0x0006f2f0, 0x5227)
+RVA(0x0006f2f0, 0x5248)
 GruntDirectionCell __stdcall TmDeflectStep(
     CGrunt* g,
     i32 goalX,

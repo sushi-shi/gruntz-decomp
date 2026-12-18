@@ -321,7 +321,7 @@ inline i32& CMapMgr::CellFlagsAtUnchecked(i32 x, i32 y) {
 RVA(0x00075a40, 0x34)
 inline i32 CMapMgr::CellFlagsAt(i32 x, i32 y) {
     if (static_cast<u32>(x) < m_width && static_cast<u32>(y) < m_height) {
-        return CellFlagsAtUnchecked(x, y);
+        return m_rows[y][x].m_flags;
     }
     return 1;
 }
