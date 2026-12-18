@@ -182,8 +182,8 @@ def _report(args, gate: bool) -> int:
     m = doc.get("measures", {})
     exact = int(m.get("matched_functions") or 0)
     total = int(m.get("total_functions") or 0)
-    print(f"raw objdiff (including private helpers): {exact} / {total} exact, "
-          f"{float(m.get('fuzzy_match_percent') or 0.0):.2f}% fuzzy")
+    print(f"scored {total} function(s) (EH band carved) - {exact} exact, "
+          f"overall fuzzy {float(m.get('fuzzy_match_percent') or 0.0):.2f}%")
     print(f"below the banked MAX (beyond EPS={EPS}): "
           f"{len(regress)} REGRESS ({len(carried)} carried, {len(fresh)} fresh), "
           f"{len(buckets.get('RESET', []))} RESET, "
@@ -271,11 +271,15 @@ def refresh_readme_block(report=None) -> bool:
     """
     from gruntz.model import resolve
     from gruntz.verify.universe import engine_universe
-    _, cur, base, fp, _stale, rvas = load_state(report)
+    doc, cur, base, fp, _stale, rvas = load_state(report)
+    umeas = scores.unit_measures(doc)
+    mods, started_fzw, _started_code = rm.collect_modules(umeas)
     model = resolve()
+    sizes = {(b.unit, b.name): b.size for b in model.functions
+             if b.name and b.size}
     ledger, *_ = bank_rows(cur, base, fp, rvas)
-    mods, tot = rm.collect_scores(model, cur, ledger, rm.unit_modules())
-    block = rm.render_block(mods, engine_universe(model), tot)
+    tot = rm.score_weights(cur, ledger, sizes, mods, rm.unit_modules())
+    block = rm.render_block(mods, started_fzw, engine_universe(model), tot)
     return rm.write_block(block)
 
 
@@ -408,7 +412,7 @@ def bank_rows(cur, base_funcs, fp, rvas):
     return new_funcs, stats, reset_by_edit, dropped
 
 
-def _reconcile(overall, tot, eng, cur,
+def _reconcile(overall, mods, started_fzw, started_code, eng, cur,
                base_funcs, rvas) -> None:
     old = rm.old_block_numbers(rm.current_block() or "")
     if old is None:
@@ -418,7 +422,7 @@ def _reconcile(overall, tot, eng, cur,
     print("the numbers below are recomputed by gruntz.verify. The new numbers")
     print("are the truth - the deltas are attributed, not bent to match.")
     print("=" * 74)
-    new_exact = tot["cur"]
+    new_exact = int(overall.get("matched_functions") or 0)
     moved = cl.migrations(cur, base_funcs, rvas)
     n_moved = sum(1 for o, n in moved.items() if o[0] != n[0])
     if "exact" in old:
@@ -454,7 +458,7 @@ def _reconcile(overall, tot, eng, cur,
                 print(f"      {label}: (not in old block) -> {fn:,} fns / "
                       f"{code:,} B")
     tot_code = eng["real_code"]
-    new_fuzzy = tot["cur_weight"] / tot_code if tot_code else 0.0
+    new_fuzzy = started_fzw / tot_code if tot_code else 0.0
     if "fuzzy" in old:
         print(f"  overall fuzzy:     {old['fuzzy']:.2f}% -> {new_fuzzy:.2f}% "
               f"(denominator {old.get('engine_code', 0):,} -> {tot_code:,} "
@@ -506,13 +510,19 @@ def cmd_bank(argv) -> int:
     new_funcs, stats, reset_by_edit, dropped = \
         bank_rows(cur, base_funcs, fp, rvas)
 
+    overall = doc.get("measures", {})
+    umeas = scores.unit_measures(doc)
+    mods, started_fzw, started_code = rm.collect_modules(umeas)
+    from gruntz.model import resolve
+    model = resolve()
+    sizes = {(b.unit, b.name): b.size for b in model.functions
+             if b.name and b.unit}
+    from gruntz.verify.universe import engine_universe
+    eng = engine_universe(model)
+
     if not a.baseline_only:
-        from gruntz.model import resolve
-        from gruntz.verify.universe import engine_universe
-        model = resolve()
-        eng = engine_universe(model)
-        mods, tot = rm.collect_scores(model, cur, new_funcs, rm.unit_modules())
-        _reconcile(doc.get("measures", {}), tot, eng, cur, base_funcs, rvas)
+        _reconcile(overall, mods, started_fzw, started_code, eng, cur,
+                   base_funcs, rvas)
 
     changed_b = bl.write(new_funcs)
     print(f"baseline {'UPDATED' if changed_b else 'unchanged'}: "
@@ -534,7 +544,11 @@ def cmd_bank(argv) -> int:
               f"library-carved)")
 
     if not a.baseline_only:
-        block = rm.render_block(mods, eng, tot)
+        # `Fuzzy Max` reads the JUST-banked baseline, so the block and the
+        # ledger describe the same tree state.
+        banked = bl.load()
+        tot = rm.score_weights(cur, banked, sizes, mods, rm.unit_modules())
+        block = rm.render_block(mods, started_fzw, eng, tot)
         changed_r = rm.write_block(block)
         print(f"README score block "
               f"{'UPDATED' if changed_r else 'unchanged'} "
