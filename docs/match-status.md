@@ -17,6 +17,12 @@ The current report is generated from a real build, not maintained in prose.
 - `src_hash`: source fingerprint; `cpp:` denotes a coarser fallback, not proof of a function edit.
 - `state=absent`: a retained historical row currently unscored, not silently erased.
 
+The README uses the reconstruction targets in the [Model](../scripts/gruntz/verify/universe.py)
+for the module table and the whole project. Each target contributes once. Its
+retail size weights CUR, MAX and HIST alike. Unclaimed or currently unscored
+targets stay in the denominator. The comparison can also score generated
+initializer helpers. These have no independent place in the README totals.
+
 The [verifier](../scripts/gruntz/verify/verbs.py) separates fresh below-bank
 regressions from carried ones, unbanked losses, and hard report failures.
 `gruntz verify check` runs the gate; `--strict` also rejects carried
