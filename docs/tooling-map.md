@@ -80,6 +80,7 @@ certification (trading one cross-jump for another) raised it.
 | `gruntz walls inventory` | `gruntz.walls.inventory` | the DERIVED worklist (report × Model × baseline), ascending historical MAX |
 | `gruntz walls abstractions` | `gruntz.walls.abstractions` | source-aware semantic routing for every sub-100 row: identity/object/call/textual/algorithm/expression |
 | `gruntz walls diagnose <fn>` | `gruntz.walls.diagnose` | classify one wall: referent → inline/call-set → cfg → regalloc |
+| `gruntz walls diagnose <fn> --source` | `gruntz.walls.source` | first differing byte or relocation beside verified candidate source lines. Add `--asm` for the whole pair |
 | `gruntz walls switchmap <fn>` | `gruntz.walls.switchmap` | switch jump tables: cases whose arm mapping differs from retail (`--all`: every sub-100 row) |
 | `gruntz walls inline-model` | `gruntz.walls.inline_model` | the cl 5.0 inline-budget model (`--gap`, `--measure-cb`) |
 | `gruntz walls inline-trace` | `gruntz.walls.inline_trace` | record a unit's inline decisions through the traced `c2.exe` ([inline solver](inline-solver.md)) |
@@ -91,11 +92,29 @@ certification (trading one cross-jump for another) raised it.
 | `gruntz walls stale-markers` | `gruntz.walls.stale_markers` | `@early-stop` markers sitting on 100% bodies |
 | `gruntz walls patterns <cc\|flags\|inline\|loops\|ctors>` | `gruntz.walls.patterns` | image-wide sweeps for mechanisms that closed a wall once; `flags --try` is the profile A/B control ([pattern sweeps](pattern-sweeps.md)) |
 
-There is **no hand-kept wall ledger**. The worklist is re-derived from the
-compare report on every invocation. Blind random hill-climbing remains removed;
-classified bounded permutation is the evidence generator below.
+The worklist comes from the compare report on every invocation. Start with
+`gruntz walls priors <fn>` and `gruntz walls semdiff <fn>`. Use
+`gruntz walls diagnose <fn> --source` to locate the first difference in the
+candidate, then follow the affected operands and branches. A changed jump
+displacement can be the result of a later instruction changing size.
 
-## The permutation slice — classified, bounded experiments
+The source view follows HoMM3's `sema diff --source` approach. It compiles
+the owning unit with its normal flags plus `/Z7` into a temporary directory.
+It checks the function offset, normalized section bytes and ordered relocation
+sites, types and names against the compared object. A mismatch suppresses the
+labels. Refresh a stale pair with `gruntz match <unit>`.
+
+The locations come from the candidate's COFF line table. VC5 records an
+opening line in `.bf` and uses `0x7fff` for a return to that line. A retained
+header function uses its own `.file` when it names a project dependency.
+`[entry]` marks the opening line before the first statement record. Optimized
+instructions can move across statements. These locations describe our C++
+and cannot establish the spelling or line numbers of the original source.
+
+## Reproducing historical permutation experiments
+
+The current matching workflow in [AGENTS.md](../AGENTS.md) excludes these
+searches. The commands remain available to interpret earlier results.
 
 | verb | module | what it does |
 | :-- | :-- | :-- |

@@ -169,7 +169,7 @@ def classify_pair(binding, cache: dict, function_symbols: set[str]) -> tuple[str
             "returns": returns,
             "instructions": instructions,
             "assembly": assembly,
-            "referents": wall_diagnose._referents(relocs),
+            "referents": wall_diagnose._referents(relocs, payload),
             "call_targets": sorted(
                 name for name, _addend in wall_diagnose._call_targets(relocs, assembly)
             ),

@@ -107,6 +107,9 @@ class AstMutation:
 
 
 def configure_libclang() -> None:
+    # The development shell pins a libclang compatible with its Python runtime.
+    if ci.Config.loaded or ci.Config.library_path or ci.Config.library_file:
+        return
     libraries = glob.glob("/nix/store/*clang*-lib/lib/libclang.so")
     if libraries:
         try:

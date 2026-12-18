@@ -35,11 +35,14 @@ storage, control flow, calling conventions, referents) outranks any score.
 1. Pick work from `gruntz walls inventory --todo --limit N` (ascending HIST:
    never-matched functions first) or from the `HIST > MAX` rows (lost
    matches). Check `gruntz walls priors <rva>` for an existing verdict.
-2. Classify with `gruntz walls diagnose <rva> --asm`: referent, then
-   inline/call-set, then CFG, then register/schedule. Fix the earliest class.
-3. Reconstruct with the `matcher` skill; classify plateaus with
-   `wall-identifier`; use `gruntz permute` (the `permute` skill) only for a
-   diagnosed register/schedule residue with MAX < 100.
+2. Run `gruntz walls diagnose <rva> --asm` and `gruntz walls semdiff <rva>`.
+   Check referents first, then calls and inlining, control flow, and finally
+   registers and scheduling. Use `diagnose <rva> --source` to locate the first
+   difference in the candidate. A branch displacement can reflect a later edit.
+3. Reconstruct with `matcher` and classify plateaus with `wall-identifier`.
+   Use surviving sources, debug information, related builds, callers and
+   sibling functions to predict a specific change before recompiling.
+   Do not run permutation searches or vary declarations to steer codegen.
 4. Iterate with `gruntz match <unit|source>`: it compiles, labels, delinks,
    and compares only that TU (a few seconds), even after a header edit other
    TUs include, and reports MAX changes only: an edited function against the
@@ -65,8 +68,8 @@ Matching rules that are easy to get wrong:
 - Surviving LithTech source (revision `845119c`) is presumptively authentic.
   Adoption decisions live only in `config/lithtech_lineage.tsv`
   (`gruntz lineage`).
-- If unchanged source reaches exact under a disposable TU-state experiment,
-  bank it while exact, then remove the experiment.
+- Verify matches in the intended translation unit. If the evidence runs out,
+  record what still differs and move to another function.
 - A 100% match is a match: keep it even if its source breaks a project rule.
   Admit a gate violation through that gate's allow entry, and record the
   function, the rule, and the deviation in `docs/todos/rule-exceptions.tsv`

@@ -1,12 +1,15 @@
 """gruntz.walls.diagnose - classify one wall from the normalized pair.
 
-    gruntz walls diagnose <rva|mangled|CClass::Member> [--asm]
+    gruntz walls diagnose <rva|mangled|CClass::Member> [--asm] [--source]
+
+    --source  Show the first difference with candidate VC5 /Z7 lines.
+              With --asm, show the full annotated pair.
 
 The ladder (AGENTS.md): the FIRST divergence class decides the wall.
 
-  referent   masked instruction bytes identical, only relocation TARGETS
-             differ - an identity/aliasing question, not codegen. Lever:
-             the reloc-sequence diff below; fix the claim, not the source.
+  referent   masked instruction bytes identical, relocation sites, kinds,
+             targets or addends differ. Check the owner and any interior
+             offset before considering instruction selection.
   inline     the call-target multisets differ - a callee was expanded on
              one side and called on the other (or a call-set member is
              missing). Inspect `gruntz walls inline-model --gap` and
@@ -19,10 +22,8 @@ The ladder (AGENTS.md): the FIRST divergence class decides the wall.
              provisional register/schedule candidate, NOT CFG equivalence.
              The ladder does not compare branch destinations or which calls
              each edge reaches. UpdateEntranceAnimation's misplaced SelectUnit
-             passed this screen; audit semantic edges before steering. Lever:
-             https://github.com/sushi-shi/gruntz-decomp/blob/b27b05deb249e4cacbb29f55f17b469ecfe56f26/docs/relevations/cl5-callcrossing-ebx-first-by-use-schedule.md;
-             a disposable A/B as described in
-             docs/patterns/tu-state-probe-family-decides-reachability.md.
+             passed this screen. Audit semantic edges, then check the
+             candidate lines, live ranges and local ownership.
 
 A `prior:` line follows the class when `config/codex_wall_reviews.tsv` already
 holds a verdict for the row.  The two labels answer DIFFERENT questions and it
@@ -44,6 +45,7 @@ objdiff scored.
 from __future__ import annotations
 
 from collections import Counter
+from itertools import zip_longest
 import re
 
 from gruntz.core.paths import BUILD
@@ -57,7 +59,7 @@ _JCC = re.compile(r"\bj(?:mp|e|ne|z|nz|a|ae|b|be|g|ge|l|le|s|ns|o|no|p|np)\b")
 
 
 def _find_function(obj: Obj, name: str):
-    """(payload, {offset: (target, addend)}, size) of `name`'s section slice.
+    """(payload, {offset: (target, type)}, size) of `name`'s section slice.
     The slice runs from the symbol to the next defined symbol in its section."""
     for secnum in range(1, obj.nsec + 1):
         members = obj.section_members(secnum)
@@ -119,11 +121,16 @@ def _skeleton(payload: bytes, rel: dict, vma: int = 0, data: set[int] = ()):
     return bytes(masked), calls, branches, rets, insns, text
 
 
-def _referents(rel: dict) -> list[str]:
-    def spell(t):
-        tgt, addend = t
-        return f"{tgt}+0x{addend:x}" if addend else tgt
-    return [spell(rel[o]) for o in sorted(rel)]
+def _referents(rel: dict, payload: bytes) -> list[str]:
+    """Preserve everything the four-byte mask discards, in site order."""
+    kinds = {6: "DIR32", 7: "DIR32NB", 11: "SECREL", 20: "REL32"}
+    refs = []
+    for off in sorted(rel):
+        name, typ = rel[off]
+        addend = int.from_bytes(payload[off:off + 4], "little", signed=True)
+        suffix = f"{addend:+#x}" if addend else ""
+        refs.append(f"+{off:#x} {kinds.get(typ, hex(typ))} {name}{suffix}")
+    return refs
 
 
 def ladder(bmask, tmask, bref, tref, bcalls, tcalls, skeleton) -> str:
@@ -184,7 +191,7 @@ def _locate(token: str, named: tuple | None = None):
     return None, f"{token!r} names {len(hits)} claimed functions: {where}"
 
 
-def diagnose(token: str, show_asm: bool = False) -> int:
+def diagnose(token: str, show_asm: bool = False, *, show_source: bool = False) -> int:
     b, why = _locate(token)
     if b is None:
         print(f"[diagnose] {why}")
@@ -215,7 +222,7 @@ def diagnose(token: str, show_asm: bool = False) -> int:
 
     (bp, brel, bsz, bmask, bcall, bbr, bret, bins, basm) = sides["base"]
     (tp, trel, tsz, tmask, tcall, tbr, tret, tins, tasm) = sides["target"]
-    bref, tref = _referents(brel), _referents(trel)
+    bref, tref = _referents(brel, bp), _referents(trel, tp)
     bcalls = Counter(n for n, _a in _call_targets(brel, basm, b.name))
     tcalls = Counter(n for n, _a in _call_targets(trel, tasm, b.name))
 
@@ -228,9 +235,8 @@ def diagnose(token: str, show_asm: bool = False) -> int:
     wall = ladder(bmask, tmask, bref, tref, bcalls, tcalls,
                   (bbr, bret, tbr, tret))
     if wall == "referent":
-        print("  class: REFERENT - masked bytes identical; the relocation "
-              "TARGETS differ:")
-        for i, (x, y) in enumerate(zip(bref, tref)):
+        print("  class: REFERENT - masked bytes identical, relocations differ")
+        for i, (x, y) in enumerate(zip_longest(bref, tref, fillvalue="(absent)")):
             if x != y:
                 print(f"    reloc[{i}]: base {x}  !=  target {y}")
     elif wall == "inline":
@@ -270,7 +276,21 @@ def diagnose(token: str, show_asm: bool = False) -> int:
     if wall in ("cfg", "regalloc", "inline"):
         _duplicate_tail_probe(basm, tasm, wall)
 
-    if show_asm and wall != "none":
+    if show_source:
+        from gruntz.walls import source
+        try:
+            labels = source.load(b.unit, b.name, base_p)
+        except (OSError, ValueError, ToolError) as e:
+            print(f"[source] {e}")
+            return 2
+        first = source.first_difference(bp, tp, brel, trel)
+        if first is not None:
+            print(f"  first differing byte or relocation at +{first:#x}")
+        print("  --- base (candidate /Z7 lines, code and relocations verified) ---")
+        print("\n".join(source.listing(basm, brel, labels, first, show_asm, bsz, b.name)))
+        print("  --- target ---")
+        print("\n".join(source.listing(tasm, trel, {}, first, show_asm, tsz, b.name)))
+    elif show_asm and wall != "none":
         print("  --- base ---")
         print("\n".join("  " + ln for ln in basm.splitlines()[:60]))
         print("  --- target ---")
@@ -472,8 +492,11 @@ def main(argv=None) -> int:
     ap.add_argument("token", help="hex rva, mangled name, or CClass::Member")
     ap.add_argument("--asm", action="store_true",
                     help="print both sides' disassembly (first 60 lines)")
+    ap.add_argument("--source", action="store_true",
+                    help="show verified candidate lines near the first difference "
+                         "(with --asm, print the full pair)")
     a = ap.parse_args(argv)
-    return diagnose(a.token, a.asm)
+    return diagnose(a.token, a.asm, show_source=a.source)
 
 
 if __name__ == "__main__":

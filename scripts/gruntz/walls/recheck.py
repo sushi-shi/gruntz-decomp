@@ -226,7 +226,7 @@ def measure(binding) -> tuple[dict[str, tuple[int, int]], str] | str:
             return str(e)
         side[tag] = {"calls": calls, "branches": br, "returns": rets,
                      "insns": insns, "relocs": len(rel), "bytes": size}
-        extra[tag] = (mask, _referents(rel),
+        extra[tag] = (mask, _referents(rel, payload),
                       Counter(n for n, _a in _call_targets(rel, asm, binding.name)))
     wall = ladder(extra["base"][0], extra["target"][0],
                   extra["base"][1], extra["target"][1],

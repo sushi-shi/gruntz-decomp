@@ -1,14 +1,14 @@
 ---
 name: matcher
-description: Reconstruct and byte-match Gruntz C++ functions, translation units, classes, globals, and referents against retail GRUNTZ.EXE with MSVC 5.0 SP3. Use for function matching, low historical-MAX work, TU reconstruction, class/type recovery, vtable or calling-convention recovery, relocation/referent correction, data modeling, and diagnosing a plateau before declaring it bounded or using the permuter.
+description: Reconstruct and byte-match Gruntz C++ functions, translation units, classes, globals, and referents against retail GRUNTZ.EXE with MSVC 5.0 SP3. Use for function matching, low historical-MAX work, TU reconstruction, class/type recovery, vtable or calling-convention recovery, relocation/referent correction, data modeling, and diagnosing a plateau before declaring it bounded.
 ---
 
 # Gruntz matcher
 
 Recover the source structure that explains retail bytes. `AGENTS.md` holds the
 authority, modeling rules, and validation cadence; this skill is the working
-loop. Use `wall-identifier` to classify a plateau and `permute` only for a
-diagnosed register/schedule residue.
+loop. Use `wall-identifier` to classify a plateau. Choose the next edit from
+a source or binary observation and predict which instructions it explains.
 
 Do not write per-function plan files or formal matching plans unless the user
 asks. A brief note of target, hypothesis, and next compiler control is enough.
@@ -29,7 +29,10 @@ asks. A brief note of target, hypothesis, and next compiler control is enough.
 
 ```sh
 gruntz walls diagnose <rva> --asm   # first divergence class, counts, both sides
+gruntz walls diagnose <rva> --source # verified candidate lines near the first difference
 gruntz walls semdiff <rva>          # operands, FP opcodes, constants, ordered referents
+gruntz walls inline-trace <unit> --root <name>  # inspect the decisions in a caller
+gruntz walls inline-solve --check <unit>        # validate the replay without searching
 gruntz walls switchmap <rva>        # switch case -> arm mapping vs retail's tables
 gruntz sema disasm <rva>            # retail assembly (never a decompile)
 gruntz sema xref <rva>              # callers/callees, identity
@@ -58,9 +61,12 @@ Prioritize hypotheses by evidence:
 3. authentic inline/helper/macro/operator/constructor boundaries;
 4. local census, scope, lifetime, initialization, parameter reuse, and
    statement/control-flow shape;
-5. expression, loop, library/MFC idiom, and evaluation order;
-6. classified compiler-state experiments, only after semantics, call set,
-   CFG, constants, and referents are credible.
+5. expression, loop, library/MFC idiom, and evaluation order.
+
+When reviewing a shared helper, check surviving debug records or a retained
+out-of-line copy, then compare the same operation across its callers. A
+candidate `/Z7` line locates compiled code in our source. Only independent
+evidence can establish the original source structure.
 
 A missing out-of-line copy is not evidence against an inline helper. A
 trivial accessor or setter (front-end cost ≤ 40) is exempt from the inline
@@ -121,7 +127,7 @@ caller's allocation.
 
 Use meaningful ownership and natural scopes, never dummy locals or arbitrary
 blocks to force allocation. Record which lifetime controls were compiled and
-what changed before routing the remaining residue to the permuter. See
+what changed. Stop if the remaining difference has no supported edit. See
 [Scopes and stack slots](../../../docs/patterns/switch-arm-locals-overlay-only-when-scoped.md)
 and the local-census section of [the lever catalog](references/levers.md).
 
@@ -135,7 +141,7 @@ Route in this order; do not call a wall class N while class N-1 still diverges:
    differ — incomplete body, inline boundary, or duplicated call tail.
 3. **CFG:** block, branch, or return counts differ — structural source work.
 4. **Register/schedule:** same calls and skeleton — widths, lifetimes, helper
-   boundaries, then classified `gruntz permute state|variants`.
+   boundaries, and compiler evidence from the intended TU.
 
 Details and proven exceptions: the `wall-identifier` skill.
 
@@ -166,9 +172,9 @@ Details and proven exceptions: the `wall-identifier` skill.
 
 ## Stop and hand off
 
-- Claim exact closure only from an actual compile of the intended
-  fingerprint. If an unchanged function reaches exact under a disposable TU
-  state, bank MAX while exact, then remove the perturbation.
+- Verify the intended source and TU with an actual compile. Compare raw
+  bytes and ordered relocation sites, kinds, names and addends. Avoid
+  permutation searches and compiler-state noise.
 - Claim a bounded residue only after the applicable lever families have
   evidence-backed dispositions; then mark the complete body `@early-stop`.
   It never excuses missing logic, wrong referents, or an unresolved identity.

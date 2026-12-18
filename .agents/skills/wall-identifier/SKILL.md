@@ -1,6 +1,6 @@
 ---
 name: wall-identifier
-description: Classify a Gruntz matching WALL before spending effort on it. When a reconstruction plateaus below 100% and no spelling obviously closes it, name WHICH cl 5.0 decision diverged - inline/call-set, control flow, register/schedule, or masked/referent - and route to the lever for that class. Start with `gruntz walls diagnose <rva>`. Use when a function is stuck, when triaging plateaus, when asked "why won't this match" or "what kind of wall is this". Complements `matcher` (reconstructs) and `permute` (breaks proven codegen residue); this one DIAGNOSES.
+description: Classify a Gruntz matching WALL before spending effort on it. When a reconstruction plateaus below 100% and no spelling obviously closes it, name WHICH cl 5.0 decision diverged - inline/call-set, control flow, register/schedule, or masked/referent - and route to the lever for that class. Start with `gruntz walls diagnose <rva>`. Use when a function is stuck, when triaging plateaus, when asked "why won't this match" or "what kind of wall is this". Use with `matcher` to choose an evidence-backed edit.
 ---
 
 # wall-identifier — classify the wall before fighting it
@@ -9,14 +9,17 @@ The pinned cl 5.0 SP3 is deterministic: `bytes = f(preprocessed TU, flags)`.
 Retail came out of the same `f` from real source, so every function is
 reducible in principle; the job is finding which *input* differs. The unit of
 reproduction is the whole TU: some residue is front-end state no local body
-edit can reach. Each class below has a different lever, and two of the four are
-not permute problems at all.
+edit can reach. Check the owning translation unit and shared headers before
+changing a function whose shape already agrees.
 
 ## Start here
 
 - `gruntz walls diagnose <rva> --asm` — classifies the residual from the same
   normalized base/target pair objdiff scores (no recompile): first divergence
   class, call/branch/return counts, and both sides' leading instructions.
+- `gruntz walls diagnose <rva> --source` locates the first differing byte or
+  relocation beside the candidate's verified VC5 lines. Add `--asm` to
+  follow earlier definitions and later branch destinations.
 - `gruntz walls semdiff <rva>` — operand, FP-opcode, constant, and ordered
   referent comparison over that pair.
 - `gruntz walls switchmap <rva>` — switch jump tables: the cases whose arm
@@ -31,10 +34,10 @@ Do not call a wall class N while class N-1 still diverges.
 
 | class | deciding signal | lever |
 |---|---|---|
+| **masked / referent** | masked bytes agree, relocation records differ | check the named owner, site, type and offset |
 | **inline / call-set** | out-of-line CALL multiset differs | body completeness, inline boundary, or duplicated call tail |
 | **control flow** | block, branch, or ret COUNTS differ | source construct — structural matcher work |
-| **register / schedule** | counts and branch sequence agree; operand order, spills, coloring differ | source-shape checklist, then classified `gruntz permute state\|variants` |
-| **masked / referent** | masked diff identical but score < 100 | referent identity — labeling work, not codegen |
+| **register / schedule** | counts and branch sequence agree; operand order, spills, coloring differ | inspect live ranges and the source-shape checklist |
 
 ### inline / call-set
 
@@ -84,11 +87,10 @@ Reached by elimination only. First exhaust the source-shape checklist
 (matcher `references/levers.md`): widths, cv/ref boundaries,
 local census and lifetimes, helper boundaries, statement grouping. One
 misplaced register op can mean the TYPE is wrong (a member array modeled as
-scalars, a lost aggregate). Then use classified `gruntz permute state|variants`
-(the `permute` skill). TU-global effects exist
-(`docs/patterns/tu-state-probe-family-decides-reachability.md`): a flat probe
-sweep is evidence about the probe, not the function. Probes are diagnostics:
-bank the MAX, then delete them.
+scalars, a lost aggregate). Use debug records, other callers and retained
+copies to constrain the local or helper in question. Stop at a documented
+residue if no evidence distinguishes the alternatives. Avoid permutation
+searches and artificial changes to translation-unit state.
 
 ### masked / referent
 

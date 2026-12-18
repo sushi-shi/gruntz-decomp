@@ -206,10 +206,10 @@ arithmetic was handwritten.
   source/TU order for first-function EH or dynamic-init effects.
 - A masked diff can hide wrong branch destinations; inspect raw displacement
   targets and normalized CFG.
-- Only after all structural families are disposed may a classified
-  register/schedule wall use deterministic source variants or disposable
-  declaration/TU-state probes. Bank exact unchanged-source states, remove the
-  probes, and keep only the historical proof.
+- At a register or scheduling difference, locate the first affected live
+  range with `gruntz walls diagnose <rva> --source --asm`. Look for an
+  independently evidenced local, scope, or call boundary. If the available
+  evidence cannot distinguish the alternatives, stop there.
 
 ## 10. Proven stop signals and negative controls
 

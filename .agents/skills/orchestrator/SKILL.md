@@ -49,8 +49,8 @@ worker prompt: checks run once, at merge.
 3. Still stuck: resume for a **structural** pass (types and ownership, API
    level, function boundaries, control structure, surviving sources), not
    permutation. Stop when the worker reports no open structural lead.
-   Before calling a wall permuter-flat, check which `gruntz permute` probe
-   families actually ran; one flat family proves nothing.
+   Keep the first differing instruction or relocation and the evidence
+   needed to resolve it. Do not start a permutation campaign.
 
 ## Merging a lane
 
