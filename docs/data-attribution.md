@@ -16,8 +16,11 @@ Compiler-generated identities should come from the automatic oracles:
 - String literals require a referenced retail address, the full payload
   including the terminator, and agreement with the COFF section in every
   contributing unit. A read-only wide string can start with the same two
-  bytes as a short writable literal. Multiple compatible addresses still
-  require independent evidence.
+  bytes as a short writable literal. For same-section duplicates, a
+  zero-addend COFF DIR32 must agree in offset and ordinal with a PE HIGHLOW
+  in an independently identified caller. Conflicting witnesses withhold
+  the name. The CRT's absolute `__except_list` symbol consumes no HIGHLOW
+  slot in either the literal or floating-point comparison.
 - FP pool constants: payload and corroborated ordered relocation sites.
   Decoded x87 scalar reads or explicit pins establish the literal width;
   candidate alignment padding stays in the section layout, outside the

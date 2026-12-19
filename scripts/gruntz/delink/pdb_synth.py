@@ -407,7 +407,7 @@ def _oracle_extents(model) -> list[tuple[int, int]]:
     `??_C@` string and `$T` FP-pool oracles): the delinker resolves those
     extents before its PDB fallback, so a fence inside one never fires."""
     from gruntz.delink import data_manifest
-    rows = data_manifest.string_rows()[0] + data_manifest.fp_pool_rows(model)[0]
+    rows = data_manifest.string_rows(model=model)[0] + data_manifest.fp_pool_rows(model)[0]
     return sorted({(r["rva"], r["size"]) for r in rows})
 
 

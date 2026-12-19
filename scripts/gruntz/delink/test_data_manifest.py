@@ -116,6 +116,20 @@ class PoolExtentTests(unittest.TestCase):
         rows, _ = self.pool_rows([("example", obj)], PoolImage(raw), copies)
         self.assertEqual(rows, [])
 
+    def test_absolute_exception_list_does_not_shift_fp_pairing(self):
+        obj = PoolObject(b"\x64\xa1" + bytes(4) + b"\xd9\x05" + bytes(4) + b"\xc3",
+                         double=False)
+        obj.relocations = {2: ("__except_list", manifest.COFF_DIR32),
+                           8: ("$T1", manifest.COFF_DIR32)}
+        raw = bytearray(obj.code)
+        struct.pack_into("<I", raw, 8, PoolImage.image_base + FLOAT_RVA)
+        img = PoolImage(raw, sites=(8,))
+        rows, _ = self.pool_rows([("example", obj)], img)
+        self.assertEqual([(r["rva"], r["size"]) for r in rows], [(FLOAT_RVA, 4)])
+        obj.relocations[2] = ("_unknown", manifest.COFF_DIR32)
+        rows, _ = self.pool_rows([("example", obj)], img)
+        self.assertEqual(rows, [])
+
     def test_stranded_pin_claims_literal_size(self):
         pin = binding(f"$T{FLOAT_RVA}", FLOAT_RVA, 4, "src_data_compgen")
         rows, _withheld = self.pool_rows(pins=[pin], functions=False)
@@ -266,6 +280,60 @@ class LiteralStorageTests(unittest.TestCase):
         rows, _ = self.rows({"a": ".rdata", "b": ".data"},
                             {100: "rdata", 200: "data-initialized"})
         self.assertEqual(rows, [])
+
+
+class LiteralCallerTests(unittest.TestCase):
+    def resolve(self, actual, *, kind=manifest.COFF_DIR32, addend=0,
+                owner="example", extra=None):
+        sym = "??_C@literal"
+        # Two uses in distinct functions, both following an SEH load.
+        code = b"\x64\xa1" + bytes(4) + b"\x68" + struct.pack("<I", addend)
+        obj = PoolObject(code * 2)
+        obj.section_table[0]["name"] = ".data"
+        obj.iter_symbols = lambda: [(0, 0, 1)]
+        obj.sym_name = lambda _i: sym
+        obj.cstring = lambda _sec, _off: b"("
+        obj.defined_symbols = lambda _sec: [(0, "_left"), (len(code), "_right")]
+        obj.relocations = {}
+        for start in (0, len(code)):
+            obj.relocations[start + 2] = ("__except_list", manifest.COFF_DIR32)
+            obj.relocations[start + 7] = (sym, kind)
+            if extra:
+                obj.relocations[start + extra] = ("_data", manifest.COFF_DIR32)
+        functions = [binding(name, FUNCTION_RVA + off, len(code), unit=owner)
+                     for off, name in obj.defined_symbols(2)]
+        model = SimpleNamespace(functions=functions)
+        img = SimpleNamespace(
+            image_base=0x400000,
+            cstring=lambda _rva: b"(",
+            classify_storage=lambda _rva: "data-initialized",
+            relocs_in=lambda lo, hi: sorted(FUNCTION_RVA + s for s in actual
+                                           if lo <= FUNCTION_RVA + s < hi),
+            u32=lambda rva: 0x400000 + actual[rva - FUNCTION_RVA],
+        )
+        with mock.patch.object(manifest.coffx, "objects",
+                               return_value=[("example", obj)]), \
+                mock.patch.object(manifest, "retail", return_value=img), \
+                mock.patch.object(manifest, "_reloc_data_rvas", return_value=[100, 200]):
+            rows, _ = manifest.string_rows(model=model)
+        return [r["rva"] for r in rows]
+
+    def test_sites_agree_across_functions_and_absolute_seh_is_not_a_slot(self):
+        self.assertEqual(self.resolve({7: 200, 18: 200}), [200])
+
+    def test_conflicting_callers_or_an_unrelated_address_withhold(self):
+        self.assertEqual(self.resolve({7: 100, 18: 200}), [])
+        self.assertEqual(self.resolve({7: 300, 18: 200}), [])
+
+    def test_requires_matching_site_kind_count_and_offset(self):
+        self.assertEqual(self.resolve({7: 200}, kind=0x14), [])
+        self.assertEqual(self.resolve({7: 200}, addend=1), [])
+        self.assertEqual(self.resolve({2: 100, 7: 200}), [])
+        self.assertEqual(self.resolve({6: 200}), [])
+        self.assertEqual(self.resolve({7: 200}, owner="other"), [])
+
+    def test_shared_offset_with_different_ordinal_is_not_evidence(self):
+        self.assertEqual(self.resolve({7: 100, 10: 200}, extra=1), [])
 
 
 class ReadWidthTests(unittest.TestCase):

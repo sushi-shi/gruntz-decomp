@@ -375,7 +375,69 @@ def claim_rows(model: Model, tail_oracle) -> tuple[list, list, Counter]:
     return rows, withheld, skipped
 
 
-def string_rows(base_dir=BASE_DIR):
+def _image_dir32(obj, section):
+    """Absolute VA fixups that survive as PE HIGHLOW entries.
+
+    The CRT defines __except_list as absolute zero. The COFF DIR32 on
+    fs:[0] disappears at link time and consumes no slot in the PE table.
+    """
+    return {site: sym for site, (sym, typ) in obj.typed_relocations(section).items()
+            if typ == COFF_DIR32 and sym not in ("__except_list", "___except_list")}
+
+
+def _literal_targets(model, objects, ambiguous):
+    """Read disputed literal addresses from independently placed callers.
+
+    Require a zero-addend DIR32 at the same byte offset and ordinal in
+    two equally long fixup lists. Keep disagreements, even addresses
+    outside the candidates. A use-site data pin is never a witness.
+    """
+    from gruntz.delink.pdb_synth import UNIT_CHANNELS
+
+    targets = defaultdict(set)
+    if not ambiguous or model is None:
+        return targets
+    callables = {(b.unit, b.name): (b.rva, b.size) for b in model.functions
+                 if b.channel in UNIT_CHANNELS and b.unit and b.name and b.size}
+    img = retail()
+    for stem, obj in objects:
+        wanted = ambiguous.get(stem)
+        if not wanted:
+            continue
+        for sec in obj.section_table:
+            if not sec["characteristics"] & MEM_EXECUTE:
+                continue
+            index = sec["index"]
+            rel = _image_dir32(obj, index)
+            if wanted.isdisjoint(rel.values()):
+                continue
+            text = obj.section_payload(index)
+            definitions = obj.defined_symbols(index)
+            for off, name in definitions:
+                fn = callables.get((stem, name))
+                if fn is None:
+                    continue
+                rva, size = fn
+                end = min((o for o, _ in definitions if o > off), default=len(text))
+                sites = sorted(s for s in rel if off <= s < end)
+                actual = img.relocs_in(rva, rva + size)
+                if len(sites) != len(actual):
+                    continue
+                for site, target in zip(sites, actual):
+                    sym = rel[site]
+                    if sym not in wanted or site - off != target - rva:
+                        continue
+                    if site + 4 > end or target + 4 > rva + size:
+                        continue
+                    if text[site:site + 4] != bytes(4):
+                        continue
+                    value = img.u32(target)
+                    if value is not None:
+                        targets[sym].add(value - img.image_base)
+    return targets
+
+
+def string_rows(base_dir=BASE_DIR, *, model: Model | None = None):
     """Enrollable `??_C@` string-literal definitions + the withheld ones.
 
     Match the complete narrow payload and the section cl emitted. A read-only
@@ -383,11 +445,12 @@ def string_rows(base_dir=BASE_DIR):
     (e.g. the first code unit of a wide string). Such a prefix is not a
     second copy of the COMDAT. All contributing objects must agree on
     storage. Retain every contributing object when LINK folds the copies,
-    and withhold a name if multiple compatible retail addresses survive.
+    and require agreeing caller relocations to break same-section ties.
     """
     owners: dict[bytes, dict[str, str]] = defaultdict(dict)
     storage = defaultdict(set)
-    for stem, c in coffx.objects(base_dir):
+    objects = coffx.objects(base_dir)
+    for stem, c in objects:
         for idx, value, secnum in c.iter_symbols():
             name = c.sym_name(idx)
             if name.startswith("??_C@") and secnum >= 1:
@@ -420,12 +483,18 @@ def string_rows(base_dir=BASE_DIR):
                 {"name": name, "object": f"{unit}.c", "rva": rva, "size": size,
                  "storage": STORAGE[start],
                  "provenance": "candidate-COFF-string"})
+    ambiguous = defaultdict(set)
+    for name, group in by_name.items():
+        if len({r["rva"] for r in group}) > 1:
+            for r in group:
+                ambiguous[r["object"].removesuffix(".c")].add(name)
+    targets = _literal_targets(model, objects, ambiguous)
     for name, group in by_name.items():
         addrs = {r["rva"] for r in group}
-        if len(addrs) == 1:
-            rows += group
-        else:
-            for r in group:
+        for r in group:
+            if len(addrs) == 1 or targets[name] == {r["rva"]}:
+                rows.append(r)
+            else:
                 withheld.append((r["rva"], name,
                                  f"identical payload at {len(addrs)} retail RVAs"))
     return rows, withheld
@@ -779,9 +848,7 @@ def fp_pool_rows(model: Model, base_dir=BASE_DIR):
         for sec in c.section_table:
             if not sec["characteristics"] & MEM_EXECUTE:
                 continue
-            rel = {site: nm for site, (nm, typ)
-                   in c.typed_relocations(sec["index"]).items()
-                   if typ == COFF_DIR32}
+            rel = _image_dir32(c, sec["index"])
             if not rel:
                 continue
             text = c.section_payload(sec["index"])
@@ -954,7 +1021,7 @@ def candidates(model: Model):
     tail_oracle = _candidate_member_storage()
     rows, withheld, skipped = claim_rows(model, tail_oracle)
 
-    strings, w = string_rows()
+    strings, w = string_rows(model=model)
     rows += strings
     withheld += w
     vtables, w = vtable_rows(model)
