@@ -83,7 +83,7 @@ certification (trading one cross-jump for another) raised it.
 | `gruntz walls diagnose <fn> --source` | `gruntz.walls.source` | first differing byte or relocation beside verified candidate source lines. Add `--asm` for the whole pair |
 | `gruntz walls switchmap <fn>` | `gruntz.walls.switchmap` | switch jump tables: cases whose arm mapping differs from retail (`--all`: every sub-100 row) |
 | `gruntz walls inline-model` | `gruntz.walls.inline_model` | the cl 5.0 inline-budget model (`--gap`, `--measure-cb`) |
-| `gruntz walls register-trace <unit> --root <name>` | `gruntz.walls.register_trace` | observe VC5 local register requests and the scratch cursor in a verified compile |
+| `gruntz walls register-trace <unit> --root <name>` | `gruntz.walls.register_trace` | observe VC5 scratch requests and add `--colors` or `--blocks` for global allocation in the same verified compile |
 | `gruntz walls stack-trace <unit> --root <name>` | `gruntz.walls.stack_trace` | show which arguments and locals share storage in a verified VC5 build |
 | `gruntz walls inline-trace` | `gruntz.walls.inline_trace` | record a unit's inline decisions through the traced `c2.exe` ([inline solver](inline-solver.md)) |
 | `gruntz walls inline-solve` | `gruntz.walls.inline_solve` | replay a traced root and search the edits that give retail's call set (`--what-if`, `--check`) |
@@ -128,7 +128,33 @@ omits the request, moving the register used to create the text sprite
 later on. Check the first affected load against its siblings, then compare
 the complete function, including relocation sites. Scheduling can reorder
 loads, several fields can share a displacement, and globally assigned
-registers do not appear in this trace. Group numbers belong to one compile.
+registers do not appear among the scratch requests. Group numbers belong
+to one compile.
+
+For a value that survives a call, inspect the global assignment first.
+Run `gruntz walls register-trace attract --root FadeSineToBackBuffer --blocks`.
+The compiler assigns the fader and the source surface before the local
+cursor starts. The fader can reuse the target surface's register because
+the target's last use is in the configuration passed to `Add`. The source
+is still needed for the copy after `ActiveWait`.
+
+`--colors` reports the allocation queue in order. Each row gives the group,
+the variable name when retained, priority, tie key, weight, chosen register
+and signed costs at assignment. Names are from the current source. A dash
+means the group left the queue without a register on that visit. A split
+can put it back on the queue later. In JSON, `candidates` is the set when
+the group left the queue and `costs` covers the registers still eligible
+at assignment.
+
+`--blocks` includes the global choices and shows the contributions to each
+priority. Block numbers follow first appearance in the compiler's walk of
+this function. Multiply the block factor by the reference count, using
+−1 when a value is carried through a block without a use. A reference can
+count twice. A split can change the priority without a new block walk.
+The report withholds any breakdown that does not reproduce the priority.
+The trace reads VC5's queue and signed costs at the sites identified in
+HoMM3's `od_colors`, then ties them to the enclosing function at the reset
+of the local cursor. Both kinds of register decisions are observational.
 
 ### Stack storage
 

@@ -1,11 +1,12 @@
 """Inspect cl 5.0 local register requests in a verified build of one unit.
 
-    gruntz walls register-trace <unit> [--root TEXT] [--json]
+    gruntz walls register-trace <unit> [--root TEXT] [--colors] [--blocks] [--json]
 
 The order is C2 selector order, before final scheduling. A named local can
 use a globally assigned register where a direct operand makes a request here.
 Compare the first changed request with the corresponding load in both objects.
 The request number is local to the function. Group handles are compiler IDs.
+Global choices precede scratch requests. Names come from the rebuilt source.
 """
 
 from __future__ import annotations
@@ -29,7 +30,84 @@ def _register(raw: str) -> str:
     return _REGS[number]
 
 
-def parse(text: str) -> list[dict]:
+def _color_reports(lines: list[str]) -> list[list[dict]]:
+    """Attach the preceding global pass to each scratch cursor reset.
+
+    A split can send a group back through the queue. Keep each occurrence.
+    Never attribute a previous range's priority terms to its replacement.
+    """
+    reports = []
+    terms, blocks, colors = {}, {}, []
+    popped = None
+    for line in lines:
+        event, _, fields = line.partition(" ")
+        if event == "regs":
+            reports.append(colors)
+            terms, blocks, colors = {}, {}, []
+            popped = None
+        elif event == "priority":
+            epoch, block, factor, *items = fields.split()
+            index = blocks.setdefault(block, len(blocks) + 1)
+            for item in items:
+                addr, before, refs = item.split(",")
+                prior = int(before)
+                if addr not in terms or terms[addr][0] != epoch:
+                    terms[addr] = (epoch, 0, [])
+                _, running, uses = terms[addr]
+                if running != prior:
+                    raise ValueError("inconsistent C2 block priority")
+                uses.append(dict(block=index, factor=int(factor), refs=int(refs)))
+                terms[addr] = (epoch, prior + int(factor) * int(refs), uses)
+        elif event == "color":
+            data, tab, name = fields.partition("\t")
+            addr, reg, handle, priority, tie, weight, flags, *eligible = data.split()
+            if not tab:
+                raise ValueError("incomplete register group")
+            if reg == "0":
+                popped = addr
+                # A split piece can have a new priority without a block walk.
+                # Omit terms if the recorded priority cannot be reconstructed.
+                _, total, uses = terms.pop(addr, (None, None, None))
+                colors.append(dict(group=int(handle), name=None if name == "?" else name,
+                                   priority=int(priority), tie=int(tie), weight=int(weight),
+                                   flags=int(flags, 16), chosen=None,
+                                   candidates=[_register(r) for r in eligible], costs=None,
+                                   blocks=uses if total == int(priority) else None))
+            else:
+                if popped != addr or colors[-1]["group"] != int(handle):
+                    raise ValueError("register choice does not match the queued group")
+                costs = {_register(r): int(c) for r, c in (pair.split(",") for pair in eligible)}
+                # Splitting a live range can narrow the candidates after the pop.
+                if not costs.keys() <= set(colors[-1]["candidates"]) or _register(reg) not in costs:
+                    raise ValueError("invalid register candidates at assignment")
+                colors[-1].update(chosen=_register(reg), costs=costs, flags=int(flags, 16))
+                popped = None
+    if terms or colors:
+        raise ValueError("missing function after global allocation")
+    return reports
+
+
+def _print_colors(groups: list[dict], blocks: bool) -> None:
+    for group in groups:
+        costs = group["costs"]
+        choices = " ".join(group["candidates"])
+        if costs:
+            choices = " ".join(f"{r}={cost}" for r, cost in costs.items())
+        print(f"  group {group['group']:<5} {group['name'] or '?':<20} "
+              f"priority {group['priority']:>6} tie {group['tie']:<5} weight {group['weight']:>4} "
+              f"-> {group['chosen'] or '-'}  [{choices}]")
+        if blocks:
+            if costs and set(costs) != set(group["candidates"]):
+                print("    candidates before assignment " + " ".join(group["candidates"]))
+            if group["blocks"] is None:
+                print("    block contributions unavailable for this range")
+                continue
+            print("    " + " ".join(
+                f"b{row['block']}={row['factor']}*{row['refs']}" for row in group["blocks"]
+            ))
+
+
+def parse(text: str, *, colors: bool = False) -> list[dict]:
     """Pair selector and binding records by group within the named pass."""
     lines = text.splitlines()
     if not lines or lines[0] != "begin" or lines[-1] != "end":
@@ -58,16 +136,21 @@ def parse(text: str) -> list[dict]:
             pending = None
     if pending or not roots:
         raise ValueError("missing allocation pass or binding")
+    if colors:
+        for root, groups in zip(roots, _color_reports(lines[1:-1]), strict=True):
+            root["colors"] = groups
     return roots
 
 
-def trace_unit(unit: str) -> list[dict]:
+def trace_unit(unit: str, *, colors: bool = False) -> list[dict]:
     """Collect actual register decisions without changing the saved build."""
     check_unit(unit)
     BUILD.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=BUILD, prefix="register-trace-") as work:
-        log, *_ = inline_trace.verified_compile(unit, Path(work) / f"{unit}.obj", registers=True)
-        return parse(log)
+        log, *_ = inline_trace.verified_compile(
+            unit, Path(work) / f"{unit}.obj", registers=True, colors=colors
+        )
+        return parse(log, colors=colors)
 
 
 def _operand(r: dict) -> str:
@@ -85,10 +168,14 @@ def main(argv=None) -> int:
                                  description=__doc__.splitlines()[0])
     ap.add_argument("unit")
     ap.add_argument("--root", help="only functions whose mangled name contains TEXT")
+    ap.add_argument("--colors", action="store_true",
+                    help="show global groups and the cost of each eligible register")
+    ap.add_argument("--blocks", action="store_true",
+                    help="also show each block's contribution to priority (implies --colors)")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
     try:
-        roots = trace_unit(args.unit)
+        roots = trace_unit(args.unit, colors=args.colors or args.blocks)
     except ValueError as exc:
         print(f"[register-trace] {exc}", file=sys.stderr)
         return 2
@@ -103,6 +190,8 @@ def main(argv=None) -> int:
     print(f"{args.unit}  verified against the build object")
     for root in roots:
         print(f"{root['symbol']}  {len(root['requests'])} local requests")
+        if "colors" in root:
+            _print_colors(root["colors"], args.blocks)
         for i, r in enumerate(root["requests"], 1):
             print(f"  #{i:<4} group {r['group']:<5} {_operand(r):<18} "
                   f"cursor {r['before']} -> {r['after']}   chose {r['chosen']}")

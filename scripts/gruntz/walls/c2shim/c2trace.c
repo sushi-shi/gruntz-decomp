@@ -6,6 +6,7 @@
    code sits at fixed addresses); each hook re-executes the instructions it
    displaced and resumes, so the traced compile emits the same object.
    Without the variable the DLL only forwards.
+   GRUNTZ_C2_COLORS adds global allocation priorities and choices.
    GRUNTZ_C2_STACK also records stack slot membership and offsets.
    GRUNTZ_C2_REGISTERS also records local scratch-register assignments.
 
@@ -498,6 +499,144 @@ static __declspec(naked) void hookHomes(void)
     }
 }
 
+/* VC5 walks the global register groups before the scratch cursor resets.
+   The next hookPass names the function just colored. Group addresses are
+   internal join keys and are not stable identifiers across compilations. */
+static unsigned long g_priorityRound;
+static unsigned long g_resumeRound = 0x40ee22;
+static unsigned long g_resumePriority = 0x40f5fa;
+static unsigned long g_resumePop = 0x417202;
+static unsigned long g_resumeColor = 0x41b902;
+
+static void logTerms(const unsigned long *group, int live)
+{
+    while (group) {
+        if (live || !group[4]) {
+            long refs = live && !(group[1] & 0x100000) ? -1 : (long)group[6];
+            fprintf(g_log, " %08lx,%ld,%ld", (unsigned long)group, group[3], refs);
+        }
+        group = (const unsigned long *)group[5];
+    }
+}
+
+/* At 0x40f5f5 EDI * ESI is this block's priority factor. The EBX
+   list uses 0x40f70d. On the ECX list bit 0x10 in byte 6 chooses
+   between a weighted reference (0x40f742) and a penalty (0x40f72c). */
+static void __cdecl logPriority(const unsigned long *block, long factor,
+                                const unsigned long *used, const unsigned long *live)
+{
+    DWORD saved = GetLastError();
+    fprintf(g_log, "priority %lu %08lx %ld", g_priorityRound, (unsigned long)block, factor);
+    logTerms(used, 0);
+    logTerms(live, 1);
+    fputc('\n', g_log);
+    SetLastError(saved);
+}
+
+/* A group points to its operand (0x417057). For a named variable,
+   follow the symbol only if it points back to the same operand. */
+static const char *groupName(const unsigned long *group)
+{
+    const unsigned long *op = (const unsigned long *)*group;
+    if (op && (op[1] & 255) == 4) {
+        const unsigned long *symbol = (const unsigned long *)*op;
+        if (symbol && symbol[2] == (unsigned long)op)
+            return recordName((const unsigned char *)symbol);
+    }
+    return "?";
+}
+
+/* 0x4171fd removes a group from the priority queue. Only a group
+   with an assignment reaches 0x41b8fb, where EDI is the selected
+   register and 0x4931d8 still holds the signed costs. */
+static void __cdecl logColor(const unsigned long *group, unsigned long reg)
+{
+    DWORD saved = GetLastError();
+    unsigned long k;
+    const unsigned long *set = (const unsigned long *)group[8];
+    const unsigned long *node;
+    const long *cost = (const long *)0x4931d8;
+    fprintf(g_log, "color %08lx %lu %lu %ld %lu %ld %lx", (unsigned long)group,
+            reg, group[7], group[3], group[16], group[15], group[1]);
+    if (set) {
+        for (node = (const unsigned long *)*set; node; node = (const unsigned long *)node[1]) {
+            for (k = 0; k < 32 && node[0] + k <= 8; ++k)
+                if (node[2] & (1ul << k)) {
+                    fprintf(g_log, " %lu", node[0] + k);
+                    if (reg)
+                        fprintf(g_log, ",%ld", cost[node[0] + k]);
+                }
+        }
+    }
+    fprintf(g_log, "\t%s\n", groupName(group));
+    SetLastError(saved);
+}
+
+static __declspec(naked) void hookRound(void)
+{
+    __asm {
+        inc dword ptr [g_priorityRound]
+        sub esp, 2ch
+        push ebx
+        push ebp
+        jmp dword ptr [g_resumeRound]
+    }
+}
+
+static __declspec(naked) void hookPriority(void)
+{
+    __asm {
+        imul edi, esi
+        cmp ebx, ebp
+        pushad
+        pushfd
+        mov eax, [esp + 44h]
+        push ecx
+        push ebx
+        push edi
+        push eax
+        call logPriority
+        add esp, 16
+        popfd
+        popad
+        jmp dword ptr [g_resumePriority]
+    }
+}
+
+static __declspec(naked) void hookPop(void)
+{
+    __asm {
+        mov esi, ecx
+        mov ecx, [ebp]
+        pushad
+        pushfd
+        push 0
+        push esi
+        call logColor
+        add esp, 8
+        popfd
+        popad
+        jmp dword ptr [g_resumePop]
+    }
+}
+
+static __declspec(naked) void hookColor(void)
+{
+    __asm {
+        mov esi, [esp + 10h]
+        lea edx, [edi + edi*4]
+        pushad
+        pushfd
+        push edi
+        push esi
+        call logColor
+        add esp, 8
+        popfd
+        popad
+        jmp dword ptr [g_resumeColor]
+    }
+}
+
 struct Hook {
     unsigned long at;
     const char *expect;
@@ -519,6 +658,13 @@ static const struct Hook g_registerHooks[] = {
     { 0x42a90e, "\xc7\x05\x20\x11\x49\x00\x00\x11\x49\x00", 10, hookPass },
     { 0x435c37, "\x83\xec\x14\x53\x55", 5, hookRequest },
     { 0x435f38, "\x56\x8b\xf1\x89\x14\xb5\x80\x11\x49\x00", 10, hookBind },
+};
+
+static const struct Hook g_colorHooks[] = {
+    { 0x40ee1d, "\x83\xec\x2c\x53\x55", 5, hookRound },
+    { 0x40f5f5, "\x0f\xaf\xfe\x3b\xdd", 5, hookPriority },
+    { 0x4171fd, "\x8b\xf1\x8b\x4d\x00", 5, hookPop },
+    { 0x41b8fb, "\x8b\x74\x24\x10\x8d\x14\xbf", 7, hookColor },
 };
 
 static const struct Hook g_stackHooks[] = {
@@ -615,6 +761,8 @@ BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID reserved)
             return FALSE;
         }
         if (!INSTALL(g_hooks)
+            || (GetEnvironmentVariable("GRUNTZ_C2_COLORS", path, sizeof path)
+                && !INSTALL(g_colorHooks))
             || (GetEnvironmentVariable("GRUNTZ_C2_REGISTERS", path, sizeof path)
                 && !INSTALL(g_registerHooks))
             || (GetEnvironmentVariable("GRUNTZ_C2_STACK", path, sizeof path)

@@ -20,7 +20,8 @@
     gruntz walls inline-trace <u> record the unit's inline decisions through
                                   the traced c2.exe (identity-checked)
     gruntz walls register-trace <u>
-                                  inspect VC5 scratch requests and assignments
+                                  inspect VC5 scratch requests, add --colors for global
+                                  assignments and --blocks for their priorities
                                   (--root TEXT filters by function)
     gruntz walls stack-trace <u>  inspect VC5 stack slots and the values sharing them
                                   (--root TEXT filters by function)
