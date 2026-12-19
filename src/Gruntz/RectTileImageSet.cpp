@@ -7,13 +7,13 @@
 // @early-stop
 RVA(0x00166990, 0x4c)
 i32 CRectTileImageSet::Parse(WwdTileImageRecord* record) {
-    READ_TILE_IMAGE_DIMENSIONS(record, p)
-    m_outsideValue = *p++;
-    m_insideValue = *p++;
-    m_left = *p++;
-    m_top = *p++;
-    m_right = *p++;
-    m_bottom = *p++;
+    READ_TILE_IMAGE_DIMENSIONS(record, cursor)
+    ReadTileField(cursor, m_outsideValue);
+    ReadTileField(cursor, m_insideValue);
+    ReadTileField(cursor, m_left);
+    ReadTileField(cursor, m_top);
+    ReadTileField(cursor, m_right);
+    ReadTileField(cursor, m_bottom);
     return 1;
 }
 

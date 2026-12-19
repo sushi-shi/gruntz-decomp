@@ -31,7 +31,7 @@ i32 CPixelTileImageSet::GetStride() {
 
 RVA(0x00166d70, 0x8d)
 i32 CPixelTileImageSet::Parse(WwdTileImageRecord* record) {
-    READ_TILE_IMAGE_DIMENSIONS(record, p)
+    READ_TILE_IMAGE_DIMENSIONS(record, cursor)
     i32 h = m_height;
     m_heightLog2 = 0;
     i32 size = m_width * m_height;
@@ -48,7 +48,7 @@ i32 CPixelTileImageSet::Parse(WwdTileImageRecord* record) {
     if (dst == NULL) {
         return 0;
     }
-    memcpy(dst, p, m_byteSize);
+    memcpy(dst, cursor, m_byteSize);
     return 1;
 }
 

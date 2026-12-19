@@ -191,7 +191,7 @@ imagepool	55	52
 imageset1	1	0
 imageset2	9	8
 imageset3	2	2
-imageset3g	11	10
+imageset3g	11	11
 infblock	5	5
 infcodes	3	3
 inffast	1	1
@@ -2686,8 +2686,8 @@ imagepool	?SetPalette@CDibMgr@@QAEXPAVCDib@@PAVCDibPal@@H@Z	100.0000	100.0000	6	
 imagepool	?Term@CDib@@QAEXXZ	100.0000	100.0000	3	59427c466500	0x175c90	100.0000	
 imagepool	?Term@CDibMgr@@QAEXXZ	100.0000	100.0000	2	acf8281c820f	0x174eb0	100.0000	
 imagepool	?Term@CDibPal@@QAEXXZ	100.0000	100.0000	3	7fb976289a5c	0x177070	100.0000	
-imageset1	?Parse@CUniformTileImageSet@@UAEHPAUWwdTileImageRecord@@@Z	86.6667	86.6667	5	c07a886ca7dc	0x166d40	86.6667	
-imageset2	?Parse@CRectTileImageSet@@UAEHPAUWwdTileImageRecord@@@Z	94.0741	94.0741	5	efa55b5a4b62	0x166990	94.0741	
+imageset1	?Parse@CUniformTileImageSet@@UAEHPAUWwdTileImageRecord@@@Z	86.6667	86.6667	6	10f2c5650d1e	0x166d40	86.6667	
+imageset2	?Parse@CRectTileImageSet@@UAEHPAUWwdTileImageRecord@@@Z	94.0741	94.0741	6	9a8ee5d598cc	0x166990	94.0741	
 imageset2	?ScanDown@CRectTileImageSet@@UAEHHHPAH0@Z	100.0000	100.0000	3	8c7ba73740de	0x166c60	100.0000	
 imageset2	?ScanDownForValue@CRectTileImageSet@@UAEHHHHPAH@Z	100.0000	100.0000	3	229eee8c8794	0x166cd0	100.0000	
 imageset2	?ScanRight@CRectTileImageSet@@UAEHHHPAH0@Z	100.0000	100.0000	3	e71c0d9791f1	0x166ab0	100.0000	
@@ -2701,8 +2701,8 @@ imageset3	?ScanRunLeftForValue@CPixelTileImageSet@@UAEHHHHPAH@Z	100.0000	100.000
 imageset3g	?FreePixels@CPixelTileImageSet@@UAEXXZ	100.0000	100.0000	2	df5c7f3450a5	0x1614b0	100.0000	
 imageset3g	?GetCollisionAt@CPixelTileImageSet@@UAE?AW4TileCollisionKind@@HH@Z	100.0000	100.0000	2	b7171dc10119	0x161570	100.0000	
 imageset3g	?GetKind@CPixelTileImageSet@@UAEHXZ	100.0000	100.0000	2	fd88b2068ca8	0x1614d0	100.0000	
-imageset3g	?GetStride@CPixelTileImageSet@@UAEHXZ	100.0000	99.5000	4	554173c40826	0x161590	100.0000	
-imageset3g	?Parse@CPixelTileImageSet@@UAEHPAUWwdTileImageRecord@@@Z	100.0000	100.0000	5	de877c573a7f	0x166d70	100.0000	
+imageset3g	?GetStride@CPixelTileImageSet@@UAEHXZ	100.0000	100.0000	4	554173c40826	0x161590	100.0000	
+imageset3g	?Parse@CPixelTileImageSet@@UAEHPAUWwdTileImageRecord@@@Z	100.0000	100.0000	6	88fd18405a8c	0x166d70	100.0000	
 imageset3g	?ScanDown@CPixelTileImageSet@@UAEHHHPAH0@Z	100.0000	100.0000	3	ce173eaafc4b	0x167050	100.0000	
 imageset3g	?ScanDownForValue@CPixelTileImageSet@@UAEHHHHPAH@Z	100.0000	100.0000	3	c6664bc89b39	0x1670d0	100.0000	
 imageset3g	?ScanRight@CPixelTileImageSet@@UAEHHHPAH0@Z	100.0000	100.0000	3	15df8b2d0021	0x166f80	100.0000	
