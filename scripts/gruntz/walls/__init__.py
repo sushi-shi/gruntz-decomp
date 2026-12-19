@@ -19,6 +19,9 @@
                                   with the real compiler
     gruntz walls inline-trace <u> record the unit's inline decisions through
                                   the traced c2.exe (identity-checked)
+    gruntz walls register-trace <u>
+                                  inspect VC5 scratch requests and assignments
+                                  (--root TEXT filters by function)
     gruntz walls inline-solve <fn>
                                   replay the traced root and search the
                                   edits that give retail's call set
@@ -76,6 +79,7 @@ _SUBS = {"inventory": "gruntz.walls.inventory",
          "diagnose": "gruntz.walls.diagnose",
          "inline-model": "gruntz.walls.inline_model",
          "inline-trace": "gruntz.walls.inline_trace",
+         "register-trace": "gruntz.walls.register_trace",
          "inline-solve": "gruntz.walls.inline_solve",
          "inline-reach": "gruntz.walls.inline_reach",
          "aggregate-copies": "gruntz.walls.aggregate_copies",

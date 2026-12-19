@@ -31,6 +31,7 @@ asks. A brief note of target, hypothesis, and next compiler control is enough.
 gruntz walls diagnose <rva> --asm   # first divergence class, counts, both sides
 gruntz walls diagnose <rva> --source # verified candidate lines near the first difference
 gruntz walls semdiff <rva>          # operands, FP opcodes, constants, ordered referents
+gruntz walls register-trace <unit> --root <name> # verify local requests before inferring a register lifetime
 gruntz walls inline-trace <unit> --root <name>  # inspect the decisions in a caller
 gruntz walls inline-solve --check <unit>        # validate the replay without searching
 gruntz walls switchmap <rva>        # switch case -> arm mapping vs retail's tables

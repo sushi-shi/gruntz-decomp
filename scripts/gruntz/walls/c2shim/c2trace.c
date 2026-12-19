@@ -6,6 +6,7 @@
    code sits at fixed addresses); each hook re-executes the instructions it
    displaced and resumes, so the traced compile emits the same object.
    Without the variable the DLL only forwards.
+   GRUNTZ_C2_REGISTERS also records local scratch-register assignments.
 
    GRUNTZ_C2_FORCE (tracing only) names a rule file that overrides chosen
    inline decisions at the budget compare, one rule per line:
@@ -319,6 +320,95 @@ static __declspec(naked) void hookBody(void)
     }
 }
 
+/* The VC5 selector observed by HoMM3's od_rotate resets the cursor once per
+   allocation pass. EBP still holds the function, as ESI does in hookRoot.
+   At selector entry ECX+18h points to the group, EDX to the instruction.
+   At binding ECX is the chosen register and EDX the same group. */
+static unsigned long g_resumePass = 0x42a918;
+static unsigned long g_resumeRequest = 0x435c3c;
+static unsigned long g_resumeBind = 0x435f42;
+
+static unsigned long cursor(void)
+{
+    return **(const unsigned long *const *)0x491120;
+}
+
+static void __cdecl logPass(const unsigned char *const *function)
+{
+    fprintf(g_log, "regs %s\n", recordName(*function));
+}
+
+static void __cdecl logRequest(const unsigned long *operand, const unsigned long *ins)
+{
+    const unsigned long *group = (const unsigned long *)operand[6];
+    unsigned long kind = 0;
+    long disp = 0;
+    if (ins[1] == 1) {
+        const unsigned long *src = (const unsigned long *)ins[6];
+        kind = src[1];
+        if (kind == 0x122)
+            disp = (long)src[8];
+    }
+    fprintf(g_log, "request %08lx %lu %lu %lx %ld %lu\n",
+            (unsigned long)group, group[7], ins[1], kind, disp, cursor());
+}
+
+static void __cdecl logBind(unsigned long reg, const unsigned long *group)
+{
+    fprintf(g_log, "bind %08lx %lu %lu\n", (unsigned long)group, reg, cursor());
+}
+
+static __declspec(naked) void hookPass(void)
+{
+    __asm {
+        pushad
+        pushfd
+        push ebp
+        call logPass
+        add esp, 4
+        popfd
+        popad
+        mov dword ptr ds:[0x491120], 0x491100
+        jmp dword ptr [g_resumePass]
+    }
+}
+
+static __declspec(naked) void hookRequest(void)
+{
+    __asm {
+        pushad
+        pushfd
+        push edx
+        push ecx
+        call logRequest
+        add esp, 8
+        popfd
+        popad
+        sub esp, 0x14
+        push ebx
+        push ebp
+        jmp dword ptr [g_resumeRequest]
+    }
+}
+
+static __declspec(naked) void hookBind(void)
+{
+    __asm {
+        pushad
+        pushfd
+        push edx
+        push ecx
+        call logBind
+        add esp, 8
+        popfd
+        popad
+        push esi
+        mov esi, ecx
+        mov dword ptr [esi*4+0x491180], edx
+        jmp dword ptr [g_resumeBind]
+    }
+}
+
 struct Hook {
     unsigned long at;
     const char *expect;
@@ -336,20 +426,28 @@ static const struct Hook g_hooks[] = {
     { 0x424c0b, "\xe8\xbb\xfd\xff\xff", 5, hookBody },
 };
 
-static int install(void)
+static const struct Hook g_registerHooks[] = {
+    { 0x42a90e, "\xc7\x05\x20\x11\x49\x00\x00\x11\x49\x00", 10, hookPass },
+    { 0x435c37, "\x83\xec\x14\x53\x55", 5, hookRequest },
+    { 0x435f38, "\x56\x8b\xf1\x89\x14\xb5\x80\x11\x49\x00", 10, hookBind },
+};
+
+#define INSTALL(hooks) install(hooks, sizeof hooks / sizeof hooks[0])
+
+static int install(const struct Hook *hooks, int count)
 {
     int i;
-    for (i = 0; i < sizeof g_hooks / sizeof g_hooks[0]; i++)
-        if (memcmp((const void *)g_hooks[i].at, g_hooks[i].expect, g_hooks[i].length))
+    for (i = 0; i < count; i++)
+        if (memcmp((const void *)hooks[i].at, hooks[i].expect, hooks[i].length))
             return 0;
-    for (i = 0; i < sizeof g_hooks / sizeof g_hooks[0]; i++) {
-        unsigned char *at = (unsigned char *)g_hooks[i].at;
+    for (i = 0; i < count; i++) {
+        unsigned char *at = (unsigned char *)hooks[i].at;
         DWORD old;
-        VirtualProtect(at, g_hooks[i].length, PAGE_EXECUTE_READWRITE, &old);
+        VirtualProtect(at, hooks[i].length, PAGE_EXECUTE_READWRITE, &old);
         at[0] = 0xe9;
-        *(long *)(at + 1) = (long)g_hooks[i].target - (long)(at + 5);
-        memset(at + 5, 0x90, g_hooks[i].length - 5);
-        VirtualProtect(at, g_hooks[i].length, old, &old);
+        *(long *)(at + 1) = (long)hooks[i].target - (long)(at + 5);
+        memset(at + 5, 0x90, hooks[i].length - 5);
+        VirtualProtect(at, hooks[i].length, old, &old);
     }
     return 1;
 }
@@ -422,7 +520,9 @@ BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID reserved)
             fclose(g_log);
             return FALSE;
         }
-        if (!install()) {
+        if (!INSTALL(g_hooks)
+            || (GetEnvironmentVariable("GRUNTZ_C2_REGISTERS", path, sizeof path)
+                && !INSTALL(g_registerHooks))) {
             fprintf(g_log, "refused c2.exe differs at a hook site\n");
             fclose(g_log);
             return FALSE;

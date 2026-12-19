@@ -83,6 +83,7 @@ certification (trading one cross-jump for another) raised it.
 | `gruntz walls diagnose <fn> --source` | `gruntz.walls.source` | first differing byte or relocation beside verified candidate source lines. Add `--asm` for the whole pair |
 | `gruntz walls switchmap <fn>` | `gruntz.walls.switchmap` | switch jump tables: cases whose arm mapping differs from retail (`--all`: every sub-100 row) |
 | `gruntz walls inline-model` | `gruntz.walls.inline_model` | the cl 5.0 inline-budget model (`--gap`, `--measure-cb`) |
+| `gruntz walls register-trace <unit> --root <name>` | `gruntz.walls.register_trace` | observe VC5 local register requests and the scratch cursor in a verified compile |
 | `gruntz walls inline-trace` | `gruntz.walls.inline_trace` | record a unit's inline decisions through the traced `c2.exe` ([inline solver](inline-solver.md)) |
 | `gruntz walls inline-solve` | `gruntz.walls.inline_solve` | replay a traced root and search the edits that give retail's call set (`--what-if`, `--check`) |
 | `gruntz walls inline-reach` | `gruntz.walls.inline_reach` | force retail's inline decisions through the traced `c2.exe` and score: is a wall inline-budget alone? |
@@ -110,6 +111,23 @@ header function uses its own `.file` when it names a project dependency.
 `[entry]` marks the opening line before the first statement record. Optimized
 instructions can move across statements. These locations describe our C++
 and cannot establish the spelling or line numbers of the original source.
+
+When calls, branches and operands agree but scratch registers differ, run
+`gruntz walls register-trace <unit> --root <name>`. The filter matches a
+substring of the decorated name. Add `--json` for the whole record. This
+uses HoMM3's VC5 cursor discovery and observes both selector entry and the
+actual binding. It compiles once in a temporary directory, leaves allocation
+decisions alone and checks the object against the build using the same
+identity check as `inline-trace`.
+
+Compare requests in compiler order. A direct load can advance the cursor
+where a named local already has a register. In `UncoverPickup`, reading
+the registry directly at `SpawnPickup` requests EAX. Caching that pointer
+omits the request, moving the register used to create the text sprite
+later on. Check the first affected load against its siblings, then compare
+the complete function, including relocation sites. Scheduling can reorder
+loads, several fields can share a displacement, and globally assigned
+registers do not appear in this trace. Group numbers belong to one compile.
 
 ## Reproducing historical permutation experiments
 

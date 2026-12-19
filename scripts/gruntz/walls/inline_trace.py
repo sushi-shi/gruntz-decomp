@@ -87,11 +87,11 @@ def overlay() -> Path:
 
 
 def compile_traced(src: Path, flags: list[str], out: Path,
-                   rules: list[str] | None = None) -> str:
+                   rules: list[str] | None = None, *, registers: bool = False) -> str:
     """Compile `src` through the traced back end; returns the trace text.
 
     `rules` (shim rule lines: root, owner, callee, occurrence, E|K) force
-    those inline decisions; an empty list forces nothing."""
+    those inline decisions. The register trace only observes a normal compile."""
     from gruntz.tool import cl
     from gruntz.tool.wine import winepath
 
@@ -99,12 +99,16 @@ def compile_traced(src: Path, flags: list[str], out: Path,
     log = out.with_suffix(".trace")
     log.unlink(missing_ok=True)
     env = {"GRUNTZ_C2_TRACE": winepath(log)}
+    if registers:
+        if rules is not None:
+            raise ValueError("register tracing requires an unmodified inline pass")
+        env["GRUNTZ_C2_REGISTERS"] = "1"
     if rules is not None:
         rule_file = out.with_suffix(".rules")
         rule_file.write_text("".join(f"{line}\n" for line in rules))
         env["GRUNTZ_C2_FORCE"] = winepath(rule_file)
-    previous = {key: os.environ.get(key) for key in ("GRUNTZ_C2_TRACE", "GRUNTZ_C2_FORCE")}
-    os.environ.pop("GRUNTZ_C2_FORCE", None)
+    previous = {key: os.environ.pop(key, None) for key in
+                ("GRUNTZ_C2_TRACE", "GRUNTZ_C2_FORCE", "GRUNTZ_C2_REGISTERS")}
     os.environ.update(env)
     try:
         cl.compile(src, out, [*flags, f"/B2{winepath(c2)}"])
@@ -243,22 +247,28 @@ def _input_key(src: Path) -> str:
     return hashlib.sha256(src.read_bytes() + str(newest).encode()).hexdigest()
 
 
-def trace_unit(unit: str) -> dict:
-    """Trace one unit; refuse unless the traced object is the build object."""
+def verified_compile(unit: str, out: Path, *,
+                     registers: bool = False) -> tuple[str, Path, list[str], Path]:
+    """Return a trace and its inputs only when the build object is reproduced."""
     from gruntz import graph
 
     src, flags = unit_source(unit)
     expected = REPO / graph.BASE_DIR / f"{unit}.obj"
+    command = "register-trace" if registers else "inline-trace"
     if not expected.is_file():
-        raise SystemExit(f"inline-trace: {expected} missing - run `gruntz build` first")
-    work = TRACES / unit
-    work.mkdir(parents=True, exist_ok=True)
-    out = work / f"{unit}.obj"
-    text = compile_traced(src, flags, out)
+        raise SystemExit(f"{command}: {expected} missing - run `gruntz build` first")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    text = compile_traced(src, flags, out, registers=registers)
     if _comparable(out.read_bytes()) != _comparable(expected.read_bytes()):
-        raise SystemExit(f"inline-trace: the traced object differs from {expected}; "
-                         "rebuild the unit (`gruntz match "
-                         f"{unit}`) before tracing")
+        raise SystemExit(f"{command}: the traced object differs from {expected}. "
+                         f"Rebuild with `gruntz match {unit}` before tracing.")
+    return text, src, flags, expected
+
+
+def trace_unit(unit: str) -> dict:
+    """Trace one unit and cache its verified inline decisions."""
+    work = TRACES / unit
+    text, src, flags, expected = verified_compile(unit, work / f"{unit}.obj")
     report = parse(text)
     report.update(unit=unit, source=str(src.relative_to(REPO)), flags=flags,
                   shim_sha256=_shim_sha(), input_sha256=_input_key(src),
