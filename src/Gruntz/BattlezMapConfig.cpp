@@ -13,6 +13,7 @@
 #include <Gruntz/BattlezDifficulty.h>
 #include <Gruntz/BattlezGruntInline.h>
 #include <Gruntz/BattlezIntervalMs.h>
+#include <Gruntz/BattlezRouteInline.h>
 #include <Gruntz/BattlezRouteMaskPreset.h>
 #include <Gruntz/BattlezTask.h>
 #include <Gruntz/BrickTileId.h>
@@ -1406,14 +1407,11 @@ CGrunt* CBattlezAiController::FindNearestEnemyInBox(i32 cx, i32 cy, i32 halfW, i
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0002ad40, 0x71)
 CGrunt* CBattlezAiController::PickRandomIdleUnit(i32) {
-    i32 band = GetRandom(3);
-    if (band == m_playerIndex) {
-        band++;
-    }
-    band = band % 4;
+    i32 opponent = ChooseBattlezOpponent(this);
+    // The random cursor advances separately from the sequential unit scan.
     i32 cell = GetRandom(TM_UNITS_PER_PLAYER - 1);
     for (i32 i = 0; i < TM_UNITS_PER_PLAYER; i++) {
-        CGrunt* u = m_triggerMgr->UnitAt(band, i);
+        CGrunt* u = m_triggerMgr->UnitAt(opponent, i);
         if (u != NULL && u->IsSpawnProtected() == false) {
             return u;
         }
