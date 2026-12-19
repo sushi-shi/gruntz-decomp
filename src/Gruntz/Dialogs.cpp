@@ -60,18 +60,18 @@ RVA_COMPGEN(0x00014c90, 0x47, ??1CBattlezDlg@@UAE@XZ)
 RVA(0x00014d00, 0xa68)
 void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
     CRegMgr* reg = g_gameReg->m_settings;
-    char key[0x100];
+    char text[0x100];
     i32 i;
 
     if (!pDX->m_bSaveAndValidate) {
         i32 defaultMax = g_buteMgr.GetDword("Battlez", "DefaultMaxGruntz", 8);
         for (i = 0; i < 4; i++) {
-            sprintf(key, "LastMaxGruntz%d", i);
-            g_battlezLastMaxGruntz[i] = reg->Get(key, defaultMax);
-            sprintf(key, "LastDiff%d", i);
-            g_battlezLastDifficulties[i] = reg->Get(key, 1);
-            sprintf(key, "LastColour%d", i);
-            g_battlezLastColors[i] = reg->Get(key, IDX(g_gameReg->GetPlayer(i).GetColor()));
+            sprintf(text, "LastMaxGruntz%d", i);
+            g_battlezLastMaxGruntz[i] = reg->Get(text, defaultMax);
+            sprintf(text, "LastDiff%d", i);
+            g_battlezLastDifficulties[i] = reg->Get(text, 1);
+            sprintf(text, "LastColour%d", i);
+            g_battlezLastColors[i] = reg->Get(text, IDX(g_gameReg->GetPlayer(i).GetColor()));
             g_gameReg->GetPlayer(i).m_color = static_cast<ColorTint>(g_battlezLastColors[i]);
         }
 
@@ -94,8 +94,8 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
             upper.MakeUpper();
             CString display;
             char c = 0;
-            for (i = 0; i < upper.GetLength() && c != '.'; i++) {
-                c = upper[i];
+            for (i32 pos = 0; pos < upper.GetLength() && c != '.'; pos++) {
+                c = upper[pos];
                 if (c != '.') {
                     display += c;
                 }
@@ -177,9 +177,12 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
         }
 
         combo->EnableWindow(true);
-        GetDlgItem(0x42b)->EnableWindow(true);
-        GetDlgItem(IDOK)->EnableWindow(true);
-        GetDlgItem(IDCANCEL)->EnableWindow(true);
+        CWnd* customButton = GetDlgItem(0x42b);
+        customButton->EnableWindow(true);
+        CWnd* okButton = GetDlgItem(IDOK);
+        okButton->EnableWindow(true);
+        CWnd* cancelButton = GetDlgItem(IDCANCEL);
+        cancelButton->EnableWindow(true);
         for (i = 0; i < 4; i++) {
             CComboBox* typeControl = GetPlayerTypeControl(i);
             CEdit* nameControl = GetPlayerNameControl(i);
@@ -209,19 +212,19 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
         CustomMapSelection customMap =
             static_cast<CustomMapSelection>(reg->Get("CustomMap", IDX(CUSTOM_MAP_UNINITIALIZED)));
         if (customMap != CUSTOM_MAP_UNINITIALIZED) {
-            char mapName[0x100];
-            DWORD size = sizeof(mapName);
-            reg->Get("LastMap", mapName, size, "");
+            DWORD size = sizeof(text);
+            reg->Get("LastMap", text, size, "");
             m_customNameFlag = IDX(customMap);
             if (customMap != CUSTOM_MAP_STANDARD) {
-                sprintf(key, "custom\\%s", mapName);
-                FILE* file = fopen(key, "rb");
+                char path[0x100];
+                sprintf(path, "custom\\%s", text);
+                FILE* file = fopen(path, "rb");
                 if (file != NULL) {
                     CWnd* child = GetDlgItem(0x4ff)->GetWindow(GW_CHILD);
                     if (child == NULL) {
                         return;
                     }
-                    child->SetWindowTextA(mapName);
+                    child->SetWindowTextA(text);
                     fclose(file);
                 }
             } else {
@@ -229,7 +232,7 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
                 if (child == NULL) {
                     return;
                 }
-                child->SetWindowTextA(mapName);
+                child->SetWindowTextA(text);
             }
         } else {
             CWnd* child = GetDlgItem(0x4ff)->GetWindow(GW_CHILD);
@@ -288,16 +291,16 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
         CRegMgr* settings = g_gameReg->m_settings;
         g_buteMgr.GetDword("Battlez", "DefaultMaxGruntz", 8);
         for (i = 0; i < 4; i++) {
-            sprintf(key, "LastMaxGruntz%d", i);
-            settings->Set(key, GetMaxGruntzSelection(i));
-            sprintf(key, "LastDiff%d", i);
+            sprintf(text, "LastMaxGruntz%d", i);
+            settings->Set(text, GetMaxGruntzSelection(i));
+            sprintf(text, "LastDiff%d", i);
             if (m_gameManager->GetPlayer(i).IsActive() != false) {
-                settings->Set(key, IDX(m_gameManager->GetPlayer(i).GetDifficulty()));
+                settings->Set(text, IDX(m_gameManager->GetPlayer(i).GetDifficulty()));
             } else {
-                settings->Set(key, -1);
+                settings->Set(text, -1);
             }
-            sprintf(key, "LastColour%d", i);
-            settings->Set(key, IDX(g_gameReg->GetPlayer(i).GetColor()));
+            sprintf(text, "LastColour%d", i);
+            settings->Set(text, IDX(g_gameReg->GetPlayer(i).GetColor()));
         }
         NetLobby::g_curDlg = NULL;
     }
