@@ -183,7 +183,18 @@ def ir_claims(ir: str) -> tuple[list[tuple[int, str, int | None]],
             datas.append((int(m.group(1), 16),
                           msvc_names.data(name, decorated=decorated,
                                           internal=linkage.get(sym_ref, False))))
-    return funcs, datas
+    # Clang can copy an inline virtual destructor's annotation onto its
+    # scalar deleting wrapper. Only the ordinary destructor is source.
+    # Require the paired declaration for the very same owner, RVA and size.
+    # The wrapper's own RVA_COMPGEN is independent of this IR channel.
+    definitions = set(funcs)
+    source_funcs = []
+    for rva, name, size in funcs:
+        wrapper = re.fullmatch(r"\?\?_G(.+@@[EMU]AE)PAXI@Z", name)
+        if wrapper and (rva, "??1" + wrapper[1] + "@XZ", size) in definitions:
+            continue
+        source_funcs.append((rva, name, size))
+    return source_funcs, datas
 
 
 def message_map_claims(ir: str, facts: dict) -> tuple[list[tuple], list[str]]:
