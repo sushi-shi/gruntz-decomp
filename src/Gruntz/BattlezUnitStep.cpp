@@ -117,7 +117,7 @@ i32 CBattlezAiController::PursueNearbyEnemy(CGrunt* unit) {
     }
 inflight: {
 
-    CGrunt* target = m_triggerMgr->UnitAt(unit->ArrivalCell().m_x, unit->ArrivalCell().m_y);
+    CGrunt* target = FindAssignedEnemy(m_triggerMgr, unit);
     CGrunt* candidateTarget = FindNearbyEnemy(unit);
 
     if (target == NULL) {
@@ -196,7 +196,6 @@ L_clear: {
 }
 }
 }
-#undef MOVE_RECYCLE
 
 RVA(0x00031c70, 0x1d)
 Coord CGrunt::GetTilePos() {
@@ -213,30 +212,23 @@ i32 CBattlezAiController::TrackAssignedEnemy(CGrunt* unit) {
         RESUME_GRUNT_BATTLEZ_ADVANCE(unit);
         return 1;
     }
-    CGrunt* target = m_triggerMgr->UnitAt(unit->ArrivalCell().m_x, unit->ArrivalCell().m_y);
+    CGrunt* target = FindAssignedEnemy(m_triggerMgr, unit);
     if (target != NULL) {
-        CGameObject* lvl = target->GetSpriteObject();
-        if (unit->IsWithinReach(lvl->m_screenX, lvl->m_screenY) != 0) {
+        CGameObject* sprite = target->GetSpriteObject();
+        if (unit->IsWithinReach(sprite->m_screenX, sprite->m_screenY) != 0) {
             unit->RecycleCoords();
-            UNSET_COORD(unit->m_arrivalCell);
+            Coord cell;
+            unit->SetArrivalCell(*cell.Set(-1, -1));
             HandleUnitContact(unit, target);
             return 1;
         }
 
-        CMapMgr* board = m_tileGrid;
-        board->Clip(NULL);
+        m_tileGrid->Clip(NULL);
         if (static_cast<u32>(unit->GetDwell()) > DWELL_REPATH_MS && unit->CoordsEmpty()) {
             i32 flags = unit->GetRouteBlockedMask();
             unit->SetRoutePassableMask(BATTLEZ_ROUTE_ALL_TOOLS_TRIGGER);
-            CGameObject* tl = target->GetSpriteObject();
-            unit->MoveToTile(
-                tl->m_screenX >> TILE_SHIFT_PX,
-                tl->m_screenY >> TILE_SHIFT_PX,
-                0,
-                flags,
-                0,
-                BATTLEZ_ROUTE_ALL_TOOLS_TRIGGER
-            );
+            Coord tile = ScreenTile(target);
+            unit->MoveToTile(tile.m_x, tile.m_y, 0, flags, 0, unit->GetRoutePassableMask());
             unit->ResetDwell();
         }
         return 1;

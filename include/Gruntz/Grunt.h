@@ -371,8 +371,16 @@ public:
         return m_defenderPx;
     }
 
+    void SetDefenderPosition(Coord position) {
+        m_defenderPx = position;
+    }
+
     Coord ArrivalCell() {
         return m_arrivalCell;
+    }
+
+    void SetArrivalCell(Coord cell) {
+        m_arrivalCell = cell;
     }
 
     Coord ToolTargetTile() {
