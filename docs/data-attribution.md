@@ -59,6 +59,22 @@ from the `DATA_COMPGEN` macro:
 Do not manufacture a guard global or source alias to make the model bind.
 Linkage and all emitters decide whether state is shared or per-TU.
 
+## Startup order
+
+After a build, run `gruntz walls initializers` to compare the constant stores
+reached from the retail startup table and the raw objects' `.CRT$XCU` sections.
+Use `--unit dialogs` to see the retail startup slot, helper address and object
+offset for each pair. The check pairs each destination by unit and symbol,
+then compares instruction bytes, relocation sites, field offsets and relative
+initialization order within that unit. An include can emit these helpers even
+when no function in its source file reads the static.
+
+The check covers a direct jump to a sequence of constant dword stores into one
+object. Calls, destructor registration and other initialization code need
+separate inspection. Storage addresses alone do not establish declaration
+order. A successful comparison leaves final storage placement and inter-object
+link order open.
+
 ## Generated manifests and comparison copies
 
 The [data manifest builder](../scripts/gruntz/delink/data_manifest.py) writes

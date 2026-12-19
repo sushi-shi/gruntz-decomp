@@ -36,6 +36,8 @@
                                   ordered referent sequence a masked diff
                                   structurally cannot show
     gruntz walls semsweep <tsv>   the same screen over a worklist range
+    gruntz walls initializers     compare constant stores and the order of
+                                  startup helpers within each object
     gruntz walls switchmap <fn>   switch jump tables: the cases whose arms
                                   reach different constants, referents or
                                   callees (--all: every sub-100 row)
@@ -94,6 +96,7 @@ _SUBS = {"inventory": "gruntz.walls.inventory",
          "global-refs": "gruntz.walls.global_refs",
          "semdiff": "gruntz.walls.semdiff",
          "semsweep": "gruntz.walls.semdiff",
+         "initializers": "gruntz.walls.initializers",
          "switchmap": "gruntz.walls.switchmap",
          "stale-markers": "gruntz.walls.stale_markers",
          "patterns": "gruntz.walls.patterns",
