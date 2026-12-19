@@ -7,10 +7,9 @@
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/AniAdvanceCursor.h>
-#include <Gruntz/BigAnimationMacros.h>
+#include <Gruntz/BigAnimationInline.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <Image/CImage.h>
 #include <Rez/FrameClock.h>
 #include <ZTools/ZDArray.h>
 
@@ -33,7 +32,7 @@ CBehindCandyAni::CBehindCandyAni(CGameObject* obj)
     INITIALIZE_DEFAULT_CYCLE_ANIMATION
     CWwdSpriteObject* o = m_object;
     o->SetSortKey(0);
-    NORMALIZE_BIG_ANIMATION_WITH_AUX(m_object->GetFrameImage())
+    CheckLargeAnimation(this);
 }
 
 RVA(0x000ad850, 0x102)

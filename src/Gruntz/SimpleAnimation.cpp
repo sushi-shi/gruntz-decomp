@@ -4,16 +4,14 @@
 
 #include <Gruntz/SimpleAnimation.h>
 
-#include <Bute/ButeMgr.h>
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/AniAdvanceCursor.h>
-#include <Gruntz/BigAnimationMacros.h>
+#include <Gruntz/BigAnimationInline.h>
 #include <Gruntz/LogicFnTable.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/TypeKeyColl.h>
-#include <Image/CImage.h>
 #include <Rez/FrameClock.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
@@ -43,7 +41,7 @@ RVA(0x000ab940, 0x1b8)
 CSimpleAnimation::CSimpleAnimation(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SET_ANIMATION_ACT("A");
-    NORMALIZE_BIG_ANIMATION_WITH_AUX(m_object->GetFrameImage())
+    CheckLargeAnimation(this);
 }
 
 RVA(0x000abc10, 0x102)

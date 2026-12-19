@@ -167,7 +167,7 @@ typedef i32 (CUserLogic::*CActHandler)();
 
 #define INITIALIZE_DEFAULT_CYCLE_ANIMATION                                                         \
     SET_ANIMATION_ACT("A");                                                                        \
-    if (m_wwdObject->m_animationCursor.GetAnimation() == NULL) {                                   \
+    if (m_wwdObject->GetAnimationCursor().GetAnimation() == NULL) {                                \
         SwitchAnimationByName("GAME_CYCLE100", 0);                                                 \
     }
 

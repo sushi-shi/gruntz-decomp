@@ -4,11 +4,10 @@
 
 #include <Gruntz/FrontCandy.h>
 
-#include <Gruntz/BigAnimationMacros.h>
+#include <Gruntz/BigAnimationInline.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
-#include <Image/CImage.h>
 
 #include <stddef.h>
 
@@ -30,5 +29,5 @@ RVA(0x000abfa0, 0x1b6)
 CFrontCandy::CFrontCandy(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     CWwdSpriteObject* o = m_object;
     o->SetSortKey(SORTKEY_OVERLAY);
-    NORMALIZE_BIG_ANIMATION_WITH_AUX(m_object->GetFrameImage())
+    CheckLargeAnimation(this);
 }

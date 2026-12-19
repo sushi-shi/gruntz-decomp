@@ -7,7 +7,7 @@
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/AniAdvanceCursor.h>
-#include <Gruntz/BigAnimationMacros.h>
+#include <Gruntz/BigAnimationInline.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Image/CImage.h>
 #include <Rez/FrameClock.h>
@@ -38,11 +38,11 @@ CEyeCandyAni::CEyeCandyAni(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     INITIALIZE_DEFAULT_CYCLE_ANIMATION
     CWwdSpriteObject* o = m_object;
-    if (o->m_sortKey == 0 && o->GetFrameImage() != NULL) {
-        i32 v = o->GetFrameImage()->GetAnchorY() + o->m_screenY + 0x186a0;
+    if (o->GetSortKey() == 0 && o->GetFrameImage() != NULL) {
+        i32 v = o->m_screenY + o->GetFrameImage()->GetAnchorY() + 0x186a0;
         m_object->SetSortKey(v);
     }
-    NORMALIZE_BIG_ANIMATION_WITH_AUX(m_object->GetFrameImage())
+    CheckLargeAnimation(this);
 }
 
 RVA(0x000acbb0, 0x102)
