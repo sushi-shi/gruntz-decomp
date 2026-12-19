@@ -15,7 +15,7 @@
 #include <Wap32/TileGeometry.h>
 #include <Wwd/WwdGameObjectFamily.h>
 #include <Wwd/WwdGameObjectFlags.h>
-#include <ZTools/BitVec.h>
+#include <ZTools/BitSet.h>
 
 struct CGameObject;
 struct SoundCue;
@@ -128,7 +128,7 @@ public:
     CWwdSpriteObject* m_object;
 
     CLogicRecord* m_logicRecord;
-    zBitVec m_actBits;
+    zBitSet m_actBits;
     i32 m_gatedCallbackCode;
     // @identity-TODO: initialized to 2 and save-streamed; callback dispatch does
     // not read it, so the neighboring callback state does not establish its role.
@@ -246,7 +246,7 @@ inline void CUserLogic::RegisterLogicTypesOnce() {
     m_object = static_cast<CWwdSpriteObject*>(obj);                                                \
     m_logicRecord = (obj)->GetLogicRecord();                                                       \
     {                                                                                              \
-        zBitVec tmp("", 0);                                                                        \
+        zBitSet tmp("", 0);                                                                        \
         m_actBits = tmp;                                                                           \
     }                                                                                              \
     RegisterLogicTypesOnce();                                                                      \

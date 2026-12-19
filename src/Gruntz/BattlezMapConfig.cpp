@@ -61,7 +61,7 @@
 #include <RectMacros.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/WwdFile.h>
-#include <ZTools/BitVec.h>
+#include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 
 #include <limits.h>

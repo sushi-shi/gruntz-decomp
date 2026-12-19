@@ -15,7 +15,7 @@
 #include <Gruntz/TypeKeyColl.h>
 #include <Image/CImage.h>
 #include <Rez/FrameClock.h>
-#include <ZTools/BitVec.h>
+#include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 
 RVA(0x0000f930, 0x47)

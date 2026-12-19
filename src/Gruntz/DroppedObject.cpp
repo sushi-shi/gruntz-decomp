@@ -45,7 +45,7 @@
 #include <RectMacros.h>
 #include <Rez/FrameClock.h>
 #include <Wap32/TileGeometry.h>
-#include <ZTools/BitVec.h>
+#include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 
 #include <string.h>

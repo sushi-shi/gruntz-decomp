@@ -37,7 +37,7 @@
 #include <Rez/FrameClock.h>
 #include <Utils/MapTyped.h>
 #include <Wap32/TileGeometry.h>
-#include <ZTools/BitVec.h>
+#include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 
 #include <stddef.h>

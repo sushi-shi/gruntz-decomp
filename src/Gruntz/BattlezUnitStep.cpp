@@ -49,7 +49,7 @@
 #include <Lith/BDefs.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/WwdFile.h>
-#include <ZTools/BitVec.h>
+#include <ZTools/BitSet.h>
 
 #include <limits.h>
 #include <math.h>

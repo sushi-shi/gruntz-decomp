@@ -38,7 +38,7 @@
 #include <Utils/MapTyped.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/LogicRecordEvent.h>
-#include <ZTools/BitVec.h>
+#include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 
 RVA_DYNINIT(0x00119350, 0x5, s_gruntDirNorth)

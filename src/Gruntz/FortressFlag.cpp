@@ -31,7 +31,7 @@
 #include <Image/CImage.h>
 #include <Rez/FrameClock.h>
 #include <Wwd/LogicRecordEvent.h>
-#include <ZTools/BitVec.h>
+#include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 
 #include <stddef.h>

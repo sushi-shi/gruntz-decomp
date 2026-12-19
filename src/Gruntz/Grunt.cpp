@@ -93,7 +93,7 @@
 #include <Wwd/MoveMode.h>
 #include <Wwd/WwdFile.h>
 #include <Wwd/WwdObjectType.h>
-#include <ZTools/BitVec.h>
+#include <ZTools/BitSet.h>
 
 #include <math.h>
 #include <new>

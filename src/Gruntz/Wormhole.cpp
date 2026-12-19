@@ -39,7 +39,7 @@
 #include <Gruntz/UserLogic.h>
 #include <Io/FileMem.h>
 #include <Wap32/TileGeometry.h>
-#include <ZTools/BitVec.h>
+#include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 
 RVA_DYNINIT(0x0003ffb0, 0xa, CActRegPool<CWormhole>::s_table)

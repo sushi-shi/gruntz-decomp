@@ -57,7 +57,7 @@
 #include <Utils/Square.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/MoveMode.h>
-#include <ZTools/BitVec.h>
+#include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 
 #include <math.h>

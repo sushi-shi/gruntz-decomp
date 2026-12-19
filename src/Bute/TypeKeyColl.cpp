@@ -11,7 +11,7 @@
 #include <Gruntz/TypeKeyCollStr.h>
 #include <Gruntz/UserLogic.h>
 #include <Utils/BitArrayWord.h>
-#include <ZTools/BitVec.h>
+#include <ZTools/BitSet.h>
 #include <ZTools/Error.h>
 #include <ZTools/PTree.h>
 #include <ZTools/ZVec.h>
@@ -31,15 +31,15 @@ unsigned long zMinErr::caller_ip;
 // Interior fields of one CActReg; do not define overlapping globals.
 
 DATA(0x0021ad28)
-i32 g_defaultProjActSize = 32;
+u32 zBitSet::defcap = BITARRAY_WORD_BITS;
 
 DATA(0x0021adf4)
 char g_out_of_memory[] = "out of memory";
 
-RVA_DYNINIT(0x0016d6f0, 0x5, zBitVec::ceh)
-RVA_DYNINIT(0x0016d700, 0x10, zBitVec::ceh)
+RVA_DYNINIT(0x0016d6f0, 0x5, zBitSet::ceh)
+RVA_DYNINIT(0x0016d700, 0x10, zBitSet::ceh)
 DATA(0x002bf408)
-zErrHandler zBitVec::ceh("zBitSet: ");
+zErrHandler zBitSet::ceh("zBitSet: ");
 
 DATA(0x002bf420)
 erf_t zMinErr::ef;
@@ -189,42 +189,39 @@ void* zPTree::lookup(const char* key) {
 }
 
 RVA(0x0016d2a0, 0x26)
-zBitVec::~zBitVec() {
-    if (static_cast<u32>(m_capacity) > 0x20) {
+zBitSet::~zBitSet() {
+    if (m_capacity > BITARRAY_WORD_BITS) {
         free(m_words);
     }
 }
 
-RVA_COMPGEN(0x0016d2d0, 0x1e, ??_GzBitVec@@UAEPAXI@Z)
-// @early-stop
+RVA_COMPGEN(0x0016d2d0, 0x1e, ??_GzBitSet@@UAEPAXI@Z)
 RVA(0x0016d2f0, 0xac)
-zBitVec& zBitVec::operator=(const zBitVec& that) {
+zBitSet& zBitSet::operator=(const zBitSet& that) {
     if (this != &that) {
         if (m_capacity != that.m_capacity) {
-            if (static_cast<u32>(m_capacity) > 0x20) {
+            if (m_capacity > BITARRAY_WORD_BITS) {
                 delete[] m_words;
             }
-            if (static_cast<u32>(that.m_capacity) > 0x20) {
+            if (that.m_capacity > BITARRAY_WORD_BITS) {
                 m_words = static_cast<u32*>(
-                    malloc((static_cast<u32>(that.m_capacity) >> BITARRAY_WORD_SHIFT) * 4)
+                    malloc((that.m_capacity >> BITARRAY_WORD_SHIFT) * sizeof(*m_words))
                 );
                 if (!m_words) {
                     handle(_nomem, 0xc);
-                    m_capacity = 0x20;
+                    m_capacity = BITARRAY_WORD_BITS;
                     return *this;
                 }
             }
             m_capacity = that.m_capacity;
         }
-        const u32* src = (static_cast<u32>(that.m_capacity) > 0x20) ? that.m_words : &that.m_inline;
-        u32* dst = (static_cast<u32>(m_capacity) > 0x20) ? m_words : &m_inline;
-        memcpy(dst, src, static_cast<u32>(m_capacity) >> 3);
+        memcpy(body(), that.body(), m_capacity >> 3);
     }
     return *this;
 }
 
 RVA(0x0016d3a0, 0x344)
-zBitVec::zBitVec(const char* tokens, i32 minSize) : zErrHandling(&zBitVec::ceh) {
+zBitSet::zBitSet(const char* tokens, u32 minSize) : zErrHandling(&zBitSet::ceh) {
     const char* start;
     const char* q;
     if (tokens == NULL) {
@@ -232,10 +229,10 @@ zBitVec::zBitVec(const char* tokens, i32 minSize) : zErrHandling(&zBitVec::ceh) 
         return;
     }
     if (minSize == 0) {
-        minSize = g_defaultProjActSize;
+        minSize = defcap;
     }
 
-    i32 maxv = 0;
+    u32 maxv = 0;
     const char* p = tokens;
     if (isspace(*p)) {
         do {
@@ -243,7 +240,7 @@ zBitVec::zBitVec(const char* tokens, i32 minSize) : zErrHandling(&zBitVec::ceh) 
         } while (isspace(*p));
     }
     if (*p == 0) {
-        if (SetSize(minSize)) {
+        if (fixup(minSize)) {
             return;
         }
         goto oom;
@@ -254,13 +251,13 @@ zBitVec::zBitVec(const char* tokens, i32 minSize) : zErrHandling(&zBitVec::ceh) 
 
     start = p;
     while (*p != 0) {
-        i32 v = 0;
+        u32 v = 0;
         i32 sawSep = 0;
         while (isdigit(*p)) {
             v = v * 10 + (*p - '0');
             ++p;
         }
-        maxv = static_cast<i32>(max(static_cast<u32>(v), static_cast<u32>(maxv)));
+        maxv = max(v, maxv);
         if (*p == 0) {
             break;
         }
@@ -281,21 +278,21 @@ zBitVec::zBitVec(const char* tokens, i32 minSize) : zErrHandling(&zBitVec::ceh) 
         }
     }
 
-    maxv = static_cast<i32>(max(static_cast<u32>(minSize), static_cast<u32>(maxv)));
-    if (!SetSize(maxv)) {
+    maxv = max(minSize, maxv);
+    if (!fixup(maxv)) {
         goto oom;
     }
 
     q = start;
     while (*q != 0) {
-        i32 v = 0;
+        u32 v = 0;
         while (isdigit(*q)) {
             v = v * 10 + (*q - '0');
             ++q;
         }
         {
             u32* band = body();
-            band[static_cast<u32>(v) >> BITARRAY_WORD_SHIFT] |= 1u << (v & BITARRAY_BIT_MASK);
+            band[v >> BITARRAY_WORD_SHIFT] |= 1u << (v & BITARRAY_BIT_MASK);
         }
         if (*q == 0) {
             break;
@@ -313,7 +310,7 @@ zBitVec::zBitVec(const char* tokens, i32 minSize) : zErrHandling(&zBitVec::ceh) 
             } while (isspace(*q));
         }
         if (sep == '-') {
-            i32 rangeEnd = 0;
+            u32 rangeEnd = 0;
             if (*q == 0) {
                 break;
             }
@@ -321,14 +318,14 @@ zBitVec::zBitVec(const char* tokens, i32 minSize) : zErrHandling(&zBitVec::ceh) 
                 rangeEnd = rangeEnd * 10 + (*q - '0');
                 ++q;
             }
-            if (static_cast<u32>(v) > static_cast<u32>(rangeEnd)) {
-                i32 t = v;
+            if (v > rangeEnd) {
+                u32 t = v;
                 v = rangeEnd;
                 rangeEnd = t;
             }
-            for (++v; static_cast<u32>(v) <= static_cast<u32>(rangeEnd); ++v) {
+            for (++v; v <= rangeEnd; ++v) {
                 u32* band = body();
-                band[static_cast<u32>(v) >> BITARRAY_WORD_SHIFT] |= 1u << (v & BITARRAY_BIT_MASK);
+                band[v >> BITARRAY_WORD_SHIFT] |= 1u << (v & BITARRAY_BIT_MASK);
             }
             if (*q == 0) {
                 break;
@@ -351,8 +348,8 @@ badchar: {
 }
 
 RVA(0x0016d710, 0x76)
-zBitVec::zBitVec() : zErrHandling(&zBitVec::ceh) {
-    if (!SetSize(g_defaultProjActSize)) {
+zBitSet::zBitSet() : zErrHandling(&zBitSet::ceh) {
+    if (!fixup(defcap)) {
         handle(_nomem, 0xc);
     }
 }
@@ -360,19 +357,18 @@ zBitVec::zBitVec() : zErrHandling(&zBitVec::ceh) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0016d790, 0xb1)
-zBitVec::zBitVec(i32 idx, i32 sizehint) : zErrHandling(&zBitVec::ceh) {
-    u32 n = static_cast<u32>(sizehint);
+zBitSet::zBitSet(u32 idx, u32 sizehint) : zErrHandling(&zBitSet::ceh) {
+    u32 n = sizehint;
     if (n == 0) {
-        n = static_cast<u32>(g_defaultProjActSize);
+        n = defcap;
     }
-    if (static_cast<u32>(idx) >= n) {
-        n = static_cast<u32>(idx) + 1;
+    if (idx >= n) {
+        n = idx + 1;
     }
-    if (!SetSize(static_cast<i32>(n))) {
+    if (!fixup(n)) {
         handle(_nomem, 0xc);
     } else {
-        u32* base = (static_cast<u32>(m_capacity) > 0x20) ? m_words : &m_inline;
-        u32* slot = base + (static_cast<u32>(idx) >> BITARRAY_WORD_SHIFT);
+        u32* slot = body() + (idx >> BITARRAY_WORD_SHIFT);
         *slot |= 1u << (idx & BITARRAY_BIT_MASK);
     }
 }
@@ -637,22 +633,19 @@ __declspec(naked) unsigned long __caller_ip() {
 }
 
 RVA(0x0016e100, 0x7f)
-i32 zBitVec::SetSize(i32 nbits) {
-    u32 n = static_cast<u32>(nbits);
-    if (n > 0x20) {
-        i32 nwords = static_cast<i32>((n >> BITARRAY_WORD_SHIFT) + ((n & BITARRAY_BIT_MASK) != 0));
-        m_capacity = nwords;
-        u32* band = static_cast<u32*>(malloc(nwords * 4));
-        m_words = band;
-        if (!band) {
+i32 zBitSet::fixup(u32 nbits) {
+    if (nbits > BITARRAY_WORD_BITS) {
+        m_capacity = (nbits >> BITARRAY_WORD_SHIFT) + ((nbits & BITARRAY_BIT_MASK) != 0);
+        m_words = static_cast<u32*>(malloc(m_capacity * sizeof(*m_words)));
+        if (!m_words) {
             return 0;
         }
-        memset(band, 0, m_capacity << 2);
-        m_capacity = m_capacity << 5;
+        memset(m_words, 0, m_capacity * sizeof(*m_words));
+        m_capacity *= BITARRAY_WORD_BITS;
         return 1;
     }
-    m_words = NULL;
-    m_capacity = 0x20;
+    m_inline = 0;
+    m_capacity = BITARRAY_WORD_BITS;
     return 1;
 }
 

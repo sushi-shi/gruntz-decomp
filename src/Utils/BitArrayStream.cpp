@@ -2,19 +2,19 @@
 
 #include <rva.h>
 
-#include <ZTools/BitVec.h>
+#include <ZTools/BitSet.h>
 
 #include <ctype.h>
 #include <iostream.h>
 
 RVA(0x00193080, 0xb5)
-ostream& operator<<(ostream& accum, const zBitVec& bits) {
+ostream& operator<<(ostream& accum, const zBitSet& bits) {
     if (accum.opfx()) {
         long saved = accum.flags();
         accum << '[';
         i32 first = 1;
-        for (u32 i = 0; i < static_cast<u32>(bits.m_capacity); i++) {
-            if (bits.GetBit(i)) {
+        for (u32 i = 0; i < bits.m_capacity; i++) {
+            if (bits(i)) {
                 if (!first) {
                     accum << ' ';
                 }
@@ -30,7 +30,7 @@ ostream& operator<<(ostream& accum, const zBitVec& bits) {
 }
 
 RVA(0x00193140, 0x1fa)
-istream& operator>>(istream& accum, zBitVec& bits) {
+istream& operator>>(istream& accum, zBitSet& bits) {
     if (accum.ipfx(0)) {
         i32 bit;
         char ch;
@@ -42,7 +42,7 @@ istream& operator>>(istream& accum, zBitVec& bits) {
             accum.putback(ch);
             if (isdigit(ch)) {
                 accum >> bit;
-                bits.Set(bit);
+                bits += bit;
             } else {
                 accum.clear(accum.rdstate() | ios::failbit);
             }
@@ -62,7 +62,7 @@ istream& operator>>(istream& accum, zBitVec& bits) {
             if (bit == -1) {
                 return accum;
             }
-            bits.Set(bit);
+            bits += bit;
 
             accum >> ch;
             if (!accum) {

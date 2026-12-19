@@ -21,7 +21,7 @@
 #include <Gruntz/UserLogic.h>
 #include <Image/ImageSet.h>
 #include <Io/FileMem.h>
-#include <ZTools/BitVec.h>
+#include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 
 RVA_DYNINIT(0x00008040, 0xa, CActRegPool<CActionArea>::s_table)
