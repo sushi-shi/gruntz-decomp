@@ -97,6 +97,25 @@ class PoolExtentTests(unittest.TestCase):
         self.assertEqual([(r["rva"], r["size"]) for r in rows],
                          [(FLOAT_RVA, 4), (DOUBLE_RVA, 8)])
 
+    def test_header_static_anchor_requires_the_emitting_object_and_field(self):
+        # Load a float and read cell + 4 before returning.
+        code = b"\xd9\x05" + bytes(4) + b"\x8b\x0d" + struct.pack("<I", 4) + b"\xc3"
+        obj = PoolObject(code, padding=b"", double=False)
+        obj.relocations[8] = ("_s_cell$S733", manifest.COFF_DIR32)
+        copies = [binding("_s_cell$S18", 0x2100, 12, "data_compgen", "other"),
+                  binding("?s_cell_002200@@3UCell@@A", 0x2200, 12, "data_compgen")]
+        for dst, valid in ((0x2204, True), (0x2200, False), (0x2104, False)):
+            with self.subTest(dst=dst):
+                raw = bytearray(code)
+                struct.pack_into("<I", raw, 2, PoolImage.image_base + FLOAT_RVA)
+                struct.pack_into("<I", raw, 8, PoolImage.image_base + dst)
+                rows, _ = self.pool_rows([("example", obj)], PoolImage(raw), copies)
+                self.assertEqual([r["rva"] for r in rows], [FLOAT_RVA] if valid else [])
+        copies.append(binding("_s_cell$S88", 0x2100, 12, "data_compgen"))
+        struct.pack_into("<I", raw, 8, PoolImage.image_base + 0x2204)
+        rows, _ = self.pool_rows([("example", obj)], PoolImage(raw), copies)
+        self.assertEqual(rows, [])
+
     def test_stranded_pin_claims_literal_size(self):
         pin = binding(f"$T{FLOAT_RVA}", FLOAT_RVA, 4, "src_data_compgen")
         rows, _withheld = self.pool_rows(pins=[pin], functions=False)

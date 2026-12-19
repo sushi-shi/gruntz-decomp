@@ -18,7 +18,7 @@ import struct
 import sys
 
 from gruntz import manifest
-from gruntz.compare.canonicalize import CoffObject, DELINKED_STATIC_COPY, DIR32, MEM_EXECUTE
+from gruntz.compare.canonicalize import CoffObject, DIR32, MEM_EXECUTE
 from gruntz.core import msvc_names
 from gruntz.core.paths import BUILD
 from gruntz.sema.gaps import XC_END, XC_START
@@ -39,8 +39,7 @@ class Initializer:
 
 
 def _identity(name: str) -> str:
-    match = DELINKED_STATIC_COPY.fullmatch(name)
-    return f"_{match['stem']}$S" if match else msvc_names.mask(name)
+    return msvc_names.static_key(name) or msvc_names.mask(name)
 
 
 def _stores(data: bytes) -> tuple[bytes, tuple[int, ...]] | None:

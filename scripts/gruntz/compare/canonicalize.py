@@ -55,11 +55,6 @@ from gruntz.delink import eh_band
 SYMBOL_SIZE = 18
 VOLATILE_SG = re.compile(r"^\$SG[0-9]+$")
 VOLATILE_T = re.compile(r"^\$T[0-9]+$")
-# The trailing ordinal is optional: cl's own object carries its per-object
-# CodeView counter, while the delinked target carries the canonical spelling
-# the Model binds (bare `$S`, or `$S<rva>` where several units share a name).
-# Both are the same family and must reach the same content-addressed name.
-NAMED_STATIC = re.compile(r"^.+\$S[0-9]*$")
 # EVERY `$S<n>` counter in the name is volatile, not just the trailing one, and so
 # is a function-local static's lexical-scope number - see core.msvc_names, which
 # owns the masking both this normalizer and the labelling side apply:
@@ -75,16 +70,6 @@ NAMED_STATIC = re.compile(r"^.+\$S[0-9]*$")
 # relocation records, so this is not a source-label authority and an `_$E<n>`
 # RVA_COMPGEN claim is forbidden.
 VOLATILE_E = re.compile(r"^_?\$E[0-9]+$")
-# A delinker-enrolled per-TU copy of a header static (config/retail/data_compgen.tsv):
-# the copies share one source name, so the manifest disambiguates each with its
-# retail RVA (`?s_gruntDirEast_245168@@3UGruntDirectionCell@@A`). cl spells the
-# same object `_s_gruntDirEast$S<n>` - the volatile-ordinal form this module
-# already content-addresses - so the enrolled spelling is rewritten onto that
-# family (prefix `_s_gruntDirEast$S`) and the two sides pair by source identity.
-# The pattern is proven collision-free against every base obj: no cl output names
-# any symbol `?s_<name>_<hex>@@3<type>A`.
-DELINKED_STATIC_COPY = re.compile(
-    r"^\?(?P<stem>s_\w+?)_[0-9a-f]{5,7}@@3.+A$")
 MSVC_CTOR = re.compile(r"^\?\?0(?P<class_name>[^@]+)@@")
 MSVC_DTOR = re.compile(r"^\?\?1(?P<class_name>[^@]+)@@")
 
@@ -534,11 +519,9 @@ def _family(name: str) -> tuple[str, str | None] | None:
         return "t", None
     if VOLATILE_E.fullmatch(name):
         return "e", None
-    if NAMED_STATIC.fullmatch(name):
-        return "named", msvc_names.mask(name)
-    match = DELINKED_STATIC_COPY.fullmatch(name)
-    if match:
-        return "named", f"_{match.group('stem')}$S"
+    key = msvc_names.static_key(name)
+    if key is not None:
+        return "named", key
     return None
 
 

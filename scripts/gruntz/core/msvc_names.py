@@ -82,6 +82,20 @@ def mask(name: str) -> str:
         CANONICAL_SCOPE, STATIC_ORDINAL.sub("$S", anonymous_namespaces(name)))
 
 
+# VC5 appends a per-object counter. The model may keep the bare suffix
+# or identify a header copy by its retail address in the source spelling.
+_NAMED_STATIC = re.compile(r"^.+\$S[0-9]*$")
+_DELINKED_STATIC_COPY = re.compile(r"^\?(?P<stem>s_\w+?)_[0-9a-f]{5,7}@@3.+A$")
+
+
+def static_key(name: str) -> str | None:
+    """Match the two spellings of a private datum within its emitting object."""
+    if _NAMED_STATIC.fullmatch(name):
+        return mask(name)
+    match = _DELINKED_STATIC_COPY.fullmatch(name)
+    return f"_{match['stem']}$S" if match else None
+
+
 def func(name: str, *, decorated: bool = False) -> str:
     """cl 5.0's spelling for a clang-proposed FUNCTION name."""
     out = ARRAY_STORAGE.sub(r"@@\1P", name)

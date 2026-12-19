@@ -729,6 +729,9 @@ def fp_pool_rows(model: Model, base_dir=BASE_DIR):
     # symbol (cl's CodeView counter intact) meets the Model's canonical one.
     from gruntz.delink.pdb_synth import UNIT_CHANNELS
     known, fn_extent = {}, {}
+    # A header static has the same masked name in every object. Its
+    # address can corroborate an FP reference only within the right copy.
+    private = defaultdict(lambda: defaultdict(set))
     for b in model.functions:
         if b.channel in UNIT_CHANNELS and b.name:
             known[msvc_names.mask(b.name)] = b.rva
@@ -737,7 +740,11 @@ def fp_pool_rows(model: Model, base_dir=BASE_DIR):
     for b in model.data:
         if not b.channel or not b.name:
             continue
-        known.setdefault(msvc_names.mask(b.name), b.rva)
+        key = msvc_names.static_key(b.name)
+        if key is not None and b.unit:
+            private[key][b.unit].add(b.rva)
+        else:
+            known.setdefault(msvc_names.mask(b.name), b.rva)
         if b.channel in ("data_compgen", "src_data_compgen") \
                 and FP_POOL_NAME.fullmatch(b.name):
             pins[b.unit].append((b.rva, b.size))
@@ -810,7 +817,13 @@ def fp_pool_rows(model: Model, base_dir=BASE_DIR):
                         # Its COFF addend is not a second pool identity.
                         found.append((sym, value - addend, target - rva, addend))
                         continue
-                    anchor = known.get(msvc_names.mask(sym))
+                    key = msvc_names.static_key(sym) or msvc_names.mask(sym)
+                    if key in private:
+                        if private[key].get(stem) != {value - addend}:
+                            corroborated = False
+                            break
+                        continue
+                    anchor = known.get(key)
                     if anchor is None:      # not ours to check
                         continue
                     if value != anchor + addend:
