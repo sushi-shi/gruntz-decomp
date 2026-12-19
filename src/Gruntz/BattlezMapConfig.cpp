@@ -2194,129 +2194,114 @@ inline void CBattlezAiController::SetClaimTarget(i32 col, i32 row) {
     g_battlezClaimTargetRow = row;
 }
 
+static inline b32 CanClaimDiagonal(const CMapMgr* grid, i32 x, i32 y) {
+    return static_cast<u32>(x) < grid->GetWidth() && static_cast<u32>(y) < grid->GetHeight()
+           && grid->IsClaimCandidate(x, y);
+}
+
+// @early-stop
 RVA(0x0002d800, 0x605)
 void CBattlezAiController::ClaimTilesAround(CGrunt* unit, i32 col, i32 row, i32 requireUnoccupied) {
     if (g_battlezClaimSearchActive == false) {
         return;
     }
-    i32 word = m_tileGrid->CellFlagsAtUnchecked(col, row);
-    if (word & IDX(CELL_FLAG_HIDDEN_POWERUP)) {
-        CPtrList list(10);
+    const MapCellFlags blocked = CELL_FLAG_SOLID | CELL_FLAG_SPECIAL | CELL_FLAG_GAUNTLET_BRICK;
+    i32 flags = m_tileGrid->m_rows[row][col].m_flags;
+    if (flags & IDX(CELL_FLAG_HIDDEN_POWERUP)) {
+        CPtrList powerupPath(10);
         Coord start = ScreenTile(unit);
-        if ((m_tileGrid)
-                ->FindPathWithEndpointOverrides(start.m_x, start.m_y, col, row, &list, 1, 0x4903, 0)
+        if (m_tileGrid->FindPathWithEndpointOverrides(
+                start.m_x,
+                start.m_y,
+                col,
+                row,
+                &powerupPath,
+                1,
+                IDX(blocked | CELL_FLAG_WATER | CELL_FLAG_SINK_HAZARD),
+                0
+            )
             != 0) {
             SetClaimTarget(col, row);
-            RecycleCoordList(list);
+            RecycleCoordList(powerupPath);
             return;
         }
     }
-    if (word & IDX(CELL_FLAG_GAUNTLET_BRICK)) {
-        CBrickStack* cell = m_tileTriggers->FindBrickStackAt(col, row);
+    if (flags & IDX(CELL_FLAG_GAUNTLET_BRICK)) {
+        CBrickStack* stack = m_tileTriggers->FindBrickStackAt(col, row);
         if (requireUnoccupied != 0) {
-            if (cell != NULL && cell->IsRevealedToPlayer(m_playerIndex) == 0) {
-                CPtrList list2(10);
+            if (stack != NULL && stack->IsRevealedToPlayer(m_playerIndex) == 0) {
+                CPtrList hiddenPath(10);
                 Coord start = ScreenTile(unit);
-                if ((m_tileGrid)
-                        ->FindPathWithEndpointOverrides(
-                            start.m_x,
-                            start.m_y,
-                            col,
-                            row,
-                            &list2,
-                            1,
-                            0x4003,
-                            0
-                        )
+                if (m_tileGrid->FindPathWithEndpointOverrides(
+                        start.m_x,
+                        start.m_y,
+                        col,
+                        row,
+                        &hiddenPath,
+                        1,
+                        IDX(blocked),
+                        0
+                    )
                     != 0) {
                     SetClaimTarget(col, row);
-                    RecycleCoordList(list2);
+                    RecycleCoordList(hiddenPath);
                 }
             }
-        } else if (cell != NULL) {
-            if (cell->IsClaimCandidate(m_playerIndex) != 0) {
-                CPtrList list3(10);
+        } else if (stack != NULL) {
+            if (stack->IsClaimCandidate(m_playerIndex) != 0) {
+                CPtrList brickPath(10);
                 Coord start = ScreenTile(unit);
-                if ((m_tileGrid)
-                        ->FindPathWithEndpointOverrides(
-                            start.m_x,
-                            start.m_y,
-                            col,
-                            row,
-                            &list3,
-                            1,
-                            0x4003,
-                            0
-                        )
+                if (m_tileGrid->FindPathWithEndpointOverrides(
+                        start.m_x,
+                        start.m_y,
+                        col,
+                        row,
+                        &brickPath,
+                        1,
+                        IDX(blocked),
+                        0
+                    )
                     != 0) {
-                    if (!list3.IsEmpty()) {
+                    if (!brickPath.IsEmpty()) {
                         SetClaimTarget(col, row);
-                        RecycleCoordList(list3);
+                        RecycleCoordList(brickPath);
                     }
                 }
             }
         }
     }
 
-    m_tileGrid->CellFlagsAtUnchecked(col, row) |= IDX(CELL_FLAG_CLAIM_VISITED);
-    i32 cm = col - 1;
-    i32 cp = col + 1;
-    i32 rm = row - 1;
-    i32 rp = row + 1;
-    CMapMgr* b;
+    m_tileGrid->m_rows[row][col].m_flags |= IDX(CELL_FLAG_CLAIM_VISITED);
 
-    b = m_tileGrid;
-    if (static_cast<u32>(cm) < static_cast<u32>(b->m_width)) {
-        if (b->IsClaimCandidate(cm, row)) {
-            ClaimTilesAround(unit, cm, row, requireUnoccupied);
-        }
+    i32 left = col - 1;
+    i32 right = col + 1;
+    i32 above = row - 1;
+    i32 below = row + 1;
+    if (static_cast<u32>(left) < m_tileGrid->m_width && m_tileGrid->IsClaimCandidate(left, row)) {
+        ClaimTilesAround(unit, left, row, requireUnoccupied);
     }
-    b = m_tileGrid;
-    if (static_cast<u32>(cp) < static_cast<u32>(b->m_width)) {
-        if (b->IsClaimCandidate(cp, row)) {
-            ClaimTilesAround(unit, cp, row, requireUnoccupied);
-        }
+    if (static_cast<u32>(right) < m_tileGrid->m_width && m_tileGrid->IsClaimCandidate(right, row)) {
+        ClaimTilesAround(unit, right, row, requireUnoccupied);
     }
-    b = m_tileGrid;
-    if (static_cast<u32>(rm) < static_cast<u32>(b->m_width)) {
-        if (b->IsClaimCandidate(col, rm)) {
-            ClaimTilesAround(unit, col, rm, requireUnoccupied);
-        }
+    // The two vertical neighbors also use the grid width.
+    if (static_cast<u32>(above) < m_tileGrid->m_width && m_tileGrid->IsClaimCandidate(col, above)) {
+        ClaimTilesAround(unit, col, above, requireUnoccupied);
     }
-    b = m_tileGrid;
-    if (static_cast<u32>(rp) < static_cast<u32>(b->m_width)) {
-        if (b->IsClaimCandidate(col, rp)) {
-            ClaimTilesAround(unit, col, rp, requireUnoccupied);
-        }
+    if (static_cast<u32>(below) < m_tileGrid->m_width && m_tileGrid->IsClaimCandidate(col, below)) {
+        ClaimTilesAround(unit, col, below, requireUnoccupied);
     }
-    b = m_tileGrid;
-    if (static_cast<u32>(cp) < static_cast<u32>(b->m_width)
-        && static_cast<u32>(rm) < static_cast<u32>(b->m_height)) {
-        if (b->IsClaimCandidate(cp, rm)) {
-            ClaimTilesAround(unit, cp, rm, requireUnoccupied);
-        }
+    if (CanClaimDiagonal(m_tileGrid, right, above)) {
+        ClaimTilesAround(unit, right, above, requireUnoccupied);
     }
-    b = m_tileGrid;
-    if (static_cast<u32>(cp) < static_cast<u32>(b->m_width)
-        && static_cast<u32>(rp) < static_cast<u32>(b->m_height)) {
-        if (b->IsClaimCandidate(cp, rp)) {
-            ClaimTilesAround(unit, cp, rp, requireUnoccupied);
-        }
+    if (CanClaimDiagonal(m_tileGrid, right, below)) {
+        ClaimTilesAround(unit, right, below, requireUnoccupied);
     }
-    b = m_tileGrid;
-    if (static_cast<u32>(cm) < static_cast<u32>(b->m_width)
-        && static_cast<u32>(rp) < static_cast<u32>(b->m_height)) {
-        if (b->IsClaimCandidate(cm, rp)) {
-            ClaimTilesAround(unit, cm, rp, requireUnoccupied);
-        }
+    if (CanClaimDiagonal(m_tileGrid, left, below)) {
+        ClaimTilesAround(unit, left, below, requireUnoccupied);
     }
 
-    b = m_tileGrid;
-    if (static_cast<u32>(cm) < static_cast<u32>(b->m_width)
-        && static_cast<u32>(rm) < static_cast<u32>(b->m_height)) {
-        if (b->IsClaimCandidate(cm, rm)) {
-            ClaimTilesAround(unit, cm, rm, requireUnoccupied);
-        }
+    if (CanClaimDiagonal(m_tileGrid, left, above)) {
+        ClaimTilesAround(unit, left, above, requireUnoccupied);
     }
 }
 
@@ -2798,6 +2783,18 @@ i32 CBattlezAiController::ChooseIdleBehavior(CGrunt* unit) {
     }
 }
 
+static inline void AdoptBattlezRoute(CGrunt* unit, CPtrList& path) {
+    unit->RecycleCoords();
+    POSITION pos = path.GetHeadPosition();
+    while (pos != NULL) {
+        Coord* step = static_cast<Coord*>(path.GetNext(pos));
+        if (step != NULL) {
+            unit->AddTailCoord(step);
+        }
+    }
+    path.RemoveAll();
+}
+
 RVA(0x000300c0, 0x190)
 i32 CBattlezAiController::RouteUnitTo(
     CGrunt* unit,
@@ -2808,47 +2805,37 @@ i32 CBattlezAiController::RouteUnitTo(
     i32 clearEndpointFlags
 ) {
     CPtrList list(10);
-    CGameObject* lvl = unit->GetSpriteObject();
-    i32 screenX = lvl->m_screenX;
-    if (unit->GetScreenTileX() != goalCol || unit->GetScreenTileY() != goalRow) {
-        if ((m_tileGrid)
-                ->FindPathWithEndpointOverrides(
-                    screenX >> TILE_SHIFT_PX,
-                    lvl->m_screenY >> TILE_SHIFT_PX,
-                    goalCol,
-                    goalRow,
-                    &list,
-                    clearEndpointFlags,
-                    blockedMask,
-                    passableMask
-                )
-            != 0) {
-            if (!list.IsEmpty()) {
-                RECYCLE_HEAD_COORD(list)
-                if (!list.IsEmpty()) {
-                    unit->RecycleCoords();
-
-                    POSITION pp = list.GetHeadPosition();
-                    while (pp != NULL) {
-                        Coord* cur = static_cast<Coord*>(list.GetNext(pp));
-                        if (cur != NULL) {
-                            unit->AddTailCoord(cur);
-                        }
-                    }
-                    list.RemoveAll();
-                    Coord* tail = unit->GetTailCoord();
-                    i32 tailX = tail->m_x;
-                    i32 tailY = tail->m_y;
-                    unit->SetEntrancePx(
-                        (tailX << TILE_SHIFT_PX) + TILE_HALF_PX,
-                        (tailY << TILE_SHIFT_PX) + TILE_HALF_PX
-                    );
-                    return 1;
-                }
-            }
-        }
+    CGameObject* sprite = unit->GetSpriteObject();
+    i32 screenX = sprite->m_screenX;
+    if (unit->GetScreenTileX() == goalCol && unit->GetScreenTileY() == goalRow) {
+        return 0;
     }
-    return 0;
+    if (m_tileGrid->FindPathWithEndpointOverrides(
+            screenX >> TILE_SHIFT_PX,
+            sprite->m_screenY >> TILE_SHIFT_PX,
+            goalCol,
+            goalRow,
+            &list,
+            clearEndpointFlags,
+            blockedMask,
+            passableMask
+        ) == 0
+        || list.IsEmpty()) {
+        return 0;
+    }
+    RECYCLE_HEAD_COORD(list)
+    if (list.IsEmpty()) {
+        return 0;
+    }
+    AdoptBattlezRoute(unit, list);
+    Coord destination = *unit->GetTailCoord();
+    SET_TILE_CENTER_PIXEL_PAIR(
+        unit->m_entrancePx.m_x,
+        unit->m_entrancePx.m_y,
+        destination.m_x,
+        destination.m_y
+    )
+    return 1;
 }
 
 // @dead-code
@@ -2861,73 +2848,47 @@ i32 CBattlezAiController::RouteUnitToGoal(
     i32 passableMask
 ) {
     CPtrList list(10);
-    Coord cur;
-    POSITION n;
-    Coord* head;
-    POSITION qp;
-
-    if (unit->ScanCell().m_x == goal.m_x) {
-        if (unit->ScanCell().m_y == goal.m_y) {
-            goto fail;
+    if (unit->ScanCell().m_x != goal.m_x || unit->ScanCell().m_y != goal.m_y) {
+        POSITION next = unit->CoordHead();
+        while (next != NULL) {
+            Coord* coord = unit->GetNextCoord(next);
+            if (coord != NULL && *coord == goal) {
+                break;
+            }
         }
-    }
 
-    n = unit->CoordHead();
-    while (n != NULL) {
-        Coord* coord = unit->GetNextCoord(n);
-        if (coord != NULL && *coord == goal) {
-            break;
-        }
-    }
-
-    cur = ScreenTile(unit);
-    if ((m_tileGrid)
-            ->FindPathWithEndpointOverrides(
-                cur.m_x,
-                cur.m_y,
+        Coord start = ScreenTile(unit);
+        if (m_tileGrid->FindPathWithEndpointOverrides(
+                start.m_x,
+                start.m_y,
                 goal.m_x,
                 goal.m_y,
                 &list,
                 0,
                 blockedMask,
                 passableMask
-            )
-        == 0) {
-        goto fail;
-    }
-    if (list.IsEmpty()) {
-        goto fail;
-    }
-    head = static_cast<Coord*>(list.RemoveHead());
-    if (head != NULL) {
-        g_coordPool.Push(head);
-    }
-    if (!list.IsEmpty()) {
-        if (n != NULL) {
-            POSITION h = unit->CoordHead();
-            if (h != NULL) {
-                do {
-                    CPtrList* listPayload = unit->GetCoordList();
-                    if (listPayload != NULL) {
-                        g_coordPool.Push(listPayload);
+            ) != 0
+            && !list.IsEmpty()) {
+            RECYCLE_HEAD_COORD(list)
+            if (!list.IsEmpty()) {
+                if (next != NULL) {
+                    POSITION head = unit->CoordHead();
+                    if (head != NULL) {
+                        // Retail pushes the list itself and never advances the head.
+                        do {
+                            CPtrList* listPayload = unit->GetCoordList();
+                            if (listPayload != NULL) {
+                                g_coordPool.Push(listPayload);
+                            }
+                        } while (head != next);
                     }
-                } while (h != n);
+                }
+
+                AdoptBattlezRoute(unit, list);
+                return 1;
             }
         }
-
-        unit->RecycleCoords();
-
-        qp = list.GetHeadPosition();
-        while (qp != NULL) {
-            Coord* cur5 = static_cast<Coord*>(list.GetNext(qp));
-            if (cur5 != NULL) {
-                unit->AddTailCoord(cur5);
-            }
-        }
-        list.RemoveAll();
-        return 1;
     }
-fail:
     return 0;
 }
 
@@ -2940,37 +2901,33 @@ i32 CBattlezAiController::PathCrossesMarkedTile(CGrunt* unit) {
     if (node == NULL) {
         return 0;
     }
-    BrickzCell** rows = ((m_tileGrid)->m_rows);
+    BrickzCell** rows = m_tileGrid->m_rows;
     while (node != NULL) {
         Coord* c = unit->GetNextCoord(node);
         i32 y = c->m_y;
         i32 x = c->m_x;
-        if (rows[y][x].m_flags & 4) {
+        if (rows[y][x].m_flags & IDX(CELL_FLAG_SWITCH)) {
             return 1;
         }
     }
     return 0;
 }
 
-// @early-stop
 RVA(0x000305b0, 0x121)
 i32 CBattlezAiController::IsCoordOccupied(CGrunt* selfUnit, i32 qx, i32 qy) {
-    i32 i = 0;
     CGrunt** units = m_triggerMgr->PlayerUnits(m_playerIndex);
+    i32 i = 0;
     for (;;) {
         CGrunt* unit = *units;
         if (unit != NULL && unit != selfUnit && unit->GetBattlezTask() != BZTASK_SEEK_SWITCH) {
-
             if (!unit->CoordsEmpty()) {
                 POSITION node = unit->CoordHead();
                 if (node != NULL) {
                     CMapMgr* board = m_tileGrid;
                     for (;;) {
-                        Coord* c = unit->GetNextCoord(node);
-                        i32 x = c->m_x;
-                        i32 y = c->m_y;
-                        i32 tile = board->CellFlagsAt(x, y);
-                        if ((tile & 4) && x == qx && y == qy) {
+                        Coord cell = *unit->GetNextCoord(node);
+                        i32 tile = board->CellFlagsAt(cell.m_x, cell.m_y);
+                        if ((tile & IDX(CELL_FLAG_SWITCH)) && cell.m_x == qx && cell.m_y == qy) {
                             return 1;
                         }
                         if (node == NULL) {
@@ -2979,9 +2936,8 @@ i32 CBattlezAiController::IsCoordOccupied(CGrunt* selfUnit, i32 qx, i32 qy) {
                     }
                 }
             }
-            i32 entranceX = unit->m_entrancePx.m_x >> TILE_SHIFT_PX;
-            i32 entranceY = unit->m_entrancePx.m_y >> TILE_SHIFT_PX;
-            if (entranceX == qx && entranceY == qy) {
+            Coord entrance = ScreenTile(unit->EntrancePx());
+            if (entrance.m_x == qx && entrance.m_y == qy) {
                 return 1;
             }
             Coord current = ScreenTile(unit);
@@ -3007,43 +2963,43 @@ i32 CBattlezAiController::ClaimCellFromRow(i32 targetPlayer, i32 targetUnit, i32
     if (targetPlayer == m_playerIndex) {
         return 1;
     }
-    CGrunt* src = m_triggerMgr->UnitAt(targetPlayer, targetUnit);
-    if (src == NULL) {
+    CGrunt* intruder = m_triggerMgr->UnitAt(targetPlayer, targetUnit);
+    if (intruder == NULL) {
         return 0;
     }
-    if (src->GetPowerupType() == GRUNT_GHOST) {
+    if (intruder->GetPowerupType() == GRUNT_GHOST) {
         return 0;
     }
-    if (src->GetBattlezTask() == BZTASK_ADVANCE) {
-        if (src->ArrivalCell().m_x != m_playerIndex) {
+    if (intruder->GetBattlezTask() == BZTASK_ADVANCE) {
+        if (intruder->ArrivalCell().m_x != m_playerIndex) {
             return 0;
         }
     }
+    Coord target = {targetPlayer, targetUnit};
     for (i32 i = 0; i < TM_UNITS_PER_PLAYER; i++) {
-        CGrunt* u = m_triggerMgr->UnitAt(m_playerIndex, i);
-        if (u == NULL) {
+        CGrunt* unit = m_triggerMgr->UnitAt(m_playerIndex, i);
+        if (unit == NULL) {
             continue;
         }
-        b32 ok = true;
-        if (u->GetBattlezTask() == BZTASK_ASSIGNED_TARGET) {
-            Coord arrival = u->ArrivalCell();
-            if (arrival.m_x == targetPlayer && arrival.m_y == targetUnit) {
-                ok = false;
+        b32 assign = true;
+        if (unit->GetBattlezTask() == BZTASK_ASSIGNED_TARGET) {
+            Coord arrival = unit->ArrivalCell();
+            if (arrival == target) {
+                assign = false;
             }
         }
-        if (u->GetBattlezTask() == BZTASK_ASSIGNED_TARGET) {
-            Coord arrival = u->ArrivalCell();
-            if (!(arrival.m_x == targetPlayer && arrival.m_y == targetUnit)
-                && (GetRandom(2)) != 0) {
-                ok = false;
+        if (unit->GetBattlezTask() == BZTASK_ASSIGNED_TARGET) {
+            Coord arrival = unit->ArrivalCell();
+            if (arrival != target && GetRandom(2) != 0) {
+                assign = false;
             }
         }
-        if (ok == false) {
+        if (assign == false) {
             continue;
         }
-        Coord current = ScreenTile(u);
-        if (u->GetBattlezTask() == BZTASK_ADVANCE && u->GetBattlezTargetPlayerIndex() != -1) {
-            Coord marker = m_game->GetPlayer(u->GetBattlezTargetPlayerIndex())
+        Coord current = ScreenTile(unit);
+        if (unit->GetBattlezTask() == BZTASK_ADVANCE && unit->GetBattlezTargetPlayerIndex() != -1) {
+            Coord marker = m_game->GetPlayer(unit->GetBattlezTargetPlayerIndex())
                                .GetBattlezAiController()
                                ->GetBaseTile();
             i32 dx = marker.m_x - current.m_x;
@@ -3052,18 +3008,18 @@ i32 CBattlezAiController::ClaimCellFromRow(i32 targetPlayer, i32 targetUnit, i32
             dy = abs(dy);
 
             if (SquaredDistance(dx, dy) <= 0x19) {
-                ok = false;
+                assign = false;
             }
         }
-        if (ok == false) {
+        if (assign == false) {
             continue;
         }
-        u->m_arrivalCell.m_x = targetPlayer;
-        u->SetBattlezTask(BZTASK_ASSIGNED_TARGET);
-        u->m_arrivalCell.m_y = targetUnit;
-        u->SetAiState(AISTATE_ATTACK);
-        u->SetRouteBlockedMask(0xd87);
-        u->SetRoutePassableMask(0);
+        unit->m_arrivalCell.m_x = target.m_x;
+        unit->SetBattlezTask(BZTASK_ASSIGNED_TARGET);
+        unit->m_arrivalCell.m_y = target.m_y;
+        unit->SetAiState(AISTATE_ATTACK);
+        unit->SetRouteBlockedMask(0xd87);
+        unit->SetRoutePassableMask(0);
     }
     return 1;
 }
