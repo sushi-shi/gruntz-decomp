@@ -38,8 +38,8 @@ animationregistry	14	9
 aniplayer	4	2
 anirecord	10	10
 areamgr	58	55
-attract	17	10
-attractstate	32	31
+attract	17	14
+attractstate	32	32
 battlezdlgcolors	9	9
 battlezmapconfig	47	28
 battlezrepath	2	1
@@ -80,7 +80,7 @@ ddpalette	25	25
 ddrawptrcollections	10	9
 ddrawshadeblit	22	11
 ddrawsubmgr	88	80
-ddrawsubmgrpages	34	33
+ddrawsubmgrpages	34	34
 ddrawsurfacemgr	22	20
 ddrawsurfacepair	54	50
 ddrawworkerhost	5	5
@@ -221,7 +221,7 @@ menuitem	20	20
 menupage	47	47
 menusparkle	8	8
 menustate	18	18
-menutree	29	28
+menutree	29	29
 movinglogic	5	4
 multi	105	95
 multihelpdlg	5	5
@@ -472,11 +472,11 @@ attract	?FadeSineToBuffer@CState@@QAEHHHHH@Z	99.1304	99.1304	11	34286b6845f1	0xf
 attract	?HeaderRead@CState@@QAEHPAVCFileMemBase@@@Z	100.0000	100.0000	8	d29154a7c50d	0xfb1c0	100.0000	
 attract	?HeaderWrite@CState@@QAEHPAVCFileMemBase@@@Z	100.0000	100.0000	7	81f1cc332a3d	0xfaff0	100.0000	
 attract	?LoadAndPresentTitlePage@CState@@QAEHPBDHHHH@Z	100.0000	100.0000	4	8293548dde2d	0xfa350	100.0000	
-attract	?LoadPreviewImage@CPreviewState@@QAEHPADHHH@Z	99.6875	99.6875	11	de23b1ead607	0xfab90	99.6875	
-attract	?LoadTitlePage@CState@@QAEHPBDHHHHH@Z	99.8809	99.8809	8	7454f1f5df6b	0xfa1f0	99.8809	
+attract	?LoadPreviewImage@CPreviewState@@QAEHPADHHH@Z	100.0000	100.0000	12	e6848df30432	0xfab90	100.0000	
+attract	?LoadTitlePage@CState@@QAEHPBDHHHHH@Z	100.0000	100.0000	9	fc130c4a1886	0xfa1f0	100.0000	
 attract	?OnPaint@CState@@UAEHXZ	100.0000	100.0000	3	a5dbbb843747	0xfac70	100.0000	
-attract	?PresentTitlePage@CState@@QAEHPBDHHHH@Z	99.5238	99.5238	10	4c00b18af4cf	0xfa300	99.5238	
-attract	?RestoreGraphics@CState@@UAEHXZ	99.5403	99.5403	15	d87a8c5a6772	0xface0	99.5403	
+attract	?PresentTitlePage@CState@@QAEHPBDHHHH@Z	100.0000	100.0000	11	f3fa0fc89297	0xfa300	100.0000	
+attract	?RestoreGraphics@CState@@UAEHXZ	100.0000	100.0000	16	58f7dd16d520	0xface0	100.0000	
 attract	?SerializeHeader@CPlay@@QAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	4	c26d73be8dae	0xfafa0	100.0000	
 attract	?ShadeAndPresentScreen@CState@@QAEXH@Z	100.0000	100.0000	10	d50a933d87d6	0xfaec0	100.0000	
 attract	?ShadeBackBuffer@CState@@QAEHH@Z	100.0000	100.0000	11	50e8f2f1fde9	0xfaf50	100.0000	
@@ -499,7 +499,7 @@ attractstate	?OnLButtonDown@CAttract@@UAEHHHH@Z	100.0000	100.0000	4	6f7f1ee43879
 attractstate	?OnLButtonDown@CState@@UAEHHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c5b0	100.0000	
 attractstate	?OnLButtonUp@CState@@UAEHHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c5d0	100.0000	
 attractstate	?OnMouseMove@CState@@UAEHHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c670	100.0000	
-attractstate	?OnPaint@CAttract@@UAEHXZ	99.1667	99.1667	10	96945a2abaf7	0x147b0	99.1667	
+attractstate	?OnPaint@CAttract@@UAEHXZ	100.0000	100.0000	11	d5103bddddb8	0x147b0	100.0000	
 attractstate	?OnRButtonDblClk@CState@@UAEHHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c650	100.0000	
 attractstate	?OnRButtonDown@CState@@UAEHHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c610	100.0000	
 attractstate	?OnRButtonUp@CState@@UAEHHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c630	100.0000	
@@ -1039,9 +1039,9 @@ ddrawsubmgrpages	??_GCRenderSurface@@UAEPAXI@Z	100.0000	100.0000	1	cpp:99e296d91
 ddrawsubmgrpages	?BltDirtyChildrenEx@CDisplayBuffers@@QAEXXZ	100.0000	100.0000	5	f572c1fed9b8	0x158b70	100.0000	
 ddrawsubmgrpages	?ClearAllPages@CDisplayBuffers@@QAEXI@Z	100.0000	100.0000	7	be856c47a135	0x158d50	100.0000	
 ddrawsubmgrpages	?CopyBackToOverlay@CDisplayBuffers@@QAEHXZ	100.0000	100.0000	4	19155147db7b	0x158e90	100.0000	
-ddrawsubmgrpages	?CopyFrontToBackBuffers@CDisplayBuffers@@QAEHXZ	100.0000	100.0000	10	951cb3f2d4f4	0x158dc0	100.0000	
-ddrawsubmgrpages	?CopyFrontToOverlay@CDisplayBuffers@@QAEHXZ	97.3077	97.3077	5	a8b5a527d799	0x158e40	97.3077	
-ddrawsubmgrpages	?CopyFrontToSurface@CDisplayBuffers@@QAEHPAVCRenderBuffer@@@Z	100.0000	100.0000	5	99c62eac9dbd	0x158c70	100.0000	
+ddrawsubmgrpages	?CopyFrontToBackBuffers@CDisplayBuffers@@QAEHXZ	100.0000	100.0000	11	842260317f49	0x158dc0	100.0000	
+ddrawsubmgrpages	?CopyFrontToOverlay@CDisplayBuffers@@QAEHXZ	100.0000	100.0000	6	6c106be50ea0	0x158e40	100.0000	
+ddrawsubmgrpages	?CopyFrontToSurface@CDisplayBuffers@@QAEHPAVCRenderBuffer@@@Z	100.0000	100.0000	6	7135441daac3	0x158c70	100.0000	
 ddrawsubmgrpages	?CopyOverlayToBack@CDisplayBuffers@@QAEHXZ	100.0000	100.0000	4	0b247ac388cf	0x158ee0	100.0000	
 ddrawsubmgrpages	?CreateChildren@CDisplayBuffers@@UAEHHHW4ColorDepth@@H@Z	100.0000	100.0000	7	d10e3b526d38	0x1588f0	100.0000	
 ddrawsubmgrpages	?CreateOverlay@CDisplayBuffers@@QAEHHH@Z	100.0000	100.0000	6	c5d72a92102e	0x158cb0	100.0000	
@@ -1054,7 +1054,7 @@ ddrawsubmgrpages	?IsLoaded@CDDrawFrontSurface@@UAEHXZ	100.0000	100.0000	3	acb0cc
 ddrawsubmgrpages	?IsLoaded@CRenderBuffer@@UAEHXZ	100.0000	100.0000	3	fb5320a26de7	0x159090	100.0000	
 ddrawsubmgrpages	?IsLoaded@CRenderSurface@@UAEHXZ	100.0000	100.0000	3	4c3b52320deb	0x158f60	100.0000	
 ddrawsubmgrpages	?LoadPageImage@CDisplayBuffers@@QAEHPAUCRezItm@@W4DDrawPageKind@@@Z	100.0000	100.0000	4	cf699e7593cb	0x158b40	100.0000	
-ddrawsubmgrpages	?ResizePages@CDisplayBuffers@@QAEHHHW4ColorDepth@@@Z	100.0000	100.0000	4	777d5dd2c9b4	0x158bf0	100.0000	
+ddrawsubmgrpages	?ResizePages@CDisplayBuffers@@QAEHHHW4ColorDepth@@@Z	100.0000	100.0000	5	53bb25eec7ff	0x158bf0	100.0000	
 ddrawsubmgrpages	?ResolvePageImage@CDisplayBuffers@@QAEHPADW4DDrawPageKind@@@Z	100.0000	100.0000	2	dc1ad6f99967	0x158b10	100.0000	
 ddrawsubmgrpages	?RestoreLostSurfaces@CDisplayBuffers@@QAEHXZ	100.0000	100.0000	4	9f332d89c57d	0x158bc0	100.0000	
 ddrawsubmgrpages	?SetGeom@CRenderSurface@@UAEHHHW4ColorDepth@@@Z	100.0000	100.0000	1	b6188b391c3f	0x159020	100.0000	
@@ -3021,7 +3021,7 @@ menutree	?Configure@CMenuTree@@QAEHPAVCGameWorld@@PAUHWND__@@PAUtagRECT@@HHH@Z	1
 menutree	?ConfigureLeftCursorAnimation@CMenuTree@@QAEHPBDHH@Z	100.0000	100.0000	9	1b59211e7423	0x182df0	100.0000	
 menutree	?ConfigureRightCursorAnimation@CMenuTree@@QAEHPBDHH@Z	100.0000	100.0000	9	96a67587a54e	0x182e60	100.0000	
 menutree	?DrawActivePage@CMenuTree@@QAEHXZ	100.0000	100.0000	4	4cbced3708ec	0x182cb0	100.0000	
-menutree	?DrawFocusCursors@CMenuTree@@QAEHPAVCRenderBuffer@@PAVCMenuItem@@HH@Z	99.5077	99.5077	5	b7165faabc57	0x182f90	99.5077	
+menutree	?DrawFocusCursors@CMenuTree@@QAEHPAVCRenderBuffer@@PAVCMenuItem@@HH@Z	100.0000	100.0000	6	b1efc1bd960c	0x182f90	100.0000	
 menutree	?FindPage@CMenuTree@@QAEPAVCMenuPage@@PBD@Z	100.0000	100.0000	5	791cb50d0ae5	0x182be0	100.0000	
 menutree	?FocusItemAt@CMenuTree@@QAEHHH@Z	100.0000	100.0000	2	84bbe8190955	0x183170	100.0000	
 menutree	?MoveFocusDown@CMenuTree@@QAEHXZ	100.0000	100.0000	2	baa2996a95e5	0x182d40	100.0000	

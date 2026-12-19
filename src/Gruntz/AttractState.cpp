@@ -234,25 +234,22 @@ i32 CAttract::OnLButtonDown(i32, i32, i32) {
     return 1;
 }
 
-// @early-stop
 RVA(0x000147b0, 0x6a)
 i32 CAttract::OnPaint() {
     if (!IsActive()) {
         return 0;
     }
-    if (!m_world) {
+    if (!World()) {
         return 0;
     }
     if (!CState::OnPaint()) {
         return 0;
     }
 
-    if (ShowCursor(false) >= 0) {
-        do {
-        } while (ShowCursor(false) >= 0);
+    while (ShowCursor(false) >= 0) {
     }
-    World()->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
-    World()->GetDisplayBuffers()->CopyFrontToSurface(World()->GetDisplayBuffers()->GetBackBuffer());
+    m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
+    m_world->GetDisplayBuffers()->CopyFrontToSurface(m_world->GetDisplayBuffers()->GetBackBuffer());
     return 1;
 }
 

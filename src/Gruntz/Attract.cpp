@@ -43,7 +43,6 @@ b32 g_skipNextScreenShade = false;
 DATA(0x0024e35c)
 b32 g_skipNextRestoreMessage;
 
-// @early-stop
 RVA(0x000fa1f0, 0xc6)
 i32 CState::LoadTitlePage(
     const char* titleName,
@@ -79,9 +78,10 @@ i32 CState::LoadTitlePage(
         mode = DDRAW_PAGE_OVERLAY;
     }
 
-    if (World()->GetDisplayBuffers()->LoadPageImage(page, mode) == 0) {
+    CDisplayBuffers* buffers = m_world->GetDisplayBuffers();
+    if (buffers->LoadPageImage(page, mode) == 0) {
         if (useOverlay != false) {
-            if (World()->GetDisplayBuffers()->LoadPageImage(page, DDRAW_PAGE_BACK) == 0) {
+            if (m_world->GetDisplayBuffers()->LoadPageImage(page, DDRAW_PAGE_BACK) == 0) {
                 return 0;
             }
         }
@@ -89,7 +89,6 @@ i32 CState::LoadTitlePage(
     return 1;
 }
 
-// @early-stop
 RVA(0x000fa300, 0x3a)
 i32 CState::PresentTitlePage(
     const char* unusedTitleName,
@@ -112,7 +111,7 @@ i32 CState::PresentTitlePage(
     if (!m_stateResources) {
         return 0;
     }
-    World()->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
+    m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
     return 1;
 }
 
@@ -370,7 +369,6 @@ i32 CState::FadeSineToBlack(i32 intensityPercent, i32 durationMs, i32 leadMs) {
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
-// @early-stop
 RVA(0x000fab90, 0xaa)
 i32 CPreviewState::LoadPreviewImage(char* imageName, i32 present, i32 unused3, i32 unused4) {
     if (m_world == NULL) {
@@ -388,11 +386,12 @@ i32 CPreviewState::LoadPreviewImage(char* imageName, i32 present, i32 unused3, i
     if (imageResource == NULL) {
         return 0;
     }
-    if (World()->GetDisplayBuffers()->LoadPageImage(imageResource, DDRAW_PAGE_BACK) == 0) {
+    CDisplayBuffers* buffers = m_world->GetDisplayBuffers();
+    if (buffers->LoadPageImage(imageResource, DDRAW_PAGE_BACK) == 0) {
         return 0;
     }
     if (present != 0) {
-        World()->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
+        m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
     }
     return 1;
 }
@@ -411,7 +410,6 @@ i32 CState::OnPaint() {
     return 1;
 }
 
-// @early-stop
 RVA(0x000face0, 0x17c)
 i32 CState::RestoreGraphics() {
     if (m_world == NULL) {
@@ -432,7 +430,7 @@ i32 CState::RestoreGraphics() {
         rect.bottom = mode.cy;
         rect.left = 0;
         rect.top = 0;
-        DrawTextToFrontSurface(m_world, &text, &rect, 0x78, 1, 0xff, 0xff, 0, 1);
+        DrawTextToFrontSurface(World(), &text, &rect, 0x78, 1, 0xff, 0xff, 0, 1);
     }
     while (ShowCursor(false) >= 0)
         ;
@@ -441,7 +439,7 @@ i32 CState::RestoreGraphics() {
     if (path == NULL) {
         return 0;
     }
-    if (m_world->GetImageRegistry()->ReloadImageSetsFromTree(path, "GAME", "_") == -1) {
+    if (World()->GetImageRegistry()->ReloadImageSetsFromTree(path, "GAME", "_") == -1) {
         return 0;
     }
     m_cursorSavedSurfaceValid[0] = 0;

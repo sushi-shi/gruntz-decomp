@@ -147,6 +147,10 @@ i32 CDisplayBuffers::RestoreLostSurfaces() {
     return 1;
 }
 
+static inline b32 IsOverlayLoaded(CRenderBuffer* overlay) {
+    return overlay && overlay->IsLoaded();
+}
+
 RVA(0x00158bf0, 0x7f)
 i32 CDisplayBuffers::ResizePages(i32 w, i32 h, ColorDepth bpp) {
     CDDrawFrontSurface* p = m_frontSurface;
@@ -157,7 +161,7 @@ i32 CDisplayBuffers::ResizePages(i32 w, i32 h, ColorDepth bpp) {
         if (!m_backBuffer->SetGeom(w, h, bpp)) {
             return 0;
         }
-        if (m_overlayBuffer && m_overlayBuffer->IsLoaded()) {
+        if (IsOverlayLoaded(m_overlayBuffer)) {
             if (!m_overlayBuffer->SetGeom(w, h, bpp)) {
                 return 0;
             }
@@ -166,21 +170,25 @@ i32 CDisplayBuffers::ResizePages(i32 w, i32 h, ColorDepth bpp) {
     return 1;
 }
 
+static inline b32 CopyFrontSurface(CDDrawFrontSurface* front, CRenderBuffer* target) {
+    if (front == NULL) {
+        return false;
+    }
+    CDDSurface* source = front->GetSurface();
+    if (source == NULL) {
+        return false;
+    }
+    CDDSurface* dest = target->GetSurface();
+    if (dest == NULL) {
+        return false;
+    }
+    i32 result = dest->Blt(source);
+    return result == 0;
+}
+
 RVA(0x00158c70, 0x36)
 i32 CDisplayBuffers::CopyFrontToSurface(CRenderBuffer* dst) {
-    if (!m_frontSurface) {
-        return 0;
-    }
-    CDDSurface* s = m_frontSurface->GetSurface();
-    if (!s) {
-        return 0;
-    }
-    CDDSurface* d = dst->GetSurface();
-    if (!d) {
-        return 0;
-    }
-    i32 hr = d->Blt(s);
-    return hr == 0;
+    return CopyFrontSurface(m_frontSurface, dst);
 }
 
 RVA(0x00158cb0, 0x6a)
@@ -234,79 +242,21 @@ void CDisplayBuffers::ClearAllPages(u32 color) {
 
 RVA(0x00158dc0, 0x7d)
 i32 CDisplayBuffers::CopyFrontToBackBuffers() {
-    CDDrawFrontSurface* front = m_frontSurface;
-    CRenderBuffer* back = m_backBuffer;
-    b32 ok;
-    if (front == NULL) {
-        ok = false;
-    } else {
-        CDDSurface* frontBuffer = front->GetSurface();
-        if (frontBuffer == NULL) {
-            ok = false;
-        } else {
-            CDDSurface* backBuffer = back->GetSurface();
-            if (backBuffer == NULL) {
-                ok = false;
-            } else {
-                i32 hr = backBuffer->Blt(frontBuffer);
-                ok = (hr == 0);
-            }
-        }
-    }
+    b32 ok = CopyFrontSurface(m_frontSurface, m_backBuffer);
     if (ok
         && HAS(static_cast<DDrawSurfaceMgrFlags>(GetWorld()->m_flags), SURFACEMGR_TRIPLE_BUFFER)) {
         m_frontSurface->GetSurface()->Flip(NULL);
-        CRenderBuffer* a = m_backBuffer;
-        CDDrawFrontSurface* b = m_frontSurface;
-        if (b == NULL) {
-            return 0;
-        }
-        CDDSurface* bs = b->GetSurface();
-        if (bs == NULL) {
-            return 0;
-        }
-        CDDSurface* as = a->GetSurface();
-        if (as == NULL) {
-            return 0;
-        }
-        i32 hr2 = as->Blt(bs);
-        ok = (hr2 == 0);
+        ok = CopyFrontSurface(m_frontSurface, m_backBuffer);
     }
     return ok;
 }
 
-// @early-stop
 RVA(0x00158e40, 0x4c)
 i32 CDisplayBuffers::CopyFrontToOverlay() {
-    CRenderBuffer* a;
-    CDDrawFrontSurface* b;
-    CDDSurface* bs;
-    CDDSurface* as;
-    i32 hr;
-
-    if (!m_overlayBuffer) {
-        goto fail;
-    }
-    if (!m_overlayBuffer->IsLoaded()) {
-        goto fail;
-    }
-    a = m_overlayBuffer;
-    b = m_frontSurface;
-    if (!b) {
+    if (!IsOverlayLoaded(m_overlayBuffer)) {
         return 0;
     }
-    bs = b->GetSurface();
-    if (!bs) {
-        return 0;
-    }
-    as = a->GetSurface();
-    if (!as) {
-        return 0;
-    }
-    hr = as->Blt(bs);
-    return hr == 0;
-fail:
-    return 0;
+    return CopyFrontSurface(m_frontSurface, m_overlayBuffer);
 }
 
 RVA(0x00158e90, 0x47)

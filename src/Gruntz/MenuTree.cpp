@@ -258,30 +258,23 @@ i32 CMenuTree::UpdateCursorAnimations(i32 deltaMs) {
     return 1;
 }
 
-// @early-stop
 RVA(0x00182f90, 0x92)
-i32 CMenuTree::DrawFocusCursors(
-    CRenderBuffer* target,
-    CMenuItem* item,
-    i32 defaultCenterX,
-    i32 defaultCenterY
-) {
+i32 CMenuTree::DrawFocusCursors(CRenderBuffer* target, CMenuItem* item, i32 centerX, i32 centerY) {
     if (!item) {
         return 0;
     }
-    Coord itemCenter;
     if (item->m_fixedCenter.m_x != UNINIT_FILL) {
-        itemCenter = item->m_fixedCenter;
-    } else {
-        itemCenter.Set(defaultCenterX, defaultCenterY);
+        Coord fixedCenter = item->m_fixedCenter;
+        centerX = fixedCenter.m_x;
+        centerY = fixedCenter.m_y;
     }
     if (m_leftCursorFrame) {
-        i32 cursorX = -(item->GetFrameWidth() / 2) - m_leftCursorOffsetX + itemCenter.m_x;
-        m_leftCursorFrame->RenderFrame(target, cursorX, itemCenter.m_y, 0);
+        i32 cursorX = -(item->GetFrameWidth() / 2) - m_leftCursorOffsetX + centerX;
+        m_leftCursorFrame->RenderFrame(target, cursorX, centerY, 0);
     }
     if (m_rightCursorFrame) {
-        i32 cursorX = item->GetFrameWidth() / 2 + m_rightCursorOffsetX + itemCenter.m_x;
-        m_rightCursorFrame->RenderFrame(target, cursorX, itemCenter.m_y, 0);
+        i32 cursorX = item->GetFrameWidth() / 2 + m_rightCursorOffsetX + centerX;
+        m_rightCursorFrame->RenderFrame(target, cursorX, centerY, 0);
     }
     return 1;
 }
