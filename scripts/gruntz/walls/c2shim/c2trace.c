@@ -6,6 +6,7 @@
    code sits at fixed addresses); each hook re-executes the instructions it
    displaced and resumes, so the traced compile emits the same object.
    Without the variable the DLL only forwards.
+   GRUNTZ_C2_STACK also records stack slot membership and offsets.
    GRUNTZ_C2_REGISTERS also records local scratch-register assignments.
 
    GRUNTZ_C2_FORCE (tracing only) names a rule file that overrides chosen
@@ -409,6 +410,94 @@ static __declspec(naked) void hookBind(void)
     }
 }
 
+/* VC5 builds a stack slot table separately from register allocation.
+   The walk at 0x43f9f1 sees the sorted slots before C2 consumes their
+   sparse membership sets. ESP+1c holds the function, ESP+40 after saving
+   the registers and flags. The return site at 0x42b897 sees the assigned
+   offsets before the variable table is released. */
+static unsigned long g_resumeStack = 0x43f9fb;
+static unsigned long g_resumeHomes = 0x42b89c;
+
+static void listStackSet(const unsigned long *set)
+{
+    const unsigned long *node;
+    unsigned long k;
+    if (!set)
+        return;
+    /* C2's membership check at 0x40181e uses base index, next, bitmap. */
+    for (node = (const unsigned long *)*set; node; node = (const unsigned long *)node[1])
+        for (k = 0; k < 32; ++k)
+            if (node[2] & (1ul << k))
+                fprintf(g_log, " %lu", node[0] + k);
+}
+
+static void __cdecl logStack(const unsigned char *const *function)
+{
+    DWORD saved = GetLastError();
+    const unsigned long *slot = *(const unsigned long *const *)0x4910b8;
+    unsigned long count = *(const unsigned long *)0x4910c0;
+    unsigned long vars = *(const unsigned long *)0x4910bc;
+    unsigned long fixed = *(const unsigned long *)0x4910b0;
+    unsigned long i;
+    fprintf(g_log, "stack %lu %lu %lu %s\n", vars, count, fixed, recordName(*function));
+    for (i = 0; i < count; ++i, slot += 5) {
+        fprintf(g_log, "slot %lu %lu %lu", i, slot[2], slot[3]);
+        listStackSet((const unsigned long *)slot[0]);
+        fprintf(g_log, " |");
+        listStackSet((const unsigned long *)slot[1]);
+        fprintf(g_log, "\n");
+    }
+    SetLastError(saved);
+}
+
+static void __cdecl logHomes(void)
+{
+    DWORD saved = GetLastError();
+    const unsigned long *const *table = *(const unsigned long *const *const *)0x4910b4;
+    unsigned long total = *(const unsigned long *)0x4910bc;
+    unsigned long i;
+    for (i = 0; i < total; ++i) {
+        const unsigned long *v = table[i];
+        unsigned long kind = v[1] & 255;
+        const unsigned char *symbol = (const unsigned char *)*v;
+        const char *name = (kind == 4 || kind == 5) && symbol ? recordName(symbol) : "?";
+        /* The two destination stores are 0x43fa9f and 0x43fce1. */
+        long offset = kind == 4 ? *(const long *)(symbol + 0xc) : (long)v[10];
+        fprintf(g_log, "home %lu %lu %lu %ld %lu %lx %s\n",
+                i, kind, v[8], offset, v[13], v[7], name);
+    }
+    fprintf(g_log, "stack-end\n");
+    SetLastError(saved);
+}
+
+static __declspec(naked) void hookStack(void)
+{
+    __asm {
+        pushad
+        pushfd
+        push dword ptr [esp+0x40]
+        call logStack
+        add esp, 4
+        popfd
+        popad
+        mov dword ptr ds:[0x493168], edi
+        jmp dword ptr [g_resumeStack]
+    }
+}
+
+static __declspec(naked) void hookHomes(void)
+{
+    __asm {
+        pushad
+        pushfd
+        call logHomes
+        popfd
+        popad
+        mov eax, dword ptr ds:[0x4910c0]
+        jmp dword ptr [g_resumeHomes]
+    }
+}
+
 struct Hook {
     unsigned long at;
     const char *expect;
@@ -430,6 +519,11 @@ static const struct Hook g_registerHooks[] = {
     { 0x42a90e, "\xc7\x05\x20\x11\x49\x00\x00\x11\x49\x00", 10, hookPass },
     { 0x435c37, "\x83\xec\x14\x53\x55", 5, hookRequest },
     { 0x435f38, "\x56\x8b\xf1\x89\x14\xb5\x80\x11\x49\x00", 10, hookBind },
+};
+
+static const struct Hook g_stackHooks[] = {
+    { 0x43f9f5, "\x89\x3d\x68\x31\x49\x00", 6, hookStack },
+    { 0x42b897, "\xa1\xc0\x10\x49\x00", 5, hookHomes },
 };
 
 #define INSTALL(hooks) install(hooks, sizeof hooks / sizeof hooks[0])
@@ -522,7 +616,9 @@ BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID reserved)
         }
         if (!INSTALL(g_hooks)
             || (GetEnvironmentVariable("GRUNTZ_C2_REGISTERS", path, sizeof path)
-                && !INSTALL(g_registerHooks))) {
+                && !INSTALL(g_registerHooks))
+            || (GetEnvironmentVariable("GRUNTZ_C2_STACK", path, sizeof path)
+                && !INSTALL(g_stackHooks))) {
             fprintf(g_log, "refused c2.exe differs at a hook site\n");
             fclose(g_log);
             return FALSE;

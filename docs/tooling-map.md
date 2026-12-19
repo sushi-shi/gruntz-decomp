@@ -84,6 +84,7 @@ certification (trading one cross-jump for another) raised it.
 | `gruntz walls switchmap <fn>` | `gruntz.walls.switchmap` | switch jump tables: cases whose arm mapping differs from retail (`--all`: every sub-100 row) |
 | `gruntz walls inline-model` | `gruntz.walls.inline_model` | the cl 5.0 inline-budget model (`--gap`, `--measure-cb`) |
 | `gruntz walls register-trace <unit> --root <name>` | `gruntz.walls.register_trace` | observe VC5 local register requests and the scratch cursor in a verified compile |
+| `gruntz walls stack-trace <unit> --root <name>` | `gruntz.walls.stack_trace` | show which arguments and locals share storage in a verified VC5 build |
 | `gruntz walls inline-trace` | `gruntz.walls.inline_trace` | record a unit's inline decisions through the traced `c2.exe` ([inline solver](inline-solver.md)) |
 | `gruntz walls inline-solve` | `gruntz.walls.inline_solve` | replay a traced root and search the edits that give retail's call set (`--what-if`, `--check`) |
 | `gruntz walls inline-reach` | `gruntz.walls.inline_reach` | force retail's inline decisions through the traced `c2.exe` and score: is a wall inline-budget alone? |
@@ -128,6 +129,28 @@ later on. Check the first affected load against its siblings, then compare
 the complete function, including relocation sites. Scheduling can reorder
 loads, several fields can share a displacement, and globally assigned
 registers do not appear in this trace. Group numbers belong to one compile.
+
+### Stack storage
+
+Run `gruntz walls stack-trace battlezmapconfig --root ClaimTilesAround`
+when the frame size or a group of stack offsets differs. The command records
+the members of each VC5 stack slot before assignment, then reads each value's
+offset after assignment. It rejects a compile that changes the build object.
+The offsets use the compiler's frame origin. Account for the saved registers,
+stack reservation and pushes at a given instruction before comparing an ESP
+displacement.
+
+A positive slot can hold a parameter at entry and a local later on. For
+example, the search uses a coordinate argument slot to store a neighboring
+column. Locals with the same name can occupy different slots. The numbers
+identify values within one pass. A temporary may have no source name.
+
+`--json` includes the members and the compiler's final interference set
+(`blocked`) for each slot. This set combines conflicts from the values
+already assigned to the slot and can include those values themselves.
+Disjoint lifetimes alone do not guarantee sharing. Slot size and assignment
+order also matter. Confirm the scope or aggregate with the actual uses and
+compare the resulting object.
 
 ## Reproducing historical permutation experiments
 

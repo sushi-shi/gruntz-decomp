@@ -87,28 +87,31 @@ def overlay() -> Path:
 
 
 def compile_traced(src: Path, flags: list[str], out: Path,
-                   rules: list[str] | None = None, *, registers: bool = False) -> str:
+                   rules: list[str] | None = None, *, registers: bool = False,
+                   stack: bool = False) -> str:
     """Compile `src` through the traced back end; returns the trace text.
 
     `rules` (shim rule lines: root, owner, callee, occurrence, E|K) force
-    those inline decisions. The register trace only observes a normal compile."""
+    those inline decisions. Register and stack traces observe a normal compile."""
     from gruntz.tool import cl
     from gruntz.tool.wine import winepath
 
+    if rules is not None and (registers or stack):
+        raise ValueError("allocation tracing requires an unmodified inline pass")
     c2 = overlay()
     log = out.with_suffix(".trace")
     log.unlink(missing_ok=True)
     env = {"GRUNTZ_C2_TRACE": winepath(log)}
     if registers:
-        if rules is not None:
-            raise ValueError("register tracing requires an unmodified inline pass")
         env["GRUNTZ_C2_REGISTERS"] = "1"
+    if stack:
+        env["GRUNTZ_C2_STACK"] = "1"
     if rules is not None:
         rule_file = out.with_suffix(".rules")
         rule_file.write_text("".join(f"{line}\n" for line in rules))
         env["GRUNTZ_C2_FORCE"] = winepath(rule_file)
     previous = {key: os.environ.pop(key, None) for key in
-                ("GRUNTZ_C2_TRACE", "GRUNTZ_C2_FORCE", "GRUNTZ_C2_REGISTERS")}
+                ("GRUNTZ_C2_TRACE", "GRUNTZ_C2_FORCE", "GRUNTZ_C2_REGISTERS", "GRUNTZ_C2_STACK")}
     os.environ.update(env)
     try:
         cl.compile(src, out, [*flags, f"/B2{winepath(c2)}"])
@@ -248,17 +251,17 @@ def _input_key(src: Path) -> str:
 
 
 def verified_compile(unit: str, out: Path, *,
-                     registers: bool = False) -> tuple[str, Path, list[str], Path]:
+                     registers: bool = False, stack: bool = False) -> tuple[str, Path, list[str], Path]:
     """Return a trace and its inputs only when the build object is reproduced."""
     from gruntz import graph
 
     src, flags = unit_source(unit)
     expected = REPO / graph.BASE_DIR / f"{unit}.obj"
-    command = "register-trace" if registers else "inline-trace"
+    command = "stack-trace" if stack else "register-trace" if registers else "inline-trace"
     if not expected.is_file():
         raise SystemExit(f"{command}: {expected} missing - run `gruntz build` first")
     out.parent.mkdir(parents=True, exist_ok=True)
-    text = compile_traced(src, flags, out, registers=registers)
+    text = compile_traced(src, flags, out, registers=registers, stack=stack)
     if _comparable(out.read_bytes()) != _comparable(expected.read_bytes()):
         raise SystemExit(f"{command}: the traced object differs from {expected}. "
                          f"Rebuild with `gruntz match {unit}` before tracing.")
