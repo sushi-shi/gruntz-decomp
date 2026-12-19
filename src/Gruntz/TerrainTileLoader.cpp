@@ -12,6 +12,7 @@
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntPuddle.h>
+#include <Gruntz/GruntToolInline.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/InGameIcon.h>
@@ -36,6 +37,64 @@
 #include <Wap32/TileGeometry.h>
 #include <Wwd/WwdFile.h>
 
+static inline void
+RevealSpyTile(CTriggerMgr* triggers, CPlay* state, i32 x, i32 y, i32 playerIndex, i32 layer) {
+    if (state->GetTileTriggers()->RevealTileContents(x, y, playerIndex) != 0
+        && playerIndex == g_curPlayer) {
+        CreateLightFx(
+            triggers->m_world->ChildGroup(),
+            TileCenterPixel(x),
+            TileCenterPixel(y),
+            layer,
+            "GAME_LIGHTING_HIDDENITEM",
+            "GAME_HIDDENITEM",
+            2,
+            true
+        );
+    }
+}
+
+static inline CGameObject* LookupSpyObject(i32 objectId) {
+    CGameObject* found = NULL;
+    CGameObject* object = NULL;
+    if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(objectId, found)) {
+        object = found;
+    }
+    return object;
+}
+
+static inline void
+ShowSpyToy(CTriggerMgr* triggers, CGameObject* mapped, i32 x, i32 y, i32 playerIndex, i32 layer) {
+    CInGameIcon* icon = static_cast<CInGameIcon*>(mapped->GetLogicRecord()->UserLogic());
+    if (icon->GetPickupType() == PICKUP_TOYBOX) {
+        icon->SetPlayerIndex(playerIndex);
+        icon->ApplyPickupPalette();
+        if (playerIndex == g_curPlayer) {
+            CreateLightFx(
+                triggers->m_world->ChildGroup(),
+                TileCenterPixel(x),
+                TileCenterPixel(y),
+                SORTKEY_OVERLAY,
+                "GAME_LIGHTING_HIDDENITEM",
+                "GAME_HIDDENITEM",
+                2,
+                true
+            );
+            CWwdSpriteObject* peek = triggers->m_world->ChildGroup()->CreateSprite(
+                0,
+                TileCenterPixel(x),
+                TileCenterPixel(y),
+                layer,
+                "ToyPeek",
+                WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
+            );
+            if (peek != NULL) {
+                peek->SetSmarts(IDX(icon->GetToyType()));
+            }
+        }
+    }
+}
+
 RVA(0x00075e90, 0x1400)
 i32 CTriggerMgr::HandleToolAnimationCue(
     i32 playerIndex,
@@ -46,13 +105,13 @@ i32 CTriggerMgr::HandleToolAnimationCue(
     AnimationEventCode cue
 ) {
     CGrunt* unit = UnitAt(playerIndex, unitIndex);
-    CPlay* state = static_cast<CPlay*>(g_gameReg->m_curState);
-    CGameLevel* grid = m_world->m_level;
+    CPlay* state = static_cast<CPlay*>(g_gameReg->GetCurrentState());
+    CGameLevel* grid = m_world->GetLevel();
 
     TileCollisionKind cellType = LookupTileOriginCollisionDirect(grid, tileX, tileY);
 
-    i32 px = tileX * TILE_SIZE_PX + TILE_HALF_PX;
-    i32 py = tileY * TILE_SIZE_PX + TILE_HALF_PX;
+    i32 px = TileCenterPixel(tileX);
+    i32 py = TileCenterPixel(tileY);
 
     switch (toolType) {
         case PICKUP_SHOVEL:
@@ -62,7 +121,7 @@ i32 CTriggerMgr::HandleToolAnimationCue(
             if (cue == ANIM_EVENT_EFFECT_FRAME) {
                 POINT pt;
                 SET_POINT_COMPONENTS(pt, px, py);
-                if (PtInRect(&g_gameReg->m_viewBounds, pt)) {
+                if (PtInRect(g_gameReg->GetViewBounds(), pt)) {
                     CreateParticlez(m_world->ChildGroup(), px, py, "LEVEL_DIRT", "GAME_DIRT");
                 }
                 return 1;
@@ -73,13 +132,13 @@ i32 CTriggerMgr::HandleToolAnimationCue(
 
             if (cellType == TILEKIND_COVERED_POWERUP) {
                 CCoveredPowerupLogic* found =
-                    static_cast<CCoveredPowerupLogic*>(state->m_tileTriggers->FindLogic(
+                    static_cast<CCoveredPowerupLogic*>(state->GetTileTriggers()->FindLogic(
                         CellKey(tileX, tileY),
                         TRIGID_COVERED_POWERUP_26
                     ));
                 if (found != NULL) {
                     found->UncoverPickup(TILEKIND_COVERED_POWERUP);
-                    state->m_tileTriggers->RemoveIdleLogic(found);
+                    state->GetTileTriggers()->RemoveIdleLogic(found);
                     return 1;
                 }
                 CGruntzMgr* reg = g_gameReg;
@@ -87,7 +146,7 @@ i32 CTriggerMgr::HandleToolAnimationCue(
                                     [m_world->m_level->m_mainPlane->m_tileRowOffsets[tileY] + tileX]
                                 + 1;
                 reg->m_world->m_level->m_mainPlane->SetCell(tileX, tileY, uncovered);
-                reg->m_tileGrid->ComputeCellFlags(tileX, tileY, uncovered);
+                reg->GetTileGrid()->ComputeCellFlags(tileX, tileY, uncovered);
                 return 1;
             }
             if (cellType == TILEKIND_REVEALED_POWERUP) {
@@ -106,7 +165,7 @@ i32 CTriggerMgr::HandleToolAnimationCue(
             if (cue == ANIM_EVENT_EFFECT_FRAME) {
                 POINT pt;
                 SET_POINT_COMPONENTS(pt, px, py);
-                if (PtInRect(&g_gameReg->m_viewBounds, pt)) {
+                if (PtInRect(g_gameReg->GetViewBounds(), pt)) {
                     switch (cellType) {
                         case TILEKIND_GAUNTLET_ROCK_A:
                         case TILEKIND_GAUNTLET_ROCK_B:
@@ -129,20 +188,20 @@ i32 CTriggerMgr::HandleToolAnimationCue(
 
             if (cellType == TILEKIND_GAUNTLET_ROCK_A || cellType == TILEKIND_GAUNTLET_ROCK_B) {
                 CCoveredPowerupLogic* found =
-                    static_cast<CCoveredPowerupLogic*>(state->m_tileTriggers->FindLogic(
+                    static_cast<CCoveredPowerupLogic*>(state->GetTileTriggers()->FindLogic(
                         CellKey(tileX, tileY),
                         TRIGID_COVERED_POWERUP_26
                     ));
                 if (found != NULL) {
                     found->UncoverPickup(cellType);
-                    state->m_tileTriggers->RemoveIdleLogic(found);
+                    state->GetTileTriggers()->RemoveIdleLogic(found);
                 } else if (cellType == TILEKIND_GAUNTLET_ROCK_A) {
                     SetMainPlaneTile(g_gameReg, tileX, tileY, 0x5a);
                 } else {
                     SetMainPlaneTile(g_gameReg, tileX, tileY, 0x5b);
                 }
             } else if (cellType == TILEKIND_GIANT_ROCK) {
-                CGiantRockLogic* rock = state->m_tileTriggers->FindNearbyGiantRock(tileX, tileY);
+                CGiantRockLogic* rock = state->GetTileTriggers()->FindNearbyGiantRock(tileX, tileY);
                 if (rock == NULL) {
                     CString diag;
                     diag.Format("No giant rock logic found at: x=%d, y=%d", px, py);
@@ -154,14 +213,14 @@ i32 CTriggerMgr::HandleToolAnimationCue(
                     return 0;
                 }
                 rock->BreakRock();
-                state->m_tileTriggers->RemoveIdleLogic(rock);
+                state->GetTileTriggers()->RemoveIdleLogic(rock);
                 return 1;
             } else if (cellType == TILEKIND_GAUNTLET_BRICK_A
                        || cellType == TILEKIND_GAUNTLET_BRICK_B
                        || cellType == TILEKIND_GAUNTLET_BRICK_C) {
-                CBrickStack* event = state->m_tileTriggers->FindBrickStackAt(tileX, tileY);
+                CBrickStack* event = state->GetTileTriggers()->FindBrickStackAt(tileX, tileY);
                 if (event->BreakTopBrick(unit) != 0) {
-                    state->m_tileTriggers->RemoveBrickStack(event);
+                    state->GetTileTriggers()->RemoveBrickStack(event);
                 }
                 return 1;
             } else {
@@ -171,7 +230,7 @@ i32 CTriggerMgr::HandleToolAnimationCue(
             {
                 POINT pt;
                 SET_POINT_COMPONENTS(pt, px, py);
-                if (PtInRect(&g_gameReg->m_viewBounds, pt)) {
+                if (PtInRect(g_gameReg->GetViewBounds(), pt)) {
                     CWwdSpriteObject* particle = m_world->ChildGroup()->CreateSprite(
                         0,
                         px,
@@ -189,312 +248,108 @@ i32 CTriggerMgr::HandleToolAnimationCue(
             }
             return 1;
 
-        case PICKUP_GOOBER:
-            if (cue == ANIM_EVENT_TOOL_APPLIES || cue == ANIM_EVENT_NO_ANIMATION) {
-                i32 gaugePoints = 25;
-                i32 removed = 0;
-                POSITION pos = GetPuddleHeadPosition();
-                while (pos != NULL && removed == 0) {
-                    POSITION current = pos;
-                    CGruntPuddle* puddle = GetNextPuddle(pos);
-                    if (puddle->GetTileX() == tileX && puddle->GetTileY() == tileY) {
-                        if (cue == ANIM_EVENT_NO_ANIMATION) {
-                            puddle->m_wwdObject->Show();
-                            puddle->SetBute("B");
-                            puddle->m_placed = true;
-                            puddle->m_pending = false;
-                            puddle->SwitchAnimationByName(g_puddleSpriteKey, 0);
-                            return 1;
-                        }
-                        gaugePoints = puddle->m_gaugePoints;
-                        puddle->m_wwdObject->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
-                        RemovePuddleAt(current);
-                        removed = 1;
+        case PICKUP_GOOBER: {
+            if (cue != ANIM_EVENT_TOOL_APPLIES && cue != ANIM_EVENT_NO_ANIMATION) {
+                return 1;
+            }
+            i32 gaugePoints = 25;
+            i32 removed = 0;
+            POSITION pos = GetPuddleHeadPosition();
+            while (removed == 0 && pos != NULL) {
+                POSITION current = pos;
+                CGruntPuddle* puddle = GetNextPuddle(pos);
+                if (puddle->GetTileX() == tileX && puddle->GetTileY() == tileY) {
+                    if (cue == ANIM_EVENT_NO_ANIMATION) {
+                        puddle->m_wwdObject->Show();
+                        puddle->SetBute("B");
+                        puddle->m_placed = true;
+                        puddle->m_pending = false;
+                        puddle->SwitchAnimationByName(g_puddleSpriteKey, 0);
+                        return 1;
                     }
-                }
-                if (removed != 0 && playerIndex == g_curPlayer) {
-                    static_cast<CPlay*>(g_gameReg->m_curState)
-                        ->m_statusBar->AdvanceGruntWell(gaugePoints);
+                    gaugePoints = puddle->m_gaugePoints;
+                    puddle->m_wwdObject->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+                    RemovePuddleAt(current);
+                    removed = 1;
                 }
             }
+            if (removed != 0) {
+                if (playerIndex != g_curPlayer) {
+                    return 1;
+                }
+                static_cast<CPlay*>(g_gameReg->GetCurrentState())
+                    ->m_statusBar->AdvanceGruntWell(gaugePoints);
+                return 1;
+            }
             return 1;
+        }
 
-        case PICKUP_SPY:
-            if (cue == ANIM_EVENT_TOOL_APPLIES) {
-                for (i32 radius = 1; radius <= 2; radius++) {
-                    i32 topY = tileY - radius;
-                    i32 bottomY = tileY + radius;
-                    for (i32 scanX = tileX - radius; scanX <= tileX + radius; scanX++) {
-                        if (state->m_tileTriggers->RevealTileContents(scanX, topY, playerIndex) != 0
-                            && playerIndex == g_curPlayer) {
-                            i32 fxX = scanX * 0x20 + 0x10;
-                            i32 fxY = topY * 0x20 + 0x10;
-                            CreateLightFx(
-                                m_world->ChildGroup(),
-                                fxX,
-                                fxY,
-                                1000000,
-                                "GAME_LIGHTING_HIDDENITEM",
-                                "GAME_HIDDENITEM",
-                                2,
-                                true
-                            );
-                        }
+        case PICKUP_SPY: {
+            if (cue != ANIM_EVENT_TOOL_APPLIES) {
+                return 1;
+            }
+            for (i32 ring = 0, span = 1; ring < 2; ring++, span += 2) {
+                i32 firstRow = tileY - ring;
+                for (i32 col = 0; col < span + 2; col++) {
+                    i32 x = tileX - ring - 1 + col;
+                    i32 y = firstRow - 1;
+                    RevealSpyTile(this, state, x, y, playerIndex, SORTKEY_OVERLAY);
 
-                        i32 objectId = g_gameReg->m_tileGrid->ObjectIdAt(scanX, topY);
-                        if (objectId != 0) {
-                            CGameObject* found = NULL;
-                            CGameObject* mapped = NULL;
-                            if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(
-                                    objectId,
-                                    found
-                                )) {
-                                mapped = found;
-                            }
-                            if (mapped == NULL) {
-                                g_gameReg->m_tileGrid->SetObjectIdAt(tileX, tileY, 0);
-                            } else {
-                                CInGameIcon* icon = static_cast<CInGameIcon*>(
-                                    mapped->GetLogicRecord()->UserLogic()
-                                );
-                                if (icon->GetPickupType() == PICKUP_TOYBOX) {
-                                    icon->SetPlayerIndex(playerIndex);
-                                    icon->ApplyPickupPalette();
-                                    if (playerIndex == g_curPlayer) {
-                                        i32 fxX = scanX * 0x20 + 0x10;
-                                        i32 fxY = topY * 0x20 + 0x10;
-                                        CreateLightFx(
-                                            m_world->ChildGroup(),
-                                            fxX,
-                                            fxY,
-                                            1000000,
-                                            "GAME_LIGHTING_HIDDENITEM",
-                                            "GAME_HIDDENITEM",
-                                            2,
-                                            true
-                                        );
-                                        CWwdSpriteObject* peek =
-                                            m_world->ChildGroup()->CreateSprite(
-                                                0,
-                                                fxX,
-                                                fxY,
-                                                900000,
-                                                "ToyPeek",
-                                                WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
-                                            );
-                                        if (peek != NULL) {
-                                            peek->m_smarts = IDX(icon->GetToyType());
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
-                        if (state->m_tileTriggers->RevealTileContents(scanX, bottomY, playerIndex)
-                                != 0
-                            && playerIndex == g_curPlayer) {
-                            i32 fxX = scanX * 0x20 + 0x10;
-                            i32 fxY = bottomY * 0x20 + 0x10;
-                            CreateLightFx(
-                                m_world->ChildGroup(),
-                                fxX,
-                                fxY,
-                                1000000,
-                                "GAME_LIGHTING_HIDDENITEM",
-                                "GAME_HIDDENITEM",
-                                2,
-                                true
-                            );
-                        }
-
-                        objectId = g_gameReg->m_tileGrid->ObjectIdAt(scanX, bottomY);
-                        if (objectId != 0) {
-                            CGameObject* found = NULL;
-                            CGameObject* mapped = NULL;
-                            if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(
-                                    objectId,
-                                    found
-                                )) {
-                                mapped = found;
-                            }
-                            if (mapped == NULL) {
-                                g_gameReg->m_tileGrid->SetObjectIdAt(tileX, tileY, 0);
-                            } else {
-                                CInGameIcon* icon = static_cast<CInGameIcon*>(
-                                    mapped->GetLogicRecord()->UserLogic()
-                                );
-                                if (icon->GetPickupType() == PICKUP_TOYBOX) {
-                                    icon->SetPlayerIndex(playerIndex);
-                                    icon->ApplyPickupPalette();
-                                    if (playerIndex == g_curPlayer) {
-                                        i32 fxX = scanX * 0x20 + 0x10;
-                                        i32 fxY = bottomY * 0x20 + 0x10;
-                                        CreateLightFx(
-                                            m_world->ChildGroup(),
-                                            fxX,
-                                            fxY,
-                                            1000000,
-                                            "GAME_LIGHTING_HIDDENITEM",
-                                            "GAME_HIDDENITEM",
-                                            2,
-                                            true
-                                        );
-                                        CWwdSpriteObject* peek =
-                                            m_world->ChildGroup()->CreateSprite(
-                                                0,
-                                                fxX,
-                                                fxY,
-                                                900000,
-                                                "ToyPeek",
-                                                WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
-                                            );
-                                        if (peek != NULL) {
-                                            peek->m_smarts = IDX(icon->GetToyType());
-                                        }
-                                    }
-                                }
-                            }
+                    i32 objectId = g_gameReg->GetTileGrid()->ObjectIdAt(x, y);
+                    if (objectId != 0) {
+                        CGameObject* mapped = LookupSpyObject(objectId);
+                        if (mapped == NULL) {
+                            g_gameReg->GetTileGrid()->SetObjectIdAt(tileX, tileY, 0);
+                        } else {
+                            ShowSpyToy(this, mapped, x, y, playerIndex, SORTKEY_GRUNT_HUD);
                         }
                     }
 
-                    i32 leftX = tileX - radius;
-                    i32 rightX = tileX + radius;
-                    for (i32 scanY = topY + 1; scanY < bottomY; scanY++) {
-                        if (state->m_tileTriggers->RevealTileContents(leftX, scanY, playerIndex)
-                                != 0
-                            && g_curPlayer == playerIndex) {
-                            i32 fxX = leftX * 0x20 + 0x10;
-                            i32 fxY = scanY * 0x20 + 0x10;
-                            CreateLightFx(
-                                m_world->ChildGroup(),
-                                fxX,
-                                fxY,
-                                900000,
-                                "GAME_LIGHTING_HIDDENITEM",
-                                "GAME_HIDDENITEM",
-                                2,
-                                true
-                            );
-                        }
+                    y = tileY + ring + 1;
+                    RevealSpyTile(this, state, x, y, playerIndex, SORTKEY_OVERLAY);
 
-                        i32 objectId = g_gameReg->m_tileGrid->ObjectIdAt(leftX, scanY);
-                        if (objectId != 0) {
-                            CGameObject* found = NULL;
-                            CGameObject* mapped = NULL;
-                            if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(
-                                    objectId,
-                                    found
-                                )) {
-                                mapped = found;
-                            }
-                            if (mapped == NULL) {
-                                g_gameReg->m_tileGrid->SetObjectIdAt(tileX, tileY, 0);
-                            } else {
-                                CInGameIcon* icon = static_cast<CInGameIcon*>(
-                                    mapped->GetLogicRecord()->UserLogic()
-                                );
-                                if (icon->GetPickupType() == PICKUP_TOYBOX) {
-                                    icon->SetPlayerIndex(playerIndex);
-                                    icon->ApplyPickupPalette();
-                                    if (playerIndex == g_curPlayer) {
-                                        i32 fxX = leftX * 0x20 + 0x10;
-                                        i32 fxY = scanY * 0x20 + 0x10;
-                                        CreateLightFx(
-                                            m_world->ChildGroup(),
-                                            fxX,
-                                            fxY,
-                                            1000000,
-                                            "GAME_LIGHTING_HIDDENITEM",
-                                            "GAME_HIDDENITEM",
-                                            2,
-                                            true
-                                        );
-                                        CWwdSpriteObject* peek =
-                                            m_world->ChildGroup()->CreateSprite(
-                                                0,
-                                                fxX,
-                                                fxY,
-                                                1000000,
-                                                "ToyPeek",
-                                                WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
-                                            );
-                                        if (peek != NULL) {
-                                            peek->m_smarts = IDX(icon->GetToyType());
-                                        }
-                                    }
-                                }
-                            }
+                    objectId = g_gameReg->GetTileGrid()->ObjectIdAt(x, y);
+                    if (objectId != 0) {
+                        CGameObject* mapped = LookupSpyObject(objectId);
+                        if (mapped == NULL) {
+                            g_gameReg->GetTileGrid()->SetObjectIdAt(tileX, tileY, 0);
+                        } else {
+                            ShowSpyToy(this, mapped, x, y, playerIndex, SORTKEY_GRUNT_HUD);
                         }
+                    }
+                }
 
-                        if (state->m_tileTriggers->RevealTileContents(rightX, scanY, playerIndex)
-                                != 0
-                            && playerIndex == g_curPlayer) {
-                            i32 fxX = rightX * 0x20 + 0x10;
-                            i32 fxY = scanY * 0x20 + 0x10;
-                            CreateLightFx(
-                                m_world->ChildGroup(),
-                                fxX,
-                                fxY,
-                                1000000,
-                                "GAME_LIGHTING_HIDDENITEM",
-                                "GAME_HIDDENITEM",
-                                2,
-                                true
-                            );
+                for (i32 row = 0; row < span; row++) {
+                    i32 y = firstRow + row;
+                    i32 x = tileX - ring - 1;
+                    RevealSpyTile(this, state, x, y, playerIndex, SORTKEY_GRUNT_HUD);
+
+                    i32 objectId = g_gameReg->GetTileGrid()->ObjectIdAt(x, y);
+                    if (objectId != 0) {
+                        CGameObject* mapped = LookupSpyObject(objectId);
+                        if (mapped == NULL) {
+                            g_gameReg->GetTileGrid()->SetObjectIdAt(tileX, tileY, 0);
+                        } else {
+                            ShowSpyToy(this, mapped, x, y, playerIndex, SORTKEY_OVERLAY);
                         }
+                    }
 
-                        objectId = g_gameReg->m_tileGrid->ObjectIdAt(rightX, scanY);
-                        if (objectId != 0) {
-                            CGameObject* found = NULL;
-                            CGameObject* mapped = NULL;
-                            if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(
-                                    objectId,
-                                    found
-                                )) {
-                                mapped = found;
-                            }
-                            if (mapped == NULL) {
-                                g_gameReg->m_tileGrid->SetObjectIdAt(tileX, tileY, 0);
-                            } else {
-                                CInGameIcon* icon = static_cast<CInGameIcon*>(
-                                    mapped->GetLogicRecord()->UserLogic()
-                                );
-                                if (icon->GetPickupType() == PICKUP_TOYBOX) {
-                                    icon->SetPlayerIndex(playerIndex);
-                                    icon->ApplyPickupPalette();
-                                    if (playerIndex == g_curPlayer) {
-                                        i32 fxX = rightX * 0x20 + 0x10;
-                                        i32 fxY = scanY * 0x20 + 0x10;
-                                        CreateLightFx(
-                                            m_world->ChildGroup(),
-                                            fxX,
-                                            fxY,
-                                            1000000,
-                                            "GAME_LIGHTING_HIDDENITEM",
-                                            "GAME_HIDDENITEM",
-                                            2,
-                                            true
-                                        );
-                                        CWwdSpriteObject* peek =
-                                            m_world->ChildGroup()->CreateSprite(
-                                                0,
-                                                fxX,
-                                                fxY,
-                                                1000000,
-                                                "ToyPeek",
-                                                WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
-                                            );
-                                        if (peek != NULL) {
-                                            peek->m_smarts = IDX(icon->GetToyType());
-                                        }
-                                    }
-                                }
-                            }
+                    x = tileX + ring + 1;
+                    RevealSpyTile(this, state, x, y, playerIndex, SORTKEY_OVERLAY);
+
+                    objectId = g_gameReg->GetTileGrid()->ObjectIdAt(x, y);
+                    if (objectId != 0) {
+                        CGameObject* mapped = LookupSpyObject(objectId);
+                        if (mapped == NULL) {
+                            g_gameReg->GetTileGrid()->SetObjectIdAt(tileX, tileY, 0);
+                        } else {
+                            ShowSpyToy(this, mapped, x, y, playerIndex, SORTKEY_OVERLAY);
                         }
                     }
                 }
             }
             return 1;
+        }
 
         case PICKUP_BRICK:
             if (cue != ANIM_EVENT_TOOL_APPLIES) {
@@ -519,7 +374,7 @@ i32 CTriggerMgr::HandleToolAnimationCue(
                         brickTile = BRICKTILE_BROWN_1;
                         break;
                 }
-                if (state->m_tileTriggers->AddPlayerBrickStack(
+                if (state->GetTileTriggers()->AddPlayerBrickStack(
                         brickTile,
                         tileX,
                         tileY,
@@ -537,7 +392,7 @@ i32 CTriggerMgr::HandleToolAnimationCue(
                 return 1;
             }
             if (cellType == TILEKIND_GAUNTLET_BRICK_A || cellType == TILEKIND_GAUNTLET_BRICK_B) {
-                CBrickStack* event = state->m_tileTriggers->FindBrickStackAt(tileX, tileY);
+                CBrickStack* event = state->GetTileTriggers()->FindBrickStackAt(tileX, tileY);
                 if (event
                         ->AddTopBrick(unit->m_brickPickupType, static_cast<PlayerSlot>(playerIndex))
                     == 0) {
@@ -557,9 +412,10 @@ i32 CTriggerMgr::HandleToolAnimationCue(
             if (cue != ANIM_EVENT_TOOL_APPLIES) {
                 return 1;
             }
-            i32 waterX = unit->m_object->m_screenX;
-            i32 waterY = unit->m_object->m_screenY;
-            if (::PtInRect(&g_gameReg->m_viewBounds, waterX, waterY)) {
+            CGameObject* sprite = unit->GetSpriteObject();
+            i32 waterX = sprite->m_screenX;
+            i32 waterY = sprite->m_screenY;
+            if (::PtInRect(g_gameReg->GetViewBounds(), waterX, waterY)) {
                 CWwdSpriteObject* splash = m_world->ChildGroup()->CreateSprite(
                     0,
                     waterX,

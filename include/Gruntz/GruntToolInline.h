@@ -12,7 +12,7 @@ static inline void FinishGruntCombat(CGrunt* unit) {
 }
 
 static inline i32 TileCenterPixel(i32 tile) {
-    return (tile << TILE_SHIFT_PX) + TILE_HALF_PX;
+    return tile * TILE_SIZE_PX + TILE_HALF_PX;
 }
 
 #endif // GRUNTZ_GRUNTTOOLINLINE_H
