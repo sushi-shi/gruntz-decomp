@@ -778,14 +778,13 @@ def _fp_read_widths(blobs: list[bytes]) -> list[dict[int, int]]:
 def fp_pool_rows(model: Model, base_dir=BASE_DIR):
     """`$T<n>` FP-pool constants, ADDRESSED OUT OF RETAIL'S OWN RELOC TABLE.
 
-    Content matching cannot answer this (FP pools are not /Gf-pooled, and a
-    content-derived address is self-confirming). Instead, retail's DIR32 sites
-    inside each claimed function pair positionally with the base obj's COFF
-    relocations; the pairing PROVES ITSELF (every known symbol's rva must
-    equal the address retail wrote, plus the addend in our own bytes), and
-    only then is a `$T` site read off and byte-re-proven. The manifest name is
-    `$T<decimal rva>` (cl's counter is volatile and N of our units may share
-    one retail slot); each row carries `member`, cl's real per-object symbol,
+    FP constants are local to the emitting object. Pair the retail HIGHLOW
+    sites in each claimed function with its COFF DIR32 records in order.
+    Every known address plus its addend must match, allowing a proven ILT
+    forwarding jump for a function entry. Recheck the payload at each
+    inferred address. The manifest uses `$T<decimal rva>` because cl's
+    counter varies and several units may share one retail slot. Each row
+    carries `member`, cl's real per-object symbol,
     for ordinary_sections' name matching. A `$T<rva>` pin - a DATA_COMPGEN use
     site (src_data_compgen) or a reviewed data_compgen row - bridges to a
     still-unaddressed member when extent and bytes agree. A decoded x87
@@ -802,8 +801,9 @@ def fp_pool_rows(model: Model, base_dir=BASE_DIR):
 
     # both maps are keyed by the MASKED name so a base obj's own relocation
     # symbol (cl's CodeView counter intact) meets the Model's canonical one.
-    from gruntz.delink.pdb_synth import UNIT_CHANNELS
+    from gruntz.delink.pdb_synth import UNIT_CHANNELS, ilt_thunk_targets
     known, fn_extent = {}, {}
+    thunk_targets = None
     # A header static has the same masked name in every object. Its
     # address can corroborate an FP reference only within the right copy.
     private = defaultdict(lambda: defaultdict(set))
@@ -900,6 +900,15 @@ def fp_pool_rows(model: Model, base_dir=BASE_DIR):
                     if anchor is None:      # not ours to check
                         continue
                     if value != anchor + addend:
+                        # VC5's incremental link can route a function pointer
+                        # through an ILT slot. Data and interior references
+                        # still have to identify their exact retail address.
+                        if key in fn_extent and not addend:
+                            if thunk_targets is None:
+                                bodies = {r for r, _ in fn_extent.values()}
+                                thunk_targets = ilt_thunk_targets(model, bodies)
+                            if thunk_targets.get(value) == anchor:
+                                continue
                         corroborated = False
                         break
                 if corroborated:

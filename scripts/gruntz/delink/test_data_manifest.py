@@ -130,6 +130,43 @@ class PoolExtentTests(unittest.TestCase):
         rows, _ = self.pool_rows([("example", obj)], img)
         self.assertEqual(rows, [])
 
+    def test_function_pointer_anchor_can_use_an_ilt_slot(self):
+        # The literal's neighbouring address goes through two E9 entries.
+        from gruntz.delink import pdb_synth
+
+        code = b"\xd9\x05" + bytes(4) + b"\x68" + bytes(4) + b"\xc3"
+        obj = PoolObject(code, double=False)
+        obj.relocations[7] = ("_callee", manifest.COFF_DIR32)
+        raw = bytearray(code)
+        struct.pack_into("<I", raw, 2, PoolImage.image_base + FLOAT_RVA)
+        struct.pack_into("<I", raw, 7, PoolImage.image_base + 0x1040)
+        img = PoolImage(raw, sites=(2, 7))
+        img.section = lambda _: {"va": 0x1000, "rptr": 0x1000, "rsize": 0x200}
+        struct.pack_into("<Bi", img.data, 0x1040, 0xe9, 0x1060 - 0x1045)
+        struct.pack_into("<Bi", img.data, 0x1060, 0xe9, 0x1100 - 0x1065)
+        model = SimpleNamespace(data=[], functions=[
+            binding("_example", FUNCTION_RVA, len(code)),
+            binding("_callee", 0x1100, 12),
+            binding("_other", 0x1120, 12),
+            binding("", 0x1040, 5, "thunk"),
+            binding("", 0x1060, 5, "thunk"),
+        ])
+        for fn in model.functions:
+            fn.kind = ""
+        with mock.patch.object(manifest.coffx, "objects",
+                               return_value=[("example", obj)]), \
+                mock.patch.object(manifest, "retail", return_value=img), \
+                mock.patch.object(pdb_synth, "retail", return_value=img):
+            self.assertEqual(pdb_synth.ilt_thunk_names(model, pdb_synth.unit_names(model)),
+                             {0x1040: "_callee", 0x1060: "_callee"})
+            rows, _ = manifest.fp_pool_rows(model)
+            self.assertEqual([r["rva"] for r in rows], [FLOAT_RVA])
+            obj.code = code[:7] + struct.pack("<I", 1) + code[11:]
+            self.assertEqual(manifest.fp_pool_rows(model)[0], [])
+            obj.code = code
+            obj.relocations[7] = ("_other", manifest.COFF_DIR32)
+            self.assertEqual(manifest.fp_pool_rows(model)[0], [])
+
     def test_stranded_pin_claims_literal_size(self):
         pin = binding(f"$T{FLOAT_RVA}", FLOAT_RVA, 4, "src_data_compgen")
         rows, _withheld = self.pool_rows(pins=[pin], functions=False)

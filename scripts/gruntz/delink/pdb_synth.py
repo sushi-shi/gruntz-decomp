@@ -88,12 +88,12 @@ def unit_names(model: Model) -> dict[int, tuple[str, str, int]]:
             if b.channel in UNIT_CHANNELS and b.name}
 
 
-def ilt_thunk_names(model: Model, names_map: dict) -> dict[int, str]:
-    """Map retail ILT forwarding thunks to curated body names.
+def ilt_thunk_targets(model: Model, bodies: set[int]) -> dict[int, int]:
+    """Map retail ILT forwarding thunks to independently identified body RVAs.
 
     A census row whose bytes are a 5-byte `E9 rel32` (any kind=thunk row, plus
-    any derived-size-5 row) inherits a name only when its exact target RVA is
-    already in `names_map`; chains resolve to a fixpoint. The raw leading band
+    any derived-size-5 row) resolves only when its exact target RVA is
+    already in `bodies`; chains resolve to a fixpoint. The raw leading band
     is also walked - a creator table may reference a body through an ILT slot
     the census never carved.
     """
@@ -112,16 +112,15 @@ def ilt_thunk_names(model: Model, names_map: dict) -> dict[int, str]:
             continue
         e9[b.rva] = b.rva + 5 + struct.unpack_from("<i", img.data, off + 1)[0]
 
-    aliases: dict[int, str] = {}
+    aliases: dict[int, int] = {}
     while True:
         grew = False
         for rva, target in e9.items():
-            if rva in aliases or rva in names_map:
+            if rva in aliases or rva in bodies:
                 continue
-            name = names_map[target][0] if target in names_map \
-                else aliases.get(target)
-            if name is not None:
-                aliases[rva] = name
+            body = target if target in bodies else aliases.get(target)
+            if body is not None:
+                aliases[rva] = body
                 grew = True
         if not grew:
             break
@@ -129,15 +128,21 @@ def ilt_thunk_names(model: Model, names_map: dict) -> dict[int, str]:
     lo = text_lo
     hi = min(ILT_BAND_END, text_lo + raw_size - 5)
     for rva in range(lo, hi):
-        if rva in aliases or rva in names_map:
+        if rva in aliases or rva in bodies:
             continue
         off = raw_ptr + rva - text_lo
         if img.data[off] != 0xE9:
             continue
         target = rva + 5 + struct.unpack_from("<i", img.data, off + 1)[0]
-        if target in names_map:
-            aliases[rva] = names_map[target][0]
+        if target in bodies:
+            aliases[rva] = target
     return aliases
+
+def ilt_thunk_names(model: Model, names_map: dict) -> dict[int, str]:
+    """Map resolved ILT slots to the names of their terminal bodies."""
+    targets = ilt_thunk_targets(model, set(names_map))
+    return {rva: names_map[target][0] for rva, target in targets.items()}
+
 
 
 def import_thunk_names(iat_syms, names_map: dict) -> dict[int, str]:

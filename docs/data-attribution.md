@@ -22,8 +22,11 @@ Compiler-generated identities should come from the automatic oracles:
   the name. The CRT's absolute `__except_list` symbol consumes no HIGHLOW
   slot in either the literal or floating-point comparison.
 - FP pool constants: payload and corroborated ordered relocation sites.
-  Decoded x87 scalar reads or explicit pins establish the literal width;
-  candidate alignment padding stays in the section layout, outside the
+  A function address may point at a verified incremental linker jump
+  to that exact function entry. An interior address or a data pointer
+  must match directly. Decoded x87 scalar reads or explicit pins establish
+  the literal width.
+  Candidate alignment padding stays in the section layout, outside the
   literal's retail extent. Opaque references retain their byte-proved
   boundary span when no narrower extent is established.
 - Dynamic initialization: `RVA_DYNINIT(rva, size, owner)` on the owning datum,
