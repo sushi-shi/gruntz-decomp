@@ -1,6 +1,7 @@
 """Check constant stores reached from the C++ startup table.
 
     gruntz walls initializers [--unit UNIT] [--json]
+    gruntz walls initializers --linked EXE [--map MAP] [--json]
 
 Compare the raw VC5 objects with retail. Follow each startup pointer and
 its jump, then pair straight-line stores by destination object within a TU.
@@ -14,6 +15,7 @@ import argparse
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 import json
+from pathlib import Path
 import struct
 import sys
 
@@ -191,9 +193,29 @@ def compare(expected, emitted):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--unit")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--unit")
+    mode.add_argument("--linked", type=Path, metavar="EXE",
+                      help="compare linked startup slots, code and targets with retail")
+    parser.add_argument("--map", type=Path, help="VC5 map for --linked (default beside EXE)")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
+    if args.linked:
+        from gruntz.sema import SemaError
+        from gruntz.walls.linked_initializers import linked
+        try:
+            result = linked(args.linked, args.map)
+        except (OSError, KeyError, ValueError, struct.error, SemaError) as exc:
+            print(f"linked initializer comparison failed: {exc}", file=sys.stderr)
+            return 1
+        if args.json:
+            print(json.dumps(result, indent=2))
+        else:
+            print("{slots} startup slots, {bodies} bodies, {code_bytes} code bytes, "
+                  "{absolute} absolute operands and {relative} relative edges agree".format(**result))
+        return 0
+    if args.map:
+        parser.error("--map requires --linked")
     unit = check_unit(args.unit)
     label = "retail"
     try:

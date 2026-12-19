@@ -84,6 +84,7 @@ certification (trading one cross-jump for another) raised it.
 | `gruntz walls switchmap <fn>` | `gruntz.walls.switchmap` | switch jump tables: cases whose arm mapping differs from retail (`--all`: every sub-100 row) |
 | `gruntz walls inline-model` | `gruntz.walls.inline_model` | the cl 5.0 inline-budget model (`--gap`, `--measure-cb`) |
 | `gruntz walls register-trace <unit> --root <name>` | `gruntz.walls.register_trace` | observe VC5 scratch requests and add `--colors` or `--blocks` for global allocation in the same verified compile |
+| `gruntz walls initializers --linked EXE [--map MAP]` | `gruntz.walls.linked_initializers` | compare the linked startup sequence, helper code and relocation targets |
 | `gruntz walls initializers [--unit UNIT]` | `gruntz.walls.initializers` | follow startup pointers and compare constant stores, data references and order within each object |
 | `gruntz walls stack-trace <unit> --root <name>` | `gruntz.walls.stack_trace` | show which arguments and locals share storage in a verified VC5 build |
 | `gruntz walls inline-trace` | `gruntz.walls.inline_trace` | record a unit's inline decisions through the traced `c2.exe` ([inline solver](inline-solver.md)) |

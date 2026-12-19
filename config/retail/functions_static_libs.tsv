@@ -26,12 +26,12 @@ rva	name	lib	confidence	source
 0x11ce62	??_9@$BMM@AE	NAFXCW	HIGH	vtable-slot-oracle: CDialog::_messageEntries[1] (WM_COMMAND id=1 IDOK) pfn; vcall thunk to ??_7CDialog@@6B@+0xcc = CDialog::OnOK
 0x11ce6a	?AfxGetMainWnd@@YGPAVCWnd@@XZ	NAFXCW	HIGH	anchored
 0x11ce86	?GetOwner@CWnd@@QBEPAV1@XZ	NAFXCW	HIGH	anchored
-0x11ce9d	??0CMemoryException@@QAE@HI@Z	NAFXCW	AMBIG	anchored
-0x11cec7	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11cee3	mfc_exception_base_dtor_11cee3	NAFXCW	MED	manual-stub-reclass
-0x11ceea	??0CMemoryException@@QAE@HI@Z	NAFXCW	AMBIG	anchored
-0x11cf14	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11cf30	mfc_exception_base_dtor_11cf30	NAFXCW	MED	manual-stub-reclass
+0x11ce9d	??0CResourceException@@QAE@HI@Z	NAFXCW	HIGH	startup-vtable-rtti
+0x11cec7	??_GCResourceException@@UAEPAXI@Z	NAFXCW	HIGH	startup-vtable-rtti
+0x11cee3	??1CResourceException@@UAE@XZ	NAFXCW	HIGH	startup-vtable-rtti
+0x11ceea	??0CUserException@@QAE@HI@Z	NAFXCW	HIGH	startup-vtable-rtti
+0x11cf14	??_GCUserException@@UAEPAXI@Z	NAFXCW	HIGH	startup-vtable-rtti
+0x11cf30	??1CUserException@@UAE@XZ	NAFXCW	HIGH	startup-vtable-rtti
 0x11cf37	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
 0x11cf53	?PtVisible@CDC@@UBEHHH@Z	NAFXCW	AMBIG	anchored
 0x11cf67	?RectVisible@CDC@@UBEHPBUtagRECT@@@Z	NAFXCW	AMBIG	anchored
@@ -166,12 +166,12 @@ rva	name	lib	confidence	source
 0x11e9e1	??5CArchive@@QAEAAV0@AAG@Z	NAFXCW	HIGH	anchored
 0x11ea14	??5CArchive@@QAEAAV0@AAK@Z	NAFXCW	AMBIG	anchored
 0x11ea46	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11ea62	??0CMemoryException@@QAE@HI@Z	NAFXCW	AMBIG	anchored
-0x11ea8c	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11eaa8	mfc_exception_base_dtor_11eaa8	NAFXCW	MED	manual-stub-reclass
-0x11eaaf	??0CMemoryException@@QAE@HI@Z	NAFXCW	AMBIG	anchored
-0x11ead9	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11eaf5	mfc_exception_base_dtor_11eaf5	NAFXCW	MED	manual-stub-reclass
+0x11ea62	??0CMemoryException@@QAE@HI@Z	NAFXCW	HIGH	startup-vtable-rtti
+0x11ea8c	??_GCMemoryException@@UAEPAXI@Z	NAFXCW	HIGH	startup-vtable-rtti
+0x11eaa8	??1CMemoryException@@UAE@XZ	NAFXCW	HIGH	startup-vtable-rtti
+0x11eaaf	??0CNotSupportedException@@QAE@HI@Z	NAFXCW	HIGH	startup-vtable-rtti
+0x11ead9	??_GCNotSupportedException@@UAEPAXI@Z	NAFXCW	HIGH	startup-vtable-rtti
+0x11eaf5	??1CNotSupportedException@@UAE@XZ	NAFXCW	HIGH	startup-vtable-rtti
 0x11eafc	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
 0x11eb18	??1CInternetSession@@UAE@XZ	NAFXCW	AMBIG	anchored
 0x11eb4b	??0CLongBinary@@QAE@XZ	NAFXCW	MED	manual-unmatched-library-audit
@@ -1502,7 +1502,7 @@ rva	name	lib	confidence	source
 0x1bfce0	?OnIdle@CWinApp@@UAEHJ@Z	NAFXCW	HIGH	anchored
 0x1bfd46	?DevModeChange@CWinApp@@QAEXPAD@Z	NAFXCW	HIGH	anchored
 0x1bfdf3	??0CException@@QAE@XZ	NAFXCW	HIGH	anchored
-0x1bfe03	??0CArchiveStream@@QAE@PAVCArchive@@@Z	NAFXCW	AMBIG	anchored
+0x1bfe03	??0CException@@QAE@H@Z	NAFXCW	HIGH	startup-vtable-rtti
 0x1bfe15	?Delete@CException@@QAEXXZ	NAFXCW	HIGH	anchored
 0x1bfe27	?GetErrorMessage@CException@@UAEHPADIPAI@Z	NAFXCW	HIGH	anchored
 0x1bfe48	?ReportError@CException@@UAEHII@Z	NAFXCW	HIGH	anchored

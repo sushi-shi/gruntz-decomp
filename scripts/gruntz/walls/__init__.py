@@ -36,8 +36,8 @@
                                   ordered referent sequence a masked diff
                                   structurally cannot show
     gruntz walls semsweep <tsv>   the same screen over a worklist range
-    gruntz walls initializers     compare constant stores and the order of
-                                  startup helpers within each object
+    gruntz walls initializers     compare startup helpers and storage in
+                                  objects or a linked image (--linked EXE)
     gruntz walls switchmap <fn>   switch jump tables: the cases whose arms
                                   reach different constants, referents or
                                   callees (--all: every sub-100 row)

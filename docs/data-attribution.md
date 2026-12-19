@@ -75,6 +75,21 @@ separate inspection. Storage addresses alone do not establish declaration
 order. A successful comparison leaves final storage placement and inter-object
 link order open.
 
+To inspect a linked candidate, run
+`gruntz walls initializers --linked build/exe/control.EXE`. Supply the
+companion map with `--map PATH` if it has another stem. The check compares
+the C++ startup sentinels, the extent of `.CRT$XCU`, every occupied slot and
+every zero gap. It follows each constructor and, where present, its exit
+registration and destructor. Instruction bytes must agree after accounting
+for HIGHLOW operands and direct call and jump displacements. The check
+follows incremental thunks and verifies public map names and field addends
+where available.
+
+Private targets must stay in the same section and maintain a one-to-one
+correspondence throughout the walk. This can catch two guards sharing a
+byte. It cannot identify an otherwise unobserved private object or establish
+final storage addresses. Use the raw-object comparison to check local symbols.
+
 ## Generated manifests and comparison copies
 
 The [data manifest builder](../scripts/gruntz/delink/data_manifest.py) writes
