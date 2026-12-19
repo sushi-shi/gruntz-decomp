@@ -53,9 +53,8 @@ void CGruntSelectedSprite::RegisterActs() {
 }
 
 RVA(0x0007e9c0, 0x16)
-i32 CGruntSelectedSprite::BindToGrunt(i32 playerIndex, i32 unitIndex) {
-    m_gruntIdentity.m_playerIndex = playerIndex;
-    m_gruntIdentity.m_unitIndex = unitIndex;
+i32 CGruntSelectedSprite::BindToGrunt(GruntIdentity identity) {
+    m_gruntIdentity = identity;
     return 1;
 }
 

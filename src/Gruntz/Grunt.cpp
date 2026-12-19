@@ -40,6 +40,7 @@
 #include <Gruntz/GruntEntranceMove.h>
 #include <Gruntz/GruntHealthSprite.h>
 #include <Gruntz/GruntIdentity.h>
+#include <Gruntz/GruntIdentity.h>
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntPoweredStateMacros.h>
@@ -1386,7 +1387,6 @@ void CGrunt::SetEntrancePos(i32 clearArrivalState, i32 recycleRoute) {
     }
 }
 
-// @early-stop
 RVA(0x0004d130, 0xb5)
 i32 CGrunt::CreateHealthSprite() {
     if (m_healthSprite || m_health <= 0) {
@@ -1403,17 +1403,17 @@ i32 CGrunt::CreateHealthSprite() {
     );
     m_healthSprite->GetLogicRecord()->Dispatch(m_healthSprite);
 
-    CLogicRecord* inner = m_healthSprite->GetLogicRecord();
-    CGruntHealthSprite* reg = static_cast<CGruntHealthSprite*>(inner->UserLogic());
-    if (!reg->BindToGrunt(m_playerIndex, m_unitIndex, m_health)) {
-        reg->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+    CLogicRecord* record = m_healthSprite->GetLogicRecord();
+    CGruntHealthSprite* logic = static_cast<CGruntHealthSprite*>(record->UserLogic());
+    GruntIdentity identity = {m_playerIndex, m_unitIndex};
+    if (!logic->BindToGrunt(identity, m_health)) {
+        logic->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         m_healthSprite = NULL;
         return 0;
     }
     return 1;
 }
 
-// @early-stop
 RVA(0x0004d220, 0x9c)
 i32 CGrunt::CreateToySprite() {
     if (m_toySprite) {
@@ -1430,17 +1430,17 @@ i32 CGrunt::CreateToySprite() {
     );
     m_toySprite->GetLogicRecord()->Dispatch(m_toySprite);
 
-    CGruntToySprite* reg =
-        static_cast<CGruntToySprite*>(m_toySprite->GetLogicRecord()->UserLogic());
-    if (!reg->BindToGrunt(m_playerIndex, m_unitIndex)) {
-        reg->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+    CLogicRecord* record = m_toySprite->GetLogicRecord();
+    CGruntToySprite* logic = static_cast<CGruntToySprite*>(record->UserLogic());
+    GruntIdentity identity = {m_playerIndex, m_unitIndex};
+    if (!logic->BindToGrunt(identity)) {
+        logic->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         m_toySprite = NULL;
         return 0;
     }
     return 1;
 }
 
-// @early-stop
 RVA(0x0004d2f0, 0xb4)
 i32 CGrunt::CreateStaminaSprite() {
     if (m_staminaSprite || m_stamina == STAMINA_FULL) {
@@ -1457,17 +1457,17 @@ i32 CGrunt::CreateStaminaSprite() {
     );
     m_staminaSprite->GetLogicRecord()->Dispatch(m_staminaSprite);
 
-    CLogicRecord* inner = m_staminaSprite->GetLogicRecord();
-    CGruntHealthSprite* reg = static_cast<CGruntHealthSprite*>(inner->UserLogic());
-    if (!reg->BindToGrunt(m_playerIndex, m_unitIndex, m_stamina)) {
-        reg->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+    CLogicRecord* record = m_staminaSprite->GetLogicRecord();
+    CGruntHealthSprite* logic = static_cast<CGruntHealthSprite*>(record->UserLogic());
+    GruntIdentity identity = {m_playerIndex, m_unitIndex};
+    if (!logic->BindToGrunt(identity, m_stamina)) {
+        logic->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         m_staminaSprite = NULL;
         return 0;
     }
     return 1;
 }
 
-// @early-stop
 RVA(0x0004d3e0, 0xf5)
 i32 CGrunt::CreateToyTimeSprite() {
     if (m_toyTimeSprite || m_toyTime == 0) {
@@ -1487,17 +1487,17 @@ i32 CGrunt::CreateToyTimeSprite() {
     );
     m_toyTimeSprite->GetLogicRecord()->Dispatch(m_toyTimeSprite);
 
-    CLogicRecord* inner = m_toyTimeSprite->GetLogicRecord();
-    CGruntHealthSprite* reg = static_cast<CGruntHealthSprite*>(inner->UserLogic());
-    if (!reg->BindToGrunt(m_playerIndex, m_unitIndex, m_toyTime)) {
-        reg->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+    CLogicRecord* record = m_toyTimeSprite->GetLogicRecord();
+    CGruntHealthSprite* logic = static_cast<CGruntHealthSprite*>(record->UserLogic());
+    GruntIdentity identity = {m_playerIndex, m_unitIndex};
+    if (!logic->BindToGrunt(identity, m_toyTime)) {
+        logic->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         m_toyTimeSprite = NULL;
         return 0;
     }
     return 1;
 }
 
-// @early-stop
 RVA(0x0004d520, 0xe3)
 i32 CGrunt::CreateWingzTimeSprite() {
     if (m_wingzTimeSprite || m_wingzEnabled == false || m_wingzTime == 0) {
@@ -1516,17 +1516,17 @@ i32 CGrunt::CreateWingzTimeSprite() {
     );
     m_wingzTimeSprite->GetLogicRecord()->Dispatch(m_wingzTimeSprite);
 
-    CLogicRecord* inner = m_wingzTimeSprite->GetLogicRecord();
-    CGruntHealthSprite* reg = static_cast<CGruntHealthSprite*>(inner->UserLogic());
-    if (!reg->BindToGrunt(m_playerIndex, m_unitIndex, m_wingzTime)) {
-        reg->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+    CLogicRecord* record = m_wingzTimeSprite->GetLogicRecord();
+    CGruntHealthSprite* logic = static_cast<CGruntHealthSprite*>(record->UserLogic());
+    GruntIdentity identity = {m_playerIndex, m_unitIndex};
+    if (!logic->BindToGrunt(identity, m_wingzTime)) {
+        logic->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         m_wingzTimeSprite = NULL;
         return 0;
     }
     return 1;
 }
 
-// @early-stop
 RVA(0x0004d650, 0xa1)
 i32 CGrunt::CreatePowerupSprite(i32 powerupId) {
     if (m_powerupSprite) {
@@ -1543,17 +1543,17 @@ i32 CGrunt::CreatePowerupSprite(i32 powerupId) {
     );
     m_powerupSprite->GetLogicRecord()->Dispatch(m_powerupSprite);
 
-    CLogicRecord* inner = m_powerupSprite->GetLogicRecord();
-    CGruntPowerupSprite* reg = static_cast<CGruntPowerupSprite*>(inner->UserLogic());
-    if (!reg->BindToGrunt(m_playerIndex, m_unitIndex, powerupId)) {
-        reg->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+    CLogicRecord* record = m_powerupSprite->GetLogicRecord();
+    CGruntPowerupSprite* logic = static_cast<CGruntPowerupSprite*>(record->UserLogic());
+    GruntIdentity identity = {m_playerIndex, m_unitIndex};
+    if (!logic->BindToGrunt(identity, powerupId)) {
+        logic->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         m_powerupSprite = NULL;
         return 0;
     }
     return 1;
 }
 
-// @early-stop
 RVA(0x0004d730, 0x96)
 i32 CGrunt::CreateSelectedSprite() {
     if (m_selectedSprite) {
@@ -1570,10 +1570,11 @@ i32 CGrunt::CreateSelectedSprite() {
     );
     m_selectedSprite->GetLogicRecord()->Dispatch(m_selectedSprite);
 
-    CGruntSelectedSprite* reg =
-        static_cast<CGruntSelectedSprite*>(m_selectedSprite->GetLogicRecord()->UserLogic());
-    if (!reg->BindToGrunt(m_playerIndex, m_unitIndex)) {
-        reg->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+    CLogicRecord* record = m_selectedSprite->GetLogicRecord();
+    CGruntSelectedSprite* logic = static_cast<CGruntSelectedSprite*>(record->UserLogic());
+    GruntIdentity identity = {m_playerIndex, m_unitIndex};
+    if (!logic->BindToGrunt(identity)) {
+        logic->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         m_selectedSprite = NULL;
         return 0;
     }

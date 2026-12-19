@@ -22,7 +22,7 @@ public:
     virtual void FireActivation(i32 id) OVERRIDE;
     static void RegisterActs();
 
-    i32 BindToGrunt(i32 playerIndex, i32 unitIndex, i32 powerupId);
+    i32 BindToGrunt(GruntIdentity identity, i32 powerupId);
     i32 Update();
 
     GruntIdentity m_gruntIdentity;

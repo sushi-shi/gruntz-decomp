@@ -8,7 +8,6 @@
 #include <Gruntz/ActReg.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
-#include <Gruntz/GruntCellInline.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/HealthPct.h>
 #include <Gruntz/LogicTypeId.h>
@@ -57,9 +56,8 @@ void CGruntHealthSprite::RegisterActs() {
 }
 
 RVA(0x0007f0d0, 0x6e)
-i32 CGruntHealthSprite::BindToGrunt(i32 playerIndex, i32 unitIndex, i32 displayedValue) {
-    m_gruntIdentity.m_playerIndex = playerIndex;
-    m_gruntIdentity.m_unitIndex = unitIndex;
+i32 CGruntHealthSprite::BindToGrunt(GruntIdentity identity, i32 displayedValue) {
+    m_gruntIdentity = identity;
     i32 slot = 0x15 - ROUND(static_cast<double>(displayedValue) * 0.2);
     m_object->SetImageFrame(slot);
     m_displayedValue = displayedValue;
@@ -73,8 +71,10 @@ i32 CGruntHealthSprite::GetDisplayedValue(CGrunt* g) {
 
 RVA(0x0007f180, 0xb4)
 i32 CGruntHealthSprite::HealthUpdate() {
-
-    CGrunt* e = FindGruntByIdentity(g_gameReg, m_gruntIdentity);
+    CGrunt* e = g_gameReg->GetTriggerMgr()->UnitAt(
+        m_gruntIdentity.m_playerIndex,
+        m_gruntIdentity.m_unitIndex
+    );
     if (e == NULL) {
         return 0;
     }

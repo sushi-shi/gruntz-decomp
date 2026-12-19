@@ -10,6 +10,7 @@
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
+#include <Gruntz/GruntCellInline.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LightFxMgr.h>
 #include <Gruntz/LogicTypeId.h>
@@ -57,9 +58,8 @@ void CGruntPowerupSprite::RegisterActs() {
 }
 
 RVA(0x00080380, 0x6c)
-i32 CGruntPowerupSprite::BindToGrunt(i32 playerIndex, i32 unitIndex, i32 powerupId) {
-    m_gruntIdentity.m_playerIndex = playerIndex;
-    m_gruntIdentity.m_unitIndex = unitIndex;
+i32 CGruntPowerupSprite::BindToGrunt(GruntIdentity identity, i32 powerupId) {
+    m_gruntIdentity = identity;
     m_powerupId = powerupId;
     CShadeTable* rec = g_gameReg->GetLightFxMgr()->GetShadeTable(powerupId);
     CWwdSpriteObject* r = m_object;
@@ -72,10 +72,7 @@ i32 CGruntPowerupSprite::BindToGrunt(i32 playerIndex, i32 unitIndex, i32 powerup
 RVA(0x00080410, 0x51)
 i32 CGruntPowerupSprite::Update() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
-    CGrunt* e = g_gameReg->GetTriggerMgr()->UnitAt(
-        m_gruntIdentity.m_playerIndex,
-        m_gruntIdentity.m_unitIndex
-    );
+    CGrunt* e = FindGruntByIdentity(g_gameReg, m_gruntIdentity);
     if (e != NULL) {
         SET_SCREEN_POS(m_object, e->GetSpriteObject()->m_screenX, e->GetSpriteObject()->m_screenY);
     }

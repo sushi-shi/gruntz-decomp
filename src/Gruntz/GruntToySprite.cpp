@@ -57,9 +57,8 @@ void CGruntToySprite::RegisterActs() {
 }
 
 RVA(0x0007f920, 0x21)
-i32 CGruntToySprite::BindToGrunt(i32 playerIndex, i32 unitIndex) {
-    m_gruntIdentity.m_playerIndex = playerIndex;
-    m_gruntIdentity.m_unitIndex = unitIndex;
+i32 CGruntToySprite::BindToGrunt(GruntIdentity identity) {
+    m_gruntIdentity = identity;
     m_wwdObject->Show();
     return 1;
 }

@@ -23,7 +23,7 @@ public:
     static void RegisterActs();
 
     i32 HealthUpdate();
-    i32 BindToGrunt(i32 playerIndex, i32 unitIndex, i32 displayedValue);
+    i32 BindToGrunt(GruntIdentity identity, i32 displayedValue);
 
     virtual i32 GetDisplayedValue(CGrunt* grunt);
     CGruntHealthSprite();
