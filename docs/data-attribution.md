@@ -13,7 +13,11 @@ owning object, not a second overlapping global.
 
 Compiler-generated identities should come from the automatic oracles:
 
-- String literals: content plus retail reference evidence.
+- String literals require a referenced retail address, the full payload
+  including the terminator, and agreement with the COFF section in every
+  contributing unit. A read-only wide string can start with the same two
+  bytes as a short writable literal. Multiple compatible addresses still
+  require independent evidence.
 - FP pool constants: payload and corroborated ordered relocation sites.
   Decoded x87 scalar reads or explicit pins establish the literal width;
   candidate alignment padding stays in the section layout, outside the

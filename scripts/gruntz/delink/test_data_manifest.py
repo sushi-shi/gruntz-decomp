@@ -227,6 +227,47 @@ class PoolExtentTests(unittest.TestCase):
         self.assertEqual(enrolled[0]["member"], "$T1")
 
 
+class LiteralStorageTests(unittest.TestCase):
+    def rows(self, sections, addresses):
+        objects = []
+        for stem, section in sections.items():
+            obj = SimpleNamespace(
+                section_table=[{"name": section}],
+                iter_symbols=lambda: [(0, 0, 1)],
+                sym_name=lambda _i: "??_C@literal",
+                cstring=lambda _s, _v: b"(",
+            )
+            objects.append((stem, obj))
+        img = SimpleNamespace(cstring=lambda _rva: b"(",
+                              classify_storage=lambda r: addresses[r & ~1])
+        with mock.patch.object(manifest.coffx, "objects", return_value=objects), \
+                mock.patch.object(manifest, "retail", return_value=img), \
+                mock.patch.object(manifest, "_reloc_data_rvas",
+                                  return_value=sorted(addresses)):
+            return manifest.string_rows()
+
+    def test_readonly_prefix_does_not_hide_writable_literal(self):
+        rows, withheld = self.rows({"a": ".data", "b": ".data"},
+                                   {100: "rdata", 200: "data-initialized"})
+        self.assertEqual([(r["object"], r["rva"], r["size"]) for r in rows],
+                         [("a.c", 200, 2), ("b.c", 200, 2)])
+        self.assertEqual([r[0] for r in withheld], [100])
+
+    def test_same_section_duplicates_are_ambiguous(self):
+        rows, withheld = self.rows({"a": ".rdata"}, {100: "rdata", 200: "rdata"})
+        self.assertEqual(rows, [])
+        self.assertEqual([r[0] for r in withheld], [100, 200])
+
+    def test_only_incompatible_retail_address(self):
+        rows, _ = self.rows({"a": ".data"}, {100: "rdata"})
+        self.assertEqual(rows, [])
+
+    def test_folded_owners_must_agree_on_storage(self):
+        rows, _ = self.rows({"a": ".rdata", "b": ".data"},
+                            {100: "rdata", 200: "data-initialized"})
+        self.assertEqual(rows, [])
+
+
 class ReadWidthTests(unittest.TestCase):
     def test_only_decoded_fp_reads_supply_width(self):
         instructions = [b"\xd9\x05", b"\xd8\x1d", b"\xdd\x05", b"\xdc\x35",

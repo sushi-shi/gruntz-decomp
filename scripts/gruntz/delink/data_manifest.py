@@ -378,15 +378,15 @@ def claim_rows(model: Model, tail_oracle) -> tuple[list, list, Counter]:
 def string_rows(base_dir=BASE_DIR):
     """Enrollable `??_C@` string-literal definitions + the withheld ones.
 
-    Both facts are PROVEN: the retail RVA comes from content-matching each
-    relocation-target datum's bytes against the candidate objs' `??_C@` pools
-    (cl's own spelling for those exact bytes); the owner is the candidate obj
-    that defines the literal. A payload emitted by SEVERAL units enrolls once
-    PER OWNING UNIT (that is what a COMDAT is - the linker folded all of them
-    onto one rva). Identical payloads at two retail RVAs collide on one
-    content-derived name; both are withheld.
+    Match the complete narrow payload and the section cl emitted. A read-only
+    CRT object can start with the same bytes as a short writable literal
+    (e.g. the first code unit of a wide string). Such a prefix is not a
+    second copy of the COMDAT. All contributing objects must agree on
+    storage. Retain every contributing object when LINK folds the copies,
+    and withhold a name if multiple compatible retail addresses survive.
     """
     owners: dict[bytes, dict[str, str]] = defaultdict(dict)
+    storage = defaultdict(set)
     for stem, c in coffx.objects(base_dir):
         for idx, value, secnum in c.iter_symbols():
             name = c.sym_name(idx)
@@ -394,6 +394,8 @@ def string_rows(base_dir=BASE_DIR):
                 cs = c.cstring(secnum, value)
                 if cs is not None:
                     owners[cs][stem] = name
+                    section = c.section_table[secnum - 1]["name"]
+                    storage[cs].add(ORDINARY_STORAGE.get(section))
 
     img = retail()
     rows, withheld, by_name = [], [], defaultdict(list)
@@ -408,6 +410,10 @@ def string_rows(base_dir=BASE_DIR):
         if start not in STORAGE or start != end:
             withheld.append((rva, next(iter(units.values())),
                              f"string storage {start} not enrollable"))
+            continue
+        if storage[cs] != {STORAGE[start]}:
+            withheld.append((rva, next(iter(units.values())),
+                             "literal and retail section storage disagree"))
             continue
         for unit, name in sorted(units.items()):
             by_name[name].append(
