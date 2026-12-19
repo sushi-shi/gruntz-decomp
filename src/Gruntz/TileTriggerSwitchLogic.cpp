@@ -651,7 +651,6 @@ i32 CTileTriggerSwitchLogic::AreMultiSwitchLinksActive() {
 RVA(0x00112050, 0x12)
 CTileExclusiveTriggerSwitchLogic::CTileExclusiveTriggerSwitchLogic() {}
 
-// @early-stop
 RVA(0x00112080, 0x138)
 i32 CTileExclusiveTriggerSwitchLogic::SwitchDown() {
 
@@ -663,8 +662,8 @@ i32 CTileExclusiveTriggerSwitchLogic::SwitchDown() {
         if (i >= 0x18) {
             return 1;
         }
-        i32 key = m_linkedSwitchKeys[i];
-        CTileTriggerSwitchLogic* node = m_owner->FindSwitchLogic(key, TRIGID_EXCLUSIVE_SWITCH_4);
+        CTileTriggerSwitchLogic* node =
+            m_owner->FindSwitchLogic(m_linkedSwitchKeys[i], TRIGID_EXCLUSIVE_SWITCH_4);
         if (node == NULL) {
             g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), IDX(TRIGSITE_BCAST_KEY_MISS));
             return 0;
@@ -767,14 +766,10 @@ i32 CGiantRockLogic::BreakRock() {
     return 0;
 }
 
-// @early-stop
 RVA(0x00112590, 0x166)
-i32 CTileTriggerLogic::UncoverPickup(TileCollisionKind tileKind) {
-    i32 tok = m_tileToken;
-    if (tok != 0) {
-        i32 ty = m_tileY;
-        i32 tx = m_tileX;
-        SetMainPlaneTile(g_gameReg, tx, ty, tok);
+i32 CCoveredPowerupLogic::UncoverPickup(TileCollisionKind tileKind) {
+    if (m_tileToken != 0) {
+        SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, m_tileToken);
     } else {
         switch (tileKind) {
             case TILEKIND_COVERED_POWERUP: {
@@ -784,26 +779,21 @@ i32 CTileTriggerLogic::UncoverPickup(TileCollisionKind tileKind) {
                 break;
             }
             case TILEKIND_GAUNTLET_ROCK_B: {
-                i32 ty = m_tileY;
-                i32 tx = m_tileX;
-                SetMainPlaneTile(g_gameReg, tx, ty, 0x5b);
+                SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, 0x5b);
                 break;
             }
             case TILEKIND_GAUNTLET_ROCK_A: {
-                i32 ty = m_tileY;
-                i32 tx = m_tileX;
-                SetMainPlaneTile(g_gameReg, tx, ty, 0x5a);
+                SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, 0x5a);
                 break;
             }
             default:
                 break;
         }
     }
-    CGruntzMgr* reg = g_gameReg;
     DECLARE_TILE_CENTER_PIXEL_PAIR(px, py, m_tileX, m_tileY)
-    reg->GetTriggerMgr()
-        ->SpawnPickup(static_cast<PickupType>(m_dutyOnSpan), px, py, m_dutyOffSpan, 1, 0);
-    if (m_leadInSpan != 0) {
+    g_gameReg->GetTriggerMgr()
+        ->SpawnPickup(GetPickupType(), px, py, GetPickupFaceDirection(), 1, 0);
+    if (GetTextId() != 0) {
         CGameObject* rec = g_gameReg->World()->ChildGroup()->CreateSprite(
             0,
             px,
@@ -815,7 +805,7 @@ i32 CTileTriggerLogic::UncoverPickup(TileCollisionKind tileKind) {
         if (rec == NULL) {
             return 0;
         }
-        rec->SetSmarts(m_leadInSpan);
+        rec->SetSmarts(GetTextId());
     }
     return 1;
 }

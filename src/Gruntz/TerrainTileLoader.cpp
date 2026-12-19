@@ -72,10 +72,11 @@ i32 CTriggerMgr::HandleToolAnimationCue(
             }
 
             if (cellType == TILEKIND_COVERED_POWERUP) {
-                CTileTriggerLogic* found = state->m_tileTriggers->FindLogic(
-                    CellKey(tileX, tileY),
-                    TRIGID_COVERED_POWERUP_26
-                );
+                CCoveredPowerupLogic* found =
+                    static_cast<CCoveredPowerupLogic*>(state->m_tileTriggers->FindLogic(
+                        CellKey(tileX, tileY),
+                        TRIGID_COVERED_POWERUP_26
+                    ));
                 if (found != NULL) {
                     found->UncoverPickup(TILEKIND_COVERED_POWERUP);
                     state->m_tileTriggers->RemoveIdleLogic(found);
@@ -127,10 +128,11 @@ i32 CTriggerMgr::HandleToolAnimationCue(
             }
 
             if (cellType == TILEKIND_GAUNTLET_ROCK_A || cellType == TILEKIND_GAUNTLET_ROCK_B) {
-                CTileTriggerLogic* found = state->m_tileTriggers->FindLogic(
-                    CellKey(tileX, tileY),
-                    TRIGID_COVERED_POWERUP_26
-                );
+                CCoveredPowerupLogic* found =
+                    static_cast<CCoveredPowerupLogic*>(state->m_tileTriggers->FindLogic(
+                        CellKey(tileX, tileY),
+                        TRIGID_COVERED_POWERUP_26
+                    ));
                 if (found != NULL) {
                     found->UncoverPickup(cellType);
                     state->m_tileTriggers->RemoveIdleLogic(found);

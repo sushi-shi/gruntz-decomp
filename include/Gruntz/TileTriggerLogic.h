@@ -81,8 +81,6 @@ public:
 
     i32 UpdateTimedSequence(i32 unusedFrameDelta);
 
-    i32 UncoverPickup(TileCollisionKind tileKind);
-
     i32 HasLinkKey(i32 key);
 
     void PlayMovementSound(TileCollisionKind type);
@@ -189,6 +187,20 @@ public:
 class CCoveredPowerupLogic : public CTileTriggerLogic {
 public:
     CCoveredPowerupLogic();
+
+    i32 UncoverPickup(TileCollisionKind tileKind);
+
+    PickupType GetPickupType() const {
+        return static_cast<PickupType>(m_dutyOnSpan);
+    }
+
+    i32 GetTextId() const {
+        return static_cast<i32>(m_leadInSpan);
+    }
+
+    i32 GetPickupFaceDirection() const {
+        return static_cast<i32>(m_dutyOffSpan);
+    }
 };
 
 class CTileTimeTriggerLogic : public CTileTriggerLogic {
