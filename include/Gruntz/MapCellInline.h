@@ -17,13 +17,11 @@ static inline void ClearTileBit(CGruntzMgr* reg, CGameObject* owner) {
         ->SetObjectIdAt(owner->m_screenX >> TILE_SHIFT_PX, owner->m_screenY >> TILE_SHIFT_PX, 0);
 }
 
-#define SET_MAIN_PLANE_TILE(reg, tileX, tileY, tile)                                               \
-    {                                                                                              \
-        CGruntzMgr* tileRegistry = (reg);                                                          \
-        CLevelPlane* plane = tileRegistry->m_world->GetLevel()->m_mainPlane;                       \
-        SET_LEVEL_PLANE_CELL(plane, tileX, tileY, tile);                                           \
-        tileRegistry->GetTileGrid()->ComputeCellFlags(tileX, tileY, tile);                         \
-    }
+static inline void SetMainPlaneTile(CGruntzMgr* reg, i32 tileX, i32 tileY, i32 tile) {
+    CLevelPlane* plane = reg->m_world->GetLevel()->m_mainPlane;
+    SET_LEVEL_PLANE_CELL(plane, tileX, tileY, tile);
+    reg->GetTileGrid()->ComputeCellFlags(tileX, tileY, tile);
+}
 
 inline SIZE
 CGruntzMapMgr::GetGridSize() const {

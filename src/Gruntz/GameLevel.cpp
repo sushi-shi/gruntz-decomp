@@ -1389,8 +1389,7 @@ i32 CGameLevel::ClampSpan(i32 x, i32 y, i32* outLo, i32* outHi) {
     if (tile == UNINIT_FILL || tile == s_tileClear) {
         return 0;
     }
-    CTileImageSet* set =
-        static_cast<CTileImageSet*>(m_imageSets[tile & WWD_TILE_IMAGE_SET_INDEX_MASK]);
+    CTileImageSet* set = TileImageAt(tile);
     *outLo = alignedX;
     *outHi = alignedX + set->m_width - 1;
     return 1;

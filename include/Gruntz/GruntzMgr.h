@@ -234,7 +234,7 @@ public:
     }
     i32 AdvanceComputerPlayerTurns();
     i32 InitializeBattlezPlayers();
-    void SetCellHeight(i32 x, i32 y, i32 value);
+    void SetTileHandle(i32 x, i32 y, i32 tileHandle);
     i32 LoadLevel(i32 level, b32 forceTransition, i32 unused);
     i32 SwitchToNextState();
 

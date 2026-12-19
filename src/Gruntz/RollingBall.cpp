@@ -21,7 +21,6 @@
 #include <Gruntz/GruntDirection.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LevelArea.h>
-#include <Gruntz/LevelCollisionInline.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/MovingDeathTileId.h>
@@ -204,18 +203,9 @@ i32 CRollingBall::Update() {
             }
             CLevelPlane* pl = lvl->m_mainPlane;
             i32 raw = pl->m_tileHandles[pl->m_tileRowOffsets[tileY] + tileX];
-            i32 act;
-            if (raw != UNINIT_FILL && raw != -1) {
-                act = GetTileOriginCollisionCode(
-                    static_cast<CTileImageSet*>(
-                        lvl->m_imageSets[raw & WWD_TILE_IMAGE_SET_INDEX_MASK]
-                    )
-                );
-            } else {
-                act = 0;
-            }
+            TileCollisionKind collision = lvl->CollisionAtHandle(raw, 0, 0);
 
-            switch (static_cast<TileCollisionKind>(act)) {
+            switch (collision) {
                 case TILEKIND_DEATH:
                 case TILEKIND_DEATHBRIDGE_UP:
                 case TILEKIND_TOGGLEDEATHBRIDGE_UP: {
@@ -230,7 +220,7 @@ i32 CRollingBall::Update() {
                         case AREA_HONEY_I_SHRUNK_THE_GRUNTZ:
                             fall = "LEVEL_ROLLINGBALL_EXPLOSION";
                             explosion = "LEVEL_ROLLINGBALLEXPLOSION";
-                            act = 1;
+                            collision = TILEKIND_SOLID;
                             break;
                         default: {
                             fall = "LEVEL_ROLLINGBALL_SINK";
@@ -252,7 +242,7 @@ i32 CRollingBall::Update() {
                     }
                     SetImageSetByName(fall);
                     SwitchAnimationByName(explosion, 0);
-                    if (act != IDX(TILEKIND_DEATH)) {
+                    if (collision != TILEKIND_DEATH) {
                         m_explodeLatch = true;
                         return 0;
                     }
@@ -399,17 +389,7 @@ i32 CRollingBall::Update() {
             }
             CLevelPlane* pl2 = lvl2->m_mainPlane;
             i32 raw2 = pl2->m_tileHandles[pl2->m_tileRowOffsets[tileY2] + tileX2];
-            i32 act2;
-            if (raw2 != UNINIT_FILL && raw2 != -1) {
-                act2 = GetTileOriginCollisionCode(
-                    static_cast<CTileImageSet*>(
-                        lvl2->m_imageSets[raw2 & WWD_TILE_IMAGE_SET_INDEX_MASK]
-                    )
-                );
-            } else {
-                act2 = 0;
-            }
-            switch (static_cast<TileCollisionKind>(act2)) {
+            switch (lvl2->CollisionAtHandle(raw2, 0, 0)) {
                 case TILEKIND_ARROW_UP_A:
                 case TILEKIND_ARROW_UP_B:
                     m_object->m_direction = IDX(CARDINAL_NORTH);

@@ -30,10 +30,6 @@ LookupTileCollisionAtPixelDirect(CGameLevel* level, i32 pixelX, i32 pixelY) {
     return level->CollisionAtHandle(tileHandle, tilePixelX, tilePixelY);
 }
 
-static __inline i32 GetTileOriginCollisionCode(CTileImageSet* imageSet) {
-    return IDX(imageSet->GetCollisionAt(0, 0));
-}
-
 static __inline TileCollisionKind
 LookupTileOriginCollisionDirect(CGameLevel* level, i32 tileX, i32 tileY) {
     CLAMP_TILE_TO_PLANE(tileX, tileY, level->m_mainPlane);

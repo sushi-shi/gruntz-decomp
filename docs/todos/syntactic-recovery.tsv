@@ -112,7 +112,6 @@ rva	unit	function	lost_max	cur
 0x075e90	terraintileloader	?HandleToolAnimationCue@CTriggerMgr@@QAEHHHHHW4PickupType@@W4AnimationEventCode@@@Z	86.1938	85.7626
 0x10ee20	tilelogicpump	??0CCheckpointTrigger@@QAE@PAUCGameObject@@@Z	99.9398	99.8675
 0x10f6a0	tilelogicpump	?TryActivateCheckpoint@CCheckpointTrigger@@QAEHXZ	100.0000	98.3602
-0x110c10	tileswitchlogic	?Tick@CTileTriggerLogic@@UAEHXZ	95.5831	94.9255
 0x07cf40	triggermgr	?CenterOnGroup@CTriggerMgr@@QAEHH@Z	100.0000	99.8673
 0x078430	triggermgr	?ClearSelection@CTriggerMgr@@QAEXXZ	100.0000	99.3902
 0x07b1b0	triggermgr	?HandleActionOptionsPointer@CTriggerMgr@@QAEHHH@Z	100.0000	95.7549

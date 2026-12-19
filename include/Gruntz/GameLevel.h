@@ -82,13 +82,17 @@ public:
         return m_viewportRect;
     }
 
+    CTileImageSet* TileImageAt(i32 handle) const {
+        return static_cast<CTileImageSet*>(
+            m_imageSets.GetAt(handle & WWD_TILE_IMAGE_SET_INDEX_MASK)
+        );
+    }
+
     TileCollisionKind CollisionAtHandle(i32 cell, i32 x, i32 y) {
         if (cell == UNINIT_FILL || cell == s_tileClear) {
             return TILEKIND_PASSABLE;
         }
-        CTileImageSet* set =
-            static_cast<CTileImageSet*>(m_imageSets[cell & WWD_TILE_IMAGE_SET_INDEX_MASK]);
-        return set->GetCollisionAt(x, y);
+        return TileImageAt(cell)->GetCollisionAt(x, y);
     }
 
     i32 IsValidWwd(const char* name, WwdHeader* headerBuf);

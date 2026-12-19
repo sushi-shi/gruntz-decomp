@@ -93,7 +93,7 @@ i32 CTriggerMgr::HandleToolAnimationCue(
                 i32 recovered = m_world->m_level->m_mainPlane->m_tileHandles
                                     [m_world->m_level->m_mainPlane->m_tileRowOffsets[tileY] + tileX]
                                 - 1;
-                SET_MAIN_PLANE_TILE(g_gameReg, tileX, tileY, recovered);
+                SetMainPlaneTile(g_gameReg, tileX, tileY, recovered);
                 return 1;
             }
             return 0;
@@ -135,9 +135,9 @@ i32 CTriggerMgr::HandleToolAnimationCue(
                     found->UncoverPickup(cellType);
                     state->m_tileTriggers->RemoveIdleLogic(found);
                 } else if (cellType == TILEKIND_GAUNTLET_ROCK_A) {
-                    SET_MAIN_PLANE_TILE(g_gameReg, tileX, tileY, 0x5a);
+                    SetMainPlaneTile(g_gameReg, tileX, tileY, 0x5a);
                 } else {
-                    SET_MAIN_PLANE_TILE(g_gameReg, tileX, tileY, 0x5b);
+                    SetMainPlaneTile(g_gameReg, tileX, tileY, 0x5b);
                 }
             } else if (cellType == TILEKIND_GIANT_ROCK) {
                 CGiantRockLogic* rock = state->m_tileTriggers->FindNearbyGiantRock(tileX, tileY);

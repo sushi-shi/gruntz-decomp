@@ -1605,9 +1605,9 @@ i32 CTriggerMgr::ApplyExplosion(i32 centerX, i32 centerY, i32 radiusTiles, i32 k
             } else {
                 CGruntzMgr* reg = g_gameReg;
                 if (type == TILEKIND_GAUNTLET_ROCK_A) {
-                    SET_MAIN_PLANE_TILE(reg, tx, ty, 0x5a);
+                    SetMainPlaneTile(reg, tx, ty, 0x5a);
                 } else {
-                    SET_MAIN_PLANE_TILE(reg, tx, ty, 0x5b);
+                    SetMainPlaneTile(reg, tx, ty, 0x5b);
                 }
             }
 
