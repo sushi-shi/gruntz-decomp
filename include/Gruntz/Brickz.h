@@ -103,69 +103,80 @@ inline void BrickzCell::SetTileAttributes(i32 tileId, TileCollisionKind typeCode
     i32 edgeBit = oldFlags & BRICKZ_CELL_OCCUPIED;
     i32 keep = oldFlags & 0x1bf40000;
 
+    // Separate case bodies preserve the full tile dispatch table in VC5.
     switch (typeCode) {
         case TILEKIND_SOLID:
-            m_flags = 0x1;
+            m_flags = IDX(CELL_FLAG_SOLID);
             break;
         case TILEKIND_WATER:
-            m_flags = 0x100;
+            m_flags = IDX(CELL_FLAG_WATER);
             break;
         case TILEKIND_TOGGLEWATERBRIDGE_UP:
-            m_flags = 0x300;
+            m_flags = IDX(CELL_FLAG_WATER | CELL_FLAG_TOGGLE_BRIDGE);
             break;
         case TILEKIND_SINK_HAZARD:
-            m_flags = 0x800;
+            m_flags = IDX(CELL_FLAG_SINK_HAZARD);
             break;
         case TILEKIND_CHECKPOINTPYRAMID_DOWN:
-            m_flags = 0x4002008;
+            m_flags =
+                BRICKZ_CELL_ROUTE_MASKB | IDX(CELL_FLAG_PYRAMID_DOWN | CELL_FLAG_PYRAMID_OR_BRIDGE);
             break;
         case TILEKIND_WHITEPYRAMID_DOWN:
-            m_flags = 0x4002008;
+            m_flags =
+                BRICKZ_CELL_ROUTE_MASKB | IDX(CELL_FLAG_PYRAMID_DOWN | CELL_FLAG_PYRAMID_OR_BRIDGE);
             break;
         case TILEKIND_ORANGEPYRAMID_DOWN:
-            m_flags = 0x4002008;
+            m_flags =
+                BRICKZ_CELL_ROUTE_MASKB | IDX(CELL_FLAG_PYRAMID_DOWN | CELL_FLAG_PYRAMID_OR_BRIDGE);
             break;
         case TILEKIND_BLACKPYRAMID_DOWN:
-            m_flags = 0x4002008;
+            m_flags =
+                BRICKZ_CELL_ROUTE_MASKB | IDX(CELL_FLAG_PYRAMID_DOWN | CELL_FLAG_PYRAMID_OR_BRIDGE);
             break;
         case TILEKIND_GREENPYRAMID_DOWN:
-            m_flags = 0x4002008;
+            m_flags =
+                BRICKZ_CELL_ROUTE_MASKB | IDX(CELL_FLAG_PYRAMID_DOWN | CELL_FLAG_PYRAMID_OR_BRIDGE);
             break;
         case TILEKIND_REDPYRAMID_DOWN:
-            m_flags = 0x4002008;
+            m_flags =
+                BRICKZ_CELL_ROUTE_MASKB | IDX(CELL_FLAG_PYRAMID_DOWN | CELL_FLAG_PYRAMID_OR_BRIDGE);
             break;
         case TILEKIND_PURPLEPYRAMID_DOWN:
-            m_flags = 0x4002008;
+            m_flags =
+                BRICKZ_CELL_ROUTE_MASKB | IDX(CELL_FLAG_PYRAMID_DOWN | CELL_FLAG_PYRAMID_OR_BRIDGE);
             break;
         case TILEKIND_GAUNTLET_ROCK_A:
-            m_flags = 0x2001 | IDX(CELL_FLAG_BREAKABLE);
+            m_flags = BRICKZ_CELL_ROUTE_MASKB | IDX(CELL_FLAG_SOLID | CELL_FLAG_BREAKABLE);
             break;
         case TILEKIND_GAUNTLET_ROCK_B:
-            m_flags = 0x2001 | IDX(CELL_FLAG_BREAKABLE);
+            m_flags = BRICKZ_CELL_ROUTE_MASKB | IDX(CELL_FLAG_SOLID | CELL_FLAG_BREAKABLE);
             break;
         case TILEKIND_GIANT_ROCK:
-            m_flags = 0x2001 | IDX(CELL_FLAG_BREAKABLE);
+            m_flags = BRICKZ_CELL_ROUTE_MASKB | IDX(CELL_FLAG_SOLID | CELL_FLAG_BREAKABLE);
             break;
         case TILEKIND_GAUNTLET_BRICK_A:
-            m_flags = 0x2001 | IDX(CELL_FLAG_BREAKABLE | CELL_FLAG_GAUNTLET_BRICK);
+            m_flags = BRICKZ_CELL_ROUTE_MASKB
+                      | IDX(CELL_FLAG_SOLID | CELL_FLAG_BREAKABLE | CELL_FLAG_GAUNTLET_BRICK);
             break;
         case TILEKIND_GAUNTLET_BRICK_B:
-            m_flags = 0x2001 | IDX(CELL_FLAG_BREAKABLE | CELL_FLAG_GAUNTLET_BRICK);
+            m_flags = BRICKZ_CELL_ROUTE_MASKB
+                      | IDX(CELL_FLAG_SOLID | CELL_FLAG_BREAKABLE | CELL_FLAG_GAUNTLET_BRICK);
             break;
         case TILEKIND_GAUNTLET_BRICK_C:
-            m_flags = 0x2001 | IDX(CELL_FLAG_BREAKABLE | CELL_FLAG_GAUNTLET_BRICK);
+            m_flags = BRICKZ_CELL_ROUTE_MASKB
+                      | IDX(CELL_FLAG_SOLID | CELL_FLAG_BREAKABLE | CELL_FLAG_GAUNTLET_BRICK);
             break;
         case TILEKIND_HIDDEN_POWERUP:
             m_flags = IDX(CELL_FLAG_HIDDEN_POWERUP);
             break;
         case TILEKIND_AI_PATH_BLOCKER:
-            m_flags = 0x2001;
+            m_flags = BRICKZ_CELL_ROUTE_MASKB | IDX(CELL_FLAG_SOLID);
             break;
         case TILEKIND_WATERBRIDGE_UP:
-            m_flags = 0x108;
+            m_flags = IDX(CELL_FLAG_WATER | CELL_FLAG_PYRAMID_OR_BRIDGE);
             break;
         case TILEKIND_DEATHBRIDGE_UP:
-            m_flags = 0xa;
+            m_flags = IDX(CELL_FLAG_SPECIAL | CELL_FLAG_PYRAMID_OR_BRIDGE);
             break;
         case TILEKIND_DEATH:
             m_flags = IDX(CELL_FLAG_SPECIAL);
@@ -177,85 +188,85 @@ inline void BrickzCell::SetTileAttributes(i32 tileId, TileCollisionKind typeCode
             m_flags = IDX(CELL_FLAG_COVERED_POWERUP);
             break;
         case TILEKIND_TOGGLEDEATHBRIDGE_UP:
-            m_flags = 0x202;
+            m_flags = IDX(CELL_FLAG_SPECIAL | CELL_FLAG_TOGGLE_BRIDGE);
             break;
         case TILEKIND_SWITCH_A:
-            m_flags = 0x4;
+            m_flags = IDX(CELL_FLAG_SWITCH);
             break;
         case TILEKIND_SWITCH_A_UP:
-            m_flags = 0x4;
+            m_flags = IDX(CELL_FLAG_SWITCH);
             break;
         case TILEKIND_SWITCH_B:
-            m_flags = 0x4;
+            m_flags = IDX(CELL_FLAG_SWITCH);
             break;
         case TILEKIND_SWITCH_B_UP:
-            m_flags = 0x4;
+            m_flags = IDX(CELL_FLAG_SWITCH);
             break;
         case TILEKIND_MULTI_SWITCH:
-            m_flags = 0x4;
+            m_flags = IDX(CELL_FLAG_SWITCH);
             break;
         case TILEKIND_MULTI_SWITCH_UP:
-            m_flags = 0x4;
+            m_flags = IDX(CELL_FLAG_SWITCH);
             break;
         case TILEKIND_SWITCH_C:
-            m_flags = 0x4;
+            m_flags = IDX(CELL_FLAG_SWITCH);
             break;
         case TILEKIND_SWITCH_C_UP:
-            m_flags = 0x4;
+            m_flags = IDX(CELL_FLAG_SWITCH);
             break;
         case TILEKIND_EXCLUSIVE_SWITCH:
-            m_flags = 0x4;
+            m_flags = IDX(CELL_FLAG_SWITCH);
             break;
         case TILEKIND_EXCLUSIVE_SWITCH_UP:
-            m_flags = 0x4;
+            m_flags = IDX(CELL_FLAG_SWITCH);
             break;
         case TILEKIND_SECRET_SWITCH:
-            m_flags = 0x4;
+            m_flags = IDX(CELL_FLAG_SWITCH);
             break;
         case TILEKIND_SECRET_SWITCH_UP:
-            m_flags = 0x4;
+            m_flags = IDX(CELL_FLAG_SWITCH);
             break;
         case TILEKIND_TIME_SWITCH:
-            m_flags = 0x4;
+            m_flags = IDX(CELL_FLAG_SWITCH);
             break;
         case TILEKIND_TIME_SWITCH_UP:
-            m_flags = 0x4;
+            m_flags = IDX(CELL_FLAG_SWITCH);
             break;
         case TILEKIND_CHECKPOINT:
-            m_flags = 0x4;
+            m_flags = IDX(CELL_FLAG_SWITCH);
             break;
         case TILEKIND_CHECKPOINT_UP:
-            m_flags = 0x4;
+            m_flags = IDX(CELL_FLAG_SWITCH);
             break;
         case TILEKIND_ARROW_UP_A:
-            m_flags = 0x80;
+            m_flags = IDX(CELL_FLAG_ARROW);
             break;
         case TILEKIND_ARROW_DOWN_A:
-            m_flags = 0x80;
+            m_flags = IDX(CELL_FLAG_ARROW);
             break;
         case TILEKIND_ARROW_LEFT_A:
-            m_flags = 0x80;
+            m_flags = IDX(CELL_FLAG_ARROW);
             break;
         case TILEKIND_ARROW_RIGHT_A:
-            m_flags = 0x80;
+            m_flags = IDX(CELL_FLAG_ARROW);
             break;
         case TILEKIND_ARROW_UP_B:
-            m_flags = 0x80;
+            m_flags = IDX(CELL_FLAG_ARROW);
             break;
         case TILEKIND_ARROW_DOWN_B:
-            m_flags = 0x80;
+            m_flags = IDX(CELL_FLAG_ARROW);
             break;
         case TILEKIND_ARROW_LEFT_B:
-            m_flags = 0x80;
+            m_flags = IDX(CELL_FLAG_ARROW);
             break;
         case TILEKIND_ARROW_RIGHT_B:
-            m_flags = 0x80;
+            m_flags = IDX(CELL_FLAG_ARROW);
             break;
         case TILEKIND_ARROW_CURRENT:
-            m_flags = 0x80;
+            m_flags = IDX(CELL_FLAG_ARROW);
             break;
         case TILEKIND_SPIKES:
-            m_flags = 0x400;
+            m_flags = IDX(CELL_FLAG_SPIKES);
             break;
         default:
             m_flags = (tileId == -1) ? IDX(CELL_FLAG_SPECIAL) : 0;
@@ -315,7 +326,7 @@ inline i32 CMapMgr::CellFlagsAt(i32 x, i32 y) {
     if (static_cast<u32>(x) < m_width && static_cast<u32>(y) < m_height) {
         return m_rows[y][x].m_flags;
     }
-    return 1;
+    return IDX(CELL_FLAG_SOLID);
 }
 
 inline i32 CMapMgr::ObjectIdAt(u32 x, u32 y) const {
@@ -329,9 +340,9 @@ inline void CMapMgr::SetObjectIdAt(u32 x, u32 y, i32 objectId) {
     if (x < m_width && y < m_height) {
         m_rows[y][x].m_objectId = objectId;
         if (objectId != 0) {
-            CellFlagsAtUnchecked(x, y) |= 0x40000;
+            CellFlagsAtUnchecked(x, y) |= IDX(CELL_FLAG_OBJECT);
         } else {
-            CellFlagsAtUnchecked(x, y) &= ~0x40000;
+            CellFlagsAtUnchecked(x, y) &= ~IDX(CELL_FLAG_OBJECT);
         }
     }
 }

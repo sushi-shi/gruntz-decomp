@@ -42,6 +42,7 @@
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntPickupInline.h>
 #include <Gruntz/GruntPoweredStateMacros.h>
+#include <Gruntz/GruntRouteInline.h>
 #include <Gruntz/GruntSpriteMacros.h>
 #include <Gruntz/GruntzMapMgr.h>
 #include <Gruntz/GruntzMgr.h>
@@ -641,14 +642,6 @@ void CGrunt::ReapplyLoopSoundParams() {
 RVA(0x00057d80, 0x11)
 void CGrunt::DestroyAnims() {
     STOP_GRUNT_LOOP_SOUNDS;
-}
-
-static inline b32 CanEnterCell(i32 cellFlags, i32 blockedMask, i32 passableMask) {
-    i32 blocked = cellFlags & blockedMask;
-    if (blocked & BRICKZ_CELL_OCCUPIED) {
-        return false;
-    }
-    return blocked == 0 || (cellFlags & passableMask) != 0;
 }
 
 RVA(0x00057db0, 0x8f8)

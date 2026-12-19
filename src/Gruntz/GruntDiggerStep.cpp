@@ -19,6 +19,7 @@
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntPuddle.h>
 #include <Gruntz/GruntSpriteMacros.h>
+#include <Gruntz/GruntToolInline.h>
 #include <Gruntz/GruntzMapMgr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/MapCellFlags.h>
@@ -54,49 +55,29 @@ i32 CGrunt::StepDiggerBehavior() {
 
     FIND_NEAREST_ENEMY_AT_TARGET(g, atTarget)
 
-    m_defenderPx = m_lastTilePx;
+    SetDefenderPosition(LastTilePx());
 
-    b32 inCombat = m_inCombat;
+    b32 inCombat = IsInCombat();
     if (inCombat != false) {
-        b32 attackQueued = m_attackQueued;
+        b32 attackQueued = IsAttackQueued();
         if (attackQueued == false) {
-            if (m_attackWindupActive != false) {
+            if (IsAttackWindupActive() != false) {
                 return 1;
             }
-            if (m_stamina >= STAMINA_FULL) {
+            if (GetStamina() >= STAMINA_FULL) {
                 if (TryAttackRememberedTarget(1) != NULL) {
                     return 1;
                 }
                 if (atTarget && g == NULL) {
                     return 1;
                 }
-                if (m_inCombat == false) {
-                    return 1;
-                }
-                if (m_attackQueued != false) {
-                    return 1;
-                }
-                m_busy = false;
-                m_attackWindupActive = false;
-                m_attackQueued = false;
-                m_inCombat = false;
-                ResetIdleAnimation(1, 0, 0);
+                FinishGruntCombat(this);
                 return 1;
             }
             if (atTarget) {
                 return 1;
             }
-            if (m_inCombat == false) {
-                return 1;
-            }
-            if (m_attackQueued != false) {
-                return 1;
-            }
-            m_busy = false;
-            m_attackWindupActive = false;
-            m_attackQueued = false;
-            m_inCombat = false;
-            ResetIdleAnimation(1, 0, 0);
+            FinishGruntCombat(this);
             return 1;
         }
         m_attackQueued = false;
@@ -104,38 +85,30 @@ i32 CGrunt::StepDiggerBehavior() {
     }
 
     if (g == NULL || GruntInRadius(g->GetPlayerIndex(), g->GetUnitIndex()) == 0) {
-        m_blockedVoicePending = false;
-        goto L_tailc;
-    }
-    if (m_inCombat != false) {
-        goto L_tailc;
-    }
-    if (m_stamina >= STAMINA_FULL && g->GetSpriteObject()->m_screenX == g->m_lastTilePx.m_x
-        && g->GetSpriteObject()->m_screenY == g->m_lastTilePx.m_y
-        && IsWithinReach(g->GetSpriteObject()->m_screenX, g->GetSpriteObject()->m_screenY) != 0) {
-        ATTACK_GRUNT(g);
-        m_dwell = 0;
-        return 1;
-    }
-    if (m_inCombat != false) {
-        goto L_tailc;
-    }
-    if (static_cast<u32>(m_dwell) <= DWELL_REPATH_MS) {
-        goto L_tailc;
-    }
-    Coord targetTile = ScreenTile(g);
-    if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, m_arrivalFlags, 1, 0) != 0) {
-        if (m_blockedVoicePending != false) {
-            PLAY_VOICE_IN_VIEW(0x366);
-            m_blockedVoicePending = false;
+        SetBlockedVoicePending(false);
+    } else if (IsInCombat() == false) {
+        if (GetStamina() >= STAMINA_FULL && IsGruntAtSavedScreenPos(g)
+            && IsWithinReach(g->GetSpriteObject()->m_screenX, g->GetSpriteObject()->m_screenY)
+                   != 0) {
+            ATTACK_GRUNT(g);
+            ResetDwell();
+            return 1;
         }
-        m_dwell = 0;
+        if (IsInCombat() == false && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
+            Coord targetTile = ScreenTile(g);
+            if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetArrivalFlags(), 1, 0) != 0) {
+                if (IsBlockedVoicePending() != false) {
+                    PLAY_VOICE_IN_VIEW(0x366);
+                    SetBlockedVoicePending(false);
+                }
+                ResetDwell();
+            }
+        }
     }
 
-L_tailc:
     if (CoordsEmpty()) {
-        if ((m_inCombat == false) & (static_cast<u32>(m_dwell) > DWELL_SEEK_PATH_MS)) {
-            i32 r = m_defenderRadius;
+        if ((IsInCombat() == false) & (static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS)) {
+            i32 r = GetDefenderRadius();
             CRect box(tileX - r, tileY - r, tileX + r, tileY + r);
             CRect gb(0, 0, grid->GetWidth(), grid->GetHeight());
             CRect isect;
@@ -143,11 +116,10 @@ L_tailc:
                 isect = box;
             }
             i32 best = INT_MAX;
-            i32 bestCol = -1;
-            i32 bestRow = -1;
+            Coord bestTile = {-1, -1};
             grid->Clip(&isect);
             for (i32 row = isect.top; row < isect.bottom; row++) {
-                BrickzCell* cell = &grid->m_rows[row][isect.left];
+                BrickzCell* cell = &grid->CellAtUnchecked(isect.left, row);
                 for (i32 col = isect.left; col < isect.right; col++) {
                     if ((cell->m_flags & IDX(CELL_FLAG_COVERED_POWERUP)) != 0) {
                         i32 dr = row - tileY;
@@ -157,32 +129,28 @@ L_tailc:
                         i32 dist = dr + dc;
                         if (dist < best) {
                             best = dist;
-                            bestCol = col;
-                            bestRow = row;
+                            bestTile.m_x = col;
+                            bestTile.m_y = row;
                         }
                     }
                     cell++;
                 }
             }
             if (best != INT_MAX) {
-                i32 dc = bestCol - tileX;
-                dc = abs(dc);
-                i32 dr = bestRow - tileY;
-                dr = abs(dr);
-                if (dc <= 1 && dr <= 1) {
+                if (abs(bestTile.m_x - tileX) <= 1 && abs(bestTile.m_y - tileY) <= 1) {
                     m_triggerMgr->UseEquippedToolAt(
-                        m_playerIndex,
-                        m_unitIndex,
-                        (bestCol << TILE_SHIFT_PX) + TILE_HALF_PX,
-                        (bestRow << TILE_SHIFT_PX) + TILE_HALF_PX
+                        GetPlayerIndex(),
+                        GetUnitIndex(),
+                        TileCenterPixel(bestTile.m_x),
+                        TileCenterPixel(bestTile.m_y)
                     );
                     SetEntrancePos(1, 1);
                 } else {
-                    MoveToTile(bestCol, bestRow, 0, m_arrivalFlags, 1, 0);
+                    MoveToTile(bestTile.m_x, bestTile.m_y, 0, GetArrivalFlags(), 1, 0);
                 }
             }
             grid->Clip(NULL);
-            m_dwell = 0;
+            ResetDwell();
         }
         return 1;
     }
@@ -190,17 +158,17 @@ L_tailc:
         Coord* coord = GetHeadCoord();
         i32 col = coord->m_x;
         i32 row = coord->m_y;
-        BrickzCell* cell = &grid->m_rows[row][col];
+        BrickzCell* cell = &grid->CellAtUnchecked(col, row);
         if ((cell->m_flags & IDX(CELL_FLAG_REVEALED_POWERUP)) != 0
             || (cell->m_flags & IDX(CELL_FLAG_COVERED_POWERUP)) != 0) {
             m_triggerMgr->UseEquippedToolAt(
-                m_playerIndex,
-                m_unitIndex,
-                (col << TILE_SHIFT_PX) + TILE_HALF_PX,
-                (row << TILE_SHIFT_PX) + TILE_HALF_PX
+                GetPlayerIndex(),
+                GetUnitIndex(),
+                TileCenterPixel(col),
+                TileCenterPixel(row)
             );
             SetEntrancePos(1, 1);
-            m_dwell = 0;
+            ResetDwell();
         }
     }
     return 1;

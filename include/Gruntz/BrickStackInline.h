@@ -10,13 +10,12 @@ static inline i32 RollBrickColor(i32 totalWeight) {
 }
 
 static __inline BrickTileId PickOneBrickStack(
-    i32 totalWeight,
+    i32 colorRoll,
     i32 brownThreshold,
     i32 redThreshold,
     i32 blueThreshold,
     i32 goldThreshold
 ) {
-    i32 colorRoll = RollBrickColor(totalWeight);
     if (colorRoll <= brownThreshold) {
         return BRICKTILE_BROWN_1;
     }
@@ -33,13 +32,12 @@ static __inline BrickTileId PickOneBrickStack(
 }
 
 static __inline BrickTileId PickTwoBrickStack(
-    i32 totalWeight,
+    i32 colorRoll,
     i32 brownThreshold,
     i32 redThreshold,
     i32 blueThreshold,
     i32 goldThreshold
 ) {
-    i32 colorRoll = RollBrickColor(totalWeight);
     if (colorRoll <= brownThreshold) {
         return BRICKTILE_BROWN_2;
     }
@@ -64,13 +62,12 @@ static __inline BrickTileId PickTwoBrickStack(
 }
 
 static __inline BrickTileId PickThreeBrickStack(
-    i32 totalWeight,
+    i32 colorRoll,
     i32 brownThreshold,
     i32 redThreshold,
     i32 blueThreshold,
     i32 goldThreshold
 ) {
-    i32 colorRoll = RollBrickColor(totalWeight);
     if (colorRoll <= brownThreshold) {
         return BRICKTILE_BROWN_3;
     }

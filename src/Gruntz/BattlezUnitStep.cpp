@@ -2,60 +2,25 @@
 
 #include <rva.h>
 
-#include <Bute/ButeMgr.h>
-#include <DDrawMgr/DDrawChildGroup.h>
-#include <Gruntz/ActReg.h>
-#include <Gruntz/BattlezDifficulty.h>
 #include <Gruntz/BattlezMapConfig.h>
 #include <Gruntz/BattlezRouteMaskPreset.h>
 #include <Gruntz/BattlezTask.h>
-#include <Gruntz/BrickTileId.h>
-#include <Gruntz/Brickz.h>
 #include <Gruntz/CoordNode.h>
-#include <Gruntz/CoordPool.h>
-#include <Gruntz/EnemyAiType.h>
-#include <Gruntz/GameLevel.h>
-#include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRand.h>
-#include <Gruntz/GameRegistry.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntAiState.h>
-#include <Gruntz/GruntCoordRecycleMacros.h>
-#include <Gruntz/GruntDirStatics.h>
+#include <Gruntz/GruntCoordInline.h>
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntPickupInline.h>
-#include <Gruntz/GruntPuddle.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzPlayer.h>
-#include <Gruntz/LogicTypeId.h>
+#include <Gruntz/MapClipInline.h>
 #include <Gruntz/MapMgr.h>
-#include <Gruntz/PickupType.h>
-#include <Gruntz/Play.h>
-#include <Gruntz/ScanGridMacros.h>
-#include <Gruntz/SerialArchive.h>
-#include <Gruntz/SpriteStateFlags.h>
-#include <Gruntz/StaminaPct.h>
-#include <Gruntz/TileActionEvent.h>
-#include <Gruntz/TileCollisionKind.h>
-#include <Gruntz/TileTriggerContainer.h>
-#include <Gruntz/TileTriggerLogic.h>
-#include <Gruntz/TileTriggerSwitchLogic.h>
 #include <Gruntz/TriggerMgr.h>
-#include <Gruntz/TypeKeyColl.h>
-#include <Gruntz/UserLogic.h>
-#include <Gruntz/VoiceManager.h>
-#include <Io/FileMem.h>
-#include <Lith/BDefs.h>
 #include <Wap32/TileGeometry.h>
-#include <Wwd/WwdFile.h>
-#include <ZTools/BitSet.h>
 
-#include <limits.h>
 #include <math.h>
-#include <new>
 #include <stdlib.h>
-#include <string.h>
 
 DATA(0x0022b7ec)
 i32 g_battlezRoutePassableMask;
@@ -64,7 +29,8 @@ inline CGrunt* CBattlezAiController::FindNearbyEnemy(CGrunt* unit) {
     i32 width = m_tileGrid->GetWidth();
     i32 height = m_tileGrid->GetHeight();
     Coord searchTile;
-    unit->GetScreenTile(&searchTile);
+    unit->GetScreenPos(&searchTile);
+    ScreenTile(&searchTile);
     return FindNearestEnemyInBox(
         searchTile.m_x,
         searchTile.m_y,
@@ -73,137 +39,108 @@ inline CGrunt* CBattlezAiController::FindNearbyEnemy(CGrunt* unit) {
     );
 }
 
+// @early-stop
 RVA(0x00031610, 0x501)
 i32 CBattlezAiController::PursueNearbyEnemy(CGrunt* unit) {
     if (unit->CoordsEmpty()) {
-        if (unit->GetAiState() == AISTATE_ATTACK) {
-            goto inflight;
-        }
-
-        CGrunt* candidateTarget = FindNearbyEnemy(unit);
-        if (candidateTarget != NULL) {
-            Coord targetTile;
-            candidateTarget->GetScreenTile((&targetTile));
-            if (unit->MoveToTile(targetTile.m_x, targetTile.m_y, 0xd87, 0, 1, 0) == 0) {
+        if (unit->GetAiState() != AISTATE_ATTACK) {
+            CGrunt* candidateTarget = FindNearbyEnemy(unit);
+            if (candidateTarget != NULL) {
+                Coord targetTile;
+                candidateTarget->GetScreenTile(&targetTile);
+                if (unit->MoveToTile(targetTile.m_x, targetTile.m_y, 0xd87, 0, 1, 0) == 0) {
+                    return 1;
+                }
+                unit->SetAiAttackTarget(candidateTarget);
+                AcceptAlways(unit);
                 return 1;
             }
-            unit->SetAiAttackTarget(candidateTarget);
-            AcceptAlways(unit);
+
+            if (static_cast<u32>(unit->GetDwell()) > static_cast<u32>(m_idleRerouteDelay)) {
+                Coord currentTile;
+                unit->GetScreenTile(&currentTile);
+                RerouteIdleUnit(
+                    unit,
+                    currentTile.m_x,
+                    currentTile.m_y,
+                    m_idleBurnRandX,
+                    m_idleBurnRandY,
+                    -1
+                );
+                if (unit->CoordCount() > m_idleRouteLimitX + m_idleRouteLimitY) {
+                    unit->RecycleCoords();
+                }
+                unit->ResetDwell();
+            }
             return 1;
         }
-
-        if (static_cast<u32>(unit->GetDwell()) > static_cast<u32>(m_idleRerouteDelay)) {
-            Coord currentTile;
-            unit->GetScreenTile(&currentTile);
-            RerouteIdleUnit(
-                unit,
-                currentTile.m_x,
-                currentTile.m_y,
-                m_idleBurnRandX,
-                m_idleBurnRandY,
-                -1
-            );
-            if (unit->CoordCount() > m_idleRouteLimitY + m_idleRouteLimitX
-                && !unit->CoordsEmpty()) {
-                unit->RecycleCoords();
-            }
-            unit->ResetDwell();
-        }
+    } else if (unit->GetAiState() != AISTATE_ATTACK) {
         return 1;
     }
 
-    if (unit->GetAiState() != AISTATE_ATTACK) {
-        return 1;
-    }
-inflight: {
-
-    CGrunt* target = FindAssignedEnemy(m_triggerMgr, unit);
+    CGrunt* target = m_triggerMgr->UnitAt(unit->ArrivalCell().m_x, unit->ArrivalCell().m_y);
     CGrunt* candidateTarget = FindNearbyEnemy(unit);
 
-    if (target == NULL) {
-        goto L_clear;
-    }
-    if (candidateTarget != NULL && target != candidateTarget) {
+    if (target != NULL && candidateTarget != NULL && target != candidateTarget) {
         unit->RecycleCoords();
         unit->SetAiAttackTarget(candidateTarget);
-        {
-            if (unit->MoveToTile(
-                    candidateTarget->GetScreenTileX(),
-                    candidateTarget->GetScreenTileY(),
-                    0,
-                    0xd87,
-                    0,
-                    0
-                )
-                == 0) {
-                return 1;
-            }
+        Coord tile = ScreenTile(candidateTarget->GetSpriteObject());
+        if (!unit->MoveToTile(tile.m_x, tile.m_y, 0, 0xd87, 0, 0)) {
+            return 1;
         }
         target = candidateTarget;
     }
 
     if (target != NULL) {
-        {
-            CGameObject* s = target->GetSpriteObject();
-            if (unit->IsWithinReach(s->m_screenX, s->m_screenY) != 0) {
-
-                unit->RecycleCoords();
-                UNSET_COORD(unit->m_arrivalCell);
-                HandleUnitContact(unit, target);
-                unit->SetAiState(AISTATE_SEEK);
-                return 1;
-            }
+        if (unit->IsWithinReach(
+                target->GetSpriteObject()->m_screenX,
+                target->GetSpriteObject()->m_screenY
+            )) {
+            unit->RecycleCoords();
+            Coord cell;
+            unit->SetArrivalCell(*cell.Set(-1, -1));
+            HandleUnitContact(unit, target);
+            unit->SetAiState(AISTATE_SEEK);
+            return 1;
         }
 
         if (static_cast<u32>(unit->GetDwell()) <= static_cast<u32>(m_reserveBudget)) {
             return 1;
         }
-        {
-            Coord currentTile;
-            unit->GetScreenTile(&currentTile);
-            i32 tileX = currentTile.m_x;
-            i32 tileY = currentTile.m_y;
-            Coord targetTile;
-            targetTile = target->GetTilePos();
-            i32 dx = targetTile.m_x - tileX;
-            i32 dy = targetTile.m_y - tileY;
-            i32 absDx = abs(dx);
-            i32 absDy = abs(dy);
-            i32 distance =
-                static_cast<i32>(sqrt(static_cast<double>(SquaredDistance(absDx, absDy))));
-            if (distance > m_assignedTargetMaxDistance) {
-                unit->RecycleCoords();
-                goto L_clearAt;
-            }
+        Coord currentTile;
+        unit->GetScreenTile(&currentTile);
+        i32 tileX = currentTile.m_x;
+        i32 tileY = currentTile.m_y;
+        Coord targetTile = target->GetTilePos();
+        i32 dx = abs(targetTile.m_x - tileX);
+        i32 dy = abs(targetTile.m_y - tileY);
+        i32 distance = static_cast<i32>(sqrt(static_cast<double>(SquaredDistance(dx, dy))));
+        if (distance > m_assignedTargetMaxDistance) {
             unit->RecycleCoords();
-            if (unit->MoveToTile(target->GetScreenTileX(), target->GetScreenTileY(), 0, 0xd87, 0, 0)
-                != 0) {
-                goto L_done;
+            Coord none;
+            unit->SetArrivalCell(*none.Set(-1, -1));
+            unit->SetAiState(AISTATE_SEEK);
+        } else {
+            unit->RecycleCoords();
+            Coord tile = ScreenTile(target->GetSpriteObject());
+            if (!unit->MoveToTile(tile.m_x, tile.m_y, 0, 0xd87, 0, 0)) {
+                Coord none;
+                unit->SetArrivalCell(*none.Set(-1, -1));
+                unit->SetAiState(AISTATE_SEEK);
             }
         }
-    L_clearAt:
-        unit->ResetToSeek();
-    L_done:
         unit->ResetDwell();
-        return 1;
+    } else {
+        unit->SetAiState(AISTATE_SEEK);
+        Coord none;
+        unit->SetArrivalCell(*none.Set(-1, -1));
     }
-
-L_clear: {
-    unit->m_arrivalCell.m_x = -1;
-    unit->SetAiState(AISTATE_SEEK);
-    unit->m_arrivalCell.m_y = -1;
     return 1;
-}
-}
 }
 
 RVA(0x00031c70, 0x1d)
 Coord CGrunt::GetTilePos() {
-    Coord out;
-    CWwdSpriteObject* object = m_object;
-    out.Set(object->m_screenX, object->m_screenY);
-    ScreenTile(&out);
-    return out;
+    return ScreenTile(m_object);
 }
 
 RVA(0x00031ca0, 0x2f2)

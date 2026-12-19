@@ -26,6 +26,31 @@
 
 #include <stdlib.h>
 
+static inline void MarkExitArea(CGruntzMapMgr* grid, CGameObject* obj) {
+    i32 tileX = obj->m_screenX / TILE_SIZE_PX;
+    i32 tileY = obj->m_screenY / TILE_SIZE_PX;
+    for (i32 xo = -1; xo < 2; xo++) {
+        i32 cx = tileX + xo;
+        for (i32 yo = -1; yo < 2; yo++) {
+            Coord cell;
+            grid->m_arr.Add(g_coordPool.PopCopy(*cell.Set(cx, tileY + yo)));
+        }
+    }
+
+    for (i32 k = 0; k < grid->m_arr.GetSize(); k++) {
+        Coord* elem = static_cast<Coord*>(grid->m_arr[k]);
+        if (elem != NULL && static_cast<u32>(elem->m_x) < grid->m_width
+            && static_cast<u32>(elem->m_y) < grid->m_height) {
+            grid->m_cellPool[elem->m_y * grid->m_width + elem->m_x].m_flags =
+                IDX(CELL_FLAG_EXIT_AREA);
+            grid->m_cellPool[elem->m_y * grid->m_width + elem->m_x].m_tileId = 0;
+
+            g_coordPool.Push(elem);
+        }
+    }
+    grid->m_arr.RemoveAll();
+}
+
 RVA(0x000810f0, 0xa80)
 i32 CGruntzMapMgr::BuildCellAttributes(i32 width, i32 height) {
     m_attrMgr = g_gameReg->m_world;
@@ -77,7 +102,7 @@ i32 CGruntzMapMgr::BuildCellAttributes(i32 width, i32 height) {
                     case BRICKTILE_GOLD_1:
                     case BRICKTILE_BLACK_1:
                         tileId = IDX(PickOneBrickStack(
-                            totalWeight,
+                            RollBrickColor(totalWeight),
                             brownThreshold,
                             redThreshold,
                             blueThreshold,
@@ -94,7 +119,7 @@ i32 CGruntzMapMgr::BuildCellAttributes(i32 width, i32 height) {
                     case BRICKTILE_BLACK_2_LOW:
                     case BRICKTILE_BLACK_2_TOP:
                         tileId = IDX(PickTwoBrickStack(
-                            totalWeight,
+                            RollBrickColor(totalWeight),
                             brownThreshold,
                             redThreshold,
                             blueThreshold,
@@ -115,7 +140,7 @@ i32 CGruntzMapMgr::BuildCellAttributes(i32 width, i32 height) {
                     case BRICKTILE_BLACK_3_MID:
                     case BRICKTILE_BLACK_3_TOP:
                         tileId = IDX(PickThreeBrickStack(
-                            totalWeight,
+                            RollBrickColor(totalWeight),
                             brownThreshold,
                             redThreshold,
                             blueThreshold,
@@ -128,174 +153,9 @@ i32 CGruntzMapMgr::BuildCellAttributes(i32 width, i32 height) {
                 SET_LEVEL_PLANE_CELL(grid, tileX, tileY, tileId);
             }
 
+            BrickzCell* tile = &m_rows[tileY][tileX];
             TileCollisionKind typeCode = m_attrMgr->m_level->LookupTile(tileX, tileY);
-            i32 oldFlags = cell->m_flags;
-            i32 keep = oldFlags & 0x1bf40000;
-            i32 edgeBit = oldFlags & BRICKZ_CELL_OCCUPIED;
-            switch (typeCode) {
-                case TILEKIND_SOLID:
-                    cell->m_flags = 0x1;
-                    break;
-                case TILEKIND_DEATH:
-                    cell->m_flags = IDX(CELL_FLAG_SPECIAL);
-                    break;
-                case TILEKIND_WATER:
-                    cell->m_flags = 0x100;
-                    break;
-                case TILEKIND_ARROW_UP_A:
-                    cell->m_flags = 0x80;
-                    break;
-                case TILEKIND_ARROW_DOWN_A:
-                    cell->m_flags = 0x80;
-                    break;
-                case TILEKIND_ARROW_LEFT_A:
-                    cell->m_flags = 0x80;
-                    break;
-                case TILEKIND_ARROW_RIGHT_A:
-                    cell->m_flags = 0x80;
-                    break;
-                case TILEKIND_ARROW_UP_B:
-                    cell->m_flags = 0x80;
-                    break;
-                case TILEKIND_ARROW_DOWN_B:
-                    cell->m_flags = 0x80;
-                    break;
-                case TILEKIND_ARROW_LEFT_B:
-                    cell->m_flags = 0x80;
-                    break;
-                case TILEKIND_ARROW_RIGHT_B:
-                    cell->m_flags = 0x80;
-                    break;
-                case TILEKIND_ARROW_CURRENT:
-                    cell->m_flags = 0x80;
-                    break;
-                case TILEKIND_GAUNTLET_ROCK_A:
-                    cell->m_flags = 0x2021;
-                    break;
-                case TILEKIND_GAUNTLET_ROCK_B:
-                    cell->m_flags = 0x2021;
-                    break;
-                case TILEKIND_SPIKES:
-                    cell->m_flags = 0x400;
-                    break;
-                case TILEKIND_GIANT_ROCK:
-                    cell->m_flags = 0x2021;
-                    break;
-                case TILEKIND_COVERED_POWERUP:
-                    cell->m_flags = IDX(CELL_FLAG_COVERED_POWERUP);
-                    break;
-                case TILEKIND_REVEALED_POWERUP:
-                    cell->m_flags = 0x42;
-                    break;
-                case TILEKIND_SINK_HAZARD:
-                    cell->m_flags = 0x800;
-                    break;
-                case TILEKIND_SWITCH_A:
-                    cell->m_flags = 0x4;
-                    break;
-                case TILEKIND_SWITCH_A_UP:
-                    cell->m_flags = 0x4;
-                    break;
-                case TILEKIND_SWITCH_B:
-                    cell->m_flags = 0x4;
-                    break;
-                case TILEKIND_SWITCH_B_UP:
-                    cell->m_flags = 0x4;
-                    break;
-                case TILEKIND_MULTI_SWITCH:
-                    cell->m_flags = 0x4;
-                    break;
-                case TILEKIND_MULTI_SWITCH_UP:
-                    cell->m_flags = 0x4;
-                    break;
-                case TILEKIND_SWITCH_C:
-                    cell->m_flags = 0x4;
-                    break;
-                case TILEKIND_SWITCH_C_UP:
-                    cell->m_flags = 0x4;
-                    break;
-                case TILEKIND_EXCLUSIVE_SWITCH:
-                    cell->m_flags = 0x4;
-                    break;
-                case TILEKIND_EXCLUSIVE_SWITCH_UP:
-                    cell->m_flags = 0x4;
-                    break;
-                case TILEKIND_SECRET_SWITCH:
-                    cell->m_flags = 0x4;
-                    break;
-                case TILEKIND_SECRET_SWITCH_UP:
-                    cell->m_flags = 0x4;
-                    break;
-                case TILEKIND_TIME_SWITCH:
-                    cell->m_flags = 0x4;
-                    break;
-                case TILEKIND_TIME_SWITCH_UP:
-                    cell->m_flags = 0x4;
-                    break;
-                case TILEKIND_CHECKPOINT:
-                    cell->m_flags = 0x4;
-                    break;
-                case TILEKIND_CHECKPOINT_UP:
-                    cell->m_flags = 0x4;
-                    break;
-                case TILEKIND_CHECKPOINTPYRAMID_DOWN:
-                    cell->m_flags = 0x4002008;
-                    break;
-                case TILEKIND_WHITEPYRAMID_DOWN:
-                    cell->m_flags = 0x4002008;
-                    break;
-                case TILEKIND_ORANGEPYRAMID_DOWN:
-                    cell->m_flags = 0x4002008;
-                    break;
-                case TILEKIND_BLACKPYRAMID_DOWN:
-                    cell->m_flags = 0x4002008;
-                    break;
-                case TILEKIND_GREENPYRAMID_DOWN:
-                    cell->m_flags = 0x4002008;
-                    break;
-                case TILEKIND_REDPYRAMID_DOWN:
-                    cell->m_flags = 0x4002008;
-                    break;
-                case TILEKIND_PURPLEPYRAMID_DOWN:
-                    cell->m_flags = 0x4002008;
-                    break;
-                case TILEKIND_WATERBRIDGE_UP:
-                    cell->m_flags = 0x108;
-                    break;
-                case TILEKIND_DEATHBRIDGE_UP:
-                    cell->m_flags = 0xa;
-                    break;
-                case TILEKIND_TOGGLEWATERBRIDGE_UP:
-                    cell->m_flags = 0x300;
-                    break;
-                case TILEKIND_TOGGLEDEATHBRIDGE_UP:
-                    cell->m_flags = 0x202;
-                    break;
-                case TILEKIND_HIDDEN_POWERUP:
-                    cell->m_flags = IDX(CELL_FLAG_HIDDEN_POWERUP);
-                    break;
-                case TILEKIND_GAUNTLET_BRICK_A:
-                    cell->m_flags = 0x6021;
-                    break;
-                case TILEKIND_GAUNTLET_BRICK_B:
-                    cell->m_flags = 0x6021;
-                    break;
-                case TILEKIND_GAUNTLET_BRICK_C:
-                    cell->m_flags = 0x6021;
-                    break;
-                case TILEKIND_AI_PATH_BLOCKER:
-                    cell->m_flags = 0x2001;
-                    break;
-                default:
-                    cell->m_flags = (tileId == -1) ? IDX(CELL_FLAG_SPECIAL) : 0;
-                    break;
-            }
-            if (edgeBit != 0) {
-                cell->m_flags |= BRICKZ_CELL_OCCUPIED;
-            }
-            cell->m_flags |= keep;
-            cell->m_tileId = tileId;
-            cell->m_typeCode = typeCode;
+            tile->SetTileAttributes(tileId, typeCode);
 
             for (i32 neighborTileX = static_cast<i32>(tileX) - 1;
                  neighborTileX <= static_cast<i32>(tileX) + 1;
@@ -310,14 +170,14 @@ i32 CGruntzMapMgr::BuildCellAttributes(i32 width, i32 height) {
                         continue;
                     }
                     BrickzCell* nc = &m_rows[neighborTileY][neighborTileX];
-                    i32 nf = nc->m_flags & ~0x1000;
+                    i32 nf = nc->m_flags & ~IDX(CELL_FLAG_WATER_CROSSING);
                     nc->m_flags = nf;
-                    if ((nf & 0x100) == 0) {
+                    if ((nf & IDX(CELL_FLAG_WATER)) == 0) {
                         continue;
                     }
                     DECLARE_BRICKZ_NEIGHBORS(nc, neighborTileX, neighborTileY)
                     if (BRICKZ_OPPOSITE_NEIGHBORS_OPEN) {
-                        nc->m_flags = nf | 0x1000;
+                        nc->m_flags = nf | IDX(CELL_FLAG_WATER_CROSSING);
                     }
                 }
             }
@@ -329,28 +189,7 @@ i32 CGruntzMapMgr::BuildCellAttributes(i32 width, i32 height) {
          obj = g_gameReg->m_world->m_childGroup->NextChild()) {
 
         if (obj->m_logicRecord->m_dispatch == &DispatchExitTriggerLogic) {
-            i32 tileX = obj->m_screenX / TILE_SIZE_PX;
-            i32 tileY = obj->m_screenY / TILE_SIZE_PX;
-            for (i32 xo = -1; xo < 2; xo++) {
-                i32 cx = tileX + xo;
-                for (i32 yo = -1; yo < 2; yo++) {
-
-                    Coord cell;
-                    m_arr.Add(g_coordPool.PopCopy(*cell.Set(cx, tileY + yo)));
-                }
-            }
-            for (i32 k = 0; k < m_arr.GetSize(); k++) {
-                Coord* elem = static_cast<Coord*>(m_arr[k]);
-                if (elem != NULL && static_cast<u32>(elem->m_x) < static_cast<u32>(m_width)
-                    && static_cast<u32>(elem->m_y) < static_cast<u32>(m_height)) {
-                    m_cellPool[elem->m_y * m_width + elem->m_x].m_flags = 0x10;
-                    m_cellPool[elem->m_y * m_width + elem->m_x].m_tileId = 0;
-
-                    g_coordPool.Push(elem);
-                }
-            }
-            // Direct SetSize preserves the random helpers' inline call set.
-            m_arr.SetSize(0, -1);
+            MarkExitArea(this, obj);
         }
     }
 

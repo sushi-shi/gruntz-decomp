@@ -85,6 +85,13 @@ inline Coord ScreenTile(Coord pos) {
     return pos;
 }
 
+inline Coord ScreenTile(CGameObject* object) {
+    Coord out;
+    out.Set(object->m_screenX, object->m_screenY);
+    ScreenTile(&out);
+    return out;
+}
+
 inline Coord ScreenTile(CGrunt* unit) {
     Coord out;
     CGameObject* object = unit->GetSpriteObject();
@@ -103,7 +110,8 @@ inline i32 CGrunt::GetScreenTileY() const {
 
 inline Coord CGrunt::ScanCell() {
     Coord t;
-    GetScreenTile(&t);
+    GetScreenPos(&t);
+    ScreenTile(&t);
     return t;
 }
 

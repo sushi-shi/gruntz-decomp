@@ -37,14 +37,14 @@ void CMapMgr::ComputeCellFlags(i32 x, i32 y, i32 tileId) {
                 continue;
             }
             BrickzCell* nc = &m_rows[r][c];
-            i32 nf = nc->m_flags & ~0x1000;
+            i32 nf = nc->m_flags & ~IDX(CELL_FLAG_WATER_CROSSING);
             nc->m_flags = nf;
-            if ((nf & 0x100) == 0) {
+            if ((nf & IDX(CELL_FLAG_WATER)) == 0) {
                 continue;
             }
             DECLARE_BRICKZ_NEIGHBORS(nc, c, r)
             if (BRICKZ_OPPOSITE_NEIGHBORS_OPEN) {
-                nc->m_flags = nf | 0x1000;
+                nc->m_flags = nf | IDX(CELL_FLAG_WATER_CROSSING);
             }
         }
     }

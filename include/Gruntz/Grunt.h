@@ -337,6 +337,10 @@ public:
     i32 GetArrivalFlags() const {
         return m_arrivalFlags;
     }
+
+    i32 GetPassableMask() const {
+        return m_passableMask;
+    }
     void RepathToward(CGrunt* target);
 
     GruntAiState GetAiState() const {

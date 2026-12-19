@@ -35,6 +35,8 @@
 #include <Gruntz/GruntPickupInline.h>
 #include <Gruntz/GruntPoweredStateMacros.h>
 #include <Gruntz/GruntPuddle.h>
+#include <Gruntz/GruntRouteInline.h>
+#include <Gruntz/GruntToolInline.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzPlayer.h>
 #include <Gruntz/LogicTypeId.h>
@@ -586,548 +588,411 @@ candidateFound:
     return 1;
 }
 
+static inline void DelayOrdersAfterEscape(CGrunt* unit) {
+    unit->m_arrivalRerollTiming.Clear();
+    unit->m_arrivalRerollTiming.Start(8000);
+}
+
+static inline bool CheckBattlezUnitContact(CBattlezAiController* ai, CGrunt* unit) {
+    for (i32 player = 0; player < PLAYER_SLOT_COUNT; ++player) {
+        if (player != ai->m_playerIndex) {
+            for (i32 i = 0; i < TM_UNITS_PER_PLAYER; ++i) {
+                CGrunt* other = ai->m_triggerMgr->UnitAt(player, i);
+                if (other != NULL
+                    && unit->IsWithinReach(
+                        other->GetSpriteObject()->m_screenX,
+                        other->GetSpriteObject()->m_screenY
+                    )
+                    && unit->GetPowerupType() != PICKUP_GHOST && other->IsInCombat() == false
+                    && ai->HandleUnitContact(unit, other)) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+
+static inline bool BattlezEnemyInRect(CBattlezAiController* ai, const CRect& spell) {
+    for (i32 player = 0; player < PLAYER_SLOT_COUNT; ++player) {
+        if (player != ai->m_playerIndex) {
+            for (i32 i = 0; i < TM_UNITS_PER_PLAYER; ++i) {
+                CGrunt* enemy = ai->m_triggerMgr->UnitAt(player, i);
+                if (enemy != NULL) {
+                    CPoint tile(enemy->GetScreenTileX(), enemy->GetScreenTileY());
+                    if (spell.PtInRect(tile)) {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    return false;
+}
+
 RVA(0x000267c0, 0x2850)
 i32 CBattlezAiController::UpdateUnits() {
     m_roundRobinTick++;
-    CGrunt* unit;
-    i32 hit;
-    bool eq;
-    i32 cell;
-    Coord scratch;
+    Coord tile;
     for (i32 i = 0; i < TM_UNITS_PER_PLAYER; i++) {
-        unit = m_triggerMgr->UnitAt(m_playerIndex, i);
-        if (unit != NULL) {
-            if (unit->IsHoldPending()) {
+        CGrunt* unit = m_triggerMgr->UnitAt(m_playerIndex, i);
+        if (unit != NULL && unit->IsHoldPending()) {
+            return 1;
+        }
+        if (unit != NULL && !unit->CoordsEmpty()) {
+            tile = *unit->GetHeadCoord();
+            tile.m_x = m_tileGrid->GetWidth();
+        }
+        if (unit != NULL && !unit->IsArrivalRerollPending()) {
+            RouteToNearbyPickup(unit);
+            if (unit->IsInCombat() != false && unit->IsAnimationAct("A")) {
+                b32 inCombat = unit->IsInCombat();
+                unit->m_attackQueued = false;
+                if (inCombat == false) {
+                    return 1;
+                }
+                RESET_GRUNT_COMBAT_STATE(unit)
                 return 1;
             }
-        }
-        if (unit != NULL) {
             if (!unit->CoordsEmpty()) {
-                Coord* hc = unit->GetHeadCoord();
-                scratch.m_x = hc->m_x;
-                scratch.m_x = m_tileGrid->m_width;
-                scratch.m_y = hc->m_y;
-            }
-        }
-        {
-            {
-                if (unit != NULL) {
-                    if (!unit->IsArrivalRerollPending()) {
-                        RouteToNearbyPickup(unit);
-                        if (unit->IsInCombat() != false) {
-                            eq = unit->IsAnimationAct("A");
-                            if (eq) {
-                                goto resetEntrance;
-                            }
-                        }
-                        if (!unit->CoordsEmpty()) {
-                            Coord* ac = unit->GetHeadCoord();
-                            i32 ax = ac->m_x;
-                            i32 ay = ac->m_y;
-                            Coord sp;
-                            (static_cast<CUserLogic*>(unit))->GetScreenTile((&sp));
-                            if (sp.m_x == ax && sp.m_y == ay) {
-                                goto arriveHead;
-                            }
-                        }
-                        {
-                            PickupType st = unit->GetEquippedToolType();
-                            if (st == PICKUP_BRICK && unit->GetBattlezTask() == BZTASK_UNASSIGNED) {
-                                unit->SetBattlezTask(BZTASK_CARRY_BRICK);
-                                unit->RecycleCoords();
-                            }
-                        }
-                        if (unit->IsAtSavedScreenPos() != 0 && unit->IsEntranceCommitted() != false
-                            && unit->IsDeathAnimationStarted() == false && unit->IsBusy() == false
-                            && unit->IsInCombat() == false) {
-                            if (BattlezActDiffersFromIGLPJCR(unit)) {
-                                PickupType st2 = unit->GetEquippedToolType();
-                                if (st2 == PICKUP_BRICK && unit->GetAiType() == AI_DEFENDER
-                                    && unit->GetAiState() == AISTATE_BATTLEZ_ROUTE_TARGET) {
-                                    unit->BeginPickupAnimation(PICKUP_NONE, 1, 0, 0, 1);
-                                }
-                            }
-                        }
-                        if (unit->GetBattlezTask() == BZTASK_SEEK_SWITCH) {
-                            i32 tile =
-                                m_tileGrid->CellFlagsAt(unit->ScanCell().m_x, unit->ScanCell().m_y);
-                            if (!(tile & 4)) {
-                                unit->SetBattlezTask(BZTASK_ADVANCE);
-                                UNSET_COORD(unit->m_arrivalCell);
-                                unit->RecycleCoords();
-                                unit->SetRoutePassableMask(0);
-                                unit->SetAiState(AISTATE_SEEK);
-                            }
-                        }
-                        {
-                            PickupType st = unit->GetEquippedToolType();
-                            if (st != PICKUP_SPY && unit->GetBattlezTask() == BZTASK_CARRY_SPY) {
-                                unit->SetBattlezTask(BZTASK_ADVANCE);
-                                UNSET_COORD(unit->m_arrivalCell);
-                                unit->RecycleCoords();
-                                unit->SetRoutePassableMask(0);
-                                unit->SetAiState(AISTATE_SEEK);
-                            }
-                        }
-                        {
-                            PickupType st = unit->GetEquippedToolType();
-                            if (st == PICKUP_GOOBER) {
-                                BattlezTask battleTask = unit->m_battlezTask;
-                                if (battleTask != BZTASK_CARRY_GOOBER
-                                    && battleTask != BZTASK_ASSIGNED_TARGET) {
-                                    unit->RecycleCoords();
-                                    UNSET_COORD(unit->m_arrivalCell);
-                                    unit->SetBattlezTask(BZTASK_CARRY_GOOBER);
-                                }
-                            }
-                        }
-                        {
-                            PickupType st = unit->GetEquippedToolType();
-                            if (st != PICKUP_GOOBER
-                                && unit->GetBattlezTask() == BZTASK_CARRY_GOOBER) {
-                                unit->SetBattlezTask(BZTASK_ADVANCE);
-                                UNSET_COORD(unit->m_arrivalCell);
-                                unit->RecycleCoords();
-                                unit->SetRoutePassableMask(0);
-                                unit->SetAiState(AISTATE_SEEK);
-                            }
-                        }
-                        if (unit->CoordsEmpty()) {
-                            if (unit->GetAiState() == AISTATE_RETREAT) {
-                                unit->SetAiState(AISTATE_SEEK);
-                            }
-                        }
-                        if (unit->GetAiState() == AISTATE_RETREAT) {
-                            if (PathCrossesMarkedTile(unit) == 0) {
-                                unit->SetAiState(AISTATE_SEEK);
-                            }
-                        }
-                        {
-                            if (BattlezActDiffersFromCRCGLPJ(unit)) {
-                                if (IsGruntAtSavedScreenPos(unit)
-                                    && unit->IsEntranceCommitted() != false
-                                    && unit->IsDeathAnimationStarted() == false
-                                    && unit->IsBusy() == false) {
-                                    CRect box(
-                                        unit->ScanCell().m_x - 4,
-                                        unit->ScanCell().m_y - 4,
-                                        unit->ScanCell().m_x + 4,
-                                        unit->ScanCell().m_y + 4
-                                    );
-                                    CRect scan(
-                                        unit->ScanCell().m_x - 1,
-                                        unit->ScanCell().m_y - 1,
-                                        unit->ScanCell().m_x + 2,
-                                        unit->ScanCell().m_y + 2
-                                    );
-                                    CMapMgr* board = m_tileGrid;
-                                    board->Clip(&box);
-                                    for (i32 row = scan.top; row < scan.bottom; row++) {
-                                        CMapMgr* b = m_tileGrid;
-                                        for (i32 col = scan.left; col < scan.right; col++) {
-                                            if (static_cast<u32>(col) < b->m_width
-                                                && static_cast<u32>(row) < b->m_height) {
-                                                if (b->CellFlagsAtUnchecked(col, row)
-                                                    & IDX(CELL_FLAG_TIME_BOMB)) {
-                                                    goto perimSweep;
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    reclampJoin: {
-                        CMapMgr* bd = m_tileGrid;
-                        bd->Clip(NULL);
-                    }
-                        {
-                            i32 special = 1;
-                            if (!IsGruntAtSavedScreenPos(unit)) {
-                                special = 0;
-                            }
-                            if (unit->IsEntranceCommitted() == false) {
-                                special = 0;
-                            }
-                            if (unit->IsDeathAnimationStarted() != false) {
-                                special = 0;
-                            }
-                            if (unit->IsBusy() != false) {
-                                special = 0;
-                            }
-                            if (!UpdateBattlezSpecialEligibility(unit, special)) {
-                                return 0;
-                            }
-                            if (unit->GetPowerupType() == GRUNT_GHOST) {
-                                special = 0;
-                            }
-                            if (special != 0) {
-                                if (unit->IsInCombat() != false && unit->m_attackQueued == false
-                                    && unit->m_attackWindupActive == false
-                                    && unit->GetStamina() >= STAMINA_FULL) {
-                                    if (unit->TryAttackRememberedTarget(0) != NULL) {
-                                        return 1;
-                                    }
-                                }
-                            }
-                        }
-                        if (unit->IsAtSavedScreenPos() != 0 && unit->IsEntranceCommitted() != false
-                            && unit->IsDeathAnimationStarted() == false && unit->IsBusy() == false
-                            && unit->IsInCombat() == false) {
-                            if (BattlezActDiffersFromIGLPJCR(unit)) {
-                                for (i32 j = 0; j < 4; j++) {
-                                    if (j != m_playerIndex) {
-                                        for (i32 k = 0; k < TM_UNITS_PER_PLAYER; k++) {
-                                            CGrunt* other = m_triggerMgr->UnitAt(j, k);
-                                            if (other != NULL) {
-                                                if (unit->IsWithinReach(
-                                                        other->GetSpriteObject()->m_screenX,
-                                                        other->GetSpriteObject()->m_screenY
-                                                    )
-                                                    != 0) {
-                                                    if (unit->GetPowerupType() != PICKUP_GHOST) {
-                                                        if (other->IsInCombat() == false) {
-                                                            if (HandleUnitContact(unit, other)
-                                                                != 0) {
-                                                                return 1;
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                                hit = 0;
-                            }
-                        }
-                    }
+                Coord next = *unit->GetHeadCoord();
+                Coord current;
+                unit->GetScreenTile(&current);
+                if (current == next) {
+                    unit->RecycleCoords();
+                    return 1;
                 }
             }
-        }
-        hit = 0;
-        if (unit != NULL) {
-            if (!unit->IsArrivalRerollPending()) {
-                BattlezTask battleTask = unit->m_battlezTask;
-                if (battleTask != BZTASK_ASSIGNED_TARGET && battleTask != BZTASK_SEEK_SWITCH) {
-                    if (unit->IsEntranceCommitted() != false
-                        && unit->IsDeathAnimationStarted() == false && unit->IsBusy() == false
-                        && unit->IsInCombat() == false && unit->IsNotAnimationAct("I")
-                        && unit->IsNotAnimationAct("G") && unit->IsNotAnimationAct("L")
-                        && unit->IsNotAnimationAct("P") && unit->IsNotAnimationAct("J")
-                        && unit->IsNotAnimationAct("C") && unit->IsNotAnimationAct("R")) {
-                        if (unit->GetBattlezTask() != BZTASK_UNASSIGNED) {
-                            if (RouteToNearbyEnemy(unit) != 0) {
-                                hit = 1;
-                            }
-                        }
-                    }
-                }
+            if (unit->GetEquippedToolType() == PICKUP_BRICK
+                && unit->GetBattlezTask() == BZTASK_UNASSIGNED) {
+                unit->SetBattlezTask(BZTASK_CARRY_BRICK);
+                unit->RecycleCoords();
             }
-        }
-        if (unit != NULL) {
-            if (GRUNT_AT_SAVED_SCREEN_POS(unit) && unit->IsEntranceCommitted() != false
+
+            if (unit->IsAtSavedScreenPos() != 0 && unit->IsEntranceCommitted() != false
                 && unit->IsDeathAnimationStarted() == false && unit->IsBusy() == false
                 && unit->IsInCombat() == false) {
                 if (BattlezActDiffersFromIGLPJCR(unit)) {
-                    if (static_cast<u32>(m_roundRobinTick) % TM_UNITS_PER_PLAYER
-                        == static_cast<u32>(i)) {
-                        {
-                            PickupType st3 = unit->GetEquippedToolType();
-                            if (st3 == PICKUP_WAND && unit->GetHealth() > 0x1a) {
-                                if (rand() % g_battlezWandUseChanceDenominator == 0) {
-                                    i32 r = g_buteMgr.GetInt("Spellz", "SpellRadius", 8);
-                                    CRect spell(
-                                        unit->GetScreenTileX() - r,
-                                        unit->GetScreenTileY() - r,
-                                        unit->GetScreenTileX() + r,
-                                        unit->GetScreenTileY() + r
-                                    );
-                                    for (i32 j2 = 0; j2 < 4; j2++) {
-                                        if (j2 != m_playerIndex) {
-                                            for (i32 k2 = 0; k2 < TM_UNITS_PER_PLAYER; k2++) {
-                                                CGrunt* o = m_triggerMgr->UnitAt(j2, k2);
-                                                if (o != NULL) {
-                                                    CPoint pt(
-                                                        o->GetScreenTileX(),
-                                                        o->GetScreenTileY()
-                                                    );
-                                                    if (spell.PtInRect(pt)) {
-                                                        goto spellHit;
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
+                    if (unit->GetEquippedToolType() == PICKUP_BRICK
+                        && unit->GetAiType() == AI_DEFENDER
+                        && unit->GetAiState() == AISTATE_BATTLEZ_ROUTE_TARGET) {
+                        unit->BeginPickupAnimation(PICKUP_NONE, 1, 0, 0, 1);
+                    }
+                }
+            }
+            if (unit->GetBattlezTask() == BZTASK_SEEK_SWITCH) {
+                i32 flags = m_tileGrid->CellFlagsAt(unit->ScanCell().m_x, unit->ScanCell().m_y);
+                if (!(flags & IDX(CELL_FLAG_SWITCH))) {
+                    unit->SetBattlezTask(BZTASK_ADVANCE);
+                    Coord none;
+                    unit->SetArrivalCell(*none.Set(-1, -1));
+                    unit->RecycleCoords();
+                    unit->SetRoutePassableMask(0);
+                    unit->SetAiState(AISTATE_SEEK);
+                }
+            }
+            if (unit->GetEquippedToolType() != PICKUP_SPY
+                && unit->GetBattlezTask() == BZTASK_CARRY_SPY) {
+                unit->SetBattlezTask(BZTASK_ADVANCE);
+                Coord none;
+                unit->SetArrivalCell(*none.Set(-1, -1));
+                unit->RecycleCoords();
+                unit->SetRoutePassableMask(0);
+                unit->SetAiState(AISTATE_SEEK);
+            }
+
+            if (unit->GetEquippedToolType() == PICKUP_GOOBER) {
+                BattlezTask battleTask = unit->GetBattlezTask();
+                if (battleTask != BZTASK_CARRY_GOOBER && battleTask != BZTASK_ASSIGNED_TARGET) {
+                    unit->RecycleCoords();
+                    Coord none;
+                    unit->SetArrivalCell(*none.Set(-1, -1));
+                    unit->SetBattlezTask(BZTASK_CARRY_GOOBER);
+                }
+            }
+
+            if (unit->GetEquippedToolType() != PICKUP_GOOBER
+                && unit->GetBattlezTask() == BZTASK_CARRY_GOOBER) {
+                unit->SetBattlezTask(BZTASK_ADVANCE);
+                Coord none;
+                unit->SetArrivalCell(*none.Set(-1, -1));
+                unit->RecycleCoords();
+                unit->SetRoutePassableMask(0);
+                unit->SetAiState(AISTATE_SEEK);
+            }
+
+            if (unit->CoordsEmpty() && unit->GetAiState() == AISTATE_RETREAT) {
+                unit->SetAiState(AISTATE_SEEK);
+            }
+            if (unit->GetAiState() == AISTATE_RETREAT && PathCrossesMarkedTile(unit) == 0) {
+                unit->SetAiState(AISTATE_SEEK);
+            }
+            if (unit->GetAnimationActName() != "C" && unit->GetAnimationActName() != "R"
+                && unit->GetAnimationActName() != "C" && unit->GetAnimationActName() != "G"
+                && unit->GetAnimationActName() != "L" && unit->GetAnimationActName() != "P"
+                && unit->GetAnimationActName() != "J" && IsGruntAtSavedScreenPos(unit)
+                && unit->IsEntranceCommitted() != false && unit->IsDeathAnimationStarted() == false
+                && unit->IsBusy() == false) {
+                CRect box(
+                    unit->ScanCell().m_x - 4,
+                    unit->ScanCell().m_y - 4,
+                    unit->ScanCell().m_x + 4,
+                    unit->ScanCell().m_y + 4
+                );
+                CRect scan(
+                    unit->ScanCell().m_x - 1,
+                    unit->ScanCell().m_y - 1,
+                    unit->ScanCell().m_x + 2,
+                    unit->ScanCell().m_y + 2
+                );
+                m_tileGrid->Clip(&box);
+                for (i32 row = scan.top; row < scan.bottom; row++) {
+                    CMapMgr* grid = m_tileGrid;
+                    for (i32 col = scan.left; col < scan.right; col++) {
+                        if (static_cast<u32>(col) >= grid->GetWidth()
+                            || static_cast<u32>(row) >= grid->GetHeight()
+                            || !(grid->CellFlagsAtUnchecked(col, row) & IDX(CELL_FLAG_TIME_BOMB))) {
+                            continue;
+                        }
+                        i32 probeX = unit->ScanCell().m_x - 2;
+                        unit->GetScreenTile(&tile);
+                        while (probeX < tile.m_x + 3) {
+                            Coord top = unit->ScanCell();
+                            top.m_y -= 2;
+                            if (static_cast<u32>(probeX) < m_tileGrid->GetWidth()
+                                && static_cast<u32>(top.m_y) < m_tileGrid->GetHeight()
+                                && unit->MoveToTile(probeX, top.m_y, 0, 0x2000098b, 1, 0) != 0) {
+                                DelayOrdersAfterEscape(unit);
+                                m_tileGrid->Clip(NULL);
+                                return 1;
                             }
-                        }
-                        if (PathToNearbyUnit(unit) != 0) {
-                            return 1;
-                        }
-                        if (unit->CoordsEmpty() && unit->GetAiState() == AISTATE_COOLDOWN) {
-                            UNSET_COORD(unit->m_unusedBattleCell);
-                            unit->SetAiState(AISTATE_SEEK);
-                        }
-                        {
-                            bool nd;
-                            nd = unit->IsNotAnimationAct("D");
-                            if (nd) {
-                                ResolveArrival(unit);
+                            Coord bottom = unit->ScanCell();
+                            bottom.m_y += 2;
+                            if (static_cast<u32>(probeX) < m_tileGrid->GetWidth()
+                                && static_cast<u32>(bottom.m_y) < m_tileGrid->GetHeight()
+                                && unit->MoveToTile(probeX, bottom.m_y, 0, 0x2000098b, 1, 0) != 0) {
+                                DelayOrdersAfterEscape(unit);
+                                m_tileGrid->Clip(NULL);
+                                return 1;
                             }
+                            probeX++;
+                            unit->GetScreenTile(&tile);
                         }
-                        if (IsGruntAtSavedScreenPos(unit) && unit->IsEntranceCommitted() != false
-                            && unit->IsDeathAnimationStarted() == false && unit->IsBusy() == false
-                            && unit->IsInCombat() == false) {
-                            if (BattlezActDiffersFromIGLPJCR(unit)) {
-                                goto dispatch;
+                        i32 probeY = unit->ScanCell().m_y - 2;
+                        unit->GetScreenTile(&tile);
+                        while (probeY < tile.m_y + 3) {
+                            i32 left = unit->ScanCell().m_x - 2;
+                            if (static_cast<u32>(left) < m_tileGrid->GetWidth()
+                                && static_cast<u32>(probeY) < m_tileGrid->GetHeight()
+                                && unit->MoveToTile(left, probeY, 0, 0x2000098b, 1, 0) != 0) {
+                                DelayOrdersAfterEscape(unit);
+                                m_tileGrid->Clip(NULL);
+                                return 1;
                             }
+                            // The right-side bounds check still passes the left column to MoveToTile.
+                            if (static_cast<u32>(unit->ScanCell().m_x + 2) < m_tileGrid->GetWidth()
+                                && static_cast<u32>(probeY) < m_tileGrid->GetHeight()
+                                && unit->MoveToTile(left, probeY, 0, 0x2000098b, 1, 0) != 0) {
+                                DelayOrdersAfterEscape(unit);
+                                m_tileGrid->Clip(NULL);
+                                return 1;
+                            }
+                            probeY++;
+                            unit->GetScreenTile(&tile);
                         }
+                        m_tileGrid->Clip(NULL);
+                        return 1;
+                    }
+                }
+            }
+            m_tileGrid->Clip(NULL);
+
+            i32 special = 1;
+            if (!IsGruntAtSavedScreenPos(unit)) {
+                special = 0;
+            }
+            if (unit->IsEntranceCommitted() == false) {
+                special = 0;
+            }
+            if (unit->IsDeathAnimationStarted() != false) {
+                special = 0;
+            }
+            if (unit->IsBusy() != false) {
+                special = 0;
+            }
+            if (!UpdateBattlezSpecialEligibility(unit, special)) {
+                return 0;
+            }
+            if (unit->GetPowerupType() == PICKUP_GHOST) {
+                special = 0;
+            }
+            if (special != 0) {
+                if (unit->IsInCombat() != false && unit->IsAttackQueued() == false
+                    && unit->IsAttackWindupActive() == false
+                    && unit->GetStamina() >= STAMINA_FULL) {
+                    if (unit->TryAttackRememberedTarget(0) != NULL) {
+                        return 1;
+                    }
+                }
+            }
+
+            if (unit->IsAtSavedScreenPos() != 0 && unit->IsEntranceCommitted() != false
+                && unit->IsDeathAnimationStarted() == false && unit->IsBusy() == false
+                && unit->IsInCombat() == false) {
+                if (BattlezActDiffersFromIGLPJCR(unit)) {
+                    if (CheckBattlezUnitContact(this, unit)) {
+                        return 1;
                     }
                 }
             }
         }
-        continue;
-    dispatch: {
-        CMapMgr* bd2 = m_tileGrid;
-        bd2->Clip(NULL);
-        PickupType stX = unit->m_activePickupType;
-        if (hit == 0) {
-            switch (unit->m_battlezTask) {
-                case BZTASK_UNASSIGNED: {
+
+        b32 routed = false;
+        if (unit != NULL && !unit->IsArrivalRerollPending()) {
+            BattlezTask battleTask = unit->GetBattlezTask();
+            if (battleTask != BZTASK_ASSIGNED_TARGET && battleTask != BZTASK_SEEK_SWITCH
+                && unit->IsEntranceCommitted() != false && unit->IsDeathAnimationStarted() == false
+                && unit->IsBusy() == false && unit->IsInCombat() == false
+                && unit->GetAnimationActName() != "I" && unit->GetAnimationActName() != "G"
+                && unit->GetAnimationActName() != "L" && unit->GetAnimationActName() != "P"
+                && unit->GetAnimationActName() != "J" && unit->GetAnimationActName() != "C"
+                && unit->GetAnimationActName() != "R" && unit->GetBattlezTask() != BZTASK_UNASSIGNED
+                && RouteToNearbyEnemy(unit) != 0) {
+                routed = true;
+            }
+        }
+        if (unit == NULL || !IsGruntAtSavedScreenPos(unit) || unit->IsEntranceCommitted() == false
+            || unit->IsDeathAnimationStarted() != false || unit->IsBusy() != false
+            || unit->IsInCombat() != false || !BattlezActDiffersFromIGLPJCR(unit)
+            || static_cast<u32>(m_roundRobinTick) % TM_UNITS_PER_PLAYER != static_cast<u32>(i)) {
+            continue;
+        }
+        if (unit->GetEquippedToolType() == PICKUP_WAND && unit->GetHealth() > 0x1a
+            && rand() % g_battlezWandUseChanceDenominator == 0) {
+            i32 radius = g_buteMgr.GetInt("Spellz", "SpellRadius", 8);
+            CGameObject* sprite = unit->GetSpriteObject();
+            Coord upperLeft = ScreenTile(sprite);
+            Coord lowerRight = ScreenTile(sprite);
+            CRect spell(
+                upperLeft.m_x - radius,
+                upperLeft.m_y - radius,
+                lowerRight.m_x + radius,
+                lowerRight.m_y + radius
+            );
+            if (BattlezEnemyInRect(this, spell)) {
+                m_triggerMgr->UseEquippedToolAt(
+                    unit->GetPlayerIndex(),
+                    unit->GetUnitIndex(),
+                    unit->LastTilePx().m_x,
+                    unit->LastTilePx().m_y
+                );
+                return 1;
+            }
+        }
+
+        if (PathToNearbyUnit(unit) != 0) {
+            return 1;
+        }
+        if (unit->CoordsEmpty() && unit->GetAiState() == AISTATE_COOLDOWN) {
+            UNSET_COORD(unit->m_unusedBattleCell);
+            unit->SetAiState(AISTATE_SEEK);
+        }
+        if (unit->GetAnimationActName() != "D") {
+            ResolveArrival(unit);
+        }
+
+        if (!IsGruntAtSavedScreenPos(unit) || unit->IsEntranceCommitted() == false
+            || unit->IsDeathAnimationStarted() != false || unit->IsBusy() != false
+            || unit->IsInCombat() != false || !BattlezActDiffersFromIGLPJCR(unit)) {
+            continue;
+        }
+        m_tileGrid->Clip(NULL);
+        if (!routed) {
+            switch (unit->GetBattlezTask()) {
+                case BZTASK_UNASSIGNED:
                     StepDefenderUnit(unit);
                     break;
-                }
-                case BZTASK_STEP: {
+                case BZTASK_STEP:
                     PursueNearbyEnemy(unit);
                     break;
-                }
-                case BZTASK_ASSIGNED_TARGET: {
+                case BZTASK_ASSIGNED_TARGET:
                     TrackAssignedEnemy(unit);
                     break;
-                }
-                case BZTASK_ADVANCE: {
+                case BZTASK_ADVANCE:
                     AdvanceToEnemyBase(unit);
                     break;
-                }
-                case BZTASK_CARRY_GOOBER: {
+                case BZTASK_CARRY_GOOBER:
                     RouteToNearestGooPuddle(unit);
                     break;
-                }
-                case BZTASK_CHECK_QUEUED_SPAWN: {
+                case BZTASK_CHECK_QUEUED_SPAWN:
                     CheckQueuedSpawnTile(unit);
                     break;
-                }
-                case BZTASK_CARRY_SPY: {
+                case BZTASK_CARRY_SPY:
                     RetargetIdleUnit(unit);
                     break;
-                }
-                case BZTASK_SEEK_SWITCH: {
+                case BZTASK_SEEK_SWITCH:
                     RerouteSwitchSeeker(unit);
                     break;
-                }
-                case BZTASK_CARRY_BRICK: {
+                case BZTASK_CARRY_BRICK:
                     ScanRegion(unit);
                     break;
-                }
                 default:
                     break;
             }
         }
-        if (!unit->CoordsEmpty()) {
-            eq = unit->IsAnimationAct("A");
-            if (eq) {
-                Coord* gc = unit->GetHeadCoord();
-                i32 gx = gc->m_x;
-                i32 gy = gc->m_y;
-                i32 sx = unit->GetScreenTileX();
-                i32 sy = unit->GetScreenTileY();
-                if (abs(gx - sx) >= 2 || abs(gy - sy) >= 2) {
-                    goto dropCoords;
-                }
-                {
-                    cell = m_tileGrid->CellFlagsAtUnchecked(gx, gy);
-                    i32 f;
-                    f = unit->m_arrivalFlags & cell;
-                    if (f & BRICKZ_CELL_OCCUPIED) {
-                        goto wingzGate;
-                    }
-                    if (f != 0 && (cell & unit->m_passableMask) == 0) {
-                        goto wingzGate;
-                    }
-                    if (cell & BRICKZ_CELL_OCCUPIED) {
-                        goto wingzGate;
-                    }
-                    if ((cell & IDX(CELL_FLAG_REVEALED_POWERUP)) == 0) {
-                        goto flagsArm;
-                    }
-                wingzGate: {
-                    PickupType wp = unit->GetEquippedToolType();
-                    if (wp != PICKUP_WINGZ) {
-                        continue;
+        if (!unit->CoordsEmpty() && unit->IsAnimationAct("A")) {
+            Coord next = *unit->GetHeadCoord();
+            i32 dx = abs(next.m_x - unit->GetScreenTileX());
+            i32 dy = abs(next.m_y - unit->GetScreenTileY());
+            if (dx >= 2 || dy >= 2) {
+                unit->RecycleCoords();
+                continue;
+            }
+
+            Coord* destination;
+            i32 cell = m_tileGrid->CellFlagsAtUnchecked(next.m_x, next.m_y);
+            if (CanEnterCell(cell, unit->GetArrivalFlags(), unit->GetPassableMask())
+                && !(cell & BRICKZ_CELL_OCCUPIED) && !(cell & IDX(CELL_FLAG_REVEALED_POWERUP))) {
+                b32 allowed = true;
+                if (cell & IDX(CELL_FLAG_PYRAMID_OR_BRIDGE)) {
+                    PickupType tool = unit->GetActivePickupType();
+                    if (unit->ResolveEquippedToolType(tool) != PICKUP_TOOB
+                        && unit->ResolveEquippedToolType(tool) != PICKUP_WINGZ) {
+                        allowed = false;
                     }
                 }
-                    if ((cell & IDX(CELL_FLAG_SPECIAL)) == 0 && (cell & 0x100) == 0) {
-                        continue;
+                if (cell & IDX(CELL_FLAG_TOGGLE_BRIDGE)) {
+                    PickupType tool = unit->GetActivePickupType();
+                    if (unit->ResolveEquippedToolType(tool) != PICKUP_TOOB
+                        && unit->ResolveEquippedToolType(tool) != PICKUP_WINGZ) {
+                        allowed = false;
                     }
-                    if ((cell & BRICKZ_CELL_OCCUPIED) == 0) {
-                        goto tailArm2;
-                    }
+                }
+                if (!allowed) {
+                    return 1;
+                }
+                destination = unit->GetTailCoord();
+            } else {
+                if (unit->GetEquippedToolType() != PICKUP_WINGZ) {
                     continue;
-                dropCoords:
-                    unit->RecycleCoords();
                 }
+                if (!(cell & IDX(CELL_FLAG_SPECIAL)) && !(cell & IDX(CELL_FLAG_WATER))) {
+                    continue;
+                }
+                if (cell & BRICKZ_CELL_OCCUPIED) {
+                    continue;
+                }
+                destination = unit->GetTailCoord();
             }
+            unit->SetEntrancePx(
+                TileCenterPixel(destination->m_x),
+                TileCenterPixel(destination->m_y)
+            );
+            unit->StartWalkAnimation();
+            return 1;
         }
     }
-    }
     return 1;
-
-resetEntrance: {
-    b32 pw = unit->m_inCombat;
-    unit->m_attackQueued = false;
-    if (pw == false) {
-        return 1;
-    }
-    RESET_GRUNT_COMBAT_STATE(unit)
-    return 1;
-}
-
-arriveHead:
-    unit->RecycleCoords();
-    return 1;
-
-perimSweep: {
-    i32 col = unit->ScanCell().m_x - 2;
-    (static_cast<CUserLogic*>(unit))->GetScreenTile((&scratch));
-    while (col < scratch.m_x + 3) {
-        i32 rt = unit->ScanCell().m_y - 2;
-        if (static_cast<u32>(col) < m_tileGrid->m_width
-            && static_cast<u32>(rt) < m_tileGrid->m_height) {
-            if (unit->MoveToTile(col, rt, 0, 0x2000098b, 1, 0) != 0) {
-                goto topRowProbeHit;
-            }
-        }
-        i32 rb = unit->ScanCell().m_y + 2;
-        if (static_cast<u32>(col) < m_tileGrid->m_width
-            && static_cast<u32>(rb) < m_tileGrid->m_height) {
-            if (unit->MoveToTile(col, rb, 0, 0x2000098b, 1, 0) != 0) {
-                goto bottomRowProbeHit;
-            }
-        }
-        col++;
-        (static_cast<CUserLogic*>(unit))->GetScreenTile((&scratch));
-    }
-    i32 row = unit->ScanCell().m_y - 2;
-    (static_cast<CUserLogic*>(unit))->GetScreenTile((&scratch));
-    while (row < scratch.m_y + 3) {
-        i32 xl = unit->ScanCell().m_x - 2;
-        if (static_cast<u32>(xl) < m_tileGrid->m_width
-            && static_cast<u32>(row) < m_tileGrid->m_height) {
-            if (unit->MoveToTile(xl, row, 0, 0x2000098b, 1, 0) != 0) {
-                goto firstColumnProbeHit;
-            }
-        }
-        if (static_cast<u32>(unit->ScanCell().m_x + 2) < m_tileGrid->m_width
-            && static_cast<u32>(row) < m_tileGrid->m_height) {
-            if (unit->MoveToTile(xl, row, 0, 0x2000098b, 1, 0) != 0) {
-                goto secondColumnProbeHit;
-            }
-        }
-        row++;
-        (static_cast<CUserLogic*>(unit))->GetScreenTile((&scratch));
-    }
-    {
-        CMapMgr* fb = m_tileGrid;
-        fb->Clip(NULL);
-        return 1;
-    }
-}
-
-topRowProbeHit: {
-    unit->m_arrivalRerollTiming.Clear();
-    unit->m_arrivalRerollTiming.Start(0x1f40);
-    CMapMgr* hb = m_tileGrid;
-    hb->Clip(NULL);
-    return 1;
-}
-
-bottomRowProbeHit: {
-    unit->m_arrivalRerollTiming.Clear();
-    unit->m_arrivalRerollTiming.Start(0x1f40);
-    CMapMgr* hb = m_tileGrid;
-    hb->Clip(NULL);
-    return 1;
-}
-
-spellHit: {
-    i32 hx = unit->m_lastTilePx.m_x;
-    i32 hy = unit->m_lastTilePx.m_y;
-    m_triggerMgr->UseEquippedToolAt(unit->GetPlayerIndex(), unit->GetUnitIndex(), hx, hy);
-    return 1;
-}
-
-flagsArm: {
-    b32 ok = true;
-    if (cell & 8) {
-        PickupType er = unit->m_activePickupType;
-        PickupType held = unit->ResolveEquippedToolType(er);
-        if (held != PICKUP_TOOB) {
-            PickupType held2 = unit->ResolveEquippedToolType(er);
-            if (held2 != PICKUP_WINGZ) {
-                ok = false;
-            }
-        }
-    }
-    if (cell & 0x200) {
-        PickupType er = unit->m_activePickupType;
-        PickupType held = unit->ResolveEquippedToolType(er);
-        if (held != PICKUP_TOOB) {
-            PickupType held2 = unit->ResolveEquippedToolType(er);
-            if (held2 != PICKUP_WINGZ) {
-                ok = false;
-            }
-        }
-    }
-    if (ok == false) {
-        return 1;
-    }
-    {
-        Coord* tc = unit->GetTailCoord();
-        unit->SetEntrancePx(
-            (tc->m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
-            (tc->m_y << TILE_SHIFT_PX) + TILE_HALF_PX
-        );
-        unit->StartWalkAnimation();
-        return 1;
-    }
-}
-
-tailArm2: {
-    Coord* tc = unit->GetTailCoord();
-    unit->SetEntrancePx(
-        (tc->m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
-        (tc->m_y << TILE_SHIFT_PX) + TILE_HALF_PX
-    );
-    unit->StartWalkAnimation();
-    return 1;
-}
-
-firstColumnProbeHit: {
-    unit->m_arrivalRerollTiming.Clear();
-    unit->m_arrivalRerollTiming.Start(0x1f40);
-    CMapMgr* hb = m_tileGrid;
-    hb->Clip(NULL);
-    return 1;
-}
-
-secondColumnProbeHit: {
-    unit->m_arrivalRerollTiming.Clear();
-    unit->m_arrivalRerollTiming.Start(0x1f40);
-    CMapMgr* hb = m_tileGrid;
-    hb->Clip(NULL);
-    return 1;
-}
 }
 
 RVA(0x00029a50, 0x15)
@@ -1412,10 +1277,9 @@ i32 CBattlezAiController::RepathAroundBlockedTiles(CGrunt* unit) {
     }
     POSITION node = coordList->GetHeadPosition();
     Coord center = unit->ScanCell();
-    CMapMgr* board = m_tileGrid;
     {
         CRect box(center.m_x - 6, center.m_y - 6, center.m_x + 6, center.m_y + 6);
-        board->Clip(&box);
+        m_tileGrid->Clip(&box);
     }
     Coord tail = *unit->GetTailCoord();
     u32 iter = 0;
@@ -1471,10 +1335,11 @@ i32 CBattlezAiController::RepathAroundBlockedTiles(CGrunt* unit) {
                 }
 
                 m_tileGrid->Clip(NULL);
-                Coord* nt = unit->GetTailCoord();
-                Coord entrance;
-                SET_TILE_CENTER_PIXEL_PAIR(entrance.m_x, entrance.m_y, nt->m_x, nt->m_y)
-                unit->SetEntrancePx(entrance);
+                Coord destination = *unit->GetTailCoord();
+                unit->SetEntrancePx(
+                    (destination.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
+                    (destination.m_y << TILE_SHIFT_PX) + TILE_HALF_PX
+                );
                 return 1;
             }
         }
@@ -1901,8 +1766,7 @@ i32 CBattlezAiController::RouteToNearbyPickup(CGrunt* unit) {
     if (unit->GetPowerupType() != GRUNT_NORMAL) {
         return 0;
     }
-    PickupType prim = EQUIPPED_TOOL_TERNARY_LE(unit);
-    if (prim != PICKUP_NONE) {
+    if (unit->GetEquippedToolType() != PICKUP_NONE) {
         return 0;
     }
 
@@ -2471,9 +2335,9 @@ i32 CBattlezAiController::ResolveTileClaim(CGrunt* unit, Coord cell, i32 require
     ClaimTilesAround(unit, cell.m_x, cell.m_y, requireUnoccupied);
     if (g_battlezClaimSearchActive == false) {
         cell = unit->EntrancePx();
+        Coord entranceTile = ScreenTile(cell);
         b32 restoreEntrance =
-            (m_tileGrid->CellFlagsAt(cell.m_x >> TILE_SHIFT_PX, cell.m_y >> TILE_SHIFT_PX) & 4)
-            != 0;
+            (m_tileGrid->CellFlagsAt(entranceTile.m_x, entranceTile.m_y) & 4) != 0;
         if (!unit->CoordsEmpty()) {
             Coord* tail = unit->GetTailCoord();
             if (m_tileGrid->CellFlagsAt(tail->m_x, tail->m_y) & 4) {

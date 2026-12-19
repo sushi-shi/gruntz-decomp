@@ -29,31 +29,6 @@ static inline bool BattlezActDiffersFromIGLPJCR(CGrunt* unit) {
     return true;
 }
 
-static inline bool BattlezActDiffersFromCRCGLPJ(CGrunt* unit) {
-    if (!unit->IsNotAnimationAct("C")) {
-        return false;
-    }
-    if (!unit->IsNotAnimationAct("R")) {
-        return false;
-    }
-    if (!unit->IsNotAnimationAct("C")) {
-        return false;
-    }
-    if (!unit->IsNotAnimationAct("G")) {
-        return false;
-    }
-    if (!unit->IsNotAnimationAct("L")) {
-        return false;
-    }
-    if (!unit->IsNotAnimationAct("P")) {
-        return false;
-    }
-    if (!unit->IsNotAnimationAct("J")) {
-        return false;
-    }
-    return true;
-}
-
 static inline void ExcludeBattlezSpecialAct(CGrunt* unit, const char* name, i32& eligible) {
     if (unit->IsAnimationAct(name)) {
         eligible = 0;
