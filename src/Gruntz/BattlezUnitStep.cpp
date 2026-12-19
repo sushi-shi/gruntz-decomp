@@ -40,7 +40,6 @@ inline CGrunt* CBattlezAiController::FindNearbyEnemy(CGrunt* unit) {
     );
 }
 
-// @early-stop
 RVA(0x00031610, 0x501)
 i32 CBattlezAiController::PursueNearbyEnemy(CGrunt* unit) {
     if (unit->CoordsEmpty()) {

@@ -241,13 +241,12 @@ void LoadGameOptionsToDialog(HWND hDlg) {
     ConfigureDialogScrollBar(hDlg, 0x478, g_gameReg->GetScrollSpeed(), 0x64);
 }
 
-// @early-stop
 RVA(0x00036a30, 0x14e)
 void ReadMenuOptionsDialog(HWND hDlg) {
     if (g_gameReg == NULL) {
         return;
     }
-    g_gameReg->m_isEasyMode = IsDlgButtonChecked(hDlg, 0x455);
+    g_gameReg->SetEasyMode(IsDlgButtonChecked(hDlg, 0x455));
     i32 resIndex = GetDialogScrollPosition(hDlg, 0x52c);
     if (resIndex >= IDX(RES_UNSET) && resIndex <= 100) {
         g_videoResolutionMode = static_cast<Resolution>(resIndex);
@@ -259,7 +258,7 @@ void ReadMenuOptionsDialog(HWND hDlg) {
             if (mv >= 0 && mv <= 100) {
                 g_gameReg->SetSoundVolume(mv);
             }
-            g_gameReg->m_isVoiceEnabled = IsDlgButtonChecked(hDlg, 0x475);
+            g_gameReg->SetVoiceEnabled(IsDlgButtonChecked(hDlg, 0x475));
             i32 sv = GetDialogScrollPosition(hDlg, 0x476);
             if (sv >= 0 && sv <= 100) {
                 g_gameReg->SetVoiceVolume(sv);
@@ -339,7 +338,7 @@ void OnToggleCk5Option(HWND__*) {}
 RVA(0x00036e10, 0x26)
 void OnToggleEasyModeOption(HWND hWnd) {
     if (g_gameReg) {
-        g_gameReg->m_isEasyMode = IsDlgButtonChecked(hWnd, 0x455);
+        g_gameReg->SetEasyMode(IsDlgButtonChecked(hWnd, 0x455));
     }
 }
 

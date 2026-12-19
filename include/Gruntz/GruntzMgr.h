@@ -345,6 +345,9 @@ public:
     b32 GetEasyMode() const {
         return m_isEasyMode;
     }
+    void SetEasyMode(b32 easyMode) {
+        m_isEasyMode = easyMode;
+    }
 
     CGameStats* GetGameStats() const {
         return m_gameStats;

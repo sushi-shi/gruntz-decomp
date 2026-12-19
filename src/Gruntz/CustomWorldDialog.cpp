@@ -34,18 +34,18 @@ RVA_DYNINIT(0x0003ac50, 0xe, g_pathStr)
 RVA_DYNINIT(0x0003ac70, 0xa, g_pathStr)
 DATA(0x0022c25c)
 CString g_pathStr;
-RVA_DYNINIT(0x0003ad10, 0xa, g_levelStr)
-RVA_DYNINIT(0x0003ad30, 0xa, g_levelStr)
-RVA_DYNINIT(0x0003ad50, 0xe, g_levelStr)
-RVA_DYNINIT(0x0003ad70, 0xa, g_levelStr)
-DATA(0x0022c260)
-CString g_levelStr;
 RVA_DYNINIT(0x0003ac90, 0xa, g_selectedCustomWorldName)
 RVA_DYNINIT(0x0003acb0, 0xa, g_selectedCustomWorldName)
 RVA_DYNINIT(0x0003acd0, 0xe, g_selectedCustomWorldName)
 RVA_DYNINIT(0x0003acf0, 0xa, g_selectedCustomWorldName)
 DATA(0x0022c264)
 CString g_selectedCustomWorldName;
+RVA_DYNINIT(0x0003ad10, 0xa, g_levelStr)
+RVA_DYNINIT(0x0003ad30, 0xa, g_levelStr)
+RVA_DYNINIT(0x0003ad50, 0xe, g_levelStr)
+RVA_DYNINIT(0x0003ad70, 0xa, g_levelStr)
+DATA(0x0022c260)
+CString g_levelStr;
 DATA(0x0022c268)
 CGameWorld* g_customWorldSurfaceMgr = NULL;
 DATA(0x0022c26c)
@@ -60,17 +60,14 @@ char g_dotDot[] = "..";
 DATA(0x0020cf94)
 char g_customGlob[] = "*.WWD";
 
-// @early-stop
 RVA(0x0003ad90, 0x97)
 CString RunCustomWorldDialog(HWND parent, CString* outSource) {
     g_pathStr.Empty();
-    HWND v = parent;
     if (parent == NULL) {
-        v = g_gameReg->GetGameWindow()->GetHwnd();
+        parent = g_gameReg->GetGameWindow()->GetHwnd();
     }
-    CGameWorld* world = g_gameReg->World();
-    g_customWorldParent = v;
-    g_customWorldSurfaceMgr = world;
+    g_customWorldSurfaceMgr = g_gameReg->World();
+    g_customWorldParent = parent;
 
     g_customWorldInst = g_gameReg->m_owner->m_hInstance;
     i32 accepted = g_gameReg->RunModalDialog("CUSTOM_WORLD", CustomWorldDlgProc, false);

@@ -13,19 +13,19 @@
 
 #include <strstrea.h>
 
-RVA_DYNINIT(0x0016e720, 0xa, g_typeColl)
-RVA_DYNINIT(0x0016e730, 0x51, g_typeColl)
-RVA_DYNINIT(0x0016e790, 0xe, g_typeColl)
-RVA_DYNINIT(0x0016e7a0, 0x48, g_typeColl)
-DATA(0x002bf650)
-zDArray<CString> g_typeColl(0x7d0, 0x7da);
-
 RVA_DYNINIT(0x0016e690, 0xa, g_buteTree)
 RVA_DYNINIT(0x0016e6a0, 0x26, g_buteTree)
 RVA_DYNINIT(0x0016e6d0, 0xe, g_buteTree)
 RVA_DYNINIT(0x0016e6e0, 0x3e, g_buteTree)
 DATA(0x002bf620)
 zSymTab<i32> g_buteTree(zPtrColl::PASSIVE);
+
+RVA_DYNINIT(0x0016e720, 0xa, g_typeColl)
+RVA_DYNINIT(0x0016e730, 0x51, g_typeColl)
+RVA_DYNINIT(0x0016e790, 0xe, g_typeColl)
+RVA_DYNINIT(0x0016e7a0, 0x48, g_typeColl)
+DATA(0x002bf650)
+zDArray<CString> g_typeColl(0x7d0, 0x7da);
 
 RVA(0x0016e7f0, 0x1cf)
 i32 CUserLogic::SerializeDispatch(

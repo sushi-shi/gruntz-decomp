@@ -86,7 +86,7 @@ DATA(0x0022b738)
 i32 g_battlezWandUseChanceDenominator;
 
 RVA_DYNINIT(0x0002d7c0, 0x5, s_gruntDirSpare)
-RVA_DYNINIT(0x0002d7e0, 0x20, s_gruntDirSpare)
+RVA_DYNINIT(0x0002d7e0, 0x1, s_gruntDirSpare)
 DATA(0x0022b73c)
 static GruntDirectionCell s_gruntDirSpare[3];
 
