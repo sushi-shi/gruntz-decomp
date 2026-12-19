@@ -4061,16 +4061,10 @@ void CPlay::DrawMessageText(
 
 RVA(0x000d1ac0, 0x4f)
 void CPlay::StepScroll() {
-    CGameLevel* v = m_world->GetLevel();
-
-    CPoint worldPoint = v->ViewportToWorld(CPoint(m_cursorX, m_cursorY));
-    i32 y = worldPoint.y;
-    i32 x = worldPoint.x;
-
-    y = (y & ~TILE_MASK_PX) + TILE_HALF_PX;
-    x = (x & ~TILE_MASK_PX) + TILE_HALF_PX;
-
-    SET_SCREEN_POS(m_cursorSnapSprite, x, y);
+    CPoint point = m_world->GetLevel()->ViewportToWorld(CPoint(m_cursorX, m_cursorY));
+    point.x = (point.x & ~TILE_MASK_PX) + TILE_HALF_PX;
+    point.y = (point.y & ~TILE_MASK_PX) + TILE_HALF_PX;
+    SET_SCREEN_POS(m_cursorSnapSprite, point.x, point.y);
 }
 
 RVA(0x000d1b30, 0x20)

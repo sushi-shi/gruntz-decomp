@@ -20,10 +20,8 @@
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/GameLevel.h>
-#include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/UserLogic.h>
 #include <Gruntz/WwdGameObject.h>
 #include <Image/CImage.h>
 #include <Image/ImageSet.h>
