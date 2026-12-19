@@ -89,16 +89,8 @@ GZ_ENUM_CONST_END(BrickStackRandomization)
 struct BrickzCell {
     void SetTileAttributes(i32 tileId, TileCollisionKind typeCode);
 
-    union {
-        i32 m_flags;
-        u8 m_flagBytes[4];
-    };
-
-    union {
-        i32 m_occupantId;
-        u8 m_occupantIdBytes[4];
-    };
-
+    i32 m_flags;
+    i32 m_occupantId;
     i32 m_objectId;
     i32 m_tileId;
     TileCollisionKind m_typeCode;
@@ -146,22 +138,22 @@ inline void BrickzCell::SetTileAttributes(i32 tileId, TileCollisionKind typeCode
             m_flags = 0x4002008;
             break;
         case TILEKIND_GAUNTLET_ROCK_A:
-            m_flags = 0x2021;
+            m_flags = 0x2001 | IDX(CELL_FLAG_BREAKABLE);
             break;
         case TILEKIND_GAUNTLET_ROCK_B:
-            m_flags = 0x2021;
+            m_flags = 0x2001 | IDX(CELL_FLAG_BREAKABLE);
             break;
         case TILEKIND_GIANT_ROCK:
-            m_flags = 0x2021;
+            m_flags = 0x2001 | IDX(CELL_FLAG_BREAKABLE);
             break;
         case TILEKIND_GAUNTLET_BRICK_A:
-            m_flags = 0x6021;
+            m_flags = 0x2001 | IDX(CELL_FLAG_BREAKABLE | CELL_FLAG_GAUNTLET_BRICK);
             break;
         case TILEKIND_GAUNTLET_BRICK_B:
-            m_flags = 0x6021;
+            m_flags = 0x2001 | IDX(CELL_FLAG_BREAKABLE | CELL_FLAG_GAUNTLET_BRICK);
             break;
         case TILEKIND_GAUNTLET_BRICK_C:
-            m_flags = 0x6021;
+            m_flags = 0x2001 | IDX(CELL_FLAG_BREAKABLE | CELL_FLAG_GAUNTLET_BRICK);
             break;
         case TILEKIND_HIDDEN_POWERUP:
             m_flags = IDX(CELL_FLAG_HIDDEN_POWERUP);
@@ -311,7 +303,7 @@ inline BrickzCell CMapMgr::CellAt(i32 x, i32 y) {
     return *source;
 }
 
-// Preserve indexed-name expansion at the two AdvanceMotion read sites.
+// The hazard update requires direct access to keep both animation lookups inline.
 #define MAP_CELL_FLAGS_AT_UNCHECKED(map, x, y) ((map)->m_rows[(y)][(x)].m_flags)
 
 inline i32& CMapMgr::CellFlagsAtUnchecked(i32 x, i32 y) {

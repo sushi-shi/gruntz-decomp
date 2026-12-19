@@ -23,6 +23,7 @@
 #include <Gruntz/GruntSpriteMacros.h>
 #include <Gruntz/GruntzMapMgr.h>
 #include <Gruntz/GruntzMgr.h>
+#include <Gruntz/MapCellFlags.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/ScanGridMacros.h>
 #include <Gruntz/StaminaPct.h>
@@ -56,7 +57,8 @@ i32 CGrunt::StepGauntletGruntBehavior() {
                 return 1;
             }
             if (this->m_stamina >= STAMINA_FULL) {
-                if (TryAttackRememberedTarget(1) != NULL) {
+                CGrunt* attacked = TryAttackRememberedTarget(1);
+                if (attacked != NULL) {
                     return 1;
                 }
                 if (atTarget && g == NULL) {
@@ -97,7 +99,6 @@ i32 CGrunt::StepGauntletGruntBehavior() {
 
     switch (this->m_aiState) {
         case AISTATE_SEEK: {
-            Coord c;
             if (g != NULL && this->m_inCombat == false && this->m_stamina >= STAMINA_FULL
                 && IsGruntAtSavedScreenPos(g)
                 && IsWithinReach(g->GetSpriteObject()->m_screenX, g->GetSpriteObject()->m_screenY)
@@ -107,17 +108,12 @@ i32 CGrunt::StepGauntletGruntBehavior() {
             }
             if (g != NULL && static_cast<u32>(this->m_dwell) > 1000) {
                 if (GruntInRadius(g->GetPlayerIndex(), g->GetUnitIndex()) != 0) {
-                    g->GetScreenPos(&c);
-                    if (MoveToTile(
-                            c.m_x >> TILE_SHIFT_PX,
-                            c.m_y >> TILE_SHIFT_PX,
-                            0,
-                            this->m_arrivalFlags,
-                            0,
-                            0x20
-                        )
-                        != 0) {
-                        SET_GRUNT_ARRIVAL_TARGET(g);
+                    Coord targetTile;
+                    g->GetScreenTile(&targetTile);
+                    if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, m_arrivalFlags, 0, 0x20)) {
+                        SetEntrancePos(1, 1);
+                        Coord identity = {g->GetPlayerIndex(), g->GetUnitIndex()};
+                        m_arrivalCell = identity;
                         this->m_aiState = AISTATE_CHASE;
                         PLAY_VOICE_IF_VISIBLE(0x366);
                     }
@@ -128,24 +124,16 @@ i32 CGrunt::StepGauntletGruntBehavior() {
             if (this->m_idleVariantActive == false && this->m_hasExtent != false
                 && static_cast<u32>(this->m_dwell) > 3000) {
                 if (IsArrivalRerollPending() != 0) {
-                    CGameObject* base = this->m_object;
-                    SELECT_RANDOM_EXTENT_POINT_UNSIGNED_CAST(base, lo, ax, lo2, ay)
-                    if (lo < g_gameReg->GetTileGrid()->GetWidth()
-                        && lo2 < g_gameReg->GetTileGrid()->GetHeight()) {
-                        MoveToTile(
-                            static_cast<i32>(lo),
-                            static_cast<i32>(lo2),
-                            0,
-                            this->m_arrivalFlags,
-                            1,
-                            0
-                        );
+                    CGameObject* base = m_object;
+                    SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(base, spanX, spanY, destination)
+                    if (static_cast<u32>(destination.m_x) < g_gameReg->GetTileGrid()->GetWidth()
+                        && static_cast<u32>(destination.m_y)
+                               < g_gameReg->GetTileGrid()->GetHeight()) {
+                        MoveToTile(destination.m_x, destination.m_y, 0, m_arrivalFlags, 1, 0);
                     }
-                    if (!this->CoordsEmpty()) {
-                        ax = Max(ax, ay);
-                        if (this->CoordCount() > ax) {
-                            SetEntrancePos(1, 1);
-                        }
+                    i32 count = CoordCount();
+                    if (count != 0 && count > Max(spanX, spanY)) {
+                        SetEntrancePos(1, 1);
                     }
                 } else {
                     ResetArrivalReroll();
@@ -205,12 +193,13 @@ i32 CGrunt::StepGauntletGruntBehavior() {
                     ATTACK_GRUNT(slot);
                     break;
                 }
-            } else if (slot == NULL) {
-                m_aiState = AISTATE_SEEK;
-                break;
             }
-            m_aiState = AISTATE_CHASE;
-            PLAY_VOICE_IN_VIEW(0x366);
+            if (slot != NULL) {
+                m_aiState = AISTATE_CHASE;
+                PLAY_VOICE_IN_VIEW(0x366);
+            } else {
+                m_aiState = AISTATE_SEEK;
+            }
             break;
         }
     }
@@ -220,7 +209,7 @@ i32 CGrunt::StepGauntletGruntBehavior() {
         Coord* cell = GetHeadCoord();
 
         BrickzCell& gc = g_gameReg->GetTileGrid()->CellAtUnchecked(cell->m_x, cell->m_y);
-        if ((gc.m_flagBytes[0] & 0x20) != 0) {
+        if ((gc.m_flags & IDX(CELL_FLAG_BREAKABLE)) != 0) {
             SetEntrancePos(1, 1);
             if (!this->CoordsEmpty()) {
                 this->RecycleCoords();

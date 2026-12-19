@@ -29,6 +29,7 @@
 #include <Gruntz/GruntAiState.h>
 #include <Gruntz/GruntCoordRecycleMacros.h>
 #include <Gruntz/GruntDirStatics.h>
+#include <Gruntz/GruntIdentity.h>
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntPickupInline.h>
@@ -69,9 +70,6 @@
 #include <new>
 #include <stdlib.h>
 #include <string.h>
-
-DATA(0x001e96ec)
-const float g_diffScale = 0.01f;
 
 DATA(0x0020ccc0)
 i32 g_battlezRouteBlockedMask = 0x98f;
@@ -207,15 +205,15 @@ i32 CBattlezAiController::LoadConfig(
         case BZDIFF_NORMAL: {
             i32 r = g_buteMgr.GetInt("Battlez", "NormalDifficulty", 50);
             g_battlezWandUseChanceDenominator = 10;
-            m_gruntCreationTime = static_cast<u32>(r * (m_gruntCreationTime * g_diffScale));
-            m_resourceCreationTime = static_cast<u32>(r * (m_resourceCreationTime * g_diffScale));
+            m_gruntCreationTime = static_cast<u32>(r * (m_gruntCreationTime * 0.01f));
+            m_resourceCreationTime = static_cast<u32>(r * (m_resourceCreationTime * 0.01f));
             break;
         }
         case BZDIFF_HARD: {
             i32 r = g_buteMgr.GetInt("Battlez", "HardDifficulty", 25);
             g_battlezWandUseChanceDenominator = 5;
-            m_gruntCreationTime = static_cast<u32>(r * (m_gruntCreationTime * g_diffScale));
-            m_resourceCreationTime = static_cast<u32>(r * (m_resourceCreationTime * g_diffScale));
+            m_gruntCreationTime = static_cast<u32>(r * (m_gruntCreationTime * 0.01f));
+            m_resourceCreationTime = static_cast<u32>(r * (m_resourceCreationTime * 0.01f));
             break;
         }
         default:
@@ -279,7 +277,6 @@ i32 CBattlezAiController::LoadConfig(
     m_welderzPct = m_wandzPct + g_buteMgr.GetInt("Battlez", "Welderz");
     m_wingzPct = m_welderzPct + g_buteMgr.GetInt("Battlez", "Wingz");
 
-    // Keep the timer reset in the accumulator caller's store sequence.
     m_routeTiming.m_start = 0;
     m_routeTiming.m_interval = 0;
     return 1;
@@ -495,7 +492,7 @@ i32 CBattlezAiController::TrySpawnGrunt(b32 allowReserved) {
             b32 usable = true;
             if (tileRec.m_flags & BRICKZ_CELL_OCCUPIED) {
 
-                if (tileRec.m_occupantIdBytes[1] == m_playerIndex) {
+                if (GruntIdentity::UnpackPlayerIndex(tileRec.m_occupantId) == m_playerIndex) {
                     usable = false;
                 }
                 if (allowReserved == false) {
@@ -569,10 +566,8 @@ candidateFound:
         }
         r2++;
     }
-    i32 budget = static_cast<i32>(
-        (static_cast<double>(m_game->GetPlayer(m_playerIndex).GetMaxGruntz())
-         * static_cast<double>(m_gruntRatio) * g_diffScale)
-    );
+    i32 budget =
+        static_cast<i32>(m_game->GetPlayer(m_playerIndex).GetMaxGruntz() * (m_gruntRatio * 0.01f));
     if (roll >= m_defenderChance || freeCount >= budget) {
         unit->SetBattlezTask(BZTASK_ADVANCE);
     } else {
@@ -1242,7 +1237,7 @@ i32 CBattlezAiController::ValidateUnitPath(CGrunt* unit) {
             i32 bx = cb->m_x;
             i32 by = cb->m_y;
             i32 secondCellFlags = m_tileGrid->CellFlagsAt(bx, by);
-            if (secondCellFlags & 0x20) {
+            if (secondCellFlags & IDX(CELL_FLAG_BREAKABLE)) {
                 i32 firstCellFlags = m_tileGrid->CellFlagsAt(ax, ay);
                 if (!(firstCellFlags & 0x2)) {
                     m_triggerMgr->UseEquippedToolAt(
@@ -1343,8 +1338,8 @@ i32 CBattlezAiController::ValidateUnitPath(CGrunt* unit) {
             goto returnZero;
         }
 
-        if ((pathHeadFlags & 0x20) && prim != PICKUP_GAUNTLETZ && prim != PICKUP_TIMEBOMB
-            && prim != PICKUP_BOMB) {
+        if ((pathHeadFlags & IDX(CELL_FLAG_BREAKABLE)) && prim != PICKUP_GAUNTLETZ
+            && prim != PICKUP_TIMEBOMB && prim != PICKUP_BOMB) {
             if (unit->GetAiState() == AISTATE_RETURN) {
                 goto returnZero;
             }
@@ -2162,7 +2157,7 @@ i32 CBattlezAiController::ResolveArrival(CGrunt* g) {
         EnterDefenderMode(g, 0x12);
     }
 
-    if (maskFlags & 0x20) {
+    if (maskFlags & IDX(CELL_FLAG_BREAKABLE)) {
         PickupType er = g->GetActivePickupType();
         if (g->ResolveEquippedToolType(er) == PICKUP_BOMB
             || g->ResolveEquippedToolType(er) == PICKUP_TIMEBOMB) {
@@ -2208,7 +2203,7 @@ i32 CBattlezAiController::ResolveArrival(CGrunt* g) {
             if (r != NULL) {
                 if (r->IsRevealedToPlayer(m_playerIndex) != 0) {
                     g->RecycleCoords();
-                    ResolveTileClaim(g, first.m_x, first.m_y, 1);
+                    ResolveTileClaim(g, first, 1);
                     return 1;
                 }
                 m_triggerMgr->UseEquippedToolAt(
@@ -2226,12 +2221,12 @@ i32 CBattlezAiController::ResolveArrival(CGrunt* g) {
         PickupType t = EQUIPPED_TOOL_TERNARY_GT(g);
         if (t == PICKUP_SPY) {
             g->RecycleCoords();
-            ResolveTileClaim(g, first.m_x, first.m_y, 1);
+            ResolveTileClaim(g, first, 1);
             return 1;
         }
     }
 
-    if (maskFlags & 0x20) {
+    if (maskFlags & IDX(CELL_FLAG_BREAKABLE)) {
         PickupType t = EQUIPPED_TOOL_TERNARY_GT(g);
         if (t == PICKUP_GAUNTLETZ) {
             if (maskFlags & IDX(CELL_FLAG_GAUNTLET_BRICK)) {
@@ -2241,7 +2236,7 @@ i32 CBattlezAiController::ResolveArrival(CGrunt* g) {
                     if (r->IsRevealedToPlayer(m_playerIndex) != 0) {
                         if (k == BRICKTILE_GOLD_1 || k == BRICKTILE_GOLD_2_TOP
                             || k == BRICKTILE_GOLD_3_TOP) {
-                            ResolveTileClaim(g, first.m_x, first.m_y, 0);
+                            ResolveTileClaim(g, first, 0);
                         }
                     } else {
                         if (k == BRICKTILE_GOLD_1 || k == BRICKTILE_GOLD_2_TOP
@@ -2462,52 +2457,33 @@ void CBattlezAiController::ClaimTilesAround(CGrunt* unit, i32 col, i32 row, i32 
 }
 
 RVA(0x0002dfa0, 0x325)
-i32 CBattlezAiController::ResolveTileClaim(CGrunt* unit, i32 col, i32 row, i32 requireUnoccupied) {
+i32 CBattlezAiController::ResolveTileClaim(CGrunt* unit, Coord cell, i32 requireUnoccupied) {
     g_battlezClaimSearchActive = true;
 
-    i32 bottom;
-    i32 right;
-    i32 top;
-    i32 left;
-    {
-        bottom = unit->GetScreenTileY();
-        Coord g0;
-        Coord g1;
-        Coord g2;
-        unit->GetScreenTile(&g0);
-        g2.m_y = g0.m_y;
-        right = g0.m_x;
-        unit->GetScreenTile(&g1);
-        g2.m_x = g1.m_x;
-        top = g1.m_y;
-        unit->GetScreenTile(&g2);
-        left = g2.m_x;
-    }
-    CRect box(left - 8, top - 8, right + 8, bottom + 8);
-    {
-        CMapMgr* board = m_tileGrid;
-        board->Clip(&box);
-    }
-    ClaimTilesAround(unit, col, row, requireUnoccupied);
+    i32 bottom = unit->GetScreenTileY();
+    CRect box(
+        unit->ScanCell().m_x - 8,
+        unit->ScanCell().m_y - 8,
+        unit->ScanCell().m_x + 8,
+        bottom + 8
+    );
+    m_tileGrid->Clip(&box);
+    ClaimTilesAround(unit, cell.m_x, cell.m_y, requireUnoccupied);
     if (g_battlezClaimSearchActive == false) {
-        Coord saved = unit->EntrancePx();
-        i32 col = saved.m_x >> TILE_SHIFT_PX;
-        i32 row = saved.m_y >> TILE_SHIFT_PX;
-        u32 tile0 = m_tileGrid->CellFlagsAt(col, row);
-        b32 flag = ((tile0 >> 2) & 1) != 0;
+        cell = unit->EntrancePx();
+        b32 restoreEntrance =
+            (m_tileGrid->CellFlagsAt(cell.m_x >> TILE_SHIFT_PX, cell.m_y >> TILE_SHIFT_PX) & 4)
+            != 0;
         if (!unit->CoordsEmpty()) {
-            Coord* c = unit->GetTailCoord();
-            i32 cx = c->m_x;
-            i32 cy = c->m_y;
-            i32 tile1 = m_tileGrid->CellFlagsAt(cx, cy);
-            if (tile1 & 4) {
-                saved = *c;
-                flag = true;
+            Coord* tail = unit->GetTailCoord();
+            if (m_tileGrid->CellFlagsAt(tail->m_x, tail->m_y) & 4) {
+                cell = *tail;
+                restoreEntrance = true;
             }
         }
         unit->MoveToTile(g_battlezClaimTargetCol, g_battlezClaimTargetRow, 0, 0x9c3, 1, 0);
-        if (flag != false) {
-            unit->SetEntrancePx(saved);
+        if (restoreEntrance) {
+            unit->SetEntrancePx(cell);
         }
     }
 
@@ -2518,9 +2494,7 @@ i32 CBattlezAiController::ResolveTileClaim(CGrunt* unit, i32 col, i32 row, i32 r
         }
     }
 
-    {
-        m_tileGrid->Clip(NULL);
-    }
+    m_tileGrid->Clip(NULL);
     return 1;
 }
 

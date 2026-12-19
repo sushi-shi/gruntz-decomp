@@ -86,7 +86,7 @@ public:
     i32 HandleUnitContact(CGrunt* actor, CGrunt* other);
     i32 RouteToNearbyPickup(CGrunt*);
 
-    i32 ResolveTileClaim(CGrunt* unit, i32 col, i32 row, i32 requireUnoccupied);
+    i32 ResolveTileClaim(CGrunt* unit, Coord cell, i32 requireUnoccupied);
     i32 RouteToNearbyEnemy(CGrunt*);
     i32 TrackAssignedEnemy(CGrunt*);
     i32 AdvanceToEnemyBase(CGrunt*);
@@ -218,7 +218,6 @@ public:
     i32 m_wingzPct;
 };
 
-extern const float g_diffScale;
 extern b32 g_battlezClaimSearchActive;
 extern i32 g_battlezRouteBlockedMask;
 extern i32 g_battlezClaimTargetCol;

@@ -828,6 +828,7 @@ public:
         i32 extraPassableMask
     );
     i32 StepGruntMovement();
+    inline void AdvanceAlongFacing();
     i32 TryTeleportToCell(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole);
 
     i32 FinishActiveAction();

@@ -643,6 +643,14 @@ void CGrunt::DestroyAnims() {
     STOP_GRUNT_LOOP_SOUNDS;
 }
 
+static inline b32 CanEnterCell(i32 cellFlags, i32 blockedMask, i32 passableMask) {
+    i32 blocked = cellFlags & blockedMask;
+    if (blocked & BRICKZ_CELL_OCCUPIED) {
+        return false;
+    }
+    return blocked == 0 || (cellFlags & passableMask) != 0;
+}
+
 RVA(0x00057db0, 0x8f8)
 i32 CGrunt::PathScan() {
     CMapMgr* grid = g_gameReg->GetTileGrid();
@@ -657,8 +665,7 @@ i32 CGrunt::PathScan() {
     Coord start = ScreenTile(this);
 
     {
-        RECT rs;
-        SET_RECT_COMPONENTS(rs, start.m_x - 2, start.m_y - 2, start.m_x + 2, start.m_y + 2);
+        CRect rs(start.m_x - 2, start.m_y - 2, start.m_x + 2, start.m_y + 2);
         grid->Clip(&rs);
     }
 
@@ -669,7 +676,8 @@ i32 CGrunt::PathScan() {
         Coord* co = static_cast<Coord*>(coordz->GetNext(node));
         if (co != NULL) {
 
-            if ((grid->m_rows[co->m_y][co->m_x].m_flagBytes[3] & 0x20) == 0 || (*co == target)) {
+            if ((grid->CellFlagsAtUnchecked(co->m_x, co->m_y) & BRICKZ_CELL_OCCUPIED) == 0
+                || *co == target) {
 
                 CPtrList s(0xa);
                 i32 res = grid->FindPathWithEndpointOverrides(
@@ -693,15 +701,13 @@ i32 CGrunt::PathScan() {
                         this->RecycleCoords();
 
                         POSITION p = s.GetHeadPosition();
-                        if (p != NULL) {
-                            do {
-                                Coord* d = static_cast<Coord*>(s.GetNext(p));
-                                if (d != NULL) {
-                                    if (*d != start) {
-                                        coordz->AddTail(d);
-                                    }
+                        while (p != NULL) {
+                            Coord* d = static_cast<Coord*>(s.GetNext(p));
+                            if (d != NULL) {
+                                if (*d != start) {
+                                    coordz->AddTail(d);
                                 }
-                            } while (p != NULL);
+                            }
                         }
                         RECYCLE_HEAD_COORD(s)
                         s.RemoveAll();
@@ -722,8 +728,7 @@ i32 CGrunt::PathScan() {
 
     grid->Clip(NULL);
 
-    RECT nb;
-    SET_RECT_COMPONENTS(nb, target.m_x - 4, target.m_y - 4, target.m_x + 4, target.m_y + 4);
+    CRect nb(target.m_x - 4, target.m_y - 4, target.m_x + 4, target.m_y + 4);
     if (::PtInRect(&nb, start.m_x, start.m_y)) {
 
         grid->Clip(&nb);
@@ -737,11 +742,7 @@ i32 CGrunt::PathScan() {
                 i32 cc = target.m_x + dx;
 
                 i32 cf = grid->CellFlagsAt(cc, rr);
-                i32 mf = (m_arrivalFlags | 0x20040002) & cf;
-                if (mf & BRICKZ_CELL_OCCUPIED) {
-                    continue;
-                }
-                if (mf != 0 && (m_passableMask & cf) == 0) {
+                if (!CanEnterCell(cf, m_arrivalFlags | 0x20040002, m_passableMask)) {
                     continue;
                 }
                 CPtrList s(0xa);
@@ -764,10 +765,8 @@ i32 CGrunt::PathScan() {
                             this->RecycleCoords();
 
                             POSITION p = s.GetHeadPosition();
-                            if (p != NULL) {
-                                do {
-                                    coordz->AddTail(s.GetNext(p));
-                                } while (p != NULL);
+                            while (p != NULL) {
+                                coordz->AddTail(s.GetNext(p));
                             }
                             s.RemoveAll();
 
@@ -786,10 +785,8 @@ i32 CGrunt::PathScan() {
                                     RECYCLE_HEAD_COORD(s)
                                     if (!s.IsEmpty()) {
                                         POSITION q = s.GetHeadPosition();
-                                        if (q != NULL) {
-                                            do {
-                                                coordz->AddTail(s.GetNext(q));
-                                            } while (q != NULL);
+                                        while (q != NULL) {
+                                            coordz->AddTail(s.GetNext(q));
                                         }
                                         s.RemoveAll();
                                     }
@@ -2233,6 +2230,27 @@ updatePowerup:
     }
 }
 
+inline void CGrunt::AdvanceAlongFacing() {
+    double dirX = FacingData()->m_motion.m_direction.m_x;
+    double dirY = FacingData()->m_motion.m_direction.m_y;
+    m_movePosX = static_cast<double>(g_frameDelta) * dirX * m_moveSpeed + m_movePosX;
+    m_movePosY = static_cast<double>(g_frameDelta) * dirY * m_moveSpeed + m_movePosY;
+    i32 x = static_cast<i32>(FacingData()->m_motion.m_step.m_x + m_movePosX);
+    i32 y = static_cast<i32>(FacingData()->m_motion.m_step.m_y + m_movePosY);
+    if (dirX > s_fpZero) {
+        CLAMP_UPPER_INPLACE(x, m_lastTilePx.m_x);
+    } else if (dirX < s_fpZero && x < m_lastTilePx.m_x) {
+        x = m_lastTilePx.m_x;
+    }
+    if (dirY > s_fpZero) {
+        CLAMP_UPPER_INPLACE(y, m_lastTilePx.m_y);
+    } else if (dirY < s_fpZero && y < m_lastTilePx.m_y) {
+        y = m_lastTilePx.m_y;
+    }
+    m_object->m_screenX = x;
+    m_object->m_screenY = y;
+}
+
 RVA(0x0005ecd0, 0x4f3)
 void CGrunt::FinalizeStep(char* name) {
     CUserLogic::FinalizeStep(name);
@@ -2298,27 +2316,7 @@ void CGrunt::FinalizeStep(char* name) {
         if (IsGruntAtSavedScreenPos(this)) {
             return;
         }
-        double moveDirectionX = FacingData()->m_motion.m_direction.m_x;
-        double moveDirectionY = FacingData()->m_motion.m_direction.m_y;
-        m_movePosX = static_cast<double>(g_frameDelta) * moveDirectionX * m_moveSpeed + m_movePosX;
-        m_movePosY = static_cast<double>(g_frameDelta) * moveDirectionY * m_moveSpeed + m_movePosY;
-        i32 nx = static_cast<i32>((FacingData()->m_motion.m_step.m_x + m_movePosX));
-        i32 ny = static_cast<i32>((FacingData()->m_motion.m_step.m_y + m_movePosY));
-        if (moveDirectionX > s_fpZero) {
-            if (nx > m_lastTilePx.m_x) {
-                nx = m_lastTilePx.m_x;
-            }
-        } else if (moveDirectionX < s_fpZero && nx < m_lastTilePx.m_x) {
-            nx = m_lastTilePx.m_x;
-        }
-        if (moveDirectionY > s_fpZero) {
-            if (ny > m_lastTilePx.m_y) {
-                ny = m_lastTilePx.m_y;
-            }
-        } else if (moveDirectionY < s_fpZero && ny < m_lastTilePx.m_y) {
-            ny = m_lastTilePx.m_y;
-        }
-        SET_SCREEN_POS(m_object, nx, ny);
+        AdvanceAlongFacing();
     }
     return;
 }
@@ -2326,37 +2324,34 @@ void CGrunt::FinalizeStep(char* name) {
 RVA(0x0005f310, 0xb5e)
 void CGrunt::AdvanceMotion() {
     if (m_aiType != AI_BATTLEZ_PATH) {
-        bool isIdle;
-        isIdle = IsAnimationAct("A");
+        bool isIdle = IsAnimationAct("A");
         if (isIdle && !CoordsEmpty()) {
-            Coord* nextPathTile = GetHeadCoord();
-            i32 nextCellFlags = MAP_CELL_FLAGS_AT_UNCHECKED(
-                g_gameReg->GetTileGrid(),
-                nextPathTile->m_x,
-                nextPathTile->m_y
-            );
+            Coord nextPathTile = *GetHeadCoord();
+            i32 nextCellFlags =
+                g_gameReg->GetTileGrid()->CellFlagsAtUnchecked(nextPathTile.m_x, nextPathTile.m_y);
             if (!(nextCellFlags & BRICKZ_CELL_OCCUPIED)
-                && !((m_arrivalFlags & nextCellFlags) & BRICKZ_CELL_OCCUPIED)
-                && ((m_arrivalFlags & nextCellFlags) == 0
-                    || (m_passableMask & nextCellFlags) != 0)) {
-                Coord* destinationTile = GetTailCoord();
-                m_entrancePx.Set(
-                    (destinationTile->m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
-                    (destinationTile->m_y << TILE_SHIFT_PX) + TILE_HALF_PX
-                );
+                && CanEnterCell(nextCellFlags, m_arrivalFlags, m_passableMask)) {
+                Coord destinationTile = *GetTailCoord();
+                SET_TILE_CENTER_PIXEL_PAIR(
+                    m_entrancePx.m_x,
+                    m_entrancePx.m_y,
+                    destinationTile.m_x,
+                    destinationTile.m_y
+                )
                 m_coordRetryCount = 0;
                 StartWalkAnimation();
             } else if (static_cast<u32>(m_coordRetryCount) <= 5) {
                 if (PathScan() != 0) {
-                    Coord* reroutedDestinationTile = GetTailCoord();
-                    m_entrancePx.Set(
-                        (reroutedDestinationTile->m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
-                        (reroutedDestinationTile->m_y << TILE_SHIFT_PX) + TILE_HALF_PX
-                    );
+                    Coord reroutedDestinationTile = *GetTailCoord();
+                    SET_TILE_CENTER_PIXEL_PAIR(
+                        m_entrancePx.m_x,
+                        m_entrancePx.m_y,
+                        reroutedDestinationTile.m_x,
+                        reroutedDestinationTile.m_y
+                    )
                     if (!CoordsEmpty()) {
                         Coord* reroutedNextTile = GetHeadCoord();
-                        i32 reroutedCellFlags = MAP_CELL_FLAGS_AT_UNCHECKED(
-                            g_gameReg->GetTileGrid(),
+                        i32 reroutedCellFlags = g_gameReg->GetTileGrid()->CellFlagsAtUnchecked(
                             reroutedNextTile->m_x,
                             reroutedNextTile->m_y
                         );
@@ -2403,7 +2398,14 @@ void CGrunt::AdvanceMotion() {
                             i32 y = (otherPxY & ~TILE_MASK_PX) + TILE_HALF_PX;
                             if (m_defenderPx.m_x != x || m_defenderPx.m_y != y) {
                                 m_defenderPx.Set(x, y);
-                                if (MoveTo(x, y, ARRIVAL_ACTION_USE_TOOL, -1, 1, 0)
+                                if (MoveTo(
+                                        m_defenderPx.m_x,
+                                        m_defenderPx.m_y,
+                                        ARRIVAL_ACTION_USE_TOOL,
+                                        -1,
+                                        1,
+                                        0
+                                    )
                                     == ARRIVAL_ACTION_NONE) {
                                     m_arrivalAction = ARRIVAL_ACTION_NONE;
                                 }
@@ -2446,7 +2448,14 @@ void CGrunt::AdvanceMotion() {
                             i32 y = (otherPxY & ~TILE_MASK_PX) + TILE_HALF_PX;
                             if (m_defenderPx.m_x != x || m_defenderPx.m_y != y) {
                                 m_defenderPx.Set(x, y);
-                                if (MoveTo(x, y, ARRIVAL_ACTION_USE_TOY, -1, 1, 0)
+                                if (MoveTo(
+                                        m_defenderPx.m_x,
+                                        m_defenderPx.m_y,
+                                        ARRIVAL_ACTION_USE_TOY,
+                                        -1,
+                                        1,
+                                        0
+                                    )
                                     == ARRIVAL_ACTION_NONE) {
                                     m_arrivalAction = ARRIVAL_ACTION_NONE;
                                 }
@@ -2516,24 +2525,7 @@ void CGrunt::AdvanceMotion() {
         }
     }
 
-    double dirX = FacingData()->m_motion.m_direction.m_x;
-    double dirY = FacingData()->m_motion.m_direction.m_y;
-    m_movePosX = static_cast<double>(g_frameDelta) * dirX * m_moveSpeed + m_movePosX;
-    m_movePosY = static_cast<double>(g_frameDelta) * dirY * m_moveSpeed + m_movePosY;
-    i32 x = static_cast<i32>(FacingData()->m_motion.m_step.m_x + m_movePosX);
-    i32 y = static_cast<i32>(FacingData()->m_motion.m_step.m_y + m_movePosY);
-    if (dirX > s_fpZero) {
-        CLAMP_UPPER_INPLACE(x, m_lastTilePx.m_x);
-    } else if (dirX < s_fpZero && x < m_lastTilePx.m_x) {
-        x = m_lastTilePx.m_x;
-    }
-    if (dirY > s_fpZero) {
-        CLAMP_UPPER_INPLACE(y, m_lastTilePx.m_y);
-    } else if (dirY < s_fpZero && y < m_lastTilePx.m_y) {
-        y = m_lastTilePx.m_y;
-    }
-    m_object->m_screenX = x;
-    m_object->m_screenY = y;
+    AdvanceAlongFacing();
     CWwdSpriteObject* o = m_object;
     i32 sortKey = o->m_screenY + 0x186a0;
     o->SetSortKey(sortKey);
