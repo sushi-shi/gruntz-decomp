@@ -110,15 +110,16 @@ i32 CGrunt::UpdateAttackIdleAnimation() {
     if (m_stamina >= STAMINA_FULL) {
         if (m_attackQueued != false) {
             m_attackQueued = false;
-            CGrunt* n = m_triggerMgr->UnitAt(m_attackTargetPlayerIndex, m_attackTargetUnitIndex);
+            CGrunt* n =
+                m_triggerMgr->UnitAt(m_attackTarget.m_playerIndex, m_attackTarget.m_unitIndex);
             if (n != NULL && n->IsEntranceCommitted() != false) {
                 if (IsWithinReach(
                         n->GetSpriteObject()->m_screenX,
                         n->GetSpriteObject()->m_screenY
                     )) {
                     AttackGrunt(
-                        m_attackTargetPlayerIndex,
-                        m_attackTargetUnitIndex,
+                        m_attackTarget.m_playerIndex,
+                        m_attackTarget.m_unitIndex,
                         n->GetSpriteObject()->m_screenX,
                         n->GetSpriteObject()->m_screenY
                     );
@@ -285,7 +286,7 @@ i32 CGrunt::StepAttackFire() {
             default: {
 
                 CGrunt* tgt =
-                    m_triggerMgr->UnitAt(m_attackTargetPlayerIndex, m_attackTargetUnitIndex);
+                    m_triggerMgr->UnitAt(m_attackTarget.m_playerIndex, m_attackTarget.m_unitIndex);
                 if (tgt != NULL) {
                     tgt->StepCombatReaction(
                         m_activePickupType,
@@ -303,7 +304,7 @@ i32 CGrunt::StepAttackFire() {
                             m_playerIndex,
                             m_unitIndex,
                             DEATH_EXPLODE,
-                            m_attackTargetPlayerIndex
+                            m_attackTarget.m_playerIndex
                         );
                         return 0;
                     }

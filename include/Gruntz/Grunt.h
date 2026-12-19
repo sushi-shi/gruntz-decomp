@@ -15,6 +15,7 @@
 #include <Gruntz/GruntDeathType.h>
 #include <Gruntz/GruntDirection.h>
 #include <Gruntz/GruntEntranceMode.h>
+#include <Gruntz/GruntIdentity.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MovingLogic.h>
 #include <Gruntz/PickupType.h>
@@ -489,8 +490,7 @@ public:
     PickupType m_colorIndex;
     i32 m_savedColorIndex;
     b32 m_entranceCommitted;
-    i32 m_attackTargetPlayerIndex;
-    i32 m_attackTargetUnitIndex;
+    GruntIdentity m_attackTarget;
     Coord m_attackTargetPx;
     i32 m_reserved210;
     i32 m_struckPose;

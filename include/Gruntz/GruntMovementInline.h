@@ -31,8 +31,8 @@ inline void CGrunt::UnregisterFromBoard(i32 exitedLevel) {
 }
 
 inline void CGrunt::SetAttackTargetIdentity(i32 playerIndex, i32 unitIndex) {
-    m_attackTargetPlayerIndex = playerIndex;
-    m_attackTargetUnitIndex = unitIndex;
+    m_attackTarget.m_playerIndex = playerIndex;
+    m_attackTarget.m_unitIndex = unitIndex;
 }
 
 inline void CGrunt::SetAiAttackTarget(CGrunt* target) {
