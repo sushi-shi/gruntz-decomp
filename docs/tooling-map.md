@@ -84,6 +84,7 @@ certification (trading one cross-jump for another) raised it.
 | `gruntz walls switchmap <fn>` | `gruntz.walls.switchmap` | switch jump tables: cases whose arm mapping differs from retail (`--all`: every sub-100 row) |
 | `gruntz walls inline-model` | `gruntz.walls.inline_model` | the cl 5.0 inline-budget model (`--gap`, `--measure-cb`) |
 | `gruntz walls register-trace <unit> --root <name>` | `gruntz.walls.register_trace` | observe VC5 scratch requests and add `--colors` or `--blocks` for global allocation in the same verified compile |
+| `gruntz walls emission [--unit UNIT] [--map LINK.MAP]` | `gruntz.walls.emission` | compare the order of named code in raw COFF with retail and check which object supplied each public definition to LINK |
 | `gruntz walls initializers --linked EXE [--map MAP]` | `gruntz.walls.linked_initializers` | compare the linked startup sequence, helper code and relocation targets |
 | `gruntz walls initializers [--unit UNIT]` | `gruntz.walls.initializers` | follow startup pointers and compare constant stores, data references and order within each object |
 | `gruntz walls stack-trace <unit> --root <name>` | `gruntz.walls.stack_trace` | show which arguments and locals share storage in a verified VC5 build |
@@ -179,6 +180,29 @@ already assigned to the slot and can include those values themselves.
 Disjoint lifetimes alone do not guarantee sharing. Slot size and assignment
 order also matter. Confirm the scope or aggregate with the actual uses and
 compare the resulting object.
+
+### Compiler and linker order
+
+After `gruntz build`, use `gruntz walls emission --unit statusbarmgr` to
+compare actual COFF section numbers and symbol offsets with retail RVAs.
+Omit `--unit` for the whole project. Add `--map build/exe/control.map` from
+the same build to see which object LINK actually kept and to check the
+public functions in linked address order. `--json` includes the retail
+RVA, section, offset, selected object and linked VA for each resolved row.
+
+A backwards step names two adjacent bodies whose retail order is reversed.
+Inspect the caller that first needs each definition, including constructors
+that reference a vtable. When several inline bodies become needed together,
+VC5 can emit them in header definition order. An earlier object can also
+supply a copy. Check ownership before moving a definition. A different
+owner can indicate a bad source label, a missing inline or a wrong link
+order. The report never rewrites those inputs.
+
+The check covers named source and zlib functions. It skips unnamed startup
+helpers, which `gruntz walls initializers` follows through the startup table.
+Object-local functions have no public MAP requirement. Missing or ambiguous
+symbols stay unresolved. The order check alone cannot establish equal code,
+references or section sizes.
 
 ## Reproducing historical permutation experiments
 

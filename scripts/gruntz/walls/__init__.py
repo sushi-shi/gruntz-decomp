@@ -36,6 +36,7 @@
                                   ordered referent sequence a masked diff
                                   structurally cannot show
     gruntz walls semsweep <tsv>   the same screen over a worklist range
+    gruntz walls emission         check raw object order and linked owners
     gruntz walls initializers     compare startup helpers and storage in
                                   objects or a linked image (--linked EXE)
     gruntz walls switchmap <fn>   switch jump tables: the cases whose arms
@@ -96,6 +97,7 @@ _SUBS = {"inventory": "gruntz.walls.inventory",
          "global-refs": "gruntz.walls.global_refs",
          "semdiff": "gruntz.walls.semdiff",
          "semsweep": "gruntz.walls.semdiff",
+         "emission": "gruntz.walls.emission",
          "initializers": "gruntz.walls.initializers",
          "switchmap": "gruntz.walls.switchmap",
          "stale-markers": "gruntz.walls.stale_markers",
