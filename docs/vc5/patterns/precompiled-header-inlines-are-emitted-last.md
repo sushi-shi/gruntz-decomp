@@ -1,0 +1,83 @@
+# Inline bodies from a precompiled header are emitted last
+
+cl 5.0 writes a translation unit's functions in definition order. An inline
+function that needs an out-of-line body is written after the function that
+first required it: the inline virtuals of a class follow the first
+constructor that stores its vtable, base classes first.
+
+When the class comes from a precompiled header (`/Yu`), those bodies are
+written at the end of the object instead, behind the unit's own functions and
+its template instances. Bodies of classes the `.cpp` declares after the
+precompiled part keep their place behind the constructor.
+
+## Reproducer
+
+```cpp
+// pch.h, compiled once with /Ycpch.h
+extern int g_reg;
+int Ext(const char*);
+struct Base {
+    virtual ~Base() {}
+    virtual int F() { return 1; }
+};
+struct Mid : Base {
+    Mid(int* p, char);
+    virtual int F() { return 2; }
+    virtual ~Mid() {}
+    virtual void G() {}
+    int* m_p;
+};
+inline Mid::Mid(int* p, char) { m_p = p; if (!g_reg) { Ext("a"); g_reg = 1; } }
+
+// t.cpp, compiled with /Yupch.h
+#include "pch.h"
+struct Der : Mid {
+    Der(int* p);
+    virtual int F() { return 3; }
+    virtual void H();
+};
+Der::Der(int* p) : Mid(p, 0) { Ext("z"); }
+void Der::H() { Ext("y"); }
+void Other() { Ext("x"); }
+```
+
+Section order of `t.obj`, `/O2 /MT /GX /GR`:
+
+| the header included as text | the header precompiled |
+| --- | --- |
+| `Der::Der` | `Der::Der` |
+| `Base::~Base`, `Base::F`, `Base` scalar deleting destructor | `Der::F`, `Der` scalar deleting destructor, `Der::~Der` |
+| `Mid::F`, `Mid::~Mid`, `Mid::G`, `Mid` scalar deleting destructor | `Der::H` |
+| `Der::F`, `Der` scalar deleting destructor, `Der::~Der` | `Other` |
+| `Der::H` | `Base::~Base`, `Base::F`, `Base` scalar deleting destructor |
+| `Other` | `Mid::F`, `Mid::~Mid`, `Mid::G`, `Mid` scalar deleting destructor |
+
+Inside one class the inline members defined in the class body come out in
+the order it declares them (`Mid::F` ahead of `Mid::~Mid`), and the scalar
+deleting destructor closes the group. Smaller classes can lose members to the
+optimizer and show another grouping; read the order off a class whose
+constructor does some work.
+
+## Signature
+
+A command-line object whose band ends with the inline members of classes
+several other units also emit, in class declaration order, after its template
+instances. `actionarea` ends with `CUserBase`'s and `CUserLogic`'s inline
+virtuals and `CUserLogic::BuildLogicTypeTable`; compiled against a
+precompiled header holding `UserLogic.h` and `LogicTypeTableInline.h` it has
+retail's function order, and its 32 functions are byte-equal to the plain
+compile.
+
+The order of an object's undefined symbols follows the order its functions
+are written, so the same mechanism moves the references of those bodies
+behind the unit's own ([candidate linking](../linker-flags.md)).
+
+## Limits
+
+- The observation shows that a precompiled header was used for the unit and
+  that the class was inside it. It does not name the header file or list what
+  else it held.
+- A function body unchanged in bytes says nothing about the others: a
+  precompiled header changes what the compiler has seen before the unit.
+- Unused inline functions of the precompiled header leave no undefined symbol
+  in the object.

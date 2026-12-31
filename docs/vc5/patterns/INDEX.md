@@ -15,6 +15,7 @@ Short observations, not a wall database. [Scope and admission rules](README.md).
 - [Statement sequencing and LEA](statement-sequencing-can-change-lea-encoding.md) — initialization followed by addition can change base/index encoding without changing the surrounding instructions.
 - [Constant hoisting before tail merging](constant-hoisting-precedes-tail-merging.md) — a statement duplicated per arm and merged later can hoist a constant that the same statement after the join does not.
 - [Translation-unit context](tu-state-probe-family-decides-reachability.md) — unchanged function text can emit different code.
+- [Precompiled headers and emission order](precompiled-header-inlines-are-emitted-last.md) — inline bodies of a class from a precompiled header close the object instead of following the constructor.
 - [Signed remainder](signed-modulo-pow2-abs-restore.md) — sign correction around a power-of-two mask.
 
 ## Limits of external evidence
