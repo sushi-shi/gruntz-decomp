@@ -1,2 +1,0 @@
-rva	unit	function	lost_max	cur	cause
-0x0f0130	gruntarrivalupdate	?StepGauntletGruntBehavior@CGrunt@@QAEHXZ	99.9736	99.1091	the names of VoiceGroupId.h in front (VOICE_ENEMYDETECT for 870): the new source is 100.0000 without that include, and with it when the compiler is told 157 to 191 names more (counts 0 to 191 tried)

@@ -25,3 +25,4 @@ rva	unit	function	lost_max	cur	cause
 0x0e7b00	sbi_imagesetani	?Render@CSBI_ImageSetAni@@UAEHXZ	100.0000	99.8667	it compiled at 99.7333 before the lane; the draw call is now written as in the other five Render bodies with the same code as the old spelling; operand order of one addition
 0x0eb880	sbi_warlordhead	?Render@CSBI_WarlordHead@@UAEHXZ	100.0000	99.8378	the shade helpers and the frame names in front of it (CImageShade.h, WarlordHeadState.h); operand order of one addition
 0x067b00	gruntbehavior	?GruntInRadius@CGrunt@@QAEHHH@Z	90.9592	90.9388	locals renamed; the score moves between the two values with the unit's compiler state
+0x0f0130	gruntarrivalupdate	?StepGauntletGruntBehavior@CGrunt@@QAEHXZ	99.9736	99.1091	the names of VoiceGroupId.h in front (VOICE_ENEMYDETECT for 870): the new source is 100.0000 without that include, and with it when the compiler is told 157 to 191 names more (counts 0 to 191 tried)

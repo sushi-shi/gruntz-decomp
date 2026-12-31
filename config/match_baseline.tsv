@@ -150,7 +150,7 @@ gruntdefensealt	1	0
 gruntdefenselean	1	0
 gruntdefensestep	1	0
 gruntdiggerstep	1	0
-gruntgoosuckerstep	2	0
+gruntgoosuckerstep	2	1
 gruntindicatorlogic	38	37
 gruntpeertracking	1	1
 gruntphasestep	1	0
@@ -2139,9 +2139,9 @@ grunt	?StopPowerupLoopSound@CGrunt@@QAEXXZ	100.0000	100.0000	4	5b313f08fc7d	0x57
 grunt	?StopVehicleLoopSound@CGrunt@@QAEXXZ	100.0000	100.0000	4	32723f74d551	0x57c10	100.0000	
 grunt	?TryDropToolAtCurrentTile@CGrunt@@QAEHXZ	100.0000	100.0000	10	de3860774aea	0x57aa0	100.0000	
 grunt	?TryTeleportToCell@CGrunt@@QAEHHHHH@Z	93.8860	93.8860	46	74e05f744245	0x52fb0	95.9827	
-gruntarrivalneighbor	?StepPostGuardBehavior@CGrunt@@QAEHXZ	100.0000	100.0000	20	d03c986785d5	0xf26f0	100.0000	
-gruntarrivalscan	?StepBomberBehavior@CGrunt@@QAEHXZ	100.0000	100.0000	38	132b18d83192	0xec670	100.0000	
-gruntarrivalupdate	?StepGauntletGruntBehavior@CGrunt@@QAEHXZ	99.9736	99.9736	77	ce3d2e36c5ce	0xf0130	99.9736	
+gruntarrivalneighbor	?StepPostGuardBehavior@CGrunt@@QAEHXZ	100.0000	100.0000	21	6d83a7028382	0xf26f0	100.0000	
+gruntarrivalscan	?StepBomberBehavior@CGrunt@@QAEHXZ	100.0000	100.0000	39	d1e69572fd5e	0xec670	100.0000	
+gruntarrivalupdate	?StepGauntletGruntBehavior@CGrunt@@QAEHXZ	99.1091	99.1091	78	d7477992fc67	0xf0130	99.9736	
 gruntbehavior	?Activate@CGrunt@@UAEXXZ	100.0000	100.0000	13	2086324e6f89	0x5caa0	100.0000	
 gruntbehavior	?AdvanceMotion@CGrunt@@UAEXXZ	97.6015	97.6015	41	c30c8851e682	0x5f310	97.6015	
 gruntbehavior	?ApplyAnimation@CWapX@@QAEXPAVCAnimationSequence@@H@Z	100.0000	100.0000	8	29847a3beed5	0x6b2e0	100.0000	
@@ -2193,20 +2193,20 @@ gruntbehavior	?UpdateToolUseAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	22	21ff71
 gruntbehavior	?UpdateToyUseAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	27	32b845c9a9a2	0x62840	100.0000	
 gruntbehavior	?UpdateVehicleUseAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	33	8c1ed324ace1	0x63db0	100.0000	
 gruntbehavior	?UpdateWalkAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	13	6abee387b035	0x63b60	100.0000	
-gruntbricklayerstep	?StepBrickLayerBehavior@CGrunt@@QAEHXZ	98.5076	98.4894	40	3a31de215d3b	0xecc90	98.5076	
-gruntchargestep	?StepDumbChaserBehavior@CGrunt@@QAEHXZ	96.0022	96.0022	44	5722124ad061	0xef6b0	96.0022	
+gruntbricklayerstep	?StepBrickLayerBehavior@CGrunt@@QAEHXZ	99.2879	99.2879	41	da0a8642e252	0xecc90	99.2879	
+gruntchargestep	?StepDumbChaserBehavior@CGrunt@@QAEHXZ	99.9097	99.9097	45	681cfecd9466	0xef6b0	99.9097	
 gruntcombat	?ApplyCombatHitEffects@CGrunt@@QAEHW4PickupType@@HHHHHH0@Z	86.1670	86.1670	64	48e7ab855339	0x597a0	86.1670	
 gruntcombat	?AttackGrunt@CGrunt@@QAEHHHHH@Z	98.3197	98.3197	25	06b987a7af7e	0x5b050	98.3197	
 gruntcombat	?BeginAttack@CGrunt@@QAEHHH@Z	98.7500	98.7500	15	377e07484929	0x5b570	98.7500	
 gruntcombat	?HandleCombatContact@CGrunt@@QAEHHHHHH@Z	99.1168	99.1168	27	c314d54ee1b7	0x59230	99.1168	
 gruntcombat	?Lookup@SoundCueRegistry@@QAEPAVCObject@@PBD@Z	100.0000	100.0000	3	2d2eb61ed13a	0x5b7e0	100.0000	
 gruntcombat	?TryAttackRememberedTarget@CGrunt@@QAEPAV1@H@Z	100.0000	100.0000	16	8e3ca3376b32	0x5b6f0	100.0000	
-gruntdefensealt	?StepObjectGuardBehavior@CGrunt@@QAEHXZ	93.9753	93.9753	47	55db8c33caa0	0xf1c70	93.9753	
-gruntdefenselean	?StepMagicWandGruntBehavior@CGrunt@@QAEHXZ	96.3770	95.6885	63	030899843e07	0xf8240	96.3770	
-gruntdefensestep	?StepScrollGruntBehavior@CGrunt@@QAEHXZ	98.2621	98.2621	62	53fffca11d07	0xf2b20	98.2621	
-gruntdiggerstep	?StepDiggerBehavior@CGrunt@@QAEHXZ	95.3827	95.3627	40	22cdeabcfcc0	0xf36a0	95.3827	
-gruntgoosuckerstep	?CellTargetable@@YAHHH@Z	89.4688	89.4688	6	48552d2e876e	0xf0db0	89.4688	
-gruntgoosuckerstep	?StepGooSuckerBehavior@CGrunt@@QAEHXZ	94.7021	94.6966	33	e50a3b583911	0xf0e20	94.7021	
+gruntdefensealt	?StepObjectGuardBehavior@CGrunt@@QAEHXZ	97.0124	97.0124	48	022a6d045b4f	0xf1c70	97.0124	
+gruntdefenselean	?StepMagicWandGruntBehavior@CGrunt@@QAEHXZ	99.9052	99.9052	64	d75130482378	0xf8240	99.9052	
+gruntdefensestep	?StepScrollGruntBehavior@CGrunt@@QAEHXZ	99.9185	99.9185	63	3356453a24e7	0xf2b20	99.9185	
+gruntdiggerstep	?StepDiggerBehavior@CGrunt@@QAEHXZ	98.5824	98.5824	41	f6604338f456	0xf36a0	98.5824	
+gruntgoosuckerstep	?CellTargetable@@YAHHH@Z	100.0000	100.0000	7	30760dedc556	0xf0db0	100.0000	
+gruntgoosuckerstep	?StepGooSuckerBehavior@CGrunt@@QAEHXZ	97.9628	97.9628	34	7cc3b9cef27f	0xf0e20	97.9628	
 gruntindicatorlogic	??0CGruntHealthSprite@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	7	8224b55988f1	0x7eb00	100.0000	
 gruntindicatorlogic	??0CGruntPowerupSprite@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	6	233e057d7f68	0x7fdb0	100.0000	
 gruntindicatorlogic	??0CGruntSelectedSprite@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	7	fa3478648a62	0x7e3e0	100.0000	
@@ -2246,7 +2246,7 @@ gruntindicatorlogic	?Update@CGruntPowerupSprite@@QAEHXZ	100.0000	100.0000	25	339
 gruntindicatorlogic	?Update@CGruntSelectedSprite@@QAEHXZ	100.0000	100.0000	27	75daff1581cc	0x7e9f0	100.0000	
 gruntindicatorlogic	?Update@CGruntToySprite@@QAEHXZ	100.0000	99.3000	28	10ae6bbf0ad3	0x7f960	100.0000	
 gruntpeertracking	?StepToyerBehavior@CGrunt@@QAEHXZ	100.0000	100.0000	24	0f1e2472220b	0xf7d90	100.0000	
-gruntphasestep	?StepTimeBomberBehavior@CGrunt@@QAEHXZ	90.4789	90.4789	59	0bd3a342c1bf	0xf60f0	90.4789	
+gruntphasestep	?StepTimeBomberBehavior@CGrunt@@QAEHXZ	98.5187	98.5187	60	0527ea724742	0xf60f0	98.5187	
 gruntpuddle	?SetBute@CGruntPuddle@@QAEXPAD@Z	100.0000	100.0000	6	e5d356855c9b	0x7d810	100.0000	
 gruntreticlescan	?StepDefenderBehavior@CGrunt@@QAEHXZ	91.6313	91.6286	47	2f5c26810230	0xee800	91.6313	
 gruntscantarget	?StepSmartChaserBehavior@CGrunt@@QAEHXZ	96.0386	95.8735	53	33585a4a97b4	0xf42f0	96.0386	
