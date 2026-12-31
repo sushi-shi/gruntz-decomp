@@ -30,6 +30,7 @@
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TriggerMgrRecords.h>
 #include <Gruntz/TypeKeyColl.h>
+#include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceManager.h>
 #include <Ints.h>
 #include <RectMacros.h>
@@ -42,10 +43,9 @@
 #include <string.h>
 
 RVA(0x000f36a0, 0x78e)
-i32 CGrunt::StepDiggerBehavior() {
-    bool isI = IsAnimationAct("I");
-    if (isI) {
-        return 1;
+b32 CGrunt::StepDiggerBehavior() {
+    if (IsAnimationAct("I")) {
+        return true;
     }
     CMapMgr* grid = g_gameReg->GetTileGrid();
     grid->Clip(NULL);
@@ -53,53 +53,54 @@ i32 CGrunt::StepDiggerBehavior() {
     i32 tileX = ScanCell().m_x;
     i32 tileY = ScanCell().m_y;
 
-    FIND_NEAREST_ENEMY_AT_TARGET(g, atTarget)
+    FIND_NEAREST_ENEMY_AT_TARGET(enemy, atTarget)
 
-    SetDefenderPosition(LastTilePx());
+    m_defenderPx = m_lastTilePx;
 
-    b32 inCombat = IsInCombat();
-    if (inCombat != false) {
-        b32 attackQueued = IsAttackQueued();
-        if (attackQueued == false) {
-            if (IsAttackWindupActive() != false) {
-                return 1;
+    if (IsInCombat() != false) {
+        if (IsAttackQueued() == false) {
+            if (m_attackWindupActive != false) {
+                return true;
             }
-            if (GetStamina() >= STAMINA_FULL) {
-                if (TryAttackRememberedTarget(1) != NULL) {
-                    return 1;
+            if (m_stamina >= STAMINA_FULL) {
+                CGrunt* attacked = TryAttackRememberedTarget(1);
+                if (attacked != NULL) {
+                    return true;
                 }
-                if (atTarget && g == NULL) {
-                    return 1;
+                if (atTarget && enemy == NULL) {
+                    return true;
                 }
                 FinishGruntCombat(this);
-                return 1;
+                return true;
             }
             if (atTarget) {
-                return 1;
+                return true;
             }
             FinishGruntCombat(this);
-            return 1;
+            return true;
         }
         m_attackQueued = false;
-        return 1;
+        return true;
     }
 
-    if (g == NULL || GruntInRadius(g->GetPlayerIndex(), g->GetUnitIndex()) == 0) {
-        SetBlockedVoicePending(false);
+    if (enemy == NULL || !GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
+        m_blockedVoicePending = false;
     } else if (IsInCombat() == false) {
-        if (GetStamina() >= STAMINA_FULL && IsGruntAtSavedScreenPos(g)
-            && IsWithinReach(g->GetSpriteObject()->m_screenX, g->GetSpriteObject()->m_screenY)
-                   != 0) {
-            ATTACK_GRUNT(g);
+        if (m_stamina >= STAMINA_FULL && IsGruntAtSavedScreenPos(enemy)
+            && IsWithinReach(
+                enemy->GetSpriteObject()->m_screenX,
+                enemy->GetSpriteObject()->m_screenY
+            )) {
+            ATTACK_GRUNT(enemy);
             ResetDwell();
-            return 1;
+            return true;
         }
         if (IsInCombat() == false && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
-            Coord targetTile = ScreenTile(g);
-            if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetArrivalFlags(), 1, 0) != 0) {
-                if (IsBlockedVoicePending() != false) {
-                    PLAY_VOICE_IN_VIEW(0x366);
-                    SetBlockedVoicePending(false);
+            Coord targetTile = ScreenTile(enemy);
+            if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetArrivalFlags(), 1, 0)) {
+                if (m_blockedVoicePending != false) {
+                    PLAY_VOICE_IN_VIEW(VOICE_ENEMYDETECT);
+                    m_blockedVoicePending = false;
                 }
                 ResetDwell();
             }
@@ -109,26 +110,23 @@ i32 CGrunt::StepDiggerBehavior() {
     if (CoordsEmpty()) {
         if ((IsInCombat() == false) & (static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS)) {
             i32 r = GetDefenderRadius();
-            CRect box(tileX - r, tileY - r, tileX + r, tileY + r);
-            CRect gb(0, 0, grid->GetWidth(), grid->GetHeight());
-            CRect isect;
-            if (!isect.IntersectRect(&box, &gb)) {
-                isect = box;
+            CRect area(tileX - r, tileY - r, tileX + r, tileY + r);
+            CRect map(0, 0, grid->GetWidth(), grid->GetHeight());
+            CRect search;
+            if (!search.IntersectRect(&area, &map)) {
+                search = area;
             }
+
             i32 best = INT_MAX;
             Coord bestTile = {-1, -1};
-            grid->Clip(&isect);
-            for (i32 row = isect.top; row < isect.bottom; row++) {
-                BrickzCell* cell = &grid->CellAtUnchecked(isect.left, row);
-                for (i32 col = isect.left; col < isect.right; col++) {
+            grid->Clip(&search);
+            for (i32 row = search.top; row < search.bottom; row++) {
+                BrickzCell* cell = &grid->CellAtUnchecked(search.left, row);
+                for (i32 col = search.left; col < search.right; col++) {
                     if ((cell->m_flags & IDX(CELL_FLAG_COVERED_POWERUP)) != 0) {
-                        i32 dr = row - tileY;
-                        dr = abs(dr);
-                        i32 dc = col - tileX;
-                        dc = abs(dc);
-                        i32 dist = dr + dc;
-                        if (dist < best) {
-                            best = dist;
+                        i32 distance = abs(row - tileY) + abs(col - tileX);
+                        if (distance < best) {
+                            best = distance;
                             bestTile.m_x = col;
                             bestTile.m_y = row;
                         }
@@ -152,24 +150,23 @@ i32 CGrunt::StepDiggerBehavior() {
             grid->Clip(NULL);
             ResetDwell();
         }
-        return 1;
+        return true;
     }
-    {
-        Coord* coord = GetHeadCoord();
-        i32 col = coord->m_x;
-        i32 row = coord->m_y;
-        BrickzCell* cell = &grid->CellAtUnchecked(col, row);
-        if ((cell->m_flags & IDX(CELL_FLAG_REVEALED_POWERUP)) != 0
-            || (cell->m_flags & IDX(CELL_FLAG_COVERED_POWERUP)) != 0) {
-            m_triggerMgr->UseEquippedToolAt(
-                GetPlayerIndex(),
-                GetUnitIndex(),
-                TileCenterPixel(col),
-                TileCenterPixel(row)
-            );
-            SetEntrancePos(1, 1);
-            ResetDwell();
-        }
+
+    Coord* step = GetHeadCoord();
+    i32 col = step->m_x;
+    i32 row = step->m_y;
+    BrickzCell& cell = grid->CellAtUnchecked(step->m_x, step->m_y);
+    if ((cell.m_flags & IDX(CELL_FLAG_REVEALED_POWERUP)) != 0
+        || (cell.m_flags & IDX(CELL_FLAG_COVERED_POWERUP)) != 0) {
+        m_triggerMgr->UseEquippedToolAt(
+            GetPlayerIndex(),
+            GetUnitIndex(),
+            TileCenterPixel(col),
+            TileCenterPixel(row)
+        );
+        SetEntrancePos(1, 1);
+        ResetDwell();
     }
-    return 1;
+    return true;
 }
