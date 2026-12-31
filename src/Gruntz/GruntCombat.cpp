@@ -174,27 +174,30 @@ b32 CGrunt::HandleCombatContact(
         i32 arrivalAction = m_arrivalAction;
         if ((arrivalAction == ARRIVAL_ACTION_USE_TOY || arrivalAction == ARRIVAL_ACTION_USE_TOOL)
             && m_actionTargetsGrunt != false) {
-            CGrunt* occ = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
-            if (occ != NULL) {
-                CGameObject* inner = occ->GetSpriteObject();
-                i32 sx = inner->m_screenX;
-                i32 sy = inner->m_screenY;
-                i32 xMasked = (sx & ~TILE_MASK_PX) + TILE_HALF_PX;
-                i32 yMasked = (sy & ~TILE_MASK_PX) + TILE_HALF_PX;
-                i32 applied;
+            CGrunt* target = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            if (target != NULL) {
+                CGameObject* sprite = target->GetSpriteObject();
+                i32 screenX = sprite->m_screenX;
+                i32 screenY = sprite->m_screenY;
+                i32 targetPxX = (screenX & ~TILE_MASK_PX) + TILE_HALF_PX;
+                i32 targetPxY = (screenY & ~TILE_MASK_PX) + TILE_HALF_PX;
+                i32 useResult;
                 if (arrivalAction == ARRIVAL_ACTION_USE_TOY) {
-                    if (IsInToyUseRange(xMasked, yMasked) != 0) {
+                    if (IsInToyUseRange(targetPxX, targetPxY) != 0) {
                         FinishActiveAction();
                     }
-                    applied = m_triggerMgr->UseToyAt(m_playerIndex, m_unitIndex, sx, sy);
+                    useResult =
+                        m_triggerMgr->UseToyAt(m_playerIndex, m_unitIndex, screenX, screenY);
                 } else {
-                    if (IsWithinReach(xMasked, yMasked) != 0) {
+                    if (IsWithinReach(targetPxX, targetPxY) != 0) {
                         FinishActiveAction();
                     }
-                    applied = m_triggerMgr->UseEquippedToolAt(m_playerIndex, m_unitIndex, sx, sy);
+                    useResult =
+                        m_triggerMgr
+                            ->UseEquippedToolAt(m_playerIndex, m_unitIndex, screenX, screenY);
                 }
-                if (applied == 0 || applied == 1) {
-                    if (applied == 1) {
+                if (useResult == 0 || useResult == 1) {
+                    if (useResult == 1) {
                         SetEntrancePos(true, true);
                     }
                 }
@@ -203,12 +206,8 @@ b32 CGrunt::HandleCombatContact(
     } else {
         FaceTowardPixel(otherPxX, otherPxY);
 
-        if (IsNotAnimationAct("H")) {
-            if (IsNotAnimationAct("F")) {
-                if (IsNotAnimationAct("O")) {
-                    StartAttackIdleAnimation();
-                }
-            }
+        if (IsNotAnimationAct("H") && IsNotAnimationAct("F") && IsNotAnimationAct("O")) {
+            StartAttackIdleAnimation();
         }
     }
     return true;
@@ -643,14 +642,12 @@ b32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPx
     if (toolType == PICKUP_WARPSTONE || toolType == PICKUP_WAND) {
         return false;
     }
-    {
-        CGruntzMapMgr* grid = g_gameReg->GetTileGrid();
-        i32 tileX = m_lastTilePx.m_x >> TILE_SHIFT_PX;
-        i32 tileY = m_lastTilePx.m_y >> TILE_SHIFT_PX;
-        i32 cellFlags = grid->CellFlagsAt(tileX, tileY);
-        if (cellFlags & IDX(CELL_FLAG_ARROW)) {
-            return false;
-        }
+    i32 flags = g_gameReg->GetTileGrid()->CellFlagsAt(
+        m_lastTilePx.m_x >> TILE_SHIFT_PX,
+        m_lastTilePx.m_y >> TILE_SHIFT_PX
+    );
+    if (flags & IDX(CELL_FLAG_ARROW)) {
+        return false;
     }
 
     CreateHealthSprite();
@@ -710,42 +707,31 @@ b32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPx
 
 RVA(0x0005b570, 0x12b)
 b32 CGrunt::BeginAttack(i32 targetPxX, i32 targetPxY) {
-    if (m_entranceCommitted != false) {
+    if (m_entranceCommitted != false && !IsAnimationAct("F") && m_stamina >= STAMINA_FULL) {
+        FaceTowardPixel(targetPxX, targetPxY);
+        m_inCombat = true;
+        m_attackWindupActive = true;
+        CreateHealthSprite();
 
-        if (!IsAnimationAct("F")) {
-            if (m_stamina >= STAMINA_FULL) {
-
-                FaceTowardPixel(targetPxX, targetPxY);
-                m_inCombat = true;
-                m_attackWindupActive = true;
-                CreateHealthSprite();
-
-                ArmCombatTimeout();
-                m_neighborScanEnabled = true;
-                m_attackTargetPx.Set(targetPxX, targetPxY);
-                StartRangedAttackAnimation();
-                return true;
-            }
-        }
+        ArmCombatTimeout();
+        m_neighborScanEnabled = true;
+        m_attackTargetPx.Set(targetPxX, targetPxY);
+        StartRangedAttackAnimation();
+        return true;
     }
     return false;
 }
 
 RVA(0x0005b6f0, 0xb5)
 CGrunt* CGrunt::TryAttackRememberedTarget(b32 requireTargetAtTile) {
-    if (m_attackTarget.m_playerIndex == -1) {
-        return NULL;
-    }
-    if (m_attackTarget.m_unitIndex == -1) {
+    if (m_attackTarget.m_playerIndex == -1 || m_attackTarget.m_unitIndex == -1) {
         return NULL;
     }
 
     CGrunt* target = m_triggerMgr->UnitAt(m_attackTarget.m_playerIndex, m_attackTarget.m_unitIndex);
     if (target != NULL && target->IsEntranceCommitted() != false) {
-        if (requireTargetAtTile != false) {
-            if (!IsGruntAtSavedScreenPos(target)) {
-                return NULL;
-            }
+        if (requireTargetAtTile != false && !IsGruntAtSavedScreenPos(target)) {
+            return NULL;
         }
         if (IsWithinReach(
                 target->GetSpriteObject()->m_screenX,
