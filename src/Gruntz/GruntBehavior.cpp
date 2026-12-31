@@ -2323,17 +2323,17 @@ i32 CGrunt::FinishStruckAnimation() {
     }
     m_busy = false;
 
-    CMapMgr* grid = g_gameReg->GetTileGrid();
-    i32 tx = m_lastTilePx.m_x >> TILE_SHIFT_PX;
-    i32 ty = m_lastTilePx.m_y >> TILE_SHIFT_PX;
-    i32 flags = grid->CellFlagsAt(tx, ty);
+    i32 flags = g_gameReg->GetTileGrid()->CellFlagsAt(
+        m_lastTilePx.m_x >> TILE_SHIFT_PX,
+        m_lastTilePx.m_y >> TILE_SHIFT_PX
+    );
     if (flags & IDX(CELL_FLAG_ARROW)) {
         SetEntrancePos(1, 1);
         m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
         return 0;
     }
     if (m_neighborScanEnabled == false && m_tileMoveCommitted != false) {
-        MoveTo(m_commitPx.m_x, m_commitPx.m_y, 0, -1, 1, 0);
+        MoveTo(m_commitPx.m_x, m_commitPx.m_y, ARRIVAL_ACTION_NONE, -1, 1, 0);
         return 0;
     }
     if (m_activePickupType == PICKUP_WARPSTONE) {
@@ -2346,7 +2346,6 @@ i32 CGrunt::FinishStruckAnimation() {
 
 RVA(0x000654b0, 0x130)
 i32 CGrunt::FinishKnockbackAnimation() {
-
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (!m_wwdObject->GetAnimationCursor().IsComplete()) {
         return 0;
@@ -2361,16 +2360,15 @@ i32 CGrunt::FinishKnockbackAnimation() {
         m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_NORMAL, m_killerPlayerIndex);
         return 0;
     }
-    CGruntzMgr* g = g_gameReg;
-    CMapMgr* grid = g->GetTileGrid();
-    i32 tx = m_lastTilePx.m_x >> TILE_SHIFT_PX;
-    i32 ty = m_lastTilePx.m_y >> TILE_SHIFT_PX;
-    i32 flags = grid->CellFlagsAt(tx, ty);
+    i32 flags = g_gameReg->GetTileGrid()->CellFlagsAt(
+        m_lastTilePx.m_x >> TILE_SHIFT_PX,
+        m_lastTilePx.m_y >> TILE_SHIFT_PX
+    );
     if (flags & IDX(CELL_FLAG_ARROW)) {
         return 0;
     }
     if (m_neighborScanEnabled == false && m_tileMoveCommitted != false) {
-        MoveTo(m_commitPx.m_x, m_commitPx.m_y, 0, -1, 1, 0);
+        MoveTo(m_commitPx.m_x, m_commitPx.m_y, ARRIVAL_ACTION_NONE, -1, 1, 0);
         return 0;
     }
     StartAttackIdleAnimation();
