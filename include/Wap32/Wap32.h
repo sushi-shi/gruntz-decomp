@@ -26,64 +26,64 @@ public:
     }
 
     RVA(0x00094c40, 0x5)
-    virtual i32 PreDispatchMessage(UINT, WPARAM, LPARAM) {
-        return 0;
+    virtual BOOL PreDispatchMessage(UINT, WPARAM, LPARAM) {
+        return FALSE;
     }
     RVA(0x00094c60, 0x5)
-    virtual i32 HandleWindowCommand(i32, i32, i32) {
-        return 0;
+    virtual BOOL HandleWindowCommand(i32, i32, i32) {
+        return FALSE;
     }
 
-    virtual i32 OnCreate(LPARAM lParam);
-    virtual i32 OnClose();
-    virtual i32 OnMove(i32 x, i32 y);
-    virtual i32 OnSize(WPARAM type, i32 cx, i32 cy);
-    virtual i32 OnPaint();
-    virtual i32 OnChar(WPARAM charCode, LPARAM keyData);
-    virtual i32 OnKeyDown(WPARAM virtualKey, LPARAM keyData);
+    virtual BOOL OnCreate(LPARAM lParam);
+    virtual BOOL OnClose();
+    virtual BOOL OnMove(i32 x, i32 y);
+    virtual BOOL OnSize(WPARAM type, i32 cx, i32 cy);
+    virtual BOOL OnPaint();
+    virtual BOOL OnChar(WPARAM charCode, LPARAM keyData);
+    virtual BOOL OnKeyDown(WPARAM virtualKey, LPARAM keyData);
     RVA(0x00094c80, 0x5)
-    virtual i32 OnKeyUp(WPARAM virtualKey, LPARAM keyData) {
-        return 0;
+    virtual BOOL OnKeyUp(WPARAM virtualKey, LPARAM keyData) {
+        return FALSE;
     }
-    virtual i32 OnSysKeyDown(WPARAM wParam, LPARAM lParam);
-    virtual i32 OnActivateApp(WPARAM wParam, LPARAM lParam);
+    virtual BOOL OnSysKeyDown(WPARAM wParam, LPARAM lParam);
+    virtual BOOL OnActivateApp(WPARAM wParam, LPARAM lParam);
 
-    virtual i32 QuitMessageLoop();
+    virtual BOOL OnDestroy();
     RVA(0x00094ca0, 0x5)
-    virtual i32 OnLButtonDown(WPARAM keyFlags, i32 x, i32 y) {
-        return 0;
+    virtual BOOL OnLButtonDown(WPARAM keyFlags, i32 x, i32 y) {
+        return FALSE;
     }
     RVA(0x00094cc0, 0x5)
-    virtual i32 OnRButtonDown(WPARAM keyFlags, i32 x, i32 y) {
-        return 0;
+    virtual BOOL OnRButtonDown(WPARAM keyFlags, i32 x, i32 y) {
+        return FALSE;
     }
     RVA(0x00094ce0, 0x5)
-    virtual i32 OnLButtonUp(WPARAM keyFlags, i32 x, i32 y) {
-        return 0;
+    virtual BOOL OnLButtonUp(WPARAM keyFlags, i32 x, i32 y) {
+        return FALSE;
     }
     RVA(0x00094d00, 0x5)
-    virtual i32 OnRButtonUp(WPARAM keyFlags, i32 x, i32 y) {
-        return 0;
+    virtual BOOL OnRButtonUp(WPARAM keyFlags, i32 x, i32 y) {
+        return FALSE;
     }
     RVA(0x00094d20, 0x5)
-    virtual i32 OnMouseMove(WPARAM keyFlags, i32 x, i32 y) {
-        return 0;
+    virtual BOOL OnMouseMove(WPARAM keyFlags, i32 x, i32 y) {
+        return FALSE;
     }
     RVA(0x00094d40, 0x5)
-    virtual i32 OnLButtonDblClk(WPARAM keyFlags, i32 x, i32 y) {
-        return 0;
+    virtual BOOL OnLButtonDblClk(WPARAM keyFlags, i32 x, i32 y) {
+        return FALSE;
     }
     RVA(0x00094d60, 0x5)
-    virtual i32 OnRButtonDblClk(WPARAM keyFlags, i32 x, i32 y) {
-        return 0;
+    virtual BOOL OnRButtonDblClk(WPARAM keyFlags, i32 x, i32 y) {
+        return FALSE;
     }
-    virtual i32 OnCommand(WPARAM wParam, LPARAM lParam);
+    virtual BOOL OnCommand(WPARAM wParam, LPARAM lParam);
 
     const HWND& GetHwnd() const {
         return m_hwnd;
     }
 
-    i32 CreateAndShow(CREATESTRUCTA* pParams, CGameApp* pOwner);
+    BOOL CreateAndShow(CREATESTRUCTA* pParams, CGameApp* pOwner);
     void Destroy();
 
     void DiscardMessages(u32 filterMsg, i32 count);
@@ -92,7 +92,7 @@ public:
 
     HWND m_hwnd;
     CGameApp* m_owner;
-    b32 m_closeGuard;
+    BOOL m_closeGuard;
 };
 
 class CGameMgr;
@@ -103,46 +103,46 @@ public:
     virtual ~CGameMgr() {
         Close();
     }
-    virtual i32 Run(CGameWnd* pGameWnd, char* szCmdLine);
+    virtual BOOL Run(CGameWnd* pGameWnd, char* szCmdLine);
     virtual void Close();
-    virtual i32 IsActive();
+    virtual BOOL IsActive();
 
-    virtual i32 PerFrameTick();
-    virtual i32 HandleCommand(i32, GruntzCommandId, i32);
+    virtual BOOL PerFrameTick();
+    virtual BOOL HandleCommand(i32, GruntzCommandId, i32);
 
     CGameWnd* const& GetGameWindow() const {
         return m_gameWnd;
     }
 
-    void ResetFpsSampleWindow(i32 reset);
+    void ResetFpsSampleWindow(BOOL reset);
     void ResetFrameTiming();
 
-    const b32& IsSoundEnabled() const {
+    const BOOL& IsSoundEnabled() const {
         return m_soundEnabled;
     }
 
-    b32 IsMusicEnabled() const {
+    BOOL IsMusicEnabled() const {
         return m_musicEnabled;
     }
 
-    b32 GetFrameGate() const {
+    BOOL GetFrameGate() const {
         return m_frameGate;
     }
 
-    b32 ToggleFrameGate() {
+    BOOL ToggleFrameGate() {
         m_frameGate ^= 1;
         return m_frameGate;
     }
 
     void SpinWaitForMs(i32 ms);
     void SetFrameRate(i32 fps);
-    i32 TrySetFrameRate(i32 fps);
+    BOOL TrySetFrameRate(i32 fps);
 
     CGameWnd* m_gameWnd;
     CGameApp* m_owner;
-    b32 m_frameGate;
-    b32 m_soundEnabled;
-    b32 m_musicEnabled;
+    BOOL m_frameGate;
+    BOOL m_soundEnabled;
+    BOOL m_musicEnabled;
     i32 m_fps;
 
     i32 m_targetFps;
@@ -186,9 +186,9 @@ public:
         --g_gameAppInstanceCount;
     }
 
-    virtual i32
+    virtual BOOL
     InitInstance(GameInfo* pGameInfo, WNDCLASSA* pWndClass, CREATESTRUCTA* pCreateStruct);
-    virtual i32 Init(
+    virtual BOOL Init(
         HINSTANCE hInstance,
         char* szWindowName,
         char* szGameIdentifier,
@@ -198,7 +198,7 @@ public:
         i32 windowHeight
     );
     RVA(0x00080d20, 0x24)
-    virtual i32 InitDefault(HINSTANCE hInstance, char* szName) {
+    virtual BOOL InitDefault(HINSTANCE hInstance, char* szName) {
         return Init(
             hInstance,
             szName,
@@ -212,17 +212,17 @@ public:
     virtual void CloseResources();
 
     RVA(0x00080d60, 0x18)
-    virtual i32 HasWindowAndManager() {
+    virtual BOOL HasWindowAndManager() {
         return m_gameWnd != NULL && m_gameMgr != NULL;
     }
-    virtual i32 RunMessageLoop();
+    virtual BOOL RunMessageLoop();
     virtual void ReportError(WPARAM wParam, LPARAM lParam);
     virtual void OnIdle();
     virtual void FreeGameManager();
 
     RVA(0x00080d90, 0x5)
-    virtual i32 HandleCommand(i32, GruntzCommandId, i32) {
-        return 0;
+    virtual BOOL HandleCommand(i32, GruntzCommandId, i32) {
+        return FALSE;
     }
     virtual BOOL InitializeAccelerators(LPCSTR lpTable);
     RVA(0x00080db0, 0x1)
@@ -234,7 +234,7 @@ public:
 
     static LRESULT CALLBACK GameWindowProc(HWND, UINT, WPARAM, LPARAM);
 
-    void SetRunning(b32 running) {
+    void SetRunning(BOOL running) {
         m_running = running;
     }
 
@@ -249,9 +249,9 @@ public:
     GameInfo m_gameInfo;
     WNDCLASSA m_wc;
     CREATESTRUCTA m_createStruct;
-    b32 m_appActive;
-    b32 m_running;
-    b32 m_errorReported;
+    BOOL m_appActive;
+    BOOL m_running;
+    BOOL m_errorReported;
     i32 m_errorCode;
     i32 m_errorDetail;
 };

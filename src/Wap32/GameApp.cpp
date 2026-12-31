@@ -4,7 +4,6 @@
 
 #include <Wap32/GameApp.h>
 
-#include <Gruntz/GruntzCommandId.h>
 #include <SafeDelete.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/Wap32.h>
@@ -31,15 +30,15 @@ CGameApp::CGameApp() {
     m_gameMgr = NULL;
     m_hAccel = NULL;
     m_hInstance = NULL;
-    m_appActive = false;
-    m_errorReported = false;
+    m_appActive = FALSE;
+    m_errorReported = FALSE;
     m_errorCode = 0;
     m_errorDetail = 0;
     g_gameAppInstanceCount++;
 }
 
 RVA(0x0013d5d0, 0x1d3)
-i32 CGameApp::InitInstance(
+BOOL CGameApp::InitInstance(
     GameInfo* pGameInfo,
     WNDCLASSA* pWndClass,
     CREATESTRUCTA* pCreateStruct
@@ -47,17 +46,17 @@ i32 CGameApp::InitInstance(
     HINSTANCE hInst;
 
     if (g_gameAppInstanceCount > 1) {
-        goto Fail;
+        return FALSE;
     }
     if (!pGameInfo || pGameInfo->m_size != sizeof(GameInfo)) {
-        goto Fail;
+        return FALSE;
     }
     if (pWndClass && (!pWndClass->lpszClassName || !*pWndClass->lpszClassName)) {
-        goto Fail;
+        return FALSE;
     }
 
-    m_running = true;
-    m_errorReported = false;
+    m_running = TRUE;
+    m_errorReported = FALSE;
     m_errorCode = 0;
     m_errorDetail = 0;
     m_gameInfo = *pGameInfo;
@@ -69,7 +68,7 @@ i32 CGameApp::InitInstance(
     } else if (pCreateStruct && pCreateStruct->hInstance) {
         hInst = pCreateStruct->hInstance;
     } else {
-        goto Fail;
+        return FALSE;
     }
     m_hInstance = hInst;
 
@@ -93,40 +92,37 @@ i32 CGameApp::InitInstance(
     }
 
     if (!RegisterClassA(&m_wc)) {
-        goto Fail;
+        return FALSE;
     }
 
     InitializeAccelerators(m_gameInfo.m_szGameIdentifier);
 
     m_gameWnd = InitializeGameWindow();
     if (!m_gameWnd) {
-        goto Fail;
+        return FALSE;
     }
 
     if (!m_gameWnd->CreateAndShow(&m_createStruct, this)) {
         delete m_gameWnd;
         m_gameWnd = NULL;
-        return 0;
+        return FALSE;
     }
 
     m_gameMgr = InitializeGameManager();
     if (!m_gameMgr) {
-        goto Fail;
+        return FALSE;
     }
 
     if (!m_gameMgr->Run(m_gameWnd, m_gameInfo.m_szCmdLine)) {
         delete m_gameMgr;
         m_gameMgr = NULL;
-        return 0;
+        return FALSE;
     }
-    return 1;
-
-Fail:
-    return 0;
+    return TRUE;
 }
 
 RVA(0x0013d7b0, 0x105)
-i32 CGameApp::Init(
+BOOL CGameApp::Init(
     HINSTANCE hInstance,
     char* szWindowName,
     char* szGameIdentifier,
@@ -138,7 +134,7 @@ i32 CGameApp::Init(
     GameInfo gi;
 
     if (!hInstance) {
-        return 0;
+        return FALSE;
     }
 
     memset(&gi, 0, sizeof(gi));
@@ -166,24 +162,24 @@ void CGameApp::CloseResources() {
         DestroyAcceleratorTable(m_hAccel);
         m_hAccel = NULL;
     }
-    FREE_GAME_MANAGER
+    SAFE_DELETE(m_gameMgr);
     SAFE_DELETE(m_gameWnd);
 }
 
 RVA(0x0013d910, 0x9f)
-i32 CGameApp::RunMessageLoop() {
+BOOL CGameApp::RunMessageLoop() {
     MSG msg;
 
     HWND hwnd = m_gameWnd->GetHwnd();
     if (!hwnd) {
-        return 0;
+        return FALSE;
     }
 
     for (;;) {
         if (PeekMessageA(&msg, NULL, 0, 0, PM_REMOVE)) {
             do {
                 if (msg.message == WM_QUIT) {
-                    return 1;
+                    return TRUE;
                 }
                 if (m_hAccel && msg.hwnd == hwnd) {
                     TranslateAcceleratorA(hwnd, m_hAccel, &msg);
@@ -293,7 +289,7 @@ BOOL CGameApp::InitializeAccelerators(LPCSTR lpTable) {
         m_hAccel = LoadAcceleratorsA(m_hInstance, lpTable);
         return m_hAccel != NULL;
     }
-    return false;
+    return FALSE;
 }
 
 RVA(0x0013dc70, 0x1d)
@@ -304,63 +300,65 @@ void CGameApp::OnIdle() {
 }
 
 RVA(0x0013dc90, 0x19)
-void CGameApp::FreeGameManager(){FREE_GAME_MANAGER}
+void CGameApp::FreeGameManager() {
+    SAFE_DELETE(m_gameMgr);
+}
 
 RVA(0x0013dcb0, 0x57)
 void CGameApp::ReportError(WPARAM wParam, LPARAM lParam) {
-    if (m_errorReported != false) {
+    if (m_errorReported != FALSE) {
         return;
     }
     CGameWnd* wnd = m_gameWnd;
-    m_errorReported = true;
-    if (wnd != NULL && wnd->m_closeGuard == false) {
+    m_errorReported = TRUE;
+    if (wnd != NULL && wnd->m_closeGuard == FALSE) {
         PostMessageA(wnd->GetHwnd(), WM_CLOSE, 0, 0);
     }
-    m_running = false;
+    m_running = FALSE;
     m_errorCode = wParam;
     m_errorDetail = lParam;
 }
 
 RVA(0x0013dd10, 0x35)
 CGameMgr::CGameMgr() {
-    m_soundEnabled = true;
-    m_musicEnabled = true;
-    CLEAR_GAME_MANAGER_WINDOW;
-    m_frameGate = false;
+    m_soundEnabled = TRUE;
+    m_musicEnabled = TRUE;
+    m_gameWnd = NULL;
+    m_owner = NULL;
+    m_frameGate = FALSE;
     m_targetFps = 0;
-    ResetFpsSampleWindow(1);
+    ResetFpsSampleWindow(TRUE);
     ResetFrameTiming();
 }
 
 RVA(0x0013dd50, 0x54)
-i32 CGameMgr::Run(CGameWnd* pGameWnd, char* szCmdLine) {
+BOOL CGameMgr::Run(CGameWnd* pGameWnd, char* szCmdLine) {
     if (!pGameWnd) {
-        return 0;
+        return FALSE;
     }
     if (!pGameWnd->GetHwnd()) {
-        return 0;
+        return FALSE;
     }
 
     m_gameWnd = pGameWnd;
     m_owner = pGameWnd->m_owner;
     m_targetFps = 0;
-    ResetFpsSampleWindow(1);
+    ResetFpsSampleWindow(TRUE);
     ResetFrameTiming();
     g_gameAppTimerPeriodMs = GAMEAPP_PERIODIC_TIMER_MS;
     g_gameAppTimerRemainingMs = GAMEAPP_PERIODIC_TIMER_MS;
-    return 1;
+    return TRUE;
 }
 
 RVA(0x0013ddb0, 0x9)
 void CGameMgr::Close() {
-    CLEAR_GAME_MANAGER_WINDOW;
+    m_gameWnd = NULL;
+    m_owner = NULL;
 }
 
 RVA(0x0013ddc0, 0xaa)
-i32 CGameMgr::PerFrameTick() {
-
-    DWORD(WINAPI * pTGT)(void) = timeGetTime;
-    u32 now = pTGT();
+BOOL CGameMgr::PerFrameTick() {
+    u32 now = timeGetTime();
     u32 delta = now - static_cast<u32>(g_gameAppNowMs);
     g_gameAppNowMs = now;
     g_gameAppFrameDeltaMs = delta;
@@ -375,12 +373,12 @@ i32 CGameMgr::PerFrameTick() {
 
     if (m_targetFps > 0) {
         if (static_cast<u32>(g_framePacingEpochMs) > 0) {
-            u32 elapsed = pTGT() - static_cast<u32>(g_framePacingEpochMs);
+            u32 elapsed = timeGetTime() - static_cast<u32>(g_framePacingEpochMs);
             if (elapsed < static_cast<u32>(m_frameBudgetMs)) {
                 SpinWaitForMs(m_frameBudgetMs - elapsed);
             }
         }
-        g_framePacingEpochMs = pTGT();
+        g_framePacingEpochMs = timeGetTime();
     }
 
     u32 count = m_fpsSampleFrameCount + 1;
@@ -388,13 +386,13 @@ i32 CGameMgr::PerFrameTick() {
     if (static_cast<u32>(g_gameAppNowMs) - static_cast<u32>(m_fpsSampleStartMs)
         >= GAMEAPP_FPS_SAMPLE_INTERVAL_MS) {
         m_fps = count / GAMEAPP_FPS_SAMPLE_SECONDS;
-        ResetFpsSampleWindow(0);
+        ResetFpsSampleWindow(FALSE);
     }
-    return 1;
+    return TRUE;
 }
 
 RVA(0x0013de70, 0x26)
-void CGameMgr::ResetFpsSampleWindow(i32 reset) {
+void CGameMgr::ResetFpsSampleWindow(BOOL reset) {
     m_fpsSampleFrameCount = 0;
     m_fpsSampleStartMs = timeGetTime();
     if (reset) {
@@ -411,12 +409,11 @@ void CGameMgr::ResetFrameTiming() {
 
 RVA(0x0013dec0, 0x20)
 void CGameMgr::SpinWaitForMs(i32 ms) {
-    DWORD(WINAPI * fn)(void) = timeGetTime;
-    u32 now = fn();
+    u32 now = timeGetTime();
     u32 end = now + static_cast<u32>(ms);
     if (now <= end) {
         do {
-            now = fn();
+            now = timeGetTime();
         } while (now <= end);
     }
 }
@@ -432,13 +429,13 @@ void CGameMgr::SetFrameRate(i32 fps) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0013df00, 0x25)
-i32 CGameMgr::TrySetFrameRate(i32 fps) {
+BOOL CGameMgr::TrySetFrameRate(i32 fps) {
     if (m_targetFps > 0) {
         SetFrameRate(0);
-        return 0;
+        return FALSE;
     }
     SetFrameRate(fps);
-    return 1;
+    return TRUE;
 }
 
 // @dead-code
@@ -446,22 +443,19 @@ i32 CGameMgr::TrySetFrameRate(i32 fps) {
 RVA(0x0013df30, 0xaf)
 void WaitKeyEdge(int vk, int timeoutMs) {
     if (timeoutMs == 0) {
-        SHORT(WINAPI * gaks)(int) = GetAsyncKeyState;
-        while (!(static_cast<i32>(gaks(vk)) & ASYNC_KEYSTATE_DOWN))
+        while (!(GetAsyncKeyState(vk) & ASYNC_KEYSTATE_DOWN))
             ;
-        while (static_cast<i32>(gaks(vk)) & ASYNC_KEYSTATE_DOWN)
+        while (GetAsyncKeyState(vk) & ASYNC_KEYSTATE_DOWN)
             ;
     } else {
-        DWORD(WINAPI * tgt)(void) = timeGetTime;
-        u32 deadline = tgt() + timeoutMs;
-        SHORT(WINAPI * gaks)(int) = GetAsyncKeyState;
-        while (!(static_cast<i32>(gaks(vk)) & ASYNC_KEYSTATE_DOWN)) {
-            if (tgt() > deadline) {
+        u32 deadline = timeGetTime() + timeoutMs;
+        while (!(GetAsyncKeyState(vk) & ASYNC_KEYSTATE_DOWN)) {
+            if (timeGetTime() > deadline) {
                 return;
             }
         }
-        while (static_cast<i32>(gaks(vk)) & ASYNC_KEYSTATE_DOWN) {
-            if (tgt() > deadline) {
+        while (GetAsyncKeyState(vk) & ASYNC_KEYSTATE_DOWN) {
+            if (timeGetTime() > deadline) {
                 return;
             }
         }

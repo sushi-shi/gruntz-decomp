@@ -11,24 +11,24 @@ CGameWnd* g_activeGameWnd;
 RVA(0x0013cf00, 0x11)
 CGameWnd::CGameWnd() {
     m_hwnd = NULL;
-    m_closeGuard = false;
+    m_closeGuard = FALSE;
 }
 
 RVA(0x0013cf20, 0x8f)
-i32 CGameWnd::CreateAndShow(CREATESTRUCTA* pParams, CGameApp* pOwner) {
+BOOL CGameWnd::CreateAndShow(CREATESTRUCTA* pParams, CGameApp* pOwner) {
     if (!pParams) {
-        return 0;
+        return FALSE;
     }
     if (!pOwner) {
-        return 0;
+        return FALSE;
     }
     if (g_activeGameWnd) {
-        return 0;
+        return FALSE;
     }
 
     m_owner = pOwner;
     g_activeGameWnd = this;
-    m_closeGuard = false;
+    m_closeGuard = FALSE;
 
     m_hwnd = CreateWindowExA(
         pParams->dwExStyle,
@@ -45,11 +45,11 @@ i32 CGameWnd::CreateAndShow(CREATESTRUCTA* pParams, CGameApp* pOwner) {
         pParams->lpCreateParams
     );
     if (!m_hwnd) {
-        return 0;
+        return FALSE;
     }
 
     ShowWindow(m_hwnd, SW_SHOWNORMAL);
-    return 1;
+    return TRUE;
 }
 
 RVA(0x0013cfb0, 0x39)
@@ -97,7 +97,7 @@ LRESULT CALLBACK CGameApp::GameWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, L
             }
             break;
         case WM_DESTROY:
-            if (g_activeGameWnd->QuitMessageLoop()) {
+            if (g_activeGameWnd->OnDestroy()) {
                 return 0;
             }
             break;
@@ -210,20 +210,20 @@ LRESULT CALLBACK CGameApp::GameWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, L
 }
 
 RVA(0x0013d390, 0x5)
-i32 CGameWnd::OnCreate(LPARAM) {
-    return 0;
+BOOL CGameWnd::OnCreate(LPARAM) {
+    return FALSE;
 }
 
 RVA(0x0013d3a0, 0x6a)
-i32 CGameWnd::OnCommand(WPARAM wParam, LPARAM lParam) {
+BOOL CGameWnd::OnCommand(WPARAM wParam, LPARAM lParam) {
     i32 notifyCode = static_cast<i32>(HIWORD(wParam));
     i32 cmdId = static_cast<i32>(LOWORD(wParam));
 
     if (m_owner->HandleCommand(notifyCode, static_cast<GruntzCommandId>(cmdId), lParam)) {
-        return 1;
+        return TRUE;
     }
     if (HandleWindowCommand(notifyCode, cmdId, lParam)) {
-        return 1;
+        return TRUE;
     }
     return m_owner->GetGameManager()
                ->HandleCommand(notifyCode, static_cast<GruntzCommandId>(cmdId), lParam)
@@ -231,58 +231,58 @@ i32 CGameWnd::OnCommand(WPARAM wParam, LPARAM lParam) {
 }
 
 RVA(0x0013d410, 0x5)
-i32 CGameWnd::OnMove(i32, i32) {
-    return 0;
+BOOL CGameWnd::OnMove(i32, i32) {
+    return FALSE;
 }
 
 RVA(0x0013d420, 0x5)
-i32 CGameWnd::OnSize(WPARAM, i32, i32) {
-    return 0;
+BOOL CGameWnd::OnSize(WPARAM, i32, i32) {
+    return FALSE;
 }
 
 RVA(0x0013d430, 0x3)
-i32 CGameWnd::OnPaint() {
-    return 0;
+BOOL CGameWnd::OnPaint() {
+    return FALSE;
 }
 
 RVA(0x0013d440, 0x5)
-i32 CGameWnd::OnChar(WPARAM, LPARAM) {
-    return 0;
+BOOL CGameWnd::OnChar(WPARAM, LPARAM) {
+    return FALSE;
 }
 
 RVA(0x0013d450, 0x5)
-i32 CGameWnd::OnKeyDown(WPARAM, LPARAM) {
-    return 0;
+BOOL CGameWnd::OnKeyDown(WPARAM, LPARAM) {
+    return FALSE;
 }
 
 RVA(0x0013d460, 0x5)
-i32 CGameWnd::OnSysKeyDown(WPARAM, LPARAM) {
-    return 0;
+BOOL CGameWnd::OnSysKeyDown(WPARAM, LPARAM) {
+    return FALSE;
 }
 
 RVA(0x0013d470, 0x12)
-i32 CGameWnd::OnActivateApp(WPARAM wParam, LPARAM) {
+BOOL CGameWnd::OnActivateApp(WPARAM wParam, LPARAM) {
     m_owner->m_appActive = wParam;
-    return 0;
+    return FALSE;
 }
 
 RVA(0x0013d490, 0x29)
-i32 CGameWnd::QuitMessageLoop() {
+BOOL CGameWnd::OnDestroy() {
     m_owner->FreeGameManager();
     if (m_owner->m_errorReported) {
         m_owner->ShowError();
     }
     PostQuitMessage(0);
-    return 0;
+    return FALSE;
 }
 
 RVA(0x0013d4c0, 0x1e)
-i32 CGameWnd::OnClose() {
+BOOL CGameWnd::OnClose() {
     if (!m_closeGuard) {
-        m_closeGuard = true;
+        m_closeGuard = TRUE;
         DestroyWindow(m_hwnd);
     }
-    return 1;
+    return TRUE;
 }
 
 RVA(0x0013d4e0, 0x43)
