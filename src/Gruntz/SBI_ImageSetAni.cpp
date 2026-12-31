@@ -187,5 +187,8 @@ b32 CSBI_ImageSetAni::SerializeFields(
             ar->Write(&m_frameStart, sizeof(m_frameStart));
             break;
     }
-    return CSBI_ImageSet::SerializeFields(ar, mode, typeId, payload) != 0;
+    if (!CSBI_ImageSet::SerializeFields(ar, mode, typeId, payload)) {
+        return false;
+    }
+    return true;
 }

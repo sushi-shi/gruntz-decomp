@@ -53,7 +53,10 @@ b32 CSBI_MenuItem::SetupImage(
     m_redrawFrames = 0;
     m_state = MENUITEM_NORMAL;
     SetEnabled(true);
-    return ResolveFrame(key, frameIndex) != 0;
+    if (!ResolveFrame(key, frameIndex)) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x000e81a0, 0x8)
@@ -174,5 +177,8 @@ b32 CSBI_MenuItem::SerializeFields(
             break;
     }
 
-    return CSBI_Image::SerializeFields(ar, mode, typeId, payload) != 0;
+    if (!CSBI_Image::SerializeFields(ar, mode, typeId, payload)) {
+        return false;
+    }
+    return true;
 }

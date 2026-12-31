@@ -118,5 +118,8 @@ b32 CSBI_ImageSet::SerializeFields(
             break;
     }
 
-    return CSBI_Image::SerializeFields(ar, mode, typeId, payload) != 0;
+    if (!CSBI_Image::SerializeFields(ar, mode, typeId, payload)) {
+        return false;
+    }
+    return true;
 }

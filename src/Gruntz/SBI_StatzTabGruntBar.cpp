@@ -366,5 +366,8 @@ b32 CSBI_StatzTabGruntBar::SerializeFields(
             break;
     }
 
-    return CStatusBarItem::SerializeFields(ar, mode, typeId, payload) != 0;
+    if (!CStatusBarItem::SerializeFields(ar, mode, typeId, payload)) {
+        return false;
+    }
+    return true;
 }

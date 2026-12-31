@@ -134,5 +134,8 @@ b32 CSBI_WarlordHead::SerializeFields(
             ar->Write(&m_displayState, sizeof(m_displayState));
             break;
     }
-    return CSBI_ImageSet::SerializeFields(ar, mode, typeId, payload) != 0;
+    if (!CSBI_ImageSet::SerializeFields(ar, mode, typeId, payload)) {
+        return false;
+    }
+    return true;
 }
