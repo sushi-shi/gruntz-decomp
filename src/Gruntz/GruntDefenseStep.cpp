@@ -29,6 +29,7 @@
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TriggerMgrRecords.h>
 #include <Gruntz/TypeKeyColl.h>
+#include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceManager.h>
 #include <Ints.h>
 #include <Wap32/TileGeometry.h>
@@ -40,160 +41,139 @@
 #include <string.h>
 
 RVA(0x000f2b20, 0x6e1)
-i32 CGrunt::StepScrollGruntBehavior() {
+b32 CGrunt::StepScrollGruntBehavior() {
     m_defenderPx = m_lastTilePx;
-    CGrunt* occ;
+
     switch (m_aiState) {
-        case AISTATE_ATTACK:
-            if (m_inCombat == false) {
-                m_aiState = AISTATE_CHASE;
-                return 1;
-            }
-            occ = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
-            if (occ != NULL && GruntInRadius(occ->GetPlayerIndex(), occ->GetUnitIndex()) != 0
-                && occ->IsEntranceCommitted() != false) {
-                if (m_attackQueued != false) {
-                    return 1;
-                }
-                if (m_attackWindupActive != false) {
-                    return 1;
-                }
-                if (m_stamina < STAMINA_FULL) {
-                    return 1;
-                }
-                if (IsWithinReach(
-                        occ->GetSpriteObject()->m_screenX,
-                        occ->GetSpriteObject()->m_screenY
-                    ) != 0
-                    && IsGruntAtSavedScreenPos(occ)) {
-                    if (m_carriedToyType == PICKUP_SCROLL) {
-                        g_gameReg->GetTriggerMgr()->UseToyAt(
-                            m_playerIndex,
-                            m_unitIndex,
-                            occ->GetSpriteObject()->m_screenX,
-                            occ->GetSpriteObject()->m_screenY
-                        );
-                        return 1;
-                    }
-                    ATTACK_GRUNT(occ);
-                    return 1;
-                }
-            } else if (occ == NULL) {
-                goto seek;
-            }
-            m_aiState = AISTATE_CHASE;
-            PLAY_VOICE_IN_VIEW(0x366);
-            return 1;
-
-        case AISTATE_CHASE: {
-            occ = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
-            CGrunt* g = m_triggerMgr->FindNearestEnemy(this);
-            if (g != NULL && g != occ) {
-                ResetToSeek();
-                return 1;
-            }
-            if (occ == NULL || occ->IsEntranceCommitted() == false
-                || GruntInRadius(occ->GetPlayerIndex(), occ->GetUnitIndex()) == 0) {
-                goto seek;
-            }
-            RepathToward(occ);
-            if (m_inCombat != false) {
-                return 1;
-            }
-            if (m_stamina < STAMINA_FULL) {
-                return 1;
-            }
-            if (IsWithinReach(occ->GetSpriteObject()->m_screenX, occ->GetSpriteObject()->m_screenY)
-                == 0) {
-                return 1;
-            }
-            if (m_carriedToyType == PICKUP_SCROLL) {
-                g_gameReg->GetTriggerMgr()->UseToyAt(
-                    m_playerIndex,
-                    m_unitIndex,
-                    occ->GetSpriteObject()->m_screenX,
-                    occ->GetSpriteObject()->m_screenY
-                );
-                m_aiState = AISTATE_ATTACK;
-                return 1;
-            }
-            if (IsGruntAtSavedScreenPos(occ)) {
-                ATTACK_GRUNT(occ);
-            }
-            m_aiState = AISTATE_ATTACK;
-            return 1;
-        }
-
-        case AISTATE_SEEK:
-            occ = m_triggerMgr->FindNearestEnemy(this);
-            if (occ != NULL && m_inCombat == false && m_stamina >= STAMINA_FULL
-                && IsGruntAtSavedScreenPos(occ)
+        case AISTATE_SEEK: {
+            CGrunt* enemy = m_triggerMgr->FindNearestEnemy(this);
+            if (enemy != NULL && m_inCombat == false && m_stamina >= STAMINA_FULL
+                && IsGruntAtSavedScreenPos(enemy)
                 && IsWithinReach(
-                       occ->GetSpriteObject()->m_screenX,
-                       occ->GetSpriteObject()->m_screenY
-                   ) != 0) {
+                    enemy->GetSpriteObject()->m_screenX,
+                    enemy->GetSpriteObject()->m_screenY
+                )) {
                 if (m_carriedToyType == PICKUP_SCROLL) {
                     g_gameReg->GetTriggerMgr()->UseToyAt(
                         m_playerIndex,
                         m_unitIndex,
-                        occ->GetSpriteObject()->m_screenX,
-                        occ->GetSpriteObject()->m_screenY
+                        enemy->GetSpriteObject()->m_screenX,
+                        enemy->GetSpriteObject()->m_screenY
                     );
-                    return 1;
+                } else if (IsGruntAtSavedScreenPos(enemy)) {
+                    ATTACK_GRUNT(enemy);
                 }
-                if (!IsGruntAtSavedScreenPos(occ)) {
-                    return 1;
-                }
-                ATTACK_GRUNT(occ);
-                return 1;
+                break;
             }
-            if (occ != NULL && static_cast<u32>(m_dwell) > DWELL_SEEK_PATH_MS) {
-                if (GruntInRadius(occ->GetPlayerIndex(), occ->GetUnitIndex()) != 0) {
-                    Coord sp;
-                    occ->GetScreenPos(&sp);
-                    ScreenTile(&sp);
-                    if (MoveToTile(sp.m_x, sp.m_y, 0, m_arrivalFlags, 1, 0) != 0) {
-                        SET_GRUNT_ARRIVAL_TARGET(occ);
+            if (enemy != NULL && static_cast<u32>(m_dwell) > DWELL_SEEK_PATH_MS) {
+                if (GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
+                    Coord targetTile;
+                    enemy->GetScreenTile(&targetTile);
+                    if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, m_arrivalFlags, 1, 0)) {
+                        SetEntrancePos(1, 1);
+                        Coord targetId = {enemy->GetPlayerIndex(), enemy->GetUnitIndex()};
+                        m_arrivalCell = targetId;
                         m_aiState = AISTATE_CHASE;
-                        PLAY_VOICE_IF_VISIBLE(0x366);
+                        PLAY_VOICE_IF_VISIBLE(VOICE_ENEMYDETECT);
                     }
                 }
                 m_dwell = 0;
-                return 1;
+                break;
             }
-            if (m_idleVariantActive != false) {
-                return 1;
-            }
-            if (m_hasExtent == false) {
-                return 1;
-            }
-            if (static_cast<u32>(m_dwell) <= DWELL_STUCK_RESET_MS) {
-                return 1;
-            }
-            if (IsArrivalRerollPending() != 0) {
-                CWwdSpriteObject* h = m_object;
-                SELECT_RANDOM_EXTENT_POINT_SEPARATE_BASE(h, baseX, spanX, baseY, spanY, outX, outY)
-                if (outX < g_gameReg->GetTileGrid()->GetWidth()
-                    && outY < g_gameReg->GetTileGrid()->GetHeight()) {
-                    MoveToTile(outX, outY, 0, m_arrivalFlags, 1, 0);
-                }
-                i32 coordCount = CoordCount();
-                if (coordCount != 0) {
-                    i32 mx = Max(spanX, spanY);
-                    if (coordCount > mx) {
+            if (m_idleVariantActive == false && m_hasExtent != false
+                && static_cast<u32>(m_dwell) > DWELL_STUCK_RESET_MS) {
+                if (IsArrivalRerollPending()) {
+                    CGameObject* object = m_object;
+                    SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
+                    if (static_cast<u32>(destination.m_x) < g_gameReg->GetTileGrid()->GetWidth()
+                        && static_cast<u32>(destination.m_y)
+                               < g_gameReg->GetTileGrid()->GetHeight()) {
+                        MoveToTile(destination.m_x, destination.m_y, 0, m_arrivalFlags, 1, 0);
+                    }
+                    i32 routeLength = CoordCount();
+                    if (routeLength != 0 && routeLength > Max(spanX, spanY)) {
                         SetEntrancePos(1, 1);
+                    }
+                } else {
+                    ResetArrivalReroll();
+                }
+                m_dwell = 0;
+            }
+            break;
+        }
+
+        case AISTATE_CHASE: {
+            CGrunt* target = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            CGrunt* nearest = m_triggerMgr->FindNearestEnemy(this);
+            if (nearest == NULL || nearest == target) {
+                if (target == NULL || target->IsEntranceCommitted() == false
+                    || !GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())) {
+                    m_aiState = AISTATE_SEEK;
+                } else {
+                    RepathToward(target);
+                    if (m_inCombat == false && m_stamina >= STAMINA_FULL
+                        && IsWithinReach(
+                            target->GetSpriteObject()->m_screenX,
+                            target->GetSpriteObject()->m_screenY
+                        )) {
+                        if (m_carriedToyType == PICKUP_SCROLL) {
+                            g_gameReg->GetTriggerMgr()->UseToyAt(
+                                m_playerIndex,
+                                m_unitIndex,
+                                target->GetSpriteObject()->m_screenX,
+                                target->GetSpriteObject()->m_screenY
+                            );
+                        } else if (IsGruntAtSavedScreenPos(target)) {
+                            ATTACK_GRUNT(target);
+                        }
+                        m_aiState = AISTATE_ATTACK;
                     }
                 }
             } else {
-                ResetArrivalReroll();
+                ResetToSeek();
             }
-            m_dwell = 0;
-            return 1;
+            break;
+        }
 
-        default:
-            return 1;
+        case AISTATE_ATTACK: {
+            if (m_inCombat == false) {
+                m_aiState = AISTATE_CHASE;
+                break;
+            }
+            CGrunt* target = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            if (target != NULL && GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())
+                && target->IsEntranceCommitted() != false) {
+                if (m_attackQueued != false || m_attackWindupActive != false
+                    || m_stamina < STAMINA_FULL) {
+                    break;
+                }
+                if (IsWithinReach(
+                        target->GetSpriteObject()->m_screenX,
+                        target->GetSpriteObject()->m_screenY
+                    )
+                    && IsGruntAtSavedScreenPos(target)) {
+                    if (m_carriedToyType == PICKUP_SCROLL) {
+                        g_gameReg->GetTriggerMgr()->UseToyAt(
+                            m_playerIndex,
+                            m_unitIndex,
+                            target->GetSpriteObject()->m_screenX,
+                            target->GetSpriteObject()->m_screenY
+                        );
+                    } else {
+                        ATTACK_GRUNT(target);
+                    }
+                } else {
+                    m_aiState = AISTATE_CHASE;
+                    PLAY_VOICE_IN_VIEW(VOICE_ENEMYDETECT);
+                }
+            } else if (target != NULL) {
+                m_aiState = AISTATE_CHASE;
+                PLAY_VOICE_IN_VIEW(VOICE_ENEMYDETECT);
+            } else {
+                m_aiState = AISTATE_SEEK;
+            }
+            break;
+        }
     }
-seek:
-    m_aiState = AISTATE_SEEK;
-    return 1;
+    return true;
 }
