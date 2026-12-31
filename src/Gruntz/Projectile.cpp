@@ -550,7 +550,7 @@ void CProjectile::ScanTargets(b32 returned) {
             if (m_sourcePlayerIndex == playerIndex && m_sourceUnitIndex == unitIndex) {
                 if (returned != false && grunt->IsEntranceCommitted() != false
                     && grunt->GetActivePickupType() == PICKUP_NONE) {
-                    grunt->ApplyPickup(PICKUP_BOOMERANG, 1, 0, 0);
+                    grunt->ApplyPickup(PICKUP_BOOMERANG, true, 0, false);
                 }
                 return;
             }
@@ -568,7 +568,7 @@ void CProjectile::ScanTargets(b32 returned) {
             m_hitList.AddTail(g_coordPool.PopCopy(*identity.Set(hitPlayerIndex, hitUnitIndex)));
             grunt->StepCombatReaction(
                 m_weaponType,
-                1,
+                GRUNT_STRUCK2,
                 m_sourcePlayerIndex,
                 m_sourceUnitIndex,
                 m_sourcePxX,
@@ -776,7 +776,7 @@ i32 CTimeBomb::UpdateCountdown() {
 
     if (m_phaseTimer.Expired()) {
         if (m_fastPhase == false) {
-            SwitchAnimationByName("GAME_TIMEBOMBFAST", 0);
+            SwitchAnimationByName("GAME_TIMEBOMBFAST", false);
             m_phaseTimer.Start(g_buteMgr.GetDword("Projectile", "TimeBombFastTime", 1000));
             m_fastPhase = true;
         } else {

@@ -88,7 +88,7 @@ CInGameIcon::CInGameIcon(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_
     m_object->SetSortKey(SORTKEY_INGAME_INFO);
 
     SET_ANIMATION_ACT("A");
-    SwitchAnimationByName("GAME_CYCLE100", 0);
+    SwitchAnimationByName("GAME_CYCLE100", false);
 
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     SetPickupSoundCue(NULL);
@@ -345,7 +345,7 @@ CInGameIcon::CInGameIcon(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_
         if (glitter == ICON_GLITTER_CURSE_GREEN) {
             m_glitterSprite->SetImageSetByName("GAME_GLITTERGREEN");
         }
-        m_glitterSprite->SetAnimationByName("GAME_CYCLE100", 0);
+        m_glitterSprite->SetAnimationByName("GAME_CYCLE100", false);
     }
 
     if (ApplyPickupPalette() == false) {
@@ -375,9 +375,9 @@ b32 CInGameIcon::ApplyPickupPalette() {
         if (colorIndex < 0 || colorIndex >= TINT_COUNT) {
             colorIndex = IDX(TINT_ORANGE);
         }
-        palette = g_gameReg->GruntPalettes()->GetShadeTable(colorIndex, 0);
+        palette = g_gameReg->GruntPalettes()->GetShadeTable(colorIndex, false);
         if (palette == NULL) {
-            palette = g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
+            palette = g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), false);
         }
     } else if (pickupType == PICKUP_SCROLL || pickupType == PICKUP_WAND) {
         i32 colorIndex;
@@ -404,9 +404,9 @@ b32 CInGameIcon::ApplyPickupPalette() {
                 colorIndex = IDX(TINT_BLACK);
                 break;
         }
-        palette = g_gameReg->GruntPalettes()->GetShadeTable(colorIndex, 0);
+        palette = g_gameReg->GruntPalettes()->GetShadeTable(colorIndex, false);
         if (palette == NULL) {
-            palette = g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
+            palette = g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), false);
         }
     } else {
         return true;
@@ -507,7 +507,7 @@ i32 CInGameIcon::UpdateAvailablePickup() {
                && m_colorCycleTimer.Expired()) {
         m_object->SetDrawFill(
             SHADE_PAL_16,
-            g_gameReg->GruntPalettes()->GetShadeTable(GetRandomNumber() % TINT_COUNT, 0)
+            g_gameReg->GruntPalettes()->GetShadeTable(GetRandomNumber() % TINT_COUNT, false)
         );
         m_colorCycleTimer.Start(250);
     }
@@ -551,7 +551,7 @@ b32 CInGameIcon::TryGivePickupToGrunt(i32 playerIndex, i32 unitIndex) {
             } else if (animate != false) {
                 given = grunt->BeginPickupAnimation(toyType, fresh, 0, scrollSpell, false);
             } else {
-                given = grunt->ApplyPickup(toyType, fresh, scrollSpell, 0);
+                given = grunt->ApplyPickup(toyType, fresh, scrollSpell, false);
             }
             if (given != false) {
                 if (m_pickupSoundCue != NULL
@@ -696,7 +696,7 @@ CInGameText::CInGameText(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_
         return;
     }
     SET_ANIMATION_ACT("A");
-    SwitchAnimationByName("GAME_CYCLE100", 0);
+    SwitchAnimationByName("GAME_CYCLE100", false);
     SetImageSetByName("GAME_HELPBOX");
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
 
@@ -762,7 +762,7 @@ i32 CInGameText::UpdateHelpBook() {
         if (reader->GetAnimationActName() == "K") {
             return 0;
         }
-        if (!reader->BeginPickupAnimation(PICKUP_HELPBOX, 0, m_object->GetSmarts(), 0, 1)) {
+        if (!reader->BeginPickupAnimation(PICKUP_HELPBOX, false, m_object->GetSmarts(), 0, true)) {
             return 0;
         }
 

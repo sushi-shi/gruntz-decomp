@@ -71,7 +71,7 @@ i32 DispatchDroppedObjectShadowLogic(CGameObject* owner) {
 RVA(0x000c59f0, 0x3e3)
 CObjectDropper::CObjectDropper(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
-    SwitchAnimationByName("LEVEL_OBJECTDROPPER", 0);
+    SwitchAnimationByName("LEVEL_OBJECTDROPPER", false);
     SET_ANIMATION_ACT("A");
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
 
@@ -268,7 +268,7 @@ CDroppedObject::CDroppedObject(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     SetImageSetByName("LEVEL_OBJECTDROPPER_OBJECT");
-    SwitchAnimationByName("LEVEL_DROPPEDOBJECT", 0);
+    SwitchAnimationByName("LEVEL_DROPPEDOBJECT", false);
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
     i32 landY = (m_object->m_screenY & ~TILE_MASK_PX) + TILE_HALF_PX;
     i32 landX = (m_object->m_screenX & ~TILE_MASK_PX) + TILE_HALF_PX;
@@ -353,7 +353,7 @@ i32 CDroppedObject::Dropping() {
                 );
             }
         }
-        SwitchAnimationByName("LEVEL_DROPPEDOBJECTHIT", 0);
+        SwitchAnimationByName("LEVEL_DROPPEDOBJECTHIT", false);
         SET_ANIMATION_ACT("B");
         g_gameReg->GetTriggerMgr()
             ->ApplyGruntAreaEffect(m_object->m_screenX, m_landY, 1, GRUNT_AREA_EFFECT_SQUASH, -1);
@@ -400,7 +400,7 @@ CDroppedObjectShadow::CDroppedObjectShadow(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     SetImageSetByName("LEVEL_OBJECTDROPPER_SHADOW");
-    SwitchAnimationByName("LEVEL_DROPPEDOBJECTSHADOW", 0);
+    SwitchAnimationByName("LEVEL_DROPPEDOBJECTSHADOW", false);
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
     m_object->SetDrawFill(
         SHADE_DST_BY_SRC_16,

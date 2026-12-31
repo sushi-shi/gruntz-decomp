@@ -29,7 +29,7 @@ RVA(0x0003a340, 0x16e)
 CCursorSnapSprite::CCursorSnapSprite(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetImageSetByName("GAME_CURSORSNAPSPRITE");
-    SwitchAnimationByName("GAME_SINGLEIMAGEANI", 0);
+    SwitchAnimationByName("GAME_SINGLEIMAGEANI", false);
     SET_ANIMATION_ACT("A");
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     Hide();
