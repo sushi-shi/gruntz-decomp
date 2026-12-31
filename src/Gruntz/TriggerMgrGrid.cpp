@@ -57,15 +57,15 @@
 #include <stddef.h>
 
 RVA(0x0006b640, 0x2f)
-i32 CTriggerMgr::SetWorld(CGameWorld* world) {
+b32 CTriggerMgr::SetWorld(CGameWorld* world) {
     if (world == NULL) {
-        return 0;
+        return false;
     }
     m_world = world;
     m_cameraTrackingActive = false;
     m_localWarlord = NULL;
     m_countdownActive = true;
-    return 1;
+    return true;
 }
 
 RVA(0x0006b680, 0x39)
@@ -89,7 +89,7 @@ i32 CTriggerMgr::SpawnGrunt(
     i32 z,
     GruntEntranceMode mode,
     i32 defaultColorIndex,
-    i32 typeKind,
+    i32 toolType,
     i32 carriedToyType,
     i32 aiType,
     i32 defenderRadiusMinusOne,
@@ -104,7 +104,7 @@ i32 CTriggerMgr::SpawnGrunt(
         }
         b32 hasToob = false;
         i32 passableFlags = 0;
-        if (static_cast<PickupType>(typeKind) == PICKUP_TOOB) {
+        if (static_cast<PickupType>(toolType) == PICKUP_TOOB) {
             passableFlags = IDX(CELL_FLAG_WATER);
             hasToob = true;
         }
@@ -177,23 +177,23 @@ i32 CTriggerMgr::SpawnGrunt(
                     break;
                 case IDX(AI_BOMBER):
                     colorIndex = IDX(TINT_RED);
-                    typeKind = IDX(PICKUP_BOMB);
+                    toolType = IDX(PICKUP_BOMB);
                     break;
                 case IDX(AI_BRICKLAYER):
                     colorIndex = IDX(TINT_DKBLUE);
-                    typeKind = IDX(PICKUP_BRICK);
+                    toolType = IDX(PICKUP_BRICK);
                     break;
                 case IDX(AI_GOOSUCKER):
                     colorIndex = IDX(TINT_CYAN);
-                    typeKind = IDX(PICKUP_GOOBER);
+                    toolType = IDX(PICKUP_GOOBER);
                     break;
                 case IDX(AI_DIGGER):
                     colorIndex = IDX(TINT_TURQ);
-                    typeKind = IDX(PICKUP_SHOVEL);
+                    toolType = IDX(PICKUP_SHOVEL);
                     break;
                 case IDX(AI_GAUNTLETZGRUNT):
                     colorIndex = IDX(TINT_BLUE);
-                    typeKind = IDX(PICKUP_GAUNTLETZ);
+                    toolType = IDX(PICKUP_GAUNTLETZ);
                     break;
                 case IDX(AI_TOOLTHIEF):
                     colorIndex = IDX(TINT_BLACK);
@@ -203,11 +203,11 @@ i32 CTriggerMgr::SpawnGrunt(
                     break;
                 case IDX(AI_TIMEBOMBER):
                     colorIndex = IDX(TINT_DKRED);
-                    typeKind = IDX(PICKUP_TIMEBOMB);
+                    toolType = IDX(PICKUP_TIMEBOMB);
                     break;
                 case IDX(AI_MAGICWANDGRUNT):
                     colorIndex = IDX(TINT_DKYELLOW);
-                    typeKind = IDX(PICKUP_WAND);
+                    toolType = IDX(PICKUP_WAND);
                     break;
                 case IDX(AI_SCROLLGRUNT):
                     colorIndex = IDX(TINT_DKYELLOW);
@@ -235,7 +235,7 @@ i32 CTriggerMgr::SpawnGrunt(
                     playerIndex,
                     unitIndex,
                     static_cast<PickupType>(colorIndex),
-                    static_cast<PickupType>(typeKind),
+                    static_cast<PickupType>(toolType),
                     carriedToyType,
                     static_cast<EnemyAiType>(aiType),
                     defenderRadiusMinusOne,
@@ -244,7 +244,7 @@ i32 CTriggerMgr::SpawnGrunt(
                     span,
                     mode
                 )
-                == 0) {
+                == false) {
                 logic->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 return -1;
             }
@@ -272,7 +272,7 @@ i32 CTriggerMgr::SpawnGrunt(
 
             m_units[base + unitIndex] = logic;
             m_unitCountByPlayer[playerIndex] += 1;
-            m_unitExited[base + unitIndex] = 0;
+            m_unitExited[base + unitIndex] = false;
             game->GetGameStats()->m_gruntzSpawnedByPlayer[playerIndex] += 1;
             return unitIndex;
         }
@@ -284,11 +284,11 @@ fail:
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0006bc20, 0x6f)
-i32 CTriggerMgr::StartUnitDeathForObject(
+b32 CTriggerMgr::StartUnitDeathForObject(
     CGrunt* unit,
     i32 playerSelector,
     GruntDeathType deathType,
-    i32 deathParam
+    i32 killerPlayerIndex
 ) {
     i32 lastPlayerIndex;
     if (playerSelector == PLAYER_SLOT_ALL) {
@@ -301,43 +301,43 @@ i32 CTriggerMgr::StartUnitDeathForObject(
         CGrunt** units = PlayerUnits(playerIndex);
         for (i32 unitIndex = 0; unitIndex < TM_UNITS_PER_PLAYER; unitIndex++) {
             if (units[unitIndex] == unit) {
-                return StartUnitDeath(playerIndex, unitIndex, deathType, deathParam);
+                return StartUnitDeath(playerIndex, unitIndex, deathType, killerPlayerIndex);
             }
         }
     }
-    return 0;
+    return false;
 }
 
 RVA(0x0006bcb0, 0x6a)
-i32 CTriggerMgr::StartUnitDeath(
+b32 CTriggerMgr::StartUnitDeath(
     i32 playerIndex,
     i32 unitIndex,
     GruntDeathType deathType,
-    i32 deathParam
+    i32 killerPlayerIndex
 ) {
     CGrunt* unit = UnitAt(playerIndex, unitIndex);
     if (unit == NULL) {
-        return 0;
+        return false;
     }
     if (unit->IsDeathAnimationStarted() != false) {
-        UnregisterUnit(playerIndex, unitIndex, 0);
-        return 0;
+        UnregisterUnit(playerIndex, unitIndex, false);
+        return false;
     }
 
     if (deathType == DEATH_EXIT) {
-        (static_cast<CGrunt*>(unit))->StartExitAnimation();
+        unit->StartExitAnimation();
     } else {
-        (static_cast<CGrunt*>(unit))->StartDeath(deathType, deathParam);
+        unit->StartDeath(deathType, killerPlayerIndex);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x0006bd40, 0xb3)
-i32 CTriggerMgr::RemovePlayerUnitsImmediately(i32 playerSelector) {
+b32 CTriggerMgr::RemovePlayerUnitsImmediately(i32 playerSelector) {
     i32 firstPlayerIndex, lastPlayerIndex;
     if (playerSelector == PLAYER_SLOT_ALL) {
         firstPlayerIndex = 0;
-        lastPlayerIndex = 3;
+        lastPlayerIndex = PLAYER_SLOT_COUNT - 1;
     } else {
         lastPlayerIndex = playerSelector;
         firstPlayerIndex = playerSelector;
@@ -350,7 +350,7 @@ i32 CTriggerMgr::RemovePlayerUnitsImmediately(i32 playerSelector) {
             if (unit != NULL) {
                 unit->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 units[unitIndex] = NULL;
-                m_unitExited[playerIndex * TM_UNITS_PER_PLAYER + unitIndex] = 0;
+                m_unitExited[playerIndex * TM_UNITS_PER_PLAYER + unitIndex] = false;
             }
         }
         m_unitCountByPlayer[playerIndex] = 0;
@@ -358,10 +358,9 @@ i32 CTriggerMgr::RemovePlayerUnitsImmediately(i32 playerSelector) {
         m_gruntzLostByPlayer[playerIndex] = 0;
     }
     ClearSelectionGroups();
-    return 1;
+    return true;
 }
 
-// @early-stop
 RVA(0x0006be30, 0x47)
 CGrunt* CTriggerMgr::PickGruntAtScreenPoint(
     i32 screenX,
@@ -377,7 +376,6 @@ CGrunt* CTriggerMgr::PickGruntAtScreenPoint(
     return PickGruntAtWorldPoint(worldX, worldY, outPlayerIndex, outUnitIndex, playerSelector);
 }
 
-// @early-stop
 RVA(0x0006bea0, 0xe2)
 CGrunt* CTriggerMgr::PickGruntAtWorldPoint(
     i32 worldX,
@@ -389,46 +387,44 @@ CGrunt* CTriggerMgr::PickGruntAtWorldPoint(
     i32 lastPlayerIndex;
     if (playerSelector == PLAYER_SLOT_ALL) {
         playerSelector = 0;
-        lastPlayerIndex = 3;
+        lastPlayerIndex = PLAYER_SLOT_COUNT - 1;
     } else {
         lastPlayerIndex = playerSelector;
     }
 
-    if (playerSelector <= lastPlayerIndex) {
-        do {
-            for (i32 unitIndex = 0; unitIndex < TM_UNITS_PER_PLAYER; unitIndex++) {
-                CGrunt* grunt = PlayerUnits(playerSelector)[unitIndex];
-                if (grunt != NULL && grunt->IsEntranceCommitted() != false) {
-                    CWwdSpriteObject* object = grunt->GetSpriteObject();
-                    if (object->GetFrameImage() != NULL) {
-                        RECT hitBox;
-                        hitBox.left = object->m_screenX - 15;
-                        hitBox.top = object->m_screenY - 15;
-                        hitBox.right = hitBox.left + 30;
-                        hitBox.bottom = hitBox.top + 30;
-                        if (::PtInRect(&hitBox, worldX, worldY)) {
-                            if (outPlayerIndex != NULL) {
-                                *outPlayerIndex = playerSelector;
-                            }
-                            if (outUnitIndex != NULL) {
-                                *outUnitIndex = unitIndex;
-                            }
-                            return PlayerUnits(playerSelector)[unitIndex];
+    for (i32 playerIndex = playerSelector; playerIndex <= lastPlayerIndex; playerIndex++) {
+        CGrunt** units = PlayerUnits(playerIndex);
+        for (i32 unitIndex = 0; unitIndex < TM_UNITS_PER_PLAYER; unitIndex++) {
+            CGrunt* grunt = units[unitIndex];
+            if (grunt != NULL && grunt->IsEntranceCommitted() != false) {
+                CWwdSpriteObject* object = grunt->GetSpriteObject();
+                if (object->GetFrameImage() != NULL) {
+                    RECT hitBox;
+                    hitBox.left = object->m_screenX - GRUNT_PICK_HALF_PX;
+                    hitBox.top = object->m_screenY - GRUNT_PICK_HALF_PX;
+                    hitBox.right = hitBox.left + GRUNT_PICK_HALF_PX * 2;
+                    hitBox.bottom = hitBox.top + GRUNT_PICK_HALF_PX * 2;
+                    if (::PtInRect(&hitBox, worldX, worldY)) {
+                        if (outPlayerIndex != NULL) {
+                            *outPlayerIndex = playerIndex;
                         }
+                        if (outUnitIndex != NULL) {
+                            *outUnitIndex = unitIndex;
+                        }
+                        return PlayerUnits(playerIndex)[unitIndex];
                     }
                 }
             }
-            playerSelector++;
-        } while (playerSelector <= lastPlayerIndex);
+        }
     }
     return NULL;
 }
 
 RVA(0x0006bfd0, 0x106)
-i32 CTriggerMgr::SelectUnit(i32 playerIndex, i32 unitIndex, i32 extendSelection, i32 keepSelected) {
+b32 CTriggerMgr::SelectUnit(i32 playerIndex, i32 unitIndex, b32 extendSelection, b32 keepSelected) {
     CGrunt* cell = UnitAt(playerIndex, unitIndex);
     if (cell == NULL || cell->IsEntranceCommitted() == false) {
-        return 0;
+        return false;
     }
     if (playerIndex != g_curPlayer) {
 
@@ -436,14 +432,14 @@ i32 CTriggerMgr::SelectUnit(i32 playerIndex, i32 unitIndex, i32 extendSelection,
         cell->CreateStaminaSprite();
         cell->CreateToySprite();
         cell->StartHudRetireTimer();
-        return 0;
+        return false;
     }
-    if (extendSelection == 0) {
+    if (extendSelection == false) {
 
         ClearSelection();
-    } else if (keepSelected == 0) {
-        if (RemoveUnitFromSelection(playerIndex, unitIndex, 0) != 0) {
-            return 1;
+    } else if (keepSelected == false) {
+        if (RemoveUnitFromSelection(playerIndex, unitIndex, false) != false) {
+            return true;
         }
     }
     Coord identity;
@@ -455,7 +451,7 @@ i32 CTriggerMgr::SelectUnit(i32 playerIndex, i32 unitIndex, i32 extendSelection,
 
 // @early-stop
 RVA(0x0006c130, 0xe38)
-i32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
+b32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
 
     CPlay* state = static_cast<CPlay*>(g_gameReg->GetCurrentState());
 
@@ -486,21 +482,21 @@ i32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_WIRE_TIME_SWITCH
                 );
-                return 0;
+                return false;
             }
             sw->SwitchDown();
             found = false;
             pos = state->GetTileTriggers()->GetTimedHeadPosition();
             while (pos != NULL) {
                 CTileTriggerLogic* el = state->GetTileTriggers()->GetNextTimedLogic(pos);
-                if (el->HasLinkKey(sw->GetCellKey()) != 0) {
-                    return 1;
+                if (el->HasLinkKey(sw->GetCellKey()) != false) {
+                    return true;
                 }
             }
             pos = state->GetTileTriggers()->GetIdleHeadPosition();
             while (pos != NULL) {
                 CTileTriggerLogic* el = state->GetTileTriggers()->GetNextIdleLogic(pos);
-                if (el->HasLinkKey(sw->GetCellKey()) != 0) {
+                if (el->HasLinkKey(sw->GetCellKey()) != false) {
                     el->StartTimedSequence();
                     found = true;
                 }
@@ -513,9 +509,9 @@ i32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
                     TRIGERR_LINK_BROKEN,
                     TRIGSITE_WIRE_TIME_TRIGGER
                 );
-                return 0;
+                return false;
             }
-            return 1;
+            return true;
 
         case TILEKIND_SECRET_SWITCH:
             sw = state->GetTileTriggers()->FindSwitchLogic(
@@ -530,14 +526,14 @@ i32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_WIRE_SECRET_SWITCH
                 );
-                return 0;
+                return false;
             }
             sw->SwitchDown();
             found = false;
             pos = state->GetTileTriggers()->GetIdleHeadPosition();
             while (pos != NULL) {
                 CTileTriggerLogic* el = state->GetTileTriggers()->GetNextIdleLogic(pos);
-                if (el->HasLinkKey(sw->GetCellKey()) != 0) {
+                if (el->HasLinkKey(sw->GetCellKey()) != false) {
                     el->StartTimedSequence();
                     found = true;
                 }
@@ -550,7 +546,7 @@ i32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
                     TRIGERR_LINK_BROKEN,
                     TRIGSITE_WIRE_SECRET_TRIGGER
                 );
-                return 0;
+                return false;
             }
             g_gameReg->GetGameStats()->RecordSecretFound();
             m_world->SoundRegistry()->PlayCue("GAME_SECRETSWITCH");
@@ -563,7 +559,7 @@ i32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
             } else if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
                 g_gameReg->VoiceMgr()->PlayVoice(NULL, 0x3f2, -1, 1, -1, -1);
             }
-            return 1;
+            return true;
 
         case TILEKIND_SWITCH_A:
         case TILEKIND_SWITCH_B:
@@ -580,7 +576,7 @@ i32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_WIRE_SWITCH
                 );
-                return 0;
+                return false;
             }
             sw->SwitchDown();
             found = false;
@@ -588,8 +584,8 @@ i32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
             pos = state->GetTileTriggers()->GetIdleHeadPosition();
             while (pos != NULL && stop == false) {
                 CTileTriggerLogic* el = state->GetTileTriggers()->GetNextIdleLogic(pos);
-                if (el->HasLinkKey(sw->GetCellKey()) != 0) {
-                    if (el->Tick() == 0) {
+                if (el->HasLinkKey(sw->GetCellKey()) != false) {
+                    if (el->Tick() == false) {
                         stop = true;
                     }
                     found = true;
@@ -603,9 +599,9 @@ i32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
                     TRIGERR_LINK_BROKEN,
                     TRIGSITE_WIRE_TRIGGER
                 );
-                return 0;
+                return false;
             }
-            return 1;
+            return true;
 
         case TILEKIND_MULTI_SWITCH:
             sw = state->GetTileTriggers()->FindSwitchLogic(
@@ -620,19 +616,19 @@ i32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_WIRE_MULTI_SWITCH
                 );
-                return 0;
+                return false;
             }
             sw->SwitchDown();
-            if (sw->AreMultiSwitchLinksActive() == 0) {
-                return 1;
+            if (sw->AreMultiSwitchLinksActive() == false) {
+                return true;
             }
             found = false;
             stop = false;
             pos = state->GetTileTriggers()->GetIdleHeadPosition();
             while (pos != NULL && stop == false) {
                 CTileTriggerLogic* el = state->GetTileTriggers()->GetNextIdleLogic(pos);
-                if (el->HasLinkKey(sw->GetCellKey()) != 0) {
-                    if (el->Tick() == 0) {
+                if (el->HasLinkKey(sw->GetCellKey()) != false) {
+                    if (el->Tick() == false) {
                         stop = true;
                     }
                     found = true;
@@ -646,9 +642,9 @@ i32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
                     TRIGERR_LINK_BROKEN,
                     TRIGSITE_WIRE_MULTI_TRIGGER
                 );
-                return 0;
+                return false;
             }
-            return 1;
+            return true;
 
         case TILEKIND_EXCLUSIVE_SWITCH:
             sw = state->GetTileTriggers()->FindSwitchLogic(
@@ -663,18 +659,18 @@ i32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_WIRE_EXCLUSIVE_SWITCH
                 );
-                return 0;
+                return false;
             }
-            if (sw->SwitchDown() == 0) {
-                return 1;
+            if (sw->SwitchDown() == false) {
+                return true;
             }
             found = false;
             stop = false;
             pos = state->GetTileTriggers()->GetIdleHeadPosition();
             while (pos != NULL && stop == false) {
                 CTileTriggerLogic* el = state->GetTileTriggers()->GetNextIdleLogic(pos);
-                if (el->HasLinkKey(sw->GetCellKey()) != 0) {
-                    if (el->Tick() == 0) {
+                if (el->HasLinkKey(sw->GetCellKey()) != false) {
+                    if (el->Tick() == false) {
                         stop = true;
                     }
                     found = true;
@@ -688,45 +684,45 @@ i32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
                     TRIGERR_LINK_BROKEN,
                     TRIGSITE_WIRE_EXCLUSIVE_TRIGGER
                 );
-                return 0;
+                return false;
             }
-            return 1;
+            return true;
 
         case TILEKIND_ARROW_UP_A:
         case TILEKIND_ARROW_UP_B:
             if (g == NULL || g->IsDeathAnimationStarted() != false) {
-                return 1;
+                return true;
             }
             g->SetBusy(true);
             g->MoveTo(x, y - TILE_SIZE_PX, ARRIVAL_ACTION_NONE, -1, 1, 0);
-            return 1;
+            return true;
 
         case TILEKIND_ARROW_RIGHT_A:
         case TILEKIND_ARROW_RIGHT_B:
             if (g == NULL || g->IsDeathAnimationStarted() != false) {
-                return 1;
+                return true;
             }
             g->SetBusy(true);
             g->MoveTo(x + TILE_SIZE_PX, y, ARRIVAL_ACTION_NONE, -1, 1, 0);
-            return 1;
+            return true;
 
         case TILEKIND_ARROW_DOWN_A:
         case TILEKIND_ARROW_DOWN_B:
             if (g == NULL || g->IsDeathAnimationStarted() != false) {
-                return 1;
+                return true;
             }
             g->SetBusy(true);
             g->MoveTo(x, y + TILE_SIZE_PX, ARRIVAL_ACTION_NONE, -1, 1, 0);
-            return 1;
+            return true;
 
         case TILEKIND_ARROW_LEFT_A:
         case TILEKIND_ARROW_LEFT_B:
             if (g == NULL || g->IsDeathAnimationStarted() != false) {
-                return 1;
+                return true;
             }
             g->SetBusy(true);
             g->MoveTo(x - TILE_SIZE_PX, y, ARRIVAL_ACTION_NONE, -1, 1, 0);
-            return 1;
+            return true;
 
         case TILEKIND_ARROW_CURRENT:
             if (g != NULL && g->IsDeathAnimationStarted() == false) {
@@ -748,7 +744,7 @@ i32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
                         g->MoveTo(x, y, ARRIVAL_ACTION_NONE, -1, 1, 0);
                         break;
                 }
-                return 1;
+                return true;
             }
 
         case TILEKIND_CRUMBLEWATERBRIDGE: {
@@ -766,7 +762,7 @@ i32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
             if (logic != NULL) {
                 logic->StartTimedSequence();
             }
-            return 1;
+            return true;
         }
 
         case TILEKIND_CRUMBLEDEATHBRIDGE: {
@@ -790,13 +786,13 @@ i32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
             if (logic != NULL) {
                 logic->StartTimedSequence();
             }
-            return 1;
+            return true;
         }
 
         case TILEKIND_CHECKPOINT:
             if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ || g == NULL
                 || g->GetPlayerIndex() != g_curPlayer) {
-                return 0;
+                return false;
             }
             sw = state->GetTileTriggers()->FindSwitchLogic(
                 CellKey(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX),
@@ -810,7 +806,7 @@ i32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_WIRE_CHECKPOINT
                 );
-                return 0;
+                return false;
             }
             if (sw->m_requiredPickupType == 0) {
                 sw->SwitchDown();
@@ -831,16 +827,16 @@ i32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
                     }
                 }
             }
-            if (sw->AreCheckpointSwitchLinksActive() == 0) {
-                return 0;
+            if (sw->AreCheckpointSwitchLinksActive() == false) {
+                return false;
             }
             found = false;
             stop = false;
             pos = state->GetTileTriggers()->GetIdleHeadPosition();
             while (pos != NULL && stop == false) {
                 CTileTriggerLogic* el = state->GetTileTriggers()->GetNextIdleLogic(pos);
-                if (el->HasLinkKey(sw->GetCellKey()) != 0) {
-                    if (el->Tick() == 0) {
+                if (el->HasLinkKey(sw->GetCellKey()) != false) {
+                    if (el->Tick() == false) {
                         stop = true;
                     }
                     found = true;
@@ -855,14 +851,14 @@ i32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
                     TRIGSITE_WIRE_CHECKPOINT_TRIGGER
                 );
             }
-            return 0;
+            return false;
     }
-    return 0;
+    return false;
 }
 
 // @early-stop
 RVA(0x0006d300, 0x5db)
-i32 CTriggerMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
+b32 CTriggerMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
     CPlay* state = static_cast<CPlay*>(g_gameReg->GetCurrentState());
     CGameLevel* view = m_world->GetLevel();
     TileCollisionKind kind;
@@ -881,10 +877,10 @@ i32 CTriggerMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_APPLY_SWITCH_40
                 );
-                return 0;
+                return false;
             }
             obj->SwitchUp();
-            return 1;
+            return true;
         }
         case TILEKIND_SWITCH_A_UP: {
             CTileTriggerSwitchLogic* obj = state->GetTileTriggers()->FindSwitchLogic(
@@ -899,10 +895,10 @@ i32 CTriggerMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_APPLY_SWITCH_34
                 );
-                return 0;
+                return false;
             }
             obj->SwitchUp();
-            return 1;
+            return true;
         }
         case TILEKIND_SWITCH_B_UP: {
             CTileTriggerSwitchLogic* obj = state->GetTileTriggers()->FindSwitchLogic(
@@ -917,7 +913,7 @@ i32 CTriggerMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_APPLY_SWITCH_36
                 );
-                return 0;
+                return false;
             }
             obj->SwitchUp();
 
@@ -929,8 +925,8 @@ i32 CTriggerMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
                     break;
                 }
                 CTileTriggerLogic* child = state->GetTileTriggers()->GetNextIdleLogic(pos);
-                if (child->HasLinkKey(obj->GetCellKey()) != 0) {
-                    if (child->Tick() == 0) {
+                if (child->HasLinkKey(obj->GetCellKey()) != false) {
+                    if (child->Tick() == false) {
                         stop = true;
                     }
                     found = true;
@@ -944,9 +940,9 @@ i32 CTriggerMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
                     TRIGERR_LINK_BROKEN,
                     TRIGSITE_APPLY_TRIGGER_36
                 );
-                return 0;
+                return false;
             }
-            return 1;
+            return true;
         }
         case TILEKIND_MULTI_SWITCH_UP: {
             CTileTriggerSwitchLogic* obj = state->GetTileTriggers()->FindSwitchLogic(
@@ -961,10 +957,10 @@ i32 CTriggerMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_APPLY_SWITCH_38
                 );
-                return 0;
+                return false;
             }
             b32 found = false;
-            if (obj->AreMultiSwitchLinksActive() != 0) {
+            if (obj->AreMultiSwitchLinksActive() != false) {
                 POSITION pos = state->GetTileTriggers()->GetIdleHeadPosition();
                 b32 stop = false;
                 while (pos != NULL) {
@@ -972,8 +968,8 @@ i32 CTriggerMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
                         break;
                     }
                     CTileTriggerLogic* child = state->GetTileTriggers()->GetNextIdleLogic(pos);
-                    if (child->HasLinkKey(obj->GetCellKey()) != 0) {
-                        if (child->Tick() == 0) {
+                    if (child->HasLinkKey(obj->GetCellKey()) != false) {
+                        if (child->Tick() == false) {
                             stop = true;
                         }
                         found = true;
@@ -987,22 +983,22 @@ i32 CTriggerMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
                         TRIGERR_LINK_BROKEN,
                         TRIGSITE_APPLY_TRIGGER_38
                     );
-                    return 0;
+                    return false;
                 }
             }
             obj->SwitchUp();
-            return 1;
+            return true;
         }
         case TILEKIND_CHECKPOINT_UP: {
 
             if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
-                return 0;
+                return false;
             }
             if (g == NULL) {
-                return 0;
+                return false;
             }
             if (g->GetPlayerIndex() != g_curPlayer) {
-                return 0;
+                return false;
             }
             CTileTriggerSwitchLogic* obj = state->GetTileTriggers()->FindSwitchLogic(
                 CellKey(sx >> TILE_SHIFT_PX, sy >> TILE_SHIFT_PX),
@@ -1016,16 +1012,16 @@ i32 CTriggerMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
                     TRIGERR_LOOKUP_MISS,
                     TRIGSITE_APPLY_SWITCH_42
                 );
-                return 0;
+                return false;
             }
-            if (obj->AreCheckpointSwitchLinksActive() != 0) {
-                return 0;
+            if (obj->AreCheckpointSwitchLinksActive() != false) {
+                return false;
             }
             obj->SwitchUp();
-            return 0;
+            return false;
         }
     }
-    return 0;
+    return false;
 }
 
 RVA(0x0006da60, 0x27)
@@ -1062,7 +1058,7 @@ i32 CTriggerMgr::UseEquippedToolAt(i32 playerIndex, i32 unitIndex, i32 worldX, i
     i32 hitUnitIndex;
     CGrunt* cell = UnitAt(playerIndex, unitIndex);
     if (cell == NULL || cell->IsEntranceCommitted() == false) {
-        return 0;
+        return UNIT_ACTION_REFUSED;
     }
     i32 cellTileX = cell->LastTilePx().m_x >> TILE_SHIFT_PX;
     i32 cellTileY = cell->LastTilePx().m_y >> TILE_SHIFT_PX;
@@ -1074,26 +1070,26 @@ i32 CTriggerMgr::UseEquippedToolAt(i32 playerIndex, i32 unitIndex, i32 worldX, i
     }
     {
         if (o->m_screenY != cell->m_lastTilePx.m_y) {
-            return -1;
+            return UNIT_ACTION_OUT_OF_RANGE;
         }
         PickupType k = cell->GetEquippedToolType();
-        if (k == PICKUP_WAND && cell->CanShowStamina() != 0) {
+        if (k == PICKUP_WAND && cell->CanShowStamina() != false) {
             if (cellTileX != argTileX || cellTileY != argTileY) {
-                return 0;
+                return UNIT_ACTION_REFUSED;
             }
             cell->StartToolUseAnimation(cellTileX, cellTileY + 1);
-            return 1;
+            return UNIT_ACTION_DONE;
         }
         if (cellTileX == argTileX && cellTileY == argTileY) {
             PickupType kSame = cell->GetEquippedToolType();
             if (kSame != PICKUP_SPY) {
-                return 0;
+                return UNIT_ACTION_REFUSED;
             }
-            if (cell->CanShowStamina() == 0) {
-                return 0;
+            if (cell->CanShowStamina() == false) {
+                return UNIT_ACTION_REFUSED;
             }
             cell->StartToolUseAnimation(cellTileX, cellTileY);
-            return 1;
+            return UNIT_ACTION_DONE;
         }
         PickupType kDiag = cell->GetEquippedToolType();
         if (kDiag == PICKUP_BOMB) {
@@ -1102,18 +1098,18 @@ i32 CTriggerMgr::UseEquippedToolAt(i32 playerIndex, i32 unitIndex, i32 worldX, i
                 i32 distanceX = abs(argTileX - cellTileX);
                 i32 distanceY = abs(argTileY - cellTileY);
                 if (distanceX != distanceY) {
-                    return -1;
+                    return UNIT_ACTION_OUT_OF_RANGE;
                 }
             }
-            if (cell->CanShowStamina() == 0) {
-                return 0;
+            if (cell->CanShowStamina() == false) {
+                return UNIT_ACTION_REFUSED;
             }
             cell->StartToolUseAnimation(argTileX, argTileY);
-            return 1;
+            return UNIT_ACTION_DONE;
         }
         i32 by = (worldY & ~TILE_MASK_PX) + TILE_HALF_PX;
         i32 bx = (worldX & ~TILE_MASK_PX) + TILE_HALF_PX;
-        if (cell->IsWithinReach(bx, by) == 0) {
+        if (cell->IsWithinReach(bx, by) == false) {
             goto outOfRange;
         }
         cell->ClearArrivalAction();
@@ -1121,12 +1117,12 @@ i32 CTriggerMgr::UseEquippedToolAt(i32 playerIndex, i32 unitIndex, i32 worldX, i
             PickGruntAtWorldPoint(worldX, worldY, &hitPlayerIndex, &hitUnitIndex, PLAYER_SLOT_ALL);
         if (hit != NULL) {
             if (hit->GetPlayerIndex() == cell->GetPlayerIndex() && g_traitorMode == false) {
-                return 0;
+                return UNIT_ACTION_REFUSED;
             }
-            return cell->AttackGrunt(hitPlayerIndex, hitUnitIndex, bx, by) != 0;
+            return cell->AttackGrunt(hitPlayerIndex, hitUnitIndex, bx, by) != false;
         }
-        if (cell->CanShowStamina() == 0) {
-            return 0;
+        if (cell->CanShowStamina() == false) {
+            return UNIT_ACTION_REFUSED;
         }
         CGruntzMapMgr* map = g_gameReg->GetTileGrid();
         TileCollisionKind collision = map->CellTypeAt(bx >> TILE_SHIFT_PX, by >> TILE_SHIFT_PX);
@@ -1139,16 +1135,16 @@ i32 CTriggerMgr::UseEquippedToolAt(i32 playerIndex, i32 unitIndex, i32 worldX, i
                     || collision == TILEKIND_GAUNTLET_BRICK_B
                     || collision == TILEKIND_GAUNTLET_BRICK_C) {
                     cell->StartToolUseAnimation(argTileX, argTileY);
-                    return 1;
+                    return UNIT_ACTION_DONE;
                 }
-                return 0;
+                return UNIT_ACTION_REFUSED;
             case PICKUP_SHOVEL:
                 if (collision == TILEKIND_COVERED_POWERUP
                     || collision == TILEKIND_REVEALED_POWERUP) {
                     cell->StartToolUseAnimation(argTileX, argTileY);
-                    return 1;
+                    return UNIT_ACTION_DONE;
                 }
-                return 0;
+                return UNIT_ACTION_REFUSED;
             case PICKUP_GOOBER: {
                 POSITION pos = GetPuddleHeadPosition();
                 while (pos != NULL) {
@@ -1158,40 +1154,40 @@ i32 CTriggerMgr::UseEquippedToolAt(i32 playerIndex, i32 unitIndex, i32 worldX, i
                         cell->StartToolUseAnimation(argTileX, argTileY);
                         cand->SwitchAnimationByName("GRUNTZ_GRUNTPUDDLE_GRUNTPUDDLE3", 0);
                         cand->m_pending = true;
-                        return 1;
+                        return UNIT_ACTION_DONE;
                     }
                 }
-                return 0;
+                return UNIT_ACTION_REFUSED;
             }
             case PICKUP_SPY:
                 cell->StartToolUseAnimation(cellTileX, cellTileY);
-                return 1;
+                return UNIT_ACTION_DONE;
             case PICKUP_BRICK:
                 if (collision == TILEKIND_HIDDEN_POWERUP || collision == TILEKIND_GAUNTLET_BRICK_A
                     || collision == TILEKIND_GAUNTLET_BRICK_B) {
                     cell->StartToolUseAnimation(argTileX, argTileY);
-                    return 1;
+                    return UNIT_ACTION_DONE;
                 }
-                return 0;
+                return UNIT_ACTION_REFUSED;
             case PICKUP_BOOMERANG:
-                return cell->BeginAttack(bx, by) != 0;
+                return cell->BeginAttack(bx, by) != false;
             case PICKUP_GUNHAT:
             case PICKUP_NERFGUN:
             case PICKUP_ROCK:
-                return cell->BeginAttack(bx, by) != 0;
+                return cell->BeginAttack(bx, by) != false;
             case PICKUP_TIMEBOMB:
-                return cell->BeginAttack(bx, by) != 0;
+                return cell->BeginAttack(bx, by) != false;
             case PICKUP_WELDER:
             case PICKUP_WINGZ:
-                return cell->BeginAttack(bx, by) != 0;
+                return cell->BeginAttack(bx, by) != false;
             case PICKUP_WARPSTONE: {
                 if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
-                    return 0;
+                    return UNIT_ACTION_REFUSED;
                 }
                 i32 flags = map->CellFlagsAt(argTileX, argTileY);
                 if ((flags & (BRICKZ_BLOCKED_MASK | IDX(CELL_FLAG_OBJECT))) != 0
                     || (flags & IDX(CELL_FLAG_SPECIAL)) != 0) {
-                    return 0;
+                    return UNIT_ACTION_REFUSED;
                 }
                 SpawnPickup(PICKUP_WARPSTONE, bx, by, 0, cell->m_warpstoneAnchorIndex, 0);
                 cell->FaceTowardPixel(bx, by);
@@ -1199,13 +1195,13 @@ i32 CTriggerMgr::UseEquippedToolAt(i32 playerIndex, i32 unitIndex, i32 worldX, i
                     RESET_GRUNT_COMBAT_STATE(cell)
                 }
                 cell->ApplyPickup(PICKUP_NONE, 1, 0, 0);
-                return 1;
+                return UNIT_ACTION_DONE;
             }
         }
-        return 0;
+        return UNIT_ACTION_REFUSED;
     }
 outOfRange:
-    return -1;
+    return UNIT_ACTION_OUT_OF_RANGE;
 }
 
 #define CANCEL_UNIT_TOOL_EFFECTS(unit, player, index)                                              \
@@ -1229,7 +1225,7 @@ i32 CTriggerMgr::UseToyAt(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY
     i32 scrollSpell;
     CGrunt* cell = UnitAt(playerIndex, unitIndex);
     if (cell == NULL || cell->IsEntranceCommitted() == false || cell->IsBusy() != false) {
-        return 0;
+        return UNIT_ACTION_REFUSED;
     }
     i32 argTileX = worldX >> TILE_SHIFT_PX;
     i32 argTileY = worldY >> TILE_SHIFT_PX;
@@ -1237,22 +1233,22 @@ i32 CTriggerMgr::UseToyAt(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY
     i32 cellTileY = cell->LastTilePx().m_y >> TILE_SHIFT_PX;
     CGameObject* o = cell->m_object;
     if (o->m_screenX != cell->LastTilePx().m_x) {
-        goto bad;
+        goto outOfRange;
     }
     if (o->m_screenY != cell->LastTilePx().m_y) {
-        return -1;
+        return UNIT_ACTION_OUT_OF_RANGE;
     }
 
     if (cellTileX == argTileX && cellTileY == argTileY && cell->GetCarriedToyType() != PICKUP_SCROLL
         && g_traitorMode == false) {
-        return 0;
+        return UNIT_ACTION_REFUSED;
     }
     destination.Set(
         (worldX & ~TILE_MASK_PX) + TILE_HALF_PX,
         (worldY & ~TILE_MASK_PX) + TILE_HALF_PX
     );
-    if (cell->IsInToyUseRange(destination.m_x, destination.m_y) == 0) {
-        goto bad;
+    if (cell->IsInToyUseRange(destination.m_x, destination.m_y) == false) {
+        goto outOfRange;
     }
 
     cell->ClearArrivalAction();
@@ -1264,7 +1260,7 @@ i32 CTriggerMgr::UseToyAt(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY
         i32 flags = map->CellFlagsAt(argTileX, argTileY);
         if ((flags & (BRICKZ_BLOCKED_MASK | IDX(CELL_FLAG_OBJECT))) != 0
             || (flags & IDX(CELL_FLAG_SPECIAL | CELL_FLAG_ARROW)) != 0) {
-            return 0;
+            return UNIT_ACTION_REFUSED;
         }
 
         PickupType kind = cell->GetCarriedToyType();
@@ -1272,8 +1268,9 @@ i32 CTriggerMgr::UseToyAt(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY
         if (kind == PICKUP_SCROLL) {
             scrollSpell = cell->m_scrollSpell;
         }
-        if (SpawnToyBox(destination.m_x, destination.m_y, playerIndex, kind, scrollSpell) == 0) {
-            return 0;
+        if (SpawnToyBox(destination.m_x, destination.m_y, playerIndex, kind, scrollSpell)
+            == false) {
+            return UNIT_ACTION_REFUSED;
         }
 
         CANCEL_UNIT_TOOL_EFFECTS(cell, playerIndex, unitIndex);
@@ -1282,19 +1279,19 @@ i32 CTriggerMgr::UseToyAt(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY
             RESET_GRUNT_COMBAT_STATE(cell)
         }
         cell->SetCarriedToy(PICKUP_NONE);
-        return 1;
+        return UNIT_ACTION_DONE;
     }
 
     Coord hitTile = hit->LastTilePx();
     if (hitTile != destination) {
         Coord hitCommit = hit->m_commitPx;
         if (hitCommit != destination) {
-            return 0;
+            return UNIT_ACTION_REFUSED;
         }
     }
 
     if (hit->IsAnimationAct("G") || hit->IsAnimationAct("L") || hit->IsAnimationAct("P")) {
-        return 0;
+        return UNIT_ACTION_REFUSED;
     }
 
     scrollSpell = 0;
@@ -1308,7 +1305,7 @@ i32 CTriggerMgr::UseToyAt(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY
     }
 
     CANCEL_UNIT_TOOL_EFFECTS(cell, playerIndex, unitIndex);
-    if (hit->ApplyPickup(cell->GetCarriedToyType(), 1, scrollSpell, 0) != 0) {
+    if (hit->ApplyPickup(cell->GetCarriedToyType(), 1, scrollSpell, 0) != false) {
         cell->SetCarriedToy(PICKUP_NONE);
 
         if (hit->GetPlayerIndex() != playerIndex) {
@@ -1320,11 +1317,11 @@ i32 CTriggerMgr::UseToyAt(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY
                 g_gameReg->VoiceMgr()->PlayVoice(cell, 0x38e, -1, 0, -1, -1);
             }
         }
-        return 1;
+        return UNIT_ACTION_DONE;
     }
-    return 0;
-bad:
-    return -1;
+    return UNIT_ACTION_REFUSED;
+outOfRange:
+    return UNIT_ACTION_OUT_OF_RANGE;
 }
 
 RVA(0x0006e7e0, 0x5)
@@ -1334,7 +1331,7 @@ CGrunt* CTriggerMgr::FindAtPixel(i32 x, i32 y) {
 
 // @early-stop
 RVA(0x0006e800, 0x189)
-i32 CTriggerMgr::MoveUnitTo(
+b32 CTriggerMgr::MoveUnitTo(
     i32 playerIndex,
     i32 unitIndex,
     i32 worldX,
@@ -1343,19 +1340,25 @@ i32 CTriggerMgr::MoveUnitTo(
 ) {
     CGrunt* cell = UnitAt(playerIndex, unitIndex);
     if (cell == NULL || cell->IsEntranceCommitted() == false) {
-        return 0;
+        return false;
     }
     if (cell->IsGuarding() != false) {
         END_GUARD(cell);
     }
     if (cell->IsBusy() != false) {
-        return 0;
+        return false;
     }
     CANCEL_UNIT_TOOL_EFFECTS(cell, playerIndex, unitIndex);
-    i32 by = (worldY & ~TILE_MASK_PX) + TILE_HALF_PX;
-    i32 bx = (worldX & ~TILE_MASK_PX) + TILE_HALF_PX;
     cell->m_coordRetryCount = 0;
-    return cell->MoveTo(bx, by, arrivalAction, -1, 1, 0) != 0;
+    return cell->MoveTo(
+               (worldX & ~TILE_MASK_PX) + TILE_HALF_PX,
+               (worldY & ~TILE_MASK_PX) + TILE_HALF_PX,
+               arrivalAction,
+               -1,
+               1,
+               0
+           )
+           != false;
 }
 
 RVA(0x0006ea00, 0x125)
