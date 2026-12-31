@@ -21,6 +21,7 @@
 #include <Gruntz/GruntPuddle.h>
 #include <Gruntz/GruntRandomPointMacros.h>
 #include <Gruntz/GruntSpriteMacros.h>
+#include <Gruntz/GruntToolInline.h>
 #include <Gruntz/GruntzMapMgr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/MapCellFlags.h>
@@ -31,6 +32,7 @@
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TriggerMgrRecords.h>
 #include <Gruntz/TypeKeyColl.h>
+#include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceManager.h>
 #include <Ints.h>
 #include <Wap32/TileGeometry.h>
@@ -42,130 +44,118 @@
 #include <string.h>
 
 RVA(0x000f0130, 0x7c0)
-i32 CGrunt::StepGauntletGruntBehavior() {
+b32 CGrunt::StepGauntletGruntBehavior() {
     if (IsAnimationAct("I")) {
-        return 1;
+        return true;
     }
-    this->m_defenderPx = this->m_lastTilePx;
-    FIND_NEAREST_ENEMY_AT_TARGET(g, atTarget)
+    m_defenderPx = m_lastTilePx;
+    FIND_NEAREST_ENEMY_AT_TARGET(enemy, atTarget)
 
-    b32 inCombat = this->m_inCombat;
-    if (inCombat != false) {
-        b32 attackQueued = this->m_attackQueued;
-        if (attackQueued == false) {
-            if (this->m_attackWindupActive != false) {
-                return 1;
+    if (IsInCombat() != false) {
+        if (IsAttackQueued() == false) {
+            if (m_attackWindupActive != false) {
+                return true;
             }
-            if (this->m_stamina >= STAMINA_FULL) {
+            if (m_stamina >= STAMINA_FULL) {
                 CGrunt* attacked = TryAttackRememberedTarget(1);
                 if (attacked != NULL) {
-                    return 1;
+                    return true;
                 }
-                if (atTarget && g == NULL) {
-                    return 1;
+                if (atTarget && enemy == NULL) {
+                    return true;
                 }
-                if (this->m_inCombat == false) {
-                    return 1;
-                }
-                if (this->m_attackQueued != false) {
-                    return 1;
-                }
-                this->m_busy = false;
-                this->m_attackWindupActive = false;
-                this->m_attackQueued = false;
-                this->m_inCombat = false;
-                ResetIdleAnimation(1, 0, 0);
-                return 1;
+                FinishGruntCombat(this);
+                return true;
             }
             if (atTarget) {
-                return 1;
+                return true;
             }
-            if (this->m_inCombat == false) {
-                return 1;
-            }
-            if (this->m_attackQueued != false) {
-                return 1;
-            }
-            this->m_busy = false;
-            this->m_attackWindupActive = false;
-            this->m_attackQueued = false;
-            this->m_inCombat = false;
-            ResetIdleAnimation(1, 0, 0);
-            return 1;
+            FinishGruntCombat(this);
+            return true;
         }
-        this->m_attackQueued = false;
-        return 1;
+        m_attackQueued = false;
+        return true;
     }
 
-    switch (this->m_aiState) {
+    switch (m_aiState) {
         case AISTATE_SEEK: {
-            if (g != NULL && this->m_inCombat == false && this->m_stamina >= STAMINA_FULL
-                && IsGruntAtSavedScreenPos(g)
-                && IsWithinReach(g->GetSpriteObject()->m_screenX, g->GetSpriteObject()->m_screenY)
-                       != 0) {
-                ATTACK_GRUNT(g);
+            if (enemy != NULL && m_inCombat == false && m_stamina >= STAMINA_FULL
+                && IsGruntAtSavedScreenPos(enemy)
+                && IsWithinReach(
+                    enemy->GetSpriteObject()->m_screenX,
+                    enemy->GetSpriteObject()->m_screenY
+                )) {
+                ATTACK_GRUNT(enemy);
                 break;
             }
-            if (g != NULL && static_cast<u32>(this->m_dwell) > 1000) {
-                if (GruntInRadius(g->GetPlayerIndex(), g->GetUnitIndex()) != 0) {
+            if (enemy != NULL && static_cast<u32>(m_dwell) > DWELL_SEEK_PATH_MS) {
+                if (GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
                     Coord targetTile;
-                    g->GetScreenTile(&targetTile);
-                    if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, m_arrivalFlags, 0, 0x20)) {
+                    enemy->GetScreenTile(&targetTile);
+                    if (MoveToTile(
+                            targetTile.m_x,
+                            targetTile.m_y,
+                            0,
+                            m_arrivalFlags,
+                            0,
+                            IDX(CELL_FLAG_BREAKABLE)
+                        )) {
                         SetEntrancePos(1, 1);
-                        Coord identity = {g->GetPlayerIndex(), g->GetUnitIndex()};
-                        m_arrivalCell = identity;
-                        this->m_aiState = AISTATE_CHASE;
-                        PLAY_VOICE_IF_VISIBLE(0x366);
+                        Coord targetId = {enemy->GetPlayerIndex(), enemy->GetUnitIndex()};
+                        m_arrivalCell = targetId;
+                        m_aiState = AISTATE_CHASE;
+                        PLAY_VOICE_IF_VISIBLE(VOICE_ENEMYDETECT);
                     }
                 }
-                this->m_dwell = 0;
+                m_dwell = 0;
                 break;
             }
-            if (this->m_idleVariantActive == false && this->m_hasExtent != false
-                && static_cast<u32>(this->m_dwell) > 3000) {
-                if (IsArrivalRerollPending() != 0) {
-                    CGameObject* base = m_object;
-                    SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(base, spanX, spanY, destination)
+            if (m_idleVariantActive == false && m_hasExtent != false
+                && static_cast<u32>(m_dwell) > DWELL_STUCK_RESET_MS) {
+                if (IsArrivalRerollPending()) {
+                    CGameObject* object = m_object;
+                    SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
                     if (static_cast<u32>(destination.m_x) < g_gameReg->GetTileGrid()->GetWidth()
                         && static_cast<u32>(destination.m_y)
                                < g_gameReg->GetTileGrid()->GetHeight()) {
                         MoveToTile(destination.m_x, destination.m_y, 0, m_arrivalFlags, 1, 0);
                     }
-                    i32 count = CoordCount();
-                    if (count != 0 && count > Max(spanX, spanY)) {
+                    i32 routeLength = CoordCount();
+                    if (routeLength != 0 && routeLength > Max(spanX, spanY)) {
                         SetEntrancePos(1, 1);
                     }
                 } else {
                     ResetArrivalReroll();
                 }
-                this->m_dwell = 0;
+                m_dwell = 0;
             }
             break;
         }
+
         case AISTATE_CHASE: {
-            CGrunt* slot = m_triggerMgr->UnitAt(this->m_arrivalCell.m_x, this->m_arrivalCell.m_y);
-            CGrunt* found = m_triggerMgr->FindNearestEnemy(this);
-            if (found == NULL || found == slot) {
-                if (slot == NULL || slot->IsEntranceCommitted() == false
-                    || GruntInRadius(slot->GetPlayerIndex(), slot->GetUnitIndex()) == 0) {
-                    this->m_aiState = AISTATE_SEEK;
+            CGrunt* target = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            CGrunt* nearest = m_triggerMgr->FindNearestEnemy(this);
+            if (nearest == NULL || nearest == target) {
+                if (target == NULL || target->IsEntranceCommitted() == false
+                    || !GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())) {
+                    m_aiState = AISTATE_SEEK;
                 } else {
                     MoveTo(
-                        slot->m_lastTilePx.m_x,
-                        slot->m_lastTilePx.m_y,
+                        target->m_lastTilePx.m_x,
+                        target->m_lastTilePx.m_y,
                         0,
-                        this->m_arrivalFlags,
+                        m_arrivalFlags,
                         0,
-                        0x20
+                        IDX(CELL_FLAG_BREAKABLE)
                     );
-                    if (this->m_inCombat == false && this->m_stamina >= STAMINA_FULL
+                    if (m_inCombat == false && m_stamina >= STAMINA_FULL
                         && IsWithinReach(
-                               slot->GetSpriteObject()->m_screenX,
-                               slot->GetSpriteObject()->m_screenY
-                           ) != 0
-                        && IsGruntAtSavedScreenPos(slot)) {
-                        ATTACK_GRUNT(slot);
-                        this->m_aiState = AISTATE_ATTACK;
+                            target->GetSpriteObject()->m_screenX,
+                            target->GetSpriteObject()->m_screenY
+                        )
+                        && IsGruntAtSavedScreenPos(target)) {
+                        ATTACK_GRUNT(target);
+                        m_aiState = AISTATE_ATTACK;
                     }
                 }
             } else {
@@ -173,30 +163,32 @@ i32 CGrunt::StepGauntletGruntBehavior() {
             }
             break;
         }
+
         case AISTATE_ATTACK: {
             if (m_inCombat == false) {
                 m_aiState = AISTATE_CHASE;
                 break;
             }
-            CGrunt* slot = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
-            if (slot != NULL && GruntInRadius(slot->GetPlayerIndex(), slot->GetUnitIndex()) != 0
-                && slot->IsEntranceCommitted() != false) {
+            CGrunt* target = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            if (target != NULL && GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())
+                && target->IsEntranceCommitted() != false) {
                 if (m_attackQueued != false || m_attackWindupActive != false
                     || m_stamina < STAMINA_FULL) {
                     break;
                 }
                 if (IsWithinReach(
-                        slot->GetSpriteObject()->m_screenX,
-                        slot->GetSpriteObject()->m_screenY
-                    ) != 0
-                    && IsGruntAtSavedScreenPos(slot)) {
-                    ATTACK_GRUNT(slot);
-                    break;
+                        target->GetSpriteObject()->m_screenX,
+                        target->GetSpriteObject()->m_screenY
+                    )
+                    && IsGruntAtSavedScreenPos(target)) {
+                    ATTACK_GRUNT(target);
+                } else {
+                    m_aiState = AISTATE_CHASE;
+                    PLAY_VOICE_IN_VIEW(VOICE_ENEMYDETECT);
                 }
-            }
-            if (slot != NULL) {
+            } else if (target != NULL) {
                 m_aiState = AISTATE_CHASE;
-                PLAY_VOICE_IN_VIEW(0x366);
+                PLAY_VOICE_IN_VIEW(VOICE_ENEMYDETECT);
             } else {
                 m_aiState = AISTATE_SEEK;
             }
@@ -204,23 +196,21 @@ i32 CGrunt::StepGauntletGruntBehavior() {
         }
     }
 
-    if (!this->CoordsEmpty()) {
-
-        Coord* cell = GetHeadCoord();
-
-        BrickzCell& gc = g_gameReg->GetTileGrid()->CellAtUnchecked(cell->m_x, cell->m_y);
-        if ((gc.m_flags & IDX(CELL_FLAG_BREAKABLE)) != 0) {
+    if (!CoordsEmpty()) {
+        Coord* step = GetHeadCoord();
+        BrickzCell& cell = g_gameReg->GetTileGrid()->CellAtUnchecked(step->m_x, step->m_y);
+        if ((cell.m_flags & IDX(CELL_FLAG_BREAKABLE)) != 0) {
             SetEntrancePos(1, 1);
-            if (!this->CoordsEmpty()) {
-                this->RecycleCoords();
+            if (!CoordsEmpty()) {
+                RecycleCoords();
             }
             g_gameReg->GetTriggerMgr()->UseEquippedToolAt(
                 m_playerIndex,
                 m_unitIndex,
-                cell->m_x * 0x20 + 0x10,
-                cell->m_y * 0x20 + 0x10
+                TileCenterPixel(step->m_x),
+                TileCenterPixel(step->m_y)
             );
         }
     }
-    return 1;
+    return true;
 }
