@@ -28,18 +28,18 @@ public:
 
     i32 Update();
 
-    double m_moveSpeed;
+    double m_speed;
 
-    double m_subX;
-    double m_subY;
+    double m_posX;
+    double m_posY;
     i32 m_stepDirX;
     i32 m_stepDirY;
     Coord m_target;
-    b32 m_explodeLatch;
+    b32 m_isEnding;
     b32 m_fallLatch;
 
-    ClockInterval m_explodeTiming;
-    double m_moveDelta;
+    ClockInterval m_lifeTimer;
+    double m_overshoot;
 };
 
 #endif // GRUNTZ_GRUNTZ_ROLLINGBALL_H

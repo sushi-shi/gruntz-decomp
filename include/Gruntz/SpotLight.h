@@ -33,9 +33,8 @@ public:
 
     virtual void FireActivation(i32 id) OVERRIDE;
 
-    i32 Tick();
-
-    i32 Update();
+    i32 UpdateSwinging();
+    i32 UpdateHolding();
 
     double m_orbitAngularVelocity;
     DoubleVector2 m_position;

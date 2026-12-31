@@ -67,7 +67,8 @@ CStaticHazard::CStaticHazard(CGameObject* obj)
 
     SWITCH_HAZARD_ANIMATION("LEVEL_STATICHAZARDIDLE")
 
-    SNAP_OBJECT_TO_TILE_CENTER(m_object) m_object->SetSortKey(0);
+    SNAP_OBJECT_TO_TILE_CENTER(m_object);
+    m_object->SetSortKey(0);
     m_tileCol = m_object->m_screenX >> TILE_SHIFT_PX;
     m_tileRow = m_object->m_screenY >> TILE_SHIFT_PX;
     m_object->SetHealth(0);

@@ -36,8 +36,8 @@ public:
     double m_posY;
     double m_dirX;
     double m_dirY;
-    Coord m_tilePosition;
-    double m_stepMag;
+    Coord m_target;
+    double m_overshoot;
 };
 
 #endif // GRUNTZ_CKITCHENSLIME_H

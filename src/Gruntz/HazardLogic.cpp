@@ -111,7 +111,7 @@ CRollingBall::CRollingBall(CGameObject* obj)
     SET_ANIMATION_ACT("A");
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
 
-    SNAP_OBJECT_TO_TILE_CENTER_DOUBLE_POS(m_object, snapX, snapY, m_subX, m_subY)
+    SNAP_OBJECT_TO_TILE_CENTER_DOUBLE_POS(m_object, snapX, snapY, m_posX, m_posY)
     m_object->SetSortKey(SORTKEY_ROLLING_BALL_BASE + snapY);
     CImageSet* frameSet = m_wwdObject->GetImageSet();
     if (frameSet != NULL) {
@@ -144,13 +144,13 @@ CRollingBall::CRollingBall(CGameObject* obj)
         && m_object->GetSmarts() != 1) {
         timePerTile += 1000;
     }
-    m_explodeTiming.Start(m_object->GetPoints());
+    m_lifeTimer.Start(m_object->GetPoints());
     m_target.Set(snapX, snapY);
-    m_explodeLatch = false;
+    m_isEnding = false;
     m_fallLatch = false;
-    m_moveSpeed = 32.0 / static_cast<double>(static_cast<u32>(timePerTile));
+    m_speed = 32.0 / static_cast<double>(static_cast<u32>(timePerTile));
     CLEAR_OBJECT_AREA
-    m_moveDelta = 0.0;
+    m_overshoot = 0.0;
 }
 
 RVA_DYNINIT(0x000afd40, 0xa, CActRegPool<CRollingBall>::s_table)
@@ -180,12 +180,12 @@ i32 CRollingBall::Update() {
         anim->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         return 0;
     }
-    if (m_explodeLatch != false) {
+    if (m_isEnding != false) {
         return 0;
     }
 
     if (m_object->GetPoints() > 0) {
-        if (m_explodeTiming.Expired()) {
+        if (m_lifeTimer.Expired()) {
             anim->SetImageSetByName("LEVEL_ROLLINGBALL_EXPLOSION");
             SwitchAnimationByName("LEVEL_ROLLINGBALLEXPLOSION", 0);
             CMapMgr* map = g_gameReg->GetTileGrid();
@@ -194,14 +194,12 @@ i32 CRollingBall::Update() {
             if (static_cast<u32>(tileX) < map->m_width && static_cast<u32>(tileY) < map->m_height) {
                 map->CellFlagsAtUnchecked(tileX, tileY) &= 0xefffffff;
             }
-            m_explodeLatch = true;
+            m_isEnding = true;
         }
     }
 
     if (m_fallLatch == false) {
-        i32 screenY = m_object->m_screenY;
-        i32 screenX = m_object->m_screenX;
-        if (::PtInRect(g_gameReg->GetViewBounds(), screenX, screenY)) {
+        if (::PtInRect(g_gameReg->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
             g_gameReg->GetTriggerMgr()->m_rollingballWanted = true;
         }
         i32 playerIndex;
@@ -280,12 +278,12 @@ i32 CRollingBall::Update() {
                     SetImageSetByName(imageSet);
                     SwitchAnimationByName(animation, 0);
                     if (collision != TILEKIND_DEATH) {
-                        m_explodeLatch = true;
+                        m_isEnding = true;
                         return 0;
                     }
                     DWORD timePerTile =
                         g_buteMgr.GetDword("Hazardz", "RollingBallTimePerTile", 1000);
-                    m_moveSpeed = 16.0 / static_cast<double>(timePerTile);
+                    m_speed = 16.0 / static_cast<double>(timePerTile);
 
                     CMapMgr* grid = g_gameReg->GetTileGrid();
                     i32 ballTileY = m_object->m_screenY >> TILE_SHIFT_PX;
@@ -335,7 +333,7 @@ i32 CRollingBall::Update() {
                             m_target.m_y += TILE_HALF_PX;
                             break;
                         default:
-                            m_explodeLatch = true;
+                            m_isEnding = true;
                             return 0;
                     }
                     break;
@@ -354,7 +352,7 @@ i32 CRollingBall::Update() {
                             SwitchAnimationByName("LEVEL_ROLLINGBALLSINKHOLE", 0);
                             break;
                     }
-                    m_explodeLatch = true;
+                    m_isEnding = true;
                     return 0;
                 }
 
@@ -375,14 +373,14 @@ i32 CRollingBall::Update() {
                             "GAME_WATER"
                         );
                     }
-                    m_explodeLatch = true;
+                    m_isEnding = true;
                     return 0;
                 }
 
                 default: {
                     SetImageSetByName("LEVEL_ROLLINGBALL_EXPLOSION");
                     SwitchAnimationByName("LEVEL_ROLLINGBALLEXPLOSION", 0);
-                    m_explodeLatch = true;
+                    m_isEnding = true;
                     return 0;
                 }
             }
@@ -411,11 +409,11 @@ i32 CRollingBall::Update() {
         }
 
         CWwdSpriteObject* object = m_object;
-        m_subX = 0.0;
-        m_subY = 0.0;
+        m_posX = 0.0;
+        m_posY = 0.0;
         switch (static_cast<CardinalDir>(object->m_direction)) {
             case CARDINAL_NORTH: {
-                m_subY = -m_moveDelta;
+                m_posY = -m_overshoot;
                 m_stepDirX = 0;
                 m_stepDirY = -1;
                 Coord step;
@@ -427,7 +425,7 @@ i32 CRollingBall::Update() {
                 break;
             }
             case CARDINAL_EAST: {
-                m_subX = m_moveDelta;
+                m_posX = m_overshoot;
                 m_stepDirX = 1;
                 m_stepDirY = 0;
                 Coord step;
@@ -439,7 +437,7 @@ i32 CRollingBall::Update() {
                 break;
             }
             case CARDINAL_WEST: {
-                m_subX = -m_moveDelta;
+                m_posX = -m_overshoot;
                 m_stepDirX = -1;
                 m_stepDirY = 0;
                 Coord step;
@@ -451,7 +449,7 @@ i32 CRollingBall::Update() {
                 break;
             }
             default: {
-                m_subY = m_moveDelta;
+                m_posY = m_overshoot;
                 m_stepDirX = 0;
                 m_stepDirY = 1;
                 Coord step;
@@ -464,9 +462,9 @@ i32 CRollingBall::Update() {
             }
         }
 
-        m_subX += m_object->m_screenX;
-        m_subY += m_object->m_screenY;
-        m_moveDelta = 0.0;
+        m_posX += m_object->m_screenX;
+        m_posY += m_object->m_screenY;
+        m_overshoot = 0.0;
         CMapMgr* grid = g_gameReg->GetTileGrid();
         i32 targetTileX = m_target.m_x >> TILE_SHIFT_PX;
         i32 targetTileY = m_target.m_y >> TILE_SHIFT_PX;
@@ -476,47 +474,39 @@ i32 CRollingBall::Update() {
         }
     }
 
-    double step = static_cast<double>(g_frameDelta) * m_moveSpeed;
+    double step = static_cast<double>(g_frameDelta) * m_speed;
     i32 newX;
     if (m_stepDirX > 0) {
-        double v = step + m_subX;
-        m_subX = v;
-        newX = static_cast<i32>(floor(v));
-        m_moveDelta = fabs(static_cast<double>(newX) - static_cast<double>(m_target.m_x));
+        newX = static_cast<i32>(floor(m_posX += step));
+        m_overshoot = fabs(static_cast<double>(newX) - static_cast<double>(m_target.m_x));
         if (newX > m_target.m_x) {
             newX = m_target.m_x;
         }
     } else if (m_stepDirX < 0) {
-        double v = m_subX - step;
-        m_subX = v;
-        newX = static_cast<i32>(ceil(v));
-        m_moveDelta = fabs(static_cast<double>(newX) - static_cast<double>(m_target.m_x));
+        newX = static_cast<i32>(ceil(m_posX -= step));
+        m_overshoot = fabs(static_cast<double>(newX) - static_cast<double>(m_target.m_x));
         if (newX < m_target.m_x) {
             newX = m_target.m_x;
         }
     } else {
-        newX = static_cast<i32>(floor(m_subX));
+        newX = static_cast<i32>(floor(m_posX));
     }
 
     i32 newY;
     if (m_stepDirY > 0) {
-        double v = step + m_subY;
-        m_subY = v;
-        newY = static_cast<i32>(floor(v));
-        m_moveDelta = fabs(static_cast<double>(newY) - static_cast<double>(m_target.m_y));
+        newY = static_cast<i32>(floor(m_posY += step));
+        m_overshoot = fabs(static_cast<double>(newY) - static_cast<double>(m_target.m_y));
         if (newY > m_target.m_y) {
             newY = m_target.m_y;
         }
     } else if (m_stepDirY < 0) {
-        double v = m_subY - step;
-        m_subY = v;
-        newY = static_cast<i32>(ceil(v));
-        m_moveDelta = fabs(static_cast<double>(newY) - static_cast<double>(m_target.m_y));
+        newY = static_cast<i32>(ceil(m_posY -= step));
+        m_overshoot = fabs(static_cast<double>(newY) - static_cast<double>(m_target.m_y));
         if (newY < m_target.m_y) {
             newY = m_target.m_y;
         }
     } else {
-        newY = static_cast<i32>(floor(m_subY));
+        newY = static_cast<i32>(floor(m_posY));
     }
 
     SET_SCREEN_POS(m_object, newX, newY);
@@ -533,30 +523,30 @@ b32 CRollingBall::SerializeDispatch(
 ) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
 
-    m_explodeTiming.Serialize(ar, mode, typeId, object);
+    m_lifeTimer.Serialize(ar, mode, typeId, object);
 
     switch (mode) {
         case SERIAL_SAVE:
-            ar->Write(&m_moveSpeed, sizeof(m_moveSpeed));
-            ar->Write(&m_subX, sizeof(m_subX));
-            ar->Write(&m_subY, sizeof(m_subY));
+            ar->Write(&m_speed, sizeof(m_speed));
+            ar->Write(&m_posX, sizeof(m_posX));
+            ar->Write(&m_posY, sizeof(m_posY));
             ar->Write(&m_stepDirX, sizeof(m_stepDirX));
             ar->Write(&m_stepDirY, sizeof(m_stepDirY));
             ar->Write(&m_target, sizeof(m_target));
-            ar->Write(&m_explodeLatch, sizeof(m_explodeLatch));
+            ar->Write(&m_isEnding, sizeof(m_isEnding));
             ar->Write(&m_fallLatch, sizeof(m_fallLatch));
-            ar->Write(&m_moveDelta, sizeof(m_moveDelta));
+            ar->Write(&m_overshoot, sizeof(m_overshoot));
             break;
         case SERIAL_LOAD:
-            ar->Read(&m_moveSpeed, sizeof(m_moveSpeed));
-            ar->Read(&m_subX, sizeof(m_subX));
-            ar->Read(&m_subY, sizeof(m_subY));
+            ar->Read(&m_speed, sizeof(m_speed));
+            ar->Read(&m_posX, sizeof(m_posX));
+            ar->Read(&m_posY, sizeof(m_posY));
             ar->Read(&m_stepDirX, sizeof(m_stepDirX));
             ar->Read(&m_stepDirY, sizeof(m_stepDirY));
             ar->Read(&m_target, sizeof(m_target));
-            ar->Read(&m_explodeLatch, sizeof(m_explodeLatch));
+            ar->Read(&m_isEnding, sizeof(m_isEnding));
             ar->Read(&m_fallLatch, sizeof(m_fallLatch));
-            ar->Read(&m_moveDelta, sizeof(m_moveDelta));
+            ar->Read(&m_overshoot, sizeof(m_overshoot));
             break;
     }
     return true;
@@ -626,14 +616,14 @@ void CSpotLight::FireActivation(i32 id) {
 RVA(0x000b1790, 0x2ac)
 void RegisterSpotLightActions() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CSpotLight>::s_table[id] = static_cast<CActHandler>(&CSpotLight::Tick);
+    CActRegPool<CSpotLight>::s_table[id] = static_cast<CActHandler>(&CSpotLight::UpdateSwinging);
 
     ACT_NAME_ID(id2, "B")
-    CActRegPool<CSpotLight>::s_table[id2] = static_cast<CActHandler>(&CSpotLight::Update);
+    CActRegPool<CSpotLight>::s_table[id2] = static_cast<CActHandler>(&CSpotLight::UpdateHolding);
 }
 
 RVA(0x000b1af0, 0x318)
-i32 CSpotLight::Tick() {
+i32 CSpotLight::UpdateSwinging() {
     if (g_gameReg->GetEasyMode() == false || g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
         CGrunt* grunt = g_gameReg->GetTriggerMgr()->FindGruntInArea(
             m_object->m_screenX,
@@ -693,7 +683,7 @@ i32 CSpotLight::Tick() {
 }
 
 RVA(0x000b1ee0, 0x11d)
-i32 CSpotLight::Update() {
+i32 CSpotLight::UpdateHolding() {
     if (m_object->GetScore() == SPOTLIGHT_OF_UFO) {
         double c = cos(m_orbitAngle);
         double s = sin(m_orbitAngle);
@@ -795,8 +785,8 @@ CKitchenSlime::CKitchenSlime(CGameObject* obj)
 
     SNAP_OBJECT_TO_TILE_CENTER_DOUBLE_POS(m_object, snapX, snapY, m_posX, m_posY)
     m_object->SetSortKey(SORTKEY_KITCHEN_SLIME);
-    m_tilePosition.m_y = snapY;
-    m_tilePosition.m_x = snapX;
+    m_target.m_y = snapY;
+    m_target.m_x = snapX;
 
     m_object->SetSpeedX((m_object->m_speedX << TILE_SHIFT_PX) + TILE_HALF_PX);
     m_object->SetSpeedY((m_object->m_speedY << TILE_SHIFT_PX) + TILE_HALF_PX);
@@ -831,7 +821,7 @@ CKitchenSlime::CKitchenSlime(CGameObject* obj)
         }
     }
 
-    m_stepMag = 0.0;
+    m_overshoot = 0.0;
     if (StartNextTile() == false) {
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
     }
@@ -880,7 +870,7 @@ i32 CKitchenSlime::Tick() {
         }
     }
 
-    if (IsObjectAt(m_object, m_tilePosition) && StartNextTile() == false) {
+    if (IsObjectAt(m_object, m_target) && StartNextTile() == false) {
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         return 0;
     }
@@ -890,13 +880,13 @@ i32 CKitchenSlime::Tick() {
     i32 newX;
     if (m_dirX > 0.0) {
         newX = static_cast<i32>(floor(m_posX += step));
-        m_stepMag = fabs(m_posX - m_tilePosition.m_x);
-        CLAMP_UPPER_INPLACE(newX, m_tilePosition.m_x);
+        m_overshoot = fabs(m_posX - m_target.m_x);
+        CLAMP_UPPER_INPLACE(newX, m_target.m_x);
     } else if (m_dirX < 0.0) {
         newX = static_cast<i32>(ceil(m_posX -= step));
-        m_stepMag = fabs(m_posX - m_tilePosition.m_x);
-        if (newX < m_tilePosition.m_x) {
-            newX = m_tilePosition.m_x;
+        m_overshoot = fabs(m_posX - m_target.m_x);
+        if (newX < m_target.m_x) {
+            newX = m_target.m_x;
         }
     } else {
         newX = static_cast<i32>(floor(m_posX));
@@ -905,13 +895,13 @@ i32 CKitchenSlime::Tick() {
     i32 newY;
     if (m_dirY > 0.0) {
         newY = static_cast<i32>(floor(m_posY += step));
-        m_stepMag = fabs(m_posY - m_tilePosition.m_y);
-        CLAMP_UPPER_INPLACE(newY, m_tilePosition.m_y);
+        m_overshoot = fabs(m_posY - m_target.m_y);
+        CLAMP_UPPER_INPLACE(newY, m_target.m_y);
     } else if (m_dirY < 0.0) {
         newY = static_cast<i32>(ceil(m_posY -= step));
-        m_stepMag = fabs(m_posY - m_tilePosition.m_y);
-        if (newY < m_tilePosition.m_y) {
-            newY = m_tilePosition.m_y;
+        m_overshoot = fabs(m_posY - m_target.m_y);
+        if (newY < m_target.m_y) {
+            newY = m_target.m_y;
         }
     } else {
         newY = static_cast<i32>(floor(m_posY));
@@ -935,8 +925,8 @@ b32 CKitchenSlime::SerializeDispatch(
             stream->Write(&m_posY, sizeof(m_posY));
             stream->Write(&m_dirX, sizeof(m_dirX));
             stream->Write(&m_dirY, sizeof(m_dirY));
-            stream->Write(&m_tilePosition, sizeof(m_tilePosition));
-            stream->Write(&m_stepMag, sizeof(m_stepMag));
+            stream->Write(&m_target, sizeof(m_target));
+            stream->Write(&m_overshoot, sizeof(m_overshoot));
             break;
         case SERIAL_LOAD:
             stream->Read(&m_speed, sizeof(m_speed));
@@ -944,8 +934,8 @@ b32 CKitchenSlime::SerializeDispatch(
             stream->Read(&m_posY, sizeof(m_posY));
             stream->Read(&m_dirX, sizeof(m_dirX));
             stream->Read(&m_dirY, sizeof(m_dirY));
-            stream->Read(&m_tilePosition, sizeof(m_tilePosition));
-            stream->Read(&m_stepMag, sizeof(m_stepMag));
+            stream->Read(&m_target, sizeof(m_target));
+            stream->Read(&m_overshoot, sizeof(m_overshoot));
             break;
     }
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(stream, mode, typeId, object)
@@ -963,25 +953,25 @@ b32 CKitchenSlime::StartNextTile() {
         switch (static_cast<CardinalDir>(m_object->GetSmarts())) {
             case CARDINAL_NORTH: {
                 Coord step;
-                step.Set(m_tilePosition.m_x, m_tilePosition.m_y - TILE_SIZE_PX);
+                step.Set(m_target.m_x, m_target.m_y - TILE_SIZE_PX);
                 tile = step;
                 break;
             }
             case CARDINAL_EAST: {
                 Coord step;
-                step.Set(m_tilePosition.m_x + TILE_SIZE_PX, m_tilePosition.m_y);
+                step.Set(m_target.m_x + TILE_SIZE_PX, m_target.m_y);
                 tile = step;
                 break;
             }
             case CARDINAL_SOUTH: {
                 Coord step;
-                step.Set(m_tilePosition.m_x, m_tilePosition.m_y + TILE_SIZE_PX);
+                step.Set(m_target.m_x, m_target.m_y + TILE_SIZE_PX);
                 tile = step;
                 break;
             }
             case CARDINAL_WEST: {
                 Coord step;
-                step.Set(m_tilePosition.m_x - TILE_SIZE_PX, m_tilePosition.m_y);
+                step.Set(m_target.m_x - TILE_SIZE_PX, m_target.m_y);
                 tile = step;
                 break;
             }
@@ -1021,7 +1011,7 @@ b32 CKitchenSlime::StartNextTile() {
         case CARDINAL_NORTH:
             m_dirX = 0.0;
             m_dirY = -1.0;
-            m_posY = -m_stepMag;
+            m_posY = -m_overshoot;
             if (changed != false) {
                 m_wwdObject->SetImageSetByName("LEVEL_KITCHENSLIME_NORTH");
             }
@@ -1029,7 +1019,7 @@ b32 CKitchenSlime::StartNextTile() {
         case CARDINAL_EAST:
             m_dirX = 1.0;
             m_dirY = 0.0;
-            m_posX = m_stepMag;
+            m_posX = m_overshoot;
             if (changed != false) {
                 m_wwdObject->SetImageSetByName("LEVEL_KITCHENSLIME_EAST");
             }
@@ -1037,7 +1027,7 @@ b32 CKitchenSlime::StartNextTile() {
         case CARDINAL_SOUTH:
             m_dirX = 0.0;
             m_dirY = 1.0;
-            m_posY = m_stepMag;
+            m_posY = m_overshoot;
             if (changed != false) {
                 m_wwdObject->SetImageSetByName("LEVEL_KITCHENSLIME_SOUTH");
             }
@@ -1045,7 +1035,7 @@ b32 CKitchenSlime::StartNextTile() {
         case CARDINAL_WEST:
             m_dirX = -1.0;
             m_dirY = 0.0;
-            m_posX = -m_stepMag;
+            m_posX = -m_overshoot;
             if (changed != false) {
                 m_wwdObject->SetImageSetByName("LEVEL_KITCHENSLIME_WEST");
             }
@@ -1060,13 +1050,13 @@ b32 CKitchenSlime::StartNextTile() {
         timePerTile = g_buteMgr.GetDword("Hazardz", "KitchenSlimeTimePerTile", 1000);
     }
 
-    m_tilePosition = tile;
+    m_target = tile;
     m_speed = 32.0 / static_cast<double>(timePerTile);
 
     if (changed != false) {
         m_wwdObject->SetImageFrame(1);
     }
-    m_stepMag = 0.0;
+    m_overshoot = 0.0;
     return true;
 }
 
