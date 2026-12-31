@@ -18,10 +18,10 @@ key	rva	name	decorated	linkage	storage	size	copies	unit	file	headers	defined	dec
 0x0022b738	0x0022b738	g_battlezWandUseChanceDenominator	?g_battlezWandUseChanceDenominator@@3HA	extern	.bss	4	1	battlezmapconfig	src/Gruntz/BattlezMapConfig.cpp	include/Gruntz/BattlezMapConfig.h	1	1		1	ok	out of place	agrees	30e26e379b7d	pending	
 0x0022b73c	0x0022b73c	s_gruntDirSpare	_s_gruntDirSpare$S	file static	.bss	36	1	battlezmapconfig	src/Gruntz/BattlezMapConfig.cpp		1	0		0	ok	not judged: the unit's object does not define it	retail-only	6ca1af3b591f	pending	
 0x0022b7ec	0x0022b7ec	g_battlezRoutePassableMask	?g_battlezRoutePassableMask@@3HA	extern	.bss	4	1	battlezunitstep	src/Gruntz/BattlezUnitStep.cpp		1	0		1	ok	fits	agrees	666142da8983	pending	
-0x0021aeb0	0x0021aeb0	s_bf_P	_s_bf_P$S	file static	.data	72	1	blowfish	src/Crypto/Blowfish.cpp		1	0		1	ok		agrees	afd36dc49d0e	pending	
-0x0021aef8	0x0021aef8	s_bf_S	_s_bf_S$S	file static	.data	4096	1	blowfish	src/Crypto/Blowfish.cpp		1	0		1	ok		agrees	4791b5172c17	pending	
-0x0021bef8	0x0021bef8	s_bf_P_Orig	_s_bf_P_Orig$S	file static	.data	72	1	blowfish	src/Crypto/Blowfish.cpp		1	0		1	ok		agrees	0f01602ef7b3	pending	
-0x0021bf40	0x0021bf40	s_bf_S_Orig	_s_bf_S_Orig$S	file static	.data	4096	1	blowfish	src/Crypto/Blowfish.cpp		1	0		1	ok		agrees	bdddcf133e9e	pending	
+0x0021aeb0	0x0021aeb0	s_bf_P	_s_bf_P$S	file static	.data	72	1	blowfish	src/CryptMgr/Blowfish.cpp		1	0		1	ok		agrees	afd36dc49d0e	pending	
+0x0021aef8	0x0021aef8	s_bf_S	_s_bf_S$S	file static	.data	4096	1	blowfish	src/CryptMgr/Blowfish.cpp		1	0		1	ok		agrees	4791b5172c17	pending	
+0x0021bef8	0x0021bef8	s_bf_P_Orig	_s_bf_P_Orig$S	file static	.data	72	1	blowfish	src/CryptMgr/Blowfish.cpp		1	0		1	ok		agrees	0f01602ef7b3	pending	
+0x0021bf40	0x0021bf40	s_bf_S_Orig	_s_bf_S_Orig$S	file static	.data	4096	1	blowfish	src/CryptMgr/Blowfish.cpp		1	0		1	ok		agrees	bdddcf133e9e	pending	
 0x001e8fe8	0x001e8fe8	g_bootyLetterCoords	?g_bootyLetterCoords@@3PBUCoord@@B	extern	.rdata	128	1	bootystateactivate	src/Gruntz/BootyStateActivate.cpp	include/Gruntz/BootyMessages.h	1	1		1	ok		agrees	8a2c0284e1a1	pending	
 0x001e9068	0x001e9068	g_bootyWarpLetterX	?g_bootyWarpLetterX@@3PBHB	extern	.rdata	16	1	bootystateactivate	src/Gruntz/BootyStateActivate.cpp	include/Gruntz/BootyWalkAnim.h	1	1		1	ok		agrees	f7753d885d2f	pending	
 0x001e9078	0x001e9078	g_bootyCursePos	?g_bootyCursePos@@3PBUCoord@@B	extern	.rdata	32	1	bootystateactivate	src/Gruntz/BootyStateActivate.cpp	include/Gruntz/BootyWalkAnim.h	1	1		1	ok		agrees	71079331f6fa	pending	
@@ -51,14 +51,14 @@ key	rva	name	decorated	linkage	storage	size	copies	unit	file	headers	defined	dec
 0x0022af10	0x0022af10	g_bootyCheatMessagesLoaded	?g_bootyCheatMessagesLoaded@@3HA	extern	.bss	4	1	bootystateactivate	src/Gruntz/BootyStateActivate.cpp	include/Gruntz/BootyCheatState.h	1	1		1	ok	fits	agrees	1eee9f1fc4fc	pending	
 0x002bf620	0x002bf620	g_buteTree	?g_buteTree@@3V?$zSymTab@H@@A	extern	.bss	44	1	buteglobals	src/Gruntz/LogicEventDispatch.cpp	include/Gruntz/ActRegistry.h	1	1		1	ok	fits	agrees	305892577d56	pending	
 0x002bf650	0x002bf650	g_typeColl	?g_typeColl@@3V?$zDArray@VCString@@@@A	extern	.bss	36	1	buteglobals	src/Gruntz/LogicEventDispatch.cpp	include/Gruntz/TypeKeyColl.h	1	1		19	ok	fits	agrees	2a21a96a0420	pending	
-0x0021cf40	0x0021cf40	ClassMap	_ClassMap$S	file static	.data	512	1	butemgr	src/Bute/ButeMgr.cpp		1	0		1	ok		agrees	2cfad28b997f	pending	
-0x0021d140	0x0021d140	TransTable	_TransTable$S	file static	.data	28518	1	butemgr	src/Bute/ButeMgr.cpp		1	0		1	ok		agrees	8b49a999309f	pending	
-0x002bf678	0x002bf678	CButeMgr::ScanTok()::Pos	_?Pos@?1??ScanTok@CButeMgr@@AAE_NXZ@4FA$S	function static	.bss	2	1	butemgr	src/Bute/ButeMgr.cpp		1	0		1	ok	fits	agrees	359961be8162	pending	
-0x002bf690	0x002bf690	CButeMgr::GetPoint()::defVal	_?defVal@?1??GetPoint@CButeMgr@@QAEAAVCPoint@@PBD0@Z@4V3@A$S	function static	.bss	8	1	butemgr	src/Bute/ButeMgr.cpp		1	0		1	ok	fits	agrees	53663154cb3f	pending	
-0x002bf698	0x002bf698	CButeMgr::GetString()::defVal	_?defVal@?1??GetString@CButeMgr@@QAEAAVCString@@PBD0@Z@4V3@A$S	function static	.bss	4	1	butemgr	src/Bute/ButeMgr.cpp		1	0		1	ok	fits	agrees	87df6a0f3661	pending	
-0x002bf6a0	0x002bf6a0	CButeMgr::GetVector()::defVal	_?defVal@?1??GetVector@CButeMgr@@QAEAAVCAVector@@PBD0@Z@4V3@A$S	function static	.bss	24	1	butemgr	src/Bute/ButeMgr.cpp		1	0		1	ok	fits	agrees	d583f78d3655	pending	
-0x002bf6c0	0x002bf6c0	CButeMgr::GetRange()::defVal	_?defVal@?1??GetRange@CButeMgr@@QAEAAVCARange@@PBD0@Z@4V3@A$S	function static	.bss	16	1	butemgr	src/Bute/ButeMgr.cpp		1	0		1	ok	fits	agrees	d3f22b7cc912	pending	
-0x002bf6d0	0x002bf6d0	CButeMgr::GetRect()::defVal	_?defVal@?1??GetRect@CButeMgr@@QAEAAVCRect@@PBD0@Z@4V3@A$S	function static	.bss	16	1	butemgr	src/Bute/ButeMgr.cpp		1	0		1	ok	fits	agrees	a79b2c73956b	pending	
+0x0021cf40	0x0021cf40	ClassMap	_ClassMap$S	file static	.data	512	1	butemgr	src/ButeMgr/ButeMgr.cpp		1	0		1	ok		agrees	2cfad28b997f	pending	
+0x0021d140	0x0021d140	TransTable	_TransTable$S	file static	.data	28518	1	butemgr	src/ButeMgr/ButeMgr.cpp		1	0		1	ok		agrees	8b49a999309f	pending	
+0x002bf678	0x002bf678	CButeMgr::ScanTok()::Pos	_?Pos@?1??ScanTok@CButeMgr@@AAE_NXZ@4FA$S	function static	.bss	2	1	butemgr	src/ButeMgr/ButeMgr.cpp		1	0		1	ok	fits	agrees	359961be8162	pending	
+0x002bf690	0x002bf690	CButeMgr::GetPoint()::defVal	_?defVal@?1??GetPoint@CButeMgr@@QAEAAVCPoint@@PBD0@Z@4V3@A$S	function static	.bss	8	1	butemgr	src/ButeMgr/ButeMgr.cpp		1	0		1	ok	fits	agrees	53663154cb3f	pending	
+0x002bf698	0x002bf698	CButeMgr::GetString()::defVal	_?defVal@?1??GetString@CButeMgr@@QAEAAVCString@@PBD0@Z@4V3@A$S	function static	.bss	4	1	butemgr	src/ButeMgr/ButeMgr.cpp		1	0		1	ok	fits	agrees	87df6a0f3661	pending	
+0x002bf6a0	0x002bf6a0	CButeMgr::GetVector()::defVal	_?defVal@?1??GetVector@CButeMgr@@QAEAAVCAVector@@PBD0@Z@4V3@A$S	function static	.bss	24	1	butemgr	src/ButeMgr/ButeMgr.cpp		1	0		1	ok	fits	agrees	d583f78d3655	pending	
+0x002bf6c0	0x002bf6c0	CButeMgr::GetRange()::defVal	_?defVal@?1??GetRange@CButeMgr@@QAEAAVCARange@@PBD0@Z@4V3@A$S	function static	.bss	16	1	butemgr	src/ButeMgr/ButeMgr.cpp		1	0		1	ok	fits	agrees	d3f22b7cc912	pending	
+0x002bf6d0	0x002bf6d0	CButeMgr::GetRect()::defVal	_?defVal@?1??GetRect@CButeMgr@@QAEAAVCRect@@PBD0@Z@4V3@A$S	function static	.bss	16	1	butemgr	src/ButeMgr/ButeMgr.cpp		1	0		1	ok	fits	agrees	a79b2c73956b	pending	
 0x0020c838	0x0020c838	g_cheatWaWa	?g_cheatWaWa@@3PADA	extern	.data	20	1	cheatmgr	src/Gruntz/CheatMgr.cpp		1	0		1	ok		agrees	89774ffc6c01	pending	
 0x0020c84c	0x0020c84c	g_cheatWildWacky	?g_cheatWildWacky@@3PADA	extern	.data	16	1	cheatmgr	src/Gruntz/CheatMgr.cpp		1	0		1	ok		agrees	b82ee45d8e3b	pending	
 0x0020c85c	0x0020c85c	g_cheatBuild	?g_cheatBuild@@3PADA	extern	.data	12	1	cheatmgr	src/Gruntz/CheatMgr.cpp		1	0		1	ok		agrees	a09bf5bcd795	pending	
@@ -139,7 +139,7 @@ key	rva	name	decorated	linkage	storage	size	copies	unit	file	headers	defined	dec
 0x00229d00	0x00229d00	g_battlezLastMaxGruntz	?g_battlezLastMaxGruntz@@3PAHA	extern	.bss	16	1	dialogs	src/Gruntz/Dialogs.cpp		1	0		1	ok	out of place	agrees	2890b97b3c62	pending	
 0x00229d10	0x00229d10	g_savedDlgWndProc	?g_savedDlgWndProc@@3P6GJPAUHWND__@@IIJ@ZA	extern	.bss	4	1	dialogs	src/Gruntz/Dialogs.cpp		1	0		1	ok	out of place	agrees	de6dfd78dc7a	pending	
 0x00229d14	0x00229d14	g_battlezResetOptions	?g_battlezResetOptions@@3HA	extern	.bss	4	1	dialogs	src/Gruntz/Dialogs.cpp		1	0		1	ok	fits	agrees	555e2a1c1d15	pending	
-0x002bf6e0	0x002bf6e0	CDibMgr::s_hInst	?s_hInst@CDibMgr@@0PAUHINSTANCE__@@A	class static	.bss	4	1	dibmgr	src/Image/DibMgr.cpp	include/Image/DibMgr.h	1	1		2	ok	not judged: the only judged global of its unit	agrees	c1404bfd6225	pending	
+0x002bf6e0	0x002bf6e0	CDibMgr::s_hInst	?s_hInst@CDibMgr@@0PAUHINSTANCE__@@A	class static	.bss	4	1	dibmgr	src/DibMgr/DibMgr.cpp	include/DibMgr/DibMgr.h	1	1		2	ok	not judged: the only judged global of its unit	agrees	c1404bfd6225	pending	
 0x00253aa4	0x00253aa4	g_dinputLogEnabled	?g_dinputLogEnabled@@3HA	extern	.bss	4	1	dinmgr2error	src/DinMgr2/DinMgr2ReportError.cpp		1	0		1	ok	fits	agrees	fba0f09a38b2	pending	
 0x00253aa8	0x00253aa8	g_dinputMsgBoxEnabled	?g_dinputMsgBoxEnabled@@3HA	extern	.bss	4	1	dinmgr2error	src/DinMgr2/DinMgr2ReportError.cpp		1	0		1	ok	fits	agrees	cceecd14ad25	pending	
 0x00253aac	0x00253aac	g_dinputBeepEnabled	?g_dinputBeepEnabled@@3HA	extern	.bss	4	1	dinmgr2error	src/DinMgr2/DinMgr2ReportError.cpp		1	0		1	ok	out of place	agrees	4cf9bedb0d4e	pending	
@@ -262,7 +262,7 @@ GruntBehavior.cpp:s_normalgruntDeath		s_normalgruntDeath	_s_normalgruntDeath$S	f
 0x002452d0	0x002452d0	g_debugGruntTool	?g_debugGruntTool@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/GruntzDebugDialog.h	1	1		1	ok	out of place	agrees	34b7018a16cb	pending	
 0x002452d4	0x002452d4	g_debugGruntColor	?g_debugGruntColor@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/GruntzDebugDialog.h	1	1		1	ok	out of place	agrees	352e9bc7ade1	pending	
 0x002452d8	0x002452d8	g_msgScratch	?g_msgScratch@@3PADA	extern	.bss	256	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/GruntzMgr.h	1	1		1	ok	out of place	agrees	a7fab91bee66	pending	
-0x002453d8	0x002453d8	g_buteMgr	?g_buteMgr@@3VCButeMgr@@A	extern	.bss	272	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Bute/ButeMgr.h	1	1		30	ok	out of place	agrees	c50809e1847e	pending	
+0x002453d8	0x002453d8	g_buteMgr	?g_buteMgr@@3VCButeMgr@@A	extern	.bss	272	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/ButeMgr/ButeMgr.h	1	1		30	ok	out of place	agrees	c50809e1847e	pending	
 0x002454e8	0x002454e8	g_areaNames	?g_areaNames@@3PAVCString@@A	extern	.bss	32	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/GameText.h	1	1		1	ok	out of place	agrees	0bd1b6ba24fe	pending	
 0x00245508	0x00245508	g_screenShakeMinDelayMs	?g_screenShakeMinDelayMs@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/MgrAutoScroll.h	1	1		2	ok	out of place	agrees	275b6a9e1a06	pending	
 0x0024550c	0x0024550c	g_screenShakeMaxDelayMs	?g_screenShakeMaxDelayMs@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/MgrAutoScroll.h	1	1		2	ok	out of place	agrees	587d7efd1159	pending	
@@ -274,7 +274,7 @@ GruntBehavior.cpp:s_normalgruntDeath		s_normalgruntDeath	_s_normalgruntDeath$S	f
 0x00245528	0x00245528	g_profileTextLine2	?g_profileTextLine2@@3VCString@@A	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/GameText.h	1	1		2	ok	out of place	agrees	0b1c88defac7	pending	
 0x0024552c	0x0024552c	g_profileTextLine3	?g_profileTextLine3@@3VCString@@A	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/GameText.h	1	1		1	ok	out of place	agrees	4f18d08a80e8	pending	
 0x00245530	0x00245530	g_profileTextLine4	?g_profileTextLine4@@3VCString@@A	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/GameText.h	1	1		1	ok	out of place	agrees	4fc7ffbe0342	pending	
-0x00245534	0x00245534	g_attractStateCount	?g_attractStateCount@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Rez/RezSync.h	1	1		5	ok	fits	agrees	dbe8e4d532cc	pending	
+0x00245534	0x00245534	g_attractStateCount	?g_attractStateCount@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/RezSync.h	1	1		5	ok	fits	agrees	dbe8e4d532cc	pending	
 0x00245538	0x00245538	g_debugGruntColumn	?g_debugGruntColumn@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/GruntzDebugDialog.h	1	1		1	ok	out of place	agrees	197d93cba175	pending	
 0x0024553c	0x0024553c	g_areaHazardDeath	?g_areaHazardDeath@@3W4GruntDeathType@@A	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/Play.h	1	1		2	ok	fits	agrees	3331d7568b4b	pending	
 0x00245540	0x00245540	g_coordPool	?g_coordPool@@3V?$FreeNodePool@UCoord@@@@A	extern	.bss	16	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/CoordPool.h	1	1		19	ok	out of place	agrees	aae58af2620a	pending	
@@ -289,31 +289,31 @@ GruntBehavior.cpp:s_normalgruntDeath		s_normalgruntDeath	_s_normalgruntDeath$S	f
 0x002455a4	0x002455a4	g_gruntDestruction	?g_gruntDestruction@@3IA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/GruntzMgr.h	1	1		3	ok	out of place	agrees	82885a5a6469	pending	
 0x002455a8	0x002455a8	g_gruntCreation	?g_gruntCreation@@3IA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/GruntzMgr.h	1	1		3	ok	out of place	agrees	b6f73a349474	pending	
 0x002455ac	0x002455ac	g_gooPuddlez	?g_gooPuddlez@@3IA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/GruntzMgr.h	1	1		3	ok	out of place	agrees	88735ff9ca2a	pending	
-0x002455b4	0x002455b4	g_disableAudio	?g_disableAudio@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Rez/RezSync.h	1	1		3	ok	fits	agrees	e7d8b303d06c	pending	
-0x002455bc	0x002455bc	g_disableSound	?g_disableSound@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Rez/RezSync.h	1	1		3	ok	fits	agrees	047885341600	pending	
-0x002455c0	0x002455c0	g_disableMusic	?g_disableMusic@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Rez/RezSync.h	1	1		2	ok	fits	agrees	53235123d722	pending	
+0x002455b4	0x002455b4	g_disableAudio	?g_disableAudio@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/RezSync.h	1	1		3	ok	fits	agrees	e7d8b303d06c	pending	
+0x002455bc	0x002455bc	g_disableSound	?g_disableSound@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/RezSync.h	1	1		3	ok	fits	agrees	047885341600	pending	
+0x002455c0	0x002455c0	g_disableMusic	?g_disableMusic@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/RezSync.h	1	1		2	ok	fits	agrees	53235123d722	pending	
 0x002455c4	0x002455c4	g_disableFades	?g_disableFades@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/FaderSettings.h	1	1		2	ok	fits	agrees	e1a09256904b	pending	
-0x002455c8	0x002455c8	g_disableJoystick	?g_disableJoystick@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Rez/RezSync.h	1	1		1	ok	fits	agrees	8513066a5062	pending	
-0x002455cc	0x002455cc	g_disableSoundFonts	?g_disableSoundFonts@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Rez/RezSync.h	1	1		1	ok	fits	agrees	b40326a086b3	pending	
-0x002455d0	0x002455d0	g_disableDirectVideo	?g_disableDirectVideo@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Rez/RezSync.h	1	1		1	ok	fits	agrees	92daae59d600	pending	
-0x002455d4	0x002455d4	g_enableHqMovie	?g_enableHqMovie@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Rez/RezSync.h	1	1		1	ok	fits	agrees	4113cb796c16	pending	
-0x002455d8	0x002455d8	g_enableTriple	?g_enableTriple@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Rez/RezSync.h	1	1		1	ok	fits	agrees	7368f96b3dd5	pending	
-0x002455dc	0x002455dc	g_enableHiColor	?g_enableHiColor@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Rez/RezSync.h	1	1		1	ok	fits	agrees	6d1f2ec78a36	pending	
-0x002455e0	0x002455e0	g_enableTrueColor	?g_enableTrueColor@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Rez/RezSync.h	1	1		1	ok	fits	agrees	7aef51b53995	pending	
-0x002455e4	0x002455e4	g_enableEmulation	?g_enableEmulation@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Rez/RezSync.h	1	1		1	ok	fits	agrees	d167183205b9	pending	
+0x002455c8	0x002455c8	g_disableJoystick	?g_disableJoystick@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/RezSync.h	1	1		1	ok	fits	agrees	8513066a5062	pending	
+0x002455cc	0x002455cc	g_disableSoundFonts	?g_disableSoundFonts@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/RezSync.h	1	1		1	ok	fits	agrees	b40326a086b3	pending	
+0x002455d0	0x002455d0	g_disableDirectVideo	?g_disableDirectVideo@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/RezSync.h	1	1		1	ok	fits	agrees	92daae59d600	pending	
+0x002455d4	0x002455d4	g_enableHqMovie	?g_enableHqMovie@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/RezSync.h	1	1		1	ok	fits	agrees	4113cb796c16	pending	
+0x002455d8	0x002455d8	g_enableTriple	?g_enableTriple@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/RezSync.h	1	1		1	ok	fits	agrees	7368f96b3dd5	pending	
+0x002455dc	0x002455dc	g_enableHiColor	?g_enableHiColor@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/RezSync.h	1	1		1	ok	fits	agrees	6d1f2ec78a36	pending	
+0x002455e0	0x002455e0	g_enableTrueColor	?g_enableTrueColor@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/RezSync.h	1	1		1	ok	fits	agrees	7aef51b53995	pending	
+0x002455e4	0x002455e4	g_enableEmulation	?g_enableEmulation@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/RezSync.h	1	1		1	ok	fits	agrees	d167183205b9	pending	
 0x002455e8	0x002455e8	g_monolithOverlayVisible	?g_monolithOverlayVisible@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/GruntzMgr.h	1	1		2	ok	out of place	agrees	36b4d20f1bcf	pending	
 0x002455f4	0x002455f4	g_debugDisplayFlags	?g_debugDisplayFlags@@3HA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/GruntzMgr.h	1	1		3	ok	out of place	agrees	3cab54c043ac	pending	
 0x002455f8	0x002455f8	g_explosionz	?g_explosionz@@3IA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/GruntzMgr.h	1	1		3	ok	out of place	agrees	76f4ffa04eef	pending	
 0x00245600	0x00245600	g_resolutionChanged	?g_resolutionChanged@@3IA	extern	.bss	4	1	gruntzmgr	src/Gruntz/GruntzMgr.cpp	include/Gruntz/GruntzMgr.h	1	1		1	ok	out of place	agrees	4f014b25dfa9	pending	
-0x00245580	0x00245580	g_lastNow	?g_lastNow@@3HA	extern	.bss	4	1	gruntzmgrtick	src/Gruntz/GruntzMgrTick.cpp	include/Rez/FrameClock.h	1	1		4	ok	fits	agrees	661f27ac4cd8	pending	
-0x00245584	0x00245584	g_frameDelta	?g_frameDelta@@3IA	extern	.bss	4	1	gruntzmgrtick	src/Gruntz/GruntzMgrTick.cpp	include/Rez/FrameClock.h	1	1		17	ok	fits	agrees	653bf7969723	pending	
-0x00245588	0x00245588	g_frameTime	?g_frameTime@@3IA	extern	.bss	4	1	gruntzmgrtick	src/Gruntz/GruntzMgrTick.cpp	include/Rez/FrameClock.h	1	1		21	ok	fits	agrees	59250c5f19eb	pending	
-0x0024558c	0x0024558c	g_frameTicks	?g_frameTicks@@3HA	extern	.bss	4	1	gruntzmgrtick	src/Gruntz/GruntzMgrTick.cpp	include/Rez/FrameClock.h	1	1		6	ok	fits	agrees	97c19f48d2c2	pending	
-0x00245590	0x00245590	g_period50CountdownMs	?g_period50CountdownMs@@3HA	extern	.bss	4	1	gruntzmgrtick	src/Gruntz/GruntzMgrTick.cpp	include/Rez/FrameClock.h	1	1		3	ok	fits	agrees	80c541d06b65	pending	
-0x00245594	0x00245594	g_period100CountdownMs	?g_period100CountdownMs@@3HA	extern	.bss	4	1	gruntzmgrtick	src/Gruntz/GruntzMgrTick.cpp	include/Rez/FrameClock.h	1	1		4	ok	out of place	agrees	cae83447a451	pending	
-0x00245598	0x00245598	g_period200CountdownMs	?g_period200CountdownMs@@3HA	extern	.bss	4	1	gruntzmgrtick	src/Gruntz/GruntzMgrTick.cpp	include/Rez/FrameClock.h	1	1		4	ok	fits	agrees	cfaf2b08d088	pending	
-0x0024559c	0x0024559c	g_period400CountdownMs	?g_period400CountdownMs@@3HA	extern	.bss	4	1	gruntzmgrtick	src/Gruntz/GruntzMgrTick.cpp	include/Rez/FrameClock.h	1	1		3	ok	fits	agrees	1d2fb1626b3d	pending	
-0x002455a0	0x002455a0	g_period500CountdownMs	?g_period500CountdownMs@@3HA	extern	.bss	4	1	gruntzmgrtick	src/Gruntz/GruntzMgrTick.cpp	include/Rez/FrameClock.h	1	1		4	ok	fits	agrees	fa64b33d73a0	pending	
+0x00245580	0x00245580	g_lastNow	?g_lastNow@@3HA	extern	.bss	4	1	gruntzmgrtick	src/Gruntz/GruntzMgrTick.cpp	include/Gruntz/FrameClock.h	1	1		4	ok	fits	agrees	661f27ac4cd8	pending	
+0x00245584	0x00245584	g_frameDelta	?g_frameDelta@@3IA	extern	.bss	4	1	gruntzmgrtick	src/Gruntz/GruntzMgrTick.cpp	include/Gruntz/FrameClock.h	1	1		17	ok	fits	agrees	653bf7969723	pending	
+0x00245588	0x00245588	g_frameTime	?g_frameTime@@3IA	extern	.bss	4	1	gruntzmgrtick	src/Gruntz/GruntzMgrTick.cpp	include/Gruntz/FrameClock.h	1	1		21	ok	fits	agrees	59250c5f19eb	pending	
+0x0024558c	0x0024558c	g_frameTicks	?g_frameTicks@@3HA	extern	.bss	4	1	gruntzmgrtick	src/Gruntz/GruntzMgrTick.cpp	include/Gruntz/FrameClock.h	1	1		6	ok	fits	agrees	97c19f48d2c2	pending	
+0x00245590	0x00245590	g_period50CountdownMs	?g_period50CountdownMs@@3HA	extern	.bss	4	1	gruntzmgrtick	src/Gruntz/GruntzMgrTick.cpp	include/Gruntz/FrameClock.h	1	1		3	ok	fits	agrees	80c541d06b65	pending	
+0x00245594	0x00245594	g_period100CountdownMs	?g_period100CountdownMs@@3HA	extern	.bss	4	1	gruntzmgrtick	src/Gruntz/GruntzMgrTick.cpp	include/Gruntz/FrameClock.h	1	1		4	ok	out of place	agrees	cae83447a451	pending	
+0x00245598	0x00245598	g_period200CountdownMs	?g_period200CountdownMs@@3HA	extern	.bss	4	1	gruntzmgrtick	src/Gruntz/GruntzMgrTick.cpp	include/Gruntz/FrameClock.h	1	1		4	ok	fits	agrees	cfaf2b08d088	pending	
+0x0024559c	0x0024559c	g_period400CountdownMs	?g_period400CountdownMs@@3HA	extern	.bss	4	1	gruntzmgrtick	src/Gruntz/GruntzMgrTick.cpp	include/Gruntz/FrameClock.h	1	1		3	ok	fits	agrees	1d2fb1626b3d	pending	
+0x002455a0	0x002455a0	g_period500CountdownMs	?g_period500CountdownMs@@3HA	extern	.bss	4	1	gruntzmgrtick	src/Gruntz/GruntzMgrTick.cpp	include/Gruntz/FrameClock.h	1	1		4	ok	fits	agrees	fa64b33d73a0	pending	
 0x0021aea8	0x0021aea8	g_typeCounter	?g_typeCounter@@3HA	extern	.data	4	1	hazardlogic	src/Gruntz/HazardLogic.cpp	include/Gruntz/TypeKeyColl.h	1	1		17	ok		agrees	aa94fedea272	pending	
 0x00246188	0x00246188	CActRegPool<CSpotLight>::s_table	?s_table@?$CActRegPool@VCSpotLight@@@@2V?$zDArray@P8CUserLogic@@AEHXZ@@A	class static	.bss	36	1	hazardlogic	src/Gruntz/HazardLogic.cpp	include/Gruntz/ActReg.h	1	1		1	ok	out of place	agrees	c4169da0b8ab	pending	
 0x002461b0	0x002461b0	CActRegPool<CRollingBall>::s_table	?s_table@?$CActRegPool@VCRollingBall@@@@2V?$zDArray@P8CUserLogic@@AEHXZ@@A	class static	.bss	36	1	hazardlogic	src/Gruntz/HazardLogic.cpp	include/Gruntz/ActReg.h	1	1		1	ok	out of place	agrees	c1cc12b2738f	pending	
@@ -426,8 +426,8 @@ GruntBehavior.cpp:s_normalgruntDeath		s_normalgruntDeath	_s_normalgruntDeath$S	f
 0x0024c284	0x0024c284	g_deactivateProfileMs	?g_deactivateProfileMs@@3HA	extern	.bss	4	1	play	src/Gruntz/Play.cpp	include/Gruntz/Play.h	1	1		1	ok	out of place	agrees	51e52e2c0889	pending	
 0x0024c288	0x0024c288	g_flipProfileMs	?g_flipProfileMs@@3HA	extern	.bss	4	1	play	src/Gruntz/Play.cpp	include/Gruntz/Play.h	1	1		1	ok	out of place	agrees	070d5ed2e79b	pending	
 0x0024c3f0	0x0024c3f0	g_playerColorAvailable	?g_playerColorAvailable@@3PAHA	extern	.bss	68	1	play	src/Gruntz/Play.cpp	include/Gruntz/Play.h	1	1		1	ok	out of place	agrees	14e933a827a1	pending	
-0x002bf3bc	0x002bf3bc	g_engineFrameDelta	?g_engineFrameDelta@@3IA	extern	.bss	4	1	play	src/Gruntz/Play.cpp	include/Rez/FrameClock.h	1	1		23	ok	not judged: apart from its unit's retail block	agrees	a5d941eba1bd	pending	
-0x002bf3c0	0x002bf3c0	g_engineTimeMs	?g_engineTimeMs@@3IA	extern	.bss	4	1	play	src/Gruntz/Play.cpp	include/Rez/FrameClock.h	1	1		7	ok	not judged: apart from its unit's retail block	agrees	6e878d38d823	pending	
+0x002bf3bc	0x002bf3bc	g_engineFrameDelta	?g_engineFrameDelta@@3IA	extern	.bss	4	1	play	src/Gruntz/Play.cpp	include/Gruntz/FrameClock.h	1	1		23	ok	not judged: apart from its unit's retail block	agrees	a5d941eba1bd	pending	
+0x002bf3c0	0x002bf3c0	g_engineTimeMs	?g_engineTimeMs@@3IA	extern	.bss	4	1	play	src/Gruntz/Play.cpp	include/Gruntz/FrameClock.h	1	1		7	ok	not judged: apart from its unit's retail block	agrees	6e878d38d823	pending	
 0x001f04b0	0x001f04b0	g_movingLogicMin	?g_movingLogicMin@@3NB	extern	.rdata	8	1	projectile	src/Gruntz/Projectile.cpp	include/Gruntz/MotionState.h	1	1		2	ok		agrees	f50b02058a29	pending	
 0x001f04b8	0x001f04b8	g_movingLogicMax	?g_movingLogicMax@@3NB	extern	.rdata	8	1	projectile	src/Gruntz/Projectile.cpp	include/Gruntz/MotionState.h	1	1		2	ok		agrees	7173937d5f2b	pending	
 0x001f04e8	0x001f04e8	g_defaultMaxStep	?g_defaultMaxStep@@3IB	extern	.rdata	4	1	projectile	src/Gruntz/Projectile.cpp	include/Gruntz/MovingLogic.h	1	1		1	ok		agrees	3d5aeeb79237	pending	
@@ -531,7 +531,7 @@ GruntBehavior.cpp:s_normalgruntDeath		s_normalgruntDeath	_s_normalgruntDeath$S	f
 0x002bf408	0x002bf408	zBitSet::ceh	?ceh@zBitSet@@0VzErrHandler@@A	class static	.bss	24	1	zbitsetctdt	src/ZTools/ZBitSetCtDt.cpp	include/ZTools/BitSet.h	1	1		2	ok	not judged: the only judged global of its unit	agrees	4dbe65ed5dab	pending	
 0x0021adf4	0x0021adf4	g_out_of_memory	?g_out_of_memory@@3PADA	extern	.data	14	1	zdvecrealloc	src/ZTools/ZDVecRealloc.cpp	include/ZTools/ZVec.h	1	1		2	ok		agrees	6b915b894ea1	pending	
 0x002bf468	0x002bf468	_zvec::ceh	?ceh@_zvec@@1VzErrHandler@@A	class static	.bss	24	1	zvecctdt	src/ZTools/ZVecCtDt.cpp	include/ZTools/ZVec.h	1	1		2	ok	not judged: the only judged global of its unit	agrees	3b9e26dc9594	pending	
-GameRand.h:GetRandomNumber()::s_holdrand		GetRandomNumber()::s_holdrand	_?s_holdrand@?1??GetRandomNumber@?A0xAE1A4887@@YAHXZ@4JA$S	function static	-		0		include/Gruntz/GameRand.h		1	0		1				dbca845b38f8	pending	
+GameRand.h:GetRandomNumber()::s_holdrand		GetRandomNumber()::s_holdrand	_?s_holdrand@?1??GetRandomNumber@?A0xE86FA74@@YAHXZ@4JA$S	function static	-		0		include/Gruntz/GameRand.h		1	0		1				bc0581537faa	pending	
 GameText.h:g_msgCaption		g_msgCaption	?g_msgCaption@@3PADA	extern	-		0			include/Gruntz/GameText.h	0	1		0				025cd5009d2c	pending	
 Grunt.h:g_gruntSpawnClock		g_gruntSpawnClock	?g_gruntSpawnClock@@3IA	extern	-		0			include/Gruntz/Grunt.h	0	1		0				54283394720c	pending	
 GruntDirStatics.h:s_gruntDirCenter		s_gruntDirCenter	_s_gruntDirCenter$S	header static	-		106		include/Gruntz/GruntDirStatics.h		1	0		3		out of place (106 of 106 units)		12aa99492231	pending	
