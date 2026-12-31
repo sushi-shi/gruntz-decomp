@@ -13,7 +13,9 @@
 
 class CWarlord : public CUserLogic, public CWapX {
 public:
-    virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual b32
+    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+        OVERRIDE;
     RVA(0x000107a0, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_WARLORD;
@@ -26,24 +28,20 @@ public:
     virtual void FireActivation(i32 id) OVERRIDE;
     static CActReg m_stateMap;
 
-    i32 FinishIdleAnimation();
+    i32 Idle();
+    i32 Moving();
+    i32 Death();
+    i32 Panic();
+    i32 Joy();
+    i32 BattleCry();
 
-    i32 FinishBattlecryAnimation();
+    b32 NotifyFortUnderAttack();
 
-    i32 FinishJoyAnimation();
-
-    i32 UpdateMovingState();
-    i32 UpdatePanicState();
-
-    i32 BuildFortSplashParticles();
-
-    i32 NotifyFortUnderAttack();
-
-    i32 ResolveMovingAnimation();
-    i32 ResolveDeathAnimation();
-    i32 ResolveJoyAnimation();
-    i32 ResolveIdleAnimation();
-    i32 ResolveBattlecryAnimation();
+    b32 SetMoving();
+    b32 ResolveDeathAnimation();
+    b32 ResolveJoyAnimation();
+    b32 SetIdle();
+    b32 SetBattleCry();
 
     CString m_warlordName;
 
@@ -57,8 +55,7 @@ public:
     ClockInterval m_cooldownTimer;
     ClockInterval m_notifyTimer;
     b32 m_deathStarted;
-
-    i32 m_ownerTag;
+    i32 m_deathVoice;
 };
 
 #endif // GRUNTZ_CWARLORD_H

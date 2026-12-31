@@ -10,7 +10,6 @@
 
 class CBehindCandyAni : public CUserLogic, public CWapX {
 public:
-public:
     CBehindCandyAni() : CUserLogic(CUserLogic::INLINE_BASE) {}
     CBehindCandyAni(CGameObject* obj);
 

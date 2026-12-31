@@ -24,7 +24,7 @@ public:
     static void RegisterActs();
     virtual void FireActivation(i32 id) OVERRIDE;
     static CActReg m_stateMap;
-    i32 Tick();
+    i32 Idle();
 };
 
 #endif // GRUNTZ_CSECRETLEVELTRIGGER_H

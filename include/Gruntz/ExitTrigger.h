@@ -12,7 +12,6 @@ class CWarlord;
 
 class CExitTrigger : public CUserLogic, public CWapX {
 public:
-public:
     CExitTrigger() {}
     CExitTrigger(CGameObject* obj);
 
@@ -20,7 +19,9 @@ public:
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_EXITTRIGGER;
     }
-    virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual b32
+    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+        OVERRIDE;
 
     virtual void FireActivation(i32 id) OVERRIDE;
     static CActReg m_stateMap;
@@ -28,7 +29,7 @@ public:
     i32 AdvanceAnim();
 
     CWarlord* m_warlordLogic;
-    b32 m_resolved;
+    b32 m_active;
 };
 
 #endif // GRUNTZ_CEXITTRIGGER_H

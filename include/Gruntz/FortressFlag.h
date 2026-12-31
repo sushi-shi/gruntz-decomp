@@ -10,7 +10,6 @@
 
 class CFortressFlag : public CUserLogic, public CWapX {
 public:
-public:
     CFortressFlag() {}
     CFortressFlag(CGameObject* obj);
 
@@ -23,7 +22,9 @@ public:
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_FORTRESSFLAG;
     }
-    virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual b32
+    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+        OVERRIDE;
 };
 
 #endif // GRUNTZ_CFORTRESSFLAG_H

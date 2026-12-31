@@ -30,7 +30,7 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/LogicTypeTableInline.h>
 #include <Gruntz/MenuSparkle.h>
-#include <Gruntz/MenuSparkleSerial.h>
+#include <Gruntz/ObjectCoordInline.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SimpleAnimation.h>
 #include <Gruntz/SingleAnimation.h>
@@ -151,8 +151,7 @@ void CAniCycle::FireActivation(i32 id) {
 
 RVA(0x000ab0e0, 0x18d)
 void CAniCycle::RegisterActs() {
-    ACT_NAME_ID(id, "A")
-    (CAniCycle::m_stateMap[id]) = static_cast<CActHandler>(&CAniCycle::AdvanceAnim);
+    REGISTER_ACT(m_stateMap, "A", &CAniCycle::AdvanceAnim);
 }
 
 RVA(0x000ab2e0, 0x17)
@@ -196,9 +195,7 @@ void CSingleFrameMessage::FireActivation(i32 id) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000ab710, 0x18d)
 void CSingleFrameMessage::RegisterActs() {
-    ACT_NAME_ID(id, "A")
-    (CSingleFrameMessage::m_stateMap[id]) =
-        static_cast<i32 (CUserLogic::*)()>(&CSingleFrameMessage::AdvanceAnim);
+    REGISTER_ACT(m_stateMap, "A", &CSingleFrameMessage::AdvanceAnim);
 }
 
 RVA(0x000ab910, 0x12)
@@ -207,7 +204,6 @@ i32 CSingleFrameMessage::AdvanceAnim() {
     return 0;
 }
 
-// @early-stop
 RVA(0x000ab940, 0x1b8)
 CSimpleAnimation::CSimpleAnimation(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
@@ -231,9 +227,7 @@ void CSimpleAnimation::FireActivation(i32 id) {
 
 RVA(0x000abd70, 0x18d)
 void RegisterSimpleAnimLogic() {
-    ACT_NAME_ID(idx, "A")
-    CActHandler* dslot = &CSimpleAnimation::m_stateMap[idx];
-    *dslot = static_cast<CActHandler>(&CSimpleAnimation::AdvanceAnim);
+    REGISTER_ACT(CSimpleAnimation::m_stateMap, "A", &CSimpleAnimation::AdvanceAnim);
 }
 
 RVA(0x000abf70, 0x17)
@@ -242,50 +236,43 @@ i32 CSimpleAnimation::AdvanceAnim() {
     return 0;
 }
 
-// @early-stop
 RVA(0x000abfa0, 0x1b6)
 CFrontCandy::CFrontCandy(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
-    CWwdSpriteObject* o = m_object;
-    o->SetSortKey(SORTKEY_OVERLAY);
+    m_object->SetSortKey(SORTKEY_OVERLAY);
     CheckLargeAnimation(this);
 }
 
-// @early-stop
 RVA(0x000ac1d0, 0x1a5)
 CDoNothing::CDoNothing(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
     CheckLargeAnimation(this);
 }
 
-// @early-stop
 RVA(0x000ac3f0, 0x1b1)
 CBehindCandy::CBehindCandy(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
-    CWwdSpriteObject* o = m_object;
-    o->SetSortKey(0);
+    m_object->SetSortKey(0);
     CheckLargeAnimation(this);
 }
 
-// @early-stop
 RVA(0x000ac620, 0x1cf)
 CEyeCandy::CEyeCandy(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
-    CWwdSpriteObject* o = m_object;
-    if (o->GetSortKey() == 0 && o->GetFrameImage() != NULL) {
-        i32 v = o->m_screenY + o->GetFrameImage()->GetAnchorY() + 0x186a0;
-        m_object->SetSortKey(v);
+    if (m_object->GetSortKey() == 0 && m_object->GetFrameImage() != NULL) {
+        m_object->SetSortKey(
+            ScreenPos(m_object).m_y + m_object->GetFrameImage()->GetAnchorY() + 100000
+        );
     }
     CheckLargeAnimation(this);
 }
 
-// @early-stop
 RVA(0x000ac870, 0x20e)
 CEyeCandyAni::CEyeCandyAni(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     INITIALIZE_DEFAULT_CYCLE_ANIMATION
-    CWwdSpriteObject* o = m_object;
-    if (o->GetSortKey() == 0 && o->GetFrameImage() != NULL) {
-        i32 v = o->m_screenY + o->GetFrameImage()->GetAnchorY() + 0x186a0;
-        m_object->SetSortKey(v);
+    if (m_object->GetSortKey() == 0 && m_object->GetFrameImage() != NULL) {
+        m_object->SetSortKey(
+            ScreenPos(m_object).m_y + m_object->GetFrameImage()->GetAnchorY() + 100000
+        );
     }
     CheckLargeAnimation(this);
 }
@@ -306,9 +293,7 @@ void CEyeCandyAni::FireActivation(i32 id) {
 
 RVA(0x000acd10, 0x18d)
 void CEyeCandyAni::RegisterActs() {
-    ACT_NAME_ID(id, "A")
-    (CEyeCandyAni::m_stateMap[id]) =
-        static_cast<i32 (CUserLogic::*)()>(&CEyeCandyAni::AdvanceAnim);
+    REGISTER_ACT(m_stateMap, "A", &CEyeCandyAni::AdvanceAnim);
 }
 
 RVA(0x000acf10, 0x17)
@@ -321,8 +306,7 @@ RVA(0x000acf40, 0x16e)
 CFrontCandyAni::CFrontCandyAni(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     INITIALIZE_DEFAULT_CYCLE_ANIMATION
-    CWwdSpriteObject* o = m_object;
-    o->SetSortKey(SORTKEY_OVERLAY);
+    m_object->SetSortKey(SORTKEY_OVERLAY);
 }
 
 RVA_DYNINIT(0x000ad110, 0xa, CFrontCandyAni::m_stateMap)
@@ -341,9 +325,7 @@ void CFrontCandyAni::FireActivation(i32 id) {
 
 RVA(0x000ad310, 0x18d)
 void CFrontCandyAni::RegisterActs() {
-    ACT_NAME_ID(id, "A")
-    (CFrontCandyAni::m_stateMap[id]) =
-        static_cast<i32 (CUserLogic::*)()>(&CFrontCandyAni::AdvanceAnim);
+    REGISTER_ACT(m_stateMap, "A", &CFrontCandyAni::AdvanceAnim);
 }
 
 RVA(0x000ad510, 0x17)
@@ -352,13 +334,11 @@ i32 CFrontCandyAni::AdvanceAnim() {
     return 0;
 }
 
-// @early-stop
 RVA(0x000ad540, 0x1f0)
 CBehindCandyAni::CBehindCandyAni(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     INITIALIZE_DEFAULT_CYCLE_ANIMATION
-    CWwdSpriteObject* o = m_object;
-    o->SetSortKey(0);
+    m_object->SetSortKey(0);
     CheckLargeAnimation(this);
 }
 
@@ -378,9 +358,7 @@ void CBehindCandyAni::FireActivation(i32 id) {
 
 RVA(0x000ad9b0, 0x18d)
 void CBehindCandyAni::RegisterActs() {
-    ACT_NAME_ID(id, "A")
-    (CBehindCandyAni::m_stateMap[id]) =
-        static_cast<i32 (CUserLogic::*)()>(&CBehindCandyAni::AdvanceAnim);
+    REGISTER_ACT(m_stateMap, "A", &CBehindCandyAni::AdvanceAnim);
 }
 
 RVA(0x000adbb0, 0x17)
@@ -390,10 +368,10 @@ i32 CBehindCandyAni::AdvanceAnim() {
 }
 
 DATA(0x001ea3d4)
-const i32 g_menuSparkleLo = 1000;
+static const i32 s_minSparkleDelayMs = 1000;
 
 DATA(0x001ea3d8)
-const i32 g_menuSparkleHi = 5000;
+static const i32 s_maxSparkleDelayMs = 5000;
 
 RVA(0x000adbe0, 0x178)
 CMenuSparkle::CMenuSparkle(CGameObject* obj)
@@ -401,7 +379,7 @@ CMenuSparkle::CMenuSparkle(CGameObject* obj)
     SetImageSetByName("MENU_SPARKLE");
     SwitchAnimationByName("MENU_FORWARD100", 0);
     SET_ANIMATION_ACT("A");
-    m_logicRecord->m_sparkleDelay = GetRandom(g_menuSparkleLo, g_menuSparkleHi);
+    m_logicRecord->m_sparkleDelay = GetRandom(s_minSparkleDelayMs, s_maxSparkleDelayMs);
 }
 
 RVA_DYNINIT(0x000addc0, 0xa, CMenuSparkle::m_stateMap)
@@ -420,43 +398,36 @@ void CMenuSparkle::FireActivation(i32 id) {
 
 RVA(0x000adfc0, 0x18d)
 void RegisterMenuSparkleActions() {
-    ACT_NAME_ID(id, "A")
-    CMenuSparkle::m_stateMap[id] = static_cast<CActHandler>(&CMenuSparkle::AdvanceAnim);
+    REGISTER_ACT(CMenuSparkle::m_stateMap, "A", &CMenuSparkle::AdvanceAnim);
 }
 
 RVA(0x000ae1c0, 0xae)
-i32 CMenuSparkle::SerializeDispatch(
-    CFileMemBase* arc,
+b32 CMenuSparkle::SerializeDispatch(
+    CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
     CGameObject* object
 ) {
-    if (arc == NULL) {
-        return 0;
+    if (ar == NULL) {
+        return false;
     }
 
-    SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(
-        static_cast<CFileMemBase*>(arc),
-        mode,
-        typeId,
-        object
-    )
-    if (mode != SERIAL_SAVE) {
-        if (mode != SERIAL_LOAD) {
-            return 1;
-        }
-        // Unsafe archive path: retail passes read-only storage to Read.
-        // Writing to the const objects modeled here is undefined behavior and may fault.
-        arc->Read(const_cast<i32*>(&g_menuSparkleLo), sizeof(g_menuSparkleLo));
-        arc->Read(const_cast<i32*>(&g_menuSparkleHi), sizeof(g_menuSparkleHi));
-        return 1;
+    SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
+    switch (mode) {
+        case SERIAL_SAVE:
+            ar->Write(&s_minSparkleDelayMs, sizeof(s_minSparkleDelayMs));
+            ar->Write(&s_maxSparkleDelayMs, sizeof(s_maxSparkleDelayMs));
+            break;
+        case SERIAL_LOAD:
+            // Unsafe archive path: retail passes read-only storage to Read.
+            // Writing to the const objects modeled here is undefined behavior and may fault.
+            ar->Read(const_cast<i32*>(&s_minSparkleDelayMs), sizeof(s_minSparkleDelayMs));
+            ar->Read(const_cast<i32*>(&s_maxSparkleDelayMs), sizeof(s_maxSparkleDelayMs));
+            break;
     }
-    arc->Write(&g_menuSparkleLo, sizeof(g_menuSparkleLo));
-    arc->Write(&g_menuSparkleHi, sizeof(g_menuSparkleHi));
-    return 1;
+    return true;
 }
 
-// @early-stop
 RVA(0x000ae2a0, 0x8e)
 i32 CMenuSparkle::AdvanceAnim() {
     u32 delta = g_frameDelta;
@@ -469,11 +440,11 @@ i32 CMenuSparkle::AdvanceAnim() {
         m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     }
     if (m_wwdObject->GetAnimationCursor().IsComplete()) {
-        CAniAdvanceCursor* anim = &m_wwdObject->GetAnimationCursor();
-        if (anim != NULL) {
-            anim->RestartAnimation(1);
+        CAniAdvanceCursor* cursor = &m_wwdObject->GetAnimationCursor();
+        if (cursor != NULL) {
+            cursor->RestartAnimation(1);
         }
-        m_ownerLogicRecord->m_timeDelay = GetRandom(g_menuSparkleLo, g_menuSparkleHi);
+        m_ownerLogicRecord->m_timeDelay = GetRandom(s_minSparkleDelayMs, s_maxSparkleDelayMs);
     }
     return 0;
 }
@@ -486,9 +457,9 @@ i32 GameIconFlashEffect(CGameObject* obj) {
     GameIconFlashState state = static_cast<GameIconFlashState>(record->EventCode());
     if (state != GAME_ICON_FLASH_IDLE) {
         if (state == GAME_ICON_FLASH_ACTIVE) {
-            CAniAdvanceCursor* a = &static_cast<CWwdSpriteObject*>(obj)->GetAnimationCursor();
-            a->Advance(g_engineFrameDelta);
-            if (a->IsComplete()) {
+            CAniAdvanceCursor* cursor = &static_cast<CWwdSpriteObject*>(obj)->GetAnimationCursor();
+            cursor->Advance(g_engineFrameDelta);
+            if (cursor->IsComplete()) {
                 obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 return 1;
             }
@@ -534,9 +505,7 @@ void CSingleAnimation::FireActivation(i32 id) {
 
 RVA(0x000aeb80, 0x18d)
 void CSingleAnimation::RegisterActs() {
-    ACT_NAME_ID(id, "A")
-    (CSingleAnimation::m_stateMap[id]) =
-        static_cast<i32 (CUserLogic::*)()>(&CSingleAnimation::AdvanceAnim);
+    REGISTER_ACT(m_stateMap, "A", &CSingleAnimation::AdvanceAnim);
 }
 
 RVA(0x000aed80, 0x39)

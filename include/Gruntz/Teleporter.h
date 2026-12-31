@@ -21,30 +21,28 @@ GZ_ENUM_END(TeleporterKind)
 
 class CTeleporter : public CUserLogic, public CWapX {
 public:
-public:
     CTeleporter() {}
     CTeleporter(CGameObject* obj);
 
     virtual void FireActivation(i32 id) OVERRIDE;
     static CActReg m_stateMap;
 
-    void LoadColors();
-    i32 ReapplyConfig();
-
-    i32 Begin();
-
-    i32 Update();
+    void SetColor();
+    b32 SetOpen();
+    i32 Open();
+    i32 Idle();
 
     RVA(0x00010d80, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_TELEPORTER;
     }
-    virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual b32
+    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+        OVERRIDE;
 
     b32 m_armed;
-
-    ClockInterval m_armTiming;
-    b32 m_tickHandled;
+    ClockInterval m_openTimer;
+    b32 m_closing;
 };
 
 #endif // GRUNTZ_CTELEPORTER_H

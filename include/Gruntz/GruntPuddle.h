@@ -12,7 +12,9 @@ class CFileMemBase;
 
 class CGruntPuddle : public CUserLogic, public CWapX {
 public:
-    virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual b32
+    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+        OVERRIDE;
     RVA(0x00010cc0, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_GRUNTPUDDLE;
@@ -40,9 +42,9 @@ public:
         return m_pending;
     }
 
+    i32 Wait();
+    b32 Place(i32 playerIndex, i32 colorIndex, b32 animatePlacement, i32 gaugePoints);
     i32 Idle();
-    i32 Place(i32 playerIndex, i32 colorIndex, b32 animatePlacement, i32 gaugePoints);
-    i32 Remove();
     void SetBute(char* key);
 
     virtual void FireActivation(i32 id) OVERRIDE;

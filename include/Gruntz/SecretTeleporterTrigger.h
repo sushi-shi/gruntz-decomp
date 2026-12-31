@@ -27,7 +27,7 @@ public:
     virtual void FireActivation(i32 id) OVERRIDE;
     static CActReg m_stateMap;
 
-    i32 SpawnTeleporter();
+    i32 Idle();
 };
 
 #endif // GRUNTZ_CSECRETTELEPORTERTRIGGER_H

@@ -19,14 +19,8 @@ inline Coord FrameSize(const CImage* frame) {
     return size;
 }
 
-inline Coord SnapToTileCenter(i32 x, i32 y) {
-    Coord center;
-    center.Set((x & ~TILE_MASK_PX) + TILE_HALF_PX, (y & ~TILE_MASK_PX) + TILE_HALF_PX);
-    return center;
-}
-
 #define CENTER_OBJECT_ON_TILE(object)                                                              \
-    (object)->m_screenX = SnapToTileCenter((object)->m_screenX, (object)->m_screenY).m_x;          \
-    (object)->m_screenY = SnapToTileCenter((object)->m_screenX, (object)->m_screenY).m_y
+    (object)->m_screenX = (ScreenPos(object).m_x & ~TILE_MASK_PX) + TILE_HALF_PX;                  \
+    (object)->m_screenY = (ScreenPos(object).m_y & ~TILE_MASK_PX) + TILE_HALF_PX
 
 #endif // GRUNTZ_GRUNTZ_OBJECTCOORDINLINE_H

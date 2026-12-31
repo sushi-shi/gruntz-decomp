@@ -11,7 +11,9 @@
 
 class CWormhole : public CUserLogic, public CWapX {
 public:
-    virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual b32
+    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+        OVERRIDE;
     RVA(0x00010930, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_WORMHOLE;
@@ -23,7 +25,7 @@ public:
 
     CWormhole() {}
     CWormhole(CGameObject* obj);
-    i32 SpawnPartners();
+    i32 Idle();
 };
 
 #endif // GRUNTZ_CWORMHOLE_H

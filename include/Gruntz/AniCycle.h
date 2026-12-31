@@ -10,7 +10,6 @@
 
 class CAniCycle : public CUserLogic, public CWapX {
 public:
-public:
     CAniCycle() : CUserLogic(CUserLogic::INLINE_BASE) {}
     CAniCycle(CGameObject* obj);
 
