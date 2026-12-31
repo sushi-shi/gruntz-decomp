@@ -398,8 +398,11 @@ i32 CAreaMgr::LoadObjectSoundResources(CGameWorld* surfaceMgr, CRezDir* src) {
             if (resourceTree == NULL) {
                 return 0;
             }
-            surfaceMgr->SoundRegistry()
-                ->LoadFromTree(resourceTree, static_cast<LPCTSTR>(resourceEntry->GetName()), "_");
+            surfaceMgr->SoundRegistry()->LoadFromTree(
+                resourceTree,
+                static_cast<LPCTSTR>(resourceEntry->GetName()),
+                "_"
+            );
             TRACE("%s\n", static_cast<LPCTSTR>(resourceEntry->GetName()));
             resourceEntry->m_resourcePresent = true;
         }
@@ -457,8 +460,11 @@ i32 CAreaMgr::LoadObjectAnimResources(CGameWorld* surfaceMgr, CRezDir* src) {
             if (resourceTree == NULL) {
                 return 0;
             }
-            surfaceMgr->GetAnimationRegistry()
-                ->LoadFromTree(resourceTree, static_cast<LPCTSTR>(resourceEntry->GetName()), "_");
+            surfaceMgr->GetAnimationRegistry()->LoadFromTree(
+                resourceTree,
+                static_cast<LPCTSTR>(resourceEntry->GetName()),
+                "_"
+            );
             TRACE("%s\n", static_cast<LPCTSTR>(resourceEntry->GetName()));
             resourceEntry->m_resourcePresent = true;
         }
