@@ -60,6 +60,7 @@
 #include <Gruntz/TileActionEvent.h>
 #include <Gruntz/TileGrid.h>
 #include <Gruntz/TileTriggerContainer.h>
+#include <Gruntz/TileTriggerErrorMacros.h>
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
 #include <Gruntz/TriggerMgrCameraInline.h>
@@ -185,12 +186,8 @@ b32 CTriggerMgr::RemoveUnitFromSelection(i32 playerIndex, i32 unitIndex, b32 rem
             }
             CActionOptionsMenuBar* ov = m_actionOptionsMenu;
             if (ov != NULL) {
-                i32 selectedPlayerIndex = p->m_x;
-                i32 overlayPlayerIndex = ov->GetPlayerIndex();
-                i32 selectedUnitIndex = p->m_y;
-                i32 overlayUnitIndex = ov->GetUnitIndex();
-                if (overlayPlayerIndex == selectedPlayerIndex
-                    && overlayUnitIndex == selectedUnitIndex) {
+                Coord menuIdentity = {ov->GetPlayerIndex(), ov->GetUnitIndex()};
+                if (*p == menuIdentity) {
                     CloseActionOptionsMenu();
                 }
             }
@@ -370,31 +367,24 @@ b32 CTriggerMgr::LoadCameraSprite() {
         return false;
     }
 
-    i32 vx = g_gameReg->m_modeSize.cx;
-    i32 vy = g_gameReg->m_modeSize.cy;
-    StatusBarDock pos =
-        (static_cast<CPlay*>(g_gameReg->GetCurrentState()))->m_statusBar->GetDockState();
-
-    i32 ax, cx;
-    if (pos != STATUSBAR_DOCK_RIGHT) {
-        if (pos > STATUSBAR_NONRIGHT_BEFORE_FIRST && pos <= STATUSBAR_NONRIGHT_LAST) {
-            ax = vx - 0x28;
-            cx = vy - 0x28;
-        }
-    } else {
-        ax = vx - 0xc8;
-        cx = vy - 0x28;
+    i32 width = g_gameReg->m_modeSize.cx;
+    i32 height = g_gameReg->m_modeSize.cy;
+    i32 x, y;
+    switch ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))->m_statusBar->GetDockState()) {
+        case STATUSBAR_DOCK_LEFT:
+        case STATUSBAR_HIDDEN:
+            x = width - 40;
+            y = height - 40;
+            break;
+        case STATUSBAR_DOCK_RIGHT:
+            x = width - 200;
+            y = height - 40;
+            break;
     }
 
     CDDrawChildGroup* fac = m_world->ChildGroup();
-    CWwdSpriteObject* spr = fac->CreateSprite(
-        0,
-        ax,
-        cx,
-        SORTKEY_OVERLAY,
-        "DoNothing",
-        IDX(WWD_GAME_OBJECT_FLAG_NO_HIT)
-    );
+    CWwdSpriteObject* spr =
+        fac->CreateSprite(0, x, y, SORTKEY_OVERLAY, "DoNothing", IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
     m_cameraSprite = spr;
     spr->GetLogicRecord()->Dispatch(spr);
     m_cameraSprite->SetImageSetByName("GAME_CAMERASPRITE");
@@ -724,13 +714,13 @@ b32 CTriggerMgr::HandleTargetSelection(
                 i32 hitPlayerIndex = hit->GetPlayerIndex();
                 if (hitPlayerIndex == g_curPlayer && g_traitorMode == false) {
                     if (selectedGrunt != hit) {
-                        goto reportError;
+                        break;
                     }
                     PickupType v = EQUIPPED_TOOL_TERNARY_LE(hit);
                     if (v != PICKUP_SPY) {
                         PickupType pickupType = EQUIPPED_TOOL_TERNARY_LE(hit);
                         if (pickupType != PICKUP_WAND) {
-                            goto reportError;
+                            break;
                         }
                     }
                 }
@@ -756,7 +746,7 @@ b32 CTriggerMgr::HandleTargetSelection(
             if (hit != NULL) {
                 if (hit->GetPlayerIndex() == g_curPlayer && g_traitorMode == false
                     && (selectedGrunt != hit || hit->GetCarriedToyType() != PICKUP_SCROLL)) {
-                    goto reportError;
+                    break;
                 }
                 i32 hitPlayerIndex = hit->GetPlayerIndex();
                 i32 hitUnitIndex = hit->GetUnitIndex();
@@ -804,7 +794,6 @@ b32 CTriggerMgr::HandleTargetSelection(
             return true;
     }
 
-reportError:
     g_gameReg->VoiceMgr()->PlayVoice(selectedGrunt, 0x324, -1, 0, -1, -1);
     return false;
 }
@@ -819,10 +808,10 @@ b32 CTriggerMgr::OpenActionOptionsMenu(
     if (m_actionOptionsMenu == NULL) {
         m_actionOptionsMenu = new CActionOptionsMenuBar;
         if (m_actionOptionsMenu->LoadAssets() == false) {
-            CActionOptionsMenuBar* o2 = m_actionOptionsMenu;
-            if (o2 != NULL) {
-                o2->Clear();
-                delete o2;
+            CActionOptionsMenuBar* menu = m_actionOptionsMenu;
+            if (menu != NULL) {
+                menu->Clear();
+                delete menu;
                 m_actionOptionsMenu = NULL;
             }
             g_gameReg->ReportError(IDX(IDS_INITIALIZE_GAME), 0x3ff);
@@ -1067,7 +1056,7 @@ b32 CTriggerMgr::PlacePuddle(CGameObject* sprite, b32 animatePlacement) {
     b32 stop = false;
     b32 overCapacity = false;
     b32 replacedExisting = false;
-    if (m_puddles.GetCount() > 0x3b) {
+    if (m_puddles.GetCount() > 59) {
         overCapacity = true;
     }
     while (pos != NULL && stop == false) {
@@ -1259,7 +1248,7 @@ b32 CTriggerMgr::Save(CFileMemBase* ar) {
     while (pos != NULL) {
         CGruntPuddle* obj = GetNextPuddle(pos);
         if (obj == NULL) {
-            goto fail;
+            return false;
         }
         objId = obj->GetSpriteObject()->GetObjectId();
         CGameObject* found = NULL;
@@ -1270,7 +1259,7 @@ b32 CTriggerMgr::Save(CFileMemBase* ar) {
     ar->Write(&hasOv, sizeof(hasOv));
     if (m_actionOptionsMenu != NULL) {
         if (m_actionOptionsMenu->Serialize(ar) == false) {
-            goto fail;
+            return false;
         }
     }
     ar->Write(&m_cameraTrackingActive, sizeof(m_cameraTrackingActive));
@@ -1285,8 +1274,6 @@ b32 CTriggerMgr::Save(CFileMemBase* ar) {
     ar->Write(&m_targetingCursorId, sizeof(m_targetingCursorId));
     ar->Write(&m_lastRecalledGroup, sizeof(m_lastRecalledGroup));
     return true;
-fail:
-    return false;
 }
 
 // @early-stop
@@ -1304,14 +1291,14 @@ b32 CTriggerMgr::Load(CFileMemBase* ar) {
     m_rollingballWanted = false;
     m_teleportWanted = false;
 
-    for (i32 owner = 0; owner < PLAYER_SLOT_COUNT; owner++) {
-        for (i32 i = 0; i < TM_UNITS_PER_PLAYER; i++) {
-            i32 key;
-            ar->Read(&key, sizeof(key));
+    i32 objectId;
+    for (i32 playerIndex = 0; playerIndex < PLAYER_SLOT_COUNT; playerIndex++) {
+        for (i32 unitIndex = 0; unitIndex < TM_UNITS_PER_PLAYER; unitIndex++) {
+            ar->Read(&objectId, sizeof(objectId));
             CGrunt* cell = NULL;
-            if (key != 0) {
+            if (objectId != 0) {
                 CGameObject* found = NULL;
-                if (world->ChildGroup()->LookupRegisteredObject(key, found) == false) {
+                if (world->ChildGroup()->LookupRegisteredObject(objectId, found) == false) {
                     return false;
                 }
                 if (found == NULL) {
@@ -1322,7 +1309,7 @@ b32 CTriggerMgr::Load(CFileMemBase* ar) {
                     return false;
                 }
             }
-            m_units[owner * TM_UNITS_PER_PLAYER + i] = cell;
+            m_units[playerIndex * TM_UNITS_PER_PLAYER + unitIndex] = cell;
         }
     }
 
@@ -1331,20 +1318,19 @@ b32 CTriggerMgr::Load(CFileMemBase* ar) {
     ar->Read(m_gruntzExitedByPlayer, sizeof(m_gruntzExitedByPlayer));
     ar->Read(m_gruntzLostByPlayer, sizeof(m_gruntzLostByPlayer));
 
-    i32 count;
-    u32 ci;
+    u32 count;
     ar->Read(&count, sizeof(count));
-    CByteArray* arr = &m_collectedWarpStoneFragments;
-    arr->RemoveAll();
-    for (ci = 0; ci < static_cast<u32>(count); ci++) {
-        u8 fragment;
+    m_collectedWarpStoneFragments.RemoveAll();
+    u32 i;
+    u8 fragment;
+    for (i = 0; i < count; i++) {
         ar->Read(&fragment, sizeof(fragment));
-        arr->SetAtGrow(ci, fragment);
+        m_collectedWarpStoneFragments.SetAtGrow(i, fragment);
     }
     ClearSelectedUnitIds();
 
     ar->Read(&count, sizeof(count));
-    for (ci = 0; ci < static_cast<u32>(count); ci++) {
+    for (i = 0; i < count; i++) {
         Coord* node = g_coordPool.Pop();
         ar->Read(node, sizeof(Coord));
         m_selectedUnitIds.AddTail(node);
@@ -1352,66 +1338,57 @@ b32 CTriggerMgr::Load(CFileMemBase* ar) {
 
     for (i32 groupIndex = 0; groupIndex < SELECTION_GROUP_COUNT; groupIndex++) {
         ar->Read(&count, sizeof(count));
-        for (ci = 0; ci < static_cast<u32>(count); ci++) {
+        for (i = 0; i < count; i++) {
             Coord* node = g_coordPool.Pop();
             ar->Read(node, sizeof(Coord));
             m_selectionGroups[groupIndex].AddTail(node);
         }
     }
 
-    {
-        i32 key;
-        ar->Read(&key, sizeof(key));
-        if (key != 0) {
-            CWwdSpriteObject* obj =
-                LookupSpriteObjectById(world->ChildGroup()->m_registeredGameObjectsById, key);
-            m_cameraSprite = obj;
-            if (obj == NULL) {
-                return false;
-            }
+    ar->Read(&objectId, sizeof(objectId));
+    if (objectId != 0) {
+        CWwdSpriteObject* obj =
+            LookupSpriteObjectById(world->ChildGroup()->m_registeredGameObjectsById, objectId);
+        m_cameraSprite = obj;
+        if (obj == NULL) {
+            return false;
         }
     }
 
-    {
-        i32 key;
-        ar->Read(&key, sizeof(key));
-        if (key != 0) {
-            CGameObject* found = NULL;
-            CGameObject* looked = NULL;
-            if (world->ChildGroup()->LookupRegisteredObject(key, found) != false) {
-                looked = found;
-            }
-            if (looked == NULL) {
-                return false;
-            }
-            CWarlord* obj = static_cast<CWarlord*>(looked->GetLogicRecord()->UserLogic());
-            m_localWarlord = obj;
-            if (obj == NULL) {
-                return false;
-            }
-        } else {
-            m_localWarlord = NULL;
+    ar->Read(&objectId, sizeof(objectId));
+    if (objectId != 0) {
+        CGameObject* found = NULL;
+        if (world->ChildGroup()->LookupRegisteredObject(objectId, found) == false) {
+            return false;
         }
+        if (found == NULL) {
+            return false;
+        }
+        CWarlord* obj = static_cast<CWarlord*>(found->GetLogicRecord()->UserLogic());
+        m_localWarlord = obj;
+        if (obj == NULL) {
+            return false;
+        }
+    } else {
+        m_localWarlord = NULL;
     }
 
     ar->Read(m_reserved274, sizeof(m_reserved274));
     m_puddles.RemoveAll();
     ar->Read(&count, sizeof(count));
-    for (ci = 0; ci < static_cast<u32>(count); ci++) {
-        i32 key;
-        ar->Read(&key, sizeof(key));
-        if (key == 0) {
+    for (i = 0; i < count; i++) {
+        ar->Read(&objectId, sizeof(objectId));
+        if (objectId == 0) {
             return false;
         }
         CGameObject* found = NULL;
-        CGameObject* looked = NULL;
-        if (world->ChildGroup()->LookupRegisteredObject(key, found) != false) {
-            looked = found;
-        }
-        if (looked == NULL) {
+        if (world->ChildGroup()->LookupRegisteredObject(objectId, found) == false) {
             return false;
         }
-        CGruntPuddle* obj = static_cast<CGruntPuddle*>(looked->GetLogicRecord()->UserLogic());
+        if (found == NULL) {
+            return false;
+        }
+        CGruntPuddle* obj = static_cast<CGruntPuddle*>(found->GetLogicRecord()->UserLogic());
         if (obj == NULL) {
             return false;
         }
@@ -1424,12 +1401,11 @@ b32 CTriggerMgr::Load(CFileMemBase* ar) {
         delete old;
         m_actionOptionsMenu = NULL;
     }
-    b32 hasOverlay;
-    ar->Read(&hasOverlay, sizeof(hasOverlay));
-    if (hasOverlay != false) {
-        CActionOptionsMenuBar* ov = new CActionOptionsMenuBar;
-        m_actionOptionsMenu = ov;
-        if (ov->Deserialize(ar) == false) {
+    b32 hasMenu;
+    ar->Read(&hasMenu, sizeof(hasMenu));
+    if (hasMenu != false) {
+        m_actionOptionsMenu = new CActionOptionsMenuBar;
+        if (m_actionOptionsMenu->Deserialize(ar) == false) {
             return false;
         }
     }
@@ -1507,12 +1483,11 @@ b32 CTriggerMgr::SpawnExplosion(i32 x, i32 y, i32 killerPlayerIndex, i32 animati
     CWwdSpriteObject* spr =
         fac->CreateSprite(0, x, y, 0, "Explosion", WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE);
     if (spr) {
-        i32 v = animationVariant;
-        if (v == 0) {
-            v = (rand(), 1);
+        if (animationVariant == 0) {
+            animationVariant = GetRandom(1, 1);
         }
         CString key;
-        key.Format("GAME_EXPLOSION%d", v);
+        key.Format("GAME_EXPLOSION%d", animationVariant);
         spr->SetAnimationByName(key, 0);
         spr->SetSmarts(killerPlayerIndex);
         spr->SetScore(1);
@@ -1551,16 +1526,12 @@ b32 CTriggerMgr::ApplyExplosion(i32 centerX, i32 centerY, i32 radiusTiles, i32 k
                 if (type == TILEKIND_GIANT_ROCK) {
                     CGiantRockLogic* gr = root->GetTileTriggers()->FindNearbyGiantRock(tx, ty);
                     if (gr == NULL) {
-                        CString msg;
-                        msg.Format(
+                        REPORT_TILE_TRIGGER_ERROR(
                             "No giant rock logic found around: x=%d, y=%d",
                             centerX,
-                            centerY
-                        );
-                        g_gameReg->ShowModalMessage(msg);
-                        g_gameReg->ReportError(
-                            IDX(TRIGERR_LOOKUP_MISS),
-                            IDX(TRIGSITE_ROCK_SCAN_MISS)
+                            centerY,
+                            TRIGERR_LOOKUP_MISS,
+                            TRIGSITE_ROCK_SCAN_MISS
                         );
                         return false;
                     }
@@ -1586,11 +1557,10 @@ b32 CTriggerMgr::ApplyExplosion(i32 centerX, i32 centerY, i32 radiusTiles, i32 k
                 lo->UncoverPickup(type);
                 root->GetTileTriggers()->RemoveIdleLogic(lo);
             } else {
-                CGruntzMgr* reg = g_gameReg;
                 if (type == TILEKIND_GAUNTLET_ROCK_A) {
-                    SetMainPlaneTile(reg, tx, ty, 0x5a);
+                    SetMainPlaneTile(g_gameReg, tx, ty, 0x5a);
                 } else {
-                    SetMainPlaneTile(reg, tx, ty, 0x5b);
+                    SetMainPlaneTile(g_gameReg, tx, ty, 0x5b);
                 }
             }
 
@@ -1639,10 +1609,9 @@ b32 CTriggerMgr::ApplyGruntAreaEffect(
     i32 maxTileX = m_world->GetLevel()->m_mainPlane->GetTileColumns() - 2;
     i32 maxTileY = m_world->GetLevel()->m_mainPlane->GetTileRows() - 2;
 
-    CGrunt** units = m_units;
     for (i32 playerIndex = 0; playerIndex < PLAYER_SLOT_COUNT; playerIndex++) {
-        for (i32 unitIndex = 0; unitIndex < TM_UNITS_PER_PLAYER; unitIndex++, units++) {
-            CGrunt* grunt = *units;
+        for (i32 unitIndex = 0; unitIndex < TM_UNITS_PER_PLAYER; unitIndex++) {
+            CGrunt* grunt = UnitAt(playerIndex, unitIndex);
             if (grunt == NULL) {
                 continue;
             }
