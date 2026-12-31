@@ -915,24 +915,22 @@ void CGrunt::AdvanceMotion() {
                         }
                     }
                 } else {
-                    (m_coordRetryCount)++;
+                    m_coordRetryCount++;
                 }
             }
         }
     }
 
-    if (IsNotAnimationAct("D")) {
-        if (IsNotAnimationAct("N")) {
-            if (IsNotAnimationAct("L")) {
-                if (IsNotAnimationAct("M")) {
-                    return;
-                }
-                if (m_bombRunStarting != false) {
-                    return;
-                }
-            } else if (m_toyBreakStarted != false) {
+    if (IsNotAnimationAct("D") && IsNotAnimationAct("N")) {
+        if (IsNotAnimationAct("L")) {
+            if (IsNotAnimationAct("M")) {
                 return;
             }
+            if (m_bombRunStarting != false) {
+                return;
+            }
+        } else if (m_toyBreakStarted != false) {
+            return;
         }
     }
     if (GRUNT_AT_SAVED_SCREEN_POS(this)) {
@@ -960,26 +958,30 @@ void CGrunt::AdvanceMotion() {
                                         1,
                                         0
                                     )
-                                    == ARRIVAL_ACTION_NONE) {
+                                    == 0) {
                                     m_arrivalAction = ARRIVAL_ACTION_NONE;
                                 }
                             }
 
                             Coord last = other->LastTilePx();
-                            Coord target = last;
+                            i32 targetPxX;
+                            i32 targetPxY;
                             if (IsWithinReach(x, y) != 0) {
-                                target.m_x = otherPxX;
-                                target.m_y = otherPxY;
+                                targetPxX = otherPxX;
+                                targetPxY = otherPxY;
                             } else if (IsWithinReach(last.m_x, last.m_y) != 0) {
                                 other->SnapToLastTile(0);
+                                targetPxX = last.m_x;
+                                targetPxY = last.m_y;
                             } else {
-                                target = m_arrivalTargetPx;
+                                targetPxX = m_arrivalTargetPx.m_x;
+                                targetPxY = m_arrivalTargetPx.m_y;
                             }
                             result = m_triggerMgr->UseEquippedToolAt(
                                 m_playerIndex,
                                 m_unitIndex,
-                                target.m_x,
-                                target.m_y
+                                targetPxX,
+                                targetPxY
                             );
                         } else {
                             result = 0;
@@ -1010,24 +1012,28 @@ void CGrunt::AdvanceMotion() {
                                         1,
                                         0
                                     )
-                                    == ARRIVAL_ACTION_NONE) {
+                                    == 0) {
                                     m_arrivalAction = ARRIVAL_ACTION_NONE;
                                 }
                             }
 
                             Coord last = other->LastTilePx();
-                            Coord target = last;
+                            i32 targetPxX;
+                            i32 targetPxY;
                             if (IsInToyUseRange(x, y) != 0) {
-                                target.m_x = otherPxX;
-                                target.m_y = otherPxY;
+                                targetPxX = otherPxX;
+                                targetPxY = otherPxY;
                             } else if (IsInToyUseRange(last.m_x, last.m_y) != 0) {
                                 other->SnapToLastTile(0);
+                                targetPxX = last.m_x;
+                                targetPxY = last.m_y;
                             } else {
-                                target = m_arrivalTargetPx;
+                                targetPxX = m_arrivalTargetPx.m_x;
+                                targetPxY = m_arrivalTargetPx.m_y;
                             }
                             result =
                                 m_triggerMgr
-                                    ->UseToyAt(m_playerIndex, m_unitIndex, target.m_x, target.m_y);
+                                    ->UseToyAt(m_playerIndex, m_unitIndex, targetPxX, targetPxY);
                         } else {
                             result = 0;
                         }
@@ -1046,7 +1052,7 @@ void CGrunt::AdvanceMotion() {
                         SetEntrancePos(1, 1);
                         return;
                     }
-                    m_arrivalAction = 0;
+                    m_arrivalAction = ARRIVAL_ACTION_NONE;
                 }
             }
         }
@@ -1055,22 +1061,20 @@ void CGrunt::AdvanceMotion() {
             return;
         }
         if (IsAnimationAct("L")) {
-            if (StepCompassMove() != 0) {
-                return;
+            if (StepCompassMove() == 0) {
+                m_toyTiming.m_interval = 0;
             }
-            m_toyTiming.m_interval = 0;
             return;
         }
         if (IsAnimationAct("M")) {
-            if (ClaimSwitchTile() != 0) {
-                return;
+            if (ClaimSwitchTile() == 0) {
+                m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
             }
-            m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
             return;
         }
         Coord entrance = EntrancePx();
         if (m_lastTilePx.m_x == entrance.m_x && m_lastTilePx.m_y == entrance.m_y) {
-            m_arrivalAction = 0;
+            m_arrivalAction = ARRIVAL_ACTION_NONE;
             ResetIdleAnimation(1, 0, 0);
             return;
         }
@@ -1080,9 +1084,7 @@ void CGrunt::AdvanceMotion() {
     }
 
     AdvanceAlongFacing();
-    CWwdSpriteObject* o = m_object;
-    i32 sortKey = o->m_screenY + 0x186a0;
-    o->SetSortKey(sortKey);
+    m_object->SetSortKey(m_object->m_screenY + 0x186a0);
 }
 
 RVA(0x00060150, 0xdd0)
