@@ -194,7 +194,7 @@ BOOL CWwdGameObject::RemoveChild(CGameObject* child) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00166880, 0x29)
-i32 CWwdGameObject::WalkChildWorkers() {
+i32 CWwdGameObject::DispatchChildLogic() {
     i32 count = 0;
     POSITION pos = m_children.GetHeadPosition();
     while (pos != NULL) {

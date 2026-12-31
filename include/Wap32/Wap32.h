@@ -205,8 +205,8 @@ public:
             szName,
             "",
             IDX(GAME_WINDOW_FLAGS_NONE),
-            COORD_UNSET,
-            COORD_UNSET
+            CW_USEDEFAULT,
+            CW_USEDEFAULT
         );
     }
     virtual void CloseResources();

@@ -179,8 +179,8 @@ public:
     BOOL PrepareSave(CFileMemBase* ar);
     BOOL Serialize(CFileMemBase* ar);
     BOOL WriteSnapshot(CFileMemBase* dst, LogicTypeId unused);
-    BOOL SerializeObjectState(CFileMemBase* ar);
-    BOOL ResolveLinkedObject(BOOL gate);
+    BOOL Deserialize(CFileMemBase* ar);
+    BOOL ResolveCarrier(BOOL gate);
 
     BOOL EnsureHitLogic(CLogicRecord* logicTemplate);
     BOOL EnsureAttackLogic(CLogicRecord* logicTemplate);
@@ -435,7 +435,7 @@ public:
     void Clear();
     BOOL AddChild(CGameObject* child);
     BOOL RemoveChild(CGameObject* child);
-    i32 WalkChildWorkers();
+    i32 DispatchChildLogic();
 
     CWwdGameObject*
     CreateObject(int id, int x, int y, int sortKey, CLogicRecord* logicTemplate, int objectFlags);

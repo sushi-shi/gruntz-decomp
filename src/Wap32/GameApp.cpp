@@ -5,7 +5,6 @@
 #include <Wap32/GameApp.h>
 
 #include <SafeDelete.h>
-#include <Wap32/CoordUnset.h>
 #include <Wap32/Wap32.h>
 
 #include <stdio.h>
@@ -226,8 +225,8 @@ void CGameApp::InitializeDefaultCreateStruct() {
 
     i32 x, y;
     if (HAS(m_gameInfo.m_windowClassFlags, GAME_WINDOW_FLAG_WINDOWED)) {
-        x = COORD_UNSET;
-        y = COORD_UNSET;
+        x = CW_USEDEFAULT;
+        y = CW_USEDEFAULT;
     } else {
         x = 0;
         y = 0;

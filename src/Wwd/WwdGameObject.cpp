@@ -442,7 +442,7 @@ BOOL CGameObject::SerializeDispatch(
             }
             break;
         case SERIAL_LOAD:
-            if (SerializeObjectState(ar) == 0) {
+            if (Deserialize(ar) == 0) {
                 return FALSE;
             }
             if (!NotifyLogicForEventCode(this, ACT_AFTER_LOAD)) {
@@ -568,7 +568,7 @@ BOOL CGameObject::Serialize(CFileMemBase* arParam) {
 }
 
 RVA(0x00151780, 0x40d)
-BOOL CGameObject::SerializeObjectState(CFileMemBase* arParam) {
+BOOL CGameObject::Deserialize(CFileMemBase* arParam) {
     CFileMemBase* ar = arParam;
     if (ar == NULL) {
         return FALSE;
@@ -657,7 +657,7 @@ BOOL CGameObject::SerializeObjectState(CFileMemBase* arParam) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00151b90, 0x70)
-BOOL CGameObject::ResolveLinkedObject(BOOL gate) {
+BOOL CGameObject::ResolveCarrier(BOOL gate) {
     if (gate == FALSE) {
         return FALSE;
     }
