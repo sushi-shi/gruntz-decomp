@@ -11,6 +11,8 @@ Start with the root [README](../README.md) for setup and the build loop.
 - [Reinterpret-cast contracts](cleanup/reinterpret-casts/README.md): pointer, record, callback and SDK boundaries, including repaired sites.
 - [clangd](tooling/clangd.md) and [runtime DLLs](vc5/runtime-dlls.md).
 
+- [Other builds as evidence](oracles/README.md) and [Monolith's games and what they share](research/monolith-games.md).
+
 ## Source of truth and storage
 
 Tool inputs belong in `config/`; generated reports belong in ignored `build/`.
