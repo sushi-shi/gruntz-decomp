@@ -245,10 +245,7 @@ an MFC application with `/Yu"stdafx.h"`, both with
 
 Byte-equal functions whose masked fields name something else than retail's:
 
-- `CBattlezDlgCustom::DoDataExchange` and `FillCustomLevelList`: the unwind
-  funclet of the `CWaitCursor` local is three bytes shorter than retail's
-  (`lea ecx,[ebp-0xc]` against retail's `lea ecx,[ebp-0x520]`), so the frame
-  handler behind it sits three bytes earlier.
+- None known. `gruntz verify link-tier --segments` lists any that appear.
 
 ## Labels
 
