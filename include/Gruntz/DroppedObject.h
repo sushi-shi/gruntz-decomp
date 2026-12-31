@@ -12,7 +12,9 @@ class CFileMemBase;
 
 class CDroppedObject : public CUserLogic, public CWapX {
 public:
-    virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual b32
+    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+        OVERRIDE;
 
     i32 AdvanceImpactAnimation();
     RVA(0x00012560, 0x6)
@@ -21,14 +23,13 @@ public:
     }
     virtual i32 AdvanceAnimation() OVERRIDE;
 
-public:
     CDroppedObject() {}
     CDroppedObject(CGameObject* obj);
     static void RegisterActs();
     virtual void FireActivation(i32 id) OVERRIDE;
     i32 AdvanceFall();
 
-    double m_timePerTile;
+    double m_fallSpeed;
     double m_fallY;
     i32 m_landY;
 };

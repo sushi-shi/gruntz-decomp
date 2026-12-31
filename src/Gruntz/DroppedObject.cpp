@@ -27,6 +27,7 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LevelArea.h>
+#include <Gruntz/LightFxColor.h>
 #include <Gruntz/LightFxMgr.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
@@ -39,6 +40,7 @@
 #include <Gruntz/State.h>
 #include <Gruntz/TileSnapMacros.h>
 #include <Gruntz/TriggerMgr.h>
+#include <Gruntz/TriggerMgrRecords.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
 #include <Image/CImage.h>
@@ -49,8 +51,6 @@
 #include <ZTools/ZDArray.h>
 
 #include <string.h>
-
-struct CString;
 
 RVA(0x000c5630, 0xf4)
 i32 DispatchObjectDropperLogic(CGameObject* owner) {
@@ -76,13 +76,12 @@ CObjectDropper::CObjectDropper(CGameObject* obj)
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
 
     SNAP_OBJECT_TO_TILE_CENTER_DOUBLE_POS(m_object, snapX, snapY, m_posX, m_posY)
-    CWwdSpriteObject* o = m_object;
-    o->SetSortKey(SORTKEY_ACTOR_FRONT);
+    m_object->SetSortKey(SORTKEY_ACTOR_FRONT);
 
-    CImageSet* frameSet = m_wwdObject->GetImageSet();
-    if (frameSet != NULL) {
+    CImageSet* imageSet = m_wwdObject->GetImageSet();
+    if (imageSet != NULL) {
         CString name;
-        name = frameSet->GetName();
+        name = imageSet->GetName();
         if (name.Compare("LEVEL_OBJECTDROPPER_NORTH") == 0) {
             m_object->m_direction = IDX(CARDINAL_NORTH);
             m_travelDx = 0;
@@ -102,16 +101,18 @@ CObjectDropper::CObjectDropper(CGameObject* obj)
         }
     }
 
-    i32 time = g_buteMgr.GetDword("Hazardz", "ObjectDropperTimePerTile", 1000);
+    u32 timePerTile = g_buteMgr.GetDword("Hazardz", "ObjectDropperTimePerTile", 1000);
     m_scrollMode = OBJECT_DROP_ALL_PLAYERS;
     m_lastDropPlayerIndex = -1;
     m_lastDropUnitIndex = -1;
-    m_speed = 32.0 / static_cast<double>(static_cast<u32>(time));
+    m_speed = static_cast<double>(TILE_SIZE_PX) / timePerTile;
     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
         m_scrollMode = OBJECT_DROP_PLAYER_ZERO_ONLY;
     }
-    CShadeTable* sel = g_gameReg->GetLightFxMgr()->GetShadeTable(5);
-    m_object->SetDrawFill(SHADE_DST_BY_SRC_16, sel);
+    m_object->SetDrawFill(
+        SHADE_DST_BY_SRC_16,
+        g_gameReg->GetLightFxMgr()->GetShadeTable(LMCT_BLACK)
+    );
     m_dropTiming.Clear();
     SET_OBJECT_AREA(1)
 }
@@ -124,79 +125,69 @@ template<> DATA(0x0024be90)
 CActReg CActRegPool<CObjectDropper>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000c5f80, 0x102)
-void CObjectDropper::FireActivation(i32 actId) {
-    DispatchRegisteredAct(this, actId);
+void CObjectDropper::FireActivation(i32 id) {
+    DispatchRegisteredAct(this, id);
 }
 
 RVA(0x000c60e0, 0x18d)
 void CObjectDropper::RegisterActs() {
     ACT_NAME_ID(id, "A")
-    (CActRegPool<CObjectDropper>::s_table[id]) =
-        static_cast<i32 (CUserLogic::*)()>(&CObjectDropper::Update);
+    CActRegPool<CObjectDropper>::s_table[id] = static_cast<CActHandler>(&CObjectDropper::Update);
 }
 
 RVA(0x000c62e0, 0x2dd)
 i32 CObjectDropper::Update() {
-    if (m_dropTiming.Expired()) {
-        if (g_gameReg->GetEasyMode() == false || g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
-            CWwdSpriteObject* o = m_object;
-            RECT box;
-            SET_RECT_XY_EXTENTS(
-                box,
-                o->m_screenX - o->GetFrameImage()->GetAnchorX() + 7,
-                o->m_screenX + o->GetFrameImage()->GetAnchorX() - 7,
-                o->m_screenY - o->GetFrameImage()->GetAnchorY() + 7,
-                o->m_screenY + o->GetFrameImage()->GetAnchorY() - 7
-            );
-            i32 playerIndex;
-            i32 unitIndex;
-            CGrunt* found = g_gameReg->GetTriggerMgr()->FindGruntInArea(
-                o->m_screenX,
-                o->m_screenY,
-                &o->m_area,
-                &playerIndex,
-                &unitIndex,
-                &box
-            );
-            if (found != NULL) {
-                if (m_lastDropPlayerIndex != playerIndex || m_lastDropUnitIndex != unitIndex) {
-                    if (m_scrollMode == OBJECT_DROP_ALL_PLAYERS || playerIndex == 0) {
-                        CGameObject* fo = found->GetSpriteObject();
-                        i32 fx = fo->m_screenX;
-                        i32 fy = fo->m_screenY;
-                        CMapMgr* plane = g_gameReg->GetTileGrid();
-                        i32 cx = fx >> TILE_SHIFT_PX;
-                        i32 cy = fy >> TILE_SHIFT_PX;
-                        u32 flags = plane->CellFlagsAt(cx, cy);
-                        if ((flags & IDX(CELL_FLAG_SPECIAL)) == 0) {
-                            g_gameReg->World()->ChildGroup()->CreateSprite(
-                                0,
-                                fx,
-                                fy,
-                                0,
-                                "DroppedObjectShadow",
-                                WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
-                            );
-                            m_lastDropPlayerIndex = playerIndex;
-                            m_lastDropUnitIndex = unitIndex;
-                            m_dropTiming.Start(
-                                g_buteMgr.GetDword("Hazardz", "ObjectDropperDelay", 1000)
-                            );
-                        }
-                    }
-                }
+    if (m_dropTiming.Expired()
+        && (g_gameReg->GetEasyMode() == false || g_gameReg->GetGameMode() != GAMEMODE_QUESTZ)) {
+        CWwdSpriteObject* object = m_object;
+        RECT box;
+        SET_RECT_XY_EXTENTS(
+            box,
+            object->m_screenX - object->GetFrameImage()->GetAnchorX() + GRUNT_BODY_HALF_PX,
+            object->m_screenX + object->GetFrameImage()->GetAnchorX() - GRUNT_BODY_HALF_PX,
+            object->m_screenY - object->GetFrameImage()->GetAnchorY() + GRUNT_BODY_HALF_PX,
+            object->m_screenY + object->GetFrameImage()->GetAnchorY() - GRUNT_BODY_HALF_PX
+        );
+        i32 playerIndex;
+        i32 unitIndex;
+        CGrunt* grunt = g_gameReg->GetTriggerMgr()->FindGruntInArea(
+            object->m_screenX,
+            object->m_screenY,
+            &object->m_area,
+            &playerIndex,
+            &unitIndex,
+            &box
+        );
+        if (grunt != NULL
+            && (m_lastDropPlayerIndex != playerIndex || m_lastDropUnitIndex != unitIndex)
+            && (m_scrollMode == OBJECT_DROP_ALL_PLAYERS || playerIndex == 0)) {
+            CGameObject* target = grunt->GetSpriteObject();
+            i32 x = target->m_screenX;
+            i32 y = target->m_screenY;
+            i32 cellFlags =
+                g_gameReg->GetTileGrid()->CellFlagsAt(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX);
+            if ((cellFlags & IDX(CELL_FLAG_SPECIAL)) == 0) {
+                g_gameReg->World()->ChildGroup()->CreateSprite(
+                    0,
+                    x,
+                    y,
+                    0,
+                    "DroppedObjectShadow",
+                    WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
+                );
+                m_lastDropPlayerIndex = playerIndex;
+                m_lastDropUnitIndex = unitIndex;
+                m_dropTiming.Start(g_buteMgr.GetDword("Hazardz", "ObjectDropperDelay", 1000));
             }
         }
     }
 
-    m_wwdObject->GetAnimationCursor().Advance(static_cast<i32>(g_engineFrameDelta));
+    m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
 
-    double drift = static_cast<double>(g_frameDelta) * m_speed;
+    double drift = g_frameDelta * m_speed;
     if (m_travelDx > 0) {
         m_posX += drift;
-        if (m_posX >= static_cast<double>(
-                g_gameReg->World()->GetLevel()->m_mainPlane->GetPlanePixelWidth()
-            )) {
+        if (m_posX >= g_gameReg->World()->GetLevel()->m_mainPlane->GetPlanePixelWidth()) {
             m_posX = 0.0;
             m_lastDropPlayerIndex = -1;
             m_lastDropUnitIndex = -1;
@@ -204,18 +195,14 @@ i32 CObjectDropper::Update() {
     } else if (m_travelDx < 0) {
         m_posX -= drift;
         if (m_posX < 0.0) {
-            m_posX = static_cast<double>(
-                (g_gameReg->World()->GetLevel()->m_mainPlane->GetPlanePixelWidth() - 1)
-            );
+            m_posX = g_gameReg->World()->GetLevel()->m_mainPlane->GetPlanePixelWidth() - 1;
             m_lastDropPlayerIndex = -1;
             m_lastDropUnitIndex = -1;
         }
     }
     if (m_travelDy > 0) {
         m_posY += drift;
-        if (m_posY > static_cast<double>(
-                g_gameReg->World()->GetLevel()->m_mainPlane->GetPlanePixelHeight()
-            )) {
+        if (m_posY > g_gameReg->World()->GetLevel()->m_mainPlane->GetPlanePixelHeight()) {
             m_posY = 0.0;
             m_lastDropPlayerIndex = -1;
             m_lastDropUnitIndex = -1;
@@ -223,9 +210,7 @@ i32 CObjectDropper::Update() {
     } else if (m_travelDy < 0) {
         m_posY -= drift;
         if (m_posY < 0.0) {
-            m_posY = static_cast<double>(
-                (g_gameReg->World()->GetLevel()->m_mainPlane->GetPlanePixelHeight() - 1)
-            );
+            m_posY = g_gameReg->World()->GetLevel()->m_mainPlane->GetPlanePixelHeight() - 1;
             m_lastDropPlayerIndex = -1;
             m_lastDropUnitIndex = -1;
         }
@@ -236,7 +221,7 @@ i32 CObjectDropper::Update() {
 }
 
 RVA(0x000c6680, 0x1b4)
-i32 CObjectDropper::SerializeDispatch(
+b32 CObjectDropper::SerializeDispatch(
     CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
@@ -267,14 +252,14 @@ i32 CObjectDropper::SerializeDispatch(
             ar->Read(&m_lastDropUnitIndex, sizeof(m_lastDropUnitIndex));
             ar->Read(&m_scrollMode, sizeof(m_scrollMode));
             break;
-        case SERIAL_POSTLOAD: {
-            CShadeTable* fill = g_gameReg->GetLightFxMgr()->GetShadeTable(5);
-            CWwdSpriteObject* o = m_object;
-            o->SetDrawFillReversed(SHADE_DST_BY_SRC_16, fill);
+        case SERIAL_POSTLOAD:
+            m_object->SetDrawFill(
+                SHADE_DST_BY_SRC_16,
+                g_gameReg->GetLightFxMgr()->GetShadeTable(LMCT_BLACK)
+            );
             break;
-        }
     }
-    return 1;
+    return true;
 }
 
 // @early-stop
@@ -285,20 +270,18 @@ CDroppedObject::CDroppedObject(CGameObject* obj)
     SetImageSetByName("LEVEL_OBJECTDROPPER_OBJECT");
     SwitchAnimationByName("LEVEL_DROPPEDOBJECT", 0);
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
-    i32 adjY = (m_object->m_screenY & ~TILE_MASK_PX) + TILE_HALF_PX;
-    i32 adjX = (m_object->m_screenX & ~TILE_MASK_PX) + TILE_HALF_PX;
-    m_landY = adjY;
+    i32 landY = (m_object->m_screenY & ~TILE_MASK_PX) + TILE_HALF_PX;
+    i32 landX = (m_object->m_screenX & ~TILE_MASK_PX) + TILE_HALF_PX;
+    m_landY = landY;
     SET_SCREEN_POS(
         m_object,
-        adjX,
-        adjY - g_buteMgr.GetInt("Hazardz", "DroppedObjectYOffset", 0x140)
+        landX,
+        landY - g_buteMgr.GetInt("Hazardz", "DroppedObjectYOffset", 320)
     );
-    CWwdSpriteObject* o = m_object;
-    m_fallY = static_cast<double>(o->m_screenY);
-    o->SetSortKey(SORTKEY_ACTOR_FRONT);
-    m_timePerTile =
-        32.0
-        / static_cast<double>(g_buteMgr.GetDword("Hazardz", "DroppedObjectTimePerTile", 0x3e8));
+    m_fallY = m_object->m_screenY;
+    m_object->SetSortKey(SORTKEY_ACTOR_FRONT);
+    u32 timePerTile = g_buteMgr.GetDword("Hazardz", "DroppedObjectTimePerTile", 1000);
+    m_fallSpeed = static_cast<double>(TILE_SIZE_PX) / timePerTile;
 }
 
 RVA_DYNINIT(0x000c6b30, 0xa, CActRegPool<CDroppedObject>::s_table)
@@ -309,39 +292,33 @@ template<> DATA(0x0024bed8)
 CActReg CActRegPool<CDroppedObject>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000c6bd0, 0x102)
-void CDroppedObject::FireActivation(i32 coord) {
-    DispatchRegisteredAct(this, coord);
+void CDroppedObject::FireActivation(i32 id) {
+    DispatchRegisteredAct(this, id);
 }
 
 RVA(0x000c6d30, 0x2ac)
 void CDroppedObject::RegisterActs() {
     ACT_NAME_ID(id, "A")
     CActRegPool<CDroppedObject>::s_table[id] =
-
-        static_cast<i32 (CUserLogic::*)()>(&CDroppedObject::AdvanceFall);
+        static_cast<CActHandler>(&CDroppedObject::AdvanceFall);
 
     ACT_NAME_ID(id2, "B")
     CActRegPool<CDroppedObject>::s_table[id2] =
-        static_cast<i32 (CUserLogic::*)()>(&CDroppedObject::AdvanceImpactAnimation);
+        static_cast<CActHandler>(&CDroppedObject::AdvanceImpactAnimation);
 }
 
 RVA(0x000c7090, 0x230)
 i32 CDroppedObject::AdvanceFall() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
-    m_fallY = static_cast<double>(g_frameDelta) * m_timePerTile + m_fallY;
-    i32 landed = static_cast<i32>((m_fallY - (-0.5)));
-    if (landed > m_landY) {
+    m_fallY += g_frameDelta * m_fallSpeed;
+    i32 screenY = static_cast<i32>(m_fallY + 0.5);
+    if (screenY > m_landY) {
         i32 x = m_object->m_screenX;
-        CMapMgr* g = g_gameReg->GetTileGrid();
-        i32 cell;
-        {
-            i32 cx = x >> TILE_SHIFT_PX;
-            i32 cy = m_landY >> TILE_SHIFT_PX;
-            cell = g->CellFlagsAt(cx, cy);
-        }
-        if ((cell & 0x900) == 0) {
-            if (cell & IDX(CELL_FLAG_SPECIAL)) {
-                if (cell == IDX(CELL_FLAG_REVEALED_POWERUP)) {
+        i32 cellFlags =
+            g_gameReg->GetTileGrid()->CellFlagsAt(x >> TILE_SHIFT_PX, m_landY >> TILE_SHIFT_PX);
+        if ((cellFlags & IDX(CELL_FLAG_WATER | CELL_FLAG_SINK_HAZARD)) == 0) {
+            if ((cellFlags & IDX(CELL_FLAG_SPECIAL)) != 0) {
+                if (cellFlags == IDX(CELL_FLAG_REVEALED_POWERUP)) {
                     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 } else {
                     switch (g_gameReg->GetCurrentState()->GetLevelArea()) {
@@ -350,7 +327,6 @@ i32 CDroppedObject::AdvanceFall() {
                         case AREA_GRUNTZ_IN_SPACE:
                             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                             // fall through
-                        case AREA_MINIATURE_MASTERZ:
                         default:
                             if (::PtInRect(g_gameReg->GetViewBounds(), x, m_landY)) {
                                 CreateParticlez(
@@ -384,19 +360,21 @@ i32 CDroppedObject::AdvanceFall() {
             ->ApplyGruntAreaEffect(m_object->m_screenX, m_landY, 1, GRUNT_AREA_EFFECT_SQUASH, -1);
         return 0;
     }
-    m_object->m_screenY = landed;
+    m_object->m_screenY = screenY;
     return 0;
 }
 
 RVA(0x000c7350, 0x39)
 i32 CDroppedObject::AdvanceAnimation() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
-    MARK_OBJECT_COMPLETE_IF(m_wwdObject->GetAnimationCursor().IsComplete())
+    if (m_wwdObject->GetAnimationCursor().IsComplete()) {
+        SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+    }
     return 0;
 }
 
 RVA(0x000c73a0, 0xb5)
-i32 CDroppedObject::SerializeDispatch(
+b32 CDroppedObject::SerializeDispatch(
     CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
@@ -405,17 +383,17 @@ i32 CDroppedObject::SerializeDispatch(
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     switch (mode) {
         case SERIAL_SAVE:
-            ar->Write(&m_timePerTile, sizeof(m_timePerTile));
+            ar->Write(&m_fallSpeed, sizeof(m_fallSpeed));
             ar->Write(&m_fallY, sizeof(m_fallY));
             ar->Write(&m_landY, sizeof(m_landY));
             break;
         case SERIAL_LOAD:
-            ar->Read(&m_timePerTile, sizeof(m_timePerTile));
+            ar->Read(&m_fallSpeed, sizeof(m_fallSpeed));
             ar->Read(&m_fallY, sizeof(m_fallY));
             ar->Read(&m_landY, sizeof(m_landY));
             break;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000c7490, 0x1a6)
@@ -425,11 +403,11 @@ CDroppedObjectShadow::CDroppedObjectShadow(CGameObject* obj)
     SetImageSetByName("LEVEL_OBJECTDROPPER_SHADOW");
     SwitchAnimationByName("LEVEL_DROPPEDOBJECTSHADOW", 0);
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
-    CShadeTable* fill = g_gameReg->GetLightFxMgr()->GetShadeTable(5);
-    CWwdSpriteObject* draw = m_object;
-    draw->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
-    CWwdSpriteObject* o = m_object;
-    o->SetSortKey(SORTKEY_ACTOR_BEHIND);
+    m_object->SetDrawFill(
+        SHADE_DST_BY_SRC_16,
+        g_gameReg->GetLightFxMgr()->GetShadeTable(LMCT_BLACK)
+    );
+    m_object->SetSortKey(SORTKEY_ACTOR_BEHIND);
 }
 
 RVA_DYNINIT(0x000c76b0, 0xa, CActRegPool<CDroppedObjectShadow>::s_table)
@@ -440,37 +418,38 @@ template<> DATA(0x0024bf00)
 CActReg CActRegPool<CDroppedObjectShadow>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000c7750, 0x102)
-void CDroppedObjectShadow::FireActivation(i32 coord) {
-    DispatchRegisteredAct(this, coord);
+void CDroppedObjectShadow::FireActivation(i32 id) {
+    DispatchRegisteredAct(this, id);
 }
 
 RVA(0x000c78b0, 0x18d)
 void CDroppedObjectShadow::RegisterActs() {
     ACT_NAME_ID(id, "A")
-    (CActRegPool<CDroppedObjectShadow>::s_table[id]) =
-        static_cast<i32 (CUserLogic::*)()>(&CDroppedObjectShadow::Advance);
+    CActRegPool<CDroppedObjectShadow>::s_table[id] =
+        static_cast<CActHandler>(&CDroppedObjectShadow::Advance);
 }
 
-// @early-stop
 RVA(0x000c7ab0, 0x67)
 i32 CDroppedObjectShadow::Advance() {
-    if (m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta) == ANIM_EVENT_EFFECT_FRAME) {
-        CWwdSpriteObject* o = m_object;
+    i32 event = m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
+    if (event == ANIM_EVENT_EFFECT_FRAME) {
         g_gameReg->World()->ChildGroup()->CreateSprite(
             0,
-            o->m_screenX,
-            o->m_screenY,
+            m_object->m_screenX,
+            m_object->m_screenY,
             0,
             "DroppedObject",
             WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
         );
     }
-    MARK_OBJECT_COMPLETE_IF(m_wwdObject->GetAnimationCursor().IsComplete())
+    if (m_wwdObject->GetAnimationCursor().IsComplete()) {
+        SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+    }
     return 0;
 }
 
 RVA(0x000c7b40, 0x76)
-i32 CDroppedObjectShadow::SerializeDispatch(
+b32 CDroppedObjectShadow::SerializeDispatch(
     CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
@@ -478,11 +457,12 @@ i32 CDroppedObjectShadow::SerializeDispatch(
 ) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     if (mode == SERIAL_POSTLOAD) {
-        CShadeTable* fill = g_gameReg->GetLightFxMgr()->GetShadeTable(5);
-        CWwdSpriteObject* o = m_object;
-        o->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
+        m_object->SetDrawFill(
+            SHADE_DST_BY_SRC_16,
+            g_gameReg->GetLightFxMgr()->GetShadeTable(LMCT_BLACK)
+        );
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000c7be0, 0x5)
