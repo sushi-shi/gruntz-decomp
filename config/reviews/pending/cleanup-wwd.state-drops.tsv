@@ -1,7 +1,0 @@
-rva	unit	function	lost_max	cur	cause
-0x151150	wwdgameobject	?SerializeDispatch@CGameObject@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@PAU1@@Z	100.0000	92.2069	edited: two labels and eight gotos became breaks to one dispatch tail; compiles to the same bytes as the goto form, which was already at 92.2069 before the edit
-0x15ac20	wwdobjmgr	?DispatchSerializationToObjects@CDDrawChildGroup@@QAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@@Z	100.0000	80.9636	edited: if/do-while became while; same bytes as before the edit, which was already at 80.9636
-0x15acb0	wwdobjmgr	?WriteObjectSnapshots@CDDrawChildGroup@@QAEHPAVCFileMemBase@@W4LogicTypeId@@@Z	100.0000	92.8571	edited: if/do-while became while; same bytes as before the edit, which was already at 92.8571
-0x15abc0	wwdobjmgr	?CountSerializableObjects@CDDrawChildGroup@@QAEHXZ	100.0000	97.3250	edited: if/do-while became while; same bytes as before the edit, which was already at 97.3250
-0x167ea0	gamelevelmove	?BroadPhase@CGameLevel@@QAEHPAUCGameObject@@HH@Z	100.0000	99.8209	edited: HasMovementBounds() for the two m_extent.left tests and a b32 local with true; same bytes as before the edit, which was already at 99.8209
-0x159f00	wwdobjmgr	?CollideBroadcast@CDDrawChildGroup@@UAEXXZ	100.0000	99.8571	edited: HasAttackBounds()/HasHitBounds() for the two rect tests and a b32 local with false; same bytes as before the edit (99.8571 before and after; the banked 99.7857 had moved with the loop edits elsewhere in the unit)

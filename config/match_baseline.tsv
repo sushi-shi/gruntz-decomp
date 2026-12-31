@@ -166,7 +166,7 @@ gruntwanderstep	1	0
 gruntzapp	16	16
 gruntzcmdmgr	44	44
 gruntzmapmgr	2	2
-gruntzmgr	177	172
+gruntzmgr	177	171
 gruntzmgrcmd	1	0
 gruntzmgrtick	1	1
 gruntzplayer	17	17
@@ -221,9 +221,9 @@ netmgr	46	45
 netmgrerror	2	2
 netmgrnodes	8	8
 netsessionmgr	31	29
-play	105	85
+play	105	86
 playassetload	17	17
-projectile	22	16
+projectile	22	17
 ptadd	1	1
 ptctdt	2	2
 ptdiff	1	1
@@ -242,7 +242,7 @@ savescreenshot	1	1
 sbi_gruntmachine	6	4
 sbi_image	5	5
 sbi_imageset	6	4
-sbi_imagesetani	5	4
+sbi_imagesetani	5	5
 sbi_menuitem	9	8
 sbi_rectonly	3	3
 sbi_sidetab	6	5
@@ -569,7 +569,7 @@ battlezmapconfig	?get@_zdvec@@IAEPAXH@Z	100.0000	100.0000	1	cpp:98a8502d644f	0x3
 battlezrepath	?HasAvailableGooPuddleAt@CBattlezAiController@@QAEHHH@Z	100.0000	100.0000	8	1913de8537d3	0x35210	100.0000	
 battlezrepath	?RouteToNearestGooPuddle@CBattlezAiController@@QAEHPAVCGrunt@@@Z	89.5618	89.5618	14	bce446d25439	0x350d0	89.6742	
 battlezreserveplace	?ForcePlaceFromReserve@CBattlezAiController@@QAEHPAVCGrunt@@@Z	100.0000	100.0000	7	0803824ca204	0x35550	100.0000	
-battlezretarget	?SendSpyToEnemyBase@CBattlezAiController@@QAEHPAVCGrunt@@@Z	95.0000	95.0000	37	de9a36147885	0x358a0	95.0000	
+battlezretarget	?SendSpyToEnemyBase@CBattlezAiController@@QAEHPAVCGrunt@@@Z	95.0000	92.5330	37	de9a36147885	0x358a0	95.0000	
 battlezspawncheck	?CheckQueuedSpawnTile@CBattlezAiController@@QAEHPAVCGrunt@@@Z	100.0000	100.0000	23	3a2d38672f94	0x34c70	100.0000	
 battlezspecialanim	?CanIssueAiOrders@CBattlezAiController@@QAEHPAVCGrunt@@@Z	100.0000	100.0000	19	1ad73b9b4276	0x34460	100.0000	
 battlezspecialanim	?handle_inl@zErrHandling@@QBEXPBDH@Z	100.0000	100.0000	2	f8f0fb8e94d8	0x34960	100.0000	
@@ -643,7 +643,7 @@ brickz	?UpdateDiagonals@CMapMgr@@QAEHPAVCGruntzMgr@@@Z	90.1655	90.1655	7	2175b97
 brickzcellflags	?ComputeCellFlags@CMapMgr@@QAEXHHH@Z	97.6687	97.6687	18	0a6f0a24904d	0x77790	97.6687	
 brickzcellflags	?FindNearestEnemy@CTriggerMgr@@QAEPAVCGrunt@@PAV2@@Z	92.7670	92.7670	15	5598087a00e1	0x77df0	93.2718	
 brickzcellflags	?SetCell@CLevelPlane@@QAEXHHH@Z	100.0000	100.0000	3	90eecd8a092c	0x77dc0	100.0000	
-brickzload	?BuildCellAttributes@CGruntzMapMgr@@QAEHHH@Z	97.5562	97.5562	42	7adc146c8705	0x810f0	97.5562	
+brickzload	?BuildCellAttributes@CGruntzMapMgr@@QAEHHH@Z	97.5562	97.5497	42	7adc146c8705	0x810f0	97.5562	
 buteglobals	??_G?$zDArray@VCString@@@@UAEPAXI@Z	100.0000	100.0000	1	cpp:b2b2a3648e76	0x16ea20	100.0000	
 buteglobals	??_G?$zSymTab@H@@UAEPAXI@Z	100.0000	100.0000	1	cpp:b2b2a3648e76	0x16e9c0	100.0000	
 buteglobals	?DispatchLogicAttack@@YAHPAUCGameObject@@@Z	100.0000	100.0000	5	6635378711ba	0x16e4d0	100.0000	
@@ -1880,29 +1880,29 @@ fortresslogic	?Update@CTeleporter@@QAEHXZ	100.0000	98.9103	57	debe9438089a	0x41a
 fortresslogic	?UpdateMovingState@CWarlord@@QAEHXZ	100.0000	100.0000	15	23085db656ee	0x44c00	100.0000	
 fortresslogic	?UpdatePanicState@CWarlord@@QAEHXZ	100.0000	100.0000	20	9ac29973c23c	0x44d10	100.0000	
 gameapp	??0CGameApp@@QAE@XZ	100.0000	100.0000	2	e495d5374144	0x13d590	100.0000	
-gameapp	??0CGameMgr@@QAE@XZ	100.0000	100.0000	4	17a10690dd37	0x13dd10	100.0000	
-gameapp	?Close@CGameMgr@@UAEXXZ	100.0000	100.0000	2	61d2d9db1fa5	0x13ddb0	100.0000	
-gameapp	?CloseResources@CGameApp@@UAEXXZ	100.0000	100.0000	3	1b1493e84726	0x13d8c0	100.0000	
-gameapp	?FreeGameManager@CGameApp@@UAEXXZ	100.0000	100.0000	2	663da4d3da60	0x13dc90	100.0000	
-gameapp	?Init@CGameApp@@UAEHPAUHINSTANCE__@@PAD11HHH@Z	100.0000	100.0000	4	b5442a9db664	0x13d7b0	100.0000	
-gameapp	?InitInstance@CGameApp@@UAEHPAUGameInfo@@PAUtagWNDCLASSA@@PAUtagCREATESTRUCTA@@@Z	100.0000	100.0000	4	d7b55ccd4798	0x13d5d0	100.0000	
-gameapp	?InitializeAccelerators@CGameApp@@UAEHPBD@Z	100.0000	100.0000	2	a043bfba7ab5	0x13dc20	100.0000	
-gameapp	?InitializeDefaultCreateStruct@CGameApp@@UAEXXZ	100.0000	100.0000	5	be7fe2cf3ea9	0x13da50	100.0000	
+gameapp	??0CGameMgr@@QAE@XZ	100.0000	100.0000	5	82950daad989	0x13dd10	100.0000	
+gameapp	?Close@CGameMgr@@UAEXXZ	100.0000	100.0000	3	6a2daeae078b	0x13ddb0	100.0000	
+gameapp	?CloseResources@CGameApp@@UAEXXZ	100.0000	100.0000	4	f7b1ba36d735	0x13d8c0	100.0000	
+gameapp	?FreeGameManager@CGameApp@@UAEXXZ	100.0000	100.0000	3	3ae07aef5438	0x13dc90	100.0000	
+gameapp	?Init@CGameApp@@UAEHPAUHINSTANCE__@@PAD11HHH@Z	100.0000	100.0000	5	eec3ae13f8e3	0x13d7b0	100.0000	
+gameapp	?InitInstance@CGameApp@@UAEHPAUGameInfo@@PAUtagWNDCLASSA@@PAUtagCREATESTRUCTA@@@Z	100.0000	100.0000	5	86aa9ea6ab37	0x13d5d0	100.0000	
+gameapp	?InitializeAccelerators@CGameApp@@UAEHPBD@Z	100.0000	100.0000	3	80f9c2cce11f	0x13dc20	100.0000	
+gameapp	?InitializeDefaultCreateStruct@CGameApp@@UAEXXZ	100.0000	100.0000	6	4c277a4a0e3b	0x13da50	100.0000	
 gameapp	?InitializeDefaultWindowClass@CGameApp@@UAEXXZ	100.0000	100.0000	4	b956d16f9b49	0x13d9b0	100.0000	
 gameapp	?InitializeGameManager@CGameApp@@UAEPAVCGameMgr@@XZ	100.0000	100.0000	1	ed68dc7d2291	0x13dbc0	100.0000	
 gameapp	?InitializeGameWindow@CGameApp@@UAEPAVCGameWnd@@XZ	100.0000	100.0000	1	754b086ea672	0x13db60	100.0000	
 gameapp	?OnIdle@CGameApp@@UAEXXZ	100.0000	100.0000	1	93e2f5d62393	0x13dc70	100.0000	
-gameapp	?PerFrameTick@CGameMgr@@UAEHXZ	100.0000	100.0000	3	f711e27d945c	0x13ddc0	100.0000	
+gameapp	?PerFrameTick@CGameMgr@@UAEHXZ	100.0000	100.0000	4	1a287beb7c70	0x13ddc0	100.0000	
 gameapp	?ReportError@CGameApp@@UAEXIJ@Z	100.0000	100.0000	3	9b0011ac0ffc	0x13dcb0	100.0000	
-gameapp	?ResetFpsSampleWindow@CGameMgr@@QAEXH@Z	100.0000	100.0000	3	44513f0dc636	0x13de70	100.0000	
+gameapp	?ResetFpsSampleWindow@CGameMgr@@QAEXH@Z	100.0000	100.0000	4	65fb2b4278c9	0x13de70	100.0000	
 gameapp	?ResetFrameTiming@CGameMgr@@QAEXXZ	100.0000	100.0000	2	50996e4a715c	0x13dea0	100.0000	
-gameapp	?Run@CGameMgr@@UAEHPAVCGameWnd@@PAD@Z	100.0000	100.0000	4	d412e6195cf8	0x13dd50	100.0000	
-gameapp	?RunMessageLoop@CGameApp@@UAEHXZ	100.0000	100.0000	4	413c0345c20c	0x13d910	100.0000	
+gameapp	?Run@CGameMgr@@UAEHPAVCGameWnd@@PAD@Z	100.0000	100.0000	5	2e46cb98e965	0x13dd50	100.0000	
+gameapp	?RunMessageLoop@CGameApp@@UAEHXZ	100.0000	100.0000	5	313e13e6df20	0x13d910	100.0000	
 gameapp	?SetFrameRate@CGameMgr@@QAEXH@Z	100.0000	100.0000	3	25b93a1b1bae	0x13dee0	100.0000	
 gameapp	?ShowError@CGameApp@@UAEXXZ	100.0000	100.0000	1	cpp:24e47f392974	0x80db0	100.0000	
-gameapp	?SpinWaitForMs@CGameMgr@@QAEXH@Z	100.0000	100.0000	2	5cd182745286	0x13dec0	100.0000	
-gameapp	?TrySetFrameRate@CGameMgr@@QAEHH@Z	100.0000	100.0000	2	6ccc61744064	0x13df00	100.0000	
-gameapp	?WaitKeyEdge@@YAXHH@Z	100.0000	100.0000	6	f54c424ed505	0x13df30	100.0000	
+gameapp	?SpinWaitForMs@CGameMgr@@QAEXH@Z	100.0000	100.0000	3	099790f6149c	0x13dec0	100.0000	
+gameapp	?TrySetFrameRate@CGameMgr@@QAEHH@Z	100.0000	100.0000	3	f964d2961c2b	0x13df00	100.0000	
+gameapp	?WaitKeyEdge@@YAXHH@Z	100.0000	100.0000	7	af472d47f84f	0x13df30	100.0000	
 gameassetnamespaces	?LoadGameAssetNamespaces@CState@@UAEHPAVCGruntzMgr@@HH@Z	100.0000	100.0000	24	32ac942b7b0f	0xf9ea0	100.0000	
 gamedevice	?Create@CGameDevice@@UAEHPAUIDirectInputA@@PBU_GUID@@PAUHWND__@@@Z	100.0000	100.0000	3	bbf2d625c203	0x134260	100.0000	
 gamedevice	?ReleaseDevices@CGameDevice@@UAEXXZ	100.0000	100.0000	2	69e5c8e96cc1	0x1342b0	100.0000	
@@ -2011,9 +2011,9 @@ gamelevelmove	??1CObjectActivationGrid@@UAE@XZ	100.0000	100.0000	1	78b63b78841e	
 gamelevelmove	??1CWwdGrid@@UAE@XZ	100.0000	100.0000	1	cpp:196267b9ebad	0x168c10	100.0000	
 gamelevelmove	??_GCObjectActivationGrid@@UAEPAXI@Z	100.0000	100.0000	1	cpp:08eecef35a65	0x168280	100.0000	
 gamelevelmove	??_GCWwdGrid@@UAEPAXI@Z	100.0000	100.0000	1	cpp:196267b9ebad	0x168bf0	100.0000	
-gamelevelmove	?ApplyMove@CGameLevel@@QAEHPAUCGameObject@@HHH@Z	100.0000	100.0000	6	0a59b353b04d	0x167130	100.0000	
-gamelevelmove	?BroadPhase@CGameLevel@@QAEHPAUCGameObject@@HH@Z	100.0000	99.8209	11	9a3e6d8f9f52	0x167ea0	100.0000	
-gamelevelmove	?Init@CWwdSpatialMgr@@QAEHPAVCDDrawChildGroup@@PAUtagRECT@@PAH22222@Z	100.0000	100.0000	7	ffc27f98c0c7	0x168080	100.0000	
+gamelevelmove	?ApplyMove@CGameLevel@@QAEHPAUCGameObject@@HHH@Z	100.0000	100.0000	7	b666e49d7e6d	0x167130	100.0000	
+gamelevelmove	?BroadPhase@CGameLevel@@QAEHPAUCGameObject@@HH@Z	99.8209	99.8209	12	8d80cc002e4d	0x167ea0	100.0000	
+gamelevelmove	?Init@CWwdSpatialMgr@@QAEHPAVCDDrawChildGroup@@PAUtagRECT@@PAH22222@Z	100.0000	100.0000	8	907152294dea	0x168080	100.0000	
 gamelevelmove	?MoveAxisAligned@CGameLevel@@QAEHPAUCGameObject@@HHH@Z	100.0000	100.0000	2	73e4b20fd77d	0x1671c0	100.0000	
 gamelevelmove	?MoveStepXHi@CGameLevel@@QAEHPAUCGameObject@@HHPAHH@Z	100.0000	100.0000	12	fb1a74ddd4db	0x167260	100.0000	
 gamelevelmove	?MoveStepXLo@CGameLevel@@QAEHPAUCGameObject@@HHPAHH@Z	100.0000	100.0000	12	28eb249571de	0x167450	100.0000	
@@ -2057,22 +2057,22 @@ gamestats	?SumToyzAvailableForCurrentArea@CGameStats@@QAEHXZ	100.0000	100.0000	2
 gamestats	?SumToyzCollectedForCurrentArea@CGameStats@@QAEHXZ	100.0000	100.0000	2	562df293bc3c	0xfcf20	100.0000	
 gamestats	?UpdateLevelRecord@CGameStats@@QAEXHH@Z	100.0000	100.0000	4	d8fffe4287ce	0xfd330	100.0000	
 gamewnd	??0CGameWnd@@QAE@XZ	100.0000	100.0000	2	5e4fe5071691	0x13cf00	100.0000	
-gamewnd	?CreateAndShow@CGameWnd@@QAEHPAUtagCREATESTRUCTA@@PAVCGameApp@@@Z	100.0000	100.0000	2	e09e0e22e8ef	0x13cf20	100.0000	
+gamewnd	?CreateAndShow@CGameWnd@@QAEHPAUtagCREATESTRUCTA@@PAVCGameApp@@@Z	100.0000	100.0000	3	dd7f8851a085	0x13cf20	100.0000	
 gamewnd	?Destroy@CGameWnd@@QAEXXZ	100.0000	100.0000	1	1443a78bb248	0x13cfb0	100.0000	
 gamewnd	?DiscardMessages@CGameWnd@@QAEXIH@Z	100.0000	100.0000	2	d1a280a54ee1	0x13d4e0	100.0000	
 gamewnd	?DiscardMessagesInRange@CGameWnd@@QAEXIIH@Z	100.0000	100.0000	2	ad644a0908a9	0x13d530	100.0000	
-gamewnd	?GameWindowProc@CGameApp@@SGJPAUHWND__@@IIJ@Z	100.0000	100.0000	2	95333dce32b5	0x13cff0	100.0000	
-gamewnd	?OnActivateApp@CGameWnd@@UAEHIJ@Z	100.0000	100.0000	1	a614e7287f08	0x13d470	100.0000	
-gamewnd	?OnChar@CGameWnd@@UAEHIJ@Z	100.0000	100.0000	1	44eed7b6f996	0x13d440	100.0000	
-gamewnd	?OnClose@CGameWnd@@UAEHXZ	100.0000	100.0000	2	b1490942d111	0x13d4c0	100.0000	
-gamewnd	?OnCommand@CGameWnd@@UAEHIJ@Z	100.0000	100.0000	3	00dcd36e8dc4	0x13d3a0	100.0000	
-gamewnd	?OnCreate@CGameWnd@@UAEHJ@Z	100.0000	100.0000	1	9b207f71a2d8	0x13d390	100.0000	
-gamewnd	?OnKeyDown@CGameWnd@@UAEHIJ@Z	100.0000	100.0000	1	7398d44d5891	0x13d450	100.0000	
-gamewnd	?OnMove@CGameWnd@@UAEHHH@Z	100.0000	100.0000	1	6c1607bdbaf9	0x13d410	100.0000	
-gamewnd	?OnPaint@CGameWnd@@UAEHXZ	100.0000	100.0000	1	185c3433957e	0x13d430	100.0000	
-gamewnd	?OnSize@CGameWnd@@UAEHIHH@Z	100.0000	100.0000	1	35a9f87b480c	0x13d420	100.0000	
-gamewnd	?OnSysKeyDown@CGameWnd@@UAEHIJ@Z	100.0000	100.0000	1	893f7adbd35c	0x13d460	100.0000	
-gamewnd	?QuitMessageLoop@CGameWnd@@UAEHXZ	100.0000	100.0000	8	db409a40cc22	0x13d490	100.0000	
+gamewnd	?GameWindowProc@CGameApp@@SGJPAUHWND__@@IIJ@Z	100.0000	100.0000	3	736a648007a7	0x13cff0	100.0000	
+gamewnd	?OnActivateApp@CGameWnd@@UAEHIJ@Z	100.0000	100.0000	2	034b6ae7ac0f	0x13d470	100.0000	
+gamewnd	?OnChar@CGameWnd@@UAEHIJ@Z	100.0000	100.0000	2	c18953249253	0x13d440	100.0000	
+gamewnd	?OnClose@CGameWnd@@UAEHXZ	100.0000	100.0000	3	d5bf1d7bd78a	0x13d4c0	100.0000	
+gamewnd	?OnCommand@CGameWnd@@UAEHIJ@Z	100.0000	100.0000	4	9bd20e9cb0ed	0x13d3a0	100.0000	
+gamewnd	?OnCreate@CGameWnd@@UAEHJ@Z	100.0000	100.0000	2	5341ccc6ff29	0x13d390	100.0000	
+gamewnd	?OnDestroy@CGameWnd@@UAEHXZ	100.0000	100.0000	9	85f48c4ced4d	0x13d490	100.0000	
+gamewnd	?OnKeyDown@CGameWnd@@UAEHIJ@Z	100.0000	100.0000	2	38eeccedbed3	0x13d450	100.0000	
+gamewnd	?OnMove@CGameWnd@@UAEHHH@Z	100.0000	100.0000	2	0699ef58ba10	0x13d410	100.0000	
+gamewnd	?OnPaint@CGameWnd@@UAEHXZ	100.0000	100.0000	2	46edca8e9b6a	0x13d430	100.0000	
+gamewnd	?OnSize@CGameWnd@@UAEHIHH@Z	100.0000	100.0000	2	eed886d84362	0x13d420	100.0000	
+gamewnd	?OnSysKeyDown@CGameWnd@@UAEHIJ@Z	100.0000	100.0000	2	45a10b2671a3	0x13d460	100.0000	
 glyphstr	?DrawGlyphString@@YAHPAVCGameWorld@@HHPBDPAVCImageSet@@H@Z	100.0000	100.0000	6	05ea0ab063f9	0x115220	100.0000	
 glyphstr	?DrawTextToBackSurface@@YAHPAVCGameWorld@@PAVCString@@PAUtagRECT@@HHHHHH@Z	100.0000	100.0000	11	95f71926577a	0x115520	100.0000	
 glyphstr	?DrawTextToFrontSurface@@YAHPAVCGameWorld@@PAVCString@@PAUtagRECT@@HHHHHH@Z	100.0000	100.0000	9	55ac242b742b	0x115440	100.0000	
@@ -2162,7 +2162,7 @@ gruntbehavior	?FireActivation@CGrunt@@UAEXH@Z	100.0000	100.0000	4	a551b1c6a238	0
 gruntbehavior	?GruntInRadius@CGrunt@@QAEHHH@Z	90.9592	90.7347	9	f013ce3ccd05	0x67b00	90.9592	
 gruntbehavior	?PointInBounds@CGameLevel@@SAHPBUtagRECT@@HH@Z	100.0000	100.0000	4	47adeca89d45	0x6b330	100.0000	
 gruntbehavior	?RecordFrameTick@CGrunt@@UAEHXZ	100.0000	100.0000	1	df67f0190319	0x62b40	100.0000	
-gruntbehavior	?RectSegProbe@CGrunt@@QAEHPAUtagRECT@@PAUtagPOINT@@1@Z	97.3366	97.3366	2	32af34d26f5f	0x62b70	97.3366	
+gruntbehavior	?RectSegProbe@CGrunt@@QAEHPAUtagRECT@@PAUtagPOINT@@1@Z	97.3366	92.1980	2	32af34d26f5f	0x62b70	97.3366	
 gruntbehavior	?RegisterGruntActions@@YAXXZ	100.0000	100.0000	11	24d955af8006	0x5be30	100.0000	
 gruntbehavior	?ResetIdleAnimation@CGrunt@@QAEXHHH@Z	97.6858	97.6858	29	979261f31ee2	0x62e10	97.6858	
 gruntbehavior	?SetWingzEnabled@CGrunt@@QAEHH@Z	94.1422	94.1422	28	46c2d8e8305d	0x68880	94.1422	
@@ -2207,7 +2207,7 @@ gruntcombat	?TryAttackRememberedTarget@CGrunt@@QAEPAV1@H@Z	100.0000	100.0000	15	
 gruntdefensealt	?StepObjectGuardBehavior@CGrunt@@QAEHXZ	93.9753	93.9753	47	55db8c33caa0	0xf1c70	93.9753	
 gruntdefenselean	?StepMagicWandGruntBehavior@CGrunt@@QAEHXZ	96.3770	95.6885	63	030899843e07	0xf8240	96.3770	
 gruntdefensestep	?StepScrollGruntBehavior@CGrunt@@QAEHXZ	98.2621	98.2621	62	53fffca11d07	0xf2b20	98.2621	
-gruntdiggerstep	?StepDiggerBehavior@CGrunt@@QAEHXZ	95.3827	95.3627	40	22cdeabcfcc0	0xf36a0	95.3827	
+gruntdiggerstep	?StepDiggerBehavior@CGrunt@@QAEHXZ	95.3827	95.3827	40	22cdeabcfcc0	0xf36a0	95.3827	
 gruntgoosuckerstep	?CellTargetable@@YAHHH@Z	89.4688	89.4688	6	48552d2e876e	0xf0db0	89.4688	
 gruntgoosuckerstep	?StepGooSuckerBehavior@CGrunt@@QAEHXZ	94.7021	94.7021	33	e50a3b583911	0xf0e20	94.7021	
 gruntindicatorlogic	??0CGruntHealthSprite@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	7	8224b55988f1	0x7eb00	100.0000	
@@ -2502,7 +2502,7 @@ gruntzmgr	?RunModalDialog@CGruntzMgr@@QAEHPBDP6GHPAUHWND__@@IIJ@ZH@Z	100.0000	10
 gruntzmgr	?RunSaveGameDialog@CGruntzMgr@@QAEHXZ	100.0000	100.0000	5	fe80a98a0acc	0x92420	100.0000	
 gruntzmgr	?SaveState@CGruntzMgr@@QAEHPAVCFileMemBase@@@Z	100.0000	100.0000	7	e151ec76ae23	0x93620	100.0000	
 gruntzmgr	?ScanObjectsInRadius@CGruntzMgr@@QAEHHHHHP6AHPAUCGameObject@@H@ZH@Z	100.0000	100.0000	7	1c15e1647b2d	0x92180	100.0000	
-gruntzmgr	?ScanObjectsInRect@CGruntzMgr@@QAEHHHPAUtagRECT@@HP6AHPAUCGameObject@@H@ZH@Z	100.0000	100.0000	6	72c8f2adb7b2	0x92250	100.0000	
+gruntzmgr	?ScanObjectsInRect@CGruntzMgr@@QAEHHHPAUtagRECT@@HP6AHPAUCGameObject@@H@ZH@Z	100.0000	91.9480	6	72c8f2adb7b2	0x92250	100.0000	
 gruntzmgr	?SerializeGameState@CGruntzMgr@@QAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	8	39669f8c96af	0x93460	100.0000	
 gruntzmgr	?SetAssetRoot@CGruntzMgr@@QAEHPAD@Z	100.0000	100.0000	2	8ad8fe2489f7	0x92060	100.0000	
 gruntzmgr	?SetGameClock@CGruntzMgr@@QAEXHHH@Z	100.0000	100.0000	3	9c38eeec671a	0x8f7b0	100.0000	
@@ -2618,9 +2618,9 @@ hazardlogic	?SerializeDispatch@CSpotLight@@UAEHPAVCFileMemBase@@W4SerialMode@@W4
 hazardlogic	?SerializeDispatch@CUFO@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@PAUCGameObject@@@Z	100.0000	100.0000	7	664f35d2e8e6	0xb4c40	100.0000	
 hazardlogic	?StartWaypointMovement@CPathHazard@@UAEHXZ	100.0000	100.0000	10	24335500424d	0xb47e0	100.0000	
 hazardlogic	?Tick@CKitchenSlime@@QAEHXZ	99.9112	99.9112	43	c31e636227b1	0xb2ca0	99.9112	
-hazardlogic	?Tick@CSpotLight@@QAEHXZ	84.2097	83.2984	35	5ba9a2e00b95	0xb1af0	84.2097	
+hazardlogic	?Tick@CSpotLight@@QAEHXZ	84.2097	84.2097	35	5ba9a2e00b95	0xb1af0	84.2097	
 hazardlogic	?Update@CRollingBall@@QAEHXZ	96.9690	96.9690	75	aad73d801d3c	0xb0140	96.9690	
-hazardlogic	?Update@CSpotLight@@QAEHXZ	81.3820	77.8315	26	49647fd50e98	0xb1ee0	81.3820	
+hazardlogic	?Update@CSpotLight@@QAEHXZ	81.3820	76.7079	26	49647fd50e98	0xb1ee0	81.3820	
 hazardlogic	?UpdateMovement@CPathHazard@@UAEHXZ	100.0000	100.0000	24	843acaafce61	0xb4020	100.0000	
 hazardlogic	?UpdateMovement@CRainCloud@@UAEHXZ	100.0000	100.0000	10	a6bfc776b2bc	0xb4350	100.0000	
 hazardlogic	?UpdateMovement@CUFO@@UAEHXZ	100.0000	100.0000	2	9e7a7cf6f8f8	0xb4330	100.0000	
@@ -2811,14 +2811,14 @@ lightfxmgr	?Init@CLightFxMgr@@QAEHPAVCGruntzMgr@@0@Z	100.0000	100.0000	4	49d4d4c
 lightfxmgr	?Reset@CLightFxMgr@@QAEXXZ	100.0000	100.0000	18	806481473e67	0x9dc80	100.0000	
 lightfxrender	?AllocSurface@CMinimap@@QAEHXZ	100.0000	100.0000	7	0649caf1c62c	0xa33e0	100.0000	
 lightfxrender	?BeginMinimapPan@CMinimap@@QAEHHHH@Z	100.0000	100.0000	6	2c5368c29fc3	0xa9480	100.0000	
-lightfxrender	?BuildGruntziclezPalette@CMinimap@@QAEHXZ	100.0000	97.3926	7	ea3446516582	0xa4890	100.0000	
+lightfxrender	?BuildGruntziclezPalette@CMinimap@@QAEHXZ	100.0000	96.7965	7	ea3446516582	0xa4890	100.0000	
 lightfxrender	?BuildHighOnSweetzPalette@CMinimap@@QAEHXZ	100.0000	96.0569	6	c26e09e7bd00	0xa5d90	100.0000	
-lightfxrender	?BuildHighRollerzPalette@CMinimap@@QAEHXZ	99.9209	97.5628	6	b0adf7a1690b	0xa67d0	99.9209	
-lightfxrender	?BuildHoneyPalette@CMinimap@@QAEHXZ	100.0000	97.9081	6	f0c1ae147943	0xa7260	100.0000	
-lightfxrender	?BuildMiniatureMasterzPalette@CMinimap@@QAEHXZ	100.0000	99.9154	6	43c94ba5b13c	0xa7d50	100.0000	
-lightfxrender	?BuildRockyRoadzPalette@CMinimap@@QAEHXZ	99.3820	97.1320	6	f59b416f4b93	0xa3dc0	100.0000	
+lightfxrender	?BuildHighRollerzPalette@CMinimap@@QAEHXZ	99.9209	97.5597	6	b0adf7a1690b	0xa67d0	99.9209	
+lightfxrender	?BuildHoneyPalette@CMinimap@@QAEHXZ	100.0000	97.8720	6	f0c1ae147943	0xa7260	100.0000	
+lightfxrender	?BuildMiniatureMasterzPalette@CMinimap@@QAEHXZ	100.0000	99.8533	6	43c94ba5b13c	0xa7d50	100.0000	
+lightfxrender	?BuildRockyRoadzPalette@CMinimap@@QAEHXZ	99.3820	97.1630	6	f59b416f4b93	0xa3dc0	100.0000	
 lightfxrender	?BuildSpacePalette@CMinimap@@QAEHXZ	100.0000	99.4785	6	394e0478c17e	0xa8900	100.0000	
-lightfxrender	?BuildTropiczPalette@CMinimap@@QAEHXZ	99.3762	97.1991	6	841815ba128b	0xa5310	100.0000	
+lightfxrender	?BuildTropiczPalette@CMinimap@@QAEHXZ	99.3762	97.2304	6	841815ba128b	0xa5310	100.0000	
 lightfxrender	?ContinueMinimapPan@CMinimap@@QAEHHHH@Z	100.0000	100.0000	6	9226ef43948c	0xa95d0	100.0000	
 lightfxrender	?Draw@CMinimap@@QAEHPAVCRenderBuffer@@PAUtagRECT@@@Z	77.6667	77.6667	16	6873d784ecbe	0xa3820	77.6667	
 lightfxrender	?DrawBorder@CMinimap@@QAEXPAUtagRECT@@PAVCRenderBuffer@@H@Z	100.0000	100.0000	9	c77a8ec25b87	0xa3b50	100.0000	
@@ -2852,7 +2852,7 @@ mapmgr	?Allocate@CBrickzNodePool@@QAEHI@Z	91.0200	91.0200	3	49ca70421927	0x9e740
 mapmgr	?ExpandNeighbor@CMapMgr@@QAEHPAUBrickzNode@@HHHH@Z	88.2530	88.2530	6	cc0cbf734f6e	0x9f010	88.2530	
 mapmgr	?FindClosedNode@CMapMgr@@QAEPAUBrickzNode@@HH@Z	100.0000	100.0000	3	0c350220a526	0x9f540	100.0000	
 mapmgr	?FindOpenNode@CMapMgr@@QAEPAUBrickzNode@@HH@Z	100.0000	100.0000	3	cbfcd415d791	0x9f500	100.0000	
-mapmgr	?FindPath@CMapMgr@@UAEHHHHHPAVCPtrList@@HHH@Z	98.1780	98.1780	10	b7f50c42391e	0x9eca0	98.1780	
+mapmgr	?FindPath@CMapMgr@@UAEHHHHHPAVCPtrList@@HHH@Z	98.1780	98.1326	10	b7f50c42391e	0x9eca0	98.1780	
 mapmgr	?Free@CBrickzCellNodePool@@QAEXXZ	100.0000	100.0000	3	929333f14b22	0x9e900	100.0000	
 mapmgr	?Free@CBrickzNodePool@@QAEXXZ	100.0000	100.0000	3	bf07dbc77f66	0x9e7e0	100.0000	
 mapmgr	?InsertOpenNode@CMapMgr@@QAEHPAUBrickzNode@@@Z	100.0000	100.0000	2	1886e9bc8c61	0x9f370	100.0000	
@@ -3306,7 +3306,7 @@ netsessionmgr	?AllPeerWindowsReached@CNetSession@@QAEHH@Z	100.0000	100.0000	4	27
 netsessionmgr	?AllocateGruntRecord@@YAPAUGruntRec@@H@Z	100.0000	100.0000	3	e7e02eaa4041	0xbf530	100.0000	
 netsessionmgr	?BuildGruntzCrcInfo@CNetSession@@QAEXXZ	99.9198	99.9198	22	a059cbd94cb6	0xbf1d0	99.9198	
 netsessionmgr	?ClearDrainAcks@CNetCmdSlot@@QAEXXZ	100.0000	100.0000	3	f6c29a9dd696	0xbf120	100.0000	
-netsessionmgr	?ComputeChecksum@CNetSession@@QAEHXZ	96.4459	96.4324	28	9afdfbeea40b	0xc0590	96.4662	
+netsessionmgr	?ComputeChecksum@CNetSession@@QAEHXZ	96.4459	96.4392	28	9afdfbeea40b	0xc0590	96.4662	
 netsessionmgr	?CreateSlot@CNetSession@@QAEPAUCNetCmdSlot@@HW4NetSlotState@@@Z	100.0000	100.0000	6	d46f59acaf9b	0xbfff0	100.0000	
 netsessionmgr	?Dispatch@CNetSession@@QAEHHPAUCNetPacketPrefix@@H@Z	100.0000	100.0000	4	6f45adf9d33d	0xbf700	100.0000	
 netsessionmgr	?DispatchSystemMessage@CNetSession@@QAEHPAUDPMSG_GENERIC@@H@Z	100.0000	100.0000	3	bf34d97947f2	0xbf7c0	100.0000	
@@ -3406,7 +3406,7 @@ play	?PlayCurseMusic@CPlay@@QAEXXZ	100.0000	100.0000	6	1c28d5e189ce	0xd88f0	100.
 play	?PrepareReturnToMenu@CPlay@@QAEHXZ	100.0000	100.0000	8	e14e058fdeca	0xcef50	100.0000	
 play	?ProfileDeltaFrame@CPlay@@QAEHXZ	100.0000	100.0000	14	8cdecd2b3df2	0xca0a0	100.0000	
 play	?ProfileInputFrame@CPlay@@QAEHXZ	100.0000	100.0000	23	57d7c7fba0a3	0xc9e40	100.0000	
-play	?RandomizePlayerAssignments@CPlay@@QAEHXZ	100.0000	99.8477	13	18fd77486db9	0xd9290	100.0000	
+play	?RandomizePlayerAssignments@CPlay@@QAEHXZ	100.0000	100.0000	13	18fd77486db9	0xd9290	100.0000	
 play	?ReleaseResources@CPlay@@UAEXXZ	100.0000	100.0000	16	b731ba787394	0xc8700	100.0000	
 play	?Render@CPlay@@UAEHXZ	98.9008	98.9008	59	c00433f1ec84	0xc8cf0	98.9008	
 play	?ResetRightClickState@CPlay@@QAEXXZ	100.0000	100.0000	1	6d119bff1a05	0xcee50	100.0000	
@@ -3458,7 +3458,7 @@ projectile	??0CProjectile@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	8	2e967dcbdd
 projectile	??0CTimeBomb@@QAE@PAUCGameObject@@@Z	96.8387	96.8387	19	915067bb2253	0xe1b90	96.8387	
 projectile	??1CProjectile@@UAE@XZ	100.0000	100.0000	6	a8bb5a743662	0xdef60	100.0000	
 projectile	?AdvanceAnimationAndDeleteWhenComplete@CProjectile@@QAEHXZ	100.0000	100.0000	9	f0586d501bb3	0xe05e0	100.0000	
-projectile	?AdvanceMotion@CBoomerang@@UAEXXZ	100.0000	99.9535	14	00e3db546b42	0xe08b0	100.0000	
+projectile	?AdvanceMotion@CBoomerang@@UAEXXZ	100.0000	100.0000	14	00e3db546b42	0xe08b0	100.0000	
 projectile	?AdvanceMotion@CProjectile@@UAEXXZ	97.7564	97.7564	32	416987d22b8c	0xdfd00	97.7564	
 projectile	?DispatchBoomerangLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	5	4dfb2283498b	0xde9e0	100.0000	
 projectile	?DispatchProjectileLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	5	057dc86a2e12	0xde8a0	100.0000	
@@ -3654,7 +3654,7 @@ savegamedialogs	?SetSaveSlotDialogName@@YAXPAUHWND__@@PAVCSaveGame@@PAUSaveSlot@
 savescreenshot	?SaveScreenshot@@YAHPAVCDDSurface@@PAVCRegMgr@@PAVCGruntzMgr@@HHPADH@Z	100.0000	100.0000	12	7781eca6cfd4	0x114ff0	100.0000	
 sbi_gruntmachine	?Initialize@CSBI_GruntMachine@@QAEHPAVCStatusBarMgr@@PAVCGameWorld@@W4SbiCommandId@@W4StatusBarTab@@UtagRECT@@PBDHH@Z	97.8370	97.8370	20	2faf8646ecd6	0xe8a70	97.8370	
 sbi_gruntmachine	?Refresh@CSBI_GruntMachine@@UAEHH@Z	100.0000	100.0000	1	d7ecb21a8c97	0xe8c90	100.0000	
-sbi_gruntmachine	?Render@CSBI_GruntMachine@@UAEHXZ	100.0000	95.7692	11	63689e1b6e06	0xe8cb0	100.0000	
+sbi_gruntmachine	?Render@CSBI_GruntMachine@@UAEHXZ	100.0000	99.5385	11	63689e1b6e06	0xe8cb0	100.0000	
 sbi_gruntmachine	?Reset@CSBI_GruntMachine@@UAEXXZ	100.0000	100.0000	3	2ad77e892d4e	0xe8c70	100.0000	
 sbi_gruntmachine	?SerializeFields@CSBI_GruntMachine@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	11	5417b7a199ba	0xe8e00	100.0000	
 sbi_gruntmachine	?SetFrames@CSBI_GruntMachine@@QAEXHH@Z	100.0000	100.0000	4	7bf24625b1a5	0xe8dc0	100.0000	
@@ -3671,7 +3671,7 @@ sbi_imageset	?SetFrameIndex@CSBI_ImageSet@@UAEXH@Z	100.0000	100.0000	2	7b8f561f0
 sbi_imageset	?SetupImage@CSBI_ImageSet@@UAEHPAVCStatusBarMgr@@PAVCGameWorld@@W4SbiCommandId@@W4StatusBarTab@@UtagRECT@@PBDHH@Z	81.7692	81.7692	14	ac1fcd769d29	0xe72f0	81.7692	
 sbi_imagesetani	?Init@CSBI_ImageSetAni@@UAEHPAVCStatusBarMgr@@PAVCGameWorld@@W4SbiCommandId@@W4StatusBarTab@@UtagRECT@@PBDHHHHH@Z	100.0000	100.0000	13	786d31a5f062	0xe7980	100.0000	
 sbi_imagesetani	?Refresh@CSBI_ImageSetAni@@UAEHH@Z	100.0000	100.0000	1	e19451579b19	0xe7ae0	100.0000	
-sbi_imagesetani	?Render@CSBI_ImageSetAni@@UAEHXZ	100.0000	99.7333	8	4320b620fd04	0xe7b00	100.0000	
+sbi_imagesetani	?Render@CSBI_ImageSetAni@@UAEHXZ	100.0000	100.0000	8	4320b620fd04	0xe7b00	100.0000	
 sbi_imagesetani	?SerializeFields@CSBI_ImageSetAni@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	4	3a3c10c1feea	0xe7cd0	100.0000	
 sbi_imagesetani	?SetRange@CSBI_ImageSetAni@@UAEXHHHHH@Z	100.0000	100.0000	8	58007d79ca10	0xe7c30	100.0000	
 sbi_menuitem	?ClearHighlight@CSBI_MenuItem@@QAEHXZ	100.0000	100.0000	2	0ad13c31c7a7	0xe84f0	100.0000	
@@ -4010,7 +4010,7 @@ spriteloaders	?Serialize@CLevelTimer@@QAEHPAVCFileMemBase@@@Z	100.0000	100.0000	
 spriteloaders	?SerializeDispatch@CLevelTimer@@QAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	7	290c500345e6	0x9c1c0	100.0000	
 spriteloaders	?SetTime@CLevelTimer@@QAEXHH@Z	100.0000	100.0000	7	2b73958eb2b9	0x9c090	100.0000	
 spriteloaders	?Tick@CLevelTimer@@QAEHH@Z	98.8075	98.8075	64	df93ed7c34b2	0x9bca0	98.8075	
-spriteref	?Build@CGruntPalette@@QAEHPAVCShadeTableCache@@PAUCShadeTable@@W4ColorTint@@@Z	100.0000	85.3208	3	80eee5267547	0xe2df0	100.0000	
+spriteref	?Build@CGruntPalette@@QAEHPAVCShadeTableCache@@PAUCShadeTable@@W4ColorTint@@@Z	100.0000	83.1877	3	80eee5267547	0xe2df0	100.0000	
 spriteref	?Free@CGruntPalette@@QAEXXZ	100.0000	100.0000	7	7e59314982f9	0xe32e0	100.0000	
 spritereftable	?Add@CGruntPaletteTable@@QAEPAVCGruntPalette@@PADW4ColorTint@@@Z	100.0000	100.0000	13	bbaf275c30a2	0xe2890	100.0000	
 spritereftable	?BuildToolToyColorTable@CGruntPaletteTable@@QAEHPAVCRezMgr@@@Z	100.0000	100.0000	5	2042ce49a763	0xe2400	100.0000	
@@ -4363,7 +4363,7 @@ triggermgr	?ToggleToolTargeting@CTriggerMgr@@QAEHXZ	100.0000	100.0000	13	c7f5a6f
 triggermgr	?ToggleToyTargeting@CTriggerMgr@@QAEHXZ	100.0000	100.0000	15	68a1766cc581	0x7d5c0	100.0000	
 triggermgr	?UnregisterUnit@CTriggerMgr@@QAEXHHH@Z	99.8039	99.8039	17	5ba240ceaa3a	0x79fb0	99.8039	
 triggermgr	?UpdateCameraTracking@CTriggerMgr@@QAEHXZ	100.0000	99.1379	11	df5318c0bc7a	0x788d0	100.0000	
-triggermgr	?UpdateTargetingCursor@CTriggerMgr@@QAEHJJ@Z	91.3390	91.3390	55	1516bbbf17df	0x78a50	91.3955	
+triggermgr	?UpdateTargetingCursor@CTriggerMgr@@QAEHJJ@Z	91.3955	91.3955	55	1516bbbf17df	0x78a50	91.3955	
 triggermgrgrid	?ApplySwitch@CTriggerMgr@@QAEHPAVCGrunt@@HH@Z	99.9548	99.9548	25	d92db394f832	0x6d300	99.9548	
 triggermgrgrid	?CheckWarpStoneExit@CTriggerMgr@@QAEXHHTHitSpanArg@1@@Z	100.0000	100.0000	19	a9d5ef577f56	0x6ea00	100.0000	
 triggermgrgrid	?Cleanup@CTriggerMgr@@QAEXXZ	100.0000	100.0000	5	4b9bb7b4ce3f	0x6b680	100.0000	
@@ -4546,7 +4546,7 @@ wwdfactoryobject	??_GCWwdDeferredObject@@UAEPAXI@Z	100.0000	100.0000	1	cpp:e7b04
 wwdfactoryobject	??_GCWwdDotObject@@UAEPAXI@Z	100.0000	100.0000	1	cpp:e7b04c8f265f	0x15c050	100.0000	
 wwdfactoryobject	??_GCWwdGameObject@@UAEPAXI@Z	100.0000	100.0000	1	cpp:e7b04c8f265f	0x15bcf0	100.0000	
 wwdfactoryobject	??_GCWwdSpriteObject@@UAEPAXI@Z	100.0000	100.0000	1	cpp:e7b04c8f265f	0x15b770	100.0000	
-wwdfactoryobject	?Advance@CAniAdvanceCursor@@QAEHI@Z	94.2933	94.2933	25	f78dd4f7fa3b	0x15c360	94.2933	
+wwdfactoryobject	?Advance@CAniAdvanceCursor@@QAEHI@Z	94.2933	94.2933	26	5619c34c9ffa	0x15c360	94.2933	
 wwdfactoryobject	?BindSprite@CAniAdvanceCursor@@QAEXPAVCWwdSpriteObject@@@Z	95.4167	95.4167	8	e19363c017e5	0x15c290	95.4167	
 wwdfactoryobject	?BltDirty@CWwdDeferredObject@@UAEXPAVCRenderBuffer@@0@Z	100.0000	100.0000	3	e2fbd386b3a2	0x15ba80	100.0000	
 wwdfactoryobject	?BltDirtyEx@CWwdDeferredObject@@UAEXPAVCRenderSurface@@PAVCRenderBuffer@@1@Z	100.0000	100.0000	4	8d8d61acd81e	0x15ba90	100.0000	
@@ -4564,10 +4564,10 @@ wwdfactoryobject	?GetClassId@CWwdSpriteObject@@UAE?AW4LoadableClassId@@XZ	100.00
 wwdfactoryobject	?GetDotColor@CWwdDotObject@@UAEEXZ	100.0000	100.0000	2	d3ac5be11d80	0x15c030	100.0000	
 wwdfactoryobject	?GetFrame@CImageSet@@QAEPAVCImage@@H@Z	100.0000	100.0000	3	174aaba57b2f	0x15cc30	100.0000	
 wwdfactoryobject	?IsLoaded@CAniAdvanceCursor@@UAEHXZ	100.0000	100.0000	1	c7e315f40ab3	0x15b6a0	100.0000	
-wwdfactoryobject	?IsLoaded@CGameObject@@UAEHXZ	100.0000	100.0000	3	05214558452a	0x15b370	100.0000	
-wwdfactoryobject	?IsLoaded@CWwdDeferredObject@@UAEHXZ	100.0000	100.0000	4	c818668cb7c1	0x15ba40	100.0000	
-wwdfactoryobject	?IsLoaded@CWwdDotObject@@UAEHXZ	100.0000	100.0000	4	230d97fe32b1	0x15c000	100.0000	
-wwdfactoryobject	?IsLoaded@CWwdGameObject@@UAEHXZ	100.0000	100.0000	2	930a1eb18903	0x15bcd0	100.0000	
+wwdfactoryobject	?IsLoaded@CGameObject@@UAEHXZ	100.0000	100.0000	4	217ae62799b8	0x15b370	100.0000	
+wwdfactoryobject	?IsLoaded@CWwdDeferredObject@@UAEHXZ	100.0000	100.0000	5	6817c48a7d0a	0x15ba40	100.0000	
+wwdfactoryobject	?IsLoaded@CWwdDotObject@@UAEHXZ	100.0000	100.0000	5	1663366c8778	0x15c000	100.0000	
+wwdfactoryobject	?IsLoaded@CWwdGameObject@@UAEHXZ	100.0000	100.0000	3	d94aec5d63ae	0x15bcd0	100.0000	
 wwdfactoryobject	?NextRandomValue@CAniFrameRecord@@QAEHXZ	100.0000	100.0000	2	344e23a93603	0x15cbe0	100.0000	
 wwdfactoryobject	?Notify@CGameObject@@QAEXPAU1@@Z	100.0000	100.0000	7	6f5a652f0123	0x15b650	100.0000	
 wwdfactoryobject	?RectsOverlap@CDDrawChildGroup@@QAEHPAUtagRECT@@0@Z	100.0000	100.0000	3	28fe16c70907	0x15bfb0	100.0000	
@@ -4578,9 +4578,9 @@ wwdfactoryobject	?Serialize@CAniAdvanceCursor@@QAEHPAVCFileMemBase@@@Z	100.0000	
 wwdfactoryobject	?SerializeDispatch@CAniAdvanceCursor@@QAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@PAUCGameObject@@@Z	100.0000	100.0000	5	050179944338	0x15c900	100.0000	
 wwdfactoryobject	?SetAnimation@CAniAdvanceCursor@@QAEXPAVCAnimationSequence@@@Z	100.0000	100.0000	8	870e20618ade	0x15c2d0	100.0000	
 wwdfactoryobject	?SetDotColor@CWwdDotObject@@UAEXE@Z	100.0000	100.0000	2	c7341de7b184	0x15c040	100.0000	
-wwdfactoryobject	?Setup@CWwdSpriteObject@@UAEHHHHPAUCLogicRecord@@@Z	100.0000	100.0000	3	f2ec9e70d635	0x15b940	100.0000	
-wwdfactoryobject	?SetupDeferred@CWwdDeferredObject@@UAEHHPAUCLogicRecord@@@Z	100.0000	100.0000	3	80d7ad6160b4	0x15bc30	100.0000	
-wwdfactoryobject	?SetupDot@CWwdDotObject@@UAEHHHHPAUCLogicRecord@@H@Z	100.0000	100.0000	4	557e9254ff13	0x15c1d0	100.0000	
+wwdfactoryobject	?Setup@CWwdSpriteObject@@UAEHHHHPAUCLogicRecord@@@Z	100.0000	100.0000	4	0c8fe9b0b384	0x15b940	100.0000	
+wwdfactoryobject	?SetupDeferred@CWwdDeferredObject@@UAEHHPAUCLogicRecord@@@Z	100.0000	100.0000	4	8bc846d7213f	0x15bc30	100.0000	
+wwdfactoryobject	?SetupDot@CWwdDotObject@@UAEHHHHPAUCLogicRecord@@H@Z	100.0000	100.0000	5	d06d596e5e91	0x15c1d0	100.0000	
 wwdfactoryobject	?Unload@CAniAdvanceCursor@@UAEXXZ	100.0000	100.0000	2	b7bc48accaed	0x15c2c0	100.0000	
 wwdfactoryobject	?Unload@CGameObject@@UAEXXZ	100.0000	100.0000	1	cpp:eb427527a25b	0x15b5d0	100.0000	
 wwdfactoryobject	?Unload@CWwdDeferredObject@@UAEXXZ	100.0000	100.0000	1	cpp:465bc707b096	0x15bc50	100.0000	
@@ -4599,9 +4599,10 @@ wwdgameobject	?BltDirtyRegions@CWwdSpriteObject@@UAEXPAVCRenderBuffer@@00@Z	100.
 wwdgameobject	?BuildFramesFromArchive@CImageSet@@UAEHPAVCRezDir@@@Z	100.0000	100.0000	7	24d9d4bdc42e	0x1521f0	100.0000	
 wwdgameobject	?CreateBlankFrame@CImageSet@@UAEPAVCImage@@HHHH@Z	100.0000	100.0000	5	732f29fb104a	0x152110	100.0000	
 wwdgameobject	?CreateDescriptorFrame@CImageSet@@UAEPAVCImage@@PAUPidHeader@@W4FileImageFormat@@HI@Z	100.0000	100.0000	5	6e2a3b5c726b	0x152060	100.0000	
-wwdgameobject	?EnsureAttackLogic@CGameObject@@QAEHPAUCLogicRecord@@@Z	100.0000	100.0000	4	a8e4e97c9739	0x150f90	100.0000	
-wwdgameobject	?EnsureBumpLogic@CGameObject@@QAEHPAUCLogicRecord@@@Z	100.0000	100.0000	4	30335aabe1dc	0x151070	100.0000	
-wwdgameobject	?EnsureHitLogic@CGameObject@@QAEHPAUCLogicRecord@@@Z	100.0000	100.0000	4	06dc62520612	0x150eb0	100.0000	
+wwdgameobject	?Deserialize@CGameObject@@QAEHPAVCFileMemBase@@@Z	100.0000	100.0000	8	dc80b9af92d3	0x151780	100.0000	
+wwdgameobject	?EnsureAttackLogic@CGameObject@@QAEHPAUCLogicRecord@@@Z	100.0000	100.0000	5	52b4e288199a	0x150f90	100.0000	
+wwdgameobject	?EnsureBumpLogic@CGameObject@@QAEHPAUCLogicRecord@@@Z	100.0000	100.0000	5	927ec784e5da	0x151070	100.0000	
+wwdgameobject	?EnsureHitLogic@CGameObject@@QAEHPAUCLogicRecord@@@Z	100.0000	100.0000	5	ab131740e4ae	0x150eb0	100.0000	
 wwdgameobject	?FindFrame@CImageSet@@QAEHPAVCImage@@PADPAH@Z	100.0000	100.0000	3	731fb3e69f07	0x1525c0	100.0000	
 wwdgameobject	?GetClassId@CLogicRecord@@UAE?AW4LoadableClassId@@XZ	100.0000	100.0000	2	931dc626b214	0x151d70	100.0000	
 wwdgameobject	?GetFirstFrameLightLevel@CImageSet@@QAEHXZ	100.0000	100.0000	4	9cee67189826	0x1525a0	100.0000	
@@ -4609,32 +4610,31 @@ wwdgameobject	?GetFirstFrameShadeMode@CImageSet@@QAE?AW4ShadeMode@@XZ	100.0000	1
 wwdgameobject	?GetMemoryUsage@CImageSet@@QAEHH@Z	100.0000	99.9623	5	ff185da60a8b	0x1523f0	100.0000	
 wwdgameobject	?Init@CLogicRecord@@UAEHP6AHPAUCGameObject@@@ZH@Z	100.0000	100.0000	3	bc55ebb4881b	0x151e20	100.0000	
 wwdgameobject	?InsertFrame@CImageSet@@UAEPAVCImage@@PAVCRezItm@@HH@Z	100.0000	100.0000	8	788030cddd8e	0x151f00	100.0000	
-wwdgameobject	?IntersectsViewport@CWwdSpriteObject@@QAEHXZ	100.0000	100.0000	12	40c2c969cc25	0x1509c0	100.0000	
+wwdgameobject	?IntersectsViewport@CWwdSpriteObject@@QAEHXZ	100.0000	100.0000	13	d9a69909ecf8	0x1509c0	100.0000	
 wwdgameobject	?IsLoaded@CLogicRecord@@UAEHXZ	100.0000	100.0000	2	04d1df79a5d8	0x151d60	100.0000	
 wwdgameobject	?LoadFrame@CImageSet@@UAEPAVCImage@@PADHH@Z	100.0000	100.0000	5	0d095e6df19e	0x151fb0	100.0000	
-wwdgameobject	?NotifyForEventCode@CGameObject@@QAEHH@Z	100.0000	100.0000	5	7b9655afd237	0x151d20	100.0000	
-wwdgameobject	?PrepareSave@CGameObject@@QAEHPAVCFileMemBase@@@Z	100.0000	100.0000	2	0f0d1bebe90c	0x1512e0	100.0000	
-wwdgameobject	?ReadSpriteState@CWwdSpriteObject@@QAEHPAVCFileMemBase@@@Z	100.0000	100.0000	14	b40562b7e8f6	0x150c30	100.0000	
+wwdgameobject	?NotifyForEventCode@CGameObject@@QAEHH@Z	100.0000	100.0000	6	f2d864997ad6	0x151d20	100.0000	
+wwdgameobject	?PrepareSave@CGameObject@@QAEHPAVCFileMemBase@@@Z	100.0000	100.0000	3	2bd07399c687	0x1512e0	100.0000	
+wwdgameobject	?ReadSpriteState@CWwdSpriteObject@@QAEHPAVCFileMemBase@@@Z	100.0000	100.0000	15	1695e91994ec	0x150c30	100.0000	
 wwdgameobject	?ReloadFrame@CImageSet@@UAEHPAVCRezItm@@HH@Z	100.0000	100.0000	5	90261388d265	0x1523b0	100.0000	
 wwdgameobject	?ReloadFramesFromArchive@CImageSet@@UAEHPAVCRezDir@@@Z	100.0000	100.0000	8	00f3f8f3fe27	0x1522b0	100.0000	
-wwdgameobject	?ResolveLinkedObject@CGameObject@@QAEHH@Z	99.4118	99.4118	11	52bcb5903740	0x151b90	99.4118	
-wwdgameobject	?Serialize@CGameObject@@QAEHPAVCFileMemBase@@@Z	100.0000	100.0000	6	eca87974b345	0x151320	100.0000	
-wwdgameobject	?SerializeDispatch@CGameObject@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@PAU1@@Z	100.0000	92.2069	17	98ff7a296ff0	0x151150	100.0000	
-wwdgameobject	?SerializeDispatch@CWwdSpriteObject@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@PAUCGameObject@@@Z	100.0000	100.0000	4	bc9a92155239	0x150a70	100.0000	
-wwdgameobject	?SerializeObjectState@CGameObject@@QAEHPAVCFileMemBase@@@Z	100.0000	100.0000	7	498cebe83254	0x151780	100.0000	
+wwdgameobject	?ResolveCarrier@CGameObject@@QAEHH@Z	99.4118	99.4118	12	dddb77bd2ed8	0x151b90	99.4118	
+wwdgameobject	?Serialize@CGameObject@@QAEHPAVCFileMemBase@@@Z	100.0000	100.0000	7	cffb1497b90e	0x151320	100.0000	
+wwdgameobject	?SerializeDispatch@CGameObject@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@PAU1@@Z	92.2069	92.2069	18	56ed612e7ec3	0x151150	100.0000	
+wwdgameobject	?SerializeDispatch@CWwdSpriteObject@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@PAUCGameObject@@@Z	100.0000	100.0000	5	9f0467780890	0x150a70	100.0000	
 wwdgameobject	?SetAllLightLevels@CImageSet@@QAEHH@Z	100.0000	100.0000	3	f096b0b93ced	0x1524d0	100.0000	
 wwdgameobject	?SetAllShadeModes@CImageSet@@QAEHW4ShadeMode@@@Z	100.0000	100.0000	5	18459bf5e824	0x152480	100.0000	
 wwdgameobject	?SetAllShadeTables@CImageSet@@QAEHPAUCShadeTable@@@Z	100.0000	100.0000	4	b9a8036c234f	0x152520	100.0000	
-wwdgameobject	?SetAnimationByName@CWwdSpriteObject@@QAEHPBDH@Z	100.0000	100.0000	8	fb90599d6f6e	0x1505b0	100.0000	
+wwdgameobject	?SetAnimationByName@CWwdSpriteObject@@QAEHPBDH@Z	100.0000	100.0000	9	652c2c7e61b9	0x1505b0	100.0000	
 wwdgameobject	?SetImageFrameByName@CWwdSpriteObject@@QAEXPBDH@Z	100.0000	100.0000	10	f70b66950fbc	0x1504d0	100.0000	
 wwdgameobject	?SetImageSetByName@CWwdSpriteObject@@QAEXPBD@Z	100.0000	100.0000	10	dbc192f75e17	0x150540	100.0000	
-wwdgameobject	?SetSoundCueByName@CWwdSpriteObject@@QAEHPBD@Z	100.0000	100.0000	9	200cf59b0a83	0x150610	100.0000	
-wwdgameobject	?Setup@CGameObject@@UAEHHHHPAUCLogicRecord@@@Z	97.1059	97.1059	6	6fa6ba97f46c	0x150d60	97.1059	
+wwdgameobject	?SetSoundCueByName@CWwdSpriteObject@@QAEHPBD@Z	100.0000	100.0000	10	862af3b6e8e7	0x150610	100.0000	
+wwdgameobject	?Setup@CGameObject@@UAEHHHHPAUCLogicRecord@@@Z	97.1059	97.1059	7	a5a105d32fc5	0x150d60	97.1059	
 wwdgameobject	?Unload@CImageSet@@UAEXXZ	100.0000	100.0000	4	3bc521912fe5	0x151eb0	100.0000	
 wwdgameobject	?Unload@CLogicRecord@@UAEXXZ	100.0000	100.0000	3	e124f4be3b60	0x151e70	100.0000	
-wwdgameobject	?WriteSnapshot@CGameObject@@QAEHPAVCFileMemBase@@W4LogicTypeId@@@Z	100.0000	100.0000	7	d8cae342c9ce	0x151c00	100.0000	
-wwdgameobject	?WriteSpriteState@CWwdSpriteObject@@QAEHPAVCFileMemBase@@@Z	100.0000	100.0000	7	91d4d01d7292	0x150b00	100.0000	
-wwdgameobjectrender	?AddChild@CWwdGameObject@@QAEHPAUCGameObject@@@Z	100.0000	100.0000	1	e6a7ea556154	0x1667e0	100.0000	
+wwdgameobject	?WriteSnapshot@CGameObject@@QAEHPAVCFileMemBase@@W4LogicTypeId@@@Z	100.0000	100.0000	8	be04f8cbf21b	0x151c00	100.0000	
+wwdgameobject	?WriteSpriteState@CWwdSpriteObject@@QAEHPAVCFileMemBase@@@Z	100.0000	100.0000	8	e0ab4f8ae662	0x150b00	100.0000	
+wwdgameobjectrender	?AddChild@CWwdGameObject@@QAEHPAUCGameObject@@@Z	100.0000	100.0000	2	c4dfd23ee115	0x1667e0	100.0000	
 wwdgameobjectrender	?BltDirty@CWwdDotObject@@UAEXPAVCRenderBuffer@@0@Z	100.0000	100.0000	7	7a5c72490a9a	0x1661d0	100.0000	
 wwdgameobjectrender	?BltDirty@CWwdGameObject@@UAEXPAVCRenderBuffer@@0@Z	100.0000	100.0000	3	ee28a5384f74	0x1668e0	100.0000	
 wwdgameobjectrender	?BltDirtyEx@CWwdDotObject@@UAEXPAVCRenderSurface@@PAVCRenderBuffer@@1@Z	98.8439	98.8439	12	9ee5e0a810c0	0x1662a0	98.8439	
@@ -4644,11 +4644,11 @@ wwdgameobjectrender	?BltDirtyRegions@CWwdGameObject@@UAEXPAVCRenderBuffer@@00@Z	
 wwdgameobjectrender	?Clear@CWwdGameObject@@QAEXXZ	100.0000	100.0000	2	da94c201af22	0x166810	100.0000	
 wwdgameobjectrender	?CreateNamed@CWwdGameObject@@QAEPAV1@HHHHPBDH@Z	100.0000	100.0000	8	7561ebda7c2b	0x166780	100.0000	
 wwdgameobjectrender	?CreateObject@CWwdGameObject@@QAEPAV1@HHHHPAUCLogicRecord@@H@Z	87.4000	87.4000	8	989d8c4dcc58	0x166640	87.4000	
-wwdgameobjectrender	?RemoveChild@CWwdGameObject@@QAEHPAUCGameObject@@@Z	100.0000	100.0000	1	bf1b351123f0	0x166850	100.0000	
+wwdgameobjectrender	?DispatchChildLogic@CWwdGameObject@@QAEHXZ	100.0000	100.0000	9	d9743671d396	0x166880	100.0000	
+wwdgameobjectrender	?RemoveChild@CWwdGameObject@@QAEHPAUCGameObject@@@Z	100.0000	100.0000	2	13547684cb1c	0x166850	100.0000	
 wwdgameobjectrender	?Render@CWwdDotObject@@UAEXPAVCRenderBuffer@@@Z	100.0000	99.8378	11	abaf6065739a	0x1660f0	100.0000	
 wwdgameobjectrender	?Render@CWwdGameObject@@UAEXPAVCRenderBuffer@@@Z	100.0000	100.0000	2	b711b2ab3529	0x1668b0	100.0000	
-wwdgameobjectrender	?Setup@CWwdGameObject@@UAEHHHHPAUCLogicRecord@@@Z	100.0000	100.0000	3	3b9da86f92d7	0x1665e0	100.0000	
-wwdgameobjectrender	?WalkChildWorkers@CWwdGameObject@@QAEHXZ	100.0000	100.0000	8	056619272332	0x166880	100.0000	
+wwdgameobjectrender	?Setup@CWwdGameObject@@UAEHHHHPAUCLogicRecord@@@Z	100.0000	100.0000	4	1f4ca278a6e9	0x1665e0	100.0000	
 wwdgrid	??0?$CLTList@UWwdRegion@@@@QAE@XZ	100.0000	100.0000	1	cpp:196267b9ebad	0x191d00	100.0000	
 wwdgrid	??1?$CLTList@UWwdRegion@@@@QAE@XZ	100.0000	100.0000	1	283b887b7b91	0x191d10	100.0000	
 wwdgrid	??_E?$CLTList@UWwdRegion@@@@QAEPAXI@Z	100.0000	100.0000	1	cpp:196267b9ebad	0x191720	100.0000	
@@ -4672,15 +4672,15 @@ wwdobjmgr	??0WwdRegion@@QAE@XZ	100.0000	100.0000	1	ba46103562ca	0x15b2b0	100.000
 wwdobjmgr	??1WwdDirtyRect@@QAE@XZ	100.0000	100.0000	1	cpp:eb427527a25b	0x15b290	100.0000	
 wwdobjmgr	?AddObject@CDDrawChildGroup@@QAEHPAUCGameObject@@@Z	100.0000	100.0000	1	d724c5bfcfca	0x159810	100.0000	
 wwdobjmgr	?AttachSprite@CDDrawChildGroup@@QAEHPAVCWwdGameObject@@HHHPBDH@Z	100.0000	100.0000	9	ad5403ce87d2	0x159830	100.0000	
-wwdobjmgr	?BltDirtyChildRegions@CDDrawChildGroup@@UAEXPAVCRenderBuffer@@00@Z	100.0000	100.0000	2	283faf7d06b0	0x159d40	100.0000	
-wwdobjmgr	?BltDirtyChildren@CDDrawChildGroup@@UAEXPAVCRenderBuffer@@0@Z	100.0000	100.0000	2	ca5f17b6c74a	0x159cc0	100.0000	
-wwdobjmgr	?BltDirtyChildrenEx@CDDrawChildGroup@@UAEXPAVCRenderSurface@@PAVCRenderBuffer@@1@Z	100.0000	100.0000	3	8351787966b0	0x159cf0	100.0000	
+wwdobjmgr	?BltDirtyChildRegions@CDDrawChildGroup@@UAEXPAVCRenderBuffer@@00@Z	100.0000	100.0000	3	c37147887bbf	0x159d40	100.0000	
+wwdobjmgr	?BltDirtyChildren@CDDrawChildGroup@@UAEXPAVCRenderBuffer@@0@Z	100.0000	100.0000	3	12c0f8f2675d	0x159cc0	100.0000	
+wwdobjmgr	?BltDirtyChildrenEx@CDDrawChildGroup@@UAEXPAVCRenderSurface@@PAVCRenderBuffer@@1@Z	100.0000	100.0000	4	893476ad1351	0x159cf0	100.0000	
 wwdobjmgr	?BoxesOverlap@CDDrawChildGroup@@QAEHPAUCGameObject@@0@Z	100.0000	100.0000	4	5ecfab76884f	0x15a130	100.0000	
 wwdobjmgr	?CheckSortOrder@CDDrawChildGroup@@QAEHXZ	100.0000	100.0000	3	b82a6a5f3606	0x15a780	100.0000	
 wwdobjmgr	?ClearChildren@CDDrawChildGroup@@QAEXXZ	100.0000	100.0000	1	3658e3585089	0x159ef0	100.0000	
-wwdobjmgr	?CollideBroadcast@CDDrawChildGroup@@UAEXXZ	100.0000	99.7857	11	a5141cda7b3d	0x159f00	100.0000	
+wwdobjmgr	?CollideBroadcast@CDDrawChildGroup@@UAEXXZ	99.8571	99.8571	12	72ea1e98866e	0x159f00	100.0000	
 wwdobjmgr	?CountByKind@CDDrawChildGroup@@QAEHH@Z	100.0000	100.0000	1	ba2cd9ddeb8d	0x15aa60	100.0000	
-wwdobjmgr	?CountSerializableObjects@CDDrawChildGroup@@QAEHXZ	100.0000	97.3250	6	4b05a4f2db30	0x15abc0	100.0000	
+wwdobjmgr	?CountSerializableObjects@CDDrawChildGroup@@QAEHXZ	97.3250	97.3250	7	f4faf06e004e	0x15abc0	100.0000	
 wwdobjmgr	?CreateContainerObject@CDDrawChildGroup@@QAEPAVCWwdGameObject@@HHHHPAUCLogicRecord@@H@Z	100.0000	100.0000	7	0d8e3aa42468	0x1598d0	100.0000	
 wwdobjmgr	?CreateDeferredObject@CDDrawChildGroup@@QAEPAVCWwdDeferredObject@@HHPAUCLogicRecord@@H@Z	100.0000	100.0000	8	9edac0724f93	0x159440	100.0000	
 wwdobjmgr	?CreateDotObject@CDDrawChildGroup@@QAEPAVCWwdDotObject@@HHHHPAUCLogicRecord@@HH@Z	100.0000	100.0000	8	b652e3c80f79	0x159250	100.0000	
@@ -4692,9 +4692,9 @@ wwdobjmgr	?CreateSpriteObject@CDDrawChildGroup@@QAEPAVCWwdSpriteObject@@HHHHPAUC
 wwdobjmgr	?DeactivateObjectAt@CDDrawChildGroup@@QAEXPAU__POSITION@@PAUCGameObject@@@Z	100.0000	100.0000	5	2d7237f18768	0x15ab70	100.0000	
 wwdobjmgr	?DeserializeObjects@CDDrawChildGroup@@QAEHPAVCFileMemBase@@IW4LogicTypeId@@@Z	98.2340	98.2340	9	f38572bb1b1f	0x15b0e0	98.2340	
 wwdobjmgr	?DestroyChildren@CDDrawChildGroup@@UAEXXZ	100.0000	100.0000	6	9a4a7116ba92	0x1591f0	100.0000	
-wwdobjmgr	?DispatchSerializationToObjects@CDDrawChildGroup@@QAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@@Z	100.0000	80.9636	8	483edc0867fb	0x15ac20	100.0000	
-wwdobjmgr	?DrawObjectCounts@CDDrawChildGroup@@QAEXXZ	94.9646	94.9646	14	982f5c65f7d9	0x15a650	94.9646	
-wwdobjmgr	?DrawObjectDebugGeometry@CDDrawChildGroup@@QAEXXZ	95.5362	95.5362	21	4c79c671a1d8	0x15a210	97.8145	
+wwdobjmgr	?DispatchSerializationToObjects@CDDrawChildGroup@@QAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@@Z	80.9636	80.9636	9	6929856e9027	0x15ac20	100.0000	
+wwdobjmgr	?DrawObjectCounts@CDDrawChildGroup@@QAEXXZ	94.9646	94.9646	15	2b28ee882d37	0x15a650	94.9646	
+wwdobjmgr	?DrawObjectDebugGeometry@CDDrawChildGroup@@QAEXXZ	95.5362	95.5362	22	5ebc6f0bf8cc	0x15a210	97.8145	
 wwdobjmgr	?Find@CDDrawChildGroup@@QAEPAUCGameObject@@HPBD@Z	100.0000	100.0000	12	b8dd2964f322	0x15a8c0	100.0000	
 wwdobjmgr	?FindById@CDDrawChildGroup@@QAEPAVCWwdGameObject@@H@Z	100.0000	100.0000	3	c6c6a6d8e41e	0x15a7f0	100.0000	
 wwdobjmgr	?FindByIdAndCollisionCategory@CDDrawChildGroup@@QAEPAVCWwdGameObject@@HI@Z	100.0000	100.0000	5	8716e3b28dd5	0x15a940	100.0000	
@@ -4703,7 +4703,7 @@ wwdobjmgr	?FindByObjectId@CDDrawChildGroup@@QAEPAVCWwdGameObject@@H@Z	100.0000	1
 wwdobjmgr	?FindSpriteById@CDDrawChildGroup@@QAEPAVCWwdGameObject@@H@Z	100.0000	100.0000	4	e304e5b6494c	0x15a810	100.0000	
 wwdobjmgr	?FindSpriteByObjectId@CDDrawChildGroup@@QAEPAVCWwdGameObject@@H@Z	100.0000	100.0000	5	dfc10032a202	0x15a9d0	100.0000	
 wwdobjmgr	?InsertSorted@CDDrawChildGroup@@QAEXPAUCGameObject@@H@Z	100.0000	100.0000	7	39f5212c8bd3	0x159e40	100.0000	
-wwdobjmgr	?InvalidateChildShadows@CDDrawChildGroup@@UAEXXZ	100.0000	100.0000	2	d0cb290d4b69	0x159d90	100.0000	
+wwdobjmgr	?InvalidateChildShadows@CDDrawChildGroup@@UAEXXZ	100.0000	100.0000	3	1617deb78eef	0x159d90	100.0000	
 wwdobjmgr	?IsKindUnique@CDDrawChildGroup@@QAEHH@Z	100.0000	100.0000	2	f0844ca1fe19	0x15aa20	100.0000	
 wwdobjmgr	?LoadObjects@CDDrawChildGroup@@QAEHPAVCFileMemBase@@IW4LogicTypeId@@@Z	97.1627	97.1627	15	78d48330ed7f	0x15ad30	97.1627	
 wwdobjmgr	?PruneList@CDDrawChildGroup@@QAEXXZ	100.0000	100.0000	5	57b47bfbef13	0x15aa90	100.0000	
@@ -4711,13 +4711,13 @@ wwdobjmgr	?PruneOrphans@CDDrawChildGroup@@QAEHXZ	100.0000	60.7213	6	9d0a0e26297a
 wwdobjmgr	?RegisterObjectId@CDDrawChildGroup@@QAEXPAVCWwdGameObject@@@Z	100.0000	100.0000	4	8f0ed020762a	0x15aba0	100.0000	
 wwdobjmgr	?ReinsertUnflagged@CDDrawChildGroup@@QAEXPAVCWwdGameObject@@@Z	100.0000	100.0000	3	3f7244bc2cea	0x159e10	100.0000	
 wwdobjmgr	?RemoveAndDelete@CDDrawChildGroup@@QAEXPAVCWwdGameObject@@@Z	100.0000	100.0000	4	df1dec20cf07	0x159db0	100.0000	
-wwdobjmgr	?RenderChildren@CDDrawChildGroup@@UAEXPAVCRenderBuffer@@@Z	100.0000	100.0000	2	209f0dc5a46f	0x159c90	100.0000	
+wwdobjmgr	?RenderChildren@CDDrawChildGroup@@UAEXPAVCRenderBuffer@@@Z	100.0000	100.0000	3	da0b7d279242	0x159c90	100.0000	
 wwdobjmgr	?SerializeObjects@CDDrawChildGroup@@QAEHPAVCFileMemBase@@W4LogicTypeId@@@Z	100.0000	85.1392	8	72b3523e55f8	0x15b020	100.0000	
 wwdobjmgr	?SumWeighted@CDDrawChildGroup@@QAEHXZ	100.0000	99.8889	2	5e46a499da26	0x15aaf0	100.0000	
 wwdobjmgr	?Unload@CDDrawChildGroup@@UAEXXZ	100.0000	100.0000	1	2a1963225501	0x1591e0	100.0000	
 wwdobjmgr	?UnregisterObjectAt@CDDrawChildGroup@@QAEXPAU__POSITION@@PAUCGameObject@@@Z	100.0000	100.0000	5	e37c2e25fb47	0x15ab30	100.0000	
 wwdobjmgr	?UpdateObjects@CDDrawChildGroup@@UAEXH@Z	100.0000	100.0000	17	92511d2f7097	0x159a70	100.0000	
-wwdobjmgr	?WriteObjectSnapshots@CDDrawChildGroup@@QAEHPAVCFileMemBase@@W4LogicTypeId@@@Z	100.0000	92.8571	7	915f3d15af74	0x15acb0	100.0000	
+wwdobjmgr	?WriteObjectSnapshots@CDDrawChildGroup@@QAEHPAVCFileMemBase@@W4LogicTypeId@@@Z	92.8571	92.8571	8	94d3d953469b	0x15acb0	100.0000	
 wwdspatialmgr	??_GCWwdGridIter@@UAEPAXI@Z	100.0000	100.0000	1	cpp:fce7074e101f	0x163a20	100.0000	
 wwdspatialmgr	?ActivateAllObjects@CWwdSpatialMgr@@QAEHXZ	100.0000	100.0000	3	294b0beb499e	0x168960	100.0000	
 wwdspatialmgr	?ActivateAt@CWwdSpatialMgr@@QAEHHH@Z	100.0000	100.0000	10	cae0ad4e6f5d	0x168340	100.0000	
