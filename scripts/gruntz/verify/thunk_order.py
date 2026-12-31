@@ -1117,7 +1117,7 @@ def main(argv=None) -> int:
                          "shares it")
     ap.add_argument("--changes", type=int, metavar="N",
                     help="with --signatures: types changed at once (default 2, "
-                         "0 with --names)")
+                         "1 with --names)")
     ap.add_argument("--names", metavar="FILE", type=Path,
                     help="with --signatures: also try every identifier of a "
                          "text file as the method's name. Only a name that "
@@ -1195,7 +1195,7 @@ def main(argv=None) -> int:
     if a.signatures:
         names = sorted(set(_IDENTIFIER.findall(a.names.read_text(errors="replace")))) \
             if a.names else ()
-        changes = a.changes if a.changes is not None else 0 if names else 2
+        changes = a.changes if a.changes is not None else 1 if names else 2
         for spec in a.signatures:
             out += solve_lines(table, _one(table, spec), changes, names)
     for old, _sep, new in renames:

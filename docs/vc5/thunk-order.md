@@ -81,6 +81,12 @@ included, for a possible table size.
   its bucket a little, so a wrong parameter type can fit some of the slots.
   Take the signature that fits all, and compare it with the related methods.
 
+- **Word lists work on families.** With four or more overrides a search over
+  hundreds of thousands of names gives the original and nothing else, so a
+  method's lost name can be found if its words can be guessed
+  (`--signatures F --names FILE`). A name whose letters lead the hash to the
+  same state fits everywhere too (`Exit` for `Init`): the meaning decides.
+
 ## Not judged
 
 | reason | meaning |

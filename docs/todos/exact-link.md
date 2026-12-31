@@ -32,21 +32,15 @@ ones retail's order refutes; `names.tsv` carries the verdict in its `thunk`
 column. Each jump that moves also moves every call and every vtable slot that
 goes through it.
 
-- Settled by several classes at once, and only the source has to change:
-  * `DoDataExchange`, `OnInitDialog`, `OnOK` and the `OnDrawItem`,
-    `OnMeasureItem` and `OnTimer` handlers of the dialogs are `protected`, as
-    ClassWizard writes them;
-  * `OnKeyDown` and `OnChar` of the `CState` classes take `(int, long)`;
-    `OnLButtonDown`, `OnRButtonDown` and `OnMouseMove` take
-    `(unsigned short, int, int)`;
-  * `CPlay::LoadLevelSounds`, `LoadGameSounds`, `LoadLevelImages`,
-    `LoadGameImages` and `DrawCustomLevelBanner` are `protected`.
-- Members whose name or parameter types are wrong in every class that has
-  them, the most useful to find: `GetTypeTag`, `SerializeDispatch`,
-  `FireActivation`, `RegisterActs`, `Render` of the status bar items,
-  `ReleaseResources`, `GetStateId`, `EnterState`, `LeaveState`,
-  `RestoreDisplay`, `RestoreGraphics`, `Refresh`. The summary's last table
-  has the present list.
+- Settled by several classes at once, and only the source has to change: some
+  300 functions of the game states, the logics, the status bar items, the
+  windows and the dialogs, listed with their original names in
+  [jump-table-names.md](cleanup-proposals/jump-table-names.md).
+- Members that several classes repeat and whose name is not found yet are the
+  most useful to work on: `GetTypeTag`, `SerializeDispatch`, `RestoreDisplay`,
+  `SetupImage` and `Setup` of the status bar items. The last table of the
+  summary has the present list, and `--signatures F --names words.txt` tries a
+  word list on all classes at once.
 - Names that cannot be found would have to be told to the linker, as
   `names-in-front.tsv` tells the compiler: a generated table (function,
   bucket) applied to copies of the objects, whose symbol tables get a spelling
