@@ -1130,8 +1130,18 @@ unit = "multihelpdlg"
 source = "src/Gruntz/MultiHelpDlg.cpp"
 flags = "cpp-rtti"
 [[unit]]
-unit = "imagepool"
-source = "src/Image/ImagePool.cpp"
+unit = "dibmgr"
+source = "src/Image/DibMgr.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "dib"
+source = "src/Image/Dib.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "dibpal"
+source = "src/Image/DibPal.cpp"
 flags = "cpp"
 
 [[unit]]
@@ -1147,11 +1157,6 @@ flags = "cpp-rtti"
 [[unit]]
 unit = "butetail"
 source = "src/Bute/ButeTail.cpp"
-flags = "cpp"
-
-[[unit]]
-unit = "palettebmp"
-source = "src/Image/PaletteBmp.cpp"
 flags = "cpp"
 
 

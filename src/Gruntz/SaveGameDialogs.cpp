@@ -16,9 +16,8 @@
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/SaveGame.h>
 #include <Gruntz/SaveSlotCtrlId.h>
+#include <Image/DibMgr.h>
 #include <Image/Image.h>
-#include <Image/ImagePool.h>
-#include <Image/RezDecodeKind.h>
 #include <Io/GameSave.h>
 #include <MsgParam.h>
 #include <RectMacros.h>
@@ -585,7 +584,7 @@ void BuildLevelTitleString(HWND hDlg, CSaveGame* gate, SaveSlot* lev) {
     }
 
     f.Close();
-    g_previewImage = g_previewMgr->AddDib(&readBuf[s_savePreviewBitmapOffset], DECODE_BMP);
+    g_previewImage = g_previewMgr->AddDib(&readBuf[s_savePreviewBitmapOffset], DIB_DT_BMP);
     SetDlgItemTextA(hDlg, CTRL_SAVESLOT_PREVIEW_TITLE, title);
 }
 

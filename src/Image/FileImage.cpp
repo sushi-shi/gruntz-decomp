@@ -11,7 +11,6 @@
 #include <Image/ByteRunEncoding.h>
 #include <Image/FileImageRecords.h>
 #include <Image/Image.h>
-#include <Image/ImagePool.h>
 #include <Pix16.h>
 
 #include <ddraw.h>
@@ -275,7 +274,7 @@ i32 CDDSurface::SaveBmp(const char* path, CFileImagePal* pal, i32 mode) {
 
     BmpFileHeaderStamp fh;
     memset(&fh, 0, sizeof(fh));
-    strcpy(fh.m_bytes, g_bmpHeaderTemplate);
+    strcpy(fh.m_bytes, "BM");
     fh.m_hdr.bfSize = height * m_apiDesc.dwWidth + 0x436;
     fh.m_hdr.bfOffBits = 0x436;
 
@@ -334,7 +333,7 @@ i32 CDDSurface::SaveRle16(char* path, CFileImagePal* pal, i32 flag) {
     bi.bmiHeader.biCompression = BI_RGB;
     bi.bmiHeader.biSizeImage = 0;
     i32 height = this->m_apiDesc.dwHeight;
-    strcpy(bfh.m_bytes, g_bmpHeaderTemplate);
+    strcpy(bfh.m_bytes, "BM");
     bi.bmiHeader.biHeight = height;
     bi.bmiHeader.biSize = sizeof(bi.bmiHeader);
     bi.bmiHeader.biWidth = width;
@@ -422,7 +421,7 @@ i32 CDDSurface::SaveTga(const char* path, CFileImagePal* pal, i32 mode) {
     i32 height = m_apiDesc.dwHeight;
     bi.bmiHeader.biCompression = BI_RGB;
     bi.bmiHeader.biSizeImage = 0;
-    strcpy(fh.m_bytes, g_bmpHeaderTemplate);
+    strcpy(fh.m_bytes, "BM");
     bi.bmiHeader.biHeight = height;
     bi.bmiHeader.biSize = sizeof(bi.bmiHeader);
     bi.bmiHeader.biWidth = width;

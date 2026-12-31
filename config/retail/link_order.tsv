@@ -221,41 +221,42 @@
 201	butetail	0x0016f680	0x0016f6b1	lib	Bute	2	position
 202	blowfish	0x0016f6c0	0x00170204	lib	Crypto	6	position
 203	butemgr	0x00170210	0x00174e6c	lib	Bute	51	position
-204	imagepool	0x00174e90	0x00177476	lib	Image	54	position
-205	palettebmp	0x00177480	0x00177652	lib	Image	2	position
-206	netmgrerror	0x00177670	0x001780a1	lib	NetMgr	2	position
-207	netmgr	0x001780b0	0x001796ff	lib	NetMgr	50	position
-208	font	0x00179700	0x0017b4e6	lib	Font	20	position
-209	feccrypt	0x0017b510	0x0017c03d	lib	Crypto	11	position
-210	ddpagemgr	0x0017c040	0x0017d8a8	lib	DDrawMgr	23	position
-211	fadermgr	0x0017d8f0	0x0017e428	lib	DDrawMgr	9	position
-212	fader	0x0017e450	0x0017e939	lib	DDrawMgr	16	position
-213	fadermesh	0x0017e940	0x0017f126	lib	DDrawMgr	5	position
-214	faderflat	0x0017f530	0x0017f991	lib	DDrawMgr	7	position
-215	faderradial	0x0017f9a0	0x0017fda8	lib	DDrawMgr	6	position
-216	fadersine	0x0017fdb0	0x0018040a	lib	DDrawMgr	5	position
-217	faderlight	0x00180410	0x001816bc	lib	DDrawMgr	7	position
-218	fadershape	0x001816c0	0x00182935	lib	DDrawMgr	7	position
-219	scattersamples	0x00182940	0x00182aae	lib	Gruntz	2	position
-220	menutree	0x00182ab0	0x00183246	lib	Gruntz	28	position
-221	menupage	0x001832d0	0x001848aa	lib	Gruntz	31	position
-222	rezcoll	0x001848b0	0x00184b5d	lib	Rez	12	position
-223	debugprintf	0x00184ba0	0x001851d3	lib	Rez	14	position,xcu:1493
-224	rezlist	0x001851e0	0x00185315	lib	Rez	5	position
-225	uncompr	0x00185320	0x00185320	lib	vendor	1	position	extent-fallback
-226	wapcompress	0x001853b0	0x00185456	lib	Wap32	1	position
-227	menuitem	0x00185460	0x00185a0e	lib	Gruntz	20	position
-228	inflate	0x00185a10	0x001860a0	lib	vendor	7	position	extent-fallback
-229	deflate	0x00186180	0x00187170	lib	vendor	17	position	extent-fallback
-230	infblock	0x00187490	0x00188290	lib	vendor	5	position	extent-fallback
-231	adler32	0x001882d0	0x001882d0	lib	vendor	1	position	extent-fallback
-232	zutil	0x00188410	0x00188430	lib	vendor	2	position	extent-fallback
-233	trees	0x00188440	0x0018a290	lib	vendor	21	position	extent-fallback
-234	inftrees	0x0018a330	0x0018aab0	lib	vendor	6	position	extent-fallback
-235	infcodes	0x0018aaf0	0x0018b2e0	lib	vendor	3	position	extent-fallback
-236	infutil	0x0018b300	0x0018b300	lib	vendor	1	position	extent-fallback
-237	inffast	0x0018b440	0x0018b440	lib	vendor	1	position	extent-fallback
-238	wwdgrid	0x001915c0	0x00191d11	lib	Wwd	11	position
-239	bitarraystream	0x00193080	0x0019333a	lib	Utils	2	position
-240	butetree	0x00193340	0x0019363f	lib	Bute	2	position
-241	bitarray	0x00193640	0x001937b3	lib	Utils	3	position
+204	dibmgr	0x00174e90	0x001757bf	lib	Image	17	position
+205	dib	0x001757c0	0x00176deb	lib	Image	25	position
+206	dibpal	0x00176df0	0x00177652	lib	Image	15	position
+207	netmgrerror	0x00177670	0x001780a1	lib	NetMgr	2	position
+208	netmgr	0x001780b0	0x001796ff	lib	NetMgr	50	position
+209	font	0x00179700	0x0017b4e6	lib	Font	20	position
+210	feccrypt	0x0017b510	0x0017c03d	lib	Crypto	11	position
+211	ddpagemgr	0x0017c040	0x0017d8a8	lib	DDrawMgr	23	position
+212	fadermgr	0x0017d8f0	0x0017e428	lib	DDrawMgr	9	position
+213	fader	0x0017e450	0x0017e939	lib	DDrawMgr	16	position
+214	fadermesh	0x0017e940	0x0017f126	lib	DDrawMgr	5	position
+215	faderflat	0x0017f530	0x0017f991	lib	DDrawMgr	7	position
+216	faderradial	0x0017f9a0	0x0017fda8	lib	DDrawMgr	6	position
+217	fadersine	0x0017fdb0	0x0018040a	lib	DDrawMgr	5	position
+218	faderlight	0x00180410	0x001816bc	lib	DDrawMgr	7	position
+219	fadershape	0x001816c0	0x00182935	lib	DDrawMgr	7	position
+220	scattersamples	0x00182940	0x00182aae	lib	Gruntz	2	position
+221	menutree	0x00182ab0	0x00183246	lib	Gruntz	28	position
+222	menupage	0x001832d0	0x001848aa	lib	Gruntz	31	position
+223	rezcoll	0x001848b0	0x00184b5d	lib	Rez	12	position
+224	debugprintf	0x00184ba0	0x001851d3	lib	Rez	14	position,xcu:1493
+225	rezlist	0x001851e0	0x00185315	lib	Rez	5	position
+226	uncompr	0x00185320	0x00185320	lib	vendor	1	position	extent-fallback
+227	wapcompress	0x001853b0	0x00185456	lib	Wap32	1	position
+228	menuitem	0x00185460	0x00185a0e	lib	Gruntz	20	position
+229	inflate	0x00185a10	0x001860a0	lib	vendor	7	position	extent-fallback
+230	deflate	0x00186180	0x00187170	lib	vendor	17	position	extent-fallback
+231	infblock	0x00187490	0x00188290	lib	vendor	5	position	extent-fallback
+232	adler32	0x001882d0	0x001882d0	lib	vendor	1	position	extent-fallback
+233	zutil	0x00188410	0x00188430	lib	vendor	2	position	extent-fallback
+234	trees	0x00188440	0x0018a290	lib	vendor	21	position	extent-fallback
+235	inftrees	0x0018a330	0x0018aab0	lib	vendor	6	position	extent-fallback
+236	infcodes	0x0018aaf0	0x0018b2e0	lib	vendor	3	position	extent-fallback
+237	infutil	0x0018b300	0x0018b300	lib	vendor	1	position	extent-fallback
+238	inffast	0x0018b440	0x0018b440	lib	vendor	1	position	extent-fallback
+239	wwdgrid	0x001915c0	0x00191d11	lib	Wwd	11	position
+240	bitarraystream	0x00193080	0x0019333a	lib	Utils	2	position
+241	butetree	0x00193340	0x0019363f	lib	Bute	2	position
+242	bitarray	0x00193640	0x001937b3	lib	Utils	3	position

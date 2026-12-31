@@ -15,11 +15,6 @@ union LogPal256 {
     };
 };
 
-union Palette256 {
-    u8 m_bytes[PALETTE_ENTRY_COUNT * sizeof(PALETTEENTRY)];
-    PALETTEENTRY m_entries[PALETTE_ENTRY_COUNT];
-};
-
 extern HINSTANCE g_resModule;
 
 #define COPY_RGB_PALETTE(entries, rgb, index, count)                                               \

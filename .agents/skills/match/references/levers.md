@@ -11,7 +11,7 @@ and the HoMM3/LithTech source-shape campaigns. Compiler mechanisms live in
 - Adopt a complete surviving LithTech/game/sample owner as a composition:
   declaration, hierarchy, nested types, helpers/macros, locals, statement
   order, loops, and storage. A lower first score is not rejection. Exact
-  precedents include Rez, Bute, Blowfish, Crypt, DIB/imagepool, dprintf, RegMgr,
+  precedents include Rez, Bute, Blowfish, Crypt, DIB/dibmgr, dprintf, RegMgr,
   and zPTree families.
 - Search repeated sibling implementations and retail sibling binaries. Use
   them positively for family, topology, widths, names, and abstraction—not as

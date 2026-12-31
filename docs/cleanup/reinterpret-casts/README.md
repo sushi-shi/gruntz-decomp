@@ -2,8 +2,9 @@
 
 This directory reviews every `reinterpret_cast` in `src/` and `include/`,
 including repaired and retained unsafe boundaries. The review began with
-71 expressions. Eleven original sites no longer need reinterpretation and one
-SDK output-storage cast is now explicit. **61 expressions remain.**
+71 expressions. Eleven original sites no longer need reinterpretation, four DIB sites are now
+the surviving library text, and one SDK output-storage cast is now explicit.
+**57 expressions remain.**
 The [const-cast review](../const-casts/README.md) separately records all ten
 remaining const casts.
 
@@ -51,10 +52,6 @@ contract and provenance. Source line numbers can move.
 | --- | --- | --- |
 | [include/Gruntz/ActRegistry.h:11](../../../include/Gruntz/ActRegistry.h#L11) | `reinterpret_cast<i32>(g_buteTree.lookup(key))` | [integer-payloads](integer-payloads.md) |
 | [include/Gruntz/ActRegistry.h:15](../../../include/Gruntz/ActRegistry.h#L15) | `reinterpret_cast<i32*>(id)` | [integer-payloads](integer-payloads.md) |
-| [include/Image/Image.h:60](../../../include/Image/Image.h#L60) | `reinterpret_cast<u16*>(m_pBytes)` | [dib-views](dib-views.md) |
-| [include/Image/Image.h:208](../../../include/Image/Image.h#L208) | `reinterpret_cast<BITMAPINFO*>(&m_bmi)` | [dib-views](dib-views.md) |
-| [include/Image/Image.h:246](../../../include/Image/Image.h#L246) | `reinterpret_cast<BITMAPINFO*>(&m_bmi)` | [dib-views](dib-views.md) |
-| [include/Image/Image.h:295](../../../include/Image/Image.h#L295) | `reinterpret_cast<BITMAPINFO*>(&m_bmi)` | [dib-views](dib-views.md) |
 | [include/Utils/FreeNodePool.h:55](../../../include/Utils/FreeNodePool.h#L55) | `reinterpret_cast<Node*>(static_cast<char*>(payload) - m_linkOffset)` | [node-pool](node-pool.md) |
 | [include/Utils/MapTyped.h:8](../../../include/Utils/MapTyped.h#L8) | `reinterpret_cast<void*&>(out)` | [typed-maps](typed-maps.md) |
 | [include/Utils/MapTyped.h:45](../../../include/Utils/MapTyped.h#L45) | `reinterpret_cast<void*>(id)` | [typed-maps](typed-maps.md) |

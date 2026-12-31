@@ -17,9 +17,8 @@
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/SaveSlotCtrlId.h>
 #include <Gruntz/WaitCursorScope.h>
+#include <Image/DibMgr.h>
 #include <Image/Image.h>
-#include <Image/ImagePool.h>
-#include <Image/RezDecodeKind.h>
 #include <Io/GameSave.h>
 #include <MsgParam.h>
 #include <Utils/RegMgr.h>
