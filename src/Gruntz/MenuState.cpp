@@ -28,7 +28,6 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LevelPreview.h>
 #include <Gruntz/MainMenuBuilder.h>
-#include <Gruntz/MenuStateInline.h>
 #include <Gruntz/MenuTree.h>
 #include <Gruntz/MenuVersion.h>
 #include <Gruntz/Play.h>
@@ -75,7 +74,7 @@ b32 CMenuState::LoadGameAssetNamespaces(
     i32 levelIndex,
     i32 previousStateId
 ) {
-    if (previousStateId == 0) {
+    if (previousStateId == IDX(GAMESTATE_NONE)) {
         return false;
     }
 
@@ -107,7 +106,10 @@ b32 CMenuState::LoadGameAssetNamespaces(
     }
 
     if (!World()->GetDisplayBuffers()->HasOverlay()) {
-        if (!World()->GetDisplayBuffers()->CreateOverlay(0, 0x30000)) {
+        if (!World()->GetDisplayBuffers()->CreateOverlay(
+                false,
+                IDX(RENDER_BUFFER_SYSTEM_MEMORY | RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW)
+            )) {
             return false;
         }
     }
@@ -146,11 +148,9 @@ b32 CMenuState::LoadGameAssetNamespaces(
 
 RVA(0x000a02c0, 0x7d)
 void CMenuState::ReleaseResources() {
-
     m_world->GetImageRegistry()->RemoveWithPrefix("MENU", "_");
     m_world->SoundRegistry()->RemoveWithPrefix("MENU", "_");
     if (m_world) {
-
         SoundCueRegistry* soundRegistry = m_world->SoundRegistry();
         if (soundRegistry->GetSoundStream()) {
             soundRegistry->GetSoundStream()->StopAllStreams();
@@ -158,64 +158,50 @@ void CMenuState::ReleaseResources() {
         m_world->m_transientDrawList->Clear();
     }
 
-    CMenuTree* menuTree = m_menuTree;
-    if (menuTree) {
-        delete menuTree;
+    if (m_menuTree) {
+        delete m_menuTree;
         m_menuTree = NULL;
     }
     CState::ReleaseResources();
 }
 
 RVA(0x000a03f0, 0x14b)
-i32 CMenuState::EnterState(GameStateId previousState) {
-    char stateName[0x20];
-    char titleName[0x20];
+b32 CMenuState::EnterState(GameStateId previousState) {
+    char stateName[32];
+    char titleName[32];
 
     if (previousState != GAMESTATE_ATTRACT) {
-        i32 idx = g_gameReg->m_numRuns % g_attractStateCount + 1;
+        i32 titleNumber = g_gameReg->m_numRuns % g_attractStateCount + 1;
         sprintf(stateName, "STATEZ_ATTRACT");
-        sprintf(titleName, "TITLE%d", idx);
+        sprintf(titleName, "TITLE%d", titleNumber);
 
-        CRezDir* saved = StateResources();
-        CRezDir* state = ResourceArchive()->GetDirFromPath(stateName);
-        m_stateResources = (state);
-        if (state == NULL) {
-            return 0;
+        CRezDir* menuResources = StateResources();
+        m_stateResources = ResourceArchive()->GetDirFromPath(stateName);
+        if (m_stateResources == NULL) {
+            return false;
         }
-
-        i32 faded = LoadTitlePage(titleName, 0, 0, 1, 0, false);
-        if (faded == 0) {
-            m_stateResources = (saved);
-            return 0;
+        if (!LoadTitlePage(titleName, 0, 0, 1, 0, false)) {
+            m_stateResources = menuResources;
+            return false;
         }
-        m_stateResources = (saved);
+        m_stateResources = menuResources;
 
-        CDDSurface* tgt = World()->GetDisplayBuffers()->GetBackBuffer()->GetSurface();
-        (static_cast<CDDSurface*>(tgt))
-            ->ShadeRect(
-                g_buteMgr.GetInt("Menu", "BrightnessPercent", 0x32),
-                static_cast<tagRECT*>(0)
-            );
+        CDDSurface* backSurface = World()->GetDisplayBuffers()->GetBackBuffer()->GetSurface();
+        backSurface->ShadeRect(g_buteMgr.GetInt("Menu", "BrightnessPercent", 50), NULL);
         World()->GetDisplayBuffers()->CopyBackToOverlay();
     } else {
         World()->GetDisplayBuffers()->CopyFrontToOverlay();
-        CDDSurface* tgt = World()->GetDisplayBuffers()->GetOverlayBuffer()->GetSurface();
-        (static_cast<CDDSurface*>(tgt))
-            ->ShadeRect(
-                g_buteMgr.GetInt("Menu", "BrightnessPercent", 0x32),
-                static_cast<tagRECT*>(0)
-            );
+        CDDSurface* overlaySurface = World()->GetDisplayBuffers()->GetOverlayBuffer()->GetSurface();
+        overlaySurface->ShadeRect(g_buteMgr.GetInt("Menu", "BrightnessPercent", 50), NULL);
         World()->GetDisplayBuffers()->CopyOverlayToBack();
     }
 
-    FadeSineToBuffer(0x50, 0x3e8, 0, true);
+    FadeSineToBuffer(80, 1000, 0, true);
 
-    if (ShowCursor(true) < 0) {
-        do {
-        } while (ShowCursor(true) < 0);
+    while (ShowCursor(true) < 0) {
     }
     StartMusic();
-    return 1;
+    return true;
 }
 
 RVA(0x000a05a0, 0x74)
@@ -223,146 +209,158 @@ void CMenuState::StartMusic() {
     if (m_menuMusicCue == NULL) {
         return;
     }
-    if (g_gameReg->IsSoundEnabled() == false) {
+    if (!g_gameReg->IsSoundEnabled()) {
         return;
     }
-    b32 saved = g_soundEnabled;
-    if (!saved) {
+    b32 soundEnabled = g_soundEnabled;
+    if (!soundEnabled) {
         g_soundEnabled = true;
     }
-    i32 item = g_gameReg->GetSoundVolume();
-    PlaySoundCueIfElapsed(m_menuMusicCue, item, 0, 0, true);
-    if (!saved) {
-        g_soundEnabled = saved;
+    PlaySoundCueIfElapsed(m_menuMusicCue, g_gameReg->GetSoundVolume(), 0, 0, true);
+    if (!soundEnabled) {
+        g_soundEnabled = soundEnabled;
     }
 }
 
 RVA(0x000a0640, 0x6a)
 void CMenuState::StopMusicChain() {
-    if (m_menuMusicCue == NULL) {
-        return;
+    if (m_menuMusicCue && m_menuMusicCue->IsPlaying()) {
+        m_menuMusicCue->GetSound()->RampVolumeTo(0, 500, true);
+        while (m_menuMusicCue->IsPlaying()) {
+            m_world->SoundRegistry()->TickVolumeRamps();
+        }
     }
-    SoundCue* mus = m_menuMusicCue;
-    if (!mus->IsPlaying()) {
-        return;
-    }
-    m_menuMusicCue->GetSound()->RampVolumeTo(0, 0x1f4, true);
-    if (!m_menuMusicCue->IsPlaying()) {
-        return;
-    }
-    do {
-        m_world->SoundRegistry()->TickVolumeRamps();
-    } while (m_menuMusicCue->IsPlaying());
 }
 
 RVA(0x000a06d0, 0x5f)
-i32 CMenuState::LeaveState(GameStateId) {
+b32 CMenuState::LeaveState(GameStateId nextState) {
     m_world->GetDisplayBuffers()->CopyOverlayToBack();
     m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
     u32 start = timeGetTime();
     StopMusicChain();
-    while (timeGetTime() < start + m_activateCueDurationMs)
-        ;
-    return 1;
+    while (timeGetTime() < start + m_activateCueDurationMs) {
+    }
+    return true;
+}
+
+static inline b32 IsPressed(CInputDeviceGroup* devices, u32 buttons) {
+    for (i32 i = 0; i < devices->GetCount(); i++) {
+        if (devices->GetAt(i)->GetPressedButtons() & buttons) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline void CMenuState::HandleControllerInput() {
+    if (IsPressed(g_joystickDevices, IDX(INPUT_DOWN))) {
+        m_menuTree->MoveFocusDown();
+    } else if (IsPressed(g_joystickDevices, IDX(INPUT_UP))) {
+        m_menuTree->MoveFocusUp();
+    } else if (IsPressed(g_joystickDevices, IDX(INPUT_RIGHT))) {
+        m_menuTree->MoveFocusRight();
+    } else if (IsPressed(g_joystickDevices, IDX(INPUT_LEFT))) {
+        m_menuTree->MoveFocusLeft();
+    } else if (IsPressed(g_joystickDevices, IDX(INPUT_BUTTON0 | INPUT_BUTTON1))) {
+        m_menuTree->ActivateFocusedItem();
+    } else if (IsPressed(g_joystickDevices, IDX(INPUT_BUTTON8))) {
+        if (!m_menuTree->ReturnToParentPage()) {
+            PostMessageA(
+                GetGameManager()->GetGameWindow()->GetHwnd(),
+                WM_COMMAND,
+                IDX(CMD_NEXT_STATE),
+                0
+            );
+        }
+    }
 }
 
 RVA(0x000a0750, 0x1d0)
-i32 CMenuState::Render() {
+b32 CMenuState::Render() {
     CInputDeviceGroup* devices = g_joystickDevices;
-
-    for (i32 i = 0; i < devices->m_count; i++) {
-        devices->m_items[i]->Poll();
+    for (i32 i = 0; i < devices->GetCount(); i++) {
+        devices->GetAt(i)->Poll();
     }
-
     HandleControllerInput();
 
     m_menuTree->Update(g_frameDelta);
     m_menuTree->DrawActivePage();
     BuildVersionString(g_versionRect);
     m_menuTree->PresentFrame();
-    return 1;
+    return true;
 }
 
 RVA(0x000a09a0, 0x6a)
-i32 CMenuState::RestoreGraphics() {
-    if (CState::RestoreGraphics() == 0) {
-        return 0;
+b32 CMenuState::RestoreGraphics() {
+    if (!CState::RestoreGraphics()) {
+        return false;
     }
-    CRezDir* tree = StateResources()->GetDirFromPath("IMAGEZ");
-    if (tree == NULL) {
-        return 0;
+    CRezDir* imageResources = StateResources()->GetDirFromPath("IMAGEZ");
+    if (imageResources == NULL) {
+        return false;
     }
-    if (m_world->GetImageRegistry()->ReloadImageSetsFromTree(tree, "MENU", "_") == -1) {
-        return 0;
+    if (m_world->GetImageRegistry()->ReloadImageSetsFromTree(imageResources, "MENU", "_") == -1) {
+        return false;
     }
-    if (RestoreDisplay() == 0) {
-        return 0;
+    if (!RestoreDisplay()) {
+        return false;
     }
-    int(WINAPI * sc)(BOOL) = ShowCursor;
-    i32 r = sc(1);
-    while (r < 0) {
-        r = sc(1);
+    while (ShowCursor(true) < 0) {
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000a0a30, 0x110)
-i32 CMenuState::RestoreDisplay() {
-    char stateName[0x20];
-    char titleName[0x20];
+b32 CMenuState::RestoreDisplay() {
+    char stateName[32];
+    char titleName[32];
 
-    b32 gate = IsActive();
-    if (gate == false) {
-        return gate;
+    if (!IsActive()) {
+        return false;
     }
 
     World()->GetDisplayBuffers()->GetBackBuffer()->GetSurface()->Fill(0);
 
-    i32 idx = g_gameReg->m_numRuns % g_attractStateCount + 1;
+    i32 titleNumber = g_gameReg->m_numRuns % g_attractStateCount + 1;
     sprintf(stateName, "STATEZ_ATTRACT");
-    sprintf(titleName, "TITLE%d", idx);
+    sprintf(titleName, "TITLE%d", titleNumber);
 
-    CRezDir* saved = StateResources();
-    CRezDir* state = ResourceArchive()->GetDirFromPath(stateName);
-    m_stateResources = (state);
-    if (state == NULL) {
-        return 0;
+    CRezDir* menuResources = StateResources();
+    m_stateResources = ResourceArchive()->GetDirFromPath(stateName);
+    if (m_stateResources == NULL) {
+        return false;
     }
-
-    i32 faded = LoadTitlePage(titleName, 0, 0, 1, 0, false);
-    if (faded == 0) {
-        m_stateResources = (saved);
-        return 0;
+    if (!LoadTitlePage(titleName, 0, 0, 1, 0, false)) {
+        m_stateResources = menuResources;
+        return false;
     }
-    m_stateResources = (saved);
+    m_stateResources = menuResources;
 
-    CDDSurface* tgt = World()->GetDisplayBuffers()->GetBackBuffer()->GetSurface();
-    tgt->ShadeRect(g_buteMgr.GetInt("Menu", "BrightnessPercent", 0x32), static_cast<tagRECT*>(0));
+    CDDSurface* backSurface = World()->GetDisplayBuffers()->GetBackBuffer()->GetSurface();
+    backSurface->ShadeRect(g_buteMgr.GetInt("Menu", "BrightnessPercent", 50), NULL);
     World()->GetDisplayBuffers()->CopyBackToOverlay();
 
-    FadeSineToBuffer(0x50, 0x3e8, 0, true);
+    FadeSineToBuffer(80, 1000, 0, true);
 
-    if (ShowCursor(true) < 0) {
-        do {
-        } while (ShowCursor(true) < 0);
+    while (ShowCursor(true) < 0) {
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000a0b90, 0xc7)
-i32 CMenuState::OnKeyDown(i32 key, i32 unused) {
-    if (key == VK_DOWN) {
+b32 CMenuState::OnKeyDown(i32 virtualKey, i32 keyData) {
+    if (virtualKey == VK_DOWN) {
         m_menuTree->MoveFocusDownFollowingLinks();
-    } else if (key == VK_UP) {
+    } else if (virtualKey == VK_UP) {
         m_menuTree->MoveFocusUpFollowingLinks();
-    } else if (key == VK_RIGHT) {
+    } else if (virtualKey == VK_RIGHT) {
         m_menuTree->MoveFocusRightFollowingLinks();
-    } else if (key == VK_LEFT) {
+    } else if (virtualKey == VK_LEFT) {
         m_menuTree->MoveFocusLeftFollowingLinks();
-    } else if (key == VK_RETURN || key == VK_SPACE) {
+    } else if (virtualKey == VK_RETURN || virtualKey == VK_SPACE) {
         m_menuTree->ActivateFocusedItem();
-    } else if (key == VK_ESCAPE) {
-        if (m_menuTree->ReturnToParentPage() == 0) {
+    } else if (virtualKey == VK_ESCAPE) {
+        if (!m_menuTree->ReturnToParentPage()) {
             m_activateCueDurationMs = 0;
             PostMessageA(
                 GetGameManager()->GetGameWindow()->GetHwnd(),
@@ -372,53 +370,51 @@ i32 CMenuState::OnKeyDown(i32 key, i32 unused) {
             );
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000a0ca0, 0x21)
-i32 CMenuState::OnLButtonDown(i32 unused, i32 x, i32 y) {
+b32 CMenuState::OnLButtonDown(i32 keyFlags, i32 x, i32 y) {
     if (m_menuTree) {
         m_menuTree->ClickAt(x, y);
     }
-    return 1;
+    return true;
 }
+
 RVA(0x000a0ce0, 0x21)
-i32 CMenuState::OnLButtonDblClk(i32 unused, i32 x, i32 y) {
+b32 CMenuState::OnLButtonDblClk(i32 keyFlags, i32 x, i32 y) {
     if (m_menuTree) {
         m_menuTree->ClickAt(x, y);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000a0d20, 0x8)
-i32 CMenuState::OnMouseMove(i32, i32, i32) {
-    return 1;
+b32 CMenuState::OnMouseMove(i32 keyFlags, i32 x, i32 y) {
+    return true;
 }
 
 RVA(0x000a0d40, 0x24)
-i32 CMenuState::OnPaint() {
-    i32 r = IsActive();
-    if (r == 0) {
-        return r;
+b32 CMenuState::OnPaint() {
+    if (!IsActive()) {
+        return false;
     }
-
-    r = CState::OnPaint();
-    if (r == 0) {
-        return r;
+    if (!CState::OnPaint()) {
+        return false;
     }
     return RestoreDisplay();
 }
 
 RVA(0x000a0d80, 0xd7)
-void CMenuState::BuildVersionString(CRect r) {
-    CString str;
+void CMenuState::BuildVersionString(CRect bounds) {
+    CString text;
     if (g_versionMid == 0) {
-        str.Format("Gruntz v%d.%d", g_versionMajor, g_versionMinor);
+        text.Format("Gruntz v%d.%d", g_versionMajor, g_versionMinor);
     } else {
-        str.Format("Gruntz v%d.%d%d", g_versionMajor, g_versionMid, g_versionMinor);
+        text.Format("Gruntz v%d.%d%d", g_versionMajor, g_versionMid, g_versionMinor);
     }
     if (g_cdPromptResult) {
-        str += " (SPAWN MODE)";
+        text += " (SPAWN MODE)";
     }
-    DrawTextToOverlaySurface(m_world, &str, &r, 0x64, 1, 0xff, 0xff, 0, 0);
+    DrawTextToOverlaySurface(m_world, &text, &bounds, 100, true, 255, 255, 0, false);
 }
