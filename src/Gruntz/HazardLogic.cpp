@@ -168,8 +168,7 @@ void CRollingBall::FireActivation(i32 id) {
 RVA(0x000aff40, 0x18d)
 void CRollingBall::RegisterActs() {
     ACT_NAME_ID(id, "A")
-    (CActRegPool<CRollingBall>::s_table[id]) =
-        static_cast<i32 (CUserLogic::*)()>(&CRollingBall::Update);
+    CActRegPool<CRollingBall>::s_table[id] = static_cast<CActHandler>(&CRollingBall::Update);
 }
 
 RVA(0x000b0140, 0xba8)

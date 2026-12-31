@@ -32,8 +32,7 @@ CToobSpikez::CToobSpikez(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     m_object->SetSpeedX(m_object->m_screenX >> TILE_SHIFT_PX);
     m_object->SetSpeedY(m_object->m_screenY >> TILE_SHIFT_PX);
-    CWwdSpriteObject* o = m_object;
-    o->SetSortKey(SORTKEY_TOOB_SPIKE);
+    m_object->SetSortKey(SORTKEY_TOOB_SPIKE);
 }
 
 RVA_DYNINIT(0x001147c0, 0xa, CActRegPool<CToobSpikez>::s_table)
@@ -44,8 +43,8 @@ template<> DATA(0x0024e978)
 CActReg CActRegPool<CToobSpikez>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00114860, 0x102)
-void CToobSpikez::FireActivation(i32 coord) {
-    DispatchRegisteredAct(this, coord);
+void CToobSpikez::FireActivation(i32 id) {
+    DispatchRegisteredAct(this, id);
 }
 
 RVA(0x001149c0, 0x18d)

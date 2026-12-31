@@ -3,10 +3,15 @@
 
 #include <rva.h>
 
+#include <Enums.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
+
+GZ_ENUM_CONST_BEGIN(ExplosionScore)
+    EXPLOSION_HITS_AREA = 1
+GZ_ENUM_CONST_END(ExplosionScore)
 
 class CExplosion : public CUserLogic, public CWapX {
 public:
@@ -15,7 +20,7 @@ public:
         return LOGIC_EXPLOSION;
     }
     RVA(0x00012e20, 0x47)
-    virtual i32
+    virtual b32
     SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
         OVERRIDE {
         SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)

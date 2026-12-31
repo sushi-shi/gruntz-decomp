@@ -3,19 +3,23 @@
 
 #include <rva.h>
 
-#include <Gruntz/HaznColl.h>
+#include <Enums.h>
+#include <Gruntz/ActReg.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
 
+GZ_ENUM_CONST_BEGIN(StaticHazardConstants)
+    HAZARD_AREA_HALF_PX = 7
+GZ_ENUM_CONST_END(StaticHazardConstants)
+
 class CStaticHazard : public CUserLogic, public CWapX {
-public:
 public:
     RVA(0x00012ae0, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_STATICHAZARD;
     }
-    virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual b32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
     CStaticHazard() {}
     CStaticHazard(CGameObject* obj);
     static void RegisterActs();

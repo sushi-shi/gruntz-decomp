@@ -12,7 +12,6 @@
 
 class CParticlez : public CUserLogic, public CWapX {
 public:
-public:
     CParticlez() {}
     CParticlez(CGameObject* obj);
 
@@ -21,7 +20,7 @@ public:
         return LOGIC_PARTICLEZ;
     }
     RVA(0x00012cf0, 0x47)
-    virtual i32
+    virtual b32
     SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
         OVERRIDE {
         SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)

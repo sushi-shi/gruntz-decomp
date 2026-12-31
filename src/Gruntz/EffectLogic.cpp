@@ -69,8 +69,7 @@ RVA(0x00046ad0, 0x15e)
 CParticlez::CParticlez(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
-    CWwdSpriteObject* o = m_object;
-    o->SetSortKey(SORTKEY_ACTOR_BEHIND);
+    m_object->SetSortKey(SORTKEY_ACTOR_BEHIND);
     m_object->m_dirty.Validate();
 }
 
@@ -82,23 +81,20 @@ template<> DATA(0x00244870)
 CActReg CActRegPool<CParticlez>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00046d30, 0x102)
-void CParticlez::FireActivation(i32 coord) {
-    DispatchRegisteredAct(this, coord);
+void CParticlez::FireActivation(i32 id) {
+    DispatchRegisteredAct(this, id);
 }
 
 RVA(0x00046e90, 0x18d)
 void CParticlez::RegisterActs() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CParticlez>::s_table[id] = static_cast<i32 (CUserLogic::*)()>(&CParticlez::Update);
+    CActRegPool<CParticlez>::s_table[id] = static_cast<CActHandler>(&CParticlez::Update);
 }
 
 RVA(0x00047090, 0x39)
 i32 CParticlez::Update() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
-    CWwdSpriteObject* o = m_wwdObject;
-    if (o->GetAnimationCursor().IsComplete()) {
-        o->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
-    }
+    MARK_OBJECT_COMPLETE_IF(m_wwdObject->GetAnimationCursor().IsComplete())
     return 0;
 }
 
@@ -108,8 +104,7 @@ CExplosion::CExplosion(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BA
     SetImageSetByName("GAME_EXPLOSION");
     SET_ANIMATION_ACT("A");
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
-    CWwdSpriteObject* o = m_object;
-    o->SetSortKey(SORTKEY_OVERLAY);
+    m_object->SetSortKey(SORTKEY_OVERLAY);
     m_object->m_dirty.Validate();
 }
 
@@ -131,14 +126,17 @@ void RegisterExplosionActions() {
     CActRegPool<CExplosion>::s_table[id] = static_cast<CActHandler>(&CExplosion::Update);
 }
 
-// @early-stop
 RVA(0x000476b0, 0x69)
 i32 CExplosion::Update() {
-    if (m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta) == 1) {
-        CWwdSpriteObject* t = m_object;
-        if (t->GetScore() == 1) {
-            g_gameReg->GetTriggerMgr()
-                ->ApplyExplosion(t->m_screenX, t->m_screenY, 1, t->GetSmarts());
+    i32 event = m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
+    if (event == ANIM_EVENT_COMPLETE) {
+        if (m_object->GetScore() == EXPLOSION_HITS_AREA) {
+            g_gameReg->GetTriggerMgr()->ApplyExplosion(
+                m_object->m_screenX,
+                m_object->m_screenY,
+                1,
+                m_object->GetSmarts()
+            );
         }
     }
     MARK_OBJECT_COMPLETE_IF(m_wwdObject->GetAnimationCursor().IsComplete())

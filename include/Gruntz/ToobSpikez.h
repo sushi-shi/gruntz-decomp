@@ -10,7 +10,6 @@
 
 class CToobSpikez : public CUserLogic, public CWapX {
 public:
-public:
     CToobSpikez() {}
     CToobSpikez(CGameObject* obj);
 
@@ -21,7 +20,7 @@ public:
         return LOGIC_TOOBSPIKEZ;
     }
     RVA(0x00012bc0, 0x47)
-    virtual i32
+    virtual b32
     SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
         OVERRIDE {
         SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
