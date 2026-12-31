@@ -20,10 +20,10 @@ constants	index:c:GameLevelMove.cpp@S@CWwdSpatialMgr@F@Init#*$@S@CDDrawChildGrou
 constants	index:c:GameLevelMove.cpp@S@CWwdSpatialMgr@F@Init#*$@S@CDDrawChildGroup#*$@S@tagRECT#*I#S4_#S4_#S4_#S4_#S4_#@largeRegionSize	count/size	[0] and [1] of a width/height pair passed as i32*; proposal: the six pair arguments are SIZE/CSize (declaration in this lane, callers in CGameLevel)
 constants	index:c:GameLevelMove.cpp@S@CWwdSpatialMgr@F@Init#*$@S@CDDrawChildGroup#*$@S@tagRECT#*I#S4_#S4_#S4_#S4_#S4_#@smallGridCellSize	count/size	[0] and [1] of a width/height pair passed as i32*; proposal: the six pair arguments are SIZE/CSize (declaration in this lane, callers in CGameLevel)
 constants	index:c:GameLevelMove.cpp@S@CWwdSpatialMgr@F@Init#*$@S@CDDrawChildGroup#*$@S@tagRECT#*I#S4_#S4_#S4_#S4_#S4_#@smallRegionSize	count/size	[0] and [1] of a width/height pair passed as i32*; proposal: the six pair arguments are SIZE/CSize (declaration in this lane, callers in CGameLevel)
-constants	return:c:@S@CGameLevel@F@BroadPhase#*$@S@CGameObject#I#I#	keep	boolean success result written 0/1; the declaration is in Gruntz/GameLevel.h (other lane): proposal BOOL with TRUE/FALSE
-constants	return:c:@S@CWwdSpatialMgr@F@Init#*$@S@CDDrawChildGroup#*$@S@tagRECT#*I#S4_#S4_#S4_#S4_#S4_#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameLevel@F@BroadPhase#*$@S@CGameObject#I#I#	keep	boolean success result written 0/1; the declaration is in Gruntz/GameLevel.h (other lane): proposal b32 with true/false
+constants	return:c:@S@CWwdSpatialMgr@F@Init#*$@S@CDDrawChildGroup#*$@S@tagRECT#*I#S4_#S4_#S4_#S4_#S4_#	keep	boolean, b32 true/false
 constants	value:c:@S@CGameLevel@F@BroadPhase#*$@S@CGameObject#I#I#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
-constants	value:c:GameLevelMove.cpp@S@CGameLevel@F@BroadPhase#*$@S@CGameObject#I#I#@fire	keep	boolean local: result of the collision logic, TRUE when the mover has none; BroadPhase is declared in Gruntz/GameLevel.h
+constants	value:c:GameLevelMove.cpp@S@CGameLevel@F@BroadPhase#*$@S@CGameObject#I#I#@fire	keep	boolean, b32 true/false
 constants	call:c:@S@CAnimationSequence@F@AtChecked#I#1:argument:1	count/size	record index 0 or 1 (first, second record of the sequence)
 constants	call:c:@S@CAnimationSequence@F@RecordAt#I#1:argument:1	count/size	record index 0 (first record)
 constants	call:c:@S@CGameObject@F@Setup#I#I#I#*$@S@CLogicRecord#:argument:1	keep	x and y of an object without a position (CWwdDeferredObject::SetupDeferred): plain origin
@@ -33,13 +33,13 @@ constants	call:c:@S@SoundCue@F@PlaySpatialized#I#I#I#I#:argument:3	keep	three tr
 constants	call:c:@S@SoundCue@F@PlaySpatialized#I#I#I#I#:argument:4	keep	three trailing arguments of SoundCue::PlaySpatialized, all 0 at every site of the tree; their meaning belongs to the SoundCue lane
 constants	operand(&):c:WwdFactoryObject.cpp@S@CAniAdvanceCursor@F@Advance#i#@loopModeWord	keep	low-word mask of the packed loop mode; WWDLOOP_INVALID has the same value but is an enumerator, not the mask
 constants	return:c:@S@CAniAdvanceCursor@F@Advance#i#/via:UNARY_OPERATOR	named	now IDX(ANIM_EVENT_NO_ANIMATION), the enumerator readers of Advance already test
-constants	return:c:@S@CAniAdvanceCursor@F@Deserialize#*$@S@CFileMemBase#	keep	boolean success result written 0/1; the declaration is in Gruntz/AniAdvanceCursor.h (other lane): proposal BOOL with TRUE/FALSE
-constants	return:c:@S@CAniAdvanceCursor@F@Serialize#*$@S@CFileMemBase#	keep	boolean success result written 0/1; the declaration is in Gruntz/AniAdvanceCursor.h (other lane): proposal BOOL with TRUE/FALSE
-constants	return:c:@S@CAniAdvanceCursor@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	keep	boolean success result written 0/1; the declaration is in Gruntz/AniAdvanceCursor.h (other lane): proposal BOOL with TRUE/FALSE
-constants	return:c:@S@CGameObject@F@IsLoaded#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CLogicRecord@F@Consume#I#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/LogicRecord.h (other lane): proposal BOOL with TRUE/FALSE
-constants	return:c:@S@CWwdDeferredObject@F@IsLoaded#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CWwdDotObject@F@IsLoaded#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CAniAdvanceCursor@F@Deserialize#*$@S@CFileMemBase#	keep	boolean success result written 0/1; the declaration is in Gruntz/AniAdvanceCursor.h (other lane): proposal b32 with true/false
+constants	return:c:@S@CAniAdvanceCursor@F@Serialize#*$@S@CFileMemBase#	keep	boolean success result written 0/1; the declaration is in Gruntz/AniAdvanceCursor.h (other lane): proposal b32 with true/false
+constants	return:c:@S@CAniAdvanceCursor@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	keep	boolean success result written 0/1; the declaration is in Gruntz/AniAdvanceCursor.h (other lane): proposal b32 with true/false
+constants	return:c:@S@CGameObject@F@IsLoaded#	keep	boolean, b32 true/false
+constants	return:c:@S@CLogicRecord@F@Consume#I#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/LogicRecord.h (other lane): proposal b32 with true/false
+constants	return:c:@S@CWwdDeferredObject@F@IsLoaded#	keep	boolean, b32 true/false
+constants	return:c:@S@CWwdDotObject@F@IsLoaded#	keep	boolean, b32 true/false
 constants	value:c:@S@CAniAdvanceCursor@F@Deserialize#*$@S@CFileMemBase#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
 constants	value:c:@S@CAniAdvanceCursor@F@Serialize#*$@S@CFileMemBase#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
 constants	value:c:@S@CAniAdvanceCursor@FI@m_consumeEvents	keep	byte flag tested against 0; field declared in Gruntz/AniAdvanceCursor.h
@@ -52,7 +52,7 @@ constants	value:c:@S@CAniAdvanceCursor@FI@m_recordIndex/via:+[1]	arithmetic	next
 constants	value:c:@S@CLogicRecord@FI@m_timeDelay	count/size	milliseconds; 0 = no delay left
 constants	value:c:@S@CWwdSpriteObject@FI@m_frameIndex/via:+[1]	arithmetic	next frame
 constants	value:c:@S@CWwdSpriteObject@FI@m_frameIndex/via:-[1]	arithmetic	previous frame
-constants	value:c:WwdFactoryObject.cpp@S@CAniAdvanceCursor@F@RestartAnimation#I#@resetElapsedTime	keep	boolean parameter tested against 0; declared i32 in Gruntz/AniAdvanceCursor.h: proposal BOOL
+constants	value:c:WwdFactoryObject.cpp@S@CAniAdvanceCursor@F@RestartAnimation#I#@resetElapsedTime	keep	boolean parameter tested against 0; declared i32 in Gruntz/AniAdvanceCursor.h: proposal b32
 constants	call:c:@S@CImage@F@LoadDispatch#*$@S@PidHeader#$@E@FileImageFormat#i#I#:argument:4	keep	fourth argument 1 at the only site; parameter belongs to CImage (Image lane)
 constants	call:c:@S@CImageSet@F@InsertFrame#*$@S@CRezItm#I#I#:argument:3	keep	mode 1 passed on to CImage::Resolve; parameter meaning belongs to the Image lane
 constants	call:c:@S@CImageSet@F@ReloadFrame#*$@S@CRezItm#I#I#:argument:3	keep	flag 1 passed on to CImage::Reload; parameter meaning belongs to the Image lane
@@ -61,29 +61,29 @@ constants	extent:c:WwdGameObject.cpp@S@CWwdSpriteObject@F@ReadSpriteState#*$@S@C
 constants	extent:c:WwdGameObject.cpp@S@CWwdSpriteObject@F@WriteSpriteState#*$@S@CFileMemBase#@tmp	count/size	256-byte name buffer; only SERIAL_NAME_LEN (128) bytes of it are streamed
 constants	nodest:WwdGameObject.cpp:BuildFramesFromArchive(CRezDir *):trivial-function-literal	keep	string terminator test (*p != 0) while skipping to the first digit of a frame name
 constants	nodest:WwdGameObject.cpp:ReloadFramesFromArchive(CRezDir *):trivial-function-literal	keep	string terminator test (*p != 0) while skipping to the first digit of a frame name
-constants	return:c:@S@CGameObject@F@EnsureAttackLogic#*$@S@CLogicRecord#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameObject@F@EnsureBumpLogic#*$@S@CLogicRecord#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameObject@F@EnsureHitLogic#*$@S@CLogicRecord#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameObject@F@PrepareSave#*$@S@CFileMemBase#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameObject@F@ResolveLinkedObject#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameObject@F@Serialize#*$@S@CFileMemBase#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameObject@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameObject@F@SerializeObjectState#*$@S@CFileMemBase#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameObject@F@Setup#I#I#I#*$@S@CLogicRecord#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameObject@F@WriteSnapshot#*$@S@CFileMemBase#$@E@LogicTypeId#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CImageSet@F@FindFrame#*$@S@CImage#*C#*I#	keep	boolean success result written 0/1; the declaration is in Image/ImageSet.h (other lane): proposal BOOL with TRUE/FALSE
+constants	return:c:@S@CGameObject@F@EnsureAttackLogic#*$@S@CLogicRecord#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameObject@F@EnsureBumpLogic#*$@S@CLogicRecord#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameObject@F@EnsureHitLogic#*$@S@CLogicRecord#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameObject@F@PrepareSave#*$@S@CFileMemBase#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameObject@F@ResolveLinkedObject#I#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameObject@F@Serialize#*$@S@CFileMemBase#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameObject@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameObject@F@SerializeObjectState#*$@S@CFileMemBase#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameObject@F@Setup#I#I#I#*$@S@CLogicRecord#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameObject@F@WriteSnapshot#*$@S@CFileMemBase#$@E@LogicTypeId#	keep	boolean, b32 true/false
+constants	return:c:@S@CImageSet@F@FindFrame#*$@S@CImage#*C#*I#	keep	boolean success result written 0/1; the declaration is in Image/ImageSet.h (other lane): proposal b32 with true/false
 constants	return:c:@S@CImageSet@F@GetFirstFrameLightLevel#	keep	returns 1 when the first frame is missing and 0 when it has no shade blitter, as retail does; dead code, not a boolean
-constants	return:c:@S@CImageSet@F@ReloadFrame#*$@S@CRezItm#I#I#	keep	boolean success result written 0/1; the declaration is in Image/ImageSet.h (other lane): proposal BOOL with TRUE/FALSE
+constants	return:c:@S@CImageSet@F@ReloadFrame#*$@S@CRezItm#I#I#	keep	boolean success result written 0/1; the declaration is in Image/ImageSet.h (other lane): proposal b32 with true/false
 constants	return:c:@S@CImageSet@F@ReloadFramesFromArchive#*$@S@CRezDir#/via:CONDITIONAL_OPERATOR/UNARY_OPERATOR	keep	-1 = failure; otherwise the number of frames reloaded
 constants	return:c:@S@CImageSet@F@ReloadFramesFromArchive#*$@S@CRezDir#/via:UNARY_OPERATOR	keep	-1 = failure; otherwise the number of frames reloaded
 constants	return:c:@S@CImageSet@F@SetAllShadeTables#*$@S@CShadeTable#	count/size	0 frames changed when the table is NULL; the function returns a count
-constants	return:c:@S@CLogicRecord@F@Init#*FI(#*$@S@CGameObject)#I#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/LogicRecord.h (other lane): proposal BOOL with TRUE/FALSE
-constants	return:c:@S@CWwdSpriteObject@F@IntersectsViewport#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CWwdSpriteObject@F@ReadSpriteState#*$@S@CFileMemBase#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CWwdSpriteObject@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CWwdSpriteObject@F@SetAnimationByName#*1C#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CWwdSpriteObject@F@SetSoundCueByName#*1C#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CWwdSpriteObject@F@WriteSpriteState#*$@S@CFileMemBase#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CLogicRecord@F@Init#*FI(#*$@S@CGameObject)#I#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/LogicRecord.h (other lane): proposal b32 with true/false
+constants	return:c:@S@CWwdSpriteObject@F@IntersectsViewport#	keep	boolean, b32 true/false
+constants	return:c:@S@CWwdSpriteObject@F@ReadSpriteState#*$@S@CFileMemBase#	keep	boolean, b32 true/false
+constants	return:c:@S@CWwdSpriteObject@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	keep	boolean, b32 true/false
+constants	return:c:@S@CWwdSpriteObject@F@SetAnimationByName#*1C#I#	keep	boolean, b32 true/false
+constants	return:c:@S@CWwdSpriteObject@F@SetSoundCueByName#*1C#	keep	boolean, b32 true/false
+constants	return:c:@S@CWwdSpriteObject@F@WriteSpriteState#*$@S@CFileMemBase#	keep	boolean, b32 true/false
 constants	value:c:@S@CAniAdvanceCursor@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
 constants	value:c:@S@CGameObject@F@EnsureAttackLogic#*$@S@CLogicRecord#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
 constants	value:c:@S@CGameObject@F@EnsureBumpLogic#*$@S@CLogicRecord#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
@@ -129,16 +129,16 @@ constants	operand(>):c:WwdGameObjectRender.cpp@S@CWwdDotObject@F@BltDirtyEx#*$@S
 constants	operand(>):c:WwdGameObjectRender.cpp@S@CWwdDotObject@F@BltDirtyEx#*$@S@CRenderSurface#*$@S@CRenderBuffer#S2_#@dy	keep	32-pixel distance under which the old and new dot rectangles are restored as one; engine constant shared with Claw, not the Gruntz tile size
 constants	operand(>):c:WwdGameObjectRender.cpp@S@CWwdDotObject@F@BltDirtyRegions#*$@S@CRenderBuffer#S0_#S0_#@dx	keep	32-pixel distance under which the old and new dot rectangles are restored as one; engine constant shared with Claw, not the Gruntz tile size
 constants	operand(>):c:WwdGameObjectRender.cpp@S@CWwdDotObject@F@BltDirtyRegions#*$@S@CRenderBuffer#S0_#S0_#@dy	keep	32-pixel distance under which the old and new dot rectangles are restored as one; engine constant shared with Claw, not the Gruntz tile size
-constants	return:c:@S@CWwdGameObject@F@AddChild#*$@S@CGameObject#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CWwdGameObject@F@RemoveChild#*$@S@CGameObject#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CWwdGameObject@F@AddChild#*$@S@CGameObject#	keep	boolean, b32 true/false
+constants	return:c:@S@CWwdGameObject@F@RemoveChild#*$@S@CGameObject#	keep	boolean, b32 true/false
 constants	value:c:@S@CGameObject@F@Setup#I#I#I#*$@S@CLogicRecord#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
 constants	value:c:WwdGameObjectRender.cpp@S@CWwdDotObject@F@BltDirtyEx#*$@S@CRenderSurface#*$@S@CRenderBuffer#S2_#@dx/via:+[1]	arithmetic	inclusive distance to extent
 constants	value:c:WwdGameObjectRender.cpp@S@CWwdDotObject@F@BltDirtyEx#*$@S@CRenderSurface#*$@S@CRenderBuffer#S2_#@dy/via:+[1]	arithmetic	inclusive distance to extent
 constants	value:c:WwdGameObjectRender.cpp@S@CWwdDotObject@F@BltDirtyRegions#*$@S@CRenderBuffer#S0_#S0_#@dx/via:+[1]	arithmetic	inclusive distance to extent
 constants	value:c:WwdGameObjectRender.cpp@S@CWwdDotObject@F@BltDirtyRegions#*$@S@CRenderBuffer#S0_#S0_#@dy/via:+[1]	arithmetic	inclusive distance to extent
-constants	return:c:@S@CWwdGrid@F@Add#*$@S@WwdRegion#	keep	boolean success result written 0/1; the declaration is in Gruntz/WwdGrid.h (other lane): proposal BOOL with TRUE/FALSE
+constants	return:c:@S@CWwdGrid@F@Add#*$@S@WwdRegion#	keep	boolean success result written 0/1; the declaration is in Gruntz/WwdGrid.h (other lane): proposal b32 with true/false
 constants	return:c:@S@CWwdGrid@F@Query#$@S@WwdRect#I#	count/size	0 regions found when the query misses the grid; Query returns a count
-constants	return:c:@S@CWwdGrid@F@Setup#$@S@tagRECT#I#I#	keep	boolean success result written 0/1; the declaration is in Gruntz/WwdGrid.h (other lane): proposal BOOL with TRUE/FALSE
+constants	return:c:@S@CWwdGrid@F@Setup#$@S@tagRECT#I#I#	keep	boolean success result written 0/1; the declaration is in Gruntz/WwdGrid.h (other lane): proposal b32 with true/false
 constants	value:c:@S@CWwdGrid@FI@m_cols/via:+[1]	arithmetic	columns = width / cell + 1
 constants	value:c:@S@CWwdGrid@FI@m_count	count/size	number of regions held
 constants	value:c:@S@CWwdGrid@FI@m_rows/via:+[1]	arithmetic	rows = height / cell + 1
@@ -149,19 +149,19 @@ constants	call:c:@S@CDDrawChildGroup@F@AttachSprite#*$@S@CWwdGameObject#I#I#I#*1
 constants	call:c:@S@CDDrawChildGroup@F@CreateContainerObject#I#I#I#I#*$@S@CLogicRecord#I#:argument:6	keep	objectFlags 0 = no WwdGameObjectFlags (snapshot load)
 constants	call:c:@S@CDDrawChildGroup@F@CreateDeferredObject#I#I#*$@S@CLogicRecord#I#:argument:4	keep	objectFlags 0 = no WwdGameObjectFlags (snapshot load)
 constants	call:c:@S@CDDrawChildGroup@F@CreateSpriteObject#I#I#I#I#*$@S@CLogicRecord#I#:argument:6	keep	objectFlags 0 = no WwdGameObjectFlags (snapshot load)
-constants	call:c:@S@CDDrawChildGroup@F@InsertSorted#*$@S@CGameObject#I#:argument:2	keep	boolean addToMaps: 1 registers the object in both id maps, 0 only re-sorts; parameter is i32 in DDrawMgr/DDrawChildGroup.h: proposal BOOL with TRUE/FALSE at the 11 sites
+constants	call:c:@S@CDDrawChildGroup@F@InsertSorted#*$@S@CGameObject#I#:argument:2	keep	boolean addToMaps: 1 registers the object in both id maps, 0 only re-sorts; parameter is i32 in DDrawMgr/DDrawChildGroup.h: proposal b32 with true/false at the 11 sites
 constants	nodest:WwdObjMgr.cpp:UpdateObjects(i32):trivial-function-literal	keep	frame-delay counter tested against 0
 constants	operand(&):c:WwdObjMgr.cpp@S@CDDrawChildGroup@F@DeserializeObjects#*$@S@CFileMemBase#i#$@E@LogicTypeId#@typeId	keep	bit 0 of the third argument gates a TRACE of the object name: the argument is a flags word here, not a LogicTypeId; declaration in DDrawMgr/DDrawChildGroup.h (proposal retype)
-constants	return:c:@S@CDDrawChildGroup@F@AddObject#*$@S@CGameObject#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal BOOL with TRUE/FALSE
-constants	return:c:@S@CDDrawChildGroup@F@AttachSprite#*$@S@CWwdGameObject#I#I#I#*1C#I#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal BOOL with TRUE/FALSE
-constants	return:c:@S@CDDrawChildGroup@F@BoxesOverlap#*$@S@CGameObject#S0_#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal BOOL with TRUE/FALSE
-constants	return:c:@S@CDDrawChildGroup@F@CheckSortOrder#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal BOOL with TRUE/FALSE
-constants	return:c:@S@CDDrawChildGroup@F@DeserializeObjects#*$@S@CFileMemBase#i#$@E@LogicTypeId#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal BOOL with TRUE/FALSE
-constants	return:c:@S@CDDrawChildGroup@F@DispatchSerializationToObjects#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal BOOL with TRUE/FALSE
-constants	return:c:@S@CDDrawChildGroup@F@IsKindUnique#I#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal BOOL with TRUE/FALSE
-constants	return:c:@S@CDDrawChildGroup@F@LoadObjects#*$@S@CFileMemBase#i#$@E@LogicTypeId#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal BOOL with TRUE/FALSE
-constants	return:c:@S@CDDrawChildGroup@F@SerializeObjects#*$@S@CFileMemBase#$@E@LogicTypeId#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal BOOL with TRUE/FALSE
-constants	return:c:@S@CDDrawChildGroup@F@WriteObjectSnapshots#*$@S@CFileMemBase#$@E@LogicTypeId#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal BOOL with TRUE/FALSE
+constants	return:c:@S@CDDrawChildGroup@F@AddObject#*$@S@CGameObject#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal b32 with true/false
+constants	return:c:@S@CDDrawChildGroup@F@AttachSprite#*$@S@CWwdGameObject#I#I#I#*1C#I#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal b32 with true/false
+constants	return:c:@S@CDDrawChildGroup@F@BoxesOverlap#*$@S@CGameObject#S0_#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal b32 with true/false
+constants	return:c:@S@CDDrawChildGroup@F@CheckSortOrder#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal b32 with true/false
+constants	return:c:@S@CDDrawChildGroup@F@DeserializeObjects#*$@S@CFileMemBase#i#$@E@LogicTypeId#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal b32 with true/false
+constants	return:c:@S@CDDrawChildGroup@F@DispatchSerializationToObjects#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal b32 with true/false
+constants	return:c:@S@CDDrawChildGroup@F@IsKindUnique#I#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal b32 with true/false
+constants	return:c:@S@CDDrawChildGroup@F@LoadObjects#*$@S@CFileMemBase#i#$@E@LogicTypeId#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal b32 with true/false
+constants	return:c:@S@CDDrawChildGroup@F@SerializeObjects#*$@S@CFileMemBase#$@E@LogicTypeId#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal b32 with true/false
+constants	return:c:@S@CDDrawChildGroup@F@WriteObjectSnapshots#*$@S@CFileMemBase#$@E@LogicTypeId#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal b32 with true/false
 constants	value:c:@F@SurfaceCaps#*$@S@CDDSurface#l#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
 constants	value:c:@S@CDDrawChildGroup@F@AttachSprite#*$@S@CWwdGameObject#I#I#I#*1C#I#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
 constants	value:c:@S@CGameWorld@F@DispatchSerializationCallback#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*v#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
@@ -175,27 +175,27 @@ constants	value:c:@g_wwdObjIdCounter	count/size	first object id; 0 stays free as
 constants	value:c:WwdObjMgr.cpp@S@CDDrawChildGroup@F@DeserializeObjects#*$@S@CFileMemBase#i#$@E@LogicTypeId#@objectId	keep	0 = no object id in the stream: load fails
 constants	value:c:WwdObjMgr.cpp@S@CDDrawChildGroup@F@InsertSorted#*$@S@CGameObject#I#@addToMaps	keep	boolean parameter tested against 0 (see InsertSorted argument row)
 constants	value:c:WwdObjMgr.cpp@S@CDDrawChildGroup@F@UpdateObjects#I#@advanceClock	keep	boolean parameter tested against 0; declared i32 in DDrawMgr/DDrawChildGroup.h
-constants	call:c:@S@CWwdGridIter@F@Start#*$@S@CWwdGrid#I#:argument:2	keep	boolean remove = 0: iterate without unlinking; parameter is i32 in Gruntz/WwdGridIter.h: proposal BOOL
+constants	call:c:@S@CWwdGridIter@F@Start#*$@S@CWwdGrid#I#:argument:2	keep	boolean remove = 0: iterate without unlinking; parameter is i32 in Gruntz/WwdGridIter.h: proposal b32
 constants	operand(<):c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@DeactivateOutside#I#I#@centerX/via:-[1]	keep	320 pixels: the view centre may leave the level by half a 640 screen before objects flagged delete-if-view-outside-level go; engine code shared with Claw, so not SCREEN_HALF_W_PX of the game
 constants	operand(<):c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@DeactivateOutside#I#I#@centerY/via:-[1]	keep	220 pixels: vertical margin of the same test; half of a 440 view, no named owner
 constants	operand(>):c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@DeactivateOutside#I#I#@centerX/via:+[1]	keep	320 pixels: the view centre may leave the level by half a 640 screen before objects flagged delete-if-view-outside-level go; engine code shared with Claw, so not SCREEN_HALF_W_PX of the game
 constants	operand(>):c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@DeactivateOutside#I#I#@centerY/via:+[1]	keep	220 pixels: vertical margin of the same test; half of a 440 view, no named owner
 constants	return:c:@S@CWwdSpatialMgr@F@ActivateAt#I#I#	count/size	0 objects activated when the centre did not move
 constants	return:c:@S@CWwdSpatialMgr@F@ForEach#*Fv(#*$@S@CGameObject)#	count/size	0 objects visited without a callback
-constants	value:c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@ActivateAt#I#I#@n0	keep	boolean doRemove = 1 of CWwdGrid::Query: found regions leave the grid; parameter is i32 in Gruntz/WwdGrid.h: proposal BOOL
+constants	value:c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@ActivateAt#I#I#@n0	keep	boolean doRemove = 1 of CWwdGrid::Query: found regions leave the grid; parameter is i32 in Gruntz/WwdGrid.h: proposal b32
 constants	value:c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@ActivateAt#I#I#@n1	keep	boolean doRemove = 1 (see n0)
 constants	value:c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@ActivateAt#I#I#@n2	keep	boolean doRemove = 1 (see n0)
 constants	value:c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@GetFirstObject#@n	keep	boolean remove = 0 of CWwdGridIter::Start
-constants	call:c:@S@CGameMgr@F@ResetFpsSampleWindow#I#:argument:1	sdk:BOOL	parameter is BOOL now, sites pass TRUE/FALSE
+constants	call:c:@S@CGameMgr@F@ResetFpsSampleWindow#I#:argument:1	keep	boolean, b32 true/false
 constants	call:c:@S@CGameMgr@F@SetFrameRate#I#:argument:1	keep	0 frames per second = pacing off (TrySetFrameRate toggles it)
 constants	nodest:GameApp.cpp:PerFrameTick():trivial-function-literal	keep	pacing epoch tested against 0 = not started
 constants	operand(>):c:@g_gameAppInstanceCount	count/size	more than one CGameApp refuses to initialise
-constants	return:c:@S@CGameApp@F@Init#*$@S@HINSTANCE__#*C#S2_#S2_#I#I#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameApp@F@InitInstance#*$@S@GameInfo#*$@S@tagWNDCLASSA#*$@S@tagCREATESTRUCTA#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameApp@F@RunMessageLoop#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameMgr@F@PerFrameTick#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameMgr@F@Run#*$@S@CGameWnd#*C#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameMgr@F@TrySetFrameRate#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameApp@F@Init#*$@S@HINSTANCE__#*C#S2_#S2_#I#I#I#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameApp@F@InitInstance#*$@S@GameInfo#*$@S@tagWNDCLASSA#*$@S@tagCREATESTRUCTA#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameApp@F@RunMessageLoop#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameMgr@F@PerFrameTick#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameMgr@F@Run#*$@S@CGameWnd#*C#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameMgr@F@TrySetFrameRate#I#	keep	boolean, b32 true/false
 constants	value:c:@S@CGameApp@FI@m_errorCode	keep	0 = no error reported
 constants	value:c:@S@CGameApp@FI@m_errorDetail	keep	0 = no error detail
 constants	value:c:@S@CGameMgr@FI@m_fpsSampleFrameCount	count/size	frames counted in the sample window
@@ -212,18 +212,18 @@ constants	value:c:GameApp.cpp@F@WaitKeyEdge#I#I#@timeoutMs	keep	0 = wait without
 constants	value:c:GameApp.cpp@S@CGameMgr@F@PerFrameTick#@count/via:+[1]	arithmetic	one more frame in the sample
 constants	call:c:@F@PostQuitMessage:argument:1	keep	process exit code 0
 constants	return:c:@S@CGameApp@F@GameWindowProc#*$@S@HWND__#i#i#L#S	keep	LRESULT 0 = message handled; DefWindowProc otherwise
-constants	return:c:@S@CGameWnd@F@CreateAndShow#*$@S@tagCREATESTRUCTA#*$@S@CGameApp#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameWnd@F@OnActivateApp#i#L#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameWnd@F@OnChar#i#L#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameWnd@F@OnClose#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameWnd@F@OnCommand#i#L#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameWnd@F@OnCreate#L#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameWnd@F@OnKeyDown#i#L#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameWnd@F@OnMove#I#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameWnd@F@OnPaint#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameWnd@F@OnSize#i#I#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameWnd@F@OnSysKeyDown#i#L#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameWnd@F@QuitMessageLoop#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameWnd@F@CreateAndShow#*$@S@tagCREATESTRUCTA#*$@S@CGameApp#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameWnd@F@OnActivateApp#i#L#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameWnd@F@OnChar#i#L#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameWnd@F@OnClose#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameWnd@F@OnCommand#i#L#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameWnd@F@OnCreate#L#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameWnd@F@OnKeyDown#i#L#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameWnd@F@OnMove#I#I#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameWnd@F@OnPaint#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameWnd@F@OnSize#i#I#I#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameWnd@F@OnSysKeyDown#i#L#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameWnd@F@QuitMessageLoop#	keep	boolean, b32 true/false
 constants	value:c:@S@CGameMgr@F@HandleCommand#I#$@E@GruntzCommandId#I#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
 constants	extent:c:@S@PlaneObjectRecord@FI@m_strings	count/size	start of the variable-length strings after the fixed record
 constants	extent:c:@S@PlaneObjectRecord@Ua@FI@m_fields/via:/[0]/-[0]	count/size	the fixed record after its id as i32 words: (0x11c - 4) / 4, 0x11c being the fixed size the plane reader steps over
@@ -253,28 +253,28 @@ constants	value:c:@S@CWwdSpriteObject@FI@m_frameIndex/via:UNARY_OPERATOR	keep	-1
 constants	value:c:@S@CWwdSpriteObject@FI@m_reserved18c/via:UNARY_OPERATOR	keep	-1 written beside m_frameIndex and never read
 constants	value:c:@g_wwdObjIdCounter/via:+[1]	arithmetic	next id
 constants	call:c:@S@CRenderBuffer@F@DrawBox#*$@S@tagRECT#I#:argument:2	keep	palette index 255 for the three debug rectangles
-constants	return:c:@F@CDDrawRectsOverlap#*1$@S@tagRECT#S0_#	keep	boolean result (FALSE on a separating edge); the function is the body of CDDrawChildGroup::RectsOverlap, see names row
+constants	return:c:@F@CDDrawRectsOverlap#*1$@S@tagRECT#S0_#	keep	boolean result (false on a separating edge); the function is the body of CDDrawChildGroup::RectsOverlap, see names row
 constants	return:c:@S@CWwdSpatialMgr@F@DeactivateRegionObject#*$@S@CWwdGrid#*$@S@__POSITION#*$@S@CWwdGameObject#*$@S@WwdRegion#I#	count/size	one object deactivated; the caller adds the results
 constants	extent:c:@S@GameInfo@FI@m_pad10c	count/size	fixed string field of GameInfo (64 or 128 bytes)
 constants	extent:c:@S@GameInfo@FI@m_szCmdLine	count/size	fixed string field of GameInfo (64 or 128 bytes)
 constants	extent:c:@S@GameInfo@FI@m_szGameIdentifier	count/size	fixed string field of GameInfo (64 or 128 bytes)
 constants	extent:c:@S@GameInfo@FI@m_szWindowClassName	count/size	fixed string field of GameInfo (64 or 128 bytes)
 constants	extent:c:@S@GameInfo@FI@m_szWindowName	count/size	fixed string field of GameInfo (64 or 128 bytes)
-constants	return:c:@S@CGameApp@F@HandleCommand#I#$@E@GruntzCommandId#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameWnd@F@HandleWindowCommand#I#I#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameWnd@F@OnKeyUp#i#L#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameWnd@F@OnLButtonDblClk#i#I#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameWnd@F@OnLButtonDown#i#I#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameWnd@F@OnLButtonUp#i#I#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameWnd@F@OnMouseMove#i#I#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameWnd@F@OnRButtonDblClk#i#I#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameWnd@F@OnRButtonDown#i#I#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameWnd@F@OnRButtonUp#i#I#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	return:c:@S@CGameWnd@F@PreDispatchMessage#i#i#L#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
-constants	value:c:@S@CGameMgr@FI@m_frameGate/via:^=	keep	toggle of a BOOL (pause flag) with ^= 1, as retail does
-constants	return:c:@S@CWapObj@F@IsReady#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameApp@F@HandleCommand#I#$@E@GruntzCommandId#I#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameWnd@F@HandleWindowCommand#I#I#I#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameWnd@F@OnKeyUp#i#L#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameWnd@F@OnLButtonDblClk#i#I#I#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameWnd@F@OnLButtonDown#i#I#I#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameWnd@F@OnLButtonUp#i#I#I#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameWnd@F@OnMouseMove#i#I#I#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameWnd@F@OnRButtonDblClk#i#I#I#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameWnd@F@OnRButtonDown#i#I#I#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameWnd@F@OnRButtonUp#i#I#I#	keep	boolean, b32 true/false
+constants	return:c:@S@CGameWnd@F@PreDispatchMessage#i#i#L#	keep	boolean, b32 true/false
+constants	value:c:@S@CGameMgr@FI@m_frameGate/via:^=	keep	toggle of a b32 (pause flag) with ^= 1, as retail does
+constants	return:c:@S@CWapObj@F@IsReady#	keep	boolean, b32 true/false
 constants	value:c:@S@CWapObj@FI@m_flags	keep	flags cleared: no bit set
-constants	return:c:WwdGameObjectInline.h@F@NotifyLogicForEventCode#*$@S@CGameObject#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:WwdGameObjectInline.h@F@NotifyLogicForEventCode#*$@S@CGameObject#I#	keep	boolean, b32 true/false
 names	file:GameLevelMove.cpp	todo	not a file of its own: retail lays out ApplyMove..BroadPhase, CObjectActivationGrid::OnFound, CWwdSpatialMgr::Init, the grid destructors, then every function of WwdSpatialMgr.cpp, then ??_GCWwdGrid and ??1CWwdGrid, which this file pins after them: one translation unit; merge with WwdSpatialMgr.cpp (both in this lane, needs config/units.toml)
 names	file:WwdFactoryObject.cpp	todo	0x15b340..0x15c27d are the in-class inline virtuals, constructors and destructors of CGameObject, CWwdSpriteObject, CWwdDeferredObject, CWwdGameObject, CWwdDotObject, CAniAdvanceCursor and CLogicRecord::Consume, CGameObject::Notify, CDDrawChildGroup::RectsOverlap: the copies the object that instantiates those classes (WwdObjMgr.cpp, contiguous in front) emits; they belong in the class headers. The rest (CAniAdvanceCursor::BindSprite..CWwdSpriteObject::ClampToLastFrame) is the animation cursor's own file. Nothing here is a factory
 names	file:WwdGameObject.cpp	todo	holds CWwdSpriteObject and CGameObject members, then CLogicRecord and CImageSet members (0x151d60..0x152636) in one contiguous range; name fits the first half only
@@ -926,11 +926,11 @@ names	method:CWapObj::Unload	keep	our name; no caller in the tree (virtual slot 
 names	unit:wwdobjmgr+wwdfactoryobject	move	one translation unit: 0x1591e0..0x15ccc8 is contiguous; the first half of WwdFactoryObject.cpp is the header-inline code of the object classes emitted by WwdObjMgr.cpp. Move those bodies into the class headers, drop the tag constructors (CWapObj::ENoSeed, CGameObject::EInlineBase, EInlineBaseAndRegion, CRenderState::EInlineSeed, WwdRegion/WwdDirtyRect seeds), keep CAniAdvanceCursor in its own file
 names	unit:gamelevelmove+wwdspatialmgr	move	one translation unit (see file:GameLevelMove.cpp): merge the two sources and units
 names	method:CGameLevel::BacktrackRightX	move	with BacktrackLeftX, BacktrackBottomY, BacktrackTopY: second bodies of ResolveRightX..ResolveTopY (retained at 0x167a20..0x167d80, no caller). One explanation gives both: the resolvers are inline and call an inline tile probe; inside MoveStep* the probe sits at inline depth 2 and stays a call to CGameLevel::AxisProbe (GameLevel.cpp), in the retained copies it is expanded. Make AxisProbe the inline that PROBE_TILE stands for (Gruntz/GameLevel.h) and delete the Backtrack copies
-names	method:CDDrawChildGroup::*	retype	boolean results and parameters declared i32 in DDrawMgr/DDrawChildGroup.h: AddObject, AttachSprite, BoxesOverlap, RectsOverlap, CheckSortOrder, IsKindUnique, LoadObjects, SerializeObjects, DeserializeObjects, DispatchSerializationToObjects, WriteObjectSnapshots return BOOL; InsertSorted(addToMaps) and UpdateObjects(advanceClock) take BOOL; the third parameter of DeserializeObjects is a flags word (bit 0 traces names), not LogicTypeId
-names	method:CWwdGrid::*	retype	Gruntz/WwdGrid.h and WwdGridIter.h: Setup and Add return BOOL, Query(doRemove), CWwdGridIter::Start/Init(remove) take BOOL, m_allocated is BOOL; Setup copies RECT into WwdRect with memcpy: one of the two types is wrong (retail copies 16 bytes)
-names	method:CAniAdvanceCursor::*	retype	Gruntz/AniAdvanceCursor.h: Serialize, Deserialize, SerializeDispatch return BOOL; m_currentEventCode, m_pendingEventCode and the result of Advance are AnimationEventCode (0 = ANIM_EVENT_NONE, -1 = ANIM_EVENT_NO_ANIMATION); RestartAnimation(resetElapsedTime) takes BOOL
-names	method:CLogicRecord::*	retype	DDrawMgr/LogicRecord.h: Init and Consume return BOOL; Init(flags) takes LogicRecordFlags
-names	method:CImageSet::*	retype	Image/ImageSet.h: FindFrame and ReloadFrame return BOOL
-names	method:CGameLevel::BroadPhase	retype	Gruntz/GameLevel.h: returns BOOL (TRUE when a collision stops the move)
-names	override:IsLoaded/IsReady/Setup/SerializeDispatch/handlers	retype	the bases in this lane return BOOL now (CWapObj::IsLoaded, IsReady; CGameObject::Setup, SerializeDispatch; CGameWnd handlers; CGameMgr::Run, PerFrameTick, IsActive, HandleCommand; CGameApp::Init, InitInstance, HandleCommand): overrides in other lanes still spell i32 (same type, compiles) and should follow
+names	method:CDDrawChildGroup::*	retype	boolean results and parameters declared i32 in DDrawMgr/DDrawChildGroup.h: AddObject, AttachSprite, BoxesOverlap, RectsOverlap, CheckSortOrder, IsKindUnique, LoadObjects, SerializeObjects, DeserializeObjects, DispatchSerializationToObjects, WriteObjectSnapshots return b32; InsertSorted(addToMaps) and UpdateObjects(advanceClock) take b32; the third parameter of DeserializeObjects is a flags word (bit 0 traces names), not LogicTypeId
+names	method:CWwdGrid::*	retype	Gruntz/WwdGrid.h and WwdGridIter.h: Setup and Add return b32, Query(doRemove), CWwdGridIter::Start/Init(remove) take b32; Setup copies RECT into WwdRect with memcpy: one of the two types is wrong (retail copies 16 bytes)
+names	method:CAniAdvanceCursor::*	retype	Gruntz/AniAdvanceCursor.h: Serialize, Deserialize, SerializeDispatch return b32; m_currentEventCode, m_pendingEventCode and the result of Advance are AnimationEventCode (0 = ANIM_EVENT_NONE, -1 = ANIM_EVENT_NO_ANIMATION); RestartAnimation(resetElapsedTime) takes b32
+names	method:CLogicRecord::*	retype	DDrawMgr/LogicRecord.h: Init and Consume return b32; Init(flags) takes LogicRecordFlags
+names	method:CImageSet::*	retype	Image/ImageSet.h: FindFrame and ReloadFrame return b32
+names	method:CGameLevel::BroadPhase	retype	Gruntz/GameLevel.h: returns b32 (true when a collision stops the move)
+names	override:IsLoaded/IsReady/Setup/SerializeDispatch/handlers	retype	the bases in this lane return b32 now (CWapObj::IsLoaded, IsReady; CGameObject::Setup, SerializeDispatch; CGameWnd handlers; CGameMgr::Run, PerFrameTick, IsActive, HandleCommand; CGameApp::Init, InitInstance, HandleCommand): overrides in other lanes still spell i32 (same type, compiles) and should follow
 names	param:CGameApp::Init::windowClassFlags	retype	GameWindowFlags, the type of the GameInfo field it fills; overridden by CGruntzApp::Init (cross-file, changes the mangled name)
