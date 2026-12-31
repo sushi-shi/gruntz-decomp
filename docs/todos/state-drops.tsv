@@ -10,3 +10,8 @@ rva	unit	function	lost_max	cur	cause
 0x10ee20	tilelogicpump	??0CCheckpointTrigger@@QAE@PAUCGameObject@@@Z	99.9398	99.8675	enumerators and object-type fields renamed to the level editor's labels; same instructions, load order or register choice differs
 0x078a50	triggermgr	?UpdateTargetingCursor@CTriggerMgr@@QAEHJJ@Z	91.3955	91.1596	enumerators and object-type fields renamed to the level editor's labels; same instructions, load order or register choice differs
 0x15a210	wwdobjmgr	?DrawObjectDebugGeometry@CDDrawChildGroup@@QAEXXZ	97.8145	95.5362	enumerators and object-type fields renamed to the level editor's labels; same instructions, load order or register choice differs
+0x184900	basehash	?Prev@CBaseHashItem@@QAEPAV1@XZ	100.0000	99.1379	surviving lith text, exact as its own object without the MFC prelude; one register choice
+0x184a70	basehash	?Insert@CBaseHash@@QAEXPAVCBaseHashItem@@@Z	100.0000	99.5455	surviving lith text, exact as its own object without the MFC prelude; one register choice
+0x184ab0	basehash	?Delete@CBaseHash@@QAEXPAVCBaseHashItem@@@Z	100.0000	99.2308	surviving lith text, exact as its own object without the MFC prelude; one register choice
+0x184b10	basehash	?GetLast@CBaseHash@@QAEPAVCBaseHashItem@@XZ	100.0000	99.4737	surviving lith text, exact as its own object without the MFC prelude; one register choice
+0x184b40	basehash	?GetFirstInBin@CBaseHash@@IAEPAVCBaseHashItem@@I@Z	100.0000	99.0000	surviving lith text, exact as its own object without the MFC prelude; one register choice
