@@ -19,8 +19,10 @@
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntPuddle.h>
 #include <Gruntz/GruntSpriteMacros.h>
+#include <Gruntz/GruntToolInline.h>
 #include <Gruntz/GruntzMapMgr.h>
 #include <Gruntz/GruntzMgr.h>
+#include <Gruntz/MapCellFlags.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/ScanGridMacros.h>
 #include <Gruntz/StaminaPct.h>
@@ -28,6 +30,7 @@
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TriggerMgrRecords.h>
 #include <Gruntz/TypeKeyColl.h>
+#include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceManager.h>
 #include <Ints.h>
 #include <MakeRect.h>
@@ -39,15 +42,13 @@
 #include <stdlib.h>
 #include <string.h>
 
-// @early-stop: Coordinate-return lifetimes remain after mirror call-boundary recovery.
 RVA(0x000f60f0, 0xb30)
-i32 CGrunt::StepTimeBomberBehavior() {
+b32 CGrunt::StepTimeBomberBehavior() {
     m_neighborScanEnabled = false;
-    bool isFlag = IsAnimationAct("F");
-    if (isFlag) {
-        return 1;
+    if (IsAnimationAct("F")) {
+        return true;
     }
-    m_defenderPx = LastTilePx();
+    m_defenderPx = m_lastTilePx;
 
     if (m_aiState == AISTATE_PHASE_MIRROR_THEN_COOLDOWN) {
         MIRROR_GRUNT_ACROSS_ARRIVAL();
@@ -57,169 +58,133 @@ i32 CGrunt::StepTimeBomberBehavior() {
     if (m_aiState == AISTATE_PHASE_MIRROR_THEN_SEEK) {
         MIRROR_GRUNT_ACROSS_ARRIVAL();
         m_aiState = AISTATE_SEEK;
-        return 1;
+        return true;
     }
 
     switch (m_aiState) {
-        case AISTATE_SEEK:
-            goto state0;
-        case AISTATE_ATTACK:
-            goto state2;
-        case AISTATE_COOLDOWN:
-            if (m_dwell <= static_cast<u32>(DWELL_COOLDOWN_MS)) {
-                return 1;
-            }
-            m_aiState = AISTATE_SEEK;
-            return 1;
-    }
-    goto common;
-
-state2: {
-    bool isFlagObj = IsAnimationAct("F");
-    if (isFlagObj) {
-        goto common;
-    }
-    {
-        CRect box(
-            m_arrivalCell.m_x - 4,
-            m_arrivalCell.m_y - 4,
-            m_arrivalCell.m_x + 5,
-            m_arrivalCell.m_y + 5
-        );
-        CMapMgr* grid = g_gameReg->GetTileGrid();
-        grid->Clip(&box);
-    }
-
-    CDWordArray acc;
-    acc.Add(((m_arrivalCell.m_x - 2) << 16) | (m_arrivalCell.m_y - 2));
-    acc.Add(((m_arrivalCell.m_x - 1) << 16) | (m_arrivalCell.m_y - 2));
-    acc.Add((m_arrivalCell.m_x << 16) | (m_arrivalCell.m_y - 2));
-    acc.Add(((m_arrivalCell.m_x + 1) << 16) | (m_arrivalCell.m_y - 2));
-    acc.Add(((m_arrivalCell.m_x + 2) << 16) | (m_arrivalCell.m_y - 2));
-    acc.Add(((m_arrivalCell.m_x - 2) << 16) | (m_arrivalCell.m_y + 2));
-    acc.Add(((m_arrivalCell.m_x - 1) << 16) | (m_arrivalCell.m_y + 2));
-    acc.Add((m_arrivalCell.m_x << 16) | (m_arrivalCell.m_y + 2));
-    acc.Add(((m_arrivalCell.m_x + 1) << 16) | (m_arrivalCell.m_y + 2));
-    acc.Add(((m_arrivalCell.m_x + 2) << 16) | (m_arrivalCell.m_y + 2));
-    acc.Add(((m_arrivalCell.m_x - 2) << 16) | (m_arrivalCell.m_y - 1));
-    acc.Add(((m_arrivalCell.m_x - 2) << 16) | m_arrivalCell.m_y);
-    acc.Add(((m_arrivalCell.m_x - 2) << 16) | (m_arrivalCell.m_y + 1));
-    acc.Add(((m_arrivalCell.m_x + 2) << 16) | (m_arrivalCell.m_y - 1));
-    acc.Add(((m_arrivalCell.m_x + 2) << 16) | m_arrivalCell.m_y);
-    acc.Add(((m_arrivalCell.m_x + 2) << 16) | (m_arrivalCell.m_y + 1));
-    while (acc.GetSize() != 0) {
-        i32 sel = rand() % acc.GetSize();
-        DWORD pt = acc.GetAt(sel);
-        i32 px = HIWORD(pt);
-        i32 py = LOWORD(pt);
-        CMapMgr* pl = g_gameReg->GetTileGrid();
-        if (static_cast<u32>(px) < g_gameReg->GetTileGrid()->GetWidth()
-            && static_cast<u32>(py) < g_gameReg->GetTileGrid()->GetHeight()) {
-            i32 flag = pl->CellFlagsAt(px, py);
-            if ((flag & BRICKZ_BLOCKED_MASK) == 0) {
-                if (MoveToTile(px, py, 0, m_arrivalFlags, 1, 0) != 0) {
-                    m_aiState = AISTATE_COOLDOWN;
-                    m_dwell = 0;
-                    CMapMgr* hit = g_gameReg->GetTileGrid();
-                    hit->Clip(NULL);
-                    return 1;
+        case AISTATE_SEEK: {
+            CGrunt* enemy = m_triggerMgr->FindNearestEnemy(this);
+            if (enemy != NULL && enemy->IsEntranceCommitted() != false) {
+                if (m_inCombat == false && m_stamina >= STAMINA_FULL
+                    && IsGruntAtSavedScreenPos(enemy)
+                    && IsWithinReach(
+                        enemy->GetSpriteObject()->m_screenX,
+                        enemy->GetSpriteObject()->m_screenY
+                    )) {
+                    ATTACK_GRUNT(enemy);
+                    SetArrivalCell(ScreenTile(enemy));
+                    m_aiState = AISTATE_ATTACK;
+                } else if (static_cast<u32>(m_dwell) > DWELL_REPATH_MS) {
+                    if (GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
+                        Coord targetTile = ScreenTile(enemy);
+                        if (!MoveToTile(targetTile.m_x, targetTile.m_y, 0, m_arrivalFlags, 1, 0)) {
+                            m_passableMask |=
+                                IDX(CELL_FLAG_GAUNTLET_BRICK) | IDX(CELL_FLAG_BREAKABLE);
+                            Coord retryTile = ScreenTile(enemy);
+                            MoveToTile(retryTile.m_x, retryTile.m_y, 0, m_arrivalFlags, 1, 0);
+                            m_passableMask &=
+                                ~(IDX(CELL_FLAG_GAUNTLET_BRICK) | IDX(CELL_FLAG_BREAKABLE));
+                        }
+                        m_dwell = 0;
+                        if (m_blockedVoicePending != false) {
+                            PLAY_VOICE_IF_VISIBLE(VOICE_ENEMYDETECT);
+                            m_blockedVoicePending = false;
+                        }
+                    } else {
+                        m_blockedVoicePending = false;
+                    }
                 }
             }
+            break;
         }
-        acc.RemoveAt(sel, 1);
-    }
-    CMapMgr* spent = g_gameReg->GetTileGrid();
-    spent->Clip(NULL);
-    m_aiState = AISTATE_SEEK;
-    goto common;
-}
 
-state0: {
-    CGrunt* nb = m_triggerMgr->FindNearestEnemy(this);
-    if (nb == NULL) {
-        goto common;
-    }
-    if (nb->IsEntranceCommitted() == false) {
-        goto common;
-    }
-    if (m_inCombat == false && m_stamina >= STAMINA_FULL && IsGruntAtSavedScreenPos(nb)
-        && IsWithinReach(nb->m_object->m_screenX, nb->m_object->m_screenY) != 0) {
-        ATTACK_GRUNT(nb);
-        CWwdSpriteObject* hit = nb->GetSpriteObject();
-        m_arrivalCell.Set(hit->m_screenX >> TILE_SHIFT_PX, hit->m_screenY >> TILE_SHIFT_PX);
-        m_aiState = AISTATE_ATTACK;
-        goto common;
-    }
-    if (m_dwell <= static_cast<u32>(DWELL_REPATH_MS)) {
-        goto common;
-    }
-    if (GruntInRadius(nb->GetPlayerIndex(), nb->GetUnitIndex()) == 0) {
-        goto s0_reset;
-    }
-    if (MoveToTile(
-            nb->m_object->m_screenX >> TILE_SHIFT_PX,
-            nb->m_object->m_screenY >> TILE_SHIFT_PX,
-            0,
-            m_arrivalFlags,
-            1,
-            0
-        )
-        == 0) {
-        m_passableMask |= 0x4020;
-        MoveToTile(
-            nb->m_object->m_screenX >> TILE_SHIFT_PX,
-            nb->m_object->m_screenY >> TILE_SHIFT_PX,
-            0,
-            m_arrivalFlags,
-            1,
-            0
-        );
-        m_passableMask &= 0xffffbfdf;
-    }
-    m_dwell = 0;
-    if (m_blockedVoicePending == false) {
-        goto common;
-    }
-    PLAY_VOICE_IF_VISIBLE(0x366);
-s0_reset:
-    m_blockedVoicePending = false;
-    goto common;
-}
+        case AISTATE_ATTACK: {
+            if (!IsAnimationAct("F")) {
+                CRect box(
+                    m_arrivalCell.m_x - 4,
+                    m_arrivalCell.m_y - 4,
+                    m_arrivalCell.m_x + 5,
+                    m_arrivalCell.m_y + 5
+                );
+                g_gameReg->GetTileGrid()->Clip(&box);
 
-common: {
-    GruntAiState st = m_aiState;
-    if (st != AISTATE_COOLDOWN && st != AISTATE_PHASE_MIRROR_THEN_COOLDOWN && CoordCount() >= 2) {
-        POSITION head = CoordHead();
-        i32 bx = static_cast<Coord*>(m_coordList.GetAt(head))->m_x;
-        i32 by = static_cast<Coord*>(m_coordList.GetAt(head))->m_y;
-        POSITION next = head;
-        GetNextCoord(next);
-        Coord* nc = static_cast<Coord*>(m_coordList.GetAt(next));
-        i32 fx = nc->m_x;
-        i32 fy = nc->m_y;
-        if ((g_gameReg->GetTileGrid()->CellFlagsAt(fx, fy) & 0x20) != 0) {
-            this->RecycleCoords();
+                CDWordArray ring;
+                ring.Add(((m_arrivalCell.m_x - 2) << 16) | (m_arrivalCell.m_y - 2));
+                ring.Add(((m_arrivalCell.m_x - 1) << 16) | (m_arrivalCell.m_y - 2));
+                ring.Add((m_arrivalCell.m_x << 16) | (m_arrivalCell.m_y - 2));
+                ring.Add(((m_arrivalCell.m_x + 1) << 16) | (m_arrivalCell.m_y - 2));
+                ring.Add(((m_arrivalCell.m_x + 2) << 16) | (m_arrivalCell.m_y - 2));
+                ring.Add(((m_arrivalCell.m_x - 2) << 16) | (m_arrivalCell.m_y + 2));
+                ring.Add(((m_arrivalCell.m_x - 1) << 16) | (m_arrivalCell.m_y + 2));
+                ring.Add((m_arrivalCell.m_x << 16) | (m_arrivalCell.m_y + 2));
+                ring.Add(((m_arrivalCell.m_x + 1) << 16) | (m_arrivalCell.m_y + 2));
+                ring.Add(((m_arrivalCell.m_x + 2) << 16) | (m_arrivalCell.m_y + 2));
+                ring.Add(((m_arrivalCell.m_x - 2) << 16) | (m_arrivalCell.m_y - 1));
+                ring.Add(((m_arrivalCell.m_x - 2) << 16) | m_arrivalCell.m_y);
+                ring.Add(((m_arrivalCell.m_x - 2) << 16) | (m_arrivalCell.m_y + 1));
+                ring.Add(((m_arrivalCell.m_x + 2) << 16) | (m_arrivalCell.m_y - 1));
+                ring.Add(((m_arrivalCell.m_x + 2) << 16) | m_arrivalCell.m_y);
+                ring.Add(((m_arrivalCell.m_x + 2) << 16) | (m_arrivalCell.m_y + 1));
+                while (ring.GetSize() != 0) {
+                    i32 choice = rand() % ring.GetSize();
+                    DWORD tile = ring.GetAt(choice);
+                    i32 col = HIWORD(tile);
+                    i32 row = LOWORD(tile);
+                    CMapMgr* grid = g_gameReg->GetTileGrid();
+                    if (static_cast<u32>(col) < g_gameReg->GetTileGrid()->GetWidth()
+                        && static_cast<u32>(row) < g_gameReg->GetTileGrid()->GetHeight()) {
+                        i32 flags = grid->CellFlagsAt(col, row);
+                        if ((flags & BRICKZ_BLOCKED_MASK) == 0) {
+                            if (MoveToTile(col, row, 0, m_arrivalFlags, 1, 0)) {
+                                m_aiState = AISTATE_COOLDOWN;
+                                m_dwell = 0;
+                                g_gameReg->GetTileGrid()->Clip(NULL);
+                                return true;
+                            }
+                        }
+                    }
+                    ring.RemoveAt(choice, 1);
+                }
+                g_gameReg->GetTileGrid()->Clip(NULL);
+                m_aiState = AISTATE_SEEK;
+            }
+            break;
+        }
+
+        case AISTATE_COOLDOWN:
+            if (static_cast<u32>(m_dwell) > DWELL_COOLDOWN_MS) {
+                m_aiState = AISTATE_SEEK;
+            }
+            return true;
+    }
+
+    if (m_aiState != AISTATE_COOLDOWN && m_aiState != AISTATE_PHASE_MIRROR_THEN_COOLDOWN
+        && CoordCount() >= 2) {
+        POSITION pos = CoordHead();
+        Coord step = *GetNextCoord(pos);
+        Coord next = *GetCoordAt(pos);
+        if ((g_gameReg->GetTileGrid()->CellFlagsAt(next.m_x, next.m_y) & IDX(CELL_FLAG_BREAKABLE))
+            != 0) {
+            RecycleCoords();
             g_gameReg->GetTriggerMgr()->UseEquippedToolAt(
                 m_playerIndex,
                 m_unitIndex,
-                (bx << TILE_SHIFT_PX) + TILE_HALF_PX,
-                (by << TILE_SHIFT_PX) + TILE_HALF_PX
+                TileCenterPixel(step.m_x),
+                TileCenterPixel(step.m_y)
             );
-            m_arrivalCell.Set(bx, by);
+            SetArrivalCell(step);
             m_aiState = AISTATE_PHASE_MIRROR_THEN_COOLDOWN;
-            return 1;
+            return true;
         }
     }
-    if (CoordsEmpty()) {
-        return 1;
+    if (!CoordsEmpty()) {
+        Coord step = *GetHeadCoord();
+        if ((g_gameReg->GetTileGrid()->CellFlagsAt(step.m_x, step.m_y) & IDX(CELL_FLAG_BREAKABLE))
+            != 0) {
+            SetArrivalCell(step);
+            RecycleCoords();
+            m_aiState = AISTATE_PHASE_MIRROR_THEN_SEEK;
+        }
     }
-    Coord* head = GetHeadCoord();
-    if ((g_gameReg->GetTileGrid()->CellFlagsAt(head->m_x, head->m_y) & 0x20) == 0) {
-        return 1;
-    }
-    m_arrivalCell = *head;
-    this->RecycleCoords();
-    m_aiState = AISTATE_PHASE_MIRROR_THEN_SEEK;
-    return 1;
-}
+    return true;
 }
