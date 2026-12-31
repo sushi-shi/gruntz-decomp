@@ -10,7 +10,9 @@ storage, control flow, calling conventions, referents) outranks any score.
 - Never run or launch the game. Never use the Ghidra decompiler on
   `GRUNTZ.EXE`; read assembly, xrefs, RTTI, vtables, data, and relocations.
 - `CLAUDE.md` is a symlink to this file; skills live in `.agents/skills/`
-  (`.claude/skills` links there). Edit the canonical file only.
+  (`.claude/skills` links there): `match`, `wall-identifier`, `holista`,
+  `helper-placement`, `sibling-evidence`, `era-review`, `lane-integration`.
+  Edit the canonical file only.
 
 ## Objective and scores
 
@@ -66,9 +68,20 @@ Matching rules that are easy to get wrong:
   what is committed.
 - An inline function or macro is a likelier original spelling than a
   hand-expanded body; prefer it as the base unless evidence overrules it.
-- Surviving LithTech source (revision `845119c`) is presumptively authentic.
-  Adoption decisions live only in `config/lithtech_lineage.tsv`
-  (`gruntz lineage`).
+- Surviving Monolith source is presumptively authentic. Adoption decisions
+  live only in `config/lithtech_lineage.tsv` (`gruntz lineage`). For a library
+  with surviving source, compile the original file as its own unit first and
+  adapt only what the bytes contradict. A file taken word for word is listed
+  in `config/cleanliness/verbatim-sources.tsv`; there the original spelling
+  outranks our style rules.
+- Other builds are evidence, never targets: six more Gruntz builds, Claw, Get
+  Medieval, debug builds and Monolith's compiled libraries
+  (`docs/oracles/README.md`, `gruntz sibling`, the `sibling-evidence` skill).
+  One source has to give every build's version of a function.
+- A drop that comes from compiler state never blocks a correct change. When a
+  rename, declaration, header or file split in front of a function lowers it
+  while its own statements stay evidence-backed, keep the source, do not hunt
+  a spelling, and list it in `docs/todos/state-drops.tsv` if its MAX fell.
 - Verify matches in the intended translation unit. If the evidence runs out,
   record what still differs and move to another function.
 - A 100% match is a match: keep it even if its source breaks a project rule.
@@ -96,7 +109,10 @@ Matching rules that are easy to get wrong:
   casts of `this`, or C-style casts; use named casts only at real boundaries.
 - Unclear identity: chase callers, storage, callees, mangling, vptr stores,
   RTTI, and offsets; else leave `@identity-TODO`. Never fabricate.
-- Names are semantic: no address-derived names, compiler ordinals, or
+- Proven names win word for word: RTTI, strings the binaries quote, surviving
+  source, Monolith's libraries, the level editors. A name that several
+  independent clues point at is adopted and recorded as inferred. Our own
+  names are semantic: no address-derived names, compiler ordinals, or
   `local_10`-style names.
 - Every `.cpp` includes `<StdAfx.h>` first: the project-wide prelude (MFC
   with its release inline default), as Monolith's `stdafx.h` did. Headers never
@@ -122,6 +138,9 @@ Matching rules that are easy to get wrong:
   Header COMMONs and per-TU header-static copies go in
   `config/retail/data_compgen.tsv` (see `docs/matching/data-attribution.md`).
 - Never model an interior address as separate storage; refine the owner.
+- A library label marked `AMBIG` is not a name. Identify the routine from its
+  own bytes before calling it (`gruntz verify library-labels`); equal masked
+  bytes do not prove the callee.
 - Aggregate objdiff data percentages do not prove `.data`/`.bss` correctness.
 - Marker vocabulary: `docs/matching/comment-markers.md`.
 
