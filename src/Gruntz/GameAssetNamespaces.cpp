@@ -2,8 +2,6 @@
 
 #include <rva.h>
 
-#include <Gruntz/GameAssetNamespaces.h>
-
 #include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <Gruntz/AnimationRegistry.h>
@@ -14,13 +12,11 @@
 #include <Gruntz/SoundCueRegistry.h>
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/State.h>
+#include <Gruntz/WinMain.h>
 #include <Image/CImage.h>
 #include <RezMgr/rezmgr.h>
 
 #include <stdio.h>
-
-DATA(0x00251614)
-i32 g_buildNumber;
 
 RVA(0x000f9ea0, 0x21d)
 i32 CState::LoadGameAssetNamespaces(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {

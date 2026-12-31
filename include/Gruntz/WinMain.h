@@ -1,12 +1,13 @@
 #ifndef GRUNTZ_WINMAIN_H
 #define GRUNTZ_WINMAIN_H
 
-#include <rva.h>
-
-#include <Enums.h>
 #include <Ints.h>
 
-i32 StartUpPrompt(HWND__* parent);
-void ActiveWait(u32 milliseconds);
+extern i32 g_versionMajor;
+extern i32 g_versionMid;
+extern i32 g_versionMinor;
+extern i32 g_buildNumber;
+
+extern HINSTANCE g_appResHandle;
 
 #endif // GRUNTZ_WINMAIN_H

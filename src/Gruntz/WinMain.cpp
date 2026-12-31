@@ -7,31 +7,35 @@
 #include <ComOutRef.h>
 #include <Enums.h>
 #include <Gruntz/AdvancedOptions.h>
-#include <Gruntz/GameAssetNamespaces.h>
 #include <Gruntz/GruntzApp.h>
 #include <Gruntz/GruntzCommandId.h>
-#include <Gruntz/MenuVersion.h>
 #include <Gruntz/StartUpPrompt.h>
 #include <Gruntz/Utils.h>
+#include <Utils/AsyncKeyState.h>
+#include <Utils/DebugTiming.h>
 #include <Wap32/Wap32.h>
 
 #include <stdio.h>
 #include <string.h>
 
-typedef enum GruntzHotKey {
-    VK_DOLLAR = 0x24,
-} GruntzHotKey;
-
 DATA(0x00251600)
-CGruntzApp* g_pApp;
+CGruntzApp* g_pApp = NULL;
+DATA(0x00251608)
+i32 g_versionMajor = 0;
+DATA(0x0025160c)
+i32 g_versionMid = 0;
+DATA(0x00251610)
+i32 g_versionMinor = 0;
+DATA(0x00251614)
+i32 g_buildNumber = 0;
+DATA(0x00251618)
+HINSTANCE g_appResHandle = NULL;
 
 RVA(0x0011c860, 0x327)
-i32 WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, i32 nShowCmd) {
-    char szModulePath[0xFE];
+int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nShowCmd) {
+    char szModulePath[256];
 
-    if (GetModuleFileNameA(NULL, szModulePath, 0xFE) > 0
-        && ExistProcess(szModulePath, 2, NULL) != 0) {
-
+    if (GetModuleFileNameA(NULL, szModulePath, 254) > 0 && ExistProcess(szModulePath, 2)) {
         HWND hPrev = FindWindowA("GruntzClass", "Gruntz");
         if (hPrev != NULL) {
             if (IsIconic(hPrev)) {
@@ -44,30 +48,23 @@ i32 WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
         return 0;
     }
 
-    {
-        DWORD dwSize = GetFileVersionInfoSizeA(szModulePath, NULL);
-        u8* pInfo = new u8[dwSize];
-        GetFileVersionInfoA(szModulePath, 0, dwSize, pInfo);
-        char* pValue;
-        UINT uLen;
-        VerQueryValueA(
-            pInfo,
-            "\\StringFileInfo\\040904B0\\FileVersion",
-            PtrOut(&pValue),
-            &uLen
-        );
-        sscanf(
-            pValue,
-            "%d, %d, %d, %d",
-            &g_versionMajor,
-            &g_versionMid,
-            &g_versionMinor,
-            &g_buildNumber
-        );
-        delete[] pInfo;
-    }
+    DWORD dwSize = GetFileVersionInfoSizeA(szModulePath, NULL);
+    u8* pInfo = new u8[dwSize];
+    GetFileVersionInfoA(szModulePath, 0, dwSize, pInfo);
+    char* pValue;
+    UINT uLen;
+    VerQueryValueA(pInfo, "\\StringFileInfo\\040904B0\\FileVersion", PtrOut(&pValue), &uLen);
+    sscanf(
+        pValue,
+        "%d, %d, %d, %d",
+        &g_versionMajor,
+        &g_versionMid,
+        &g_versionMinor,
+        &g_buildNumber
+    );
+    delete[] pInfo;
 
-    if (StartUpPrompt(NULL) == 0) {
+    if (!StartUpPrompt(NULL)) {
         return 0;
     }
 
@@ -77,42 +74,42 @@ i32 WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     }
 
     g_appResHandle = hInstance;
-    i32 bAdvanced = 0;
-    ActiveWait(0x64);
-    if (static_cast<i16>(GetAsyncKeyState(VK_CONTROL)) & 0x80000000) {
-        bAdvanced = 1;
+    b32 bAdvanced = false;
+    ActiveWait(100);
+    if (GetAsyncKeyState(VK_CONTROL) & ASYNC_KEYSTATE_DOWN) {
+        bAdvanced = true;
     }
-    if (static_cast<i16>(GetAsyncKeyState(VK_SHIFT)) & 0x80000000) {
-        bAdvanced = 1;
+    if (GetAsyncKeyState(VK_SHIFT) & ASYNC_KEYSTATE_DOWN) {
+        bAdvanced = true;
     }
-    if (static_cast<i16>(GetAsyncKeyState(VK_DOLLAR)) & 0x80000000) {
-        bAdvanced = 1;
+    if (GetAsyncKeyState(VK_HOME) & ASYNC_KEYSTATE_DOWN) {
+        bAdvanced = true;
     }
 
     if (lpCmdLine != NULL) {
         if (strstr(lpCmdLine, "advanced") != NULL) {
-            bAdvanced = 1;
+            bAdvanced = true;
         }
         if (strstr(lpCmdLine, "optionz") != NULL) {
-            bAdvanced = 1;
+            bAdvanced = true;
         }
         if (strstr(lpCmdLine, "ADVANCED") != NULL) {
-            bAdvanced = 1;
+            bAdvanced = true;
         }
         if (strstr(lpCmdLine, "OPTIONZ") != NULL) {
-            bAdvanced = 1;
+            bAdvanced = true;
         }
         if (strstr(lpCmdLine, "ADV") != NULL) {
-            bAdvanced = 1;
+            bAdvanced = true;
         }
         if (strstr(lpCmdLine, "adv") != NULL) {
-            bAdvanced = 1;
+            bAdvanced = true;
         }
     }
 
-    if (bAdvanced != 0) {
-        i32 nDlgResult =
-            DialogBoxA(g_appResHandle, "CONFIG_ADVANCED", NULL, &AdvancedOptionsDialogProc);
+    if (bAdvanced) {
+        int nDlgResult =
+            DialogBoxA(g_appResHandle, "CONFIG_ADVANCED", NULL, AdvancedOptionsDialogProc);
         if (nDlgResult == 0) {
             if (g_pApp != NULL) {
                 delete g_pApp;
@@ -122,8 +119,15 @@ i32 WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
         }
     }
 
-    if (g_pApp->Init(hInstance, "Gruntz", "Gruntz", lpCmdLine, 0, CW_USEDEFAULT, CW_USEDEFAULT)
-        == 0) {
+    if (!g_pApp->Init(
+            hInstance,
+            "Gruntz",
+            "Gruntz",
+            lpCmdLine,
+            IDX(GAME_WINDOW_FLAGS_NONE),
+            CW_USEDEFAULT,
+            CW_USEDEFAULT
+        )) {
         if (g_pApp != NULL) {
             delete g_pApp;
         }
@@ -131,7 +135,7 @@ i32 WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
         return 0;
     }
 
-    i32 rc = g_pApp->RunMessageLoop();
+    int rc = g_pApp->RunMessageLoop();
     if (g_pApp != NULL) {
         delete g_pApp;
     }

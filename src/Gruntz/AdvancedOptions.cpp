@@ -5,7 +5,7 @@
 #include <Gruntz/AdvancedOptions.h>
 
 #include <Gruntz/GruntDirStatics.h>
-#include <Gruntz/StartUpPrompt.h>
+#include <Gruntz/WinMain.h>
 #include <MsgParam.h>
 #include <RegMgr/RegMgr.h>
 

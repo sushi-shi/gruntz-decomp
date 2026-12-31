@@ -29,7 +29,6 @@
 #include <Gruntz/LevelPreview.h>
 #include <Gruntz/MainMenuBuilder.h>
 #include <Gruntz/MenuTree.h>
-#include <Gruntz/MenuVersion.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/RezSync.h>
 #include <Gruntz/SerialArchive.h>
@@ -41,6 +40,7 @@
 #include <Gruntz/StartUpPrompt.h>
 #include <Gruntz/State.h>
 #include <Gruntz/String.h>
+#include <Gruntz/WinMain.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Image/CImage.h>
 #include <Io/FileMem.h>
@@ -56,12 +56,6 @@
 
 DATA(0x00245574)
 CInputDeviceGroup* g_joystickDevices = NULL;
-DATA(0x00251608)
-i32 g_versionMajor = 0;
-DATA(0x0025160c)
-i32 g_versionMid = 0;
-DATA(0x00251610)
-i32 g_versionMinor = 0;
 
 RVA(0x0008ce60, 0x55)
 CMenuState::~CMenuState() {
