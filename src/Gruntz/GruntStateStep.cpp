@@ -4,6 +4,7 @@
 
 #include <Gruntz/BattlezGruntInline.h>
 #include <Gruntz/BattlezMapConfig.h>
+#include <Gruntz/BattlezRouteMaskPreset.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/Grunt.h>
@@ -11,6 +12,7 @@
 #include <Gruntz/GruntCoordRecycleMacros.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMovementInline.h>
+#include <Gruntz/MapCellFlags.h>
 #include <Gruntz/ScanGridMacros.h>
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TypeKeyColl.h>
@@ -36,30 +38,29 @@ static inline void ClearAssignedEnemy(CGrunt* unit) {
 
 // @early-stop
 RVA(0x00033520, 0xbc3)
-i32 CBattlezAiController::StepDefenderUnit(CGrunt* defender) {
+b32 CBattlezAiController::StepDefenderUnit(CGrunt* defender) {
     GruntAiState state = defender->GetAiState();
     if (state == AISTATE_RETURN) {
-        return 1;
+        return true;
     }
     if (state != AISTATE_ATTACK) {
-        CGrunt* target;
-        {
-            Coord searchTile;
-            defender->GetScreenTile(&searchTile);
-            target = FindNearestEnemyInBox(
-                searchTile.m_x,
-                searchTile.m_y,
-                m_defenderSearchRadiusX,
-                m_defenderSearchRadiusY
-            );
-        }
+        Coord searchTile;
+        defender->GetScreenTile(&searchTile);
+        CGrunt* target = FindNearestEnemyInBox(
+            searchTile.m_x,
+            searchTile.m_y,
+            m_defenderSearchRadiusX,
+            m_defenderSearchRadiusY
+        );
         if (target != NULL) {
             defender->RecycleCoords();
 
-            i32 arrivalMask = 0xdc7;
+            i32 blockedMask =
+                BATTLEZ_BLOCKED_TERRAIN
+                | IDX(CELL_FLAG_SWITCH | CELL_FLAG_REVEALED_POWERUP | CELL_FLAG_SPIKES);
             i32 manhattanDistance = abs(target->ScanCell().m_x - defender->ScanCell().m_x)
                                     + abs(target->ScanCell().m_y - defender->ScanCell().m_y);
-            if (manhattanDistance <= 0xa) {
+            if (manhattanDistance <= 10) {
                 CRect searchBounds(
                     defender->ScanCell().m_x - 5,
                     defender->ScanCell().m_y - 5,
@@ -67,19 +68,19 @@ i32 CBattlezAiController::StepDefenderUnit(CGrunt* defender) {
                     defender->ScanCell().m_y + 5
                 );
                 CMapMgr* grid = m_tileGrid;
-                arrivalMask = 0x20000dc7;
+                blockedMask |= BRICKZ_CELL_OCCUPIED;
                 grid->Clip(&searchBounds);
             }
             {
                 Coord targetTile;
                 target->GetScreenTile(&targetTile);
-                if (defender->MoveToTile(targetTile.m_x, targetTile.m_y, 0, arrivalMask, 0, 0)) {
+                if (defender->MoveToTile(targetTile.m_x, targetTile.m_y, 0, blockedMask, 0, 0)) {
                     defender->SetAiState(AISTATE_ATTACK);
                     SetAssignedEnemy(defender, target);
                     defender->ResetDwell();
                 }
             }
-            if (manhattanDistance <= 0xa) {
+            if (manhattanDistance <= 10) {
                 m_tileGrid->Clip(NULL);
             }
         }
@@ -87,7 +88,7 @@ i32 CBattlezAiController::StepDefenderUnit(CGrunt* defender) {
         CGrunt* target = FindAssignedEnemy(m_triggerMgr, defender);
         if (target != NULL) {
             CGameObject* targetSprite = target->GetSpriteObject();
-            if (defender->IsWithinReach(targetSprite->m_screenX, targetSprite->m_screenY) != 0) {
+            if (defender->IsWithinReach(targetSprite->m_screenX, targetSprite->m_screenY)) {
                 defender->RecycleCoords();
                 Coord none;
                 defender->SetArrivalCell(*none.Set(-1, -1));
@@ -112,8 +113,14 @@ i32 CBattlezAiController::StepDefenderUnit(CGrunt* defender) {
                     if (GetAttackWaypointCount() != 0) {
                         Coord* attackWaypoint =
                             GetAttackWaypoint(rand() % GetAttackWaypointCount());
-                        defender
-                            ->MoveToTile(attackWaypoint->m_x, attackWaypoint->m_y, 0, 0x983, 0, 0);
+                        defender->MoveToTile(
+                            attackWaypoint->m_x,
+                            attackWaypoint->m_y,
+                            0,
+                            BATTLEZ_BLOCKED_TERRAIN,
+                            0,
+                            0
+                        );
                     }
                     defender->ResetDwell();
                     Coord none;
@@ -122,11 +129,13 @@ i32 CBattlezAiController::StepDefenderUnit(CGrunt* defender) {
                     defender->RecycleCoords();
                 } else {
                     defender->RecycleCoords();
-                    i32 arrivalMask = 0xdc7;
+                    i32 blockedMask =
+                        BATTLEZ_BLOCKED_TERRAIN
+                        | IDX(CELL_FLAG_SWITCH | CELL_FLAG_REVEALED_POWERUP | CELL_FLAG_SPIKES);
                     i32 manhattanDistance =
                         abs(target->ScanCell().m_x - defender->ScanCell().m_x)
                         + abs(target->ScanCell().m_y - defender->ScanCell().m_y);
-                    if (manhattanDistance <= 0xa) {
+                    if (manhattanDistance <= 10) {
                         CRect searchBounds(
                             defender->ScanCell().m_x - 5,
                             defender->ScanCell().m_y - 5,
@@ -134,19 +143,19 @@ i32 CBattlezAiController::StepDefenderUnit(CGrunt* defender) {
                             defender->ScanCell().m_y + 5
                         );
                         CMapMgr* grid = m_tileGrid;
-                        arrivalMask = 0x20000dc7;
+                        blockedMask |= BRICKZ_CELL_OCCUPIED;
                         grid->Clip(&searchBounds);
                     }
                     {
                         Coord targetTile;
                         target->GetScreenTile(&targetTile);
                         if (defender
-                                ->MoveToTile(targetTile.m_x, targetTile.m_y, 0, arrivalMask, 0, 0)
+                                ->MoveToTile(targetTile.m_x, targetTile.m_y, 0, blockedMask, 0, 0)
                             == 0) {
                             ClearAssignedEnemy(defender);
                         }
                     }
-                    if (manhattanDistance <= 0xa) {
+                    if (manhattanDistance <= 10) {
                         m_tileGrid->Clip(NULL);
                     }
                 }
@@ -163,9 +172,16 @@ i32 CBattlezAiController::StepDefenderUnit(CGrunt* defender) {
             && static_cast<u32>(defender->GetDwell()) > static_cast<u32>(m_idleAttackWaypointDelay)
             && GetAttackWaypointCount() != 0) {
             Coord* attackWaypoint = GetAttackWaypoint(rand() % GetAttackWaypointCount());
-            defender->MoveToTile(attackWaypoint->m_x, attackWaypoint->m_y, 0, 0x983, 0, 0);
+            defender->MoveToTile(
+                attackWaypoint->m_x,
+                attackWaypoint->m_y,
+                0,
+                BATTLEZ_BLOCKED_TERRAIN,
+                0,
+                0
+            );
             defender->ResetDwell();
         }
     }
-    return 1;
+    return true;
 }
