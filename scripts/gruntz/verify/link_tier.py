@@ -21,6 +21,10 @@ checks folded into one tier module:
 
     gruntz verify link-tier             # the three checks, exit 1 on any
     gruntz verify link-tier --census    # the section table only
+    gruntz verify link-tier --segments  # per-segment report against retail:
+                                        # symbols, order, content (exit 0);
+                                        # --tsv DIR writes the detailed rows
+                                        # (gruntz.verify.link_segments)
 """
 
 from __future__ import annotations
@@ -260,7 +264,21 @@ def main(argv=None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--census", action="store_true",
                     help="print the retail-vs-candidate section table and stop")
+    ap.add_argument("--segments", action="store_true",
+                    help="print the per-segment comparison (symbol accounting,"
+                         " order, content) and stop; a report, exit 0")
+    ap.add_argument("--tsv", metavar="DIR",
+                    help="with --segments: also write the detailed rows to DIR")
+    ap.add_argument("--top", type=int, metavar="N",
+                    help="with --segments: rows per list (default 10)")
     a = ap.parse_args(argv)
+    if a.segments:
+        from gruntz.verify import link_segments
+        return link_segments.main(
+            (["--tsv", a.tsv] if a.tsv else [])
+            + (["--top", str(a.top)] if a.top else []))
+    if a.tsv or a.top:
+        ap.error("--tsv and --top belong to --segments")
     if a.census:
         print(f"{'section':<10} {'retail':>10} {'candidate':>10} {'delta':>9}")
         for n, r, c in census():

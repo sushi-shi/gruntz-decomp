@@ -26,9 +26,10 @@ class Obj:
     .bss) that the candidate section manifest is derived from.
     """
 
-    def __init__(self, path: Path | str):
-        self.buf = b = Path(path).read_bytes()
-        if struct.unpack_from("<H", b, 0)[0] != 0x14C:
+    def __init__(self, path: Path | str | bytes):
+        """`path` may also be the object's bytes (an archive member)."""
+        self.buf = b = path if isinstance(path, bytes) else Path(path).read_bytes()
+        if len(b) < 20 or struct.unpack_from("<H", b, 0)[0] != 0x14C:
             raise ValueError(f"{path}: not an i386 COFF")
         self.nsec = struct.unpack_from("<H", b, 2)[0]
         self.symptr = struct.unpack_from("<I", b, 8)[0]

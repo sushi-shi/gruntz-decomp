@@ -58,6 +58,11 @@ all read).
 | **full** — binary evidence | `vtables` `alloc-size` `assert-relocs` `caller-callee` |
 | **link** — the candidate image | `link-tier` (link defects + section census + reloc-masked image diff) |
 
+`gruntz verify link-tier --segments [--tsv DIR]` is a report, not a gate: per
+segment of the linked candidate against retail, the symbol accounting, order
+and masked content, plus the thunk, import, resource and relocation tables
+(see [candidate-image checks](image-diff.md)).
+
 `fast,normal` is the default and is what the graph's `verify_check` edge runs
 (`gruntz build verify`, merge preparation only);
 `full` and `link` opt in. Every gate returns findings and writes nothing —
