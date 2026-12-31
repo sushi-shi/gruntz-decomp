@@ -25,19 +25,19 @@ class CGrunt;
 struct Coord;
 
 RVA(0x00075a90, 0x27)
-inline i32 TmFlagsAllow(i32 a, i32 b, i32 c) {
-    i32 m = b & a;
-    if (m & BRICKZ_CELL_OCCUPIED) {
-        return 0;
+inline b32 IsCellPassable(i32 flags, i32 blockedMask, i32 passableMask) {
+    i32 blocked = blockedMask & flags;
+    if (blocked & BRICKZ_CELL_OCCUPIED) {
+        return false;
     }
-    if (m && !(c & a)) {
-        return 0;
+    if (blocked && !(passableMask & flags)) {
+        return false;
     }
-    return 1;
+    return true;
 }
 
-GruntDirectionCell __stdcall TmDeflectStep(
-    CGrunt* g,
+GruntDirectionCell __stdcall FindDetourStep(
+    CGrunt* grunt,
     i32 goalX,
     i32 goalY,
     i32 unusedX,

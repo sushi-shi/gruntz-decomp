@@ -16,7 +16,7 @@
 
 #include <stddef.h>
 
-#define TM_TRY_STEP(step, x, y, direction)                                                         \
+#define TRY_DETOUR_STEP(step, x, y, direction)                                                     \
     {                                                                                              \
         *pCell = *step.Set(x, y);                                                                  \
     }                                                                                              \
@@ -26,12 +26,12 @@
             pCell->m_y >> TILE_SHIFT_PX                                                            \
         );                                                                                         \
         *pFlags = cell;                                                                            \
-        if (TmFlagsAllow(cell, mask, pass)) {                                                      \
+        if (IsCellPassable(cell, blockedMask, passableMask)) {                                     \
             return direction;                                                                      \
         }                                                                                          \
     }
 
-#define TM_TRY_DIAGONAL(step, ySide, xSide, x, y, direction)                                       \
+#define TRY_DETOUR_DIAGONAL(step, ySide, xSide, x, y, direction)                                   \
     {                                                                                              \
         *pCell = *step.Set(x, y);                                                                  \
     }                                                                                              \
@@ -41,7 +41,7 @@
             pCell->m_y >> TILE_SHIFT_PX                                                            \
         );                                                                                         \
         *pFlags = cell;                                                                            \
-        if (TmFlagsAllow(cell, mask, pass)) {                                                      \
+        if (IsCellPassable(cell, blockedMask, passableMask)) {                                     \
             ySide.Set(lastX, y);                                                                   \
             xSide.Set(x, lastY);                                                                   \
             sideY = g_gameReg->GetTileGrid()->CellFlagsAt(                                         \
@@ -59,7 +59,7 @@
         }                                                                                          \
     }
 
-#define TM_TRY_DIAGONAL_COPY(step, ySide, xSide, x, y, direction)                                  \
+#define TRY_DETOUR_DIAGONAL_COPY(step, ySide, xSide, x, y, direction)                              \
     {                                                                                              \
         *pCell = *step.Set(x, y);                                                                  \
     }                                                                                              \
@@ -69,7 +69,7 @@
             pCell->m_y >> TILE_SHIFT_PX                                                            \
         );                                                                                         \
         *pFlags = cell;                                                                            \
-        if (TmFlagsAllow(cell, mask, pass)) {                                                      \
+        if (IsCellPassable(cell, blockedMask, passableMask)) {                                     \
             Coord sideYStep = *ySide.Set(lastX, y);                                                \
             Coord sideXStep = *xSide.Set(x, lastY);                                                \
             sideY = g_gameReg->GetTileGrid()->CellFlagsAt(                                         \
@@ -89,8 +89,8 @@
 
 // @early-stop
 RVA(0x0006f2f0, 0x5248)
-GruntDirectionCell __stdcall TmDeflectStep(
-    CGrunt* g,
+GruntDirectionCell __stdcall FindDetourStep(
+    CGrunt* grunt,
     i32 goalX,
     i32 goalY,
     i32 unusedX,
@@ -293,17 +293,17 @@ GruntDirectionCell __stdcall TmDeflectStep(
     Coord southWestEqualDeltasNorthWestWestSide;
 
     i32 sideY;
-    Coord entrance = g->EntrancePx();
+    Coord entrance = grunt->EntrancePx();
     if (entrance.m_x == goalX && entrance.m_y == goalY) {
         return s_gruntDirCenter;
     }
-    i32 mask = g->GetArrivalFlags() | BRICKZ_CELL_OCCUPIED;
-    i32 lastX = g->m_lastTilePx.m_x;
-    i32 lastY = g->m_lastTilePx.m_y;
-    i32 pass = g->m_passableMask;
+    i32 blockedMask = grunt->GetArrivalFlags() | BRICKZ_CELL_OCCUPIED;
+    i32 lastX = grunt->m_lastTilePx.m_x;
+    i32 lastY = grunt->m_lastTilePx.m_y;
+    i32 passableMask = grunt->m_passableMask;
     switch (dir) {
         case DIR_NORTH:
-            if (g->EntrancePx().m_x < goalX) {
+            if (grunt->EntrancePx().m_x < goalX) {
                 {
                     *pCell =
                         *northEastGoalNorthWestStep.Set(lastX - TILE_SIZE_PX, lastY - TILE_SIZE_PX);
@@ -314,7 +314,7 @@ GruntDirectionCell __stdcall TmDeflectStep(
                         pCell->m_y >> TILE_SHIFT_PX
                     );
                     *pFlags = cell;
-                    if (TmFlagsAllow(cell, mask, pass)) {
+                    if (IsCellPassable(cell, blockedMask, passableMask)) {
                         northEastGoalNorthWestNorthSide.Set(lastX, (lastY - TILE_SIZE_PX));
                         northEastGoalNorthWestWestSide.Set((lastX - TILE_SIZE_PX), lastY);
                         sideY = g_gameReg->GetTileGrid()->CellFlagsAt(
@@ -331,7 +331,7 @@ GruntDirectionCell __stdcall TmDeflectStep(
                         }
                     }
                 }
-                TM_TRY_STEP(northEastGoalWestStep, lastX - TILE_SIZE_PX, lastY, s_gruntDirWest);
+                TRY_DETOUR_STEP(northEastGoalWestStep, lastX - TILE_SIZE_PX, lastY, s_gruntDirWest);
                 {
                     *pCell =
                         *northEastGoalNorthEastStep.Set(lastX + TILE_SIZE_PX, lastY - TILE_SIZE_PX);
@@ -342,7 +342,7 @@ GruntDirectionCell __stdcall TmDeflectStep(
                         pCell->m_y >> TILE_SHIFT_PX
                     );
                     *pFlags = cell;
-                    if (TmFlagsAllow(cell, mask, pass)) {
+                    if (IsCellPassable(cell, blockedMask, passableMask)) {
                         northEastGoalNorthEastNorthSide.Set(lastX, (lastY - TILE_SIZE_PX));
                         northEastGoalNorthEastEastSide.Set((lastX + TILE_SIZE_PX), lastY);
                         sideY = g_gameReg->GetTileGrid()->CellFlagsAt(
@@ -359,10 +359,10 @@ GruntDirectionCell __stdcall TmDeflectStep(
                         }
                     }
                 }
-                TM_TRY_STEP(northEastGoalEastStep, lastX + TILE_SIZE_PX, lastY, s_gruntDirEast);
+                TRY_DETOUR_STEP(northEastGoalEastStep, lastX + TILE_SIZE_PX, lastY, s_gruntDirEast);
                 return s_gruntDirCenter;
-            } else if (g->EntrancePx().m_x > goalX) {
-                TM_TRY_DIAGONAL(
+            } else if (grunt->EntrancePx().m_x > goalX) {
+                TRY_DETOUR_DIAGONAL(
                     northWestGoalNorthEastStep,
                     northWestGoalNorthEastNorthSide,
                     northWestGoalNorthEastEastSide,
@@ -370,8 +370,8 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY - TILE_SIZE_PX,
                     s_gruntDirNorthEast
                 );
-                TM_TRY_STEP(northWestGoalEastStep, lastX + TILE_SIZE_PX, lastY, s_gruntDirEast);
-                TM_TRY_DIAGONAL(
+                TRY_DETOUR_STEP(northWestGoalEastStep, lastX + TILE_SIZE_PX, lastY, s_gruntDirEast);
+                TRY_DETOUR_DIAGONAL(
                     northWestGoalNorthWestStep,
                     northWestGoalNorthWestNorthSide,
                     northWestGoalNorthWestWestSide,
@@ -379,10 +379,10 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY - TILE_SIZE_PX,
                     s_gruntDirNorthWest
                 );
-                TM_TRY_STEP(northWestGoalWestStep, lastX - TILE_SIZE_PX, lastY, s_gruntDirWest);
+                TRY_DETOUR_STEP(northWestGoalWestStep, lastX - TILE_SIZE_PX, lastY, s_gruntDirWest);
                 return s_gruntDirCenter;
             } else {
-                TM_TRY_DIAGONAL(
+                TRY_DETOUR_DIAGONAL(
                     northAlignedGoalNorthWestStep,
                     northAlignedGoalNorthWestNorthSide,
                     northAlignedGoalNorthWestWestSide,
@@ -390,7 +390,7 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY - TILE_SIZE_PX,
                     s_gruntDirNorthWest
                 );
-                TM_TRY_DIAGONAL(
+                TRY_DETOUR_DIAGONAL(
                     northAlignedGoalNorthEastStep,
                     northAlignedGoalNorthEastNorthSide,
                     northAlignedGoalNorthEastEastSide,
@@ -398,14 +398,24 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY - TILE_SIZE_PX,
                     s_gruntDirNorthEast
                 );
-                TM_TRY_STEP(northAlignedGoalWestStep, lastX - TILE_SIZE_PX, lastY, s_gruntDirWest);
-                TM_TRY_STEP(northAlignedGoalEastStep, lastX + TILE_SIZE_PX, lastY, s_gruntDirEast);
+                TRY_DETOUR_STEP(
+                    northAlignedGoalWestStep,
+                    lastX - TILE_SIZE_PX,
+                    lastY,
+                    s_gruntDirWest
+                );
+                TRY_DETOUR_STEP(
+                    northAlignedGoalEastStep,
+                    lastX + TILE_SIZE_PX,
+                    lastY,
+                    s_gruntDirEast
+                );
                 return s_gruntDirCenter;
             }
             break;
         case DIR_SOUTH:
-            if (g->EntrancePx().m_x < goalX) {
-                TM_TRY_DIAGONAL(
+            if (grunt->EntrancePx().m_x < goalX) {
+                TRY_DETOUR_DIAGONAL(
                     southEastGoalSouthWestStep,
                     southEastGoalSouthWestSouthSide,
                     southEastGoalSouthWestWestSide,
@@ -413,8 +423,8 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY + TILE_SIZE_PX,
                     s_gruntDirSouthWest
                 );
-                TM_TRY_STEP(southEastGoalWestStep, lastX - TILE_SIZE_PX, lastY, s_gruntDirWest);
-                TM_TRY_DIAGONAL(
+                TRY_DETOUR_STEP(southEastGoalWestStep, lastX - TILE_SIZE_PX, lastY, s_gruntDirWest);
+                TRY_DETOUR_DIAGONAL(
                     southEastGoalSouthEastStep,
                     southEastGoalSouthEastSouthSide,
                     southEastGoalSouthEastEastSide,
@@ -422,10 +432,10 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY + TILE_SIZE_PX,
                     s_gruntDirSouthEast
                 );
-                TM_TRY_STEP(southEastGoalEastStep, lastX + TILE_SIZE_PX, lastY, s_gruntDirEast);
+                TRY_DETOUR_STEP(southEastGoalEastStep, lastX + TILE_SIZE_PX, lastY, s_gruntDirEast);
                 return s_gruntDirCenter;
-            } else if (g->EntrancePx().m_x > goalX) {
-                TM_TRY_DIAGONAL(
+            } else if (grunt->EntrancePx().m_x > goalX) {
+                TRY_DETOUR_DIAGONAL(
                     southWestGoalSouthEastStep,
                     southWestGoalSouthEastSouthSide,
                     southWestGoalSouthEastEastSide,
@@ -433,8 +443,8 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY + TILE_SIZE_PX,
                     s_gruntDirSouthEast
                 );
-                TM_TRY_STEP(southWestGoalEastStep, lastX + TILE_SIZE_PX, lastY, s_gruntDirEast);
-                TM_TRY_DIAGONAL(
+                TRY_DETOUR_STEP(southWestGoalEastStep, lastX + TILE_SIZE_PX, lastY, s_gruntDirEast);
+                TRY_DETOUR_DIAGONAL(
                     southWestGoalSouthWestStep,
                     southWestGoalSouthWestSouthSide,
                     southWestGoalSouthWestWestSide,
@@ -442,9 +452,9 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY + TILE_SIZE_PX,
                     s_gruntDirSouthWest
                 );
-                TM_TRY_STEP(southWestGoalWestStep, lastX - TILE_SIZE_PX, lastY, s_gruntDirWest);
+                TRY_DETOUR_STEP(southWestGoalWestStep, lastX - TILE_SIZE_PX, lastY, s_gruntDirWest);
             } else {
-                TM_TRY_DIAGONAL(
+                TRY_DETOUR_DIAGONAL(
                     southAlignedGoalSouthWestStep,
                     southAlignedGoalSouthWestSouthSide,
                     southAlignedGoalSouthWestWestSide,
@@ -452,7 +462,7 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY + TILE_SIZE_PX,
                     s_gruntDirSouthWest
                 );
-                TM_TRY_DIAGONAL(
+                TRY_DETOUR_DIAGONAL(
                     southAlignedGoalSouthEastStep,
                     southAlignedGoalSouthEastSouthSide,
                     southAlignedGoalSouthEastEastSide,
@@ -460,13 +470,23 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY + TILE_SIZE_PX,
                     s_gruntDirSouthEast
                 );
-                TM_TRY_STEP(southAlignedGoalWestStep, lastX - TILE_SIZE_PX, lastY, s_gruntDirWest);
-                TM_TRY_STEP(southAlignedGoalEastStep, lastX + TILE_SIZE_PX, lastY, s_gruntDirEast);
+                TRY_DETOUR_STEP(
+                    southAlignedGoalWestStep,
+                    lastX - TILE_SIZE_PX,
+                    lastY,
+                    s_gruntDirWest
+                );
+                TRY_DETOUR_STEP(
+                    southAlignedGoalEastStep,
+                    lastX + TILE_SIZE_PX,
+                    lastY,
+                    s_gruntDirEast
+                );
             }
             break;
         case DIR_EAST:
-            if (g->EntrancePx().m_y < goalY) {
-                TM_TRY_DIAGONAL(
+            if (grunt->EntrancePx().m_y < goalY) {
+                TRY_DETOUR_DIAGONAL(
                     eastSouthGoalNorthEastStep,
                     eastSouthGoalNorthEastNorthSide,
                     eastSouthGoalNorthEastEastSide,
@@ -474,8 +494,13 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY - TILE_SIZE_PX,
                     s_gruntDirNorthEast
                 );
-                TM_TRY_STEP(eastSouthGoalNorthStep, lastX, lastY - TILE_SIZE_PX, s_gruntDirNorth);
-                TM_TRY_DIAGONAL(
+                TRY_DETOUR_STEP(
+                    eastSouthGoalNorthStep,
+                    lastX,
+                    lastY - TILE_SIZE_PX,
+                    s_gruntDirNorth
+                );
+                TRY_DETOUR_DIAGONAL(
                     eastSouthGoalSouthEastStep,
                     eastSouthGoalSouthEastSouthSide,
                     eastSouthGoalSouthEastEastSide,
@@ -483,10 +508,15 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY + TILE_SIZE_PX,
                     s_gruntDirSouthEast
                 );
-                TM_TRY_STEP(eastSouthGoalSouthStep, lastX, lastY + TILE_SIZE_PX, s_gruntDirSouth);
+                TRY_DETOUR_STEP(
+                    eastSouthGoalSouthStep,
+                    lastX,
+                    lastY + TILE_SIZE_PX,
+                    s_gruntDirSouth
+                );
                 return s_gruntDirCenter;
-            } else if (g->EntrancePx().m_y > goalY) {
-                TM_TRY_DIAGONAL(
+            } else if (grunt->EntrancePx().m_y > goalY) {
+                TRY_DETOUR_DIAGONAL(
                     eastNorthGoalSouthEastStep,
                     eastNorthGoalSouthEastSouthSide,
                     eastNorthGoalSouthEastEastSide,
@@ -494,8 +524,13 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY + TILE_SIZE_PX,
                     s_gruntDirSouthEast
                 );
-                TM_TRY_STEP(eastNorthGoalSouthStep, lastX, lastY + TILE_SIZE_PX, s_gruntDirSouth);
-                TM_TRY_DIAGONAL(
+                TRY_DETOUR_STEP(
+                    eastNorthGoalSouthStep,
+                    lastX,
+                    lastY + TILE_SIZE_PX,
+                    s_gruntDirSouth
+                );
+                TRY_DETOUR_DIAGONAL(
                     eastNorthGoalNorthEastStep,
                     eastNorthGoalNorthEastNorthSide,
                     eastNorthGoalNorthEastEastSide,
@@ -503,10 +538,15 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY - TILE_SIZE_PX,
                     s_gruntDirNorthEast
                 );
-                TM_TRY_STEP(eastNorthGoalNorthStep, lastX, lastY - TILE_SIZE_PX, s_gruntDirNorth);
+                TRY_DETOUR_STEP(
+                    eastNorthGoalNorthStep,
+                    lastX,
+                    lastY - TILE_SIZE_PX,
+                    s_gruntDirNorth
+                );
                 return s_gruntDirCenter;
             } else {
-                TM_TRY_DIAGONAL(
+                TRY_DETOUR_DIAGONAL(
                     eastAlignedGoalNorthEastStep,
                     eastAlignedGoalNorthEastNorthSide,
                     eastAlignedGoalNorthEastEastSide,
@@ -514,7 +554,7 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY - TILE_SIZE_PX,
                     s_gruntDirNorthEast
                 );
-                TM_TRY_DIAGONAL(
+                TRY_DETOUR_DIAGONAL(
                     eastAlignedGoalSouthEastStep,
                     eastAlignedGoalSouthEastSouthSide,
                     eastAlignedGoalSouthEastEastSide,
@@ -522,14 +562,24 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY + TILE_SIZE_PX,
                     s_gruntDirSouthEast
                 );
-                TM_TRY_STEP(eastAlignedGoalNorthStep, lastX, lastY - TILE_SIZE_PX, s_gruntDirNorth);
-                TM_TRY_STEP(eastAlignedGoalSouthStep, lastX, lastY + TILE_SIZE_PX, s_gruntDirSouth);
+                TRY_DETOUR_STEP(
+                    eastAlignedGoalNorthStep,
+                    lastX,
+                    lastY - TILE_SIZE_PX,
+                    s_gruntDirNorth
+                );
+                TRY_DETOUR_STEP(
+                    eastAlignedGoalSouthStep,
+                    lastX,
+                    lastY + TILE_SIZE_PX,
+                    s_gruntDirSouth
+                );
                 return s_gruntDirCenter;
             }
             break;
         case DIR_WEST:
-            if (g->EntrancePx().m_y < goalY) {
-                TM_TRY_DIAGONAL(
+            if (grunt->EntrancePx().m_y < goalY) {
+                TRY_DETOUR_DIAGONAL(
                     westSouthGoalNorthWestStep,
                     westSouthGoalNorthWestNorthSide,
                     westSouthGoalNorthWestWestSide,
@@ -537,7 +587,12 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY - TILE_SIZE_PX,
                     s_gruntDirNorthWest
                 );
-                TM_TRY_STEP(westSouthGoalNorthStep, lastX, lastY - TILE_SIZE_PX, s_gruntDirNorth);
+                TRY_DETOUR_STEP(
+                    westSouthGoalNorthStep,
+                    lastX,
+                    lastY - TILE_SIZE_PX,
+                    s_gruntDirNorth
+                );
                 {
                     *pCell =
                         *westSouthGoalSouthWestStep.Set(lastX - TILE_SIZE_PX, lastY + TILE_SIZE_PX);
@@ -548,7 +603,7 @@ GruntDirectionCell __stdcall TmDeflectStep(
                         pCell->m_y >> TILE_SHIFT_PX
                     );
                     *pFlags = cell;
-                    if (TmFlagsAllow(cell, mask, pass)) {
+                    if (IsCellPassable(cell, blockedMask, passableMask)) {
                         westSouthGoalSouthWestSouthSide.Set(lastX, (lastY + TILE_SIZE_PX));
                         westSouthGoalSouthWestWestSide.Set((lastX - TILE_SIZE_PX), lastY);
                         sideY = g_gameReg->GetTileGrid()->CellFlagsAt(
@@ -565,10 +620,15 @@ GruntDirectionCell __stdcall TmDeflectStep(
                         }
                     }
                 }
-                TM_TRY_STEP(westSouthGoalSouthStep, lastX, lastY + TILE_SIZE_PX, s_gruntDirSouth);
+                TRY_DETOUR_STEP(
+                    westSouthGoalSouthStep,
+                    lastX,
+                    lastY + TILE_SIZE_PX,
+                    s_gruntDirSouth
+                );
                 return s_gruntDirCenter;
-            } else if (g->EntrancePx().m_y > goalY) {
-                TM_TRY_DIAGONAL(
+            } else if (grunt->EntrancePx().m_y > goalY) {
+                TRY_DETOUR_DIAGONAL(
                     westNorthGoalSouthWestStep,
                     westNorthGoalSouthWestSouthSide,
                     westNorthGoalSouthWestWestSide,
@@ -576,8 +636,13 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY + TILE_SIZE_PX,
                     s_gruntDirSouthWest
                 );
-                TM_TRY_STEP(westNorthGoalSouthStep, lastX, lastY + TILE_SIZE_PX, s_gruntDirSouth);
-                TM_TRY_DIAGONAL(
+                TRY_DETOUR_STEP(
+                    westNorthGoalSouthStep,
+                    lastX,
+                    lastY + TILE_SIZE_PX,
+                    s_gruntDirSouth
+                );
+                TRY_DETOUR_DIAGONAL(
                     westNorthGoalNorthWestStep,
                     westNorthGoalNorthWestNorthSide,
                     westNorthGoalNorthWestWestSide,
@@ -585,9 +650,14 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY - TILE_SIZE_PX,
                     s_gruntDirNorthWest
                 );
-                TM_TRY_STEP(westNorthGoalNorthStep, lastX, lastY - TILE_SIZE_PX, s_gruntDirNorth);
+                TRY_DETOUR_STEP(
+                    westNorthGoalNorthStep,
+                    lastX,
+                    lastY - TILE_SIZE_PX,
+                    s_gruntDirNorth
+                );
             } else {
-                TM_TRY_DIAGONAL(
+                TRY_DETOUR_DIAGONAL(
                     westAlignedGoalNorthWestStep,
                     westAlignedGoalNorthWestNorthSide,
                     westAlignedGoalNorthWestWestSide,
@@ -595,7 +665,7 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY - TILE_SIZE_PX,
                     s_gruntDirNorthWest
                 );
-                TM_TRY_DIAGONAL(
+                TRY_DETOUR_DIAGONAL(
                     westAlignedGoalSouthWestStep,
                     westAlignedGoalSouthWestSouthSide,
                     westAlignedGoalSouthWestWestSide,
@@ -603,21 +673,31 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY + TILE_SIZE_PX,
                     s_gruntDirSouthWest
                 );
-                TM_TRY_STEP(westAlignedGoalNorthStep, lastX, lastY - TILE_SIZE_PX, s_gruntDirNorth);
-                TM_TRY_STEP(westAlignedGoalSouthStep, lastX, lastY + TILE_SIZE_PX, s_gruntDirSouth);
+                TRY_DETOUR_STEP(
+                    westAlignedGoalNorthStep,
+                    lastX,
+                    lastY - TILE_SIZE_PX,
+                    s_gruntDirNorth
+                );
+                TRY_DETOUR_STEP(
+                    westAlignedGoalSouthStep,
+                    lastX,
+                    lastY + TILE_SIZE_PX,
+                    s_gruntDirSouth
+                );
             }
             break;
         case DIR_NORTHEAST: {
-            i32 deltaY = goalY - g->EntrancePx().m_y;
-            i32 deltaX = g->EntrancePx().m_x - goalX;
+            i32 deltaY = goalY - grunt->EntrancePx().m_y;
+            i32 deltaX = grunt->EntrancePx().m_x - goalX;
             if (deltaX < deltaY) {
-                TM_TRY_STEP(
+                TRY_DETOUR_STEP(
                     northEastXDeltaLessNorthStep,
                     lastX,
                     lastY - TILE_SIZE_PX,
                     s_gruntDirNorth
                 );
-                TM_TRY_DIAGONAL(
+                TRY_DETOUR_DIAGONAL(
                     northEastXDeltaLessNorthWestStep,
                     northEastXDeltaLessNorthWestNorthSide,
                     northEastXDeltaLessNorthWestWestSide,
@@ -625,13 +705,13 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY - TILE_SIZE_PX,
                     s_gruntDirNorthWest
                 );
-                TM_TRY_STEP(
+                TRY_DETOUR_STEP(
                     northEastXDeltaLessEastStep,
                     lastX + TILE_SIZE_PX,
                     lastY,
                     s_gruntDirEast
                 );
-                TM_TRY_DIAGONAL(
+                TRY_DETOUR_DIAGONAL(
                     northEastXDeltaLessSouthEastStep,
                     northEastXDeltaLessSouthEastSouthSide,
                     northEastXDeltaLessSouthEastEastSide,
@@ -640,13 +720,13 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     s_gruntDirSouthEast
                 );
             } else if (deltaX > deltaY) {
-                TM_TRY_STEP(
+                TRY_DETOUR_STEP(
                     northEastXDeltaGreaterEastStep,
                     lastX + TILE_SIZE_PX,
                     lastY,
                     s_gruntDirEast
                 );
-                TM_TRY_DIAGONAL(
+                TRY_DETOUR_DIAGONAL(
                     northEastXDeltaGreaterSouthEastStep,
                     northEastXDeltaGreaterSouthEastSouthSide,
                     northEastXDeltaGreaterSouthEastEastSide,
@@ -654,13 +734,13 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY + TILE_SIZE_PX,
                     s_gruntDirSouthEast
                 );
-                TM_TRY_STEP(
+                TRY_DETOUR_STEP(
                     northEastXDeltaGreaterNorthStep,
                     lastX,
                     lastY - TILE_SIZE_PX,
                     s_gruntDirNorth
                 );
-                TM_TRY_DIAGONAL(
+                TRY_DETOUR_DIAGONAL(
                     northEastXDeltaGreaterNorthWestStep,
                     northEastXDeltaGreaterNorthWestNorthSide,
                     northEastXDeltaGreaterNorthWestWestSide,
@@ -670,13 +750,13 @@ GruntDirectionCell __stdcall TmDeflectStep(
                 );
                 return s_gruntDirCenter;
             } else {
-                TM_TRY_STEP(
+                TRY_DETOUR_STEP(
                     northEastEqualDeltasNorthStep,
                     lastX,
                     lastY - TILE_SIZE_PX,
                     s_gruntDirNorth
                 );
-                TM_TRY_STEP(
+                TRY_DETOUR_STEP(
                     northEastEqualDeltasEastStep,
                     lastX + TILE_SIZE_PX,
                     lastY,
@@ -694,7 +774,7 @@ GruntDirectionCell __stdcall TmDeflectStep(
                         pCell->m_y >> TILE_SHIFT_PX
                     );
                     *pFlags = cell;
-                    if (TmFlagsAllow(cell, mask, pass)) {
+                    if (IsCellPassable(cell, blockedMask, passableMask)) {
                         Coord* sideYStep = northEastEqualDeltasNorthWestNorthSide.Set(
                             lastX,
                             (lastY - TILE_SIZE_PX)
@@ -718,7 +798,7 @@ GruntDirectionCell __stdcall TmDeflectStep(
                         }
                     }
                 }
-                TM_TRY_DIAGONAL_COPY(
+                TRY_DETOUR_DIAGONAL_COPY(
                     northEastEqualDeltasSouthEastStep,
                     northEastEqualDeltasSouthEastSouthSide,
                     northEastEqualDeltasSouthEastEastSide,
@@ -730,16 +810,16 @@ GruntDirectionCell __stdcall TmDeflectStep(
             break;
         }
         case DIR_SOUTHEAST: {
-            i32 deltaY = g->EntrancePx().m_y - goalY;
-            i32 deltaX = g->EntrancePx().m_x - goalX;
+            i32 deltaY = grunt->EntrancePx().m_y - goalY;
+            i32 deltaX = grunt->EntrancePx().m_x - goalX;
             if (deltaX < deltaY) {
-                TM_TRY_STEP(
+                TRY_DETOUR_STEP(
                     southEastXDeltaLessSouthStep,
                     lastX,
                     lastY + TILE_SIZE_PX,
                     s_gruntDirSouth
                 );
-                TM_TRY_DIAGONAL_COPY(
+                TRY_DETOUR_DIAGONAL_COPY(
                     southEastXDeltaLessSouthWestStep,
                     southEastXDeltaLessSouthWestSouthSide,
                     southEastXDeltaLessSouthWestWestSide,
@@ -747,13 +827,13 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY + TILE_SIZE_PX,
                     s_gruntDirSouthWest
                 );
-                TM_TRY_STEP(
+                TRY_DETOUR_STEP(
                     southEastXDeltaLessEastStep,
                     lastX + TILE_SIZE_PX,
                     lastY,
                     s_gruntDirEast
                 );
-                TM_TRY_DIAGONAL_COPY(
+                TRY_DETOUR_DIAGONAL_COPY(
                     southEastXDeltaLessNorthEastStep,
                     southEastXDeltaLessNorthEastNorthSide,
                     southEastXDeltaLessNorthEastEastSide,
@@ -763,13 +843,13 @@ GruntDirectionCell __stdcall TmDeflectStep(
                 );
                 return s_gruntDirCenter;
             } else if (deltaX > deltaY) {
-                TM_TRY_STEP(
+                TRY_DETOUR_STEP(
                     southEastXDeltaGreaterEastStep,
                     lastX + TILE_SIZE_PX,
                     lastY,
                     s_gruntDirEast
                 );
-                TM_TRY_DIAGONAL_COPY(
+                TRY_DETOUR_DIAGONAL_COPY(
                     southEastXDeltaGreaterNorthEastStep,
                     southEastXDeltaGreaterNorthEastNorthSide,
                     southEastXDeltaGreaterNorthEastEastSide,
@@ -777,13 +857,13 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY - TILE_SIZE_PX,
                     s_gruntDirNorthEast
                 );
-                TM_TRY_STEP(
+                TRY_DETOUR_STEP(
                     southEastXDeltaGreaterSouthStep,
                     lastX,
                     lastY + TILE_SIZE_PX,
                     s_gruntDirSouth
                 );
-                TM_TRY_DIAGONAL_COPY(
+                TRY_DETOUR_DIAGONAL_COPY(
                     southEastXDeltaGreaterSouthWestStep,
                     southEastXDeltaGreaterSouthWestSouthSide,
                     southEastXDeltaGreaterSouthWestWestSide,
@@ -793,19 +873,19 @@ GruntDirectionCell __stdcall TmDeflectStep(
                 );
                 return s_gruntDirCenter;
             } else {
-                TM_TRY_STEP(
+                TRY_DETOUR_STEP(
                     southEastEqualDeltasSouthStep,
                     lastX,
                     lastY + TILE_SIZE_PX,
                     s_gruntDirSouth
                 );
-                TM_TRY_STEP(
+                TRY_DETOUR_STEP(
                     southEastEqualDeltasEastStep,
                     lastX + TILE_SIZE_PX,
                     lastY,
                     s_gruntDirEast
                 );
-                TM_TRY_DIAGONAL_COPY(
+                TRY_DETOUR_DIAGONAL_COPY(
                     southEastEqualDeltasSouthWestStep,
                     southEastEqualDeltasSouthWestSouthSide,
                     southEastEqualDeltasSouthWestWestSide,
@@ -813,7 +893,7 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY + TILE_SIZE_PX,
                     s_gruntDirSouthWest
                 );
-                TM_TRY_DIAGONAL_COPY(
+                TRY_DETOUR_DIAGONAL_COPY(
                     southEastEqualDeltasNorthEastStep,
                     southEastEqualDeltasNorthEastNorthSide,
                     southEastEqualDeltasNorthEastEastSide,
@@ -825,16 +905,16 @@ GruntDirectionCell __stdcall TmDeflectStep(
             break;
         }
         case DIR_NORTHWEST: {
-            i32 deltaY = goalY - g->EntrancePx().m_y;
-            i32 deltaX = goalX - g->EntrancePx().m_x;
+            i32 deltaY = goalY - grunt->EntrancePx().m_y;
+            i32 deltaX = goalX - grunt->EntrancePx().m_x;
             if (deltaX < deltaY) {
-                TM_TRY_STEP(
+                TRY_DETOUR_STEP(
                     northWestXDeltaLessNorthStep,
                     lastX,
                     lastY - TILE_SIZE_PX,
                     s_gruntDirNorth
                 );
-                TM_TRY_DIAGONAL_COPY(
+                TRY_DETOUR_DIAGONAL_COPY(
                     northWestXDeltaLessNorthEastStep,
                     northWestXDeltaLessNorthEastNorthSide,
                     northWestXDeltaLessNorthEastEastSide,
@@ -842,13 +922,13 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY - TILE_SIZE_PX,
                     s_gruntDirNorthEast
                 );
-                TM_TRY_STEP(
+                TRY_DETOUR_STEP(
                     northWestXDeltaLessWestStep,
                     lastX - TILE_SIZE_PX,
                     lastY,
                     s_gruntDirWest
                 );
-                TM_TRY_DIAGONAL_COPY(
+                TRY_DETOUR_DIAGONAL_COPY(
                     northWestXDeltaLessSouthWestStep,
                     northWestXDeltaLessSouthWestSouthSide,
                     northWestXDeltaLessSouthWestWestSide,
@@ -857,13 +937,13 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     s_gruntDirSouthWest
                 );
             } else if (deltaX > deltaY) {
-                TM_TRY_STEP(
+                TRY_DETOUR_STEP(
                     northWestXDeltaGreaterWestStep,
                     lastX - TILE_SIZE_PX,
                     lastY,
                     s_gruntDirWest
                 );
-                TM_TRY_DIAGONAL_COPY(
+                TRY_DETOUR_DIAGONAL_COPY(
                     northWestXDeltaGreaterSouthWestStep,
                     northWestXDeltaGreaterSouthWestSouthSide,
                     northWestXDeltaGreaterSouthWestWestSide,
@@ -871,13 +951,13 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY + TILE_SIZE_PX,
                     s_gruntDirSouthWest
                 );
-                TM_TRY_STEP(
+                TRY_DETOUR_STEP(
                     northWestXDeltaGreaterNorthStep,
                     lastX,
                     lastY - TILE_SIZE_PX,
                     s_gruntDirNorth
                 );
-                TM_TRY_DIAGONAL_COPY(
+                TRY_DETOUR_DIAGONAL_COPY(
                     northWestXDeltaGreaterNorthEastStep,
                     northWestXDeltaGreaterNorthEastNorthSide,
                     northWestXDeltaGreaterNorthEastEastSide,
@@ -887,19 +967,19 @@ GruntDirectionCell __stdcall TmDeflectStep(
                 );
                 return s_gruntDirCenter;
             } else {
-                TM_TRY_STEP(
+                TRY_DETOUR_STEP(
                     northWestEqualDeltasNorthStep,
                     lastX,
                     lastY - TILE_SIZE_PX,
                     s_gruntDirNorth
                 );
-                TM_TRY_STEP(
+                TRY_DETOUR_STEP(
                     northWestEqualDeltasWestStep,
                     lastX - TILE_SIZE_PX,
                     lastY,
                     s_gruntDirWest
                 );
-                TM_TRY_DIAGONAL_COPY(
+                TRY_DETOUR_DIAGONAL_COPY(
                     northWestEqualDeltasNorthEastStep,
                     northWestEqualDeltasNorthEastNorthSide,
                     northWestEqualDeltasNorthEastEastSide,
@@ -907,7 +987,7 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY - TILE_SIZE_PX,
                     s_gruntDirNorthEast
                 );
-                TM_TRY_DIAGONAL_COPY(
+                TRY_DETOUR_DIAGONAL_COPY(
                     northWestEqualDeltasSouthWestStep,
                     northWestEqualDeltasSouthWestSouthSide,
                     northWestEqualDeltasSouthWestWestSide,
@@ -920,16 +1000,16 @@ GruntDirectionCell __stdcall TmDeflectStep(
             break;
         }
         case DIR_SOUTHWEST: {
-            i32 deltaY = g->EntrancePx().m_y - goalY;
-            i32 deltaX = goalX - g->EntrancePx().m_x;
+            i32 deltaY = grunt->EntrancePx().m_y - goalY;
+            i32 deltaX = goalX - grunt->EntrancePx().m_x;
             if (deltaX < deltaY) {
-                TM_TRY_STEP(
+                TRY_DETOUR_STEP(
                     southWestXDeltaLessSouthStep,
                     lastX,
                     lastY + TILE_SIZE_PX,
                     s_gruntDirSouth
                 );
-                TM_TRY_DIAGONAL_COPY(
+                TRY_DETOUR_DIAGONAL_COPY(
                     southWestXDeltaLessSouthEastStep,
                     southWestXDeltaLessSouthEastSouthSide,
                     southWestXDeltaLessSouthEastEastSide,
@@ -937,13 +1017,13 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY + TILE_SIZE_PX,
                     s_gruntDirSouthEast
                 );
-                TM_TRY_STEP(
+                TRY_DETOUR_STEP(
                     southWestXDeltaLessWestStep,
                     lastX - TILE_SIZE_PX,
                     lastY,
                     s_gruntDirWest
                 );
-                TM_TRY_DIAGONAL_COPY(
+                TRY_DETOUR_DIAGONAL_COPY(
                     southWestXDeltaLessNorthWestStep,
                     southWestXDeltaLessNorthWestNorthSide,
                     southWestXDeltaLessNorthWestWestSide,
@@ -953,13 +1033,13 @@ GruntDirectionCell __stdcall TmDeflectStep(
                 );
                 return s_gruntDirCenter;
             } else if (deltaX > deltaY) {
-                TM_TRY_STEP(
+                TRY_DETOUR_STEP(
                     southWestXDeltaGreaterWestStep,
                     lastX - TILE_SIZE_PX,
                     lastY,
                     s_gruntDirWest
                 );
-                TM_TRY_DIAGONAL_COPY(
+                TRY_DETOUR_DIAGONAL_COPY(
                     southWestXDeltaGreaterNorthWestStep,
                     southWestXDeltaGreaterNorthWestNorthSide,
                     southWestXDeltaGreaterNorthWestWestSide,
@@ -967,13 +1047,13 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY - TILE_SIZE_PX,
                     s_gruntDirNorthWest
                 );
-                TM_TRY_STEP(
+                TRY_DETOUR_STEP(
                     southWestXDeltaGreaterSouthStep,
                     lastX,
                     lastY + TILE_SIZE_PX,
                     s_gruntDirSouth
                 );
-                TM_TRY_DIAGONAL_COPY(
+                TRY_DETOUR_DIAGONAL_COPY(
                     southWestXDeltaGreaterSouthEastStep,
                     southWestXDeltaGreaterSouthEastSouthSide,
                     southWestXDeltaGreaterSouthEastEastSide,
@@ -983,19 +1063,19 @@ GruntDirectionCell __stdcall TmDeflectStep(
                 );
                 return s_gruntDirCenter;
             } else {
-                TM_TRY_STEP(
+                TRY_DETOUR_STEP(
                     southWestEqualDeltasSouthStep,
                     lastX,
                     lastY + TILE_SIZE_PX,
                     s_gruntDirSouth
                 );
-                TM_TRY_STEP(
+                TRY_DETOUR_STEP(
                     southWestEqualDeltasWestStep,
                     lastX - TILE_SIZE_PX,
                     lastY,
                     s_gruntDirWest
                 );
-                TM_TRY_DIAGONAL_COPY(
+                TRY_DETOUR_DIAGONAL_COPY(
                     southWestEqualDeltasSouthEastStep,
                     southWestEqualDeltasSouthEastSouthSide,
                     southWestEqualDeltasSouthEastEastSide,
@@ -1003,7 +1083,7 @@ GruntDirectionCell __stdcall TmDeflectStep(
                     lastY + TILE_SIZE_PX,
                     s_gruntDirSouthEast
                 );
-                TM_TRY_DIAGONAL_COPY(
+                TRY_DETOUR_DIAGONAL_COPY(
                     southWestEqualDeltasNorthWestStep,
                     southWestEqualDeltasNorthWestNorthSide,
                     southWestEqualDeltasNorthWestWestSide,
