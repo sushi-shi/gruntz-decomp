@@ -126,7 +126,7 @@ filestream	7	7
 font	22	20
 fontconfig	15	14
 fonts	2	2
-fortresslogic	75	63
+fortresslogic	75	68
 gameapp	24	24
 gameassetnamespaces	1	1
 gamedevice	2	2
@@ -221,7 +221,7 @@ netmgr	46	45
 netmgrerror	2	2
 netmgrnodes	8	8
 netsessionmgr	31	29
-play	105	86
+play	105	85
 playassetload	17	17
 projectile	22	17
 ptadd	1	1
@@ -286,7 +286,7 @@ utils	13	13
 videoconfig	16	16
 videooptions	3	3
 virtlist	5	5
-visualandmarkerlogic	55	47
+visualandmarkerlogic	55	54
 wapcompress	1	1
 winapicdrom	5	5
 winmain	1	1
@@ -594,7 +594,7 @@ bootystateactivate	?IsActive@CState@@UAEHXZ	100.0000	100.0000	1	cpp:a91121d9b9bb
 bootystateactivate	?LeaveState@CBootyState@@UAEHW4GameStateId@@@Z	100.0000	100.0000	15	6ce977f857dd	0x18e40	100.0000	
 bootystateactivate	?LeaveState@CMultiBootyState@@UAEHW4GameStateId@@@Z	100.0000	100.0000	15	ced8b16420cc	0x1e660	100.0000	
 bootystateactivate	?LoadGameAssetNamespaces@CBootyState@@UAEHPAVCGruntzMgr@@HH@Z	100.0000	100.0000	27	a66b52d2b777	0x18830	100.0000	
-bootystateactivate	?LoadGameAssetNamespaces@CMultiBootyState@@UAEHPAVCGruntzMgr@@HH@Z	92.9792	92.9792	49	eb530f7965bf	0x1d440	92.9792	
+bootystateactivate	?LoadGameAssetNamespaces@CMultiBootyState@@UAEHPAVCGruntzMgr@@HH@Z	92.9792	92.9792	50	7d1178128087	0x1d440	92.9792	
 bootystateactivate	?OnChar@CState@@UAEHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c550	100.0000	
 bootystateactivate	?OnKeyDown@CBootyState@@UAEHHH@Z	100.0000	100.0000	2	8914f136bd62	0x1d420	100.0000	
 bootystateactivate	?OnKeyDown@CMultiBootyState@@UAEHHH@Z	100.0000	100.0000	2	cc988350a2bb	0x1f920	100.0000	
@@ -1802,23 +1802,23 @@ fontconfig	?Reset@CGameText@@QAEXXZ	100.0000	100.0000	2	e17e2a72ec0e	0x21b60	100
 fonts	?FreeFontsMemory@@YAHXZ	100.0000	100.0000	1	1164e8ea8f1a	0x1158f0	100.0000	
 fonts	?InitializeFonts@@YAHXZ	100.0000	100.0000	12	0665b7648a0b	0x115810	100.0000	
 fortresslogic	$anon_data_62ec67236fb95e56ac831b7a278e95654b9d310bdc01001b23338c43092e6970_0	100.0000	100.0000	1	cpp:dd4af7d30ac5		100.0000	
-fortresslogic	??0CExitTrigger@@QAE@PAUCGameObject@@@Z	97.7637	97.7637	26	077ca8e748e2	0x3ecf0	97.7637	
-fortresslogic	??0CFortressFlag@@QAE@PAUCGameObject@@@Z	94.2786	94.2786	18	13de063a45fb	0x45d30	97.0000	
-fortresslogic	??0CGruntCreationPoint@@QAE@PAUCGameObject@@@Z	88.6115	88.6115	21	707c507ecd8e	0x3e520	88.6115	
-fortresslogic	??0CGruntPuddle@@QAE@PAUCGameObject@@@Z	56.1653	56.1653	11	9d363daef0e2	0x40490	56.1653	
+fortresslogic	??0CExitTrigger@@QAE@PAUCGameObject@@@Z	98.6154	98.6154	27	71cc72bafaa2	0x3ecf0	98.6154	
+fortresslogic	??0CFortressFlag@@QAE@PAUCGameObject@@@Z	97.0571	97.0571	19	a7e63bd332b5	0x45d30	97.0571	
+fortresslogic	??0CGruntCreationPoint@@QAE@PAUCGameObject@@@Z	94.1007	94.1007	22	697931632acc	0x3e520	94.1007	
+fortresslogic	??0CGruntPuddle@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	12	33a43aada88f	0x40490	100.0000	
 fortresslogic	??0CGruntStartingPoint@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	6	c6644ca8579c	0x3df30	100.0000	
-fortresslogic	??0CSecretLevelTrigger@@QAE@PAUCGameObject@@@Z	97.7797	97.7797	13	e870eb31e03a	0x424b0	97.7797	
-fortresslogic	??0CSecretTeleporterTrigger@@QAE@PAUCGameObject@@@Z	97.8760	97.8760	16	1500d35474b1	0x41e90	97.8760	
-fortresslogic	??0CTeleporter@@QAE@PAUCGameObject@@@Z	96.3884	96.3884	9	4c0625a5efcc	0x41020	96.3884	
-fortresslogic	??0CWarlord@@QAE@PAUCGameObject@@@Z	93.3191	93.3191	30	14e8a2a3d0dd	0x42d40	93.3191	
-fortresslogic	??0CWormhole@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	16	c9f5c32d01b0	0x3fc70	100.0000	
+fortresslogic	??0CSecretLevelTrigger@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	14	2a0259eab282	0x424b0	100.0000	
+fortresslogic	??0CSecretTeleporterTrigger@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	17	f943d20f51ac	0x41e90	100.0000	
+fortresslogic	??0CTeleporter@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	10	646102fd6214	0x41020	100.0000	
+fortresslogic	??0CWarlord@@QAE@PAUCGameObject@@@Z	94.1128	94.1128	31	0a059db0dfda	0x42d40	94.1128	
+fortresslogic	??0CWormhole@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	17	e2edda0659b4	0x3fc70	100.0000	
 fortresslogic	??A?$zDArray@P8CUserLogic@@AEHXZ@@QAEAAP8CUserLogic@@AEHXZH@Z	100.0000	100.0000	1	cpp:ddcf8584f24f	0x464e0	100.0000	
-fortresslogic	?AdvanceAnim@CExitTrigger@@QAEHXZ	99.5122	99.5122	68	b5e744ceca94	0x3f5f0	99.5122	
+fortresslogic	?AdvanceAnim@CExitTrigger@@QAEHXZ	99.5122	99.5122	69	d9e20bd3b9c5	0x3f5f0	99.5122	
 fortresslogic	?AdvanceAnim@CFortressFlag@@QAEHXZ	100.0000	100.0000	3	39a1f3465d9e	0x463e0	100.0000	
 fortresslogic	?AdvanceAnim@CGruntCreationPoint@@QAEHXZ	100.0000	100.0000	3	bc2bfe116c98	0x3ecc0	100.0000	
-fortresslogic	?Begin@CTeleporter@@QAEHXZ	100.0000	100.0000	10	e998edd79df6	0x419e0	100.0000	
-fortresslogic	?BuildFortSplashParticles@CWarlord@@QAEHXZ	100.0000	100.0000	23	2d1435508ff1	0x44f80	100.0000	
-fortresslogic	?CTeleporter_RegisterActs@@YAXXZ	100.0000	100.0000	2	9fb2e484765a	0x41680	100.0000	
+fortresslogic	?BattleCry@CWarlord@@QAEHXZ	100.0000	100.0000	6	f9df44030f54	0x44f30	100.0000	
+fortresslogic	?CTeleporter_RegisterActs@@YAXXZ	100.0000	100.0000	3	a0c437029d0f	0x41680	100.0000	
+fortresslogic	?Death@CWarlord@@QAEHXZ	100.0000	100.0000	24	cdff9fa24e7a	0x44f80	100.0000	
 fortresslogic	?DispatchExitTriggerLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	6	774b1a79e11c	0x3d3f0	100.0000	
 fortresslogic	?DispatchFortressFlagLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	6	80df616b2c9c	0x3dcb0	100.0000	
 fortresslogic	?DispatchGruntCreationPointLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	6	b5dd7a4add6e	0x3d530	100.0000	
@@ -1829,53 +1829,53 @@ fortresslogic	?DispatchSecretTeleporterTriggerLogic@@YAHPAUCGameObject@@@Z	100.0
 fortresslogic	?DispatchTeleporterLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	6	56b1da7dbdc7	0x3d8f0	100.0000	
 fortresslogic	?DispatchWarlordLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	6	bf33cdc3845b	0x3db70	100.0000	
 fortresslogic	?DispatchWormholeLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	10	7bf401cb5eb2	0x3d670	100.0000	
-fortresslogic	?FinishBattlecryAnimation@CWarlord@@QAEHXZ	100.0000	100.0000	5	113e0e58d1db	0x44f30	100.0000	
-fortresslogic	?FinishIdleAnimation@CWarlord@@QAEHXZ	100.0000	100.0000	5	ac20c7649003	0x44bb0	100.0000	
-fortresslogic	?FinishJoyAnimation@CWarlord@@QAEHXZ	100.0000	100.0000	14	6b142b94e9c1	0x44e70	100.0000	
-fortresslogic	?FireActivation@CExitTrigger@@UAEXH@Z	100.0000	100.0000	4	5929db4bfe29	0x3f290	100.0000	
-fortresslogic	?FireActivation@CFortressFlag@@UAEXH@Z	100.0000	100.0000	4	0296185b0c6e	0x46080	100.0000	
-fortresslogic	?FireActivation@CGruntCreationPoint@@UAEXH@Z	100.0000	100.0000	4	400d6f113526	0x3e960	100.0000	
-fortresslogic	?FireActivation@CGruntPuddle@@UAEXH@Z	100.0000	100.0000	4	00ba824e5652	0x40750	100.0000	
-fortresslogic	?FireActivation@CGruntStartingPoint@@UAEXH@Z	100.0000	100.0000	4	ecb4d4a09987	0x3e1a0	100.0000	
-fortresslogic	?FireActivation@CSecretLevelTrigger@@UAEXH@Z	100.0000	100.0000	4	b7288ab489a1	0x42760	100.0000	
-fortresslogic	?FireActivation@CSecretTeleporterTrigger@@UAEXH@Z	100.0000	100.0000	3	51487971a8ec	0x42150	100.0000	
-fortresslogic	?FireActivation@CTeleporter@@UAEXH@Z	100.0000	100.0000	4	e3e328546f68	0x41520	100.0000	
-fortresslogic	?FireActivation@CWarlord@@UAEXH@Z	100.0000	100.0000	4	86885dd3fa0b	0x44640	100.0000	
-fortresslogic	?FireActivation@CWormhole@@UAEXH@Z	100.0000	100.0000	4	101df71d19a6	0x40050	100.0000	
-fortresslogic	?Idle@CGruntPuddle@@QAEHXZ	100.0000	100.0000	1	5142c21f04e7	0x40c10	100.0000	
+fortresslogic	?FireActivation@CExitTrigger@@UAEXH@Z	100.0000	100.0000	5	8d5dbfd5e349	0x3f290	100.0000	
+fortresslogic	?FireActivation@CFortressFlag@@UAEXH@Z	100.0000	100.0000	5	81cac452826f	0x46080	100.0000	
+fortresslogic	?FireActivation@CGruntCreationPoint@@UAEXH@Z	100.0000	100.0000	5	1e424059d570	0x3e960	100.0000	
+fortresslogic	?FireActivation@CGruntPuddle@@UAEXH@Z	100.0000	100.0000	5	b6f36086e7aa	0x40750	100.0000	
+fortresslogic	?FireActivation@CGruntStartingPoint@@UAEXH@Z	100.0000	100.0000	5	ee50baf7068d	0x3e1a0	100.0000	
+fortresslogic	?FireActivation@CSecretLevelTrigger@@UAEXH@Z	100.0000	100.0000	5	ef77e77f3c2a	0x42760	100.0000	
+fortresslogic	?FireActivation@CSecretTeleporterTrigger@@UAEXH@Z	100.0000	100.0000	4	dca9cbac3da7	0x42150	100.0000	
+fortresslogic	?FireActivation@CTeleporter@@UAEXH@Z	100.0000	100.0000	5	322ed1e81dbe	0x41520	100.0000	
+fortresslogic	?FireActivation@CWarlord@@UAEXH@Z	100.0000	100.0000	5	3a01d35fe225	0x44640	100.0000	
+fortresslogic	?FireActivation@CWormhole@@UAEXH@Z	100.0000	100.0000	5	bdb5a6d4433c	0x40050	100.0000	
+fortresslogic	?Idle@CGruntPuddle@@QAEHXZ	100.0000	100.0000	1	f1f6c4a53c32	0x40d20	100.0000	
 fortresslogic	?Idle@CGruntStartingPoint@@QAEHXZ	100.0000	100.0000	1	2329df54861c	0x3e500	100.0000	
-fortresslogic	?LoadColors@CTeleporter@@QAEXXZ	100.0000	100.0000	11	5e781ebcf28f	0x411f0	100.0000	
-fortresslogic	?NotifyFortUnderAttack@CWarlord@@QAEHXZ	100.0000	100.0000	26	bbb040b38a82	0x45270	100.0000	
-fortresslogic	?Place@CGruntPuddle@@QAEHHHHH@Z	100.0000	100.0000	13	2085ed3d18bc	0x40c30	100.0000	
-fortresslogic	?ReapplyConfig@CTeleporter@@QAEHXZ	100.0000	100.0000	6	d6bc18d2d881	0x412c0	100.0000	
-fortresslogic	?RegisterActs@CExitTrigger@@SAXXZ	100.0000	100.0000	7	2f24fc78993b	0x3f3f0	100.0000	
-fortresslogic	?RegisterActs@CFortressFlag@@SAXXZ	100.0000	100.0000	2	928e0ef535d9	0x461e0	100.0000	
-fortresslogic	?RegisterActs@CGruntCreationPoint@@SAXXZ	100.0000	100.0000	2	4a5b306b91e4	0x3eac0	100.0000	
-fortresslogic	?RegisterActs@CSecretLevelTrigger@@SAXXZ	100.0000	100.0000	2	70deeb5810bb	0x428c0	100.0000	
-fortresslogic	?RegisterActs@CSecretTeleporterTrigger@@SAXXZ	100.0000	100.0000	3	79e702a058b5	0x422b0	100.0000	
-fortresslogic	?RegisterGruntStartingPointActions@@YAXXZ	100.0000	100.0000	5	04a24e5dea01	0x3e300	100.0000	
-fortresslogic	?RegisterLogic@@YAXXZ	100.0000	100.0000	2	3a830bd055dd	0x408b0	100.0000	
-fortresslogic	?RegisterWarlordActions@@YAXXZ	100.0000	100.0000	4	1d633431c076	0x447a0	100.0000	
-fortresslogic	?RegisterWormholeLogic@@YAXXZ	100.0000	100.0000	2	f6adc78b3595	0x401b0	100.0000	
-fortresslogic	?Remove@CGruntPuddle@@QAEHXZ	100.0000	100.0000	16	0c87f59ec657	0x40d20	100.0000	
-fortresslogic	?ResolveBattlecryAnimation@CWarlord@@QAEHXZ	99.9039	99.9039	13	5189f2ee272f	0x45b60	100.0000	
-fortresslogic	?ResolveDeathAnimation@CWarlord@@QAEHXZ	100.0000	100.0000	12	9ac9d16c1bf8	0x455f0	100.0000	
-fortresslogic	?ResolveIdleAnimation@CWarlord@@QAEHXZ	100.0000	100.0000	15	e763cc345951	0x45960	100.0000	
-fortresslogic	?ResolveJoyAnimation@CWarlord@@QAEHXZ	100.0000	100.0000	13	34e722a3f8ab	0x457b0	100.0000	
-fortresslogic	?ResolveMovingAnimation@CWarlord@@QAEHXZ	100.0000	100.0000	9	73c39cdfe7da	0x45100	100.0000	
-fortresslogic	?SerializeDispatch@CExitTrigger@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@PAUCGameObject@@@Z	99.1729	99.1729	16	e24ae6175d9e	0x3f040	99.1729	
-fortresslogic	?SerializeDispatch@CFortressFlag@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@PAUCGameObject@@@Z	100.0000	100.0000	12	30f31872d265	0x46410	100.0000	
-fortresslogic	?SerializeDispatch@CGruntCreationPoint@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@PAUCGameObject@@@Z	100.0000	100.0000	15	131cc57ecd75	0x3e7a0	100.0000	
-fortresslogic	?SerializeDispatch@CGruntPuddle@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@PAUCGameObject@@@Z	100.0000	100.0000	10	498edd192bd2	0x40e50	100.0000	
-fortresslogic	?SerializeDispatch@CTeleporter@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@PAUCGameObject@@@Z	100.0000	100.0000	7	7659c675b7ad	0x41350	100.0000	
-fortresslogic	?SerializeDispatch@CWarlord@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@PAUCGameObject@@@Z	100.0000	100.0000	30	6ec4ac1b9581	0x43670	100.0000	
-fortresslogic	?SerializeDispatch@CWormhole@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@PAUCGameObject@@@Z	100.0000	100.0000	11	1c738f115b36	0x3fed0	100.0000	
-fortresslogic	?SpawnPartners@CWormhole@@QAEHXZ	100.0000	100.0000	15	4011764d577d	0x403b0	100.0000	
-fortresslogic	?SpawnTeleporter@CSecretTeleporterTrigger@@QAEHXZ	100.0000	100.0000	30	f00714971207	0x42b80	100.0000	
-fortresslogic	?Tick@CSecretLevelTrigger@@QAEHXZ	100.0000	100.0000	22	0b243761f9ad	0x42ac0	100.0000	
-fortresslogic	?Update@CTeleporter@@QAEHXZ	100.0000	98.9103	57	debe9438089a	0x41aa0	100.0000	
-fortresslogic	?UpdateMovingState@CWarlord@@QAEHXZ	100.0000	100.0000	15	23085db656ee	0x44c00	100.0000	
-fortresslogic	?UpdatePanicState@CWarlord@@QAEHXZ	100.0000	100.0000	20	9ac29973c23c	0x44d10	100.0000	
+fortresslogic	?Idle@CSecretLevelTrigger@@QAEHXZ	100.0000	100.0000	23	bd4969de6088	0x42ac0	100.0000	
+fortresslogic	?Idle@CSecretTeleporterTrigger@@QAEHXZ	100.0000	100.0000	31	4641f6334f9e	0x42b80	100.0000	
+fortresslogic	?Idle@CTeleporter@@QAEHXZ	100.0000	100.0000	58	15ac67b91b0c	0x41aa0	100.0000	
+fortresslogic	?Idle@CWarlord@@QAEHXZ	100.0000	100.0000	6	30297bbafae7	0x44bb0	100.0000	
+fortresslogic	?Idle@CWormhole@@QAEHXZ	100.0000	100.0000	16	c1a5a004678b	0x403b0	100.0000	
+fortresslogic	?Joy@CWarlord@@QAEHXZ	100.0000	100.0000	15	5ac607fb57f4	0x44e70	100.0000	
+fortresslogic	?Moving@CWarlord@@QAEHXZ	100.0000	100.0000	16	4f4d1b66424a	0x44c00	100.0000	
+fortresslogic	?NotifyFortUnderAttack@CWarlord@@QAEHXZ	100.0000	100.0000	27	b24b6733d9f8	0x45270	100.0000	
+fortresslogic	?Open@CTeleporter@@QAEHXZ	100.0000	100.0000	11	11fbc899201e	0x419e0	100.0000	
+fortresslogic	?Panic@CWarlord@@QAEHXZ	100.0000	100.0000	21	c08d185a259b	0x44d10	100.0000	
+fortresslogic	?Place@CGruntPuddle@@QAEHHHHH@Z	100.0000	100.0000	14	e1d9b715e280	0x40c30	100.0000	
+fortresslogic	?RegisterActs@CExitTrigger@@SAXXZ	100.0000	100.0000	8	99bf5919419f	0x3f3f0	100.0000	
+fortresslogic	?RegisterActs@CFortressFlag@@SAXXZ	100.0000	100.0000	3	c65ac251b76c	0x461e0	100.0000	
+fortresslogic	?RegisterActs@CGruntCreationPoint@@SAXXZ	100.0000	100.0000	3	57379598b718	0x3eac0	100.0000	
+fortresslogic	?RegisterActs@CSecretLevelTrigger@@SAXXZ	100.0000	100.0000	3	995d75a46ca6	0x428c0	100.0000	
+fortresslogic	?RegisterActs@CSecretTeleporterTrigger@@SAXXZ	100.0000	100.0000	4	baa18499e83c	0x422b0	100.0000	
+fortresslogic	?RegisterGruntStartingPointActions@@YAXXZ	100.0000	100.0000	6	b9d907b971f9	0x3e300	100.0000	
+fortresslogic	?RegisterLogic@@YAXXZ	100.0000	100.0000	3	93782b858fb5	0x408b0	100.0000	
+fortresslogic	?RegisterWarlordActions@@YAXXZ	100.0000	100.0000	5	10f5363ae30b	0x447a0	100.0000	
+fortresslogic	?RegisterWormholeLogic@@YAXXZ	100.0000	100.0000	3	f92a75dbfe8a	0x401b0	100.0000	
+fortresslogic	?ResolveDeathAnimation@CWarlord@@QAEHXZ	100.0000	100.0000	13	48deed385f3d	0x455f0	100.0000	
+fortresslogic	?ResolveJoyAnimation@CWarlord@@QAEHXZ	100.0000	100.0000	14	b5f0f73c324b	0x457b0	100.0000	
+fortresslogic	?SerializeDispatch@CExitTrigger@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@PAUCGameObject@@@Z	99.1729	99.1729	17	2d189bb76128	0x3f040	99.1729	
+fortresslogic	?SerializeDispatch@CFortressFlag@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@PAUCGameObject@@@Z	100.0000	100.0000	13	5a73afa403db	0x46410	100.0000	
+fortresslogic	?SerializeDispatch@CGruntCreationPoint@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@PAUCGameObject@@@Z	100.0000	100.0000	16	8ec18794369d	0x3e7a0	100.0000	
+fortresslogic	?SerializeDispatch@CGruntPuddle@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@PAUCGameObject@@@Z	100.0000	100.0000	11	35ac5fd0e35c	0x40e50	100.0000	
+fortresslogic	?SerializeDispatch@CTeleporter@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@PAUCGameObject@@@Z	100.0000	100.0000	8	a07078f6dc3d	0x41350	100.0000	
+fortresslogic	?SerializeDispatch@CWarlord@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@PAUCGameObject@@@Z	100.0000	100.0000	31	47c5a8457d0b	0x43670	100.0000	
+fortresslogic	?SerializeDispatch@CWormhole@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@PAUCGameObject@@@Z	100.0000	100.0000	12	be13e2f8867e	0x3fed0	100.0000	
+fortresslogic	?SetBattleCry@CWarlord@@QAEHXZ	99.9039	99.9039	14	250d82078d86	0x45b60	100.0000	
+fortresslogic	?SetColor@CTeleporter@@QAEXXZ	100.0000	100.0000	12	b544268fea89	0x411f0	100.0000	
+fortresslogic	?SetIdle@CWarlord@@QAEHXZ	100.0000	100.0000	16	5f5319a8ed20	0x45960	100.0000	
+fortresslogic	?SetMoving@CWarlord@@QAEHXZ	100.0000	100.0000	10	5480ef4876c1	0x45100	100.0000	
+fortresslogic	?SetOpen@CTeleporter@@QAEHXZ	100.0000	100.0000	7	c0e0166239e2	0x412c0	100.0000	
+fortresslogic	?Wait@CGruntPuddle@@QAEHXZ	100.0000	100.0000	2	1ea49e41eacc	0x40c10	100.0000	
 gameapp	??0CGameApp@@QAE@XZ	100.0000	100.0000	2	e495d5374144	0x13d590	100.0000	
 gameapp	??0CGameMgr@@QAE@XZ	100.0000	100.0000	5	82950daad989	0x13dd10	100.0000	
 gameapp	?Close@CGameMgr@@UAEXXZ	100.0000	100.0000	3	6a2daeae078b	0x13ddb0	100.0000	
@@ -3406,7 +3406,7 @@ play	?PlayCurseMusic@CPlay@@QAEXXZ	100.0000	100.0000	6	1c28d5e189ce	0xd88f0	100.
 play	?PrepareReturnToMenu@CPlay@@QAEHXZ	100.0000	100.0000	8	e14e058fdeca	0xcef50	100.0000	
 play	?ProfileDeltaFrame@CPlay@@QAEHXZ	100.0000	100.0000	14	8cdecd2b3df2	0xca0a0	100.0000	
 play	?ProfileInputFrame@CPlay@@QAEHXZ	100.0000	100.0000	23	57d7c7fba0a3	0xc9e40	100.0000	
-play	?RandomizePlayerAssignments@CPlay@@QAEHXZ	100.0000	100.0000	13	18fd77486db9	0xd9290	100.0000	
+play	?RandomizePlayerAssignments@CPlay@@QAEHXZ	100.0000	99.8477	13	18fd77486db9	0xd9290	100.0000	
 play	?ReleaseResources@CPlay@@UAEXXZ	100.0000	100.0000	17	06b7486c6a24	0xc8700	100.0000	
 play	?Render@CPlay@@UAEHXZ	98.9008	98.9008	59	c00433f1ec84	0xc8cf0	98.9008	
 play	?ResetRightClickState@CPlay@@QAEXXZ	100.0000	100.0000	1	6d119bff1a05	0xcee50	100.0000	
@@ -4172,7 +4172,7 @@ statusbarspriteacts	?DispatchStatusBarSpriteLogic@@YAHPAUCGameObject@@@Z	100.000
 statusbarspriteacts	?FireActivation@CStatusBarSprite@@UAEXH@Z	100.0000	100.0000	5	27c0313c411f	0x10c4b0	100.0000	
 statusbarspriteacts	?RegisterActs@CStatusBarSprite@@SAXXZ	100.0000	100.0000	2	e96d51907419	0x10c610	100.0000	
 streamrecordloaders	?Deserialize@CLevelTimer@@QAEHPAVCFileMemBase@@@Z	100.0000	100.0000	10	3ef8a27eb2d6	0x9c650	100.0000	
-terraintileloader	?HandleToolAnimationCue@CTriggerMgr@@QAEHHHHHW4PickupType@@W4AnimationEventCode@@@Z	88.4970	87.8129	60	ade5af9d8389	0x75e90	88.4970	
+terraintileloader	?HandleToolAnimationCue@CTriggerMgr@@QAEHHHHHW4PickupType@@W4AnimationEventCode@@@Z	87.8129	87.8129	61	ed05f5bc24a9	0x75e90	88.4970	
 tilelogicpump	??0CBrickz@@QAE@PAUCGameObject@@@Z	92.8982	92.8982	7	bf587a95bf12	0x10e800	92.8982	
 tilelogicpump	??0CCheckpointTrigger@@QAE@PAUCGameObject@@@Z	99.9398	99.9398	13	dcbbfc2982e7	0x10ee20	99.9398	
 tilelogicpump	??0CCoveredPowerup@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	1	ee3b05c7a050	0x10fac0	100.0000	
@@ -4434,16 +4434,16 @@ virtlist	?InsertBefore@CVirtBaseList@@QAEXPAVCVirtBaseListItem@@0@Z	100.0000	100
 virtlist	?InsertFirst@CVirtBaseList@@QAEXPAVCVirtBaseListItem@@@Z	100.0000	100.0000	3	57f82c970551	0x1851e0	100.0000	
 virtlist	?InsertLast@CVirtBaseList@@QAEXPAVCVirtBaseListItem@@@Z	100.0000	100.0000	3	27c90d9bb34a	0x185210	100.0000	
 visualandmarkerlogic	??0CAniCycle@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	8	a3704ff5940a	0xaad20	100.0000	
-visualandmarkerlogic	??0CBehindCandy@@QAE@PAUCGameObject@@@Z	99.8291	99.8291	8	b0cc8ce82669	0xac3f0	99.8291	
-visualandmarkerlogic	??0CBehindCandyAni@@QAE@PAUCGameObject@@@Z	99.8507	99.8507	10	e5ba4a0f0648	0xad540	99.8507	
-visualandmarkerlogic	??0CDoNothing@@QAE@PAUCGameObject@@@Z	99.8291	99.8291	8	866abd3e0e63	0xac1d0	99.8291	
-visualandmarkerlogic	??0CEyeCandy@@QAE@PAUCGameObject@@@Z	98.7222	98.7222	10	4abd6888b7e4	0xac620	98.7222	
-visualandmarkerlogic	??0CEyeCandyAni@@QAE@PAUCGameObject@@@Z	98.8741	98.8741	11	83fb6607ea0f	0xac870	98.8741	
-visualandmarkerlogic	??0CFrontCandy@@QAE@PAUCGameObject@@@Z	99.8305	99.8305	7	c33dcbaeb798	0xabfa0	99.8305	
-visualandmarkerlogic	??0CFrontCandyAni@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	6	562eb316cc82	0xacf40	100.0000	
+visualandmarkerlogic	??0CBehindCandy@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	9	1a552eea55a8	0xac3f0	100.0000	
+visualandmarkerlogic	??0CBehindCandyAni@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	11	abe220e39bef	0xad540	100.0000	
+visualandmarkerlogic	??0CDoNothing@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	8	866abd3e0e63	0xac1d0	100.0000	
+visualandmarkerlogic	??0CEyeCandy@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	11	a444b1ee5022	0xac620	100.0000	
+visualandmarkerlogic	??0CEyeCandyAni@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	12	abb70c2b94ab	0xac870	100.0000	
+visualandmarkerlogic	??0CFrontCandy@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	8	a9c6da81e1d1	0xabfa0	100.0000	
+visualandmarkerlogic	??0CFrontCandyAni@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	7	65110807bab8	0xacf40	100.0000	
 visualandmarkerlogic	??0CGuardPoint@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	2	6e5ae7c9d40f	0xae5f0	100.0000	
-visualandmarkerlogic	??0CMenuSparkle@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	7	92d5b91cda7d	0xadbe0	100.0000	
-visualandmarkerlogic	??0CSimpleAnimation@@QAE@PAUCGameObject@@@Z	98.7203	98.7203	6	7d71c70f03b2	0xab940	98.7203	
+visualandmarkerlogic	??0CMenuSparkle@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	8	e3a1723cf380	0xadbe0	100.0000	
+visualandmarkerlogic	??0CSimpleAnimation@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	6	7d71c70f03b2	0xab940	100.0000	
 visualandmarkerlogic	??0CSingleAnimation@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	5	cef202ba64db	0xae7f0	100.0000	
 visualandmarkerlogic	??0CSingleFrameMessage@@QAE@PAUCGameObject@@@Z	96.3597	96.3597	7	868f77a6499a	0xab310	96.9912	
 visualandmarkerlogic	??0CWayPoint@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	2	1c3735182ca3	0xae3f0	100.0000	
@@ -4451,7 +4451,7 @@ visualandmarkerlogic	?AdvanceAnim@CAniCycle@@QAEHXZ	100.0000	100.0000	3	5b883bca
 visualandmarkerlogic	?AdvanceAnim@CBehindCandyAni@@QAEHXZ	100.0000	100.0000	3	daecc59d2f23	0xadbb0	100.0000	
 visualandmarkerlogic	?AdvanceAnim@CEyeCandyAni@@QAEHXZ	100.0000	100.0000	3	70dda4f1f6cb	0xacf10	100.0000	
 visualandmarkerlogic	?AdvanceAnim@CFrontCandyAni@@QAEHXZ	100.0000	100.0000	3	493aaf563590	0xad510	100.0000	
-visualandmarkerlogic	?AdvanceAnim@CMenuSparkle@@QAEHXZ	100.0000	100.0000	9	266a4a6afe2d	0xae2a0	100.0000	
+visualandmarkerlogic	?AdvanceAnim@CMenuSparkle@@QAEHXZ	100.0000	100.0000	10	bd1cf8a3416c	0xae2a0	100.0000	
 visualandmarkerlogic	?AdvanceAnim@CSimpleAnimation@@QAEHXZ	100.0000	100.0000	3	fee25aa17c2a	0xabf70	100.0000	
 visualandmarkerlogic	?AdvanceAnim@CSingleAnimation@@QAEHXZ	100.0000	100.0000	6	0a2fd63add67	0xaed80	100.0000	
 visualandmarkerlogic	?AdvanceAnim@CSingleFrameMessage@@QAEHXZ	100.0000	100.0000	3	2c686db8ec13	0xab910	100.0000	
@@ -4470,24 +4470,24 @@ visualandmarkerlogic	?DispatchSimpleAnimationLogic@@YAHPAUCGameObject@@@Z	100.00
 visualandmarkerlogic	?DispatchSingleAnimationLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	4	679c41fa1382	0xaaaa0	100.0000	
 visualandmarkerlogic	?DispatchSingleFrameMessageLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	4	32eb07c970e2	0xa9b80	100.0000	
 visualandmarkerlogic	?DispatchWayPointLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	4	cddc8b33110d	0xaa960	100.0000	
-visualandmarkerlogic	?FireActivation@CAniCycle@@UAEXH@Z	100.0000	100.0000	4	3a3e45308c41	0xaaf80	100.0000	
-visualandmarkerlogic	?FireActivation@CBehindCandyAni@@UAEXH@Z	100.0000	100.0000	4	f8a98fba26dd	0xad850	100.0000	
-visualandmarkerlogic	?FireActivation@CEyeCandyAni@@UAEXH@Z	100.0000	100.0000	4	cccd608fd841	0xacbb0	100.0000	
-visualandmarkerlogic	?FireActivation@CFrontCandyAni@@UAEXH@Z	100.0000	100.0000	4	7d3f95965660	0xad1b0	100.0000	
-visualandmarkerlogic	?FireActivation@CMenuSparkle@@UAEXH@Z	100.0000	100.0000	4	a3354b140952	0xade60	100.0000	
-visualandmarkerlogic	?FireActivation@CSimpleAnimation@@UAEXH@Z	100.0000	100.0000	4	cde8bb44762f	0xabc10	100.0000	
-visualandmarkerlogic	?FireActivation@CSingleAnimation@@UAEXH@Z	100.0000	100.0000	4	b191f9280d36	0xaea20	100.0000	
-visualandmarkerlogic	?FireActivation@CSingleFrameMessage@@UAEXH@Z	100.0000	100.0000	4	f643efd48ca0	0xab5b0	100.0000	
-visualandmarkerlogic	?GameIconFlashEffect@@YAHPAUCGameObject@@@Z	100.0000	100.0000	20	194a257052a4	0xae360	100.0000	
-visualandmarkerlogic	?RegisterActs@CAniCycle@@SAXXZ	100.0000	100.0000	15	e8b3fb07b5a0	0xab0e0	100.0000	
-visualandmarkerlogic	?RegisterActs@CBehindCandyAni@@SAXXZ	100.0000	100.0000	12	1cd0d1ba1b5a	0xad9b0	100.0000	
-visualandmarkerlogic	?RegisterActs@CEyeCandyAni@@SAXXZ	100.0000	100.0000	2	68329c544fe6	0xacd10	100.0000	
-visualandmarkerlogic	?RegisterActs@CFrontCandyAni@@SAXXZ	100.0000	100.0000	2	f004cdabcada	0xad310	100.0000	
-visualandmarkerlogic	?RegisterActs@CSingleAnimation@@SAXXZ	100.0000	100.0000	2	cddd9673b8e0	0xaeb80	100.0000	
-visualandmarkerlogic	?RegisterActs@CSingleFrameMessage@@SAXXZ	100.0000	100.0000	2	3a6fb57497c3	0xab710	100.0000	
-visualandmarkerlogic	?RegisterMenuSparkleActions@@YAXXZ	100.0000	100.0000	2	b4308e6117db	0xadfc0	100.0000	
-visualandmarkerlogic	?RegisterSimpleAnimLogic@@YAXXZ	100.0000	100.0000	2	cea9dfe3021b	0xabd70	100.0000	
-visualandmarkerlogic	?SerializeDispatch@CMenuSparkle@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@PAUCGameObject@@@Z	100.0000	100.0000	9	b05781eeea96	0xae1c0	100.0000	
+visualandmarkerlogic	?FireActivation@CAniCycle@@UAEXH@Z	100.0000	100.0000	5	be0f2a42497a	0xaaf80	100.0000	
+visualandmarkerlogic	?FireActivation@CBehindCandyAni@@UAEXH@Z	100.0000	100.0000	5	278882076673	0xad850	100.0000	
+visualandmarkerlogic	?FireActivation@CEyeCandyAni@@UAEXH@Z	100.0000	100.0000	5	bd49dd31209f	0xacbb0	100.0000	
+visualandmarkerlogic	?FireActivation@CFrontCandyAni@@UAEXH@Z	100.0000	100.0000	5	c391d119e1d7	0xad1b0	100.0000	
+visualandmarkerlogic	?FireActivation@CMenuSparkle@@UAEXH@Z	100.0000	100.0000	5	4ace98a85a17	0xade60	100.0000	
+visualandmarkerlogic	?FireActivation@CSimpleAnimation@@UAEXH@Z	100.0000	100.0000	5	6c8c4288a9c1	0xabc10	100.0000	
+visualandmarkerlogic	?FireActivation@CSingleAnimation@@UAEXH@Z	100.0000	100.0000	5	fed7edf0c2d9	0xaea20	100.0000	
+visualandmarkerlogic	?FireActivation@CSingleFrameMessage@@UAEXH@Z	100.0000	100.0000	5	2365b010b241	0xab5b0	100.0000	
+visualandmarkerlogic	?GameIconFlashEffect@@YAHPAUCGameObject@@@Z	100.0000	100.0000	21	595ed54d4124	0xae360	100.0000	
+visualandmarkerlogic	?RegisterActs@CAniCycle@@SAXXZ	100.0000	100.0000	16	3548db4e6b1b	0xab0e0	100.0000	
+visualandmarkerlogic	?RegisterActs@CBehindCandyAni@@SAXXZ	100.0000	100.0000	13	13407fa7cb9b	0xad9b0	100.0000	
+visualandmarkerlogic	?RegisterActs@CEyeCandyAni@@SAXXZ	100.0000	100.0000	3	531dd07f88ed	0xacd10	100.0000	
+visualandmarkerlogic	?RegisterActs@CFrontCandyAni@@SAXXZ	100.0000	100.0000	3	a37a5f11637f	0xad310	100.0000	
+visualandmarkerlogic	?RegisterActs@CSingleAnimation@@SAXXZ	100.0000	100.0000	3	d4e8dd7f3053	0xaeb80	100.0000	
+visualandmarkerlogic	?RegisterActs@CSingleFrameMessage@@SAXXZ	100.0000	100.0000	3	06616b366085	0xab710	100.0000	
+visualandmarkerlogic	?RegisterMenuSparkleActions@@YAXXZ	100.0000	100.0000	3	584f9b1328a9	0xadfc0	100.0000	
+visualandmarkerlogic	?RegisterSimpleAnimLogic@@YAXXZ	100.0000	100.0000	3	1e1eb91674e5	0xabd70	100.0000	
+visualandmarkerlogic	?SerializeDispatch@CMenuSparkle@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@PAUCGameObject@@@Z	100.0000	100.0000	10	7d3f330eac34	0xae1c0	100.0000	
 wapcompress	?WapCompress@@YAHPAEPAK0K@Z	100.0000	100.0000	30	e98bbf2417b9	0x1853b0	100.0000	
 winapicdrom	??1CRegMgr@@QAE@XZ	100.0000	100.0000	1	cpp:42df66ce0d05	0x201f0	100.0000	
 winapicdrom	?CheckCdRomRegistry@@YADXZ	100.0000	100.0000	5	2c8978812323	0x1fde0	100.0000	

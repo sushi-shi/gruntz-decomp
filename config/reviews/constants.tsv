@@ -207,7 +207,7 @@ extent:c:@g_bootyTimedPowerupPos	extent	extent g_bootyTimedPowerupPos	Coord[4]	4
 extent:c:@g_bootyToolPos	extent	extent g_bootyToolPos	Coord[4]	4	2	include/Gruntz/BootyWalkAnim.h	2		0	2da46257ed14	pending	
 extent:c:@g_bootyToyPos	extent	extent g_bootyToyPos	Coord[4]	4	2	include/Gruntz/BootyWalkAnim.h	2		0	684157b0c62b	pending	
 extent:c:@g_bootyWarpLetterX	extent	extent g_bootyWarpLetterX	i32[4]	4	2	include/Gruntz/BootyWalkAnim.h	2		0	a243e462a2af	pending	
-call:c:@F@GetRandom#I#I#:argument:1	call	call GetRandom(i32, i32):argument:1	i32	0,1,20000	12	include/Gruntz/BrickStackInline.h	5	GRUNT_IDLE2=1;SPELL_FREEZE=1	2	18321670df29	pending	
+call:c:@F@GetRandom#I#I#:argument:1	call	call GetRandom(i32, i32):argument:1	i32	0,1,6000,20000	14	include/Gruntz/BrickStackInline.h	6	GRUNT_IDLE2=1;SPELL_FREEZE=1	2	27c082dc2337	pending	
 value:c:BrickStackInline.h@F@PickThreeBrickStack#I#I#I#I#I#@layerRoll	value	value PickThreeBrickStack::layerRoll	i32	1	4	include/Gruntz/BrickStackInline.h	1		1	e6b95e183a73	pending	
 operand(&):c:Brickz.h@S@BrickzCell@F@SetTileAttributes#I#$@E@TileCollisionKind#@oldFlags	operand(&)	operand(&) SetTileAttributes::oldFlags	i32	468975616	1	include/Gruntz/Brickz.h	1		1	267ebcc59979	pending	
 return:c:@S@CMapMgr@F@ObjectIdAt#i#i#1	return	return CMapMgr::ObjectIdAt(u32, u32)	i32	0	1	include/Gruntz/Brickz.h	1		0	6ce95103ffb4	pending	
@@ -226,7 +226,7 @@ operand(<):c:ClockInterval.h@S@ClockInterval@F@Elapsed#1@elapsed	operand(<)	oper
 operand(<):c:ClockInterval.h@S@ClockInterval@F@Remaining#1@left	operand(<)	operand(<) Remaining::left	i64	0	1	include/Gruntz/ClockInterval.h	1		0	96a58c276543	auto:sign-test	
 return:c:@S@ClockInterval@F@Elapsed#1/via:CONDITIONAL_OPERATOR	return	return ClockInterval::Elapsed() via CONDITIONAL_OPERATOR	u32	0	1	include/Gruntz/ClockInterval.h	1		0	0ca97da75279	pending	
 return:c:@S@ClockInterval@F@Remaining#1/via:CONDITIONAL_OPERATOR	return	return ClockInterval::Remaining() via CONDITIONAL_OPERATOR	u32	0	1	include/Gruntz/ClockInterval.h	1		0	8c8af63a623f	pending	
-value:c:@S@ClockInterval@Ua@FI@m_interval	value	value (anonymous union at include/Gruntz/ClockInterval.h)::m_interval	i64	0,30000,4294967295	9	include/Gruntz/ClockInterval.h	6		0	331e45628d57	pending	
+value:c:@S@ClockInterval@Ua@FI@m_interval	value	value (anonymous union at include/Gruntz/ClockInterval.h)::m_interval	i64	0,4294967295	7	include/Gruntz/ClockInterval.h	5		0	c1eada412ecd	pending	
 value:c:@S@ClockInterval@Ua@FI@m_start	value	value (anonymous union at include/Gruntz/ClockInterval.h)::m_start	i64	0	3	include/Gruntz/ClockInterval.h	2		0	ca1511f867e2	pending	
 return:c:@F@TintColorRef#$@E@ColorTint#/via:CSTYLE_CAST_EXPR/|[0]/|[0]/CSTYLE_CAST_EXPR	return	return TintColorRef(ColorTint) via CSTYLE_CAST_EXPR/|[0]/|[0]/CSTYLE_CAST_EXPR	COLORREF	0,128,255	17	include/Gruntz/ColorTintRef.h	1		0	f02e7f18a20e	pending	
 return:c:@F@TintColorRef#$@E@ColorTint#/via:CSTYLE_CAST_EXPR/|[0]/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	return	return TintColorRef(ColorTint) via CSTYLE_CAST_EXPR/|[0]/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	COLORREF	0,128,255	17	include/Gruntz/ColorTintRef.h	1		0	51ca91a3e48c	pending	
@@ -621,8 +621,8 @@ extent:c:@S@CVoiceManager@FI@m_indicators	extent	extent CVoiceManager::m_indicat
 extent:c:@S@CVoiceManager@FI@m_streamVoices	extent	extent CVoiceManager::m_streamVoices	StreamVoice *[2]	2	1	include/Gruntz/VoiceManager.h	1		0	27a2eb233816	pending	
 preprocessor:VoiceManager.h	preprocessor	include/Gruntz/VoiceManager.h		0	1	include/Gruntz/VoiceManager.h	1		0	6f52c3bc0479	pending	
 return:c:@S@CWapX@F@SerializeAnimationState#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	return	return CWapX::SerializeAnimationState(CFileMemBase *, SerialMode, LogicTypeId, CGameObject *)	i32	0,1	2	include/Gruntz/WapSerializationInline.h	1		0	240b9b472cc5	pending	
-extent:c:@S@CWarlord@FI@m_battlecryAnims	extent	extent CWarlord::m_battlecryAnims	CAnimationSequence *[3]	3	1	include/Gruntz/Warlord.h	1		0	09e3a86b5b00	pending	
-extent:c:@S@CWarlord@FI@m_idleAnims	extent	extent CWarlord::m_idleAnims	CAnimationSequence *[4]	4	1	include/Gruntz/Warlord.h	1		0	7eb478a97099	pending	
+extent:c:@S@CWarlord@FI@m_battlecryAnims	extent	extent CWarlord::m_battlecryAnims	CAnimationSequence *[3]	3	1	include/Gruntz/Warlord.h	1		0	09e3a86b5b00	count/size	number of animations of the kind
+extent:c:@S@CWarlord@FI@m_idleAnims	extent	extent CWarlord::m_idleAnims	CAnimationSequence *[4]	4	1	include/Gruntz/Warlord.h	1		0	7eb478a97099	count/size	number of animations of the kind
 nodest:WorldSoundSet.h:CWorldSoundSet():call-argument	nodest	CWorldSoundSet(): call-argument		10	1	include/Gruntz/WorldSoundSet.h	1		0	ddd92ccbf851	pending	
 extent:c:@S@WwdSnapshot@FI@m_logicTypeName	extent	extent WwdSnapshot::m_logicTypeName	char[128]	128	1	include/Gruntz/WwdGameObject.h	1		0	3504a47cc021	pending	
 unparsed:WwdGrid.h	unparsed	include/Gruntz/WwdGrid.h		0	1	include/Gruntz/WwdGrid.h	1		0	34d070ebb382	pending	
@@ -2382,7 +2382,6 @@ value:c:@S@tagMEASUREITEMSTRUCT@FI@itemWidth	value	value tagMEASUREITEMSTRUCT::i
 value:c:BattlezDlgColors.cpp@S@CBattlezDlgColors@F@DoDataExchange#*$@S@CDataExchange#@i	value	value DoDataExchange::i	i32	0	1	src/Gruntz/BattlezDlgColors.cpp	1		0	6653230e6f9a	auto:loop-counter	
 value:c:BattlezDlgColors.cpp@S@CBattlezDlgColors@F@DoDataExchange#*$@S@CDataExchange#@j	value	value DoDataExchange::j	i32	0	1	src/Gruntz/BattlezDlgColors.cpp	1		0	ecc972f89b86	auto:loop-counter	
 call:c:@F@GetRandom#I#:argument:1	call	call GetRandom(i32):argument:1	i32	1,2,3,4,5,9,99,255,29999	16	src/Gruntz/BattlezMapConfig.cpp	7		0	80dfe4edbbf7	pending	reopened (was keep; changed: sites) bounds of a random roll
-call:c:@F@GetRandom#I#I#:argument:2	call	call GetRandom(i32, i32):argument:2	i32	1,99	2	src/Gruntz/BattlezMapConfig.cpp	2		1	a67c72d5a6d6	pending	reopened (was keep; changed: sites) bounds of a random roll
 call:c:@S@CBattlezAiController@F@RouteUnitTo#*$@S@CGrunt#I#I#I#I#I#:argument:5	call	call CBattlezAiController::RouteUnitTo(CGrunt *, i32, i32, i32, i32, i32):argument:5	i32	0	6	src/Gruntz/BattlezMapConfig.cpp	3		0	0ffcacf5e4a3	keep	the empty passable mask
 call:c:@S@CBattlezAiController@F@RouteUnitTo#*$@S@CGrunt#I#I#I#I#I#:argument:6	call	call CBattlezAiController::RouteUnitTo(CGrunt *, i32, i32, i32, i32, i32):argument:6	i32	0,1	7	src/Gruntz/BattlezMapConfig.cpp	3		0	fbe71b49417c	keep	clearEndpointFlags is passed on to CMapMgr::FindPathWithEndpointOverrides as i32; proposal: b32 along the whole chain (MapMgr.h, Grunt.h)
 call:c:@S@CBattlezAiController@F@SendTeammateToSwitch#*$@S@CGrunt#I#I#I#:argument:3	call	call CBattlezAiController::SendTeammateToSwitch(CGrunt *, b32, i32, i32):argument:3	i32	0	1	src/Gruntz/BattlezMapConfig.cpp	1		0	8fc4ca678c73	keep	new key after this lane's rename (CGrunt#I#I#I#:argument:3): unused tile coordinates when useGivenTile is false; the method is SendTeammateToSwitch now
@@ -3187,93 +3186,67 @@ value:c:FontConfig.cpp@S@CGameText@F@RenderInputText#*$@S@HDC__#I#*$@S@tagRECT#@
 value:c:FontConfig.cpp@S@CGameText@F@RenderInputText#*$@S@HDC__#I#*$@S@tagRECT#@t	value	value RenderInputText::t	i32	0	2	src/Gruntz/FontConfig.cpp	1		0	a1b34c029e94	pending	
 return:c:@F@FreeFontsMemory#	return	return FreeFontsMemory()	i32	1	1	src/Gruntz/Fonts.cpp	1		0	2c544525bf97	pending	
 return:c:@F@InitializeFonts#	return	return InitializeFonts()	i32	0,1	5	src/Gruntz/Fonts.cpp	1		0	8018e45144a0	pending	
-call:c:@F@CreateParticlez#*$@S@CDDrawChildGroup#I#I#*1C#S2_#:argument:2/via:-[1]	call	call CreateParticlez(CDDrawChildGroup *, i32, i32, const char *, const char *):argument:2 via -[1]	i32	30	1	src/Gruntz/FortressLogic.cpp	1		0	a5307cec7a51	pending	
-call:c:@F@CreateParticlez#*$@S@CDDrawChildGroup#I#I#*1C#S2_#:argument:3/via:+[1]	call	call CreateParticlez(CDDrawChildGroup *, i32, i32, const char *, const char *):argument:3 via +[1]	i32	10	1	src/Gruntz/FortressLogic.cpp	1		0	1e1f7b33bf31	pending	
-call:c:@S@CGameObject@F@SetHealth#I#:argument:1	call	call CGameObject::SetHealth(i32):argument:1	i32	0	3	src/Gruntz/FortressLogic.cpp	3		4	e38a40a0721b	pending	
-call:c:@S@CGruntPaletteTable@F@GetShadeTable#I#I#:argument:1	call	call CGruntPaletteTable::GetShadeTable(i32, i32):argument:1	i32	1	9	src/Gruntz/FortressLogic.cpp	4	TINT_GREEN=1	1	f59194a37fca	pending	
-call:c:@S@CGruntPaletteTable@F@GetShadeTable#I#I#:argument:2	call	call CGruntPaletteTable::GetShadeTable(i32, i32):argument:2	i32	0	17	src/Gruntz/FortressLogic.cpp	7		0	df5f335bcab6	pending	
-call:c:@S@CLogicRecord@F@SetSpeed#I#:argument:1	call	call CLogicRecord::SetSpeed(i32):argument:1	i32	0	2	src/Gruntz/FortressLogic.cpp	1		0	6b26d519a77b	pending	
-call:c:@S@CVoiceManager@F@PlayVoice#I#I#I#I#I#:argument:2	call	call CVoiceManager::PlayVoice(i32, i32, i32, i32, i32):argument:2	i32	1078,1087,1088	4	src/Gruntz/FortressLogic.cpp	1		0	d2ab68f3a476	pending	
-call:c:@S@CVoiceManager@F@PlayVoice#I#I#I#I#I#:argument:2/via:+[1]	call	call CVoiceManager::PlayVoice(i32, i32, i32, i32, i32):argument:2 via +[1]	i32	1080,1083	2	src/Gruntz/FortressLogic.cpp	1		0	18e70aa7f8cf	pending	
-call:c:@S@CVoiceManager@F@PlayVoice#I#I#I#I#I#:argument:3/via:UNARY_OPERATOR	call	call CVoiceManager::PlayVoice(i32, i32, i32, i32, i32):argument:3 via UNARY_OPERATOR	i32	-1	5	src/Gruntz/FortressLogic.cpp	1		0	8d43a88472b0	pending	
-call:c:@S@CVoiceManager@F@PlayVoice#I#I#I#I#I#:argument:4/via:UNARY_OPERATOR	call	call CVoiceManager::PlayVoice(i32, i32, i32, i32, i32):argument:4 via UNARY_OPERATOR	i32	-1	5	src/Gruntz/FortressLogic.cpp	1		0	2867533aa913	pending	
-call:c:@S@CVoiceManager@F@PlayVoice#I#I#I#I#I#:argument:5/via:UNARY_OPERATOR	call	call CVoiceManager::PlayVoice(i32, i32, i32, i32, i32):argument:5 via UNARY_OPERATOR	i32	-1	5	src/Gruntz/FortressLogic.cpp	1		0	3b18f05f313f	pending	
-call:c:@S@CWapX@F@SwitchAnimationByName#*1C#I#:argument:2	call	call CWapX::SwitchAnimationByName(const char *, i32):argument:2	i32	0	41	src/Gruntz/FortressLogic.cpp	13	INITIALIZE_DEFAULT_CYCLE_ANIMATION=0	1	9b625a606732	pending	
-call:c:@S@GruntzPlayer@F@SetWarlordObjectId#I#:argument:1	call	call GruntzPlayer::SetWarlordObjectId(i32):argument:1	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	42346b0df850	pending	
-index:c:@S@CWarlord@FI@m_battlecryAnims	index	index CWarlord::m_battlecryAnims		0,1,2	9	src/Gruntz/FortressLogic.cpp	1		0	1298eb60832d	pending	
-index:c:@S@CWarlord@FI@m_idleAnims	index	index CWarlord::m_idleAnims		0,1,2,3	12	src/Gruntz/FortressLogic.cpp	1		0	5bcf998f2925	pending	
-index:c:FortressLogic.cpp@S@CWarlord@F@NotifyFortUnderAttack#@cooldown	index	index NotifyFortUnderAttack::cooldown		0,1	2	src/Gruntz/FortressLogic.cpp	1		0	c1440cb9b2b3	pending	
-nodest:FortressLogic.cpp:NotifyFortUnderAttack():arithmetic	nodest	NotifyFortUnderAttack(): arithmetic		10,6000,24001	3	src/Gruntz/FortressLogic.cpp	1		0	006e3fc8844b	pending	
-nodest:FortressLogic.cpp:Remove():trivial-function-literal	nodest	Remove(): trivial-function-literal		0	2	src/Gruntz/FortressLogic.cpp	1		0	3379ff006e83	pending	
-operand(<):c:@F@GetRandom#I#	operand(<)	operand(<) GetRandom(i32)	i32	5,80	2	src/Gruntz/FortressLogic.cpp	2		0	90398b0d61b4	pending	
+call:c:@F@CreateParticlez#*$@S@CDDrawChildGroup#I#I#*1C#S2_#:argument:2/via:-[1]	call	call CreateParticlez(CDDrawChildGroup *, i32, i32, const char *, const char *):argument:2 via -[1]	i32	30	1	src/Gruntz/FortressLogic.cpp	1		0	a5307cec7a51	arithmetic	offset of the splash from the warlord
+call:c:@F@CreateParticlez#*$@S@CDDrawChildGroup#I#I#*1C#S2_#:argument:3/via:+[1]	call	call CreateParticlez(CDDrawChildGroup *, i32, i32, const char *, const char *):argument:3 via +[1]	i32	10	1	src/Gruntz/FortressLogic.cpp	1		0	1e1f7b33bf31	arithmetic	offset of the splash from the warlord
+call:c:@F@GetRandom#I#I#:argument:2	call	call GetRandom(i32, i32):argument:2	i32	1,99,30000	4	src/Gruntz/FortressLogic.cpp	3		1	839a8938e12f	pending	reopened (was keep; changed: sites) bounds of a random roll
+call:c:@S@CGameObject@F@SetHealth#I#:argument:1	call	call CGameObject::SetHealth(i32):argument:1	i32	0	3	src/Gruntz/FortressLogic.cpp	3		4	e38a40a0721b	keep	no colour chosen yet; SetColor reads it from the attributes
+call:c:@S@CGruntPaletteTable@F@GetShadeTable#I#I#:argument:2	call	call CGruntPaletteTable::GetShadeTable(i32, i32):argument:2	i32	0	17	src/Gruntz/FortressLogic.cpp	7		0	df5f335bcab6	keep	usingToy false; the parameter should be b32, see proposals
+call:c:@S@CLogicRecord@F@SetSpeed#I#:argument:1	call	call CLogicRecord::SetSpeed(i32):argument:1	i32	0	2	src/Gruntz/FortressLogic.cpp	1		0	6b26d519a77b	keep	0 keeps the teleporter open for ever
+call:c:@S@CVoiceManager@F@PlayVoice#I#I#I#I#I#:argument:2/via:-[1]	call	call CVoiceManager::PlayVoice(i32, i32, i32, i32, i32):argument:2 via -[1]	i32	1	1	src/Gruntz/FortressLogic.cpp	1		0	1b302b2e64b7	pending	
+call:c:@S@CVoiceManager@F@PlayVoice#I#I#I#I#I#:argument:3/via:UNARY_OPERATOR	call	call CVoiceManager::PlayVoice(i32, i32, i32, i32, i32):argument:3 via UNARY_OPERATOR	i32	-1	5	src/Gruntz/FortressLogic.cpp	1		0	8d43a88472b0	keep	-1 for any variant; a shared name is proposed
+call:c:@S@CVoiceManager@F@PlayVoice#I#I#I#I#I#:argument:4/via:UNARY_OPERATOR	call	call CVoiceManager::PlayVoice(i32, i32, i32, i32, i32):argument:4 via UNARY_OPERATOR	i32	-1	5	src/Gruntz/FortressLogic.cpp	1		0	2867533aa913	keep	-1 for the group default; a shared name is proposed
+call:c:@S@CVoiceManager@F@PlayVoice#I#I#I#I#I#:argument:5/via:UNARY_OPERATOR	call	call CVoiceManager::PlayVoice(i32, i32, i32, i32, i32):argument:5 via UNARY_OPERATOR	i32	-1	5	src/Gruntz/FortressLogic.cpp	1		0	3b18f05f313f	keep	-1 for the group default; a shared name is proposed
+call:c:@S@CWapX@F@SwitchAnimationByName#*1C#I#:argument:2	call	call CWapX::SwitchAnimationByName(const char *, i32):argument:2	i32	0	41	src/Gruntz/FortressLogic.cpp	13	INITIALIZE_DEFAULT_CYCLE_ANIMATION=0	1	9b625a606732	keep	advanceImmediately false; the parameter should be b32
+call:c:@S@ClockInterval@F@Start#i#:argument:1/via:*[1]	call	call ClockInterval::Start(u32):argument:1 via *[1]	u32	10	2	src/Gruntz/FortressLogic.cpp	1		0	85857ab5f85c	pending	
+call:c:@S@GruntzPlayer@F@SetWarlordObjectId#I#:argument:1	call	call GruntzPlayer::SetWarlordObjectId(i32):argument:1	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	42346b0df850	keep	no object
+index:c:@S@CWarlord@FI@m_battlecryAnims	index	index CWarlord::m_battlecryAnims		0,1,2	9	src/Gruntz/FortressLogic.cpp	1		0	1298eb60832d	keep	one animation each, named by its key
+index:c:@S@CWarlord@FI@m_idleAnims	index	index CWarlord::m_idleAnims		0,1,2,3	12	src/Gruntz/FortressLogic.cpp	1		0	5bcf998f2925	keep	one animation each, named by its key
+nodest:FortressLogic.cpp:Idle():trivial-function-literal	nodest	Idle(): trivial-function-literal		0	2	src/Gruntz/FortressLogic.cpp	1		0	c769220e6b41	pending	
+operand(<):c:@F@GetRandom#I#	operand(<)	operand(<) GetRandom(i32)	i32	5,80	2	src/Gruntz/FortressLogic.cpp	2		0	90398b0d61b4	arithmetic	a chance: 5 of 10 here
 operand(<):c:FortressLogic.cpp@S@CWarlord@F@CWarlord#*$@S@CGameObject#@cfg	operand(<)	operand(<) CWarlord::cfg	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	e1bbf53faaeb	auto:sign-test	
-return:c:@S@CExitTrigger@F@AdvanceAnim#	return	return CExitTrigger::AdvanceAnim()	i32	0	6	src/Gruntz/FortressLogic.cpp	1		0	3c3892ad547d	pending	
-return:c:@S@CExitTrigger@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	return	return CExitTrigger::SerializeDispatch(CFileMemBase *, SerialMode, LogicTypeId, CGameObject *)	i32	0,1	2	src/Gruntz/FortressLogic.cpp	1		0	e3b4c61f39bf	pending	
-return:c:@S@CFortressFlag@F@AdvanceAnim#	return	return CFortressFlag::AdvanceAnim()	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	a145801755c2	pending	
-return:c:@S@CFortressFlag@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	return	return CFortressFlag::SerializeDispatch(CFileMemBase *, SerialMode, LogicTypeId, CGameObject *)	i32	1	1	src/Gruntz/FortressLogic.cpp	1		0	a12e7e925328	pending	
-return:c:@S@CGruntCreationPoint@F@AdvanceAnim#	return	return CGruntCreationPoint::AdvanceAnim()	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	8a795a6a73c9	pending	
-return:c:@S@CGruntCreationPoint@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	return	return CGruntCreationPoint::SerializeDispatch(CFileMemBase *, SerialMode, LogicTypeId, CGameObject *)	i32	1	1	src/Gruntz/FortressLogic.cpp	1		0	55e95e1ac098	pending	
-return:c:@S@CGruntPuddle@F@Idle#	return	return CGruntPuddle::Idle()	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	69eaf1ef90be	pending	
-return:c:@S@CGruntPuddle@F@Place#I#I#I#I#	return	return CGruntPuddle::Place(i32, i32, b32, i32)	i32	1	1	src/Gruntz/FortressLogic.cpp	1		0	773234176d5f	pending	
-return:c:@S@CGruntPuddle@F@Remove#	return	return CGruntPuddle::Remove()	i32	0	2	src/Gruntz/FortressLogic.cpp	1		0	03b70261e47a	pending	
-return:c:@S@CGruntPuddle@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	return	return CGruntPuddle::SerializeDispatch(CFileMemBase *, SerialMode, LogicTypeId, CGameObject *)	i32	1	1	src/Gruntz/FortressLogic.cpp	1		0	6627c0dc166c	pending	
-return:c:@S@CGruntStartingPoint@F@Idle#	return	return CGruntStartingPoint::Idle()	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	35b0b8dc8160	pending	
-return:c:@S@CSecretLevelTrigger@F@Tick#	return	return CSecretLevelTrigger::Tick()	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	eeb2da0992de	pending	
-return:c:@S@CSecretTeleporterTrigger@F@SpawnTeleporter#	return	return CSecretTeleporterTrigger::SpawnTeleporter()	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	ad160eb3feed	pending	
-return:c:@S@CTeleporter@F@Begin#	return	return CTeleporter::Begin()	i32	0	2	src/Gruntz/FortressLogic.cpp	1		0	54742b102816	pending	
-return:c:@S@CTeleporter@F@ReapplyConfig#	return	return CTeleporter::ReapplyConfig()	i32	1	1	src/Gruntz/FortressLogic.cpp	1		0	4e31c4cc5080	pending	
-return:c:@S@CTeleporter@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	return	return CTeleporter::SerializeDispatch(CFileMemBase *, SerialMode, LogicTypeId, CGameObject *)	i32	1	1	src/Gruntz/FortressLogic.cpp	1		0	fd218b57da2b	pending	
-return:c:@S@CTeleporter@F@Update#	return	return CTeleporter::Update()	i32	0	5	src/Gruntz/FortressLogic.cpp	1		0	844357fbff7e	pending	
-return:c:@S@CWarlord@F@BuildFortSplashParticles#	return	return CWarlord::BuildFortSplashParticles()	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	d7d3da6bf214	pending	
-return:c:@S@CWarlord@F@FinishBattlecryAnimation#	return	return CWarlord::FinishBattlecryAnimation()	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	9e49830117a2	pending	
-return:c:@S@CWarlord@F@FinishIdleAnimation#	return	return CWarlord::FinishIdleAnimation()	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	c42cf7b96665	pending	
-return:c:@S@CWarlord@F@FinishJoyAnimation#	return	return CWarlord::FinishJoyAnimation()	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	8dd8a1f5e243	pending	
-return:c:@S@CWarlord@F@NotifyFortUnderAttack#	return	return CWarlord::NotifyFortUnderAttack()	i32	0,1	2	src/Gruntz/FortressLogic.cpp	1		0	43ade146069a	pending	
-return:c:@S@CWarlord@F@ResolveBattlecryAnimation#	return	return CWarlord::ResolveBattlecryAnimation()	i32	0,1	2	src/Gruntz/FortressLogic.cpp	1		0	84c017782c88	pending	
-return:c:@S@CWarlord@F@ResolveDeathAnimation#	return	return CWarlord::ResolveDeathAnimation()	i32	0,1	2	src/Gruntz/FortressLogic.cpp	1		0	fd236803502b	pending	
-return:c:@S@CWarlord@F@ResolveIdleAnimation#	return	return CWarlord::ResolveIdleAnimation()	i32	0,1	2	src/Gruntz/FortressLogic.cpp	1		0	85575e54919a	pending	
-return:c:@S@CWarlord@F@ResolveJoyAnimation#	return	return CWarlord::ResolveJoyAnimation()	i32	0,1	2	src/Gruntz/FortressLogic.cpp	1		0	fbd8765007b9	pending	
-return:c:@S@CWarlord@F@ResolveMovingAnimation#	return	return CWarlord::ResolveMovingAnimation()	i32	0,1	2	src/Gruntz/FortressLogic.cpp	1		0	7b5b99eb121e	pending	
-return:c:@S@CWarlord@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	return	return CWarlord::SerializeDispatch(CFileMemBase *, SerialMode, LogicTypeId, CGameObject *)	i32	0,1	3	src/Gruntz/FortressLogic.cpp	1		0	25e26344405d	pending	
-return:c:@S@CWarlord@F@UpdateMovingState#	return	return CWarlord::UpdateMovingState()	i32	0	4	src/Gruntz/FortressLogic.cpp	1		0	2c84b7fa2ab3	pending	
-return:c:@S@CWarlord@F@UpdatePanicState#	return	return CWarlord::UpdatePanicState()	i32	0	4	src/Gruntz/FortressLogic.cpp	1		0	199795a8d704	pending	
-return:c:@S@CWormhole@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	return	return CWormhole::SerializeDispatch(CFileMemBase *, SerialMode, LogicTypeId, CGameObject *)	i32	1	1	src/Gruntz/FortressLogic.cpp	1		0	f5899a70220d	pending	
-return:c:@S@CWormhole@F@SpawnPartners#	return	return CWormhole::SpawnPartners()	i32	0	5	src/Gruntz/FortressLogic.cpp	1		0	c0d2943893aa	pending	
-unparsed:FortressLogic.cpp	unparsed	src/Gruntz/FortressLogic.cpp		1	6	src/Gruntz/FortressLogic.cpp	1		0	e3bfe6600607	pending	
-value:c:@S@CAniAdvanceCursor@F@Advance#i#	value	value CAniAdvanceCursor::Advance(u32)	i32	1	2	src/Gruntz/FortressLogic.cpp	1	ANIM_EVENT_COMPLETE=1	2	80a97d60a745	pending	
-value:c:@S@CGameObject@F@GetHealth#1	value	value CGameObject::GetHealth()	i32	0	3	src/Gruntz/FortressLogic.cpp	1		0	d63d9f011c27	pending	
+return:c:@S@CExitTrigger@F@AdvanceAnim#	return	return CExitTrigger::AdvanceAnim()	i32	0	6	src/Gruntz/FortressLogic.cpp	1		0	3c3892ad547d	keep	a state handler returns 0 and nothing reads it
+return:c:@S@CFortressFlag@F@AdvanceAnim#	return	return CFortressFlag::AdvanceAnim()	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	a145801755c2	keep	a state handler returns 0 and nothing reads it
+return:c:@S@CGruntCreationPoint@F@AdvanceAnim#	return	return CGruntCreationPoint::AdvanceAnim()	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	8a795a6a73c9	keep	a state handler returns 0 and nothing reads it
+return:c:@S@CGruntPuddle@F@Idle#	return	return CGruntPuddle::Idle()	i32	0	2	src/Gruntz/FortressLogic.cpp	1		0	2d8e04c7ff15	keep	a state handler returns 0 and nothing reads it
+return:c:@S@CGruntPuddle@F@Wait#	return	return CGruntPuddle::Wait()	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	fd7250d8f31c	pending	
+return:c:@S@CGruntStartingPoint@F@Idle#	return	return CGruntStartingPoint::Idle()	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	35b0b8dc8160	keep	a state handler returns 0 and nothing reads it
+return:c:@S@CSecretLevelTrigger@F@Idle#	return	return CSecretLevelTrigger::Idle()	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	3110dedfebd9	pending	
+return:c:@S@CSecretTeleporterTrigger@F@Idle#	return	return CSecretTeleporterTrigger::Idle()	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	c2876089203d	pending	
+return:c:@S@CTeleporter@F@Idle#	return	return CTeleporter::Idle()	i32	0	5	src/Gruntz/FortressLogic.cpp	1		0	803011c053c4	pending	
+return:c:@S@CTeleporter@F@Open#	return	return CTeleporter::Open()	i32	0	2	src/Gruntz/FortressLogic.cpp	1		0	4d6e019a1c42	pending	
+return:c:@S@CWarlord@F@BattleCry#	return	return CWarlord::BattleCry()	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	d9331e33c138	pending	
+return:c:@S@CWarlord@F@Death#	return	return CWarlord::Death()	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	48bc7ab54dd8	pending	
+return:c:@S@CWarlord@F@Idle#	return	return CWarlord::Idle()	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	4affcc20800b	pending	
+return:c:@S@CWarlord@F@Joy#	return	return CWarlord::Joy()	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	11399eed8bf9	pending	
+return:c:@S@CWarlord@F@Moving#	return	return CWarlord::Moving()	i32	0	4	src/Gruntz/FortressLogic.cpp	1		0	e84abeab3473	pending	
+return:c:@S@CWarlord@F@Panic#	return	return CWarlord::Panic()	i32	0	4	src/Gruntz/FortressLogic.cpp	1		0	f03e4ea0783a	pending	
+return:c:@S@CWormhole@F@Idle#	return	return CWormhole::Idle()	i32	0	4	src/Gruntz/FortressLogic.cpp	1		0	38d20f2b00df	pending	
+unparsed:FortressLogic.cpp	unparsed	src/Gruntz/FortressLogic.cpp		1	6	src/Gruntz/FortressLogic.cpp	1		0	e3bfe6600607	keep	initial values and area extents of macros
+value:c:@S@CAniAdvanceCursor@F@Advance#i#	value	value CAniAdvanceCursor::Advance(u32)	i32	1	2	src/Gruntz/FortressLogic.cpp	1	ANIM_EVENT_COMPLETE=1	2	80a97d60a745	keep	1 when the last frame ended
+value:c:@S@CGameObject@F@GetHealth#1	value	value CGameObject::GetHealth()	i32	0	3	src/Gruntz/FortressLogic.cpp	1		0	d63d9f011c27	keep	no colour chosen yet
 value:c:@S@CLogicRecord@F@GetSpeed#1	value	value CLogicRecord::GetSpeed()	i32	0	2	src/Gruntz/FortressLogic.cpp	2		0	6fde088cb56d	keep	0: the level gives no speed, the attribute file does
-value:c:@S@ClockInterval@Ua@FI@m_interval/via:CXX_STATIC_CAST_EXPR/*[0]/+[0]/%[1]	value	value (anonymous union at include/Gruntz/ClockInterval.h)::m_interval via CXX_STATIC_CAST_EXPR/*[0]/+[0]/%[1]	i64	24001	1	src/Gruntz/FortressLogic.cpp	1		0	3768f5a2b837	pending	
-value:c:@S@ClockInterval@Ua@FI@m_interval/via:CXX_STATIC_CAST_EXPR/*[0]/+[1]	value	value (anonymous union at include/Gruntz/ClockInterval.h)::m_interval via CXX_STATIC_CAST_EXPR/*[0]/+[1]	i64	6000	1	src/Gruntz/FortressLogic.cpp	1		0	f1cb9e540d46	pending	
-value:c:@S@ClockInterval@Ua@FI@m_interval/via:CXX_STATIC_CAST_EXPR/*[1]	value	value (anonymous union at include/Gruntz/ClockInterval.h)::m_interval via CXX_STATIC_CAST_EXPR/*[1]	i64	10	1	src/Gruntz/FortressLogic.cpp	1		0	7af57b20a89e	pending	
-value:c:FortressLogic.cpp@S@CExitTrigger@F@AdvanceAnim#@fx	value	value AdvanceAnim::fx	CWwdSpriteObject *	0	1	src/Gruntz/FortressLogic.cpp	1	NULL=0	3	5acac75b774e	pending	
-value:c:FortressLogic.cpp@S@CExitTrigger@F@AdvanceAnim#@tbl	value	value AdvanceAnim::tbl	CShadeTable *	0	2	src/Gruntz/FortressLogic.cpp	1		0	4acaeec85264	pending	
+value:c:FortressLogic.cpp@S@CExitTrigger@F@AdvanceAnim#@fx	value	value AdvanceAnim::fx	CWwdSpriteObject *	0	1	src/Gruntz/FortressLogic.cpp	1	NULL=0	3	5acac75b774e	named	NULL
+value:c:FortressLogic.cpp@S@CExitTrigger@F@AdvanceAnim#@tbl	value	value AdvanceAnim::tbl	CShadeTable *	0	2	src/Gruntz/FortressLogic.cpp	1		0	4acaeec85264	keep	usingToy false, seen through the call
 value:c:FortressLogic.cpp@S@CExitTrigger@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#@id	value	value SerializeDispatch::id	i32	0	2	src/Gruntz/FortressLogic.cpp	1		0	e850c4068a83	auto:local-zero-init	
-value:c:FortressLogic.cpp@S@CExitTrigger@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#@key	value	value SerializeDispatch::key	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	927bb8091433	pending	
-value:c:FortressLogic.cpp@S@CFortressFlag@F@CFortressFlag#*$@S@CGameObject#@sel	value	value CFortressFlag::sel	CShadeTable *	0	1	src/Gruntz/FortressLogic.cpp	1		0	7682af69c7c1	pending	
-value:c:FortressLogic.cpp@S@CFortressFlag@F@CFortressFlag#*$@S@CGameObject#@v/via:+[1]	value	value CFortressFlag::v via +[1]	i32	100000	1	src/Gruntz/FortressLogic.cpp	1		0	96a0019d3011	pending	
-value:c:FortressLogic.cpp@S@CFortressFlag@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#@sel	value	value SerializeDispatch::sel	CShadeTable *	0	1	src/Gruntz/FortressLogic.cpp	1		0	ea4688596c26	pending	
-value:c:FortressLogic.cpp@S@CGruntCreationPoint@F@CGruntCreationPoint#*$@S@CGameObject#@sel	value	value CGruntCreationPoint::sel	CShadeTable *	0	1	src/Gruntz/FortressLogic.cpp	1		0	218ceee61ecf	pending	
-value:c:FortressLogic.cpp@S@CGruntCreationPoint@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#@sel	value	value SerializeDispatch::sel	CShadeTable *	0	1	src/Gruntz/FortressLogic.cpp	1	NULL=0	1	7ee39b7c3c9f	pending	
-value:c:FortressLogic.cpp@S@CGruntPuddle@F@Place#I#I#I#I#@shade	value	value Place::shade	CShadeTable *	0	1	src/Gruntz/FortressLogic.cpp	1		0	9b5f51716014	pending	
-value:c:FortressLogic.cpp@S@CGruntPuddle@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#@sel	value	value SerializeDispatch::sel	CShadeTable *	0	1	src/Gruntz/FortressLogic.cpp	1	NULL=0	1	5112732bafa5	pending	
-value:c:FortressLogic.cpp@S@CSecretLevelTrigger@F@Tick#@hit	value	value Tick::hit	CGrunt *	1	1	src/Gruntz/FortressLogic.cpp	1		0	270902a4269d	auto:proven-replacement	
-value:c:FortressLogic.cpp@S@CSecretTeleporterTrigger@F@SpawnTeleporter#@hit	value	value SpawnTeleporter::hit	CGrunt *	1	1	src/Gruntz/FortressLogic.cpp	1		0	dfc6bbd1bbba	auto:proven-replacement	
-value:c:FortressLogic.cpp@S@CSecretTeleporterTrigger@F@SpawnTeleporter#@spr	value	value SpawnTeleporter::spr	CWwdSpriteObject *	0	2	src/Gruntz/FortressLogic.cpp	1		1	be9cd2f52305	pending	
-value:c:FortressLogic.cpp@S@CTeleporter@F@Update#@found	value	value Update::found	CGrunt *	1	1	src/Gruntz/FortressLogic.cpp	1		1	3e96a8802c49	auto:proven-replacement	
-value:c:FortressLogic.cpp@S@CTeleporter@F@Update#@spawned	value	value Update::spawned	CWwdSpriteObject *	0	4	src/Gruntz/FortressLogic.cpp	1	NULL=0	2	26ebcba652a2	pending	
+value:c:FortressLogic.cpp@S@CExitTrigger@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#@key	value	value SerializeDispatch::key	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	927bb8091433	keep	0 is no saved object
+value:c:FortressLogic.cpp@S@CFortressFlag@F@CFortressFlag#*$@S@CGameObject#@sel	value	value CFortressFlag::sel	CShadeTable *	0	1	src/Gruntz/FortressLogic.cpp	1		0	7682af69c7c1	keep	usingToy false, or IDX(TINT_GREEN)
+value:c:FortressLogic.cpp@S@CFortressFlag@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#@sel	value	value SerializeDispatch::sel	CShadeTable *	0	1	src/Gruntz/FortressLogic.cpp	1		0	ea4688596c26	keep	usingToy false, or IDX(TINT_GREEN)
+value:c:FortressLogic.cpp@S@CGruntCreationPoint@F@CGruntCreationPoint#*$@S@CGameObject#@sel	value	value CGruntCreationPoint::sel	CShadeTable *	0	1	src/Gruntz/FortressLogic.cpp	1		0	218ceee61ecf	keep	usingToy false, or IDX(TINT_GREEN)
+value:c:FortressLogic.cpp@S@CGruntCreationPoint@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#@sel	value	value SerializeDispatch::sel	CShadeTable *	0	1	src/Gruntz/FortressLogic.cpp	1	NULL=0	1	7ee39b7c3c9f	keep	usingToy false, or IDX(TINT_GREEN)
+value:c:FortressLogic.cpp@S@CGruntPuddle@F@Place#I#I#I#I#@shade	value	value Place::shade	CShadeTable *	0	1	src/Gruntz/FortressLogic.cpp	1		0	9b5f51716014	keep	usingToy false
+value:c:FortressLogic.cpp@S@CGruntPuddle@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#@sel	value	value SerializeDispatch::sel	CShadeTable *	0	1	src/Gruntz/FortressLogic.cpp	1	NULL=0	1	5112732bafa5	keep	usingToy false, or IDX(TINT_GREEN)
+value:c:FortressLogic.cpp@S@CSecretTeleporterTrigger@F@Idle#@spr	value	value Idle::spr	CWwdSpriteObject *	0	2	src/Gruntz/FortressLogic.cpp	1	NULL=0	2	4fb5562abf66	pending	
+value:c:FortressLogic.cpp@S@CTeleporter@F@Idle#@spawned	value	value Idle::spawned	CWwdSpriteObject *	0	4	src/Gruntz/FortressLogic.cpp	1	NULL=0	2	98f0d2b87301	pending	
 value:c:FortressLogic.cpp@S@CWarlord@F@CWarlord#*$@S@CGameObject#@cfg	value	value CWarlord::cfg	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	458a112ccd52	auto:local-zero-init	
-value:c:FortressLogic.cpp@S@CWarlord@F@CWarlord#*$@S@CGameObject#@sel	value	value CWarlord::sel	CShadeTable *	0	1	src/Gruntz/FortressLogic.cpp	1	NULL=0	1	d0beee9750f2	pending	
-value:c:FortressLogic.cpp@S@CWarlord@F@ResolveBattlecryAnimation#@cue/via:+[1]	value	value ResolveBattlecryAnimation::cue via +[1]	i32	1070	1	src/Gruntz/FortressLogic.cpp	1		0	ba7955ac8828	pending	
-value:c:FortressLogic.cpp@S@CWarlord@F@ResolveBattlecryAnimation#@idx	value	value ResolveBattlecryAnimation::idx	i32	0,2	2	src/Gruntz/FortressLogic.cpp	1		0	448c40c3acd3	pending	
-value:c:FortressLogic.cpp@S@CWarlord@F@ResolveIdleAnimation#@cue/via:+[1]	value	value ResolveIdleAnimation::cue via +[1]	i32	1073	1	src/Gruntz/FortressLogic.cpp	1		0	6852e31a6ca2	pending	
-value:c:FortressLogic.cpp@S@CWarlord@F@ResolveIdleAnimation#@idx	value	value ResolveIdleAnimation::idx	i32	1,3	2	src/Gruntz/FortressLogic.cpp	1		0	463c45a17542	pending	
-value:c:FortressLogic.cpp@S@CWarlord@F@ResolveJoyAnimation#@cue	value	value ResolveJoyAnimation::cue	i32	1077	1	src/Gruntz/FortressLogic.cpp	1		0	67bb6cb3a470	pending	
-value:c:FortressLogic.cpp@S@CWarlord@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#@sel	value	value SerializeDispatch::sel	CShadeTable *	0	1	src/Gruntz/FortressLogic.cpp	1	NULL=0	1	9448daeb9093	pending	
-value:c:FortressLogic.cpp@S@CWormhole@F@CWormhole#*$@S@CGameObject#@kind/via:UNARY_OPERATOR	value	value CWormhole::kind via UNARY_OPERATOR	i32	-1	1	src/Gruntz/FortressLogic.cpp	1		0	8eb5248edfdf	pending	
-value:c:FortressLogic.cpp@S@CWormhole@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#@kind/via:UNARY_OPERATOR	value	value SerializeDispatch::kind via UNARY_OPERATOR	i32	-1	1	src/Gruntz/FortressLogic.cpp	1		0	fb4b3349db6f	pending	
-value:c:FortressLogic.cpp@S@CWormhole@F@SpawnPartners#@tx	value	value SpawnPartners::tx	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	3a03bdf9281c	pending	
-value:c:FortressLogic.cpp@S@CWormhole@F@SpawnPartners#@ty	value	value SpawnPartners::ty	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	77acd26e2859	pending	
+value:c:FortressLogic.cpp@S@CWarlord@F@CWarlord#*$@S@CGameObject#@sel	value	value CWarlord::sel	CShadeTable *	0	1	src/Gruntz/FortressLogic.cpp	1	NULL=0	1	d0beee9750f2	keep	usingToy false, or IDX(TINT_GREEN)
+value:c:FortressLogic.cpp@S@CWarlord@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#@sel	value	value SerializeDispatch::sel	CShadeTable *	0	1	src/Gruntz/FortressLogic.cpp	1	NULL=0	1	9448daeb9093	keep	usingToy false, or IDX(TINT_GREEN)
+value:c:FortressLogic.cpp@S@CWarlord@F@SetBattleCry#@idx	value	value SetBattleCry::idx	i32	0,2	2	src/Gruntz/FortressLogic.cpp	1		0	512f6557f883	pending	
+value:c:FortressLogic.cpp@S@CWarlord@F@SetIdle#@cue/via:-[1]	value	value SetIdle::cue via -[1]	i32	1	1	src/Gruntz/FortressLogic.cpp	1		0	9c8dcbcb5a57	pending	
+value:c:FortressLogic.cpp@S@CWarlord@F@SetIdle#@idx	value	value SetIdle::idx	i32	1,3	2	src/Gruntz/FortressLogic.cpp	1		0	f57e1f43843e	pending	
+value:c:FortressLogic.cpp@S@CWormhole@F@CWormhole#*$@S@CGameObject#@kind/via:UNARY_OPERATOR	value	value CWormhole::kind via UNARY_OPERATOR	i32	-1	1	src/Gruntz/FortressLogic.cpp	1		0	8eb5248edfdf	keep	-1 in Smarts takes the entrance colour of the attributes
+value:c:FortressLogic.cpp@S@CWormhole@F@Idle#@teleporterX	value	value Idle::teleporterX	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	87da1b19192c	pending	
+value:c:FortressLogic.cpp@S@CWormhole@F@Idle#@teleporterY	value	value Idle::teleporterY	i32	0	1	src/Gruntz/FortressLogic.cpp	1		0	3d176c9e26d5	pending	
+value:c:FortressLogic.cpp@S@CWormhole@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#@kind/via:UNARY_OPERATOR	value	value SerializeDispatch::kind via UNARY_OPERATOR	i32	-1	1	src/Gruntz/FortressLogic.cpp	1		0	fb4b3349db6f	keep	-1 in Smarts takes the entrance colour of the attributes
 call:c:@S@CDirectDrawMgr@F@CreateOffscreenSurface#I#I#$@E@ColorDepth#I#I#:argument:1	call	call CDirectDrawMgr::CreateOffscreenSurface(i32, i32, ColorDepth, i32, i32):argument:1	i32	20,64	4	src/Gruntz/GameAssetNamespaces.cpp	2		0	c2bbd43386d9	pending	
 call:c:@S@CDirectDrawMgr@F@CreateOffscreenSurface#I#I#$@E@ColorDepth#I#I#:argument:2	call	call CDirectDrawMgr::CreateOffscreenSurface(i32, i32, ColorDepth, i32, i32):argument:2	i32	5,64	4	src/Gruntz/GameAssetNamespaces.cpp	2		0	c52507525581	pending	
 extent:c:GameAssetNamespaces.cpp@S@CState@F@LoadGameAssetNamespaces#*$@S@CGruntzMgr#I#I#@areaKey	extent	extent LoadGameAssetNamespaces::areaKey	char[32]	32	1	src/Gruntz/GameAssetNamespaces.cpp	1		0	64b5a2930a05	pending	
@@ -3618,7 +3591,7 @@ call:c:@F@memset:argument:3/via:*[1]	call	call memset(void *, int, size_t):argum
 call:c:@S@CByteArray@F@Add#c#:argument:1	call	call CByteArray::Add(BYTE):argument:1	BYTE	0,1,2,3,4,5,6,7,8	12	src/Gruntz/Grunt.cpp	2		0	5c4ec8233e58	pending	
 call:c:@S@CDDrawChildGroup@F@CreateSprite#I#I#I#I#*1C#I#:argument:1	call	call CDDrawChildGroup::CreateSprite(i32, i32, i32, i32, const char *, i32):argument:1	i32	0,1	25	src/Gruntz/Grunt.cpp	12		0	0df83c8c3cfd	pending	
 call:c:@S@CDDrawChildGroup@F@CreateSprite#I#I#I#I#*1C#I#:argument:3/via:-[1]	call	call CDDrawChildGroup::CreateSprite(i32, i32, i32, i32, const char *, i32):argument:3 via -[1]	i32	25,32,38	5	src/Gruntz/Grunt.cpp	1		0	2270b0030c8a	pending	
-call:c:@S@CGameObject@F@SetSmarts#I#:argument:1	call	call CGameObject::SetSmarts(i32):argument:1	i32	0,2	8	src/Gruntz/Grunt.cpp	4	CARDINAL_EAST=2;PICKUP_BOOMERANG=2	61	4af7bea22fb7	pending	
+call:c:@S@CGameObject@F@SetSmarts#I#:argument:1	call	call CGameObject::SetSmarts(i32):argument:1	i32	0,2	7	src/Gruntz/Grunt.cpp	4	CARDINAL_EAST=2;PICKUP_BOOMERANG=2;TELEPORTER_SECRET=2	62	2941759adf58	pending	
 call:c:@S@CGrunt@F@ApplyPickup#$@E@PickupType#I#I#I#:argument:4	call	call CGrunt::ApplyPickup(PickupType, i32, i32, i32):argument:4	i32	0,1	13	src/Gruntz/Grunt.cpp	8		0	ae48da1c6eb0	pending	
 call:c:@S@CGrunt@F@BuildImageSetNames#I#I#:argument:1	call	call CGrunt::BuildImageSetNames(i32, i32):argument:1	i32	0	3	src/Gruntz/Grunt.cpp	1		0	42200e259391	pending	
 call:c:@S@CGrunt@F@BuildImageSetNames#I#I#:argument:2	call	call CGrunt::BuildImageSetNames(i32, i32):argument:2	i32	0	3	src/Gruntz/Grunt.cpp	1		0	101387665a06	pending	
@@ -3876,7 +3849,7 @@ value:c:GruntArrivalUpdate.cpp@S@CGrunt@F@StepGauntletGruntBehavior#@attacked	va
 value:c:GruntArrivalUpdate.cpp@S@CGrunt@F@StepGauntletGruntBehavior#@routeLength	value	value StepGauntletGruntBehavior::routeLength	i32	0	1	src/Gruntz/GruntArrivalUpdate.cpp	1		0	2706f7abc1a6	auto:zero-count-compare	
 call:c:@F@Max<#I>#I#I#:argument:1	call	call Max<>(int, int):argument:1	int	0	1	src/Gruntz/GruntBehavior.cpp	1		0	50e8ae66de85	arithmetic	lower bound of health
 call:c:@S@CGameObject@F@SetDamage#I#:argument:1	call	call CGameObject::SetDamage(i32):argument:1	i32	0	1	src/Gruntz/GruntBehavior.cpp	1		0	97dd04846b58	keep	a planted time bomb starts without damage
-call:c:@S@CGameObject@F@SetSortKey#I#:argument:1/via:+[1]	call	call CGameObject::SetSortKey(i32):argument:1 via +[1]	i32	100000,100033,800000	11	src/Gruntz/GruntBehavior.cpp	2		0	857f4a34309f	pending	
+call:c:@S@CGameObject@F@SetSortKey#I#:argument:1/via:+[1]	call	call CGameObject::SetSortKey(i32):argument:1 via +[1]	i32	100000,100033,800000	14	src/Gruntz/GruntBehavior.cpp	4		0	857f4a34309f	pending	
 call:c:@S@CGameObject@F@SetSortKey#I#:argument:1/via:UNARY_OPERATOR	call	call CGameObject::SetSortKey(i32):argument:1 via UNARY_OPERATOR	i32	-1	3	src/Gruntz/GruntBehavior.cpp	1		0	3c91bdffcf4a	pending	
 call:c:@S@CGrunt@F@ApplyPickup#$@E@PickupType#I#I#I#:argument:3	call	call CGrunt::ApplyPickup(PickupType, i32, i32, i32):argument:3	i32	0	16	src/Gruntz/GruntBehavior.cpp	8		0	adba95fe36af	keep	scroll spell, 0 where the pickup is no scroll
 call:c:@S@CString@F@GetBuffer#I#:argument:1	call	call CString::GetBuffer(int):argument:1	int	0,256	28	src/Gruntz/GruntBehavior.cpp	4		0	09bbcc958abf	keep	CString::GetBuffer minimum length
@@ -3884,7 +3857,7 @@ call:c:@S@CTriggerMgr@F@SpawnExplosion#I#I#I#I#:argument:3/via:UNARY_OPERATOR	ca
 call:c:@S@CTriggerMgr@F@SpawnExplosion#I#I#I#I#:argument:4	call	call CTriggerMgr::SpawnExplosion(i32, i32, i32, i32):argument:4	i32	0,1,2	4	src/Gruntz/GruntBehavior.cpp	4		0	39feb80e373a	keep	number of the GAME_EXPLOSION%d animation, 0 draws one
 call:c:@S@CTriggerMgr@F@SpawnPuddle#I#I#I#I#I#I#:argument:6	call	call CTriggerMgr::SpawnPuddle(i32, i32, i32, i32, b32, i32):argument:6	i32	25	2	src/Gruntz/GruntBehavior.cpp	2		0	eaa32a944e79	keep	goo points of one grunt
 call:c:@S@CTriggerMgr@F@StartUnitDeath#I#I#$@E@GruntDeathType#I#:argument:4/via:UNARY_OPERATOR	call	call CTriggerMgr::StartUnitDeath(i32, i32, GruntDeathType, i32):argument:4 via UNARY_OPERATOR	i32	-1	20	src/Gruntz/GruntBehavior.cpp	7		0	a5b894eeaf95	pending	
-call:c:@S@ClockInterval@F@Start#i#:argument:1	call	call ClockInterval::Start(u32):argument:1	u32	33,50,250,500,1000,4000,5000,8000,15000,30000	13	src/Gruntz/GruntBehavior.cpp	9	MESSAGE_BLINK_INTERVAL_MS=500;INTRO_MUSIC_DURATION_MS=8000;CURSE_DURATION_MS=30000	5	37efe6ce0372	keep	durations in milliseconds; the default is the attribute key's own
+call:c:@S@ClockInterval@F@Start#i#:argument:1	call	call ClockInterval::Start(u32):argument:1	u32	33,50,250,500,1000,4000,5000,8000,15000,30000	15	src/Gruntz/GruntBehavior.cpp	10	MESSAGE_BLINK_INTERVAL_MS=500;INTRO_MUSIC_DURATION_MS=8000;CURSE_DURATION_MS=30000	5	37efe6ce0372	keep	durations in milliseconds; the default is the attribute key's own
 call:c:@S@ClockInterval@F@Start#i#:argument:1/via:+[0]	call	call ClockInterval::Start(u32):argument:1 via +[0]	u32	30000	1	src/Gruntz/GruntBehavior.cpp	1		0	2e62b4d63230	keep	durations in milliseconds; the default is the attribute key's own
 call:c:@S@ClockInterval@F@Start#i#:argument:1/via:>>[1]	call	call ClockInterval::Start(u32):argument:1 via >>[1]	u32	1	1	src/Gruntz/GruntBehavior.cpp	1		0	9a77fc0f5d02	arithmetic	half of the toy time
 call:c:GameRand.h@F@RandRange#I#I#:argument:1	call	call RandRange(i32, i32):argument:1	i32	0	2	src/Gruntz/GruntBehavior.cpp	2		0	6edaff272b73	keep	percent rolls and millisecond bounds of the walk voice
@@ -5565,6 +5538,7 @@ call:c:@S@CDDrawChildGroup@F@UpdateObjects#I#:argument:1	call	call CDDrawChildGr
 call:c:@S@CGameText@F@DrawMessages#I#*$@S@HDC__#*$@S@tagRECT#i#:argument:1	call	call CGameText::DrawMessages(i32, HDC, RECT *, UINT):argument:1	i32	8	1	src/Gruntz/Play.cpp	1		0	c00b3922a14d	pending	
 call:c:@S@CGameText@F@DrawMessages#I#*$@S@HDC__#*$@S@tagRECT#i#:argument:4	call	call CGameText::DrawMessages(i32, HDC, RECT *, UINT):argument:4	UINT	16	1	src/Gruntz/Play.cpp	1		0	4a989ac4b8fe	pending	
 call:c:@S@CGameWnd@F@DiscardMessages#i#I#:argument:2	call	call CGameWnd::DiscardMessages(u32, i32):argument:2	i32	64	13	src/Gruntz/Play.cpp	4		0	a2e23742d372	pending	
+call:c:@S@CGruntPaletteTable@F@GetShadeTable#I#I#:argument:1	call	call CGruntPaletteTable::GetShadeTable(i32, i32):argument:1	i32	1	5	src/Gruntz/Play.cpp	3	TINT_GREEN=1	1	ca259c899bf7	named	IDX(TINT_GREEN), the fallback shade
 call:c:@S@CGruntzCmdMgr@F@EnqueuePlaceGruntAtScreenPoint#I#I#I#I#I#:argument:5	call	call CGruntzCmdMgr::EnqueuePlaceGruntAtScreenPoint(b32, i32, i32, i32, i32):argument:5	i32	0	1	src/Gruntz/Play.cpp	1		0	28ad152d2445	pending	
 call:c:@S@CGruntzCmdMgr@F@EnqueueSingle#I#C#C#C#S#S#C#C#:argument:3	call	call CGruntzCmdMgr::EnqueueSingle(b32, char, char, char, i16, i16, char, char):argument:3	char	0	4	src/Gruntz/Play.cpp	2		0	f905d0391640	pending	
 call:c:@S@CGruntzCmdMgr@F@EnqueueSingle#I#C#C#C#S#S#C#C#:argument:5	call	call CGruntzCmdMgr::EnqueueSingle(b32, char, char, char, i16, i16, char, char):argument:5	i16	0	5	src/Gruntz/Play.cpp	3		0	1ba40b5d2098	pending	
@@ -5615,9 +5589,9 @@ call:c:@S@CTriggerMgr@F@SpawnPuddle#I#I#I#I#I#I#:argument:3	call	call CTriggerMg
 call:c:@S@CTriggerMgr@F@SpawnPuddle#I#I#I#I#I#I#:argument:4	call	call CTriggerMgr::SpawnPuddle(i32, i32, i32, i32, b32, i32):argument:4	i32	0	1	src/Gruntz/Play.cpp	1		0	436a0fe12ead	pending	
 call:c:@S@CUniformTileImageSet@F@GetCollisionAt#I#I#:argument:1	call	call CUniformTileImageSet::GetCollisionAt(i32, i32):argument:1	i32	0	4	src/Gruntz/Play.cpp	1		0	f4230cd72fba	pending	
 call:c:@S@CUniformTileImageSet@F@GetCollisionAt#I#I#:argument:2	call	call CUniformTileImageSet::GetCollisionAt(i32, i32):argument:2	i32	0	4	src/Gruntz/Play.cpp	1		0	b613c81b14c7	pending	
-call:c:@S@CVoiceManager@F@PlayVoice#*$@S@CGrunt#I#I#I#I#I#:argument:2	call	call CVoiceManager::PlayVoice(CGrunt *, i32, i32, i32, i32, i32):argument:2	i32	800,801,802,803,804,805,820,821,830,832,870,880,+6	37	src/Gruntz/Play.cpp	8	VOICE_ENEMYDETECT=870	19	509b489d2a80	pending	
+call:c:@S@CVoiceManager@F@PlayVoice#*$@S@CGrunt#I#I#I#I#I#:argument:2	call	call CVoiceManager::PlayVoice(CGrunt *, i32, i32, i32, i32, i32):argument:2	i32	800,801,802,803,804,805,820,821,830,832,870,880,+5	36	src/Gruntz/Play.cpp	7	VOICE_ENEMYDETECT=870	20	03b6158b07a6	pending	
 call:c:@S@CVoiceManager@F@PlayVoice#*$@S@CGrunt#I#I#I#I#I#:argument:3/via:UNARY_OPERATOR	call	call CVoiceManager::PlayVoice(CGrunt *, i32, i32, i32, i32, i32):argument:3 via UNARY_OPERATOR	i32	-1	34	src/Gruntz/Play.cpp	7		0	a91bbc6f9067	pending	
-call:c:@S@CVoiceManager@F@PlayVoice#*$@S@CGrunt#I#I#I#I#I#:argument:4	call	call CVoiceManager::PlayVoice(CGrunt *, i32, i32, i32, i32, i32):argument:4	i32	0,1	33	src/Gruntz/Play.cpp	8		0	d68e1b32e6d8	pending	
+call:c:@S@CVoiceManager@F@PlayVoice#*$@S@CGrunt#I#I#I#I#I#:argument:4	call	call CVoiceManager::PlayVoice(CGrunt *, i32, i32, i32, i32, i32):argument:4	i32	0,1	32	src/Gruntz/Play.cpp	7		0	d68e1b32e6d8	pending	
 call:c:@S@CVoiceManager@F@PlayVoice#*$@S@CGrunt#I#I#I#I#I#:argument:5/via:UNARY_OPERATOR	call	call CVoiceManager::PlayVoice(CGrunt *, i32, i32, i32, i32, i32):argument:5 via UNARY_OPERATOR	i32	-1	37	src/Gruntz/Play.cpp	9		0	a5e2a193479f	pending	
 call:c:@S@CVoiceManager@F@PlayVoice#*$@S@CGrunt#I#I#I#I#I#:argument:6/via:UNARY_OPERATOR	call	call CVoiceManager::PlayVoice(CGrunt *, i32, i32, i32, i32, i32):argument:6 via UNARY_OPERATOR	i32	-1	37	src/Gruntz/Play.cpp	9		0	48cddaf1181a	pending	
 extent:c:@g_customLevelText	extent	extent g_customLevelText	char[512]	512	1	src/Gruntz/Play.cpp	1		0	7ca8970d8cfb	pending	
@@ -6910,25 +6884,22 @@ value:c:VideoConfig.cpp@F@ReadMenuOptionsDialog#*$@S@HWND__#@resIndex	value	valu
 value:c:VideoConfig.cpp@F@ReadMenuOptionsDialog#*$@S@HWND__#@sv	value	value ReadMenuOptionsDialog::sv	i32	1142	1	src/Gruntz/VideoConfig.cpp	1		0	3e5abd5fea8b	pending	
 value:c:VideoConfig.cpp@F@ScrollDialog#*$@S@HWND__#S0_#I#I#@pos/via:+=	value	value ScrollDialog::pos via +=	i32	10	1	src/Gruntz/VideoConfig.cpp	1		0	8727b44d8879	pending	
 value:c:VideoConfig.cpp@F@ScrollDialog#*$@S@HWND__#S0_#I#I#@pos/via:-=	value	value ScrollDialog::pos via -=	i32	10	1	src/Gruntz/VideoConfig.cpp	1		0	a68564c05b6e	pending	
-call:c:@S@CAniAdvanceCursor@F@RestartAnimation#I#:argument:1	call	call CAniAdvanceCursor::RestartAnimation(i32):argument:1	i32	1	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	a53f52010cc3	pending	
-return:c:@F@GameIconFlashEffect#*$@S@CGameObject#	return	return GameIconFlashEffect(CGameObject *)	i32	1	3	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	4f16eee706cc	pending	
-return:c:@S@CAniCycle@F@AdvanceAnim#	return	return CAniCycle::AdvanceAnim()	i32	0	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	12450789daa3	pending	
-return:c:@S@CBehindCandyAni@F@AdvanceAnim#	return	return CBehindCandyAni::AdvanceAnim()	i32	0	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	545d9309e819	pending	
-return:c:@S@CEyeCandyAni@F@AdvanceAnim#	return	return CEyeCandyAni::AdvanceAnim()	i32	0	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	254eedb3cd15	pending	
-return:c:@S@CFrontCandyAni@F@AdvanceAnim#	return	return CFrontCandyAni::AdvanceAnim()	i32	0	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	a6e15d10b0e0	pending	
-return:c:@S@CMenuSparkle@F@AdvanceAnim#	return	return CMenuSparkle::AdvanceAnim()	i32	0	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	ebcb3d7e9d7e	pending	
-return:c:@S@CMenuSparkle@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	return	return CMenuSparkle::SerializeDispatch(CFileMemBase *, SerialMode, LogicTypeId, CGameObject *)	i32	0,1	4	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	b84563b79269	pending	
-return:c:@S@CSimpleAnimation@F@AdvanceAnim#	return	return CSimpleAnimation::AdvanceAnim()	i32	0	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	11d65aab82bc	pending	
-return:c:@S@CSingleAnimation@F@AdvanceAnim#	return	return CSingleAnimation::AdvanceAnim()	i32	0	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	6ac3ce032320	pending	
-return:c:@S@CSingleFrameMessage@F@AdvanceAnim#	return	return CSingleFrameMessage::AdvanceAnim()	i32	0	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	dd09df9909c1	pending	
-value:c:@S@CGameObject@F@GetSortKey#1	value	value CGameObject::GetSortKey()	i32 &	0	2	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	5f72e7b0d8b0	pending	
-value:c:@S@CLogicRecord@FI@m_sparkleDelay	value	value CLogicRecord::m_sparkleDelay	i32	0	2	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	73686296a708	pending	
-value:c:@S@tagSIZE@FI@cx/via:/[1]	value	value tagSIZE::cx via /[1]	LONG	2	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	5f713bef49ca	pending	
-value:c:@S@tagSIZE@FI@cy/via:/[1]	value	value tagSIZE::cy via /[1]	LONG	2	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	999fe44e7f40	pending	
-value:c:@g_menuSparkleHi	value	value g_menuSparkleHi	i32	5000	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	1df510d8089f	auto:named-definition	
-value:c:@g_menuSparkleLo	value	value g_menuSparkleLo	i32	1000	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	34c80ff2df90	auto:named-definition	
-value:c:VisualAndMarkerLogic.cpp@S@CEyeCandy@F@CEyeCandy#*$@S@CGameObject#@v/via:+[1]	value	value CEyeCandy::v via +[1]	i32	100000	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	1c3b45beb998	pending	
-value:c:VisualAndMarkerLogic.cpp@S@CEyeCandyAni@F@CEyeCandyAni#*$@S@CGameObject#@v/via:+[1]	value	value CEyeCandyAni::v via +[1]	i32	100000	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	7bf6d05ee059	pending	
+call:c:@S@CAniAdvanceCursor@F@RestartAnimation#I#:argument:1	call	call CAniAdvanceCursor::RestartAnimation(i32):argument:1	i32	1	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	a53f52010cc3	keep	from the first frame
+return:c:@F@GameIconFlashEffect#*$@S@CGameObject#	return	return GameIconFlashEffect(CGameObject *)	i32	1	3	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	4f16eee706cc	keep	a dispatcher returns 1
+return:c:@S@CAniCycle@F@AdvanceAnim#	return	return CAniCycle::AdvanceAnim()	i32	0	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	12450789daa3	keep	a state handler returns 0 and nothing reads it
+return:c:@S@CBehindCandyAni@F@AdvanceAnim#	return	return CBehindCandyAni::AdvanceAnim()	i32	0	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	545d9309e819	keep	a state handler returns 0 and nothing reads it
+return:c:@S@CEyeCandyAni@F@AdvanceAnim#	return	return CEyeCandyAni::AdvanceAnim()	i32	0	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	254eedb3cd15	keep	a state handler returns 0 and nothing reads it
+return:c:@S@CFrontCandyAni@F@AdvanceAnim#	return	return CFrontCandyAni::AdvanceAnim()	i32	0	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	a6e15d10b0e0	keep	a state handler returns 0 and nothing reads it
+return:c:@S@CMenuSparkle@F@AdvanceAnim#	return	return CMenuSparkle::AdvanceAnim()	i32	0	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	ebcb3d7e9d7e	keep	a state handler returns 0 and nothing reads it
+return:c:@S@CSimpleAnimation@F@AdvanceAnim#	return	return CSimpleAnimation::AdvanceAnim()	i32	0	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	11d65aab82bc	keep	a state handler returns 0 and nothing reads it
+return:c:@S@CSingleAnimation@F@AdvanceAnim#	return	return CSingleAnimation::AdvanceAnim()	i32	0	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	6ac3ce032320	keep	a state handler returns 0 and nothing reads it
+return:c:@S@CSingleFrameMessage@F@AdvanceAnim#	return	return CSingleFrameMessage::AdvanceAnim()	i32	0	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	dd09df9909c1	keep	a state handler returns 0 and nothing reads it
+value:c:@S@CGameObject@F@GetSortKey#1	value	value CGameObject::GetSortKey()	i32 &	0	2	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	5f72e7b0d8b0	keep	the level gave no sort key
+value:c:@S@CLogicRecord@FI@m_sparkleDelay	value	value CLogicRecord::m_sparkleDelay	i32	0	2	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	73686296a708	keep	delay run out
+value:c:@S@tagSIZE@FI@cx/via:/[1]	value	value tagSIZE::cx via /[1]	LONG	2	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	5f713bef49ca	arithmetic	half of the view
+value:c:@S@tagSIZE@FI@cy/via:/[1]	value	value tagSIZE::cy via /[1]	LONG	2	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	999fe44e7f40	arithmetic	half of the view
+value:c:VisualAndMarkerLogic.cpp@s_maxSparkleDelayMs	value	value s_maxSparkleDelayMs	i32	5000	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	6e680a01b129	auto:named-definition	
+value:c:VisualAndMarkerLogic.cpp@s_minSparkleDelayMs	value	value s_minSparkleDelayMs	i32	1000	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	a341f4933977	auto:named-definition	
 call:c:@S@CButeMgr@F@GetInt#*1C#S0_#I#:argument:3/via:UNARY_OPERATOR	call	call CButeMgr::GetInt(const char *, const char *, int):argument:3 via UNARY_OPERATOR	int	-1	2	src/Gruntz/VoiceManager.cpp	1		0	05745f5aa529	pending	
 call:c:@S@CPtrArray@F@SetAtGrow#I#*v#:argument:1	call	call CPtrArray::SetAtGrow(int, void *):argument:1	int	0	1	src/Gruntz/VoiceManager.cpp	1		0	3da0d25d452c	pending	
 call:c:@S@CResourceNameList@F@AddEntry#$@S@CString#I#:argument:2	call	call CResourceNameList::AddEntry(CString, i32):argument:2	i32	0	1	src/Gruntz/VoiceManager.cpp	1		0	d8d061110538	pending	

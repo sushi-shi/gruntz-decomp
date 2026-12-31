@@ -1,3 +1,0 @@
-rva	unit	function	lost_max	cur	cause
-0x041aa0	fortresslogic	?Idle@CTeleporter@@QAEHXZ	100.0000	98.9103	edited: Expired(), no manager local, no casts, retail's name Idle; it compiled at 98.9103 before the lane and does so now; register of one addition near the end
-0x075e90	terraintileloader	?HandleToolAnimationCue@CTriggerMgr@@QAEHHHHHW4PickupType@@W4AnimationEventCode@@@Z	88.4970	87.8625	edited: the puddle key is written as the literal it is; the code is the same and it compiled at 87.8625 before the lane
