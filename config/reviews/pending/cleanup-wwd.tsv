@@ -1,0 +1,936 @@
+list	key	verdict	note
+globals	0x002bf674	move	no reader or writer in WwdGameObject.cpp; all 116 references are the CUserLogic constructor path (RegisterLogicTypesOnce) and CUserLogic save/load, which streams it with the members; address 0x2bf674 lies between ButeMgr g_typeColl and CButeMgr::ScanTok()::Pos, outside the Wwd band: owner is CUserLogic (class static), move to its file
+globals	0x0021ab14	ok	next object id, starts at 1 (0 = no id); read by AttachToOwner (header inline) and CGameWorld save/load; one definition, one header
+globals	0x0021ab20	move	defined here but never read or written in WwdObjMgr.cpp; writers CGruntzMgr, readers SoundCue (DDrawSubMgr.cpp) and Gruntz/SoundCueInline.h; declared in Gruntz/SoundState.h; an animation-registry string sits between g_wwdObjIdCounter and it, so the address does not prove this unit: settle the owner with the DDrawSubMgr lane
+globals	0x0021ab24	move	as g_soundEnabled: written by DDrawSubMgr.cpp (VOLUME_PCT_MAX) and CGruntzMgr, read by SoundCue and CAniAdvanceCursor::Advance; initial 100 is VOLUME_PCT_MAX of Dsndmgr/VolumeScale.h
+globals	0x002bf390	ok	function static CObArray with its $E initialiser pinned; bss order fits; only UpdateObjects uses it
+globals	0x002bf3a8	ok	function static CObArray with its $E initialiser pinned; bss order fits; only UpdateObjects uses it
+globals	0x00253c6c	ok	CGameApp instance counter (constructor ++, destructor --, InitInstance refuses a second); definition order fits; candidate class static of CGameApp, Claw and Get Medieval hold the same code
+globals	0x00253c70	retype	holds timeGetTime(); every reader casts to u32 (GameApp.cpp, LevelPreview.cpp, SplashState.cpp): DWORD/u32, cross-file because Gruntz files read it
+globals	0x00253c74	retype	difference of two timeGetTime() values, read as u32 everywhere: DWORD/u32 (cross-file)
+globals	0x00253c78	retype	timeGetTime() of the last paced frame, compared as u32: DWORD/u32; used only in GameApp.cpp so it can also become file static if no other object refers to it
+globals	0x00253c7c	retype	unsigned countdown in PerFrameTick (compared and subtracted as u32): DWORD/u32 (cross-file, GruntzMgr reads the pair)
+globals	0x00253c80	ok	reload value of the periodic timer, written by CGameMgr::Run and CGruntzMgr; name fits both
+globals	0x00253c68	ok	the one CGameWnd the window procedure dispatches to; set in CreateAndShow, cleared in Destroy and the destructor; candidate class static of CGameWnd
+constants	call:c:@S@CWwdSpatialMgr@F@SetActiveCenter#I#I#:argument:1/via:UNARY_OPERATOR	keep	-22222: an impossible centre, so the first ActivateAt never takes its "centre unchanged" return; one site, the literal is the sentinel
+constants	call:c:@S@CWwdSpatialMgr@F@SetActiveCenter#I#I#:argument:2/via:UNARY_OPERATOR	keep	-22222: an impossible centre, so the first ActivateAt never takes its "centre unchanged" return; one site, the literal is the sentinel
+constants	index:c:GameLevelMove.cpp@S@CWwdSpatialMgr@F@Init#*$@S@CDDrawChildGroup#*$@S@tagRECT#*I#S4_#S4_#S4_#S4_#S4_#@defaultGridCellSize	count/size	[0] and [1] of a width/height pair passed as i32*; proposal: the six pair arguments are SIZE/CSize (declaration in this lane, callers in CGameLevel)
+constants	index:c:GameLevelMove.cpp@S@CWwdSpatialMgr@F@Init#*$@S@CDDrawChildGroup#*$@S@tagRECT#*I#S4_#S4_#S4_#S4_#S4_#@defaultRegionSize	count/size	[0] and [1] of a width/height pair passed as i32*; proposal: the six pair arguments are SIZE/CSize (declaration in this lane, callers in CGameLevel)
+constants	index:c:GameLevelMove.cpp@S@CWwdSpatialMgr@F@Init#*$@S@CDDrawChildGroup#*$@S@tagRECT#*I#S4_#S4_#S4_#S4_#S4_#@largeGridCellSize	count/size	[0] and [1] of a width/height pair passed as i32*; proposal: the six pair arguments are SIZE/CSize (declaration in this lane, callers in CGameLevel)
+constants	index:c:GameLevelMove.cpp@S@CWwdSpatialMgr@F@Init#*$@S@CDDrawChildGroup#*$@S@tagRECT#*I#S4_#S4_#S4_#S4_#S4_#@largeRegionSize	count/size	[0] and [1] of a width/height pair passed as i32*; proposal: the six pair arguments are SIZE/CSize (declaration in this lane, callers in CGameLevel)
+constants	index:c:GameLevelMove.cpp@S@CWwdSpatialMgr@F@Init#*$@S@CDDrawChildGroup#*$@S@tagRECT#*I#S4_#S4_#S4_#S4_#S4_#@smallGridCellSize	count/size	[0] and [1] of a width/height pair passed as i32*; proposal: the six pair arguments are SIZE/CSize (declaration in this lane, callers in CGameLevel)
+constants	index:c:GameLevelMove.cpp@S@CWwdSpatialMgr@F@Init#*$@S@CDDrawChildGroup#*$@S@tagRECT#*I#S4_#S4_#S4_#S4_#S4_#@smallRegionSize	count/size	[0] and [1] of a width/height pair passed as i32*; proposal: the six pair arguments are SIZE/CSize (declaration in this lane, callers in CGameLevel)
+constants	return:c:@S@CGameLevel@F@BroadPhase#*$@S@CGameObject#I#I#	keep	boolean success result written 0/1; the declaration is in Gruntz/GameLevel.h (other lane): proposal BOOL with TRUE/FALSE
+constants	return:c:@S@CWwdSpatialMgr@F@Init#*$@S@CDDrawChildGroup#*$@S@tagRECT#*I#S4_#S4_#S4_#S4_#S4_#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	value:c:@S@CGameLevel@F@BroadPhase#*$@S@CGameObject#I#I#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:GameLevelMove.cpp@S@CGameLevel@F@BroadPhase#*$@S@CGameObject#I#I#@fire	keep	boolean local: result of the collision logic, TRUE when the mover has none; BroadPhase is declared in Gruntz/GameLevel.h
+constants	call:c:@S@CAnimationSequence@F@AtChecked#I#1:argument:1	count/size	record index 0 or 1 (first, second record of the sequence)
+constants	call:c:@S@CAnimationSequence@F@RecordAt#I#1:argument:1	count/size	record index 0 (first record)
+constants	call:c:@S@CGameObject@F@Setup#I#I#I#*$@S@CLogicRecord#:argument:1	keep	x and y of an object without a position (CWwdDeferredObject::SetupDeferred): plain origin
+constants	call:c:@S@CGameObject@F@Setup#I#I#I#*$@S@CLogicRecord#:argument:2	keep	x and y of an object without a position (CWwdDeferredObject::SetupDeferred): plain origin
+constants	call:c:@S@SoundCue@F@PlaySpatialized#I#I#I#I#:argument:2	keep	three trailing arguments of SoundCue::PlaySpatialized, all 0 at every site of the tree; their meaning belongs to the SoundCue lane
+constants	call:c:@S@SoundCue@F@PlaySpatialized#I#I#I#I#:argument:3	keep	three trailing arguments of SoundCue::PlaySpatialized, all 0 at every site of the tree; their meaning belongs to the SoundCue lane
+constants	call:c:@S@SoundCue@F@PlaySpatialized#I#I#I#I#:argument:4	keep	three trailing arguments of SoundCue::PlaySpatialized, all 0 at every site of the tree; their meaning belongs to the SoundCue lane
+constants	operand(&):c:WwdFactoryObject.cpp@S@CAniAdvanceCursor@F@Advance#i#@loopModeWord	keep	low-word mask of the packed loop mode; WWDLOOP_INVALID has the same value but is an enumerator, not the mask
+constants	return:c:@S@CAniAdvanceCursor@F@Advance#i#/via:UNARY_OPERATOR	named	now IDX(ANIM_EVENT_NO_ANIMATION), the enumerator readers of Advance already test
+constants	return:c:@S@CAniAdvanceCursor@F@Deserialize#*$@S@CFileMemBase#	keep	boolean success result written 0/1; the declaration is in Gruntz/AniAdvanceCursor.h (other lane): proposal BOOL with TRUE/FALSE
+constants	return:c:@S@CAniAdvanceCursor@F@Serialize#*$@S@CFileMemBase#	keep	boolean success result written 0/1; the declaration is in Gruntz/AniAdvanceCursor.h (other lane): proposal BOOL with TRUE/FALSE
+constants	return:c:@S@CAniAdvanceCursor@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	keep	boolean success result written 0/1; the declaration is in Gruntz/AniAdvanceCursor.h (other lane): proposal BOOL with TRUE/FALSE
+constants	return:c:@S@CGameObject@F@IsLoaded#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CLogicRecord@F@Consume#I#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/LogicRecord.h (other lane): proposal BOOL with TRUE/FALSE
+constants	return:c:@S@CWwdDeferredObject@F@IsLoaded#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CWwdDotObject@F@IsLoaded#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	value:c:@S@CAniAdvanceCursor@F@Deserialize#*$@S@CFileMemBase#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:@S@CAniAdvanceCursor@F@Serialize#*$@S@CFileMemBase#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:@S@CAniAdvanceCursor@FI@m_consumeEvents	keep	byte flag tested against 0; field declared in Gruntz/AniAdvanceCursor.h
+constants	value:c:@S@CAniAdvanceCursor@FI@m_currentEventCode	enum:AnimationEventCode	0 is ANIM_EVENT_NONE; field is i32 in Gruntz/AniAdvanceCursor.h (other lane): proposal retype, then name the two stores
+constants	value:c:@S@CAniAdvanceCursor@FI@m_pendingEventCode	enum:AnimationEventCode	0 is ANIM_EVENT_NONE; field is i32 in Gruntz/AniAdvanceCursor.h (other lane): proposal retype, then name the two stores
+constants	value:c:@S@CAniAdvanceCursor@FI@m_recordDurationRemaining	count/size	milliseconds or frames left; 0 = expired
+constants	value:c:@S@CAniAdvanceCursor@FI@m_recordDurationRemaining/via:-=	arithmetic	one frame off the remaining duration in frame-count mode
+constants	value:c:@S@CAniAdvanceCursor@FI@m_recordIndex	count/size	record index
+constants	value:c:@S@CAniAdvanceCursor@FI@m_recordIndex/via:+[1]	arithmetic	next record
+constants	value:c:@S@CLogicRecord@FI@m_timeDelay	count/size	milliseconds; 0 = no delay left
+constants	value:c:@S@CWwdSpriteObject@FI@m_frameIndex/via:+[1]	arithmetic	next frame
+constants	value:c:@S@CWwdSpriteObject@FI@m_frameIndex/via:-[1]	arithmetic	previous frame
+constants	value:c:WwdFactoryObject.cpp@S@CAniAdvanceCursor@F@RestartAnimation#I#@resetElapsedTime	keep	boolean parameter tested against 0; declared i32 in Gruntz/AniAdvanceCursor.h: proposal BOOL
+constants	call:c:@S@CImage@F@LoadDispatch#*$@S@PidHeader#$@E@FileImageFormat#i#I#:argument:4	keep	fourth argument 1 at the only site; parameter belongs to CImage (Image lane)
+constants	call:c:@S@CImageSet@F@InsertFrame#*$@S@CRezItm#I#I#:argument:3	keep	mode 1 passed on to CImage::Resolve; parameter meaning belongs to the Image lane
+constants	call:c:@S@CImageSet@F@ReloadFrame#*$@S@CRezItm#I#I#:argument:3	keep	flag 1 passed on to CImage::Reload; parameter meaning belongs to the Image lane
+constants	call:c:@S@CLogicRecord@F@Init#*FI(#*$@S@CGameObject)#I#:argument:2	keep	flags 0 = no LogicRecordFlags for hit, attack and bump records; parameter is i32 in DDrawMgr/LogicRecord.h
+constants	extent:c:WwdGameObject.cpp@S@CWwdSpriteObject@F@ReadSpriteState#*$@S@CFileMemBase#@name	count/size	256-byte name buffer; only SERIAL_NAME_LEN (128) bytes of it are streamed
+constants	extent:c:WwdGameObject.cpp@S@CWwdSpriteObject@F@WriteSpriteState#*$@S@CFileMemBase#@tmp	count/size	256-byte name buffer; only SERIAL_NAME_LEN (128) bytes of it are streamed
+constants	nodest:WwdGameObject.cpp:BuildFramesFromArchive(CRezDir *):trivial-function-literal	keep	string terminator test (*p != 0) while skipping to the first digit of a frame name
+constants	nodest:WwdGameObject.cpp:ReloadFramesFromArchive(CRezDir *):trivial-function-literal	keep	string terminator test (*p != 0) while skipping to the first digit of a frame name
+constants	return:c:@S@CGameObject@F@EnsureAttackLogic#*$@S@CLogicRecord#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameObject@F@EnsureBumpLogic#*$@S@CLogicRecord#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameObject@F@EnsureHitLogic#*$@S@CLogicRecord#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameObject@F@PrepareSave#*$@S@CFileMemBase#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameObject@F@ResolveLinkedObject#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameObject@F@Serialize#*$@S@CFileMemBase#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameObject@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameObject@F@SerializeObjectState#*$@S@CFileMemBase#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameObject@F@Setup#I#I#I#*$@S@CLogicRecord#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameObject@F@WriteSnapshot#*$@S@CFileMemBase#$@E@LogicTypeId#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CImageSet@F@FindFrame#*$@S@CImage#*C#*I#	keep	boolean success result written 0/1; the declaration is in Image/ImageSet.h (other lane): proposal BOOL with TRUE/FALSE
+constants	return:c:@S@CImageSet@F@GetFirstFrameLightLevel#	keep	returns 1 when the first frame is missing and 0 when it has no shade blitter, as retail does; dead code, not a boolean
+constants	return:c:@S@CImageSet@F@ReloadFrame#*$@S@CRezItm#I#I#	keep	boolean success result written 0/1; the declaration is in Image/ImageSet.h (other lane): proposal BOOL with TRUE/FALSE
+constants	return:c:@S@CImageSet@F@ReloadFramesFromArchive#*$@S@CRezDir#/via:CONDITIONAL_OPERATOR/UNARY_OPERATOR	keep	-1 = failure; otherwise the number of frames reloaded
+constants	return:c:@S@CImageSet@F@ReloadFramesFromArchive#*$@S@CRezDir#/via:UNARY_OPERATOR	keep	-1 = failure; otherwise the number of frames reloaded
+constants	return:c:@S@CImageSet@F@SetAllShadeTables#*$@S@CShadeTable#	count/size	0 frames changed when the table is NULL; the function returns a count
+constants	return:c:@S@CLogicRecord@F@Init#*FI(#*$@S@CGameObject)#I#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/LogicRecord.h (other lane): proposal BOOL with TRUE/FALSE
+constants	return:c:@S@CWwdSpriteObject@F@IntersectsViewport#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CWwdSpriteObject@F@ReadSpriteState#*$@S@CFileMemBase#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CWwdSpriteObject@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CWwdSpriteObject@F@SetAnimationByName#*1C#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CWwdSpriteObject@F@SetSoundCueByName#*1C#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CWwdSpriteObject@F@WriteSpriteState#*$@S@CFileMemBase#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	value:c:@S@CAniAdvanceCursor@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:@S@CGameObject@F@EnsureAttackLogic#*$@S@CLogicRecord#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:@S@CGameObject@F@EnsureBumpLogic#*$@S@CLogicRecord#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:@S@CGameObject@F@EnsureHitLogic#*$@S@CLogicRecord#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:@S@CGameObject@F@Serialize#*$@S@CFileMemBase#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:@S@CGameObject@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:@S@CGameObject@F@SerializeObjectState#*$@S@CFileMemBase#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:@S@CGameObject@FI@m_carrierId	keep	0 = no carrier: object ids start at 1 (g_wwdObjIdCounter); the literal is the sentinel in PrepareSave, SerializeDispatch and ResolveLinkedObject
+constants	value:c:@S@CGameObject@FI@m_damage	keep	zero initial value of an object property in CGameObject::Setup
+constants	value:c:@S@CGameObject@FI@m_faceDirection	keep	zero initial value of an object property in CGameObject::Setup
+constants	value:c:@S@CGameObject@FI@m_health	keep	zero initial value of an object property in CGameObject::Setup
+constants	value:c:@S@CGameObject@FI@m_points	keep	zero initial value of an object property in CGameObject::Setup
+constants	value:c:@S@CGameObject@FI@m_powerup	keep	zero initial value of an object property in CGameObject::Setup
+constants	value:c:@S@CGameObject@FI@m_reserved180	keep	zero initial value of an object property in CGameObject::Setup
+constants	value:c:@S@CGameObject@FI@m_reservede0	keep	zero initial value of an object property in CGameObject::Setup
+constants	value:c:@S@CGameObject@FI@m_smarts	keep	zero initial value of an object property in CGameObject::Setup
+constants	value:c:@S@CGameObject@FI@m_speedX	keep	zero initial value of an object property in CGameObject::Setup
+constants	value:c:@S@CGameObject@FI@m_speedY	keep	zero initial value of an object property in CGameObject::Setup
+constants	value:c:@S@CGameObject@FI@m_strideX	keep	default move resolution of 10 pixels (editor label xMoveRes); proposal rename m_strideX to m_moveResX
+constants	value:c:@S@CGameObject@FI@m_strideY	keep	default move resolution of 10 pixels (editor label yMoveRes); proposal rename m_strideY to m_moveResY
+constants	value:c:@S@CImage@F@Create#*C#I#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:@S@CImage@F@CreateBlankSurface#I#I#I#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:@S@CImage@F@LoadDispatch#*$@S@PidHeader#$@E@FileImageFormat#i#I#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:@S@CImage@F@Reload#*$@S@CRezItm#I#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:@S@CImageSet@F@ReloadFrame#*$@S@CRezItm#I#I#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:@S@CLogicRecord@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:@S@CLogicRecord@FI@m_frameDelay	keep	zero initial value in CLogicRecord::Init
+constants	value:c:@S@CLogicRecord@FI@m_maxX	keep	zero initial value in CLogicRecord::Init
+constants	value:c:@S@CLogicRecord@FI@m_maxY	keep	zero initial value in CLogicRecord::Init
+constants	value:c:@S@CLogicRecord@FI@m_minX	keep	zero initial value in CLogicRecord::Init
+constants	value:c:@S@CLogicRecord@FI@m_minY	keep	zero initial value in CLogicRecord::Init
+constants	value:c:@S@CLogicRecord@FI@m_payloadSize	count/size	byte size of the logic payload
+constants	value:c:@S@CLogicRecord@FI@m_reserved16c	keep	zero initial value in CLogicRecord::Init
+constants	value:c:@S@CLogicRecord@FI@m_userFlags	keep	zero initial value in CLogicRecord::Init
+constants	value:c:@S@CWwdSpriteObject@F@ReadSpriteState#*$@S@CFileMemBase#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:@S@CWwdSpriteObject@F@WriteSpriteState#*$@S@CFileMemBase#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:WwdGameObject.cpp@S@CGameObject@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#@node	keep	0 = no carrier id (see m_carrierId)
+constants	value:c:WwdGameObject.cpp@S@CImageSet@F@GetMemoryUsage#I#@raw	keep	boolean parameter tested against 0; declared i32 in Image/ImageSet.h
+constants	value:c:WwdGameObject.cpp@S@CImageSet@F@GetMemoryUsage#I#@size/via:*[1]	arithmetic	three bytes per pixel at 24 bits
+constants	value:c:WwdGameObject.cpp@S@CImageSet@F@GetMemoryUsage#I#@size/via:+=	count/size	52 bytes of per-frame overhead added to the pixel bytes; no sizeof witness for 0x34 in the tree
+constants	value:c:WwdGameObject.cpp@S@CWwdSpriteObject@F@BltDirtyRegions#*$@S@CRenderBuffer#S0_#S0_#@size/via:+[1]	arithmetic	inclusive rectangle to width and height
+constants	operand(>):c:WwdGameObjectRender.cpp@S@CWwdDotObject@F@BltDirtyEx#*$@S@CRenderSurface#*$@S@CRenderBuffer#S2_#@dx	keep	32-pixel distance under which the old and new dot rectangles are restored as one; engine constant shared with Claw, not the Gruntz tile size
+constants	operand(>):c:WwdGameObjectRender.cpp@S@CWwdDotObject@F@BltDirtyEx#*$@S@CRenderSurface#*$@S@CRenderBuffer#S2_#@dy	keep	32-pixel distance under which the old and new dot rectangles are restored as one; engine constant shared with Claw, not the Gruntz tile size
+constants	operand(>):c:WwdGameObjectRender.cpp@S@CWwdDotObject@F@BltDirtyRegions#*$@S@CRenderBuffer#S0_#S0_#@dx	keep	32-pixel distance under which the old and new dot rectangles are restored as one; engine constant shared with Claw, not the Gruntz tile size
+constants	operand(>):c:WwdGameObjectRender.cpp@S@CWwdDotObject@F@BltDirtyRegions#*$@S@CRenderBuffer#S0_#S0_#@dy	keep	32-pixel distance under which the old and new dot rectangles are restored as one; engine constant shared with Claw, not the Gruntz tile size
+constants	return:c:@S@CWwdGameObject@F@AddChild#*$@S@CGameObject#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CWwdGameObject@F@RemoveChild#*$@S@CGameObject#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	value:c:@S@CGameObject@F@Setup#I#I#I#*$@S@CLogicRecord#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:WwdGameObjectRender.cpp@S@CWwdDotObject@F@BltDirtyEx#*$@S@CRenderSurface#*$@S@CRenderBuffer#S2_#@dx/via:+[1]	arithmetic	inclusive distance to extent
+constants	value:c:WwdGameObjectRender.cpp@S@CWwdDotObject@F@BltDirtyEx#*$@S@CRenderSurface#*$@S@CRenderBuffer#S2_#@dy/via:+[1]	arithmetic	inclusive distance to extent
+constants	value:c:WwdGameObjectRender.cpp@S@CWwdDotObject@F@BltDirtyRegions#*$@S@CRenderBuffer#S0_#S0_#@dx/via:+[1]	arithmetic	inclusive distance to extent
+constants	value:c:WwdGameObjectRender.cpp@S@CWwdDotObject@F@BltDirtyRegions#*$@S@CRenderBuffer#S0_#S0_#@dy/via:+[1]	arithmetic	inclusive distance to extent
+constants	return:c:@S@CWwdGrid@F@Add#*$@S@WwdRegion#	keep	boolean success result written 0/1; the declaration is in Gruntz/WwdGrid.h (other lane): proposal BOOL with TRUE/FALSE
+constants	return:c:@S@CWwdGrid@F@Query#$@S@WwdRect#I#	count/size	0 regions found when the query misses the grid; Query returns a count
+constants	return:c:@S@CWwdGrid@F@Setup#$@S@tagRECT#I#I#	keep	boolean success result written 0/1; the declaration is in Gruntz/WwdGrid.h (other lane): proposal BOOL with TRUE/FALSE
+constants	value:c:@S@CWwdGrid@FI@m_cols/via:+[1]	arithmetic	columns = width / cell + 1
+constants	value:c:@S@CWwdGrid@FI@m_count	count/size	number of regions held
+constants	value:c:@S@CWwdGrid@FI@m_rows/via:+[1]	arithmetic	rows = height / cell + 1
+constants	value:c:WwdGrid.cpp@S@CWwdGrid@F@Setup#$@S@tagRECT#@cellH/via:/[1]	count/size	default of ten cells per axis in the one-argument Setup
+constants	value:c:WwdGrid.cpp@S@CWwdGrid@F@Setup#$@S@tagRECT#@cellW/via:/[1]	count/size	default of ten cells per axis in the one-argument Setup
+constants	call:c:@F@SetRect:argument:3/via:+[1]	arithmetic	label box below the object origin in the debug overlay
+constants	call:c:@S@CDDrawChildGroup@F@AttachSprite#*$@S@CWwdGameObject#I#I#I#*1C#I#:argument:6	keep	objectFlags 0 = no WwdGameObjectFlags for objects rebuilt from a snapshot; parameter is i32 in DDrawMgr/DDrawChildGroup.h
+constants	call:c:@S@CDDrawChildGroup@F@CreateContainerObject#I#I#I#I#*$@S@CLogicRecord#I#:argument:6	keep	objectFlags 0 = no WwdGameObjectFlags (snapshot load)
+constants	call:c:@S@CDDrawChildGroup@F@CreateDeferredObject#I#I#*$@S@CLogicRecord#I#:argument:4	keep	objectFlags 0 = no WwdGameObjectFlags (snapshot load)
+constants	call:c:@S@CDDrawChildGroup@F@CreateSpriteObject#I#I#I#I#*$@S@CLogicRecord#I#:argument:6	keep	objectFlags 0 = no WwdGameObjectFlags (snapshot load)
+constants	call:c:@S@CDDrawChildGroup@F@InsertSorted#*$@S@CGameObject#I#:argument:2	keep	boolean addToMaps: 1 registers the object in both id maps, 0 only re-sorts; parameter is i32 in DDrawMgr/DDrawChildGroup.h: proposal BOOL with TRUE/FALSE at the 11 sites
+constants	nodest:WwdObjMgr.cpp:UpdateObjects(i32):trivial-function-literal	keep	frame-delay counter tested against 0
+constants	operand(&):c:WwdObjMgr.cpp@S@CDDrawChildGroup@F@DeserializeObjects#*$@S@CFileMemBase#i#$@E@LogicTypeId#@typeId	keep	bit 0 of the third argument gates a TRACE of the object name: the argument is a flags word here, not a LogicTypeId; declaration in DDrawMgr/DDrawChildGroup.h (proposal retype)
+constants	return:c:@S@CDDrawChildGroup@F@AddObject#*$@S@CGameObject#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal BOOL with TRUE/FALSE
+constants	return:c:@S@CDDrawChildGroup@F@AttachSprite#*$@S@CWwdGameObject#I#I#I#*1C#I#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal BOOL with TRUE/FALSE
+constants	return:c:@S@CDDrawChildGroup@F@BoxesOverlap#*$@S@CGameObject#S0_#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal BOOL with TRUE/FALSE
+constants	return:c:@S@CDDrawChildGroup@F@CheckSortOrder#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal BOOL with TRUE/FALSE
+constants	return:c:@S@CDDrawChildGroup@F@DeserializeObjects#*$@S@CFileMemBase#i#$@E@LogicTypeId#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal BOOL with TRUE/FALSE
+constants	return:c:@S@CDDrawChildGroup@F@DispatchSerializationToObjects#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal BOOL with TRUE/FALSE
+constants	return:c:@S@CDDrawChildGroup@F@IsKindUnique#I#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal BOOL with TRUE/FALSE
+constants	return:c:@S@CDDrawChildGroup@F@LoadObjects#*$@S@CFileMemBase#i#$@E@LogicTypeId#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal BOOL with TRUE/FALSE
+constants	return:c:@S@CDDrawChildGroup@F@SerializeObjects#*$@S@CFileMemBase#$@E@LogicTypeId#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal BOOL with TRUE/FALSE
+constants	return:c:@S@CDDrawChildGroup@F@WriteObjectSnapshots#*$@S@CFileMemBase#$@E@LogicTypeId#	keep	boolean success result written 0/1; the declaration is in DDrawMgr/DDrawChildGroup.h (other lane): proposal BOOL with TRUE/FALSE
+constants	value:c:@F@SurfaceCaps#*$@S@CDDSurface#l#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:@S@CDDrawChildGroup@F@AttachSprite#*$@S@CWwdGameObject#I#I#I#*1C#I#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:@S@CGameWorld@F@DispatchSerializationCallback#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*v#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:@S@CLogicRecord@F@Consume#I#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:@S@CWwdDeferredObject@F@SetupDeferred#I#*$@S@CLogicRecord#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:@S@CWwdDotObject@F@SetupDot#I#I#I#*$@S@CLogicRecord#I#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:@S@CWwdGameObject@F@Setup#I#I#I#*$@S@CLogicRecord#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:@S@CWwdSpriteObject@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	value:c:@g_soundVolumePercent	keep	100 = VOLUME_PCT_MAX (Dsndmgr/VolumeScale.h); to be named where the datum is defined once its owner is settled (globals verdict move)
+constants	value:c:@g_wwdObjIdCounter	count/size	first object id; 0 stays free as "no id"
+constants	value:c:WwdObjMgr.cpp@S@CDDrawChildGroup@F@DeserializeObjects#*$@S@CFileMemBase#i#$@E@LogicTypeId#@objectId	keep	0 = no object id in the stream: load fails
+constants	value:c:WwdObjMgr.cpp@S@CDDrawChildGroup@F@InsertSorted#*$@S@CGameObject#I#@addToMaps	keep	boolean parameter tested against 0 (see InsertSorted argument row)
+constants	value:c:WwdObjMgr.cpp@S@CDDrawChildGroup@F@UpdateObjects#I#@advanceClock	keep	boolean parameter tested against 0; declared i32 in DDrawMgr/DDrawChildGroup.h
+constants	call:c:@S@CWwdGridIter@F@Start#*$@S@CWwdGrid#I#:argument:2	keep	boolean remove = 0: iterate without unlinking; parameter is i32 in Gruntz/WwdGridIter.h: proposal BOOL
+constants	operand(<):c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@DeactivateOutside#I#I#@centerX/via:-[1]	keep	320 pixels: the view centre may leave the level by half a 640 screen before objects flagged delete-if-view-outside-level go; engine code shared with Claw, so not SCREEN_HALF_W_PX of the game
+constants	operand(<):c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@DeactivateOutside#I#I#@centerY/via:-[1]	keep	220 pixels: vertical margin of the same test; half of a 440 view, no named owner
+constants	operand(>):c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@DeactivateOutside#I#I#@centerX/via:+[1]	keep	320 pixels: the view centre may leave the level by half a 640 screen before objects flagged delete-if-view-outside-level go; engine code shared with Claw, so not SCREEN_HALF_W_PX of the game
+constants	operand(>):c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@DeactivateOutside#I#I#@centerY/via:+[1]	keep	220 pixels: vertical margin of the same test; half of a 440 view, no named owner
+constants	return:c:@S@CWwdSpatialMgr@F@ActivateAt#I#I#	count/size	0 objects activated when the centre did not move
+constants	return:c:@S@CWwdSpatialMgr@F@ForEach#*Fv(#*$@S@CGameObject)#	count/size	0 objects visited without a callback
+constants	value:c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@ActivateAt#I#I#@n0	keep	boolean doRemove = 1 of CWwdGrid::Query: found regions leave the grid; parameter is i32 in Gruntz/WwdGrid.h: proposal BOOL
+constants	value:c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@ActivateAt#I#I#@n1	keep	boolean doRemove = 1 (see n0)
+constants	value:c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@ActivateAt#I#I#@n2	keep	boolean doRemove = 1 (see n0)
+constants	value:c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@GetFirstObject#@n	keep	boolean remove = 0 of CWwdGridIter::Start
+constants	call:c:@S@CGameMgr@F@ResetFpsSampleWindow#I#:argument:1	sdk:BOOL	parameter is BOOL now, sites pass TRUE/FALSE
+constants	call:c:@S@CGameMgr@F@SetFrameRate#I#:argument:1	keep	0 frames per second = pacing off (TrySetFrameRate toggles it)
+constants	nodest:GameApp.cpp:PerFrameTick():trivial-function-literal	keep	pacing epoch tested against 0 = not started
+constants	operand(>):c:@g_gameAppInstanceCount	count/size	more than one CGameApp refuses to initialise
+constants	return:c:@S@CGameApp@F@Init#*$@S@HINSTANCE__#*C#S2_#S2_#I#I#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameApp@F@InitInstance#*$@S@GameInfo#*$@S@tagWNDCLASSA#*$@S@tagCREATESTRUCTA#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameApp@F@RunMessageLoop#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameMgr@F@PerFrameTick#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameMgr@F@Run#*$@S@CGameWnd#*C#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameMgr@F@TrySetFrameRate#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	value:c:@S@CGameApp@FI@m_errorCode	keep	0 = no error reported
+constants	value:c:@S@CGameApp@FI@m_errorDetail	keep	0 = no error detail
+constants	value:c:@S@CGameMgr@FI@m_fpsSampleFrameCount	count/size	frames counted in the sample window
+constants	value:c:@S@CGameMgr@FI@m_targetFps	keep	0 = no frame pacing
+constants	value:c:@S@tagWNDCLASSA@FI@cbClsExtra	count/size	extra class bytes
+constants	value:c:@S@tagWNDCLASSA@FI@cbWndExtra	count/size	extra window bytes
+constants	value:c:@g_framePacingEpochMs	count/size	millisecond value or instance count reset to 0
+constants	value:c:@g_gameAppFrameDeltaMs	count/size	millisecond value or instance count reset to 0
+constants	value:c:@g_gameAppInstanceCount	count/size	millisecond value or instance count reset to 0
+constants	value:c:@g_gameAppNowMs	count/size	millisecond value or instance count reset to 0
+constants	value:c:@g_gameAppTimerPeriodMs	count/size	millisecond value or instance count reset to 0
+constants	value:c:@g_gameAppTimerRemainingMs	count/size	millisecond value or instance count reset to 0
+constants	value:c:GameApp.cpp@F@WaitKeyEdge#I#I#@timeoutMs	keep	0 = wait without a deadline
+constants	value:c:GameApp.cpp@S@CGameMgr@F@PerFrameTick#@count/via:+[1]	arithmetic	one more frame in the sample
+constants	call:c:@F@PostQuitMessage:argument:1	keep	process exit code 0
+constants	return:c:@S@CGameApp@F@GameWindowProc#*$@S@HWND__#i#i#L#S	keep	LRESULT 0 = message handled; DefWindowProc otherwise
+constants	return:c:@S@CGameWnd@F@CreateAndShow#*$@S@tagCREATESTRUCTA#*$@S@CGameApp#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameWnd@F@OnActivateApp#i#L#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameWnd@F@OnChar#i#L#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameWnd@F@OnClose#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameWnd@F@OnCommand#i#L#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameWnd@F@OnCreate#L#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameWnd@F@OnKeyDown#i#L#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameWnd@F@OnMove#I#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameWnd@F@OnPaint#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameWnd@F@OnSize#i#I#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameWnd@F@OnSysKeyDown#i#L#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameWnd@F@QuitMessageLoop#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	value:c:@S@CGameMgr@F@HandleCommand#I#$@E@GruntzCommandId#I#	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+constants	extent:c:@S@PlaneObjectRecord@FI@m_strings	count/size	start of the variable-length strings after the fixed record
+constants	extent:c:@S@PlaneObjectRecord@Ua@FI@m_fields/via:/[0]/-[0]	count/size	the fixed record after its id as i32 words: (0x11c - 4) / 4, 0x11c being the fixed size the plane reader steps over
+constants	extent:c:@S@PlaneObjectRecord@Ua@FI@m_fields/via:/[0]/-[1]	count/size	the fixed record after its id as i32 words: (0x11c - 4) / 4, 0x11c being the fixed size the plane reader steps over
+constants	extent:c:@S@PlaneObjectRecord@Ua@FI@m_fields/via:/[1]	count/size	the fixed record after its id as i32 words: (0x11c - 4) / 4, 0x11c being the fixed size the plane reader steps over
+constants	extent:c:@S@PlaneObjectRecord@Ua@Sa@FI@m_user	count/size	User 1 to User 8 of the editor
+constants	extent:c:@S@WwdHeader@FI@m_author	count/size	field width of the WWD world header (file format)
+constants	extent:c:@S@WwdHeader@FI@m_created	count/size	field width of the WWD world header (file format)
+constants	extent:c:@S@WwdHeader@FI@m_imageDirectory	count/size	field width of the WWD world header (file format)
+constants	extent:c:@S@WwdHeader@FI@m_imagePrefix	count/size	field width of the WWD world header (file format)
+constants	extent:c:@S@WwdHeader@FI@m_launchApp	count/size	field width of the WWD world header (file format)
+constants	extent:c:@S@WwdHeader@FI@m_levelName	count/size	field width of the WWD world header (file format)
+constants	extent:c:@S@WwdHeader@FI@m_palette	count/size	field width of the WWD world header (file format)
+constants	extent:c:@S@WwdHeader@FI@m_rezFile	count/size	field width of the WWD world header (file format)
+constants	extent:c:@S@WwdHeader@FI@m_tileDirectory	count/size	field width of the WWD world header (file format)
+constants	extent:c:@S@WwdPlaneHeader@FI@m_name/via:-[0]	count/size	name fills the header from 0x10 to 0x50 (file format)
+constants	extent:c:@S@WwdPlaneHeader@FI@m_name/via:-[1]	count/size	name fills the header from 0x10 to 0x50 (file format)
+constants	extent:c:@S@WwdPlaneHeader@FI@m_reserved94	count/size	reserved words closing the 0xa0-byte plane header
+constants	extent:c:@S@WwdTileDescTable@FI@m_descriptors	count/size	file format: reserved words, then the descriptors start
+constants	extent:c:@S@WwdTileDescTable@FI@m_reserved0c	count/size	file format: reserved words, then the descriptors start
+constants	call:c:@S@CLogicRecord@F@CLogicRecord#*$@S@CGameWorld#I#I#:argument:3	keep	logic flags 0 until Setup copies the template flags
+constants	nodest:WwdGameObjectFamily.h:CWwdGameObject(CGameWorld *, i32, i32):call-argument	count/size	CObList block size 10 for the child list
+constants	unparsed:WwdGameObjectFamily.h	keep	lexical rows of the CLEAR_WWD_GAME_OBJECT_CHILDREN macro body and enum tag declarations; no value domain
+constants	value:c:@S@CWwdDotObject@FI@m_dotColor	keep	palette index 0
+constants	value:c:@S@CWwdGameObject@FI@m_reserved1f8	keep	member only ever zeroed (see names row)
+constants	value:c:@S@CWwdSpriteObject@FI@m_frameIndex/via:UNARY_OPERATOR	keep	-1 = no frame selected
+constants	value:c:@S@CWwdSpriteObject@FI@m_reserved18c/via:UNARY_OPERATOR	keep	-1 written beside m_frameIndex and never read
+constants	value:c:@g_wwdObjIdCounter/via:+[1]	arithmetic	next id
+constants	call:c:@S@CRenderBuffer@F@DrawBox#*$@S@tagRECT#I#:argument:2	keep	palette index 255 for the three debug rectangles
+constants	return:c:@F@CDDrawRectsOverlap#*1$@S@tagRECT#S0_#	keep	boolean result (FALSE on a separating edge); the function is the body of CDDrawChildGroup::RectsOverlap, see names row
+constants	return:c:@S@CWwdSpatialMgr@F@DeactivateRegionObject#*$@S@CWwdGrid#*$@S@__POSITION#*$@S@CWwdGameObject#*$@S@WwdRegion#I#	count/size	one object deactivated; the caller adds the results
+constants	extent:c:@S@GameInfo@FI@m_pad10c	count/size	fixed string field of GameInfo (64 or 128 bytes)
+constants	extent:c:@S@GameInfo@FI@m_szCmdLine	count/size	fixed string field of GameInfo (64 or 128 bytes)
+constants	extent:c:@S@GameInfo@FI@m_szGameIdentifier	count/size	fixed string field of GameInfo (64 or 128 bytes)
+constants	extent:c:@S@GameInfo@FI@m_szWindowClassName	count/size	fixed string field of GameInfo (64 or 128 bytes)
+constants	extent:c:@S@GameInfo@FI@m_szWindowName	count/size	fixed string field of GameInfo (64 or 128 bytes)
+constants	return:c:@S@CGameApp@F@HandleCommand#I#$@E@GruntzCommandId#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameWnd@F@HandleWindowCommand#I#I#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameWnd@F@OnKeyUp#i#L#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameWnd@F@OnLButtonDblClk#i#I#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameWnd@F@OnLButtonDown#i#I#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameWnd@F@OnLButtonUp#i#I#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameWnd@F@OnMouseMove#i#I#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameWnd@F@OnRButtonDblClk#i#I#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameWnd@F@OnRButtonDown#i#I#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameWnd@F@OnRButtonUp#i#I#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	return:c:@S@CGameWnd@F@PreDispatchMessage#i#i#L#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	value:c:@S@CGameMgr@FI@m_frameGate/via:^=	keep	toggle of a BOOL (pause flag) with ^= 1, as retail does
+constants	return:c:@S@CWapObj@F@IsReady#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+constants	value:c:@S@CWapObj@FI@m_flags	keep	flags cleared: no bit set
+constants	return:c:WwdGameObjectInline.h@F@NotifyLogicForEventCode#*$@S@CGameObject#I#	sdk:BOOL	return type is BOOL now and the returns are TRUE/FALSE
+names	file:GameLevelMove.cpp	todo	not a file of its own: retail lays out ApplyMove..BroadPhase, CObjectActivationGrid::OnFound, CWwdSpatialMgr::Init, the grid destructors, then every function of WwdSpatialMgr.cpp, then ??_GCWwdGrid and ??1CWwdGrid, which this file pins after them: one translation unit; merge with WwdSpatialMgr.cpp (both in this lane, needs config/units.toml)
+names	file:WwdFactoryObject.cpp	todo	0x15b340..0x15c27d are the in-class inline virtuals, constructors and destructors of CGameObject, CWwdSpriteObject, CWwdDeferredObject, CWwdGameObject, CWwdDotObject, CAniAdvanceCursor and CLogicRecord::Consume, CGameObject::Notify, CDDrawChildGroup::RectsOverlap: the copies the object that instantiates those classes (WwdObjMgr.cpp, contiguous in front) emits; they belong in the class headers. The rest (CAniAdvanceCursor::BindSprite..CWwdSpriteObject::ClampToLastFrame) is the animation cursor's own file. Nothing here is a factory
+names	file:WwdGameObject.cpp	todo	holds CWwdSpriteObject and CGameObject members, then CLogicRecord and CImageSet members (0x151d60..0x152636) in one contiguous range; name fits the first half only
+names	file:WwdGameObjectRender.cpp	todo	holds CWwdDotObject drawing and CWwdGameObject (the container object) child handling; interleaved in retail with imageset3g; name fits neither class
+names	file:WwdGrid.cpp	keep	CWwdGrid and CWwdGridIter; 7 functions byte-identical in Claw and Get Medieval; its own range in retail
+names	file:WwdObjMgr.cpp	keep	CDDrawChildGroup: the object manager; class name itself is ours (other lane)
+names	file:WwdSpatialMgr.cpp	todo	its functions sit inside the address range of GameLevelMove.cpp (0x1682f0..0x168be5 between ??1CObjectActivationGrid and ??_GCWwdGrid): same translation unit, see file:GameLevelMove.cpp
+names	file:GameApp.cpp	keep	holds CGameApp and CGameMgr (RTTI names in Gruntz, Claw and Get Medieval); 18 of its functions are byte-identical in both sibling games; original file name not quoted anywhere
+names	function:WaitKeyEdge@GameApp.cpp	keep	dead helper (no caller in retail): waits for a key press and release with an optional deadline; name describes it; original unknown
+names	file:GameWnd.cpp	keep	holds CGameWnd and the window procedure; 7 functions byte-identical in Claw and Get Medieval; original file name not quoted anywhere
+names	file:WapCompress.cpp	rename:compress.c	the one function is zlib 1.0.4 compress() (vendor/zlib-1.0.4/compress.c, statement for statement; pushes the "1.0.4" version string; sits directly after _uncompress in retail): compile the vendored file as unit compress and delete this one (cross-file: config/units.toml, config/retail/functions_zlib.tsv, GameLevel.cpp caller)
+names	file:LogicRecordEvent.h	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+names	enum:LogicRecordEvent	keep	our name; no native witness, fits its uses
+names	enumerator:LogicRecordEvent::ACT_AFTER_LOAD	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LogicRecordEvent::ACT_AFTER_LOAD_REFERENCES	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LogicRecordEvent::ACT_AFTER_SAVE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LogicRecordEvent::ACT_HEALTH_DEPLETED	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LogicRecordEvent::ACT_LEAVE_ACTIVE_REGION	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LogicRecordEvent::ACT_LIVE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LogicRecordEvent::ACT_NONE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LogicRecordEvent::ACT_OBJECT_REMOVED	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LogicRecordEvent::ACT_PREPARE_SAVE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LogicRecordEvent::ACT_UNINITIALISED	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	file:MoveFlags.h	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+names	enumerator:MOVE_REQUEST_CENTER_ON_CLIMB	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:MOVE_REQUEST_LAND_ON_PLATFORM	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:MOVE_REQUEST_PROBE_BOTTOM	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:MOVE_REQUEST_PROBE_TOP	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:MOVE_RESULT_AXIS_BLOCKED	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:MOVE_RESULT_DEATH_TILE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:MOVE_RESULT_NO_POSITION_CHANGE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:MOVE_RESULT_OBJECT_BOTTOM	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:MOVE_RESULT_OBJECT_COLLISION	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:MOVE_RESULT_OBJECT_LEFT	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:MOVE_RESULT_OBJECT_RIGHT	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:MOVE_RESULT_OBJECT_TOP	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:MOVE_RESULT_ON_CARRIER	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:MOVE_RESULT_TILE_BOTTOM	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:MOVE_RESULT_TILE_COLLISION	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:MOVE_RESULT_TILE_LEFT	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:MOVE_RESULT_TILE_RIGHT	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:MOVE_RESULT_TILE_TOP	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	typedef:MoveRequestFlags	keep	our name; no native witness, fits its uses
+names	typedef:MoveResultFlags	keep	our name; no native witness, fits its uses
+names	file:MoveMode.h	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+names	enum:MoveMode	keep	our name; no native witness, fits its uses
+names	enumerator:MoveMode::MOVE_AUTO_VERTICAL	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:MoveMode::MOVE_CLIMBING	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:MoveMode::MOVE_DIRECT	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:MoveMode::MOVE_FALLING	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:MoveMode::MOVE_GROUNDED	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:MoveMode::MOVE_GROUNDED_2	todo	ordinal name: modes 1, 2 and 5 all take the grounded path in DispatchMove and 1, 2 the axis-aligned path in ApplyMove; no named writer of 2 or 5 in the tree
+names	enumerator:MoveMode::MOVE_GROUNDED_5	todo	ordinal name; see MOVE_GROUNDED_2
+names	enumerator:MoveMode::MOVE_GROUNDED_LAST	rename:MOVE_GROUNDED_2	removed in this lane: alias kept for a range compare that is a switch in ApplyMove
+names	enumerator:MoveMode::MOVE_NONE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:MoveMode::MOVE_RISING	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	file:WwdAniDrawValue.h	rename:AnimationEventCode.h	declares enum AnimationEventCode only
+names	enum:AnimationEventCode	keep	our name; no native witness, fits its uses
+names	enumerator:AnimationEventCode::ANIM_EVENT_COMPLETE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:AnimationEventCode::ANIM_EVENT_EFFECT_FRAME	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:AnimationEventCode::ANIM_EVENT_NONE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:AnimationEventCode::ANIM_EVENT_NO_ANIMATION	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:AnimationEventCode::ANIM_EVENT_TOOL_APPLIES	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	file:WwdAnimStepMode.h	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+names	enum:WwdAnimLoopMode	keep	our name; no native witness, fits its uses
+names	enum:WwdAnimPositionMode	keep	our name; no native witness, fits its uses
+names	enum:WwdAnimStepMode	keep	our name; no native witness, fits its uses
+names	enumerator:WwdAnimLoopMode::WWDLOOP_AFTER_FIRST	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WwdAnimLoopMode::WWDLOOP_AT_FIRST	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WwdAnimLoopMode::WWDLOOP_AT_LAST	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WwdAnimLoopMode::WWDLOOP_AT_PARAM	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WwdAnimLoopMode::WWDLOOP_BEFORE_LAST	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WwdAnimLoopMode::WWDLOOP_FINISH	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WwdAnimLoopMode::WWDLOOP_INVALID	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WwdAnimLoopMode::WWDLOOP_NEXT	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WwdAnimLoopMode::WWDLOOP_RESET_ANIMATION	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WwdAnimLoopMode::WWDLOOP_RESTART_AT_SECOND	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WwdAnimPositionMode::WWDPOS_MOVE_ABSOLUTE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WwdAnimPositionMode::WWDPOS_MOVE_RELATIVE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WwdAnimPositionMode::WWDPOS_NONE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WwdAnimPositionMode::WWDPOS_PLOT_OFFSET	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WwdAnimStepMode::WWDSTEP_BACK_BY	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WwdAnimStepMode::WWDSTEP_FIRST	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WwdAnimStepMode::WWDSTEP_FORWARD_BY	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WwdAnimStepMode::WWDSTEP_HOLD	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WwdAnimStepMode::WWDSTEP_LAST	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WwdAnimStepMode::WWDSTEP_NEXT	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WwdAnimStepMode::WWDSTEP_PREV	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WwdAnimStepMode::WWDSTEP_SET	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	file:WwdFactoryObject.h	todo	holds one inline CRenderState constructor variant (EInlineSeed tag) that exists to steer inlining; goes with the tag constructors
+names	file:WwdFile.h	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+names	class:WwdFile	todo	two static functions grouped as a class; defined outside the lane
+names	enumerator:WWD_PLANE_HEADER_SIZE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	field:PlaneObjectRecord::m_addFlags	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_animationLen	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_attackRect	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_clipRect	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_counter	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_damage	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_direction	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_drawFlags	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_dynamicFlags	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_faceDirection	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_fields	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_frameDelay	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_health	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_height	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_hitRect	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_hitTypeFlags	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_i	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_id	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_imageSetLen	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_logicLen	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_maxX	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_maxY	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_minX	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_minY	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_moveRect	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_moveResX	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_moveResY	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_nameLen	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_objectType	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_points	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_powerup	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_score	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_smarts	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_speed	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_speedX	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_speedY	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_strings	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_timeDelay	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_tweakX	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_tweakY	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_user	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_userFlags	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_userRect1	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_userRect2	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_width	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_x	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_y	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:PlaneObjectRecord::m_z	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
+names	field:WwdHeader::m_author	proven	editor label "Author"
+names	field:WwdHeader::m_checksum	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:WwdHeader::m_created	rename:m_birth	editor label "Birth"; cross-file
+names	field:WwdHeader::m_flags	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:WwdHeader::m_headerSize	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:WwdHeader::m_imageDirectory	rename:m_imageSet	editor labels "Image Set 1" to "Image Set 4"
+names	field:WwdHeader::m_imagePrefix	rename:m_prefix	editor labels "Prefix 1" to "Prefix 4"
+names	field:WwdHeader::m_launchApp	proven	editor label "Launch App"
+names	field:WwdHeader::m_levelName	rename:m_name	editor label "Name"; cross-file (GameLevel.cpp)
+names	field:WwdHeader::m_mainBlockLength	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:WwdHeader::m_numPlanes	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:WwdHeader::m_palette	rename:m_palRez	editor label "Pal Rez"
+names	field:WwdHeader::m_planesOffset	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:WwdHeader::m_reserved04	todo	reserved words of the WWD file format: no reader in the game; the editors label none of them
+names	field:WwdHeader::m_reserved0c	todo	reserved words of the WWD file format: no reader in the game; the editors label none of them
+names	field:WwdHeader::m_reserved2d8	todo	reserved words of the WWD file format: no reader in the game; the editors label none of them
+names	field:WwdHeader::m_reserved2f0	todo	reserved words of the WWD file format: no reader in the game; the editors label none of them
+names	field:WwdHeader::m_rezFile	proven	editor label "Rez File"
+names	field:WwdHeader::m_startX	proven	editor label "Start X"
+names	field:WwdHeader::m_startY	proven	editor label "Start Y"
+names	field:WwdHeader::m_tileDescriptionsOffset	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:WwdHeader::m_tileDirectory	rename:m_imageDir	editor label "Image Dir"
+names	field:WwdPlaneHeader::m_fillColor	proven	editor label "Fill Color"
+names	field:WwdPlaneHeader::m_flags	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:WwdPlaneHeader::m_headerSize	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:WwdPlaneHeader::m_imageSetsCount	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:WwdPlaneHeader::m_imageSetsOffset	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:WwdPlaneHeader::m_movementXPercent	rename:m_xPercent	editor label "X Percent" (movement); cross-file
+names	field:WwdPlaneHeader::m_movementYPercent	rename:m_yPercent	editor label "Y Percent" (movement); cross-file
+names	field:WwdPlaneHeader::m_name	proven	editor label "Name"
+names	field:WwdPlaneHeader::m_objectsCount	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:WwdPlaneHeader::m_objectsOffset	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:WwdPlaneHeader::m_pixelHeight	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:WwdPlaneHeader::m_pixelWidth	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:WwdPlaneHeader::m_reserved04	todo	reserved words of the WWD file format: no reader in the game; the editors label none of them
+names	field:WwdPlaneHeader::m_reserved0c	todo	reserved words of the WWD file format: no reader in the game; the editors label none of them
+names	field:WwdPlaneHeader::m_reserved94	todo	reserved words of the WWD file format: no reader in the game; the editors label none of them
+names	field:WwdPlaneHeader::m_scrollX	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:WwdPlaneHeader::m_scrollY	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:WwdPlaneHeader::m_tilePixelHeight	keep	editor label "Height" (tile size); see m_tilePixelWidth
+names	field:WwdPlaneHeader::m_tilePixelWidth	keep	editor label "Width" (tile size); the plain label would collide with m_pixelWidth, so the qualified name stays
+names	field:WwdPlaneHeader::m_tilesHigh	proven	editor label "Tiles High"
+names	field:WwdPlaneHeader::m_tilesOffset	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:WwdPlaneHeader::m_tilesWide	proven	editor label "Tiles Wide"
+names	field:WwdPlaneHeader::m_zCoord	proven	editor label "Z Coord"
+names	field:WwdTileDescTable::m_count	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:WwdTileDescTable::m_descriptors	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:WwdTileDescTable::m_headerSize	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:WwdTileDescTable::m_reserved04	todo	reserved words of the WWD file format: no reader in the game; the editors label none of them
+names	field:WwdTileDescTable::m_reserved0c	todo	reserved words of the WWD file format: no reader in the game; the editors label none of them
+names	function:uncompress	proven	zlib 1.0.4 uncompress (config/retail/functions_zlib.tsv); the declaration here is hand-rolled, take it from <zlib.h>
+names	method:WwdFile::GetMapBaseName	keep	our name; fits its body; callers in other lanes not re-read
+names	method:WwdFile::ValidateMainBlock	keep	our name; fits its body; callers in other lanes not re-read
+names	struct:PlaneObjectRecord	keep	our name; no native witness, fits its uses
+names	struct:WwdHeader	keep	our name; no native witness, fits its uses
+names	struct:WwdPlaneHeader	keep	our name; no native witness, fits its uses
+names	struct:WwdTileDescTable	keep	our name; no native witness, fits its uses
+names	typedef:Bytef	todo	hand-rolled zlib type (u8); include <zlib.h> instead; note zlib uLong is unsigned long, ours is u32 (cross-file: GameLevel.h uses Bytef)
+names	typedef:uLong	todo	hand-rolled zlib type; see Bytef
+names	typedef:uLongf	todo	hand-rolled zlib type; see Bytef
+names	file:WwdFlags.h	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+names	typedef:WwdFlags	keep	our name; no native witness, fits its uses
+names	file:WwdGameObjectFamily.h	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+names	class:CWwdDeferredObject	keep	our name; no native witness, fits its uses
+names	class:CWwdDotObject	keep	our name; no native witness, fits its uses
+names	class:CWwdGameObject	todo	this class is the container object (CLASSID_WWD_CONTAINER_OBJECT, CDDrawChildGroup::CreateContainerObject, list m_children), yet most of its 113 uses are casts of list children to it as if it were the common object type; the name fits the misuse, not the class
+names	class:CWwdSpriteObject	keep	our name; no native witness, fits its uses
+names	enum:CGameObject::EInlineBase	todo	constructor tag that selects an inlining variant; see CWapObj::ENoSeed
+names	enum:CGameObject::EInlineBaseAndRegion	todo	constructor tag that selects an inlining variant; see CWapObj::ENoSeed
+names	enumerator:CGameObject::EInlineBase::INLINE_BASE	todo	see enum
+names	enumerator:CGameObject::EInlineBaseAndRegion::INLINE_BASE_AND_REGION	todo	see enum
+names	field:CGameObject::m_area	rename:m_hitRect	editor label "Hit Rect"; accessor HasHitBounds; 73 uses, cross-file
+names	field:CGameObject::m_attackLogic	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameObject::m_attackTarget	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameObject::m_attackTypeMask	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameObject::m_carrier	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameObject::m_carrierId	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameObject::m_collMask	rename:m_bumpTypeMask	object-type mask tested by CollisionBits before the bump logic; cross-file
+names	field:CGameObject::m_collisionLogic	rename:m_bumpLogic	created by EnsureBumpLogic/AddLogicBump; "LogicBump" is the name the game registers; cross-file
+names	field:CGameObject::m_damage	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
+names	field:CGameObject::m_deltaX	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameObject::m_deltaY	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameObject::m_direction	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
+names	field:CGameObject::m_extent	rename:m_moveRect	editor label "Move Rect" (PlaneObjectRecord::m_moveRect is copied into it); accessor is already HasMovementBounds; 157 uses, cross-file
+names	field:CGameObject::m_faceDirection	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
+names	field:CGameObject::m_health	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
+names	field:CGameObject::m_hitLogic	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameObject::m_hitOther	rename:m_bumpSource	the object bumped into, set by NotifyCollision before the bump logic runs, as m_hitSource is for the hit logic; cross-file
+names	field:CGameObject::m_hitSource	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameObject::m_hitTypeFlags	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
+names	field:CGameObject::m_logicRecord	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameObject::m_moveMode	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameObject::m_name	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
+names	field:CGameObject::m_objectId	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameObject::m_objectType	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
+names	field:CGameObject::m_points	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
+names	field:CGameObject::m_posCache	rename:m_listPos	POSITION of the object in the owner's list, kept for RemoveAt; cross-file
+names	field:CGameObject::m_powerup	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
+names	field:CGameObject::m_region	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameObject::m_reserved100	todo	@identity-TODO stays: only initialised and save-streamed, no reader in Gruntz; Claw and Get Medieval share the class, a reader there would name it
+names	field:CGameObject::m_reserved110	todo	@identity-TODO stays: only initialised and save-streamed, no reader in Gruntz; Claw and Get Medieval share the class, a reader there would name it
+names	field:CGameObject::m_reserved16c	todo	@identity-TODO stays: only initialised and save-streamed, no reader in Gruntz; Claw and Get Medieval share the class, a reader there would name it
+names	field:CGameObject::m_reserved170	todo	@identity-TODO stays: only initialised and save-streamed, no reader in Gruntz; Claw and Get Medieval share the class, a reader there would name it
+names	field:CGameObject::m_reserved17c	todo	@identity-TODO stays: only initialised and save-streamed, no reader in Gruntz; Claw and Get Medieval share the class, a reader there would name it
+names	field:CGameObject::m_reserved180	todo	@identity-TODO stays: only initialised and save-streamed, no reader in Gruntz; Claw and Get Medieval share the class, a reader there would name it
+names	field:CGameObject::m_reservede0	todo	@identity-TODO stays: only initialised and save-streamed, no reader in Gruntz; Claw and Get Medieval share the class, a reader there would name it
+names	field:CGameObject::m_score	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
+names	field:CGameObject::m_shadow	rename:m_lastDirty	the dirty rectangle of the previous frame (BltDirty copies m_dirty into it, InvalidateChildShadows clears it); nothing to do with a shadow; 50 uses, cross-file
+names	field:CGameObject::m_smarts	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
+names	field:CGameObject::m_sortKey	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameObject::m_spawnSortKey	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameObject::m_spawnX	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameObject::m_spawnY	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameObject::m_speedX	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
+names	field:CGameObject::m_speedY	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
+names	field:CGameObject::m_strideX	rename:m_moveResX	editor label "xMoveRes" (PlaneObjectRecord::m_moveResX); cross-file
+names	field:CGameObject::m_strideY	rename:m_moveResY	editor label "yMoveRes"; cross-file
+names	field:CGameObject::m_switchRect	rename:m_attackRect	editor label "Attack Rect"; accessor HasAttackBounds; 44 uses, cross-file
+names	field:CWwdDotObject::m_dotColor	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CWwdGameObject::m_children	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CWwdGameObject::m_reserved1f8	todo	@identity-TODO stays: only initialised and save-streamed, no reader in Gruntz; Claw and Get Medieval share the class, a reader there would name it
+names	field:CWwdSpriteObject::m_animationCursor	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CWwdSpriteObject::m_frameImage	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CWwdSpriteObject::m_frameIndex	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CWwdSpriteObject::m_imageSet	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CWwdSpriteObject::m_reserved18c	todo	@identity-TODO stays: only initialised and save-streamed, no reader in Gruntz; Claw and Get Medieval share the class, a reader there would name it
+names	field:CWwdSpriteObject::m_soundCue	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	macro:CLEAR_WWD_GAME_OBJECT_CHILDREN	todo	is the body of CWwdGameObject::Clear (0x166810), expanded in Setup and Unload: Clear() defined inline replaces it
+names	method:CGameObject::AddLogicAttack	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::AddLogicBump	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::AddLogicHit	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::AttachToOwner	todo	helper invented to share the tail of three constructor variants; one constructor in the original
+names	method:CGameObject::AttackBits	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::BltDirty	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::BltDirtyEx	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::BltDirtyRegions	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::CollisionBits	rename:BumpBits	pair of AttackBits for the bump mask; cross-file
+names	method:CGameObject::EnsureAttackLogic	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::EnsureBumpLogic	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::EnsureHitLogic	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::ExtentAt	rename:MoveRectAt	move rect placed at a position; cross-file
+names	method:CGameObject::ExtentsOverlapAt	rename:MoveRectsOverlapAt	follows m_moveRect; cross-file
+names	method:CGameObject::GetDamage	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::GetFaceDirection	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::GetHealth	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::GetLogicRecord	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::GetMoveMode	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::GetObjectId	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::GetPoints	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::GetPowerup	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::GetScore	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::GetSmarts	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::GetSortKey	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::HasAttackBounds	rename:HasAttackRect	follows m_attackRect; cross-file
+names	method:CGameObject::HasHitBounds	rename:HasHitRect	follows m_hitRect; cross-file
+names	method:CGameObject::HasMovementBounds	rename:HasMoveRect	follows m_moveRect; cross-file
+names	method:CGameObject::IsLoaded	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CGameObject::Notify	rename:NotifyHit	applies hit damage or dispatches the hit logic with m_hitSource set; its sibling is NotifyCollision; only caller is CollideBroadcast (this lane, MAX 100 with a state dip, so not edited here)
+names	method:CGameObject::NotifyCollision	rename:NotifyBump	dispatches m_collisionLogic, which AddLogicBump/EnsureBumpLogic create; cross-file (GameLevel.cpp)
+names	method:CGameObject::NotifyForEventCode	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CGameObject::PrepareSave	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CGameObject::Render	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::ResolveLinkedObject	rename:ResolveCarrier	done in this lane: resolves m_carrier from m_carrierId
+names	method:CGameObject::SerializeDispatch	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::SerializeObjectState	rename:Deserialize	done in this lane: the load half of Serialize
+names	method:CGameObject::SetDamage	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::SetHealth	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::SetMoveMode	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::SetPoints	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::SetPowerup	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::SetScore	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::SetSmarts	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::SetSortKey	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::SetSpeedX	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::SetSpeedY	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::Setup	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::Unload	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameObject::WriteSnapshot	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdDeferredObject::BltDirty	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdDeferredObject::BltDirtyEx	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdDeferredObject::BltDirtyRegions	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdDeferredObject::GetClassId	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdDeferredObject::IsLoaded	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdDeferredObject::Render	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdDeferredObject::SetupDeferred	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdDeferredObject::Unload	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdDotObject::BltDirty	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdDotObject::BltDirtyEx	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdDotObject::BltDirtyRegions	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdDotObject::GetClassId	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdDotObject::GetDotColor	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdDotObject::IsLoaded	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdDotObject::Render	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdDotObject::SetDotColor	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdDotObject::SetupDot	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdDotObject::Unload	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdGameObject::AddChild	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdGameObject::BltDirty	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdGameObject::BltDirtyEx	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdGameObject::BltDirtyRegions	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdGameObject::Clear	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdGameObject::CreateNamed	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdGameObject::CreateObject	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdGameObject::GetClassId	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdGameObject::IsLoaded	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdGameObject::RemoveChild	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdGameObject::Render	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdGameObject::Setup	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdGameObject::Unload	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdGameObject::WalkChildWorkers	rename:DispatchChildLogic	done in this lane: dispatches each child's logic record
+names	method:CWwdSpriteObject::BltDirty	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdSpriteObject::BltDirtyEx	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdSpriteObject::BltDirtyRegions	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdSpriteObject::ClampToFirstFrame	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdSpriteObject::ClampToLastFrame	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdSpriteObject::GetAnimationCursor	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdSpriteObject::GetClassId	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdSpriteObject::GetFrameImage	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdSpriteObject::GetImageSet	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdSpriteObject::IntersectsViewport	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdSpriteObject::ReadSpriteState	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdSpriteObject::Render	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdSpriteObject::ResetSpriteFields	todo	helper shared by three constructor variants; one constructor in the original
+names	method:CWwdSpriteObject::SerializeDispatch	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdSpriteObject::SetAnimation	keep	name fits; body belongs in this class (see SET_ANIMATION_AND_MAYBE_ADVANCE)
+names	method:CWwdSpriteObject::SetAnimationByName	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdSpriteObject::SetImageFrame	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdSpriteObject::SetImageFrameByName	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdSpriteObject::SetImageSetByName	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdSpriteObject::SetSoundCueByName	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdSpriteObject::Setup	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdSpriteObject::Unload	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdSpriteObject::WriteSpriteState	keep	our name; fits its body; callers in other lanes not re-read
+names	struct:CGameObject	keep	name is ours for the engine object base (no RTTI in the /GR-less library; CUserLogic handlers take it); declared struct, which is part of 760 mangled names
+names	file:WwdGameObjectFlags.h	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+names	enumerator:WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAGS_CULL_SOUND_COLLIDE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAGS_CULL_SOUND_WORLD_SPRITE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAGS_NO_HIT_ALWAYS_ACTIVE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAGS_SKIP_SERIALIZATION_ALWAYS_ACTIVE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAGS_SKIP_SERIALIZATION_WORLD_SPRITE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAGS_WORLD_SPACE_NO_HIT	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAG_COLLIDE_WITH_OBJECTS	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAG_CULL_SOUND_WHEN_NOT_DRAWN	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAG_DELETE_IF_VIEW_OUTSIDE_LEVEL	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAG_DELETE_ON_DEACTIVATE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAG_DISABLE_ATTACKS	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAG_DISPATCH_LEAVE_ACTIVE_REGION	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAG_DISPATCH_OBJECT_REMOVED	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAG_DISPATCH_ON_CREATE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAG_GROUND_IS_PASSABLE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAG_LARGE_ACTIVE_REGION	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAG_ON_CARRIER	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAG_PENDING_DELETE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAG_PRESERVE_ON_PRUNE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAG_SKIP_SERIALIZATION	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAG_SMALL_ACTIVE_REGION	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAG_SORT_PENDING	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAG_TOUCHED_DEATH_TILE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAG_UNREGISTERED	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WWD_GAME_OBJECT_FLAG_WORLD_SPACE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	typedef:WwdGameObjectFlags	keep	our name; no native witness, fits its uses
+names	file:WwdGameObjectInline.h	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+names	function:LookupLinkedObject	todo	used once (ResolveCarrier); clears the result then looks the id up; candidate for the same lookup helper as LookupObjectById
+names	function:NotifyLogicForEventCode	keep	the body CGameObject::NotifyForEventCode (retained at 0x151d20, no caller) and four sites in SerializeDispatch share; retail cannot say whether it was this inline or a macro
+names	file:WwdGridShell.h	rename:ObjectActivationGrid.h	declares CObjectActivationGrid only; "shell" describes nothing
+names	method:CObjectActivationGrid::OnFound	keep	override of the CWwdGrid callback
+names	struct:CObjectActivationGrid	todo	@identity-TODO stays: CWwdGrid subclass whose OnFound puts the found object back into the active list; no RTTI (engine library), no string; Claw and Get Medieval hold the same destructor bytes
+names	file:WwdObjectType.h	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+names	enumerator:WWD_OBJECT_TYPE_NONE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	typedef:WwdObjectType	keep	our name; no native witness, fits its uses
+names	file:WwdObjMgr.h	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+names	global:g_wwdObjIdCounter	keep	our name; no native witness, fits its uses
+names	file:WwdObjMgrInline.h	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+names	function:DrawObjectDebugRect	keep	our name; no native witness, fits its uses
+names	function:LookupActiveObject	keep	our name; no native witness, fits its uses
+names	function:LookupObjectById	keep	our name; no native witness, fits its uses
+names	function:ObjectTypeBits	keep	our name; no native witness, fits its uses
+names	function:WorldSpaceDifference	keep	our name; no native witness, fits its uses
+names	function:WwdKey	keep	object id as the CMapPtrToPtr key
+names	file:WwdObjMgrMacros.h	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+names	macro:PLACE_OBJECT_RECT	keep	our name; no native witness, fits its uses
+names	macro:REGISTER_CHILD_OBJECT_ID	keep	our name; no native witness, fits its uses
+names	macro:REMOVE_ACTIVE_OBJECT_AT	keep	our name; no native witness, fits its uses
+names	file:WwdPlaneFlags.h	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+names	typedef:WwdPlaneFlags	keep	our name; no native witness, fits its uses
+names	file:WwdRectOverlapInline.h	todo	one inline that is the body of CDDrawChildGroup::RectsOverlap; goes when that member is defined in its class
+names	function:CDDrawRectsOverlap	todo	is the body of CDDrawChildGroup::RectsOverlap (0x15bfb0, byte-identical in Claw and Get Medieval), expanded in BoxesOverlap: define RectsOverlap inline in its class (DDrawMgr/DDrawChildGroup.h, other lane)
+names	file:WwdSpatialMgr.h	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+names	field:CWwdSpatialMgr::m_activeCenter	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CWwdSpatialMgr::m_activeGroup	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CWwdSpatialMgr::m_defaultRegionGrid	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CWwdSpatialMgr::m_defaultRegionHalfHeight	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CWwdSpatialMgr::m_defaultRegionHalfWidth	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CWwdSpatialMgr::m_defaultRegionRect	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CWwdSpatialMgr::m_iter	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CWwdSpatialMgr::m_iterationGrid	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CWwdSpatialMgr::m_largeRegionGrid	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CWwdSpatialMgr::m_largeRegionHalfHeight	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CWwdSpatialMgr::m_largeRegionHalfWidth	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CWwdSpatialMgr::m_largeRegionRect	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CWwdSpatialMgr::m_levelBounds	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CWwdSpatialMgr::m_smallRegionGrid	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CWwdSpatialMgr::m_smallRegionHalfHeight	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CWwdSpatialMgr::m_smallRegionHalfWidth	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CWwdSpatialMgr::m_smallRegionRect	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	method:CWwdSpatialMgr::ActivateAllObjects	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdSpatialMgr::ActivateAt	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdSpatialMgr::ActivateKeepActiveFromGrid	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdSpatialMgr::ActivateKeepActiveObjects	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdSpatialMgr::ActivateObjectsFromGrid	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdSpatialMgr::DeactivateOutside	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdSpatialMgr::DeactivateRegionObject	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdSpatialMgr::ForEach	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdSpatialMgr::ForEachGrid	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdSpatialMgr::FreeGrids	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdSpatialMgr::GetFirstObject	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdSpatialMgr::GetNextObject	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWwdSpatialMgr::Init	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWwdSpatialMgr::ParkObject	keep	adds an object to the grid of its region size and registers its id (inactive objects wait in the grids)
+names	method:CWwdSpatialMgr::PruneCount	rename:Clear	empties the three grids, prunes orphans of the active group and returns how many regions it removed; "count" is the return value only; 3 uses, cross-file
+names	method:CWwdSpatialMgr::SetActiveCenter	keep	our name; fits its body; callers in other lanes not re-read
+names	struct:CWwdSpatialMgr	keep	our name; no native witness, fits its uses
+names	file:WwdSpatialMgrInline.h	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+names	file:WwdSpriteAnimationInline.h	todo	one macro that is the body of CWwdSpriteObject::SetAnimation; goes when that member is defined in the class
+names	macro:SET_ANIMATION_AND_MAYBE_ADVANCE	todo	is the body of CWwdSpriteObject::SetAnimation, whose retained copy is at 0x58b60 in src/Gruntz/Grunt.cpp: define SetAnimation in the class and call it from SetAnimationByName (cross-file: Grunt.cpp definition goes)
+names	file:WwdTileHandle.h	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+names	enumerator:WWD_TILE_IMAGE_SET_INDEX_MASK	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	file:CoordUnset.h	keep	engine sentinel COORD_UNSET; the header no longer includes itself
+names	enumerator:COORD_UNSET	keep	engine sentinel 0x80000000 for "no rectangle / no position" (m_extent.left, m_clip.left, m_screenX); the two window-placement sites use CW_USEDEFAULT now
+names	enumerator:UNINIT_FILL	todo	0xeeeeeeee as "unset" in CMenuItem only (m_hitLeft, m_fixedCenter); same value as WWD_TILE_FILLED but another domain; owner is the menu header, name says nothing about menus (cross-file)
+names	file:EngStr.h	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+names	enumerator:ENGSTR_SHADOW_COLOR	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:ENGSTR_SHADOW_OFFSET_X_PX	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:ENGSTR_SHADOW_OFFSET_Y_PX	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	function:DrawTextToFrontSurface	keep	our name; no native witness, fits its uses
+names	function:EngStr_RenderText	todo	declared here, defined outside the lane; underscore prefix is an old file-derived name
+names	global:g_textRenderer	keep	our name; no native witness, fits its uses
+names	file:GameApp.h	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+names	enumerator:GAMEAPP_FPS_SAMPLE_INTERVAL_MS	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:GAMEAPP_FPS_SAMPLE_SECONDS	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:GAMEAPP_FPS_UNAVAILABLE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:GAMEAPP_PERIODIC_TIMER_MS	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	global:g_framePacingEpochMs	keep	our name; no native witness, fits its uses
+names	global:g_gameAppFrameDeltaMs	keep	our name; no native witness, fits its uses
+names	global:g_gameAppNowMs	keep	timeGetTime() at the last tick; see globals verdict (retype u32)
+names	global:g_gameAppTimerPeriodMs	keep	our name; no native witness, fits its uses
+names	global:g_gameAppTimerRemainingMs	keep	our name; no native witness, fits its uses
+names	macro:CLEAR_GAME_MANAGER_WINDOW	todo	removed in this lane: the constructor and Close() write the two stores
+names	macro:FREE_GAME_MANAGER	rename:SAFE_DELETE	removed in this lane: its two sites are SAFE_DELETE(m_gameMgr)
+names	file:Object.h	todo	empty header (include guard only) included by 180 files; delete with its includes (cross-file)
+names	file:ScreenGeometry.h	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+names	enumerator:SCREEN_HALF_H_PX	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:SCREEN_HALF_W_PX	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:SCREEN_H_PX	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:SCREEN_W_PX	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	file:TileGeometry.h	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+names	enumerator:TILE_HALF_PX	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:TILE_MASK_PX	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:TILE_SHIFT_PX	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:TILE_SIZE_PX	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	macro:CLAMP_UPPER_INPLACE	keep	our name; no native witness, fits its uses
+names	macro:ROUND_BIAS_FOR_SIGN	keep	our name; no native witness, fits its uses
+names	file:Wap32.h	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+names	enumerator:GAME_WINDOW_FLAGS_NONE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:GAME_WINDOW_FLAG_FIXED_SIZE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:GAME_WINDOW_FLAG_WINDOWED	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	field:CGameApp::m_appActive	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameApp::m_createStruct	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameApp::m_errorCode	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameApp::m_errorDetail	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameApp::m_errorReported	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameApp::m_gameInfo	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameApp::m_gameMgr	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameApp::m_gameWnd	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameApp::m_hAccel	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameApp::m_hInstance	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameApp::m_running	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameApp::m_wc	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameMgr::m_fps	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameMgr::m_fpsSampleFrameCount	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameMgr::m_fpsSampleStartMs	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameMgr::m_frameBudgetMs	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameMgr::m_frameGate	rename:m_paused	every reader treats it as "game paused": FinishLevel(b32 pauseGame, ...) receives ToggleFrameGate(), CGruntzMgr sets it around RequestMultiplayerPause, the tick returns early when set; cross-file (Gruntz/GruntzMgr.cpp, Play.cpp)
+names	field:CGameMgr::m_gameWnd	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameMgr::m_musicEnabled	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameMgr::m_owner	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameMgr::m_soundEnabled	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameMgr::m_targetFps	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameWnd::m_closeGuard	keep	set by OnClose before DestroyWindow so a second WM_CLOSE or ReportError does not destroy twice
+names	field:CGameWnd::m_hwnd	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CGameWnd::m_owner	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:GameInfo::m_hInstance	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:GameInfo::m_pad10c	todo	64 bytes between m_szWindowName and m_szWindowClassName that no function of Gruntz reads by offset (InitInstance copies the whole struct); a fourth 64-byte string by layout; not yet looked for in CClawApp and CGqApp, which fill their own GameInfo
+names	field:GameInfo::m_size	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:GameInfo::m_szCmdLine	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:GameInfo::m_szGameIdentifier	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:GameInfo::m_szWindowClassName	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:GameInfo::m_szWindowName	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:GameInfo::m_windowClassFlags	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:GameInfo::m_windowHeight	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:GameInfo::m_windowWidth	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	global:g_activeGameWnd	keep	our name; no native witness, fits its uses
+names	global:g_gameAppInstanceCount	keep	our name; no native witness, fits its uses
+names	method:CGameApp::CloseResources	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameApp::FreeGameManager	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameApp::GameWindowProc	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameApp::GetGameManager	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameApp::HandleCommand	keep	second parameter is typed GruntzCommandId in engine code shared with Claw and Get Medieval: retype to int in base and CGruntzApp override (cross-file)
+names	method:CGameApp::HasWindowAndManager	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CGameApp::Init	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameApp::InitDefault	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CGameApp::InitInstance	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameApp::InitializeAccelerators	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameApp::InitializeDefaultCreateStruct	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameApp::InitializeDefaultWindowClass	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameApp::InitializeGameManager	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameApp::InitializeGameWindow	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameApp::OnIdle	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameApp::ReportError	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameApp::RunMessageLoop	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameApp::SetRunning	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameApp::ShowError	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameMgr::Close	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameMgr::GetFrameGate	rename:IsPaused	accessor of the pause flag, 19 readers all test "paused"; cross-file
+names	method:CGameMgr::GetGameWindow	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameMgr::HandleCommand	keep	see CGameMgr::IsActive; second parameter is typed GruntzCommandId in a class Claw and Get Medieval share: retype to int in base and overrides (cross-file)
+names	method:CGameMgr::IsActive	keep	name fits (window attached); but its body and CGameMgr::HandleCommand are defined in src/Gruntz/GruntzMgr.cpp at 0x85560/0x85580 between ??1CGameMgr and ??_GCGameMgr: header-inline virtuals of this class, move the bodies into Wap32.h like CGameApp::HandleCommand (cross-file)
+names	method:CGameMgr::IsMusicEnabled	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameMgr::IsSoundEnabled	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameMgr::PerFrameTick	keep	per-frame virtual called from CGameApp::OnIdle; overridden by CGruntzMgr
+names	method:CGameMgr::ResetFpsSampleWindow	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameMgr::ResetFrameTiming	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameMgr::Run	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameMgr::SetFrameRate	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameMgr::SpinWaitForMs	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameMgr::ToggleFrameGate	rename:TogglePause	toggles the pause flag and returns it; result is passed as pauseGame; cross-file
+names	method:CGameMgr::TrySetFrameRate	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CGameWnd::CreateAndShow	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameWnd::Destroy	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameWnd::DiscardMessages	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameWnd::DiscardMessagesInRange	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CGameWnd::GetHwnd	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameWnd::HandleWindowCommand	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameWnd::OnActivateApp	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameWnd::OnChar	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameWnd::OnClose	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameWnd::OnCommand	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameWnd::OnCreate	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameWnd::OnKeyDown	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameWnd::OnKeyUp	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameWnd::OnLButtonDblClk	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameWnd::OnLButtonDown	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameWnd::OnLButtonUp	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameWnd::OnMouseMove	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameWnd::OnMove	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameWnd::OnPaint	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameWnd::OnRButtonDblClk	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameWnd::OnRButtonDown	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameWnd::OnRButtonUp	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameWnd::OnSize	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameWnd::OnSysKeyDown	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameWnd::PreDispatchMessage	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CGameWnd::QuitMessageLoop	rename:OnDestroy	done in this lane: it is the WM_DESTROY handler of GameWindowProc beside OnCreate, OnClose, OnPaint; no override outside the lane
+names	struct:GameInfo	keep	our name; no native witness, fits its uses
+names	typedef:GameWindowFlags	keep	our name; no native witness, fits its uses
+names	file:WapCompress.h	rename:zlib.h	declares zlib compress() under an invented name; callers include <zlib.h>
+names	function:WapCompress	rename:compress	zlib 1.0.4 compress(dest, destLen, source, sourceLen); byte-identical in Get Medieval; cross-file (GameLevel.cpp calls it, label table functions_zlib.tsv)
+names	file:WapObj.h	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+names	enum:CWapObj::ENoSeed	todo	constructor tag: selects a CWapObj constructor that stores id, flags and owner inline; exists to steer inlining across the wwdobjmgr/wwdfactoryobject split; the class has one such constructor in the original
+names	enum:LoadableClassId	keep	our name; no native witness, fits its uses
+names	enumerator:CWapObj::ENoSeed::NO_SEED	todo	see enum CWapObj::ENoSeed
+names	enumerator:LoadableClassId::CLASSID_CALLBACKOBJ	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LoadableClassId::CLASSID_CHILDGROUP	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LoadableClassId::CLASSID_DISPLAY_BUFFERS	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LoadableClassId::CLASSID_FRONT_SURFACE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LoadableClassId::CLASSID_GAMELEVEL	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LoadableClassId::CLASSID_IMAGE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LoadableClassId::CLASSID_IMAGE_SET	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LoadableClassId::CLASSID_IMAGE_SET_REGISTRY	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LoadableClassId::CLASSID_LEVEL_PLANE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LoadableClassId::CLASSID_LOGICRECORD	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LoadableClassId::CLASSID_LOGICRECORDREGISTRY	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LoadableClassId::CLASSID_NONE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LoadableClassId::CLASSID_PALETTE_REGISTRY	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LoadableClassId::CLASSID_PALETTE_RESOURCE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LoadableClassId::CLASSID_RENDER_BUFFER	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LoadableClassId::CLASSID_RENDER_SURFACE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LoadableClassId::CLASSID_TRANSIENT_DRAW_ITEM	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LoadableClassId::CLASSID_TRANSIENT_DRAW_LIST	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LoadableClassId::CLASSID_TRANSIENT_PIXEL	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LoadableClassId::CLASSID_WWD_CONTAINER_OBJECT	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LoadableClassId::CLASSID_WWD_DEFERRED_OBJECT	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LoadableClassId::CLASSID_WWD_DOT_OBJECT	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:LoadableClassId::CLASSID_WWD_SPRITE_OBJECT	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	enumerator:WAPOBJ_ID_NONE	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+names	field:CWapObj::m_flags	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CWapObj::m_id	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	field:CWapObj::m_world	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+names	method:CWapObj::AddFlags	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWapObj::ClearFlags	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWapObj::GetClassId	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWapObj::GetWorld	keep	our name; fits its body; callers in other lanes not re-read
+names	method:CWapObj::IsLoaded	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWapObj::IsReady	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	method:CWapObj::Unload	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
+names	unit:wwdobjmgr+wwdfactoryobject	move	one translation unit: 0x1591e0..0x15ccc8 is contiguous; the first half of WwdFactoryObject.cpp is the header-inline code of the object classes emitted by WwdObjMgr.cpp. Move those bodies into the class headers, drop the tag constructors (CWapObj::ENoSeed, CGameObject::EInlineBase, EInlineBaseAndRegion, CRenderState::EInlineSeed, WwdRegion/WwdDirtyRect seeds), keep CAniAdvanceCursor in its own file
+names	unit:gamelevelmove+wwdspatialmgr	move	one translation unit (see file:GameLevelMove.cpp): merge the two sources and units
+names	method:CGameLevel::BacktrackRightX	move	with BacktrackLeftX, BacktrackBottomY, BacktrackTopY: second bodies of ResolveRightX..ResolveTopY (retained at 0x167a20..0x167d80, no caller). One explanation gives both: the resolvers are inline and call an inline tile probe; inside MoveStep* the probe sits at inline depth 2 and stays a call to CGameLevel::AxisProbe (GameLevel.cpp), in the retained copies it is expanded. Make AxisProbe the inline that PROBE_TILE stands for (Gruntz/GameLevel.h) and delete the Backtrack copies
+names	method:CDDrawChildGroup::*	retype	boolean results and parameters declared i32 in DDrawMgr/DDrawChildGroup.h: AddObject, AttachSprite, BoxesOverlap, RectsOverlap, CheckSortOrder, IsKindUnique, LoadObjects, SerializeObjects, DeserializeObjects, DispatchSerializationToObjects, WriteObjectSnapshots return BOOL; InsertSorted(addToMaps) and UpdateObjects(advanceClock) take BOOL; the third parameter of DeserializeObjects is a flags word (bit 0 traces names), not LogicTypeId
+names	method:CWwdGrid::*	retype	Gruntz/WwdGrid.h and WwdGridIter.h: Setup and Add return BOOL, Query(doRemove), CWwdGridIter::Start/Init(remove) take BOOL, m_allocated is BOOL; Setup copies RECT into WwdRect with memcpy: one of the two types is wrong (retail copies 16 bytes)
+names	method:CAniAdvanceCursor::*	retype	Gruntz/AniAdvanceCursor.h: Serialize, Deserialize, SerializeDispatch return BOOL; m_currentEventCode, m_pendingEventCode and the result of Advance are AnimationEventCode (0 = ANIM_EVENT_NONE, -1 = ANIM_EVENT_NO_ANIMATION); RestartAnimation(resetElapsedTime) takes BOOL
+names	method:CLogicRecord::*	retype	DDrawMgr/LogicRecord.h: Init and Consume return BOOL; Init(flags) takes LogicRecordFlags
+names	method:CImageSet::*	retype	Image/ImageSet.h: FindFrame and ReloadFrame return BOOL
+names	method:CGameLevel::BroadPhase	retype	Gruntz/GameLevel.h: returns BOOL (TRUE when a collision stops the move)
+names	override:IsLoaded/IsReady/Setup/SerializeDispatch/handlers	retype	the bases in this lane return BOOL now (CWapObj::IsLoaded, IsReady; CGameObject::Setup, SerializeDispatch; CGameWnd handlers; CGameMgr::Run, PerFrameTick, IsActive, HandleCommand; CGameApp::Init, InitInstance, HandleCommand): overrides in other lanes still spell i32 (same type, compiles) and should follow
+names	param:CGameApp::Init::windowClassFlags	retype	GameWindowFlags, the type of the GameInfo field it fills; overridden by CGruntzApp::Init (cross-file, changes the mangled name)
