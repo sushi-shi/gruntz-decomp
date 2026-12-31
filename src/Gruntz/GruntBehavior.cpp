@@ -3089,24 +3089,19 @@ i32 CGrunt::StartEntranceAnimation(GruntEntranceMode mode) {
 #define COMPLETE_ENTRANCE_COMMIT()                                                                 \
     do {                                                                                           \
         m_entranceCommitted = true;                                                                \
-        i32 sortKey = m_object->m_screenY + 0x186a0;                                               \
-        m_object->SetSortKey(sortKey);                                                             \
-        CAnimationSequence* found = NULL;                                                          \
-        CAnimationSequence* cached = m_wwdObject->GetAnimationCursor().GetAnimation();             \
-        MapLookup(                                                                                 \
-            m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,                         \
-            "GRUNTZ_ENTRANCEZ_DROP",                                                               \
-            found                                                                                  \
-        );                                                                                         \
-        if (found == cached) {                                                                     \
+        m_object->SetSortKey(m_object->m_screenY + 0x186a0);                                       \
+        if (m_wwdObject->GetAnimationCursor().GetAnimation()                                       \
+            == MapFind<CAnimationSequence>(                                                        \
+                m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,                     \
+                "GRUNTZ_ENTRANCEZ_DROP"                                                            \
+            )) {                                                                                   \
             if (m_playerIndex == g_curPlayer) {                                                    \
                 g_gameReg->VoiceMgr()->PlayVoice(this, VOICE_CURSOR_GOOD, -1, 0, -1, -1);          \
                 m_triggerMgr->SelectUnit(m_playerIndex, m_unitIndex, 0, 0);                        \
             }                                                                                      \
             m_spawnProtectionActive = true;                                                        \
             m_entranceTiming.Start(g_buteMgr.GetDword("Grunt", "EntranceSafeTime", 5000));         \
-            m_flashTiming.m_intervalLo = 0;                                                        \
-            m_flashTiming.m_intervalHi = 0;                                                        \
+            m_flashTiming.m_interval = 0;                                                          \
         } else if (m_triggerMgr->IsUnitSelected(m_playerIndex, m_unitIndex)) {                     \
             Select();                                                                              \
         }                                                                                          \
