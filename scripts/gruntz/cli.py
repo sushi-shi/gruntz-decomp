@@ -22,6 +22,9 @@
                                      inline-model
     gruntz lineage <sub>             discover, inventory and verify surviving
                                      LithTech source-lineage decisions
+    gruntz sibling <sub>             compare retail functions with the other
+                                     builds we hold (status, find, census,
+                                     diff, check)
     gruntz permute <verb>            classified state/variant search or island campaign
     gruntz ghidra <sub>              one-way viewer export: the retail image
                                      as a labelled Ghidra project (build,
@@ -50,7 +53,7 @@ TOOLS = ("wine", "cl", "link", "rc", "delinker", "pdbutil", "objdiff",
 
 
 #: Query families where rc=1 answers "different", not "failed".
-QUERY_COMMANDS = {"sema", "walls", "lineage"}
+QUERY_COMMANDS = {"sema", "walls", "lineage", "sibling"}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -76,7 +79,8 @@ def _dispatch(argv: list[str]) -> int:
              "delink": "gruntz.delink.run", "compare": "gruntz.compare.run"}[cmd])
         sys.argv = [f"gruntz {cmd}", *rest]
         return mod.main()
-    if cmd in ("sema", "walls", "ghidra", "verify", "rsrc", "lsp", "lineage", "clean"):
+    if cmd in ("sema", "walls", "ghidra", "verify", "rsrc", "lsp", "lineage", "clean",
+               "sibling"):
         import importlib
         return importlib.import_module(f"gruntz.{cmd}").main(rest)
     if cmd == "permute":

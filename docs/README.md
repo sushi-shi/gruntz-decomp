@@ -13,6 +13,7 @@ Start with the root [README](../README.md) for setup and the build loop.
 - [clangd](tooling/clangd.md) and [runtime DLLs](vc5/runtime-dlls.md).
 
 - [Other builds as evidence](oracles/README.md) and [Monolith's games and what they share](research/monolith-games.md).
+- [Sibling builds](tooling/sibling.md): `gruntz sibling` compares retail's functions, and our compiled ones, with those builds.
 
 ## Source of truth and storage
 

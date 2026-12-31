@@ -1,0 +1,185 @@
+# Other builds that hold Gruntz code, read by `gruntz sibling`.
+#
+# One [[build]] per distinct program file. A build is identified by sha256;
+# its file is looked up under $GRUNTZ_SIBLINGS (or --root), so no path is
+# written here. `linked` is the PE header's link date, `file` the name the
+# program has on its medium, `size` its length in bytes (the index hashes
+# only files of a listed size).
+#
+# family: gruntz   - another build of the game; a function that differs
+#                    from retail is located and classified
+#         claw, medieval - the sibling games built on the same engine code;
+#                    only unchanged functions are reported
+#
+# The reference is retail GRUNTZ.EXE (1998-12-05) and is not listed.
+
+[[build]]
+key = "demo"
+family = "gruntz"
+linked = "1998-12-05"
+file = "GruntDem.exe"
+size = 2483200
+sha256 = "052f4a210a2ebee18058719e5b27b5e7a99706c5de22e4551c4985308c3ff111"
+note = "demo, linked three minutes before retail"
+
+[[build]]
+key = "demo-1999-01"
+family = "gruntz"
+linked = "1999-01-26"
+file = "GruntDem.exe"
+size = 2484224
+sha256 = "b5face890a83cb44ac71320082643118e9aef6d5342e9974ef3d68c7bc065737"
+note = "demo 1.0.0.77, from Monolith's FTP server"
+
+[[build]]
+key = "v101"
+family = "gruntz"
+linked = "1999-01-26"
+file = "GAME_GRUNTZ.EXE"
+size = 2513920
+sha256 = "d87a67ee2f382f1168789847c094225cb06bc688b24b663d526fb6c6b2787739"
+note = "full game 1.0.0.77, the 1.01 patch level"
+
+[[build]]
+key = "demo-1999-02"
+family = "gruntz"
+linked = "1999-02-03"
+file = "gruntdem.exe"
+size = 2479616
+sha256 = "a6c396d61f0b93d77d45e03e8581541dc33db8ff6c577adfa28146fd8eff9a4a"
+note = "German demo"
+
+[[build]]
+key = "europe"
+family = "gruntz"
+linked = "1999-03-01"
+file = "GAME_GRUNTZ.EXE"
+size = 2512896
+sha256 = "e057dfa490545bdc12bcb51c76f9a6b31a1b1c0cc0841cc351a4008e3603081d"
+note = "full game, Europe"
+
+[[build]]
+key = "poland"
+family = "gruntz"
+linked = "1999-05-17"
+file = "Gruntz.exe"
+size = 2503168
+sha256 = "76ce196088b4a375b24ecbc4ffd49e1ba121ac0e28b5776186969c6812cdca44"
+note = "full game, Poland"
+
+[[build]]
+key = "claw-1997-07-13"
+family = "claw"
+linked = "1997-07-13"
+file = "CLAW.EXE"
+size = 1308160
+sha256 = "350b8d51e1cd52037cd31a7722197a815e4206e7d3052ec632465f1354726263"
+note = "Claw 1.0"
+
+[[build]]
+key = "claw-1997-08-14"
+family = "claw"
+linked = "1997-08-14"
+file = "CLAW.EXE"
+size = 1311744
+sha256 = "bbc6eed7bdeb1cecb7a652389be5459ce6efe7f30c08185934a96518ec5210ca"
+note = "Claw 1.0, Spanish disc"
+
+[[build]]
+key = "claw-1997-09-09"
+family = "claw"
+linked = "1997-09-09"
+file = "CLAW.EXE"
+size = 1317888
+sha256 = "6e90e6ce8a9bb3da6eca305ee0b39117591180fb7b634804a198dd70104dae1b"
+note = "Claw, OEM disc"
+
+[[build]]
+key = "claw-1997-09-20"
+family = "claw"
+linked = "1997-09-20"
+file = "CLAW.EXE"
+size = 1321472
+sha256 = "7d610fde2a9dab504d6a1da7e5f27454e7422d22a7c7c9d793245b6d6c2c8485"
+note = "Claw, retail disc"
+
+[[build]]
+key = "claw-1998-01-06"
+family = "claw"
+linked = "1998-01-06"
+file = "CLAW.EXE"
+size = 1369600
+sha256 = "ae42960a376eab6029408f0e67d343cfefefeb70847cf14a6a24c6ea39205bbb"
+note = "Claw 1.2 update"
+
+[[build]]
+key = "claw-1998-01-26"
+family = "claw"
+linked = "1998-01-26"
+file = "CLAW.EXE"
+size = 1368576
+sha256 = "46a130c57e724a7d6618635e89b97d92083d8be7fa3f0dbaeb5d3d63eaca9d10"
+note = "Claw 1.2, Brazilian Portuguese"
+
+[[build]]
+key = "claw-1998-02-19"
+family = "claw"
+linked = "1998-02-19"
+file = "CLAW.EXE"
+size = 1378816
+sha256 = "693d7f6e7987c050b4b0ce8afc81d8cd78225b90ae7cd28c527e75216736f726"
+note = "Claw, Japan"
+
+[[build]]
+key = "claw-1998-04-03"
+family = "claw"
+linked = "1998-04-03"
+file = "CLAW.EXE"
+size = 1371648
+sha256 = "39bd0515c5878a52667c7cdb7140e1895f2efb595be889e98dba07dae1069541"
+note = "Claw 1.3 update"
+
+[[build]]
+key = "gm-demo-1998-04-14"
+family = "medieval"
+linked = "1998-04-14"
+file = "GMDEMO.EXE"
+size = 1058816
+sha256 = "3d20b70007c7dd573d7dcdfe47e3cb405d9b0aae229e8c9bfbebeb3a5b1aa6e5"
+note = "Get Medieval demo"
+
+[[build]]
+key = "gm-1998-04-29"
+family = "medieval"
+linked = "1998-04-29"
+file = "MEDIEVAL.EXE"
+size = 1116672
+sha256 = "279d7f0632785069c4a82014c905d384922c9e323b5c36e9ae91edbc85043fb3"
+note = "Get Medieval, US disc"
+
+[[build]]
+key = "gm-demo-1999-02-24"
+family = "medieval"
+linked = "1999-02-24"
+file = "GMDEMO.EXE"
+size = 1060352
+sha256 = "52d78a7925e4d9931158557cac87da7280f00ea39cec6a3f1d564fc6984f3cf4"
+note = "Get Medieval demo, on the Polish Gruntz disc"
+
+[[build]]
+key = "gm-1999-03-17"
+family = "medieval"
+linked = "1999-03-17"
+file = "Medieval.exe"
+size = 1117184
+sha256 = "0e3915398f015b620ca26e68717d567eb04ffb6a80ecde2f8f9460b52146cfa9"
+note = "Get Medieval, Hungarian disc"
+
+[[build]]
+key = "gm-1999-03-18"
+family = "medieval"
+linked = "1999-03-18"
+file = "MEDIEVAL.EXE"
+size = 1119232
+sha256 = "2d0da946a6060828a1ffa56b2b8dc1c86998a7c48710a4cbd944c20abd34f79f"
+note = "Get Medieval, Spanish disc"

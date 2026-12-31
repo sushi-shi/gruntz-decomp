@@ -11,6 +11,9 @@ The files are not in the repository. They live in a local archive folder,
 `SHA256SUMS`. Every file is data: read it, never run it, and never use a
 decompiler on any Gruntz build.
 
+`gruntz sibling` compares retail's functions with the builds listed in
+`config/siblings.toml`; see [sibling builds](../tooling/sibling.md).
+
 ## Gruntz builds
 
 | Build | Version | Linked | Linker | Notes |
