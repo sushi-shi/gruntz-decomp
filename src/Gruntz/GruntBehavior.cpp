@@ -2071,28 +2071,16 @@ RVA(0x00063b60, 0x1cf)
 i32 CGrunt::UpdateWalkAnimation() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     u32 elapsed = m_walkVoiceTiming.Elapsed();
-    if (elapsed <= 0x2710) {
+    if (elapsed <= 10000) {
         return 0;
     }
     if (elapsed % MILLIS_PER_SECOND != 0) {
         return 0;
     }
-    i32 v;
-    i32 range = 0x7531 - elapsed;
-    if (range == 0) {
-        if ((GetRandomNumber() & 1)) {
-            v = elapsed;
-        } else {
-            v = 0x7530;
-        }
-    } else {
-        v = GetRandomNumber() % range + elapsed;
-    }
-    if (v <= 0x7148) {
+    if (RandRange(elapsed, 30000) <= 29000) {
         return 0;
     }
-    i32 pick = GetRandomNumber() % 0x65;
-    if (pick > 0x19) {
+    if (RandRange(0, 100) > 25) {
         PLAY_VOICE_IN_VIEW(VOICE_NORMALGRUNT_WALK);
     } else {
         PLAY_GRUNT_CUE_IN_VIEW(GRUNT_VOICE_WALK);
