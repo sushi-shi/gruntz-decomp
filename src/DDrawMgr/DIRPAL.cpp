@@ -17,6 +17,9 @@
 // Retail value of __FILE__ here; the line arguments are its __LINE__ values.
 #define DIRPAL_FILE "C:\\Proj\\DDrawMgr\\DIRPAL.CPP"
 
+DATA(0x002bed00)
+CDirectDrawMgr* g_directDrawMgr = NULL;
+
 RVA(0x00147390, 0x78)
 i32 CDDPalette::Create(IDirectDraw2* dd, PALETTEENTRY* entries, u32 flags) {
     m_entries = new PALETTEENTRY[PALETTE_ENTRY_COUNT];

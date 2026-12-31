@@ -3,7 +3,7 @@
 #include <rva.h>
 
 #include <ComOutRef.h>
-#include <DDrawMgr/ClutTable.h>
+#include <DDrawMgr/BlendTable.h>
 #include <DDrawMgr/ColorDepth.h>
 #include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDSurface.h>
@@ -38,11 +38,16 @@ RVA_DYNINIT(0x0013e080, 0xe, g_imageCache)
 RVA_DYNINIT(0x0013e090, 0xa, g_imageCache)
 DATA(0x00253c88)
 CPtrArray g_imageCache;
+
 DATA(0x00253ca0)
-u16 g_clut[CLUT_ENTRY_COUNT];
+u16 g_BlendGreen[BLEND_LEVEL_COUNT][BLEND_CHANNEL_VALUE_COUNT][BLEND_CHANNEL_VALUE_COUNT];
+DATA(0x00263ca0)
+u16 g_BlendBlue[BLEND_LEVEL_COUNT][BLEND_CHANNEL_VALUE_COUNT][BLEND_CHANNEL_VALUE_COUNT];
+DATA(0x00273ca0)
+u16 g_BlendRed[BLEND_LEVEL_COUNT][BLEND_CHANNEL_VALUE_COUNT][BLEND_CHANNEL_VALUE_COUNT];
 
 DATA(0x00283ca0)
-u16 g_lut16[256] = {0};
+u16 g_lut16[256];
 DATA(0x00283ea0)
 i32 g_rUp;
 DATA(0x00283ea4)
@@ -660,159 +665,84 @@ i32 CDDSurface::ShadeBlt(
     if (m_bytesPerPixel != PIXEL16_BYTES_PER_PIXEL) {
         return 0;
     }
-    {
-        i32 srcW = sr.right - sr.left;
-        i32 dstW = dr.right - dr.left;
-        if (dstW != srcW) {
-            return 0;
-        }
-        i32 srcH = sr.bottom - sr.top;
-        i32 dstH = dr.bottom - dr.top;
-        if (dstH != srcH) {
-            return 0;
-        }
-        if (dr.left < 0) {
-            return 0;
-        }
-        if (dr.top < 0) {
-            return 0;
-        }
-        if (dr.right > static_cast<i32>(m_apiDesc.dwWidth)) {
-            return 0;
-        }
-        if (dr.bottom > static_cast<i32>(m_apiDesc.dwHeight)) {
-            return 0;
-        }
-        if (sr.left < 0) {
-            return 0;
-        }
-        if (sr.top < 0) {
-            return 0;
-        }
-        if (sr.right > srcW) {
-            return 0;
-        }
-        if (sr.bottom > srcH) {
-            return 0;
-        }
+    i32 srcW = sr.right - sr.left;
+    i32 dstW = dr.right - dr.left;
+    if (dstW != srcW) {
+        return 0;
+    }
+    i32 srcH = sr.bottom - sr.top;
+    i32 dstH = dr.bottom - dr.top;
+    if (dstH != srcH) {
+        return 0;
+    }
+    if (dr.left < 0 || dr.top < 0 || dr.right > GetWidth() || dr.bottom > GetHeight()) {
+        return 0;
+    }
+    if (sr.left < 0 || sr.top < 0 || sr.right > srcW || sr.bottom > srcH) {
+        return 0;
     }
 
-    u16 *dstPtr = static_cast<u16*>(Lock(NULL)), *srcPtr = static_cast<u16*>(src->Lock(NULL));
-    i32 dstStride = m_apiDesc.lPitch / 2;
-    dstPtr += dr.top * dstStride + dr.left;
-    i32 srcStride = src->m_apiDesc.lPitch / 2;
-    srcPtr += sr.top * srcStride + sr.left;
-    i32 dstRowAdv = dstStride + dr.left - dr.right;
-    i32 width = dr.right - dr.left;
-    i32 srcRowAdv = srcStride + sr.left - sr.right;
+    u16* dstPix = static_cast<u16*>(Lock(NULL));
+    u16* srcPix = static_cast<u16*>(src->Lock(NULL));
+    dstPix += dr.top * (m_apiDesc.lPitch / 2) + dr.left;
+    srcPix += sr.top * (src->m_apiDesc.lPitch / 2) + sr.left;
+    i32 dstStep = m_apiDesc.lPitch / 2 - (dr.right - dr.left);
+    i32 srcStep = src->m_apiDesc.lPitch / 2 - (sr.right - sr.left);
     i32 height = dr.bottom - dr.top;
-    u16* temp = new u16[width * 2];
-    i32 bank = static_cast<u8>(shade) / 8 * CLUT_ALPHA_BANK_ENTRY_COUNT * sizeof(u16);
-    i32 redDown = g_rDown;
+    i32 width = dr.right - dr.left;
+    u16 red, green, blue;
+    u16* scratch = new u16[width * 2];
+    i32 level = static_cast<u8>(shade) / 8;
+    u16* redTable = g_BlendRed[level][0];
+    u16* greenTable = g_BlendGreen[level][0];
+    u16* blueTable = g_BlendBlue[level][0];
 
-    if (redDown == PIXEL16_RED_DOWN && g_gDown == redDown && g_bDown == redDown
-        && g_rUp == RGB555_RED_UP && g_gUp == PIXEL16_GREEN_UP) {
-
-        if (height > 0) {
-            i32 rows = height;
-            do {
-                memcpy(temp, dstPtr, width * 2);
-                if (width > 0) {
-                    i32 n = width;
-                    u16* t = temp;
-                    do {
-                        u32 tp = *t;
-                        u32 sp = *srcPtr;
-
-                        u16 v = Clut16(
-                            CLUT_BLUE_OFFSET * sizeof(u16) + bank
-                            + (((tp & RGB555_CHANNEL_MASK) << RGB555_CHANNEL_BITS)
-                               + (sp & RGB555_CHANNEL_MASK))
-                                  * sizeof(u16)
-                        );
-                        v |= Clut16(
-                            CLUT_RED_OFFSET * sizeof(u16) + bank
-                            + ((sp >> RGB555_RED_UP)
-                               + ((tp >> PIXEL16_GREEN_UP) & ~RGB555_CHANNEL_MASK))
-                                  * sizeof(u16)
-                        );
-                        v |= Clut16(
-                            CLUT_GREEN_OFFSET * sizeof(u16) + bank
-                            + ((((tp >> PIXEL16_GREEN_UP) & RGB555_CHANNEL_MASK)
-                                << RGB555_CHANNEL_BITS)
-                               + (RGB555_CHANNEL_MASK & (sp >> PIXEL16_GREEN_UP)))
-                                  * sizeof(u16)
-                        );
-                        *dstPtr = v;
-                        dstPtr++;
-                        srcPtr++;
-                        t++;
-                    } while (--n != 0);
-                }
-                dstPtr += dstRowAdv;
-                srcPtr += srcRowAdv;
-            } while (--rows != 0);
+    if (PIXEL_FORMAT_IS_RGB555) {
+        for (i32 y = 0; y < height; y++) {
+            memcpy(scratch, dstPix, width * sizeof(u16));
+            for (i32 x = 0; x < width; x++) {
+                red = redTable[BLEND555_RED_INDEX(*srcPix, scratch[x])];
+                green = greenTable[BLEND555_GREEN_INDEX(*srcPix, scratch[x])];
+                blue = blueTable[BLEND_BLUE_INDEX(*srcPix, scratch[x])];
+                *dstPix = red | green | blue;
+                dstPix++;
+                srcPix++;
+            }
+            dstPix += dstStep;
+            srcPix += srcStep;
         }
-    } else if (redDown == PIXEL16_RED_DOWN && g_gDown == RGB565_GREEN_DOWN && g_bDown == redDown
-               && g_rUp == RGB565_RED_UP && g_gUp == PIXEL16_GREEN_UP) {
-
-        if (height > 0) {
-            i32 rows = height;
-            do {
-                memcpy(temp, dstPtr, width * 2);
-                if (width > 0) {
-                    i32 n = width;
-                    u16* t = temp;
-                    do {
-                        u32 tp = *t;
-                        u32 sp = *srcPtr;
-
-                        u16 v = Clut16(
-                            CLUT_BLUE_OFFSET * sizeof(u16) + bank
-                            + (((tp & RGB555_CHANNEL_MASK) << RGB555_CHANNEL_BITS)
-                               + (sp & RGB555_CHANNEL_MASK))
-                                  * sizeof(u16)
-                        );
-                        v |= Clut16(
-                            CLUT_RED_OFFSET * sizeof(u16) + bank
-                            + ((sp >> RGB565_RED_UP)
-                               + ((tp >> RGB565_GREEN_TO_5_SHIFT) & ~RGB555_CHANNEL_MASK))
-                                  * sizeof(u16)
-                        );
-                        v |= Clut16(
-                            CLUT_GREEN_OFFSET * sizeof(u16) + bank
-                            + ((((tp >> RGB565_GREEN_TO_5_SHIFT) & RGB555_CHANNEL_MASK)
-                                << RGB555_CHANNEL_BITS)
-                               + ((sp >> RGB565_GREEN_TO_5_SHIFT) & RGB555_CHANNEL_MASK))
-                                  * sizeof(u16)
-                        );
-                        *dstPtr = v;
-                        dstPtr++;
-                        srcPtr++;
-                        t++;
-                    } while (--n != 0);
-                }
-                dstPtr += dstRowAdv;
-                srcPtr += srcRowAdv;
-            } while (--rows != 0);
+    } else if (g_rDown == PIXEL16_RED_DOWN && g_gDown == RGB565_GREEN_DOWN
+               && g_bDown == PIXEL16_BLUE_DOWN && g_rUp == RGB565_RED_UP
+               && g_gUp == PIXEL16_GREEN_UP) {
+        for (i32 y = 0; y < height; y++) {
+            memcpy(scratch, dstPix, width * sizeof(u16));
+            for (i32 x = 0; x < width; x++) {
+                red = redTable[BLEND565_RED_INDEX(*srcPix, scratch[x])];
+                green = greenTable[BLEND565_GREEN_INDEX(*srcPix, scratch[x])];
+                blue = blueTable[BLEND_BLUE_INDEX(*srcPix, scratch[x])];
+                *dstPix = red | green | blue;
+                dstPix++;
+                srcPix++;
+            }
+            dstPix += dstStep;
+            srcPix += srcStep;
         }
     } else {
-        goto reject;
+        delete[] scratch;
+        Unlock();
+        src->Unlock();
+        return 0;
     }
+
     Unlock();
     src->Unlock();
-    delete[] temp;
+    delete[] scratch;
     return 1;
-reject:
-    delete[] temp;
-    Unlock();
-    src->Unlock();
-    return 0;
 }
 
 RVA(0x0013f460, 0x2da)
 i32 CDDSurface::ShadeRect(i32 pct, RECT* clip) {
-    if (pct > CLUT_BLEND_PERCENT_MAX) {
+    if (pct > 100) {
         return 0;
     }
     RECT rc;
@@ -820,84 +750,57 @@ i32 CDDSurface::ShadeRect(i32 pct, RECT* clip) {
         if (clip->left < 0) {
             return 0;
         }
-        if (clip->right > static_cast<i32>(m_apiDesc.dwWidth)) {
+        if (clip->right > GetWidth()) {
             return 0;
         }
         if (clip->top < 0) {
             return 0;
         }
-        if (clip->bottom > static_cast<i32>(m_apiDesc.dwHeight)) {
+        if (clip->bottom > GetHeight()) {
             return 0;
         }
         CopyRect(&rc, clip);
     } else {
         rc = CRect(0, 0, m_apiDesc.dwWidth, m_apiDesc.dwHeight);
     }
-    pct = pct * CLUT_BLEND_LEVEL_COUNT / CLUT_BLEND_PERCENT_MAX;
-    u16* src = static_cast<u16*>(Lock(NULL));
-    i32 rowPix = m_apiDesc.lPitch / 2;
-    u16* srcPix = src + rc.top * rowPix + rc.left;
-    i32 stride = rc.left - rc.right + rowPix;
-    i32 width = rc.right - rc.left;
+    pct = pct * BLEND_LEVEL_COUNT / 100;
+    u16* pixel = static_cast<u16*>(Lock(NULL));
+    pixel += rc.top * (m_apiDesc.lPitch / 2) + rc.left;
+    i32 rowStep = m_apiDesc.lPitch / 2 - (rc.right - rc.left);
     i32 height = rc.bottom - rc.top;
+    i32 width = rc.right - rc.left;
     u16* scratch = new u16[width * 2];
-    i32 off = pct << CLUT_LEVEL_BYTE_SHIFT;
+    u16* blueTable = g_BlendBlue[pct][0];
+    u16* greenTable = g_BlendGreen[pct][0];
+    u16* redTable = g_BlendRed[pct][0];
 
     if (PIXEL_FORMAT_IS_RGB555) {
-        for (; height > 0; height--) {
-            memcpy(scratch, srcPix, width * 2);
-            if (width > 0) {
-                u16* rd = scratch;
-                i32 x = width;
-                do {
-                    u32 p = *rd++;
-                    u32 blue = p & RGB555_CHANNEL_MASK;
-                    u32 hi = p >> PIXEL16_GREEN_UP;
-                    u32 green = hi & RGB555_CHANNEL_MASK;
-                    u32 red = hi & ~RGB555_CHANNEL_MASK;
-                    *srcPix++ = static_cast<u16>(
-                        (Clut16(
-                             CLUT_BLUE_OFFSET * sizeof(u16) + off
-                             + (blue << CLUT_CHANNEL_VALUE_BYTE_SHIFT)
-                         )
-                         | Clut16(
-                             CLUT_GREEN_OFFSET * sizeof(u16) + off
-                             + (green << CLUT_CHANNEL_VALUE_BYTE_SHIFT)
-                         )
-                         | Clut16(CLUT_RED_OFFSET * sizeof(u16) + off + red * sizeof(u16)))
-                    );
-                } while (--x != 0);
+        for (i32 y = 0; y < height; y++) {
+            memcpy(scratch, pixel, width * sizeof(u16));
+            for (i32 x = 0; x < width; x++) {
+                *pixel = blueTable[(scratch[x] & RGB555_CHANNEL_MASK) << RGB555_CHANNEL_BITS]
+                         | greenTable
+                             [((scratch[x] >> PIXEL16_GREEN_UP) & RGB555_CHANNEL_MASK)
+                              << RGB555_CHANNEL_BITS]
+                         | redTable[(scratch[x] >> PIXEL16_GREEN_UP) & ~RGB555_CHANNEL_MASK];
+                pixel++;
             }
-            srcPix += stride;
+            pixel += rowStep;
         }
     } else if (g_rDown == PIXEL16_RED_DOWN && g_gDown == RGB565_GREEN_DOWN
                && g_bDown == PIXEL16_BLUE_DOWN && g_rUp == RGB565_RED_UP
                && g_gUp == PIXEL16_GREEN_UP) {
-        for (; height > 0; height--) {
-            memcpy(scratch, srcPix, width * 2);
-            if (width > 0) {
-                u16* rd = scratch;
-                i32 x = width;
-                do {
-                    u32 p = *rd++;
-                    u32 blue = p & RGB555_CHANNEL_MASK;
-                    u32 hi = p >> RGB565_GREEN_TO_5_SHIFT;
-                    u32 green = hi & RGB555_CHANNEL_MASK;
-                    u32 red = hi & ~RGB555_CHANNEL_MASK;
-                    *srcPix++ = static_cast<u16>(
-                        (Clut16(
-                             CLUT_BLUE_OFFSET * sizeof(u16) + off
-                             + (blue << CLUT_CHANNEL_VALUE_BYTE_SHIFT)
-                         )
-                         | Clut16(
-                             CLUT_GREEN_OFFSET * sizeof(u16) + off
-                             + (green << CLUT_CHANNEL_VALUE_BYTE_SHIFT)
-                         )
-                         | Clut16(CLUT_RED_OFFSET * sizeof(u16) + off + red * sizeof(u16)))
-                    );
-                } while (--x != 0);
+        for (i32 y = 0; y < height; y++) {
+            memcpy(scratch, pixel, width * sizeof(u16));
+            for (i32 x = 0; x < width; x++) {
+                *pixel = blueTable[(scratch[x] & RGB555_CHANNEL_MASK) << RGB555_CHANNEL_BITS]
+                         | greenTable
+                             [((scratch[x] >> RGB565_GREEN_TO_5_SHIFT) & RGB555_CHANNEL_MASK)
+                              << RGB555_CHANNEL_BITS]
+                         | redTable[(scratch[x] >> RGB565_GREEN_TO_5_SHIFT) & ~RGB555_CHANNEL_MASK];
+                pixel++;
             }
-            srcPix += stride;
+            pixel += rowStep;
         }
     } else {
         delete[] scratch;
@@ -913,70 +816,29 @@ i32 CDDSurface::ShadeRect(i32 pct, RECT* clip) {
 RVA(0x0013f740, 0x1c8)
 void BuildColorChannelTables() {
     if (PIXEL_FORMAT_IS_RGB555) {
-        i32 bShift = g_bUp;
-        i32 a = 0;
-        i32 stepA = CLUT_BLEND_LEVEL_COUNT;
-        do {
-            i32 base = a << CLUT_LEVEL_BYTE_SHIFT;
-            i32 varB = 0;
-            i32 countB = CLUT_BLEND_LEVEL_COUNT;
-            do {
-                i32 bDiv = varB / CLUT_BLEND_LEVEL_COUNT;
-                i32 varD = 0;
-                i32 k = CLUT_BLEND_LEVEL_COUNT;
-                do {
-                    i32 sum = varD / CLUT_BLEND_LEVEL_COUNT + bDiv;
-                    ClutStore16(
-                        CLUT_RED_OFFSET * sizeof(u16) + base,
-                        static_cast<u16>((sum << RGB555_RED_UP))
-                    );
-                    ClutStore16(
-                        CLUT_GREEN_OFFSET * sizeof(u16) + base,
-                        static_cast<u16>((sum << PIXEL16_GREEN_UP))
-                    );
-                    ClutStore16(
-                        CLUT_BLUE_OFFSET * sizeof(u16) + base,
-                        static_cast<u16>((sum << bShift))
-                    );
-                    base += sizeof(u16);
-                    varD += stepA;
-                } while (--k != 0);
-                varB += a;
-            } while (--countB != 0);
-            a++;
-        } while (--stepA > 0);
+        for (i32 level = 0; level < BLEND_LEVEL_COUNT; level++) {
+            for (i32 dst = 0; dst < BLEND_CHANNEL_VALUE_COUNT; dst++) {
+                for (i32 src = 0; src < BLEND_CHANNEL_VALUE_COUNT; src++) {
+                    i32 value = src * (BLEND_LEVEL_COUNT - level) / BLEND_LEVEL_COUNT
+                                + dst * level / BLEND_LEVEL_COUNT;
+                    g_BlendRed[level][dst][src] = static_cast<u16>(value << RGB555_RED_UP);
+                    g_BlendGreen[level][dst][src] = static_cast<u16>(value << PIXEL16_GREEN_UP);
+                    g_BlendBlue[level][dst][src] = static_cast<u16>(value << g_bUp);
+                }
+            }
+        }
     } else {
-        i32 a = 0;
-        i32 stepA = CLUT_BLEND_LEVEL_COUNT;
-        do {
-            i32 base = a << CLUT_LEVEL_BYTE_SHIFT;
-            i32 varB = 0;
-            i32 countB = CLUT_BLEND_LEVEL_COUNT;
-            do {
-                i32 bDiv = varB / CLUT_BLEND_LEVEL_COUNT;
-                i32 varD = 0;
-                i32 k = CLUT_BLEND_LEVEL_COUNT;
-                do {
-                    i32 sum = varD / CLUT_BLEND_LEVEL_COUNT + bDiv;
-                    ClutStore16(
-                        CLUT_RED_OFFSET * sizeof(u16) + base,
-                        static_cast<u16>((sum << g_rUp))
-                    );
-                    ClutStore16(
-                        CLUT_GREEN_OFFSET * sizeof(u16) + base,
-                        static_cast<u16>(((sum << g_gUp) << 1))
-                    );
-                    ClutStore16(
-                        CLUT_BLUE_OFFSET * sizeof(u16) + base,
-                        static_cast<u16>((sum << g_bUp))
-                    );
-                    base += sizeof(u16);
-                    varD += stepA;
-                } while (--k != 0);
-                varB += a;
-            } while (--countB != 0);
-            a++;
-        } while (--stepA > 0);
+        for (i32 level = 0; level < BLEND_LEVEL_COUNT; level++) {
+            for (i32 dst = 0; dst < BLEND_CHANNEL_VALUE_COUNT; dst++) {
+                for (i32 src = 0; src < BLEND_CHANNEL_VALUE_COUNT; src++) {
+                    i32 value = src * (BLEND_LEVEL_COUNT - level) / BLEND_LEVEL_COUNT
+                                + dst * level / BLEND_LEVEL_COUNT;
+                    g_BlendRed[level][dst][src] = static_cast<u16>(value << g_rUp);
+                    g_BlendGreen[level][dst][src] = static_cast<u16>((value << g_gUp) << 1);
+                    g_BlendBlue[level][dst][src] = static_cast<u16>(value << g_bUp);
+                }
+            }
+        }
     }
 }
 

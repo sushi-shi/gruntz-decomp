@@ -27,24 +27,20 @@
 // Retail value of __FILE__ here; the line arguments are its __LINE__ values.
 #define DDRAWMGR_FILE "C:\\Proj\\DDrawMgr\\DDRAWMGR.CPP"
 
-DATA(0x002bed00)
-CDirectDrawMgr* g_directDrawMgr = NULL;
-
-DATA(0x00283edc)
-i32 (*g_restoreHandler)() = NULL;
-DATA(0x00283ee0)
-HINSTANCE g_resModule;
-
-DATA(0x00283ee8)
-IDirectDraw2* g_directDraw = NULL;
 RVA_DYNINIT(0x00141c70, 0xa, g_modeArray)
 RVA_DYNINIT(0x00141c80, 0xa, g_modeArray)
 RVA_DYNINIT(0x00141c90, 0xe, g_modeArray)
 RVA_DYNINIT(0x00141ca0, 0xa, g_modeArray)
 DATA(0x00283ec8)
 CPtrArray g_modeArray;
+DATA(0x00283edc)
+i32 (*g_restoreHandler)() = NULL;
+DATA(0x00283ee0)
+HINSTANCE g_resModule = NULL;
 DATA(0x00283ee4)
 GUID* g_ddCreateCtx = NULL;
+DATA(0x00283ee8)
+IDirectDraw2* g_directDraw = NULL;
 
 RVA(0x00141cb0, 0x1)
 void __cdecl DDrawLogLine(char*, ...) {}

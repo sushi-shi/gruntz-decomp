@@ -20,6 +20,12 @@ GZ_ENUM_CONST_BEGIN(ShadeRleLayout)
     SHADE_RLE_TRANSPARENT_FLAG = 0x80
 GZ_ENUM_CONST_END(ShadeRleLayout)
 
+// A 16-bit shade table has sixteen light levels of 4-4-4 colours.
+GZ_ENUM_CONST_BEGIN(Shade16Layout)
+    SHADE16_LEVEL_SHIFT = 4,
+    SHADE16_LEVEL_INDEX_SHIFT = 12
+GZ_ENUM_CONST_END(Shade16Layout)
+
 GZ_ENUM_CONST_BEGIN(ShadeLightLevel)
     SHADE_LIGHT_MIDPOINT = 0x80,
     SHADE_LIGHT_MAX = 0xff

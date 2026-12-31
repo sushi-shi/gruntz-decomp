@@ -4,7 +4,7 @@
 
 #include <DDrawMgr/DDrawShadeBlit.h>
 
-#include <DDrawMgr/ClutTable.h>
+#include <DDrawMgr/BlendTable.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/PaletteSize.h>
 #include <DDrawMgr/PixelFormatMacros.h>
@@ -461,23 +461,10 @@ i32 CDDrawShadeBlit::Blit(ShadeRect* dst, CDDSurface* src, ShadeRect* clip, i32 
         }
     }
     if (drawType == SHADE_ALPHA_16 || drawType == SHADE_PAL_ALPHA_16) {
-        i32 bank = (m_light >> CLUT_ALPHA_LEVEL_SHIFT) * CLUT_ALPHA_BANK_ENTRY_COUNT * sizeof(u16);
-        // Keep the link-time channel offset separate from the runtime bank index.
-        ClutByteCursor red;
-        red.m_words = g_clut;
-        red.m_bytes += CLUT_RED_OFFSET * sizeof(u16);
-        red.m_bytes += bank;
-        m_redTable = red.m_words;
-        ClutByteCursor green;
-        green.m_words = g_clut;
-        green.m_bytes += CLUT_GREEN_OFFSET * sizeof(u16);
-        green.m_bytes += bank;
-        m_greenTable = green.m_words;
-        ClutByteCursor blue;
-        blue.m_words = g_clut;
-        blue.m_bytes += CLUT_BLUE_OFFSET * sizeof(u16);
-        blue.m_bytes += bank;
-        m_blueTable = blue.m_words;
+        i32 level = m_light >> BLEND_LEVEL_SHIFT;
+        m_redTable = g_BlendRed[level][0];
+        m_greenTable = g_BlendGreen[level][0];
+        m_blueTable = g_BlendBlue[level][0];
     }
 
     if (sel) {
@@ -1217,8 +1204,8 @@ void CDDrawShadeBlit::ConvertRow(u8* dst, u8* src, i32 count) {
             memcpy(g_scratch, dst, count * sizeof(u16));
             u16* scratch = reinterpret_cast<u16*>(g_scratch); // byte-forced
             while (count-- > 0) {
-                u32 level = *src >> CLUT_ALPHA_NIBBLE_SHIFT;
-                *dstPix = table[grey[*scratch] + (level << CLUT_ALPHA_INDEX_SHIFT)];
+                u32 level = *src >> SHADE16_LEVEL_SHIFT;
+                *dstPix = table[grey[*scratch] + (level << SHADE16_LEVEL_INDEX_SHIFT)];
                 dstPix++;
                 scratch++;
                 src++;
@@ -1242,18 +1229,18 @@ void CDDrawShadeBlit::ConvertRow(u8* dst, u8* src, i32 count) {
             u16* scratch = reinterpret_cast<u16*>(g_scratch); // byte-forced
             if (m_isRgb555) {
                 while (count-- > 0) {
-                    *dstPix = m_redTable[CLUT555_RED_INDEX(*srcPix, *scratch)]
-                              | m_greenTable[CLUT555_GREEN_INDEX(*srcPix, *scratch)]
-                              | m_blueTable[CLUT_BLUE_INDEX(*srcPix, *scratch)];
+                    *dstPix = m_redTable[BLEND555_RED_INDEX(*srcPix, *scratch)]
+                              | m_greenTable[BLEND555_GREEN_INDEX(*srcPix, *scratch)]
+                              | m_blueTable[BLEND_BLUE_INDEX(*srcPix, *scratch)];
                     dstPix++;
                     srcPix++;
                     scratch++;
                 }
             } else {
                 while (count-- > 0) {
-                    *dstPix = m_redTable[CLUT565_RED_INDEX(*srcPix, *scratch)]
-                              | m_greenTable[CLUT565_GREEN_INDEX(*srcPix, *scratch)]
-                              | m_blueTable[CLUT_BLUE_INDEX(*srcPix, *scratch)];
+                    *dstPix = m_redTable[BLEND565_RED_INDEX(*srcPix, *scratch)]
+                              | m_greenTable[BLEND565_GREEN_INDEX(*srcPix, *scratch)]
+                              | m_blueTable[BLEND_BLUE_INDEX(*srcPix, *scratch)];
                     dstPix++;
                     srcPix++;
                     scratch++;
@@ -1269,9 +1256,9 @@ void CDDrawShadeBlit::ConvertRow(u8* dst, u8* src, i32 count) {
             if (m_isRgb555) {
                 while (count-- > 0) {
                     u16 color = table[*src];
-                    *dstPix = m_redTable[CLUT555_RED_INDEX(color, *scratch)]
-                              | m_greenTable[CLUT555_GREEN_INDEX(color, *scratch)]
-                              | m_blueTable[CLUT_BLUE_INDEX(color, *scratch)];
+                    *dstPix = m_redTable[BLEND555_RED_INDEX(color, *scratch)]
+                              | m_greenTable[BLEND555_GREEN_INDEX(color, *scratch)]
+                              | m_blueTable[BLEND_BLUE_INDEX(color, *scratch)];
                     dstPix++;
                     src++;
                     scratch++;
@@ -1279,9 +1266,9 @@ void CDDrawShadeBlit::ConvertRow(u8* dst, u8* src, i32 count) {
             } else {
                 while (count-- > 0) {
                     u16 color = table[*src];
-                    *dstPix = m_redTable[CLUT565_RED_INDEX(color, *scratch)]
-                              | m_greenTable[CLUT565_GREEN_INDEX(color, *scratch)]
-                              | m_blueTable[CLUT_BLUE_INDEX(color, *scratch)];
+                    *dstPix = m_redTable[BLEND565_RED_INDEX(color, *scratch)]
+                              | m_greenTable[BLEND565_GREEN_INDEX(color, *scratch)]
+                              | m_blueTable[BLEND_BLUE_INDEX(color, *scratch)];
                     dstPix++;
                     src++;
                     scratch++;
@@ -1359,8 +1346,8 @@ void CDDrawShadeBlit::ConvertRowFlip(u8* dst, u8* src, i32 count) {
             u16* scratch =
                 reinterpret_cast<u16*>(&g_scratch[(count - 1) * sizeof(u16)]); // byte-forced
             while (count-- > 0) {
-                u32 level = *src >> CLUT_ALPHA_NIBBLE_SHIFT;
-                *dstPix = table16[grey[*scratch] + (level << CLUT_ALPHA_INDEX_SHIFT)];
+                u32 level = *src >> SHADE16_LEVEL_SHIFT;
+                *dstPix = table16[grey[*scratch] + (level << SHADE16_LEVEL_INDEX_SHIFT)];
                 dstPix--;
                 scratch--;
                 src++;
@@ -1386,9 +1373,9 @@ void CDDrawShadeBlit::ConvertRowFlip(u8* dst, u8* src, i32 count) {
                 reinterpret_cast<u16*>(&g_scratch[(count - 1) * sizeof(u16)]); // byte-forced
             if (m_isRgb555) {
                 while (count-- > 0) {
-                    red = m_redTable[CLUT555_RED_INDEX(*srcPix, *scratch)];
-                    blue = m_blueTable[CLUT_BLUE_INDEX(*srcPix, *scratch)];
-                    green = m_greenTable[CLUT555_GREEN_INDEX(*srcPix, *scratch)];
+                    red = m_redTable[BLEND555_RED_INDEX(*srcPix, *scratch)];
+                    blue = m_blueTable[BLEND_BLUE_INDEX(*srcPix, *scratch)];
+                    green = m_greenTable[BLEND555_GREEN_INDEX(*srcPix, *scratch)];
                     *dstPix = red | green | blue;
                     dstPix--;
                     srcPix++;
@@ -1396,9 +1383,9 @@ void CDDrawShadeBlit::ConvertRowFlip(u8* dst, u8* src, i32 count) {
                 }
             } else {
                 while (count-- > 0) {
-                    red = m_redTable[CLUT565_RED_INDEX(*srcPix, *scratch)];
-                    blue = m_blueTable[CLUT_BLUE_INDEX(*srcPix, *scratch)];
-                    green = m_greenTable[CLUT565_GREEN_INDEX(*srcPix, *scratch)];
+                    red = m_redTable[BLEND565_RED_INDEX(*srcPix, *scratch)];
+                    blue = m_blueTable[BLEND_BLUE_INDEX(*srcPix, *scratch)];
+                    green = m_greenTable[BLEND565_GREEN_INDEX(*srcPix, *scratch)];
                     *dstPix = red | green | blue;
                     dstPix--;
                     srcPix++;
@@ -1417,9 +1404,9 @@ void CDDrawShadeBlit::ConvertRowFlip(u8* dst, u8* src, i32 count) {
             if (m_isRgb555) {
                 while (count-- > 0) {
                     u16 color = table16[*src];
-                    red = m_redTable[CLUT555_RED_INDEX(color, *scratch)];
-                    blue = m_blueTable[CLUT_BLUE_INDEX(color, *scratch)];
-                    green = m_greenTable[CLUT555_GREEN_INDEX(color, *scratch)];
+                    red = m_redTable[BLEND555_RED_INDEX(color, *scratch)];
+                    blue = m_blueTable[BLEND_BLUE_INDEX(color, *scratch)];
+                    green = m_greenTable[BLEND555_GREEN_INDEX(color, *scratch)];
                     *dstPix = red | green | blue;
                     dstPix--;
                     src++;
@@ -1428,9 +1415,9 @@ void CDDrawShadeBlit::ConvertRowFlip(u8* dst, u8* src, i32 count) {
             } else {
                 while (count-- > 0) {
                     u16 color = table16[*src];
-                    red = m_redTable[CLUT565_RED_INDEX(color, *scratch)];
-                    blue = m_blueTable[CLUT_BLUE_INDEX(color, *scratch)];
-                    green = m_greenTable[CLUT565_GREEN_INDEX(color, *scratch)];
+                    red = m_redTable[BLEND565_RED_INDEX(color, *scratch)];
+                    blue = m_blueTable[BLEND_BLUE_INDEX(color, *scratch)];
+                    green = m_greenTable[BLEND565_GREEN_INDEX(color, *scratch)];
                     *dstPix = red | green | blue;
                     dstPix--;
                     src++;
@@ -1515,8 +1502,8 @@ void CDDrawShadeBlit::ConvertRowDoubleFwd(u8* dst, u8* src, i32 count, i32 rowDe
             memcpy(g_scratch, dst, count * sizeof(u16));
             u16* scratch = reinterpret_cast<u16*>(g_scratch); // byte-forced
             while (count-- > 0) {
-                u32 level = *src >> CLUT_ALPHA_NIBBLE_SHIFT;
-                u16 color = table[grey[*scratch] + (level << CLUT_ALPHA_INDEX_SHIFT)];
+                u32 level = *src >> SHADE16_LEVEL_SHIFT;
+                u16 color = table[grey[*scratch] + (level << SHADE16_LEVEL_INDEX_SHIFT)];
                 *dstPix = color;
                 dstPix[rowDelta / 2] = color;
                 dstPix++;
@@ -1533,9 +1520,9 @@ void CDDrawShadeBlit::ConvertRowDoubleFwd(u8* dst, u8* src, i32 count, i32 rowDe
             u16* scratch = reinterpret_cast<u16*>(g_scratch); // byte-forced
             if (m_isRgb555) {
                 while (count-- > 0) {
-                    red = m_redTable[CLUT555_RED_INDEX(*srcPix, *scratch)];
-                    green = m_greenTable[CLUT555_GREEN_INDEX(*srcPix, *scratch)];
-                    blue = m_blueTable[CLUT_BLUE_INDEX(*srcPix, *scratch)];
+                    red = m_redTable[BLEND555_RED_INDEX(*srcPix, *scratch)];
+                    green = m_greenTable[BLEND555_GREEN_INDEX(*srcPix, *scratch)];
+                    blue = m_blueTable[BLEND_BLUE_INDEX(*srcPix, *scratch)];
                     *dstPix = red | green | blue;
                     dstPix[rowDelta / 2] = red | green | blue;
                     dstPix++;
@@ -1544,9 +1531,9 @@ void CDDrawShadeBlit::ConvertRowDoubleFwd(u8* dst, u8* src, i32 count, i32 rowDe
                 }
             } else {
                 while (count-- > 0) {
-                    red = m_redTable[CLUT565_RED_INDEX(*srcPix, *scratch)];
-                    green = m_greenTable[CLUT565_GREEN_INDEX(*srcPix, *scratch)];
-                    blue = m_blueTable[CLUT_BLUE_INDEX(*srcPix, *scratch)];
+                    red = m_redTable[BLEND565_RED_INDEX(*srcPix, *scratch)];
+                    green = m_greenTable[BLEND565_GREEN_INDEX(*srcPix, *scratch)];
+                    blue = m_blueTable[BLEND_BLUE_INDEX(*srcPix, *scratch)];
                     *dstPix = red | green | blue;
                     dstPix[rowDelta / 2] = red | green | blue;
                     dstPix++;
@@ -1595,8 +1582,8 @@ void CDDrawShadeBlit::ConvertRowDouble(u8* dst, u8* src, i32 count, i32 rowDelta
             u16* scratch =
                 reinterpret_cast<u16*>(&g_scratch[(count - 1) * sizeof(u16)]); // byte-forced
             while (count-- > 0) {
-                u32 level = *src >> CLUT_ALPHA_NIBBLE_SHIFT;
-                u16 color = table[grey[*scratch] + (level << CLUT_ALPHA_INDEX_SHIFT)];
+                u32 level = *src >> SHADE16_LEVEL_SHIFT;
+                u16 color = table[grey[*scratch] + (level << SHADE16_LEVEL_INDEX_SHIFT)];
                 *dstPix = color;
                 dstPix[rowDelta / 2] = color;
                 dstPix--;
@@ -1614,9 +1601,9 @@ void CDDrawShadeBlit::ConvertRowDouble(u8* dst, u8* src, i32 count, i32 rowDelta
                 reinterpret_cast<u16*>(&g_scratch[(count - 1) * sizeof(u16)]); // byte-forced
             if (m_isRgb555) {
                 while (count-- > 0) {
-                    red = m_redTable[CLUT555_RED_INDEX(*srcPix, *scratch)];
-                    green = m_greenTable[CLUT555_GREEN_INDEX(*srcPix, *scratch)];
-                    blue = m_blueTable[CLUT_BLUE_INDEX(*srcPix, *scratch)];
+                    red = m_redTable[BLEND555_RED_INDEX(*srcPix, *scratch)];
+                    green = m_greenTable[BLEND555_GREEN_INDEX(*srcPix, *scratch)];
+                    blue = m_blueTable[BLEND_BLUE_INDEX(*srcPix, *scratch)];
                     *dstPix = red | green | blue;
                     dstPix[rowDelta / 2] = red | green | blue;
                     dstPix--;
@@ -1625,9 +1612,9 @@ void CDDrawShadeBlit::ConvertRowDouble(u8* dst, u8* src, i32 count, i32 rowDelta
                 }
             } else {
                 while (count-- > 0) {
-                    red = m_redTable[CLUT565_RED_INDEX(*srcPix, *scratch)];
-                    green = m_greenTable[CLUT565_GREEN_INDEX(*srcPix, *scratch)];
-                    blue = m_blueTable[CLUT_BLUE_INDEX(*srcPix, *scratch)];
+                    red = m_redTable[BLEND565_RED_INDEX(*srcPix, *scratch)];
+                    green = m_greenTable[BLEND565_GREEN_INDEX(*srcPix, *scratch)];
+                    blue = m_blueTable[BLEND_BLUE_INDEX(*srcPix, *scratch)];
                     *dstPix = red | green | blue;
                     dstPix[rowDelta / 2] = red | green | blue;
                     dstPix--;
