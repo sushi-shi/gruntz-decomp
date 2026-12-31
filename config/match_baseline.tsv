@@ -142,7 +142,7 @@ grunt	63	50
 gruntarrivalneighbor	1	1
 gruntarrivalscan	1	1
 gruntarrivalupdate	1	0
-gruntbehavior	51	29
+gruntbehavior	51	30
 gruntbricklayerstep	1	0
 gruntchargestep	1	0
 gruntcombat	6	2
@@ -221,7 +221,7 @@ netmgr	46	45
 netmgrerror	2	2
 netmgrnodes	8	8
 netsessionmgr	31	29
-play	105	85
+play	105	86
 playassetload	17	17
 projectile	22	17
 ptadd	1	1
@@ -2133,7 +2133,7 @@ grunt	?SetKinematics@CMotionState@@QAEHNNNNNNNNNNN@Z	100.0000	100.0000	3	2761399
 grunt	?SetMaxStep@CMotionState@@QAEXN@Z	100.0000	100.0000	4	e837b01d910f	0x58ca0	100.0000	
 grunt	?SetToobWaterMode@CGrunt@@QAEHH@Z	100.0000	100.0000	33	b7b64e54fcac	0x50a50	100.0000	
 grunt	?SnapToLastTile@CGrunt@@QAEXH@Z	100.0000	100.0000	8	4b6dbbf51c58	0x517b0	100.0000	
-grunt	?StepCompassMove@CGrunt@@QAEHXZ	85.1621	85.1621	36	fc18c2ad2a4e	0x51c00	85.1621	
+grunt	?StepCompassMove@CGrunt@@QAEHXZ	85.1621	73.2935	36	fc18c2ad2a4e	0x51c00	85.1621	
 grunt	?StepGruntMovement@CGrunt@@QAEHXZ	75.3232	75.3232	50	2bbdac12f2a3	0x4c170	76.5825	
 grunt	?StopPowerupLoopSound@CGrunt@@QAEXXZ	100.0000	100.0000	4	5b313f08fc7d	0x57ce0	100.0000	
 grunt	?StopVehicleLoopSound@CGrunt@@QAEXXZ	100.0000	100.0000	4	32723f74d551	0x57c10	100.0000	
@@ -2142,65 +2142,65 @@ grunt	?TryTeleportToCell@CGrunt@@QAEHHHHH@Z	93.8860	93.8860	46	74e05f744245	0x52
 gruntarrivalneighbor	?StepPostGuardBehavior@CGrunt@@QAEHXZ	100.0000	100.0000	20	d03c986785d5	0xf26f0	100.0000	
 gruntarrivalscan	?StepBomberBehavior@CGrunt@@QAEHXZ	100.0000	100.0000	38	132b18d83192	0xec670	100.0000	
 gruntarrivalupdate	?StepGauntletGruntBehavior@CGrunt@@QAEHXZ	99.9736	99.9736	77	ce3d2e36c5ce	0xf0130	99.9736	
-gruntbehavior	?Activate@CGrunt@@UAEXXZ	100.0000	100.0000	12	60ad15642e02	0x5caa0	100.0000	
-gruntbehavior	?AdvanceMotion@CGrunt@@UAEXXZ	96.2642	95.7283	40	209957ffc4af	0x5f310	96.2642	
-gruntbehavior	?ApplyAnimation@CWapX@@QAEXPAVCAnimationSequence@@H@Z	100.0000	100.0000	7	4feea9b4c565	0x6b2e0	100.0000	
+gruntbehavior	?Activate@CGrunt@@UAEXXZ	100.0000	100.0000	13	2086324e6f89	0x5caa0	100.0000	
+gruntbehavior	?AdvanceMotion@CGrunt@@UAEXXZ	97.6015	97.6015	41	c30c8851e682	0x5f310	97.6015	
+gruntbehavior	?ApplyAnimation@CWapX@@QAEXPAVCAnimationSequence@@H@Z	100.0000	100.0000	8	29847a3beed5	0x6b2e0	100.0000	
 gruntbehavior	?AtChecked@CAnimationSequence@@QBEPAVCObject@@H@Z	100.0000	100.0000	4	8fab9b670216	0x6b270	100.0000	
-gruntbehavior	?BeginFreezeAnimation@CGrunt@@QAEHXZ	95.2662	95.2662	33	75fb55d1e945	0x692f0	95.2662	
-gruntbehavior	?BeginPickupAnimation@CGrunt@@QAEHW4PickupType@@HHHH@Z	97.6437	97.6437	47	c6c19dc4fcef	0x65e80	97.6437	
+gruntbehavior	?BeginFreezeAnimation@CGrunt@@QAEHXZ	98.0173	98.0173	34	46138379f285	0x692f0	98.0173	
+gruntbehavior	?BeginPickupAnimation@CGrunt@@QAEHW4PickupType@@HHHH@Z	98.3642	98.3642	48	135b2b126412	0x65e80	98.3642	
 gruntbehavior	?DispatchGruntLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	8	a5ba36b87279	0x5baf0	100.0000	
-gruntbehavior	?FinalizeStep@CGrunt@@UAEXPAD@Z	96.3685	96.3685	19	6f35e3753a06	0x5ecd0	96.3685	
+gruntbehavior	?FinalizeStep@CGrunt@@UAEXPAD@Z	98.5455	98.5455	20	66398e3792c8	0x5ecd0	98.5455	
 gruntbehavior	?FindAnimation@AnimationRegistry@@QAEPAVCAnimationSequence@@PBD@Z	100.0000	100.0000	6	448d6ed99637	0x6b2a0	100.0000	
-gruntbehavior	?FinishActiveAction@CGrunt@@QAEHXZ	95.5967	95.5967	35	9b28462ffa37	0x6a6d0	95.5967	
-gruntbehavior	?FinishKnockbackAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	13	27a1d4c0fb21	0x654b0	100.0000	
-gruntbehavior	?FinishStruckAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	14	e3a4caae6835	0x65300	100.0000	
-gruntbehavior	?FinishToobMoveAnimation@CGrunt@@QAEHXZ	98.2192	98.2192	35	18c4baca7fce	0x65c20	98.2192	
+gruntbehavior	?FinishActiveAction@CGrunt@@QAEHXZ	98.1138	98.1138	36	b2ccf02b1765	0x6a6d0	98.1138	
+gruntbehavior	?FinishKnockbackAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	14	e30e8306a444	0x654b0	100.0000	
+gruntbehavior	?FinishStruckAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	15	cbad0f8560aa	0x65300	100.0000	
+gruntbehavior	?FinishToobMoveAnimation@CGrunt@@QAEHXZ	98.2192	98.2192	36	10de653dc82d	0x65c20	98.2192	
 gruntbehavior	?FireActivation@CGrunt@@UAEXH@Z	100.0000	100.0000	4	a551b1c6a238	0x5bcd0	100.0000	
-gruntbehavior	?GruntInRadius@CGrunt@@QAEHHH@Z	90.9592	90.7347	9	f013ce3ccd05	0x67b00	90.9592	
-gruntbehavior	?PointInBounds@CGameLevel@@SAHPBUtagRECT@@HH@Z	100.0000	100.0000	4	47adeca89d45	0x6b330	100.0000	
+gruntbehavior	?GruntInRadius@CGrunt@@QAEHHH@Z	90.7347	90.7347	10	802e8d924be2	0x67b00	90.9592	
+gruntbehavior	?PointInBounds@CGameLevel@@SAHPBUtagRECT@@HH@Z	100.0000	100.0000	5	07843a0c90e8	0x6b330	100.0000	
 gruntbehavior	?RecordFrameTick@CGrunt@@UAEHXZ	100.0000	100.0000	1	df67f0190319	0x62b40	100.0000	
-gruntbehavior	?RectSegProbe@CGrunt@@QAEHPAUtagRECT@@PAUtagPOINT@@1@Z	97.3366	92.1733	2	32af34d26f5f	0x62b70	97.3366	
+gruntbehavior	?RectSegProbe@CGrunt@@QAEHPAUtagRECT@@PAUtagPOINT@@1@Z	92.1733	92.1733	3	8b3df0b9747a	0x62b70	97.3366	
 gruntbehavior	?RegisterGruntActions@@YAXXZ	100.0000	100.0000	11	24d955af8006	0x5be30	100.0000	
-gruntbehavior	?ResetIdleAnimation@CGrunt@@QAEXHHH@Z	97.6858	97.6858	29	979261f31ee2	0x62e10	97.6858	
-gruntbehavior	?SetWingzEnabled@CGrunt@@QAEHH@Z	94.1422	94.1422	28	46c2d8e8305d	0x68880	94.1422	
-gruntbehavior	?StartAttackIdleAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	10	dd994f32c84d	0x616e0	100.0000	
-gruntbehavior	?StartBombGruntRun@CGrunt@@QAEHXZ	100.0000	100.0000	28	835a9d6b37ba	0x68520	100.0000	
-gruntbehavior	?StartDeath@CGrunt@@QAEHW4GruntDeathType@@H@Z	97.7073	97.7073	57	335aa8ccc99e	0x60150	97.7073	
-gruntbehavior	?StartDeathMovement@CGrunt@@QAEHXZ	100.0000	100.0000	15	08cf782abe55	0x6a060	100.0000	
-gruntbehavior	?StartEntranceAnimation@CGrunt@@QAEHW4GruntEntranceMode@@@Z	100.0000	99.1475	29	4700e17e57e2	0x67bd0	100.0000	
-gruntbehavior	?StartExitAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	33	6303110b17a2	0x641b0	100.0000	
-gruntbehavior	?StartRangedAttackAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	10	16455f942514	0x61bc0	100.0000	
-gruntbehavior	?StartTargetedAttackAnimation@CGrunt@@QAEHHH@Z	91.5705	91.5705	25	699f33329b6b	0x61940	91.5951	
-gruntbehavior	?StartToolUseAnimation@CGrunt@@QAEHHH@Z	95.3490	95.3490	36	5efffbd98867	0x65630	96.2980	
-gruntbehavior	?StartWalkAnimation@CGrunt@@QAEHXZ	98.2778	98.2778	24	3eaffb363a4e	0x637a0	98.2778	
+gruntbehavior	?ResetIdleAnimation@CGrunt@@QAEXHHH@Z	97.6858	97.6858	30	b0ed70e11d96	0x62e10	97.6858	
+gruntbehavior	?SetWingzEnabled@CGrunt@@QAEHH@Z	94.1422	94.1422	29	dadaed4496f8	0x68880	94.1422	
+gruntbehavior	?StartAttackIdleAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	11	faa227f58b8a	0x616e0	100.0000	
+gruntbehavior	?StartBombGruntRun@CGrunt@@QAEHXZ	100.0000	100.0000	29	500c3f51ce8c	0x68520	100.0000	
+gruntbehavior	?StartDeath@CGrunt@@QAEHW4GruntDeathType@@H@Z	100.0000	100.0000	58	26232f5b749d	0x60150	100.0000	
+gruntbehavior	?StartDeathMovement@CGrunt@@QAEHXZ	100.0000	100.0000	16	d5165c409218	0x6a060	100.0000	
+gruntbehavior	?StartEntranceAnimation@CGrunt@@QAEHW4GruntEntranceMode@@@Z	99.1475	99.1475	30	13c7faaa5314	0x67bd0	100.0000	
+gruntbehavior	?StartExitAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	34	d77a70b80876	0x641b0	100.0000	
+gruntbehavior	?StartRangedAttackAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	11	0b09c8876e6f	0x61bc0	100.0000	
+gruntbehavior	?StartTargetedAttackAnimation@CGrunt@@QAEHHH@Z	93.1656	93.1656	26	c0b235a61e5b	0x61940	93.1656	
+gruntbehavior	?StartToolUseAnimation@CGrunt@@QAEHHH@Z	95.3490	95.3490	37	17884bcd5cbd	0x65630	96.2980	
+gruntbehavior	?StartWalkAnimation@CGrunt@@QAEHXZ	98.2778	98.2778	25	758e048ca62d	0x637a0	98.2778	
 gruntbehavior	?StepAttackAction@CGrunt@@QAEHXZ	100.0000	100.0000	1	84fd4a8ab460	0x6b260	100.0000	
-gruntbehavior	?StepAttackFire@CGrunt@@UAEHXZ	100.0000	100.0000	36	0767d6e9d94c	0x61cb0	100.0000	
-gruntbehavior	?StepBehavior@CGrunt@@UAEXPAD@Z	94.0053	94.0053	90	5cd875dc55ce	0x5d210	94.0053	
-gruntbehavior	?StepCombatReaction@CGrunt@@QAEHW4PickupType@@HHHHHH0@Z	98.7645	98.7645	48	3bf75e75f72d	0x646b0	98.7645	
-gruntbehavior	?UpdateArrival@CGrunt@@QAEHHH@Z	96.9730	96.9730	55	d72f5de9dd73	0x62110	96.9730	
-gruntbehavior	?UpdateAttackIdleAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	37	1b32203bf2f7	0x617c0	100.0000	
-gruntbehavior	?UpdateBombRunAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	17	2c8102704715	0x68370	100.0000	
-gruntbehavior	?UpdateDeathAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	28	6693bfd3c707	0x612a0	100.0000	
-gruntbehavior	?UpdateDecayFade@CGrunt@@QAEHXZ	100.0000	100.0000	17	94667f4a821a	0x61570	100.0000	
-gruntbehavior	?UpdateEntranceAnimation@CGrunt@@QAEHXZ	95.7018	95.7018	26	4d67c092d3a5	0x67f80	95.7018	
-gruntbehavior	?UpdateExitAnimation@CGrunt@@QAEHXZ	98.7662	98.7662	16	951e019b72d6	0x64540	98.7662	
-gruntbehavior	?UpdateFreezeAnimation@CGrunt@@QAEHXZ	97.0746	97.0746	20	743de863861e	0x69d60	97.0746	
-gruntbehavior	?UpdateIdleAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	28	f64841791cc6	0x633e0	100.0000	
-gruntbehavior	?UpdateMovingDeathAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	11	36242930eecd	0x69fd0	100.0000	
-gruntbehavior	?UpdatePickupAnimation@CGrunt@@QAEHXZ	94.8595	94.8595	18	40e38a544602	0x67850	94.8595	
-gruntbehavior	?UpdateScrollUseAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	34	3d1bab4a6fca	0x690a0	100.0000	
-gruntbehavior	?UpdateToolUseAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	21	07397a5f57ba	0x65a60	100.0000	
-gruntbehavior	?UpdateToyUseAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	26	84ba3ac92547	0x62840	100.0000	
-gruntbehavior	?UpdateVehicleUseAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	32	620dc3ac6ac2	0x63db0	100.0000	
-gruntbehavior	?UpdateWalkAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	12	a7a64288d825	0x63b60	100.0000	
+gruntbehavior	?StepAttackFire@CGrunt@@UAEHXZ	100.0000	100.0000	37	1abb8573a5d9	0x61cb0	100.0000	
+gruntbehavior	?StepBehavior@CGrunt@@UAEXPAD@Z	95.5161	95.5161	91	f7a8ad7bad60	0x5d210	95.5161	
+gruntbehavior	?StepCombatReaction@CGrunt@@QAEHW4PickupType@@HHHHHH0@Z	98.7645	98.7645	49	43d7d291dd04	0x646b0	98.7645	
+gruntbehavior	?UpdateArrival@CGrunt@@QAEHHH@Z	98.2545	98.2545	56	c4fe46fe29af	0x62110	98.2545	
+gruntbehavior	?UpdateAttackIdleAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	38	f33361158d40	0x617c0	100.0000	
+gruntbehavior	?UpdateBombRunAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	18	b867585a47c4	0x68370	100.0000	
+gruntbehavior	?UpdateDeathAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	29	adc161992deb	0x612a0	100.0000	
+gruntbehavior	?UpdateDecayFade@CGrunt@@QAEHXZ	100.0000	100.0000	18	4b55c78163a2	0x61570	100.0000	
+gruntbehavior	?UpdateEntranceAnimation@CGrunt@@QAEHXZ	97.8114	97.8114	27	56815ec80fe8	0x67f80	97.8114	
+gruntbehavior	?UpdateExitAnimation@CGrunt@@QAEHXZ	98.7662	98.7662	17	92631be56af3	0x64540	98.7662	
+gruntbehavior	?UpdateFreezeAnimation@CGrunt@@QAEHXZ	97.0746	97.0746	21	3b10ff6f818e	0x69d60	97.0746	
+gruntbehavior	?UpdateIdleAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	29	21787579b956	0x633e0	100.0000	
+gruntbehavior	?UpdateMovingDeathAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	12	58c5c6d8477b	0x69fd0	100.0000	
+gruntbehavior	?UpdatePickupAnimation@CGrunt@@QAEHXZ	94.8595	94.8595	19	f7fe047b7f6d	0x67850	94.8595	
+gruntbehavior	?UpdateScrollUseAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	35	46d67c6df370	0x690a0	100.0000	
+gruntbehavior	?UpdateToolUseAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	22	21ff71f5b99f	0x65a60	100.0000	
+gruntbehavior	?UpdateToyUseAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	27	32b845c9a9a2	0x62840	100.0000	
+gruntbehavior	?UpdateVehicleUseAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	33	8c1ed324ace1	0x63db0	100.0000	
+gruntbehavior	?UpdateWalkAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	13	6abee387b035	0x63b60	100.0000	
 gruntbricklayerstep	?StepBrickLayerBehavior@CGrunt@@QAEHXZ	98.5076	98.4894	40	3a31de215d3b	0xecc90	98.5076	
 gruntchargestep	?StepDumbChaserBehavior@CGrunt@@QAEHXZ	96.0022	96.0022	44	5722124ad061	0xef6b0	96.0022	
-gruntcombat	?ApplyCombatHitEffects@CGrunt@@QAEHW4PickupType@@HHHHHH0@Z	86.1670	86.1670	63	4b78f9b530e3	0x597a0	86.1670	
-gruntcombat	?AttackGrunt@CGrunt@@QAEHHHHH@Z	96.6270	96.6270	24	1c27fc1c3f54	0x5b050	96.6270	
-gruntcombat	?BeginAttack@CGrunt@@QAEHHH@Z	98.7500	98.7500	14	b814f4a251ce	0x5b570	98.7500	
-gruntcombat	?HandleCombatContact@CGrunt@@QAEHHHHHH@Z	99.1168	99.1168	26	62794ff469ba	0x59230	99.1168	
+gruntcombat	?ApplyCombatHitEffects@CGrunt@@QAEHW4PickupType@@HHHHHH0@Z	86.1670	86.1670	64	48e7ab855339	0x597a0	86.1670	
+gruntcombat	?AttackGrunt@CGrunt@@QAEHHHHH@Z	98.3197	98.3197	25	06b987a7af7e	0x5b050	98.3197	
+gruntcombat	?BeginAttack@CGrunt@@QAEHHH@Z	98.7500	98.7500	15	377e07484929	0x5b570	98.7500	
+gruntcombat	?HandleCombatContact@CGrunt@@QAEHHHHHH@Z	99.1168	99.1168	27	c314d54ee1b7	0x59230	99.1168	
 gruntcombat	?Lookup@SoundCueRegistry@@QAEPAVCObject@@PBD@Z	100.0000	100.0000	3	2d2eb61ed13a	0x5b7e0	100.0000	
-gruntcombat	?TryAttackRememberedTarget@CGrunt@@QAEPAV1@H@Z	100.0000	100.0000	15	929c777655bb	0x5b6f0	100.0000	
+gruntcombat	?TryAttackRememberedTarget@CGrunt@@QAEPAV1@H@Z	100.0000	100.0000	16	8e3ca3376b32	0x5b6f0	100.0000	
 gruntdefensealt	?StepObjectGuardBehavior@CGrunt@@QAEHXZ	93.9753	93.9753	47	55db8c33caa0	0xf1c70	93.9753	
 gruntdefenselean	?StepMagicWandGruntBehavior@CGrunt@@QAEHXZ	96.3770	95.6885	63	030899843e07	0xf8240	96.3770	
 gruntdefensestep	?StepScrollGruntBehavior@CGrunt@@QAEHXZ	98.2621	98.2621	62	53fffca11d07	0xf2b20	98.2621	
@@ -3406,7 +3406,7 @@ play	?PlayCurseMusic@CPlay@@QAEXXZ	100.0000	100.0000	6	1c28d5e189ce	0xd88f0	100.
 play	?PrepareReturnToMenu@CPlay@@QAEHXZ	100.0000	100.0000	8	e14e058fdeca	0xcef50	100.0000	
 play	?ProfileDeltaFrame@CPlay@@QAEHXZ	100.0000	100.0000	14	8cdecd2b3df2	0xca0a0	100.0000	
 play	?ProfileInputFrame@CPlay@@QAEHXZ	100.0000	100.0000	23	57d7c7fba0a3	0xc9e40	100.0000	
-play	?RandomizePlayerAssignments@CPlay@@QAEHXZ	100.0000	99.8477	13	18fd77486db9	0xd9290	100.0000	
+play	?RandomizePlayerAssignments@CPlay@@QAEHXZ	100.0000	100.0000	13	18fd77486db9	0xd9290	100.0000	
 play	?ReleaseResources@CPlay@@UAEXXZ	100.0000	100.0000	16	b731ba787394	0xc8700	100.0000	
 play	?Render@CPlay@@UAEHXZ	98.9008	98.9008	59	c00433f1ec84	0xc8cf0	98.9008	
 play	?ResetRightClickState@CPlay@@QAEXXZ	100.0000	100.0000	1	6d119bff1a05	0xcee50	100.0000	
@@ -4379,7 +4379,7 @@ triggermgrgrid	?SetWorld@CTriggerMgr@@QAEHPAVCGameWorld@@@Z	100.0000	100.0000	8	
 triggermgrgrid	?SpawnGrunt@CTriggerMgr@@QAEHHHHHW4GruntEntranceMode@@HHHHHHHPAUtagRECT@@@Z	92.1650	92.1650	36	9fc21d37d951	0x6b6d0	92.1650	
 triggermgrgrid	?StartUnitDeath@CTriggerMgr@@QAEHHHW4GruntDeathType@@H@Z	100.0000	100.0000	8	2644853692ff	0x6bcb0	100.0000	
 triggermgrgrid	?StartUnitDeathForObject@CTriggerMgr@@QAEHPAVCGrunt@@HW4GruntDeathType@@H@Z	100.0000	100.0000	5	103176a89182	0x6bc20	100.0000	
-triggermgrgrid	?UseEquippedToolAt@CTriggerMgr@@QAEHHHHH@Z	90.1934	90.1934	35	1f3a3e2639f9	0x6dae0	90.2044	
+triggermgrgrid	?UseEquippedToolAt@CTriggerMgr@@QAEHHHHH@Z	90.2044	90.2044	35	1f3a3e2639f9	0x6dae0	90.2044	
 triggermgrgrid	?UseToyAt@CTriggerMgr@@QAEHHHHH@Z	96.8207	96.8207	45	d1ce3f5baae0	0x6e120	96.8207	
 triggermgrgrid	?WireTileSwitchLogic@CTriggerMgr@@QAEHPAVCGrunt@@HH@Z	91.6796	91.6796	62	a84abcdb269f	0x6c130	92.5538	
 triggermgrhittest	?CellFlagsAt@CMapMgr@@QAEHHH@Z	100.0000	100.0000	1	cpp:361d22688f29	0x75a40	100.0000	
