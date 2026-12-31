@@ -16,23 +16,22 @@ zPTree::zPTree(dtorf_t d, cleanup_behaviour cb)
 
 RVA(0x0016e070, 0x7b)
 void zPTree::cleanup(zPTreeNode* p) {
-    zPTreeNode* n = p;
-    if (n == NULL) {
-        n = root;
-        if (n == NULL) {
+    if (!p) {
+        p = root;
+        if (!p) {
             return;
         }
     }
-    if (n->left != NULL && n->left->index > n->index) {
-        cleanup(n->left);
+    if (p->left && p->left->index > p->index) {
+        cleanup(p->left);
     }
-    if (n->right != NULL && n->right->index > n->index) {
-        cleanup(n->right);
+    if (p->right && p->right->index > p->index) {
+        cleanup(p->right);
     }
-    delete[] n->symbol;
+    delete[] p->symbol;
     if (purge()) {
-        destroy(n->body);
-        delete static_cast<char*>(n->body);
+        destroy(p->body);
+        delete static_cast<char*>(p->body);
     }
-    delete n;
+    delete p;
 }
