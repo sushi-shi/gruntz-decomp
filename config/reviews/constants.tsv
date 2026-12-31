@@ -682,6 +682,7 @@ call:c:@F@SmackToBuffer:argument:3	call	call SmackToBuffer(Smack *, unsigned lon
 value:c:MoviePlayerInline.h@S@CMoviePlayer@F@DecodeFrame#@hr	value	value DecodeFrame::hr	i32	0	1	include/Io/MoviePlayerInline.h	1		0	98c4e7eb6a4d	pending	
 unparsed:basehash.h	unparsed	include/Lith/basehash.h		0	1	include/Lith/basehash.h	1		0	7f7bf28cfa37	pending	
 preprocessor:dprintfinternals.h	preprocessor	include/Lith/dprintfinternals.h		16	1	include/Lith/dprintfinternals.h	1		0	b36c41e5d2c8	pending	
+preprocessor:lithtypes.h	preprocessor	include/Lith/lithtypes.h		0,1	3	include/Lith/lithtypes.h	1		0	f27ecf0b6135	pending	
 unparsed:virtlist.h	unparsed	include/Lith/virtlist.h		0	2	include/Lith/virtlist.h	1		0	628f802647ad	pending	
 extent:c:@S@MidiSequence@FI@m_name	extent	extent MidiSequence::m_name	char[64]	64	1	include/MidiMgr/Midi.h	1		0	99817778f1b6	pending	
 index:c:@S@MidiSequence@FI@m_name	index	index MidiSequence::m_name		0	1	include/MidiMgr/Midi.h	1		0	93409581a396	auto:index-zero	
