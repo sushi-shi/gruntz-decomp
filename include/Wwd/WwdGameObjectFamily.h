@@ -16,8 +16,8 @@
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>
 #include <Wwd/WwdGameObjectFlags.h>
-#include <Wwd/WwdObjMgr.h>
 #include <Wwd/WwdObjectType.h>
+#include <Wwd/WwdObjMgr.h>
 
 GZ_ENUM_FORWARD(MoveMode);
 
