@@ -183,6 +183,10 @@ u32 g_engineFrameDelta = 0;
 DATA(0x002bf3c0)
 u32 g_engineTimeMs = 0;
 
+DATA(0x00212610)
+i32 g_warpX = -1;
+DATA(0x00212614)
+i32 g_warpY = -1;
 DATA(0x00212618)
 i32 g_lastLevelNum = -1;
 
