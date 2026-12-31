@@ -70,10 +70,38 @@ Also open:
   `NoopSync` have one and retail reaches them without. Retail has thunks to
   `0x0bd4c0`, `0x0bd4e0` and `0x0e57d0`, which the census does not list as
   functions.
-- Definition order inside an object differs from retail's in `.text`
-  (`serialobjectfactory` worst, then `gamelevel`, `ddrawsurfacemgr`,
-  `wwdobjmgr`, `mapmgr`, `actionarea`, `menupage`), in `.rdata`
-  (`serialobjectfactory`, `statusbarmgr`, `gruntzmgr`) and in `.data`.
+- Order inside an object. No `.cpp` defines its labelled functions or its
+  initialised data out of retail's order (`gruntz verify tu-order`). What the
+  report still counts is emitted by the compiler, not placed by a definition:
+  - Inline members, deleting destructors and vtables. cl emits them behind
+    the function that first needs them, classes in definition order and the
+    members of a class in declaration order. They stand elsewhere where a
+    function is inline in ours and out of line in retail or the reverse, or
+    where another function needs them first: `gamelevel`, `ddrawsurfacemgr`,
+    `wwdobjmgr`, `menupage`, `gruntzwnd`, `gruntzmgr`, `actionarea`. In
+    `serialobjectfactory` six constructors that retail emits among the inline
+    members of their classes are `.cpp` definitions, and `CTileTrigger` is
+    defined in `UserLogic.h`, in front of every other logic class.
+  - Retail has the deleting destructor, with the inline virtuals of the
+    class, directly in front of a destructor the unit defines. The pinned cl
+    emits that group behind the destructor, under every flag set tried.
+  - RTTI records follow a table walk that changes with the declarations in
+    front of it: `serialobjectfactory` (254 records), `statusbarmgr`,
+    `dialogs`.
+  - Constants retail has inside the FP literal pool are named `const`
+    objects, which cl emits in front of every literal: the four slope
+    constants of `grunt`, `g_wallHalf` and `g_negativePi` (`imagepolyclip`),
+    `g_volumePercentUnitScale` (`ddrawsubmgr`). `g_titleBuf` (`helpstate`)
+    and `g_usingCmdDelay` (`multistartdlg`) stand where a string literal of
+    the function that uses them would.
+  - Definitions inside another unit's band: the nine direction statics and
+    `g_versionRect` at the end of `mapmgr` head `menustate`; `g_colorNames`
+    and `g_difficultyNames` (`play`) head `gruntzplayer`;
+    `g_battlezRouteBlockedMask` (`battlezmapconfig`) is used only by
+    `battlezunitstep`, the next object; `g_typeCounter` (`hazardlogic`) lies
+    between `deferr` and `blowfish`; `g_movingLogicMin`, `g_movingLogicMax`
+    and `g_defaultMaxStep` (`projectile`) lie beside the constants of
+    `movinglogic`.
 - Functions kept from another object than the unit whose retail band holds
   them:
   * `gruntzmapmgr` from `gruntzmgr`: retail's `gruntzmgr` object begins at
