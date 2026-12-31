@@ -2459,8 +2459,8 @@ i32 CGrunt::UpdateToolUseAnimation() {
             }
             if (m_activePickupType == PICKUP_WAND) {
                 CastSpell(m_activeSpell);
-                i32 hp = m_health - g_buteMgr.GetInt("WANDGRUNT", "HealthLoss", 0x19);
-                m_health = Max(0, hp);
+                i32 health = m_health - g_buteMgr.GetInt("WANDGRUNT", "HealthLoss", 25);
+                m_health = Max(0, health);
                 if (m_health <= 0) {
                     m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
                 }
@@ -2507,28 +2507,21 @@ i32 CGrunt::FinishToobMoveAnimation() {
     }
     SET_ANIMATION_ACT("D");
     SetToobWaterMode(m_toobWaterMode);
-    CGruntzMgr* g = g_gameReg;
-    CMapMgr* grid = g->GetTileGrid();
-    i32 tx = m_lastTilePx.m_x >> TILE_SHIFT_PX;
-    i32 ty = m_lastTilePx.m_y >> TILE_SHIFT_PX;
-    i32 f1 = grid->CellFlagsAt(tx, ty);
-    if (f1 & 0x2000000) {
+    i32 tileX = m_lastTilePx.m_x >> TILE_SHIFT_PX;
+    i32 tileY = m_lastTilePx.m_y >> TILE_SHIFT_PX;
+    if (g_gameReg->GetTileGrid()->CellFlagsAt(tileX, tileY) & 0x2000000) {
         LoseMovementTool();
-        g = g_gameReg;
     }
-    grid = g->GetTileGrid();
-    i32 objectId = grid->ObjectIdAt(tx, ty);
-    if (objectId == 0) {
-        return 0;
+    i32 objectId = g_gameReg->GetTileGrid()->ObjectIdAt(tileX, tileY);
+    if (objectId != 0) {
+        CGameObject* object = FindRegisteredObject(g_gameReg->World()->ChildGroup(), objectId);
+        if (object == NULL) {
+            g_gameReg->GetTileGrid()->SetObjectIdAt(tileX, tileY, 0);
+        } else {
+            CInGameIcon* icon = static_cast<CInGameIcon*>(object->GetLogicRecord()->UserLogic());
+            icon->TryGivePickupToGrunt(m_playerIndex, m_unitIndex);
+        }
     }
-    CGameObject* found = FindRegisteredObject(g->World()->ChildGroup(), objectId);
-    if (found == NULL) {
-        grid = g_gameReg->GetTileGrid();
-        grid->SetObjectIdAt(tx, ty, 0);
-        return 0;
-    }
-    CInGameIcon* icon = static_cast<CInGameIcon*>(found->GetLogicRecord()->UserLogic());
-    icon->TryGivePickupToGrunt(m_playerIndex, m_unitIndex);
     return 0;
 }
 
