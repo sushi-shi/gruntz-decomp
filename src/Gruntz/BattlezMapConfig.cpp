@@ -352,7 +352,7 @@ b32 CBattlezAiController::Update() {
             i32 r2 = GetRandom(TM_UNITS_PER_PLAYER - 1);
             CGrunt* u2 = m_triggerMgr->UnitAt(m_playerIndex, r2);
             if (u2 != NULL) {
-                ChooseIdleBehavior(u2);
+                GiveRandomResource(u2);
             }
         } else {
             for (i32 b = 0; b < TM_UNITS_PER_PLAYER; b++) {
@@ -1070,7 +1070,7 @@ b32 CBattlezAiController::ValidateUnitPath(CGrunt* unit) {
         }
 
         i32 tile0 = m_tileGrid->CellFlagsAt(ux, uy);
-        if (static_cast<u8>(tile0) == 1) {
+        if (static_cast<u8>(tile0) == IDX(CELL_FLAG_SOLID)) {
             unit->RecycleCoords();
             return false;
         }
@@ -2663,7 +2663,7 @@ b32 CBattlezAiController::SendTeammateToSwitch(
 }
 
 RVA(0x0002f620, 0x871)
-b32 CBattlezAiController::ChooseIdleBehavior(CGrunt* unit) {
+b32 CBattlezAiController::GiveRandomResource(CGrunt* unit) {
     if (unit->IsEntranceCommitted() == false) {
         return false;
     }

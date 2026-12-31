@@ -59,7 +59,7 @@ public:
     b32 TrySpawnGrunt(b32 allowReserved);
     b32 CanIssueAiOrders(CGrunt* unit);
     b32 Update();
-    b32 ChooseIdleBehavior(CGrunt* unit);
+    b32 GiveRandomResource(CGrunt* unit);
 
     void RerouteIdleUnit(CGrunt* unit, i32 col, i32 row, i32 rangeX, i32 rangeY, i32 unused);
 
