@@ -68,4 +68,3 @@ smackw32.lib	toolchain		position	ten stubs between anon27 and anon28
 anon28.lib	archive	0x17d8b0-0x182ab0	order	
 anon29.lib	archive	0x182ab0-0x18b780	order	holds the zlib objects: uncompr arrives between its other members
 version.lib	toolchain		position	three stubs after anon29, before kernel32's second round
-dxguid.lib	toolchain		position	not on retail's line: it stands in for the GUIDs three retail objects define themselves

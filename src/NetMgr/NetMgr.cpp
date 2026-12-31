@@ -1,3 +1,9 @@
+// The library's DirectPlay GUIDs are defined by this file: <dplay.h> then
+// <dplobby.h> under INITGUID, ahead of the first include of <objbase.h>.
+// IDIRECTPLAY2_OR_GREATER keeps IID_IDirectPlay out of them, as in retail.
+#define INITGUID
+#define IDIRECTPLAY2_OR_GREATER
+
 #include <StdAfx.h>
 
 #include <rva.h>
@@ -183,7 +189,7 @@ static BOOL __stdcall NetEnumProviderCallback(
     }
 
     if (g_validateProviders == false) {
-        IDirectPlay* dp = NULL;
+        LPDIRECTPLAY dp = NULL;
         i32 hr = DirectPlayCreate(providerGuid, &dp, NULL);
         if (hr != 0) {
             CNetMgr::ReportError(NETMGR_FILE, 254, hr, NULL);

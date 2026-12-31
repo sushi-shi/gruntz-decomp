@@ -1,5 +1,6 @@
 # Statically-linked library DATA labels: MFC/CRT/iostream vtables and vtable-like
-# tables, SDK GUIDs, and library constants named by game code. Executable labels
+# tables, and library constants named by game code; and the DirectX GUIDs, which
+# an SDK header defines in the one unit of each library that sets INITGUID. Executable labels
 # for delinking - never reconstructed game-owned classes. A unit + a size ENROL
 # the row in the delinker's data manifest (that enrolled definition is what binds
 # every reference by name); library data no game TU can re-emit is routed to the
@@ -87,16 +88,79 @@ rva	size	name	unit	note
 0x1ee54c	0x5c	??_7CMirrorFile@@6B@		MFC/CRT (statically linked; not reconstructed)
 0x1ee5ac	0x4	??_7type_info@@6B@	library_data	MFC/CRT (statically linked; not reconstructed)
 0x1ee8ec	0x2	??_C@_01PJCK@?4?$AA@	library_data	CRT read-only "." string (lc_lctostr, init_numeric); the pick-any "." literals of MidiSequence::LoadFile, CRezMgr::ReadEmulationDirectory and CDirectDrawMgr::LoadNumberedSurfaces fold onto it
-0x1ef458	0x10	_IID_IDirectInputDevice2A	library_data	dxguid.lib GUID named directly by game code
-0x1ef538	0x10	_GUID_SysMouse	library_data	dxguid.lib GUID named directly by game code
-0x1ef548	0x10	_GUID_SysKeyboard	library_data	dxguid.lib GUID named directly by game code
-0x1ef838	0x10	_IID_IDirectDraw	library_data	dxguid.lib GUID named directly by game code
-0x1ef848	0x10	_IID_IDirectDraw2	library_data	dxguid.lib GUID named directly by game code
-0x1ef858	0x10	_IID_IDirectDraw4	library_data	dxguid.lib GUID named directly by game code
-0x1ef868	0x10	_IID_IDirectDrawSurface	library_data	dxguid.lib GUID named directly by game code
-0x1ef878	0x10	_IID_IDirectDrawSurface2	library_data	dxguid.lib GUID named directly by game code
-0x1ef888	0x10	_IID_IDirectDrawSurface3	library_data	dxguid.lib GUID named directly by game code
-0x1ef898	0x10	_IID_IDirectDrawSurface4	library_data	dxguid.lib GUID named directly by game code
+0x1ef3d8	0x10	_CLSID_DirectInput	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef3e8	0x10	_CLSID_DirectInputDevice	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef3f8	0x10	_IID_IDirectInputA	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef408	0x10	_IID_IDirectInputW	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef418	0x10	_IID_IDirectInput2A	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef428	0x10	_IID_IDirectInput2W	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef438	0x10	_IID_IDirectInputDeviceA	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef448	0x10	_IID_IDirectInputDeviceW	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef458	0x10	_IID_IDirectInputDevice2A	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef468	0x10	_IID_IDirectInputDevice2W	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef478	0x10	_IID_IDirectInputEffect	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef488	0x10	_GUID_XAxis	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef498	0x10	_GUID_YAxis	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef4a8	0x10	_GUID_ZAxis	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef4b8	0x10	_GUID_RxAxis	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef4c8	0x10	_GUID_RyAxis	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef4d8	0x10	_GUID_RzAxis	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef4e8	0x10	_GUID_Slider	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef4f8	0x10	_GUID_Button	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef508	0x10	_GUID_Key	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef518	0x10	_GUID_POV	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef528	0x10	_GUID_Unknown	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef538	0x10	_GUID_SysMouse	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef548	0x10	_GUID_SysKeyboard	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef558	0x10	_GUID_Joystick	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef568	0x10	_GUID_ConstantForce	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef578	0x10	_GUID_RampForce	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef588	0x10	_GUID_Square	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef598	0x10	_GUID_Sine	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef5a8	0x10	_GUID_Triangle	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef5b8	0x10	_GUID_SawtoothUp	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef5c8	0x10	_GUID_SawtoothDown	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef5d8	0x10	_GUID_Spring	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef5e8	0x10	_GUID_Damper	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef5f8	0x10	_GUID_Inertia	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef608	0x10	_GUID_Friction	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef618	0x10	_GUID_CustomForce	dinmgr2	DirectX SDK GUID: <dinput.h> defines it under INITGUID in DinMgr2.cpp
+0x1ef818	0x10	_CLSID_DirectDraw	ddrawmgr	DirectX SDK GUID: <ddraw.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef828	0x10	_CLSID_DirectDrawClipper	ddrawmgr	DirectX SDK GUID: <ddraw.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef838	0x10	_IID_IDirectDraw	ddrawmgr	DirectX SDK GUID: <ddraw.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef848	0x10	_IID_IDirectDraw2	ddrawmgr	DirectX SDK GUID: <ddraw.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef858	0x10	_IID_IDirectDraw4	ddrawmgr	DirectX SDK GUID: <ddraw.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef868	0x10	_IID_IDirectDrawSurface	ddrawmgr	DirectX SDK GUID: <ddraw.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef878	0x10	_IID_IDirectDrawSurface2	ddrawmgr	DirectX SDK GUID: <ddraw.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef888	0x10	_IID_IDirectDrawSurface3	ddrawmgr	DirectX SDK GUID: <ddraw.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef898	0x10	_IID_IDirectDrawSurface4	ddrawmgr	DirectX SDK GUID: <ddraw.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef8a8	0x10	_IID_IDirectDrawPalette	ddrawmgr	DirectX SDK GUID: <ddraw.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef8b8	0x10	_IID_IDirectDrawClipper	ddrawmgr	DirectX SDK GUID: <ddraw.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef8c8	0x10	_IID_IDirectDrawColorControl	ddrawmgr	DirectX SDK GUID: <ddraw.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef8d8	0x10	_IID_IDirectDrawGammaControl	ddrawmgr	DirectX SDK GUID: <ddraw.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef8e8	0x10	_IID_IDirect3D	ddrawmgr	DirectX SDK GUID: <d3d.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef8f8	0x10	_IID_IDirect3D2	ddrawmgr	DirectX SDK GUID: <d3d.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef908	0x10	_IID_IDirect3D3	ddrawmgr	DirectX SDK GUID: <d3d.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef918	0x10	_IID_IDirect3DRampDevice	ddrawmgr	DirectX SDK GUID: <d3d.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef928	0x10	_IID_IDirect3DRGBDevice	ddrawmgr	DirectX SDK GUID: <d3d.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef938	0x10	_IID_IDirect3DHALDevice	ddrawmgr	DirectX SDK GUID: <d3d.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef948	0x10	_IID_IDirect3DMMXDevice	ddrawmgr	DirectX SDK GUID: <d3d.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef958	0x10	_IID_IDirect3DRefDevice	ddrawmgr	DirectX SDK GUID: <d3d.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef968	0x10	_IID_IDirect3DNullDevice	ddrawmgr	DirectX SDK GUID: <d3d.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef978	0x10	_IID_IDirect3DDevice	ddrawmgr	DirectX SDK GUID: <d3d.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef988	0x10	_IID_IDirect3DDevice2	ddrawmgr	DirectX SDK GUID: <d3d.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef998	0x10	_IID_IDirect3DDevice3	ddrawmgr	DirectX SDK GUID: <d3d.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef9a8	0x10	_IID_IDirect3DTexture	ddrawmgr	DirectX SDK GUID: <d3d.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef9b8	0x10	_IID_IDirect3DTexture2	ddrawmgr	DirectX SDK GUID: <d3d.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef9c8	0x10	_IID_IDirect3DLight	ddrawmgr	DirectX SDK GUID: <d3d.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef9d8	0x10	_IID_IDirect3DMaterial	ddrawmgr	DirectX SDK GUID: <d3d.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef9e8	0x10	_IID_IDirect3DMaterial2	ddrawmgr	DirectX SDK GUID: <d3d.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1ef9f8	0x10	_IID_IDirect3DMaterial3	ddrawmgr	DirectX SDK GUID: <d3d.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1efa08	0x10	_IID_IDirect3DExecuteBuffer	ddrawmgr	DirectX SDK GUID: <d3d.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1efa18	0x10	_IID_IDirect3DViewport	ddrawmgr	DirectX SDK GUID: <d3d.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1efa28	0x10	_IID_IDirect3DViewport2	ddrawmgr	DirectX SDK GUID: <d3d.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1efa38	0x10	_IID_IDirect3DViewport3	ddrawmgr	DirectX SDK GUID: <d3d.h> defines it under INITGUID in DDRAWMGR.cpp
+0x1efa48	0x10	_IID_IDirect3DVertexBuffer	ddrawmgr	DirectX SDK GUID: <d3d.h> defines it under INITGUID in DDRAWMGR.cpp
 0x1f0344	0x2c	??_7strstreambuf@@6B@		MFC/CRT (statically linked; not reconstructed)
 0x1f0374	0x4	??_7istrstream@@6B@		MFC/CRT (statically linked; not reconstructed)
 0x1f0384	0x4	??_7ostrstream@@6B@		MFC/CRT (statically linked; not reconstructed)
@@ -112,7 +176,39 @@ rva	size	name	unit	note
 0x1f047c	0x4	??_7ostream@@6B@		MFC/CRT (statically linked; not reconstructed)
 0x1f048c	0x4	??_7ostream_withassign@@6B@		MFC/CRT (statically linked; not reconstructed)
 0x1f049c	0x4	??_7iostream@@6B@		MFC/CRT (statically linked; not reconstructed)
-0x1f0588	0x10	_IID_IDirectPlay4A	library_data	dxguid.lib GUID named directly by game code
+0x1f0538	0x10	_IID_IDirectPlay2	netmgr	DirectX SDK GUID: <dplay.h> defines it under INITGUID in NetMgr.cpp
+0x1f0548	0x10	_IID_IDirectPlay2A	netmgr	DirectX SDK GUID: <dplay.h> defines it under INITGUID in NetMgr.cpp
+0x1f0558	0x10	_IID_IDirectPlay3	netmgr	DirectX SDK GUID: <dplay.h> defines it under INITGUID in NetMgr.cpp
+0x1f0568	0x10	_IID_IDirectPlay3A	netmgr	DirectX SDK GUID: <dplay.h> defines it under INITGUID in NetMgr.cpp
+0x1f0578	0x10	_IID_IDirectPlay4	netmgr	DirectX SDK GUID: <dplay.h> defines it under INITGUID in NetMgr.cpp
+0x1f0588	0x10	_IID_IDirectPlay4A	netmgr	DirectX SDK GUID: <dplay.h> defines it under INITGUID in NetMgr.cpp
+0x1f0598	0x10	_CLSID_DirectPlay	netmgr	DirectX SDK GUID: <dplay.h> defines it under INITGUID in NetMgr.cpp
+0x1f05a8	0x10	_DPSPGUID_IPX	netmgr	DirectX SDK GUID: <dplay.h> defines it under INITGUID in NetMgr.cpp
+0x1f05b8	0x10	_DPSPGUID_TCPIP	netmgr	DirectX SDK GUID: <dplay.h> defines it under INITGUID in NetMgr.cpp
+0x1f05c8	0x10	_DPSPGUID_SERIAL	netmgr	DirectX SDK GUID: <dplay.h> defines it under INITGUID in NetMgr.cpp
+0x1f05d8	0x10	_DPSPGUID_MODEM	netmgr	DirectX SDK GUID: <dplay.h> defines it under INITGUID in NetMgr.cpp
+0x1f05e8	0x10	_IID_IDirectPlayLobby	netmgr	DirectX SDK GUID: <dplobby.h> defines it under INITGUID in NetMgr.cpp
+0x1f05f8	0x10	_IID_IDirectPlayLobbyA	netmgr	DirectX SDK GUID: <dplobby.h> defines it under INITGUID in NetMgr.cpp
+0x1f0608	0x10	_IID_IDirectPlayLobby2	netmgr	DirectX SDK GUID: <dplobby.h> defines it under INITGUID in NetMgr.cpp
+0x1f0618	0x10	_IID_IDirectPlayLobby2A	netmgr	DirectX SDK GUID: <dplobby.h> defines it under INITGUID in NetMgr.cpp
+0x1f0628	0x10	_IID_IDirectPlayLobby3	netmgr	DirectX SDK GUID: <dplobby.h> defines it under INITGUID in NetMgr.cpp
+0x1f0638	0x10	_IID_IDirectPlayLobby3A	netmgr	DirectX SDK GUID: <dplobby.h> defines it under INITGUID in NetMgr.cpp
+0x1f0648	0x10	_CLSID_DirectPlayLobby	netmgr	DirectX SDK GUID: <dplobby.h> defines it under INITGUID in NetMgr.cpp
+0x1f0658	0x10	_DPLPROPERTY_MessagesSupported	netmgr	DirectX SDK GUID: <dplobby.h> defines it under INITGUID in NetMgr.cpp
+0x1f0668	0x10	_DPLPROPERTY_LobbyGuid	netmgr	DirectX SDK GUID: <dplobby.h> defines it under INITGUID in NetMgr.cpp
+0x1f0678	0x10	_DPLPROPERTY_PlayerGuid	netmgr	DirectX SDK GUID: <dplobby.h> defines it under INITGUID in NetMgr.cpp
+0x1f0688	0x10	_DPLPROPERTY_PlayerScore	netmgr	DirectX SDK GUID: <dplobby.h> defines it under INITGUID in NetMgr.cpp
+0x1f0698	0x10	_DPAID_TotalSize	netmgr	DirectX SDK GUID: <dplobby.h> defines it under INITGUID in NetMgr.cpp
+0x1f06a8	0x10	_DPAID_ServiceProvider	netmgr	DirectX SDK GUID: <dplobby.h> defines it under INITGUID in NetMgr.cpp
+0x1f06b8	0x10	_DPAID_LobbyProvider	netmgr	DirectX SDK GUID: <dplobby.h> defines it under INITGUID in NetMgr.cpp
+0x1f06c8	0x10	_DPAID_Phone	netmgr	DirectX SDK GUID: <dplobby.h> defines it under INITGUID in NetMgr.cpp
+0x1f06d8	0x10	_DPAID_PhoneW	netmgr	DirectX SDK GUID: <dplobby.h> defines it under INITGUID in NetMgr.cpp
+0x1f06e8	0x10	_DPAID_Modem	netmgr	DirectX SDK GUID: <dplobby.h> defines it under INITGUID in NetMgr.cpp
+0x1f06f8	0x10	_DPAID_ModemW	netmgr	DirectX SDK GUID: <dplobby.h> defines it under INITGUID in NetMgr.cpp
+0x1f0708	0x10	_DPAID_INet	netmgr	DirectX SDK GUID: <dplobby.h> defines it under INITGUID in NetMgr.cpp
+0x1f0718	0x10	_DPAID_INetW	netmgr	DirectX SDK GUID: <dplobby.h> defines it under INITGUID in NetMgr.cpp
+0x1f0728	0x10	_DPAID_INetPort	netmgr	DirectX SDK GUID: <dplobby.h> defines it under INITGUID in NetMgr.cpp
+0x1f0738	0x10	_DPAID_ComPort	netmgr	DirectX SDK GUID: <dplobby.h> defines it under INITGUID in NetMgr.cpp
 0x1f0964	0x70	??_7CMemFile@@6B@		MFC/CRT (statically linked; not reconstructed)
 0x1f09ec	0x14	??_7CStringArray@@6B@		MFC/CRT (statically linked; not reconstructed)
 0x1f0ad4	0x4	??_7fstream@@6B@		MFC/CRT (statically linked; not reconstructed)

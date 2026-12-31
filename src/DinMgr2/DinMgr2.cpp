@@ -1,3 +1,7 @@
+// The library's DirectInput GUIDs are defined by this file: <dinput.h> under
+// INITGUID, ahead of the first include of <objbase.h>.
+#define INITGUID
+
 #include <StdAfx.h>
 
 #include <rva.h>

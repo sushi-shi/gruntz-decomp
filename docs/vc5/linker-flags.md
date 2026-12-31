@@ -104,8 +104,14 @@ objects and names every archived unit that leaves retail's arrival order.
   between `ButeMgr` and the fader archive: its aliases for `chdir` and
   `strupr` are loaded after the last CRT request of `ButeMgr`, and the one
   for `access` only in the second round.
-- **`dxguid.lib` is not retail's.** Retail defines its GUIDs in three
-  objects. The library stays last on the line until the sources do the same.
+- **No `dxguid.lib`.** Retail defines its DirectX GUIDs in three objects,
+  each block in SDK header order at the head of the object's `.rdata`:
+  `DinMgr2.cpp` (`dinput.h`), `DDRAWMGR.CPP` (`ddraw.h`, then `d3d.h`) and
+  `NetMgr.cpp` (`dplay.h`, then `dplobby.h`, without `IID_IDirectPlay`).
+  Each of these files defines `INITGUID` ahead of its first include, so
+  `objbase.h` turns `DEFINE_GUID` into a definition; `NetMgr.cpp` also
+  defines `IDIRECTPLAY2_OR_GREATER`. The other objects of a library
+  reference the GUIDs and so pull that member.
 
 ## The linker's sorts
 

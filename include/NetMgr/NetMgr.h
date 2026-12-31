@@ -350,8 +350,6 @@ extern BOOL __stdcall NetEnumSessionCallback(
 extern BOOL __stdcall
 NetEnumPlayerCallback(DPID playerId, DWORD playerType, LPCDPNAME name, DWORD flags, LPVOID context);
 
-struct IDirectPlay;
-
 struct CNetPacketPrefix {
     u8 m_routeFlags;
     u8 m_routeSlot;
@@ -472,7 +470,7 @@ public:
     void PopulateProviderList(HWND hList, i32 excludedProviderKinds);
 
     GUID m_appGuid;
-    IDirectPlay* m_directPlayBase;
+    LPDIRECTPLAY m_directPlayBase;
     IDirectPlay4A* m_directPlay;
 
     CObList m_providers;

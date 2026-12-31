@@ -1,4 +1,7 @@
 #define DDRAWMGR_LIBRARY
+// The library's DirectDraw and Direct3D GUIDs are defined by this file:
+// <ddraw.h> then <d3d.h> under INITGUID, ahead of the first include of <objbase.h>.
+#define INITGUID
 
 #include <StdAfx.h>
 
@@ -16,6 +19,7 @@
 #include <Image/Image.h>
 #include <SafeDelete.h>
 
+#include <d3d.h>
 #include <ddraw.h>
 #include <stdio.h>
 #include <string.h>

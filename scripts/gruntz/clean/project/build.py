@@ -19,7 +19,7 @@ LIBRARIES = [
     'nafxcw.lib', 'libcmt.lib', 'kernel32.lib', 'user32.lib', 'gdi32.lib',
     'advapi32.lib', 'comctl32.lib', 'mss32.lib', 'winmm.lib', 'dplayx.lib',
     'smackw32.lib', 'version.lib', 'winspool.lib', 'comdlg32.lib',
-    'shell32.lib', 'dinput.lib', 'dsound.lib', 'ddraw.lib', 'dxguid.lib',
+    'shell32.lib', 'dinput.lib', 'dsound.lib', 'ddraw.lib',
 ]
 
 
