@@ -3455,16 +3455,10 @@ i32 CGrunt::BeginFreezeAnimation() {
     }
     SetBusyAndDeselect();
     SET_ANIMATION_ACT("Q");
-    {
-        i32 z = m_object->m_screenY + 0x186a0;
-        CWwdSpriteObject* o = m_object;
-        SET_SORT_KEY_IF_CHANGED(o, z)
-    }
+    m_object->SetSortKey(m_object->m_screenY + 0x186a0);
     SwitchAnimationByName("GRUNTZ_DEATHZ_FREEZE", 0);
-    {
-        DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
-        APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_FREEZE", frame);
-    }
+    DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
+    APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_FREEZE", frame);
     m_freezeUnfrozen = false;
     m_freezeDelayDone = true;
     return 0;
@@ -3481,22 +3475,21 @@ i32 CGrunt::UpdateFreezeAnimation() {
             LoadAnimationSet(0, 0);
             ResetIdleAnimation(1, 0, 0);
             Coord tile = ScreenTile(LastTilePx());
-            if (g_gameReg->GetTileGrid()->CellFlagsAt(tile.m_x, tile.m_y) & 0x80) {
+            i32 flags = g_gameReg->GetTileGrid()->CellFlagsAt(tile.m_x, tile.m_y);
+            if (flags & IDX(CELL_FLAG_ARROW)) {
                 m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
             }
             return 0;
         }
         SwitchAnimationByName("GRUNTZ_DEATHZ_SPARKLE", 0);
-        m_idleDelayTiming.Start(g_buteMgr.GetDword("Spellz", "FreezeDelay", 0x2710));
+        m_idleDelayTiming.Start(g_buteMgr.GetDword("Spellz", "FreezeDelay", 10000));
         m_freezeDelayDone = false;
     }
-    if (m_freezeDelayDone == false) {
-        if (m_idleDelayTiming.Expired()) {
-            SwitchAnimationByName("GRUNTZ_DEATHZ_UNFREEZE", 0);
-            PLAY_VOICE_IN_VIEW(VOICE_DEATHZ_UNFREEZE);
-            m_freezeUnfrozen = true;
-            m_freezeDelayDone = true;
-        }
+    if (m_freezeDelayDone == false && m_idleDelayTiming.Expired()) {
+        SwitchAnimationByName("GRUNTZ_DEATHZ_UNFREEZE", 0);
+        PLAY_VOICE_IN_VIEW(VOICE_DEATHZ_UNFREEZE);
+        m_freezeUnfrozen = true;
+        m_freezeDelayDone = true;
     }
     return 0;
 }
