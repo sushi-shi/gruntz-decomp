@@ -131,7 +131,7 @@ GZ_ENUM_RETURN(RezTypeTag, u32) CRezItm::GetType() {
 RVA(0x00139810, 0x140)
 char* CRezItm::GetPath(char* destination, i32 size) {
     if (m_pParentDir->m_pParentDir == NULL) {
-        strcpy(destination, DATA_COMPGEN(0x0020cff0, "\\"));
+        strcpy(destination, "\\");
     } else {
         char* scratch = new char[size];
         strcpy(destination, "");

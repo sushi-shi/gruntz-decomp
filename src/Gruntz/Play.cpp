@@ -3079,7 +3079,7 @@ void CPlay::DrawDebugStatsFull() {
     }
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_ELAPSED_TIME)) {
         CString t = TimeToString(g_frameTime);
-        t += DATA_COMPGEN(0x00212754, " ");
+        t += " ";
         strcat(buf, t);
         t += " ";
     }

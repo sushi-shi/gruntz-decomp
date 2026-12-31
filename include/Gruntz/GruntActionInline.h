@@ -1,12 +1,14 @@
 #ifndef GRUNTZ_GRUNTACTIONINLINE_H
 #define GRUNTZ_GRUNTACTIONINLINE_H
 
+#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDeathType.h>
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntPoweredStateMacros.h>
 #include <Gruntz/GruntSpriteMacros.h>
 #include <Gruntz/GruntzMgr.h>
+#include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/VoiceManager.h>
 #include <Wap32/TileGeometry.h>
@@ -23,6 +25,19 @@
 #define TERMINATE_ACTIVE_BOMB_RUN(result)                                                          \
     (((result) = (GetAnimationActName() == "M"))                                                   \
      && (m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1), true))
+
+inline void ApplyGruntPalette(CGrunt* grunt, i32 colorIndex, b32 usingToy) {
+    CShadeTable* table = g_gameReg->GruntPalettes()->GetShadeTable(colorIndex, usingToy);
+    CWwdSpriteObject* sprite = grunt->GetSpriteObject();
+    ShadeMode mode = sprite->GetShadeMode();
+    SET_DRAW_FILL_SPLIT(grunt->GetSpriteObject(), sprite, mode, table);
+}
+
+inline void CGrunt::ClearWingz() {
+    m_wingzEnabled = false;
+    m_wingzTiming.m_interval = 0;
+    HIDE_AND_CLEAR_GRUNT_SPRITE(m_wingzTimeSprite)
+}
 
 inline void CGrunt::RestorePreviousAppearance() {
     m_busy = false;

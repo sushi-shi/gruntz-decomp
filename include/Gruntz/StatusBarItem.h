@@ -34,14 +34,41 @@ public:
         i32 unusedFrame
     );
     virtual void Reset();
-    virtual i32 Refresh(i32 deltaMs);
-    virtual i32 Render();
 
-    virtual i32 OnClick(i32 keyFlags, i32 x, i32 y);
-    virtual i32 OnDoubleClick(i32 keyFlags, i32 x, i32 y);
-    virtual i32 UnusedPointerAction(i32, i32, i32);
-    virtual i32 OnPointerDrag(i32 keyFlags, i32 x, i32 y);
-    virtual void RequestRedraw();
+    RVA(0x00100600, 0x8)
+    virtual i32 Refresh(i32) {
+        return 1;
+    }
+
+    RVA(0x00100510, 0x6)
+    virtual i32 Render() {
+        return 1;
+    }
+
+    RVA(0x00100530, 0x5)
+    virtual i32 OnClick(i32, i32, i32) {
+        return 0;
+    }
+
+    RVA(0x00100550, 0x5)
+    virtual i32 OnDoubleClick(i32, i32, i32) {
+        return 0;
+    }
+
+    RVA(0x00100570, 0x5)
+    virtual i32 UnusedPointerAction(i32, i32, i32) {
+        return 0;
+    }
+
+    RVA(0x00100590, 0x5)
+    virtual i32 OnPointerDrag(i32, i32, i32) {
+        return 0;
+    }
+
+    RVA(0x001005b0, 0x8)
+    virtual void RequestRedraw() {
+        m_redrawFrames = 2;
+    }
 
     SbiCommandId GetCommandId() const {
         return m_cmd;
@@ -102,8 +129,30 @@ inline CStatusBarItem::CStatusBarItem() {
     m_redrawFrames = 0;
 }
 
+RVA(0x00100780, 0xb)
 inline CStatusBarItem::~CStatusBarItem() {
     Reset();
+}
+
+RVA(0x00100660, 0x50)
+inline i32 CStatusBarItem::Setup(
+    CStatusBarMgr* owner,
+    CGameWorld* host,
+    SbiCommandId cmd,
+    StatusBarTab tab,
+    RECT rc,
+    const char* key,
+    i32 unusedFrame
+) {
+    if (host == NULL || owner == NULL) {
+        return 0;
+    }
+    m_owner = owner;
+    m_host = host;
+    m_tab = tab;
+    m_rect = rc;
+    m_cmd = cmd;
+    return 1;
 }
 
 #endif // STATUSBARITEM_H

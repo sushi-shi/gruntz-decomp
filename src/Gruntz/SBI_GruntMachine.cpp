@@ -6,25 +6,18 @@
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/WorkerLookup.h>
+#include <Gruntz/CurPlayer.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
-#include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LogicTypeId.h>
-#include <Gruntz/PickupType.h>
-#include <Gruntz/SBI_GruntMachine.h>
-#include <Gruntz/SBI_ImageSetAni.h>
-#include <Gruntz/SBI_SideTab.h>
-#include <Gruntz/SBI_StatzTabGruntBar.h>
 #include <Gruntz/SbiConfig.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialCounter.h>
 #include <Gruntz/SerialWorkerRefMacros.h>
-#include <Gruntz/Sprite.h>
 #include <Gruntz/StatusBarItem.h>
-#include <Gruntz/StatusBarMgr.h>
-#include <Gruntz/TriggerMgr.h>
+#include <Gruntz/StatusBarTabWidgets.h>
 #include <Image/CImage.h>
 #include <Image/ImageSet.h>
 #include <Ints.h>
@@ -45,7 +38,6 @@ i32 CSBI_GruntMachine::Initialize(
     i32 rightFrameIndex
 ) {
 
-    CGameWorld* world;
     CImage* backgroundImage;
     CImageSet* machineFrames;
     CImage* leftImage;
@@ -58,13 +50,12 @@ i32 CSBI_GruntMachine::Initialize(
     if (owner == NULL) {
         goto fail;
     }
-    world = host;
-    CStatusBarItem::Initialize(owner, tab, world);
+    CStatusBarItem::Initialize(owner, tab, host);
 
     m_rect = rect;
 
     m_cmd = cmd;
-    backgroundImage = world->FindFrame("GAME_STATUSBAR_TABZ_RESOURCETAB_MACHINEBACKGROUND", 1);
+    backgroundImage = host->FindFrame("GAME_STATUSBAR_TABZ_RESOURCETAB_MACHINEBACKGROUND", 1);
     m_backgroundImage = backgroundImage;
     if (backgroundImage == NULL) {
         return 0;

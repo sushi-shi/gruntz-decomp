@@ -25,6 +25,20 @@
 #include <stdlib.h>
 #include <string.h>
 
+DATA(0x00249858)
+char g_lobbyRecvBuf[NET_RECEIVE_BUFFER_BYTES];
+DATA(0x0024a058)
+NetCmdSendMsg g_netCmdSendMsg;
+DATA(0x0024a8a8)
+NetGruntRecMsg g_netGruntRecMsg;
+
+RVA_DYNINIT(0x000beef0, 0xa, s_freeList)
+RVA_DYNINIT(0x000bef10, 0xd, s_freeList)
+RVA_DYNINIT(0x000bef30, 0xe, s_freeList)
+RVA_DYNINIT(0x000bef50, 0x1f, s_freeList)
+template<> DATA(0x0024aca8)
+CPtrList CPtrListPool<GruntRec>::s_freeList(0xa);
+
 RVA(0x000bef80, 0x51)
 i32 CNetSession::Initialize(CGruntzMgr* mgr, CMulti* owner, CNetMgr* netMgr) {
     if (mgr == NULL) {
@@ -159,7 +173,7 @@ void CNetSession::BuildGruntzCrcInfo() {
                 grunt->m_neighborScanEnabled,
                 rnd
             );
-            info += DATA_COMPGEN(0x002122ac, "\n");
+            info += "\n";
             info += szLine;
         }
     }

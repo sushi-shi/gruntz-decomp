@@ -5,6 +5,7 @@
 
 #include <DDrawMgr/LogicRecordRegistry.h>
 
+RVA(0x0009cab0, 0x23)
 inline CLogicRecord* CLogicRecordRegistry::FindTemplate(const char* key) {
     CObject* found = NULL;
     ASSERT(key != NULL);

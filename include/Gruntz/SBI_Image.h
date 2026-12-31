@@ -33,6 +33,7 @@ public:
     virtual i32 Refresh(i32 deltaMs) OVERRIDE;
 };
 
+RVA(0x00100700, 0x55)
 inline CSBI_RectOnly::~CSBI_RectOnly() {
     Reset();
 }
@@ -71,13 +72,14 @@ inline CSBI_RectOnly::CSBI_RectOnly() {
     m_kind = SBI_KIND_RECT_ONLY;
 }
 
+RVA(0x00100870, 0x6a)
+inline CSBI_Image::~CSBI_Image() {
+    Reset();
+}
+
 inline CSBI_Image::CSBI_Image() {
     m_kind = SBI_KIND_IMAGE;
     m_frame = NULL;
-}
-
-inline CSBI_Image::~CSBI_Image() {
-    Reset();
 }
 
 #endif // GRUNTZ_SBI_IMAGE_H

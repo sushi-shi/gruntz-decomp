@@ -10,13 +10,15 @@
 
 class CSecretTeleporterTrigger : public CUserLogic, public CWapX {
 public:
-    virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
     RVA(0x000109f0, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_SECRETTELEPORTERTRIGGER;
     }
+    RVA(0x00010a10, 0x47)
+    virtual i32
+    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+        OVERRIDE{SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)}
 
-public:
     CSecretTeleporterTrigger() {}
     CSecretTeleporterTrigger(CGameObject* obj);
 

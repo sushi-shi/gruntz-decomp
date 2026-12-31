@@ -9,7 +9,6 @@
 
 class CVoiceTrigger : public CUserLogic, public CWapX {
 public:
-public:
     CVoiceTrigger();
     CVoiceTrigger(CGameObject* obj);
 

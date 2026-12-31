@@ -474,6 +474,28 @@ through a **response file** — VC5 `link` has a short argv limit under wine.
 used by `/dump /disasm`); `gruntz.tool.wine` provisions it into the prefix so
 the linker loads at all.
 
+### Reproducing archive pulls
+
+Run `gruntz link --engine-lib --out build/exe/control.EXE` to test a proposed
+library grouping. The command includes the built resources unless an explicit
+`--res` replaces them. Direct objects follow `config/retail/link_order.tsv`
+unless `--order` or `--obj` supplies their order. VC5 LIB packs each group in
+`config/link_archives.tsv` alphabetically. LINK decides which members to
+extract and when.
+
+The accompanying `.pulls.tsv` replays the measured arrivals against the COFF
+symbol tables. It identifies the earliest outstanding strong reference for
+each member and records its requester. A backwards step within a group or a
+member with no requester calls the proposed grouping into question. A
+backwards step between groups is consistent with another library search.
+Compare the actual map against the measured order to test the prediction.
+The groups are a working hypothesis. Several possible library arrangements
+can produce the same image.
+
+Use `gruntz walls initializers --linked build/exe/control.EXE` to check the
+resulting startup sequence against retail. See
+[data attribution](data-attribution.md) for the limits of this check.
+
 ### The library set (and the two libs we have to synthesise)
 
 The objects already carry most of it: `cl /MT` writes `-defaultlib:LIBCMT` +

@@ -19,20 +19,10 @@
 
 #include <stddef.h>
 
-RVA_COMPGEN(0x00012c30, 0x1e, ??_GCToobSpikez@@UAEPAXI@Z)
-RVA_COMPGEN(0x00012c60, 0x44, ??1CToobSpikez@@UAE@XZ)
-
 RVA(0x00114480, 0xf1)
 i32 DispatchToobSpikezLogic(CGameObject* owner) {
     LOGIC_RECORD_DISPATCH(CToobSpikez)
 }
-
-RVA_DYNINIT(0x001147c0, 0xa, CActRegPool<CToobSpikez>::s_table)
-RVA_DYNINIT(0x001147e0, 0x15, CActRegPool<CToobSpikez>::s_table)
-RVA_DYNINIT(0x00114810, 0xe, CActRegPool<CToobSpikez>::s_table)
-RVA_DYNINIT(0x00114830, 0x1f, CActRegPool<CToobSpikez>::s_table)
-template<> DATA(0x0024e978)
-CActReg CActRegPool<CToobSpikez>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 // @early-stop
 RVA(0x001145c0, 0x18e)
@@ -45,6 +35,13 @@ CToobSpikez::CToobSpikez(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_
     CWwdSpriteObject* o = m_object;
     o->SetSortKey(SORTKEY_TOOB_SPIKE);
 }
+
+RVA_DYNINIT(0x001147c0, 0xa, CActRegPool<CToobSpikez>::s_table)
+RVA_DYNINIT(0x001147e0, 0x15, CActRegPool<CToobSpikez>::s_table)
+RVA_DYNINIT(0x00114810, 0xe, CActRegPool<CToobSpikez>::s_table)
+RVA_DYNINIT(0x00114830, 0x1f, CActRegPool<CToobSpikez>::s_table)
+template<> DATA(0x0024e978)
+CActReg CActRegPool<CToobSpikez>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00114860, 0x102)
 void CToobSpikez::FireActivation(i32 coord) {

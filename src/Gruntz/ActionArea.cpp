@@ -13,6 +13,7 @@
 #include <Gruntz/HaznColl.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
+#include <Gruntz/LogicTypeTableInline.h>
 #include <Gruntz/ObjTypeRegistrars.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
@@ -23,13 +24,6 @@
 #include <Io/FileMem.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
-
-RVA_DYNINIT(0x00008040, 0xa, CActRegPool<CActionArea>::s_table)
-RVA_DYNINIT(0x00008060, 0x15, CActRegPool<CActionArea>::s_table)
-RVA_DYNINIT(0x00008090, 0xe, CActRegPool<CActionArea>::s_table)
-RVA_DYNINIT(0x000080b0, 0x1f, CActRegPool<CActionArea>::s_table)
-template<> DATA(0x00229388)
-CActReg CActRegPool<CActionArea>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00007c60, 0xf1)
 i32 DispatchActionAreaLogic(CGameObject* owner) {
@@ -50,6 +44,13 @@ CActionArea::CActionArea(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_
 
 RVA_COMPGEN(0x00007fa0, 0x1e, ??_GCActionArea@@UAEPAXI@Z)
 RVA_COMPGEN(0x00007fd0, 0x44, ??1CActionArea@@UAE@XZ)
+
+RVA_DYNINIT(0x00008040, 0xa, CActRegPool<CActionArea>::s_table)
+RVA_DYNINIT(0x00008060, 0x15, CActRegPool<CActionArea>::s_table)
+RVA_DYNINIT(0x00008090, 0xe, CActRegPool<CActionArea>::s_table)
+RVA_DYNINIT(0x000080b0, 0x1f, CActRegPool<CActionArea>::s_table)
+template<> DATA(0x00229388)
+CActReg CActRegPool<CActionArea>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000080e0, 0x102)
 void CActionArea::FireActivation(i32 coord) {

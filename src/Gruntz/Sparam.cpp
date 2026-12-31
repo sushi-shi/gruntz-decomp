@@ -23,7 +23,7 @@ BOOL Sparam_Get(char* sDest, const char* sSource, const char* sId) {
         return (FALSE);
     }
 
-    char* pEnd = strstr(sStart, DATA_COMPGEN(0x00213eec, "]"));
+    char* pEnd = strstr(sStart, "]");
     if (!pEnd) {
         return (FALSE);
     }

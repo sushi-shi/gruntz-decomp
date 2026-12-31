@@ -2,8 +2,6 @@
 
 #include <rva.h>
 
-#include <Gruntz/SBI_WellGoo.h>
-
 #include <DDrawMgr/DDrawDeviceManager.h>
 #include <DDrawMgr/DDrawShadeBlit.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
@@ -19,6 +17,7 @@
 #include <Gruntz/SerialCounter.h>
 #include <Gruntz/SerialWorkerRefMacros.h>
 #include <Gruntz/SpriteRefTable.h>
+#include <Gruntz/StatusBarTabWidgets.h>
 #include <Image/CImage.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
@@ -243,13 +242,4 @@ i32 CSBI_WellGoo::SerializeFields(
         }
     }
     return 1;
-}
-
-RVA_COMPGEN(0x00104b80, 0x1e, ??_GCSBI_WellGoo@@UAEPAXI@Z)
-RVA(0x00104bb0, 0x94)
-CSBI_WellGoo::~CSBI_WellGoo() {
-    if (m_fillSurface != NULL) {
-        m_host->GetDeviceManager()->RemoveSurface(m_fillSurface);
-        m_fillSurface = NULL;
-    }
 }

@@ -54,6 +54,7 @@ public:
     CImageSet* m_stateFrames;
 };
 
+RVA(0x001007d0, 0x7f)
 inline CSBI_MenuItem::~CSBI_MenuItem() {
     Reset();
 }

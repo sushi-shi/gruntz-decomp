@@ -72,22 +72,6 @@ LINK_LIBS = ["nafxcw.lib", "libcmt.lib",
 #: LIBCMT defines _WinMainCRTStartup, NAFXCW the _WinMain@16 it calls.
 ENTRY = "WinMainCRTStartup"
 
-#: The engine projects (`C:\\Proj\\{DDrawMgr,DinMgr2,Dsndmgr,NetMgr}` plus the
-#: shared Bute/Rez/Image/Wwd/Utils/Crypto code and vendored zlib) shipped as
-#: static LIBRARIES, not as objects on the link line. Retail proves it: MSVC's
-#: incremental linker emits an E9 thunk for every cross-OBJECT call but never
-#: for a `.lib` member, and retail's thunk targets stop dead at 0x11c860.
-#: There were at least TWO archives: inside the library region the vendored zlib
-#: units form a perfectly contiguous run after the engine block - the signature
-#: of a second library searched after the first - and a third block sits after
-#: the CRT/MFC code, which is what a LATER archive on the link line looks like.
-ENGINE_MODULES = {"DDrawMgr", "DinMgr2", "Dsndmgr", "Image", "Bute", "Rez",
-                  "Wwd", "Utils", "Crypto", "Font"}
-ZLIB_UNITS = {"uncompr", "wapcompress", "inflate", "deflate", "infblock",
-              "adler32", "zutil", "trees", "inftrees", "infcodes", "infutil",
-              "inffast"}
-TAIL_UNITS = {"bitarraystream", "butetree", "projactcache", "bitarray"}
-
 
 def unresolved(output: str) -> set[str]:
     """The DECORATED unresolved-external names in a link log.
@@ -171,40 +155,25 @@ def collect_objs(objs_dir: Path, *, order: Path | None = None,
     return objs
 
 
-def engine_units() -> set[str]:
-    """Unit names whose source lives in an engine module (or vendor/)."""
-    from gruntz.manifest import units as manifest_units
-    out = set()
-    for u in manifest_units():
-        src = u.get("source", "")
-        parts = Path(src).parts
-        mod = parts[1] if src.startswith("src/") and len(parts) > 1 else "vendor"
-        if mod in ENGINE_MODULES or not src.startswith("src/"):
-            out.add(u["unit"])
-    return out
-
-
-def archive_engine(objs: list[Path], out_dir: Path) -> tuple[list[Path], list[Path]]:
-    """Split `objs` into (link-line objects, archives) using the real LIB.EXE."""
-    eng_names = engine_units() - ZLIB_UNITS - TAIL_UNITS
-    groups = [("engine.lib", [o for o in objs if o.stem in eng_names]),
-              ("zlib.lib", [o for o in objs if o.stem in ZLIB_UNITS]),
-              ("utils.lib", [o for o in objs if o.stem in TAIL_UNITS])]
-    claimed = eng_names | ZLIB_UNITS | TAIL_UNITS
-    rest = [o for o in objs if o.stem not in claimed]
-    if not any(members for _n, members in groups):
-        return objs, []
-    lib_exe = era_tool("lib.exe")
-    out_dir.mkdir(parents=True, exist_ok=True)
+def archive_engine(objs: list[Path], out: Path, *, ordered=False, dry_run=False):
+    """Use the measured object order and a fixed hypothesis for the .LIB searches."""
+    from gruntz.graph.archives import partition
+    rest, groups = partition(objs, out.with_suffix(".pulls.tsv"), ordered=ordered)
+    if not groups:
+        return rest, []
+    out_dir = out.with_suffix(".archives")
+    out_dir.mkdir(exist_ok=True)
+    lib_exe = None if dry_run else era_tool("lib.exe")
     made = []
     for name, members in groups:
-        if not members:
-            continue
         lib = out_dir / name
-        lib.unlink(missing_ok=True)
         rsp = out_dir / name.replace(".lib", ".rsp")
-        rsp.write_text(f"/OUT:{winepath(lib)}\n"
+        rsp.write_text(f'/OUT:"{winepath(lib)}"\n'
                        + "\n".join(f'"{winepath(o)}"' for o in members) + "\n")
+        if dry_run:
+            made.append(lib)
+            continue
+        lib.unlink(missing_ok=True)
         run(["wine", str(lib_exe), "/NOLOGO", f"@{winepath(rsp)}"],
             cwd=out_dir, success=lib)
         if not lib.exists():
@@ -237,7 +206,8 @@ def candidate(out: Path, objs_dir: Path, *, mapfile: Path | None = None,
     objs = collect_objs(Path(objs_dir), order=order, explicit=explicit)
     archives: list[Path] = []
     if engine_lib:
-        objs, archives = archive_engine(objs, out.parent)
+        objs, archives = archive_engine(objs, out, ordered=order is not None or bool(explicit),
+                                        dry_run=dry_run)
     if not objs:
         raise ToolError("no objects to link")
 
@@ -256,11 +226,14 @@ def candidate(out: Path, objs_dir: Path, *, mapfile: Path | None = None,
         rsp_lines += ["/OPT:NOREF", "/OPT:NOICF"]
     rsp_lines += list(extra_flags)
 
-    libs = [*extra_libs, *(str(a) for a in archives)]
+    # The first MFC/CRT search contributes startup records ahead of the
+    # engine initializers. A later search picks up CStringArray's registration.
     made = implib.on_disk() if dry_run else implib.ensure_all()
     synth = {p.name.lower(): str(p) for p in made}
-    libs += [synth.get(n, n) for n in LINK_LIBS]           # substitute IN PLACE
-    rsp_lines += [winepath(x) if Path(x).exists() else x for x in libs]
+    libs = [*extra_libs, *LINK_LIBS[:2], *archives]
+    libs += [synth.get(n, n) for n in LINK_LIBS[2:]]
+    rsp_lines += [f'"{winepath(x)}"' if isinstance(x, Path) or Path(x).exists() else x
+                  for x in libs]
     rsp_lines += [f'"{winepath(o)}"' for o in objs]
     if res is not None:
         rsp_lines.append(f'"{winepath(Path(res).resolve())}"')
@@ -335,9 +308,8 @@ def main() -> int:
     ap.add_argument("--lib", action="append", default=[],
                     help="extra import/static lib (repeatable)")
     ap.add_argument("--engine-lib", action="store_true",
-                    help="archive the engine modules and link THOSE, as retail "
-                         "did (incremental thunks 4559 -> 2976 vs retail's 2695, "
-                         "because a .lib member never gets one)")
+                    help="use measured command-line order, archive the pulled units "
+                         "according to config/link_archives.tsv and write a .pulls.tsv")
     ap.add_argument("--no-incremental", action="store_true",
                     help="/INCREMENTAL:NO - the flat layout. Default is YES "
                          "because retail is an incremental link; use this only "

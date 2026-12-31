@@ -25,7 +25,10 @@ public:
         m_iconIndex = -1;
         m_sampleMode = STATUS_SAMPLE_UNINITIALIZED;
     }
-    virtual ~CSBI_SideTab() OVERRIDE;
+    RVA(0x00105200, 0x55)
+    virtual ~CSBI_SideTab() OVERRIDE {
+        Reset();
+    }
 
     virtual i32 SerializeFields(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
         OVERRIDE;

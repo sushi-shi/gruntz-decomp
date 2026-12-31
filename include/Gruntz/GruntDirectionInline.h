@@ -2,30 +2,31 @@
 #define GRUNTZ_GRUNTDIRECTIONINLINE_H
 
 #include <Gruntz/Grunt.h>
+#include <Gruntz/GruntDirStatics.h>
 
 inline GruntDirectionCell MovementDirection(const Coord& from, const Coord& to) {
     if (to.m_x > from.m_x) {
         if (to.m_y > from.m_y) {
-            return g_gruntMoveDirSouthEast;
+            return s_gruntDirSouthEast;
         }
         if (to.m_y == from.m_y) {
-            return g_gruntMoveDirEast;
+            return s_gruntDirEast;
         }
-        return g_gruntMoveDirNorthEast;
+        return s_gruntDirNorthEast;
     }
     if (to.m_x < from.m_x) {
         if (to.m_y > from.m_y) {
-            return g_gruntMoveDirSouthWest;
+            return s_gruntDirSouthWest;
         }
         if (to.m_y == from.m_y) {
-            return g_gruntMoveDirWest;
+            return s_gruntDirWest;
         }
-        return g_gruntMoveDirNorthWest;
+        return s_gruntDirNorthWest;
     }
     if (to.m_y < from.m_y) {
-        return g_gruntMoveDirNorth;
+        return s_gruntDirNorth;
     }
-    return g_gruntMoveDirSouth;
+    return s_gruntDirSouth;
 }
 
 #endif // GRUNTZ_GRUNTDIRECTIONINLINE_H

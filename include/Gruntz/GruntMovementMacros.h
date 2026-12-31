@@ -79,7 +79,7 @@
         this->m_facing = (cell);                                                                   \
     } while (0)
 
-#define MV_VEC(V) m_facing = g_gruntDir##V
+#define MV_VEC(V) m_facing = s_gruntDir##V
 
 #define MV_N                                                                                       \
     MV_VEC(North);                                                                                 \

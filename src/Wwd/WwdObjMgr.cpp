@@ -588,13 +588,6 @@ i32 CDDrawChildGroup::BoxesOverlap(CGameObject* areaObj, CGameObject* switchObj)
 }
 #undef PLACE_OBJECT_RECT
 
-DATA(0x0021ab30)
-static char s_dbgRle[] = "RLE";
-DATA(0x0021ab2c)
-static char s_dbgVid[] = "VID";
-DATA(0x0021ab28)
-static char s_dbgSys[] = "SYS";
-
 // @early-stop
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
@@ -709,13 +702,13 @@ void CDDrawChildGroup::DrawObjectDebugGeometry() {
                 view->WorldToViewport(&rc.left, &rc.top);
                 view->WorldToViewport(&rc.right, &rc.bottom);
                 if (fr->GetShadeBlitter() != NULL) {
-                    drawHost->DrawLabel(&rc, s_dbgRle);
+                    drawHost->DrawLabel(&rc, "RLE");
                 } else if (fr->m_surface != NULL
                            && SurfaceCaps(fr->m_surface, DDSCAPS_VIDEOMEMORY) != 0) {
-                    drawHost->DrawLabel(&rc, s_dbgVid);
+                    drawHost->DrawLabel(&rc, "VID");
                 } else if (fr->m_surface != NULL
                            && SurfaceCaps(fr->m_surface, DDSCAPS_SYSTEMMEMORY) != 0) {
-                    drawHost->DrawLabel(&rc, s_dbgSys);
+                    drawHost->DrawLabel(&rc, "SYS");
                 } else {
                     drawHost->DrawLabel(&rc, "???");
                 }

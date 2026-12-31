@@ -123,13 +123,13 @@ source = "src/Gruntz/SBI_MenuItem.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
-unit = "sbi_rectonlybase"
-source = "src/Gruntz/SBI_RectOnlyBase.cpp"
+unit = "sbi_rectonly"
+source = "src/Gruntz/SBI_RectOnly.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
-unit = "sbi_rectonly"
-source = "src/Gruntz/SBI_RectOnly.cpp"
+unit = "statusbarmgr"
+source = "src/Gruntz/StatusBarMgr.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
@@ -205,11 +205,6 @@ flags = "cpp"
 [[unit]]
 unit = "terraintileloader"
 source = "src/Gruntz/TerrainTileLoader.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "rollingball"
-source = "src/Gruntz/RollingBall.cpp"
 flags = "cpp-rtti"
 
 
@@ -319,11 +314,6 @@ source = "src/Gruntz/AniPlayer.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
-unit = "warlord"
-source = "src/Gruntz/Warlord.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
 unit = "gruntpuddle"
 source = "src/Gruntz/GruntPuddle.cpp"
 flags = "cpp-rtti"
@@ -339,8 +329,8 @@ source = "src/Gruntz/VoiceManager.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
-unit = "statusbartabbuilders"
-source = "src/Gruntz/StatusBarTabBuilders.cpp"
+unit = "sbi_gruntmachine"
+source = "src/Gruntz/SBI_GruntMachine.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
@@ -476,11 +466,6 @@ source = "src/Gruntz/GruntzMgr.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
-unit = "serializesyncmarker"
-source = "src/Gruntz/SerializeSyncMarker.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
 unit = "statemgrbz"
 source = "src/Gruntz/InputState.cpp"
 flags = "cpp-rtti"
@@ -516,11 +501,6 @@ source = "src/Bute/ButeMgr.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "gamestaterecordload"
-source = "src/Gruntz/GameStateRecordLoad.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
 unit = "rezarchive"
 source = "src/Rez/RezArchive.cpp"
 flags = "cpp"
@@ -547,28 +527,13 @@ source = "src/Gruntz/Grunt.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
-unit = "gruntsteps"
-source = "src/Gruntz/GruntSteps.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
 unit = "gruntcombat"
 source = "src/Gruntz/GruntCombat.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
-unit = "gruntentrancemove"
-source = "src/Gruntz/GruntEntranceMove.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "gruntassetloaders"
-source = "src/Gruntz/GruntAssetLoaders.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "gruntpickupload"
-source = "src/Gruntz/GruntPickupLoad.cpp"
+unit = "gruntbehavior"
+source = "src/Gruntz/GruntBehavior.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
@@ -584,11 +549,6 @@ flags = "cpp-rtti"
 [[unit]]
 unit = "savefrontbuffershot"
 source = "src/Gruntz/SaveFrontBufferShot.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "gruntdatarecord"
-source = "src/Gruntz/GruntDataRecord.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
@@ -616,11 +576,6 @@ unit = "gameinfostring"
 source = "src/Gruntz/GameInfoString.cpp"
 flags = "cpp-rtti"
 
-
-[[unit]]
-unit = "spotlight"
-source = "src/Gruntz/SpotLight.cpp"
-flags = "cpp-rtti"
 
 [[unit]]
 unit = "netmgr"
@@ -681,11 +636,6 @@ unit = "dircellmethods"
 source = "src/Gruntz/DirCellMethods.cpp"
 flags = "cpp-rtti"
 [[unit]]
-unit = "rockbreakeffectupdate"
-source = "src/Gruntz/RockBreakEffectUpdate.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
 unit = "font"
 source = "src/Font/Font.cpp"
 flags = "cpp"
@@ -698,16 +648,6 @@ flags = "cpp-rtti"
 [[unit]]
 unit = "fontconfig"
 source = "src/Gruntz/FontConfig.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "wormhole"
-source = "src/Gruntz/Wormhole.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "wormholeacts"
-source = "src/Gruntz/WormholeActs.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
@@ -777,63 +717,13 @@ flags = "cpp-rtti"
 
 
 [[unit]]
-unit = "kitchenslime"
-source = "src/Gruntz/KitchenSlime.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "gruntcreationpoint"
-source = "src/Gruntz/GruntCreationPoint.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "gruntentrancearrival"
-source = "src/Gruntz/GruntEntranceArrival.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "gameiconflasheffect"
-source = "src/Gruntz/GameIconFlashEffect.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "grunthealthsprite"
-source = "src/Gruntz/GruntHealthSprite.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "gruntwingztimesprite"
-source = "src/Gruntz/GruntWingzTimeSprite.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "gruntselectedsprite"
-source = "src/Gruntz/GruntSelectedSprite.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "gruntpowerupsprite"
-source = "src/Gruntz/GruntPowerupSprite.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "grunttoysprite"
-source = "src/Gruntz/GruntToySprite.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "pathhazard"
-source = "src/Gruntz/PathHazard.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
 unit = "droppedobject"
 source = "src/Gruntz/DroppedObject.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
-unit = "fortressflag"
-source = "src/Gruntz/FortressFlag.cpp"
+unit = "effectlogic"
+source = "src/Gruntz/EffectLogic.cpp"
 flags = "cpp-rtti"
 
 
@@ -848,26 +738,6 @@ source = "src/Gruntz/MenuState.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
-unit = "donothing"
-source = "src/Gruntz/DoNothing.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "behindcandy"
-source = "src/Gruntz/BehindCandy.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "eyecandy"
-source = "src/Gruntz/EyeCandy.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "exittrigger"
-source = "src/Gruntz/ExitTrigger.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
 unit = "statichazard"
 source = "src/Gruntz/StaticHazard.cpp"
 flags = "cpp-rtti"
@@ -878,23 +748,13 @@ source = "src/Gruntz/ToobSpikez.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
-unit = "menusparkle"
-source = "src/Gruntz/MenuSparkle.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "secretteleportertrigger"
-source = "src/Gruntz/SecretTeleporterTrigger.cpp"
+unit = "fortresslogic"
+source = "src/Gruntz/FortressLogic.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
 unit = "tilelogicpump"
 source = "src/Gruntz/TileLogicPump.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "gruntbehaviorleaf"
-source = "src/Gruntz/GruntDecay.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
@@ -1074,21 +934,6 @@ source = "src/Gruntz/Minimap.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
-unit = "gruntstartingpoint"
-source = "src/Gruntz/GruntStartingPoint.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "guardpoint"
-source = "src/Gruntz/GuardPoint.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "waypoint"
-source = "src/Gruntz/WayPoint.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
 unit = "actionarea"
 source = "src/Gruntz/ActionArea.cpp"
 flags = "cpp-rtti"
@@ -1101,23 +946,18 @@ source = "src/Gruntz/LightFxMgr.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
-unit = "gruntindicatorlogicdispatch"
-source = "src/Gruntz/GruntIndicatorLogicDispatch.cpp"
+unit = "gruntindicatorlogic"
+source = "src/Gruntz/GruntIndicatorLogic.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
-unit = "ingameuilogicdispatch"
-source = "src/Gruntz/InGameUiLogicDispatch.cpp"
+unit = "visualandmarkerlogic"
+source = "src/Gruntz/VisualAndMarkerLogic.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
-unit = "visualandmarkerlogicdispatch"
-source = "src/Gruntz/VisualAndMarkerLogicDispatch.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "hazardlogicdispatch"
-source = "src/Gruntz/HazardLogicDispatch.cpp"
+unit = "hazardlogic"
+source = "src/Gruntz/HazardLogic.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
@@ -1159,11 +999,6 @@ flags = "cpp-rtti"
 unit = "keyedlist"
 source = "src/Gruntz/KeyedList.cpp"
 flags = "cpp-rtti"
-
-[[unit]]
-unit = "gamesave"
-source = "src/Io/GameSave.cpp"
-flags = "cpp"
 
 [[unit]]
 unit = "bzkinddispatch"
@@ -1226,58 +1061,13 @@ flags = "cpp"
 
 
 [[unit]]
-unit = "simpleanimation"
-source = "src/Gruntz/SimpleAnimation.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "behindcandyani"
-source = "src/Gruntz/BehindCandyAni.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "frontcandy"
-source = "src/Gruntz/FrontCandy.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "frontcandyani"
-source = "src/Gruntz/FrontCandyAni.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "eyecandyani"
-source = "src/Gruntz/EyeCandyAni.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "singleanimation"
-source = "src/Gruntz/SingleAnimation.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "singleframemessage"
-source = "src/Gruntz/SingleFrameMessage.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "anicycle"
-source = "src/Gruntz/AniCycle.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "gruntstaminasprite"
-source = "src/Gruntz/GruntStaminaSprite.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
 unit = "gruntzmapmgr"
 source = "src/Gruntz/GruntzMapMgr.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
-unit = "leveltime"
-source = "src/Gruntz/LevelTime.cpp"
+unit = "statusbaritem"
+source = "src/Gruntz/StatusBarItem.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
@@ -1350,11 +1140,6 @@ source = "src/Gruntz/StreamRecordLoaders.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
-unit = "gruntstaterec"
-source = "src/Gruntz/GruntStateRec.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
 unit = "statedispatch"
 source = "src/Gruntz/StateDispatch.cpp"
 flags = "cpp-rtti"
@@ -1364,10 +1149,6 @@ unit = "butetail"
 source = "src/Bute/ButeTail.cpp"
 flags = "cpp"
 
-[[unit]]
-unit = "cursorsnapactreg"
-source = "src/Gruntz/CursorSnapActReg.cpp"
-flags = "cpp-rtti"
 [[unit]]
 unit = "palettebmp"
 source = "src/Image/PaletteBmp.cpp"
@@ -1379,10 +1160,6 @@ unit = "imagepolyclip"
 source = "src/Image/ImagePolyClip.cpp"
 flags = "cpp"
 
-[[unit]]
-unit = "grunttubeanim"
-source = "src/Gruntz/GruntTubeAnim.cpp"
-flags = "cpp-rtti"
 [[unit]]
 unit = "gruntstatestep"
 source = "src/Gruntz/GruntStateStep.cpp"
@@ -1458,16 +1235,6 @@ flags = "cpp-rtti"
 [[unit]]
 unit = "sparam"
 source = "src/Gruntz/Sparam.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "grunttoytimesprite"
-source = "src/Gruntz/GruntToyTimeSprite.cpp"
-flags = "cpp-rtti"
-
-[[unit]]
-unit = "logicrecorddispatch"
-source = "src/Gruntz/LogicRecordDispatch.cpp"
 flags = "cpp-rtti"
 
 [[unit]]

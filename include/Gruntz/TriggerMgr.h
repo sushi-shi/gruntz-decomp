@@ -345,7 +345,7 @@ public:
         return &m_units[playerIndex * TM_UNITS_PER_PLAYER];
     }
     CGrunt* UnitAt(i32 playerIndex, i32 unitIndex) {
-        return PlayerUnits(playerIndex)[unitIndex];
+        return m_units[unitIndex + playerIndex * TM_UNITS_PER_PLAYER];
     }
     Coord* FirstSelectedUnitId() {
         return static_cast<Coord*>(m_selectedUnitIds.GetHead());

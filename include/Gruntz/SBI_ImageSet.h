@@ -41,6 +41,7 @@ inline CSBI_ImageSet::CSBI_ImageSet() {
     m_frameSet = NULL;
 }
 
+RVA(0x00102000, 0x7f)
 inline CSBI_ImageSet::~CSBI_ImageSet() {
     Reset();
 }

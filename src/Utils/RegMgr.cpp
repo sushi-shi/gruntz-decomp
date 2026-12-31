@@ -24,7 +24,7 @@ BOOL CRegMgr::Init(
         m_sSubKey[0] = 0;
     }
     m_hRootKey = static_cast<HKEY>(rootKey);
-    char software[] = DATA_COMPGEN(0x0021a064, "Software");
+    char software[] = "Software";
     char* softwareRoot;
     if (rootSubKey == NULL) {
         softwareRoot = software;

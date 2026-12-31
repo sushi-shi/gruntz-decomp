@@ -50,35 +50,7 @@
 
 #include <string.h>
 
-RVA_DYNINIT(0x000c5ee0, 0xa, CActRegPool<CObjectDropper>::s_table)
-RVA_DYNINIT(0x000c5f00, 0x15, CActRegPool<CObjectDropper>::s_table)
-RVA_DYNINIT(0x000c5f30, 0xe, CActRegPool<CObjectDropper>::s_table)
-RVA_DYNINIT(0x000c5f50, 0x1f, CActRegPool<CObjectDropper>::s_table)
-template<> DATA(0x0024be90)
-CActReg CActRegPool<CObjectDropper>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
-RVA_DYNINIT(0x000c6b30, 0xa, CActRegPool<CDroppedObject>::s_table)
-RVA_DYNINIT(0x000c6b50, 0x15, CActRegPool<CDroppedObject>::s_table)
-RVA_DYNINIT(0x000c6b80, 0xe, CActRegPool<CDroppedObject>::s_table)
-RVA_DYNINIT(0x000c6ba0, 0x1f, CActRegPool<CDroppedObject>::s_table)
-template<> DATA(0x0024bed8)
-CActReg CActRegPool<CDroppedObject>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
-RVA_DYNINIT(0x000c76b0, 0xa, CActRegPool<CDroppedObjectShadow>::s_table)
-RVA_DYNINIT(0x000c76d0, 0x15, CActRegPool<CDroppedObjectShadow>::s_table)
-RVA_DYNINIT(0x000c7700, 0xe, CActRegPool<CDroppedObjectShadow>::s_table)
-RVA_DYNINIT(0x000c7720, 0x1f, CActRegPool<CDroppedObjectShadow>::s_table)
-template<> DATA(0x0024bf00)
-CActReg CActRegPool<CDroppedObjectShadow>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
-
 struct CString;
-
-RVA_COMPGEN(0x000124c0, 0x1e, ??_GCObjectDropper@@UAEPAXI@Z)
-RVA_COMPGEN(0x000124f0, 0x44, ??1CObjectDropper@@UAE@XZ)
-
-RVA_COMPGEN(0x00012580, 0x1e, ??_GCDroppedObject@@UAEPAXI@Z)
-RVA_COMPGEN(0x000125b0, 0x44, ??1CDroppedObject@@UAE@XZ)
-
-RVA_COMPGEN(0x00012640, 0x1e, ??_GCDroppedObjectShadow@@UAEPAXI@Z)
-RVA_COMPGEN(0x00012670, 0x44, ??1CDroppedObjectShadow@@UAE@XZ)
 
 RVA(0x000c5630, 0xf4)
 i32 DispatchObjectDropperLogic(CGameObject* owner) {
@@ -134,7 +106,7 @@ CObjectDropper::CObjectDropper(CGameObject* obj)
     m_scrollMode = OBJECT_DROP_ALL_PLAYERS;
     m_lastDropPlayerIndex = -1;
     m_lastDropUnitIndex = -1;
-    m_speed = DATA_COMPGEN(0x001ea9f0, 32.0) / static_cast<double>(static_cast<u32>(time));
+    m_speed = 32.0 / static_cast<double>(static_cast<u32>(time));
     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
         m_scrollMode = OBJECT_DROP_PLAYER_ZERO_ONLY;
     }
@@ -143,6 +115,13 @@ CObjectDropper::CObjectDropper(CGameObject* obj)
     m_dropTiming.Clear();
     SET_OBJECT_AREA(1)
 }
+
+RVA_DYNINIT(0x000c5ee0, 0xa, CActRegPool<CObjectDropper>::s_table)
+RVA_DYNINIT(0x000c5f00, 0x15, CActRegPool<CObjectDropper>::s_table)
+RVA_DYNINIT(0x000c5f30, 0xe, CActRegPool<CObjectDropper>::s_table)
+RVA_DYNINIT(0x000c5f50, 0x1f, CActRegPool<CObjectDropper>::s_table)
+template<> DATA(0x0024be90)
+CActReg CActRegPool<CObjectDropper>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000c5f80, 0x102)
 void CObjectDropper::FireActivation(i32 actId) {
@@ -322,6 +301,13 @@ CDroppedObject::CDroppedObject(CGameObject* obj)
         / static_cast<double>(g_buteMgr.GetDword("Hazardz", "DroppedObjectTimePerTile", 0x3e8));
 }
 
+RVA_DYNINIT(0x000c6b30, 0xa, CActRegPool<CDroppedObject>::s_table)
+RVA_DYNINIT(0x000c6b50, 0x15, CActRegPool<CDroppedObject>::s_table)
+RVA_DYNINIT(0x000c6b80, 0xe, CActRegPool<CDroppedObject>::s_table)
+RVA_DYNINIT(0x000c6ba0, 0x1f, CActRegPool<CDroppedObject>::s_table)
+template<> DATA(0x0024bed8)
+CActReg CActRegPool<CDroppedObject>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+
 RVA(0x000c6bd0, 0x102)
 void CDroppedObject::FireActivation(i32 coord) {
     DispatchRegisteredAct(this, coord);
@@ -445,6 +431,13 @@ CDroppedObjectShadow::CDroppedObjectShadow(CGameObject* obj)
     CWwdSpriteObject* o = m_object;
     o->SetSortKey(SORTKEY_ACTOR_BEHIND);
 }
+
+RVA_DYNINIT(0x000c76b0, 0xa, CActRegPool<CDroppedObjectShadow>::s_table)
+RVA_DYNINIT(0x000c76d0, 0x15, CActRegPool<CDroppedObjectShadow>::s_table)
+RVA_DYNINIT(0x000c7700, 0xe, CActRegPool<CDroppedObjectShadow>::s_table)
+RVA_DYNINIT(0x000c7720, 0x1f, CActRegPool<CDroppedObjectShadow>::s_table)
+template<> DATA(0x0024bf00)
+CActReg CActRegPool<CDroppedObjectShadow>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000c7750, 0x102)
 void CDroppedObjectShadow::FireActivation(i32 coord) {

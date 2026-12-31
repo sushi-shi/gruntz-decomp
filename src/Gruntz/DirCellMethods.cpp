@@ -9,34 +9,21 @@
 #include <Gruntz/Demo.h>
 #include <Gruntz/DemoHelpers.h>
 #include <Gruntz/DemoMoverState.h>
-#include <Gruntz/ExitTrigger.h>
-#include <Gruntz/FortressFlag.h>
 #include <Gruntz/GameLevel.h>
-#include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/Grunt.h>
-#include <Gruntz/GruntCreationPoint.h>
 #include <Gruntz/GruntDirStatics.h>
-#include <Gruntz/GruntPuddle.h>
-#include <Gruntz/GruntStartingPoint.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/InputDeviceGroup.h>
 #include <Gruntz/LogicEventDispatch.h>
-#include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
-#include <Gruntz/SecretLevelTrigger.h>
-#include <Gruntz/SecretTeleporterTrigger.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRecords.h>
-#include <Gruntz/Teleporter.h>
 #include <Gruntz/UserLogic.h>
-#include <Gruntz/Warlord.h>
-#include <Gruntz/Wormhole.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <Rez/RezArchiveDir.h>
 #include <Rez/RezTypeTag.h>
-#include <Wwd/LogicRecordEvent.h>
 
 #include <fstream.h>
 #include <stdlib.h>
@@ -249,54 +236,4 @@ BOOL CALLBACK EditDwRectsDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPar
             break;
     }
     return false;
-}
-
-RVA(0x0003d2b0, 0xf1)
-i32 DispatchGruntStartingPointLogic(CGameObject* owner) {
-    LOGIC_RECORD_DISPATCH(CGruntStartingPoint)
-}
-
-RVA(0x0003d3f0, 0xf1)
-i32 DispatchExitTriggerLogic(CGameObject* owner) {
-    LOGIC_RECORD_DISPATCH(CExitTrigger)
-}
-
-RVA(0x0003d530, 0xf1)
-i32 DispatchGruntCreationPointLogic(CGameObject* owner) {
-    LOGIC_RECORD_DISPATCH(CGruntCreationPoint)
-}
-
-RVA(0x0003d670, 0xf1)
-i32 DispatchWormholeLogic(CGameObject* owner) {
-    LOGIC_RECORD_DISPATCH(CWormhole)
-}
-
-RVA(0x0003d7b0, 0xf1)
-i32 DispatchGruntPuddleLogic(CGameObject* owner) {
-    LOGIC_RECORD_DISPATCH(CGruntPuddle)
-}
-
-RVA(0x0003d8f0, 0xf1)
-i32 DispatchTeleporterLogic(CGameObject* owner) {
-    LOGIC_RECORD_DISPATCH(CTeleporter)
-}
-
-RVA(0x0003da30, 0xf1)
-i32 DispatchSecretTeleporterTriggerLogic(CGameObject* owner) {
-    LOGIC_RECORD_DISPATCH(CSecretTeleporterTrigger)
-}
-
-RVA(0x0003db70, 0xf4)
-i32 DispatchWarlordLogic(CGameObject* owner) {
-    LOGIC_RECORD_DISPATCH(CWarlord)
-}
-
-RVA(0x0003dcb0, 0xf1)
-i32 DispatchFortressFlagLogic(CGameObject* owner) {
-    LOGIC_RECORD_DISPATCH(CFortressFlag)
-}
-
-RVA(0x0003ddf0, 0xf1)
-i32 DispatchSecretLevelTriggerLogic(CGameObject* owner) {
-    LOGIC_RECORD_DISPATCH(CSecretLevelTrigger)
 }

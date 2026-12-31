@@ -2,8 +2,6 @@
 
 #include <rva.h>
 
-#include <Gruntz/SBI_WarlordHead.h>
-
 #include <DDrawMgr/DDrawShadeBlit.h>
 #include <DDrawMgr/DDrawSubMgrPages.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
@@ -14,6 +12,7 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Sprite.h>
+#include <Gruntz/StatusBarTabWidgets.h>
 #include <Image/ImageSet.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
@@ -125,10 +124,4 @@ i32 CSBI_WarlordHead::SerializeFields(
             break;
     }
     return CSBI_ImageSet::SerializeFields(s, mode, typeId, payload) != 0;
-}
-
-RVA_COMPGEN(0x001049d0, 0x1e, ??_GCSBI_WarlordHead@@UAEPAXI@Z)
-RVA(0x00104a00, 0x94)
-CSBI_WarlordHead::~CSBI_WarlordHead() {
-    Reset();
 }

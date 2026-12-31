@@ -503,18 +503,16 @@ i32 CBootyState::UpdateWarpStoneGlitterAnimation() {
 
     i32 angleDegrees = m_pieceOrbitAngle;
     i32 pieceIndex = m_warpStonePieceIndex;
-    double radius = static_cast<float>(m_pieceOrbitRadius);
-    double angleRadians =
-        (static_cast<float>(angleDegrees) - (DATA_COMPGEN(0x001e93b4, -225.0f)))
-         * DATA_COMPGEN(0x001e93b8, 0.017453292);
-    m_pieceOrbitX =
-        static_cast<i32>((sin(angleRadians) * radius + g_bootyLetterCoords[pieceIndex].m_x));
-    m_pieceOrbitY =
-        static_cast<i32>((cos(angleRadians) * radius + g_bootyLetterCoords[pieceIndex].m_y));
+    double radius = m_pieceOrbitRadius;
+    double angleRadians = (angleDegrees - (-225.0f)) * 0.017453292;
+    double orbitX = sin(angleRadians) * radius;
+    double orbitY = cos(angleRadians) * radius;
+    const Coord& center = g_bootyLetterCoords[pieceIndex];
+    m_pieceOrbitX = static_cast<i32>(orbitX + center.m_x);
+    m_pieceOrbitY = static_cast<i32>(orbitY + center.m_y);
     m_pieceOrbitAngle = angleDegrees + 5;
-    double shrinkFraction = static_cast<float>(angleDegrees + 5) * DATA_COMPGEN(0x001e93c0, 0.002);
-    m_pieceOrbitRadius = static_cast<i32>((
-        DATA_COMPGEN(0x001e93c8, 350.0) - shrinkFraction * DATA_COMPGEN(0x001e93c8, 350.0)));
+    double shrinkFraction = m_pieceOrbitAngle * 0.002;
+    m_pieceOrbitRadius = static_cast<i32>(350.0 - shrinkFraction * 350.0);
 
     i32 i = 0;
     if (pieceIndex > 0) {
@@ -2159,112 +2157,6 @@ void CMultiBootyState::BuildPickupIconKey(CString* imageSetName, i32 pickupType)
             return;
     }
 }
-
-RVA_DYNINIT(0x00082970, 0xa, g_areaNames)
-RVA_DYNINIT(0x00082990, 0x79, g_areaNames)
-RVA_DYNINIT(0x00082a30, 0xe, g_areaNames)
-RVA_DYNINIT(0x00082a50, 0x14, g_areaNames)
-DATA(0x002454e8)
-CString g_areaNames[8] = {
-    "Rocky Roadz",
-    "Gruntziclez",
-    "Trouble in the Tropicz",
-    "High on Sweetz",
-    "High Rollerz",
-    "Honey, I Shrunk the Gruntz!",
-    "The Miniature Masterz",
-    "Gruntz in Space",
-};
-
-RVA_DYNINIT(0x00082a80, 0xa, g_gruntzWinApp)
-RVA_DYNINIT(0x00082aa0, 0x10, g_gruntzWinApp)
-RVA_DYNINIT(0x00082ac0, 0xe, g_gruntzWinApp)
-RVA_DYNINIT(0x00082ae0, 0xa, g_gruntzWinApp)
-DATA(0x002451a8)
-CWinApp g_gruntzWinApp("Gruntz");
-
-DATA(0x00245270)
-GruntDeathType g_areaPitDeath;
-
-RVA_DYNINIT(0x00082b00, 0xa, g_buteMgr)
-RVA_DYNINIT(0x00082b20, 0xa, g_buteMgr)
-RVA_DYNINIT(0x00082b40, 0xe, g_buteMgr)
-RVA_DYNINIT(0x00082b60, 0xa, g_buteMgr)
-DATA(0x002453d8)
-CButeMgr g_buteMgr;
-
-DATA(0x00245508)
-i32 g_screenShakeMinDelayMs;
-DATA(0x0024550c)
-i32 g_screenShakeMaxDelayMs;
-
-RVA_DYNINIT(0x00082b80, 0xa, g_profileTextLine1)
-RVA_DYNINIT(0x00082ba0, 0xa, g_profileTextLine1)
-RVA_DYNINIT(0x00082bc0, 0xe, g_profileTextLine1)
-RVA_DYNINIT(0x00082be0, 0xa, g_profileTextLine1)
-DATA(0x00245524)
-CString g_profileTextLine1;
-
-RVA_DYNINIT(0x00082c00, 0xa, g_profileTextLine2)
-RVA_DYNINIT(0x00082c20, 0xa, g_profileTextLine2)
-RVA_DYNINIT(0x00082c40, 0xe, g_profileTextLine2)
-RVA_DYNINIT(0x00082c60, 0xa, g_profileTextLine2)
-DATA(0x00245528)
-CString g_profileTextLine2;
-
-RVA_DYNINIT(0x00082c80, 0xa, g_profileTextLine3)
-RVA_DYNINIT(0x00082ca0, 0xa, g_profileTextLine3)
-RVA_DYNINIT(0x00082cc0, 0xe, g_profileTextLine3)
-RVA_DYNINIT(0x00082ce0, 0xa, g_profileTextLine3)
-DATA(0x0024552c)
-CString g_profileTextLine3;
-
-RVA_DYNINIT(0x00082d00, 0xa, g_profileTextLine4)
-RVA_DYNINIT(0x00082d20, 0xa, g_profileTextLine4)
-RVA_DYNINIT(0x00082d40, 0xe, g_profileTextLine4)
-RVA_DYNINIT(0x00082d60, 0xa, g_profileTextLine4)
-DATA(0x00245530)
-CString g_profileTextLine4;
-
-RVA_DYNINIT(0x00082d80, 0xa, g_profileTextLine5)
-RVA_DYNINIT(0x00082da0, 0xa, g_profileTextLine5)
-RVA_DYNINIT(0x00082dc0, 0xe, g_profileTextLine5)
-RVA_DYNINIT(0x00082de0, 0xa, g_profileTextLine5)
-DATA(0x00245514)
-CString g_profileTextLine5;
-
-RVA_DYNINIT(0x00082e00, 0xa, g_profileTextLine6)
-RVA_DYNINIT(0x00082e20, 0xa, g_profileTextLine6)
-RVA_DYNINIT(0x00082e40, 0xe, g_profileTextLine6)
-RVA_DYNINIT(0x00082e60, 0xa, g_profileTextLine6)
-DATA(0x00245518)
-CString g_profileTextLine6;
-
-RVA_DYNINIT(0x00082e80, 0xa, g_profileTextLine7)
-RVA_DYNINIT(0x00082ea0, 0xa, g_profileTextLine7)
-RVA_DYNINIT(0x00082ec0, 0xe, g_profileTextLine7)
-RVA_DYNINIT(0x00082ee0, 0xa, g_profileTextLine7)
-DATA(0x0024551c)
-CString g_profileTextLine7;
-
-RVA_DYNINIT(0x00082f00, 0xa, g_profileTextLine8)
-RVA_DYNINIT(0x00082f20, 0xa, g_profileTextLine8)
-RVA_DYNINIT(0x00082f40, 0xe, g_profileTextLine8)
-RVA_DYNINIT(0x00082f60, 0xa, g_profileTextLine8)
-DATA(0x00245520)
-CString g_profileTextLine8;
-
-DATA(0x00245534)
-i32 g_attractStateCount = 0;
-DATA(0x0024553c)
-GruntDeathType g_areaHazardDeath = DEATH_DROP;
-
-RVA_DYNINIT(0x00082f80, 0xa, g_coordPool)
-RVA_DYNINIT(0x00082fa0, 0x17, g_coordPool)
-RVA_DYNINIT(0x00082fd0, 0xe, g_coordPool)
-RVA_DYNINIT(0x00082ff0, 0x2f, g_coordPool)
-DATA(0x00245540)
-FreeNodePool<Coord> g_coordPool;
 
 RVA(0x0001ec20, 0xa0)
 CString CMultiBootyState::GetWarlordName(i32 id) {

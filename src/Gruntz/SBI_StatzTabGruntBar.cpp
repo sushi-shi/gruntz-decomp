@@ -2,20 +2,117 @@
 
 #include <rva.h>
 
-#include <Gruntz/SBI_StatzTabGruntBar.h>
-
 #include <DDrawMgr/DDrawSubMgrPages.h>
+#include <DDrawMgr/DDrawSurfaceMgr.h>
+#include <DDrawMgr/DDrawWorkerRegistry.h>
+#include <DDrawMgr/WorkerLookup.h>
 #include <Enums.h>
+#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntPickupInline.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/HealthGlyph.h>
+#include <Gruntz/LogicTypeId.h>
 #include <Gruntz/PickupType.h>
+#include <Gruntz/SerialArchive.h>
+#include <Gruntz/SerialCounter.h>
+#include <Gruntz/SerialWorkerRefMacros.h>
 #include <Gruntz/Sprite.h>
+#include <Gruntz/StatusBarTabWidgets.h>
 #include <Gruntz/TriggerMgr.h>
+#include <Image/CImage.h>
+#include <Image/ImageSet.h>
 #include <Ints.h>
+#include <Io/FileMem.h>
 #include <Rez/FrameClock.h>
+
+#include <string.h>
+
+// @early-stop
+RVA(0x000ea1f0, 0x1fa)
+i32 CSBI_StatzTabGruntBar::Initialize(
+    CStatusBarMgr* owner,
+    CGameWorld* host,
+    SbiCommandId cmd,
+    StatusBarTab tab,
+    RECT rect,
+    const char* iconSetName,
+    i32 playerIndex,
+    i32 unitIndex,
+    i32 showSelectionGroup
+) {
+    CImageSet* iconFrames;
+
+    if (host == NULL) {
+        goto fail;
+    }
+    if (owner == NULL) {
+        goto fail;
+    }
+    CStatusBarItem::Initialize(owner, tab, host);
+
+    m_rect = rect;
+
+    m_cmd = cmd;
+    iconFrames = host->FindImageSet(iconSetName);
+    m_iconFrames = iconFrames;
+    if (iconFrames == NULL) {
+        return 0;
+    }
+    CImage* healthBackground;
+    healthBackground = iconFrames->GetAt(0x21);
+    m_healthBackgroundImage = healthBackground;
+    if (healthBackground == NULL) {
+        return 0;
+    }
+    CImage* toolBackground;
+    toolBackground = iconFrames->GetAt(0x22);
+    m_toolBackgroundImage = toolBackground;
+    if (toolBackground == NULL) {
+        return 0;
+    }
+
+    CImage* toyBackground;
+    if (showSelectionGroup != 0) {
+        CImageSet* selectionFrames =
+            m_host->FindImageSet("GAME_STATUSBAR_TABZ_STATZTAB_SELECTEDBAR");
+        m_selectionFrames = selectionFrames;
+        if (selectionFrames == NULL) {
+            return 0;
+        }
+        CImage* groupBackground = m_iconFrames->GetAt(0x23);
+        m_groupBackgroundImage = groupBackground;
+        if (groupBackground == NULL) {
+            return 0;
+        }
+        toyBackground = m_iconFrames->GetAt(0x22);
+    } else {
+        CImageSet* selectionFrames =
+            m_host->FindImageSet("GAME_STATUSBAR_TABZ_MULTIPLAYERTAB_SELECTEDBAR");
+        m_selectionFrames = selectionFrames;
+        if (selectionFrames == NULL) {
+            return 0;
+        }
+        toyBackground = m_iconFrames->GetAt(0x23);
+    }
+    m_toyBackgroundImage = toyBackground;
+    if (toyBackground == NULL) {
+        goto fail;
+    }
+    m_playerIndex = playerIndex;
+    m_unitIndex = unitIndex;
+    m_selectionFrameIndex = -1;
+    m_toyIconIndex = -1;
+    m_toolIconIndex = -1;
+    m_healthIconIndex = -1;
+    m_groupMarker = 0;
+    m_selectionAnimationClock.Clear();
+    UpdateIcons();
+    return 1;
+fail:
+    return 0;
+}
 
 RVA(0x000ea470, 0x24)
 void CSBI_StatzTabGruntBar::Reset() {
@@ -163,12 +260,8 @@ i32 CSBI_StatzTabGruntBar::UpdateIcons() {
         toyIconIndex = -1;
         groupMarker = 0;
 
-        PickupType equippedToolType = unit->ResolveEquippedToolType(activePickupType);
-        if (equippedToolType != PICKUP_NONE) {
-            toolIconIndex = IDX(activePickupType);
-            if (activePickupType > PICKUP_EQUIPPABLE_LAST) {
-                toolIconIndex = IDX(unit->GetSavedToolType());
-            }
+        if (EQUIPPED_TOOL_OF_TERNARY_LE(unit, activePickupType) != PICKUP_NONE) {
+            toolIconIndex = IDX(EQUIPPED_TOOL_OF_TERNARY_LE(unit, activePickupType));
             if (toolIconIndex == IDX(PICKUP_BRICK)) {
                 toolIconIndex = IDX(unit->GetBrickPickupType()) + 0x11;
             }
@@ -236,8 +329,76 @@ i32 CSBI_StatzTabGruntBar::UpdateIcons() {
     return iconsChanged;
 }
 
-RVA_COMPGEN(0x00104ad0, 0x1e, ??_GCSBI_StatzTabGruntBar@@UAEPAXI@Z)
-RVA(0x00104b00, 0x55)
-CSBI_StatzTabGruntBar::~CSBI_StatzTabGruntBar() {
-    Reset();
+RVA(0x000ea990, 0xa72)
+i32 CSBI_StatzTabGruntBar::SerializeFields(
+    CFileMemBase* s,
+    SerialMode mode,
+    LogicTypeId typeId,
+    i32 payload
+) {
+    if (s == NULL) {
+        return 0;
+    }
+    CGameWorld* reg = g_gameReg->World();
+    if (reg == NULL) {
+        return 0;
+    }
+
+    char buf[SERIAL_NAME_LEN];
+
+    switch (mode) {
+        case SERIAL_SAVE: {
+            i32 v;
+
+            SERIAL_WRITE_FRAME(s, reg, buf, v, m_healthBackgroundImage);
+            SERIAL_WRITE_FRAME(s, reg, buf, v, m_healthIconImage);
+            s->Write(&m_healthIconIndex, sizeof(m_healthIconIndex));
+
+            SERIAL_WRITE_FRAME(s, reg, buf, v, m_toolBackgroundImage);
+            SERIAL_WRITE_FRAME(s, reg, buf, v, m_toolIconImage);
+            s->Write(&m_toolIconIndex, sizeof(m_toolIconIndex));
+            SERIAL_WRITE_FRAME(s, reg, buf, v, m_toyBackgroundImage);
+            SERIAL_WRITE_FRAME(s, reg, buf, v, m_toyIconImage);
+            s->Write(&m_toyIconIndex, sizeof(m_toyIconIndex));
+            SERIAL_WRITE_FRAME(s, reg, buf, v, m_groupBackgroundImage);
+            SERIAL_WRITE_FRAME(s, reg, buf, v, m_groupIconImage);
+            s->Write(&m_groupMarker, sizeof(m_groupMarker));
+            SERIAL_WRITE_FRAME(s, reg, buf, v, m_selectionImage);
+            s->Write(&m_selectionFrameIndex, sizeof(m_selectionFrameIndex));
+            s->Write(&m_playerIndex, sizeof(m_playerIndex));
+            s->Write(&m_unitIndex, sizeof(m_unitIndex));
+
+            SERIAL_WRITE_IMAGE_SET(s, buf, m_iconFrames);
+
+            SERIAL_WRITE_IMAGE_SET(s, buf, m_selectionFrames);
+            break;
+        }
+
+        case SERIAL_LOAD: {
+            CObject* out;
+            i32 idx;
+
+            GS_IDXREF(m_healthBackgroundImage);
+            GS_IDXREF(m_healthIconImage);
+            s->Read(&m_healthIconIndex, sizeof(m_healthIconIndex));
+            GS_IDXREF(m_toolBackgroundImage);
+            GS_IDXREF(m_toolIconImage);
+            s->Read(&m_toolIconIndex, sizeof(m_toolIconIndex));
+            GS_IDXREF(m_toyBackgroundImage);
+            GS_IDXREF(m_toyIconImage);
+            s->Read(&m_toyIconIndex, sizeof(m_toyIconIndex));
+            GS_IDXREF(m_groupBackgroundImage);
+            GS_IDXREF(m_groupIconImage);
+            s->Read(&m_groupMarker, sizeof(m_groupMarker));
+            GS_IDXREF(m_selectionImage);
+            s->Read(&m_selectionFrameIndex, sizeof(m_selectionFrameIndex));
+            s->Read(&m_playerIndex, sizeof(m_playerIndex));
+            s->Read(&m_unitIndex, sizeof(m_unitIndex));
+            GS_NAMEREF(m_iconFrames);
+            GS_NAMEREF(m_selectionFrames);
+            break;
+        }
+    }
+
+    return CStatusBarItem::SerializeFields(s, mode, typeId, payload) != 0 ? 1 : 0;
 }

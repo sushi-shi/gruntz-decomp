@@ -58,71 +58,6 @@
 
 #include <string.h>
 
-RVA_DYNINIT(0x0010d820, 0xa, CActRegPool<CWarpStonePad>::s_table)
-RVA_DYNINIT(0x0010d840, 0x15, CActRegPool<CWarpStonePad>::s_table)
-RVA_DYNINIT(0x0010d870, 0xe, CActRegPool<CWarpStonePad>::s_table)
-RVA_DYNINIT(0x0010d890, 0x1f, CActRegPool<CWarpStonePad>::s_table)
-template<> DATA(0x0024e6a0)
-CActReg CActRegPool<CWarpStonePad>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
-RVA_DYNINIT(0x0010de00, 0xa, CActRegPool<CTileTriggerSwitch>::s_table)
-RVA_DYNINIT(0x0010de20, 0x15, CActRegPool<CTileTriggerSwitch>::s_table)
-RVA_DYNINIT(0x0010de50, 0xe, CActRegPool<CTileTriggerSwitch>::s_table)
-RVA_DYNINIT(0x0010de70, 0x1f, CActRegPool<CTileTriggerSwitch>::s_table)
-template<> DATA(0x0024e798)
-CActReg CActRegPool<CTileTriggerSwitch>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
-RVA_DYNINIT(0x0010e400, 0xa, CActRegPool<CTileTrigger>::s_table)
-RVA_DYNINIT(0x0010e420, 0x15, CActRegPool<CTileTrigger>::s_table)
-RVA_DYNINIT(0x0010e450, 0xe, CActRegPool<CTileTrigger>::s_table)
-RVA_DYNINIT(0x0010e470, 0x1f, CActRegPool<CTileTrigger>::s_table)
-template<> DATA(0x0024e810)
-CActReg CActRegPool<CTileTrigger>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
-RVA_DYNINIT(0x0010e9e0, 0xa, CActRegPool<CBrickz>::s_table)
-RVA_DYNINIT(0x0010ea00, 0x15, CActRegPool<CBrickz>::s_table)
-RVA_DYNINIT(0x0010ea30, 0xe, CActRegPool<CBrickz>::s_table)
-RVA_DYNINIT(0x0010ea50, 0x1f, CActRegPool<CBrickz>::s_table)
-template<> DATA(0x0024e7c0)
-CActReg CActRegPool<CBrickz>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
-RVA_DYNINIT(0x0010f140, 0xa, CActRegPool<CCheckpointTrigger>::s_table)
-RVA_DYNINIT(0x0010f160, 0x15, CActRegPool<CCheckpointTrigger>::s_table)
-RVA_DYNINIT(0x0010f190, 0xe, CActRegPool<CCheckpointTrigger>::s_table)
-RVA_DYNINIT(0x0010f1b0, 0x1f, CActRegPool<CCheckpointTrigger>::s_table)
-template<> DATA(0x0024e7e8)
-CActReg CActRegPool<CCheckpointTrigger>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
-
-RVA_DYNINIT(0x0010fc70, 0xa, CActRegPool<CTileTriggerTransition>::s_table)
-RVA_DYNINIT(0x0010fc90, 0x15, CActRegPool<CTileTriggerTransition>::s_table)
-RVA_DYNINIT(0x0010fcc0, 0xe, CActRegPool<CTileTriggerTransition>::s_table)
-RVA_DYNINIT(0x0010fce0, 0x1f, CActRegPool<CTileTriggerTransition>::s_table)
-template<> DATA(0x0024e720)
-CActReg CActRegPool<CTileTriggerTransition>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
-
-RVA_COMPGEN(0x00010f90, 0x1e, ??_GCWarpStonePad@@UAEPAXI@Z)
-RVA_COMPGEN(0x00010fc0, 0x44, ??1CWarpStonePad@@UAE@XZ)
-
-RVA_COMPGEN(0x000110c0, 0x1e, ??_GCTileTriggerSwitch@@UAEPAXI@Z)
-RVA_COMPGEN(0x000110f0, 0x44, ??1CTileTriggerSwitch@@UAE@XZ)
-
-RVA_COMPGEN(0x00011260, 0x1e, ??_GCTileTrigger@@UAEPAXI@Z)
-RVA_COMPGEN(0x00011290, 0x44, ??1CTileTrigger@@UAE@XZ)
-
-RVA_COMPGEN(0x00011390, 0x1e, ??_GCBrickz@@UAEPAXI@Z)
-RVA_COMPGEN(0x000113c0, 0x44, ??1CBrickz@@UAE@XZ)
-
-RVA_COMPGEN(0x00011450, 0x1e, ??_GCCheckpointTrigger@@UAEPAXI@Z)
-RVA_COMPGEN(0x00011480, 0x44, ??1CCheckpointTrigger@@UAE@XZ)
-
-RVA_COMPGEN(0x00011510, 0x1e, ??_GCTileSecretTrigger@@UAEPAXI@Z)
-RVA_COMPGEN(0x00011540, 0x44, ??1CTileSecretTrigger@@UAE@XZ)
-
-RVA_COMPGEN(0x000115d0, 0x1e, ??_GCGiantRock@@UAEPAXI@Z)
-RVA_COMPGEN(0x00011600, 0x44, ??1CGiantRock@@UAE@XZ)
-
-RVA_COMPGEN(0x00011690, 0x1e, ??_GCCoveredPowerup@@UAEPAXI@Z)
-RVA_COMPGEN(0x000116c0, 0x44, ??1CCoveredPowerup@@UAE@XZ)
-
-RVA_COMPGEN(0x000117c0, 0x1e, ??_GCTileTriggerTransition@@UAEPAXI@Z)
-RVA_COMPGEN(0x000117f0, 0x44, ??1CTileTriggerTransition@@UAE@XZ)
-
 RVA(0x0010cb10, 0xf1)
 i32 DispatchTileTriggerLogic(CGameObject* owner) {
     LOGIC_RECORD_DISPATCH(CTileTrigger)
@@ -180,6 +115,13 @@ CWarpStonePad::CWarpStonePad(CGameObject* obj)
     SET_ANIMATION_ACT("A");
 }
 
+RVA_DYNINIT(0x0010d820, 0xa, CActRegPool<CWarpStonePad>::s_table)
+RVA_DYNINIT(0x0010d840, 0x15, CActRegPool<CWarpStonePad>::s_table)
+RVA_DYNINIT(0x0010d870, 0xe, CActRegPool<CWarpStonePad>::s_table)
+RVA_DYNINIT(0x0010d890, 0x1f, CActRegPool<CWarpStonePad>::s_table)
+template<> DATA(0x0024e6a0)
+CActReg CActRegPool<CWarpStonePad>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+
 RVA(0x0010d8c0, 0x102)
 void CWarpStonePad::FireActivation(i32 coord) {
     DispatchRegisteredAct(this, coord);
@@ -206,6 +148,13 @@ CTileTriggerSwitch::CTileTriggerSwitch(CGameObject* obj)
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_SKIP_COLLISION));
     Hide();
 }
+
+RVA_DYNINIT(0x0010de00, 0xa, CActRegPool<CTileTriggerSwitch>::s_table)
+RVA_DYNINIT(0x0010de20, 0x15, CActRegPool<CTileTriggerSwitch>::s_table)
+RVA_DYNINIT(0x0010de50, 0xe, CActRegPool<CTileTriggerSwitch>::s_table)
+RVA_DYNINIT(0x0010de70, 0x1f, CActRegPool<CTileTriggerSwitch>::s_table)
+template<> DATA(0x0024e798)
+CActReg CActRegPool<CTileTriggerSwitch>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0010dea0, 0x102)
 void CTileTriggerSwitch::FireActivation(i32 coord) {
@@ -240,6 +189,13 @@ CTileTrigger::CTileTrigger(CGameObject* obj)
     m_object->m_id = CellKey(tileX, tileY);
 }
 
+RVA_DYNINIT(0x0010e400, 0xa, CActRegPool<CTileTrigger>::s_table)
+RVA_DYNINIT(0x0010e420, 0x15, CActRegPool<CTileTrigger>::s_table)
+RVA_DYNINIT(0x0010e450, 0xe, CActRegPool<CTileTrigger>::s_table)
+RVA_DYNINIT(0x0010e470, 0x1f, CActRegPool<CTileTrigger>::s_table)
+template<> DATA(0x0024e810)
+CActReg CActRegPool<CTileTrigger>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+
 RVA(0x0010e4a0, 0x102)
 void CTileTrigger::FireActivation(i32 coord) {
     DispatchRegisteredAct(this, coord);
@@ -266,6 +222,13 @@ CBrickz::CBrickz(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), C
     m_object->SetSpeedY(tileY);
     m_object->m_id = CellKey(tileX, tileY);
 }
+
+RVA_DYNINIT(0x0010e9e0, 0xa, CActRegPool<CBrickz>::s_table)
+RVA_DYNINIT(0x0010ea00, 0x15, CActRegPool<CBrickz>::s_table)
+RVA_DYNINIT(0x0010ea30, 0xe, CActRegPool<CBrickz>::s_table)
+RVA_DYNINIT(0x0010ea50, 0x1f, CActRegPool<CBrickz>::s_table)
+template<> DATA(0x0024e7c0)
+CActReg CActRegPool<CBrickz>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0010ea80, 0x102)
 void CBrickz::FireActivation(i32 coord) {
@@ -339,6 +302,13 @@ CCheckpointTrigger::CCheckpointTrigger(CGameObject* obj)
         }
     }
 }
+
+RVA_DYNINIT(0x0010f140, 0xa, CActRegPool<CCheckpointTrigger>::s_table)
+RVA_DYNINIT(0x0010f160, 0x15, CActRegPool<CCheckpointTrigger>::s_table)
+RVA_DYNINIT(0x0010f190, 0xe, CActRegPool<CCheckpointTrigger>::s_table)
+RVA_DYNINIT(0x0010f1b0, 0x1f, CActRegPool<CCheckpointTrigger>::s_table)
+template<> DATA(0x0024e7e8)
+CActReg CActRegPool<CCheckpointTrigger>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0010f1e0, 0x102)
 void CCheckpointTrigger::FireActivation(i32 coord) {
@@ -490,6 +460,13 @@ CTileTriggerTransition::CTileTriggerTransition(CGameObject* obj)
     CGameObject* o = m_object;
     o->SetSortKey(0);
 }
+
+RVA_DYNINIT(0x0010fc70, 0xa, CActRegPool<CTileTriggerTransition>::s_table)
+RVA_DYNINIT(0x0010fc90, 0x15, CActRegPool<CTileTriggerTransition>::s_table)
+RVA_DYNINIT(0x0010fcc0, 0xe, CActRegPool<CTileTriggerTransition>::s_table)
+RVA_DYNINIT(0x0010fce0, 0x1f, CActRegPool<CTileTriggerTransition>::s_table)
+template<> DATA(0x0024e720)
+CActReg CActRegPool<CTileTriggerTransition>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0010fd10, 0x102)
 void CTileTriggerTransition::FireActivation(i32 coord) {

@@ -717,48 +717,6 @@ static TranType s_transTable[97][49] = {
      {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}},
 };
 
-DATA(0x002240a8)
-static char s_fmtBadSymbol[] = "ButeMgr (%d):  Bad symbol encountered.";
-DATA(0x002240d0)
-static char s_fmtFormatError[] =
-    "ButeMgr (%d):  A formatting error in the attribute file was encountered";
-DATA(0x00224118)
-static char s_fmtInvalidToken[] = "ButeMgr (%d):  Invalid token encountered.";
-DATA(0x00224144)
-static char s_fmtRect2[] = "[%lf, %lf]";
-DATA(0x00224150)
-static char s_strLt[] = "<";
-DATA(0x00224154)
-static char s_strGt[] = ">";
-DATA(0x00224158)
-static char s_fmtRect3[] = "<%lf, %lf, %lf>";
-DATA(0x00224168)
-static char s_fmtPoint2[] = "(%d, %d)";
-DATA(0x00224174)
-static char s_strOpen[] = "(";
-DATA(0x00224178)
-static char s_strComma[] = ", ";
-DATA(0x0022417c)
-static char s_strClose[] = ")";
-DATA(0x00224180)
-static char s_fmtPoint4[] = "(%d, %d, %d, %d)";
-DATA(0x00224194)
-static char s_strFloatSuffix[] = "f";
-DATA(0x00224198)
-static char s_strFloat[] = "(FLOAT)";
-DATA(0x002241a0)
-static char s_strDword[] = "(DWORD)";
-DATA(0x002241a8)
-static char s_fmtDupSymbol[] = "ButeMgr:  duplicate symbol encountered - %s";
-DATA(0x002241d4)
-static char s_fmtDupTag[] = "ButeMgr:  duplicate tag encountered - %s";
-DATA(0x00224204)
-static char s_fmtTypeMismatch[] = "ButeMgr:  Type mismatch - [%s]:%s";
-DATA(0x00224228)
-static char s_fmtInvalidTag[] = "ButeMgr:  Invalid tag specified - [%s]";
-DATA(0x00224250)
-static char s_fmtNotFound[] = "ButeMgr:  Symbol not found - [%s]:%s";
-
 DATA(0x001f0520)
 static const float s_floatErr = FLT_MIN;
 DATA(0x001f0528)
@@ -849,7 +807,7 @@ bool CButeMgr::ScanTok() {
         GZ_ENUM_RETURN(ButeLexAction, i16) cls = Action(State, m_currentChar);
         switch (cls) {
             case LEXACT_ERROR:
-                DisplayMessage(s_fmtBadSymbol, m_lineNumber);
+                DisplayMessage("ButeMgr (%d):  Bad symbol encountered.", m_lineNumber);
                 return false;
 
             case LEXACT_TAKE:
@@ -927,7 +885,10 @@ bool CButeMgr::Match(ButeToken expectType) {
     }
 
     if (m_token != expectType) {
-        DisplayMessage(s_fmtFormatError, m_lineNumber);
+        DisplayMessage(
+            "ButeMgr (%d):  A formatting error in the attribute file was encountered",
+            m_lineNumber
+        );
         return false;
     }
     return true;
@@ -949,7 +910,10 @@ bool CButeMgr::Statement() {
 
     if (!m_writeMode) {
         if (m_pCurrTabOfItems->lookup(m_sAttribute)) {
-            DisplayMessage(s_fmtDupSymbol, m_sAttribute.GetBuffer(0));
+            DisplayMessage(
+                "ButeMgr:  duplicate symbol encountered - %s",
+                m_sAttribute.GetBuffer(0)
+            );
             bDup = true;
         }
     }
@@ -989,7 +953,7 @@ bool CButeMgr::Statement() {
                 }
             } else {
                 dwordValue = GetDword(m_sTagName, m_sAttribute);
-                (*m_pSaveData) << s_strDword << static_cast<unsigned long>(dwordValue);
+                (*m_pSaveData) << "(DWORD)" << static_cast<unsigned long>(dwordValue);
             }
             break;
         case BUTETOK_KEYWORD_FLOAT:
@@ -1003,7 +967,7 @@ bool CButeMgr::Statement() {
                 }
             } else {
                 floatValue = GetFloat(m_sTagName, m_sAttribute);
-                ((*m_pSaveData) << s_strFloat) << floatValue;
+                ((*m_pSaveData) << "(FLOAT)") << floatValue;
             }
             break;
         case BUTETOK_FLOAT_SUFFIX:
@@ -1014,7 +978,7 @@ bool CButeMgr::Statement() {
                 }
             } else {
                 floatValue = GetFloat(m_sTagName, m_sAttribute);
-                (*m_pSaveData) << floatValue << s_strFloatSuffix;
+                (*m_pSaveData) << floatValue << "f";
             }
             break;
         case BUTETOK_DOUBLE:
@@ -1029,7 +993,7 @@ bool CButeMgr::Statement() {
             }
             break;
         case BUTETOK_RECT:
-            sscanf(m_szTokenString, s_fmtPoint4, &a, &b, &c, &d);
+            sscanf(m_szTokenString, "(%d, %d, %d, %d)", &a, &b, &c, &d);
             if (!m_writeMode) {
                 if (!bDup) {
                     m_pCurrTabOfItems->add(
@@ -1039,13 +1003,13 @@ bool CButeMgr::Statement() {
                 }
             } else {
                 ButeIntRect r = *GetRect(m_sTagName, m_sAttribute);
-                (*m_pSaveData) << s_strOpen << static_cast<long>(r.m_a) << s_strComma
-                               << static_cast<long>(r.m_b) << s_strComma << static_cast<long>(r.m_c)
-                               << s_strComma << static_cast<long>(r.m_d) << s_strClose;
+                (*m_pSaveData) << "(" << static_cast<long>(r.m_a) << ", "
+                               << static_cast<long>(r.m_b) << ", " << static_cast<long>(r.m_c)
+                               << ", " << static_cast<long>(r.m_d) << ")";
             }
             break;
         case BUTETOK_POINT:
-            sscanf(m_szTokenString, s_fmtPoint2, &px, &py);
+            sscanf(m_szTokenString, "(%d, %d)", &px, &py);
             if (!m_writeMode) {
                 if (!bDup) {
                     m_pCurrTabOfItems->add(
@@ -1055,12 +1019,12 @@ bool CButeMgr::Statement() {
                 }
             } else {
                 ButeIntPoint pt = *GetPoint(m_sTagName, m_sAttribute);
-                (*m_pSaveData) << s_strOpen << static_cast<long>(pt.m_a) << s_strComma
-                               << static_cast<long>(pt.m_b) << s_strClose;
+                (*m_pSaveData) << "(" << static_cast<long>(pt.m_a) << ", "
+                               << static_cast<long>(pt.m_b) << ")";
             }
             break;
         case BUTETOK_VECTOR:
-            sscanf(m_szTokenString, s_fmtRect3, &x, &y, &z);
+            sscanf(m_szTokenString, "<%lf, %lf, %lf>", &x, &y, &z);
             if (!m_writeMode) {
                 if (!bDup) {
                     m_pCurrTabOfItems->add(
@@ -1070,12 +1034,11 @@ bool CButeMgr::Statement() {
                 }
             } else {
                 CAVector v = GetVector(m_sTagName, m_sAttribute);
-                (*m_pSaveData) << s_strLt << v.Geti() << s_strComma << v.Getj() << s_strComma
-                               << v.Getk() << s_strGt;
+                (*m_pSaveData) << "<" << v.Geti() << ", " << v.Getj() << ", " << v.Getk() << ">";
             }
             break;
         case BUTETOK_RANGE:
-            sscanf(m_szTokenString, s_fmtRect2, &x, &y);
+            sscanf(m_szTokenString, "[%lf, %lf]", &x, &y);
             if (!m_writeMode) {
                 if (!bDup) {
                     m_pCurrTabOfItems->add(
@@ -1085,7 +1048,7 @@ bool CButeMgr::Statement() {
                 }
             } else {
                 CARange range = GetRange(m_sTagName, m_sAttribute);
-                (*m_pSaveData) << "[" << range.GetMin() << s_strComma << range.GetMax() << "]";
+                (*m_pSaveData) << "[" << range.GetMin() << ", " << range.GetMax() << "]";
             }
             break;
         case BUTETOK_STRING:
@@ -1104,7 +1067,7 @@ bool CButeMgr::Statement() {
             }
             break;
         default:
-            DisplayMessage(s_fmtInvalidToken, m_lineNumber);
+            DisplayMessage("ButeMgr (%d):  Invalid token encountered.", m_lineNumber);
             return false;
     }
 
@@ -1144,7 +1107,7 @@ bool CButeMgr::Tag() {
     if (!m_writeMode) {
         TableOfTags* t = Tags();
         if (t->lookup(tok)) {
-            DisplayMessage(s_fmtDupTag, tok);
+            DisplayMessage("ButeMgr:  duplicate tag encountered - %s", tok);
             return false;
         }
         TableOfItems* node = new TableOfItems;
@@ -1167,12 +1130,12 @@ void CButeMgr::AuxTabItemsSave(const char* key, CSymTabItem* value, void* ctx) {
             break;
 
         case DWORD_TYPE:
-            output << s_strDword << *value->m_data.m_dw;
+            output << "(DWORD)" << *value->m_data.m_dw;
             break;
 
         case FLOAT_TYPE: {
             float scalar = *value->m_data.m_f;
-            output << s_strFloat << scalar;
+            output << "(FLOAT)" << scalar;
             break;
         }
 
@@ -1191,9 +1154,9 @@ void CButeMgr::AuxTabItemsSave(const char* key, CSymTabItem* value, void* ctx) {
         case RECT_TYPE: {
             ostream& rectOutput = output << static_cast<unsigned char>('(');
             ButeIntRect* ref = value->m_data.m_r;
-            ostream& rectTail = rectOutput << static_cast<long>(ref->m_a) << s_strComma
-                                           << static_cast<long>(ref->m_b) << s_strComma
-                                           << static_cast<long>(ref->m_c) << s_strComma
+            ostream& rectTail = rectOutput << static_cast<long>(ref->m_a) << ", "
+                                           << static_cast<long>(ref->m_b) << ", "
+                                           << static_cast<long>(ref->m_c) << ", "
                                            << static_cast<long>(ref->m_d);
             rectTail << static_cast<unsigned char>(')');
             break;
@@ -1201,19 +1164,18 @@ void CButeMgr::AuxTabItemsSave(const char* key, CSymTabItem* value, void* ctx) {
 
         case POINT_TYPE: {
             ButeIntPoint* ref = value->m_data.m_point;
-            output << s_strOpen << static_cast<long>(ref->m_a) << s_strComma
-                   << static_cast<long>(ref->m_b) << s_strClose;
+            output << "(" << static_cast<long>(ref->m_a) << ", " << static_cast<long>(ref->m_b)
+                   << ")";
             break;
         }
 
         case VECTOR_TYPE:
-            output << s_strLt << value->m_data.m_v->Geti() << s_strComma
-                   << value->m_data.m_v->Getj() << s_strComma << value->m_data.m_v->Getk()
-                   << s_strGt;
+            output << "<" << value->m_data.m_v->Geti() << ", " << value->m_data.m_v->Getj() << ", "
+                   << value->m_data.m_v->Getk() << ">";
             break;
 
         case RANGE_TYPE:
-            output << "[" << value->m_data.m_range->GetMin() << s_strComma
+            output << "[" << value->m_data.m_range->GetMin() << ", "
                    << value->m_data.m_range->GetMax() << "]";
             break;
     }
@@ -1359,7 +1321,7 @@ i32 CButeMgr::GetInt(const char* tag, const char* key, i32 def) {
             if (rec->m_symType == INT_TYPE) {
                 return *rec->m_data.m_i;
             }
-            DisplayMessage(s_fmtTypeMismatch, tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
         }
     }
     return def;
@@ -1374,13 +1336,13 @@ i32 CButeMgr::GetInt(const char* tag, const char* key) {
             if (rec->m_symType == INT_TYPE) {
                 return *rec->m_data.m_i;
             }
-            DisplayMessage(s_fmtTypeMismatch, tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
             return COORD_UNSET;
         }
-        DisplayMessage(s_fmtNotFound, tag, key);
+        DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", tag, key);
         return COORD_UNSET;
     }
-    DisplayMessage(s_fmtInvalidTag, tag);
+    DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", tag);
     return COORD_UNSET;
 }
 
@@ -1437,7 +1399,7 @@ DWORD CButeMgr::GetDword(const char* tag, const char* key, DWORD def) {
                 case DWORD_TYPE:
                     return *rec->m_data.m_dw;
             }
-            DisplayMessage(s_fmtTypeMismatch, tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
         }
     }
     return def;
@@ -1453,13 +1415,13 @@ DWORD CButeMgr::GetDword(const char* tag, const char* key) {
                 case DWORD_TYPE:
                     return *rec->m_data.m_dw;
             }
-            DisplayMessage(s_fmtTypeMismatch, tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
             return 0;
         }
-        DisplayMessage(s_fmtNotFound, tag, key);
+        DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", tag, key);
         return 0;
     }
-    DisplayMessage(s_fmtInvalidTag, tag);
+    DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", tag);
     return 0;
 }
 
@@ -1518,7 +1480,7 @@ float CButeMgr::GetFloat(const char* tag, const char* key, float def) {
                 case FLOAT_TYPE:
                     return *rec->m_data.m_f;
             }
-            DisplayMessage(s_fmtTypeMismatch, tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
         }
     }
     return def;
@@ -1536,13 +1498,13 @@ float CButeMgr::GetFloat(const char* tag, const char* key) {
                 case FLOAT_TYPE:
                     return *rec->m_data.m_f;
             }
-            DisplayMessage(s_fmtTypeMismatch, tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
             return s_floatErr;
         }
-        DisplayMessage(s_fmtNotFound, tag, key);
+        DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", tag, key);
         return s_floatErr;
     }
-    DisplayMessage(s_fmtInvalidTag, tag);
+    DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", tag);
     return s_floatErr;
 }
 
@@ -1601,7 +1563,7 @@ double CButeMgr::GetDouble(const char* tag, const char* key, double def) {
                 case DOUBLE_TYPE:
                     return *rec->m_data.m_d;
             }
-            DisplayMessage(s_fmtTypeMismatch, tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
         }
     }
     return def;
@@ -1619,13 +1581,13 @@ double CButeMgr::GetDouble(const char* tag, const char* key) {
                 case DOUBLE_TYPE:
                     return *rec->m_data.m_d;
             }
-            DisplayMessage(s_fmtTypeMismatch, tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
             return s_doubleErr;
         }
-        DisplayMessage(s_fmtNotFound, tag, key);
+        DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", tag, key);
         return s_doubleErr;
     }
-    DisplayMessage(s_fmtInvalidTag, tag);
+    DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", tag);
     return s_doubleErr;
 }
 
@@ -1679,7 +1641,7 @@ CString* CButeMgr::GetString(const char* tag, const char* key, CString* def) {
             if (rec->m_symType == STRING_TYPE) {
                 return rec->m_data.m_s;
             }
-            DisplayMessage(s_fmtTypeMismatch, tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
         }
     }
     return def;
@@ -1699,12 +1661,12 @@ CString* CButeMgr::GetString(const char* tag, const char* key) {
             if (rec->m_symType == STRING_TYPE) {
                 return rec->m_data.m_s;
             }
-            DisplayMessage(s_fmtTypeMismatch, tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
         } else {
-            DisplayMessage(s_fmtNotFound, tag, key);
+            DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", tag, key);
         }
     } else {
-        DisplayMessage(s_fmtInvalidTag, tag);
+        DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", tag);
     }
 
     return &s_empty;
@@ -1763,7 +1725,7 @@ ButeIntRect* CButeMgr::GetRect(const char* tag, const char* key, ButeIntRect* de
             if (rec->m_symType == RECT_TYPE) {
                 return rec->m_data.m_r;
             }
-            DisplayMessage(s_fmtTypeMismatch, tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
         }
     }
     return def;
@@ -1782,13 +1744,13 @@ ButeIntRect* CButeMgr::GetRect(const char* tag, const char* key) {
             if (rec->m_symType == RECT_TYPE) {
                 return rec->m_data.m_r;
             }
-            DisplayMessage(s_fmtTypeMismatch, tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
             return &s_default;
         }
-        DisplayMessage(s_fmtNotFound, tag, key);
+        DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", tag, key);
         return &s_default;
     }
-    DisplayMessage(s_fmtInvalidTag, tag);
+    DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", tag);
     return &s_default;
 }
 
@@ -1844,7 +1806,7 @@ ButeIntPoint* CButeMgr::GetPoint(const char* tag, const char* key, ButeIntPoint*
             if (rec->m_symType == POINT_TYPE) {
                 return rec->m_data.m_point;
             }
-            DisplayMessage(s_fmtTypeMismatch, tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
         }
     }
     return def;
@@ -1863,13 +1825,13 @@ ButeIntPoint* CButeMgr::GetPoint(const char* tag, const char* key) {
             if (rec->m_symType == POINT_TYPE) {
                 return rec->m_data.m_point;
             }
-            DisplayMessage(s_fmtTypeMismatch, tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
             return &s_default;
         }
-        DisplayMessage(s_fmtNotFound, tag, key);
+        DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", tag, key);
         return &s_default;
     }
-    DisplayMessage(s_fmtInvalidTag, tag);
+    DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", tag);
     return &s_default;
 }
 
@@ -1924,7 +1886,7 @@ CAVector& CButeMgr::GetVector(const char* tag, const char* key, CAVector& def) {
             if (rec->m_symType == VECTOR_TYPE) {
                 return *rec->m_data.m_v;
             }
-            DisplayMessage(s_fmtTypeMismatch, tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
         }
     }
     return def;
@@ -1943,13 +1905,13 @@ CAVector& CButeMgr::GetVector(const char* tag, const char* key) {
             if (rec->m_symType == VECTOR_TYPE) {
                 return *rec->m_data.m_v;
             }
-            DisplayMessage(s_fmtTypeMismatch, tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
             return s_default;
         }
-        DisplayMessage(s_fmtNotFound, tag, key);
+        DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", tag, key);
         return s_default;
     }
-    DisplayMessage(s_fmtInvalidTag, tag);
+    DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", tag);
     return s_default;
 }
 
@@ -2004,7 +1966,7 @@ CARange& CButeMgr::GetRange(const char* tag, const char* key, CARange& def) {
             if (rec->m_symType == RANGE_TYPE) {
                 return *rec->m_data.m_range;
             }
-            DisplayMessage(s_fmtTypeMismatch, tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
         }
     }
     return def;
@@ -2023,13 +1985,13 @@ CARange& CButeMgr::GetRange(const char* tag, const char* key) {
             if (rec->m_symType == RANGE_TYPE) {
                 return *rec->m_data.m_range;
             }
-            DisplayMessage(s_fmtTypeMismatch, tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
             return s_default;
         }
-        DisplayMessage(s_fmtNotFound, tag, key);
+        DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", tag, key);
         return s_default;
     }
-    DisplayMessage(s_fmtInvalidTag, tag);
+    DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", tag);
     return s_default;
 }
 

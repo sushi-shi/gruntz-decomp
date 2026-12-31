@@ -33,6 +33,12 @@ inline void MarkQuestzArrival(CGrunt* grunt) {
     }
 }
 
+inline void CGrunt::ResetToyMovement() {
+    ResetArrivalFlags();
+    MarkQuestzArrival(this);
+    m_passableMask = 0;
+}
+
 #define BEGIN_GUARD(grunt)                                                                         \
     {                                                                                              \
         (grunt)->m_arrivalRerollTiming.Clear();                                                    \

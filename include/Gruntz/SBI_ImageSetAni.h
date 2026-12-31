@@ -51,6 +51,7 @@ public:
     i32 m_frameStart;
 };
 
+RVA(0x001047f0, 0x94)
 inline CSBI_ImageSetAni::~CSBI_ImageSetAni() {
     Reset();
 }
@@ -61,7 +62,10 @@ public:
         m_kind = SBI_KIND_STATZ_TAB_ARROW;
     }
 
-    virtual ~CSBI_StatzTabArrow() OVERRIDE;
+    RVA(0x001048f0, 0xa9)
+    virtual ~CSBI_StatzTabArrow() OVERRIDE {
+        Reset();
+    }
 
     void SetUnsampledDirection(StatusBarDock position, b32 animate);
     void SetSampledDirection(StatusBarDock position, b32 animate);

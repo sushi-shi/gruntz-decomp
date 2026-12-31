@@ -4,12 +4,11 @@
 #include <rva.h>
 
 #include <DDrawMgr/DDrawSurfaceMgr.h>
-#include <DDrawMgr/LogicRecordRegistry.h>
+#include <DDrawMgr/LogicRecordRegistryFindInline.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/UserLogic.h>
 
-// Keep this selectively visible body synchronized with UserLogic.cpp; removing
-// it changes the constructor call boundaries. See rule-exceptions.tsv.
+RVA(0x00008a40, 0xc8)
 inline void CUserLogic::BuildLogicTypeTable(CGameObject* obj) {
     if (!obj->GetWorld()->GetLogicRegistry()->FindTemplate("LogicHit")) {
         obj->GetWorld()->GetLogicRegistry()->RegisterLogicType(DispatchLogicHit, "LogicHit", 2);

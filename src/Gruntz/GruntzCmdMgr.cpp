@@ -40,6 +40,20 @@ RVA_DYNINIT(0x00023830, 0x17, s_gruntDirNorthWest)
 RVA_DYNINIT(0x00023860, 0x5, s_gruntDirCenter)
 RVA_DYNINIT(0x00023880, 0x1a, s_gruntDirCenter)
 
+RVA_DYNINIT(0x000238b0, 0xa, s_freeList)
+RVA_DYNINIT(0x000238d0, 0xd, s_freeList)
+RVA_DYNINIT(0x000238f0, 0xe, s_freeList)
+RVA_DYNINIT(0x00023910, 0x1f, s_freeList)
+template<> DATA(0x0022b5d0)
+CPtrList CPtrListPool<CGruntzSingleCommand>::s_freeList(0xa);
+
+RVA_DYNINIT(0x00023940, 0xa, s_freeList)
+RVA_DYNINIT(0x00023960, 0xd, s_freeList)
+RVA_DYNINIT(0x00023980, 0xe, s_freeList)
+RVA_DYNINIT(0x000239a0, 0x1f, s_freeList)
+template<> DATA(0x0022b640)
+CPtrList CPtrListPool<CGruntzMultiCommand>::s_freeList(0xa);
+
 DATA(0x001e9608)
 const u16 g_unitIndexBitTable[16] = {
     1,

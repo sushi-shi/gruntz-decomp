@@ -21,15 +21,19 @@
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/GameLevel.h>
+#include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntCoordRecycleMacros.h>
+#include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/HaznColl.h>
 #include <Gruntz/LevelArea.h>
 #include <Gruntz/LightFx.h>
+#include <Gruntz/LogicEventDispatch.h>
+#include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/MapCellInline.h>
@@ -45,9 +49,11 @@
 #include <Gruntz/Sprite.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/State.h>
+#include <Gruntz/StaticHazard.h>
 #include <Gruntz/TimeBomb.h>
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TypeKeyColl.h>
+#include <Gruntz/UserLogic.h>
 #include <Gruntz/WapSerializationInline.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
@@ -64,35 +70,27 @@
 #include <stdlib.h>
 #include <string.h>
 
+RVA(0x000de8a0, 0xf4)
+i32 DispatchProjectileLogic(CGameObject* owner) {
+    LOGIC_RECORD_DISPATCH(CProjectile)
+}
+
+RVA(0x000de9e0, 0xf4)
+i32 DispatchBoomerangLogic(CGameObject* owner) {
+    LOGIC_RECORD_DISPATCH(CBoomerang)
+}
+
+RVA(0x000deb20, 0xf1)
+i32 DispatchTimeBombLogic(CGameObject* owner) {
+    LOGIC_RECORD_DISPATCH(CTimeBomb)
+}
+
 DATA(0x001f04b0)
 const double g_movingLogicMin = -2147483647.0;
 DATA(0x001f04b8)
 const double g_movingLogicMax = 2147483646.0;
 DATA(0x001f04e8)
 const u32 g_defaultMaxStep = 24;
-
-RVA_DYNINIT(0x000df900, 0xa, CActRegPool<CProjectile>::s_table)
-RVA_DYNINIT(0x000df920, 0x15, CActRegPool<CProjectile>::s_table)
-RVA_DYNINIT(0x000df950, 0xe, CActRegPool<CProjectile>::s_table)
-RVA_DYNINIT(0x000df970, 0x1f, CActRegPool<CProjectile>::s_table)
-template<> DATA(0x0024c758)
-CActReg CActRegPool<CProjectile>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
-RVA_DYNINIT(0x000e1790, 0xa, CActRegPool<CTimeBomb>::s_table)
-RVA_DYNINIT(0x000e17b0, 0x15, CActRegPool<CTimeBomb>::s_table)
-RVA_DYNINIT(0x000e17e0, 0xe, CActRegPool<CTimeBomb>::s_table)
-RVA_DYNINIT(0x000e1800, 0x1f, CActRegPool<CTimeBomb>::s_table)
-template<> DATA(0x0024c780)
-CActReg CActRegPool<CTimeBomb>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
-
-// @interleaver ??_G/??1 COMDATs - retail's kept copies sit in serialobjectfactory.obj's
-// contribution (reviewed ownership in config/retail/link_order.tsv).
-RVA_COMPGEN(0x00012980, 0x1e, ??_GCProjectile@@UAEPAXI@Z)
-RVA_COMPGEN(0x000129d0, 0x1e, ??_GCBoomerang@@UAEPAXI@Z)
-RVA_COMPGEN(0x00012a00, 0x5, ??1CBoomerang@@UAE@XZ)
-RVA_COMPGEN(0x00012a40, 0x1e, ??_GCTimeBomb@@UAEPAXI@Z)
-RVA_COMPGEN(0x00012a70, 0x44, ??1CTimeBomb@@UAE@XZ)
-
-RVA_COMPGEN(0x00058ba0, 0x1, ??1CMotionState@@QAE@XZ)
 
 // @early-stop
 RVA(0x000dec60, 0x255)
@@ -188,8 +186,8 @@ i32 CProjectile::LaunchProjectile(
 
     m_animations[0] = MapFind<CAnimationSequence>(
         m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
-        key + DATA_COMPGEN(0x00213658, "1")
-        );
+        key + "1"
+    );
     if (m_animations[0] == NULL) {
         return 0;
     }
@@ -263,6 +261,13 @@ i32 CProjectile::LaunchProjectile(
     SET_ANIMATION_ACT("A");
     return 1;
 }
+
+RVA_DYNINIT(0x000df900, 0xa, CActRegPool<CProjectile>::s_table)
+RVA_DYNINIT(0x000df920, 0x15, CActRegPool<CProjectile>::s_table)
+RVA_DYNINIT(0x000df950, 0xe, CActRegPool<CProjectile>::s_table)
+RVA_DYNINIT(0x000df970, 0x1f, CActRegPool<CProjectile>::s_table)
+template<> DATA(0x0024c758)
+CActReg CActRegPool<CProjectile>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000df9a0, 0x102)
 void CProjectile::FireActivation(i32 coord) {
@@ -790,6 +795,13 @@ i32 CBoomerang::SerializeDispatch(
     }
     return CProjectile::SerializeDispatch(ar, mode, typeId, object) ? 1 : 0;
 }
+
+RVA_DYNINIT(0x000e1790, 0xa, CActRegPool<CTimeBomb>::s_table)
+RVA_DYNINIT(0x000e17b0, 0x15, CActRegPool<CTimeBomb>::s_table)
+RVA_DYNINIT(0x000e17e0, 0xe, CActRegPool<CTimeBomb>::s_table)
+RVA_DYNINIT(0x000e1800, 0x1f, CActRegPool<CTimeBomb>::s_table)
+template<> DATA(0x0024c780)
+CActReg CActRegPool<CTimeBomb>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000e1830, 0x102)
 void CTimeBomb::FireActivation(i32 coord) {

@@ -130,17 +130,111 @@
 #include <strstrea.h>
 #include <time.h>
 
-DATA(0x00211054)
-static char s_dataPath[] = "%c:\\DATA\\%s";
+RVA_DYNINIT(0x00082970, 0xa, g_areaNames)
+RVA_DYNINIT(0x00082990, 0x79, g_areaNames)
+RVA_DYNINIT(0x00082a30, 0xe, g_areaNames)
+RVA_DYNINIT(0x00082a50, 0x14, g_areaNames)
+DATA(0x002454e8)
+CString g_areaNames[8] = {
+    "Rocky Roadz",
+    "Gruntziclez",
+    "Trouble in the Tropicz",
+    "High on Sweetz",
+    "High Rollerz",
+    "Honey, I Shrunk the Gruntz!",
+    "The Miniature Masterz",
+    "Gruntz in Space",
+};
 
-DATA(0x00211044)
-static char s_fecName[] = "Gruntz.FEC";
+RVA_DYNINIT(0x00082a80, 0xa, g_gruntzWinApp)
+RVA_DYNINIT(0x00082aa0, 0x10, g_gruntzWinApp)
+RVA_DYNINIT(0x00082ac0, 0xe, g_gruntzWinApp)
+RVA_DYNINIT(0x00082ae0, 0xa, g_gruntzWinApp)
+DATA(0x002451a8)
+CWinApp g_gruntzWinApp("Gruntz");
 
-DATA(0x00211034)
-static char s_fecLoName[] = "GruntzLo.FEC";
+DATA(0x00245270)
+GruntDeathType g_areaPitDeath;
 
-DATA(0x00211024)
-static char s_moviezPath[] = "%c:\\MOVIEZ\\%s";
+RVA_DYNINIT(0x00082b00, 0xa, g_buteMgr)
+RVA_DYNINIT(0x00082b20, 0xa, g_buteMgr)
+RVA_DYNINIT(0x00082b40, 0xe, g_buteMgr)
+RVA_DYNINIT(0x00082b60, 0xa, g_buteMgr)
+DATA(0x002453d8)
+CButeMgr g_buteMgr;
+
+DATA(0x00245508)
+i32 g_screenShakeMinDelayMs;
+DATA(0x0024550c)
+i32 g_screenShakeMaxDelayMs;
+
+RVA_DYNINIT(0x00082b80, 0xa, g_profileTextLine1)
+RVA_DYNINIT(0x00082ba0, 0xa, g_profileTextLine1)
+RVA_DYNINIT(0x00082bc0, 0xe, g_profileTextLine1)
+RVA_DYNINIT(0x00082be0, 0xa, g_profileTextLine1)
+DATA(0x00245524)
+CString g_profileTextLine1;
+
+RVA_DYNINIT(0x00082c00, 0xa, g_profileTextLine2)
+RVA_DYNINIT(0x00082c20, 0xa, g_profileTextLine2)
+RVA_DYNINIT(0x00082c40, 0xe, g_profileTextLine2)
+RVA_DYNINIT(0x00082c60, 0xa, g_profileTextLine2)
+DATA(0x00245528)
+CString g_profileTextLine2;
+
+RVA_DYNINIT(0x00082c80, 0xa, g_profileTextLine3)
+RVA_DYNINIT(0x00082ca0, 0xa, g_profileTextLine3)
+RVA_DYNINIT(0x00082cc0, 0xe, g_profileTextLine3)
+RVA_DYNINIT(0x00082ce0, 0xa, g_profileTextLine3)
+DATA(0x0024552c)
+CString g_profileTextLine3;
+
+RVA_DYNINIT(0x00082d00, 0xa, g_profileTextLine4)
+RVA_DYNINIT(0x00082d20, 0xa, g_profileTextLine4)
+RVA_DYNINIT(0x00082d40, 0xe, g_profileTextLine4)
+RVA_DYNINIT(0x00082d60, 0xa, g_profileTextLine4)
+DATA(0x00245530)
+CString g_profileTextLine4;
+
+RVA_DYNINIT(0x00082d80, 0xa, g_profileTextLine5)
+RVA_DYNINIT(0x00082da0, 0xa, g_profileTextLine5)
+RVA_DYNINIT(0x00082dc0, 0xe, g_profileTextLine5)
+RVA_DYNINIT(0x00082de0, 0xa, g_profileTextLine5)
+DATA(0x00245514)
+CString g_profileTextLine5;
+
+RVA_DYNINIT(0x00082e00, 0xa, g_profileTextLine6)
+RVA_DYNINIT(0x00082e20, 0xa, g_profileTextLine6)
+RVA_DYNINIT(0x00082e40, 0xe, g_profileTextLine6)
+RVA_DYNINIT(0x00082e60, 0xa, g_profileTextLine6)
+DATA(0x00245518)
+CString g_profileTextLine6;
+
+RVA_DYNINIT(0x00082e80, 0xa, g_profileTextLine7)
+RVA_DYNINIT(0x00082ea0, 0xa, g_profileTextLine7)
+RVA_DYNINIT(0x00082ec0, 0xe, g_profileTextLine7)
+RVA_DYNINIT(0x00082ee0, 0xa, g_profileTextLine7)
+DATA(0x0024551c)
+CString g_profileTextLine7;
+
+RVA_DYNINIT(0x00082f00, 0xa, g_profileTextLine8)
+RVA_DYNINIT(0x00082f20, 0xa, g_profileTextLine8)
+RVA_DYNINIT(0x00082f40, 0xe, g_profileTextLine8)
+RVA_DYNINIT(0x00082f60, 0xa, g_profileTextLine8)
+DATA(0x00245520)
+CString g_profileTextLine8;
+
+DATA(0x00245534)
+i32 g_attractStateCount = 0;
+DATA(0x0024553c)
+GruntDeathType g_areaHazardDeath = DEATH_DROP;
+
+RVA_DYNINIT(0x00082f80, 0xa, g_coordPool)
+RVA_DYNINIT(0x00082fa0, 0x17, g_coordPool)
+RVA_DYNINIT(0x00082fd0, 0xe, g_coordPool)
+RVA_DYNINIT(0x00082ff0, 0x2f, g_coordPool)
+DATA(0x00245540)
+FreeNodePool<Coord> g_coordPool;
 
 DATA(0x002452d8)
 char g_msgScratch[256];
@@ -2880,7 +2974,7 @@ i32 CGruntzMgr::MakeRezPath() {
     m_strRezPath.Format("%s\\%s", cwd, static_cast<LPCTSTR>(rez));
     if (!FileExists(m_strRezPath)) {
         if (drive) {
-            m_strRezPath.Format(s_dataPath, drive, static_cast<LPCTSTR>(rez));
+            m_strRezPath.Format("%c:\\DATA\\%s", drive, static_cast<LPCTSTR>(rez));
             if (FileExists(m_strRezPath)) {
                 m_haveRez = true;
             } else {
@@ -2892,8 +2986,8 @@ i32 CGruntzMgr::MakeRezPath() {
     }
 
     i32 movFound = 1;
-    CString fecHi(s_fecName);
-    CString fecLo(s_fecLoName);
+    CString fecHi("Gruntz.FEC");
+    CString fecLo("GruntzLo.FEC");
     CString fec(g_enableHqMovie ? fecHi : fecLo);
 
     m_haveMoviez = false;
@@ -2908,7 +3002,7 @@ i32 CGruntzMgr::MakeRezPath() {
         }
     }
     if (!movFound && drive) {
-        m_strMoviePath.Format(s_moviezPath, drive, static_cast<LPCTSTR>(fec));
+        m_strMoviePath.Format("%c:\\MOVIEZ\\%s", drive, static_cast<LPCTSTR>(fec));
         if (FileExists(m_strMoviePath)) {
             m_haveMoviez = true;
         }

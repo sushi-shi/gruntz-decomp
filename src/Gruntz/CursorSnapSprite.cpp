@@ -4,7 +4,11 @@
 
 #include <Gruntz/CursorSnapSprite.h>
 
+#include <Gruntz/ActNameRegistry.h>
+#include <Gruntz/ActReg.h>
 #include <Gruntz/ActRegistry.h>
+#include <Gruntz/AniAdvanceCursor.h>
+#include <Gruntz/CursorSnapActReg.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/LogicEventDispatch.h>
 #include <Gruntz/LogicRecordHandler.h>
@@ -12,20 +16,10 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/UserLogic.h>
+#include <Rez/FrameClock.h>
 #include <Wwd/LogicRecordEvent.h>
 
-RVA(0x00011880, 0x47)
-i32 CCursorSnapSprite::SerializeDispatch(
-    CFileMemBase* ar,
-    SerialMode mode,
-    LogicTypeId typeId,
-    CGameObject* object
-) {
-    SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
-}
-
-RVA_COMPGEN(0x000118f0, 0x1e, ??_GCCursorSnapSprite@@UAEPAXI@Z)
-RVA_COMPGEN(0x00011920, 0x44, ??1CCursorSnapSprite@@UAE@XZ)
+#include <stddef.h>
 
 RVA(0x0003a200, 0xf1)
 i32 DispatchCursorSnapSpriteLogic(CGameObject* owner) {
@@ -42,7 +36,28 @@ CCursorSnapSprite::CCursorSnapSprite(CGameObject* obj)
     Hide();
 }
 
+RVA_DYNINIT(0x0003a510, 0xa, CActRegPool<CCursorSnapSprite>::s_table)
+RVA_DYNINIT(0x0003a530, 0x15, CActRegPool<CCursorSnapSprite>::s_table)
+RVA_DYNINIT(0x0003a560, 0xe, CActRegPool<CCursorSnapSprite>::s_table)
+RVA_DYNINIT(0x0003a580, 0x1f, CActRegPool<CCursorSnapSprite>::s_table)
+template<> DATA(0x0022bfa0)
+CActReg CActRegPool<CCursorSnapSprite>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+
 RVA(0x0003a5b0, 0x102)
 void CCursorSnapSprite::FireActivation(i32 id) {
     DispatchRegisteredAct(this, id);
+}
+
+RVA(0x0003a710, 0x18d)
+void RegisterCursorSnapActions() {
+    ACT_NAME_ID(id, "A")
+
+    CActRegPool<CCursorSnapSprite>::s_table[id] =
+        static_cast<CActHandler>(&CCursorSnapSprite::AdvanceAnim);
+}
+
+RVA(0x0003a910, 0x17)
+i32 CCursorSnapSprite::AdvanceAnim() {
+    m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
+    return 0;
 }

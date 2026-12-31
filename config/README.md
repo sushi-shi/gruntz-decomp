@@ -11,6 +11,9 @@ the owning tool's merge/update rule.
   `cpp-rtti` +/GR (the Gruntz project), `cpp-rtti-noeh` /GR without /GX —
   recovered from the retail bytes, not chosen). Read by everything via
   `gruntz.core.manifest`. Add a TU = add an `[[unit]]` block.
+- **`link_archives.tsv`** groups library members for `gruntz link --engine-lib`.
+  Each tab-separated row is one proposed archive in search order. Membership
+  must cover the `lib` units of `retail/link_order.tsv` exactly once.
 - **`match_baseline.tsv`** — per-function best-fuzzy% regression baseline
   (`gruntz.match.status`). Bless reviewed dips/losses via
   `status update --accept-regressions`.

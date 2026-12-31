@@ -4,7 +4,7 @@
 
 ## Our code and actual types
 
-[MenuSparkle.cpp](../../src/Gruntz/MenuSparkle.cpp) contains:
+[VisualAndMarkerLogic.cpp](../../src/Gruntz/VisualAndMarkerLogic.cpp) defines the constant.
 
 ```cpp
 DATA(0x001ea3d8)

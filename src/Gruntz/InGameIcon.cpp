@@ -18,13 +18,16 @@
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameModeId.h>
+#include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
+#include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/InGameText.h>
 #include <Gruntz/LogicFnTable.h>
+#include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/MapCellInline.h>
@@ -52,39 +55,26 @@
 #include <Rez/FrameClock.h>
 #include <Utils/MapTyped.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/LogicRecordEvent.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 
 #include <string.h>
 
-RVA_DYNINIT(0x000977e0, 0xa, CActRegPool<CInGameIcon>::s_table)
-RVA_DYNINIT(0x00097800, 0x15, CActRegPool<CInGameIcon>::s_table)
-RVA_DYNINIT(0x00097830, 0xe, CActRegPool<CInGameIcon>::s_table)
-RVA_DYNINIT(0x00097850, 0x1f, CActRegPool<CInGameIcon>::s_table)
-template<> DATA(0x002458b0)
-CActReg CActRegPool<CInGameIcon>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
-RVA_DYNINIT(0x00097d40, 0xa, CActRegPool<CToyPeek>::s_table)
-RVA_DYNINIT(0x00097d60, 0x15, CActRegPool<CToyPeek>::s_table)
-RVA_DYNINIT(0x00097d90, 0xe, CActRegPool<CToyPeek>::s_table)
-RVA_DYNINIT(0x00097db0, 0x1f, CActRegPool<CToyPeek>::s_table)
-template<> DATA(0x00245928)
-CActReg CActRegPool<CToyPeek>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
-RVA_DYNINIT(0x000993c0, 0xa, CActRegPool<CInGameText>::s_table)
-RVA_DYNINIT(0x000993e0, 0x15, CActRegPool<CInGameText>::s_table)
-RVA_DYNINIT(0x00099410, 0xe, CActRegPool<CInGameText>::s_table)
-RVA_DYNINIT(0x00099430, 0x1f, CActRegPool<CInGameText>::s_table)
-template<> DATA(0x00245950)
-CActReg CActRegPool<CInGameText>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA(0x00095750, 0xf4)
+i32 DispatchInGameIconLogic(CGameObject* owner) {
+    LOGIC_RECORD_DISPATCH(CInGameIcon)
+}
 
-RVA_COMPGEN(0x00011c10, 0x1e, ??_GCToyPeek@@UAEPAXI@Z)
+RVA(0x00095890, 0xf1)
+i32 DispatchInGameTextLogic(CGameObject* owner) {
+    LOGIC_RECORD_DISPATCH(CInGameText)
+}
 
-RVA_COMPGEN(0x00011c40, 0x44, ??1CToyPeek@@UAE@XZ)
-
-RVA_COMPGEN(0x00011cd0, 0x1e, ??_GCInGameIcon@@UAEPAXI@Z)
-RVA_COMPGEN(0x00011d00, 0x44, ??1CInGameIcon@@UAE@XZ)
-
-RVA_COMPGEN(0x00011d90, 0x1e, ??_GCInGameText@@UAEPAXI@Z)
-RVA_COMPGEN(0x00011dc0, 0x44, ??1CInGameText@@UAE@XZ)
+RVA(0x000959d0, 0xf1)
+i32 DispatchToyPeekLogic(CGameObject* owner) {
+    LOGIC_RECORD_DISPATCH(CToyPeek)
+}
 
 // @early-stop
 RVA(0x00095b10, 0x15f0)
@@ -434,6 +424,13 @@ i32 CInGameIcon::ApplyPickupPalette() {
     return 1;
 }
 
+RVA_DYNINIT(0x000977e0, 0xa, CActRegPool<CInGameIcon>::s_table)
+RVA_DYNINIT(0x00097800, 0x15, CActRegPool<CInGameIcon>::s_table)
+RVA_DYNINIT(0x00097830, 0xe, CActRegPool<CInGameIcon>::s_table)
+RVA_DYNINIT(0x00097850, 0x1f, CActRegPool<CInGameIcon>::s_table)
+template<> DATA(0x002458b0)
+CActReg CActRegPool<CInGameIcon>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+
 RVA(0x00097880, 0x102)
 void CInGameIcon::FireActivation(i32 id) {
     DispatchRegisteredAct(this, id);
@@ -449,6 +446,13 @@ void RegisterIconActions() {
     CActHandler* dslotB = &CActRegPool<CInGameIcon>::s_table[idxB];
     *dslotB = static_cast<CActHandler>(&CInGameIcon::UpdateRespawn);
 }
+
+RVA_DYNINIT(0x00097d40, 0xa, CActRegPool<CToyPeek>::s_table)
+RVA_DYNINIT(0x00097d60, 0x15, CActRegPool<CToyPeek>::s_table)
+RVA_DYNINIT(0x00097d90, 0xe, CActRegPool<CToyPeek>::s_table)
+RVA_DYNINIT(0x00097db0, 0x1f, CActRegPool<CToyPeek>::s_table)
+template<> DATA(0x00245928)
+CActReg CActRegPool<CToyPeek>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00097de0, 0x102)
 void CToyPeek::FireActivation(i32 id) {
@@ -798,6 +802,13 @@ CInGameText::CInGameText(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_
     m_lastReaderPlayerIndex = -1;
     m_lastReaderUnitIndex = -1;
 }
+
+RVA_DYNINIT(0x000993c0, 0xa, CActRegPool<CInGameText>::s_table)
+RVA_DYNINIT(0x000993e0, 0x15, CActRegPool<CInGameText>::s_table)
+RVA_DYNINIT(0x00099410, 0xe, CActRegPool<CInGameText>::s_table)
+RVA_DYNINIT(0x00099430, 0x1f, CActRegPool<CInGameText>::s_table)
+template<> DATA(0x00245950)
+CActReg CActRegPool<CInGameText>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00099460, 0x102)
 void CInGameText::FireActivation(i32 idx) {

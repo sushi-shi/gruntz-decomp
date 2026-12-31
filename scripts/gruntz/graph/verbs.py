@@ -157,9 +157,12 @@ def link_main(argv: list[str] | None = None) -> int:
     if not argv:
         return ninja(["candidate"])
     targets = ["base"]
+    explicit_res = any(a == "--res" or a.startswith("--res=") for a in argv)
     if graph.RESOURCE_RES in manifest_targets():
         targets.append(graph.RESOURCE_RES)
-    elif not any(a == "--res" or a.startswith("--res=") for a in argv):
+        if not explicit_res:
+            argv = ["--res", graph.RESOURCE_RES, *argv]
+    elif not explicit_res:
         print(f"[link] this manifest has no {graph.RESOURCE_RES} edge (the "
               "pinned toolchain shipped no rc.exe at configure time), so the "
               "direct link gets NO .rsrc: the .map is still exact, the image "

@@ -4,7 +4,6 @@
 
 #include <DDrawMgr/DDrawWorker.h>
 #include <DDrawMgr/DDrawWorkerRegistry.h>
-#include <DDrawMgr/LogicRecordRegistry.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntzMgr.h>
@@ -49,12 +48,4 @@ i32 CLevelTimer::Deserialize(CFileMemBase* s) {
     s->Read(&m_remainingMs, sizeof(m_remainingMs));
 
     return 1;
-}
-
-RVA(0x0009cab0, 0x23)
-CLogicRecord* CLogicRecordRegistry::FindTemplate(const char* key) {
-    CObject* found = NULL;
-    ASSERT(key != NULL);
-    m_templatesByName.Lookup(key, found);
-    return static_cast<CLogicRecord*>(found);
 }

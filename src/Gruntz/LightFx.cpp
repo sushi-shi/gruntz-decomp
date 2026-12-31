@@ -31,16 +31,6 @@
 
 #include <stddef.h>
 
-RVA_DYNINIT(0x0009d120, 0xa, CActRegPool<CLightFx>::s_table)
-RVA_DYNINIT(0x0009d140, 0x15, CActRegPool<CLightFx>::s_table)
-RVA_DYNINIT(0x0009d170, 0xe, CActRegPool<CLightFx>::s_table)
-RVA_DYNINIT(0x0009d190, 0x1f, CActRegPool<CLightFx>::s_table)
-template<> DATA(0x00245ad0)
-CActReg CActRegPool<CLightFx>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
-
-RVA_COMPGEN(0x00012400, 0x1e, ??_GCLightFx@@UAEPAXI@Z)
-RVA_COMPGEN(0x00012430, 0x44, ??1CLightFx@@UAE@XZ)
-
 RVA(0x0009cdc0, 0xf1)
 i32 DispatchLightFxLogic(CGameObject* owner) {
     LOGIC_RECORD_DISPATCH(CLightFx)
@@ -51,6 +41,13 @@ CLightFx::CLightFx(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE),
     m_shadeTableIndex = 2;
     m_deleteWhenComplete = true;
 }
+RVA_DYNINIT(0x0009d120, 0xa, CActRegPool<CLightFx>::s_table)
+RVA_DYNINIT(0x0009d140, 0x15, CActRegPool<CLightFx>::s_table)
+RVA_DYNINIT(0x0009d170, 0xe, CActRegPool<CLightFx>::s_table)
+RVA_DYNINIT(0x0009d190, 0x1f, CActRegPool<CLightFx>::s_table)
+template<> DATA(0x00245ad0)
+CActReg CActRegPool<CLightFx>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+
 RVA(0x0009d1c0, 0x102)
 void CLightFx::FireActivation(i32 id) {
     DispatchRegisteredAct(this, id);

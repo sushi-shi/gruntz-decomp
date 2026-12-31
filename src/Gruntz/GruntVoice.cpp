@@ -60,26 +60,7 @@ RVA_DYNINIT(0x001195a0, 0x17, s_gruntDirNorthWest)
 RVA_DYNINIT(0x001195d0, 0x5, s_gruntDirCenter)
 RVA_DYNINIT(0x001195f0, 0x1a, s_gruntDirCenter)
 
-RVA_DYNINIT(0x00119da0, 0xa, CActRegPool<CGruntVoice>::s_table)
-RVA_DYNINIT(0x00119dc0, 0x15, CActRegPool<CGruntVoice>::s_table)
-RVA_DYNINIT(0x00119df0, 0xe, CActRegPool<CGruntVoice>::s_table)
-RVA_DYNINIT(0x00119e10, 0x1f, CActRegPool<CGruntVoice>::s_table)
-template<> DATA(0x002514d8)
-CActReg CActRegPool<CGruntVoice>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
-RVA_DYNINIT(0x0011a300, 0xa, CActRegPool<CVoiceTrigger>::s_table)
-RVA_DYNINIT(0x0011a320, 0x15, CActRegPool<CVoiceTrigger>::s_table)
-RVA_DYNINIT(0x0011a350, 0xe, CActRegPool<CVoiceTrigger>::s_table)
-RVA_DYNINIT(0x0011a370, 0x1f, CActRegPool<CVoiceTrigger>::s_table)
-template<> DATA(0x00251500)
-CActReg CActRegPool<CVoiceTrigger>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
-
 struct CString;
-
-RVA(0x00013470, 0x4b)
-CVoiceTrigger::CVoiceTrigger() : CUserLogic(CUserLogic::INLINE_BASE) {}
-
-RVA_COMPGEN(0x00013570, 0x1e, ??_GCVoiceTrigger@@UAEPAXI@Z)
-RVA_COMPGEN(0x000135a0, 0x44, ??1CVoiceTrigger@@UAE@XZ)
 
 RVA(0x00119320, 0x15)
 void ButeParseErrorSink(const char* msg) {
@@ -131,6 +112,13 @@ CVoiceTrigger::CVoiceTrigger(CGameObject* obj)
         m_object->m_screenY + (m_object->m_extent.bottom << TILE_SHIFT_PX) + 7;
 }
 
+RVA_DYNINIT(0x00119da0, 0xa, CActRegPool<CGruntVoice>::s_table)
+RVA_DYNINIT(0x00119dc0, 0x15, CActRegPool<CGruntVoice>::s_table)
+RVA_DYNINIT(0x00119df0, 0xe, CActRegPool<CGruntVoice>::s_table)
+RVA_DYNINIT(0x00119e10, 0x1f, CActRegPool<CGruntVoice>::s_table)
+template<> DATA(0x002514d8)
+CActReg CActRegPool<CGruntVoice>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+
 RVA(0x00119e40, 0x102)
 void CGruntVoice::FireActivation(i32 actionId) {
     DispatchRegisteredAct(this, actionId);
@@ -145,6 +133,13 @@ void RegisterGruntVoiceActions() {
     CActRegPool<CGruntVoice>::s_table[id2] =
         static_cast<CActHandler>(&CGruntVoice::UpdateIndicator);
 }
+
+RVA_DYNINIT(0x0011a300, 0xa, CActRegPool<CVoiceTrigger>::s_table)
+RVA_DYNINIT(0x0011a320, 0x15, CActRegPool<CVoiceTrigger>::s_table)
+RVA_DYNINIT(0x0011a350, 0xe, CActRegPool<CVoiceTrigger>::s_table)
+RVA_DYNINIT(0x0011a370, 0x1f, CActRegPool<CVoiceTrigger>::s_table)
+template<> DATA(0x00251500)
+CActReg CActRegPool<CVoiceTrigger>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0011a3a0, 0x102)
 void CVoiceTrigger::FireActivation(i32 actionId) {

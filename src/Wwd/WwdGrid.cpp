@@ -28,8 +28,7 @@ i32 CWwdGrid::Setup(RECT rect, i32 cellW, i32 cellH) {
     m_height = rect.bottom - rect.top;
     m_cellWidthShift = static_cast<i32>((log(static_cast<double>(cellW)) / log(2.0)));
     m_cellHeightShift = static_cast<i32>((log(static_cast<double>(cellH)) / log(2.0)));
-    m_cellWidth =
-        static_cast<i32>(pow(DATA_COMPGEN(0x001f0ab0, 2.0), static_cast<double>(m_cellWidthShift)));
+    m_cellWidth = static_cast<i32>(pow(2.0, static_cast<double>(m_cellWidthShift)));
     m_cellHeight = static_cast<i32>(pow(2.0, static_cast<double>(m_cellHeightShift)));
     m_cols = m_width / m_cellWidth + 1;
     m_rows = m_height / m_cellHeight + 1;

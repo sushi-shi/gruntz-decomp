@@ -57,6 +57,7 @@ public:
     DoubleVector3 m_maxVelocity;
 };
 
+RVA(0x00058ba0, 0x1)
 inline CMotionState::~CMotionState() {}
 
 inline CMotionState::CMotionState(EInlineBase) {

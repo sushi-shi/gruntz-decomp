@@ -78,16 +78,6 @@ GZ_ENUM_CONST_BEGIN(GruntArrivalAction)
     ARRIVAL_ACTION_USE_TOY = 3
 GZ_ENUM_CONST_END(GruntArrivalAction)
 
-extern GruntDirectionCell g_gruntDirNorth;
-extern GruntDirectionCell g_gruntDirNorthEast;
-extern GruntDirectionCell g_gruntDirEast;
-extern GruntDirectionCell g_gruntDirSouthEast;
-extern GruntDirectionCell g_gruntDirSouth;
-extern GruntDirectionCell g_gruntDirSouthWest;
-extern GruntDirectionCell g_gruntDirWest;
-extern GruntDirectionCell g_gruntDirNorthWest;
-extern GruntDirectionCell g_gruntDirCenter;
-
 class CGruntPuddle;
 
 class CArchive;
@@ -131,15 +121,6 @@ struct CGruntDirectionData {
 
     i32 Load(class CFileMemBase* ar);
 };
-extern GruntDirectionCell g_gruntMoveDirNorth;
-extern GruntDirectionCell g_gruntMoveDirNorthEast;
-extern GruntDirectionCell g_gruntMoveDirEast;
-extern GruntDirectionCell g_gruntMoveDirSouthEast;
-extern GruntDirectionCell g_gruntMoveDirSouth;
-extern GruntDirectionCell g_gruntMoveDirSouthWest;
-extern GruntDirectionCell g_gruntMoveDirWest;
-extern GruntDirectionCell g_gruntMoveDirNorthWest;
-extern GruntDirectionCell g_gruntMoveDirCenter;
 
 extern u32 g_gruntSpawnClock;
 
@@ -249,7 +230,10 @@ public:
 
     inline i32 GetScreenTileY() const;
     inline i32 GetScreenTileX() const;
-    virtual ~CGrunt() OVERRIDE;
+    RVA(0x0000f2f0, 0xc8)
+    virtual ~CGrunt() OVERRIDE {
+        OnObjectRemoved();
+    }
     virtual i32
     SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
         OVERRIDE;
@@ -333,6 +317,7 @@ public:
     void ResetToSeek();
     void SetAiAttackTarget(CGrunt* target);
     void ResetArrivalFlags();
+    void ResetToyMovement();
 
     i32 GetArrivalFlags() const {
         return m_arrivalFlags;
@@ -429,6 +414,7 @@ public:
 
     i32 SetToobWaterMode(b32 isWater);
 
+    void ClearWingz();
     i32 SetWingzEnabled(b32 enable);
 
     i32 CastSpell(i32 spellOverride);

@@ -17,9 +17,7 @@
 #include <Gruntz/HealthGlyph.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/PickupType.h>
-#include <Gruntz/SBI_GruntMachine.h>
 #include <Gruntz/SBI_ImageSetAni.h>
-#include <Gruntz/SBI_StatzTabGruntBar.h>
 #include <Gruntz/SbiConfig.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialCounter.h>
@@ -211,10 +209,4 @@ i32 CSBI_SideTab::SerializeFields(
     }
 
     return CStatusBarItem::SerializeFields(s, mode, typeId, payload) != 0 ? 1 : 0;
-}
-
-RVA_COMPGEN(0x001051d0, 0x1e, ??_GCSBI_SideTab@@UAEPAXI@Z)
-RVA(0x00105200, 0x55)
-CSBI_SideTab::~CSBI_SideTab() {
-    Reset();
 }

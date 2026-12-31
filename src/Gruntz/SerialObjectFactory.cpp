@@ -5,6 +5,7 @@
 #include <Gruntz/SerialObjectFactory.h>
 
 #include <DDrawMgr/DDrawSurfaceMgr.h>
+#include <Enums.h>
 #include <Gruntz/ActionArea.h>
 #include <Gruntz/AniCycle.h>
 #include <Gruntz/BehindCandy.h>
@@ -25,8 +26,10 @@
 #include <Gruntz/FrontCandy.h>
 #include <Gruntz/FrontCandyAni.h>
 #include <Gruntz/GameRegistry.h>
+#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntCreationPoint.h>
+#include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntHealthSprite.h>
 #include <Gruntz/GruntPowerupSprite.h>
 #include <Gruntz/GruntPuddle.h>
@@ -79,6 +82,31 @@
 #include <Io/GameSave.h>
 
 #include <string.h>
+
+DATA(0x00229930)
+i32 g_saveBuf[0x24];
+
+RVA(0x0000d170, 0x74)
+i32 SaveGame(CGruntzMgr* gameMgr, char* name) {
+    if (gameMgr == NULL) {
+        return 0;
+    }
+    if (name == NULL) {
+        return 0;
+    }
+    if (strlen(name) == 0) {
+        return 0;
+    }
+    g_serialCounter = 0;
+    memset(g_saveBuf, 0, sizeof(g_saveBuf));
+    g_saveBuf[0] = 1;
+    CGameWorld* world = gameMgr->World();
+    if (world == NULL) {
+        return 0;
+    }
+    return world->SaveSnapshot(&GameSerializationCallback, name, "Gruntz Save Game", LOGIC_UNSET)
+           != LOGIC_UNSET;
+}
 
 RVA(0x0000d210, 0x65)
 i32 RestoreGameFromFile(CGruntzMgr* mgr, char* path) {
@@ -340,44 +368,203 @@ i32 __cdecl GameSerializationCallback(
            != 0;
 }
 
-RVA_COMPGEN(0x0000f6b0, 0x6, ?GetTypeTag@CDoNothing@@UAE?AW4LogicTypeId@@XZ)
+RVA_COMPGEN(0x0000f2c0, 0x1e, ??_GCGrunt@@UAEPAXI@Z)
+RVA_COMPGEN(0x0000f400, 0x1b, ??0CGruntDirectionData@@QAE@XZ)
+RVA_COMPGEN(0x0000f430, 0x10, ??1CGruntDirectionData@@QAE@XZ)
+RVA_COMPGEN(0x0000f4e0, 0x1e, ??_GCAniCycle@@UAEPAXI@Z)
+RVA_COMPGEN(0x0000f510, 0x44, ??1CAniCycle@@UAE@XZ)
+RVA_COMPGEN(0x0000f610, 0x1e, ??_GCSingleFrameMessage@@UAEPAXI@Z)
+RVA_COMPGEN(0x0000f640, 0x44, ??1CSingleFrameMessage@@UAE@XZ)
 RVA_COMPGEN(0x0000f740, 0x1e, ??_GCDoNothing@@UAEPAXI@Z)
 RVA_COMPGEN(0x0000f770, 0x44, ??1CDoNothing@@UAE@XZ)
-RVA_COMPGEN(0x0000f7e0, 0x6, ?GetTypeTag@CDoNothingNormal@@UAE?AW4LogicTypeId@@XZ)
 RVA_COMPGEN(0x0000f870, 0x1e, ??_GCDoNothingNormal@@UAEPAXI@Z)
 RVA_COMPGEN(0x0000f8a0, 0x44, ??1CDoNothingNormal@@UAE@XZ)
-RVA_COMPGEN(0x0000fb70, 0x6, ?GetTypeTag@CBehindCandy@@UAE?AW4LogicTypeId@@XZ)
+RVA_COMPGEN(0x0000f9a0, 0x1e, ??_GCSimpleAnimation@@UAEPAXI@Z)
+RVA_COMPGEN(0x0000f9d0, 0x44, ??1CSimpleAnimation@@UAE@XZ)
+RVA_COMPGEN(0x0000fad0, 0x1e, ??_GCFrontCandy@@UAEPAXI@Z)
+RVA_COMPGEN(0x0000fb00, 0x44, ??1CFrontCandy@@UAE@XZ)
 RVA_COMPGEN(0x0000fc00, 0x1e, ??_GCBehindCandy@@UAEPAXI@Z)
 RVA_COMPGEN(0x0000fc30, 0x44, ??1CBehindCandy@@UAE@XZ)
-RVA_COMPGEN(0x0000fca0, 0x6, ?GetTypeTag@CEyeCandy@@UAE?AW4LogicTypeId@@XZ)
 RVA_COMPGEN(0x0000fd30, 0x1e, ??_GCEyeCandy@@UAEPAXI@Z)
 RVA_COMPGEN(0x0000fd60, 0x44, ??1CEyeCandy@@UAE@XZ)
+RVA_COMPGEN(0x0000fe60, 0x1e, ??_GCFrontCandyAni@@UAEPAXI@Z)
+RVA_COMPGEN(0x0000fe90, 0x44, ??1CFrontCandyAni@@UAE@XZ)
+RVA_COMPGEN(0x0000ff90, 0x1e, ??_GCEyeCandyAni@@UAEPAXI@Z)
+RVA_COMPGEN(0x0000ffc0, 0x44, ??1CEyeCandyAni@@UAE@XZ)
+RVA_COMPGEN(0x000100c0, 0x1e, ??_GCBehindCandyAni@@UAEPAXI@Z)
+RVA_COMPGEN(0x000100f0, 0x44, ??1CBehindCandyAni@@UAE@XZ)
+RVA_COMPGEN(0x00010180, 0x1e, ??_GCMenuSparkle@@UAEPAXI@Z)
+RVA_COMPGEN(0x000101b0, 0x44, ??1CMenuSparkle@@UAE@XZ)
+RVA_COMPGEN(0x000102b0, 0x1e, ??_GCWayPoint@@UAEPAXI@Z)
+RVA_COMPGEN(0x000102e0, 0x44, ??1CWayPoint@@UAE@XZ)
+RVA_COMPGEN(0x000103e0, 0x1e, ??_GCGuardPoint@@UAEPAXI@Z)
+RVA_COMPGEN(0x00010410, 0x44, ??1CGuardPoint@@UAE@XZ)
+RVA_COMPGEN(0x00010510, 0x1e, ??_GCSingleAnimation@@UAEPAXI@Z)
+RVA_COMPGEN(0x00010540, 0x44, ??1CSingleAnimation@@UAE@XZ)
+RVA_COMPGEN(0x00010640, 0x1e, ??_GCGruntStartingPoint@@UAEPAXI@Z)
+RVA_COMPGEN(0x00010670, 0x44, ??1CGruntStartingPoint@@UAE@XZ)
+RVA_COMPGEN(0x00010700, 0x1e, ??_GCGruntCreationPoint@@UAEPAXI@Z)
+RVA_COMPGEN(0x00010730, 0x44, ??1CGruntCreationPoint@@UAE@XZ)
+RVA_COMPGEN(0x000107c0, 0x1e, ??_GCWarlord@@UAEPAXI@Z)
+RVA_COMPGEN(0x000107f0, 0x55, ??1CWarlord@@UAE@XZ)
+RVA_COMPGEN(0x00010890, 0x1e, ??_GCExitTrigger@@UAEPAXI@Z)
+RVA_COMPGEN(0x000108c0, 0x44, ??1CExitTrigger@@UAE@XZ)
+RVA_COMPGEN(0x00010950, 0x1e, ??_GCWormhole@@UAEPAXI@Z)
+RVA_COMPGEN(0x00010980, 0x44, ??1CWormhole@@UAE@XZ)
+RVA_COMPGEN(0x00010a80, 0x1e, ??_GCSecretTeleporterTrigger@@UAEPAXI@Z)
+RVA_COMPGEN(0x00010ab0, 0x44, ??1CSecretTeleporterTrigger@@UAE@XZ)
 
-RVA_COMPGEN(0x00011160, 0x4b, ??0CTileTrigger@@QAE@XZ)
+RVA(0x00010b20, 0x4b)
+CSecretLevelTrigger::CSecretLevelTrigger() : CUserLogic(CUserLogic::INLINE_BASE) {}
+
+RVA_COMPGEN(0x00010c20, 0x1e, ??_GCSecretLevelTrigger@@UAEPAXI@Z)
+RVA_COMPGEN(0x00010c50, 0x44, ??1CSecretLevelTrigger@@UAE@XZ)
+RVA_COMPGEN(0x00010ce0, 0x1e, ??_GCGruntPuddle@@UAEPAXI@Z)
+RVA_COMPGEN(0x00010d10, 0x44, ??1CGruntPuddle@@UAE@XZ)
+RVA_COMPGEN(0x00010da0, 0x1e, ??_GCTeleporter@@UAEPAXI@Z)
+RVA_COMPGEN(0x00010dd0, 0x44, ??1CTeleporter@@UAE@XZ)
+RVA_COMPGEN(0x00010e60, 0x1e, ??_GCFortressFlag@@UAEPAXI@Z)
+RVA_COMPGEN(0x00010e90, 0x44, ??1CFortressFlag@@UAE@XZ)
+RVA_COMPGEN(0x00010f90, 0x1e, ??_GCWarpStonePad@@UAEPAXI@Z)
+RVA_COMPGEN(0x00010fc0, 0x44, ??1CWarpStonePad@@UAE@XZ)
+RVA_COMPGEN(0x000110c0, 0x1e, ??_GCTileTriggerSwitch@@UAEPAXI@Z)
+RVA_COMPGEN(0x000110f0, 0x44, ??1CTileTriggerSwitch@@UAE@XZ)
+
+RVA(0x00011160, 0x4b)
 CTileTrigger::CTileTrigger() : CUserLogic(CUserLogic::INLINE_BASE) {}
 
-RVA_COMPGEN(0x00011ef0, 0x4b, ??0CGruntHealthSprite@@QAE@XZ)
+RVA_COMPGEN(0x00011260, 0x1e, ??_GCTileTrigger@@UAEPAXI@Z)
+RVA_COMPGEN(0x00011290, 0x44, ??1CTileTrigger@@UAE@XZ)
+RVA_COMPGEN(0x00011390, 0x1e, ??_GCBrickz@@UAEPAXI@Z)
+RVA_COMPGEN(0x000113c0, 0x44, ??1CBrickz@@UAE@XZ)
+RVA_COMPGEN(0x00011450, 0x1e, ??_GCCheckpointTrigger@@UAEPAXI@Z)
+RVA_COMPGEN(0x00011480, 0x44, ??1CCheckpointTrigger@@UAE@XZ)
+RVA_COMPGEN(0x00011510, 0x1e, ??_GCTileSecretTrigger@@UAEPAXI@Z)
+RVA_COMPGEN(0x00011540, 0x44, ??1CTileSecretTrigger@@UAE@XZ)
+RVA_COMPGEN(0x000115d0, 0x1e, ??_GCGiantRock@@UAEPAXI@Z)
+RVA_COMPGEN(0x00011600, 0x44, ??1CGiantRock@@UAE@XZ)
+RVA_COMPGEN(0x00011690, 0x1e, ??_GCCoveredPowerup@@UAEPAXI@Z)
+RVA_COMPGEN(0x000116c0, 0x44, ??1CCoveredPowerup@@UAE@XZ)
+RVA_COMPGEN(0x000117c0, 0x1e, ??_GCTileTriggerTransition@@UAEPAXI@Z)
+RVA_COMPGEN(0x000117f0, 0x44, ??1CTileTriggerTransition@@UAE@XZ)
+RVA_COMPGEN(0x000118f0, 0x1e, ??_GCCursorSnapSprite@@UAEPAXI@Z)
+RVA_COMPGEN(0x00011920, 0x44, ??1CCursorSnapSprite@@UAE@XZ)
+RVA_COMPGEN(0x00011a20, 0x1e, ??_GCLevelTime@@UAEPAXI@Z)
+RVA_COMPGEN(0x00011a50, 0x44, ??1CLevelTime@@UAE@XZ)
+RVA_COMPGEN(0x00011b50, 0x1e, ??_GCStatusBarSprite@@UAEPAXI@Z)
+RVA_COMPGEN(0x00011b80, 0x44, ??1CStatusBarSprite@@UAE@XZ)
+RVA_COMPGEN(0x00011c10, 0x1e, ??_GCToyPeek@@UAEPAXI@Z)
+RVA_COMPGEN(0x00011c40, 0x44, ??1CToyPeek@@UAE@XZ)
+RVA_COMPGEN(0x00011cd0, 0x1e, ??_GCInGameIcon@@UAEPAXI@Z)
+RVA_COMPGEN(0x00011d00, 0x44, ??1CInGameIcon@@UAE@XZ)
+RVA_COMPGEN(0x00011d90, 0x1e, ??_GCInGameText@@UAEPAXI@Z)
+RVA_COMPGEN(0x00011dc0, 0x44, ??1CInGameText@@UAE@XZ)
+RVA_COMPGEN(0x00011e50, 0x1e, ??_GCGruntSelectedSprite@@UAEPAXI@Z)
+RVA_COMPGEN(0x00011e80, 0x44, ??1CGruntSelectedSprite@@UAE@XZ)
+
+RVA(0x00011ef0, 0x4b)
 CGruntHealthSprite::CGruntHealthSprite() : CUserLogic(CUserLogic::INLINE_BASE) {}
 
-RVA_COMPGEN(0x000126e0, 0x1fc, ??0CProjectile@@QAE@XZ)
+RVA_COMPGEN(0x00011f80, 0x1e, ??_GCGruntHealthSprite@@UAEPAXI@Z)
+RVA_COMPGEN(0x00011fb0, 0x44, ??1CGruntHealthSprite@@UAE@XZ)
+RVA_COMPGEN(0x00012040, 0x1e, ??_GCGruntStaminaSprite@@UAEPAXI@Z)
+RVA_COMPGEN(0x00012070, 0x44, ??1CGruntStaminaSprite@@UAE@XZ)
+RVA_COMPGEN(0x00012100, 0x1e, ??_GCGruntToyTimeSprite@@UAEPAXI@Z)
+RVA_COMPGEN(0x00012130, 0x44, ??1CGruntToyTimeSprite@@UAE@XZ)
+RVA_COMPGEN(0x000121c0, 0x1e, ??_GCGruntWingzTimeSprite@@UAEPAXI@Z)
+RVA_COMPGEN(0x000121f0, 0x44, ??1CGruntWingzTimeSprite@@UAE@XZ)
+RVA_COMPGEN(0x00012280, 0x1e, ??_GCGruntToySprite@@UAEPAXI@Z)
+RVA_COMPGEN(0x000122b0, 0x44, ??1CGruntToySprite@@UAE@XZ)
+RVA_COMPGEN(0x00012340, 0x1e, ??_GCGruntPowerupSprite@@UAEPAXI@Z)
+RVA_COMPGEN(0x00012370, 0x44, ??1CGruntPowerupSprite@@UAE@XZ)
+RVA_COMPGEN(0x00012400, 0x1e, ??_GCLightFx@@UAEPAXI@Z)
+RVA_COMPGEN(0x00012430, 0x44, ??1CLightFx@@UAE@XZ)
+RVA_COMPGEN(0x000124c0, 0x1e, ??_GCObjectDropper@@UAEPAXI@Z)
+RVA_COMPGEN(0x000124f0, 0x44, ??1CObjectDropper@@UAE@XZ)
+RVA_COMPGEN(0x00012580, 0x1e, ??_GCDroppedObject@@UAEPAXI@Z)
+RVA_COMPGEN(0x000125b0, 0x44, ??1CDroppedObject@@UAE@XZ)
+RVA_COMPGEN(0x00012640, 0x1e, ??_GCDroppedObjectShadow@@UAEPAXI@Z)
+RVA_COMPGEN(0x00012670, 0x44, ??1CDroppedObjectShadow@@UAE@XZ)
+
+RVA(0x000126e0, 0x1fc)
 CProjectile::CProjectile() : CMovingLogic(CMotionState::INLINE_BASE) {}
 
-RVA_COMPGEN(0x00013170, 0x7b, ??0CPathHazard@@QAE@XZ)
+RVA_COMPGEN(0x00012980, 0x1e, ??_GCProjectile@@UAEPAXI@Z)
+RVA_COMPGEN(0x000129d0, 0x1e, ??_GCBoomerang@@UAEPAXI@Z)
+RVA_COMPGEN(0x00012a00, 0x5, ??1CBoomerang@@UAE@XZ)
+RVA_COMPGEN(0x00012a40, 0x1e, ??_GCTimeBomb@@UAEPAXI@Z)
+RVA_COMPGEN(0x00012a70, 0x44, ??1CTimeBomb@@UAE@XZ)
+RVA_COMPGEN(0x00012b00, 0x1e, ??_GCStaticHazard@@UAEPAXI@Z)
+RVA_COMPGEN(0x00012b30, 0x44, ??1CStaticHazard@@UAE@XZ)
+RVA_COMPGEN(0x00012c30, 0x1e, ??_GCToobSpikez@@UAEPAXI@Z)
+RVA_COMPGEN(0x00012c60, 0x44, ??1CToobSpikez@@UAE@XZ)
+RVA_COMPGEN(0x00012d60, 0x1e, ??_GCParticlez@@UAEPAXI@Z)
+RVA_COMPGEN(0x00012d90, 0x44, ??1CParticlez@@UAE@XZ)
+RVA_COMPGEN(0x00012e90, 0x1e, ??_GCExplosion@@UAEPAXI@Z)
+RVA_COMPGEN(0x00012ec0, 0x44, ??1CExplosion@@UAE@XZ)
+RVA_COMPGEN(0x00012f50, 0x1e, ??_GCRollingBall@@UAEPAXI@Z)
+RVA_COMPGEN(0x00012f80, 0x44, ??1CRollingBall@@UAE@XZ)
+RVA_COMPGEN(0x00013010, 0x1e, ??_GCSpotLight@@UAEPAXI@Z)
+RVA_COMPGEN(0x00013040, 0x44, ??1CSpotLight@@UAE@XZ)
+RVA_COMPGEN(0x000130d0, 0x1e, ??_GCKitchenSlime@@UAEPAXI@Z)
+RVA_COMPGEN(0x00013100, 0x44, ??1CKitchenSlime@@UAE@XZ)
+
+RVA(0x00013170, 0x7b)
 CPathHazard::CPathHazard() : CUserLogic(CUserLogic::INLINE_BASE) {}
 
-RVA_COMPGEN(0x000133b0, 0x6, ?GetTypeTag@CUFO@@UAE?AW4LogicTypeId@@XZ)
+RVA_COMPGEN(0x00013250, 0x1e, ??_GCPathHazard@@UAEPAXI@Z)
+RVA_COMPGEN(0x00013280, 0x44, ??1CPathHazard@@UAE@XZ)
+RVA_COMPGEN(0x00013310, 0x1e, ??_GCRainCloud@@UAEPAXI@Z)
+RVA_COMPGEN(0x00013340, 0x44, ??1CRainCloud@@UAE@XZ)
 RVA_COMPGEN(0x000133d0, 0x1e, ??_GCUFO@@UAEPAXI@Z)
 RVA_COMPGEN(0x00013400, 0x44, ??1CUFO@@UAE@XZ)
 
-RVA_COMPGEN(0x000136d0, 0x184, ??0CMotionState@@QAE@XZ)
+RVA(0x00013470, 0x4b)
+CVoiceTrigger::CVoiceTrigger() : CUserLogic(CUserLogic::INLINE_BASE) {}
+
+RVA_COMPGEN(0x00013570, 0x1e, ??_GCVoiceTrigger@@UAEPAXI@Z)
+RVA_COMPGEN(0x000135a0, 0x44, ??1CVoiceTrigger@@UAE@XZ)
+
+DATA(0x00229a50)
+char g_syncErrMsgBuf[0x80];
+DATA(0x00229ad0)
+i32 g_serialCounter;
+
+GZ_ENUM_CONST_BEGIN(SerialSyncMarker)
+    SERIAL_SYNC_MARKER_BASE = 0x1234666
+GZ_ENUM_CONST_END(SerialSyncMarker)
+
+// @dead-code
+// Zero-ref: retail has no caller or address-taking reference.
+RVA(0x00013610, 0x8c)
+i32 SerializeSyncMarker(CFileMemBase* arc, i32 mode, const char* name, i32 line) {
+    SerialMode serialMode = static_cast<SerialMode>(mode);
+    if (serialMode == SERIAL_SAVE) {
+        i32 marker = g_serialCounter + SERIAL_SYNC_MARKER_BASE;
+        arc->Write(&marker, sizeof(marker));
+        return 1;
+    }
+    if (serialMode == SERIAL_LOAD) {
+        i32 readVal;
+        arc->Read(&readVal, sizeof(readVal));
+        if (readVal != g_serialCounter + SERIAL_SYNC_MARKER_BASE) {
+            wsprintfA(g_syncErrMsgBuf, "save/load out of sync at %s, %d", name, line);
+            g_gameReg->ShowModalMessage(g_syncErrMsgBuf);
+            return 0;
+        }
+    }
+    return 1;
+}
+
+RVA(0x000136d0, 0x184)
 CMotionState::CMotionState() {
     InitializeDefaults();
 }
 
-RVA_COMPGEN(0x000138d0, 0x4b, ??0CUserLogic@@QAE@XZ)
+RVA(0x000138d0, 0x4b)
 CUserLogic::CUserLogic() {}
 
-RVA_COMPGEN(0x00013940, 0x1e1, ??0CMovingLogic@@QAE@XZ)
+RVA(0x00013940, 0x1e1)
 CMovingLogic::CMovingLogic()
     : CUserLogic(CUserLogic::INLINE_BASE), m_motion(CMotionState::INLINE_BASE) {}
 
