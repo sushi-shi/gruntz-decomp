@@ -3,15 +3,21 @@
 
 #include <rva.h>
 
+#include <Enums.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
 
+GZ_ENUM_CONST_BEGIN(KitchenSlimeDirection)
+    KITCHENSLIME_CLOCKWISE = 0,
+    KITCHENSLIME_COUNTERCLOCKWISE = 1
+GZ_ENUM_CONST_END(KitchenSlimeDirection)
+
 class CKitchenSlime : public CUserLogic, public CWapX {
 public:
-    virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual b32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
     RVA(0x000130b0, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_KITCHENSLIME;
@@ -21,16 +27,10 @@ public:
     static void RegisterType();
     virtual void FireActivation(i32 id) OVERRIDE;
     i32 Tick();
-    i32 LoadSprites();
+    b32 StartNextTile();
     CKitchenSlime() {}
     CKitchenSlime(CGameObject* obj);
 
-    CGameObject* Level() {
-        return m_object;
-    }
-    CWwdSpriteObject* Anim() {
-        return m_wwdObject;
-    }
     double m_speed;
     double m_posX;
     double m_posY;

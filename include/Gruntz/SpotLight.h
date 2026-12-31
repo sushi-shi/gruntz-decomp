@@ -3,14 +3,24 @@
 
 #include <rva.h>
 
+#include <Enums.h>
 #include <Gruntz/DoubleVector.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
 
+GZ_ENUM_CONST_BEGIN(SpotLightScore)
+    SPOTLIGHT_OF_UFO = 1
+GZ_ENUM_CONST_END(SpotLightScore)
+
+GZ_ENUM_CONST_BEGIN(SpotLightDirection)
+    SPOTLIGHT_COUNTERCLOCKWISE = 0,
+    SPOTLIGHT_CLOCKWISE = 1
+GZ_ENUM_CONST_END(SpotLightDirection)
+
 class CSpotLight : public CUserLogic, public CWapX {
 public:
-    virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual b32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
 
     RVA(0x00012ff0, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
@@ -25,7 +35,7 @@ public:
 
     i32 Tick();
 
-    int Update();
+    i32 Update();
 
     double m_orbitAngularVelocity;
     DoubleVector2 m_position;
@@ -36,7 +46,7 @@ public:
 
     i32 m_targetPlayerIndex;
     i32 m_targetUnitIndex;
-    b32 m_storyMode;
+    b32 m_isQuestz;
 };
 
 #endif // GRUNTZ_CSPOTLIGHT_H

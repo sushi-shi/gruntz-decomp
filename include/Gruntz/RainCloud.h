@@ -9,7 +9,7 @@
 
 class CRainCloud : public CPathHazard {
 public:
-    virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual b32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
     RVA(0x000132f0, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_RAINCLOUD;
@@ -18,7 +18,7 @@ public:
     CRainCloud(CGameObject* obj);
 
     virtual i32 UpdateMovement() OVERRIDE;
-    virtual i32 OnGruntContact(i32 playerIndex, i32 unitIndex) OVERRIDE;
+    virtual b32 OnGruntContact(i32 playerIndex, i32 unitIndex) OVERRIDE;
 };
 
 #endif // GRUNTZ_CRAINCLOUD_H

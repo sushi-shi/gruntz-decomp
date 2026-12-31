@@ -37,7 +37,6 @@
 #include <Gruntz/MovingDeathTileId.h>
 #include <Gruntz/Particlez.h>
 #include <Gruntz/PathHazard.h>
-#include <Gruntz/PathHazardActReg.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/RainCloud.h>
 #include <Gruntz/ResolveNodeInline.h>
@@ -51,7 +50,6 @@
 #include <Gruntz/SoundCueRegistry.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/SpotLight.h>
-#include <Gruntz/SpotLightActReg.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/TileSnapMacros.h>
 #include <Gruntz/TriggerMgr.h>
@@ -138,19 +136,19 @@ CRollingBall::CRollingBall(CGameObject* obj)
         }
     }
 
-    i32 time = m_object->GetLogicRecord()->GetSpeed();
-    if (time == 0) {
-        time = g_buteMgr.GetDword("Hazardz", "RollingBallTimePerTile", 1000);
+    i32 timePerTile = m_object->GetLogicRecord()->GetSpeed();
+    if (timePerTile == 0) {
+        timePerTile = g_buteMgr.GetDword("Hazardz", "RollingBallTimePerTile", 1000);
     }
     if (g_gameReg->GetEasyMode() != false && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ
         && m_object->GetSmarts() != 1) {
-        time += 1000;
+        timePerTile += 1000;
     }
     m_explodeTiming.Start(m_object->GetPoints());
     m_target.Set(snapX, snapY);
     m_explodeLatch = false;
     m_fallLatch = false;
-    m_moveSpeed = 32.0 / static_cast<double>(static_cast<u32>(time));
+    m_moveSpeed = 32.0 / static_cast<double>(static_cast<u32>(timePerTile));
     CLEAR_OBJECT_AREA
     m_moveDelta = 0.0;
 }
@@ -393,9 +391,7 @@ i32 CRollingBall::Update() {
 
         i32 oldDirection = m_object->m_direction;
         if ((cellFlags & IDX(CELL_FLAG_ARROW)) != 0) {
-            switch (
-                LookupTileOriginCollisionDirect(g_gameReg->World()->GetLevel(), tileX, tileY)
-            ) {
+            switch (LookupTileOriginCollisionDirect(g_gameReg->World()->GetLevel(), tileX, tileY)) {
                 case TILEKIND_ARROW_UP_A:
                 case TILEKIND_ARROW_UP_B:
                     m_object->m_direction = IDX(CARDINAL_NORTH);
@@ -530,7 +526,7 @@ i32 CRollingBall::Update() {
 }
 
 RVA(0x000b0fe0, 0x1ab)
-i32 CRollingBall::SerializeDispatch(
+b32 CRollingBall::SerializeDispatch(
     CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
@@ -564,7 +560,7 @@ i32 CRollingBall::SerializeDispatch(
             ar->Read(&m_moveDelta, sizeof(m_moveDelta));
             break;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000b1200, 0x2cb)
@@ -572,50 +568,47 @@ CSpotLight::CSpotLight(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BA
     SET_ANIMATION_ACT("A");
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
 
-    DECLARE_SNAPPED_SCREEN_PIXEL_PAIR(m_object, ax, centerY)
-    m_orbitCenter.m_x = static_cast<double>(ax);
-    double cy = static_cast<double>(centerY);
-    m_orbitCenter.m_y = cy;
-    i32 nx;
+    DECLARE_SNAPPED_SCREEN_PIXEL_PAIR(m_object, pixelX, pixelY)
+    m_orbitCenter.m_x = pixelX;
+    double y = pixelY;
+    m_orbitCenter.m_y = y;
     if (m_object->GetSmarts() == 0) {
-        nx = ax - TILE_SIZE_PX;
+        pixelX -= TILE_SIZE_PX;
     } else {
-        nx = ax - m_object->GetSmarts() * TILE_SIZE_PX;
+        pixelX -= m_object->GetSmarts() << TILE_SHIFT_PX;
     }
-    SET_SCREEN_POS(m_object, nx, centerY);
-    double px = static_cast<double>(nx);
-    m_position.m_x = px;
-    m_position.m_y = cy;
-    CWwdSpriteObject* o = m_object;
-    o->SetSortKey(SORTKEY_ACTOR);
-    m_orbitOffset.m_x = m_orbitCenter.m_x - px;
-    m_orbitOffset.m_y = m_orbitCenter.m_y - cy;
+    SET_SCREEN_POS(m_object, pixelX, pixelY);
+    double x = pixelX;
+    m_position.m_x = x;
+    m_position.m_y = y;
+    m_object->SetSortKey(SORTKEY_ACTOR);
+    m_orbitOffset.m_x = m_orbitCenter.m_x - x;
+    m_orbitOffset.m_y = m_orbitCenter.m_y - y;
 
     if (m_object->GetDamage() == 0) {
         m_orbitAngularVelocity =
-            3.1415927 / static_cast<double>(g_buteMgr.GetDword("Hazardz", "SpotLightTime", 0xbb8));
+            3.1415927 / static_cast<double>(g_buteMgr.GetDword("Hazardz", "SpotLightTime", 3000));
     } else {
         m_orbitAngularVelocity =
             3.1415927 / static_cast<double>(static_cast<u32>(m_object->GetDamage()));
     }
-    if (m_object->m_direction == 1) {
-        m_orbitAngularVelocity = m_orbitAngularVelocity * -1.0;
+    if (m_object->m_direction == SPOTLIGHT_CLOCKWISE) {
+        m_orbitAngularVelocity *= -1.0;
     }
     if (m_object->GetPoints() == 1) {
         m_orbitAngle = 3.1415927;
     } else {
         m_orbitAngle = 0;
     }
-    CShadeTable* looked = g_gameReg->GetLightFxMgr()->GetShadeTable(m_object->GetPowerup());
-    CWwdSpriteObject* d = m_object;
-    d->SetDrawFill(SHADE_DST_BY_SRC_16, looked);
+    CShadeTable* fill = g_gameReg->GetLightFxMgr()->GetShadeTable(m_object->GetPowerup());
+    m_object->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
     m_orbitCenterObject = NULL;
     CLEAR_OBJECT_AREA
     m_targetPlayerIndex = -1;
     m_targetUnitIndex = -1;
-    m_storyMode = false;
+    m_isQuestz = false;
     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
-        m_storyMode = true;
+        m_isQuestz = true;
     }
 }
 
@@ -643,7 +636,7 @@ void RegisterSpotLightActions() {
 RVA(0x000b1af0, 0x318)
 i32 CSpotLight::Tick() {
     if (g_gameReg->GetEasyMode() == false || g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
-        CGrunt* tgt = g_gameReg->GetTriggerMgr()->FindGruntInArea(
+        CGrunt* grunt = g_gameReg->GetTriggerMgr()->FindGruntInArea(
             m_object->m_screenX,
             m_object->m_screenY,
             &m_object->m_area,
@@ -651,24 +644,24 @@ i32 CSpotLight::Tick() {
             &m_targetUnitIndex,
             NULL
         );
-        if (tgt != NULL && tgt->GetPowerupType() != GRUNT_INVULNERABLE
-            && !(m_storyMode != false && m_targetPlayerIndex != 0)) {
+        if (grunt != NULL && grunt->GetPowerupType() != GRUNT_INVULNERABLE
+            && (m_isQuestz == false || m_targetPlayerIndex == 0)) {
             SET_ANIMATION_ACT("B");
             SET_SCREEN_POS(
                 m_object,
-                tgt->GetSpriteObject()->m_screenX,
-                tgt->GetSpriteObject()->m_screenY
+                grunt->GetSpriteObject()->m_screenX,
+                grunt->GetSpriteObject()->m_screenY
             );
-            if (m_object->GetScore() == 1) {
+            if (m_object->GetScore() == SPOTLIGHT_OF_UFO) {
                 g_gameReg->GetTriggerMgr()
                     ->StartUnitDeath(m_targetPlayerIndex, m_targetUnitIndex, DEATH_MELT, -1);
-                i32 laser = GetRandomNumber() % 2 + 1;
+                i32 laser = WapRand(2);
                 CString name;
                 name.Format("LEVEL_UFOHAZARDLASER%d", laser);
                 PlayRegistryCueIfElapsed(g_gameReg->World()->SoundRegistry(), name);
                 return 0;
             } else {
-                tgt->SnapToLastTile(1);
+                grunt->SnapToLastTile(1);
                 g_gameReg->GetTriggerMgr()
                     ->StartUnitDeath(m_targetPlayerIndex, m_targetUnitIndex, DEATH_KAROKE, -1);
                 return 0;
@@ -676,51 +669,51 @@ i32 CSpotLight::Tick() {
         }
     }
 
+    double angleStep = g_frameDelta * m_orbitAngularVelocity;
     double s = sin(m_orbitAngle);
     double c = cos(m_orbitAngle);
-    double ox = m_orbitOffset.m_x;
-    double oy = -m_orbitOffset.m_y;
-    double dAngle = static_cast<double>(g_frameDelta) * m_orbitAngularVelocity;
-    CWwdSpriteObject* mv = m_orbitCenterObject;
-    double rotatedX = ox * c + oy * s;
-    double rotatedY = ox * s - oy * c;
-    m_position.Init(rotatedX, rotatedY);
-    if (mv != NULL) {
-        VEC2_SET(
-            m_orbitCenter,
-            static_cast<double>(mv->m_screenX),
-            static_cast<double>(mv->m_screenY)
-        );
+    double offsetX = m_orbitOffset.m_x;
+    double offsetY = -m_orbitOffset.m_y;
+    double x = offsetY * s - offsetX * c;
+    double y = offsetX * s + offsetY * c;
+    m_position.m_x = x;
+    m_position.m_y = y;
+    if (m_orbitCenterObject != NULL) {
+        m_orbitCenter.m_x = m_orbitCenterObject->m_screenX;
+        m_orbitCenter.m_y = m_orbitCenterObject->m_screenY;
     }
-    m_position.m_x = m_orbitCenter.m_x + rotatedX;
-    m_position.m_y = m_orbitCenter.m_y + rotatedY;
-    m_orbitAngle = dAngle + m_orbitAngle;
-    SET_SCREEN_POS(m_object, static_cast<i32>(m_position.m_x), static_cast<i32>(m_position.m_y));
+    m_position.m_x += m_orbitCenter.m_x;
+    m_position.m_y += m_orbitCenter.m_y;
+    m_orbitAngle += angleStep;
+
+    i32 screenX = static_cast<i32>(m_position.m_x);
+    m_object->m_screenX = screenX;
+    i32 screenY = static_cast<i32>(m_position.m_y);
+    m_object->m_screenY = screenY;
     return 0;
 }
 
 RVA(0x000b1ee0, 0x11d)
-int CSpotLight::Update() {
-    if (m_object->m_score == 1) {
+i32 CSpotLight::Update() {
+    if (m_object->GetScore() == SPOTLIGHT_OF_UFO) {
         double c = cos(m_orbitAngle);
         double s = sin(m_orbitAngle);
-        double ox = m_orbitOffset.m_x;
-        double oy = -m_orbitOffset.m_y;
-
-        double dAngle = static_cast<double>(g_frameDelta) * m_orbitAngularVelocity;
-        CWwdSpriteObject* focus = m_orbitCenterObject;
-        VEC2_SET(m_position, oy * s - ox * c, ox * s + oy * c);
-        if (focus) {
-            VEC2_SET(
-                m_orbitCenter,
-                static_cast<double>(focus->m_screenX),
-                static_cast<double>(focus->m_screenY)
-            );
+        double offsetX = m_orbitOffset.m_x;
+        double offsetY = -m_orbitOffset.m_y;
+        double angleStep = g_frameDelta * m_orbitAngularVelocity;
+        double y = offsetX * s + offsetY * c;
+        double x = offsetY * s - offsetX * c;
+        m_position.m_x = x;
+        m_position.m_y = y;
+        if (m_orbitCenterObject != NULL) {
+            m_orbitCenter.m_x = m_orbitCenterObject->m_screenX;
+            m_orbitCenter.m_y = m_orbitCenterObject->m_screenY;
         }
-        m_position.Init(m_orbitCenter.m_x + m_position.m_x, m_orbitCenter.m_y + m_position.m_y);
-        m_orbitAngle = dAngle + m_orbitAngle;
+        m_position.m_x = m_orbitCenter.m_x + x;
+        m_position.m_y = m_orbitCenter.m_y + y;
+        m_orbitAngle += angleStep;
     }
-    if (g_gameReg->m_triggerMgr->UnitAt(m_targetPlayerIndex, m_targetUnitIndex) == NULL) {
+    if (g_gameReg->GetTriggerMgr()->UnitAt(m_targetPlayerIndex, m_targetUnitIndex) == NULL) {
         SET_ANIMATION_ACT("A");
     }
     return 0;
@@ -728,77 +721,68 @@ int CSpotLight::Update() {
 
 // @early-stop
 RVA(0x000b2050, 0x295)
-i32 CSpotLight::SerializeDispatch(
+b32 CSpotLight::SerializeDispatch(
     CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
     CGameObject* object
 ) {
-    SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_FROM_OR_RETURN(
-        ar,
-        static_cast<CFileMemBase*>(ar),
-        mode,
-        typeId,
-        object
-    )
+    SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     CGruntzMgr* reg = g_gameReg;
     CGameWorld* world = reg->World();
-    CFileMemBase* s = static_cast<CFileMemBase*>(ar);
     switch (mode) {
         case SERIAL_SAVE:
-            s->Write(&m_orbitAngularVelocity, sizeof(m_orbitAngularVelocity));
-            s->Write(&m_position.m_x, sizeof(m_position.m_x));
-            s->Write(&m_position.m_y, sizeof(m_position.m_y));
-            s->Write(&m_orbitCenter.m_x, sizeof(m_orbitCenter.m_x));
-            s->Write(&m_orbitCenter.m_y, sizeof(m_orbitCenter.m_y));
-            s->Write(&m_orbitOffset.m_x, sizeof(m_orbitOffset.m_x));
-            s->Write(&m_orbitOffset.m_y, sizeof(m_orbitOffset.m_y));
-            s->Write(&m_orbitAngle, sizeof(m_orbitAngle));
+            ar->Write(&m_orbitAngularVelocity, sizeof(m_orbitAngularVelocity));
+            ar->Write(&m_position.m_x, sizeof(m_position.m_x));
+            ar->Write(&m_position.m_y, sizeof(m_position.m_y));
+            ar->Write(&m_orbitCenter.m_x, sizeof(m_orbitCenter.m_x));
+            ar->Write(&m_orbitCenter.m_y, sizeof(m_orbitCenter.m_y));
+            ar->Write(&m_orbitOffset.m_x, sizeof(m_orbitOffset.m_x));
+            ar->Write(&m_orbitOffset.m_y, sizeof(m_orbitOffset.m_y));
+            ar->Write(&m_orbitAngle, sizeof(m_orbitAngle));
             g_serialCounter++;
             {
                 i32 id = 0;
                 if (m_orbitCenterObject != NULL) {
                     id = m_orbitCenterObject->GetObjectId();
                 }
-                s->Write(&id, sizeof(id));
+                ar->Write(&id, sizeof(id));
             }
-            s->Write(&m_targetPlayerIndex, sizeof(m_targetPlayerIndex));
-            s->Write(&m_targetUnitIndex, sizeof(m_targetUnitIndex));
-            s->Write(&m_storyMode, sizeof(m_storyMode));
+            ar->Write(&m_targetPlayerIndex, sizeof(m_targetPlayerIndex));
+            ar->Write(&m_targetUnitIndex, sizeof(m_targetUnitIndex));
+            ar->Write(&m_isQuestz, sizeof(m_isQuestz));
             break;
         case SERIAL_LOAD:
-            s->Read(&m_orbitAngularVelocity, sizeof(m_orbitAngularVelocity));
-            s->Read(&m_position.m_x, sizeof(m_position.m_x));
-            s->Read(&m_position.m_y, sizeof(m_position.m_y));
-            s->Read(&m_orbitCenter.m_x, sizeof(m_orbitCenter.m_x));
-            s->Read(&m_orbitCenter.m_y, sizeof(m_orbitCenter.m_y));
-            s->Read(&m_orbitOffset.m_x, sizeof(m_orbitOffset.m_x));
-            s->Read(&m_orbitOffset.m_y, sizeof(m_orbitOffset.m_y));
-            s->Read(&m_orbitAngle, sizeof(m_orbitAngle));
+            ar->Read(&m_orbitAngularVelocity, sizeof(m_orbitAngularVelocity));
+            ar->Read(&m_position.m_x, sizeof(m_position.m_x));
+            ar->Read(&m_position.m_y, sizeof(m_position.m_y));
+            ar->Read(&m_orbitCenter.m_x, sizeof(m_orbitCenter.m_x));
+            ar->Read(&m_orbitCenter.m_y, sizeof(m_orbitCenter.m_y));
+            ar->Read(&m_orbitOffset.m_x, sizeof(m_orbitOffset.m_x));
+            ar->Read(&m_orbitOffset.m_y, sizeof(m_orbitOffset.m_y));
+            ar->Read(&m_orbitAngle, sizeof(m_orbitAngle));
             g_serialCounter++;
             {
                 i32 id;
-                s->Read(&id, sizeof(id));
+                ar->Read(&id, sizeof(id));
                 m_orbitCenterObject =
                     LookupSpriteObjectById(world->ChildGroup()->m_registeredGameObjectsById, id);
                 if (m_orbitCenterObject == NULL && id != 0) {
-                    return 0;
+                    return false;
                 }
             }
-            s->Read(&m_targetPlayerIndex, sizeof(m_targetPlayerIndex));
-            s->Read(&m_targetUnitIndex, sizeof(m_targetUnitIndex));
-            s->Read(&m_storyMode, sizeof(m_storyMode));
+            ar->Read(&m_targetPlayerIndex, sizeof(m_targetPlayerIndex));
+            ar->Read(&m_targetUnitIndex, sizeof(m_targetUnitIndex));
+            ar->Read(&m_isQuestz, sizeof(m_isQuestz));
             break;
         case SERIAL_POSTLOAD: {
             CWwdSpriteObject* o = m_object;
             CShadeTable* fill = reg->GetLightFxMgr()->GetShadeTable(o->GetPowerup());
-            o->m_hasShadeOverride = true;
-            o->m_shadeTable = fill;
-            o->m_shadeMode = SHADE_DST_BY_SRC_16;
+            o->SetDrawFillReversed(SHADE_DST_BY_SRC_16, fill);
             break;
         }
     }
-    return 1;
+    return true;
 }
 
 DATA(0x0021aea8)
@@ -811,8 +795,7 @@ CKitchenSlime::CKitchenSlime(CGameObject* obj)
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
 
     SNAP_OBJECT_TO_TILE_CENTER_DOUBLE_POS(m_object, snapX, snapY, m_posX, m_posY)
-    CWwdSpriteObject* o = m_object;
-    o->SetSortKey(SORTKEY_KITCHEN_SLIME);
+    m_object->SetSortKey(SORTKEY_KITCHEN_SLIME);
     m_tilePosition.m_y = snapY;
     m_tilePosition.m_x = snapX;
 
@@ -824,17 +807,17 @@ CKitchenSlime::CKitchenSlime(CGameObject* obj)
     }
     m_object->m_extent.left = min(m_object->m_screenX, m_object->m_speedX);
 
-    i32 exRight = m_object->m_speedX;
-    exRight = max(m_object->m_screenX, exRight);
-    m_object->m_extent.right = exRight;
-    i32 exTop = m_object->m_speedY;
-    exTop = min(m_object->m_screenY, exTop);
-    m_object->m_extent.top = exTop;
-    i32 exBottom = m_object->m_speedY;
-    exBottom = max(m_object->m_screenY, exBottom);
-    m_object->m_extent.bottom = exBottom;
+    i32 right = m_object->m_speedX;
+    right = max(m_object->m_screenX, right);
+    m_object->m_extent.right = right;
+    i32 top = m_object->m_speedY;
+    top = min(m_object->m_screenY, top);
+    m_object->m_extent.top = top;
+    i32 bottom = m_object->m_speedY;
+    bottom = max(m_object->m_screenY, bottom);
+    m_object->m_extent.bottom = bottom;
 
-    CImageSet* frameSet = Anim()->GetImageSet();
+    CImageSet* frameSet = m_wwdObject->GetImageSet();
     if (frameSet != NULL) {
         CString name;
         name = frameSet->GetName();
@@ -850,7 +833,7 @@ CKitchenSlime::CKitchenSlime(CGameObject* obj)
     }
 
     m_stepMag = 0.0;
-    if (LoadSprites() == 0) {
+    if (StartNextTile() == false) {
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
     }
     SET_ANIMATION_ACT("A");
@@ -866,8 +849,8 @@ template<> DATA(0x00246228)
 CActReg CActRegPool<CKitchenSlime>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000b2940, 0x102)
-void CKitchenSlime::FireActivation(i32 coord) {
-    DispatchRegisteredAct(this, coord);
+void CKitchenSlime::FireActivation(i32 id) {
+    DispatchRegisteredAct(this, id);
 }
 
 RVA(0x000b2aa0, 0x18d)
@@ -882,27 +865,23 @@ RVA(0x000b2ca0, 0x29c)
 i32 CKitchenSlime::Tick() {
     m_wwdObject->GetAnimationCursor().Advance(static_cast<i32>(g_engineFrameDelta));
 
-    CGruntzMgr* reg = g_gameReg;
-    if (reg->GetEasyMode() == false || reg->GetGameMode() != GAMEMODE_QUESTZ) {
-        CGameObject* lvl = Level();
-        i32 playerIndex, unitIndex;
-        CGrunt* ent = static_cast<CGrunt*>(reg->GetTriggerMgr()->FindGruntInArea(
-            lvl->m_screenX,
-            lvl->m_screenY,
-            &lvl->m_area,
+    if (g_gameReg->GetEasyMode() == false || g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
+        i32 playerIndex;
+        i32 unitIndex;
+        CGrunt* grunt = g_gameReg->GetTriggerMgr()->FindGruntInArea(
+            m_object->m_screenX,
+            m_object->m_screenY,
+            &m_object->m_area,
             &playerIndex,
             &unitIndex,
-            static_cast<RECT*>(0)
-        ));
-        if (ent && ent->GetPowerupType() != GRUNT_INVULNERABLE) {
-            (static_cast<CTriggerMgr*>(g_gameReg->GetTriggerMgr()))
-                ->StartUnitDeath(playerIndex, unitIndex, DEATH_MELT, -1);
+            NULL
+        );
+        if (grunt != NULL && grunt->GetPowerupType() != GRUNT_INVULNERABLE) {
+            g_gameReg->GetTriggerMgr()->StartUnitDeath(playerIndex, unitIndex, DEATH_MELT, -1);
         }
     }
 
-    CGameObject* lvl = Level();
-    if (lvl->m_screenX == m_tilePosition.m_x && lvl->m_screenY == m_tilePosition.m_y
-        && LoadSprites() == 0) {
+    if (IsObjectAt(m_object, m_tilePosition) && StartNextTile() == false) {
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         return 0;
     }
@@ -912,16 +891,13 @@ i32 CKitchenSlime::Tick() {
     i32 newX;
     if (m_dirX > 0.0) {
         newX = static_cast<i32>(floor(m_posX += step));
-        i32 tx = m_tilePosition.m_x;
-        m_stepMag = fabs(m_posX - static_cast<double>(tx));
-
-        CLAMP_UPPER_INPLACE(newX, tx);
+        m_stepMag = fabs(m_posX - m_tilePosition.m_x);
+        CLAMP_UPPER_INPLACE(newX, m_tilePosition.m_x);
     } else if (m_dirX < 0.0) {
         newX = static_cast<i32>(ceil(m_posX -= step));
-        i32 tx = m_tilePosition.m_x;
-        m_stepMag = fabs(m_posX - static_cast<double>(tx));
-        if (newX < tx) {
-            newX = tx;
+        m_stepMag = fabs(m_posX - m_tilePosition.m_x);
+        if (newX < m_tilePosition.m_x) {
+            newX = m_tilePosition.m_x;
         }
     } else {
         newX = static_cast<i32>(floor(m_posX));
@@ -930,177 +906,169 @@ i32 CKitchenSlime::Tick() {
     i32 newY;
     if (m_dirY > 0.0) {
         newY = static_cast<i32>(floor(m_posY += step));
-        i32 ty = m_tilePosition.m_y;
-        m_stepMag = fabs(m_posY - static_cast<double>(ty));
-        CLAMP_UPPER_INPLACE(newY, ty);
+        m_stepMag = fabs(m_posY - m_tilePosition.m_y);
+        CLAMP_UPPER_INPLACE(newY, m_tilePosition.m_y);
     } else if (m_dirY < 0.0) {
         newY = static_cast<i32>(ceil(m_posY -= step));
-        i32 ty = m_tilePosition.m_y;
-        m_stepMag = fabs(m_posY - static_cast<double>(ty));
-        if (newY < ty) {
-            newY = ty;
+        m_stepMag = fabs(m_posY - m_tilePosition.m_y);
+        if (newY < m_tilePosition.m_y) {
+            newY = m_tilePosition.m_y;
         }
     } else {
         newY = static_cast<i32>(floor(m_posY));
     }
 
-    SET_SCREEN_POS(Level(), newX, newY);
+    SET_SCREEN_POS(m_object, newX, newY);
     return 0;
 }
 
 RVA(0x000b2ff0, 0x11b)
-i32 CKitchenSlime::SerializeDispatch(
+b32 CKitchenSlime::SerializeDispatch(
     CFileMemBase* stream,
     SerialMode mode,
     LogicTypeId typeId,
     CGameObject* object
 ) {
-    CFileMemBase* s = stream;
-
-    if (mode != SERIAL_SAVE) {
-        if (mode == SERIAL_LOAD) {
-            s->Read(&m_speed, sizeof(m_speed));
-            s->Read(&m_posX, sizeof(m_posX));
-            s->Read(&m_posY, sizeof(m_posY));
-            s->Read(&m_dirX, sizeof(m_dirX));
-            s->Read(&m_dirY, sizeof(m_dirY));
-            s->Read(&m_tilePosition, sizeof(m_tilePosition));
-            s->Read(&m_stepMag, sizeof(m_stepMag));
-        }
-    } else {
-        s->Write(&m_speed, sizeof(m_speed));
-        s->Write(&m_posX, sizeof(m_posX));
-        s->Write(&m_posY, sizeof(m_posY));
-        s->Write(&m_dirX, sizeof(m_dirX));
-        s->Write(&m_dirY, sizeof(m_dirY));
-        s->Write(&m_tilePosition, sizeof(m_tilePosition));
-        s->Write(&m_stepMag, sizeof(m_stepMag));
+    switch (mode) {
+        case SERIAL_SAVE:
+            stream->Write(&m_speed, sizeof(m_speed));
+            stream->Write(&m_posX, sizeof(m_posX));
+            stream->Write(&m_posY, sizeof(m_posY));
+            stream->Write(&m_dirX, sizeof(m_dirX));
+            stream->Write(&m_dirY, sizeof(m_dirY));
+            stream->Write(&m_tilePosition, sizeof(m_tilePosition));
+            stream->Write(&m_stepMag, sizeof(m_stepMag));
+            break;
+        case SERIAL_LOAD:
+            stream->Read(&m_speed, sizeof(m_speed));
+            stream->Read(&m_posX, sizeof(m_posX));
+            stream->Read(&m_posY, sizeof(m_posY));
+            stream->Read(&m_dirX, sizeof(m_dirX));
+            stream->Read(&m_dirY, sizeof(m_dirY));
+            stream->Read(&m_tilePosition, sizeof(m_tilePosition));
+            stream->Read(&m_stepMag, sizeof(m_stepMag));
+            break;
     }
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(stream, mode, typeId, object)
 }
 
 // @early-stop
 RVA(0x000b3160, 0x35c)
-i32 CKitchenSlime::LoadSprites() {
-    i32 savedDir = Level()->GetSmarts();
+b32 CKitchenSlime::StartNextTile() {
+    i32 oldDirection = m_object->GetSmarts();
 
     Coord tile;
     b32 found = false;
-    i32 i = 0;
+    i32 turns = 0;
     while (found == false) {
-        CGameObject* lvl = Level();
-        i32 sw = lvl->GetSmarts();
-        switch (static_cast<CardinalDir>(sw)) {
+        switch (static_cast<CardinalDir>(m_object->GetSmarts())) {
             case CARDINAL_NORTH: {
                 Coord step;
-                step.Set(m_tilePosition.m_x, m_tilePosition.m_y - 0x20);
+                step.Set(m_tilePosition.m_x, m_tilePosition.m_y - TILE_SIZE_PX);
                 tile = step;
                 break;
             }
             case CARDINAL_EAST: {
                 Coord step;
-                step.Set(m_tilePosition.m_x + 0x20, m_tilePosition.m_y);
+                step.Set(m_tilePosition.m_x + TILE_SIZE_PX, m_tilePosition.m_y);
                 tile = step;
                 break;
             }
             case CARDINAL_SOUTH: {
                 Coord step;
-                step.Set(m_tilePosition.m_x, m_tilePosition.m_y + 0x20);
+                step.Set(m_tilePosition.m_x, m_tilePosition.m_y + TILE_SIZE_PX);
                 tile = step;
                 break;
             }
             case CARDINAL_WEST: {
                 Coord step;
-                step.Set(m_tilePosition.m_x - 0x20, m_tilePosition.m_y);
+                step.Set(m_tilePosition.m_x - TILE_SIZE_PX, m_tilePosition.m_y);
                 tile = step;
                 break;
             }
         }
 
-        i32 gx = tile.m_x >> TILE_SHIFT_PX;
-        i32 gy = tile.m_y >> TILE_SHIFT_PX;
-        CMapMgr* map = g_gameReg->GetTileGrid();
-        i32 tileFlags = map->CellFlagsAt(gx, gy);
+        i32 tileX = tile.m_x >> TILE_SHIFT_PX;
+        i32 tileY = tile.m_y >> TILE_SHIFT_PX;
+        i32 cellFlags = g_gameReg->GetTileGrid()->CellFlagsAt(tileX, tileY);
 
-        if (tile.m_y >= lvl->m_extent.top && tile.m_x <= lvl->m_extent.right
-            && tile.m_y <= lvl->m_extent.bottom && tile.m_x >= lvl->m_extent.left
-            && !(tileFlags & BRICKZ_BLOCKED_MASK) && !(tileFlags & IDX(CELL_FLAG_SPECIAL))) {
+        if (tile.m_y >= m_object->m_extent.top && tile.m_x <= m_object->m_extent.right
+            && tile.m_y <= m_object->m_extent.bottom && tile.m_x >= m_object->m_extent.left
+            && !(cellFlags & BRICKZ_BLOCKED_MASK) && !(cellFlags & IDX(CELL_FLAG_SPECIAL))) {
             found = true;
         } else {
-            if (++i > 4) {
-                return 0;
+            if (++turns > IDX(CARDINAL_COUNT)) {
+                return false;
             }
 
-            if (lvl->m_direction == 1) {
-                lvl->SetSmarts(sw - 1);
-                if (Level()->GetSmarts() <= 0) {
-                    Level()->SetSmarts(4);
+            if (m_object->m_direction == KITCHENSLIME_COUNTERCLOCKWISE) {
+                m_object->SetSmarts(m_object->GetSmarts() - 1);
+                if (m_object->GetSmarts() <= 0) {
+                    m_object->SetSmarts(IDX(CARDINAL_LAST));
                 }
             } else {
-                lvl->SetSmarts(lvl->GetSmarts() + 1);
-                if (Level()->GetSmarts() > 4) {
-                    Level()->SetSmarts(1);
+                m_object->SetSmarts(m_object->GetSmarts() + 1);
+                if (m_object->GetSmarts() > IDX(CARDINAL_LAST)) {
+                    m_object->SetSmarts(IDX(CARDINAL_FIRST));
                 }
             }
         }
     }
 
-    m_posX = 0;
-    m_posY = 0;
-    b32 changed = (Level()->GetSmarts() != savedDir);
-    switch (static_cast<CardinalDir>(Level()->GetSmarts())) {
+    m_posX = 0.0;
+    m_posY = 0.0;
+    b32 changed = m_object->GetSmarts() != oldDirection;
+    switch (static_cast<CardinalDir>(m_object->GetSmarts())) {
         case CARDINAL_NORTH:
             m_dirX = 0.0;
             m_dirY = -1.0;
             m_posY = -m_stepMag;
-            if (changed) {
-                Anim()->SetImageSetByName("LEVEL_KITCHENSLIME_NORTH");
+            if (changed != false) {
+                m_wwdObject->SetImageSetByName("LEVEL_KITCHENSLIME_NORTH");
             }
             break;
         case CARDINAL_EAST:
             m_dirX = 1.0;
             m_dirY = 0.0;
             m_posX = m_stepMag;
-            if (changed) {
-                Anim()->SetImageSetByName("LEVEL_KITCHENSLIME_EAST");
+            if (changed != false) {
+                m_wwdObject->SetImageSetByName("LEVEL_KITCHENSLIME_EAST");
             }
             break;
         case CARDINAL_SOUTH:
             m_dirX = 0.0;
             m_dirY = 1.0;
             m_posY = m_stepMag;
-            if (changed) {
-                Anim()->SetImageSetByName("LEVEL_KITCHENSLIME_SOUTH");
+            if (changed != false) {
+                m_wwdObject->SetImageSetByName("LEVEL_KITCHENSLIME_SOUTH");
             }
             break;
         case CARDINAL_WEST:
             m_dirX = -1.0;
             m_dirY = 0.0;
             m_posX = -m_stepMag;
-            if (changed) {
-                Anim()->SetImageSetByName("LEVEL_KITCHENSLIME_WEST");
+            if (changed != false) {
+                m_wwdObject->SetImageSetByName("LEVEL_KITCHENSLIME_WEST");
             }
             break;
     }
 
-    m_posX = static_cast<double>(Level()->m_screenX) + m_posX;
-    m_posY = static_cast<double>(Level()->m_screenY) + m_posY;
+    m_posX += m_object->m_screenX;
+    m_posY += m_object->m_screenY;
 
-    u32 time;
-    if (Level()->GetLogicRecord()->GetSpeed() != 0) {
-        time = Level()->GetLogicRecord()->GetSpeed();
-    } else {
-        time = g_buteMgr.GetDword("Hazardz", "KitchenSlimeTimePerTile", 1000);
+    u32 timePerTile = m_object->GetLogicRecord()->GetSpeed();
+    if (timePerTile == 0) {
+        timePerTile = g_buteMgr.GetDword("Hazardz", "KitchenSlimeTimePerTile", 1000);
     }
 
     m_tilePosition = tile;
-    m_speed = 32.0 / static_cast<double>(time);
+    m_speed = 32.0 / static_cast<double>(timePerTile);
 
     if (changed != false) {
-        Anim()->SetImageFrame(1);
+        m_wwdObject->SetImageFrame(1);
     }
     m_stepMag = 0.0;
-    return 1;
+    return true;
 }
 
 // @early-stop
@@ -1110,8 +1078,7 @@ CPathHazard::CPathHazard(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
 
     SNAP_OBJECT_TO_TILE_CENTER_DOUBLE_POS(m_object, snapX, snapY, m_posX, m_posY)
-    CWwdSpriteObject* h = m_object;
-    h->SetSortKey(SORTKEY_ACTOR);
+    m_object->SetSortKey(SORTKEY_ACTOR);
 
     m_waypoints[0].m_x = m_object->m_screenX;
     m_waypoints[0].m_y = m_object->m_screenY;
@@ -1150,10 +1117,7 @@ CPathHazard::CPathHazard(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_
 
     i32 i = 1;
     b32 found = false;
-    while (i < 13) {
-        if (found != false) {
-            break;
-        }
+    while (i < PATHHAZARD_WAYPOINT_COUNT && found == false) {
         if (m_waypoints[i].m_x == TILE_HALF_PX && m_waypoints[i].m_y == TILE_HALF_PX) {
             found = true;
         } else {
@@ -1168,7 +1132,7 @@ CPathHazard::CPathHazard(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_
         record->SetSpeed(g_buteMgr.GetDword("Hazardz", "PathHazardTimePerTile", 1000));
     }
 
-    if (StartWaypointMovement() == 0) {
+    if (StartWaypointMovement() == false) {
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
     } else {
         SET_ANIMATION_ACT("A");
@@ -1198,63 +1162,80 @@ void RegisterPathHazardActions() {
     CActRegPool<CPathHazard>::s_table[id2] = static_cast<CActHandler>(&CPathHazard::HandlePauseAct);
 }
 
-RVA(0x000b4020, 0x26c)
-i32 CPathHazard::UpdateMovement() {
-    m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
-
-    CWwdSpriteObject* obj = m_object;
-
+inline b32 CPathHazard::CheckGruntContact() {
+    CWwdSpriteObject* object = m_object;
     RECT rect;
-    rect.left = obj->m_screenX - obj->GetFrameImage()->GetAnchorX() + 7;
-    rect.right = obj->GetFrameImage()->GetAnchorX() + obj->m_screenX - 7;
-    rect.top = obj->m_screenY - obj->GetFrameImage()->GetAnchorY() + 7;
-    rect.bottom = obj->GetFrameImage()->GetAnchorY() + obj->m_screenY - 7;
+    rect.left = object->m_screenX - object->GetFrameImage()->GetAnchorX() + HAZARD_CONTACT_INSET_PX;
+    rect.right =
+        object->GetFrameImage()->GetAnchorX() + object->m_screenX - HAZARD_CONTACT_INSET_PX;
+    rect.top = object->m_screenY - object->GetFrameImage()->GetAnchorY() + HAZARD_CONTACT_INSET_PX;
+    rect.bottom =
+        object->GetFrameImage()->GetAnchorY() + object->m_screenY - HAZARD_CONTACT_INSET_PX;
 
     CGruntzMgr* reg = g_gameReg;
     if (reg->GetEasyMode() == false || reg->GetGameMode() != GAMEMODE_QUESTZ) {
-        i32 playerIndex, unitIndex;
-        CGrunt* ent = reg->GetTriggerMgr()->FindGruntInArea(
-            obj->m_screenX,
-            obj->m_screenY,
-            &obj->m_area,
+        i32 playerIndex;
+        i32 unitIndex;
+        CGrunt* grunt = reg->GetTriggerMgr()->FindGruntInArea(
+            object->m_screenX,
+            object->m_screenY,
+            &object->m_area,
             &playerIndex,
             &unitIndex,
             &rect
         );
-        if (ent != NULL && ent->GetPowerupType() != GRUNT_INVULNERABLE) {
-
+        if (grunt != NULL && grunt->GetPowerupType() != GRUNT_INVULNERABLE) {
             if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ || playerIndex == 0) {
-                if (this->OnGruntContact(playerIndex, unitIndex) == 0) {
-                    return 0;
+                if (OnGruntContact(playerIndex, unitIndex) == false) {
+                    return false;
                 }
             }
         }
     }
+    return true;
+}
 
-    CWwdSpriteObject* sprite = m_object;
-    if (sprite->m_screenX == m_targetX) {
-        i32 wy = m_targetY;
-        if (sprite->m_screenY == wy) {
-
-            m_posX = static_cast<double>(m_targetX);
-            m_posY = static_cast<double>(wy);
-            this->AdvanceWaypoint();
-            i32 pauseMs = m_object->GetDamage();
-            if (pauseMs > 0) {
-                m_waypointPauseTimer.Start(pauseMs);
-                SET_ANIMATION_ACT("B");
-                return 0;
+inline void CPathHazard::UpdateFlash() {
+    if (m_flashActive != false) {
+        i32 shade = RAINCLOUD_SHADE_NORMAL;
+        if (!m_flashTimer.Expired()) {
+            if (static_cast<u32>(g_period200CountdownMs) >= FRAME_CLOCK_PERIOD_200_MS / 2) {
+                shade = RAINCLOUD_SHADE_FLASH;
             }
-            this->StartWaypointMovement();
-            return 0;
+        } else {
+            m_flashActive = false;
         }
+        CShadeTable* fill = g_gameReg->GetLightFxMgr()->GetShadeTable(shade);
+        m_object->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
+    }
+}
+
+RVA(0x000b4020, 0x26c)
+i32 CPathHazard::UpdateMovement() {
+    m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
+
+    if (CheckGruntContact() == false) {
+        return 0;
     }
 
-    double step = static_cast<double>(g_frameDelta) * m_speed;
-    m_posX = m_posX + step * m_unitX;
-    m_posY = m_posY + static_cast<double>(g_frameDelta) * m_unitY * m_speed;
-    i32 newX = static_cast<i32>((m_roundBiasX + m_posX));
-    i32 newY = static_cast<i32>((m_roundBiasY + m_posY));
+    if (m_object->m_screenX == m_targetX && m_object->m_screenY == m_targetY) {
+        m_posX = m_targetX;
+        m_posY = m_targetY;
+        AdvanceWaypoint();
+        i32 pauseMs = m_object->GetDamage();
+        if (pauseMs > 0) {
+            m_waypointPauseTimer.Start(pauseMs);
+            SET_ANIMATION_ACT("B");
+            return 0;
+        }
+        StartWaypointMovement();
+        return 0;
+    }
+
+    m_posX += g_frameDelta * m_unitX * m_speed;
+    m_posY += g_frameDelta * m_unitY * m_speed;
+    i32 newX = static_cast<i32>(m_posX + m_roundBiasX);
+    i32 newY = static_cast<i32>(m_posY + m_roundBiasY);
 
     if (m_unitX > 0.0) {
         CLAMP_UPPER_INPLACE(newX, m_targetX);
@@ -1284,80 +1265,25 @@ i32 CUFO::UpdateMovement() {
 
 RVA(0x000b4350, 0x7e)
 i32 CRainCloud::UpdateMovement() {
-    if (m_flashActive != false) {
-        i32 idx = 5;
-        if (!m_flashTimer.Expired()) {
-            if (static_cast<u32>(g_period200CountdownMs) >= 0x64) {
-                idx = 0;
-            }
-        } else {
-            m_flashActive = false;
-        }
-        CShadeTable* frame = g_gameReg->GetLightFxMgr()->GetShadeTable(idx);
-        CWwdSpriteObject* spr = m_object;
-        spr->SetDrawFillReversed(SHADE_DST_BY_SRC_16, frame);
-    }
+    UpdateFlash();
     CPathHazard::UpdateMovement();
     return 0;
 }
 
 RVA(0x000b43f0, 0x1c7)
 i32 CPathHazard::UpdateWaypointPause() {
-    if (m_flashActive != false) {
-        i32 sel = 5;
-        i64 elapsed = static_cast<i64>(g_frameTime) - m_flashTimer.GetStartTime();
-
-        if (elapsed < m_flashTimer.GetInterval()) {
-            if (static_cast<u32>(g_period200CountdownMs) >= 0x64) {
-                sel = 0;
-            }
-        } else {
-            m_flashActive = false;
-        }
-        CShadeTable* frame = g_gameReg->GetLightFxMgr()->GetShadeTable(sel);
-        CWwdSpriteObject* o = m_object;
-        o->SetDrawFill(SHADE_DST_BY_SRC_16, frame);
-    }
+    UpdateFlash();
 
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
 
-    CWwdSpriteObject* obj = m_object;
-    RECT rect;
-    rect.left = obj->m_screenX - obj->GetFrameImage()->GetAnchorX() + 7;
-    rect.right = obj->GetFrameImage()->GetAnchorX() + obj->m_screenX - 7;
-    rect.top = obj->m_screenY - obj->GetFrameImage()->GetAnchorY() + 7;
-    rect.bottom = obj->GetFrameImage()->GetAnchorY() + obj->m_screenY - 7;
-
-    CGruntzMgr* reg = g_gameReg;
-    if (reg->GetEasyMode() != false && reg->GetGameMode() == GAMEMODE_QUESTZ) {
-
-    } else {
-        i32 playerIndex, unitIndex;
-        CGrunt* ent = reg->GetTriggerMgr()->FindGruntInArea(
-            obj->m_screenX,
-            obj->m_screenY,
-            &obj->m_area,
-            &playerIndex,
-            &unitIndex,
-            &rect
-        );
-        if (ent != NULL && ent->GetPowerupType() != GRUNT_INVULNERABLE) {
-
-            if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ || playerIndex == 0) {
-                if (this->OnGruntContact(playerIndex, unitIndex) == 0) {
-                    return 0;
-                }
-            }
-        }
+    if (CheckGruntContact() == false) {
+        return 0;
     }
 
-    CGruntzMgr* tableReg = g_gameReg;
-    i64 pauseElapsed = static_cast<i64>(g_frameTime) - m_waypointPauseTimer.GetStartTime();
-    if (pauseElapsed >= m_waypointPauseTimer.GetInterval()) {
-        CShadeTable* frame = tableReg->GetLightFxMgr()->GetShadeTable(5);
-        CWwdSpriteObject* o = m_object;
-        o->SetDrawFill(SHADE_DST_BY_SRC_16, frame);
-        this->StartWaypointMovement();
+    if (m_waypointPauseTimer.Expired()) {
+        CShadeTable* fill = g_gameReg->GetLightFxMgr()->GetShadeTable(RAINCLOUD_SHADE_NORMAL);
+        m_object->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
+        StartWaypointMovement();
         SET_ANIMATION_ACT("A");
         m_flashActive = false;
     }
@@ -1365,193 +1291,173 @@ i32 CPathHazard::UpdateWaypointPause() {
 }
 
 RVA(0x000b4640, 0x104)
-i32 CRainCloud::OnGruntContact(i32 playerIndex, i32 unitIndex) {
+b32 CRainCloud::OnGruntContact(i32 playerIndex, i32 unitIndex) {
     m_flashActive = true;
-    m_flashTimer.m_interval =
-        static_cast<i64>(g_buteMgr.GetDword("Hazardz", "RainCloudFlashTime", 0x7d0));
-    m_flashTimer.m_start = static_cast<i64>(g_frameTime);
+    m_flashTimer.Start(g_buteMgr.GetDword("Hazardz", "RainCloudFlashTime", 2000));
     g_gameReg->GetTriggerMgr()->StartUnitDeath(playerIndex, unitIndex, DEATH_ELECTROCUTE, -1);
 
-    CWwdSpriteObject* obj = m_object;
-    CGruntzMgr* reg = g_gameReg;
-    if (::PtInRect(reg->GetViewBounds(), obj->m_screenX, obj->m_screenY)) {
-        PlayRegistryCueIfElapsed(reg->World()->SoundRegistry(), "LEVEL_CLOUDHAZARDKILL");
+    if (::PtInRect(g_gameReg->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
+        PlayRegistryCueIfElapsed(g_gameReg->World()->SoundRegistry(), "LEVEL_CLOUDHAZARDKILL");
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000b47a0, 0x27)
-i32 CPathHazard::AdvanceWaypoint() {
-    i32 next = m_waypointIndex + 1;
-    m_waypointIndex = next;
-    if (next >= m_waypointCount) {
+b32 CPathHazard::AdvanceWaypoint() {
+    m_waypointIndex++;
+    if (m_waypointIndex >= m_waypointCount) {
         m_waypointIndex = 0;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000b47e0, 0x170)
-i32 CPathHazard::StartWaypointMovement() {
-    CWwdSpriteObject* obj = m_object;
-    i32 idx = m_waypointIndex;
-    i32 wx = m_waypoints[idx].m_x;
-    m_targetX = wx;
-    i32 wy = m_waypoints[idx].m_y;
-    m_targetY = wy;
+b32 CPathHazard::StartWaypointMovement() {
+    m_targetX = m_waypoints[m_waypointIndex].m_x;
+    m_targetY = m_waypoints[m_waypointIndex].m_y;
 
-    double dx = static_cast<double>(m_targetX) - static_cast<double>(obj->m_screenX);
-    double dy = static_cast<double>(m_targetY) - static_cast<double>(obj->m_screenY);
-    double len = sqrt(dx * dx + dy * dy);
-    double ux = dx / len;
-    double uy = dy / len;
+    double dx = static_cast<double>(m_targetX) - static_cast<double>(m_object->m_screenX);
+    double dy = static_cast<double>(m_targetY) - static_cast<double>(m_object->m_screenY);
+    double length = sqrt(dx * dx + dy * dy);
+    double ux = dx / length;
+    double uy = dy / length;
 
-    m_speed = 1.0 / (static_cast<double>(obj->GetLogicRecord()->GetSpeed()) * 0.03125);
-    m_posX = static_cast<double>(obj->m_screenX);
-    m_posY = static_cast<double>(obj->m_screenY);
+    m_speed = 1.0 / (m_object->GetLogicRecord()->GetSpeed() / 32.0);
+    m_posX = m_object->m_screenX;
+    m_posY = m_object->m_screenY;
     m_unitX = ux;
     m_unitY = uy;
 
     ROUND_BIAS_FOR_SIGN(m_roundBiasX, ux);
-
     ROUND_BIAS_FOR_SIGN(m_roundBiasY, uy);
-    return 1;
+    return true;
 }
 
 RVA(0x000b49b0, 0xa8)
 CRainCloud::CRainCloud(CGameObject* obj) : CPathHazard(obj) {
-    CWwdSpriteObject* o = m_object;
-    CShadeTable* n = g_gameReg->GetLightFxMgr()->GetShadeTable(5);
-    o->SetDrawFill(SHADE_DST_BY_SRC_16, n);
+    CShadeTable* fill = g_gameReg->GetLightFxMgr()->GetShadeTable(RAINCLOUD_SHADE_NORMAL);
+    m_object->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
     SwitchAnimationByName("LEVEL_RAINCLOUD", 0);
     SET_OBJECT_AREA(1)
 }
 
 RVA(0x000b4a90, 0x145)
 CUFO::CUFO(CGameObject* obj) : CPathHazard(obj) {
-    i32 sx = m_object->m_screenX;
-    i32 sy = m_object->m_screenY;
+    i32 screenX = m_object->m_screenX;
+    i32 screenY = m_object->m_screenY;
     SwitchAnimationByName("LEVEL_UFO", 0);
-    for (i32 i = 0; i < 2; ++i) {
-        CWwdSpriteObject* sl =
-            g_gameReg->World()
-                ->ChildGroup()
-                ->CreateSprite(0, sx, sy, 0, "SpotLight", WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE);
-        if (sl != NULL) {
-            sl->SetImageSetByName("LEVEL_SPOTLIGHT");
-            CLogicRecord* sub = sl->GetLogicRecord();
-            sl->SetScore(1);
-            sl->m_direction = 0;
-            sl->SetSmarts(2);
-            sl->SetPowerup(0);
-            sl->SetPoints(i);
-            sl->SetDamage(m_object->GetFaceDirection());
-            sub->Dispatch(sl);
+    for (i32 i = 0; i < UFO_SPOTLIGHT_COUNT; ++i) {
+        CWwdSpriteObject* light = g_gameReg->World()->ChildGroup()->CreateSprite(
+            0,
+            screenX,
+            screenY,
+            0,
+            "SpotLight",
+            WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
+        );
+        if (light != NULL) {
+            light->SetImageSetByName("LEVEL_SPOTLIGHT");
+            CLogicRecord* record = light->GetLogicRecord();
+            light->SetScore(SPOTLIGHT_OF_UFO);
+            light->m_direction = SPOTLIGHT_COUNTERCLOCKWISE;
+            light->SetSmarts(2);
+            light->SetPowerup(0);
+            light->SetPoints(i);
+            light->SetDamage(m_object->GetFaceDirection());
+            record->Dispatch(light);
 
-            (static_cast<CSpotLight*>(sl->GetLogicRecord()->UserLogic()))->m_orbitCenterObject =
+            static_cast<CSpotLight*>(light->GetLogicRecord()->UserLogic())->m_orbitCenterObject =
                 m_object;
         }
     }
     CWwdSpriteObject* o = m_object;
-    SET_DRAW_FILL_FRACTION(o, SHADE_ALPHA_16, 0x80);
+    SET_DRAW_FILL_FRACTION(o, SHADE_ALPHA_16, UFO_ALPHA);
     CLEAR_OBJECT_AREA
 }
 
 RVA(0x000b4c40, 0x4b)
-i32 CUFO::SerializeDispatch(
+b32 CUFO::SerializeDispatch(
     CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
     CGameObject* object
 ) {
     if (!CPathHazard::SerializeDispatch(ar, mode, typeId, object)) {
-        return 0;
+        return false;
     }
     if (mode == SERIAL_POSTLOAD) {
         CWwdSpriteObject* o = m_object;
-        o->m_hasShadeOverride = true;
-        o->m_shadeMode = static_cast<ShadeMode>(mode);
-        o->m_fillFraction = 0x80;
+        SET_DRAW_FILL_FRACTION(o, SHADE_ALPHA_16, UFO_ALPHA);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000b4cb0, 0x56)
-i32 CRainCloud::SerializeDispatch(
+b32 CRainCloud::SerializeDispatch(
     CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
     CGameObject* object
 ) {
     if (!CPathHazard::SerializeDispatch(ar, mode, typeId, object)) {
-        return 0;
+        return false;
     }
     if (mode == SERIAL_POSTLOAD) {
-        CShadeTable* x = g_gameReg->GetLightFxMgr()->GetShadeTable(5);
-        CWwdSpriteObject* o = m_object;
-        o->SetDrawFill(SHADE_DST_BY_SRC_16, x);
+        CShadeTable* fill = g_gameReg->GetLightFxMgr()->GetShadeTable(RAINCLOUD_SHADE_NORMAL);
+        m_object->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000b4d30, 0x287)
-i32 CPathHazard::SerializeDispatch(
+b32 CPathHazard::SerializeDispatch(
     CFileMemBase* stream,
     SerialMode mode,
     LogicTypeId typeId,
     CGameObject* object
 ) {
-    CFileMemBase* s = stream;
-    SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_FROM_OR_RETURN(
-        stream,
-        static_cast<CFileMemBase*>(stream),
-        mode,
-        typeId,
-        object
-    )
-    m_waypointPauseTimer.Serialize(s, mode, typeId, object);
-    m_flashTimer.Serialize(s, mode, typeId, object);
-    if (mode != SERIAL_SAVE) {
-        if (mode == SERIAL_LOAD) {
-            s->Read(&m_speed, sizeof(m_speed));
-            s->Read(&m_posX, sizeof(m_posX));
-            s->Read(&m_posY, sizeof(m_posY));
-            s->Read(&m_unitX, sizeof(m_unitX));
-            s->Read(&m_unitY, sizeof(m_unitY));
-            s->Read(&m_roundBiasX, sizeof(m_roundBiasX));
-            s->Read(&m_roundBiasY, sizeof(m_roundBiasY));
-            CPathWaypoint* p = m_waypoints;
-            i32 n = 13;
-            do {
-                s->Read(p, sizeof(*p));
-                p += 1;
-            } while (--n != 0);
-            s->Read(&m_waypointIndex, sizeof(m_waypointIndex));
-            s->Read(&m_targetX, sizeof(m_targetX));
-            s->Read(&m_targetY, sizeof(m_targetY));
-            s->Read(&m_waypointCount, sizeof(m_waypointCount));
-            s->Read(&m_flashActive, sizeof(m_flashActive));
+    SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(stream, mode, typeId, object)
+    m_waypointPauseTimer.Serialize(stream, mode, typeId, object);
+    m_flashTimer.Serialize(stream, mode, typeId, object);
+    switch (mode) {
+        case SERIAL_SAVE: {
+            stream->Write(&m_speed, sizeof(m_speed));
+            stream->Write(&m_posX, sizeof(m_posX));
+            stream->Write(&m_posY, sizeof(m_posY));
+            stream->Write(&m_unitX, sizeof(m_unitX));
+            stream->Write(&m_unitY, sizeof(m_unitY));
+            stream->Write(&m_roundBiasX, sizeof(m_roundBiasX));
+            stream->Write(&m_roundBiasY, sizeof(m_roundBiasY));
+            for (i32 i = 0; i < PATHHAZARD_WAYPOINT_COUNT; i++) {
+                stream->Write(&m_waypoints[i], sizeof(m_waypoints[i]));
+            }
+            stream->Write(&m_waypointIndex, sizeof(m_waypointIndex));
+            stream->Write(&m_targetX, sizeof(m_targetX));
+            stream->Write(&m_targetY, sizeof(m_targetY));
+            stream->Write(&m_waypointCount, sizeof(m_waypointCount));
+            stream->Write(&m_flashActive, sizeof(m_flashActive));
+            break;
         }
-    } else {
-        s->Write(&m_speed, sizeof(m_speed));
-        s->Write(&m_posX, sizeof(m_posX));
-        s->Write(&m_posY, sizeof(m_posY));
-        s->Write(&m_unitX, sizeof(m_unitX));
-        s->Write(&m_unitY, sizeof(m_unitY));
-        s->Write(&m_roundBiasX, sizeof(m_roundBiasX));
-        s->Write(&m_roundBiasY, sizeof(m_roundBiasY));
-        CPathWaypoint* p = m_waypoints;
-        i32 n = 13;
-        do {
-            s->Write(p, sizeof(*p));
-            p += 1;
-        } while (--n != 0);
-        s->Write(&m_waypointIndex, sizeof(m_waypointIndex));
-        s->Write(&m_targetX, sizeof(m_targetX));
-        s->Write(&m_targetY, sizeof(m_targetY));
-        s->Write(&m_waypointCount, sizeof(m_waypointCount));
-        s->Write(&m_flashActive, sizeof(m_flashActive));
+        case SERIAL_LOAD: {
+            stream->Read(&m_speed, sizeof(m_speed));
+            stream->Read(&m_posX, sizeof(m_posX));
+            stream->Read(&m_posY, sizeof(m_posY));
+            stream->Read(&m_unitX, sizeof(m_unitX));
+            stream->Read(&m_unitY, sizeof(m_unitY));
+            stream->Read(&m_roundBiasX, sizeof(m_roundBiasX));
+            stream->Read(&m_roundBiasY, sizeof(m_roundBiasY));
+            for (i32 i = 0; i < PATHHAZARD_WAYPOINT_COUNT; i++) {
+                stream->Read(&m_waypoints[i], sizeof(m_waypoints[i]));
+            }
+            stream->Read(&m_waypointIndex, sizeof(m_waypointIndex));
+            stream->Read(&m_targetX, sizeof(m_targetX));
+            stream->Read(&m_targetY, sizeof(m_targetY));
+            stream->Read(&m_waypointCount, sizeof(m_waypointCount));
+            stream->Read(&m_flashActive, sizeof(m_flashActive));
+            break;
+        }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000b5070, 0x5)

@@ -4,7 +4,10 @@
 #include <rva.h>
 
 #include <ButeMgr/ButeMgr.h>
+#include <Enums.h>
 #include <Gruntz/ClockInterval.h>
+#include <Gruntz/CoordNode.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/LogicTypeId.h>
@@ -12,16 +15,19 @@
 #include <Gruntz/UserLogic.h>
 #include <Ints.h>
 
-struct CPathWaypoint {
-    i32 m_x;
-    i32 m_y;
-};
+GZ_ENUM_CONST_BEGIN(PathHazardConstants)
+    PATHHAZARD_WAYPOINT_COUNT = 13,
+    HAZARD_CONTACT_INSET_PX = 7
+GZ_ENUM_CONST_END(PathHazardConstants)
 
-#include <Gruntz/FrameClock.h>
+GZ_ENUM_CONST_BEGIN(RainCloudShade)
+    RAINCLOUD_SHADE_FLASH = 0,
+    RAINCLOUD_SHADE_NORMAL = 5
+GZ_ENUM_CONST_END(RainCloudShade)
 
 class CPathHazard : public CUserLogic, public CWapX {
 public:
-    virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual b32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
 
     virtual void FireActivation(i32 id) OVERRIDE;
 
@@ -38,14 +44,17 @@ public:
     virtual i32 UpdateMovement();
     virtual i32 UpdateWaypointPause();
 
-    virtual i32 AdvanceWaypoint();
+    virtual b32 AdvanceWaypoint();
 
-    virtual i32 StartWaypointMovement();
+    virtual b32 StartWaypointMovement();
 
     RVA(0x00013230, 0x8)
-    virtual i32 OnGruntContact(i32 playerIndex, i32 unitIndex) {
-        return 1;
+    virtual b32 OnGruntContact(i32 playerIndex, i32 unitIndex) {
+        return true;
     }
+
+    inline b32 CheckGruntContact();
+    inline void UpdateFlash();
 
     i32 HandleMovementAct();
     i32 HandlePauseAct();
@@ -57,7 +66,7 @@ public:
     double m_unitY;
     double m_roundBiasX;
     double m_roundBiasY;
-    CPathWaypoint m_waypoints[13];
+    Coord m_waypoints[PATHHAZARD_WAYPOINT_COUNT];
     i32 m_waypointIndex;
     i32 m_targetX;
     i32 m_targetY;
