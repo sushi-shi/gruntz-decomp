@@ -85,11 +85,6 @@ i32 g_battlezClaimTargetRow;
 DATA(0x0022b738)
 i32 g_battlezWandUseChanceDenominator;
 
-RVA_DYNINIT(0x0002d7c0, 0x5, s_gruntDirSpare)
-RVA_DYNINIT(0x0002d7e0, 0x1, s_gruntDirSpare)
-DATA(0x0022b73c)
-static GruntDirectionCell s_gruntDirSpare[3];
-
 // @early-stop
 RVA(0x00024dc0, 0x158)
 CBattlezAiController::CBattlezAiController() {
@@ -2191,6 +2186,11 @@ inline void CBattlezAiController::SetClaimTarget(i32 col, i32 row) {
     g_battlezClaimTargetCol = col;
     g_battlezClaimTargetRow = row;
 }
+
+RVA_DYNINIT(0x0002d7c0, 0x5, s_gruntDirSpare)
+RVA_DYNINIT(0x0002d7e0, 0x1, s_gruntDirSpare)
+DATA(0x0022b73c)
+static GruntDirectionCell s_gruntDirSpare[3];
 
 static inline b32 CanClaimDiagonal(const CMapMgr* grid, i32 x, i32 y) {
     return static_cast<u32>(x) < grid->GetWidth() && static_cast<u32>(y) < grid->GetHeight()

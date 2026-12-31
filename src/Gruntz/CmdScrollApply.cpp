@@ -23,6 +23,10 @@
 
 #include <stddef.h>
 
+RVA_DYNINIT(0x000ebd00, 0x17, g_scrollPace)
+DATA(0x0024cfb0)
+ScrollPace g_scrollPace;
+
 RVA(0x000ebd30, 0x21)
 void Cmd_ResetScroll() {
     g_screenShakeEndTime = 0;
@@ -128,10 +132,6 @@ i32 g_screenShakeAmplitudeY;
 
 DATA(0x0024c27c)
 CLevelPlane* g_backView;
-
-RVA_DYNINIT(0x000ebd00, 0x17, g_scrollPace)
-DATA(0x0024cfb0)
-ScrollPace g_scrollPace;
 
 DATA(0x0024cfc0)
 u32 g_screenShakeEndTime;
