@@ -32,7 +32,7 @@ struct CWwdSpatialMgr {
     CWwdSpatialMgr();
     ~CWwdSpatialMgr();
 
-    BOOL Init(
+    b32 Init(
         CDDrawChildGroup* owner,
         RECT* levelBounds,
         i32* defaultGridCellSize,

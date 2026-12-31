@@ -29,15 +29,15 @@ CGameApp::CGameApp() {
     m_gameMgr = NULL;
     m_hAccel = NULL;
     m_hInstance = NULL;
-    m_appActive = FALSE;
-    m_errorReported = FALSE;
+    m_appActive = false;
+    m_errorReported = false;
     m_errorCode = 0;
     m_errorDetail = 0;
     g_gameAppInstanceCount++;
 }
 
 RVA(0x0013d5d0, 0x1d3)
-BOOL CGameApp::InitInstance(
+b32 CGameApp::InitInstance(
     GameInfo* pGameInfo,
     WNDCLASSA* pWndClass,
     CREATESTRUCTA* pCreateStruct
@@ -45,17 +45,17 @@ BOOL CGameApp::InitInstance(
     HINSTANCE hInst;
 
     if (g_gameAppInstanceCount > 1) {
-        return FALSE;
+        return false;
     }
     if (!pGameInfo || pGameInfo->m_size != sizeof(GameInfo)) {
-        return FALSE;
+        return false;
     }
     if (pWndClass && (!pWndClass->lpszClassName || !*pWndClass->lpszClassName)) {
-        return FALSE;
+        return false;
     }
 
-    m_running = TRUE;
-    m_errorReported = FALSE;
+    m_running = true;
+    m_errorReported = false;
     m_errorCode = 0;
     m_errorDetail = 0;
     m_gameInfo = *pGameInfo;
@@ -67,7 +67,7 @@ BOOL CGameApp::InitInstance(
     } else if (pCreateStruct && pCreateStruct->hInstance) {
         hInst = pCreateStruct->hInstance;
     } else {
-        return FALSE;
+        return false;
     }
     m_hInstance = hInst;
 
@@ -91,37 +91,37 @@ BOOL CGameApp::InitInstance(
     }
 
     if (!RegisterClassA(&m_wc)) {
-        return FALSE;
+        return false;
     }
 
     InitializeAccelerators(m_gameInfo.m_szGameIdentifier);
 
     m_gameWnd = InitializeGameWindow();
     if (!m_gameWnd) {
-        return FALSE;
+        return false;
     }
 
     if (!m_gameWnd->CreateAndShow(&m_createStruct, this)) {
         delete m_gameWnd;
         m_gameWnd = NULL;
-        return FALSE;
+        return false;
     }
 
     m_gameMgr = InitializeGameManager();
     if (!m_gameMgr) {
-        return FALSE;
+        return false;
     }
 
     if (!m_gameMgr->Run(m_gameWnd, m_gameInfo.m_szCmdLine)) {
         delete m_gameMgr;
         m_gameMgr = NULL;
-        return FALSE;
+        return false;
     }
-    return TRUE;
+    return true;
 }
 
 RVA(0x0013d7b0, 0x105)
-BOOL CGameApp::Init(
+b32 CGameApp::Init(
     HINSTANCE hInstance,
     char* szWindowName,
     char* szGameIdentifier,
@@ -133,7 +133,7 @@ BOOL CGameApp::Init(
     GameInfo gi;
 
     if (!hInstance) {
-        return FALSE;
+        return false;
     }
 
     memset(&gi, 0, sizeof(gi));
@@ -166,19 +166,19 @@ void CGameApp::CloseResources() {
 }
 
 RVA(0x0013d910, 0x9f)
-BOOL CGameApp::RunMessageLoop() {
+b32 CGameApp::RunMessageLoop() {
     MSG msg;
 
     HWND hwnd = m_gameWnd->GetHwnd();
     if (!hwnd) {
-        return FALSE;
+        return false;
     }
 
     for (;;) {
         if (PeekMessageA(&msg, NULL, 0, 0, PM_REMOVE)) {
             do {
                 if (msg.message == WM_QUIT) {
-                    return TRUE;
+                    return true;
                 }
                 if (m_hAccel && msg.hwnd == hwnd) {
                     TranslateAcceleratorA(hwnd, m_hAccel, &msg);
@@ -279,7 +279,7 @@ CGameMgr* CGameApp::InitializeGameManager() {
 }
 
 RVA(0x0013dc20, 0x49)
-BOOL CGameApp::InitializeAccelerators(LPCSTR lpTable) {
+b32 CGameApp::InitializeAccelerators(LPCSTR lpTable) {
     if (lpTable && *lpTable) {
         if (m_hAccel) {
             DestroyAcceleratorTable(m_hAccel);
@@ -288,7 +288,7 @@ BOOL CGameApp::InitializeAccelerators(LPCSTR lpTable) {
         m_hAccel = LoadAcceleratorsA(m_hInstance, lpTable);
         return m_hAccel != NULL;
     }
-    return FALSE;
+    return false;
 }
 
 RVA(0x0013dc70, 0x1d)
@@ -305,48 +305,48 @@ void CGameApp::FreeGameManager() {
 
 RVA(0x0013dcb0, 0x57)
 void CGameApp::ReportError(WPARAM wParam, LPARAM lParam) {
-    if (m_errorReported != FALSE) {
+    if (m_errorReported != false) {
         return;
     }
     CGameWnd* wnd = m_gameWnd;
-    m_errorReported = TRUE;
-    if (wnd != NULL && wnd->m_closeGuard == FALSE) {
+    m_errorReported = true;
+    if (wnd != NULL && wnd->m_closeGuard == false) {
         PostMessageA(wnd->GetHwnd(), WM_CLOSE, 0, 0);
     }
-    m_running = FALSE;
+    m_running = false;
     m_errorCode = wParam;
     m_errorDetail = lParam;
 }
 
 RVA(0x0013dd10, 0x35)
 CGameMgr::CGameMgr() {
-    m_soundEnabled = TRUE;
-    m_musicEnabled = TRUE;
+    m_soundEnabled = true;
+    m_musicEnabled = true;
     m_gameWnd = NULL;
     m_owner = NULL;
-    m_frameGate = FALSE;
+    m_frameGate = false;
     m_targetFps = 0;
-    ResetFpsSampleWindow(TRUE);
+    ResetFpsSampleWindow(true);
     ResetFrameTiming();
 }
 
 RVA(0x0013dd50, 0x54)
-BOOL CGameMgr::Run(CGameWnd* pGameWnd, char* szCmdLine) {
+b32 CGameMgr::Run(CGameWnd* pGameWnd, char* szCmdLine) {
     if (!pGameWnd) {
-        return FALSE;
+        return false;
     }
     if (!pGameWnd->GetHwnd()) {
-        return FALSE;
+        return false;
     }
 
     m_gameWnd = pGameWnd;
     m_owner = pGameWnd->m_owner;
     m_targetFps = 0;
-    ResetFpsSampleWindow(TRUE);
+    ResetFpsSampleWindow(true);
     ResetFrameTiming();
     g_gameAppTimerPeriodMs = GAMEAPP_PERIODIC_TIMER_MS;
     g_gameAppTimerRemainingMs = GAMEAPP_PERIODIC_TIMER_MS;
-    return TRUE;
+    return true;
 }
 
 RVA(0x0013ddb0, 0x9)
@@ -356,7 +356,7 @@ void CGameMgr::Close() {
 }
 
 RVA(0x0013ddc0, 0xaa)
-BOOL CGameMgr::PerFrameTick() {
+b32 CGameMgr::PerFrameTick() {
     u32 now = timeGetTime();
     u32 delta = now - static_cast<u32>(g_gameAppNowMs);
     g_gameAppNowMs = now;
@@ -385,13 +385,13 @@ BOOL CGameMgr::PerFrameTick() {
     if (static_cast<u32>(g_gameAppNowMs) - static_cast<u32>(m_fpsSampleStartMs)
         >= GAMEAPP_FPS_SAMPLE_INTERVAL_MS) {
         m_fps = count / GAMEAPP_FPS_SAMPLE_SECONDS;
-        ResetFpsSampleWindow(FALSE);
+        ResetFpsSampleWindow(false);
     }
-    return TRUE;
+    return true;
 }
 
 RVA(0x0013de70, 0x26)
-void CGameMgr::ResetFpsSampleWindow(BOOL reset) {
+void CGameMgr::ResetFpsSampleWindow(b32 reset) {
     m_fpsSampleFrameCount = 0;
     m_fpsSampleStartMs = timeGetTime();
     if (reset) {
@@ -428,13 +428,13 @@ void CGameMgr::SetFrameRate(i32 fps) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0013df00, 0x25)
-BOOL CGameMgr::TrySetFrameRate(i32 fps) {
+b32 CGameMgr::TrySetFrameRate(i32 fps) {
     if (m_targetFps > 0) {
         SetFrameRate(0);
-        return FALSE;
+        return false;
     }
     SetFrameRate(fps);
-    return TRUE;
+    return true;
 }
 
 // @dead-code

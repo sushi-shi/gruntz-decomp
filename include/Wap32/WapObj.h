@@ -45,8 +45,8 @@ class CGameWorld;
 
 class CWapObj : public CObject {
 public:
-    virtual BOOL IsLoaded();
-    virtual BOOL IsReady();
+    virtual b32 IsLoaded();
+    virtual b32 IsReady();
     virtual void Unload();
     virtual LoadableClassId GetClassId();
 
@@ -95,8 +95,8 @@ public:
 };
 
 RVA(0x000d5da0, 0x6)
-inline BOOL CWapObj::IsReady() {
-    return TRUE;
+inline b32 CWapObj::IsReady() {
+    return true;
 }
 
 #endif // WAP32_CWAPOBJ_H

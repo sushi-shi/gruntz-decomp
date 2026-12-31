@@ -59,14 +59,14 @@ i32 CLogicRecord::Consume(i32 amount) {
 }
 
 RVA(0x0015b370, 0x1d)
-BOOL CGameObject::IsLoaded() {
+b32 CGameObject::IsLoaded() {
     if (m_logicRecord == NULL) {
-        return FALSE;
+        return false;
     }
     if (m_world != NULL && m_id != WAPOBJ_ID_NONE) {
-        return TRUE;
+        return true;
     }
-    return FALSE;
+    return false;
 }
 
 RVA(0x0015b390, 0x128)
@@ -124,7 +124,7 @@ RVA_COMPGEN(0x0015b770, 0x1e, ??_GCWwdSpriteObject@@UAEPAXI@Z)
 RVA_COMPGEN(0x0015b790, 0x1a6, ??1CWwdSpriteObject@@UAE@XZ)
 
 RVA(0x0015b940, 0x38)
-BOOL CWwdSpriteObject::Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) {
+b32 CWwdSpriteObject::Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) {
     m_soundCue = NULL;
     m_animationCursor.BindSprite(this);
     return CGameObject::Setup(x, y, sortKey, logicTemplate);
@@ -138,14 +138,14 @@ void CWwdSpriteObject::Render(CRenderBuffer* pair) {
 }
 
 RVA(0x0015ba40, 0x1d)
-BOOL CWwdDeferredObject::IsLoaded() {
+b32 CWwdDeferredObject::IsLoaded() {
     if (m_logicRecord == NULL) {
-        return FALSE;
+        return false;
     }
     if (m_world != NULL && m_id != WAPOBJ_ID_NONE) {
-        return TRUE;
+        return true;
     }
-    return FALSE;
+    return false;
 }
 
 RVA(0x0015ba60, 0x6)
@@ -172,12 +172,12 @@ CWwdDeferredObject::~CWwdDeferredObject() {
 }
 
 RVA(0x0015bc30, 0x16)
-BOOL CWwdDeferredObject::SetupDeferred(i32 sortKey, CLogicRecord* logicTemplate) {
+b32 CWwdDeferredObject::SetupDeferred(i32 sortKey, CLogicRecord* logicTemplate) {
     return CGameObject::Setup(0, 0, sortKey, logicTemplate);
 }
 
 RVA(0x0015bcd0, 0xb)
-BOOL CWwdGameObject::IsLoaded() {
+b32 CWwdGameObject::IsLoaded() {
     return m_logicRecord != NULL;
 }
 
@@ -198,14 +198,14 @@ i32 CDDrawChildGroup::RectsOverlap(RECT* a, RECT* b) {
 }
 
 RVA(0x0015c000, 0x1d)
-BOOL CWwdDotObject::IsLoaded() {
+b32 CWwdDotObject::IsLoaded() {
     if (m_logicRecord == NULL) {
-        return FALSE;
+        return false;
     }
     if (m_world != NULL && m_id != WAPOBJ_ID_NONE) {
-        return TRUE;
+        return true;
     }
-    return FALSE;
+    return false;
 }
 
 RVA(0x0015c020, 0x6)
@@ -230,7 +230,7 @@ CWwdDotObject::~CWwdDotObject() {
 }
 
 RVA(0x0015c1d0, 0x26)
-BOOL CWwdDotObject::SetupDot(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate, i32 dotColor) {
+b32 CWwdDotObject::SetupDot(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate, i32 dotColor) {
     m_dotColor = static_cast<u8>(dotColor);
     return CGameObject::Setup(x, y, sortKey, logicTemplate);
 }

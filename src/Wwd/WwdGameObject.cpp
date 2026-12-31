@@ -70,24 +70,24 @@ void CWwdSpriteObject::SetImageSetByName(const char* name) {
 }
 
 RVA(0x001505b0, 0x5e)
-BOOL CWwdSpriteObject::SetAnimationByName(const char* name, BOOL advanceImmediately) {
+b32 CWwdSpriteObject::SetAnimationByName(const char* name, b32 advanceImmediately) {
     CAnimationSequence* animation =
         MapFind<CAnimationSequence>(GetWorld()->GetAnimationRegistry()->m_animations, name);
     if (!animation) {
-        return FALSE;
+        return false;
     }
     SET_ANIMATION_AND_MAYBE_ADVANCE(this, animation, advanceImmediately)
-    return TRUE;
+    return true;
 }
 
 RVA(0x00150610, 0x41)
-BOOL CWwdSpriteObject::SetSoundCueByName(const char* name) {
+b32 CWwdSpriteObject::SetSoundCueByName(const char* name) {
     SoundCue* cue = GetWorld()->SoundRegistry()->FindCue(name);
     if (cue == NULL) {
-        return FALSE;
+        return false;
     }
     m_soundCue = cue;
-    return TRUE;
+    return true;
 }
 
 RVA(0x00150660, 0x49)
@@ -154,9 +154,9 @@ void CWwdSpriteObject::BltDirtyRegions(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001509c0, 0xab)
-BOOL CWwdSpriteObject::IntersectsViewport() {
+b32 CWwdSpriteObject::IntersectsViewport() {
     if (m_frameImage == NULL) {
-        return FALSE;
+        return false;
     }
     i32 left = m_screenX - m_frameImage->GetAnchorX();
     i32 right = m_screenX + m_frameImage->GetAnchorX();
@@ -166,13 +166,13 @@ BOOL CWwdSpriteObject::IntersectsViewport() {
 
         RECT* r = GetWorld()->GetLevel()->m_mainPlane->GetPlaneViewRect();
         if (right < r->left) {
-            return FALSE;
+            return false;
         }
         if (left > r->right) {
-            return FALSE;
+            return false;
         }
         if (bottom < r->top) {
-            return FALSE;
+            return false;
         }
         return top <= r->bottom;
     } else {
@@ -182,40 +182,40 @@ BOOL CWwdSpriteObject::IntersectsViewport() {
         i32 gw = g->GetWidth();
         i32 gh = g->GetHeight();
         if (right < 0) {
-            return FALSE;
+            return false;
         }
         if (left >= gw) {
-            return FALSE;
+            return false;
         }
         if (bottom < 0) {
-            return FALSE;
+            return false;
         }
         return top < gh;
     }
 }
 
 RVA(0x00150a70, 0x89)
-BOOL CWwdSpriteObject::SerializeDispatch(
+b32 CWwdSpriteObject::SerializeDispatch(
     CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
     CGameObject* object
 ) {
     if (ar == NULL) {
-        return FALSE;
+        return false;
     }
     if (m_animationCursor.SerializeDispatch(ar, mode, typeId, object) == 0) {
-        return FALSE;
+        return false;
     }
     switch (mode) {
         case SERIAL_SAVE:
             if (WriteSpriteState(ar) == 0) {
-                return FALSE;
+                return false;
             }
             break;
         case SERIAL_LOAD:
             if (ReadSpriteState(ar) == 0) {
-                return FALSE;
+                return false;
             }
             break;
     }
@@ -223,16 +223,16 @@ BOOL CWwdSpriteObject::SerializeDispatch(
 }
 
 RVA(0x00150b00, 0x12b)
-BOOL CWwdSpriteObject::WriteSpriteState(CFileMemBase* stream) {
+b32 CWwdSpriteObject::WriteSpriteState(CFileMemBase* stream) {
     CFileMemBase* ar = stream;
     if (ar == NULL) {
-        return FALSE;
+        return false;
     }
     ar->Write(&m_reserved18c, sizeof(m_reserved18c));
     ar->Write(&m_frameIndex, sizeof(m_frameIndex));
-    BOOL hasFrameImage = FALSE;
+    b32 hasFrameImage = false;
     if (m_frameImage != NULL) {
-        hasFrameImage = TRUE;
+        hasFrameImage = true;
     }
     ar->Write(&hasFrameImage, sizeof(hasFrameImage));
 
@@ -248,18 +248,18 @@ BOOL CWwdSpriteObject::WriteSpriteState(CFileMemBase* stream) {
         strcpy(tmp, GetWorld()->SoundRegistry()->FindCueKey(m_soundCue));
     }
     ar->Write(tmp, SERIAL_NAME_LEN);
-    return TRUE;
+    return true;
 }
 
 RVA(0x00150c30, 0x130)
-BOOL CWwdSpriteObject::ReadSpriteState(CFileMemBase* stream) {
+b32 CWwdSpriteObject::ReadSpriteState(CFileMemBase* stream) {
     CFileMemBase* ar = stream;
     if (ar == NULL) {
-        return FALSE;
+        return false;
     }
     ar->Read(&m_reserved18c, sizeof(m_reserved18c));
     ar->Read(&m_frameIndex, sizeof(m_frameIndex));
-    BOOL hasFrameImage;
+    b32 hasFrameImage;
     ar->Read(&hasFrameImage, sizeof(hasFrameImage));
     m_imageSet = NULL;
 
@@ -269,7 +269,7 @@ BOOL CWwdSpriteObject::ReadSpriteState(CFileMemBase* stream) {
 
         CImageSet* imageSet = GetWorld()->FindImageSet(name);
         m_imageSet = imageSet;
-        if (imageSet != NULL && hasFrameImage == TRUE) {
+        if (imageSet != NULL && hasFrameImage == true) {
             i32 idx = m_frameIndex;
             CImage* frame = imageSet->GetAt(idx);
             m_frameImage = frame;
@@ -284,12 +284,12 @@ BOOL CWwdSpriteObject::ReadSpriteState(CFileMemBase* stream) {
         SoundCue* found = mgr->SoundRegistry()->FindCue(name);
         m_soundCue = found;
     }
-    return TRUE;
+    return true;
 }
 
 // @early-stop
 RVA(0x00150d60, 0x14d)
-BOOL CGameObject::Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) {
+b32 CGameObject::Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) {
     CRenderState::SetPosition(x, y);
     m_screenX = x;
     m_screenY = y;
@@ -314,7 +314,7 @@ BOOL CGameObject::Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) 
     m_reserved180 = 0;
 
     if (record->Init(logicTemplate->GetDispatch(), logicTemplate->m_flags) == 0) {
-        return FALSE;
+        return false;
     }
     m_hitLogic = NULL;
     m_attackLogic = NULL;
@@ -335,18 +335,18 @@ BOOL CGameObject::Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) 
     LogicRecordFlags logicFlags = static_cast<LogicRecordFlags>(m_logicRecord->m_flags);
     if (HAS(logicFlags, LOGIC_RECORD_FLAG_LARGE_ACTIVE_REGION)) {
         m_flags |= IDX(WWD_GAME_OBJECT_FLAG_LARGE_ACTIVE_REGION);
-        return TRUE;
+        return true;
     }
     if (HAS(logicFlags, LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION)) {
         m_flags |= IDX(WWD_GAME_OBJECT_FLAG_SMALL_ACTIVE_REGION);
     }
-    return TRUE;
+    return true;
 }
 
 RVA(0x00150eb0, 0x98)
-BOOL CGameObject::EnsureHitLogic(CLogicRecord* logicTemplate) {
+b32 CGameObject::EnsureHitLogic(CLogicRecord* logicTemplate) {
     if (logicTemplate == NULL) {
-        return FALSE;
+        return false;
     }
     if (m_hitLogic != NULL) {
         m_hitLogic->Unload();
@@ -354,7 +354,7 @@ BOOL CGameObject::EnsureHitLogic(CLogicRecord* logicTemplate) {
         m_hitLogic = new CLogicRecord(m_world, m_id);
     }
     if (m_hitLogic == NULL) {
-        return FALSE;
+        return false;
     }
 
     return m_hitLogic->Init(logicTemplate->GetDispatch(), 0);
@@ -366,9 +366,9 @@ void CGameObject::AddLogicHit(char* key) {
 }
 
 RVA(0x00150f90, 0x98)
-BOOL CGameObject::EnsureAttackLogic(CLogicRecord* logicTemplate) {
+b32 CGameObject::EnsureAttackLogic(CLogicRecord* logicTemplate) {
     if (logicTemplate == NULL) {
-        return FALSE;
+        return false;
     }
     if (m_attackLogic != NULL) {
         m_attackLogic->Unload();
@@ -376,7 +376,7 @@ BOOL CGameObject::EnsureAttackLogic(CLogicRecord* logicTemplate) {
         m_attackLogic = new CLogicRecord(m_world, m_id);
     }
     if (m_attackLogic == NULL) {
-        return FALSE;
+        return false;
     }
 
     return m_attackLogic->Init(logicTemplate->GetDispatch(), 0);
@@ -390,9 +390,9 @@ void CGameObject::AddLogicAttack(char* key) {
 }
 
 RVA(0x00151070, 0x98)
-BOOL CGameObject::EnsureBumpLogic(CLogicRecord* logicTemplate) {
+b32 CGameObject::EnsureBumpLogic(CLogicRecord* logicTemplate) {
     if (logicTemplate == NULL) {
-        return FALSE;
+        return false;
     }
     if (m_collisionLogic != NULL) {
         m_collisionLogic->Unload();
@@ -400,7 +400,7 @@ BOOL CGameObject::EnsureBumpLogic(CLogicRecord* logicTemplate) {
         m_collisionLogic = new CLogicRecord(m_world, m_id);
     }
     if (m_collisionLogic == NULL) {
-        return FALSE;
+        return false;
     }
 
     return m_collisionLogic->Init(logicTemplate->GetDispatch(), 0);
@@ -413,14 +413,14 @@ void CGameObject::AddLogicBump(char* key) {
 
 // @early-stop
 RVA(0x00151150, 0x190)
-BOOL CGameObject::SerializeDispatch(
+b32 CGameObject::SerializeDispatch(
     CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
     CGameObject* object
 ) {
     if (ar == NULL) {
-        return FALSE;
+        return false;
     }
 
     switch (mode) {
@@ -430,23 +430,23 @@ BOOL CGameObject::SerializeDispatch(
                 m_carrierId = m_carrier->GetObjectId();
             }
             if (!NotifyLogicForEventCode(this, ACT_PREPARE_SAVE)) {
-                return FALSE;
+                return false;
             }
             break;
         case SERIAL_SAVE:
             if (Serialize(ar) == 0) {
-                return FALSE;
+                return false;
             }
             if (!NotifyLogicForEventCode(this, ACT_AFTER_SAVE)) {
-                return FALSE;
+                return false;
             }
             break;
         case SERIAL_LOAD:
             if (Deserialize(ar) == 0) {
-                return FALSE;
+                return false;
             }
             if (!NotifyLogicForEventCode(this, ACT_AFTER_LOAD)) {
-                return FALSE;
+                return false;
             }
             break;
         case SERIAL_POSTLOAD: {
@@ -458,7 +458,7 @@ BOOL CGameObject::SerializeDispatch(
                         reinterpret_cast<void*>(node), // API-forced: id-keyed map
                         found
                     )
-                    == FALSE) {
+                    == false) {
                     found = NULL;
                 }
                 m_carrier = found;
@@ -466,7 +466,7 @@ BOOL CGameObject::SerializeDispatch(
                 m_carrier = NULL;
             }
             if (!NotifyLogicForEventCode(this, ACT_AFTER_LOAD_REFERENCES)) {
-                return FALSE;
+                return false;
             }
             break;
         }
@@ -477,22 +477,22 @@ BOOL CGameObject::SerializeDispatch(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001512e0, 0x35)
-BOOL CGameObject::PrepareSave(CFileMemBase* ar) {
+b32 CGameObject::PrepareSave(CFileMemBase* ar) {
     if (ar == NULL) {
-        return FALSE;
+        return false;
     }
     m_carrierId = 0;
     if (m_carrier != NULL) {
         m_carrierId = m_carrier->GetObjectId();
     }
-    return TRUE;
+    return true;
 }
 
 RVA(0x00151320, 0x454)
-BOOL CGameObject::Serialize(CFileMemBase* arParam) {
+b32 CGameObject::Serialize(CFileMemBase* arParam) {
     CFileMemBase* ar = arParam;
     if (ar == NULL) {
-        return FALSE;
+        return false;
     }
 
     ar->Write(&m_shadow, sizeof(m_shadow));
@@ -564,14 +564,14 @@ BOOL CGameObject::Serialize(CFileMemBase* arParam) {
         strcpy(tmp, GetWorld()->GetLogicRegistry()->FindLogicTypeKey(m_collisionLogic));
     }
     ar->Write(tmp, SERIAL_NAME_LEN);
-    return TRUE;
+    return true;
 }
 
 RVA(0x00151780, 0x40d)
-BOOL CGameObject::Deserialize(CFileMemBase* arParam) {
+b32 CGameObject::Deserialize(CFileMemBase* arParam) {
     CFileMemBase* ar = arParam;
     if (ar == NULL) {
-        return FALSE;
+        return false;
     }
 
     ar->Read(&m_shadow, sizeof(m_shadow));
@@ -630,7 +630,7 @@ BOOL CGameObject::Deserialize(CFileMemBase* arParam) {
         CObject* found = NULL;
         GetWorld()->GetLogicRegistry()->m_templatesByName.Lookup(name, found);
         if (this->EnsureHitLogic(static_cast<CLogicRecord*>(found)) == 0) {
-            return FALSE;
+            return false;
         }
     }
 
@@ -639,7 +639,7 @@ BOOL CGameObject::Deserialize(CFileMemBase* arParam) {
         CObject* found = NULL;
         GetWorld()->GetLogicRegistry()->m_templatesByName.Lookup(name, found);
         if (this->EnsureAttackLogic(static_cast<CLogicRecord*>(found)) == 0) {
-            return FALSE;
+            return false;
         }
     }
 
@@ -648,18 +648,18 @@ BOOL CGameObject::Deserialize(CFileMemBase* arParam) {
         CObject* found = NULL;
         GetWorld()->GetLogicRegistry()->m_templatesByName.Lookup(name, found);
         if (this->EnsureBumpLogic(static_cast<CLogicRecord*>(found)) == 0) {
-            return FALSE;
+            return false;
         }
     }
-    return TRUE;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00151b90, 0x70)
-BOOL CGameObject::ResolveCarrier(BOOL gate) {
-    if (gate == FALSE) {
-        return FALSE;
+b32 CGameObject::ResolveCarrier(b32 gate) {
+    if (gate == false) {
+        return false;
     }
     CWwdGameObject* found;
     if (m_carrierId != 0) {
@@ -668,25 +668,25 @@ BOOL CGameObject::ResolveCarrier(BOOL gate) {
                 m_carrierId,
                 found
             )
-            == FALSE) {
+            == false) {
             found = NULL;
         }
         m_carrier = found;
-        return TRUE;
+        return true;
     }
     m_carrier = NULL;
-    return TRUE;
+    return true;
 }
 
 RVA(0x00151c00, 0x118)
-BOOL CGameObject::WriteSnapshot(CFileMemBase* dst, LogicTypeId unused) {
+b32 CGameObject::WriteSnapshot(CFileMemBase* dst, LogicTypeId unused) {
     CFileMemBase* ar = dst;
     if (ar == NULL) {
-        return FALSE;
+        return false;
     }
     CLogicRecord* record = m_logicRecord;
     if (record == NULL) {
-        return FALSE;
+        return false;
     }
     if (record->m_eventCode == 0) {
         record->Dispatch(this);
@@ -722,13 +722,13 @@ BOOL CGameObject::WriteSnapshot(CFileMemBase* dst, LogicTypeId unused) {
         );
     }
     ar->Write(&snapshot, sizeof(snapshot));
-    return TRUE;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00151d20, 0x3a)
-BOOL CGameObject::NotifyForEventCode(i32 eventCode) {
+b32 CGameObject::NotifyForEventCode(i32 eventCode) {
     return NotifyLogicForEventCode(this, eventCode);
 }
 

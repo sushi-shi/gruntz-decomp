@@ -41,7 +41,7 @@ static inline void DrawObjectDebugRect(
 
 static inline CWwdGameObject* LookupObjectById(CMapPtrToPtr& byId, i32 id) {
     CWwdGameObject* found = NULL;
-    if (MapLookupById(byId, id, found) == FALSE) {
+    if (MapLookupById(byId, id, found) == false) {
         found = NULL;
     }
     return found;
@@ -49,7 +49,7 @@ static inline CWwdGameObject* LookupObjectById(CMapPtrToPtr& byId, i32 id) {
 
 inline CWwdGameObject* LookupActiveObject(CMapPtrToPtr& map, void* key) {
     CWwdGameObject* found = NULL;
-    if (MapLookup(map, key, found) == FALSE) {
+    if (MapLookup(map, key, found) == false) {
         found = NULL;
     }
     return found;

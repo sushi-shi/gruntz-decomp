@@ -496,11 +496,11 @@ void CDDrawChildGroup::CollideBroadcast() {
                     mask1 = ObjectTypeBits(oj->m_objectType, oi->m_hitTypeFlags);
                     mask2 = oj->AttackBits(oi);
                     if (mask1 || mask2) {
-                        i32 overlap;
-                        if (oj->m_switchRect.left == COORD_UNSET) {
-                            overlap = 0;
-                        } else if (oi->m_area.left == COORD_UNSET) {
-                            overlap = 0;
+                        b32 overlap;
+                        if (!oj->HasAttackBounds()) {
+                            overlap = false;
+                        } else if (!oi->HasHitBounds()) {
+                            overlap = false;
                         } else {
                             RECT ra, rb;
                             PLACE_OBJECT_RECT(ra, oi, m_area);
@@ -584,122 +584,111 @@ void CDDrawChildGroup::DrawObjectDebugGeometry() {
         POSITION pos = m_list.GetHeadPosition();
         CLevelPlane* view = GetWorld()->GetLevel()->m_mainPlane;
         CRenderBuffer* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
-        if (pos != NULL) {
-            do {
-                CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
-                if (obj->HasHitBounds()) {
-                    DrawObjectDebugRect(obj, obj->m_area, view, drawHost);
-                }
-            } while (pos != NULL);
+        while (pos != NULL) {
+            CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
+            if (obj->HasHitBounds()) {
+                DrawObjectDebugRect(obj, obj->m_area, view, drawHost);
+            }
         }
     }
     if (m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_ATTACK_RECT)) {
         POSITION pos = m_list.GetHeadPosition();
         CLevelPlane* view = GetWorld()->GetLevel()->m_mainPlane;
         CRenderBuffer* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
-        if (pos != NULL) {
-            do {
-                CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
-                if (obj->HasAttackBounds()) {
-                    DrawObjectDebugRect(obj, obj->m_switchRect, view, drawHost);
-                }
-            } while (pos != NULL);
+        while (pos != NULL) {
+            CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
+            if (obj->HasAttackBounds()) {
+                DrawObjectDebugRect(obj, obj->m_switchRect, view, drawHost);
+            }
         }
     }
     if (m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_MOVE_RECT)) {
         POSITION pos = m_list.GetHeadPosition();
         CLevelPlane* view = GetWorld()->GetLevel()->m_mainPlane;
         CRenderBuffer* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
-        if (pos != NULL) {
-            do {
-                CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
-                if (obj->HasMovementBounds()) {
-                    DrawObjectDebugRect(obj, obj->m_extent, view, drawHost);
-                }
-            } while (pos != NULL);
+        while (pos != NULL) {
+            CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
+            if (obj->HasMovementBounds()) {
+                DrawObjectDebugRect(obj, obj->m_extent, view, drawHost);
+            }
         }
     }
     if (m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_ORIGIN)) {
         POSITION pos = m_list.GetHeadPosition();
         CLevelPlane* view = GetWorld()->GetLevel()->m_mainPlane;
         CRenderBuffer* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
-        if (pos != NULL) {
-            do {
-                CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
-                i32 x = obj->m_screenX;
-                if (x != COORD_UNSET) {
+        while (pos != NULL) {
+            CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
+            i32 x = obj->m_screenX;
+            if (x != COORD_UNSET) {
 
-                    WwdPlaneFlags fl = static_cast<WwdPlaneFlags>(view->m_flags);
-                    i32 y = obj->m_screenY;
-                    if (HAS(fl, WWD_PLANE_FLAG_X_WRAPPING)) {
-                        i32 w = view->GetPlanePixelWidth();
-                        if (x < 0) {
-                            x = x + w;
-                        } else if (x >= w) {
-                            x = x - w;
-                        }
-                        i32 farEdge = view->GetPlaneViewRect()->right;
-                        if (farEdge >= w && x < view->GetPlaneViewRect()->left
-                            && x <= farEdge - w) {
-                            x = x + w;
-                        }
+                WwdPlaneFlags fl = static_cast<WwdPlaneFlags>(view->m_flags);
+                i32 y = obj->m_screenY;
+                if (HAS(fl, WWD_PLANE_FLAG_X_WRAPPING)) {
+                    i32 w = view->GetPlanePixelWidth();
+                    if (x < 0) {
+                        x = x + w;
+                    } else if (x >= w) {
+                        x = x - w;
                     }
-                    if (HAS(fl, WWD_PLANE_FLAG_Y_WRAPPING)) {
-                        i32 h = view->GetPlanePixelHeight();
-                        if (y < 0) {
-                            y = y + h;
-                        } else if (y >= h) {
-                            y = y - h;
-                        }
-                        i32 farEdge = view->GetPlaneViewRect()->bottom;
-                        if (farEdge >= h && y < view->GetPlaneViewRect()->top && y <= farEdge - h) {
-                            y = y + h;
-                        }
+                    i32 farEdge = view->GetPlaneViewRect()->right;
+                    if (farEdge >= w && x < view->GetPlaneViewRect()->left && x <= farEdge - w) {
+                        x = x + w;
                     }
-                    drawHost->DrawCross(
-                        view->m_viewportRect.left - view->GetPlaneViewRect()->left + x,
-                        view->m_viewportRect.top - view->GetPlaneViewRect()->top + y
-                    );
                 }
-            } while (pos != NULL);
+                if (HAS(fl, WWD_PLANE_FLAG_Y_WRAPPING)) {
+                    i32 h = view->GetPlanePixelHeight();
+                    if (y < 0) {
+                        y = y + h;
+                    } else if (y >= h) {
+                        y = y - h;
+                    }
+                    i32 farEdge = view->GetPlaneViewRect()->bottom;
+                    if (farEdge >= h && y < view->GetPlaneViewRect()->top && y <= farEdge - h) {
+                        y = y + h;
+                    }
+                }
+                drawHost->DrawCross(
+                    view->m_viewportRect.left - view->GetPlaneViewRect()->left + x,
+                    view->m_viewportRect.top - view->GetPlaneViewRect()->top + y
+                );
+            }
         }
     }
     if (m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_SURFACE_MEMORY)) {
         POSITION pos = m_list.GetHeadPosition();
         CRenderBuffer* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
         CLevelPlane* view = GetWorld()->GetLevel()->m_mainPlane;
-        if (pos != NULL) {
-            do {
-                CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
-                if (obj->m_screenX == COORD_UNSET) {
-                    continue;
-                }
-                if (obj->GetClassId() != CLASSID_WWD_SPRITE_OBJECT) {
-                    continue;
-                }
-                CImage* fr = obj->GetFrameImage();
-                if (fr == NULL) {
-                    continue;
-                }
-                i32 x = obj->m_screenX;
-                i32 y = obj->m_screenY;
-                RECT box;
-                SetRect(&box, x - 0x20, y + 8, x + 0x20, y + 0x20);
-                RECT rc = box;
-                view->WorldToViewport(&rc.left, &rc.top);
-                view->WorldToViewport(&rc.right, &rc.bottom);
-                if (fr->GetShadeBlitter() != NULL) {
-                    drawHost->DrawLabel(&rc, "RLE");
-                } else if (fr->m_surface != NULL
-                           && SurfaceCaps(fr->m_surface, DDSCAPS_VIDEOMEMORY) != 0) {
-                    drawHost->DrawLabel(&rc, "VID");
-                } else if (fr->m_surface != NULL
-                           && SurfaceCaps(fr->m_surface, DDSCAPS_SYSTEMMEMORY) != 0) {
-                    drawHost->DrawLabel(&rc, "SYS");
-                } else {
-                    drawHost->DrawLabel(&rc, "???");
-                }
-            } while (pos != NULL);
+        while (pos != NULL) {
+            CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
+            if (obj->m_screenX == COORD_UNSET) {
+                continue;
+            }
+            if (obj->GetClassId() != CLASSID_WWD_SPRITE_OBJECT) {
+                continue;
+            }
+            CImage* fr = obj->GetFrameImage();
+            if (fr == NULL) {
+                continue;
+            }
+            i32 x = obj->m_screenX;
+            i32 y = obj->m_screenY;
+            RECT box;
+            SetRect(&box, x - 0x20, y + 8, x + 0x20, y + 0x20);
+            RECT rc = box;
+            view->WorldToViewport(&rc.left, &rc.top);
+            view->WorldToViewport(&rc.right, &rc.bottom);
+            if (fr->GetShadeBlitter() != NULL) {
+                drawHost->DrawLabel(&rc, "RLE");
+            } else if (fr->m_surface != NULL
+                       && SurfaceCaps(fr->m_surface, DDSCAPS_VIDEOMEMORY) != 0) {
+                drawHost->DrawLabel(&rc, "VID");
+            } else if (fr->m_surface != NULL
+                       && SurfaceCaps(fr->m_surface, DDSCAPS_SYSTEMMEMORY) != 0) {
+                drawHost->DrawLabel(&rc, "SYS");
+            } else {
+                drawHost->DrawLabel(&rc, "???");
+            }
         }
     }
 }
@@ -716,10 +705,7 @@ void CDDrawChildGroup::DrawObjectCounts() {
     POSITION pos = m_list.GetHeadPosition();
     CLevelPlane* view = GetWorld()->GetLevel()->m_mainPlane;
     CRenderBuffer* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
-    if (pos == NULL) {
-        return;
-    }
-    do {
+    while (pos != NULL) {
         CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
         i32 oy = obj->m_screenY;
         i32 ox = obj->m_screenX;
@@ -760,7 +746,7 @@ void CDDrawChildGroup::DrawObjectCounts() {
 
         view->WorldToViewport(&rc.right, &rc.bottom);
         drawHost->DrawCount(&rc, obj->GetSortKey());
-    } while (pos != NULL);
+    }
 }
 
 // @dead-code
@@ -1003,19 +989,17 @@ RVA(0x0015abc0, 0x5e)
 i32 CDDrawChildGroup::CountSerializableObjects() {
     i32 objectCount = 0;
     POSITION pos = m_registeredGameObjectsById.GetStartPosition();
-    if (pos != NULL) {
-        do {
-            void* key = NULL;
-            CWwdGameObject* object = NULL;
-            MapGetNext(m_registeredGameObjectsById, pos, key, object);
-            if (object != NULL
-                && !HAS(
-                    static_cast<WwdGameObjectFlags>(object->m_flags),
-                    WWD_GAME_OBJECT_FLAG_SKIP_SERIALIZATION
-                )) {
-                ++objectCount;
-            }
-        } while (pos != NULL);
+    while (pos != NULL) {
+        void* key = NULL;
+        CWwdGameObject* object = NULL;
+        MapGetNext(m_registeredGameObjectsById, pos, key, object);
+        if (object != NULL
+            && !HAS(
+                static_cast<WwdGameObjectFlags>(object->m_flags),
+                WWD_GAME_OBJECT_FLAG_SKIP_SERIALIZATION
+            )) {
+            ++objectCount;
+        }
     }
     return objectCount;
 }
@@ -1030,19 +1014,17 @@ i32 CDDrawChildGroup::DispatchSerializationToObjects(
         return 0;
     }
     POSITION pos = m_registeredGameObjectsById.GetStartPosition();
-    if (pos != NULL) {
-        do {
-            void* key = NULL;
-            CWwdGameObject* val = NULL;
-            MapGetNext(m_registeredGameObjectsById, pos, key, val);
-            if (val != NULL
-                && !HAS(
-                    static_cast<WwdGameObjectFlags>(val->m_flags),
-                    WWD_GAME_OBJECT_FLAG_SKIP_SERIALIZATION
-                )) {
-                val->SerializeDispatch(ar, mode, typeId, val);
-            }
-        } while (pos != NULL);
+    while (pos != NULL) {
+        void* key = NULL;
+        CWwdGameObject* val = NULL;
+        MapGetNext(m_registeredGameObjectsById, pos, key, val);
+        if (val != NULL
+            && !HAS(
+                static_cast<WwdGameObjectFlags>(val->m_flags),
+                WWD_GAME_OBJECT_FLAG_SKIP_SERIALIZATION
+            )) {
+            val->SerializeDispatch(ar, mode, typeId, val);
+        }
     }
     return 1;
 }
@@ -1053,20 +1035,18 @@ i32 CDDrawChildGroup::WriteObjectSnapshots(CFileMemBase* ar, LogicTypeId typeId)
         return 0;
     }
     POSITION pos = m_registeredGameObjectsById.GetStartPosition();
-    if (pos != NULL) {
-        do {
-            void* key = NULL;
-            CWwdGameObject* val = NULL;
-            MapGetNext(m_registeredGameObjectsById, pos, key, val);
-            if (val != NULL
-                && !HAS(
-                    static_cast<WwdGameObjectFlags>(val->m_flags),
-                    WWD_GAME_OBJECT_FLAG_SKIP_SERIALIZATION
-                )) {
+    while (pos != NULL) {
+        void* key = NULL;
+        CWwdGameObject* val = NULL;
+        MapGetNext(m_registeredGameObjectsById, pos, key, val);
+        if (val != NULL
+            && !HAS(
+                static_cast<WwdGameObjectFlags>(val->m_flags),
+                WWD_GAME_OBJECT_FLAG_SKIP_SERIALIZATION
+            )) {
 
-                val->WriteSnapshot(ar, typeId);
-            }
-        } while (pos != NULL);
+            val->WriteSnapshot(ar, typeId);
+        }
     }
     return 1;
 }

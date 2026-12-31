@@ -331,18 +331,17 @@ i32 CGameLevel::BroadPhase(CGameObject* t, i32 candX, i32 candY) {
     while (pos != NULL) {
         CGameObject* obj = children->NextChild(pos);
         if (obj != t && (obj->m_flags & IDX(WWD_GAME_OBJECT_FLAG_COLLIDE_WITH_OBJECTS))
-            && (t->CollisionBits(obj)) && t->m_extent.left != COORD_UNSET
-            && obj->m_extent.left != COORD_UNSET) {
+            && (t->CollisionBits(obj)) && t->HasMovementBounds() && obj->HasMovementBounds()) {
             RECT bounds;
             if (!t->ExtentsOverlapAt(t->m_screenX, t->m_screenY, obj, bounds)) {
                 if (t->ExtentsOverlapAt(candX, candY, obj, bounds)) {
-                    i32 fire;
+                    b32 fire;
                     if (t->m_collisionLogic != NULL) {
                         fire = t->NotifyCollision(obj);
                     } else {
-                        fire = 1;
+                        fire = true;
                     }
-                    if (fire != 0) {
+                    if (fire != false) {
                         if (t->CollisionBits(obj)) {
                             if (obj->m_collisionLogic != NULL) {
                                 obj->NotifyCollision(t);
@@ -369,7 +368,7 @@ RVA_COMPGEN(0x001682a0, 0x46, ??1CObjectActivationGrid@@UAE@XZ)
 RVA_COMPGEN(0x00168bf0, 0x1e, ??_GCWwdGrid@@UAEPAXI@Z)
 RVA_COMPGEN(0x00168c10, 0x46, ??1CWwdGrid@@UAE@XZ)
 
-BOOL CWwdSpatialMgr::Init(
+b32 CWwdSpatialMgr::Init(
     CDDrawChildGroup* owner,
     RECT* levelBounds,
     i32* defaultGridCellSize,
@@ -424,8 +423,8 @@ BOOL CWwdSpatialMgr::Init(
                 levelBounds->bottom
             );
             SetActiveCenter(-22222, -22222);
-            return TRUE;
+            return true;
         }
     }
-    return FALSE;
+    return false;
 }

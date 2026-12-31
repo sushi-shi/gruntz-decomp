@@ -47,7 +47,7 @@ public:
         Unload();
     }
 
-    virtual BOOL IsLoaded() OVERRIDE;
+    virtual b32 IsLoaded() OVERRIDE;
 
     RVA(0x0015b5d0, 0x7c)
     virtual void Unload() OVERRIDE {
@@ -71,7 +71,7 @@ public:
         CRenderState::Unload();
     }
 
-    virtual BOOL Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate);
+    virtual b32 Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate);
 
     virtual void Render(CRenderBuffer* ctx) = 0;
     virtual void BltDirty(CRenderBuffer* dst, CRenderBuffer* src) = 0;
@@ -79,7 +79,7 @@ public:
     virtual void
     BltDirtyRegions(CRenderBuffer* dst, CRenderBuffer* src, CRenderBuffer* restoreSrc) = 0;
 
-    virtual BOOL
+    virtual b32
     SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object);
 
     void Notify(CGameObject* p);
@@ -139,13 +139,13 @@ public:
         return m_objectId;
     }
 
-    BOOL HasMovementBounds() const {
+    b32 HasMovementBounds() const {
         return m_extent.left != COORD_UNSET;
     }
-    BOOL HasHitBounds() const {
+    b32 HasHitBounds() const {
         return m_area.left != COORD_UNSET;
     }
-    BOOL HasAttackBounds() const {
+    b32 HasAttackBounds() const {
         return m_switchRect.left != COORD_UNSET;
     }
 
@@ -166,7 +166,7 @@ public:
         return bounds;
     }
 
-    BOOL ExtentsOverlapAt(const i32& x, const i32& y, CGameObject* b, RECT& bounds) const {
+    b32 ExtentsOverlapAt(const i32& x, const i32& y, CGameObject* b, RECT& bounds) const {
         const RECT& aBounds = ExtentAt(x, y, bounds);
         i32 bLeft = b->m_screenX + b->m_extent.left;
         i32 bTop = b->m_extent.top + b->m_screenY;
@@ -176,19 +176,19 @@ public:
                && aBounds.bottom >= bTop;
     }
 
-    BOOL PrepareSave(CFileMemBase* ar);
-    BOOL Serialize(CFileMemBase* ar);
-    BOOL WriteSnapshot(CFileMemBase* dst, LogicTypeId unused);
-    BOOL Deserialize(CFileMemBase* ar);
-    BOOL ResolveCarrier(BOOL gate);
+    b32 PrepareSave(CFileMemBase* ar);
+    b32 Serialize(CFileMemBase* ar);
+    b32 WriteSnapshot(CFileMemBase* dst, LogicTypeId unused);
+    b32 Deserialize(CFileMemBase* ar);
+    b32 ResolveCarrier(b32 gate);
 
-    BOOL EnsureHitLogic(CLogicRecord* logicTemplate);
-    BOOL EnsureAttackLogic(CLogicRecord* logicTemplate);
-    BOOL EnsureBumpLogic(CLogicRecord* logicTemplate);
+    b32 EnsureHitLogic(CLogicRecord* logicTemplate);
+    b32 EnsureAttackLogic(CLogicRecord* logicTemplate);
+    b32 EnsureBumpLogic(CLogicRecord* logicTemplate);
     void AddLogicHit(char* key);
     void AddLogicAttack(char* key);
     void AddLogicBump(char* key);
-    BOOL NotifyForEventCode(i32 eventCode);
+    b32 NotifyForEventCode(i32 eventCode);
 
     void AttachToOwner(CGameWorld* owner, i32 id);
 
@@ -352,14 +352,14 @@ public:
         CGameObject::Unload();
     }
     virtual LoadableClassId GetClassId() OVERRIDE;
-    virtual BOOL Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) OVERRIDE;
+    virtual b32 Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) OVERRIDE;
     virtual void Render(CRenderBuffer* ctx) OVERRIDE;
     virtual void BltDirty(CRenderBuffer* dst, CRenderBuffer* src) OVERRIDE;
     virtual void BltDirtyEx(CRenderSurface* dst, CRenderBuffer* src, CRenderBuffer* restoreSrc)
         OVERRIDE;
     virtual void BltDirtyRegions(CRenderBuffer* dst, CRenderBuffer* src, CRenderBuffer* restoreSrc)
         OVERRIDE;
-    virtual BOOL
+    virtual b32
     SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
         OVERRIDE;
 
@@ -385,15 +385,15 @@ public:
     }
     void SetImageFrameByName(const char* key, i32 frame);
     void SetImageSetByName(const char* name);
-    BOOL SetAnimationByName(const char* key, BOOL advanceImmediately);
-    BOOL SetSoundCueByName(const char* name);
-    void SetAnimation(CAnimationSequence* animation, BOOL advanceImmediately);
-    BOOL IntersectsViewport();
+    b32 SetAnimationByName(const char* key, b32 advanceImmediately);
+    b32 SetSoundCueByName(const char* name);
+    void SetAnimation(CAnimationSequence* animation, b32 advanceImmediately);
+    b32 IntersectsViewport();
 
     void ClampToFirstFrame();
     void ClampToLastFrame();
-    BOOL ReadSpriteState(CFileMemBase* stream);
-    BOOL WriteSpriteState(CFileMemBase* stream);
+    b32 ReadSpriteState(CFileMemBase* stream);
+    b32 WriteSpriteState(CFileMemBase* stream);
 
     i32 m_reserved18c; // reset to -1 with m_frameIndex; never read
     i32 m_frameIndex;
@@ -410,7 +410,7 @@ public:
         m_reserved1f8 = 0;
     }
     virtual ~CWwdGameObject() OVERRIDE;
-    virtual BOOL IsLoaded() OVERRIDE;
+    virtual b32 IsLoaded() OVERRIDE;
 
     RVA(0x0015bf00, 0xa1)
     virtual void Unload() OVERRIDE {
@@ -424,7 +424,7 @@ public:
     }
     virtual LoadableClassId GetClassId() OVERRIDE;
 
-    virtual BOOL Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) OVERRIDE;
+    virtual b32 Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) OVERRIDE;
     virtual void Render(CRenderBuffer* ctx) OVERRIDE;
     virtual void BltDirty(CRenderBuffer* dst, CRenderBuffer* src) OVERRIDE;
     virtual void BltDirtyEx(CRenderSurface* dst, CRenderBuffer* src, CRenderBuffer* restoreSrc)
@@ -433,8 +433,8 @@ public:
         OVERRIDE;
 
     void Clear();
-    BOOL AddChild(CGameObject* child);
-    BOOL RemoveChild(CGameObject* child);
+    b32 AddChild(CGameObject* child);
+    b32 RemoveChild(CGameObject* child);
     i32 DispatchChildLogic();
 
     CWwdGameObject*
@@ -452,7 +452,7 @@ public:
     CWwdDeferredObject(CGameWorld* owner, i32 id, i32 objectFlags)
         : CGameObject(owner, id, objectFlags, INLINE_BASE_AND_REGION) {}
     virtual ~CWwdDeferredObject() OVERRIDE;
-    virtual BOOL IsLoaded() OVERRIDE;
+    virtual b32 IsLoaded() OVERRIDE;
 
     RVA(0x0015bc50, 0x7c)
     virtual void Unload() OVERRIDE {
@@ -466,7 +466,7 @@ public:
     virtual void BltDirtyRegions(CRenderBuffer* dst, CRenderBuffer* src, CRenderBuffer* restoreSrc)
         OVERRIDE;
 
-    virtual BOOL SetupDeferred(i32 sortKey, CLogicRecord* logicTemplate);
+    virtual b32 SetupDeferred(i32 sortKey, CLogicRecord* logicTemplate);
 };
 
 class CWwdDotObject : public CGameObject {
@@ -476,7 +476,7 @@ public:
         m_dotColor = 0;
     }
     virtual ~CWwdDotObject() OVERRIDE;
-    virtual BOOL IsLoaded() OVERRIDE;
+    virtual b32 IsLoaded() OVERRIDE;
 
     RVA(0x0015c200, 0x82)
     virtual void Unload() OVERRIDE {
@@ -491,7 +491,7 @@ public:
     virtual void BltDirtyRegions(CRenderBuffer* dst, CRenderBuffer* src, CRenderBuffer* restoreSrc)
         OVERRIDE;
 
-    virtual BOOL SetupDot(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate, i32 dotColor);
+    virtual b32 SetupDot(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate, i32 dotColor);
     virtual u8 GetDotColor();
     virtual void SetDotColor(u8 dotColor);
 

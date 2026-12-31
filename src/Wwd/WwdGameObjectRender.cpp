@@ -107,7 +107,7 @@ void CWwdDotObject::BltDirtyRegions(
 }
 
 RVA(0x001665e0, 0x55)
-BOOL CWwdGameObject::Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) {
+b32 CWwdGameObject::Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) {
     CLEAR_WWD_GAME_OBJECT_CHILDREN;
     return CGameObject::Setup(x, y, sortKey, logicTemplate) != 0;
 }
@@ -159,16 +159,16 @@ CWwdGameObject::CreateNamed(int id, int x, int y, int sortKey, const char* name,
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001667e0, 0x2f)
-BOOL CWwdGameObject::AddChild(CGameObject* child) {
+b32 CWwdGameObject::AddChild(CGameObject* child) {
     if (child == NULL) {
-        return FALSE;
+        return false;
     }
     POSITION pos = m_children.AddTail(static_cast<CObject*>(child));
     if (pos == NULL) {
-        return FALSE;
+        return false;
     }
     child->m_posCache = pos;
-    return TRUE;
+    return true;
 }
 
 RVA(0x00166810, 0x32)
@@ -179,16 +179,16 @@ void CWwdGameObject::Clear() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00166850, 0x29)
-BOOL CWwdGameObject::RemoveChild(CGameObject* child) {
+b32 CWwdGameObject::RemoveChild(CGameObject* child) {
     if (child == NULL) {
-        return FALSE;
+        return false;
     }
     POSITION pos = child->m_posCache;
     if (pos == NULL) {
-        return FALSE;
+        return false;
     }
     m_children.RemoveAt(pos);
-    return TRUE;
+    return true;
 }
 
 // @dead-code
