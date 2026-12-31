@@ -356,6 +356,7 @@ GruntBehavior.cpp:s_normalgruntDeath		s_normalgruntDeath	_s_normalgruntDeath$S	f
 0x00253c5c	0x00253c5c	g_ailMidiDriver	?g_ailMidiDriver@@3PAU_MDI_DRIVER@@A	extern	.bss	4	1	midimgr	src/MidiMgr/MidiMgr.cpp	include/MidiMgr/Midi.h	1	1		3	ok	not judged: the only judged global of its unit	agrees	b684186f0e38	pending	
 0x002bf420	0x002bf420	zMinErr::ef	?ef@zMinErr@@0P6AXPBDH@ZA	class static	.bss	4	1	minerr	src/ZTools/errclass/minerr.cpp	include/ZTools/Error.h	1	1		2	ok	fits	agrees	4b7ca282c78a	pending	
 0x002bf428	0x002bf428	zMinErr::caller_ip	?caller_ip@zMinErr@@0KA	class static	.bss	4	1	minerr	src/ZTools/errclass/minerr.cpp	include/ZTools/Error.h	1	1		2	ok	fits	agrees	0dd0d7b89a3d	pending	
+0x001f04e8	0x001f04e8	g_defaultMaxStep	?g_defaultMaxStep@@3IB	extern	.rdata	4	1	movinglogic	src/Gruntz/MovingLogic.cpp	include/Gruntz/MovingLogic.h	1	1		1	ok		agrees	69dce40c0c35	pending	
 0x00211d88	0x00211d88	g_dropPlayerId	?g_dropPlayerId@@3HA	extern	.data	4	1	multi	src/Gruntz/Multi.cpp	include/NetMgr/NetMgr.h	1	1		1	ok		agrees	d2fb1f144b51	pending	
 0x00211d8c	0x00211d8c	g_serviceId	?g_serviceId@@3HA	extern	.data	4	1	multi	src/Gruntz/Multi.cpp	include/Gruntz/Multi.h	1	1		1	ok		agrees	31a6112f6368	pending	
 0x00211ec4	0x00211ec4	g_gameKey	?g_gameKey@@3PADA	extern	.data	9	1	multi	src/Gruntz/Multi.cpp	include/Gruntz/Multi.h	1	1		1	ok		agrees	a3ef7b3b349b	pending	
@@ -428,9 +429,6 @@ GruntBehavior.cpp:s_normalgruntDeath		s_normalgruntDeath	_s_normalgruntDeath$S	f
 0x0024c3f0	0x0024c3f0	g_playerColorAvailable	?g_playerColorAvailable@@3PAHA	extern	.bss	68	1	play	src/Gruntz/Play.cpp	include/Gruntz/Play.h	1	1		1	ok	out of place	agrees	14e933a827a1	pending	
 0x002bf3bc	0x002bf3bc	g_engineFrameDelta	?g_engineFrameDelta@@3IA	extern	.bss	4	1	play	src/Gruntz/Play.cpp	include/Gruntz/FrameClock.h	1	1		23	ok	not judged: apart from its unit's retail block	agrees	a5d941eba1bd	pending	
 0x002bf3c0	0x002bf3c0	g_engineTimeMs	?g_engineTimeMs@@3IA	extern	.bss	4	1	play	src/Gruntz/Play.cpp	include/Gruntz/FrameClock.h	1	1		7	ok	not judged: apart from its unit's retail block	agrees	6e878d38d823	pending	
-0x001f04b0	0x001f04b0	g_movingLogicMin	?g_movingLogicMin@@3NB	extern	.rdata	8	1	projectile	src/Gruntz/Projectile.cpp	include/Gruntz/MotionState.h	1	1		2	ok		agrees	f50b02058a29	pending	
-0x001f04b8	0x001f04b8	g_movingLogicMax	?g_movingLogicMax@@3NB	extern	.rdata	8	1	projectile	src/Gruntz/Projectile.cpp	include/Gruntz/MotionState.h	1	1		2	ok		agrees	7173937d5f2b	pending	
-0x001f04e8	0x001f04e8	g_defaultMaxStep	?g_defaultMaxStep@@3IB	extern	.rdata	4	1	projectile	src/Gruntz/Projectile.cpp	include/Gruntz/MovingLogic.h	1	1		1	ok		agrees	3d5aeeb79237	pending	
 0x0024c758	0x0024c758	CActRegPool<CProjectile>::s_table	?s_table@?$CActRegPool@VCProjectile@@@@2V?$zDArray@P8CUserLogic@@AEHXZ@@A	class static	.bss	36	1	projectile	src/Gruntz/Projectile.cpp	include/Gruntz/ActReg.h	1	1		1	ok	out of place	agrees	5a145768e842	pending	
 0x0024c780	0x0024c780	CActRegPool<CTimeBomb>::s_table	?s_table@?$CActRegPool@VCTimeBomb@@@@2V?$zDArray@P8CUserLogic@@AEHXZ@@A	class static	.bss	36	1	projectile	src/Gruntz/Projectile.cpp	include/Gruntz/ActReg.h	1	1		1	ok	out of place	agrees	125c4ae55936	pending	
 0x002bf480	0x002bf480	zPTree::ceh	?ceh@zPTree@@0VzErrHandler@@A	class static	.bss	24	1	ptctdt	src/ZTools/ptree/ptctdt.cpp	include/ZTools/PTree.h	1	1		2	ok	not judged: the only judged global of its unit	agrees	fa2b295b8833	pending	
@@ -489,6 +487,8 @@ GruntBehavior.cpp:s_normalgruntDeath		s_normalgruntDeath	_s_normalgruntDeath$S	f
 0x0024e810	0x0024e810	CActRegPool<CTileTrigger>::s_table	?s_table@?$CActRegPool@VCTileTrigger@@@@2V?$zDArray@P8CUserLogic@@AEHXZ@@A	class static	.bss	36	1	tilelogicpump	src/Gruntz/TileLogicPump.cpp	include/Gruntz/ActReg.h	1	1		1	ok	out of place	agrees	826c1bdf731b	pending	
 0x0024e978	0x0024e978	CActRegPool<CToobSpikez>::s_table	?s_table@?$CActRegPool@VCToobSpikez@@@@2V?$zDArray@P8CUserLogic@@AEHXZ@@A	class static	.bss	36	1	toobspikez	src/Gruntz/ToobSpikez.cpp	include/Gruntz/ActReg.h	1	1		1	ok	fits	agrees	4aa51f236a27	pending	
 0x00244ca4	0x00244ca4	g_defaultGruntColorIndex	?g_defaultGruntColorIndex@@3HA	extern	.bss	4	1	triggermgr	src/Gruntz/TriggerMgr.cpp	include/Gruntz/TriggerMgr.h	1	1		3	ok	not judged: the only judged global of its unit	agrees	a13b77aff256	pending	
+0x001f04b0	0x001f04b0	g_movingLogicMin	?g_movingLogicMin@@3NB	extern	.rdata	8	1	typekeycoll	src/Gruntz/MovingLogicSerial.cpp	include/Gruntz/MotionState.h	1	1		2	ok		agrees	f117e7cbcc4b	pending	
+0x001f04b8	0x001f04b8	g_movingLogicMax	?g_movingLogicMax@@3NB	extern	.rdata	8	1	typekeycoll	src/Gruntz/MovingLogicSerial.cpp	include/Gruntz/MotionState.h	1	1		2	ok		agrees	3328d364ecea	pending	
 0x0020ccc4	0x0020ccc4	g_videoResolutionMode	?g_videoResolutionMode@@3W4Resolution@@A	extern	.data	4	1	videoconfig	src/Gruntz/VideoConfig.cpp		1	0		1	ok		agrees	cd7418eb40ee	pending	
 0x0022bd64	0x0022bd64	g_unusedMusicEnabledSnapshot	?g_unusedMusicEnabledSnapshot@@3HA	extern	.bss	4	1	videoconfig	src/Gruntz/VideoConfig.cpp	include/Gruntz/VideoConfig.h	1	1		1	ok	fits	agrees	b1c321ce5f2e	pending	
 0x0022bd68	0x0022bd68	g_savedScrollSpeed	?g_savedScrollSpeed@@3HA	extern	.bss	4	1	videoconfig	src/Gruntz/VideoConfig.cpp	include/Gruntz/VideoConfig.h	1	1		1	ok	fits	agrees	31650b164c58	pending	
@@ -531,7 +531,7 @@ GruntBehavior.cpp:s_normalgruntDeath		s_normalgruntDeath	_s_normalgruntDeath$S	f
 0x002bf408	0x002bf408	zBitSet::ceh	?ceh@zBitSet@@0VzErrHandler@@A	class static	.bss	24	1	zbitsetctdt	src/ZTools/ZBitSetCtDt.cpp	include/ZTools/BitSet.h	1	1		2	ok	not judged: the only judged global of its unit	agrees	4dbe65ed5dab	pending	
 0x0021adf4	0x0021adf4	g_out_of_memory	?g_out_of_memory@@3PADA	extern	.data	14	1	zdvecrealloc	src/ZTools/ZDVecRealloc.cpp	include/ZTools/ZVec.h	1	1		2	ok		agrees	6b915b894ea1	pending	
 0x002bf468	0x002bf468	_zvec::ceh	?ceh@_zvec@@1VzErrHandler@@A	class static	.bss	24	1	zvecctdt	src/ZTools/ZVecCtDt.cpp	include/ZTools/ZVec.h	1	1		2	ok	not judged: the only judged global of its unit	agrees	3b9e26dc9594	pending	
-GameRand.h:GetRandomNumber()::s_holdrand		GetRandomNumber()::s_holdrand	_?s_holdrand@?1??GetRandomNumber@?A0x87EB54C2@@YAHXZ@4JA$S	function static	-		0		include/Gruntz/GameRand.h		1	0		1				697baa3470dc	pending	
+GameRand.h:GetRandomNumber()::s_holdrand		GetRandomNumber()::s_holdrand	_?s_holdrand@?1??GetRandomNumber@?A0xC89DACE2@@YAHXZ@4JA$S	function static	-		0		include/Gruntz/GameRand.h		1	0		1				232860f110a8	pending	
 GameText.h:g_msgCaption		g_msgCaption	?g_msgCaption@@3PADA	extern	-		0			include/Gruntz/GameText.h	0	1		0				025cd5009d2c	pending	
 Grunt.h:g_gruntSpawnClock		g_gruntSpawnClock	?g_gruntSpawnClock@@3IA	extern	-		0			include/Gruntz/Grunt.h	0	1		0				54283394720c	pending	
 GruntDirStatics.h:s_gruntDirCenter		s_gruntDirCenter	_s_gruntDirCenter$S	header static	-		106		include/Gruntz/GruntDirStatics.h		1	0		3		out of place (106 of 106 units)		12aa99492231	pending	

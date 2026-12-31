@@ -1750,7 +1750,7 @@ value:c:@S@CFaderRadial@FI@m_unusedZero	value	value CFaderRadial::m_unusedZero	i
 value:c:FaderRadial.cpp@S@CFaderRadial@F@ApplyInit#*$@S@CFaderConfig#@x	value	value ApplyInit::x	i32	0	1	src/DDrawMgr/FaderRadial.cpp	1		0	7af098161d7c	auto:loop-counter	
 value:c:FaderRadial.cpp@S@CFaderRadial@F@ApplyInit#*$@S@CFaderConfig#@y	value	value ApplyInit::y	i32	0	1	src/DDrawMgr/FaderRadial.cpp	1		0	86dfd91f6434	auto:loop-counter	
 value:c:FaderRadial.cpp@S@CFaderRadial@F@RenderFrame#I#@i	value	value RenderFrame::i	i32	0	1	src/DDrawMgr/FaderRadial.cpp	1		0	8a9db3fb5627	auto:loop-counter	
-call:c:@F@_access:argument:2	call	call _access(const char *, int):argument:2	int	0	1	src/DDrawMgr/FaderShape.cpp	1		0	fb8b4b17bb7d	pending	
+call:c:@F@access:argument:2	call	call access(const char *, int):argument:2	int	0	1	src/DDrawMgr/FaderShape.cpp	1		0	d5a450c06b8f	pending	
 call:c:@S@CFaderShape@F@RenderTile#I#I#:argument:1/via:+[0]//[1]	call	call CFaderShape::RenderTile(i32, i32):argument:1 via +[0]//[1]	i32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	413b28670181	pending	
 call:c:@S@CFaderShape@F@RenderTile#I#I#:argument:1/via:-[0]/-[0]//[1]	call	call CFaderShape::RenderTile(i32, i32):argument:1 via -[0]/-[0]//[1]	i32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	6f69642d6297	pending	
 call:c:@S@CFaderShape@F@RenderWarpTile#I#I#:argument:1/via:+[0]//[1]	call	call CFaderShape::RenderWarpTile(i32, i32):argument:1 via +[0]//[1]	i32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	ae0501268ea9	pending	
@@ -1774,7 +1774,7 @@ return:c:@S@CFaderShape@F@GetFrameCount#	return	return CFaderShape::GetFrameCoun
 return:c:@S@CFaderShape@F@GetFrameCount#/via:-[1]/*[1]	return	return CFaderShape::GetFrameCount() via -[1]/*[1]	i32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	d6251acfa2cf	pending	
 return:c:@S@CFaderShape@F@GetFrameCount#/via:/[0]/-[1]/*[1]	return	return CFaderShape::GetFrameCount() via /[0]/-[1]/*[1]	i32	4	1	src/DDrawMgr/FaderShape.cpp	1		0	919fbec98979	pending	
 return:c:@S@CFaderShape@F@GetFrameCount#/via:/[1]	return	return CFaderShape::GetFrameCount() via /[1]	i32	2	1	src/DDrawMgr/FaderShape.cpp	1		0	015f067b7c67	pending	
-value:c:@F@_access	value	value _access(const char *, int)	int	0	1	src/DDrawMgr/FaderShape.cpp	1		0	51692578b17c	pending	
+value:c:@F@access	value	value access(const char *, int)	int	0	1	src/DDrawMgr/FaderShape.cpp	1		0	c2b6dfc490ec	pending	
 value:c:@S@CFader@FI@m_previousFrame	value	value CFader::m_previousFrame	i32	0	5	src/DDrawMgr/FaderShape.cpp	4		0	35119c4bcd31	pending	
 value:c:@S@CFaderShape@FI@m_warpTable/via:*[1]	value	value CFaderShape::m_warpTable via *[1]	i32 *	2	1	src/DDrawMgr/FaderShape.cpp	1		0	e8717cfc3ac0	pending	
 value:c:FaderShape.cpp@S@CFaderShape@F@ApplyInit#*$@S@CFaderConfig#@i	value	value ApplyInit::i	i32	0	3	src/DDrawMgr/FaderShape.cpp	1		0	81ee89d9b260	auto:loop-counter	
@@ -3421,11 +3421,11 @@ nodest:Dialogs.cpp:DoDataExchange(CDataExchange *):trivial-function-literal	node
 operand(<):c:Dialogs.cpp@S@CBattlezDlg@F@DoDataExchange#*$@S@CDataExchange#@i	operand(<)	operand(<) DoDataExchange::i	i32	4	10	src/Gruntz/Dialogs.cpp	1		0	283df1ba4dd1	pending	
 operand(<):c:Dialogs.cpp@S@CBattlezDlg@F@PaintPlayerColorControls#@i	operand(<)	operand(<) PaintPlayerColorControls::i	i32	4	1	src/Gruntz/Dialogs.cpp	1		0	1813ddfb6e87	pending	
 operand(|):c:Dialogs.cpp@S@CBattlezDlg@F@PaintPlayerColorControls#@shade/via:<<[1]	operand(|)	operand(|) PaintPlayerColorControls::shade via <<[1]	i32	8	2	src/Gruntz/Dialogs.cpp	1		0	91219c671122	pending	
-return:c:@F@BattlezMapComboEditProc#*$@S@HWND__#i#i#L#	return	return BattlezMapComboEditProc(HWND, UINT, WPARAM, LPARAM)	i32	0	1	src/Gruntz/Dialogs.cpp	1		0	24bd5f277a37	pending	
 return:c:@S@CBattlezDlg@F@GetMaxGruntzSelection#I#/via:+[1]	return	return CBattlezDlg::GetMaxGruntzSelection(i32) via +[1]	i32	1	1	src/Gruntz/Dialogs.cpp	1		0	0685bc12b318	pending	
 return:c:@S@CBattlezDlg@F@OnInitDialog#	return	return CBattlezDlg::OnInitDialog()	i32	1	1	src/Gruntz/Dialogs.cpp	1		0	e88bbb85c2b0	pending	
 return:c:@S@CBattlezDlg@F@SetPlayerColor#I#$@E@ColorTint#	return	return CBattlezDlg::SetPlayerColor(i32, ColorTint)	i32	1	1	src/Gruntz/Dialogs.cpp	1		0	bd087bf27132	pending	
 return:c:@S@CBattlezDlg@F@UnusedMsgHandler#	return	return CBattlezDlg::UnusedMsgHandler()	i32	0	1	src/Gruntz/Dialogs.cpp	1		0	4b0082323466	pending	
+return:c:Dialogs.cpp@F@BattlezMapComboEditProc#*$@S@HWND__#i#i#L#	return	return BattlezMapComboEditProc(HWND, UINT, WPARAM, LPARAM)	i32	0	1	src/Gruntz/Dialogs.cpp	1		0	559153757e7b	pending	
 value:c:@S@CBattlezDlg@F@GetPlayerTypeSelection#I#	value	value CBattlezDlg::GetPlayerTypeSelection(i32)	i32	0	1	src/Gruntz/Dialogs.cpp	1		0	5f96e73c6fe8	pending	
 value:c:@S@CComboBox@F@GetCurSel#1	value	value CComboBox::GetCurSel()	int	0	2	src/Gruntz/Dialogs.cpp	2		0	4799c658fd69	pending	
 value:c:@S@GruntzPlayer@FI@m_difficulty/via:CXX_STATIC_CAST_EXPR/-[1]	value	value GruntzPlayer::m_difficulty via CXX_STATIC_CAST_EXPR/-[1]	BattlezDifficulty	1	2	src/Gruntz/Dialogs.cpp	2	BZDIFF_NORMAL=1	0	3957114bd986	pending	
@@ -4708,7 +4708,7 @@ nodest:GruntzMgr.cpp:LaunchWebBrowser(char *):trivial-function-literal	nodest	La
 nodest:GruntzMgr.cpp:ResetPlayerSlot(i32):comparison-or-bound	nodest	ResetPlayerSlot(i32): comparison-or-bound		4	1	src/Gruntz/GruntzMgr.cpp	1		0	f2e1245d2f41	pending	
 nodest:GruntzMgr.cpp:Run(CGameWnd *, char *):existing-symbol	nodest	Run(CGameWnd *, char *): existing-symbol		0	1	src/Gruntz/GruntzMgr.cpp	1		0	54438fb0f12e	auto:proven-replacement	
 nodest:GruntzMgr.cpp:Run(CGameWnd *, char *):trivial-function-literal	nodest	Run(CGameWnd *, char *): trivial-function-literal		0	4	src/Gruntz/GruntzMgr.cpp	1		0	fa1c39e5e14a	pending	
-operand(&):c:@S@SaveSlot@Ua@FI@m_flags	operand(&)	operand(&) (anonymous union at include/Gruntz/SaveGame.h)::m_flags	u8	1	3	src/Gruntz/GruntzMgr.cpp	2		0	c2018c114264	pending	
+operand(&):c:@S@SaveSlot@Ua@FI@m_flags	operand(&)	operand(&) (anonymous union at include/Gruntz/SaveGame.h)::m_flags	u8	1	3	src/Gruntz/GruntzMgr.cpp	2		1	c2018c114264	pending	
 operand(<):c:@F@strlen	operand(<)	operand(<) strlen(const char *)	size_t	2,3	2	src/Gruntz/GruntzMgr.cpp	2		0	8c3f77b1a7b6	pending	
 operand(<):c:GruntzMgr.cpp@F@LaunchPortalExe#*C#@len	operand(<)	operand(<) LaunchPortalExe::len	i32	1	1	src/Gruntz/GruntzMgr.cpp	1		0	d22795d747c0	pending	
 operand(<):c:GruntzMgr.cpp@S@CGruntzMgr@F@AdvanceComputerPlayerTurns#@i/via:+[1]	operand(<)	operand(<) AdvanceComputerPlayerTurns::i via +[1]	i32	1	1	src/Gruntz/GruntzMgr.cpp	1		0	063059942834	pending	
@@ -5666,6 +5666,7 @@ value:c:Minimap.cpp@S@CMinimap@F@Refresh#I#I#@x	value	value Refresh::x	u32	0	1	s
 value:c:Minimap.cpp@S@CMinimap@F@Refresh#I#I#@y	value	value Refresh::y	u32	0	1	src/Gruntz/Minimap.cpp	1		0	da5e48e1591f	auto:loop-counter	
 extent:c:MovingLogic.cpp@S@CMovingLogic@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#@buf	extent	extent SerializeDispatch::buf	char[256]	256	1	src/Gruntz/MovingLogic.cpp	1		0	a8e1206a71f8	pending	
 return:c:@S@CMovingLogic@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	return	return CMovingLogic::SerializeDispatch(CFileMemBase *, SerialMode, LogicTypeId, CGameObject *)	i32	0	1	src/Gruntz/MovingLogic.cpp	1		0	d369d2f321b6	pending	
+value:c:@g_defaultMaxStep	value	value g_defaultMaxStep	u32	24	1	src/Gruntz/MovingLogic.cpp	1		0	98ee1cbbe002	auto:named-definition	
 value:c:MovingLogic.cpp@S@CMovingLogic@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#@accum	value	value SerializeDispatch::accum	ostrstream	256	1	src/Gruntz/MovingLogic.cpp	1		0	1b85af4f41ca	pending	
 call:c:@F@ActiveWait#i#:argument:1	call	call ActiveWait(u32):argument:1	u32	2,100,250	4	src/Gruntz/Multi.cpp	3		0	3b1ba1c6fde0	pending	
 call:c:@F@ActiveWait#i#:argument:1/via:-[0]	call	call ActiveWait(u32):argument:1 via -[0]	u32	31	1	src/Gruntz/Multi.cpp	1		0	79f7ee677189	pending	
@@ -5966,7 +5967,6 @@ operand(<):c:MultiStartDlg.cpp@S@CMultiStartDlg@F@RefreshPlayerControls#I#@slotI
 operand(<):c:MultiStartDlg.cpp@S@CMultiStartDlg@F@Watchdog#@i	operand(<)	operand(<) Watchdog::i	i32	4	1	src/Gruntz/MultiStartDlg.cpp	1		0	7af03cfc6517	pending	
 operand(>):c:MultiStartDlg.cpp@S@CMultiStartDlg@F@AppendChatLine#*1C#@len	operand(>)	operand(>) AppendChatLine::len	i32	0	1	src/Gruntz/MultiStartDlg.cpp	1		0	6ee1ead0cc54	auto:sign-test	
 operand(|):c:MultiStartDlg.cpp@S@CMultiStartDlg@F@PaintPlayerColorControls#@shade/via:<<[1]	operand(|)	operand(|) PaintPlayerColorControls::shade via <<[1]	i32	8	2	src/Gruntz/MultiStartDlg.cpp	1		0	fa880abd4bfa	pending	
-return:c:@F@MultiMapComboEditProc#*$@S@HWND__#i#i#L#	return	return MultiMapComboEditProc(HWND, UINT, WPARAM, LPARAM)	LRESULT	0	1	src/Gruntz/MultiStartDlg.cpp	1		0	be59684d529f	pending	
 return:c:@S@CMultiStartDlg@F@BuildLatencyOptions#	return	return CMultiStartDlg::BuildLatencyOptions()	i32	1	1	src/Gruntz/MultiStartDlg.cpp	1		0	6f8eebefdb59	pending	
 return:c:@S@CMultiStartDlg@F@EnableChatControls#	return	return CMultiStartDlg::EnableChatControls()	i32	1	1	src/Gruntz/MultiStartDlg.cpp	1		0	4db4c6deae40	pending	
 return:c:@S@CMultiStartDlg@F@GetLocalPlayerSlotIndex#/via:UNARY_OPERATOR	return	return CMultiStartDlg::GetLocalPlayerSlotIndex() via UNARY_OPERATOR	i32	-1	1	src/Gruntz/MultiStartDlg.cpp	1		0	51d19ef0c4cd	pending	
@@ -5980,6 +5980,7 @@ return:c:@S@CMultiStartDlg@F@RefreshLatencyControl#	return	return CMultiStartDlg
 return:c:@S@CMultiStartDlg@F@RefreshPlayerControls#I#	return	return CMultiStartDlg::RefreshPlayerControls(i32)	i32	0,1	2	src/Gruntz/MultiStartDlg.cpp	1		0	8e1aeacb552c	pending	
 return:c:@S@CMultiStartDlg@F@RefreshWorldControls#	return	return CMultiStartDlg::RefreshWorldControls()	i32	0,1	10	src/Gruntz/MultiStartDlg.cpp	1		0	eaae1db321d3	pending	
 return:c:@S@CMultiStartDlg@F@SetPlayerColor#I#$@E@ColorTint#	return	return CMultiStartDlg::SetPlayerColor(i32, ColorTint)	i32	0,1	2	src/Gruntz/MultiStartDlg.cpp	1		0	151840e80831	pending	
+return:c:MultiStartDlg.cpp@F@MultiMapComboEditProc#*$@S@HWND__#i#i#L#	return	return MultiMapComboEditProc(HWND, UINT, WPARAM, LPARAM)	LRESULT	0	1	src/Gruntz/MultiStartDlg.cpp	1		0	c0901fc16365	pending	
 value:c:@S@GruntzPlayer@FI@m_maxGruntz/via:+[1]	value	value GruntzPlayer::m_maxGruntz via +[1]	i32	1	4	src/Gruntz/MultiStartDlg.cpp	1		0	54d2e7699a63	pending	
 value:c:@g_latencyDisplayTick	value	value g_latencyDisplayTick	i32	0	2	src/Gruntz/MultiStartDlg.cpp	1		0	5d77cf0a0919	pending	
 value:c:@g_netStatsTick	value	value g_netStatsTick	i32	0	3	src/Gruntz/MultiStartDlg.cpp	1		0	07f04da97913	pending	
@@ -6607,7 +6608,6 @@ return:c:@S@CProjectile@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E
 return:c:@S@CTimeBomb@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	return	return CTimeBomb::SerializeDispatch(CFileMemBase *, SerialMode, LogicTypeId, CGameObject *)	i32	0	1	src/Gruntz/Projectile.cpp	1		0	b2b29824c93f	pending	
 return:c:@S@CTimeBomb@F@UpdateCountdown#	return	return CTimeBomb::UpdateCountdown()	i32	0	2	src/Gruntz/Projectile.cpp	1		0	42db2ef7e43e	pending	
 value:c:@S@CGameObject@FI@m_smarts/via:UNARY_OPERATOR	value	value CGameObject::m_smarts via UNARY_OPERATOR	i32	-1	1	src/Gruntz/Projectile.cpp	1		0	665662041d0f	pending	
-value:c:@g_defaultMaxStep	value	value g_defaultMaxStep	u32	24	1	src/Gruntz/Projectile.cpp	1		0	98ee1cbbe002	auto:named-definition	
 value:c:Projectile.cpp@S@CProjectile@F@AdvanceMotion#@offX	value	value AdvanceMotion::offX	i32	0,4,8,12,16,20	6	src/Gruntz/Projectile.cpp	1		0	ef14196896df	pending	
 value:c:Projectile.cpp@S@CProjectile@F@AdvanceMotion#@offY	value	value AdvanceMotion::offY	i32	0	1	src/Gruntz/Projectile.cpp	1		0	ffc82424328f	auto:local-zero-init	
 value:c:Projectile.cpp@S@CProjectile@F@AdvanceMotion#@offY/via:UNARY_OPERATOR	value	value AdvanceMotion::offY via UNARY_OPERATOR	i32	-20,-16,-12,-8,-4	5	src/Gruntz/Projectile.cpp	1		0	bc3c58941af1	pending	
@@ -6789,8 +6789,8 @@ value:c:SFSelectDevice.cpp@F@SFManager_SelectBestDevice#@r/via:CXX_STATIC_CAST_E
 value:c:SFSelectDevice.cpp@F@SFManager_SelectBestDevice#@r/via:CXX_STATIC_CAST_EXPR/+[1]	value	value SFManager_SelectBestDevice::r via CXX_STATIC_CAST_EXPR/+[1]	u8	64	1	src/Gruntz/SFSelectDevice.cpp	1		0	292dab6ad637	pending	
 return:c:@F@SaveFrontBufferShotImpl#*$@S@CRegMgr#*$@S@CGruntzMgr#I#I#*C#I#	return	return SaveFrontBufferShotImpl(CRegMgr *, CGruntzMgr *, i32, i32, char *, i32)	i32	0	2	src/Gruntz/SaveFrontBufferShot.cpp	1		0	b9d2b6bca9d9	pending	
 call:c:@F@SaveOverlayBufferShot#*$@S@CRegMgr#*$@S@CGruntzMgr#I#I#*C#I#:argument:6	call	call SaveOverlayBufferShot(CRegMgr *, CGruntzMgr *, i32, i32, char *, i32):argument:6	i32	1	1	src/Gruntz/SaveGame.cpp	1		0	77d0470df959	pending	
-call:c:@F@_itoa:argument:1/via:+[1]	call	call _itoa(int, char *, int):argument:1 via +[1]	int	1	1	src/Gruntz/SaveGame.cpp	1		0	8f14f2b6ce22	pending	
-call:c:@F@_itoa:argument:3	call	call _itoa(int, char *, int):argument:3	int	10	1	src/Gruntz/SaveGame.cpp	1		0	ea20e5f70c41	pending	
+call:c:@F@itoa:argument:1/via:+[1]	call	call itoa(int, char *, int):argument:1 via +[1]	int	1	1	src/Gruntz/SaveGame.cpp	1		0	d9aa7b22e33f	pending	
+call:c:@F@itoa:argument:3	call	call itoa(int, char *, int):argument:3	int	10	1	src/Gruntz/SaveGame.cpp	1		0	bc53ad0cb270	pending	
 call:c:@F@strncpy:argument:3/via:-[1]	call	call strncpy(char *, const char *, size_t):argument:3 via -[1]	size_t	1	1	src/Gruntz/SaveGame.cpp	1		0	22f591ea4892	auto:sizeof-arithmetic	
 extent:c:SaveGame.cpp@S@CSaveGame@F@InitializeSaveDirectory#*1C#@numbuf	extent	extent InitializeSaveDirectory::numbuf	char[16]	16	1	src/Gruntz/SaveGame.cpp	1		0	9dfe3c185800	pending	
 index:c:@S@SaveGameProgress@FI@m_header	index	index SaveGameProgress::m_header		0,1,2,3	5	src/Gruntz/SaveGame.cpp	1		0	da7d257d9f24	pending	
@@ -6798,6 +6798,8 @@ nodest:SaveGame.cpp:ComputeAll():trivial-function-literal	nodest	ComputeAll(): t
 operand(&):c:SaveGame.cpp@S@CSaveGame@F@Decode#*c#@t	operand(&)	operand(&) Decode::t	u8	255	1	src/Gruntz/SaveGame.cpp	1		0	421c05251d89	pending	
 operand(&):c:SaveGame.cpp@S@CSaveGame@F@Encode#*c#@t	operand(&)	operand(&) Encode::t	u8	255	1	src/Gruntz/SaveGame.cpp	1		0	ce8266e46a99	pending	
 operand(<):c:SaveGame.cpp@S@CSaveGame@F@GetSlot#I#@i	operand(<)	operand(<) GetSlot::i	i32	0	1	src/Gruntz/SaveGame.cpp	1		0	25b233b27952	auto:sign-test	
+return:c:@F@SlotCheatsUsed#*$@S@SaveSlot#	return	return SlotCheatsUsed(SaveSlot *)	i32	0	1	src/Gruntz/SaveGame.cpp	1		0	942d31f7a2e8	pending	
+return:c:@F@SlotCheatsUsed#*$@S@SaveSlot#/via:!=[1]	return	return SlotCheatsUsed(SaveSlot *) via !=[1]	i32	0	1	src/Gruntz/SaveGame.cpp	1		0	0788e849a270	pending	
 return:c:@F@TempFileExists#*$@S@SaveSlot#	return	return TempFileExists(SaveSlot *)	int	0,1	2	src/Gruntz/SaveGame.cpp	1		0	537db8e644ce	pending	
 return:c:@S@CSaveGame@F@CloseTempFile#*$@S@SaveSlot#	return	return CSaveGame::CloseTempFile(SaveSlot *)	i32	0,1	2	src/Gruntz/SaveGame.cpp	1		0	756037925d3a	pending	
 return:c:@S@CSaveGame@F@ComputeAll#	return	return CSaveGame::ComputeAll()	i32	1	1	src/Gruntz/SaveGame.cpp	1		0	c3a09a55c355	pending	
