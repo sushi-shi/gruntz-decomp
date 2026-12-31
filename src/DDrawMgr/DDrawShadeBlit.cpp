@@ -882,7 +882,7 @@ void CDDrawShadeBlit::BlitShadedForward(
             }
             if (x < clip->left) {
                 b32 trans;
-                do {
+                while (x < clip->left) {
                     if (m_rleData[pos] & SHADE_RLE_TRANSPARENT_FLAG) {
                         x += m_rleData[pos] - SHADE_RLE_TRANSPARENT_FLAG;
                         pos++;
@@ -892,16 +892,23 @@ void CDDrawShadeBlit::BlitShadedForward(
                         pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
                         trans = false;
                     }
-                } while (x < clip->left);
+                }
                 if (x > clip->left && trans == false) {
                     if (m_doubleScanlines) {
                         if ((dst->top + row) % 2) {
-                            i32 vis = x - clip->left;
-                            ConvertRowDoubleFwd(base, &m_rleData[pos] - vis * m_srcBpp, vis, pitch);
+                            ConvertRowDoubleFwd(
+                                base,
+                                &m_rleData[pos] - (x - clip->left) * m_srcBpp,
+                                x - clip->left,
+                                pitch
+                            );
                         }
                     } else {
-                        i32 vis = x - clip->left;
-                        ConvertRow(base, &m_rleData[pos] - vis * m_srcBpp, vis);
+                        ConvertRow(
+                            base,
+                            &m_rleData[pos] - (x - clip->left) * m_srcBpp,
+                            x - clip->left
+                        );
                     }
                 }
             }
@@ -948,18 +955,22 @@ void CDDrawShadeBlit::BlitShadedForward(
                 if (x + static_cast<i32>(m_rleData[pos]) >= clip->right) {
                     if (m_doubleScanlines) {
                         if ((dst->top + row) % 2) {
-                            i32 v = clip->right - x;
                             ConvertRowDoubleFwd(
                                 base + x * m_dstBpp,
                                 &m_rleData[pos + 1],
-                                max(0, v),
+                                max(0, clip->right - x),
                                 pitch
                             );
                         }
                     } else {
-                        i32 v = clip->right - x;
-                        ConvertRow(base + x * m_dstBpp, &m_rleData[pos + 1], max(0, v));
+                        ConvertRow(
+                            base + x * m_dstBpp,
+                            &m_rleData[pos + 1],
+                            max(0, clip->right - x)
+                        );
                     }
+                    x += m_rleData[pos];
+                    pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
                 } else {
                     if (m_doubleScanlines) {
                         if ((dst->top + row) % 2) {
@@ -973,9 +984,9 @@ void CDDrawShadeBlit::BlitShadedForward(
                     } else {
                         ConvertRow(base + x * m_dstBpp, &m_rleData[pos + 1], m_rleData[pos]);
                     }
+                    x += m_rleData[pos];
+                    pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
                 }
-                x += m_rleData[pos];
-                pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
             }
             if (x >= m_width) {
                 row++;
@@ -1071,14 +1082,19 @@ void CDDrawShadeBlit::BlitShadedMirrored(
                 if (x - static_cast<i32>(m_rleData[pos]) <= clip->left) {
                     if (m_doubleScanlines) {
                         if ((dst->top + row) % 2) {
-                            i32 v = x - clip->left;
-                            i32 vis = max(0, v);
-                            ConvertRowDouble(base + v * m_dstBpp, &m_rleData[pos + 1], vis, pitch);
+                            ConvertRowDouble(
+                                base + (x - clip->left) * m_dstBpp,
+                                &m_rleData[pos + 1],
+                                max(0, x - clip->left),
+                                pitch
+                            );
                         }
                     } else {
-                        i32 v = x - clip->left;
-                        i32 vis = max(0, v);
-                        ConvertRowFlip(base + v * m_dstBpp, &m_rleData[pos + 1], vis);
+                        ConvertRowFlip(
+                            base + (x - clip->left) * m_dstBpp,
+                            &m_rleData[pos + 1],
+                            max(0, x - clip->left)
+                        );
                     }
                     x -= m_rleData[pos];
                     pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
@@ -1118,7 +1134,7 @@ void CDDrawShadeBlit::BlitShadedMirrored(
             }
             if (x > clip->right) {
                 b32 trans = false;
-                do {
+                while (x > clip->right) {
                     if (m_rleData[pos] & SHADE_RLE_TRANSPARENT_FLAG) {
                         x += SHADE_RLE_TRANSPARENT_FLAG - static_cast<i32>(m_rleData[pos]);
                         pos++;
@@ -1128,24 +1144,22 @@ void CDDrawShadeBlit::BlitShadedMirrored(
                         pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
                         trans = false;
                     }
-                } while (x > clip->right);
+                }
                 if (x >= 0 && trans == false) {
                     if (m_doubleScanlines) {
                         if ((dst->top + row) % 2) {
-                            i32 vis = clip->right - x;
                             ConvertRowDouble(
                                 base + clip->right * m_dstBpp,
-                                &m_rleData[pos] - vis * m_srcBpp,
-                                vis,
+                                &m_rleData[pos] - (clip->right - x) * m_srcBpp,
+                                clip->right - x,
                                 pitch
                             );
                         }
                     } else {
-                        i32 vis = clip->right - x;
                         ConvertRowFlip(
                             base + clip->right * m_dstBpp,
-                            &m_rleData[pos] - vis * m_srcBpp,
-                            vis
+                            &m_rleData[pos] - (clip->right - x) * m_srcBpp,
+                            clip->right - x
                         );
                     }
                 }
