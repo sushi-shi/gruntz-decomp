@@ -136,7 +136,7 @@ static const u8 s_toolDamage[IDX(PICKUP_EQUIPPABLE_END)][IDX(PICKUP_EQUIPPABLE_E
 };
 
 RVA(0x00059230, 0x450)
-i32 CGrunt::HandleCombatContact(
+b32 CGrunt::HandleCombatContact(
     i32 otherPxX,
     i32 otherPxY,
     b32 isAttacker,
@@ -195,7 +195,7 @@ i32 CGrunt::HandleCombatContact(
                 }
                 if (applied == 0 || applied == 1) {
                     if (applied == 1) {
-                        SetEntrancePos(1, 1);
+                        SetEntrancePos(true, true);
                     }
                 }
             }
@@ -211,7 +211,7 @@ i32 CGrunt::HandleCombatContact(
             }
         }
     }
-    return 1;
+    return true;
 }
 
 inline void CGrunt::SelectCombatHitCue(
@@ -373,18 +373,18 @@ inline void CGrunt::SelectCombatHitCue(
 }
 
 RVA(0x000597a0, 0x13c0)
-i32 CGrunt::ApplyCombatHitEffects(
+b32 CGrunt::ApplyCombatHitEffects(
     PickupType attackKind,
     i32 struckPose,
     i32 srcPlayerIndex,
     i32 srcUnitIndex,
     i32 srcPxX,
     i32 srcPxY,
-    i32 fromProjectile,
+    b32 fromProjectile,
     PickupType attackerPowerupType
 ) {
     if (m_powerupType == GRUNT_INVULNERABLE && m_activePickupType != PICKUP_BOMB) {
-        return 1;
+        return true;
     }
 
     if (attackerPowerupType == GRUNT_CONVERSION) {
@@ -407,7 +407,7 @@ i32 CGrunt::ApplyCombatHitEffects(
                     cue->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
                 }
             }
-            return 0;
+            return false;
         }
     }
 
@@ -422,7 +422,7 @@ i32 CGrunt::ApplyCombatHitEffects(
         damage = HEALTH_FULL;
     } else if (m_powerupType == GRUNT_REACTIVEARMOR) {
         damage = static_cast<i32>(static_cast<float>(damage) * 0.25f);
-        if (fromProjectile == 0) {
+        if (fromProjectile == false) {
             CGrunt* enemy = m_triggerMgr->UnitAt(srcPlayerIndex, srcUnitIndex);
             if (enemy != NULL && enemy->IsEntranceCommitted() != false) {
                 i32 enemyHealth = enemy->GetHealth() - damage * 3;
@@ -440,7 +440,7 @@ i32 CGrunt::ApplyCombatHitEffects(
     m_health = health;
     if (m_activePickupType == PICKUP_BOMB) {
         m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_NORMAL, srcPlayerIndex);
-        return 0;
+        return false;
     }
     if (health <= 0) {
         m_entranceCommitted = false;
@@ -462,21 +462,21 @@ i32 CGrunt::ApplyCombatHitEffects(
     if (!(attackKind == PICKUP_GLOVEZ || attackKind == PICKUP_NERFGUN
           || attackKind == PICKUP_WINGZ)) {
         if (attackKind != PICKUP_WELDER) {
-            return 1;
+            return true;
         }
         if (m_health > 0) {
-            return 1;
+            return true;
         }
         m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_BURN, srcPlayerIndex);
-        return 0;
+        return false;
     }
 
     if (m_activePickupType == PICKUP_GRAVITYBOOTZ) {
-        return 1;
+        return true;
     }
 
     if (IsAnimationAct("O")) {
-        return 1;
+        return true;
     }
 
     i32 dy = srcPxY - m_object->m_screenY;
@@ -592,7 +592,7 @@ i32 CGrunt::ApplyCombatHitEffects(
             blockedMask,
             m_passableMask | PASSABLE_FLAGS_INVOLUNTARY
         )) {
-        return 1;
+        return true;
     }
 
     if (m_arrivalPending == false) {
@@ -630,18 +630,18 @@ i32 CGrunt::ApplyCombatHitEffects(
     }
     m_arrivalPending = false;
 
-    return 1;
+    return true;
 }
 
 // @early-stop
 RVA(0x0005b050, 0x40b)
-i32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPxX, i32 targetPxY) {
+b32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPxX, i32 targetPxY) {
     if (targetPlayerIndex == m_playerIndex && g_traitorMode == false) {
-        return 0;
+        return false;
     }
     PickupType toolType = m_activePickupType;
     if (toolType == PICKUP_WARPSTONE || toolType == PICKUP_WAND) {
-        return 0;
+        return false;
     }
     {
         CGruntzMapMgr* grid = g_gameReg->GetTileGrid();
@@ -649,7 +649,7 @@ i32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPx
         i32 tileY = m_lastTilePx.m_y >> TILE_SHIFT_PX;
         i32 cellFlags = grid->CellFlagsAt(tileX, tileY);
         if (cellFlags & IDX(CELL_FLAG_ARROW)) {
-            return 0;
+            return false;
         }
     }
 
@@ -659,11 +659,11 @@ i32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPx
 
     CGrunt* target = m_triggerMgr->UnitAt(targetPlayerIndex, targetUnitIndex);
     if (target == NULL || target->IsEntranceCommitted() == false || m_entranceCommitted == false) {
-        return 0;
+        return false;
     }
 
     if (IsAnimationAct("F")) {
-        return 0;
+        return false;
     }
 
     b32 hasBomb = false;
@@ -672,7 +672,7 @@ i32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPx
     }
     if (hasBomb != false) {
         StartToolUseAnimation(targetPxX >> TILE_SHIFT_PX, targetPxY >> TILE_SHIFT_PX);
-        return 1;
+        return true;
     }
 
     if (IsAnimationAct("I")) {
@@ -694,7 +694,7 @@ i32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPx
     m_attackTargetPx.Set(targetPxX, targetPxY);
     if (stamina < STAMINA_FULL || m_busy != false) {
         m_attackQueued = true;
-        return 1;
+        return true;
     }
     m_attackQueued = false;
     target->HandleCombatContact(
@@ -705,11 +705,11 @@ i32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPx
         m_unitIndex
     );
     StartTargetedAttackAnimation(targetPlayerIndex, targetUnitIndex);
-    return 1;
+    return true;
 }
 
 RVA(0x0005b570, 0x12b)
-i32 CGrunt::BeginAttack(i32 targetPxX, i32 targetPxY) {
+b32 CGrunt::BeginAttack(i32 targetPxX, i32 targetPxY) {
     if (m_entranceCommitted != false) {
 
         if (!IsAnimationAct("F")) {
@@ -724,15 +724,15 @@ i32 CGrunt::BeginAttack(i32 targetPxX, i32 targetPxY) {
                 m_neighborScanEnabled = true;
                 m_attackTargetPx.Set(targetPxX, targetPxY);
                 StartRangedAttackAnimation();
-                return 1;
+                return true;
             }
         }
     }
-    return 0;
+    return false;
 }
 
 RVA(0x0005b6f0, 0xb5)
-CGrunt* CGrunt::TryAttackRememberedTarget(i32 requireTargetAtTile) {
+CGrunt* CGrunt::TryAttackRememberedTarget(b32 requireTargetAtTile) {
     if (m_attackTarget.m_playerIndex == -1) {
         return NULL;
     }
@@ -742,7 +742,7 @@ CGrunt* CGrunt::TryAttackRememberedTarget(i32 requireTargetAtTile) {
 
     CGrunt* target = m_triggerMgr->UnitAt(m_attackTarget.m_playerIndex, m_attackTarget.m_unitIndex);
     if (target != NULL && target->IsEntranceCommitted() != false) {
-        if (requireTargetAtTile != 0) {
+        if (requireTargetAtTile != false) {
             if (!IsGruntAtSavedScreenPos(target)) {
                 return NULL;
             }

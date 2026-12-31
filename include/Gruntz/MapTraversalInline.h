@@ -3,7 +3,7 @@
 
 #include <Gruntz/Brickz.h>
 
-inline i32 CMapMgr::CanStepBetween(
+inline b32 CMapMgr::CanStepBetween(
     i32 sourceX,
     i32 sourceY,
     i32 targetX,
@@ -12,20 +12,20 @@ inline i32 CMapMgr::CanStepBetween(
     i32 passableMask
 ) const {
     if (sourceX == targetX && sourceY == targetY) {
-        return 1;
+        return true;
     }
     u32 width = m_width;
     if (static_cast<u32>(targetX) >= width || static_cast<u32>(targetY) >= m_height) {
-        return 0;
+        return false;
     }
     BrickzCell** rows = m_rows;
     BrickzCell* target = &rows[targetY][targetX];
-    i32 hit = blockedMask & target->m_flags;
-    if (hit & BRICKZ_CELL_OCCUPIED) {
-        return 0;
+    i32 blocked = blockedMask & target->m_flags;
+    if (blocked & BRICKZ_CELL_OCCUPIED) {
+        return false;
     }
-    if (hit != 0 && (target->m_flags & passableMask) == 0) {
-        return 0;
+    if (blocked != 0 && (target->m_flags & passableMask) == 0) {
+        return false;
     }
     BrickzCell* source = &rows[sourceY][sourceX];
     i32 dx = targetX - sourceX;
@@ -36,32 +36,32 @@ inline i32 CMapMgr::CanStepBetween(
                 || ((source + width)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
                 || ((target - 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
                 || ((target - width)->m_flags & BRICKZ_CELL_ROUTE_MASKB)) {
-                return 0;
+                return false;
             }
         } else if (dx < 0 && dy > 0) {
             if (((source - 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
                 || ((source + width)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
                 || ((target + 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
                 || ((target - width)->m_flags & BRICKZ_CELL_ROUTE_MASKB)) {
-                return 0;
+                return false;
             }
         } else if (dx > 0 && dy < 0) {
             if (((source + 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
                 || ((source - width)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
                 || ((target - 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
                 || ((target + width)->m_flags & BRICKZ_CELL_ROUTE_MASKB)) {
-                return 0;
+                return false;
             }
         } else if (dx < 0 && dy < 0) {
             if (((source - 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
                 || ((source - width)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
                 || ((target + 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
                 || ((target + width)->m_flags & BRICKZ_CELL_ROUTE_MASKB)) {
-                return 0;
+                return false;
             }
         }
     }
-    return 1;
+    return true;
 }
 
 #endif // GRUNTZ_MAPTRAVERSALINLINE_H
