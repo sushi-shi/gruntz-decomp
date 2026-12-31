@@ -13,14 +13,14 @@
 #include <Gruntz/SaveSlotCtrlId.h>
 
 DATA(0x00245ca4)
-CSaveGame* g_loadDlgSaveGame = NULL;
+static CSaveGame* s_loadDlgSaveGame = NULL;
 
 RVA(0x0009dff0, 0x8c)
 BOOL CALLBACK GruntzLoadGameDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
         case WM_INITDIALOG:
-            g_loadDlgSaveGame = g_gameReg->GetSaveGame();
-            FillLoadDialog(hDlg, g_loadDlgSaveGame);
+            s_loadDlgSaveGame = g_gameReg->GetSaveGame();
+            FillLoadDialog(hDlg, s_loadDlgSaveGame);
             return true;
 
         case WM_COMMAND:
@@ -32,7 +32,7 @@ BOOL CALLBACK GruntzLoadGameDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM l
                 EndDialog(hDlg, 0);
                 return true;
             }
-            if (LoadGameCommand(hDlg, wParam, g_loadDlgSaveGame)) {
+            if (LoadGameCommand(hDlg, wParam, s_loadDlgSaveGame)) {
                 return true;
             }
             break;
