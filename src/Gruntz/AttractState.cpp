@@ -34,39 +34,34 @@
 #include <stddef.h>
 
 RVA(0x00013fb0, 0xd5)
-i32 CAttract::LoadGameAssetNamespaces(
+b32 CAttract::LoadGameAssetNamespaces(
     CGruntzMgr* gameManager,
     i32 levelIndex,
     i32 previousStateId
 ) {
-
-    if (CState::LoadGameAssetNamespaces(gameManager, levelIndex, previousStateId) == 0) {
-        return 0;
+    if (!CState::LoadGameAssetNamespaces(gameManager, levelIndex, previousStateId)) {
+        return false;
     }
 
-    if (ShowCursor(false) >= 0) {
-        do {
-        } while (ShowCursor(false) >= 0);
+    while (ShowCursor(false) >= 0) {
     }
 
     GetGameManager()->EnsureStandardVideoMode(false);
 
     CRezDir* stateResources = ResourceArchive()->GetDirFromPath("STATEZ_ATTRACT");
-    m_stateResources = (stateResources);
+    m_stateResources = stateResources;
     if (stateResources == NULL) {
-        return 0;
+        return false;
     }
 
     CRezDir* soundResources = stateResources->GetDir("SOUNDZ");
     if (soundResources == NULL) {
-        return 0;
+        return false;
     }
 
-    World()->SoundRegistry()->LoadFromTree(static_cast<CRezDir*>(soundResources), "ATTRACT", "_");
+    World()->SoundRegistry()->LoadFromTree(soundResources, "ATTRACT", "_");
 
-    if (ShowCursor(false) >= 0) {
-        do {
-        } while (ShowCursor(false) >= 0);
+    while (ShowCursor(false) >= 0) {
     }
 
     if (static_cast<GameStateId>(previousStateId) == GAMESTATE_PLAY) {
@@ -76,7 +71,7 @@ i32 CAttract::LoadGameAssetNamespaces(
         m_titleCueEnabled = true;
         m_titleCue = NULL;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000140d0, 0x33)
@@ -91,73 +86,63 @@ void CAttract::ReleaseResources() {
 }
 
 RVA(0x00014120, 0x1a9)
-i32 CAttract::EnterState(GameStateId previousState) {
-
-    if (ShowCursor(false) >= 0) {
-        do {
-        } while (ShowCursor(false) >= 0);
+b32 CAttract::EnterState(GameStateId previousState) {
+    while (ShowCursor(false) >= 0) {
     }
-    i32 idx = g_gameReg->m_numRuns % g_attractStateCount + 1;
-    CString s;
-    s.Format("TITLE%d", idx);
-    LoadAndPresentTitlePage(s, 0, 0, 1, 0);
-    CDisplayBuffers* page = World()->GetDisplayBuffers();
-    page->CopyFrontToSurface(page->GetBackBuffer());
+    i32 titleNumber = g_gameReg->m_numRuns % g_attractStateCount + 1;
+    CString titleName;
+    titleName.Format("TITLE%d", titleNumber);
+    LoadAndPresentTitlePage(titleName, 0, 0, 1, 0);
+    CDisplayBuffers* buffers = World()->GetDisplayBuffers();
+    buffers->CopyFrontToSurface(buffers->GetBackBuffer());
 
     i32 r = GetRandomNumber();
-    const char* pick = (r % 2) ? "2" : "";
+    const char* cueSuffix = (r % 2) ? "2" : "";
 
-    char buf[0x40];
-    wsprintfA(buf, "ATTRACT_TITLE%s", pick);
+    char cueName[64];
+    wsprintfA(cueName, "ATTRACT_TITLE%s", cueSuffix);
 
-    SoundCue* found = World()->SoundRegistry()->FindCue(buf);
-    m_titleCue = found;
-    if (found != NULL && m_titleCueEnabled != false) {
+    SoundCue* cue = World()->SoundRegistry()->FindCue(cueName);
+    m_titleCue = cue;
+    if (cue != NULL && m_titleCueEnabled != false) {
         if (g_soundEnabled) {
-            m_titleCue->GetSound()->ApplyAndPlay(0x64, 0, 0, false);
+            m_titleCue->GetSound()->ApplyAndPlay(100, 0, 0, false);
         }
-        m_titleCountdownMs = m_titleCue->GetSound()->GetDurationMs() + 0x2710;
+        m_titleCountdownMs = m_titleCue->GetSound()->GetDurationMs() + 10000;
     } else {
-        m_titleCountdownMs = 0x1f40;
+        m_titleCountdownMs = 8000;
     }
 
     CInputDeviceGroup* devices = g_joystickDevices;
     for (i32 i = 0; i < devices->m_count; i++) {
         devices->m_items[i]->ResetState();
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00014340, 0x71)
-i32 CAttract::LeaveState(GameStateId nextState) {
-    if (m_titleCue == NULL) {
-        return 1;
+b32 CAttract::LeaveState(GameStateId nextState) {
+    if (m_titleCue != NULL && m_titleCue->IsPlaying()) {
+        m_titleCue->GetSound()->RampVolumeTo(0, 500, true);
+        while (m_titleCue->IsPlaying()) {
+            World()->SoundRegistry()->TickVolumeRamps();
+        }
     }
-    if (!m_titleCue->IsPlaying()) {
-        return 1;
-    }
-    m_titleCue->GetSound()->RampVolumeTo(0, 0x1f4, true);
-    if (!m_titleCue->GetSound()->IsPlaying()) {
-        return 1;
-    }
-    do {
-        (World()->SoundRegistry())->TickVolumeRamps();
-    } while (m_titleCue->IsPlaying());
-    return 1;
+    return true;
 }
 
 RVA(0x000143e0, 0xfb)
-i32 CAttract::Render() {
-    IDirectDrawSurface* busy =
+b32 CAttract::Render() {
+    IDirectDrawSurface* frontSurface =
         World()->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->GetDirectDrawSurface();
-    if (busy == NULL || busy->IsLost() != 0) {
-        if (RestoreGraphics() == 0) {
-            GetGameManager()->ReportError(IDX(IDS_RESTORE_GAME), 0x3e8);
-            return 0;
+    if (frontSurface == NULL || frontSurface->IsLost() != DD_OK) {
+        if (!RestoreGraphics()) {
+            GetGameManager()->ReportError(IDX(IDS_RESTORE_GAME), 1000);
+            return false;
         }
     }
 
-    (World()->SoundRegistry())->TickVolumeRamps();
+    World()->SoundRegistry()->TickVolumeRamps();
 
     CountDown(m_titleCountdownMs, g_frameDelta);
 
@@ -176,48 +161,43 @@ i32 CAttract::Render() {
                 IDX(CMD_MAIN_MENU),
                 0
             );
-            return 1;
+            return true;
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00014520, 0xc3)
-i32 CAttract::RestoreGraphics() {
-
+b32 CAttract::RestoreGraphics() {
     if (World()->GetDisplayBuffers()->RestoreLostSurfaces() == 0) {
-        return 0;
+        return false;
     }
 
-    if (ShowCursor(false) >= 0) {
-        do {
-        } while (ShowCursor(false) >= 0);
+    while (ShowCursor(false) >= 0) {
     }
-    i32 idx = g_gameReg->m_numRuns % g_attractStateCount + 1;
-    CString s;
-    s.Format("TITLE%d", idx);
-    return LoadAndPresentTitlePage(s, 0, 0, 1, 0);
+    i32 titleNumber = g_gameReg->m_numRuns % g_attractStateCount + 1;
+    CString titleName;
+    titleName.Format("TITLE%d", titleNumber);
+    return LoadAndPresentTitlePage(titleName, 0, 0, 1, 0);
 }
 
 RVA(0x00014630, 0xbd)
-i32 CAttract::RestoreDisplay() {
-    if (IsActive() == 0) {
-        return 0;
+b32 CAttract::RestoreDisplay() {
+    if (!IsActive()) {
+        return false;
     }
 
-    if (ShowCursor(false) >= 0) {
-        do {
-        } while (ShowCursor(false) >= 0);
+    while (ShowCursor(false) >= 0) {
     }
-    i32 idx = g_gameReg->m_numRuns % g_attractStateCount + 1;
-    CString s;
-    s.Format("TITLE%d", idx);
-    return LoadAndPresentTitlePage(s, 0, 0, 1, 0);
+    i32 titleNumber = g_gameReg->m_numRuns % g_attractStateCount + 1;
+    CString titleName;
+    titleName.Format("TITLE%d", titleNumber);
+    return LoadAndPresentTitlePage(titleName, 0, 0, 1, 0);
 }
 
 RVA(0x00014720, 0x37)
-i32 CAttract::OnKeyDown(i32 code, i32 unused) {
-    if (code == VK_SPACE || code == VK_RETURN || code == VK_ESCAPE) {
+b32 CAttract::OnKeyDown(i32 virtualKey, i32 keyData) {
+    if (virtualKey == VK_SPACE || virtualKey == VK_RETURN || virtualKey == VK_ESCAPE) {
         PostMessageA(
             GetGameManager()->GetGameWindow()->GetHwnd(),
             WM_COMMAND,
@@ -225,36 +205,30 @@ i32 CAttract::OnKeyDown(i32 code, i32 unused) {
             0
         );
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00014770, 0x24)
-i32 CAttract::OnLButtonDown(i32, i32, i32) {
+b32 CAttract::OnLButtonDown(i32 keyFlags, i32 x, i32 y) {
     PostMessageA(GetGameManager()->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_MAIN_MENU), 0);
-    return 1;
+    return true;
 }
 
 RVA(0x000147b0, 0x6a)
-i32 CAttract::OnPaint() {
+b32 CAttract::OnPaint() {
     if (!IsActive()) {
-        return 0;
+        return false;
     }
     if (!World()) {
-        return 0;
+        return false;
     }
     if (!CState::OnPaint()) {
-        return 0;
+        return false;
     }
 
     while (ShowCursor(false) >= 0) {
     }
     m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
     m_world->GetDisplayBuffers()->CopyFrontToSurface(m_world->GetDisplayBuffers()->GetBackBuffer());
-    return 1;
-}
-
-RVA_COMPGEN(0x0008cd60, 0x1e, ??_GCAttract@@UAEPAXI@Z)
-RVA(0x0008cd90, 0x55)
-CAttract::~CAttract() {
-    ReleaseResources();
+    return true;
 }

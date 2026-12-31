@@ -9,22 +9,28 @@
 
 class CHelpState : public CState {
 public:
-    virtual ~CHelpState() OVERRIDE;
+    RVA(0x0008cf30, 0x55)
+    virtual ~CHelpState() OVERRIDE {
+        CHelpState::ReleaseResources();
+    }
 
-    virtual i32 LoadGameAssetNamespaces(CGruntzMgr*, i32, i32) OVERRIDE;
+    virtual b32
+    LoadGameAssetNamespaces(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
     virtual void ReleaseResources() OVERRIDE;
-    virtual GameStateId GetStateId() OVERRIDE;
-    virtual i32 Render() OVERRIDE;
-    virtual i32 RestoreDisplay() OVERRIDE;
-    virtual i32 RestoreGraphics() OVERRIDE;
-    virtual i32 EnterState(GameStateId previousState) OVERRIDE;
-    virtual i32 LeaveState(GameStateId nextState) OVERRIDE;
-    virtual i32 OnKeyDown(i32, i32) OVERRIDE;
-    virtual i32 OnLButtonDown(i32, i32, i32) OVERRIDE;
+    RVA(0x0008cee0, 0x6)
+    virtual GameStateId GetStateId() OVERRIDE {
+        return GAMESTATE_HELP;
+    }
+    virtual b32 Render() OVERRIDE;
+    virtual b32 RestoreDisplay() OVERRIDE;
+    virtual b32 RestoreGraphics() OVERRIDE;
+    virtual b32 EnterState(GameStateId previousState) OVERRIDE;
+    virtual b32 LeaveState(GameStateId nextState) OVERRIDE;
+    virtual b32 OnKeyDown(i32 virtualKey, i32 keyData) OVERRIDE;
+    virtual b32 OnLButtonDown(i32 keyFlags, i32 x, i32 y) OVERRIDE;
 
     // @identity-TODO: unaccessed tail retained for TransitionState's CHelpState allocation.
     char m_pad1b4[0x1b8 - 0x1b4];
 };
 
-extern char g_titleBuf[];
 #endif // GRUNTZ_HELPSTATE_H

@@ -5,20 +5,30 @@
 
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/Play.h>
+#include <Ints.h>
 
 class CDemo : public CPlay {
 public:
-    virtual ~CDemo() OVERRIDE;
+    RVA(0x0008d0d0, 0xc4)
+    virtual ~CDemo() OVERRIDE {
+        CDemo::ReleaseResources();
+    }
 
-    virtual i32 LoadGameAssetNamespaces(CGruntzMgr*, i32, i32) OVERRIDE;
+    virtual b32
+    LoadGameAssetNamespaces(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
 
     virtual void ReleaseResources() OVERRIDE;
-    virtual GameStateId GetStateId() OVERRIDE;
-    virtual i32 Render() OVERRIDE;
-    virtual i32 CompleteLevel() OVERRIDE;
-    virtual i32 LoadLevelWorld(i32) OVERRIDE;
+    RVA(0x0008d080, 0x6)
+    virtual GameStateId GetStateId() OVERRIDE {
+        return GAMESTATE_DEMO;
+    }
+    virtual b32 Render() OVERRIDE;
+    virtual b32 CompleteLevel() OVERRIDE;
+    virtual b32 LoadLevelWorld(b32 reload) OVERRIDE;
 
-    i32 m_demoCountdown;
+    b32 SetupDemoActors();
+
+    u32 m_demoCountdownMs;
 };
 
 #endif // GRUNTZ_GRUNTZ_CDEMO_H

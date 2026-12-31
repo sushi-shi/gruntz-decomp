@@ -2,11 +2,10 @@
 
 #include <rva.h>
 
-#include <Gruntz/StateDispatch.h>
+#include <Gruntz/LevelTime.h>
 
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GruntDirStatics.h>
-#include <Gruntz/LevelTime.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeTableInline.h>
 

@@ -7,7 +7,6 @@
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DinMgr2/DirectInputMgr2.h>
 #include <Gruntz/Demo.h>
-#include <Gruntz/DemoHelpers.h>
 #include <Gruntz/DemoMoverState.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/Grunt.h>

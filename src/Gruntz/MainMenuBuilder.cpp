@@ -59,7 +59,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
     if (g_cdPromptResult != false) {
         item->SetState(MENUSTATE_DISABLED);
     }
-    page->AddItem(g_titleBuf, "MENU_MAINMENU_HELP", 0x8035, NULL, MENU_ITEM_FLAGS_NONE);
+    page->AddItem("HELP", "MENU_MAINMENU_HELP", 0x8035, NULL, MENU_ITEM_FLAGS_NONE);
     page->AddItem("QUIT", "MENU_MAINMENU_QUIT", 0x8008, NULL, MENU_ITEM_FLAGS_NONE);
     if (menuTree->AddPage(page) == 0) {
         return 0;

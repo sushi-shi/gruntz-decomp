@@ -124,7 +124,7 @@ public:
     i32 HeaderWrite(CFileMemBase* ar);
     i32 HeaderRead(CFileMemBase* ar);
 
-    i32 ShadeBackBuffer(i32 brightnessPercent);
+    void ShadeBackBuffer(i32 brightnessPercent);
 
     i32 LoadTitlePage(
         const char* titleName,

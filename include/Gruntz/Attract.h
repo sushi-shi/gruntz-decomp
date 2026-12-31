@@ -15,24 +15,27 @@ class CGruntzMgr;
 
 class CAttract : public CState {
 public:
-    virtual i32
+    virtual b32
     LoadGameAssetNamespaces(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
 
-    virtual ~CAttract() OVERRIDE;
+    RVA(0x0008cd90, 0x55)
+    virtual ~CAttract() OVERRIDE {
+        ReleaseResources();
+    }
     virtual void ReleaseResources() OVERRIDE;
 
     RVA(0x0008cd40, 0x6)
     virtual GameStateId GetStateId() OVERRIDE {
         return GAMESTATE_ATTRACT;
     }
-    virtual i32 Render() OVERRIDE;
-    virtual i32 RestoreDisplay() OVERRIDE;
-    virtual i32 OnPaint() OVERRIDE;
-    virtual i32 RestoreGraphics() OVERRIDE;
-    virtual i32 EnterState(GameStateId previousState) OVERRIDE;
-    virtual i32 LeaveState(GameStateId nextState) OVERRIDE;
-    virtual i32 OnKeyDown(i32, i32) OVERRIDE;
-    virtual i32 OnLButtonDown(i32, i32, i32) OVERRIDE;
+    virtual b32 Render() OVERRIDE;
+    virtual b32 RestoreDisplay() OVERRIDE;
+    virtual b32 OnPaint() OVERRIDE;
+    virtual b32 RestoreGraphics() OVERRIDE;
+    virtual b32 EnterState(GameStateId previousState) OVERRIDE;
+    virtual b32 LeaveState(GameStateId nextState) OVERRIDE;
+    virtual b32 OnKeyDown(i32 virtualKey, i32 keyData) OVERRIDE;
+    virtual b32 OnLButtonDown(i32 keyFlags, i32 x, i32 y) OVERRIDE;
 
     u32 m_titleCountdownMs;
     SoundCue* m_titleCue;

@@ -8,7 +8,6 @@
 #include <DDrawMgr/DDrawChildGroup.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DinMgr2/DirectInputMgr2.h>
-#include <Gruntz/DemoHelpers.h>
 #include <Gruntz/DemoMoverState.h>
 #include <Gruntz/ExitTrigger.h>
 #include <Gruntz/FortressFlag.h>
@@ -45,13 +44,13 @@
 #include <string.h>
 
 RVA(0x0003bfa0, 0x42)
-i32 CDemo::LoadGameAssetNamespaces(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
+b32 CDemo::LoadGameAssetNamespaces(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     gameManager->m_strWorldFile.Empty();
-    if (CPlay::LoadGameAssetNamespaces(gameManager, levelIndex, previousStateId) == 0) {
-        return 0;
+    if (!CPlay::LoadGameAssetNamespaces(gameManager, levelIndex, previousStateId)) {
+        return false;
     }
-    m_demoCountdown = 0x124f80;
-    return 1;
+    m_demoCountdownMs = 1200000;
+    return true;
 }
 
 RVA(0x0003c010, 0x5)
@@ -60,43 +59,41 @@ void CDemo::ReleaseResources() {
 }
 
 RVA(0x0003c030, 0x22)
-i32 CDemo::CompleteLevel() {
+b32 CDemo::CompleteLevel() {
     PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_ATTRACT), 0);
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0003c070, 0x47)
-i32 CDemoSetup::SetupDemoActors() {
+b32 CDemo::SetupDemoActors() {
     m_world->ChildGroup()
         ->CreateSprite(1, 0, 0, 0, "DemoMover", WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE);
     m_world->ChildGroup()
-        ->CreateSprite(1, 0, 0, 0x270f, "DemoSign", WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE);
-    return 1;
+        ->CreateSprite(1, 0, 0, 9999, "DemoSign", WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE);
+    return true;
 }
 
-class CRezItm;
-
 RVA(0x0003c0e0, 0xfb)
-i32 CDemo::LoadLevelWorld(i32 unused) {
+b32 CDemo::LoadLevelWorld(b32 reload) {
     m_world->GetLevel()->ReleaseChildren();
     CString key;
     key.Format("WORLDZ\\LEVEL%i", 1);
     CRezItm* node = m_levelResources->GetRezFromPath(key, REZ_TAG_WWD);
     if (node == NULL) {
-        return 0;
+        return false;
     }
     if (m_world->GetLevel()->LoadFromSource(node) == 0) {
-        return 0;
+        return false;
     }
     m_world->GetLevel()->NotifyAllPlanes();
     m_world->GetLevel()->AddFlags(4);
-    return 1;
+    return true;
 }
 
 RVA(0x0003c220, 0xa4)
-i32 CDemo::Render() {
+b32 CDemo::Render() {
     CPlay::Render();
     CInputDeviceGroup* devices = g_joystickDevices;
     i32 n = devices->m_count;
@@ -106,11 +103,11 @@ i32 CDemo::Render() {
             break;
         }
     }
-    CountDown(m_demoCountdown, g_frameDelta);
-    if (m_demoCountdown == 0) {
+    CountDown(m_demoCountdownMs, g_frameDelta);
+    if (m_demoCountdownMs == 0) {
         PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_ATTRACT), 0);
     }
-    return 1;
+    return true;
 }
 
 // @early-stop

@@ -25,7 +25,6 @@
 #include <Dsndmgr/SoundBuffer.h>
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>
-#include <Gruntz/AssetRoot.h>
 #include <Gruntz/Attract.h>
 #include <Gruntz/BattlezMapConfig.h>
 #include <Gruntz/CheatMgr.h>
@@ -1126,6 +1125,8 @@ RVA_COMPGEN(0x0008c9a0, 0x1e, ??_GCPlay@@UAEPAXI@Z)
 
 RVA_COMPGEN(0x0008c9d0, 0x2bd, ??0CPlay@@QAE@XZ)
 
+RVA_COMPGEN(0x0008cd60, 0x1e, ??_GCAttract@@UAEPAXI@Z)
+
 RVA_COMPGEN(0x0008ce30, 0x1e, ??_GCMenuState@@UAEPAXI@Z)
 
 RVA_COMPGEN(0x0008cf00, 0x1e, ??_GCHelpState@@UAEPAXI@Z)
@@ -1133,11 +1134,6 @@ RVA_COMPGEN(0x0008cf00, 0x1e, ??_GCHelpState@@UAEPAXI@Z)
 RVA_COMPGEN(0x0008cfd0, 0x1e, ??_GCSplashState@@UAEPAXI@Z)
 
 RVA_COMPGEN(0x0008d0a0, 0x1e, ??_GCDemo@@UAEPAXI@Z)
-
-RVA(0x0008d0d0, 0xc4)
-CDemo::~CDemo() {
-    CDemo::ReleaseResources();
-}
 
 RVA(0x0008d1e0, 0x6)
 GameStateId CMulti::GetStateId() {
@@ -3179,7 +3175,7 @@ i32 CGruntzMgr::SetAssetRoot(char* path) {
     if (path == NULL) {
         return 0;
     }
-    CAssetRootStorage::s_value = path;
+    CSplashState::s_titleName = path;
     PostMessageA(m_gameWnd->GetHwnd(), WM_COMMAND, IDX(CMD_SHOW_STATE0), 0);
     return 1;
 }
