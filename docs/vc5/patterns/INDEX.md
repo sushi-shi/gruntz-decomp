@@ -11,6 +11,7 @@ Short observations, not a wall database. [Scope and admission rules](README.md).
 - [EH frames and lifetimes](eh-frame-presence-is-a-source-fact.md) — unwind records are evidence, not an object counter.
 - [Local-static guards](function-local-static-dynamic-init-guard.md) — recognize dynamic initialization without inventing flag globals.
 - [Scopes and stack slots](switch-arm-locals-overlay-only-when-scoped.md) — sibling scopes can change stack reuse.
+- [Untouched objects and local names](untouched-object-home-shows-local-name-order.md) — the unwind funclet of an empty object shows which locals sort in front of it.
 - [Store scheduling](emitted-store-order-is-not-the-source-order.md) — emitted order need not be source order.
 - [Statement sequencing and LEA](statement-sequencing-can-change-lea-encoding.md) — initialization followed by addition can change base/index encoding without changing the surrounding instructions.
 - [Constant hoisting before tail merging](constant-hoisting-precedes-tail-merging.md) — a statement duplicated per arm and merged later can hoist a constant that the same statement after the join does not.

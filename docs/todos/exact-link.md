@@ -168,15 +168,6 @@ an MFC application with `/Yu"stdafx.h"`, both with
   out of retail's order in every unit, so their names are not the original
   ones.
 
-## Wrong referents behind equal bytes
-
-Byte-equal functions whose masked fields name something else than retail's:
-
-- `CBattlezDlgCustom::DoDataExchange` and `FillCustomLevelList`: the unwind
-  funclet of the `CWaitCursor` local is three bytes shorter than retail's
-  (`lea ecx,[ebp-0xc]` against retail's `lea ecx,[ebp-0x520]`), so the frame
-  handler behind it sits three bytes earlier.
-
 ## Labels
 
 - Seven rows of `config/retail/functions_static_libs.tsv` are still `AMBIG`
