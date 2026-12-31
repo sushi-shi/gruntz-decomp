@@ -1420,8 +1420,7 @@ i32 CGrunt::StartAttackIdleAnimation() {
 
     DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
 
-    const char* name = FacingData()->AttackName().GetBuffer(0);
-    SetImageFrameByName(name, frame);
+    SetImageFrameByName(FacingData()->AttackName().GetBuffer(0), frame);
 
     SET_ANIMATION_ACT("E");
     return 0;
@@ -1505,17 +1504,14 @@ i32 CGrunt::StartTargetedAttackAnimation(i32 targetPlayerIndex, i32 targetUnitIn
     PLAY_GRUNT_CUE_IN_VIEW(GRUNT_VOICE_ATTACK);
 
     {
-        CWwdSpriteObject* sprite = m_object;
-        i32 sortKey = sprite->m_screenY + 0x186c1;
-        sprite->SetSortKey(sortKey);
+        m_object->SetSortKey(m_object->m_screenY + 0x186c1);
     }
 
     SwitchAnimation(AT(m_poseAttack, pose));
 
     DECLARE_FIRST_ANIMATION_FRAME(frame, desc, el)
 
-    char* imageSetName = FacingData()->AttackName().GetBuffer(0);
-    SetImageFrameByName(imageSetName, frame);
+    SetImageFrameByName(FacingData()->AttackName().GetBuffer(0), frame);
     m_struckPose = 1;
     return 0;
 }
@@ -1529,8 +1525,7 @@ i32 CGrunt::StartRangedAttackAnimation() {
 
     DECLARE_FIRST_ANIMATION_FRAME(frame, desc, el)
 
-    char* buf = FacingData()->AttackName().GetBuffer(0);
-    SetImageFrameByName(buf, frame);
+    SetImageFrameByName(FacingData()->AttackName().GetBuffer(0), frame);
     m_struckPose = 1;
     return 0;
 }
@@ -1658,16 +1653,13 @@ i32 CGrunt::StepAttackFire() {
         m_attackWindupActive = false;
     }
 
-    CAniAdvanceCursor* cur = &m_wwdObject->GetAnimationCursor();
-    if (!cur->IsComplete() && flag == 0) {
+    if (!m_wwdObject->GetAnimationCursor().IsComplete() && flag == 0) {
         return 0;
     }
     if (m_activePickupType == GRUNT_BOOMERANG) {
         ApplyPickup(PICKUP_NONE, 1, 0, 0);
     }
-    CWwdSpriteObject* h = m_object;
-    i32 zkey = h->m_screenY + 0x186a0;
-    h->SetSortKey(zkey);
+    m_object->SetSortKey(m_object->m_screenY + 0x186a0);
     i32 inCombatSnapshot = m_inCombat;
     m_busy = false;
     if (inCombatSnapshot != 0) {
@@ -1714,8 +1706,7 @@ i32 CGrunt::UpdateArrival(i32 walking, i32 commit) {
             SwitchAnimationAndMaybeAdvance(m_poseToy[toyIdx], 0);
 
             DECLARE_FIRST_ANIMATION_FRAME(frame, desc, el)
-            char* buf = (&m_frameSetName)->GetBuffer(0);
-            SetImageFrameByName(buf, frame);
+            SetImageFrameByName(m_frameSetName.GetBuffer(0), frame);
 
             i32 cueTier = ((toyIdx != 0) ? 0xa : 0) + 0x406;
             i32 activeSpell = m_activeSpell;
@@ -1762,8 +1753,7 @@ i32 CGrunt::UpdateArrival(i32 walking, i32 commit) {
         }
         SET_ANIMATION_ACT("L");
         SwitchAnimation(m_poseWalk);
-        char* nm = FacingData()->WalkName().GetBuffer(0);
-        SetImageSetByName(nm);
+        SetImageSetByName(FacingData()->WalkName().GetBuffer(0));
 
         DWORD tt = g_buteMgr.GetDword(static_cast<const char*>(m_animSetName), "ToyTime");
         m_idleDelayTiming.Start(tt >> 1);
@@ -1772,9 +1762,7 @@ i32 CGrunt::UpdateArrival(i32 walking, i32 commit) {
 
     SET_ANIMATION_ACT("G");
 
-    CWwdSpriteObject* h = m_object;
-    i32 z = h->m_screenY + 0xc3500;
-    h->SetSortKey(z);
+    m_object->SetSortKey(m_object->m_screenY + 0xc3500);
 
     i32 toy1DurationMs = AT(m_poseToy, GRUNT_TOY1)->GetDurationMs();
     i32 toy2DurationMs = AT(m_poseToy, GRUNT_TOY2)->GetDurationMs();
@@ -1803,8 +1791,7 @@ i32 CGrunt::UpdateArrival(i32 walking, i32 commit) {
     if (m_wwdObject->GetAnimationCursor().GetAnimation() != want) {
         SwitchAnimation(want);
         DECLARE_FIRST_ANIMATION_FRAME(frame, desc, el)
-        char* buf = (&m_frameSetName)->GetBuffer(0);
-        SetImageFrameByName(buf, frame);
+        SetImageFrameByName(m_frameSetName.GetBuffer(0), frame);
     }
 
     CWwdSpriteObject* object = m_object;
@@ -1827,8 +1814,7 @@ i32 CGrunt::UpdateArrival(i32 walking, i32 commit) {
 RVA(0x00062840, 0x25d)
 i32 CGrunt::UpdateToyUseAnimation() {
     b32 ready = m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
-    CAniAdvanceCursor* sub = &m_wwdObject->GetAnimationCursor();
-    if (sub->IsComplete()) {
+    if (m_wwdObject->GetAnimationCursor().IsComplete()) {
         if (m_selected != false) {
             CreateHealthSprite();
             CreateStaminaSprite();
@@ -1847,9 +1833,7 @@ i32 CGrunt::UpdateToyUseAnimation() {
             m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
             return 0;
         }
-        CWwdSpriteObject* h = m_object;
-        i32 v = h->m_screenY + 0x186a0;
-        h->SetSortKey(v);
+        m_object->SetSortKey(m_object->m_screenY + 0x186a0);
         return 0;
     }
 
@@ -1858,8 +1842,7 @@ i32 CGrunt::UpdateToyUseAnimation() {
         HIDE_AND_CLEAR_GRUNT_SPRITE(m_toyTimeSprite)
         SwitchAnimation(AT(m_poseToy, GRUNT_TOY_BREAK));
         DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
-        char* nm = (&m_frameSetName)->GetBuffer(0);
-        SetImageFrameByName(nm, frame);
+        SetImageFrameByName(m_frameSetName.GetBuffer(0), frame);
         m_toyBreakStarted = true;
         PLAY_GRUNT_CUE_IN_VIEW(GRUNT_VOICE_TOYBREAK);
         return 0;
@@ -2103,8 +2086,7 @@ i32 CGrunt::StartWalkAnimation() {
     if (!(targetCellFlags & BRICKZ_CELL_OCCUPIED)) {
         SET_ANIMATION_ACT("D");
         SwitchAnimation(m_poseWalk);
-        char* walkAnimationName = FacingData()->WalkName().GetBuffer(0);
-        SetImageSetByName(walkAnimationName);
+        SetImageSetByName(FacingData()->WalkName().GetBuffer(0));
         return 0;
     } else {
 
@@ -2116,8 +2098,7 @@ i32 CGrunt::StartWalkAnimation() {
         m_busy = true;
         SET_ANIMATION_ACT("D");
         SwitchAnimation(m_poseWalk);
-        char* walkAnimationName = FacingData()->WalkName().GetBuffer(0);
-        SetImageSetByName(walkAnimationName);
+        SetImageSetByName(FacingData()->WalkName().GetBuffer(0));
         return 0;
     }
 }
@@ -2158,8 +2139,8 @@ i32 CGrunt::UpdateWalkAnimation() {
 
 RVA(0x00063db0, 0x32f)
 i32 CGrunt::UpdateVehicleUseAnimation() {
-    ADVANCE_CURRENT_ANIMATION_CURSOR(sub, g_engineFrameDelta)
-    if (sub->IsComplete()) {
+    m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
+    if (m_wwdObject->GetAnimationCursor().IsComplete()) {
         if (m_selected) {
             CreateHealthSprite();
             CreateStaminaSprite();
@@ -2189,8 +2170,7 @@ i32 CGrunt::UpdateVehicleUseAnimation() {
             SwitchAnimationAndMaybeAdvance(AT(m_poseToy, GRUNT_TOY_BREAK), 0);
 
             DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
-            char* frameSetName = (&m_frameSetName)->GetBuffer(0);
-            SetImageFrameByName(frameSetName, frame);
+            SetImageFrameByName(m_frameSetName.GetBuffer(0), frame);
 
             CWwdSpriteObject* gruntSprite = m_object;
             CGruntzMgr* game = g_gameReg;
@@ -2287,8 +2267,8 @@ i32 CGrunt::StartExitAnimation() {
 // @early-stop
 RVA(0x00064540, 0x11c)
 i32 CGrunt::UpdateExitAnimation() {
-    ADVANCE_CURRENT_ANIMATION_CURSOR(sub, g_engineFrameDelta)
-    if (sub->IsComplete()) {
+    m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
+    if (m_wwdObject->GetAnimationCursor().IsComplete()) {
         if (m_deathType == GRUNT_DEATH_WARPOUT) {
             CState* st = g_gameReg->GetCurrentState();
             i32 lvl = st->m_levelIndex + 0x64;
@@ -2324,9 +2304,7 @@ i32 CGrunt::StepCombatReaction(
         return 0;
     }
     {
-        CWwdSpriteObject* h = m_object;
-        i32 v = h->m_screenY + 0x186a0;
-        h->SetSortKey(v);
+        m_object->SetSortKey(m_object->m_screenY + 0x186a0);
     }
 
     if (!IsNotAnimationAct("A")) {
@@ -2423,8 +2401,7 @@ tail:
         frame = elem->m_frameParameter;
     }
     {
-        char* cn = FacingData()->StruckName().GetBuffer(0);
-        SetImageFrameByName(cn, frame);
+        SetImageFrameByName(FacingData()->StruckName().GetBuffer(0), frame);
     }
     PLAY_GRUNT_CUE_IN_VIEW(GRUNT_VOICE_STRUCK);
     return 0;
@@ -2432,8 +2409,8 @@ tail:
 
 RVA(0x00065300, 0x148)
 i32 CGrunt::FinishStruckAnimation() {
-    ADVANCE_CURRENT_ANIMATION_CURSOR(sub, g_engineFrameDelta)
-    if (!sub->IsComplete()) {
+    m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
+    if (!m_wwdObject->GetAnimationCursor().IsComplete()) {
         return 0;
     }
     if (m_health <= 0) {
@@ -2467,8 +2444,8 @@ i32 CGrunt::FinishStruckAnimation() {
 RVA(0x000654b0, 0x130)
 i32 CGrunt::FinishKnockbackAnimation() {
 
-    ADVANCE_CURRENT_ANIMATION_CURSOR(sub, g_engineFrameDelta)
-    if (!sub->IsComplete()) {
+    m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
+    if (!m_wwdObject->GetAnimationCursor().IsComplete()) {
         return 0;
     }
     m_busy = false;
@@ -2558,8 +2535,7 @@ i32 CGrunt::StartToolUseAnimation(i32 tileX, i32 tileY) {
 
     SwitchAnimation(AT(m_poseItem, pose));
 
-    char* name = FacingData()->ItemName().GetBuffer(0);
-    SetImageSetByName(name);
+    SetImageSetByName(FacingData()->ItemName().GetBuffer(0));
     return 0;
 }
 
@@ -2599,8 +2575,7 @@ i32 CGrunt::UpdateToolUseAnimation() {
             cue
         );
     }
-    CAniAdvanceCursor* sub = &m_wwdObject->GetAnimationCursor();
-    if (sub->IsComplete()) {
+    if (m_wwdObject->GetAnimationCursor().IsComplete()) {
         m_busy = false;
         ResetIdleAnimation(1, 0, 0);
     }
@@ -2621,8 +2596,7 @@ i32 CGrunt::FinishToobMoveAnimation() {
             cue
         );
     }
-    CAniAdvanceCursor* sub = &m_wwdObject->GetAnimationCursor();
-    if (!sub->IsComplete()) {
+    if (!m_wwdObject->GetAnimationCursor().IsComplete()) {
         return 0;
     }
     m_busy = false;
@@ -3299,8 +3273,7 @@ i32 CGrunt::UpdateEntranceAnimation() {
         COMPLETE_ENTRANCE_COMMIT();
     }
 
-    CAniAdvanceCursor* cur = &m_wwdObject->GetAnimationCursor();
-    if (!cur->IsComplete()) {
+    if (!m_wwdObject->GetAnimationCursor().IsComplete()) {
         return 0;
     }
     ResetIdleAnimation(1, 0, 0);
@@ -3309,15 +3282,14 @@ i32 CGrunt::UpdateEntranceAnimation() {
 
 RVA(0x00068370, 0x14c)
 i32 CGrunt::UpdateBombRunAnimation() {
-    ADVANCE_CURRENT_ANIMATION_CURSOR(cur, g_engineFrameDelta)
-    if (cur->IsComplete()) {
+    m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
+    if (m_wwdObject->GetAnimationCursor().IsComplete()) {
         m_bombRunStarting = false;
         SwitchAnimation(AT(m_poseItem, GRUNT_ITEM2));
 
         DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
 
-        const char* name = FacingData()->ItemName().GetBuffer(0);
-        SetImageFrameByName(name, frame);
+        SetImageFrameByName(FacingData()->ItemName().GetBuffer(0), frame);
     }
 
     if (m_bombRunStarting == false) {
@@ -3381,8 +3353,7 @@ i32 CGrunt::StartBombGruntRun() {
     m_bombRunStarting = true;
     PLAY_GRUNT_CUE_IN_VIEW(GRUNT_VOICE_ITEM);
     SwitchAnimation(AT(m_poseItem, GRUNT_ITEM1));
-    char* cn = FacingData()->ItemName().GetBuffer(0);
-    SetImageSetByName(cn);
+    SetImageSetByName(FacingData()->ItemName().GetBuffer(0));
     return 0;
 }
 
@@ -3479,24 +3450,22 @@ i32 CGrunt::SetWingzEnabled(b32 enable) {
     if (IsAnimationAct("D")) {
         SwitchAnimation(m_poseWalk);
         DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
-        char* buf = FacingData()->WalkName().GetBuffer(0);
-        SetImageFrameByName(buf, frame);
+        SetImageFrameByName(FacingData()->WalkName().GetBuffer(0), frame);
         return 1;
     }
 
     if (IsAnimationAct("A")) {
         SwitchAnimation(AT(m_poseIdle, GRUNT_IDLE1));
         DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
-        char* buf = FacingData()->IdleName().GetBuffer(0);
-        SetImageFrameByName(buf, frame);
+        SetImageFrameByName(FacingData()->IdleName().GetBuffer(0), frame);
     }
     return 1;
 }
 
 RVA(0x000690a0, 0x1c5)
 i32 CGrunt::UpdateScrollUseAnimation() {
-    ADVANCE_CURRENT_ANIMATION_CURSOR(anim, g_engineFrameDelta)
-    if (!anim->IsComplete()) {
+    m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
+    if (!m_wwdObject->GetAnimationCursor().IsComplete()) {
         return 0;
     }
 
@@ -3505,8 +3474,7 @@ i32 CGrunt::UpdateScrollUseAnimation() {
 
         DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
 
-        char* buf = (&m_frameSetName)->GetBuffer(0);
-        SetImageFrameByName(buf, frame);
+        SetImageFrameByName(m_frameSetName.GetBuffer(0), frame);
 
         m_toyBreakStarted = true;
         i32 activeSpell = m_activeSpell;
@@ -3539,9 +3507,7 @@ i32 CGrunt::UpdateScrollUseAnimation() {
         return 0;
     }
 
-    CWwdSpriteObject* h = m_object;
-    i32 z = h->m_screenY + 0x186a0;
-    h->SetSortKey(z);
+    m_object->SetSortKey(m_object->m_screenY + 0x186a0);
     return 0;
 }
 
@@ -3623,8 +3589,8 @@ finalize:
 
 RVA(0x00069d60, 0x1e1)
 i32 CGrunt::UpdateFreezeAnimation() {
-    ADVANCE_CURRENT_ANIMATION_CURSOR(cur, g_engineFrameDelta)
-    if (cur->IsComplete()) {
+    m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
+    if (m_wwdObject->GetAnimationCursor().IsComplete()) {
         if (m_freezeUnfrozen != false) {
             m_busy = false;
             ReadConfigFromButeMgr();
@@ -3655,8 +3621,8 @@ i32 CGrunt::UpdateFreezeAnimation() {
 RVA(0x00069fd0, 0x69)
 i32 CGrunt::UpdateMovingDeathAnimation() {
 
-    ADVANCE_CURRENT_ANIMATION_CURSOR(cur, g_engineFrameDelta)
-    if (!cur->IsComplete()) {
+    m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
+    if (!m_wwdObject->GetAnimationCursor().IsComplete()) {
         return 0;
     }
     UnregisterFromBoard(0);
