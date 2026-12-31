@@ -1510,7 +1510,7 @@ i32 CGrunt::StartTargetedAttackAnimation(i32 targetPlayerIndex, i32 targetUnitIn
     DECLARE_FIRST_ANIMATION_FRAME(frame, desc, el)
 
     SetImageFrameByName(FacingData()->AttackName().GetBuffer(0), frame);
-    m_struckPose = IDX(GRUNT_STRUCK2);
+    m_struckPose = IDX(pose);
     return 0;
 }
 
@@ -1524,7 +1524,7 @@ i32 CGrunt::StartRangedAttackAnimation() {
     DECLARE_FIRST_ANIMATION_FRAME(frame, desc, el)
 
     SetImageFrameByName(FacingData()->AttackName().GetBuffer(0), frame);
-    m_struckPose = IDX(GRUNT_STRUCK2);
+    m_struckPose = IDX(GRUNT_ATTACK2);
     return 0;
 }
 
