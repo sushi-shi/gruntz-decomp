@@ -15,19 +15,33 @@
 #include <stddef.h>
 
 RVA(0x00114ec0, 0x27)
-void SaveFrontBufferShot(CRegMgr* reg, CGruntzMgr* mgr, i32 w, i32 h, char* name, i32 saveFlag) {
-    SaveFrontBufferShotImpl(reg, mgr, w, h, name, saveFlag);
+void SaveFrontBufferShot(
+    CRegMgr* settings,
+    CGruntzMgr* mgr,
+    i32 width,
+    i32 height,
+    char* name,
+    b32 append
+) {
+    SaveFrontBufferShotImpl(settings, mgr, width, height, name, append);
 }
 
 RVA(0x00114f00, 0x3e)
-i32 SaveFrontBufferShotImpl(CRegMgr* reg, CGruntzMgr* mgr, i32 w, i32 h, char* name, i32 saveFlag) {
-    CDDrawFrontSurface* pair = mgr->World()->GetDisplayBuffers()->GetFrontSurface();
-    if (pair == NULL) {
-        return 0;
+b32 SaveFrontBufferShotImpl(
+    CRegMgr* settings,
+    CGruntzMgr* mgr,
+    i32 width,
+    i32 height,
+    char* name,
+    b32 append
+) {
+    CDDrawFrontSurface* front = mgr->World()->GetDisplayBuffers()->GetFrontSurface();
+    if (front == NULL) {
+        return false;
     }
-    if (pair->GetSurface() == NULL) {
-        return 0;
+    if (front->GetSurface() == NULL) {
+        return false;
     }
 
-    return SaveScreenshot(pair->GetSurface(), reg, mgr, w, h, name, saveFlag);
+    return SaveScreenshot(front->GetSurface(), settings, mgr, width, height, name, append);
 }

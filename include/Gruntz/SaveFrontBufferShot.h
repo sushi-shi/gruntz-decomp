@@ -9,6 +9,13 @@
 class CGruntzMgr;
 class CRegMgr;
 
-i32 SaveFrontBufferShotImpl(CRegMgr* reg, CGruntzMgr* mgr, i32 w, i32 h, char* name, i32 saveFlag);
+b32 SaveFrontBufferShotImpl(
+    CRegMgr* settings,
+    CGruntzMgr* mgr,
+    i32 width,
+    i32 height,
+    char* name,
+    b32 append
+);
 
 #endif // GRUNTZ_SAVEFRONTBUFFERSHOT_H

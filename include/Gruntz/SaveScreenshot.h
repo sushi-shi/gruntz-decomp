@@ -8,14 +8,14 @@ class CDDSurface;
 class CRegMgr;
 class CGruntzMgr;
 
-i32 SaveScreenshot(
+b32 SaveScreenshot(
     CDDSurface* src,
-    CRegMgr* reg,
-    CGruntzMgr* owner,
+    CRegMgr* settings,
+    CGruntzMgr* mgr,
     i32 width,
     i32 height,
     char* name,
-    i32 saveFlag
+    b32 append
 );
 
 #endif // GRUNTZ_SAVESCREENSHOT_H

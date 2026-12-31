@@ -12,59 +12,58 @@
 #include <RegMgr/RegMgr.h>
 
 RVA(0x00114ff0, 0x1b3)
-i32 SaveScreenshot(
+b32 SaveScreenshot(
     CDDSurface* src,
-    CRegMgr* reg,
-    CGruntzMgr* owner,
+    CRegMgr* settings,
+    CGruntzMgr* mgr,
     i32 width,
     i32 height,
     char* name,
-    i32 saveFlag
+    b32 append
 ) {
     char nameBuf[0x80];
     RECT dstRect;
     RECT srcRect;
 
     if (src == NULL) {
-        return 0;
+        return false;
     }
-    if (reg == NULL) {
-        return 0;
+    if (settings == NULL) {
+        return false;
     }
-    if (owner == NULL) {
-        return 0;
+    if (mgr == NULL) {
+        return false;
     }
-    if (owner->World() == NULL) {
-        return 0;
+    if (mgr->World() == NULL) {
+        return false;
     }
     if (name == NULL) {
-        i32 screenshotCount = reg->Get("Screen Dump Count", 0) + 1;
-        reg->Set("Screen Dump Count", screenshotCount);
+        i32 screenshotCount = settings->Get("Screen Dump Count", 0) + 1;
+        settings->Set("Screen Dump Count", screenshotCount);
         wsprintfA(nameBuf, "Gruntz%04i.BMP", screenshotCount);
         name = nameBuf;
     }
 
-    CDirectDrawMgr* manager = owner->World()->GetDeviceManager();
-    if (manager == NULL) {
-        return 0;
+    CDirectDrawMgr* deviceManager = mgr->World()->GetDeviceManager();
+    if (deviceManager == NULL) {
+        return false;
     }
-    CDDSurface* image = manager->CreateOffscreenSurface(width, height, BPP_RGB_16, 0, -1);
+    CDDSurface* image = deviceManager->CreateOffscreenSurface(width, height, BPP_RGB_16, 0, -1);
     if (image == NULL) {
-        return 0;
+        return false;
     }
 
-    CGruntzMgr* gameManager = g_gameReg;
     SET_RECT_COMPONENTS(srcRect, 0, 0, 0, 0);
     SET_RECT_COMPONENTS(dstRect, 0, 0, 0, 0);
-    srcRect.right = gameManager->GetModeSize().cx;
-    srcRect.bottom = gameManager->GetModeSize().cy;
+    srcRect.right = g_gameReg->GetModeSize().cx;
+    srcRect.bottom = g_gameReg->GetModeSize().cy;
     dstRect.right = width;
     dstRect.bottom = height;
     if (image->BltEx(&dstRect, src, &srcRect, DDBLT_WAIT, NULL)) {
-        manager->RemoveSurface(image);
-        return 0;
+        deviceManager->RemoveSurface(image);
+        return false;
     }
-    i32 result = image->SaveFile(name, FMT_BMP, NULL, saveFlag);
-    manager->RemoveSurface(image);
-    return result;
+    b32 saved = image->SaveFile(name, FMT_BMP, NULL, append);
+    deviceManager->RemoveSurface(image);
+    return saved;
 }
