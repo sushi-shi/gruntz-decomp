@@ -11,13 +11,13 @@
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>
 
-class CLightFx;
-
 class SoundBuffer;
 
 class CProjectile : public CMovingLogic, public CWapX {
 public:
-    virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual b32
+    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+        OVERRIDE;
     RVA(0x00012960, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_PROJECTILE;
@@ -27,7 +27,7 @@ public:
     CProjectile(CGameObject* owner);
     virtual ~CProjectile() OVERRIDE;
 
-    virtual i32 LaunchProjectile(
+    virtual b32 LaunchProjectile(
         PickupType weaponType,
         i32 sourcePlayerIndex,
         i32 sourceUnitIndex,
@@ -41,8 +41,10 @@ public:
     static void RegisterType();
 
     i32 AdvanceAnimationAndDeleteWhenComplete();
-    void ScanTargets(i32 impact);
-    i32 LaunchSound(const char* key);
+    void ScanTargets(b32 returned);
+    b32 StartSound(const char* key);
+    void StopSound();
+    void SetFlightAnimation(i32 index);
     virtual void AdvanceMotion() OVERRIDE;
 
     PickupType m_weaponType;
@@ -50,11 +52,11 @@ public:
     i32 m_targetPxX, m_targetPxY;
     double m_flightDist;
     u32 m_timePerTile;
-    double m_velScale;
+    double m_speed;
     double m_posX;
     double m_posY;
-    double m_velX;
-    double m_velY;
+    double m_dirX;
+    double m_dirY;
     double m_roundX;
     double m_roundY;
     i32 m_curX, m_curY;
@@ -63,9 +65,10 @@ public:
 
     enum {
         PROJECTILE_ANIM_IMPACT = 5,
-        PROJECTILE_ANIM_FALL = 6
+        PROJECTILE_ANIM_FALL = 6,
+        PROJECTILE_ANIM_COUNT = 7
     };
-    CAnimationSequence* m_animations[7];
+    CAnimationSequence* m_animations[PROJECTILE_ANIM_COUNT];
     CWwdSpriteObject* m_shadow;
     SoundBuffer* m_sound;
     CPtrList m_hitList;

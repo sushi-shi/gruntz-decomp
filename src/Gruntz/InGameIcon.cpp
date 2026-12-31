@@ -696,78 +696,52 @@ i32 CInGameIcon::UpdateRespawn() {
 
 // @early-stop
 RVA(0x00098c90, 0x382)
-i32 CInGameIcon::SerializeDispatch(
+b32 CInGameIcon::SerializeDispatch(
     CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
-    CGameObject* obj
+    CGameObject* object
 ) {
-
-    char name[SERIAL_NAME_LEN];
-
     if (ar == NULL) {
-        return 0;
+        return false;
     }
-    SERIALIZE_USER_LOGIC_OR_RETURN(ar, mode, typeId, obj)
+    SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
 
-    if (!SerializeAnimationState(ar, mode, typeId, obj)) {
-        return 0;
-    }
-
-    m_driftTiming.Serialize(ar, mode, typeId, obj);
-    m_colorCycleTimer.Serialize(ar, mode, typeId, obj);
+    m_driftTiming.Serialize(ar, mode, typeId, object);
+    m_colorCycleTimer.Serialize(ar, mode, typeId, object);
 
     switch (mode) {
         case SERIAL_SAVE: {
+            char name[SERIAL_NAME_LEN];
             memset(name, 0, sizeof(name));
             if (m_pickupSoundCue != NULL) {
                 strcpy(
                     name,
-                    static_cast<const char*>(m_ownerLogicRecord->GetWorld()
-                                                 ->m_soundRegistry->FindCueKey(m_pickupSoundCue))
+                    m_ownerLogicRecord->GetWorld()->SoundRegistry()->FindCueKey(m_pickupSoundCue)
                 );
             }
             ar->Write(name, SERIAL_NAME_LEN);
-            g_serialCounter++;
-            i32 id = 0;
-            if (m_glitterSprite != NULL) {
-                id = m_glitterSprite->GetObjectId();
-            }
-            ar->Write(&id, sizeof(id));
+            SERIAL_WRITE_OBJECT_REF(ar, m_glitterSprite);
             break;
         }
         case SERIAL_LOAD: {
+            char name[SERIAL_NAME_LEN];
             ar->Read(name, SERIAL_NAME_LEN);
-
             if (strlen(name) != 0) {
-                m_pickupSoundCue = m_ownerLogicRecord->GetWorld()->m_soundRegistry->FindCue(name);
+                m_pickupSoundCue = m_ownerLogicRecord->GetWorld()->SoundRegistry()->FindCue(name);
             } else {
                 m_pickupSoundCue = NULL;
             }
-            g_serialCounter++;
-            i32 id;
-            ar->Read(&id, sizeof(id));
-            CWwdSpriteObject* sprite = LookupSpriteObjectById(
-                m_ownerLogicRecord->GetWorld()->ChildGroup()->m_registeredGameObjectsById,
-                id
-            );
-            m_glitterSprite = sprite;
-            if (sprite != NULL) {
-                break;
-            }
-
-            if (id != 0) {
-                return 0;
-            }
+            SERIAL_READ_OBJECT_REF(ar, m_ownerLogicRecord->GetWorld(), m_glitterSprite);
             break;
         }
         case SERIAL_POSTLOAD:
-            if (ApplyPickupPalette() == 0) {
-                return 0;
+            if (ApplyPickupPalette() == false) {
+                return false;
             }
             break;
     }
-    return 1;
+    return true;
 }
 
 // @early-stop

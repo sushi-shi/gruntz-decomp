@@ -6,27 +6,48 @@
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <Gruntz/AnimationRegistry.h>
 #include <Gruntz/SerialArchive.h>
+#include <Gruntz/SerialCounter.h>
+#include <Gruntz/SerialRefLookup.h>
 #include <Gruntz/UserLogic.h>
 #include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
 
 #include <string.h>
 
+#define SERIAL_READ_OBJECT_REF(ar, world, field)                                                   \
+    do {                                                                                           \
+        g_serialCounter++;                                                                         \
+        i32 id;                                                                                    \
+        (ar)->Read(&id, sizeof(id));                                                               \
+        (field) = LookupSpriteObjectById((world)->ChildGroup()->m_registeredGameObjectsById, id);  \
+        if ((field) == NULL && id != 0) {                                                          \
+            return false;                                                                          \
+        }                                                                                          \
+    } while (0)
+
+#define SERIAL_WRITE_OBJECT_REF(ar, field)                                                         \
+    do {                                                                                           \
+        g_serialCounter++;                                                                         \
+        i32 id = 0;                                                                                \
+        if ((field) != NULL) {                                                                     \
+            id = (field)->GetObjectId();                                                           \
+        }                                                                                          \
+        (ar)->Write(&id, sizeof(id));                                                              \
+    } while (0)
+
 RVA(0x00008c00, 0x152)
-inline i32 CWapX::SerializeAnimationState(
+inline b32 CWapX::SerializeAnimationState(
     CFileMemBase* archive,
     SerialMode mode,
     LogicTypeId unusedTypeId,
     CGameObject* object
 ) {
-    char name[SERIAL_NAME_LEN];
-
     if (archive == NULL) {
-        return 0;
+        return false;
     }
     switch (mode) {
         case SERIAL_LOAD: {
-
+            char name[SERIAL_NAME_LEN];
             archive->Read(name, SERIAL_NAME_LEN);
             archive->Read(m_blob, sizeof(m_blob));
             m_gameObject = object;
@@ -35,23 +56,21 @@ inline i32 CWapX::SerializeAnimationState(
             if (strlen(name) == 0) {
                 m_previousAnimation = NULL;
             } else {
-                CMapStringToPtr* map =
-                    &m_ownerLogicRecord->GetWorld()->m_animRegistry->m_animations;
-                CAnimationSequence* previousAnimation = MapFind<CAnimationSequence>(*map, name);
-                m_previousAnimation = previousAnimation;
+                m_previousAnimation = MapFind<CAnimationSequence>(
+                    m_ownerLogicRecord->GetWorld()->m_animRegistry->m_animations,
+                    name
+                );
             }
             break;
         }
         case SERIAL_SAVE: {
-
+            char name[SERIAL_NAME_LEN];
             memset(name, 0, sizeof(name));
             if (m_previousAnimation != NULL) {
                 strcpy(
                     name,
-                    static_cast<const char*>(
-                        m_ownerLogicRecord->GetWorld()->m_animRegistry->FindAnimationKey(
-                            m_previousAnimation
-                        )
+                    m_ownerLogicRecord->GetWorld()->m_animRegistry->FindAnimationKey(
+                        m_previousAnimation
                     )
                 );
             }
@@ -60,7 +79,7 @@ inline i32 CWapX::SerializeAnimationState(
             break;
         }
     }
-    return 1;
+    return true;
 }
 
 #endif // GRUNTZ_WAPSERIALIZATIONINLINE_H
