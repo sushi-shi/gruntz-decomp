@@ -4,21 +4,17 @@
 #include <DDrawMgr/PaletteSize.h>
 #include <Lith/BDefs.h>
 
-static inline i32
-PaletteColorDistanceSquared(const PALETTEENTRY& color, u8 red, u8 green, u8 blue) {
-    return SQR(red - color.peRed) + SQR(green - color.peGreen) + SQR(blue - color.peBlue);
-}
-
 static inline i32 FindNearestColor(PALETTEENTRY* pal, u8 red, u8 green, u8 blue) {
     i32 best = 0;
-    i32 bestd = PaletteColorDistanceSquared(*pal, red, green, blue);
-    for (i32 k = 1; k < PALETTE_ENTRY_COUNT; k++) {
-        i32 d = PaletteColorDistanceSquared(pal[k], red, green, blue);
-        if (d < bestd) {
-            bestd = d;
-            best = k;
-            if (bestd == 0) {
-                break;
+    i32 bestDist = SQR(red - pal->peRed) + SQR(green - pal->peGreen) + SQR(blue - pal->peBlue);
+    for (i32 i = 1; i < PALETTE_ENTRY_COUNT; i++) {
+        i32 dist =
+            SQR(red - pal[i].peRed) + SQR(green - pal[i].peGreen) + SQR(blue - pal[i].peBlue);
+        if (dist < bestDist) {
+            best = i;
+            bestDist = dist;
+            if (dist == 0) {
+                return best;
             }
         }
     }
