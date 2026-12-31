@@ -38,7 +38,6 @@
 #include <Gruntz/SoundState.h>
 #include <Gruntz/StatusBarMgr.h>
 #include <Gruntz/TileCollisionKind.h>
-#include <Gruntz/TileGrid.h>
 #include <Gruntz/TileTriggerContainer.h>
 #include <Gruntz/TileTriggerErrorMacros.h>
 #include <Gruntz/TileTriggerLogic.h>

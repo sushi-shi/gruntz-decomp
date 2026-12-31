@@ -9,7 +9,6 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/MapCellInline.h>
 #include <Gruntz/MapMgr.h>
-#include <Gruntz/TileGrid.h>
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TriggerMgrRecords.h>
 #include <Wap32/TileGeometry.h>

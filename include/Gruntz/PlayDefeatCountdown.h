@@ -6,7 +6,7 @@
 
 inline void CPlay::CancelDefeatCountdown() {
     SetDefeatCountdown(false, 0xbb7);
-    m_statusBar->LockDestructButton(1);
+    m_statusBar->LockDestructButton(true);
 }
 
 #endif // GRUNTZ_GRUNTZ_PLAYDEFEATCOUNTDOWN_H

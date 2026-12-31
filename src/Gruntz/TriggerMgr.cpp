@@ -38,6 +38,7 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/MapCellInline.h>
+#include <Gruntz/MapMgr.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/PlayDefeatCountdown.h>
@@ -58,7 +59,6 @@
 #include <Gruntz/StatusBarTab.h>
 #include <Gruntz/String.h>
 #include <Gruntz/TileActionEvent.h>
-#include <Gruntz/TileGrid.h>
 #include <Gruntz/TileTriggerContainer.h>
 #include <Gruntz/TileTriggerErrorMacros.h>
 #include <Gruntz/TileTriggerLogic.h>
@@ -233,7 +233,7 @@ void CTriggerMgr::EnqueueSelectedMove(b32 isLocalCommand, i32 targetX, i32 targe
         return;
     }
     u8 count = 0;
-    u8 playerIndex; // retail leaves it uninitialized - only the loop writes it
+    u8 playerIndex; // only the loop writes it
     u8 unitIndices[0x80];
     POSITION pos = m_selectedUnitIds.GetHeadPosition();
     while (pos != NULL) {
@@ -281,7 +281,7 @@ void CTriggerMgr::EnqueueSelectedToolUse(
         return;
     }
     u8 count = 0;
-    u8 playerIndex; // retail leaves it uninitialized - only the loop writes it
+    u8 playerIndex; // only the loop writes it
     u8 unitIndices[0x80];
     POSITION pos = m_selectedUnitIds.GetHeadPosition();
     while (pos != NULL) {
@@ -1448,9 +1448,9 @@ b32 CTriggerMgr::HandleActionOptionsPointer(i32 x, i32 y) {
                 grunt->LastTilePx().m_y,
                 0,
                 0,
-                0,
+                false,
                 TARGET_SELECTION_GRUNT,
-                1
+                true
             );
         } else {
             i32 v = IDX(alt) + kPickupCursorIdBase;
@@ -1467,9 +1467,9 @@ b32 CTriggerMgr::HandleActionOptionsPointer(i32 x, i32 y) {
                 o->m_screenY,
                 0,
                 0,
-                0,
+                false,
                 TARGET_SELECTION_TOY,
-                1
+                true
             );
         } else if (alt != PICKUP_NONE) {
             i32 v = IDX(alt) + kPickupCursorIdBase;
@@ -2462,9 +2462,9 @@ b32 CTriggerMgr::ToggleToolTargeting() {
                     grunt->LastTilePx().m_y,
                     0,
                     0,
-                    0,
+                    false,
                     TARGET_SELECTION_GRUNT,
-                    1
+                    true
                 );
             } else {
                 m_targetingCursorId = IDX(v) + kPickupCursorIdBase;
@@ -2498,9 +2498,9 @@ b32 CTriggerMgr::ToggleToyTargeting() {
                     o->m_screenY,
                     0,
                     0,
-                    0,
+                    false,
                     TARGET_SELECTION_TOY,
-                    1
+                    true
                 );
             } else if (kind != PICKUP_NONE) {
                 m_targetingCursorId = IDX(kind) + kPickupCursorIdBase;

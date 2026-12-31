@@ -28,7 +28,6 @@ struct CGameObject;
 
 class CGameWorld;
 class SoundBuffer;
-struct CTmOverlay;
 class CWwdSpriteObject;
 class CActionOptionsMenuBar;
 
