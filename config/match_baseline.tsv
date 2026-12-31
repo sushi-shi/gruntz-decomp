@@ -549,7 +549,7 @@ battlezmapconfig	?PickRandomIdleUnit@CBattlezAiController@@QAEPAVCGrunt@@H@Z	100
 battlezmapconfig	?Push@?$FreeNodePool@UCoord@@@@QAEXPAX@Z	100.0000	100.0000	4	760c822fd49d	0x311b0	100.0000	
 battlezmapconfig	?RepathAroundBlockedTiles@CBattlezAiController@@QAEHPAVCGrunt@@@Z	98.5195	98.5195	32	7f9550b28ca1	0x2a570	98.5195	
 battlezmapconfig	?RerouteIdleUnit@CBattlezAiController@@QAEXPAVCGrunt@@HHHHH@Z	100.0000	100.0000	5	6731fd524a70	0x29af0	100.0000	
-battlezmapconfig	?ResolveArrival@CBattlezAiController@@QAEHPAVCGrunt@@@Z	88.7551	88.7412	53	ea33e531bb96	0x2c690	88.7551	
+battlezmapconfig	?ResolveArrival@CBattlezAiController@@QAEHPAVCGrunt@@@Z	88.7551	88.7551	53	ea33e531bb96	0x2c690	88.7551	
 battlezmapconfig	?ResolveTileClaim@CBattlezAiController@@QAEHPAVCGrunt@@UCoord@@H@Z	97.1011	97.1011	22	b2db17fa27f9	0x2dfa0	97.1011	
 battlezmapconfig	?RouteToNearbyEnemy@CBattlezAiController@@QAEHPAVCGrunt@@@Z	88.1009	88.1009	43	a48bc21c37fb	0x2e3a0	88.1009	
 battlezmapconfig	?RouteToNearbyPickup@CBattlezAiController@@QAEHPAVCGrunt@@@Z	100.0000	100.0000	27	a2c6d554476d	0x2c140	100.0000	
