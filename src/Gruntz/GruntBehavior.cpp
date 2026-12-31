@@ -3420,50 +3420,30 @@ i32 CGrunt::BeginFreezeAnimation() {
         return 0;
     }
 
-    bool eq;
-
-    eq = IsNotAnimationAct("A");
-    if (!eq) {
-        goto finalize;
-    }
-    eq = IsNotAnimationAct("D");
-    if (!eq) {
-        goto finalize;
-    }
-    eq = IsAnimationAct("I");
-    if (eq) {
-        if (m_activePickupType == PICKUP_WAND) {
-            g_gameReg->VoiceMgr()->StopVoice(m_object->GetObjectId());
+    if (IsNotAnimationAct("A") && IsNotAnimationAct("D")) {
+        if (IsAnimationAct("I")) {
+            if (m_activePickupType == PICKUP_WAND) {
+                g_gameReg->VoiceMgr()->StopVoice(m_object->GetObjectId());
+            }
+            CancelToolAnimationEffects();
+            if (m_activePickupType == PICKUP_BOMB) {
+                m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
+                return 0;
+            }
+        } else if (GRUNT_IS_USING_TOY()) {
+            RESTORE_TOOL_AFTER_TOY_USE(0)
+        } else if (IsAnimationAct("O")) {
+            SettleKnockback();
+        } else if (IsAnimationAct("J")) {
+            RestorePreviousAppearance();
+            ApplyPendingPickup();
+        } else if (IsAnimationAct("N")) {
+            SettleTubeMove();
+        } else if (GetAnimationActName() == "M") {
+            m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
+            return 0;
         }
-        CancelToolAnimationEffects();
-        if (m_activePickupType != PICKUP_BOMB) {
-            goto finalize;
-        }
-        m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
-        return 0;
     }
-    if (GRUNT_IS_USING_TOY()) {
-        goto idleReseed;
-    }
-    if (SettleActiveKnockback()) {
-        goto finalize;
-    }
-    if (COMPLETE_ACTIVE_PICKUP()) {
-        goto finalize;
-    }
-
-    if (SETTLE_ACTIVE_TUBE_MOVE()) {
-        goto finalize;
-    }
-    if (TERMINATE_ACTIVE_BOMB_RUN(eq)) {
-        return 0;
-    }
-    goto finalize;
-
-idleReseed:
-    RESTORE_TOOL_AFTER_TOY_USE(0)
-
-finalize:
     ConsiderArrival(1);
     HIDE_AND_CLEAR_GRUNT_SPRITE(m_healthSprite)
     HIDE_AND_CLEAR_GRUNT_SPRITE(m_staminaSprite)
@@ -3684,45 +3664,36 @@ i32 CGrunt::StartDeathMovement() {
 
 RVA(0x0006a6d0, 0x936)
 i32 CGrunt::FinishActiveAction() {
-    if (!IsNotAnimationAct("A")) {
-        goto retZero;
-    }
-    if (!IsNotAnimationAct("D")) {
-        goto retZero;
-    }
-    if (IsAnimationAct("I")) {
-        if (m_activePickupType == PICKUP_WAND) {
-            g_gameReg->VoiceMgr()->StopVoice(m_object->GetObjectId());
+    if (IsNotAnimationAct("A") && IsNotAnimationAct("D")) {
+        if (IsAnimationAct("I")) {
+            if (m_activePickupType == PICKUP_WAND) {
+                g_gameReg->VoiceMgr()->StopVoice(m_object->GetObjectId());
+            }
+            CancelToolAnimationEffects();
+            return 1;
         }
-        CancelToolAnimationEffects();
-        return 1;
+        if (GRUNT_IS_USING_TOY()) {
+            RESTORE_TOOL_AFTER_TOY_USE(1)
+            return 1;
+        }
+        if (IsAnimationAct("O")) {
+            SettleKnockback();
+            return 1;
+        }
+        if (IsAnimationAct("J")) {
+            RestorePreviousAppearance();
+            ApplyPendingPickup();
+            return 1;
+        }
+        if (IsAnimationAct("N")) {
+            SettleTubeMove();
+            return 1;
+        }
+        if (IsAnimationAct("K") && m_entranceArmed != false) {
+            FINISH_ENTRANCE_DROP();
+            return 1;
+        }
     }
-    if (GRUNT_IS_USING_TOY()) {
-        goto idleReseed;
-    }
-    if (SettleActiveKnockback()) {
-        return 1;
-    }
-    if (COMPLETE_ACTIVE_PICKUP()) {
-        return 1;
-    }
-
-    if (SETTLE_ACTIVE_TUBE_MOVE()) {
-        return 1;
-    }
-
-    if (!IsAnimationAct("K") || m_entranceArmed == false) {
-        goto retZero;
-    }
-
-    FINISH_ENTRANCE_DROP();
-    return 1;
-
-idleReseed:
-    RESTORE_TOOL_AFTER_TOY_USE(1)
-    return 1;
-
-retZero:
     return 0;
 }
 
