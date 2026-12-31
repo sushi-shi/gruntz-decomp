@@ -2235,43 +2235,28 @@ i32 CGrunt::StepCombatReaction(
     if (m_entranceCommitted == false || m_spawnProtectionActive != false) {
         return 0;
     }
-    {
-        m_object->SetSortKey(m_object->m_screenY + 0x186a0);
-    }
+    m_object->SetSortKey(m_object->m_screenY + 0x186a0);
 
-    if (!IsNotAnimationAct("A")) {
-        goto tail;
-    }
-    if (!IsNotAnimationAct("D")) {
-        goto tail;
-    }
-    if (IsAnimationAct("I")) {
-        if (m_activePickupType == PICKUP_WAND) {
-            g_gameReg->VoiceMgr()->StopVoice(m_object->GetObjectId());
+    if (IsNotAnimationAct("A") && IsNotAnimationAct("D")) {
+        if (IsAnimationAct("I")) {
+            if (m_activePickupType == PICKUP_WAND) {
+                g_gameReg->VoiceMgr()->StopVoice(m_object->GetObjectId());
+            }
+            CancelToolAnimationEffects();
+        } else if (GRUNT_IS_USING_TOY()) {
+            RESTORE_TOOL_AFTER_TOY_USE(1)
+        } else if (IsAnimationAct("O")) {
+            SettleKnockback();
+        } else if (IsAnimationAct("Q")) {
+            m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_SHATTER, srcPlayerIndex);
+            return 0;
+        } else if (IsAnimationAct("J")) {
+            RestorePreviousAppearance();
+            ApplyPendingPickup();
+        } else if (IsAnimationAct("N")) {
+            SettleTubeMove();
         }
-        CancelToolAnimationEffects();
-        goto tail;
     }
-    if (GRUNT_IS_USING_TOY()) {
-        goto restoreTool;
-    }
-    if (SettleActiveKnockback()) {
-        goto tail;
-    }
-    if (IsAnimationAct("Q")) {
-        m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_SHATTER, srcPlayerIndex);
-        return 0;
-    }
-    if (COMPLETE_ACTIVE_PICKUP()) {
-        goto tail;
-    }
-    SETTLE_ACTIVE_TUBE_MOVE();
-    goto tail;
-
-restoreTool:
-    RESTORE_TOOL_AFTER_TOY_USE(1)
-
-tail:
     CreateHealthSprite();
     ArmCombatTimeout();
     if (GRUNT_NOT_AT_SAVED_SCREEN_POS(this)) {
@@ -2291,50 +2276,36 @@ tail:
         return 0;
     }
 
-    {
-        CString* rec = &g_typeColl[m_logicRecord->m_eventCode];
-        if (*rec == "F") {
-            if (m_entranceCommitted != false) {
-                return 0;
-            }
-        }
+    if (g_typeColl[m_logicRecord->m_eventCode] == "F" && m_entranceCommitted != false) {
+        return 0;
     }
     m_busy = true;
-    {
-        CString* rec = &g_typeColl[m_logicRecord->m_eventCode];
-        if (*rec != "O") {
-            SET_ANIMATION_ACT("H");
-            CGrunt* cellObj = m_triggerMgr->UnitAt(srcPlayerIndex, srcUnitIndex);
-            if (cellObj != NULL) {
-                CGameObject* oh = cellObj->GetSpriteObject();
-                i32 cx = oh->m_screenX;
-                i32 cy = oh->m_screenY;
-                if (m_neighborScanEnabled != false && m_entranceCommitted != false
-                    && IsWithinReach(cx, cy)) {
-                    if (!(g_gameReg->GetTileGrid()->CellFlagsAt(
-                              m_lastTilePx.m_x >> TILE_SHIFT_PX,
-                              m_lastTilePx.m_y >> TILE_SHIFT_PX
-                          )
-                          & 0x80)) {
-                        AttackGrunt(srcPlayerIndex, srcUnitIndex, cx, cy);
-                    }
+    if (g_typeColl[m_logicRecord->m_eventCode] != "O") {
+        SET_ANIMATION_ACT("H");
+        CGrunt* attacker = m_triggerMgr->UnitAt(srcPlayerIndex, srcUnitIndex);
+        if (attacker != NULL) {
+            CGameObject* sprite = attacker->GetSpriteObject();
+            i32 attackerPxX = sprite->m_screenX;
+            i32 attackerPxY = sprite->m_screenY;
+            if (m_neighborScanEnabled != false && m_entranceCommitted != false
+                && IsWithinReach(attackerPxX, attackerPxY)) {
+                if (!(g_gameReg->GetTileGrid()->CellFlagsAt(
+                          m_lastTilePx.m_x >> TILE_SHIFT_PX,
+                          m_lastTilePx.m_y >> TILE_SHIFT_PX
+                      )
+                      & IDX(CELL_FLAG_ARROW))) {
+                    AttackGrunt(srcPlayerIndex, srcUnitIndex, attackerPxX, attackerPxY);
                 }
             }
         }
     }
 
     m_attackWindupActive = false;
-    CAnimationSequence* pose = m_poseStruck[struckPose];
-    SwitchAnimation(pose);
-    i32 frame;
-    {
-        CAnimationSequence* desc = m_wwdObject->GetAnimationCursor().GetAnimation();
-        CAniFrameRecord* elem = desc->RecordAt(0);
-        frame = elem->m_frameParameter;
-    }
-    {
-        SetImageFrameByName(FacingData()->StruckName().GetBuffer(0), frame);
-    }
+    SwitchAnimation(m_poseStruck[struckPose]);
+
+    DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
+
+    SetImageFrameByName(FacingData()->StruckName().GetBuffer(0), frame);
     PLAY_GRUNT_CUE_IN_VIEW(GRUNT_VOICE_STRUCK);
     return 0;
 }
