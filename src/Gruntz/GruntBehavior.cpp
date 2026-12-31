@@ -3220,10 +3220,10 @@ i32 CGrunt::StartBombGruntRun() {
 
 // @early-stop
 RVA(0x00068880, 0x67c)
-i32 CGrunt::SetWingzEnabled(b32 enable) {
+b32 CGrunt::SetWingzEnabled(b32 enable) {
     if (enable != false) {
         m_wingzEnabled = true;
-        m_wingzTiming.Start(static_cast<i32>((static_cast<double>(m_wingzTime) * 100.0 - (-0.5))));
+        m_wingzTiming.Start(static_cast<i32>(static_cast<double>(m_wingzTime) * 100.0 - (-0.5)));
         CreateWingzTimeSprite();
 
         m_directionData[0].IdleName() = "GRUNTZ_WINGZGRUNT_NORTHWEST_ITEM";
@@ -3249,13 +3249,12 @@ i32 CGrunt::SetWingzEnabled(b32 enable) {
             m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
             "GRUNTZ_WINGZGRUNT_ITEM"
         );
-        CAnimationSequence* pose = MapFind<CAnimationSequence>(
+        AT(m_poseIdle, GRUNT_IDLE1) = MapFind<CAnimationSequence>(
             m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
             "GRUNTZ_WINGZGRUNT_ITEM"
         );
+        AT(m_poseIdle, GRUNT_IDLE2) = AT(m_poseIdle, GRUNT_IDLE1);
         AT(m_poseIdle, GRUNT_IDLE3) = NULL;
-        AT(m_poseIdle, GRUNT_IDLE1) = pose;
-        AT(m_poseIdle, GRUNT_IDLE2) = pose;
         AT(m_poseIdle, GRUNT_IDLE4) = NULL;
         AT(m_poseIdle, GRUNT_IDLE5) = NULL;
 
@@ -3312,7 +3311,7 @@ i32 CGrunt::SetWingzEnabled(b32 enable) {
         SwitchAnimation(m_poseWalk);
         DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
         SetImageFrameByName(FacingData()->WalkName().GetBuffer(0), frame);
-        return 1;
+        return true;
     }
 
     if (IsAnimationAct("A")) {
@@ -3320,7 +3319,7 @@ i32 CGrunt::SetWingzEnabled(b32 enable) {
         DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
         SetImageFrameByName(FacingData()->IdleName().GetBuffer(0), frame);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000690a0, 0x1c5)
@@ -3338,9 +3337,8 @@ i32 CGrunt::UpdateScrollUseAnimation() {
         SetImageFrameByName(m_frameSetName.GetBuffer(0), frame);
 
         m_toyBreakStarted = true;
-        i32 activeSpell = m_activeSpell;
-        if (activeSpell != 0) {
-            CastSpell(activeSpell);
+        if (m_activeSpell != IDX(SPELL_RANDOM)) {
+            CastSpell(m_activeSpell);
         } else {
             CastSpell(m_scrollSpell);
         }
@@ -3357,11 +3355,10 @@ i32 CGrunt::UpdateScrollUseAnimation() {
     ApplyPickup(m_savedToolType, 1, 0, 0);
     m_busy = false;
 
-    i32 tx = m_lastTilePx.m_x >> TILE_SHIFT_PX;
-    CGruntzMapMgr* board = g_gameReg->GetTileGrid();
-    i32 ty = m_lastTilePx.m_y >> TILE_SHIFT_PX;
-    i32 flags = board->CellFlagsAt(tx, ty);
-
+    i32 flags = g_gameReg->GetTileGrid()->CellFlagsAt(
+        m_lastTilePx.m_x >> TILE_SHIFT_PX,
+        m_lastTilePx.m_y >> TILE_SHIFT_PX
+    );
     if (flags & IDX(CELL_FLAG_ARROW)) {
         SetEntrancePos(1, 1);
         m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
@@ -3465,16 +3462,15 @@ i32 CGrunt::UpdateMovingDeathAnimation() {
 }
 
 RVA(0x0006a060, 0x520)
-i32 CGrunt::StartDeathMovement() {
-    m_moveSpeed = 16.0 / static_cast<double>(g_buteMgr.GetDword("Grunt", "MovingDeathTime", 0x3e8));
+b32 CGrunt::StartDeathMovement() {
+    m_moveSpeed = 16.0 / static_cast<double>(g_buteMgr.GetDword("Grunt", "MovingDeathTime", 1000));
 
-    CGruntzMgr* g = g_gameReg;
-    CState* state = g->GetCurrentState();
-    CGruntzMapMgr* b = g->GetTileGrid();
-    CWwdSpriteObject* h = m_object;
-    i32 tileY = h->m_screenY >> TILE_SHIFT_PX;
-    i32 tileX = h->m_screenX >> TILE_SHIFT_PX;
-    i32 tileId = b->TileIdAt(tileX, tileY);
+    CGruntzMgr* game = g_gameReg;
+    CState* state = game->GetCurrentState();
+    i32 tileId = game->GetTileGrid()->TileIdAt(
+        m_object->m_screenX >> TILE_SHIFT_PX,
+        m_object->m_screenY >> TILE_SHIFT_PX
+    );
 
     LevelArea area = state->GetLevelArea();
 
@@ -3517,7 +3513,7 @@ i32 CGrunt::StartDeathMovement() {
                 MV_SE;
                 break;
             default:
-                return 0;
+                return false;
         }
     } else {
         switch (static_cast<MovingDeathTileSetBId>(tileId)) {
@@ -3574,7 +3570,7 @@ i32 CGrunt::StartDeathMovement() {
                 MV_NW;
                 break;
             default:
-                return 0;
+                return false;
         }
     }
 #undef MV_VEC
@@ -3588,7 +3584,7 @@ i32 CGrunt::StartDeathMovement() {
 #undef MV_SW
 
     SET_ANIMATION_ACT("S");
-    return 1;
+    return true;
 }
 
 #define FINISH_ENTRANCE_DROP()                                                                     \
