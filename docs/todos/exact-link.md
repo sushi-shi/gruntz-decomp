@@ -8,8 +8,6 @@ the report no longer shows it.
 
 ## Link line
 
-- `dxguid.lib` stands on the line although retail did not link it. It goes
-  when the objects below define their GUIDs.
 - Three archive boundaries of `config/link_archives.tsv` are marked weak, and
   which archive holds `wwdgrid` is not decided. None of this changes the
   image; it is open only as a statement about retail's libraries.
@@ -27,64 +25,72 @@ the report no longer shows it.
 The order in which the linker loads library members follows the objects'
 undefined symbols. `python3 -m gruntz.graph.archives` names the archived
 units that leave retail's arrival order, and `--rename UNIT:OLD:NEW` replays
-a change before it is made.
-
-Archived units out of retail's order:
-
-- `typekeycoll` arrives in the second round. Only `movinglogic` asks for it
-  (`WriteCurve(ostream&, const CMotionState&)`), and retail loads
-  `movinglogic` after it. In retail it is the first arrival after libcimt, so
-  an object loaded earlier references something it defines. `ptlook` and
-  `bitarraystream` are reported with it and follow from it.
-- `zbitsetctdt` references `zErrHandler::zErrHandler(const char*)` before
-  `zBitSet::fixup`; retail loads `zbitsetfixup` before `ehctdt` and `ehsrch`.
-
-References that differ from retail's objects. With all four changed, the
-replay gives retail's arrival order for every CRT and iostream member and
-every import thunk, and retail's import for every IAT slot:
-
-| unit | references | retail's object references | evidence |
-| --- | --- | --- | --- |
-| `customworlddialog` | `__chdir` | `_chdir` (`chdir`) | `chdir.obj` arrives in LIBCMT's second visit, after OLDNAMES queued it |
-| `gruntzmgr` | `__strupr` | `_strupr` (`strupr`) | `strupr.obj` arrives behind `chdir.obj` |
-| `fadershape` | `__access` | `_access` (`access`) | `access.obj` arrives in LIBCMT's third visit |
-| `savegame` | `__itoa` | `_itoa` (`itoa`) | `xtoa.obj` arrives where a CRT member asks for it, not where `savegame` would |
-
-Also open:
+a change before it is made. The archived units arrive in retail's order and
+every IAT slot holds retail's import.
 
 - `actionarea` references `CMapStringToOb::Lookup` before
   `CString::operator=(const char*)`. Retail loaded MFC's `strcore.obj` before
-  `map_so.obj`: LIBCMT's `memset` and `_mbscmp` arrive after `_mbsrev`.
-- Retail defines its DirectX GUIDs in its own objects, each block in header
-  order where the archive's `.rdata` begins: `dinput.h` (37 GUIDs at
-  `0x1ef3d8`, the head of DinMgr2's `.rdata`, so `dinmgr2`), `ddraw.h` and
-  `d3d.h` (36 GUIDs at `0x1ef818`, between `CDDSurface`'s vtable and
-  `CFileImageSurface`'s: `ddrawmgrerror` or `ddrawmgr`), `dplay.h` and
-  `dplobby.h` (33 GUIDs at `0x1f0538`, before `CNetProviderNode`'s vtable:
-  `netmgrerror` or `netmgr`). Ours reference them, so `dxguid.lib` brings in
-  every GUID it has.
+  `map_so.obj`: LIBCMT's `memset` and `_mbscmp` arrive after `_mbsrev`. This
+  is the precompiled header below, not a statement order.
+- Spellings the arrival order does not decide, because either gives retail's
+  order: `_getcwd` in `customworlddialog`, `_chdir` and `_getcwd` in
+  `feccrypt`, and each `stricmp` call.
+
+## Source: the precompiled header
+
+Retail's `actionarea` object was compiled against a precompiled header, so
+the game project used one; the build compiles every unit without.
+
+- Evidence. Retail's `actionarea` object ends, behind its last own function
+  and its template instances, with the inline virtuals of `CUserBase` and
+  `CUserLogic` and with `CUserLogic::BuildLogicTypeTable`; the inline members
+  of `CActionArea`, which the `.cpp` declares itself, follow its constructor.
+  cl emits the inline bodies of a class there when the class comes from a
+  precompiled header, and behind the first function that needs them when it
+  does not ([pattern](../vc5/patterns/precompiled-header-inlines-are-emitted-last.md)).
+- Control. `ActionArea.cpp` compiled with `/Yu` against a header that holds
+  `UserLogic.h` and `LogicTypeTableInline.h` has retail's function order and
+  retail's reference order (`operator=` before `Lookup`), and its 32
+  functions are byte-equal to the plain compile.
+- What it covers. Inline members a unit emits behind the function that needs
+  them where retail has them at the end of the object. It is the first thing
+  to test for every unit of the order item below.
+- What it does not cover, by the same controls. Under `/Yu` the scalar
+  deleting destructor of a class from the header stays behind the first
+  function of the unit that stores the vtable, constructor or destructor, and
+  goes to the end with the inline virtuals when only an inline constructor
+  stores it. Neither puts it in front of a destructor the unit defines, and a
+  unit that stores the vtable through an inline constructor still emits its
+  own copy.
+- Open. Which header each project precompiled and what it held; the build
+  has no `/Yc` and `/Yu` edges. A precompiled header changes what the compiler
+  has seen before a unit, so scores move with it.
 
 ## Source: what the objects contain
 
-- Incremental thunks: `BattlezMapComboEditProc`, `MultiMapComboEditProc` and
-  `NoopSync` have one and retail reaches them without. Retail has thunks to
-  `0x0bd4c0`, `0x0bd4e0` and `0x0e57d0`, which the census does not list as
-  functions.
+- The three functions retail's thunks to `0x0bd4c0`, `0x0bd4e0` and
+  `0x0e57d0` name have no caller. The two empty ones (`FileStream.cpp`) and
+  the save-slot query (`SaveGame.cpp`) carry placeholder names, and the
+  query's flag read is not retail's: retail loads the flag dword and masks
+  it to a byte.
 - Order inside an object. No `.cpp` defines its labelled functions or its
   initialised data out of retail's order (`gruntz verify tu-order`). What the
   report still counts is emitted by the compiler, not placed by a definition:
   - Inline members, deleting destructors and vtables. cl emits them behind
     the function that first needs them, classes in definition order and the
     members of a class in declaration order. They stand elsewhere where a
-    function is inline in ours and out of line in retail or the reverse, or
-    where another function needs them first: `gamelevel`, `ddrawsurfacemgr`,
-    `wwdobjmgr`, `menupage`, `gruntzwnd`, `gruntzmgr`, `actionarea`. In
+    function is inline in ours and out of line in retail or the reverse,
+    where another function needs them first, or where the class came from
+    the precompiled header: `gamelevel`, `ddrawsurfacemgr`, `wwdobjmgr`,
+    `menupage`, `gruntzwnd`, `gruntzmgr`, `actionarea` (there all of it is
+    the precompiled header). In
     `serialobjectfactory` six constructors that retail emits among the inline
     members of their classes are `.cpp` definitions, and `CTileTrigger` is
     defined in `UserLogic.h`, in front of every other logic class.
   - Retail has the deleting destructor, with the inline virtuals of the
     class, directly in front of a destructor the unit defines. The pinned cl
-    emits that group behind the destructor, under every flag set tried.
+    emits that group behind the destructor, under every flag set tried, and
+    with the class in a precompiled header as well.
   - RTTI records follow a table walk that changes with the declarations in
     front of it: `serialobjectfactory` (254 records), `statusbarmgr`,
     `dialogs`.
@@ -99,9 +105,10 @@ Also open:
     and `g_difficultyNames` (`play`) head `gruntzplayer`;
     `g_battlezRouteBlockedMask` (`battlezmapconfig`) is used only by
     `battlezunitstep`, the next object; `g_typeCounter` (`hazardlogic`) lies
-    between `deferr` and `blowfish`; `g_movingLogicMin`, `g_movingLogicMax`
-    and `g_defaultMaxStep` (`projectile`) lie beside the constants of
-    `movinglogic`.
+    between `deferr` and `blowfish`.
+  - `zbitsetctdt`: retail has the constructor's `" ,-"` literal in front of
+    `zBitSet::defcap` in `.data`; ours has `defcap` first although it is
+    defined behind the constructor.
 - Functions kept from another object than the unit whose retail band holds
   them:
   * `gruntzmapmgr` from `gruntzmgr`: retail's `gruntzmgr` object begins at
@@ -175,4 +182,5 @@ Byte-equal functions whose masked fields name something else than retail's:
 - The two `$E` helpers of each of `zbitsetctdt`, `zvecctdt`, `ptctdt`,
   `ehling` and `ehctdt` are counted on both sides instead of paired: the
   units' `link_order.tsv` rows carry no `xcu:` slot for the report to pair
-  them by.
+  them by. Retail's slots 1486 to 1490 are theirs, in that order; the row of
+  `typekeycoll` carries `xcu:1486`, although that object has no initializer.

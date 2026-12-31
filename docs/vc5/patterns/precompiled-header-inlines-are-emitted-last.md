@@ -58,6 +58,21 @@ deleting destructor closes the group. Smaller classes can lose members to the
 optimizer and show another grouping; read the order off a class whose
 constructor does some work.
 
+## The scalar deleting destructor
+
+For a class from the precompiled header with a destructor that is declared
+only (`K` with `virtual ~K();` and inline virtuals `F`, `G`):
+
+| the unit defines | section order with `/Yu` |
+| --- | --- |
+| `K::K`, a function, `K::~K` | `K::K`, `K` scalar deleting destructor, the function, `K::~K`, ..., `K::F`, `K::G` |
+| a function, `K::~K`, a function, `K::K` | the function, `K::~K`, `K` scalar deleting destructor, the function, `K::K`, ..., `K::F`, `K::G` |
+| `K::~K` only; `K::K` is inline and used | the user of `K::K`, ..., `K::~K`, ..., `K::F`, `K::G`, `K` scalar deleting destructor |
+
+It stays behind the first function of the unit that stores the vtable and
+goes to the end only when an inline constructor is all that stores it. None
+of the three puts it in front of the destructor.
+
 ## Signature
 
 A command-line object whose band ends with the inline members of classes
