@@ -64,19 +64,15 @@ the matching machinery removed. See [source export](docs/tooling/clean-source.md
 ## Branches
 
 ```text
-       main (you are here)
-         |
-         v
-      source
-         |
-         v
-     your port
+main (you are here) --export--> source --merge--> engine* --merge--> new-world*
 ```
 
-Use [`source`](https://github.com/sushi-shi/gruntz-decomp/tree/source) to build
-and play without the matching tools. Its README starts with the one-command
-Nix launcher. The branch is a generated, single-commit snapshot; start a new
-branch from it for ongoing development.
+`main` is the reconstruction. [`source`](https://github.com/sushi-shi/gruntz-decomp/tree/source)
+is generated from it and never edited by hand: use it to build and play without
+the matching tools. Its README starts with the one-command Nix launcher.
+`engine` (small improvements of the source) and `new-world` (large refactors and
+the port, on the `port-*` branches today) are planned. `gruntz ripple` carries a
+change from one branch to the next: [branches](docs/tooling/ripple.md).
 
 ## The pipeline
 

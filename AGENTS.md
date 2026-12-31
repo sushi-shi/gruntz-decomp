@@ -11,8 +11,16 @@ storage, control flow, calling conventions, referents) outranks any score.
   `GRUNTZ.EXE`; read assembly, xrefs, RTTI, vtables, data, and relocations.
 - `CLAUDE.md` is a symlink to this file; skills live in `.agents/skills/`
   (`.claude/skills` links there): `match`, `wall-identifier`, `holista`,
-  `helper-placement`, `sibling-evidence`, `era-review`, `lane-integration`.
-  Edit the canonical file only.
+  `helper-placement`, `sibling-evidence`, `era-review`, `lane-integration`,
+  `ripple`. Edit the canonical file only.
+
+## Branches
+
+- `config/branches.toml` names four roles: decomp (this tree) -> source
+  (generated, never edited by hand) -> engine -> new-world.
+- Start a change on the role that owns it. `gruntz ripple` carries it
+  downstream (`ripple` skill, `docs/tooling/ripple.md`); it pushes nothing
+  unless the owner asks.
 
 ## Objective and scores
 

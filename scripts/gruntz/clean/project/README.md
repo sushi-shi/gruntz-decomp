@@ -14,8 +14,9 @@ The clean C++ base for building and extending Gruntz.
 
 [`main`](https://github.com/sushi-shi/gruntz-decomp/tree/main) owns reconstruction
 and the exporter. [`source`](https://github.com/sushi-shi/gruntz-decomp/tree/source)
-is a generated, single-commit snapshot. Create your own branch from `source`
-for ongoing development; regeneration replaces the snapshot.
+is generated from it: each export adds one commit, and nobody edits the branch
+by hand. Create your own branch from `source` for ongoing development, and merge
+`source` into it to take a later export.
 
 ## Play
 

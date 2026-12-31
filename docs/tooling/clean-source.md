@@ -20,6 +20,8 @@ be replaced. Output inside the current checkout must be below `build/`.
 Symlink paths and outputs containing Git repositories are refused. To start
 independent development, copy the output or initialize a new repository there;
 future exports must then use a different destination.
+`gruntz ripple export` makes an export the next commit of the generated source
+branch and checks a fresh clone of it; see [branches](ripple.md).
 
 The lexer removes project comments and `RVA`, `DATA`, compiler-generated and
 dynamic-initializer labels. `DATA_COMPGEN` becomes its value expression;

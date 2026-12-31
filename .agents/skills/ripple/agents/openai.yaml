@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gruntz Ripple"
+  short_description: "Carry a change through the decomp, source, engine and new-world branches"
+  default_prompt: "Use $ripple to report which branches are behind, export the reconstruction to the generated source branch, and merge each role's upstream, without pushing unless the owner asked."

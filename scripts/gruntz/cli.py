@@ -15,6 +15,9 @@
                                      the game env, run it under gamescope
                                      (integer-scaled; --retail = the control)
     gruntz clean [--verify]          export a standalone C++ source project
+    gruntz ripple <sub>              carry a change through the branches of
+                                     config/branches.toml (status, export,
+                                     merge)
     gruntz configure                 re-emit build/build.ninja
     gruntz names-in-front [--write]  how many names more the compiler counts
                                      in front of a unit (config/exact/)
@@ -55,7 +58,7 @@ TOOLS = ("wine", "cl", "link", "rc", "delinker", "pdbutil", "objdiff",
 
 
 #: Query families where rc=1 answers "different", not "failed".
-QUERY_COMMANDS = {"sema", "walls", "lineage", "sibling"}
+QUERY_COMMANDS = {"sema", "walls", "lineage", "sibling", "ripple"}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -82,7 +85,7 @@ def _dispatch(argv: list[str]) -> int:
         sys.argv = [f"gruntz {cmd}", *rest]
         return mod.main()
     if cmd in ("sema", "walls", "ghidra", "verify", "rsrc", "lsp", "lineage", "clean",
-               "sibling"):
+               "sibling", "ripple"):
         import importlib
         return importlib.import_module(f"gruntz.{cmd}").main(rest)
     if cmd == "permute":

@@ -1,0 +1,68 @@
+# Start a change on the branch that owns it. `gruntz ripple` carries it
+# downstream (docs/tooling/ripple.md, .agents/skills/ripple/SKILL.md).
+#
+#   decomp --export--> source --merge--> engine --merge--> new-world
+#
+# A role is a job. `branch` is the local branch that does it, and
+# `remote_branch` its name on the remote; leave `remote_branch` out while the
+# branch is not there, and nothing can push it. `planned = true` marks a role
+# whose branch is not established: it is reported and never acted on, and
+# `today` names the branch that holds its work until then.
+# `edge` says how a role takes the work of its `upstream`:
+#   export  generated from the upstream by `gruntz clean`, one commit per export
+#   merge   a Git merge of the upstream's tip
+# A check runs in a fresh checkout of the result. `run` is a command and
+# `output` a file it has to leave there. `generated = true` compares the
+# checkout with the exporter's file list instead.
+
+remote = "origin"
+
+[role.decomp]
+branch = "main"
+remote_branch = "main"
+owns = "The reconstruction that matches retail GRUNTZ.EXE: labelled source, evidence, the matching tools and the exporter."
+
+[role.source]
+branch = "source"
+remote_branch = "source"
+upstream = "decomp"
+edge = "export"
+owns = "The generated C++ project without labels or matching tools. Never edited by hand."
+
+[[role.source.check]]
+name = "only generated files"
+generated = true
+
+[[role.source.check]]
+name = "compiles and links GRUNTZ.EXE"
+run = ["nix", "develop", "path:.", "-c", "python3", "build.py"]
+output = "build/GRUNTZ.EXE"
+
+[role.engine]
+branch = "engine"
+planned = true
+upstream = "source"
+edge = "merge"
+owns = "Small hand-written improvements of the source. Behaviour stays; machine code may change."
+
+[[role.engine.check]]
+name = "compiles and links GRUNTZ.EXE"
+run = ["nix", "develop", "path:.", "-c", "python3", "build.py"]
+output = "build/GRUNTZ.EXE"
+
+[role.new-world]
+branch = "new-world"
+planned = true
+today = "port-gameplay-presentation"
+upstream = "engine"
+edge = "merge"
+owns = "Large refactors and the port to other compilers and platforms."
+
+[[role.new-world.check]]
+name = "compiles and links GRUNTZ.EXE"
+run = ["nix", "develop", "path:.", "-c", "python3", "build.py"]
+output = "build/GRUNTZ.EXE"
+
+[[role.new-world.check]]
+name = "every unit compiles with Clang"
+run = ["nix", "develop", "path:.", "-c", "python3", "build-clang.py"]
