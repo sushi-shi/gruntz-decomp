@@ -111,6 +111,37 @@ Every profile is **recovered from the retail bytes, not chosen**:
   bodies INLINE in the `$E` dynamic-init helper, which cl 5.0 only does without
   `/GX` (`https://github.com/sushi-shi/gruntz-decomp/blob/b27b05deb249e4cacbb29f55f17b469ecfe56f26/docs/patterns/gx-blocks-ctor-inlining-into-e-helper.md`).
 
+### A project's precompiled header
+
+```toml
+[pch.gruntz]
+header = "Gruntz/StdAfx.h"          # as the sources, /Yc and /Yu spell it
+source = "src/Gruntz/StdAfx.cpp"    # the file that only includes it
+
+[[unit]]
+unit   = "actionarea"
+source = "src/Gruntz/ActionArea.cpp"
+flags  = "cpp-rtti"
+pch    = "gruntz"                   # compiled with /Yu from the project's image
+```
+
+A unit with `pch` starts from its project's precompiled header, as the
+original project did. One `pch` edge makes the image
+(`build/pch/<project>.<profile>[.<count>].pch`: cl refuses an image made with
+other options, and a unit that is [told a count](names-in-front.md) needs an
+image whose names carry it), and every unit of the project depends on it. The
+image is compiler state: with it cl writes the inline bodies of the header's
+classes behind the unit's own functions
+([the mechanism](../vc5/patterns/precompiled-header-inlines-are-emitted-last.md)),
+and some unchanged functions compile differently. So every tool that compiles
+a unit outside the graph (`gruntz names-in-front`, `gruntz walls diagnose
+--source`, `inline-trace`, `patterns flags --try`) takes the same image
+through `gruntz.graph.pch.for_unit`, which makes it when it is missing.
+
+A header belongs in a project's prelude when retail shows its classes were
+precompiled; `docs/todos/exact-link.md` lists what is measured for each
+project.
+
 Per-unit rationale (why a TU exists, was split, or absorbed another) lives in
 [`https://github.com/sushi-shi/gruntz-decomp/blob/b27b05deb249e4cacbb29f55f17b469ecfe56f26/docs/tu-partition-brief.md`](https://github.com/sushi-shi/gruntz-decomp/blob/b27b05deb249e4cacbb29f55f17b469ecfe56f26/docs/tu-partition-brief.md); the compile-flag evidence
 is in [`docs/vc5/compiler-flags.md`](../vc5/compiler-flags.md).

@@ -846,6 +846,14 @@ class IncludeOrderControls(unittest.TestCase):
         self.assertEqual(io.prelude_violations(cpp, ["StdAfx.h", "windows.h"]),
                          ["direct <windows.h>"])
         self.assertEqual(io.classify("StdAfx.h", None), io.G_PRELUDE)
+        # a project with a prelude of its own: one prelude, still first
+        self.assertEqual(io.prelude_violations(cpp, ["Gruntz/StdAfx.h", "rva.h"]), [])
+        self.assertEqual(io.prelude_violations(cpp, ["Gruntz/StdAfx.h", "StdAfx.h"]),
+                         ["more than one prelude: <Gruntz/StdAfx.h> <StdAfx.h>"])
+        self.assertEqual(io.prelude_violations(hdr, ["Gruntz/StdAfx.h"]),
+                         ["header includes <Gruntz/StdAfx.h>"])
+        self.assertEqual(io.classify("Gruntz/StdAfx.h", "Gruntz/StdAfx.h"),
+                         io.G_PRELUDE)
         self.assertLess(io.GROUPS.index(io.G_PRELUDE), io.GROUPS.index(io.G_RVA))
 
     def test_a_library_header_reaching_a_consumer_is_caught(self):

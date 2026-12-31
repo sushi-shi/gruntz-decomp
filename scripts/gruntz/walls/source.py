@@ -125,7 +125,12 @@ def load(unit: str, name: str, base: Path) -> dict[int, list[str]]:
     flags = manifest.flag_profiles()[spec["flags"]]
     with tempfile.TemporaryDirectory(dir=BUILD, prefix="source-lines-") as directory:
         obj = Path(directory) / (unit + ".obj")
-        cl.compile(REPO / spec["source"], obj, [*flags, *names_in_front.cl_flags(unit), "/Z7"])
+        # cl takes the project's image without debug records (C4650) and
+        # writes the same code from it.
+        from gruntz.graph import pch
+        cl.compile(REPO / spec["source"], obj,
+                   [*flags, *names_in_front.cl_flags(unit), "/Z7",
+                    *pch.ensure(unit, names_in_front=names_in_front.told(unit))])
         return verified_lines(obj.read_bytes(), base.read_bytes(), name, spec["source"])
 
 

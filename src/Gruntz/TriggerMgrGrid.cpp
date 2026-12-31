@@ -1,4 +1,4 @@
-#include <StdAfx.h>
+#include <Gruntz/StdAfx.h>
 
 #include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/DDrawChildGroup.h>

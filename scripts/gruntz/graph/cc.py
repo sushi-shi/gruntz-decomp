@@ -136,12 +136,16 @@ def install(new: bytes, out: Path) -> bool:
 
 
 def compile_unit(src: Path | str, out: Path | str, flags: list[str], *,
-                 names_in_front: int = 0) -> bool:
+                 names_in_front: int = 0,
+                 pch: tuple[str, Path | str] | None = None) -> bool:
     """Compile one TU into `out`. Returns True when the object changed.
 
     `names_in_front` is the unit's count from config/exact/names-in-front.tsv:
     the front end is then a copy that numbers the unit's names that much
     higher (gruntz.names_in_front.compiler). 0 adds nothing to the command.
+
+    `pch` is (header, image): the unit starts from its project's precompiled
+    header (gruntz.graph.pch). None adds nothing to the command.
     """
     from gruntz.names_in_front.compiler import flag
     from gruntz.tool import cl
@@ -155,7 +159,11 @@ def compile_unit(src: Path | str, out: Path | str, flags: list[str], *,
     scratch.mkdir(parents=True, exist_ok=True)
     staged = scratch / out.name
     try:
-        cl.compile(src, staged, [*flags, *flag(names_in_front)])
+        use = []
+        if pch is not None:
+            from gruntz.graph.pch import use_flags
+            use = use_flags(*pch)
+        cl.compile(src, staged, [*flags, *flag(names_in_front), *use])
         return install(staged.read_bytes(), out)
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
@@ -172,12 +180,26 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--names-in-front", type=int, default=0, metavar="N",
                     help="compile with the front end that counts N names "
                          "more (config/exact/names-in-front.tsv)")
+    ap.add_argument("--pch-header", metavar="NAME",
+                    help="the precompiled header as the sources spell it")
+    ap.add_argument("--pch-use", metavar="IMAGE",
+                    help="compile from this image of --pch-header (/Yu)")
+    ap.add_argument("--pch-create", action="store_true",
+                    help="--out is the image of --pch-header to make (/Yc)")
     ap.add_argument("flags", nargs=argparse.REMAINDER,
                     help="cl flags after `--`")
     a = ap.parse_args(argv)
     flags = a.flags[1:] if a.flags and a.flags[0] == "--" else a.flags
+    if (a.pch_use or a.pch_create) and not a.pch_header:
+        ap.error("--pch-use and --pch-create need --pch-header")
     try:
-        compile_unit(a.src, a.out, flags, names_in_front=a.names_in_front)
+        if a.pch_create:
+            from gruntz.graph import pch
+            pch.create(a.src, a.out, a.pch_header, flags,
+                       names_in_front=a.names_in_front)
+            return 0
+        compile_unit(a.src, a.out, flags, names_in_front=a.names_in_front,
+                     pch=(a.pch_header, a.pch_use) if a.pch_use else None)
     except ToolError as e:
         print(f"[cl] {a.unit or a.src}: {e}", file=sys.stderr)
         return 1

@@ -1,12 +1,14 @@
 """gruntz.verify.include_order - the canonical #include block (fast tier).
 
 Gated: DUPLICATES, ORDER, and the PRELUDE contract. The order (groups, blank-
-line separated): 0 config #defines; 1 <StdAfx.h>, the project-wide prelude,
-first in every .cpp (Monolith's precompiled-header convention); 2 <rva.h>;
-3 the TU's own header; 4 project headers; 5 libraries. Headers never include
-the prelude: they rely on the including .cpp, as the LithTech sources do, and
-no file but StdAfx.h includes <afx*.h> or <windows.h> directly. Anything
-unrecognised in the block makes the file MANUAL: reported, never mangled.
+line separated): 0 config #defines; 1 the prelude of the file's project,
+first in every .cpp (Monolith's precompiled-header convention): <StdAfx.h>,
+or the project's own <Project/StdAfx.h> where the project had another one
+(config/units.toml [pch]); 2 <rva.h>; 3 the TU's own header; 4 project
+headers; 5 libraries. Headers never include a prelude: they rely on the
+including .cpp, as the LithTech sources do, and no file but a StdAfx.h
+includes <afx*.h> or <windows.h> directly. Anything unrecognised in the block
+makes the file MANUAL: reported, never mangled.
 
 cl 5.0 emits a unit's inline members, vtables and deleting destructors in the
 order the classes are defined, so where retail shows that order it is the
@@ -40,6 +42,12 @@ PINNED = CONFIG / "cleanliness/include-order-pinned.tsv"
 RVA_H = "rva.h"
 
 PRELUDE = "StdAfx.h"
+
+
+def is_prelude(header: str) -> bool:
+    """<StdAfx.h>, or a project's own <Project/StdAfx.h>."""
+    return header == PRELUDE or header.endswith("/" + PRELUDE)
+
 PLATFORM_RE = re.compile(r"^(afx\w*|windows)\.h$", re.I)
 
 G_PRELUDE, G_RVA, G_OWN, G_PROJECT, G_LIBRARY = 1, 2, 3, 4, 5
@@ -70,7 +78,7 @@ def own_header(path: Path):
 def classify(header: str, own: str | None) -> int:
     if header == RVA_H:
         return G_RVA
-    if header == PRELUDE:
+    if is_prelude(header):
         return G_PRELUDE
     if own and header == own:
         return G_OWN
@@ -230,13 +238,17 @@ def assert_conserved(path: Path, before, after, dropped):
 
 
 def prelude_violations(path: Path, headers) -> list[str]:
-    """The prelude contract for one file: a .cpp includes <StdAfx.h>; a header
-    never does; nothing but StdAfx.h includes <afx*.h> or <windows.h>."""
+    """The prelude contract for one file: a .cpp includes one prelude, its
+    project's; a header never does; nothing but a StdAfx.h includes
+    <afx*.h> or <windows.h>."""
     out = []
-    if path.suffix == ".cpp" and PRELUDE not in headers:
+    found = [h for h in headers if is_prelude(h)]
+    if path.suffix == ".cpp" and not found:
         out.append(f"missing <{PRELUDE}>")
-    if path.suffix != ".cpp" and PRELUDE in headers:
-        out.append(f"header includes <{PRELUDE}>")
+    if path.suffix == ".cpp" and len(found) > 1:
+        out.append("more than one prelude: " + " ".join(f"<{h}>" for h in found))
+    if path.suffix != ".cpp":
+        out += [f"header includes <{h}>" for h in found]
     if path.name != PRELUDE:
         out += [f"direct <{h}>" for h in headers if PLATFORM_RE.match(h)]
     return out
@@ -300,7 +312,7 @@ def audit(fix=False, fix_dupes=False, fix_prelude=False):
         if found:
             preludes[rel] = found
         want_add = ([PRELUDE] if path.suffix == ".cpp"
-                    and PRELUDE not in headers else [])
+                    and not any(is_prelude(h) for h in headers) else [])
         work = list(entries)
         if fix_prelude:
             work.extend(([], h) for h in want_add)

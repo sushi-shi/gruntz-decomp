@@ -23,6 +23,7 @@ TRIAL = BUILD / compiler.TOLD / "trial"
 def scores(unit: str, more: int) -> table.Scores:
     """The unit compiled with `more` names in front: its functions' scores."""
     from gruntz.compare import normalize, project
+    from gruntz.graph import pch
     from gruntz.graph.cc import compile_unit
     from gruntz.manifest import by_unit, flag_profiles
     from gruntz.tool import objdiff
@@ -33,7 +34,8 @@ def scores(unit: str, more: int) -> table.Scores:
     shutil.rmtree(work, ignore_errors=True)
     try:
         compile_unit(REPO / spec["source"], work / "base" / f"{unit}.obj",
-                     flag_profiles()[spec["flags"]], names_in_front=more)
+                     flag_profiles()[spec["flags"]], names_in_front=more,
+                     pch=pch.for_unit(unit, names_in_front=more))
         target = REPO / graph.TARGET_DIR
         normalize.normalize(work / "base", target, work, [unit], quiet=True)
         project.project([unit], target, work)

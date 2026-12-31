@@ -683,8 +683,13 @@ def try_flags(units: list[str], drop: list[str], add: list[str], *,
 
     def one(unit):
         spec = by_unit[unit]
+        # A changed profile cannot start from the project's precompiled
+        # header (cl refuses the image), so only an unchanged one uses it.
         flags = ([f for f in profiles[spec["flags"]] if f not in drop] + list(add)
                  + names_in_front.cl_flags(unit))
+        if not drop and not add:
+            from gruntz.graph import pch
+            flags += pch.ensure(unit, names_in_front=names_in_front.told(unit))
         try:
             cl.compile(REPO / spec["source"], base_dir / f"{unit}.obj", flags)
         except ToolError as exc:

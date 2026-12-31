@@ -1,4 +1,4 @@
-#include <StdAfx.h>
+#include <Gruntz/StdAfx.h>
 
 #include <Gruntz/TriggerMgr.h>
 

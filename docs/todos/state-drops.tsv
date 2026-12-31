@@ -5,7 +5,6 @@ rva	unit	function	lost_max	cur	cause
 0x175e00	dib	?InitBmp@CDib@@QAEHPAEPAUHDC__@@K@Z	100.0000	99.6154	surviving dibmgr text; one commutative operand order
 0x15ff20	gamelevel	?HoldMove@CGameLevel@@AAEHPAUCGameObject@@0HHH@Z	100.0000	99.9767	enumerators and object-type fields renamed to the level editor's labels; same instructions, load order or register choice differs
 0x119b50	gruntvoice	??0CVoiceTrigger@@QAE@PAUCGameObject@@@Z	98.3167	92.5083	enumerators and object-type fields renamed to the level editor's labels; same instructions, load order or register choice differs
-0x092250	gruntzmgr	?ScanObjectsInRect@CGruntzMgr@@QAEHHHPAUtagRECT@@HP6AHPAUCGameObject@@H@ZH@Z	100.0000	91.9480	enumerators and object-type fields renamed to the level editor's labels; same instructions, load order or register choice differs
 0x163300	levelplane	?ActivateVisibleObjects@CLevelPlane@@QAEHXZ	100.0000	99.9286	enumerators and object-type fields renamed to the level editor's labels; same instructions, load order or register choice differs
 0x10ee20	tilelogicpump	??0CCheckpointTrigger@@QAE@PAUCGameObject@@@Z	99.9398	99.8675	enumerators and object-type fields renamed to the level editor's labels; same instructions, load order or register choice differs
 0x078a50	triggermgr	?UpdateTargetingCursor@CTriggerMgr@@QAEHJJ@Z	91.3955	91.1596	enumerators and object-type fields renamed to the level editor's labels; same instructions, load order or register choice differs
@@ -17,4 +16,3 @@ rva	unit	function	lost_max	cur	cause
 0x184b40	basehash	?GetFirstInBin@CBaseHash@@IAEPAVCBaseHashItem@@I@Z	100.0000	99.0000	surviving lith text, exact as its own object without the MFC prelude; one register choice
 0x094790	gruntzwnd	?PreDispatchMessage@CGruntzWnd@@UAEHIIJ@Z	98.1944	96.6667	MCI notify handler is a member call as retail's ecx use shows; remaining difference is the register holding this (mnemonics, displacements, immediates and referents all equal retail)
 0x143fc0	fileimage	?DecodeBmp@CDDSurface@@QAEHPAVCDirectDrawMgr@@PAUBmpFileImage@@I@Z	100.0000	99.8333	parameter type renamed to CDirectDrawMgr, the name retail's log string proves; same instructions as before the rename, which already scored 99.8333 on main as an unedited dip
-0x0d0b30	play	?SaveUnderAndDrawCursor@CPlay@@QAEHPAVCRenderBuffer@@@Z	100.0000	99.9755	call respelled CDirectDrawMgr::ReportError, the name retail's log string proves; same instructions as before the rename, which already scored 99.9755 on main as an unedited dip

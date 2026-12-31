@@ -63,7 +63,7 @@ from pathlib import Path
 
 from gruntz import graph
 from gruntz.core.paths import REPO
-from gruntz.graph import ninja_syntax
+from gruntz.graph import ninja_syntax, pch
 from gruntz.graph.scan import Scanner
 from gruntz.names_in_front import TABLE_REL as NAMES_IN_FRONT
 from gruntz.names_in_front import table as names_in_front_table
@@ -108,6 +108,8 @@ CL_MODS = _mods("graph/cc.py", "tool/cl.py") + TOOL_MODS
 #: What a unit with a row in the names-in-front table is compiled by, beyond
 #: CL_MODS: the module that makes the told copy of the front end.
 TOLD_MODS = _mods("names_in_front/compiler.py")
+#: What a unit that starts from a precompiled header is compiled by.
+PCH_MODS = _mods("graph/pch.py")
 COMPDB_MODS = _mods("graph/compdb.py", "tool/clang.py", "manifest.py",
                     "core/paths.py")
 LABELS_MODS = _mods("retail_labels/", "tool/clang.py", "core/coff.py",
@@ -160,6 +162,7 @@ def load_units() -> tuple[dict, list[dict]]:
     """
     from gruntz.manifest import load
     data = load()
+    pch.check(data)
     profiles = data.get("flags", {})
     if not profiles:
         raise SystemExit(f"{MANIFEST}: [flags] must define at least one profile")
@@ -178,6 +181,9 @@ def load_units() -> tuple[dict, list[dict]]:
             raise SystemExit(f"{MANIFEST}: unit '{u['unit']}' references unknown "
                              f"flags profile '{u['flags']}' "
                              f"(defined: {sorted(profiles)})")
+        if "pch" in u and not str(u["source"]).endswith(".cpp"):
+            raise SystemExit(f"{MANIFEST}: unit '{u['unit']}' is not C++ and "
+                             "cannot use a precompiled header")
         if "extra" in u:
             raise SystemExit(
                 f"{MANIFEST}: unit '{u['unit']}' sets 'extra' - per-TU flag "
@@ -371,6 +377,9 @@ def emit(out: Path | None = None) -> tuple[int, int]:
     # time the generator edge is emitted (ninja does not care about edge order).
     cl_edges = [(f"{graph.BASE_DIR}/{u['unit']}.obj", u["source"],
                  scan.headers(u["source"]), u["cflags"], u["unit"]) for u in units]
+    pch_of = {u["unit"]: (u["pch"], u["flags"]) for u in units if "pch" in u}
+    pch_rows = pch.table(manifest)
+    pch_headers = {name: scan.headers(row["source"]) for name, row in pch_rows.items()}
     base_objs = [e[0] for e in cl_edges]
     told = names_in_front_table.names(REPO / NAMES_IN_FRONT)
     headers_by_unit = {e[4]: e[2] for e in cl_edges}
@@ -427,7 +436,22 @@ def emit(out: Path | None = None) -> tuple[int, int]:
                        "--unit $unit --names-in-front $told -- $cflags",
                description="cl $unit (told $told names in front)",
                pool="wine", restat=True)
+        # A unit of a project with a precompiled header starts from the
+        # project's image: one per (project, flags profile, told count), each
+        # made by one `pch` edge that every such unit depends on.
+        w.rule("pch",
+               command="$py -m gruntz.graph.cc --out $out --src $in "
+                       "--pch-create --pch-header $pch_header "
+                       "--names-in-front $told -- $cflags",
+               description="cl /Yc $pch_header ($out)", pool="wine")
+        w.rule("cl_pch",
+               command="$py -m gruntz.graph.cc --out $out --src $in "
+                       "--unit $unit --names-in-front $told "
+                       "--pch-header $pch_header --pch-use $pch -- $cflags",
+               description="cl $unit (/Yu $pch_header)",
+               pool="wine", restat=True)
         w.newline()
+        images: dict[str, tuple] = {}
         for obj, src, headers, cflags, unit in cl_edges:
             variables = {"unit": unit}
             if cflags != global_cflags:
@@ -436,8 +460,25 @@ def emit(out: Path | None = None) -> tuple[int, int]:
             if unit in told:
                 variables["told"] = str(told[unit])
                 implicit = implicit + TOLD_MODS
-            w.build(obj, "cl_told" if unit in told else "cl", inputs=src,
+            rule = "cl_told" if unit in told else "cl"
+            if unit in pch_of:
+                project, profile = pch_of[unit]
+                image = pch.image(project, profile, told.get(unit, 0))
+                images[image] = (project, cflags, told.get(unit, 0))
+                variables.update(pch=image, told=str(told.get(unit, 0)),
+                                 pch_header=pch_rows[project]["header"])
+                implicit = implicit + [image] + PCH_MODS
+                rule = "cl_pch"
+            w.build(obj, rule, inputs=src,
                     implicit=implicit, variables=variables)
+        for image, (project, cflags, count) in sorted(images.items()):
+            row = pch_rows[project]
+            w.build(image, "pch", inputs=row["source"],
+                    implicit=(pch_headers[project] + CL_MODS + PCH_MODS
+                              + (TOLD_MODS if count else [])
+                              + [graph.TOOLCHAIN_ID]),
+                    variables={"pch_header": row["header"], "told": str(count),
+                               "cflags": " ".join(cflags)})
         w.newline()
 
         w.comment("=== compdb: units.toml -> the clang-cl compilation db ===")

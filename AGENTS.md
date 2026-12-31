@@ -122,9 +122,13 @@ Matching rules that are easy to get wrong:
   independent clues point at is adopted and recorded as inferred. Our own
   names are semantic: no address-derived names, compiler ordinals, or
   `local_10`-style names.
-- Every `.cpp` includes `<StdAfx.h>` first: the project-wide prelude (MFC
-  with its release inline default), as Monolith's `stdafx.h` did. Headers never
-  include it and rely on the including `.cpp`; no other file includes
+- Every `.cpp` includes its project's prelude first, as Monolith's sources
+  include their `stdafx.h`: `<StdAfx.h>` (MFC with its release inline
+  default), or the project's own `<Project/StdAfx.h>` where retail shows the
+  project had another one. A project whose units are compiled from a
+  precompiled header names it in `config/units.toml` (`[pch]`), and a header
+  stands in that prelude only on retail evidence. Headers never include a
+  prelude and rely on the including `.cpp`; no other file includes
   `<afx*.h>` or `<windows.h>` directly, and SDK declarations are never
   hand-rolled.
 - Use typed enums for proven numeric domains; retyping a parameter changes

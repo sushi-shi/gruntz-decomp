@@ -204,12 +204,15 @@ def unit_source(unit: str) -> tuple[Path, list[str]]:
     """The unit's source and the flags the build compiles it with, the told
     front end of config/exact/names-in-front.tsv included."""
     from gruntz import names_in_front
+    from gruntz.graph import pch
     from gruntz.graph.emit import load_units
 
     _manifest, units = load_units()
     for entry in units:
         if entry["unit"] == unit:
-            return REPO / entry["source"], [*entry["cflags"], *names_in_front.cl_flags(unit)]
+            return REPO / entry["source"], [
+                *entry["cflags"], *names_in_front.cl_flags(unit),
+                *pch.ensure(unit, names_in_front=names_in_front.told(unit))]
     raise SystemExit(f"inline-trace: no unit {unit!r} in config/units.toml")
 
 

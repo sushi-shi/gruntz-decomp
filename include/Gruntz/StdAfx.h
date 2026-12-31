@@ -1,0 +1,18 @@
+#ifndef GRUNTZ_GRUNTZ_STDAFX_H
+#define GRUNTZ_GRUNTZ_STDAFX_H
+
+// The Gruntz project's prelude: every .cpp of the project includes it first,
+// and the build precompiles it (config/units.toml [pch.gruntz]). A header
+// stands here when retail has the inline bodies of its classes behind a
+// unit's own functions, which cl 5.0 does only for classes inside the
+// precompiled header.
+
+#include <StdAfx.h>
+
+#include <ButeMgr/ButeMgr.h>
+#include <Gruntz/LogicTypeTableInline.h>
+#include <Gruntz/UserLogic.h>
+#include <RegMgr/RegMgr.h>
+#include <Wap32/Wap32.h>
+
+#endif // GRUNTZ_GRUNTZ_STDAFX_H
