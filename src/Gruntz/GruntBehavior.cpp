@@ -1676,15 +1676,17 @@ i32 CGrunt::UpdateArrival(i32 walking, i32 commit) {
     if (commit != 0) {
         StopVehicleLoopSound();
         if (m_arrivalAction == ARRIVAL_ACTION_USE_TOY && m_actionTargetsGrunt != false) {
-            CGrunt* occ = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
-            if (occ != NULL) {
-                CGameObject* inner = occ->GetSpriteObject();
-                i32 innerY = inner->m_screenY;
-                i32 innerX = inner->m_screenX;
-                i32 xMasked = (innerX & ~TILE_MASK_PX) + TILE_HALF_PX;
-                i32 yMasked = (innerY & ~TILE_MASK_PX) + TILE_HALF_PX;
-                if (IsInToyUseRange(xMasked, yMasked) != 0) {
-                    m_triggerMgr->UseToyAt(m_playerIndex, m_unitIndex, innerX, innerY);
+            CGrunt* target = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            if (target != NULL) {
+                CGameObject* sprite = target->GetSpriteObject();
+                i32 screenX = sprite->m_screenX;
+                i32 screenY = sprite->m_screenY;
+                if (IsInToyUseRange(
+                        (screenX & ~TILE_MASK_PX) + TILE_HALF_PX,
+                        (screenY & ~TILE_MASK_PX) + TILE_HALF_PX
+                    )
+                    != 0) {
+                    m_triggerMgr->UseToyAt(m_playerIndex, m_unitIndex, screenX, screenY);
                 }
             }
         }
@@ -1695,7 +1697,7 @@ i32 CGrunt::UpdateArrival(i32 walking, i32 commit) {
         m_busy = true;
         SetEntrancePos(1, 1);
 
-        this->RecycleCoords();
+        RecycleCoords();
 
         m_toyBreakStarted = false;
         HIDE_AND_CLEAR_GRUNT_SPRITE(m_healthSprite)
@@ -1703,47 +1705,35 @@ i32 CGrunt::UpdateArrival(i32 walking, i32 commit) {
 
         if (m_activePickupType == PICKUP_SCROLL) {
             SET_ANIMATION_ACT("P");
-            i32 toyIdx = GetRandom(1);
-            SwitchAnimationAndMaybeAdvance(m_poseToy[toyIdx], 0);
+            i32 toyPose = GetRandom(IDX(GRUNT_TOY2));
+            SwitchAnimationAndMaybeAdvance(m_poseToy[toyPose], 0);
 
             DECLARE_FIRST_ANIMATION_FRAME(frame, desc, el)
             SetImageFrameByName(m_frameSetName.GetBuffer(0), frame);
 
-            i32 cueTier = ((toyIdx != 0) ? 0xa : 0) + 0x406;
+            i32 firstVoice =
+                toyPose != IDX(GRUNT_TOY1) ? VOICE_SCROLLSPELL_FREEZE2 : VOICE_SCROLLSPELL_FREEZE;
             i32 activeSpell = m_activeSpell;
-            if (activeSpell != 0) {
-                i32 tier = cueTier + activeSpell - 1;
-                CGruntzMgr* g = g_gameReg;
-                const LevelCoordRect* bounds =
-                    g->World()->GetLevel()->m_mainPlane->GetPlaneViewRect();
-                if (CGameLevel::PointInBounds(bounds, m_object->m_screenX, m_object->m_screenY)
-                    != 0) {
-                    g->VoiceMgr()->PlayVoice(this, tier, 0, -1, -1, -1);
-                }
+            if (activeSpell != IDX(SPELL_RANDOM)) {
+                i32 voiceGroup = firstVoice + activeSpell - IDX(SPELL_FREEZE);
+                PLAY_VOICE_IF_VISIBLE(voiceGroup);
             } else {
-                if (m_scrollSpell == 0) {
-                    i32 md = 3;
+                if (m_scrollSpell == IDX(SPELL_RANDOM)) {
+                    i32 spellCount = SPELL_COUNT_QUESTZ;
                     if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
-                        md = 6;
+                        spellCount = SPELL_COUNT_BATTLEZ;
                     }
-                    m_scrollSpell = GetRandom(1, md);
+                    m_scrollSpell = GetRandom(IDX(SPELL_FREEZE), spellCount);
                 }
-                i32 tier = cueTier + m_scrollSpell - 1;
-                CGruntzMgr* g = g_gameReg;
-                const LevelCoordRect* bounds =
-                    g->World()->GetLevel()->m_mainPlane->GetPlaneViewRect();
-                if (CGameLevel::PointInBounds(bounds, m_object->m_screenX, m_object->m_screenY)
-                    != 0) {
-                    g->VoiceMgr()->PlayVoice(this, tier, 0, -1, -1, -1);
-                }
+                i32 voiceGroup = firstVoice + m_scrollSpell - IDX(SPELL_FREEZE);
+                PLAY_VOICE_IF_VISIBLE(voiceGroup);
             }
             return 0;
-        } else {
-            DWORD tt = g_buteMgr.GetDword(static_cast<const char*>(m_animSetName), "ToyTime");
-            m_toyTiming.Start(tt);
-            m_toyTime = 0x64;
-            CreateToyTimeSprite();
         }
+        DWORD toyTimeMs = g_buteMgr.GetDword(static_cast<const char*>(m_animSetName), "ToyTime");
+        m_toyTiming.Start(toyTimeMs);
+        m_toyTime = 100;
+        CreateToyTimeSprite();
     }
 
     if (walking != 0) {
@@ -1756,8 +1746,8 @@ i32 CGrunt::UpdateArrival(i32 walking, i32 commit) {
         SwitchAnimation(m_poseWalk);
         SetImageSetByName(FacingData()->WalkName().GetBuffer(0));
 
-        DWORD tt = g_buteMgr.GetDword(static_cast<const char*>(m_animSetName), "ToyTime");
-        m_idleDelayTiming.Start(tt >> 1);
+        DWORD toyTimeMs = g_buteMgr.GetDword(static_cast<const char*>(m_animSetName), "ToyTime");
+        m_idleDelayTiming.Start(toyTimeMs >> 1);
         return 0;
     }
 
@@ -1765,49 +1755,40 @@ i32 CGrunt::UpdateArrival(i32 walking, i32 commit) {
 
     m_object->SetSortKey(m_object->m_screenY + 0xc3500);
 
-    i32 toy1DurationMs = AT(m_poseToy, GRUNT_TOY1)->GetDurationMs();
-    i32 toy2DurationMs = AT(m_poseToy, GRUNT_TOY2)->GetDurationMs();
-    i32 availableMs = static_cast<i32>(m_toyTiming.Remaining());
-    i32 toy1ExcessMs = 0;
-    if (static_cast<u32>(toy1DurationMs) > static_cast<u32>(availableMs)) {
+    u32 toy1DurationMs = AT(m_poseToy, GRUNT_TOY1)->GetDurationMs();
+    u32 toy2DurationMs = AT(m_poseToy, GRUNT_TOY2)->GetDurationMs();
+    u32 availableMs = m_toyTiming.Remaining();
+    u32 toy1ExcessMs = 0;
+    u32 toy2ExcessMs = 0;
+    if (toy1DurationMs > availableMs) {
         toy1ExcessMs = toy1DurationMs - availableMs;
     }
-    i32 toy2ExcessMs = 0;
-    if (static_cast<u32>(toy2DurationMs) > static_cast<u32>(availableMs)) {
+    if (toy2DurationMs > availableMs) {
         toy2ExcessMs = toy2DurationMs - availableMs;
     }
-    i32 sel;
+    i32 toyPose;
     if (toy1ExcessMs == 0 && toy2ExcessMs == 0) {
-        i32 r = GetRandom(1, 100);
-        sel = (r >= m_toyVariantThreshold) ? 1 : 0;
+        i32 roll = GetRandom(1, 100);
+        toyPose = (roll >= m_toyVariantThreshold) ? IDX(GRUNT_TOY2) : IDX(GRUNT_TOY1);
     } else if (toy1ExcessMs != 0 && toy2ExcessMs == 0) {
-        sel = 0;
+        toyPose = IDX(GRUNT_TOY1);
     } else if (toy2ExcessMs != 0 && toy1ExcessMs == 0) {
-        sel = 1;
+        toyPose = IDX(GRUNT_TOY2);
     } else {
-        sel = (static_cast<u32>(toy1ExcessMs) < static_cast<u32>(toy2ExcessMs)) ? 0 : 1;
+        toyPose = toy1ExcessMs < toy2ExcessMs ? IDX(GRUNT_TOY1) : IDX(GRUNT_TOY2);
     }
 
-    CAnimationSequence* want = m_poseToy[sel];
-    if (m_wwdObject->GetAnimationCursor().GetAnimation() != want) {
-        SwitchAnimation(want);
+    CAnimationSequence* toyAnimation = m_poseToy[toyPose];
+    if (m_wwdObject->GetAnimationCursor().GetAnimation() != toyAnimation) {
+        SwitchAnimation(toyAnimation);
         DECLARE_FIRST_ANIMATION_FRAME(frame, desc, el)
         SetImageFrameByName(m_frameSetName.GetBuffer(0), frame);
     }
 
-    CWwdSpriteObject* object = m_object;
-    CGruntzMgr* g = g_gameReg;
-    i32 yy = object->m_screenY;
-    i32 xx = object->m_screenX;
-
-    if (sel == 0) {
-        if (::PtInRect(g->World()->GetLevel()->m_mainPlane->GetPlaneViewRect(), xx, yy)) {
-            g->VoiceMgr()->PlayGruntVoiceCue(this, GRUNT_VOICE_TOY1, -1, -1, -1);
-        }
+    if (toyPose == IDX(GRUNT_TOY1)) {
+        PLAY_GRUNT_CUE_IN_VIEW(GRUNT_VOICE_TOY1);
     } else {
-        if (::PtInRect(g->World()->GetLevel()->m_mainPlane->GetPlaneViewRect(), xx, yy)) {
-            g->VoiceMgr()->PlayGruntVoiceCue(this, GRUNT_VOICE_TOY2, -1, -1, -1);
-        }
+        PLAY_GRUNT_CUE_IN_VIEW(GRUNT_VOICE_TOY2);
     }
     return 0;
 }
