@@ -177,127 +177,49 @@ void RegisterGruntActions() {
 
 RVA(0x0005caa0, 0x5e4)
 void CGrunt::Activate() {
-    double diag = sqrt(2.0);
+    double diagonal = sqrt(2.0);
+    double unit = 1.0 / diagonal;
 
-    double s = 1.0 / diag;
+    VEC2_SET(DirectionData(s_gruntDirNorth)->m_motion.m_direction, 0.0, -1.0);
+    VEC2_SET(DirectionData(s_gruntDirNorth)->m_motion.m_step, 0.0, -0.5);
 
-    VEC2_SET(
-        m_directionData[3 * s_gruntDirNorth.m_row + s_gruntDirNorth.m_column].m_motion.m_direction,
-        0.0,
-        -1.0
-    );
-    VEC2_SET(
-        m_directionData[3 * s_gruntDirNorth.m_row + s_gruntDirNorth.m_column].m_motion.m_step,
-        0.0,
-        -0.5
-    );
+    VEC2_SET(DirectionData(s_gruntDirNorthEast)->m_motion.m_direction, unit, -1.0 / diagonal);
+    VEC2_SET(DirectionData(s_gruntDirNorthEast)->m_motion.m_step, 0.5, -0.5);
 
-    VEC2_SET(
-        m_directionData[3 * s_gruntDirNorthEast.m_row + s_gruntDirNorthEast.m_column]
-            .m_motion.m_direction,
-        s,
-        -1.0 / diag
-    );
-    VEC2_SET(
-        m_directionData[3 * s_gruntDirNorthEast.m_row + s_gruntDirNorthEast.m_column]
-            .m_motion.m_step,
-        0.5,
-        -0.5
-    );
+    VEC2_SET(DirectionData(s_gruntDirEast)->m_motion.m_direction, 1.0, 0.0);
+    VEC2_SET(DirectionData(s_gruntDirEast)->m_motion.m_step, 0.5, 0.0);
+
+    VEC2_SET(DirectionData(s_gruntDirSouthEast)->m_motion.m_direction, unit, unit);
+    VEC2_SET(DirectionData(s_gruntDirSouthEast)->m_motion.m_step, 0.5, 0.5);
+
+    VEC2_SET(DirectionData(s_gruntDirSouth)->m_motion.m_direction, 0.0, 1.0);
+    VEC2_SET(DirectionData(s_gruntDirSouth)->m_motion.m_step, 0.0, 0.5);
+
+    VEC2_SET(DirectionData(s_gruntDirSouthWest)->m_motion.m_direction, -1.0 / diagonal, unit);
+    VEC2_SET(DirectionData(s_gruntDirSouthWest)->m_motion.m_step, -0.5, 0.5);
+
+    VEC2_SET(DirectionData(s_gruntDirWest)->m_motion.m_direction, -1.0, 0.0);
+    VEC2_SET(DirectionData(s_gruntDirWest)->m_motion.m_step, -0.5, 0.0);
 
     VEC2_SET(
-        m_directionData[3 * s_gruntDirEast.m_row + s_gruntDirEast.m_column].m_motion.m_direction,
-        1.0,
-        0.0
+        DirectionData(s_gruntDirNorthWest)->m_motion.m_direction,
+        -1.0 / diagonal,
+        -1.0 / diagonal
     );
-    VEC2_SET(
-        m_directionData[3 * s_gruntDirEast.m_row + s_gruntDirEast.m_column].m_motion.m_step,
-        0.5,
-        0.0
-    );
+    VEC2_SET(DirectionData(s_gruntDirNorthWest)->m_motion.m_step, -0.5, -0.5);
 
-    VEC2_SET(
-        m_directionData[3 * s_gruntDirSouthEast.m_row + s_gruntDirSouthEast.m_column]
-            .m_motion.m_direction,
-        s,
-        s
-    );
-    VEC2_SET(
-        m_directionData[3 * s_gruntDirSouthEast.m_row + s_gruntDirSouthEast.m_column]
-            .m_motion.m_step,
-        0.5,
-        0.5
-    );
+    VEC2_SET(DirectionData(s_gruntDirCenter)->m_motion.m_direction, 0.0, 0.0);
+    VEC2_SET(DirectionData(s_gruntDirCenter)->m_motion.m_step, 0.0, 0.0);
 
-    VEC2_SET(
-        m_directionData[3 * s_gruntDirSouth.m_row + s_gruntDirSouth.m_column].m_motion.m_direction,
-        0.0,
-        1.0
-    );
-    VEC2_SET(
-        m_directionData[3 * s_gruntDirSouth.m_row + s_gruntDirSouth.m_column].m_motion.m_step,
-        0.0,
-        0.5
-    );
-
-    VEC2_SET(
-        m_directionData[3 * s_gruntDirSouthWest.m_row + s_gruntDirSouthWest.m_column]
-            .m_motion.m_direction,
-        -1.0 / diag,
-        s
-    );
-    VEC2_SET(
-        m_directionData[3 * s_gruntDirSouthWest.m_row + s_gruntDirSouthWest.m_column]
-            .m_motion.m_step,
-        -0.5,
-        0.5
-    );
-
-    VEC2_SET(
-        m_directionData[3 * s_gruntDirWest.m_row + s_gruntDirWest.m_column].m_motion.m_direction,
-        -1.0,
-        0.0
-    );
-    VEC2_SET(
-        m_directionData[3 * s_gruntDirWest.m_row + s_gruntDirWest.m_column].m_motion.m_step,
-        -0.5,
-        0.0
-    );
-
-    VEC2_SET(
-        m_directionData[3 * s_gruntDirNorthWest.m_row + s_gruntDirNorthWest.m_column]
-            .m_motion.m_direction,
-        -1.0 / diag,
-        -1.0 / diag
-    );
-    VEC2_SET(
-        m_directionData[3 * s_gruntDirNorthWest.m_row + s_gruntDirNorthWest.m_column]
-            .m_motion.m_step,
-        -0.5,
-        -0.5
-    );
-
-    VEC2_SET(
-        m_directionData[3 * s_gruntDirCenter.m_row + s_gruntDirCenter.m_column]
-            .m_motion.m_direction,
-        0.0,
-        0.0
-    );
-    VEC2_SET(
-        m_directionData[3 * s_gruntDirCenter.m_row + s_gruntDirCenter.m_column].m_motion.m_step,
-        0.0,
-        0.0
-    );
-
-    CWwdSpriteObject* h = m_object;
-    i32 px = h->m_screenX;
-    m_commitPx.m_x = px;
-    m_lastTilePx.m_x = px;
-    m_entrancePx.m_x = px;
-    i32 py = h->m_screenY;
-    m_commitPx.m_y = py;
-    m_lastTilePx.m_y = py;
-    m_entrancePx.m_y = py;
+    CWwdSpriteObject* sprite = m_object;
+    i32 screenX = sprite->m_screenX;
+    m_commitPx.m_x = screenX;
+    m_lastTilePx.m_x = screenX;
+    m_entrancePx.m_x = screenX;
+    i32 screenY = sprite->m_screenY;
+    m_commitPx.m_y = screenY;
+    m_lastTilePx.m_y = screenY;
+    m_entrancePx.m_y = screenY;
     m_reserved1dc.Set(0, 0);
     m_health = HEALTH_FULL;
     m_stamina = STAMINA_FULL;
