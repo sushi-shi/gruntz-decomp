@@ -2946,8 +2946,8 @@ i32 CGrunt::BeginPickupAnimation(
 // @early-stop
 RVA(0x00067850, 0x214)
 i32 CGrunt::UpdatePickupAnimation() {
-    ADVANCE_CURRENT_ANIMATION_CURSOR(cur, g_engineFrameDelta)
-    if (!(cur->IsComplete() || m_pendingPickupType == PICKUP_NONE)) {
+    m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
+    if (!m_wwdObject->GetAnimationCursor().IsComplete() && m_pendingPickupType != PICKUP_NONE) {
         return 0;
     }
 
@@ -2971,13 +2971,10 @@ i32 CGrunt::UpdatePickupAnimation() {
         m_pendingPickupType = PICKUP_INVALID;
         return 1;
     }
-    if (mode < PICKUP_BRICKZ_FIRST) {
-        if (mode >= PICKUP_TOYZ_FIRST) {
-            return SetCarriedToy(mode);
-        }
-        return ApplyPickupAndClearPending(mode);
+    if (mode >= PICKUP_TOYZ_FIRST) {
+        return SetCarriedToy(mode);
     }
-    return 0;
+    return ApplyPickupAndClearPending(mode);
 }
 
 RVA(0x00067b00, 0x92)
