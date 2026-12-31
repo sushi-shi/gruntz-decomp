@@ -2541,15 +2541,8 @@ i32 CGrunt::BeginPickupAnimation(
             return 0;
         }
 
-        bool eqA = IsAnimationAct("A");
-        if (!eqA) {
-            bool eqD = IsAnimationAct("D");
-            if (!eqD) {
-                bool eqE = IsAnimationAct("E");
-                if (!eqE) {
-                    return 0;
-                }
-            }
+        if (!IsAnimationAct("A") && !IsAnimationAct("D") && !IsAnimationAct("E")) {
+            return 0;
         }
     }
     FinishActiveAction();
@@ -2601,7 +2594,7 @@ i32 CGrunt::BeginPickupAnimation(
     SET_ANIMATION_ACT("J");
 
     i32 id = 0;
-    forced = 0;
+    b32 alwaysPlay = false;
     switch (type) {
         case PICKUP_NONE:
             return 1;
@@ -2820,7 +2813,7 @@ i32 CGrunt::BeginPickupAnimation(
                     break;
                 case PICKUP_WARPSTONE:
                     id = VOICE_MEGAPHONEZ_WARPSTONE;
-                    forced = 1;
+                    alwaysPlay = true;
                     break;
                 case PICKUP_WELDER:
                     id = VOICE_MEGAPHONEZ_WELDER;
@@ -2889,19 +2882,19 @@ i32 CGrunt::BeginPickupAnimation(
             break;
         case PICKUP_RANDOMCOLORZ:
             PICKUP("GRUNTZ_PICKUPS_RANDOMCOLORZ", VOICE_PICKUPZ_RANDOMCOLORZ);
-            forced = 1;
+            alwaysPlay = true;
             break;
         case PICKUP_SCREENSHAKE:
             PICKUP("GRUNTZ_PICKUPS_SCREENSHAKE", VOICE_PICKUPZ_SCREENSHAKE);
-            forced = 1;
+            alwaysPlay = true;
             break;
         case PICKUP_BLACKSCREEN:
             PICKUP("GRUNTZ_PICKUPS_BLACKSCREEN", VOICE_PICKUPZ_BLACKSCREEN);
-            forced = 1;
+            alwaysPlay = true;
             break;
         case PICKUP_MINICAM:
             PICKUP("GRUNTZ_PICKUPS_MINICAM", VOICE_PICKUPZ_MINICAM);
-            forced = 1;
+            alwaysPlay = true;
             break;
         case PICKUP_W:
             PICKUP("GRUNTZ_PICKUPS_W", VOICE_PICKUPZ_GENERIC);
@@ -2934,7 +2927,8 @@ i32 CGrunt::BeginPickupAnimation(
     if (id != 0) {
         CWwdSpriteObject* object = m_object;
         CGruntzMgr* g = g_gameReg;
-        if ((::PtInRect(g->GetViewBounds(), object->m_screenX, object->m_screenY)) || forced != 0) {
+        if ((::PtInRect(g->GetViewBounds(), object->m_screenX, object->m_screenY))
+            || alwaysPlay != false) {
             g->VoiceMgr()->PlayVoice(this, id, -1, 0, -1, -1);
         }
     }
