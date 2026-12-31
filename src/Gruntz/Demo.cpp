@@ -110,51 +110,48 @@ b32 CDemo::Render() {
     return true;
 }
 
-// @early-stop
 RVA(0x0003c300, 0x183)
 i32 DispatchDemoMoverLogic(CGameObject* owner) {
-    CLogicRecord* st = owner->GetLogicRecord();
-    switch (static_cast<DemoMoverState>(st->EventCode())) {
+    CLogicRecord* record = owner->GetLogicRecord();
+    switch (static_cast<DemoMoverState>(record->EventCode())) {
         case DEMO_MOVER_SCROLL_TO_TARGET: {
-
-            CGameLevel* gh = st->GetWorld()->GetLevel();
-            i32 curX = gh->m_mainPlane->GetScrollPixelX();
-            i32 curY = gh->m_mainPlane->GetScrollPixelY();
-            if (curX < st->m_scrollTargetX) {
-                curX++;
-            } else if (curX > st->m_scrollTargetX) {
-                curX--;
+            i32 cameraX = record->GetWorld()->GetLevel()->m_mainPlane->GetScrollPixelX();
+            i32 cameraY = record->GetWorld()->GetLevel()->m_mainPlane->GetScrollPixelY();
+            if (cameraX < record->m_scrollTargetX) {
+                cameraX++;
+            } else if (cameraX > record->m_scrollTargetX) {
+                cameraX--;
             }
-            if (curY < st->m_scrollTargetY) {
-                curY++;
-            } else if (curY > st->m_scrollTargetY) {
-                curY--;
+            if (cameraY < record->m_scrollTargetY) {
+                cameraY++;
+            } else if (cameraY > record->m_scrollTargetY) {
+                cameraY--;
             }
 
-            CLevelPlane* mg = gh->m_mainPlane;
-            mg->SetScrollPosition(curX, curY);
+            CGameLevel* level = record->GetWorld()->GetLevel();
+            CLevelPlane* mainPlane = level->m_mainPlane;
+            mainPlane->SetScrollPosition(cameraX, cameraY);
 
-            i32 snapX = gh->m_mainPlane->GetScrollPixelX();
-            i32 snapY = gh->m_mainPlane->GetScrollPixelY();
-            for (i32 i = 0; i < gh->m_planes.GetSize(); i++) {
-                if (i != gh->m_mainIndex) {
-                    CLevelPlane* p = static_cast<CLevelPlane*>(gh->m_planes[i]);
-                    p->SetScrollPosition(snapX, snapY);
+            i32 scrollX = level->m_mainPlane->GetScrollPixelX();
+            i32 scrollY = level->m_mainPlane->GetScrollPixelY();
+            for (i32 i = 0; i < level->m_planes.GetSize(); i++) {
+                if (i != level->m_mainIndex) {
+                    CLevelPlane* plane = static_cast<CLevelPlane*>(level->m_planes[i]);
+                    plane->SetScrollPosition(scrollX, scrollY);
                 }
             }
 
-            if (st->m_scrollTargetX == curX && st->m_scrollTargetY == curY) {
-                st->SetEventCode(IDX(DEMO_MOVER_CHOOSE_TARGET));
+            if (record->m_scrollTargetX == cameraX && record->m_scrollTargetY == cameraY) {
+                record->SetEventCode(IDX(DEMO_MOVER_CHOOSE_TARGET));
             }
             return 1;
         }
         case DEMO_MOVER_CHOOSE_TARGET: {
-
-            st->m_scrollTargetX =
-                GetRandom(st->GetWorld()->GetLevel()->m_mainPlane->GetPlanePixelWidth());
-            st->m_scrollTargetY =
-                GetRandom(st->GetWorld()->GetLevel()->m_mainPlane->GetPlanePixelHeight());
-            st->SetEventCode(IDX(DEMO_MOVER_SCROLL_TO_TARGET));
+            record->m_scrollTargetX =
+                GetRandom(record->GetWorld()->GetLevel()->m_mainPlane->GetPlanePixelWidth());
+            record->m_scrollTargetY =
+                GetRandom(record->GetWorld()->GetLevel()->m_mainPlane->GetPlanePixelHeight());
+            record->SetEventCode(IDX(DEMO_MOVER_SCROLL_TO_TARGET));
             break;
         }
     }
@@ -162,6 +159,6 @@ i32 DispatchDemoMoverLogic(CGameObject* owner) {
 }
 
 RVA(0x0003c500, 0x6)
-i32 DispatchDemoSignLogic(CGameObject* obj) {
+i32 DispatchDemoSignLogic(CGameObject* owner) {
     return 1;
 }

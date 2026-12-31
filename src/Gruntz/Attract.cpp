@@ -169,7 +169,16 @@ b32 CState::FadeLightToBlack(i32 centerX, i32 centerY, i32 durationMs, i32 leadM
     return true;
 }
 
-// @early-stop
+// @identity-TODO: an inline of the render surface's class; its callers here show
+// that it has a second arm, taken when a rectangle is given, but not that arm's body.
+static inline void BltToSurface(CRenderSurface* target, CDDSurface* source, RECT* rect) {
+    if (rect == NULL) {
+        target->GetSurface()->Blt(source);
+    } else {
+        target->GetSurface()->BltEx(rect, source, rect, DDBLT_WAIT, NULL);
+    }
+}
+
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000fa550, 0x10c)
@@ -204,7 +213,7 @@ b32 CState::FadeLightToBackBuffer(i32 centerX, i32 centerY, i32 durationMs, i32 
     m_mgr->PauseMusicIfEnabled();
     if (g_disableFades != false) {
         ActiveWait(durationMs);
-        m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Blt(sourceSurface);
+        BltToSurface(m_world->GetDisplayBuffers()->GetFrontSurface(), sourceSurface, NULL);
     } else {
         fader->RunFade(durationMs, leadMs, false);
     }
@@ -234,7 +243,6 @@ b32 CState::DrawStateText(i32 x, i32 y, char* str, i32 color, i32 bkMode) {
     return true;
 }
 
-// @early-stop
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000fa790, 0x104)
@@ -268,7 +276,7 @@ b32 CState::FadeSineToBackBuffer(i32 intensityPercent, i32 durationMs, i32 leadM
     m_mgr->PauseMusicIfEnabled();
     if (g_disableFades != false) {
         ActiveWait(durationMs);
-        m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Blt(sourceSurface);
+        BltToSurface(m_world->GetDisplayBuffers()->GetFrontSurface(), sourceSurface, NULL);
     } else {
         fader->RunFade(durationMs, leadMs, false);
     }
@@ -277,7 +285,6 @@ b32 CState::FadeSineToBackBuffer(i32 intensityPercent, i32 durationMs, i32 leadM
     return true;
 }
 
-// @early-stop
 RVA(0x000fa8f0, 0x118)
 b32 CState::FadeSineToBuffer(i32 intensityPercent, i32 durationMs, i32 leadMs, b32 useOverlay) {
     CFaderMgr* faderMgr = m_faderMgr;
@@ -313,7 +320,7 @@ b32 CState::FadeSineToBuffer(i32 intensityPercent, i32 durationMs, i32 leadMs, b
 
     if (g_disableFades != false) {
         ActiveWait(durationMs);
-        m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Blt(sourceSurface);
+        BltToSurface(m_world->GetDisplayBuffers()->GetFrontSurface(), sourceSurface, NULL);
     } else {
         fader->RunFade(durationMs, leadMs, false);
     }
