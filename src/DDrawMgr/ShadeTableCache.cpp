@@ -454,22 +454,15 @@ CShadeTable* CShadeTableCache::AlphaTable(PALETTEENTRY* pal) {
     if (!t) {
         return NULL;
     }
-    if (!t->Set(PALETTE_ENTRY_COUNT * 2, 0)) {
+    if (!t->Set(PALETTE_ENTRY_COUNT * sizeof(u16), 0)) {
         delete t;
         return NULL;
     }
 
     m_arr.Add(t);
     u16* out = t->Lut16();
-    PALETTEENTRY* p = pal;
-    for (i32 i = PALETTE_ENTRY_COUNT; i != 0; i--) {
-        u16 v = static_cast<u16>(
-            ((static_cast<u8>((p->peRed >> static_cast<u8>(g_rDown))) << g_rUp)
-             | (static_cast<u8>((p->peGreen >> static_cast<u8>(g_gDown))) << g_gUp)
-             | static_cast<u8>((p->peBlue >> static_cast<u8>(g_bDown))))
-        );
-        *out++ = v;
-        p++;
+    for (i32 i = 0; i < PALETTE_ENTRY_COUNT; i++) {
+        *out++ = PackPalEntry16(pal[i].peRed, pal[i].peGreen, pal[i].peBlue);
     }
     return t;
 }

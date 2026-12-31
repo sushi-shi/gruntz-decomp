@@ -16,16 +16,16 @@ b32 g_ddMsgBoxEnabled = false;
 DATA(0x00283ec0)
 b32 g_ddBeepEnabled = false;
 DATA(0x00283ec4)
-b32 g_ddThirdEnabled = false;
+b32 g_ddTraceEnabled = false;
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001413d0, 0x27)
-void SetDDrawReportModes(b32 log, b32 msgBox, b32 beep, b32 third) {
+void SetDDrawReportModes(b32 log, b32 msgBox, b32 beep, b32 trace) {
     g_ddLogEnabled = log;
     g_ddMsgBoxEnabled = msgBox;
     g_ddBeepEnabled = beep;
-    g_ddThirdEnabled = third;
+    g_ddTraceEnabled = trace;
 }
 
 RVA(0x00141400, 0x870)
@@ -37,7 +37,7 @@ void CDirectDrawMgr::ReportError(char* file, i32 line, i32 hr) {
     if (g_ddBeepEnabled) {
         MessageBeep(MB_ICONEXCLAMATION);
     }
-    if (!g_ddLogEnabled && !g_ddMsgBoxEnabled && !g_ddThirdEnabled) {
+    if (!g_ddLogEnabled && !g_ddMsgBoxEnabled && !g_ddTraceEnabled) {
         return;
     }
 
@@ -266,6 +266,6 @@ void CDirectDrawMgr::ReportError(char* file, i32 line, i32 hr) {
         } else {
             sprintf(szLine, "%s, line %i\n\n%s (%i)\n\n%s", file, line, szCode, code, szMsg);
         }
-        MessageBoxA(static_cast<HWND>(0), szLine, "DirectDrawMgr", MB_ICONEXCLAMATION);
+        MessageBoxA(NULL, szLine, "DirectDrawMgr", MB_ICONEXCLAMATION);
     }
 }

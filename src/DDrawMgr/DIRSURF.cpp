@@ -700,9 +700,7 @@ b32 CDDSurface::ShadeBlt(
             dstPix += dstStep;
             srcPix += srcStep;
         }
-    } else if (g_rDown == PIXEL16_RED_DOWN && g_gDown == RGB565_GREEN_DOWN
-               && g_bDown == PIXEL16_BLUE_DOWN && g_rUp == RGB565_RED_UP
-               && g_gUp == PIXEL16_GREEN_UP) {
+    } else if (PIXEL_FORMAT_IS_RGB565) {
         for (i32 y = 0; y < height; y++) {
             memcpy(scratch, dstPix, width * sizeof(u16));
             for (i32 x = 0; x < width; x++) {
@@ -776,9 +774,7 @@ b32 CDDSurface::ShadeRect(i32 pct, RECT* clip) {
             }
             pixel += rowStep;
         }
-    } else if (g_rDown == PIXEL16_RED_DOWN && g_gDown == RGB565_GREEN_DOWN
-               && g_bDown == PIXEL16_BLUE_DOWN && g_rUp == RGB565_RED_UP
-               && g_gUp == PIXEL16_GREEN_UP) {
+    } else if (PIXEL_FORMAT_IS_RGB565) {
         for (i32 y = 0; y < height; y++) {
             memcpy(scratch, pixel, width * sizeof(u16));
             for (i32 x = 0; x < width; x++) {
