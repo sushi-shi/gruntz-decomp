@@ -5,10 +5,9 @@
 
 #include <Enums.h>
 #include <Gruntz/CoordNode.h>
+#include <Gruntz/MenuItemState.h>
 #include <Ints.h>
 #include <Wap32/CoordUnset.h>
-
-GZ_ENUM_FORWARD(MenuItemState);
 
 GZ_ENUM_FLAGS_BEGIN(MenuItemFlags, i32)
     MENU_ITEM_FLAGS_NONE = 0,
@@ -17,20 +16,18 @@ GZ_ENUM_FLAGS_BEGIN(MenuItemFlags, i32)
 GZ_ENUM_FLAGS_END(MenuItemFlags, i32)
 GZ_ENUM_FLAGS_OPS(MenuItemFlags)
 
+class CGameWorld;
+class CImageSet;
 class CMenuPage;
-class CMenuItem;
 class CMenuTree;
 class CRenderBuffer;
-class CImageSet;
-
-class CGameWorld;
 
 class CMenuItem {
 public:
     CMenuItem();
     virtual ~CMenuItem();
 
-    virtual i32 Init(
+    virtual b32 Init(
         CMenuPage* page,
         const char* name,
         const char* imageSetKey,
@@ -43,24 +40,6 @@ public:
     virtual void Reset();
     virtual i32 GetFrameHeight();
     virtual i32 GetFrameWidth();
-    inline b32 IsSelectable();
-    RVA(0x00184650, 0xa)
-    virtual void SetState(MenuItemState state) {
-        m_state = state;
-    }
-
-    virtual i32 OnPageActivated();
-
-    virtual i32 Update(u32 deltaMs);
-    virtual i32 DrawAt(CRenderBuffer* target, i32 centerX, i32 centerY);
-
-    virtual i32 Select(i32 playFocusSound);
-    virtual i32 Deselect();
-    virtual i32 Activate();
-    RVA(0x00184660, 0x3)
-    virtual i32 UsesStateAnimations() {
-        return 0;
-    }
 
     RVA(0x001845b0, 0x20)
     CString GetItemName() {
@@ -82,8 +61,36 @@ public:
     CString GetDownItemName() {
         return m_downItemName;
     }
-    i32 PostCommands();
-    i32 HitTest(i32 screenX, i32 screenY);
+
+    b32 HasFixedCenter() {
+        return m_fixedCenter.m_x != UNINIT_FILL;
+    }
+    Coord GetFixedCenter() {
+        return m_fixedCenter;
+    }
+    b32 IsSelectable() {
+        return m_state == MENUSTATE_NORMAL || m_state == MENUSTATE_SELECTED;
+    }
+
+    RVA(0x00184650, 0xa)
+    virtual void SetState(MenuItemState state) {
+        m_state = state;
+    }
+
+    virtual b32 OnPageActivated();
+    virtual b32 Update(u32 deltaMs);
+    virtual b32 DrawAt(CRenderBuffer* target, i32 centerX, i32 centerY);
+    virtual b32 Select(b32 playFocusSound);
+    virtual b32 Deselect();
+    virtual b32 Activate();
+
+    RVA(0x00184660, 0x3)
+    virtual b32 UsesStateAnimations() {
+        return false;
+    }
+
+    b32 PostCommands();
+    b32 HitTest(i32 screenX, i32 screenY);
     void SetCommandParam(i32 commandParam) {
         m_commandParam = commandParam;
     }
@@ -92,7 +99,6 @@ public:
     }
 
     CGameWorld* m_world;
-
     CMenuTree* m_menuTree;
     CMenuPage* m_page;
     CString m_itemName;
@@ -106,10 +112,7 @@ public:
     POSITION m_listPosition;
 
     i32 m_commandParam;
-    i32 m_hitLeft;
-    i32 m_hitTop;
-    i32 m_hitRight;
-    i32 m_hitBottom;
+    RECT m_hitRect;
     Coord m_fixedCenter;
     CString m_leftItemName;
     CString m_rightItemName;
@@ -127,7 +130,7 @@ inline void CMenuItem::Reset() {
     m_stateFrames = NULL;
     m_world = NULL;
     m_listPosition = NULL;
-    m_hitLeft = UNINIT_FILL;
+    m_hitRect.left = UNINIT_FILL;
     m_fixedCenter.m_x = UNINIT_FILL;
     m_leftItemName.Empty();
     m_rightItemName.Empty();

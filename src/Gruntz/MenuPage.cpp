@@ -25,7 +25,7 @@ CString CMenuPage::GetPageKey() {
 }
 
 RVA(0x001832f0, 0xa5)
-i32 CMenuPage::Configure(
+b32 CMenuPage::Configure(
     CMenuTree* menuTree,
     const char* pageKey,
     const char* headerImageSetKey,
@@ -33,7 +33,7 @@ i32 CMenuPage::Configure(
     GZ_ENUM_PARAM(MenuPageFlags, i32) flags
 ) {
     if (!menuTree) {
-        return 0;
+        return false;
     }
     m_world = menuTree->m_world;
     m_menuTree = menuTree;
@@ -45,17 +45,17 @@ i32 CMenuPage::Configure(
     m_bounds = menuTree->m_bounds;
     m_contentOffsetX = 0;
     m_contentOffsetY = 0;
-    RESOLVE_MENU_HEADER_FRAMES(headerImageSetKey, headerFrames);
+    m_headerFrames = m_world->FindImageSet(headerImageSetKey);
+    if (!m_headerFrames) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x001833a0, 0x1a)
 void CMenuPage::Reset() {
     ClearItems();
-    m_world = NULL;
-    m_menuTree = NULL;
-    m_headerFrames = NULL;
-    m_focusedItem = NULL;
-    m_flags = MENU_PAGE_FLAGS_NONE;
+    InitializeMembers();
 }
 
 RVA(0x001833c0, 0x2b)
@@ -63,9 +63,7 @@ void CMenuPage::ClearItems() {
     POSITION position = m_items.GetHeadPosition();
     while (position) {
         CMenuItem* item = NextItem(position);
-        if (item) {
-            delete item;
-        }
+        delete item;
     }
     m_items.RemoveAll();
 }
@@ -73,17 +71,21 @@ void CMenuPage::ClearItems() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001833f0, 0x38)
-i32 CMenuPage::ResolveHeaderFrames(const char* imageSetKey) {
-    RESOLVE_MENU_HEADER_FRAMES(imageSetKey, headerFrames);
+b32 CMenuPage::ResolveHeaderFrames(const char* imageSetKey) {
+    m_headerFrames = m_world->FindImageSet(imageSetKey);
+    if (!m_headerFrames) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x00183430, 0x24)
-i32 CMenuPage::AppendItem(CMenuItem* item) {
+b32 CMenuPage::AppendItem(CMenuItem* item) {
     if (!item) {
-        return 0;
+        return false;
     }
     item->m_listPosition = m_items.AddTail(item);
-    return 1;
+    return true;
 }
 
 RVA(0x00183460, 0x13d)
@@ -96,13 +98,14 @@ CMenuItem* CMenuPage::AddItem(
 ) {
     CMenuItem* item = new CMenuItem();
 
-    if (item->Init(this, name, imageSetKey, commandId, targetPageKey, flags) == 0) {
-        if (item) {
-            delete item;
-        }
+    if (!item->Init(this, name, imageSetKey, commandId, targetPageKey, flags)) {
+        delete item;
         return NULL;
     }
-    return AppendItem(item) ? item : NULL;
+    if (!AppendItem(item)) {
+        return NULL;
+    }
+    return item;
 }
 
 RVA(0x001835a0, 0x14b)
@@ -116,15 +119,16 @@ CMenuItem* CMenuPage::AddItem(
     GZ_ENUM_PARAM(MenuItemFlags, i32) flags
 ) {
     CMenuItem* item = new CMenuItem();
-    if (item->Init(this, name, imageSetKey, commandId, targetPageKey, flags) == 0) {
-        if (item) {
-            delete item;
-        }
+    if (!item->Init(this, name, imageSetKey, commandId, targetPageKey, flags)) {
+        delete item;
         return NULL;
     }
     item->SetCommandParam(commandParam);
     item->SetSecondaryCommandId(secondaryCommandId);
-    return AppendItem(item) ? item : NULL;
+    if (!AppendItem(item)) {
+        return NULL;
+    }
+    return item;
 }
 
 // @dead-code
@@ -136,17 +140,18 @@ CAnimatedMenuItem* CMenuPage::AddAnimatedItem(
     i32 commandId,
     const char* targetPageKey,
     GZ_ENUM_PARAM(MenuItemFlags, i32) flags,
-    i32 framePeriodMs
+    u32 framePeriodMs
 ) {
     CAnimatedMenuItem* item = new CAnimatedMenuItem();
-    if (item->Init(this, name, imageSetKey, commandId, targetPageKey, flags) == 0) {
-        if (item) {
-            delete item;
-        }
+    if (!item->Init(this, name, imageSetKey, commandId, targetPageKey, flags)) {
+        delete item;
         return NULL;
     }
     item->SetFramePeriod(framePeriodMs);
-    return AppendItem(item) ? item : NULL;
+    if (!AppendItem(item)) {
+        return NULL;
+    }
+    return item;
 }
 
 // @dead-code
@@ -160,22 +165,23 @@ CAnimatedMenuItem* CMenuPage::AddAnimatedItem(
     i32 secondaryCommandId,
     const char* targetPageKey,
     GZ_ENUM_PARAM(MenuItemFlags, i32) flags,
-    i32 framePeriodMs
+    u32 framePeriodMs
 ) {
     CAnimatedMenuItem* item = new CAnimatedMenuItem();
-    if (item->Init(this, name, imageSetKey, commandId, targetPageKey, flags) == 0) {
-        if (item) {
-            delete item;
-        }
+    if (!item->Init(this, name, imageSetKey, commandId, targetPageKey, flags)) {
+        delete item;
         return NULL;
     }
     item->SetFramePeriod(framePeriodMs);
     item->SetCommandParam(commandParam);
     item->SetSecondaryCommandId(secondaryCommandId);
-    return AppendItem(item) ? item : NULL;
+    if (!AppendItem(item)) {
+        return NULL;
+    }
+    return item;
 }
 RVA(0x00183990, 0x38)
-i32 CMenuPage::PrepareForActivation() {
+b32 CMenuPage::PrepareForActivation() {
     if (m_focusedItem) {
         m_focusedItem->Deselect();
         m_focusedItem = NULL;
@@ -187,23 +193,18 @@ i32 CMenuPage::PrepareForActivation() {
             item->OnPageActivated();
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x001839d0, 0xff)
-i32 CMenuPage::FocusInitialItem() {
+b32 CMenuPage::FocusInitialItem() {
     if (!m_initialFocusItemName.IsEmpty()) {
         POSITION position = m_items.GetHeadPosition();
         while (position) {
             CMenuItem* item = NextItem(position);
-            if (item) {
-                bool matches = item->GetItemName() == m_initialFocusItemName;
-                if (matches) {
-                    if (item->IsSelectable()) {
-                        if (SetFocusedItem(item, 0)) {
-                            return 1;
-                        }
-                    }
+            if (item && item->GetItemName() == m_initialFocusItemName) {
+                if (item->IsSelectable() && SetFocusedItem(item, false)) {
+                    return true;
                 }
             }
         }
@@ -211,38 +212,36 @@ i32 CMenuPage::FocusInitialItem() {
     POSITION position = m_items.GetHeadPosition();
     while (position) {
         CMenuItem* item = NextItem(position);
-        if (item) {
-            if (item->IsSelectable()) {
-                if (SetFocusedItem(item, 0)) {
-                    return 1;
-                }
-            }
+        if (item && item->IsSelectable() && SetFocusedItem(item, false)) {
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
 RVA(0x00183ad0, 0x57)
-i32 CMenuPage::SetFocusedItem(CMenuItem* item, i32 playFocusSound) {
+b32 CMenuPage::SetFocusedItem(CMenuItem* item, b32 playFocusSound) {
     if (!item) {
-        return 0;
+        return false;
     }
-    MenuItemState state = item->m_state;
-    if (state == MENUSTATE_SELECTED) {
-        return 1;
+    if (item->m_state == MENUSTATE_SELECTED) {
+        return true;
     }
-    if (state != MENUSTATE_NORMAL) {
-        return 0;
+    if (item->m_state != MENUSTATE_NORMAL) {
+        return false;
     }
     if (m_focusedItem) {
         m_focusedItem->Deselect();
     }
     m_focusedItem = item;
-    return item->Select(playFocusSound) != 0;
+    if (!item->Select(playFocusSound)) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x00183b30, 0x2c)
-i32 CMenuPage::UpdateItems(u32 deltaMs) {
+b32 CMenuPage::UpdateItems(u32 deltaMs) {
     POSITION position = m_items.GetHeadPosition();
     while (position) {
         CMenuItem* item = NextItem(position);
@@ -250,26 +249,23 @@ i32 CMenuPage::UpdateItems(u32 deltaMs) {
             item->Update(deltaMs);
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00183b60, 0xe8)
-i32 CMenuPage::Draw(CRenderBuffer* target) {
+b32 CMenuPage::Draw(CRenderBuffer* target) {
     if (HAS(m_flags, MENU_PAGE_MULTI_COLUMN)) {
         return DrawMultiColumn(target);
     }
-    i32 left = m_bounds.left;
-    i32 right = m_bounds.right;
-    i32 centerX = (((right - left + 1) / 2)) + m_contentOffsetX + left;
-    i32 drawY = m_contentOffsetY + m_bounds.top;
-    CImageSet* headerFrames = m_headerFrames;
-    if (headerFrames) {
+    i32 centerX = m_bounds.left + (m_bounds.right - m_bounds.left + 1) / 2 + m_contentOffsetX;
+    i32 drawY = m_bounds.top + m_contentOffsetY;
+    if (m_headerFrames) {
         CImage* headerFrame =
-            IMAGE_SET_FRAME_AT_UNCHECKED(headerFrames, headerFrames->GetMinIndex());
+            IMAGE_SET_FRAME_AT_UNCHECKED(m_headerFrames, m_headerFrames->GetMinIndex());
         if (headerFrame) {
             drawY += headerFrame->GetAnchorY();
             headerFrame->RenderFrame(target, centerX, drawY, 0);
-            drawY += m_headerGap + headerFrame->GetAnchorY();
+            drawY += headerFrame->GetAnchorY() + m_headerGap;
         }
     }
     POSITION position = m_items.GetHeadPosition();
@@ -286,176 +282,160 @@ i32 CMenuPage::Draw(CRenderBuffer* target) {
             drawY += m_rowSpacing;
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00183c50, 0xbc)
-i32 CMenuPage::MoveFocusUpSequential() {
+b32 CMenuPage::MoveFocusUp() {
     if (!m_focusedItem) {
-        return 0;
+        return false;
     }
-    POSITION currentPosition = m_focusedItem->m_listPosition;
-    if (!currentPosition) {
-        return 0;
+    POSITION position = m_focusedItem->m_listPosition;
+    if (!position) {
+        return false;
     }
-    CMenuItem* candidateItem = NULL;
-    POSITION scanPosition = currentPosition;
-
-    PrevItem(scanPosition);
-    while (scanPosition) {
-        candidateItem = PrevItem(scanPosition);
-        if (candidateItem) {
-            if (candidateItem->IsSelectable()) {
-
-                scanPosition = NULL;
-                continue;
-            }
+    CMenuItem* candidate = NULL;
+    PrevItem(position);
+    while (position) {
+        candidate = PrevItem(position);
+        if (candidate && candidate->IsSelectable()) {
+            position = NULL;
+        } else {
+            candidate = NULL;
         }
-        candidateItem = NULL;
     }
-    if (!candidateItem) {
-
+    if (!candidate) {
         if (CanWrap()) {
-            POSITION wrapStartPosition = m_focusedItem->m_listPosition;
-            if (!wrapStartPosition) {
-                return 0;
+            position = m_focusedItem->m_listPosition;
+            if (!position) {
+                return false;
             }
-            POSITION wrapPosition = wrapStartPosition;
-
-            NextItem(wrapPosition);
-            while (wrapPosition) {
-                CMenuItem* wrapCandidate = NextItem(wrapPosition);
-                if (wrapCandidate) {
-                    if (wrapCandidate->IsSelectable()) {
-                        candidateItem = wrapCandidate;
-                    }
+            NextItem(position);
+            while (position) {
+                CMenuItem* item = NextItem(position);
+                if (item && item->IsSelectable()) {
+                    candidate = item;
                 }
             }
         }
-        if (!candidateItem) {
-            return 0;
+        if (!candidate) {
+            return false;
         }
     }
-    if (!candidateItem->IsSelectable()) {
-        return 0;
+    if (!candidate->IsSelectable()) {
+        return false;
     }
-    if (candidateItem == m_focusedItem) {
-        return 0;
+    if (candidate == m_focusedItem) {
+        return false;
     }
-    return SetFocusedItem(candidateItem, 1) != 0;
+    if (!SetFocusedItem(candidate, true)) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x00183d10, 0xbc)
-i32 CMenuPage::MoveFocusDownSequential() {
+b32 CMenuPage::MoveFocusDown() {
     if (!m_focusedItem) {
-        return 0;
+        return false;
     }
-    POSITION currentPosition = m_focusedItem->m_listPosition;
-    if (!currentPosition) {
-        return 0;
+    POSITION position = m_focusedItem->m_listPosition;
+    if (!position) {
+        return false;
     }
-    CMenuItem* candidateItem = NULL;
-    POSITION scanPosition = currentPosition;
-
-    NextItem(scanPosition);
-    while (scanPosition) {
-        candidateItem = NextItem(scanPosition);
-        if (candidateItem) {
-            if (candidateItem->IsSelectable()) {
-
-                scanPosition = NULL;
-                continue;
-            }
+    CMenuItem* candidate = NULL;
+    NextItem(position);
+    while (position) {
+        candidate = NextItem(position);
+        if (candidate && candidate->IsSelectable()) {
+            position = NULL;
+        } else {
+            candidate = NULL;
         }
-        candidateItem = NULL;
     }
-    if (!candidateItem) {
-
+    if (!candidate) {
         if (CanWrap()) {
-            POSITION wrapStartPosition = m_focusedItem->m_listPosition;
-            if (!wrapStartPosition) {
-                return 0;
+            position = m_focusedItem->m_listPosition;
+            if (!position) {
+                return false;
             }
-            POSITION wrapPosition = wrapStartPosition;
-
-            PrevItem(wrapPosition);
-            while (wrapPosition) {
-                CMenuItem* wrapCandidate = PrevItem(wrapPosition);
-                if (wrapCandidate) {
-                    if (wrapCandidate->IsSelectable()) {
-                        candidateItem = wrapCandidate;
-                    }
+            PrevItem(position);
+            while (position) {
+                CMenuItem* item = PrevItem(position);
+                if (item && item->IsSelectable()) {
+                    candidate = item;
                 }
             }
         }
-        if (!candidateItem) {
-            return 0;
+        if (!candidate) {
+            return false;
         }
     }
-    if (!candidateItem->IsSelectable()) {
-        return 0;
+    if (!candidate->IsSelectable()) {
+        return false;
     }
-    if (candidateItem == m_focusedItem) {
-        return 0;
+    if (candidate == m_focusedItem) {
+        return false;
     }
-    return SetFocusedItem(candidateItem, 1) != 0;
+    if (!SetFocusedItem(candidate, true)) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x00183dd0, 0x16)
-i32 CMenuPage::ActivateFocusedItem() {
+b32 CMenuPage::ActivateFocusedItem() {
     if (!m_focusedItem) {
-        return 0;
+        return false;
     }
-    return m_focusedItem->Activate() != 0;
+    if (!m_focusedItem->Activate()) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x00183df0, 0x3d)
-i32 CMenuPage::ReturnToParentPage(i32 playActivationSound) {
+b32 CMenuPage::ReturnToParentPage(b32 playActivationSound) {
     if (m_parentPageKey.IsEmpty()) {
-        return 0;
+        return false;
     }
     if (!m_menuTree->SetActivePageByKey(m_parentPageKey)) {
-        return 0;
+        return false;
     }
     if (playActivationSound) {
         m_menuTree->PlayActivationSound();
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00183e30, 0x1f)
-i32 CMenuPage::CanWrap() {
-    MenuPageFlags pageFlags = m_flags;
-    if (HAS(pageFlags, MENU_PAGE_DISABLE_WRAP)) {
-        return 0;
+b32 CMenuPage::CanWrap() {
+    if (HAS(m_flags, MENU_PAGE_DISABLE_WRAP)) {
+        return false;
     }
-    if (HAS(pageFlags, MENU_PAGE_FORCE_WRAP)) {
-        return 1;
+    if (HAS(m_flags, MENU_PAGE_FORCE_WRAP)) {
+        return true;
     }
-    i32 treeWrapFlags = static_cast<char>(m_menuTree->m_wrapFlags);
-    if (treeWrapFlags & 1) {
-        return 1;
+    if (HAS(m_menuTree->m_flags, MENU_TREE_WRAP)) {
+        return true;
     }
-    return 0;
+    return false;
 }
 
 RVA(0x00183e50, 0x11c)
-i32 CMenuPage::DrawMultiColumn(CRenderBuffer* target) {
-    i32 left = m_bounds.left;
-    i32 right = m_bounds.right;
-    i32 centerX = (((right - left + 1) / 2)) + m_contentOffsetX + left;
-    i32 drawY = m_contentOffsetY + m_bounds.top;
-    CImageSet* headerFrames = m_headerFrames;
-    if (headerFrames) {
+b32 CMenuPage::DrawMultiColumn(CRenderBuffer* target) {
+    i32 centerX = m_bounds.left + (m_bounds.right - m_bounds.left + 1) / 2 + m_contentOffsetX;
+    i32 drawY = m_bounds.top + m_contentOffsetY;
+    if (m_headerFrames) {
         CImage* headerFrame =
-            IMAGE_SET_FRAME_AT_UNCHECKED(headerFrames, headerFrames->GetMinIndex());
+            IMAGE_SET_FRAME_AT_UNCHECKED(m_headerFrames, m_headerFrames->GetMinIndex());
         if (headerFrame) {
             drawY += headerFrame->GetAnchorY();
             headerFrame->RenderFrame(target, centerX, drawY, 0);
-            drawY += m_headerGap + headerFrame->GetAnchorY();
+            drawY += headerFrame->GetAnchorY() + m_headerGap;
         }
     }
-    i32 columnX = ((m_columnWidth / 2)) + m_bounds.left + m_columnOffsetX;
+    i32 columnX = m_bounds.left + m_columnWidth / 2 + m_columnOffsetX;
     i32 firstRowY = drawY;
     i32 rowInColumn = 0;
     POSITION position = m_items.GetHeadPosition();
@@ -471,116 +451,111 @@ i32 CMenuPage::DrawMultiColumn(CRenderBuffer* target) {
             drawY += item->GetFrameHeight() / 2;
             drawY += m_rowSpacing;
         }
-        if (++rowInColumn < m_rowsPerColumn) {
-
-        } else {
+        if (++rowInColumn >= m_rowsPerColumn) {
             columnX += m_columnWidth;
             drawY = firstRowY;
             rowInColumn = 0;
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00183f70, 0x74)
-i32 CMenuPage::MoveFocusRightColumn() {
-    CMenuItem* currentItem = m_focusedItem;
-    if (!currentItem) {
-        return 0;
+b32 CMenuPage::MoveFocusRight() {
+    if (!m_focusedItem) {
+        return false;
     }
     if (!HAS(m_flags, MENU_PAGE_MULTI_COLUMN)) {
-        return 0;
+        return false;
     }
-
-    POSITION position = currentItem->m_listPosition;
+    POSITION position = m_focusedItem->m_listPosition;
     if (!position) {
-        return 0;
+        return false;
     }
-    i32 stepsRemaining = m_rowsPerColumn;
-    CMenuItem* candidateItem = NULL;
-    if (stepsRemaining >= 0) {
-        stepsRemaining++;
-        do {
-            if (position != NULL) {
-                candidateItem = NextItem(position);
-            } else {
-                candidateItem = NULL;
-            }
-        } while (--stepsRemaining);
+    CMenuItem* candidate = NULL;
+    for (i32 i = 0; i <= m_rowsPerColumn; i++) {
+        if (position) {
+            candidate = NextItem(position);
+        } else {
+            candidate = NULL;
+        }
     }
-    if (!candidateItem) {
-        return 0;
+    if (!candidate) {
+        return false;
     }
-    if (!candidateItem->IsSelectable()) {
-        return 0;
+    if (!candidate->IsSelectable()) {
+        return false;
     }
-    if (candidateItem == currentItem) {
-        return 0;
+    if (candidate == m_focusedItem) {
+        return false;
     }
-    return SetFocusedItem(candidateItem, 1) != 0;
+    if (!SetFocusedItem(candidate, true)) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x00183ff0, 0x75)
-i32 CMenuPage::MoveFocusLeftColumn() {
-    CMenuItem* currentItem = m_focusedItem;
-    if (!currentItem) {
-        return 0;
+b32 CMenuPage::MoveFocusLeft() {
+    if (!m_focusedItem) {
+        return false;
     }
     if (!HAS(m_flags, MENU_PAGE_MULTI_COLUMN)) {
-        return 0;
+        return false;
     }
-
-    POSITION position = currentItem->m_listPosition;
+    POSITION position = m_focusedItem->m_listPosition;
     if (!position) {
-        return 0;
+        return false;
     }
-    i32 stepsRemaining = m_rowsPerColumn;
-    CMenuItem* candidateItem = NULL;
-    if (stepsRemaining >= 0) {
-        stepsRemaining++;
-        do {
-            if (position != NULL) {
-                candidateItem = PrevItem(position);
-            } else {
-                candidateItem = NULL;
-            }
-        } while (--stepsRemaining);
+    CMenuItem* candidate = NULL;
+    for (i32 i = 0; i <= m_rowsPerColumn; i++) {
+        if (position) {
+            candidate = PrevItem(position);
+        } else {
+            candidate = NULL;
+        }
     }
-    if (!candidateItem) {
-        return 0;
+    if (!candidate) {
+        return false;
     }
-    if (!candidateItem->IsSelectable()) {
-        return 0;
+    if (!candidate->IsSelectable()) {
+        return false;
     }
-    if (candidateItem == currentItem) {
-        return 0;
+    if (candidate == m_focusedItem) {
+        return false;
     }
-    return SetFocusedItem(candidateItem, 1) != 0;
+    if (!SetFocusedItem(candidate, true)) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x00184070, 0x30)
-i32 CMenuPage::FocusItemAt(i32 screenX, i32 screenY) {
+b32 CMenuPage::FocusItemAt(i32 screenX, i32 screenY) {
     CMenuItem* hitItem = HitTest(screenX, screenY);
     if (!hitItem) {
-        return 0;
+        return false;
     }
-    return SetFocusedItem(hitItem, 1) != 0;
+    if (!SetFocusedItem(hitItem, true)) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x001840a0, 0x57)
-i32 CMenuPage::ClickAt(i32 screenX, i32 screenY) {
+b32 CMenuPage::ClickAt(i32 screenX, i32 screenY) {
     CMenuItem* hitItem = HitTest(screenX, screenY);
     if (!hitItem) {
-        return 0;
+        return false;
     }
-    if (!SetFocusedItem(hitItem, 0)) {
-        return 0;
+    if (!SetFocusedItem(hitItem, false)) {
+        return false;
     }
     if (!ActivateFocusedItem()) {
-        return 0;
+        return false;
     }
     FocusItemAt(screenX, screenY);
-    return 1;
+    return true;
 }
 
 RVA(0x00184100, 0x4a)
@@ -588,10 +563,8 @@ CMenuItem* CMenuPage::HitTest(i32 screenX, i32 screenY) {
     POSITION position = m_items.GetHeadPosition();
     while (position) {
         CMenuItem* item = NextItem(position);
-        if (item) {
-            if (item->HitTest(screenX, screenY)) {
-                return item;
-            }
+        if (item && item->HitTest(screenX, screenY)) {
+            return item;
         }
     }
     return NULL;
@@ -606,86 +579,83 @@ CMenuItem* CMenuPage::FindItemByName(const char* name) {
     POSITION position = m_items.GetHeadPosition();
     while (position) {
         CMenuItem* item = NextItem(position);
-        if (item) {
-            bool matches = requestedName == item->GetItemName();
-            if (matches) {
-                return item;
-            }
+        if (item && requestedName == item->GetItemName()) {
+            return item;
         }
     }
     return NULL;
 }
 
 RVA(0x00184230, 0xd2)
-i32 CMenuPage::MoveFocusLeft() {
+b32 CMenuPage::MoveFocusLeftFollowingLinks() {
     if (!m_focusedItem) {
-        return 0;
+        return false;
     }
     CMenuItem* item = FindItemByName(m_focusedItem->GetLeftItemName());
     if (item) {
         if (!item->IsSelectable()) {
-            return 0;
+            return false;
         }
         if (item == m_focusedItem) {
-            return 0;
+            return false;
         }
-        return SetFocusedItem(item, 1);
+        return SetFocusedItem(item, true);
     }
-    return MoveFocusLeftColumn();
+    return MoveFocusLeft();
 }
 
 RVA(0x00184310, 0xd2)
-i32 CMenuPage::MoveFocusRight() {
+b32 CMenuPage::MoveFocusRightFollowingLinks() {
     if (!m_focusedItem) {
-        return 0;
+        return false;
     }
     CMenuItem* item = FindItemByName(m_focusedItem->GetRightItemName());
     if (item) {
         if (!item->IsSelectable()) {
-            return 0;
+            return false;
         }
         if (item == m_focusedItem) {
-            return 0;
+            return false;
         }
-        return SetFocusedItem(item, 1);
+        return SetFocusedItem(item, true);
     }
-    return MoveFocusRightColumn();
+    return MoveFocusRight();
 }
 
 RVA(0x001843f0, 0xd2)
-i32 CMenuPage::MoveFocusUp() {
+b32 CMenuPage::MoveFocusUpFollowingLinks() {
     if (!m_focusedItem) {
-        return 0;
+        return false;
     }
     CMenuItem* item = FindItemByName(m_focusedItem->GetUpItemName());
     if (item) {
         if (!item->IsSelectable()) {
-            return 0;
+            return false;
         }
         if (item == m_focusedItem) {
-            return 0;
+            return false;
         }
-        return SetFocusedItem(item, 1);
+        return SetFocusedItem(item, true);
     }
-    return MoveFocusUpSequential();
+    return MoveFocusUp();
 }
 
 RVA(0x001844d0, 0xd2)
-i32 CMenuPage::MoveFocusDown() {
+b32 CMenuPage::MoveFocusDownFollowingLinks() {
     if (!m_focusedItem) {
-        return 0;
+        return false;
     }
     CMenuItem* item = FindItemByName(m_focusedItem->GetDownItemName());
     if (item) {
         if (!item->IsSelectable()) {
-            return 0;
+            return false;
         }
         if (item == m_focusedItem) {
-            return 0;
+            return false;
         }
-        return SetFocusedItem(item, 1);
+        return SetFocusedItem(item, true);
     }
-    return MoveFocusDownSequential();
+    return MoveFocusDown();
 }
 
 RVA_COMPGEN(0x00184670, 0x1e, ??_GCMenuItem@@UAEPAXI@Z)

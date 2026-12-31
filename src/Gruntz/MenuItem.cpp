@@ -1,5 +1,3 @@
-#define GRUNTZ_MENUITEM_TU
-
 #include <StdAfx.h>
 
 #include <rva.h>
@@ -22,7 +20,7 @@
 #include <stdio.h>
 
 RVA(0x00185460, 0xa9)
-i32 CMenuItem::Init(
+b32 CMenuItem::Init(
     CMenuPage* page,
     const char* name,
     const char* imageSetKey,
@@ -31,7 +29,7 @@ i32 CMenuItem::Init(
     GZ_ENUM_PARAM(MenuItemFlags, i32) flags
 ) {
     if (!page) {
-        return 0;
+        return false;
     }
     m_flags = flags;
     m_world = page->m_world;
@@ -50,11 +48,12 @@ i32 CMenuItem::Init(
     if (!UsesStateAnimations()) {
         m_stateFrames = m_world->FindImageSet(imageSetKey);
         if (!m_stateFrames) {
-            return 0;
+            return false;
         }
     }
-    return 1;
+    return true;
 }
+
 RVA(0x00185510, 0x5)
 void CMenuItem::Cleanup() {
     Reset();
@@ -62,117 +61,120 @@ void CMenuItem::Cleanup() {
 
 RVA(0x00185520, 0x2c)
 i32 CMenuItem::GetFrameWidth() {
-    CImageSet* imageSet = m_stateFrames;
-    if (!imageSet) {
+    if (!m_stateFrames) {
         return 0;
     }
-    CImage* frame = imageSet->GetAt(2);
+    CImage* frame = m_stateFrames->GetAt(IDX(MENUSTATE_SELECTED));
     if (!frame) {
         return 0;
     }
     return frame->GetWidth();
 }
+
 RVA(0x00185550, 0x2c)
 i32 CMenuItem::GetFrameHeight() {
-    CImageSet* imageSet = m_stateFrames;
-    if (!imageSet) {
+    if (!m_stateFrames) {
         return 0;
     }
-    CImage* frame = imageSet->GetAt(2);
+    CImage* frame = m_stateFrames->GetAt(IDX(MENUSTATE_SELECTED));
     if (!frame) {
         return 0;
     }
     return frame->GetHeight();
 }
+
 RVA(0x00185580, 0x4a)
-i32 CMenuItem::PostCommands() {
-    i32 commandId = m_commandId;
-    if (!commandId) {
-        return commandId;
+b32 CMenuItem::PostCommands() {
+    if (!m_commandId) {
+        return false;
     }
     HWND windowHandle = m_menuTree->m_windowHandle;
     if (windowHandle) {
-        PostMessageA(windowHandle, WM_COMMAND, commandId, m_commandParam);
+        PostMessageA(windowHandle, WM_COMMAND, m_commandId, m_commandParam);
     }
     if (m_secondaryCommandId && windowHandle) {
         PostMessageA(windowHandle, WM_COMMAND, m_secondaryCommandId, 0);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x001855d0, 0x6)
-i32 CMenuItem::OnPageActivated() {
-    return 1;
+b32 CMenuItem::OnPageActivated() {
+    return true;
 }
 
 RVA(0x001855e0, 0x8)
-i32 CMenuItem::Update(u32) {
-    return 1;
+b32 CMenuItem::Update(u32) {
+    return true;
 }
 
 RVA(0x001855f0, 0x94)
-i32 CMenuItem::DrawAt(CRenderBuffer* target, i32 centerX, i32 centerY) {
-    CImageSet* imageSet = m_stateFrames;
-    if (!imageSet) {
-        return 0;
+b32 CMenuItem::DrawAt(CRenderBuffer* target, i32 centerX, i32 centerY) {
+    if (!m_stateFrames) {
+        return false;
     }
 
-    if (m_fixedCenter.m_x != UNINIT_FILL) {
+    if (HasFixedCenter()) {
         centerX = m_fixedCenter.m_x;
         centerY = m_fixedCenter.m_y;
     }
-    MenuItemState state = m_state;
-    CImage* frame = imageSet->GetAt(IDX(state));
+    CImage* frame = m_stateFrames->GetAt(IDX(m_state));
     if (!frame) {
-        return 0;
+        return false;
     }
     frame->RenderFrame(target, centerX, centerY, 0);
-    m_hitLeft = centerX - frame->GetAnchorX();
-    m_hitRight = centerX + frame->GetAnchorX();
-    m_hitTop = centerY - frame->GetAnchorY();
-    m_hitBottom = centerY + frame->GetAnchorY();
-    return 1;
+    m_hitRect.left = centerX - frame->GetAnchorX();
+    m_hitRect.right = centerX + frame->GetAnchorX();
+    m_hitRect.top = centerY - frame->GetAnchorY();
+    m_hitRect.bottom = centerY + frame->GetAnchorY();
+    return true;
 }
+
 RVA(0x00185690, 0x25)
-i32 CMenuItem::Select(i32 playFocusSound) {
+b32 CMenuItem::Select(b32 playFocusSound) {
     if (playFocusSound) {
         m_menuTree->PlayFocusSound();
     }
     SetState(MENUSTATE_SELECTED);
-    return 1;
+    return true;
 }
+
 RVA(0x001856c0, 0xd)
-i32 CMenuItem::Deselect() {
+b32 CMenuItem::Deselect() {
     SetState(MENUSTATE_NORMAL);
-    return 1;
+    return true;
 }
 
 RVA(0x001856d0, 0x25)
-i32 CMenuItem::Activate() {
+b32 CMenuItem::Activate() {
     m_menuTree->PlayActivationSound();
     PostCommands();
     m_menuTree->SetActivePageByKey(m_targetPageKey);
-    return 1;
+    return true;
 }
+
 RVA(0x00185700, 0x4b)
-i32 CMenuItem::HitTest(i32 screenX, i32 screenY) {
-    if (m_hitLeft == UNINIT_FILL) {
-        return 0;
+b32 CMenuItem::HitTest(i32 screenX, i32 screenY) {
+    if (m_hitRect.left == UNINIT_FILL) {
+        return false;
     }
-    if (screenX < m_hitLeft) {
-        return 0;
+    if (screenX < m_hitRect.left) {
+        return false;
     }
-    if (screenX > m_hitRight) {
-        return 0;
+    if (screenX > m_hitRect.right) {
+        return false;
     }
-    if (screenY < m_hitTop) {
-        return 0;
+    if (screenY < m_hitRect.top) {
+        return false;
     }
-    return screenY <= m_hitBottom;
+    if (screenY > m_hitRect.bottom) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x00185750, 0x123)
-i32 CAnimatedMenuItem::Init(
+b32 CAnimatedMenuItem::Init(
     CMenuPage* page,
     const char* name,
     const char* imageSetKey,
@@ -181,16 +183,16 @@ i32 CAnimatedMenuItem::Init(
     GZ_ENUM_PARAM(MenuItemFlags, i32) flags
 ) {
     if (!page) {
-        return 0;
+        return false;
     }
     if (!CMenuItem::Init(page, name, imageSetKey, commandId, targetPageKey, flags)) {
-        return 0;
+        return false;
     }
     m_frameIndex = 0;
     m_frameTimerMs = 0;
-    m_framePeriodMs = 0x64;
+    m_framePeriodMs = 100;
 
-    char imageSetName[0x80];
+    char imageSetName[128];
 
     sprintf(imageSetName, "%s_NORMAL", imageSetKey);
     m_normalFrames = m_world->FindImageSet(imageSetName);
@@ -201,8 +203,9 @@ i32 CAnimatedMenuItem::Init(
     sprintf(imageSetName, "%s_DISABLED", imageSetKey);
     m_disabledFrames = m_world->FindImageSet(imageSetName);
 
-    return 1;
+    return true;
 }
+
 RVA(0x00185880, 0xe)
 i32 CAnimatedMenuItem::GetFrameWidth() {
     CImage* frame = GetCurrentFrame();
@@ -222,34 +225,34 @@ i32 CAnimatedMenuItem::GetFrameHeight() {
 }
 
 RVA(0x001858a0, 0x2b)
-i32 CAnimatedMenuItem::Update(u32 deltaMs) {
-    if (deltaMs >= static_cast<u32>(m_frameTimerMs)) {
+b32 CAnimatedMenuItem::Update(u32 deltaMs) {
+    if (deltaMs >= m_frameTimerMs) {
         m_frameTimerMs = m_framePeriodMs;
         AdvanceFrame();
-        return 1;
+    } else {
+        m_frameTimerMs -= deltaMs;
     }
-    m_frameTimerMs = m_frameTimerMs - deltaMs;
-    return 1;
+    return true;
 }
 
 RVA(0x001858d0, 0x72)
-i32 CAnimatedMenuItem::DrawAt(CRenderBuffer* target, i32 centerX, i32 centerY) {
-
-    if (m_fixedCenter.m_x != UNINIT_FILL) {
+b32 CAnimatedMenuItem::DrawAt(CRenderBuffer* target, i32 centerX, i32 centerY) {
+    if (HasFixedCenter()) {
         centerX = m_fixedCenter.m_x;
         centerY = m_fixedCenter.m_y;
     }
     CImage* frame = GetCurrentFrame();
     if (!frame) {
-        return 0;
+        return false;
     }
     frame->RenderFrame(target, centerX, centerY, 0);
-    m_hitLeft = centerX - frame->GetAnchorX();
-    m_hitRight = centerX + frame->GetAnchorX();
-    m_hitTop = centerY - frame->GetAnchorY();
-    m_hitBottom = centerY + frame->GetAnchorY();
-    return 1;
+    m_hitRect.left = centerX - frame->GetAnchorX();
+    m_hitRect.right = centerX + frame->GetAnchorX();
+    m_hitRect.top = centerY - frame->GetAnchorY();
+    m_hitRect.bottom = centerY + frame->GetAnchorY();
+    return true;
 }
+
 RVA(0x00185950, 0x1b)
 CImageSet* CAnimatedMenuItem::GetStateFrames() {
     switch (m_state) {
@@ -271,25 +274,24 @@ CImage* CAnimatedMenuItem::GetCurrentFrame() {
     }
 
     CImage* frame = imageSet->GetAt(m_frameIndex);
-    if (frame == NULL) {
+    if (!frame) {
         m_frameIndex = imageSet->GetMinIndex();
         frame = imageSet->GetAt(m_frameIndex);
     }
     return frame;
 }
+
 RVA(0x001859c0, 0x4e)
-i32 CAnimatedMenuItem::AdvanceFrame() {
+b32 CAnimatedMenuItem::AdvanceFrame() {
     if (!GetCurrentFrame()) {
-        return 0;
+        return false;
     }
-    m_frameIndex = m_frameIndex + 1;
+    m_frameIndex++;
     if (HAS(m_flags, MENU_ITEM_HOLD_FINAL_ANIMATION_FRAME)) {
         CImageSet* imageSet = GetStateFrames();
-        if (imageSet) {
-            if (m_frameIndex > imageSet->GetMaxIndex()) {
-                m_frameIndex = m_frameIndex - 1;
-                return 1;
-            }
+        if (imageSet && m_frameIndex > imageSet->GetMaxIndex()) {
+            m_frameIndex--;
+            return true;
         }
     }
     return GetCurrentFrame() != NULL;

@@ -3,105 +3,114 @@
 
 #include <rva.h>
 
+#include <Enums.h>
 #include <Ints.h>
 
-class CMenuPage;
-class CMenuItem;
-
 class CGameWorld;
+class CImage;
+class CImageSet;
+class CMenuItem;
+class CMenuPage;
 class CRenderBuffer;
 
-class CImageSet;
-
-class CImage;
+GZ_ENUM_FLAGS_BEGIN(MenuTreeFlags, i32)
+    MENU_TREE_WRAP = 0x1
+GZ_ENUM_FLAGS_END(MenuTreeFlags, i32)
+GZ_ENUM_FLAGS_OPS(MenuTreeFlags)
 
 class CMenuTree {
 public:
-    void InitializeMembers();
+    CMenuTree() {
+        InitializeMembers();
+    }
+    RVA(0x000a0360, 0x64)
+    ~CMenuTree() {
+        Reset();
+    }
 
-    i32 Configure(
+    RVA(0x000a0280, 0x2b)
+    void InitializeMembers() {
+        m_world = NULL;
+        m_windowHandle = NULL;
+        m_activePage = NULL;
+        m_leftCursorFrames = NULL;
+        m_rightCursorFrames = NULL;
+        m_leftCursorFrame = NULL;
+        m_rightCursorFrame = NULL;
+        m_focusSoundKey.Empty();
+        m_activationSoundKey.Empty();
+    }
+
+    b32 Configure(
         CGameWorld* world,
         HWND windowHandle,
         RECT* bounds,
         i32 headerGap,
         i32 rowSpacing,
-        i32 wrapFlags
+        GZ_ENUM_PARAM(MenuTreeFlags, i32) flags
     );
     void Reset();
     void ClearPages();
 
     CMenuPage* FindPage(const char* pageKey);
-    CMenuTree() {
-        InitializeMembers();
+    b32 AddPage(CMenuPage* page);
+    b32 SetActivePage(CMenuPage* page);
+    b32 SetActivePageByKey(const char* pageKey);
+    b32 ConfigureLeftCursorAnimation(const char* imageSetKey, u32 framePeriodMs, i32 offsetX);
+    b32 ConfigureRightCursorAnimation(const char* imageSetKey, u32 framePeriodMs, i32 offsetX);
+    b32 ConfigureCursorAnimations(const char* imageSetKey, u32 framePeriodMs, i32 offsetX) {
+        if (!ConfigureLeftCursorAnimation(imageSetKey, framePeriodMs, offsetX)) {
+            return false;
+        }
+        return ConfigureRightCursorAnimation(imageSetKey, framePeriodMs, offsetX);
     }
-    ~CMenuTree();
-    i32 AddPage(CMenuPage* page);
-    i32 SetActivePage(CMenuPage* page);
-    i32 SetActivePageByKey(const char* pageKey);
-    i32 ConfigureLeftCursorAnimation(const char* imageSetKey, i32 framePeriodMs, i32 offsetX);
-    i32 ConfigureRightCursorAnimation(const char* imageSetKey, i32 framePeriodMs, i32 offsetX);
-    i32 UpdateCursorAnimations(i32 deltaMs);
-    i32 DrawFocusCursors(
-        CRenderBuffer* target,
-        CMenuItem* item,
-        i32 defaultCenterX,
-        i32 defaultCenterY
-    );
-    i32 PlayFocusSound();
-    i32 PlayActivationSound();
-    i32 FocusItemAt(i32 screenX, i32 screenY);
-    i32 ClickAt(i32 screenX, i32 screenY);
-    i32 MoveFocusUpFollowingLinks();
-    i32 MoveFocusDownFollowingLinks();
-    i32 MoveFocusLeftFollowingLinks();
-    i32 MoveFocusRightFollowingLinks();
+    b32 UpdateCursorAnimations(u32 deltaMs);
+    b32 DrawFocusCursors(CRenderBuffer* target, CMenuItem* item, i32 centerX, i32 centerY);
+    void SetSoundKeys(const char* focusSoundKey, const char* activationSoundKey) {
+        m_focusSoundKey = focusSoundKey;
+        m_activationSoundKey = activationSoundKey;
+    }
+    b32 PlayFocusSound();
+    b32 PlayActivationSound();
+    b32 FocusItemAt(i32 screenX, i32 screenY);
+    b32 ClickAt(i32 screenX, i32 screenY);
+    b32 MoveFocusUpFollowingLinks();
+    b32 MoveFocusDownFollowingLinks();
+    b32 MoveFocusLeftFollowingLinks();
+    b32 MoveFocusRightFollowingLinks();
 
-    i32 Update(u32 deltaMs);
-    i32 DrawActivePage();
-    i32 PresentFrame();
-    i32 MoveFocusDown();
-    i32 MoveFocusUp();
-    i32 ActivateFocusedItem();
-    i32 ReturnToPreviousPage();
-    i32 MoveFocusLeft();
-    i32 MoveFocusRight();
+    b32 Update(u32 deltaMs);
+    b32 DrawActivePage();
+    b32 PresentFrame();
+    b32 MoveFocusDown();
+    b32 MoveFocusUp();
+    b32 ActivateFocusedItem();
+    b32 ReturnToParentPage();
+    b32 MoveFocusLeft();
+    b32 MoveFocusRight();
 
     CGameWorld* m_world;
-
     HWND m_windowHandle;
-
     RECT m_bounds;
     i32 m_headerGap;
     i32 m_rowSpacing;
-
-    i32 m_wrapFlags;
+    MenuTreeFlags m_flags;
     CPtrList m_pages;
     CMenuPage* m_activePage;
     CString m_focusSoundKey;
     CString m_activationSoundKey;
     CImageSet* m_leftCursorFrames;
     CImage* m_leftCursorFrame;
-    i32 m_leftCursorFramePeriodMs;
-    i32 m_leftCursorFrameTimerMs;
+    u32 m_leftCursorFramePeriodMs;
+    u32 m_leftCursorFrameTimerMs;
     i32 m_leftCursorOffsetX;
     i32 m_leftCursorFrameIndex;
     CImageSet* m_rightCursorFrames;
     CImage* m_rightCursorFrame;
-    i32 m_rightCursorFramePeriodMs;
-    i32 m_rightCursorFrameTimerMs;
+    u32 m_rightCursorFramePeriodMs;
+    u32 m_rightCursorFrameTimerMs;
     i32 m_rightCursorOffsetX;
     i32 m_rightCursorFrameIndex;
 };
-
-#define INITIALIZE_MENU_TREE_MEMBERS                                                               \
-    m_world = NULL;                                                                                \
-    m_windowHandle = NULL;                                                                         \
-    m_activePage = NULL;                                                                           \
-    m_leftCursorFrames = NULL;                                                                     \
-    m_rightCursorFrames = NULL;                                                                    \
-    m_leftCursorFrame = NULL;                                                                      \
-    m_rightCursorFrame = NULL;                                                                     \
-    m_focusSoundKey.Empty();                                                                       \
-    m_activationSoundKey.Empty()
 
 #endif // GRUNTZ_MENU_TREE_H

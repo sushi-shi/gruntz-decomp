@@ -9,8 +9,6 @@
 #include <Image/ImageSet.h>
 #include <Ints.h>
 
-GZ_ENUM_FORWARD(MenuItemState);
-
 class CMenuPage;
 
 class CAnimatedMenuItem : public CMenuItem {
@@ -19,7 +17,7 @@ public:
     virtual ~CAnimatedMenuItem() OVERRIDE {
         Cleanup();
     }
-    virtual i32 Init(
+    virtual b32 Init(
         CMenuPage* page,
         const char* name,
         const char* imageSetKey,
@@ -27,47 +25,46 @@ public:
         const char* targetPageKey,
         GZ_ENUM_PARAM(MenuItemFlags, i32) flags
     ) OVERRIDE;
-    RVA(0x00184890, 0x1a)
-    virtual void Reset() OVERRIDE {
-        m_framePeriodMs = 0x64;
-        m_normalFrames = NULL;
-        m_selectedFrames = NULL;
-        m_disabledFrames = NULL;
-        m_frameIndex = 0;
-        m_frameTimerMs = 0;
-    }
+    virtual void Reset() OVERRIDE;
     virtual i32 GetFrameHeight() OVERRIDE;
     virtual i32 GetFrameWidth() OVERRIDE;
     RVA(0x00184780, 0x17)
     virtual void SetState(MenuItemState state) OVERRIDE {
-        i32 framePeriodMs = m_framePeriodMs;
         m_state = state;
         m_frameIndex = 0;
-        m_frameTimerMs = framePeriodMs;
+        m_frameTimerMs = m_framePeriodMs;
     }
-    virtual i32 Update(u32 deltaMs) OVERRIDE;
-    virtual i32 DrawAt(CRenderBuffer* target, i32 centerX, i32 centerY) OVERRIDE;
+    virtual b32 Update(u32 deltaMs) OVERRIDE;
+    virtual b32 DrawAt(CRenderBuffer* target, i32 centerX, i32 centerY) OVERRIDE;
+    RVA(0x001847a0, 0xa)
+    virtual void SetFramePeriod(u32 framePeriodMs) {
+        m_framePeriodMs = framePeriodMs;
+    }
     RVA(0x001847b0, 0x6)
-    virtual i32 UsesStateAnimations() OVERRIDE {
-        return 1;
+    virtual b32 UsesStateAnimations() OVERRIDE {
+        return true;
     }
-    virtual void SetFramePeriod(i32 framePeriodMs);
 
     CImageSet* GetStateFrames();
     CImage* GetCurrentFrame();
-    i32 AdvanceFrame();
+    b32 AdvanceFrame();
 
     CImageSet* m_normalFrames;
     CImageSet* m_selectedFrames;
     CImageSet* m_disabledFrames;
     i32 m_frameIndex;
-    i32 m_frameTimerMs;
-    i32 m_framePeriodMs;
+    u32 m_frameTimerMs;
+    u32 m_framePeriodMs;
 };
 
-RVA(0x001847a0, 0xa)
-inline void CAnimatedMenuItem::SetFramePeriod(i32 framePeriodMs) {
-    m_framePeriodMs = framePeriodMs;
+RVA(0x00184890, 0x1a)
+inline void CAnimatedMenuItem::Reset() {
+    m_framePeriodMs = 100;
+    m_normalFrames = NULL;
+    m_selectedFrames = NULL;
+    m_disabledFrames = NULL;
+    m_frameIndex = 0;
+    m_frameTimerMs = 0;
 }
 
 inline CAnimatedMenuItem::CAnimatedMenuItem() {
@@ -76,7 +73,7 @@ inline CAnimatedMenuItem::CAnimatedMenuItem() {
     m_disabledFrames = NULL;
     m_frameIndex = 0;
     m_frameTimerMs = 0;
-    SetFramePeriod(0x64);
+    SetFramePeriod(100);
 }
 
 #endif // GRUNTZ_ANIMATED_MENU_ITEM_H

@@ -22,31 +22,30 @@
 #include <Image/ImageSet.h>
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>
-#include <Wap32/CoordUnset.h>
 
 #include <stddef.h>
 
 RVA(0x00182ab0, 0x7b)
-i32 CMenuTree::Configure(
+b32 CMenuTree::Configure(
     CGameWorld* world,
     HWND windowHandle,
     RECT* bounds,
     i32 headerGap,
     i32 rowSpacing,
-    i32 wrapFlags
+    GZ_ENUM_PARAM(MenuTreeFlags, i32) flags
 ) {
     if (!world) {
-        return 0;
+        return false;
     }
     m_world = world;
     m_windowHandle = windowHandle;
-    m_wrapFlags = wrapFlags;
+    m_flags = flags;
     m_headerGap = headerGap;
     m_rowSpacing = rowSpacing;
     m_activePage = NULL;
     if (bounds) {
         CopyRect(&m_bounds, bounds);
-        return 1;
+        return true;
     }
     SET_RECT_COMPONENTS(
         m_bounds,
@@ -55,13 +54,13 @@ i32 CMenuTree::Configure(
         world->GetDisplayBuffers()->GetFrontSurface()->GetWidth() - 1,
         world->GetDisplayBuffers()->GetFrontSurface()->GetHeight() - 1
     );
-    return 1;
+    return true;
 }
 
 RVA(0x00182b30, 0x30)
 void CMenuTree::Reset() {
     ClearPages();
-    INITIALIZE_MENU_TREE_MEMBERS;
+    InitializeMembers();
 }
 
 RVA(0x00182b60, 0x3e)
@@ -76,15 +75,15 @@ void CMenuTree::ClearPages() {
 }
 
 RVA(0x00182ba0, 0x35)
-i32 CMenuTree::AddPage(CMenuPage* page) {
+b32 CMenuTree::AddPage(CMenuPage* page) {
     if (!page) {
-        return 0;
+        return false;
     }
     m_pages.AddTail(page);
     if (!m_activePage) {
         SetActivePage(page);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00182be0, 0x8d)
@@ -102,169 +101,188 @@ CMenuPage* CMenuTree::FindPage(const char* pageKey) {
 }
 
 RVA(0x00182c70, 0x38)
-i32 CMenuTree::Update(u32 deltaMs) {
+b32 CMenuTree::Update(u32 deltaMs) {
     if (!m_activePage) {
-        return 0;
+        return false;
     }
     if (!m_activePage->UpdateItems(deltaMs)) {
-        return 0;
+        return false;
     }
-    return UpdateCursorAnimations(static_cast<i32>(deltaMs)) != 0;
+    if (!UpdateCursorAnimations(deltaMs)) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x00182cb0, 0x26)
-i32 CMenuTree::DrawActivePage() {
+b32 CMenuTree::DrawActivePage() {
     if (!m_activePage) {
-        return 0;
+        return false;
     }
     CRenderBuffer* backBuffer = m_world->GetDisplayBuffers()->GetBackBuffer();
     if (!backBuffer) {
-        return 0;
+        return false;
     }
-    return m_activePage->Draw(backBuffer) != 0;
+    if (!m_activePage->Draw(backBuffer)) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x00182ce0, 0x36)
-i32 CMenuTree::PresentFrame() {
-    CDisplayBuffers* drawTarget = m_world->GetDisplayBuffers();
-    FlipFrontAndRestoreOverlay(drawTarget);
-    return 1;
+b32 CMenuTree::PresentFrame() {
+    FlipFrontAndRestoreOverlay(m_world->GetDisplayBuffers());
+    return true;
 }
 
 RVA(0x00182d20, 0x16)
-i32 CMenuTree::MoveFocusUp() {
+b32 CMenuTree::MoveFocusUp() {
     if (!m_activePage) {
-        return 0;
+        return false;
     }
-    return m_activePage->MoveFocusUpSequential() != 0;
+    if (!m_activePage->MoveFocusUp()) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x00182d40, 0x16)
-i32 CMenuTree::MoveFocusDown() {
+b32 CMenuTree::MoveFocusDown() {
     if (!m_activePage) {
-        return 0;
+        return false;
     }
-    return m_activePage->MoveFocusDownSequential() != 0;
+    if (!m_activePage->MoveFocusDown()) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x00182d60, 0x16)
-i32 CMenuTree::ActivateFocusedItem() {
+b32 CMenuTree::ActivateFocusedItem() {
     if (!m_activePage) {
-        return 0;
+        return false;
     }
-    return m_activePage->ActivateFocusedItem() != 0;
+    if (!m_activePage->ActivateFocusedItem()) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x00182d80, 0x18)
-i32 CMenuTree::ReturnToPreviousPage() {
+b32 CMenuTree::ReturnToParentPage() {
     if (!m_activePage) {
-        return 0;
+        return false;
     }
-    return m_activePage->ReturnToParentPage(1) != 0;
+    if (!m_activePage->ReturnToParentPage(true)) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x00182da0, 0x2a)
-i32 CMenuTree::SetActivePage(CMenuPage* page) {
+b32 CMenuTree::SetActivePage(CMenuPage* page) {
     if (!page) {
-        return 0;
+        return false;
     }
     m_activePage = page;
     page->PrepareForActivation();
     m_activePage->FocusInitialItem();
-    return 1;
+    return true;
 }
 
 RVA(0x00182dd0, 0x19)
-i32 CMenuTree::SetActivePageByKey(const char* pageKey) {
+b32 CMenuTree::SetActivePageByKey(const char* pageKey) {
     return SetActivePage(FindPage(pageKey));
 }
 
 RVA(0x00182df0, 0x69)
-i32 CMenuTree::ConfigureLeftCursorAnimation(
+b32 CMenuTree::ConfigureLeftCursorAnimation(
     const char* imageSetKey,
-    i32 framePeriodMs,
+    u32 framePeriodMs,
     i32 offsetX
 ) {
     if (!m_world) {
-        return 0;
+        return false;
     }
-    CImageSet* imageSet = m_world->FindImageSet(imageSetKey);
-    m_leftCursorFrames = imageSet;
-    if (!imageSet) {
-        return 0;
+    m_leftCursorFrames = m_world->FindImageSet(imageSetKey);
+    if (!m_leftCursorFrames) {
+        return false;
     }
-    m_leftCursorFrame = IMAGE_SET_FRAME_AT_UNCHECKED(imageSet, imageSet->GetMinIndex());
-    m_leftCursorFrameIndex = imageSet->GetMinIndex();
+    m_leftCursorFrame =
+        IMAGE_SET_FRAME_AT_UNCHECKED(m_leftCursorFrames, m_leftCursorFrames->GetMinIndex());
+    m_leftCursorFrameIndex = m_leftCursorFrames->GetMinIndex();
     m_leftCursorFramePeriodMs = framePeriodMs;
     m_leftCursorFrameTimerMs = framePeriodMs;
     m_leftCursorOffsetX = offsetX;
-    return 1;
+    return true;
 }
 
 RVA(0x00182e60, 0x69)
-i32 CMenuTree::ConfigureRightCursorAnimation(
+b32 CMenuTree::ConfigureRightCursorAnimation(
     const char* imageSetKey,
-    i32 framePeriodMs,
+    u32 framePeriodMs,
     i32 offsetX
 ) {
     if (!m_world) {
-        return 0;
+        return false;
     }
-    CImageSet* imageSet = m_world->FindImageSet(imageSetKey);
-    m_rightCursorFrames = imageSet;
-    if (!imageSet) {
-        return 0;
+    m_rightCursorFrames = m_world->FindImageSet(imageSetKey);
+    if (!m_rightCursorFrames) {
+        return false;
     }
-    m_rightCursorFrame = IMAGE_SET_FRAME_AT_UNCHECKED(imageSet, imageSet->GetMinIndex());
-    m_rightCursorFrameIndex = imageSet->GetMinIndex();
+    m_rightCursorFrame =
+        IMAGE_SET_FRAME_AT_UNCHECKED(m_rightCursorFrames, m_rightCursorFrames->GetMinIndex());
+    m_rightCursorFrameIndex = m_rightCursorFrames->GetMinIndex();
     m_rightCursorFramePeriodMs = framePeriodMs;
     m_rightCursorFrameTimerMs = framePeriodMs;
     m_rightCursorOffsetX = offsetX;
-    return 1;
+    return true;
 }
 
 RVA(0x00182ed0, 0xbc)
-i32 CMenuTree::UpdateCursorAnimations(i32 deltaMs) {
-    CImageSet* leftFrames = m_leftCursorFrames;
-    if (leftFrames) {
-        if (static_cast<u32>(m_leftCursorFrameTimerMs) > static_cast<u32>(deltaMs)) {
+b32 CMenuTree::UpdateCursorAnimations(u32 deltaMs) {
+    if (m_leftCursorFrames) {
+        if (m_leftCursorFrameTimerMs > deltaMs) {
             m_leftCursorFrameTimerMs -= deltaMs;
         } else {
             m_leftCursorFrameTimerMs = m_leftCursorFramePeriodMs;
-            CImage* frame = leftFrames->GetAt(++m_leftCursorFrameIndex);
-            m_leftCursorFrame = frame;
-            if (frame == NULL) {
-                m_leftCursorFrame =
-                    IMAGE_SET_FRAME_AT_UNCHECKED(leftFrames, leftFrames->GetMinIndex());
-                m_leftCursorFrameIndex = leftFrames->GetMinIndex();
+            m_leftCursorFrameIndex++;
+            m_leftCursorFrame = m_leftCursorFrames->GetAt(m_leftCursorFrameIndex);
+            if (!m_leftCursorFrame) {
+                m_leftCursorFrame = IMAGE_SET_FRAME_AT_UNCHECKED(
+                    m_leftCursorFrames,
+                    m_leftCursorFrames->GetMinIndex()
+                );
+                m_leftCursorFrameIndex = m_leftCursorFrames->GetMinIndex();
             }
         }
     }
-    CImageSet* rightFrames = m_rightCursorFrames;
-    if (rightFrames) {
-        if (static_cast<u32>(m_rightCursorFrameTimerMs) > static_cast<u32>(deltaMs)) {
+    if (m_rightCursorFrames) {
+        if (m_rightCursorFrameTimerMs > deltaMs) {
             m_rightCursorFrameTimerMs -= deltaMs;
-            return 1;
-        }
-        m_rightCursorFrameTimerMs = m_rightCursorFramePeriodMs;
-        CImage* frame = rightFrames->GetAt(++m_rightCursorFrameIndex);
-        m_rightCursorFrame = frame;
-        if (frame == NULL) {
-            m_rightCursorFrame =
-                IMAGE_SET_FRAME_AT_UNCHECKED(rightFrames, rightFrames->GetMinIndex());
-            m_rightCursorFrameIndex = rightFrames->GetMinIndex();
+        } else {
+            m_rightCursorFrameTimerMs = m_rightCursorFramePeriodMs;
+            m_rightCursorFrameIndex++;
+            m_rightCursorFrame = m_rightCursorFrames->GetAt(m_rightCursorFrameIndex);
+            if (!m_rightCursorFrame) {
+                m_rightCursorFrame = IMAGE_SET_FRAME_AT_UNCHECKED(
+                    m_rightCursorFrames,
+                    m_rightCursorFrames->GetMinIndex()
+                );
+                m_rightCursorFrameIndex = m_rightCursorFrames->GetMinIndex();
+            }
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00182f90, 0x92)
-i32 CMenuTree::DrawFocusCursors(CRenderBuffer* target, CMenuItem* item, i32 centerX, i32 centerY) {
+b32 CMenuTree::DrawFocusCursors(CRenderBuffer* target, CMenuItem* item, i32 centerX, i32 centerY) {
     if (!item) {
-        return 0;
+        return false;
     }
-    if (item->m_fixedCenter.m_x != UNINIT_FILL) {
-        Coord fixedCenter = item->m_fixedCenter;
+    if (item->HasFixedCenter()) {
+        Coord fixedCenter = item->GetFixedCenter();
         centerX = fixedCenter.m_x;
         centerY = fixedCenter.m_y;
     }
@@ -273,95 +291,114 @@ i32 CMenuTree::DrawFocusCursors(CRenderBuffer* target, CMenuItem* item, i32 cent
         m_leftCursorFrame->RenderFrame(target, cursorX, centerY, 0);
     }
     if (m_rightCursorFrame) {
-        i32 cursorX = item->GetFrameWidth() / 2 + m_rightCursorOffsetX + centerX;
+        i32 cursorX = centerX + item->GetFrameWidth() / 2 + m_rightCursorOffsetX;
         m_rightCursorFrame->RenderFrame(target, cursorX, centerY, 0);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00183030, 0x7b)
-i32 CMenuTree::PlayFocusSound() {
+b32 CMenuTree::PlayFocusSound() {
     if (m_focusSoundKey.IsEmpty()) {
-        return 0;
+        return false;
     }
     return PlayRegistryCueIfElapsed(m_world->SoundRegistry(), m_focusSoundKey);
 }
 
 RVA(0x001830b0, 0x7b)
-i32 CMenuTree::PlayActivationSound() {
+b32 CMenuTree::PlayActivationSound() {
     if (m_activationSoundKey.IsEmpty()) {
-        return 0;
+        return false;
     }
     return PlayRegistryCueIfElapsed(m_world->SoundRegistry(), m_activationSoundKey);
 }
 
 RVA(0x00183130, 0x16)
-i32 CMenuTree::MoveFocusLeft() {
+b32 CMenuTree::MoveFocusLeft() {
     if (!m_activePage) {
-        return 0;
+        return false;
     }
-    return m_activePage->MoveFocusLeftColumn() != 0;
+    if (!m_activePage->MoveFocusLeft()) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x00183150, 0x16)
-i32 CMenuTree::MoveFocusRight() {
+b32 CMenuTree::MoveFocusRight() {
     if (!m_activePage) {
-        return 0;
+        return false;
     }
-    return m_activePage->MoveFocusRightColumn() != 0;
+    if (!m_activePage->MoveFocusRight()) {
+        return false;
+    }
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00183170, 0x24)
-i32 CMenuTree::FocusItemAt(i32 screenX, i32 screenY) {
+b32 CMenuTree::FocusItemAt(i32 screenX, i32 screenY) {
     if (!m_activePage) {
-        return 0;
+        return false;
     }
-    return m_activePage->FocusItemAt(screenX, screenY) != 0;
+    if (!m_activePage->FocusItemAt(screenX, screenY)) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x001831a0, 0x24)
-i32 CMenuTree::ClickAt(i32 screenX, i32 screenY) {
-    CMenuPage* page = m_activePage;
-    if (!page) {
-        return 0;
+b32 CMenuTree::ClickAt(i32 screenX, i32 screenY) {
+    if (!m_activePage) {
+        return false;
     }
-    return page->ClickAt(screenX, screenY) != 0;
+    if (!m_activePage->ClickAt(screenX, screenY)) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x001831d0, 0x16)
-i32 CMenuTree::MoveFocusLeftFollowingLinks() {
-    CMenuPage* page = m_activePage;
-    if (!page) {
-        return 0;
+b32 CMenuTree::MoveFocusLeftFollowingLinks() {
+    if (!m_activePage) {
+        return false;
     }
-    return page->MoveFocusLeft() != 0;
+    if (!m_activePage->MoveFocusLeftFollowingLinks()) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x001831f0, 0x16)
-i32 CMenuTree::MoveFocusRightFollowingLinks() {
-    CMenuPage* page = m_activePage;
-    if (!page) {
-        return 0;
+b32 CMenuTree::MoveFocusRightFollowingLinks() {
+    if (!m_activePage) {
+        return false;
     }
-    return page->MoveFocusRight() != 0;
+    if (!m_activePage->MoveFocusRightFollowingLinks()) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x00183210, 0x16)
-i32 CMenuTree::MoveFocusUpFollowingLinks() {
-    CMenuPage* page = m_activePage;
-    if (!page) {
-        return 0;
+b32 CMenuTree::MoveFocusUpFollowingLinks() {
+    if (!m_activePage) {
+        return false;
     }
-    return page->MoveFocusUp() != 0;
+    if (!m_activePage->MoveFocusUpFollowingLinks()) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x00183230, 0x16)
-i32 CMenuTree::MoveFocusDownFollowingLinks() {
-    CMenuPage* page = m_activePage;
-    if (!page) {
-        return 0;
+b32 CMenuTree::MoveFocusDownFollowingLinks() {
+    if (!m_activePage) {
+        return false;
     }
-    return page->MoveFocusDown() != 0;
+    if (!m_activePage->MoveFocusDownFollowingLinks()) {
+        return false;
+    }
+    return true;
 }

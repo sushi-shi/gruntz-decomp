@@ -45,7 +45,7 @@ inline void CMenuState::HandleControllerInput() {
     }
     for (i = 0; i < count; i++) {
         if (devices->m_items[i]->GetPressedButtons() & IDX(INPUT_BUTTON8)) {
-            if (!m_menuTree->ReturnToPreviousPage()) {
+            if (!m_menuTree->ReturnToParentPage()) {
                 PostMessageA(
                     GetGameManager()->GetGameWindow()->GetHwnd(),
                     WM_COMMAND,

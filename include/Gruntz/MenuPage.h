@@ -10,10 +10,9 @@
 #include <Ints.h>
 
 class CGameWorld;
-class CRenderBuffer;
 class CImageSet;
 class CMenuTree;
-class CAnimatedMenuItem;
+class CRenderBuffer;
 
 GZ_ENUM_FLAGS_BEGIN(MenuPageFlags, i32)
     MENU_PAGE_FLAGS_NONE = 0,
@@ -27,20 +26,23 @@ GZ_ENUM_FLAGS_OPS(MenuPageFlags)
 class CMenuPage {
 public:
     CMenuPage() {
+        InitializeMembers();
+    }
+    RVA(0x00183250, 0x71)
+    ~CMenuPage() {
+        Reset();
+    }
+
+    void InitializeMembers() {
         m_world = NULL;
         m_menuTree = NULL;
         m_headerFrames = NULL;
         m_focusedItem = NULL;
         m_flags = MENU_PAGE_FLAGS_NONE;
     }
-
-    RVA(0x00183250, 0x71)
-    ~CMenuPage() {
-        Reset();
-    }
     CString GetPageKey();
 
-    i32 Configure(
+    b32 Configure(
         CMenuTree* menuTree,
         const char* pageKey,
         const char* headerImageSetKey,
@@ -49,8 +51,8 @@ public:
     );
     void Reset();
     void ClearItems();
-    i32 ResolveHeaderFrames(const char* imageSetKey);
-    i32 AppendItem(CMenuItem* item);
+    b32 ResolveHeaderFrames(const char* imageSetKey);
+    b32 AppendItem(CMenuItem* item);
 
     CMenuItem* AddItem(
         const char* name,
@@ -69,21 +71,21 @@ public:
         const char* targetPageKey,
         GZ_ENUM_PARAM(MenuItemFlags, i32) flags
     );
-    i32 PrepareForActivation();
-    i32 FocusInitialItem();
-    i32 SetFocusedItem(CMenuItem* item, i32 playFocusSound);
-    i32 UpdateItems(u32 deltaMs);
-    i32 Draw(CRenderBuffer* target);
-    i32 MoveFocusUpSequential();
-    i32 MoveFocusDownSequential();
-    i32 ActivateFocusedItem();
-    i32 FocusItemAt(i32 screenX, i32 screenY);
-    i32 ClickAt(i32 screenX, i32 screenY);
+    b32 PrepareForActivation();
+    b32 FocusInitialItem();
+    b32 SetFocusedItem(CMenuItem* item, b32 playFocusSound);
+    b32 UpdateItems(u32 deltaMs);
+    b32 Draw(CRenderBuffer* target);
+    b32 MoveFocusUp();
+    b32 MoveFocusDown();
+    b32 ActivateFocusedItem();
+    b32 FocusItemAt(i32 screenX, i32 screenY);
+    b32 ClickAt(i32 screenX, i32 screenY);
     CMenuItem* HitTest(i32 screenX, i32 screenY);
     CMenuItem* FindItemByName(const char* name);
-    i32 MoveFocusUp();
-    i32 MoveFocusDown();
-    i32 DrawMultiColumn(CRenderBuffer* target);
+    b32 MoveFocusUpFollowingLinks();
+    b32 MoveFocusDownFollowingLinks();
+    b32 DrawMultiColumn(CRenderBuffer* target);
 
     CAnimatedMenuItem* AddAnimatedItem(
         const char* name,
@@ -91,7 +93,7 @@ public:
         i32 commandId,
         const char* targetPageKey,
         GZ_ENUM_PARAM(MenuItemFlags, i32) flags,
-        i32 framePeriodMs
+        u32 framePeriodMs
     );
 
     CAnimatedMenuItem* AddAnimatedItem(
@@ -102,14 +104,21 @@ public:
         i32 secondaryCommandId,
         const char* targetPageKey,
         GZ_ENUM_PARAM(MenuItemFlags, i32) flags,
-        i32 framePeriodMs
+        u32 framePeriodMs
     );
-    i32 ReturnToParentPage(i32 playActivationSound);
-    i32 CanWrap();
-    i32 MoveFocusRightColumn();
-    i32 MoveFocusLeftColumn();
-    i32 MoveFocusLeft();
-    i32 MoveFocusRight();
+    b32 ReturnToParentPage(b32 playActivationSound);
+    b32 CanWrap();
+    b32 MoveFocusRight();
+    b32 MoveFocusLeft();
+    b32 MoveFocusLeftFollowingLinks();
+    b32 MoveFocusRightFollowingLinks();
+
+    CMenuItem* NextItem(POSITION& position) {
+        return static_cast<CMenuItem*>(m_items.GetNext(position));
+    }
+    CMenuItem* PrevItem(POSITION& position) {
+        return static_cast<CMenuItem*>(m_items.GetPrev(position));
+    }
 
     CGameWorld* m_world;
     CMenuTree* m_menuTree;
@@ -118,15 +127,8 @@ public:
     CString m_initialFocusItemName;
     CPtrList m_items;
 
-    CMenuItem* NextItem(POSITION& position) {
-        return static_cast<CMenuItem*>(m_items.GetNext(position));
-    }
-    CMenuItem* PrevItem(POSITION& position) {
-        return static_cast<CMenuItem*>(m_items.GetPrev(position));
-    }
     MenuPageFlags m_flags;
     RECT m_bounds;
-
     i32 m_headerGap;
     i32 m_rowSpacing;
     i32 m_columnWidth;
@@ -135,17 +137,7 @@ public:
     i32 m_contentOffsetX;
     i32 m_contentOffsetY;
     CImageSet* m_headerFrames;
-
     CMenuItem* m_focusedItem;
 };
-
-#define RESOLVE_MENU_HEADER_FRAMES(imageSetKey, imageSet)                                          \
-    CImageSet* imageSet = m_world->FindImageSet(imageSetKey);                                      \
-    m_headerFrames = imageSet;                                                                     \
-    return imageSet != NULL
-
-inline b32 CMenuItem::IsSelectable() {
-    return m_state == MENUSTATE_NORMAL || m_state == MENUSTATE_SELECTED;
-}
 
 #endif // GRUNTZ_MENUPAGE_H

@@ -70,87 +70,78 @@ CMenuState::~CMenuState() {
 }
 
 RVA(0x0009fe50, 0x343)
-i32 CMenuState::LoadGameAssetNamespaces(
+b32 CMenuState::LoadGameAssetNamespaces(
     CGruntzMgr* gameManager,
     i32 levelIndex,
     i32 previousStateId
 ) {
     if (previousStateId == 0) {
-        return 0;
+        return false;
     }
 
     if (!CState::LoadGameAssetNamespaces(gameManager, levelIndex, previousStateId)) {
-        return 0;
+        return false;
     }
     m_mgr->EnsureStandardVideoMode(false);
-    m_stateResources = m_resourceArchive->GetDirFromPath("STATEZ_MENU");
+    m_stateResources = ResourceArchive()->GetDirFromPath("STATEZ_MENU");
     if (m_stateResources == NULL) {
-        return 0;
+        return false;
     }
 
-    if (!m_world->GetImageRegistry()->HasWithPrefix("MENU")) {
+    if (!World()->GetImageRegistry()->HasWithPrefix("MENU")) {
         CRezDir* imageResources = StateResources()->GetDirFromPath("IMAGEZ");
         if (imageResources == NULL) {
-            return 0;
+            return false;
         }
         g_resourceInstallActive = true;
-        m_world->GetImageRegistry()->LoadImageSetsFromTree(imageResources, "MENU", "_");
+        World()->GetImageRegistry()->LoadImageSetsFromTree(imageResources, "MENU", "_");
         g_resourceInstallActive = false;
     }
 
-    if (!m_world->SoundRegistry()->HasWithPrefix("MENU")) {
+    if (!World()->SoundRegistry()->HasWithPrefix("MENU")) {
         CRezDir* soundResources = StateResources()->GetDirFromPath("SOUNDZ");
         if (soundResources == NULL) {
-            return 0;
+            return false;
         }
-        m_world->SoundRegistry()->LoadFromTree(static_cast<CRezDir*>(soundResources), "MENU", "_");
+        World()->SoundRegistry()->LoadFromTree(soundResources, "MENU", "_");
     }
 
-    if (!m_world->GetDisplayBuffers()->HasOverlay()) {
-        if (!m_world->GetDisplayBuffers()->CreateOverlay(0, 0x30000)) {
-            return 0;
+    if (!World()->GetDisplayBuffers()->HasOverlay()) {
+        if (!World()->GetDisplayBuffers()->CreateOverlay(0, 0x30000)) {
+            return false;
         }
     }
 
     RECT menuBounds;
-    SET_RECT_COMPONENTS(menuBounds, 0, 8, 0x27f, 0x1df);
+    SET_RECT_COMPONENTS(menuBounds, 0, 8, 639, 479);
     m_menuTree = new CMenuTree;
-    if (!m_menuTree
-             ->Configure(m_world, m_mgr->GetGameWindow()->GetHwnd(), &menuBounds, 0x14, 0xa, 1)) {
-        return 0;
+    if (!m_menuTree->Configure(
+            World(),
+            GetGameManager()->GetGameWindow()->GetHwnd(),
+            &menuBounds,
+            20,
+            10,
+            MENU_TREE_WRAP
+        )) {
+        return false;
     }
 
-    CMenuTree* menuTree = m_menuTree;
-    if (menuTree->ConfigureLeftCursorAnimation("MENU_CURSOR", 0x64, 0x20)) {
-        menuTree->ConfigureRightCursorAnimation("MENU_CURSOR", 0x64, 0x20);
-    }
-    menuTree = m_menuTree;
-    menuTree->m_focusSoundKey = "MENU_SELECT";
-    menuTree->m_activationSoundKey = "MENU_ACTIVATE";
+    m_menuTree->ConfigureCursorAnimations("MENU_CURSOR", 100, 32);
+    m_menuTree->SetSoundKeys("MENU_SELECT", "MENU_ACTIVATE");
 
-    {
-        SoundCue* activationCue = m_world->SoundRegistry()->FindCue("MENU_ACTIVATE");
-        if (activationCue != NULL) {
-            activationCue = m_world->SoundRegistry()->FindCue("MENU_ACTIVATE");
-            m_activateCueDurationMs = activationCue->GetSound()->GetDurationMs();
-        } else {
-            m_activateCueDurationMs = 0;
-        }
+    if (World()->SoundRegistry()->FindCue("MENU_ACTIVATE")) {
+        SoundCue* activationCue = World()->SoundRegistry()->FindCue("MENU_ACTIVATE");
+        m_activateCueDurationMs = activationCue->GetSound()->GetDurationMs();
+    } else {
+        m_activateCueDurationMs = 0;
     }
 
     if (!BuildMainMenuTree(m_menuTree, previousStateId)) {
-        return 0;
+        return false;
     }
 
-    SoundCue* menuMusicCue =
-        (static_cast<SoundCueRegistry*>(g_gameReg->World()->SoundRegistry()))->FindCue("MENU_MENU");
-    m_menuMusicCue = menuMusicCue;
-    return 1;
-}
-
-RVA(0x000a0280, 0x2b)
-void CMenuTree::InitializeMembers() {
-    INITIALIZE_MENU_TREE_MEMBERS;
+    m_menuMusicCue = g_gameReg->World()->SoundRegistry()->FindCue("MENU_MENU");
+    return true;
 }
 
 RVA(0x000a02c0, 0x7d)
@@ -173,11 +164,6 @@ void CMenuState::ReleaseResources() {
         m_menuTree = NULL;
     }
     CState::ReleaseResources();
-}
-
-RVA(0x000a0360, 0x64)
-CMenuTree::~CMenuTree() {
-    Reset();
 }
 
 RVA(0x000a03f0, 0x14b)
@@ -376,7 +362,7 @@ i32 CMenuState::OnKeyDown(i32 key, i32 unused) {
     } else if (key == VK_RETURN || key == VK_SPACE) {
         m_menuTree->ActivateFocusedItem();
     } else if (key == VK_ESCAPE) {
-        if (m_menuTree->ReturnToPreviousPage() == 0) {
+        if (m_menuTree->ReturnToParentPage() == 0) {
             m_activateCueDurationMs = 0;
             PostMessageA(
                 GetGameManager()->GetGameWindow()->GetHwnd(),
