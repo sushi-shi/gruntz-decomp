@@ -47,4 +47,16 @@ inline void CGruntzMapMgr::Reset() {
     CMapMgr::Reset();
 }
 
+RVA(0x00085d10, 0xa7)
+inline CGruntzMapMgr::~CGruntzMapMgr() {
+    for (i32 i = 0; i < m_arr.GetSize(); i++) {
+        Coord* elem = static_cast<Coord*>(m_arr.GetAt(i));
+        if (elem != NULL) {
+            g_coordPool.Push(elem);
+        }
+    }
+    m_arr.RemoveAll();
+    CMapMgr::Reset();
+}
+
 #endif // GRUNTZ_CGRUNTZMAPMGR_H
