@@ -5,6 +5,7 @@
 
 #include <ButeMgr/ButeMgr.h>
 #include <Enums.h>
+#include <Gruntz/ActReg.h>
 #include <Gruntz/ClockInterval.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
@@ -25,6 +26,7 @@ public:
     CTeleporter(CGameObject* obj);
 
     virtual void FireActivation(i32 id) OVERRIDE;
+    static CActReg m_stateMap;
 
     void LoadColors();
     i32 ReapplyConfig();

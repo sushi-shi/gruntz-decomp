@@ -264,7 +264,7 @@ i32 CTriggerMgr::HandleToolAnimationCue(
                         puddle->SetBute("B");
                         puddle->m_placed = true;
                         puddle->m_pending = false;
-                        puddle->SwitchAnimationByName(g_puddleSpriteKey, 0);
+                        puddle->SwitchAnimationByName("GRUNTZ_GRUNTPUDDLE_GRUNTPUDDLE2", 0);
                         return 1;
                     }
                     gaugePoints = puddle->m_gaugePoints;

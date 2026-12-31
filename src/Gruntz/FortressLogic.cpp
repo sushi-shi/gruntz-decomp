@@ -47,6 +47,7 @@
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellFlags.h>
+#include <Gruntz/ObjectCoordInline.h>
 #include <Gruntz/Particlez.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/ResolveNodeInline.h>
@@ -61,7 +62,6 @@
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/State.h>
 #include <Gruntz/Teleporter.h>
-#include <Gruntz/TileSnapMacros.h>
 #include <Gruntz/Timer.h>
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TypeKeyColl.h>
@@ -164,23 +164,25 @@ CGruntStartingPoint::CGruntStartingPoint(CGameObject* obj)
     Hide();
 }
 
-RVA_DYNINIT(0x0003e100, 0xa, CActRegPool<CGruntStartingPoint>::s_table)
-RVA_DYNINIT(0x0003e120, 0x15, CActRegPool<CGruntStartingPoint>::s_table)
-RVA_DYNINIT(0x0003e150, 0xe, CActRegPool<CGruntStartingPoint>::s_table)
-RVA_DYNINIT(0x0003e170, 0x1f, CActRegPool<CGruntStartingPoint>::s_table)
-template<> DATA(0x002446d8)
-CActReg CActRegPool<CGruntStartingPoint>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x0003e100, 0xa, CGruntStartingPoint::m_stateMap)
+RVA_DYNINIT(0x0003e120, 0x15, CGruntStartingPoint::m_stateMap)
+RVA_DYNINIT(0x0003e150, 0xe, CGruntStartingPoint::m_stateMap)
+RVA_DYNINIT(0x0003e170, 0x1f, CGruntStartingPoint::m_stateMap)
+DATA(0x002446d8)
+CActReg CGruntStartingPoint::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0003e1a0, 0x102)
-void CGruntStartingPoint::FireActivation(i32 coord) {
-    DispatchRegisteredAct(this, coord);
+void CGruntStartingPoint::FireActivation(i32 id) {
+    if (m_stateMap[id] != NULL) {
+        (this->*m_stateMap[id])();
+    }
 }
 
 RVA(0x0003e300, 0x18d)
 void RegisterGruntStartingPointActions() {
     ACT_NAME_ID(id, "A")
 
-    CActRegPool<CGruntStartingPoint>::s_table[id] =
+    CGruntStartingPoint::m_stateMap[id] =
         static_cast<CActHandler>(&CGruntStartingPoint::Idle);
 }
 
@@ -199,8 +201,8 @@ CGruntCreationPoint::CGruntCreationPoint(CGameObject* obj)
 
     i32 idx;
     if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
-        if (g_gameReg->m_players[m_object->GetSmarts()].IsActive() != false) {
-            idx = IDX(g_gameReg->m_players[m_object->GetSmarts()].GetColor());
+        if (g_gameReg->m_players[m_object->m_smarts].m_active != false) {
+            idx = IDX(g_gameReg->m_players[m_object->m_smarts].m_color);
         } else {
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             // Retail leaves the inactive-player shade index unassigned.
@@ -211,7 +213,7 @@ CGruntCreationPoint::CGruntCreationPoint(CGameObject* obj)
     CShadeTable* sel = g_gameReg->GruntPalettes()->GetShadeTable(idx, 0);
 
     m_object->SetDrawFill(SHADE_PAL_16, sel);
-    SNAP_OBJECT_TO_TILE_CENTER(m_object)
+    CENTER_OBJECT_ON_TILE(m_object);
     SET_ANIMATION_ACT("A");
 }
 
@@ -244,22 +246,24 @@ i32 CGruntCreationPoint::SerializeDispatch(
     return 1;
 }
 
-RVA_DYNINIT(0x0003e8c0, 0xa, CActRegPool<CGruntCreationPoint>::s_table)
-RVA_DYNINIT(0x0003e8e0, 0x15, CActRegPool<CGruntCreationPoint>::s_table)
-RVA_DYNINIT(0x0003e910, 0xe, CActRegPool<CGruntCreationPoint>::s_table)
-RVA_DYNINIT(0x0003e930, 0x1f, CActRegPool<CGruntCreationPoint>::s_table)
-template<> DATA(0x00244700)
-CActReg CActRegPool<CGruntCreationPoint>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x0003e8c0, 0xa, CGruntCreationPoint::m_stateMap)
+RVA_DYNINIT(0x0003e8e0, 0x15, CGruntCreationPoint::m_stateMap)
+RVA_DYNINIT(0x0003e910, 0xe, CGruntCreationPoint::m_stateMap)
+RVA_DYNINIT(0x0003e930, 0x1f, CGruntCreationPoint::m_stateMap)
+DATA(0x00244700)
+CActReg CGruntCreationPoint::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0003e960, 0x102)
-void CGruntCreationPoint::FireActivation(i32 coord) {
-    DispatchRegisteredAct(this, coord);
+void CGruntCreationPoint::FireActivation(i32 id) {
+    if (m_stateMap[id] != NULL) {
+        (this->*m_stateMap[id])();
+    }
 }
 
 RVA(0x0003eac0, 0x18d)
 void CGruntCreationPoint::RegisterActs() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CGruntCreationPoint>::s_table[id] =
+    CGruntCreationPoint::m_stateMap[id] =
         static_cast<i32 (CUserLogic::*)()>(&CGruntCreationPoint::AdvanceAnim);
 }
 
@@ -275,21 +279,20 @@ CExitTrigger::CExitTrigger(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     SET_ANIMATION_ACT("A");
-    SNAP_OBJECT_TO_TILE_CENTER(m_object)
+    CENTER_OBJECT_ON_TILE(m_object);
     CWwdSpriteObject* o = m_object;
     o->SetSortKey(SORTKEY_EXIT_TRIGGER);
     SET_OBJECT_AREA(1)
     SwitchAnimationByName("GAME_CYCLE100", 0);
     m_warlordLogic = NULL;
-    GruntzPlayer* slot = &g_gameReg->m_players[m_object->GetSmarts()];
-    if (slot->IsActive() == false) {
+    GruntzPlayer* slot = &g_gameReg->m_players[m_object->m_smarts];
+    if (slot->m_active == false) {
         m_resolved = false;
         return;
     }
-    i32 focusX = m_object->m_screenX;
-    i32 focusY = m_object->m_screenY;
-    slot->m_focusX = focusX;
-    slot->m_focusY = focusY;
+    Coord focus = ScreenPos(m_object);
+    slot->m_focusX = focus.m_x;
+    slot->m_focusY = focus.m_y;
     CGameObject* e = g_gameReg->World()->ChildGroup()->CreateSprite(
         0,
         m_object->m_screenX,
@@ -299,14 +302,14 @@ CExitTrigger::CExitTrigger(CGameObject* obj)
         WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
     );
     if (e != NULL) {
-        e->SetSmarts(m_object->GetSmarts());
+        e->SetSmarts(m_object->m_smarts);
         e->GetLogicRecord()->Dispatch(e);
 
         m_warlordLogic = static_cast<CWarlord*>(e->GetLogicRecord()->UserLogic());
-        if (m_object->GetSmarts() == g_curPlayer) {
+        if (m_object->m_smarts == g_curPlayer) {
             g_gameReg->GetTriggerMgr()->m_localWarlord = m_warlordLogic;
         }
-        GruntzPlayer* slot2 = &g_gameReg->m_players[m_object->GetSmarts()];
+        GruntzPlayer* slot2 = &g_gameReg->m_players[m_object->m_smarts];
         if (slot2 != NULL) {
             slot2->m_warlordObjectId = e->GetObjectId();
         }
@@ -367,22 +370,24 @@ i32 CExitTrigger::SerializeDispatch(
     return 1;
 }
 
-RVA_DYNINIT(0x0003f1f0, 0xa, CActRegPool<CExitTrigger>::s_table)
-RVA_DYNINIT(0x0003f210, 0x15, CActRegPool<CExitTrigger>::s_table)
-RVA_DYNINIT(0x0003f240, 0xe, CActRegPool<CExitTrigger>::s_table)
-RVA_DYNINIT(0x0003f260, 0x1f, CActRegPool<CExitTrigger>::s_table)
-template<> DATA(0x002445c0)
-CActReg CActRegPool<CExitTrigger>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x0003f1f0, 0xa, CExitTrigger::m_stateMap)
+RVA_DYNINIT(0x0003f210, 0x15, CExitTrigger::m_stateMap)
+RVA_DYNINIT(0x0003f240, 0xe, CExitTrigger::m_stateMap)
+RVA_DYNINIT(0x0003f260, 0x1f, CExitTrigger::m_stateMap)
+DATA(0x002445c0)
+CActReg CExitTrigger::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0003f290, 0x102)
-void CExitTrigger::FireActivation(i32 coord) {
-    DispatchRegisteredAct(this, coord);
+void CExitTrigger::FireActivation(i32 id) {
+    if (m_stateMap[id] != NULL) {
+        (this->*m_stateMap[id])();
+    }
 }
 
 RVA(0x0003f3f0, 0x18d)
 void CExitTrigger::RegisterActs() {
     ACT_NAME_ID(id, "A")
-    (CActRegPool<CExitTrigger>::s_table[id]) =
+    (CExitTrigger::m_stateMap[id]) =
         static_cast<i32 (CUserLogic::*)()>(&CExitTrigger::AdvanceAnim);
 }
 
@@ -538,9 +543,6 @@ i32 CExitTrigger::AdvanceAnim() {
     return 0;
 }
 
-DATA(0x0020c1c0)
-char g_puddleSpriteKey[] = "GRUNTZ_GRUNTPUDDLE_GRUNTPUDDLE2";
-
 RVA(0x0003fc70, 0x1db)
 CWormhole::CWormhole(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
@@ -587,22 +589,24 @@ i32 CWormhole::SerializeDispatch(
     return 1;
 }
 
-RVA_DYNINIT(0x0003ffb0, 0xa, CActRegPool<CWormhole>::s_table)
-RVA_DYNINIT(0x0003ffd0, 0x15, CActRegPool<CWormhole>::s_table)
-RVA_DYNINIT(0x00040000, 0xe, CActRegPool<CWormhole>::s_table)
-RVA_DYNINIT(0x00040020, 0x1f, CActRegPool<CWormhole>::s_table)
-template<> DATA(0x00244660)
-CActReg CActRegPool<CWormhole>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x0003ffb0, 0xa, CWormhole::m_stateMap)
+RVA_DYNINIT(0x0003ffd0, 0x15, CWormhole::m_stateMap)
+RVA_DYNINIT(0x00040000, 0xe, CWormhole::m_stateMap)
+RVA_DYNINIT(0x00040020, 0x1f, CWormhole::m_stateMap)
+DATA(0x00244660)
+CActReg CWormhole::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00040050, 0x102)
-void CWormhole::FireActivation(i32 idx) {
-    DispatchRegisteredAct(this, idx);
+void CWormhole::FireActivation(i32 id) {
+    if (m_stateMap[id] != NULL) {
+        (this->*m_stateMap[id])();
+    }
 }
 
 RVA(0x000401b0, 0x18d)
 void RegisterWormholeLogic() {
     ACT_NAME_ID(idx, "A")
-    CActHandler* dslot = &CActRegPool<CWormhole>::s_table[idx];
+    CActHandler* dslot = &CWormhole::m_stateMap[idx];
     *dslot = static_cast<CActHandler>(&CWormhole::SpawnPartners);
 }
 
@@ -654,30 +658,32 @@ CGruntPuddle::CGruntPuddle(CGameObject* obj)
     SwitchAnimationByName("GRUNTZ_GRUNTPUDDLE_GRUNTPUDDLE1", 0);
     SET_ANIMATION_ACT("A");
     Hide();
-    SNAP_OBJECT_TO_TILE_CENTER(m_object)
+    CENTER_OBJECT_ON_TILE(m_object);
     m_pending = true;
     m_placed = false;
 }
 
-RVA_DYNINIT(0x000406b0, 0xa, CActRegPool<CGruntPuddle>::s_table)
-RVA_DYNINIT(0x000406d0, 0x15, CActRegPool<CGruntPuddle>::s_table)
-RVA_DYNINIT(0x00040700, 0xe, CActRegPool<CGruntPuddle>::s_table)
-RVA_DYNINIT(0x00040720, 0x1f, CActRegPool<CGruntPuddle>::s_table)
-template<> DATA(0x002445e8)
-CActReg CActRegPool<CGruntPuddle>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x000406b0, 0xa, CGruntPuddle::m_stateMap)
+RVA_DYNINIT(0x000406d0, 0x15, CGruntPuddle::m_stateMap)
+RVA_DYNINIT(0x00040700, 0xe, CGruntPuddle::m_stateMap)
+RVA_DYNINIT(0x00040720, 0x1f, CGruntPuddle::m_stateMap)
+DATA(0x002445e8)
+CActReg CGruntPuddle::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00040750, 0x102)
 void CGruntPuddle::FireActivation(i32 id) {
-    DispatchRegisteredAct(this, id);
+    if (m_stateMap[id] != NULL) {
+        (this->*m_stateMap[id])();
+    }
 }
 
 RVA(0x000408b0, 0x2ac)
 void RegisterLogic() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CGruntPuddle>::s_table[id] = static_cast<CActHandler>(&CGruntPuddle::Idle);
+    CGruntPuddle::m_stateMap[id] = static_cast<CActHandler>(&CGruntPuddle::Idle);
 
     ACT_NAME_ID(id2, "B")
-    CActRegPool<CGruntPuddle>::s_table[id2] = static_cast<CActHandler>(&CGruntPuddle::Remove);
+    CGruntPuddle::m_stateMap[id2] = static_cast<CActHandler>(&CGruntPuddle::Remove);
 }
 
 RVA(0x00040c10, 0x3)
@@ -701,7 +707,7 @@ i32 CGruntPuddle::Place(i32 playerIndex, i32 colorIndex, b32 animatePlacement, i
     if (animatePlacement == false) {
         m_placed = true;
         m_pending = false;
-        SwitchAnimationByName(g_puddleSpriteKey, 0);
+        SwitchAnimationByName("GRUNTZ_GRUNTPUDDLE_GRUNTPUDDLE2", 0);
     }
     return 1;
 }
@@ -731,7 +737,7 @@ i32 CGruntPuddle::Remove() {
     CWwdSpriteObject* o = m_wwdObject;
     if (o->GetAnimationCursor().IsComplete()) {
         if (m_placed == false) {
-            SwitchAnimationByName(g_puddleSpriteKey, 0);
+            SwitchAnimationByName("GRUNTZ_GRUNTPUDDLE_GRUNTPUDDLE2", 0);
             m_placed = true;
             m_pending = false;
         } else {
@@ -787,7 +793,7 @@ CTeleporter::CTeleporter(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
     CWwdSpriteObject* o = m_object;
     o->SetSortKey(SORTKEY_TELEPORT);
-    SNAP_OBJECT_TO_TILE_CENTER(m_object)
+    CENTER_OBJECT_ON_TILE(m_object);
     LoadColors();
     ReapplyConfig();
 }
@@ -854,25 +860,27 @@ i32 CTeleporter::SerializeDispatch(
     return 1;
 }
 
-RVA_DYNINIT(0x00041480, 0xa, CActRegPool<CTeleporter>::s_table)
-RVA_DYNINIT(0x000414a0, 0x15, CActRegPool<CTeleporter>::s_table)
-RVA_DYNINIT(0x000414d0, 0xe, CActRegPool<CTeleporter>::s_table)
-RVA_DYNINIT(0x000414f0, 0x1f, CActRegPool<CTeleporter>::s_table)
-template<> DATA(0x002446b0)
-CActReg CActRegPool<CTeleporter>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x00041480, 0xa, CTeleporter::m_stateMap)
+RVA_DYNINIT(0x000414a0, 0x15, CTeleporter::m_stateMap)
+RVA_DYNINIT(0x000414d0, 0xe, CTeleporter::m_stateMap)
+RVA_DYNINIT(0x000414f0, 0x1f, CTeleporter::m_stateMap)
+DATA(0x002446b0)
+CActReg CTeleporter::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00041520, 0x102)
-void CTeleporter::FireActivation(i32 coord) {
-    DispatchRegisteredAct(this, coord);
+void CTeleporter::FireActivation(i32 id) {
+    if (m_stateMap[id] != NULL) {
+        (this->*m_stateMap[id])();
+    }
 }
 
 RVA(0x00041680, 0x2ac)
 void CTeleporter_RegisterActs() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CTeleporter>::s_table[id] = static_cast<CActHandler>(&CTeleporter::Begin);
+    CTeleporter::m_stateMap[id] = static_cast<CActHandler>(&CTeleporter::Begin);
 
     ACT_NAME_ID(id2, "B")
-    CActRegPool<CTeleporter>::s_table[id2] = static_cast<CActHandler>(&CTeleporter::Update);
+    CTeleporter::m_stateMap[id2] = static_cast<CActHandler>(&CTeleporter::Update);
 }
 
 RVA(0x000419e0, 0x81)
@@ -990,7 +998,7 @@ CSecretTeleporterTrigger::CSecretTeleporterTrigger(CGameObject* obj)
     if (g_gameReg->GetEasyMode() != false && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
     } else {
-        SNAP_OBJECT_TO_TILE_CENTER(m_object)
+        CENTER_OBJECT_ON_TILE(m_object);
         CWwdSpriteObject* o = m_object;
         o->SetSortKey(0);
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
@@ -1000,22 +1008,24 @@ CSecretTeleporterTrigger::CSecretTeleporterTrigger(CGameObject* obj)
     }
 }
 
-RVA_DYNINIT(0x000420b0, 0xa, CActRegPool<CSecretTeleporterTrigger>::s_table)
-RVA_DYNINIT(0x000420d0, 0x15, CActRegPool<CSecretTeleporterTrigger>::s_table)
-RVA_DYNINIT(0x00042100, 0xe, CActRegPool<CSecretTeleporterTrigger>::s_table)
-RVA_DYNINIT(0x00042120, 0x1f, CActRegPool<CSecretTeleporterTrigger>::s_table)
-template<> DATA(0x00244688)
-CActReg CActRegPool<CSecretTeleporterTrigger>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x000420b0, 0xa, CSecretTeleporterTrigger::m_stateMap)
+RVA_DYNINIT(0x000420d0, 0x15, CSecretTeleporterTrigger::m_stateMap)
+RVA_DYNINIT(0x00042100, 0xe, CSecretTeleporterTrigger::m_stateMap)
+RVA_DYNINIT(0x00042120, 0x1f, CSecretTeleporterTrigger::m_stateMap)
+DATA(0x00244688)
+CActReg CSecretTeleporterTrigger::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00042150, 0x102)
-void CSecretTeleporterTrigger::FireActivation(i32 coord) {
-    DispatchRegisteredAct(this, coord);
+void CSecretTeleporterTrigger::FireActivation(i32 id) {
+    if (m_stateMap[id] != NULL) {
+        (this->*m_stateMap[id])();
+    }
 }
 
 RVA(0x000422b0, 0x18d)
 void CSecretTeleporterTrigger::RegisterActs() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CSecretTeleporterTrigger>::s_table[id] =
+    CSecretTeleporterTrigger::m_stateMap[id] =
         static_cast<i32 (CUserLogic::*)()>(&CSecretTeleporterTrigger::SpawnTeleporter);
 }
 
@@ -1024,7 +1034,7 @@ RVA(0x000424b0, 0x1a0)
 CSecretLevelTrigger::CSecretLevelTrigger(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ && g_gameReg->IsCustomLevel() == false) {
-        SNAP_OBJECT_TO_TILE_CENTER(m_object)
+        CENTER_OBJECT_ON_TILE(m_object);
         CWwdSpriteObject* o = m_object;
         o->SetSortKey(0);
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
@@ -1035,22 +1045,24 @@ CSecretLevelTrigger::CSecretLevelTrigger(CGameObject* obj)
     }
 }
 
-RVA_DYNINIT(0x000426c0, 0xa, CActRegPool<CSecretLevelTrigger>::s_table)
-RVA_DYNINIT(0x000426e0, 0x15, CActRegPool<CSecretLevelTrigger>::s_table)
-RVA_DYNINIT(0x00042710, 0xe, CActRegPool<CSecretLevelTrigger>::s_table)
-RVA_DYNINIT(0x00042730, 0x1f, CActRegPool<CSecretLevelTrigger>::s_table)
-template<> DATA(0x00244598)
-CActReg CActRegPool<CSecretLevelTrigger>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x000426c0, 0xa, CSecretLevelTrigger::m_stateMap)
+RVA_DYNINIT(0x000426e0, 0x15, CSecretLevelTrigger::m_stateMap)
+RVA_DYNINIT(0x00042710, 0xe, CSecretLevelTrigger::m_stateMap)
+RVA_DYNINIT(0x00042730, 0x1f, CSecretLevelTrigger::m_stateMap)
+DATA(0x00244598)
+CActReg CSecretLevelTrigger::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00042760, 0x102)
-void CSecretLevelTrigger::FireActivation(i32 coord) {
-    DispatchRegisteredAct(this, coord);
+void CSecretLevelTrigger::FireActivation(i32 id) {
+    if (m_stateMap[id] != NULL) {
+        (this->*m_stateMap[id])();
+    }
 }
 
 RVA(0x000428c0, 0x18d)
 void CSecretLevelTrigger::RegisterActs() {
     ACT_NAME_ID(id, "A")
-    (CActRegPool<CSecretLevelTrigger>::s_table[id]) =
+    (CSecretLevelTrigger::m_stateMap[id]) =
         static_cast<i32 (CUserLogic::*)()>(&CSecretLevelTrigger::Tick);
 }
 
@@ -1131,7 +1143,7 @@ typedef enum WarlordBattleTag {
 // @early-stop
 RVA(0x00042d40, 0x750)
 CWarlord::CWarlord(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
-    SNAP_OBJECT_TO_TILE_CENTER(m_object)
+    CENTER_OBJECT_ON_TILE(m_object);
 
     CWwdSpriteObject* o = m_object;
     o->SetSortKey(SORTKEY_WARLORD);
@@ -1348,21 +1360,23 @@ fail:
     return 0;
 }
 
-RVA_DYNINIT(0x000445a0, 0xa, CActRegPool<CWarlord>::s_table)
-RVA_DYNINIT(0x000445c0, 0x15, CActRegPool<CWarlord>::s_table)
-RVA_DYNINIT(0x000445f0, 0xe, CActRegPool<CWarlord>::s_table)
-RVA_DYNINIT(0x00044610, 0x1f, CActRegPool<CWarlord>::s_table)
-template<> DATA(0x00244610)
-CActReg CActRegPool<CWarlord>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x000445a0, 0xa, CWarlord::m_stateMap)
+RVA_DYNINIT(0x000445c0, 0x15, CWarlord::m_stateMap)
+RVA_DYNINIT(0x000445f0, 0xe, CWarlord::m_stateMap)
+RVA_DYNINIT(0x00044610, 0x1f, CWarlord::m_stateMap)
+DATA(0x00244610)
+CActReg CWarlord::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00044640, 0x102)
-void CWarlord::FireActivation(i32 key) {
-    DispatchRegisteredAct(this, key);
+void CWarlord::FireActivation(i32 id) {
+    if (m_stateMap[id] != NULL) {
+        (this->*m_stateMap[id])();
+    }
 }
 
 RVA(0x000447a0, 0x333)
 void RegisterWarlordActions() {
-    CActReg& registry = CActRegPool<CWarlord>::s_table;
+    CActReg& registry = CWarlord::m_stateMap;
     REGISTER_ACT(registry, "A", &CWarlord::FinishIdleAnimation);
     REGISTER_ACT(registry, "B", &CWarlord::UpdateMovingState);
     REGISTER_ACT(registry, "C", &CWarlord::BuildFortSplashParticles);
@@ -1656,9 +1670,9 @@ i32 CWarlord::ResolveBattlecryAnimation() {
 RVA(0x00045d30, 0x220)
 CFortressFlag::CFortressFlag(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
-    CWwdSpriteObject* o = m_object;
-    i32 v = o->m_frameImage->GetAnchorY() + o->m_screenY + 0x186a0;
-    o->SetSortKey(v);
+    m_object->SetSortKey(
+        ScreenPos(m_object).m_y + m_object->GetFrameImage()->GetAnchorY() + 100000
+    );
     switch (static_cast<WarlordOwner>(m_object->m_smarts)) {
         case WARLORDZ_KING:
             SetImageSetByName("GAME_FORTRESSFLAGZ_KING");
@@ -1679,28 +1693,29 @@ CFortressFlag::CFortressFlag(CGameObject* obj)
     SET_ANIMATION_ACT("A");
     SwitchAnimationByName("GAME_CYCLE100", 0);
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_NO_HIT_ALWAYS_ACTIVE);
-    i32 idx = IDX(g_gameReg->GetPlayer(m_object->m_smarts).GetColor());
+    i32 idx = IDX(g_gameReg->m_players[m_object->m_smarts].m_color);
     CShadeTable* sel = g_gameReg->GruntPalettes()->GetShadeTable(idx, 0);
-    CWwdSpriteObject* spr = m_object;
-    spr->SetDrawFill(SHADE_PAL_16, sel);
+    m_object->SetDrawFill(SHADE_PAL_16, sel);
 }
 
-RVA_DYNINIT(0x00045fe0, 0xa, CActRegPool<CFortressFlag>::s_table)
-RVA_DYNINIT(0x00046000, 0x15, CActRegPool<CFortressFlag>::s_table)
-RVA_DYNINIT(0x00046030, 0xe, CActRegPool<CFortressFlag>::s_table)
-RVA_DYNINIT(0x00046050, 0x1f, CActRegPool<CFortressFlag>::s_table)
-template<> DATA(0x00244638)
-CActReg CActRegPool<CFortressFlag>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x00045fe0, 0xa, CFortressFlag::m_stateMap)
+RVA_DYNINIT(0x00046000, 0x15, CFortressFlag::m_stateMap)
+RVA_DYNINIT(0x00046030, 0xe, CFortressFlag::m_stateMap)
+RVA_DYNINIT(0x00046050, 0x1f, CFortressFlag::m_stateMap)
+DATA(0x00244638)
+CActReg CFortressFlag::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00046080, 0x102)
-void CFortressFlag::FireActivation(i32 coord) {
-    DispatchRegisteredAct(this, coord);
+void CFortressFlag::FireActivation(i32 id) {
+    if (m_stateMap[id] != NULL) {
+        (this->*m_stateMap[id])();
+    }
 }
 
 RVA(0x000461e0, 0x18d)
 void CFortressFlag::RegisterActs() {
     ACT_NAME_ID(id, "A")
-    (CActRegPool<CFortressFlag>::s_table[id]) =
+    (CFortressFlag::m_stateMap[id]) =
         static_cast<i32 (CUserLogic::*)()>(&CFortressFlag::AdvanceAnim);
 }
 

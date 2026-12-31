@@ -1750,7 +1750,7 @@ i32 CMultiBootyState::LoadGameAssetNamespaces(
             return 0;
         }
         m_puddleSprites[i]->SetImageSetByName("GRUNTZ_GRUNTPUDDLE");
-        m_puddleSprites[i]->SetAnimationByName(g_puddleSpriteKey, 0);
+        m_puddleSprites[i]->SetAnimationByName("GRUNTZ_GRUNTPUDDLE_GRUNTPUDDLE2", 0);
         (m_puddleSprites[i])->SetDrawFill(SHADE_PAL_16, tint);
         m_puddleSprites[i]->Hide();
 

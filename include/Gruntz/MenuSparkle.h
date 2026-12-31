@@ -21,6 +21,7 @@ public:
     CMenuSparkle(CGameObject* obj);
 
     virtual void FireActivation(i32 id) OVERRIDE;
+    static CActReg m_stateMap;
 
     i32 AdvanceAnim();
 };

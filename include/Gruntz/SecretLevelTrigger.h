@@ -3,6 +3,7 @@
 
 #include <rva.h>
 
+#include <Gruntz/ActReg.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
@@ -22,6 +23,7 @@ public:
     CSecretLevelTrigger(CGameObject* obj);
     static void RegisterActs();
     virtual void FireActivation(i32 id) OVERRIDE;
+    static CActReg m_stateMap;
     i32 Tick();
 };
 

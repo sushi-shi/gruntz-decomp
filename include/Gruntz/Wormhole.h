@@ -19,6 +19,7 @@ public:
 
 public:
     virtual void FireActivation(i32 id) OVERRIDE;
+    static CActReg m_stateMap;
 
     CWormhole() {}
     CWormhole(CGameObject* obj);

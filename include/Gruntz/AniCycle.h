@@ -26,6 +26,7 @@ public:
     }
 
     virtual void FireActivation(i32 id) OVERRIDE;
+    static CActReg m_stateMap;
 
     static void RegisterActs();
 

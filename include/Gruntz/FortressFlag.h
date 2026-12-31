@@ -16,6 +16,7 @@ public:
 
     static void RegisterActs();
     virtual void FireActivation(i32 id) OVERRIDE;
+    static CActReg m_stateMap;
     i32 AdvanceAnim();
 
     RVA(0x00010e40, 0x6)

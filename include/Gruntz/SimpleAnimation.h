@@ -3,6 +3,7 @@
 
 #include <rva.h>
 
+#include <Gruntz/ActReg.h>
 #include <Gruntz/LogicFnTable.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
@@ -25,6 +26,7 @@ public:
     i32 AdvanceAnim();
 
     virtual void FireActivation(i32 id) OVERRIDE;
+    static CActReg m_stateMap;
 };
 
 #endif // GRUNTZ_CSIMPLEANIMATION_H

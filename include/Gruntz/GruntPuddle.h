@@ -10,8 +10,6 @@
 
 class CFileMemBase;
 
-extern char g_puddleSpriteKey[];
-
 class CGruntPuddle : public CUserLogic, public CWapX {
 public:
     virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
@@ -48,6 +46,7 @@ public:
     void SetBute(char* key);
 
     virtual void FireActivation(i32 id) OVERRIDE;
+    static CActReg m_stateMap;
 
     i32 m_tileX;
     i32 m_tileY;

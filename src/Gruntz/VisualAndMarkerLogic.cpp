@@ -135,22 +135,24 @@ CAniCycle::CAniCycle(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE
     SET_ANIMATION_ACT("A");
 }
 
-RVA_DYNINIT(0x000aaee0, 0xa, CActRegPool<CAniCycle>::s_table)
-RVA_DYNINIT(0x000aaf00, 0x15, CActRegPool<CAniCycle>::s_table)
-RVA_DYNINIT(0x000aaf30, 0xe, CActRegPool<CAniCycle>::s_table)
-RVA_DYNINIT(0x000aaf50, 0x1f, CActRegPool<CAniCycle>::s_table)
-template<> DATA(0x00246088)
-CActReg CActRegPool<CAniCycle>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x000aaee0, 0xa, CAniCycle::m_stateMap)
+RVA_DYNINIT(0x000aaf00, 0x15, CAniCycle::m_stateMap)
+RVA_DYNINIT(0x000aaf30, 0xe, CAniCycle::m_stateMap)
+RVA_DYNINIT(0x000aaf50, 0x1f, CAniCycle::m_stateMap)
+DATA(0x00246088)
+CActReg CAniCycle::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000aaf80, 0x102)
 void CAniCycle::FireActivation(i32 id) {
-    DispatchRegisteredAct(this, id);
+    if (m_stateMap[id] != NULL) {
+        (this->*m_stateMap[id])();
+    }
 }
 
 RVA(0x000ab0e0, 0x18d)
 void CAniCycle::RegisterActs() {
     ACT_NAME_ID(id, "A")
-    (CActRegPool<CAniCycle>::s_table[id]) = static_cast<CActHandler>(&CAniCycle::AdvanceAnim);
+    (CAniCycle::m_stateMap[id]) = static_cast<CActHandler>(&CAniCycle::AdvanceAnim);
 }
 
 RVA(0x000ab2e0, 0x17)
@@ -176,16 +178,18 @@ CSingleFrameMessage::CSingleFrameMessage(CGameObject* obj)
     SET_SCREEN_POS(m_object, center.x, center.y);
 }
 
-RVA_DYNINIT(0x000ab510, 0xa, CActRegPool<CSingleFrameMessage>::s_table)
-RVA_DYNINIT(0x000ab530, 0x15, CActRegPool<CSingleFrameMessage>::s_table)
-RVA_DYNINIT(0x000ab560, 0xe, CActRegPool<CSingleFrameMessage>::s_table)
-RVA_DYNINIT(0x000ab580, 0x1f, CActRegPool<CSingleFrameMessage>::s_table)
-template<> DATA(0x00245ef0)
-CActReg CActRegPool<CSingleFrameMessage>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x000ab510, 0xa, CSingleFrameMessage::m_stateMap)
+RVA_DYNINIT(0x000ab530, 0x15, CSingleFrameMessage::m_stateMap)
+RVA_DYNINIT(0x000ab560, 0xe, CSingleFrameMessage::m_stateMap)
+RVA_DYNINIT(0x000ab580, 0x1f, CSingleFrameMessage::m_stateMap)
+DATA(0x00245ef0)
+CActReg CSingleFrameMessage::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000ab5b0, 0x102)
 void CSingleFrameMessage::FireActivation(i32 id) {
-    DispatchRegisteredAct(this, id);
+    if (m_stateMap[id] != NULL) {
+        (this->*m_stateMap[id])();
+    }
 }
 
 // @dead-code
@@ -193,7 +197,7 @@ void CSingleFrameMessage::FireActivation(i32 id) {
 RVA(0x000ab710, 0x18d)
 void CSingleFrameMessage::RegisterActs() {
     ACT_NAME_ID(id, "A")
-    (CActRegPool<CSingleFrameMessage>::s_table[id]) =
+    (CSingleFrameMessage::m_stateMap[id]) =
         static_cast<i32 (CUserLogic::*)()>(&CSingleFrameMessage::AdvanceAnim);
 }
 
@@ -211,22 +215,24 @@ CSimpleAnimation::CSimpleAnimation(CGameObject* obj)
     CheckLargeAnimation(this);
 }
 
-RVA_DYNINIT(0x000abb70, 0xa, CActRegPool<CSimpleAnimation>::s_table)
-RVA_DYNINIT(0x000abb90, 0x15, CActRegPool<CSimpleAnimation>::s_table)
-RVA_DYNINIT(0x000abbc0, 0xe, CActRegPool<CSimpleAnimation>::s_table)
-RVA_DYNINIT(0x000abbe0, 0x1f, CActRegPool<CSimpleAnimation>::s_table)
-template<> DATA(0x00246038)
-CActReg CActRegPool<CSimpleAnimation>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x000abb70, 0xa, CSimpleAnimation::m_stateMap)
+RVA_DYNINIT(0x000abb90, 0x15, CSimpleAnimation::m_stateMap)
+RVA_DYNINIT(0x000abbc0, 0xe, CSimpleAnimation::m_stateMap)
+RVA_DYNINIT(0x000abbe0, 0x1f, CSimpleAnimation::m_stateMap)
+DATA(0x00246038)
+CActReg CSimpleAnimation::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000abc10, 0x102)
-void CSimpleAnimation::FireActivation(i32 idx) {
-    DispatchRegisteredAct(this, idx);
+void CSimpleAnimation::FireActivation(i32 id) {
+    if (m_stateMap[id] != NULL) {
+        (this->*m_stateMap[id])();
+    }
 }
 
 RVA(0x000abd70, 0x18d)
 void RegisterSimpleAnimLogic() {
     ACT_NAME_ID(idx, "A")
-    CActHandler* dslot = &CActRegPool<CSimpleAnimation>::s_table[idx];
+    CActHandler* dslot = &CSimpleAnimation::m_stateMap[idx];
     *dslot = static_cast<CActHandler>(&CSimpleAnimation::AdvanceAnim);
 }
 
@@ -284,22 +290,24 @@ CEyeCandyAni::CEyeCandyAni(CGameObject* obj)
     CheckLargeAnimation(this);
 }
 
-RVA_DYNINIT(0x000acb10, 0xa, CActRegPool<CEyeCandyAni>::s_table)
-RVA_DYNINIT(0x000acb30, 0x15, CActRegPool<CEyeCandyAni>::s_table)
-RVA_DYNINIT(0x000acb60, 0xe, CActRegPool<CEyeCandyAni>::s_table)
-RVA_DYNINIT(0x000acb80, 0x1f, CActRegPool<CEyeCandyAni>::s_table)
-template<> DATA(0x00246060)
-CActReg CActRegPool<CEyeCandyAni>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x000acb10, 0xa, CEyeCandyAni::m_stateMap)
+RVA_DYNINIT(0x000acb30, 0x15, CEyeCandyAni::m_stateMap)
+RVA_DYNINIT(0x000acb60, 0xe, CEyeCandyAni::m_stateMap)
+RVA_DYNINIT(0x000acb80, 0x1f, CEyeCandyAni::m_stateMap)
+DATA(0x00246060)
+CActReg CEyeCandyAni::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000acbb0, 0x102)
 void CEyeCandyAni::FireActivation(i32 id) {
-    DispatchRegisteredAct(this, id);
+    if (m_stateMap[id] != NULL) {
+        (this->*m_stateMap[id])();
+    }
 }
 
 RVA(0x000acd10, 0x18d)
 void CEyeCandyAni::RegisterActs() {
     ACT_NAME_ID(id, "A")
-    (CActRegPool<CEyeCandyAni>::s_table[id]) =
+    (CEyeCandyAni::m_stateMap[id]) =
         static_cast<i32 (CUserLogic::*)()>(&CEyeCandyAni::AdvanceAnim);
 }
 
@@ -317,22 +325,24 @@ CFrontCandyAni::CFrontCandyAni(CGameObject* obj)
     o->SetSortKey(SORTKEY_OVERLAY);
 }
 
-RVA_DYNINIT(0x000ad110, 0xa, CActRegPool<CFrontCandyAni>::s_table)
-RVA_DYNINIT(0x000ad130, 0x15, CActRegPool<CFrontCandyAni>::s_table)
-RVA_DYNINIT(0x000ad160, 0xe, CActRegPool<CFrontCandyAni>::s_table)
-RVA_DYNINIT(0x000ad180, 0x1f, CActRegPool<CFrontCandyAni>::s_table)
-template<> DATA(0x002460b0)
-CActReg CActRegPool<CFrontCandyAni>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x000ad110, 0xa, CFrontCandyAni::m_stateMap)
+RVA_DYNINIT(0x000ad130, 0x15, CFrontCandyAni::m_stateMap)
+RVA_DYNINIT(0x000ad160, 0xe, CFrontCandyAni::m_stateMap)
+RVA_DYNINIT(0x000ad180, 0x1f, CFrontCandyAni::m_stateMap)
+DATA(0x002460b0)
+CActReg CFrontCandyAni::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000ad1b0, 0x102)
-void CFrontCandyAni::FireActivation(i32 coord) {
-    DispatchRegisteredAct(this, coord);
+void CFrontCandyAni::FireActivation(i32 id) {
+    if (m_stateMap[id] != NULL) {
+        (this->*m_stateMap[id])();
+    }
 }
 
 RVA(0x000ad310, 0x18d)
 void CFrontCandyAni::RegisterActs() {
     ACT_NAME_ID(id, "A")
-    (CActRegPool<CFrontCandyAni>::s_table[id]) =
+    (CFrontCandyAni::m_stateMap[id]) =
         static_cast<i32 (CUserLogic::*)()>(&CFrontCandyAni::AdvanceAnim);
 }
 
@@ -352,22 +362,24 @@ CBehindCandyAni::CBehindCandyAni(CGameObject* obj)
     CheckLargeAnimation(this);
 }
 
-RVA_DYNINIT(0x000ad7b0, 0xa, CActRegPool<CBehindCandyAni>::s_table)
-RVA_DYNINIT(0x000ad7d0, 0x15, CActRegPool<CBehindCandyAni>::s_table)
-RVA_DYNINIT(0x000ad800, 0xe, CActRegPool<CBehindCandyAni>::s_table)
-RVA_DYNINIT(0x000ad820, 0x1f, CActRegPool<CBehindCandyAni>::s_table)
-template<> DATA(0x00245f98)
-CActReg CActRegPool<CBehindCandyAni>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x000ad7b0, 0xa, CBehindCandyAni::m_stateMap)
+RVA_DYNINIT(0x000ad7d0, 0x15, CBehindCandyAni::m_stateMap)
+RVA_DYNINIT(0x000ad800, 0xe, CBehindCandyAni::m_stateMap)
+RVA_DYNINIT(0x000ad820, 0x1f, CBehindCandyAni::m_stateMap)
+DATA(0x00245f98)
+CActReg CBehindCandyAni::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000ad850, 0x102)
 void CBehindCandyAni::FireActivation(i32 id) {
-    DispatchRegisteredAct(this, id);
+    if (m_stateMap[id] != NULL) {
+        (this->*m_stateMap[id])();
+    }
 }
 
 RVA(0x000ad9b0, 0x18d)
 void CBehindCandyAni::RegisterActs() {
     ACT_NAME_ID(id, "A")
-    (CActRegPool<CBehindCandyAni>::s_table[id]) =
+    (CBehindCandyAni::m_stateMap[id]) =
         static_cast<i32 (CUserLogic::*)()>(&CBehindCandyAni::AdvanceAnim);
 }
 
@@ -392,22 +404,24 @@ CMenuSparkle::CMenuSparkle(CGameObject* obj)
     m_logicRecord->m_sparkleDelay = GetRandom(g_menuSparkleLo, g_menuSparkleHi);
 }
 
-RVA_DYNINIT(0x000addc0, 0xa, CActRegPool<CMenuSparkle>::s_table)
-RVA_DYNINIT(0x000adde0, 0x15, CActRegPool<CMenuSparkle>::s_table)
-RVA_DYNINIT(0x000ade10, 0xe, CActRegPool<CMenuSparkle>::s_table)
-RVA_DYNINIT(0x000ade30, 0x1f, CActRegPool<CMenuSparkle>::s_table)
-template<> DATA(0x00246010)
-CActReg CActRegPool<CMenuSparkle>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x000addc0, 0xa, CMenuSparkle::m_stateMap)
+RVA_DYNINIT(0x000adde0, 0x15, CMenuSparkle::m_stateMap)
+RVA_DYNINIT(0x000ade10, 0xe, CMenuSparkle::m_stateMap)
+RVA_DYNINIT(0x000ade30, 0x1f, CMenuSparkle::m_stateMap)
+DATA(0x00246010)
+CActReg CMenuSparkle::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000ade60, 0x102)
-void CMenuSparkle::FireActivation(i32 coord) {
-    DispatchRegisteredAct(this, coord);
+void CMenuSparkle::FireActivation(i32 id) {
+    if (m_stateMap[id] != NULL) {
+        (this->*m_stateMap[id])();
+    }
 }
 
 RVA(0x000adfc0, 0x18d)
 void RegisterMenuSparkleActions() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CMenuSparkle>::s_table[id] = static_cast<CActHandler>(&CMenuSparkle::AdvanceAnim);
+    CMenuSparkle::m_stateMap[id] = static_cast<CActHandler>(&CMenuSparkle::AdvanceAnim);
 }
 
 RVA(0x000ae1c0, 0xae)
@@ -504,22 +518,24 @@ CSingleAnimation::CSingleAnimation(CGameObject* obj)
     SET_ANIMATION_ACT("A");
 }
 
-RVA_DYNINIT(0x000ae980, 0xa, CActRegPool<CSingleAnimation>::s_table)
-RVA_DYNINIT(0x000ae9a0, 0x15, CActRegPool<CSingleAnimation>::s_table)
-RVA_DYNINIT(0x000ae9d0, 0xe, CActRegPool<CSingleAnimation>::s_table)
-RVA_DYNINIT(0x000ae9f0, 0x1f, CActRegPool<CSingleAnimation>::s_table)
-template<> DATA(0x00245f70)
-CActReg CActRegPool<CSingleAnimation>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
+RVA_DYNINIT(0x000ae980, 0xa, CSingleAnimation::m_stateMap)
+RVA_DYNINIT(0x000ae9a0, 0x15, CSingleAnimation::m_stateMap)
+RVA_DYNINIT(0x000ae9d0, 0xe, CSingleAnimation::m_stateMap)
+RVA_DYNINIT(0x000ae9f0, 0x1f, CSingleAnimation::m_stateMap)
+DATA(0x00245f70)
+CActReg CSingleAnimation::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000aea20, 0x102)
 void CSingleAnimation::FireActivation(i32 id) {
-    DispatchRegisteredAct(this, id);
+    if (m_stateMap[id] != NULL) {
+        (this->*m_stateMap[id])();
+    }
 }
 
 RVA(0x000aeb80, 0x18d)
 void CSingleAnimation::RegisterActs() {
     ACT_NAME_ID(id, "A")
-    (CActRegPool<CSingleAnimation>::s_table[id]) =
+    (CSingleAnimation::m_stateMap[id]) =
         static_cast<i32 (CUserLogic::*)()>(&CSingleAnimation::AdvanceAnim);
 }
 

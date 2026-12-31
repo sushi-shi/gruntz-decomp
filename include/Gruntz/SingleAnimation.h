@@ -22,6 +22,7 @@ public:
     CSingleAnimation() {}
     CSingleAnimation(CGameObject* obj);
     virtual void FireActivation(i32 id) OVERRIDE;
+    static CActReg m_stateMap;
     static void RegisterActs();
 
     i32 AdvanceAnim();

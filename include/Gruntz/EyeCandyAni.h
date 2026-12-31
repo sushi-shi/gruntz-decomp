@@ -3,6 +3,7 @@
 
 #include <rva.h>
 
+#include <Gruntz/ActReg.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
@@ -24,6 +25,7 @@ public:
     }
 
     virtual void FireActivation(i32 id) OVERRIDE;
+    static CActReg m_stateMap;
 
     static void RegisterActs();
 
