@@ -1366,32 +1366,26 @@ i32 CGrunt::UpdateDeathAnimation() {
             );
         }
     }
-    CAniAdvanceCursor* sub = &m_wwdObject->GetAnimationCursor();
-    if (!sub->IsComplete()) {
+    if (!m_wwdObject->GetAnimationCursor().IsComplete()) {
         return 0;
     }
-    GruntDeathType mode = m_deathType;
-    if (mode == DEATH_NORMAL || mode == DEATH_SQUASH || mode == DEATH_EXPLODE
-        || mode == DEATH_SHATTER) {
+    if (m_deathType == DEATH_NORMAL || m_deathType == DEATH_SQUASH || m_deathType == DEATH_EXPLODE
+        || m_deathType == DEATH_SHATTER) {
         SET_ANIMATION_ACT("R");
         UnregisterFromBoard(0);
-        i32 dt = static_cast<i32>(g_buteMgr.GetDword("Grunt", "DecayTime", 0xbb8));
-        i32 epoch;
-        ClockInterval* clock = &m_idleWindowTiming;
+        i32 decayTime = static_cast<i32>(g_buteMgr.GetDword("Grunt", "DecayTime", 3000));
         if (m_object->GetShadeMode() == SHADE_PAL_ALPHA_16) {
-            epoch = static_cast<i32>(g_frameTime) - m_object->m_fillFraction * dt / 256;
-            clock->m_interval = static_cast<u32>(dt);
-            clock->m_start = static_cast<u32>(epoch);
+            u32 startTime = g_frameTime - m_object->m_fillFraction * decayTime / 256;
+            m_idleWindowTiming.m_interval = static_cast<u32>(decayTime);
+            m_idleWindowTiming.m_start = startTime;
         } else {
-            clock->m_interval = static_cast<u32>(dt);
-            epoch = static_cast<i32>(g_frameTime);
-            clock->m_start = static_cast<u32>(epoch);
+            m_idleWindowTiming.Start(decayTime);
         }
         u32 elapsed = m_idleWindowTiming.Elapsed();
         CWwdSpriteObject* o = m_object;
         i32 r = static_cast<i32>(
             (static_cast<double>(elapsed) * 256.0
-             / static_cast<double>(g_buteMgr.GetDword("Grunt", "DecayTime", 0xbb8)))
+             / static_cast<double>(g_buteMgr.GetDword("Grunt", "DecayTime", 3000)))
         );
         SET_DRAW_FILL_FRACTION(o, SHADE_PAL_ALPHA_16, r);
         return 0;
@@ -1414,7 +1408,7 @@ i32 CGrunt::UpdateDecayFade() {
     CWwdSpriteObject* o = m_object;
     i32 r = static_cast<i32>(
         (static_cast<double>(elapsed) * 256.0
-         / static_cast<double>(g_buteMgr.GetDword("Grunt", "DecayTime", 0xbb8)))
+         / static_cast<double>(g_buteMgr.GetDword("Grunt", "DecayTime", 3000)))
     );
     SET_DRAW_FILL_FRACTION(o, SHADE_PAL_ALPHA_16, r);
     return 0;
