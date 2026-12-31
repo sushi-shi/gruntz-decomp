@@ -654,7 +654,7 @@ i32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPx
         i32 tileX = m_lastTilePx.m_x >> TILE_SHIFT_PX;
         i32 tileY = m_lastTilePx.m_y >> TILE_SHIFT_PX;
         i32 cellFlags = grid->CellFlagsAt(tileX, tileY);
-        if (cellFlags & 0x80) {
+        if (cellFlags & IDX(CELL_FLAG_ARROW)) {
             return 0;
         }
     }

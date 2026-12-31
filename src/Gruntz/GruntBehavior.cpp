@@ -1507,7 +1507,7 @@ i32 CGrunt::UpdateAttackIdleAnimation() {
         return 0;
     }
 
-    m_wwdObject->GetAnimationCursor().Advance(static_cast<u32>(g_engineFrameDelta));
+    m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
 
     if (m_stamina >= STAMINA_FULL) {
         if (m_attackQueued != false) {
@@ -1899,7 +1899,7 @@ i32 CGrunt::UpdateArrival(i32 walking, i32 commit) {
 
 RVA(0x00062840, 0x25d)
 i32 CGrunt::UpdateToyUseAnimation() {
-    b32 ready = m_wwdObject->GetAnimationCursor().Advance(static_cast<u32>(g_engineFrameDelta));
+    b32 ready = m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     CAniAdvanceCursor* sub = &m_wwdObject->GetAnimationCursor();
     if (sub->IsComplete()) {
         if (m_selected != false) {
@@ -1915,7 +1915,7 @@ i32 CGrunt::UpdateToyUseAnimation() {
         i32 tx = m_lastTilePx.m_x >> TILE_SHIFT_PX;
         i32 ty = m_lastTilePx.m_y >> TILE_SHIFT_PX;
         i32 flags = grid->CellFlagsAt(tx, ty);
-        if (flags & 0x80) {
+        if (flags & IDX(CELL_FLAG_ARROW)) {
             SetEntrancePos(1, 1);
             m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
             return 0;
@@ -2104,12 +2104,12 @@ i32 CGrunt::UpdateIdleAnimation() {
         i32 tx = m_object->m_screenX >> TILE_SHIFT_PX;
         i32 ty = m_object->m_screenY >> TILE_SHIFT_PX;
         i32 flags = grid->CellFlagsAt(tx, ty);
-        if (!(flags & 0x80)) {
+        if (!(flags & IDX(CELL_FLAG_ARROW))) {
             m_busy = false;
         }
     }
 
-    b32 ready = m_wwdObject->GetAnimationCursor().Advance(static_cast<u32>(g_engineFrameDelta));
+    b32 ready = m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
 
     if (m_idleWindowTiming.Expired()) {
         CGruntzMgr* g = g_gameReg;
@@ -2183,7 +2183,7 @@ i32 CGrunt::StartWalkAnimation() {
 
         Coord currentTile = ScreenTile(this);
         i32 currentCellFlags = tileGrid->CellFlagsAt(currentTile.m_x, currentTile.m_y);
-        if (!(currentCellFlags & 0x80)) {
+        if (!(currentCellFlags & IDX(CELL_FLAG_ARROW))) {
             return 0;
         }
         m_busy = true;
@@ -2198,7 +2198,7 @@ i32 CGrunt::StartWalkAnimation() {
 // @early-stop
 RVA(0x00063b60, 0x1cf)
 i32 CGrunt::UpdateWalkAnimation() {
-    m_wwdObject->GetAnimationCursor().Advance(static_cast<u32>(g_engineFrameDelta));
+    m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     u32 elapsed = m_walkVoiceTiming.Elapsed();
     if (elapsed <= 0x2710) {
         return 0;
@@ -2231,7 +2231,7 @@ i32 CGrunt::UpdateWalkAnimation() {
 
 RVA(0x00063db0, 0x32f)
 i32 CGrunt::UpdateVehicleUseAnimation() {
-    ADVANCE_CURRENT_ANIMATION_CURSOR(sub, static_cast<u32>(g_engineFrameDelta))
+    ADVANCE_CURRENT_ANIMATION_CURSOR(sub, g_engineFrameDelta)
     if (sub->IsComplete()) {
         if (m_selected) {
             CreateHealthSprite();
@@ -2246,7 +2246,7 @@ i32 CGrunt::UpdateVehicleUseAnimation() {
         i32 tileX = m_lastTilePx.m_x >> TILE_SHIFT_PX;
         i32 tileY = m_lastTilePx.m_y >> TILE_SHIFT_PX;
         i32 cellFlags = grid->CellFlagsAt(tileX, tileY);
-        if (cellFlags & 0x80) {
+        if (cellFlags & IDX(CELL_FLAG_ARROW)) {
             SetEntrancePos(1, 1);
             m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
         }
@@ -2505,7 +2505,7 @@ tail:
 
 RVA(0x00065300, 0x148)
 i32 CGrunt::FinishStruckAnimation() {
-    ADVANCE_CURRENT_ANIMATION_CURSOR(sub, static_cast<u32>(g_engineFrameDelta))
+    ADVANCE_CURRENT_ANIMATION_CURSOR(sub, g_engineFrameDelta)
     if (!sub->IsComplete()) {
         return 0;
     }
@@ -2520,7 +2520,7 @@ i32 CGrunt::FinishStruckAnimation() {
     i32 tx = m_lastTilePx.m_x >> TILE_SHIFT_PX;
     i32 ty = m_lastTilePx.m_y >> TILE_SHIFT_PX;
     i32 flags = grid->CellFlagsAt(tx, ty);
-    if (flags & 0x80) {
+    if (flags & IDX(CELL_FLAG_ARROW)) {
         SetEntrancePos(1, 1);
         m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
         return 0;
@@ -2540,7 +2540,7 @@ i32 CGrunt::FinishStruckAnimation() {
 RVA(0x000654b0, 0x130)
 i32 CGrunt::FinishKnockbackAnimation() {
 
-    ADVANCE_CURRENT_ANIMATION_CURSOR(sub, static_cast<u32>(g_engineFrameDelta))
+    ADVANCE_CURRENT_ANIMATION_CURSOR(sub, g_engineFrameDelta)
     if (!sub->IsComplete()) {
         return 0;
     }
@@ -2559,7 +2559,7 @@ i32 CGrunt::FinishKnockbackAnimation() {
     i32 tx = m_lastTilePx.m_x >> TILE_SHIFT_PX;
     i32 ty = m_lastTilePx.m_y >> TILE_SHIFT_PX;
     i32 flags = grid->CellFlagsAt(tx, ty);
-    if (flags & 0x80) {
+    if (flags & IDX(CELL_FLAG_ARROW)) {
         return 0;
     }
     if (m_neighborScanEnabled == false && m_tileMoveCommitted != false) {
@@ -2682,7 +2682,7 @@ i32 CGrunt::UpdateToolUseAnimation() {
 
 RVA(0x00065c20, 0x1d5)
 i32 CGrunt::FinishToobMoveAnimation() {
-    i32 advanced = m_wwdObject->GetAnimationCursor().Advance(static_cast<u32>(g_engineFrameDelta));
+    i32 advanced = m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (advanced > 0) {
         AnimationEventCode cue = static_cast<AnimationEventCode>(advanced);
         m_triggerMgr->HandleToolAnimationCue(
@@ -3163,7 +3163,7 @@ i32 CGrunt::BeginPickupAnimation(
 // @early-stop
 RVA(0x00067850, 0x214)
 i32 CGrunt::UpdatePickupAnimation() {
-    ADVANCE_CURRENT_ANIMATION_CURSOR(cur, static_cast<u32>(g_engineFrameDelta))
+    ADVANCE_CURRENT_ANIMATION_CURSOR(cur, g_engineFrameDelta)
     if (!(cur->IsComplete() || m_pendingPickupType == PICKUP_NONE)) {
         return 0;
     }
@@ -3348,7 +3348,7 @@ i32 CGrunt::StartEntranceAnimation(GruntEntranceMode mode) {
 RVA(0x00067f80, 0x313)
 // @early-stop
 i32 CGrunt::UpdateEntranceAnimation() {
-    if (m_wwdObject->GetAnimationCursor().Advance(static_cast<u32>(g_engineFrameDelta)) == 1) {
+    if (m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta) == 1) {
         RESOLVE_ENTRANCE_OCCUPANT();
         CWwdSpriteObject* h = m_object;
         i32 oldX = m_lastTilePx.m_x;
@@ -3385,7 +3385,7 @@ i32 CGrunt::UpdateEntranceAnimation() {
 
 RVA(0x00068370, 0x14c)
 i32 CGrunt::UpdateBombRunAnimation() {
-    ADVANCE_CURRENT_ANIMATION_CURSOR(cur, static_cast<u32>(g_engineFrameDelta))
+    ADVANCE_CURRENT_ANIMATION_CURSOR(cur, g_engineFrameDelta)
     if (cur->IsComplete()) {
         m_bombRunStarting = false;
         SwitchAnimation(AT(m_poseItem, GRUNT_ITEM2));
@@ -3571,7 +3571,7 @@ i32 CGrunt::SetWingzEnabled(b32 enable) {
 
 RVA(0x000690a0, 0x1c5)
 i32 CGrunt::UpdateScrollUseAnimation() {
-    ADVANCE_CURRENT_ANIMATION_CURSOR(anim, static_cast<u32>(g_engineFrameDelta))
+    ADVANCE_CURRENT_ANIMATION_CURSOR(anim, g_engineFrameDelta)
     if (!anim->IsComplete()) {
         return 0;
     }
@@ -3609,7 +3609,7 @@ i32 CGrunt::UpdateScrollUseAnimation() {
     i32 ty = m_lastTilePx.m_y >> TILE_SHIFT_PX;
     i32 flags = board->CellFlagsAt(tx, ty);
 
-    if (flags & 0x80) {
+    if (flags & IDX(CELL_FLAG_ARROW)) {
         SetEntrancePos(1, 1);
         m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
         return 0;
@@ -3699,7 +3699,7 @@ finalize:
 
 RVA(0x00069d60, 0x1e1)
 i32 CGrunt::UpdateFreezeAnimation() {
-    ADVANCE_CURRENT_ANIMATION_CURSOR(cur, static_cast<u32>(g_engineFrameDelta))
+    ADVANCE_CURRENT_ANIMATION_CURSOR(cur, g_engineFrameDelta)
     if (cur->IsComplete()) {
         if (m_freezeUnfrozen != false) {
             m_busy = false;
@@ -3731,7 +3731,7 @@ i32 CGrunt::UpdateFreezeAnimation() {
 RVA(0x00069fd0, 0x69)
 i32 CGrunt::UpdateMovingDeathAnimation() {
 
-    ADVANCE_CURRENT_ANIMATION_CURSOR(cur, static_cast<u32>(g_engineFrameDelta))
+    ADVANCE_CURRENT_ANIMATION_CURSOR(cur, g_engineFrameDelta)
     if (!cur->IsComplete()) {
         return 0;
     }
@@ -3960,7 +3960,7 @@ void CWapX::ApplyAnimation(CAnimationSequence* animation, i32 advanceImmediately
     CAniAdvanceCursor* cursor = &m_wwdObject->GetAnimationCursor();
     cursor->SetAnimation(animation);
     if (advanceImmediately != 0) {
-        cursor->Advance(static_cast<i32>(g_engineFrameDelta));
+        cursor->Advance(g_engineFrameDelta);
     }
 }
 
