@@ -1,6 +1,7 @@
 #ifndef DDRAWMGR_CLUTTABLE_H
 #define DDRAWMGR_CLUTTABLE_H
 
+#include <DDrawMgr/PixelShift.h>
 #include <Enums.h>
 #include <Ints.h>
 
@@ -20,6 +21,21 @@ GZ_ENUM_CONST_BEGIN(ClutTableLayout)
     CLUT_ALPHA_NIBBLE_SHIFT = 4,
     CLUT_ALPHA_INDEX_SHIFT = 12
 GZ_ENUM_CONST_END(ClutTableLayout)
+
+// Index of a source and destination pixel pair in one level's channel table: the
+// source's five channel bits below the destination's.
+#define CLUT555_RED_INDEX(src, dst)                                                                \
+    (((src) >> RGB555_RED_UP) + (((dst) >> PIXEL16_GREEN_UP) & ~RGB555_CHANNEL_MASK))
+#define CLUT555_GREEN_INDEX(src, dst)                                                              \
+    ((((src) >> PIXEL16_GREEN_UP) & RGB555_CHANNEL_MASK)                                           \
+     + ((((dst) >> PIXEL16_GREEN_UP) & RGB555_CHANNEL_MASK) << RGB555_CHANNEL_BITS))
+#define CLUT565_RED_INDEX(src, dst)                                                                \
+    (((src) >> RGB565_RED_UP) + (((dst) >> RGB565_GREEN_TO_5_SHIFT) & ~RGB555_CHANNEL_MASK))
+#define CLUT565_GREEN_INDEX(src, dst)                                                              \
+    ((((src) >> RGB565_GREEN_TO_5_SHIFT) & RGB555_CHANNEL_MASK)                                    \
+     + ((((dst) >> RGB565_GREEN_TO_5_SHIFT) & RGB555_CHANNEL_MASK) << RGB555_CHANNEL_BITS))
+#define CLUT_BLUE_INDEX(src, dst)                                                                  \
+    (((src) & RGB555_CHANNEL_MASK) + (((dst) & RGB555_CHANNEL_MASK) << RGB555_CHANNEL_BITS))
 
 extern u16 g_clut[CLUT_ENTRY_COUNT];
 

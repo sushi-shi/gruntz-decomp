@@ -21,7 +21,8 @@ GZ_ENUM_CONST_BEGIN(ShadeRleLayout)
 GZ_ENUM_CONST_END(ShadeRleLayout)
 
 GZ_ENUM_CONST_BEGIN(ShadeLightLevel)
-    SHADE_LIGHT_MIDPOINT = 0x80
+    SHADE_LIGHT_MIDPOINT = 0x80,
+    SHADE_LIGHT_MAX = 0xff
 GZ_ENUM_CONST_END(ShadeLightLevel)
 
 struct PidWriteHeader {
@@ -86,11 +87,11 @@ public:
     i32 m_colorKey;
     u8 m_srcBpp;
     u8 m_dstBpp;
-    b32 m_blendVariant;
+    b32 m_isRgb555;
 
-    u16* m_lutBank0;
-    u16* m_lutBank1;
-    u16* m_lutBank2;
+    u16* m_redTable;
+    u16* m_greenTable;
+    u16* m_blueTable;
 };
 
 extern u8 g_scratch[];

@@ -432,9 +432,9 @@ i32 CDDrawShadeBlit::Blit(ShadeRect* dst, CDDSurface* src, ShadeRect* clip, i32 
     m_dstBpp = static_cast<u8>(mode);
     if (static_cast<u8>(mode) == PIXEL16_BYTES_PER_PIXEL) {
         if (PIXEL_FORMAT_IS_RGB555) {
-            m_blendVariant = true;
+            m_isRgb555 = true;
         } else {
-            m_blendVariant = false;
+            m_isRgb555 = false;
         }
     }
 
@@ -467,17 +467,17 @@ i32 CDDrawShadeBlit::Blit(ShadeRect* dst, CDDSurface* src, ShadeRect* clip, i32 
         red.m_words = g_clut;
         red.m_bytes += CLUT_RED_OFFSET * sizeof(u16);
         red.m_bytes += bank;
-        m_lutBank0 = red.m_words;
+        m_redTable = red.m_words;
         ClutByteCursor green;
         green.m_words = g_clut;
         green.m_bytes += CLUT_GREEN_OFFSET * sizeof(u16);
         green.m_bytes += bank;
-        m_lutBank1 = green.m_words;
+        m_greenTable = green.m_words;
         ClutByteCursor blue;
         blue.m_words = g_clut;
         blue.m_bytes += CLUT_BLUE_OFFSET * sizeof(u16);
         blue.m_bytes += bank;
-        m_lutBank2 = blue.m_words;
+        m_blueTable = blue.m_words;
     }
 
     if (sel) {
@@ -1185,152 +1185,133 @@ RVA(0x0014c9f0, 0x5d0)
 void CDDrawShadeBlit::ConvertRow(u8* dst, u8* src, i32 count) {
     switch (m_drawType) {
         case SHADE_DST_BY_SRC: {
-            u8* pal = m_palDescr->GetData();
+            u8* table = m_palDescr->GetData();
             memcpy(g_scratch, dst, count);
-            u8* sc = g_scratch;
+            u8* scratch = g_scratch;
             while (count-- > 0) {
-                *dst++ = pal[(*sc++ << PALETTE_INDEX_BITS) + *src++];
+                *dst = table[(*scratch << PALETTE_INDEX_BITS) + *src];
+                dst++;
+                scratch++;
+                src++;
             }
             break;
         }
         case SHADE_DST_BY_SRC_16: {
-            u16* pal1 = m_palDescr->Lut16();
-            u16* pal2 = g_greyShadeTable->Lut16();
-            memcpy(g_scratch, dst, count * 2);
-            u16* d = reinterpret_cast<u16*>(dst);        // byte-forced
-            u16* sc = reinterpret_cast<u16*>(g_scratch); // byte-forced
+            u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
+            u16* table = m_palDescr->Lut16();
+            u16* grey = g_greyShadeTable->Lut16();
+            memcpy(g_scratch, dst, count * sizeof(u16));
+            u16* scratch = reinterpret_cast<u16*>(g_scratch); // byte-forced
             while (count-- > 0) {
-                u32 idx = pal2[*sc++];
-                u32 hi = *src++;
-                hi >>= CLUT_ALPHA_NIBBLE_SHIFT;
-                idx += hi << CLUT_ALPHA_INDEX_SHIFT;
-                *d++ = pal1[idx];
+                u32 level = *src >> CLUT_ALPHA_NIBBLE_SHIFT;
+                *dstPix = table[grey[*scratch] + (level << CLUT_ALPHA_INDEX_SHIFT)];
+                dstPix++;
+                scratch++;
+                src++;
             }
             break;
         }
         case SHADE_PAL_16: {
-            u16* pal = m_palDescr->Lut16();
-            u8* sw = dst;
+            u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
+            u16* table = m_palDescr->Lut16();
             while (count-- > 0) {
-                Store16(sw, pal[*src++]);
-                sw += 2;
+                *dstPix = table[*src];
+                dstPix++;
+                src++;
             }
             break;
         }
         case SHADE_ALPHA_16: {
-            memcpy(g_scratch, dst, count * 2);
-            u16* d = reinterpret_cast<u16*>(dst);        // byte-forced
-            u16* s = reinterpret_cast<u16*>(src);        // byte-forced
-            u16* sc = reinterpret_cast<u16*>(g_scratch); // byte-forced
-            if (m_blendVariant) {
+            u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
+            memcpy(g_scratch, dst, count * sizeof(u16));
+            u16* srcPix = reinterpret_cast<u16*>(src);        // byte-forced
+            u16* scratch = reinterpret_cast<u16*>(g_scratch); // byte-forced
+            if (m_isRgb555) {
                 while (count-- > 0) {
-                    u32 a = *s++;
-                    u32 b = *sc++;
-                    u16 v = m_lutBank0
-                                [(a >> RGB555_RED_UP)
-                                 + ((b >> PIXEL16_GREEN_UP) & ~RGB555_CHANNEL_MASK)]
-                            | m_lutBank1
-                                [((a >> PIXEL16_GREEN_UP) & RGB555_CHANNEL_MASK)
-                                 + (((b >> PIXEL16_GREEN_UP) & RGB555_CHANNEL_MASK)
-                                    << RGB555_CHANNEL_BITS)]
-                            | m_lutBank2
-                                [(a & RGB555_CHANNEL_MASK)
-                                 + ((b & RGB555_CHANNEL_MASK) << RGB555_CHANNEL_BITS)];
-                    *d++ = v;
+                    *dstPix = m_redTable[CLUT555_RED_INDEX(*srcPix, *scratch)]
+                              | m_greenTable[CLUT555_GREEN_INDEX(*srcPix, *scratch)]
+                              | m_blueTable[CLUT_BLUE_INDEX(*srcPix, *scratch)];
+                    dstPix++;
+                    srcPix++;
+                    scratch++;
                 }
             } else {
                 while (count-- > 0) {
-                    u32 a = *s++;
-                    u32 b = *sc++;
-                    u16 v = m_lutBank0
-                                [(a >> RGB565_RED_UP)
-                                 + ((b >> RGB565_GREEN_TO_5_SHIFT) & ~RGB555_CHANNEL_MASK)]
-                            | m_lutBank1
-                                [((a >> RGB565_GREEN_TO_5_SHIFT) & RGB555_CHANNEL_MASK)
-                                 + (((b >> RGB565_GREEN_TO_5_SHIFT) & RGB555_CHANNEL_MASK)
-                                    << RGB555_CHANNEL_BITS)]
-                            | m_lutBank2
-                                [(a & RGB555_CHANNEL_MASK)
-                                 + ((b & RGB555_CHANNEL_MASK) << RGB555_CHANNEL_BITS)];
-                    *d++ = v;
+                    *dstPix = m_redTable[CLUT565_RED_INDEX(*srcPix, *scratch)]
+                              | m_greenTable[CLUT565_GREEN_INDEX(*srcPix, *scratch)]
+                              | m_blueTable[CLUT_BLUE_INDEX(*srcPix, *scratch)];
+                    dstPix++;
+                    srcPix++;
+                    scratch++;
                 }
             }
             break;
         }
         case SHADE_PAL_ALPHA_16: {
-            memcpy(g_scratch, dst, count * 2);
-            u16* pal = m_palDescr->Lut16();
-            if (m_blendVariant) {
-                u8* sc = g_scratch;
+            u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
+            memcpy(g_scratch, dst, count * sizeof(u16));
+            u16* scratch = reinterpret_cast<u16*>(g_scratch); // byte-forced
+            u16* table = m_palDescr->Lut16();
+            if (m_isRgb555) {
                 while (count-- > 0) {
-                    i32 db = dst - g_scratch;
-                    u32 a = pal[*src++];
-                    u32 b = Load16(sc);
-                    u16 r = m_lutBank2
-                        [(a & RGB555_CHANNEL_MASK)
-                         + ((b & RGB555_CHANNEL_MASK) << RGB555_CHANNEL_BITS)];
-                    r |= m_lutBank0
-                        [(a >> RGB555_RED_UP) + ((b >> PIXEL16_GREEN_UP) & ~RGB555_CHANNEL_MASK)];
-                    r |= m_lutBank1
-                        [((a >> PIXEL16_GREEN_UP) & RGB555_CHANNEL_MASK)
-                         + (((b >> PIXEL16_GREEN_UP) & RGB555_CHANNEL_MASK)
-                            << RGB555_CHANNEL_BITS)];
-                    Store16(sc + db, r);
-                    sc += 2;
+                    u16 color = table[*src];
+                    *dstPix = m_redTable[CLUT555_RED_INDEX(color, *scratch)]
+                              | m_greenTable[CLUT555_GREEN_INDEX(color, *scratch)]
+                              | m_blueTable[CLUT_BLUE_INDEX(color, *scratch)];
+                    dstPix++;
+                    src++;
+                    scratch++;
                 }
             } else {
-                u8* sc = g_scratch;
                 while (count-- > 0) {
-                    i32 db = dst - g_scratch;
-                    u32 a = pal[*src++];
-                    u32 b = Load16(sc);
-                    u16 r = m_lutBank2
-                        [(a & RGB555_CHANNEL_MASK)
-                         + ((b & RGB555_CHANNEL_MASK) << RGB555_CHANNEL_BITS)];
-                    r |= m_lutBank0
-                        [(a >> RGB565_RED_UP)
-                         + ((b >> RGB565_GREEN_TO_5_SHIFT) & ~RGB555_CHANNEL_MASK)];
-                    r |= m_lutBank1
-                        [((a >> RGB565_GREEN_TO_5_SHIFT) & RGB555_CHANNEL_MASK)
-                         + (((b >> RGB565_GREEN_TO_5_SHIFT) & RGB555_CHANNEL_MASK)
-                            << RGB555_CHANNEL_BITS)];
-                    Store16(sc + db, r);
-                    sc += 2;
+                    u16 color = table[*src];
+                    *dstPix = m_redTable[CLUT565_RED_INDEX(color, *scratch)]
+                              | m_greenTable[CLUT565_GREEN_INDEX(color, *scratch)]
+                              | m_blueTable[CLUT_BLUE_INDEX(color, *scratch)];
+                    dstPix++;
+                    src++;
+                    scratch++;
                 }
             }
             break;
         }
         case SHADE_DST_BY_LEVEL: {
-            u8* base = m_palDescr->GetData();
+            u8* table = m_palDescr->GetData();
             memcpy(g_scratch, dst, count);
-            u8* sc = g_scratch;
+            u8* scratch = g_scratch;
             while (count-- > 0) {
-                *dst++ = base[(*sc++ << PALETTE_INDEX_BITS) + m_light];
+                *dst = table[(*scratch << PALETTE_INDEX_BITS) + m_light];
+                scratch++;
+                dst++;
             }
             break;
         }
         case SHADE_SRC_BY_LEVEL: {
-            u8* base = m_palDescr->GetData();
+            u8* table = m_palDescr->GetData();
             while (count-- > 0) {
-                *dst++ = base[(*src++ << PALETTE_INDEX_BITS) + m_light];
+                *dst = table[(*src << PALETTE_INDEX_BITS) + m_light];
+                dst++;
+                src++;
             }
             break;
         }
         case SHADE_FILL_LEVEL: {
             while (count-- > 0) {
-                *dst++ = static_cast<u8>(m_light);
+                *dst = static_cast<u8>(m_light);
+                dst++;
             }
             break;
         }
         case SHADE_LERP_LEVEL: {
-            u8* pal = m_palDescr->GetData();
+            u8* table = m_palDescr->GetData();
             memcpy(g_scratch, dst, count);
-            u8* sc = g_scratch;
+            u8* scratch = g_scratch;
             while (count-- > 0) {
-                i32 s = pal[*sc++ + PALETTE_ENTRY_COUNT];
-                i32 d = pal[*src + PALETTE_ENTRY_COUNT];
-                i32 t = (d - s) * m_light / 255 + s;
-                *dst++ = pal[t];
+                i32 from = table[*scratch + PALETTE_ENTRY_COUNT];
+                i32 to = table[*src + PALETTE_ENTRY_COUNT];
+                *dst = table[(to - from) * m_light / SHADE_LIGHT_MAX + from];
+                scratch++;
+                dst++;
                 src++;
             }
             break;
@@ -1340,164 +1321,145 @@ void CDDrawShadeBlit::ConvertRow(u8* dst, u8* src, i32 count) {
 
 RVA(0x0014cfc0, 0x620)
 void CDDrawShadeBlit::ConvertRowFlip(u8* dst, u8* src, i32 count) {
-    u8* base = m_palDescr ? m_palDescr->GetData() : src;
+    u8* table;
+    if (m_palDescr) {
+        table = m_palDescr->GetData();
+    }
     switch (m_drawType) {
         case SHADE_DST_BY_SRC: {
             memcpy(g_scratch, dst - count + 1, count);
-            u8* sc = &g_scratch[count - 1];
-            u8* ss = src;
+            u8* scratch = &g_scratch[count - 1];
             while (count-- > 0) {
-                u8* row = base + (*sc-- << PALETTE_INDEX_BITS);
-                *dst-- = row[*ss++];
+                *dst = table[(*scratch << PALETTE_INDEX_BITS) + *src];
+                scratch--;
+                dst--;
+                src++;
             }
             break;
         }
         case SHADE_DST_BY_SRC_16: {
-            u16* pal1 = m_palDescr->Lut16();
-            u16* pal2 = g_greyShadeTable->Lut16();
-            memcpy(g_scratch, dst - count * 2 - 2, count * 2);
-            u8* sc = &g_scratch[count * 2 - 2];
-            u8* ss = src;
+            u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
+            u16* table16 = m_palDescr->Lut16();
+            u16* grey = g_greyShadeTable->Lut16();
+            memcpy(g_scratch, dst - (count + 1) * sizeof(u16), count * sizeof(u16));
+            u16* scratch =
+                reinterpret_cast<u16*>(&g_scratch[(count - 1) * sizeof(u16)]); // byte-forced
             while (count-- > 0) {
-                u32 idx = pal2[Load16(sc)];
-                dst -= 2;
-                sc -= 2;
-                u32 hi = *ss++;
-                hi >>= CLUT_ALPHA_NIBBLE_SHIFT;
-                idx += hi << CLUT_ALPHA_INDEX_SHIFT;
-                Store16(dst + 2, pal1[idx]);
+                u32 level = *src >> CLUT_ALPHA_NIBBLE_SHIFT;
+                *dstPix = table16[grey[*scratch] + (level << CLUT_ALPHA_INDEX_SHIFT)];
+                dstPix--;
+                scratch--;
+                src++;
             }
             break;
         }
         case SHADE_PAL_16: {
-            u16* pal = m_palDescr->Lut16();
-            u8* sw = dst;
+            u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
+            u16* table16 = m_palDescr->Lut16();
             while (count-- > 0) {
-                Store16(sw, pal[*src++]);
-                sw -= 2;
+                *dstPix = table16[*src];
+                dstPix--;
+                src++;
             }
             break;
         }
         case SHADE_ALPHA_16: {
-            memcpy(g_scratch, dst - count * 2 - 2, count * 2);
-            u16* sc = reinterpret_cast<u16*>(&g_scratch[count * 2 - 2]); // byte-forced
-            u16* d = reinterpret_cast<u16*>(dst);                        // byte-forced
-            u16* s = reinterpret_cast<u16*>(src);                        // byte-forced
-            if (m_blendVariant) {
+            u16 red, green, blue;
+            memcpy(g_scratch, dst - (count + 1) * sizeof(u16), count * sizeof(u16));
+            u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
+            u16* srcPix = reinterpret_cast<u16*>(src); // byte-forced
+            u16* scratch =
+                reinterpret_cast<u16*>(&g_scratch[(count - 1) * sizeof(u16)]); // byte-forced
+            if (m_isRgb555) {
                 while (count-- > 0) {
-                    u32 b = *sc;
-                    u32 a = *s;
-                    u16 v = m_lutBank0
-                                [(a >> RGB555_RED_UP)
-                                 + ((b >> PIXEL16_GREEN_UP) & ~RGB555_CHANNEL_MASK)]
-                            | m_lutBank1
-                                [((a >> PIXEL16_GREEN_UP) & RGB555_CHANNEL_MASK)
-                                 + (((b >> PIXEL16_GREEN_UP) & RGB555_CHANNEL_MASK)
-                                    << RGB555_CHANNEL_BITS)]
-                            | m_lutBank2
-                                [(a & RGB555_CHANNEL_MASK)
-                                 + ((b & RGB555_CHANNEL_MASK) << RGB555_CHANNEL_BITS)];
-                    *d = v;
-                    d--;
-                    s++;
-                    sc--;
+                    red = m_redTable[CLUT555_RED_INDEX(*srcPix, *scratch)];
+                    blue = m_blueTable[CLUT_BLUE_INDEX(*srcPix, *scratch)];
+                    green = m_greenTable[CLUT555_GREEN_INDEX(*srcPix, *scratch)];
+                    *dstPix = red | green | blue;
+                    dstPix--;
+                    srcPix++;
+                    scratch--;
                 }
             } else {
                 while (count-- > 0) {
-                    u32 b = *sc;
-                    u32 a = *s;
-                    u16 v = m_lutBank0
-                                [(a >> RGB565_RED_UP)
-                                 + ((b >> RGB565_GREEN_TO_5_SHIFT) & ~RGB555_CHANNEL_MASK)]
-                            | m_lutBank1
-                                [((a >> RGB565_GREEN_TO_5_SHIFT) & RGB555_CHANNEL_MASK)
-                                 + (((b >> RGB565_GREEN_TO_5_SHIFT) & RGB555_CHANNEL_MASK)
-                                    << RGB555_CHANNEL_BITS)]
-                            | m_lutBank2
-                                [(a & RGB555_CHANNEL_MASK)
-                                 + ((b & RGB555_CHANNEL_MASK) << RGB555_CHANNEL_BITS)];
-                    *d = v;
-                    d--;
-                    s++;
-                    sc--;
+                    red = m_redTable[CLUT565_RED_INDEX(*srcPix, *scratch)];
+                    blue = m_blueTable[CLUT_BLUE_INDEX(*srcPix, *scratch)];
+                    green = m_greenTable[CLUT565_GREEN_INDEX(*srcPix, *scratch)];
+                    *dstPix = red | green | blue;
+                    dstPix--;
+                    srcPix++;
+                    scratch--;
                 }
             }
             break;
         }
         case SHADE_PAL_ALPHA_16: {
-            memcpy(g_scratch, dst - count * 2 - 2, count * 2);
-            u8* sc = &g_scratch[count * 2 - 2];
-            u8* sw = dst;
-            u16* pal = m_palDescr->Lut16();
-            if (m_blendVariant) {
+            u16 red, green, blue;
+            memcpy(g_scratch, dst - (count + 1) * sizeof(u16), count * sizeof(u16));
+            u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
+            u16* table16 = m_palDescr->Lut16();
+            u16* scratch =
+                reinterpret_cast<u16*>(&g_scratch[(count - 1) * sizeof(u16)]); // byte-forced
+            if (m_isRgb555) {
                 while (count-- > 0) {
-                    u32 a = pal[*src++];
-                    u32 d = Load16(sc);
-                    u16 r = m_lutBank1
-                        [((a >> PIXEL16_GREEN_UP) & RGB555_CHANNEL_MASK)
-                         + (((d >> PIXEL16_GREEN_UP) & RGB555_CHANNEL_MASK)
-                            << RGB555_CHANNEL_BITS)];
-                    r |= m_lutBank0
-                        [(a >> RGB555_RED_UP) + ((d >> PIXEL16_GREEN_UP) & ~RGB555_CHANNEL_MASK)];
-                    r |= m_lutBank2
-                        [(a & RGB555_CHANNEL_MASK)
-                         + ((d & RGB555_CHANNEL_MASK) << RGB555_CHANNEL_BITS)];
-                    Store16(sw, r);
-                    sc -= 2;
-                    sw -= 2;
+                    u16 color = table16[*src];
+                    red = m_redTable[CLUT555_RED_INDEX(color, *scratch)];
+                    blue = m_blueTable[CLUT_BLUE_INDEX(color, *scratch)];
+                    green = m_greenTable[CLUT555_GREEN_INDEX(color, *scratch)];
+                    *dstPix = red | green | blue;
+                    dstPix--;
+                    src++;
+                    scratch--;
                 }
             } else {
                 while (count-- > 0) {
-                    u32 a = pal[*src++];
-                    u32 d = Load16(sc);
-                    u16 r = m_lutBank1
-                        [((a >> RGB565_GREEN_TO_5_SHIFT) & RGB555_CHANNEL_MASK)
-                         + (((d >> RGB565_GREEN_TO_5_SHIFT) & RGB555_CHANNEL_MASK)
-                            << RGB555_CHANNEL_BITS)];
-                    r |= m_lutBank0
-                        [(a >> RGB565_RED_UP)
-                         + ((d >> RGB565_GREEN_TO_5_SHIFT) & ~RGB555_CHANNEL_MASK)];
-                    r |= m_lutBank2
-                        [(a & RGB555_CHANNEL_MASK)
-                         + ((d & RGB555_CHANNEL_MASK) << RGB555_CHANNEL_BITS)];
-                    Store16(sw, r);
-                    sc -= 2;
-                    sw -= 2;
+                    u16 color = table16[*src];
+                    red = m_redTable[CLUT565_RED_INDEX(color, *scratch)];
+                    blue = m_blueTable[CLUT_BLUE_INDEX(color, *scratch)];
+                    green = m_greenTable[CLUT565_GREEN_INDEX(color, *scratch)];
+                    *dstPix = red | green | blue;
+                    dstPix--;
+                    src++;
+                    scratch--;
                 }
             }
             break;
         }
         case SHADE_DST_BY_LEVEL: {
             memcpy(g_scratch, dst - count + 1, count);
-            u8* sc = &g_scratch[count - 1];
+            u8* scratch = &g_scratch[count - 1];
             while (count-- > 0) {
-                *dst-- = base[(*sc-- << PALETTE_INDEX_BITS) + m_light];
+                *dst = table[(*scratch << PALETTE_INDEX_BITS) + m_light];
+                scratch--;
+                dst--;
             }
             break;
         }
         case SHADE_SRC_BY_LEVEL: {
-            u8* ss = src;
             while (count-- > 0) {
-                *dst-- = base[(*ss++ << PALETTE_INDEX_BITS) + m_light];
+                *dst = table[(*src << PALETTE_INDEX_BITS) + m_light];
+                dst--;
+                src++;
             }
             break;
         }
         case SHADE_FILL_LEVEL: {
             while (count-- > 0) {
-                *dst-- = static_cast<u8>(m_light);
+                *dst = static_cast<u8>(m_light);
+                dst--;
             }
             break;
         }
         case SHADE_LERP_LEVEL: {
             memcpy(g_scratch, dst - count - 1, count);
-            u8* sc = &g_scratch[count + 1];
-            u8* ss = src;
+            u8* scratch = &g_scratch[count + 1];
             while (count-- > 0) {
-                i32 s = base[*sc-- + PALETTE_ENTRY_COUNT];
-                i32 d = base[*ss + PALETTE_ENTRY_COUNT];
-                i32 t = (d - s) * m_light / 255 + s;
-                *dst-- = base[t];
-                ss++;
+                i32 from = table[*scratch + PALETTE_ENTRY_COUNT];
+                i32 to = table[*src + PALETTE_ENTRY_COUNT];
+                *dst = table[(to - from) * m_light / SHADE_LIGHT_MAX + from];
+                scratch--;
+                dst--;
+                src++;
             }
             break;
         }
@@ -1508,88 +1470,74 @@ RVA(0x0014d5e0, 0x370)
 void CDDrawShadeBlit::ConvertRowDoubleFwd(u8* dst, u8* src, i32 count, i32 rowDelta) {
     switch (m_drawType) {
         case SHADE_DST_BY_SRC: {
-            u8* base = m_palDescr->GetData();
+            u8* table = m_palDescr->GetData();
             memcpy(g_scratch, dst, count);
-            u8* sc = g_scratch;
+            u8* scratch = g_scratch;
             while (count-- > 0) {
-                dst[0] = base[(*sc << PALETTE_INDEX_BITS) + *src];
-                dst[rowDelta] = base[(*sc << PALETTE_INDEX_BITS) + *src];
+                *dst = table[(*scratch << PALETTE_INDEX_BITS) + *src];
+                dst[rowDelta] = table[(*scratch << PALETTE_INDEX_BITS) + *src];
                 dst++;
-                sc++;
+                scratch++;
                 src++;
             }
             break;
         }
         case SHADE_DST_BY_LEVEL: {
-            u8* base = m_palDescr->GetData();
+            u8* table = m_palDescr->GetData();
             memcpy(g_scratch, dst, count);
-            u8* sc = g_scratch;
+            u8* scratch = g_scratch;
             while (count-- > 0) {
-                dst[0] = base[(*sc << PALETTE_INDEX_BITS) + m_light];
-                dst[rowDelta] = base[(*sc << PALETTE_INDEX_BITS) + m_light];
+                *dst = table[(*scratch << PALETTE_INDEX_BITS) + m_light];
+                dst[rowDelta] = table[(*scratch << PALETTE_INDEX_BITS) + m_light];
+                scratch++;
                 dst++;
-                sc++;
             }
             break;
         }
         case SHADE_DST_BY_SRC_16: {
-            u16* pal1 = m_palDescr->Lut16();
-            u16* pal2 = g_greyShadeTable->Lut16();
-            memcpy(g_scratch, dst, count * 2);
-            u16* d = reinterpret_cast<u16*>(dst);        // byte-forced
-            u16* sc = reinterpret_cast<u16*>(g_scratch); // byte-forced
+            u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
+            u16* table = m_palDescr->Lut16();
+            u16* grey = g_greyShadeTable->Lut16();
+            memcpy(g_scratch, dst, count * sizeof(u16));
+            u16* scratch = reinterpret_cast<u16*>(g_scratch); // byte-forced
             while (count-- > 0) {
-                u32 idx = pal2[*sc++];
-                u32 hi = *src++;
-                hi >>= CLUT_ALPHA_NIBBLE_SHIFT;
-                idx += hi << CLUT_ALPHA_INDEX_SHIFT;
-                u16 v = pal1[idx];
-                d[0] = v;
-                d[rowDelta / 2] = v;
-                d++;
+                u32 level = *src >> CLUT_ALPHA_NIBBLE_SHIFT;
+                u16 color = table[grey[*scratch] + (level << CLUT_ALPHA_INDEX_SHIFT)];
+                *dstPix = color;
+                dstPix[rowDelta / 2] = color;
+                dstPix++;
+                scratch++;
+                src++;
             }
             break;
         }
         case SHADE_ALPHA_16: {
-            memcpy(g_scratch, dst, count * 2);
-            u16* d = reinterpret_cast<u16*>(dst);        // byte-forced
-            u16* s = reinterpret_cast<u16*>(src);        // byte-forced
-            u16* sc = reinterpret_cast<u16*>(g_scratch); // byte-forced
-            if (m_blendVariant) {
+            u16 red, green, blue;
+            u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
+            memcpy(g_scratch, dst, count * sizeof(u16));
+            u16* srcPix = reinterpret_cast<u16*>(src);        // byte-forced
+            u16* scratch = reinterpret_cast<u16*>(g_scratch); // byte-forced
+            if (m_isRgb555) {
                 while (count-- > 0) {
-                    u32 a = *s++;
-                    u32 b = *sc++;
-                    i32 v = m_lutBank0
-                                [(a >> RGB555_RED_UP)
-                                 + ((b >> PIXEL16_GREEN_UP) & ~RGB555_CHANNEL_MASK)]
-                            | m_lutBank1
-                                [((a >> PIXEL16_GREEN_UP) & RGB555_CHANNEL_MASK)
-                                 + (((b >> PIXEL16_GREEN_UP) & RGB555_CHANNEL_MASK)
-                                    << RGB555_CHANNEL_BITS)]
-                            | m_lutBank2
-                                [(a & RGB555_CHANNEL_MASK)
-                                 + ((b & RGB555_CHANNEL_MASK) << RGB555_CHANNEL_BITS)];
-                    u16* p = d++;
-                    p[0] = v;
-                    p[rowDelta / 2] = v;
+                    red = m_redTable[CLUT555_RED_INDEX(*srcPix, *scratch)];
+                    green = m_greenTable[CLUT555_GREEN_INDEX(*srcPix, *scratch)];
+                    blue = m_blueTable[CLUT_BLUE_INDEX(*srcPix, *scratch)];
+                    *dstPix = red | green | blue;
+                    dstPix[rowDelta / 2] = red | green | blue;
+                    dstPix++;
+                    srcPix++;
+                    scratch++;
                 }
             } else {
                 while (count-- > 0) {
-                    u32 a = *s++;
-                    u32 b = *sc++;
-                    i32 v = m_lutBank0
-                                [(a >> RGB565_RED_UP)
-                                 + ((b >> RGB565_GREEN_TO_5_SHIFT) & ~RGB555_CHANNEL_MASK)]
-                            | m_lutBank1
-                                [((a >> RGB565_GREEN_TO_5_SHIFT) & RGB555_CHANNEL_MASK)
-                                 + (((b >> RGB565_GREEN_TO_5_SHIFT) & RGB555_CHANNEL_MASK)
-                                    << RGB555_CHANNEL_BITS)]
-                            | m_lutBank2
-                                [(a & RGB555_CHANNEL_MASK)
-                                 + ((b & RGB555_CHANNEL_MASK) << RGB555_CHANNEL_BITS)];
-                    u16* p = d++;
-                    p[0] = v;
-                    p[rowDelta / 2] = v;
+                    red = m_redTable[CLUT565_RED_INDEX(*srcPix, *scratch)];
+                    green = m_greenTable[CLUT565_GREEN_INDEX(*srcPix, *scratch)];
+                    blue = m_blueTable[CLUT_BLUE_INDEX(*srcPix, *scratch)];
+                    *dstPix = red | green | blue;
+                    dstPix[rowDelta / 2] = red | green | blue;
+                    dstPix++;
+                    srcPix++;
+                    scratch++;
                 }
             }
             break;
@@ -1601,93 +1549,76 @@ RVA(0x0014d950, 0x3a0)
 void CDDrawShadeBlit::ConvertRowDouble(u8* dst, u8* src, i32 count, i32 rowDelta) {
     switch (m_drawType) {
         case SHADE_DST_BY_SRC: {
-            u8* base = m_palDescr->GetData();
+            u8* table = m_palDescr->GetData();
             memcpy(g_scratch, dst - count + 1, count);
-            u8* sc = &g_scratch[count - 1];
+            u8* scratch = &g_scratch[count - 1];
             while (count-- > 0) {
-                dst[0] = base[(*sc << PALETTE_INDEX_BITS) + *src];
-                dst[rowDelta] = base[(*sc << PALETTE_INDEX_BITS) + *src];
+                *dst = table[(*scratch << PALETTE_INDEX_BITS) + *src];
+                dst[rowDelta] = table[(*scratch << PALETTE_INDEX_BITS) + *src];
+                scratch--;
                 dst--;
-                sc--;
                 src++;
             }
             break;
         }
         case SHADE_DST_BY_LEVEL: {
-            u8* base = m_palDescr->GetData();
+            u8* table = m_palDescr->GetData();
             memcpy(g_scratch, dst - count + 1, count);
-            u8* sc = &g_scratch[count - 1];
+            u8* scratch = &g_scratch[count - 1];
             while (count-- > 0) {
-                dst[0] = base[(*sc << PALETTE_INDEX_BITS) + m_light];
-                dst[rowDelta] = base[(*sc << PALETTE_INDEX_BITS) + *src];
+                *dst = table[(*scratch << PALETTE_INDEX_BITS) + m_light];
+                dst[rowDelta] = table[(*scratch << PALETTE_INDEX_BITS) + *src];
+                scratch--;
                 dst--;
-                sc--;
             }
             break;
         }
         case SHADE_DST_BY_SRC_16: {
-            u16* pal1 = m_palDescr->Lut16();
-            u16* pal2 = g_greyShadeTable->Lut16();
-            memcpy(g_scratch, dst - count * 2 - 2, count * 2);
-            u8* sc = &g_scratch[count * 2 - 2];
+            u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
+            u16* table = m_palDescr->Lut16();
+            u16* grey = g_greyShadeTable->Lut16();
+            memcpy(g_scratch, dst - (count + 1) * sizeof(u16), count * sizeof(u16));
+            u16* scratch =
+                reinterpret_cast<u16*>(&g_scratch[(count - 1) * sizeof(u16)]); // byte-forced
             while (count-- > 0) {
-                i32 rd = rowDelta / 2 * 2;
-                u32 idx = pal2[Load16(sc)];
-                u32 hi = *src++;
-                hi >>= CLUT_ALPHA_NIBBLE_SHIFT;
-                idx += hi << CLUT_ALPHA_INDEX_SHIFT;
-                u16 v = pal1[idx];
-                Store16(dst, v);
-                Store16(dst + rd, v);
-                dst -= 2;
-                sc -= 2;
+                u32 level = *src >> CLUT_ALPHA_NIBBLE_SHIFT;
+                u16 color = table[grey[*scratch] + (level << CLUT_ALPHA_INDEX_SHIFT)];
+                *dstPix = color;
+                dstPix[rowDelta / 2] = color;
+                dstPix--;
+                scratch--;
+                src++;
             }
             break;
         }
         case SHADE_ALPHA_16: {
-            memcpy(g_scratch, dst - count * 2 - 2, count * 2);
-            u16* d = reinterpret_cast<u16*>(dst);                        // byte-forced
-            u16* s = reinterpret_cast<u16*>(src);                        // byte-forced
-            u16* sc = reinterpret_cast<u16*>(&g_scratch[count * 2 - 2]); // byte-forced
-            if (m_blendVariant) {
+            u16 red, green, blue;
+            memcpy(g_scratch, dst - (count + 1) * sizeof(u16), count * sizeof(u16));
+            u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
+            u16* srcPix = reinterpret_cast<u16*>(src); // byte-forced
+            u16* scratch =
+                reinterpret_cast<u16*>(&g_scratch[(count - 1) * sizeof(u16)]); // byte-forced
+            if (m_isRgb555) {
                 while (count-- > 0) {
-                    u32 a = *s;
-                    u32 b = *sc;
-                    i32 v = m_lutBank0
-                                [(a >> RGB555_RED_UP)
-                                 + ((b >> PIXEL16_GREEN_UP) & ~RGB555_CHANNEL_MASK)]
-                            | m_lutBank1
-                                [((a >> PIXEL16_GREEN_UP) & RGB555_CHANNEL_MASK)
-                                 + (((b >> PIXEL16_GREEN_UP) & RGB555_CHANNEL_MASK)
-                                    << RGB555_CHANNEL_BITS)]
-                            | m_lutBank2
-                                [(a & RGB555_CHANNEL_MASK)
-                                 + ((b & RGB555_CHANNEL_MASK) << RGB555_CHANNEL_BITS)];
-                    d[0] = v;
-                    d[rowDelta / 2] = v;
-                    d--;
-                    s++;
-                    sc--;
+                    red = m_redTable[CLUT555_RED_INDEX(*srcPix, *scratch)];
+                    green = m_greenTable[CLUT555_GREEN_INDEX(*srcPix, *scratch)];
+                    blue = m_blueTable[CLUT_BLUE_INDEX(*srcPix, *scratch)];
+                    *dstPix = red | green | blue;
+                    dstPix[rowDelta / 2] = red | green | blue;
+                    dstPix--;
+                    srcPix++;
+                    scratch--;
                 }
             } else {
                 while (count-- > 0) {
-                    u32 a = *s;
-                    u32 b = *sc;
-                    i32 v = m_lutBank0
-                                [(a >> RGB565_RED_UP)
-                                 + ((b >> RGB565_GREEN_TO_5_SHIFT) & ~RGB555_CHANNEL_MASK)]
-                            | m_lutBank1
-                                [((a >> RGB565_GREEN_TO_5_SHIFT) & RGB555_CHANNEL_MASK)
-                                 + (((b >> RGB565_GREEN_TO_5_SHIFT) & RGB555_CHANNEL_MASK)
-                                    << RGB555_CHANNEL_BITS)]
-                            | m_lutBank2
-                                [(a & RGB555_CHANNEL_MASK)
-                                 + ((b & RGB555_CHANNEL_MASK) << RGB555_CHANNEL_BITS)];
-                    d[0] = v;
-                    d[rowDelta / 2] = v;
-                    d--;
-                    s++;
-                    sc--;
+                    red = m_redTable[CLUT565_RED_INDEX(*srcPix, *scratch)];
+                    green = m_greenTable[CLUT565_GREEN_INDEX(*srcPix, *scratch)];
+                    blue = m_blueTable[CLUT_BLUE_INDEX(*srcPix, *scratch)];
+                    *dstPix = red | green | blue;
+                    dstPix[rowDelta / 2] = red | green | blue;
+                    dstPix--;
+                    srcPix++;
+                    scratch--;
                 }
             }
             break;
