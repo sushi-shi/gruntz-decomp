@@ -39,7 +39,7 @@ Archived units out of retail's order:
 - `zbitsetctdt` references `zErrHandler::zErrHandler(const char*)` before
   `zBitSet::fixup`; retail loads `zbitsetfixup` before `ehctdt` and `ehsrch`.
 
-References that differ from retail's objects. With all five changed, the
+References that differ from retail's objects. With all four changed, the
 replay gives retail's arrival order for every CRT and iostream member and
 every import thunk, and retail's import for every IAT slot:
 
@@ -49,7 +49,6 @@ every import thunk, and retail's import for every IAT slot:
 | `gruntzmgr` | `__strupr` | `_strupr` (`strupr`) | `strupr.obj` arrives behind `chdir.obj` |
 | `fadershape` | `__access` | `_access` (`access`) | `access.obj` arrives in LIBCMT's third visit |
 | `savegame` | `__itoa` | `_itoa` (`itoa`) | `xtoa.obj` arrives where a CRT member asks for it, not where `savegame` would |
-| `gruntzmgr` | `_memmove` | nothing | `memmove.obj` arrives where MFC asks for it; the reference comes from the `CArray` members below |
 
 Also open:
 
@@ -67,13 +66,6 @@ Also open:
 
 ## Source: what the objects contain
 
-- `CArray<T>` members (`InsertAt`, `SetAtGrow`, `Append`, `Copy`, `SetSize`,
-  `Add`, `ConstructElements`) are emitted in `fadermgr`, `gruntzmgr` and
-  `shadetablecache`; retail has none of them. In `gruntzmgr` they add 20
-  incremental thunks.
-- `gruntbehavior` emits `CGameObject::SetSortKey` out of line, with a thunk;
-  retail has no such body.
-- Startup: `actionarea` has 18 `$E` initializer helpers retail lacks.
 - Incremental thunks: `BattlezMapComboEditProc`, `MultiMapComboEditProc` and
   `NoopSync` have one and retail reaches them without. Retail has thunks to
   `0x0bd4c0`, `0x0bd4e0` and `0x0e57d0`, which the census does not list as
@@ -83,15 +75,52 @@ Also open:
   `wwdobjmgr`, `mapmgr`, `actionarea`, `menupage`), in `.rdata`
   (`serialobjectfactory`, `statusbarmgr`, `gruntzmgr`) and in `.data`.
 - Functions kept from another object than the unit whose retail band holds
-  them: `ddrawsubmgr` from `ddrawsurfacemgr`, `gruntzmapmgr` from
-  `gruntzmgr`, `wwdfactoryobject` from `wwdobjmgr`, `imageset3g` from
-  `gamelevel`. The unit boundaries there are not retail's objects.
-- `.bss`: retail keeps more storage behind `g_netChatPacket`,
-  `g_ackThrottleDeadline`, `g_optionsOpenedPacket`, `g_optionsClosedPacket`
-  (`multi`), `g_infoMaster` (`gameinfostring`), `s_freeList` of
-  `CPtrListPool<GruntRec>` (`netsessionmgr`), `g_sequenceListBuffer`
-  (`netcmdslot`) and `NetLobby::g_sessionFlag` (`netlobbydialogs`). Order
-  inside an object: `gruntz verify bss-order`.
+  them:
+  * `gruntzmapmgr` from `gruntzmgr`: retail's `gruntzmgr` object begins at
+    `0x0826a0` with its nine initializer pairs (startup slots 660 to 668) and
+    runs to `0x093ce7`. `link_order.tsv` gives `0x082430..0x085db7` to
+    `gruntzmapmgr`, whose object ends with `CGameLevel::LookupTile` at
+    `0x082673`, and lists `gruntzmgrcmd` and `gruntzmgrtick` as objects of
+    their own although `HandleCommand` and `PerFrameTick` stand inside the
+    same object. The band rows are to be corrected and the three units
+    merged.
+  * `ddrawsubmgr` from `ddrawsurfacemgr`, `wwdfactoryobject` from
+    `wwdobjmgr`, `imageset3g` from `gamelevel`: the earlier object stores the
+    vtables through inline constructors, so cl 5.0 gives it the vtable and
+    the scalar deleting destructor, and the linker keeps the first copy.
+    Retail has every one of these `??_G` directly before its destructor, in
+    the later band, and none behind the function that stores the vtable
+    (`CGameWorld::Init` is followed by `Cleanup`). `CFileMem` and
+    `CFileMemBase` stand complete and in class order at
+    `0x157850..0x157a7f`, the members our headers define inline between the
+    ones `DDrawSubMgr.cpp` defines, so one object defines all of them.
+    Compiling both files as one object does not give retail's order either:
+    `??_G` still follows the first function that needs the vtable. The same
+    difference shows inside single objects (112 of 289 paired `??_G` are out
+    of retail's order), so the open question is where cl emits `??_G`, not
+    which file holds the functions.
+- `.bss`: storage retail keeps that no retail instruction reads or writes,
+  so no global can be given to it:
+  * `multi`: `0x2477e0..0x2487e0` behind `g_netChatPacket` (the size of four
+    more wire buffers), `0x2487e1..0x248ce0` behind the byte
+    `NetDlgSessionStop` clears, and about 130 bytes behind
+    `g_ackThrottleDeadline`;
+  * `netsessionmgr`: `0x24a4a8..0x24a8a8` before `g_netGruntRecMsg` and about
+    1,160 bytes behind `s_freeList` of `CPtrListPool<GruntRec>`;
+  * `netcmdslot`: `g_sequenceListBuffer` has `0x480` bytes to the next global
+    (ours is `0x40`), and about 130 bytes follow the unit's last global;
+  * about 100 bytes at the end of the block of `attractstate`,
+    `checkpointdlg`, `tilescan`, `gruntcombat`, `brickzload`, `multihelpdlg`,
+    `hazardlogic` and `droppedobject`, which `utils`, `tiletriggercontainer`
+    and `gruntvoice` do not have.
+
+  An object's block is its size plus a fifth (link 5.10's incremental
+  allotment), which gives the sizes above. Several globals stand in another
+  object's block than the unit that defines them (`NetLobby::g_curDlg`,
+  `g_cfgWord` and `g_logFile` in `gruntzmgr`'s). Order inside an object:
+  `gruntz verify bss-order`; the nine `GruntDirectionCell` header statics are
+  out of retail's order in every unit, so their names are not the original
+  ones.
 
 ## Wrong referents behind equal bytes
 
