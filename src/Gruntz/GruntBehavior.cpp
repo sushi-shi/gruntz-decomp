@@ -1351,7 +1351,7 @@ i32 CGrunt::UpdateDeathAnimation() {
     if (m_deathType == DEATH_DROP) {
         return 0;
     }
-    if (m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta) == 1) {
+    if (m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta) == ANIM_EVENT_COMPLETE) {
         if (m_activePickupType == PICKUP_BOMB && m_deathType != DEATH_MELT) {
             m_triggerMgr
                 ->ApplyExplosion(m_object->m_screenX, m_object->m_screenY, 1, m_playerIndex);
@@ -1362,7 +1362,7 @@ i32 CGrunt::UpdateDeathAnimation() {
                 m_playerIndex,
                 IDX(m_colorIndex),
                 m_deathType != DEATH_MELT,
-                0x19
+                25
             );
         }
     }
@@ -1382,12 +1382,12 @@ i32 CGrunt::UpdateDeathAnimation() {
             m_idleWindowTiming.Start(decayTime);
         }
         u32 elapsed = m_idleWindowTiming.Elapsed();
-        CWwdSpriteObject* o = m_object;
-        i32 r = static_cast<i32>(
-            (static_cast<double>(elapsed) * 256.0
-             / static_cast<double>(g_buteMgr.GetDword("Grunt", "DecayTime", 3000)))
+        CWwdSpriteObject* sprite = m_object;
+        i32 fade = static_cast<i32>(
+            static_cast<double>(elapsed) * 256.0
+            / static_cast<double>(g_buteMgr.GetDword("Grunt", "DecayTime", 3000))
         );
-        SET_DRAW_FILL_FRACTION(o, SHADE_PAL_ALPHA_16, r);
+        SET_DRAW_FILL_FRACTION(sprite, SHADE_PAL_ALPHA_16, fade);
         return 0;
     }
     UnregisterFromBoard(0);
@@ -1405,12 +1405,12 @@ i32 CGrunt::UpdateDecayFade() {
         return 0;
     }
     u32 elapsed = m_idleWindowTiming.Elapsed();
-    CWwdSpriteObject* o = m_object;
-    i32 r = static_cast<i32>(
-        (static_cast<double>(elapsed) * 256.0
-         / static_cast<double>(g_buteMgr.GetDword("Grunt", "DecayTime", 3000)))
+    CWwdSpriteObject* sprite = m_object;
+    i32 fade = static_cast<i32>(
+        static_cast<double>(elapsed) * 256.0
+        / static_cast<double>(g_buteMgr.GetDword("Grunt", "DecayTime", 3000))
     );
-    SET_DRAW_FILL_FRACTION(o, SHADE_PAL_ALPHA_16, r);
+    SET_DRAW_FILL_FRACTION(sprite, SHADE_PAL_ALPHA_16, fade);
     return 0;
 }
 
@@ -1438,18 +1438,18 @@ i32 CGrunt::UpdateAttackIdleAnimation() {
     if (m_stamina >= STAMINA_FULL) {
         if (m_attackQueued != false) {
             m_attackQueued = false;
-            CGrunt* n =
+            CGrunt* target =
                 m_triggerMgr->UnitAt(m_attackTarget.m_playerIndex, m_attackTarget.m_unitIndex);
-            if (n != NULL && n->IsEntranceCommitted() != false) {
+            if (target != NULL && target->IsEntranceCommitted() != false) {
                 if (IsWithinReach(
-                        n->GetSpriteObject()->m_screenX,
-                        n->GetSpriteObject()->m_screenY
+                        target->GetSpriteObject()->m_screenX,
+                        target->GetSpriteObject()->m_screenY
                     )) {
                     AttackGrunt(
                         m_attackTarget.m_playerIndex,
                         m_attackTarget.m_unitIndex,
-                        n->GetSpriteObject()->m_screenX,
-                        n->GetSpriteObject()->m_screenY
+                        target->GetSpriteObject()->m_screenX,
+                        target->GetSpriteObject()->m_screenY
                     );
                 }
             }
@@ -1503,16 +1503,14 @@ i32 CGrunt::StartTargetedAttackAnimation(i32 targetPlayerIndex, i32 targetUnitIn
 
     PLAY_GRUNT_CUE_IN_VIEW(GRUNT_VOICE_ATTACK);
 
-    {
-        m_object->SetSortKey(m_object->m_screenY + 0x186c1);
-    }
+    m_object->SetSortKey(m_object->m_screenY + 0x186c1);
 
     SwitchAnimation(AT(m_poseAttack, pose));
 
     DECLARE_FIRST_ANIMATION_FRAME(frame, desc, el)
 
     SetImageFrameByName(FacingData()->AttackName().GetBuffer(0), frame);
-    m_struckPose = 1;
+    m_struckPose = IDX(GRUNT_STRUCK2);
     return 0;
 }
 
@@ -1526,14 +1524,14 @@ i32 CGrunt::StartRangedAttackAnimation() {
     DECLARE_FIRST_ANIMATION_FRAME(frame, desc, el)
 
     SetImageFrameByName(FacingData()->AttackName().GetBuffer(0), frame);
-    m_struckPose = 1;
+    m_struckPose = IDX(GRUNT_STRUCK2);
     return 0;
 }
 
 RVA(0x00061cb0, 0x380)
 i32 CGrunt::StepAttackFire() {
     i32 advanced = m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
-    i32 flag = 0;
+    b32 targetGone = false;
     if (advanced == ANIM_EVENT_EFFECT_FRAME) {
 
         switch (m_activePickupType) {
@@ -1542,7 +1540,7 @@ i32 CGrunt::StepAttackFire() {
             case GRUNT_ROCK:
             case GRUNT_WELDER:
             case GRUNT_WINGZ: {
-                CWwdSpriteObject* spr = g_gameReg->World()->ChildGroup()->CreateSprite(
+                CWwdSpriteObject* sprite = g_gameReg->World()->ChildGroup()->CreateSprite(
                     0,
                     m_object->m_screenX,
                     m_object->m_screenY,
@@ -1550,9 +1548,10 @@ i32 CGrunt::StepAttackFire() {
                     "Projectile",
                     WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
                 );
-                spr->GetLogicRecord()->Dispatch(spr);
-                CProjectile* s = static_cast<CProjectile*>(spr->GetLogicRecord()->UserLogic());
-                if (s->LaunchProjectile(
+                sprite->GetLogicRecord()->Dispatch(sprite);
+                CProjectile* projectile =
+                    static_cast<CProjectile*>(sprite->GetLogicRecord()->UserLogic());
+                if (projectile->LaunchProjectile(
                         m_activePickupType,
                         m_playerIndex,
                         m_unitIndex,
@@ -1562,12 +1561,12 @@ i32 CGrunt::StepAttackFire() {
                         m_object->m_screenY
                     )
                     == 0) {
-                    s->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+                    projectile->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 }
                 break;
             }
             case GRUNT_BOOMERANG: {
-                CWwdSpriteObject* spr = g_gameReg->World()->ChildGroup()->CreateSprite(
+                CWwdSpriteObject* sprite = g_gameReg->World()->ChildGroup()->CreateSprite(
                     0,
                     m_object->m_screenX,
                     m_object->m_screenY,
@@ -1575,9 +1574,10 @@ i32 CGrunt::StepAttackFire() {
                     "Boomerang",
                     WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
                 );
-                spr->GetLogicRecord()->Dispatch(spr);
-                CProjectile* s = static_cast<CProjectile*>(spr->GetLogicRecord()->UserLogic());
-                if (s->LaunchProjectile(
+                sprite->GetLogicRecord()->Dispatch(sprite);
+                CProjectile* projectile =
+                    static_cast<CProjectile*>(sprite->GetLogicRecord()->UserLogic());
+                if (projectile->LaunchProjectile(
                         m_activePickupType,
                         m_playerIndex,
                         m_unitIndex,
@@ -1587,32 +1587,32 @@ i32 CGrunt::StepAttackFire() {
                         m_object->m_screenY
                     )
                     == 0) {
-                    s->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+                    projectile->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 }
                 break;
             }
             case GRUNT_TIMEBOMB: {
                 Coord pos;
                 EntranceTileOffset(&pos);
-                CGameObject* spr = g_gameReg->World()->ChildGroup()->CreateSprite(
+                CGameObject* sprite = g_gameReg->World()->ChildGroup()->CreateSprite(
                     0,
                     pos.m_x,
                     pos.m_y,
-                    0xf,
+                    SORTKEY_PROJECTILE,
                     "TimeBomb",
                     WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
                 );
-                spr->SetDamage(0);
-                spr->GetLogicRecord()->Dispatch(spr);
-                spr->SetSmarts(m_playerIndex);
+                sprite->SetDamage(0);
+                sprite->GetLogicRecord()->Dispatch(sprite);
+                sprite->SetSmarts(m_playerIndex);
                 break;
             }
             default: {
 
-                CGrunt* tgt =
+                CGrunt* target =
                     m_triggerMgr->UnitAt(m_attackTarget.m_playerIndex, m_attackTarget.m_unitIndex);
-                if (tgt != NULL) {
-                    tgt->StepCombatReaction(
+                if (target != NULL) {
+                    target->StepCombatReaction(
                         m_activePickupType,
                         m_struckPose,
                         m_playerIndex,
@@ -1622,8 +1622,8 @@ i32 CGrunt::StepAttackFire() {
                         0,
                         m_powerupType
                     );
-                    PickupType t = tgt->GetEquippedToolType();
-                    if (t == PICKUP_BOMB && m_powerupType != GRUNT_INVULNERABLE) {
+                    if (target->GetEquippedToolType() == PICKUP_BOMB
+                        && m_powerupType != GRUNT_INVULNERABLE) {
                         m_triggerMgr->StartUnitDeath(
                             m_playerIndex,
                             m_unitIndex,
@@ -1634,17 +1634,18 @@ i32 CGrunt::StepAttackFire() {
                     }
                     break;
                 }
-                flag = 1;
+                targetGone = true;
                 break;
             }
         }
 
         m_busy = true;
-        u32 dt = g_buteMgr.GetDword(static_cast<const char*>(m_animSetName), "AttackDowntime");
+        u32 downtime =
+            g_buteMgr.GetDword(static_cast<const char*>(m_animSetName), "AttackDowntime");
         if (m_powerupType == GRUNT_ROIDZ) {
-            dt = 0;
+            downtime = 0;
         }
-        m_attackTiming.Start(dt);
+        m_attackTiming.Start(downtime);
         m_lowStaminaCued = false;
         m_stamina = 0;
         if (m_healthSprite != NULL) {
@@ -1653,16 +1654,16 @@ i32 CGrunt::StepAttackFire() {
         m_attackWindupActive = false;
     }
 
-    if (!m_wwdObject->GetAnimationCursor().IsComplete() && flag == 0) {
+    if (!m_wwdObject->GetAnimationCursor().IsComplete() && targetGone == false) {
         return 0;
     }
     if (m_activePickupType == GRUNT_BOOMERANG) {
         ApplyPickup(PICKUP_NONE, 1, 0, 0);
     }
     m_object->SetSortKey(m_object->m_screenY + 0x186a0);
-    i32 inCombatSnapshot = m_inCombat;
+    b32 inCombat = m_inCombat;
     m_busy = false;
-    if (inCombatSnapshot != 0) {
+    if (inCombat != false) {
         StartAttackIdleAnimation();
         return 0;
     }
