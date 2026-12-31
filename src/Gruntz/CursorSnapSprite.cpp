@@ -8,7 +8,6 @@
 #include <Gruntz/ActReg.h>
 #include <Gruntz/ActRegistry.h>
 #include <Gruntz/AniAdvanceCursor.h>
-#include <Gruntz/CursorSnapActReg.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/LogicEventDispatch.h>
@@ -51,7 +50,6 @@ void CCursorSnapSprite::FireActivation(i32 id) {
 RVA(0x0003a710, 0x18d)
 void RegisterCursorSnapActions() {
     ACT_NAME_ID(id, "A")
-
     CActRegPool<CCursorSnapSprite>::s_table[id] =
         static_cast<CActHandler>(&CCursorSnapSprite::AdvanceAnim);
 }

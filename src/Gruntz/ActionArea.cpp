@@ -4,7 +4,6 @@
 
 #include <Gruntz/ActionArea.h>
 
-#include <Gruntz/ActionAreaOwner.h>
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/ActRegistry.h>
@@ -25,6 +24,12 @@
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 
+GZ_ENUM_CONST_BEGIN(ActionAreaPulse)
+    ACTION_AREA_PULSE_MS = 500,
+    ACTION_AREA_LIGHT_MIN = 155,
+    ACTION_AREA_LIGHT_RANGE = 50
+GZ_ENUM_CONST_END(ActionAreaPulse)
+
 RVA(0x00007c60, 0xf1)
 i32 DispatchActionAreaLogic(CGameObject* owner) {
     LOGIC_RECORD_DISPATCH(CActionArea)
@@ -34,9 +39,8 @@ RVA(0x00007da0, 0x17e)
 CActionArea::CActionArea(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetImageSetByName("GAME_ACTIONAREA_RED");
     SET_ANIMATION_ACT("A");
-    CWwdSpriteObject* sprite = m_object;
-    sprite->SetSortKey(SORTKEY_ACTION_AREA);
-    m_dimming = 1;
+    m_object->SetSortKey(SORTKEY_ACTION_AREA);
+    m_dimming = true;
     m_pulseTimer.m_intervalLo = 0;
     m_pulseTimer.m_intervalHi = 0;
     Hide();
@@ -53,8 +57,8 @@ template<> DATA(0x00229388)
 CActReg CActRegPool<CActionArea>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000080e0, 0x102)
-void CActionArea::FireActivation(i32 coord) {
-    DispatchRegisteredAct(this, coord);
+void CActionArea::FireActivation(i32 id) {
+    DispatchRegisteredAct(this, id);
 }
 
 RVA(0x00008240, 0x18d)
@@ -67,21 +71,21 @@ void CProjActObj::RegisterType() {
 
 RVA(0x00008440, 0xfe)
 i32 CActionArea::UpdateLightPulse() {
-    ClockInterval* pulseTimer = &m_pulseTimer;
-    i32* dimming = &m_dimming;
-    if (pulseTimer->Expired()) {
-        *dimming = (*dimming == 0);
-        pulseTimer->Start(0x1f4);
+    if (m_pulseTimer.Expired()) {
+        m_dimming = !m_dimming;
+        m_pulseTimer.Start(ACTION_AREA_PULSE_MS);
     }
-    if (*dimming != 0) {
-        double elapsedMs = static_cast<double>(pulseTimer->Elapsed());
+    if (m_dimming != false) {
+        double level = (1.0 - static_cast<double>(m_pulseTimer.Elapsed()) / ACTION_AREA_PULSE_MS)
+                       * ACTION_AREA_LIGHT_RANGE;
         m_wwdObject->GetImageSet()->SetAllLightLevels(
-            static_cast<i32>(((1.0 - elapsedMs * 0.002) * 50.0 - (-155.0)))
+            static_cast<i32>(level + ACTION_AREA_LIGHT_MIN)
         );
     } else {
-        double elapsedMs = static_cast<double>(pulseTimer->Elapsed());
+        double level = static_cast<double>(m_pulseTimer.Elapsed()) / ACTION_AREA_PULSE_MS
+                       * ACTION_AREA_LIGHT_RANGE;
         m_wwdObject->GetImageSet()->SetAllLightLevels(
-            static_cast<i32>((elapsedMs * 0.1 - (-155.0)))
+            static_cast<i32>(level + ACTION_AREA_LIGHT_MIN)
         );
     }
     return 0;
@@ -90,38 +94,32 @@ i32 CActionArea::UpdateLightPulse() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00008580, 0x5e)
-i32 CActionArea::ApplyColor(i32 owner) {
-    switch (static_cast<ActionAreaOwner>(owner)) {
-        case ACTION_AREA_BLUE_OWNER: {
+b32 CActionArea::ApplyColor(ActionAreaColor color) {
+    switch (color) {
+        case ACTION_AREA_BLUE:
             SetImageSetByName("GAME_ACTIONAREA_BLUE");
-
-            CImageSet* imageSet = m_wwdObject->GetImageSet();
-            imageSet->SetAllShadeModes(SHADE_ALPHA_16);
+            m_wwdObject->GetImageSet()->SetAllShadeModes(SHADE_ALPHA_16);
             break;
-        }
-        case ACTION_AREA_RED_OWNER: {
+        case ACTION_AREA_RED:
             SetImageSetByName("GAME_ACTIONAREA_RED");
-
-            CImageSet* imageSet = m_wwdObject->GetImageSet();
-            imageSet->SetAllShadeModes(SHADE_ALPHA_16);
+            m_wwdObject->GetImageSet()->SetAllShadeModes(SHADE_ALPHA_16);
             break;
-        }
         default:
-            return 0;
+            return false;
     }
-    m_wwdObject->Show();
-    return 1;
+    Show();
+    return true;
 }
 
 RVA(0x00008600, 0xcd)
-i32 CActionArea::SerializeDispatch(
+b32 CActionArea::SerializeDispatch(
     CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
     CGameObject* object
 ) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     m_pulseTimer.Serialize(ar, mode, typeId, object);
@@ -133,7 +131,7 @@ i32 CActionArea::SerializeDispatch(
             ar->Read(&m_dimming, sizeof(m_dimming));
             break;
     }
-    return 1;
+    return true;
 }
 
 RVA_COMPGEN(0x00008710, 0x2b, ??0?$zDArray@P8CUserLogic@@AEHXZ@@QAE@HH@Z)

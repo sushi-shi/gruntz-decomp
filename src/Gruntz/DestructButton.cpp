@@ -15,8 +15,8 @@ void CStatusBarMgr::StartDestructWarning(i32 countdownMs) {
     m_destructWarningState = DESTRUCT_WARNING_FORWARD;
     m_destructButtonFrame = DESTRUCT_FRAME_WARNING_FIRST;
     m_destructWarningClock.Start(
-        g_buteMgr.GetDword("StatusBar", "DestructButtonWarningDelay", 0x32)
+        g_buteMgr.GetDword("StatusBar", "DestructButtonWarningDelay", 50)
     );
     play->SetDefeatCountdown(true, countdownMs);
-    LockDestructButton(0);
+    LockDestructButton(false);
 }
