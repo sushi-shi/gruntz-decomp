@@ -17,7 +17,7 @@
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00114f50, 0x3e)
-i32 SaveBackBufferShot(
+b32 SaveBackBufferShot(
     CRegMgr* reg,
     CGruntzMgr* owner,
     i32 width,
@@ -25,19 +25,19 @@ i32 SaveBackBufferShot(
     char* name,
     i32 saveFlag
 ) {
-    CRenderBuffer* pair = owner->World()->GetDisplayBuffers()->GetBackBuffer();
-    if (pair == NULL) {
-        return 0;
+    CRenderBuffer* buffer = owner->World()->GetDisplayBuffers()->GetBackBuffer();
+    if (buffer == NULL) {
+        return false;
     }
-    CDDSurface* leaf = pair->GetSurface();
-    if (leaf == NULL) {
-        return 0;
+    CDDSurface* surface = buffer->GetSurface();
+    if (surface == NULL) {
+        return false;
     }
-    return SaveScreenshot(leaf, reg, owner, width, height, name, saveFlag);
+    return SaveScreenshot(surface, reg, owner, width, height, name, saveFlag);
 }
 
 RVA(0x00114fa0, 0x3e)
-i32 SaveOverlayBufferShot(
+b32 SaveOverlayBufferShot(
     CRegMgr* reg,
     CGruntzMgr* owner,
     i32 width,
@@ -45,13 +45,13 @@ i32 SaveOverlayBufferShot(
     char* name,
     i32 saveFlag
 ) {
-    CRenderBuffer* pair = owner->World()->GetDisplayBuffers()->GetOverlayBuffer();
-    if (pair == NULL) {
-        return 0;
+    CRenderBuffer* buffer = owner->World()->GetDisplayBuffers()->GetOverlayBuffer();
+    if (buffer == NULL) {
+        return false;
     }
-    CDDSurface* leaf = pair->GetSurface();
-    if (leaf == NULL) {
-        return 0;
+    CDDSurface* surface = buffer->GetSurface();
+    if (surface == NULL) {
+        return false;
     }
-    return SaveScreenshot(leaf, reg, owner, width, height, name, saveFlag);
+    return SaveScreenshot(surface, reg, owner, width, height, name, saveFlag);
 }

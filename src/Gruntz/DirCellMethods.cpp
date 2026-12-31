@@ -28,8 +28,12 @@
 #include <stdlib.h>
 #include <string.h>
 
+GZ_ENUM_CONST_BEGIN(EditTextDialogControl)
+    IDC_EDIT_TEXT = 1077
+GZ_ENUM_CONST_END(EditTextDialogControl)
+
 DATA(0x0020d008)
-CGruntDirectionRecord g_directionClockwiseTable[9] = {
+CGruntDirectionRecord g_directionClockwiseTable[DIR_COUNT] = {
     {0, 1, DIR_NORTH},
     {0, 2, DIR_NORTHEAST},
     {1, 2, DIR_EAST},
@@ -41,7 +45,7 @@ CGruntDirectionRecord g_directionClockwiseTable[9] = {
     {2, 1, DIR_SOUTH},
 };
 DATA(0x0020d078)
-CGruntDirectionRecord g_directionCounterclockwiseTable[9] = {
+CGruntDirectionRecord g_directionCounterclockwiseTable[DIR_COUNT] = {
     {1, 0, DIR_WEST},
     {0, 0, DIR_NORTHWEST},
     {0, 1, DIR_NORTH},
@@ -54,14 +58,14 @@ CGruntDirectionRecord g_directionCounterclockwiseTable[9] = {
 };
 
 DATA(0x0022c450)
-i32 g_buteEditLen;
+i32 g_attribsLength;
 DATA(0x0022c458)
-char g_buteEditBuf[0x10000];
+char g_attribsText[0x10000];
 
 DATA(0x0023f790)
-char g_dwRectsEditBuf[0x4000];
+char g_dwRectsText[0x4000];
 DATA(0x00243790)
-i32 g_dwRectsEditLen;
+i32 g_dwRectsLength;
 
 RVA(0x0003c7f0, 0x18)
 bool SameGruntDirection(const GruntDirectionCell* a, const GruntDirectionCell* b) {
@@ -81,7 +85,8 @@ RVA(0x0003c850, 0x38)
 void GruntDirectionCell::RotateClockwise(i32 steps) {
     if (steps > 0) {
         do {
-            CGruntDirectionRecord next = g_directionClockwiseTable[m_row * 3 + m_column];
+            CGruntDirectionRecord next =
+                g_directionClockwiseTable[m_row * GRUNT_DIRECTION_GRID_WIDTH + m_column];
             m_row = next.m_row;
             m_column = next.m_column;
             m_direction = next.m_direction;
@@ -95,7 +100,8 @@ RVA(0x0003c8a0, 0x38)
 void GruntDirectionCell::RotateCounterclockwise(i32 steps) {
     if (steps > 0) {
         do {
-            CGruntDirectionRecord next = g_directionCounterclockwiseTable[m_row * 3 + m_column];
+            CGruntDirectionRecord next =
+                g_directionCounterclockwiseTable[m_row * GRUNT_DIRECTION_GRID_WIDTH + m_column];
             m_row = next.m_row;
             m_column = next.m_column;
             m_direction = next.m_direction;
@@ -104,7 +110,7 @@ void GruntDirectionCell::RotateCounterclockwise(i32 steps) {
 }
 
 RVA(0x0003c8f0, 0x76)
-i32 CGruntDirectionRecord::Serialize(
+b32 CGruntDirectionRecord::Serialize(
     CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
@@ -122,13 +128,13 @@ i32 CGruntDirectionRecord::Serialize(
             ar->Read(&m_direction, sizeof(m_direction));
             break;
     }
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0003c990, 0x1bc)
-BOOL CALLBACK ButeAttributezDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+BOOL CALLBACK EditAttribsDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     static_cast<void>(lParam);
 
     switch (msg) {
@@ -137,10 +143,10 @@ BOOL CALLBACK ButeAttributezDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM l
             if (in.fail()) {
                 EndDialog(hDlg, 1);
             } else {
-                in.read(g_buteEditBuf, 0xffff);
-                g_buteEditLen = in.gcount();
-                g_buteEditBuf[g_buteEditLen] = 0;
-                SetDlgItemTextA(hDlg, 0x435, g_buteEditBuf);
+                in.read(g_attribsText, sizeof(g_attribsText) - 1);
+                g_attribsLength = in.gcount();
+                g_attribsText[g_attribsLength] = 0;
+                SetDlgItemTextA(hDlg, IDC_EDIT_TEXT, g_attribsText);
                 in.close();
             }
             return true;
@@ -148,10 +154,10 @@ BOOL CALLBACK ButeAttributezDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM l
         case WM_COMMAND:
             switch (wParam) {
                 case IDOK: {
-                    GetDlgItemTextA(hDlg, 0x435, g_buteEditBuf, 0xffff);
+                    GetDlgItemTextA(hDlg, IDC_EDIT_TEXT, g_attribsText, sizeof(g_attribsText) - 1);
                     ofstream out("Attributez.txt", ios::binary);
-                    g_buteEditLen = strlen(g_buteEditBuf);
-                    out.write(g_buteEditBuf, g_buteEditLen);
+                    g_attribsLength = strlen(g_attribsText);
+                    out.write(g_attribsText, g_attribsLength);
                     out.close();
                     g_buteMgr.Parse("Attributez.txt");
                     EndDialog(hDlg, 1);
@@ -172,7 +178,7 @@ RVA_COMPGEN(0x0003cbf0, 0x14, ??_Dofstream@@QAEXXZ)
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0003cdd0, 0x19f)
-BOOL CALLBACK EditDwRectsDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+BOOL CALLBACK EditRectsDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     static_cast<void>(lParam);
     switch (msg) {
         case WM_INITDIALOG: {
@@ -180,10 +186,10 @@ BOOL CALLBACK EditDwRectsDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPar
             if (in.fail()) {
                 EndDialog(hDlg, 1);
             } else {
-                in.read(g_dwRectsEditBuf, 0x4000);
-                g_dwRectsEditLen = in.gcount();
-                g_dwRectsEditBuf[g_dwRectsEditLen] = 0;
-                SetDlgItemTextA(hDlg, 0x435, g_dwRectsEditBuf);
+                in.read(g_dwRectsText, sizeof(g_dwRectsText));
+                g_dwRectsLength = in.gcount();
+                g_dwRectsText[g_dwRectsLength] = 0;
+                SetDlgItemTextA(hDlg, IDC_EDIT_TEXT, g_dwRectsText);
                 in.close();
             }
             return true;
@@ -191,10 +197,10 @@ BOOL CALLBACK EditDwRectsDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPar
         case WM_COMMAND:
             switch (wParam) {
                 case IDOK: {
-                    GetDlgItemTextA(hDlg, 0x435, g_dwRectsEditBuf, 0x4000);
+                    GetDlgItemTextA(hDlg, IDC_EDIT_TEXT, g_dwRectsText, sizeof(g_dwRectsText));
                     ofstream out("dwrects.txt", ios::binary);
-                    g_dwRectsEditLen = strlen(g_dwRectsEditBuf);
-                    out.write(g_dwRectsEditBuf, g_dwRectsEditLen);
+                    g_dwRectsLength = strlen(g_dwRectsText);
+                    out.write(g_dwRectsText, g_dwRectsLength);
                     out.close();
                     EndDialog(hDlg, 1);
                     return true;

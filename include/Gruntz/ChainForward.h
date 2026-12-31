@@ -7,7 +7,7 @@
 class CGruntzMgr;
 class CRegMgr;
 
-i32 SaveBackBufferShot(
+b32 SaveBackBufferShot(
     CRegMgr* reg,
     CGruntzMgr* owner,
     i32 width,
@@ -15,7 +15,7 @@ i32 SaveBackBufferShot(
     char* name,
     i32 saveFlag
 );
-i32 SaveOverlayBufferShot(
+b32 SaveOverlayBufferShot(
     CRegMgr* reg,
     CGruntzMgr* owner,
     i32 width,
