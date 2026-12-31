@@ -186,11 +186,7 @@ public:
 
     i32 MoveUnitTo(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY, i32 arrivalAction);
 
-    union HitSpanArg {
-        RECT* m_span;
-        i32 m_outPlayerIndex;
-    };
-    void CheckWarpStoneExit(i32 x, i32 y, HitSpanArg span);
+    void CheckWarpStoneExit(i32 x, i32 y, RECT* tileExtents);
 
     CGrunt* FindGruntAtPoint(
         i32 worldX,
