@@ -15,7 +15,7 @@
 DATA(0x0024ebf8)
 char g_infoScratch[0x100] = {0};
 DATA(0x0024ecf8)
-char g_infoMaster[0x800] = {0};
+char g_infoMaster[0x2000] = {0};
 
 RVA(0x001182f0, 0xc)
 i32 CGameInfo::HasSupportedVersion() {

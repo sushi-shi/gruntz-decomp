@@ -72,6 +72,9 @@ struct CNetOptionsStatePacket {
     GZ_ENUM_STORAGE(NetPacketFlags, u8) m_flags;
     NetMsgId m_messageId;
     i32 m_value;
+    // @identity-TODO: each options packet global owns a whole wire buffer; the
+    // senders transmit the header only and nothing reads this part.
+    char m_payload[NET_COMMAND_WIRE_BUFFER_BYTES - 3 * sizeof(i32)];
 };
 
 struct CNetPlayerRegistrationPacket {
@@ -365,7 +368,7 @@ struct CNetChatPacket {
     GZ_ENUM_STORAGE(NetPacketFlags, u8) m_flags;
     NetMsgId m_messageId;
     i32 m_value;
-    char m_text[0x100]; // capacity unproven
+    char m_text[NET_COMMAND_WIRE_BUFFER_BYTES - 3 * sizeof(i32)];
 };
 
 extern CNetChatPacket g_netChatPacket;

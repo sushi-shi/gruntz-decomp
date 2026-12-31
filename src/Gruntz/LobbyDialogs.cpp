@@ -25,8 +25,6 @@ namespace NetLobby {
     DATA(0x0024557c)
     HWND g_curDlg;
 
-    DATA(0x002487e0)
-    char g_sessionFlag;
     DATA(0x002496ac)
     CMulti* g_curMulti;
 

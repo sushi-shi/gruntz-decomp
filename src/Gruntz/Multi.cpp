@@ -134,6 +134,14 @@ CString g_sessionName;
 DATA(0x002473e0)
 CNetChatPacket g_netChatPacket;
 
+namespace NetLobby {
+
+    // @identity-TODO: only its first byte is written (NetDlgSessionStop); the
+    // 1,280 bytes that follow it in retail have no other reader or writer.
+    DATA(0x002487e0)
+    char g_sessionFlag;
+} // namespace NetLobby
+
 DATA(0x00248d00)
 HWND g_sessionListHwnd;
 
@@ -2313,7 +2321,7 @@ i32 CMulti::AnnounceOptionsOpened() {
         LocalPlayer(),
         DPSEND_GUARANTEED,
         &g_optionsOpenedPacket,
-        sizeof(g_optionsOpenedPacket)
+        offsetof(CNetOptionsStatePacket, m_payload)
     );
     return 1;
 }
@@ -2327,7 +2335,7 @@ i32 CMulti::AnnounceOptionsClosed() {
         LocalPlayer(),
         DPSEND_GUARANTEED,
         &g_optionsClosedPacket,
-        sizeof(g_optionsClosedPacket)
+        offsetof(CNetOptionsStatePacket, m_payload)
     );
     return 1;
 }

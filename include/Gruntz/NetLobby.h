@@ -4,6 +4,7 @@
 namespace NetLobby {
 
     extern HWND g_curDlg;
+    extern char g_sessionFlag;
 } // namespace NetLobby
 
 #endif // NET_NETLOBBY_H
