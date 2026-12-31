@@ -28,6 +28,7 @@
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TriggerMgrRecords.h>
 #include <Gruntz/TypeKeyColl.h>
+#include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceManager.h>
 #include <Ints.h>
 #include <Wap32/TileGeometry.h>
@@ -39,40 +40,42 @@
 #include <string.h>
 
 RVA(0x000f7d90, 0x171)
-i32 CGrunt::StepToyerBehavior() {
+b32 CGrunt::StepToyerBehavior() {
     m_defenderPx = m_lastTilePx;
     if (m_carriedToyType == PICKUP_NONE) {
         m_aiType = AI_POSTGUARD;
         m_aiState = AISTATE_SEEK;
         m_dwell = 0;
-        return 1;
+        return true;
     }
-    CGrunt* p = m_triggerMgr->FindNearestEnemy(this);
-    if (p == NULL) {
-        return 1;
+
+    CGrunt* enemy = m_triggerMgr->FindNearestEnemy(this);
+    if (enemy == NULL || enemy->IsEntranceCommitted() == false) {
+        return true;
     }
-    if (p->IsEntranceCommitted() == false) {
-        return 1;
-    }
-    CGameObject* a = p->GetSpriteObject();
-    if (GRUNT_OBJECT_AT_SAVED_SCREEN_POS(a, p) && IsInToyUseRange(a->m_screenX, a->m_screenY)) {
-        CGameObject* b = p->GetSpriteObject();
-        g_gameReg->GetTriggerMgr()
-            ->UseToyAt(m_playerIndex, m_unitIndex, b->m_screenX, b->m_screenY);
-        return 1;
-    }
-    if (static_cast<u32>(m_dwell) <= DWELL_SEEK_PATH_MS) {
-        return 1;
-    }
-    if (GruntInRadius(p->GetPlayerIndex(), p->GetUnitIndex())) {
-        Coord tile = ScreenTile(p);
-        MoveToTile(tile.m_x, tile.m_y, 0, m_arrivalFlags, 1, 0);
-        m_dwell = 0;
-        if (m_blockedVoicePending == false) {
-            return 1;
+    if (IsGruntAtSavedScreenPos(enemy)
+        && IsInToyUseRange(
+            enemy->GetSpriteObject()->m_screenX,
+            enemy->GetSpriteObject()->m_screenY
+        )) {
+        g_gameReg->GetTriggerMgr()->UseToyAt(
+            m_playerIndex,
+            m_unitIndex,
+            enemy->GetSpriteObject()->m_screenX,
+            enemy->GetSpriteObject()->m_screenY
+        );
+    } else if (static_cast<u32>(m_dwell) > DWELL_SEEK_PATH_MS) {
+        if (GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
+            Coord targetTile = ScreenTile(enemy);
+            MoveToTile(targetTile.m_x, targetTile.m_y, 0, m_arrivalFlags, 1, 0);
+            m_dwell = 0;
+            if (m_blockedVoicePending != false) {
+                PLAY_VOICE_IN_VIEW(VOICE_ENEMYDETECT);
+                m_blockedVoicePending = false;
+            }
+        } else {
+            m_blockedVoicePending = false;
         }
-        PLAY_VOICE_IN_VIEW(0x366);
     }
-    m_blockedVoicePending = false;
-    return 1;
+    return true;
 }
