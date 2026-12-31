@@ -37,49 +37,32 @@
 #include <string.h>
 
 RVA(0x000f26f0, 0x106)
-i32 CGrunt::StepPostGuardBehavior() {
+b32 CGrunt::StepPostGuardBehavior() {
     switch (m_aiState) {
         case AISTATE_SEEK:
-            return 1;
-        case AISTATE_ATTACK:
             break;
-        default:
-            return 1;
-    }
 
-    if (m_inCombat == false) {
-        m_aiState = AISTATE_SEEK;
+        case AISTATE_ATTACK:
+            if (m_inCombat == false) {
+                m_aiState = AISTATE_SEEK;
+            }
+            if (m_inCombat != false) {
+                if (m_attackQueued == false && m_attackWindupActive == false
+                    && m_stamina >= STAMINA_FULL) {
+                    TryAttackRememberedTarget(1);
+                }
+            } else {
+                CGrunt* enemy = m_triggerMgr->FindNearestEnemy(this);
+                if (enemy != NULL && m_inCombat == false && m_stamina >= STAMINA_FULL
+                    && IsWithinReach(
+                        enemy->GetSpriteObject()->m_screenX,
+                        enemy->GetSpriteObject()->m_screenY
+                    )
+                    && IsGruntAtSavedScreenPos(enemy)) {
+                    ATTACK_GRUNT(enemy);
+                }
+            }
+            break;
     }
-    if (m_inCombat != false) {
-        if (m_attackQueued != false) {
-            return 1;
-        }
-        if (m_attackWindupActive != false) {
-            return 1;
-        }
-        if (m_stamina < STAMINA_FULL) {
-            return 1;
-        }
-        TryAttackRememberedTarget(1);
-        return 1;
-    }
-
-    CGrunt* occ = m_triggerMgr->FindNearestEnemy(this);
-    if (occ == NULL) {
-        return 1;
-    }
-    if (m_inCombat != false) {
-        return 1;
-    }
-    if (m_stamina < STAMINA_FULL) {
-        return 1;
-    }
-    if (IsWithinReach(occ->GetSpriteObject()->m_screenX, occ->GetSpriteObject()->m_screenY) == 0) {
-        return 1;
-    }
-    if (!IsGruntAtSavedScreenPos(occ)) {
-        return 1;
-    }
-    ATTACK_GRUNT(occ);
-    return 1;
+    return true;
 }
