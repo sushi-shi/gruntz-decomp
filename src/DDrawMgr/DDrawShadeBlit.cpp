@@ -86,37 +86,29 @@ i32 CDDrawShadeBlit::BuildRle(
     ba.SetSize(0, 0x3e8);
 
     i32 row = 0;
-    if (m_height > 0) {
-        do {
-            i32 i = 0;
-            i32 runStart = 0;
-            if (m_width > 0) {
-                do {
-                    if (static_cast<i32>(src[i]) != keyVal) {
-
-                        while (i < m_width && (i - runStart) < SHADE_RLE_MAX_RUN
-                               && static_cast<i32>(src[i]) != keyVal) {
-                            i++;
-                        }
-                        ba.Add(static_cast<u8>((i - runStart)));
-                        for (i32 j = runStart; j < i; j++) {
-                            ba.Add(src[j]);
-                        }
-                        runStart = i;
-                    } else {
-
-                        while (i < m_width && (i - runStart) < SHADE_RLE_MAX_RUN
-                               && static_cast<i32>(src[i]) == keyVal) {
-                            i++;
-                        }
-                        ba.Add(static_cast<u8>(((i - runStart) | SHADE_RLE_TRANSPARENT_FLAG)));
-                        runStart = i;
-                    }
-                } while (i < m_width);
+    while (row < m_height) {
+        i32 i = 0;
+        i32 runStart = 0;
+        while (i < m_width) {
+            if (src[i] != keyVal) {
+                while (i < m_width && i - runStart < SHADE_RLE_MAX_RUN && src[i] != keyVal) {
+                    i++;
+                }
+                ba.Add(static_cast<u8>(i - runStart));
+                for (i32 j = runStart; j < i; j++) {
+                    ba.Add(src[j]);
+                }
+                runStart = i;
+            } else {
+                while (i < m_width && i - runStart < SHADE_RLE_MAX_RUN && src[i] == keyVal) {
+                    i++;
+                }
+                ba.Add(static_cast<u8>((i - runStart) | SHADE_RLE_TRANSPARENT_FLAG));
+                runStart = i;
             }
-            row++;
-            src += stride;
-        } while (row < m_height);
+        }
+        row++;
+        src += stride;
     }
 
     if (m_rleData != NULL) {
@@ -336,75 +328,62 @@ i32 CDDrawShadeBlit::Decompress(u8* dest) {
 
 RVA(0x001495d0, 0x1a6)
 u8* CDDrawShadeBlit::EncodeRle16(const u8* src) {
-    u16 table[256];
-    {
-        const PALETTEENTRY* pal = m_palette;
-        u16* t = table;
-        for (i32 i = PALETTE_ENTRY_COUNT; i != 0; i--) {
-            *t = static_cast<u16>(
-                ((static_cast<u16>(static_cast<u8>(pal->peGreen) >> g_gDown) << g_gUp)
-                 | (static_cast<u16>(static_cast<u8>(pal->peRed) >> g_rDown) << g_rUp)
-                 | static_cast<u16>(static_cast<u8>(pal->peBlue) >> g_bDown))
-            );
-            pal++;
-            t++;
-        }
+    i32 i;
+    u16 table[PALETTE_ENTRY_COUNT];
+    PALETTEENTRY* pal = m_palette;
+    u16* entry = table;
+    for (i = 0; i < PALETTE_ENTRY_COUNT; i++) {
+        *entry = PackPalEntry16(pal->peRed, pal->peGreen, pal->peBlue);
+        pal++;
+        entry++;
     }
 
     m_rleLen = 0;
-    {
-        i32 row = 0, idx = 0, x = 0;
-        if (m_height > 0) {
-            i32 w1 = m_width - 1;
-            do {
-                if (src[idx] & SHADE_RLE_TRANSPARENT_FLAG) {
-                    m_rleLen++;
-                    x += static_cast<i32>(m_rleData[idx++]) - SHADE_RLE_TRANSPARENT_FLAG;
-                } else {
-                    m_rleLen++;
-                    m_rleLen += static_cast<i32>(src[idx]) * 2;
-                    x += static_cast<i32>(m_rleData[idx]);
-                    idx += static_cast<i32>(m_rleData[idx]) + 1;
-                }
-                if (x >= w1) {
-                    row++;
-                    x = 0;
-                }
-            } while (row < m_height);
+    i32 row = 0;
+    i32 pos = 0;
+    i32 x = 0;
+    while (row < m_height) {
+        if (src[pos] & SHADE_RLE_TRANSPARENT_FLAG) {
+            m_rleLen++;
+            x += m_rleData[pos] - SHADE_RLE_TRANSPARENT_FLAG;
+            pos++;
+        } else {
+            m_rleLen++;
+            m_rleLen += src[pos] * 2;
+            x += m_rleData[pos];
+            pos += m_rleData[pos] + 1;
+        }
+        if (x >= m_width - 1) {
+            row++;
+            x = 0;
         }
     }
 
     u8* out = new u8[m_rleLen];
-    {
-        i32 srcidx = 0, outidx = 0;
-        i32 x2 = 0, row2 = 0;
-        if (m_height > 0) {
-            do {
-                u8 tk = src[srcidx];
-                out[outidx] = tk;
-                if (tk & SHADE_RLE_TRANSPARENT_FLAG) {
-                    outidx++;
-                    x2 += static_cast<i32>(m_rleData[srcidx]) - SHADE_RLE_TRANSPARENT_FLAG;
-                    srcidx++;
-                } else {
-                    outidx++;
-                    i32 k = 0;
-                    if (src[srcidx] > 0) {
-                        do {
-                            u16 px = table[src[srcidx + k + 1]];
-                            out[outidx++] = static_cast<u8>(px);
-                            out[outidx++] = static_cast<u8>((px >> PIXEL_BITS_PER_BYTE));
-                            k++;
-                        } while (k < src[srcidx]);
-                    }
-                    x2 += static_cast<i32>(m_rleData[srcidx]);
-                    srcidx += static_cast<i32>(m_rleData[srcidx]) + 1;
-                }
-                if (x2 >= m_width - 1) {
-                    row2++;
-                    x2 = 0;
-                }
-            } while (row2 < m_height);
+    pos = 0;
+    i32 outPos = 0;
+    x = 0;
+    row = 0;
+    while (row < m_height) {
+        u8 token = src[pos];
+        out[outPos] = token;
+        if (token & SHADE_RLE_TRANSPARENT_FLAG) {
+            outPos++;
+            x += m_rleData[pos] - SHADE_RLE_TRANSPARENT_FLAG;
+            pos++;
+        } else {
+            outPos++;
+            for (i = 0; i < src[pos]; i++) {
+                u16 color = table[src[pos + i + 1]];
+                out[outPos++] = static_cast<u8>(color);
+                out[outPos++] = static_cast<u8>(color >> PIXEL_BITS_PER_BYTE);
+            }
+            x += m_rleData[pos];
+            pos += m_rleData[pos] + 1;
+        }
+        if (x >= m_width - 1) {
+            row++;
+            x = 0;
         }
     }
     return out;

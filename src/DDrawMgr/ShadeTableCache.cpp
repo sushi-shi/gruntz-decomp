@@ -372,29 +372,20 @@ CShadeTable* CShadeTableCache::GreyTable() {
     }
 
     m_arr.Add(t);
+    u16* out = t->Lut16();
     if (PIXEL_FORMAT_IS_RGB555) {
-        u16* out = t->Lut16();
         for (i32 v = 0; v < PIXEL16_VALUE_COUNT; v++) {
             u8 r = static_cast<u8>(v >> RGB555_RED_TO_4_SHIFT);
             u8 g = static_cast<u8>((v >> RGB555_GREEN_TO_4_SHIFT) & PIXEL_NIBBLE_MASK);
             u8 b = static_cast<u8>((v >> RGB16_BLUE_TO_4_SHIFT) & PIXEL_NIBBLE_MASK);
-            *out++ = static_cast<u16>(
-                (((static_cast<u16>(r) << PIXEL_NIBBLE_BITS) + static_cast<u16>(g))
-                 << PIXEL_NIBBLE_BITS)
-                + static_cast<u16>(b)
-            );
+            out[v] = static_cast<u16>((((r << 4) + g) << 4) + b);
         }
     } else {
-        u16* out = t->Lut16();
         for (i32 v = 0; v < PIXEL16_VALUE_COUNT; v++) {
             u8 r = static_cast<u8>(v >> RGB565_RED_TO_4_SHIFT);
             u8 g = static_cast<u8>((v >> RGB565_GREEN_TO_4_SHIFT) & PIXEL_NIBBLE_MASK);
             u8 b = static_cast<u8>((v >> RGB16_BLUE_TO_4_SHIFT) & PIXEL_NIBBLE_MASK);
-            *out++ = static_cast<u16>(
-                (((static_cast<u16>(r) << PIXEL_NIBBLE_BITS) + static_cast<u16>(g))
-                 << PIXEL_NIBBLE_BITS)
-                + static_cast<u16>(b)
-            );
+            out[v] = static_cast<u16>((((r << 4) + g) << 4) + b);
         }
     }
     return t;
@@ -418,27 +409,19 @@ CShadeTable* CShadeTableCache::AddTable(float scale) {
 
     for (i32 v = 0; v < PALETTE_ENTRY_COUNT; v += PIXEL_NIBBLE_VALUE_COUNT) {
         i32 r = PIXEL_NIBBLE_MIDPOINT;
-        for (i32 nr = PIXEL_NIBBLE_VALUE_COUNT; nr != 0; nr--) {
+        for (i32 nr = 0; nr < PIXEL_NIBBLE_VALUE_COUNT; nr++) {
             i32 g = PIXEL_NIBBLE_MIDPOINT;
-            for (i32 ng = PIXEL_NIBBLE_VALUE_COUNT; ng != 0; ng--) {
+            for (i32 ng = 0; ng < PIXEL_NIBBLE_VALUE_COUNT; ng++) {
                 i32 b = PIXEL_NIBBLE_MIDPOINT;
-                for (i32 nb = PIXEL_NIBBLE_VALUE_COUNT; nb != 0; nb--) {
+                for (i32 nb = 0; nb < PIXEL_NIBBLE_VALUE_COUNT; nb++) {
                     u8 rc = static_cast<u8>(min(r, PIXEL_BYTE_MASK));
                     u8 gc = static_cast<u8>(min(g, PIXEL_BYTE_MASK));
                     u8 bc = static_cast<u8>(min(b, PIXEL_BYTE_MASK));
-
                     float f = static_cast<float>(v) * (scale * g_inv255) - s_negone;
-
-                    u8 rn = static_cast<u8>(min(static_cast<float>(rc) * f, g_colorChannelMax));
-                    u8 gn = static_cast<u8>(min(static_cast<float>(gc) * f, g_colorChannelMax));
-                    u8 bn = static_cast<u8>(min(static_cast<float>(bc) * f, g_colorChannelMax));
-                    *out++ = static_cast<u16>(
-                        ((static_cast<u8>((static_cast<u8>(rn) >> static_cast<u8>(g_rDown)))
-                          << g_rUp)
-                         | (static_cast<u8>((static_cast<u8>(gn) >> static_cast<u8>(g_gDown)))
-                            << g_gUp)
-                         | static_cast<u8>((static_cast<u8>(bn) >> static_cast<u8>(g_bDown))))
-                    );
+                    u8 rn = static_cast<u8>(min(static_cast<float>(rc) * (f), g_colorChannelMax));
+                    u8 gn = static_cast<u8>(min(static_cast<float>(gc) * (f), g_colorChannelMax));
+                    u8 bn = static_cast<u8>(min(static_cast<float>(bc) * (f), g_colorChannelMax));
+                    *out++ = PackPalEntry16(rn, gn, bn);
                     b += PIXEL_NIBBLE_VALUE_COUNT;
                 }
                 g += PIXEL_NIBBLE_VALUE_COUNT;
