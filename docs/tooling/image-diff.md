@@ -72,8 +72,12 @@ members are read from the archives the map's `Lib:Object` column names.
   masked: each image's own `.reloc` sites and the rel32 fields named by the
   object's COFF relocations. For byte-equal pairs the target of each masked
   field is resolved in both images; `referents differ` means a field names
-  something whose partner is something else. A differing COMDAT function is
-  checked against the copies other objects offered.
+  something whose partner is something else. A field that addresses outside
+  its symbol (one past the end of an array, an element before its start) is
+  resolved through the addend the candidate's object stores, so it names the
+  same symbol at the same distance and not the neighbour each image happens to
+  place there. A differing COMDAT function is checked against the copies
+  other objects offered.
 - **Tables.** `.idata`: descriptor order, import order per DLL, IAT slots.
   `.rsrc`: the resource tree leaf by leaf, equal or the first difference.
   `.reloc`: site counts per segment and sites inside paired items.

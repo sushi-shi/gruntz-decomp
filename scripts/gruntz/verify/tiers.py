@@ -82,6 +82,11 @@ def _library_overlap():
     return bad
 
 
+def _library_labels():
+    from gruntz.verify import library_labels
+    return library_labels.gate_findings()
+
+
 def _tu_order():
     from gruntz.verify import tu_order
     findings, _summary = tu_order.gate_findings()
@@ -161,6 +166,7 @@ TIERS: dict[str, list[tuple[str, object]]] = {
     "normal": [
         ("unique-names", _unique_names),
         ("library-overlap", _library_overlap),
+        ("library-labels", _library_labels),
         ("tu-order", _tu_order),
         ("data-tu-order", _data_tu_order),
         ("dead-code", _dead_code),

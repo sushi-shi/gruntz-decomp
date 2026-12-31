@@ -54,7 +54,7 @@ all read).
 | tier | gates |
 | :-- | :-- |
 | **fast** — text/ledger, plus the current base-object artifact census | `board` `vtable-bans` `casts` `compiler-artifacts` `enum-domains` `label-style` `include-order` |
-| **normal** — model/layout joins | `unique-names` `library-overlap` `tu-order` `data-tu-order` `dead-code` `undefined-closure` `review-claims` `data-relocs` `data-access` `data-coverage` |
+| **normal** — model/layout joins | `unique-names` `library-overlap` `library-labels` `tu-order` `data-tu-order` `dead-code` `undefined-closure` `review-claims` `data-relocs` `data-access` `data-coverage` |
 | **full** — binary evidence | `vtables` `alloc-size` `assert-relocs` `caller-callee` |
 | **link** — the candidate image | `link-tier` (link defects + section census + reloc-masked image diff) |
 

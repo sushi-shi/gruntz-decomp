@@ -36,6 +36,9 @@ merged per row; remeasure the merged tree rather than taking one side wholesale.
   interleaves retail genuinely produced (a COMDAT kept inside a foreign
   unit's contribution). Gate policy, not retail labeling.
 - **`data-integrity-ratchet.tsv`** — maxima for the data-integrity audit.
+- **`ambiguous-library-labels.tsv`** — the library-labels gate's admitted
+  rows: `AMBIG` static-library labels that game code references and that
+  could not be resolved. Gate policy, not retail labeling.
 
 ## `retail/` executable labels — the channel model
 

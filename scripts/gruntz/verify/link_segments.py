@@ -504,9 +504,45 @@ def _describe(hit: tuple[Item, int] | None) -> str:
     return text
 
 
+def stored_addend(citem: Item, off: int) -> int:
+    """The addend the candidate's object stores in an absolute field: the
+    distance from the symbol its relocation names. 0 when there is none, or
+    when the relocation names a section and not a symbol in it."""
+    if citem.member is None:
+        return 0
+    member, site = citem.member, citem.offset + off
+    idx = next((i for s, i, typ in member.relocs(citem.secnum)
+                if s == site and typ == REL_DIR32), None)
+    if idx is None:
+        return 0
+    row = member.symbols[idx] if idx < len(member.symbols) else None
+    if row is None:
+        return 0
+    name, value, secnum, scl = row
+    if scl == SCL_STATIC and secnum > 0 and not value \
+            and name == member.section(secnum)["name"]:
+        return 0
+    raw = member.obj.section_payload(citem.secnum)[site:site + 4]
+    return struct.unpack("<i", raw)[0] if len(raw) == 4 else 0
+
+
+def same_owner(citem: Item, off: int, rt: int, ct: int, retail: Side,
+               cand: Side) -> bool:
+    """Does a field that addresses outside its symbol (one past the end of an
+    array, or before its start) name the same symbol at the same distance in
+    both images? The address itself lies in whatever each image placed next
+    to the symbol, so the symbol is found by taking the object's addend off."""
+    addend = stored_addend(citem, off)
+    if not addend:
+        return False
+    r, c = retail.at(rt - addend), cand.at(ct - addend)
+    return bool(r and c and not r[1] and not c[1] and r[0].pair is c[0])
+
+
 def judge_referents(ritem: Item, retail: Side, cand: Side) -> None:
     """Do the masked fields of a byte-equal pair name the same things?
-    `agree`: every field resolves to a pair (or to the same import).
+    `agree`: every field resolves to a pair (or to the same import), or
+    addresses outside one paired symbol at the same distance from its start.
     `differ`: a field resolves, on either side, to an item whose partner is
     something else, or to another import. `unknown`: a field lands in
     unpaired items on both sides."""
@@ -518,6 +554,8 @@ def judge_referents(ritem: Item, retail: Side, cand: Side) -> None:
             continue
         if c and c[0] is citem and rt - ritem.rva == c[1]:
             continue                # into itself, at the same offset
+        if same_owner(citem, off, rt, ct, retail, cand):
+            continue
         if r is None and c is None:
             ours, theirs = retail.slots.get(rt), cand.slots.get(ct)
             if ours == theirs:
@@ -701,8 +739,12 @@ def propagate(seeds: list[Item], retail: Side, cand: Side) -> None:
             ritem = work.pop()
             if ritem.verdict != "equal" or ritem.segment == ".bss":
                 continue
-            for _off, rt, ct in targets(ritem, retail, cand):
-                new = adopt(rt, ct, retail, cand, "reference")
+            for off, rt, ct in targets(ritem, retail, cand):
+                # a field may address outside the symbol it names; the
+                # symbol starts the object's addend before the target
+                addend = stored_addend(ritem.pair, off)
+                new = adopt(rt - addend, ct - addend, retail, cand,
+                            "reference")
                 if new is not None:
                     work.append(new)
         work = by_section(retail, cand)
@@ -1499,6 +1541,18 @@ def compare(retail: Side, cand: Side, layout: Layout, first_slot=None,
             and r_data[0].kind != "gap":
         # retail's startup tables are the unnamed row that opens .data
         r_data[0].keys, r_data[0].name, r_data[0].kind = (STARTUP,), STARTUP, "tables"
+        # the census splits the tables where an incremental link padded each
+        # `.CRT$X*` group; the unnamed rows that follow, up to about the
+        # candidate's table size, are the later groups
+        more = set()
+        for item in r_data[1:]:
+            if item.keys or item.kind in SPECIAL \
+                    or item.rva - r_data[0].rva > c_tables.size + 0x100:
+                break
+            more.add(id(item))
+        if more:
+            retail.drop(more)
+            retail.relay()
     comp = Comparison(retail, cand, layout)
     comp.classes = {unit: cls for _s, unit, _lo, _hi, cls in link_order}
     # Unique public names first, then what the code itself points at, and

@@ -898,6 +898,54 @@ class LibraryOverlapControls(unittest.TestCase):
         self.assertEqual(bad, [])
 
 
+class LibraryLabelsControls(unittest.TestCase):
+    def _refs(self):
+        from gruntz.verify.library_labels import Reference
+        return [Reference("?Show@CDlg@@QAEXXZ", "dlg", 0x1234, 0x1ba25e),
+                Reference("?Load@CDlg@@QAEXXZ", "dlg", 0x1300, 0x1ba11c)]
+
+    def test_a_game_call_to_an_ambig_label_is_loud(self):
+        from gruntz.verify import library_labels as ll
+        ambiguous = {0x1ba25e: "?MakeUpper@CString@@QAEXXZ"}
+        fits = lambda rva: ["?MakeLower@CString@@QAEXXZ [nafxcw:strcore.obj]"]
+        bad = ll.judge(self._refs(), ambiguous, set(), describe=fits)
+        self.assertEqual(len(bad), 2)
+        self.assertIn("0x1ba25e", bad[0])
+        self.assertIn("?MakeLower@CString@@QAEXXZ", bad[0])    # the candidates
+        self.assertIn("site 0x001234 in ?Show@CDlg@@QAEXXZ [dlg]", bad[1])
+        # the same call once the row is resolved, and an AMBIG row no game
+        # function reaches, are clean
+        self.assertEqual(ll.judge(self._refs(), {}, set(), describe=fits), [])
+        self.assertEqual(ll.judge(self._refs(), {0x1ba270: "x"}, set(),
+                                  describe=fits), [])
+
+    def test_the_admitted_list_is_exact(self):
+        from gruntz.verify import library_labels as ll
+        name = "?MakeUpper@CString@@QAEXXZ"
+        ambiguous = {0x1ba25e: name}
+        allow = {(0x1ba25e, name)}
+        self.assertEqual(ll.judge(self._refs(), ambiguous, allow), [])
+        # resolved since, or no longer referenced: the entry is stale
+        bad = ll.judge(self._refs(), {}, allow)
+        self.assertTrue(any("not an AMBIG row" in b for b in bad))
+        bad = ll.judge([], ambiguous, allow)
+        self.assertTrue(any("no game function references" in b for b in bad))
+
+    def test_rows_and_the_list_are_read_from_their_tables(self):
+        from gruntz.retail_labels import Claim
+        from gruntz.verify import library_labels as ll
+        rows = [Claim(0x10, "_a", "func", "functions_static_libs", None, "",
+                      {"confidence": "AMBIG"}),
+                Claim(0x20, "_b", "func", "functions_static_libs", None, "",
+                      {"confidence": "HIGH"})]
+        self.assertEqual(ll.ambiguous_rows(rows), {0x10: "_a"})
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "allow.tsv"
+            path.write_text("# note\nrva\tname\tnote\n0x10\t_a\twhy\n")
+            self.assertEqual(ll.read_allow(path), {(0x10, "_a")})
+            self.assertEqual(ll.read_allow(Path(td) / "absent"), set())
+
+
 class TuOrderControls(unittest.TestCase):
     def test_descending_file_order_is_a_violation(self):
         from gruntz.verify.tu_order import Entry, check_intra

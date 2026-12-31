@@ -435,6 +435,30 @@ class Comparison(unittest.TestCase):
         self.assertEqual((fn.verdict, fn.refs), ("equal", "differ"))
         self.assertIn("candidate 0x003008 _D", fn.note)
 
+    def test_a_field_outside_its_symbol_is_judged_by_the_symbol(self):
+        # `mov eax, [_D + 4]`: one past the end of the 4-byte _D. Retail
+        # has an unnamed row there, the candidate has _E.
+        comp = compared(load_from=0x3014)
+        fn = next(i for i in comp.retail.items if i.name == "_fnA")
+        text = bytearray(call_and_load(0, 5, 0))
+        text[1:5] = bytes(4)
+        text[6:10] = struct.pack("<i", 4)
+        member = ll.Member("a.obj", Obj(coff(
+            [(".text", bytes(text), CODE, [(1, "_fnS", 0x14), (6, "_D", 6),
+                                           (11, ".data", 6)]),
+             (".data", bytes(4), DATA, [])],
+            [(".text", 0, 1, 3, 2, 0), ("_fnA", 0, 1, 2, None, 0),
+             (".data", 0, 2, 3, None, 0), ("_D", 0, 2, 2, None, 0),
+             ("_fnS", 0, 0, 2, None, 0)])))
+        fn.pair.member, fn.pair.secnum, fn.pair.offset = member, 1, 0
+        self.assertEqual(ls.stored_addend(fn.pair, 6), 4)
+        self.assertEqual(ls.stored_addend(fn.pair, 1), 0)     # rel32
+        self.assertEqual(ls.stored_addend(fn.pair, 11), 0)    # a section
+        self.assertTrue(ls.same_owner(fn.pair, 6, 0x3014, 0x300c,
+                                      comp.retail, comp.cand))
+        self.assertFalse(ls.same_owner(fn.pair, 6, 0x3018, 0x300c,
+                                       comp.retail, comp.cand))
+
     def test_order_and_accounting(self):
         comp = compared()
         stats = comp.order[".text"]

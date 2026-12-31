@@ -1,0 +1,5 @@
+# Library rows of config/retail/functions_static_libs.tsv that stay AMBIG
+# although game code references them: the routine could not be told apart
+# from its look-alikes. The library-labels gate admits exactly these, and
+# fails on an entry that no longer admits anything.
+rva	name	note
