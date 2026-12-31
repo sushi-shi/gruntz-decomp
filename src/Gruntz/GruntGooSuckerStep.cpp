@@ -29,6 +29,7 @@
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TriggerMgrRecords.h>
 #include <Gruntz/TypeKeyColl.h>
+#include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceManager.h>
 #include <Ints.h>
 #include <RectMacros.h>
@@ -40,48 +41,43 @@
 #include <stdlib.h>
 #include <string.h>
 
-// @early-stop
 RVA(0x000f0db0, 0x48)
-
-i32 CellTargetable(i32 tileX, i32 tileY) {
+b32 CellTargetable(i32 tileX, i32 tileY) {
     CTriggerMgr* manager = g_gameReg->GetTriggerMgr();
+    Coord tile = {tileX, tileY};
     POSITION pos = manager->GetPuddleHeadPosition();
-
-    if (pos != NULL) {
-        do {
-            CGruntPuddle* p = manager->GetNextPuddle(pos);
-            if (p->IsPending() == false) {
-                i32 puddleX = p->GetTileX();
-                i32 puddleY = p->GetTileY();
-                if (puddleX == tileX && puddleY == tileY) {
-                    return 1;
-                }
+    while (pos != NULL) {
+        CGruntPuddle* puddle = manager->GetNextPuddle(pos);
+        if (puddle->IsPending() == false) {
+            Coord puddleTile = {puddle->GetTileX(), puddle->GetTileY()};
+            if (puddleTile == tile) {
+                return true;
             }
-        } while (pos != NULL);
+        }
     }
-    return 0;
+    return false;
 }
 
 RVA(0x000f0e20, 0x928)
-i32 CGrunt::StepGooSuckerBehavior() {
-    bool eqI = IsAnimationAct("I");
-    if (eqI) {
-        return 1;
+b32 CGrunt::StepGooSuckerBehavior() {
+    if (IsAnimationAct("I")) {
+        return true;
     }
-    SetDefenderPosition(LastTilePx());
+    m_defenderPx = m_lastTilePx;
     CMapMgr* grid = g_gameReg->GetTileGrid();
     grid->Clip(NULL);
 
     i32 tileX = ScanCell().m_x;
     i32 tileY = ScanCell().m_y;
 
-    FIND_NEAREST_ENEMY_AT_TARGET(g, atTarget)
+    FIND_NEAREST_ENEMY_AT_TARGET(enemy, atTarget)
 
     if (IsInCombat() != false) {
         if (IsAttackQueued() == false) {
-            if (IsAttackWindupActive() == false) {
-                if (GetStamina() >= STAMINA_FULL) {
-                    if (TryAttackRememberedTarget(1) == NULL && (!atTarget || g != NULL)) {
+            if (m_attackWindupActive == false) {
+                if (m_stamina >= STAMINA_FULL) {
+                    CGrunt* attacked = TryAttackRememberedTarget(1);
+                    if (attacked == NULL && (!atTarget || enemy != NULL)) {
                         FinishGruntCombat(this);
                     }
                 } else if (!atTarget) {
@@ -91,52 +87,44 @@ i32 CGrunt::StepGooSuckerBehavior() {
         } else {
             m_attackQueued = false;
         }
-        return 1;
+        return true;
     }
 
-    if (g != NULL) {
+    if (enemy != NULL) {
         if (IsAttackQueued() != false) {
-            return 1;
+            return true;
         }
-        if (IsAttackWindupActive() == false && GetStamina() >= STAMINA_FULL) {
+        if (m_attackWindupActive == false && m_stamina >= STAMINA_FULL) {
             if (atTarget) {
-                ATTACK_GRUNT(g);
+                ATTACK_GRUNT(enemy);
                 RecycleCoords();
-                return 1;
+                return true;
             }
-        } else {
-            if (atTarget) {
-                RecycleCoords();
-                return 1;
-            }
+        } else if (atTarget) {
+            RecycleCoords();
+            return true;
         }
     } else {
-        SetBlockedVoicePending(false);
+        m_blockedVoicePending = false;
     }
 
-    if (g == NULL || GruntInRadius(g->GetPlayerIndex(), g->GetUnitIndex()) == 0) {
-        SetBlockedVoicePending(false);
+    if (enemy == NULL || !GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
+        m_blockedVoicePending = false;
     } else if (IsInCombat() == false) {
-        if (GetStamina() >= STAMINA_FULL && IsGruntAtSavedScreenPos(g)
-            && IsWithinReach(g->GetSpriteObject()->m_screenX, g->GetSpriteObject()->m_screenY)
-                   != 0) {
-            ATTACK_GRUNT(g);
+        if (m_stamina >= STAMINA_FULL && IsGruntAtSavedScreenPos(enemy)
+            && IsWithinReach(
+                enemy->GetSpriteObject()->m_screenX,
+                enemy->GetSpriteObject()->m_screenY
+            )) {
+            ATTACK_GRUNT(enemy);
         }
         if (IsInCombat() == false && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
-            Coord targetPos;
-            g->GetScreenPos(&targetPos);
-            if (MoveToTile(
-                    targetPos.m_x >> TILE_SHIFT_PX,
-                    targetPos.m_y >> TILE_SHIFT_PX,
-                    0,
-                    GetArrivalFlags(),
-                    1,
-                    0
-                )
-                != 0) {
-                if (IsBlockedVoicePending() != false) {
-                    PLAY_VOICE_IF_VISIBLE(0x366);
-                    SetBlockedVoicePending(false);
+            Coord targetTile;
+            enemy->GetScreenTile(&targetTile);
+            if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetArrivalFlags(), 1, 0)) {
+                if (m_blockedVoicePending != false) {
+                    PLAY_VOICE_IF_VISIBLE(VOICE_ENEMYDETECT);
+                    m_blockedVoicePending = false;
                 }
                 ResetDwell();
             }
@@ -145,49 +133,43 @@ i32 CGrunt::StepGooSuckerBehavior() {
 
     if (CoordsEmpty()) {
         if (static_cast<u32>(GetDwell()) <= DWELL_SEEK_PATH_MS) {
-            return 1;
+            return true;
         }
 
         i32 r = GetDefenderRadius();
-        CRect box(tileX - r, tileY - r, tileX + r, tileY + r);
-        CRect gb(0, 0, grid->GetWidth(), grid->GetHeight());
-        CRect isect;
-        if (!isect.IntersectRect(&box, &gb)) {
-            isect = box;
+        CRect area(tileX - r, tileY - r, tileX + r, tileY + r);
+        CRect map(0, 0, grid->GetWidth(), grid->GetHeight());
+        CRect search;
+        if (!search.IntersectRect(&area, &map)) {
+            search = area;
         }
-        grid->Clip(&isect);
+        grid->Clip(&search);
 
         i32 best = INT_MAX;
         Coord bestTile = {0, 0};
 
         POSITION pos = m_triggerMgr->GetPuddleHeadPosition();
         while (pos != NULL) {
-            CGruntPuddle* gg = m_triggerMgr->GetNextPuddle(pos);
-            if (gg->IsPending() == false) {
-                i32 gx = gg->GetTileX();
-                i32 gy = gg->GetTileY();
-                if (IsWithinReach(TileCenterPixel(gx), TileCenterPixel(gy)) != 0) {
+            CGruntPuddle* puddle = m_triggerMgr->GetNextPuddle(pos);
+            if (puddle->IsPending() == false) {
+                i32 puddleX = puddle->GetTileX();
+                i32 puddleY = puddle->GetTileY();
+                if (IsWithinReach(TileCenterPixel(puddleX), TileCenterPixel(puddleY))) {
                     m_triggerMgr->UseEquippedToolAt(
                         GetPlayerIndex(),
                         GetUnitIndex(),
-                        TileCenterPixel(gx),
-                        TileCenterPixel(gy)
+                        TileCenterPixel(puddleX),
+                        TileCenterPixel(puddleY)
                     );
                     grid->Clip(NULL);
-                    return 1;
+                    return true;
                 }
-                i32 dx = gx - GetScreenTileX();
-                i32 dy = gy - GetScreenTileY();
-                i32 dist = abs(dx) + abs(dy);
-                if (dist < best) {
-                    POINT pt;
-                    pt.x = gx;
-                    pt.y = gy;
-                    if (isect.PtInRect(pt)) {
-                        best = dist;
-                        bestTile.m_x = gx;
-                        bestTile.m_y = gy;
-                    }
+                Coord tile = ScreenTile(m_object);
+                i32 distance = abs(puddleX - tile.m_x) + abs(puddleY - tile.m_y);
+                if (distance < best && search.PtInRect(CPoint(puddleX, puddleY))) {
+                    best = distance;
+                    bestTile.m_x = puddleX;
+                    bestTile.m_y = puddleY;
                 }
             }
         }
@@ -206,20 +188,18 @@ i32 CGrunt::StepGooSuckerBehavior() {
         }
         grid->Clip(NULL);
     } else {
-        Coord* coord = GetHeadCoord();
-        i32 col = coord->m_x;
-        i32 row = coord->m_y;
-        if (CellTargetable(col, row) == 0) {
-            return 1;
+        Coord* step = GetHeadCoord();
+        if (!CellTargetable(step->m_x, step->m_y)) {
+            return true;
         }
         m_triggerMgr->UseEquippedToolAt(
             GetPlayerIndex(),
             GetUnitIndex(),
-            TileCenterPixel(col),
-            TileCenterPixel(row)
+            TileCenterPixel(step->m_x),
+            TileCenterPixel(step->m_y)
         );
         SetEntrancePos(1, 1);
     }
     ResetDwell();
-    return 1;
+    return true;
 }
