@@ -180,7 +180,7 @@ public:
 RVA(0x00104c80, 0x1f)
 inline void CSBI_WellGoo::Reset() {
     if (m_fillSurface != NULL) {
-        m_host->GetDeviceManager()->RemoveSurface(m_fillSurface);
+        m_world->GetDeviceManager()->RemoveSurface(m_fillSurface);
         m_fillSurface = NULL;
     }
 }

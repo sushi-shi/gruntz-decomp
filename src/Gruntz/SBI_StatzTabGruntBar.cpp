@@ -17,8 +17,7 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SerialCounter.h>
-#include <Gruntz/SerialWorkerRefMacros.h>
+#include <Gruntz/SerialRefMacros.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/StatusBarTabWidgets.h>
 #include <Gruntz/TriggerMgr.h>
@@ -27,91 +26,74 @@
 #include <Ints.h>
 #include <Io/FileMem.h>
 
-#include <string.h>
+GZ_ENUM_CONST_BEGIN(SelectedBarFrame)
+    SELECTED_BAR_NONE = -1,
+    SELECTED_BAR_FIRST = 1,
+    SELECTED_BAR_LAST = 10
+GZ_ENUM_CONST_END(SelectedBarFrame)
 
 // @early-stop
 RVA(0x000ea1f0, 0x1fa)
-i32 CSBI_StatzTabGruntBar::Initialize(
+b32 CSBI_StatzTabGruntBar::Initialize(
     CStatusBarMgr* owner,
-    CGameWorld* host,
+    CGameWorld* world,
     SbiCommandId cmd,
     StatusBarTab tab,
-    RECT rect,
-    const char* iconSetName,
+    RECT rc,
+    const char* key,
     i32 playerIndex,
     i32 unitIndex,
-    i32 showSelectionGroup
+    b32 showSelectionGroup
 ) {
-    CImageSet* iconFrames;
-
-    if (host == NULL) {
-        goto fail;
+    if (!CStatusBarItem::Setup(owner, world, cmd, tab, rc, key, playerIndex)) {
+        return false;
     }
-    if (owner == NULL) {
-        goto fail;
+    m_redrawFrames = 0;
+    SetEnabled(true);
+    m_iconFrames = world->FindImageSet(key);
+    if (m_iconFrames == NULL) {
+        return false;
     }
-    CStatusBarItem::Initialize(owner, tab, host);
-
-    m_rect = rect;
-
-    m_cmd = cmd;
-    iconFrames = host->FindImageSet(iconSetName);
-    m_iconFrames = iconFrames;
-    if (iconFrames == NULL) {
-        return 0;
+    m_healthBackgroundImage = m_iconFrames->GetAt(SMALLICON_CELL_LEFT);
+    if (m_healthBackgroundImage == NULL) {
+        return false;
     }
-    CImage* healthBackground;
-    healthBackground = iconFrames->GetAt(0x21);
-    m_healthBackgroundImage = healthBackground;
-    if (healthBackground == NULL) {
-        return 0;
-    }
-    CImage* toolBackground;
-    toolBackground = iconFrames->GetAt(0x22);
-    m_toolBackgroundImage = toolBackground;
-    if (toolBackground == NULL) {
-        return 0;
+    m_toolBackgroundImage = m_iconFrames->GetAt(SMALLICON_CELL_MIDDLE);
+    if (m_toolBackgroundImage == NULL) {
+        return false;
     }
 
-    CImage* toyBackground;
-    if (showSelectionGroup != 0) {
-        CImageSet* selectionFrames =
-            m_host->FindImageSet("GAME_STATUSBAR_TABZ_STATZTAB_SELECTEDBAR");
-        m_selectionFrames = selectionFrames;
-        if (selectionFrames == NULL) {
-            return 0;
+    if (showSelectionGroup) {
+        m_selectionFrames = m_world->FindImageSet("GAME_STATUSBAR_TABZ_STATZTAB_SELECTEDBAR");
+        if (m_selectionFrames == NULL) {
+            return false;
         }
-        CImage* groupBackground = m_iconFrames->GetAt(0x23);
-        m_groupBackgroundImage = groupBackground;
-        if (groupBackground == NULL) {
-            return 0;
+        m_groupBackgroundImage = m_iconFrames->GetAt(SMALLICON_CELL_RIGHT);
+        if (m_groupBackgroundImage == NULL) {
+            return false;
         }
-        toyBackground = m_iconFrames->GetAt(0x22);
+        m_toyBackgroundImage = m_iconFrames->GetAt(SMALLICON_CELL_MIDDLE);
     } else {
-        CImageSet* selectionFrames =
-            m_host->FindImageSet("GAME_STATUSBAR_TABZ_MULTIPLAYERTAB_SELECTEDBAR");
-        m_selectionFrames = selectionFrames;
-        if (selectionFrames == NULL) {
-            return 0;
+        m_selectionFrames =
+            m_world->FindImageSet("GAME_STATUSBAR_TABZ_MULTIPLAYERTAB_SELECTEDBAR");
+        if (m_selectionFrames == NULL) {
+            return false;
         }
-        toyBackground = m_iconFrames->GetAt(0x23);
+        m_toyBackgroundImage = m_iconFrames->GetAt(SMALLICON_CELL_RIGHT);
     }
-    m_toyBackgroundImage = toyBackground;
-    if (toyBackground == NULL) {
-        goto fail;
+    if (m_toyBackgroundImage == NULL) {
+        return false;
     }
     m_playerIndex = playerIndex;
     m_unitIndex = unitIndex;
-    m_selectionFrameIndex = -1;
-    m_toyIconIndex = -1;
-    m_toolIconIndex = -1;
-    m_healthIconIndex = -1;
+    m_selectionFrameIndex = SELECTED_BAR_NONE;
+    m_toyIconIndex = SMALLICON_NONE;
+    m_toolIconIndex = SMALLICON_NONE;
+    m_healthIconIndex = SMALLICON_NONE;
     m_groupMarker = 0;
     m_selectionAnimationClock.Clear();
     UpdateIcons();
-    return 1;
-fail:
-    return 0;
+    return true;
 }
 
 RVA(0x000ea470, 0x24)
@@ -130,47 +112,47 @@ void CSBI_StatzTabGruntBar::Reset() {
 }
 
 RVA(0x000ea4b0, 0x1c)
-i32 CSBI_StatzTabGruntBar::Refresh(i32 deltaMs) {
+b32 CSBI_StatzTabGruntBar::Refresh(i32) {
     if (UpdateIcons()) {
         RequestRedraw();
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000ea4e0, 0x172)
-i32 CSBI_StatzTabGruntBar::Render() {
-    CRenderBuffer* backPair = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
+b32 CSBI_StatzTabGruntBar::Render() {
+    CRenderBuffer* target = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
     if (m_redrawFrames > 0) {
         m_redrawFrames--;
         m_healthBackgroundImage->RenderFrame(
-            backPair,
+            target,
             m_rect.left + m_healthBackgroundImage->GetAnchorX(),
             m_rect.top + m_healthBackgroundImage->GetAnchorY(),
             0
         );
         m_toolBackgroundImage->RenderFrame(
-            backPair,
-            m_rect.left + m_toolBackgroundImage->GetAnchorX() + 0x14,
+            target,
+            m_rect.left + m_toolBackgroundImage->GetAnchorX() + 20,
             m_rect.top + m_toolBackgroundImage->GetAnchorY(),
             0
         );
         m_toyBackgroundImage->RenderFrame(
-            backPair,
-            m_rect.left + m_toyBackgroundImage->GetAnchorX() + 0x28,
+            target,
+            m_rect.left + m_toyBackgroundImage->GetAnchorX() + 40,
             m_rect.top + m_toyBackgroundImage->GetAnchorY(),
             0
         );
         if (m_groupBackgroundImage != NULL) {
             m_groupBackgroundImage->RenderFrame(
-                backPair,
-                m_rect.left + m_groupBackgroundImage->GetAnchorX() + 0x3c,
+                target,
+                m_rect.left + m_groupBackgroundImage->GetAnchorX() + 60,
                 m_rect.top + m_groupBackgroundImage->GetAnchorY(),
                 0
             );
         }
         if (m_healthIconImage != NULL) {
             m_healthIconImage->RenderFrame(
-                backPair,
+                target,
                 m_rect.left + m_healthBackgroundImage->GetAnchorX() + 1,
                 m_rect.top + m_healthBackgroundImage->GetAnchorY(),
                 0
@@ -178,8 +160,8 @@ i32 CSBI_StatzTabGruntBar::Render() {
         }
         if (m_toolIconImage != NULL) {
             m_toolIconImage->RenderFrame(
-                backPair,
-                m_rect.left + m_toolBackgroundImage->GetAnchorX() + 0x14,
+                target,
+                m_rect.left + m_toolBackgroundImage->GetAnchorX() + 20,
                 m_rect.top + m_toolBackgroundImage->GetAnchorY(),
                 0
             );
@@ -190,16 +172,16 @@ i32 CSBI_StatzTabGruntBar::Render() {
         }
         if (m_toyIconImage != NULL) {
             m_toyIconImage->RenderFrame(
-                backPair,
-                m_rect.left + m_toyBackgroundImage->GetAnchorX() + 0x28 + toyIconOffsetX,
+                target,
+                m_rect.left + m_toyBackgroundImage->GetAnchorX() + 40 + toyIconOffsetX,
                 m_rect.top + m_toyBackgroundImage->GetAnchorY(),
                 0
             );
         }
         if (m_groupIconImage != NULL) {
             m_groupIconImage->RenderFrame(
-                backPair,
-                m_rect.left + m_groupBackgroundImage->GetAnchorX() + 0x3b,
+                target,
+                m_rect.left + m_groupBackgroundImage->GetAnchorX() + 59,
                 m_rect.top + m_groupBackgroundImage->GetAnchorY(),
                 0
             );
@@ -207,13 +189,13 @@ i32 CSBI_StatzTabGruntBar::Render() {
     }
     if (m_selectionImage != NULL) {
         m_selectionImage->RenderFrame(
-            backPair,
+            target,
             m_rect.left + m_selectionImage->GetAnchorX(),
             m_rect.top + m_selectionImage->GetAnchorY(),
             0
         );
     }
-    return 1;
+    return true;
 }
 
 inline b32 CSBI_StatzTabGruntBar::UpdateIconImage(
@@ -230,10 +212,9 @@ inline b32 CSBI_StatzTabGruntBar::UpdateIconImage(
     return true;
 }
 
-// @early-stop
 RVA(0x000ea6c0, 0x237)
-i32 CSBI_StatzTabGruntBar::UpdateIcons() {
-    i32 iconsChanged = 0;
+b32 CSBI_StatzTabGruntBar::UpdateIcons() {
+    b32 iconsChanged = false;
     i32 playerIndex = m_playerIndex;
     i32 unitIndex = m_unitIndex;
     CTriggerMgr* triggerMgr = g_gameReg->GetTriggerMgr();
@@ -246,24 +227,25 @@ i32 CSBI_StatzTabGruntBar::UpdateIcons() {
     i32 selectionFrameIndex;
 
     if (unit == NULL) {
-        healthIconIndex = -1;
-        toolIconIndex = -1;
-        toyIconIndex = -1;
+        healthIconIndex = SMALLICON_NONE;
+        toolIconIndex = SMALLICON_NONE;
+        toyIconIndex = SMALLICON_NONE;
         groupMarker = 0;
-        selectionFrameIndex = -1;
+        selectionFrameIndex = SELECTED_BAR_NONE;
     } else {
-
-        healthIconIndex = HealthGlyphIndex(unit->GetHealth());
-
-        PickupType activePickupType = unit->GetActivePickupType();
-        toolIconIndex = -1;
-        toyIconIndex = -1;
+        healthIconIndex = HealthIconFrame(unit->GetHealth());
+        toolIconIndex = SMALLICON_NONE;
+        toyIconIndex = SMALLICON_NONE;
         groupMarker = 0;
 
-        if (EQUIPPED_TOOL_OF_TERNARY_LE(unit, activePickupType) != PICKUP_NONE) {
-            toolIconIndex = IDX(EQUIPPED_TOOL_OF_TERNARY_LE(unit, activePickupType));
+        if (EQUIPPED_TOOL_TERNARY_LE(unit) != PICKUP_NONE) {
+            toolIconIndex = IDX(unit->GetActivePickupType());
+            if (unit->GetActivePickupType() > PICKUP_EQUIPPABLE_LAST) {
+                toolIconIndex = IDX(unit->GetSavedToolType());
+            }
             if (toolIconIndex == IDX(PICKUP_BRICK)) {
-                toolIconIndex = IDX(unit->GetBrickPickupType()) + 0x11;
+                toolIconIndex = IDX(unit->GetBrickPickupType()) - IDX(PICKUP_BRICKZ_FIRST)
+                                + SMALLICON_BRICKZ_FIRST;
             }
         }
         PickupType carriedToyType = unit->GetCarriedToyType();
@@ -276,46 +258,43 @@ i32 CSBI_StatzTabGruntBar::UpdateIcons() {
         }
 
         selectionFrameIndex = m_selectionFrameIndex;
-        if (unit->IsSelected() != false) {
+        if (unit->IsSelected()) {
             if (m_selectionAnimationClock.Expired()) {
                 if (selectionFrameIndex > 0) {
                     selectionFrameIndex++;
-                    if (selectionFrameIndex > 0xa) {
-                        selectionFrameIndex = 1;
+                    if (selectionFrameIndex > SELECTED_BAR_LAST) {
+                        selectionFrameIndex = SELECTED_BAR_FIRST;
                     }
                 } else {
-                    selectionFrameIndex = 1;
+                    selectionFrameIndex = SELECTED_BAR_FIRST;
                 }
-                m_selectionAnimationClock.Start(0x32);
+                m_selectionAnimationClock.Start(50);
             }
         } else {
-            selectionFrameIndex = -1;
+            selectionFrameIndex = SELECTED_BAR_NONE;
         }
     }
 
     if (UpdateIconImage(m_iconFrames, healthIconIndex, m_healthIconIndex, m_healthIconImage)) {
-        iconsChanged = 1;
+        iconsChanged = true;
     }
 
     if (UpdateIconImage(m_iconFrames, toolIconIndex, m_toolIconIndex, m_toolIconImage)) {
-        iconsChanged = 1;
+        iconsChanged = true;
     }
 
     if (UpdateIconImage(m_iconFrames, toyIconIndex, m_toyIconIndex, m_toyIconImage)) {
-        iconsChanged = 1;
+        iconsChanged = true;
     }
 
     if (m_groupMarker != groupMarker) {
         if (groupMarker == 0) {
-
             m_groupIconImage = NULL;
         } else {
-            CImageSet* frames = m_iconFrames;
-            i32 groupIconIndex = groupMarker + 0x28;
-            m_groupIconImage = frames->GetAt(groupIconIndex);
+            m_groupIconImage = m_iconFrames->GetAt(groupMarker + SMALLICON_GROUP_BASE);
         }
         m_groupMarker = groupMarker;
-        iconsChanged = 1;
+        iconsChanged = true;
     }
 
     if (UpdateIconImage(
@@ -324,81 +303,68 @@ i32 CSBI_StatzTabGruntBar::UpdateIcons() {
             m_selectionFrameIndex,
             m_selectionImage
         )) {
-        iconsChanged = 1;
+        iconsChanged = true;
     }
     return iconsChanged;
 }
 
 RVA(0x000ea990, 0xa72)
-i32 CSBI_StatzTabGruntBar::SerializeFields(
-    CFileMemBase* s,
+b32 CSBI_StatzTabGruntBar::SerializeFields(
+    CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
     i32 payload
 ) {
-    if (s == NULL) {
-        return 0;
+    if (ar == NULL) {
+        return false;
     }
-    CGameWorld* reg = g_gameReg->World();
-    if (reg == NULL) {
-        return 0;
+    CGameWorld* world = g_gameReg->World();
+    if (world == NULL) {
+        return false;
     }
-
-    char buf[SERIAL_NAME_LEN];
 
     switch (mode) {
-        case SERIAL_SAVE: {
-            i32 v;
-
-            SERIAL_WRITE_FRAME(s, reg, buf, v, m_healthBackgroundImage);
-            SERIAL_WRITE_FRAME(s, reg, buf, v, m_healthIconImage);
-            s->Write(&m_healthIconIndex, sizeof(m_healthIconIndex));
-
-            SERIAL_WRITE_FRAME(s, reg, buf, v, m_toolBackgroundImage);
-            SERIAL_WRITE_FRAME(s, reg, buf, v, m_toolIconImage);
-            s->Write(&m_toolIconIndex, sizeof(m_toolIconIndex));
-            SERIAL_WRITE_FRAME(s, reg, buf, v, m_toyBackgroundImage);
-            SERIAL_WRITE_FRAME(s, reg, buf, v, m_toyIconImage);
-            s->Write(&m_toyIconIndex, sizeof(m_toyIconIndex));
-            SERIAL_WRITE_FRAME(s, reg, buf, v, m_groupBackgroundImage);
-            SERIAL_WRITE_FRAME(s, reg, buf, v, m_groupIconImage);
-            s->Write(&m_groupMarker, sizeof(m_groupMarker));
-            SERIAL_WRITE_FRAME(s, reg, buf, v, m_selectionImage);
-            s->Write(&m_selectionFrameIndex, sizeof(m_selectionFrameIndex));
-            s->Write(&m_playerIndex, sizeof(m_playerIndex));
-            s->Write(&m_unitIndex, sizeof(m_unitIndex));
-
-            SERIAL_WRITE_IMAGE_SET(s, buf, m_iconFrames);
-
-            SERIAL_WRITE_IMAGE_SET(s, buf, m_selectionFrames);
+        case SERIAL_SAVE:
+            SERIAL_WRITE_FRAME_REF(ar, world, m_healthBackgroundImage);
+            SERIAL_WRITE_FRAME_REF(ar, world, m_healthIconImage);
+            ar->Write(&m_healthIconIndex, sizeof(m_healthIconIndex));
+            SERIAL_WRITE_FRAME_REF(ar, world, m_toolBackgroundImage);
+            SERIAL_WRITE_FRAME_REF(ar, world, m_toolIconImage);
+            ar->Write(&m_toolIconIndex, sizeof(m_toolIconIndex));
+            SERIAL_WRITE_FRAME_REF(ar, world, m_toyBackgroundImage);
+            SERIAL_WRITE_FRAME_REF(ar, world, m_toyIconImage);
+            ar->Write(&m_toyIconIndex, sizeof(m_toyIconIndex));
+            SERIAL_WRITE_FRAME_REF(ar, world, m_groupBackgroundImage);
+            SERIAL_WRITE_FRAME_REF(ar, world, m_groupIconImage);
+            ar->Write(&m_groupMarker, sizeof(m_groupMarker));
+            SERIAL_WRITE_FRAME_REF(ar, world, m_selectionImage);
+            ar->Write(&m_selectionFrameIndex, sizeof(m_selectionFrameIndex));
+            ar->Write(&m_playerIndex, sizeof(m_playerIndex));
+            ar->Write(&m_unitIndex, sizeof(m_unitIndex));
+            SERIAL_WRITE_IMAGE_SET_REF(ar, m_iconFrames);
+            SERIAL_WRITE_IMAGE_SET_REF(ar, m_selectionFrames);
             break;
-        }
-
-        case SERIAL_LOAD: {
-            CObject* out;
-            i32 idx;
-
-            GS_IDXREF(m_healthBackgroundImage);
-            GS_IDXREF(m_healthIconImage);
-            s->Read(&m_healthIconIndex, sizeof(m_healthIconIndex));
-            GS_IDXREF(m_toolBackgroundImage);
-            GS_IDXREF(m_toolIconImage);
-            s->Read(&m_toolIconIndex, sizeof(m_toolIconIndex));
-            GS_IDXREF(m_toyBackgroundImage);
-            GS_IDXREF(m_toyIconImage);
-            s->Read(&m_toyIconIndex, sizeof(m_toyIconIndex));
-            GS_IDXREF(m_groupBackgroundImage);
-            GS_IDXREF(m_groupIconImage);
-            s->Read(&m_groupMarker, sizeof(m_groupMarker));
-            GS_IDXREF(m_selectionImage);
-            s->Read(&m_selectionFrameIndex, sizeof(m_selectionFrameIndex));
-            s->Read(&m_playerIndex, sizeof(m_playerIndex));
-            s->Read(&m_unitIndex, sizeof(m_unitIndex));
-            GS_NAMEREF(m_iconFrames);
-            GS_NAMEREF(m_selectionFrames);
+        case SERIAL_LOAD:
+            SERIAL_READ_FRAME_REF(ar, world, m_healthBackgroundImage);
+            SERIAL_READ_FRAME_REF(ar, world, m_healthIconImage);
+            ar->Read(&m_healthIconIndex, sizeof(m_healthIconIndex));
+            SERIAL_READ_FRAME_REF(ar, world, m_toolBackgroundImage);
+            SERIAL_READ_FRAME_REF(ar, world, m_toolIconImage);
+            ar->Read(&m_toolIconIndex, sizeof(m_toolIconIndex));
+            SERIAL_READ_FRAME_REF(ar, world, m_toyBackgroundImage);
+            SERIAL_READ_FRAME_REF(ar, world, m_toyIconImage);
+            ar->Read(&m_toyIconIndex, sizeof(m_toyIconIndex));
+            SERIAL_READ_FRAME_REF(ar, world, m_groupBackgroundImage);
+            SERIAL_READ_FRAME_REF(ar, world, m_groupIconImage);
+            ar->Read(&m_groupMarker, sizeof(m_groupMarker));
+            SERIAL_READ_FRAME_REF(ar, world, m_selectionImage);
+            ar->Read(&m_selectionFrameIndex, sizeof(m_selectionFrameIndex));
+            ar->Read(&m_playerIndex, sizeof(m_playerIndex));
+            ar->Read(&m_unitIndex, sizeof(m_unitIndex));
+            SERIAL_READ_IMAGE_SET_REF(ar, world, m_iconFrames);
+            SERIAL_READ_IMAGE_SET_REF(ar, world, m_selectionFrames);
             break;
-        }
     }
 
-    return CStatusBarItem::SerializeFields(s, mode, typeId, payload) != 0 ? 1 : 0;
+    return CStatusBarItem::SerializeFields(ar, mode, typeId, payload) != 0;
 }

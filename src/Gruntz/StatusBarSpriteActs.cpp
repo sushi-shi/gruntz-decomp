@@ -2,8 +2,6 @@
 
 #include <rva.h>
 
-#include <Gruntz/StatusBarSpriteActs.h>
-
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/FrameClock.h>
@@ -31,8 +29,7 @@ CStatusBarSprite::CStatusBarSprite(CGameObject* obj)
     SetImageSetByName("GAME_STATUSBARSPRITE");
     SwitchAnimationByName("GAME_SINGLEIMAGEANI", 0);
     SET_ANIMATION_ACT("A");
-    CWwdSpriteObject* o = m_object;
-    o->SetSortKey(SORTKEY_OVERLAY);
+    m_object->SetSortKey(SORTKEY_OVERLAY);
 }
 
 RVA_DYNINIT(0x0010c410, 0xa, CActRegPool<CStatusBarSprite>::s_table)
@@ -43,8 +40,8 @@ template<> DATA(0x0024e670)
 CActReg CActRegPool<CStatusBarSprite>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0010c4b0, 0x102)
-void CStatusBarSprite::FireActivation(i32 coord) {
-    DispatchRegisteredAct(this, coord);
+void CStatusBarSprite::FireActivation(i32 id) {
+    DispatchRegisteredAct(this, id);
 }
 
 RVA(0x0010c610, 0x18d)

@@ -3,243 +3,190 @@
 #include <rva.h>
 
 #include <DDrawMgr/ddrawmgr.h>
-#include <DDrawMgr/DDrawShadeBlit.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/WorkerLookup.h>
+#include <Enums.h>
+#include <Gruntz/ColorTint.h>
 #include <Gruntz/CurPlayer.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SerialCounter.h>
-#include <Gruntz/SerialWorkerRefMacros.h>
+#include <Gruntz/SerialRefMacros.h>
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/StatusBarTabWidgets.h>
 #include <Image/CImage.h>
+#include <Image/CImageShade.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 
-#include <string.h>
+GZ_ENUM_CONST_BEGIN(WellGooFrame)
+    WELL_GOO_FRAME_BOTTOM = 2,
+    WELL_GOO_FRAME_TOP = 3,
+    WELL_GOO_FRAME_FILL = 4
+GZ_ENUM_CONST_END(WellGooFrame)
 
-// @early-stop
 RVA(0x000e6020, 0x288)
-i32 CSBI_WellGoo::Setup(
+b32 CSBI_WellGoo::Setup(
     CStatusBarMgr* owner,
-    CGameWorld* host,
+    CGameWorld* world,
     SbiCommandId cmd,
     StatusBarTab tab,
     RECT rc,
     const char* key,
     i32 fillPercent
 ) {
-
-    i32 colorIndex;
-    CShadeTable* shadeTable;
-    CImageSet* frames;
-
-    CImage* f;
-    if (host == NULL) {
-        goto fail;
+    if (!CStatusBarItem::Setup(owner, world, cmd, tab, rc, key, fillPercent)) {
+        return false;
     }
-    if (owner == NULL) {
-        goto fail;
-    }
-    Initialize(owner, tab, host);
-    m_rect = rc;
-    m_cmd = cmd;
+    m_redrawFrames = 0;
+    SetEnabled(true);
     m_fillPercent = fillPercent;
     m_fillDestRect.left = m_rect.left;
     m_fillDestRect.right = m_rect.right + 1;
     m_fillDestRect.bottom = m_rect.bottom + 1;
     if (key == NULL) {
-        goto fail;
+        return false;
     }
     m_fillSurface =
-        g_gameReg->World()->GetDeviceManager()->CreateOffscreenSurface(0x14, 5, BPP_RGB_16, 0, -1);
+        g_gameReg->World()->GetDeviceManager()->CreateOffscreenSurface(20, 5, BPP_RGB_16, 0, -1);
     if (m_fillSurface == NULL) {
-        goto fail;
+        return false;
     }
-    colorIndex = IDX(g_gameReg->GetPlayer(g_curPlayer).GetColor());
-    shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(colorIndex, 0);
+    i32 colorIndex = IDX(g_gameReg->GetPlayer(g_curPlayer).GetColor());
+    CShadeTable* shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(colorIndex, 0);
     if (shadeTable == NULL) {
-        shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(1, 0);
+        shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
     }
 
-    frames = m_host->FindImageSet(key);
-    SetFrame((frames != NULL) ? frames->GetAt(4) : NULL);
+    SetFrame(m_world->FindFrame(key, WELL_GOO_FRAME_FILL));
     if (m_frame == NULL) {
-        goto fail;
+        return false;
     }
-    if (m_frame->GetShadeBlitter() != NULL) {
-        m_frame->GetShadeBlitter()->Select(SHADE_PAL_16, NULL);
-    }
-    f = m_frame;
-    if (shadeTable != NULL && f->GetShadeBlitter() != NULL) {
-        f->GetShadeBlitter()->m_palDescr = shadeTable;
-    }
+    SetImageShadeMode(m_frame, SHADE_PAL_16);
+    SetImageShadeTable(m_frame, shadeTable);
     m_fillBlitter = m_frame->GetShadeBlitter();
     if (m_fillBlitter == NULL) {
-        goto fail;
+        return false;
     }
 
-    frames = m_host->FindImageSet(key);
-    m_bottomImage = (frames != NULL) ? frames->GetAt(2) : NULL;
+    m_bottomImage = m_world->FindFrame(key, WELL_GOO_FRAME_BOTTOM);
     if (m_bottomImage == NULL) {
-        goto fail;
+        return false;
     }
-    if (m_bottomImage->GetShadeBlitter() != NULL) {
-        m_bottomImage->GetShadeBlitter()->Select(SHADE_PAL_16, NULL);
-    }
-    f = m_bottomImage;
-    if (shadeTable != NULL && f->GetShadeBlitter() != NULL) {
-        f->GetShadeBlitter()->m_palDescr = shadeTable;
-    }
+    SetImageShadeMode(m_bottomImage, SHADE_PAL_16);
+    SetImageShadeTable(m_bottomImage, shadeTable);
 
-    frames = m_host->FindImageSet(key);
-    m_topImage = (frames != NULL) ? frames->GetAt(3) : NULL;
+    m_topImage = m_world->FindFrame(key, WELL_GOO_FRAME_TOP);
     if (m_topImage != NULL) {
-        if (m_topImage->GetShadeBlitter() != NULL) {
-            m_topImage->GetShadeBlitter()->Select(SHADE_PAL_16, NULL);
-        }
-        f = m_topImage;
-        if (shadeTable != NULL && f->GetShadeBlitter() != NULL) {
-            f->GetShadeBlitter()->m_palDescr = shadeTable;
-        }
+        SetImageShadeMode(m_topImage, SHADE_PAL_16);
+        SetImageShadeTable(m_topImage, shadeTable);
 
         SetRect(&rc, 0, 0, m_frame->GetWidth() - 1, m_frame->GetHeight() - 1);
         m_fillSourceRect = rc;
 
         m_centerX = m_rect.left + ((m_rect.right - m_rect.left) >> 1) + 1;
-        return 1;
+        return true;
     }
-fail:
-    return 0;
+    return false;
 }
 
 RVA(0x000e6360, 0x8)
-i32 CSBI_WellGoo::Refresh(i32) {
-    return 1;
+b32 CSBI_WellGoo::Refresh(i32) {
+    return true;
 }
 
 RVA(0x000e6380, 0xf9)
-i32 CSBI_WellGoo::Render() {
+b32 CSBI_WellGoo::Render() {
     if (m_redrawFrames <= 0) {
-        return 1;
+        return true;
     }
     m_redrawFrames--;
     if (m_fillPercent == 0) {
-        return 1;
+        return true;
     }
 
-    CRenderBuffer* backPair = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
-    m_bottomImage->RenderFrame(backPair, m_centerX, m_rect.bottom + 3, 0);
+    CRenderBuffer* target = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
+    m_bottomImage->RenderFrame(target, m_centerX, m_rect.bottom + 3, 0);
 
     double fillHeight =
-        static_cast<float>((m_rect.bottom - m_rect.top)) * m_fillPercent * 0.01f - 3.0f;
+        static_cast<float>(m_rect.bottom - m_rect.top) * m_fillPercent * 0.01f - 3.0f;
     if (fillHeight <= 1.0) {
         fillHeight = 1.0;
     }
-    m_fillDestRect.top = static_cast<i32>((static_cast<double>(m_rect.bottom) - fillHeight));
+    m_fillDestRect.top = static_cast<i32>(m_rect.bottom - fillHeight);
 
     m_fillBlitter->Blit(&m_fillSourceRect, m_fillSurface, &m_fillSourceRect, 0, 0);
 
     m_fillSourceRect.right++;
     m_fillSourceRect.bottom++;
-    backPair->GetSurface()
+    target->GetSurface()
         ->BltEx(&m_fillDestRect, m_fillSurface, &m_fillSourceRect, DDBLT_WAIT, NULL);
     m_fillSourceRect.right--;
     m_fillSourceRect.bottom--;
 
-    m_topImage->RenderFrame(backPair, m_centerX, m_fillDestRect.top - 2, 0);
-    return 1;
+    m_topImage->RenderFrame(target, m_centerX, m_fillDestRect.top - 2, 0);
+    return true;
 }
 
-// @early-stop
 RVA(0x000e64c0, 0x3e7)
-i32 CSBI_WellGoo::SerializeFields(
-    CFileMemBase* arc,
+b32 CSBI_WellGoo::SerializeFields(
+    CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
     i32 payload
 ) {
-    if (arc == NULL) {
-        return 0;
+    if (ar == NULL) {
+        return false;
     }
-    CGameWorld* mgr = g_gameReg->World();
-    if (mgr == NULL) {
-        return 0;
+    CGameWorld* world = g_gameReg->World();
+    if (world == NULL) {
+        return false;
     }
 
-    if (CSBI_Image::SerializeFields(arc, mode, typeId, payload) == 0) {
-        return 0;
+    if (!CSBI_Image::SerializeFields(ar, mode, typeId, payload)) {
+        return false;
     }
     switch (mode) {
-        case SERIAL_SAVE: {
-
-            arc->Write(&m_fillPercent, sizeof(m_fillPercent));
-            arc->Write(&m_centerX, sizeof(m_centerX));
-            arc->Write(&m_fillSourceRect, sizeof(m_fillSourceRect));
-            arc->Write(&m_fillDestRect, sizeof(m_fillDestRect));
-            char buf[SERIAL_NAME_LEN];
-            i32 idx;
-            SERIAL_WRITE_FRAME(arc, mgr, buf, idx, m_topImage);
-            SERIAL_WRITE_FRAME(arc, mgr, buf, idx, m_bottomImage);
-            return 1;
-        }
-        case SERIAL_LOAD: {
-
-            arc->Read(&m_fillPercent, sizeof(m_fillPercent));
-            arc->Read(&m_centerX, sizeof(m_centerX));
-            arc->Read(&m_fillSourceRect, sizeof(m_fillSourceRect));
-            arc->Read(&m_fillDestRect, sizeof(m_fillDestRect));
-            char buf[SERIAL_NAME_LEN];
-            i32 idx;
-            SERIAL_READ_FRAME(arc, mgr, buf, idx, m_topImage);
-            SERIAL_READ_FRAME(arc, mgr, buf, idx, m_bottomImage);
-            return 1;
-        }
+        case SERIAL_SAVE:
+            ar->Write(&m_fillPercent, sizeof(m_fillPercent));
+            ar->Write(&m_centerX, sizeof(m_centerX));
+            ar->Write(&m_fillSourceRect, sizeof(m_fillSourceRect));
+            ar->Write(&m_fillDestRect, sizeof(m_fillDestRect));
+            SERIAL_WRITE_FRAME_REF(ar, world, m_topImage);
+            SERIAL_WRITE_FRAME_REF(ar, world, m_bottomImage);
+            return true;
+        case SERIAL_LOAD:
+            ar->Read(&m_fillPercent, sizeof(m_fillPercent));
+            ar->Read(&m_centerX, sizeof(m_centerX));
+            ar->Read(&m_fillSourceRect, sizeof(m_fillSourceRect));
+            ar->Read(&m_fillDestRect, sizeof(m_fillDestRect));
+            SERIAL_READ_FRAME_REF(ar, world, m_topImage);
+            SERIAL_READ_FRAME_REF(ar, world, m_bottomImage);
+            return true;
         case SERIAL_POSTLOAD: {
-
             m_fillSurface = g_gameReg->World()
                                 ->GetDeviceManager()
-                                ->CreateOffscreenSurface(0x14, 5, BPP_RGB_16, 0, -1);
+                                ->CreateOffscreenSurface(20, 5, BPP_RGB_16, 0, -1);
             if (m_fillSurface == NULL) {
-                return 0;
+                return false;
             }
             i32 colorIndex = IDX(g_gameReg->GetPlayer(g_curPlayer).GetColor());
             CShadeTable* shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(colorIndex, 0);
             if (shadeTable == NULL) {
-                shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(1, 0);
+                shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
             }
-            CImage* fr = m_frame;
-            if (fr->GetShadeBlitter() != NULL) {
-                fr->GetShadeBlitter()->Select(SHADE_PAL_16, NULL);
-            }
-            fr = m_frame;
-            if (shadeTable != NULL && fr->GetShadeBlitter() != NULL) {
-                fr->GetShadeBlitter()->m_palDescr = shadeTable;
-            }
-            fr = m_bottomImage;
-            if (fr->GetShadeBlitter() != NULL) {
-                fr->GetShadeBlitter()->Select(SHADE_PAL_16, NULL);
-            }
-            fr = m_bottomImage;
-            if (shadeTable != NULL && fr->GetShadeBlitter() != NULL) {
-                fr->GetShadeBlitter()->m_palDescr = shadeTable;
-            }
-            fr = m_topImage;
-            if (fr->GetShadeBlitter() != NULL) {
-                fr->GetShadeBlitter()->Select(SHADE_PAL_16, NULL);
-            }
-            fr = m_topImage;
-            if (shadeTable != NULL && fr->GetShadeBlitter() != NULL) {
-                fr->GetShadeBlitter()->m_palDescr = shadeTable;
-            }
+            SetImageShadeMode(m_frame, SHADE_PAL_16);
+            SetImageShadeTable(m_frame, shadeTable);
+            SetImageShadeMode(m_bottomImage, SHADE_PAL_16);
+            SetImageShadeTable(m_bottomImage, shadeTable);
+            SetImageShadeMode(m_topImage, SHADE_PAL_16);
+            SetImageShadeTable(m_topImage, shadeTable);
             break;
         }
     }
-    return 1;
+    return true;
 }

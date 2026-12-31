@@ -13,7 +13,6 @@
 #include <stddef.h>
 
 class CImageSet;
-
 class CGameWorld;
 
 class CSBI_MenuItem : public CSBI_Image {
@@ -27,30 +26,29 @@ public:
 
     virtual ~CSBI_MenuItem() OVERRIDE;
 
-    virtual i32 SerializeFields(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
+    virtual b32 SerializeFields(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
         OVERRIDE;
     virtual void Reset() OVERRIDE;
-    virtual i32 Refresh(i32 deltaMs) OVERRIDE;
-    virtual i32 Render() OVERRIDE;
+    virtual b32 Refresh(i32 deltaMs) OVERRIDE;
+    virtual b32 Render() OVERRIDE;
 
-    virtual i32 SetupImage(
+    virtual b32 SetupImage(
         CStatusBarMgr* owner,
-        CGameWorld* host,
+        CGameWorld* world,
         SbiCommandId cmd,
         StatusBarTab tab,
         RECT rc,
         const char* key,
-        i32 frame,
+        i32 frameIndex,
         i32 unused
     ) OVERRIDE;
 
-    i32 ResolveFrame(const char* key, i32 frameIndex);
-    i32 SetState(SbiMenuItemState state, i32 playHighlightSound);
-    i32 ClearMatchingState(SbiMenuItemState stateToClear);
-    i32 ClearHighlight();
+    b32 ResolveFrame(const char* key, i32 frameIndex);
+    b32 SetState(SbiMenuItemState state, b32 playHighlightSound);
+    b32 ClearMatchingState(SbiMenuItemState stateToClear);
+    b32 ClearHighlight();
 
     SbiMenuItemState m_state;
-
     CImageSet* m_stateFrames;
 };
 

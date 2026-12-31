@@ -20,11 +20,10 @@
 #include <Ints.h>
 #include <Io/FileMem.h>
 
-// @early-stop
 RVA(0x000e7980, 0x109)
-i32 CSBI_ImageSetAni::Init(
+b32 CSBI_ImageSetAni::Init(
     CStatusBarMgr* owner,
-    CGameWorld* host,
+    CGameWorld* world,
     SbiCommandId cmd,
     StatusBarTab tab,
     RECT rc,
@@ -32,116 +31,104 @@ i32 CSBI_ImageSetAni::Init(
     i32 frameStart,
     i32 frameEnd,
     i32 frameDelayMs,
-    i32 looping,
+    b32 looping,
     i32 frameStep
 ) {
-    CImageSet* tbl;
-
-    if (host == NULL) {
-        goto fail;
+    if (!CStatusBarItem::Setup(owner, world, cmd, tab, rc, key, frameStart)) {
+        return false;
     }
-    if (owner == NULL) {
-        goto fail;
-    }
-    Initialize(owner, tab, host);
-
-    m_rect = rc;
-    m_cmd = cmd;
+    m_redrawFrames = 0;
+    SetEnabled(true);
     if (key == NULL) {
-        return 0;
+        return false;
     }
-    tbl = host->FindImageSet(key);
-    m_frameSet = tbl;
-    if (tbl == NULL) {
-        goto fail;
+    CImageSet* frames = world->FindImageSet(key);
+    m_frameSet = frames;
+    if (frames == NULL) {
+        return false;
     }
     m_frameDelayMs = frameDelayMs;
     m_frameStep = frameStep;
     m_looping = looping;
 
-    if (frameStart == -1) {
+    if (frameStart == SBI_DEFAULT) {
         if (frameStep >= 0) {
-            m_frameStart = tbl->GetMinIndex();
+            m_frameStart = frames->GetMinIndex();
         } else {
-            m_frameStart = tbl->GetMaxIndex();
+            m_frameStart = frames->GetMaxIndex();
         }
     } else {
         m_frameStart = frameStart;
     }
-    if (frameEnd == -1) {
+    if (frameEnd == SBI_DEFAULT) {
         if (frameStep >= 0) {
-            m_frameEnd = tbl->GetMaxIndex();
+            m_frameEnd = frames->GetMaxIndex();
         } else {
-            m_frameEnd = tbl->GetMinIndex();
+            m_frameEnd = frames->GetMinIndex();
         }
     } else {
         m_frameEnd = frameEnd;
     }
     m_frameIndex = m_frameStart;
 
-    CImage* cel;
-    cel = tbl->GetAt(m_frameStart);
-    SetFrame(cel);
-    return cel != NULL;
-fail:
-    return 0;
+    CImage* image = frames->GetAt(m_frameStart);
+    SetFrame(image);
+    return image != NULL;
 }
 
 RVA(0x000e7ae0, 0x8)
-i32 CSBI_ImageSetAni::Refresh(i32) {
-    return 1;
+b32 CSBI_ImageSetAni::Refresh(i32) {
+    return true;
 }
 
 RVA(0x000e7b00, 0xe1)
-i32 CSBI_ImageSetAni::Render() {
+b32 CSBI_ImageSetAni::Render() {
     if (m_redrawFrames > 0) {
-        CImage* cel = m_frameSet->GetAt(m_frameIndex);
-        SetFrame(cel);
-        if (cel != NULL) {
-            CRenderBuffer* surfaceCtx = g_gameReg->World()->m_displayBuffers->m_backBuffer;
-            cel->RenderFrame(
-                surfaceCtx,
-                cel->GetAnchorX() + m_rect.left,
-                cel->GetAnchorY() + m_rect.top,
+        CImage* image = m_frameSet->GetAt(m_frameIndex);
+        SetFrame(image);
+        if (image != NULL) {
+            image->RenderFrame(
+                g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer(),
+                m_rect.left + image->GetAnchorX(),
+                m_rect.top + image->GetAnchorY(),
                 0
             );
         }
         u32 now = timeGetTime();
-        if (now - static_cast<u32>(m_lastFrameTimeMs) > static_cast<u32>(m_frameDelayMs)) {
+        if (now - m_lastFrameTimeMs > m_frameDelayMs) {
             m_frameIndex += m_frameStep;
             m_lastFrameTimeMs = timeGetTime();
         }
         if (m_frameStep > 0) {
             if (m_frameIndex > m_frameEnd) {
-                if (m_looping != 0) {
+                if (m_looping) {
                     m_frameIndex = m_frameStart;
-                    return 1;
+                    return true;
                 }
                 m_redrawFrames--;
                 m_frameIndex = m_frameEnd;
-                return 1;
+                return true;
             }
         } else if (m_frameStep < 0) {
             if (m_frameIndex < m_frameEnd) {
-                if (m_looping != 0) {
+                if (m_looping) {
                     m_frameIndex = m_frameStart;
-                    return 1;
+                    return true;
                 }
                 m_redrawFrames--;
                 m_frameIndex = m_frameEnd;
-                return 1;
+                return true;
             }
         } else {
             m_redrawFrames--;
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000e7c30, 0x7d)
-void CSBI_ImageSetAni::SetRange(i32 start, i32 end, i32 frameStep, i32 looping, i32 frameDelayMs) {
-
-    if (start == -1) {
+void CSBI_ImageSetAni::SetRange(i32 start, i32 end, i32 frameStep, b32 looping, i32 frameDelayMs) {
+    if (start == SBI_DEFAULT) {
         if (frameStep >= 0) {
             m_frameStart = m_frameSet->GetMinIndex();
         } else {
@@ -150,7 +137,7 @@ void CSBI_ImageSetAni::SetRange(i32 start, i32 end, i32 frameStep, i32 looping, 
     } else {
         m_frameStart = start;
     }
-    if (end == -1) {
+    if (end == SBI_DEFAULT) {
         if (frameStep >= 0) {
             m_frameEnd = m_frameSet->GetMaxIndex();
         } else {
@@ -159,47 +146,46 @@ void CSBI_ImageSetAni::SetRange(i32 start, i32 end, i32 frameStep, i32 looping, 
     } else {
         m_frameEnd = end;
     }
-    if (frameDelayMs != -1) {
+    if (frameDelayMs != SBI_DEFAULT) {
         m_frameDelayMs = frameDelayMs;
     }
     m_frameStep = frameStep;
     m_looping = looping;
     m_frameIndex = m_frameStart;
-    m_redrawFrames = 2;
+    m_redrawFrames = SBI_REDRAW_FRAMES;
     m_lastFrameTimeMs = timeGetTime();
 }
 
 RVA(0x000e7cd0, 0xf8)
-i32 CSBI_ImageSetAni::SerializeFields(
-    CFileMemBase* s,
+b32 CSBI_ImageSetAni::SerializeFields(
+    CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
     i32 payload
 ) {
-    if (s == NULL) {
-        return 0;
+    if (ar == NULL) {
+        return false;
     }
     if (g_gameReg->World() == NULL) {
-        return 0;
+        return false;
     }
     switch (mode) {
-
         case SERIAL_LOAD:
-            s->Read(&m_frameDelayMs, sizeof(m_frameDelayMs));
-            s->Read(&m_lastFrameTimeMs, sizeof(m_lastFrameTimeMs));
-            s->Read(&m_looping, sizeof(m_looping));
-            s->Read(&m_frameStep, sizeof(m_frameStep));
-            s->Read(&m_frameEnd, sizeof(m_frameEnd));
-            s->Read(&m_frameStart, sizeof(m_frameStart));
+            ar->Read(&m_frameDelayMs, sizeof(m_frameDelayMs));
+            ar->Read(&m_lastFrameTimeMs, sizeof(m_lastFrameTimeMs));
+            ar->Read(&m_looping, sizeof(m_looping));
+            ar->Read(&m_frameStep, sizeof(m_frameStep));
+            ar->Read(&m_frameEnd, sizeof(m_frameEnd));
+            ar->Read(&m_frameStart, sizeof(m_frameStart));
             break;
         case SERIAL_SAVE:
-            s->Write(&m_frameDelayMs, sizeof(m_frameDelayMs));
-            s->Write(&m_lastFrameTimeMs, sizeof(m_lastFrameTimeMs));
-            s->Write(&m_looping, sizeof(m_looping));
-            s->Write(&m_frameStep, sizeof(m_frameStep));
-            s->Write(&m_frameEnd, sizeof(m_frameEnd));
-            s->Write(&m_frameStart, sizeof(m_frameStart));
+            ar->Write(&m_frameDelayMs, sizeof(m_frameDelayMs));
+            ar->Write(&m_lastFrameTimeMs, sizeof(m_lastFrameTimeMs));
+            ar->Write(&m_looping, sizeof(m_looping));
+            ar->Write(&m_frameStep, sizeof(m_frameStep));
+            ar->Write(&m_frameEnd, sizeof(m_frameEnd));
+            ar->Write(&m_frameStart, sizeof(m_frameStart));
             break;
     }
-    return CSBI_ImageSet::SerializeFields(s, mode, typeId, payload) != 0;
+    return CSBI_ImageSet::SerializeFields(ar, mode, typeId, payload) != 0;
 }

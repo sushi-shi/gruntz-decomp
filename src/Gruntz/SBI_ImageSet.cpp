@@ -16,55 +16,43 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SbiConfig.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SerialCounter.h>
+#include <Gruntz/SerialRefMacros.h>
 #include <Gruntz/Sprite.h>
 #include <Image/CImage.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 
-// @early-stop
 RVA(0x000e72f0, 0xc4)
-i32 CSBI_ImageSet::SetupImage(
+b32 CSBI_ImageSet::SetupImage(
     CStatusBarMgr* owner,
-    CGameWorld* host,
+    CGameWorld* world,
     SbiCommandId cmd,
     StatusBarTab tab,
-    RECT rect,
-    const char* frameSetName,
+    RECT rc,
+    const char* key,
     i32 frameIndex,
-    i32 extra
+    i32 unused
 ) {
-    CImageSet* frames;
-
-    if (host == NULL) {
-        goto fail;
+    if (!CStatusBarItem::Setup(owner, world, cmd, tab, rc, key, frameIndex)) {
+        return false;
     }
-    if (owner == NULL) {
-        goto fail;
+    m_redrawFrames = 0;
+    SetEnabled(true);
+    if (key == NULL) {
+        return false;
     }
-    Initialize(owner, tab, host);
-
-    m_rect = rect;
-    m_cmd = cmd;
-    if (frameSetName == NULL) {
-        return 0;
-    }
-    frames = host->FindImageSet(frameSetName);
+    CImageSet* frames = world->FindImageSet(key);
     m_frameSet = frames;
     if (frames == NULL) {
-        goto fail;
+        return false;
     }
-    i32 initialFrameIndex;
-    initialFrameIndex = frameIndex;
-    if (initialFrameIndex == -1) {
-        initialFrameIndex = frames->GetMinIndex();
+    if (frameIndex == SBI_DEFAULT) {
+        m_frameIndex = frames->GetMinIndex();
+    } else {
+        m_frameIndex = frameIndex;
     }
-    m_frameIndex = initialFrameIndex;
-
-    SetFrame(frames->GetAt(initialFrameIndex));
-    return 1;
-fail:
-    return 0;
+    SetFrame(frames->GetAt(m_frameIndex));
+    return true;
 }
 
 RVA(0x000e7400, 0x9)
@@ -74,74 +62,61 @@ void CSBI_ImageSet::Reset() {
 }
 
 RVA(0x000e7420, 0x8)
-i32 CSBI_ImageSet::Refresh(i32) {
-    return 1;
+b32 CSBI_ImageSet::Refresh(i32) {
+    return true;
 }
 
 RVA(0x000e7440, 0x5e)
-i32 CSBI_ImageSet::Render() {
+b32 CSBI_ImageSet::Render() {
     if (m_redrawFrames > 0) {
         m_redrawFrames--;
-        i32 frameIndex = m_frameIndex;
-        CImageSet* frames = m_frameSet;
-        CImage* image = frames->GetAt(frameIndex);
+        CImage* image = m_frameSet->GetAt(m_frameIndex);
         SetFrame(image);
         if (image != NULL) {
-            i32 y = image->GetAnchorY() + m_rect.top;
-            i32 x = image->GetAnchorX() + m_rect.left;
-            image->RenderFrame(g_gameReg->World()->GetDisplayBuffers()->m_backBuffer, x, y, 0);
+            image->RenderFrame(
+                g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer(),
+                m_rect.left + image->GetAnchorX(),
+                m_rect.top + image->GetAnchorY(),
+                0
+            );
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000e74c0, 0x16)
 void CSBI_ImageSet::SetFrameIndex(i32 frameIndex) {
-    if (frameIndex != -1) {
+    if (frameIndex != SBI_DEFAULT) {
         m_frameIndex = frameIndex;
     }
-    m_redrawFrames = 2;
+    m_redrawFrames = SBI_REDRAW_FRAMES;
 }
 
 RVA(0x000e74f0, 0x152)
-i32 CSBI_ImageSet::SerializeFields(
-    CFileMemBase* archive,
+b32 CSBI_ImageSet::SerializeFields(
+    CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
     i32 payload
 ) {
-    if (archive == NULL) {
-        return 0;
+    if (ar == NULL) {
+        return false;
     }
     CGameWorld* world = g_gameReg->World();
     if (world == NULL) {
-        return 0;
+        return false;
     }
-    char frameSetName[SERIAL_NAME_LEN];
+
     switch (mode) {
         case SERIAL_LOAD:
-            archive->Read(&m_frameIndex, sizeof(m_frameIndex));
-            g_serialCounter++;
-            archive->Read(frameSetName, SERIAL_NAME_LEN);
-            if (strlen(frameSetName)) {
-                CImageSet* frames;
-
-                frames = world->FindImageSet(frameSetName);
-                m_frameSet = frames;
-            } else {
-                m_frameSet = NULL;
-            }
+            ar->Read(&m_frameIndex, sizeof(m_frameIndex));
+            SERIAL_READ_IMAGE_SET_REF(ar, world, m_frameSet);
             break;
         case SERIAL_SAVE:
-            archive->Write(&m_frameIndex, sizeof(m_frameIndex));
-            g_serialCounter++;
-            memset(frameSetName, 0, SERIAL_NAME_LEN);
-            if (m_frameSet) {
-                strcpy(frameSetName, m_frameSet->GetName());
-            }
-            archive->Write(frameSetName, SERIAL_NAME_LEN);
+            ar->Write(&m_frameIndex, sizeof(m_frameIndex));
+            SERIAL_WRITE_IMAGE_SET_REF(ar, m_frameSet);
             break;
     }
 
-    return CSBI_Image::SerializeFields(archive, mode, typeId, payload) != 0;
+    return CSBI_Image::SerializeFields(ar, mode, typeId, payload) != 0;
 }

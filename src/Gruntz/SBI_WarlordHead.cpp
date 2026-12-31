@@ -2,9 +2,9 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawShadeBlit.h>
 #include <DDrawMgr/DDrawSubMgrPages.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
+#include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -13,115 +13,126 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/StatusBarTabWidgets.h>
+#include <Gruntz/WarlordHeadState.h>
+#include <Image/CImageShade.h>
 #include <Image/ImageSet.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 
+GZ_ENUM_CONST_BEGIN(WarlordHeadFrame)
+    WARLORD_HEAD_FRAME_NORMAL = 1,
+    WARLORD_HEAD_FRAME_OUT = 2,
+    WARLORD_HEAD_FRAME_VIEWED_BACKGROUND = 3,
+    WARLORD_HEAD_FRAME_BACKGROUND = 4
+GZ_ENUM_CONST_END(WarlordHeadFrame)
+
 RVA(0x000eb6b0, 0x67)
-i32 CSBI_WarlordHead::SetupImage(
+b32 CSBI_WarlordHead::SetupImage(
     CStatusBarMgr* owner,
-    CGameWorld* host,
+    CGameWorld* world,
     SbiCommandId cmd,
     StatusBarTab tab,
     RECT rc,
     const char* key,
-    i32 frame,
-    i32 extra
+    i32 frameIndex,
+    i32 unused
 ) {
-    if (CSBI_ImageSet::SetupImage(owner, host, cmd, tab, rc, key, frame, extra) == SBICMD_NONE) {
-        return 0;
+    if (!CSBI_ImageSet::SetupImage(owner, world, cmd, tab, rc, key, frameIndex, unused)) {
+        return false;
     }
-    SetDisplayState(0);
-    return 1;
+    SetDisplayState(IDX(WARLORD_HEAD_NORMAL));
+    return true;
 }
 
 RVA(0x000eb740, 0xb3)
-i32 CSBI_WarlordHead::SetHeadShading(ShadeMode shadeMode, CShadeTable* shadeTable) {
+b32 CSBI_WarlordHead::SetHeadShading(ShadeMode shadeMode, CShadeTable* shadeTable) {
     if (m_frameSet == NULL) {
-        return 0;
+        return false;
     }
 
-    CImage* f = m_frameSet->GetAt(1);
-    if (f == NULL) {
-        return 0;
+    CImage* head = m_frameSet->GetAt(WARLORD_HEAD_FRAME_NORMAL);
+    if (head == NULL) {
+        return false;
     }
-    if (f->GetShadeBlitter()) {
-        f->GetShadeBlitter()->Select(shadeMode, NULL);
-    }
-    if (shadeTable && f->GetShadeBlitter()) {
-        f->GetShadeBlitter()->m_palDescr = shadeTable;
-    }
+    SetImageShadeMode(head, shadeMode);
+    SetImageShadeTable(head, shadeTable);
 
-    f = m_frameSet->GetAt(2);
-    if (f == NULL) {
-        return 0;
+    head = m_frameSet->GetAt(WARLORD_HEAD_FRAME_OUT);
+    if (head == NULL) {
+        return false;
     }
-    if (f->GetShadeBlitter()) {
-        f->GetShadeBlitter()->Select(shadeMode, NULL);
-    }
-    if (shadeTable && f->GetShadeBlitter()) {
-        f->GetShadeBlitter()->m_palDescr = shadeTable;
-    }
-    return 1;
+    SetImageShadeMode(head, shadeMode);
+    SetImageShadeTable(head, shadeTable);
+    return true;
 }
 
 RVA(0x000eb830, 0x31)
-i32 CSBI_WarlordHead::SetDisplayState(i32 state) {
-    if (state == 0 || state == 1) {
+b32 CSBI_WarlordHead::SetDisplayState(i32 state) {
+    if (state == IDX(WARLORD_HEAD_NORMAL) || state == IDX(WARLORD_HEAD_VIEWED)) {
         m_displayState = state;
-        m_frameIndex = 1;
-        return 1;
+        m_frameIndex = WARLORD_HEAD_FRAME_NORMAL;
+        return true;
     }
     m_displayState = state;
-    m_frameIndex = 2;
-    return 1;
+    m_frameIndex = WARLORD_HEAD_FRAME_OUT;
+    return true;
 }
 
 RVA(0x000eb880, 0xbd)
-i32 CSBI_WarlordHead::Render() {
+b32 CSBI_WarlordHead::Render() {
     if (m_redrawFrames > 0) {
         m_redrawFrames--;
-        CRenderBuffer* target = g_gameReg->m_world->m_displayBuffers->GetBackBuffer();
+        CRenderBuffer* target = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
 
-        CImage* f;
-        if (m_displayState == 1) {
-            f = m_frameSet->GetAt(3);
+        CImage* background;
+        if (m_displayState == IDX(WARLORD_HEAD_VIEWED)) {
+            background = m_frameSet->GetAt(WARLORD_HEAD_FRAME_VIEWED_BACKGROUND);
         } else {
-            f = m_frameSet->GetAt(4);
+            background = m_frameSet->GetAt(WARLORD_HEAD_FRAME_BACKGROUND);
         }
-        if (f) {
-            f->RenderFrame(target, m_rect.left + f->GetAnchorX(), m_rect.top + f->GetAnchorY(), 0);
+        if (background != NULL) {
+            background->RenderFrame(
+                target,
+                m_rect.left + background->GetAnchorX(),
+                m_rect.top + background->GetAnchorY(),
+                0
+            );
         }
 
-        CImage* g = m_frameSet->GetAt(m_frameIndex);
-        SetFrame(g);
-        if (g) {
-            g->RenderFrame(target, m_rect.left + g->GetAnchorX(), m_rect.top + g->GetAnchorY(), 0);
+        CImage* head = m_frameSet->GetAt(m_frameIndex);
+        SetFrame(head);
+        if (head != NULL) {
+            head->RenderFrame(
+                target,
+                m_rect.left + head->GetAnchorX(),
+                m_rect.top + head->GetAnchorY(),
+                0
+            );
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000eb970, 0x72)
-i32 CSBI_WarlordHead::SerializeFields(
-    CFileMemBase* s,
+b32 CSBI_WarlordHead::SerializeFields(
+    CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
     i32 payload
 ) {
-    if (s == NULL) {
-        return 0;
+    if (ar == NULL) {
+        return false;
     }
     if (g_gameReg->World() == NULL) {
-        return 0;
+        return false;
     }
     switch (mode) {
         case SERIAL_LOAD:
-            s->Read(&m_displayState, sizeof(m_displayState));
+            ar->Read(&m_displayState, sizeof(m_displayState));
             break;
         case SERIAL_SAVE:
-            s->Write(&m_displayState, sizeof(m_displayState));
+            ar->Write(&m_displayState, sizeof(m_displayState));
             break;
     }
-    return CSBI_ImageSet::SerializeFields(s, mode, typeId, payload) != 0;
+    return CSBI_ImageSet::SerializeFields(ar, mode, typeId, payload) != 0;
 }

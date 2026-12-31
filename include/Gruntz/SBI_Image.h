@@ -20,17 +20,17 @@ public:
     CSBI_RectOnly();
     virtual ~CSBI_RectOnly() OVERRIDE;
 
-    virtual i32 Setup(
+    virtual b32 Setup(
         CStatusBarMgr* owner,
-        CGameWorld* host,
+        CGameWorld* world,
         SbiCommandId cmd,
         StatusBarTab tab,
         RECT rc,
         const char* key,
-        i32 unusedFrame
+        i32 frameIndex
     ) OVERRIDE;
     virtual void Reset() OVERRIDE;
-    virtual i32 Refresh(i32 deltaMs) OVERRIDE;
+    virtual b32 Refresh(i32 deltaMs) OVERRIDE;
 };
 
 RVA(0x00100700, 0x55)
@@ -43,21 +43,21 @@ public:
     CSBI_Image();
     virtual ~CSBI_Image() OVERRIDE;
 
-    virtual i32 SerializeFields(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
+    virtual b32 SerializeFields(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
         OVERRIDE;
     virtual void Reset() OVERRIDE;
-    virtual i32 Refresh(i32 deltaMs) OVERRIDE;
-    virtual i32 Render() OVERRIDE;
+    virtual b32 Refresh(i32 deltaMs) OVERRIDE;
+    virtual b32 Render() OVERRIDE;
 
-    virtual i32 SetupImage(
+    virtual b32 SetupImage(
         CStatusBarMgr* owner,
-        CGameWorld* host,
+        CGameWorld* world,
         SbiCommandId cmd,
         StatusBarTab tab,
         RECT rc,
         const char* key,
-        i32 frame,
-        i32 extra
+        i32 frameIndex,
+        i32 unused
     );
 
     void SetFrame(CImage* frame) {

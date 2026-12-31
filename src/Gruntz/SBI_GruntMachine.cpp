@@ -6,6 +6,7 @@
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/WorkerLookup.h>
+#include <Gruntz/ColorTint.h>
 #include <Gruntz/CurPlayer.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -14,8 +15,7 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SbiConfig.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SerialCounter.h>
-#include <Gruntz/SerialWorkerRefMacros.h>
+#include <Gruntz/SerialRefMacros.h>
 #include <Gruntz/StatusBarItem.h>
 #include <Gruntz/StatusBarTabWidgets.h>
 #include <Image/CImage.h>
@@ -23,69 +23,48 @@
 #include <Ints.h>
 #include <Io/FileMem.h>
 
-#include <string.h>
-
 // @early-stop
 RVA(0x000e8a70, 0x18c)
-i32 CSBI_GruntMachine::Initialize(
+b32 CSBI_GruntMachine::Initialize(
     CStatusBarMgr* owner,
-    CGameWorld* host,
+    CGameWorld* world,
     SbiCommandId cmd,
     StatusBarTab tab,
-    RECT rect,
-    const char* frameSetName,
+    RECT rc,
+    const char* key,
     i32 leftFrameIndex,
     i32 rightFrameIndex
 ) {
-
-    CImage* backgroundImage;
-    CImageSet* machineFrames;
-    CImage* leftImage;
-    CShadeTable* shadeTable;
-    CImage* rightImage;
-
-    if (host == NULL) {
-        goto fail;
+    if (!CStatusBarItem::Setup(owner, world, cmd, tab, rc, key, leftFrameIndex)) {
+        return false;
     }
-    if (owner == NULL) {
-        goto fail;
+    m_redrawFrames = 0;
+    SetEnabled(true);
+    m_backgroundImage = world->FindFrame("GAME_STATUSBAR_TABZ_RESOURCETAB_MACHINEBACKGROUND", 1);
+    if (m_backgroundImage == NULL) {
+        return false;
     }
-    CStatusBarItem::Initialize(owner, tab, host);
-
-    m_rect = rect;
-
-    m_cmd = cmd;
-    backgroundImage = host->FindFrame("GAME_STATUSBAR_TABZ_RESOURCETAB_MACHINEBACKGROUND", 1);
-    m_backgroundImage = backgroundImage;
-    if (backgroundImage == NULL) {
-        return 0;
-    }
-    machineFrames = m_host->FindImageSet(frameSetName);
-    m_machineFrames = machineFrames;
-    if (machineFrames == NULL) {
-        return 0;
+    m_machineFrames = m_world->FindImageSet(key);
+    if (m_machineFrames == NULL) {
+        return false;
     }
     m_leftFrameIndex = leftFrameIndex;
     m_rightFrameIndex = rightFrameIndex;
-    leftImage = m_machineFrames->GetAt(leftFrameIndex);
-    m_leftFrame = leftImage;
-    if (leftImage == NULL) {
-        goto fail;
+    m_leftFrame = m_machineFrames->GetAt(leftFrameIndex);
+    if (m_leftFrame == NULL) {
+        return false;
     }
-    shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(
+    CShadeTable* shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(
         IDX(g_gameReg->GetPlayer(g_curPlayer).GetColor()),
         0
     );
     if (shadeTable == NULL) {
-        shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(1, 0);
+        shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
     }
     m_machineFrames->SetAllShadeModes(SHADE_PAL_16);
     m_machineFrames->SetAllShadeTables(shadeTable);
-    rightImage = m_machineFrames->GetAt(m_rightFrameIndex);
-    m_rightFrame = rightImage;
-    return rightImage != NULL;
-fail:
-    return 0;
+    m_rightFrame = m_machineFrames->GetAt(m_rightFrameIndex);
+    return m_rightFrame != NULL;
 }
 
 RVA(0x000e8c70, 0xc)
@@ -96,115 +75,94 @@ void CSBI_GruntMachine::Reset() {
 }
 
 RVA(0x000e8c90, 0x8)
-i32 CSBI_GruntMachine::Refresh(i32) {
-    return 1;
+b32 CSBI_GruntMachine::Refresh(i32) {
+    return true;
 }
 
 RVA(0x000e8cb0, 0xc4)
-i32 CSBI_GruntMachine::Render() {
+b32 CSBI_GruntMachine::Render() {
     if (m_redrawFrames > 0) {
-        i32 idx = m_leftFrameIndex;
         m_redrawFrames--;
-        CImageSet* cfg = m_machineFrames;
+        m_leftFrame = m_machineFrames->GetAt(m_leftFrameIndex);
+        m_rightFrame = m_machineFrames->GetAt(m_rightFrameIndex);
 
-        m_leftFrame = cfg->GetAt(idx);
-        idx = m_rightFrameIndex;
-        m_rightFrame = cfg->GetAt(idx);
+        CRenderBuffer* target = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
 
-        CRenderBuffer* ctx = g_gameReg->World()->GetDisplayBuffers()->m_backBuffer;
-
-        CImage* f = m_backgroundImage;
-        if (f) {
-            f->RenderFrame(ctx, m_rect.left + f->GetAnchorX(), m_rect.top + f->GetAnchorY(), 0);
-        }
-        f = m_rightFrame;
-        if (f) {
-            f->RenderFrame(
-                ctx,
-                m_rect.left + f->GetAnchorX() + 0x2c,
-                m_rect.top + f->GetAnchorY(),
+        CImage* image = m_backgroundImage;
+        if (image != NULL) {
+            image->RenderFrame(
+                target,
+                m_rect.left + image->GetAnchorX(),
+                m_rect.top + image->GetAnchorY(),
                 0
             );
         }
-        f = m_leftFrame;
-        if (f) {
-            f->RenderFrame(ctx, m_rect.left + f->GetAnchorX(), m_rect.top + f->GetAnchorY(), 0);
+        image = m_rightFrame;
+        if (image != NULL) {
+            image->RenderFrame(
+                target,
+                m_rect.left + image->GetAnchorX() + 44,
+                m_rect.top + image->GetAnchorY(),
+                0
+            );
+        }
+        image = m_leftFrame;
+        if (image != NULL) {
+            image->RenderFrame(
+                target,
+                m_rect.left + image->GetAnchorX(),
+                m_rect.top + image->GetAnchorY(),
+                0
+            );
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000e8dc0, 0x22)
 void CSBI_GruntMachine::SetFrames(i32 leftFrameIndex, i32 rightFrameIndex) {
-    if (leftFrameIndex != -1) {
+    if (leftFrameIndex != SBI_DEFAULT) {
         m_leftFrameIndex = leftFrameIndex;
     }
-    if (rightFrameIndex != -1) {
+    if (rightFrameIndex != SBI_DEFAULT) {
         m_rightFrameIndex = rightFrameIndex;
     }
-    m_redrawFrames = 2;
+    m_redrawFrames = SBI_REDRAW_FRAMES;
 }
 
-// Each LOAD group scopes its own `idx`: cl 5.0 then overlays that home onto the
-// `reg` spill, which is dead once the first group has hoisted it into ESI.
 RVA(0x000e8e00, 0x41a)
-i32 CSBI_GruntMachine::SerializeFields(
-    CFileMemBase* s,
+b32 CSBI_GruntMachine::SerializeFields(
+    CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
     i32 payload
 ) {
-    if (s == NULL) {
-        return 0;
+    if (ar == NULL) {
+        return false;
     }
-    CGameWorld* reg = g_gameReg->World();
-    if (reg == NULL) {
-        return 0;
+    CGameWorld* world = g_gameReg->World();
+    if (world == NULL) {
+        return false;
     }
-
-    char buf[SERIAL_NAME_LEN];
 
     switch (mode) {
-        case SERIAL_SAVE: {
-            i32 v;
-
-            SERIAL_WRITE_IMAGE_SET(s, buf, m_machineFrames);
-            s->Write(&m_leftFrameIndex, sizeof(m_leftFrameIndex));
-
-            SERIAL_WRITE_FRAME(s, reg, buf, v, m_leftFrame);
-            s->Write(&m_rightFrameIndex, sizeof(m_rightFrameIndex));
-
-            SERIAL_WRITE_FRAME(s, reg, buf, v, m_rightFrame);
-
-            SERIAL_WRITE_FRAME(s, reg, buf, v, m_backgroundImage);
+        case SERIAL_SAVE:
+            SERIAL_WRITE_IMAGE_SET_REF(ar, m_machineFrames);
+            ar->Write(&m_leftFrameIndex, sizeof(m_leftFrameIndex));
+            SERIAL_WRITE_FRAME_REF(ar, world, m_leftFrame);
+            ar->Write(&m_rightFrameIndex, sizeof(m_rightFrameIndex));
+            SERIAL_WRITE_FRAME_REF(ar, world, m_rightFrame);
+            SERIAL_WRITE_FRAME_REF(ar, world, m_backgroundImage);
             break;
-        }
-
-        case SERIAL_LOAD: {
-            CObject* out;
-
-            GS_NAMEREF(m_machineFrames);
-            s->Read(&m_leftFrameIndex, sizeof(m_leftFrameIndex));
-
-            {
-                i32 idx;
-                GS_IDXREF(m_leftFrame);
-            }
-            s->Read(&m_rightFrameIndex, sizeof(m_rightFrameIndex));
-
-            {
-                i32 idx;
-                GS_IDXREF(m_rightFrame);
-            }
-
-            {
-                i32 idx;
-                GS_IDXREF(m_backgroundImage);
-            }
-
+        case SERIAL_LOAD:
+            SERIAL_READ_IMAGE_SET_REF(ar, world, m_machineFrames);
+            ar->Read(&m_leftFrameIndex, sizeof(m_leftFrameIndex));
+            SERIAL_READ_FRAME_REF(ar, world, m_leftFrame);
+            ar->Read(&m_rightFrameIndex, sizeof(m_rightFrameIndex));
+            SERIAL_READ_FRAME_REF(ar, world, m_rightFrame);
+            SERIAL_READ_FRAME_REF(ar, world, m_backgroundImage);
             break;
-        }
     }
 
-    return CStatusBarItem::SerializeFields(s, mode, typeId, payload) != 0 ? 1 : 0;
+    return CStatusBarItem::SerializeFields(ar, mode, typeId, payload) != 0;
 }

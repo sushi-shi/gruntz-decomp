@@ -16,20 +16,20 @@ public:
     CSBI_ImageSetAni() {
         m_kind = SBI_KIND_IMAGE_SET_ANI;
         m_frameSet = NULL;
-        m_looping = 0;
-        m_frameDelayMs = 0x64;
+        m_looping = false;
+        m_frameDelayMs = 100;
     }
 
     virtual ~CSBI_ImageSetAni() OVERRIDE;
 
-    virtual i32 SerializeFields(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
+    virtual b32 SerializeFields(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
         OVERRIDE;
-    virtual i32 Refresh(i32 deltaMs) OVERRIDE;
-    virtual i32 Render() OVERRIDE;
+    virtual b32 Refresh(i32 deltaMs) OVERRIDE;
+    virtual b32 Render() OVERRIDE;
 
-    virtual i32 Init(
+    virtual b32 Init(
         CStatusBarMgr* owner,
-        CGameWorld* host,
+        CGameWorld* world,
         SbiCommandId cmd,
         StatusBarTab tab,
         RECT rc,
@@ -37,15 +37,15 @@ public:
         i32 frameStart,
         i32 frameEnd,
         i32 frameDelayMs,
-        i32 looping,
+        b32 looping,
         i32 frameStep
     );
 
-    virtual void SetRange(i32 start, i32 end, i32 frameStep, i32 looping, i32 frameDelayMs);
+    virtual void SetRange(i32 start, i32 end, i32 frameStep, b32 looping, i32 frameDelayMs);
 
-    i32 m_frameDelayMs;
-    i32 m_lastFrameTimeMs;
-    i32 m_looping;
+    u32 m_frameDelayMs;
+    u32 m_lastFrameTimeMs;
+    b32 m_looping;
     i32 m_frameStep;
     i32 m_frameEnd;
     i32 m_frameStart;

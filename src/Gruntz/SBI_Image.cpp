@@ -17,7 +17,7 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SbiConfig.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SerialCounter.h>
+#include <Gruntz/SerialRefMacros.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/StatusBarMgr.h>
 #include <Image/CImage.h>
@@ -27,27 +27,27 @@
 #include <string.h>
 
 RVA(0x000e6c80, 0xc3)
-i32 CSBI_Image::SetupImage(
+b32 CSBI_Image::SetupImage(
     CStatusBarMgr* owner,
-    CGameWorld* host,
+    CGameWorld* world,
     SbiCommandId cmd,
     StatusBarTab tab,
     RECT rc,
     const char* key,
-    i32 frame,
-    i32 extra
+    i32 frameIndex,
+    i32 unused
 ) {
-    if (host != NULL && owner != NULL) {
-        Initialize(owner, tab, host, false);
-        m_rect = rc;
-        m_cmd = cmd;
-        if (key != NULL) {
-            CImage* val = host->FindFrame(key, 1);
-            SetFrame(val);
-            return val != NULL;
-        }
+    if (!CStatusBarItem::Setup(owner, world, cmd, tab, rc, key, frameIndex)) {
+        return false;
     }
-    return 0;
+    m_redrawFrames = 0;
+    SetEnabled(false);
+    if (key != NULL) {
+        CImage* image = world->FindFrame(key, 1);
+        SetFrame(image);
+        return image != NULL;
+    }
+    return false;
 }
 
 RVA(0x000e6d90, 0x8)
@@ -56,64 +56,49 @@ void CSBI_Image::Reset() {
 }
 
 RVA(0x000e6db0, 0x8)
-i32 CSBI_Image::Refresh(i32) {
-    return 1;
+b32 CSBI_Image::Refresh(i32) {
+    return true;
 }
 
 RVA(0x000e6dd0, 0x45)
-i32 CSBI_Image::Render() {
+b32 CSBI_Image::Render() {
     if (m_redrawFrames > 0) {
         m_redrawFrames--;
-        CImage* cel = m_frame;
-        if (cel != NULL) {
-            i32 y = m_rect.top + cel->GetAnchorY();
-            i32 x = m_rect.left + cel->GetAnchorX();
-            cel->RenderFrame(g_gameReg->m_world->GetDisplayBuffers()->GetBackBuffer(), x, y, 0);
+        CImage* image = m_frame;
+        if (image != NULL) {
+            image->RenderFrame(
+                g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer(),
+                m_rect.left + image->GetAnchorX(),
+                m_rect.top + image->GetAnchorY(),
+                0
+            );
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000e6e40, 0x17c)
-i32 CSBI_Image::SerializeFields(
+b32 CSBI_Image::SerializeFields(
     CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
     i32 payload
 ) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
-    CGameWorld* mgr = g_gameReg->World();
-    if (mgr == NULL) {
-        return 0;
+    CGameWorld* world = g_gameReg->World();
+    if (world == NULL) {
+        return false;
     }
 
-    char name[SERIAL_NAME_LEN];
     switch (mode) {
-        case SERIAL_LOAD: {
-            i32 idx;
-            g_serialCounter++;
-            ar->Read(name, SERIAL_NAME_LEN);
-            ar->Read(&idx, sizeof(idx));
-            if (strlen(name) != 0) {
-                SetFrame(mgr->FindFrame(name, idx));
-            } else {
-                SetFrame(NULL);
-            }
+        case SERIAL_LOAD:
+            SERIAL_READ_FRAME_REF(ar, world, m_frame);
             break;
-        }
-        case SERIAL_SAVE: {
-            i32 v = 0;
-            g_serialCounter++;
-            memset(name, 0, sizeof(name));
-            if (m_frame) {
-                mgr->GetImageRegistry()->FindFrameIdentity(m_frame, name, &v);
-            }
-            ar->Write(name, SERIAL_NAME_LEN);
-            ar->Write(&v, sizeof(v));
+        case SERIAL_SAVE:
+            SERIAL_WRITE_FRAME_REF(ar, world, m_frame);
             break;
-        }
     }
 
     return CStatusBarItem::SerializeFields(ar, mode, typeId, payload) != 0;

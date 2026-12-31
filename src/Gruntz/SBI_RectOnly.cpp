@@ -6,30 +6,26 @@
 #include <Ints.h>
 
 RVA(0x000e86e0, 0x53)
-i32 CSBI_RectOnly::Setup(
+b32 CSBI_RectOnly::Setup(
     CStatusBarMgr* owner,
-    CGameWorld* host,
+    CGameWorld* world,
     SbiCommandId cmd,
     StatusBarTab tab,
     RECT rc,
     const char* key,
-    i32 unusedFrame
+    i32 frameIndex
 ) {
-    if (host == NULL || owner == NULL) {
-        return 0;
+    if (!CStatusBarItem::Setup(owner, world, cmd, tab, rc, key, frameIndex)) {
+        return false;
     }
-    m_owner = owner;
-    m_host = host;
-    m_tab = tab;
-    m_rect = rc;
-    m_cmd = cmd;
-    SetEnabled(1);
-    return 1;
+    SetEnabled(true);
+    return true;
 }
 
 RVA(0x000e8760, 0x1)
 void CSBI_RectOnly::Reset() {}
+
 RVA(0x000e8780, 0x8)
-i32 CSBI_RectOnly::Refresh(i32) {
-    return 1;
+b32 CSBI_RectOnly::Refresh(i32) {
+    return true;
 }

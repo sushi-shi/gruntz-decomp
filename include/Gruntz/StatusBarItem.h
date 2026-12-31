@@ -3,6 +3,7 @@
 
 #include <rva.h>
 
+#include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SbiCommandId.h>
@@ -17,57 +18,62 @@
 class CStatusBarMgr;
 class CGameWorld;
 
+GZ_ENUM_CONST_BEGIN(StatusBarItemValue)
+    SBI_DEFAULT = -1,
+    SBI_REDRAW_FRAMES = 2
+GZ_ENUM_CONST_END(StatusBarItemValue)
+
 class CStatusBarItem {
 public:
     CStatusBarItem();
     virtual ~CStatusBarItem();
 
-    virtual i32 SerializeFields(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    virtual b32 SerializeFields(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
 
-    virtual i32 Setup(
+    virtual b32 Setup(
         CStatusBarMgr* owner,
-        CGameWorld* host,
+        CGameWorld* world,
         SbiCommandId cmd,
         StatusBarTab tab,
         RECT rc,
         const char* key,
-        i32 unusedFrame
+        i32 frameIndex
     );
     virtual void Reset();
 
     RVA(0x00100600, 0x8)
-    virtual i32 Refresh(i32) {
-        return 1;
+    virtual b32 Refresh(i32) {
+        return true;
     }
 
     RVA(0x00100510, 0x6)
-    virtual i32 Render() {
-        return 1;
+    virtual b32 Render() {
+        return true;
     }
 
     RVA(0x00100530, 0x5)
-    virtual i32 OnClick(i32, i32, i32) {
-        return 0;
+    virtual b32 OnClick(i32, i32, i32) {
+        return false;
     }
 
     RVA(0x00100550, 0x5)
-    virtual i32 OnDoubleClick(i32, i32, i32) {
-        return 0;
+    virtual b32 OnDoubleClick(i32, i32, i32) {
+        return false;
     }
 
     RVA(0x00100570, 0x5)
-    virtual i32 UnusedPointerAction(i32, i32, i32) {
-        return 0;
+    virtual b32 OnPointerRelease(i32, i32, i32) {
+        return false;
     }
 
     RVA(0x00100590, 0x5)
-    virtual i32 OnPointerDrag(i32, i32, i32) {
-        return 0;
+    virtual b32 OnPointerDrag(i32, i32, i32) {
+        return false;
     }
 
     RVA(0x001005b0, 0x8)
     virtual void RequestRedraw() {
-        m_redrawFrames = 2;
+        m_redrawFrames = SBI_REDRAW_FRAMES;
     }
 
     SbiCommandId GetCommandId() const {
@@ -98,16 +104,8 @@ public:
         return ::PtInRect(&m_rect, x, y);
     }
 
-    void SetEnabled(i32 on) {
-        m_enabled = on;
-    }
-
-    void Initialize(CStatusBarMgr* owner, StatusBarTab tab, CGameWorld* host, b32 enabled = true) {
-        m_owner = owner;
-        m_tab = tab;
-        m_host = host;
-        m_redrawFrames = 0;
-        SetEnabled(enabled);
+    void SetEnabled(b32 enabled) {
+        m_enabled = enabled;
     }
 
     b32 m_enabled;
@@ -116,16 +114,16 @@ public:
     StatusBarTab m_tab;
 
     RECT m_rect;
-    class CGameWorld* m_host;
+    CGameWorld* m_world;
     i32 m_redrawFrames;
-    class CStatusBarMgr* m_owner;
+    CStatusBarMgr* m_owner;
 };
 
 RVA(0x001005d0, 0x17)
 inline CStatusBarItem::CStatusBarItem() {
     SetEnabled(false);
     m_kind = SBI_KIND_BASE;
-    m_host = NULL;
+    m_world = NULL;
     m_redrawFrames = 0;
 }
 
@@ -135,24 +133,24 @@ inline CStatusBarItem::~CStatusBarItem() {
 }
 
 RVA(0x00100660, 0x50)
-inline i32 CStatusBarItem::Setup(
+inline b32 CStatusBarItem::Setup(
     CStatusBarMgr* owner,
-    CGameWorld* host,
+    CGameWorld* world,
     SbiCommandId cmd,
     StatusBarTab tab,
     RECT rc,
     const char* key,
-    i32 unusedFrame
+    i32 frameIndex
 ) {
-    if (host == NULL || owner == NULL) {
-        return 0;
+    if (world == NULL || owner == NULL) {
+        return false;
     }
     m_owner = owner;
-    m_host = host;
+    m_world = world;
     m_tab = tab;
     m_rect = rc;
     m_cmd = cmd;
-    return 1;
+    return true;
 }
 
 #endif // STATUSBARITEM_H

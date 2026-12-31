@@ -15,18 +15,17 @@ RVA(0x0010bfa0, 0x1)
 void CStatusBarItem::Reset() {}
 
 RVA(0x0010bfc0, 0xe8)
-i32 CStatusBarItem::SerializeFields(
+b32 CStatusBarItem::SerializeFields(
     CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
     i32 payload
 ) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
-    CGameWorld* mgr = g_gameReg->World();
-    if (mgr == NULL) {
-        return 0;
+    if (g_gameReg->World() == NULL) {
+        return false;
     }
     switch (mode) {
         case SERIAL_LOAD:
@@ -46,5 +45,5 @@ i32 CStatusBarItem::SerializeFields(
             ar->Write(&m_redrawFrames, sizeof(m_redrawFrames));
             break;
     }
-    return 1;
+    return true;
 }

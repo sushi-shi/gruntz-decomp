@@ -1,16 +1,30 @@
 #ifndef GRUNTZ_GRUNTZ_HEALTHGLYPH_H
 #define GRUNTZ_GRUNTZ_HEALTHGLYPH_H
 
+#include <Enums.h>
 #include <Ints.h>
 
-inline i32 HealthGlyphIndex(i32 hp) {
-    if (hp >= 0x50) {
-        return 0x24;
+GZ_ENUM_CONST_BEGIN(SmallIconFrame)
+    SMALLICON_NONE = -1,
+    SMALLICON_CELL_LEFT = 33,
+    SMALLICON_CELL_MIDDLE = 34,
+    SMALLICON_CELL_RIGHT = 35,
+    SMALLICON_HEALTH_HIGH = 36,
+    SMALLICON_HEALTH_MEDIUM = 37,
+    SMALLICON_HEALTH_LOW = 38,
+    SMALLICON_HEALTH_NONE = 39,
+    SMALLICON_GROUP_BASE = 40,
+    SMALLICON_BRICKZ_FIRST = 51
+GZ_ENUM_CONST_END(SmallIconFrame)
+
+inline i32 HealthIconFrame(i32 health) {
+    if (health >= 80) {
+        return SMALLICON_HEALTH_HIGH;
     }
-    if (hp >= 0x28) {
-        return 0x25;
+    if (health >= 40) {
+        return SMALLICON_HEALTH_MEDIUM;
     }
-    return (hp <= 0 ? 1 : 0) + 0x26;
+    return health <= 0 ? SMALLICON_HEALTH_NONE : SMALLICON_HEALTH_LOW;
 }
 
 #endif // GRUNTZ_GRUNTZ_HEALTHGLYPH_H

@@ -17,14 +17,21 @@ public:
     CSBI_ImageSet();
     virtual ~CSBI_ImageSet() OVERRIDE;
 
-    virtual i32 SerializeFields(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
+    virtual b32 SerializeFields(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
         OVERRIDE;
     virtual void Reset() OVERRIDE;
-    virtual i32 Refresh(i32 deltaMs) OVERRIDE;
-    virtual i32 Render() OVERRIDE;
-    virtual i32
-    SetupImage(CStatusBarMgr*, CGameWorld*, SbiCommandId, StatusBarTab, RECT, const char*, i32, i32)
-        OVERRIDE;
+    virtual b32 Refresh(i32 deltaMs) OVERRIDE;
+    virtual b32 Render() OVERRIDE;
+    virtual b32 SetupImage(
+        CStatusBarMgr* owner,
+        CGameWorld* world,
+        SbiCommandId cmd,
+        StatusBarTab tab,
+        RECT rc,
+        const char* key,
+        i32 frameIndex,
+        i32 unused
+    ) OVERRIDE;
 
     virtual void SetFrameIndex(i32 frameIndex);
 
