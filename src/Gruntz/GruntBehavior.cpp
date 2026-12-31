@@ -2978,21 +2978,21 @@ i32 CGrunt::UpdatePickupAnimation() {
 }
 
 RVA(0x00067b00, 0x92)
-i32 CGrunt::GruntInRadius(i32 playerIndex, i32 unitIndex) {
+b32 CGrunt::GruntInRadius(i32 playerIndex, i32 unitIndex) {
     CGrunt* other = m_triggerMgr->UnitAt(playerIndex, unitIndex);
     if (other != NULL && other->IsEntranceCommitted() != false
         && other->GetPowerupType() != GRUNT_GHOST) {
-        i32 ox = other->m_lastTilePx.m_x >> TILE_SHIFT_PX;
-        i32 oy = other->m_lastTilePx.m_y >> TILE_SHIFT_PX;
-        i32 tx = m_defenderPx.m_x >> TILE_SHIFT_PX;
-        i32 ty = m_defenderPx.m_y >> TILE_SHIFT_PX;
-        i32 dx = ox - tx;
-        i32 dy = oy - ty;
-        i32 sum = m_defenderRadius + m_reachRect.right;
-        i32 dist2 = abs(SquaredDistance(dy, dx));
-        return dist2 < SQR(sum) ? 1 : 0;
+        i32 otherTileX = other->m_lastTilePx.m_x >> TILE_SHIFT_PX;
+        i32 otherTileY = other->m_lastTilePx.m_y >> TILE_SHIFT_PX;
+        i32 defenderTileX = m_defenderPx.m_x >> TILE_SHIFT_PX;
+        i32 defenderTileY = m_defenderPx.m_y >> TILE_SHIFT_PX;
+        i32 dx = otherTileX - defenderTileX;
+        i32 dy = otherTileY - defenderTileY;
+        i32 reach = m_defenderRadius + m_reachRect.right;
+        i32 distance = abs(SquaredDistance(dy, dx));
+        return distance < SQR(reach);
     }
-    return 0;
+    return false;
 }
 
 RVA(0x00067bd0, 0x2ef)
