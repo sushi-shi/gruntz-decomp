@@ -8,21 +8,19 @@
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>
 
-class CState;
-
 class CGruntzMgr;
 
 class CGruntzCmdMgr {
 public:
     CGruntzCmdMgr();
 
-    void RemoveScheduledCommand(i32 playerIndex, i32 scheduleSlot);
+    void RemoveScheduledCommand(u8 playerIndex, u8 scheduleSlot);
 
-    i32 SetManager(CGruntzMgr* manager);
+    b32 SetManager(CGruntzMgr* manager);
 
     void Shutdown();
 
-    i32 ExecuteScheduledCommands(i32 scheduleSlot);
+    b32 ExecuteScheduledCommands(i32 scheduleSlot);
 
     void RecycleQueuedCommands();
 
@@ -30,40 +28,40 @@ public:
 
     void EnqueueSingle(
         b32 isLocalCommand,
-        char playerIndex,
-        char unitIndex,
-        char commandKind,
-        i16 targetXOrPlayerIndex,
-        i16 targetYOrUnitIndex,
-        char pickupType,
-        char scheduleSlot
+        u8 playerIndex,
+        u8 unitIndex,
+        u8 commandKind,
+        u16 targetXOrPlayerIndex,
+        u16 targetYOrUnitIndex,
+        u8 pickupType,
+        u8 scheduleSlot
     );
 
     void EnqueueMulti(
         b32 isLocalCommand,
-        char playerIndex,
+        u8 playerIndex,
         u8 unitCount,
         u8* unitIndices,
-        char commandKind,
-        i16 targetXOrPlayerIndex,
-        i16 targetYOrUnitIndex,
-        char scheduleSlot
+        u8 commandKind,
+        u16 targetXOrPlayerIndex,
+        u16 targetYOrUnitIndex,
+        u8 scheduleSlot
     );
 
     void EnqueueCommand(b32 isLocalCommand, CGruntzCommand* command);
 
-    i32 Serialize(CFileMemBase* stream, SerialMode mode, LogicTypeId typeId, i32 payload);
+    b32 Serialize(CFileMemBase* stream, SerialMode mode, LogicTypeId typeId, i32 payload);
 
-    i32 CanSaveCommands(CFileMemBase* stream);
+    b32 CanSaveCommands(CFileMemBase* stream);
 
-    i32 CanLoadCommands(CFileMemBase* stream);
+    b32 CanLoadCommands(CFileMemBase* stream);
 
     void EnqueuePlaceGruntAtScreenPoint(
         b32 isLocalCommand,
-        i32 playerIndex,
-        i32 screenX,
-        i32 screenY,
-        i32 scheduleSlot
+        u8 playerIndex,
+        u16 screenX,
+        u16 screenY,
+        u8 scheduleSlot
     );
 
     RVA(0x00085bd0, 0x56)

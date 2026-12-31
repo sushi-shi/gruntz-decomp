@@ -4,10 +4,10 @@
 #include <rva.h>
 
 #include <Gruntz/LogicTypeId.h>
+#include <Gruntz/PickupType.h>
 #include <Gruntz/PlayerCommandKind.h>
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>
-#include <Utils/PtrListPool.h>
 
 GZ_ENUM_BEGIN(GruntzCommandRecordKind)
     COMMAND_RECORD_INVALID = 0,
@@ -26,12 +26,10 @@ class CPlay;
 
 class CFileMemBase;
 
-class CState;
-
 class CGruntzCommand {
 public:
     u8 m_playerIndex;
-    GZ_ENUM_STORAGE(PlayerCommandKind, char) m_commandKind;
+    GZ_ENUM_STORAGE(PlayerCommandKind, u8) m_commandKind;
     u8 m_scheduleSlot;
 
     i16 m_targetXOrPlayerIndex;
@@ -39,94 +37,94 @@ public:
 
     GruntzCommandSubmitFlags m_submitFlags;
 
-    union {
-        struct {
-            char m_unitIndex;
-            char m_pickupType;
-        };
-        u16 m_unitMask;
-    };
-
     virtual ~CGruntzCommand() {}
 
-    virtual i32 Serialize(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload) = 0;
+    virtual b32 Serialize(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload) = 0;
 
-    virtual i32 Save(CFileMemBase* s) = 0;
-    virtual i32 Load(CFileMemBase* s) = 0;
+    virtual b32 Save(CFileMemBase* s) = 0;
+    virtual b32 Load(CFileMemBase* s) = 0;
 
-    virtual i32 InitializeCommon(
-        char playerIndex,
-        char commandKind,
-        char scheduleSlot,
-        i16 targetXOrPlayerIndex,
-        i16 targetYOrUnitIndex
+    virtual b32 Init(
+        u8 playerIndex,
+        u8 commandKind,
+        u8 scheduleSlot,
+        u16 targetXOrPlayerIndex,
+        u16 targetYOrUnitIndex
     );
-    virtual i32 UnusedCommandQuery();
+    virtual b32 Term();
 
-    virtual char GetRecordKind() = 0;
+    virtual u8 GetType() = 0;
 
     virtual i32 DecodePacket(char* data, i32 length) = 0;
 
     virtual i32 EncodePacket(char* buffer, i32 capacity) = 0;
 
-    virtual i32 Execute(CState* state) = 0;
+    virtual b32 Process(CPlay* play) = 0;
 
-    virtual void Recycle() = 0;
-
-    i32 InitializeSingle(
-        char playerIndex,
-        char commandKind,
-        char scheduleSlot,
-        i16 targetXOrPlayerIndex,
-        i16 targetYOrUnitIndex,
-        char unitIndex,
-        char pickupType
-    );
-    i32 InitializeMulti(
-        char playerIndex,
-        char commandKind,
-        char scheduleSlot,
-        i16 targetXOrPlayerIndex,
-        i16 targetYOrUnitIndex,
-        u8 unitCount,
-        u8* unitIndices
-    );
+    virtual void Free() = 0;
 };
-
-extern const u16 g_unitIndexBitTable[16];
 
 class CGruntzSingleCommand : public CGruntzCommand {
 public:
-    virtual i32 Serialize(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
+    u8 m_unitIndex;
+    GZ_ENUM_STORAGE(PickupType, u8) m_pickupType;
+
+    b32 Init(
+        u8 playerIndex,
+        u8 commandKind,
+        u8 scheduleSlot,
+        u16 targetXOrPlayerIndex,
+        u16 targetYOrUnitIndex,
+        u8 unitIndex,
+        u8 pickupType
+    );
+
+    virtual b32 Serialize(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
         OVERRIDE;
-    virtual i32 Save(CFileMemBase* s) OVERRIDE;
-    virtual i32 Load(CFileMemBase* s) OVERRIDE;
-    virtual i32 UnusedCommandQuery() OVERRIDE;
-    virtual char GetRecordKind() OVERRIDE;
-    virtual i32 DecodePacket(char*, i32) OVERRIDE;
+    virtual b32 Save(CFileMemBase* s) OVERRIDE;
+    virtual b32 Load(CFileMemBase* s) OVERRIDE;
+    virtual b32 Term() OVERRIDE;
+    virtual u8 GetType() OVERRIDE;
+    virtual i32 DecodePacket(char* data, i32 length) OVERRIDE;
 
     virtual i32 EncodePacket(char* buffer, i32 capacity) OVERRIDE;
-    virtual i32 Execute(CState* state) OVERRIDE;
-    virtual void Recycle() OVERRIDE;
+    virtual b32 Process(CPlay* play) OVERRIDE;
+    virtual void Free() OVERRIDE;
     static CGruntzSingleCommand* Allocate();
-    static void ReleasePool();
+    static void FreeAll();
+
+    static CPtrList s_freeList;
 };
 
 class CGruntzMultiCommand : public CGruntzCommand {
 public:
-    virtual i32 Serialize(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
+    u16 m_unitMask;
+
+    b32 Init(
+        u8 playerIndex,
+        u8 commandKind,
+        u8 scheduleSlot,
+        u16 targetXOrPlayerIndex,
+        u16 targetYOrUnitIndex,
+        u8 unitCount,
+        u8* unitIndices
+    );
+
+    virtual b32 Serialize(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
         OVERRIDE;
-    virtual i32 Save(CFileMemBase* s) OVERRIDE;
-    virtual i32 Load(CFileMemBase* s) OVERRIDE;
-    virtual i32 UnusedCommandQuery() OVERRIDE;
-    virtual char GetRecordKind() OVERRIDE;
-    virtual i32 DecodePacket(char*, i32) OVERRIDE;
+    virtual b32 Save(CFileMemBase* s) OVERRIDE;
+    virtual b32 Load(CFileMemBase* s) OVERRIDE;
+    virtual b32 Term() OVERRIDE;
+    virtual u8 GetType() OVERRIDE;
+    virtual i32 DecodePacket(char* data, i32 length) OVERRIDE;
 
     virtual i32 EncodePacket(char* buffer, i32 capacity) OVERRIDE;
-    virtual i32 Execute(CState* state) OVERRIDE;
-    virtual void Recycle() OVERRIDE;
+    virtual b32 Process(CPlay* play) OVERRIDE;
+    virtual void Free() OVERRIDE;
     static CGruntzMultiCommand* Allocate();
-    static void ReleasePool();
+    static void FreeAll();
+
+    static CPtrList s_freeList;
 };
 
 #endif // SRC_GRUNTZ_GRUNTZCOMMAND_H
