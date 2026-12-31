@@ -28,6 +28,7 @@
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TriggerMgrRecords.h>
 #include <Gruntz/TypeKeyColl.h>
+#include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceManager.h>
 #include <Ints.h>
 #include <Wap32/TileGeometry.h>
@@ -39,62 +40,50 @@
 #include <string.h>
 
 RVA(0x000ec670, 0x298)
-i32 CGrunt::StepBomberBehavior() {
-    CGrunt* occ = m_triggerMgr->FindNearestEnemy(this);
+b32 CGrunt::StepBomberBehavior() {
+    CGrunt* enemy = m_triggerMgr->FindNearestEnemy(this);
     m_defenderPx = m_lastTilePx;
-    if (occ != NULL && GruntInRadius(occ->GetPlayerIndex(), occ->GetUnitIndex()) != 0) {
-        if (static_cast<u32>(m_dwell) > 0xfa) {
-            Coord targetTile = ScreenTile(occ);
-            if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, m_arrivalFlags, 1, 0) != 0) {
-                CGameObject* oh2 = occ->GetSpriteObject();
+    if (enemy != NULL && GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
+        if (static_cast<u32>(m_dwell) > 250) {
+            Coord targetTile = ScreenTile(enemy);
+            if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, m_arrivalFlags, 1, 0)) {
+                CGameObject* object = enemy->GetSpriteObject();
                 if (m_triggerMgr->UseEquippedToolAt(
                         m_playerIndex,
                         m_unitIndex,
-                        oh2->m_screenX,
-                        oh2->m_screenY
+                        object->m_screenX,
+                        object->m_screenY
                     )
                     == -1) {
                     m_dwell = 0;
                     if (m_blockedVoicePending != false) {
-                        PLAY_VOICE_IN_VIEW(0x366);
+                        PLAY_VOICE_IN_VIEW(VOICE_ENEMYDETECT);
                         m_blockedVoicePending = false;
                         m_dwell = 0;
-                        return 1;
+                        return true;
                     }
                 }
             }
-            goto L8a2;
+            m_dwell = 0;
         }
-        return 1;
+        return true;
     }
 
-    {
-        u32 dwell = static_cast<u32>(m_dwell);
-        if (dwell > 0x3e8 && m_idleVariantActive == false && m_hasExtent != false
-            && dwell > 0xbb8) {
-
-            if (IsArrivalRerollPending() != 0) {
-
-                CWwdSpriteObject* h = m_object;
-                SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(h, spanX, spanY, destination)
-                MoveToTile(destination.m_x, destination.m_y, 0, m_arrivalFlags, 1, 0);
-                i32 coordCount = CoordCount();
-                if (coordCount != 0) {
-                    i32 mx = Max(spanX, spanY);
-                    if (coordCount > mx) {
-                        SetEntrancePos(1, 1);
-                    }
-                }
-            } else {
-                ResetArrivalReroll();
+    if (static_cast<u32>(m_dwell) > DWELL_SEEK_PATH_MS && m_idleVariantActive == false
+        && m_hasExtent != false && static_cast<u32>(m_dwell) > DWELL_STUCK_RESET_MS) {
+        if (IsArrivalRerollPending()) {
+            CGameObject* object = m_object;
+            SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
+            MoveToTile(destination.m_x, destination.m_y, 0, m_arrivalFlags, 1, 0);
+            i32 routeLength = CoordCount();
+            if (routeLength != 0 && routeLength > Max(spanX, spanY)) {
+                SetEntrancePos(1, 1);
             }
-            m_blockedVoicePending = true;
-            goto L8a2;
+        } else {
+            ResetArrivalReroll();
         }
+        m_blockedVoicePending = true;
+        m_dwell = 0;
     }
-    return 1;
-
-L8a2:
-    m_dwell = 0;
-    return 1;
+    return true;
 }
