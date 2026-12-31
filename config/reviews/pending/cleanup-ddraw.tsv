@@ -1,0 +1,656 @@
+list	key	verdict	note
+globals	0x00283ec8	ok	file-local pointer to the array EnumModesCallback fills; order fits
+globals	0x00283edc	ok	order fits after the initialised globals were put in address order
+globals	0x00283ee0	ok	now defined in address order (= NULL); DIRPAL.cpp reads it through DirPal.h
+globals	0x00283ee4	rename	done: g_driverGuid; EnumerateDrivers stores the chosen driver GUID, CreateDevice passes it to DirectDrawCreate
+globals	0x00283ee8	ok	now defined in address order; the unit fits bss-order
+globals	0x002bed00	move	done: DIRPAL.cpp defines it; its retail address lies between the rasterizer and DDrawShadeBlit blocks
+globals	0x00283eb8	ok	log switch of the error report
+globals	0x00283ebc	ok	message box switch of the error report
+globals	0x00283ec0	ok	beep switch of the error report
+globals	0x00283ec4	rename	done, inferred: g_ddTraceEnabled; ReportError formats the message for it but the release build prints nothing, as TRACE does
+globals	0x002bed08	ok	one row of shaded pixels; order fits
+globals	0x002bf208	ok	order fits; name says which bytes index the table
+globals	0x002bf20c	ok	order fits; name says which bytes index the table
+globals	0x002bf210	ok	order fits; name says which bytes index the table
+globals	0x002bf214	ok	order fits; name says which bytes index the table
+globals	0x002bf218	ok	order fits; name says which bytes index the table
+globals	0x002bf21c	ok	order fits; name says which bytes index the table
+globals	0x002bf220	ok	order fits; name says which bytes index the table
+globals	0x00253c88	rename	proposal: the array EnumAttachedSurfaces fills, not an image cache; e.g. g_enumSurfaceArray fits retail bss order; used by DDSurface.h users
+globals	0x00253ca0	rename	done, inferred: three arrays g_BlendGreen, g_BlendBlue (0x263ca0), g_BlendRed (0x273ca0), [32][32][32] each; bss order fits and every access indexes one channel
+globals	0x00283ca0	rename	proposal: g_pal16 (palette converted to 16-bit pixels); fits retail bss order
+globals	0x00283ea0	rename	proposal, inferred: g_dwLeftShiftR; the six names fit retail bss order together with the blend tables, but several templates fit by chance; used by six files outside the lane
+globals	0x00283ea4	rename	proposal, inferred: g_dwLeftShiftG; the six names fit retail bss order together with the blend tables, but several templates fit by chance; used by six files outside the lane
+globals	0x00283ea8	rename	proposal, inferred: g_dwLeftShiftB; the six names fit retail bss order together with the blend tables, but several templates fit by chance; used by six files outside the lane
+globals	0x00283eac	rename	proposal, inferred: g_dwRightShiftR; the six names fit retail bss order together with the blend tables, but several templates fit by chance; used by six files outside the lane
+globals	0x00283eb0	rename	proposal, inferred: g_dwRightShiftG; the six names fit retail bss order together with the blend tables, but several templates fit by chance; used by six files outside the lane
+globals	0x00283eb4	rename	proposal, inferred: g_dwRightShiftB; the six names fit retail bss order together with the blend tables, but several templates fit by chance; used by six files outside the lane
+globals	0x001efb40	not-a-global	done: a pooled float literal; with plain literals cl emits retail's pool values in retail's order
+globals	0x001efb44	not-a-global	done: a pooled float literal; with plain literals cl emits retail's pool values in retail's order
+globals	0x001efb48	not-a-global	done: a pooled float literal; with plain literals cl emits retail's pool values in retail's order
+globals	0x001efb4c	not-a-global	done: a pooled float literal; with plain literals cl emits retail's pool values in retail's order
+globals	0x001efb50	not-a-global	done: a pooled float literal; with plain literals cl emits retail's pool values in retail's order
+globals	0x001efb54	not-a-global	done: a pooled float literal; with plain literals cl emits retail's pool values in retail's order
+globals	0x001efb58	not-a-global	done: a pooled float literal; with plain literals cl emits retail's pool values in retail's order
+globals	0x001efb5c	not-a-global	done: a pooled float literal; with plain literals cl emits retail's pool values in retail's order
+globals	0x002bf224	ok	the palette the two qsort callbacks compare; only this unit uses it
+names	file:ClutTable.h	rename:BlendTable.h	done: the tables hold blended channels, not a palette lookup
+names	enumerator:CLUT_ALPHA_BANK_ENTRY_COUNT	todo	gone: the three typed arrays replaced the byte-offset helpers
+names	enumerator:CLUT_ALPHA_INDEX_SHIFT	todo	gone: the three typed arrays replaced the byte-offset helpers
+names	enumerator:CLUT_ALPHA_LEVEL_SHIFT	rename:BLEND_LEVEL_SHIFT	done: 0-255 light to one of 32 levels
+names	enumerator:CLUT_ALPHA_NIBBLE_SHIFT	todo	gone: the three typed arrays replaced the byte-offset helpers
+names	enumerator:CLUT_BLEND_LEVEL_COUNT	rename:BLEND_LEVEL_COUNT	done
+names	enumerator:CLUT_BLEND_PERCENT_MAX	todo	gone: the three typed arrays replaced the byte-offset helpers
+names	enumerator:CLUT_BLUE_OFFSET	todo	gone: the three typed arrays replaced the byte-offset helpers
+names	enumerator:CLUT_CHANNEL_COUNT	todo	gone: the three typed arrays replaced the byte-offset helpers
+names	enumerator:CLUT_CHANNEL_ENTRY_COUNT	todo	gone: the array dimensions of the three tables state it
+names	enumerator:CLUT_CHANNEL_VALUE_BYTE_SHIFT	todo	gone: the three typed arrays replaced the byte-offset helpers
+names	enumerator:CLUT_ENTRY_COUNT	todo	gone: the three typed arrays replaced the byte-offset helpers
+names	enumerator:CLUT_GREEN_OFFSET	todo	gone: the three typed arrays replaced the byte-offset helpers
+names	enumerator:CLUT_LEVEL_BYTE_SHIFT	todo	gone: the three typed arrays replaced the byte-offset helpers
+names	enumerator:CLUT_RED_OFFSET	todo	gone: the three typed arrays replaced the byte-offset helpers
+names	field:ClutByteCursor::m_bytes	todo	gone: the three typed arrays replaced the byte-offset helpers
+names	field:ClutByteCursor::m_words	todo	gone: the three typed arrays replaced the byte-offset helpers
+names	function:Clut16	todo	gone: the three typed arrays replaced the byte-offset helpers
+names	function:ClutAtByteOffset	todo	gone: the three typed arrays replaced the byte-offset helpers
+names	function:ClutStore16	todo	gone: the three typed arrays replaced the byte-offset helpers
+names	global:g_clut	rename:g_BlendGreen	done, inferred: split into g_BlendGreen, g_BlendBlue and g_BlendRed
+names	union:ClutByteCursor	todo	gone: the three typed arrays replaced the byte-offset helpers
+names	file:ColorHsv.h	keep	names what the unit holds; no string quotes a file name
+names	field:ColorHSV::m_h	keep	read with every reader and writer in the lane; the name fits
+names	field:ColorHSV::m_s	keep	read with every reader and writer in the lane; the name fits
+names	field:ColorHSV::m_v	keep	read with every reader and writer in the lane; the name fits
+names	function:RgbToHsv	keep	read with every reader and writer in the lane; the name fits
+names	struct:ColorHSV	keep	read with every reader and writer in the lane; the name fits
+names	file:ColorHsvMacros.h	keep	names what the unit holds; no string quotes a file name
+names	macro:INTERPOLATE	keep	does what its name says at every use
+names	global:g_ddCreateCtx@DDRAWMGR.cpp	rename:g_driverGuid	done: the GUID of the driver chosen by the enumeration
+names	global:g_directDraw@DDRAWMGR.cpp	keep	read with every reader and writer in the lane; the name fits
+names	global:g_modeArray@DDRAWMGR.cpp	keep	read with every reader and writer in the lane; the name fits
+names	macro:DDRAWMGR_FILE@DDRAWMGR.cpp	keep	the __FILE__ text of the retail error reports
+names	file:DDSurfaceKinds.cpp	keep	names what the unit holds; no string quotes a file name
+names	file:DDrawMgrReportError.cpp	keep	names what the unit holds; no string quotes a file name
+names	function:SetDDrawReportModes@DDrawMgrReportError.cpp	keep	read with every reader and writer in the lane; the name fits
+names	global:g_ddBeepEnabled@DDrawMgrReportError.cpp	keep	read with every reader and writer in the lane; the name fits
+names	global:g_ddLogEnabled@DDrawMgrReportError.cpp	keep	read with every reader and writer in the lane; the name fits
+names	global:g_ddMsgBoxEnabled@DDrawMgrReportError.cpp	keep	read with every reader and writer in the lane; the name fits
+names	global:g_ddThirdEnabled@DDrawMgrReportError.cpp	rename:g_ddTraceEnabled	done, inferred: the switch whose output is compiled out of the release build
+names	file:DDrawShadeBlit.cpp	keep	names what the unit holds; no string quotes a file name
+names	file:DDrawShadeBlit.h	keep	names what the unit holds; no string quotes a file name
+names	class:CDDrawShadeBlit	keep	read with every reader and writer in the lane; the name fits
+names	enumerator:SHADE_LIGHT_MIDPOINT	keep	fits every use
+names	enumerator:SHADE_RLE_MAX_RUN	keep	fits every use
+names	enumerator:SHADE_RLE_TRANSPARENT_FLAG	keep	fits every use
+names	field:CDDrawShadeBlit::m_blendVariant	rename:m_isRgb555	done: set from the 5-5-5 test of the shift globals, read as a boolean
+names	field:CDDrawShadeBlit::m_colorKey	keep	read with every reader and writer in the lane; the name fits
+names	field:CDDrawShadeBlit::m_doubleScanlines	keep	read with every reader and writer in the lane; the name fits
+names	field:CDDrawShadeBlit::m_drawType	rename:m_shadeMode	proposal: its type is ShadeMode; same outside users as m_palDescr
+names	field:CDDrawShadeBlit::m_dstBpp	keep	read with every reader and writer in the lane; the name fits
+names	field:CDDrawShadeBlit::m_height	keep	read with every reader and writer in the lane; the name fits
+names	field:CDDrawShadeBlit::m_light	keep	read with every reader and writer in the lane; the name fits
+names	field:CDDrawShadeBlit::m_lutBank0	rename:m_redTable	done: points into g_BlendRed at the light level
+names	field:CDDrawShadeBlit::m_lutBank1	rename:m_greenTable	done: points into g_BlendGreen at the light level
+names	field:CDDrawShadeBlit::m_lutBank2	rename:m_blueTable	done: points into g_BlendBlue at the light level
+names	field:CDDrawShadeBlit::m_palDescr	rename:m_shadeTable	proposal: it is a CShadeTable, and SBI_WellGoo.cpp, SBI_WarlordHead.cpp, WwdGameObject.cpp and GruntzMgr.cpp use it
+names	field:CDDrawShadeBlit::m_palette	keep	read with every reader and writer in the lane; the name fits
+names	field:CDDrawShadeBlit::m_rleData	keep	read with every reader and writer in the lane; the name fits
+names	field:CDDrawShadeBlit::m_rleLen	keep	read with every reader and writer in the lane; the name fits
+names	field:CDDrawShadeBlit::m_srcBpp	keep	read with every reader and writer in the lane; the name fits
+names	field:CDDrawShadeBlit::m_width	keep	read with every reader and writer in the lane; the name fits
+names	field:PidWriteHeader::m_fill	keep	read with every reader and writer in the lane; the name fits
+names	field:PidWriteHeader::m_flags	keep	read with every reader and writer in the lane; the name fits
+names	field:PidWriteHeader::m_formatTag	keep	read with every reader and writer in the lane; the name fits
+names	field:PidWriteHeader::m_height	keep	read with every reader and writer in the lane; the name fits
+names	field:PidWriteHeader::m_offsetX	keep	read with every reader and writer in the lane; the name fits
+names	field:PidWriteHeader::m_offsetY	keep	read with every reader and writer in the lane; the name fits
+names	field:PidWriteHeader::m_reserved1c	keep	SavePid writes zero and no decoder reads it
+names	field:PidWriteHeader::m_width	keep	read with every reader and writer in the lane; the name fits
+names	global:g_dstByLevelShadeTable	keep	read with every reader and writer in the lane; the name fits
+names	global:g_dstBySrc16ShadeTable	keep	read with every reader and writer in the lane; the name fits
+names	global:g_dstBySrcShadeTable	keep	read with every reader and writer in the lane; the name fits
+names	global:g_greyShadeTable	keep	read with every reader and writer in the lane; the name fits
+names	global:g_lerpLevelShadeTable	keep	read with every reader and writer in the lane; the name fits
+names	global:g_palette16ShadeTable	keep	read with every reader and writer in the lane; the name fits
+names	global:g_scratch	keep	read with every reader and writer in the lane; the name fits
+names	global:g_srcByLevelShadeTable	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawShadeBlit::Blit	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawShadeBlit::BlitAt	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawShadeBlit::BlitCopyForward	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawShadeBlit::BlitCopyMirrored	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawShadeBlit::BlitShadedForward	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawShadeBlit::BlitShadedMirrored	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawShadeBlit::Build	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawShadeBlit::BuildFromSurface	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawShadeBlit::BuildRle	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawShadeBlit::ConvertRow	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawShadeBlit::ConvertRowDouble	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawShadeBlit::ConvertRowDoubleFwd	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawShadeBlit::ConvertRowFlip	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawShadeBlit::CopyRowFlip	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawShadeBlit::Decompress	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawShadeBlit::EncodeRle16	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawShadeBlit::LoadFromFile	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawShadeBlit::SavePid	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawShadeBlit::Select	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawShadeBlit::Teardown	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawShadeBlit::WritePidFile	keep	read with every reader and writer in the lane; the name fits
+names	struct:PidWriteHeader	keep	read with every reader and writer in the lane; the name fits
+names	typedef:ShadeRect	keep	fits every use
+names	function:BlackoutSystemPalette@DIRPAL.cpp	keep	read with every reader and writer in the lane; the name fits
+names	macro:DIRPAL_FILE@DIRPAL.cpp	keep	the __FILE__ text of the retail error reports
+names	macro:DIRSURF_FILE@DIRSURF.cpp	keep	the __FILE__ text of the retail error reports
+names	file:DataBuffer.cpp	keep	names what the unit holds; no string quotes a file name
+names	file:DirPal.h	keep	names what the unit holds; no string quotes a file name
+names	field:LogPal256::m_lp	keep	read with every reader and writer in the lane; the name fits
+names	field:LogPal256::m_palNumEntries	keep	read with every reader and writer in the lane; the name fits
+names	field:LogPal256::m_palPalEntry	keep	read with every reader and writer in the lane; the name fits
+names	field:LogPal256::m_palVersion	keep	read with every reader and writer in the lane; the name fits
+names	global:g_resModule	keep	read with every reader and writer in the lane; the name fits
+names	macro:COPY_BGRX_PALETTE	keep	does what its name says at every use
+names	macro:COPY_RGB_PALETTE	keep	does what its name says at every use
+names	macro:COPY_RGB_PALETTE_DO	keep	does what its name says at every use
+names	union:LogPal256	keep	read with every reader and writer in the lane; the name fits
+names	file:PaletteColorInline.h	keep	names what the unit holds; no string quotes a file name
+names	function:FindNearestColor	keep	read with every reader and writer in the lane; the name fits
+names	function:PaletteColorDistanceSquared	rename:FindNearestColor	done: removed; its text stands in FindNearestColor, its only caller
+names	function:WeightedPaletteChannel	keep	read with every reader and writer in the lane; the name fits
+names	file:PaletteSize.h	keep	names what the unit holds; no string quotes a file name
+names	enumerator:LOGICAL_PALETTE_VERSION	keep	fits every use
+names	enumerator:PALETTE_ENTRY_COUNT	keep	fits every use
+names	enumerator:PALETTE_INDEX_BITS	keep	fits every use
+names	enumerator:PALETTE_RGB_BYTE_COUNT	keep	fits every use
+names	file:PixelFormatMacros.h	keep	names what the unit holds; no string quotes a file name
+names	macro:PIXEL_FORMAT_IS_RGB555	keep	does what its name says at every use
+names	file:PixelShift.h	keep	names what the unit holds; no string quotes a file name
+names	enumerator:PIXEL16_BLUE_DOWN	keep	fits every use
+names	enumerator:PIXEL16_BYTES_PER_PIXEL	keep	fits every use
+names	enumerator:PIXEL16_GREEN_UP	keep	fits every use
+names	enumerator:PIXEL16_RED_DOWN	keep	fits every use
+names	enumerator:PIXEL16_VALUE_COUNT	keep	fits every use
+names	enumerator:PIXEL16_VALUE_MASK	keep	no reader left; removing it changes no meaning
+names	enumerator:PIXEL24_BYTES_PER_PIXEL	keep	fits every use
+names	enumerator:PIXEL32_BYTES_PER_PIXEL	keep	fits every use
+names	enumerator:PIXEL8_BYTES_PER_PIXEL	keep	fits every use
+names	enumerator:PIXEL_BITS_PER_BYTE	keep	fits every use
+names	enumerator:PIXEL_BYTE_MASK	keep	fits every use
+names	enumerator:PIXEL_NIBBLE_BITS	keep	fits every use
+names	enumerator:PIXEL_NIBBLE_MASK	keep	fits every use
+names	enumerator:PIXEL_NIBBLE_MIDPOINT	keep	fits every use
+names	enumerator:PIXEL_NIBBLE_VALUE_COUNT	keep	fits every use
+names	enumerator:RGB16_BLUE_TO_4_SHIFT	keep	fits every use
+names	enumerator:RGB555_CHANNEL_BITS	keep	fits every use
+names	enumerator:RGB555_CHANNEL_MASK	keep	fits every use
+names	enumerator:RGB555_GREEN_DOWN	keep	fits every use
+names	enumerator:RGB555_GREEN_TO_4_SHIFT	keep	fits every use
+names	enumerator:RGB555_RED_TO_4_SHIFT	keep	fits every use
+names	enumerator:RGB555_RED_UP	keep	fits every use
+names	enumerator:RGB565_GREEN_BITS	keep	fits every use
+names	enumerator:RGB565_GREEN_DOWN	keep	fits every use
+names	enumerator:RGB565_GREEN_TO_4_SHIFT	keep	fits every use
+names	enumerator:RGB565_GREEN_TO_5_SHIFT	keep	fits every use
+names	enumerator:RGB565_RED_TO_4_SHIFT	keep	fits every use
+names	enumerator:RGB565_RED_UP	keep	fits every use
+names	function:PackPalEntry16	keep	read with every reader and writer in the lane; the name fits
+names	function:PackPixel16	keep	read with every reader and writer in the lane; the name fits
+names	function:PackRgb16	keep	read with every reader and writer in the lane; the name fits
+names	function:UnpackPixel16	keep	read with every reader and writer in the lane; the name fits
+names	global:g_bDown	rename:g_dwRightShiftB	proposal, inferred from bss order
+names	global:g_bUp	rename:g_dwLeftShiftB	proposal, inferred from bss order
+names	global:g_gDown	rename:g_dwRightShiftG	proposal, inferred from bss order
+names	global:g_gUp	rename:g_dwLeftShiftG	proposal, inferred from bss order
+names	global:g_rDown	rename:g_dwRightShiftR	proposal, inferred from bss order
+names	global:g_rUp	rename:g_dwLeftShiftR	proposal, inferred from bss order
+names	file:ShadeTableCache.cpp	keep	names what the unit holds; no string quotes a file name
+names	global:g_pal@ShadeTableCache.cpp	keep	read with every reader and writer in the lane; the name fits
+names	global:s_negone@ShadeTableCache.cpp	todo	gone: a pooled literal written + 1.0f
+names	file:ShadeTableCache.h	keep	names what the unit holds; no string quotes a file name
+names	class:CShadeTableCache	keep	read with every reader and writer in the lane; the name fits
+names	enumerator:FLASH_SHADE_BRIGHT_RAMP_STEPS	keep	fits every use
+names	enumerator:FLASH_SHADE_CHANNEL_BOOST	keep	fits every use
+names	enumerator:FLASH_SHADE_CHANNEL_MAX	keep	fits every use
+names	enumerator:FLASH_SHADE_DARK_RAMP_STEPS	keep	fits every use
+names	enumerator:FLASH_SHADE_END_PERCENT	keep	fits every use
+names	enumerator:FLASH_SHADE_START_PERCENT	keep	fits every use
+names	field:CShadeTable::m_alloc	keep	read with every reader and writer in the lane; the name fits
+names	field:CShadeTable::m_data	keep	read with every reader and writer in the lane; the name fits
+names	field:CShadeTable::m_key	keep	read with every reader and writer in the lane; the name fits
+names	field:CShadeTable::m_lut16	keep	read with every reader and writer in the lane; the name fits
+names	field:CShadeTable::m_size	keep	read with every reader and writer in the lane; the name fits
+names	field:CShadeTableCache::m_arr	keep	read with every reader and writer in the lane; the name fits
+names	field:CShadeTableCache::m_initialized	keep	read with every reader and writer in the lane; the name fits
+names	global:g_colorChannelMax	todo	gone: a pooled float literal
+names	global:g_inv255	todo	gone: a pooled float literal
+names	global:g_lumaB	todo	gone: a pooled float literal
+names	global:g_lumaG	todo	gone: a pooled float literal
+names	global:g_lumaR	todo	gone: a pooled float literal
+names	global:g_one	todo	gone: a pooled float literal
+names	global:g_percentScale	todo	gone: a pooled float literal
+names	method:CShadeTable::Free	keep	read with every reader and writer in the lane; the name fits
+names	method:CShadeTable::GetData	keep	read with every reader and writer in the lane; the name fits
+names	method:CShadeTable::LoadFromFile	keep	read with every reader and writer in the lane; the name fits
+names	method:CShadeTable::LoadFromMem	keep	read with every reader and writer in the lane; the name fits
+names	method:CShadeTable::Lut16	keep	read with every reader and writer in the lane; the name fits
+names	method:CShadeTable::ReadFrom	keep	read with every reader and writer in the lane; the name fits
+names	method:CShadeTable::Reset	rename:~CShadeTable	done: the destructor; every caller was followed by delete, and the callers stay exact with a plain delete
+names	method:CShadeTable::SaveToFile	keep	read with every reader and writer in the lane; the name fits
+names	method:CShadeTable::Set	keep	read with every reader and writer in the lane; the name fits
+names	method:CShadeTableCache::AddFromArray	rename:AddFromFile	proposal: the argument is a path given to CShadeTable::LoadFromFile; FaderShape.cpp calls it
+names	method:CShadeTableCache::AddFromBuffer	keep	read with every reader and writer in the lane; the name fits
+names	method:CShadeTableCache::AddTable	keep	read with every reader and writer in the lane; the name fits
+names	method:CShadeTableCache::AlphaTable	keep	read with every reader and writer in the lane; the name fits
+names	method:CShadeTableCache::CompareHue	keep	read with every reader and writer in the lane; the name fits
+names	method:CShadeTableCache::CompareLuma	keep	read with every reader and writer in the lane; the name fits
+names	method:CShadeTableCache::FindByKey	keep	read with every reader and writer in the lane; the name fits
+names	method:CShadeTableCache::FindNearestColor	keep	read with every reader and writer in the lane; the name fits
+names	method:CShadeTableCache::FindRemove	rename:Remove	proposal: SpriteRef.cpp calls it
+names	method:CShadeTableCache::FlashTable	keep	read with every reader and writer in the lane; the name fits
+names	method:CShadeTableCache::FreeNodes	rename:FreeTables	done: it frees the shade tables; there are no nodes
+names	method:CShadeTableCache::GammaTable	keep	read with every reader and writer in the lane; the name fits
+names	method:CShadeTableCache::GreyTable	keep	read with every reader and writer in the lane; the name fits
+names	method:CShadeTableCache::HsvShiftTable	keep	read with every reader and writer in the lane; the name fits
+names	method:CShadeTableCache::HueRampTable	keep	read with every reader and writer in the lane; the name fits
+names	method:CShadeTableCache::HueSortTable	keep	read with every reader and writer in the lane; the name fits
+names	method:CShadeTableCache::Init	keep	read with every reader and writer in the lane; the name fits
+names	method:CShadeTableCache::LumaSortTable	keep	read with every reader and writer in the lane; the name fits
+names	method:CShadeTableCache::SubTable	keep	read with every reader and writer in the lane; the name fits
+names	struct:CShadeTable	keep	read with every reader and writer in the lane; the name fits
+names	typedef:CShadeTableArray	keep	fits every use
+names	file:WallProject.h	keep	names what the unit holds; no string quotes a file name
+names	function:ProjectWallQuad	keep	read with every reader and writer in the lane; the name fits
+names	global:g_negativePi	todo	proposal: probably a pooled literal, x + 3.1415927f compiled as a subtraction; the definition is in ImagePolyClip.cpp
+names	global:g_rasterZero	todo	proposal: probably a pooled 0.0f literal like the eight of ShadeTableCache.cpp; the definition is in ImagePolyClip.cpp
+names	global:g_wallHalf	todo	proposal: probably a pooled 0.5f literal; the definition is in ImagePolyClip.cpp
+names	class:CDDrawOverlaySurface	keep	read with every reader and writer in the lane; the name fits
+names	class:CDDrawPrimarySurface	keep	read with every reader and writer in the lane; the name fits
+names	class:CDDrawZBufferSurface	keep	read with every reader and writer in the lane; the name fits
+names	class:CDirectDrawMgr	proven	quoted by the error report strings of the executable
+names	field:CDirectDrawMgr::m_bankSwitchedCaps	keep	read with every reader and writer in the lane; the name fits
+names	field:CDirectDrawMgr::m_device	keep	read with every reader and writer in the lane; the name fits
+names	field:CDirectDrawMgr::m_directDraw1	keep	read with every reader and writer in the lane; the name fits
+names	field:CDirectDrawMgr::m_displayColorDepth	keep	read with every reader and writer in the lane; the name fits
+names	field:CDirectDrawMgr::m_displayModes	keep	read with every reader and writer in the lane; the name fits
+names	field:CDirectDrawMgr::m_driverCaps	keep	read with every reader and writer in the lane; the name fits
+names	field:CDirectDrawMgr::m_hasPalette	keep	read with every reader and writer in the lane; the name fits
+names	field:CDirectDrawMgr::m_helCaps	keep	read with every reader and writer in the lane; the name fits
+names	field:CDirectDrawMgr::m_lastError	keep	read with every reader and writer in the lane; the name fits
+names	field:CDirectDrawMgr::m_pad300	rename:m_caps	done: 0x17c bytes, the size of a DDCAPS, directly after two DDCAPS members; no reader, so inferred
+names	field:CDirectDrawMgr::m_palette	keep	read with every reader and writer in the lane; the name fits
+names	field:CDirectDrawMgr::m_paletteTag	keep	stored next to the palette from the caller's last argument; no reader names it
+names	field:CDirectDrawMgr::m_palettes	keep	read with every reader and writer in the lane; the name fits
+names	field:CDirectDrawMgr::m_surfaceDesc	keep	read with every reader and writer in the lane; the name fits
+names	field:CDirectDrawMgr::m_surfaces	keep	read with every reader and writer in the lane; the name fits
+names	macro:DDRAWMGR_H_FILE	keep	the __FILE__ text of the retail error reports
+names	method:CDDrawOverlaySurface::CreateOverlay	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawOverlaySurface::GetPoolKind	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawOverlaySurface::UpdateOverlay	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawPrimarySurface::CreateFromDesc	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawPrimarySurface::CreatePrimary	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawPrimarySurface::GetPoolKind	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawPrimarySurface::InstallColorFormat	keep	computes the shift globals from the surface's pixel format
+names	method:CDDrawZBufferSurface::CreateFromDesc	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawZBufferSurface::CreateZBuffer	keep	read with every reader and writer in the lane; the name fits
+names	method:CDDrawZBufferSurface::GetPoolKind	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::Clear	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::ClearPalettes	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::ClearSurfaces	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::ComputeColorMasks	keep	computes the shift globals from the display mode's channel masks
+names	method:CDirectDrawMgr::ConfigureSurface	rename:SetDisplayMode	proposal: it calls IDirectDraw2::SetDisplayMode with its five arguments; used by GruntzMgr.cpp and DDrawSurfacePair.cpp
+names	method:CDirectDrawMgr::Create24BitPrimarySurface	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::CreateDevice	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::CreateFileSurfaceFromDesc	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::CreateKeyedSurface	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::CreateOffscreenSurface	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::CreateOverlaySurface	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::CreateOverlaySurfaceFromDesc	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::CreatePaletteFromEntries	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::CreatePaletteFromTrailingData	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::CreatePrimarySurface	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::CreatePrimarySurfaceFromDesc	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::CreateRgbPalette	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::CreateSurfaceFromDesc	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::CreateZBufferSurface	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::CreateZBufferSurfaceFromDesc	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::EnumerateDisplayModes	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::FindFirstFittingResolutionIndex	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::FindNextResolution	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::FindPreviousResolution	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::FindResolutionIndex	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::FindSmallestFittingResolution	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::FlipToGDISurface	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::FreeDisplayModes	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::GetActivePalette	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::GetAvailableVidMem	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::GetCapsChecked	keep	reports a failure of IDirectDraw2::GetCaps; its retained copy is in GruntzMgr.cpp
+names	method:CDirectDrawMgr::GetDirectDraw	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::GetDisplayColorDepth	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::GetDisplayMode	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::GetFreeVidMem	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::GetModeDesc	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::GetPaletteEntries	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::HasPalette	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::Init	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::LoadDisplayPaletteFromFile	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::LoadFileSurface	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::LoadNumberedSurfaces	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::LoadPaletteFromFile	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::LoadSurfaceFromPid	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::LoadSystemMemorySurface	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::LoadTrailingRgbPalette	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::NoOpSurfacePoolHook	todo	an empty member nothing calls; no evidence for its name
+names	method:CDirectDrawMgr::RegisterPalette	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::RegisterSurface	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::RemovePalette	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::RemoveSurface	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::ReportError	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::ResetSurfaceDesc	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::SetCooperativeLevel	keep	wraps the SDK method of that name; the string only holds the bare word
+names	method:CDirectDrawMgr::SetDisplayPaletteDirect	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::SetDisplayPaletteFrom	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::SetDisplayPaletteFromRgb	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::SetDisplayPaletteFromTrailingRgb	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::ShouldSwapDisplayModes	keep	read with every reader and writer in the lane; the name fits
+names	method:CDirectDrawMgr::WrapAttachedSurface	keep	read with every reader and writer in the lane; the name fits
+constants	call:c:@S@CDirectDrawMgr@F@Clear#I#:argument:1	named	true
+constants	call:c:@S@CDirectDrawMgr@F@ConfigureSurface#I#I#$@E@ColorDepth#I#I#:argument:4	keep	the start, count or unused argument of the call
+constants	call:c:@S@CDirectDrawMgr@F@ConfigureSurface#I#I#$@E@ColorDepth#I#I#:argument:5	keep	the start, count or unused argument of the call
+constants	call:c:@S@IDirectDraw2@F@EnumDisplayModes#l#*$@S@_DDSURFACEDESC#*v#*FL(#S0_#S2_)#:argument:1	keep	the start, count or unused argument of the call
+constants	extent:c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@LoadNumberedSurfaces#**$@S@CDDSurface#I#I#*C#S3_#I#I#@buf	count/size	a local buffer or table
+constants	nodest:DDRAWMGR.cpp:CDirectDrawMgr():call-argument	count/size	CPtrList block size, the MFC default
+constants	nodest:DDRAWMGR.cpp:ComputeColorMasks():trivial-function-literal	arithmetic	one bit of the channel mask
+constants	nodest:DDRAWMGR.cpp:GetDisplayMode(i32 *, i32 *, i32 *):trivial-function-literal	keep	loop start or empty test
+constants	nodest:DDRAWMGR.cpp:SetDisplayPaletteFromTrailingRgb(u8 *, i32, i32):comparison-or-bound	keep	the smallest file accepted, now 1000
+constants	operand(&):c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@ComputeColorMasks#@m	arithmetic	pixel, row or channel arithmetic
+constants	operand(<):c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@ComputeColorMasks#@blueBit	count/size	the bits of a mask, or a buffer growth step
+constants	operand(<):c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@ComputeColorMasks#@greenBit	count/size	the bits of a mask, or a buffer growth step
+constants	operand(<):c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@ComputeColorMasks#@redBit	count/size	the bits of a mask, or a buffer growth step
+constants	operand(<):c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@EnumerateDisplayModes#@firstIndex/via:-[1]	arithmetic	pixel, row or channel arithmetic
+constants	operand(>):c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@EnumerateDisplayModes#@modeCount	arithmetic	pixel, row or channel arithmetic
+constants	return:c:@F@RestoreLostSurfaces#	keep	the callback's ignored result
+constants	return:c:@S@CDirectDrawMgr@F@ComputeColorMasks#	named	b32 result, false and true
+constants	return:c:@S@CDirectDrawMgr@F@CreateDevice#*$@S@HWND__#*$@S@_GUID#I#I#$@E@ColorDepth#i#	named	b32 result, false and true
+constants	return:c:@S@CDirectDrawMgr@F@FindResolutionIndex#I#I#$@E@ColorDepth#/via:UNARY_OPERATOR	keep	no index or no colour key
+constants	return:c:@S@CDirectDrawMgr@F@GetDisplayMode#*I#S0_#S0_#	named	b32 result, false and true
+constants	return:c:@S@CDirectDrawMgr@F@GetFreeVidMem#/via:CONDITIONAL_OPERATOR	keep	no memory reported
+constants	return:c:@S@CDirectDrawMgr@F@Init#*v#*$@S@HWND__#I#I#$@E@ColorDepth#i#	named	b32 result, false and true
+constants	return:c:@S@CDirectDrawMgr@F@LoadDisplayPaletteFromFile#*1C#I#	named	b32 result, false and true
+constants	return:c:@S@CDirectDrawMgr@F@SetDisplayPaletteDirect#*$@S@tagPALETTEENTRY#I#	named	b32 result, false and true
+constants	return:c:@S@CDirectDrawMgr@F@SetDisplayPaletteFrom#*$@S@CDDPalette#I#	named	b32 result, false and true
+constants	return:c:@S@CDirectDrawMgr@F@SetDisplayPaletteFromRgb#*c#I#	named	b32 result, false and true
+constants	return:c:@S@CDirectDrawMgr@F@SetDisplayPaletteFromTrailingRgb#*c#I#I#	named	b32 result, false and true
+constants	return:c:@S@CDirectDrawMgr@F@ShouldSwapDisplayModes#*$@S@_DDSURFACEDESC#S0_#	named	b32 result, false and true
+constants	value:c:@S@CDDSurface@F@Refresh#*$@S@IDirectDrawSurface#	named	a b32 result, now tested with !
+constants	value:c:@S@CDirectDrawMgr@F@ComputeColorMasks#	named	a b32 result, now tested with !
+constants	value:c:@S@CDirectDrawMgr@FI@m_bankSwitchedCaps	keep	cleared word
+constants	value:c:@S@CDirectDrawMgr@FI@m_paletteTag	keep	cleared word
+constants	value:c:@S@DisplayResolution@FI@m_height/via:UNARY_OPERATOR	keep	-1: not found
+constants	value:c:@S@DisplayResolution@FI@m_width/via:UNARY_OPERATOR	keep	-1: not found
+constants	value:c:@g_bDown/via:-[0]	named	eight bits of a channel minus the mask's width
+constants	value:c:@g_gDown/via:-[0]	named	eight bits of a channel minus the mask's width
+constants	value:c:@g_rDown/via:-[0]	named	eight bits of a channel minus the mask's width
+constants	value:c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@ComputeColorMasks#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@ComputeColorMasks#@shift/via:UNARY_OPERATOR	keep	-1: not found
+constants	value:c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@ConfigureSurface#I#I#$@E@ColorDepth#I#I#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@CreateDevice#*$@S@HWND__#*$@S@_GUID#I#I#$@E@ColorDepth#i#@chr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@CreateDevice#*$@S@HWND__#*$@S@_GUID#I#I#$@E@ColorDepth#i#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@EnumerateDisplayModes#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@FindFirstFittingResolutionIndex#i#i#I#@result/via:UNARY_OPERATOR	keep	-1: not found
+constants	value:c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@FindNextResolution#I#I#$@E@ColorDepth#@idx/via:UNARY_OPERATOR	keep	-1: not found
+constants	value:c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@FindPreviousResolution#I#I#$@E@ColorDepth#@idx/via:UNARY_OPERATOR	keep	-1: not found
+constants	value:c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@FindSmallestFittingResolution#i#i#I#@idx/via:UNARY_OPERATOR	keep	-1: not found
+constants	value:c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@GetAvailableVidMem#i#*l#S0_#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@GetDisplayMode#*I#S0_#S0_#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@GetFreeVidMem#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@GetGDISurface#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@Init#*v#*$@S@HWND__#I#I#$@E@ColorDepth#i#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@WrapAttachedSurface#*$@S@CDDSurface#I#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	nodest:DDSurfaceKinds.cpp:InstallColorFormat():trivial-function-literal	arithmetic	one bit of the channel mask
+constants	operand(&):c:DDSurfaceKinds.cpp@S@CDDrawPrimarySurface@F@InstallColorFormat#@mask	arithmetic	pixel, row or channel arithmetic
+constants	operand(<):c:DDSurfaceKinds.cpp@S@CDDrawPrimarySurface@F@InstallColorFormat#@blueBit	count/size	the bits of a mask, or a buffer growth step
+constants	operand(<):c:DDSurfaceKinds.cpp@S@CDDrawPrimarySurface@F@InstallColorFormat#@greenBit	count/size	the bits of a mask, or a buffer growth step
+constants	operand(<):c:DDSurfaceKinds.cpp@S@CDDrawPrimarySurface@F@InstallColorFormat#@redBit	count/size	the bits of a mask, or a buffer growth step
+constants	return:c:@S@CDDrawPrimarySurface@F@CreateFromDesc#*$@S@CDirectDrawMgr#*1$@S@_DDSURFACEDESC#	named	b32 result, false and true
+constants	return:c:@S@CDDrawPrimarySurface@F@CreatePrimary#*$@S@CDirectDrawMgr#I#I#I#	named	b32 result, false and true
+constants	return:c:@S@CDDrawPrimarySurface@F@InstallColorFormat#	named	b32 result, false and true
+constants	return:c:@S@CFileImageSurface@F@LoadByExt#*$@S@CDirectDrawMgr#*C#I#I#	named	b32 result, false and true
+constants	return:c:@S@CFileImageSurface@F@LoadKeyed#*$@S@CDirectDrawMgr#I#I#$@E@ColorDepth#I#I#	named	b32 result, false and true
+constants	return:c:@S@CFileImageSurface@F@ResolveEx#*$@S@CDirectDrawMgr#*v#$@E@FileImageFormat#i#I#I#	named	b32 result, false and true
+constants	value:c:@S@CDDSurface@F@CreateFromBmpFile#*$@S@CDirectDrawMgr#*1C#I#	named	a b32 result, now tested with !
+constants	value:c:@S@CDDSurface@F@CreateFromDesc#*$@S@CDirectDrawMgr#*1$@S@_DDSURFACEDESC#	named	a b32 result, now tested with !
+constants	value:c:@S@CDDSurface@F@CreateFromPcxFile#*$@S@CDirectDrawMgr#*1C#I#	named	a b32 result, now tested with !
+constants	value:c:@S@CDDSurface@F@DecodePcxEx#*$@S@CDirectDrawMgr#*C#I#i#	named	a b32 result, now tested with !
+constants	value:c:@S@CDDSurface@F@Load#*$@S@CDirectDrawMgr#*C#I#	named	a b32 result, now tested with !
+constants	value:c:@S@_DDCOLORKEY@FI@dwColorSpaceHighValue	arithmetic	counter start or pixel step
+constants	value:c:@S@_DDCOLORKEY@FI@dwColorSpaceLowValue	arithmetic	counter start or pixel step
+constants	value:c:DDSurfaceKinds.cpp@S@CDDrawPrimarySurface@F@InstallColorFormat#@firstBit/via:UNARY_OPERATOR	keep	-1: not found
+constants	value:c:DDSurfaceKinds.cpp@S@CFileImageSurface@F@LoadByExt#*$@S@CDirectDrawMgr#*C#I#I#@applyColorKey	named	b32 local, false and true
+constants	value:c:DDSurfaceKinds.cpp@S@CFileImageSurface@F@LoadByExt#*$@S@CDirectDrawMgr#*C#I#I#@colorKey/via:UNARY_OPERATOR	keep	-1: no colour key; proposal: name it in DDSurface.h
+constants	value:c:DDSurfaceKinds.cpp@S@CFileImageSurface@F@LoadKeyed#*$@S@CDirectDrawMgr#I#I#$@E@ColorDepth#I#I#@colorKey/via:UNARY_OPERATOR	keep	-1: no colour key; proposal: name it in DDSurface.h
+constants	value:c:DDSurfaceKinds.cpp@S@CFileImageSurface@F@ResolveEx#*$@S@CDirectDrawMgr#*v#$@E@FileImageFormat#i#I#I#@colorKey/via:UNARY_OPERATOR	keep	-1: no colour key; proposal: name it in DDSurface.h
+constants	call:c:@F@MessageBoxA:argument:1/via:CXX_STATIC_CAST_EXPR	named	NULL
+constants	extent:c:DDrawMgrReportError.cpp@S@CDirectDrawMgr@F@ReportError#*C#I#I#S@szCode	count/size	a local buffer or table
+constants	extent:c:DDrawMgrReportError.cpp@S@CDirectDrawMgr@F@ReportError#*C#I#I#S@szLine	count/size	a local buffer or table
+constants	extent:c:DDrawMgrReportError.cpp@S@CDirectDrawMgr@F@ReportError#*C#I#I#S@szMsg	count/size	a local buffer or table
+constants	call:c:@F@memcpy:argument:2/via:-[0]/-[1]/*[1]	arithmetic	pixel, row or channel arithmetic
+constants	call:c:@F@memcpy:argument:2/via:-[1]	arithmetic	pixel, row or channel arithmetic
+constants	call:c:@F@memcpy:argument:3/via:*[1]	arithmetic	pixel, row or channel arithmetic
+constants	call:c:@S@CByteArray@F@SetSize#I#I#:argument:1	keep	the start, count or unused argument of the call
+constants	call:c:@S@CByteArray@F@SetSize#I#I#:argument:2	count/size	the bits of a mask, or a buffer growth step
+constants	call:c:Pix16.h@F@Store16#*c#s#:argument:1/via:+[1]	arithmetic	pixel, row or channel arithmetic
+constants	extent:c:@g_scratch	count/size	a local buffer or table
+constants	extent:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@EncodeRle16#*1c#@table	count/size	a local buffer or table
+constants	index:c:@S@CDDrawShadeBlit@FI@m_palette/via:-[1]	arithmetic	pixel, row or channel arithmetic
+constants	index:c:@S@CDDrawShadeBlit@FI@m_rleData/via:+[1]	arithmetic	pixel, row or channel arithmetic
+constants	index:c:@S@PidHeader@FI@m_pixels/via:-[1]	arithmetic	pixel, row or channel arithmetic
+constants	index:c:@g_scratch/via:+[1]	arithmetic	pixel, row or channel arithmetic
+constants	index:c:@g_scratch/via:-[0]/*[1]	arithmetic	pixel, row or channel arithmetic
+constants	index:c:@g_scratch/via:-[1]	arithmetic	pixel, row or channel arithmetic
+constants	index:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@ConvertRowDouble#*c#S0_#I#I#@d/via:/[1]	arithmetic	pixel, row or channel arithmetic
+constants	index:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@ConvertRowDoubleFwd#*c#S0_#I#I#@d/via:/[1]	arithmetic	pixel, row or channel arithmetic
+constants	index:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@ConvertRowDoubleFwd#*c#S0_#I#I#@p/via:/[1]	arithmetic	pixel, row or channel arithmetic
+constants	index:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@EncodeRle16#*1c#@src/via:+[1]	arithmetic	pixel, row or channel arithmetic
+constants	nodest:DDrawShadeBlit.cpp:BlitShadedForward(ShadeRect *, CDDSurface *, ShadeRect *, i32):arithmetic	arithmetic	pixel, row or channel arithmetic
+constants	nodest:DDrawShadeBlit.cpp:BlitShadedMirrored(ShadeRect *, CDDSurface *, ShadeRect *, i32):arithmetic	arithmetic	pixel, row or channel arithmetic
+constants	nodest:DDrawShadeBlit.cpp:ConvertRow(u8 *, u8 *, i32):trivial-function-literal	keep	loop start or empty test
+constants	nodest:DDrawShadeBlit.cpp:ConvertRowDouble(u8 *, u8 *, i32, i32):trivial-function-literal	keep	loop start or empty test
+constants	nodest:DDrawShadeBlit.cpp:ConvertRowDoubleFwd(u8 *, u8 *, i32, i32):trivial-function-literal	keep	loop start or empty test
+constants	nodest:DDrawShadeBlit.cpp:ConvertRowFlip(u8 *, u8 *, i32):trivial-function-literal	keep	loop start or empty test
+constants	nodest:DDrawShadeBlit.cpp:CopyRowFlip(u8 *, u8 *, i32):trivial-function-literal	keep	loop start or empty test
+constants	nodest:DDrawShadeBlit.cpp:EncodeRle16(const u8 *):trivial-function-literal	keep	loop start or empty test
+constants	operand(>):c:@S@tagRECT@FI@bottom/via:-[1]	arithmetic	pixel, row or channel arithmetic
+constants	operand(>):c:@S@tagRECT@FI@right/via:-[1]	arithmetic	pixel, row or channel arithmetic
+constants	operand(>=):c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@EncodeRle16#*1c#@x2/via:-[1]	arithmetic	pixel, row or channel arithmetic
+constants	return:c:@S@CDDrawShadeBlit@F@Blit#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#I#	named	b32 result, false and true
+constants	return:c:@S@CDDrawShadeBlit@F@Build#*$@S@PidHeader#I#c#	named	b32 result, false and true
+constants	return:c:@S@CDDrawShadeBlit@F@BuildFromSurface#*$@S@CDDSurface#I#*$@S@tagPALETTEENTRY#	named	b32 result, false and true
+constants	return:c:@S@CDDrawShadeBlit@F@BuildRle#*c#I#I#I#I#*$@S@tagPALETTEENTRY#	named	b32 result, false and true
+constants	return:c:@S@CDDrawShadeBlit@F@Decompress#*c#	named	b32 result, false and true
+constants	return:c:@S@CDDrawShadeBlit@F@LoadFromFile#$@S@CString#$@E@ColorDepth#	named	b32 result, false and true
+constants	return:c:@S@CDDrawShadeBlit@F@SavePid#$@S@CString#I#I#	named	b32 result, false and true
+constants	return:c:@S@CDDrawShadeBlit@F@WritePidFile#$@S@CString#$@S@PidWriteHeader#	named	b32 result, false and true
+constants	value:c:@S@CDDrawShadeBlit@FI@m_colorKey/via:UNARY_OPERATOR	keep	-1: no colour key; proposal: name it in DDSurface.h
+constants	value:c:@S@CDDrawShadeBlit@FI@m_rleLen	arithmetic	counter start or pixel step
+constants	value:c:@S@CDDrawShadeBlit@FI@m_rleLen/via:+=/*[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:@S@CDDrawShadeBlit@FI@m_srcBpp	named	PIXEL8_BYTES_PER_PIXEL
+constants	value:c:@S@PidWriteHeader@FI@m_fill	arithmetic	counter start or pixel step
+constants	value:c:@S@PidWriteHeader@FI@m_flags	enum:PidFlags	proposal: 0x3d and 0xbd also set 0x08 and 0x10, which PidFlags does not name
+constants	value:c:@S@PidWriteHeader@FI@m_formatTag	arithmetic	counter start or pixel step
+constants	value:c:@S@PidWriteHeader@FI@m_reserved1c	keep	reserved word written as zero
+constants	value:c:@S@tagRECT@FI@right/via:-[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@BlitCopyForward#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@pos/via:+=/+[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@BlitCopyMirrored#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@pos/via:+=/+[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@BlitShadedForward#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@pos/via:+=/+[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@BlitShadedMirrored#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@pos/via:+=/+[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@Build#*$@S@PidHeader#I#c#@sourceIndex/via:+=	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@Build#*$@S@PidHeader#I#c#@stride/via:-[1]	count/size	the bits of a mask, or a buffer growth step
+constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@BuildRle#*c#I#I#I#I#*$@S@tagPALETTEENTRY#@stride/via:UNARY_OPERATOR	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@ConvertRow#*c#S0_#I#@sc/via:+=	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@ConvertRow#*c#S0_#I#@sw/via:+=	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@ConvertRow#*c#S0_#I#@t/via:+[0]//[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@ConvertRowDouble#*c#S0_#I#I#@dst/via:-=	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@ConvertRowDouble#*c#S0_#I#I#@rd/via:*[0]//[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@ConvertRowDouble#*c#S0_#I#I#@rd/via:*[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@ConvertRowDouble#*c#S0_#I#I#@sc/via:-=	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@ConvertRowFlip#*c#S0_#I#@dst/via:-=	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@ConvertRowFlip#*c#S0_#I#@sc/via:-=	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@ConvertRowFlip#*c#S0_#I#@sw/via:-=	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@ConvertRowFlip#*c#S0_#I#@t/via:+[0]//[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@Decompress#*c#@cursor/via:+=	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@Decompress#*c#@cursor/via:+=/+[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@Decompress#*c#@fill/via:UNARY_OPERATOR	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@EncodeRle16#*1c#@i	arithmetic	counter start or pixel step
+constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@EncodeRle16#*1c#@idx/via:+=/+[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@EncodeRle16#*1c#@srcidx/via:+=/+[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@EncodeRle16#*1c#@w1/via:-[1]	arithmetic	pixel, row or channel arithmetic
+constants	call:c:@F@GetSystemPaletteEntries:argument:2/via:-[1]//[1]	arithmetic	pixel, row or channel arithmetic
+constants	call:c:@F@GetSystemPaletteEntries:argument:3/via:/[1]	arithmetic	pixel, row or channel arithmetic
+constants	call:c:@S@CDDPalette@F@SetAndNotify#i#i#*$@S@tagPALETTEENTRY#I#:argument:4	keep	the start, count or unused argument of the call
+constants	call:c:@S@CDDPalette@F@SetRange#I#I#c#c#c#i#:argument:6	keep	the start, count or unused argument of the call
+constants	call:c:@S@IDirectDrawPalette@F@GetEntries#l#l#l#*$@S@tagPALETTEENTRY#:argument:1	keep	the start, count or unused argument of the call
+constants	call:c:@S@IDirectDrawPalette@F@GetEntries#l#l#l#*$@S@tagPALETTEENTRY#:argument:2	keep	the start, count or unused argument of the call
+constants	call:c:@S@IDirectDrawPalette@F@SetEntries#l#l#l#*$@S@tagPALETTEENTRY#:argument:1	keep	the start, count or unused argument of the call
+constants	index:c:@U@LogPal256@Sa@FI@m_palPalEntry/via:-[1]//[1]	arithmetic	pixel, row or channel arithmetic
+constants	operand(<):c:DIRPAL.cpp@S@CDDPalette@F@CaptureSystemPalette#@i/via:/[1]	arithmetic	pixel, row or channel arithmetic
+constants	return:c:@F@BlackoutSystemPalette#	named	b32 result, false and true
+constants	return:c:@S@CDDPalette@F@CaptureSystemPalette#	named	b32 result, false and true
+constants	return:c:@S@CDDPalette@F@Create#*$@S@IDirectDraw2#*$@S@tagPALETTEENTRY#i#	named	b32 result, false and true
+constants	return:c:@S@CDDPalette@F@CreateFromTrailing#*$@S@IDirectDraw2#*v#i#i#	named	b32 result, false and true
+constants	return:c:@S@CDDPalette@F@LoadBmp#*$@S@IDirectDraw2#*C#i#	named	b32 result, false and true
+constants	return:c:@S@CDDPalette@F@LoadDefault#*$@S@IDirectDraw2#*C#i#	named	b32 result, false and true
+constants	return:c:@S@CDDPalette@F@LoadPal#*$@S@IDirectDraw2#*C#i#	named	b32 result, false and true
+constants	return:c:@S@CDDPalette@F@LoadPcx#*$@S@IDirectDraw2#*C#i#	named	b32 result, false and true
+constants	return:c:@S@CDDPalette@F@Tick#	named	b32 result, false and true
+constants	value:c:@S@CDDPalette@FI@m_lastElapsedMs/via:UNARY_OPERATOR	keep	-1: the fade has not started
+constants	value:c:@S@tagPALETTEENTRY@FI@peBlue/via:CXX_STATIC_CAST_EXPR/+[0]//[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:@S@tagPALETTEENTRY@FI@peGreen/via:CXX_STATIC_CAST_EXPR/+[0]//[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:@S@tagPALETTEENTRY@FI@peRed/via:CXX_STATIC_CAST_EXPR/+[0]//[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DIRPAL.cpp@S@CDDPalette@F@BlendRange#I#I#I#c#c#c#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DIRPAL.cpp@S@CDDPalette@F@CaptureSystemPalette#@i/via:-[1]//[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DIRPAL.cpp@S@CDDPalette@F@CaptureSystemPalette#@rc	arithmetic	counter start or pixel step
+constants	value:c:DIRPAL.cpp@S@CDDPalette@F@Create#*$@S@IDirectDraw2#*$@S@tagPALETTEENTRY#i#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DIRPAL.cpp@S@CDDPalette@F@DumpEntries#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DIRPAL.cpp@S@CDDPalette@F@FadeRange#I#I#I#I#I#I#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DIRPAL.cpp@S@CDDPalette@F@FadeRange#I#I#I#I#I#I#@prev	keep	fade step bounds of the original loop
+constants	value:c:DIRPAL.cpp@S@CDDPalette@F@FadeRange#I#I#I#I#I#I#@t	keep	fade step bounds of the original loop
+constants	value:c:DIRPAL.cpp@S@CDDPalette@F@FadeToPalette#I#I#*$@S@tagPALETTEENTRY#I#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DIRPAL.cpp@S@CDDPalette@F@FadeToPalette#I#I#*$@S@tagPALETTEENTRY#I#@prev	keep	fade step bounds of the original loop
+constants	value:c:DIRPAL.cpp@S@CDDPalette@F@FadeToPalette#I#I#*$@S@tagPALETTEENTRY#I#@t	keep	fade step bounds of the original loop
+constants	value:c:DIRPAL.cpp@S@CDDPalette@F@GetEntries#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DIRPAL.cpp@S@CDDPalette@F@SetRange#I#I#c#c#c#i#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	call:c:@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#:argument:10/via:UNARY_OPERATOR	keep	the rasterizer's unset optional arguments
+constants	call:c:@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#:argument:2	count/size	the four corners of the quad
+constants	call:c:@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#:argument:7/via:UNARY_OPERATOR	keep	the rasterizer's unset optional arguments
+constants	call:c:@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#:argument:8/via:UNARY_OPERATOR	keep	the rasterizer's unset optional arguments
+constants	call:c:@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#:argument:9/via:UNARY_OPERATOR	keep	the rasterizer's unset optional arguments
+constants	call:c:@S@CDirectDrawMgr@F@ReportError#*C#I#I#S:argument:2	keep	the original source line numbers
+constants	call:c:ClutTable.h@F@ClutStore16#i#s#:argument:2/via:CXX_STATIC_CAST_EXPR/<<[1]	named	gone with the byte-offset helpers; BLEND_LEVEL_SHIFT and the array index replace it
+constants	extent:c:DIRSURF.cpp@S@CDDSurface@F@DumpSurfaceInfo#I#@buf	count/size	a local buffer or table
+constants	extent:c:DIRSURF.cpp@S@CDDSurface@F@StretchBlit#*$@S@CDDSurface#*$@S@tagRECT#S2_#I#I#@v	count/size	a local buffer or table
+constants	index:c:DIRSURF.cpp@S@CDDSurface@F@FlipVertical#@botDst/via:UNARY_OPERATOR	arithmetic	pixel, row or channel arithmetic
+constants	index:c:DIRSURF.cpp@S@CDDSurface@F@StretchBlit#*$@S@CDDSurface#*$@S@tagRECT#S2_#I#I#@v	arithmetic	pixel, row or channel arithmetic
+constants	initializer:c:@g_lut16	keep	the array has no initializer now
+constants	nodest:DIRSURF.cpp:BlitDirect(u8 *, RasterRowOrder):trivial-function-literal	keep	loop start or empty test
+constants	nodest:DIRSURF.cpp:BuildColorChannelTables():trivial-function-literal	keep	loop start or empty test
+constants	nodest:DIRSURF.cpp:FillPalette(u32):trivial-function-literal	keep	-1: no colour key; proposal: name it in DDSurface.h
+constants	nodest:DIRSURF.cpp:FlipVertical():trivial-function-literal	keep	loop start or empty test
+constants	nodest:DIRSURF.cpp:FreeSurfaces():trivial-function-literal	keep	loop start or empty test
+constants	nodest:DIRSURF.cpp:ReloadImageCache():trivial-function-literal	keep	loop start or empty test
+constants	nodest:DIRSURF.cpp:SaveFile(char *, FileImageFormat, CFileImagePal *, i32):trivial-function-literal	keep	loop start or empty test
+constants	nodest:DIRSURF.cpp:ShadeBlt(struct tagRECT *, CDDSurface *, struct tagRECT *, i32):trivial-function-literal	keep	loop start or empty test
+constants	nodest:DIRSURF.cpp:ShadeRect(i32, RECT *):trivial-function-literal	keep	loop start or empty test
+constants	operand(&):c:@S@CDDSurface@FI@m_dontOwn	keep	bit 0 of the ownership word
+constants	operand(|):c:@S@CDDSurface@FI@m_dontOwn	keep	bit 0 of the ownership word
+constants	return:c:@S@CDDSurface@F@Blit#*c#$@E@ColorDepth#*$@S@tagPALETTEENTRY#$@E@RasterRowOrder#	named	b32 result, false and true
+constants	return:c:@S@CDDSurface@F@Blit1624#*c#$@E@RasterRowOrder#	named	b32 result, false and true
+constants	return:c:@S@CDDSurface@F@Blit168#*c#*$@S@tagPALETTEENTRY#$@E@RasterRowOrder#	named	b32 result, false and true
+constants	return:c:@S@CDDSurface@F@Blit2416#*c#$@E@RasterRowOrder#	named	b32 result, false and true
+constants	return:c:@S@CDDSurface@F@Blit248#*c#*$@S@tagPALETTEENTRY#$@E@RasterRowOrder#	named	b32 result, false and true
+constants	return:c:@S@CDDSurface@F@Blit816#*c#*$@S@tagPALETTEENTRY#$@E@RasterRowOrder#	named	b32 result, false and true
+constants	return:c:@S@CDDSurface@F@Blit824#*c#*$@S@tagPALETTEENTRY#$@E@RasterRowOrder#	named	b32 result, false and true
+constants	return:c:@S@CDDSurface@F@BlitDirect#*c#$@E@RasterRowOrder#	named	b32 result, false and true
+constants	return:c:@S@CDDSurface@F@BlitIntoDesc#*$@S@CDirectDrawMgr#	named	b32 result, false and true
+constants	return:c:@S@CDDSurface@F@DecodeRun24#*c#	named	b32 result, false and true
+constants	return:c:@S@CDDSurface@F@DecodeRun8#*c#	named	b32 result, false and true
+constants	return:c:@S@CDDSurface@F@Flip#*$@S@CDDSurface#	sdk:DD_OK	the result of IDirectDrawSurface::Flip
+constants	return:c:@S@CDDSurface@F@GetColorKey#/via:UNARY_OPERATOR	keep	no index or no colour key
+constants	return:c:@S@CDDSurface@F@IsValid#	named	b32 result, false and true
+constants	return:c:@S@CDDSurface@F@MakeImageKey#*$@S@CDirectDrawMgr#*C#i#	named	b32 result, false and true
+constants	return:c:@S@CDDSurface@F@Refresh#*$@S@IDirectDrawSurface#	named	b32 result, false and true
+constants	return:c:@S@CDDSurface@F@Resolve#*$@S@CDirectDrawMgr#*v#$@E@FileImageFormat#i#i#	named	b32 result, false and true
+constants	return:c:@S@CDDSurface@F@Restore#*$@S@tagRECT#I#	named	b32 result, false and true
+constants	return:c:@S@CDDSurface@F@RestoreLost#	named	b32 result, false and true
+constants	return:c:@S@CDDSurface@F@RotateBlit#*$@S@CDDSurface#*I#I#I#f#I#I#	named	b32 result, false and true
+constants	return:c:@S@CDDSurface@F@RotateScaleBlit#*$@S@CDDSurface#*I#I#I#f#f#I#I#	named	b32 result, false and true
+constants	return:c:@S@CDDSurface@F@SaveFile#*C#$@E@FileImageFormat#*$@S@CFileImagePal#I#	named	b32 result, false and true
+constants	return:c:@S@CDDSurface@F@ScaleBlit#*$@S@CDDSurface#*I#I#I#f#I#I#	named	b32 result, false and true
+constants	return:c:@S@CDDSurface@F@SetColorKey#i#*$@S@_DDCOLORKEY#	named	b32 result, false and true
+constants	return:c:@S@CDDSurface@F@SetPalette#*$@S@CDDPalette#I#	named	b32 result, false and true
+constants	return:c:@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#	named	b32 result, false and true
+constants	return:c:@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#	named	b32 result, false and true
+constants	return:c:@S@CDDSurface@F@StretchBlit#*$@S@CDDSurface#*$@S@tagRECT#S2_#I#I#	named	b32 result, false and true
+constants	value:c:@S@CDDSurface@F@RestoreLost#	named	a b32 result, now tested with !
+constants	value:c:@S@CDDSurface@FI@m_bytesPerPixel	named	PIXELnn_BYTES_PER_PIXEL
+constants	value:c:@S@CDDSurface@FI@m_bytesPerRow/via:*[1]	named	PIXELnn_BYTES_PER_PIXEL
+constants	value:c:@S@CDDSurface@FI@m_restoreCallback	named	NULL
+constants	value:c:DIRSURF.cpp@F@EnumSurfacesCallback#*$@S@IDirectDrawSurface#*$@S@_DDSURFACEDESC#*v#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@BlitIntoDesc#*$@S@CDirectDrawMgr#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@Blt#*$@S@CDDSurface#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@BltEx#*$@S@tagRECT#*$@S@CDDSurface#S0_#i#*$@S@_DDBLTFX#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@BltFast#i#i#*$@S@CDDSurface#*$@S@tagRECT#i#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@Clear#I#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@Clear#I#@white	named	b32 local or parameter, false and true
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@DecodeRun24#*c#@dst/via:+=	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@DecodeRun24#*c#@dst/via:+[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@DecodeRun8#*c#@dstp/via:+=	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@DumpSurfaceInfo#I#@colorKey/via:UNARY_OPERATOR	keep	-1: no colour key; proposal: name it in DDSurface.h
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@DumpSurfaceInfo#I#@detailed	named	b32 local or parameter, false and true
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@DumpSurfaceInfo#I#@zbuf	keep	cleared word
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@Fill#i#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@Flip#*$@S@CDDSurface#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@FlipVertical#@botRow/via:-[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@FlipVertical#@half/via:/[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@FlipVertical#@k	arithmetic	counter start or pixel step
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@GetColorKey#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@Lock#*$@S@tagRECT#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@Refresh#*$@S@IDirectDrawSurface#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@ReloadImageCache#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@Restore#*$@S@tagRECT#I#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@SetColorKey#i#*$@S@_DDCOLORKEY#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@SetPalette#*$@S@CDDPalette#I#@hr	sdk:DD_OK	a DirectDraw result, now an HRESULT
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@bank/via:*[0]/*[0]//[1]	named	gone with the byte-offset helpers; BLEND_LEVEL_SHIFT and the array index replace it
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@dstStride/via:/[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@srcStride/via:/[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@temp/via:*[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@rowPix/via:/[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@scratch/via:*[1]	arithmetic	pixel, row or channel arithmetic
+constants	return:c:@S@CShadeTable@F@LoadFromFile#$@S@CString#I#	named	b32 result, false and true
+constants	return:c:@S@CShadeTable@F@ReadFrom#*$@S@CFile#I#	named	b32 result, false and true
+constants	return:c:@S@CShadeTable@F@SaveToFile#$@S@CString#	named	b32 result, false and true
+constants	return:c:@S@CShadeTable@F@Set#i#I#	named	b32 result, false and true
+constants	value:c:@S@CShadeTable@F@Set#i#I#	named	a b32 result, now tested with !
+constants	value:c:@S@CShadeTable@FI@m_size	arithmetic	counter start or pixel step
+constants	value:c:DataBuffer.cpp@S@CShadeTable@F@LoadFromMem#*c#i#I#@file	arithmetic	counter start or pixel step
+constants	unparsed:DirPal.h	arithmetic	loop start and cleared flags inside the palette copy macros
+constants	return:c:PaletteColorInline.h@F@WeightedPaletteChannel#c#c#I#I#I#/via:CXX_STATIC_CAST_EXPR//[0]/+[0]//[1]	arithmetic	pixel, row or channel arithmetic
+constants	return:c:PaletteColorInline.h@F@WeightedPaletteChannel#c#c#I#I#I#/via:CXX_STATIC_CAST_EXPR//[0]/+[1]//[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:PaletteColorInline.h@F@FindNearestColor#*$@S@tagPALETTEENTRY#c#c#c#@bestd	arithmetic	counter start or pixel step
+constants	call:c:@S@CShadeTable@F@LoadFromFile#$@S@CString#I#:argument:2	keep	the start, count or unused argument of the call
+constants	call:c:@S@CShadeTable@F@LoadFromMem#*c#i#I#:argument:3	keep	the start, count or unused argument of the call
+constants	call:c:@S@CShadeTable@F@Set#i#I#:argument:1/via:*[1]	count/size	now steps * PALETTE_ENTRY_COUNT, or entries times sizeof(u16)
+constants	call:c:@S@CShadeTable@F@Set#i#I#:argument:1/via:<<[1]	count/size	now steps * PALETTE_ENTRY_COUNT, or entries times sizeof(u16)
+constants	call:c:@S@CShadeTable@F@Set#i#I#:argument:2	keep	the start, count or unused argument of the call
+constants	operand(<):c:@g_colorChannelMax/via:+[0]/*[0]/CXX_STATIC_CAST_EXPR//[1]	arithmetic	a percentage
+constants	operand(>):c:ShadeTableCache.cpp@S@CShadeTableCache@F@SubTable#I#@level/via:UNARY_OPERATOR	arithmetic	pixel, row or channel arithmetic
+constants	return:c:@S@CShadeTableCache@F@CompareHue#*1v#S0_#S	keep	qsort comparison result
+constants	return:c:@S@CShadeTableCache@F@CompareHue#*1v#S0_#S/via:UNARY_OPERATOR	keep	qsort comparison result
+constants	return:c:@S@CShadeTableCache@F@CompareLuma#*1v#S0_#S	keep	qsort comparison result
+constants	return:c:@S@CShadeTableCache@F@CompareLuma#*1v#S0_#S/via:UNARY_OPERATOR	keep	qsort comparison result
+constants	return:c:@S@CShadeTableCache@F@Init#	named	b32 result, false and true
+constants	value:c:ShadeTableCache.cpp@S@CShadeTableCache@F@AddTable#f#@nb	arithmetic	counter start or pixel step
+constants	value:c:ShadeTableCache.cpp@S@CShadeTableCache@F@AddTable#f#@ng	arithmetic	counter start or pixel step
+constants	value:c:ShadeTableCache.cpp@S@CShadeTableCache@F@AddTable#f#@nr	arithmetic	counter start or pixel step
+constants	value:c:ShadeTableCache.cpp@S@CShadeTableCache@F@AlphaTable#*$@S@tagPALETTEENTRY#@i	arithmetic	counter start or pixel step
+constants	value:c:ShadeTableCache.cpp@S@CShadeTableCache@F@GammaTable#*$@S@tagPALETTEENTRY#I#I#@div/via:/[1]	arithmetic	pixel, row or channel arithmetic
+constants	value:c:ShadeTableCache.cpp@S@CShadeTableCache@F@HsvShiftTable#*$@S@tagPALETTEENTRY#I#I#I#I#@scale/via:-[0]/*[1]/*[0]/*[0]/CXX_STATIC_CAST_EXPR/-[1]	arithmetic	pixel, row or channel arithmetic
+constants	extent:c:@S@CDirectDrawMgr@FI@m_pad300/via:-[0]	named	gone: the padding is a DDCAPS member
+constants	extent:c:@S@CDirectDrawMgr@FI@m_pad300/via:-[1]	named	gone: the padding is a DDCAPS member

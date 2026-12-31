@@ -459,12 +459,7 @@ inline void CDDrawShadeBlit::CopyRow(u8* dst, u8* src, i32 bytes) {
 }
 
 RVA(0x00149950, 0x3a1)
-void CDDrawShadeBlit::BlitCopyForward(
-    ShadeRect* dst,
-    CDDSurface* surf,
-    ShadeRect* clip,
-    b32 flip
-) {
+void CDDrawShadeBlit::BlitCopyForward(ShadeRect* dst, CDDSurface* surf, ShadeRect* clip, b32 flip) {
     i32 pitch = surf->m_apiDesc.lPitch;
     u8* base = static_cast<u8*>(surf->Lock(NULL));
 
