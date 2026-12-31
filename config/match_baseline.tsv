@@ -39,8 +39,8 @@ animationregistry	14	9
 aniplayer	4	2
 anirecord	10	10
 areamgr	58	55
-attract	17	14
-attractstate	32	32
+attract	17	17
+attractstate	10	10
 basehash	13	13
 baselist	5	5
 battlezdlgcolors	9	9
@@ -54,7 +54,7 @@ battlezunitstep	4	3
 bitarray	3	2
 bitarraystream	2	2
 blowfish	3	1
-bootystateactivate	52	42
+bootystateactivate	71	61
 brickz	3	1
 brickzcellflags	3	1
 brickzload	1	0
@@ -88,7 +88,7 @@ ddsurfacekinds	10	10
 debugtiming	2	2
 deferr	1	1
 deflate	17	17
-demo	8	7
+demo	8	8
 destructbutton	1	1
 dialogs	64	64
 dib	25	22
@@ -166,13 +166,13 @@ gruntwanderstep	1	0
 gruntzapp	16	16
 gruntzcmdmgr	44	44
 gruntzmapmgr	2	2
-gruntzmgr	177	172
+gruntzmgr	185	180
 gruntzmgrcmd	1	0
 gruntzmgrtick	1	1
 gruntzplayer	17	17
 gruntzwnd	32	31
 hazardlogic	40	32
-helpstate	14	14
+helpstate	9	9
 imagepolyclip	8	2
 imageset1	1	0
 imageset2	9	8
@@ -263,7 +263,7 @@ spritereftable	10	10
 startupprompt	1	0
 statedispatch	2	2
 statemgrbz	7	6
-statereleaseresources	1	0
+statereleaseresources	1	1
 statichazard	7	6
 statusbaritem	2	2
 statusbarmgr	124	114
@@ -443,55 +443,33 @@ areamgr	?LoadObjectImageResources@CAreaMgr@@QAEHPAVCGameWorld@@PAVCRezDir@@@Z	10
 areamgr	?LoadObjectResources@CAreaMgr@@QAEHPAVCGameWorld@@PAVCRezDir@@@Z	100.0000	100.0000	5	2b8b13a76697	0x9a4c0	100.0000	
 areamgr	?LoadObjectSoundResources@CAreaMgr@@QAEHPAVCGameWorld@@PAVCRezDir@@@Z	100.0000	99.0805	13	77498900a58a	0x9a910	100.0000	
 areamgr	?Reset@CAreaMgr@@QAEXXZ	100.0000	100.0000	4	a11931734994	0x9a0b0	100.0000	
-attract	?DrawStateText@CState@@UAEHHHPADHH@Z	100.0000	100.0000	8	7972fbc1ccec	0xfa6b0	100.0000	
-attract	?FadeLightToBackBuffer@CState@@QAEHHHHH@Z	99.8148	99.8148	15	73f7253332eb	0xfa550	99.8148	
-attract	?FadeLightToBlack@CState@@QAEHHHHH@Z	100.0000	100.0000	14	2698af2ea9cd	0xfa410	100.0000	
-attract	?FadeSineToBackBuffer@CState@@QAEHHHH@Z	99.0566	99.0566	11	c2214d4d6af4	0xfa790	99.0566	
-attract	?FadeSineToBlack@CState@@QAEHHHH@Z	100.0000	100.0000	11	92010197b439	0xfaa60	100.0000	
-attract	?FadeSineToBuffer@CState@@QAEHHHHH@Z	99.1304	99.1304	11	34286b6845f1	0xfa8f0	99.1304	
-attract	?HeaderRead@CState@@QAEHPAVCFileMemBase@@@Z	100.0000	100.0000	8	d29154a7c50d	0xfb1c0	100.0000	
-attract	?HeaderWrite@CState@@QAEHPAVCFileMemBase@@@Z	100.0000	100.0000	7	81f1cc332a3d	0xfaff0	100.0000	
-attract	?LoadAndPresentTitlePage@CState@@QAEHPBDHHHH@Z	100.0000	100.0000	4	8293548dde2d	0xfa350	100.0000	
-attract	?LoadPreviewImage@CPreviewState@@QAEHPADHHH@Z	100.0000	100.0000	12	e6848df30432	0xfab90	100.0000	
-attract	?LoadTitlePage@CState@@QAEHPBDHHHHH@Z	100.0000	100.0000	9	fc130c4a1886	0xfa1f0	100.0000	
-attract	?OnPaint@CState@@UAEHXZ	100.0000	100.0000	3	a5dbbb843747	0xfac70	100.0000	
-attract	?PresentTitlePage@CState@@QAEHPBDHHHH@Z	100.0000	100.0000	11	f3fa0fc89297	0xfa300	100.0000	
-attract	?RestoreGraphics@CState@@UAEHXZ	100.0000	100.0000	16	58f7dd16d520	0xface0	100.0000	
-attract	?SerializeHeader@CPlay@@QAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	4	c26d73be8dae	0xfafa0	100.0000	
-attract	?ShadeAndPresentScreen@CState@@QAEXH@Z	100.0000	100.0000	10	d50a933d87d6	0xfaec0	100.0000	
-attract	?ShadeBackBuffer@CState@@QAEHH@Z	100.0000	100.0000	11	50e8f2f1fde9	0xfaf50	100.0000	
-attractstate	??1CAttract@@UAE@XZ	100.0000	100.0000	1	b2b974d351ac	0x8cd90	100.0000	
-attractstate	??_GCAttract@@UAEPAXI@Z	100.0000	100.0000	1	cpp:8bef3a64de37	0x8cd60	100.0000	
-attractstate	?CompleteLevel@CState@@UAEHXZ	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c690	100.0000	
-attractstate	?EnterState@CAttract@@UAEHW4GameStateId@@@Z	100.0000	100.0000	20	0573fbe6679d	0x14120	100.0000	
-attractstate	?EnterState@CState@@UAEHW4GameStateId@@@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c510	100.0000	
-attractstate	?GetStateId@CAttract@@UAE?AW4GameStateId@@XZ	100.0000	100.0000	1	cpp:d8875af51935	0x8cd40	100.0000	
-attractstate	?GetStateId@CState@@UAE?AW4GameStateId@@XZ	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c4b0	100.0000	
-attractstate	?IsActive@CState@@UAEHXZ	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c490	100.0000	
-attractstate	?LeaveState@CAttract@@UAEHW4GameStateId@@@Z	100.0000	100.0000	12	3feb5d192c47	0x14340	100.0000	
-attractstate	?LoadGameAssetNamespaces@CAttract@@UAEHPAVCGruntzMgr@@HH@Z	100.0000	100.0000	13	8f31661deb1c	0x13fb0	100.0000	
-attractstate	?OnChar@CState@@UAEHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c550	100.0000	
-attractstate	?OnKeyDown@CAttract@@UAEHHH@Z	100.0000	100.0000	4	612d0e1554a9	0x14720	100.0000	
-attractstate	?OnKeyDown@CState@@UAEHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c570	100.0000	
-attractstate	?OnKeyUp@CState@@UAEHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c590	100.0000	
-attractstate	?OnLButtonDblClk@CState@@UAEHHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c5f0	100.0000	
-attractstate	?OnLButtonDown@CAttract@@UAEHHHH@Z	100.0000	100.0000	4	6f7f1ee43879	0x14770	100.0000	
-attractstate	?OnLButtonDown@CState@@UAEHHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c5b0	100.0000	
-attractstate	?OnLButtonUp@CState@@UAEHHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c5d0	100.0000	
-attractstate	?OnMouseMove@CState@@UAEHHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c670	100.0000	
-attractstate	?OnPaint@CAttract@@UAEHXZ	100.0000	100.0000	11	d5103bddddb8	0x147b0	100.0000	
-attractstate	?OnRButtonDblClk@CState@@UAEHHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c650	100.0000	
-attractstate	?OnRButtonDown@CState@@UAEHHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c610	100.0000	
-attractstate	?OnRButtonUp@CState@@UAEHHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c630	100.0000	
-attractstate	?PauseGame@CState@@UAEHXZ	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c6d0	100.0000	
+attract	?DrawStateText@CState@@UAEHHHPADHH@Z	100.0000	100.0000	9	01698406efd1	0xfa6b0	100.0000	
+attract	?FadeLightToBackBuffer@CState@@QAEHHHHH@Z	100.0000	100.0000	16	f2e59fcf24b2	0xfa550	100.0000	
+attract	?FadeLightToBlack@CState@@QAEHHHHH@Z	100.0000	100.0000	15	9508dfa5831c	0xfa410	100.0000	
+attract	?FadeSineToBackBuffer@CState@@QAEHHHH@Z	100.0000	100.0000	12	1aecac1ae60a	0xfa790	100.0000	
+attract	?FadeSineToBlack@CState@@QAEHHHH@Z	100.0000	100.0000	12	5f7566f33285	0xfaa60	100.0000	
+attract	?FadeSineToBuffer@CState@@QAEHHHHH@Z	100.0000	100.0000	12	773e7234ce74	0xfa8f0	100.0000	
+attract	?HeaderRead@CState@@QAEHPAVCFileMemBase@@@Z	100.0000	100.0000	9	c6cadca035c0	0xfb1c0	100.0000	
+attract	?HeaderWrite@CState@@QAEHPAVCFileMemBase@@@Z	100.0000	100.0000	8	ee7dcfc3a113	0xfaff0	100.0000	
+attract	?LoadAndPresentTitlePage@CState@@QAEHPBDHHHH@Z	100.0000	100.0000	5	1c23801ccf76	0xfa350	100.0000	
+attract	?LoadPreviewImage@CPreviewState@@QAEHPADHHH@Z	100.0000	100.0000	13	df6c97d5ec06	0xfab90	100.0000	
+attract	?LoadTitlePage@CState@@QAEHPBDHHHHH@Z	100.0000	100.0000	10	b54f2e51c52e	0xfa1f0	100.0000	
+attract	?OnPaint@CState@@UAEHXZ	100.0000	100.0000	4	ea78129f8662	0xfac70	100.0000	
+attract	?PresentTitlePage@CState@@QAEHPBDHHHH@Z	100.0000	100.0000	12	e722fa37944f	0xfa300	100.0000	
+attract	?RestoreGraphics@CState@@UAEHXZ	100.0000	100.0000	17	a4d7dc1cb13a	0xface0	100.0000	
+attract	?SerializeHeader@CPlay@@QAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	5	f51345c04103	0xfafa0	100.0000	
+attract	?ShadeAndPresentScreen@CState@@QAEXH@Z	100.0000	100.0000	11	d89529af1354	0xfaec0	100.0000	
+attract	?ShadeBackBuffer@CState@@QAEXH@Z	100.0000	100.0000	12	c3f71ef2dffb	0xfaf50	100.0000	
+attractstate	?EnterState@CAttract@@UAEHW4GameStateId@@@Z	100.0000	100.0000	21	e339607bd2ef	0x14120	100.0000	
+attractstate	?LeaveState@CAttract@@UAEHW4GameStateId@@@Z	100.0000	100.0000	13	e5bdaf43165d	0x14340	100.0000	
+attractstate	?LoadGameAssetNamespaces@CAttract@@UAEHPAVCGruntzMgr@@HH@Z	100.0000	100.0000	14	bfca72988140	0x13fb0	100.0000	
+attractstate	?OnKeyDown@CAttract@@UAEHHH@Z	100.0000	100.0000	5	62135d3b7aef	0x14720	100.0000	
+attractstate	?OnLButtonDown@CAttract@@UAEHHHH@Z	100.0000	100.0000	5	a59b4f7c1128	0x14770	100.0000	
+attractstate	?OnPaint@CAttract@@UAEHXZ	100.0000	100.0000	12	ed61788c89ae	0x147b0	100.0000	
 attractstate	?ReleaseResources@CAttract@@UAEXXZ	100.0000	100.0000	6	cb1b36e24ec7	0x140d0	100.0000	
-attractstate	?Render@CAttract@@UAEHXZ	100.0000	100.0000	21	c6ce39d239bd	0x143e0	100.0000	
-attractstate	?Render@CState@@UAEHXZ	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c4d0	100.0000	
-attractstate	?RestoreDisplay@CAttract@@UAEHXZ	100.0000	100.0000	3	170efb8fb895	0x14630	100.0000	
-attractstate	?RestoreDisplay@CState@@UAEHXZ	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c4f0	100.0000	
-attractstate	?RestoreGraphics@CAttract@@UAEHXZ	100.0000	100.0000	8	e2aac49dfe17	0x14520	100.0000	
-attractstate	?ResumeGame@CState@@UAEHXZ	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c6f0	100.0000	
-attractstate	?UnusedStateAction@CState@@UAEHXZ	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c6b0	100.0000	
+attractstate	?Render@CAttract@@UAEHXZ	100.0000	100.0000	22	caa48b7d1ac3	0x143e0	100.0000	
+attractstate	?RestoreDisplay@CAttract@@UAEHXZ	100.0000	100.0000	4	cf427ac71fa5	0x14630	100.0000	
+attractstate	?RestoreGraphics@CAttract@@UAEHXZ	100.0000	100.0000	9	5ba5c3ac37e4	0x14520	100.0000	
 basehash	??0CBaseHash@@QAE@I@Z	100.0000	100.0000	5	ee9e5fed0aba	0x184960	100.0000	
 basehash	??0CBaseHash@@QAE@XZ	100.0000	100.0000	5	ee9e5fed0aba	0x184950	100.0000	
 basehash	??0CHashBin@CBaseHash@@QAE@XZ	100.0000	100.0000	1	b14bb577fa64	0x184a20	100.0000	
@@ -597,30 +575,45 @@ bootystateactivate	?BuildStatRevealSprites@CBootyState@@QAEHXZ	99.9547	99.9547	2
 bootystateactivate	?BuildWarpLetterRevealAnimation@CBootyState@@QAEHXZ	99.7697	99.7697	21	a856a748b0ed	0x1b450	99.7697	
 bootystateactivate	?BuildWarpStoneGlitterAnimation@CBootyState@@QAEHXZ	100.0000	100.0000	15	ac2fdeb2b766	0x19540	100.0000	
 bootystateactivate	?CheckPerfectBonus@CBootyState@@QAEHXZ	100.0000	100.0000	17	9b394d51137b	0x1c0f0	100.0000	
+bootystateactivate	?CompleteLevel@CState@@UAEHXZ	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c690	100.0000	
 bootystateactivate	?DrawBattleStats@CMultiBootyState@@QAEXXZ	100.0000	100.0000	19	e00fdde4a36c	0x1ed30	100.0000	
 bootystateactivate	?DrawCompletionOverlay@CBootyState@@QAEXXZ	100.0000	100.0000	10	27b5a3dee0e5	0x1c9d0	100.0000	
 bootystateactivate	?EnterState@CBootyState@@UAEHW4GameStateId@@@Z	100.0000	100.0000	17	c36083551730	0x18d30	100.0000	
 bootystateactivate	?EnterState@CMultiBootyState@@UAEHW4GameStateId@@@Z	100.0000	100.0000	17	a26d46a0db5a	0x1e570	100.0000	
+bootystateactivate	?EnterState@CState@@UAEHW4GameStateId@@@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c510	100.0000	
 bootystateactivate	?FormatStatValue@CBootyState@@QAEXPAVCString@@W4BootyStatRow@@@Z	100.0000	100.0000	7	bb845fcce660	0x1af70	100.0000	
 bootystateactivate	?GetName@GruntzPlayer@@QAE?AVCString@@XZ	100.0000	100.0000	1	cpp:08064dd2c3eb	0x1f450	100.0000	
 bootystateactivate	?GetStateId@CBootyState@@UAE?AW4GameStateId@@XZ	100.0000	100.0000	1	cpp:d8875af51935	0x8d3f0	100.0000	
 bootystateactivate	?GetStateId@CMultiBootyState@@UAE?AW4GameStateId@@XZ	100.0000	100.0000	1	cpp:d8875af51935	0x8d4c0	100.0000	
+bootystateactivate	?GetStateId@CState@@UAE?AW4GameStateId@@XZ	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c4b0	100.0000	
 bootystateactivate	?GetWarlordName@CMultiBootyState@@QAE?AVCString@@H@Z	100.0000	100.0000	1	06674543a617	0x1ec20	100.0000	
 bootystateactivate	?GetWinningPlayerIndex@CMultiBootyState@@QAEHXZ	100.0000	100.0000	8	22e55bac172c	0x1ecf0	100.0000	
 bootystateactivate	?HandleContinueInput@CBootyState@@QAEHXZ	98.4743	98.4743	36	cf824c0dbc7e	0x1ce60	98.4743	
 bootystateactivate	?HandleContinueInput@CMultiBootyState@@QAEHXZ	100.0000	100.0000	4	cffd07e0ca25	0x1f8a0	100.0000	
+bootystateactivate	?IsActive@CState@@UAEHXZ	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c490	100.0000	
 bootystateactivate	?LeaveState@CBootyState@@UAEHW4GameStateId@@@Z	100.0000	100.0000	15	6ce977f857dd	0x18e40	100.0000	
 bootystateactivate	?LeaveState@CMultiBootyState@@UAEHW4GameStateId@@@Z	100.0000	100.0000	15	ced8b16420cc	0x1e660	100.0000	
 bootystateactivate	?LoadGameAssetNamespaces@CBootyState@@UAEHPAVCGruntzMgr@@HH@Z	100.0000	100.0000	27	a66b52d2b777	0x18830	100.0000	
 bootystateactivate	?LoadGameAssetNamespaces@CMultiBootyState@@UAEHPAVCGruntzMgr@@HH@Z	92.9792	92.9792	49	eb530f7965bf	0x1d440	92.9792	
+bootystateactivate	?OnChar@CState@@UAEHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c550	100.0000	
 bootystateactivate	?OnKeyDown@CBootyState@@UAEHHH@Z	100.0000	100.0000	2	8914f136bd62	0x1d420	100.0000	
 bootystateactivate	?OnKeyDown@CMultiBootyState@@UAEHHH@Z	100.0000	100.0000	2	cc988350a2bb	0x1f920	100.0000	
+bootystateactivate	?OnKeyDown@CState@@UAEHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c570	100.0000	
+bootystateactivate	?OnKeyUp@CState@@UAEHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c590	100.0000	
+bootystateactivate	?OnLButtonDblClk@CState@@UAEHHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c5f0	100.0000	
 bootystateactivate	?OnLButtonDown@CBootyState@@UAEHHHH@Z	100.0000	100.0000	2	fc6d1ca75421	0x1d3e0	100.0000	
 bootystateactivate	?OnLButtonDown@CMultiBootyState@@UAEHHHH@Z	100.0000	100.0000	2	cbae9841b08e	0x1f8e0	100.0000	
+bootystateactivate	?OnLButtonDown@CState@@UAEHHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c5b0	100.0000	
+bootystateactivate	?OnLButtonUp@CState@@UAEHHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c5d0	100.0000	
+bootystateactivate	?OnMouseMove@CState@@UAEHHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c670	100.0000	
 bootystateactivate	?OnPaint@CBootyState@@UAEHXZ	100.0000	100.0000	1	fcb87c6b7685	0x1ce30	100.0000	
 bootystateactivate	?OnPaint@CMultiBootyState@@UAEHXZ	100.0000	100.0000	1	1b06891ed81c	0x1f870	100.0000	
+bootystateactivate	?OnRButtonDblClk@CState@@UAEHHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c650	100.0000	
 bootystateactivate	?OnRButtonDown@CBootyState@@UAEHHHH@Z	100.0000	100.0000	2	f6c463bdc524	0x1d400	100.0000	
 bootystateactivate	?OnRButtonDown@CMultiBootyState@@UAEHHHH@Z	100.0000	100.0000	2	a99ccf49305b	0x1f900	100.0000	
+bootystateactivate	?OnRButtonDown@CState@@UAEHHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c610	100.0000	
+bootystateactivate	?OnRButtonUp@CState@@UAEHHHH@Z	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c630	100.0000	
+bootystateactivate	?PauseGame@CState@@UAEHXZ	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c6d0	100.0000	
 bootystateactivate	?PickGruntSprintStartPosition@CBootyState@@QAEXW4GruntDirection@@PAH1@Z	100.0000	100.0000	4	2fae9c1ac8a6	0x19cd0	100.0000	
 bootystateactivate	?PlayIfElapsed@SoundCue@@QAEHHHHH@Z	100.0000	100.0000	10	41b6ca0cd250	0x1f940	100.0000	
 bootystateactivate	?RandRange@CGruntzMgr@@QAEHHH@Z	100.0000	100.0000	2	b1e0523c77f1	0x19f50	100.0000	
@@ -628,11 +621,15 @@ bootystateactivate	?ReleaseResources@CBootyState@@UAEXXZ	98.4375	98.4375	6	dc917
 bootystateactivate	?ReleaseResources@CMultiBootyState@@UAEXXZ	100.0000	100.0000	6	f2c9541bee21	0x1e520	100.0000	
 bootystateactivate	?Render@CBootyState@@UAEHXZ	100.0000	100.0000	33	5672449bf454	0x1c210	100.0000	
 bootystateactivate	?Render@CMultiBootyState@@UAEHXZ	100.0000	100.0000	19	630d37180f16	0x1f480	100.0000	
+bootystateactivate	?Render@CState@@UAEHXZ	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c4d0	100.0000	
 bootystateactivate	?RestoreDisplay@CBootyState@@UAEHXZ	100.0000	100.0000	1	8663882ce876	0x1ce10	100.0000	
 bootystateactivate	?RestoreDisplay@CMultiBootyState@@UAEHXZ	100.0000	100.0000	1	95768a0e98a4	0x1f850	100.0000	
+bootystateactivate	?RestoreDisplay@CState@@UAEHXZ	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c4f0	100.0000	
 bootystateactivate	?RestoreGraphics@CBootyState@@UAEHXZ	100.0000	100.0000	15	5b8e0d2c1390	0x1c8a0	100.0000	
 bootystateactivate	?RestoreGraphics@CMultiBootyState@@UAEHXZ	100.0000	100.0000	14	b6f2b0b023af	0x1f6f0	100.0000	
+bootystateactivate	?ResumeGame@CState@@UAEHXZ	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c6f0	100.0000	
 bootystateactivate	?ShowSecretBonusMessage@CBootyState@@QAEHXZ	100.0000	100.0000	13	e79cdb6f1c17	0x18f00	100.0000	
+bootystateactivate	?UnusedStateAction@CState@@UAEHXZ	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c6b0	100.0000	
 bootystateactivate	?UpdateGruntSprintAnimation@CBootyState@@QAEXXZ	94.0341	94.0341	6	ab13d92b2d0b	0x19b90	94.0341	
 bootystateactivate	?UpdateStatRevealAnimation@CBootyState@@QAEHXZ	92.3644	92.3644	24	83299f954224	0x1a700	92.3685	
 bootystateactivate	?UpdateWarpLetterRevealAnimation@CBootyState@@QAEHXZ	98.7295	98.7295	44	3b6f9dd6fc82	0x1b690	98.7295	
@@ -789,24 +786,24 @@ creditsstate	??1CRgn@@UAE@XZ	100.0000	100.0000	1	cpp:752db8b0aca8	0x8c400	100.00
 creditsstate	??_G?$CArray@PAUPLAYLISTINFOSTRUCT@@PAU1@@@UAEPAXI@Z	100.0000	100.0000	1	cpp:bfc207d045a5	0x3a1a0	100.0000	
 creditsstate	??_GCCreditsState@@UAEPAXI@Z	100.0000	100.0000	1	cpp:752db8b0aca8	0x8d5b0	100.0000	
 creditsstate	?CopyFrom@CRenderBuffer@@QAEXPAV1@@Z	100.0000	100.0000	3	06941fd31e53	0x3a1d0	100.0000	
-creditsstate	?DrawScrollingCredits@CCreditsState@@QAEHXZ	97.5411	97.5411	11	bcd6d23491ab	0x396f0	97.5411	
-creditsstate	?EnterState@CCreditsState@@UAEHW4GameStateId@@@Z	100.0000	100.0000	3	65b5b13ffe2a	0x39120	100.0000	
-creditsstate	?FinishState@CCreditsState@@QAEHXZ	100.0000	100.0000	2	f2e26d7c7b28	0x39c40	100.0000	
-creditsstate	?FlashColor@CCreditsState@@QAEHXZ	100.0000	100.0000	3	108fcfa6548a	0x39d00	100.0000	
+creditsstate	?DrawScrollingCredits@CCreditsState@@QAEHXZ	97.5411	97.5411	12	ee154832dc8e	0x396f0	97.5411	
+creditsstate	?EnterState@CCreditsState@@UAEHW4GameStateId@@@Z	100.0000	100.0000	4	2930fb74ca48	0x39120	100.0000	
+creditsstate	?FinishState@CCreditsState@@QAEHXZ	100.0000	100.0000	3	ac0f99bdff8d	0x39c40	100.0000	
+creditsstate	?FlashColor@CCreditsState@@QAEHXZ	100.0000	100.0000	4	edb7cc2555e1	0x39d00	100.0000	
 creditsstate	?GetStateId@CCreditsState@@UAE?AW4GameStateId@@XZ	100.0000	100.0000	1	cpp:d8875af51935	0x8d590	100.0000	
-creditsstate	?InitAttractTitle@CCreditsState@@QAEHXZ	100.0000	100.0000	14	f068063a8dd6	0x39570	100.0000	
-creditsstate	?LeaveState@CCreditsState@@UAEHW4GameStateId@@@Z	100.0000	100.0000	9	1218ec86b08c	0x39160	100.0000	
-creditsstate	?LoadCreditzAssets@CCreditsState@@QAEXXZ	100.0000	100.0000	9	7d4cb33e69b2	0x39dc0	100.0000	
-creditsstate	?LoadGameAssetNamespaces@CCreditsState@@UAEHPAVCGruntzMgr@@HH@Z	100.0000	100.0000	14	2c406585ceb7	0x38d20	100.0000	
-creditsstate	?OnKeyDown@CCreditsState@@UAEHHH@Z	100.0000	100.0000	4	6934e2d84a64	0x39440	100.0000	
-creditsstate	?OnLButtonDown@CCreditsState@@UAEHHHH@Z	100.0000	100.0000	4	4da5ea58896a	0x394b0	100.0000	
-creditsstate	?ReleaseResources@CCreditsState@@UAEXXZ	100.0000	100.0000	7	f571ea7afb6a	0x38f00	100.0000	
-creditsstate	?Render@CCreditsState@@UAEHXZ	100.0000	100.0000	26	048233e60ae2	0x391d0	100.0000	
-creditsstate	?RestoreDisplay@CCreditsState@@UAEHXZ	100.0000	100.0000	2	64fbd566db5f	0x39400	100.0000	
-creditsstate	?RestoreGraphics@CCreditsState@@UAEHXZ	100.0000	100.0000	6	53ad6279e790	0x393b0	100.0000	
+creditsstate	?InitAttractTitle@CCreditsState@@QAEHXZ	100.0000	100.0000	15	103ce685e7fc	0x39570	100.0000	
+creditsstate	?LeaveState@CCreditsState@@UAEHW4GameStateId@@@Z	100.0000	100.0000	10	01502ce351a0	0x39160	100.0000	
+creditsstate	?LoadCreditzAssets@CCreditsState@@QAEXXZ	100.0000	100.0000	10	8cf3e3d2d78e	0x39dc0	100.0000	
+creditsstate	?LoadGameAssetNamespaces@CCreditsState@@UAEHPAVCGruntzMgr@@HH@Z	100.0000	100.0000	15	048a9518c85b	0x38d20	100.0000	
+creditsstate	?OnKeyDown@CCreditsState@@UAEHHH@Z	100.0000	100.0000	5	ef75bcc1b92a	0x39440	100.0000	
+creditsstate	?OnLButtonDown@CCreditsState@@UAEHHHH@Z	100.0000	100.0000	5	807fa90aee0e	0x394b0	100.0000	
+creditsstate	?ReleaseResources@CCreditsState@@UAEXXZ	100.0000	100.0000	8	3e1528b296d5	0x38f00	100.0000	
+creditsstate	?Render@CCreditsState@@UAEHXZ	100.0000	100.0000	27	4c7311f8a6ae	0x391d0	100.0000	
+creditsstate	?RestoreDisplay@CCreditsState@@UAEHXZ	100.0000	100.0000	3	8391f5201466	0x39400	100.0000	
+creditsstate	?RestoreGraphics@CCreditsState@@UAEHXZ	100.0000	100.0000	7	fa7cd214dcb9	0x393b0	100.0000	
 creditsstate	?Serialize@?$CArray@PAUPLAYLISTINFOSTRUCT@@PAU1@@@UAEXAAVCArchive@@@Z	100.0000	100.0000	1	cpp:d628819a671d	0x39fa0	100.0000	
-creditsstate	?SetupTitle@CCreditsState@@QAEHXZ	99.8254	99.8254	12	bfebf29929a5	0x39a60	99.8254	
-creditsstate	?StepVideo@CCreditsState@@QAEHXZ	100.0000	100.0000	12	a4f496d5721d	0x39c60	100.0000	
+creditsstate	?SetupTitle@CCreditsState@@QAEHXZ	99.8254	99.8254	13	7b6c780c1e5a	0x39a60	99.8254	
+creditsstate	?StepVideo@CCreditsState@@QAEHXZ	100.0000	100.0000	13	d5d4a3c844be	0x39c60	100.0000	
 cremusnode	??0CRenderState@@QAE@XZ	100.0000	100.0000	2	ad3553739601	0x1549d0	100.0000	
 cremusnode	??1CRenderState@@UAE@XZ	100.0000	100.0000	1	cpp:e7b04c8f265f	0x154a50	100.0000	
 cremusnode	??_GCRenderState@@UAEPAXI@Z	100.0000	100.0000	1	cpp:7080d67c2b03	0x154a30	100.0000	
@@ -1221,14 +1218,14 @@ deflate	_lm_init	100.0000	100.0000	1	92f427e44f84	0x186a50	100.0000
 deflate	_longest_match	100.0000	100.0000	1	18824b519e86	0x187000	100.0000	
 deflate	_putShortMSB	100.0000	100.0000	1	6f59b6af4108	0x1868e0	100.0000	
 deflate	_read_buf	100.0000	100.0000	1	b66aa815658a	0x186d30	100.0000	
-demo	?CompleteLevel@CDemo@@UAEHXZ	100.0000	100.0000	3	048b2198d6e0	0x3c030	100.0000	
-demo	?DispatchDemoMoverLogic@@YAHPAUCGameObject@@@Z	97.2071	97.2071	15	7f3d8daa2773	0x3c300	97.2071	
-demo	?DispatchDemoSignLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	2	6aab711e7b6a	0x3c500	100.0000	
-demo	?LoadGameAssetNamespaces@CDemo@@UAEHPAVCGruntzMgr@@HH@Z	100.0000	100.0000	3	bec0fbf37f36	0x3bfa0	100.0000	
-demo	?LoadLevelWorld@CDemo@@UAEHH@Z	100.0000	100.0000	6	e15b446b786b	0x3c0e0	100.0000	
+demo	?CompleteLevel@CDemo@@UAEHXZ	100.0000	100.0000	4	598c25cd64e9	0x3c030	100.0000	
+demo	?DispatchDemoMoverLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	16	824aff2c95df	0x3c300	100.0000	
+demo	?DispatchDemoSignLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	3	f095f3d0d7b7	0x3c500	100.0000	
+demo	?LoadGameAssetNamespaces@CDemo@@UAEHPAVCGruntzMgr@@HH@Z	100.0000	100.0000	4	8c471f526368	0x3bfa0	100.0000	
+demo	?LoadLevelWorld@CDemo@@UAEHH@Z	100.0000	100.0000	7	cc0d0a00dd0a	0x3c0e0	100.0000	
 demo	?ReleaseResources@CDemo@@UAEXXZ	100.0000	100.0000	1	e9b8c563f6a1	0x3c010	100.0000	
-demo	?Render@CDemo@@UAEHXZ	100.0000	100.0000	9	46f6c9a4fd53	0x3c220	100.0000	
-demo	?SetupDemoActors@CDemoSetup@@QAEHXZ	100.0000	100.0000	4	dfc0474270ca	0x3c070	100.0000	
+demo	?Render@CDemo@@UAEHXZ	100.0000	100.0000	10	d5d12cc944df	0x3c220	100.0000	
+demo	?SetupDemoActors@CDemo@@QAEHXZ	100.0000	100.0000	5	16b4c2bb3115	0x3c070	100.0000	
 destructbutton	?StartDestructWarning@CStatusBarMgr@@QAEXH@Z	100.0000	100.0000	12	12061580d219	0x10bc30	100.0000	
 dialogs	??0CBattlezDlg@@QAE@PAVCGruntzMgr@@PAVCWnd@@@Z	100.0000	100.0000	3	90915ad713a1	0x14b30	100.0000	
 dialogs	??1CBattlezDlg@@UAE@XZ	100.0000	100.0000	1	cpp:7bf06e010bf3	0x14c90	100.0000	
@@ -2362,13 +2359,16 @@ gruntzmgr	??0CFecFile@@QAE@XZ	100.0000	100.0000	3	53601d664e16	0x8fea0	100.0000
 gruntzmgr	??0CGruntzMgr@@QAE@XZ	100.0000	100.0000	13	63d19bb9a6e5	0x83030	100.0000	
 gruntzmgr	??0CPlay@@QAE@XZ	100.0000	100.0000	1	cpp:d8875af51935	0x8c9d0	100.0000	
 gruntzmgr	??0CState@@QAE@XZ	100.0000	100.0000	1	cpp:d8875af51935	0x8c750	100.0000	
+gruntzmgr	??1CAttract@@UAE@XZ	100.0000	100.0000	1	b2b974d351ac	0x8cd90	100.0000	
 gruntzmgr	??1CDemo@@UAE@XZ	100.0000	100.0000	1	79f65ca15f7d	0x8d0d0	100.0000	
 gruntzmgr	??1CGameMgr@@UAE@XZ	100.0000	100.0000	1	cpp:d8875af51935	0x85540	100.0000	
 gruntzmgr	??1CGruntzCmdMgr@@QAE@XZ	100.0000	100.0000	1	e2bc73efff6f	0x85bd0	100.0000	
 gruntzmgr	??1CGruntzMapMgr@@QAE@XZ	100.0000	100.0000	4	2fe662177fee	0x85d10	100.0000	
 gruntzmgr	??1CGruntzMgr@@UAE@XZ	100.0000	100.0000	1	6fe018a5c052	0x83360	100.0000	
+gruntzmgr	??1CHelpState@@UAE@XZ	100.0000	100.0000	1	b63e248c85f6	0x8cf30	100.0000	
 gruntzmgr	??1CPlay@@UAE@XZ	100.0000	100.0000	1	cpp:d8875af51935	0x8c830	100.0000	
 gruntzmgr	??1CSaveGame@@QAE@XZ	100.0000	100.0000	1	cpp:d8875af51935	0x85b50	100.0000	
+gruntzmgr	??1CSplashState@@UAE@XZ	100.0000	100.0000	1	922ae3985212	0x8d000	100.0000	
 gruntzmgr	??1CState@@UAE@XZ	100.0000	100.0000	1	cpp:d8875af51935	0x8c470	100.0000	
 gruntzmgr	??1CTriggerMgr@@QAE@XZ	100.0000	100.0000	1	88db8e45269b	0x85c50	100.0000	
 gruntzmgr	??1CWorldSoundSet@@QAE@XZ	100.0000	100.0000	1	cpp:d8875af51935	0x85ed0	100.0000	
@@ -2376,6 +2376,7 @@ gruntzmgr	??1DirectInputMgr2@@QAE@XZ	100.0000	100.0000	1	cpp:d8875af51935	0x85fc
 gruntzmgr	??1GruntzPlayer@@QAE@XZ	100.0000	100.0000	1	24d7724a1457	0x83260	100.0000	
 gruntzmgr	??1MidiManager@@QAE@XZ	100.0000	100.0000	1	5908287bead9	0x86040	100.0000	
 gruntzmgr	??1PlayerLatency@@QAE@XZ	100.0000	100.0000	1	cpp:8e5f144eebf9	0x832e0	100.0000	
+gruntzmgr	??_GCAttract@@UAEPAXI@Z	100.0000	100.0000	1	cpp:8bef3a64de37	0x8cd60	100.0000	
 gruntzmgr	??_GCDemo@@UAEPAXI@Z	100.0000	100.0000	1	cpp:d8875af51935	0x8d0a0	100.0000	
 gruntzmgr	??_GCGameMgr@@UAEPAXI@Z	100.0000	100.0000	1	cpp:d8875af51935	0x855a0	100.0000	
 gruntzmgr	??_GCGruntzMgr@@UAEPAXI@Z	100.0000	100.0000	1	cpp:d8875af51935	0x83330	100.0000	
@@ -2428,9 +2429,13 @@ gruntzmgr	?GetNetworkCommandTick@CMulti@@UAEHXZ	100.0000	100.0000	4	1fe304614b2c
 gruntzmgr	?GetNetworkCommandTick@CPlay@@UAEHXZ	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c950	100.0000	
 gruntzmgr	?GetRect@CGruntzMgr@@QAEPAUtagRECT@@PAU2@@Z	100.0000	100.0000	5	6b72fc86515f	0x8e3a0	100.0000	
 gruntzmgr	?GetRezPath@CGruntzMgr@@QAE?AVCString@@XZ	100.0000	100.0000	1	6c4e5160b9ee	0x85500	100.0000	
+gruntzmgr	?GetStateId@CAttract@@UAE?AW4GameStateId@@XZ	100.0000	100.0000	1	cpp:d8875af51935	0x8cd40	100.0000	
+gruntzmgr	?GetStateId@CDemo@@UAE?AW4GameStateId@@XZ	100.0000	100.0000	2	b76c5bef5e27	0x8d080	100.0000	
+gruntzmgr	?GetStateId@CHelpState@@UAE?AW4GameStateId@@XZ	100.0000	100.0000	2	b10ce93ce6c8	0x8cee0	100.0000	
 gruntzmgr	?GetStateId@CMenuState@@UAE?AW4GameStateId@@XZ	100.0000	100.0000	1	cpp:84d1bc2f78e0	0x8ce10	100.0000	
 gruntzmgr	?GetStateId@CMulti@@UAE?AW4GameStateId@@XZ	100.0000	100.0000	2	f241c8de111c	0x8d1e0	100.0000	
 gruntzmgr	?GetStateId@CPlay@@UAE?AW4GameStateId@@XZ	100.0000	100.0000	1	cpp:a91121d9b9bb	0x8c910	100.0000	
+gruntzmgr	?GetStateId@CSplashState@@UAE?AW4GameStateId@@XZ	100.0000	100.0000	2	013306e20c47	0x8cfb0	100.0000	
 gruntzmgr	?GetWorldFileName@CGruntzMgr@@QAE?AVCString@@XZ	100.0000	100.0000	1	cpp:3d20567b1b9e	0x928c0	100.0000	
 gruntzmgr	?GoToNextLevel@CGruntzMgr@@QAEHXZ	100.0000	100.0000	3	8677317efe7f	0x8d850	100.0000	
 gruntzmgr	?GoToPrevLevel@CGruntzMgr@@QAEHXZ	100.0000	100.0000	3	f197df12858a	0x8d910	100.0000	
@@ -2504,7 +2509,7 @@ gruntzmgr	?SaveState@CGruntzMgr@@QAEHPAVCFileMemBase@@@Z	100.0000	100.0000	7	e15
 gruntzmgr	?ScanObjectsInRadius@CGruntzMgr@@QAEHHHHHP6AHPAUCGameObject@@H@ZH@Z	100.0000	100.0000	7	1c15e1647b2d	0x92180	100.0000	
 gruntzmgr	?ScanObjectsInRect@CGruntzMgr@@QAEHHHPAUtagRECT@@HP6AHPAUCGameObject@@H@ZH@Z	100.0000	100.0000	6	72c8f2adb7b2	0x92250	100.0000	
 gruntzmgr	?SerializeGameState@CGruntzMgr@@QAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	8	39669f8c96af	0x93460	100.0000	
-gruntzmgr	?SetAssetRoot@CGruntzMgr@@QAEHPAD@Z	100.0000	100.0000	2	8ad8fe2489f7	0x92060	100.0000	
+gruntzmgr	?SetAssetRoot@CGruntzMgr@@QAEHPAD@Z	100.0000	100.0000	3	147a40730723	0x92060	100.0000	
 gruntzmgr	?SetGameClock@CGruntzMgr@@QAEXHHH@Z	100.0000	100.0000	3	9c38eeec671a	0x8f7b0	100.0000	
 gruntzmgr	?SetGruntColor@CGruntzMgr@@QAEHPAVCImageSet@@PBDH@Z	100.0000	100.0000	9	55594e44d972	0x910d0	100.0000	
 gruntzmgr	?SetInactivePlayerName@CGruntzMgr@@QAEHHHHHHABVCString@@H@Z	100.0000	100.0000	4	889fa0ca3f69	0x92d50	100.0000	
@@ -2625,20 +2630,15 @@ hazardlogic	?UpdateMovement@CPathHazard@@UAEHXZ	100.0000	100.0000	24	843acaafce6
 hazardlogic	?UpdateMovement@CRainCloud@@UAEHXZ	100.0000	100.0000	10	a6bfc776b2bc	0xb4350	100.0000	
 hazardlogic	?UpdateMovement@CUFO@@UAEHXZ	100.0000	100.0000	2	9e7a7cf6f8f8	0xb4330	100.0000	
 hazardlogic	?UpdateWaypointPause@CPathHazard@@UAEHXZ	100.0000	100.0000	27	5ddea349d514	0xb43f0	100.0000	
-helpstate	??1CHelpState@@UAE@XZ	100.0000	100.0000	1	b63e248c85f6	0x8cf30	100.0000	
-helpstate	??1CSplashState@@UAE@XZ	100.0000	100.0000	1	922ae3985212	0x8d000	100.0000	
-helpstate	?EnterState@CHelpState@@UAEHW4GameStateId@@@Z	100.0000	100.0000	8	03b52ef8a309	0x95140	100.0000	
-helpstate	?GetStateId@CDemo@@UAE?AW4GameStateId@@XZ	100.0000	100.0000	2	b76c5bef5e27	0x8d080	100.0000	
-helpstate	?GetStateId@CHelpState@@UAE?AW4GameStateId@@XZ	100.0000	100.0000	2	b10ce93ce6c8	0x8cee0	100.0000	
-helpstate	?GetStateId@CSplashState@@UAE?AW4GameStateId@@XZ	100.0000	100.0000	2	013306e20c47	0x8cfb0	100.0000	
-helpstate	?LeaveState@CHelpState@@UAEHW4GameStateId@@@Z	100.0000	100.0000	2	e8f680503dcd	0x951d0	100.0000	
-helpstate	?LoadGameAssetNamespaces@CHelpState@@UAEHPAVCGruntzMgr@@HH@Z	100.0000	100.0000	9	0f3d48fc4772	0x95090	100.0000	
-helpstate	?OnKeyDown@CHelpState@@UAEHHH@Z	100.0000	100.0000	3	1545fbb4b4d7	0x953f0	100.0000	
-helpstate	?OnLButtonDown@CHelpState@@UAEHHHH@Z	100.0000	100.0000	3	5c743edcc6c8	0x95440	100.0000	
+helpstate	?EnterState@CHelpState@@UAEHW4GameStateId@@@Z	100.0000	100.0000	9	08b5f1c4ec77	0x95140	100.0000	
+helpstate	?LeaveState@CHelpState@@UAEHW4GameStateId@@@Z	100.0000	100.0000	3	7bf59d1ba1d1	0x951d0	100.0000	
+helpstate	?LoadGameAssetNamespaces@CHelpState@@UAEHPAVCGruntzMgr@@HH@Z	100.0000	100.0000	10	bb7c08ea0215	0x95090	100.0000	
+helpstate	?OnKeyDown@CHelpState@@UAEHHH@Z	100.0000	100.0000	4	d5611702b180	0x953f0	100.0000	
+helpstate	?OnLButtonDown@CHelpState@@UAEHHHH@Z	100.0000	100.0000	4	4294f9b7dfc5	0x95440	100.0000	
 helpstate	?ReleaseResources@CHelpState@@UAEXXZ	100.0000	100.0000	1	f85bd4a65d97	0x95120	100.0000	
-helpstate	?Render@CHelpState@@UAEHXZ	100.0000	100.0000	21	1985c9adc369	0x951f0	100.0000	
-helpstate	?RestoreDisplay@CHelpState@@UAEHXZ	100.0000	100.0000	3	5d6d394618cb	0x953a0	100.0000	
-helpstate	?RestoreGraphics@CHelpState@@UAEHXZ	100.0000	100.0000	7	422be8f65c15	0x95320	100.0000	
+helpstate	?Render@CHelpState@@UAEHXZ	100.0000	100.0000	22	0939dafdb080	0x951f0	100.0000	
+helpstate	?RestoreDisplay@CHelpState@@UAEHXZ	100.0000	100.0000	4	2b31df2b0e60	0x953a0	100.0000	
+helpstate	?RestoreGraphics@CHelpState@@UAEHXZ	100.0000	100.0000	8	004a006cdbc5	0x95320	100.0000	
 imagepolyclip	?FillPolygon@@YAHPAUClipVtx@@HPAVCDDSurface@@F@Z	97.9091	97.9091	11	b818c7af5a6c	0x146fe0	97.9091	
 imagepolyclip	?ImagePolyClipRect@@YAHPAUClipVtx@@HHHHH@Z	100.0000	100.0000	4	eda648012bf1	0x1461b0	100.0000	
 imagepolyclip	?ImageRotateBlit@@YAXHHPAHPAVCDDSurface@@1MMHH@Z	79.4671	79.4671	4	b9d5b85e1f17	0x145f60	79.4671	
@@ -2837,7 +2837,7 @@ loadgamemenu	?FillGameInfoDialog@@YAXPAUHWND__@@PAVCSaveGame@@@Z	100.0000	100.00
 loadgamemenu	?GruntzLoadGameDlgProc@@YGHPAUHWND__@@IIJ@Z	100.0000	100.0000	5	8f98ad7c00ee	0x9dff0	100.0000	
 loadgamemenu	?LabelGameInfoSlot@@YAXPAUHWND__@@PAUSaveSlot@@HHHH@Z	100.0000	100.0000	3	450143936f35	0x9e2d0	100.0000	
 loadgamemenu	?LoadGameCommand@@YAHPAUHWND__@@HPAVCSaveGame@@@Z	99.6637	99.6637	15	8b7fc9502a6e	0x9e390	99.6637	
-mainmenubuilder	?BuildMainMenuTree@@YAHPAVCMenuTree@@H@Z	100.0000	100.0000	12	8cf4059051b1	0xa11d0	100.0000	
+mainmenubuilder	?BuildMainMenuTree@@YAHPAVCMenuTree@@H@Z	100.0000	100.0000	13	2965d050f09e	0xa11d0	100.0000	
 mainmenubuilder	?SetMenuTextRect@@YAXXZ	100.0000	100.0000	1	f58ff91e1747	0xa1190	100.0000	absent
 maplogic	?SerializeScrollState@@YAHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	5	d7b8dba18d3b	0xec230	100.0000	
 mapmgr	??0CBrickzCellNodePool@@QAE@XZ	100.0000	100.0000	3	62ef4ee627c9	0x9e820	100.0000	
@@ -3992,15 +3992,15 @@ soundfontpath	?SoundFontDeviceReady@@YAHXZ	100.0000	100.0000	1	5ae36edefe5e	0xf8
 sparam	?Sparam_Add@@YAHPADPBD1@Z	100.0000	100.0000	3	866b58e2eac4	0xf9280	100.0000	
 sparam	?Sparam_Add@@YAHPADPBDH@Z	100.0000	100.0000	6	866b58e2eac4	0xf93b0	100.0000	
 sparam	?Sparam_Get@@YAHPADPBD1@Z	100.0000	100.0000	25	8d1ce5154a8d	0xf9160	100.0000	
-splashstate	?EnterState@CSplashState@@UAEHW4GameStateId@@@Z	100.0000	100.0000	3	f0e442c6f3df	0xf9880	100.0000	
-splashstate	?LeaveState@CSplashState@@UAEHW4GameStateId@@@Z	100.0000	100.0000	4	a9f834000bdb	0xf98f0	100.0000	
-splashstate	?LoadGameAssetNamespaces@CSplashState@@UAEHPAVCGruntzMgr@@HH@Z	100.0000	100.0000	12	bfdebfd678a0	0xf9780	100.0000	
-splashstate	?OnKeyDown@CSplashState@@UAEHHH@Z	100.0000	100.0000	3	4f8f34dba4c5	0xf9b40	100.0000	
-splashstate	?OnLButtonDown@CSplashState@@UAEHHHH@Z	100.0000	100.0000	3	64ebc8ee22cf	0xf9b90	100.0000	
+splashstate	?EnterState@CSplashState@@UAEHW4GameStateId@@@Z	100.0000	100.0000	4	2238aeb1615d	0xf9880	100.0000	
+splashstate	?LeaveState@CSplashState@@UAEHW4GameStateId@@@Z	100.0000	100.0000	5	d3820fbdddc8	0xf98f0	100.0000	
+splashstate	?LoadGameAssetNamespaces@CSplashState@@UAEHPAVCGruntzMgr@@HH@Z	100.0000	100.0000	13	9fa5364f803d	0xf9780	100.0000	
+splashstate	?OnKeyDown@CSplashState@@UAEHHH@Z	100.0000	100.0000	4	e7c820b5fb2c	0xf9b40	100.0000	
+splashstate	?OnLButtonDown@CSplashState@@UAEHHHH@Z	100.0000	100.0000	4	98686427664a	0xf9b90	100.0000	
 splashstate	?ReleaseResources@CSplashState@@UAEXXZ	100.0000	100.0000	5	3a5af529ccd8	0xf9840	100.0000	
-splashstate	?Render@CSplashState@@UAEHXZ	100.0000	100.0000	20	e4a76ae4c6f6	0xf9920	100.0000	
-splashstate	?RestoreDisplay@CSplashState@@UAEHXZ	100.0000	100.0000	4	1b46b80a1b75	0xf9af0	100.0000	
-splashstate	?RestoreGraphics@CSplashState@@UAEHXZ	100.0000	100.0000	8	fa7eed7a3ecd	0xf9a80	100.0000	
+splashstate	?Render@CSplashState@@UAEHXZ	100.0000	100.0000	21	7fbd6512560d	0xf9920	100.0000	
+splashstate	?RestoreDisplay@CSplashState@@UAEHXZ	100.0000	100.0000	5	02b90fb87b46	0xf9af0	100.0000	
+splashstate	?RestoreGraphics@CSplashState@@UAEHXZ	100.0000	100.0000	9	5c19d155d9e8	0xf9a80	100.0000	
 spriteloaders	??0CLevelTimer@@QAE@XZ	100.0000	100.0000	7	f4859ebedc88	0x9bab0	100.0000	
 spriteloaders	?AddTime@CLevelTimer@@QAEXHH@Z	100.0000	100.0000	6	b44593f62198	0x9c0e0	100.0000	
 spriteloaders	?Draw@CLevelTimer@@QAEHPAVCRenderBuffer@@H@Z	100.0000	100.0000	6	8e3328e57d63	0x9bfa0	100.0000	
@@ -4032,7 +4032,7 @@ statemgrbz	?ResetInputState@CInputState@@QAEHXZ	100.0000	100.0000	6	147e8a9820cf
 statemgrbz	?SelectDevices@CInputState@@QAEHPAVDirectInputMgr2@@W4InputDeviceSel@@@Z	100.0000	100.0000	6	e766fdcbaf28	0x383b0	100.0000	
 statemgrbz	?SetDirectionBits@CInputState@@QAEHH@Z	100.0000	100.0000	3	78427554f3e2	0x38770	100.0000	
 statemgrbz	?Update@CInputState@@QAEHXZ	91.6326	91.6326	6	1131aa50b9e6	0x385e0	91.6326	
-statereleaseresources	?ReleaseResources@CState@@UAEXXZ	94.5238	94.5238	8	3001e11325e1	0xfa150	94.5238	
+statereleaseresources	?ReleaseResources@CState@@UAEXXZ	100.0000	100.0000	9	973b3322ce7a	0xfa150	100.0000	
 statichazard	??0CStaticHazard@@QAE@PAUCGameObject@@@Z	95.2512	95.2512	26	93e9b6f5262b	0xfb7a0	95.2512	
 statichazard	?DispatchStaticHazardLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	5	54a53c64e0c3	0xfb660	100.0000	
 statichazard	?FireActivation@CStaticHazard@@UAEXH@Z	100.0000	100.0000	3	64a3dc387b9c	0xfbbf0	100.0000	

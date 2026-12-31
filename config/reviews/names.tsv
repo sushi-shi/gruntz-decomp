@@ -280,8 +280,8 @@ method:CDDSurface::Blit824	method	CDDSurface::Blit824	include/DDrawMgr/DDSurface
 method:CDDSurface::BlitDirect	method	CDDSurface::BlitDirect	include/DDrawMgr/DDSurface.h	4	ours			d9f0ac47f317	pending	
 method:CDDSurface::BlitIntoDesc	method	CDDSurface::BlitIntoDesc	include/DDrawMgr/DDSurface.h	2	ours			d9f0ac47f317	pending	
 method:CDDSurface::BlitSurf	method	CDDSurface::BlitSurf	include/DDrawMgr/DDSurface.h	4	ours			d9f0ac47f317	pending	
-method:CDDSurface::Blt	method	CDDSurface::Blt	include/DDrawMgr/DDSurface.h	7	ours			d9f0ac47f317	pending	
-method:CDDSurface::BltEx	method	CDDSurface::BltEx	include/DDrawMgr/DDSurface.h	19	ours			d9f0ac47f317	pending	
+method:CDDSurface::Blt	method	CDDSurface::Blt	include/DDrawMgr/DDSurface.h	5	ours			d9f0ac47f317	pending	
+method:CDDSurface::BltEx	method	CDDSurface::BltEx	include/DDrawMgr/DDSurface.h	20	ours			d9f0ac47f317	pending	
 method:CDDSurface::BltFast	method	CDDSurface::BltFast	include/DDrawMgr/DDSurface.h	20	ours			d9f0ac47f317	pending	
 method:CDDSurface::Clear	method	CDDSurface::Clear	include/DDrawMgr/DDSurface.h	3	ours			d9f0ac47f317	pending	
 method:CDDSurface::CreateFromBmpData	method	CDDSurface::CreateFromBmpData	include/DDrawMgr/DDSurface.h	2	ours			d9f0ac47f317	pending	
@@ -543,8 +543,8 @@ file:DDrawSubMgr.h	file	DDrawSubMgr.h	include/DDrawMgr/DDrawSubMgr.h	3	ours			5c
 global:g_volumePercentUnitScale	global	g_volumePercentUnitScale	include/DDrawMgr/DDrawSubMgr.h	1	ours			80ceb4c81eb7	pending	
 file:DDrawSubMgrPages.h	file	DDrawSubMgrPages.h	include/DDrawMgr/DDrawSubMgrPages.h	49	ours			64b6f1268ece	pending	
 class:CDDrawFrontSurface	class	CDDrawFrontSurface	include/DDrawMgr/DDrawSubMgrPages.h	15	ours			976ad345e945	pending	
-class:CDisplayBuffers	class	CDisplayBuffers	include/DDrawMgr/DDrawSubMgrPages.h	38	ours			976ad345e945	pending	
-class:CRenderSurface	class	CRenderSurface	include/DDrawMgr/DDrawSubMgrPages.h	29	ours			976ad345e945	pending	
+class:CDisplayBuffers	class	CDisplayBuffers	include/DDrawMgr/DDrawSubMgrPages.h	34	ours			976ad345e945	pending	
+class:CRenderSurface	class	CRenderSurface	include/DDrawMgr/DDrawSubMgrPages.h	30	ours			976ad345e945	pending	
 enum:CRenderSurface::InlineCtorTag	enum	CRenderSurface::InlineCtorTag	include/DDrawMgr/DDrawSubMgrPages.h	1	ours			9123f14ad501	pending	
 enum:DDrawPageKind	enum	DDrawPageKind	include/DDrawMgr/DDrawSubMgrPages.h	7	ours			9123f14ad501	pending	
 enumerator:CRenderSurface::InlineCtorTag::INLINE_CTOR	enumerator	CRenderSurface::InlineCtorTag::INLINE_CTOR	include/DDrawMgr/DDrawSubMgrPages.h	1	ours			a664223f16b7	pending	
@@ -588,7 +588,7 @@ method:CDisplayBuffers::UnloadOverlay	method	CDisplayBuffers::UnloadOverlay	incl
 method:CRenderSurface::BlitDirtyRect	method	CRenderSurface::BlitDirtyRect	include/DDrawMgr/DDrawSubMgrPages.h	10	ours			1de658061dda	pending	
 method:CRenderSurface::GetClassId	method	CRenderSurface::GetClassId	include/DDrawMgr/DDrawSubMgrPages.h	0	ours			1de658061dda	pending	
 method:CRenderSurface::GetHeight	method	CRenderSurface::GetHeight	include/DDrawMgr/DDrawSubMgrPages.h	15	ours			1de658061dda	pending	
-method:CRenderSurface::GetSurface	method	CRenderSurface::GetSurface	include/DDrawMgr/DDrawSubMgrPages.h	120	ours			1de658061dda	pending	
+method:CRenderSurface::GetSurface	method	CRenderSurface::GetSurface	include/DDrawMgr/DDrawSubMgrPages.h	119	ours			1de658061dda	pending	
 method:CRenderSurface::GetWidth	method	CRenderSurface::GetWidth	include/DDrawMgr/DDrawSubMgrPages.h	17	ours			1de658061dda	pending	
 method:CRenderSurface::IsLoaded	method	CRenderSurface::IsLoaded	include/DDrawMgr/DDrawSubMgrPages.h	0	ours			1de658061dda	pending	
 method:CRenderSurface::RestoreIfLost	method	CRenderSurface::RestoreIfLost	include/DDrawMgr/DDrawSubMgrPages.h	1	ours			1de658061dda	pending	
@@ -598,7 +598,7 @@ method:CRenderSurface::Unload	method	CRenderSurface::Unload	include/DDrawMgr/DDr
 file:DDrawSubMgrPagesInline.h	file	DDrawSubMgrPagesInline.h	include/DDrawMgr/DDrawSubMgrPagesInline.h	2	ours			d4017813e9b9	pending	
 function:FlipFrontAndRestoreOverlay	function	FlipFrontAndRestoreOverlay	include/DDrawMgr/DDrawSubMgrPagesInline.h	3	ours			bfacd245cfc0	pending	
 file:DDrawSurfaceMgr.h	file	DDrawSurfaceMgr.h	include/DDrawMgr/DDrawSurfaceMgr.h	173	ours			10499d79304a	pending	
-class:CGameWorld	class	CGameWorld	include/DDrawMgr/DDrawSurfaceMgr.h	208	ours			df2efcca98cc	pending	
+class:CGameWorld	class	CGameWorld	include/DDrawMgr/DDrawSurfaceMgr.h	207	ours			df2efcca98cc	pending	
 enumerator:SURFACEMGR_CONSUME_ANIMATION_EVENTS	enumerator	SURFACEMGR_CONSUME_ANIMATION_EVENTS	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours			88a50507f0c0	pending	
 enumerator:SURFACEMGR_DIRECT_OBJECT_MOVEMENT	enumerator	SURFACEMGR_DIRECT_OBJECT_MOVEMENT	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours			88a50507f0c0	pending	
 enumerator:SURFACEMGR_DISABLE_SOUND	enumerator	SURFACEMGR_DISABLE_SOUND	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours			88a50507f0c0	pending	
@@ -642,7 +642,7 @@ method:CGameWorld::GetAnimationRegistry	method	CGameWorld::GetAnimationRegistry	
 method:CGameWorld::GetDeviceManager	method	CGameWorld::GetDeviceManager	include/DDrawMgr/DDrawSurfaceMgr.h	48	ours			cf0a8494f607	pending	
 method:CGameWorld::GetDisplayBuffers	method	CGameWorld::GetDisplayBuffers	include/DDrawMgr/DDrawSurfaceMgr.h	177	ours			cf0a8494f607	pending	
 method:CGameWorld::GetImageRegistry	method	CGameWorld::GetImageRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	102	ours			cf0a8494f607	pending	
-method:CGameWorld::GetLevel	method	CGameWorld::GetLevel	include/DDrawMgr/DDrawSurfaceMgr.h	211	ours			cf0a8494f607	pending	
+method:CGameWorld::GetLevel	method	CGameWorld::GetLevel	include/DDrawMgr/DDrawSurfaceMgr.h	213	ours			cf0a8494f607	pending	
 method:CGameWorld::GetLogicRegistry	method	CGameWorld::GetLogicRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	100	ours			cf0a8494f607	pending	
 method:CGameWorld::GetSoundStream	method	CGameWorld::GetSoundStream	include/DDrawMgr/DDrawSurfaceMgr.h	21	ours			cf0a8494f607	pending	
 method:CGameWorld::Init	method	CGameWorld::Init	include/DDrawMgr/DDrawSurfaceMgr.h	2	ours			cf0a8494f607	pending	
@@ -663,8 +663,8 @@ typedef:SurfaceRestoreFn	typedef	SurfaceRestoreFn	include/DDrawMgr/DDrawSurfaceM
 typedef:WorldSerializationCallback	typedef	WorldSerializationCallback	include/DDrawMgr/DDrawSurfaceMgr.h	7	ours			c611e7cd2658	pending	
 file:DDrawSurfacePair.h	file	DDrawSurfacePair.h	include/DDrawMgr/DDrawSurfacePair.h	36	ours			24313a8326be	pending	
 class:CRenderBuffer	class	CRenderBuffer	include/DDrawMgr/DDrawSurfacePair.h	226	ours			0ef834acede4	pending	
-enumerator:RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW	enumerator	RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW	include/DDrawMgr/DDrawSurfacePair.h	2	ours			5c3599d8b64d	pending	
-enumerator:RENDER_BUFFER_SYSTEM_MEMORY	enumerator	RENDER_BUFFER_SYSTEM_MEMORY	include/DDrawMgr/DDrawSurfacePair.h	1	ours			5c3599d8b64d	pending	
+enumerator:RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW	enumerator	RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW	include/DDrawMgr/DDrawSurfacePair.h	4	ours			5c3599d8b64d	pending	
+enumerator:RENDER_BUFFER_SYSTEM_MEMORY	enumerator	RENDER_BUFFER_SYSTEM_MEMORY	include/DDrawMgr/DDrawSurfacePair.h	3	ours			5c3599d8b64d	pending	
 field:CRenderBuffer::m_ownsSurface	field	CRenderBuffer::m_ownsSurface	include/DDrawMgr/DDrawSurfacePair.h	4	ours			19e2cca45b54	pending	
 macro:COPY_RENDER_BUFFER	macro	COPY_RENDER_BUFFER	include/DDrawMgr/DDrawSurfacePair.h	5	ours			dbbe4755b140	pending	
 method:CRenderBuffer::BlitDirtyRect	method	CRenderBuffer::BlitDirtyRect	include/DDrawMgr/DDrawSurfacePair.h	10	ours			8a5dc62c5fb7	pending	
@@ -1569,15 +1569,15 @@ typedef:DirectInputCreateFlags	typedef	DirectInputCreateFlags	include/DinMgr2/Di
 typedef:InputButtonFlags	typedef	InputButtonFlags	include/DinMgr2/DirectInputMgr2.h	0	ours			6eafea6e8d00	pending	
 union:DinJoystickEnumFn	union	DinJoystickEnumFn	include/DinMgr2/DirectInputMgr2.h	1	ours			a3ab8b9e4375	pending	
 file:DinMgr2/InputDeviceGroup.h	file	InputDeviceGroup.h	include/DinMgr2/InputDeviceGroup.h	26	ours			1bbb1cf40d09	pending	
-class:CInputDeviceGroup	class	CInputDeviceGroup	include/DinMgr2/InputDeviceGroup.h	26	ours			5c3fd7ab0a86	pending	
-field:CInputDeviceGroup::m_count	field	CInputDeviceGroup::m_count	include/DinMgr2/InputDeviceGroup.h	17	ours			9895fa44d9fe	pending	
-field:CInputDeviceGroup::m_items	field	CInputDeviceGroup::m_items	include/DinMgr2/InputDeviceGroup.h	20	ours			9895fa44d9fe	pending	
+class:CInputDeviceGroup	class	CInputDeviceGroup	include/DinMgr2/InputDeviceGroup.h	25	ours			5c3fd7ab0a86	pending	
+field:CInputDeviceGroup::m_count	field	CInputDeviceGroup::m_count	include/DinMgr2/InputDeviceGroup.h	16	ours			9895fa44d9fe	pending	
+field:CInputDeviceGroup::m_items	field	CInputDeviceGroup::m_items	include/DinMgr2/InputDeviceGroup.h	19	ours			9895fa44d9fe	pending	
 field:CInputDeviceGroup::m_reserved00	field	CInputDeviceGroup::m_reserved00	include/DinMgr2/InputDeviceGroup.h	2	ours		address-name	24d2c4d08876	pending	
 method:CInputDeviceGroup::Add	method	CInputDeviceGroup::Add	include/DinMgr2/InputDeviceGroup.h	1	ours			cc33cc768fd1	pending	
 method:CInputDeviceGroup::Clear	method	CInputDeviceGroup::Clear	include/DinMgr2/InputDeviceGroup.h	2	ours			cc33cc768fd1	pending	
 method:CInputDeviceGroup::FillFrom	method	CInputDeviceGroup::FillFrom	include/DinMgr2/InputDeviceGroup.h	1	ours			cc33cc768fd1	pending	
-method:CInputDeviceGroup::GetAt	method	CInputDeviceGroup::GetAt	include/DinMgr2/InputDeviceGroup.h	2	ours			cc33cc768fd1	pending	
-method:CInputDeviceGroup::GetCount	method	CInputDeviceGroup::GetCount	include/DinMgr2/InputDeviceGroup.h	4	ours			cc33cc768fd1	pending	
+method:CInputDeviceGroup::GetAt	method	CInputDeviceGroup::GetAt	include/DinMgr2/InputDeviceGroup.h	3	ours			cc33cc768fd1	pending	
+method:CInputDeviceGroup::GetCount	method	CInputDeviceGroup::GetCount	include/DinMgr2/InputDeviceGroup.h	5	ours			cc33cc768fd1	pending	
 method:CInputDeviceGroup::GetData	method	CInputDeviceGroup::GetData	include/DinMgr2/InputDeviceGroup.h	1	ours		accessor:m_items	bd1fd951797f	pending	
 file:InputMgrPtr.h	file	InputMgrPtr.h	include/DinMgr2/InputMgrPtr.h	5	ours			ba607059c84e	pending	
 global:g_inputMgr	global	g_inputMgr	include/DinMgr2/InputMgrPtr.h	17	ours			0edff8a80b56	pending	
@@ -1643,7 +1643,7 @@ method:SoundBuffer::IsAvailable	method	SoundBuffer::IsAvailable	include/Dsndmgr/
 method:SoundBuffer::IsBufferLost	method	SoundBuffer::IsBufferLost	include/Dsndmgr/SoundBuffer.h	3	ours			8a04c42049c0	pending	
 method:SoundBuffer::IsInHardware	method	SoundBuffer::IsInHardware	include/Dsndmgr/SoundBuffer.h	0	ours			8a04c42049c0	pending	
 method:SoundBuffer::IsLoopingEnabled	method	SoundBuffer::IsLoopingEnabled	include/Dsndmgr/SoundBuffer.h	0	ours			8a04c42049c0	pending	
-method:SoundBuffer::IsPlaying	method	SoundBuffer::IsPlaying	include/Dsndmgr/SoundBuffer.h	6	ours			8a04c42049c0	pending	
+method:SoundBuffer::IsPlaying	method	SoundBuffer::IsPlaying	include/Dsndmgr/SoundBuffer.h	5	ours			8a04c42049c0	pending	
 method:SoundBuffer::LoadFromFile	method	SoundBuffer::LoadFromFile	include/Dsndmgr/SoundBuffer.h	0	ours			8a04c42049c0	pending	
 method:SoundBuffer::Lock	method	SoundBuffer::Lock	include/Dsndmgr/SoundBuffer.h	1	ours			8a04c42049c0	pending	
 method:SoundBuffer::LockConvert	method	SoundBuffer::LockConvert	include/Dsndmgr/SoundBuffer.h	2	ours			8a04c42049c0	pending	
@@ -1821,7 +1821,7 @@ macro:GZ_ENUM_STEPPED	macro	GZ_ENUM_STEPPED	include/Enums.h	2	ours			b6a495f506f
 macro:GZ_ENUM_STORAGE	macro	GZ_ENUM_STORAGE	include/Enums.h	36	ours			b6a495f506f5	pending	
 macro:GZ_STRICT_ENUMS	macro	GZ_STRICT_ENUMS	include/Enums.h	3	ours			b6a495f506f5	pending	
 macro:HAS	macro	HAS	include/Enums.h	140	ours			b6a495f506f5	pending	
-macro:IDX	macro	IDX	include/Enums.h	1535	ours			b6a495f506f5	pending	
+macro:IDX	macro	IDX	include/Enums.h	1538	ours			b6a495f506f5	pending	
 file:Font.h	file	Font.h	include/Font/Font.h	4	ours			f082d3d92718	pending	
 class:Font	class	Font	include/Font/Font.h	21	asset-key	"Font"		c8554ea0a006	pending	
 class:FontRenderer	class	FontRenderer	include/Font/Font.h	13	ours			0e879ccbb4b8	pending	
@@ -2176,27 +2176,22 @@ enumerator:ARRIVAL_FLAGS_PLAYER_SINGLE	enumerator	ARRIVAL_FLAGS_PLAYER_SINGLE	in
 function:MarkQuestzArrival	function	MarkQuestzArrival	include/Gruntz/ArrivalFlagsPreset.h	26	ours			7fd65b3791dd	pending	
 macro:BEGIN_GUARD	macro	BEGIN_GUARD	include/Gruntz/ArrivalFlagsPreset.h	2	ours			32598bea05c6	pending	
 macro:END_GUARD	macro	END_GUARD	include/Gruntz/ArrivalFlagsPreset.h	9	ours			32598bea05c6	pending	
-file:AssetRoot.h	file	AssetRoot.h	include/Gruntz/AssetRoot.h	2	ours			4f05bca3444b	pending	
-class:CStringStaticPool	class	CStringStaticPool	include/Gruntz/AssetRoot.h	2	ours			47246d1ca59a	pending	
-global:CStringStaticPool::s_value	global	CStringStaticPool::s_value	include/Gruntz/AssetRoot.h	0	ours			56f1e9d521c9	pending	
-typedef:CAssetRootStorage	typedef	CAssetRootStorage	include/Gruntz/AssetRoot.h	5	ours			be4f74df7375	pending	
-file:Attract.h	file	Attract.h	include/Gruntz/Attract.h	9	ours			213523939401	pending	
-class:CAttract	class	CAttract	include/Gruntz/Attract.h	12	rtti	RTTI class CAttract		627e9b4dd634	auto:rtti	
-field:CAttract::m_titleCountdownMs	field	CAttract::m_titleCountdownMs	include/Gruntz/Attract.h	3	ours			4b0c7c21100f	pending	
-field:CAttract::m_titleCue	field	CAttract::m_titleCue	include/Gruntz/Attract.h	10	ours			4b0c7c21100f	pending	
-field:CAttract::m_titleCueEnabled	field	CAttract::m_titleCueEnabled	include/Gruntz/Attract.h	3	ours			4b0c7c21100f	pending	
-global:g_skipNextScreenShade	global	g_skipNextScreenShade	include/Gruntz/Attract.h	4	ours			d8999962822b	pending	
-method:CAttract::EnterState	method	CAttract::EnterState	include/Gruntz/Attract.h	0	ours			8edfab89e95c	pending	
-method:CAttract::GetStateId	method	CAttract::GetStateId	include/Gruntz/Attract.h	0	ours			8edfab89e95c	pending	
-method:CAttract::LeaveState	method	CAttract::LeaveState	include/Gruntz/Attract.h	0	ours			8edfab89e95c	pending	
-method:CAttract::LoadGameAssetNamespaces	method	CAttract::LoadGameAssetNamespaces	include/Gruntz/Attract.h	0	ours			8edfab89e95c	pending	
-method:CAttract::OnKeyDown	method	CAttract::OnKeyDown	include/Gruntz/Attract.h	0	ours			8edfab89e95c	pending	
-method:CAttract::OnLButtonDown	method	CAttract::OnLButtonDown	include/Gruntz/Attract.h	0	ours			8edfab89e95c	pending	
-method:CAttract::OnPaint	method	CAttract::OnPaint	include/Gruntz/Attract.h	0	ours			8edfab89e95c	pending	
-method:CAttract::ReleaseResources	method	CAttract::ReleaseResources	include/Gruntz/Attract.h	1	ours			8edfab89e95c	pending	
-method:CAttract::Render	method	CAttract::Render	include/Gruntz/Attract.h	0	ours			8edfab89e95c	pending	
-method:CAttract::RestoreDisplay	method	CAttract::RestoreDisplay	include/Gruntz/Attract.h	0	ours			8edfab89e95c	pending	
-method:CAttract::RestoreGraphics	method	CAttract::RestoreGraphics	include/Gruntz/Attract.h	1	ours			8edfab89e95c	pending	
+file:Attract.h	file	Attract.h	include/Gruntz/Attract.h	9	ours			213523939401	keep	declares CAttract
+class:CAttract	class	CAttract	include/Gruntz/Attract.h	11	rtti	RTTI class CAttract		627e9b4dd634	auto:rtti	
+field:CAttract::m_titleCountdownMs	field	CAttract::m_titleCountdownMs	include/Gruntz/Attract.h	3	ours			4b0c7c21100f	keep	set from the cue length plus 10 s, or 8 s; counted down by Render
+field:CAttract::m_titleCue	field	CAttract::m_titleCue	include/Gruntz/Attract.h	9	ours			4b0c7c21100f	keep	the ATTRACT_TITLE cue; readers and writers agree
+field:CAttract::m_titleCueEnabled	field	CAttract::m_titleCueEnabled	include/Gruntz/Attract.h	3	ours			4b0c7c21100f	keep	false when attract mode follows a game
+method:CAttract::EnterState	method	CAttract::EnterState	include/Gruntz/Attract.h	0	ours			8edfab89e95c	keep	override of the CState or CPlay slot of the same name
+method:CAttract::GetStateId	method	CAttract::GetStateId	include/Gruntz/Attract.h	0	ours			8edfab89e95c	keep	override of the CState or CPlay slot of the same name
+method:CAttract::LeaveState	method	CAttract::LeaveState	include/Gruntz/Attract.h	0	ours			8edfab89e95c	keep	override of the CState or CPlay slot of the same name
+method:CAttract::LoadGameAssetNamespaces	method	CAttract::LoadGameAssetNamespaces	include/Gruntz/Attract.h	0	ours			8edfab89e95c	keep	override of the CState or CPlay slot of the same name
+method:CAttract::OnKeyDown	method	CAttract::OnKeyDown	include/Gruntz/Attract.h	0	ours			8edfab89e95c	keep	override of the CState or CPlay slot of the same name
+method:CAttract::OnLButtonDown	method	CAttract::OnLButtonDown	include/Gruntz/Attract.h	0	ours			8edfab89e95c	keep	override of the CState or CPlay slot of the same name
+method:CAttract::OnPaint	method	CAttract::OnPaint	include/Gruntz/Attract.h	0	ours			8edfab89e95c	keep	override of the CState or CPlay slot of the same name
+method:CAttract::ReleaseResources	method	CAttract::ReleaseResources	include/Gruntz/Attract.h	1	ours			8edfab89e95c	keep	override of CState::ReleaseResources
+method:CAttract::Render	method	CAttract::Render	include/Gruntz/Attract.h	0	ours			8edfab89e95c	keep	override of the CState or CPlay slot of the same name
+method:CAttract::RestoreDisplay	method	CAttract::RestoreDisplay	include/Gruntz/Attract.h	0	ours			8edfab89e95c	keep	override of the CState or CPlay slot of the same name
+method:CAttract::RestoreGraphics	method	CAttract::RestoreGraphics	include/Gruntz/Attract.h	1	ours			8edfab89e95c	keep	override of the CState or CPlay slot of the same name
 file:BankMgr.h	file	BankMgr.h	include/Gruntz/BankMgr.h	8	ours			0615dcde13ee	pending	
 file:BattleStatRow.h	file	BattleStatRow.h	include/Gruntz/BattleStatRow.h	1	ours			4d478dff9c26	pending	
 enum:BattleStatRow	enum	BattleStatRow	include/Gruntz/BattleStatRow.h	2	ours			d4a216b03ff9	pending	
@@ -2688,8 +2683,6 @@ file:CoordPool.h	file	CoordPool.h	include/Gruntz/CoordPool.h	122	ours			10192b22
 function:RecycleCoordList	function	RecycleCoordList	include/Gruntz/CoordPool.h	5	ours			99da60d081fc	pending	
 global:g_coordPool	global	g_coordPool	include/Gruntz/CoordPool.h	77	ours			bb1b54786936	pending	
 typedef:CoordPoolNode	typedef	CoordPoolNode	include/Gruntz/CoordPool.h	0	ours			1765a5de061e	pending	
-file:CreditsState.h	file	CreditsState.h	include/Gruntz/CreditsState.h	1	ours			bd55a621cd0f	pending	
-global:g_clipRegionEnabled	global	g_clipRegionEnabled	include/Gruntz/CreditsState.h	2	ours			cd952afb59ad	pending	
 file:CurPlayer.h	file	CurPlayer.h	include/Gruntz/CurPlayer.h	69	ours			a3a9acc709a3	pending	
 global:g_curPlayer	global	g_curPlayer	include/Gruntz/CurPlayer.h	134	ours			25ba65b8d0b8	pending	
 file:CursorSnapActReg.h	file	CursorSnapActReg.h	include/Gruntz/CursorSnapActReg.h	1	ours			5e73e2829b8c	pending	
@@ -2730,20 +2723,16 @@ enumerator:DEBUG_DISPLAY_TIMING	enumerator	DEBUG_DISPLAY_TIMING	include/Gruntz/D
 enumerator:DEBUG_DISPLAY_TIMING_ALTERNATE	enumerator	DEBUG_DISPLAY_TIMING_ALTERNATE	include/Gruntz/DebugDisplayFlags.h	2	ours			395bdc95987b	pending	
 enumerator:DEBUG_DISPLAY_WORLD_POSITION	enumerator	DEBUG_DISPLAY_WORLD_POSITION	include/Gruntz/DebugDisplayFlags.h	4	ours			395bdc95987b	pending	
 typedef:DebugDisplayFlags	typedef	DebugDisplayFlags	include/Gruntz/DebugDisplayFlags.h	2	ours			f0af36b087c8	pending	
-file:Demo.h	file	Demo.h	include/Gruntz/Demo.h	4	ours			0ae08b481bf0	pending	
-class:CDemo	class	CDemo	include/Gruntz/Demo.h	9	rtti	RTTI class CDemo		90200517a015	auto:rtti	
-field:CDemo::m_demoCountdown	field	CDemo::m_demoCountdown	include/Gruntz/Demo.h	3	ours			8843668664c9	pending	
-method:CDemo::CompleteLevel	method	CDemo::CompleteLevel	include/Gruntz/Demo.h	0	ours			40681d56928d	pending	
-method:CDemo::GetStateId	method	CDemo::GetStateId	include/Gruntz/Demo.h	0	ours			40681d56928d	pending	
-method:CDemo::LoadGameAssetNamespaces	method	CDemo::LoadGameAssetNamespaces	include/Gruntz/Demo.h	0	ours			40681d56928d	pending	
-method:CDemo::LoadLevelWorld	method	CDemo::LoadLevelWorld	include/Gruntz/Demo.h	0	ours			40681d56928d	pending	
-method:CDemo::ReleaseResources	method	CDemo::ReleaseResources	include/Gruntz/Demo.h	1	ours			40681d56928d	pending	
-method:CDemo::Render	method	CDemo::Render	include/Gruntz/Demo.h	0	ours			40681d56928d	pending	
-file:DemoHelpers.h	file	DemoHelpers.h	include/Gruntz/DemoHelpers.h	2	ours			24b1aa909350	pending	
-class:CDemoSetup	class	CDemoSetup	include/Gruntz/DemoHelpers.h	1	ours			c8be42c602a0	pending	
-field:CDemoSetup::m_pad0	field	CDemoSetup::m_pad0	include/Gruntz/DemoHelpers.h	0	ours			fc361e48972a	pending	
-field:CDemoSetup::m_world	field	CDemoSetup::m_world	include/Gruntz/DemoHelpers.h	2	ours			fc361e48972a	pending	
-method:CDemoSetup::SetupDemoActors	method	CDemoSetup::SetupDemoActors	include/Gruntz/DemoHelpers.h	0	ours			682b0657f29e	pending	
+file:Demo.h	file	Demo.h	include/Gruntz/Demo.h	3	ours			0ae08b481bf0	keep	declares CDemo
+class:CDemo	class	CDemo	include/Gruntz/Demo.h	8	rtti	RTTI class CDemo		90200517a015	auto:rtti	
+field:CDemo::m_demoCountdownMs	field	CDemo::m_demoCountdownMs	include/Gruntz/Demo.h	3	ours			8843668664c9	keep	20 minutes in ms, counted down by Render
+method:CDemo::CompleteLevel	method	CDemo::CompleteLevel	include/Gruntz/Demo.h	0	ours			40681d56928d	keep	override of the CState or CPlay slot of the same name
+method:CDemo::GetStateId	method	CDemo::GetStateId	include/Gruntz/Demo.h	0	ours			40681d56928d	keep	override of the CState or CPlay slot of the same name
+method:CDemo::LoadGameAssetNamespaces	method	CDemo::LoadGameAssetNamespaces	include/Gruntz/Demo.h	0	ours			40681d56928d	keep	override of the CState or CPlay slot of the same name
+method:CDemo::LoadLevelWorld	method	CDemo::LoadLevelWorld	include/Gruntz/Demo.h	0	ours			40681d56928d	keep	override of the CPlay slot; loads WORLDZ\LEVEL1
+method:CDemo::ReleaseResources	method	CDemo::ReleaseResources	include/Gruntz/Demo.h	1	ours			40681d56928d	keep	override of CState::ReleaseResources
+method:CDemo::Render	method	CDemo::Render	include/Gruntz/Demo.h	0	ours			40681d56928d	keep	override of the CState or CPlay slot of the same name
+method:CDemo::SetupDemoActors	method	CDemo::SetupDemoActors	include/Gruntz/Demo.h	0	ours			40681d56928d	keep	creates the DemoMover and DemoSign sprites
 file:DemoMoverState.h	file	DemoMoverState.h	include/Gruntz/DemoMoverState.h	2	ours			b659cd2a7f62	pending	
 enum:DemoMoverState	enum	DemoMoverState	include/Gruntz/DemoMoverState.h	1	ours			3a9f828bac45	pending	
 enumerator:DemoMoverState::DEMO_MOVER_CHOOSE_TARGET	enumerator	DemoMoverState::DEMO_MOVER_CHOOSE_TARGET	include/Gruntz/DemoMoverState.h	2	ours			098d465d8309	pending	
@@ -3096,7 +3085,7 @@ field:CFaderConfig::m_targetSurface	field	CFaderConfig::m_targetSurface	include/
 field:CFlatFaderConfig::m_durationPercent	field	CFlatFaderConfig::m_durationPercent	include/Gruntz/FaderConfig.h	2	ours			4b39d1686ece	pending	
 field:CFlatFaderConfig::m_splitPercent	field	CFlatFaderConfig::m_splitPercent	include/Gruntz/FaderConfig.h	2	ours			4b39d1686ece	pending	
 field:CFlatFaderConfig::m_unusedOption	field	CFlatFaderConfig::m_unusedOption	include/Gruntz/FaderConfig.h	2	ours			4b39d1686ece	pending	
-field:CLightFaderConfig::m_center	field	CLightFaderConfig::m_center	include/Gruntz/FaderConfig.h	4	ours			4b39d1686ece	pending	
+field:CLightFaderConfig::m_center	field	CLightFaderConfig::m_center	include/Gruntz/FaderConfig.h	6	ours			4b39d1686ece	pending	
 field:CLightFaderConfig::m_clearMode	field	CLightFaderConfig::m_clearMode	include/Gruntz/FaderConfig.h	4	ours			4b39d1686ece	pending	
 field:CLightFaderConfig::m_palette	field	CLightFaderConfig::m_palette	include/Gruntz/FaderConfig.h	1	ours			4b39d1686ece	pending	
 field:CLightFaderConfig::m_shadeTable	field	CLightFaderConfig::m_shadeTable	include/Gruntz/FaderConfig.h	4	ours			4b39d1686ece	pending	
@@ -3600,14 +3589,14 @@ field:CCreditsState::m_drawRect	field	CCreditsState::m_drawRect	include/Gruntz/G
 field:CCreditsState::m_fadeCountdown	field	CCreditsState::m_fadeCountdown	include/Gruntz/GameMode.h	6	ours			4d85dac35b28	pending	
 field:CCreditsState::m_flashColor	field	CCreditsState::m_flashColor	include/Gruntz/GameMode.h	4	ours			4d85dac35b28	pending	
 field:CCreditsState::m_flashTimer	field	CCreditsState::m_flashTimer	include/Gruntz/GameMode.h	6	ours			4d85dac35b28	pending	
-field:CCreditsState::m_fxEnabled	field	CCreditsState::m_fxEnabled	include/Gruntz/GameMode.h	8	ours			4d85dac35b28	pending	
+field:CCreditsState::m_fxEnabled	field	CCreditsState::m_fxEnabled	include/Gruntz/GameMode.h	9	ours			4d85dac35b28	pending	
 field:CCreditsState::m_musicStarted	field	CCreditsState::m_musicStarted	include/Gruntz/GameMode.h	4	ours			4d85dac35b28	pending	
 field:CCreditsState::m_reserved20c	field	CCreditsState::m_reserved20c	include/Gruntz/GameMode.h	2	ours		address-name	6039070ecf19	pending	
 field:CCreditsState::m_scrollAccum	field	CCreditsState::m_scrollAccum	include/Gruntz/GameMode.h	5	ours			4d85dac35b28	pending	
 field:CCreditsState::m_scrollRect	field	CCreditsState::m_scrollRect	include/Gruntz/GameMode.h	4	ours			4d85dac35b28	pending	
 field:CCreditsState::m_scrollReseedTimer	field	CCreditsState::m_scrollReseedTimer	include/Gruntz/GameMode.h	5	ours			4d85dac35b28	pending	
 field:CCreditsState::m_scrollStep	field	CCreditsState::m_scrollStep	include/Gruntz/GameMode.h	3	ours			4d85dac35b28	pending	
-field:CCreditsState::m_videoHandle	field	CCreditsState::m_videoHandle	include/Gruntz/GameMode.h	6	ours			4d85dac35b28	pending	
+field:CCreditsState::m_videoHandle	field	CCreditsState::m_videoHandle	include/Gruntz/GameMode.h	7	ours			4d85dac35b28	pending	
 field:CCreditsState::m_videoPlaying	field	CCreditsState::m_videoPlaying	include/Gruntz/GameMode.h	4	ours			4d85dac35b28	pending	
 field:CMenuState::m_activateCueDurationMs	field	CMenuState::m_activateCueDurationMs	include/Gruntz/GameMode.h	4	ours			4d85dac35b28	pending	
 field:CMenuState::m_menuMusicCue	field	CMenuState::m_menuMusicCue	include/Gruntz/GameMode.h	8	ours			4d85dac35b28	pending	
@@ -3797,7 +3786,7 @@ file:GameRegMfcPtr.h	file	GameRegMfcPtr.h	include/Gruntz/GameRegMfcPtr.h	117	our
 global:g_gameReg	global	g_gameReg	include/Gruntz/GameRegMfcPtr.h	1645	ours			45fb5aaaf0f6	pending	
 file:GameRegistry.h	file	GameRegistry.h	include/Gruntz/GameRegistry.h	128	ours			8fdb4a6bbbd3	pending	
 file:GameStateId.h	file	GameStateId.h	include/Gruntz/GameStateId.h	120	ours			2b7ef18a047b	pending	
-enum:GameStateId	enum	GameStateId	include/Gruntz/GameStateId.h	76	ours			95a036421ef5	pending	
+enum:GameStateId	enum	GameStateId	include/Gruntz/GameStateId.h	73	ours			95a036421ef5	pending	
 enumerator:GameStateId::GAMESTATE_ATTRACT	enumerator	GameStateId::GAMESTATE_ATTRACT	include/Gruntz/GameStateId.h	15	ours			d1c0ec30a22f	pending	
 enumerator:GameStateId::GAMESTATE_BASE	enumerator	GameStateId::GAMESTATE_BASE	include/Gruntz/GameStateId.h	1	ours			d1c0ec30a22f	pending	
 enumerator:GameStateId::GAMESTATE_BOOTY	enumerator	GameStateId::GAMESTATE_BOOTY	include/Gruntz/GameStateId.h	4	ours			d1c0ec30a22f	pending	
@@ -3904,7 +3893,7 @@ global:g_profileTextLine5	global	g_profileTextLine5	include/Gruntz/GameText.h	3	
 global:g_profileTextLine6	global	g_profileTextLine6	include/Gruntz/GameText.h	3	ours			33a5e70cdf81	pending	
 global:g_profileTextLine7	global	g_profileTextLine7	include/Gruntz/GameText.h	3	ours			33a5e70cdf81	pending	
 global:g_profileTextLine8	global	g_profileTextLine8	include/Gruntz/GameText.h	3	ours			33a5e70cdf81	pending	
-file:GlyphStringDraw.h	file	GlyphStringDraw.h	include/Gruntz/GlyphStringDraw.h	48	ours			95a2205309c8	pending	
+file:GlyphStringDraw.h	file	GlyphStringDraw.h	include/Gruntz/GlyphStringDraw.h	47	ours			95a2205309c8	pending	
 function:DrawTextToBackSurface	function	DrawTextToBackSurface	include/Gruntz/GlyphStringDraw.h	3	ours			39bec0887813	pending	
 function:DrawTextToOverlaySurface	function	DrawTextToOverlaySurface	include/Gruntz/GlyphStringDraw.h	30	ours			39bec0887813	pending	
 typedef:RECT	typedef	RECT	include/Gruntz/GlyphStringDraw.h	240	lineage	nolf-global-point-in-rect		2d2e1469e6f9	auto:lineage	
@@ -4409,7 +4398,7 @@ method:CGruntCreationPoint::FireActivation	method	CGruntCreationPoint::FireActiv
 method:CGruntCreationPoint::GetTypeTag	method	CGruntCreationPoint::GetTypeTag	include/Gruntz/GruntCreationPoint.h	0	ours			a58fdd0ee252	pending	
 method:CGruntCreationPoint::RegisterActs	method	CGruntCreationPoint::RegisterActs	include/Gruntz/GruntCreationPoint.h	1	ours			a58fdd0ee252	pending	
 method:CGruntCreationPoint::SerializeDispatch	method	CGruntCreationPoint::SerializeDispatch	include/Gruntz/GruntCreationPoint.h	0	ours			a58fdd0ee252	pending	
-file:GruntDeathType.h	file	GruntDeathType.h	include/Gruntz/GruntDeathType.h	82	ours			878ae622211a	pending	
+file:GruntDeathType.h	file	GruntDeathType.h	include/Gruntz/GruntDeathType.h	81	ours			878ae622211a	pending	
 enum:GruntDeathType	enum	GruntDeathType	include/Gruntz/GruntDeathType.h	14	ours			847890c0f884	pending	
 enumerator:GruntDeathType::DEATH_BURN	enumerator	GruntDeathType::DEATH_BURN	include/Gruntz/GruntDeathType.h	5	ours			dd8f8cad9427	pending	
 enumerator:GruntDeathType::DEATH_DRAIN	enumerator	GruntDeathType::DEATH_DRAIN	include/Gruntz/GruntDeathType.h	3	ours			dd8f8cad9427	pending	
@@ -5313,20 +5302,19 @@ file:HealthPct.h	file	HealthPct.h	include/Gruntz/HealthPct.h	6	ours			9e80fa2d39
 enumerator:HEALTH_EMPTY	enumerator	HEALTH_EMPTY	include/Gruntz/HealthPct.h	0	ours			9799ae451c9c	pending	
 enumerator:HEALTH_FULL	enumerator	HEALTH_FULL	include/Gruntz/HealthPct.h	8	ours			9799ae451c9c	pending	
 enumerator:HEALTH_RESPAWN	enumerator	HEALTH_RESPAWN	include/Gruntz/HealthPct.h	1	ours			9799ae451c9c	pending	
-file:HelpState.h	file	HelpState.h	include/Gruntz/HelpState.h	3	ours			19e3b28b7557	pending	
-class:CHelpState	class	CHelpState	include/Gruntz/HelpState.h	13	rtti	RTTI class CHelpState		d35ded31a855	auto:rtti	
-field:CHelpState::m_pad1b4	field	CHelpState::m_pad1b4	include/Gruntz/HelpState.h	0	ours		address-name	72895afed086	pending	
-global:g_titleBuf	global	g_titleBuf	include/Gruntz/HelpState.h	4	ours		key-text	3d9055821d9e	pending	
-method:CHelpState::EnterState	method	CHelpState::EnterState	include/Gruntz/HelpState.h	0	ours			5377f9aff22d	pending	
-method:CHelpState::GetStateId	method	CHelpState::GetStateId	include/Gruntz/HelpState.h	0	ours			5377f9aff22d	pending	
-method:CHelpState::LeaveState	method	CHelpState::LeaveState	include/Gruntz/HelpState.h	0	ours			5377f9aff22d	pending	
-method:CHelpState::LoadGameAssetNamespaces	method	CHelpState::LoadGameAssetNamespaces	include/Gruntz/HelpState.h	0	ours			5377f9aff22d	pending	
-method:CHelpState::OnKeyDown	method	CHelpState::OnKeyDown	include/Gruntz/HelpState.h	0	ours			5377f9aff22d	pending	
-method:CHelpState::OnLButtonDown	method	CHelpState::OnLButtonDown	include/Gruntz/HelpState.h	0	ours			5377f9aff22d	pending	
-method:CHelpState::ReleaseResources	method	CHelpState::ReleaseResources	include/Gruntz/HelpState.h	1	ours			5377f9aff22d	pending	
-method:CHelpState::Render	method	CHelpState::Render	include/Gruntz/HelpState.h	0	ours			5377f9aff22d	pending	
-method:CHelpState::RestoreDisplay	method	CHelpState::RestoreDisplay	include/Gruntz/HelpState.h	0	ours			5377f9aff22d	pending	
-method:CHelpState::RestoreGraphics	method	CHelpState::RestoreGraphics	include/Gruntz/HelpState.h	1	ours			5377f9aff22d	pending	
+file:HelpState.h	file	HelpState.h	include/Gruntz/HelpState.h	3	ours			19e3b28b7557	keep	declares CHelpState
+class:CHelpState	class	CHelpState	include/Gruntz/HelpState.h	11	rtti	RTTI class CHelpState		d35ded31a855	auto:rtti	
+field:CHelpState::m_reserved1b4	field	CHelpState::m_reserved1b4	include/Gruntz/HelpState.h	0	ours		address-name	72895afed086	todo	one word nothing reads or writes; the allocation size shows it
+method:CHelpState::EnterState	method	CHelpState::EnterState	include/Gruntz/HelpState.h	0	ours			5377f9aff22d	keep	override of the CState or CPlay slot of the same name
+method:CHelpState::GetStateId	method	CHelpState::GetStateId	include/Gruntz/HelpState.h	0	ours			5377f9aff22d	keep	override of the CState or CPlay slot of the same name
+method:CHelpState::LeaveState	method	CHelpState::LeaveState	include/Gruntz/HelpState.h	0	ours			5377f9aff22d	keep	override of the CState or CPlay slot of the same name
+method:CHelpState::LoadGameAssetNamespaces	method	CHelpState::LoadGameAssetNamespaces	include/Gruntz/HelpState.h	0	ours			5377f9aff22d	keep	override of the CState or CPlay slot of the same name
+method:CHelpState::OnKeyDown	method	CHelpState::OnKeyDown	include/Gruntz/HelpState.h	0	ours			5377f9aff22d	keep	override of the CState or CPlay slot of the same name
+method:CHelpState::OnLButtonDown	method	CHelpState::OnLButtonDown	include/Gruntz/HelpState.h	0	ours			5377f9aff22d	keep	override of the CState or CPlay slot of the same name
+method:CHelpState::ReleaseResources	method	CHelpState::ReleaseResources	include/Gruntz/HelpState.h	1	ours			5377f9aff22d	keep	override of CState::ReleaseResources
+method:CHelpState::Render	method	CHelpState::Render	include/Gruntz/HelpState.h	0	ours			5377f9aff22d	keep	override of the CState or CPlay slot of the same name
+method:CHelpState::RestoreDisplay	method	CHelpState::RestoreDisplay	include/Gruntz/HelpState.h	0	ours			5377f9aff22d	keep	override of the CState or CPlay slot of the same name
+method:CHelpState::RestoreGraphics	method	CHelpState::RestoreGraphics	include/Gruntz/HelpState.h	1	ours			5377f9aff22d	keep	override of the CState or CPlay slot of the same name
 file:ImageSetInline.h	file	ImageSetInline.h	include/Gruntz/ImageSetInline.h	3	ours			9b79fdbda7d2	pending	
 function:ReadTileField	function	ReadTileField	include/Gruntz/ImageSetInline.h	10	ours			9c038a6a4a3f	pending	
 macro:READ_TILE_IMAGE_DIMENSIONS	macro	READ_TILE_IMAGE_DIMENSIONS	include/Gruntz/ImageSetInline.h	3	ours			224c203db0b0	pending	
@@ -5441,7 +5429,7 @@ field:CInputConfig::m_deviceId	field	CInputConfig::m_deviceId	include/Gruntz/Inp
 field:CInputConfig::m_pad00	field	CInputConfig::m_pad00	include/Gruntz/InputConfig.h	0	ours		address-name	a3b8722dc9aa	pending	
 method:CInputConfig::GetInputDeviceName	method	CInputConfig::GetInputDeviceName	include/Gruntz/InputConfig.h	0	ours			fb8a5bb82dbd	pending	
 file:Gruntz/InputDeviceGroup.h	file	InputDeviceGroup.h	include/Gruntz/InputDeviceGroup.h	17	ours			1bbb1cf40d09	pending	
-global:g_joystickDevices	global	g_joystickDevices	include/Gruntz/InputDeviceGroup.h	16	ours			d3404ffd948a	pending	
+global:g_joystickDevices	global	g_joystickDevices	include/Gruntz/InputDeviceGroup.h	17	ours			d3404ffd948a	pending	
 file:InputDeviceSel.h	file	InputDeviceSel.h	include/Gruntz/InputDeviceSel.h	3	ours			d743396c13c7	pending	
 enum:InputDeviceSel	enum	InputDeviceSel	include/Gruntz/InputDeviceSel.h	8	ours			cf265ef9b74c	pending	
 enumerator:InputDeviceSel::INPUTDEV_JOYSTICK1	enumerator	InputDeviceSel::INPUTDEV_JOYSTICK1	include/Gruntz/InputDeviceSel.h	2	ours			21faa84c5e12	pending	
@@ -6587,7 +6575,7 @@ enumerator:PickupType::PICKUP_WARPSTONE	enumerator	PickupType::PICKUP_WARPSTONE	
 enumerator:PickupType::PICKUP_WELDER	enumerator	PickupType::PICKUP_WELDER	include/Gruntz/PickupType.h	32	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_WINGZ	enumerator	PickupType::PICKUP_WINGZ	include/Gruntz/PickupType.h	63	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_YOYO	enumerator	PickupType::PICKUP_YOYO	include/Gruntz/PickupType.h	13	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
-file:Play.h	file	Play.h	include/Gruntz/Play.h	45	ours			2ca5d403d11f	pending	
+file:Play.h	file	Play.h	include/Gruntz/Play.h	44	ours			2ca5d403d11f	pending	
 class:CPlay	class	CPlay	include/Gruntz/Play.h	323	rtti	RTTI class CPlay		1853af17622f	auto:rtti	
 field:CPlay::Anchor::m_x	field	CPlay::Anchor::m_x	include/Gruntz/Play.h	6	ours			a3de2154bde8	pending	
 field:CPlay::Anchor::m_y	field	CPlay::Anchor::m_y	include/Gruntz/Play.h	6	ours			a3de2154bde8	pending	
@@ -6846,7 +6834,7 @@ enumerator:CURSE_DURATION_MS	enumerator	CURSE_DURATION_MS	include/Gruntz/PlayInt
 enumerator:FIXED_SUBSTEP_MS	enumerator	FIXED_SUBSTEP_MS	include/Gruntz/PlayIntervalMs.h	3	ours			4d9a994e7d60	pending	
 enumerator:INTRO_MUSIC_DURATION_MS	enumerator	INTRO_MUSIC_DURATION_MS	include/Gruntz/PlayIntervalMs.h	1	ours			4d9a994e7d60	pending	
 enumerator:MESSAGE_BLINK_INTERVAL_MS	enumerator	MESSAGE_BLINK_INTERVAL_MS	include/Gruntz/PlayIntervalMs.h	2	ours			4d9a994e7d60	pending	
-file:PlayStringId.h	file	PlayStringId.h	include/Gruntz/PlayStringId.h	3	ours			56cab98fce7f	pending	
+file:PlayStringId.h	file	PlayStringId.h	include/Gruntz/PlayStringId.h	4	ours			56cab98fce7f	pending	
 enumerator:IDS_AREA1_TITLE	enumerator	IDS_AREA1_TITLE	include/Gruntz/PlayStringId.h	1	ours			3baeae70827d	pending	
 enumerator:IDS_AREA2_TITLE	enumerator	IDS_AREA2_TITLE	include/Gruntz/PlayStringId.h	1	ours			3baeae70827d	pending	
 enumerator:IDS_AREA3_TITLE	enumerator	IDS_AREA3_TITLE	include/Gruntz/PlayStringId.h	1	ours			3baeae70827d	pending	
@@ -6898,7 +6886,7 @@ enumerator:IDS_LEVEL_TITLE_TRAINING_STAGE3	enumerator	IDS_LEVEL_TITLE_TRAINING_S
 enumerator:IDS_LEVEL_TITLE_TRAINING_STAGE4	enumerator	IDS_LEVEL_TITLE_TRAINING_STAGE4	include/Gruntz/PlayStringId.h	1	ours			3baeae70827d	pending	
 enumerator:IDS_LOADING	enumerator	IDS_LOADING	include/Gruntz/PlayStringId.h	2	ours			3baeae70827d	pending	
 enumerator:IDS_MULTIPLAYER_LEVEL	enumerator	IDS_MULTIPLAYER_LEVEL	include/Gruntz/PlayStringId.h	1	ours			3baeae70827d	pending	
-enumerator:IDS_PLEASE_WAIT	enumerator	IDS_PLEASE_WAIT	include/Gruntz/PlayStringId.h	1	ours			3baeae70827d	pending	
+enumerator:IDS_PLEASE_WAIT	enumerator	IDS_PLEASE_WAIT	include/Gruntz/PlayStringId.h	2	ours			3baeae70827d	pending	
 enumerator:IDS_QUEST_LEVEL	enumerator	IDS_QUEST_LEVEL	include/Gruntz/PlayStringId.h	0	ours			3baeae70827d	pending	
 enumerator:IDS_SECRET_LEVEL_STAGE	enumerator	IDS_SECRET_LEVEL_STAGE	include/Gruntz/PlayStringId.h	1	ours			3baeae70827d	pending	
 enumerator:IDS_SECRET_LEVEL_TITLE	enumerator	IDS_SECRET_LEVEL_TITLE	include/Gruntz/PlayStringId.h	1	ours			3baeae70827d	pending	
@@ -6907,7 +6895,7 @@ enumerator:IDS_TRAINING_STAGE2	enumerator	IDS_TRAINING_STAGE2	include/Gruntz/Pla
 enumerator:IDS_TRAINING_STAGE3	enumerator	IDS_TRAINING_STAGE3	include/Gruntz/PlayStringId.h	1	ours			3baeae70827d	pending	
 enumerator:IDS_TRAINING_STAGE4	enumerator	IDS_TRAINING_STAGE4	include/Gruntz/PlayStringId.h	1	ours			3baeae70827d	pending	
 enumerator:IDS_TRAINING_WORLD_NAME	enumerator	IDS_TRAINING_WORLD_NAME	include/Gruntz/PlayStringId.h	1	ours			3baeae70827d	pending	
-file:PlayerCommandKind.h	file	PlayerCommandKind.h	include/Gruntz/PlayerCommandKind.h	45	ours			d6cd0ec73f09	pending	
+file:PlayerCommandKind.h	file	PlayerCommandKind.h	include/Gruntz/PlayerCommandKind.h	44	ours			d6cd0ec73f09	pending	
 enum:PlayerCommandKind	enum	PlayerCommandKind	include/Gruntz/PlayerCommandKind.h	4	ours			e70fb7cb984e	pending	
 enumerator:PlayerCommandKind::PLAYERCMD_GIVE_TOOL	enumerator	PlayerCommandKind::PLAYERCMD_GIVE_TOOL	include/Gruntz/PlayerCommandKind.h	3	ours			cde66fb42ced	pending	
 enumerator:PlayerCommandKind::PLAYERCMD_GUARD_BEGIN	enumerator	PlayerCommandKind::PLAYERCMD_GUARD_BEGIN	include/Gruntz/PlayerCommandKind.h	2	ours			cde66fb42ced	pending	
@@ -7652,7 +7640,7 @@ file:SoundCue.h	file	SoundCue.h	include/Gruntz/SoundCue.h	135	ours			3f89f6a3b39
 field:SoundCue::m_lastPlayTimeMs	field	SoundCue::m_lastPlayTimeMs	include/Gruntz/SoundCue.h	5	ours			6eaee9f765b1	pending	
 field:SoundCue::m_replayDelayMs	field	SoundCue::m_replayDelayMs	include/Gruntz/SoundCue.h	38	ours			6eaee9f765b1	pending	
 field:SoundCue::m_sound	field	SoundCue::m_sound	include/Gruntz/SoundCue.h	14	ours			6eaee9f765b1	pending	
-method:SoundCue::GetSound	method	SoundCue::GetSound	include/Gruntz/SoundCue.h	32	ours			103f6ee96148	pending	
+method:SoundCue::GetSound	method	SoundCue::GetSound	include/Gruntz/SoundCue.h	31	ours			103f6ee96148	pending	
 method:SoundCue::IsLoaded	method	SoundCue::IsLoaded	include/Gruntz/SoundCue.h	0	ours			103f6ee96148	pending	
 method:SoundCue::IsPlaying	method	SoundCue::IsPlaying	include/Gruntz/SoundCue.h	10	ours			103f6ee96148	pending	
 method:SoundCue::LoadFromFile	method	SoundCue::LoadFromFile	include/Gruntz/SoundCue.h	1	ours			103f6ee96148	pending	
@@ -7755,22 +7743,22 @@ enumerator:SpellId::SPELL_RANDOM_TOYZ	enumerator	SpellId::SPELL_RANDOM_TOYZ	incl
 enumerator:SpellId::SPELL_RESURRECTION	enumerator	SpellId::SPELL_RESURRECTION	include/Gruntz/SpellId.h	2	ours			53fc75396c1b	pending	
 enumerator:SpellId::SPELL_ROLLING_BALLZ	enumerator	SpellId::SPELL_ROLLING_BALLZ	include/Gruntz/SpellId.h	3	ours			53fc75396c1b	pending	
 enumerator:SpellId::SPELL_TELEPORT	enumerator	SpellId::SPELL_TELEPORT	include/Gruntz/SpellId.h	2	ours			53fc75396c1b	pending	
-file:SplashState.h	file	SplashState.h	include/Gruntz/SplashState.h	3	ours			53ded8b4f3a8	pending	
+file:SplashState.h	file	SplashState.h	include/Gruntz/SplashState.h	2	ours			53ded8b4f3a8	keep	declares CSplashState
 class:CSplashState	class	CSplashState	include/Gruntz/SplashState.h	14	rtti	RTTI class CSplashState		bcd59cfd334a	auto:rtti	
-field:CSplashState::m_reserved1b4	field	CSplashState::m_reserved1b4	include/Gruntz/SplashState.h	1	ours		address-name	d7b87d8309a7	pending	
-field:CSplashState::m_splashCountdownMs	field	CSplashState::m_splashCountdownMs	include/Gruntz/SplashState.h	6	ours			2a1e4405922a	pending	
-method:CSplashState::EnterState	method	CSplashState::EnterState	include/Gruntz/SplashState.h	0	ours			c4d752ce0877	pending	
-method:CSplashState::GetStateId	method	CSplashState::GetStateId	include/Gruntz/SplashState.h	0	ours			c4d752ce0877	pending	
-method:CSplashState::IsAdvanceRequested	method	CSplashState::IsAdvanceRequested	include/Gruntz/SplashState.h	1	ours			c4d752ce0877	pending	
-method:CSplashState::LeaveState	method	CSplashState::LeaveState	include/Gruntz/SplashState.h	0	ours			c4d752ce0877	pending	
-method:CSplashState::LoadGameAssetNamespaces	method	CSplashState::LoadGameAssetNamespaces	include/Gruntz/SplashState.h	0	ours			c4d752ce0877	pending	
-method:CSplashState::OnKeyDown	method	CSplashState::OnKeyDown	include/Gruntz/SplashState.h	0	ours			c4d752ce0877	pending	
-method:CSplashState::OnLButtonDown	method	CSplashState::OnLButtonDown	include/Gruntz/SplashState.h	0	ours			c4d752ce0877	pending	
-method:CSplashState::ReleaseResources	method	CSplashState::ReleaseResources	include/Gruntz/SplashState.h	1	ours			c4d752ce0877	pending	
-method:CSplashState::Render	method	CSplashState::Render	include/Gruntz/SplashState.h	0	ours			c4d752ce0877	pending	
-method:CSplashState::RestoreDisplay	method	CSplashState::RestoreDisplay	include/Gruntz/SplashState.h	0	ours			c4d752ce0877	pending	
-method:CSplashState::RestoreGraphics	method	CSplashState::RestoreGraphics	include/Gruntz/SplashState.h	1	ours			c4d752ce0877	pending	
-file:SplashStateInline.h	file	SplashStateInline.h	include/Gruntz/SplashStateInline.h	1	ours			f3a869f64da6	pending	
+field:CSplashState::m_reserved1b4	field	CSplashState::m_reserved1b4	include/Gruntz/SplashState.h	1	ours		address-name	d7b87d8309a7	todo	the constructor zeroes it and nothing reads it; no evidence for a name
+field:CSplashState::m_splashCountdownMs	field	CSplashState::m_splashCountdownMs	include/Gruntz/SplashState.h	6	ours			2a1e4405922a	keep	60000 ms, counted down by Render; now u32, compared unsigned
+global:CSplashState::s_titleName	global	CSplashState::s_titleName	include/Gruntz/SplashState.h	5	ours			ec4a58ec8a66	keep	inferred: passed as LoadAndPresentTitlePage's titleName; fits the .bss window
+method:CSplashState::EnterState	method	CSplashState::EnterState	include/Gruntz/SplashState.h	0	ours			c4d752ce0877	keep	override of the CState or CPlay slot of the same name
+method:CSplashState::GetStateId	method	CSplashState::GetStateId	include/Gruntz/SplashState.h	0	ours			c4d752ce0877	keep	override of the CState or CPlay slot of the same name
+method:CSplashState::IsAdvanceRequested	method	CSplashState::IsAdvanceRequested	include/Gruntz/SplashState.h	1	ours			c4d752ce0877	keep	a joystick button skips the splash; body moved to SplashState.cpp
+method:CSplashState::LeaveState	method	CSplashState::LeaveState	include/Gruntz/SplashState.h	0	ours			c4d752ce0877	keep	override of the CState or CPlay slot of the same name
+method:CSplashState::LoadGameAssetNamespaces	method	CSplashState::LoadGameAssetNamespaces	include/Gruntz/SplashState.h	0	ours			c4d752ce0877	keep	override of the CState or CPlay slot of the same name
+method:CSplashState::OnKeyDown	method	CSplashState::OnKeyDown	include/Gruntz/SplashState.h	0	ours			c4d752ce0877	keep	override of the CState or CPlay slot of the same name
+method:CSplashState::OnLButtonDown	method	CSplashState::OnLButtonDown	include/Gruntz/SplashState.h	0	ours			c4d752ce0877	keep	override of the CState or CPlay slot of the same name
+method:CSplashState::ReleaseResources	method	CSplashState::ReleaseResources	include/Gruntz/SplashState.h	1	ours			c4d752ce0877	keep	override of CState::ReleaseResources
+method:CSplashState::Render	method	CSplashState::Render	include/Gruntz/SplashState.h	0	ours			c4d752ce0877	keep	override of the CState or CPlay slot of the same name
+method:CSplashState::RestoreDisplay	method	CSplashState::RestoreDisplay	include/Gruntz/SplashState.h	0	ours			c4d752ce0877	keep	override of the CState or CPlay slot of the same name
+method:CSplashState::RestoreGraphics	method	CSplashState::RestoreGraphics	include/Gruntz/SplashState.h	1	ours			c4d752ce0877	keep	override of the CState or CPlay slot of the same name
 file:SpotLight.h	file	SpotLight.h	include/Gruntz/SpotLight.h	2	ours			f132661cd1f2	pending	
 class:CSpotLight	class	CSpotLight	include/Gruntz/SpotLight.h	13	rtti	RTTI class CSpotLight		fb9ffd814851	auto:rtti	
 field:CSpotLight::m_orbitAngle	field	CSpotLight::m_orbitAngle	include/Gruntz/SpotLight.h	14	ours			1e05a4dabcb3	pending	
@@ -7788,7 +7776,7 @@ method:CSpotLight::SerializeDispatch	method	CSpotLight::SerializeDispatch	includ
 method:CSpotLight::Tick	method	CSpotLight::Tick	include/Gruntz/SpotLight.h	1	ours			ad3c21086b63	pending	
 method:CSpotLight::Update	method	CSpotLight::Update	include/Gruntz/SpotLight.h	1	ours			ad3c21086b63	pending	
 file:SpotLightActReg.h	file	SpotLightActReg.h	include/Gruntz/SpotLightActReg.h	1	ours			4a4e92de91d3	pending	
-file:Sprite.h	file	Sprite.h	include/Gruntz/Sprite.h	63	ours			01e66fbc0882	pending	
+file:Sprite.h	file	Sprite.h	include/Gruntz/Sprite.h	62	ours			01e66fbc0882	pending	
 file:SpriteRefTable.h	file	SpriteRefTable.h	include/Gruntz/SpriteRefTable.h	122	ours			18b2006554f2	pending	
 class:CGruntPalette	class	CGruntPalette	include/Gruntz/SpriteRefTable.h	18	ours			0b790c189102	pending	
 class:CGruntPaletteTable	class	CGruntPaletteTable	include/Gruntz/SpriteRefTable.h	15	ours			0b790c189102	pending	
@@ -7855,7 +7843,7 @@ field:CState::m_mgr	field	CState::m_mgr	include/Gruntz/State.h	296	ours			af2086
 field:CState::m_ownedSurface0	field	CState::m_ownedSurface0	include/Gruntz/State.h	4	ours			af2086da2056	pending	
 field:CState::m_ownedSurface1	field	CState::m_ownedSurface1	include/Gruntz/State.h	4	ours			af2086da2056	pending	
 field:CState::m_previousStateId	field	CState::m_previousStateId	include/Gruntz/State.h	9	ours			af2086da2056	pending	
-field:CState::m_ready	field	CState::m_ready	include/Gruntz/State.h	8	ours			af2086da2056	pending	
+field:CState::m_ready	field	CState::m_ready	include/Gruntz/State.h	9	ours			af2086da2056	pending	
 field:CState::m_reserved14c	field	CState::m_reserved14c	include/Gruntz/State.h	5	ours		address-name	7f89dd212b2a	pending	
 field:CState::m_reserved38	field	CState::m_reserved38	include/Gruntz/State.h	5	ours		address-name	7f89dd212b2a	pending	
 field:CState::m_reserved44	field	CState::m_reserved44	include/Gruntz/State.h	5	ours		address-name	7f89dd212b2a	pending	
@@ -7866,7 +7854,7 @@ field:CState::m_stateResources	field	CState::m_stateResources	include/Gruntz/Sta
 field:CState::m_statusBarDragOffsetX	field	CState::m_statusBarDragOffsetX	include/Gruntz/State.h	6	ours			af2086da2056	pending	
 field:CState::m_statusBarDragOffsetY	field	CState::m_statusBarDragOffsetY	include/Gruntz/State.h	7	ours			af2086da2056	pending	
 field:CState::m_versionString	field	CState::m_versionString	include/Gruntz/State.h	6	ours			af2086da2056	pending	
-field:CState::m_world	field	CState::m_world	include/Gruntz/State.h	529	ours			af2086da2056	pending	
+field:CState::m_world	field	CState::m_world	include/Gruntz/State.h	531	ours			af2086da2056	pending	
 method:CState::CompleteLevel	method	CState::CompleteLevel	include/Gruntz/State.h	1	ours			7062cb6e687d	pending	
 method:CState::DrawScreenTextImage	method	CState::DrawScreenTextImage	include/Gruntz/State.h	0	ours			7062cb6e687d	pending	
 method:CState::DrawStateText	method	CState::DrawStateText	include/Gruntz/State.h	0	ours			7062cb6e687d	pending	
@@ -7911,7 +7899,6 @@ method:CState::ShadeBackBuffer	method	CState::ShadeBackBuffer	include/Gruntz/Sta
 method:CState::StateResources	method	CState::StateResources	include/Gruntz/State.h	18	ours			7062cb6e687d	pending	
 method:CState::UnusedStateAction	method	CState::UnusedStateAction	include/Gruntz/State.h	0	ours			7062cb6e687d	pending	
 method:CState::World	method	CState::World	include/Gruntz/State.h	20	ours			7062cb6e687d	pending	
-file:StateDispatch.h	file	StateDispatch.h	include/Gruntz/StateDispatch.h	1	ours			b16049f75c80	pending	
 file:StateId.h	file	StateId.h	include/Gruntz/StateId.h	42	ours			70a2fff36ce6	pending	
 enum:StateId	enum	StateId	include/Gruntz/StateId.h	0	ours			9b92fea1e554	pending	
 enumerator:StateId::STATE_ANIMWORKER	enumerator	StateId::STATE_ANIMWORKER	include/Gruntz/StateId.h	0	ours			ce212324f617	pending	
@@ -7930,7 +7917,7 @@ method:CStaticHazard::RegisterActs	method	CStaticHazard::RegisterActs	include/Gr
 method:CStaticHazard::SerializeDispatch	method	CStaticHazard::SerializeDispatch	include/Gruntz/StaticHazard.h	0	ours			6dfdd25d3a11	pending	
 method:CStaticHazard::UpdateActiveState	method	CStaticHazard::UpdateActiveState	include/Gruntz/StaticHazard.h	1	ours			6dfdd25d3a11	pending	
 method:CStaticHazard::UpdateIdleState	method	CStaticHazard::UpdateIdleState	include/Gruntz/StaticHazard.h	1	ours			6dfdd25d3a11	pending	
-file:StatusBarDock.h	file	StatusBarDock.h	include/Gruntz/StatusBarDock.h	52	ours			14549a487eee	pending	
+file:StatusBarDock.h	file	StatusBarDock.h	include/Gruntz/StatusBarDock.h	51	ours			14549a487eee	pending	
 enum:StatusBarDock	enum	StatusBarDock	include/Gruntz/StatusBarDock.h	15	ours			c5cb815d994f	pending	
 enumerator:StatusBarDock::STATUSBAR_DOCK_LEFT	enumerator	StatusBarDock::STATUSBAR_DOCK_LEFT	include/Gruntz/StatusBarDock.h	14	ours			651eaecbd06d	pending	
 enumerator:StatusBarDock::STATUSBAR_DOCK_RIGHT	enumerator	StatusBarDock::STATUSBAR_DOCK_RIGHT	include/Gruntz/StatusBarDock.h	16	ours			651eaecbd06d	pending	
@@ -8631,7 +8618,7 @@ method:CTimeBomb::GetTypeTag	method	CTimeBomb::GetTypeTag	include/Gruntz/TimeBom
 method:CTimeBomb::RegisterActs	method	CTimeBomb::RegisterActs	include/Gruntz/TimeBomb.h	1	ours			1793e27b09a5	pending	
 method:CTimeBomb::SerializeDispatch	method	CTimeBomb::SerializeDispatch	include/Gruntz/TimeBomb.h	0	ours			1793e27b09a5	pending	
 method:CTimeBomb::UpdateCountdown	method	CTimeBomb::UpdateCountdown	include/Gruntz/TimeBomb.h	1	ours			1793e27b09a5	pending	
-file:Timer.h	file	Timer.h	include/Gruntz/Timer.h	46	ours			5527a97ebf9c	pending	
+file:Timer.h	file	Timer.h	include/Gruntz/Timer.h	45	ours			5527a97ebf9c	pending	
 class:CLevelTimer	class	CLevelTimer	include/Gruntz/Timer.h	17	ours			96dd5cf9476b	pending	
 field:CLevelTimer::m_active	field	CLevelTimer::m_active	include/Gruntz/Timer.h	7	ours			5951b7b3c29b	pending	
 field:CLevelTimer::m_baseX	field	CLevelTimer::m_baseX	include/Gruntz/Timer.h	13	ours			5951b7b3c29b	pending	
@@ -8822,7 +8809,7 @@ method:CUFO::UpdateMovement	method	CUFO::UpdateMovement	include/Gruntz/Ufo.h	0	o
 file:UserLogic.h	file	UserLogic.h	include/Gruntz/UserLogic.h	165	ours			336ce941ac99	pending	
 class:CTileTrigger	class	CTileTrigger	include/Gruntz/UserLogic.h	21	rtti	RTTI class CTileTrigger		1478f6e8e213	auto:rtti	
 class:CUserBase	class	CUserBase	include/Gruntz/UserLogic.h	2	rtti	RTTI class CUserBase		1478f6e8e213	auto:rtti	
-class:CUserLogic	class	CUserLogic	include/Gruntz/UserLogic.h	370	rtti	RTTI class CUserLogic		1478f6e8e213	auto:rtti	
+class:CUserLogic	class	CUserLogic	include/Gruntz/UserLogic.h	369	rtti	RTTI class CUserLogic		1478f6e8e213	auto:rtti	
 class:CWapX	class	CWapX	include/Gruntz/UserLogic.h	122	rtti	RTTI class CWapX		1478f6e8e213	auto:rtti	
 enum:CUserLogic::EInlineBase	enum	CUserLogic::EInlineBase	include/Gruntz/UserLogic.h	9	ours			27926168fed3	pending	
 enumerator:CUserLogic::EInlineBase::INLINE_BASE	enumerator	CUserLogic::EInlineBase::INLINE_BASE	include/Gruntz/UserLogic.h	80	ours			a563dcca485f	pending	
@@ -8944,8 +8931,8 @@ global:g_savedSoundVolume	global	g_savedSoundVolume	include/Gruntz/VideoConfig.h
 global:g_savedVoiceEnabled	global	g_savedVoiceEnabled	include/Gruntz/VideoConfig.h	2	ours			387578f36f4b	pending	
 global:g_savedVoiceVolume	global	g_savedVoiceVolume	include/Gruntz/VideoConfig.h	2	ours			387578f36f4b	pending	
 global:g_unusedMusicEnabledSnapshot	global	g_unusedMusicEnabledSnapshot	include/Gruntz/VideoConfig.h	1	ours			387578f36f4b	pending	
-file:View.h	file	View.h	include/Gruntz/View.h	47	ours			3a60d97de991	pending	
-file:ViewportResizeMode.h	file	ViewportResizeMode.h	include/Gruntz/ViewportResizeMode.h	45	ours			eca7e32b4a86	pending	
+file:View.h	file	View.h	include/Gruntz/View.h	46	ours			3a60d97de991	pending	
+file:ViewportResizeMode.h	file	ViewportResizeMode.h	include/Gruntz/ViewportResizeMode.h	44	ours			eca7e32b4a86	pending	
 enum:ViewportResizeMode	enum	ViewportResizeMode	include/Gruntz/ViewportResizeMode.h	2	ours			efdcbe169653	pending	
 enumerator:ViewportResizeMode::VIEW_RESIZE_EXPAND	enumerator	ViewportResizeMode::VIEW_RESIZE_EXPAND	include/Gruntz/ViewportResizeMode.h	1	ours			f34b3b186f82	pending	
 enumerator:ViewportResizeMode::VIEW_RESIZE_IDLE	enumerator	ViewportResizeMode::VIEW_RESIZE_IDLE	include/Gruntz/ViewportResizeMode.h	4	ours			f34b3b186f82	pending	
@@ -9320,13 +9307,13 @@ global:g_warpUStep	global	g_warpUStep	include/Image/WarpTextureBlit.h	6	ours			d
 global:g_warpV	global	g_warpV	include/Image/WarpTextureBlit.h	12	ours			d8aebb2726a1	pending	
 global:g_warpVStep	global	g_warpVStep	include/Image/WarpTextureBlit.h	9	ours			d8aebb2726a1	pending	
 file:Ints.h	file	Ints.h	include/Ints.h	260	ours			147c9098506d	pending	
-typedef:b32	typedef	b32	include/Ints.h	1123	ours			384d2ce2574b	pending	
+typedef:b32	typedef	b32	include/Ints.h	1214	ours			384d2ce2574b	pending	
 typedef:i16	typedef	i16	include/Ints.h	94	ours			384d2ce2574b	pending	
-typedef:i32	typedef	i32	include/Ints.h	14534	ours			384d2ce2574b	pending	
+typedef:i32	typedef	i32	include/Ints.h	14434	ours			384d2ce2574b	pending	
 typedef:i64	typedef	i64	include/Ints.h	39	ours			384d2ce2574b	pending	
 typedef:i8	typedef	i8	include/Ints.h	3	ours			384d2ce2574b	pending	
 typedef:u16	typedef	u16	include/Ints.h	450	ours			384d2ce2574b	pending	
-typedef:u32	typedef	u32	include/Ints.h	1288	ours			384d2ce2574b	pending	
+typedef:u32	typedef	u32	include/Ints.h	1290	ours			384d2ce2574b	pending	
 typedef:u64	typedef	u64	include/Ints.h	0	ours			384d2ce2574b	pending	
 typedef:u8	typedef	u8	include/Ints.h	863	ours			384d2ce2574b	pending	
 file:FileMem.h	file	FileMem.h	include/Io/FileMem.h	99	ours			96f42def7bbf	pending	
@@ -9363,7 +9350,7 @@ function:SaveGame	function	SaveGame	include/Io/GameSave.h	1	ours			60a22eca1a32	
 global:g_saveBuf	global	g_saveBuf	include/Io/GameSave.h	9	ours			b41cf815935d	pending	
 global:g_savedMenuCmd	global	g_savedMenuCmd	include/Io/GameSave.h	12	ours			b41cf815935d	pending	
 file:MoviePlayer.h	file	MoviePlayer.h	include/Io/MoviePlayer.h	3	ours			d5187fa9e8a3	pending	
-class:CMoviePlayer	class	CMoviePlayer	include/Io/MoviePlayer.h	28	ours			2c75c38aa099	pending	
+class:CMoviePlayer	class	CMoviePlayer	include/Io/MoviePlayer.h	27	ours			2c75c38aa099	pending	
 enum:MovieLayout	enum	MovieLayout	include/Io/MoviePlayer.h	12	ours			841c6714a658	pending	
 enum:MoviePlaybackResult	enum	MoviePlaybackResult	include/Io/MoviePlayer.h	5	ours			841c6714a658	pending	
 enumerator:MOVIE_OPEN_DEFAULT	enumerator	MOVIE_OPEN_DEFAULT	include/Io/MoviePlayer.h	1	ours			dd0d1b50efa3	pending	
@@ -10039,7 +10026,7 @@ file:RectMacros.h	file	RectMacros.h	include/RectMacros.h	132	ours			9c98c40f2cac
 macro:OFFSET_RECT_COMPONENTS	macro	OFFSET_RECT_COMPONENTS	include/RectMacros.h	4	ours			9baa92d67f36	pending	
 macro:OFFSET_RECT_X_EDGES	macro	OFFSET_RECT_X_EDGES	include/RectMacros.h	4	ours			9baa92d67f36	pending	
 macro:OFFSET_RECT_Y_EDGES	macro	OFFSET_RECT_Y_EDGES	include/RectMacros.h	5	ours			9baa92d67f36	pending	
-macro:SET_POINT_COMPONENTS	macro	SET_POINT_COMPONENTS	include/RectMacros.h	17	ours			9baa92d67f36	pending	
+macro:SET_POINT_COMPONENTS	macro	SET_POINT_COMPONENTS	include/RectMacros.h	15	ours			9baa92d67f36	pending	
 macro:SET_RECT_COMPONENTS	macro	SET_RECT_COMPONENTS	include/RectMacros.h	55	ours			9baa92d67f36	pending	
 macro:SET_RECT_XY_EXTENTS	macro	SET_RECT_XY_EXTENTS	include/RectMacros.h	10	ours			9baa92d67f36	pending	
 macro:SET_SIZE_COMPONENTS	macro	SET_SIZE_COMPONENTS	include/RectMacros.h	10	ours			9baa92d67f36	pending	
@@ -10208,7 +10195,7 @@ method:CRezTypeHashTable::GetLast	method	CRezTypeHashTable::GetLast	include/RezM
 method:CRezTypeHashTable::HashFunc	method	CRezTypeHashTable::HashFunc	include/RezMgr/rezhash.h	2	lineage	avp2-rezmgr-rezhash-h		1511172ceed2	auto:lineage	
 method:CRezTypeHashTable::Insert	method	CRezTypeHashTable::Insert	include/RezMgr/rezhash.h	1	lineage	avp2-rezmgr-rezhash-h		1511172ceed2	auto:lineage	
 file:rezmgr.h	file	rezmgr.h	include/RezMgr/rezmgr.h	182	lineage	avp2-rezmgr-rezmgr-h		2aa59e5dfefb	auto:lineage	
-class:CRezDir	class	CRezDir	include/RezMgr/rezmgr.h	222	string	word in: CRezDir::Load Failed! (File is not sorted!)		9571030b1d05	pending	
+class:CRezDir	class	CRezDir	include/RezMgr/rezmgr.h	219	string	word in: CRezDir::Load Failed! (File is not sorted!)		9571030b1d05	pending	
 class:CRezItm	class	CRezItm	include/RezMgr/rezmgr.h	155	lineage	avp2-rezmgr-rezmgr-h		2db7932bbab5	auto:lineage	
 class:CRezMgr	class	CRezMgr	include/RezMgr/rezmgr.h	57	lineage	avp2-rezmgr-rezmgr-h		2db7932bbab5	auto:lineage	
 class:CRezMgr::CRezItmChunk	class	CRezMgr::CRezItmChunk	include/RezMgr/rezmgr.h	7	lineage	avp2-rezmgr-rezmgr-h		2db7932bbab5	auto:lineage	
@@ -10639,7 +10626,7 @@ field:CWapObj::m_world	field	CWapObj::m_world	include/Wap32/WapObj.h	45	ours			c
 method:CWapObj::AddFlags	method	CWapObj::AddFlags	include/Wap32/WapObj.h	63	ours			b4bd5383eb34	keep	our name; fits its body; callers in other lanes not re-read
 method:CWapObj::ClearFlags	method	CWapObj::ClearFlags	include/Wap32/WapObj.h	8	ours			b4bd5383eb34	keep	our name; fits its body; callers in other lanes not re-read
 method:CWapObj::GetClassId	method	CWapObj::GetClassId	include/Wap32/WapObj.h	5	ours			b4bd5383eb34	keep	our name; fits its body; callers in other lanes not re-read
-method:CWapObj::GetWorld	method	CWapObj::GetWorld	include/Wap32/WapObj.h	297	ours			b4bd5383eb34	keep	our name; fits its body; callers in other lanes not re-read
+method:CWapObj::GetWorld	method	CWapObj::GetWorld	include/Wap32/WapObj.h	299	ours			b4bd5383eb34	keep	our name; fits its body; callers in other lanes not re-read
 method:CWapObj::IsLoaded	method	CWapObj::IsLoaded	include/Wap32/WapObj.h	0	ours			b4bd5383eb34	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
 method:CWapObj::IsReady	method	CWapObj::IsReady	include/Wap32/WapObj.h	0	ours			b4bd5383eb34	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
 method:CWapObj::Unload	method	CWapObj::Unload	include/Wap32/WapObj.h	0	ours			b4bd5383eb34	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
@@ -11283,7 +11270,7 @@ method:_zvec::get	method	_zvec::get	include/ZTools/ZVec.h	0	lineage	reassess-zve
 method:_zvec::high	method	_zvec::high	include/ZTools/ZVec.h	0	lineage	reassess-zvec-high-low		c061979c5863	auto:lineage	
 method:_zvec::low	method	_zvec::low	include/ZTools/ZVec.h	0	ours			fc3193d3f7f8	pending	
 file:rva.h	file	rva.h	include/rva.h	263	ours			200f902e2fda	pending	
-macro:DATA	macro	DATA	include/rva.h	515	ours			a653078ff8e7	pending	
+macro:DATA	macro	DATA	include/rva.h	514	ours			a653078ff8e7	pending	
 macro:DATA_COMPGEN	macro	DATA_COMPGEN	include/rva.h	0	ours			a653078ff8e7	pending	
 macro:DATA_MESSAGE_MAP	macro	DATA_MESSAGE_MAP	include/rva.h	6	ours			a653078ff8e7	pending	
 macro:OVERRIDE	macro	OVERRIDE	include/rva.h	711	ours			a653078ff8e7	pending	
@@ -11423,8 +11410,10 @@ global:s_registryHelper@AdvancedOptions.cpp	global	s_registryHelper	src/Gruntz/A
 typedef:AdvancedOptionsDlgId@AdvancedOptions.cpp	typedef	AdvancedOptionsDlgId	src/Gruntz/AdvancedOptions.cpp	0	ours			ff1c539141ab	pending	
 file:AniPlayer.cpp	file	AniPlayer.cpp	src/Gruntz/AniPlayer.cpp	1	ours			328fc5bc4f8a	pending	
 file:AreaMgr.cpp	file	AreaMgr.cpp	src/Gruntz/AreaMgr.cpp	1	ours			965530dcfc61	pending	
-file:Attract.cpp	file	Attract.cpp	src/Gruntz/Attract.cpp	1	ours			1d0defcf23d5	pending	
-file:AttractState.cpp	file	AttractState.cpp	src/Gruntz/AttractState.cpp	1	ours			1ed7b8542d68	pending	
+file:Attract.cpp	file	Attract.cpp	src/Gruntz/Attract.cpp	1	ours			1d0defcf23d5	rename:State.cpp	all 17 functions of the object are CState code (two are filed under CPlay and CPreviewState); see proposals
+function:BltToSurface@Attract.cpp	function	BltToSurface	src/Gruntz/Attract.cpp	3	ours			e4c667e5b151	todo	belongs to CRenderSurface as an inline member; see proposals
+global:g_skipNextScreenShade@Attract.cpp	global	g_skipNextScreenShade	src/Gruntz/Attract.cpp	4	ours			9c3a393cb99c	keep	skips one ShadeAndPresentScreen or ShadeBackBuffer
+file:AttractState.cpp	file	AttractState.cpp	src/Gruntz/AttractState.cpp	1	ours			1ed7b8542d68	rename:Attract.cpp	the object holds only CAttract; header Attract.h
 file:BattlezDlgColors.cpp	file	BattlezDlgColors.cpp	src/Gruntz/BattlezDlgColors.cpp	1	ours			d5074dedee64	keep	named for the class it holds (CBattlezDlgColors); the unit also holds the CBattlezDlgCustom constructor at 0x18030 while the rest of that class is in customleveldlg: the object boundary 0x17d48..0x180e0 deserves a check by the dialogs lane
 file:BattlezMapConfig.cpp	file	BattlezMapConfig.cpp	src/Gruntz/BattlezMapConfig.cpp	1	ours			271c1379f738	rename:BattlezAiController.cpp	proposal (units.toml, config tables): the file is the CBattlezAiController class; LoadConfig is one method of 46
 function:AdoptBattlezRoute@BattlezMapConfig.cpp	function	AdoptBattlezRoute	src/Gruntz/BattlezMapConfig.cpp	2	ours			eacbb7c84fbd	keep	file-local helper, two sites
@@ -11489,11 +11478,12 @@ global:g_cheatWaWa@CheatMgr.cpp	global	g_cheatWaWa	src/Gruntz/CheatMgr.cpp	1	our
 global:g_cheatWildWacky@CheatMgr.cpp	global	g_cheatWildWacky	src/Gruntz/CheatMgr.cpp	1	ours			b9b8c7239cfd	pending	
 file:CheckpointDlg.cpp	file	CheckpointDlg.cpp	src/Gruntz/CheckpointDlg.cpp	1	ours			8846a494c336	pending	
 file:CmdScrollApply.cpp	file	CmdScrollApply.cpp	src/Gruntz/CmdScrollApply.cpp	1	ours			a1bbc7f2ebe6	pending	
-file:CreditsState.cpp	file	CreditsState.cpp	src/Gruntz/CreditsState.cpp	1	ours			df1df8bb6380	pending	
-global:s_msToSeconds@CreditsState.cpp	global	s_msToSeconds	src/Gruntz/CreditsState.cpp	1	ours			e57d7d844d3a	pending	
-global:s_screenH@CreditsState.cpp	global	s_screenH	src/Gruntz/CreditsState.cpp	3	ours			e57d7d844d3a	pending	
-global:s_scrollRate@CreditsState.cpp	global	s_scrollRate	src/Gruntz/CreditsState.cpp	2	ours			e57d7d844d3a	pending	
-global:s_stepScale@CreditsState.cpp	global	s_stepScale	src/Gruntz/CreditsState.cpp	1	ours			e57d7d844d3a	pending	
+file:CreditsState.cpp	file	CreditsState.cpp	src/Gruntz/CreditsState.cpp	1	ours			df1df8bb6380	keep	holds CCreditsState
+global:g_clipRegionEnabled@CreditsState.cpp	global	g_clipRegionEnabled	src/Gruntz/CreditsState.cpp	2	ours			e57d7d844d3a	keep	selects m_clipRegion around the credits text; never written
+global:s_msPerSecond@CreditsState.cpp	global	s_msPerSecond	src/Gruntz/CreditsState.cpp	1	ours			e57d7d844d3a	keep	1000.0
+global:s_msToSeconds@CreditsState.cpp	global	s_msToSeconds	src/Gruntz/CreditsState.cpp	1	ours			e57d7d844d3a	keep	0.001 applied to milliseconds
+global:s_screenHeight@CreditsState.cpp	global	s_screenHeight	src/Gruntz/CreditsState.cpp	3	ours			e57d7d844d3a	keep	480.0
+global:s_scrollPixelsPerMs@CreditsState.cpp	global	s_scrollPixelsPerMs	src/Gruntz/CreditsState.cpp	2	ours			e57d7d844d3a	keep	0.025
 file:CursorSnapSprite.cpp	file	CursorSnapSprite.cpp	src/Gruntz/CursorSnapSprite.cpp	1	ours			6c77f1a06815	pending	
 global:CActRegPool::s_table@CursorSnapSprite.cpp	global	CActRegPool::s_table	src/Gruntz/CursorSnapSprite.cpp	1	ours			a98bce3b0742	pending	
 file:CustomLevelDlg.cpp	file	CustomLevelDlg.cpp	src/Gruntz/CustomLevelDlg.cpp	1	ours			96d8822f4814	pending	
@@ -11506,7 +11496,7 @@ global:g_customWorldParent@CustomWorldDialog.cpp	global	g_customWorldParent	src/
 global:g_levelStr@CustomWorldDialog.cpp	global	g_levelStr	src/Gruntz/CustomWorldDialog.cpp	2	ours			efe5c940d182	pending	
 global:g_pathStr@CustomWorldDialog.cpp	global	g_pathStr	src/Gruntz/CustomWorldDialog.cpp	18	ours			efe5c940d182	pending	
 global:g_selectedCustomWorldName@CustomWorldDialog.cpp	global	g_selectedCustomWorldName	src/Gruntz/CustomWorldDialog.cpp	3	ours			efe5c940d182	pending	
-file:Demo.cpp	file	Demo.cpp	src/Gruntz/Demo.cpp	1	ours			0194b92525c7	pending	
+file:Demo.cpp	file	Demo.cpp	src/Gruntz/Demo.cpp	1	ours			0194b92525c7	keep	holds CDemo and the two demo logics
 file:DestructButton.cpp	file	DestructButton.cpp	src/Gruntz/DestructButton.cpp	1	ours			b79b9ed592d6	pending	
 file:Dialogs.cpp	file	Dialogs.cpp	src/Gruntz/Dialogs.cpp	1	ours			fd8d697de7f8	pending	
 function:BattlezMapComboEditProc@Dialogs.cpp	function	BattlezMapComboEditProc	src/Gruntz/Dialogs.cpp	1	ours			5fe43fce0032	pending	
@@ -11639,7 +11629,7 @@ function:FillDifficultyCombo@GruntzPlayer.cpp	function	FillDifficultyCombo	src/G
 file:GruntzWnd.cpp	file	GruntzWnd.cpp	src/Gruntz/GruntzWnd.cpp	1	ours			166c596111c0	pending	
 file:HazardLogic.cpp	file	HazardLogic.cpp	src/Gruntz/HazardLogic.cpp	1	ours			8406bbee2e4a	pending	
 global:CActRegPool::s_table@HazardLogic.cpp	global	CActRegPool::s_table	src/Gruntz/HazardLogic.cpp	6	ours			e900e37cb496	pending	
-file:HelpState.cpp	file	HelpState.cpp	src/Gruntz/HelpState.cpp	1	ours			adcf010ab54e	pending	
+file:HelpState.cpp	file	HelpState.cpp	src/Gruntz/HelpState.cpp	1	ours			adcf010ab54e	keep	holds CHelpState; the other states' inline members moved to their headers
 file:InGameIcon.cpp	file	InGameIcon.cpp	src/Gruntz/InGameIcon.cpp	1	ours			063b02868dfd	pending	
 global:CActRegPool::s_table@InGameIcon.cpp	global	CActRegPool::s_table	src/Gruntz/InGameIcon.cpp	4	ours			0e7240ba41d3	pending	
 file:InputDeviceConfig.cpp	file	InputDeviceConfig.cpp	src/Gruntz/InputDeviceConfig.cpp	1	ours			5a0e27bd279b	pending	
@@ -11773,14 +11763,13 @@ enumerator:SERIAL_SYNC_MARKER_BASE@SerialObjectFactory.cpp	enumerator	SERIAL_SYN
 function:SerializeSyncMarker@SerialObjectFactory.cpp	function	SerializeSyncMarker	src/Gruntz/SerialObjectFactory.cpp	0	ours			e9ad9cec7cd6	pending	
 file:SoundFontPath.cpp	file	SoundFontPath.cpp	src/Gruntz/SoundFontPath.cpp	1	ours			90170714f82e	pending	
 file:Sparam.cpp	file	Sparam.cpp	src/Gruntz/Sparam.cpp	1	ours			a9bf35ac2aa1	pending	
-file:SplashState.cpp	file	SplashState.cpp	src/Gruntz/SplashState.cpp	1	ours			e9d5807458ed	pending	
-global:CStringStaticPool::s_value@SplashState.cpp	global	CStringStaticPool::s_value	src/Gruntz/SplashState.cpp	5	ours			e6778f48e008	pending	
+file:SplashState.cpp	file	SplashState.cpp	src/Gruntz/SplashState.cpp	1	ours			e9d5807458ed	keep	holds CSplashState
 file:SpriteLoaders.cpp	file	SpriteLoaders.cpp	src/Gruntz/SpriteLoaders.cpp	1	ours			25f1e755c556	pending	
 file:SpriteRef.cpp	file	SpriteRef.cpp	src/Gruntz/SpriteRef.cpp	1	ours			f70a76206a61	pending	
 file:SpriteRefTable.cpp	file	SpriteRefTable.cpp	src/Gruntz/SpriteRefTable.cpp	1	ours			8fc9d2b6867f	pending	
 file:StartUpPrompt.cpp	file	StartUpPrompt.cpp	src/Gruntz/StartUpPrompt.cpp	1	ours			2f69a3d453c7	pending	
-file:StateDispatch.cpp	file	StateDispatch.cpp	src/Gruntz/StateDispatch.cpp	1	ours			d895ec9cfc6c	pending	
-file:StateReleaseResources.cpp	file	StateReleaseResources.cpp	src/Gruntz/StateReleaseResources.cpp	1	ours			2cfc27516e8b	pending	
+file:StateDispatch.cpp	file	StateDispatch.cpp	src/Gruntz/StateDispatch.cpp	1	ours			d895ec9cfc6c	rename:LevelTime.cpp	the object holds only CLevelTime (constructor and logic dispatch); header LevelTime.h
+file:StateReleaseResources.cpp	file	StateReleaseResources.cpp	src/Gruntz/StateReleaseResources.cpp	1	ours			2cfc27516e8b	rename:State.cpp	one function of CState between GameAssetNamespaces.cpp and Attract.cpp; the three are one object, see proposals
 file:StaticHazard.cpp	file	StaticHazard.cpp	src/Gruntz/StaticHazard.cpp	1	ours			3552047b0604	pending	
 global:CActRegPool::s_table@StaticHazard.cpp	global	CActRegPool::s_table	src/Gruntz/StaticHazard.cpp	2	ours			5fa9d42f228e	pending	
 file:StatusBarItem.cpp	file	StatusBarItem.cpp	src/Gruntz/StatusBarItem.cpp	1	ours			1fcfb2558aeb	pending	
