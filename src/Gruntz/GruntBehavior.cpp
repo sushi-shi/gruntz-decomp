@@ -3002,80 +3002,71 @@ i32 CGrunt::StartEntranceAnimation(GruntEntranceMode mode) {
     m_entranceArmed = true;
     m_entranceCommitted = false;
     m_busy = true;
-    CWwdSpriteObject* h = m_object;
-    h->SetSortKey(SORTKEY_ACTOR);
+    m_object->SetSortKey(SORTKEY_ACTOR);
 
     Deselect();
 
-    CString key;
+    CString imageSetName;
 
-    CAnimationSequence* found;
+    CAnimationSequence* entranceAnimation;
 
     if (mode == GRUNT_ENTRANCE_WORMHOLE) {
-        i32 onScreen = 0;
-        {
-            i32 y = m_object->m_screenY;
-            i32 x = m_object->m_screenX;
-            if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
-                onScreen = 1;
-            } else {
-
-                CTriggerMgr* tm = g_gameReg->GetTriggerMgr();
-                CGrunt* focus = tm->SoleSelectedGrunt();
-                if (this == focus && m_playerIndex == g_curPlayer) {
-                    onScreen = 1;
-                }
-            }
+        b32 playVoice = false;
+        if (::PtInRect(g_gameReg->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
+            playVoice = true;
+        } else if (this == g_gameReg->GetTriggerMgr()->SoleSelectedGrunt()
+                   && m_playerIndex == g_curPlayer) {
+            playVoice = true;
         }
 
-        i32 r = GetRandom(0, 0x1e0);
-        if (r > 0x140) {
-            found = MapFind<CAnimationSequence>(
+        i32 roll = GetRandom(0, 480);
+        if (roll > 320) {
+            entranceAnimation = MapFind<CAnimationSequence>(
                 m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
                 "GRUNTZ_ENTRANCEZ_ONE"
             );
-            if (onScreen) {
+            if (playVoice != false) {
                 g_gameReg->VoiceMgr()->PlayVoice(this, VOICE_ENTRANCEZ_ONE, -1, 0, -1, -1);
             }
-            key = "GRUNTZ_ENTRANCEZ";
-        } else if (r > 0xa0) {
-            found = MapFind<CAnimationSequence>(
+            imageSetName = "GRUNTZ_ENTRANCEZ";
+        } else if (roll > 160) {
+            entranceAnimation = MapFind<CAnimationSequence>(
                 m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
                 "GRUNTZ_ENTRANCEZ_TWO"
             );
-            if (onScreen) {
+            if (playVoice != false) {
                 g_gameReg->VoiceMgr()->PlayVoice(this, VOICE_ENTRANCEZ_TWO, -1, 0, -1, -1);
             }
-            key = "GRUNTZ_ENTRANCEZ";
+            imageSetName = "GRUNTZ_ENTRANCEZ";
         } else {
-            found = MapFind<CAnimationSequence>(
+            entranceAnimation = MapFind<CAnimationSequence>(
                 m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
                 "GRUNTZ_ENTRANCEZ_THREE"
             );
-            if (onScreen) {
+            if (playVoice != false) {
                 g_gameReg->VoiceMgr()->PlayVoice(this, VOICE_ENTRANCEZ_THREE, -1, 0, -1, -1);
             }
-            key = "GRUNTZ_ENTRANCEZ";
+            imageSetName = "GRUNTZ_ENTRANCEZ";
         }
     } else if (mode == GRUNT_ENTRANCE_DROP) {
-        found = MapFind<CAnimationSequence>(
+        entranceAnimation = MapFind<CAnimationSequence>(
             m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
             "GRUNTZ_ENTRANCEZ_DROP"
         );
-        key = "GRUNTZ_ENTRANCEZ_DROP";
+        imageSetName = "GRUNTZ_ENTRANCEZ_DROP";
     } else {
-        found = MapFind<CAnimationSequence>(
+        entranceAnimation = MapFind<CAnimationSequence>(
             m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
             "GRUNTZ_ENTRANCEZ_RESSURECT"
         );
-        key = "GRUNTZ_DEATHZ_MELT";
+        imageSetName = "GRUNTZ_DEATHZ_MELT";
     }
 
-    if (!found) {
+    if (entranceAnimation == NULL) {
         ResetIdleAnimation(1, 0, 0);
     } else {
-        SwitchAnimation(found);
-        APPLY_FIRST_ANIMATION_FRAME_SPRITE(key, desc, elem)
+        SwitchAnimation(entranceAnimation);
+        APPLY_FIRST_ANIMATION_FRAME_SPRITE(imageSetName, animation, record)
     }
     return 0;
 }
