@@ -30,6 +30,7 @@
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TriggerMgrRecords.h>
 #include <Gruntz/TypeKeyColl.h>
+#include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceManager.h>
 #include <Ints.h>
 #include <Lith/BDefs.h>
@@ -43,181 +44,146 @@
 
 // @early-stop
 RVA(0x000f71c0, 0x721)
-i32 CGrunt::StepToolThiefBehavior() {
-    this->m_defenderPx = this->m_lastTilePx;
-    if (!this->CoordsEmpty()
-        && g_gameReg->GetTriggerMgr()->UnitAt(0, this->m_arrivalCell.m_x) == NULL) {
-        this->RecycleCoords();
-        this->m_arrivalCell.m_x = 0;
+b32 CGrunt::StepToolThiefBehavior() {
+    m_defenderPx = m_lastTilePx;
+    if (!CoordsEmpty() && g_gameReg->GetTriggerMgr()->UnitAt(0, m_arrivalCell.m_x) == NULL) {
+        RecycleCoords();
+        m_arrivalCell.m_x = 0;
     }
 
-    i32 reason = IDX(this->GetEquippedToolType());
-    if (reason == 0 && (reason = this->m_arrivalCell.m_x, reason >= 0) && reason < 0xf) {
-        CGrunt* slot = g_gameReg->GetTriggerMgr()->UnitAt(0, reason);
-        if (slot == NULL || slot->IsEntranceCommitted() == false) {
-            if (!this->CoordsEmpty()) {
-                this->RecycleCoords();
-            }
-            this->m_arrivalCell.m_x = -1;
-            return 1;
-        }
-
-        Coord slotTile;
-        Coord selfTileX;
-        Coord selfTileY;
-        slot->GetScreenTile(&slotTile);
-        i32 slotX = slotTile.m_x;
-        selfTileY.m_y = slotTile.m_y;
-        this->GetScreenPos(&selfTileX);
-        i32 selfX = selfTileX.m_x >> TILE_SHIFT_PX;
-        slot->GetScreenTile(&slotTile);
-        selfTileX = slotTile;
-        this->GetScreenPos(&selfTileY);
-        selfTileY.m_y >>= TILE_SHIFT_PX;
-        i32 dx = slotX - selfX;
-        i32 dy = selfTileX.m_y - selfTileY.m_y;
-        if (abs(dx) <= 1 && abs(dy) <= 1) {
-            PickupType r2 = slot->GetEquippedToolType();
-            if (r2 != PICKUP_WARPSTONE && r2 != PICKUP_BOMB) {
-                this->ApplyPickup(r2, 1, 0, 0);
-                slot->ApplyPickup(PICKUP_NONE, 1, 0, 0);
-                this->m_aiState = AISTATE_COOLDOWN;
-                if (this->CoordsEmpty()) {
-                    return 1;
+    if (GetEquippedToolType() == PICKUP_NONE && m_arrivalCell.m_x >= 0
+        && m_arrivalCell.m_x < TM_UNITS_PER_PLAYER) {
+        CGrunt* target = g_gameReg->GetTriggerMgr()->UnitAt(0, m_arrivalCell.m_x);
+        if (target != NULL && target->IsEntranceCommitted() != false) {
+            i32 dx = abs(target->ScanCell().m_x - ScanCell().m_x);
+            i32 dy = abs(target->ScanCell().m_y - ScanCell().m_y);
+            if (dx <= 1 && dy <= 1) {
+                PickupType tool = target->GetEquippedToolType();
+                if (tool != PICKUP_WARPSTONE && tool != PICKUP_BOMB) {
+                    ApplyPickup(tool, 1, 0, 0);
+                    target->ApplyPickup(PICKUP_NONE, 1, 0, 0);
+                    m_aiState = AISTATE_COOLDOWN;
+                    RecycleCoords();
+                    return true;
                 }
-                this->RecycleCoords();
-                return 1;
             }
+        } else {
+            RecycleCoords();
+            m_arrivalCell.m_x = -1;
+            return true;
         }
     }
 
-    reason = IDX(this->GetEquippedToolType());
-    if (reason != 0) {
-        FIND_NEAREST_ENEMY_AT_TARGET(g, atTarget)
-        b32 inCombat = this->m_inCombat;
-        if (inCombat != false) {
-            b32 attackQueued = this->m_attackQueued;
-            if (attackQueued == false) {
-                if (this->m_attackWindupActive != false) {
-                    return 1;
-                }
-                if (this->m_stamina >= STAMINA_FULL) {
-                    if (TryAttackRememberedTarget(1) != NULL) {
-                        return 1;
-                    }
-                    if (atTarget && g == NULL) {
-                        return 1;
-                    }
-                    if (this->m_inCombat == false) {
-                        return 1;
-                    }
-                    if (this->m_attackQueued != false) {
-                        return 1;
-                    }
-                    RESET_GRUNT_COMBAT_STATE(this)
-                    return 1;
-                } else {
-                    if (atTarget) {
-                        return 1;
-                    }
-                    if (this->m_inCombat == false) {
-                        return 1;
-                    }
-                    if (this->m_attackQueued != false) {
-                        return 1;
-                    }
-                    RESET_GRUNT_COMBAT_STATE(this)
-                    return 1;
-                }
-            } else {
-                this->m_attackQueued = false;
-            }
-            return 1;
-        }
-        this->m_defenderPx = this->m_lastTilePx;
-        if (g == NULL || GruntInRadius(g->GetPlayerIndex(), g->GetUnitIndex()) == 0) {
-            this->m_blockedVoicePending = false;
-            return 1;
-        }
-        if (this->m_inCombat == false && this->m_stamina >= STAMINA_FULL) {
-            i32 x = g->GetSpriteObject()->m_screenX;
-            if (GRUNT_X_AT_SAVED_POS(x, g) && g->GRUNT_SCREEN_Y_AT_SAVED_POS(m_object, g)
+    if (GetEquippedToolType() != PICKUP_NONE) {
+        FIND_NEAREST_ENEMY_AT_TARGET(enemy, atTarget)
 
-                && IsWithinReach(x, g->GetSpriteObject()->m_screenY) != 0) {
-                ATTACK_GRUNT(g);
+        if (IsInCombat() != false) {
+            if (IsAttackQueued() == false) {
+                if (m_attackWindupActive != false) {
+                    return true;
+                }
+                if (m_stamina >= STAMINA_FULL) {
+                    CGrunt* attacked = TryAttackRememberedTarget(1);
+                    if (attacked != NULL) {
+                        return true;
+                    }
+                    if (atTarget && enemy == NULL) {
+                        return true;
+                    }
+                    if (m_inCombat == false) {
+                        return true;
+                    }
+                    if (m_attackQueued != false) {
+                        return true;
+                    }
+                    RESET_GRUNT_COMBAT_STATE(this)
+                    return true;
+                }
+                if (atTarget) {
+                    return true;
+                }
+                if (m_inCombat == false) {
+                    return true;
+                }
+                if (m_attackQueued != false) {
+                    return true;
+                }
+                RESET_GRUNT_COMBAT_STATE(this)
+                return true;
             }
+            m_attackQueued = false;
+            return true;
         }
-        if (static_cast<u32>(this->m_dwell) <= DWELL_REPATH_MS) {
-            return 1;
-        }
-        Coord targetTile = ScreenTile(g);
-        if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, this->m_arrivalFlags, 1, 0) == 0) {
-            return 1;
-        }
-        if (this->m_blockedVoicePending != false) {
-            PLAY_VOICE_IF_VISIBLE(0x366);
-            this->m_blockedVoicePending = false;
-            this->m_dwell = 0;
-            return 1;
-        }
-    } else {
-        if (this->CoordsEmpty()) {
-            if (this->m_aiState != AISTATE_SEEK) {
-                return 1;
+
+        m_defenderPx = m_lastTilePx;
+        if (enemy != NULL && GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
+            if (m_inCombat == false && m_stamina >= STAMINA_FULL && IsGruntAtSavedScreenPos(enemy)
+                && IsWithinReach(
+                    enemy->GetSpriteObject()->m_screenX,
+                    enemy->GetSpriteObject()->m_screenY
+                )) {
+                ATTACK_GRUNT(enemy);
             }
+            if (static_cast<u32>(m_dwell) > DWELL_REPATH_MS) {
+                Coord targetTile = ScreenTile(enemy);
+                if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, m_arrivalFlags, 1, 0)) {
+                    if (m_blockedVoicePending != false) {
+                        PLAY_VOICE_IF_VISIBLE(VOICE_ENEMYDETECT);
+                        m_blockedVoicePending = false;
+                    }
+                    m_dwell = 0;
+                }
+            }
+        } else {
+            m_blockedVoicePending = false;
+        }
+    } else if (CoordsEmpty()) {
+        if (m_aiState == AISTATE_SEEK) {
             i32 best = INT_MAX;
-            i32 bestIdx = -1;
-            CGrunt** slots = g_gameReg->GetTriggerMgr()->PlayerUnits(0);
-            i32 i = 0;
-            do {
-                CGrunt* sv = slots[i];
-                if (sv != NULL && sv->IsEntranceCommitted() != false) {
-                    PickupType k = sv->GetActivePickupType();
-                    if (EQUIPPED_TOOL_OF_TERNARY_LE(sv, k) != PICKUP_NONE
-                        && EQUIPPED_TOOL_OF_TERNARY_LE(sv, k) != PICKUP_WARPSTONE
-                        && EQUIPPED_TOOL_OF_TERNARY_LE(sv, k) != PICKUP_BOMB) {
-                        i32 seekable = 1;
-                        if (sv->GetPowerupType() == GRUNT_GHOST) {
-                            seekable = 0;
+            i32 bestUnit = -1;
+            for (i32 unit = 0; unit < TM_UNITS_PER_PLAYER; unit++) {
+                CGrunt* candidate = g_gameReg->GetTriggerMgr()->UnitAt(0, unit);
+                if (candidate != NULL && candidate->IsEntranceCommitted() != false) {
+                    PickupType active = candidate->GetActivePickupType();
+                    if (EQUIPPED_TOOL_OF_TERNARY_LE(candidate, active) != PICKUP_NONE
+                        && EQUIPPED_TOOL_OF_TERNARY_LE(candidate, active) != PICKUP_WARPSTONE
+                        && EQUIPPED_TOOL_OF_TERNARY_LE(candidate, active) != PICKUP_BOMB) {
+                        b32 seekable = true;
+                        if (candidate->GetPowerupType() == GRUNT_GHOST) {
+                            seekable = false;
                         }
-                        if (EQUIPPED_TOOL_OF_TERNARY_LE(sv, k) == PICKUP_WARPSTONE) {
-                            seekable = 0;
+                        if (EQUIPPED_TOOL_OF_TERNARY_LE(candidate, active) == PICKUP_WARPSTONE) {
+                            seekable = false;
                         }
                         if (seekable) {
-                            i32 ex = sv->GetScreenTileX();
-                            i32 ddx = ex - this->GetScreenTileX();
-                            i32 ey = sv->GetScreenTileY() - this->GetScreenTileY();
-                            i32 dist = abs(SQR(ddx)) + abs(SQR(ey));
-                            if (dist < best && dist <= SQR(this->m_defenderRadius)) {
-                                best = dist;
-                                bestIdx = i;
+                            Coord candidateTile = {
+                                candidate->GetScreenTileX(),
+                                candidate->GetScreenTileY()
+                            };
+                            i32 dx = candidateTile.m_x - GetScreenTileX();
+                            i32 dy = candidateTile.m_y - GetScreenTileY();
+                            i32 distance = abs(SQR(dx)) + abs(SQR(dy));
+                            if (distance < best && distance <= SQR(m_defenderRadius)) {
+                                best = distance;
+                                bestUnit = unit;
                             }
                         }
                     }
                 }
-                i++;
-            } while (i < 0xf);
-            if (bestIdx != -1) {
-                this->m_arrivalCell.m_x = bestIdx;
-                Coord targetTile = ScreenTile(g_gameReg->GetTriggerMgr()->UnitAt(0, bestIdx));
-                if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, this->m_arrivalFlags, 1, 0)
-                    != 0) {
-                    PLAY_VOICE_IN_VIEW(0x366);
+            }
+            if (bestUnit != -1) {
+                m_arrivalCell.m_x = bestUnit;
+                Coord targetTile = ScreenTile(g_gameReg->GetTriggerMgr()->UnitAt(0, bestUnit));
+                if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, m_arrivalFlags, 1, 0)) {
+                    PLAY_VOICE_IN_VIEW(VOICE_ENEMYDETECT);
                 }
             }
-            this->m_dwell = 0;
-            return 1;
+            m_dwell = 0;
         }
-        if (this->m_aiState != AISTATE_SEEK) {
-            return 1;
-        }
-        if (static_cast<u32>(this->m_dwell) <= 0x3e8) {
-            return 1;
-        }
-        Coord targetTile =
-            ScreenTile(g_gameReg->GetTriggerMgr()->UnitAt(0, this->m_arrivalCell.m_x));
-        MoveToTile(targetTile.m_x, targetTile.m_y, 0, this->m_arrivalFlags, 1, 0);
+    } else if (m_aiState == AISTATE_SEEK && static_cast<u32>(m_dwell) > DWELL_SEEK_PATH_MS) {
+        Coord targetTile = ScreenTile(g_gameReg->GetTriggerMgr()->UnitAt(0, m_arrivalCell.m_x));
+        MoveToTile(targetTile.m_x, targetTile.m_y, 0, m_arrivalFlags, 1, 0);
+        m_dwell = 0;
     }
-    this->m_dwell = 0;
-    return 1;
+    return true;
 }
