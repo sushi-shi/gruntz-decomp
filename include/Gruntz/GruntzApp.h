@@ -14,7 +14,7 @@ public:
     virtual void CloseResources() OVERRIDE;
     virtual CGameWnd* InitializeGameWindow() OVERRIDE;
 
-    virtual i32 Init(
+    virtual b32 Init(
         HINSTANCE hInstance,
         char* szWindowName,
         char* szGameIdentifier,
@@ -26,15 +26,13 @@ public:
     virtual void ShowError() OVERRIDE;
 
     RVA(0x00080aa0, 0x5)
-    virtual i32 HandleCommand(i32 notifyCode, GruntzCommandId cmdId, i32 lParam) OVERRIDE {
-        return 0;
+    virtual b32 HandleCommand(i32 notifyCode, GruntzCommandId cmdId, i32 lParam) OVERRIDE {
+        return false;
     }
 
     void ShowMessage(const char* msg, HWND hParent);
     virtual CGameMgr* InitializeGameManager() OVERRIDE;
     static BOOL CALLBACK ErrorDialogProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam);
 };
-
-i32 WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, i32);
 
 #endif // GRUNTZ_GRUNTZ_GRUNTZAPP_H

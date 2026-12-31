@@ -19,7 +19,7 @@ typedef enum GruntzAppResId {
 } GruntzAppResId;
 
 DATA(0x00244ea0)
-char g_errorText[0x100] = {0};
+char g_errorText[256];
 
 RVA(0x00080850, 0x12)
 CGruntzApp::CGruntzApp() {}
@@ -27,11 +27,11 @@ CGruntzApp::CGruntzApp() {}
 RVA_COMPGEN(0x00080880, 0x1e, ??_GCGruntzApp@@UAEPAXI@Z)
 RVA(0x000808b0, 0x60)
 CGruntzApp::~CGruntzApp() {
-    CGruntzApp::CloseResources();
+    CloseResources();
 }
 
 RVA(0x00080930, 0x31)
-i32 CGruntzApp::Init(
+b32 CGruntzApp::Init(
     HINSTANCE hInstance,
     char* szWindowName,
     char* szGameIdentifier,
@@ -40,16 +40,18 @@ i32 CGruntzApp::Init(
     i32 windowWidth,
     i32 windowHeight
 ) {
-    return CGameApp::Init(
-               hInstance,
-               szWindowName,
-               szGameIdentifier,
-               szCmdLine,
-               windowClassFlags,
-               windowWidth,
-               windowHeight
-           )
-           != 0;
+    if (!CGameApp::Init(
+            hInstance,
+            szWindowName,
+            szGameIdentifier,
+            szCmdLine,
+            windowClassFlags,
+            windowWidth,
+            windowHeight
+        )) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x00080980, 0x5)
@@ -59,9 +61,9 @@ void CGruntzApp::CloseResources() {
 
 RVA(0x000809a0, 0x57)
 CGameWnd* CGruntzApp::InitializeGameWindow() {
-    CGruntzWnd* p = new CGruntzWnd;
-    return p;
+    return new CGruntzWnd;
 }
+
 RVA(0x00080a20, 0x5a)
 CGameMgr* CGruntzApp::InitializeGameManager() {
     return new CGruntzMgr;
@@ -69,36 +71,35 @@ CGameMgr* CGruntzApp::InitializeGameManager() {
 
 RVA(0x00080ac0, 0xf3)
 void CGruntzApp::ShowError() {
-
     i32 id = m_errorCode;
     i32 detailVal = m_errorDetail;
     if (id == 0) {
         id = IDX(IDS_DEFAULT_ERROR);
     }
 
-    char detail[0x20];
-    detail[0] = 0;
+    char detail[32];
+    detail[0] = '\0';
     if (detailVal > 0) {
         sprintf(detail, " (%i)", detailVal);
     }
 
-    if (LoadStringA(m_hInstance, id, g_errorText, 0xfa) <= 0
-        && LoadStringA(m_hInstance, IDX(IDS_DEFAULT_ERROR), g_errorText, 0xfa) <= 0) {
+    if (LoadStringA(m_hInstance, id, g_errorText, 250) <= 0
+        && LoadStringA(m_hInstance, IDX(IDS_DEFAULT_ERROR), g_errorText, 250) <= 0) {
         strcpy(g_errorText, "Unable to continue game.");
     }
 
     strcat(g_errorText, detail);
 
-    while (ShowCursor(true) < 0)
-        ;
+    while (ShowCursor(true) < 0) {
+    }
 
-    DialogBoxA(m_hInstance, "ERROR", NULL, CGruntzApp::ErrorDialogProc);
+    DialogBoxA(m_hInstance, "ERROR", NULL, ErrorDialogProc);
 }
 
 RVA(0x00080c00, 0x48)
 void CGruntzApp::ShowMessage(const char* msg, HWND hParent) {
     strcpy(g_errorText, msg);
-    DialogBoxA(m_hInstance, "MESSAGE", hParent, CGruntzApp::ErrorDialogProc);
+    DialogBoxA(m_hInstance, "MESSAGE", hParent, ErrorDialogProc);
 }
 
 RVA(0x00080c70, 0x55)
