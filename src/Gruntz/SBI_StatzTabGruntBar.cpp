@@ -74,8 +74,7 @@ b32 CSBI_StatzTabGruntBar::Initialize(
         }
         m_toyBackgroundImage = m_iconFrames->GetAt(SMALLICON_CELL_MIDDLE);
     } else {
-        m_selectionFrames =
-            m_world->FindImageSet("GAME_STATUSBAR_TABZ_MULTIPLAYERTAB_SELECTEDBAR");
+        m_selectionFrames = m_world->FindImageSet("GAME_STATUSBAR_TABZ_MULTIPLAYERTAB_SELECTEDBAR");
         if (m_selectionFrames == NULL) {
             return false;
         }
