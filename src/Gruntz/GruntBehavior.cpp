@@ -315,9 +315,6 @@ void CGrunt::Activate() {
     m_guarding = false;
 }
 
-DATA(0x001e9a68)
-const double s_fpZero = 0.0;
-
 static inline i32 PercentOfInterval(const ClockInterval& timer, u32 ticks) {
     return static_cast<i32>(
         static_cast<double>(ticks) / static_cast<u32>(timer.GetInterval()) * 100.0 - (-0.5)
@@ -849,14 +846,14 @@ inline void CGrunt::AdvanceAlongFacing() {
     m_movePosY = static_cast<double>(g_frameDelta) * dirY * m_moveSpeed + m_movePosY;
     i32 x = static_cast<i32>(FacingData()->m_motion.m_step.m_x + m_movePosX);
     i32 y = static_cast<i32>(FacingData()->m_motion.m_step.m_y + m_movePosY);
-    if (dirX > s_fpZero) {
+    if (dirX > 0.0) {
         CLAMP_UPPER_INPLACE(x, m_lastTilePx.m_x);
-    } else if (dirX < s_fpZero && x < m_lastTilePx.m_x) {
+    } else if (dirX < 0.0 && x < m_lastTilePx.m_x) {
         x = m_lastTilePx.m_x;
     }
-    if (dirY > s_fpZero) {
+    if (dirY > 0.0) {
         CLAMP_UPPER_INPLACE(y, m_lastTilePx.m_y);
-    } else if (dirY < s_fpZero && y < m_lastTilePx.m_y) {
+    } else if (dirY < 0.0 && y < m_lastTilePx.m_y) {
         y = m_lastTilePx.m_y;
     }
     m_object->m_screenX = x;
@@ -903,18 +900,18 @@ void CGrunt::FinalizeStep(char* name) {
         i32 ny = static_cast<i32>(
             (GruntDirectionDataAt(this, row, column)->m_motion.m_step.m_y + m_movePosY)
         );
-        if (moveDirectionX > s_fpZero) {
+        if (moveDirectionX > 0.0) {
             if (nx > m_lastTilePx.m_x) {
                 nx = m_lastTilePx.m_x;
             }
-        } else if (moveDirectionX < s_fpZero && nx < m_lastTilePx.m_x) {
+        } else if (moveDirectionX < 0.0 && nx < m_lastTilePx.m_x) {
             nx = m_lastTilePx.m_x;
         }
-        if (moveDirectionY > s_fpZero) {
+        if (moveDirectionY > 0.0) {
             if (ny > m_lastTilePx.m_y) {
                 ny = m_lastTilePx.m_y;
             }
-        } else if (moveDirectionY < s_fpZero && ny < m_lastTilePx.m_y) {
+        } else if (moveDirectionY < 0.0 && ny < m_lastTilePx.m_y) {
             ny = m_lastTilePx.m_y;
         }
         SET_SCREEN_POS(m_object, nx, ny);
@@ -1142,8 +1139,6 @@ void CGrunt::AdvanceMotion() {
     i32 sortKey = o->m_screenY + 0x186a0;
     o->SetSortKey(sortKey);
 }
-
-static const char s_normalgruntDeath[] = "GRUNTZ_NORMALGRUNT_DEATH";
 
 RVA(0x00060150, 0xdd0)
 i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
