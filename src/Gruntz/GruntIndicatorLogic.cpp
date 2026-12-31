@@ -85,8 +85,7 @@ CGruntSelectedSprite::CGruntSelectedSprite(CGameObject* obj)
     SetImageSetByName("GAME_GRUNTSELECTEDSPRITE");
     SwitchAnimationByName("GAME_GRUNTSELECTEDSPRITE", 0);
     SET_ANIMATION_ACT("A");
-    CWwdSpriteObject* o = m_object;
-    o->SetSortKey(SORTKEY_GRUNT_SELECTED);
+    m_object->SetSortKey(SORTKEY_GRUNT_SELECTED);
 }
 
 RVA_DYNINIT(0x0007e5c0, 0xa, CActRegPool<CGruntSelectedSprite>::s_table)
@@ -109,53 +108,57 @@ void CGruntSelectedSprite::RegisterActs() {
 }
 
 RVA(0x0007e9c0, 0x16)
-i32 CGruntSelectedSprite::BindToGrunt(GruntIdentity identity) {
+b32 CGruntSelectedSprite::BindToGrunt(GruntIdentity identity) {
     m_gruntIdentity = identity;
-    return 1;
+    return true;
 }
 
 RVA(0x0007e9f0, 0x5f)
 i32 CGruntSelectedSprite::Update() {
-    CGrunt* e = g_gameReg->GetTriggerMgr()->UnitAt(
-        m_gruntIdentity.m_playerIndex,
-        m_gruntIdentity.m_unitIndex
-    );
-    if (e != NULL && e->IsSelected() != false) {
+    CGrunt* grunt = FindGruntByIdentity(g_gameReg, m_gruntIdentity);
+    if (grunt != NULL && grunt->IsSelected() != false) {
         m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
-        m_object->m_screenX = e->GetSpriteObject()->m_screenX;
-        m_object->m_screenY = e->GetSpriteObject()->m_screenY;
+        m_object->m_screenX = grunt->GetSpriteObject()->m_screenX;
+        m_object->m_screenY = grunt->GetSpriteObject()->m_screenY;
     }
     return 0;
 }
 
 RVA(0x0007ea70, 0x6f)
 i32 CGruntSelectedSprite::SerializeDispatch(
-    CFileMemBase* arc,
+    CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
     CGameObject* object
 ) {
-    CFileMemBase* sa = static_cast<CFileMemBase*>(arc);
-
-    if (mode != SERIAL_SAVE) {
-        if (mode == SERIAL_LOAD) {
-            sa->Read(&m_gruntIdentity, sizeof(m_gruntIdentity));
-        }
-    } else {
-        sa->Write(&m_gruntIdentity, sizeof(m_gruntIdentity));
+    switch (mode) {
+        case SERIAL_SAVE:
+            ar->Write(&m_gruntIdentity, sizeof(m_gruntIdentity));
+            break;
+        case SERIAL_LOAD:
+            ar->Read(&m_gruntIdentity, sizeof(m_gruntIdentity));
+            break;
     }
-    SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_FROM(arc, sa, mode, typeId, object)
+    SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
+}
+
+GZ_ENUM_CONST_BEGIN(GruntMeterFrame)
+    METER_FRAME_FULL = 1,
+    METER_FRAME_EMPTY = 21
+GZ_ENUM_CONST_END(GruntMeterFrame)
+
+static inline i32 MeterFrame(i32 percent) {
+    return METER_FRAME_EMPTY - ROUND(static_cast<double>(percent) * 0.2);
 }
 
 RVA(0x0007eb00, 0x170)
 CGruntHealthSprite::CGruntHealthSprite(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
-    SetImageFrameByName("GAME_GRUNTHEALTHSPRITE", 1);
+    SetImageFrameByName("GAME_GRUNTHEALTHSPRITE", METER_FRAME_FULL);
     SET_ANIMATION_ACT("A");
     m_displayedValue = HEALTH_FULL;
-    CWwdSpriteObject* o = m_object;
-    o->SetSortKey(SORTKEY_GRUNT_HUD);
-    m_yOffset = -0x19;
+    m_object->SetSortKey(SORTKEY_GRUNT_HUD);
+    m_yOffset = -25;
 }
 
 RVA_DYNINIT(0x0007ecd0, 0xa, CActRegPool<CGruntHealthSprite>::s_table)
@@ -178,36 +181,34 @@ void CGruntHealthSprite::RegisterActs() {
 }
 
 RVA(0x0007f0d0, 0x6e)
-i32 CGruntHealthSprite::BindToGrunt(GruntIdentity identity, i32 displayedValue) {
+b32 CGruntHealthSprite::BindToGrunt(GruntIdentity identity, i32 displayedValue) {
     m_gruntIdentity = identity;
-    i32 slot = 0x15 - ROUND(static_cast<double>(displayedValue) * 0.2);
-    m_object->SetImageFrame(slot);
+    m_object->SetImageFrame(MeterFrame(displayedValue));
     m_displayedValue = displayedValue;
-    return 1;
+    return true;
 }
 
 RVA(0x0007f160, 0xd)
-i32 CGruntHealthSprite::GetDisplayedValue(CGrunt* g) {
-    return g->GetHealth();
+i32 CGruntHealthSprite::GetDisplayedValue(CGrunt* grunt) {
+    return grunt->GetHealth();
 }
 
 RVA(0x0007f180, 0xb4)
 i32 CGruntHealthSprite::HealthUpdate() {
-    CGrunt* e = g_gameReg->GetTriggerMgr()->UnitAt(
+    CGrunt* grunt = g_gameReg->GetTriggerMgr()->UnitAt(
         m_gruntIdentity.m_playerIndex,
         m_gruntIdentity.m_unitIndex
     );
-    if (e == NULL) {
+    if (grunt == NULL) {
         return 0;
     }
-    i32 result = GetDisplayedValue(e);
-    if (m_displayedValue != result) {
-        i32 slot = 0x15 - ROUND(static_cast<double>(result) * 0.2);
-        m_object->SetImageFrame(slot);
-        m_displayedValue = result;
+    i32 displayedValue = GetDisplayedValue(grunt);
+    if (m_displayedValue != displayedValue) {
+        m_object->SetImageFrame(MeterFrame(displayedValue));
+        m_displayedValue = displayedValue;
     }
-    m_object->m_screenX = e->GetSpriteObject()->m_screenX;
-    m_object->m_screenY = m_yOffset + e->GetSpriteObject()->m_screenY;
+    m_object->m_screenX = grunt->GetSpriteObject()->m_screenX;
+    m_object->m_screenY = m_yOffset + grunt->GetSpriteObject()->m_screenY;
     return 0;
 }
 
@@ -239,8 +240,7 @@ CGruntToySprite::CGruntToySprite(CGameObject* obj)
     SetImageFrameByName("GAME_STATUSBAR_TABZ_STATZTAB_SMALLICONZ", 0);
     SET_ANIMATION_ACT("A");
     Hide();
-    CWwdSpriteObject* o = m_object;
-    o->SetSortKey(SORTKEY_GRUNT_HUD);
+    m_object->SetSortKey(SORTKEY_GRUNT_HUD);
     m_lastLayer = PICKUP_NONE;
 }
 
@@ -264,30 +264,27 @@ void CGruntToySprite::RegisterActs() {
 }
 
 RVA(0x0007f920, 0x21)
-i32 CGruntToySprite::BindToGrunt(GruntIdentity identity) {
+b32 CGruntToySprite::BindToGrunt(GruntIdentity identity) {
     m_gruntIdentity = identity;
     m_wwdObject->Show();
-    return 1;
+    return true;
 }
 
 RVA(0x0007f960, 0x85)
 i32 CGruntToySprite::Update() {
-    CGrunt* e = g_gameReg->GetTriggerMgr()->UnitAt(
-        m_gruntIdentity.m_playerIndex,
-        m_gruntIdentity.m_unitIndex
-    );
-    if (e == NULL) {
+    CGrunt* grunt = FindGruntByIdentity(g_gameReg, m_gruntIdentity);
+    if (grunt == NULL) {
         return 0;
     }
-    PickupType layer = e->GetCarriedToyType();
-    if (m_lastLayer != layer) {
-        m_lastLayer = layer;
-        m_object->SetImageFrame(IDX(layer));
+    PickupType toyType = grunt->GetCarriedToyType();
+    if (m_lastLayer != toyType) {
+        m_lastLayer = toyType;
+        m_object->SetImageFrame(IDX(toyType));
     }
     SET_SCREEN_POS(
         m_object,
-        e->GetSpriteObject()->m_screenX,
-        e->GetSpriteObject()->m_screenY - 0x20
+        grunt->GetSpriteObject()->m_screenX,
+        grunt->GetSpriteObject()->m_screenY - 32
     );
     return 0;
 }
@@ -314,12 +311,11 @@ i32 CGruntToySprite::SerializeDispatch(
 
 RVA(0x0007fae0, 0xa0)
 CGruntStaminaSprite::CGruntStaminaSprite(CGameObject* obj) : CGruntHealthSprite(obj) {
-    SetImageFrameByName("GAME_GRUNTSTAMINASPRITE", 1);
+    SetImageFrameByName("GAME_GRUNTSTAMINASPRITE", METER_FRAME_FULL);
     SET_ANIMATION_ACT("A");
-    CWwdSpriteObject* o = m_object;
-    o->SetSortKey(SORTKEY_GRUNT_HUD);
+    m_object->SetSortKey(SORTKEY_GRUNT_HUD);
     m_displayedValue = HEALTH_FULL;
-    m_yOffset = -0x20;
+    m_yOffset = -32;
 }
 
 RVA(0x0007fbb0, 0xd)
@@ -329,12 +325,11 @@ i32 CGruntStaminaSprite::GetDisplayedValue(CGrunt* grunt) {
 
 RVA(0x0007fbd0, 0xa0)
 CGruntToyTimeSprite::CGruntToyTimeSprite(CGameObject* obj) : CGruntHealthSprite(obj) {
-    SetImageFrameByName("GAME_GRUNTTOYTIMESPRITE", 1);
+    SetImageFrameByName("GAME_GRUNTTOYTIMESPRITE", METER_FRAME_FULL);
     SET_ANIMATION_ACT("A");
-    CWwdSpriteObject* o = m_object;
-    o->SetSortKey(SORTKEY_GRUNT_HUD);
+    m_object->SetSortKey(SORTKEY_GRUNT_HUD);
     m_displayedValue = 0;
-    m_yOffset = -0x20;
+    m_yOffset = -32;
 }
 
 RVA(0x0007fca0, 0xd)
@@ -344,12 +339,11 @@ i32 CGruntToyTimeSprite::GetDisplayedValue(CGrunt* grunt) {
 
 RVA(0x0007fcc0, 0xa0)
 CGruntWingzTimeSprite::CGruntWingzTimeSprite(CGameObject* obj) : CGruntHealthSprite(obj) {
-    SetImageFrameByName("GAME_GRUNTWINGZTIMESPRITE", 1);
+    SetImageFrameByName("GAME_GRUNTWINGZTIMESPRITE", METER_FRAME_FULL);
     SET_ANIMATION_ACT("A");
-    CWwdSpriteObject* o = m_object;
-    o->SetSortKey(SORTKEY_GRUNT_HUD);
+    m_object->SetSortKey(SORTKEY_GRUNT_HUD);
     m_displayedValue = 0;
-    m_yOffset = -0x26;
+    m_yOffset = -38;
 }
 
 RVA(0x0007fd90, 0xd)
@@ -362,8 +356,7 @@ CGruntPowerupSprite::CGruntPowerupSprite(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetImageSetByName("GAME_LIGHTING_POWERUP");
     SwitchAnimationByName("GAME_CYCLE100", 0);
-    CWwdSpriteObject* o = m_object;
-    o->SetSortKey(SORTKEY_GRUNT_POWERUP);
+    m_object->SetSortKey(SORTKEY_GRUNT_POWERUP);
     Hide();
 }
 
@@ -387,23 +380,26 @@ void CGruntPowerupSprite::RegisterActs() {
 }
 
 RVA(0x00080380, 0x6c)
-i32 CGruntPowerupSprite::BindToGrunt(GruntIdentity identity, i32 powerupId) {
+b32 CGruntPowerupSprite::BindToGrunt(GruntIdentity identity, i32 powerupId) {
     m_gruntIdentity = identity;
     m_powerupId = powerupId;
-    CShadeTable* rec = g_gameReg->GetLightFxMgr()->GetShadeTable(powerupId);
-    CWwdSpriteObject* r = m_object;
-    r->SetDrawFill(SHADE_DST_BY_SRC_16, rec);
+    CShadeTable* shadeTable = g_gameReg->GetLightFxMgr()->GetShadeTable(powerupId);
+    m_object->SetDrawFill(SHADE_DST_BY_SRC_16, shadeTable);
     m_wwdObject->Show();
     SET_ANIMATION_ACT("A");
-    return 1;
+    return true;
 }
 
 RVA(0x00080410, 0x51)
 i32 CGruntPowerupSprite::Update() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
-    CGrunt* e = FindGruntByIdentity(g_gameReg, m_gruntIdentity);
-    if (e != NULL) {
-        SET_SCREEN_POS(m_object, e->GetSpriteObject()->m_screenX, e->GetSpriteObject()->m_screenY);
+    CGrunt* grunt = FindGruntByIdentity(g_gameReg, m_gruntIdentity);
+    if (grunt != NULL) {
+        SET_SCREEN_POS(
+            m_object,
+            grunt->GetSpriteObject()->m_screenX,
+            grunt->GetSpriteObject()->m_screenY
+        );
     }
     return 0;
 }
@@ -424,10 +420,8 @@ i32 CGruntPowerupSprite::SerializeDispatch(
         case SERIAL_LOAD: {
             ar->Read(&m_gruntIdentity, sizeof(m_gruntIdentity));
             ar->Read(&m_powerupId, sizeof(m_powerupId));
-            i32 id = m_powerupId;
-            CWwdSpriteObject* r = m_object;
-            CShadeTable* v = g_gameReg->GetLightFxMgr()->GetShadeTable(id);
-            r->SetDrawFillReversed(SHADE_DST_BY_SRC_16, v);
+            CShadeTable* shadeTable = g_gameReg->GetLightFxMgr()->GetShadeTable(m_powerupId);
+            m_object->SetDrawFillReversed(SHADE_DST_BY_SRC_16, shadeTable);
             break;
         }
     }
