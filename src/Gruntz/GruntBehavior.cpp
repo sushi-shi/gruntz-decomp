@@ -1976,40 +1976,36 @@ void CGrunt::ResetIdleAnimation(i32 refreshFrame, i32 chooseIdleVariant, i32 pla
 RVA(0x000633e0, 0x2f1)
 i32 CGrunt::UpdateIdleAnimation() {
     if (m_busy != false && IsGruntAtSavedScreenPos(this)) {
-        CGruntzMgr* g = g_gameReg;
-        CMapMgr* grid = g->GetTileGrid();
-        i32 tx = m_object->m_screenX >> TILE_SHIFT_PX;
-        i32 ty = m_object->m_screenY >> TILE_SHIFT_PX;
-        i32 flags = grid->CellFlagsAt(tx, ty);
+        i32 flags = g_gameReg->GetTileGrid()->CellFlagsAt(
+            m_object->m_screenX >> TILE_SHIFT_PX,
+            m_object->m_screenY >> TILE_SHIFT_PX
+        );
         if (!(flags & IDX(CELL_FLAG_ARROW))) {
             m_busy = false;
         }
     }
 
-    b32 ready = m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
+    i32 event = m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
 
     if (m_idleWindowTiming.Expired()) {
         CGruntzMgr* g = g_gameReg;
         GameModeId mode = g->GetGameMode();
         if (mode != GAMEMODE_QUESTZ) {
-            GruntzPlayer* slot = &g->GetPlayer(m_playerIndex);
-            if (slot != NULL && slot->IsHumanControlled() != false) {
+            GruntzPlayer* player = &g->GetPlayer(m_playerIndex);
+            if (player != NULL && player->IsHumanControlled() != false) {
                 if (m_guarding == false && m_guardCommandPending == false
                     && mode == GAMEMODE_MULTIPLAYER && g_curPlayer == m_playerIndex
                     && m_selected == false) {
                     m_triggerMgr->EnqueueGuardBegin(m_playerIndex, m_unitIndex);
                     m_guardCommandPending = true;
-                    goto tail;
-                }
-                if (mode != GAMEMODE_MULTIPLAYER && g_curPlayer == m_playerIndex
-                    && m_selected == false && m_guarding != true) {
+                } else if (mode != GAMEMODE_MULTIPLAYER && g_curPlayer == m_playerIndex
+                           && m_selected == false && m_guarding != true) {
                     BEGIN_GUARD(this);
                 }
             }
         }
     }
 
-tail:
     if (m_wwdObject->GetAnimationCursor().GetAnimation() != AT(m_poseIdle, GRUNT_IDLE1)) {
 
         if (m_wwdObject->GetAnimationCursor().IsComplete()) {
@@ -2017,7 +2013,7 @@ tail:
         }
         return 0;
     }
-    if (m_idleDelayTiming.Expired() && ready == true) {
+    if (m_idleDelayTiming.Expired() && event == ANIM_EVENT_COMPLETE) {
         ResetIdleAnimation(0, 1, 1);
     }
     return 0;
