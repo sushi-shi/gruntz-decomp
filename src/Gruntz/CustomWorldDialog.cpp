@@ -128,7 +128,7 @@ i32 FillCustomLevelList(HWND hWnd) {
         return 0;
     }
     ListBox_ResetContent(hList);
-    if (_chdir("Custom")) {
+    if (chdir("Custom")) {
         return 0;
     }
     char pattern[256];
@@ -153,7 +153,7 @@ i32 FillCustomLevelList(HWND hWnd) {
             bContinue = false;
         }
     }
-    _chdir("..");
+    chdir("..");
     return 1;
 }
 

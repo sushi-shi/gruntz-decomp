@@ -54,7 +54,7 @@ i32 CSaveGame::InitializeSaveDirectory(const char* saveDirectory) {
         SaveSlot* slot = GetSlot(i);
         if (slot != NULL) {
             char numbuf[16];
-            _itoa(i + 1, numbuf, 10);
+            itoa(i + 1, numbuf, 10);
             wsprintfA(slot->m_savePath, m_saveDirectory + "Slot" + numbuf + ".sav");
         }
     }

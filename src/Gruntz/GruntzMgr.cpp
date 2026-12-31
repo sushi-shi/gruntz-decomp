@@ -507,7 +507,7 @@ i32 CGruntzMgr::Run(CGameWnd* pGameWnd, char* szCmdLine) {
     if (szCmdLine) {
         char buf[300];
         strcpy(buf, szCmdLine);
-        _strupr(buf);
+        strupr(buf);
         if (strstr(buf, "PLAY")) {
             mode = GAMESTATE_PLAY;
         }
@@ -1966,7 +1966,7 @@ i32 CGruntzMgr::LaunchWebBrowser(char* url) {
     }
     HANDLE quoted = NULL;
 
-    _strupr(cmd);
+    strupr(cmd);
     if (strstr(cmd, "IEXPLORE.EXE")) {
         ExistProcess("IEXPLORE.EXE", 1, &quoted);
     }

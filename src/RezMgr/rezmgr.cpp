@@ -2011,11 +2011,11 @@ BOOL CRezMgr::Reset() {
 
 RVA(0x0013c080, 0x3c)
 BOOL CRezMgr::IsDirectory(const char* sFileName) {
-    struct stat buf;
+    struct _stat buf;
     int result;
 
     // Get data associated with "stat.c"
-    result = stat(sFileName, &buf);
+    result = _stat(sFileName, &buf);
 
     // Check if statistics are valid
     if (result != 0) {
