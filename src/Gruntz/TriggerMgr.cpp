@@ -465,18 +465,18 @@ b32 CTriggerMgr::UpdateTargetingCursor(LONG x, LONG y) {
 
             POINT source = {cell->GetSpriteObject()->m_screenX, cell->GetSpriteObject()->m_screenY};
             m_world->GetLevel()->m_mainPlane->WorldToViewport(&source.x, &source.y);
-            m_world->GetLevel()->m_mainPlane->WorldToViewport(&x, &y);
+            POINT destination = {x, y};
+            m_world->GetLevel()->m_mainPlane->WorldToViewport(&destination.x, &destination.y);
             u16 color;
             if (cell->IsWithinReach(x, y)) {
                 color = PackRgb16(0xff, 0, 0);
                 world->LoadCursorSprites(IDX(toolType) + kPickupCursorIdBase, true);
             } else {
                 color = PackRgb16(0x20, 0x20, 0x20);
-                world->LoadCursorSprites(targetingCursorId, false);
+                world->LoadCursorSprites(m_targetingCursorId, false);
             }
             world->m_pathPreviewSource = source;
-            world->m_pathPreviewDestination.x = x;
-            world->m_pathPreviewDestination.y = y;
+            world->m_pathPreviewDestination = destination;
             world->m_pathPreviewColor = color;
             world->m_drewThisFrame = true;
             return true;
@@ -548,6 +548,7 @@ b32 CTriggerMgr::UpdateTargetingCursor(LONG x, LONG y) {
                 return true;
 
             case PICKUP_SPY: {
+                CGruntzMapMgr* grid = g_gameReg->GetTileGrid();
                 if (targetingCursorId != 0 || collision == TILEKIND_GAUNTLET_ROCK_A
                     || collision == TILEKIND_GAUNTLET_ROCK_B || collision == TILEKIND_GIANT_ROCK
                     || collision == TILEKIND_GAUNTLET_BRICK_A
@@ -556,7 +557,7 @@ b32 CTriggerMgr::UpdateTargetingCursor(LONG x, LONG y) {
                     world->LoadCursorSprites(IDX(toolType) + kPickupCursorIdBase, true);
                     return true;
                 }
-                i32 occupantId = g_gameReg->GetTileGrid()->ObjectIdAt(tx, ty);
+                i32 occupantId = grid->ObjectIdAt(tx, ty);
                 if (occupantId != 0) {
                     CDDrawChildGroup* children = g_gameReg->World()->ChildGroup();
                     CGameObject* occupant = NULL;
