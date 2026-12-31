@@ -41,14 +41,14 @@ struct CShadeTable {
     }
 
     CShadeTable();
-    i32 Set(u32 size, i32 id);
-    void Reset();
+    ~CShadeTable();
+    b32 Set(u32 size, i32 id);
     void Free();
 
-    i32 LoadFromFile(CString path, i32 id);
-    i32 LoadFromMem(u8* buf, u32 len, i32 id);
-    i32 ReadFrom(CFile* file, i32 id);
-    i32 SaveToFile(CString path);
+    b32 LoadFromFile(CString path, i32 id);
+    b32 LoadFromMem(u8* buf, u32 len, i32 id);
+    b32 ReadFrom(CFile* file, i32 id);
+    b32 SaveToFile(CString path);
 };
 
 typedef CArray<CShadeTable*, CShadeTable*> CShadeTableArray;
@@ -57,7 +57,7 @@ class CShadeTableCache {
 public:
     CShadeTableCache();
     ~CShadeTableCache();
-    i32 Init();
+    b32 Init();
     void FreeNodes();
 
     CShadeTable*
@@ -86,11 +86,4 @@ public:
     CShadeTableArray m_arr;
 };
 
-extern const float g_one;
-extern const float g_colorChannelMax;
-extern const float g_percentScale;
-extern const float g_lumaR;
-extern const float g_lumaG;
-extern const float g_lumaB;
-extern const float g_inv255;
 #endif // GRUNTZ_DDRAWMGR_SHADETABLECACHE_H
