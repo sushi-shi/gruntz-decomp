@@ -53,12 +53,12 @@ public:
     CUserLogic(EInlineBase) {}
     CUserLogic(CGameObject* obj);
     CUserLogic(CGameObject* obj, EInlineBase);
-    virtual ~CUserLogic() OVERRIDE {}
     virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
     RVA(0x00008840, 0x4)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_NONE;
     }
+    virtual ~CUserLogic() OVERRIDE {}
 
     virtual void StepBehavior(char* animationActName);
 
