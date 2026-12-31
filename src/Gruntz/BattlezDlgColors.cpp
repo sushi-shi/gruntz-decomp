@@ -27,7 +27,7 @@ CBattlezDlgColors::CBattlezDlgColors(
     i32 networked,
     CWnd* pParent
 )
-    : CDialog(0xc2, pParent) {
+    : CDialog(194, pParent) {
     m_gameManager = gameManager;
     m_slotIndex = slotIndex;
     m_pickedColor = TINT_ORANGE;
@@ -47,17 +47,16 @@ void CBattlezDlgColors::DoDataExchange(CDataExchange* pDX) {
         }
     } else {
         CListBox* colorList = static_cast<CListBox*>(GetDlgItem(CTRL_COLOR_LIST));
-        for (i32 i = 0; i < 0x11; i++) {
+        for (i32 i = 0; i < TINT_COUNT; i++) {
             b32 available = true;
             GruntzPlayer* player = m_gameManager->m_players;
-            for (i32 j = 0; j < 4; j++) {
+            for (i32 j = 0; j < PLAYER_SLOT_COUNT; j++) {
                 if (player->IsActive() != false && IDX(player->GetColor()) == i) {
                     available = false;
                 }
                 player++;
             }
             if (available) {
-
                 long itemIndex = colorList->AddString("Color");
                 colorList->SetItemData(itemIndex, i);
             }
@@ -76,10 +75,11 @@ END_MESSAGE_MAP()
 
 RVA(0x00017ae0, 0x20)
 void CBattlezDlgColors::OnMeasureItem(i32 nIDCtl, MEASUREITEMSTRUCT* lpmis) {
-    lpmis->itemWidth = 0xc8;
-    lpmis->itemHeight = 0x1e;
+    lpmis->itemWidth = 200;
+    lpmis->itemHeight = 30;
     CWnd::OnMeasureItem(nIDCtl, lpmis);
 }
+
 RVA(0x00017b10, 0x1b8)
 void CBattlezDlgColors::OnDrawItem(i32 nIDCtl, DRAWITEMSTRUCT* lpdis) {
     CListBox* colorList = static_cast<CListBox*>(GetDlgItem(CTRL_COLOR_LIST));
@@ -101,5 +101,5 @@ void CBattlezDlgColors::OnOkCommand() {
 }
 
 RVA(0x00018030, 0x56)
-CBattlezDlgCustom::CBattlezDlgCustom(CWnd* pParent) : CDialog(0xc3, pParent) {}
+CBattlezDlgCustom::CBattlezDlgCustom(CWnd* pParent) : CDialog(195, pParent) {}
 RVA_COMPGEN(0x000180b0, 0x1e, ??_GCBattlezDlgCustom@@UAEPAXI@Z)
