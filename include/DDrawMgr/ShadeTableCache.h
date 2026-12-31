@@ -74,7 +74,7 @@ public:
     CShadeTable* SubTable(i32 color);
     CShadeTable* AlphaTable(PALETTEENTRY* pal);
     CShadeTable* FindByKey(i32 key);
-    void Remove(CShadeTable* t);
+    void FindRemove(CShadeTable* t);
 
     static i32 __cdecl CompareLuma(const void* a, const void* b);
 

@@ -472,7 +472,7 @@ CShadeTable* CShadeTableCache::AddFromArray(CString name) {
     CShadeTable* t = new CShadeTable;
     m_arr.Add(t);
     if (!t->LoadFromFile(name, 0)) {
-        Remove(t);
+        FindRemove(t);
         return NULL;
     }
     return t;
@@ -485,7 +485,7 @@ CShadeTable* CShadeTableCache::AddFromBuffer(u8* data, i32 size) {
     CShadeTable* t = new CShadeTable;
     m_arr.Add(t);
     if (!t->LoadFromMem(data, size, 0)) {
-        Remove(t);
+        FindRemove(t);
         return NULL;
     }
     return t;
@@ -520,7 +520,7 @@ CShadeTable* CShadeTableCache::FindByKey(i32 key) {
 }
 
 RVA(0x0014fb80, 0x68)
-void CShadeTableCache::Remove(CShadeTable* key) {
+void CShadeTableCache::FindRemove(CShadeTable* key) {
     i32 n = m_arr.GetSize();
     for (i32 i = 0; i < n; i++) {
         if (m_arr[i] == key) {

@@ -63,7 +63,7 @@ void CDDrawShadeBlit::Teardown() {
 
 // @early-stop
 RVA(0x00148d40, 0x202)
-i32 CDDrawShadeBlit::BuildRle(
+b32 CDDrawShadeBlit::BuildRle(
     u8* pixels,
     i32 width,
     i32 height,
@@ -73,7 +73,7 @@ i32 CDDrawShadeBlit::BuildRle(
 ) {
     u8* src = pixels;
     if (src == NULL) {
-        return 0;
+        return false;
     }
     m_colorKey = keyVal;
     if (stride == -1) {
@@ -83,7 +83,7 @@ i32 CDDrawShadeBlit::BuildRle(
     m_height = height;
 
     CByteArray ba;
-    ba.SetSize(0, 0x3e8);
+    ba.SetSize(0, 1000);
 
     i32 row = 0;
     while (row < m_height) {
@@ -127,20 +127,20 @@ i32 CDDrawShadeBlit::BuildRle(
         m_palette = new PALETTEENTRY[PALETTE_ENTRY_COUNT];
         memcpy(m_palette, palette, PALETTE_ENTRY_COUNT * sizeof(PALETTEENTRY));
     }
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00148f50, 0x61)
-i32 CDDrawShadeBlit::BuildFromSurface(CDDSurface* surf, i32 keyVal, PALETTEENTRY* palette) {
+b32 CDDrawShadeBlit::BuildFromSurface(CDDSurface* surf, i32 keyVal, PALETTEENTRY* palette) {
     if (surf == NULL) {
-        return 0;
+        return false;
     }
     m_colorKey = keyVal;
     u8* bits = static_cast<u8*>(surf->Lock(NULL));
     if (bits == NULL) {
-        return 0;
+        return false;
     }
     i32 r = BuildRle(
         bits,
@@ -157,10 +157,10 @@ i32 CDDrawShadeBlit::BuildFromSurface(CDDSurface* surf, i32 keyVal, PALETTEENTRY
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00148fc0, 0x104)
-i32 CDDrawShadeBlit::LoadFromFile(CString name, ColorDepth fmt) {
+b32 CDDrawShadeBlit::LoadFromFile(CString name, ColorDepth fmt) {
     CFile file;
     if (!file.Open(name, CFile::modeRead | CFile::typeBinary, NULL)) {
-        return 0;
+        return false;
     }
     RecordBytes<PidHeader> fileData;
     fileData.m_bytes = new u8[file.GetLength()];
@@ -172,7 +172,7 @@ i32 CDDrawShadeBlit::LoadFromFile(CString name, ColorDepth fmt) {
 }
 
 RVA(0x001490d0, 0x173)
-i32 CDDrawShadeBlit::Build(PidHeader* src, i32 size, GZ_ENUM_PARAM(ColorDepth, u8) fmt) {
+b32 CDDrawShadeBlit::Build(PidHeader* src, i32 size, GZ_ENUM_PARAM(ColorDepth, u8) fmt) {
     if (HAS(src->m_flags, PID_SRC_8BPP_SHADE) || HAS(src->m_flags, PID_SRC_8BPP)) {
         if (fmt == BPP_RGB_16) {
             m_srcBpp = PIXEL8_BYTES_PER_PIXEL;
@@ -197,7 +197,7 @@ i32 CDDrawShadeBlit::Build(PidHeader* src, i32 size, GZ_ENUM_PARAM(ColorDepth, u
 
     m_rleLen = size - sizeof(PidWriteHeader);
     if (fmt != BPP_PALETTED_8 && fmt != BPP_RGB_16) {
-        return 0;
+        return false;
     }
 
     if (HAS(src->m_flags, PID_EMBEDDED_PALETTE)) {
@@ -232,24 +232,24 @@ i32 CDDrawShadeBlit::Build(PidHeader* src, i32 size, GZ_ENUM_PARAM(ColorDepth, u
         delete[] m_palette;
         m_palette = NULL;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00149250, 0x158)
-i32 CDDrawShadeBlit::WritePidFile(CString path, PidWriteHeader header) {
+b32 CDDrawShadeBlit::WritePidFile(CString path, PidWriteHeader header) {
     if (m_srcBpp != PIXEL8_BYTES_PER_PIXEL) {
-        return 0;
+        return false;
     }
 
     CFile file;
     if (file.Open(path, CFile::modeCreate | CFile::modeWrite | CFile::typeBinary, NULL) == false) {
-        return 0;
+        return false;
     }
     file.Write(&header, sizeof(header));
     file.Write(m_rleData, m_rleLen);
     if (HAS(static_cast<PidFlags>(header.m_flags), PID_EMBEDDED_PALETTE)) {
         if (m_palette == NULL) {
-            return 0;
+            return false;
         }
         for (i32 i = 0; i < PALETTE_ENTRY_COUNT; i++) {
             file.Write(&m_palette[i].peRed, sizeof(m_palette[i].peRed));
@@ -258,7 +258,7 @@ i32 CDDrawShadeBlit::WritePidFile(CString path, PidWriteHeader header) {
         }
     }
     file.Close();
-    return 1;
+    return true;
 }
 
 // Preserved compiler bug: direct member writes leave header.flags uninitialized.
@@ -266,9 +266,9 @@ i32 CDDrawShadeBlit::WritePidFile(CString path, PidWriteHeader header) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001493b0, 0xfd)
 
-i32 CDDrawShadeBlit::SavePid(CString path, i32 offsetX, i32 offsetY) {
+b32 CDDrawShadeBlit::SavePid(CString path, i32 offsetX, i32 offsetY) {
     if (m_srcBpp != PIXEL8_BYTES_PER_PIXEL) {
-        return 0;
+        return false;
     }
     PidWriteHeader header;
     header.m_formatTag = 0;
@@ -295,12 +295,12 @@ i32 CDDrawShadeBlit::SavePid(CString path, i32 offsetX, i32 offsetY) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001494b0, 0x11a)
-i32 CDDrawShadeBlit::Decompress(u8* dest) {
+b32 CDDrawShadeBlit::Decompress(u8* dest) {
     if (m_srcBpp != PIXEL8_BYTES_PER_PIXEL) {
-        return 0;
+        return false;
     }
     if (dest == NULL) {
-        return 0;
+        return false;
     }
     i32 fill = m_colorKey;
     if (fill == -1) {
@@ -323,7 +323,7 @@ i32 CDDrawShadeBlit::Decompress(u8* dest) {
             x = 0;
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x001495d0, 0x1a6)
@@ -392,19 +392,19 @@ u8* CDDrawShadeBlit::EncodeRle16(const u8* src) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00149780, 0x69)
-i32 CDDrawShadeBlit::BlitAt(CDDSurface* dstSurf, i32 x, i32 y, i32 sel, i32 vflip) {
+b32 CDDrawShadeBlit::BlitAt(CDDSurface* dstSurf, i32 x, i32 y, b32 mirror, b32 flip) {
     ShadeRect clip;
     ShadeRect dst;
     SET_RECT_COMPONENTS(clip, 0, 0, m_width - 1, m_height - 1);
     SET_RECT_COMPONENTS(dst, x, y, x + m_width - 1, y + m_height - 1);
-    return Blit(&dst, dstSurf, &clip, sel, vflip);
+    return Blit(&dst, dstSurf, &clip, mirror, flip);
 }
 
 RVA(0x001497f0, 0x154)
-i32 CDDrawShadeBlit::Blit(ShadeRect* dst, CDDSurface* src, ShadeRect* clip, i32 sel, i32 vflip) {
+b32 CDDrawShadeBlit::Blit(ShadeRect* dst, CDDSurface* src, ShadeRect* clip, b32 mirror, b32 flip) {
     if (clip->left < 0 || clip->right > m_width - 1 || clip->top < 0
         || clip->bottom > m_height - 1) {
-        return 0;
+        return false;
     }
 
     i32 mode = src->m_bytesPerPixel;
@@ -419,24 +419,24 @@ i32 CDDrawShadeBlit::Blit(ShadeRect* dst, CDDSurface* src, ShadeRect* clip, i32 
 
     ShadeMode drawType = m_drawType;
     if (drawType == SHADE_COPY) {
-        if (sel) {
-            BlitCopyMirrored(dst, src, clip, vflip);
+        if (mirror) {
+            BlitCopyMirrored(dst, src, clip, flip);
         } else {
-            BlitCopyForward(dst, src, clip, vflip);
+            BlitCopyForward(dst, src, clip, flip);
         }
-        return 1;
+        return true;
     }
 
     if (drawType == SHADE_DST_BY_SRC_16) {
         if (m_srcBpp != PIXEL8_BYTES_PER_PIXEL
             || static_cast<u8>(mode) != PIXEL16_BYTES_PER_PIXEL) {
-            return 0;
+            return false;
         }
     }
     if (drawType == SHADE_PAL_16 || drawType == SHADE_PAL_ALPHA_16) {
         if (m_srcBpp != PIXEL8_BYTES_PER_PIXEL
             || static_cast<u8>(mode) != PIXEL16_BYTES_PER_PIXEL) {
-            return 0;
+            return false;
         }
     }
     if (drawType == SHADE_ALPHA_16 || drawType == SHADE_PAL_ALPHA_16) {
@@ -446,12 +446,12 @@ i32 CDDrawShadeBlit::Blit(ShadeRect* dst, CDDSurface* src, ShadeRect* clip, i32 
         m_blueTable = g_BlendBlue[level][0];
     }
 
-    if (sel) {
-        BlitShadedMirrored(dst, src, clip, vflip);
+    if (mirror) {
+        BlitShadedMirrored(dst, src, clip, flip);
     } else {
-        BlitShadedForward(dst, src, clip, vflip);
+        BlitShadedForward(dst, src, clip, flip);
     }
-    return 1;
+    return true;
 }
 
 inline void CDDrawShadeBlit::CopyRow(u8* dst, u8* src, i32 bytes) {
@@ -463,7 +463,7 @@ void CDDrawShadeBlit::BlitCopyForward(
     ShadeRect* dst,
     CDDSurface* surf,
     ShadeRect* clip,
-    i32 vflip
+    b32 flip
 ) {
     i32 pitch = surf->m_apiDesc.lPitch;
     u8* base = static_cast<u8*>(surf->Lock(NULL));
@@ -489,7 +489,7 @@ void CDDrawShadeBlit::BlitCopyForward(
     }
 
     i32 rowInc;
-    if (vflip) {
+    if (flip) {
         base += dst->bottom * pitch + dst->left * m_dstBpp;
         rowInc = -pitch;
     } else {
@@ -627,7 +627,7 @@ void CDDrawShadeBlit::BlitCopyMirrored(
     ShadeRect* dst,
     CDDSurface* surf,
     ShadeRect* clip,
-    i32 vflip
+    b32 flip
 ) {
     i32 pitch = surf->m_apiDesc.lPitch;
     u8* base = static_cast<u8*>(surf->Lock(NULL));
@@ -653,7 +653,7 @@ void CDDrawShadeBlit::BlitCopyMirrored(
     }
 
     i32 rowInc;
-    if (vflip) {
+    if (flip) {
         base += dst->bottom * pitch + dst->left * m_dstBpp;
         rowInc = -pitch;
     } else {
@@ -775,7 +775,7 @@ void CDDrawShadeBlit::BlitShadedForward(
     ShadeRect* dst,
     CDDSurface* src,
     ShadeRect* clip,
-    i32 vflip
+    b32 flip
 ) {
     i32 pitch = src->m_apiDesc.lPitch;
     u8* base = static_cast<u8*>(src->Lock(NULL));
@@ -800,7 +800,7 @@ void CDDrawShadeBlit::BlitShadedForward(
     }
 
     i32 rowInc;
-    if (vflip) {
+    if (flip) {
         base += dst->bottom * pitch + dst->left * m_dstBpp;
         rowInc = -pitch;
     } else {
@@ -970,7 +970,7 @@ void CDDrawShadeBlit::BlitShadedMirrored(
     ShadeRect* dst,
     CDDSurface* surf,
     ShadeRect* clip,
-    i32 vflip
+    b32 flip
 ) {
     i32 pitch = surf->m_apiDesc.lPitch;
     u8* base = static_cast<u8*>(surf->Lock(NULL));
@@ -994,7 +994,7 @@ void CDDrawShadeBlit::BlitShadedMirrored(
     }
 
     i32 rowInc;
-    if (vflip) {
+    if (flip) {
         base += dst->bottom * pitch + dst->left * m_dstBpp;
         rowInc = -pitch;
     } else {

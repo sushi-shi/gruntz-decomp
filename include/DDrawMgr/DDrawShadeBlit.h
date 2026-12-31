@@ -47,30 +47,30 @@ struct PidWriteHeader {
 class CDDrawShadeBlit {
 public:
     CDDrawShadeBlit();
-    i32 BuildRle(u8* pixels, i32 width, i32 height, i32 stride, i32 keyVal, PALETTEENTRY* palette);
-    i32 LoadFromFile(CString name, ColorDepth fmt);
+    b32 BuildRle(u8* pixels, i32 width, i32 height, i32 stride, i32 keyVal, PALETTEENTRY* palette);
+    b32 LoadFromFile(CString name, ColorDepth fmt);
 
-    i32 BuildFromSurface(CDDSurface* surf, i32 keyVal, PALETTEENTRY* palette);
-    i32 Build(PidHeader* src, i32 size, GZ_ENUM_PARAM(ColorDepth, u8) fmt);
+    b32 BuildFromSurface(CDDSurface* surf, i32 keyVal, PALETTEENTRY* palette);
+    b32 Build(PidHeader* src, i32 size, GZ_ENUM_PARAM(ColorDepth, u8) fmt);
 
     u8* EncodeRle16(const u8* src);
     void Teardown();
-    i32 WritePidFile(CString path, PidWriteHeader header);
+    b32 WritePidFile(CString path, PidWriteHeader header);
 
-    i32 SavePid(CString path, i32 offsetX, i32 offsetY);
-    i32 Decompress(u8* dest);
+    b32 SavePid(CString path, i32 offsetX, i32 offsetY);
+    b32 Decompress(u8* dest);
 
-    i32 BlitAt(CDDSurface* dstSurf, i32 x, i32 y, i32 sel, i32 vflip);
-    i32 Blit(ShadeRect* dst, CDDSurface* src, ShadeRect* clip, i32 sel, i32 vflip);
+    b32 BlitAt(CDDSurface* dstSurf, i32 x, i32 y, b32 mirror, b32 flip);
+    b32 Blit(ShadeRect* dst, CDDSurface* src, ShadeRect* clip, b32 mirror, b32 flip);
 
     void Select(ShadeMode mode, CShadeTable* descr);
 
     inline void CopyRow(u8* dst, u8* src, i32 bytes);
-    void BlitCopyForward(ShadeRect* dst, CDDSurface* surf, ShadeRect* clip, i32 vflip);
-    void BlitCopyMirrored(ShadeRect* dst, CDDSurface* surf, ShadeRect* clip, i32 vflip);
+    void BlitCopyForward(ShadeRect* dst, CDDSurface* surf, ShadeRect* clip, b32 flip);
+    void BlitCopyMirrored(ShadeRect* dst, CDDSurface* surf, ShadeRect* clip, b32 flip);
     inline void CopyRowFlip(u8* dst, u8* src, i32 bytes);
-    void BlitShadedForward(ShadeRect* dst, CDDSurface* src, ShadeRect* clip, i32 vflip);
-    void BlitShadedMirrored(ShadeRect* dst, CDDSurface* surf, ShadeRect* clip, i32 vflip);
+    void BlitShadedForward(ShadeRect* dst, CDDSurface* src, ShadeRect* clip, b32 flip);
+    void BlitShadedMirrored(ShadeRect* dst, CDDSurface* surf, ShadeRect* clip, b32 flip);
 
     inline void ConvertRow(u8* dst, u8* src, i32 count);
 
