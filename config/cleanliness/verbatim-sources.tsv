@@ -1,0 +1,11 @@
+# Files that ARE surviving Monolith source, taken word for word (the lineage
+# ledger holds the decision). The board's STYLE metrics (C-style casts, unnamed
+# domain compares, magic case labels) do not count their text: the original
+# spelling outranks our style rules. Every other metric still counts them.
+# path	lineage row
+src/Image/DibMgr.cpp	src-libs-dibmgr-dibmgr-cpp
+src/Image/Dib.cpp	src-libs-dibmgr-dib-cpp
+src/Image/DibPal.cpp	src-libs-dibmgr-dibpal-cpp
+include/Image/DibMgr.h	src-libs-dibmgr-dibmgr-h
+include/Image/Dib.h	src-libs-dibmgr-dib-h
+include/Image/DibPal.h	src-libs-dibmgr-dibpal-h

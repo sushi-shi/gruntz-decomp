@@ -29,6 +29,25 @@ EXTS = {".cpp", ".cc", ".cxx", ".h", ".hpp", ".inl"}
 _CPP = {".cpp", ".cc", ".cxx"}
 TEXT_BASELINE = CONFIG / "cleanliness/cleanliness-text-baseline.tsv"
 SEMANTIC_BASELINE = CONFIG / "cleanliness/cleanliness-semantic-baseline.tsv"
+VERBATIM_SOURCES = CONFIG / "cleanliness/verbatim-sources.tsv"
+
+#: Style rules of ours that surviving Monolith text is not held to. A file
+#: listed in VERBATIM_SOURCES is original source taken word for word; every
+#: other metric still counts it.
+_STYLE_METRICS = {"C-style casts", "unnamed domain compares",
+                  "magic case labels"}
+
+
+def verbatim_sources(path=None) -> set[str]:
+    """Repo-relative paths of files that are surviving source, word for word."""
+    path = VERBATIM_SOURCES if path is None else path
+    out: set[str] = set()
+    if not path.is_file():
+        return out
+    for line in path.read_text().splitlines():
+        if line and not line.startswith("#"):
+            out.add(line.split("\t", 1)[0].strip())
+    return out
 
 _STR = re.compile(r'"(?:\\.|[^"\\\n])*"')
 _CHR = re.compile(r"'(?:\\.|[^'\\\n])*'")
@@ -382,6 +401,7 @@ def semantic_count() -> list[tuple[str, int]]:
 
 def count(*, include_semantic: bool = False) -> list[tuple[str, int]]:
     totals = {label: 0 for label, _, _ in METRICS}
+    verbatim = verbatim_sources()
     for root in ROOTS:
         base = REPO / root
         if not base.is_dir():
@@ -391,6 +411,7 @@ def count(*, include_semantic: bool = False) -> list[tuple[str, int]]:
                 continue
             is_cpp = path.suffix in _CPP
             scaffold = _is_scaffolding(path)
+            original = path.relative_to(REPO).as_posix() in verbatim
             try:
                 raw = path.read_text(errors="ignore")
                 code = _strip(raw)
@@ -400,6 +421,8 @@ def count(*, include_semantic: bool = False) -> list[tuple[str, int]]:
                 if cpp_only and not is_cpp:
                     continue
                 if scaffold and label in _VIEW_METRICS:
+                    continue
+                if original and label in _STYLE_METRICS:
                     continue
                 text = raw if label in _NEEDS_RAW else code
                 totals[label] += matcher(text) if callable(matcher) \

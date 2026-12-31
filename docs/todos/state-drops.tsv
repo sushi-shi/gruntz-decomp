@@ -1,0 +1,5 @@
+rva	unit	function	lost_max	cur	cause
+0x067bd0	gruntbehavior	?StartEntranceAnimation@CGrunt@@QAEHW4GruntEntranceMode@@@Z	100.0000	99.1475	unit merge (GruntEntranceMove.cpp into GruntBehavior.cpp); bytes equal with literal or static strings
+0x175b80	dib	?Init@CDib@@QAEHPAUHDC__@@PAV1@PAVCDibPal@@@Z	100.0000	99.7312	surviving dibmgr text; one commutative operand order; matches under the original stdafx.h prelude
+0x175d50	dib	?Fill@CDib@@QAEXE@Z	100.0000	99.9677	surviving dibmgr text; one commutative operand order
+0x175e00	dib	?InitBmp@CDib@@QAEHPAEPAUHDC__@@K@Z	100.0000	99.6154	surviving dibmgr text; one commutative operand order

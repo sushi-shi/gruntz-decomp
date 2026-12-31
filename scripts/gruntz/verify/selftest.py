@@ -41,6 +41,19 @@ class BoardControls(unittest.TestCase):
         self.assertTrue(board.gate(rows))            # a rise FAILS
         self.assertFalse(board.gate([("unexplained casts", floor)]))
 
+    def test_board_verbatim_sources_are_listed_paths_only(self):
+        import tempfile
+        from pathlib import Path
+        from gruntz.verify import board
+        with tempfile.TemporaryDirectory() as td:
+            f = Path(td) / "v.tsv"
+            f.write_text("# comment\nsrc/A/B.cpp\trow-id\n\ninclude/A/B.h\tr2\n")
+            self.assertEqual(board.verbatim_sources(f),
+                             {"src/A/B.cpp", "include/A/B.h"})
+            self.assertEqual(board.verbatim_sources(Path(td) / "absent"), set())
+        for rel in board.verbatim_sources():
+            self.assertTrue((board.REPO / rel).is_file(), rel)
+
     def test_reviewed_reinterpret_cast_inventory_only_tracks(self):
         from gruntz.verify import board
         self.assertFalse(board.gate([("reinterpret_casts", 10_000)]))

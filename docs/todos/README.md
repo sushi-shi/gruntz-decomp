@@ -26,3 +26,18 @@ edit left at the same CUR while its new source hash lowered MAX from
 `lost_max` (the peak stays in HIST). The matching loop never works these; a
 separate fuzzy syntactic recovery pass looks for a spelling of the current
 source that regains `lost_max`, and removes the row when it does.
+
+## State drops
+
+`state-drops.tsv` lists functions whose own statements are evidence-backed
+and unchanged, but whose compiled code moved because something in front of
+them in the translation unit changed: a rename, a header, a merged or split
+file. The source stays as it is. Nobody hunts a spelling for these rows; the
+compiler-state tooling takes them, and a row is removed when the function is
+back at `lost_max`.
+
+| column | meaning |
+| --- | --- |
+| `rva`, `unit`, `function` | the function |
+| `lost_max`, `cur` | the score before the change and now |
+| `cause` | the change in front of it, and the evidence that its body is right |
