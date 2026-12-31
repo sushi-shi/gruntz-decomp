@@ -27,7 +27,7 @@ cpp-rtti = ["/nologo", "/c", "/O2", "/MT", "/GX", "/GR"]
 # Retail's movinglogic unit has ZERO EH frames while every sibling has them:
 # it was compiled with RTTI but without /GX (proven by insn_count --eh).
 cpp-rtti-noeh = ["/nologo", "/c", "/O2", "/MT", "/GR"]
-# Bute's two container globals: retail's `$E` dynamic-init helpers carry the ctor and
+# The logic registry's two zTools container globals: retail's `$E` dynamic-init helpers carry the ctor and
 # dtor bodies INLINE, which MSVC 5 only does without /GX (proven by probe - see
 # https://github.com/sushi-shi/gruntz-decomp/blob/b27b05deb249e4cacbb29f55f17b469ecfe56f26/docs/patterns/gx-blocks-ctor-inlining-into-e-helper.md).
 cpp-noeh = ["/nologo", "/c", "/O2", "/MT"]
@@ -508,11 +508,6 @@ flags = "cpp"
 [[unit]]
 unit = "hash"
 source = "src/Rez/RezHash.cpp"
-flags = "cpp"
-
-[[unit]]
-unit = "butetree"
-source = "src/Bute/ButeTree.cpp"
 flags = "cpp"
 
 
@@ -1087,12 +1082,117 @@ flags = "cpp"
 
 [[unit]]
 unit = "typekeycoll"
-source = "src/Bute/TypeKeyColl.cpp"
+source = "src/Gruntz/TypeKeyColl.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "ptlook"
+source = "src/ZTools/ptree/ptlook.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "zbitsetctdt"
+source = "src/ZTools/ZBitSetCtDt.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "ehhandle"
+source = "src/ZTools/errclass/ehhandle.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "minerr"
+source = "src/ZTools/errclass/minerr.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "__ip"
+source = "src/ZTools/errclass/__ip.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "ehling"
+source = "src/ZTools/errclass/ehling.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "zdvecrealloc"
+source = "src/ZTools/ZDVecRealloc.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "ptadd"
+source = "src/ZTools/ptree/ptadd.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "zdvecctdt"
+source = "src/ZTools/ZDVecCtDt.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "zvecctdt"
+source = "src/ZTools/ZVecCtDt.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "ptrcctdt"
+source = "src/ZTools/ptrcoll/ptrcctdt.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "ptctdt"
+source = "src/ZTools/ptree/ptctdt.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "__cipp"
+source = "src/ZTools/errclass/__cipp.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "zbitsetfixup"
+source = "src/ZTools/ZBitSetFixup.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "ehctdt"
+source = "src/ZTools/errclass/ehctdt.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "ehsrch"
+source = "src/ZTools/errclass/ehsrch.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "deferr"
+source = "src/ZTools/errclass/deferr.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "ehset"
+source = "src/ZTools/errclass/ehset.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "ptdiff"
+source = "src/ZTools/ptree/ptdiff.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "pttrav"
+source = "src/ZTools/ptree/pttrav.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "ptins"
+source = "src/ZTools/ptree/ptins.cpp"
 flags = "cpp"
 
 [[unit]]
 unit = "buteglobals"
-source = "src/Bute/ButeGlobals.cpp"
+source = "src/Gruntz/LogicEventDispatch.cpp"
 flags = "cpp-noeh"
 
 [[unit]]
@@ -1155,8 +1255,8 @@ source = "src/Gruntz/StateDispatch.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
-unit = "butetail"
-source = "src/Bute/ButeTail.cpp"
+unit = "cryptmgr"
+source = "src/Crypto/CryptMgr.cpp"
 flags = "cpp"
 
 

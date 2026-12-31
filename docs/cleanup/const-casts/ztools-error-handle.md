@@ -46,8 +46,8 @@ They were not guessed from a Gruntz symbol.
 
 ## Current use and safety
 
-[`zErrHandler::handle`](../../../src/Bute/TypeKeyColl.cpp#L382) passes the key to
-[`srch`](../../../src/Bute/TypeKeyColl.cpp#L670). The search compares object
+[`zErrHandler::handle`](../../../src/ZTools/errclass/ehhandle.cpp) passes the key to
+[`srch`](../../../src/ZTools/errclass/ehsrch.cpp). The search compares object
 identities; it does not dereference the key. Error state is written to the
 handler or its table, not through the caller's object pointer. The callback
 receives the message and error number, not the key.

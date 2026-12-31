@@ -18,9 +18,9 @@ gamelevel	imageset3g	wwdfactoryobject	wwdobjmgr
 ddrawworkerhost	levelplane
 ddrawsurfacepair	imageset2	wwdgameobjectrender
 anirecord	gamelevelmove	imageset1	imageset3	wwdspatialmgr
-blowfish	buteglobals	butetail	movinglogic	typekeycoll
+__cipp	__ip	blowfish	buteglobals	cryptmgr	deferr	ehctdt	ehhandle	ehling	ehset	ehsrch	minerr	movinglogic	ptadd	ptctdt	ptdiff	ptlook	ptrcctdt	typekeycoll	zbitsetctdt	zbitsetfixup	zdvecctdt	zdvecrealloc	zvecctdt
 butemgr	dib	dibmgr	dibpal
 font	netmgr	netmgrerror
 ddpagemgr	fader	faderflat	faderlight	fadermesh	fadermgr	faderradial	fadershape	fadersine	feccrypt	scattersamples
 adler32	debugprintf	deflate	infblock	infcodes	inffast	inflate	inftrees	infutil	menuitem	menupage	menutree	rezcoll	rezlist	trees	uncompr	wapcompress	zutil
-bitarray	bitarraystream	butetree	wwdgrid
+bitarray	bitarraystream	ptins	pttrav	wwdgrid

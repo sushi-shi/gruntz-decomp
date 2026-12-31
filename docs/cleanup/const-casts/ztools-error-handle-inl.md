@@ -45,8 +45,8 @@ Later provenance must distinguish this adoption from mere formatting or file mov
 
 ## Current use and safety
 
-The shared [`zErrHandler::handle`](../../../src/Bute/TypeKeyColl.cpp#L382) and
-[`srch`](../../../src/Bute/TypeKeyColl.cpp#L670) use the receiver as an identity
+The shared [`zErrHandler::handle`](../../../src/ZTools/errclass/ehhandle.cpp) and
+[`srch`](../../../src/ZTools/errclass/ehsrch.cpp) use the receiver as an identity
 key and do not dereference it. Updates affect the error handler/table.
 Therefore the inspected path does not write to a const receiver through this cast.
 

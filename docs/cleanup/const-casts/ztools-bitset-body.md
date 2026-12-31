@@ -22,7 +22,7 @@ records the source revision and blob under `hs-bitset-body`.
 
 ## Callers
 
-- The [constructors and assignment operator](../../../src/Bute/TypeKeyColl.cpp)
+- The [constructors and assignment operator](../../../src/ZTools/ZBitSetCtDt.cpp)
   write to the destination set. Assignment reads the source through
   `memcpy`'s const input.
 - [Bit lookup](../../../include/ZTools/BitSet.h) reads a word. Adding a bit

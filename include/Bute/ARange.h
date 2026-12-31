@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_BUTE_ARANGE_H
-#define GRUNTZ_BUTE_ARANGE_H
+#ifndef _ARANGE_H_
+#define _ARANGE_H_
 
 class CARange {
 public:
@@ -29,4 +29,4 @@ protected:
     double m_max;
 };
 
-#endif // GRUNTZ_BUTE_ARANGE_H
+#endif

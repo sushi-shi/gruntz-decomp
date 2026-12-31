@@ -561,11 +561,11 @@ CResourceNameList* CVoiceManager::BuildVoiceGroup(i32 voiceGroup) {
     CResourceNameList* group = NULL;
     CString fallback, section, key, resourceName;
     section.Format("SG%i", voiceGroup);
-    CString directory = *g_buteMgr.GetString(static_cast<LPCTSTR>(section), "DIR", &fallback);
+    CString directory = g_buteMgr.GetString(static_cast<LPCTSTR>(section), "DIR", fallback);
 
     key.Format("S%i", 1);
     CString soundName =
-        *g_buteMgr.GetString(static_cast<LPCTSTR>(section), static_cast<LPCTSTR>(key), &fallback);
+        g_buteMgr.GetString(static_cast<LPCTSTR>(section), static_cast<LPCTSTR>(key), fallback);
 
     i32 missingResource = 0;
     if (!soundName.IsEmpty()) {
@@ -593,10 +593,10 @@ CResourceNameList* CVoiceManager::BuildVoiceGroup(i32 voiceGroup) {
 
                 group->AddEntry(resourceName, 0);
                 key.Format("S%i", i);
-                soundName = *g_buteMgr.GetString(
+                soundName = g_buteMgr.GetString(
                     static_cast<LPCTSTR>(section),
                     static_cast<LPCTSTR>(key),
-                    &fallback
+                    fallback
                 );
             } else {
                 missingResource = 1;

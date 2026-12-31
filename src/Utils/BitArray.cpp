@@ -35,7 +35,6 @@ zBitSet& zBitSet::operator+=(const zBitSet& that) {
     return *this;
 }
 
-#pragma function(memcpy)
 // @early-stop
 RVA(0x001936e0, 0xd3)
 i32 zBitSet::realloc(u32 nbits) {
@@ -54,7 +53,7 @@ i32 zBitSet::realloc(u32 nbits) {
             goto fail;
         }
         memset(nbuf, 0, ndwords * sizeof(*nbuf));
-        memcpy(nbuf, &m_inline, sizeof(m_inline));
+        memmove(nbuf, &m_inline, sizeof(m_inline));
     }
     m_words = nbuf;
     m_capacity = ndwords * BITARRAY_WORD_BITS;

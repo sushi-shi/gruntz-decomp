@@ -5,7 +5,6 @@
 #include <Crypto/Blowfish.h>
 
 #include <Crypto/BlowfishPi.h>
-#include <Crypto/CryptMgr.h>
 #include <Ints.h>
 
 #include <iostream.h>
@@ -36,53 +35,6 @@ union aword {
 #define S(x, i) (s_bf_S[i][x.m_w.m_byte##i])
 #define bf_F(x) (((S(x, 0) + S(x, 1)) ^ S(x, 2)) + S(x, 3))
 #define ROUND(a, b, n) (a.m_word ^= bf_F(b) ^ s_bf_P[n])
-
-RVA(0x0016f6c0, 0x12)
-void CCryptMgr::SetKey(const char* key) {
-    InitializeBlowfish(key, sizeof(key));
-}
-
-RVA(0x0016f6e0, 0x76)
-void CCryptMgr::Encrypt(istream& src, ostream& dst) {
-    int last = 0;
-    char buf[8];
-
-    while (!src.eof()) {
-        memset(buf, 0, 8);
-        src.read(buf, 8);
-        last = src.gcount();
-        void* left = buf;
-        void* right = &buf[4];
-        Blowfish_encipher(static_cast<u32*>(left), static_cast<u32*>(right));
-        dst.write(buf, 8);
-    }
-    dst.put(static_cast<char>(last));
-}
-
-RVA(0x0016f760, 0x82)
-void CCryptMgr::Decrypt(istream& in, ostream& out) {
-    int count = 0;
-    char buf[8];
-    char previous[8];
-    bool first = true;
-
-    while (!in.eof()) {
-        in.read(buf, 8);
-        count = in.gcount();
-        if (count == 1) {
-            count = static_cast<int>(buf[0]);
-        }
-        if (!first) {
-            out.write(previous, count);
-        } else {
-            first = false;
-        }
-        void* left = buf;
-        void* right = &buf[4];
-        Blowfish_decipher(static_cast<u32*>(left), static_cast<u32*>(right));
-        memcpy(previous, buf, 8);
-    }
-}
 
 RVA(0x0016f7f0, 0x47b)
 void Blowfish_encipher(u32* xl, u32* xr) {

@@ -2,9 +2,9 @@
 
 This directory reviews every `reinterpret_cast` in `src/` and `include/`,
 including repaired and retained unsafe boundaries. The review began with
-71 expressions. Eleven original sites no longer need reinterpretation, four DIB sites are now
+71 expressions. Nine original sites no longer need reinterpretation, four DIB sites are now
 the surviving library text, and one SDK output-storage cast is now explicit.
-**57 expressions remain.**
+**59 expressions remain.**
 The [const-cast review](../const-casts/README.md) separately records all ten
 remaining const casts.
 
@@ -21,8 +21,9 @@ declarations describe the original program.
 - [Typed maps](typed-maps.md): three output-reference puns replaced with real
   `void*` outputs and value conversion. String-map and integer-ID lookup retain their unsafe
   output-reference casts to preserve its matching implementation.
-- [ZTools callbacks](ztools-callbacks.md): teardown and traversal use functions
-  with the signatures actually invoked, with typed adaptation inside them.
+- [ZTools callbacks](ztools-callbacks.md): teardown and traversal keep the
+  surviving library's two type-erasing function-pointer casts; the typed
+  adapters that replaced them changed retail's code and were withdrawn.
 - [Palette key](palette-key.md): an optional string is a `const char*` parameter,
   not an integer justified by a reconstruction-generated symbol.
 - [SoundFont](soundfont-callbacks.md): the requested vendor interface is 1.0;
@@ -57,10 +58,9 @@ contract and provenance. Source line numbers can move.
 | [include/Utils/MapTyped.h:45](../../../include/Utils/MapTyped.h#L45) | `reinterpret_cast<void*>(id)` | [typed-maps](typed-maps.md) |
 | [include/Utils/MapTyped.h:45](../../../include/Utils/MapTyped.h#L45) | `reinterpret_cast<void*&>(out)` | [typed-maps](typed-maps.md) |
 | [include/Wwd/WwdObjMgrInline.h:13](../../../include/Wwd/WwdObjMgrInline.h#L13) | `reinterpret_cast<void*>(o->GetObjectId())` | [typed-maps](typed-maps.md) |
+| [include/ZTools/PTree.h:147](../../../include/ZTools/PTree.h#L147) | `reinterpret_cast<dtorf_t>(dtf)` | [ztools-callbacks](ztools-callbacks.md) |
+| [include/ZTools/PTree.h:159](../../../include/ZTools/PTree.h#L159) | `reinterpret_cast<stvf_t>(vf)` | [ztools-callbacks](ztools-callbacks.md) |
 | [include/ZTools/ZVec.h:19](../../../include/ZTools/ZVec.h#L19) | `reinterpret_cast<char*>(ZVEC_NO_SCRATCH_ADDRESS)` | [ztools-identities](ztools-identities.md) |
-| [src/Bute/TypeKeyColl.cpp:486](../../../src/Bute/TypeKeyColl.cpp#L486) | `reinterpret_cast<i32>(p)` | [ztools-identities](ztools-identities.md) |
-| [src/Bute/TypeKeyColl.cpp:678](../../../src/Bute/TypeKeyColl.cpp#L678) | `reinterpret_cast<long>(dl[slot].object)` | [ztools-identities](ztools-identities.md) |
-| [src/Bute/TypeKeyColl.cpp:678](../../../src/Bute/TypeKeyColl.cpp#L678) | `reinterpret_cast<long>(o)` | [ztools-identities](ztools-identities.md) |
 | [src/DDrawMgr/DDrawShadeBlit.cpp:1185](../../../src/DDrawMgr/DDrawShadeBlit.cpp#L1185) | `reinterpret_cast<u16*>(dst)` | [shade-pixels](shade-pixels.md) |
 | [src/DDrawMgr/DDrawShadeBlit.cpp:1186](../../../src/DDrawMgr/DDrawShadeBlit.cpp#L1186) | `reinterpret_cast<u16*>(g_scratch)` | [shade-pixels](shade-pixels.md) |
 | [src/DDrawMgr/DDrawShadeBlit.cpp:1207](../../../src/DDrawMgr/DDrawShadeBlit.cpp#L1207) | `reinterpret_cast<u16*>(dst)` | [shade-pixels](shade-pixels.md) |
@@ -107,6 +107,9 @@ contract and provenance. Source line numbers can move.
 | [src/NetMgr/NetMgr.cpp:431](../../../src/NetMgr/NetMgr.cpp#L431) | `reinterpret_cast<CNetSessionListNode*>(itemData)` | [net-records](net-records.md) |
 | [src/NetMgr/NetMgr.cpp:494](../../../src/NetMgr/NetMgr.cpp#L494) | `reinterpret_cast<LPDPSESSIONDESC2>(descriptionBytes)` | [net-records](net-records.md) |
 | [src/Wwd/WwdGameObject.cpp:461](../../../src/Wwd/WwdGameObject.cpp#L461) | `reinterpret_cast<void*>(node)` | [typed-maps](typed-maps.md) |
+| [src/ZTools/ZDVecRealloc.cpp:47](../../../src/ZTools/ZDVecRealloc.cpp#L47) | `reinterpret_cast<i32>(p)` | [ztools-identities](ztools-identities.md) |
+| [src/ZTools/errclass/ehsrch.cpp:16](../../../src/ZTools/errclass/ehsrch.cpp#L16) | `reinterpret_cast<long>(dl[slot].object)` | [ztools-identities](ztools-identities.md) |
+| [src/ZTools/errclass/ehsrch.cpp:16](../../../src/ZTools/errclass/ehsrch.cpp#L16) | `reinterpret_cast<long>(o)` | [ztools-identities](ztools-identities.md) |
 
 ## Maintaining the review
 

@@ -153,14 +153,14 @@ void CCheatMgr::LoadCheatConfig() {
         if (expMonth == 0 || expYear == 0 || expYear > now.wYear || expMonth > now.wMonth) {
             if (g_buteMgr.Exist(static_cast<const char*>(group), "Text")) {
                 if (g_buteMgr.GetInt(static_cast<const char*>(group), "NonCheat", 0) == 1) {
-                    const char* code = static_cast<const char*>(*g_buteMgr.GetString(
-                        static_cast<const char*>(group), "Text", &defStr));
+                    const char* code = static_cast<const char*>(g_buteMgr.GetString(
+                        static_cast<const char*>(group), "Text", defStr));
                     i32 value =
                         g_buteMgr.GetInt(static_cast<const char*>(group), "Value", 0x807b);
                     AddCheat(code, value, 1);
                 } else {
-                    const char* code = static_cast<const char*>(*g_buteMgr.GetString(
-                        static_cast<const char*>(group), "Text", &defStr));
+                    const char* code = static_cast<const char*>(g_buteMgr.GetString(
+                        static_cast<const char*>(group), "Text", defStr));
                     AddCheat(code,
                              g_buteMgr.GetInt(static_cast<const char*>(group), "Value", 0x807b),
                              0);

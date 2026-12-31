@@ -3,6 +3,8 @@
 #include <rva.h>
 
 #include <Gruntz/ActRegistry.h>
+#include <Gruntz/GameObjectLogicTypes.h>
+#include <Gruntz/LogicEventDispatch.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
@@ -12,6 +14,32 @@
 #include <ZTools/ZDArray.h>
 
 #include <strstrea.h>
+
+RVA(0x0016e4c0, 0xf)
+i32 DispatchLogicHit(CGameObject* obj) {
+    return obj->GetLogicRecord()->UserLogic()->AdvanceAnimation();
+}
+
+RVA(0x0016e4d0, 0xf)
+i32 DispatchLogicAttack(CGameObject* obj) {
+    return obj->GetLogicRecord()->UserLogic()->StepAttackFire();
+}
+
+RVA(0x0016e4e0, 0xf)
+i32 DispatchLogicBump(CGameObject* obj) {
+    return obj->GetLogicRecord()->UserLogic()->RecordFrameTick();
+}
+
+RVA(0x0016e4f0, 0x19b)
+i32 DispatchLogicEvent(CUserLogic* ar) {
+    CString* entry = &g_typeColl[ar->m_logicRecord->EventCode()];
+    ar->StepBehavior(entry->GetBuffer(0));
+    ar->FireActivation(ar->m_logicRecord->EventCode());
+
+    entry = &g_typeColl[ar->m_logicRecord->EventCode()];
+    ar->FinalizeStep(entry->GetBuffer(0));
+    return 1;
+}
 
 RVA_DYNINIT(0x0016e690, 0xa, g_buteTree)
 RVA_DYNINIT(0x0016e6a0, 0x26, g_buteTree)
@@ -80,6 +108,6 @@ i32 CUserLogic::SerializeDispatch(
 }
 
 RVA_COMPGEN(0x0016e9c0, 0x45, ??_G?$zSymTab@H@@UAEPAXI@Z)
-RVA_COMPGEN(0x0016ea10, 0x1, ?dtf@?$zSymTab@H@@CAXPAX@Z)
+RVA_COMPGEN(0x0016ea10, 0x1, ?dtf@?$zSymTab@H@@CAXPAH@Z)
 
 RVA_COMPGEN(0x0016ea20, 0x51, ??_G?$zDArray@VCString@@@@UAEPAXI@Z)

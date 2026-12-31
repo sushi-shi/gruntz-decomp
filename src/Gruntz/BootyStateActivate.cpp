@@ -238,8 +238,8 @@ i32 CBootyState::LoadGameAssetNamespaces(
             grp.Format("A%dC%d", i / 3 + 1, i % 3 + 1);
             i32 id = g_buteMgr.GetInt(bootyCheatz, grp, 1);
             grp.Format("Cheat%i", id);
-            text = *g_buteMgr.GetString(grp, "Text", &empty);
-            desc = *g_buteMgr.GetString(grp, "Desc", &empty);
+            text = g_buteMgr.GetString(grp, "Text", empty);
+            desc = g_buteMgr.GetString(grp, "Desc", empty);
             strcpy(p - 0x20, text);
             strcpy(p, desc);
             i++;

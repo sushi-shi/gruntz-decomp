@@ -4,33 +4,13 @@
 #include <rva.h>
 
 #include <Enums.h>
-#include <Ints.h>
 #include <ZTools/Error.h>
 
 #include <stddef.h>
 
-typedef void(__cdecl* dtorf_t)(void*);
-typedef void(__cdecl* stvf_t)(const char*, void*, void*);
-
-GZ_ENUM_CONST_BEGIN(PTreeBitLayout)
-    PTREE_BITS_PER_BYTE = 8,
-    PTREE_BYTE_BIT_SHIFT = 3,
-    PTREE_BYTE_BIT_MASK = 7
-GZ_ENUM_CONST_END(PTreeBitLayout)
-
-class zPTreeNode {
-    friend class zPTree;
-
-    zPTreeNode*& ptr(i32 d) {
-        return d ? m_right : m_left;
-    }
-
-    zPTreeNode* m_left;
-    zPTreeNode* m_right;
-    i32 m_index;
-    char* m_symbol;
-    void* m_body;
-};
+// signature of general purpose visit function
+typedef void (*vf_t)(void*, void*); // visit function pointer
+typedef void (*dtorf_t)(void*);     // explicit destructor function pointer
 
 class zPtrColl {
 public:
@@ -45,66 +25,81 @@ public:
     GZ_ENUM_END(marker_validity)
 
     size_t count() const {
-        return m_count;
+        return _count;
     }
-
-    i32 valid() const {
-        return !(m_flags & IDX(SUSPECT));
+    int valid() const {
+        return !(flags & IDX(SUSPECT));
     }
-
+    // any attached markers ok?
     void noclean() {
-        m_flags |= IDX(NONE);
-    }
+        flags |= IDX(NONE);
+    } // suppress destruction
 
-    static i32 same(void* a, void* b) {
-        return a == b;
-    }
+    // In collections of pointers it will sometimes be necessary to test
+    // if two pointers address the same object.
+    static int same(void* a, void* b);
 
-    i32 purge() const {
-        return m_flags & IDX(ACTIVE);
+    int purge() const {
+        return flags & IDX(ACTIVE);
     }
-
-    i32 leave() const {
-        return m_flags & IDX(NONE);
+    int leave() const {
+        return flags & IDX(NONE);
     }
 
     void makevalid() {
-        m_flags &= ~IDX(SUSPECT);
+        flags &= ~IDX(SUSPECT);
     }
-
     void invalidate() {
-        m_flags |= IDX(SUSPECT);
+        flags |= IDX(SUSPECT);
     }
 
     void incc() {
-        ++m_count;
+        ++_count;
     }
-
     void decc() {
-        --m_count;
+        --_count;
+    }
+    void resetc(size_t v = 0) {
+        _count = v;
     }
 
-    void resetc(size_t value = 0) {
-        m_count = value;
+    void destroy(void* p) {
+        dtor(p);
     }
-
-    void destroy(void* value) {
-        m_dtor(value);
-    }
-
     virtual ~zPtrColl();
 
 protected:
-    zPtrColl(cleanup_behaviour cleanup, dtorf_t destructor);
-
+    zPtrColl(cleanup_behaviour, dtorf_t);
     dtorf_t destructor() const {
-        return m_dtor;
+        return dtor;
     }
 
 private:
-    dtorf_t m_dtor;
-    i16 m_flags;
-    size_t m_count;
+    dtorf_t dtor;
+    short flags;
+    size_t _count;
+};
+
+inline int zPtrColl::same(void* a, void* b) {
+    return (a == b);
+}
+
+// Symbol table visit function type
+typedef int (*stvf_t)(const char*, void*, void*);
+// the visit function will be called with a pointer to the key,
+// a pointer to the associated object and a supplementary
+// pointer provided by the user of traverse.
+
+class zPTreeNode {
+    friend class zPTree;
+    zPTreeNode*& ptr(int d) {
+        return d ? right : left;
+    }
+
+    zPTreeNode *left, *right;
+    int index;
+    char* symbol;
+    void* body;
 };
 
 class zPTree : public zErrHandling, public zPtrColl {
@@ -116,88 +111,62 @@ public:
     RVA(0x000212a0, 0x21)
     void clear() {
         cleanup();
-        m_root = NULL;
-        m_preview = false;
+        root = NULL;
+        preview = 0;
         resetc();
     }
 
 protected:
-    zPTree(dtorf_t destructor, cleanup_behaviour cleanup = ACTIVE);
-
+    zPTree(dtorf_t, cleanup_behaviour = zPtrColl::ACTIVE);
     virtual ~zPTree() OVERRIDE {
         cleanup();
     }
 
-    void* insert(const char* key, void* value);
-
-    void* lookup(const char* key);
-
-    void* add(const char* key, void* value);
-
-    void _trav(stvf_t fn, void* supplementary, zPTreeNode* node);
+    void* insert(const char*, void*);
+    void* lookup(const char*);
+    void* add(const char*, void*);
+    void _trav(stvf_t, void* supplementary, zPTreeNode*);
 
 private:
-    void cleanup(zPTreeNode* node = NULL);
-
-    static zErrHandler ceh;
-
-    static i32 bit(const char* s, i32 n) {
-        return s[n >> PTREE_BYTE_BIT_SHIFT] & (1 << (n & PTREE_BYTE_BIT_MASK));
+    void cleanup(zPTreeNode* = NULL);
+    static int bit(const char* s, int n) {
+        return s[n >> 3] & (1 << (n & 7));
     }
+    static int diffpos(const char*, const char*);
 
-    static i32 diffpos(const char* a, const char* b);
-
-    zPTreeNode* m_root;
-    zPTreeNode* m_p;
-    zPTreeNode* m_q;
-    i32 m_sbits;
-    i32 m_preview;
+    zPTreeNode* root;
+    zPTreeNode *p, *q;
+    int sbits;
+    int preview;
+    static zErrHandler ceh;
 };
 
 template<class T> class zSymTab : public zPTree {
 public:
-    zSymTab(cleanup_behaviour cleanup = ACTIVE) : zPTree(dtf, cleanup) {}
-
-    T* insert(const char* key, T* value) {
-        return static_cast<T*>(zPTree::insert(key, value));
+    // PROVEN: ztools.h erases the typed destructor to dtorf_t at this seam.
+    zSymTab(cleanup_behaviour cb = zPtrColl::ACTIVE) : zPTree(reinterpret_cast<dtorf_t>(dtf), cb) {}
+    T* insert(const char* s, T* a) {
+        return static_cast<T*>(zPTree::insert(s, a));
     }
-
-    T* lookup(const char* key) {
-        return static_cast<T*>(zPTree::lookup(key));
+    T* lookup(const char* s) {
+        return static_cast<T*>(zPTree::lookup(s));
     }
-
-    T* add(const char* key, T* value) {
-        return static_cast<T*>(zPTree::add(key, value));
+    T* add(const char* s, T* a) {
+        return static_cast<T*>(zPTree::add(s, a));
     }
-
-    void traverse(
-        void(__cdecl* fn)(const char* key, T* value, void* supplementary),
-        void* supplementary = NULL
-    ) {
-        TraversalContext context;
-        context.function = fn;
-        context.supplementary = supplementary;
-        zPTree::_trav(TraverseTypedValue, &context, NULL);
+    // PROVEN: ztools.h erases the typed visit function to stvf_t at this seam.
+    void traverse(void (*vf)(const char*, T*, void*), void* supplementary = NULL) {
+        zPTree::_trav(reinterpret_cast<stvf_t>(vf), supplementary, NULL);
     }
 
 private:
-    struct TraversalContext {
-        void(__cdecl* function)(const char*, T*, void*);
-        void* supplementary;
-    };
-
-    static void __cdecl TraverseTypedValue(const char* key, void* value, void* opaque) {
-        TraversalContext* context = static_cast<TraversalContext*>(opaque);
-        context->function(key, static_cast<T*>(value), context->supplementary);
-    }
-
-    static void dtf(void* value) {
-        T* p = static_cast<T*>(value);
-        p->T::~T();
-    }
-
+    static void dtf(T*);
     zSymTab(const zSymTab<T>&);
     zSymTab<T>& operator=(const zSymTab<T>&);
 };
+
+template<class T> void zSymTab<T>::dtf(T* p) {
+    p->T::~T();
+}
 
 #endif // GRUNTZ_ZTOOLS_PTREE_H

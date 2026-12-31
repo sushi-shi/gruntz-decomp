@@ -89,7 +89,7 @@ void CChatBox::HandleTextInputKey(i32 charCode, i32 keyData) {
                     REZ_TAG_TXT
                 );
                 CButeMgr bute;
-                bute.Term();
+                bute.Init();
                 bool parsed = bute.Parse(source, static_cast<const char*>(key));
 
                 if (parsed) {
@@ -102,7 +102,7 @@ void CChatBox::HandleTextInputKey(i32 charCode, i32 keyData) {
                         if (!bute.Exist(text, NULL)) {
                             continue;
                         }
-                        code = *bute.GetString(text, "Text", &noText);
+                        code = bute.GetString(text, "Text", noText);
                         if (code.IsEmpty()) {
                             continue;
                         }

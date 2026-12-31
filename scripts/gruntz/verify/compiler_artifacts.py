@@ -61,9 +61,11 @@ ALLOCATION_CALL_ALLOW = Counter({
 })
 
 LOW_LEVEL_ALLOW = Counter({
-    ("src/Bute/TypeKeyColl.cpp", "naked"): 2,
-    ("src/Bute/TypeKeyColl.cpp", "asm"): 2,
     ("src/Image/ImagePolyClip.cpp", "asm"): 4,
+    ("src/ZTools/errclass/__cipp.cpp", "naked"): 1,
+    ("src/ZTools/errclass/__cipp.cpp", "asm"): 1,
+    ("src/ZTools/errclass/__ip.cpp", "naked"): 1,
+    ("src/ZTools/errclass/__ip.cpp", "asm"): 1,
 })
 
 OPERATOR_CALL_RE = re.compile(

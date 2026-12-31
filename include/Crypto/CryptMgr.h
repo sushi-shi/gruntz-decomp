@@ -11,8 +11,8 @@ public:
     ~CCryptMgr();
 
     void SetKey(const char* key);
-    void Encrypt(istream& input, ostream& output);
-    void Decrypt(istream& input, ostream& output);
+    void Encrypt(istream& is, ostream& os);
+    void Decrypt(istream& is, ostream& os);
 };
 
 #endif // GRUNTZ_CRYPTO_CRYPTMGR_H

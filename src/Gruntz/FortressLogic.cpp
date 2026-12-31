@@ -1527,7 +1527,7 @@ i32 CWarlord::NotifyFortUnderAttack() {
                     static CString s_alert("ALERT - Your Fort is under attack!");
                     g_gameReg->ChatLog()->AddMessage(
                         static_cast<LPCTSTR>(
-                            *g_buteMgr.GetString("Warlordz", "NotifyString", &s_alert)
+                            g_buteMgr.GetString("Warlordz", "NotifyString", s_alert)
                         ),
                         GAME_TEXT_FLAGS_NONE,
                         0x11

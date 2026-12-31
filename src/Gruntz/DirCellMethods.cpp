@@ -154,7 +154,7 @@ BOOL CALLBACK ButeAttributezDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM l
                     g_buteEditLen = strlen(g_buteEditBuf);
                     out.write(g_buteEditBuf, g_buteEditLen);
                     out.close();
-                    g_buteMgr.Parse("Attributez.txt", 0);
+                    g_buteMgr.Parse("Attributez.txt");
                     EndDialog(hDlg, 1);
                     return true;
                 }
@@ -169,35 +169,6 @@ BOOL CALLBACK ButeAttributezDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM l
 
 RVA_COMPGEN(0x0003cbc0, 0x14, ??_Difstream@@QAEXXZ)
 RVA_COMPGEN(0x0003cbf0, 0x14, ??_Dofstream@@QAEXXZ)
-
-// @early-stop
-RVA(0x0003cc20, 0x14e)
-bool CButeMgr::Parse(CString filename, int streamBase) {
-
-    ifstream* s = new ifstream(filename, ios::in | ios::nocreate);
-    m_pData = s;
-    if (s->fail()) {
-        return false;
-    }
-
-    Reset();
-    m_decryptCode = streamBase;
-    m_sAttributeFilename = filename;
-
-    m_tagTab.clear();
-    m_auxTagTab.clear();
-    m_newTagTab.clear();
-
-    bool result = true;
-    if (!TagList()) {
-        m_bErrorFlag = 1;
-        result = false;
-    }
-
-    (static_cast<ifstream*>(m_pData))->close();
-    delete static_cast<ifstream*>(m_pData);
-    return result;
-}
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.

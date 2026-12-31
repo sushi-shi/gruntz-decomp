@@ -11,7 +11,7 @@ This page accounts for **seven starting expressions**. Five expressions remain: 
 | `ActFindId` | `reinterpret_cast<i32>(g_buteTree.lookup(key))` | `i32*` slot value → `i32` ID |
 | `ActInsertId` | `reinterpret_cast<i32*>(id)` | `i32` ID → non-owning `i32*` slot value |
 
-`i32` is `int` in [Ints.h](../../../include/Ints.h). [zSymTab<T>](../../../include/ZTools/PTree.h#L157) exposes `T* lookup(const char*)` and `T* add(const char*, T*)`; it does not offer an integer-valued specialization. [The global instance](../../../src/Bute/ButeGlobals.cpp#L28) is `zSymTab<i32>` constructed with `zPtrColl::PASSIVE`.
+`i32` is `int` in [Ints.h](../../../include/Ints.h). [zSymTab<T>](../../../include/ZTools/PTree.h) exposes `T* lookup(const char*)` and `T* add(const char*, T*)`; it does not offer an integer-valued specialization. [The global instance](../../../src/Bute/ButeGlobals.cpp#L28) is `zSymTab<i32>` constructed with `zPtrColl::PASSIVE`.
 
 [ACT_NAME_ID](../../../include/Gruntz/ActNameRegistry.h#L14) queries an action name, treats zero as absence, and stores the allocated action ID. The associated action-handler array and string collection use that same ID. The returned pointer representation is never used here as the address of an integer object. There is therefore no alignment or pointee-lifetime requirement at these two expressions; dereferencing such a value, or enabling ownership-based teardown, would violate the contract.
 

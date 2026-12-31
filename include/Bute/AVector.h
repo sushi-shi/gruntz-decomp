@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_BUTE_AVECTOR_H
-#define GRUNTZ_BUTE_AVECTOR_H
+#ifndef _AVECTOR_H_
+#define _AVECTOR_H_
 
 class CAVector {
 public:
@@ -35,4 +35,4 @@ protected:
     double m_k;
 };
 
-#endif // GRUNTZ_BUTE_AVECTOR_H
+#endif

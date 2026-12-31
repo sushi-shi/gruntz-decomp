@@ -1,26 +1,21 @@
-#ifndef SRC_BUTE_BUTEMGR_H
-#define SRC_BUTE_BUTEMGR_H
+#if !defined(_BUTEMGR_H_)
+#define _BUTEMGR_H_
 
 #include <rva.h>
 
-#include <Bute/ButeStore.h>
-#include <Bute/ButeToken.h>
-#include <Bute/ButeValue.h>
+#include <Bute/ARange.h>
+#include <Bute/AVector.h>
 #include <Crypto/CryptMgr.h>
-#include <Gruntz/String.h>
+#include <Enums.h>
 #include <Rez/RezArchiveEntry.h>
 #include <ZTools/Error.h>
 #include <ZTools/PTree.h>
 
-GZ_ENUM_FORWARD(ButeLexAction);
-
+#include <float.h>
+#include <fstream.h>
+#include <limits.h>
 #include <stdlib.h>
 #include <strstrea.h>
-
-typedef void(__cdecl* ErrCallback)(const char*);
-
-class istream;
-class iostream;
 
 class CButeMgr {
 public:
@@ -38,282 +33,305 @@ public:
 
     class CSymTabItem {
     public:
-        SymTypes m_symType;
+        SymTypes SymType;
 
-        CSymTabItem() {}
-
-        CSymTabItem(SymTypes t, ButeIntPoint* src) {
-            m_symType = t;
-            m_data.m_point = new ButeIntPoint(*src);
-        }
-        CSymTabItem(SymTypes t, i32 val) {
-            m_symType = t;
-            m_data.m_i = new i32(val);
+        CSymTabItem(SymTypes t, int val) {
+            SymType = t;
+            data.i = new int(val);
         }
         CSymTabItem(SymTypes t, DWORD val) {
-            m_symType = t;
-            m_data.m_dw = new DWORD(val);
+            SymType = t;
+            data.dw = new DWORD(val);
         }
         CSymTabItem(SymTypes t, float val) {
-            m_symType = t;
-            m_data.m_f = new float(val);
+            SymType = t;
+            data.f = new float(val);
         }
         CSymTabItem(SymTypes t, double val) {
-            m_symType = t;
-            m_data.m_d = new double(val);
+            SymType = t;
+            data.d = new double(val);
         }
         CSymTabItem(SymTypes t, const CString& val) {
-            m_symType = t;
-            m_data.m_s = new CString(val);
+            SymType = t;
+            data.s = new CString(val);
         }
-        CSymTabItem(SymTypes t, ButeIntRect* src) {
-            m_symType = t;
-            m_data.m_r = new ButeIntRect(*src);
+        CSymTabItem(SymTypes t, const CRect& val) {
+            SymType = t;
+            data.r = new CRect(val);
         }
-        CSymTabItem(SymTypes t, const CAVector& src) {
-            m_symType = t;
-            m_data.m_v = new CAVector(src);
+        CSymTabItem(SymTypes t, const CPoint& val) {
+            SymType = t;
+            data.point = new CPoint(val);
         }
-        CSymTabItem(SymTypes t, const CARange& src) {
-            m_symType = t;
-            m_data.m_range = new CARange(src);
+        CSymTabItem(SymTypes t, const CAVector& val) {
+            SymType = t;
+            data.v = new CAVector(val);
+        }
+        CSymTabItem(SymTypes t, const CARange& val) {
+            SymType = t;
+            data.range = new CARange(val);
         }
 
-        ~CSymTabItem();
-        const CSymTabItem& operator=(const CSymTabItem& item);
+        RVA(0x00172040, 0x120)
+        const CSymTabItem& operator=(const CSymTabItem& sti) {
+            switch (SymType) {
+                case INT_TYPE:
+                    *data.i = *sti.data.i;
+                    break;
+                case DWORD_TYPE:
+                    *data.dw = *sti.data.dw;
+                    break;
+                case DOUBLE_TYPE:
+                    *data.d = *sti.data.d;
+                    break;
+                case FLOAT_TYPE:
+                    *data.f = *sti.data.f;
+                    break;
+                case STRING_TYPE:
+                    *data.s = *sti.data.s;
+                    break;
+                case RECT_TYPE:
+                    *data.r = *sti.data.r;
+                    break;
+                case POINT_TYPE:
+                    *data.point = *sti.data.point;
+                    break;
+                case VECTOR_TYPE:
+                    *data.v = *sti.data.v;
+                    break;
+                case RANGE_TYPE:
+                    *data.range = *sti.data.range;
+                    break;
+            }
+            return *this;
+        }
+
+        ~CSymTabItem() {
+            switch (SymType) {
+                case INT_TYPE:
+                    delete data.i;
+                    break;
+                case DWORD_TYPE:
+                    delete data.dw;
+                    break;
+                case DOUBLE_TYPE:
+                    delete data.d;
+                    break;
+                case FLOAT_TYPE:
+                    delete data.f;
+                    break;
+                case STRING_TYPE:
+                    delete data.s;
+                    break;
+                case RECT_TYPE:
+                    delete data.r;
+                    break;
+                case POINT_TYPE:
+                    delete data.point;
+                    break;
+                case VECTOR_TYPE:
+                    delete data.v;
+                    break;
+                case RANGE_TYPE:
+                    delete data.range;
+                    break;
+            }
+        }
 
         union {
-            i32* m_i;
-            DWORD* m_dw;
-            double* m_d;
-            float* m_f;
-            CString* m_s;
-            ButeIntRect* m_r;
-            ButeIntPoint* m_point;
-            CAVector* m_v;
-            CARange* m_range;
-        } m_data;
+            int* i;
+            DWORD* dw;
+            double* d;
+            float* f;
+            CString* s;
+            CRect* r;
+            CPoint* point;
+            CAVector* v;
+            CARange* range;
+        } data;
     };
 
-    i32 GetInt(const char* tag, const char* key, i32 def);
-    i32 GetInt(const char* tag, const char* key);
-    DWORD GetDword(const char* tag, const char* key, DWORD def);
-    DWORD GetDword(const char* tag, const char* key);
-    float GetFloat(const char* tag, const char* key, float def);
-    float GetFloat(const char* tag, const char* key);
-    double GetDouble(const char* tag, const char* key, double def);
-    double GetDouble(const char* tag, const char* key);
-    CString* GetString(const char* tag, const char* key, CString* def);
-    CString* GetString(const char* tag, const char* key);
-
-    struct ButeIntRect* GetRect(const char* tag, const char* key, struct ButeIntRect* def);
-    struct ButeIntPoint* GetPoint(const char* tag, const char* key, struct ButeIntPoint* def);
-    CAVector& GetVector(const char* tag, const char* key, CAVector& def);
-    CARange& GetRange(const char* tag, const char* key, CARange& def);
-
-    bool Match(ButeToken expectType);
-    bool ScanTok();
-
-    bool Parse(CString filename, int streamBase);
-    bool Parse(CRezItm* stream, const char* key);
-
-    bool Save();
-
-    void DisplayMessage(const char* fmt, ...);
-
+public:
     CButeMgr();
+    RVA(0x000213c0, 0x14c)
+    ~CButeMgr() {};
 
-    void Reset();
-
-    void Term();
-
-    void Init(ErrCallback cb);
-
-    void ConsumeChar();
-
-    i16 CharClass(char c);
-
-    GZ_ENUM_RETURN(ButeLexAction, i16) Action(i16 state, char c);
-    i16 NextState(i16 state, char c);
-    void LookupCodes(i16 state, char c);
-
-    bool Statement();
-    bool StatementList();
-    bool Tag();
-    bool TagList();
-
-    void SetPoint(const char* tag, const char* key, struct ButeIntPoint* val);
-
-    void SetInt(const char* tag, const char* key, i32 val);
-    void SetDword(const char* tag, const char* key, DWORD val);
-    void SetFloat(const char* tag, const char* key, float val);
-    void SetDouble(const char* tag, const char* key, double val);
-    void SetString(const char* tag, const char* key, const CString& val);
-    void SetRect(const char* tag, const char* key, struct ButeIntRect* val);
-    void SetVector(const char* tag, const char* key, const CAVector& val);
-    void SetRange(const char* tag, const char* key, const CARange& val);
-
-    bool Exist(const char* tag, const char* key);
+    void Init();
+    void Init(void (*pF)(const char* szMsg));
 
     DWORD GetChecksum() {
         return m_checksum;
     }
 
-    RVA(0x000213c0, 0x14c)
-    ~CButeMgr() {}
+    bool Parse(CRezItm* pItem, const char* cryptKey);
+    bool Parse(CString sAttributeFilename, int decryptCode = 0);
+
+    bool Save();
+
+    int GetInt(const char* szTagName, const char* szAttName, int defVal);
+    int GetInt(const char* szTagName, const char* szAttName);
+    void SetInt(const char* szTagName, const char* szAttName, int val);
+
+    DWORD GetDword(const char* szTagName, const char* szAttName, DWORD defVal);
+    DWORD GetDword(const char* szTagName, const char* szAttName);
+    void SetDword(const char* szTagName, const char* szAttName, DWORD val);
+
+    float GetFloat(const char* szTagName, const char* szAttName, float defVal);
+    float GetFloat(const char* szTagName, const char* szAttName);
+    void SetFloat(const char* szTagName, const char* szAttName, float val);
+
+    double GetDouble(const char* szTagName, const char* szAttName, double defVal);
+    double GetDouble(const char* szTagName, const char* szAttName);
+    void SetDouble(const char* szTagName, const char* szAttName, double val);
+
+    CString& GetString(const char* szTagName, const char* szAttName, CString& defVal);
+    CString& GetString(const char* szTagName, const char* szAttName);
+    void SetString(const char* szTagName, const char* szAttName, const CString& val);
+
+    CRect& GetRect(const char* szTagName, const char* szAttName, CRect& defVal);
+    CRect& GetRect(const char* szTagName, const char* szAttName);
+    void SetRect(const char* szTagName, const char* szAttName, const CRect& val);
+
+    CPoint& GetPoint(const char* szTagName, const char* szAttName, CPoint& defVal);
+    CPoint& GetPoint(const char* szTagName, const char* szAttName);
+    void SetPoint(const char* szTagName, const char* szAttName, const CPoint& val);
+
+    CAVector& GetVector(const char* szTagName, const char* szAttName, CAVector& defVal);
+    CAVector& GetVector(const char* szTagName, const char* szAttName);
+    void SetVector(const char* szTagName, const char* szAttName, const CAVector& val);
+
+    CARange& GetRange(const char* szTagName, const char* szAttName, CARange& defVal);
+    CARange& GetRange(const char* szTagName, const char* szAttName);
+    void SetRange(const char* szTagName, const char* szAttName, const CARange& val);
+
+    bool Exist(const char* szTagName, const char* szAttName = NULL);
 
 private:
-    typedef zSymTab<CSymTabItem> TableOfItems;
-    typedef zSymTab<TableOfItems> TableOfTags;
+    void Reset();
 
-    TableOfTags* Tags() {
-        return &m_tagTab;
-    }
+    void DisplayMessage(const char* szMsg, ...);
 
-    TableOfTags* ModifiedTags() {
-        return &m_auxTagTab;
-    }
+    // Parser stuff
+    bool Statement();
+    bool StatementList();
+    bool Tag();
+    bool TagList();
+
+    // Scanner stuff
+    bool Match(int tok);
+    void ConsumeChar();
+    short CharClass(unsigned char currentChar);
+    short Action(short State, unsigned char currentChar);
+    short NextState(short State, unsigned char currentChar);
+    void LookupCodes(short State, unsigned char currentChar);
+    bool ScanTok();
 
     DWORD m_decryptCode;
     DWORD m_checksum;
-    i32 m_lineNumber;
+    int m_lineNumber;
     bool m_bLineCounterFlag;
 
     bool m_bErrorFlag;
     CString m_sErrorString;
-    ErrCallback m_pDisplayFunc;
+
+    void (*m_pDisplayFunc)(const char* szMsg);
+
+    typedef zSymTab<CSymTabItem> TableOfItems;
+    typedef zSymTab<TableOfItems> TableOfTags;
+
     TableOfTags m_tagTab;
 
     TableOfItems* m_pCurrTabOfItems;
+
     TableOfTags m_auxTagTab;
     TableOfTags m_newTagTab;
 
-    static void AuxTabItemsSave(const char* key, CSymTabItem* value, void* ctx);
-    static void NewTabsSave(const char* key, TableOfItems* value, void* ctx);
+    static void AuxTabItemsSave(const char* sz, CSymTabItem* pItem, void* p);
+    static void NewTabsSave(const char* sz, TableOfItems* pTabOfItems, void* p);
 
     istream* m_pData;
-
     iostream* m_pSaveData;
-    char m_currentChar;
-    GZ_ENUM_STORAGE(ButeToken, i16) m_token;
-    i16 m_tokenMinor;
-    char m_szTokenString[0x100 - 0xae];
+
+    unsigned char m_currentChar;
+    short m_token;
+    short m_tokenMinor;
+
+    char m_szTokenString[80];
+
     CString m_sTagName;
     CString m_sAttribute;
+
     CString m_sAttributeFilename;
+
     bool m_bPutChar;
-    bool m_writeMode;
+    bool m_bSaving;
 
     bool m_bCrypt;
     CCryptMgr m_cryptMgr;
-
-public:
-    ButeIntRect* GetRect(const char* tag, const char* key);
-    ButeIntPoint* GetPoint(const char* tag, const char* key);
-    CAVector& GetVector(const char* tag, const char* key);
-    CARange& GetRange(const char* tag, const char* key);
 };
 
-RVA(0x00172040, 0x120)
-inline const CButeMgr::CSymTabItem&
-CButeMgr::CSymTabItem::operator=(const CButeMgr::CSymTabItem& item) {
-    switch (m_symType) {
-        case INT_TYPE:
-            *m_data.m_i = *item.m_data.m_i;
-            break;
-        case DWORD_TYPE:
-            *m_data.m_dw = *item.m_data.m_dw;
-            break;
-        case DOUBLE_TYPE:
-            *m_data.m_d = *item.m_data.m_d;
-            break;
-        case FLOAT_TYPE:
-            *m_data.m_f = *item.m_data.m_f;
-            break;
-        case STRING_TYPE:
-            *m_data.m_s = *item.m_data.m_s;
-            break;
-        case RECT_TYPE:
-            *m_data.m_r = *item.m_data.m_r;
-            break;
-        case POINT_TYPE:
-            *m_data.m_point = *item.m_data.m_point;
-            break;
-        case VECTOR_TYPE:
-            *m_data.m_v = *item.m_data.m_v;
-            break;
-        case RANGE_TYPE:
-            *m_data.m_range = *item.m_data.m_range;
-            break;
-    }
-    return *this;
-}
-
-inline CButeMgr::CSymTabItem::~CSymTabItem() {
-    switch (m_symType) {
-        case INT_TYPE:
-            delete m_data.m_i;
-            break;
-        case DWORD_TYPE:
-            delete m_data.m_dw;
-            break;
-        case DOUBLE_TYPE:
-            delete m_data.m_d;
-            break;
-        case FLOAT_TYPE:
-            delete m_data.m_f;
-            break;
-        case STRING_TYPE:
-            delete m_data.m_s;
-            break;
-        case RECT_TYPE:
-            delete m_data.m_r;
-            break;
-        case POINT_TYPE:
-            delete m_data.m_point;
-            break;
-        case VECTOR_TYPE:
-            delete m_data.m_v;
-            break;
-        case RANGE_TYPE:
-            delete m_data.m_range;
-            break;
-    }
-}
-
-inline bool CButeMgr::Parse(CRezItm* stream, const char* key) {
-    if (stream == NULL) {
+inline bool CButeMgr::Parse(CRezItm* pItem, const char* cryptKey) {
+    if (!pItem) {
         return false;
     }
+    m_bCrypt = true;
+    char* buf1 = static_cast<char*>(static_cast<void*>(pItem->Load()));
+    int len = pItem->GetSize();
+    istrstream* pIss = new istrstream(buf1, len);
 
-    m_bCrypt = 1;
-    u8* encoded = stream->Load();
-    i32 length = stream->GetSize();
-    istrstream* input = new istrstream(static_cast<char*>(static_cast<void*>(encoded)), length);
-    m_cryptMgr.SetKey(key);
-    char* decoded = new char[length];
-    ostrstream* output = new ostrstream(decoded, length, 2);
-    m_cryptMgr.Decrypt(*input, *output);
-    m_pData = new istrstream(decoded, output->pcount());
-    delete input;
-    delete output;
-    stream->UnLoad();
+    m_cryptMgr.SetKey(cryptKey);
+    char* buf2 = new char[len];
+    ostrstream* pOss = new ostrstream(buf2, len);
+    m_cryptMgr.Decrypt(*pIss, *pOss);
+
+    m_pData = new istrstream(buf2, pOss->pcount());
+
+    delete pIss;
+    delete pOss;
+    pItem->UnLoad();
 
     Reset();
+
     m_tagTab.clear();
     m_auxTagTab.clear();
     m_newTagTab.clear();
-    bool result = true;
+
+    bool retVal = true;
     if (!TagList()) {
-        m_bErrorFlag = 1;
-        result = false;
+        m_bErrorFlag = true;
+        retVal = false;
     }
     delete m_pData;
-    delete[] decoded;
-    return result;
+    delete buf2;
+    return retVal;
+}
+
+RVA(0x0003cc20, 0x14e)
+inline bool CButeMgr::Parse(CString sAttributeFilename, int decryptCode) {
+    ifstream* pIs = new ifstream(sAttributeFilename, ios::in | ios::nocreate);
+    m_pData = pIs;
+    if (pIs->fail()) {
+        return false;
+    }
+    Reset();
+    m_decryptCode = decryptCode;
+    m_sAttributeFilename = sAttributeFilename;
+
+    m_tagTab.clear();
+    m_auxTagTab.clear();
+    m_newTagTab.clear();
+
+    bool retVal = true;
+    if (!TagList()) {
+        m_bErrorFlag = true;
+        retVal = false;
+    }
+
+    static_cast<ifstream*>(m_pData)->close();
+    delete static_cast<ifstream*>(m_pData);
+    return retVal;
 }
 
 extern CButeMgr g_buteMgr;
-#include <stdio.h>
 
-#endif // SRC_BUTE_BUTEMGR_H
+#endif

@@ -88,7 +88,7 @@ c             = ["/nologo", "/c", "/O2", "/MT"]                        # vendor 
 cpp           = ["/nologo", "/c", "/O2", "/MT", "/GX"]                 # the engine libs
 cpp-rtti      = ["/nologo", "/c", "/O2", "/MT", "/GX", "/GR"]          # the Gruntz project
 cpp-rtti-noeh = ["/nologo", "/c", "/O2", "/MT", "/GR"]                 # movinglogic
-cpp-noeh      = ["/nologo", "/c", "/O2", "/MT"]                        # bute's dyninit TUs
+cpp-noeh      = ["/nologo", "/c", "/O2", "/MT"]                        # the logic registry's dyninit TU
 
 [[unit]]
 unit   = "adler32"                  # stem; obj is <unit>.obj, target <unit>.c.obj
@@ -107,7 +107,7 @@ Every profile is **recovered from the retail bytes, not chosen**:
   Complete Object Locator at `[-4]`, the engine libs' do not.
 - `cpp-rtti-noeh` exists because retail's `movinglogic` unit has zero EH frames
   while every sibling has them.
-- `cpp-noeh` exists because Bute's two container globals have their ctor/dtor
+- `cpp-noeh` exists because the logic registry's two zTools container globals have their ctor/dtor
   bodies INLINE in the `$E` dynamic-init helper, which cl 5.0 only does without
   `/GX` (`https://github.com/sushi-shi/gruntz-decomp/blob/b27b05deb249e4cacbb29f55f17b469ecfe56f26/docs/patterns/gx-blocks-ctor-inlining-into-e-helper.md`).
 

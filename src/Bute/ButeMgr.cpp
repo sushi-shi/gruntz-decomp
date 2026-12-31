@@ -4,23 +4,43 @@
 
 #include <Bute/ButeMgr.h>
 
-#include <Bute/ButeLexAction.h>
-#include <Bute/ButeStore.h>
-#include <Bute/ButeToken.h>
-#include <Bute/ButeValue.h>
-#include <Crypto/BitStreamBlowfish.h>
-#include <Crypto/BlowfishApi.h>
-#include <Wap32/CoordUnset.h>
-#include <ZTools/PTree.h>
+#include <Bute/TranType.h>
 
-#include <float.h>
-#include <fstream.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <strstrea.h>
+
+////////////////////////////////////
+// Token Defines
+
+const int EofTok = 1;
+const int TagBegTok = 2;
+const int TagEndTok = 3;
+const int IdTok = 4;
+const int EqualTok = 5;
+const int PosIntegerTok = 6;
+const int NegIntegerTok = 7;
+const int DoubleTok = 8;
+const int StringTok = 9;
+const int RectTok = 10;
+const int PointTok = 11;
+const int VectorTok = 12;
+const int RangeTok = 13;
+const int CastDwordTok = 14;
+const int CastFloatTok = 15;
+const int FloatTok = 16;
+
+#define Error 0
+#define MoveAppend 1
+#define MoveNoAppend 2
+#define HaltAppend 3
+#define HaltNoAppend 4
+#define HaltReuse 5
+
+#define NumStates 97
+#define StartState 17
+#define NumClasses 49
 
 DATA(0x0021cf40)
-static i16 s_classMap[256] = {
+static short ClassMap[] = {
     49, 48, 48, 48, 48, 48, 48, 48, 48, 15, 12, 48, 48, 13, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48,
     48, 48, 48, 48, 48, 48, 48, 48, 14, 43, 17, 37, 46, 45, 16, 42, 18, 19, 20, 21, 35, 22, 23, 24,
     11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 25, 26, 27, 28, 29, 47, 40, 8,  10, 10, 1,  5,  6,  10,
@@ -35,7 +55,7 @@ static i16 s_classMap[256] = {
 };
 
 DATA(0x0021d140)
-static TranType s_transTable[97][49] = {
+static TranType TransTable[NumStates][NumClasses] = {
     {{5, 6, 0}, {5, 6, 0},  {5, 6, 0}, {5, 6, 0}, {1, 41, 0}, {3, 16, 0}, {5, 6, 0},
      {5, 6, 0}, {5, 6, 0},  {5, 6, 0}, {1, 0, 0}, {5, 6, 0},  {5, 6, 0},  {5, 6, 0},
      {5, 6, 0}, {5, 6, 0},  {5, 6, 0}, {5, 6, 0}, {5, 6, 0},  {5, 6, 0},  {5, 6, 0},
@@ -717,21 +737,16 @@ static TranType s_transTable[97][49] = {
      {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}},
 };
 
-DATA(0x001f0520)
-static const float s_floatErr = FLT_MIN;
-DATA(0x001f0528)
-static const double s_doubleErr = DBL_MIN;
-
 RVA(0x00170210, 0x118)
 CButeMgr::CButeMgr() {
     m_decryptCode = 0;
     m_pDisplayFunc = NULL;
     m_lineNumber = 0;
     m_bLineCounterFlag = true;
-    m_bPutChar = 0;
-    m_writeMode = 0;
-    m_bCrypt = 0;
-    m_bErrorFlag = 0;
+    m_bPutChar = false;
+    m_bSaving = false;
+    m_bCrypt = false;
+    m_bErrorFlag = false;
     m_sAttributeFilename.Empty();
     m_sTagName.Empty();
 }
@@ -741,150 +756,140 @@ void CButeMgr::Reset() {
     m_checksum = 0;
     m_lineNumber = 0;
     m_bLineCounterFlag = true;
-    m_bErrorFlag = 0;
+    m_bErrorFlag = false;
     m_sTagName = "";
     m_sAttribute = "";
 }
 
 RVA(0x00170370, 0x1)
-void CButeMgr::Term() {}
+void CButeMgr::Init() {}
 
 RVA(0x00170380, 0xa)
-void CButeMgr::Init(ErrCallback cb) {
-    m_pDisplayFunc = cb;
+void CButeMgr::Init(void (*pF)(const char* szMsg)) {
+    m_pDisplayFunc = pF;
 }
 
 RVA(0x00170390, 0x50)
 void CButeMgr::ConsumeChar() {
-    i32 delta = m_pData->get() - m_decryptCode;
+    int c = m_pData->get() - m_decryptCode;
     if (m_pData->eof()) {
         m_currentChar = 0;
         return;
     }
     if (m_bLineCounterFlag) {
-        m_lineNumber++;
+        ++m_lineNumber;
     }
-    m_currentChar = static_cast<char>(delta);
-    if (delta == '\n') {
+    if (c == '\n') {
         m_bLineCounterFlag = true;
     } else {
         m_bLineCounterFlag = false;
     }
-    m_checksum += delta;
+
+    m_currentChar = c;
+    m_checksum += c;
 }
 
 RVA(0x001703e0, 0x15)
-i16 CButeMgr::CharClass(char c) {
-    return static_cast<i16>((s_classMap[static_cast<u8>(c)] - 1));
+short CButeMgr::CharClass(unsigned char currentChar) {
+    return ClassMap[static_cast<unsigned int>(currentChar)] - 1;
 }
 
 RVA(0x00170400, 0x2f)
-GZ_ENUM_RETURN(ButeLexAction, i16) CButeMgr::Action(i16 state, char c) {
-    return s_transTable[state][CharClass(c)].m_actionType;
+short CButeMgr::Action(short State, unsigned char currentChar) {
+    return TransTable[State][CharClass(currentChar)].ActionType;
 }
 
 RVA(0x00170430, 0x2f)
-i16 CButeMgr::NextState(i16 state, char c) {
-    return s_transTable[state][CharClass(c)].m_a;
+short CButeMgr::NextState(short State, unsigned char currentChar) {
+    return TransTable[State][CharClass(currentChar)].A;
 }
 
 RVA(0x00170460, 0x58)
-void CButeMgr::LookupCodes(i16 state, char c) {
-    m_token = s_transTable[state][CharClass(c)].m_a;
-    m_tokenMinor = s_transTable[state][CharClass(c)].m_b;
+void CButeMgr::LookupCodes(short State, unsigned char currentChar) {
+    m_token = TransTable[State][CharClass(currentChar)].A;
+    m_tokenMinor = TransTable[State][CharClass(currentChar)].B;
 }
 
 RVA(0x001704c0, 0x200)
 bool CButeMgr::ScanTok() {
-    const i16 kLexStartState = 0x11;
-    i16 State = kLexStartState;
+    short State = StartState;
     DATA(0x002bf678)
-    static i16 s_pos;
+    static short Pos;
 
-    s_pos = 0;
-
+    Pos = 0;
     for (;;) {
-        GZ_ENUM_RETURN(ButeLexAction, i16) cls = Action(State, m_currentChar);
-        switch (cls) {
-            case LEXACT_ERROR:
+        switch (Action(State, m_currentChar)) {
+            case Error:
                 DisplayMessage("ButeMgr (%d):  Bad symbol encountered.", m_lineNumber);
                 return false;
-
-            case LEXACT_TAKE:
+            case MoveAppend:
                 State = NextState(State, m_currentChar);
-                m_szTokenString[s_pos++] = m_currentChar;
-                if (m_bPutChar != 0 && m_currentChar != 0) {
-                    (*m_pSaveData) << static_cast<unsigned char>(m_currentChar);
+                m_szTokenString[Pos++] = m_currentChar;
+                if (m_bPutChar && m_currentChar) {
+                    *m_pSaveData << m_currentChar;
                 }
                 ConsumeChar();
                 break;
-
-            case LEXACT_SKIP:
+            case MoveNoAppend:
                 State = NextState(State, m_currentChar);
-                if (m_bPutChar != 0 && m_currentChar != 0) {
-                    (*m_pSaveData) << static_cast<unsigned char>(m_currentChar);
+                if (m_bPutChar && m_currentChar) {
+                    *m_pSaveData << m_currentChar;
                 }
                 ConsumeChar();
                 break;
-
-            case LEXACT_ACCEPT_TAKE:
+            case HaltAppend:
                 LookupCodes(State, m_currentChar);
-                m_szTokenString[s_pos++] = m_currentChar;
-                if (m_bPutChar != 0 && m_currentChar != 0) {
-                    (*m_pSaveData) << static_cast<unsigned char>(m_currentChar);
+                m_szTokenString[Pos++] = m_currentChar;
+                if (m_bPutChar && m_currentChar) {
+                    *m_pSaveData << m_currentChar;
                 }
                 ConsumeChar();
-                if (m_token == BUTETOK_NONE) {
+                if (m_token == 0) {
                     ScanTok();
                 }
-                m_szTokenString[s_pos] = 0;
+                m_szTokenString[Pos] = '\0';
                 return true;
-
-            case LEXACT_ACCEPT_SKIP:
+            case HaltNoAppend:
                 LookupCodes(State, m_currentChar);
-                if (m_bPutChar != 0 && m_currentChar != 0) {
-                    (*m_pSaveData) << static_cast<unsigned char>(m_currentChar);
+                if (m_bPutChar && m_currentChar) {
+                    *m_pSaveData << m_currentChar;
                 }
                 ConsumeChar();
-                if (m_token == BUTETOK_NONE) {
+                if (m_token == 0) {
                     ScanTok();
                 }
-                m_szTokenString[s_pos] = 0;
+                m_szTokenString[Pos] = '\0';
                 return true;
-
-            case LEXACT_ACCEPT_PUSHBACK:
+            case HaltReuse:
                 LookupCodes(State, m_currentChar);
-                if (m_token == BUTETOK_NONE) {
+                if (m_token == 0) {
                     ScanTok();
                 }
-                m_szTokenString[s_pos] = 0;
+                m_szTokenString[Pos] = '\0';
                 return true;
         }
     }
+    return true;
 }
 
 RVA(0x001706c0, 0x4b)
-void CButeMgr::DisplayMessage(const char* fmt, ...) {
-    va_list args;
-    va_start(args, fmt);
+void CButeMgr::DisplayMessage(const char* szMsg, ...) {
+    va_list v;
+    va_start(v, szMsg);
+    vsprintf(m_sErrorString.GetBuffer(256), szMsg, v);
+    m_sErrorString.ReleaseBuffer();
 
-    vsprintf(m_sErrorString.GetBuffer(0x100), fmt, args);
-    m_sErrorString.ReleaseBuffer(-1);
-
-    if (m_pDisplayFunc != NULL) {
-        m_pDisplayFunc(m_sErrorString.GetBuffer(0));
+    if (m_pDisplayFunc) {
+        (*m_pDisplayFunc)(m_sErrorString.GetBuffer(0));
     }
-
-    va_end(args);
 }
 
 RVA(0x00170710, 0x3b)
-bool CButeMgr::Match(ButeToken expectType) {
+bool CButeMgr::Match(int Tok) {
     if (!ScanTok()) {
         return false;
     }
-
-    if (m_token != expectType) {
+    if (m_token != Tok) {
         DisplayMessage(
             "ButeMgr (%d):  A formatting error in the attribute file was encountered",
             m_lineNumber
@@ -896,183 +901,174 @@ bool CButeMgr::Match(ButeToken expectType) {
 
 RVA(0x00170750, 0xa10)
 bool CButeMgr::Statement() {
-    i32 a, b, c, d;
-    i32 px, py;
-    double x, y, z;
+    int left, top, right, bottom;
+    int x, y;
+    double i, j, k;
     double doubleValue;
     float floatValue;
-    i32 intValue;
+    int intValue;
     DWORD dwordValue;
     char** endptr = NULL;
-    bool bDup = false;
+    bool bDuplicate = false;
 
     m_sAttribute = m_szTokenString;
 
-    if (!m_writeMode) {
-        if (m_pCurrTabOfItems->lookup(m_sAttribute)) {
-            DisplayMessage(
-                "ButeMgr:  duplicate symbol encountered - %s",
-                m_sAttribute.GetBuffer(0)
-            );
-            bDup = true;
-        }
+    if (!m_bSaving && m_pCurrTabOfItems->lookup(m_sAttribute)) {
+        DisplayMessage("ButeMgr:  duplicate symbol encountered - %s", m_sAttribute.GetBuffer(0));
+        bDuplicate = true;
     }
 
-    if (!Match(BUTETOK_ASSIGN)) {
+    if (!Match(EqualTok)) {
         return false;
     }
-    if (m_writeMode) {
-        m_bPutChar = 0;
-        (*m_pSaveData) << static_cast<unsigned char>(0x20);
+
+    if (m_bSaving) {
+        m_bPutChar = false;
+        *m_pSaveData << ' ';
     }
+
     if (!ScanTok()) {
         return false;
     }
 
     switch (m_token) {
-        case BUTETOK_INT:
-        case BUTETOK_INT_SIGNED:
+        case PosIntegerTok:
+        case NegIntegerTok:
             intValue = atoi(m_szTokenString);
-            if (!m_writeMode) {
-                if (!bDup) {
+            if (!m_bSaving) {
+                if (!bDuplicate) {
                     m_pCurrTabOfItems->add(m_sAttribute, new CSymTabItem(INT_TYPE, intValue));
                 }
             } else {
                 intValue = GetInt(m_sTagName, m_sAttribute);
-                (*m_pSaveData) << static_cast<int>(intValue);
+                *m_pSaveData << intValue;
             }
             break;
-        case BUTETOK_KEYWORD_DWORD:
-            if (!Match(BUTETOK_INT)) {
+        case CastDwordTok:
+            if (!Match(PosIntegerTok)) {
                 return false;
             }
             dwordValue = strtoul(m_szTokenString, endptr, 10);
-            if (!m_writeMode) {
-                if (!bDup) {
+            if (!m_bSaving) {
+                if (!bDuplicate) {
                     m_pCurrTabOfItems->add(m_sAttribute, new CSymTabItem(DWORD_TYPE, dwordValue));
                 }
             } else {
                 dwordValue = GetDword(m_sTagName, m_sAttribute);
-                (*m_pSaveData) << "(DWORD)" << static_cast<unsigned long>(dwordValue);
+                *m_pSaveData << "(DWORD)" << dwordValue;
             }
             break;
-        case BUTETOK_KEYWORD_FLOAT:
-            if (!Match(BUTETOK_DOUBLE)) {
+        case CastFloatTok:
+            if (!Match(DoubleTok)) {
                 return false;
             }
             floatValue = static_cast<float>(atof(m_szTokenString));
-            if (!m_writeMode) {
-                if (!bDup) {
+            if (!m_bSaving) {
+                if (!bDuplicate) {
                     m_pCurrTabOfItems->add(m_sAttribute, new CSymTabItem(FLOAT_TYPE, floatValue));
                 }
             } else {
                 floatValue = GetFloat(m_sTagName, m_sAttribute);
-                ((*m_pSaveData) << "(FLOAT)") << floatValue;
+                *m_pSaveData << "(FLOAT)" << floatValue;
             }
             break;
-        case BUTETOK_FLOAT_SUFFIX:
+        case FloatTok:
             floatValue = static_cast<float>(atof(m_szTokenString));
-            if (!m_writeMode) {
-                if (!bDup) {
+            if (!m_bSaving) {
+                if (!bDuplicate) {
                     m_pCurrTabOfItems->add(m_sAttribute, new CSymTabItem(FLOAT_TYPE, floatValue));
                 }
             } else {
                 floatValue = GetFloat(m_sTagName, m_sAttribute);
-                (*m_pSaveData) << floatValue << "f";
+                *m_pSaveData << floatValue << "f";
             }
             break;
-        case BUTETOK_DOUBLE:
+        case DoubleTok:
             doubleValue = atof(m_szTokenString);
-            if (!m_writeMode) {
-                if (!bDup) {
+            if (!m_bSaving) {
+                if (!bDuplicate) {
                     m_pCurrTabOfItems->add(m_sAttribute, new CSymTabItem(DOUBLE_TYPE, doubleValue));
                 }
             } else {
                 doubleValue = GetDouble(m_sTagName, m_sAttribute);
-                (*m_pSaveData) << doubleValue;
+                *m_pSaveData << doubleValue;
             }
             break;
-        case BUTETOK_RECT:
-            sscanf(m_szTokenString, "(%d, %d, %d, %d)", &a, &b, &c, &d);
-            if (!m_writeMode) {
-                if (!bDup) {
+        case RectTok:
+            sscanf(m_szTokenString, "(%d, %d, %d, %d)", &left, &top, &right, &bottom);
+            if (!m_bSaving) {
+                if (!bDuplicate) {
                     m_pCurrTabOfItems->add(
                         m_sAttribute,
-                        new CSymTabItem(RECT_TYPE, &ButeIntRect(a, b, c, d))
+                        new CSymTabItem(RECT_TYPE, CRect(left, top, right, bottom))
                     );
                 }
             } else {
-                ButeIntRect r = *GetRect(m_sTagName, m_sAttribute);
-                (*m_pSaveData) << "(" << static_cast<long>(r.m_a) << ", "
-                               << static_cast<long>(r.m_b) << ", " << static_cast<long>(r.m_c)
-                               << ", " << static_cast<long>(r.m_d) << ")";
+                CRect rc = GetRect(m_sTagName, m_sAttribute);
+                *m_pSaveData << "(" << rc.left << ", " << rc.top << ", " << rc.right << ", "
+                             << rc.bottom << ")";
             }
             break;
-        case BUTETOK_POINT:
-            sscanf(m_szTokenString, "(%d, %d)", &px, &py);
-            if (!m_writeMode) {
-                if (!bDup) {
-                    m_pCurrTabOfItems->add(
-                        m_sAttribute,
-                        new CSymTabItem(POINT_TYPE, &ButeIntPoint(px, py))
-                    );
+        case PointTok:
+            sscanf(m_szTokenString, "(%d, %d)", &x, &y);
+            if (!m_bSaving) {
+                if (!bDuplicate) {
+                    m_pCurrTabOfItems->add(m_sAttribute, new CSymTabItem(POINT_TYPE, CPoint(x, y)));
                 }
             } else {
-                ButeIntPoint pt = *GetPoint(m_sTagName, m_sAttribute);
-                (*m_pSaveData) << "(" << static_cast<long>(pt.m_a) << ", "
-                               << static_cast<long>(pt.m_b) << ")";
+                CPoint pt = GetPoint(m_sTagName, m_sAttribute);
+                *m_pSaveData << "(" << pt.x << ", " << pt.y << ")";
             }
             break;
-        case BUTETOK_VECTOR:
-            sscanf(m_szTokenString, "<%lf, %lf, %lf>", &x, &y, &z);
-            if (!m_writeMode) {
-                if (!bDup) {
+        case VectorTok:
+            sscanf(m_szTokenString, "<%lf, %lf, %lf>", &i, &j, &k);
+            if (!m_bSaving) {
+                if (!bDuplicate) {
                     m_pCurrTabOfItems->add(
                         m_sAttribute,
-                        new CSymTabItem(VECTOR_TYPE, CAVector(x, y, z))
+                        new CSymTabItem(VECTOR_TYPE, CAVector(i, j, k))
                     );
                 }
             } else {
                 CAVector v = GetVector(m_sTagName, m_sAttribute);
-                (*m_pSaveData) << "<" << v.Geti() << ", " << v.Getj() << ", " << v.Getk() << ">";
+                *m_pSaveData << "<" << v.Geti() << ", " << v.Getj() << ", " << v.Getk() << ">";
             }
             break;
-        case BUTETOK_RANGE:
-            sscanf(m_szTokenString, "[%lf, %lf]", &x, &y);
-            if (!m_writeMode) {
-                if (!bDup) {
+        case RangeTok:
+            sscanf(m_szTokenString, "[%lf, %lf]", &i, &j);
+            if (!m_bSaving) {
+                if (!bDuplicate) {
                     m_pCurrTabOfItems->add(
                         m_sAttribute,
-                        new CSymTabItem(RANGE_TYPE, CARange(x, y))
+                        new CSymTabItem(RANGE_TYPE, CARange(i, j))
                     );
                 }
             } else {
                 CARange range = GetRange(m_sTagName, m_sAttribute);
-                (*m_pSaveData) << "[" << range.GetMin() << ", " << range.GetMax() << "]";
+                *m_pSaveData << "[" << range.GetMin() << ", " << range.GetMax() << "]";
             }
             break;
-        case BUTETOK_STRING:
-            if (!m_writeMode) {
-                if (!bDup) {
+        case StringTok:
+            if (!m_bSaving) {
+                if (!bDuplicate) {
                     m_pCurrTabOfItems->add(
                         m_sAttribute,
                         new CSymTabItem(STRING_TYPE, CString(m_szTokenString))
                     );
                 }
             } else {
-                CString tmp(*GetString(m_sTagName, m_sAttribute));
-                ostream& output = (*m_pSaveData) << static_cast<unsigned char>('"');
-                ostream& stringOutput = output << tmp.GetBuffer(0);
-                stringOutput << static_cast<unsigned char>('"');
+                CString s = GetString(m_sTagName, m_sAttribute);
+                *m_pSaveData << '"' << s.GetBuffer(0) << '"';
             }
             break;
         default:
             DisplayMessage("ButeMgr (%d):  Invalid token encountered.", m_lineNumber);
             return false;
+            break;
     }
 
-    if (m_writeMode) {
-        m_bPutChar = 1;
+    if (m_bSaving) {
+        m_bPutChar = true;
     }
     return true;
 }
@@ -1086,108 +1082,85 @@ bool CButeMgr::StatementList() {
         if (!ScanTok()) {
             return false;
         }
-        if (m_token == BUTETOK_TAG_OPEN || m_token == BUTETOK_END) {
+
+        if (m_token == TagBegTok || m_token == EofTok) {
             return true;
-        }
-        if (m_token != BUTETOK_NAME) {
+        } else if (m_token != IdTok) {
             return false;
         }
     }
+    return true;
 }
 
 RVA(0x001711b0, 0xf5)
 bool CButeMgr::Tag() {
-    if (!Match(BUTETOK_NAME)) {
+    if (!Match(IdTok)) {
+        return false;
+    }
+    m_sTagName = m_szTokenString;
+    if (!m_bSaving) {
+        if (m_tagTab.lookup(m_szTokenString)) {
+            DisplayMessage("ButeMgr:  duplicate tag encountered - %s", m_szTokenString);
+            return false;
+        }
+
+        m_pCurrTabOfItems = new TableOfItems;
+        m_tagTab.add(m_szTokenString, m_pCurrTabOfItems);
+    }
+    if (!Match(TagEndTok)) {
         return false;
     }
 
-    char* tok = m_szTokenString;
-    m_sTagName = tok;
-
-    if (!m_writeMode) {
-        TableOfTags* t = Tags();
-        if (t->lookup(tok)) {
-            DisplayMessage("ButeMgr:  duplicate tag encountered - %s", tok);
-            return false;
-        }
-        TableOfItems* node = new TableOfItems;
-
-        m_pCurrTabOfItems = node;
-        t->add(tok, node);
-    }
-
-    return Match(BUTETOK_TAG_CLOSE) ? true : false;
+    return true;
 }
 
 RVA(0x001712b0, 0x228)
-void CButeMgr::AuxTabItemsSave(const char* key, CSymTabItem* value, void* ctx) {
-    ostream& output = *static_cast<ostream*>(ctx);
+void CButeMgr::AuxTabItemsSave(const char* sz, CSymTabItem* pItem, void* p) {
+    ostream* pSaveData = static_cast<ostream*>(p);
 
-    output << "\r\n" << key << " = ";
-    switch (value->m_symType) {
+    *pSaveData << "\r\n" << sz << " = ";
+
+    switch (pItem->SymType) {
         case INT_TYPE:
-            output << *value->m_data.m_i;
+            *pSaveData << *pItem->data.i;
             break;
-
         case DWORD_TYPE:
-            output << "(DWORD)" << *value->m_data.m_dw;
+            *pSaveData << "(DWORD)" << *pItem->data.dw;
             break;
-
-        case FLOAT_TYPE: {
-            float scalar = *value->m_data.m_f;
-            output << "(FLOAT)" << scalar;
+        case FLOAT_TYPE:
+            *pSaveData << "(FLOAT)" << *pItem->data.f;
             break;
-        }
-
         case DOUBLE_TYPE:
-            output << *value->m_data.m_d;
+            *pSaveData << *pItem->data.d;
             break;
-
-        case STRING_TYPE: {
-            CString& text = *value->m_data.m_s;
-            ostream& stringOutput = output << static_cast<unsigned char>('"')
-                                           << static_cast<const char*>(text);
-            stringOutput << static_cast<unsigned char>('"');
+        case STRING_TYPE:
+            *pSaveData << '"' << *pItem->data.s << '"';
             break;
-        }
-
-        case RECT_TYPE: {
-            ostream& rectOutput = output << static_cast<unsigned char>('(');
-            ButeIntRect* ref = value->m_data.m_r;
-            ostream& rectTail = rectOutput << static_cast<long>(ref->m_a) << ", "
-                                           << static_cast<long>(ref->m_b) << ", "
-                                           << static_cast<long>(ref->m_c) << ", "
-                                           << static_cast<long>(ref->m_d);
-            rectTail << static_cast<unsigned char>(')');
+        case RECT_TYPE:
+            *pSaveData << '(' << pItem->data.r->left << ", " << pItem->data.r->top << ", "
+                       << pItem->data.r->right << ", " << pItem->data.r->bottom << ')';
             break;
-        }
-
-        case POINT_TYPE: {
-            ButeIntPoint* ref = value->m_data.m_point;
-            output << "(" << static_cast<long>(ref->m_a) << ", " << static_cast<long>(ref->m_b)
-                   << ")";
+        case POINT_TYPE:
+            *pSaveData << "(" << pItem->data.point->x << ", " << pItem->data.point->y << ")";
             break;
-        }
-
         case VECTOR_TYPE:
-            output << "<" << value->m_data.m_v->Geti() << ", " << value->m_data.m_v->Getj() << ", "
-                   << value->m_data.m_v->Getk() << ">";
+            *pSaveData << "<" << pItem->data.v->Geti() << ", " << pItem->data.v->Getj() << ", "
+                       << pItem->data.v->Getk() << ">";
             break;
-
         case RANGE_TYPE:
-            output << "[" << value->m_data.m_range->GetMin() << ", "
-                   << value->m_data.m_range->GetMax() << "]";
+            *pSaveData << "[" << pItem->data.range->GetMin() << ", " << pItem->data.range->GetMax()
+                       << "]";
             break;
     }
 }
 
 RVA(0x001714e0, 0x66)
-void CButeMgr::NewTabsSave(const char* key, TableOfItems* value, void* ctx) {
-    ostream& output = *static_cast<ostream*>(ctx);
-    output << endl;
-    output << endl;
-    output << "[" << key << "]";
-    value->traverse(&AuxTabItemsSave, ctx);
+void CButeMgr::NewTabsSave(const char* sz, TableOfItems* pTabOfItems, void* p) {
+    ostream* pSaveData = static_cast<ostream*>(p);
+
+    *pSaveData << endl << endl << "[" << sz << "]";
+
+    pTabOfItems->traverse(AuxTabItemsSave, pSaveData);
 }
 
 RVA_COMPGEN(0x00171550, 0x11, ??6ostream@@QAEAAV0@P6AAAV0@AAV0@@Z@Z)
@@ -1195,40 +1168,45 @@ RVA_COMPGEN(0x00171570, 0x9, ?flush@@YAAAVostream@@AAV1@@Z)
 
 RVA(0x00171580, 0xba)
 bool CButeMgr::TagList() {
-    ConsumeChar();
+    ConsumeChar(); // Get things rolling
     if (!ScanTok()) {
         return false;
     }
-    if (m_token == BUTETOK_END) {
+    if (m_token == EofTok) {
         return true;
-    }
-    if (m_token != BUTETOK_TAG_OPEN) {
+    } else if (m_token != TagBegTok) {
         return false;
     }
-    while (m_token != BUTETOK_END) {
+    while (m_token != EofTok) {
         if (!Tag()) {
             return false;
         }
-        if (m_writeMode) {
 
-            TableOfItems* grp = static_cast<TableOfItems*>(ModifiedTags()->lookup(m_sTagName));
-            if (grp) {
-                grp->traverse(&AuxTabItemsSave, m_pSaveData);
+        if (m_bSaving) // Add new items if saving
+        {
+            TableOfItems* pToi = m_auxTagTab.lookup(m_sTagName);
+            if (pToi) {
+                pToi->traverse(AuxTabItemsSave, m_pSaveData);
             }
         }
         if (!ScanTok()) {
             return false;
         }
-        if (m_token == BUTETOK_END) {
+
+        if (m_token == EofTok) {
             return true;
         }
-        if (m_token != BUTETOK_TAG_OPEN) {
-            if (m_token != BUTETOK_NAME) {
-                return false;
-            }
-            if (!StatementList()) {
-                return false;
-            }
+
+        if (m_token == TagBegTok) {
+            continue;
+        }
+
+        if (m_token != IdTok) {
+            return false;
+        }
+
+        if (!StatementList()) {
+            return false;
         }
     }
     return true;
@@ -1243,69 +1221,72 @@ bool CButeMgr::Save() {
         return false;
     }
 
-    m_writeMode = true;
+    m_bSaving = true;
     m_bPutChar = true;
 
-    char block[4096];
+    char buf[4096];
 
-    ifstream input(m_sAttributeFilename, ios::nocreate | ios::binary);
-    input.seekg(0, ios::end);
-    i32 length = input.tellg();
-    input.clear();
-    input.seekg(0);
+    ifstream is(m_sAttributeFilename, ios::nocreate | ios::binary);
+    is.seekg(0, ios::end);
+    long nFileLength = is.tellg();
+    is.clear();
+    is.seekg(0);
 
-    strstream source(new char[length], length, ios::in | ios::out);
+    strstream ss(new char[nFileLength], nFileLength, ios::in | ios::out);
     if (m_bCrypt) {
-        m_cryptMgr.Decrypt(input, source);
-        m_pSaveData = new iostream(new strstreambuf(length));
+        m_cryptMgr.Decrypt(is, ss);
+        m_pSaveData = new iostream(new strstreambuf(nFileLength));
         m_pSaveData->precision(100);
     } else {
-        while (!input.eof()) {
-            input.read(block, sizeof(block));
-            source.write(block, input.gcount());
+        while (!is.eof()) {
+            is.read(buf, 4096);
+            ss.write(buf, is.gcount());
         }
-        input.close();
-        m_pSaveData = new fstream(m_sAttributeFilename, ios::in | ios::out | ios::binary);
+        is.close();
+        m_pSaveData = new fstream(m_sAttributeFilename, ios::binary | ios::in | ios::out);
         m_pSaveData->precision(100);
     }
 
-    source.clear();
-    m_pData = &source;
+    ss.clear();
+    m_pData = &ss;
     TagList();
-    m_newTagTab.traverse(&NewTabsSave, m_pSaveData);
+
+    // add new tag items
+    m_newTagTab.traverse(NewTabsSave, m_pSaveData);
     m_pSaveData->clear();
 
     if (m_bCrypt) {
 #ifdef __clang__
         // clang cannot bind the temporary below to ostream&; cl 5.0 accepts it.
-        ofstream output(m_sAttributeFilename, ios::binary);
-        m_cryptMgr.Encrypt(*m_pSaveData, output);
+        ofstream os(m_sAttributeFilename, ios::binary);
+        m_cryptMgr.Encrypt(*m_pSaveData, os);
 #else
         m_cryptMgr.Encrypt(*m_pSaveData, ofstream(m_sAttributeFilename, ios::binary));
 #endif
     }
 
-    delete[] source.str();
+    delete[] ss.str();
     if (m_bCrypt) {
         delete m_pSaveData->rdbuf();
     }
     delete m_pSaveData;
 
     m_bPutChar = false;
-    m_writeMode = false;
+    m_bSaving = false;
     return true;
 }
 
 RVA_COMPGEN(0x00171a40, 0x14, ??_Dstrstream@@QAEXXZ)
 
 RVA(0x00171a60, 0x34)
-bool CButeMgr::Exist(const char* tag, const char* key) {
-    TableOfItems* grp = static_cast<TableOfItems*>(Tags()->lookup(tag));
-    if (grp) {
-        if (key == NULL) {
+bool CButeMgr::Exist(const char* szTagName, const char* szAttName) {
+    TableOfItems* pTabOfItems = m_tagTab.lookup(szTagName);
+    if (pTabOfItems) {
+        if (!szAttName) {
             return true;
         }
-        if ((grp)->lookup(key)) {
+        CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
+        if (pItem) {
             return true;
         }
     }
@@ -1313,76 +1294,68 @@ bool CButeMgr::Exist(const char* tag, const char* key) {
 }
 
 RVA(0x00171aa0, 0x50)
-i32 CButeMgr::GetInt(const char* tag, const char* key, i32 def) {
-    TableOfItems* grp = static_cast<TableOfItems*>(Tags()->lookup(tag));
-    if (grp) {
-        CSymTabItem* rec = static_cast<CSymTabItem*>((grp)->lookup(key));
-        if (rec) {
-            if (rec->m_symType == INT_TYPE) {
-                return *rec->m_data.m_i;
+int CButeMgr::GetInt(const char* szTagName, const char* szAttName, int defVal) {
+    TableOfItems* pTabOfItems = m_tagTab.lookup(szTagName);
+    if (pTabOfItems) {
+        CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
+        if (pItem) {
+            if (pItem->SymType == INT_TYPE) {
+                return *(pItem->data.i);
             }
-            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
         }
     }
-    return def;
+    return defVal;
 }
 
 RVA(0x00171af0, 0x86)
-i32 CButeMgr::GetInt(const char* tag, const char* key) {
-    TableOfItems* grp = static_cast<TableOfItems*>(Tags()->lookup(tag));
-    if (grp) {
-        CSymTabItem* rec = static_cast<CSymTabItem*>((grp)->lookup(key));
-        if (rec) {
-            if (rec->m_symType == INT_TYPE) {
-                return *rec->m_data.m_i;
+int CButeMgr::GetInt(const char* szTagName, const char* szAttName) {
+    TableOfItems* pTabOfItems = m_tagTab.lookup(szTagName);
+    if (pTabOfItems) {
+        CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
+        if (pItem) {
+            if (pItem->SymType == INT_TYPE) {
+                return *(pItem->data.i);
             }
-            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
-            return COORD_UNSET;
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
+            return INT_MIN;
         }
-        DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", tag, key);
-        return COORD_UNSET;
+        DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", szTagName, szAttName);
+        return INT_MIN;
     }
-    DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", tag);
-    return COORD_UNSET;
+    DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", szTagName);
+    return INT_MIN;
 }
 
 RVA(0x00171b80, 0x478)
-void CButeMgr::SetInt(const char* tag, const char* key, i32 val) {
-    TableOfItems* grp = static_cast<TableOfItems*>(m_tagTab.lookup(tag));
-    if (grp) {
-        CSymTabItem* hit = static_cast<CSymTabItem*>(grp->lookup(key));
-        if (hit) {
-            *hit = CSymTabItem(INT_TYPE, val);
-            return;
-        }
-        TableOfItems* modifiedTag = static_cast<TableOfItems*>(m_auxTagTab.lookup(tag));
-        if (modifiedTag) {
-            CSymTabItem* modifiedValue = static_cast<CSymTabItem*>(modifiedTag->lookup(key));
-            if (modifiedValue) {
-                *modifiedValue = CSymTabItem(INT_TYPE, val);
-                return;
+void CButeMgr::SetInt(const char* szTagName, const char* szAttName, int val) {
+    TableOfItems* pTabOfItems;
+    if (pTabOfItems = m_tagTab.lookup(szTagName)) {
+        CSymTabItem* pItem;
+        if (pItem = pTabOfItems->lookup(szAttName)) {
+            *pItem = CSymTabItem(INT_TYPE, val);
+        } else if (pTabOfItems = m_auxTagTab.lookup(szTagName)) {
+            CSymTabItem* pItem;
+            if (pItem = pTabOfItems->lookup(szAttName)) {
+                *pItem = CSymTabItem(INT_TYPE, val);
+            } else {
+                pTabOfItems->add(szAttName, new CSymTabItem(INT_TYPE, val));
             }
-            modifiedTag->add(key, new CSymTabItem(INT_TYPE, val));
-            return;
+        } else {
+            TableOfItems* pToi = m_auxTagTab.add(szTagName, new TableOfItems);
+            pToi->insert(szAttName, new CSymTabItem(INT_TYPE, val));
         }
-        TableOfItems* newModifiedTag =
-            static_cast<TableOfItems*>(m_auxTagTab.add(tag, new TableOfItems));
-        newModifiedTag->insert(key, new CSymTabItem(INT_TYPE, val));
-        return;
-    }
-
-    TableOfItems* addedTag = static_cast<TableOfItems*>(m_newTagTab.lookup(tag));
-    if (addedTag) {
-        CSymTabItem* addedValue = static_cast<CSymTabItem*>(addedTag->lookup(key));
-        if (addedValue) {
-            *addedValue = CSymTabItem(INT_TYPE, val);
-            return;
+    } else if (pTabOfItems = m_newTagTab.lookup(szTagName)) {
+        CSymTabItem* pItem;
+        if (pItem = pTabOfItems->lookup(szAttName)) {
+            *pItem = CSymTabItem(INT_TYPE, val);
+        } else {
+            pTabOfItems->add(szAttName, new CSymTabItem(INT_TYPE, val));
         }
-        addedTag->add(key, new CSymTabItem(INT_TYPE, val));
-        return;
+    } else {
+        TableOfItems* pToi = m_newTagTab.add(szTagName, new TableOfItems);
+        pToi->insert(szAttName, new CSymTabItem(INT_TYPE, val));
     }
-    TableOfItems* newAddedTag = static_cast<TableOfItems*>(m_newTagTab.add(tag, new TableOfItems));
-    newAddedTag->insert(key, new CSymTabItem(INT_TYPE, val));
 }
 
 RVA_COMPGEN(0x00172000, 0x31, ??0CSymTabItem@CButeMgr@@QAE@W4SymTypes@1@H@Z)
@@ -1390,78 +1363,70 @@ RVA_COMPGEN(0x00172000, 0x31, ??0CSymTabItem@CButeMgr@@QAE@W4SymTypes@1@H@Z)
 RVA_COMPGEN(0x00172160, 0x80, ??1CSymTabItem@CButeMgr@@QAE@XZ)
 
 RVA(0x001721e0, 0x5a)
-DWORD CButeMgr::GetDword(const char* tag, const char* key, DWORD def) {
-    TableOfItems* grp = static_cast<TableOfItems*>(Tags()->lookup(tag));
-    if (grp) {
-        CSymTabItem* rec = static_cast<CSymTabItem*>((grp)->lookup(key));
-        if (rec) {
-            switch (rec->m_symType) {
+DWORD CButeMgr::GetDword(const char* szTagName, const char* szAttName, DWORD defVal) {
+    TableOfItems* pTabOfItems = m_tagTab.lookup(szTagName);
+    if (pTabOfItems) {
+        CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
+        if (pItem) {
+            switch (pItem->SymType) {
                 case DWORD_TYPE:
-                    return *rec->m_data.m_dw;
+                    return *(pItem->data.dw);
             }
-            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
         }
     }
-    return def;
+    return defVal;
 }
 
 RVA(0x00172240, 0x7d)
-DWORD CButeMgr::GetDword(const char* tag, const char* key) {
-    TableOfItems* grp = static_cast<TableOfItems*>(Tags()->lookup(tag));
-    if (grp) {
-        CSymTabItem* rec = static_cast<CSymTabItem*>((grp)->lookup(key));
-        if (rec) {
-            switch (rec->m_symType) {
+DWORD CButeMgr::GetDword(const char* szTagName, const char* szAttName) {
+    TableOfItems* pTabOfItems = m_tagTab.lookup(szTagName);
+    if (pTabOfItems) {
+        CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
+        if (pItem) {
+            switch (pItem->SymType) {
                 case DWORD_TYPE:
-                    return *rec->m_data.m_dw;
+                    return *(pItem->data.dw);
             }
-            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
             return 0;
         }
-        DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", tag, key);
+        DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", szTagName, szAttName);
         return 0;
     }
-    DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", tag);
+    DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", szTagName);
     return 0;
 }
 
 RVA(0x001722c0, 0x3bc)
-void CButeMgr::SetDword(const char* tag, const char* key, DWORD val) {
-    TableOfItems* grp = static_cast<TableOfItems*>(m_tagTab.lookup(tag));
-    if (grp) {
-        CSymTabItem* hit = static_cast<CSymTabItem*>(grp->lookup(key));
-        if (hit) {
-            *hit = CSymTabItem(DWORD_TYPE, val);
-            return;
-        }
-        TableOfItems* modifiedTag = static_cast<TableOfItems*>(m_auxTagTab.lookup(tag));
-        if (modifiedTag) {
-            CSymTabItem* modifiedValue = static_cast<CSymTabItem*>(modifiedTag->lookup(key));
-            if (modifiedValue) {
-                *modifiedValue = CSymTabItem(DWORD_TYPE, val);
-                return;
+void CButeMgr::SetDword(const char* szTagName, const char* szAttName, DWORD val) {
+    TableOfItems* pTabOfItems;
+    if (pTabOfItems = m_tagTab.lookup(szTagName)) {
+        CSymTabItem* pItem;
+        if (pItem = pTabOfItems->lookup(szAttName)) {
+            *pItem = CSymTabItem(DWORD_TYPE, val);
+        } else if (pTabOfItems = m_auxTagTab.lookup(szTagName)) {
+            CSymTabItem* pItem;
+            if (pItem = pTabOfItems->lookup(szAttName)) {
+                *pItem = CSymTabItem(DWORD_TYPE, val);
+            } else {
+                pTabOfItems->add(szAttName, new CSymTabItem(DWORD_TYPE, val));
             }
-            modifiedTag->add(key, new CSymTabItem(DWORD_TYPE, val));
-            return;
+        } else {
+            TableOfItems* pToi = m_auxTagTab.add(szTagName, new TableOfItems);
+            pToi->insert(szAttName, new CSymTabItem(DWORD_TYPE, val));
         }
-        TableOfItems* newModifiedTag =
-            static_cast<TableOfItems*>(m_auxTagTab.add(tag, new TableOfItems));
-        newModifiedTag->insert(key, new CSymTabItem(DWORD_TYPE, val));
-        return;
-    }
-
-    TableOfItems* addedTag = static_cast<TableOfItems*>(m_newTagTab.lookup(tag));
-    if (addedTag) {
-        CSymTabItem* addedValue = static_cast<CSymTabItem*>(addedTag->lookup(key));
-        if (addedValue) {
-            *addedValue = CSymTabItem(DWORD_TYPE, val);
-            return;
+    } else if (pTabOfItems = m_newTagTab.lookup(szTagName)) {
+        CSymTabItem* pItem;
+        if (pItem = pTabOfItems->lookup(szAttName)) {
+            *pItem = CSymTabItem(DWORD_TYPE, val);
+        } else {
+            pTabOfItems->add(szAttName, new CSymTabItem(DWORD_TYPE, val));
         }
-        addedTag->add(key, new CSymTabItem(DWORD_TYPE, val));
-        return;
+    } else {
+        TableOfItems* pToi = m_newTagTab.add(szTagName, new TableOfItems);
+        pToi->insert(szAttName, new CSymTabItem(DWORD_TYPE, val));
     }
-    TableOfItems* newAddedTag = static_cast<TableOfItems*>(m_newTagTab.add(tag, new TableOfItems));
-    newAddedTag->insert(key, new CSymTabItem(DWORD_TYPE, val));
 }
 
 RVA_COMPGEN(0x00172680, 0x31, ??0CSymTabItem@CButeMgr@@QAE@W4SymTypes@1@K@Z)
@@ -1469,82 +1434,74 @@ RVA_COMPGEN(0x00172680, 0x31, ??0CSymTabItem@CButeMgr@@QAE@W4SymTypes@1@K@Z)
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001726c0, 0x6b)
-float CButeMgr::GetFloat(const char* tag, const char* key, float def) {
-    TableOfItems* grp = static_cast<TableOfItems*>(Tags()->lookup(tag));
-    if (grp) {
-        CSymTabItem* rec = static_cast<CSymTabItem*>((grp)->lookup(key));
-        if (rec) {
-            switch (rec->m_symType) {
+float CButeMgr::GetFloat(const char* szTagName, const char* szAttName, float defVal) {
+    TableOfItems* pTabOfItems = m_tagTab.lookup(szTagName);
+    if (pTabOfItems) {
+        CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
+        if (pItem) {
+            switch (pItem->SymType) {
                 case INT_TYPE:
-                    return static_cast<float>(*rec->m_data.m_i);
+                    return static_cast<float>(*(pItem->data.i));
                 case FLOAT_TYPE:
-                    return *rec->m_data.m_f;
+                    return *(pItem->data.f);
             }
-            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
         }
     }
-    return def;
+    return defVal;
 }
 
 RVA(0x00172730, 0x9a)
-float CButeMgr::GetFloat(const char* tag, const char* key) {
-    TableOfItems* grp = static_cast<TableOfItems*>(Tags()->lookup(tag));
-    if (grp) {
-        CSymTabItem* rec = static_cast<CSymTabItem*>((grp)->lookup(key));
-        if (rec) {
-            switch (rec->m_symType) {
+float CButeMgr::GetFloat(const char* szTagName, const char* szAttName) {
+    TableOfItems* pTabOfItems = m_tagTab.lookup(szTagName);
+    if (pTabOfItems) {
+        CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
+        if (pItem) {
+            switch (pItem->SymType) {
                 case INT_TYPE:
-                    return static_cast<float>(*rec->m_data.m_i);
+                    return static_cast<float>(*(pItem->data.i));
                 case FLOAT_TYPE:
-                    return *rec->m_data.m_f;
+                    return *(pItem->data.f);
             }
-            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
-            return s_floatErr;
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
+            return FLT_MIN;
         }
-        DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", tag, key);
-        return s_floatErr;
+        DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", szTagName, szAttName);
+        return FLT_MIN;
     }
-    DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", tag);
-    return s_floatErr;
+    DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", szTagName);
+    return FLT_MIN;
 }
 
 RVA(0x001727d0, 0x3c0)
-void CButeMgr::SetFloat(const char* tag, const char* key, float val) {
-    TableOfItems* grp = static_cast<TableOfItems*>(m_tagTab.lookup(tag));
-    if (grp) {
-        CSymTabItem* hit = static_cast<CSymTabItem*>(grp->lookup(key));
-        if (hit) {
-            *hit = CSymTabItem(FLOAT_TYPE, val);
-            return;
-        }
-        TableOfItems* modifiedTag = static_cast<TableOfItems*>(m_auxTagTab.lookup(tag));
-        if (modifiedTag) {
-            CSymTabItem* modifiedValue = static_cast<CSymTabItem*>(modifiedTag->lookup(key));
-            if (modifiedValue) {
-                *modifiedValue = CSymTabItem(FLOAT_TYPE, val);
-                return;
+void CButeMgr::SetFloat(const char* szTagName, const char* szAttName, float val) {
+    TableOfItems* pTabOfItems;
+    if (pTabOfItems = m_tagTab.lookup(szTagName)) {
+        CSymTabItem* pItem;
+        if (pItem = pTabOfItems->lookup(szAttName)) {
+            *pItem = CSymTabItem(FLOAT_TYPE, val);
+        } else if (pTabOfItems = m_auxTagTab.lookup(szTagName)) {
+            CSymTabItem* pItem;
+            if (pItem = pTabOfItems->lookup(szAttName)) {
+                *pItem = CSymTabItem(FLOAT_TYPE, val);
+            } else {
+                pTabOfItems->add(szAttName, new CSymTabItem(FLOAT_TYPE, val));
             }
-            modifiedTag->add(key, new CSymTabItem(FLOAT_TYPE, val));
-            return;
+        } else {
+            TableOfItems* pToi = m_auxTagTab.add(szTagName, new TableOfItems);
+            pToi->insert(szAttName, new CSymTabItem(FLOAT_TYPE, val));
         }
-        TableOfItems* newModifiedTag =
-            static_cast<TableOfItems*>(m_auxTagTab.add(tag, new TableOfItems));
-        newModifiedTag->insert(key, new CSymTabItem(FLOAT_TYPE, val));
-        return;
-    }
-
-    TableOfItems* addedTag = static_cast<TableOfItems*>(m_newTagTab.lookup(tag));
-    if (addedTag) {
-        CSymTabItem* addedValue = static_cast<CSymTabItem*>(addedTag->lookup(key));
-        if (addedValue) {
-            *addedValue = CSymTabItem(FLOAT_TYPE, val);
-            return;
+    } else if (pTabOfItems = m_newTagTab.lookup(szTagName)) {
+        CSymTabItem* pItem;
+        if (pItem = pTabOfItems->lookup(szAttName)) {
+            *pItem = CSymTabItem(FLOAT_TYPE, val);
+        } else {
+            pTabOfItems->add(szAttName, new CSymTabItem(FLOAT_TYPE, val));
         }
-        addedTag->add(key, new CSymTabItem(FLOAT_TYPE, val));
-        return;
+    } else {
+        TableOfItems* pToi = m_newTagTab.add(szTagName, new TableOfItems);
+        pToi->insert(szAttName, new CSymTabItem(FLOAT_TYPE, val));
     }
-    TableOfItems* newAddedTag = static_cast<TableOfItems*>(m_newTagTab.add(tag, new TableOfItems));
-    newAddedTag->insert(key, new CSymTabItem(FLOAT_TYPE, val));
 }
 
 RVA_COMPGEN(0x00172b90, 0x31, ??0CSymTabItem@CButeMgr@@QAE@W4SymTypes@1@M@Z)
@@ -1552,163 +1509,145 @@ RVA_COMPGEN(0x00172b90, 0x31, ??0CSymTabItem@CButeMgr@@QAE@W4SymTypes@1@M@Z)
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00172bd0, 0x6c)
-double CButeMgr::GetDouble(const char* tag, const char* key, double def) {
-    TableOfItems* grp = static_cast<TableOfItems*>(Tags()->lookup(tag));
-    if (grp) {
-        CSymTabItem* rec = static_cast<CSymTabItem*>((grp)->lookup(key));
-        if (rec) {
-            switch (rec->m_symType) {
+double CButeMgr::GetDouble(const char* szTagName, const char* szAttName, double defVal) {
+    TableOfItems* pTabOfItems = m_tagTab.lookup(szTagName);
+    if (pTabOfItems) {
+        CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
+        if (pItem) {
+            switch (pItem->SymType) {
                 case INT_TYPE:
-                    return static_cast<double>(*rec->m_data.m_i);
+                    return static_cast<double>(*(pItem->data.i));
                 case DOUBLE_TYPE:
-                    return *rec->m_data.m_d;
+                    return *(pItem->data.d);
             }
-            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
         }
     }
-    return def;
+    return defVal;
 }
 
 RVA(0x00172c40, 0x9b)
-double CButeMgr::GetDouble(const char* tag, const char* key) {
-    TableOfItems* grp = static_cast<TableOfItems*>(Tags()->lookup(tag));
-    if (grp) {
-        CSymTabItem* rec = static_cast<CSymTabItem*>((grp)->lookup(key));
-        if (rec) {
-            switch (rec->m_symType) {
+double CButeMgr::GetDouble(const char* szTagName, const char* szAttName) {
+    TableOfItems* pTabOfItems = m_tagTab.lookup(szTagName);
+    if (pTabOfItems) {
+        CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
+        if (pItem) {
+            switch (pItem->SymType) {
                 case INT_TYPE:
-                    return static_cast<double>(*rec->m_data.m_i);
+                    return static_cast<double>(*(pItem->data.i));
                 case DOUBLE_TYPE:
-                    return *rec->m_data.m_d;
+                    return *(pItem->data.d);
             }
-            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
-            return s_doubleErr;
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
+            return DBL_MIN;
         }
-        DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", tag, key);
-        return s_doubleErr;
+        DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", szTagName, szAttName);
+        return DBL_MIN;
     }
-    DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", tag);
-    return s_doubleErr;
+    DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", szTagName);
+    return DBL_MIN;
 }
 
 RVA(0x00172ce0, 0x454)
-void CButeMgr::SetDouble(const char* tag, const char* key, double val) {
-    TableOfItems* grp = static_cast<TableOfItems*>(m_tagTab.lookup(tag));
-    if (grp) {
-        CSymTabItem* hit = static_cast<CSymTabItem*>(grp->lookup(key));
-        if (hit) {
-            *hit = CSymTabItem(DOUBLE_TYPE, val);
-            return;
-        }
-        TableOfItems* modifiedTag = static_cast<TableOfItems*>(m_auxTagTab.lookup(tag));
-        if (modifiedTag) {
-            CSymTabItem* modifiedValue = static_cast<CSymTabItem*>(modifiedTag->lookup(key));
-            if (modifiedValue) {
-                *modifiedValue = CSymTabItem(DOUBLE_TYPE, val);
-                return;
+void CButeMgr::SetDouble(const char* szTagName, const char* szAttName, double val) {
+    TableOfItems* pTabOfItems;
+    if (pTabOfItems = m_tagTab.lookup(szTagName)) {
+        CSymTabItem* pItem;
+        if (pItem = pTabOfItems->lookup(szAttName)) {
+            *pItem = CSymTabItem(DOUBLE_TYPE, val);
+        } else if (pTabOfItems = m_auxTagTab.lookup(szTagName)) {
+            CSymTabItem* pItem;
+            if (pItem = pTabOfItems->lookup(szAttName)) {
+                *pItem = CSymTabItem(DOUBLE_TYPE, val);
+            } else {
+                pTabOfItems->add(szAttName, new CSymTabItem(DOUBLE_TYPE, val));
             }
-            modifiedTag->add(key, new CSymTabItem(DOUBLE_TYPE, val));
-            return;
+        } else {
+            TableOfItems* pToi = m_auxTagTab.add(szTagName, new TableOfItems);
+            pToi->insert(szAttName, new CSymTabItem(DOUBLE_TYPE, val));
         }
-        TableOfItems* newModifiedTag =
-            static_cast<TableOfItems*>(m_auxTagTab.add(tag, new TableOfItems));
-        newModifiedTag->insert(key, new CSymTabItem(DOUBLE_TYPE, val));
-        return;
-    }
-
-    TableOfItems* addedTag = static_cast<TableOfItems*>(m_newTagTab.lookup(tag));
-    if (addedTag) {
-        CSymTabItem* addedValue = static_cast<CSymTabItem*>(addedTag->lookup(key));
-        if (addedValue) {
-            *addedValue = CSymTabItem(DOUBLE_TYPE, val);
-            return;
+    } else if (pTabOfItems = m_newTagTab.lookup(szTagName)) {
+        CSymTabItem* pItem;
+        if (pItem = pTabOfItems->lookup(szAttName)) {
+            *pItem = CSymTabItem(DOUBLE_TYPE, val);
+        } else {
+            pTabOfItems->add(szAttName, new CSymTabItem(DOUBLE_TYPE, val));
         }
-        addedTag->add(key, new CSymTabItem(DOUBLE_TYPE, val));
-        return;
+    } else {
+        TableOfItems* pToi = m_newTagTab.add(szTagName, new TableOfItems);
+        pToi->insert(szAttName, new CSymTabItem(DOUBLE_TYPE, val));
     }
-    TableOfItems* newAddedTag = static_cast<TableOfItems*>(m_newTagTab.add(tag, new TableOfItems));
-    newAddedTag->insert(key, new CSymTabItem(DOUBLE_TYPE, val));
 }
 
 RVA_COMPGEN(0x00173140, 0x38, ??0CSymTabItem@CButeMgr@@QAE@W4SymTypes@1@N@Z)
 
 RVA(0x00173180, 0x4e)
-CString* CButeMgr::GetString(const char* tag, const char* key, CString* def) {
-    TableOfItems* grp = static_cast<TableOfItems*>(Tags()->lookup(tag));
-    if (grp) {
-        CSymTabItem* rec = static_cast<CSymTabItem*>((grp)->lookup(key));
-        if (rec) {
-            if (rec->m_symType == STRING_TYPE) {
-                return rec->m_data.m_s;
+CString& CButeMgr::GetString(const char* szTagName, const char* szAttName, CString& defVal) {
+    TableOfItems* pTabOfItems = m_tagTab.lookup(szTagName);
+    if (pTabOfItems) {
+        CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
+        if (pItem) {
+            if (pItem->SymType == STRING_TYPE) {
+                return *(pItem->data.s);
             }
-            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
         }
     }
-    return def;
+    return defVal;
 }
 
 RVA(0x001731d0, 0xb6)
-
-CString* CButeMgr::GetString(const char* tag, const char* key) {
-    RVA_DYNINIT(0x00173290, 0xa, s_empty)
+CString& CButeMgr::GetString(const char* szTagName, const char* szAttName) {
+    RVA_DYNINIT(0x00173290, 0xa, defVal)
     DATA(0x002bf698)
-    static CString s_empty("");
+    static CString defVal("");
 
-    TableOfItems* grp = static_cast<TableOfItems*>(Tags()->lookup(tag));
-    if (grp) {
-        CSymTabItem* rec = static_cast<CSymTabItem*>((grp)->lookup(key));
-        if (rec) {
-            if (rec->m_symType == STRING_TYPE) {
-                return rec->m_data.m_s;
+    TableOfItems* pTabOfItems = m_tagTab.lookup(szTagName);
+    if (pTabOfItems) {
+        CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
+        if (pItem) {
+            if (pItem->SymType == STRING_TYPE) {
+                return *(pItem->data.s);
             }
-            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
         } else {
-            DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", tag, key);
+            DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", szTagName, szAttName);
         }
     } else {
-        DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", tag);
+        DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", szTagName);
     }
-
-    return &s_empty;
+    return defVal;
 }
 
 RVA(0x001732a0, 0x3fc)
-void CButeMgr::SetString(const char* tag, const char* key, const CString& val) {
-    TableOfItems* grp = static_cast<TableOfItems*>(m_tagTab.lookup(tag));
-    if (grp) {
-        CSymTabItem* hit = static_cast<CSymTabItem*>(grp->lookup(key));
-        if (hit) {
-            *hit = CSymTabItem(STRING_TYPE, val);
-            return;
-        }
-        TableOfItems* modifiedTag = static_cast<TableOfItems*>(m_auxTagTab.lookup(tag));
-        if (modifiedTag) {
-            CSymTabItem* modifiedValue = static_cast<CSymTabItem*>(modifiedTag->lookup(key));
-            if (modifiedValue) {
-                *modifiedValue = CSymTabItem(STRING_TYPE, val);
-                return;
+void CButeMgr::SetString(const char* szTagName, const char* szAttName, const CString& val) {
+    TableOfItems* pTabOfItems;
+    if (pTabOfItems = m_tagTab.lookup(szTagName)) {
+        CSymTabItem* pItem;
+        if (pItem = pTabOfItems->lookup(szAttName)) {
+            *pItem = CSymTabItem(STRING_TYPE, val);
+        } else if (pTabOfItems = m_auxTagTab.lookup(szTagName)) {
+            CSymTabItem* pItem;
+            if (pItem = pTabOfItems->lookup(szAttName)) {
+                *pItem = CSymTabItem(STRING_TYPE, val);
+            } else {
+                pTabOfItems->add(szAttName, new CSymTabItem(STRING_TYPE, val));
             }
-            modifiedTag->add(key, new CSymTabItem(STRING_TYPE, val));
-            return;
+        } else {
+            TableOfItems* pToi = m_auxTagTab.add(szTagName, new TableOfItems);
+            pToi->insert(szAttName, new CSymTabItem(STRING_TYPE, val));
         }
-        TableOfItems* newModifiedTag =
-            static_cast<TableOfItems*>(m_auxTagTab.add(tag, new TableOfItems));
-        newModifiedTag->insert(key, new CSymTabItem(STRING_TYPE, val));
-        return;
-    }
-
-    TableOfItems* addedTag = static_cast<TableOfItems*>(m_newTagTab.lookup(tag));
-    if (addedTag) {
-        CSymTabItem* addedValue = static_cast<CSymTabItem*>(addedTag->lookup(key));
-        if (addedValue) {
-            *addedValue = CSymTabItem(STRING_TYPE, val);
-            return;
+    } else if (pTabOfItems = m_newTagTab.lookup(szTagName)) {
+        CSymTabItem* pItem;
+        if (pItem = pTabOfItems->lookup(szAttName)) {
+            *pItem = CSymTabItem(STRING_TYPE, val);
+        } else {
+            pTabOfItems->add(szAttName, new CSymTabItem(STRING_TYPE, val));
         }
-        addedTag->add(key, new CSymTabItem(STRING_TYPE, val));
-        return;
+    } else {
+        TableOfItems* pToi = m_newTagTab.add(szTagName, new TableOfItems);
+        pToi->insert(szAttName, new CSymTabItem(STRING_TYPE, val));
     }
-    TableOfItems* newAddedTag = static_cast<TableOfItems*>(m_newTagTab.add(tag, new TableOfItems));
-    newAddedTag->insert(key, new CSymTabItem(STRING_TYPE, val));
 }
 
 RVA_COMPGEN(0x001736a0, 0x5f, ??0CSymTabItem@CButeMgr@@QAE@W4SymTypes@1@ABVCString@@@Z)
@@ -1717,321 +1656,291 @@ RVA_COMPGEN(0x00173700, 0x1e, ??_GCString@@QAEPAXI@Z)
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00173720, 0x4e)
-ButeIntRect* CButeMgr::GetRect(const char* tag, const char* key, ButeIntRect* def) {
-    TableOfItems* grp = static_cast<TableOfItems*>(Tags()->lookup(tag));
-    if (grp) {
-        CSymTabItem* rec = static_cast<CSymTabItem*>((grp)->lookup(key));
-        if (rec) {
-            if (rec->m_symType == RECT_TYPE) {
-                return rec->m_data.m_r;
+CRect& CButeMgr::GetRect(const char* szTagName, const char* szAttName, CRect& defVal) {
+    TableOfItems* pTabOfItems = m_tagTab.lookup(szTagName);
+    if (pTabOfItems) {
+        CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
+        if (pItem) {
+            if (pItem->SymType == RECT_TYPE) {
+                return *(pItem->data.r);
             }
-            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
         }
     }
-    return def;
+    return defVal;
 }
 
 RVA(0x00173770, 0xc6)
-ButeIntRect* CButeMgr::GetRect(const char* tag, const char* key) {
+CRect& CButeMgr::GetRect(const char* szTagName, const char* szAttName) {
     DATA(0x002bf6d0)
-    RVA_DYNINIT(0x00173840, 0x1, s_default)
-    static ButeIntRect s_default;
+    RVA_DYNINIT(0x00173840, 0x1, defVal)
+    static CRect defVal(0, 0, 0, 0);
 
-    TableOfItems* grp = static_cast<TableOfItems*>(Tags()->lookup(tag));
-    if (grp) {
-        CSymTabItem* rec = static_cast<CSymTabItem*>((grp)->lookup(key));
-        if (rec) {
-            if (rec->m_symType == RECT_TYPE) {
-                return rec->m_data.m_r;
+    TableOfItems* pTabOfItems = m_tagTab.lookup(szTagName);
+    if (pTabOfItems) {
+        CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
+        if (pItem) {
+            if (pItem->SymType == RECT_TYPE) {
+                return *(pItem->data.r);
             }
-            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
-            return &s_default;
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
+            return defVal;
         }
-        DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", tag, key);
-        return &s_default;
+        DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", szTagName, szAttName);
+        return defVal;
     }
-    DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", tag);
-    return &s_default;
+    DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", szTagName);
+    return defVal;
 }
 
 RVA(0x00173850, 0x404)
-void CButeMgr::SetRect(const char* tag, const char* key, ButeIntRect* val) {
-    TableOfItems* grp = static_cast<TableOfItems*>(m_tagTab.lookup(tag));
-    if (grp) {
-        CSymTabItem* hit = static_cast<CSymTabItem*>(grp->lookup(key));
-        if (hit) {
-            *hit = CSymTabItem(RECT_TYPE, val);
-            return;
-        }
-        TableOfItems* modifiedTag = static_cast<TableOfItems*>(m_auxTagTab.lookup(tag));
-        if (modifiedTag) {
-            CSymTabItem* modifiedValue = static_cast<CSymTabItem*>(modifiedTag->lookup(key));
-            if (modifiedValue) {
-                *modifiedValue = CSymTabItem(RECT_TYPE, val);
-                return;
+void CButeMgr::SetRect(const char* szTagName, const char* szAttName, const CRect& val) {
+    TableOfItems* pTabOfItems;
+    if (pTabOfItems = m_tagTab.lookup(szTagName)) {
+        CSymTabItem* pItem;
+        if (pItem = pTabOfItems->lookup(szAttName)) {
+            *pItem = CSymTabItem(RECT_TYPE, val);
+        } else if (pTabOfItems = m_auxTagTab.lookup(szTagName)) {
+            CSymTabItem* pItem;
+            if (pItem = pTabOfItems->lookup(szAttName)) {
+                *pItem = CSymTabItem(RECT_TYPE, val);
+            } else {
+                pTabOfItems->add(szAttName, new CSymTabItem(RECT_TYPE, val));
             }
-            modifiedTag->add(key, new CSymTabItem(RECT_TYPE, val));
-            return;
+        } else {
+            TableOfItems* pToi = m_auxTagTab.add(szTagName, new TableOfItems);
+            pToi->insert(szAttName, new CSymTabItem(RECT_TYPE, val));
         }
-        TableOfItems* newModifiedTag =
-            static_cast<TableOfItems*>(m_auxTagTab.add(tag, new TableOfItems));
-        newModifiedTag->insert(key, new CSymTabItem(RECT_TYPE, val));
-        return;
-    }
-
-    TableOfItems* addedTag = static_cast<TableOfItems*>(m_newTagTab.lookup(tag));
-    if (addedTag) {
-        CSymTabItem* addedValue = static_cast<CSymTabItem*>(addedTag->lookup(key));
-        if (addedValue) {
-            *addedValue = CSymTabItem(RECT_TYPE, val);
-            return;
+    } else if (pTabOfItems = m_newTagTab.lookup(szTagName)) {
+        CSymTabItem* pItem;
+        if (pItem = pTabOfItems->lookup(szAttName)) {
+            *pItem = CSymTabItem(RECT_TYPE, val);
+        } else {
+            pTabOfItems->add(szAttName, new CSymTabItem(RECT_TYPE, val));
         }
-        addedTag->add(key, new CSymTabItem(RECT_TYPE, val));
-        return;
+    } else {
+        TableOfItems* pToi = m_newTagTab.add(szTagName, new TableOfItems);
+        pToi->insert(szAttName, new CSymTabItem(RECT_TYPE, val));
     }
-    TableOfItems* newAddedTag = static_cast<TableOfItems*>(m_newTagTab.add(tag, new TableOfItems));
-    newAddedTag->insert(key, new CSymTabItem(RECT_TYPE, val));
 }
 
-RVA_COMPGEN(0x00173c60, 0x49, ??0CSymTabItem@CButeMgr@@QAE@W4SymTypes@1@PAUButeIntRect@@@Z)
+RVA_COMPGEN(0x00173c60, 0x49, ??0CSymTabItem@CButeMgr@@QAE@W4SymTypes@1@ABVCRect@@@Z)
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00173cb0, 0x4e)
-ButeIntPoint* CButeMgr::GetPoint(const char* tag, const char* key, ButeIntPoint* def) {
-    TableOfItems* grp = static_cast<TableOfItems*>(Tags()->lookup(tag));
-    if (grp) {
-        CSymTabItem* rec = static_cast<CSymTabItem*>((grp)->lookup(key));
-        if (rec) {
-            if (rec->m_symType == POINT_TYPE) {
-                return rec->m_data.m_point;
+CPoint& CButeMgr::GetPoint(const char* szTagName, const char* szAttName, CPoint& defVal) {
+    TableOfItems* pTabOfItems = m_tagTab.lookup(szTagName);
+    if (pTabOfItems) {
+        CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
+        if (pItem) {
+            if (pItem->SymType == POINT_TYPE) {
+                return *(pItem->data.point);
             }
-            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
         }
     }
-    return def;
+    return defVal;
 }
 
 RVA(0x00173d00, 0xbb)
-ButeIntPoint* CButeMgr::GetPoint(const char* tag, const char* key) {
+CPoint& CButeMgr::GetPoint(const char* szTagName, const char* szAttName) {
     DATA(0x002bf690)
-    RVA_DYNINIT(0x00173dc0, 0x1, s_default)
-    static ButeIntPoint s_default;
+    RVA_DYNINIT(0x00173dc0, 0x1, defVal)
+    static CPoint defVal(0, 0);
 
-    TableOfItems* grp = static_cast<TableOfItems*>(Tags()->lookup(tag));
-    if (grp) {
-        CSymTabItem* rec = static_cast<CSymTabItem*>((grp)->lookup(key));
-        if (rec) {
-            if (rec->m_symType == POINT_TYPE) {
-                return rec->m_data.m_point;
+    TableOfItems* pTabOfItems = m_tagTab.lookup(szTagName);
+    if (pTabOfItems) {
+        CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
+        if (pItem) {
+            if (pItem->SymType == POINT_TYPE) {
+                return *(pItem->data.point);
             }
-            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
-            return &s_default;
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
+            return defVal;
         }
-        DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", tag, key);
-        return &s_default;
+        DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", szTagName, szAttName);
+        return defVal;
     }
-    DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", tag);
-    return &s_default;
+    DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", szTagName);
+    return defVal;
 }
 
 RVA(0x00173dd0, 0x3d8)
-void CButeMgr::SetPoint(const char* tag, const char* key, ButeIntPoint* val) {
-    TableOfItems* grp = static_cast<TableOfItems*>(m_tagTab.lookup(tag));
-    if (grp) {
-        CSymTabItem* hit = static_cast<CSymTabItem*>(grp->lookup(key));
-        if (hit) {
-            *hit = CSymTabItem(POINT_TYPE, val);
-            return;
-        }
-        TableOfItems* modifiedTag = static_cast<TableOfItems*>(m_auxTagTab.lookup(tag));
-        if (modifiedTag) {
-            CSymTabItem* modifiedValue = static_cast<CSymTabItem*>(modifiedTag->lookup(key));
-            if (modifiedValue) {
-                *modifiedValue = CSymTabItem(POINT_TYPE, val);
-                return;
+void CButeMgr::SetPoint(const char* szTagName, const char* szAttName, const CPoint& val) {
+    TableOfItems* pTabOfItems;
+    if (pTabOfItems = m_tagTab.lookup(szTagName)) {
+        CSymTabItem* pItem;
+        if (pItem = pTabOfItems->lookup(szAttName)) {
+            *pItem = CSymTabItem(POINT_TYPE, val);
+        } else if (pTabOfItems = m_auxTagTab.lookup(szTagName)) {
+            CSymTabItem* pItem;
+            if (pItem = pTabOfItems->lookup(szAttName)) {
+                *pItem = CSymTabItem(POINT_TYPE, val);
+            } else {
+                pTabOfItems->add(szAttName, new CSymTabItem(POINT_TYPE, val));
             }
-            modifiedTag->add(key, new CSymTabItem(POINT_TYPE, val));
-            return;
+        } else {
+            TableOfItems* pToi = m_auxTagTab.add(szTagName, new TableOfItems);
+            pToi->insert(szAttName, new CSymTabItem(POINT_TYPE, val));
         }
-        TableOfItems* newModifiedTag =
-            static_cast<TableOfItems*>(m_auxTagTab.add(tag, new TableOfItems));
-        newModifiedTag->insert(key, new CSymTabItem(POINT_TYPE, val));
-        return;
-    }
-
-    TableOfItems* addedTag = static_cast<TableOfItems*>(m_newTagTab.lookup(tag));
-    if (addedTag) {
-        CSymTabItem* addedValue = static_cast<CSymTabItem*>(addedTag->lookup(key));
-        if (addedValue) {
-            *addedValue = CSymTabItem(POINT_TYPE, val);
-            return;
+    } else if (pTabOfItems = m_newTagTab.lookup(szTagName)) {
+        CSymTabItem* pItem;
+        if (pItem = pTabOfItems->lookup(szAttName)) {
+            *pItem = CSymTabItem(POINT_TYPE, val);
+        } else {
+            pTabOfItems->add(szAttName, new CSymTabItem(POINT_TYPE, val));
         }
-        addedTag->add(key, new CSymTabItem(POINT_TYPE, val));
-        return;
+    } else {
+        TableOfItems* pToi = m_newTagTab.add(szTagName, new TableOfItems);
+        pToi->insert(szAttName, new CSymTabItem(POINT_TYPE, val));
     }
-    TableOfItems* newAddedTag = static_cast<TableOfItems*>(m_newTagTab.add(tag, new TableOfItems));
-    newAddedTag->insert(key, new CSymTabItem(POINT_TYPE, val));
 }
-RVA_COMPGEN(0x001741b0, 0x39, ??0CSymTabItem@CButeMgr@@QAE@W4SymTypes@1@PAUButeIntPoint@@@Z)
+
+RVA_COMPGEN(0x001741b0, 0x39, ??0CSymTabItem@CButeMgr@@QAE@W4SymTypes@1@ABVCPoint@@@Z)
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001741f0, 0x4e)
-CAVector& CButeMgr::GetVector(const char* tag, const char* key, CAVector& def) {
-    TableOfItems* grp = static_cast<TableOfItems*>(Tags()->lookup(tag));
-    if (grp) {
-        CSymTabItem* rec = static_cast<CSymTabItem*>((grp)->lookup(key));
-        if (rec) {
-            if (rec->m_symType == VECTOR_TYPE) {
-                return *rec->m_data.m_v;
+CAVector& CButeMgr::GetVector(const char* szTagName, const char* szAttName, CAVector& defVal) {
+    TableOfItems* pTabOfItems = m_tagTab.lookup(szTagName);
+    if (pTabOfItems) {
+        CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
+        if (pItem) {
+            if (pItem->SymType == VECTOR_TYPE) {
+                return *(pItem->data.v);
             }
-            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
         }
     }
-    return def;
+    return defVal;
 }
 
 RVA(0x00174240, 0xe3)
-CAVector& CButeMgr::GetVector(const char* tag, const char* key) {
+CAVector& CButeMgr::GetVector(const char* szTagName, const char* szAttName) {
     DATA(0x002bf6a0)
-    RVA_DYNINIT(0x00174330, 0x1, s_default)
-    static CAVector s_default(0, 0, 0);
+    RVA_DYNINIT(0x00174330, 0x1, defVal)
+    static CAVector defVal(0, 0, 0);
 
-    TableOfItems* grp = static_cast<TableOfItems*>(Tags()->lookup(tag));
-    if (grp) {
-        CSymTabItem* rec = static_cast<CSymTabItem*>((grp)->lookup(key));
-        if (rec) {
-            if (rec->m_symType == VECTOR_TYPE) {
-                return *rec->m_data.m_v;
+    TableOfItems* pTabOfItems = m_tagTab.lookup(szTagName);
+    if (pTabOfItems) {
+        CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
+        if (pItem) {
+            if (pItem->SymType == VECTOR_TYPE) {
+                return *(pItem->data.v);
             }
-            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
-            return s_default;
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
+            return defVal;
         }
-        DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", tag, key);
-        return s_default;
+        DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", szTagName, szAttName);
+        return defVal;
     }
-    DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", tag);
-    return s_default;
+    DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", szTagName);
+    return defVal;
 }
 
 RVA(0x00174340, 0x3e8)
-void CButeMgr::SetVector(const char* tag, const char* key, const CAVector& val) {
-    TableOfItems* grp = static_cast<TableOfItems*>(m_tagTab.lookup(tag));
-    if (grp) {
-        CSymTabItem* hit = static_cast<CSymTabItem*>(grp->lookup(key));
-        if (hit) {
-            *hit = CSymTabItem(VECTOR_TYPE, val);
-            return;
-        }
-        TableOfItems* modifiedTag = static_cast<TableOfItems*>(m_auxTagTab.lookup(tag));
-        if (modifiedTag) {
-            CSymTabItem* modifiedValue = static_cast<CSymTabItem*>(modifiedTag->lookup(key));
-            if (modifiedValue) {
-                *modifiedValue = CSymTabItem(VECTOR_TYPE, val);
-                return;
+void CButeMgr::SetVector(const char* szTagName, const char* szAttName, const CAVector& val) {
+    TableOfItems* pTabOfItems;
+    if (pTabOfItems = m_tagTab.lookup(szTagName)) {
+        CSymTabItem* pItem;
+        if (pItem = pTabOfItems->lookup(szAttName)) {
+            *pItem = CSymTabItem(VECTOR_TYPE, val);
+        } else if (pTabOfItems = m_auxTagTab.lookup(szTagName)) {
+            CSymTabItem* pItem;
+            if (pItem = pTabOfItems->lookup(szAttName)) {
+                *pItem = CSymTabItem(VECTOR_TYPE, val);
+            } else {
+                pTabOfItems->add(szAttName, new CSymTabItem(VECTOR_TYPE, val));
             }
-            modifiedTag->add(key, new CSymTabItem(VECTOR_TYPE, val));
-            return;
+        } else {
+            TableOfItems* pToi = m_auxTagTab.add(szTagName, new TableOfItems);
+            pToi->insert(szAttName, new CSymTabItem(VECTOR_TYPE, val));
         }
-        TableOfItems* newModifiedTag =
-            static_cast<TableOfItems*>(m_auxTagTab.add(tag, new TableOfItems));
-        newModifiedTag->insert(key, new CSymTabItem(VECTOR_TYPE, val));
-        return;
-    }
-
-    TableOfItems* addedTag = static_cast<TableOfItems*>(m_newTagTab.lookup(tag));
-    if (addedTag) {
-        CSymTabItem* addedValue = static_cast<CSymTabItem*>(addedTag->lookup(key));
-        if (addedValue) {
-            *addedValue = CSymTabItem(VECTOR_TYPE, val);
-            return;
+    } else if (pTabOfItems = m_newTagTab.lookup(szTagName)) {
+        CSymTabItem* pItem;
+        if (pItem = pTabOfItems->lookup(szAttName)) {
+            *pItem = CSymTabItem(VECTOR_TYPE, val);
+        } else {
+            pTabOfItems->add(szAttName, new CSymTabItem(VECTOR_TYPE, val));
         }
-        addedTag->add(key, new CSymTabItem(VECTOR_TYPE, val));
-        return;
+    } else {
+        TableOfItems* pToi = m_newTagTab.add(szTagName, new TableOfItems);
+        pToi->insert(szAttName, new CSymTabItem(VECTOR_TYPE, val));
     }
-    TableOfItems* newAddedTag = static_cast<TableOfItems*>(m_newTagTab.add(tag, new TableOfItems));
-    newAddedTag->insert(key, new CSymTabItem(VECTOR_TYPE, val));
 }
+
 RVA_COMPGEN(0x00174730, 0x3c, ??0CSymTabItem@CButeMgr@@QAE@W4SymTypes@1@ABVCAVector@@@Z)
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00174770, 0x4e)
-CARange& CButeMgr::GetRange(const char* tag, const char* key, CARange& def) {
-    TableOfItems* grp = static_cast<TableOfItems*>(Tags()->lookup(tag));
-    if (grp) {
-        CSymTabItem* rec = static_cast<CSymTabItem*>((grp)->lookup(key));
-        if (rec) {
-            if (rec->m_symType == RANGE_TYPE) {
-                return *rec->m_data.m_range;
+CARange& CButeMgr::GetRange(const char* szTagName, const char* szAttName, CARange& defVal) {
+    TableOfItems* pTabOfItems = m_tagTab.lookup(szTagName);
+    if (pTabOfItems) {
+        CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
+        if (pItem) {
+            if (pItem->SymType == RANGE_TYPE) {
+                return *(pItem->data.range);
             }
-            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
         }
     }
-    return def;
+    return defVal;
 }
 
 RVA(0x001747c0, 0xcf)
-CARange& CButeMgr::GetRange(const char* tag, const char* key) {
+CARange& CButeMgr::GetRange(const char* szTagName, const char* szAttName) {
     DATA(0x002bf6c0)
-    RVA_DYNINIT(0x00174890, 0x1, s_default)
-    static CARange s_default(0, 0);
+    RVA_DYNINIT(0x00174890, 0x1, defVal)
+    static CARange defVal(0, 0);
 
-    TableOfItems* grp = static_cast<TableOfItems*>(Tags()->lookup(tag));
-    if (grp) {
-        CSymTabItem* rec = static_cast<CSymTabItem*>((grp)->lookup(key));
-        if (rec) {
-            if (rec->m_symType == RANGE_TYPE) {
-                return *rec->m_data.m_range;
+    TableOfItems* pTabOfItems = m_tagTab.lookup(szTagName);
+    if (pTabOfItems) {
+        CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
+        if (pItem) {
+            if (pItem->SymType == RANGE_TYPE) {
+                return *(pItem->data.range);
             }
-            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", tag, key);
-            return s_default;
+            DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
+            return defVal;
         }
-        DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", tag, key);
-        return s_default;
+        DisplayMessage("ButeMgr:  Symbol not found - [%s]:%s", szTagName, szAttName);
+        return defVal;
     }
-    DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", tag);
-    return s_default;
+    DisplayMessage("ButeMgr:  Invalid tag specified - [%s]", szTagName);
+    return defVal;
 }
 
 RVA(0x001748a0, 0x404)
-void CButeMgr::SetRange(const char* tag, const char* key, const CARange& val) {
-    TableOfItems* grp = static_cast<TableOfItems*>(m_tagTab.lookup(tag));
-    if (grp) {
-        CSymTabItem* hit = static_cast<CSymTabItem*>(grp->lookup(key));
-        if (hit) {
-            *hit = CSymTabItem(RANGE_TYPE, val);
-            return;
-        }
-        TableOfItems* modifiedTag = static_cast<TableOfItems*>(m_auxTagTab.lookup(tag));
-        if (modifiedTag) {
-            CSymTabItem* modifiedValue = static_cast<CSymTabItem*>(modifiedTag->lookup(key));
-            if (modifiedValue) {
-                *modifiedValue = CSymTabItem(RANGE_TYPE, val);
-                return;
+void CButeMgr::SetRange(const char* szTagName, const char* szAttName, const CARange& val) {
+    TableOfItems* pTabOfItems;
+    if (pTabOfItems = m_tagTab.lookup(szTagName)) {
+        CSymTabItem* pItem;
+        if (pItem = pTabOfItems->lookup(szAttName)) {
+            *pItem = CSymTabItem(RANGE_TYPE, val);
+        } else if (pTabOfItems = m_auxTagTab.lookup(szTagName)) {
+            CSymTabItem* pItem;
+            if (pItem = pTabOfItems->lookup(szAttName)) {
+                *pItem = CSymTabItem(RANGE_TYPE, val);
+            } else {
+                pTabOfItems->add(szAttName, new CSymTabItem(RANGE_TYPE, val));
             }
-            modifiedTag->add(key, new CSymTabItem(RANGE_TYPE, val));
-            return;
+        } else {
+            TableOfItems* pToi = m_auxTagTab.add(szTagName, new TableOfItems);
+            pToi->insert(szAttName, new CSymTabItem(RANGE_TYPE, val));
         }
-        TableOfItems* newModifiedTag =
-            static_cast<TableOfItems*>(m_auxTagTab.add(tag, new TableOfItems));
-        newModifiedTag->insert(key, new CSymTabItem(RANGE_TYPE, val));
-        return;
-    }
-
-    TableOfItems* addedTag = static_cast<TableOfItems*>(m_newTagTab.lookup(tag));
-    if (addedTag) {
-        CSymTabItem* addedValue = static_cast<CSymTabItem*>(addedTag->lookup(key));
-        if (addedValue) {
-            *addedValue = CSymTabItem(RANGE_TYPE, val);
-            return;
+    } else if (pTabOfItems = m_newTagTab.lookup(szTagName)) {
+        CSymTabItem* pItem;
+        if (pItem = pTabOfItems->lookup(szAttName)) {
+            *pItem = CSymTabItem(RANGE_TYPE, val);
+        } else {
+            pTabOfItems->add(szAttName, new CSymTabItem(RANGE_TYPE, val));
         }
-        addedTag->add(key, new CSymTabItem(RANGE_TYPE, val));
-        return;
+    } else {
+        TableOfItems* pToi = m_newTagTab.add(szTagName, new TableOfItems);
+        pToi->insert(szAttName, new CSymTabItem(RANGE_TYPE, val));
     }
-    TableOfItems* newAddedTag = static_cast<TableOfItems*>(m_newTagTab.add(tag, new TableOfItems));
-    newAddedTag->insert(key, new CSymTabItem(RANGE_TYPE, val));
 }
 
 RVA_COMPGEN(0x00174cb0, 0x49, ??0CSymTabItem@CButeMgr@@QAE@W4SymTypes@1@ABVCARange@@@Z)
@@ -2044,6 +1953,6 @@ RVA_COMPGEN(0x00174d50, 0x1e, ??_G?$zSymTab@VCSymTabItem@CButeMgr@@@@UAEPAXI@Z)
 
 RVA_COMPGEN(0x00174d70, 0x70, ??1?$zSymTab@VCSymTabItem@CButeMgr@@@@UAE@XZ)
 
-RVA_COMPGEN(0x00174de0, 0x9, ?dtf@?$zSymTab@V?$zSymTab@VCSymTabItem@CButeMgr@@@@@@CAXPAX@Z)
+RVA_COMPGEN(0x00174de0, 0x9, ?dtf@?$zSymTab@V?$zSymTab@VCSymTabItem@CButeMgr@@@@@@CAXPAV?$zSymTab@VCSymTabItem@CButeMgr@@@@@Z)
 
-RVA_COMPGEN(0x00174df0, 0x7c, ?dtf@?$zSymTab@VCSymTabItem@CButeMgr@@@@CAXPAX@Z)
+RVA_COMPGEN(0x00174df0, 0x7c, ?dtf@?$zSymTab@VCSymTabItem@CButeMgr@@@@CAXPAVCSymTabItem@CButeMgr@@@Z)

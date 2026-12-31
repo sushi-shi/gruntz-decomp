@@ -292,7 +292,7 @@ rva	name	lib	confidence	source
 0x121800	__ismbcdigit	LIBCMT	HIGH	anchored
 0x1218a0	__mbsinc	LIBCMT	HIGH	anchored
 0x1218c0	__ismbcspace	LIBCMT	HIGH	anchored
-0x121960	_memcpy	LIBCMT	AMBIG	anchored
+0x121960	_memmove	LIBCMT	AMBIG	anchored
 0x121c7c	TrailDown3	LIBCMT	AMBIG	offstart-ghidra-missed
 0x121ca0	__CxxThrowException@8	LIBCMT	HIGH	anchored
 0x121cf0	_memcmp	LIBCMT	HIGH	anchored
