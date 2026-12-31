@@ -12,16 +12,19 @@ to the compiler, by a table:
 - **The count goes into the table**, `config/exact/names-in-front.tsv`.
 
 A row says nothing about the original's headers, and it is no finding. It goes
-away when the names in front are found.
+away when the names in front are found. A table without rows tells nothing:
+every unit is then compiled by the pinned compiler alone.
 
 ## The command
 
 ```sh
-gruntz build                             # first, so that the scores are those of the source
-gruntz names-in-front --write            # the table made again
-gruntz names-in-front                    # is each row right, and needed? rc 1 if not
-gruntz names-in-front bitarray           # which counts make each function of the unit exact
-gruntz names-in-front --write bitarray   # only this unit's row, from every count
+gruntz build                                   # first, so that the scores are those of the source
+gruntz names-in-front --write                  # the table made again
+gruntz names-in-front --write --units-from F   # only the rows of the units listed in file F
+gruntz names-in-front --write bitarray         # only this unit's row, from every count
+gruntz names-in-front                          # is each row right, and needed? rc 1 if not
+gruntz names-in-front bitarray                 # which counts make each function of the unit exact
+gruntz names-in-front --state-drops [UNIT...]  # which lost scores a count brings back
 ```
 
 `--write` takes the C++ units with a function below 100 and those that have a
@@ -33,24 +36,41 @@ count nearest the middle that lowers no unfinished function's score, or the
 middle if every count lowers one. Then it builds the units whose count
 changed.
 
-- **With unit names** it tries every count from 0 to 511: some minutes a unit.
-- **Without**, it first tries 47 counts for each unit: 0 to 15 and every 16th.
-  A unit in which no function scores differently with any of them is left
+- **Units named on the command line** get every count from 0 to 511: some
+  minutes a unit.
+- **The tree, or the units of `--units-from FILE`** (one a line or several,
+  `#` starts a comment), first get 47 counts each: 0 to 15 and every 16th. A
+  unit in which no function scores differently with any of them is left
   alone; every other unit gets every count. That is some hours for the tree.
+- **It goes unit by unit and prints one line for each** as it is done: the
+  count, its run and what it turns, or why there is no row.
+- **A run that is stopped goes on where it was.** The trials of a unit are
+  kept in `build/told/trial/<unit>.json` and used again as long as the unit's
+  source, the headers it reads, its flags and its retail object are the
+  same. The table is written when the last unit is done. `-j N` sets how many
+  compiles run at a time.
 
-It also says what it cannot do:
+The line of a unit says what the tool cannot do, too:
 
 - **functions change with the count, none turns exact**: something else is
   wrong with them;
-- **want another count than the row**: two functions of the unit turn with
-  different counts and no count has both, so names are missing or surplus
-  *between* them in the source. That is a question to the source;
+- **want another count**: two functions of the unit turn with different
+  counts and no count has both, so names are missing or surplus *between*
+  them in the source. That is a question to the source;
   `gruntz names-in-front UNIT` shows what each one allows;
-- **would turn a function exact but costs ...**: every count that turns one
-  function loses another that is exact now. No row is written;
-- **below 100 and lower with N than with 0**: an unfinished function whose
-  code changes with the count, too. Its score at the bank dips; its MAX is
-  that of its source and stays.
+- **no row: ... each such count costs functions that are exact now**: every
+  count that turns one function loses another;
+- **below 100 and lower than with 0**: an unfinished function whose code
+  changes with the count, too. Its score at the bank dips; its MAX is that of
+  its source and stays.
+
+`--state-drops` reads `docs/todos/state-drops.tsv` and
+`docs/todos/syntactic-recovery.tsv`, searches the units of their functions
+(all of them, or the named ones) with every count, and prints for each row
+the counts that bring the function back to its lost score, that it is back
+without a count, or the best score any count gives. A row whose function was
+renamed or moved is found by its address in the bank. It writes nothing; the
+rows that come back to 100 are the ones `--write` would turn.
 
 | Column | |
 | --- | --- |
@@ -98,10 +118,8 @@ same copy.
   between two functions of a unit cannot be told.
 - **A count renumbers the unit's private names** (`$L`, `$S`) and can change
   the order of deleting-destructor thunks in its object, as real names would.
-  Function code, data and relocations are otherwise the plain compile's. In
-  the units of the table as first written no section stands elsewhere than
-  with the plain compiler; `gruntz walls emission --unit UNIT` shows a unit's
-  order against retail's.
+  Function code, data and relocations are otherwise the plain compile's.
+  `gruntz walls emission --unit UNIT` shows a unit's order against retail's.
 - **Not every lost match is the count.** A function that does not change with
   any count wants something else: memory the front end took, the order of
   declarations, or its own text.

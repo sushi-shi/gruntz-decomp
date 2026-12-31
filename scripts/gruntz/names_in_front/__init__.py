@@ -5,7 +5,16 @@ of a unit, so that its functions are retail's.
     gruntz names-in-front --write          the table made again: the units with a
                                            function below 100 and those with a row
     gruntz names-in-front --write UNIT...  only the rows of these units
+    gruntz names-in-front --write --units-from FILE
+                                           only the rows of the units in FILE
     gruntz names-in-front UNIT...          which counts make each function exact
+    gruntz names-in-front --state-drops [UNIT...]
+                                           which functions of docs/todos/state-drops.tsv
+                                           and syntactic-recovery.tsv a count brings
+                                           back to their lost score
+
+A search prints one line for each unit as it is done and keeps its trials in
+build/told/trial/, so one that is stopped goes on where it was.
 
     the unit's source, told 0 .. 511 names more --cl--> build/told/trial/
         --> each function's score with each count

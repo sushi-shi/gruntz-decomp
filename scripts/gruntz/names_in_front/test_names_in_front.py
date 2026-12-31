@@ -11,7 +11,7 @@ from pathlib import Path
 from unittest import mock
 
 from gruntz import names_in_front
-from gruntz.names_in_front import compiler, table
+from gruntz.names_in_front import compiler, table, trial, verb
 
 
 def found(exact_with: dict[str, set[int]], counts: int = 64,
@@ -148,6 +148,79 @@ class Table(unittest.TestCase):
                 self.assertEqual(names_in_front.lines(["v"], scores), {})
                 self.assertIn("1 unit(s) are told a count; 1 function(s)",
                               names_in_front.summary(scores)[0])
+
+
+class Searching(unittest.TestCase):
+    """What is saved of a search, and how it goes on."""
+
+    class Pool:
+        """Stands in for the process pool: counts what it is asked for."""
+
+        def __init__(self):
+            self.asked: list[tuple[str, int]] = []
+
+        def map(self, _function, tasks):
+            self.asked += tasks
+            return [{"f": 100.0 if more >= 3 else 99.0} for _unit, more in tasks]
+
+        def shutdown(self, **_kwargs):
+            pass
+
+    def test_saved_trials_belong_to_their_key(self):
+        with tempfile.TemporaryDirectory() as directory, \
+                mock.patch.object(trial, "TRIAL", Path(directory) / "trial"):
+            self.assertEqual(trial.saved("u", "k"), {})
+            trial.save("u", "k", {7: {"f": 99.5}, 0: {"f": 99.0}})
+            self.assertEqual(trial.saved("u", "k"), {0: {"f": 99.0}, 7: {"f": 99.5}})
+            self.assertEqual(trial.saved("u", "another source"), {})
+            (Path(directory) / "trial" / "u.json").write_text("{ torn")
+            self.assertEqual(trial.saved("u", "k"), {})
+
+    def test_a_search_goes_on_from_what_is_saved(self):
+        with tempfile.TemporaryDirectory() as directory, \
+                mock.patch.object(trial, "TRIAL", Path(directory) / "trial"), \
+                mock.patch.object(trial, "key", lambda unit: "k"), \
+                mock.patch.object(verb, "CHUNK", 2):
+            search = verb.Search(4)
+            search.pool = pool = self.Pool()
+            self.assertEqual(search.tried("u", [0, 1, 2]), {0: {"f": 99.0}, 1: {"f": 99.0}, 2: {"f": 99.0}})
+            self.assertEqual(pool.asked, [("u", 0), ("u", 1), ("u", 2)])
+            self.assertEqual(sorted(trial.saved("u", "k")), [0, 1, 2])
+            again = verb.Search(4)
+            again.pool = second = self.Pool()
+            found = again.tried("u", [0, 1, 2, 3, 4])
+            self.assertEqual(second.asked, [("u", 3), ("u", 4)])
+            self.assertEqual(found[4], {"f": 100.0})
+
+    def test_a_unit_that_does_not_move_in_the_screen_is_not_tried_further(self):
+        with tempfile.TemporaryDirectory() as directory, \
+                mock.patch.object(trial, "TRIAL", Path(directory) / "trial"), \
+                mock.patch.object(trial, "key", lambda unit: "k"):
+            search = verb.Search(4)
+            search.pool = pool = self.Pool()
+            pool.map = lambda _function, tasks: [{"f": 99.0} for _task in tasks]
+            choice, still = search.choice("u", screen=True)
+            self.assertTrue(still)
+            self.assertIsNone(choice.names)
+            self.assertEqual(len(trial.saved("u", "k")), len(table.SCREEN))
+
+    def test_units_from_a_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "units.txt"
+            path.write_text("# the first batch\nbutemgr basehash\n\ngruntbehavior  # large\n")
+            self.assertEqual(verb.listed(str(path)), ["butemgr", "basehash", "gruntbehavior"])
+            with self.assertRaises(SystemExit):
+                verb.listed(str(Path(directory) / "missing.txt"))
+
+    def test_one_line_for_a_unit(self):
+        turned = table.Choice(found({"f": set(range(24, 50)), "g": {3}}))
+        self.assertEqual(verb.said(turned, False),
+                         "36 names more, of 24 to 49: 1 exact by it: f; want another count: g")
+        nothing = table.Choice(found({"f": set()}))
+        self.assertEqual(verb.said(nothing, True), "no function changes with the count")
+        self.assertEqual(verb.said(nothing, False), "functions change with the count, none turns exact")
+        blocked = table.Choice(found({"kept": set(range(20)), "f": set(range(24, 50))}))
+        self.assertIn("24 costs kept", verb.said(blocked, False))
 
 
 class FirstPass(unittest.TestCase):

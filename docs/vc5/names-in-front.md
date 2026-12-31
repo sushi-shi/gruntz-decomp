@@ -8,6 +8,9 @@ spelling, not their length, not their order.
 
 [`gruntz names-in-front`](../tooling/names-in-front.md) uses this to tell the
 compiler a count for a unit. This file is the mechanism and its measurements.
+The counts and unit names below are those of commit `4e74021b6`. A count moves
+with every name a header gains or loses; what a declaration adds, the length
+of the runs and what else moves do not.
 
 ## The counter
 
@@ -158,8 +161,10 @@ the count and stay below 100, and 23 do not change with it.
   RTTI records of two classes, and the told copy never does there.
   `gruntz walls emission --unit UNIT` shows the order against retail's.
 - **Nothing else.** With the numbers in private names masked, a told object
-  differs from the plain one only in the functions that turn and in those
-  thunks: no section, symbol value or relocation place besides.
+  differs from the plain one only in the functions that change and in those
+  thunks: no section, symbol value or relocation place besides. In the 29
+  units that a count helped, no section stood elsewhere than with the plain
+  compiler.
 
 ## Told copy and real names
 
