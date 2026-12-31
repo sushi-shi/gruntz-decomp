@@ -1,0 +1,2 @@
+rva	unit	function	lost_max	cur	cause
+0x0b4020	hazardlogic	?UpdateMovement@CPathHazard@@UAEHXZ	100.0000	99.9899	one operand pair of the X step stands the other way round; exact with 8 of 16 sampled counts of names in front (8 to 32 and 72 to 96 more), and exact here until CRollingBall::Update lost six locals in the same unit

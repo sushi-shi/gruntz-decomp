@@ -708,7 +708,6 @@ i32 CSpotLight::UpdateHolding() {
     return 0;
 }
 
-// @early-stop
 RVA(0x000b2050, 0x295)
 b32 CSpotLight::SerializeDispatch(
     CFileMemBase* ar,
@@ -849,10 +848,9 @@ void CKitchenSlime::RegisterType() {
     CActRegPool<CKitchenSlime>::s_table[id] = static_cast<CActHandler>(&CKitchenSlime::Tick);
 }
 
-// @early-stop
 RVA(0x000b2ca0, 0x29c)
 i32 CKitchenSlime::Tick() {
-    m_wwdObject->GetAnimationCursor().Advance(static_cast<i32>(g_engineFrameDelta));
+    m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
 
     if (g_gameReg->GetEasyMode() == false || g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
         i32 playerIndex;
@@ -941,7 +939,6 @@ b32 CKitchenSlime::SerializeDispatch(
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(stream, mode, typeId, object)
 }
 
-// @early-stop
 RVA(0x000b3160, 0x35c)
 b32 CKitchenSlime::StartNextTile() {
     i32 oldDirection = m_object->GetSmarts();
