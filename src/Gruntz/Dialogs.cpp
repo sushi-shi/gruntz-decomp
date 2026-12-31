@@ -15,6 +15,7 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/Multi.h>
+#include <Gruntz/MultiStartDlg.h>
 #include <Gruntz/MultiStartDlgCtrlId.h>
 #include <Gruntz/NetLobby.h>
 #include <Gruntz/PlayStringId.h>
@@ -130,9 +131,9 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
             }
         }
         SetPlayerTypeSelection(0, 0);
-        SetPlayerTypeSelection(1, PLAYER_TYPE_COMPUTER_NORMAL);
-        SetPlayerTypeSelection(2, PLAYER_TYPE_COMPUTER_NORMAL);
-        SetPlayerTypeSelection(3, PLAYER_TYPE_COMPUTER_NORMAL);
+        SetPlayerTypeSelection(1, IDX(MULTI_PLAYER_COMPUTER_NORMAL));
+        SetPlayerTypeSelection(2, IDX(MULTI_PLAYER_COMPUTER_NORMAL));
+        SetPlayerTypeSelection(3, IDX(MULTI_PLAYER_COMPUTER_NORMAL));
 
         if (g_battlezResetOptions) {
             m_gameManager->GetPlayer(1).m_difficulty = BZDIFF_NORMAL;
@@ -141,11 +142,11 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
         } else {
             for (i = 1; i < PLAYER_SLOT_COUNT; i++) {
                 if (g_lastDiffs[i] != s_noComputerPlayer) {
-                    SetPlayerTypeSelection(i, g_lastDiffs[i] + PLAYER_TYPE_COMPUTER_EASY);
+                    SetPlayerTypeSelection(i, g_lastDiffs[i] + IDX(MULTI_PLAYER_COMPUTER_EASY));
                     m_gameManager->GetPlayer(i).m_difficulty =
                         static_cast<BattlezDifficulty>(g_lastDiffs[i]);
                 } else {
-                    SetPlayerTypeSelection(i, PLAYER_TYPE_NONE);
+                    SetPlayerTypeSelection(i, IDX(MULTI_PLAYER_SLOT_CLOSED));
                 }
             }
         }
@@ -192,7 +193,7 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
             colorControl->EnableWindow(true);
             typeControl->EnableWindow(true);
             maxGruntzControl->EnableWindow(true);
-            if (GetPlayerTypeSelection(i) == PLAYER_TYPE_NONE) {
+            if (GetPlayerTypeSelection(i) == IDX(MULTI_PLAYER_SLOT_CLOSED)) {
                 nameControl->EnableWindow(false);
                 if (i != 0) {
                     colorControl->EnableWindow(false);
@@ -247,7 +248,7 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
                 m_gameManager->GetPlayer(2).m_maxGruntz = 1;
                 m_gameManager->GetPlayer(3).m_maxGruntz = 1;
                 for (i = 1; i < PLAYER_SLOT_COUNT; i++) {
-                    SetPlayerTypeSelection(i, PLAYER_TYPE_COMPUTER_EASY);
+                    SetPlayerTypeSelection(i, IDX(MULTI_PLAYER_COMPUTER_EASY));
                     GetPlayerNameControl(i)->EnableWindow(true);
                     GetPlayerTypeControl(i)->EnableWindow(true);
                     GetPlayerColorControl(i)->EnableWindow(true);
@@ -275,10 +276,10 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
         }
         for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
             i32 selection = GetPlayerTypeControl(i)->GetCurSel();
-            if (selection != PLAYER_TYPE_NONE) {
+            if (selection != IDX(MULTI_PLAYER_SLOT_CLOSED)) {
                 m_gameManager->GetPlayer(i).m_active = true;
                 m_gameManager->GetPlayer(i).m_difficulty =
-                    static_cast<BattlezDifficulty>(selection - PLAYER_TYPE_COMPUTER_EASY);
+                    static_cast<BattlezDifficulty>(selection - IDX(MULTI_PLAYER_COMPUTER_EASY));
             } else {
                 m_gameManager->GetPlayer(i).m_active = false;
                 m_gameManager->GetPlayer(i).m_difficulty = BZDIFF_NORMAL;
@@ -510,7 +511,7 @@ void CBattlezDlg::UpdatePlayerSlotEnabled(i32 slot) {
         return;
     }
     GruntzPlayer* player = &m_gameManager->GetPlayer(slot);
-    if (typeControl->GetCurSel() != PLAYER_TYPE_NONE) {
+    if (typeControl->GetCurSel() != IDX(MULTI_PLAYER_SLOT_CLOSED)) {
         nameControl->EnableWindow(true);
         colorControl->EnableWindow(true);
         player->m_active = true;
