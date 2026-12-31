@@ -50,27 +50,26 @@ DATA(0x0022bf74)
 b32 g_clipRegionEnabled;
 
 DATA(0x001e96f0)
-static const double s_scrollRate = 0.025;
+static const double s_scrollPixelsPerMs = 0.025;
 DATA(0x001e96f8)
-static const double s_screenH = 480.0;
+static const double s_screenHeight = 480.0;
 
 DATA(0x001e9700)
 static const double s_msToSeconds = 0.001;
 DATA(0x001e9708)
-static const double s_stepScale = 1000.0;
+static const double s_msPerSecond = 1000.0;
 
 RVA(0x00038d20, 0x176)
-i32 CCreditsState::LoadGameAssetNamespaces(
+b32 CCreditsState::LoadGameAssetNamespaces(
     CGruntzMgr* gameManager,
     i32 levelIndex,
     i32 previousStateId
 ) {
-
     if (!CState::LoadGameAssetNamespaces(gameManager, levelIndex, previousStateId)) {
-        return 0;
+        return false;
     }
-    while (ShowCursor(false) >= 0)
-        ;
+    while (ShowCursor(false) >= 0) {
+    }
 
     m_flashColor = 0;
     m_flashTimer = 0;
@@ -78,14 +77,14 @@ i32 CCreditsState::LoadGameAssetNamespaces(
     m_fxEnabled = false;
     m_stateResources = m_resourceArchive->GetDirFromPath("STATEZ_CREDITZ");
     if (!m_stateResources) {
-        return 0;
+        return false;
     }
 
     CRezDir* soundResources = StateResources()->GetDir("SOUNDZ");
     if (!soundResources) {
-        return 0;
+        return false;
     }
-    m_world->SoundRegistry()->LoadFromTree(static_cast<CRezDir*>(soundResources), "CREDITZ", "_");
+    m_world->SoundRegistry()->LoadFromTree(soundResources, "CREDITZ", "_");
 
     CRezDir* midiResources = StateResources()->GetDirFromPath("MIDIZ");
     if (midiResources) {
@@ -111,14 +110,17 @@ i32 CCreditsState::LoadGameAssetNamespaces(
     }
 
     if (!m_world->GetDisplayBuffers()->HasOverlay()) {
-        if (!m_world->GetDisplayBuffers()->CreateOverlay(0, 0x30000)) {
-            return 0;
+        if (!m_world->GetDisplayBuffers()->CreateOverlay(
+                false,
+                IDX(RENDER_BUFFER_SYSTEM_MEMORY | RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW)
+            )) {
+            return false;
         }
     }
 
     SetupTitle();
     m_reserved20c = 2;
-    i32 result = FinishState();
+    b32 result = FinishState();
     m_musicStarted = false;
     return result;
 }
@@ -136,10 +138,8 @@ void CCreditsState::ReleaseResources() {
         m_world->GetAnimationRegistry()->RemoveWithPrefix("CREDITZ", "_");
     }
 
-    CMoviePlayer* vh = m_videoHandle;
-    if (vh) {
-
-        delete vh;
+    if (m_videoHandle) {
+        delete m_videoHandle;
         m_videoHandle = NULL;
     }
     CState::ReleaseResources();
@@ -149,76 +149,69 @@ RVA_COMPGEN(0x00038fc0, 0xa5, ??1CMoviePlayer@@QAE@XZ)
 RVA_COMPGEN(0x000390a0, 0x5d, ??1CFecFile@@QAE@XZ)
 
 RVA(0x00039120, 0x2c)
-i32 CCreditsState::EnterState(GameStateId previousState) {
-    if (ShowCursor(false) >= 0) {
-        do {
-        } while (ShowCursor(false) >= 0);
+b32 CCreditsState::EnterState(GameStateId previousState) {
+    while (ShowCursor(false) >= 0) {
     }
-    return InitAttractTitle() != 0;
+    return InitAttractTitle() != false;
 }
 
 RVA(0x00039160, 0x46)
-i32 CCreditsState::LeaveState(GameStateId nextState) {
+b32 CCreditsState::LeaveState(GameStateId nextState) {
     GetGameManager()->GetMidiManager()->EndCurrent();
     GetGameManager()->GetMidiManager()->ClearSequences();
     m_stateResources = ResourceArchive()->GetDirFromPath("STATEZ_ATTRACT");
     LoadAndPresentTitlePage("TITLE", 0, 0, 1, 0);
-    return 1;
+    return true;
 }
 
 RVA(0x000391d0, 0x17c)
-i32 CCreditsState::Render() {
-    IDirectDrawSurface* in =
+b32 CCreditsState::Render() {
+    IDirectDrawSurface* frontSurface =
         m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->GetDirectDrawSurface();
-    if (!in || in->IsLost()) {
+    if (frontSurface == NULL || frontSurface->IsLost() != DD_OK) {
         if (!RestoreGraphics()) {
-            GetGameManager()->ReportError(IDX(IDS_RESTORE_GAME), 0xfa0);
-            return 0;
+            GetGameManager()->ReportError(IDX(IDS_RESTORE_GAME), 4000);
+            return false;
         }
     }
 
     m_world->SoundRegistry()->TickVolumeRamps();
 
-    {
-        CInputDeviceGroup* devices = g_joystickDevices;
-        for (i32 i = 0; i < devices->m_count; i++) {
-            devices->m_items[i]->Poll();
-        }
+    CInputDeviceGroup* devices = g_joystickDevices;
+    i32 i;
+    for (i = 0; i < devices->m_count; i++) {
+        devices->m_items[i]->Poll();
     }
 
-    {
-        CInputDeviceGroup* devices = g_joystickDevices;
-        i32 n = devices->m_count;
-        for (i32 j = 0; j < n; j++) {
-            if (devices->m_items[j]->GetPressedButtons() & IDX(INPUT_BUTTON_MASK)) {
-
-                if (m_previousStateId == GAMESTATE_MENU) {
-                    PostMessageA(
-                        GetGameManager()->GetGameWindow()->GetHwnd(),
-                        WM_COMMAND,
-                        IDX(CMD_MAIN_MENU),
-                        0
-                    );
-                } else {
-                    PostMessageA(
-                        GetGameManager()->GetGameWindow()->GetHwnd(),
-                        WM_COMMAND,
-                        IDX(CMD_ATTRACT),
-                        0
-                    );
-                }
-                GetGameManager()->m_owner->SetRunning(false);
-                break;
+    i32 n = g_joystickDevices->GetCount();
+    for (i = 0; i < n; i++) {
+        if (g_joystickDevices->GetAt(i)->GetPressedButtons() & IDX(INPUT_BUTTON_MASK)) {
+            if (m_previousStateId == GAMESTATE_MENU) {
+                PostMessageA(
+                    GetGameManager()->GetGameWindow()->GetHwnd(),
+                    WM_COMMAND,
+                    IDX(CMD_MAIN_MENU),
+                    0
+                );
+            } else {
+                PostMessageA(
+                    GetGameManager()->GetGameWindow()->GetHwnd(),
+                    WM_COMMAND,
+                    IDX(CMD_ATTRACT),
+                    0
+                );
             }
+            GetGameManager()->m_owner->SetRunning(false);
+            break;
         }
     }
 
     StepVideo();
     DrawScrollingCredits();
 
-    CDisplayBuffers* drawPages = m_world->GetDisplayBuffers();
-    drawPages->GetFrontSurface()->GetSurface()->Flip(NULL);
-    drawPages->GetBackBuffer()->CopyFrom(drawPages->GetOverlayBuffer());
+    CDisplayBuffers* buffers = m_world->GetDisplayBuffers();
+    buffers->GetFrontSurface()->GetSurface()->Flip(NULL);
+    buffers->GetBackBuffer()->CopyFrom(buffers->GetOverlayBuffer());
 
     if (!m_musicStarted && GetGameManager()->IsMusicEnabled()) {
         GetGameManager()->GetMidiManager()->PlaySequence("CREDITZ", true);
@@ -232,38 +225,33 @@ i32 CCreditsState::Render() {
             LoadCreditzAssets();
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000393b0, 0x3a)
-i32 CCreditsState::RestoreGraphics() {
-
-    if (m_world->GetDisplayBuffers()->RestoreLostSurfaces() == 0) {
-        return 0;
+b32 CCreditsState::RestoreGraphics() {
+    if (!m_world->GetDisplayBuffers()->RestoreLostSurfaces()) {
+        return false;
     }
-    if (ShowCursor(false) >= 0) {
-        do {
-        } while (ShowCursor(false) >= 0);
+    while (ShowCursor(false) >= 0) {
     }
     InitAttractTitle();
-    return 1;
+    return true;
 }
 
 RVA(0x00039400, 0x2f)
-i32 CCreditsState::RestoreDisplay() {
-    if (IsActive() == 0) {
-        return 0;
+b32 CCreditsState::RestoreDisplay() {
+    if (!IsActive()) {
+        return false;
     }
-    if (ShowCursor(false) >= 0) {
-        do {
-        } while (ShowCursor(false) >= 0);
+    while (ShowCursor(false) >= 0) {
     }
     return InitAttractTitle();
 }
 
 RVA(0x00039440, 0x46)
-i32 CCreditsState::OnKeyDown(i32 code, i32 unused) {
-    if (code == VK_ESCAPE || code == VK_SPACE || code == VK_RETURN) {
+b32 CCreditsState::OnKeyDown(i32 virtualKey, i32 keyData) {
+    if (virtualKey == VK_ESCAPE || virtualKey == VK_SPACE || virtualKey == VK_RETURN) {
         if (m_previousStateId == GAMESTATE_MENU) {
             PostMessageA(
                 GetGameManager()->GetGameWindow()->GetHwnd(),
@@ -280,16 +268,16 @@ i32 CCreditsState::OnKeyDown(i32 code, i32 unused) {
             );
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000394b0, 0x86)
-i32 CCreditsState::OnLButtonDown(i32 unused, i32 x, i32 y) {
-    POINT pt = {x, y};
-    RECT rc = {0, 0, 0x64, 0x64};
-    if (PtInRect(&rc, pt)) {
+b32 CCreditsState::OnLButtonDown(i32 keyFlags, i32 x, i32 y) {
+    POINT point = {x, y};
+    RECT danceCorner = {0, 0, 100, 100};
+    if (PtInRect(&danceCorner, point)) {
         LoadCreditzAssets();
-        return 1;
+        return true;
     }
     if (m_previousStateId == GAMESTATE_MENU) {
         PostMessageA(
@@ -301,50 +289,50 @@ i32 CCreditsState::OnLButtonDown(i32 unused, i32 x, i32 y) {
     } else {
         PostMessageA(GetGameManager()->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_ATTRACT), 0);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00039570, 0x122)
-i32 CCreditsState::InitAttractTitle() {
+b32 CCreditsState::InitAttractTitle() {
     if (m_videoPlaying != false) {
-        (static_cast<CDisplayBuffers*>(m_world->GetDisplayBuffers()))->CopyFrontToBackBuffers();
-        (static_cast<CDisplayBuffers*>(m_world->GetDisplayBuffers()))->CopyBackToOverlay();
-        (static_cast<CDisplayBuffers*>(m_world->GetDisplayBuffers()))->ClearAllPages(0);
+        m_world->GetDisplayBuffers()->CopyFrontToBackBuffers();
+        m_world->GetDisplayBuffers()->CopyBackToOverlay();
+        m_world->GetDisplayBuffers()->ClearAllPages(0);
         m_world->GetDisplayBuffers()->GetOverlayBuffer()->GetSurface()->Fill(0);
-        return 1;
+        return true;
     }
-    char stateName[0x20];
-    char titleName[0x20];
-    i32 idx = g_gameReg->m_numRuns % g_attractStateCount + 1;
-    sprintf(stateName, "STATEZ_ATTRACT");
-    sprintf(titleName, "TITLE%d", idx);
-    CRezDir* saved = m_stateResources;
-    CRezDir* state = m_resourceArchive->GetDirFromPath(stateName);
-    m_stateResources = state;
-    if (state == NULL) {
-        return 0;
+    char attractPath[32];
+    char titleName[32];
+    i32 titleNumber = g_gameReg->m_numRuns % g_attractStateCount + 1;
+    sprintf(attractPath, "STATEZ_ATTRACT");
+    sprintf(titleName, "TITLE%d", titleNumber);
+    CRezDir* creditsResources = m_stateResources;
+    CRezDir* attractResources = m_resourceArchive->GetDirFromPath(attractPath);
+    m_stateResources = attractResources;
+    if (attractResources == NULL) {
+        return false;
     }
-    i32 faded = LoadTitlePage(titleName, 0, 0, 1, 0, false);
-    if (faded == 0) {
-        m_stateResources = saved;
-        return 0;
+    b32 loaded = LoadTitlePage(titleName, 0, 0, 1, 0, false);
+    if (!loaded) {
+        m_stateResources = creditsResources;
+        return false;
     }
-    m_stateResources = saved;
-    CDDSurface* tgt = m_world->GetDisplayBuffers()->GetBackBuffer()->GetSurface();
-    tgt->ShadeRect(g_buteMgr.GetInt("Menu", "BrightnessPercent", 0x32), NULL);
-    (static_cast<CDisplayBuffers*>(m_world->GetDisplayBuffers()))->CopyBackToOverlay();
-    FadeSineToBuffer(0x50, 0x3e8, 0, true);
-    return 1;
+    m_stateResources = creditsResources;
+    CDDSurface* surface = m_world->GetDisplayBuffers()->GetBackBuffer()->GetSurface();
+    surface->ShadeRect(g_buteMgr.GetInt("Menu", "BrightnessPercent", 50), NULL);
+    m_world->GetDisplayBuffers()->CopyBackToOverlay();
+    FadeSineToBuffer(80, 1000, 0, true);
+    return true;
 }
 
 // @early-stop
 RVA(0x000396f0, 0x2b8)
-i32 CCreditsState::DrawScrollingCredits() {
+b32 CCreditsState::DrawScrollingCredits() {
     if (m_world == NULL) {
-        return 0;
+        return false;
     }
 
-    CDDSurface* prov = m_world->GetDisplayBuffers()->GetBackBuffer()->GetSurface();
+    CDDSurface* surface = m_world->GetDisplayBuffers()->GetBackBuffer()->GetSurface();
 
     CountDown(m_scrollReseedTimer, g_frameDelta);
     if (m_fxEnabled != false) {
@@ -361,13 +349,13 @@ i32 CCreditsState::DrawScrollingCredits() {
     if (m_drawRect.bottom < 0) {
         m_scrollAccum = 0.0;
         m_drawRect = m_scrollRect;
-        m_scrollReseedTimer = static_cast<i32>((s_screenH / s_scrollRate));
+        m_scrollReseedTimer = static_cast<i32>(s_screenHeight / s_scrollPixelsPerMs);
     }
 
     HDC hdc = NULL;
-    prov->GetDirectDrawSurface()->GetDC(&hdc);
+    surface->GetDirectDrawSurface()->GetDC(&hdc);
     if (hdc != NULL) {
-        i32 oldBk = SetBkMode(hdc, TRANSPARENT);
+        i32 oldBkMode = SetBkMode(hdc, TRANSPARENT);
         if (g_clipRegionEnabled != false) {
             SelectClipRgn(hdc, m_clipRegion);
         }
@@ -375,90 +363,89 @@ i32 CCreditsState::DrawScrollingCredits() {
         DrawTextA(hdc, m_caption, -1, &m_drawRect, DT_WORDBREAK | DT_EXPANDTABS);
         SetTextColor(hdc, oldColor);
         if (m_fxEnabled != false && m_fadeCountdown != 0) {
-            CString s("Now is the time at Monolith when we dance");
-            RECT r = {0, 0, SCREEN_W_PX, SCREEN_H_PX};
-            COLORREF oldColor2 = SetTextColor(hdc, RGB(255, 255, 255));
+            CString danceText("Now is the time at Monolith when we dance");
+            RECT screenRect = {0, 0, SCREEN_W_PX, SCREEN_H_PX};
+            COLORREF creditsColor = SetTextColor(hdc, RGB(255, 255, 255));
             DrawTextA(
                 hdc,
-                s,
+                danceText,
                 -1,
-                &r,
+                &screenRect,
                 DT_CENTER | DT_VCENTER | DT_WORDBREAK | DT_SINGLELINE | DT_EXPANDTABS
             );
-            SetTextColor(hdc, oldColor2);
+            SetTextColor(hdc, creditsColor);
         }
         if (g_clipRegionEnabled != false) {
             SelectClipRgn(hdc, NULL);
         }
-        SetBkMode(hdc, oldBk);
-        prov->GetDirectDrawSurface()->ReleaseDC(hdc);
+        SetBkMode(hdc, oldBkMode);
+        surface->GetDirectDrawSurface()->ReleaseDC(hdc);
     }
-    return 1;
+    return true;
 }
 
 // @early-stop
 RVA(0x00039a60, 0x179)
-i32 CCreditsState::SetupTitle() {
-
-    CRezItm* sect = StateResources()->GetRez("CREDITZ", REZ_TAG_TXT);
-    if (sect) {
-        u8* src = sect->Load();
-        if (!src) {
-            return 0;
+b32 CCreditsState::SetupTitle() {
+    CRezItm* creditsText = StateResources()->GetRez("CREDITZ", REZ_TAG_TXT);
+    if (creditsText) {
+        u8* data = creditsText->Load();
+        if (!data) {
+            return false;
         }
-        i32 len = sect->GetSize();
-        char* buf = new char[len + 1];
-        if (!buf) {
-            return 0;
+        i32 length = creditsText->GetSize();
+        char* text = new char[length + 1];
+        if (!text) {
+            return false;
         }
-        memcpy(buf, src, len);
-        buf[len] = 0;
-        m_caption = buf;
-        sect->UnLoad();
-        delete[] buf;
+        memcpy(text, data, length);
+        text[length] = '\0';
+        m_caption = text;
+        creditsText->UnLoad();
+        delete[] text;
     }
-    m_clipRegion.CreateRectRgn(0x32, 0, 0x24e, SCREEN_H_PX);
-    CDDSurface* prov = m_world->GetDisplayBuffers()->GetBackBuffer()->GetSurface();
+    m_clipRegion.CreateRectRgn(50, 0, 590, SCREEN_H_PX);
+    CDDSurface* surface = m_world->GetDisplayBuffers()->GetBackBuffer()->GetSurface();
     HDC hdc = NULL;
-    prov->GetDirectDrawSurface()->GetDC(&hdc);
+    surface->GetDirectDrawSurface()->GetDC(&hdc);
     if (hdc) {
-        i32 h =
+        i32 textHeight =
             DrawTextA(hdc, m_caption, -1, &m_drawRect, DT_WORDBREAK | DT_EXPANDTABS | DT_CALCRECT);
-        m_scrollRect.SetRect(0x32, SCREEN_H_PX, 0x24e, h + SCREEN_H_PX);
-        prov->GetDirectDrawSurface()->ReleaseDC(hdc);
+        m_scrollRect.SetRect(50, SCREEN_H_PX, 590, textHeight + SCREEN_H_PX);
+        surface->GetDirectDrawSurface()->ReleaseDC(hdc);
     }
     m_scrollAccum = 0.0;
-    m_scrollReseedTimer = static_cast<i32>((s_screenH / s_scrollRate));
-    m_scrollStep =
-        (s_screenH * s_stepScale) / static_cast<double>(static_cast<unsigned>(m_scrollReseedTimer));
-    return 1;
+    m_scrollReseedTimer = static_cast<i32>(s_screenHeight / s_scrollPixelsPerMs);
+    m_scrollStep = (s_screenHeight * s_msPerSecond)
+                   / static_cast<double>(static_cast<unsigned>(m_scrollReseedTimer));
+    return true;
 }
 
 RVA(0x00039c40, 0x10)
-i32 CCreditsState::FinishState() {
+b32 CCreditsState::FinishState() {
     m_videoPlaying = false;
-    return 1;
+    return true;
 }
 
 RVA(0x00039c60, 0x7a)
-i32 CCreditsState::StepVideo() {
+b32 CCreditsState::StepVideo() {
     if (!m_videoPlaying) {
-        return 1;
+        return true;
     }
-    i32 ret = 0;
+    b32 finished = false;
     if (m_videoHandle) {
-        CDisplayBuffers* v = m_world->GetDisplayBuffers();
-        CRenderBuffer* dst = v->GetOverlayBuffer();
-        CRenderBuffer* src = v->GetBackBuffer();
-        if (!m_videoHandle->Advance(dst->GetSurface()->GetDirectDrawSurface(), -1)) {
+        CDisplayBuffers* buffers = m_world->GetDisplayBuffers();
+        CRenderBuffer* overlay = buffers->GetOverlayBuffer();
+        CRenderBuffer* back = buffers->GetBackBuffer();
+        if (!m_videoHandle->Advance(overlay->GetSurface()->GetDirectDrawSurface(), -1)) {
             m_videoHandle->CloseSmacker();
-            ret = FinishState();
+            finished = FinishState();
         }
-        if (dst && src) {
-            COPY_RENDER_BUFFER(src, dst);
+        if (overlay && back) {
+            COPY_RENDER_BUFFER(back, overlay);
         }
     }
-    return ret;
+    return finished;
 }
 
 RVA(0x00039d00, 0x8c)
@@ -469,7 +456,7 @@ i32 CCreditsState::FlashColor() {
             i32 r = GetRandom(255);
             i32 g = GetRandom(255);
             i32 b = GetRandom(255);
-            m_flashTimer = 0x12c;
+            m_flashTimer = 300;
             color = RGB(r, g, b);
             m_flashColor = color;
         } else {
@@ -481,13 +468,12 @@ i32 CCreditsState::FlashColor() {
 
 RVA(0x00039dc0, 0x10b)
 void CCreditsState::LoadCreditzAssets() {
-    b32 rising = (m_fxEnabled == false);
-    m_fxEnabled = rising;
-    if (rising) {
+    m_fxEnabled = !m_fxEnabled;
+    if (m_fxEnabled) {
         m_flashTimer = 0;
         m_fadeCountdown = 3000;
         MidiSequence* creditsSequence = m_mgr->GetMidiManager()->FindSequence("CREDITZ");
-        if (creditsSequence != NULL && creditsSequence->IsPlaying() != 0) {
+        if (creditsSequence != NULL && creditsSequence->IsPlaying()) {
             creditsSequence->Pause();
         }
         MidiSequence* monolithSequence = m_mgr->GetMidiManager()->FindSequence("MONOLITH");
@@ -500,13 +486,13 @@ void CCreditsState::LoadCreditzAssets() {
         MidiSequence* currentSequence = m_mgr->GetMidiManager()->m_currentSequence;
         MidiSequence* monolithSequence = g_gameReg->GetMidiManager()->FindSequence("MONOLITH");
         if (currentSequence == monolithSequence && monolithSequence != NULL
-            && monolithSequence->IsPlaying() != 0) {
+            && monolithSequence->IsPlaying()) {
             monolithSequence->End();
         }
         MidiSequence* creditsSequence = m_mgr->GetMidiManager()->FindSequence("CREDITZ");
         if (creditsSequence != NULL && currentSequence != creditsSequence) {
             m_mgr->GetMidiManager()->m_currentSequence = creditsSequence;
-            if (creditsSequence->IsPlaying() == 0) {
+            if (!creditsSequence->IsPlaying()) {
                 creditsSequence->Resume(0);
             }
         }
