@@ -29,8 +29,9 @@ public:
     virtual b32 OnKeyDown(i32 virtualKey, i32 keyData) OVERRIDE;
     virtual b32 OnLButtonDown(i32 keyFlags, i32 x, i32 y) OVERRIDE;
 
-    // @identity-TODO: unaccessed tail retained for TransitionState's CHelpState allocation.
-    char m_pad1b4[0x1b8 - 0x1b4];
+    // @identity-TODO: no member accesses this word; the size of TransitionState's
+    // allocation shows it.
+    i32 m_reserved1b4;
 };
 
 #endif // GRUNTZ_HELPSTATE_H

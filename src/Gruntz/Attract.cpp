@@ -29,7 +29,6 @@
 #include <Gruntz/SoundCueRegistry.h>
 #include <Gruntz/String.h>
 #include <Io/FileMem.h>
-#include <RectMacros.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>
 #include <Wap32/EngStr.h>
@@ -39,7 +38,7 @@
 #include <string.h>
 
 DATA(0x0024e360)
-b32 g_skipNextScreenShade = false;
+static b32 g_skipNextScreenShade = false;
 
 DATA(0x0024e35c)
 b32 g_skipNextRestoreMessage;

@@ -102,7 +102,7 @@ b32 CHelpState::Render() {
 
 RVA(0x00095320, 0x56)
 b32 CHelpState::RestoreGraphics() {
-    if (m_world->GetDisplayBuffers()->RestoreLostSurfaces() == 0) {
+    if (!m_world->GetDisplayBuffers()->RestoreLostSurfaces()) {
         return false;
     }
     while (ShowCursor(false) >= 0) {

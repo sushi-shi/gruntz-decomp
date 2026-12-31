@@ -135,7 +135,7 @@ b32 CSplashState::Render() {
 
 RVA(0x000f9a80, 0x44)
 b32 CSplashState::RestoreGraphics() {
-    if (m_world->GetDisplayBuffers()->RestoreLostSurfaces() == 0) {
+    if (!m_world->GetDisplayBuffers()->RestoreLostSurfaces()) {
         return false;
     }
     while (ShowCursor(false) >= 0) {

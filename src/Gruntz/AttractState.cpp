@@ -169,7 +169,7 @@ b32 CAttract::Render() {
 
 RVA(0x00014520, 0xc3)
 b32 CAttract::RestoreGraphics() {
-    if (World()->GetDisplayBuffers()->RestoreLostSurfaces() == 0) {
+    if (!World()->GetDisplayBuffers()->RestoreLostSurfaces()) {
         return false;
     }
 

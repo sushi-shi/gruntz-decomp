@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <Gruntz/CreditsState.h>
+#include <Gruntz/GameMode.h>
 
 #include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/DDrawSubMgrPages.h>
@@ -19,7 +19,6 @@
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/Fader.h>
 #include <Gruntz/FrameCountdown.h>
-#include <Gruntz/GameMode.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -47,7 +46,7 @@
 #include <string.h>
 
 DATA(0x0022bf74)
-b32 g_clipRegionEnabled;
+static b32 g_clipRegionEnabled;
 
 DATA(0x001e96f0)
 static const double s_scrollPixelsPerMs = 0.025;
