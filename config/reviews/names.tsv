@@ -1806,8 +1806,8 @@ macro:BIT	macro	BIT	include/Enums.h	0	ours			b6a495f506f5	pending
 macro:GZ_ENUM_BEGIN	macro	GZ_ENUM_BEGIN	include/Enums.h	115	ours			b6a495f506f5	pending	
 macro:GZ_ENUM_BEGIN_SPLIT	macro	GZ_ENUM_BEGIN_SPLIT	include/Enums.h	8	ours			b6a495f506f5	pending	
 macro:GZ_ENUM_BITFIELD	macro	GZ_ENUM_BITFIELD	include/Enums.h	0	ours			b6a495f506f5	pending	
-macro:GZ_ENUM_CONST_BEGIN	macro	GZ_ENUM_CONST_BEGIN	include/Enums.h	82	ours			b6a495f506f5	pending	
-macro:GZ_ENUM_CONST_END	macro	GZ_ENUM_CONST_END	include/Enums.h	82	ours			b6a495f506f5	pending	
+macro:GZ_ENUM_CONST_BEGIN	macro	GZ_ENUM_CONST_BEGIN	include/Enums.h	83	ours			b6a495f506f5	pending	
+macro:GZ_ENUM_CONST_END	macro	GZ_ENUM_CONST_END	include/Enums.h	83	ours			b6a495f506f5	pending	
 macro:GZ_ENUM_END	macro	GZ_ENUM_END	include/Enums.h	115	ours			b6a495f506f5	pending	
 macro:GZ_ENUM_END_SPLIT	macro	GZ_ENUM_END_SPLIT	include/Enums.h	8	ours			b6a495f506f5	pending	
 macro:GZ_ENUM_FLAGS_BEGIN	macro	GZ_ENUM_FLAGS_BEGIN	include/Enums.h	27	ours			b6a495f506f5	pending	
@@ -1821,7 +1821,7 @@ macro:GZ_ENUM_STEPPED	macro	GZ_ENUM_STEPPED	include/Enums.h	2	ours			b6a495f506f
 macro:GZ_ENUM_STORAGE	macro	GZ_ENUM_STORAGE	include/Enums.h	36	ours			b6a495f506f5	pending	
 macro:GZ_STRICT_ENUMS	macro	GZ_STRICT_ENUMS	include/Enums.h	3	ours			b6a495f506f5	pending	
 macro:HAS	macro	HAS	include/Enums.h	140	ours			b6a495f506f5	pending	
-macro:IDX	macro	IDX	include/Enums.h	1446	ours			b6a495f506f5	pending	
+macro:IDX	macro	IDX	include/Enums.h	1503	ours			b6a495f506f5	pending	
 file:Font.h	file	Font.h	include/Font/Font.h	4	ours			f082d3d92718	pending	
 class:Font	class	Font	include/Font/Font.h	21	asset-key	"Font"		c8554ea0a006	pending	
 class:FontRenderer	class	FontRenderer	include/Font/Font.h	13	ours			0e879ccbb4b8	pending	
@@ -2208,222 +2208,220 @@ enumerator:BattleStatRow::BATTLEROW_KILLZ	enumerator	BattleStatRow::BATTLEROW_KI
 enumerator:BattleStatRow::BATTLEROW_POWERUPZ	enumerator	BattleStatRow::BATTLEROW_POWERUPZ	include/Gruntz/BattleStatRow.h	1	ours			0e58297a780f	pending	
 enumerator:BattleStatRow::BATTLEROW_TOOLZ	enumerator	BattleStatRow::BATTLEROW_TOOLZ	include/Gruntz/BattleStatRow.h	1	ours			0e58297a780f	pending	
 enumerator:BattleStatRow::BATTLEROW_TOYZ	enumerator	BattleStatRow::BATTLEROW_TOYZ	include/Gruntz/BattleStatRow.h	1	ours			0e58297a780f	pending	
-file:BattlezDifficulty.h	file	BattlezDifficulty.h	include/Gruntz/BattlezDifficulty.h	124	ours			07ceb84bd5b4	pending	
-enum:BattlezDifficulty	enum	BattlezDifficulty	include/Gruntz/BattlezDifficulty.h	13	ours			2e2fd40d2f33	pending	
-enumerator:BattlezDifficulty::BZDIFF_EASY	enumerator	BattlezDifficulty::BZDIFF_EASY	include/Gruntz/BattlezDifficulty.h	11	ours			e531bc1a2f4c	pending	
-enumerator:BattlezDifficulty::BZDIFF_HARD	enumerator	BattlezDifficulty::BZDIFF_HARD	include/Gruntz/BattlezDifficulty.h	1	ours			e531bc1a2f4c	pending	
-enumerator:BattlezDifficulty::BZDIFF_NORMAL	enumerator	BattlezDifficulty::BZDIFF_NORMAL	include/Gruntz/BattlezDifficulty.h	5	ours			e531bc1a2f4c	pending	
-file:BattlezGruntInline.h	file	BattlezGruntInline.h	include/Gruntz/BattlezGruntInline.h	2	ours			9f43cec2f13b	pending	
-function:BattlezActDiffersFromIGLPJCR	function	BattlezActDiffersFromIGLPJCR	include/Gruntz/BattlezGruntInline.h	5	ours			feaf9cd407f8	pending	
-function:ExcludeBattlezSpecialAct	function	ExcludeBattlezSpecialAct	include/Gruntz/BattlezGruntInline.h	6	ours			feaf9cd407f8	pending	
-function:UpdateBattlezSpecialEligibility	function	UpdateBattlezSpecialEligibility	include/Gruntz/BattlezGruntInline.h	1	ours			feaf9cd407f8	pending	
-file:BattlezIntervalMs.h	file	BattlezIntervalMs.h	include/Gruntz/BattlezIntervalMs.h	1	ours			8ecbded29e3b	pending	
-enumerator:BLOCKED_VOICE_INTERVAL_MS	enumerator	BLOCKED_VOICE_INTERVAL_MS	include/Gruntz/BattlezIntervalMs.h	1	ours			a7bdf9a58045	pending	
-file:BattlezMapConfig.h	file	BattlezMapConfig.h	include/Gruntz/BattlezMapConfig.h	123	ours			79bd284693ed	pending	
-class:CBattlezAiController	class	CBattlezAiController	include/Gruntz/BattlezMapConfig.h	61	ours			7515477cdf25	pending	
-field:CBattlezAiController::m_active	field	CBattlezAiController::m_active	include/Gruntz/BattlezMapConfig.h	9	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_assignedTargetMaxDistance	field	CBattlezAiController::m_assignedTargetMaxDistance	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_attackWaypoints	field	CBattlezAiController::m_attackWaypoints	include/Gruntz/BattlezMapConfig.h	8	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_babyWalkerzPct	field	CBattlezAiController::m_babyWalkerzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_baseTile	field	CBattlezAiController::m_baseTile	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_beachBallzPct	field	CBattlezAiController::m_beachBallzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_bigWheelzPct	field	CBattlezAiController::m_bigWheelzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_blackBrickPct	field	CBattlezAiController::m_blackBrickPct	include/Gruntz/BattlezMapConfig.h	2	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_blueBrickPct	field	CBattlezAiController::m_blueBrickPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_bombzPct	field	CBattlezAiController::m_bombzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_boomerangzPct	field	CBattlezAiController::m_boomerangzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_brickzChance	field	CBattlezAiController::m_brickzChance	include/Gruntz/BattlezMapConfig.h	5	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_brickzPct	field	CBattlezAiController::m_brickzPct	include/Gruntz/BattlezMapConfig.h	2	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_claimTimer	field	CBattlezAiController::m_claimTimer	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_clubzPct	field	CBattlezAiController::m_clubzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_defenderChance	field	CBattlezAiController::m_defenderChance	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_defenderSearchRadiusX	field	CBattlezAiController::m_defenderSearchRadiusX	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_defenderSearchRadiusY	field	CBattlezAiController::m_defenderSearchRadiusY	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_defenderTargetMaxDistance	field	CBattlezAiController::m_defenderTargetMaxDistance	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_game	field	CBattlezAiController::m_game	include/Gruntz/BattlezMapConfig.h	23	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_gauntletzChance	field	CBattlezAiController::m_gauntletzChance	include/Gruntz/BattlezMapConfig.h	5	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_gauntletzPct	field	CBattlezAiController::m_gauntletzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_glovezPct	field	CBattlezAiController::m_glovezPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_goKartzPct	field	CBattlezAiController::m_goKartzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_goldBrickPct	field	CBattlezAiController::m_goldBrickPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_gooPuddleSearchDelay	field	CBattlezAiController::m_gooPuddleSearchDelay	include/Gruntz/BattlezMapConfig.h	6	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_gooberzChance	field	CBattlezAiController::m_gooberzChance	include/Gruntz/BattlezMapConfig.h	5	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_gooberzPct	field	CBattlezAiController::m_gooberzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_gravityBootzPct	field	CBattlezAiController::m_gravityBootzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_gruntCreationTime	field	CBattlezAiController::m_gruntCreationTime	include/Gruntz/BattlezMapConfig.h	13	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_gruntRatio	field	CBattlezAiController::m_gruntRatio	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_gunHatzPct	field	CBattlezAiController::m_gunHatzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_idleAttackWaypointDelay	field	CBattlezAiController::m_idleAttackWaypointDelay	include/Gruntz/BattlezMapConfig.h	6	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_idleBurnRandX	field	CBattlezAiController::m_idleBurnRandX	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_idleBurnRandY	field	CBattlezAiController::m_idleBurnRandY	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_idleRerouteDelay	field	CBattlezAiController::m_idleRerouteDelay	include/Gruntz/BattlezMapConfig.h	6	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_idleRouteLimitX	field	CBattlezAiController::m_idleRouteLimitX	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_idleRouteLimitY	field	CBattlezAiController::m_idleRouteLimitY	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_inactiveTargetRerouteDelay	field	CBattlezAiController::m_inactiveTargetRerouteDelay	include/Gruntz/BattlezMapConfig.h	6	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_jackInTheBoxzPct	field	CBattlezAiController::m_jackInTheBoxzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_jumpRopezPct	field	CBattlezAiController::m_jumpRopezPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_moveBudget	field	CBattlezAiController::m_moveBudget	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_nearbyRouteSearchDelay	field	CBattlezAiController::m_nearbyRouteSearchDelay	include/Gruntz/BattlezMapConfig.h	6	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_nerfGunzPct	field	CBattlezAiController::m_nerfGunzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_play	field	CBattlezAiController::m_play	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_playerIndex	field	CBattlezAiController::m_playerIndex	include/Gruntz/BattlezMapConfig.h	47	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_pogoStickzPct	field	CBattlezAiController::m_pogoStickzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_redBrickPct	field	CBattlezAiController::m_redBrickPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_repickLastFire	field	CBattlezAiController::m_repickLastFire	include/Gruntz/BattlezMapConfig.h	8	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_repickTimer	field	CBattlezAiController::m_repickTimer	include/Gruntz/BattlezMapConfig.h	9	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_reserveBudget	field	CBattlezAiController::m_reserveBudget	include/Gruntz/BattlezMapConfig.h	8	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_reserved01c	field	CBattlezAiController::m_reserved01c	include/Gruntz/BattlezMapConfig.h	5	ours		address-name	2e4825d2aa72	pending	
-field:CBattlezAiController::m_reserved020	field	CBattlezAiController::m_reserved020	include/Gruntz/BattlezMapConfig.h	5	ours		address-name	2e4825d2aa72	pending	
-field:CBattlezAiController::m_reserved024	field	CBattlezAiController::m_reserved024	include/Gruntz/BattlezMapConfig.h	5	ours		address-name	2e4825d2aa72	pending	
-field:CBattlezAiController::m_reserved028	field	CBattlezAiController::m_reserved028	include/Gruntz/BattlezMapConfig.h	5	ours		address-name	2e4825d2aa72	pending	
-field:CBattlezAiController::m_reserved02c	field	CBattlezAiController::m_reserved02c	include/Gruntz/BattlezMapConfig.h	5	ours		address-name	2e4825d2aa72	pending	
-field:CBattlezAiController::m_reserved034	field	CBattlezAiController::m_reserved034	include/Gruntz/BattlezMapConfig.h	4	ours		address-name	2e4825d2aa72	pending	
-field:CBattlezAiController::m_reserved038	field	CBattlezAiController::m_reserved038	include/Gruntz/BattlezMapConfig.h	4	ours		address-name	2e4825d2aa72	pending	
-field:CBattlezAiController::m_reserved03c	field	CBattlezAiController::m_reserved03c	include/Gruntz/BattlezMapConfig.h	4	ours		address-name	2e4825d2aa72	pending	
-field:CBattlezAiController::m_reserved040	field	CBattlezAiController::m_reserved040	include/Gruntz/BattlezMapConfig.h	4	ours		address-name	2e4825d2aa72	pending	
-field:CBattlezAiController::m_reserved044	field	CBattlezAiController::m_reserved044	include/Gruntz/BattlezMapConfig.h	4	ours		address-name	2e4825d2aa72	pending	
-field:CBattlezAiController::m_reserved088	field	CBattlezAiController::m_reserved088	include/Gruntz/BattlezMapConfig.h	5	ours		address-name	2e4825d2aa72	pending	
-field:CBattlezAiController::m_reserved09c	field	CBattlezAiController::m_reserved09c	include/Gruntz/BattlezMapConfig.h	5	ours		address-name	2e4825d2aa72	pending	
-field:CBattlezAiController::m_reserved0a8	field	CBattlezAiController::m_reserved0a8	include/Gruntz/BattlezMapConfig.h	5	ours		address-name	2e4825d2aa72	pending	
-field:CBattlezAiController::m_reserved0d8	field	CBattlezAiController::m_reserved0d8	include/Gruntz/BattlezMapConfig.h	4	ours		address-name	2e4825d2aa72	pending	
-field:CBattlezAiController::m_reserved104	field	CBattlezAiController::m_reserved104	include/Gruntz/BattlezMapConfig.h	6	ours		address-name	2e4825d2aa72	pending	
-field:CBattlezAiController::m_reserved118	field	CBattlezAiController::m_reserved118	include/Gruntz/BattlezMapConfig.h	6	ours		address-name	2e4825d2aa72	pending	
-field:CBattlezAiController::m_reserved12c	field	CBattlezAiController::m_reserved12c	include/Gruntz/BattlezMapConfig.h	4	ours		address-name	2e4825d2aa72	pending	
-field:CBattlezAiController::m_reserved13c	field	CBattlezAiController::m_reserved13c	include/Gruntz/BattlezMapConfig.h	6	ours		address-name	2e4825d2aa72	pending	
-field:CBattlezAiController::m_reserved144	field	CBattlezAiController::m_reserved144	include/Gruntz/BattlezMapConfig.h	5	ours		address-name	2e4825d2aa72	pending	
-field:CBattlezAiController::m_reserved14c	field	CBattlezAiController::m_reserved14c	include/Gruntz/BattlezMapConfig.h	5	ours		address-name	2e4825d2aa72	pending	
-field:CBattlezAiController::m_resourceCreationTime	field	CBattlezAiController::m_resourceCreationTime	include/Gruntz/BattlezMapConfig.h	12	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_rockzPct	field	CBattlezAiController::m_rockzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_roundRobinTick	field	CBattlezAiController::m_roundRobinTick	include/Gruntz/BattlezMapConfig.h	8	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_routeTiming	field	CBattlezAiController::m_routeTiming	include/Gruntz/BattlezMapConfig.h	9	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_scrollzPct	field	CBattlezAiController::m_scrollzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_shieldzPct	field	CBattlezAiController::m_shieldzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_shovelzChance	field	CBattlezAiController::m_shovelzChance	include/Gruntz/BattlezMapConfig.h	5	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_shovelzPct	field	CBattlezAiController::m_shovelzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_spawnLastFire	field	CBattlezAiController::m_spawnLastFire	include/Gruntz/BattlezMapConfig.h	9	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_spawnTiles	field	CBattlezAiController::m_spawnTiles	include/Gruntz/BattlezMapConfig.h	14	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_spawnTimer	field	CBattlezAiController::m_spawnTimer	include/Gruntz/BattlezMapConfig.h	10	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_springzPct	field	CBattlezAiController::m_springzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_spyzChance	field	CBattlezAiController::m_spyzChance	include/Gruntz/BattlezMapConfig.h	5	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_spyzPct	field	CBattlezAiController::m_spyzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_squeakToyzPct	field	CBattlezAiController::m_squeakToyzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_swordzPct	field	CBattlezAiController::m_swordzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_tileGrid	field	CBattlezAiController::m_tileGrid	include/Gruntz/BattlezMapConfig.h	112	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_tileTriggers	field	CBattlezAiController::m_tileTriggers	include/Gruntz/BattlezMapConfig.h	10	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_timeBombzPct	field	CBattlezAiController::m_timeBombzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_toobzPct	field	CBattlezAiController::m_toobzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_toolBrickzPct	field	CBattlezAiController::m_toolBrickzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_toolzPct	field	CBattlezAiController::m_toolzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_toyzPct	field	CBattlezAiController::m_toyzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_triggerMgr	field	CBattlezAiController::m_triggerMgr	include/Gruntz/BattlezMapConfig.h	46	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_wandzPct	field	CBattlezAiController::m_wandzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_welderzPct	field	CBattlezAiController::m_welderzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_wingzPct	field	CBattlezAiController::m_wingzPct	include/Gruntz/BattlezMapConfig.h	2	ours			a41c4f1036c7	pending	
-field:CBattlezAiController::m_yoyozPct	field	CBattlezAiController::m_yoyozPct	include/Gruntz/BattlezMapConfig.h	2	ours			a41c4f1036c7	pending	
-global:g_battlezClaimSearchActive	global	g_battlezClaimSearchActive	include/Gruntz/BattlezMapConfig.h	4	ours			7515a20cd4b5	pending	
-global:g_battlezClaimTargetCol	global	g_battlezClaimTargetCol	include/Gruntz/BattlezMapConfig.h	2	ours			7515a20cd4b5	pending	
-global:g_battlezClaimTargetRow	global	g_battlezClaimTargetRow	include/Gruntz/BattlezMapConfig.h	2	ours			7515a20cd4b5	pending	
-global:g_battlezRouteBlockedMask	global	g_battlezRouteBlockedMask	include/Gruntz/BattlezMapConfig.h	6	ours			7515a20cd4b5	pending	
-global:g_battlezWandUseChanceDenominator	global	g_battlezWandUseChanceDenominator	include/Gruntz/BattlezMapConfig.h	4	ours			7515a20cd4b5	pending	
-method:CBattlezAiController::AcceptAlways	method	CBattlezAiController::AcceptAlways	include/Gruntz/BattlezMapConfig.h	2	ours			dd2150319794	pending	
-method:CBattlezAiController::AdvanceToEnemyBase	method	CBattlezAiController::AdvanceToEnemyBase	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-method:CBattlezAiController::CanIssueAiOrders	method	CBattlezAiController::CanIssueAiOrders	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-method:CBattlezAiController::CheckQueuedSpawnTile	method	CBattlezAiController::CheckQueuedSpawnTile	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-method:CBattlezAiController::ChooseIdleBehavior	method	CBattlezAiController::ChooseIdleBehavior	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-method:CBattlezAiController::ClaimCellFromRow	method	CBattlezAiController::ClaimCellFromRow	include/Gruntz/BattlezMapConfig.h	4	ours			dd2150319794	pending	
-method:CBattlezAiController::ClaimTilesAround	method	CBattlezAiController::ClaimTilesAround	include/Gruntz/BattlezMapConfig.h	9	ours			dd2150319794	pending	
-method:CBattlezAiController::Deactivate	method	CBattlezAiController::Deactivate	include/Gruntz/BattlezMapConfig.h	5	ours			dd2150319794	pending	
-method:CBattlezAiController::Deserialize	method	CBattlezAiController::Deserialize	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-method:CBattlezAiController::EnterDefenderMode	method	CBattlezAiController::EnterDefenderMode	include/Gruntz/BattlezMapConfig.h	8	ours			dd2150319794	pending	
-method:CBattlezAiController::FindNearbyEnemy	method	CBattlezAiController::FindNearbyEnemy	include/Gruntz/BattlezMapConfig.h	2	ours			dd2150319794	pending	
-method:CBattlezAiController::FindNearestEnemyInBox	method	CBattlezAiController::FindNearestEnemyInBox	include/Gruntz/BattlezMapConfig.h	2	ours			dd2150319794	pending	
-method:CBattlezAiController::ForcePlaceFromReserve	method	CBattlezAiController::ForcePlaceFromReserve	include/Gruntz/BattlezMapConfig.h	0	ours			dd2150319794	pending	
-method:CBattlezAiController::FreeArrays	method	CBattlezAiController::FreeArrays	include/Gruntz/BattlezMapConfig.h	3	ours			dd2150319794	pending	
-method:CBattlezAiController::GetAttackWaypoint	method	CBattlezAiController::GetAttackWaypoint	include/Gruntz/BattlezMapConfig.h	8	ours			dd2150319794	pending	
-method:CBattlezAiController::GetAttackWaypointCount	method	CBattlezAiController::GetAttackWaypointCount	include/Gruntz/BattlezMapConfig.h	12	ours			dd2150319794	pending	
-method:CBattlezAiController::GetAttackWaypoints	method	CBattlezAiController::GetAttackWaypoints	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-method:CBattlezAiController::GetBaseTile	method	CBattlezAiController::GetBaseTile	include/Gruntz/BattlezMapConfig.h	4	ours			dd2150319794	pending	
-method:CBattlezAiController::HandleUnitContact	method	CBattlezAiController::HandleUnitContact	include/Gruntz/BattlezMapConfig.h	4	ours			dd2150319794	pending	
-method:CBattlezAiController::HasAvailableGooPuddleAt	method	CBattlezAiController::HasAvailableGooPuddleAt	include/Gruntz/BattlezMapConfig.h	0	ours			dd2150319794	pending	
-method:CBattlezAiController::IsCoordOccupied	method	CBattlezAiController::IsCoordOccupied	include/Gruntz/BattlezMapConfig.h	4	ours			dd2150319794	pending	
-method:CBattlezAiController::LoadConfig	method	CBattlezAiController::LoadConfig	include/Gruntz/BattlezMapConfig.h	4	ours			dd2150319794	pending	
-method:CBattlezAiController::PathCrossesMarkedTile	method	CBattlezAiController::PathCrossesMarkedTile	include/Gruntz/BattlezMapConfig.h	5	ours			dd2150319794	pending	
-method:CBattlezAiController::PathToNearbyUnit	method	CBattlezAiController::PathToNearbyUnit	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-method:CBattlezAiController::PathToNearestCandidate	method	CBattlezAiController::PathToNearestCandidate	include/Gruntz/BattlezMapConfig.h	2	ours			dd2150319794	pending	
-method:CBattlezAiController::PathToNearestGoal	method	CBattlezAiController::PathToNearestGoal	include/Gruntz/BattlezMapConfig.h	2	ours			dd2150319794	pending	
-method:CBattlezAiController::PickAttackWaypoint	method	CBattlezAiController::PickAttackWaypoint	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-method:CBattlezAiController::PickRandomIdleUnit	method	CBattlezAiController::PickRandomIdleUnit	include/Gruntz/BattlezMapConfig.h	0	ours			dd2150319794	pending	
-method:CBattlezAiController::PursueNearbyEnemy	method	CBattlezAiController::PursueNearbyEnemy	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-method:CBattlezAiController::RepathAroundBlockedTiles	method	CBattlezAiController::RepathAroundBlockedTiles	include/Gruntz/BattlezMapConfig.h	2	ours			dd2150319794	pending	
-method:CBattlezAiController::RerouteIdleUnit	method	CBattlezAiController::RerouteIdleUnit	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-method:CBattlezAiController::RerouteSwitchSeeker	method	CBattlezAiController::RerouteSwitchSeeker	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-method:CBattlezAiController::ResolveArrival	method	CBattlezAiController::ResolveArrival	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-method:CBattlezAiController::ResolveTileClaim	method	CBattlezAiController::ResolveTileClaim	include/Gruntz/BattlezMapConfig.h	3	ours			dd2150319794	pending	
-method:CBattlezAiController::RetargetIdleUnit	method	CBattlezAiController::RetargetIdleUnit	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-method:CBattlezAiController::RouteToNearbyEnemy	method	CBattlezAiController::RouteToNearbyEnemy	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-method:CBattlezAiController::RouteToNearbyPickup	method	CBattlezAiController::RouteToNearbyPickup	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-method:CBattlezAiController::RouteToNearestGooPuddle	method	CBattlezAiController::RouteToNearestGooPuddle	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-method:CBattlezAiController::RouteUnitTo	method	CBattlezAiController::RouteUnitTo	include/Gruntz/BattlezMapConfig.h	7	ours			dd2150319794	pending	
-method:CBattlezAiController::RouteUnitToGoal	method	CBattlezAiController::RouteUnitToGoal	include/Gruntz/BattlezMapConfig.h	0	ours			dd2150319794	pending	
-method:CBattlezAiController::ScanRegion	method	CBattlezAiController::ScanRegion	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-method:CBattlezAiController::Serialize	method	CBattlezAiController::Serialize	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-method:CBattlezAiController::SerializeState	method	CBattlezAiController::SerializeState	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-method:CBattlezAiController::SetClaimTarget	method	CBattlezAiController::SetClaimTarget	include/Gruntz/BattlezMapConfig.h	3	ours			dd2150319794	pending	
-method:CBattlezAiController::SpawnInitialGrunts	method	CBattlezAiController::SpawnInitialGrunts	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-method:CBattlezAiController::StepDefenderUnit	method	CBattlezAiController::StepDefenderUnit	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-method:CBattlezAiController::TrackAssignedEnemy	method	CBattlezAiController::TrackAssignedEnemy	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-method:CBattlezAiController::TryResurrectGruntAt	method	CBattlezAiController::TryResurrectGruntAt	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-method:CBattlezAiController::TrySpawnGrunt	method	CBattlezAiController::TrySpawnGrunt	include/Gruntz/BattlezMapConfig.h	2	ours			dd2150319794	pending	
-method:CBattlezAiController::Update	method	CBattlezAiController::Update	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-method:CBattlezAiController::UpdateUnits	method	CBattlezAiController::UpdateUnits	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-method:CBattlezAiController::ValidateUnitPath	method	CBattlezAiController::ValidateUnitPath	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
-file:BattlezRouteInline.h	file	BattlezRouteInline.h	include/Gruntz/BattlezRouteInline.h	3	ours			4d8662948023	pending	
-function:ChooseBattlezOpponent	function	ChooseBattlezOpponent	include/Gruntz/BattlezRouteInline.h	3	ours			c0b6125207a0	pending	
-file:BattlezRouteMaskPreset.h	file	BattlezRouteMaskPreset.h	include/Gruntz/BattlezRouteMaskPreset.h	16	ours			2b4313eb6c29	pending	
-enumerator:BATTLEZ_ROUTE_ALL_TOOLS	enumerator	BATTLEZ_ROUTE_ALL_TOOLS	include/Gruntz/BattlezRouteMaskPreset.h	1	ours			582f91dc2938	pending	
-enumerator:BATTLEZ_ROUTE_ALL_TOOLS_EXPANDED	enumerator	BATTLEZ_ROUTE_ALL_TOOLS_EXPANDED	include/Gruntz/BattlezRouteMaskPreset.h	2	ours			582f91dc2938	pending	
-enumerator:BATTLEZ_ROUTE_ALL_TOOLS_TRIGGER	enumerator	BATTLEZ_ROUTE_ALL_TOOLS_TRIGGER	include/Gruntz/BattlezRouteMaskPreset.h	3	ours			582f91dc2938	pending	
-enumerator:BATTLEZ_ROUTE_ALL_TOOLS_TRIGGER_NO_TOGGLE_BRIDGE	enumerator	BATTLEZ_ROUTE_ALL_TOOLS_TRIGGER_NO_TOGGLE_BRIDGE	include/Gruntz/BattlezRouteMaskPreset.h	1	ours			582f91dc2938	pending	
-enumerator:BATTLEZ_ROUTE_ALL_TOOLS_WINGZ	enumerator	BATTLEZ_ROUTE_ALL_TOOLS_WINGZ	include/Gruntz/BattlezRouteMaskPreset.h	1	ours			582f91dc2938	pending	
-enumerator:BATTLEZ_ROUTE_OTHER_TOOLS	enumerator	BATTLEZ_ROUTE_OTHER_TOOLS	include/Gruntz/BattlezRouteMaskPreset.h	2	ours			582f91dc2938	pending	
-enumerator:BATTLEZ_ROUTE_OTHER_TOOLS_EXPANDED	enumerator	BATTLEZ_ROUTE_OTHER_TOOLS_EXPANDED	include/Gruntz/BattlezRouteMaskPreset.h	2	ours			582f91dc2938	pending	
-enumerator:BATTLEZ_ROUTE_OTHER_TOOLS_TRIGGER	enumerator	BATTLEZ_ROUTE_OTHER_TOOLS_TRIGGER	include/Gruntz/BattlezRouteMaskPreset.h	2	ours			582f91dc2938	pending	
-enumerator:BATTLEZ_ROUTE_OTHER_TOOLS_TRIGGER_WINGZ	enumerator	BATTLEZ_ROUTE_OTHER_TOOLS_TRIGGER_WINGZ	include/Gruntz/BattlezRouteMaskPreset.h	1	ours			582f91dc2938	pending	
-enumerator:BATTLEZ_ROUTE_SPRING_TRAVERSAL	enumerator	BATTLEZ_ROUTE_SPRING_TRAVERSAL	include/Gruntz/BattlezRouteMaskPreset.h	3	ours			582f91dc2938	pending	
-enumerator:BATTLEZ_ROUTE_TOOB_TRAVERSAL	enumerator	BATTLEZ_ROUTE_TOOB_TRAVERSAL	include/Gruntz/BattlezRouteMaskPreset.h	5	ours			582f91dc2938	pending	
-enumerator:BATTLEZ_ROUTE_WINGZ_SHOVEL	enumerator	BATTLEZ_ROUTE_WINGZ_SHOVEL	include/Gruntz/BattlezRouteMaskPreset.h	2	ours			582f91dc2938	pending	
-enumerator:BATTLEZ_ROUTE_WINGZ_SHOVEL_EXPANDED	enumerator	BATTLEZ_ROUTE_WINGZ_SHOVEL_EXPANDED	include/Gruntz/BattlezRouteMaskPreset.h	5	ours			582f91dc2938	pending	
-enumerator:BATTLEZ_ROUTE_WINGZ_TRAVERSAL	enumerator	BATTLEZ_ROUTE_WINGZ_TRAVERSAL	include/Gruntz/BattlezRouteMaskPreset.h	3	ours			582f91dc2938	pending	
-file:BattlezTask.h	file	BattlezTask.h	include/Gruntz/BattlezTask.h	7	ours			2ceeb2d3601b	pending	
-enum:BattlezTask	enum	BattlezTask	include/Gruntz/BattlezTask.h	5	ours			3dff3af41779	pending	
-enumerator:BATTLEZ_QUEUE_POSITION_UNSET	enumerator	BATTLEZ_QUEUE_POSITION_UNSET	include/Gruntz/BattlezTask.h	2	ours			3e64ae72065c	pending	
-enumerator:BattlezTask::BZTASK_ADVANCE	enumerator	BattlezTask::BZTASK_ADVANCE	include/Gruntz/BattlezTask.h	12	ours			3e64ae72065c	pending	
-enumerator:BattlezTask::BZTASK_ASSIGNED_TARGET	enumerator	BattlezTask::BZTASK_ASSIGNED_TARGET	include/Gruntz/BattlezTask.h	6	ours			3e64ae72065c	pending	
-enumerator:BattlezTask::BZTASK_CARRY_BRICK	enumerator	BattlezTask::BZTASK_CARRY_BRICK	include/Gruntz/BattlezTask.h	7	ours			3e64ae72065c	pending	
-enumerator:BattlezTask::BZTASK_CARRY_GOOBER	enumerator	BattlezTask::BZTASK_CARRY_GOOBER	include/Gruntz/BattlezTask.h	4	ours			3e64ae72065c	pending	
-enumerator:BattlezTask::BZTASK_CARRY_SPY	enumerator	BattlezTask::BZTASK_CARRY_SPY	include/Gruntz/BattlezTask.h	2	ours			3e64ae72065c	pending	
-enumerator:BattlezTask::BZTASK_CHECK_QUEUED_SPAWN	enumerator	BattlezTask::BZTASK_CHECK_QUEUED_SPAWN	include/Gruntz/BattlezTask.h	1	ours			3e64ae72065c	pending	
-enumerator:BattlezTask::BZTASK_SEEK_SWITCH	enumerator	BattlezTask::BZTASK_SEEK_SWITCH	include/Gruntz/BattlezTask.h	8	ours			3e64ae72065c	pending	
-enumerator:BattlezTask::BZTASK_STEP	enumerator	BattlezTask::BZTASK_STEP	include/Gruntz/BattlezTask.h	1	ours			3e64ae72065c	pending	
-enumerator:BattlezTask::BZTASK_UNASSIGNED	enumerator	BattlezTask::BZTASK_UNASSIGNED	include/Gruntz/BattlezTask.h	7	ours			3e64ae72065c	pending	
-file:BattlezUnitKind.h	file	BattlezUnitKind.h	include/Gruntz/BattlezUnitKind.h	1	ours			ff0531f2a278	pending	
-enum:BattlezUnitKind	enum	BattlezUnitKind	include/Gruntz/BattlezUnitKind.h	0	ours			323525a25e35	pending	
-enumerator:BattlezUnitKind::BZUNIT_BOMB	enumerator	BattlezUnitKind::BZUNIT_BOMB	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	pending	
-enumerator:BattlezUnitKind::BZUNIT_BOOMERANG	enumerator	BattlezUnitKind::BZUNIT_BOOMERANG	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	pending	
-enumerator:BattlezUnitKind::BZUNIT_BRICK	enumerator	BattlezUnitKind::BZUNIT_BRICK	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	pending	
-enumerator:BattlezUnitKind::BZUNIT_CLUB	enumerator	BattlezUnitKind::BZUNIT_CLUB	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	pending	
-enumerator:BattlezUnitKind::BZUNIT_GAUNTLETZ	enumerator	BattlezUnitKind::BZUNIT_GAUNTLETZ	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	pending	
-enumerator:BattlezUnitKind::BZUNIT_GLOVEZ	enumerator	BattlezUnitKind::BZUNIT_GLOVEZ	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	pending	
-enumerator:BattlezUnitKind::BZUNIT_GOOBER	enumerator	BattlezUnitKind::BZUNIT_GOOBER	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	pending	
-enumerator:BattlezUnitKind::BZUNIT_GRAVITYBOOTZ	enumerator	BattlezUnitKind::BZUNIT_GRAVITYBOOTZ	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	pending	
-enumerator:BattlezUnitKind::BZUNIT_GUNHAT	enumerator	BattlezUnitKind::BZUNIT_GUNHAT	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	pending	
-enumerator:BattlezUnitKind::BZUNIT_NERFGUN	enumerator	BattlezUnitKind::BZUNIT_NERFGUN	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	pending	
-enumerator:BattlezUnitKind::BZUNIT_ROCK	enumerator	BattlezUnitKind::BZUNIT_ROCK	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	pending	
-enumerator:BattlezUnitKind::BZUNIT_SHIELD	enumerator	BattlezUnitKind::BZUNIT_SHIELD	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	pending	
-enumerator:BattlezUnitKind::BZUNIT_SHOVEL	enumerator	BattlezUnitKind::BZUNIT_SHOVEL	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	pending	
-enumerator:BattlezUnitKind::BZUNIT_SHOVEL_MOUNTED	enumerator	BattlezUnitKind::BZUNIT_SHOVEL_MOUNTED	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	pending	
-enumerator:BattlezUnitKind::BZUNIT_SPY	enumerator	BattlezUnitKind::BZUNIT_SPY	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	pending	
-enumerator:BattlezUnitKind::BZUNIT_SWORD	enumerator	BattlezUnitKind::BZUNIT_SWORD	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	pending	
+file:BattlezDifficulty.h	file	BattlezDifficulty.h	include/Gruntz/BattlezDifficulty.h	124	ours			07ceb84bd5b4	keep	holds the BattlezDifficulty enum
+enum:BattlezDifficulty	enum	BattlezDifficulty	include/Gruntz/BattlezDifficulty.h	13	ours			2e2fd40d2f33	keep	ours; the three values index the EasyDifficulty, NormalDifficulty and HardDifficulty attributes
+enumerator:BattlezDifficulty::BZDIFF_EASY	enumerator	BattlezDifficulty::BZDIFF_EASY	include/Gruntz/BattlezDifficulty.h	11	ours			e531bc1a2f4c	keep	reads the EasyDifficulty attribute
+enumerator:BattlezDifficulty::BZDIFF_HARD	enumerator	BattlezDifficulty::BZDIFF_HARD	include/Gruntz/BattlezDifficulty.h	1	ours			e531bc1a2f4c	keep	reads the HardDifficulty attribute
+enumerator:BattlezDifficulty::BZDIFF_NORMAL	enumerator	BattlezDifficulty::BZDIFF_NORMAL	include/Gruntz/BattlezDifficulty.h	5	ours			e531bc1a2f4c	keep	reads the NormalDifficulty attribute
+file:BattlezGruntInline.h	file	BattlezGruntInline.h	include/Gruntz/BattlezGruntInline.h	2	ours			9f43cec2f13b	todo	holds the act-letter predicates and two CGrunt inline setters (SetBrickPickupType, SetPendingPickupType); proposal: the setters move to a Grunt header (other lane)
+function:BattlezActDiffersFromIGLPJCR	function	BattlezActDiffersFromIGLPJCR	include/Gruntz/BattlezGruntInline.h	5	ours			feaf9cd407f8	todo	spells the seven act letters because their meaning is not established; the same test is written four ways in this lane and is the tail of CanIssueAiOrders
+function:ExcludeBattlezSpecialAct	function	ExcludeBattlezSpecialAct	include/Gruntz/BattlezGruntInline.h	6	ours			feaf9cd407f8	keep	helper of UpdateBattlezSpecialEligibility
+function:UpdateBattlezSpecialEligibility	function	UpdateBattlezSpecialEligibility	include/Gruntz/BattlezGruntInline.h	1	ours			feaf9cd407f8	keep	one site in UpdateUnits
+file:BattlezIntervalMs.h	file	BattlezIntervalMs.h	include/Gruntz/BattlezIntervalMs.h	1	ours			8ecbded29e3b	todo	one enumerator used by one file; could be folded into BattlezMapConfig.cpp
+enumerator:BLOCKED_VOICE_INTERVAL_MS	enumerator	BLOCKED_VOICE_INTERVAL_MS	include/Gruntz/BattlezIntervalMs.h	1	ours			a7bdf9a58045	keep	spaces voice line 0x366 in RouteToNearbyEnemy; agrees with CGrunt::IsBlockedVoicePending
+file:BattlezMapConfig.h	file	BattlezMapConfig.h	include/Gruntz/BattlezMapConfig.h	123	ours			79bd284693ed	rename:BattlezAiController.h	proposal (123 includers): the header declares CBattlezAiController and nothing about a map config
+class:CBattlezAiController	class	CBattlezAiController	include/Gruntz/BattlezMapConfig.h	61	ours			7515477cdf25	keep	ours; no virtual function, so no RTTI name; agrees with GruntzPlayer::GetBattlezAiController and the "Battlez" attribute tag it reads
+field:CBattlezAiController::m_active	field	CBattlezAiController::m_active	include/Gruntz/BattlezMapConfig.h	9	ours			a41c4f1036c7	keep	ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CBattlezAiController::m_advanceRouteDelay	field	CBattlezAiController::m_advanceRouteDelay	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	pending	
+field:CBattlezAiController::m_assignedTargetMaxDistance	field	CBattlezAiController::m_assignedTargetMaxDistance	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	keep	ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CBattlezAiController::m_attackWaypoints	field	CBattlezAiController::m_attackWaypoints	include/Gruntz/BattlezMapConfig.h	8	ours			a41c4f1036c7	keep	ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CBattlezAiController::m_babyWalkerzPct	field	CBattlezAiController::m_babyWalkerzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_baseTile	field	CBattlezAiController::m_baseTile	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	keep	ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CBattlezAiController::m_beachBallzPct	field	CBattlezAiController::m_beachBallzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_bigWheelzPct	field	CBattlezAiController::m_bigWheelzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_blackBrickPct	field	CBattlezAiController::m_blackBrickPct	include/Gruntz/BattlezMapConfig.h	2	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_blockedVoiceTiming	field	CBattlezAiController::m_blockedVoiceTiming	include/Gruntz/BattlezMapConfig.h	9	ours			a41c4f1036c7	pending	
+field:CBattlezAiController::m_blueBrickPct	field	CBattlezAiController::m_blueBrickPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_bombzPct	field	CBattlezAiController::m_bombzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_boomerangzPct	field	CBattlezAiController::m_boomerangzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_brickzChance	field	CBattlezAiController::m_brickzChance	include/Gruntz/BattlezMapConfig.h	5	ours			a41c4f1036c7	keep	holds the Battlez attribute of the same name, a string of the executable
+field:CBattlezAiController::m_brickzPct	field	CBattlezAiController::m_brickzPct	include/Gruntz/BattlezMapConfig.h	2	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_claimTimer	field	CBattlezAiController::m_claimTimer	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	todo	cleared by EnterDefenderMode and advanced every update, never read; nothing about a claim
+field:CBattlezAiController::m_clubzPct	field	CBattlezAiController::m_clubzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_defenderChance	field	CBattlezAiController::m_defenderChance	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	keep	holds the Battlez attribute of the same name, a string of the executable
+field:CBattlezAiController::m_defenderSearchRadiusX	field	CBattlezAiController::m_defenderSearchRadiusX	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	keep	ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CBattlezAiController::m_defenderSearchRadiusY	field	CBattlezAiController::m_defenderSearchRadiusY	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	keep	ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CBattlezAiController::m_defenderTargetMaxDistance	field	CBattlezAiController::m_defenderTargetMaxDistance	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	keep	ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CBattlezAiController::m_game	field	CBattlezAiController::m_game	include/Gruntz/BattlezMapConfig.h	23	ours			a41c4f1036c7	keep	ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CBattlezAiController::m_gauntletzChance	field	CBattlezAiController::m_gauntletzChance	include/Gruntz/BattlezMapConfig.h	5	ours			a41c4f1036c7	keep	holds the Battlez attribute of the same name, a string of the executable
+field:CBattlezAiController::m_gauntletzPct	field	CBattlezAiController::m_gauntletzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_glovezPct	field	CBattlezAiController::m_glovezPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_goKartzPct	field	CBattlezAiController::m_goKartzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_goldBrickPct	field	CBattlezAiController::m_goldBrickPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_gooPuddleSearchDelay	field	CBattlezAiController::m_gooPuddleSearchDelay	include/Gruntz/BattlezMapConfig.h	6	ours			a41c4f1036c7	keep	ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CBattlezAiController::m_gooberzChance	field	CBattlezAiController::m_gooberzChance	include/Gruntz/BattlezMapConfig.h	5	ours			a41c4f1036c7	keep	holds the Battlez attribute of the same name, a string of the executable
+field:CBattlezAiController::m_gooberzPct	field	CBattlezAiController::m_gooberzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_gravityBootzPct	field	CBattlezAiController::m_gravityBootzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_gruntCreationTime	field	CBattlezAiController::m_gruntCreationTime	include/Gruntz/BattlezMapConfig.h	13	ours			a41c4f1036c7	keep	holds the Battlez attribute of the same name, a string of the executable
+field:CBattlezAiController::m_gruntRatio	field	CBattlezAiController::m_gruntRatio	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	keep	holds the Battlez attribute of the same name, a string of the executable
+field:CBattlezAiController::m_gunHatzPct	field	CBattlezAiController::m_gunHatzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_idleAttackWaypointDelay	field	CBattlezAiController::m_idleAttackWaypointDelay	include/Gruntz/BattlezMapConfig.h	6	ours			a41c4f1036c7	keep	ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CBattlezAiController::m_idleRerouteDelay	field	CBattlezAiController::m_idleRerouteDelay	include/Gruntz/BattlezMapConfig.h	6	ours			a41c4f1036c7	keep	ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CBattlezAiController::m_idleRouteLimitX	field	CBattlezAiController::m_idleRouteLimitX	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	keep	ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CBattlezAiController::m_idleRouteLimitY	field	CBattlezAiController::m_idleRouteLimitY	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	keep	ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CBattlezAiController::m_idleWanderRangeX	field	CBattlezAiController::m_idleWanderRangeX	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	pending	
+field:CBattlezAiController::m_idleWanderRangeY	field	CBattlezAiController::m_idleWanderRangeY	include/Gruntz/BattlezMapConfig.h	7	ours			a41c4f1036c7	pending	
+field:CBattlezAiController::m_inactiveTargetRerouteDelay	field	CBattlezAiController::m_inactiveTargetRerouteDelay	include/Gruntz/BattlezMapConfig.h	6	ours			a41c4f1036c7	keep	ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CBattlezAiController::m_jackInTheBoxzPct	field	CBattlezAiController::m_jackInTheBoxzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_jumpRopezPct	field	CBattlezAiController::m_jumpRopezPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_nearbyRouteSearchDelay	field	CBattlezAiController::m_nearbyRouteSearchDelay	include/Gruntz/BattlezMapConfig.h	6	ours			a41c4f1036c7	keep	ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CBattlezAiController::m_nerfGunzPct	field	CBattlezAiController::m_nerfGunzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_play	field	CBattlezAiController::m_play	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CBattlezAiController::m_playerIndex	field	CBattlezAiController::m_playerIndex	include/Gruntz/BattlezMapConfig.h	47	ours			a41c4f1036c7	keep	ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CBattlezAiController::m_pogoStickzPct	field	CBattlezAiController::m_pogoStickzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_redBrickPct	field	CBattlezAiController::m_redBrickPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_reserved01c	field	CBattlezAiController::m_reserved01c	include/Gruntz/BattlezMapConfig.h	5	ours		address-name	2e4825d2aa72	todo	@identity-TODO: only initialised, cleared or streamed; no reader establishes a role
+field:CBattlezAiController::m_reserved020	field	CBattlezAiController::m_reserved020	include/Gruntz/BattlezMapConfig.h	5	ours		address-name	2e4825d2aa72	todo	@identity-TODO: only initialised, cleared or streamed; no reader establishes a role
+field:CBattlezAiController::m_reserved024	field	CBattlezAiController::m_reserved024	include/Gruntz/BattlezMapConfig.h	5	ours		address-name	2e4825d2aa72	todo	@identity-TODO: only initialised, cleared or streamed; no reader establishes a role
+field:CBattlezAiController::m_reserved028	field	CBattlezAiController::m_reserved028	include/Gruntz/BattlezMapConfig.h	5	ours		address-name	2e4825d2aa72	todo	@identity-TODO: only initialised, cleared or streamed; no reader establishes a role
+field:CBattlezAiController::m_reserved02c	field	CBattlezAiController::m_reserved02c	include/Gruntz/BattlezMapConfig.h	5	ours		address-name	2e4825d2aa72	todo	@identity-TODO: only initialised, cleared or streamed; no reader establishes a role
+field:CBattlezAiController::m_reserved034	field	CBattlezAiController::m_reserved034	include/Gruntz/BattlezMapConfig.h	4	ours		address-name	2e4825d2aa72	todo	@identity-TODO: only initialised, cleared or streamed; no reader establishes a role
+field:CBattlezAiController::m_reserved038	field	CBattlezAiController::m_reserved038	include/Gruntz/BattlezMapConfig.h	4	ours		address-name	2e4825d2aa72	todo	@identity-TODO: only initialised, cleared or streamed; no reader establishes a role
+field:CBattlezAiController::m_reserved03c	field	CBattlezAiController::m_reserved03c	include/Gruntz/BattlezMapConfig.h	4	ours		address-name	2e4825d2aa72	todo	@identity-TODO: only initialised, cleared or streamed; no reader establishes a role
+field:CBattlezAiController::m_reserved040	field	CBattlezAiController::m_reserved040	include/Gruntz/BattlezMapConfig.h	4	ours		address-name	2e4825d2aa72	todo	@identity-TODO: only initialised, cleared or streamed; no reader establishes a role
+field:CBattlezAiController::m_reserved044	field	CBattlezAiController::m_reserved044	include/Gruntz/BattlezMapConfig.h	4	ours		address-name	2e4825d2aa72	todo	@identity-TODO: only initialised, cleared or streamed; no reader establishes a role
+field:CBattlezAiController::m_reserved088	field	CBattlezAiController::m_reserved088	include/Gruntz/BattlezMapConfig.h	5	ours		address-name	2e4825d2aa72	todo	@identity-TODO: only initialised, cleared or streamed; no reader establishes a role
+field:CBattlezAiController::m_reserved09c	field	CBattlezAiController::m_reserved09c	include/Gruntz/BattlezMapConfig.h	5	ours		address-name	2e4825d2aa72	todo	@identity-TODO: only initialised, cleared or streamed; no reader establishes a role
+field:CBattlezAiController::m_reserved0a8	field	CBattlezAiController::m_reserved0a8	include/Gruntz/BattlezMapConfig.h	5	ours		address-name	2e4825d2aa72	todo	@identity-TODO: only initialised, cleared or streamed; no reader establishes a role
+field:CBattlezAiController::m_reserved0d8	field	CBattlezAiController::m_reserved0d8	include/Gruntz/BattlezMapConfig.h	4	ours		address-name	2e4825d2aa72	todo	@identity-TODO: only initialised, cleared or streamed; no reader establishes a role
+field:CBattlezAiController::m_reserved104	field	CBattlezAiController::m_reserved104	include/Gruntz/BattlezMapConfig.h	6	ours		address-name	2e4825d2aa72	todo	@identity-TODO: only initialised, cleared or streamed; no reader establishes a role
+field:CBattlezAiController::m_reserved118	field	CBattlezAiController::m_reserved118	include/Gruntz/BattlezMapConfig.h	6	ours		address-name	2e4825d2aa72	todo	@identity-TODO: only initialised, cleared or streamed; no reader establishes a role
+field:CBattlezAiController::m_reserved12c	field	CBattlezAiController::m_reserved12c	include/Gruntz/BattlezMapConfig.h	4	ours		address-name	2e4825d2aa72	todo	@identity-TODO: only initialised, cleared or streamed; no reader establishes a role
+field:CBattlezAiController::m_reserved13c	field	CBattlezAiController::m_reserved13c	include/Gruntz/BattlezMapConfig.h	6	ours		address-name	2e4825d2aa72	todo	@identity-TODO: only initialised, cleared or streamed; no reader establishes a role
+field:CBattlezAiController::m_reserved144	field	CBattlezAiController::m_reserved144	include/Gruntz/BattlezMapConfig.h	5	ours		address-name	2e4825d2aa72	todo	@identity-TODO: only initialised, cleared or streamed; no reader establishes a role
+field:CBattlezAiController::m_reserved14c	field	CBattlezAiController::m_reserved14c	include/Gruntz/BattlezMapConfig.h	5	ours		address-name	2e4825d2aa72	todo	@identity-TODO: only initialised, cleared or streamed; no reader establishes a role
+field:CBattlezAiController::m_resourceCreationTime	field	CBattlezAiController::m_resourceCreationTime	include/Gruntz/BattlezMapConfig.h	12	ours			a41c4f1036c7	keep	holds the Battlez attribute of the same name, a string of the executable
+field:CBattlezAiController::m_resourceLastFire	field	CBattlezAiController::m_resourceLastFire	include/Gruntz/BattlezMapConfig.h	8	ours			a41c4f1036c7	pending	
+field:CBattlezAiController::m_resourceTimer	field	CBattlezAiController::m_resourceTimer	include/Gruntz/BattlezMapConfig.h	9	ours			a41c4f1036c7	pending	
+field:CBattlezAiController::m_rockzPct	field	CBattlezAiController::m_rockzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_roundRobinTick	field	CBattlezAiController::m_roundRobinTick	include/Gruntz/BattlezMapConfig.h	8	ours			a41c4f1036c7	keep	ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CBattlezAiController::m_scrollzPct	field	CBattlezAiController::m_scrollzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_shieldzPct	field	CBattlezAiController::m_shieldzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_shovelzChance	field	CBattlezAiController::m_shovelzChance	include/Gruntz/BattlezMapConfig.h	5	ours			a41c4f1036c7	keep	holds the Battlez attribute of the same name, a string of the executable
+field:CBattlezAiController::m_shovelzPct	field	CBattlezAiController::m_shovelzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_spawnLastFire	field	CBattlezAiController::m_spawnLastFire	include/Gruntz/BattlezMapConfig.h	9	ours			a41c4f1036c7	keep	ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CBattlezAiController::m_spawnTiles	field	CBattlezAiController::m_spawnTiles	include/Gruntz/BattlezMapConfig.h	14	ours			a41c4f1036c7	keep	ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CBattlezAiController::m_spawnTimer	field	CBattlezAiController::m_spawnTimer	include/Gruntz/BattlezMapConfig.h	10	ours			a41c4f1036c7	keep	ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CBattlezAiController::m_springzPct	field	CBattlezAiController::m_springzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_spyzChance	field	CBattlezAiController::m_spyzChance	include/Gruntz/BattlezMapConfig.h	5	ours			a41c4f1036c7	keep	holds the Battlez attribute of the same name, a string of the executable
+field:CBattlezAiController::m_spyzPct	field	CBattlezAiController::m_spyzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_squeakToyzPct	field	CBattlezAiController::m_squeakToyzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_swordzPct	field	CBattlezAiController::m_swordzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_targetRerouteDelay	field	CBattlezAiController::m_targetRerouteDelay	include/Gruntz/BattlezMapConfig.h	8	ours			a41c4f1036c7	pending	
+field:CBattlezAiController::m_tileGrid	field	CBattlezAiController::m_tileGrid	include/Gruntz/BattlezMapConfig.h	112	ours			a41c4f1036c7	keep	ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CBattlezAiController::m_tileTriggers	field	CBattlezAiController::m_tileTriggers	include/Gruntz/BattlezMapConfig.h	10	ours			a41c4f1036c7	keep	ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CBattlezAiController::m_timeBombzPct	field	CBattlezAiController::m_timeBombzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_toobzPct	field	CBattlezAiController::m_toobzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_toolBrickzPct	field	CBattlezAiController::m_toolBrickzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_toolzPct	field	CBattlezAiController::m_toolzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_toyzPct	field	CBattlezAiController::m_toyzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_triggerMgr	field	CBattlezAiController::m_triggerMgr	include/Gruntz/BattlezMapConfig.h	46	ours			a41c4f1036c7	keep	ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CBattlezAiController::m_wandzPct	field	CBattlezAiController::m_wandzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_welderzPct	field	CBattlezAiController::m_welderzPct	include/Gruntz/BattlezMapConfig.h	3	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_wingzPct	field	CBattlezAiController::m_wingzPct	include/Gruntz/BattlezMapConfig.h	2	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+field:CBattlezAiController::m_yoyozPct	field	CBattlezAiController::m_yoyozPct	include/Gruntz/BattlezMapConfig.h	2	ours			a41c4f1036c7	keep	cumulative threshold built from the Battlez attribute it is named for
+method:CBattlezAiController::AcceptAlways	method	CBattlezAiController::AcceptAlways	include/Gruntz/BattlezMapConfig.h	2	ours			dd2150319794	keep	named for its body (returns true); called after two successful orders, purpose not established
+method:CBattlezAiController::AdvanceToEnemyBase	method	CBattlezAiController::AdvanceToEnemyBase	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::CanIssueAiOrders	method	CBattlezAiController::CanIssueAiOrders	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::CheckQueuedSpawnTile	method	CBattlezAiController::CheckQueuedSpawnTile	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	todo	handler of task 7, which nothing assigns; it re-routes to the arrival cell while that cell is breakable
+method:CBattlezAiController::CheckUnitContact	method	CBattlezAiController::CheckUnitContact	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
+method:CBattlezAiController::ChooseOpponent	method	CBattlezAiController::ChooseOpponent	include/Gruntz/BattlezMapConfig.h	3	ours			dd2150319794	pending	
+method:CBattlezAiController::ClaimCellFromRow	method	CBattlezAiController::ClaimCellFromRow	include/Gruntz/BattlezMapConfig.h	4	ours			dd2150319794	rename:AlertToIntruder	proposal (called from GruntBehavior.cpp): a grunt that steps on a cell of this player's territory is passed in, and idle units get BZTASK_ASSIGNED_TARGET on it; no cell is claimed and no row is read
+method:CBattlezAiController::ClaimTilesAround	method	CBattlezAiController::ClaimTilesAround	include/Gruntz/BattlezMapConfig.h	9	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::Deactivate	method	CBattlezAiController::Deactivate	include/Gruntz/BattlezMapConfig.h	5	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::Deserialize	method	CBattlezAiController::Deserialize	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::EnterDefenderMode	method	CBattlezAiController::EnterDefenderMode	include/Gruntz/BattlezMapConfig.h	8	ours			dd2150319794	rename:QueueForTool	proposal: it puts the unit in AISTATE_RETURN, stores the tool it needs (gauntletz, shovel, toob, wingz) and its place behind the other waiting units; Update hands the tool out on the ResourceCreationTime timer. Rename together with CGrunt's m_defenderPickupType and m_defenderQueuePosition accessors (Grunt.h, other lane)
+method:CBattlezAiController::FindNearbyEnemy	method	CBattlezAiController::FindNearbyEnemy	include/Gruntz/BattlezMapConfig.h	2	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::FindNearestEnemyInBox	method	CBattlezAiController::FindNearestEnemyInBox	include/Gruntz/BattlezMapConfig.h	2	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::ForcePlaceFromReserve	method	CBattlezAiController::ForcePlaceFromReserve	include/Gruntz/BattlezMapConfig.h	0	ours			dd2150319794	todo	unreferenced; re-routes to the arrival cell after a delay; the name is a guess
+method:CBattlezAiController::FreeArrays	method	CBattlezAiController::FreeArrays	include/Gruntz/BattlezMapConfig.h	3	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::GetAttackWaypoint	method	CBattlezAiController::GetAttackWaypoint	include/Gruntz/BattlezMapConfig.h	8	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::GetAttackWaypointCount	method	CBattlezAiController::GetAttackWaypointCount	include/Gruntz/BattlezMapConfig.h	12	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::GetAttackWaypoints	method	CBattlezAiController::GetAttackWaypoints	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::GetBaseTile	method	CBattlezAiController::GetBaseTile	include/Gruntz/BattlezMapConfig.h	4	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::GiveRandomResource	method	CBattlezAiController::GiveRandomResource	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
+method:CBattlezAiController::HandleUnitContact	method	CBattlezAiController::HandleUnitContact	include/Gruntz/BattlezMapConfig.h	4	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::HasAvailableGooPuddleAt	method	CBattlezAiController::HasAvailableGooPuddleAt	include/Gruntz/BattlezMapConfig.h	0	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::IsCoordOccupied	method	CBattlezAiController::IsCoordOccupied	include/Gruntz/BattlezMapConfig.h	4	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::IsEnemyInRect	method	CBattlezAiController::IsEnemyInRect	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
+method:CBattlezAiController::LoadConfig	method	CBattlezAiController::LoadConfig	include/Gruntz/BattlezMapConfig.h	4	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::PathCrossesSwitch	method	CBattlezAiController::PathCrossesSwitch	include/Gruntz/BattlezMapConfig.h	5	ours			dd2150319794	pending	
+method:CBattlezAiController::PathToNearbyUnit	method	CBattlezAiController::PathToNearbyUnit	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	todo	returns false; UpdateUnits tests it; the name is a guess
+method:CBattlezAiController::PickAttackWaypoint	method	CBattlezAiController::PickAttackWaypoint	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::PickRandomIdleUnit	method	CBattlezAiController::PickRandomIdleUnit	include/Gruntz/BattlezMapConfig.h	0	ours			dd2150319794	todo	unreferenced; returns the first unit of a random opponent that is not spawn-protected, nothing idle
+method:CBattlezAiController::PursueNearbyEnemy	method	CBattlezAiController::PursueNearbyEnemy	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::RepathAroundBlockedTiles	method	CBattlezAiController::RepathAroundBlockedTiles	include/Gruntz/BattlezMapConfig.h	2	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::RerouteIdleUnit	method	CBattlezAiController::RerouteIdleUnit	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::RerouteSwitchSeeker	method	CBattlezAiController::RerouteSwitchSeeker	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::ResolveArrival	method	CBattlezAiController::ResolveArrival	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	todo	handles what blocks the first cell of the unit's path (switch, brick, pyramid, breakable, hole); "arrival" does not describe it
+method:CBattlezAiController::ResolveTileClaim	method	CBattlezAiController::ResolveTileClaim	include/Gruntz/BattlezMapConfig.h	3	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::RouteToLinkedSwitch	method	CBattlezAiController::RouteToLinkedSwitch	include/Gruntz/BattlezMapConfig.h	2	ours			dd2150319794	pending	
+method:CBattlezAiController::RouteToNearbyEnemy	method	CBattlezAiController::RouteToNearbyEnemy	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::RouteToNearbyPickup	method	CBattlezAiController::RouteToNearbyPickup	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::RouteToNearestGooPuddle	method	CBattlezAiController::RouteToNearestGooPuddle	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::RouteUnitTo	method	CBattlezAiController::RouteUnitTo	include/Gruntz/BattlezMapConfig.h	7	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::RouteUnitToGoal	method	CBattlezAiController::RouteUnitToGoal	include/Gruntz/BattlezMapConfig.h	0	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::ScanRegion	method	CBattlezAiController::ScanRegion	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	todo	the BZTASK_CARRY_BRICK handler, defined in GruntTileScan.cpp (other lane); the name says nothing of bricks
+method:CBattlezAiController::SendSpyToEnemyBase	method	CBattlezAiController::SendSpyToEnemyBase	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	pending	
+method:CBattlezAiController::SendTeammateToSwitch	method	CBattlezAiController::SendTeammateToSwitch	include/Gruntz/BattlezMapConfig.h	2	ours			dd2150319794	pending	
+method:CBattlezAiController::Serialize	method	CBattlezAiController::Serialize	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::SerializeState	method	CBattlezAiController::SerializeState	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::SetClaimTarget	method	CBattlezAiController::SetClaimTarget	include/Gruntz/BattlezMapConfig.h	3	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::SpawnInitialGrunts	method	CBattlezAiController::SpawnInitialGrunts	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::StepDefenderUnit	method	CBattlezAiController::StepDefenderUnit	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::TrackAssignedEnemy	method	CBattlezAiController::TrackAssignedEnemy	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::TryResurrectGruntAt	method	CBattlezAiController::TryResurrectGruntAt	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::TrySpawnGrunt	method	CBattlezAiController::TrySpawnGrunt	include/Gruntz/BattlezMapConfig.h	2	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::Update	method	CBattlezAiController::Update	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::UpdateUnits	method	CBattlezAiController::UpdateUnits	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	keep	ours; describes the body
+method:CBattlezAiController::ValidateUnitPath	method	CBattlezAiController::ValidateUnitPath	include/Gruntz/BattlezMapConfig.h	1	ours			dd2150319794	keep	ours; describes the body
+file:BattlezRouteInline.h	file	BattlezRouteInline.h	include/Gruntz/BattlezRouteInline.h	3	ours			4d8662948023	keep	holds the inline body of CBattlezAiController::ChooseOpponent, used by three units
+file:BattlezRouteMaskPreset.h	file	BattlezRouteMaskPreset.h	include/Gruntz/BattlezRouteMaskPreset.h	17	ours			2b4313eb6c29	keep	holds the route mask presets, now written as MapCellFlags
+enumerator:BATTLEZ_BLOCKED_TERRAIN	enumerator	BATTLEZ_BLOCKED_TERRAIN	include/Gruntz/BattlezRouteMaskPreset.h	27	ours			582f91dc2938	pending	
+enumerator:BATTLEZ_ROUTE_ALL_TOOLS	enumerator	BATTLEZ_ROUTE_ALL_TOOLS	include/Gruntz/BattlezRouteMaskPreset.h	3	ours			582f91dc2938	todo	written as MapCellFlags now; OTHER_TOOLS is CELL_FLAG_BREAKABLE, WINGZ_SHOVEL is CELL_FLAG_REVEALED_POWERUP, TRIGGER is CELL_FLAG_GAUNTLET_BRICK: the preset names guess at tools and should follow the cell flags once those are settled
+enumerator:BATTLEZ_ROUTE_ALL_TOOLS_EXPANDED	enumerator	BATTLEZ_ROUTE_ALL_TOOLS_EXPANDED	include/Gruntz/BattlezRouteMaskPreset.h	3	ours			582f91dc2938	todo	written as MapCellFlags now; OTHER_TOOLS is CELL_FLAG_BREAKABLE, WINGZ_SHOVEL is CELL_FLAG_REVEALED_POWERUP, TRIGGER is CELL_FLAG_GAUNTLET_BRICK: the preset names guess at tools and should follow the cell flags once those are settled
+enumerator:BATTLEZ_ROUTE_ALL_TOOLS_TRIGGER	enumerator	BATTLEZ_ROUTE_ALL_TOOLS_TRIGGER	include/Gruntz/BattlezRouteMaskPreset.h	3	ours			582f91dc2938	todo	written as MapCellFlags now; OTHER_TOOLS is CELL_FLAG_BREAKABLE, WINGZ_SHOVEL is CELL_FLAG_REVEALED_POWERUP, TRIGGER is CELL_FLAG_GAUNTLET_BRICK: the preset names guess at tools and should follow the cell flags once those are settled
+enumerator:BATTLEZ_ROUTE_ALL_TOOLS_TRIGGER_NO_TOGGLE_BRIDGE	enumerator	BATTLEZ_ROUTE_ALL_TOOLS_TRIGGER_NO_TOGGLE_BRIDGE	include/Gruntz/BattlezRouteMaskPreset.h	1	ours			582f91dc2938	todo	written as MapCellFlags now; OTHER_TOOLS is CELL_FLAG_BREAKABLE, WINGZ_SHOVEL is CELL_FLAG_REVEALED_POWERUP, TRIGGER is CELL_FLAG_GAUNTLET_BRICK: the preset names guess at tools and should follow the cell flags once those are settled
+enumerator:BATTLEZ_ROUTE_ALL_TOOLS_WINGZ	enumerator	BATTLEZ_ROUTE_ALL_TOOLS_WINGZ	include/Gruntz/BattlezRouteMaskPreset.h	1	ours			582f91dc2938	todo	written as MapCellFlags now; OTHER_TOOLS is CELL_FLAG_BREAKABLE, WINGZ_SHOVEL is CELL_FLAG_REVEALED_POWERUP, TRIGGER is CELL_FLAG_GAUNTLET_BRICK: the preset names guess at tools and should follow the cell flags once those are settled
+enumerator:BATTLEZ_ROUTE_OTHER_TOOLS	enumerator	BATTLEZ_ROUTE_OTHER_TOOLS	include/Gruntz/BattlezRouteMaskPreset.h	6	ours			582f91dc2938	todo	written as MapCellFlags now; OTHER_TOOLS is CELL_FLAG_BREAKABLE, WINGZ_SHOVEL is CELL_FLAG_REVEALED_POWERUP, TRIGGER is CELL_FLAG_GAUNTLET_BRICK: the preset names guess at tools and should follow the cell flags once those are settled
+enumerator:BATTLEZ_ROUTE_OTHER_TOOLS_EXPANDED	enumerator	BATTLEZ_ROUTE_OTHER_TOOLS_EXPANDED	include/Gruntz/BattlezRouteMaskPreset.h	2	ours			582f91dc2938	todo	written as MapCellFlags now; OTHER_TOOLS is CELL_FLAG_BREAKABLE, WINGZ_SHOVEL is CELL_FLAG_REVEALED_POWERUP, TRIGGER is CELL_FLAG_GAUNTLET_BRICK: the preset names guess at tools and should follow the cell flags once those are settled
+enumerator:BATTLEZ_ROUTE_OTHER_TOOLS_TRIGGER	enumerator	BATTLEZ_ROUTE_OTHER_TOOLS_TRIGGER	include/Gruntz/BattlezRouteMaskPreset.h	3	ours			582f91dc2938	todo	written as MapCellFlags now; OTHER_TOOLS is CELL_FLAG_BREAKABLE, WINGZ_SHOVEL is CELL_FLAG_REVEALED_POWERUP, TRIGGER is CELL_FLAG_GAUNTLET_BRICK: the preset names guess at tools and should follow the cell flags once those are settled
+enumerator:BATTLEZ_ROUTE_OTHER_TOOLS_TRIGGER_WINGZ	enumerator	BATTLEZ_ROUTE_OTHER_TOOLS_TRIGGER_WINGZ	include/Gruntz/BattlezRouteMaskPreset.h	1	ours			582f91dc2938	todo	written as MapCellFlags now; OTHER_TOOLS is CELL_FLAG_BREAKABLE, WINGZ_SHOVEL is CELL_FLAG_REVEALED_POWERUP, TRIGGER is CELL_FLAG_GAUNTLET_BRICK: the preset names guess at tools and should follow the cell flags once those are settled
+enumerator:BATTLEZ_ROUTE_SPRING_TRAVERSAL	enumerator	BATTLEZ_ROUTE_SPRING_TRAVERSAL	include/Gruntz/BattlezRouteMaskPreset.h	4	ours			582f91dc2938	keep	the cells a toob, a spring or wingz can cross; written as MapCellFlags now
+enumerator:BATTLEZ_ROUTE_TOOB_TRAVERSAL	enumerator	BATTLEZ_ROUTE_TOOB_TRAVERSAL	include/Gruntz/BattlezRouteMaskPreset.h	6	ours			582f91dc2938	keep	the cells a toob, a spring or wingz can cross; written as MapCellFlags now
+enumerator:BATTLEZ_ROUTE_WINGZ_SHOVEL	enumerator	BATTLEZ_ROUTE_WINGZ_SHOVEL	include/Gruntz/BattlezRouteMaskPreset.h	4	ours			582f91dc2938	todo	written as MapCellFlags now; OTHER_TOOLS is CELL_FLAG_BREAKABLE, WINGZ_SHOVEL is CELL_FLAG_REVEALED_POWERUP, TRIGGER is CELL_FLAG_GAUNTLET_BRICK: the preset names guess at tools and should follow the cell flags once those are settled
+enumerator:BATTLEZ_ROUTE_WINGZ_SHOVEL_EXPANDED	enumerator	BATTLEZ_ROUTE_WINGZ_SHOVEL_EXPANDED	include/Gruntz/BattlezRouteMaskPreset.h	5	ours			582f91dc2938	todo	written as MapCellFlags now; OTHER_TOOLS is CELL_FLAG_BREAKABLE, WINGZ_SHOVEL is CELL_FLAG_REVEALED_POWERUP, TRIGGER is CELL_FLAG_GAUNTLET_BRICK: the preset names guess at tools and should follow the cell flags once those are settled
+enumerator:BATTLEZ_ROUTE_WINGZ_TRAVERSAL	enumerator	BATTLEZ_ROUTE_WINGZ_TRAVERSAL	include/Gruntz/BattlezRouteMaskPreset.h	6	ours			582f91dc2938	keep	the cells a toob, a spring or wingz can cross; written as MapCellFlags now
+file:BattlezTask.h	file	BattlezTask.h	include/Gruntz/BattlezTask.h	7	ours			2ceeb2d3601b	keep	holds the BattlezTask enum
+enum:BattlezTask	enum	BattlezTask	include/Gruntz/BattlezTask.h	5	ours			3dff3af41779	keep	ours; the domain of CGrunt::m_battlezTask and of the dispatch switch in UpdateUnits
+enumerator:BATTLEZ_QUEUE_POSITION_UNSET	enumerator	BATTLEZ_QUEUE_POSITION_UNSET	include/Gruntz/BattlezTask.h	2	ours			3e64ae72065c	keep	one more than the units of a player: no queue position
+enumerator:BattlezTask::BZTASK_ADVANCE	enumerator	BattlezTask::BZTASK_ADVANCE	include/Gruntz/BattlezTask.h	12	ours			3e64ae72065c	keep	ours; agrees with the tool test that sets or clears it and with its handler
+enumerator:BattlezTask::BZTASK_ASSIGNED_TARGET	enumerator	BattlezTask::BZTASK_ASSIGNED_TARGET	include/Gruntz/BattlezTask.h	6	ours			3e64ae72065c	keep	ours; agrees with the tool test that sets or clears it and with its handler
+enumerator:BattlezTask::BZTASK_CARRY_BRICK	enumerator	BattlezTask::BZTASK_CARRY_BRICK	include/Gruntz/BattlezTask.h	7	ours			3e64ae72065c	keep	ours; agrees with the tool test that sets or clears it and with its handler
+enumerator:BattlezTask::BZTASK_CARRY_GOOBER	enumerator	BattlezTask::BZTASK_CARRY_GOOBER	include/Gruntz/BattlezTask.h	4	ours			3e64ae72065c	keep	ours; agrees with the tool test that sets or clears it and with its handler
+enumerator:BattlezTask::BZTASK_CARRY_SPY	enumerator	BattlezTask::BZTASK_CARRY_SPY	include/Gruntz/BattlezTask.h	2	ours			3e64ae72065c	keep	UpdateUnits drops the task when the equipped tool is no longer the spy; nothing assigns it
+enumerator:BattlezTask::BZTASK_CHECK_QUEUED_SPAWN	enumerator	BattlezTask::BZTASK_CHECK_QUEUED_SPAWN	include/Gruntz/BattlezTask.h	1	ours			3e64ae72065c	todo	nothing assigns task 7; its handler walks to the arrival cell while that cell is CELL_FLAG_BREAKABLE, nothing about a spawn
+enumerator:BattlezTask::BZTASK_PURSUE_ENEMY	enumerator	BattlezTask::BZTASK_PURSUE_ENEMY	include/Gruntz/BattlezTask.h	1	ours			3e64ae72065c	pending	
+enumerator:BattlezTask::BZTASK_SEEK_SWITCH	enumerator	BattlezTask::BZTASK_SEEK_SWITCH	include/Gruntz/BattlezTask.h	8	ours			3e64ae72065c	keep	ours; agrees with the tool test that sets or clears it and with its handler
+enumerator:BattlezTask::BZTASK_UNASSIGNED	enumerator	BattlezTask::BZTASK_UNASSIGNED	include/Gruntz/BattlezTask.h	7	ours			3e64ae72065c	rename:BZTASK_DEFEND	proposal (Grunt.cpp uses it): task 0 is what TrySpawnGrunt gives with the DefenderChance roll while fewer than GruntRatio percent hold it, and its handler is StepDefenderUnit
+file:BattlezUnitKind.h	file	BattlezUnitKind.h	include/Gruntz/BattlezUnitKind.h	1	ours			ff0531f2a278	todo	delete with its enum: alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
+enum:BattlezUnitKind	enum	BattlezUnitKind	include/Gruntz/BattlezUnitKind.h	0	ours			323525a25e35	rename:EnemyAiType	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
+enumerator:BattlezUnitKind::BZUNIT_BOMB	enumerator	BattlezUnitKind::BZUNIT_BOMB	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_DUMBCHASER	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
+enumerator:BattlezUnitKind::BZUNIT_BOOMERANG	enumerator	BattlezUnitKind::BZUNIT_BOOMERANG	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_GAUNTLETZGRUNT	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
+enumerator:BattlezUnitKind::BZUNIT_BRICK	enumerator	BattlezUnitKind::BZUNIT_BRICK	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_BOMBER	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
+enumerator:BattlezUnitKind::BZUNIT_CLUB	enumerator	BattlezUnitKind::BZUNIT_CLUB	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_DEFENDER	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
+enumerator:BattlezUnitKind::BZUNIT_GAUNTLETZ	enumerator	BattlezUnitKind::BZUNIT_GAUNTLETZ	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_HITANDRUNNER	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
+enumerator:BattlezUnitKind::BZUNIT_GLOVEZ	enumerator	BattlezUnitKind::BZUNIT_GLOVEZ	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_OBJECTGUARD	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
+enumerator:BattlezUnitKind::BZUNIT_GOOBER	enumerator	BattlezUnitKind::BZUNIT_GOOBER	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_TOOLTHIEF	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
+enumerator:BattlezUnitKind::BZUNIT_GRAVITYBOOTZ	enumerator	BattlezUnitKind::BZUNIT_GRAVITYBOOTZ	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_BRICKLAYER	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
+enumerator:BattlezUnitKind::BZUNIT_GUNHAT	enumerator	BattlezUnitKind::BZUNIT_GUNHAT	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_SMARTCHASER	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
+enumerator:BattlezUnitKind::BZUNIT_NERFGUN	enumerator	BattlezUnitKind::BZUNIT_NERFGUN	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_DIGGER	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
+enumerator:BattlezUnitKind::BZUNIT_ROCK	enumerator	BattlezUnitKind::BZUNIT_ROCK	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_TIMEBOMBER	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
+enumerator:BattlezUnitKind::BZUNIT_SHIELD	enumerator	BattlezUnitKind::BZUNIT_SHIELD	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_POSTGUARD	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
+enumerator:BattlezUnitKind::BZUNIT_SHOVEL	enumerator	BattlezUnitKind::BZUNIT_SHOVEL	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_MAGICWANDGRUNT	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
+enumerator:BattlezUnitKind::BZUNIT_SHOVEL_MOUNTED	enumerator	BattlezUnitKind::BZUNIT_SHOVEL_MOUNTED	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_SCROLLGRUNT	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
+enumerator:BattlezUnitKind::BZUNIT_SPY	enumerator	BattlezUnitKind::BZUNIT_SPY	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_GOOSUCKER	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
+enumerator:BattlezUnitKind::BZUNIT_SWORD	enumerator	BattlezUnitKind::BZUNIT_SWORD	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_TOYER	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
 file:BehindCandy.h	file	BehindCandy.h	include/Gruntz/BehindCandy.h	2	ours			c425ad65f6c2	pending	
 class:CBehindCandy	class	CBehindCandy	include/Gruntz/BehindCandy.h	3	rtti	RTTI class CBehindCandy		6b0f1a699058	auto:rtti	
 method:CBehindCandy::GetTypeTag	method	CBehindCandy::GetTypeTag	include/Gruntz/BehindCandy.h	0	ours			f97805e50846	pending	
@@ -2540,7 +2538,7 @@ enumerator:BrickTileId::BRICKTILE_RED_3_MID	enumerator	BrickTileId::BRICKTILE_RE
 enumerator:BrickTileId::BRICKTILE_RED_3_TOP	enumerator	BrickTileId::BRICKTILE_RED_3_TOP	include/Gruntz/BrickTileId.h	6	ours			cf149783debf	pending	
 file:Brickz.h	file	Brickz.h	include/Gruntz/Brickz.h	123	ours			b3a2ddaed8f0	pending	
 enumerator:BRICKZ_BLOCKED_MASK	enumerator	BRICKZ_BLOCKED_MASK	include/Gruntz/Brickz.h	16	ours			ba13d5016a9e	pending	
-enumerator:BRICKZ_CELL_OCCUPIED	enumerator	BRICKZ_CELL_OCCUPIED	include/Gruntz/Brickz.h	38	ours			ba13d5016a9e	pending	
+enumerator:BRICKZ_CELL_OCCUPIED	enumerator	BRICKZ_CELL_OCCUPIED	include/Gruntz/Brickz.h	48	ours			ba13d5016a9e	pending	
 enumerator:BRICKZ_CELL_ROUTE_MASKB	enumerator	BRICKZ_CELL_ROUTE_MASKB	include/Gruntz/Brickz.h	83	ours			ba13d5016a9e	pending	
 enumerator:BRICKZ_CELL_UNOCCUPIED_MASK	enumerator	BRICKZ_CELL_UNOCCUPIED_MASK	include/Gruntz/Brickz.h	3	ours			ba13d5016a9e	pending	
 enumerator:BRICK_COLOR_ROLL_PERCENT_MAX	enumerator	BRICK_COLOR_ROLL_PERCENT_MAX	include/Gruntz/Brickz.h	4	ours			ba13d5016a9e	pending	
@@ -2587,7 +2585,7 @@ enumerator:BridgeTileId::BRIDGETILE_TOGGLE_WATER_UP	enumerator	BridgeTileId::BRI
 enumerator:BridgeTileId::BRIDGETILE_WATER_DOWN	enumerator	BridgeTileId::BRIDGETILE_WATER_DOWN	include/Gruntz/BridgeTileId.h	2	ours			a7b651932e18	pending	
 enumerator:BridgeTileId::BRIDGETILE_WATER_UP	enumerator	BridgeTileId::BRIDGETILE_WATER_UP	include/Gruntz/BridgeTileId.h	4	ours			a7b651932e18	pending	
 enumerator:BridgeTileId::BRIDGETILE_WATER_UP_ALT	enumerator	BridgeTileId::BRIDGETILE_WATER_UP_ALT	include/Gruntz/BridgeTileId.h	1	ours			a7b651932e18	pending	
-file:BzState.h	file	BzState.h	include/Gruntz/BzState.h	1	ours			d7d686c9dd6f	pending	
+file:BzState.h	file	BzState.h	include/Gruntz/BzState.h	1	ours			d7d686c9dd6f	todo	declares nothing, only includes; its one includer is BootyStateActivate.cpp (other lane). Proposal: delete it and include the six headers there
 file:CBrickz.h	file	CBrickz.h	include/Gruntz/CBrickz.h	7	ours			a08e9c44cfee	pending	
 class:CBrickz	class	CBrickz	include/Gruntz/CBrickz.h	10	rtti	RTTI class CBrickz		ce782c1fd497	auto:rtti	
 method:CBrickz::FireActivation	method	CBrickz::FireActivation	include/Gruntz/CBrickz.h	0	ours			628cbdaf5646	pending	
@@ -2694,7 +2692,7 @@ enumerator:ColorTint::TINT_RED	enumerator	ColorTint::TINT_RED	include/Gruntz/Col
 enumerator:ColorTint::TINT_TURQ	enumerator	ColorTint::TINT_TURQ	include/Gruntz/ColorTint.h	5	ours			c77466084abe	pending	
 enumerator:ColorTint::TINT_WHITE	enumerator	ColorTint::TINT_WHITE	include/Gruntz/ColorTint.h	7	ours			c77466084abe	pending	
 enumerator:ColorTint::TINT_YELLOW	enumerator	ColorTint::TINT_YELLOW	include/Gruntz/ColorTint.h	5	ours			c77466084abe	pending	
-enumerator:TINT_COUNT	enumerator	TINT_COUNT	include/Gruntz/ColorTint.h	12	ours			c77466084abe	pending	
+enumerator:TINT_COUNT	enumerator	TINT_COUNT	include/Gruntz/ColorTint.h	13	ours			c77466084abe	pending	
 file:ColorTintRef.h	file	ColorTintRef.h	include/Gruntz/ColorTintRef.h	4	ours			5f83a899bb52	pending	
 function:TintColorRef	function	TintColorRef	include/Gruntz/ColorTintRef.h	10	ours			06085fabfa14	pending	
 file:CoordNode.h	file	CoordNode.h	include/Gruntz/CoordNode.h	151	ours			512cc41e333c	pending	
@@ -3006,7 +3004,7 @@ method:CDroppedObjectShadow::Serialize	method	CDroppedObjectShadow::Serialize	in
 method:CDroppedObjectShadow::SerializeDispatch	method	CDroppedObjectShadow::SerializeDispatch	include/Gruntz/DroppedObjectShadow.h	0	ours			fc756c882bb3	pending	
 file:EnemyAiType.h	file	EnemyAiType.h	include/Gruntz/EnemyAiType.h	28	ours			6e10ab9ec23e	pending	
 enum:EnemyAiType	enum	EnemyAiType	include/Gruntz/EnemyAiType.h	9	ours			0ed81e94c4a7	pending	
-enumerator:EnemyAiType::AI_BATTLEZ_PATH	enumerator	EnemyAiType::AI_BATTLEZ_PATH	include/Gruntz/EnemyAiType.h	16	ours			b22281201681	pending	
+enumerator:EnemyAiType::AI_BATTLEZ_PATH	enumerator	EnemyAiType::AI_BATTLEZ_PATH	include/Gruntz/EnemyAiType.h	17	ours			b22281201681	pending	
 enumerator:EnemyAiType::AI_BOMBER	enumerator	EnemyAiType::AI_BOMBER	include/Gruntz/EnemyAiType.h	3	ours			b22281201681	pending	
 enumerator:EnemyAiType::AI_BRICKLAYER	enumerator	EnemyAiType::AI_BRICKLAYER	include/Gruntz/EnemyAiType.h	2	ours			b22281201681	pending	
 enumerator:EnemyAiType::AI_DEFENDER	enumerator	EnemyAiType::AI_DEFENDER	include/Gruntz/EnemyAiType.h	12	ours			b22281201681	pending	
@@ -3926,9 +3924,9 @@ global:g_profileTextLine8	global	g_profileTextLine8	include/Gruntz/GameText.h	3	
 file:GlyphStringDraw.h	file	GlyphStringDraw.h	include/Gruntz/GlyphStringDraw.h	48	ours			95a2205309c8	pending	
 function:DrawTextToBackSurface	function	DrawTextToBackSurface	include/Gruntz/GlyphStringDraw.h	3	ours			39bec0887813	pending	
 function:DrawTextToOverlaySurface	function	DrawTextToOverlaySurface	include/Gruntz/GlyphStringDraw.h	30	ours			39bec0887813	pending	
-typedef:RECT	typedef	RECT	include/Gruntz/GlyphStringDraw.h	272	lineage	nolf-global-point-in-rect		2d2e1469e6f9	auto:lineage	
+typedef:RECT	typedef	RECT	include/Gruntz/GlyphStringDraw.h	270	lineage	nolf-global-point-in-rect		2d2e1469e6f9	auto:lineage	
 file:Grunt.h	file	Grunt.h	include/Gruntz/Grunt.h	63	ours			5dab704e7788	pending	
-class:CGrunt	class	CGrunt	include/Gruntz/Grunt.h	549	rtti	RTTI class CGrunt		49959b8ddadb	auto:rtti	
+class:CGrunt	class	CGrunt	include/Gruntz/Grunt.h	547	rtti	RTTI class CGrunt		49959b8ddadb	auto:rtti	
 enum:CGruntDirectionData::NameSlot	enum	CGruntDirectionData::NameSlot	include/Gruntz/Grunt.h	0	ours			ecafb2571d1a	pending	
 enum:GruntAttackPose	enum	GruntAttackPose	include/Gruntz/Grunt.h	2	ours			ecafb2571d1a	pending	
 enum:GruntIdlePose	enum	GruntIdlePose	include/Gruntz/Grunt.h	0	ours			ecafb2571d1a	pending	
@@ -5697,26 +5695,26 @@ file:LogicTypeTableInline.h	file	LogicTypeTableInline.h	include/Gruntz/LogicType
 file:MainMenuBuilder.h	file	MainMenuBuilder.h	include/Gruntz/MainMenuBuilder.h	2	ours			7fe12ce4280d	pending	
 function:BuildMainMenuTree	function	BuildMainMenuTree	include/Gruntz/MainMenuBuilder.h	1	ours			7b22db3bc35f	pending	
 file:MapCellFlags.h	file	MapCellFlags.h	include/Gruntz/MapCellFlags.h	123	ours			f8ced5a864ce	pending	
-enumerator:CELL_FLAG_ARROW	enumerator	CELL_FLAG_ARROW	include/Gruntz/MapCellFlags.h	10	ours			01c93881d1f0	pending	
-enumerator:CELL_FLAG_BREAKABLE	enumerator	CELL_FLAG_BREAKABLE	include/Gruntz/MapCellFlags.h	12	ours			01c93881d1f0	pending	
+enumerator:CELL_FLAG_ARROW	enumerator	CELL_FLAG_ARROW	include/Gruntz/MapCellFlags.h	11	ours			01c93881d1f0	pending	
+enumerator:CELL_FLAG_BREAKABLE	enumerator	CELL_FLAG_BREAKABLE	include/Gruntz/MapCellFlags.h	13	ours			01c93881d1f0	pending	
 enumerator:CELL_FLAG_CLAIM_VISITED	enumerator	CELL_FLAG_CLAIM_VISITED	include/Gruntz/MapCellFlags.h	3	ours			01c93881d1f0	pending	
 enumerator:CELL_FLAG_COVERED_POWERUP	enumerator	CELL_FLAG_COVERED_POWERUP	include/Gruntz/MapCellFlags.h	3	ours			01c93881d1f0	pending	
 enumerator:CELL_FLAG_EXIT_AREA	enumerator	CELL_FLAG_EXIT_AREA	include/Gruntz/MapCellFlags.h	1	ours			01c93881d1f0	pending	
-enumerator:CELL_FLAG_GAUNTLET_BRICK	enumerator	CELL_FLAG_GAUNTLET_BRICK	include/Gruntz/MapCellFlags.h	13	ours			01c93881d1f0	pending	
+enumerator:CELL_FLAG_GAUNTLET_BRICK	enumerator	CELL_FLAG_GAUNTLET_BRICK	include/Gruntz/MapCellFlags.h	18	ours			01c93881d1f0	pending	
 enumerator:CELL_FLAG_HIDDEN_POWERUP	enumerator	CELL_FLAG_HIDDEN_POWERUP	include/Gruntz/MapCellFlags.h	11	ours			01c93881d1f0	pending	
 enumerator:CELL_FLAG_OBJECT	enumerator	CELL_FLAG_OBJECT	include/Gruntz/MapCellFlags.h	2	ours			01c93881d1f0	pending	
 enumerator:CELL_FLAG_PYRAMID_DOWN	enumerator	CELL_FLAG_PYRAMID_DOWN	include/Gruntz/MapCellFlags.h	7	ours			01c93881d1f0	pending	
-enumerator:CELL_FLAG_PYRAMID_OR_BRIDGE	enumerator	CELL_FLAG_PYRAMID_OR_BRIDGE	include/Gruntz/MapCellFlags.h	10	ours			01c93881d1f0	pending	
-enumerator:CELL_FLAG_REVEALED_POWERUP	enumerator	CELL_FLAG_REVEALED_POWERUP	include/Gruntz/MapCellFlags.h	7	ours			01c93881d1f0	pending	
-enumerator:CELL_FLAG_SINK_HAZARD	enumerator	CELL_FLAG_SINK_HAZARD	include/Gruntz/MapCellFlags.h	3	ours			01c93881d1f0	pending	
-enumerator:CELL_FLAG_SOLID	enumerator	CELL_FLAG_SOLID	include/Gruntz/MapCellFlags.h	10	ours			01c93881d1f0	pending	
-enumerator:CELL_FLAG_SPECIAL	enumerator	CELL_FLAG_SPECIAL	include/Gruntz/MapCellFlags.h	25	ours			01c93881d1f0	pending	
-enumerator:CELL_FLAG_SPIKES	enumerator	CELL_FLAG_SPIKES	include/Gruntz/MapCellFlags.h	3	ours			01c93881d1f0	pending	
-enumerator:CELL_FLAG_SWITCH	enumerator	CELL_FLAG_SWITCH	include/Gruntz/MapCellFlags.h	19	ours			01c93881d1f0	pending	
-enumerator:CELL_FLAG_TIME_BOMB	enumerator	CELL_FLAG_TIME_BOMB	include/Gruntz/MapCellFlags.h	3	ours			01c93881d1f0	pending	
-enumerator:CELL_FLAG_TOGGLE_BRIDGE	enumerator	CELL_FLAG_TOGGLE_BRIDGE	include/Gruntz/MapCellFlags.h	3	ours			01c93881d1f0	pending	
-enumerator:CELL_FLAG_WATER	enumerator	CELL_FLAG_WATER	include/Gruntz/MapCellFlags.h	10	ours			01c93881d1f0	pending	
-enumerator:CELL_FLAG_WATER_CROSSING	enumerator	CELL_FLAG_WATER_CROSSING	include/Gruntz/MapCellFlags.h	6	ours			01c93881d1f0	pending	
+enumerator:CELL_FLAG_PYRAMID_OR_BRIDGE	enumerator	CELL_FLAG_PYRAMID_OR_BRIDGE	include/Gruntz/MapCellFlags.h	29	ours			01c93881d1f0	pending	
+enumerator:CELL_FLAG_REVEALED_POWERUP	enumerator	CELL_FLAG_REVEALED_POWERUP	include/Gruntz/MapCellFlags.h	12	ours			01c93881d1f0	pending	
+enumerator:CELL_FLAG_SINK_HAZARD	enumerator	CELL_FLAG_SINK_HAZARD	include/Gruntz/MapCellFlags.h	6	ours			01c93881d1f0	pending	
+enumerator:CELL_FLAG_SOLID	enumerator	CELL_FLAG_SOLID	include/Gruntz/MapCellFlags.h	14	ours			01c93881d1f0	pending	
+enumerator:CELL_FLAG_SPECIAL	enumerator	CELL_FLAG_SPECIAL	include/Gruntz/MapCellFlags.h	29	ours			01c93881d1f0	pending	
+enumerator:CELL_FLAG_SPIKES	enumerator	CELL_FLAG_SPIKES	include/Gruntz/MapCellFlags.h	14	ours			01c93881d1f0	pending	
+enumerator:CELL_FLAG_SWITCH	enumerator	CELL_FLAG_SWITCH	include/Gruntz/MapCellFlags.h	42	ours			01c93881d1f0	pending	
+enumerator:CELL_FLAG_TIME_BOMB	enumerator	CELL_FLAG_TIME_BOMB	include/Gruntz/MapCellFlags.h	4	ours			01c93881d1f0	pending	
+enumerator:CELL_FLAG_TOGGLE_BRIDGE	enumerator	CELL_FLAG_TOGGLE_BRIDGE	include/Gruntz/MapCellFlags.h	9	ours			01c93881d1f0	pending	
+enumerator:CELL_FLAG_WATER	enumerator	CELL_FLAG_WATER	include/Gruntz/MapCellFlags.h	15	ours			01c93881d1f0	pending	
+enumerator:CELL_FLAG_WATER_CROSSING	enumerator	CELL_FLAG_WATER_CROSSING	include/Gruntz/MapCellFlags.h	7	ours			01c93881d1f0	pending	
 typedef:MapCellFlags	typedef	MapCellFlags	include/Gruntz/MapCellFlags.h	1	ours			3cdde3ab53f7	pending	
 file:MapCellInline.h	file	MapCellInline.h	include/Gruntz/MapCellInline.h	12	ours			6b54085a6708	pending	
 function:ClearTileBit	function	ClearTileBit	include/Gruntz/MapCellInline.h	2	ours			4c6cae421330	pending	
@@ -5728,7 +5726,7 @@ function:SerializeScrollState	function	SerializeScrollState	include/Gruntz/MapLo
 file:MapMgr.h	file	MapMgr.h	include/Gruntz/MapMgr.h	133	ours			58903e1dde78	pending	
 class:CBrickzCellNodePool	class	CBrickzCellNodePool	include/Gruntz/MapMgr.h	7	ours			5d36dd38a0ea	pending	
 class:CBrickzNodePool	class	CBrickzNodePool	include/Gruntz/MapMgr.h	7	ours			5d36dd38a0ea	pending	
-class:CMapMgr	class	CMapMgr	include/Gruntz/MapMgr.h	107	rtti	RTTI class CMapMgr		0aaa8456a619	auto:rtti	
+class:CMapMgr	class	CMapMgr	include/Gruntz/MapMgr.h	100	rtti	RTTI class CMapMgr		0aaa8456a619	auto:rtti	
 field:CBrickzCellNodePool::m_count	field	CBrickzCellNodePool::m_count	include/Gruntz/MapMgr.h	6	ours			d383477f2c74	pending	
 field:CBrickzCellNodePool::m_freeList	field	CBrickzCellNodePool::m_freeList	include/Gruntz/MapMgr.h	10	ours			d383477f2c74	pending	
 field:CBrickzCellNodePool::m_storage	field	CBrickzCellNodePool::m_storage	include/Gruntz/MapMgr.h	8	ours			d383477f2c74	pending	
@@ -6483,8 +6481,8 @@ method:CPathHazard::UpdateMovement	method	CPathHazard::UpdateMovement	include/Gr
 method:CPathHazard::UpdateWaypointPause	method	CPathHazard::UpdateWaypointPause	include/Gruntz/PathHazard.h	1	ours			f3542029c191	pending	
 struct:CPathWaypoint	struct	CPathWaypoint	include/Gruntz/PathHazard.h	3	ours			cbcfbfc1d591	pending	
 file:PathHazardActReg.h	file	PathHazardActReg.h	include/Gruntz/PathHazardActReg.h	1	ours			2faa912570a7	pending	
-file:PickupType.h	file	PickupType.h	include/Gruntz/PickupType.h	125	ours			91cf8eeb7889	pending	
-enum:PickupType	enum	PickupType	include/Gruntz/PickupType.h	219	ours			6e310f54722a	pending	
+file:PickupType.h	file	PickupType.h	include/Gruntz/PickupType.h	128	ours			91cf8eeb7889	pending	
+enum:PickupType	enum	PickupType	include/Gruntz/PickupType.h	208	ours			6e310f54722a	pending	
 enumerator:PickupType::GRUNT_BABYWALKER	enumerator	PickupType::GRUNT_BABYWALKER	include/Gruntz/PickupType.h	1	ours			a97daf280bc3	pending	
 enumerator:PickupType::GRUNT_BEACHBALL	enumerator	PickupType::GRUNT_BEACHBALL	include/Gruntz/PickupType.h	1	ours			a97daf280bc3	pending	
 enumerator:PickupType::GRUNT_BIGWHEEL	enumerator	PickupType::GRUNT_BIGWHEEL	include/Gruntz/PickupType.h	1	ours			a97daf280bc3	pending	
@@ -6552,7 +6550,7 @@ enumerator:PickupType::PICKUP_DEATHTOUCH	enumerator	PickupType::PICKUP_DEATHTOUC
 enumerator:PickupType::PICKUP_EQUIPPABLE_END	enumerator	PickupType::PICKUP_EQUIPPABLE_END	include/Gruntz/PickupType.h	1	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_EQUIPPABLE_FIRST	enumerator	PickupType::PICKUP_EQUIPPABLE_FIRST	include/Gruntz/PickupType.h	6	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_EQUIPPABLE_LAST	enumerator	PickupType::PICKUP_EQUIPPABLE_LAST	include/Gruntz/PickupType.h	24	ours			a97daf280bc3	pending	
-enumerator:PickupType::PICKUP_GAUNTLETZ	enumerator	PickupType::PICKUP_GAUNTLETZ	include/Gruntz/PickupType.h	36	ours			a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_GAUNTLETZ	enumerator	PickupType::PICKUP_GAUNTLETZ	include/Gruntz/PickupType.h	38	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_GHOST	enumerator	PickupType::PICKUP_GHOST	include/Gruntz/PickupType.h	13	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_GLOVEZ	enumerator	PickupType::PICKUP_GLOVEZ	include/Gruntz/PickupType.h	27	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_GOKART	enumerator	PickupType::PICKUP_GOKART	include/Gruntz/PickupType.h	14	ours			a97daf280bc3	pending	
@@ -6586,7 +6584,7 @@ enumerator:PickupType::PICKUP_ROIDZ	enumerator	PickupType::PICKUP_ROIDZ	include/
 enumerator:PickupType::PICKUP_SCREENSHAKE	enumerator	PickupType::PICKUP_SCREENSHAKE	include/Gruntz/PickupType.h	5	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_SCROLL	enumerator	PickupType::PICKUP_SCROLL	include/Gruntz/PickupType.h	31	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_SHIELD	enumerator	PickupType::PICKUP_SHIELD	include/Gruntz/PickupType.h	27	ours			a97daf280bc3	pending	
-enumerator:PickupType::PICKUP_SHOVEL	enumerator	PickupType::PICKUP_SHOVEL	include/Gruntz/PickupType.h	34	ours			a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_SHOVEL	enumerator	PickupType::PICKUP_SHOVEL	include/Gruntz/PickupType.h	36	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_SPRING	enumerator	PickupType::PICKUP_SPRING	include/Gruntz/PickupType.h	35	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_SPY	enumerator	PickupType::PICKUP_SPY	include/Gruntz/PickupType.h	35	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_SQUEAKTOY	enumerator	PickupType::PICKUP_SQUEAKTOY	include/Gruntz/PickupType.h	11	ours			a97daf280bc3	pending	
@@ -6596,7 +6594,7 @@ enumerator:PickupType::PICKUP_SWORD	enumerator	PickupType::PICKUP_SWORD	include/
 enumerator:PickupType::PICKUP_TIMEBOMB	enumerator	PickupType::PICKUP_TIMEBOMB	include/Gruntz/PickupType.h	36	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_TIMEDPOWERUP_FIRST	enumerator	PickupType::PICKUP_TIMEDPOWERUP_FIRST	include/Gruntz/PickupType.h	5	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_TIMEDPOWERUP_LAST	enumerator	PickupType::PICKUP_TIMEDPOWERUP_LAST	include/Gruntz/PickupType.h	4	ours			a97daf280bc3	pending	
-enumerator:PickupType::PICKUP_TOOB	enumerator	PickupType::PICKUP_TOOB	include/Gruntz/PickupType.h	47	ours			a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_TOOB	enumerator	PickupType::PICKUP_TOOB	include/Gruntz/PickupType.h	49	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_TOYBOX	enumerator	PickupType::PICKUP_TOYBOX	include/Gruntz/PickupType.h	9	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_TOYZ_FIRST	enumerator	PickupType::PICKUP_TOYZ_FIRST	include/Gruntz/PickupType.h	23	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_TOYZ_LAST	enumerator	PickupType::PICKUP_TOYZ_LAST	include/Gruntz/PickupType.h	8	ours			a97daf280bc3	pending	
@@ -6604,7 +6602,7 @@ enumerator:PickupType::PICKUP_W	enumerator	PickupType::PICKUP_W	include/Gruntz/P
 enumerator:PickupType::PICKUP_WAND	enumerator	PickupType::PICKUP_WAND	include/Gruntz/PickupType.h	40	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_WARPSTONE	enumerator	PickupType::PICKUP_WARPSTONE	include/Gruntz/PickupType.h	39	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_WELDER	enumerator	PickupType::PICKUP_WELDER	include/Gruntz/PickupType.h	32	ours			a97daf280bc3	pending	
-enumerator:PickupType::PICKUP_WINGZ	enumerator	PickupType::PICKUP_WINGZ	include/Gruntz/PickupType.h	61	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
+enumerator:PickupType::PICKUP_WINGZ	enumerator	PickupType::PICKUP_WINGZ	include/Gruntz/PickupType.h	63	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_YOYO	enumerator	PickupType::PICKUP_YOYO	include/Gruntz/PickupType.h	13	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
 file:Play.h	file	Play.h	include/Gruntz/Play.h	45	ours			2ca5d403d11f	pending	
 class:CPlay	class	CPlay	include/Gruntz/Play.h	323	rtti	RTTI class CPlay		1853af17622f	auto:rtti	
@@ -6940,7 +6938,7 @@ enumerator:PlayerCommandKind::PLAYERCMD_USE_TOY_AT_POINT	enumerator	PlayerComman
 enumerator:PlayerCommandKind::PLAYERCMD_USE_TOY_ON_GRUNT	enumerator	PlayerCommandKind::PLAYERCMD_USE_TOY_ON_GRUNT	include/Gruntz/PlayerCommandKind.h	2	ours			cde66fb42ced	pending	
 file:PlayerSlot.h	file	PlayerSlot.h	include/Gruntz/PlayerSlot.h	76	ours			785851270abd	pending	
 enum:PlayerSlot	enum	PlayerSlot	include/Gruntz/PlayerSlot.h	15	editor	level-editor-labels.md		12180a910044	auto:editor	
-enumerator:PLAYER_SLOT_COUNT	enumerator	PLAYER_SLOT_COUNT	include/Gruntz/PlayerSlot.h	56	ours			c73ddb583a60	pending	
+enumerator:PLAYER_SLOT_COUNT	enumerator	PLAYER_SLOT_COUNT	include/Gruntz/PlayerSlot.h	60	ours			c73ddb583a60	pending	
 enumerator:PlayerSlot::PLAYER_SLOT_0	enumerator	PlayerSlot::PLAYER_SLOT_0	include/Gruntz/PlayerSlot.h	12	ours			c73ddb583a60	pending	
 enumerator:PlayerSlot::PLAYER_SLOT_1	enumerator	PlayerSlot::PLAYER_SLOT_1	include/Gruntz/PlayerSlot.h	12	ours			c73ddb583a60	pending	
 enumerator:PlayerSlot::PLAYER_SLOT_2	enumerator	PlayerSlot::PLAYER_SLOT_2	include/Gruntz/PlayerSlot.h	12	ours			c73ddb583a60	pending	
@@ -7579,7 +7577,7 @@ method:CSecretTeleporterTrigger::RegisterActs	method	CSecretTeleporterTrigger::R
 method:CSecretTeleporterTrigger::SerializeDispatch	method	CSecretTeleporterTrigger::SerializeDispatch	include/Gruntz/SecretTeleporterTrigger.h	0	ours			d80960b41ac4	pending	
 method:CSecretTeleporterTrigger::SpawnTeleporter	method	CSecretTeleporterTrigger::SpawnTeleporter	include/Gruntz/SecretTeleporterTrigger.h	1	ours			d80960b41ac4	pending	
 file:SerialArchive.h	file	SerialArchive.h	include/Gruntz/SerialArchive.h	164	ours			0636da84f360	pending	
-enum:SerialMode	enum	SerialMode	include/Gruntz/SerialArchive.h	200	ours			103d3f2aab04	pending	
+enum:SerialMode	enum	SerialMode	include/Gruntz/SerialArchive.h	199	ours			103d3f2aab04	pending	
 enumerator:SERIAL_NAME_LEN	enumerator	SERIAL_NAME_LEN	include/Gruntz/SerialArchive.h	219	ours			f781174f84af	pending	
 enumerator:SerialMode::SERIAL_CREATE	enumerator	SerialMode::SERIAL_CREATE	include/Gruntz/SerialArchive.h	2	ours			f781174f84af	pending	
 enumerator:SerialMode::SERIAL_CREATE_BY_SERIAL_ID	enumerator	SerialMode::SERIAL_CREATE_BY_SERIAL_ID	include/Gruntz/SerialArchive.h	2	ours			f781174f84af	pending	
@@ -8694,7 +8692,7 @@ global:g_traitorMode	global	g_traitorMode	include/Gruntz/TraitorMode.h	12	ours		
 file:TriggerGridDimensions.h	file	TriggerGridDimensions.h	include/Gruntz/TriggerGridDimensions.h	63	ours			1bd73bd91522	pending	
 enumerator:TM_UNITS_PER_PLAYER	enumerator	TM_UNITS_PER_PLAYER	include/Gruntz/TriggerGridDimensions.h	71	ours			ddb609283211	pending	
 file:TriggerMgr.h	file	TriggerMgr.h	include/Gruntz/TriggerMgr.h	58	ours			c7ca242e56c3	pending	
-class:CTriggerMgr	class	CTriggerMgr	include/Gruntz/TriggerMgr.h	112	ours			ea6c830f951d	pending	
+class:CTriggerMgr	class	CTriggerMgr	include/Gruntz/TriggerMgr.h	111	ours			ea6c830f951d	pending	
 field:CTriggerMgr::HitSpanArg::m_outPlayerIndex	field	CTriggerMgr::HitSpanArg::m_outPlayerIndex	include/Gruntz/TriggerMgr.h	2	ours			1fae05026289	pending	
 field:CTriggerMgr::HitSpanArg::m_span	field	CTriggerMgr::HitSpanArg::m_span	include/Gruntz/TriggerMgr.h	2	ours			1fae05026289	pending	
 field:CTriggerMgr::m_actionOptionsMenu	field	CTriggerMgr::m_actionOptionsMenu	include/Gruntz/TriggerMgr.h	26	ours			1fae05026289	pending	
@@ -8837,7 +8835,7 @@ method:CUFO::UpdateMovement	method	CUFO::UpdateMovement	include/Gruntz/Ufo.h	0	o
 file:UserLogic.h	file	UserLogic.h	include/Gruntz/UserLogic.h	91	ours			336ce941ac99	pending	
 class:CTileTrigger	class	CTileTrigger	include/Gruntz/UserLogic.h	21	rtti	RTTI class CTileTrigger		1478f6e8e213	auto:rtti	
 class:CUserBase	class	CUserBase	include/Gruntz/UserLogic.h	2	rtti	RTTI class CUserBase		1478f6e8e213	auto:rtti	
-class:CUserLogic	class	CUserLogic	include/Gruntz/UserLogic.h	377	rtti	RTTI class CUserLogic		1478f6e8e213	auto:rtti	
+class:CUserLogic	class	CUserLogic	include/Gruntz/UserLogic.h	370	rtti	RTTI class CUserLogic		1478f6e8e213	auto:rtti	
 class:CWapX	class	CWapX	include/Gruntz/UserLogic.h	122	rtti	RTTI class CWapX		1478f6e8e213	auto:rtti	
 enum:CUserLogic::EInlineBase	enum	CUserLogic::EInlineBase	include/Gruntz/UserLogic.h	9	ours			27926168fed3	pending	
 enumerator:CUserLogic::EInlineBase::INLINE_BASE	enumerator	CUserLogic::EInlineBase::INLINE_BASE	include/Gruntz/UserLogic.h	80	ours			a563dcca485f	pending	
@@ -9335,18 +9333,18 @@ global:g_warpUStep	global	g_warpUStep	include/Image/WarpTextureBlit.h	6	ours			d
 global:g_warpV	global	g_warpV	include/Image/WarpTextureBlit.h	12	ours			d8aebb2726a1	pending	
 global:g_warpVStep	global	g_warpVStep	include/Image/WarpTextureBlit.h	9	ours			d8aebb2726a1	pending	
 file:Ints.h	file	Ints.h	include/Ints.h	263	ours			147c9098506d	pending	
-typedef:b32	typedef	b32	include/Ints.h	805	ours			384d2ce2574b	pending	
+typedef:b32	typedef	b32	include/Ints.h	889	ours			384d2ce2574b	pending	
 typedef:i16	typedef	i16	include/Ints.h	94	ours			384d2ce2574b	pending	
-typedef:i32	typedef	i32	include/Ints.h	14871	ours			384d2ce2574b	pending	
+typedef:i32	typedef	i32	include/Ints.h	14778	ours			384d2ce2574b	pending	
 typedef:i64	typedef	i64	include/Ints.h	39	ours			384d2ce2574b	pending	
 typedef:i8	typedef	i8	include/Ints.h	3	ours			384d2ce2574b	pending	
 typedef:u16	typedef	u16	include/Ints.h	450	ours			384d2ce2574b	pending	
-typedef:u32	typedef	u32	include/Ints.h	1293	ours			384d2ce2574b	pending	
+typedef:u32	typedef	u32	include/Ints.h	1292	ours			384d2ce2574b	pending	
 typedef:u64	typedef	u64	include/Ints.h	0	ours			384d2ce2574b	pending	
 typedef:u8	typedef	u8	include/Ints.h	864	ours			384d2ce2574b	pending	
 file:FileMem.h	file	FileMem.h	include/Io/FileMem.h	99	ours			96f42def7bbf	pending	
 class:CFileMem	class	CFileMem	include/Io/FileMem.h	9	ours			00744439eeba	pending	
-class:CFileMemBase	class	CFileMemBase	include/Io/FileMem.h	352	ours			00744439eeba	pending	
+class:CFileMemBase	class	CFileMemBase	include/Io/FileMem.h	351	ours			00744439eeba	pending	
 field:CFileMem::m_file	field	CFileMem::m_file	include/Io/FileMem.h	5	ours			fd70de9ee484	pending	
 field:CFileMem::m_length	field	CFileMem::m_length	include/Io/FileMem.h	5	ours			fd70de9ee484	pending	
 field:CFileMem::m_offset	field	CFileMem::m_offset	include/Io/FileMem.h	6	ours			fd70de9ee484	pending	
@@ -10493,10 +10491,10 @@ enumerator:SCREEN_HALF_W_PX	enumerator	SCREEN_HALF_W_PX	include/Wap32/ScreenGeom
 enumerator:SCREEN_H_PX	enumerator	SCREEN_H_PX	include/Wap32/ScreenGeometry.h	30	ours			71ec45a95e25	pending	
 enumerator:SCREEN_W_PX	enumerator	SCREEN_W_PX	include/Wap32/ScreenGeometry.h	39	ours			71ec45a95e25	pending	
 file:TileGeometry.h	file	TileGeometry.h	include/Wap32/TileGeometry.h	95	ours			94298d828130	pending	
-enumerator:TILE_HALF_PX	enumerator	TILE_HALF_PX	include/Wap32/TileGeometry.h	180	ours			5029fe5bd043	pending	
+enumerator:TILE_HALF_PX	enumerator	TILE_HALF_PX	include/Wap32/TileGeometry.h	188	ours			5029fe5bd043	pending	
 enumerator:TILE_MASK_PX	enumerator	TILE_MASK_PX	include/Wap32/TileGeometry.h	62	ours			5029fe5bd043	pending	
 enumerator:TILE_SHIFT_PX	enumerator	TILE_SHIFT_PX	include/Wap32/TileGeometry.h	521	ours			5029fe5bd043	pending	
-enumerator:TILE_SIZE_PX	enumerator	TILE_SIZE_PX	include/Wap32/TileGeometry.h	136	ours			5029fe5bd043	pending	
+enumerator:TILE_SIZE_PX	enumerator	TILE_SIZE_PX	include/Wap32/TileGeometry.h	144	ours			5029fe5bd043	pending	
 function:SquaredDistance	function	SquaredDistance	include/Wap32/TileGeometry.h	17	lineage	reassess-sqr-tile-geometry		ac3fd946a593	auto:lineage	
 macro:CLAMP_UPPER_INPLACE	macro	CLAMP_UPPER_INPLACE	include/Wap32/TileGeometry.h	12	ours			835b602f7db2	pending	
 macro:ROUND_BIAS_FOR_SIGN	macro	ROUND_BIAS_FOR_SIGN	include/Wap32/TileGeometry.h	4	ours			835b602f7db2	pending	
@@ -11430,26 +11428,29 @@ file:AniPlayer.cpp	file	AniPlayer.cpp	src/Gruntz/AniPlayer.cpp	1	ours			328fc5bc
 file:AreaMgr.cpp	file	AreaMgr.cpp	src/Gruntz/AreaMgr.cpp	1	ours			965530dcfc61	pending	
 file:Attract.cpp	file	Attract.cpp	src/Gruntz/Attract.cpp	1	ours			1d0defcf23d5	pending	
 file:AttractState.cpp	file	AttractState.cpp	src/Gruntz/AttractState.cpp	1	ours			1ed7b8542d68	pending	
-file:BattlezDlgColors.cpp	file	BattlezDlgColors.cpp	src/Gruntz/BattlezDlgColors.cpp	1	ours			d5074dedee64	pending	
-file:BattlezMapConfig.cpp	file	BattlezMapConfig.cpp	src/Gruntz/BattlezMapConfig.cpp	1	ours			271c1379f738	pending	
-function:AdoptBattlezRoute@BattlezMapConfig.cpp	function	AdoptBattlezRoute	src/Gruntz/BattlezMapConfig.cpp	2	ours			eacbb7c84fbd	pending	
-function:BattlezEnemyInRect@BattlezMapConfig.cpp	function	BattlezEnemyInRect	src/Gruntz/BattlezMapConfig.cpp	1	ours			eacbb7c84fbd	pending	
-function:BattlezMapConfigAcceptAlwaysArg@BattlezMapConfig.cpp	function	BattlezMapConfigAcceptAlwaysArg	src/Gruntz/BattlezMapConfig.cpp	0	ours			eacbb7c84fbd	pending	
-function:BattlezMapConfigAcceptAlwaysSixArgs@BattlezMapConfig.cpp	function	BattlezMapConfigAcceptAlwaysSixArgs	src/Gruntz/BattlezMapConfig.cpp	0	ours			eacbb7c84fbd	pending	
-function:CanClaimDiagonal@BattlezMapConfig.cpp	function	CanClaimDiagonal	src/Gruntz/BattlezMapConfig.cpp	4	ours			eacbb7c84fbd	pending	
-function:CheckBattlezUnitContact@BattlezMapConfig.cpp	function	CheckBattlezUnitContact	src/Gruntz/BattlezMapConfig.cpp	1	ours			eacbb7c84fbd	pending	
-function:DelayOrdersAfterEscape@BattlezMapConfig.cpp	function	DelayOrdersAfterEscape	src/Gruntz/BattlezMapConfig.cpp	4	ours			eacbb7c84fbd	pending	
-global:s_gruntDirSpare@BattlezMapConfig.cpp	global	s_gruntDirSpare	src/Gruntz/BattlezMapConfig.cpp	0	ours			38a1a4170a54	pending	
-file:BattlezRepath.cpp	file	BattlezRepath.cpp	src/Gruntz/BattlezRepath.cpp	1	ours			99e7d63b135e	pending	
-file:BattlezReservePlace.cpp	file	BattlezReservePlace.cpp	src/Gruntz/BattlezReservePlace.cpp	1	ours			9c1568b38b4c	pending	
-file:BattlezRetarget.cpp	file	BattlezRetarget.cpp	src/Gruntz/BattlezRetarget.cpp	1	ours			f66d8bc30d66	pending	
-function:ClearBattlezRoute@BattlezRetarget.cpp	function	ClearBattlezRoute	src/Gruntz/BattlezRetarget.cpp	1	ours			13585fcf1ebe	pending	
-function:NearAttackWaypoint@BattlezRetarget.cpp	function	NearAttackWaypoint	src/Gruntz/BattlezRetarget.cpp	1	ours			13585fcf1ebe	pending	
-file:BattlezSpawnCheck.cpp	file	BattlezSpawnCheck.cpp	src/Gruntz/BattlezSpawnCheck.cpp	1	ours			e349caa44e27	pending	
-function:CancelQueuedSpawn@BattlezSpawnCheck.cpp	function	CancelQueuedSpawn	src/Gruntz/BattlezSpawnCheck.cpp	2	ours			a14ee00afec0	pending	
-file:BattlezSpecialAnim.cpp	file	BattlezSpecialAnim.cpp	src/Gruntz/BattlezSpecialAnim.cpp	1	ours			ac1c6afac11a	pending	
-file:BattlezUnitStep.cpp	file	BattlezUnitStep.cpp	src/Gruntz/BattlezUnitStep.cpp	1	ours			e28e101ca9dc	pending	
-global:g_battlezRoutePassableMask@BattlezUnitStep.cpp	global	g_battlezRoutePassableMask	src/Gruntz/BattlezUnitStep.cpp	4	ours			eb1cc9aa1680	pending	
+file:BattlezDlgColors.cpp	file	BattlezDlgColors.cpp	src/Gruntz/BattlezDlgColors.cpp	1	ours			d5074dedee64	keep	named for the class it holds (CBattlezDlgColors); the unit also holds the CBattlezDlgCustom constructor at 0x18030 while the rest of that class is in customleveldlg: the object boundary 0x17d48..0x180e0 deserves a check by the dialogs lane
+file:BattlezMapConfig.cpp	file	BattlezMapConfig.cpp	src/Gruntz/BattlezMapConfig.cpp	1	ours			271c1379f738	rename:BattlezAiController.cpp	proposal (units.toml, config tables): the file is the CBattlezAiController class; LoadConfig is one method of 46
+function:AdoptBattlezRoute@BattlezMapConfig.cpp	function	AdoptBattlezRoute	src/Gruntz/BattlezMapConfig.cpp	2	ours			eacbb7c84fbd	keep	file-local helper, two sites
+function:BattlezMapConfigAcceptAlwaysArg@BattlezMapConfig.cpp	function	BattlezMapConfigAcceptAlwaysArg	src/Gruntz/BattlezMapConfig.cpp	0	ours			eacbb7c84fbd	todo	@identity-TODO stub, zero references
+function:BattlezMapConfigAcceptAlwaysSixArgs@BattlezMapConfig.cpp	function	BattlezMapConfigAcceptAlwaysSixArgs	src/Gruntz/BattlezMapConfig.cpp	0	ours			eacbb7c84fbd	todo	@identity-TODO stub, zero references
+function:CanClaimDiagonal@BattlezMapConfig.cpp	function	CanClaimDiagonal	src/Gruntz/BattlezMapConfig.cpp	4	ours			eacbb7c84fbd	keep	file-local helper of ClaimTilesAround, four sites
+function:DelayOrdersAfterEscape@BattlezMapConfig.cpp	function	DelayOrdersAfterEscape	src/Gruntz/BattlezMapConfig.cpp	4	ours			eacbb7c84fbd	keep	file-local helper of the time-bomb escape, four sites
+global:g_battlezClaimSearchActive@BattlezMapConfig.cpp	global	g_battlezClaimSearchActive	src/Gruntz/BattlezMapConfig.cpp	4	ours			38a1a4170a54	pending	
+global:g_battlezClaimTargetCol@BattlezMapConfig.cpp	global	g_battlezClaimTargetCol	src/Gruntz/BattlezMapConfig.cpp	2	ours			38a1a4170a54	pending	
+global:g_battlezClaimTargetRow@BattlezMapConfig.cpp	global	g_battlezClaimTargetRow	src/Gruntz/BattlezMapConfig.cpp	2	ours			38a1a4170a54	pending	
+global:g_battlezWandUseChanceDenominator@BattlezMapConfig.cpp	global	g_battlezWandUseChanceDenominator	src/Gruntz/BattlezMapConfig.cpp	4	ours			38a1a4170a54	pending	
+global:s_gruntDirSpare@BattlezMapConfig.cpp	global	s_gruntDirSpare	src/Gruntz/BattlezMapConfig.cpp	0	ours			38a1a4170a54	todo	@identity-TODO added: 0x24 unreferenced .bss bytes with an empty initializer; the name and the cell type are guesses
+file:BattlezRepath.cpp	file	BattlezRepath.cpp	src/Gruntz/BattlezRepath.cpp	1	ours			99e7d63b135e	rename:BattlezGooPuddle.cpp	proposal (units.toml, config tables): its own retail object; holds the BZTASK_CARRY_GOOBER handler RouteToNearestGooPuddle and HasAvailableGooPuddleAt, no repath
+file:BattlezReservePlace.cpp	file	BattlezReservePlace.cpp	src/Gruntz/BattlezReservePlace.cpp	1	ours			9c1568b38b4c	todo	its own retail object with one unreferenced method, ForcePlaceFromReserve; neither name is established
+file:BattlezRetarget.cpp	file	BattlezRetarget.cpp	src/Gruntz/BattlezRetarget.cpp	1	ours			f66d8bc30d66	rename:BattlezSpyCarrier.cpp	proposal (units.toml, config tables): its own retail object; holds the BZTASK_CARRY_SPY handler, renamed SendSpyToEnemyBase
+function:ClearBattlezRoute@BattlezRetarget.cpp	function	ClearBattlezRoute	src/Gruntz/BattlezRetarget.cpp	1	ours			13585fcf1ebe	keep	file-local helper
+function:NearAttackWaypoint@BattlezRetarget.cpp	function	NearAttackWaypoint	src/Gruntz/BattlezRetarget.cpp	1	ours			13585fcf1ebe	keep	file-local helper
+file:BattlezSpawnCheck.cpp	file	BattlezSpawnCheck.cpp	src/Gruntz/BattlezSpawnCheck.cpp	1	ours			e349caa44e27	todo	its own retail object; holds the handler of task 7, which nothing assigns; see BZTASK_CHECK_QUEUED_SPAWN
+function:CancelQueuedSpawn@BattlezSpawnCheck.cpp	function	CancelQueuedSpawn	src/Gruntz/BattlezSpawnCheck.cpp	2	ours			a14ee00afec0	todo	follows CheckQueuedSpawnTile, whose meaning is not established
+file:BattlezSpecialAnim.cpp	file	BattlezSpecialAnim.cpp	src/Gruntz/BattlezSpecialAnim.cpp	1	ours			ac1c6afac11a	todo	its own retail object; holds CanIssueAiOrders (and a zErrHandling inline copy); "SpecialAnim" names only the act-letter tests
+file:BattlezUnitStep.cpp	file	BattlezUnitStep.cpp	src/Gruntz/BattlezUnitStep.cpp	1	ours			e28e101ca9dc	keep	its own retail object; holds the handlers of tasks 2, 3 and 4 (PursueNearbyEnemy, TrackAssignedEnemy, AdvanceToEnemyBase)
+global:g_battlezRouteBlockedMask@BattlezUnitStep.cpp	global	g_battlezRouteBlockedMask	src/Gruntz/BattlezUnitStep.cpp	6	ours			eb1cc9aa1680	pending	
+global:g_battlezRoutePassableMask@BattlezUnitStep.cpp	global	g_battlezRoutePassableMask	src/Gruntz/BattlezUnitStep.cpp	4	ours			eb1cc9aa1680	keep	the passable mask AdvanceToEnemyBase restores; its place in retail's .bss fits the name
 file:BootyStateActivate.cpp	file	BootyStateActivate.cpp	src/Gruntz/BootyStateActivate.cpp	1	ours			5ef2587efead	pending	
 global:g_bootyCheatMessages@BootyStateActivate.cpp	global	g_bootyCheatMessages	src/Gruntz/BootyStateActivate.cpp	6	ours			647d6b94e6fc	pending	
 global:g_bootyStatIconPositions@BootyStateActivate.cpp	global	g_bootyStatIconPositions	src/Gruntz/BootyStateActivate.cpp	3	ours			647d6b94e6fc	pending	
@@ -11465,7 +11466,7 @@ file:Brickz.cpp	file	Brickz.cpp	src/Gruntz/Brickz.cpp	1	ours			1c9c168a2e2f	pend
 file:BrickzCellFlags.cpp	file	BrickzCellFlags.cpp	src/Gruntz/BrickzCellFlags.cpp	1	ours			1edcf34591f5	pending	
 file:BrickzLoad.cpp	file	BrickzLoad.cpp	src/Gruntz/BrickzLoad.cpp	1	ours			4f74604dbfe6	pending	
 function:MarkExitArea@BrickzLoad.cpp	function	MarkExitArea	src/Gruntz/BrickzLoad.cpp	1	ours			f33435c4fa5a	pending	
-file:BzKindDispatch.cpp	file	BzKindDispatch.cpp	src/Gruntz/BzKindDispatch.cpp	1	ours			c9d9c21a7adf	pending	
+file:BzKindDispatch.cpp	file	BzKindDispatch.cpp	src/Gruntz/BzKindDispatch.cpp	1	ours			c9d9c21a7adf	rename:LatencyListDispatch.cpp	proposal (units.toml, config tables): its own retail object holding CLatencyList::Dispatch, a switch on NetConnectionType; nothing of Battlez or a "kind"
 file:ChainForward.cpp	file	ChainForward.cpp	src/Gruntz/ChainForward.cpp	1	ours			358809eab1be	pending	
 file:ChatBoxOwner.cpp	file	ChatBoxOwner.cpp	src/Gruntz/ChatBoxOwner.cpp	1	ours			4175dbb6b531	pending	
 function:ChatBoxOwnerReturnTrue@ChatBoxOwner.cpp	function	ChatBoxOwnerReturnTrue	src/Gruntz/ChatBoxOwner.cpp	0	ours			16201aca0fa2	pending	
