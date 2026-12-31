@@ -18,6 +18,7 @@ include/Lith/basehash.h	avp2-lith-basehash-h
 include/Lith/virtlist.h	avp2-lith-virtlist-h
 include/Lith/dprintf.h	avp2-lith-dprintf-h
 include/Lith/lith.h	avp2-lith-lith-h
+include/Lith/lithtypes.h	avp2-lith-lithtypes-h
 include/Lith/dprintfinternals.h	dprintf-private-declaration-placement
 src/RezMgr/rezmgr.cpp	src-libs-rezmgr-rezmgr-cpp
 src/RezMgr/rezhash.cpp	src-libs-rezmgr-rezhash-cpp

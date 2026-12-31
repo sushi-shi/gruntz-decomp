@@ -1,7 +1,11 @@
 #ifndef GRUNTZ_RVA_H
 #define GRUNTZ_RVA_H
 
+// A project whose sources are a surviving text declares none of our integer
+// names in front of its functions (its prelude defines the switch).
+#ifndef GRUNTZ_NO_PROJECT_INTS
 #include <Ints.h>
+#endif
 
 #if defined(__clang__) && defined(GRUNTZ_EMIT_META)
 
