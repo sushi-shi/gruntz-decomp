@@ -2170,21 +2170,23 @@ i32 CGrunt::StartExitAnimation() {
 
     SET_ANIMATION_ACT("B");
 
-    CAnimationSequence* found;
-    i32 r = GetRandom(480);
-    if (r > 0x140) {
-        found = m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation("GRUNTZ_EXITZ_ONE");
+    CAnimationSequence* exitAnimation;
+    i32 roll = GetRandom(480);
+    if (roll > 320) {
+        exitAnimation =
+            m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation("GRUNTZ_EXITZ_ONE");
         PLAY_VOICE_IF_VISIBLE(VOICE_EXITZ_ONE);
-    } else if (r > 0xa0) {
-        found = m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation("GRUNTZ_EXITZ_TWO");
+    } else if (roll > 160) {
+        exitAnimation =
+            m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation("GRUNTZ_EXITZ_TWO");
         PLAY_VOICE_IF_VISIBLE(VOICE_EXITZ_TWO);
     } else {
-        found =
+        exitAnimation =
             m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation("GRUNTZ_EXITZ_THREE");
         PLAY_VOICE_IF_VISIBLE(VOICE_EXITZ_THREE);
     }
 
-    CWapX::ApplyAnimation(found, 0);
+    CWapX::ApplyAnimation(exitAnimation, 0);
     i32 frame = static_cast<CAniFrameRecord*>(
                     m_wwdObject->GetAnimationCursor().GetAnimation()->AtChecked(0)
     )
@@ -2199,16 +2201,17 @@ i32 CGrunt::UpdateExitAnimation() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (m_wwdObject->GetAnimationCursor().IsComplete()) {
         if (m_deathType == GRUNT_DEATH_WARPOUT) {
-            CState* st = g_gameReg->GetCurrentState();
-            i32 lvl = st->m_levelIndex + 0x64;
-            CString s;
-            s.Format("WORLDZ\\LEVEL%i", lvl);
-            if (st->m_levelResources->GetRezFromPath(static_cast<LPCTSTR>(s), REZ_TAG_WWD)) {
+            CState* state = g_gameReg->GetCurrentState();
+            i32 world = state->m_levelIndex + 100;
+            CString worldName;
+            worldName.Format("WORLDZ\\LEVEL%i", world);
+            if (state->m_levelResources
+                    ->GetRezFromPath(static_cast<LPCTSTR>(worldName), REZ_TAG_WWD)) {
                 PostMessageA(
                     g_gameReg->GetGameWindow()->GetHwnd(),
                     WM_COMMAND,
                     IDX(CMD_LOAD_WORLD),
-                    lvl
+                    world
                 );
             }
         }
