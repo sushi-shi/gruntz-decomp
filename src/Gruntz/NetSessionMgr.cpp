@@ -39,6 +39,8 @@ RVA_DYNINIT(0x000bef50, 0x1f, s_freeList)
 template<> DATA(0x0024aca8)
 CPtrList CPtrListPool<GruntRec>::s_freeList(0xa);
 
+static void NoopSync(CGruntzCommand* command);
+
 RVA(0x000bef80, 0x51)
 i32 CNetSession::Initialize(CGruntzMgr* mgr, CMulti* owner, CNetMgr* netMgr) {
     if (mgr == NULL) {
@@ -325,7 +327,7 @@ i32 CNetSession::SendTick() {
 }
 
 RVA(0x000bfb20, 0x1)
-void NoopSync(CGruntzCommand*) {}
+static void NoopSync(CGruntzCommand*) {}
 
 RVA(0x000bfb40, 0xe2)
 i32 CNetSession::RelayDrainingRecords() {

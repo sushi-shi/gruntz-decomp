@@ -36,3 +36,18 @@ i32 CFileLog::IsLoggingEnabled() {
 
 RVA(0x000bd4a0, 0x3)
 void CMulti::WriteTag(const char*) {}
+
+// @identity-TODO FileLogNoOp - FileStream.cpp ownership follows from its place
+// behind WriteTag, ahead of the next object's first initializer, and from its
+// incremental-link thunk, which proves an external symbol. No caller,
+// address-taker, or operand survives to prove the name or a receiver type.
+// @dead-code
+// Zero-ref: retail has no caller or address-taking reference.
+RVA(0x000bd4c0, 0x1)
+void FileLogNoOp() {}
+
+// @identity-TODO FileLogNoOpNext - same evidence as FileLogNoOp.
+// @dead-code
+// Zero-ref: retail has no caller or address-taking reference.
+RVA(0x000bd4e0, 0x1)
+void FileLogNoOpNext() {}

@@ -377,3 +377,20 @@ int TempFileExists(SaveSlot* p) {
     }
     return 0;
 }
+
+// @identity-TODO SlotCheatsUsed - SaveGame.cpp ownership follows from its place
+// behind TempFileExists and from its incremental-link thunk, which proves an
+// external symbol. `ret 4` proves one callee-popped pointer, but not whether the
+// original was a member, nor its name: the body tests SAVESLOT_CHEATS_USED.
+// @early-stop
+// Retail loads the whole flag dword and masks it to a byte before the shift;
+// a byte member, a byte cast and an eight-bit field all narrow the load instead.
+// @dead-code
+// Zero-ref: retail has no caller or address-taking reference.
+RVA(0x000e57d0, 0x1a)
+i32 __stdcall SlotCheatsUsed(SaveSlot* p) {
+    if (p == NULL) {
+        return 0;
+    }
+    return (p->m_flags & SAVESLOT_CHEATS_USED) != 0;
+}

@@ -56,6 +56,8 @@ i32 g_latencyDisplayTick;
 DATA(0x0021243c)
 char g_usingCmdDelay[] = "Using CmdDelay of %d and ResendDelay of %d.";
 
+static LRESULT CALLBACK MultiMapComboEditProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
+
 RVA(0x000c1750, 0x88)
 CMultiStartDlg::CMultiStartDlg(CGruntzMgr* gameManager, CWnd* pParent)
     : CDialog(0xc5, pParent), m_reserved74(0xa) {
@@ -99,7 +101,7 @@ i32 CMultiStartDlg::InitializeWorldCombo() {
 }
 
 RVA(0x000c1a10, 0x70)
-LRESULT CALLBACK MultiMapComboEditProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
+static LRESULT CALLBACK MultiMapComboEditProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
     if (msg == WM_SETTEXT) {
         if (strcmp("", reinterpret_cast<LPCTSTR>(lParam)) == 0) {
             return 0;

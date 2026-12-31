@@ -296,8 +296,4 @@ extern b32 g_watchdogBusy;
 extern i32 g_netStatsTick;
 extern i32 g_latencyDisplayTick;
 
-LRESULT CALLBACK MultiMapComboEditProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
-
-i32 CALLBACK BattlezMapComboEditProc(HWND, UINT, WPARAM, LPARAM);
-
 #endif // SRC_GRUNTZ_DIALOGS_H

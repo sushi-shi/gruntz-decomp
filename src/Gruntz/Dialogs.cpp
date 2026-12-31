@@ -35,6 +35,8 @@ WNDPROC g_savedDlgWndProc;
 DATA(0x00229d14)
 b32 g_battlezResetOptions;
 
+static i32 CALLBACK BattlezMapComboEditProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
+
 RVA(0x00014b10, 0x5)
 void CBattlezDlg::OnPaint() {
     Default();
@@ -306,7 +308,7 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
 }
 
 RVA(0x00015a10, 0x70)
-i32 CALLBACK BattlezMapComboEditProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
+static i32 CALLBACK BattlezMapComboEditProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
     if (msg == WM_SETTEXT) {
 
         MsgParam text;

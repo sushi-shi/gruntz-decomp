@@ -35,6 +35,4 @@ extern char g_lobbyRecvBuf[NET_RECEIVE_BUFFER_BYTES];
 extern NetCmdSendMsg g_netCmdSendMsg;
 extern NetGruntRecMsg g_netGruntRecMsg;
 
-void NoopSync(CGruntzCommand* p);
-
 #endif // GRUNTZ_NET_NETCMDSLOT_H
