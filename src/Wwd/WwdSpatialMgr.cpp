@@ -85,7 +85,6 @@ i32 CWwdSpatialMgr::ActivateKeepActiveFromGrid(CWwdGrid* grid) {
     return count;
 }
 
-// @early-stop
 RVA(0x00168500, 0x3af)
 i32 CWwdSpatialMgr::DeactivateOutside(i32 centerX, i32 centerY) {
     i32 count = 0;

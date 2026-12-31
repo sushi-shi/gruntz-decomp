@@ -36,6 +36,7 @@
 #include <Wwd/WwdGameObjectFamily.h>
 #include <Wwd/WwdObjMgrInline.h>
 #include <Wwd/WwdObjMgrMacros.h>
+#include <Wwd/WwdRectOverlapInline.h>
 
 #include <new>
 
@@ -362,22 +363,18 @@ void CDDrawChildGroup::UpdateObjects(i32 advanceClock) {
 RVA(0x00159c90, 0x23)
 void CDDrawChildGroup::RenderChildren(CRenderBuffer* target) {
     POSITION n = m_list.GetHeadPosition();
-    if (n != NULL) {
-        do {
-            CGameObject* cur_obj = NextChild(n);
-            cur_obj->Render(target);
-        } while (n != NULL);
+    while (n != NULL) {
+        CGameObject* cur_obj = NextChild(n);
+        cur_obj->Render(target);
     }
 }
 
 RVA(0x00159cc0, 0x2a)
 void CDDrawChildGroup::BltDirtyChildren(CRenderBuffer* dst, CRenderBuffer* src) {
     POSITION n = m_list.GetHeadPosition();
-    if (n != NULL) {
-        do {
-            CGameObject* cur_obj = NextChild(n);
-            cur_obj->BltDirty(dst, src);
-        } while (n != NULL);
+    while (n != NULL) {
+        CGameObject* cur_obj = NextChild(n);
+        cur_obj->BltDirty(dst, src);
     }
 }
 
@@ -388,11 +385,9 @@ void CDDrawChildGroup::BltDirtyChildrenEx(
     CRenderBuffer* restoreSrc
 ) {
     POSITION n = m_list.GetHeadPosition();
-    if (n != NULL) {
-        do {
-            CGameObject* cur_obj = NextChild(n);
-            cur_obj->BltDirtyEx(dst, src, restoreSrc);
-        } while (n != NULL);
+    while (n != NULL) {
+        CGameObject* cur_obj = NextChild(n);
+        cur_obj->BltDirtyEx(dst, src, restoreSrc);
     }
     BltDirtyChildren(src, restoreSrc);
 }
@@ -404,11 +399,9 @@ void CDDrawChildGroup::BltDirtyChildRegions(
     CRenderBuffer* restoreSrc
 ) {
     POSITION n = m_list.GetHeadPosition();
-    if (n != NULL) {
-        do {
-            CGameObject* cur_obj = NextChild(n);
-            cur_obj->BltDirtyRegions(dst, src, restoreSrc);
-        } while (n != NULL);
+    while (n != NULL) {
+        CGameObject* cur_obj = NextChild(n);
+        cur_obj->BltDirtyRegions(dst, src, restoreSrc);
     }
     BltDirtyChildren(src, restoreSrc);
 }
@@ -416,11 +409,9 @@ void CDDrawChildGroup::BltDirtyChildRegions(
 RVA(0x00159d90, 0x1c)
 void CDDrawChildGroup::InvalidateChildShadows() {
     POSITION n = m_list.GetHeadPosition();
-    if (n != NULL) {
-        do {
-            CGameObject* cur_obj = NextChild(n);
-            cur_obj->m_shadow.Invalidate();
-        } while (n != NULL);
+    while (n != NULL) {
+        CGameObject* cur_obj = NextChild(n);
+        cur_obj->m_shadow.Invalidate();
     }
 }
 
@@ -569,8 +560,6 @@ void CDDrawChildGroup::CollideBroadcast() {
     }
 }
 
-#include <Wwd/WwdRectOverlapInline.h>
-
 RVA(0x0015a130, 0xdc)
 i32 CDDrawChildGroup::BoxesOverlap(CGameObject* areaObj, CGameObject* switchObj) {
     if (!switchObj->HasAttackBounds()) {
@@ -585,7 +574,6 @@ i32 CDDrawChildGroup::BoxesOverlap(CGameObject* areaObj, CGameObject* switchObj)
     PLACE_OBJECT_RECT(rb, switchObj, m_switchRect);
     return CDDrawRectsOverlap(&ra, &rb);
 }
-#undef PLACE_OBJECT_RECT
 
 // @early-stop
 // @dead-code

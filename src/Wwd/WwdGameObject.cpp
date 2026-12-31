@@ -70,24 +70,24 @@ void CWwdSpriteObject::SetImageSetByName(const char* name) {
 }
 
 RVA(0x001505b0, 0x5e)
-i32 CWwdSpriteObject::SetAnimationByName(const char* name, i32 advanceImmediately) {
+BOOL CWwdSpriteObject::SetAnimationByName(const char* name, BOOL advanceImmediately) {
     CAnimationSequence* animation =
         MapFind<CAnimationSequence>(GetWorld()->GetAnimationRegistry()->m_animations, name);
     if (!animation) {
-        return 0;
+        return FALSE;
     }
     SET_ANIMATION_AND_MAYBE_ADVANCE(this, animation, advanceImmediately)
-    return 1;
+    return TRUE;
 }
 
 RVA(0x00150610, 0x41)
-i32 CWwdSpriteObject::SetSoundCueByName(const char* name) {
+BOOL CWwdSpriteObject::SetSoundCueByName(const char* name) {
     SoundCue* cue = GetWorld()->SoundRegistry()->FindCue(name);
     if (cue == NULL) {
-        return 0;
+        return FALSE;
     }
     m_soundCue = cue;
-    return 1;
+    return TRUE;
 }
 
 RVA(0x00150660, 0x49)
@@ -154,9 +154,9 @@ void CWwdSpriteObject::BltDirtyRegions(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001509c0, 0xab)
-i32 CWwdSpriteObject::IntersectsViewport() {
+BOOL CWwdSpriteObject::IntersectsViewport() {
     if (m_frameImage == NULL) {
-        return 0;
+        return FALSE;
     }
     i32 left = m_screenX - m_frameImage->GetAnchorX();
     i32 right = m_screenX + m_frameImage->GetAnchorX();
@@ -166,13 +166,13 @@ i32 CWwdSpriteObject::IntersectsViewport() {
 
         RECT* r = GetWorld()->GetLevel()->m_mainPlane->GetPlaneViewRect();
         if (right < r->left) {
-            return 0;
+            return FALSE;
         }
         if (left > r->right) {
-            return 0;
+            return FALSE;
         }
         if (bottom < r->top) {
-            return 0;
+            return FALSE;
         }
         return top <= r->bottom;
     } else {
@@ -182,40 +182,40 @@ i32 CWwdSpriteObject::IntersectsViewport() {
         i32 gw = g->GetWidth();
         i32 gh = g->GetHeight();
         if (right < 0) {
-            return 0;
+            return FALSE;
         }
         if (left >= gw) {
-            return 0;
+            return FALSE;
         }
         if (bottom < 0) {
-            return 0;
+            return FALSE;
         }
         return top < gh;
     }
 }
 
 RVA(0x00150a70, 0x89)
-i32 CWwdSpriteObject::SerializeDispatch(
+BOOL CWwdSpriteObject::SerializeDispatch(
     CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
     CGameObject* object
 ) {
     if (ar == NULL) {
-        return 0;
+        return FALSE;
     }
     if (m_animationCursor.SerializeDispatch(ar, mode, typeId, object) == 0) {
-        return 0;
+        return FALSE;
     }
     switch (mode) {
         case SERIAL_SAVE:
             if (WriteSpriteState(ar) == 0) {
-                return 0;
+                return FALSE;
             }
             break;
         case SERIAL_LOAD:
             if (ReadSpriteState(ar) == 0) {
-                return 0;
+                return FALSE;
             }
             break;
     }
@@ -223,16 +223,16 @@ i32 CWwdSpriteObject::SerializeDispatch(
 }
 
 RVA(0x00150b00, 0x12b)
-i32 CWwdSpriteObject::WriteSpriteState(CFileMemBase* stream) {
+BOOL CWwdSpriteObject::WriteSpriteState(CFileMemBase* stream) {
     CFileMemBase* ar = stream;
     if (ar == NULL) {
-        return 0;
+        return FALSE;
     }
     ar->Write(&m_reserved18c, sizeof(m_reserved18c));
     ar->Write(&m_frameIndex, sizeof(m_frameIndex));
-    b32 hasFrameImage = false;
+    BOOL hasFrameImage = FALSE;
     if (m_frameImage != NULL) {
-        hasFrameImage = true;
+        hasFrameImage = TRUE;
     }
     ar->Write(&hasFrameImage, sizeof(hasFrameImage));
 
@@ -248,18 +248,18 @@ i32 CWwdSpriteObject::WriteSpriteState(CFileMemBase* stream) {
         strcpy(tmp, GetWorld()->SoundRegistry()->FindCueKey(m_soundCue));
     }
     ar->Write(tmp, SERIAL_NAME_LEN);
-    return 1;
+    return TRUE;
 }
 
 RVA(0x00150c30, 0x130)
-i32 CWwdSpriteObject::ReadSpriteState(CFileMemBase* stream) {
+BOOL CWwdSpriteObject::ReadSpriteState(CFileMemBase* stream) {
     CFileMemBase* ar = stream;
     if (ar == NULL) {
-        return 0;
+        return FALSE;
     }
     ar->Read(&m_reserved18c, sizeof(m_reserved18c));
     ar->Read(&m_frameIndex, sizeof(m_frameIndex));
-    b32 hasFrameImage;
+    BOOL hasFrameImage;
     ar->Read(&hasFrameImage, sizeof(hasFrameImage));
     m_imageSet = NULL;
 
@@ -269,7 +269,7 @@ i32 CWwdSpriteObject::ReadSpriteState(CFileMemBase* stream) {
 
         CImageSet* imageSet = GetWorld()->FindImageSet(name);
         m_imageSet = imageSet;
-        if (imageSet != NULL && hasFrameImage == true) {
+        if (imageSet != NULL && hasFrameImage == TRUE) {
             i32 idx = m_frameIndex;
             CImage* frame = imageSet->GetAt(idx);
             m_frameImage = frame;
@@ -284,12 +284,12 @@ i32 CWwdSpriteObject::ReadSpriteState(CFileMemBase* stream) {
         SoundCue* found = mgr->SoundRegistry()->FindCue(name);
         m_soundCue = found;
     }
-    return 1;
+    return TRUE;
 }
 
 // @early-stop
 RVA(0x00150d60, 0x14d)
-i32 CGameObject::Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) {
+BOOL CGameObject::Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) {
     CRenderState::SetPosition(x, y);
     m_screenX = x;
     m_screenY = y;
@@ -314,7 +314,7 @@ i32 CGameObject::Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) {
     m_reserved180 = 0;
 
     if (record->Init(logicTemplate->GetDispatch(), logicTemplate->m_flags) == 0) {
-        return 0;
+        return FALSE;
     }
     m_hitLogic = NULL;
     m_attackLogic = NULL;
@@ -335,18 +335,18 @@ i32 CGameObject::Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) {
     LogicRecordFlags logicFlags = static_cast<LogicRecordFlags>(m_logicRecord->m_flags);
     if (HAS(logicFlags, LOGIC_RECORD_FLAG_LARGE_ACTIVE_REGION)) {
         m_flags |= IDX(WWD_GAME_OBJECT_FLAG_LARGE_ACTIVE_REGION);
-        return 1;
+        return TRUE;
     }
     if (HAS(logicFlags, LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION)) {
         m_flags |= IDX(WWD_GAME_OBJECT_FLAG_SMALL_ACTIVE_REGION);
     }
-    return 1;
+    return TRUE;
 }
 
 RVA(0x00150eb0, 0x98)
-i32 CGameObject::EnsureHitLogic(CLogicRecord* logicTemplate) {
+BOOL CGameObject::EnsureHitLogic(CLogicRecord* logicTemplate) {
     if (logicTemplate == NULL) {
-        return 0;
+        return FALSE;
     }
     if (m_hitLogic != NULL) {
         m_hitLogic->Unload();
@@ -354,7 +354,7 @@ i32 CGameObject::EnsureHitLogic(CLogicRecord* logicTemplate) {
         m_hitLogic = new CLogicRecord(m_world, m_id);
     }
     if (m_hitLogic == NULL) {
-        return 0;
+        return FALSE;
     }
 
     return m_hitLogic->Init(logicTemplate->GetDispatch(), 0);
@@ -366,9 +366,9 @@ void CGameObject::AddLogicHit(char* key) {
 }
 
 RVA(0x00150f90, 0x98)
-i32 CGameObject::EnsureAttackLogic(CLogicRecord* logicTemplate) {
+BOOL CGameObject::EnsureAttackLogic(CLogicRecord* logicTemplate) {
     if (logicTemplate == NULL) {
-        return 0;
+        return FALSE;
     }
     if (m_attackLogic != NULL) {
         m_attackLogic->Unload();
@@ -376,7 +376,7 @@ i32 CGameObject::EnsureAttackLogic(CLogicRecord* logicTemplate) {
         m_attackLogic = new CLogicRecord(m_world, m_id);
     }
     if (m_attackLogic == NULL) {
-        return 0;
+        return FALSE;
     }
 
     return m_attackLogic->Init(logicTemplate->GetDispatch(), 0);
@@ -390,9 +390,9 @@ void CGameObject::AddLogicAttack(char* key) {
 }
 
 RVA(0x00151070, 0x98)
-i32 CGameObject::EnsureBumpLogic(CLogicRecord* logicTemplate) {
+BOOL CGameObject::EnsureBumpLogic(CLogicRecord* logicTemplate) {
     if (logicTemplate == NULL) {
-        return 0;
+        return FALSE;
     }
     if (m_collisionLogic != NULL) {
         m_collisionLogic->Unload();
@@ -400,7 +400,7 @@ i32 CGameObject::EnsureBumpLogic(CLogicRecord* logicTemplate) {
         m_collisionLogic = new CLogicRecord(m_world, m_id);
     }
     if (m_collisionLogic == NULL) {
-        return 0;
+        return FALSE;
     }
 
     return m_collisionLogic->Init(logicTemplate->GetDispatch(), 0);
@@ -413,14 +413,14 @@ void CGameObject::AddLogicBump(char* key) {
 
 // @early-stop
 RVA(0x00151150, 0x190)
-i32 CGameObject::SerializeDispatch(
+BOOL CGameObject::SerializeDispatch(
     CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
     CGameObject* object
 ) {
     if (ar == NULL) {
-        return 0;
+        return FALSE;
     }
 
     switch (mode) {
@@ -430,27 +430,25 @@ i32 CGameObject::SerializeDispatch(
                 m_carrierId = m_carrier->GetObjectId();
             }
             if (!NotifyLogicForEventCode(this, ACT_PREPARE_SAVE)) {
-                goto fail;
+                return FALSE;
             }
-        default:
-        dispatch:
-            return m_logicRecord->SerializeDispatch(ar, mode, typeId, object) != 0;
+            break;
         case SERIAL_SAVE:
             if (Serialize(ar) == 0) {
-                return 0;
+                return FALSE;
             }
             if (!NotifyLogicForEventCode(this, ACT_AFTER_SAVE)) {
-                goto fail;
+                return FALSE;
             }
-            goto dispatch;
+            break;
         case SERIAL_LOAD:
             if (SerializeObjectState(ar) == 0) {
-                return 0;
+                return FALSE;
             }
             if (!NotifyLogicForEventCode(this, ACT_AFTER_LOAD)) {
-                goto fail;
+                return FALSE;
             }
-            goto dispatch;
+            break;
         case SERIAL_POSTLOAD: {
             i32 node = m_carrierId;
             if (node != 0) {
@@ -460,7 +458,7 @@ i32 CGameObject::SerializeDispatch(
                         reinterpret_cast<void*>(node), // API-forced: id-keyed map
                         found
                     )
-                    == false) {
+                    == FALSE) {
                     found = NULL;
                 }
                 m_carrier = found;
@@ -468,34 +466,33 @@ i32 CGameObject::SerializeDispatch(
                 m_carrier = NULL;
             }
             if (!NotifyLogicForEventCode(this, ACT_AFTER_LOAD_REFERENCES)) {
-                goto fail;
+                return FALSE;
             }
-            goto dispatch;
+            break;
         }
     }
-fail:
-    return 0;
+    return m_logicRecord->SerializeDispatch(ar, mode, typeId, object) != 0;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001512e0, 0x35)
-i32 CGameObject::PrepareSave(CFileMemBase* ar) {
+BOOL CGameObject::PrepareSave(CFileMemBase* ar) {
     if (ar == NULL) {
-        return 0;
+        return FALSE;
     }
     m_carrierId = 0;
     if (m_carrier != NULL) {
         m_carrierId = m_carrier->GetObjectId();
     }
-    return 1;
+    return TRUE;
 }
 
 RVA(0x00151320, 0x454)
-i32 CGameObject::Serialize(CFileMemBase* arParam) {
+BOOL CGameObject::Serialize(CFileMemBase* arParam) {
     CFileMemBase* ar = arParam;
     if (ar == NULL) {
-        return 0;
+        return FALSE;
     }
 
     ar->Write(&m_shadow, sizeof(m_shadow));
@@ -567,14 +564,14 @@ i32 CGameObject::Serialize(CFileMemBase* arParam) {
         strcpy(tmp, GetWorld()->GetLogicRegistry()->FindLogicTypeKey(m_collisionLogic));
     }
     ar->Write(tmp, SERIAL_NAME_LEN);
-    return 1;
+    return TRUE;
 }
 
 RVA(0x00151780, 0x40d)
-i32 CGameObject::SerializeObjectState(CFileMemBase* arParam) {
+BOOL CGameObject::SerializeObjectState(CFileMemBase* arParam) {
     CFileMemBase* ar = arParam;
     if (ar == NULL) {
-        return 0;
+        return FALSE;
     }
 
     ar->Read(&m_shadow, sizeof(m_shadow));
@@ -633,7 +630,7 @@ i32 CGameObject::SerializeObjectState(CFileMemBase* arParam) {
         CObject* found = NULL;
         GetWorld()->GetLogicRegistry()->m_templatesByName.Lookup(name, found);
         if (this->EnsureHitLogic(static_cast<CLogicRecord*>(found)) == 0) {
-            return 0;
+            return FALSE;
         }
     }
 
@@ -642,7 +639,7 @@ i32 CGameObject::SerializeObjectState(CFileMemBase* arParam) {
         CObject* found = NULL;
         GetWorld()->GetLogicRegistry()->m_templatesByName.Lookup(name, found);
         if (this->EnsureAttackLogic(static_cast<CLogicRecord*>(found)) == 0) {
-            return 0;
+            return FALSE;
         }
     }
 
@@ -651,18 +648,18 @@ i32 CGameObject::SerializeObjectState(CFileMemBase* arParam) {
         CObject* found = NULL;
         GetWorld()->GetLogicRegistry()->m_templatesByName.Lookup(name, found);
         if (this->EnsureBumpLogic(static_cast<CLogicRecord*>(found)) == 0) {
-            return 0;
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00151b90, 0x70)
-i32 CGameObject::ResolveLinkedObject(b32 gate) {
-    if (gate == false) {
-        return 0;
+BOOL CGameObject::ResolveLinkedObject(BOOL gate) {
+    if (gate == FALSE) {
+        return FALSE;
     }
     CWwdGameObject* found;
     if (m_carrierId != 0) {
@@ -671,25 +668,25 @@ i32 CGameObject::ResolveLinkedObject(b32 gate) {
                 m_carrierId,
                 found
             )
-            == false) {
+            == FALSE) {
             found = NULL;
         }
         m_carrier = found;
-        return 1;
+        return TRUE;
     }
     m_carrier = NULL;
-    return 1;
+    return TRUE;
 }
 
 RVA(0x00151c00, 0x118)
-i32 CGameObject::WriteSnapshot(CFileMemBase* dst, LogicTypeId unused) {
+BOOL CGameObject::WriteSnapshot(CFileMemBase* dst, LogicTypeId unused) {
     CFileMemBase* ar = dst;
     if (ar == NULL) {
-        return 0;
+        return FALSE;
     }
     CLogicRecord* record = m_logicRecord;
     if (record == NULL) {
-        return 0;
+        return FALSE;
     }
     if (record->m_eventCode == 0) {
         record->Dispatch(this);
@@ -725,13 +722,13 @@ i32 CGameObject::WriteSnapshot(CFileMemBase* dst, LogicTypeId unused) {
         );
     }
     ar->Write(&snapshot, sizeof(snapshot));
-    return 1;
+    return TRUE;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00151d20, 0x3a)
-i32 CGameObject::NotifyForEventCode(i32 eventCode) {
+BOOL CGameObject::NotifyForEventCode(i32 eventCode) {
     return NotifyLogicForEventCode(this, eventCode);
 }
 

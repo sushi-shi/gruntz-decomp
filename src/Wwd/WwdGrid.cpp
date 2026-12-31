@@ -170,7 +170,6 @@ WwdRegion* CWwdGridIter::Init(CWwdGrid* grid, WwdRect rect, i32 remove) {
     return GetNext();
 }
 
-// @early-stop
 RVA(0x00191c30, 0xcc)
 WwdRegion* CWwdGridIter::GetNext() {
     for (;;) {

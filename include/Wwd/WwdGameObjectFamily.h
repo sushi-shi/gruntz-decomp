@@ -47,7 +47,7 @@ public:
         Unload();
     }
 
-    virtual i32 IsLoaded() OVERRIDE;
+    virtual BOOL IsLoaded() OVERRIDE;
 
     RVA(0x0015b5d0, 0x7c)
     virtual void Unload() OVERRIDE {
@@ -71,7 +71,7 @@ public:
         CRenderState::Unload();
     }
 
-    virtual i32 Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate);
+    virtual BOOL Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate);
 
     virtual void Render(CRenderBuffer* ctx) = 0;
     virtual void BltDirty(CRenderBuffer* dst, CRenderBuffer* src) = 0;
@@ -79,7 +79,7 @@ public:
     virtual void
     BltDirtyRegions(CRenderBuffer* dst, CRenderBuffer* src, CRenderBuffer* restoreSrc) = 0;
 
-    virtual i32
+    virtual BOOL
     SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object);
 
     void Notify(CGameObject* p);
@@ -176,19 +176,19 @@ public:
                && aBounds.bottom >= bTop;
     }
 
-    i32 PrepareSave(CFileMemBase* ar);
-    i32 Serialize(CFileMemBase* ar);
-    i32 WriteSnapshot(CFileMemBase* dst, LogicTypeId unused);
-    i32 SerializeObjectState(CFileMemBase* ar);
-    i32 ResolveLinkedObject(b32 gate);
+    BOOL PrepareSave(CFileMemBase* ar);
+    BOOL Serialize(CFileMemBase* ar);
+    BOOL WriteSnapshot(CFileMemBase* dst, LogicTypeId unused);
+    BOOL SerializeObjectState(CFileMemBase* ar);
+    BOOL ResolveLinkedObject(BOOL gate);
 
-    i32 EnsureHitLogic(CLogicRecord* logicTemplate);
-    i32 EnsureAttackLogic(CLogicRecord* logicTemplate);
-    i32 EnsureBumpLogic(CLogicRecord* logicTemplate);
+    BOOL EnsureHitLogic(CLogicRecord* logicTemplate);
+    BOOL EnsureAttackLogic(CLogicRecord* logicTemplate);
+    BOOL EnsureBumpLogic(CLogicRecord* logicTemplate);
     void AddLogicHit(char* key);
     void AddLogicAttack(char* key);
     void AddLogicBump(char* key);
-    i32 NotifyForEventCode(i32 eventCode);
+    BOOL NotifyForEventCode(i32 eventCode);
 
     void AttachToOwner(CGameWorld* owner, i32 id);
 
@@ -352,14 +352,14 @@ public:
         CGameObject::Unload();
     }
     virtual LoadableClassId GetClassId() OVERRIDE;
-    virtual i32 Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) OVERRIDE;
+    virtual BOOL Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) OVERRIDE;
     virtual void Render(CRenderBuffer* ctx) OVERRIDE;
     virtual void BltDirty(CRenderBuffer* dst, CRenderBuffer* src) OVERRIDE;
     virtual void BltDirtyEx(CRenderSurface* dst, CRenderBuffer* src, CRenderBuffer* restoreSrc)
         OVERRIDE;
     virtual void BltDirtyRegions(CRenderBuffer* dst, CRenderBuffer* src, CRenderBuffer* restoreSrc)
         OVERRIDE;
-    virtual i32
+    virtual BOOL
     SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
         OVERRIDE;
 
@@ -385,15 +385,15 @@ public:
     }
     void SetImageFrameByName(const char* key, i32 frame);
     void SetImageSetByName(const char* name);
-    i32 SetAnimationByName(const char* key, i32 advanceImmediately);
-    i32 SetSoundCueByName(const char* name);
-    void SetAnimation(CAnimationSequence* animation, i32 advanceImmediately);
-    i32 IntersectsViewport();
+    BOOL SetAnimationByName(const char* key, BOOL advanceImmediately);
+    BOOL SetSoundCueByName(const char* name);
+    void SetAnimation(CAnimationSequence* animation, BOOL advanceImmediately);
+    BOOL IntersectsViewport();
 
     void ClampToFirstFrame();
     void ClampToLastFrame();
-    i32 ReadSpriteState(CFileMemBase* stream);
-    i32 WriteSpriteState(CFileMemBase* stream);
+    BOOL ReadSpriteState(CFileMemBase* stream);
+    BOOL WriteSpriteState(CFileMemBase* stream);
 
     i32 m_reserved18c; // reset to -1 with m_frameIndex; never read
     i32 m_frameIndex;
@@ -410,7 +410,7 @@ public:
         m_reserved1f8 = 0;
     }
     virtual ~CWwdGameObject() OVERRIDE;
-    virtual i32 IsLoaded() OVERRIDE;
+    virtual BOOL IsLoaded() OVERRIDE;
 
     RVA(0x0015bf00, 0xa1)
     virtual void Unload() OVERRIDE {
@@ -424,7 +424,7 @@ public:
     }
     virtual LoadableClassId GetClassId() OVERRIDE;
 
-    virtual i32 Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) OVERRIDE;
+    virtual BOOL Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) OVERRIDE;
     virtual void Render(CRenderBuffer* ctx) OVERRIDE;
     virtual void BltDirty(CRenderBuffer* dst, CRenderBuffer* src) OVERRIDE;
     virtual void BltDirtyEx(CRenderSurface* dst, CRenderBuffer* src, CRenderBuffer* restoreSrc)
@@ -433,8 +433,8 @@ public:
         OVERRIDE;
 
     void Clear();
-    i32 AddChild(CGameObject* child);
-    i32 RemoveChild(CGameObject* child);
+    BOOL AddChild(CGameObject* child);
+    BOOL RemoveChild(CGameObject* child);
     i32 WalkChildWorkers();
 
     CWwdGameObject*
@@ -452,7 +452,7 @@ public:
     CWwdDeferredObject(CGameWorld* owner, i32 id, i32 objectFlags)
         : CGameObject(owner, id, objectFlags, INLINE_BASE_AND_REGION) {}
     virtual ~CWwdDeferredObject() OVERRIDE;
-    virtual i32 IsLoaded() OVERRIDE;
+    virtual BOOL IsLoaded() OVERRIDE;
 
     RVA(0x0015bc50, 0x7c)
     virtual void Unload() OVERRIDE {
@@ -466,7 +466,7 @@ public:
     virtual void BltDirtyRegions(CRenderBuffer* dst, CRenderBuffer* src, CRenderBuffer* restoreSrc)
         OVERRIDE;
 
-    virtual i32 SetupDeferred(i32 sortKey, CLogicRecord* logicTemplate);
+    virtual BOOL SetupDeferred(i32 sortKey, CLogicRecord* logicTemplate);
 };
 
 class CWwdDotObject : public CGameObject {
@@ -476,7 +476,7 @@ public:
         m_dotColor = 0;
     }
     virtual ~CWwdDotObject() OVERRIDE;
-    virtual i32 IsLoaded() OVERRIDE;
+    virtual BOOL IsLoaded() OVERRIDE;
 
     RVA(0x0015c200, 0x82)
     virtual void Unload() OVERRIDE {
@@ -491,7 +491,7 @@ public:
     virtual void BltDirtyRegions(CRenderBuffer* dst, CRenderBuffer* src, CRenderBuffer* restoreSrc)
         OVERRIDE;
 
-    virtual i32 SetupDot(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate, i32 dotColor);
+    virtual BOOL SetupDot(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate, i32 dotColor);
     virtual u8 GetDotColor();
     virtual void SetDotColor(u8 dotColor);
 

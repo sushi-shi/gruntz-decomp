@@ -32,9 +32,11 @@
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>
 #include <Wwd/LogicRecordEvent.h>
+#include <Wwd/WwdAniDrawValue.h>
 #include <Wwd/WwdAnimStepMode.h>
 #include <Wwd/WwdGameObjectFamily.h>
 #include <Wwd/WwdObjMgr.h>
+#include <Wwd/WwdRectOverlapInline.h>
 
 #include <string.h>
 
@@ -57,14 +59,14 @@ i32 CLogicRecord::Consume(i32 amount) {
 }
 
 RVA(0x0015b370, 0x1d)
-i32 CGameObject::IsLoaded() {
+BOOL CGameObject::IsLoaded() {
     if (m_logicRecord == NULL) {
-        return 0;
+        return FALSE;
     }
-    if (m_world != NULL && m_id != -1) {
-        return 1;
+    if (m_world != NULL && m_id != WAPOBJ_ID_NONE) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 RVA(0x0015b390, 0x128)
@@ -122,7 +124,7 @@ RVA_COMPGEN(0x0015b770, 0x1e, ??_GCWwdSpriteObject@@UAEPAXI@Z)
 RVA_COMPGEN(0x0015b790, 0x1a6, ??1CWwdSpriteObject@@UAE@XZ)
 
 RVA(0x0015b940, 0x38)
-i32 CWwdSpriteObject::Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) {
+BOOL CWwdSpriteObject::Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) {
     m_soundCue = NULL;
     m_animationCursor.BindSprite(this);
     return CGameObject::Setup(x, y, sortKey, logicTemplate);
@@ -136,14 +138,14 @@ void CWwdSpriteObject::Render(CRenderBuffer* pair) {
 }
 
 RVA(0x0015ba40, 0x1d)
-i32 CWwdDeferredObject::IsLoaded() {
+BOOL CWwdDeferredObject::IsLoaded() {
     if (m_logicRecord == NULL) {
-        return 0;
+        return FALSE;
     }
-    if (m_world != NULL && m_id != -1) {
-        return 1;
+    if (m_world != NULL && m_id != WAPOBJ_ID_NONE) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 RVA(0x0015ba60, 0x6)
@@ -170,12 +172,12 @@ CWwdDeferredObject::~CWwdDeferredObject() {
 }
 
 RVA(0x0015bc30, 0x16)
-i32 CWwdDeferredObject::SetupDeferred(i32 sortKey, CLogicRecord* logicTemplate) {
+BOOL CWwdDeferredObject::SetupDeferred(i32 sortKey, CLogicRecord* logicTemplate) {
     return CGameObject::Setup(0, 0, sortKey, logicTemplate);
 }
 
 RVA(0x0015bcd0, 0xb)
-i32 CWwdGameObject::IsLoaded() {
+BOOL CWwdGameObject::IsLoaded() {
     return m_logicRecord != NULL;
 }
 
@@ -185,13 +187,10 @@ LoadableClassId CWwdGameObject::GetClassId() {
 }
 
 RVA_COMPGEN(0x0015bcf0, 0x1e, ??_GCWwdGameObject@@UAEPAXI@Z)
-// @early-stop
 RVA(0x0015bd10, 0x1ef)
 CWwdGameObject::~CWwdGameObject() {
     Unload();
 }
-
-#include <Wwd/WwdRectOverlapInline.h>
 
 RVA(0x0015bfb0, 0x4a)
 i32 CDDrawChildGroup::RectsOverlap(RECT* a, RECT* b) {
@@ -199,14 +198,14 @@ i32 CDDrawChildGroup::RectsOverlap(RECT* a, RECT* b) {
 }
 
 RVA(0x0015c000, 0x1d)
-i32 CWwdDotObject::IsLoaded() {
+BOOL CWwdDotObject::IsLoaded() {
     if (m_logicRecord == NULL) {
-        return 0;
+        return FALSE;
     }
-    if (m_world != NULL && m_id != -1) {
-        return 1;
+    if (m_world != NULL && m_id != WAPOBJ_ID_NONE) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 RVA(0x0015c020, 0x6)
@@ -231,7 +230,7 @@ CWwdDotObject::~CWwdDotObject() {
 }
 
 RVA(0x0015c1d0, 0x26)
-i32 CWwdDotObject::SetupDot(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate, i32 dotColor) {
+BOOL CWwdDotObject::SetupDot(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate, i32 dotColor) {
     m_dotColor = static_cast<u8>(dotColor);
     return CGameObject::Setup(x, y, sortKey, logicTemplate);
 }
@@ -302,7 +301,7 @@ void CAniAdvanceCursor::RestartAnimation(i32 resetElapsedTime) {
 RVA(0x0015c360, 0x59c)
 i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
     if (m_animation == NULL) {
-        return -1;
+        return IDX(ANIM_EVENT_NO_ANIMATION);
     }
 
     if (m_recordDurationRemaining > 0) {

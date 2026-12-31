@@ -6,10 +6,10 @@
 #include <Utils/MapTyped.h>
 #include <Wwd/WwdGameObjectFamily.h>
 
-static inline i32 NotifyLogicForEventCode(CGameObject* object, i32 eventCode) {
+static inline BOOL NotifyLogicForEventCode(CGameObject* object, i32 eventCode) {
     CLogicRecord* record = object->GetLogicRecord();
     if (!record) {
-        return 0;
+        return FALSE;
     }
     i32 savedEventCode = record->m_eventCode;
     record->SetEventCode(eventCode);
@@ -17,7 +17,7 @@ static inline i32 NotifyLogicForEventCode(CGameObject* object, i32 eventCode) {
     if (object->GetLogicRecord()->m_eventCode == eventCode) {
         object->GetLogicRecord()->SetEventCode(savedEventCode);
     }
-    return 1;
+    return TRUE;
 }
 
 static inline BOOL LookupLinkedObject(CMapPtrToPtr& map, i32 id, CWwdGameObject*& out) {

@@ -22,14 +22,14 @@ i32 CGameLevel::ApplyMove(CGameObject* target, i32 destX, i32 destY, i32 moveFla
     i32 prevY = target->m_screenY;
     MoveMode moveMode = target->GetMoveMode();
 
-    if (moveMode > MOVE_NONE) {
-        if (moveMode > MOVE_GROUNDED_LAST) {
-            if (moveMode == MOVE_DIRECT) {
-                SET_SCREEN_POS(target, destX, destY);
-            }
-        } else {
+    switch (moveMode) {
+        case MOVE_GROUNDED:
+        case MOVE_GROUNDED_2:
             result = MoveAxisAligned(target, destX, destY, moveFlags);
-        }
+            break;
+        case MOVE_DIRECT:
+            SET_SCREEN_POS(target, destX, destY);
+            break;
     }
 
     if (result & IDX(MOVE_RESULT_AXIS_BLOCKED)) {
@@ -112,7 +112,6 @@ i32 CGameLevel::MoveAxisAligned(CGameObject* t, i32 x, i32 y, i32 flags) {
     return result;
 }
 
-// @early-stop
 RVA(0x00167260, 0x1ef)
 i32 CGameLevel::MoveStepXHi(CGameObject* t, i32 x, i32 y, i32* px, i32 flags) {
     i32 xEnd = x + t->m_extent.right;
@@ -149,7 +148,6 @@ i32 CGameLevel::MoveStepXHi(CGameObject* t, i32 x, i32 y, i32* px, i32 flags) {
     return state;
 }
 
-// @early-stop
 RVA(0x00167450, 0x1ef)
 i32 CGameLevel::MoveStepXLo(CGameObject* t, i32 x, i32 y, i32* px, i32 flags) {
     i32 xEnd = x + t->m_extent.left;
@@ -186,7 +184,6 @@ i32 CGameLevel::MoveStepXLo(CGameObject* t, i32 x, i32 y, i32* px, i32 flags) {
     return state;
 }
 
-// @early-stop
 RVA(0x00167640, 0x1eb)
 i32 CGameLevel::MoveStepYHi(CGameObject* t, i32 x, i32 y, i32* py, i32 flags) {
     i32 colHi = t->m_extent.right + x;
@@ -223,7 +220,6 @@ i32 CGameLevel::MoveStepYHi(CGameObject* t, i32 x, i32 y, i32* py, i32 flags) {
     return state;
 }
 
-// @early-stop
 RVA(0x00167830, 0x1eb)
 i32 CGameLevel::MoveStepYLo(CGameObject* t, i32 x, i32 y, i32* py, i32 flags) {
     i32 colHi = t->m_extent.right + x;
@@ -373,7 +369,7 @@ RVA_COMPGEN(0x001682a0, 0x46, ??1CObjectActivationGrid@@UAE@XZ)
 RVA_COMPGEN(0x00168bf0, 0x1e, ??_GCWwdGrid@@UAEPAXI@Z)
 RVA_COMPGEN(0x00168c10, 0x46, ??1CWwdGrid@@UAE@XZ)
 
-i32 CWwdSpatialMgr::Init(
+BOOL CWwdSpatialMgr::Init(
     CDDrawChildGroup* owner,
     RECT* levelBounds,
     i32* defaultGridCellSize,
@@ -428,10 +424,8 @@ i32 CWwdSpatialMgr::Init(
                 levelBounds->bottom
             );
             SetActiveCenter(-22222, -22222);
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
-
-#undef PROBE_TILE
