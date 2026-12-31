@@ -2436,7 +2436,7 @@ i32 CGrunt::StepCombatReaction(
     goto tail;
 
 restoreTool:
-    RestoreToolAfterToyUse(1);
+    RESTORE_TOOL_AFTER_TOY_USE(1)
 
 tail:
     CreateHealthSprite();
@@ -3672,7 +3672,7 @@ i32 CGrunt::BeginFreezeAnimation() {
     goto finalize;
 
 idleReseed:
-    RestoreToolAfterToyUse(0);
+    RESTORE_TOOL_AFTER_TOY_USE(0)
 
 finalize:
     ConsiderArrival(1);
@@ -3930,7 +3930,7 @@ i32 CGrunt::FinishActiveAction() {
     return 1;
 
 idleReseed:
-    RestoreToolAfterToyUse(1);
+    RESTORE_TOOL_AFTER_TOY_USE(1)
     return 1;
 
 retZero:

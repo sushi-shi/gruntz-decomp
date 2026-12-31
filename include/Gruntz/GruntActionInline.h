@@ -108,19 +108,18 @@ inline bool CGrunt::SettleActiveKnockback() {
     return true;
 }
 
-inline void CGrunt::RestoreToolAfterToyUse(i32 defer) {
-    if (m_activePickupType == PICKUP_SCROLL) {
-        g_gameReg->VoiceMgr()->StopVoice(m_object->GetObjectId());
-    }
-    ApplyPickup(m_savedToolType, 1, 0, defer);
-    {
-        i32 sortKey = m_object->m_screenY + 0x186a0;
-        CWwdSpriteObject* object = m_object;
-        object->SetSortKey(sortKey);
-    }
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_toyTimeSprite)
-    m_toyTime = 0;
+#define RESTORE_TOOL_AFTER_TOY_USE(defer)                                                          \
+    if (m_activePickupType == PICKUP_SCROLL) {                                                     \
+        g_gameReg->VoiceMgr()->StopVoice(m_object->GetObjectId());                                 \
+    }                                                                                              \
+    ApplyPickup(m_savedToolType, 1, 0, defer);                                                     \
+    {                                                                                              \
+        i32 sortKey = m_object->m_screenY + 0x186a0;                                               \
+        CWwdSpriteObject* object = m_object;                                                       \
+        object->SetSortKey(sortKey);                                                               \
+    }                                                                                              \
+    HIDE_AND_CLEAR_GRUNT_SPRITE(m_toyTimeSprite)                                                   \
+    m_toyTime = 0;                                                                                 \
     StopVehicleLoopSound();
-}
 
 #endif // GRUNTZ_GRUNTACTIONINLINE_H

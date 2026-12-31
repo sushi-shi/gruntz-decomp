@@ -3022,7 +3022,7 @@ i32 CGrunt::TryTeleportToCell(i32 tileX, i32 tileY, b32 useSecretColor, b32 spaw
     goto applyTail;
 
 idleReseed:
-    RestoreToolAfterToyUse(1);
+    RESTORE_TOOL_AFTER_TOY_USE(1)
 
 applyTail:
 

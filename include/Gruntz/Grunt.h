@@ -831,8 +831,6 @@ public:
 
     i32 FinishActiveAction();
 
-    void RestoreToolAfterToyUse(i32 defer);
-
     void RestorePreviousAppearance();
     void ApplyPendingPickup();
 
