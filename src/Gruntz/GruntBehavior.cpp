@@ -2088,7 +2088,7 @@ RVA(0x00063db0, 0x32f)
 i32 CGrunt::UpdateVehicleUseAnimation() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (m_wwdObject->GetAnimationCursor().IsComplete()) {
-        if (m_selected) {
+        if (m_selected != false) {
             CreateHealthSprite();
             CreateStaminaSprite();
             CreateToySprite();
@@ -2097,19 +2097,18 @@ i32 CGrunt::UpdateVehicleUseAnimation() {
         ApplyPickup(m_savedToolType, 1, 0, 0);
         m_busy = false;
 
-        CMapMgr* grid = g_gameReg->GetTileGrid();
-        i32 tileX = m_lastTilePx.m_x >> TILE_SHIFT_PX;
-        i32 tileY = m_lastTilePx.m_y >> TILE_SHIFT_PX;
-        i32 cellFlags = grid->CellFlagsAt(tileX, tileY);
-        if (cellFlags & IDX(CELL_FLAG_ARROW)) {
+        i32 flags = g_gameReg->GetTileGrid()->CellFlagsAt(
+            m_lastTilePx.m_x >> TILE_SHIFT_PX,
+            m_lastTilePx.m_y >> TILE_SHIFT_PX
+        );
+        if (flags & IDX(CELL_FLAG_ARROW)) {
             SetEntrancePos(1, 1);
             m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
         }
         return 0;
     }
 
-    i64 toyElapsedMs = static_cast<i64>(g_frameTime) - m_toyTiming.GetStartTime();
-    if (toyElapsedMs >= m_toyTiming.GetInterval()) {
+    if (m_toyTiming.Expired()) {
         if (m_toyBreakStarted == false && IsGruntAtSavedScreenPos(this)) {
             HIDE_AND_CLEAR_GRUNT_SPRITE(m_toyTimeSprite)
             SetEntrancePos(1, 1);
@@ -2119,42 +2118,25 @@ i32 CGrunt::UpdateVehicleUseAnimation() {
             DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
             SetImageFrameByName(m_frameSetName.GetBuffer(0), frame);
 
-            CWwdSpriteObject* gruntSprite = m_object;
-            CGruntzMgr* game = g_gameReg;
-            i32 screenY = gruntSprite->m_screenY;
-            i32 screenX = gruntSprite->m_screenX;
-            const RECT& rect = *game->World()->GetLevel()->m_mainPlane->GetPlaneViewRect();
-            if (::PtInRect(&rect, screenX, screenY)) {
-                game->VoiceMgr()->PlayGruntVoiceCue(this, GRUNT_VOICE_TOYBREAK, -1, -1, -1);
-                StopVehicleLoopSound();
-                return 0;
-            }
+            PLAY_GRUNT_CUE_IN_VIEW(GRUNT_VOICE_TOYBREAK);
         }
         StopVehicleLoopSound();
         return 0;
     }
 
-    i64 idleCueElapsedMs = static_cast<i64>(g_frameTime) - m_idleDelayTiming.GetStartTime();
-    if (idleCueElapsedMs >= m_idleDelayTiming.GetInterval()) {
+    if (m_idleDelayTiming.Expired()) {
         PLAY_GRUNT_CUE_IN_VIEW(GRUNT_VOICE_TOYWALK);
     }
 
-    CWwdSpriteObject* vehicleSprite = m_object;
-    CGruntzMgr* game = g_gameReg;
-    i32 vehicleScreenY = vehicleSprite->m_screenY;
-    i32 vehicleScreenX = vehicleSprite->m_screenX;
-    if (::PtInRect(game->GetViewBounds(), vehicleScreenX, vehicleScreenY)) {
+    if (::PtInRect(g_gameReg->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
         if (m_activePickupType == PICKUP_GOKART) {
             EnsureVehicleLoopSound("GRUNTZ_GOKARTGRUNT_GOKARTGRUNTLOOP");
-            return 0;
-        }
-        if (m_activePickupType == PICKUP_BIGWHEEL) {
+        } else if (m_activePickupType == PICKUP_BIGWHEEL) {
             EnsureVehicleLoopSound("GRUNTZ_BIGWHEELGRUNT_BIGWHEELGRUNTLOOP");
-            return 0;
         }
-        return 0;
+    } else {
+        StopVehicleLoopSound();
     }
-    StopVehicleLoopSound();
     return 0;
 }
 
