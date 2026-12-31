@@ -62,6 +62,16 @@ class BoardControls(unittest.TestCase):
         from gruntz.verify import board
         self.assertFalse(board.gate([("Unknown ids", 10_000)]))
 
+    def test_cpp_prototypes_count_external_linkage_only(self):
+        from gruntz.verify.board import _count_cpp_external_prototypes
+        src = ("void Elsewhere(int);\n"
+               "extern int __stdcall Other(void* p);\n"
+               "static LRESULT CALLBACK EditProc(HWND, UINT, WPARAM, LPARAM);\n"
+               "static void Hook(CThing* thing);\n"
+               "void Use() { Hook(0); }\n"
+               "static void Hook(CThing*) {}\n")
+        self.assertEqual(_count_cpp_external_prototypes(src), 2)
+
     def test_address_derived_identifiers_are_counted(self):
         from gruntz.verify.board import _count_address_derived_identifiers
         src = ("i32 m_8; CMapStringToOb m_10map; CString local_14; "

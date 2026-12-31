@@ -240,6 +240,9 @@ _CPP_PROTO = re.compile(
 _CPP_QUALIFIED_DIRECT_INIT = re.compile(
     r"::[A-Za-z_]\w*\s*\(\s*(?:0[xX][0-9A-Fa-f]+|[0-9]+|[A-Z][A-Z0-9_]{2,})"
     r"(?:\s*[,)]|[uUlL]+\s*[,)])")
+#: `static T F(...);` - internal linkage: the forward declaration of a function
+#: this same file defines, which it needs to call it ahead of its body.
+_CPP_STATIC_PROTO = re.compile(r"^\s*(?:(?:inline|constexpr)\s+)*static\b")
 _NAMESPACE_OPEN = re.compile(
     r"(?:^|[;{}])\s*(?:inline\s+)?namespace(?:\s+\w+(?:::\w+)*)?\s*$")
 _EXTERN_BLOCK_OPEN = re.compile(r"(?:^|[;{}])\s*extern\s*$")
@@ -265,6 +268,7 @@ def _count_cpp_external_prototypes(code: str) -> int:
         elif ch == ";":
             statement = code[statement_start:i]
             if (allowed and _CPP_PROTO.match(statement)
+                    and not _CPP_STATIC_PROTO.match(statement)
                     and not _CPP_QUALIFIED_DIRECT_INIT.search(statement)):
                 total += 1
             statement_start = i + 1
