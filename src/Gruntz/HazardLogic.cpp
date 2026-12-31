@@ -29,6 +29,7 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/KitchenSlime.h>
 #include <Gruntz/LevelArea.h>
+#include <Gruntz/LevelCollisionInline.h>
 #include <Gruntz/LightFxMgr.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
@@ -71,6 +72,10 @@
 #include <stddef.h>
 #include <string.h>
 
+inline b32 IsObjectAt(const CGameObject* object, const Coord& position) {
+    return object->m_screenX == position.m_x && object->m_screenY == position.m_y;
+}
+
 RVA(0x000af0a0, 0xf4)
 i32 DispatchRollingBallLogic(CGameObject* owner) {
     LOGIC_RECORD_DISPATCH(CRollingBall)
@@ -109,8 +114,7 @@ CRollingBall::CRollingBall(CGameObject* obj)
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
 
     SNAP_OBJECT_TO_TILE_CENTER_DOUBLE_POS(m_object, snapX, snapY, m_subX, m_subY)
-    CWwdSpriteObject* snapped = m_object;
-    snapped->SetSortKey(SORTKEY_ROLLING_BALL_BASE + snapY);
+    m_object->SetSortKey(SORTKEY_ROLLING_BALL_BASE + snapY);
     CImageSet* frameSet = m_wwdObject->GetImageSet();
     if (frameSet != NULL) {
         CString name;
@@ -138,15 +142,14 @@ CRollingBall::CRollingBall(CGameObject* obj)
     if (time == 0) {
         time = g_buteMgr.GetDword("Hazardz", "RollingBallTimePerTile", 1000);
     }
-    CGruntzMgr* reg = g_gameReg;
-    if (false != reg->GetEasyMode() && reg->GetGameMode() == GAMEMODE_QUESTZ
+    if (g_gameReg->GetEasyMode() != false && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ
         && m_object->GetSmarts() != 1) {
         time += 1000;
     }
     m_explodeTiming.Start(m_object->GetPoints());
     m_target.Set(snapX, snapY);
     m_explodeLatch = false;
-    m_fallLatch = 0;
+    m_fallLatch = false;
     m_moveSpeed = 32.0 / static_cast<double>(static_cast<u32>(time));
     CLEAR_OBJECT_AREA
     m_moveDelta = 0.0;
@@ -184,36 +187,32 @@ i32 CRollingBall::Update() {
         return 0;
     }
 
-    CWwdSpriteObject* logic = m_object;
-    if (logic->GetPoints() > 0) {
+    if (m_object->GetPoints() > 0) {
         if (m_explodeTiming.Expired()) {
             anim->SetImageSetByName("LEVEL_ROLLINGBALL_EXPLOSION");
             SwitchAnimationByName("LEVEL_ROLLINGBALLEXPLOSION", 0);
             CMapMgr* map = g_gameReg->GetTileGrid();
-            CWwdSpriteObject* lg = m_object;
-            i32 cy = lg->m_screenY >> TILE_SHIFT_PX;
-            i32 cx = lg->m_screenX >> TILE_SHIFT_PX;
-            if (static_cast<u32>(cx) < map->m_width && static_cast<u32>(cy) < map->m_height) {
-                map->CellFlagsAtUnchecked(cx, cy) &= 0xefffffff;
+            i32 tileY = m_object->m_screenY >> TILE_SHIFT_PX;
+            i32 tileX = m_object->m_screenX >> TILE_SHIFT_PX;
+            if (static_cast<u32>(tileX) < map->m_width && static_cast<u32>(tileY) < map->m_height) {
+                map->CellFlagsAtUnchecked(tileX, tileY) &= 0xefffffff;
             }
             m_explodeLatch = true;
         }
     }
 
-    if (m_fallLatch == 0) {
-        CWwdSpriteObject* lg = m_object;
-        i32 sy = lg->m_screenY;
-        i32 sx = lg->m_screenX;
-        if (::PtInRect(g_gameReg->GetViewBounds(), sx, sy)) {
+    if (m_fallLatch == false) {
+        i32 screenY = m_object->m_screenY;
+        i32 screenX = m_object->m_screenX;
+        if (::PtInRect(g_gameReg->GetViewBounds(), screenX, screenY)) {
             g_gameReg->GetTriggerMgr()->m_rollingballWanted = true;
         }
-        CWwdSpriteObject* lg2 = m_object;
         i32 playerIndex;
         i32 unitIndex;
         if (g_gameReg->GetTriggerMgr()->FindGruntInArea(
-                lg2->m_screenX,
-                lg2->m_screenY,
-                &lg2->m_area,
+                m_object->m_screenX,
+                m_object->m_screenY,
+                &m_object->m_area,
                 &playerIndex,
                 &unitIndex,
                 NULL
@@ -222,47 +221,30 @@ i32 CRollingBall::Update() {
         }
     }
 
-    CWwdSpriteObject* cur = m_object;
-    if (cur->m_screenX == m_target.m_x && cur->m_screenY == m_target.m_y) {
-
+    if (IsObjectAt(m_object, m_target)) {
         g_gameReg->GetTriggerMgr()->WireTileSwitchLogic(NULL, m_target.m_x, m_target.m_y);
         g_gameReg->GetTriggerMgr()->ApplySwitch(NULL, m_target.m_x, m_target.m_y);
 
-        i32 tx = m_target.m_x >> TILE_SHIFT_PX;
-        i32 ty = m_target.m_y >> TILE_SHIFT_PX;
+        i32 tileX = m_target.m_x >> TILE_SHIFT_PX;
+        i32 tileY = m_target.m_y >> TILE_SHIFT_PX;
         CMapMgr* map = g_gameReg->GetTileGrid();
-        if (static_cast<u32>(tx) < map->m_width && static_cast<u32>(ty) < map->m_height) {
-            map->CellFlagsAtUnchecked(tx, ty) &= 0xefffffff;
+        if (static_cast<u32>(tileX) < map->m_width && static_cast<u32>(tileY) < map->m_height) {
+            map->CellFlagsAtUnchecked(tileX, tileY) &= 0xefffffff;
         }
-        CMapMgr* map2 = g_gameReg->GetTileGrid();
-        i32 terrain = map2->CellFlagsAt(tx, ty);
+        i32 cellFlags = g_gameReg->GetTileGrid()->CellFlagsAt(tileX, tileY);
 
-        if ((terrain & BRICKZ_BLOCKED_MASK) != 0 || (terrain & IDX(CELL_FLAG_SPECIAL)) != 0) {
-            CString fall;
-            CString explosion;
+        if ((cellFlags & BRICKZ_BLOCKED_MASK) != 0 || (cellFlags & IDX(CELL_FLAG_SPECIAL)) != 0) {
+            CString imageSet;
+            CString animation;
 
-            CGameLevel* lvl = g_gameReg->World()->GetLevel();
-            i32 tileY = m_target.m_y >> TILE_SHIFT_PX;
-            i32 tileX = m_target.m_x >> TILE_SHIFT_PX;
-            if (tileX < 0) {
-                tileX = 0;
-            } else {
-                i32 w = lvl->m_mainPlane->GetTileColumns();
-                if (tileX >= w) {
-                    tileX = w - 1;
-                }
-            }
-            if (tileY < 0) {
-                tileY = 0;
-            } else {
-                i32 h = lvl->m_mainPlane->GetTileRows();
-                if (tileY >= h) {
-                    tileY = h - 1;
-                }
-            }
-            CLevelPlane* pl = lvl->m_mainPlane;
-            i32 raw = pl->m_tileHandles[pl->m_tileRowOffsets[tileY] + tileX];
-            TileCollisionKind collision = lvl->CollisionAtHandle(raw, 0, 0);
+            CGameLevel* level = g_gameReg->World()->GetLevel();
+            i32 targetTileY = m_target.m_y >> TILE_SHIFT_PX;
+            i32 targetTileX = m_target.m_x >> TILE_SHIFT_PX;
+            CLAMP_TILE_TO_PLANE(targetTileX, targetTileY, level->m_mainPlane);
+            CLevelPlane* plane = level->m_mainPlane;
+            i32 tileHandle =
+                plane->m_tileHandles[plane->m_tileRowOffsets[targetTileY] + targetTileX];
+            TileCollisionKind collision = level->CollisionAtHandle(tileHandle, 0, 0);
 
             switch (collision) {
                 case TILEKIND_DEATH:
@@ -273,25 +255,24 @@ i32 CRollingBall::Update() {
                         case AREA_HIGH_ON_SWEETZ:
                         case AREA_HIGH_ROLLERZ:
                         case AREA_GRUNTZ_IN_SPACE:
-                            fall = "LEVEL_ROLLINGBALL_FALL";
-                            explosion = "LEVEL_ROLLINGBALLFALL";
+                            imageSet = "LEVEL_ROLLINGBALL_FALL";
+                            animation = "LEVEL_ROLLINGBALLFALL";
                             break;
                         case AREA_HONEY_I_SHRUNK_THE_GRUNTZ:
-                            fall = "LEVEL_ROLLINGBALL_EXPLOSION";
-                            explosion = "LEVEL_ROLLINGBALLEXPLOSION";
+                            imageSet = "LEVEL_ROLLINGBALL_EXPLOSION";
+                            animation = "LEVEL_ROLLINGBALLEXPLOSION";
                             collision = TILEKIND_SOLID;
                             break;
                         default: {
-                            fall = "LEVEL_ROLLINGBALL_SINK";
-                            explosion = "LEVEL_ROLLINGBALLSINKDEATH";
-                            CWwdSpriteObject* o = m_object;
-                            i32 py = o->m_screenY;
-                            i32 px = o->m_screenX;
-                            if (::PtInRect(g_gameReg->GetViewBounds(), px, py)) {
+                            imageSet = "LEVEL_ROLLINGBALL_SINK";
+                            animation = "LEVEL_ROLLINGBALLSINKDEATH";
+                            i32 screenY = m_object->m_screenY;
+                            i32 screenX = m_object->m_screenX;
+                            if (::PtInRect(g_gameReg->GetViewBounds(), screenX, screenY)) {
                                 CreateParticlez(
                                     g_gameReg->World()->ChildGroup(),
-                                    px,
-                                    py,
+                                    screenX,
+                                    screenY,
                                     "LEVEL_DEATHSPLASH",
                                     "LEVEL_DEATHSPLASH"
                                 );
@@ -299,75 +280,62 @@ i32 CRollingBall::Update() {
                             break;
                         }
                     }
-                    SetImageSetByName(fall);
-                    SwitchAnimationByName(explosion, 0);
+                    SetImageSetByName(imageSet);
+                    SwitchAnimationByName(animation, 0);
                     if (collision != TILEKIND_DEATH) {
                         m_explodeLatch = true;
                         return 0;
                     }
-                    DWORD perTile = g_buteMgr.GetDword("Hazardz", "RollingBallTimePerTile", 0x3e8);
-                    m_moveSpeed = 16.0 / static_cast<double>(perTile);
+                    DWORD timePerTile =
+                        g_buteMgr.GetDword("Hazardz", "RollingBallTimePerTile", 1000);
+                    m_moveSpeed = 16.0 / static_cast<double>(timePerTile);
 
-                    CMapMgr* board = g_gameReg->GetTileGrid();
-                    CWwdSpriteObject* o2 = m_object;
-                    i32 by = o2->m_screenY >> TILE_SHIFT_PX;
-                    i32 bx = o2->m_screenX >> TILE_SHIFT_PX;
-                    i32 sink;
-                    if (static_cast<u32>(bx) < board->m_width
-                        && static_cast<u32>(by) < board->m_height) {
-                        sink = board->m_rowInts[by][bx * 7 + 3];
+                    CMapMgr* grid = g_gameReg->GetTileGrid();
+                    i32 ballTileY = m_object->m_screenY >> TILE_SHIFT_PX;
+                    i32 ballTileX = m_object->m_screenX >> TILE_SHIFT_PX;
+                    i32 tileId;
+                    if (static_cast<u32>(ballTileX) < grid->m_width
+                        && static_cast<u32>(ballTileY) < grid->m_height) {
+                        tileId = grid->m_rows[ballTileY][ballTileX].m_tileId;
                     } else {
-                        sink = 0;
+                        tileId = 0;
                     }
-                    switch (static_cast<MovingDeathTileSetAId>(sink)) {
-                        case MOVING_DEATH_A_SE_1:
-                            m_target.m_x += 0x10;
-                            m_target.m_y += 0x10;
-                            break;
+                    switch (static_cast<MovingDeathTileSetAId>(tileId)) {
                         case MOVING_DEATH_A_S_1:
                         case MOVING_DEATH_A_S_2:
-                            m_target.m_y += 0x10;
+                            m_target.m_y += TILE_HALF_PX;
                             break;
                         case MOVING_DEATH_A_SW_1:
-                            m_target.m_x -= 0x10;
-                            m_target.m_y += 0x10;
-                            break;
-                        case MOVING_DEATH_A_SE_2:
-                            m_target.m_x += 0x10;
-                            m_target.m_y += 0x10;
-                            break;
                         case MOVING_DEATH_A_SW_3:
-                            m_target.m_x -= 0x10;
-                            m_target.m_y += 0x10;
-                            break;
-                        case MOVING_DEATH_A_E_1:
-                            m_target.m_x += 0x10;
+                            m_target.m_x -= TILE_HALF_PX;
+                            m_target.m_y += TILE_HALF_PX;
                             break;
                         case MOVING_DEATH_A_W_1:
-                            m_target.m_x -= 0x10;
-                            break;
-                        case MOVING_DEATH_A_E_2:
-                            m_target.m_x += 0x10;
-                            break;
                         case MOVING_DEATH_A_W_2:
-                            m_target.m_x -= 0x10;
-                            break;
-                        case MOVING_DEATH_A_NE_1:
-                        case MOVING_DEATH_A_NE_3:
-                            m_target.m_x += 0x10;
-                            m_target.m_y -= 0x10;
+                            m_target.m_x -= TILE_HALF_PX;
                             break;
                         case MOVING_DEATH_A_NW_2:
-                            m_target.m_x -= 0x10;
-                            m_target.m_y -= 0x10;
+                        case MOVING_DEATH_A_NW_3:
+                            m_target.m_x -= TILE_HALF_PX;
+                            m_target.m_y -= TILE_HALF_PX;
                             break;
                         case MOVING_DEATH_A_N_1:
                         case MOVING_DEATH_A_N_2:
-                            m_target.m_y -= 0x10;
+                            m_target.m_y -= TILE_HALF_PX;
                             break;
-                        case MOVING_DEATH_A_NW_3:
-                            m_target.m_x -= 0x10;
-                            m_target.m_y -= 0x10;
+                        case MOVING_DEATH_A_NE_1:
+                        case MOVING_DEATH_A_NE_3:
+                            m_target.m_x += TILE_HALF_PX;
+                            m_target.m_y -= TILE_HALF_PX;
+                            break;
+                        case MOVING_DEATH_A_E_1:
+                        case MOVING_DEATH_A_E_2:
+                            m_target.m_x += TILE_HALF_PX;
+                            break;
+                        case MOVING_DEATH_A_SE_1:
+                        case MOVING_DEATH_A_SE_2:
+                            m_target.m_x += TILE_HALF_PX;
+                            m_target.m_y += TILE_HALF_PX;
                             break;
                         default:
                             m_explodeLatch = true;
@@ -377,7 +345,7 @@ i32 CRollingBall::Update() {
                 }
 
                 case TILEKIND_REVEALED_POWERUP: {
-                    switch (static_cast<LevelArea>(g_gameReg->GetCurrentState()->GetLevelArea())) {
+                    switch (g_gameReg->GetCurrentState()->GetLevelArea()) {
                         case AREA_HIGH_ON_SWEETZ:
                         case AREA_HIGH_ROLLERZ:
                         case AREA_GRUNTZ_IN_SPACE:
@@ -399,14 +367,13 @@ i32 CRollingBall::Update() {
                 case TILEKIND_TOGGLEWATERBRIDGE_UP: {
                     SetImageSetByName("LEVEL_ROLLINGBALL_SINK");
                     SwitchAnimationByName("LEVEL_ROLLINGBALLSINKWATER", 0);
-                    CWwdSpriteObject* o = m_object;
-                    i32 py = o->m_screenY;
-                    i32 px = o->m_screenX;
-                    if (::PtInRect(g_gameReg->GetViewBounds(), px, py)) {
+                    i32 screenY = m_object->m_screenY;
+                    i32 screenX = m_object->m_screenX;
+                    if (::PtInRect(g_gameReg->GetViewBounds(), screenX, screenY)) {
                         CreateParticlez(
                             g_gameReg->World()->ChildGroup(),
-                            px,
-                            py,
+                            screenX,
+                            screenY,
                             "GAME_WATER",
                             "GAME_WATER"
                         );
@@ -424,31 +391,11 @@ i32 CRollingBall::Update() {
             }
         }
 
-        CWwdSpriteObject* dirObj = m_object;
-        i32 oldDir = dirObj->m_direction;
-        if ((terrain & 0x80) != 0) {
-            CGameLevel* lvl2 = g_gameReg->World()->GetLevel();
-            i32 tileY2 = ty;
-            i32 tileX2 = tx;
-            if (tileX2 < 0) {
-                tileX2 = 0;
-            } else {
-                i32 w = lvl2->m_mainPlane->GetTileColumns();
-                if (tileX2 >= w) {
-                    tileX2 = w - 1;
-                }
-            }
-            if (tileY2 < 0) {
-                tileY2 = 0;
-            } else {
-                i32 h = lvl2->m_mainPlane->GetTileRows();
-                if (tileY2 >= h) {
-                    tileY2 = h - 1;
-                }
-            }
-            CLevelPlane* pl2 = lvl2->m_mainPlane;
-            i32 raw2 = pl2->m_tileHandles[pl2->m_tileRowOffsets[tileY2] + tileX2];
-            switch (lvl2->CollisionAtHandle(raw2, 0, 0)) {
+        i32 oldDirection = m_object->m_direction;
+        if ((cellFlags & IDX(CELL_FLAG_ARROW)) != 0) {
+            switch (
+                LookupTileOriginCollisionDirect(g_gameReg->World()->GetLevel(), tileX, tileY)
+            ) {
                 case TILEKIND_ARROW_UP_A:
                 case TILEKIND_ARROW_UP_B:
                     m_object->m_direction = IDX(CARDINAL_NORTH);
@@ -468,110 +415,117 @@ i32 CRollingBall::Update() {
             }
         }
 
-        CWwdSpriteObject* dirObj2 = m_object;
+        CWwdSpriteObject* object = m_object;
         m_subX = 0.0;
         m_subY = 0.0;
-        switch (static_cast<CardinalDir>(dirObj2->m_direction)) {
-            case CARDINAL_NORTH:
+        switch (static_cast<CardinalDir>(object->m_direction)) {
+            case CARDINAL_NORTH: {
                 m_subY = -m_moveDelta;
                 m_stepDirX = 0;
                 m_stepDirY = -1;
-                m_target.Set(m_target.m_x, m_target.m_y - 0x20);
-                if (oldDir != dirObj2->m_direction) {
+                Coord step;
+                step.Set(m_target.m_x, m_target.m_y - TILE_SIZE_PX);
+                m_target = step;
+                if (oldDirection != object->m_direction) {
                     SetImageSetByName("LEVEL_ROLLINGBALL_NORTH");
                 }
                 break;
-            case CARDINAL_EAST:
+            }
+            case CARDINAL_EAST: {
                 m_subX = m_moveDelta;
                 m_stepDirX = 1;
                 m_stepDirY = 0;
-                m_target.Set(m_target.m_x + 0x20, m_target.m_y);
-                if (oldDir != dirObj2->m_direction) {
+                Coord step;
+                step.Set(m_target.m_x + TILE_SIZE_PX, m_target.m_y);
+                m_target = step;
+                if (oldDirection != object->m_direction) {
                     SetImageSetByName("LEVEL_ROLLINGBALL_EAST");
                 }
                 break;
-            case CARDINAL_WEST:
+            }
+            case CARDINAL_WEST: {
                 m_subX = -m_moveDelta;
                 m_stepDirX = -1;
                 m_stepDirY = 0;
-                m_target.Set(m_target.m_x - 0x20, m_target.m_y);
-                if (oldDir != dirObj2->m_direction) {
+                Coord step;
+                step.Set(m_target.m_x - TILE_SIZE_PX, m_target.m_y);
+                m_target = step;
+                if (oldDirection != object->m_direction) {
                     SetImageSetByName("LEVEL_ROLLINGBALL_WEST");
                 }
                 break;
-            default:
+            }
+            default: {
                 m_subY = m_moveDelta;
                 m_stepDirX = 0;
                 m_stepDirY = 1;
-                m_target.Set(m_target.m_x, m_target.m_y + 0x20);
-                if (oldDir != dirObj2->m_direction) {
+                Coord step;
+                step.Set(m_target.m_x, m_target.m_y + TILE_SIZE_PX);
+                m_target = step;
+                if (oldDirection != object->m_direction) {
                     SetImageSetByName("LEVEL_ROLLINGBALL_SOUTH");
                 }
                 break;
+            }
         }
 
-        CWwdSpriteObject* out = m_object;
-        m_subX = static_cast<double>(out->m_screenX) + m_subX;
+        m_subX += m_object->m_screenX;
+        m_subY += m_object->m_screenY;
         m_moveDelta = 0.0;
-        m_subY = static_cast<double>(out->m_screenY) + m_subY;
-        CMapMgr* board2 = g_gameReg->GetTileGrid();
-        i32 mtx = m_target.m_x >> TILE_SHIFT_PX;
-        i32 mty = m_target.m_y >> TILE_SHIFT_PX;
-        if (static_cast<u32>(mtx) < board2->m_width && static_cast<u32>(mty) < board2->m_height) {
-            board2->CellFlagsAtUnchecked(mtx, mty) |= 0x10000000;
+        CMapMgr* grid = g_gameReg->GetTileGrid();
+        i32 targetTileX = m_target.m_x >> TILE_SHIFT_PX;
+        i32 targetTileY = m_target.m_y >> TILE_SHIFT_PX;
+        if (static_cast<u32>(targetTileX) < grid->m_width
+            && static_cast<u32>(targetTileY) < grid->m_height) {
+            grid->CellFlagsAtUnchecked(targetTileX, targetTileY) |= 0x10000000;
         }
     }
 
-    double dt = static_cast<double>(g_frameDelta) * m_moveSpeed;
-    i32 nx;
+    double step = static_cast<double>(g_frameDelta) * m_moveSpeed;
+    i32 newX;
     if (m_stepDirX > 0) {
-        double v = dt + m_subX;
+        double v = step + m_subX;
         m_subX = v;
-        nx = static_cast<i32>(floor(v));
-        m_moveDelta = fabs(static_cast<double>(nx) - static_cast<double>(m_target.m_x));
-        if (nx > m_target.m_x) {
-            nx = m_target.m_x;
+        newX = static_cast<i32>(floor(v));
+        m_moveDelta = fabs(static_cast<double>(newX) - static_cast<double>(m_target.m_x));
+        if (newX > m_target.m_x) {
+            newX = m_target.m_x;
         }
     } else if (m_stepDirX < 0) {
-        double v = m_subX - dt;
+        double v = m_subX - step;
         m_subX = v;
-        nx = static_cast<i32>(ceil(v));
-        m_moveDelta = fabs(static_cast<double>(nx) - static_cast<double>(m_target.m_x));
-        if (nx < m_target.m_x) {
-            nx = m_target.m_x;
+        newX = static_cast<i32>(ceil(v));
+        m_moveDelta = fabs(static_cast<double>(newX) - static_cast<double>(m_target.m_x));
+        if (newX < m_target.m_x) {
+            newX = m_target.m_x;
         }
     } else {
-        nx = static_cast<i32>(floor(m_subX));
+        newX = static_cast<i32>(floor(m_subX));
     }
 
-    i32 ny;
+    i32 newY;
     if (m_stepDirY > 0) {
-        double v = dt + m_subY;
+        double v = step + m_subY;
         m_subY = v;
-        ny = static_cast<i32>(floor(v));
-        m_moveDelta = fabs(static_cast<double>(ny) - static_cast<double>(m_target.m_y));
-        if (ny > m_target.m_y) {
-            ny = m_target.m_y;
+        newY = static_cast<i32>(floor(v));
+        m_moveDelta = fabs(static_cast<double>(newY) - static_cast<double>(m_target.m_y));
+        if (newY > m_target.m_y) {
+            newY = m_target.m_y;
         }
     } else if (m_stepDirY < 0) {
-        double v = m_subY - dt;
+        double v = m_subY - step;
         m_subY = v;
-        ny = static_cast<i32>(ceil(v));
-        m_moveDelta = fabs(static_cast<double>(ny) - static_cast<double>(m_target.m_y));
-        if (ny < m_target.m_y) {
-            ny = m_target.m_y;
+        newY = static_cast<i32>(ceil(v));
+        m_moveDelta = fabs(static_cast<double>(newY) - static_cast<double>(m_target.m_y));
+        if (newY < m_target.m_y) {
+            newY = m_target.m_y;
         }
     } else {
-        ny = static_cast<i32>(floor(m_subY));
+        newY = static_cast<i32>(floor(m_subY));
     }
 
-    CWwdSpriteObject* fin = m_object;
-    fin->m_screenX = nx;
-    CWwdSpriteObject* fin2 = m_object;
-    fin2->m_screenY = ny;
-    CWwdSpriteObject* fin3 = m_object;
-    i32 next = fin3->m_screenY + 0x186a0;
-    fin3->SetSortKey(next);
+    SET_SCREEN_POS(m_object, newX, newY);
+    m_object->SetSortKey(SORTKEY_ROLLING_BALL_BASE + m_object->m_screenY);
     return 0;
 }
 
