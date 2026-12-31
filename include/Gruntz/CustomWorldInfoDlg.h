@@ -3,8 +3,6 @@
 
 #include <rva.h>
 
-extern char g_dotDot[];
-
 BOOL CALLBACK CustomWorldDlgProc(HWND, UINT, WPARAM, LPARAM);
 BOOL CALLBACK CustomWorldInfoDlgProc(HWND, UINT, WPARAM, LPARAM);
 

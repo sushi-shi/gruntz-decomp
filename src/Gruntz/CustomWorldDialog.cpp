@@ -55,8 +55,6 @@ HINSTANCE g_customWorldInst = NULL;
 DATA(0x0022c274)
 HWND g_customLevelList = NULL;
 
-DATA(0x0020cf90)
-char g_dotDot[] = "..";
 DATA(0x0020cf94)
 char g_customGlob[] = "*.WWD";
 
@@ -156,7 +154,7 @@ i32 FillCustomLevelList(HWND hWnd) {
             bContinue = false;
         }
     }
-    _chdir(g_dotDot);
+    _chdir("..");
     return 1;
 }
 
