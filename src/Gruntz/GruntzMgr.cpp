@@ -3619,7 +3619,7 @@ i32 CGruntzMgr::OpenBattlezSetup() {
     if (RunMfcDialog(&dlg, true) != 1) {
         return 0;
     }
-    if (dlg.m_customNameFlag != false) {
+    if (dlg.m_usesCustomMap != false) {
         m_isBuiltInBattlezLevel = false;
         m_strWorldFile = "custom\\" + dlg.m_worldName;
     } else {

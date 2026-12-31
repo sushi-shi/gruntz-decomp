@@ -48,31 +48,48 @@ GZ_ENUM_CONST_BEGIN(DialogCtrlId)
     CTRL_PLAYER_LATENCY_UNIT3 = 0x538
 GZ_ENUM_CONST_END(DialogCtrlId)
 
+GZ_ENUM_CONST_BEGIN(PlayerTypeSelection)
+    PLAYER_TYPE_NONE = 0,
+    PLAYER_TYPE_COMPUTER_EASY = 1,
+    PLAYER_TYPE_COMPUTER_NORMAL = 2,
+    PLAYER_TYPE_COMPUTER_DIFFICULT = 3
+GZ_ENUM_CONST_END(PlayerTypeSelection)
+
 GZ_ENUM_CONST_BEGIN(ColorDlgCtrlId)
     CTRL_COLOR_LIST = 0x515
 GZ_ENUM_CONST_END(ColorDlgCtrlId)
+
+GZ_ENUM_CONST_BEGIN(CustomMapDlgCtrlId)
+    IDC_CUSTOM_MAP_LIST = 0x516
+GZ_ENUM_CONST_END(CustomMapDlgCtrlId)
+
+GZ_ENUM_CONST_BEGIN(CheckpointDlgCtrlId)
+    IDC_CHECKPOINT_DO_NOT_ASK = 0x53a
+GZ_ENUM_CONST_END(CheckpointDlgCtrlId)
 
 GZ_ENUM_CONST_BEGIN(MultiStartTimerId)
     MULTI_START_WATCHDOG_TIMER = 1
 GZ_ENUM_CONST_END(MultiStartTimerId)
 
-typedef LRESULT(WINAPI* WapSendMessageA)(HWND, UINT, WPARAM, LPARAM);
-
 class CLatencyList;
 
 class CBattlezDlg : public CDialog {
 public:
+    enum {
+        IDD = 192
+    };
+
     CBattlezDlg(class CGruntzMgr* gameManager, CWnd* pParent);
 
     virtual void DoDataExchange(CDataExchange* pDX) OVERRIDE;
-    virtual i32 OnInitDialog() OVERRIDE;
+    virtual BOOL OnInitDialog() OVERRIDE;
     virtual void OnOK() OVERRIDE;
 
     class CGruntzMgr* m_gameManager;
-    // @identity-TODO: unaccessed span required by m_customNameFlag's retail offset;
+    // @identity-TODO: unaccessed span required by m_usesCustomMap's retail offset;
     // dialog initialization and data exchange do not identify its members.
     char m_pad60[8];
-    b32 m_customNameFlag;
+    b32 m_usesCustomMap;
     CString m_worldName;
 
     CComboBox* GetPlayerTypeControl(i32 slot);
@@ -85,20 +102,20 @@ public:
     i32 GetMaxGruntzSelection(i32 slot);
     i32 SetMaxGruntzSelection(i32 slot, i32 count);
 
-    i32 OnMaxGruntzSelection0();
-    i32 OnMaxGruntzSelection1();
-    i32 OnMaxGruntzSelection2();
-    i32 OnMaxGruntzSelection3();
+    void OnMaxGruntzSelection0();
+    void OnMaxGruntzSelection1();
+    void OnMaxGruntzSelection2();
+    void OnMaxGruntzSelection3();
 
     void SetPlayerName(i32 slot, const char* name);
 
-    i32 SetPlayerColor(i32 slot, ColorTint color);
+    b32 SetPlayerColor(i32 slot, ColorTint color);
 
     void ReadPlayerName(i32 slot);
 
     void PaintPlayerColorControls();
 
-    void ShowCustomDlg();
+    void OnCustomWorld();
 
     void UpdatePlayerSlotEnabled(i32 slot);
     void OnPlayerOptionsChanged();
@@ -141,11 +158,15 @@ public:
 
 class CBattlezDlgCustom : public CDialog {
 public:
+    enum {
+        IDD = 195
+    };
+
     CBattlezDlgCustom(CWnd* pParent);
 
     virtual void DoDataExchange(CDataExchange* pDX) OVERRIDE;
 
-    void PickIfSelected();
+    void OnDblclkCustomMapList();
 
     CString m_customName;
 
@@ -154,7 +175,11 @@ public:
 
 class CBattlezDlgColors : public CDialog {
 public:
-    CBattlezDlgColors(class CGruntzMgr* gameManager, i32 slotIndex, i32 networked, CWnd* pParent);
+    enum {
+        IDD = 194
+    };
+
+    CBattlezDlgColors(class CGruntzMgr* gameManager, i32 slotIndex, b32 networked, CWnd* pParent);
 
     virtual void DoDataExchange(CDataExchange* pDX) OVERRIDE;
 
@@ -166,7 +191,7 @@ public:
     class CGruntzMgr* m_gameManager;
     i32 m_slotIndex;
     ColorTint m_pickedColor;
-    i32 m_networked;
+    b32 m_networked;
 
     MFC_MESSAGE_MAP_CLASS(CBattlezDlgColors)
     DECLARE_MESSAGE_MAP()
@@ -174,11 +199,15 @@ public:
 
 class CMultiStartDlg : public CDialog {
 public:
+    enum {
+        IDD = 197
+    };
+
     CMultiStartDlg(class CGruntzMgr* gameManager, CWnd* pParent);
 
-    virtual i32 DestroyWindow() OVERRIDE;
+    virtual BOOL DestroyWindow() OVERRIDE;
     virtual void DoDataExchange(CDataExchange* pDX) OVERRIDE;
-    virtual i32 OnInitDialog() OVERRIDE;
+    virtual BOOL OnInitDialog() OVERRIDE;
 
     virtual void OnOK() OVERRIDE;
 
@@ -202,7 +231,7 @@ public:
     void OnMaxGruntzSelection3();
     void CommitReadySelection(i32 slot);
 
-    i32 SetPlayerColor(i32 slot, ColorTint color);
+    b32 SetPlayerColor(i32 slot, ColorTint color);
     void OnPlayerColor0();
     void OnPlayerColor1();
     void OnPlayerColor2();
@@ -272,6 +301,10 @@ public:
 
 class CCheckpointDlg : public CDialog {
 public:
+    enum {
+        IDD = 205
+    };
+
     CCheckpointDlg(CWnd* pParent);
 
     virtual void DoDataExchange(CDataExchange* pDX) OVERRIDE;
@@ -283,17 +316,15 @@ public:
 
 class CMultiHelpDlg : public CDialog {
 public:
+    enum {
+        IDD = 203
+    };
+
     CMultiHelpDlg(CWnd* pParent);
 
     virtual void DoDataExchange(CDataExchange* pDX) OVERRIDE;
 
     DECLARE_MESSAGE_MAP()
 };
-
-extern CString g_defaultPlayerNames[4];
-
-extern b32 g_watchdogBusy;
-extern i32 g_netStatsTick;
-extern i32 g_latencyDisplayTick;
 
 #endif // SRC_GRUNTZ_DIALOGS_H

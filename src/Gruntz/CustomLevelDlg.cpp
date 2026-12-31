@@ -32,14 +32,13 @@ RVA_DYNINIT(0x00017fb0, 0x17, s_gruntDirNorthWest)
 RVA_DYNINIT(0x00017fe0, 0x5, s_gruntDirCenter)
 RVA_DYNINIT(0x00018000, 0x1a, s_gruntDirCenter)
 
-// @early-stop
 RVA(0x000180e0, 0x23f)
 void CBattlezDlgCustom::DoDataExchange(CDataExchange* pDX) {
-    CListBox* item = static_cast<CListBox*>(GetDlgItem(0x516));
-    if (pDX->m_bSaveAndValidate == false) {
-        CWaitCursor wait;
+    CListBox* list = static_cast<CListBox*>(GetDlgItem(IDC_CUSTOM_MAP_LIST));
+    if (!pDX->m_bSaveAndValidate) {
+        CWaitCursor cursor;
         char buf[0x400];
-        _getcwd(buf, 0x400);
+        _getcwd(buf, sizeof(buf));
         CString glob(buf);
         glob += "\\custom\\*.wwd";
         _finddata_t fd;
@@ -49,34 +48,34 @@ void CBattlezDlgCustom::DoDataExchange(CDataExchange* pDX) {
         static CString s_custom("custom\\");
         if (h != -1) {
             if (g_gameReg->IsBattlezMapFile(s_custom + fd.name)) {
-                item->AddString(CString(fd.name));
+                list->AddString(CString(fd.name));
             }
             while (_findnext(h, &fd) != -1) {
                 if (g_gameReg->IsBattlezMapFile(s_custom + fd.name)) {
-                    item->AddString(CString(fd.name));
+                    list->AddString(CString(fd.name));
                 }
             }
         }
-        item->SetCurSel(0);
-        return;
+        list->SetCurSel(0);
+    } else {
+        i32 sel = list->GetCurSel();
+        if (sel == LB_ERR) {
+            return;
+        }
+        list->GetText(sel, m_customName);
+        m_customName.MakeUpper();
     }
-    i32 sel = static_cast<i32>(item->GetCurSel());
-    if (sel == LB_ERR) {
-        return;
-    }
-    item->GetText(sel, m_customName);
-    m_customName.MakeUpper();
 }
 
 RVA(0x000183d0, 0x6)
 DATA_MESSAGE_MAP(0x001e8e98, 0x001e8ea0)
 BEGIN_MESSAGE_MAP(CBattlezDlgCustom, CDialog)
-    ON_LBN_DBLCLK(0x516, CBattlezDlgCustom::PickIfSelected)
+    ON_LBN_DBLCLK(IDC_CUSTOM_MAP_LIST, CBattlezDlgCustom::OnDblclkCustomMapList)
 END_MESSAGE_MAP()
 
 RVA(0x000183f0, 0x2e)
-void CBattlezDlgCustom::PickIfSelected() {
-    CListBox* list = static_cast<CListBox*>(GetDlgItem(0x516));
+void CBattlezDlgCustom::OnDblclkCustomMapList() {
+    CListBox* list = static_cast<CListBox*>(GetDlgItem(IDC_CUSTOM_MAP_LIST));
     if (list->GetCurSel() != LB_ERR) {
         CDialog::OnOK();
     }
