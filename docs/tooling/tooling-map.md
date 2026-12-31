@@ -20,7 +20,8 @@ The loop is one directed graph, emitted into `build/build.ninja` and run by
 | `gruntz build` | `gruntz.graph.verbs` | configure-if-needed, then ninja's default target |
 | `gruntz match <unit\|source>...` | `gruntz.graph.verbs` | the fast matching loop: compile, label, delink (only when labels changed), and compare **only** the named units, then report MAX changes only (edited functions, and unchanged ones that beat their MAX; CUR dips of unchanged functions stay silent); no gates |
 | `gruntz match` | `gruntz.graph.verbs` | without units: the full build, then the compare summary for the units whose **objects changed** |
-| `gruntz link` | `gruntz.graph.link` | PHASE 2, opt-in: base objs (+ `.res`) → `GRUNTZ.candidate.EXE` + `.map` |
+| `gruntz link` | `gruntz.graph.link` | PHASE 2, opt-in: base objs (+ `.res`) → `GRUNTZ.candidate.EXE` + `.map`, on retail's link line ([candidate linking](../vc5/linker-flags.md)) |
+| `python3 -m gruntz.graph.archives` | `gruntz.graph.archives` | replay the linker's library search for `config/link_archives.tsv` without a linker: the units that leave retail's arrival order, the predicted import tables; `--rename UNIT:OLD:NEW` asks what another reference would change |
 | `gruntz labels` | `gruntz.retail_labels.source` | `src/` label macros → per-unit claim fragments + the tree-wide completeness sweep |
 | `gruntz model` | `gruntz.model` | THE join: claims × censuses × providers → `build/gen/bindings.tsv` + violations |
 | `gruntz delink` | `gruntz.delink.run` | Model → synthetic PDB → vostok-delinker → per-unit target objs |

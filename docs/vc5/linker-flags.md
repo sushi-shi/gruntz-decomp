@@ -1,23 +1,140 @@
 # Candidate linking
 
-The active command and defaults live in
-[scripts/gruntz/graph/link.py](../../scripts/gruntz/graph/link.py).
-Run `gruntz link --help` inside `nix develop` for overrides.
-
-The candidate uses the Windows subsystem, `WinMainCRTStartup`, a map file,
-an explicit image base, and `/FIXED:NO`. Incremental linking is the default;
-`--no-incremental` selects a flat link. The keep-all mode adds
-`/OPT:NOREF /OPT:NOICF`. Use the generated response file to inspect the exact
-object order, libraries, and options for a particular build.
+`gruntz link` links the candidate the way retail was linked. The command
+lives in [scripts/gruntz/graph/link.py](../../scripts/gruntz/graph/link.py),
+the library side of it in
+[scripts/gruntz/graph/archives.py](../../scripts/gruntz/graph/archives.py),
+and the libraries of the link line in
+[config/link_archives.tsv](../../config/link_archives.tsv). Run
+`gruntz link --help` inside `nix develop` for the options.
 
 Compile matching and final-image matching are different checks. A function's
 normalized COFF match does not establish final RVA placement, import binding,
 or startup correctness. See [image comparison](../tooling/image-diff.md).
 
+## The link line
+
+```
+/SUBSYSTEM:WINDOWS /BASE:0x400000 /INCREMENTAL:YES /FIXED:NO /OPT:NOREF /OPT:NOICF
+<the libraries of config/link_archives.tsv, in order>
+<the command-line objects of config/retail/link_order.tsv, in order>
+gruntz.res
+```
+
+- **Objects.** The `cmdline` rows of `link_order.tsv` stand on the command
+  line in sequence. Only these get incremental thunks and incremental padding.
+  An object with no row is linked last and named in the output.
+- **Archives.** The `lib` rows are packed into archives with LIB.EXE. An
+  archive holds the rows whose band starts inside its spans in
+  `link_archives.tsv`; members go in by band start.
+- **Libraries.** Every library is named, in the plan's order. The objects'
+  own `-defaultlib:` directives add only `uuid`, `libcpmt` and MFC's
+  `wininet`, which are searched last and load nothing.
+- **No `/ENTRY`.** Named, the entry point heads the linker's queue and
+  LIBCMT's startup object arrives first. Left to `/SUBSYSTEM` it is queued
+  after the command-line objects, where retail has it.
+- **`/OPT:NOREF /OPT:NOICF`** are the incremental defaults, spelled out.
+  `/OPT:REF` disables incremental linking (LNK4075).
+
+`--flat` keeps the library units on the command line after the game's
+objects. `--order F` and `--obj` link exactly the objects given, in that
+order, without archives. `--plan F` reads another library plan.
+`--no-incremental` and `--host-qsort` each remove one property of the
+default link, to isolate it. The response file
+`build/exe/GRUNTZ.candidate.objs.rsp` is the exact line of a build.
+
+## How link 5.10 searches libraries
+
+The replay in `gruntz.graph.archives` reproduces the `/VERBOSE` log of the
+real linker load for load: library, member and the symbol that pulled it.
+
+1. Undefined externals form one queue, in the order they first became
+   undefined: command-line objects in order, each object's symbol table in
+   order. A `/include:` directive queues its symbol ahead of the object's own
+   symbols. The entry point is queued after the command-line objects.
+2. Libraries are visited round-robin: the command line's in order, then each
+   `/defaultlib:` in the order objects introduced them. The search ends when
+   a full round loads nothing.
+3. One visit walks the queue from its head and loads the member that defines
+   each symbol the library's directory lists. What a loaded member leaves
+   undefined joins the tail of the queue and is met later in the same walk.
+4. A member of OLDNAMES.LIB defines the old name as an alias and queues the
+   underscored name; LIBCMT supplies that on its next visit.
+
+`.text` contributions are laid out in arrival order, so retail's `.text`
+shows the whole sequence: the engine objects, every CRT and iostream member,
+and the six-byte thunk of every import.
+
+Two consequences carry the evidence:
+
+- Inside one visit, arrivals are in queue order. An arrival that is older in
+  the queue than the one before it began another visit, and inside one round
+  another visit is another library. Every `order` row of the plan is such a
+  boundary.
+- A library that is requested from an object loaded after its turn in the
+  round delivers in the next round. That fixes positions: `dinput`, `dsound`
+  and `ddraw` deliver in the second round after `libcmt`, so they stand
+  before the archives that request them.
+
+`python3 -m gruntz.graph.archives` replays the plan against the current
+objects and names every archived unit that leaves retail's arrival order.
+`--link-order F` replays against another tree's rows, and
+`--rename UNIT:OLD:NEW` replays as if an object referenced another symbol.
+`gruntz link` runs the same replay and writes it to
+`build/exe/GRUNTZ.candidate.pulls.tsv`.
+
+## What the plan rests on
+
+- **Names by path.** Retail's strings carry `C:\Proj\DDrawMgr`,
+  `C:\Proj\DinMgr2`, `C:\Proj\Dsndmgr` and `C:\Proj\NetMgr` with the source
+  files of each, which names four archives.
+- **Boundaries by order.** The other archives are the visits retail's
+  arrival order shows. The plan is the coarsest partition that reproduces
+  it: two libraries that stood next to each other and delivered in queue
+  order cannot be told from one. Their names are placeholders.
+- **Inferred names.** Where one visit holds the classes of two libraries
+  Monolith shipped elsewhere (`CRegMgr` and `CRezMgr`, `CButeMgr` and
+  `CDibMgr`), the plan splits it and uses those names. The split does not
+  change the pull order.
+- **Weak boundaries.** Three boundaries rest on the order of two references
+  inside a single object, which a reconstruction can get wrong. The plan's
+  notes mark them.
+- **Toolchain libraries by position.** `kernel32` to `shell32` deliver before
+  MFC and in the order of the IDE's default library line. `oldnames` stands
+  between `ButeMgr` and the fader archive: its aliases for `chdir` and
+  `strupr` are loaded after the last CRT request of `ButeMgr`, and the one
+  for `access` only in the second round.
+- **`dxguid.lib` is not retail's.** Retail defines its GUIDs in three
+  objects. The library stays last on the line until the sources do the same.
+
+## The linker's sorts
+
+link.exe sorts with `qsort` from the MSVCRT.DLL of its host, and some of its
+comparators leave ties. The import contributions (`.idata$4`, `$5`, `$6`) are
+sorted by the name of the library member they came from, so the imports of
+one DLL compare equal and their order is whatever the sort makes of the
+arrival order. Retail's tables are what the CRT of the time makes of it: the
+middle element is the pivot, runs of eight or fewer are selection sorted.
+Applied to the arrival order read from retail's thunks, that sort gives
+retail's import order for every DLL.
+
+Wine's msvcrt sorts ties differently. `gruntz link` therefore runs a copy of
+link.exe (`build/tool/link510/`) whose `qsort` import is bound to
+`qsort50.dll`, which the stock linker builds from LIBCMT.LIB's own `qsort`
+member. Nothing else in the linker is changed. The replay applies the same
+sort (`archives.import_tables`) and reports how many IAT slots hold retail's
+import.
+
+The incremental thunk table is not in arrival order, and the era qsort does
+not change it. Moving the library objects off the command line leaves the
+relative order of the remaining thunks untouched. The order follows the
+decorated names of the functions: thunks whose names are certain stand in
+retail's relative order, the others do not
+([open causes](../todos/exact-link.md)).
+
+## Limits
+
 Do not infer original source ownership from proximity alone, fabricate padding
 to force addresses, or equate identical COMDAT selection with arbitrary
 identical-code folding. Retail instructions, relocations, and independently
 identified contributions constrain those decisions.
-
-The [old linker investigation](https://github.com/sushi-shi/gruntz-decomp/blob/b27b05deb249e4cacbb29f55f17b469ecfe56f26/docs/linker-flags.md)
-is historical evidence, not the live command specification.

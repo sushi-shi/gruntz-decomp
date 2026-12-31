@@ -22,10 +22,12 @@ from gruntz.tool.wine import ensure_link_deps, era_tool, run
 
 
 def link(args: list[str], *, cwd: Path | None = None,
-         expect: list[Path] = (), timeout: float | None = None) -> str:
-    """Run link.exe with `args`; verify every `expect` path exists after."""
+         expect: list[Path] = (), timeout: float | None = None,
+         exe: Path | None = None) -> str:
+    """Run link.exe with `args`; verify every `expect` path exists after.
+    `exe` names another build of the linker to run instead of the stock one."""
     ensure_link_deps()
-    link_exe = era_tool("link.exe")
+    link_exe = exe or era_tool("link.exe")
     expect = [Path(p) for p in expect]
     for p in expect:
         p.unlink(missing_ok=True)

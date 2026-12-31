@@ -454,10 +454,14 @@ enrolment is a hard delink-time requirement rather than an advisory audit.
 
 ## Phase 2 — the candidate link (opt-in)
 
-`gruntz link` (or `ninja candidate`) links every base `<unit>.obj` into
+`gruntz link` (or `ninja candidate`) links the base objects into
 `build/exe/GRUNTZ.candidate.EXE` + `.map` with the genuine VC5 `link.exe`
-(version **5.10.7303** — the linker that built retail GRUNTZ.EXE) under wine.
-It is **out of the default target**, so a normal `gruntz build` is unaffected.
+(version **5.10.7303** — the linker that built retail GRUNTZ.EXE) under wine,
+on retail's link line: the game's objects on the command line in retail's
+order, the engine pulled from LIB.EXE archives, every library in retail's
+search order. [Candidate linking](../vc5/linker-flags.md) describes the line,
+the linker's search and what the plan rests on. It is **out of the default
+target**, so a normal `gruntz build` is unaffected.
 
 **There is no `/FORCE`, and it must never come back.** The tree links with zero
 unresolved externals and zero duplicate symbols, so the link is an ORACLE.
@@ -476,21 +480,25 @@ the linker loads at all.
 
 ### Reproducing archive pulls
 
-Run `gruntz link --engine-lib --out build/exe/control.EXE` to test a proposed
-library grouping. The command includes the built resources unless an explicit
-`--res` replaces them. Direct objects follow `config/retail/link_order.tsv`
-unless `--order` or `--obj` supplies their order. VC5 LIB packs each group in
-`config/link_archives.tsv` alphabetically. LINK decides which members to
-extract and when.
+`config/link_archives.tsv` lists the libraries of the link line in search
+order. An archive holds the library rows of `config/retail/link_order.tsv`
+whose band starts inside its spans. `gruntz link` packs them with LIB.EXE
+into `build/exe/GRUNTZ.candidate.archives/` and names every library
+explicitly; LINK decides which members to extract and when.
 
-The accompanying `.pulls.tsv` replays the measured arrivals against the COFF
-symbol tables. It identifies the earliest outstanding strong reference for
-each member and records its requester. A backwards step within a group or a
-member with no requester calls the proposed grouping into question. A
-backwards step between groups is consistent with another library search.
-Compare the actual map against the measured order to test the prediction.
-The groups are a working hypothesis. Several possible library arrangements
-can produce the same image.
+`python3 -m gruntz.graph.archives` replays the linker's library search
+against the objects' symbol tables, without a linker, and names each archived
+unit that would not arrive in retail's order. `gruntz link` writes the same
+replay next to the image as `.pulls.tsv`: one row per load with the library,
+the member, the symbol that pulled it and the object that asked for it. The
+replay also predicts the import tables and counts the IAT slots that hold
+retail's import. `--rename UNIT:OLD:NEW` replays as if a unit referenced
+another symbol, which is how a suspected source difference is tested before
+the source is touched.
+
+`gruntz link --flat` keeps the library units on the command line, and
+`--plan F --out build/exe/control.EXE` links another plan beside the
+candidate.
 
 Use `gruntz walls initializers --linked build/exe/control.EXE` to check the
 resulting startup sequence against retail. See
@@ -498,18 +506,12 @@ resulting startup sequence against retail. See
 
 ### The library set (and the two libs we have to synthesise)
 
-The objects already carry most of it: `cl /MT` writes `-defaultlib:LIBCMT` +
-`-defaultlib:OLDNAMES` into `.drectve`, and MFC's headers add `nafxcw kernel32
-user32 gdi32 comdlg32 winspool advapi32 shell32 comctl32` — 8 of the 10 Win32
-DLLs in retail's import table. We do **not** pass `/NODEFAULTLIB`, so those fire
-exactly as they did for the devs. Three groups declare themselves nowhere and
-are named explicitly:
-
-| group | libs | why it is not declared |
-|---|---|---|
-| game-only Win32 | `version winmm` | used by the game, requested by no header |
-| DirectX 6 | `ddraw dsound dinput dplayx` + static `dxguid` | the DX SDK ships no `#pragma comment(lib)` |
-| RAD SDKs | `mss32 smackw32` | **we do not have those SDKs** |
+Every library is named on the link line, in the order of
+`config/link_archives.tsv`. The objects' own directives (`cl /MT` writes
+`-defaultlib:LIBCMT` + `-defaultlib:OLDNAMES`, MFC's headers add `nafxcw` and
+the Win32 set) then name nothing new except `uuid`, `libcpmt` and MFC's
+`wininet`, which load nothing. Two libraries exist nowhere and are
+synthesised: `mss32` and `smackw32`, the RAD SDKs' import libraries.
 
 `gruntz.graph.implib` rebuilds the two missing RAD import libs into `build/lib/`
 from **retail's own import table**, which is ground truth: the stored names
@@ -531,16 +533,12 @@ theirs is ever pulled (measured: thunk order byte-identical with and without
 them) — and the synthesis re-reads the produced archive's `.idata$6` and fails on
 any mismatch.
 
-Result: the candidate's import table has **the same 16 DLLs in retail's exact
-descriptor order, the same imported-name set per DLL — 456 names, none missing,
-none extra — and all 449 named imports carrying retail's hint values**. Getting
-the DLL order exact required naming `nafxcw`/`libcmt` *first*, since 306 of the
-456 names are referenced only by MFC/CRT members; see
-[`docs/vc5/linker-flags.md`](../vc5/linker-flags.md) § Libraries. Still open: the order
-*within* each DLL — a resolution-history artifact of the linker's
-undefined-symbol worklist, not a link-line property; the mechanism and its
-bounded evidence are in
-`https://github.com/sushi-shi/gruntz-decomp/blob/b27b05deb249e4cacbb29f55f17b469ecfe56f26/docs/patterns/idata-thunk-order-is-resolution-history.md`.
+Result: the candidate's import table has the same 16 DLLs in retail's
+descriptor order, the same imported-name set per DLL, and every named import
+carries retail's hint. Descriptor order is the order in which the libraries
+first deliver, so it follows from the library order. The order inside a DLL
+is what the linker's `qsort` makes of the arrival order of the imports; see
+[candidate linking](../vc5/linker-flags.md) § The linker's sorts.
 
 The link carries a real **`.rsrc`**, compiled from source by the era resource
 compiler: toolchain r3's RC.EXE 5.00.1472.1, driven by `gruntz tool rc` over

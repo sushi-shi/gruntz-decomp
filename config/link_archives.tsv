@@ -1,27 +1,71 @@
-# Provisional single-pass archive groups for gruntz link --engine-lib.
-# One group per line in search order. Member order is alphabetical.
-# Boundaries follow backwards steps in the COFF undefined-symbol queue
-# when reading the measured link_order.tsv arrivals. No archive names
-# survive. Check the generated .pulls.tsv before revising a boundary.
-dinmgr2	dinmgr2error	gamedevice	inputdevice	inputdevicegroup	joystickdevice	keyboarddevice	mousedevice
-baselist	dsmstrm	dsnderr	dsndmgr	dsndmgsr
-midi	midimgr
-registryhelper	rezfile	rezhash	rezmgr
-debugtiming	gameapp	gamewnd
-ddrawmgr	ddrawmgrerror	dirpal	dirsurf	fileimage	imagepolyclip
-ddsurfacekinds
-ddrawshadeblit
-databuffer	shadetablecache
-animationregistry	wwdgameobject
-cimage	cremusnode
-ddrawsubmgr	ddrawsubmgrpages	ddrawsurfacemgr	ddrawworkerregistry
-gamelevel	imageset3g	wwdfactoryobject	wwdobjmgr
-ddrawworkerhost	levelplane
-ddrawsurfacepair	imageset2	wwdgameobjectrender
-anirecord	gamelevelmove	imageset1	imageset3	wwdspatialmgr
-__cipp	__ip	blowfish	buteglobals	cryptmgr	deferr	ehctdt	ehhandle	ehling	ehset	ehsrch	minerr	movinglogic	ptadd	ptctdt	ptdiff	ptlook	ptrcctdt	typekeycoll	zbitsetctdt	zbitsetfixup	zdvecctdt	zdvecrealloc	zvecctdt
-butemgr	dib	dibmgr	dibpal
-font	netmgr	netmgrerror	netmgrnodes
-ddpagemgr	fader	faderflat	faderlight	fadermesh	fadermgr	faderradial	fadershape	fadersine	feccrypt	scattersamples
-adler32	basehash	deflate	dprintf	infblock	infcodes	inffast	inflate	inftrees	infutil	menuitem	menupage	menutree	trees	uncompr	virtlist	wapcompress	zutil
-bitarray	bitarraystream	ptins	pttrav	wwdgrid
+# The libraries of retail's link line, in search order.
+#
+# library   file name passed to link.exe
+# kind      toolchain: found in the toolchain or synthesised by gruntz.graph.implib
+#           archive:   built with LIB.EXE from our objects
+# spans     archives only: the retail .text ranges [lo-hi) whose library-class
+#           rows of config/retail/link_order.tsv are the members. Keyed on
+#           addresses, so a renamed or split unit keeps its archive.
+# basis     path:     the name is a project directory retail's strings carry
+#           order:    retail's arrival order forces a boundary before the
+#                     archive (docs/vc5/linker-flags.md); the name is ours
+#           inferred: the name is a library Monolith shipped elsewhere whose
+#                     classes these members hold; splitting it off its
+#                     neighbour does not change the pull order
+#           position: a toolchain library; where it stands is read from where
+#                     its members arrive
+# note      what the row rests on
+#
+# Check a change with `python3 -m gruntz.graph.archives`.
+#
+# library	kind	spans	basis	note
+kernel32.lib	toolchain		position	first import stubs after the last command-line object
+user32.lib	toolchain		position	
+gdi32.lib	toolchain		position	
+winspool.lib	toolchain		position	second round: its stubs precede comdlg32's, the order of the IDE's default library line
+comdlg32.lib	toolchain		position	
+advapi32.lib	toolchain		position	
+shell32.lib	toolchain		position	
+nafxcw.lib	toolchain		position	its plain .text members follow advapi32's stub
+libcmt.lib	toolchain		position	
+comctl32.lib	toolchain		position	nine stubs between libcmt's first members and DinMgr2
+dinput.lib	toolchain		position	second round: after libcmt, before anon12; first round: before DinMgr2
+dsound.lib	toolchain		position	
+ddraw.lib	toolchain		position	
+DinMgr2.lib	archive	0x132ce0-0x1350b0	path	C:\Proj\DinMgr2\DinMgr2.cpp, InputDevice.cpp
+Dsndmgr.lib	archive	0x1350b0-0x138490	path	C:\Proj\Dsndmgr\DSNDMGR.CPP, DSndMgSR.cpp
+anon03.lib	archive	0x138490-0x139080	order	the MIDI manager: requested from the command line, yet it arrives after what Dsndmgr's own members request
+mss32.lib	toolchain		position	sixteen stubs between anon03 and anon04
+anon04.lib	archive	0x139080-0x139210	order	requested by Dsndmgr's first member, arrives after the mss32 stubs anon03 requested
+RegMgr.lib	archive	0x139210-0x1396f0	inferred	CRegMgr
+RezMgr.lib	archive	0x1396f0-0x13cf00	inferred	CRezMgr
+anon07.lib	archive	0x13cf00-0x13e050	order	
+winmm.lib	toolchain		position	one stub between anon07 and DDrawMgr
+DDrawMgr.lib	archive	0x13e050-0x1487c0	path	C:\Proj\DDrawMgr\DIRSURF.CPP, DDRAWMGR.CPP, DIRPAL.CPP
+anon09.lib	archive	0x1487c0-0x148ce0	order	weak: rests on the order of two references inside DDRAWMGR.CPP's object
+anon10.lib	archive	0x148ce0-0x14de30	order	
+anon11.lib	archive	0x14de30-0x1504d0	order	
+anon12.lib	archive	0x1504d0-0x152e90,0x1915c0-0x193080	order	the second span arrives in the second round before libcimt: it sits in an archive searched before anon18, which one is not decided
+anon13.lib	archive	0x152e90-0x154aa0	order	
+anon14.lib	archive	0x154aa0-0x1591e0	order	
+anon15.lib	archive	0x1591e0-0x1615a0	order	weak: rests on the order of two adjacent references inside one command-line object
+anon16.lib	archive	0x1615a0-0x163bc0	order	
+anon17.lib	archive	0x163bc0-0x166e00	order	
+anon18.lib	archive	0x166e00-0x169000	order	weak: rests on the order of two references inside one library object
+libcimt.lib	toolchain		position	fifteen members between anon18 and anon19
+anon19.lib	archive	0x16cdd0-0x16d190	order	
+ztools.lib	archive	0x16d190-0x16e4c0,0x193080-0x1937c0	inferred	the z* classes; the second span arrives in the second round between libcimt and dplayx, requested by anon21 and ButeMgr
+anon21.lib	archive	0x16e4c0-0x16f680	order	
+CryptMgr.lib	archive	0x16f680-0x170210	inferred	CCryptMgr
+ButeMgr.lib	archive	0x170210-0x174e90	inferred	CButeMgr
+dibmgr.lib	archive	0x174e90-0x177660	inferred	CDibMgr
+dplayx.lib	toolchain		position	one stub between dibmgr and NetMgr
+NetMgr.lib	archive	0x177660-0x179700	path	C:\Proj\NetMgr\NetMgr.cpp
+anon26.lib	archive	0x179700-0x17b510	order	
+oldnames.lib	toolchain		position	after ButeMgr and before anon28: where its aliases are loaded decides when chdir, strupr and access arrive
+anon27.lib	archive	0x17b510-0x17d8b0	order	
+smackw32.lib	toolchain		position	ten stubs between anon27 and anon28
+anon28.lib	archive	0x17d8b0-0x182ab0	order	
+anon29.lib	archive	0x182ab0-0x18b780	order	holds the zlib objects: uncompr arrives between its other members
+version.lib	toolchain		position	three stubs after anon29, before kernel32's second round
+dxguid.lib	toolchain		position	not on retail's line: it stands in for the GUIDs three retail objects define themselves

@@ -1,7 +1,7 @@
 """gruntz.graph.verbs - the three verbs that drive the graph.
 
     gruntz build [targets...] [-j N] [--force-delink] [-v]
-    gruntz link  [--engine-lib] [--order F] ...     -> `ninja candidate`
+    gruntz link  [--flat] [--order F] ...           -> `ninja candidate`
     gruntz match <unit|source>...                   -> the fast loop: compile,
                                                        label, delink, compare
                                                        only those units
@@ -144,7 +144,7 @@ def link_main(argv: list[str] | None = None) -> int:
 
     Bare `gruntz link` goes through the graph, so the objects it links are the
     ones the current sources produce. Any gruntz.graph.link option (--order,
-    --engine-lib, --no-incremental, ...) switches to a direct link of whatever
+    --flat, --no-incremental, ...) switches to a direct link of whatever
     is in build/objdiff/base, since those are experiments on a fixed object set.
     `--help` is answered by that parser without building anything.
     """

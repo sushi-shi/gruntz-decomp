@@ -117,8 +117,10 @@ NORMALIZE_MODS = _mods("compare/normalize.py", "compare/canonicalize.py",
                        "core/tsv.py")
 PROJECT_MODS = _mods("compare/project.py", "compare/normalize.py", "manifest.py")
 REPORT_MODS = _mods("tool/objdiff.py")
-LINK_MODS = _mods("graph/link.py", "graph/implib.py", "tool/link.py",
-                  "core/pe.py") + TOOL_MODS
+LINK_MODS = _mods("graph/link.py", "graph/archives.py", "graph/implib.py",
+                  "tool/link.py", "core/pe.py") + TOOL_MODS
+#: The link line: retail's arrival order and the libraries it was pulled from.
+LINK_TABLES = ["config/retail/link_order.tsv", "config/link_archives.tsv"]
 VERIFY_MODS = _mods("verify/", "model.py", "core/tsv.py", "core/paths.py",
                     "core/msvc_names.py", "walls/pairscan.py")
 #: committed inputs of the default-tier verify gates (fast+normal): the MAX
@@ -341,7 +343,7 @@ def emit_link_phase(w: ninja_syntax.Writer, base_objs: list[str]) -> None:
     w.build([graph.CANDIDATE_EXE, graph.CANDIDATE_MAP], "link",
             inputs=base_objs,
             implicit=([graph.RESOURCE_RES] if with_res else [])
-                     + [MANIFEST] + LINK_MODS)
+                     + [MANIFEST] + LINK_TABLES + LINK_MODS)
     w.build("candidate", "phony", inputs=[graph.CANDIDATE_EXE, graph.CANDIDATE_MAP])
     w.newline()
 

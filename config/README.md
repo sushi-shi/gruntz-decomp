@@ -11,9 +11,11 @@ the owning tool's merge/update rule.
   `cpp-rtti` +/GR (the Gruntz project), `cpp-rtti-noeh` /GR without /GX —
   recovered from the retail bytes, not chosen). Read by everything via
   `gruntz.core.manifest`. Add a TU = add an `[[unit]]` block.
-- **`link_archives.tsv`** groups library members for `gruntz link --engine-lib`.
-  Each tab-separated row is one proposed archive in search order. Membership
-  must cover the `lib` units of `retail/link_order.tsv` exactly once.
+- **`link_archives.tsv`** is the library side of `gruntz link`: every
+  library of retail's link line in search order. An archive row names the
+  retail `.text` spans whose `lib` rows of `retail/link_order.tsv` are its
+  members, so a renamed or split unit keeps its archive. Check an edit with
+  `python3 -m gruntz.graph.archives`; see `docs/vc5/linker-flags.md`.
 - **`match_baseline.tsv`** — per-function best-fuzzy% regression baseline
   (`gruntz.match.status`). Bless reviewed dips/losses via
   `status update --accept-regressions`.

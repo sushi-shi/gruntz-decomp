@@ -48,6 +48,7 @@ base objects, the toolchain archives, the model and build/gen's data manifest.
 from __future__ import annotations
 
 import bisect
+import dataclasses
 import re
 import struct
 import sys
@@ -691,6 +692,67 @@ def startup_slots(retail: Side, cand: Side, layout: Layout,
                         out.append(new)
                         cursor = j + 1
                         break
+    return out
+
+
+THUNK = 6       # jmp dword ptr [slot]
+
+
+def import_jumps(side: Side) -> dict[tuple[str, str], list[int]]:
+    """{(dll, import): [rva]} of every `jmp [slot]` in `.text` whose operand
+    is a relocated field naming one of the image's own IAT slots. That is
+    each import thunk, and the few library routines that end in such a jump."""
+    lo, hi = side.spans.get(".text", (0, 0))
+    blob = side.pe.read(lo, hi - lo) or b""
+    sites = set(side.sites)
+    out: dict[tuple[str, str], list[int]] = defaultdict(list)
+    at = blob.find(b"\xff\x25")
+    while at >= 0:
+        if lo + at + 2 in sites and at + THUNK <= len(blob):
+            slot = struct.unpack_from("<I", blob, at + 2)[0] - side.pe.image_base
+            if slot in side.slots:
+                dll, name = side.slots[slot]
+                out[dll.lower(), name].append(lo + at)
+        at = blob.find(b"\xff\x25", at + 1)
+    return out
+
+
+def import_stubs(retail: Side, cand: Side) -> list[Item]:
+    """Pair the import thunks of the two images through their import tables.
+
+    The candidate's thunks are symbols of its import-library members.
+    Retail's have no census row, and nothing references the ones every
+    caller bypasses with `call [slot]`, so they are carved here. Where an
+    import has several jumps, on either side, the one standing in a run of
+    thunks is tried first. A paired thunk gets its size, which is what lets
+    the next one of its run start behind it."""
+    def runs_first(jumps: dict) -> dict:
+        every = sorted(a for rvas in jumps.values() for a in rvas)
+        in_run = {a for k, a in enumerate(every)
+                  if (k and every[k - 1] == a - THUNK)
+                  or (k + 1 < len(every) and every[k + 1] == a + THUNK)}
+        return {key: sorted(rvas, key=lambda a: (a not in in_run, a))
+                for key, rvas in jumps.items()}
+
+    ours, theirs = runs_first(import_jumps(retail)), runs_first(import_jumps(cand))
+    work = []
+    for key, rvas in ours.items():
+        starts = [a for a in theirs.get(key, ())
+                  if (cand.at(a) or (None, 1))[1] == 0]
+        if starts:
+            work.append((rvas, starts[0]))
+    out = []
+    for rvas, c_rva in sorted(work, key=lambda w: w[0][0]):
+        citem = cand.at(c_rva)[0]
+        for r_rva in rvas:
+            if citem.pair is None:
+                new = adopt(r_rva, c_rva, retail, cand, "import")
+                if new is not None:
+                    out.append(new)
+            if citem.pair is not None:
+                if citem.pair.rva == r_rva:
+                    citem.size = citem.pair.size = THUNK
+                break
     return out
 
 
@@ -1577,6 +1639,10 @@ def compare(retail: Side, cand: Side, layout: Layout, first_slot=None,
                  and i.kind not in SPECIAL]
         propagate(pairs, retail, cand)
         retail.relay()
+        # a thunk run starts where the routine before it ends, which is
+        # known only once that routine has its pair
+        propagate(import_stubs(retail, cand), retail, cand)
+        retail.relay()
         taken = absorb(retail, cand)
         comp.absorbed += taken
         retail.relay()
@@ -1636,6 +1702,17 @@ def image_tables(comp: Comparison) -> None:
                                           resources(cand.pe))
 
 
+def own_members(mapfile, archives: Path):
+    """A member of an archive `gruntz link` built from our objects is that
+    base object. Its map label loses the library, so it is read from the base
+    directory and classed by its link_order.tsv row, like any other unit."""
+    own = {p.stem.lower() for p in archives.glob("*.lib")} \
+        if archives.is_dir() else set()
+    mapfile.publics = [dataclasses.replace(p, lib="") if p.lib.lower() in own
+                       else p for p in mapfile.publics]
+    return mapfile
+
+
 def load(cand_exe: Path | None = None, cand_map: Path | None = None) -> Comparison:
     """Build the comparison from the standard build outputs."""
     import os
@@ -1644,7 +1721,9 @@ def load(cand_exe: Path | None = None, cand_map: Path | None = None) -> Comparis
     cand_exe = cand_exe or BUILD / "exe/GRUNTZ.candidate.EXE"
     cand_map = cand_map or cand_exe.with_suffix(".map")
     retail_pe, cand_pe = image(), Pe(cand_exe)
-    mapfile = link_layout.parse_map(cand_map.read_text(errors="replace"))
+    mapfile = own_members(
+        link_layout.parse_map(cand_map.read_text(errors="replace")),
+        cand_exe.with_suffix(".archives"))
     dirs = [cand_exe.with_suffix(".archives"), BUILD / "lib"]
     for env in ("MSVC_DIR", "DXSDK_DIR"):
         root = os.environ.get(env)

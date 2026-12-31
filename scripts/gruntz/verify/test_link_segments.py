@@ -515,6 +515,46 @@ class Comparison(unittest.TestCase):
                          [(0x3000, 12, 16)])
 
 
+class ImportThunks(unittest.TestCase):
+    def side(self, base, slots, thunks, tail=None):
+        """`.text` at `base`: a 16-byte routine, then one `jmp [slot]` per
+        entry of `thunks`; `tail` puts such a jump inside the routine."""
+        text = bytearray(b"\x90" * 16)
+        sites = []
+        if tail is not None:
+            text[8:14] = b"\xff\x25" + struct.pack("<I", BASE + tail)
+            sites.append(base + 10)
+        for slot in thunks:
+            sites.append(base + len(text) + 2)
+            text += b"\xff\x25" + struct.pack("<I", BASE + slot)
+        side = ls.Side(FakePe([(".text", base, bytes(text), len(text))]),
+                       [ls.Item(base, 16, ("_routine",), "_routine", "a", "func")],
+                       sites=sites, thunks={})
+        side.slots = slots
+        return side
+
+    def test_thunks_pair_by_the_import_they_jump_to(self):
+        retail = self.side(0x1000, {0x9000: ("K.dll", "Beta"), 0x9004: ("K.dll", "Alpha")},
+                           [0x9000, 0x9004], tail=0x9004)
+        cand = self.side(0x5000, {0x8000: ("k.DLL", "Alpha"), 0x8004: ("K.dll", "Beta"),
+                                  0x8008: ("K.dll", "Gamma")},
+                         [0x8000, 0x8004, 0x8008])
+        self.assertEqual(ls.import_jumps(retail),
+                         {("k.dll", "Beta"): [0x1010], ("k.dll", "Alpha"): [0x1008, 0x1016]})
+        for at, name in ((0x5010, "_Alpha@0"), (0x5016, "_Beta@0"), (0x501c, "_Gamma@0")):
+            cand._all.append(ls.Item(at, 0, (name,), name, "k:K.dll", "func"))
+        cand.relay()
+        made = ls.import_stubs(retail, cand)
+        retail.relay()
+        self.assertEqual([(i.rva, i.size, i.pair.name, i.pair.size, i.how, i.verdict)
+                          for i in made],
+                         [(0x1010, 6, "_Beta@0", 6, "import", "equal"),
+                          (0x1016, 6, "_Alpha@0", 6, "import", "equal")])
+        self.assertIsNone(next(i for i in cand.items if i.name == "_Gamma@0").pair)
+        self.assertEqual([i.rva for i in retail.items], [0x1000, 0x1010, 0x1016])
+        self.assertEqual(ls.import_stubs(retail, cand), [])
+
+
 class Tables(unittest.TestCase):
     def test_imports_by_dll_order_and_slot(self):
         retail = [("KERNEL32.DLL", [("Sleep", 0x100), ("ExitProcess", 0x104)]),
