@@ -54,14 +54,21 @@
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00035550, 0x52)
-i32 CBattlezAiController::ForcePlaceFromReserve(CGrunt* unit) {
+b32 CBattlezAiController::ForcePlaceFromReserve(CGrunt* unit) {
     if (!unit->CoordsEmpty()) {
-        return 1;
+        return true;
     }
     if (static_cast<u32>(unit->GetDwell()) <= static_cast<u32>(m_reserveBudget)) {
-        return 1;
+        return true;
     }
-    unit->MoveToTile(unit->m_arrivalCell.m_x, unit->m_arrivalCell.m_y, 0, 0xd87, 0, 0);
+    unit->MoveToTile(
+        unit->m_arrivalCell.m_x,
+        unit->m_arrivalCell.m_y,
+        0,
+        BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKES),
+        0,
+        0
+    );
     unit->ResetDwell();
-    return 1;
+    return true;
 }

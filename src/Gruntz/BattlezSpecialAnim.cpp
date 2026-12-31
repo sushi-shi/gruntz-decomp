@@ -52,43 +52,43 @@
 #include <string.h>
 
 RVA(0x00034460, 0x3fc)
-i32 CBattlezAiController::CanIssueAiOrders(CGrunt* unit) {
+b32 CBattlezAiController::CanIssueAiOrders(CGrunt* unit) {
     if (unit == NULL) {
-        return 0;
+        return false;
     }
     if (!IsGruntAtSavedScreenPos(unit)) {
-        return 0;
+        return false;
     }
     if (unit->IsEntranceCommitted() == false) {
-        return 0;
+        return false;
     }
     if (unit->IsDeathAnimationStarted() != false) {
-        return 0;
+        return false;
     }
     if (unit->IsBusy() != false) {
-        return 0;
+        return false;
     }
     if (unit->IsInCombat() != false) {
-        return 0;
+        return false;
     }
 
     if (unit->IsAnimationAct("I")) {
-        return 0;
+        return false;
     }
     if (unit->IsAnimationAct("G")) {
-        return 0;
+        return false;
     }
     if (unit->IsAnimationAct("L")) {
-        return 0;
+        return false;
     }
     if (unit->IsAnimationAct("P")) {
-        return 0;
+        return false;
     }
     if (unit->IsAnimationAct("J")) {
-        return 0;
+        return false;
     }
     if (unit->IsAnimationAct("C")) {
-        return 0;
+        return false;
     }
     return !unit->IsAnimationAct("R");
 }

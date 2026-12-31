@@ -54,7 +54,7 @@
 #include <string.h>
 
 RVA(0x000350d0, 0xfa)
-i32 CBattlezAiController::RouteToNearestGooPuddle(CGrunt* unit) {
+b32 CBattlezAiController::RouteToNearestGooPuddle(CGrunt* unit) {
     if (static_cast<u32>(unit->GetDwell()) > static_cast<u32>(m_gooPuddleSearchDelay)) {
         POSITION pos = m_triggerMgr->GetPuddleHeadPosition();
         CGruntPuddle* best = NULL;
@@ -83,25 +83,32 @@ i32 CBattlezAiController::RouteToNearestGooPuddle(CGrunt* unit) {
             }
         }
         if (best != NULL) {
-            RouteUnitTo(unit, best->GetTileX(), best->GetTileY(), 0xd87, 0, 0);
+            RouteUnitTo(
+                unit,
+                best->GetTileX(),
+                best->GetTileY(),
+                BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKES),
+                0,
+                0
+            );
         }
         unit->ResetDwell();
     }
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00035210, 0x4f)
-i32 CBattlezAiController::HasAvailableGooPuddleAt(i32 tileX, i32 tileY) {
+b32 CBattlezAiController::HasAvailableGooPuddleAt(i32 tileX, i32 tileY) {
     CTriggerMgr* manager = m_game->GetTriggerMgr();
     POSITION pos = manager->GetPuddleHeadPosition();
     while (pos != NULL) {
         CGruntPuddle* puddle = manager->GetNextPuddle(pos);
         if (puddle != NULL && puddle->GetTileX() == tileX && puddle->GetTileY() == tileY
             && puddle->IsPending() == false) {
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }

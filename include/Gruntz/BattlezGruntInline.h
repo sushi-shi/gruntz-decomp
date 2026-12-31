@@ -29,13 +29,13 @@ static inline bool BattlezActDiffersFromIGLPJCR(CGrunt* unit) {
     return true;
 }
 
-static inline void ExcludeBattlezSpecialAct(CGrunt* unit, const char* name, i32& eligible) {
+static inline void ExcludeBattlezSpecialAct(CGrunt* unit, const char* name, b32& eligible) {
     if (unit->IsAnimationAct(name)) {
-        eligible = 0;
+        eligible = false;
     }
 }
 
-static inline bool UpdateBattlezSpecialEligibility(CGrunt* unit, i32& eligible) {
+static inline bool UpdateBattlezSpecialEligibility(CGrunt* unit, b32& eligible) {
     ExcludeBattlezSpecialAct(unit, "I", eligible);
     ExcludeBattlezSpecialAct(unit, "G", eligible);
     ExcludeBattlezSpecialAct(unit, "L", eligible);

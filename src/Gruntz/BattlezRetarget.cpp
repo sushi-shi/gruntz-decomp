@@ -42,7 +42,7 @@ static inline b32 NearAttackWaypoint(CGrunt* unit, CBattlezAiController* opponen
 }
 
 RVA(0x000358a0, 0x2d6)
-i32 CBattlezAiController::RetargetIdleUnit(CGrunt* unit) {
+b32 CBattlezAiController::RetargetIdleUnit(CGrunt* unit) {
     i32 targetPlayer = unit->ArrivalCell().m_x;
     GruntzPlayer* player = NULL;
     CBattlezAiController* opponent = NULL;
@@ -53,7 +53,7 @@ i32 CBattlezAiController::RetargetIdleUnit(CGrunt* unit) {
     if (unit->CoordsEmpty()) {
         if (targetPlayer == -1) {
             if (static_cast<u32>(unit->GetDwell()) <= static_cast<u32>(m_moveBudget)) {
-                return 1;
+                return true;
             }
             i32 index = ChooseBattlezOpponent(this);
             CBattlezAiController* target = m_game->GetPlayer(index).GetBattlezAiController();
@@ -68,7 +68,11 @@ i32 CBattlezAiController::RetargetIdleUnit(CGrunt* unit) {
                         goal.m_x,
                         goal.m_y,
                         0,
-                        0x9cf,
+                        BATTLEZ_BLOCKED_TERRAIN
+                            | IDX(
+                                CELL_FLAG_SWITCH | CELL_FLAG_PYRAMID_OR_BRIDGE
+                                | CELL_FLAG_REVEALED_POWERUP
+                            ),
                         0,
                         BATTLEZ_ROUTE_OTHER_TOOLS_TRIGGER
                     )) {
@@ -78,44 +82,44 @@ i32 CBattlezAiController::RetargetIdleUnit(CGrunt* unit) {
                 }
             }
             unit->ResetDwell();
-            return 1;
+            return true;
         }
         CBattlezAiController* target = m_game->GetPlayer(targetPlayer).GetBattlezAiController();
         if (target == NULL) {
-            return 1;
+            return true;
         }
         if (static_cast<u32>(unit->GetDwell()) <= 2000u) {
-            return 1;
+            return true;
         }
         const Coord& base = target->GetBaseTile();
         unit->MoveToTile(
             base.m_x,
             base.m_y,
             0,
-            0x987,
+            BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH),
             0,
             BATTLEZ_ROUTE_ALL_TOOLS_TRIGGER_NO_TOGGLE_BRIDGE
         );
         unit->ResetDwell();
-        return 1;
+        return true;
     }
     if (player == NULL || opponent == NULL) {
         Coord none = {-1, -1};
         unit->SetArrivalCell(none);
-        return 1;
+        return true;
     }
     if (!player->IsHumanControlled() && !opponent->m_active) {
         ClearBattlezRoute(unit);
-        return 1;
+        return true;
     }
     if (unit->ArrivalCell().m_y == 1) {
-        return 1;
+        return true;
     }
     if (!NearAttackWaypoint(unit, opponent)) {
-        return 1;
+        return true;
     }
     Coord reached = {unit->m_arrivalCell.m_x, 1};
     unit->SetArrivalCell(reached);
     unit->RecycleCoords();
-    return 1;
+    return true;
 }

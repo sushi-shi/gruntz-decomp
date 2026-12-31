@@ -8,6 +8,7 @@
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapMgr.h>
+#include <Gruntz/PickupType.h>
 #include <Gruntz/SerialArchive.h>
 
 class CTriggerMgr;
@@ -24,28 +25,28 @@ public:
         return m_baseTile;
     }
 
-    i32 LoadConfig(CGruntzMgr* mgr, i32 playerIndex, BattlezDifficulty difficulty);
+    b32 LoadConfig(CGruntzMgr* mgr, i32 playerIndex, BattlezDifficulty difficulty);
 
     CBattlezAiController();
     ~CBattlezAiController();
     void FreeArrays();
-    i32 SpawnInitialGrunts();
+    b32 SpawnInitialGrunts();
     void Deactivate();
-    i32 EnterDefenderMode(CGrunt*, i32);
-    i32 PathCrossesMarkedTile(CGrunt*);
-    i32 IsCoordOccupied(CGrunt*, i32, i32);
-    i32 SerializeState(CFileMemBase*, SerialMode, LogicTypeId, i32);
-    i32 PathToNearbyUnit(CGrunt*);
-    i32 Serialize(CFileMemBase*);
-    i32 Deserialize(CFileMemBase*);
-    i32 ClaimCellFromRow(i32, i32, i32, i32);
-    i32 TryResurrectGruntAt(i32 tileX, i32 tileY);
-    i32 RouteToNearestGooPuddle(CGrunt* unit);
-    i32 HasAvailableGooPuddleAt(i32 tileX, i32 tileY);
-    i32 ForcePlaceFromReserve(CGrunt*);
+    b32 EnterDefenderMode(CGrunt* unit, PickupType tool);
+    b32 PathCrossesMarkedTile(CGrunt*);
+    b32 IsCoordOccupied(CGrunt*, i32, i32);
+    b32 SerializeState(CFileMemBase*, SerialMode, LogicTypeId, i32);
+    b32 PathToNearbyUnit(CGrunt*);
+    b32 Serialize(CFileMemBase*);
+    b32 Deserialize(CFileMemBase*);
+    b32 ClaimCellFromRow(i32, i32, i32, i32);
+    b32 TryResurrectGruntAt(i32 tileX, i32 tileY);
+    b32 RouteToNearestGooPuddle(CGrunt* unit);
+    b32 HasAvailableGooPuddleAt(i32 tileX, i32 tileY);
+    b32 ForcePlaceFromReserve(CGrunt*);
     Coord PickAttackWaypoint(CGrunt* unit, i32 targetPlayerIndex);
 
-    i32 RouteUnitTo(
+    b32 RouteUnitTo(
         CGrunt* unit,
         i32 goalCol,
         i32 goalRow,
@@ -54,11 +55,11 @@ public:
         i32 clearEndpointFlags
     );
 
-    i32 RouteUnitToGoal(CGrunt* unit, Coord goal, i32 blockedMask, i32 passableMask);
-    i32 TrySpawnGrunt(b32 allowReserved);
-    i32 CanIssueAiOrders(CGrunt*);
-    i32 Update();
-    i32 ChooseIdleBehavior(CGrunt*);
+    b32 RouteUnitToGoal(CGrunt* unit, Coord goal, i32 blockedMask, i32 passableMask);
+    b32 TrySpawnGrunt(b32 allowReserved);
+    b32 CanIssueAiOrders(CGrunt*);
+    b32 Update();
+    b32 ChooseIdleBehavior(CGrunt*);
 
     void RerouteIdleUnit(
         CGrunt* unit,
@@ -69,35 +70,35 @@ public:
         i32 unused
     );
 
-    i32 ValidateUnitPath(CGrunt*);
+    b32 ValidateUnitPath(CGrunt*);
 
-    void ClaimTilesAround(CGrunt* unit, i32 col, i32 row, i32 requireUnoccupied);
+    void ClaimTilesAround(CGrunt* unit, i32 col, i32 row, b32 requireUnoccupied);
     static void SetClaimTarget(i32 col, i32 row);
-    i32 PathToNearestCandidate(CGrunt*, b32, i32, i32);
-    i32 PathToNearestGoal(CGrunt*, i32, i32);
+    b32 PathToNearestCandidate(CGrunt*, b32, i32, i32);
+    b32 PathToNearestGoal(CGrunt*, i32, i32);
     CGrunt* PickRandomIdleUnit(i32);
-    i32 AcceptAlways(CGrunt*);
-    i32 CheckQueuedSpawnTile(CGrunt*);
-    i32 RetargetIdleUnit(CGrunt*);
-    i32 UpdateUnits();
-    i32 RepathAroundBlockedTiles(CGrunt*);
+    b32 AcceptAlways(CGrunt*);
+    b32 CheckQueuedSpawnTile(CGrunt*);
+    b32 RetargetIdleUnit(CGrunt*);
+    b32 UpdateUnits();
+    b32 RepathAroundBlockedTiles(CGrunt*);
     CGrunt* FindNearestEnemyInBox(i32 cx, i32 cy, i32 halfW, i32 halfH);
     CGrunt* FindNearbyEnemy(CGrunt* unit);
-    i32 HandleUnitContact(CGrunt* actor, CGrunt* other);
-    i32 RouteToNearbyPickup(CGrunt*);
+    b32 HandleUnitContact(CGrunt* actor, CGrunt* other);
+    b32 RouteToNearbyPickup(CGrunt*);
 
-    i32 ResolveTileClaim(CGrunt* unit, Coord cell, i32 requireUnoccupied);
-    i32 RouteToNearbyEnemy(CGrunt*);
-    i32 TrackAssignedEnemy(CGrunt*);
-    i32 AdvanceToEnemyBase(CGrunt*);
+    b32 ResolveTileClaim(CGrunt* unit, Coord cell, b32 requireUnoccupied);
+    b32 RouteToNearbyEnemy(CGrunt*);
+    b32 TrackAssignedEnemy(CGrunt*);
+    b32 AdvanceToEnemyBase(CGrunt*);
 
-    i32 ResolveArrival(CGrunt* g);
-    i32 PursueNearbyEnemy(CGrunt* unit);
-    i32 StepDefenderUnit(CGrunt* grunt);
+    b32 ResolveArrival(CGrunt* g);
+    b32 PursueNearbyEnemy(CGrunt* unit);
+    b32 StepDefenderUnit(CGrunt* grunt);
 
-    i32 ScanRegion(CGrunt* g);
+    b32 ScanRegion(CGrunt* g);
 
-    i32 RerouteSwitchSeeker(CGrunt* grunt);
+    b32 RerouteSwitchSeeker(CGrunt* grunt);
 
     b32 m_active;
     CGruntzMgr* m_game;
@@ -162,7 +163,7 @@ public:
         return &m_attackWaypoints;
     }
 
-    i32 GetAttackWaypointCount() const {
+    b32 GetAttackWaypointCount() const {
         return m_attackWaypoints.GetSize();
     }
 
@@ -218,9 +219,4 @@ public:
     i32 m_wingzPct;
 };
 
-extern b32 g_battlezClaimSearchActive;
-extern i32 g_battlezRouteBlockedMask;
-extern i32 g_battlezClaimTargetCol;
-extern i32 g_battlezClaimTargetRow;
-extern i32 g_battlezWandUseChanceDenominator;
 #endif // SRC_GRUNTZ_BATTLEZMAPCONFIG_H
