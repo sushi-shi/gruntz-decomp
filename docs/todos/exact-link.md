@@ -36,17 +36,21 @@ report no longer shows it.
 
 Byte-equal functions whose masked fields name something else than retail's:
 
-- `CBattlezDlg::ShowCustomDlg`, `CMultiStartDlg::InitializeWorldCombo` and
-  `CMultiStartDlg::OnCustomWorld` call `CString::MakeUpper`; retail's target
-  is the routine the MFC library layout puts at `MakeLower`. The census labels
-  three consecutive routines `MakeUpper`.
-- `zBitSet::operator=`, `_zdvec::realloc` and `zErrHandler::set_ef` call
-  `memcpy`; retail's target is the body other callers identify as `memmove`.
-  The census labels both `_memcpy`.
-- Five functions reference a direction static whose name in
-  `config/retail/data_compgen.tsv` disagrees with the one our code uses.
-- `_s_palPcx$S` (`fileimage`) is claimed at the address the code's references
-  pair with `_s_palBmp$S`.
-- `ImagePolyClipRect` and `BuildColorChannelTables` address past the end of
-  one array into its neighbour, and the neighbours differ from retail's.
-- 68 public names are claimed at several retail addresses.
+- `__cinit` and `_doexit` address the `.CRT$XIZ` and `.CRT$XPZ` markers four
+  bytes later than retail: one more initializer slot precedes them (see
+  Startup above).
+- `CBattlezDlgCustom::DoDataExchange` and `FillCustomLevelList`: the unwind
+  funclet of the `CWaitCursor` local is three bytes shorter than retail's
+  (`lea ecx,[ebp-0xc]` against retail's `lea ecx,[ebp-0x520]`), so the frame
+  handler behind it sits three bytes earlier.
+
+## Labels
+
+- Seven rows of `config/retail/functions_static_libs.tsv` are still `AMBIG`
+  (two `TrailDown3` labels inside `memcpy` and `memmove`, a label inside
+  `__nan2`, four per-member `$E` initializers of nafxcw). No game function
+  references them; `gruntz verify library-labels` fails if one ever does.
+- `config/retail/data_static_libs.tsv` names CRT data with placeholder
+  `??_7CrtDataPtr_<rva>@@6B@` labels and a `vtable` census kind
+  (`0x216450` is the pointer the candidate links as
+  `__pMyUnhandledExceptionFilter`).

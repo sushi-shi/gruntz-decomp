@@ -88,12 +88,12 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
         CRezItm* entry = static_cast<CRezItm*>(worlds->GetFirstItem(worlds->GetFirstType()));
         i32 first = 1;
         while (entry != NULL) {
-            CString upper(entry->GetName());
-            upper.MakeUpper();
+            CString lower(entry->GetName());
+            lower.MakeLower();
             CString display;
             char c = 0;
-            for (i32 pos = 0; pos < upper.GetLength() && c != '.'; pos++) {
-                c = upper[pos];
+            for (i32 pos = 0; pos < lower.GetLength() && c != '.'; pos++) {
+                c = lower[pos];
                 if (c != '.') {
                     display += c;
                 }
@@ -673,7 +673,7 @@ void CBattlezDlg::ShowCustomDlg() {
     CBattlezDlgCustom dlg(NULL);
     if (dlg.DoModal() == IDOK) {
         if (!dlg.m_customName.IsEmpty()) {
-            dlg.m_customName.MakeUpper();
+            dlg.m_customName.MakeLower();
             CWnd* item = GetDlgItem(0x4ff);
             CWnd* child = item->GetWindow(GW_CHILD);
             if (child == NULL) {

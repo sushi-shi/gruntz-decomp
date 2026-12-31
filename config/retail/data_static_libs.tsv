@@ -142,3 +142,4 @@ rva	size	name	unit	note
 0x2bf3c8	0x18	?x_lockc@ios@@0U_CRT_CRITICAL_SECTION@@A	library_data	iostream class lock (LIBCIMT _ios.obj .bss +0; pushed to mtlock/mtunlock by ios::xalloc/bitalloc/ctor/dtor)
 0x2bf3e0	0x20	?x_statebuf@ios@@0PAJA	library_data	iostream ios::x_statebuf[8] (LIBCIMT _ios.obj .bss +0x18)
 0x2bf400	0x4	?fLockcInit@ios@@0HA	library_data	iostream x_lockc init refcount (LIBCIMT _ios.obj .bss +0x38; inc/test in every ios ctor at 0x169c42) - supersedes the phantom g_helperRefCount claim
+0x2c2600	0x100	___pioinfo	library_data	CRT lowio handle table, 64 pointers (libcmt ioinit.obj COMMON); __ioinit addresses element 1 and __ioterm its end

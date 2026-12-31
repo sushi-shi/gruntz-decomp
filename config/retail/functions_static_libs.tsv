@@ -3,10 +3,17 @@
 # reconstructable game C++, excluded from the match denominator. Label-only -
 # no sizes; extents come from functions.tsv. HIGH/MED/AMBIG/CRUNTIME rows are
 # active claims; LOW rows are diagnostic leads only (core/library_labels.py).
+# AMBIG: named by bytes that several library routines share. The name may be a
+# look-alike's; `gruntz verify library-labels` fails when game code references
+# such a row. Resolve it from the routine's callee or constant and its member.
 # An rva may carry SEVERAL rows: alias spellings / independent provenance for
 # the same body. Rows sorted by rva; merge per ROW, never wholesale.
 # HAND-OWNED: the FID regeneration pipeline is retired (it was not
 # reproducible on Ghidra 12 anyway); edit rows directly, merge per ROW.
+# member-pair / member-bytes sources: the row is byte-equal, with every
+# referent agreeing, to that symbol of the named toolchain library member
+# (gruntz verify link-tier --segments; look-alike routines are told apart by
+# their callee, their vtable, or their place in the member).
 rva	name	lib	confidence	source
 0x0019f1	Ilt_RegionLeave_19f1	MSVC-THUNK	HIGH	asm-carveout
 0x001b9a	Ilt_RegionEnter_1b9a	MSVC-THUNK	HIGH	asm-carveout
@@ -15,6 +22,7 @@ rva	name	lib	confidence	source
 0x003936	Ilt_EngRegionCueA_3936	MSVC-THUNK	HIGH	asm-carveout
 0x003cab	Ilt_MultiDispatch_3cab	MSVC-THUNK	HIGH	asm-carveout
 0x007c20	??_H@YGXPAXIHP6EX0@Z@Z	NAFXCW	HIGH	vector-ctor-iterator
+0x018430	??1CWaitCursor@@QAE@XZ	NAFXCW	HIGH	mfc-4.2-header-inline: afxwin2.inl; the copy customleveldlg emitted, which wincore.obj and doccore.obj unwind funclets also reach
 0x021280	?out_waiting@streambuf@@QBEHXZ	LIBCIMT	HIGH	manual-crt-reclass
 0x0213a0	?rdbuf@ostrstream@@QBEPAVstrstreambuf@@XZ	LIBCIMT	HIGH	manual-crt-reclass
 0x029a30	?GetNext@CPtrList@@QAEAAPAXAAPAU__POSITION@@@Z	NAFXCW	HIGH	mfc-4.2-header-inline
@@ -32,25 +40,25 @@ rva	name	lib	confidence	source
 0x11ceea	??0CUserException@@QAE@HI@Z	NAFXCW	HIGH	startup-vtable-rtti
 0x11cf14	??_GCUserException@@UAEPAXI@Z	NAFXCW	HIGH	startup-vtable-rtti
 0x11cf30	??1CUserException@@UAE@XZ	NAFXCW	HIGH	startup-vtable-rtti
-0x11cf37	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11cf53	?PtVisible@CDC@@UBEHHH@Z	NAFXCW	AMBIG	anchored
-0x11cf67	?RectVisible@CDC@@UBEHPBUtagRECT@@@Z	NAFXCW	AMBIG	anchored
-0x11cf77	?SetOption@CInternetConnection@@QAEHKPAXKK@Z	NAFXCW	AMBIG	anchored
+0x11cf37	??_GCPen@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x11cf53	?PtVisible@CDC@@UBEHHH@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x11cf67	?RectVisible@CDC@@UBEHPBUtagRECT@@@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x11cf77	?TextOutA@CDC@@UAEHHHPBDH@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
 0x11cf93	?ExtTextOutA@CDC@@UAEHHHIPBUtagRECT@@PBDIPAH@Z	NAFXCW	HIGH	anchored
 0x11cfb8	?TabbedTextOutA@CDC@@UAE?AVCSize@@HHPBDHHPAHH@Z	NAFXCW	HIGH	anchored
-0x11cff0	?SetOption@CInternetConnection@@QAEHKPAXKK@Z	NAFXCW	AMBIG	anchored
+0x11cff0	?DrawTextA@CDC@@UAEHPBDHPAUtagRECT@@I@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
 0x11d00c	?GrayStringA@CDC@@UAEHPAVCBrush@@P6GHPAUHDC__@@JH@ZJHHHHH@Z	NAFXCW	HIGH	anchored
-0x11d03c	?SetOption@CInternetConnection@@QAEHKPAXKK@Z	NAFXCW	AMBIG	anchored
-0x11d058	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11d074	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11d090	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11d0ac	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11d0c8	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11d0e4	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
+0x11d03c	?Escape@CDC@@UAEHHHPBDPAX@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x11d058	??_GCStatic@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl1.obj
+0x11d074	??_GCButton@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl1.obj
+0x11d090	??_GCListBox@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl1.obj
+0x11d0ac	??_GCComboBox@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl1.obj
+0x11d0c8	??_GCEdit@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl1.obj
+0x11d0e4	??_GCScrollBar@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl1.obj
 0x11d100	??1CNoTrackObject@@UAE@XZ	NAFXCW	HIGH	anchored
 0x11d107	??_GCNoTrackObject@@UAEPAXI@Z	NAFXCW	HIGH	anchored
 0x11d123	??1CHandleMap@@QAE@XZ	NAFXCW	HIGH	anchored
-0x11d164	??1CDialogBar@@UAE@XZ	NAFXCW	AMBIG	anchored
+0x11d164	??1CDragListBox@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
 0x11d19c	?PreSubclassWindow@CDragListBox@@UAEXXZ	NAFXCW	MEDIUM	anchored
 0x11d1a6	?BeginDrag@CDragListBox@@UAEHVCPoint@@@Z	NAFXCW	HIGH	anchored
 0x11d1d2	?CancelDrag@CDragListBox@@UAEXVCPoint@@@Z	NAFXCW	MEDIUM	anchored
@@ -59,23 +67,23 @@ rva	name	lib	confidence	source
 0x11d308	?DrawInsert@CDragListBox@@UAEXH@Z	NAFXCW	HIGH	anchored
 0x11d32d	?DrawSingle@CDragListBox@@QAEXH@Z	NAFXCW	HIGH	anchored
 0x11d424	?OnChildNotify@CDragListBox@@MAEHIIJPAJ@Z	NAFXCW	HIGH	anchored
-0x11d4e6	?Create@CToolBarCtrl@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	AMBIG	anchored
-0x11d51f	??1CDialogBar@@UAE@XZ	NAFXCW	AMBIG	anchored
+0x11d4e6	?Create@CToolBarCtrl@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11d51f	??1CToolBarCtrl@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
 0x11d557	?AddBitmap@CToolBarCtrl@@QAEHHPAVCBitmap@@@Z	NAFXCW	HIGH	anchored
 0x11d58b	?AddBitmap@CToolBarCtrl@@QAEHHI@Z	NAFXCW	HIGH	anchored
 0x11d5c2	?SaveState@CToolBarCtrl@@QAEXPAUHKEY__@@PBD1@Z	NAFXCW	HIGH	anchored
 0x11d5f2	?RestoreState@CToolBarCtrl@@QAEXPAUHKEY__@@PBD1@Z	NAFXCW	HIGH	anchored
 0x11d622	?AddString@CToolBarCtrl@@QAEHI@Z	NAFXCW	HIGH	anchored
 0x11d648	?OnCreate@CToolBarCtrl@@IAEHPAUtagCREATESTRUCTA@@@Z	NAFXCW	HIGH	anchored
-0x11d671	?Create@CToolBarCtrl@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	AMBIG	anchored
-0x11d6aa	??1CDialogBar@@UAE@XZ	NAFXCW	AMBIG	anchored
+0x11d671	?Create@CStatusBarCtrl@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11d6aa	??1CStatusBarCtrl@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
 0x11d6e2	?GetText@CStatusBarCtrl@@QBEHPBDHPAH@Z	NAFXCW	HIGH	offstart-ghidra-missed
 0x11d70d	?GetText@CStatusBarCtrl@@QBE?AVCString@@HPAH@Z	NAFXCW	HIGH	anchored
 0x11d7ac	?GetTextLength@CStatusBarCtrl@@QBEHHPAH@Z	NAFXCW	HIGH	offstart-ghidra-missed
 0x11d7d5	?GetBorders@CStatusBarCtrl@@QBEHAAH00@Z	NAFXCW	HIGH	anchored
-0x11d812	?OnChildNotify@CButton@@MAEHIIJPAJ@Z	NAFXCW	AMBIG	anchored
-0x11d846	?Create@CToolBarCtrl@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	AMBIG	anchored
-0x11d87f	??1CDialogBar@@UAE@XZ	NAFXCW	AMBIG	anchored
+0x11d812	?OnChildNotify@CStatusBarCtrl@@MAEHIIJPAJ@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11d846	?Create@CListCtrl@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11d87f	??1CListCtrl@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
 0x11d8b7	?GetItemRect@CListCtrl@@QBEHHPAUtagRECT@@I@Z	NAFXCW	HIGH	offstart-ghidra-missed
 0x11d8d7	?InsertColumn@CListCtrl@@QAEHHPBDHHH@Z	NAFXCW	HIGH	anchored
 0x11d92a	?InsertItem@CListCtrl@@QAEHIHPBDIIHJ@Z	NAFXCW	HIGH	anchored
@@ -84,12 +92,12 @@ rva	name	lib	confidence	source
 0x11d9fa	?GetItemText@CListCtrl@@QBE?AVCString@@HH@Z	NAFXCW	HIGH	anchored
 0x11da9f	?GetItemText@CListCtrl@@QBEHHHPADH@Z	NAFXCW	HIGH	anchored
 0x11dae4	?GetItemData@CListCtrl@@QBEKH@Z	NAFXCW	HIGH	anchored
-0x11db29	?OnChildNotify@CButton@@MAEHIIJPAJ@Z	NAFXCW	AMBIG	anchored
-0x11db57	?RemoveImageList@CListView@@IAEXH@Z	NAFXCW	AMBIG	anchored
-0x11db90	?OnNcDestroy@CListView@@QAEXXZ	NAFXCW	AMBIG	anchored
+0x11db29	?OnChildNotify@CListCtrl@@MAEHIIJPAJ@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11db57	?RemoveImageList@CListCtrl@@IAEXH@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11db90	?OnNcDestroy@CListCtrl@@IAEXXZ	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
 0x11dbb5	?CreateDragImage@CListCtrl@@QAEPAVCImageList@@HPAUtagPOINT@@@Z	NAFXCW	HIGH	offstart-ghidra-missed
-0x11dc20	?Create@CToolBarCtrl@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	AMBIG	anchored
-0x11dc59	??1CDialogBar@@UAE@XZ	NAFXCW	AMBIG	anchored
+0x11dc20	?Create@CTreeCtrl@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11dc59	??1CTreeCtrl@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
 0x11dc91	?GetItemRect@CTreeCtrl@@QBEHPAU_TREEITEM@@PAUtagRECT@@H@Z	NAFXCW	HIGH	offstart-ghidra-missed
 0x11dcb1	?GetItemText@CTreeCtrl@@QBE?AVCString@@PAU_TREEITEM@@@Z	NAFXCW	HIGH	anchored
 0x11dd51	?GetItemImage@CTreeCtrl@@QBEHPAU_TREEITEM@@AAH1@Z	NAFXCW	HIGH	anchored
@@ -99,83 +107,84 @@ rva	name	lib	confidence	source
 0x11de24	?SetItem@CTreeCtrl@@QAEHPAU_TREEITEM@@IPBDHHIIJ@Z	NAFXCW	HIGH	anchored
 0x11de72	?InsertItem@CTreeCtrl@@QAEPAU_TREEITEM@@IPBDHHIIJPAU2@1@Z	NAFXCW	HIGH	anchored
 0x11dec6	?HitTest@CTreeCtrl@@QBEPAU_TREEITEM@@VCPoint@@PAI@Z	NAFXCW	HIGH	anchored
-0x11defc	?RemoveImageList@CTreeView@@IAEXH@Z	NAFXCW	AMBIG	anchored
-0x11df35	?OnDestroy@CTreeView@@QAEXXZ	NAFXCW	AMBIG	anchored
+0x11defc	?RemoveImageList@CTreeCtrl@@IAEXH@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11df35	?OnDestroy@CTreeCtrl@@QAEXXZ	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
 0x11df51	?CreateDragImage@CTreeCtrl@@QAEPAVCImageList@@PAU_TREEITEM@@@Z	NAFXCW	HIGH	offstart-ghidra-missed
-0x11dfb4	?Create@CToolBarCtrl@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	AMBIG	anchored
-0x11dfed	??1CDialogBar@@UAE@XZ	NAFXCW	AMBIG	anchored
+0x11dfb4	?Create@CSpinButtonCtrl@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11dfed	??1CSpinButtonCtrl@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
 0x11e025	?GetRange@CSpinButtonCtrl@@QBEXAAH0@Z	NAFXCW	HIGH	offstart-ghidra-missed
-0x11e051	?Create@CToolBarCtrl@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	AMBIG	anchored
-0x11e08a	??1CDialogBar@@UAE@XZ	NAFXCW	AMBIG	anchored
+0x11e051	?Create@CSliderCtrl@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e08a	??1CSliderCtrl@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
 0x11e0c2	?GetRange@CSliderCtrl@@QBEXAAH0@Z	NAFXCW	HIGH	offstart-ghidra-missed
 0x11e0f9	?SetRange@CSliderCtrl@@QAEXHHH@Z	NAFXCW	HIGH	anchored
 0x11e12c	?GetSelection@CSliderCtrl@@QBEXAAH0@Z	NAFXCW	HIGH	offstart-ghidra-missed
 0x11e163	?SetSelection@CSliderCtrl@@QAEXHH@Z	NAFXCW	HIGH	offstart-ghidra-missed
-0x11e192	?Create@CToolBarCtrl@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	AMBIG	anchored
-0x11e1cb	??1CDialogBar@@UAE@XZ	NAFXCW	AMBIG	anchored
-0x11e203	?Create@CToolBarCtrl@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	AMBIG	anchored
-0x11e23c	??1CDialogBar@@UAE@XZ	NAFXCW	AMBIG	anchored
-0x11e277	?OnChildNotify@CButton@@MAEHIIJPAJ@Z	NAFXCW	AMBIG	anchored
-0x11e2a5	?Create@CToolBarCtrl@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	AMBIG	anchored
-0x11e2de	??1CDialogBar@@UAE@XZ	NAFXCW	AMBIG	anchored
+0x11e192	?Create@CProgressCtrl@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e1cb	??1CProgressCtrl@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e203	?Create@CHeaderCtrl@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e23c	??1CHeaderCtrl@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e277	?OnChildNotify@CHeaderCtrl@@MAEHIIJPAJ@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e2a5	?Create@CHotKeyCtrl@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e2de	??1CHotKeyCtrl@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
 0x11e316	?GetHotKey@CHotKeyCtrl@@QBEXAAG0@Z	NAFXCW	HIGH	offstart-ghidra-missed
-0x11e34b	?Create@CToolBarCtrl@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	AMBIG	anchored
-0x11e384	??1CDialogBar@@UAE@XZ	NAFXCW	AMBIG	anchored
-0x11e3bf	?OnChildNotify@CButton@@MAEHIIJPAJ@Z	NAFXCW	AMBIG	anchored
+0x11e34b	?Create@CTabCtrl@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e384	??1CTabCtrl@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e3bf	?OnChildNotify@CTabCtrl@@MAEHIIJPAJ@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
 0x11e3ed	?OnDestroy@CTabCtrl@@IAEXXZ	NAFXCW	HIGH	anchored
-0x11e427	?Create@CToolBarCtrl@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	AMBIG	anchored
-0x11e460	??1CDialogBar@@UAE@XZ	NAFXCW	AMBIG	anchored
-0x11e498	??1CDialogBar@@UAE@XZ	NAFXCW	AMBIG	anchored
+0x11e427	?Create@CAnimateCtrl@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e460	??1CAnimateCtrl@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e498	??1CRichEditCtrl@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
 0x11e4d0	??0CImageList@@QAE@XZ	NAFXCW	HIGH	manual-stub-reclass
-0x11e4dd	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11e4f9	??1CInternetSession@@UAE@XZ	NAFXCW	AMBIG	anchored
-0x11e52c	?Detach@CImageList@@QAEPAU_IMAGELIST@@XZ	NAFXCW	AMBIG	anchored
+0x11e4dd	??_GCImageList@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e4f9	??1CImageList@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e52c	?Detach@CImageList@@QAEPAU_IMAGELIST@@XZ	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
 0x11e556	?afxMapHIMAGELIST@@YAPAVCHandleMap@@H@Z	NAFXCW	HIGH	anchored
-0x11e5c6	?DeleteImageList@CImageList@@QAEHXZ	NAFXCW	AMBIG	anchored
-0x11e5dc	?DeleteTempMap@CWnd@@SGXXZ	NAFXCW	AMBIG	anchored
-0x11e606	?FromHandlePermanent@CWnd@@SGPAV1@PAUHWND__@@@Z	NAFXCW	AMBIG	anchored
+0x11e5c6	?DeleteImageList@CImageList@@QAEHXZ	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e5dc	?DeleteTempMap@CImageList@@SGXXZ	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e5f0	?FromHandle@CImageList@@SGPAV1@PAU_IMAGELIST@@@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj (calls afxMapHIMAGELIST)
+0x11e606	?FromHandlePermanent@CImageList@@SGPAV1@PAU_IMAGELIST@@@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
 0x11e622	?Create@CImageList@@QAEHHHIHH@Z	NAFXCW	HIGH	anchored
-0x11e64a	?Create@CImageList@@QAEHIHHK@Z	NAFXCW	AMBIG	anchored
-0x11e67c	?Create@CImageList@@QAEHIHHK@Z	NAFXCW	AMBIG	anchored
+0x11e64a	?Create@CImageList@@QAEHIHHK@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e67c	?Create@CImageList@@QAEHPBDHHK@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
 0x11e6ae	?Create@CImageList@@QAEHAAV1@H0HHH@Z	NAFXCW	HIGH	anchored
-0x11e6df	?Attach@CImageList@@QAEHPAU_IMAGELIST@@@Z	NAFXCW	AMBIG	anchored
+0x11e6df	?Attach@CImageList@@QAEHPAU_IMAGELIST@@@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
 0x11e70c	?Read@CImageList@@QAEHPAVCArchive@@@Z	NAFXCW	HIGH	anchored
 0x11e739	?Write@CImageList@@QAEHPAVCArchive@@@Z	NAFXCW	HIGH	anchored
 0x11e75d	?GetCurSel@CListBox@@QBEHXZ	NAFXCW	HIGH	anchored
-0x11e770	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11e78c	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11e7a8	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11e7c4	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11e7e0	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11e7fc	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11e818	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11e834	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11e850	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11e86c	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11e888	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11e8a4	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11e8c0	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
+0x11e770	??_GCDragListBox@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e78c	??_GCToolBarCtrl@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e7a8	??_GCStatusBarCtrl@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e7c4	??_GCListCtrl@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e7e0	??_GCTreeCtrl@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e7fc	??_GCHotKeyCtrl@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e818	??_GCSpinButtonCtrl@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e834	??_GCSliderCtrl@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e850	??_GCProgressCtrl@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e86c	??_GCHeaderCtrl@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e888	??_GCTabCtrl@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e8a4	??_GCAnimateCtrl@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
+0x11e8c0	??_GCRichEditCtrl@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl2.obj
 0x11e8dc	??1CException@@UAE@XZ	NAFXCW	HIGH	anchored
-0x11e8e3	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
+0x11e8e3	??_GCFileException@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:filecore.obj
 0x11e8ff	??1CFileException@@UAE@XZ	NAFXCW	HIGH	anchored
 0x11e933	?SetFilePath@CFile@@UAEXPBD@Z	NAFXCW	MEDIUM	anchored
 0x11e942	??6CArchive@@QAEAAV0@E@Z	NAFXCW	HIGH	anchored
 0x11e965	??6CArchive@@QAEAAV0@G@Z	NAFXCW	HIGH	anchored
-0x11e98c	??6CArchive@@QAEAAV0@K@Z	NAFXCW	AMBIG	anchored
+0x11e98c	??6CArchive@@QAEAAV0@K@Z	NAFXCW	HIGH	member-pair: nafxcw:arccore.obj
 0x11e9b2	??5CArchive@@QAEAAV0@AAE@Z	NAFXCW	HIGH	anchored
 0x11e9e1	??5CArchive@@QAEAAV0@AAG@Z	NAFXCW	HIGH	anchored
-0x11ea14	??5CArchive@@QAEAAV0@AAK@Z	NAFXCW	AMBIG	anchored
-0x11ea46	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
+0x11ea14	??5CArchive@@QAEAAV0@AAK@Z	NAFXCW	HIGH	member-pair: nafxcw:arccore.obj
+0x11ea46	??_GCException@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:except.obj
 0x11ea62	??0CMemoryException@@QAE@HI@Z	NAFXCW	HIGH	startup-vtable-rtti
 0x11ea8c	??_GCMemoryException@@UAEPAXI@Z	NAFXCW	HIGH	startup-vtable-rtti
 0x11eaa8	??1CMemoryException@@UAE@XZ	NAFXCW	HIGH	startup-vtable-rtti
 0x11eaaf	??0CNotSupportedException@@QAE@HI@Z	NAFXCW	HIGH	startup-vtable-rtti
 0x11ead9	??_GCNotSupportedException@@UAEPAXI@Z	NAFXCW	HIGH	startup-vtable-rtti
 0x11eaf5	??1CNotSupportedException@@UAE@XZ	NAFXCW	HIGH	startup-vtable-rtti
-0x11eafc	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11eb18	??1CInternetSession@@UAE@XZ	NAFXCW	AMBIG	anchored
-0x11eb4b	??0CLongBinary@@QAE@XZ	NAFXCW	MED	manual-unmatched-library-audit
-0x11eb58	??0CArchiveStream@@QAE@PAVCArchive@@@Z	NAFXCW	AMBIG	anchored
+0x11eafc	??_GCMenu@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:winmenu.obj
+0x11eb18	??1CMenu@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:winmenu.obj
+0x11eb4b	??0CGdiObject@@QAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:wingdix.obj
+0x11eb58	??0CArchiveStream@@QAE@PAVCArchive@@@Z	NAFXCW	HIGH	member-pair: nafxcw:arcstrm.obj
 0x11eb75	?QueryInterface@CArchiveStream@@UAGJABU_GUID@@PAPAX@Z	NAFXCW	HIGH	anchored
 0x11ebb9	?Read@CArchiveStream@@UAGJPAXKPAK@Z	NAFXCW	MED	manual-unmatched-library-audit
 0x11ebed	Funclet_11ebed	MSVC-EH	HIGH	asm-carveout
@@ -194,10 +203,10 @@ rva	name	lib	confidence	source
 0x11ed14	?UnlockRegion@CArchiveStream@@UAGJT_ULARGE_INTEGER@@0K@Z	NAFXCW	HIGH	vtable-slot-oracle: slot 11 (IStream::UnlockRegion); ret 0x18 = this+2 ULARGE_INTEGER+DWORD
 0x11ed1c	?Stat@CArchiveStream@@UAGJPAUtagSTATSTG@@K@Z	NAFXCW	HIGH	vtable-slot-oracle: slot 12 (IStream::Stat); ret 0xc = this+STATSTG*+DWORD
 0x11ed24	?Clone@CArchiveStream@@UAGJPAPAUIStream@@@Z	NAFXCW	HIGH	vtable-slot-oracle: slot 13 (IStream::Clone); ret 0x8 = this+IStream**
-0x11ed2c	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x11ed48	??1CArchiveException@@UAE@XZ	NAFXCW	AMBIG	anchored
+0x11ed2c	??_GCArchiveException@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:arcex.obj
+0x11ed48	??1CArchiveException@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:arcex.obj
 0x11ed7c	??_9@$BOI@AE	NAFXCW	MEDIUM	anchored
-0x11ed84	??1CListView@@UAE@XZ	NAFXCW	AMBIG	anchored
+0x11ed84	??1CCtrlView@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:viewcore.obj
 0x11edb9	?SetModifiedFlag@CDocument@@UAEXH@Z	NAFXCW	MEDIUM	anchored
 0x11edd0	?_JumpToContinuation@@YGXPAXPAUEHRegistrationNode@@@Z	LIBCMT	HIGH	anchored
 0x11ee40	?_UnwindNestedFrames@@YGXPAUEHRegistrationNode@@PAUEHExceptionRecord@@@Z	LIBCMT	HIGH	anchored
@@ -212,7 +221,7 @@ rva	name	lib	confidence	source
 0x11f190	__unwind_handler	LIBCMT	HIGH	anchored
 0x11f1b2	__local_unwind2	LIBCMT	HIGH	anchored
 0x11f21a	__abnormal_termination	LIBCMT	HIGH	anchored
-0x11f23d	Unmatched_11f23d	MSVC-EH	HIGH	asm-carveout
+0x11f23d	__NLG_Notify1	LIBCMT	HIGH	member-pair: libcmt:exsup.obj
 0x11f246	__NLG_Notify	LIBCMT	HIGH	anchored
 0x11f260	??1type_info@@UAE@XZ	LIBCMT	HIGH	anchored
 0x11f290	??_Gtype_info@@UAEPAXI@Z	LIBCMT	HIGH	deleting-dtor-calls-??1type_info-0x11f260
@@ -232,21 +241,21 @@ rva	name	lib	confidence	source
 0x11f640	?Tm_DestroyArray@@YGXPAXHIP6AXXZ@Z	LIBCMT	LOW	reloc-alias
 0x11f6b9	crt_eh_funclet_11f6b9	LIBCMT	MED	manual-stub-reclass
 0x11f6f0	?__ArrayUnwind@@YGXPAXIHP6EX0@Z@Z	LIBCMT	MED	manual-unmatched-library-audit
-0x11f760	Unmatched_11f760	MSVC-EH	HIGH	asm-carveout
+0x11f760	?ArrayUnwindFilter@@YAHPAU_EXCEPTION_POINTERS@@@Z	LIBCMT	HIGH	member-pair: libcmt:ehvecdtr.obj
 0x11f780	_fclose	LIBCMT	HIGH	anchored
 0x11f7c0	__fclose_lk	LIBCMT	HIGH	anchored
-0x11f830	__fsopen	LIBCMT	AMBIG	anchored
-0x11f870	_fopen	LIBCMT	AMBIG	anchored
+0x11f830	__fsopen	LIBCMT	HIGH	member-pair: libcmt:fopen.obj
+0x11f870	_fopen	LIBCMT	HIGH	member-pair: libcmt:fopen.obj
 0x11f890	_sprintf	LIBCMT	HIGH	anchored
 0x11f900	__findfirst	LIBCMT	HIGH	anchored
 0x11fa30	__findnext	LIBCMT	HIGH	anchored
 0x11fb50	__findclose	LIBCMT	HIGH	anchored
 0x11fb80	___timet_from_ft	LIBCMT	HIGH	anchored
-0x11fc10	__getcwd	LIBCMT	AMBIG	anchored
-0x11fc40	__getdcwd	LIBCMT	AMBIG	offstart-ghidra-missed
+0x11fc10	__getcwd	LIBCMT	HIGH	member-pair: libcmt:getcwd.obj
+0x11fc40	__getdcwd	LIBCMT	HIGH	member-pair: libcmt:getcwd.obj
 0x11fc80	__getdcwd_lk	LIBCMT	HIGH	anchored
 0x11fdb0	__validdrive	LIBCMT	HIGH	anchored
-0x11fdf0	_stricmp	LIBCMT	AMBIG	anchored
+0x11fdf0	_stricmp	LIBCMT	HIGH	member-pair: libcmt:stricmp.obj
 0x11fec0	__purecall	LIBCMT	MEDIUM	anchored
 0x11fed0	_srand	LIBCMT	MEDIUM	anchored
 0x11fee0	_rand	LIBCMT	HIGH	anchored
@@ -255,7 +264,7 @@ rva	name	lib	confidence	source
 0x11ffc0	__atoi64	LIBCMT	HIGH	offstart-ghidra-missed
 0x120090	_strstr	LIBCMT	HIGH	anchored
 0x120120	_strchr	LIBCMT	HIGH	anchored
-0x1201e0	__chkstk	LIBCMT	AMBIG	anchored
+0x1201e0	__chkstk	LIBCMT	HIGH	member-pair: libcmt:chkstk.obj
 0x120210	_time	LIBCMT	HIGH	anchored
 0x120340	_strncpy	LIBCMT	HIGH	anchored
 0x120440	_strncmp	LIBCMT	HIGH	anchored
@@ -272,7 +281,7 @@ rva	name	lib	confidence	source
 0x120b80	__nh_malloc	LIBCMT	HIGH	anchored
 0x120bd0	__heap_alloc	LIBCMT	HIGH	anchored
 0x120c30	_free	LIBCMT	HIGH	anchored
-0x120ca0	_memcpy	LIBCMT	AMBIG	anchored
+0x120ca0	_memcpy	LIBCMT	HIGH	member-pair: libcmt:memcpy.obj
 0x120fbc	TrailDown3	LIBCMT	AMBIG	offstart-ghidra-missed
 0x120fe0	_wcslen	LIBCMT	HIGH	anchored
 0x121000	__EH_prolog	LIBCMT	HIGH	anchored
@@ -292,20 +301,20 @@ rva	name	lib	confidence	source
 0x121800	__ismbcdigit	LIBCMT	HIGH	anchored
 0x1218a0	__mbsinc	LIBCMT	HIGH	anchored
 0x1218c0	__ismbcspace	LIBCMT	HIGH	anchored
-0x121960	_memmove	LIBCMT	AMBIG	anchored
+0x121960	_memmove	LIBCMT	HIGH	member-pair: libcmt:memmove.obj
 0x121c7c	TrailDown3	LIBCMT	AMBIG	offstart-ghidra-missed
 0x121ca0	__CxxThrowException@8	LIBCMT	HIGH	anchored
 0x121cf0	_memcmp	LIBCMT	HIGH	anchored
 0x121da0	_abs	LIBCMT	MED	manual-unmatched-library-audit
-0x121db0	__mbsdup	LIBCMT	AMBIG	anchored
+0x121db0	__strdup	LIBCMT	HIGH	member-pair: libcmt:strdup.obj
 0x121e00	__cinit	LIBCMT	HIGH	anchored
 0x121e30	_exit	LIBCMT	HIGH	anchored
 0x121e50	__exit	LIBCMT	HIGH	anchored
 0x121e90	_doexit	LIBCMT	HIGH	anchored
 0x121f50	__lockexit	LIBCMT	MED	manual-unmatched-library-audit
-0x121f60	__lockexit	LIBCMT	MED	manual-unmatched-library-audit
+0x121f60	__unlockexit	LIBCMT	HIGH	member-pair: libcmt:crt0dat.obj
 0x121f70	__initterm	LIBCMT	HIGH	anchored
-0x121f90	_iswupper	LIBCMT	AMBIG	anchored
+0x121f90	_mktime	LIBCMT	HIGH	member-pair: libcmt:mktime.obj
 0x121fb0	__make_time_t	LIBCMT	HIGH	anchored
 0x1221f0	_gmtime	LIBCMT	HIGH	anchored
 0x122360	_localtime	LIBCMT	HIGH	anchored
@@ -330,9 +339,9 @@ rva	name	lib	confidence	source
 0x123c90	__beginthreadex	LIBCMT	HIGH	anchored
 0x123d10	__threadstartex@4	LIBCMT	MED	manual-unmatched-library-audit
 0x123dc0	__endthreadex	LIBCMT	HIGH	anchored
-0x123e00	__spawnv	LIBCMT	AMBIG	anchored
+0x123e00	_strtol	LIBCMT	HIGH	member-pair: libcmt:strtol.obj
 0x123e20	_strtoxl	LIBCMT	HIGH	anchored
-0x1240b0	_strtoul	LIBCMT	AMBIG	anchored
+0x1240b0	_strtoul	LIBCMT	HIGH	member-pair: libcmt:strtol.obj
 0x1240d0	__dosmaperr	LIBCMT	HIGH	anchored
 0x124150	__errno	LIBCMT	MEDIUM	anchored
 0x124160	___doserrno	LIBCMT	MEDIUM	anchored
@@ -354,7 +363,6 @@ rva	name	lib	confidence	source
 0x124ca0	__getptd	LIBCMT	HIGH	anchored
 0x124d20	__freeptd	LIBCMT	HIGH	anchored
 0x124df0	?terminate@@YAXXZ	LIBCMT	MED	manual-unmatched-library-audit
-0x124e67	_abort	LIBCMT	MED	carve-tiny-crt
 0x124e80	?unexpected@@YAXXZ	LIBCMT	HIGH	offstart-ghidra-missed
 0x124ea0	?_inconsistency@@YAXXZ	LIBCMT	MED	manual-unmatched-library-audit
 0x124f0e	Unmatched_124f0e	MSVC-EH	HIGH	asm-carveout
@@ -362,10 +370,10 @@ rva	name	lib	confidence	source
 0x124f60	__mtdeletelocks	LIBCMT	HIGH	offstart-ghidra-missed
 0x124fe0	__lock	LIBCMT	HIGH	anchored
 0x125060	__unlock	LIBCMT	HIGH	anchored
-0x125080	__lock_file	LIBCMT	AMBIG	anchored
-0x1250c0	__lock_file2	LIBCMT	AMBIG	anchored
-0x1250f0	__lock_file	LIBCMT	AMBIG	anchored
-0x125130	__lock_file2	LIBCMT	AMBIG	anchored
+0x125080	__lock_file	LIBCMT	HIGH	member-pair: libcmt:mlock.obj
+0x1250c0	__lock_file2	LIBCMT	HIGH	member-pair: libcmt:mlock.obj
+0x1250f0	__unlock_file	LIBCMT	HIGH	member-pair: libcmt:mlock.obj
+0x125130	__unlock_file2	LIBCMT	HIGH	member-pair: libcmt:mlock.obj
 0x125160	__lockerr_exit	LIBCMT	HIGH	offstart-ghidra-missed
 0x125180	_realloc	LIBCMT	HIGH	anchored
 0x125330	__setdefaultprecision	LIBCMT	HIGH	anchored
@@ -448,7 +456,7 @@ rva	name	lib	confidence	source
 0x128e50	___sbh_heap_check	LIBCMT	HIGH	anchored
 0x129020	__input	LIBCMT	HIGH	anchored
 0x129d60	__hextodec	LIBCMT	HIGH	anchored
-0x129da0	__inc	LIBCMT	AMBIG	anchored
+0x129da0	__inc	LIBCMT	HIGH	member-pair: libcmt:input.obj
 0x129dd0	__un_inc	LIBCMT	HIGH	anchored
 0x129df0	__whiteout	LIBCMT	HIGH	anchored
 0x129e40	__XcptFilter	LIBCMT	HIGH	offstart-ghidra-missed
@@ -470,9 +478,9 @@ rva	name	lib	confidence	source
 0x12ae40	__callnewh	LIBCMT	HIGH	anchored
 0x12ae60	_strpbrk	LIBCMT	HIGH	anchored
 0x12aea0	___crtLCMapStringW	LIBCMT	HIGH	offstart-ghidra-missed
-0x12b0b0	_wcsncnt	LIBCMT	AMBIG	offstart-ghidra-missed
+0x12b0b0	_wcsncnt	LIBCMT	HIGH	member-pair: libcmt:aw_map.obj
 0x12b0f0	___crtLCMapStringA	LIBCMT	HIGH	anchored
-0x12b320	_strncnt	LIBCMT	AMBIG	anchored
+0x12b320	_strncnt	LIBCMT	HIGH	member-pair: libcmt:aw_map.obj
 0x12b350	__strrev	LIBCMT	HIGH	anchored
 0x12b380	_strspn	LIBCMT	HIGH	anchored
 0x12b3c0	_strcspn	LIBCMT	HIGH	anchored
@@ -490,8 +498,8 @@ rva	name	lib	confidence	source
 0x12bee0	_calloc	LIBCMT	HIGH	anchored
 0x12bfa0	_toupper	LIBCMT	HIGH	anchored
 0x12c030	__toupper_lk	LIBCMT	HIGH	anchored
-0x12c130	?_ValidateRead@@YAHPBXI@Z	LIBCMT	AMBIG	anchored
-0x12c150	?_ValidateRead@@YAHPBXI@Z	LIBCMT	AMBIG	anchored
+0x12c130	?_ValidateRead@@YAHPBXI@Z	LIBCMT	HIGH	member-pair: libcmt:validate.obj
+0x12c150	?_ValidateWrite@@YAHPAXI@Z	LIBCMT	HIGH	member-pair: libcmt:validate.obj
 0x12c170	?_ValidateExecute@@YAHP6GHXZ@Z	LIBCMT	HIGH	anchored
 0x12c190	_abort	LIBCMT	HIGH	anchored
 0x12c1b0	___initstdio	LIBCMT	HIGH	anchored
@@ -512,12 +520,12 @@ rva	name	lib	confidence	source
 0x12c680	__IsZeroMan	LIBCMT	HIGH	anchored
 0x12c6a0	__ShrMan	LIBCMT	HIGH	anchored
 0x12c760	__ld12cvt	LIBCMT	HIGH	anchored
-0x12c930	__ld12tod	LIBCMT	AMBIG	anchored
-0x12c950	__ld12tod	LIBCMT	AMBIG	anchored
+0x12c930	__ld12tod	LIBCMT	HIGH	member-pair: libcmt:intrncvt.obj
+0x12c950	__ld12tof	LIBCMT	HIGH	member-pair: libcmt:intrncvt.obj
 0x12c970	__ld12told	LIBCMT	HIGH	offstart-ghidra-missed
-0x12c9f0	__atodbl	LIBCMT	AMBIG	anchored
+0x12c9f0	__atodbl	LIBCMT	HIGH	member-pair: libcmt:intrncvt.obj
 0x12ca30	__atoldbl	LIBCMT	HIGH	offstart-ghidra-missed
-0x12ca70	__atodbl	LIBCMT	AMBIG	anchored
+0x12ca70	__atoflt	LIBCMT	HIGH	member-pair: libcmt:intrncvt.obj
 0x12cab0	__fptostr	LIBCMT	HIGH	anchored
 0x12cb50	__fltout2	LIBCMT	HIGH	anchored
 0x12cbe0	___dtold	LIBCMT	HIGH	anchored
@@ -532,9 +540,9 @@ rva	name	lib	confidence	source
 0x12d110	__commit	LIBCMT	HIGH	anchored
 0x12d1b0	__write	LIBCMT	HIGH	cruntime-callee
 0x12d230	__write_lk	LIBCMT	HIGH	anchored
-0x12d440	__open	LIBCMT	AMBIG	offstart-ghidra-missed
+0x12d440	__open	LIBCMT	HIGH	member-pair: libcmt:open.obj
 0x12d460	__sopen	LIBCMT	HIGH	anchored
-0x12d800	__lseek	LIBCMT	AMBIG	anchored
+0x12d800	__lseek	LIBCMT	HIGH	member-pair: libcmt:lseek.obj
 0x12d880	__lseek_lk	LIBCMT	HIGH	anchored
 0x12d900	__getbuf	LIBCMT	HIGH	anchored
 0x12d960	__isatty	LIBCMT	HIGH	anchored
@@ -547,10 +555,10 @@ rva	name	lib	confidence	source
 0x12dfa0	__free_lc_time	LIBCMT	HIGH	anchored
 0x12e1e0	_storeTimeFmt	LIBCMT	HIGH	anchored
 0x12e2e0	___init_numeric	LIBCMT	HIGH	anchored
-0x12e4e0	_fix_grouping	LIBCMT	AMBIG	anchored
+0x12e4e0	_fix_grouping	LIBCMT	HIGH	member-pair: libcmt:initnum.obj
 0x12e520	___init_monetary	LIBCMT	HIGH	anchored
 0x12e610	__get_lc_lconv	LIBCMT	HIGH	anchored
-0x12e760	_fix_grouping	LIBCMT	AMBIG	anchored
+0x12e760	_fix_grouping	LIBCMT	HIGH	member-pair: libcmt:initmon.obj
 0x12e7a0	__free_lc_lconv	LIBCMT	HIGH	anchored
 0x12e810	___init_ctype	LIBCMT	HIGH	anchored
 0x12ead0	___init_collate	LIBCMT	HIGH	lc-category-table-slot: __lc_category[LC_COLLATE].init @0x216564; body `return 0`; siblings ___init_ctype/_monetary/_numeric/_time are the other five slots
@@ -571,7 +579,7 @@ rva	name	lib	confidence	source
 0x12f5b0	_LcidFromHexString	LIBCMT	HIGH	offstart-ghidra-missed
 0x12f5f0	_GetPrimaryLen	LIBCMT	HIGH	offstart-ghidra-missed
 0x12f620	___init_collate	LIBCMT	LOW	anchored
-0x12f630	_mbstowcs	LIBCMT	AMBIG	anchored
+0x12f630	_mbtowc	LIBCMT	HIGH	member-pair: libcmt:mbtowc.obj
 0x12f6b0	__mbtowc_lk	LIBCMT	HIGH	anchored
 0x12f7b0	_isalpha	LIBCMT	HIGH	offstart-ghidra-missed
 0x12f7e0	_isupper	LIBCMT	HIGH	offstart-ghidra-missed
@@ -591,16 +599,16 @@ rva	name	lib	confidence	source
 0x12fb90	_ungetc	LIBCMT	HIGH	offstart-ghidra-missed
 0x12fbc0	__ungetc_lk	LIBCMT	HIGH	anchored
 0x12fc50	___crtMessageBoxA	LIBCMT	HIGH	anchored
-0x12fce0	_mbstowcs	LIBCMT	AMBIG	anchored
+0x12fce0	_wcstombs	LIBCMT	HIGH	member-pair: libcmt:wcstombs.obj
 0x12fd60	__wcstombs_lk	LIBCMT	HIGH	anchored
 0x12ff50	_wcsncnt	LIBCMT	HIGH	anchored
-0x12ff90	_getenv	LIBCMT	AMBIG	anchored
+0x12ff90	_getenv	LIBCMT	HIGH	member-pair: libcmt:getenv.obj
 0x12ffc0	__getenv_lk	LIBCMT	HIGH	anchored
 0x130050	_signal	LIBCMT	HIGH	anchored
 0x130280	_ctrlevent_capture@4	LIBCMT	HIGH	anchored
 0x130310	_raise	LIBCMT	HIGH	anchored
 0x130520	_siglookup	LIBCMT	HIGH	anchored
-0x130570	__pxcptinfoptrs	LIBCMT	HIGH	manual-crt-reclass
+0x130570	___pxcptinfoptrs	LIBCMT	HIGH	member-pair: libcmt:winsig.obj
 0x130580	__fcloseall	LIBCMT	HIGH	offstart-ghidra-missed
 0x130620	___addl	LIBCMT	HIGH	anchored
 0x130650	___add_12	LIBCMT	HIGH	anchored
@@ -610,9 +618,9 @@ rva	name	lib	confidence	source
 0x130820	___strgtold12	LIBCMT	HIGH	anchored
 0x130fb0	___STRINGTOLD	LIBCMT	HIGH	offstart-ghidra-missed
 0x131000	_$I10_OUTPUT	LIBCMT	HIGH	anchored
-0x131390	__chsize	LIBCMT	AMBIG	offstart-ghidra-missed
+0x131390	__chsize	LIBCMT	HIGH	member-pair: libcmt:chsize.obj
 0x131400	__chsize_lk	LIBCMT	HIGH	anchored
-0x131550	__lseek	LIBCMT	AMBIG	anchored
+0x131550	__read	LIBCMT	HIGH	member-pair: libcmt:read.obj
 0x1315d0	__read_lk	LIBCMT	HIGH	anchored
 0x131800	___getlocaleinfo	LIBCMT	HIGH	anchored
 0x1319c0	__itoa	LIBCMT	HIGH	anchored
@@ -627,18 +635,17 @@ rva	name	lib	confidence	source
 0x131d30	___wtomb_environ	LIBCMT	HIGH	anchored
 0x131db0	___ld12mul	LIBCMT	HIGH	anchored
 0x132070	___multtenpow12	LIBCMT	HIGH	anchored
-0x132100	__chsize	LIBCMT	AMBIG	offstart-ghidra-missed
+0x132100	__setmode	LIBCMT	HIGH	member-pair: libcmt:setmode.obj
 0x132170	__setmode_lk	LIBCMT	HIGH	anchored
 0x1321e0	___crtGetLocaleInfoW	LIBCMT	HIGH	anchored
 0x132310	___crtGetLocaleInfoA	LIBCMT	HIGH	anchored
 0x132450	___crtCompareStringW	LIBCMT	HIGH	offstart-ghidra-missed
-0x132660	_wcsncnt	LIBCMT	AMBIG	offstart-ghidra-missed
+0x132660	_wcsncnt	LIBCMT	HIGH	member-pair: libcmt:aw_cmp.obj
 0x1326a0	___crtCompareStringA	LIBCMT	HIGH	anchored
-0x132970	_strncnt	LIBCMT	AMBIG	anchored
+0x132970	_strncnt	LIBCMT	HIGH	member-pair: libcmt:aw_cmp.obj
 0x1329a0	___crtsetenv	LIBCMT	HIGH	anchored
 0x132bb0	_findenv	LIBCMT	HIGH	anchored
 0x132c30	_copy_environ	LIBCMT	HIGH	anchored
-0x161560	??1CObject@@UAE@XZ	NAFXCW	HIGH	object-unwind-inlinee
 0x169000	??0strstreambuf@@QAE@XZ	LIBCIMT	HIGH	anchored
 0x169030	??_Gstrstreambuf@@UAEPAXI@Z	LIBCIMT	HIGH	deleting-dtor-calls-??1strstreambuf-0x169220
 0x169050	??0strstreambuf@@QAE@H@Z	LIBCIMT	HIGH	anchored
@@ -648,9 +655,9 @@ rva	name	lib	confidence	source
 0x169220	??1strstreambuf@@UAE@XZ	LIBCIMT	HIGH	anchored
 0x169290	?freeze@strstreambuf@@QAEXH@Z	LIBCIMT	HIGH	offstart-ghidra-missed
 0x1692b0	?str@strstreambuf@@QAEPADXZ	LIBCIMT	MEDIUM	anchored
-0x1692c0	strstreambuf_method_1692c0	LIBCIMT	HIGH	manual-crt-reclass
-0x1693f0	strstreambuf_method_1693f0	LIBCIMT	HIGH	manual-crt-reclass
-0x169400	strstreambuf_method_169400	LIBCIMT	HIGH	manual-crt-reclass
+0x1692c0	?doallocate@strstreambuf@@MAEHXZ	LIBCIMT	HIGH	member-pair: libcimt:_strstre.obj
+0x1693f0	?setbuf@strstreambuf@@UAEPAVstreambuf@@PADH@Z	LIBCIMT	HIGH	member-pair: libcimt:_strstre.obj
+0x169400	?overflow@strstreambuf@@UAEHH@Z	LIBCIMT	HIGH	member-pair: libcimt:_strstre.obj
 0x169490	?underflow@strstreambuf@@UAEHXZ	LIBCIMT	HIGH	anchored
 0x1694e0	___init_collate	LIBCMT	LOW	anchored
 0x1694f0	?seekoff@strstreambuf@@UAEJJW4seek_dir@ios@@H@Z	LIBCIMT	MEDIUM	iostream-cluster-bail
@@ -658,36 +665,36 @@ rva	name	lib	confidence	source
 0x1696d0	msc_iostream_scalardtor_1696d0	LIBCMT	LOW	iostream-cluster-bail
 0x169700	??0istrstream@@QAE@PADH@Z	LIBCIMT	HIGH	manual-crt-reclass
 0x1697c0	??1istrstream@@UAE@XZ	LIBCIMT	HIGH	vbase-dtor-stamps-5f0374-tails-to-??1istream
-0x1697e0	msc_iostream_ostream_ctor_1697e0	LIBCMT	MED	manual-unmatched-library-audit
+0x1697e0	??0ostrstream@@QAE@XZ	LIBCIMT	HIGH	member-pair: libcimt:_strstre.obj
 0x169890	msc_iostream_scalardtor_169890	LIBCMT	LOW	iostream-cluster-bail
 0x1698c0	??0ostrstream@@QAE@PADHH@Z	LIBCIMT	HIGH	manual-crt-reclass
-0x1699a0	msc_iostream_ostream_dtor_1699a0	LIBCMT	MED	manual-unmatched-library-audit
+0x1699a0	??_Dostream@@QAEXXZ	LIBCIMT	HIGH	member-pair: libcimt:_strstre.obj
 0x1699c0	??1ostrstream@@UAE@XZ	LIBCIMT	HIGH	vbase-dtor-stamps-5f0384-tails-to-??1ostream
-0x1699e0	msc_iostream_iostream_ctor_1699e0	LIBCMT	MED	manual-unmatched-library-audit
+0x1699e0	??0strstream@@QAE@XZ	LIBCIMT	HIGH	member-pair: libcimt:_strstre.obj
 0x169aa0	msc_iostream_scalardtor_169aa0	LIBCMT	LOW	iostream-cluster-bail
 0x169ad0	??0strstream@@QAE@PADHH@Z	LIBCIMT	HIGH	manual-crt-reclass
 0x169bc0	??_Diostream@@QAEXXZ	LIBCIMT	HIGH	manual-unmatched-library-audit
 0x169be0	??1strstream@@UAE@XZ	LIBCIMT	HIGH	vbase-dtor-stamps-5f0394-tails-to-??1iostream
-0x169c00	msc_ios_ctor_169c00	LIBCMT	MED	manual-unmatched-library-audit
+0x169c00	??0ios@@IAE@XZ	LIBCIMT	HIGH	member-pair: libcimt:_ios.obj
 0x169c70	??_Gios@@UAEPAXI@Z	LIBCIMT	HIGH	deleting-dtor-calls-??1ios-0x169d70
 0x169c90	msc_ios_ctor_169c90	LIBCMT	LOW	iostream-cluster-bail
-0x169d10	msc_iostream_ios_ctor_169d10	LIBCMT	MED	manual-unmatched-library-audit
+0x169d10	??0ios@@IAE@ABV0@@Z	LIBCIMT	HIGH	member-pair: libcimt:_ios.obj
 0x169d70	??1ios@@UAE@XZ	LIBCMT	MED	manual-unmatched-library-audit
-0x169dd0	msc_ios_setsub_169dd0	LIBCMT	MED	manual-unmatched-library-audit
+0x169dd0	?init@ios@@IAEXPAVstreambuf@@@Z	LIBCIMT	HIGH	member-pair: libcimt:_ios.obj
 0x169e10	??4ios@@IAEAAV0@ABV0@@Z	LIBCIMT	HIGH	anchored
 0x169e50	msc_ios_initref_169e50	LIBCMT	LOW	iostream-cluster-bail
 0x169ea0	msc_ios_initref_169ea0	LIBCMT	LOW	iostream-cluster-bail
 0x169ed0	??0ifstream@@QAE@XZ	LIBCIMT	HIGH	anchored
 0x169f80	msc_iostream_scalardtor_169f80	LIBCIMT	LOW	iostream-cluster-bail
 0x169fb0	??0ifstream@@QAE@PBDHH@Z	LIBCIMT	HIGH	manual-crt-reclass
-0x16a0a0	??_Distream@@QAEXXZ	LIBCIMT	AMBIG	anchored
+0x16a0a0	??_Distream@@QAEXXZ	LIBCIMT	HIGH	member-pair: libcimt:ifstream.obj
 0x16a0c0	??0ifstream@@QAE@H@Z	LIBCIMT	HIGH	anchored
 0x16a180	??0ifstream@@QAE@HPADH@Z	LIBCIMT	HIGH	anchored
-0x16a240	??1ifstream@@UAE@XZ	LIBCIMT	AMBIG	anchored
-0x16a260	?setbuf@ifstream@@QAEPAVstreambuf@@PADH@Z	LIBCIMT	AMBIG	anchored
+0x16a240	??1ifstream@@UAE@XZ	LIBCIMT	HIGH	member-pair: libcimt:ifstream.obj
+0x16a260	?setbuf@ifstream@@QAEPAVstreambuf@@PADH@Z	LIBCIMT	HIGH	member-pair: libcimt:ifstream.obj
 0x16a2e0	msc_ostream_opfx_16a2e0	LIBCIMT	LOW	iostream-cluster-bail
 0x16a340	?open@ifstream@@QAEXPBDHH@Z	LIBCIMT	HIGH	anchored
-0x16a3b0	?close@ifstream@@QAEXXZ	LIBCIMT	AMBIG	anchored
+0x16a3b0	?close@ifstream@@QAEXXZ	LIBCIMT	HIGH	member-pair: libcimt:ifstream.obj
 0x16a410	?get@istream@@QAEHXZ	LIBCIMT	HIGH	anchored
 0x16a490	?get@istream@@QAEAAV1@AAD@Z	LIBCIMT	HIGH	manual-crt-reclass
 0x16a510	?read@istream@@QAEAAV1@PADH@Z	LIBCIMT	HIGH	anchored
@@ -696,11 +703,11 @@ rva	name	lib	confidence	source
 0x16a670	??0ofstream@@QAE@PBDHH@Z	LIBCIMT	HIGH	anchored
 0x16a760	??0ofstream@@QAE@H@Z	LIBCIMT	HIGH	anchored
 0x16a820	??0ofstream@@QAE@HPADH@Z	LIBCIMT	HIGH	anchored
-0x16a8e0	??1ofstream@@UAE@XZ	LIBCIMT	AMBIG	anchored
-0x16a900	?setbuf@ofstream@@QAEPAVstreambuf@@PADH@Z	LIBCIMT	AMBIG	anchored
+0x16a8e0	??1ofstream@@UAE@XZ	LIBCIMT	HIGH	member-pair: libcimt:ofstream.obj
+0x16a900	?setbuf@ofstream@@QAEPAVstreambuf@@PADH@Z	LIBCIMT	HIGH	member-pair: libcimt:ofstream.obj
 0x16a980	msc_ostream_opfx_16a980	LIBCIMT	LOW	iostream-cluster-bail
 0x16a9e0	?open@ofstream@@QAEXPBDHH@Z	LIBCIMT	HIGH	anchored
-0x16aa50	?close@ofstream@@QAEXXZ	LIBCIMT	AMBIG	anchored
+0x16aa50	?close@ofstream@@QAEXXZ	LIBCIMT	HIGH	member-pair: libcimt:ofstream.obj
 0x16aab0	?put@ostream@@QAEAAV1@E@Z	LIBCIMT	HIGH	anchored
 0x16ab20	?write@ostream@@QAEAAV1@PBDH@Z	LIBCIMT	HIGH	anchored
 0x16ab70	??0filebuf@@QAE@XZ	LIBCIMT	HIGH	anchored
@@ -714,16 +721,16 @@ rva	name	lib	confidence	source
 0x16aea0	?seekoff@filebuf@@UAEJJW4seek_dir@ios@@H@Z	LIBCIMT	MEDIUM	iostream-cluster-bail
 0x16aef0	?sync@filebuf@@UAEHXZ	LIBCIMT	HIGH	anchored
 0x16aff0	?setbuf@filebuf@@UAEPAVstreambuf@@PADH@Z	LIBCIMT	HIGH	anchored
-0x16b070	??0streambuf@@QAE@XZ	LIBCIMT	HIGH	manual-crt-reclass
+0x16b070	??0streambuf@@IAE@XZ	LIBCIMT	HIGH	member-pair: libcimt:streamb.obj
 0x16b0c0	??_Gstreambuf@@UAEPAXI@Z	LIBCIMT	HIGH	deleting-dtor-calls-??1streambuf-0x16b150
 0x16b0e0	msc_streambuf_ctor_16b0e0	LIBCIMT	LOW	iostream-cluster-bail
-0x16b150	??1streambuf@@QAE@XZ	LIBCIMT	HIGH	manual-crt-reclass
+0x16b150	??1streambuf@@UAE@XZ	LIBCIMT	HIGH	member-pair: libcimt:streamb.obj
 0x16b190	?setbuf@streambuf@@UAEPAV1@PADH@Z	LIBCIMT	MEDIUM	iostream-cluster-bail
-0x16b1d0	?xsputn@streambuf@@QAEHPBDH@Z	LIBCIMT	HIGH	manual-crt-reclass
+0x16b1d0	?xsputn@streambuf@@UAEHPBDH@Z	LIBCIMT	HIGH	member-pair: libcimt:streamb.obj
 0x16b230	?xsgetn@streambuf@@UAEHPADH@Z	LIBCIMT	MEDIUM	iostream-cluster-bail
-0x16b320	?sync@streambuf@@QAEHXZ	LIBCIMT	HIGH	manual-crt-reclass
-0x16b340	streambuf_method_16b340	LIBCIMT	HIGH	manual-crt-reclass
-0x16b360	streambuf_method_16b360	LIBCIMT	HIGH	manual-crt-reclass
+0x16b320	?sync@streambuf@@UAEHXZ	LIBCIMT	HIGH	member-pair: libcimt:streamb.obj
+0x16b340	?allocate@streambuf@@IAEHXZ	LIBCIMT	HIGH	member-pair: libcimt:streamb.obj
+0x16b360	?doallocate@streambuf@@MAEHXZ	LIBCIMT	HIGH	member-pair: libcimt:streamb.obj
 0x16b3a0	?setb@streambuf@@IAEXPAD0H@Z	LIBCIMT	HIGH	manual-crt-reclass
 0x16b410	?pbackfail@streambuf@@UAEHH@Z	LIBCIMT	HIGH	anchored
 0x16b480	??0istream@@IAE@XZ	LIBCIMT	HIGH	anchored
@@ -739,9 +746,9 @@ rva	name	lib	confidence	source
 0x16ba70	?sync@istream@@QAEHXZ	LIBCIMT	HIGH	anchored
 0x16bb10	?eatwhite@istream@@QAEXXZ	LIBCIMT	HIGH	anchored
 0x16bbc0	??0istream_withassign@@QAE@XZ	LIBCIMT	HIGH	anchored
-0x16bc40	??_Gifstream@@UAEPAXI@Z	LIBCIMT	MEDIUM	iostream-cluster-bail
+0x16bc40	??_Gistream_withassign@@UAEPAXI@Z	LIBCIMT	HIGH	member-pair: libcimt:istream.obj
 0x16bc70	??0istream_withassign@@QAE@PAVstreambuf@@@Z	LIBCIMT	HIGH	anchored
-0x16bcf0	??1ifstream@@UAE@XZ	LIBCIMT	AMBIG	anchored
+0x16bcf0	??1istream_withassign@@UAE@XZ	LIBCIMT	HIGH	member-pair: libcimt:istream.obj
 0x16bd10	?opfx@ostream@@QAEHXZ	LIBCIMT	HIGH	anchored
 0x16bd90	?osfx@ostream@@QAEXXZ	LIBCIMT	HIGH	anchored
 0x16be60	??6ostream@@QAEAAV0@PBD@Z	LIBCIMT	HIGH	anchored
@@ -753,29 +760,29 @@ rva	name	lib	confidence	source
 0x16c0c0	??1ostream@@UAE@XZ	LIBCIMT	HIGH	vbase-dtor-ecx-0x8-parallel-to-??1iostream-0x16c950
 0x16c0d0	msc_ostream_writeop_16c0d0	LIBCIMT	LOW	iostream-cluster-bail
 0x16c180	??0ostream_withassign@@QAE@XZ	LIBCIMT	HIGH	anchored
-0x16c200	??_Gofstream@@UAEPAXI@Z	LIBCIMT	MEDIUM	iostream-cluster-bail
+0x16c200	??_Gostream_withassign@@UAEPAXI@Z	LIBCIMT	HIGH	member-pair: libcimt:ostream.obj
 0x16c230	??0ostream_withassign@@QAE@PAVstreambuf@@@Z	LIBCIMT	HIGH	anchored
-0x16c2b0	??1ofstream@@UAE@XZ	LIBCIMT	AMBIG	anchored
+0x16c2b0	??1ostream_withassign@@UAE@XZ	LIBCIMT	HIGH	member-pair: libcimt:ostream.obj
 0x16c2d0	?writepad@ostream@@AAEAAV1@PBD0@Z	LIBCIMT	HIGH	anchored
 0x16c4d0	?seekp@ostream@@QAEAAV1@J@Z	LIBCIMT	HIGH	anchored
 0x16c570	?seekp@ostream@@QAEAAV1@JW4seek_dir@ios@@@Z	LIBCIMT	HIGH	manual-crt-reclass
 0x16c610	?tellp@ostream@@QAEJXZ	LIBCIMT	HIGH	anchored
 0x16c6b0	??6ostream@@QAEAAV0@PAVstreambuf@@@Z	LIBCIMT	HIGH	anchored
 0x16c740	??0iostream@@IAE@XZ	LIBCIMT	HIGH	anchored
-0x16c7d0	??_Gfstream@@UAEPAXI@Z	LIBCIMT	MEDIUM	iostream-cluster-bail
+0x16c7d0	??_Giostream@@UAEPAXI@Z	LIBCIMT	HIGH	member-pair: libcimt:_iostrea.obj
 0x16c800	??0iostream@@QAE@PAVstreambuf@@@Z	LIBCIMT	HIGH	anchored
 0x16c8a0	??0iostream@@IAE@ABV0@@Z	LIBCIMT	HIGH	anchored
 0x16c950	??1iostream@@UAE@XZ	LIBCIMT	HIGH	anchored
-0x16c9c0	msc_lock_init_16c9c0	LIBCIMT	HIGH	manual-stub-reclass
-0x16c9d0	msc_lock_term_16c9d0	LIBCIMT	HIGH	manual-stub-reclass
+0x16c9c0	__mtlockinit	LIBCIMT	HIGH	member-pair: libcimt:mtlock.obj
+0x16c9d0	__mtlockterm	LIBCIMT	HIGH	member-pair: libcimt:mtlock.obj
 0x16c9e0	__mtlock	LIBCIMT	HIGH	manual-stub-reclass
 0x16c9f0	__mtunlock	LIBCIMT	HIGH	manual-stub-reclass
 0x16ca00	?attach@filebuf@@QAEPAV1@H@Z	LIBCIMT	HIGH	anchored
 0x16ca80	?open@filebuf@@QAEPAV1@PBDHH@Z	LIBCIMT	HIGH	anchored
-0x16cc20	?overflow@filebuf@@UAEHH@Z	LIBCIMT	MEDIUM	iostream-cluster-bail
+0x16cc20	?setmode@filebuf@@QAEHH@Z	LIBCIMT	HIGH	member-pair: libcimt:filebuf1.obj
 0x16cca0	?snextc@streambuf@@QAEHXZ	LIBCIMT	HIGH	manual-crt-reclass
 0x16cd00	?sbumpc@streambuf@@QAEHXZ	LIBCIMT	HIGH	manual-crt-reclass
-0x16cd50	?stossc@streambuf@@QAEHXZ	LIBCIMT	HIGH	manual-crt-reclass
+0x16cd50	?stossc@streambuf@@QAEXXZ	LIBCIMT	HIGH	member-pair: libcimt:streamb1.obj
 0x16cda0	?sgetc@streambuf@@QAEHXZ	LIBCIMT	HIGH	manual-crt-reclass
 0x174330	__fpclear	LIBCMT	LOW	anchored
 0x174890	__fpclear	LIBCMT	LOW	anchored
@@ -786,7 +793,7 @@ rva	name	lib	confidence	source
 0x18c000	__CIpow	LIBCMT	HIGH	anchored
 0x18c022	crt_pow_18c022	LIBCMT	HIGH	manual-stub-reclass
 0x18c1f5	IntegerScale	GAME-ASM	HIGH	asm-carveout
-0x18c220	_fread	LIBCMT	AMBIG	anchored
+0x18c220	_fread	LIBCMT	HIGH	member-pair: libcmt:fread.obj
 0x18c260	__fread_lk	LIBCMT	HIGH	anchored
 0x18c3a0	_fseek	LIBCMT	HIGH	anchored
 0x18c3e0	__fseek_lk	LIBCMT	HIGH	anchored
@@ -806,16 +813,16 @@ rva	name	lib	confidence	source
 0x18d220	_atof	LIBCMT	HIGH	anchored
 0x18d290	__chdir	LIBCMT	HIGH	anchored
 0x18d330	__strupr	LIBCMT	HIGH	anchored
-0x18d4b0	__CIacos	LIBCMT	AMBIG	anchored
+0x18d4b0	__CIacos	LIBCMT	HIGH	member-pair: libcmt:acos.obj
 0x18d4cd	crt_fp_math_18d4cd	LIBCMT	HIGH	manual-crt-reclass
-0x18d591	__fFEXP	LIBCMT	AMBIG	anchored
+0x18d591	__fFEXP	LIBCMT	HIGH	member-pair: libcmt:87tran.obj
 0x18d60a	__fFLN	LIBCMT	HIGH	offstart-ghidra-missed
 0x18d6d1	_rtforexpinf	LIBCMT	MEDIUM	anchored
 0x18d6de	__ffexpm1	LIBCMT	HIGH	offstart-ghidra-missed
 0x18d790	__trandisp1	LIBCMT	HIGH	offstart-ghidra-missed
 0x18d7f7	__trandisp2	LIBCMT	HIGH	offstart-ghidra-missed
 0x18d8a2	__tosnan1	LIBCMT	HIGH	anchored
-0x18d8cf	__tosnan2	LIBCMT	AMBIG	offstart-ghidra-missed
+0x18d8cf	__tosnan2	LIBCMT	HIGH	member-pair: libcmt:87disp.obj
 0x18d8f7	__nan2	LIBCMT	HIGH	offstart-ghidra-missed
 0x18d90e	__tosnan2	LIBCMT	AMBIG	offstart-ghidra-missed
 0x18d960	__twoToTOS	LIBCMT	HIGH	anchored
@@ -910,9 +917,7 @@ rva	name	lib	confidence	source
 0x191d20	??6ostream@@QAEAAV0@H@Z	LIBCIMT	HIGH	anchored
 0x191df0	??6ostream@@QAEAAV0@N@Z	LIBCIMT	HIGH	anchored
 0x191f30	??5istream@@QAEAAV0@AAH@Z	LIBCIMT	HIGH	anchored
-0x191f30	?ReadInt@CConfigReader@@QAEXPAX@Z	LIBCIMT	HIGH	reloc-alias
 0x191fe0	??5istream@@QAEAAV0@AAN@Z	LIBCIMT	HIGH	anchored
-0x191fe0	?ReadDouble@CConfigReader@@QAEXPAX@Z	LIBCIMT	HIGH	reloc-alias
 0x192060	??6ostream@@QAEAAV0@E@Z	LIBCIMT	HIGH	anchored
 0x192120	??6ostream@@QAEAAV0@J@Z	LIBCIMT	HIGH	anchored
 0x1921e0	??6ostream@@QAEAAV0@K@Z	LIBCIMT	HIGH	anchored
@@ -921,7 +926,7 @@ rva	name	lib	confidence	source
 0x192390	??0fstream@@QAE@PBDHH@Z	LIBCIMT	HIGH	manual-crt-reclass
 0x192480	??0fstream@@QAE@H@Z	LIBCIMT	HIGH	anchored
 0x192540	??0fstream@@QAE@HPADH@Z	LIBCIMT	HIGH	anchored
-0x192610	??1fstream@@UAE@XZ	LIBCIMT	AMBIG	anchored
+0x192610	??1fstream@@UAE@XZ	LIBCIMT	HIGH	member-pair: libcimt:fstream.obj
 0x192630	?setbuf@fstream@@QAEPAVstreambuf@@PADH@Z	LIBCIMT	HIGH	anchored
 0x1926e0	?attach@fstream@@QAEXH@Z	LIBCIMT	HIGH	anchored
 0x192780	?open@fstream@@QAEXPBDHH@Z	LIBCIMT	HIGH	anchored
@@ -935,7 +940,7 @@ rva	name	lib	confidence	source
 0x192ed0	?getdouble@istream@@AAEHPADH@Z	LIBCIMT	HIGH	anchored
 0x1937c6	_DirectPlayEnumerateA@8	DPLAYX	HIGH	reloc-R26
 0x1937e0	_strtod	LIBCMT	HIGH	anchored
-0x193900	__access	LIBCMT	AMBIG	anchored
+0x193900	__access	LIBCMT	HIGH	member-pair: libcmt:access.obj
 0x193950	??6ostream@@QAEAAV0@I@Z	LIBCIMT	HIGH	anchored
 0x193a20	??5istream@@QAEAAV0@AAD@Z	LIBCIMT	HIGH	anchored
 0x1b26d2	??0CString@@QAE@DH@Z	NAFXCW	HIGH	anchored
@@ -946,8 +951,8 @@ rva	name	lib	confidence	source
 0x1b283c	?Mid@CString@@QBE?AV1@HH@Z	NAFXCW	HIGH	anchored
 0x1b28c7	?Right@CString@@QBE?AV1@H@Z	NAFXCW	HIGH	anchored
 0x1b2944	?Left@CString@@QBE?AV1@H@Z	NAFXCW	HIGH	anchored
-0x1b29bb	?SpanIncluding@CString@@QBE?AV1@PBD@Z	NAFXCW	AMBIG	anchored
-0x1b29e5	?SpanIncluding@CString@@QBE?AV1@PBD@Z	NAFXCW	AMBIG	anchored
+0x1b29bb	?SpanIncluding@CString@@QBE?AV1@PBD@Z	NAFXCW	HIGH	member-pair: nafxcw:strex.obj
+0x1b29e5	?SpanExcluding@CString@@QBE?AV1@PBD@Z	NAFXCW	HIGH	member-pair: nafxcw:strex.obj
 0x1b2a0f	?ReverseFind@CString@@QBEHD@Z	NAFXCW	HIGH	cruntime-callee
 0x1b2a30	?Find@CString@@QBEHPBD@Z	NAFXCW	HIGH	cruntime-callee
 0x1b2a4f	?FormatV@CString@@IAEXPBDPAD@Z	NAFXCW	HIGH	anchored
@@ -970,15 +975,15 @@ rva	name	lib	confidence	source
 0x1b30c4	?GetGmtTm@CTime@@QBEPAUtm@@PAU2@@Z	NAFXCW	HIGH	anchored
 0x1b30f0	?GetLocalTm@CTime@@QBEPAUtm@@PAU2@@Z	NAFXCW	HIGH	anchored
 0x1b315f	?Format@CTimeSpan@@QBE?AVCString@@PBD@Z	NAFXCW	HIGH	anchored
-0x1b328b	?Format@COleDateTime@@QBE?AVCString@@I@Z	NAFXCW	AMBIG	anchored
-0x1b32e7	?Format@CTime@@QBE?AVCString@@PBD@Z	NAFXCW	AMBIG	anchored
-0x1b3338	?Format@CTime@@QBE?AVCString@@PBD@Z	NAFXCW	AMBIG	anchored
-0x1b3389	?Format@COleDateTime@@QBE?AVCString@@I@Z	NAFXCW	AMBIG	anchored
-0x1b33e5	?Format@COleDateTime@@QBE?AVCString@@I@Z	NAFXCW	AMBIG	anchored
+0x1b328b	?Format@CTimeSpan@@QBE?AVCString@@I@Z	NAFXCW	HIGH	member-pair: nafxcw:timecore.obj
+0x1b32e7	?Format@CTime@@QBE?AVCString@@PBD@Z	NAFXCW	HIGH	member-pair: nafxcw:timecore.obj
+0x1b3338	?FormatGmt@CTime@@QBE?AVCString@@PBD@Z	NAFXCW	HIGH	member-pair: nafxcw:timecore.obj
+0x1b3389	?Format@CTime@@QBE?AVCString@@I@Z	NAFXCW	HIGH	member-pair: nafxcw:timecore.obj
+0x1b33e5	?FormatGmt@CTime@@QBE?AVCString@@I@Z	NAFXCW	HIGH	member-pair: nafxcw:timecore.obj
 0x1b3441	?InitString@CSimpleException@@QAEXXZ	NAFXCW	HIGH	anchored
 0x1b346a	?GetErrorMessage@CSimpleException@@UAEHPADIPAI@Z	NAFXCW	HIGH	anchored
-0x1b34ad	?AfxThrowMemoryException@@YGXXZ	NAFXCW	AMBIG	anchored
-0x1b34c8	?AfxThrowMemoryException@@YGXXZ	NAFXCW	AMBIG	anchored
+0x1b34ad	?AfxThrowMemoryException@@YGXXZ	NAFXCW	HIGH	member-pair: nafxcw:except.obj
+0x1b34c8	?AfxThrowNotSupportedException@@YGXXZ	NAFXCW	HIGH	member-pair: nafxcw:except.obj
 0x1b4867	??0CPtrList@@QAE@H@Z	NAFXCW	CRUNTIME	anchored
 0x1b4867	??0CPtrList@@QAE@H@Z	NAFXCW	CRUNTIME	reloc-R21
 0x1b488a	??_GCPtrList@@UAEPAXI@Z	NAFXCW	CRUNTIME	anchored
@@ -1120,8 +1125,8 @@ rva	name	lib	confidence	source
 0x1b7f85	?FreeAssoc@CMapStringToOb@@IAEXPAUCAssoc@1@@Z	NAFXCW	CRUNTIME	anchored
 0x1b7fae	?GetAssocAt@CMapStringToOb@@IBEPAUCAssoc@1@PBDAAI@Z	NAFXCW	CRUNTIME	anchored
 0x1b8008	?Lookup@CMapStringToOb@@QBEHPBDAAPAVCObject@@@Z	NAFXCW	CRUNTIME	anchored
-0x1b802a	?Lookup@CMapStringToOb@@QBEHPBDAAPAVCObject@@@Z	NAFXCW	CRUNTIME	anchored
-0x1b804c	??ACMapStringToOb@@QAEAAPAVCObject@@PBD@Z	NAFXCW	AMBIG	anchored
+0x1b802a	?LookupKey@CMapStringToOb@@QBEHPBDAAPBD@Z	NAFXCW	HIGH	member-pair: nafxcw:map_so.obj
+0x1b804c	??ACMapStringToOb@@QAEAAPAVCObject@@PBD@Z	NAFXCW	HIGH	member-pair: nafxcw:map_so.obj
 0x1b80ae	?RemoveKey@CMapStringToOb@@QAEHPBD@Z	NAFXCW	CRUNTIME	anchored
 0x1b8116	?GetNextAssoc@CMapStringToOb@@QBEXAAPAU__POSITION@@AAVCString@@AAPAVCObject@@@Z	NAFXCW	CRUNTIME	anchored
 0x1b8181	?Serialize@CMapStringToOb@@UAEXAAVCArchive@@@Z	NAFXCW	CRUNTIME	anchored
@@ -1138,7 +1143,7 @@ rva	name	lib	confidence	source
 0x1b83de	?GetAssocAt@CMapStringToPtr@@IBEPAUCAssoc@1@PBDAAI@Z	NAFXCW	CRUNTIME	anchored
 0x1b8438	?Lookup@CMapStringToPtr@@QBEHPBDAAPAX@Z	NAFXCW	CRUNTIME	anchored
 0x1b845a	?LookupKey@CMapStringToPtr@@QBEHPBDAAPBD@Z	NAFXCW	CRUNTIME	anchored
-0x1b847c	??ACMapStringToPtr@@QAEAAPAXPBD@Z	NAFXCW	AMBIG	anchored
+0x1b847c	??ACMapStringToPtr@@QAEAAPAXPBD@Z	NAFXCW	HIGH	member-pair: nafxcw:map_sp.obj
 0x1b84de	?RemoveKey@CMapStringToPtr@@QAEHPBD@Z	NAFXCW	CRUNTIME	anchored
 0x1b8546	?GetNextAssoc@CMapStringToPtr@@QBEXAAPAU__POSITION@@AAVCString@@AAPAX@Z	NAFXCW	CRUNTIME	anchored
 0x1b8546	?GetNextAssoc@CMapStringToPtr@@QBEXAAPAU__POSITION@@AAVCString@@AAPAX@Z	NAFXCW	CRUNTIME	reloc-R24
@@ -1152,11 +1157,11 @@ rva	name	lib	confidence	source
 0x1b86fb	?GetAssocAt@CMapPtrToPtr@@IBEPAUCAssoc@1@PAXAAI@Z	NAFXCW	CRUNTIME	anchored
 0x1b872d	?GetValueAt@CMapPtrToPtr@@QBEPAXPAX@Z	NAFXCW	CRUNTIME	anchored
 0x1b8760	?Lookup@CMapPtrToPtr@@QBEHPAXAAPAX@Z	NAFXCW	CRUNTIME	anchored
-0x1b8782	??ACMapPtrToPtr@@QAEAAPAXPAX@Z	NAFXCW	AMBIG	anchored
+0x1b8782	??ACMapPtrToPtr@@QAEAAPAXPAX@Z	NAFXCW	HIGH	member-pair: nafxcw:map_pp.obj
 0x1b87d2	?RemoveKey@CMapPtrToPtr@@QAEHPAX@Z	NAFXCW	CRUNTIME	anchored
 0x1b8814	?GetNextAssoc@CMapPtrToPtr@@QBEXAAPAU__POSITION@@AAPAX1@Z	NAFXCW	CRUNTIME	anchored
 0x1b9b32	?AfxSetNewHandler@@YGP6AHI@ZP6AHI@Z@Z	NAFXCW	HIGH	anchored
-0x1b9b46	??2@YAPAXI@Z	NAFXCW	AMBIG	anchored
+0x1b9b46	??2@YAPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:afxmem.obj
 0x1b9b82	??3@YAXPAX@Z	NAFXCW	MED	derecon-waveO
 0x1b9b8d	Get_1b9b8d	NAFXCW	LOW	derecon-waveO
 0x1b9b93	??0CString@@QAE@XZ	NAFXCW	HIGH	anchored
@@ -1173,7 +1178,7 @@ rva	name	lib	confidence	source
 0x1b9daa	??0CString@@QAE@PBG@Z	NAFXCW	HIGH	anchored
 0x1b9df8	?AssignCopy@CString@@IAEXHPBD@Z	NAFXCW	HIGH	anchored
 0x1b9e25	??4CString@@QAEABV0@ABV0@@Z	NAFXCW	HIGH	anchored
-0x1b9e74	??4CString@@QAEABV0@PBD@Z	NAFXCW	AMBIG	anchored
+0x1b9e74	??4CString@@QAEABV0@PBD@Z	NAFXCW	HIGH	member-pair: nafxcw:strcore.obj
 0x1b9e9b	??4CString@@QAEABV0@PBG@Z	NAFXCW	HIGH	anchored
 0x1b9edc	?ConcatCopy@CString@@IAEXHPBDH0@Z	NAFXCW	HIGH	anchored
 0x1b9f1b	??H@YG?AVCString@@ABV0@0@Z	NAFXCW	HIGH	anchored
@@ -1181,31 +1186,31 @@ rva	name	lib	confidence	source
 0x1b9ff5	??H@YG?AVCString@@PBDABV0@@Z	NAFXCW	HIGH	anchored
 0x1ba069	?ConcatInPlace@CString@@IAEXHPBD@Z	NAFXCW	HIGH	anchored
 0x1ba0c8	??YCString@@QAEABV0@PBD@Z	NAFXCW	HIGH	reloc-R23-append
-0x1ba0ef	??YCString@@QAEABV0@D@Z	NAFXCW	AMBIG	anchored
+0x1ba0ef	??YCString@@QAEABV0@D@Z	NAFXCW	HIGH	member-pair: nafxcw:strcore.obj
 0x1ba104	??YCString@@QAEABV0@ABV0@@Z	NAFXCW	HIGH	anchored
 0x1ba11c	?GetBuffer@CString@@QAEPADH@Z	NAFXCW	HIGH	anchored
 0x1ba16b	?ReleaseBuffer@CString@@QAEXH@Z	NAFXCW	HIGH	anchored
 0x1ba193	?GetBufferSetLength@CString@@QAEPADH@Z	NAFXCW	HIGH	anchored
 0x1ba1b3	?FreeExtra@CString@@QAEXXZ	NAFXCW	HIGH	offstart-ghidra-missed
 0x1ba1e6	?LockBuffer@CString@@QAEPADXZ	NAFXCW	HIGH	anchored
-0x1ba20c	?Find@CString@@QBEHD@Z	NAFXCW	AMBIG	anchored
-0x1ba22d	?FindOneOf@CString@@QBEHPBD@Z	NAFXCW	AMBIG	anchored
-0x1ba24c	?MakeUpper@CString@@QAEXXZ	NAFXCW	AMBIG	anchored
-0x1ba25e	?MakeUpper@CString@@QAEXXZ	NAFXCW	AMBIG	anchored
-0x1ba270	?MakeUpper@CString@@QAEXXZ	NAFXCW	AMBIG	anchored
+0x1ba20c	?Find@CString@@QBEHD@Z	NAFXCW	HIGH	member-pair: nafxcw:strcore.obj
+0x1ba22d	?FindOneOf@CString@@QBEHPBD@Z	NAFXCW	HIGH	member-pair: nafxcw:strcore.obj
+0x1ba24c	?MakeUpper@CString@@QAEXXZ	NAFXCW	HIGH	member-pair: nafxcw:strcore.obj
+0x1ba25e	?MakeLower@CString@@QAEXXZ	NAFXCW	HIGH	member-pair: nafxcw:strcore.obj
+0x1ba270	?MakeReverse@CString@@QAEXXZ	NAFXCW	HIGH	member-pair: nafxcw:strcore.obj
 0x1ba282	?SetAt@CString@@QAEXHD@Z	NAFXCW	HIGH	anchored
-0x1ba29b	?CharToOemA@CString@@QAEXXZ	NAFXCW	AMBIG	anchored
-0x1ba2af	?CharToOemA@CString@@QAEXXZ	NAFXCW	AMBIG	anchored
+0x1ba29b	?CharToOemA@CString@@QAEXXZ	NAFXCW	HIGH	member-pair: nafxcw:strcore.obj
+0x1ba2af	?OemToCharA@CString@@QAEXXZ	NAFXCW	HIGH	member-pair: nafxcw:strcore.obj
 0x1ba2c3	?_wcstombsz@@YAHPADPBGI@Z	NAFXCW	HIGH	anchored
 0x1ba2f9	?_mbstowcsz@@YAHPAGPBDI@Z	NAFXCW	HIGH	anchored
 0x1ba32e	?AfxA2WHelper@@YGPAGPAGPBDH@Z	NAFXCW	HIGH	anchored
 0x1ba357	?AfxW2AHelper@@YGPADPADPBGH@Z	NAFXCW	HIGH	offstart-ghidra-missed
 0x1ba381	?AfxDlgProc@@YGHPAUHWND__@@IIJ@Z	NAFXCW	HIGH	offstart-ghidra-missed
 0x1ba3c1	?PreTranslateMessage@CDialog@@UAEHPAUtagMSG@@@Z	NAFXCW	HIGH	anchored
-0x1ba45a	?OnCmdMsg@CDialog@@UAEHIHPAXPAUAFX_CMDHANDLERINFO@@@Z	NAFXCW	AMBIG	anchored
+0x1ba45a	?OnCmdMsg@CDialog@@UAEHIHPAXPAUAFX_CMDHANDLERINFO@@@Z	NAFXCW	HIGH	member-pair: nafxcw:dlgcore.obj
 0x1ba4df	??0CDialog@@QAE@XZ	NAFXCW	HIGH	anchored
 0x1ba501	??_GCDialog@@UAEPAXI@Z	NAFXCW	HIGH	vtable-slot
-0x1ba51d	??1CDialog@@UAE@XZ	NAFXCW	AMBIG	anchored
+0x1ba51d	??1CDialog@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:dlgcore.obj
 0x1ba51d	??1CDialog@@UAE@XZ	NAFXCW	HIGH	reloc-R44
 0x1ba55b	?Create@CDialog@@QAEHPBDPAVCWnd@@@Z	NAFXCW	HIGH	anchored
 0x1ba5bd	?CreateIndirect@CDialog@@IAEHPAXPAVCWnd@@PAUHINSTANCE__@@@Z	NAFXCW	HIGH	anchored
@@ -1234,7 +1239,7 @@ rva	name	lib	confidence	source
 0x1bacc3	?OnOK@CDialog@@MAEXXZ	NAFXCW	HIGH	anchored
 0x1bacdc	?OnCancel@CDialog@@MAEXXZ	NAFXCW	HIGH	vtable-slot-oracle
 0x1bace4	?CheckAutoCenter@CDialog@@UAEHXZ	NAFXCW	HIGH	anchored
-0x1bad60	?OnCtlColor@CDialog@@IAEPAUHBRUSH__@@PAVCDC@@PAVCWnd@@I@Z	NAFXCW	AMBIG	anchored
+0x1bad60	?OnCtlColor@CDialog@@IAEPAUHBRUSH__@@PAVCDC@@PAVCWnd@@I@Z	NAFXCW	HIGH	member-pair: nafxcw:dlgcore.obj
 0x1bad74	?OnCommandHelp@CDialog@@IAEJIJ@Z	NAFXCW	HIGH	anchored
 0x1badae	?OnHelpHitTest@CDialog@@IAEJIJ@Z	NAFXCW	HIGH	anchored
 0x1bade1	Thunk_1bade1	MSVC-THUNK	HIGH	asm-carveout
@@ -1250,7 +1255,7 @@ rva	name	lib	confidence	source
 0x1baea8	crt_E_static_dtor_1baea8	LIBCMT	HIGH	manual-crt-reclass
 0x1baeb4	_$E378	NAFXCW	HIGH	anchored
 0x1baecf	??0CWnd@@QAE@XZ	NAFXCW	HIGH	anchored
-0x1baef9	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
+0x1baef9	??_GCWnd@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:wincore.obj
 0x1baf15	??0CWnd@@AAE@PAUHWND__@@@Z	NAFXCW	HIGH	anchored
 0x1baf49	?ModifyStyle@CWnd@@SGHPAUHWND__@@KKI@Z	NAFXCW	HIGH	offstart-ghidra-missed
 0x1baf63	?_AfxModifyStyle@@YGHPAUHWND__@@HKKI@Z	NAFXCW	HIGH	anchored
@@ -1262,15 +1267,15 @@ rva	name	lib	confidence	source
 0x1bb0e1	?_AfxPostInitDialog@@YGXPAVCWnd@@ABUtagRECT@@K@Z	NAFXCW	HIGH	anchored
 0x1bb15a	?GetCurrentMessage@CWnd@@KGPBUtagMSG@@XZ	NAFXCW	HIGH	anchored
 0x1bb18f	?Default@CWnd@@IAEJXZ	NAFXCW	HIGH	anchored
-0x1bb1b6	?DeleteTempMap@CWnd@@SGXXZ	NAFXCW	AMBIG	anchored
+0x1bb1b6	?DeleteTempMap@CWnd@@SGXXZ	NAFXCW	HIGH	member-pair: nafxcw:wincore.obj
 0x1bb1ca	?afxMapHWND@@YAPAVCHandleMap@@H@Z	NAFXCW	HIGH	anchored
 0x1bb23a	?FromHandle@CWnd@@SGPAV1@PAUHWND__@@@Z	NAFXCW	HIGH	anchored
-0x1bb262	?FromHandlePermanent@CWnd@@SGPAV1@PAUHWND__@@@Z	NAFXCW	AMBIG	anchored
+0x1bb262	?FromHandlePermanent@CWnd@@SGPAV1@PAUHWND__@@@Z	NAFXCW	HIGH	member-pair: nafxcw:wincore.obj
 0x1bb27e	?Attach@CWnd@@QAEHPAUHWND__@@@Z	NAFXCW	HIGH	anchored
 0x1bb2b7	?Detach@CWnd@@QAEPAUHWND__@@XZ	NAFXCW	HIGH	anchored
 0x1bb2e5	?PreSubclassWindow@CWnd@@UAEXXZ	NAFXCW	HIGH	vtable-slot-oracle
 0x1bb2e6	?AfxWndProc@@YGJPAUHWND__@@IIJ@Z	NAFXCW	HIGH	anchored
-0x1bb315	crt_static_ptr_1bb315	LIBCMT	HIGH	manual-crt-reclass
+0x1bb315	?AfxGetAfxWndProc@@YGP6GJPAUHWND__@@IIJ@ZXZ	NAFXCW	HIGH	member-pair: nafxcw:wincore.obj
 0x1bb31b	?_AfxActivationWndProc@@YGJPAUHWND__@@IIJ@Z	NAFXCW	MED	manual-unmatched-library-audit
 0x1bb42c	Funclet_1bb42c	MSVC-EH	HIGH	asm-carveout
 0x1bb468	?_AfxHandleActivate@@YGXPAVCWnd@@I0@Z	NAFXCW	HIGH	anchored
@@ -1299,8 +1304,8 @@ rva	name	lib	confidence	source
 0x1bbde7	?OnDrawItem@CWnd@@IAEXHPAUtagDRAWITEMSTRUCT@@@Z	NAFXCW	HIGH	anchored
 0x1bbe24	?OnCompareItem@CWnd@@IAEHHPAUtagCOMPAREITEMSTRUCT@@@Z	NAFXCW	HIGH	anchored
 0x1bbe4e	?OnDeleteItem@CWnd@@IAEXHPAUtagDELETEITEMSTRUCT@@@Z	NAFXCW	HIGH	anchored
-0x1bbe6e	?OnCharToItem@CWnd@@IAEHIPAVCListBox@@I@Z	NAFXCW	AMBIG	anchored
-0x1bbe99	?OnCharToItem@CWnd@@IAEHIPAVCListBox@@I@Z	NAFXCW	AMBIG	anchored
+0x1bbe6e	?OnCharToItem@CWnd@@IAEHIPAVCListBox@@I@Z	NAFXCW	HIGH	member-pair: nafxcw:wincore.obj
+0x1bbe99	?OnVKeyToItem@CWnd@@IAEHIPAVCListBox@@I@Z	NAFXCW	HIGH	member-pair: nafxcw:wincore.obj
 0x1bbec4	?TrackPopupMenu@CMenu@@QAEHIHHPAVCWnd@@PBUtagRECT@@@Z	NAFXCW	HIGH	anchored
 0x1bbf18	?OnMeasureItem@CWnd@@IAEXHPAUtagMEASUREITEMSTRUCT@@@Z	NAFXCW	HIGH	anchored
 0x1bbf91	?FindPopupMenuFromID@@YAPAVCMenu@@PAV1@I@Z	NAFXCW	HIGH	anchored
@@ -1328,10 +1333,10 @@ rva	name	lib	confidence	source
 0x1bcc3d	?GetDescendantWindow@CWnd@@SGPAV1@PAUHWND__@@HH@Z	NAFXCW	HIGH	anchored
 0x1bccb6	?SendMessageToDescendants@CWnd@@SGXPAUHWND__@@IIJHH@Z	NAFXCW	HIGH	anchored
 0x1bcd33	?GetScrollBarCtrl@CWnd@@UBEPAVCScrollBar@@H@Z	NAFXCW	HIGH	vtable-slot-oracle
-0x1bcd38	?SetScrollPos@CWnd@@QAEHHHH@Z	NAFXCW	AMBIG	anchored
+0x1bcd38	?SetScrollPos@CWnd@@QAEHHHH@Z	NAFXCW	HIGH	member-pair: nafxcw:wincore.obj
 0x1bcd68	?GetScrollPos@CWnd@@QBEHH@Z	NAFXCW	HIGH	anchored
 0x1bcd90	?SetScrollRange@CWnd@@QAEXHHHH@Z	NAFXCW	HIGH	anchored
-0x1bcdc3	?SetScrollPos@CWnd@@QAEHHHH@Z	NAFXCW	AMBIG	anchored
+0x1bcdc3	?GetScrollRange@CWnd@@QBEXHPAH0@Z	NAFXCW	HIGH	member-pair: nafxcw:wincore.obj
 0x1bcdf3	?EnableScrollBarCtrl@CWnd@@QAEXHH@Z	NAFXCW	HIGH	anchored
 0x1bce36	?SetScrollInfo@CWnd@@QAEHHPAUtagSCROLLINFO@@H@Z	NAFXCW	HIGH	anchored
 0x1bce83	?GetScrollInfo@CWnd@@QAEHHPAUtagSCROLLINFO@@I@Z	NAFXCW	HIGH	anchored
@@ -1355,8 +1360,8 @@ rva	name	lib	confidence	source
 0x1bd6bc	?OnHelpInfo@CWnd@@IAEHPAUtagHELPINFO@@@Z	NAFXCW	HIGH	anchored
 0x1bd720	?OnDisplayChange@CWnd@@IAEJIJ@Z	NAFXCW	HIGH	anchored
 0x1bd76d	?OnDragList@CWnd@@IAEJIJ@Z	NAFXCW	HIGH	anchored
-0x1bd797	?OnHScroll@CWnd@@IAEXIIPAVCScrollBar@@@Z	NAFXCW	AMBIG	anchored
-0x1bd7b8	?OnHScroll@CWnd@@IAEXIIPAVCScrollBar@@@Z	NAFXCW	AMBIG	anchored
+0x1bd797	?OnHScroll@CWnd@@IAEXIIPAVCScrollBar@@@Z	NAFXCW	HIGH	member-pair: nafxcw:wincore.obj
+0x1bd7b8	?OnVScroll@CWnd@@IAEXIIPAVCScrollBar@@@Z	NAFXCW	HIGH	member-pair: nafxcw:wincore.obj
 0x1bd7d9	?OnEnterIdle@CWnd@@IAEXIPAV1@@Z	NAFXCW	HIGH	anchored
 0x1bd823	?OnCtlColor@CWnd@@IAEPAUHBRUSH__@@PAVCDC@@PAV1@I@Z	NAFXCW	HIGH	anchored
 0x1bd84a	?OnGrayCtlColor@CWnd@@QAEPAUHBRUSH__@@PAVCDC@@PAV1@I@Z	NAFXCW	HIGH	anchored
@@ -1421,7 +1426,7 @@ rva	name	lib	confidence	source
 0x1be7af	?AttachControlSite@CWnd@@IAEXPAVCHandleMap@@@Z	NAFXCW	HIGH	anchored
 0x1be7df	?AttachControlSite@CWnd@@QAEXPAV1@@Z	NAFXCW	HIGH	anchored
 0x1be824	??0CCmdTarget@@QAE@XZ	NAFXCW	HIGH	anchored
-0x1be844	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
+0x1be844	??_GCCmdTarget@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:cmdtarg.obj
 0x1be860	??1CCmdTarget@@UAE@XZ	NAFXCW	HIGH	anchored
 0x1be89b	?OnCmdMsg@CCmdTarget@@UAEHIHPAXPAUAFX_CMDHANDLERINFO@@@Z	NAFXCW	HIGH	anchored
 0x1be9b3	?DispatchCmdMsg@@YAHPAVCCmdTarget@@IHP81@AEXXZPAXIPAUAFX_CMDHANDLERINFO@@@Z	NAFXCW	HIGH	anchored
@@ -1461,7 +1466,7 @@ rva	name	lib	confidence	source
 0x1befbe	?IsDerivedFrom@CRuntimeClass@@QBEHPBU1@@Z	NAFXCW	HIGH	anchored
 0x1befd7	??0CFile@@QAE@XZ	NAFXCW	HIGH	anchored
 0x1befd7	??0CFile@@QAE@XZ	NAFXCW	HIGH	reloc-R23
-0x1bf017	??_GCFile@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
+0x1bf017	??_GCFile@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:filecore.obj
 0x1bf033	??0CFile@@QAE@H@Z	NAFXCW	HIGH	anchored
 0x1bf077	??0CFile@@QAE@PBDI@Z	NAFXCW	HIGH	anchored
 0x1bf121	??1CFile@@UAE@XZ	NAFXCW	HIGH	anchored
@@ -1478,8 +1483,8 @@ rva	name	lib	confidence	source
 0x1bf426	?Close@CFile@@UAEXXZ	NAFXCW	HIGH	anchored
 0x1bf426	?Close@CFile@@UAEXXZ	NAFXCW	HIGH	reloc-R40
 0x1bf467	?Abort@CFile@@UAEXXZ	NAFXCW	HIGH	anchored
-0x1bf487	?LockRange@CFile@@UAEXKK@Z	NAFXCW	AMBIG	anchored
-0x1bf4b0	?LockRange@CFile@@UAEXKK@Z	NAFXCW	AMBIG	anchored
+0x1bf487	?LockRange@CFile@@UAEXKK@Z	NAFXCW	HIGH	member-pair: nafxcw:filecore.obj
+0x1bf4b0	?UnlockRange@CFile@@UAEXKK@Z	NAFXCW	HIGH	member-pair: nafxcw:filecore.obj
 0x1bf4d9	?SetLength@CFile@@UAEXK@Z	NAFXCW	HIGH	anchored
 0x1bf505	?GetLength@CFile@@UBEKXZ	NAFXCW	HIGH	anchored
 0x1bf505	?GetLength@CFile@@UBEKXZ	NAFXCW	HIGH	reloc-R23
@@ -1534,7 +1539,7 @@ rva	name	lib	confidence	source
 0x1c097e	?SetTemplate@CDialogTemplate@@IAEHPBUDLGTEMPLATE@@I@Z	NAFXCW	HIGH	anchored
 0x1c09de	??1CDialogTemplate@@QAE@XZ	NAFXCW	HIGH	derecon-waveO
 0x1c09ec	?Load@CDialogTemplate@@QAEHPBD@Z	NAFXCW	HIGH	anchored
-0x1c0a41	ComDetach_1c0a41	GAME-ASM	HIGH	asm-carveout
+0x1c0a41	?Detach@CDialogTemplate@@QAEPAXXZ	NAFXCW	HIGH	member-pair: nafxcw:dlgtempl.obj
 0x1c0a47	?HasFont@CDialogTemplate@@QBEHXZ	NAFXCW	HIGH	anchored
 0x1c0a72	?GetFontSizeField@CDialogTemplate@@KAPAEPBUDLGTEMPLATE@@@Z	NAFXCW	HIGH	anchored
 0x1c0ac8	?GetTemplateSize@CDialogTemplate@@KAIPBUDLGTEMPLATE@@@Z	NAFXCW	HIGH	anchored
@@ -1554,15 +1559,15 @@ rva	name	lib	confidence	source
 0x1c11d6	?DeleteTemp@CHandleMap@@QAEXXZ	NAFXCW	HIGH	anchored
 0x1c1237	?UpdateSysColors@AUX_DATA@@QAEXXZ	NAFXCW	HIGH	anchored
 0x1c127b	?UpdateSysMetrics@AUX_DATA@@QAEXXZ	NAFXCW	HIGH	anchored
-0x1c12d3	?DeleteTempMap@CWnd@@SGXXZ	NAFXCW	AMBIG	anchored
+0x1c12d3	?DeleteTempMap@CMenu@@SGXXZ	NAFXCW	HIGH	member-pair: nafxcw:winmenu.obj
 0x1c12e7	?afxMapHMENU@@YAPAVCHandleMap@@H@Z	NAFXCW	HIGH	anchored
-0x1c1357	?FromHandle@CImageList@@SGPAV1@PAU_IMAGELIST@@@Z	NAFXCW	AMBIG	anchored
-0x1c136d	?FromHandlePermanent@CWnd@@SGPAV1@PAUHWND__@@@Z	NAFXCW	AMBIG	anchored
-0x1c1389	?Attach@CImageList@@QAEHPAU_IMAGELIST@@@Z	NAFXCW	AMBIG	offstart-ghidra-missed
-0x1c13b6	?Detach@CImageList@@QAEPAU_IMAGELIST@@XZ	NAFXCW	AMBIG	anchored
-0x1c13e0	?DeleteImageList@CImageList@@QAEHXZ	NAFXCW	AMBIG	anchored
-0x1c13fc	?GetFileName@CFile@@UBE?AVCString@@XZ	NAFXCW	AMBIG	anchored
-0x1c147e	?GetFileName@CFile@@UBE?AVCString@@XZ	NAFXCW	AMBIG	anchored
+0x1c1357	?FromHandle@CMenu@@SGPAV1@PAUHMENU__@@@Z	NAFXCW	HIGH	member-pair: nafxcw:winmenu.obj (calls afxMapHMENU)
+0x1c136d	?FromHandlePermanent@CMenu@@SGPAV1@PAUHMENU__@@@Z	NAFXCW	HIGH	member-pair: nafxcw:winmenu.obj
+0x1c1389	?Attach@CMenu@@QAEHPAUHMENU__@@@Z	NAFXCW	HIGH	member-pair: nafxcw:winmenu.obj
+0x1c13b6	?Detach@CMenu@@QAEPAUHMENU__@@XZ	NAFXCW	HIGH	member-pair: nafxcw:winmenu.obj
+0x1c13e0	?DestroyMenu@CMenu@@QAEHXZ	NAFXCW	HIGH	member-pair: nafxcw:winmenu.obj
+0x1c13fc	?GetFileName@CFile@@UBE?AVCString@@XZ	NAFXCW	HIGH	member-pair: nafxcw:filest.obj
+0x1c147e	?GetFileTitle@CFile@@UBE?AVCString@@XZ	NAFXCW	HIGH	member-pair: nafxcw:filest.obj
 0x1c1500	?GetFilePath@CFile@@UBE?AVCString@@XZ	NAFXCW	HIGH	anchored
 0x1c152f	?GetStatus@CFile@@QBEHAAUCFileStatus@@@Z	NAFXCW	HIGH	anchored
 0x1c1609	?GetStatus@CFile@@SGHPBDAAUCFileStatus@@@Z	NAFXCW	HIGH	anchored
@@ -1576,7 +1581,7 @@ rva	name	lib	confidence	source
 0x1c1a1d	?ErrnoToException@CFileException@@SGHH@Z	NAFXCW	HIGH	offstart-ghidra-missed
 0x1c1a71	?OsErrorToException@CFileException@@SGHJ@Z	NAFXCW	HIGH	anchored
 0x1c1ca6	??0CRecentFileList@@QAE@IPBD0HH@Z	NAFXCW	HIGH	offstart-ghidra-missed
-0x1c1d62	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
+0x1c1d62	??_GCRecentFileList@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:filelist.obj
 0x1c1d7e	??_ECString@@QAEPAXI@Z	NAFXCW	HIGH	anchored
 0x1c1dba	??1CRecentFileList@@UAE@XZ	NAFXCW	HIGH	anchored
 0x1c1e17	?Add@CRecentFileList@@UAEXPBD@Z	NAFXCW	HIGH	anchored
@@ -1587,8 +1592,8 @@ rva	name	lib	confidence	source
 0x1c228f	?ReadList@CRecentFileList@@UAEXXZ	NAFXCW	HIGH	anchored
 0x1c232b	?AbbreviateName@@YAXPADHH@Z	NAFXCW	HIGH	anchored
 0x1c563b	??0CDC@@QAE@XZ	NAFXCW	HIGH	anchored
-0x1c564f	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x1c566b	?DeleteTempMap@CWnd@@SGXXZ	NAFXCW	AMBIG	anchored
+0x1c564f	??_GCDC@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c566b	?DeleteTempMap@CDC@@SGXXZ	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
 0x1c567f	?afxMapHDC@@YAPAVCHandleMap@@H@Z	NAFXCW	HIGH	anchored
 0x1c56ef	?FromHandle@CDC@@SGPAV1@PAUHDC__@@@Z	NAFXCW	HIGH	anchored
 0x1c5705	?Attach@CDC@@QAEHPAUHDC__@@@Z	NAFXCW	HIGH	anchored
@@ -1600,66 +1605,66 @@ rva	name	lib	confidence	source
 0x1c5819	?SaveDC@CDC@@UAEHXZ	NAFXCW	HIGH	anchored
 0x1c5850	?RestoreDC@CDC@@UAEHH@Z	NAFXCW	HIGH	anchored
 0x1c58a5	?SelectStockObject@CDC@@UAEPAVCGdiObject@@H@Z	NAFXCW	HIGH	anchored
-0x1c58ea	?SelectObject@CDC@@QAEPAVCPen@@PAV2@@Z	NAFXCW	AMBIG	anchored
-0x1c593d	?SelectObject@CDC@@QAEPAVCPen@@PAV2@@Z	NAFXCW	AMBIG	anchored
-0x1c5990	?SelectObject@CDC@@QAEPAVCPen@@PAV2@@Z	NAFXCW	AMBIG	anchored
-0x1c59e3	?SelectObject@CDC@@QAEHPAVCRgn@@@Z	NAFXCW	AMBIG	anchored
+0x1c58ea	?SelectObject@CDC@@QAEPAVCPen@@PAV2@@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c593d	?SelectObject@CDC@@QAEPAVCBrush@@PAV2@@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c5990	?SelectObject@CDC@@UAEPAVCFont@@PAV2@@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c59e3	?SelectObject@CDC@@QAEHPAVCRgn@@@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
 0x1c5a31	?SelectPalette@CDC@@QAEPAVCPalette@@PAV2@H@Z	NAFXCW	HIGH	offstart-ghidra-missed
-0x1c5a53	?SetBkColor@CDC@@UAEKK@Z	NAFXCW	AMBIG	anchored
-0x1c5a8b	?SetBkColor@CDC@@UAEKK@Z	NAFXCW	AMBIG	anchored
-0x1c5ac3	?SetBkColor@CDC@@UAEKK@Z	NAFXCW	AMBIG	anchored
-0x1c5afb	?SetBkColor@CDC@@UAEKK@Z	NAFXCW	AMBIG	anchored
-0x1c5b33	?SetBkColor@CDC@@UAEKK@Z	NAFXCW	AMBIG	anchored
-0x1c5b6b	?SetBkColor@CDC@@UAEKK@Z	NAFXCW	AMBIG	anchored
-0x1c5ba3	?SetBkColor@CDC@@UAEKK@Z	NAFXCW	AMBIG	anchored
-0x1c5bdb	?SetViewportOrg@CDC@@UAE?AVCPoint@@HH@Z	NAFXCW	AMBIG	anchored
-0x1c5c27	?SetViewportOrg@CDC@@UAE?AVCPoint@@HH@Z	NAFXCW	AMBIG	anchored
-0x1c5c73	?SetViewportOrg@CDC@@UAE?AVCPoint@@HH@Z	NAFXCW	AMBIG	anchored
-0x1c5cbf	?ScaleViewportExt@CDC@@UAE?AVCSize@@HHHH@Z	NAFXCW	AMBIG	anchored
-0x1c5d17	?SetViewportOrg@CDC@@UAE?AVCPoint@@HH@Z	NAFXCW	AMBIG	anchored
-0x1c5d63	?SetViewportOrg@CDC@@UAE?AVCPoint@@HH@Z	NAFXCW	AMBIG	anchored
-0x1c5daf	?SetViewportOrg@CDC@@UAE?AVCPoint@@HH@Z	NAFXCW	AMBIG	anchored
-0x1c5dfb	?ScaleViewportExt@CDC@@UAE?AVCSize@@HHHH@Z	NAFXCW	AMBIG	anchored
-0x1c5e53	?RectVisible@CDC@@UBEHPBUtagRECT@@@Z	NAFXCW	AMBIG	anchored
-0x1c5e63	?SelectObject@CDC@@QAEHPAVCRgn@@@Z	NAFXCW	AMBIG	anchored
-0x1c5eb1	?ExcludeClipRect@CDC@@QAEHHHHH@Z	NAFXCW	AMBIG	anchored
-0x1c5efb	?ExcludeClipRect@CDC@@QAEHPBUtagRECT@@@Z	NAFXCW	AMBIG	anchored
-0x1c5f47	?ExcludeClipRect@CDC@@QAEHHHHH@Z	NAFXCW	AMBIG	anchored
-0x1c5f91	?ExcludeClipRect@CDC@@QAEHPBUtagRECT@@@Z	NAFXCW	AMBIG	anchored
-0x1c5fdd	?OffsetClipRgn@CDC@@QAEHHH@Z	NAFXCW	AMBIG	anchored
-0x1c601b	?OffsetClipRgn@CDC@@QAEHHH@Z	NAFXCW	AMBIG	anchored
+0x1c5a53	?SetBkColor@CDC@@UAEKK@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c5a8b	?SetBkMode@CDC@@QAEHH@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c5ac3	?SetPolyFillMode@CDC@@QAEHH@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c5afb	?SetROP2@CDC@@QAEHH@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c5b33	?SetStretchBltMode@CDC@@QAEHH@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c5b6b	?SetTextColor@CDC@@UAEKK@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c5ba3	?SetMapMode@CDC@@UAEHH@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c5bdb	?SetViewportOrg@CDC@@UAE?AVCPoint@@HH@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c5c27	?OffsetViewportOrg@CDC@@UAE?AVCPoint@@HH@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c5c73	?SetViewportExt@CDC@@UAE?AVCSize@@HH@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c5cbf	?ScaleViewportExt@CDC@@UAE?AVCSize@@HHHH@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c5d17	?SetWindowOrg@CDC@@QAE?AVCPoint@@HH@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c5d63	?OffsetWindowOrg@CDC@@QAE?AVCPoint@@HH@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c5daf	?SetWindowExt@CDC@@UAE?AVCSize@@HH@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c5dfb	?ScaleWindowExt@CDC@@UAE?AVCSize@@HHHH@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c5e53	?GetClipBox@CDC@@UBEHPAUtagRECT@@@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c5e63	?SelectClipRgn@CDC@@QAEHPAVCRgn@@@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c5eb1	?ExcludeClipRect@CDC@@QAEHHHHH@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c5efb	?ExcludeClipRect@CDC@@QAEHPBUtagRECT@@@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c5f47	?IntersectClipRect@CDC@@QAEHHHHH@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c5f91	?IntersectClipRect@CDC@@QAEHPBUtagRECT@@@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c5fdd	?OffsetClipRgn@CDC@@QAEHHH@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c601b	?OffsetClipRgn@CDC@@QAEHUtagSIZE@@@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
 0x1c6059	?MoveTo@CDC@@QAE?AVCPoint@@HH@Z	NAFXCW	HIGH	anchored
 0x1c60a5	?LineTo@CDC@@QAEHHH@Z	NAFXCW	HIGH	anchored
 0x1c60da	?SetTextAlign@CDC@@QAEII@Z	NAFXCW	HIGH	anchored
-0x1c610e	?OffsetClipRgn@CDC@@QAEHHH@Z	NAFXCW	AMBIG	anchored
-0x1c614c	?SetBkColor@CDC@@UAEKK@Z	NAFXCW	AMBIG	anchored
-0x1c6184	?SetBkColor@CDC@@UAEKK@Z	NAFXCW	AMBIG	anchored
+0x1c610e	?SetTextJustification@CDC@@QAEHHH@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c614c	?SetTextCharacterExtra@CDC@@QAEHH@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c6184	?SetMapperFlags@CDC@@QAEKK@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
 0x1c61bc	?ArcTo@CDC@@QAEHHHHHHHHH@Z	NAFXCW	HIGH	anchored
-0x1c6214	?SetBkColor@CDC@@UAEKK@Z	NAFXCW	AMBIG	anchored
+0x1c6214	?SetArcDirection@CDC@@QAEHH@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
 0x1c624c	?PolyDraw@CDC@@QAEHPBUtagPOINT@@PBEH@Z	NAFXCW	HIGH	anchored
-0x1c6295	?PolylineTo@CDC@@QAEHPBUtagPOINT@@H@Z	NAFXCW	AMBIG	anchored
-0x1c62db	?SetBkColor@CDC@@UAEKK@Z	NAFXCW	AMBIG	anchored
-0x1c6313	?PolylineTo@CDC@@QAEHPBUtagPOINT@@H@Z	NAFXCW	AMBIG	anchored
+0x1c6295	?PolylineTo@CDC@@QAEHPBUtagPOINT@@H@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c62db	?SetColorAdjustment@CDC@@QAEHPBUtagCOLORADJUSTMENT@@@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c6313	?PolyBezierTo@CDC@@QAEHPBUtagPOINT@@H@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
 0x1c6359	?SelectClipPath@CDC@@QAEHH@Z	NAFXCW	HIGH	anchored
 0x1c63b7	?SelectClipRgn@CDC@@QAEHPAVCRgn@@H@Z	NAFXCW	HIGH	anchored
 0x1c640b	?AfxEnumMetaFileProc@@YGHPAUHDC__@@PAUtagHANDLETABLE@@PAUtagMETARECORD@@HJ@Z	NAFXCW	HIGH	anchored
 0x1c663f	?PlayMetaFile@CDC@@QAEHPAUHMETAFILE__@@@Z	NAFXCW	HIGH	anchored
 0x1c6678	?LPtoDP@CDC@@QBEXPAUtagSIZE@@@Z	NAFXCW	HIGH	anchored
 0x1c66e1	?DPtoLP@CDC@@QBEXPAUtagSIZE@@@Z	NAFXCW	HIGH	anchored
-0x1c674a	??0CClientDC@@QAE@PAVCWnd@@@Z	NAFXCW	AMBIG	anchored
-0x1c67a0	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x1c67bc	??1CClientDC@@UAE@XZ	NAFXCW	AMBIG	anchored
-0x1c67fe	??0CClientDC@@QAE@PAVCWnd@@@Z	NAFXCW	AMBIG	anchored
-0x1c6854	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x1c6870	??1CClientDC@@UAE@XZ	NAFXCW	AMBIG	anchored
+0x1c674a	??0CClientDC@@QAE@PAVCWnd@@@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c67a0	??_GCClientDC@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c67bc	??1CClientDC@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c67fe	??0CWindowDC@@QAE@PAVCWnd@@@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c6854	??_GCWindowDC@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c6870	??1CWindowDC@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
 0x1c68b2	??0CPaintDC@@QAE@PAVCWnd@@@Z	NAFXCW	HIGH	anchored
-0x1c6908	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
+0x1c6908	??_GCPaintDC@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
 0x1c6924	??1CPaintDC@@UAE@XZ	NAFXCW	HIGH	anchored
-0x1c696b	?DeleteTempMap@CWnd@@SGXXZ	NAFXCW	AMBIG	anchored
+0x1c696b	?DeleteTempMap@CGdiObject@@SGXXZ	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
 0x1c697f	?afxMapHGDIOBJ@@YAPAVCHandleMap@@H@Z	NAFXCW	HIGH	anchored
-0x1c69ef	?FromHandle@CGdiObject@@SGPAV1@PAX@Z	NAFXCW	AMBIG	anchored
-0x1c6a05	?Attach@CGdiObject@@QAEHPAX@Z	NAFXCW	AMBIG	anchored
-0x1c6a32	?Detach@CGdiObject@@QAEPAXXZ	NAFXCW	AMBIG	anchored
+0x1c69ef	?FromHandle@CGdiObject@@SGPAV1@PAX@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c6a05	?Attach@CGdiObject@@QAEHPAX@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c6a32	?Detach@CGdiObject@@QAEPAXXZ	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
 0x1c6a5c	?DeleteObject@CGdiObject@@QAEHXZ	NAFXCW	HIGH	anchored
 0x1c6a72	??0CPen@@QAE@HHK@Z	NAFXCW	HIGH	anchored
 0x1c6ac2	??0CPen@@QAE@HHPBUtagLOGBRUSH@@HPBK@Z	NAFXCW	HIGH	anchored
@@ -1667,8 +1672,8 @@ rva	name	lib	confidence	source
 0x1c6b62	??0CBrush@@QAE@HK@Z	NAFXCW	HIGH	anchored
 0x1c6baf	??0CBrush@@QAE@PAVCBitmap@@@Z	NAFXCW	HIGH	anchored
 0x1c6bfc	?CreateDIBPatternBrush@CBrush@@QAEHPAXI@Z	NAFXCW	HIGH	anchored
-0x1c6c2e	?AfxThrowMemoryException@@YGXXZ	NAFXCW	AMBIG	anchored
-0x1c6c49	?AfxThrowMemoryException@@YGXXZ	NAFXCW	AMBIG	anchored
+0x1c6c2e	?AfxThrowResourceException@@YGXXZ	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1c6c49	?AfxThrowUserException@@YGXXZ	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
 0x1c6c64	??6@YGAAVCArchive@@AAV0@ABVCString@@@Z	NAFXCW	HIGH	anchored
 0x1c6cde	??5@YGAAVCArchive@@AAV0@AAVCString@@@Z	NAFXCW	HIGH	anchored
 0x1c6d7b	?ReadStringLength@@YGIAAVCArchive@@@Z	NAFXCW	HIGH	anchored
@@ -1709,8 +1714,8 @@ rva	name	lib	confidence	source
 0x1c7c9a	?OnAppExit@CWinApp@@IAEXXZ	NAFXCW	HIGH	anchored
 0x1c7cb3	?_AfxGetMouseScrollLines@@YAIH@Z	NAFXCW	HIGH	anchored
 0x1c7e2a	??0CScrollView@@IAE@XZ	NAFXCW	HIGH	anchored
-0x1c7e51	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x1c7e6d	Dtor_1c7e6d	GAME-ASM	HIGH	asm-carveout
+0x1c7e51	??_GCScrollView@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:viewscrl.obj
+0x1c7e6d	??1CScrollView@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:viewscrl.obj
 0x1c7e78	?OnPrepareDC@CScrollView@@UAEXPAVCDC@@PAUCPrintInfo@@@Z	NAFXCW	HIGH	anchored
 0x1c7f51	?SetScaleToFitSize@CScrollView@@QAEXUtagSIZE@@@Z	NAFXCW	HIGH	anchored
 0x1c7fdc	?SetScrollSizes@CScrollView@@QAEXHUtagSIZE@@ABU2@1@Z	NAFXCW	HIGH	anchored
@@ -1737,7 +1742,7 @@ rva	name	lib	confidence	source
 0x1c8ce7	?GetErrorMessage@CArchiveException@@UAEHPADIPAI@Z	NAFXCW	HIGH	anchored
 0x1c8d87	?AfxThrowArchiveException@@YGXHPBD@Z	NAFXCW	HIGH	anchored
 0x1c8e08	??0CView@@IAE@XZ	NAFXCW	HIGH	anchored
-0x1c8e1e	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
+0x1c8e1e	??_GCView@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:viewcore.obj
 0x1c8e3a	??1CView@@UAE@XZ	NAFXCW	HIGH	anchored
 0x1c8e7a	?PreCreateWindow@CView@@MAEHAAUtagCREATESTRUCTA@@@Z	NAFXCW	HIGH	anchored
 0x1c8ecd	?OnCreate@CView@@IAEHPAUtagCREATESTRUCTA@@@Z	NAFXCW	HIGH	anchored
@@ -1761,10 +1766,10 @@ rva	name	lib	confidence	source
 0x1c92c5	?OnPrepareDC@CView@@UAEXPAVCDC@@PAUCPrintInfo@@@Z	NAFXCW	HIGH	anchored
 0x1c92f6	?OnEndPrintPreview@CView@@MAEXPAVCDC@@PAUCPrintInfo@@UtagPOINT@@PAVCPreviewView@@@Z	NAFXCW	HIGH	anchored
 0x1c93c7	??0CCtrlView@@QAE@PBDK@Z	NAFXCW	HIGH	offstart-ghidra-missed
-0x1c9418	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
+0x1c9418	??_GCCtrlView@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:viewcore.obj
 0x1c9434	?PreCreateWindow@CCtrlView@@MAEHAAUtagCREATESTRUCTA@@@Z	NAFXCW	HIGH	anchored
 0x1c948f	??0CDocument@@QAE@XZ	NAFXCW	HIGH	offstart-ghidra-missed
-0x1c94f3	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
+0x1c94f3	??_GCDocument@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:doccore.obj
 0x1c950f	??1CDocument@@UAE@XZ	NAFXCW	HIGH	anchored
 0x1c957b	?OnFinalRelease@CDocument@@UAEXXZ	NAFXCW	MEDIUM	anchored
 0x1c9583	?DisconnectViews@CDocument@@QAEXXZ	NAFXCW	HIGH	anchored
@@ -1785,7 +1790,7 @@ rva	name	lib	confidence	source
 0x1c9dcf	?Abort@CMirrorFile@@UAEXXZ	NAFXCW	HIGH	anchored
 0x1c9de8	?Close@CMirrorFile@@UAEXXZ	NAFXCW	HIGH	anchored
 0x1c9e42	?GetFile@CDocument@@UAEPAVCFile@@PBDIPAVCFileException@@@Z	NAFXCW	HIGH	anchored
-0x1c9eb8	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
+0x1c9eb8	??_GCMirrorFile@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:doccore.obj
 0x1c9ed4	??1CMirrorFile@@UAE@XZ	NAFXCW	HIGH	anchored
 0x1c9f05	?ReleaseFile@CDocument@@UAEXPAVCFile@@H@Z	NAFXCW	HIGH	anchored
 0x1c9f2e	?OnNewDocument@CDocument@@UAEHXZ	NAFXCW	HIGH	anchored
@@ -1798,7 +1803,7 @@ rva	name	lib	confidence	source
 0x1ca2d1	?OnCloseDocument@CDocument@@UAEXXZ	NAFXCW	HIGH	anchored
 0x1ca326	?AddView@CDocument@@QAEXPAVCView@@@Z	NAFXCW	HIGH	anchored
 0x1ca346	?RemoveView@CDocument@@QAEXPAVCView@@@Z	NAFXCW	HIGH	anchored
-0x1ca379	?GetNextView@CDocument@@UBEPAVCView@@AAPAU__POSITION@@@Z	NAFXCW	AMBIG	anchored
+0x1ca379	?GetNextView@CDocument@@UBEPAVCView@@AAPAU__POSITION@@@Z	NAFXCW	HIGH	member-pair: nafxcw:doccore.obj
 0x1ca38d	?UpdateAllViews@CDocument@@QAEXPAVCView@@JPAVCObject@@@Z	NAFXCW	HIGH	anchored
 0x1ca3ce	?SendInitialUpdate@CDocument@@QAEXXZ	NAFXCW	HIGH	anchored
 0x1ca3ff	?OnCmdMsg@CDocument@@UAEHIHPAXPAUAFX_CMDHANDLERINFO@@@Z	NAFXCW	HIGH	anchored
@@ -1824,7 +1829,7 @@ rva	name	lib	confidence	source
 0x1ccded	?AfxFormatString2@@YGXAAVCString@@IPBD1@Z	NAFXCW	HIGH	anchored
 0x1cce2e	?DoPromptFileName@CWinApp@@QAEHAAVCString@@IKHPAVCDocTemplate@@@Z	NAFXCW	HIGH	anchored
 0x1cce4f	??0CMemFile@@QAE@I@Z	NAFXCW	HIGH	anchored
-0x1cce7f	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
+0x1cce7f	??_GCMemFile@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:filemem.obj
 0x1cce9b	??0CMemFile@@QAE@PAEII@Z	NAFXCW	HIGH	anchored
 0x1cced7	?Attach@CMemFile@@QAEXPAEII@Z	NAFXCW	HIGH	anchored
 0x1ccf14	??1CMemFile@@UAE@XZ	NAFXCW	HIGH	anchored
@@ -1839,25 +1844,25 @@ rva	name	lib	confidence	source
 0x1cd0b4	?Seek@CMemFile@@UAEJJI@Z	NAFXCW	HIGH	anchored
 0x1cd0fb	?Close@CMemFile@@UAEXXZ	NAFXCW	HIGH	anchored
 0x1cd142	?GetBufferPtr@CMemFile@@UAEIIIPAPAX0@Z	NAFXCW	HIGH	anchored
-0x1ce475	?Create@CStatic@@QAEHPBDKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	AMBIG	anchored
-0x1ce497	??1CDialogBar@@UAE@XZ	NAFXCW	AMBIG	anchored
-0x1ce4cf	?Create@CStatic@@QAEHPBDKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	AMBIG	anchored
-0x1ce4f1	??1CDialogBar@@UAE@XZ	NAFXCW	AMBIG	anchored
+0x1ce475	?Create@CStatic@@QAEHPBDKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl1.obj
+0x1ce497	??1CStatic@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:winctrl1.obj
+0x1ce4cf	?Create@CButton@@QAEHPBDKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl1.obj
+0x1ce4f1	??1CButton@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:winctrl1.obj
 0x1ce529	?GetCheckedRadioButton@CWnd@@QAEHHH@Z	NAFXCW	HIGH	anchored
-0x1ce554	?OnChildNotify@CButton@@MAEHIIJPAJ@Z	NAFXCW	AMBIG	anchored
-0x1ce582	?Create@CListBox@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	AMBIG	offstart-ghidra-missed
-0x1ce5a3	??1CDialogBar@@UAE@XZ	NAFXCW	AMBIG	anchored
+0x1ce554	?OnChildNotify@CButton@@MAEHIIJPAJ@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl1.obj
+0x1ce582	?Create@CListBox@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl1.obj
+0x1ce5a3	??1CListBox@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:winctrl1.obj
 0x1ce5f9	?OnChildNotify@CListBox@@MAEHIIJPAJ@Z	NAFXCW	HIGH	anchored
 0x1ce692	?GetText@CListBox@@QBEXHAAVCString@@@Z	NAFXCW	HIGH	anchored
 0x1ce6d5	?ItemFromPoint@CListBox@@QBEIVCPoint@@AAH@Z	NAFXCW	HIGH	offstart-ghidra-missed
-0x1ce70d	?Create@CListBox@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	AMBIG	offstart-ghidra-missed
-0x1ce72e	??1CDialogBar@@UAE@XZ	NAFXCW	AMBIG	anchored
+0x1ce70d	?Create@CComboBox@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl1.obj
+0x1ce72e	??1CComboBox@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:winctrl1.obj
 0x1ce774	?OnChildNotify@CComboBox@@MAEHIIJPAJ@Z	NAFXCW	HIGH	anchored
 0x1ce7db	?GetLBText@CComboBox@@QBEXHAAVCString@@@Z	NAFXCW	HIGH	anchored
-0x1ce81e	?Create@CListBox@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	AMBIG	offstart-ghidra-missed
-0x1ce83f	??1CDialogBar@@UAE@XZ	NAFXCW	AMBIG	anchored
-0x1ce877	?Create@CListBox@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	AMBIG	offstart-ghidra-missed
-0x1ce898	??1CDialogBar@@UAE@XZ	NAFXCW	AMBIG	anchored
+0x1ce81e	?Create@CEdit@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl1.obj
+0x1ce83f	??1CEdit@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:winctrl1.obj
+0x1ce877	?Create@CScrollBar@@QAEHKABUtagRECT@@PAVCWnd@@I@Z	NAFXCW	HIGH	member-pair: nafxcw:winctrl1.obj
+0x1ce898	??1CScrollBar@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:winctrl1.obj
 0x1ce8d0	?AfxOleOnReleaseAllObjects@@YGXXZ	NAFXCW	HIGH	offstart-ghidra-missed
 0x1ce917	?AfxOleCanExitApp@@YGHXZ	NAFXCW	HIGH	anchored
 0x1ce950	?AfxOleSetUserCtrl@@YGXH@Z	NAFXCW	MEDIUM	anchored
@@ -1865,8 +1870,8 @@ rva	name	lib	confidence	source
 0x1ce973	ComAtexit_5ce97f	MSVC-THUNK	HIGH	asm-carveout
 0x1ce98a	?DPtoHIMETRIC@CDC@@QBEXPAUtagSIZE@@@Z	NAFXCW	HIGH	anchored
 0x1cea1c	?HIMETRICtoDP@CDC@@QBEXPAUtagSIZE@@@Z	NAFXCW	HIGH	anchored
-0x1ceaae	?LPtoHIMETRIC@CDC@@QBEXPAUtagSIZE@@@Z	NAFXCW	AMBIG	anchored
-0x1ceac9	?LPtoHIMETRIC@CDC@@QBEXPAUtagSIZE@@@Z	NAFXCW	AMBIG	anchored
+0x1ceaae	?LPtoHIMETRIC@CDC@@QBEXPAUtagSIZE@@@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdix.obj
+0x1ceac9	?HIMETRICtoLP@CDC@@QBEXPAUtagSIZE@@@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdix.obj
 0x1ceae4	?GetHalftoneBrush@CDC@@SGPAVCBrush@@XZ	NAFXCW	HIGH	anchored
 0x1ceb57	?DrawDragRect@CDC@@QAEXPBUtagRECT@@UtagSIZE@@01PAVCBrush@@2@Z	NAFXCW	HIGH	anchored
 0x1cee6c	?FillSolidRect@CDC@@QAEXPBUtagRECT@@K@Z	NAFXCW	HIGH	anchored
@@ -1881,13 +1886,13 @@ rva	name	lib	confidence	source
 0x1cf0b4	?DeflateRect@CRect@@QAEXPBUtagRECT@@@Z	NAFXCW	HIGH	offstart-ghidra-missed
 0x1cf0d1	?DeflateRect@CRect@@QAEXHHHH@Z	NAFXCW	HIGH	offstart-ghidra-missed
 0x1cf0ef	?MulDiv@CRect@@QBE?AV1@HH@Z	NAFXCW	HIGH	anchored
-0x1cf153	_$E350	NAFXCW	AMBIG	anchored
+0x1cf153	_$E350	NAFXCW	HIGH	member-pair: nafxcw:winfrm.obj
 0x1cf176	_$E353	NAFXCW	HIGH	anchored
 0x1cf1d1	??0CFrameWnd@@QAE@XZ	NAFXCW	HIGH	anchored
-0x1cf297	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
+0x1cf297	??_GCFrameWnd@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:winfrm.obj
 0x1cf2b3	??1CFrameWnd@@UAE@XZ	NAFXCW	HIGH	anchored
-0x1cf31a	?AddFrameWnd@CFrameWnd@@IAEXXZ	NAFXCW	AMBIG	anchored
-0x1cf33e	?AddFrameWnd@CFrameWnd@@IAEXXZ	NAFXCW	AMBIG	anchored
+0x1cf31a	?AddFrameWnd@CFrameWnd@@IAEXXZ	NAFXCW	HIGH	member-pair: nafxcw:winfrm.obj
+0x1cf33e	?RemoveFrameWnd@CFrameWnd@@IAEXXZ	NAFXCW	HIGH	member-pair: nafxcw:winfrm.obj
 0x1cf362	?LoadAccelTable@CFrameWnd@@QAEHPBD@Z	NAFXCW	HIGH	anchored
 0x1cf388	?GetDefaultAccelerator@CFrameWnd@@UAEPAUHACCEL__@@XZ	NAFXCW	HIGH	anchored
 0x1cf3ac	?PreTranslateMessage@CFrameWnd@@UAEHPAUtagMSG@@@Z	NAFXCW	HIGH	anchored
@@ -1973,57 +1978,60 @@ rva	name	lib	confidence	source
 0x1d2fab	?GetRuntimeClass@CDialog@@UBEPAUCRuntimeClass@@XZ	NAFXCW	HIGH	vtable-slot-oracle
 0x1d2fb1	?CreateObject@CWnd@@SGPAVCObject@@XZ	NAFXCW	HIGH	anchored
 0x1d2fe9	?CreateObject@?$CThreadLocal@V_AFX_THREAD_STATE@@@@SGPAVCNoTrackObject@@XZ	NAFXCW	HIGH	anchored
-0x1d301d	?CreateObject@?$CProcessLocal@V_AFX_WIN_STATE@@@@SGPAVCNoTrackObject@@XZ	NAFXCW	AMBIG	anchored
+0x1d301d	?CreateObject@?$CProcessLocal@V_AFX_WIN_STATE@@@@SGPAVCNoTrackObject@@XZ	NAFXCW	HIGH	member-pair: nafxcw:wincore.obj
 0x1d304e	?CreateObject@?$CProcessLocal@V_AFX_CTL3D_STATE@@@@SGPAVCNoTrackObject@@XZ	NAFXCW	HIGH	anchored
 0x1d3063	??_G_AFX_CTL3D_STATE@@UAEPAXI@Z	NAFXCW	HIGH	vtable-slot
 0x1d307e	?_AfxLoadDotBitmap@@YGXXZ	NAFXCW	HIGH	anchored
+0x1d315c	?GetRuntimeClass@CCmdTarget@@UBEPAUCRuntimeClass@@XZ	NAFXCW	HIGH	vtable-slot-oracle: ??_7CCmdTarget@@6B@ slot 0; member-bytes: nafxcw:cmdtarg.obj
+0x1d3162	?GetRuntimeClass@CResourceException@@UBEPAUCRuntimeClass@@XZ	NAFXCW	HIGH	vtable-slot-oracle: ??_7CResourceException@@6B@ slot 0; member-bytes: nafxcw:wingdi.obj
+0x1d3168	_$E353	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj (call $E351; jmp $E352)
 0x1d3172	_$E350	NAFXCW	AMBIG	anchored
 0x1d3184	Unmatched_1d3184	MSVC-EH	HIGH	asm-carveout
 0x1d31aa	_$E355	NAFXCW	AMBIG	anchored
 0x1d31bc	ComAtexit_5d31c8	MSVC-THUNK	HIGH	asm-carveout
 0x1d31d2	?CreateObject@CDC@@SGPAVCObject@@XZ	NAFXCW	HIGH	anchored
-0x1d321c	?CreateObject@CGdiObject@@SGPAVCObject@@XZ	NAFXCW	AMBIG	anchored
+0x1d321c	?CreateObject@CGdiObject@@SGPAVCObject@@XZ	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
 0x1d3236	?GetRuntimeClass@CGdiObject@@UBEPAUCRuntimeClass@@XZ	NAFXCW	HIGH	vtable-slot-oracle
 0x1d3242	?GetRuntimeClass@CBrush@@UBEPAUCRuntimeClass@@XZ	NAFXCW	HIGH	vtable-slot-oracle
 0x1d325a	?GetRuntimeClass@CRgn@@UBEPAUCRuntimeClass@@XZ	NAFXCW	HIGH	vtable-slot-oracle
 0x1d3284	??0_AFX_THREAD_STATE@@QAE@XZ	NAFXCW	HIGH	anchored
-0x1d329b	??_G_AFX_THREAD_STATE@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
+0x1d329b	??_G_AFX_THREAD_STATE@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:afxstate.obj
 0x1d32b6	??1_AFX_THREAD_STATE@@UAE@XZ	NAFXCW	HIGH	anchored
-0x1d3330	Thunk_1d3330	MSVC-THUNK	HIGH	asm-carveout
+0x1d3330	?AfxGetThreadState@@YGPAV_AFX_THREAD_STATE@@XZ	NAFXCW	HIGH	member-pair: nafxcw:afxstate.obj
 0x1d3366	??0AFX_MODULE_STATE@@QAE@H@Z	NAFXCW	HIGH	anchored
-0x1d33ca	??_G_AFX_THREAD_STATE@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
+0x1d33ca	??_GAFX_MODULE_STATE@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:afxstate.obj
 0x1d33e5	??1AFX_MODULE_STATE@@UAE@XZ	NAFXCW	HIGH	anchored
-0x1d3493	CThreadLocalObject_dtor	NAFXCW	MED	carve-tiny-crt
+0x1d3493	??1?$CThreadLocal@VAFX_MODULE_THREAD_STATE@@@@QAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:afxstate.obj
 0x1d3498	??0AFX_MODULE_THREAD_STATE@@QAE@XZ	NAFXCW	HIGH	anchored
-0x1d3503	??_G_AFX_THREAD_STATE@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
+0x1d3503	??_GAFX_MODULE_THREAD_STATE@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:afxstate.obj
 0x1d351e	??1AFX_MODULE_THREAD_STATE@@UAE@XZ	NAFXCW	HIGH	anchored
 0x1d3631	?AfxGetModuleState@@YGPAVAFX_MODULE_STATE@@XZ	NAFXCW	HIGH	anchored
 0x1d3657	?AfxGetModuleThreadState@@YGPAVAFX_MODULE_THREAD_STATE@@XZ	NAFXCW	HIGH	anchored
 0x1d366e	?Unlock@CTypeLibCache@@QAEXXZ	NAFXCW	HIGH	anchored
 0x1d36a3	?CreateObject@?$CThreadLocal@VAFX_MODULE_THREAD_STATE@@@@SGPAVCNoTrackObject@@XZ	NAFXCW	HIGH	anchored
 0x1d36d7	?CreateObject@?$CProcessLocal@V_AFX_BASE_MODULE_STATE@@@@SGPAVCNoTrackObject@@XZ	NAFXCW	HIGH	anchored
-0x1d3719	??_G_AFX_THREAD_STATE@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x1d3734	AFX_MODULE_STATE_dtor	NAFXCW	MED	carve-tiny-crt
+0x1d3719	??_G_AFX_BASE_MODULE_STATE@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:afxstate.obj
+0x1d3734	??1_AFX_BASE_MODULE_STATE@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:afxstate.obj
 0x1d3739	?CreateObject@CDWordArray@@SGPAVCObject@@XZ	NAFXCW	CRUNTIME	runtime-factory
 0x1d376b	?GetRuntimeClass@CDWordArray@@UBEPAUCRuntimeClass@@XZ	NAFXCW	HIGH	archive-coff
 0x1d3771	mfc_runtime_class_init_thunk_CDWordArray	NAFXCW	HIGH	archive-coff
 0x1d3776	mfc_runtime_class_init_CDWordArray	NAFXCW	HIGH	archive-coff
 0x1d3786	??5@YGAAVCArchive@@AAV0@AAPAVCDWordArray@@@Z	NAFXCW	HIGH	archive-coff
 0x1d37ef	?CreateObject@CImageList@@SGPAVCObject@@XZ	NAFXCW	HIGH	anchored
-0x1d3839	?CreateObject@CByteArray@@SGPAVCObject@@XZ	NAFXCW	AMBIG	anchored
+0x1d3839	?CreateObject@CByteArray@@SGPAVCObject@@XZ	NAFXCW	HIGH	member-pair: nafxcw:array_b.obj
 0x1d386b	?GetRuntimeClass@CByteArray@@UBEPAUCRuntimeClass@@XZ	NAFXCW	HIGH	archive-coff
 0x1d3871	mfc_runtime_class_init_thunk_CByteArray	NAFXCW	HIGH	archive-coff
 0x1d3876	mfc_runtime_class_init_CByteArray	NAFXCW	HIGH	archive-coff
 0x1d3886	??5@YGAAVCArchive@@AAV0@AAPAVCByteArray@@@Z	NAFXCW	HIGH	archive-coff
-0x1d38a1	mfc_afx_win_state_ctor_1d38a1	NAFXCW	MED	manual-stub-reclass
-0x1d38aa	??_G_AFX_THREAD_STATE@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
+0x1d38a1	??0_AFX_WIN_STATE@@QAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:appcore.obj
+0x1d38aa	??_G_AFX_WIN_STATE@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:appcore.obj
 0x1d38c5	??0CWinApp@@QAE@PBD@Z	NAFXCW	HIGH	anchored
-0x1d39af	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
+0x1d39af	??_GCWinApp@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:appcore.obj
 0x1d39cb	?InitApplication@CWinApp@@UAEHXZ	NAFXCW	HIGH	anchored
 0x1d3a0f	?LoadStdProfileSettings@CWinApp@@IAEXI@Z	NAFXCW	HIGH	offstart-ghidra-missed
 0x1d3a8b	?ParseCommandLine@CWinApp@@QAEXAAVCCommandLineInfo@@@Z	NAFXCW	HIGH	offstart-ghidra-missed
 0x1d3ade	??0CCommandLineInfo@@QAE@XZ	NAFXCW	HIGH	anchored
-0x1d3b4d	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
+0x1d3b4d	??_GCCommandLineInfo@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:appcore.obj
 0x1d3b69	??1CCommandLineInfo@@UAE@XZ	NAFXCW	HIGH	anchored
 0x1d3bc6	?ParseParam@CCommandLineInfo@@UAEXPBDHH@Z	NAFXCW	HIGH	anchored
 0x1d3bef	?ParseParamFlag@CCommandLineInfo@@IAEXPBD@Z	NAFXCW	HIGH	anchored
@@ -2041,7 +2049,7 @@ rva	name	lib	confidence	source
 0x1d410d	mfc_runtime_class_init_thunk_CObArray	NAFXCW	HIGH	archive-coff
 0x1d4112	mfc_runtime_class_init_CObArray	NAFXCW	HIGH	archive-coff
 0x1d4122	??5@YGAAVCArchive@@AAV0@AAPAVCObArray@@@Z	NAFXCW	HIGH	archive-coff
-0x1d413d	?CreateObject@CObList@@SGPAVCObject@@XZ	NAFXCW	AMBIG	anchored
+0x1d413d	?CreateObject@CObList@@SGPAVCObject@@XZ	NAFXCW	HIGH	member-pair: nafxcw:list_o.obj
 0x1d4171	?GetRuntimeClass@CObList@@UBEPAUCRuntimeClass@@XZ	NAFXCW	HIGH	archive-coff
 0x1d4177	mfc_runtime_class_init_thunk_CObList	NAFXCW	HIGH	archive-coff
 0x1d417c	mfc_runtime_class_init_CObList	NAFXCW	HIGH	archive-coff
@@ -2056,11 +2064,11 @@ rva	name	lib	confidence	source
 0x1d425f	_$E355	NAFXCW	AMBIG	anchored
 0x1d4271	Unmatched_1d4271	MSVC-EH	HIGH	asm-carveout
 0x1d4287	??0CWinThread@@QAE@P6AIPAX@Z0@Z	NAFXCW	HIGH	offstart-ghidra-missed
-0x1d42cb	??_GCWinApp@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
+0x1d42cb	??_GCWinThread@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:thrdcore.obj
 0x1d42e7	??0CWinThread@@QAE@XZ	NAFXCW	HIGH	anchored
 0x1d4324	?CommonConstruct@CWinThread@@QAEXXZ	NAFXCW	HIGH	anchored
-0x1d435c	?CreateObject@?$CProcessLocal@VCOccManager@@@@SGPAVCNoTrackObject@@XZ	NAFXCW	AMBIG	anchored
-0x1d4371	??_G_AFX_THREAD_STATE@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
+0x1d435c	?CreateObject@?$CThreadLocal@V_AFX_CTL3D_THREAD@@@@SGPAVCNoTrackObject@@XZ	NAFXCW	HIGH	member-pair: nafxcw:thrdcore.obj
+0x1d4371	??_G_AFX_CTL3D_THREAD@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:thrdcore.obj
 0x1d438c	?AddHead@CSimpleList@@QAEXPAX@Z	NAFXCW	HIGH	anchored
 0x1d439f	?Remove@CSimpleList@@QAEHPAX@Z	NAFXCW	HIGH	anchored
 0x1d43ea	??2CNoTrackObject@@SGPAXI@Z	NAFXCW	HIGH	anchored
@@ -2070,8 +2078,8 @@ rva	name	lib	confidence	source
 0x1d44b5	?AllocSlot@CThreadSlotData@@QAEHXZ	NAFXCW	HIGH	anchored
 0x1d45c7	?FreeSlot@CThreadSlotData@@QAEXH@Z	NAFXCW	HIGH	anchored
 0x1d4624	?SetValue@CThreadSlotData@@QAEXHPAX@Z	NAFXCW	HIGH	anchored
-0x1d4707	??_G_AFX_THREAD_STATE@@UAEPAXI@Z	NAFXCW	AMBIG	anchored
-0x1d4722	??1CNoTrackObject@@UAE@XZ	NAFXCW	MED	derecon-waveO
+0x1d4707	??_GCThreadData@@UAEPAXI@Z	NAFXCW	HIGH	member-pair: nafxcw:afxtls.obj
+0x1d4722	??1CThreadData@@UAE@XZ	NAFXCW	HIGH	member-pair: nafxcw:afxtls.obj
 0x1d4729	?AssignInstance@CThreadSlotData@@QAEXPAUHINSTANCE__@@@Z	NAFXCW	HIGH	anchored
 0x1d476a	?DeleteValues@CThreadSlotData@@QAEXPAUCThreadData@@PAUHINSTANCE__@@@Z	NAFXCW	HIGH	anchored
 0x1d4803	?DeleteValues@CThreadSlotData@@QAEXPAUHINSTANCE__@@H@Z	NAFXCW	HIGH	anchored
@@ -2130,11 +2138,10 @@ rva	name	lib	confidence	source
 0x1c97f6	?DoSave@CDocument@@UAEHPBDH@Z	NAFXCW	MED	archive-byte-match-0.82-plus-member-adjacency
 0x1c9f53	?OnOpenDocument@CDocument@@UAEHPBD@Z	NAFXCW	MED	archive-byte-match-0.86-plus-member-adjacency
 0x1cf423	?PostNcDestroy@CFrameWnd@@MAEXXZ	NAFXCW	HIGH	archive-byte-match-1.00-plus-member-adjacency
-0x169890	msc_iostream_dtor_169890	LIBCIMT	MED	synthetic-name-library-band: ostrstream ctor run; 0.85 archive similarity, name ties 8 ways
-0x169aa0	msc_iostream_dtor_169aa0	LIBCIMT	MED	synthetic-name-library-band: strstream ctor run; 0.88 archive similarity, name ties 8 ways
-0x16a2e0	msc_ifstream_member_16a2e0	LIBCIMT	MED	synthetic-name-library-band: between ifstream::setbuf and its siblings; 0.94, ties with the ofstream twin
-0x16a980	msc_ofstream_member_16a980	LIBCIMT	MED	synthetic-name-library-band: between ofstream::setbuf and its siblings; 0.94, ties with the ifstream twin
-0x1c57cd	mfc_cdc_member_1c57cd	NAFXCW	MED	synthetic-name-library-band: inside CDC's member run (after SetAttribDC); trivial setter shape
-0x1ca124	mfc_cdocument_member_1ca124	NAFXCW	MED	synthetic-name-library-band: inside CDocument's doccore run; 0.85 to OnSaveDocument, ANSI/Unicode twin unresolved
-0x1ccf60	mfc_cmemfile_thunk_1ccf60	NAFXCW	MED	synthetic-name-library-band: inside CMemFile's run; push/call forwarder, ties 136 ways
-0x1ccfa4	mfc_cmemfile_thunk_1ccfa4	NAFXCW	MED	synthetic-name-library-band: inside CMemFile's run; push/call forwarder
+0x169890	??_Gostrstream@@UAEPAXI@Z	LIBCIMT	HIGH	member-pair: libcimt:_strstre.obj
+0x169aa0	??_Gstrstream@@UAEPAXI@Z	LIBCIMT	HIGH	member-pair: libcimt:_strstre.obj
+0x16a2e0	?attach@ifstream@@QAEXH@Z	LIBCIMT	HIGH	member-pair: libcimt:ifstream.obj
+0x16a980	?attach@ofstream@@QAEXH@Z	LIBCIMT	HIGH	member-pair: libcimt:ofstream.obj
+0x1c57cd	?SetOutputDC@CDC@@UAEXPAUHDC__@@@Z	NAFXCW	HIGH	member-pair: nafxcw:wingdi.obj
+0x1ccf60	?Alloc@CMemFile@@MAEPAEK@Z	NAFXCW	HIGH	member-pair: nafxcw:filemem.obj
+0x1ccfa4	?Free@CMemFile@@MAEXPAE@Z	NAFXCW	HIGH	member-pair: nafxcw:filemem.obj

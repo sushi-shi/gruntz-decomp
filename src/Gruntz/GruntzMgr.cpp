@@ -94,7 +94,6 @@
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/Utils.h>
 #include <Gruntz/VoiceManager.h>
-#include <Gruntz/WaitCursorScope.h>
 #include <Gruntz/WorldSoundSet.h>
 #include <Image/CImage.h>
 #include <Image/ImageSet.h>
@@ -3137,7 +3136,7 @@ i32 CGruntzMgr::ToggleColorDepth() {
     while (show(1) < 0) {
     }
 
-    CWaitCursorScope waitCursor;
+    CWaitCursor waitCursor;
 
     if (m_colorDepth == BPP_PALETTED_8) {
         if (ReinitializeWorldForColorDepth(BPP_RGB_16) == BPP_UNSET) {

@@ -7,7 +7,6 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/PathBuffer.h>
 #include <Gruntz/Utils.h>
-#include <Gruntz/WaitCursorScope.h>
 #include <Gruntz/WinAPICdRom.h>
 
 #include <string.h>
@@ -48,7 +47,7 @@ int StartUpPrompt(HWND hWnd) {
                 return 0;
             }
             {
-                CWaitCursorScope wait;
+                CWaitCursor wait;
                 if (IsGruntzCDInAnyDrive()) {
                     return 1;
                 }

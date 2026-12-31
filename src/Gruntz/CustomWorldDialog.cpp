@@ -14,7 +14,6 @@
 #include <Gruntz/NetLobby.h>
 #include <Gruntz/PortalPath.h>
 #include <Gruntz/Utils.h>
-#include <Gruntz/WaitCursorScope.h>
 #include <Ints.h>
 #include <MsgParam.h>
 #include <Wwd/WwdFile.h>
@@ -137,7 +136,7 @@ i32 FillCustomLevelList(HWND hWnd) {
     _finddata_t fd;
     i32 hFile = _findfirst(pattern, &fd);
     b32 bContinue = (hFile != -1);
-    CWaitCursorScope wait;
+    CWaitCursor wait;
     while (bContinue) {
         char disp[256];
         sprintf(disp, "%s", fd.name);

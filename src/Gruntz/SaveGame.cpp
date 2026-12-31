@@ -16,7 +16,6 @@
 #include <Gruntz/Play.h>
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/SaveSlotCtrlId.h>
-#include <Gruntz/WaitCursorScope.h>
 #include <Image/DibMgr.h>
 #include <Image/Image.h>
 #include <Io/GameSave.h>
@@ -96,7 +95,7 @@ i32 CSaveGame::Load() {
 
 RVA(0x000e4ea0, 0x18c)
 i32 CSaveGame::Save(char* screenshotPath, i32 messageId) {
-    CWaitCursorScope wait;
+    CWaitCursor wait;
     CFile file;
     if (!file.Open(m_progressFilePath, CFile::modeCreate, NULL)) {
         return 0;

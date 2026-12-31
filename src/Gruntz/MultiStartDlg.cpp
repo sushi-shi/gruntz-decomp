@@ -80,7 +80,7 @@ i32 CMultiStartDlg::InitializeWorldCombo() {
     CRezItm* entry = worlds->GetFirstItem(worlds->GetFirstType());
     while (entry != NULL) {
         CString name(entry->GetName());
-        name.MakeUpper();
+        name.MakeLower();
         combo->AddString(name);
         entry = worlds->GetNextItem(entry);
     }
@@ -791,7 +791,7 @@ void CMultiStartDlg::OnCustomWorld() {
         if (worldEdit == NULL) {
             return;
         }
-        dlg.m_customName.MakeUpper();
+        dlg.m_customName.MakeLower();
         worldEdit->SetWindowTextA(static_cast<LPCTSTR>(dlg.m_customName));
         m_usesCustomMap = true;
         g_multiState->m_usesCustomLevel = true;

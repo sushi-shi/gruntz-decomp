@@ -107,6 +107,7 @@ rva	unit	function	lost_max	cur
 0x14eef0	shadetablecache	?GreyTable@CShadeTableCache@@QAEPAUCShadeTable@@XZ	97.5379	81.0985
 0x09c0e0	spriteloaders	?AddTime@CLevelTimer@@QAEXHH@Z	100.0000	99.8214
 0x0e2df0	spriteref	?Build@CGruntPalette@@QAEHPAVCShadeTableCache@@PAUCShadeTable@@W4ColorTint@@@Z	100.0000	83.1877
+0x01f9b0	startupprompt	?StartUpPrompt@@YAHPAUHWND__@@@Z	100.0000	95.9158
 0x0fe910	statusbarmgr	?HandleClick@CStatusBarMgr@@QAEHHHH@Z	99.7111	97.6338
 0x0fe6b0	statusbarmgr	?Render@CStatusBarMgr@@QAEHXZ	100.0000	99.8947
 0x075e90	terraintileloader	?HandleToolAnimationCue@CTriggerMgr@@QAEHHHHHW4PickupType@@W4AnimationEventCode@@@Z	86.1938	85.7626

@@ -34,3 +34,6 @@ function_rva	target_rva	site_rva	owner	addend	occurrences	provenance
 0x00146550	0x002a16ec	0x001466b0	?g_rasterOddClipPassBuffer@@3PAUClipVtx@@A	0xffffffe4	1	before-start vertex g_rasterOddClipPassBuffer[-1] (base obj imagepolyclip.obj stored=-0x1c)
 0x00146550	0x002a16ec	0x001468e5	?g_rasterOddClipPassBuffer@@3PAUClipVtx@@A	0xffffffe4	1	before-start vertex g_rasterOddClipPassBuffer[-1] (base obj imagepolyclip.obj stored=-0x1c)
 0x00146550	0x002a21dc	0x001467c9	?g_rasterEvenClipPassBuffer@@3PAUClipVtx@@A	0xffffffe4	1	before-start vertex g_rasterEvenClipPassBuffer[-1] (base obj imagepolyclip.obj stored=-0x1c)
+0x00014d00	0x00229c60	0x00014e02	?g_battlezLastColors@@3PAHA	0x10	1	one-past g_battlezLastColors loop bound equals the int[4] array end (base obj dialogs.obj stored=+0x10)
+0x00014d00	0x00229d00	0x00015119	?g_battlezLastDifficulties@@3PAHA	0x10	1	one-past g_battlezLastDifficulties loop bound equals the int[4] array end (base obj dialogs.obj stored=+0x10)
+0x00014d00	0x00229d10	0x000151de	?g_battlezLastMaxGruntz@@3PAHA	0x10	1	one-past g_battlezLastMaxGruntz loop bound equals the int[4] array end (base obj dialogs.obj stored=+0x10)
