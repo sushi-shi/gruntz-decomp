@@ -7,7 +7,7 @@
 #           Everything else is re-proven against the base objs' COMMON tables
 #           every build (gruntz.audit.compgen_data).
 #   copy    a reviewed per-TU copy of a header static (the GruntDirStatics
-#           device, docs/data-attribution.md): owner is the emitting TU, decided
+#           device, docs/matching/data-attribution.md): owner is the emitting TU, decided
 #           by its $E static initializer's position. Several rows may share one
 #           rva (each TU's copy folds onto the same retail byte).
 # labels.py folds both classes into build/gen/symbol_names.csv.

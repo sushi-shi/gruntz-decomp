@@ -9,7 +9,7 @@
 #include <Gruntz/GlyphStringDraw.h>
 #include <Gruntz/MapMgr.h>
 #include <Gruntz/Play.h>
-#include <Net/NetMsgId.h>
+#include <NetMgr/NetMsgId.h>
 
 #include <dplay.h>
 

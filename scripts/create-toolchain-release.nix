@@ -7,7 +7,7 @@
 #   nix-shell scripts/create-toolchain-release.nix
 #
 # ---------------------------------------------------------------------------
-# LOCATED MEDIA (archive.org) - see docs/toolchain-vc50-sp3.md
+# LOCATED MEDIA (archive.org) - see docs/vc5/toolchain-vc50-sp3.md
 # ---------------------------------------------------------------------------
 # Every sha256 below is now pinned to the real fetched media. The archive.org
 # md5/sha1 + size + URL are recorded in the comment above each fetch so the item
@@ -30,7 +30,7 @@ let
   #                  SHAREDIDE/BIN/MSPDB50.DLL, VC/LIB/LIBCMT.LIB,
   #                  VC/MFC/LIB/NAFXCW.LIB, VC/{INCLUDE,LIB}, VC/MFC/{include,lib,src}
   # (Alternative base discs - VS97 Enterprise Disc 3, WinWorld - are recorded in
-  #  docs/toolchain-vc50-sp3.md; NOT wired here. The .py never used a base backup.)
+  #  docs/vc5/toolchain-vc50-sp3.md; NOT wired here. The .py never used a base backup.)
   vc5-iso = pkgs.fetchurl {
     name = "vs97-pro-disc3-vc5.iso";
     url = "https://archive.org/download/microsoft-visual-studio-97-professional-edition-disc-3/Microsoft%20Visual%20Studio%2097%20Professional%20Edition%20-%20Disc%203.iso";
@@ -64,7 +64,7 @@ let
   # whole replacement binaries). The original CD image
   # (Microsoft_Visual_Studio_97_Service_Pack_3_X03-50158_1997, 296,183,808 B,
   # md5 afdd3e3a9089a7a9f6396f9f628cf4de) is documented in
-  # docs/toolchain-vc50-sp3.md if a more-canonical source is ever wanted.
+  # docs/vc5/toolchain-vc50-sp3.md if a more-canonical source is ever wanted.
 
   # --- DirectX 6 SDK (Gruntz imports DDRAW/DINPUT/DSOUND/DPLAYX) --------------
   # archive.org id : directx6sdk   "Microsoft DirectX 6.0 SDK" (~6,694 downloads)

@@ -4,7 +4,7 @@ A reasoning aid, not a plan template or a menu of blind mutations: use an entry
 only when retail/source evidence licenses it, and mark the family checked when
 it does not apply. Derived from checked-in exact closures, hard-wall history,
 and the HoMM3/LithTech source-shape campaigns. Compiler mechanisms live in
-`docs/patterns/INDEX.md`.
+`docs/vc5/patterns/INDEX.md`.
 
 ## 1. Recover source before steering the compiler
 
@@ -119,7 +119,7 @@ arithmetic was handwritten.
   statement boundaries after the machine body appears folded.
 - For an otherwise identical unscaled LEA with reversed base/index inputs,
   test natural initialization followed by addition; the
-  [measured sequencing control](../../../../docs/patterns/statement-sequencing-can-change-lea-encoding.md)
+  [measured sequencing control](../../../../docs/vc5/patterns/statement-sequencing-can-change-lea-encoding.md)
   changes the SIB encoding without changing register assignments. It is not a
   general rule for which operand becomes the base.
 - Put computations in the statement where retail emits them. Naming an outer
@@ -227,5 +227,5 @@ arithmetic was handwritten.
   history investigation.
 
 An exact closure does not require a new pattern or catalog entry. Consolidate
-only distinct reusable mechanisms under `docs/patterns/README.md`; keep
+only distinct reusable mechanisms under `docs/vc5/patterns/README.md`; keep
 function-specific experiment history in the handoff and Git history.

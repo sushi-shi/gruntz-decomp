@@ -30,7 +30,7 @@
 10	customleveldlg	0x000180e0	0x0001841e	cmdline	Gruntz	3	thunk(3),xcu:301
 11	bootystateactivate	0x00018830	0x0001f98c	cmdline	Gruntz	44	thunk(44),xcu:312
 12	startupprompt	0x0001f9b0	0x0001fc82	cmdline	Gruntz	1	thunk(1)
-13	winapicdrom	0x0001fd50	0x00020172	cmdline	Utils	4	thunk(4)
+13	winapicdrom	0x0001fd50	0x00020172	cmdline	Gruntz	4	thunk(4)
 14	chatboxowner	0x000204e0	0x000212c1	cmdline	Gruntz	8	thunk(8),xcu:324
 15	fontconfig	0x000218e0	0x00022a3a	cmdline	Gruntz	12	thunk(12),xcu:335
 16	cheatmgr	0x00022ad0	0x0002318c	cmdline	Gruntz	6	thunk(6)
@@ -50,7 +50,7 @@
 30	videooptions	0x000377e0	0x00037900	cmdline	Gruntz	3	thunk(3),xcu:481
 31	bzkinddispatch	0x00037910	0x00037980	cmdline	Gruntz	1	thunk(1)
 32	keyedlist	0x000379a0	0x00037b0a	cmdline	Gruntz	3	thunk(3)
-33	latencylist	0x00037b40	0x00038293	cmdline	Net	9	thunk(9)
+33	latencylist	0x00037b40	0x00038293	cmdline	Gruntz	9	thunk(9)
 34	statemgrbz	0x000382c0	0x000387b0	cmdline	Gruntz	7	thunk(7)
 35	inputdeviceconfig	0x000387c0	0x000389f2	cmdline	Gruntz	2	thunk(2)
 36	creditsstate	0x00038d20	0x0003a1ed	cmdline	Gruntz	17	thunk(17),xcu:492
@@ -76,7 +76,7 @@
 56	brickz	0x00081e10	0x00085436	cmdline	Gruntz	4	thunk(4)	pool-region;interleaves:gruntzmapmgr+gruntzmgr
 57	gruntzmapmgr	0x00082430	0x00085db7	cmdline	Gruntz	3	thunk(3)	pool-region;interleaves:brickz+gruntzmgr
 58	gruntzmgrcmd	0x000862f0	0x0008a659	cmdline	Gruntz	1	thunk(1)	pool-region
-59	rezmgr	0x0008b740	0x0008b86d	cmdline	Rez	1	thunk(1)	pool-region
+59	rezmgr	0x0008b740	0x0008b86d	cmdline	Gruntz	1	thunk(1)	pool-region
 60	gruntzmgr	0x000901d0	0x00093ce7	cmdline	Gruntz	62	thunk(62),xcu:660
 61	levelrezpath	0x00093d40	0x000941b3	cmdline	Gruntz	1	thunk(1)
 62	gruntzwnd	0x00094640	0x00094d65	cmdline	Gruntz	27	thunk(27),xcu:685
@@ -96,11 +96,11 @@
 76	visualandmarkerlogic	0x000a9a40	0x000aedb9	cmdline	Gruntz	55	thunk(55),xcu:803
 77	hazardlogic	0x000af0a0	0x000b5085	cmdline	Gruntz	40	thunk(40),xcu:824
 78	multi	0x000b5460	0x000bd3c9	cmdline	Gruntz	97	thunk(97),xcu:840
-79	filestream	0x000bd3e0	0x000bd4a3	cmdline	Io	4	thunk(4)
-80	netlobbydialogs	0x000bd850	0x000be869	cmdline	Net	20	thunk(20),xcu:853
-81	multihelpdlg	0x000beb60	0x000bec06	cmdline	Net	3	thunk(3),xcu:865
-82	netsessionmgr	0x000bef80	0x000c07ac	cmdline	Net	31	thunk(30),xcu:876
-83	netcmdslot	0x000c0b10	0x000c13a5	cmdline	Net	18	thunk(18),xcu:888
+79	filestream	0x000bd3e0	0x000bd4a3	cmdline	Gruntz	4	thunk(4)
+80	netlobbydialogs	0x000bd850	0x000be869	cmdline	Gruntz	20	thunk(20),xcu:853
+81	multihelpdlg	0x000beb60	0x000bec06	cmdline	Gruntz	3	thunk(3),xcu:865
+82	netsessionmgr	0x000bef80	0x000c07ac	cmdline	Gruntz	31	thunk(30),xcu:876
+83	netcmdslot	0x000c0b10	0x000c13a5	cmdline	Gruntz	18	thunk(18),xcu:888
 84	multistartdlg	0x000c1750	0x000c5333	cmdline	Gruntz	60	thunk(59),xcu:899
 85	droppedobject	0x000c5630	0x000c7be5	cmdline	Gruntz	20	thunk(20),xcu:911
 86	play	0x000c7ec0	0x000da4a0	cmdline	Gruntz	86	thunk(86),xcu:926
@@ -110,8 +110,8 @@
 90	projectile	0x000de8a0	0x000e2213	cmdline	Gruntz	22	thunk(22),xcu:970
 91	spritereftable	0x000e2250	0x000e2db1	cmdline	Gruntz	10	thunk(10)
 92	spriteref	0x000e2df0	0x000e3305	cmdline	Gruntz	2	thunk(2)
-93	savegamedialogs	0x000e35f0	0x000e4879	cmdline	Io	10	thunk(10),xcu:983
-94	savegame	0x000e4b60	0x000e579e	cmdline	Io	23	thunk(23),xcu:994
+93	savegamedialogs	0x000e35f0	0x000e4879	cmdline	Gruntz	10	thunk(10),xcu:983
+94	savegame	0x000e4b60	0x000e579e	cmdline	Gruntz	23	thunk(23),xcu:994
 95	aniplayer	0x000e5ad0	0x000e5d17	cmdline	Gruntz	4	thunk(4),xcu:1005
 96	sbi_wellgoo	0x000e6020	0x000e68a7	cmdline	Gruntz	4	thunk(4),xcu:1016
 97	sbi_image	0x000e6c80	0x000e6fbc	cmdline	Gruntz	5	thunk(5),xcu:1027
@@ -163,7 +163,7 @@
 143	savescreenshot	0x00114ff0	0x001151a3	cmdline	Gruntz	1	thunk(1)
 144	glyphstr	0x00115220	0x00115565	cmdline	Gruntz	5	thunk(5)
 145	fonts	0x00115810	0x0011591e	cmdline	Gruntz	2	thunk(2),xcu:1402
-146	engstrrendertext	0x00115930	0x00115abf	cmdline	Wap32	1	thunk(1)
+146	engstrrendertext	0x00115930	0x00115abf	cmdline	Gruntz	1	thunk(1)
 147	tiletriggercontainer	0x00115b60	0x00118001	cmdline	Gruntz	27	thunk(27),xcu:1419
 148	namerecord	0x00118040	0x001182c3	cmdline	Gruntz	4	thunk(4)
 149	gameinfostring	0x001182f0	0x001185c1	cmdline	Gruntz	4	thunk(4)
@@ -223,8 +223,8 @@
 203	butemgr	0x00170210	0x00174e6c	lib	Bute	51	position
 204	imagepool	0x00174e90	0x00177476	lib	Image	54	position
 205	palettebmp	0x00177480	0x00177652	lib	Image	2	position
-206	netmgrerror	0x00177670	0x001780a1	lib	Net	2	position
-207	netmgr	0x001780b0	0x001796ff	lib	Net	50	position
+206	netmgrerror	0x00177670	0x001780a1	lib	NetMgr	2	position
+207	netmgr	0x001780b0	0x001796ff	lib	NetMgr	50	position
 208	font	0x00179700	0x0017b4e6	lib	Font	20	position
 209	feccrypt	0x0017b510	0x0017c03d	lib	Crypto	11	position
 210	ddpagemgr	0x0017c040	0x0017d8a8	lib	DDrawMgr	23	position

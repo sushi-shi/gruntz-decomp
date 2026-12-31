@@ -29,12 +29,12 @@ binaries. So this script:
   - applies SP3 by OVERLAYING its whole files over the base VC bin/ (and any
     lib it updates)
   - verifies the SP3 marker versions: link.exe 5.10.7303 and cvtres.exe
-    5.00.1668 (the unique VS97-SP3 fingerprint from docs/compiler-detection.md)
+    5.00.1668 (the unique VS97-SP3 fingerprint from docs/vc5/compiler-detection.md)
 
 The CAB extraction is unconditional `7z x` (7z handles InstallShield IS5/CAB
 and Microsoft CAB); if a particular VS97 layer turns out to be an InstallShield
 PackageForTheWeb / IS3 archive 7z cannot open, fall back to `cabextract` or
-`unshield` (note it in docs/toolchain-vc50-sp3.md) - left as a TODO guard below.
+`unshield` (note it in docs/vc5/toolchain-vc50-sp3.md) - left as a TODO guard below.
 """
 
 import hashlib
@@ -52,7 +52,7 @@ GRUNTZ_DIR = Path(os.environ.get("GRUNTZ_DIR", str(Path(__file__).resolve().pare
 # more exact date is wanted; only affects tar entry mtimes, not file contents).
 RELEASE_EPOCH = 925473600
 
-# SP3 marker versions - the byte-match fingerprint (docs/compiler-detection.md).
+# SP3 marker versions - the byte-match fingerprint (docs/vc5/compiler-detection.md).
 # cvtres 5.00.1668 is the UNIQUE VS97-SP3 record found in GRUNTZ.EXE's Rich
 # header; link 5.10.7303 is the SP3 linker self-report.
 SP3_LINK_VERSION   = "5.10.7303"
@@ -476,7 +476,7 @@ def verify_sp3(stage_msvc: Path, *, fatal: bool) -> None:
     if not ok and fatal:
         raise SystemExit(
             "Toolchain failed SP3/lib verification - it will NOT byte-match Gruntz. "
-            "Expected link 5.10.7303 + cvtres 5.00.1668 (see docs/compiler-detection.md) "
+            "Expected link 5.10.7303 + cvtres 5.00.1668 (see docs/vc5/compiler-detection.md) "
             "and LIBCMT.LIB + NAFXCW.LIB in lib/. Aborting rather than ship a wrong "
             "toolchain."
         )
@@ -499,7 +499,7 @@ def step3_dxsdk(work: Path, stage: Path) -> None:
             "Gruntz imports DDRAW/DINPUT/DSOUND/DPLAYX (DirectX 6 era). Locate a\n"
             "clean DirectX 6.0 SDK (headers + import libs ddraw.lib/dinput.lib/\n"
             "dsound.lib/dplayx.lib), extract its Include/ and Lib/ here, then\n"
-            "remove this file. See docs/toolchain-vc50-sp3.md.\n"
+            "remove this file. See docs/vc5/toolchain-vc50-sp3.md.\n"
         )
         return
 

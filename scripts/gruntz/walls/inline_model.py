@@ -6,7 +6,7 @@ sibling HoMM3 project (homm3-decomp/scripts/homm3/vc6/inline_model.py), where
 the mechanism and every constant were reverse-engineered from VC6's C2.DLL
 (the rva comments below cite that provenance ledger, docs/vc6/inliner.md).
 RE-VALIDATED on our pinned cl 5.0 SP3 by measurement:
-docs/patterns/inline-budget-emits-ool-comdat.md.
+docs/vc5/patterns/inline-budget-emits-ool-comdat.md.
 
     budget = clamp(2 * cb(caller), 1000, 35000)     # cb = front-end estimate
     spent sequentially in tuple order; cb <= 0x28 is budget-exempt;
@@ -18,7 +18,7 @@ Where cl 5.0 diverges from the VC6 model (measured; do NOT port these back):
     Candidacy requires an eligible, visible body and the collector's cb < 1000
     gate. Supply `Callee(candidate=...)` from compiler/source evidence; do not
     derive it from `marked` alone. The template exception is measured in
-    docs/patterns/vc5-template-members-inline-without-inline-keyword.md.
+    docs/vc5/patterns/vc5-template-members-inline-without-inline-keyword.md.
   * VC6's front-end body-save cliff (all sites become calls at ~S=14) does
     NOT exist on cl 5.0 - the staircase continues (25,25,20,16,11,9,6,5 for
     S=1..13 agrees on both compilers, and cl 5.0 keeps going).
@@ -276,7 +276,7 @@ def measure_cb(src: Path, callee: str, caller: str, n_sites: int):
 # --------------------------------------------------------------------------- #
 # --selftest: model-arithmetic regressions. The oracle data is the sibling
 # project's measured pinned-compiler corpus; the cl 5.0 re-validation of the
-# shared mechanics is docs/patterns/inline-budget-emits-ool-comdat.md.
+# shared mechanics is docs/vc5/patterns/inline-budget-emits-ool-comdat.md.
 # --------------------------------------------------------------------------- #
 
 def _selftest() -> int:

@@ -6,7 +6,7 @@
 # A row here is an EMISSION problem, never a matching one: the body is
 # compiler-generated and byte-correct the moment cl emits it.
 #
-# MECHANISM (measured 2026-08-09, docs/patterns/inline-budget-emits-ool-comdat.md):
+# MECHANISM (measured 2026-08-09, docs/vc5/patterns/inline-budget-emits-ool-comdat.md):
 # cl 5.0 keeps ONE inline-expansion budget PER CALLING FUNCTION, shared across
 # every inline expanded there. Sites that overrun it become real calls, and
 # THOSE DECLINED SITES ARE WHAT EMIT THE COMDAT. So retail having both an

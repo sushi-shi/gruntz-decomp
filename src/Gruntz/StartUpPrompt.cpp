@@ -8,7 +8,7 @@
 #include <Gruntz/PathBuffer.h>
 #include <Gruntz/Utils.h>
 #include <Gruntz/WaitCursorScope.h>
-#include <Utils/WinAPICdRom.h>
+#include <Gruntz/WinAPICdRom.h>
 
 #include <string.h>
 

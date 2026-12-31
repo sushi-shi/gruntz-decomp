@@ -81,7 +81,7 @@ moves; the MAX gate (`gruntz build verify`) judges them at merge preparation.
 Campaigns run no test suites (`AGENTS.md` "Tests"); run `gruntz.permute`
 tests only when you change the permuter itself.
 Consolidate a genuinely reusable compiler mechanism under the admission rules
-in `docs/patterns/README.md`; do not add campaign logs or per-function closure
+in `docs/vc5/patterns/README.md`; do not add campaign logs or per-function closure
 entries. Commit tooling, documentation/skill work, and reconstructed source
-changes in separate focused batches. See `docs/permuter.md` for command details
+changes in separate focused batches. See `docs/tooling/permuter.md` for command details
 and artifact contracts.

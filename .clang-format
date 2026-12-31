@@ -1,5 +1,5 @@
 # Rust-like clang-format style for the reconstructed C++. Whitespace-only =>
-# matching-NEUTRAL. Applied by .githooks/pre-commit; rationale in docs/build-system.md.
+# matching-NEUTRAL. Applied by .githooks/pre-commit; rationale in docs/tooling/build-system.md.
 ---
 Language: Cpp
 BasedOnStyle: LLVM

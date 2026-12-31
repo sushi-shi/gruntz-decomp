@@ -104,4 +104,4 @@ Retired configs (caller-audit ledgers, match-queue.md, `library_labels.csv` +
 `zlib_labels.csv` + `vtables_*.csv` + `compiler-generated-data.tsv` +
 `static_data_copies.tsv` + `compiler-helper-functions.tsv` +
 `data-coverage-partition.tsv`, all dissolved into the channel model above) are
-gone — see `docs/data-attribution.md` and `gruntz.audit.channels`.
+gone — see `docs/matching/data-attribution.md` and `gruntz.audit.channels`.

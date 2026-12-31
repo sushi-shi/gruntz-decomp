@@ -7,7 +7,7 @@
 #include <Dsndmgr/MidiManager.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Net/NetLobby.h>
+#include <Gruntz/NetLobby.h>
 #include <Wap32/Wap32.h>
 
 #include <mmsystem.h>

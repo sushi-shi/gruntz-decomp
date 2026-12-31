@@ -56,7 +56,7 @@
         # but a COMDAT is emitted into EVERY object that uses it and folded by the
         # linker onto one rva, so all owners are correct. The section manifest already
         # permits exactly this (`compatible_folded_comdat_alias`); the data manifest
-        # never got the same treatment. See docs/data-attribution.md (generated manifests).
+        # never got the same treatment. See docs/matching/data-attribution.md (generated manifests).
         # ILT: link.exe /INCREMENTAL routes function-ADDRESS references (vtable
         # slots, fn-ptr tables) through a 5-byte `jmp rel32` thunk band at the
         # start of .text. The thunk is a link-time artifact - cl cannot name a
@@ -69,7 +69,7 @@
         # Under /GR a class vtable COMDAT holds the `??_R4` complete-object-locator
         # POINTER (an unnamed word) at offset 0 and `??_7<class>@@6B@` at offset 4,
         # and the vtable symbol is that COMDAT's leader. Take the lowest-offset
-        # external definition instead. See docs/data-attribution.md (COMDAT enrollment).
+        # external definition instead. See docs/matching/data-attribution.md (COMDAT enrollment).
         # Grouped section names: the section manifest's storage check demanded an
         # exact `.rdata` / `.data` / `.bss`, with one hand-rolled exception for
         # `.CRT$`. A `$` suffix is COFF's grouped-section form (a linker ordering
@@ -92,7 +92,7 @@
         # every /GX registration stub's `mov eax,<FuncInfo>`), `_inflate_mask +
         # 0x3db4` into 0x44 B (164), and negative addends where the nearest enrolled
         # datum sits AFTER the target. Not enrolling an rva is what the PDB fallback
-        # is for. docs/build-system.md § "The EH funclet band".
+        # is for. docs/tooling/build-system.md § "The EH funclet band".
         # Canonical alias owners: a reviewed reloc-alias manifest is checked in,
         # and no checked-in file may carry a volatile CodeView `$S<n>` ordinal
         # (it renumbers on any TU churn). A trailing bare `$S` marks the owner
@@ -390,7 +390,7 @@
 
           # Proprietary runtime DLLs (mss32 + smackw32, and sfman32 once pinned).
           # These run ALONGSIDE the recompiled EXE under wine - none are needed
-          # to build/link it. See docs/runtime-dlls.md.
+          # to build/link it. See docs/vc5/runtime-dlls.md.
           export GRUNTZ_RUNTIME="${gruntz-runtime}"
 
           # Banner -> stderr so stdout stays clean for `nix develop --command`

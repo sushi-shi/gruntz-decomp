@@ -7,8 +7,8 @@
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <DDrawMgr/PaletteSize.h>
 #include <DDrawMgr/PixelShift.h>
+#include <Gruntz/FileStream.h>
 #include <Image/FileImageRecords.h>
-#include <Io/FileStream.h>
 #include <SafeDelete.h>
 
 #include <ddraw.h>

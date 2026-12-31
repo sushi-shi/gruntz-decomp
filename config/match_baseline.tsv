@@ -624,7 +624,7 @@ butemgr	??_G?$zSymTab@V?$zSymTab@VCSymTabItem@CButeMgr@@@@@@UAEPAXI@Z	100.0000	1
 butemgr	??_G?$zSymTab@VCSymTabItem@CButeMgr@@@@UAEPAXI@Z	100.0000	100.0000	1	cpp:4a31d4474beb	0x174d50	100.0000	
 butemgr	??_GCString@@QAEPAXI@Z	100.0000	100.0000	1	cpp:4a31d4474beb	0x173700	100.0000	
 butemgr	?Action@CButeMgr@@QAEFFD@Z	100.0000	100.0000	5	16a6a808eee9	0x170400	100.0000	
-butemgr	?AuxTabItemsSave@CButeMgr@@CAXPBDPAVCSymTabItem@1@PAX@Z	100.0000	100.0000	15	c10f3973c2ec	0x1712b0	100.0000	
+butemgr	?AuxTabItemsSave@CButeMgr@@CAXPBDPAVCSymTabItem@1@PAX@Z	100.0000	100.0000	16	6df8726c78e1	0x1712b0	100.0000	
 butemgr	?CharClass@CButeMgr@@QAEFD@Z	100.0000	100.0000	4	bc27efa18882	0x1703e0	100.0000	
 butemgr	?ConsumeChar@CButeMgr@@QAEXXZ	100.0000	100.0000	3	7940522e1d7f	0x170390	100.0000	
 butemgr	?DisplayMessage@CButeMgr@@QAAXPBDZZ	100.0000	100.0000	2	8d888c25c998	0x1706c0	100.0000	
@@ -649,7 +649,7 @@ butemgr	?GetVector@CButeMgr@@QAEAAVCAVector@@PBD0@Z	100.0000	100.0000	14	921886d
 butemgr	?GetVector@CButeMgr@@QAEAAVCAVector@@PBD0AAV2@@Z	100.0000	100.0000	14	921886d2d2da	0x1741f0	100.0000	
 butemgr	?Init@CButeMgr@@QAEXP6AXPBD@Z@Z	100.0000	100.0000	2	ee81f8950d4d	0x170380	100.0000	
 butemgr	?LookupCodes@CButeMgr@@QAEXFD@Z	100.0000	100.0000	5	cbe577e18b1c	0x170460	100.0000	
-butemgr	?Match@CButeMgr@@QAE_NW4ButeToken@@@Z	100.0000	100.0000	3	6f29a12829c9	0x170710	100.0000	
+butemgr	?Match@CButeMgr@@QAE_NW4ButeToken@@@Z	100.0000	100.0000	4	1fd3a06b057d	0x170710	100.0000	
 butemgr	?NewTabsSave@CButeMgr@@CAXPBDPAV?$zSymTab@VCSymTabItem@CButeMgr@@@@PAX@Z	100.0000	81.5484	6	a36a08c96fb7	0x1714e0	100.0000	
 butemgr	?NextState@CButeMgr@@QAEFFD@Z	100.0000	100.0000	5	a994e8d5169d	0x170430	100.0000	
 butemgr	?Reset@CButeMgr@@QAEXXZ	100.0000	100.0000	5	b8bdad74e64e	0x170330	100.0000	
@@ -664,7 +664,7 @@ butemgr	?SetRange@CButeMgr@@QAEXPBD0ABVCARange@@@Z	100.0000	100.0000	8	4d39625ff
 butemgr	?SetRect@CButeMgr@@QAEXPBD0PAUButeIntRect@@@Z	100.0000	100.0000	6	db007ff7e48c	0x173850	100.0000	
 butemgr	?SetString@CButeMgr@@QAEXPBD0ABVCString@@@Z	100.0000	100.0000	6	a7cc535b26a1	0x1732a0	100.0000	
 butemgr	?SetVector@CButeMgr@@QAEXPBD0ABVCAVector@@@Z	100.0000	100.0000	8	7e9e65129bdf	0x174340	100.0000	
-butemgr	?Statement@CButeMgr@@QAE_NXZ	100.0000	100.0000	19	e788927ae673	0x170750	100.0000	
+butemgr	?Statement@CButeMgr@@QAE_NXZ	100.0000	100.0000	20	dee0101231c6	0x170750	100.0000	
 butemgr	?StatementList@CButeMgr@@QAE_NXZ	100.0000	100.0000	4	daad1b9f2240	0x171160	100.0000	
 butemgr	?Tag@CButeMgr@@QAE_NXZ	100.0000	100.0000	6	184345cff667	0x1711b0	100.0000	
 butemgr	?TagList@CButeMgr@@QAE_NXZ	100.0000	75.5797	7	aa1fb4da0dc4	0x171580	100.0000	
@@ -1125,7 +1125,7 @@ ddsurface	?DecodeRun8@CDDSurface@@QAEHPAE@Z	100.0000	100.0000	5	302a82d7af78	0x1
 ddsurface	?DecodeThunk@CDDSurface@@QAEXHHHHHFUtagRECT@@@Z	100.0000	100.0000	1	e7a697e83680	0x141280	100.0000	
 ddsurface	?DumpSurfaceInfo@CDDSurface@@QAEXH@Z	100.0000	100.0000	2	c5b7ae088f08	0x140770	100.0000	
 ddsurface	?EnumSurfacesCallback@@YGJPAUIDirectDrawSurface@@PAU_DDSURFACEDESC@@PAX@Z	100.0000	100.0000	5	af69f6b03c5f	0x13e9a0	100.0000	
-ddsurface	?Fill@CDDSurface@@QAEHI@Z	100.0000	100.0000	7	f75c0fc88725	0x13e760	100.0000	
+ddsurface	?Fill@CDDSurface@@QAEHI@Z	100.0000	100.0000	8	02551d7a8e7e	0x13e760	100.0000	
 ddsurface	?FillPalette@CDDSurface@@QAEXI@Z	100.0000	100.0000	4	1d1533f3cc55	0x13eb40	100.0000	
 ddsurface	?Flip@CDDSurface@@QAEHPAV1@@Z	100.0000	100.0000	5	5d151163f9dc	0x13e850	100.0000	
 ddsurface	?FlipVertical@CDDSurface@@QAEXXZ	80.3772	80.3772	6	a819733fe2e5	0x13ebb0	80.3772	
@@ -1320,7 +1320,7 @@ directdrawmgr	?FindSmallestFittingResolution@CDDrawDeviceManager@@QAE?AUDisplayR
 directdrawmgr	?GetAvailableVidMem@CDDrawDeviceManager@@QAEHIPAK0@Z	100.0000	100.0000	2	ef6c628d0a65	0x143810	100.0000	
 directdrawmgr	?GetDisplayMode@CDDrawDeviceManager@@QAEHPAH00@Z	100.0000	100.0000	2	624616d72e7a	0x143740	100.0000	
 directdrawmgr	?GetFreeVidMem@CDDrawDeviceManager@@QAEHXZ	100.0000	100.0000	2	95511c2c8e70	0x143840	100.0000	
-directdrawmgr	?GetGDISurface@CDDrawDeviceManager@@QAEPAUIDirectDrawSurface@@XZ	100.0000	100.0000	7	8af5b124ce72	0x1438c0	100.0000	
+directdrawmgr	?GetGDISurface@CDDrawDeviceManager@@QAEPAUIDirectDrawSurface@@XZ	100.0000	100.0000	8	19ae37d46c70	0x1438c0	100.0000	
 directdrawmgr	?GetPoolKind@CDDrawOverlaySurface@@UAE?AW4DDSurfacePoolKind@@XZ	100.0000	100.0000	2	f8cb66144319	0x143cb0	100.0000	
 directdrawmgr	?GetPoolKind@CDDrawPrimarySurface@@UAE?AW4DDSurfacePoolKind@@XZ	100.0000	100.0000	2	1405a2811b4a	0x143cd0	100.0000	
 directdrawmgr	?GetPoolKind@CDDrawZBufferSurface@@UAE?AW4DDSurfacePoolKind@@XZ	100.0000	100.0000	2	18db4b417a51	0x143ce0	100.0000	
@@ -1942,7 +1942,7 @@ grunt	??0CUserLogic@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	1	22d8db5e69d9	0x5
 grunt	??1CMotionState@@QAE@XZ	100.0000	100.0000	1	cpp:90cf51d207de	0x58ba0	100.0000	
 grunt	?ApplyPickup@CGrunt@@QAEHW4PickupType@@HHH@Z	97.4240	97.4240	51	dc2af2df2fb5	0x4dd50	97.4240	
 grunt	?ApplyPickupAndClearPending@CGrunt@@QAEHW4PickupType@@@Z	100.0000	100.0000	4	ab87eb3405ae	0x50ca0	100.0000	
-grunt	?BuildImageSetNames@CGrunt@@QAEXHH@Z	100.0000	100.0000	11	b7c1c083efcb	0x48470	100.0000	
+grunt	?BuildImageSetNames@CGrunt@@QAEXHH@Z	100.0000	100.0000	12	24303075513e	0x48470	100.0000	
 grunt	?CanShowStamina@CGrunt@@QAEHXZ	100.0000	100.0000	4	2c5b37a067d5	0x514a0	100.0000	
 grunt	?CastSpell@CGrunt@@QAEHH@Z	100.0000	100.0000	30	ffaaded0ba6d	0x57100	100.0000	
 grunt	?ClaimSwitchTile@CGrunt@@QAEHXZ	79.2429	79.2429	21	ef236d5c4040	0x52c70	79.2429	
@@ -1968,7 +1968,7 @@ grunt	?IsDropReady@CGrunt@@QAEHH@Z	100.0000	100.0000	20	7985f7947eb8	0x51510	100
 grunt	?IsInToyUseRange@CGrunt@@QAEHHH@Z	100.0000	100.0000	6	b445ccc14d91	0x51a20	100.0000	
 grunt	?IsWithinReach@CGrunt@@QAEHHH@Z	100.0000	100.0000	5	ed5d4ff1e7f2	0x51850	100.0000	
 grunt	?Load@CGruntDirectionData@@QAEHPAVCFileMemBase@@@Z	100.0000	100.0000	2	b830a7dba215	0x56eb0	100.0000	
-grunt	?LoadAnimationSet@CGrunt@@QAEXHH@Z	100.0000	100.0000	3	cb9e666590b7	0x49c60	100.0000	
+grunt	?LoadAnimationSet@CGrunt@@QAEXHH@Z	100.0000	100.0000	4	91b4a2e9c086	0x49c60	100.0000	
 grunt	?LoadStateRecord@CGrunt@@QAEHPAVCFileMemBase@@@Z	100.0000	100.0000	51	86af8011530d	0x555e0	100.0000	
 grunt	?LoseMovementTool@CGrunt@@QAEHXZ	100.0000	100.0000	15	ec957028a9fe	0x57890	100.0000	
 grunt	?MoveTo@CGrunt@@QAEHHHHHHH@Z	32.5218	0.0000	41	a643e808b233	0x4b370	32.8881	
@@ -2026,17 +2026,17 @@ gruntbehavior	?ResetIdleAnimation@CGrunt@@QAEXHHH@Z	97.6858	97.6858	29	979261f31
 gruntbehavior	?SetWingzEnabled@CGrunt@@QAEHH@Z	94.1422	94.1422	28	46c2d8e8305d	0x68880	94.1422	
 gruntbehavior	?StartAttackIdleAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	10	dd994f32c84d	0x616e0	100.0000	
 gruntbehavior	?StartBombGruntRun@CGrunt@@QAEHXZ	100.0000	100.0000	28	835a9d6b37ba	0x68520	100.0000	
-gruntbehavior	?StartDeath@CGrunt@@QAEHW4GruntDeathType@@H@Z	97.7073	97.7073	55	866c4580d06b	0x60150	97.7073	
+gruntbehavior	?StartDeath@CGrunt@@QAEHW4GruntDeathType@@H@Z	97.7073	97.7073	56	c870ae0b7805	0x60150	97.7073	
 gruntbehavior	?StartDeathMovement@CGrunt@@QAEHXZ	100.0000	100.0000	15	08cf782abe55	0x6a060	100.0000	
 gruntbehavior	?StartEntranceAnimation@CGrunt@@QAEHW4GruntEntranceMode@@@Z	99.1475	99.1475	29	4700e17e57e2	0x67bd0	100.0000	
-gruntbehavior	?StartExitAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	32	2f1074e1b6a6	0x641b0	100.0000	
+gruntbehavior	?StartExitAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	33	6303110b17a2	0x641b0	100.0000	
 gruntbehavior	?StartRangedAttackAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	10	16455f942514	0x61bc0	100.0000	
 gruntbehavior	?StartTargetedAttackAnimation@CGrunt@@QAEHHH@Z	91.5705	91.5705	25	699f33329b6b	0x61940	91.5951	
 gruntbehavior	?StartToolUseAnimation@CGrunt@@QAEHHH@Z	95.3490	95.3490	36	5efffbd98867	0x65630	96.2980	
 gruntbehavior	?StartWalkAnimation@CGrunt@@QAEHXZ	98.2778	98.2778	24	3eaffb363a4e	0x637a0	98.2778	
 gruntbehavior	?StepAttackAction@CGrunt@@QAEHXZ	100.0000	100.0000	1	84fd4a8ab460	0x6b260	100.0000	
 gruntbehavior	?StepAttackFire@CGrunt@@UAEHXZ	100.0000	100.0000	36	0767d6e9d94c	0x61cb0	100.0000	
-gruntbehavior	?StepBehavior@CGrunt@@UAEXPAD@Z	92.5490	92.5490	88	ca0f45fcab11	0x5d210	92.5490	
+gruntbehavior	?StepBehavior@CGrunt@@UAEXPAD@Z	92.5490	92.5490	89	cc6141477a97	0x5d210	92.5490	
 gruntbehavior	?StepCombatReaction@CGrunt@@QAEHW4PickupType@@HHHHHH0@Z	98.1691	98.1691	47	39c634dfc6a5	0x646b0	98.1691	
 gruntbehavior	?UpdateArrival@CGrunt@@QAEHHH@Z	96.9730	96.9730	55	d72f5de9dd73	0x62110	96.9730	
 gruntbehavior	?UpdateAttackIdleAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	37	1b32203bf2f7	0x617c0	100.0000	
@@ -2056,7 +2056,7 @@ gruntbehavior	?UpdateVehicleUseAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	32	620
 gruntbehavior	?UpdateWalkAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	12	a7a64288d825	0x63b60	100.0000	
 gruntbricklayerstep	?StepBrickLayerBehavior@CGrunt@@QAEHXZ	98.5076	98.5076	40	3a31de215d3b	0xecc90	98.5076	
 gruntchargestep	?StepDumbChaserBehavior@CGrunt@@QAEHXZ	95.9763	95.9118	44	5722124ad061	0xef6b0	95.9763	
-gruntcombat	?ApplyCombatHitEffects@CGrunt@@QAEHW4PickupType@@HHHHHH0@Z	86.1670	86.1670	62	11d5b95e16da	0x597a0	86.1670	
+gruntcombat	?ApplyCombatHitEffects@CGrunt@@QAEHW4PickupType@@HHHHHH0@Z	86.1670	86.1670	63	4b78f9b530e3	0x597a0	86.1670	
 gruntcombat	?AttackGrunt@CGrunt@@QAEHHHHH@Z	96.6270	96.6270	24	1c27fc1c3f54	0x5b050	96.6270	
 gruntcombat	?BeginAttack@CGrunt@@QAEHHH@Z	98.7500	98.7500	14	b814f4a251ce	0x5b570	98.7500	
 gruntcombat	?HandleCombatContact@CGrunt@@QAEHHHHHH@Z	97.4074	97.4074	26	62794ff469ba	0x59230	99.1168	
@@ -2784,7 +2784,7 @@ loadgamemenu	?FillGameInfoDialog@@YAXPAUHWND__@@PAVCSaveGame@@@Z	100.0000	100.00
 loadgamemenu	?GruntzLoadGameDlgProc@@YGHPAUHWND__@@IIJ@Z	100.0000	100.0000	5	8f98ad7c00ee	0x9dff0	100.0000	
 loadgamemenu	?LabelGameInfoSlot@@YAXPAUHWND__@@PAUSaveSlot@@HHHH@Z	100.0000	100.0000	3	450143936f35	0x9e2d0	100.0000	
 loadgamemenu	?LoadGameCommand@@YAHPAUHWND__@@HPAVCSaveGame@@@Z	99.6637	99.6637	15	8b7fc9502a6e	0x9e390	99.6637	
-mainmenubuilder	?BuildMainMenuTree@@YAHPAVCMenuTree@@H@Z	100.0000	100.0000	11	5a7f0f283c61	0xa11d0	100.0000	
+mainmenubuilder	?BuildMainMenuTree@@YAHPAVCMenuTree@@H@Z	100.0000	100.0000	12	8cf4059051b1	0xa11d0	100.0000	
 mainmenubuilder	?SetMenuTextRect@@YAXXZ	100.0000	100.0000	1	f58ff91e1747	0xa1190	100.0000	absent
 maplogic	?SerializeScrollState@@YAHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	5	d7b8dba18d3b	0xec230	100.0000	
 mapmgr	??0CBrickzCellNodePool@@QAE@XZ	100.0000	100.0000	3	62ef4ee627c9	0x9e820	100.0000	
@@ -2969,7 +2969,7 @@ multi	?CreateSession@CMulti@@QAEHXZ	97.6241	97.6241	12	c8d93ddbb029	0xbbc90	97.6
 multi	?CustomLevelName@CMulti@@QAE?AVCString@@XZ	100.0000	100.0000	1	cpp:08064dd2c3eb	0xb60d0	100.0000	
 multi	?DeactivatePlayer@CMulti@@QAEHH@Z	100.0000	100.0000	8	1597c69c1160	0xbac90	100.0000	
 multi	?DetectConnectionConfig@CMulti@@QAEHXZ	100.0000	100.0000	7	a6bfe04df9cd	0xb82e0	100.0000	
-multi	?DispatchRecvMsg@CMulti@@QAEHHPADH@Z	99.9740	99.9740	28	53366409f898	0xb9750	99.9740	
+multi	?DispatchRecvMsg@CMulti@@QAEHHPADH@Z	99.9740	99.9740	29	74c56622c291	0xb9750	99.9740	
 multi	?DropLobbyPlayer@CMulti@@QAEHH@Z	97.8814	97.8814	12	25ab20f1aeb4	0xbb510	97.8814	
 multi	?EnterState@CMulti@@UAEHW4GameStateId@@@Z	100.0000	100.0000	9	b8ccacb73478	0xb6330	100.0000	
 multi	?ExchangeLevelChecksums@CMulti@@QAEHH@Z	100.0000	100.0000	14	0f2c2496a133	0xbba10	100.0000	
@@ -3011,7 +3011,7 @@ multi	?RequestMultiplayerPause@CMulti@@QAEHXZ	100.0000	100.0000	5	4891327ecbe0	0
 multi	?ResetPlayerCommands@CMulti@@QAEHH@Z	92.7632	92.7632	12	de7db12eb368	0xbcf20	92.7632	
 multi	?ResolveLocalPlayer@CMulti@@QAEHXZ	100.0000	100.0000	2	83cfd507d3df	0xba7d0	100.0000	
 multi	?RunErrorDialog@CMulti@@QAEHPADP6GHPAUHWND__@@IIJ@ZH@Z	100.0000	100.0000	7	a36a056edc31	0xbc250	100.0000	
-multi	?SelectNetworkProvider@CMulti@@QAEPAUCNetProviderNode@@XZ	100.0000	100.0000	7	66a5ec6d502b	0xb78b0	100.0000	
+multi	?SelectNetworkProvider@CMulti@@QAEPAUCNetProviderNode@@XZ	100.0000	100.0000	8	08e34105d405	0xb78b0	100.0000	
 multi	?SendGameConfig@CMulti@@QAEHPAVCNetPlayerNode@@@Z	100.0000	100.0000	4	e04562ea181f	0xbccd0	100.0000	
 multi	?SendKeepAlive@CMulti@@QAEXXZ	100.0000	100.0000	6	a24499827b78	0xbc420	100.0000	
 multi	?SendPacketTo@CMulti@@QAEHPAVCNetPlayerNode@@PAXHH@Z	100.0000	100.0000	4	ec39b0111cbe	0xb9500	100.0000	
@@ -4470,7 +4470,7 @@ visualandmarkerlogic	?SerializeDispatch@CMenuSparkle@@UAEHPAVCFileMemBase@@W4Ser
 wapcompress	?WapCompress@@YAHPAEPAK0K@Z	100.0000	100.0000	30	e98bbf2417b9	0x1853b0	100.0000	
 winapicdrom	??1CRegMgr@@QAE@XZ	100.0000	100.0000	1	cpp:42df66ce0d05	0x201f0	100.0000	
 winapicdrom	?CheckCdRomRegistry@@YADXZ	100.0000	100.0000	5	2c8978812323	0x1fde0	100.0000	
-winapicdrom	?FileExists@?A0xd84d0d674a5580a4@@YAHPBD@Z	100.0000	100.0000	1	d930fdc86484	0x1fd70	100.0000	
+winapicdrom	?FileExists@?A0xf07d6c09a448808b@@YAHPBD@Z	100.0000	100.0000	1	d930fdc86484	0x1fd70	100.0000	
 winapicdrom	?GetGruntzDriveLetter@@YADXZ	100.0000	100.0000	5	152ee7287d95	0x1ffe0	100.0000	
 winapicdrom	?IsGruntzCDInAnyDrive@@YAHXZ	100.0000	100.0000	1	cd3aa3f5108b	0x1fd50	100.0000	
 winmain	_WinMain@16	100.0000	100.0000	27	57f047191949	0x11c860	100.0000	
@@ -4638,8 +4638,8 @@ wwdgrid	?GetNext@CWwdGridIter@@QAEPAUWwdRegion@@XZ	100.0000	100.0000	8	65e0c6c1a
 wwdgrid	?Init@CWwdGridIter@@QAEPAUWwdRegion@@PAVCWwdGrid@@UWwdRect@@H@Z	95.5000	95.5000	5	02073db3d8a3	0x191b10	95.5000	
 wwdgrid	?Query@CWwdGrid@@QAEHUWwdRect@@H@Z	99.9250	99.9250	6	1f7c294c292c	0x1918c0	99.9250	
 wwdgrid	?Remove@CWwdGrid@@QAEXPAUWwdRegion@@@Z	100.0000	100.0000	2	2bfab4d73e6a	0x191890	100.0000	
-wwdgrid	?Setup@CWwdGrid@@QAEHUtagRECT@@@Z	100.0000	100.0000	8	428b1ec549a6	0x191770	100.0000	
-wwdgrid	?Setup@CWwdGrid@@QAEHUtagRECT@@HH@Z	99.9658	99.9658	8	428b1ec549a6	0x1915c0	99.9658	
+wwdgrid	?Setup@CWwdGrid@@QAEHUtagRECT@@@Z	100.0000	100.0000	9	9b5889ad6ca0	0x191770	100.0000	
+wwdgrid	?Setup@CWwdGrid@@QAEHUtagRECT@@HH@Z	99.9658	99.9658	9	9b5889ad6ca0	0x1915c0	99.9658	
 wwdgrid	?Start@CWwdGridIter@@QAEPAUWwdRegion@@PAVCWwdGrid@@H@Z	100.0000	100.0000	3	ac8c5c9f0e52	0x191ad0	100.0000	
 wwdobjmgr	$anon_data_556ccf39603b21d64214335c4a37ca2df15022449f7ef989654dd0d1f4129d24_0	100.0000	100.0000	1	cpp:11acfc2de0ce		100.0000	
 wwdobjmgr	$anon_data_6ea349d7ea4527fd3730c6c656efce6c099d6b7845c975d7d2ebb2b6896becc5_0	100.0000	100.0000	1	cpp:11acfc2de0ce		100.0000	

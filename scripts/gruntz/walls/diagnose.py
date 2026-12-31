@@ -13,7 +13,7 @@ The ladder (AGENTS.md): the FIRST divergence class decides the wall.
   inline     the call-target multisets differ - a callee was expanded on
              one side and called on the other (or a call-set member is
              missing). Inspect `gruntz walls inline-model --gap` and
-             docs/patterns/inline-budget-emits-ool-comdat.md; a call-set
+             docs/vc5/patterns/inline-budget-emits-ool-comdat.md; a call-set
              difference alone does not establish a budget deficit.
   cfg        call sets agree but branch/return counts differ - control-flow
              reconstruction (arm shape, tail merge, loop form). Check actual
@@ -264,7 +264,7 @@ def diagnose(token: str, show_asm: bool = False, *, show_source: bool = False) -
         print(f"  class: REGALLOC/SCHEDULING - same call multiset and branch/return counts, "
               f"bytes first differ at +{first:#x}; instruction selection, "
               f"lifetime or allocation "
-              f"(see docs/patterns/INDEX.md for evidence limits)")
+              f"(see docs/vc5/patterns/INDEX.md for evidence limits)")
         print("  provisional: branch destinations and side-effect reachability are not "
               "verified; audit semantic edges before compiler-state work")
     else:

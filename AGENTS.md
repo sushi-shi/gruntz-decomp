@@ -119,17 +119,17 @@ Matching rules that are easy to get wrong:
 - `DATA(...)` records identity, not linker placement. Write pooled strings and
   FP constants bare; `DATA_COMPGEN` only where the oracles cannot reach.
   Header COMMONs and per-TU header-static copies go in
-  `config/retail/data_compgen.tsv` (see `docs/data-attribution.md`).
+  `config/retail/data_compgen.tsv` (see `docs/matching/data-attribution.md`).
 - Never model an interior address as separate storage; refine the owner.
 - Aggregate objdiff data percentages do not prove `.data`/`.bss` correctness.
-- Marker vocabulary: `docs/comment-markers.md`.
+- Marker vocabulary: `docs/matching/comment-markers.md`.
 
 ## Repository hygiene
 
 - Tool inputs in `config/`, generated output in ignored `build/`, history in
   Git. Docs describe current usage and contracts only: no diaries, score
   snapshots, or campaign logs.
-- `docs/patterns/` is a small mechanism reference; follow its README.
+- `docs/vc5/patterns/` is a small mechanism reference; follow its README.
 - C++ comments are operational only: markers, ABI/codegen constraints,
   unsafe-seam explanations. No history, addresses, scores, or banners.
 - Keep every gate green. Preserve concurrent changes; stage only your unit

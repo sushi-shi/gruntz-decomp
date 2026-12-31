@@ -9,8 +9,8 @@
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/Play.h>
+#include <Gruntz/SaveGame.h>
 #include <Gruntz/SaveSlotCtrlId.h>
-#include <Io/SaveGame.h>
 
 DATA(0x00245ca4)
 CSaveGame* g_dlgLoadSink = NULL;

@@ -2,7 +2,7 @@
 #
 # PURE DATA - no prose. Per-unit rationale (why a TU exists / was split / absorbed
 # another) lives in https://github.com/sushi-shi/gruntz-decomp/blob/b27b05deb249e4cacbb29f55f17b469ecfe56f26/docs/tu-partition-brief.md; the compile-flag evidence lives in
-# docs/linker-flags.md. This file is machine-edited in bulk, so comments here both
+# docs/vc5/linker-flags.md. This file is machine-edited in bulk, so comments here both
 # rot and get eaten by sweeps.
 #
 # [build]  global toolchain config, passed through to the objdiff scratch block.
@@ -413,21 +413,21 @@ flags = "cpp-rtti"
 
 [[unit]]
 unit = "filestream"
-source = "src/Io/FileStream.cpp"
+source = "src/Gruntz/FileStream.cpp"
 flags = "cpp"
 
 [[unit]]
 unit = "savegame"
-source = "src/Io/SaveGame.cpp"
+source = "src/Gruntz/SaveGame.cpp"
 flags = "cpp"
 
 [[unit]]
 unit = "savegamedialogs"
-source = "src/Io/SaveGameDialogs.cpp"
+source = "src/Gruntz/SaveGameDialogs.cpp"
 flags = "cpp-rtti"
 [[unit]]
 unit = "rezmgr"
-source = "src/Rez/RezMgr.cpp"
+source = "src/Gruntz/RezMgr.cpp"
 flags = "cpp"
 
 [[unit]]
@@ -579,12 +579,12 @@ flags = "cpp-rtti"
 
 [[unit]]
 unit = "netmgr"
-source = "src/Net/NetMgr.cpp"
+source = "src/NetMgr/NetMgr.cpp"
 flags = "cpp"
 
 [[unit]]
 unit = "netmgrerror"
-source = "src/Net/NetMgrReportError.cpp"
+source = "src/NetMgr/NetMgrReportError.cpp"
 flags = "cpp"
 
 [[unit]]
@@ -909,7 +909,7 @@ flags = "cpp"
 
 [[unit]]
 unit = "winapicdrom"
-source = "src/Utils/WinAPICdRom.cpp"
+source = "src/Gruntz/WinAPICdRom.cpp"
 flags = "cpp"
 
 [[unit]]
@@ -1051,7 +1051,7 @@ source = "src/DDrawMgr/FaderShape.cpp"
 flags = "cpp"
 [[unit]]
 unit = "engstrrendertext"
-source = "src/Wap32/EngStrRenderText.cpp"
+source = "src/Gruntz/EngStrRenderText.cpp"
 flags = "cpp"
 
 [[unit]]
@@ -1112,22 +1112,22 @@ flags = "cpp"
 
 [[unit]]
 unit = "netcmdslot"
-source = "src/Net/NetCmdSlot.cpp"
+source = "src/Gruntz/NetCmdSlot.cpp"
 flags = "cpp"
 
 [[unit]]
 unit = "netsessionmgr"
-source = "src/Net/NetSessionMgr.cpp"
+source = "src/Gruntz/NetSessionMgr.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
 unit = "netlobbydialogs"
-source = "src/Net/LobbyDialogs.cpp"
+source = "src/Gruntz/LobbyDialogs.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
 unit = "multihelpdlg"
-source = "src/Net/MultiHelpDlg.cpp"
+source = "src/Gruntz/MultiHelpDlg.cpp"
 flags = "cpp-rtti"
 [[unit]]
 unit = "imagepool"
@@ -1181,7 +1181,7 @@ flags = "cpp"
 
 [[unit]]
 unit = "latencylist"
-source = "src/Net/LatencyList.cpp"
+source = "src/Gruntz/LatencyList.cpp"
 flags = "cpp"
 
 [[unit]]

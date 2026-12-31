@@ -12,8 +12,8 @@
 #include <DDrawMgr/PaletteSize.h>
 #include <DDrawMgr/PixelShift.h>
 #include <Dsndmgr/SoundBankLoad.h>
+#include <Gruntz/FileStream.h>
 #include <Image/Image.h>
-#include <Io/FileStream.h>
 #include <SafeDelete.h>
 
 #include <ddraw.h>
@@ -1080,9 +1080,7 @@ IDirectDrawSurface* CDDrawDeviceManager::GetGDISurface() {
     IDirectDrawSurface* surf = NULL;
     i32 hr = m_device->GetGDISurface(&surf);
     if (hr != 0) {
-        DDrawLogLine(
-            "CDirectDrawMgr::GetGDISurface() - Cannot get the GDI surface!\r\n"
-        );
+        DDrawLogLine("CDirectDrawMgr::GetGDISurface() - Cannot get the GDI surface!\r\n");
         return NULL;
     }
     return surf;

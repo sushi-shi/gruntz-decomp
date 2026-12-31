@@ -5,11 +5,11 @@
 
 #include <Enums.h>
 #include <Gruntz/ColorTint.h>
+#include <Gruntz/NetLobby.h>
 #include <Gruntz/ObList.h>
 #include <Gruntz/PlayerSlot.h>
 #include <Gruntz/String.h>
 #include <Ints.h>
-#include <Net/NetLobby.h>
 #include <Wap32/Object.h>
 
 class CString;

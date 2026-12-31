@@ -43,9 +43,9 @@ Do not call a wall class N while class N-1 still diverges.
 
 `/O2` on cl 5.0 is `/Ob1`: unmarked ordinary non-template functions stay calls.
 Instantiated template members can expand without `inline`
-(`docs/patterns/vc5-template-members-inline-without-inline-keyword.md`).
+(`docs/vc5/patterns/vc5-template-members-inline-without-inline-keyword.md`).
 Eligible bodies expand under a per-CALLER budget
-(`docs/patterns/inline-budget-emits-ool-comdat.md`; cl 5.0 has no VC6 S=14
+(`docs/vc5/patterns/inline-budget-emits-ool-comdat.md`; cl 5.0 has no VC6 S=14
 cliff).
 
 - The class is **inline / call-set**, not "inline budget". A call-count delta
@@ -110,5 +110,5 @@ IL-diff verb.
 
 A reproducibly bounded residue stays visible through the derived inventory,
 the MAX ledger, and a valid `@early-stop` marker; never a hand-kept wall
-ledger. Consolidate a reusable lever under `docs/patterns/README.md` only with
+ledger. Consolidate a reusable lever under `docs/vc5/patterns/README.md` only with
 bounded A/B evidence.

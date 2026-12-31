@@ -9,13 +9,13 @@
 #include <DDrawMgr/DDrawWorkerHost.h>
 #include <Enums.h>
 #include <Globals.h>
+#include <Gruntz/FileStream.h>
 #include <Gruntz/GameLevelInline.h>
 #include <Gruntz/ImageSets.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
 #include <Io/FileMem.h>
-#include <Io/FileStream.h>
 #include <Pix16.h>
 #include <RectMacros.h>
 #include <Rez/RezArchiveEntry.h>

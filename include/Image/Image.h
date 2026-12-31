@@ -5,8 +5,8 @@
 
 #include <DDrawMgr/DDSurface.h>
 #include <Enums.h>
+#include <Gruntz/FileStream.h>
 #include <Image/RezDecodeKind.h>
-#include <Io/FileStream.h>
 
 class CDDrawDeviceManager;
 

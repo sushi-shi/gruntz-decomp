@@ -15,13 +15,13 @@
 #include <Gruntz/PickupType.h>
 #include <Gruntz/PlayerCommandKind.h>
 #include <Gruntz/QuestLevel.h>
+#include <Gruntz/SaveGame.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/State.h>
 #include <Gruntz/StatusBarDock.h>
 #include <Gruntz/Timer.h>
 #include <Gruntz/View.h>
 #include <Gruntz/ViewportResizeMode.h>
-#include <Io/SaveGame.h>
 #include <Rez/FrameClock.h>
 
 class MidiManager;

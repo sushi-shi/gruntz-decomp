@@ -9,6 +9,7 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/Multi.h>
+#include <Gruntz/NetLobby.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/Resolution.h>
 #include <Gruntz/SoundCue.h>
@@ -19,8 +20,7 @@
 #include <Gruntz/State.h>
 #include <Gruntz/Wnd.h>
 #include <MsgParam.h>
-#include <Net/NetLobby.h>
-#include <Net/NetMgr.h>
+#include <NetMgr/NetMgr.h>
 #include <RectMacros.h>
 #include <Rez/RezSync.h>
 #include <Utils/MapTyped.h>

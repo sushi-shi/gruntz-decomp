@@ -83,7 +83,7 @@ retail to prove each accessor exists.
 
 [references/levers.md](references/levers.md) catalogs the levers that have
 produced exact closures; scan it so the search is not limited to the first
-familiar explanation. `docs/patterns/INDEX.md` lists compiler mechanisms.
+familiar explanation. `docs/vc5/patterns/INDEX.md` lists compiler mechanisms.
 
 For each candidate, name the source change and the expected emitted delta,
 run `gruntz match <unit>`, and compare from the first
@@ -131,7 +131,7 @@ caller's allocation.
 Use meaningful ownership and natural scopes, never dummy locals or arbitrary
 blocks to force allocation. Record which lifetime controls were compiled and
 what changed. Stop if the remaining difference has no supported edit. See
-[Scopes and stack slots](../../../docs/patterns/switch-arm-locals-overlay-only-when-scoped.md)
+[Scopes and stack slots](../../../docs/vc5/patterns/switch-arm-locals-overlay-only-when-scoped.md)
 and the local-census section of [the lever catalog](references/levers.md).
 
 ## Classify the plateau

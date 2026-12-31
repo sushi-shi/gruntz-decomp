@@ -4,7 +4,7 @@ Every label the pipeline reads is a MACRO with one canonical spelling
 (AGENTS.md): 8-digit lowercase addresses, unpadded lowercase hex sizes, one
 line per invocation (every label consumer is a single-line scan). Retired
 comment-form label rows are FATAL; comment @markers come from the closed
-vocabulary (docs/comment-markers.md); a volatile `_$E<n>` ordinal is
+vocabulary (docs/matching/comment-markers.md); a volatile `_$E<n>` ordinal is
 emission-order state, never a source label.
 
 RVA binding: an RVA(..) annotates the declaration after it, so the next
@@ -67,7 +67,7 @@ def scan(path: Path):
         m = MARKER_RE.match(ln)
         if m and m.group(1) not in ALLOWED_MARKERS:
             out.append((i, f"@{m.group(1)} is not a blessed comment marker "
-                           "(docs/comment-markers.md) - write plain prose",
+                           "(docs/matching/comment-markers.md) - write plain prose",
                         ln.strip()[:90]))
     raw_lines = raw.splitlines()
     for i, ln in enumerate(blank_comments(raw).splitlines(), 1):

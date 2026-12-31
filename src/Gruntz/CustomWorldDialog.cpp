@@ -11,12 +11,12 @@
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
+#include <Gruntz/NetLobby.h>
 #include <Gruntz/PortalPath.h>
 #include <Gruntz/Utils.h>
 #include <Gruntz/WaitCursorScope.h>
 #include <Ints.h>
 #include <MsgParam.h>
-#include <Net/NetLobby.h>
 #include <Wwd/WwdFile.h>
 
 #include <direct.h>

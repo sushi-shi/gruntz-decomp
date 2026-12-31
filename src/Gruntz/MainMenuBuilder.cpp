@@ -15,8 +15,8 @@
 #include <Gruntz/MenuPage.h>
 #include <Gruntz/MenuTree.h>
 #include <Gruntz/QuestLevel.h>
+#include <Gruntz/SaveGame.h>
 #include <Gruntz/StartUpPrompt.h>
-#include <Io/SaveGame.h>
 
 RVA_DYNINIT(0x000a1190, 0x29, g_menuTextRect)
 DATA(0x00245d88)

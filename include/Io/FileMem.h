@@ -4,8 +4,8 @@
 #include <rva.h>
 
 #include <Enums.h>
+#include <Gruntz/FileStream.h>
 #include <Ints.h>
-#include <Io/FileStream.h>
 
 class CFileMemBase {
 public:

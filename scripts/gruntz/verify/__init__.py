@@ -100,7 +100,7 @@ _QUERY_ONLY = ("layout", "library-data-refs", "vtable-scan")
 _STANDALONE = ("constants", "enum-reuse")
 
 #: tier label -> verb, where the two spellings differ. gruntz.verify.tiers
-#: labels the bans row `vtable-bans` (so do docs/tooling-map.md and every
+#: labels the bans row `vtable-bans` (so do docs/tooling/tooling-map.md and every
 #: printed tier line), while the module and the verb are `bans`; without this
 #: the label names no runnable command.
 _ALIASES = {"vtable-bans": "bans"}

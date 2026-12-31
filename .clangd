@@ -4,7 +4,7 @@
 # MSVC 5.0 build (gruntz.tool.cl, driven by the ninja `cl` edge) is the sole
 # verdict on correctness; clang is only a READER of this MSVC5-dialect code.
 #
-# Generate the DB first:  python3 -m gruntz.graph.compdb   (see docs/clangd.md)
+# Generate the DB first:  python3 -m gruntz.graph.compdb   (see docs/tooling/clangd.md)
 CompileFlags:
   # The generator writes build/clangd/compile_commands.json; nothing in the
   # matching build writes a repo-root database, so this path is the whole story.

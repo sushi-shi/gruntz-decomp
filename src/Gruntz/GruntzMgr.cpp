@@ -38,6 +38,7 @@
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FaderMgr.h>
 #include <Gruntz/FaderSettings.h>
+#include <Gruntz/FileStream.h>
 #include <Gruntz/FontConfig.h>
 #include <Gruntz/Fonts.h>
 #include <Gruntz/GameLevel.h>
@@ -71,11 +72,13 @@
 #include <Gruntz/MovieEntryId.h>
 #include <Gruntz/MovieId.h>
 #include <Gruntz/Multi.h>
+#include <Gruntz/NetLobby.h>
 #include <Gruntz/PathBuffer.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/PortalPath.h>
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/Resolution.h>
+#include <Gruntz/SaveGame.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialCounter.h>
 #include <Gruntz/SoundCue.h>
@@ -98,12 +101,9 @@
 #include <Image/ImageSet.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
-#include <Io/FileStream.h>
 #include <Io/MoviePlayer.h>
-#include <Io/SaveGame.h>
 #include <Lith/BDefs.h>
-#include <Net/NetLobby.h>
-#include <Net/NetMgr.h>
+#include <NetMgr/NetMgr.h>
 #include <Pix16.h>
 #include <RectMacros.h>
 #include <Rez/FrameClock.h>

@@ -60,6 +60,7 @@
 #include <Gruntz/PlayerCommandKind.h>
 #include <Gruntz/PlayStringId.h>
 #include <Gruntz/QuestLevel.h>
+#include <Gruntz/SaveGame.h>
 #include <Gruntz/SBI_Image.h>
 #include <Gruntz/SbiMenuItemState.h>
 #include <Gruntz/SerialArchive.h>
@@ -87,7 +88,6 @@
 #include <Image/ImageSet.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
-#include <Io/SaveGame.h>
 #include <Pix16.h>
 #include <Rez/FrameClock.h>
 #include <Rez/RezArchive.h>

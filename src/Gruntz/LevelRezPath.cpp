@@ -3,9 +3,9 @@
 #include <rva.h>
 
 #include <Enums.h>
+#include <Gruntz/FileStream.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LevelArea.h>
-#include <Io/FileStream.h>
 #include <Rez/RezArchive.h>
 #include <Rez/RezArchiveEntry.h>
 #include <Rez/RezTypeTag.h>

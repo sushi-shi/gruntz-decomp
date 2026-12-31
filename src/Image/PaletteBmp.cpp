@@ -3,10 +3,10 @@
 #include <rva.h>
 
 #include <DDrawMgr/DirPal.h>
+#include <Gruntz/FileStream.h>
 #include <Image/ImagePaletteNode.h>
 #include <Image/ImagePool.h>
 #include <Ints.h>
-#include <Io/FileStream.h>
 
 RVA(0x00177480, 0x169)
 i32 CDibPal::InitBmp(const char* path, u32 flags) {

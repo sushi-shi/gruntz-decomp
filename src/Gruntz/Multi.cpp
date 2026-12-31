@@ -24,6 +24,7 @@
 #include <Gruntz/CurPlayer.h>
 #include <Gruntz/Dialogs.h>
 #include <Gruntz/ErrorStringId.h>
+#include <Gruntz/FileStream.h>
 #include <Gruntz/FontConfig.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameModeId.h>
@@ -35,7 +36,12 @@
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzPlayer.h>
+#include <Gruntz/LobbyDialogs.h>
 #include <Gruntz/Minimap.h>
+#include <Gruntz/NetCmdSlotInline.h>
+#include <Gruntz/NetLobby.h>
+#include <Gruntz/NetLobbyCtrlId.h>
+#include <Gruntz/NetPackets.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/PlayInline.h>
 #include <Gruntz/SoundCue.h>
@@ -52,18 +58,12 @@
 #include <Gruntz/Utils.h>
 #include <Gruntz/VoiceManager.h>
 #include <Gruntz/WorldSoundSet.h>
-#include <Io/FileStream.h>
 #include <MsgParam.h>
-#include <Net/LobbyDialogs.h>
-#include <Net/NetCmdSlotInline.h>
-#include <Net/NetLobby.h>
-#include <Net/NetLobbyCtrlId.h>
-#include <Net/NetMgr.h>
-#include <Net/NetMgrReportError.h>
-#include <Net/NetMsgId.h>
-#include <Net/NetPackets.h>
-#include <Net/NetProviderNode.h>
-#include <Net/NetSlotState.h>
+#include <NetMgr/NetMgr.h>
+#include <NetMgr/NetMgrReportError.h>
+#include <NetMgr/NetMsgId.h>
+#include <NetMgr/NetProviderNode.h>
+#include <NetMgr/NetSlotState.h>
 #include <Rez/FrameClock.h>
 #include <Rez/RezArchive.h>
 #include <Rez/RezSync.h>
@@ -876,16 +876,10 @@ CNetProviderNode* CMulti::SelectNetworkProvider() {
             if (store != NULL && g_serviceId != NET_SERVICE_NONE) {
                 store->Set("Service", g_serviceId);
                 {
-                    store->Set(
-                        "Player Name",
-                        static_cast<const char*>(PlayerName())
-                    );
+                    store->Set("Player Name", static_cast<const char*>(PlayerName()));
                 }
                 {
-                    store->Set(
-                        "Game Name",
-                        static_cast<const char*>(GameName())
-                    );
+                    store->Set("Game Name", static_cast<const char*>(GameName()));
                 }
             }
         }
@@ -896,10 +890,7 @@ CNetProviderNode* CMulti::SelectNetworkProvider() {
                 if (g_serviceId != NET_SERVICE_NONE) {
                     store->Set("Service", g_serviceId);
                 }
-                store->Set(
-                    "Player Name",
-                    static_cast<const char*>(PlayerName())
-                );
+                store->Set("Player Name", static_cast<const char*>(PlayerName()));
             }
         }
     }
@@ -1868,10 +1859,7 @@ i32 CMulti::DispatchRecvMsg(i32 senderId, char* packet, i32 packetSize) {
                 result.Format("*** A player had a different version of the game.");
             }
             if (g_netMessageEditHwnd != NULL) {
-                AppendEditLine(
-                    g_netMessageEditHwnd,
-                    static_cast<const char*>(result)
-                );
+                AppendEditLine(g_netMessageEditHwnd, static_cast<const char*>(result));
             } else {
                 (static_cast<CGameText*>(NetGameMgr()->ChatLog()))
                     ->AddMessage(result, GAME_TEXT_FLAGS_NONE, 0x11);

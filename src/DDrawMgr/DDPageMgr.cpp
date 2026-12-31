@@ -9,8 +9,8 @@
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <DDrawMgr/PaletteSize.h>
 #include <DDrawMgr/PixelShift.h>
+#include <Gruntz/FileStream.h>
 #include <Ints.h>
-#include <Io/FileStream.h>
 #include <Io/MoviePlayer.h>
 #include <Io/MoviePlayerInline.h>
 #include <RectMacros.h>

@@ -2,8 +2,8 @@
 
 #include <rva.h>
 
-#include <Net/LatencyList.h>
-#include <Net/NetConnectionType.h>
+#include <Gruntz/LatencyList.h>
+#include <NetMgr/NetConnectionType.h>
 
 RVA(0x00037910, 0x70)
 i32 CLatencyList::Dispatch(i32 mode) {
