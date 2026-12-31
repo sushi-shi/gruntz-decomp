@@ -42,7 +42,7 @@ public:
 
     i32 AdvanceAnimationAndDeleteWhenComplete();
     void ScanTargets(b32 returned);
-    b32 StartSound(const char* key);
+    b32 LaunchSound(const char* key);
     void StopSound();
     void SetFlightAnimation(i32 index);
     virtual void AdvanceMotion() OVERRIDE;

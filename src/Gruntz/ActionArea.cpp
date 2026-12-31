@@ -94,8 +94,8 @@ i32 CActionArea::UpdateLightPulse() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00008580, 0x5e)
-b32 CActionArea::ApplyColor(ActionAreaColor color) {
-    switch (color) {
+b32 CActionArea::Init(i32 color) {
+    switch (static_cast<ActionAreaColor>(color)) {
         case ACTION_AREA_BLUE:
             SetImageSetByName("GAME_ACTIONAREA_BLUE");
             m_wwdObject->GetImageSet()->SetAllShadeModes(SHADE_ALPHA_16);

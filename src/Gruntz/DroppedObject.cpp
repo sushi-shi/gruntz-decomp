@@ -299,8 +299,7 @@ void CDroppedObject::FireActivation(i32 id) {
 RVA(0x000c6d30, 0x2ac)
 void CDroppedObject::RegisterActs() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CDroppedObject>::s_table[id] =
-        static_cast<CActHandler>(&CDroppedObject::AdvanceFall);
+    CActRegPool<CDroppedObject>::s_table[id] = static_cast<CActHandler>(&CDroppedObject::Dropping);
 
     ACT_NAME_ID(id2, "B")
     CActRegPool<CDroppedObject>::s_table[id2] =
@@ -308,7 +307,7 @@ void CDroppedObject::RegisterActs() {
 }
 
 RVA(0x000c7090, 0x230)
-i32 CDroppedObject::AdvanceFall() {
+i32 CDroppedObject::Dropping() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     m_fallY += g_frameDelta * m_fallSpeed;
     i32 screenY = static_cast<i32>(m_fallY + 0.5);

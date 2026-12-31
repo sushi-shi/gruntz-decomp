@@ -178,7 +178,7 @@ b32 CProjectile::LaunchProjectile(
         case PICKUP_WINGZ: {
             key = "GRUNTZ_WINGZGRUNT_PROJECTILE";
             m_timePerTile = g_buteMgr.GetDword("Projectile", "WingzProjectileTimePerTile", 3000);
-            StartSound("GRUNTZ_WINGZGRUNT_WINGZGRUNTLOOP");
+            LaunchSound("GRUNTZ_WINGZGRUNT_WINGZGRUNTLOOP");
             m_isArcing = false;
             i32 tileDx =
                 abs((m_targetPxX >> TILE_SHIFT_PX) - (m_object->m_screenX >> TILE_SHIFT_PX));
@@ -286,7 +286,7 @@ void CProjectile::AdvanceMotion() {
 
     if (m_weaponType == PICKUP_WINGZ) {
         if (::PtInRect(g_gameReg->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
-            StartSound("GRUNTZ_WINGZGRUNT_PROJECTILELOOP");
+            LaunchSound("GRUNTZ_WINGZGRUNT_PROJECTILELOOP");
         } else {
             StopSound();
         }
@@ -816,7 +816,7 @@ b32 CTimeBomb::SerializeDispatch(
 }
 
 RVA(0x000e2190, 0x83)
-b32 CProjectile::StartSound(const char* key) {
+b32 CProjectile::LaunchSound(const char* key) {
     if (m_sound == NULL && g_gameReg->IsSoundEnabled() != false) {
         SoundCue* cue = g_gameReg->World()->SoundRegistry()->FindCue(key);
         if (cue != NULL && cue->GetSound() != NULL) {

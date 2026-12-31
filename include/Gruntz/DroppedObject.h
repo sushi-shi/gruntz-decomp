@@ -27,7 +27,7 @@ public:
     CDroppedObject(CGameObject* obj);
     static void RegisterActs();
     virtual void FireActivation(i32 id) OVERRIDE;
-    i32 AdvanceFall();
+    i32 Dropping();
 
     double m_fallSpeed;
     double m_fallY;

@@ -23,7 +23,7 @@ public:
 
     virtual void FireActivation(i32 id) OVERRIDE;
 
-    b32 ApplyColor(ActionAreaColor color);
+    b32 Init(i32 color);
 
     RVA(0x00007f80, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
