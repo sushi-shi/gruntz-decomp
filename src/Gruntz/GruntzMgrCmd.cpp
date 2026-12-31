@@ -510,7 +510,7 @@ i32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
             if (!LoadLevel(si->m_levelId, false, 1)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 0x421);
             }
-            if (!RestoreGameFromFile(this, si->m_serial)) {
+            if (!RestoreGameFromFile(this, si->m_savePath)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 0x465);
             }
             ApplySavedVideoMode();

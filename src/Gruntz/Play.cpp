@@ -315,7 +315,7 @@ void CPlay::ReleaseResources() {
         m_mgr->SetBuiltInBattlezLevel(false);
         m_mgr->m_strWorldFile.Empty();
     }
-    m_saveSlot.m_type = 0;
+    m_saveSlot.m_flags = SAVESLOT_EMPTY;
     i32 t = 0;
     do {
         g_gameReg->GetPlayer(t).m_active = false;

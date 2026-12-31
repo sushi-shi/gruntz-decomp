@@ -3376,7 +3376,7 @@ i32 CGruntzMgr::Quicksave() {
     }
     FillSaveInfo(m_saveInfoRec, NULL);
 
-    if (g_gameReg->m_saveGame->Save(m_saveInfoRec->m_serial, 0x81a7) == 0) {
+    if (g_gameReg->m_saveGame->Save(m_saveInfoRec->m_savePath, 0x81a7) == 0) {
         ShowModalMessage("ERROR - Cannot Save Game.");
         return 1;
     }
@@ -3421,7 +3421,7 @@ i32 CGruntzMgr::FillSaveInfo(SaveSlot* dst, const char* snapshot) {
     m_saveGame->CopySlot(dst, &src->m_saveSlot);
     m_saveInfoRec = dst;
     if (snapshot) {
-        strncpy(static_cast<char*>(dst->m_snapshot), snapshot, 0x20);
+        strncpy(dst->m_name, snapshot, 0x20);
     }
     return 1;
 }

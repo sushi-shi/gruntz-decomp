@@ -19,7 +19,6 @@
 #include <Gruntz/SaveSlotCtrlId.h>
 #include <Image/Image.h>
 #include <Io/GameSave.h>
-#include <MsgParam.h>
 #include <RectMacros.h>
 #include <RegMgr/RegMgr.h>
 #include <Wap32/ScreenGeometry.h>
@@ -28,81 +27,88 @@
 #include <stdlib.h>
 #include <string.h>
 
-static const i32 s_savePreviewBytes = 0x3843a;
-static const i32 s_savePreviewBitmapOffset = 0xe;
+static const i32 s_previewBmpBytes = sizeof(BITMAPFILEHEADER) + sizeof(BITMAPINFO)
+                                     + SCREEN_HALF_W_PX * SCREEN_HALF_H_PX * sizeof(RGBTRIPLE);
+
+DATA(0x00213a9c)
+i32 g_focusedSlotCommand = -1;
+
+DATA(0x0024c814)
+CDibMgr* g_previewMgr;
+DATA(0x0024c864)
+SaveSlot* g_slotState = NULL;
+DATA(0x0024c868)
+CDib* g_previewImage = NULL;
+DATA(0x0024c86c)
+CSaveGame* g_saveDlgSaveGame = NULL;
 
 RVA(0x000e35f0, 0x77)
 BOOL CALLBACK SaveGameDialogProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
+        case WM_INITDIALOG:
+            g_saveDlgSaveGame = g_gameReg->GetSaveGame();
+            g_focusedSlotCommand = -1;
+            FillSaveDialog(hDlg, g_saveDlgSaveGame);
+            return true;
+
         case WM_COMMAND:
             if (wParam == IDCANCEL) {
                 EndDialog(hDlg, 0);
                 return true;
             }
-            if (DrawSaveGameMenu(hDlg, wParam, g_saveDlgSink) != 0) {
+            if (SaveGameCommand(hDlg, wParam, g_saveDlgSaveGame)) {
                 return true;
             }
-
-        default:
-            return false;
-        case WM_INITDIALOG: {
-            CSaveGame* v = g_gameReg->GetSaveGame();
-            g_savedMenuCmd = -1;
-            g_saveDlgSink = v;
-            FillSaveDialog(hDlg, v);
-            return true;
-        }
+            break;
     }
+    return false;
 }
 
 RVA(0x000e3690, 0x2ec)
 BOOL CALLBACK LevelPreviewDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
         case WM_PAINT: {
-            HWND item = GetDlgItem(hDlg, CTRL_SAVESLOT_PREVIEW_IMAGE);
-            if (g_previewMgr == NULL || g_previewImage == NULL || item == NULL) {
+            HWND imageControl = GetDlgItem(hDlg, CTRL_SAVESLOT_PREVIEW_IMAGE);
+            if (g_previewMgr == NULL || g_previewImage == NULL || imageControl == NULL) {
                 return true;
             }
-            RECT wr;
-            GetWindowRect(item, &wr);
+            RECT rect;
+            GetWindowRect(imageControl, &rect);
             POINT pt;
-            SET_POINT_COMPONENTS(pt, wr.left, wr.top);
+            SET_POINT_COMPONENTS(pt, rect.left, rect.top);
             ScreenToClient(hDlg, &pt);
-            i32 dx = pt.x;
-            i32 dy = pt.y;
-            i32 w = wr.right - wr.left - 1;
-            i32 h = wr.bottom - wr.top - 1;
-            if (w >= SCREEN_HALF_W_PX) {
-                dx += (w - SCREEN_HALF_W_PX) / 2;
-                w = SCREEN_HALF_W_PX;
+            i32 x = pt.x;
+            i32 y = pt.y;
+            i32 width = rect.right - rect.left - 1;
+            i32 height = rect.bottom - rect.top - 1;
+            if (width >= SCREEN_HALF_W_PX) {
+                x += (width - SCREEN_HALF_W_PX) / 2;
+                width = SCREEN_HALF_W_PX;
             }
-            if (h >= SCREEN_HALF_H_PX) {
-                dy += (h - SCREEN_HALF_H_PX) / 2;
-                h = SCREEN_HALF_H_PX;
+            if (height >= SCREEN_HALF_H_PX) {
+                y += (height - SCREEN_HALF_H_PX) / 2;
+                height = SCREEN_HALF_H_PX;
             }
             PAINTSTRUCT ps;
             BeginPaint(hDlg, &ps);
             HDC hdc = ps.hdc;
             SetStretchBltMode(hdc, COLORONCOLOR);
-            CDib* img = g_previewImage;
-            img->Blt(hdc, dx, dy, w, h);
+            g_previewImage->Blt(hdc, x, y, width, height);
             EndPaint(hDlg, &ps);
             return true;
         }
-        case WM_INITDIALOG: {
+        case WM_INITDIALOG:
             if (g_slotState == NULL) {
                 EndDialog(hDlg, 0);
                 return true;
             }
             g_previewMgr = new CDibMgr;
-
-            if (g_previewMgr->Init(g_gameReg->m_owner->m_hInstance, hDlg, 0) == 0) {
+            if (!g_previewMgr->Init(g_gameReg->m_owner->m_hInstance, hDlg, 0)) {
                 break;
             }
-            BuildLevelTitleString(hDlg, g_gameReg->GetSaveGame(), g_slotState);
+            FillGameInfoDialog(hDlg, g_gameReg->GetSaveGame(), g_slotState);
             return true;
-        }
-        case WM_COMMAND: {
+        case WM_COMMAND:
             if (wParam != IDCANCEL && wParam != IDOK) {
                 return false;
             }
@@ -115,7 +121,6 @@ BOOL CALLBACK LevelPreviewDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPa
             }
             EndDialog(hDlg, 0);
             return true;
-        }
     }
     return false;
 }
@@ -125,9 +130,7 @@ BOOL CALLBACK DeleteSaveDialogProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lP
     switch (msg) {
         case WM_INITDIALOG:
             if (g_slotState == NULL) {
-                MsgParam ret;
-                ret.m_slot = g_slotState;
-                EndDialog(hDlg, ret.m_lparam);
+                EndDialog(hDlg, 0);
                 return true;
             }
             SetSaveSlotDialogName(hDlg, g_gameReg->GetSaveGame(), g_slotState);
@@ -138,8 +141,8 @@ BOOL CALLBACK DeleteSaveDialogProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lP
                 return true;
             }
             if (wParam == IDOK) {
-                g_gameReg->GetSaveGame()->CloseTempFile(g_slotState);
-                g_gameReg->GetSaveGame()->Save(NULL, SAVE_STRING_SAVING_GAME);
+                g_gameReg->GetSaveGame()->DeleteSlot(g_slotState);
+                g_gameReg->GetSaveGame()->Save(NULL, IDS_SAVING_GAME);
                 EndDialog(hDlg, 1);
                 return true;
             }
@@ -149,13 +152,11 @@ BOOL CALLBACK DeleteSaveDialogProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lP
 }
 
 RVA(0x000e3b20, 0x86)
-BOOL CALLBACK InfoLineDialogProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+BOOL CALLBACK OverwriteSaveDialogProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
         case WM_INITDIALOG:
             if (g_slotState == NULL) {
-                MsgParam ret;
-                ret.m_slot = g_slotState;
-                EndDialog(hDlg, ret.m_lparam);
+                EndDialog(hDlg, 0);
                 return true;
             }
             SetSaveSlotDialogName(hDlg, g_gameReg->GetSaveGame(), g_slotState);
@@ -194,85 +195,85 @@ BOOL CALLBACK OkCancelDialogProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPar
 }
 
 RVA(0x000e3c60, 0x1a3)
-void FillSaveDialog(HWND hWnd, CSaveGame* sg) {
-    if (hWnd == NULL || sg == NULL) {
+void FillSaveDialog(HWND hDlg, CSaveGame* saveGame) {
+    if (hDlg == NULL || saveGame == NULL) {
         return;
     }
     LabelSaveSlot(
-        hWnd,
-        sg->GetSlot(0),
+        hDlg,
+        saveGame->GetSlot(0),
         CTRL_SAVEDLG_SLOT0,
         CTRL_SAVESLOT_LOAD0,
         CTRL_SAVESLOT_INFO0,
         CTRL_SAVESLOT_DELETE0
     );
     LabelSaveSlot(
-        hWnd,
-        sg->GetSlot(1),
+        hDlg,
+        saveGame->GetSlot(1),
         CTRL_SAVEDLG_SLOT1,
         CTRL_SAVESLOT_LOAD1,
         CTRL_SAVESLOT_INFO1,
         CTRL_SAVESLOT_DELETE1
     );
     LabelSaveSlot(
-        hWnd,
-        sg->GetSlot(2),
+        hDlg,
+        saveGame->GetSlot(2),
         CTRL_SAVEDLG_SLOT2,
         CTRL_SAVESLOT_LOAD2,
         CTRL_SAVESLOT_INFO2,
         CTRL_SAVESLOT_DELETE2
     );
     LabelSaveSlot(
-        hWnd,
-        sg->GetSlot(3),
+        hDlg,
+        saveGame->GetSlot(3),
         CTRL_SAVEDLG_SLOT3,
         CTRL_SAVESLOT_LOAD3,
         CTRL_SAVESLOT_INFO3,
         CTRL_SAVESLOT_DELETE3
     );
     LabelSaveSlot(
-        hWnd,
-        sg->GetSlot(4),
+        hDlg,
+        saveGame->GetSlot(4),
         CTRL_SAVEDLG_SLOT4,
         CTRL_SAVESLOT_LOAD4,
         CTRL_SAVESLOT_INFO4,
         CTRL_SAVESLOT_DELETE4
     );
     LabelSaveSlot(
-        hWnd,
-        sg->GetSlot(5),
+        hDlg,
+        saveGame->GetSlot(5),
         CTRL_SAVEDLG_SLOT5,
         CTRL_SAVESLOT_LOAD5,
         CTRL_SAVESLOT_INFO5,
         CTRL_SAVESLOT_DELETE5
     );
     LabelSaveSlot(
-        hWnd,
-        sg->GetSlot(6),
+        hDlg,
+        saveGame->GetSlot(6),
         CTRL_SAVEDLG_SLOT6,
         CTRL_SAVESLOT_LOAD6,
         CTRL_SAVESLOT_INFO6,
         CTRL_SAVESLOT_DELETE6
     );
     LabelSaveSlot(
-        hWnd,
-        sg->GetSlot(7),
+        hDlg,
+        saveGame->GetSlot(7),
         CTRL_SAVEDLG_SLOT7,
         CTRL_SAVESLOT_LOAD7,
         CTRL_SAVESLOT_INFO7,
         CTRL_SAVESLOT_DELETE7
     );
     LabelSaveSlot(
-        hWnd,
-        sg->GetSlot(8),
+        hDlg,
+        saveGame->GetSlot(8),
         CTRL_SAVEDLG_SLOT8,
         CTRL_SAVESLOT_LOAD8,
         CTRL_SAVESLOT_INFO8,
         CTRL_SAVESLOT_DELETE8
     );
     LabelSaveSlot(
-        hWnd,
-        sg->GetSlot(9),
+        hDlg,
+        saveGame->GetSlot(9),
         CTRL_SAVEDLG_SLOT9,
         CTRL_SAVESLOT_LOAD9,
         CTRL_SAVESLOT_INFO9,
@@ -282,75 +283,73 @@ void FillSaveDialog(HWND hWnd, CSaveGame* sg) {
 
 RVA(0x000e3e80, 0x86)
 void LabelSaveSlot(
-    HWND hWnd,
-    SaveSlot* item,
+    HWND hDlg,
+    SaveSlot* slot,
     i32 nameControlId,
     i32 loadControlId,
     i32 infoControlId,
     i32 deleteControlId
 ) {
-    b32 flag;
-    if (TempFileExists(item)) {
-        SetDlgItemTextA(hWnd, nameControlId, item->m_name);
-        flag = true;
+    b32 used;
+    if (TempFileExists(slot)) {
+        SetDlgItemTextA(hDlg, nameControlId, slot->m_name);
+        used = true;
     } else {
-        SetDlgItemTextA(hWnd, nameControlId, "(Empty)");
-        flag = false;
+        SetDlgItemTextA(hDlg, nameControlId, "(Empty)");
+        used = false;
     }
-    EnableWindow(GetDlgItem(hWnd, nameControlId), true);
-    EnableWindow(GetDlgItem(hWnd, loadControlId), true);
-    EnableWindow(GetDlgItem(hWnd, infoControlId), flag);
-    EnableWindow(GetDlgItem(hWnd, deleteControlId), flag);
+    EnableWindow(GetDlgItem(hDlg, nameControlId), true);
+    EnableWindow(GetDlgItem(hDlg, loadControlId), true);
+    EnableWindow(GetDlgItem(hDlg, infoControlId), used);
+    EnableWindow(GetDlgItem(hDlg, deleteControlId), used);
 }
+
 RVA(0x000e3f40, 0x478)
-i32 DrawSaveGameMenu(HWND hDlg, i32 cmd, CSaveGame* obj) {
-    i32 c;
-    if (cmd == IDOK) {
-        c = g_savedMenuCmd;
-        if (c == -1) {
-            return 0;
+b32 SaveGameCommand(HWND hDlg, i32 command, CSaveGame* saveGame) {
+    if (command == IDOK) {
+        command = g_focusedSlotCommand;
+        if (command == -1) {
+            return false;
         }
-    } else {
-        c = cmd;
     }
 
-    if (HIWORD(c) == EN_SETFOCUS) {
-        switch (LOWORD(c)) {
+    if (HIWORD(command) == EN_SETFOCUS) {
+        switch (LOWORD(command)) {
             case CTRL_SAVEDLG_SLOT0:
-                g_savedMenuCmd = CTRL_SAVESLOT_LOAD0;
+                g_focusedSlotCommand = CTRL_SAVESLOT_LOAD0;
                 break;
             case CTRL_SAVEDLG_SLOT1:
-                g_savedMenuCmd = CTRL_SAVESLOT_LOAD1;
+                g_focusedSlotCommand = CTRL_SAVESLOT_LOAD1;
                 break;
             case CTRL_SAVEDLG_SLOT2:
-                g_savedMenuCmd = CTRL_SAVESLOT_LOAD2;
+                g_focusedSlotCommand = CTRL_SAVESLOT_LOAD2;
                 break;
             case CTRL_SAVEDLG_SLOT3:
-                g_savedMenuCmd = CTRL_SAVESLOT_LOAD3;
+                g_focusedSlotCommand = CTRL_SAVESLOT_LOAD3;
                 break;
             case CTRL_SAVEDLG_SLOT4:
-                g_savedMenuCmd = CTRL_SAVESLOT_LOAD4;
+                g_focusedSlotCommand = CTRL_SAVESLOT_LOAD4;
                 break;
             case CTRL_SAVEDLG_SLOT5:
-                g_savedMenuCmd = CTRL_SAVESLOT_LOAD5;
+                g_focusedSlotCommand = CTRL_SAVESLOT_LOAD5;
                 break;
             case CTRL_SAVEDLG_SLOT6:
-                g_savedMenuCmd = CTRL_SAVESLOT_LOAD6;
+                g_focusedSlotCommand = CTRL_SAVESLOT_LOAD6;
                 break;
             case CTRL_SAVEDLG_SLOT7:
-                g_savedMenuCmd = CTRL_SAVESLOT_LOAD7;
+                g_focusedSlotCommand = CTRL_SAVESLOT_LOAD7;
                 break;
             case CTRL_SAVEDLG_SLOT8:
-                g_savedMenuCmd = CTRL_SAVESLOT_LOAD8;
+                g_focusedSlotCommand = CTRL_SAVESLOT_LOAD8;
                 break;
             case CTRL_SAVEDLG_SLOT9:
-                g_savedMenuCmd = CTRL_SAVESLOT_LOAD9;
+                g_focusedSlotCommand = CTRL_SAVESLOT_LOAD9;
                 break;
         }
     }
 
     i32 info = -1;
-    switch (c) {
+    switch (command) {
         case CTRL_SAVESLOT_INFO0:
             info = 0;
             break;
@@ -383,18 +382,18 @@ i32 DrawSaveGameMenu(HWND hDlg, i32 cmd, CSaveGame* obj) {
             break;
     }
     if (info != -1) {
-        g_slotState = obj->GetSlot(info);
+        g_slotState = saveGame->GetSlot(info);
         if (g_slotState == NULL) {
-            return 0;
+            return false;
         }
         EnableWindow(hDlg, false);
         g_gameReg->RunModalDialog("GAME_INFO", LevelPreviewDlgProc, false);
         EnableWindow(hDlg, true);
-        return 0;
+        return false;
     }
 
     i32 del = -1;
-    switch (c) {
+    switch (command) {
         case CTRL_SAVESLOT_DELETE0:
             del = 0;
             break;
@@ -427,142 +426,140 @@ i32 DrawSaveGameMenu(HWND hDlg, i32 cmd, CSaveGame* obj) {
             break;
     }
     if (del != -1) {
-        g_slotState = obj->GetSlot(del);
+        g_slotState = saveGame->GetSlot(del);
         if (g_slotState == NULL) {
-            return 0;
+            return false;
         }
         EnableWindow(hDlg, false);
-        i32 ok = g_gameReg->RunModalDialog("GAME_DELETE", DeleteSaveDialogProc, false);
+        b32 deleted = g_gameReg->RunModalDialog("GAME_DELETE", DeleteSaveDialogProc, false);
         EnableWindow(hDlg, true);
-        if (ok == 0) {
-            return 0;
+        if (!deleted) {
+            return false;
         }
-        FillSaveDialog(hDlg, obj);
-        return 0;
+        FillSaveDialog(hDlg, saveGame);
+        return false;
     }
 
     i32 slot = -1;
-    i32 nameId;
-    switch (c) {
+    i32 nameControlId;
+    switch (command) {
         case CTRL_SAVESLOT_LOAD0:
             slot = 0;
-            nameId = CTRL_SAVEDLG_SLOT0;
+            nameControlId = CTRL_SAVEDLG_SLOT0;
             break;
         case CTRL_SAVESLOT_LOAD1:
             slot = 1;
-            nameId = CTRL_SAVEDLG_SLOT1;
+            nameControlId = CTRL_SAVEDLG_SLOT1;
             break;
         case CTRL_SAVESLOT_LOAD2:
             slot = 2;
-            nameId = CTRL_SAVEDLG_SLOT2;
+            nameControlId = CTRL_SAVEDLG_SLOT2;
             break;
         case CTRL_SAVESLOT_LOAD3:
             slot = 3;
-            nameId = CTRL_SAVEDLG_SLOT3;
+            nameControlId = CTRL_SAVEDLG_SLOT3;
             break;
         case CTRL_SAVESLOT_LOAD4:
             slot = 4;
-            nameId = CTRL_SAVEDLG_SLOT4;
+            nameControlId = CTRL_SAVEDLG_SLOT4;
             break;
         case CTRL_SAVESLOT_LOAD5:
             slot = 5;
-            nameId = CTRL_SAVEDLG_SLOT5;
+            nameControlId = CTRL_SAVEDLG_SLOT5;
             break;
         case CTRL_SAVESLOT_LOAD6:
             slot = 6;
-            nameId = CTRL_SAVEDLG_SLOT6;
+            nameControlId = CTRL_SAVEDLG_SLOT6;
             break;
         case CTRL_SAVESLOT_LOAD7:
             slot = 7;
-            nameId = CTRL_SAVEDLG_SLOT7;
+            nameControlId = CTRL_SAVEDLG_SLOT7;
             break;
         case CTRL_SAVESLOT_LOAD8:
             slot = 8;
-            nameId = CTRL_SAVEDLG_SLOT8;
+            nameControlId = CTRL_SAVEDLG_SLOT8;
             break;
         case CTRL_SAVESLOT_LOAD9:
             slot = 9;
-            nameId = CTRL_SAVEDLG_SLOT9;
+            nameControlId = CTRL_SAVEDLG_SLOT9;
             break;
         default:
-            return 0;
+            return false;
     }
 
     if (slot != -1) {
         char name[0x24];
-        GetDlgItemTextA(hDlg, nameId, name, 0x20);
+        GetDlgItemTextA(hDlg, nameControlId, name, 0x20);
         if (stricmp(name, "(Empty)") == 0) {
             sprintf(name, "Saved Game #%i", slot + 1);
         }
-        if (TempFileExists(obj->GetSlot(slot))) {
-            g_slotState = obj->GetSlot(slot);
+        if (TempFileExists(saveGame->GetSlot(slot))) {
+            g_slotState = saveGame->GetSlot(slot);
             if (g_slotState != NULL) {
                 EnableWindow(hDlg, false);
-                i32 ok = g_gameReg->RunModalDialog("GAME_OVERWRITE", InfoLineDialogProc, false);
+                b32 overwrite =
+                    g_gameReg->RunModalDialog("GAME_OVERWRITE", OverwriteSaveDialogProc, false);
                 EnableWindow(hDlg, true);
-                if (ok == 0) {
-                    return 1;
+                if (!overwrite) {
+                    return true;
                 }
             }
         }
-        obj->InitializeNamedSlotAt(slot, name, g_gameReg);
-        g_gameReg->FillSaveInfo(obj->GetSlot(slot), name);
+        saveGame->InitializeNamedSlotAt(slot, name, g_gameReg);
+        g_gameReg->FillSaveInfo(saveGame->GetSlot(slot), name);
         EndDialog(hDlg, 1);
-        if (!obj->Save(obj->GetSlot(slot)->m_savePath, SAVE_STRING_SAVING_GAME)) {
+        if (!saveGame->Save(saveGame->GetSlot(slot)->m_savePath, IDS_SAVING_GAME)) {
             g_gameReg->ShowModalMessage("ERROR - Cannot Save Game.");
         }
-        return 1;
+        return true;
     }
-    return 0;
+    return false;
 }
 
 RVA(0x000e44e0, 0x2b2)
-void BuildLevelTitleString(HWND hDlg, CSaveGame* gate, SaveSlot* lev) {
+void FillGameInfoDialog(HWND hDlg, CSaveGame* saveGame, SaveSlot* slot) {
     char title[0x80];
-    u8 readBuf[s_savePreviewBytes];
+    u8 bmp[s_previewBmpBytes];
 
     if (!hDlg) {
         return;
     }
-    if (!gate) {
+    if (!saveGame) {
         return;
     }
-    if (!lev) {
+    if (!slot) {
         return;
     }
 
-    if (lev->m_isCustom == false && lev->m_isBattlez == false) {
-
-        i32 n = lev->m_levelId;
+    if (!slot->m_isCustom && !slot->m_isBattlez) {
+        i32 level = slot->m_levelId;
         wsprintfA(
             title,
             "Questz: Stage %d of %s",
-            (n > IDX(QUESTLEVEL_LAST) && n < IDX(QUESTLEVEL_TRAINING_END))
-                ? n - IDX(QUESTLEVEL_LAST)
-                : (n - 1) % 4 + 1,
-            (n > IDX(QUESTLEVEL_LAST) && n < IDX(QUESTLEVEL_TRAINING_END))
+            (level > IDX(QUESTLEVEL_LAST) && level < IDX(QUESTLEVEL_TRAINING_END))
+                ? level - IDX(QUESTLEVEL_LAST)
+                : (level - 1) % QUESTLEVEL_PER_AREA + 1,
+            (level > IDX(QUESTLEVEL_LAST) && level < IDX(QUESTLEVEL_TRAINING_END))
                 ? static_cast<const char*>(CString("Training"))
-                : static_cast<const char*>(g_areaNames[(n - 1) / 4])
+                : static_cast<const char*>(g_areaNames[(level - 1) / QUESTLEVEL_PER_AREA])
         );
-    } else if (lev->m_isBattlez != false && lev->m_isCustom == false) {
-
-        wsprintfA(title, "Battlez: %s", lev->m_levelName);
+    } else if (slot->m_isBattlez && !slot->m_isCustom) {
+        wsprintfA(title, "Battlez: %s", slot->m_levelName);
     } else {
-
-        char* bs = strrchr(lev->m_levelName, '\\');
-        if (bs != NULL) {
-            if (lev->m_isBattlez) {
+        char* fileName = strrchr(slot->m_levelName, '\\');
+        if (fileName != NULL) {
+            if (slot->m_isBattlez) {
                 wsprintfA(title, "Custom Battlez Level: ");
             } else {
                 wsprintfA(title, "Custom Questz Level: ");
             }
-            strcat(title, bs + 1);
-            char* dot = strchr(title, '.');
-            if (dot != NULL) {
-                *dot = 0;
+            strcat(title, fileName + 1);
+            char* extension = strchr(title, '.');
+            if (extension != NULL) {
+                *extension = 0;
             }
         } else {
-            if (lev->m_isBattlez) {
+            if (slot->m_isBattlez) {
                 wsprintfA(title, "Custom Battlez Level");
             } else {
                 wsprintfA(title, "Custom Questz Level");
@@ -570,27 +567,27 @@ void BuildLevelTitleString(HWND hDlg, CSaveGame* gate, SaveSlot* lev) {
         }
     }
 
-    CFile f;
-    if (f.Open(lev->m_savePath, CFile::typeBinary | CFile::modeRead, NULL) == false) {
+    CFile file;
+    if (!file.Open(slot->m_savePath, CFile::typeBinary | CFile::modeRead, NULL)) {
         g_previewImage = NULL;
         return;
     }
 
-    f.Seek(-s_savePreviewBytes, CFile::end);
-    if (f.Read(readBuf, sizeof(readBuf)) != sizeof(readBuf)) {
+    file.Seek(-s_previewBmpBytes, CFile::end);
+    if (file.Read(bmp, sizeof(bmp)) != sizeof(bmp)) {
         g_previewImage = NULL;
-        f.Close();
+        file.Close();
         return;
     }
 
-    f.Close();
-    g_previewImage = g_previewMgr->AddDib(&readBuf[s_savePreviewBitmapOffset], DIB_DT_BMP);
+    file.Close();
+    g_previewImage = g_previewMgr->AddDib(&bmp[sizeof(BITMAPFILEHEADER)], DIB_DT_BMP);
     SetDlgItemTextA(hDlg, CTRL_SAVESLOT_PREVIEW_TITLE, title);
 }
 
 RVA(0x000e4850, 0x29)
-void SetSaveSlotDialogName(HWND hWnd, CSaveGame* gate, SaveSlot* item) {
-    if (hWnd && gate && item) {
-        SetDlgItemTextA(hWnd, CTRL_SAVESLOT_NAME, item->m_name);
+void SetSaveSlotDialogName(HWND hDlg, CSaveGame* saveGame, SaveSlot* slot) {
+    if (hDlg && saveGame && slot) {
+        SetDlgItemTextA(hDlg, CTRL_SAVESLOT_NAME, slot->m_name);
     }
 }
