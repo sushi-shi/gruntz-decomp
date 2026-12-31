@@ -369,7 +369,7 @@ class LayoutRecovery(unittest.TestCase):
         self.assertIsNone(items["?Inline@@YAXXZ"].member)   # map only
 
 
-def retail_side(load_from=0x3010):
+def retail_side(load_from=0x3010, census_init=True):
     """Retail: $E @0x1010, fnA @0x1030, fnS @0x1050 (no census row);
     one startup slot, D @0x3010, an unnamed row @0x3014."""
     text = bytearray(b"\xCC" * 0x60)
@@ -388,16 +388,19 @@ def retail_side(load_from=0x3010):
              ls.Item(0x3000, 0, (), "(data at 0x003000)", "", "data"),
              ls.Item(0x3010, 4, ("_D",), "_D", "a", "data"),
              ls.Item(0x3014, 0, (), "(data at 0x003014)", "", "data")]
+    if not census_init:
+        del items[1]
     return ls.Side(pe, items, sites=[0x1012, 0x1036, 0x3000],
                    thunks={0x1005: 0x1030})
 
 
-def compared(load_from=0x3010):
+def compared(load_from=0x3010, census_init=True):
     layout = laid_out()
     cand = ls.Side(layout.pe,
                    ls.candidate_items(layout) + [ls._thunk_item(layout.pe)],
                    sites=[0x1046, 0x1072, 0x3000], thunks=layout.thunks)
-    return ls.compare(retail_side(load_from), cand, layout, {"a": 0},
+    return ls.compare(retail_side(load_from, census_init), cand, layout,
+                      {"a": 0},
                       [(0, "a", 0x1030, 0x1060, "cmdline"),
                        (1, "b", 0x2000, 0x2000, "lib")])
 
@@ -416,6 +419,14 @@ class Comparison(unittest.TestCase):
         only = [i.name for i in comp.cand.items
                 if i.pair is None and i.kind not in ls.SPECIAL]
         self.assertEqual(only, ["?Inline@@YAXXZ", "_E", "_common"])
+
+    def test_an_initializer_behind_the_thunk_table_needs_no_census_row(self):
+        comp = compared(census_init=False)
+        init = next(i for i in comp.retail.items if i.pair
+                    and i.pair.name == "_$E1")
+        self.assertEqual((init.rva, init.how), (0x1010, "startup slot"))
+        self.assertFalse([i for i in comp.retail.segments[".text"]
+                          if i.name == ls.AFTER])
 
     def test_content_is_equal_under_masking_and_referents_agree(self):
         comp = compared()

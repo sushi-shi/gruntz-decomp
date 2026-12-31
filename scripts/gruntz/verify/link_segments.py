@@ -374,17 +374,26 @@ class Side:
 
     def free_at(self, rva: int) -> bool:
         """Could a new item start here: past the known extent of a sized
-        item, or anywhere inside an unnamed, unpaired, unsized one?"""
+        item, anywhere inside an unnamed, unpaired, unsized one, or anywhere
+        in the stretch behind a linker table?"""
         hit = self.at(rva)
-        if hit is None or not hit[1]:
+        if hit is None:
             return False
         host, offset = hit
-        if host.kind in SPECIAL:
+        if self.slack(host):
+            return True
+        if not offset or host.kind in SPECIAL:
             return False
         extent = host.size or (host.pair.size if host.pair else 0)
         if extent:
             return offset >= extent
         return not host.keys and host.pair is None
+
+    @staticmethod
+    def slack(item: Item) -> bool:
+        """Is this the stretch behind a linker table? No item owns it: the
+        first object's contribution starts there, census row or not."""
+        return item.kind == "gap" and item.name == AFTER
 
     def carve(self, rva: int, like: Item) -> Item | None:
         """A new item at an address no census row starts at."""
@@ -631,7 +640,7 @@ def adopt(rt: int, ct: int, retail: Side, cand: Side, how: str,
     r = retail.at(rt)
     if r is None:
         return None
-    carved = bool(r[1])
+    carved = bool(r[1]) or retail.slack(r[0])
     ritem = retail.carve(rt, citem) if carved else r[0]
     if ritem is None or ritem.pair is not None or ritem.kind in SPECIAL:
         return None

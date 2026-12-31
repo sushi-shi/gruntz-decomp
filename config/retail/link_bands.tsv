@@ -19,7 +19,7 @@
 # boundary is .data's raw size.
 lo	hi	band	note
 0x001000	0x007950	ilt-thunks	incremental-link E9 jmp table + 0xCC reserve
-0x007950	0x007c60	crt-head	nine .CRT$XC initializer cells + the ??_H vector-ctor helper
+0x007950	0x007c60	crt-head	actionarea: the initializer pairs of its nine header statics (.CRT$XCU slots 200-208)
 0x007c60	0x132ce0	cmdline	command-line objects: game + engine TUs interleaved
 0x132ce0	0x193a98	pulled-libs	library-pull region: engine .LIBs, vendored zlib, archived game units
 0x193a98	0x1d7d00	static-libs	CRT/MFC/iostream members incl. the .text$AFX_* groups
