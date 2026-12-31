@@ -1892,34 +1892,32 @@ RVA(0x00062e10, 0x4a0)
 void CGrunt::ResetIdleAnimation(i32 refreshFrame, i32 chooseIdleVariant, i32 playVoiceCue) {
     m_idleVariantActive = false;
 
-    i32 applied = 0;
+    b32 animationChanged = false;
 
     if (IsNotAnimationAct("A") && chooseIdleVariant == 0) {
-
         SwitchAnimation(AT(m_poseIdle, GRUNT_IDLE1));
-        m_idleWindowTiming.Start(0x3a98);
-        i32 d = static_cast<i32>(g_buteMgr.GetDword("Grunt", "IdleDelay", 0x7530));
-        m_idleDelayTiming.Start(0x7530 + GetRandom(0, d));
-        applied = 1;
+        m_idleWindowTiming.Start(15000);
+        i32 idleDelay = static_cast<i32>(g_buteMgr.GetDword("Grunt", "IdleDelay", 30000));
+        m_idleDelayTiming.Start(30000 + GetRandom(0, idleDelay));
+        animationChanged = true;
     } else if (AT(m_poseIdle, GRUNT_IDLE2) != NULL) {
         if (chooseIdleVariant != 0) {
-
-            i32 idx = 1;
+            i32 idle = IDX(GRUNT_IDLE2);
             if (AT(m_poseIdle, GRUNT_IDLE3) != NULL) {
-                idx = 2;
+                idle = IDX(GRUNT_IDLE3);
             }
-            idx = GetRandom(1, idx);
+            idle = GetRandom(IDX(GRUNT_IDLE2), idle);
             if (playVoiceCue != 0) {
                 g_gameReg->Rand();
                 b32 focused = (m_playerIndex == g_curPlayer);
-                if (focused && idx > 0x5a) {
+                if (focused && idle > 90) {
                     PLAY_GRUNT_CUE_IF_VISIBLE(GRUNT_VOICE_IDLE1);
                 } else if (focused || m_activePickupType != PICKUP_NONE) {
-                    switch (idx) {
-                        case GRUNT_IDLE_VARIANT_PRIMARY:
+                    switch (idle) {
+                        case IDX(GRUNT_IDLE2):
                             PLAY_GRUNT_CUE_IF_VISIBLE(GRUNT_VOICE_IDLE2);
                             break;
-                        case GRUNT_IDLE_VARIANT_SECONDARY:
+                        case IDX(GRUNT_IDLE3):
                             PLAY_GRUNT_CUE_IF_VISIBLE(GRUNT_VOICE_IDLE3);
                             break;
                         default:
@@ -1927,28 +1925,24 @@ void CGrunt::ResetIdleAnimation(i32 refreshFrame, i32 chooseIdleVariant, i32 pla
                     }
                 }
             }
-            SwitchAnimation(m_poseIdle[idx]);
+            SwitchAnimation(m_poseIdle[idle]);
             m_idleVariantActive = true;
-            applied = 1;
+            animationChanged = true;
         } else {
-
             if (m_wwdObject->GetAnimationCursor().GetAnimation() != AT(m_poseIdle, GRUNT_IDLE1)) {
                 SwitchAnimation(AT(m_poseIdle, GRUNT_IDLE1));
-                {
-                    i32 d = static_cast<i32>(g_buteMgr.GetDword("Grunt", "IdleDelay", 0x7530));
-                    applied = 1;
-                    m_idleDelayTiming.Start(GetRandom(0x4e20, d));
-                }
+                i32 idleDelay = static_cast<i32>(g_buteMgr.GetDword("Grunt", "IdleDelay", 30000));
+                animationChanged = true;
+                m_idleDelayTiming.Start(GetRandom(20000, idleDelay));
             }
         }
     } else {
-
         SwitchAnimation(AT(m_poseIdle, GRUNT_IDLE1));
     }
 
     SET_ANIMATION_ACT("A");
 
-    if (!applied && refreshFrame == 0) {
+    if (animationChanged == false && refreshFrame == 0) {
         return;
     }
 
@@ -1971,11 +1965,10 @@ void CGrunt::ResetIdleAnimation(i32 refreshFrame, i32 chooseIdleVariant, i32 pla
     }
 
     {
-        i32 col = cell.m_column + cell.m_row * 2;
-        i32 base = cell.m_row + col;
-        CString key = m_directionData[base].IdleName();
+        CString imageSetName =
+            m_directionData[GRUNT_DIRECTION_GRID_WIDTH * cell.m_row + cell.m_column].IdleName();
 
-        APPLY_FIRST_ANIMATION_FRAME_SPRITE(key, desc, elem)
+        APPLY_FIRST_ANIMATION_FRAME_SPRITE(imageSetName, animation, record)
     }
 }
 
