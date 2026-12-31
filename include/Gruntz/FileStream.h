@@ -5,10 +5,11 @@
 
 class CFileLog {
 public:
-    void ReopenSharedFile(char* path);
+    void OpenLogFile(char* path);
+    void CloseLogFile();
 
     void OpenGruntzLog();
-    i32 IsLoggingEnabled();
+    b32 IsLoggingEnabled();
 };
 
 extern CFile g_gruntzLogFile;
