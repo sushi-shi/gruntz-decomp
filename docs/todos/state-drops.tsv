@@ -16,13 +16,3 @@ rva	unit	function	lost_max	cur	cause
 0x184b10	basehash	?GetLast@CBaseHash@@QAEPAVCBaseHashItem@@XZ	100.0000	99.4737	surviving lith text, exact as its own object without the MFC prelude; one register choice
 0x184b40	basehash	?GetFirstInBin@CBaseHash@@IAEPAVCBaseHashItem@@I@Z	100.0000	99.0000	surviving lith text, exact as its own object without the MFC prelude; one register choice
 0x094790	gruntzwnd	?PreDispatchMessage@CGruntzWnd@@UAEHIIJ@Z	98.1944	96.6667	MCI notify handler is a member call as retail's ecx use shows; remaining difference is the register holding this (mnemonics, displacements, immediates and referents all equal retail)
-0x0e82a0	sbi_menuitem	?Render@CSBI_MenuItem@@UAEHXZ	100.0000	74.0357	sound and MIDI headers in front of it changed (inline accessors, MIDI header split, include order); function not edited; was already at 92.0357 before this change
-0x051c00	grunt	?StepCompassMove@CGrunt@@QAEHXZ	85.1621	73.2935	sound and MIDI headers in front of it changed (inline accessors, MIDI header split, include order); function not edited
-0x06d300	triggermgrgrid	?ApplySwitch@CTriggerMgr@@QAEHPAVCGrunt@@HH@Z	99.9548	94.6968	sound and MIDI headers in front of it changed (inline accessors, MIDI header split, include order); function not edited
-0x0e8cb0	sbi_gruntmachine	?Render@CSBI_GruntMachine@@UAEHXZ	100.0000	95.3077	sound and MIDI headers in front of it changed (inline accessors, MIDI header split, include order); function not edited
-0x0eb880	sbi_warlordhead	?Render@CSBI_WarlordHead@@UAEHXZ	100.0000	96.4189	sound and MIDI headers in front of it changed (inline accessors, MIDI header split, include order); function not edited; was already at 99.6757 before this change
-0x0e2df0	spriteref	?Build@CGruntPalette@@QAEHPAVCShadeTableCache@@PAUCShadeTable@@W4ColorTint@@@Z	100.0000	96.4676	sound and MIDI headers in front of it changed (inline accessors, MIDI header split, include order); function not edited
-0x0cdb10	play	?OnLButtonDown@CPlay@@UAEHHHH@Z	90.1988	90.0368	sound and MIDI headers in front of it changed (inline accessors, MIDI header split, include order); function not edited
-0x067b00	gruntbehavior	?GruntInRadius@CGrunt@@QAEHHH@Z	90.9592	90.9388	sound and MIDI headers in front of it changed (inline accessors, MIDI header split, include order); function not edited
-0x0c0590	netsessionmgr	?ComputeChecksum@CNetSession@@QAEHXZ	96.4459	96.4324	sound and MIDI headers in front of it changed (inline accessors, MIDI header split, include order); function not edited
-0x06dae0	triggermgrgrid	?UseEquippedToolAt@CTriggerMgr@@QAEHHHHH@Z	90.2044	90.1934	sound and MIDI headers in front of it changed (inline accessors, MIDI header split, include order); function not edited

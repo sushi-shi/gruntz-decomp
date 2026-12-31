@@ -97,9 +97,12 @@ dibpal	15	15
 dircellmethods	10	10
 directdrawmgr	71	71
 directinputmgr2	45	45
-directsoundmgr	84	84
 dprintf	17	17
 droppedobject	20	17
+dsmstrm	11	11
+dsnderr	2	2
+dsndmgr	84	84
+dsndmgsr	23	23
 effectlogic	10	7
 ehctdt	1	1
 ehhandle	1	1
@@ -164,7 +167,6 @@ gruntzmgr	174	168
 gruntzmgrcmd	1	0
 gruntzmgrtick	1	1
 gruntzplayer	17	17
-gruntzsoundz	36	36
 gruntzwnd	32	31
 hazardlogic	40	32
 helpstate	14	14
@@ -189,15 +191,17 @@ levelpreview	11	11
 levelrezpath	3	2
 lightfx	9	7
 lightfxmgr	3	3
-lightfxrender	24	12
+lightfxrender	24	13
 loadgamemenu	4	3
 mainmenubuilder	2	2
 maplogic	1	1
-mapmgr	27	21
+mapmgr	27	22
 menuitem	20	20
 menupage	47	47
 menustate	18	18
 menutree	29	29
+midi	13	13
+midimgr	23	23
 minerr	1	1
 movinglogic	5	4
 multi	105	95
@@ -209,7 +213,7 @@ netlobbydialogs	20	20
 netmgr	54	53
 netmgrerror	2	2
 netsessionmgr	31	29
-play	105	84
+play	105	85
 playassetload	17	17
 projectile	22	16
 ptadd	1	1
@@ -227,7 +231,7 @@ savefrontbuffershot	2	2
 savegame	24	24
 savegamedialogs	10	10
 savescreenshot	1	1
-sbi_gruntmachine	6	5
+sbi_gruntmachine	6	4
 sbi_image	5	4
 sbi_imageset	6	4
 sbi_imagesetani	5	4
@@ -243,11 +247,10 @@ serialobjectfactory	246	246
 sfselectdevice	1	1
 shadetablecache	26	18
 soundfontpath	5	5
-soundstream	36	36
 sparam	3	3
 splashstate	9	9
 spriteloaders	9	7
-spriteref	2	2
+spriteref	2	1
 spritereftable	10	10
 startupprompt	1	1
 statedispatch	2	2
@@ -265,7 +268,7 @@ tileswitchlogic	50	50
 tiletriggercontainer	27	25
 toobspikez	5	4
 trees	21	21
-triggermgr	48	30
+triggermgr	48	31
 triggermgrgrid	18	11
 triggermgrhittest	8	6
 typekeycoll	2	2
@@ -980,10 +983,10 @@ ddrawsubmgr	?IsReady@CLogicRecordRegistry@@UAEHXZ	100.0000	100.0000	1	cpp:198e40
 ddrawsubmgr	?IsReady@CTransientDrawList@@UAEHXZ	100.0000	100.0000	2	a62c510ec199	0x156fc0	100.0000	
 ddrawsubmgr	?LoadCueFromFile@SoundCueRegistry@@QAEPAUSoundCue@@PBDPAD@Z	100.0000	100.0000	8	9bfba2700cc9	0x157e00	100.0000	
 ddrawsubmgr	?LoadCueFromSource@SoundCueRegistry@@QAEPAUSoundCue@@PBDPAVCRezItm@@@Z	100.0000	100.0000	10	cb99bb85ff71	0x157d70	100.0000	
-ddrawsubmgr	?LoadFromFile@SoundCue@@QAEHPAD@Z	100.0000	100.0000	6	f4dc33a19e4d	0x158720	100.0000	
-ddrawsubmgr	?LoadFromSource@SoundCue@@QAEHPAVCRezItm@@@Z	100.0000	100.0000	10	0a66884349aa	0x158760	100.0000	
+ddrawsubmgr	?LoadFromFile@SoundCue@@QAEHPAD@Z	100.0000	100.0000	7	ffdc665a0189	0x158720	100.0000	
+ddrawsubmgr	?LoadFromSource@SoundCue@@QAEHPAVCRezItm@@@Z	100.0000	100.0000	11	2d57661b2372	0x158760	100.0000	
 ddrawsubmgr	?LoadFromTree@SoundCueRegistry@@QAEHPAVCRezDir@@PBD1@Z	100.0000	100.0000	10	28eab70dd8a6	0x157ee0	100.0000	
-ddrawsubmgr	?LoadFromWave@SoundCue@@QAEHPAURiffWaveHeader@@@Z	100.0000	100.0000	6	09da51a53ddb	0x1586e0	100.0000	
+ddrawsubmgr	?LoadFromWave@SoundCue@@QAEHPAURiffWaveHeader@@@Z	100.0000	100.0000	7	65b58e06a953	0x1586e0	100.0000	
 ddrawsubmgr	?LoadImageSetsFromDirectory@CImageSetRegistry@@UAEHPAVCRezMgr@@PBD@Z	100.0000	100.0000	5	4e846ede233a	0x156e80	100.0000	
 ddrawsubmgr	?LoadNamedCue@SoundCueRegistry@@QAEPAUSoundCue@@PAVCRezItm@@@Z	100.0000	100.0000	6	3d8050ba766d	0x157e90	100.0000	
 ddrawsubmgr	?PlaceImage@CTransientImage@@UAEHHHPAVCImage@@@Z	100.0000	100.0000	7	f80030ea193a	0x1572f0	100.0000	
@@ -1000,7 +1003,7 @@ ddrawsubmgr	?SetPosition@CTransientDrawItem@@UAEHHH@Z	100.0000	100.0000	4	4dd1e3
 ddrawsubmgr	?SumAudioBytes@SoundCueRegistry@@QAEHPBD@Z	100.0000	83.8023	6	e18ccf0065a6	0x1580b0	100.0000	
 ddrawsubmgr	?Unload@CTransientDrawItem@@UAEXXZ	100.0000	100.0000	5	824cd6c901ab	0x157310	100.0000	
 ddrawsubmgr	?Unload@CTransientPixel@@UAEXXZ	100.0000	100.0000	5	d7c9547246be	0x157130	100.0000	
-ddrawsubmgr	?Unload@SoundCue@@UAEXXZ	100.0000	100.0000	5	ffea20dd5186	0x1587c0	100.0000	
+ddrawsubmgr	?Unload@SoundCue@@UAEXXZ	100.0000	100.0000	6	65efe8551dfc	0x1587c0	100.0000	
 ddrawsubmgr	?Unload@SoundCueRegistry@@UAEXXZ	100.0000	100.0000	2	9980bb93ec72	0x157ae0	100.0000	
 ddrawsubmgr	?WantCreate@CFileMemBase@@UAEHXZ	100.0000	100.0000	1	fc90e26320f8	0x157950	100.0000	
 ddrawsubmgr	?WantRead@CFileMemBase@@UAEHXZ	100.0000	100.0000	1	0cf4d29bd72f	0x157940	100.0000	
@@ -1478,90 +1481,6 @@ directinputmgr2	?ResetJoystickStates@DirectInputMgr2@@QAEHXZ	100.0000	100.0000	3
 directinputmgr2	?ResetState@CInputDevBase@@UAEHXZ	100.0000	100.0000	2	c4125dc45860	0x1332c0	100.0000	
 directinputmgr2	?SetDInputReportModes@@YAXHHHH@Z	100.0000	100.0000	2	ff4892de5222	0x133560	100.0000	
 directinputmgr2	?Shutdown@DirectInputMgr2@@QAEXXZ	100.0000	100.0000	6	997cabb18f54	0x132d90	100.0000	
-directsoundmgr	??0SoundBuffer@@QAE@PAUIDirectSoundBuffer@@PAVSoundDevice@@@Z	100.0000	100.0000	4	a28ba2ccbce3	0x1351d0	100.0000	
-directsoundmgr	??0SoundBufferInstance@@QAE@PAUIDirectSoundBuffer@@PAVSoundDevice@@@Z	100.0000	100.0000	3	d97b47cf95b8	0x136230	100.0000	
-directsoundmgr	??0SoundBufferInstance@@QAE@PAUIDirectSoundBuffer@@PAVSoundDevice@@PAVSoundBuffer@@@Z	100.0000	100.0000	3	d97b47cf95b8	0x136180	100.0000	
-directsoundmgr	??0SoundDevice@@QAE@XZ	100.0000	100.0000	4	7de74a405969	0x136440	100.0000	
-directsoundmgr	??0SoundSample@@QAE@PAUIDirectSoundBuffer@@PAVSoundDevice@@@Z	100.0000	100.0000	4	1d0dc903c70e	0x135b10	100.0000	
-directsoundmgr	??0SoundVolumeRamp@@QAE@HHHPAVSoundBuffer@@HH@Z	100.0000	100.0000	5	bfd98867d341	0x136fe0	100.0000	
-directsoundmgr	??1?$CLTList@USoundBufferNode@@@@QAE@XZ	100.0000	100.0000	1	cpp:be3ea9f1618b	0x135ba0	100.0000	
-directsoundmgr	??1?$CLTList@VSoundSample@@@@QAE@XZ	100.0000	100.0000	1	cpp:be3ea9f1618b	0x1364e0	100.0000	
-directsoundmgr	??1SoundBuffer@@UAE@XZ	100.0000	100.0000	2	b9a0c7c65c73	0x135300	100.0000	
-directsoundmgr	??1SoundBufferInstance@@UAE@XZ	100.0000	100.0000	2	c1fe775f906d	0x136260	100.0000	
-directsoundmgr	??1SoundDevice@@UAE@XZ	100.0000	100.0000	1	629e4e8d59c6	0x136500	100.0000	
-directsoundmgr	??1SoundSample@@UAE@XZ	100.0000	100.0000	4	8c7e27d7edca	0x135bb0	100.0000	
-directsoundmgr	??1SoundTask@@QAE@XZ	100.0000	100.0000	1	cpp:be3ea9f1618b	0x137330	100.0000	
-directsoundmgr	??1SoundTaskList@@QAE@XZ	100.0000	100.0000	1	cpp:be3ea9f1618b	0x1364f0	100.0000	
-directsoundmgr	??_GSoundBuffer@@UAEPAXI@Z	100.0000	100.0000	1	cpp:be3ea9f1618b	0x1352e0	100.0000	
-directsoundmgr	??_GSoundBufferInstance@@UAEPAXI@Z	100.0000	100.0000	1	cpp:be3ea9f1618b	0x136210	100.0000	
-directsoundmgr	??_GSoundDevice@@UAEPAXI@Z	100.0000	100.0000	1	cpp:be3ea9f1618b	0x1364c0	100.0000	
-directsoundmgr	??_GSoundSample@@UAEPAXI@Z	100.0000	100.0000	1	cpp:be3ea9f1618b	0x135b80	100.0000	
-directsoundmgr	?AcquireAndPlay@SoundSample@@QAEHHHHH@Z	100.0000	100.0000	4	62b89a285ff2	0x1360d0	100.0000	
-directsoundmgr	?AcquireInstance@SoundSample@@QAEPAVSoundBuffer@@XZ	100.0000	100.0000	6	3fff2c9dde4d	0x135d70	100.0000	
-directsoundmgr	?ApplyAndPlay@SoundBuffer@@QAEHHHHH@Z	100.0000	100.0000	4	b351d0f82c0c	0x136300	100.0000	
-directsoundmgr	?BuildVolumeTable@SoundDevice@@SAXXZ	100.0000	100.0000	1	0bedeb5ca5ac	0x1351a0	100.0000	
-directsoundmgr	?ClearVolumeRamps@SoundDevice@@QAEHXZ	100.0000	100.0000	9	613d3aeb0142	0x136ed0	100.0000	
-directsoundmgr	?Compact@SoundDevice@@QAEHXZ	100.0000	100.0000	3	5fe9f4010f3e	0x136650	100.0000	
-directsoundmgr	?ConvertVolumeToPercent@@YAHH@Z	100.0000	100.0000	5	87a4edb04447	0x135110	100.0000	
-directsoundmgr	?CreateInstance@SoundSample@@QAEPAVSoundBuffer@@H@Z	100.0000	100.0000	6	b5df62ed2640	0x135c20	100.0000	
-directsoundmgr	?CreatePrimaryBuffer@SoundDevice@@QAEHXZ	100.0000	100.0000	4	ea60f19d87bd	0x137260	100.0000	
-directsoundmgr	?CreateSample@SoundDevice@@QAEPAVSoundSample@@PAUtWAVEFORMATEX@@II@Z	100.0000	100.0000	13	9a7f8680b916	0x1366f0	100.0000	
-directsoundmgr	?DestroyBuffer@SoundDevice@@QAEXPAVSoundBuffer@@@Z	100.0000	100.0000	6	b0125f75c19b	0x136d80	100.0000	
-directsoundmgr	?DestroyInstance@SoundSample@@QAEXPAVSoundBuffer@@@Z	100.0000	100.0000	4	56ccd1605f7b	0x135d20	100.0000	
-directsoundmgr	?GetBaseFrequency@SoundBuffer@@QAEIXZ	100.0000	100.0000	3	eca4c29e5816	0x135900	100.0000	
-directsoundmgr	?GetCurrentPosition@SoundBuffer@@QAEHPAK0@Z	100.0000	100.0000	3	9859770cb20c	0x135a20	100.0000	
-directsoundmgr	?GetFormat@SoundBuffer@@QAEHPAUtWAVEFORMATEX@@IPAK@Z	100.0000	100.0000	7	2709f130cf34	0x135ac0	100.0000	
-directsoundmgr	?GetFrequency@SoundBuffer@@QAEIXZ	100.0000	100.0000	3	f1c1316133f0	0x1358e0	100.0000	
-directsoundmgr	?GetPan@SoundBuffer@@QAEHXZ	100.0000	100.0000	3	c51ed754862d	0x1357f0	100.0000	
-directsoundmgr	?GetPanPercent@SoundBuffer@@QAEHXZ	100.0000	100.0000	3	de75fefefbd5	0x135840	100.0000	
-directsoundmgr	?GetPrimary@SoundDevice@@QAEPAUIDirectSoundBuffer@@XZ	100.0000	100.0000	3	af2a3718d0ed	0x137300	100.0000	
-directsoundmgr	?GetVolume@SoundBuffer@@QAEHXZ	100.0000	100.0000	3	25aac7f3cf74	0x1355f0	100.0000	
-directsoundmgr	?GetVolumePercent@SoundBuffer@@QAEHXZ	100.0000	100.0000	3	43a3ad491b3e	0x135640	100.0000	
-directsoundmgr	?Initialize@SoundDevice@@QAEHPAUHWND__@@II@Z	100.0000	100.0000	5	390ade09aa59	0x136550	100.0000	
-directsoundmgr	?IsInHardware@SoundBuffer@@QAEHXZ	100.0000	100.0000	3	75b2a951e46e	0x135490	100.0000	
-directsoundmgr	?IsLooping@SoundBuffer@@QAEHXZ	100.0000	100.0000	4	7e25baaed3f4	0x135440	100.0000	
-directsoundmgr	?IsLoopingEnabled@SoundBuffer@@QAEHXZ	100.0000	100.0000	4	8748aea04b71	0x135540	100.0000	
-directsoundmgr	?IsPlaying@SoundBuffer@@QAEHXZ	100.0000	100.0000	3	b423a9890cb7	0x1353f0	100.0000	
-directsoundmgr	?LoadFromFile@SoundBuffer@@QAEHPAU_iobuf@@IH@Z	100.0000	100.0000	5	249a9d56e191	0x135e10	100.0000	
-directsoundmgr	?LoadSample@SoundDevice@@QAEPAVSoundSample@@PAURiffWaveHeader@@II@Z	100.0000	100.0000	7	7e79be0ad0b8	0x136910	100.0000	
-directsoundmgr	?LoadSampleFile@SoundDevice@@QAEPAVSoundSample@@PADII@Z	100.0000	100.0000	5	5a0bfc41baa9	0x136860	100.0000	
-directsoundmgr	?LoadSampleResource@SoundDevice@@QAEPAVSoundSample@@PBDII@Z	100.0000	100.0000	6	4c7dd064599b	0x136a30	100.0000	
-directsoundmgr	?Lock@SoundBuffer@@QAEHIIPAPAEPAK01I@Z	100.0000	100.0000	5	9bc7c9e4f462	0x136370	100.0000	
-directsoundmgr	?LockConvert@SoundBuffer@@QAEHPAEIH@Z	100.0000	100.0000	6	d58edad58dcb	0x135f40	100.0000	
-directsoundmgr	?ParseWaveChunks@@YAHPAURiffWaveHeader@@PAPAUtWAVEFORMATEX@@PAPAEPAI@Z	100.0000	100.0000	13	8f9ef20948af	0x137110	100.0000	
-directsoundmgr	?Play@SoundBuffer@@QAEHXZ	100.0000	100.0000	3	19380da637a0	0x136270	100.0000	
-directsoundmgr	?Play@SoundSample@@QAEHXZ	100.0000	100.0000	3	0226abebf70d	0x1360b0	100.0000	
-directsoundmgr	?RampVolumeTo@SoundBuffer@@QAEHHHH@Z	100.0000	100.0000	6	739ecafed5a3	0x135660	100.0000	
-directsoundmgr	?ReacquireBuffer@SoundBuffer@@QAEHXZ	100.0000	100.0000	3	7c376b7d0744	0x135340	100.0000	
-directsoundmgr	?ReacquireViaCallback@SoundDevice@@QAEHXZ	100.0000	100.0000	2	d165b46dcfe3	0x1365e0	100.0000	
-directsoundmgr	?ReloadFile@SoundDevice@@QAEHPAVSoundBuffer@@PADI@Z	100.0000	100.0000	4	21d1106715e2	0x136b00	100.0000	
-directsoundmgr	?ReloadResource@SoundDevice@@QAEHPAVSoundBuffer@@PBDI@Z	100.0000	100.0000	5	55ea0410178c	0x136ce0	100.0000	
-directsoundmgr	?ReloadRiff@SoundDevice@@QAEHPAVSoundBuffer@@PAURiffWaveHeader@@I@Z	100.0000	100.0000	6	c7073d902602	0x136bd0	100.0000	
-directsoundmgr	?RemoveMatching@SoundTaskList@@QAEXPAVSoundBuffer@@I@Z	100.0000	100.0000	6	dc6e9d24735c	0x136f60	100.0000	
-directsoundmgr	?Restore@SoundBuffer@@QAEHXZ	100.0000	100.0000	3	4b02f84b397d	0x135310	100.0000	
-directsoundmgr	?SetCooperativeLevel@SoundDevice@@QAEHPAUHWND__@@I@Z	100.0000	100.0000	4	5d79c0a7fa1a	0x1365f0	100.0000	
-directsoundmgr	?SetCurrentPosition@SoundBuffer@@QAEHI@Z	100.0000	100.0000	3	2ba29a9e2f06	0x135a70	100.0000	
-directsoundmgr	?SetFrequency@SoundBuffer@@QAEHI@Z	100.0000	100.0000	3	b85f96388752	0x135880	100.0000	
-directsoundmgr	?SetFrequencyOffsetPercent@SoundBuffer@@QAEHH@Z	100.0000	100.0000	5	8f865f04e07a	0x135920	100.0000	
-directsoundmgr	?SetLooping@SoundBuffer@@QAEXH@Z	100.0000	100.0000	4	86baac92c529	0x135510	100.0000	
-directsoundmgr	?SetPan@SoundBuffer@@QAEHH@Z	100.0000	100.0000	3	d51295e8775a	0x135740	100.0000	
-directsoundmgr	?SetPanPercent@SoundBuffer@@QAEHH@Z	100.0000	100.0000	4	8a2c88f048a1	0x1357a0	100.0000	
-directsoundmgr	?SetPrimaryFormat@SoundDevice@@QAEHPAUtWAVEFORMATEX@@@Z	100.0000	100.0000	7	b7d32fd328c0	0x1371a0	100.0000	
-directsoundmgr	?SetVolume@SoundBuffer@@QAEHH@Z	100.0000	100.0000	3	ead80e66d3b9	0x135560	100.0000	
-directsoundmgr	?SetVolumePercent@SoundBuffer@@QAEHH@Z	100.0000	100.0000	3	74416ab9b862	0x1355c0	100.0000	
-directsoundmgr	?Shutdown@SoundDevice@@QAEXXZ	100.0000	100.0000	5	4195e0a53a6a	0x136690	100.0000	
-directsoundmgr	?SoundDeviceReturnFalse@@YAHXZ	100.0000	100.0000	1	57aced79821b	0x136f50	100.0000	
-directsoundmgr	?StartPrimaryBuffer@SoundDevice@@QAEHXZ	100.0000	100.0000	3	37cf7dfce487	0x137200	100.0000	
-directsoundmgr	?Stop@SoundVolumeRamp@@UAEHXZ	100.0000	100.0000	3	b3f4cb32eea5	0x1370d0	100.0000	
-directsoundmgr	?StopAllBuffers@SoundDevice@@QAEXXZ	100.0000	100.0000	5	c78fd345fd78	0x136de0	100.0000	
-directsoundmgr	?StopAllInstances@SoundSample@@QAEXXZ	100.0000	100.0000	6	c40ca58ab84d	0x136150	100.0000	
-directsoundmgr	?StopAndRewind@SoundBuffer@@QAEHXZ	100.0000	100.0000	3	f830e229249b	0x135380	100.0000	
-directsoundmgr	?Tick@SoundVolumeRamp@@UAEHH@Z	100.0000	100.0000	5	782defc5e4f0	0x137060	100.0000	
-directsoundmgr	?TickVolumeRamps@SoundDevice@@QAEHH@Z	100.0000	100.0000	7	0badf25b9de2	0x136e20	100.0000	
-directsoundmgr	?Unlock@SoundBuffer@@QAEHPAEI0I@Z	100.0000	100.0000	4	d13e8df06e33	0x1359c0	100.0000	
-directsoundmgr	?UpdateDuration@SoundBuffer@@QAEXXZ	100.0000	100.0000	3	a0bfbd175d86	0x1359a0	100.0000	
-directsoundmgr	?ValidateRestore@SoundDevice@@QAEHPAVSoundBuffer@@PAUtWAVEFORMATEX@@I@Z	100.0000	100.0000	7	02c4cba0b1f0	0x136ab0	100.0000	
-directsoundmgr	?VolumeToAttenuation@SoundDevice@@SAHH@Z	100.0000	100.0000	5	5098308aca49	0x1350b0	100.0000	
 dprintf	??0dprintfinittype@@QAE@XZ	100.0000	100.0000	6	47b9bf71d597	0x185000	100.0000	
 dprintf	??1dprintfinittype@@QAE@XZ	100.0000	100.0000	4	88bc26e50c97	0x1851b0	100.0000	
 dprintf	?Add@dprintfExcludeRegions@@QAEXII@Z	100.0000	100.0000	6	0f037081cd90	0x184be0	100.0000	
@@ -1599,6 +1518,126 @@ droppedobject	?SerializeDispatch@CDroppedObject@@UAEHPAVCFileMemBase@@W4SerialMo
 droppedobject	?SerializeDispatch@CDroppedObjectShadow@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@PAUCGameObject@@@Z	100.0000	100.0000	9	bcab34272791	0xc7b40	100.0000	
 droppedobject	?SerializeDispatch@CObjectDropper@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@PAUCGameObject@@@Z	100.0000	100.0000	12	2695bc2d9dd7	0xc6680	100.0000	
 droppedobject	?Update@CObjectDropper@@QAEHXZ	100.0000	100.0000	28	1496739a5f70	0xc62e0	100.0000	
+dsmstrm	??0CDirectSoundMgrStream@@QAE@XZ	100.0000	100.0000	4	8f6744dff1ee	0x137cd0	100.0000	
+dsmstrm	??1CDirectSoundMgrStream@@QAE@XZ	100.0000	100.0000	4	1092e2289229	0x137cf0	100.0000	
+dsmstrm	?FillBuffer@CDirectSoundMgrStream@@QAEHII@Z	100.0000	100.0000	6	7fae15dd75a8	0x137f30	100.0000	
+dsmstrm	?Init@CDirectSoundMgrStream@@QAEHPAVCDirectSoundMgr@@PAUtWAVEFORMATEX@@IIPAVSoundBuffer@@H@Z	100.0000	100.0000	8	fc42102173b1	0x137d10	100.0000	
+dsmstrm	?OnReset@CDirectSoundMgrStream@@UAEXXZ	100.0000	100.0000	3	33eac1394902	0x137e20	100.0000	
+dsmstrm	?Pause@CDirectSoundMgrStream@@QAEHXZ	100.0000	100.0000	4	e9cfd1270860	0x137f00	100.0000	
+dsmstrm	?PrimeBuffer@CDirectSoundMgrStream@@QAEHH@Z	100.0000	100.0000	4	96ac0c81b5cc	0x1380d0	100.0000	
+dsmstrm	?ResetSource@CDirectSoundMgrStream@@UAEHXZ	100.0000	100.0000	3	5201c9d98d89	0x137e10	100.0000	
+dsmstrm	?Resume@CDirectSoundMgrStream@@QAEHXZ	100.0000	100.0000	4	88570c82f9cb	0x137ed0	100.0000	
+dsmstrm	?Term@CDirectSoundMgrStream@@QAEXH@Z	100.0000	100.0000	4	d72f421dbd9b	0x137dc0	100.0000	
+dsmstrm	?Tick@CDirectSoundMgrStream@@QAEHH@Z	100.0000	100.0000	4	6c895be8f609	0x137e30	100.0000	
+dsnderr	?ConfigureSoundErrorReporting@@YAXHHHH@Z	100.0000	100.0000	3	a924f9864f2f	0x138120	100.0000	
+dsnderr	?ReportSoundError@@YAXPADHH@Z	100.0000	100.0000	5	d4d4136f74c7	0x138150	100.0000	
+dsndmgr	??0CDirectSoundMgr@@QAE@XZ	100.0000	100.0000	5	d2fe2350547a	0x136440	100.0000	
+dsndmgr	??0SoundBuffer@@QAE@PAUIDirectSoundBuffer@@PAVCDirectSoundMgr@@@Z	100.0000	100.0000	5	7712a9821792	0x1351d0	100.0000	
+dsndmgr	??0SoundBufferInstance@@QAE@PAUIDirectSoundBuffer@@PAVCDirectSoundMgr@@@Z	100.0000	100.0000	4	78473f5da99f	0x136230	100.0000	
+dsndmgr	??0SoundBufferInstance@@QAE@PAUIDirectSoundBuffer@@PAVCDirectSoundMgr@@PAVSoundBuffer@@@Z	100.0000	100.0000	4	78473f5da99f	0x136180	100.0000	
+dsndmgr	??0SoundSample@@QAE@PAUIDirectSoundBuffer@@PAVCDirectSoundMgr@@@Z	100.0000	100.0000	5	84444b09e219	0x135b10	100.0000	
+dsndmgr	??0SoundVolumeRamp@@QAE@HHHPAVSoundBuffer@@HH@Z	100.0000	100.0000	6	32ce9192402b	0x136fe0	100.0000	
+dsndmgr	??1?$CLTList@USoundBufferNode@@@@QAE@XZ	100.0000	100.0000	1	cpp:be3ea9f1618b	0x135ba0	100.0000	
+dsndmgr	??1?$CLTList@VSoundSample@@@@QAE@XZ	100.0000	100.0000	1	cpp:be3ea9f1618b	0x1364e0	100.0000	
+dsndmgr	??1CDirectSoundMgr@@UAE@XZ	100.0000	100.0000	2	9311a8d41cfe	0x136500	100.0000	
+dsndmgr	??1SoundBuffer@@UAE@XZ	100.0000	100.0000	2	b9a0c7c65c73	0x135300	100.0000	
+dsndmgr	??1SoundBufferInstance@@UAE@XZ	100.0000	100.0000	2	c1fe775f906d	0x136260	100.0000	
+dsndmgr	??1SoundSample@@UAE@XZ	100.0000	100.0000	5	1d90158c57d1	0x135bb0	100.0000	
+dsndmgr	??1SoundTask@@QAE@XZ	100.0000	100.0000	1	cpp:be3ea9f1618b	0x137330	100.0000	
+dsndmgr	??1SoundTaskList@@QAE@XZ	100.0000	100.0000	1	cpp:be3ea9f1618b	0x1364f0	100.0000	
+dsndmgr	??_GCDirectSoundMgr@@UAEPAXI@Z	100.0000	100.0000	1	cpp:be3ea9f1618b	0x1364c0	100.0000	
+dsndmgr	??_GSoundBuffer@@UAEPAXI@Z	100.0000	100.0000	1	cpp:be3ea9f1618b	0x1352e0	100.0000	
+dsndmgr	??_GSoundBufferInstance@@UAEPAXI@Z	100.0000	100.0000	1	cpp:be3ea9f1618b	0x136210	100.0000	
+dsndmgr	??_GSoundSample@@UAEPAXI@Z	100.0000	100.0000	1	cpp:be3ea9f1618b	0x135b80	100.0000	
+dsndmgr	?AcquireAndPlay@SoundSample@@QAEHHHHH@Z	100.0000	100.0000	5	3c2b3a82e6bc	0x1360d0	100.0000	
+dsndmgr	?AcquireInstance@SoundSample@@QAEPAVSoundBuffer@@XZ	100.0000	100.0000	7	59faac194849	0x135d70	100.0000	
+dsndmgr	?ApplyAndPlay@SoundBuffer@@QAEHHHHH@Z	100.0000	100.0000	5	1ed9f0f499c0	0x136300	100.0000	
+dsndmgr	?BuildVolumeTable@CDirectSoundMgr@@SAXXZ	100.0000	100.0000	2	2cc07b6e45c8	0x1351a0	100.0000	
+dsndmgr	?ClearVolumeRamps@CDirectSoundMgr@@QAEHXZ	100.0000	100.0000	10	20e3849b7a53	0x136ed0	100.0000	
+dsndmgr	?Compact@CDirectSoundMgr@@QAEHXZ	100.0000	100.0000	4	8ba09bad5bc3	0x136650	100.0000	
+dsndmgr	?ConvertVolumeToPercent@@YAHH@Z	100.0000	100.0000	6	c52fe926b8e8	0x135110	100.0000	
+dsndmgr	?CreateBuffer@CDirectSoundMgr@@QAEPAVSoundSample@@PAUtWAVEFORMATEX@@II@Z	100.0000	100.0000	14	89251b439f52	0x1366f0	100.0000	
+dsndmgr	?CreateInstance@SoundSample@@QAEPAVSoundBuffer@@H@Z	100.0000	100.0000	7	414f03fd3d76	0x135c20	100.0000	
+dsndmgr	?CreatePrimaryBuffer@CDirectSoundMgr@@QAEHXZ	100.0000	100.0000	5	5c6c528f0b10	0x137260	100.0000	
+dsndmgr	?DestroyBuffer@CDirectSoundMgr@@QAEXPAVSoundBuffer@@@Z	100.0000	100.0000	7	26fb94dc8e98	0x136d80	100.0000	
+dsndmgr	?DestroyInstance@SoundSample@@QAEXPAVSoundBuffer@@@Z	100.0000	100.0000	5	8b0c309d8a37	0x135d20	100.0000	
+dsndmgr	?GetBaseFrequency@SoundBuffer@@QAEIXZ	100.0000	100.0000	4	b3027367a053	0x135900	100.0000	
+dsndmgr	?GetCurrentPosition@SoundBuffer@@QAEHPAK0@Z	100.0000	100.0000	4	afbe85430a34	0x135a20	100.0000	
+dsndmgr	?GetFormat@SoundBuffer@@QAEHPAUtWAVEFORMATEX@@IPAK@Z	100.0000	100.0000	8	6868fecebef1	0x135ac0	100.0000	
+dsndmgr	?GetFrequency@SoundBuffer@@QAEIXZ	100.0000	100.0000	4	04160b5864b9	0x1358e0	100.0000	
+dsndmgr	?GetPan@SoundBuffer@@QAEHXZ	100.0000	100.0000	4	165569ba86cd	0x1357f0	100.0000	
+dsndmgr	?GetPanPercent@SoundBuffer@@QAEHXZ	100.0000	100.0000	4	02cab70d5c8c	0x135840	100.0000	
+dsndmgr	?GetPrimary@CDirectSoundMgr@@QAEPAUIDirectSoundBuffer@@XZ	100.0000	100.0000	4	f6a00d641d06	0x137300	100.0000	
+dsndmgr	?GetVolume@SoundBuffer@@QAEHXZ	100.0000	100.0000	4	2b387dc617c8	0x1355f0	100.0000	
+dsndmgr	?GetVolumePercent@SoundBuffer@@QAEHXZ	100.0000	100.0000	4	6be266b33e85	0x135640	100.0000	
+dsndmgr	?Initialize@CDirectSoundMgr@@QAEHPAUHWND__@@II@Z	100.0000	100.0000	6	7893e64d78a8	0x136550	100.0000	
+dsndmgr	?IsBufferLost@SoundBuffer@@QAEHXZ	100.0000	100.0000	5	37d9b094eafa	0x135440	100.0000	
+dsndmgr	?IsInHardware@SoundBuffer@@QAEHXZ	100.0000	100.0000	4	0e13a87cee0e	0x135490	100.0000	
+dsndmgr	?IsLoopingEnabled@SoundBuffer@@QAEHXZ	100.0000	100.0000	5	20f51da27fd7	0x135540	100.0000	
+dsndmgr	?IsPlaying@SoundBuffer@@QAEHXZ	100.0000	100.0000	4	65d3efc43d3f	0x1353f0	100.0000	
+dsndmgr	?LoadFromFile@SoundBuffer@@QAEHPAU_iobuf@@IH@Z	100.0000	100.0000	6	576bd0a6fc15	0x135e10	100.0000	
+dsndmgr	?LoadSample@CDirectSoundMgr@@QAEPAVSoundSample@@PAURiffWaveHeader@@II@Z	100.0000	100.0000	8	3f0c8c8cfc36	0x136910	100.0000	
+dsndmgr	?LoadSampleFile@CDirectSoundMgr@@QAEPAVSoundSample@@PADII@Z	100.0000	100.0000	6	53537b85c052	0x136860	100.0000	
+dsndmgr	?LoadSampleResource@CDirectSoundMgr@@QAEPAVSoundSample@@PBDII@Z	100.0000	100.0000	7	69637835502f	0x136a30	100.0000	
+dsndmgr	?Lock@SoundBuffer@@QAEHIIPAPAEPAK01I@Z	100.0000	100.0000	6	68691afface8	0x136370	100.0000	
+dsndmgr	?LockConvert@SoundBuffer@@QAEHPAEIH@Z	100.0000	100.0000	7	835f5678370b	0x135f40	100.0000	
+dsndmgr	?ParseWaveChunks@@YAHPAURiffWaveHeader@@PAPAUtWAVEFORMATEX@@PAPAEPAI@Z	100.0000	100.0000	14	aa5ca8e44a1b	0x137110	100.0000	
+dsndmgr	?Play@SoundBuffer@@QAEHXZ	100.0000	100.0000	4	169c02249b99	0x136270	100.0000	
+dsndmgr	?Play@SoundSample@@QAEHXZ	100.0000	100.0000	4	e671f474464c	0x1360b0	100.0000	
+dsndmgr	?RampVolumeTo@SoundBuffer@@QAEHHHH@Z	100.0000	100.0000	7	685dd97690b4	0x135660	100.0000	
+dsndmgr	?ReacquireBuffer@SoundBuffer@@QAEHXZ	100.0000	100.0000	4	0797b2656734	0x135340	100.0000	
+dsndmgr	?ReacquireViaCallback@CDirectSoundMgr@@QAEHXZ	100.0000	100.0000	3	e28cd8d3e362	0x1365e0	100.0000	
+dsndmgr	?ReloadFile@CDirectSoundMgr@@QAEHPAVSoundBuffer@@PADI@Z	100.0000	100.0000	5	5fd4312706d9	0x136b00	100.0000	
+dsndmgr	?ReloadResource@CDirectSoundMgr@@QAEHPAVSoundBuffer@@PBDI@Z	100.0000	100.0000	6	8623b6470a5b	0x136ce0	100.0000	
+dsndmgr	?ReloadRiff@CDirectSoundMgr@@QAEHPAVSoundBuffer@@PAURiffWaveHeader@@I@Z	100.0000	100.0000	7	7548e3698eb8	0x136bd0	100.0000	
+dsndmgr	?RemoveMatching@SoundTaskList@@QAEXPAVSoundBuffer@@I@Z	100.0000	100.0000	7	af4094f77ae0	0x136f60	100.0000	
+dsndmgr	?Restore@SoundBuffer@@QAEHXZ	100.0000	100.0000	4	4261ff21b703	0x135310	100.0000	
+dsndmgr	?ReturnFalse@CDirectSoundMgr@@QAEHXZ	100.0000	100.0000	2	c317208ec055	0x136f50	100.0000	
+dsndmgr	?SetCooperativeLevel@CDirectSoundMgr@@QAEHPAUHWND__@@I@Z	100.0000	100.0000	5	e1996c6c0701	0x1365f0	100.0000	
+dsndmgr	?SetCurrentPosition@SoundBuffer@@QAEHI@Z	100.0000	100.0000	4	029b94212715	0x135a70	100.0000	
+dsndmgr	?SetFrequency@SoundBuffer@@QAEHI@Z	100.0000	100.0000	4	3c195f6e7918	0x135880	100.0000	
+dsndmgr	?SetFrequencyOffsetPercent@SoundBuffer@@QAEHH@Z	100.0000	100.0000	6	2f6d9c8039ed	0x135920	100.0000	
+dsndmgr	?SetLooping@SoundBuffer@@QAEXH@Z	100.0000	100.0000	5	10365e2b0c18	0x135510	100.0000	
+dsndmgr	?SetPan@SoundBuffer@@QAEHH@Z	100.0000	100.0000	4	027a7b8194d4	0x135740	100.0000	
+dsndmgr	?SetPanPercent@SoundBuffer@@QAEHH@Z	100.0000	100.0000	5	7aa952368b7c	0x1357a0	100.0000	
+dsndmgr	?SetPrimaryFormat@CDirectSoundMgr@@QAEHPAUtWAVEFORMATEX@@@Z	100.0000	100.0000	8	94183c8c5685	0x1371a0	100.0000	
+dsndmgr	?SetVolume@SoundBuffer@@QAEHH@Z	100.0000	100.0000	4	ccdea2f30861	0x135560	100.0000	
+dsndmgr	?SetVolumePercent@SoundBuffer@@QAEHH@Z	100.0000	100.0000	4	5b4fb92fcdc8	0x1355c0	100.0000	
+dsndmgr	?Shutdown@CDirectSoundMgr@@QAEXXZ	100.0000	100.0000	6	7e55ce60dbb2	0x136690	100.0000	
+dsndmgr	?StartPrimaryBuffer@CDirectSoundMgr@@QAEHXZ	100.0000	100.0000	4	6ede5b2c2cee	0x137200	100.0000	
+dsndmgr	?Stop@SoundBuffer@@QAEHXZ	100.0000	100.0000	4	7942c0c8c3de	0x135380	100.0000	
+dsndmgr	?Stop@SoundVolumeRamp@@UAEHXZ	100.0000	100.0000	4	9cf550aae9c3	0x1370d0	100.0000	
+dsndmgr	?StopAllBuffers@CDirectSoundMgr@@QAEXXZ	100.0000	100.0000	6	0878dd445bed	0x136de0	100.0000	
+dsndmgr	?StopAllInstances@SoundSample@@QAEXXZ	100.0000	100.0000	7	c8fea8becccd	0x136150	100.0000	
+dsndmgr	?Tick@SoundVolumeRamp@@UAEHH@Z	100.0000	100.0000	6	5297db092dbd	0x137060	100.0000	
+dsndmgr	?TickVolumeRamps@CDirectSoundMgr@@QAEHH@Z	100.0000	100.0000	8	a908ebbf29da	0x136e20	100.0000	
+dsndmgr	?Unlock@SoundBuffer@@QAEHPAEI0I@Z	100.0000	100.0000	5	4cb814294328	0x1359c0	100.0000	
+dsndmgr	?UpdateDuration@SoundBuffer@@QAEXXZ	100.0000	100.0000	3	a0bfbd175d86	0x1359a0	100.0000	
+dsndmgr	?ValidateRestore@CDirectSoundMgr@@QAEHPAVSoundBuffer@@PAUtWAVEFORMATEX@@I@Z	100.0000	100.0000	8	9b7eba62b481	0x136ab0	100.0000	
+dsndmgr	?VolumeToAttenuation@CDirectSoundMgr@@SAHH@Z	100.0000	100.0000	6	075aaadd4cf1	0x1350b0	100.0000	
+dsndmgsr	??0SoundStream@@QAE@XZ	100.0000	100.0000	1	c292fd718c41	0x1376d0	100.0000	
+dsndmgsr	??0StreamVoice@@QAE@PAUIDirectSoundBuffer@@PAVSoundStream@@HH@Z	100.0000	100.0000	3	27e3e7f83111	0x1375b0	100.0000	
+dsndmgsr	??1SoundStream@@UAE@XZ	100.0000	100.0000	1	c747f9f00c89	0x137710	100.0000	
+dsndmgsr	??1StreamVoice@@UAE@XZ	100.0000	100.0000	3	53599aa00ef5	0x137650	100.0000	
+dsndmgsr	??1StreamVoiceFeeder@@QAE@XZ	100.0000	100.0000	1	cpp:06704848dbd8	0x1376c0	100.0000	
+dsndmgsr	??_GSoundStream@@UAEPAXI@Z	100.0000	100.0000	1	cpp:06704848dbd8	0x1376f0	100.0000	
+dsndmgsr	??_GStreamVoice@@UAEPAXI@Z	100.0000	100.0000	1	cpp:06704848dbd8	0x137630	100.0000	
+dsndmgsr	?Configure@StreamVoice@@QAEHHHHH@Z	100.0000	100.0000	5	e77eca1e0032	0x137520	100.0000	
+dsndmgsr	?CreateStreamVoice@SoundStream@@QAEPAUStreamVoice@@PAUtWAVEFORMATEX@@IHHH@Z	100.0000	100.0000	13	730aee258263	0x137780	100.0000	
+dsndmgsr	?DestroyVoice@SoundStream@@QAEXPAUStreamVoice@@@Z	100.0000	100.0000	6	b7f78a496e58	0x1379d0	100.0000	
+dsndmgsr	?Feed@StreamVoiceFeeder@@UAEHPAEIPAI0I1@Z	100.0000	100.0000	4	2aaed115fc9f	0x137380	100.0000	
+dsndmgsr	?GetDurationMs@StreamVoice@@QAEIXZ	100.0000	100.0000	3	a8cb7c05701d	0x137590	100.0000	
+dsndmgsr	?InitializeDevice@SoundStream@@QAEHPAUHWND__@@H@Z	100.0000	100.0000	4	4c9ec986a610	0x137720	100.0000	
+dsndmgsr	?OnReset@StreamVoiceFeeder@@UAEXXZ	100.0000	100.0000	2	3566461919f9	0x1374b0	100.0000	
+dsndmgsr	?OpenStream@SoundStream@@QAEPAUStreamVoice@@PAVCRezItm@@HHHHH@Z	100.0000	100.0000	10	441a784728f0	0x137900	100.0000	
+dsndmgsr	?ParseWave@SoundStream@@QAEHPAVCRezItm@@PAUtWAVEFORMATEX@@PAI2@Z	100.0000	100.0000	8	c9b99dc98544	0x137b70	100.0000	
+dsndmgsr	?PlayStream@SoundStream@@QAEPAUStreamVoice@@PAVCRezItm@@HHH@Z	100.0000	100.0000	6	4a7d2cc89131	0x137a30	100.0000	
+dsndmgsr	?ResetSource@StreamVoiceFeeder@@UAEHXZ	100.0000	100.0000	2	700723b7a75e	0x137490	100.0000	
+dsndmgsr	?SeedWindow@StreamVoiceFeeder@@QAEHPAVCRezItm@@II@Z	100.0000	100.0000	5	19e9a4afa2d2	0x137340	100.0000	
+dsndmgsr	?SetSource@StreamVoice@@QAEHPAVCRezItm@@@Z	100.0000	100.0000	6	182ea3c4004f	0x1374c0	100.0000	
+dsndmgsr	?ShutdownStreams@SoundStream@@QAEXXZ	100.0000	100.0000	4	f5ca169a650b	0x137740	100.0000	
+dsndmgsr	?StopAllStreams@SoundStream@@QAEXXZ	100.0000	100.0000	5	83f2f287b484	0x137a80	100.0000	
+dsndmgsr	?TickStreams@SoundStream@@QAEHH@Z	100.0000	100.0000	10	285f84689e87	0x137ac0	100.0000	
 effectlogic	??0CExplosion@@QAE@PAUCGameObject@@@Z	95.7653	95.7653	9	44bc65b9bb23	0x470e0	95.7653	
 effectlogic	??0CParticlez@@QAE@PAUCGameObject@@@Z	95.6316	95.6316	8	39da453c5038	0x46ad0	95.6316	
 effectlogic	?DispatchExplosionLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	6	7a9092e721ab	0x46990	100.0000	
@@ -2044,7 +2083,7 @@ glyphstr	?DrawTextToBackSurface@@YAHPAVCGameWorld@@PAVCString@@PAUtagRECT@@HHHHH
 glyphstr	?DrawTextToFrontSurface@@YAHPAVCGameWorld@@PAVCString@@PAUtagRECT@@HHHHHH@Z	100.0000	100.0000	9	55ac242b742b	0x115440	100.0000	
 glyphstr	?DrawTextToOverlaySurface@@YAHPAVCGameWorld@@PAVCString@@PAUtagRECT@@HHHHHH@Z	100.0000	100.0000	8	168242b15949	0x1154b0	100.0000	
 glyphstr	?LayerBlitFrame@@YAHPAVCGameWorld@@PAVCImage@@HHHH@Z	100.0000	100.0000	12	6b74e471bb79	0x115300	100.0000	
-goowellmgr	?UpdateFrame@CTriggerMgr@@QAEHH@Z	99.0724	99.0724	62	b5fad6984a23	0x6eb80	99.0724	
+goowellmgr	?UpdateFrame@CTriggerMgr@@QAEHH@Z	99.0724	99.0724	63	691068b4b8e3	0x6eb80	99.0724	
 grunt	??0CGrunt@@QAE@PAUCGameObject@@@Z	97.0644	97.0644	27	16d5240381ab	0x47a10	97.0644	
 grunt	??0CUserLogic@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	1	22d8db5e69d9	0x58cd0	100.0000	
 grunt	??1CMotionState@@QAE@XZ	100.0000	100.0000	1	cpp:90cf51d207de	0x58ba0	100.0000	
@@ -2102,10 +2141,10 @@ grunt	?SetKinematics@CMotionState@@QAEHNNNNNNNNNNN@Z	100.0000	100.0000	3	2761399
 grunt	?SetMaxStep@CMotionState@@QAEXN@Z	100.0000	100.0000	4	e837b01d910f	0x58ca0	100.0000	
 grunt	?SetToobWaterMode@CGrunt@@QAEHH@Z	100.0000	100.0000	33	b7b64e54fcac	0x50a50	100.0000	
 grunt	?SnapToLastTile@CGrunt@@QAEXH@Z	100.0000	100.0000	8	4b6dbbf51c58	0x517b0	100.0000	
-grunt	?StepCompassMove@CGrunt@@QAEHXZ	85.1621	85.1621	36	fc18c2ad2a4e	0x51c00	85.1621	
+grunt	?StepCompassMove@CGrunt@@QAEHXZ	85.1621	73.2935	36	fc18c2ad2a4e	0x51c00	85.1621	
 grunt	?StepGruntMovement@CGrunt@@QAEHXZ	75.3232	75.3232	50	2bbdac12f2a3	0x4c170	76.5825	
-grunt	?StopPowerupLoopSound@CGrunt@@QAEXXZ	100.0000	100.0000	3	1aa1e3145753	0x57ce0	100.0000	
-grunt	?StopVehicleLoopSound@CGrunt@@QAEXXZ	100.0000	100.0000	3	da602215f904	0x57c10	100.0000	
+grunt	?StopPowerupLoopSound@CGrunt@@QAEXXZ	100.0000	100.0000	4	5b313f08fc7d	0x57ce0	100.0000	
+grunt	?StopVehicleLoopSound@CGrunt@@QAEXXZ	100.0000	100.0000	4	32723f74d551	0x57c10	100.0000	
 grunt	?TryDropToolAtCurrentTile@CGrunt@@QAEHXZ	100.0000	100.0000	10	de3860774aea	0x57aa0	100.0000	
 grunt	?TryTeleportToCell@CGrunt@@QAEHHHHH@Z	93.8860	93.8860	45	ccfb6e17c759	0x52fb0	95.9827	
 gruntarrivalneighbor	?StepPostGuardBehavior@CGrunt@@QAEHXZ	100.0000	100.0000	20	d03c986785d5	0xf26f0	100.0000	
@@ -2125,10 +2164,10 @@ gruntbehavior	?FinishKnockbackAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	13	27a1
 gruntbehavior	?FinishStruckAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	14	e3a4caae6835	0x65300	100.0000	
 gruntbehavior	?FinishToobMoveAnimation@CGrunt@@QAEHXZ	98.2192	98.2192	35	18c4baca7fce	0x65c20	98.2192	
 gruntbehavior	?FireActivation@CGrunt@@UAEXH@Z	100.0000	100.0000	4	a551b1c6a238	0x5bcd0	100.0000	
-gruntbehavior	?GruntInRadius@CGrunt@@QAEHHH@Z	90.9592	90.9592	9	f013ce3ccd05	0x67b00	90.9592	
+gruntbehavior	?GruntInRadius@CGrunt@@QAEHHH@Z	90.9592	90.9388	9	f013ce3ccd05	0x67b00	90.9592	
 gruntbehavior	?PointInBounds@CGameLevel@@SAHPBUtagRECT@@HH@Z	100.0000	100.0000	4	47adeca89d45	0x6b330	100.0000	
 gruntbehavior	?RecordFrameTick@CGrunt@@UAEHXZ	100.0000	100.0000	1	df67f0190319	0x62b40	100.0000	
-gruntbehavior	?RectSegProbe@CGrunt@@QAEHPAUtagRECT@@PAUtagPOINT@@1@Z	97.3366	92.1980	2	32af34d26f5f	0x62b70	97.3366	
+gruntbehavior	?RectSegProbe@CGrunt@@QAEHPAUtagRECT@@PAUtagPOINT@@1@Z	97.3366	97.2871	2	32af34d26f5f	0x62b70	97.3366	
 gruntbehavior	?RegisterGruntActions@@YAXXZ	100.0000	100.0000	11	24d955af8006	0x5be30	100.0000	
 gruntbehavior	?ResetIdleAnimation@CGrunt@@QAEXHHH@Z	97.6858	97.6858	29	979261f31ee2	0x62e10	97.6858	
 gruntbehavior	?SetWingzEnabled@CGrunt@@QAEHH@Z	94.1422	94.1422	28	46c2d8e8305d	0x68880	94.1422	
@@ -2144,7 +2183,7 @@ gruntbehavior	?StartToolUseAnimation@CGrunt@@QAEHHH@Z	95.3490	95.3490	36	5efffbd
 gruntbehavior	?StartWalkAnimation@CGrunt@@QAEHXZ	98.2778	98.2778	24	3eaffb363a4e	0x637a0	98.2778	
 gruntbehavior	?StepAttackAction@CGrunt@@QAEHXZ	100.0000	100.0000	1	84fd4a8ab460	0x6b260	100.0000	
 gruntbehavior	?StepAttackFire@CGrunt@@UAEHXZ	100.0000	100.0000	36	0767d6e9d94c	0x61cb0	100.0000	
-gruntbehavior	?StepBehavior@CGrunt@@UAEXPAD@Z	93.5737	93.5737	90	5cd875dc55ce	0x5d210	93.5737	
+gruntbehavior	?StepBehavior@CGrunt@@UAEXPAD@Z	93.5737	93.5725	90	5cd875dc55ce	0x5d210	93.5737	
 gruntbehavior	?StepCombatReaction@CGrunt@@QAEHW4PickupType@@HHHHHH0@Z	98.1691	98.1691	47	39c634dfc6a5	0x646b0	98.1691	
 gruntbehavior	?UpdateArrival@CGrunt@@QAEHHH@Z	96.9730	96.9730	55	d72f5de9dd73	0x62110	96.9730	
 gruntbehavior	?UpdateAttackIdleAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	37	1b32203bf2f7	0x617c0	100.0000	
@@ -2162,7 +2201,7 @@ gruntbehavior	?UpdateToolUseAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	21	07397a
 gruntbehavior	?UpdateToyUseAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	26	84ba3ac92547	0x62840	100.0000	
 gruntbehavior	?UpdateVehicleUseAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	32	620dc3ac6ac2	0x63db0	100.0000	
 gruntbehavior	?UpdateWalkAnimation@CGrunt@@QAEHXZ	100.0000	100.0000	12	a7a64288d825	0x63b60	100.0000	
-gruntbricklayerstep	?StepBrickLayerBehavior@CGrunt@@QAEHXZ	98.5076	98.4894	40	3a31de215d3b	0xecc90	98.5076	
+gruntbricklayerstep	?StepBrickLayerBehavior@CGrunt@@QAEHXZ	98.5076	98.5076	40	3a31de215d3b	0xecc90	98.5076	
 gruntchargestep	?StepDumbChaserBehavior@CGrunt@@QAEHXZ	96.0022	96.0022	44	5722124ad061	0xef6b0	96.0022	
 gruntcombat	?ApplyCombatHitEffects@CGrunt@@QAEHW4PickupType@@HHHHHH0@Z	86.1670	86.1670	63	4b78f9b530e3	0x597a0	86.1670	
 gruntcombat	?AttackGrunt@CGrunt@@QAEHHHHH@Z	96.6270	96.6270	24	1c27fc1c3f54	0x5b050	96.6270	
@@ -2500,7 +2539,7 @@ gruntzmgr	?UpdateGameplayInput@CGruntzMgr@@QAEHXZ	100.0000	100.0000	3	952d0d635f
 gruntzmgr	?WarpCheat@CGruntzMgr@@QAEHXZ	100.0000	100.0000	6	2f65c6c117f3	0x8eaf0	100.0000	
 gruntzmgr	?WarpDialogProc@@YGHPAUHWND__@@IIJ@Z	100.0000	100.0000	11	b259f1c00ba3	0x8e4e0	100.0000	
 gruntzmgr	?XorLiveObjectFlags@CGruntzMgr@@QAEXH@Z	100.0000	100.0000	11	fade50966be8	0x8dc20	100.0000	
-gruntzmgrcmd	?HandleCommand@CGruntzMgr@@UAEHHW4GruntzCommandId@@H@Z	98.7850	98.7850	56	d508bfc18c94	0x862f0	98.7850	
+gruntzmgrcmd	?HandleCommand@CGruntzMgr@@UAEHHW4GruntzCommandId@@H@Z	98.7925	98.7925	56	d508bfc18c94	0x862f0	98.7925	
 gruntzmgrtick	?PerFrameTick@CGruntzMgr@@UAEHXZ	100.0000	100.0000	9	66fb65bf5219	0x8b740	100.0000	
 gruntzplayer	??0GruntzPlayer@@QAE@XZ	100.0000	100.0000	5	20cb90805030	0xda790	100.0000	
 gruntzplayer	?Clear@GruntzPlayer@@QAEXXZ	100.0000	100.0000	2	7f53b8870337	0xda960	100.0000	
@@ -2519,42 +2558,6 @@ gruntzplayer	?SeedForSlot@GruntzPlayer@@QAEHH@Z	100.0000	100.0000	5	ab809bc7fd58
 gruntzplayer	?Serialize@GruntzPlayer@@QAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	7	9a995e9c86c7	0xdace0	100.0000	
 gruntzplayer	?SetPlayerColorAvailable@@YAXW4ColorTint@@H@Z	100.0000	100.0000	3	3a8290d4e71f	0xdb2b0	100.0000	
 gruntzplayer	?TrySetColor@GruntzPlayer@@QAEHW4ColorTint@@@Z	100.0000	100.0000	3	250cf24989f4	0xdb200	100.0000	
-gruntzsoundz	??1MidiSequence@@UAE@XZ	100.0000	100.0000	2	8d77ada49c40	0x138a50	100.0000	
-gruntzsoundz	??_GMidiSequence@@UAEPAXI@Z	100.0000	100.0000	1	cpp:f753a57bf804	0x138a30	100.0000	
-gruntzsoundz	?ClearSequences@MidiManager@@QAEXXZ	100.0000	100.0000	3	462ed1f81619	0x138530	100.0000	
-gruntzsoundz	?End@MidiSequence@@UAEHXZ	100.0000	100.0000	2	07dbe4a3fc46	0x138e60	100.0000	
-gruntzsoundz	?EndAndClearCurrent@MidiManager@@QAEXXZ	100.0000	100.0000	4	5fc8751f1868	0x1388a0	100.0000	
-gruntzsoundz	?EndCurrent@MidiManager@@QAEHXZ	100.0000	100.0000	2	d3fb4bc8dccc	0x138920	100.0000	
-gruntzsoundz	?FindSequence@MidiManager@@QAEPAVMidiSequence@@PBD@Z	100.0000	100.0000	4	028e2b8a8595	0x138730	100.0000	
-gruntzsoundz	?GetMasterVolume@MidiManager@@QAEHXZ	100.0000	100.0000	3	bcc203875da8	0x1389c0	100.0000	
-gruntzsoundz	?IgnoreMciNotification@@YGXIJ@Z	100.0000	100.0000	2	3c24c0782774	0x138940	100.0000	
-gruntzsoundz	?Initialize@MidiManager@@QAEHPAUHINSTANCE__@@PAUHWND__@@H@Z	100.0000	100.0000	6	99bfdcf49f42	0x138490	100.0000	
-gruntzsoundz	?IsLoaded@MidiSequence@@UAEHXZ	100.0000	100.0000	2	40154add2d62	0x138a10	100.0000	
-gruntzsoundz	?IsMidiSequence@MidiSequence@@UAEHXZ	100.0000	100.0000	2	fb1a2d4dc1c7	0x138a20	100.0000	
-gruntzsoundz	?IsPlaying@MidiSequence@@QAEHXZ	100.0000	100.0000	2	70bfbb1c3ef9	0x138f60	100.0000	
-gruntzsoundz	?LoadAndPlayBuffer@MidiManager@@QAEHPBXIHPBD@Z	100.0000	100.0000	3	ec823b878abd	0x1387e0	100.0000	
-gruntzsoundz	?LoadAndPlayFile@MidiManager@@QAEHPBDH0@Z	100.0000	100.0000	3	324f78f50817	0x138780	100.0000	
-gruntzsoundz	?LoadBuffer@MidiManager@@QAEPAVMidiSequence@@PBXIPBD@Z	100.0000	100.0000	4	b45ecdb660ab	0x138670	100.0000	
-gruntzsoundz	?LoadBuffer@MidiSequence@@UAEHPBXIPBD@Z	100.0000	100.0000	3	33117ab02f9a	0x138c20	100.0000	
-gruntzsoundz	?LoadFile@MidiManager@@QAEPAVMidiSequence@@PBD0@Z	100.0000	100.0000	4	fd9cff31a619	0x1385e0	100.0000	
-gruntzsoundz	?LoadFile@MidiSequence@@UAEHPBD0@Z	100.0000	100.0000	5	6aadbe91ba36	0x138aa0	100.0000	
-gruntzsoundz	?LoadResource@MidiSequence@@UAEHPBD0@Z	100.0000	100.0000	3	894b212f86c6	0x138d50	100.0000	
-gruntzsoundz	?Pause@MidiSequence@@UAEHXZ	100.0000	100.0000	2	7e613f9d035a	0x138e90	100.0000	
-gruntzsoundz	?PauseCurrent@MidiManager@@QAEHXZ	100.0000	100.0000	2	b0783860d264	0x1388f0	100.0000	
-gruntzsoundz	?Play@MidiSequence@@UAEHPAUHWND__@@H@Z	100.0000	100.0000	3	b7f540805e33	0x138e10	100.0000	
-gruntzsoundz	?PlaySequence@MidiManager@@QAEHPBDH@Z	100.0000	100.0000	3	ea82f5f26748	0x138840	100.0000	
-gruntzsoundz	?RegisterSequence@MidiManager@@QAEXPAVMidiSequence@@@Z	100.0000	100.0000	3	5b660703655f	0x138700	100.0000	
-gruntzsoundz	?RestartCurrent@MidiManager@@QAEHH@Z	100.0000	100.0000	3	5a070ca1a397	0x1388c0	100.0000	
-gruntzsoundz	?RestartCurrentIfIdle@MidiManager@@QAEHXZ	100.0000	100.0000	2	f130483c17f9	0x138930	100.0000	
-gruntzsoundz	?RestartIfIdle@MidiSequence@@UAEHXZ	100.0000	100.0000	2	32ef3492a058	0x138f20	100.0000	
-gruntzsoundz	?Resume@MidiSequence@@UAEHH@Z	100.0000	100.0000	2	32d4d17d370a	0x138ed0	100.0000	
-gruntzsoundz	?ResumeCurrent@MidiManager@@QAEHH@Z	100.0000	100.0000	2	9184666e3e62	0x138900	100.0000	
-gruntzsoundz	?SetLooping@MidiSequence@@QAEHH@Z	100.0000	100.0000	3	3fb7c60ee191	0x139030	100.0000	
-gruntzsoundz	?SetMasterVolume@MidiManager@@QAEHH@Z	100.0000	100.0000	3	7a3d238f7139	0x138950	100.0000	
-gruntzsoundz	?SetTempoPercent@MidiSequence@@QAEHHH@Z	100.0000	100.0000	2	a5d9ba837888	0x138f90	100.0000	
-gruntzsoundz	?SetVolumePercent@MidiSequence@@QAEHHH@Z	100.0000	100.0000	3	0fe2b7c000ee	0x138fd0	100.0000	
-gruntzsoundz	?Shutdown@MidiManager@@QAEXXZ	100.0000	100.0000	2	cea58dedc9bb	0x1384f0	100.0000	
-gruntzsoundz	?Unload@MidiSequence@@UAEXXZ	100.0000	100.0000	3	e976a7f35806	0x138dd0	100.0000	
 gruntzwnd	??0CGruntzWnd@@QAE@XZ	100.0000	100.0000	1	a08f9c17b7e7	0x94640	100.0000	
 gruntzwnd	??1CGameWnd@@UAE@XZ	100.0000	100.0000	1	cpp:4d3d937da1dd	0x94c10	100.0000	
 gruntzwnd	??1CGruntzWnd@@UAE@XZ	100.0000	100.0000	1	3d7f447852a3	0x946a0	100.0000	
@@ -2586,7 +2589,7 @@ gruntzwnd	?OnRButtonDown@CGruntzWnd@@UAEHIHH@Z	100.0000	100.0000	2	409a3b23d857	
 gruntzwnd	?OnRButtonUp@CGameWnd@@UAEHIHH@Z	100.0000	100.0000	1	7c09218811cb	0x94d00	100.0000	
 gruntzwnd	?OnRButtonUp@CGruntzWnd@@UAEHIHH@Z	100.0000	100.0000	2	88474ae2e6ae	0x94a60	100.0000	
 gruntzwnd	?PreDispatchMessage@CGameWnd@@UAEHIIJ@Z	100.0000	100.0000	1	a736b679e4f3	0x94c40	100.0000	
-gruntzwnd	?PreDispatchMessage@CGruntzWnd@@UAEHIIJ@Z	98.1944	98.1944	11	917af9fb9e73	0x94790	98.1944	
+gruntzwnd	?PreDispatchMessage@CGruntzWnd@@UAEHIIJ@Z	96.6667	96.6667	12	103a5983ca59	0x94790	98.1944	
 hazardlogic	??0CKitchenSlime@@QAE@PAUCGameObject@@@Z	99.6954	99.6954	14	21dc0973107b	0xb23a0	99.6954	
 hazardlogic	??0CPathHazard@@QAE@PAUCGameObject@@@Z	99.9248	99.9248	16	c64730dc10d1	0xb35a0	99.9248	
 hazardlogic	??0CRainCloud@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	8	32b95a173d21	0xb49b0	100.0000	
@@ -2621,7 +2624,7 @@ hazardlogic	?SerializeDispatch@CUFO@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicT
 hazardlogic	?StartWaypointMovement@CPathHazard@@UAEHXZ	100.0000	100.0000	10	24335500424d	0xb47e0	100.0000	
 hazardlogic	?Tick@CKitchenSlime@@QAEHXZ	99.9112	99.9112	43	c31e636227b1	0xb2ca0	99.9112	
 hazardlogic	?Tick@CSpotLight@@QAEHXZ	84.2097	83.2984	35	5ba9a2e00b95	0xb1af0	84.2097	
-hazardlogic	?Update@CRollingBall@@QAEHXZ	96.9690	96.9566	75	aad73d801d3c	0xb0140	96.9690	
+hazardlogic	?Update@CRollingBall@@QAEHXZ	96.9690	96.9690	75	aad73d801d3c	0xb0140	96.9690	
 hazardlogic	?Update@CSpotLight@@QAEHXZ	81.3820	77.8315	26	49647fd50e98	0xb1ee0	81.3820	
 hazardlogic	?UpdateMovement@CPathHazard@@UAEHXZ	100.0000	100.0000	24	843acaafce61	0xb4020	100.0000	
 hazardlogic	?UpdateMovement@CRainCloud@@UAEHXZ	100.0000	100.0000	10	a6bfc776b2bc	0xb4350	100.0000	
@@ -2812,7 +2815,7 @@ lightfxrender	?BuildSpacePalette@CMinimap@@QAEHXZ	100.0000	99.4785	6	394e0478c17
 lightfxrender	?BuildTropiczPalette@CMinimap@@QAEHXZ	99.3762	97.2304	6	841815ba128b	0xa5310	100.0000	
 lightfxrender	?ContinueMinimapPan@CMinimap@@QAEHHHH@Z	100.0000	100.0000	6	9226ef43948c	0xa95d0	100.0000	
 lightfxrender	?Draw@CMinimap@@QAEHPAVCRenderBuffer@@PAUtagRECT@@@Z	77.6667	77.6667	16	6873d784ecbe	0xa3820	77.6667	
-lightfxrender	?DrawBorder@CMinimap@@QAEXPAUtagRECT@@PAVCRenderBuffer@@H@Z	100.0000	88.0968	9	c77a8ec25b87	0xa3b50	100.0000	
+lightfxrender	?DrawBorder@CMinimap@@QAEXPAUtagRECT@@PAVCRenderBuffer@@H@Z	100.0000	100.0000	9	c77a8ec25b87	0xa3b50	100.0000	
 lightfxrender	?DrawBorderRaw@CMinimap@@QAEXPAUtagRECT@@PADH@Z	98.4483	98.4483	7	6f6feff34fc2	0xa3a20	98.4483	
 lightfxrender	?EndMinimapPan@CMinimap@@QAEHHHH@Z	100.0000	100.0000	3	048203793f88	0xa9500	100.0000	
 lightfxrender	?FillSpan@CMinimap@@QAEXIIG@Z	100.0000	100.0000	3	273db1d85d38	0xa4840	100.0000	
@@ -2850,7 +2853,7 @@ mapmgr	?InsertOpenNode@CMapMgr@@QAEHPAUBrickzNode@@@Z	100.0000	100.0000	2	1886e9
 mapmgr	?LinkClosedNode@CMapMgr@@QAEXPAUBrickzNode@@@Z	100.0000	100.0000	6	503ba8cb1cf9	0x9f470	100.0000	
 mapmgr	?Load@CMapMgr@@UAEHPAVCFileMemBase@@@Z	100.0000	100.0000	3	1cc30c555bad	0x9f9a0	100.0000	
 mapmgr	?PopBestOpenNode@CMapMgr@@QAEPAUBrickzNode@@XZ	100.0000	100.0000	2	29ff82978a28	0x9f430	100.0000	
-mapmgr	?RecycleClosedNodes@CMapMgr@@QAEXXZ	100.0000	99.9231	5	75a90ac7b52d	0x9f5d0	100.0000	
+mapmgr	?RecycleClosedNodes@CMapMgr@@QAEXXZ	100.0000	100.0000	5	75a90ac7b52d	0x9f5d0	100.0000	
 mapmgr	?RecycleOpenNodes@CMapMgr@@QAEXXZ	100.0000	100.0000	4	7efea5c6f7d1	0x9f590	100.0000	
 mapmgr	?Reset@CMapMgr@@UAEXXZ	100.0000	100.0000	2	16e653d5cc80	0x9ec30	100.0000	
 mapmgr	?Save@CMapMgr@@UAEHPAVCFileMemBase@@@Z	100.0000	100.0000	3	1371987414a2	0x9f840	100.0000	
@@ -2972,6 +2975,42 @@ menutree	?SetActivePage@CMenuTree@@QAEHPAVCMenuPage@@@Z	100.0000	100.0000	3	eee8
 menutree	?SetActivePageByKey@CMenuTree@@QAEHPBD@Z	100.0000	100.0000	3	b58d7e79d076	0x182dd0	100.0000	
 menutree	?Update@CMenuTree@@QAEHI@Z	100.0000	100.0000	13	acddb5f393e3	0x182c70	100.0000	
 menutree	?UpdateCursorAnimations@CMenuTree@@QAEHH@Z	100.0000	100.0000	8	4d0343fb41a4	0x182ed0	100.0000	
+midi	?End@MidiSequence@@UAEHXZ	100.0000	100.0000	2	07dbe4a3fc46	0x138e60	100.0000	
+midi	?IsPlaying@MidiSequence@@QAEHXZ	100.0000	100.0000	2	70bfbb1c3ef9	0x138f60	100.0000	
+midi	?LoadBuffer@MidiSequence@@UAEHPBXIPBD@Z	100.0000	100.0000	3	33117ab02f9a	0x138c20	100.0000	
+midi	?LoadFile@MidiSequence@@UAEHPBD0@Z	100.0000	100.0000	5	6aadbe91ba36	0x138aa0	100.0000	
+midi	?LoadResource@MidiSequence@@UAEHPBD0@Z	100.0000	100.0000	3	894b212f86c6	0x138d50	100.0000	
+midi	?Pause@MidiSequence@@UAEHXZ	100.0000	100.0000	2	7e613f9d035a	0x138e90	100.0000	
+midi	?Play@MidiSequence@@UAEHPAUHWND__@@H@Z	100.0000	100.0000	3	b7f540805e33	0x138e10	100.0000	
+midi	?RestartIfIdle@MidiSequence@@UAEHXZ	100.0000	100.0000	2	32ef3492a058	0x138f20	100.0000	
+midi	?Resume@MidiSequence@@UAEHH@Z	100.0000	100.0000	2	32d4d17d370a	0x138ed0	100.0000	
+midi	?SetLooping@MidiSequence@@QAEHH@Z	100.0000	100.0000	3	3fb7c60ee191	0x139030	100.0000	
+midi	?SetTempoPercent@MidiSequence@@QAEHHH@Z	100.0000	100.0000	2	a5d9ba837888	0x138f90	100.0000	
+midi	?SetVolumePercent@MidiSequence@@QAEHHH@Z	100.0000	100.0000	3	0fe2b7c000ee	0x138fd0	100.0000	
+midi	?Unload@MidiSequence@@UAEXXZ	100.0000	100.0000	3	e976a7f35806	0x138dd0	100.0000	
+midimgr	??1MidiSequence@@UAE@XZ	100.0000	100.0000	2	8d77ada49c40	0x138a50	100.0000	
+midimgr	??_GMidiSequence@@UAEPAXI@Z	100.0000	100.0000	1	cpp:f753a57bf804	0x138a30	100.0000	
+midimgr	?ClearSequences@MidiManager@@QAEXXZ	100.0000	100.0000	3	462ed1f81619	0x138530	100.0000	
+midimgr	?EndAndClearCurrent@MidiManager@@QAEXXZ	100.0000	100.0000	4	5fc8751f1868	0x1388a0	100.0000	
+midimgr	?EndCurrent@MidiManager@@QAEHXZ	100.0000	100.0000	2	d3fb4bc8dccc	0x138920	100.0000	
+midimgr	?FindSequence@MidiManager@@QAEPAVMidiSequence@@PBD@Z	100.0000	100.0000	5	ca56ec69a3f4	0x138730	100.0000	
+midimgr	?GetMasterVolume@MidiManager@@QAEHXZ	100.0000	100.0000	3	bcc203875da8	0x1389c0	100.0000	
+midimgr	?HandleMciNotify@MidiManager@@QAEXIJ@Z	100.0000	100.0000	3	dc2546fc6acf	0x138940	100.0000	
+midimgr	?Initialize@MidiManager@@QAEHPAUHINSTANCE__@@PAUHWND__@@H@Z	100.0000	100.0000	7	0eceb5923d4a	0x138490	100.0000	
+midimgr	?IsLoaded@MidiSequence@@UAEHXZ	100.0000	100.0000	2	40154add2d62	0x138a10	100.0000	
+midimgr	?IsMidiSequence@MidiSequence@@UAEHXZ	100.0000	100.0000	2	fb1a2d4dc1c7	0x138a20	100.0000	
+midimgr	?LoadAndPlayBuffer@MidiManager@@QAEHPBXIHPBD@Z	100.0000	100.0000	3	ec823b878abd	0x1387e0	100.0000	
+midimgr	?LoadAndPlayFile@MidiManager@@QAEHPBDH0@Z	100.0000	100.0000	3	324f78f50817	0x138780	100.0000	
+midimgr	?LoadBuffer@MidiManager@@QAEPAVMidiSequence@@PBXIPBD@Z	100.0000	100.0000	5	04ecb163ac1f	0x138670	100.0000	
+midimgr	?LoadFile@MidiManager@@QAEPAVMidiSequence@@PBD0@Z	100.0000	100.0000	5	05385f46c8f1	0x1385e0	100.0000	
+midimgr	?PauseCurrent@MidiManager@@QAEHXZ	100.0000	100.0000	2	b0783860d264	0x1388f0	100.0000	
+midimgr	?PlaySequence@MidiManager@@QAEHPBDH@Z	100.0000	100.0000	3	ea82f5f26748	0x138840	100.0000	
+midimgr	?RegisterSequence@MidiManager@@QAEXPAVMidiSequence@@@Z	100.0000	100.0000	4	30e1c5afa43f	0x138700	100.0000	
+midimgr	?RestartCurrent@MidiManager@@QAEHH@Z	100.0000	100.0000	3	5a070ca1a397	0x1388c0	100.0000	
+midimgr	?RestartCurrentIfIdle@MidiManager@@QAEHXZ	100.0000	100.0000	2	f130483c17f9	0x138930	100.0000	
+midimgr	?ResumeCurrent@MidiManager@@QAEHH@Z	100.0000	100.0000	2	9184666e3e62	0x138900	100.0000	
+midimgr	?SetMasterVolume@MidiManager@@QAEHH@Z	100.0000	100.0000	3	7a3d238f7139	0x138950	100.0000	
+midimgr	?Shutdown@MidiManager@@QAEXXZ	100.0000	100.0000	2	cea58dedc9bb	0x1384f0	100.0000	
 minerr	??0zMinErr@@QAE@XZ	100.0000	100.0000	2	ae5da9b208c8	0x16d970	100.0000	
 movinglogic	?AdvanceMotion@CMovingLogic@@UAEXXZ	100.0000	100.0000	10	9292eef0dbf7	0x16ea90	100.0000	
 movinglogic	?ArrivalVelX@CMotionState@@QAENN@Z	100.0000	100.0000	7	90e5a31812cc	0x16f3c0	100.0000	
@@ -3257,7 +3296,7 @@ netsessionmgr	?AllPeerWindowsReached@CNetSession@@QAEHH@Z	100.0000	100.0000	4	27
 netsessionmgr	?AllocateGruntRecord@@YAPAUGruntRec@@H@Z	100.0000	100.0000	3	e7e02eaa4041	0xbf530	100.0000	
 netsessionmgr	?BuildGruntzCrcInfo@CNetSession@@QAEXXZ	99.9198	99.9198	22	a059cbd94cb6	0xbf1d0	99.9198	
 netsessionmgr	?ClearDrainAcks@CNetCmdSlot@@QAEXXZ	100.0000	100.0000	3	f6c29a9dd696	0xbf120	100.0000	
-netsessionmgr	?ComputeChecksum@CNetSession@@QAEHXZ	96.4459	96.4459	28	9afdfbeea40b	0xc0590	96.4662	
+netsessionmgr	?ComputeChecksum@CNetSession@@QAEHXZ	96.4459	96.4324	28	9afdfbeea40b	0xc0590	96.4662	
 netsessionmgr	?CreateSlot@CNetSession@@QAEPAUCNetCmdSlot@@HW4NetSlotState@@@Z	100.0000	100.0000	6	d46f59acaf9b	0xbfff0	100.0000	
 netsessionmgr	?Dispatch@CNetSession@@QAEHHPAUCNetPacketPrefix@@H@Z	100.0000	100.0000	4	6f45adf9d33d	0xbf700	100.0000	
 netsessionmgr	?DispatchSystemMessage@CNetSession@@QAEHPAUDPMSG_GENERIC@@H@Z	100.0000	100.0000	3	bf34d97947f2	0xbf7c0	100.0000	
@@ -3341,10 +3380,10 @@ play	?LoadScrollSpeedOptions@CPlay@@QAEHXZ	98.7500	98.7500	16	a83df9a726a7	0xd12
 play	?ModeCleanup@CPlay@@UAEXXZ	100.0000	100.0000	15	1d29cfc355e3	0xcb740	100.0000	
 play	?OnChar@CPlay@@UAEHHH@Z	100.0000	100.0000	17	c77a595f9e47	0xcbaf0	100.0000	
 play	?OnExit@CPlay@@UAEXXZ	100.0000	100.0000	8	857b7d483aa3	0xcb400	100.0000	
-play	?OnKeyDown@CPlay@@UAEHHH@Z	92.6943	92.2827	70	cb82a35a2e03	0xcbcc0	92.6943	
+play	?OnKeyDown@CPlay@@UAEHHH@Z	92.6943	92.5834	70	cb82a35a2e03	0xcbcc0	92.6943	
 play	?OnKeyUp@CPlay@@UAEHHH@Z	100.0000	100.0000	2	a23ee568b2b5	0xcda70	100.0000	
 play	?OnLButtonDblClk@CPlay@@UAEHHHH@Z	96.4843	96.4843	40	d348812125a4	0xce660	98.9791	
-play	?OnLButtonDown@CPlay@@UAEHHHH@Z	90.1988	90.1988	56	355bfc72ed88	0xcdb10	91.1149	
+play	?OnLButtonDown@CPlay@@UAEHHHH@Z	90.1988	90.0368	56	355bfc72ed88	0xcdb10	91.1149	
 play	?OnLButtonUp@CPlay@@UAEHHHH@Z	100.0000	100.0000	15	ae1fc4badee3	0xce530	100.0000	
 play	?OnRButtonDblClk@CPlay@@UAEHHHH@Z	100.0000	100.0000	2	0decb6895e82	0xceab0	100.0000	
 play	?OnRButtonDown@CPlay@@UAEHHHH@Z	89.9850	89.9850	32	ede2dab9aae4	0xceae0	89.9850	
@@ -3357,7 +3396,7 @@ play	?PlayCurseMusic@CPlay@@QAEXXZ	100.0000	100.0000	6	1c28d5e189ce	0xd88f0	100.
 play	?PrepareReturnToMenu@CPlay@@QAEHXZ	100.0000	100.0000	8	e14e058fdeca	0xcef50	100.0000	
 play	?ProfileDeltaFrame@CPlay@@QAEHXZ	100.0000	100.0000	14	8cdecd2b3df2	0xca0a0	100.0000	
 play	?ProfileInputFrame@CPlay@@QAEHXZ	100.0000	100.0000	23	57d7c7fba0a3	0xc9e40	100.0000	
-play	?RandomizePlayerAssignments@CPlay@@QAEHXZ	100.0000	99.8477	13	18fd77486db9	0xd9290	100.0000	
+play	?RandomizePlayerAssignments@CPlay@@QAEHXZ	100.0000	100.0000	13	18fd77486db9	0xd9290	100.0000	
 play	?ReleaseResources@CPlay@@UAEXXZ	100.0000	100.0000	16	b731ba787394	0xc8700	100.0000	
 play	?Render@CPlay@@UAEHXZ	98.9008	98.9008	59	c00433f1ec84	0xc8cf0	98.9008	
 play	?ResetRightClickState@CPlay@@QAEXXZ	100.0000	100.0000	1	6d119bff1a05	0xcee50	100.0000	
@@ -3407,10 +3446,10 @@ playassetload	?UnloadGruntAndWarlordAssets@CPlay@@QAEHPAVCMulti@@@Z	100.0000	100
 projectile	??0CBoomerang@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	4	e0184ec58655	0xe0650	100.0000	
 projectile	??0CProjectile@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	8	2e967dcbdd06	0xdec60	100.0000	
 projectile	??0CTimeBomb@@QAE@PAUCGameObject@@@Z	96.8387	96.8387	19	915067bb2253	0xe1b90	96.8387	
-projectile	??1CProjectile@@UAE@XZ	100.0000	100.0000	5	43a6c74e7890	0xdef60	100.0000	
+projectile	??1CProjectile@@UAE@XZ	100.0000	100.0000	6	a8bb5a743662	0xdef60	100.0000	
 projectile	?AdvanceAnimationAndDeleteWhenComplete@CProjectile@@QAEHXZ	100.0000	100.0000	9	f0586d501bb3	0xe05e0	100.0000	
 projectile	?AdvanceMotion@CBoomerang@@UAEXXZ	100.0000	99.9535	14	00e3db546b42	0xe08b0	100.0000	
-projectile	?AdvanceMotion@CProjectile@@UAEXXZ	97.7564	97.7564	31	f021d6d9ccc1	0xdfd00	97.7564	
+projectile	?AdvanceMotion@CProjectile@@UAEXXZ	97.7521	97.7521	32	416987d22b8c	0xdfd00	97.7564	
 projectile	?DispatchBoomerangLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	5	4dfb2283498b	0xde9e0	100.0000	
 projectile	?DispatchProjectileLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	5	057dc86a2e12	0xde8a0	100.0000	
 projectile	?DispatchTimeBombLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	5	2e5a609fe34e	0xdeb20	100.0000	
@@ -3604,7 +3643,7 @@ savegamedialogs	?SetSaveSlotDialogName@@YAXPAUHWND__@@PAVCSaveGame@@PAUSaveSlot@
 savescreenshot	?SaveScreenshot@@YAHPAVCDDSurface@@PAVCRegMgr@@PAVCGruntzMgr@@HHPADH@Z	100.0000	100.0000	11	cdebcc67f1eb	0x114ff0	100.0000	
 sbi_gruntmachine	?Initialize@CSBI_GruntMachine@@QAEHPAVCStatusBarMgr@@PAVCGameWorld@@W4SbiCommandId@@W4StatusBarTab@@UtagRECT@@PBDHH@Z	97.8370	97.8370	20	2faf8646ecd6	0xe8a70	97.8370	
 sbi_gruntmachine	?Refresh@CSBI_GruntMachine@@UAEHH@Z	100.0000	100.0000	1	d7ecb21a8c97	0xe8c90	100.0000	
-sbi_gruntmachine	?Render@CSBI_GruntMachine@@UAEHXZ	100.0000	100.0000	11	63689e1b6e06	0xe8cb0	100.0000	
+sbi_gruntmachine	?Render@CSBI_GruntMachine@@UAEHXZ	100.0000	95.3077	11	63689e1b6e06	0xe8cb0	100.0000	
 sbi_gruntmachine	?Reset@CSBI_GruntMachine@@UAEXXZ	100.0000	100.0000	3	2ad77e892d4e	0xe8c70	100.0000	
 sbi_gruntmachine	?SerializeFields@CSBI_GruntMachine@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	11	5417b7a199ba	0xe8e00	100.0000	
 sbi_gruntmachine	?SetFrames@CSBI_GruntMachine@@QAEXHH@Z	100.0000	100.0000	4	7bf24625b1a5	0xe8dc0	100.0000	
@@ -3627,7 +3666,7 @@ sbi_imagesetani	?SetRange@CSBI_ImageSetAni@@UAEXHHHHH@Z	100.0000	100.0000	8	5800
 sbi_menuitem	?ClearHighlight@CSBI_MenuItem@@QAEHXZ	100.0000	100.0000	2	0ad13c31c7a7	0xe84f0	100.0000	
 sbi_menuitem	?ClearMatchingState@CSBI_MenuItem@@QAEHW4SbiMenuItemState@@@Z	100.0000	100.0000	2	1ee592a13f12	0xe8480	100.0000	
 sbi_menuitem	?Refresh@CSBI_MenuItem@@UAEHH@Z	100.0000	100.0000	1	f96c2003405f	0xe81c0	100.0000	
-sbi_menuitem	?Render@CSBI_MenuItem@@UAEHXZ	100.0000	92.0357	7	6260a296b949	0xe82a0	100.0000	
+sbi_menuitem	?Render@CSBI_MenuItem@@UAEHXZ	100.0000	74.0357	7	6260a296b949	0xe82a0	100.0000	
 sbi_menuitem	?Reset@CSBI_MenuItem@@UAEXXZ	100.0000	100.0000	2	3b4d600759d4	0xe81a0	100.0000	
 sbi_menuitem	?ResolveFrame@CSBI_MenuItem@@QAEHPBDH@Z	100.0000	100.0000	12	2ce2cb818c80	0xe81e0	100.0000	
 sbi_menuitem	?SerializeFields@CSBI_MenuItem@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	11	1bfe3137a915	0xe8520	100.0000	
@@ -3650,7 +3689,7 @@ sbi_statztabgruntbar	?Render@CSBI_StatzTabGruntBar@@UAEHXZ	100.0000	100.0000	7	f
 sbi_statztabgruntbar	?Reset@CSBI_StatzTabGruntBar@@UAEXXZ	100.0000	100.0000	2	6cecc79a8ab6	0xea470	100.0000	
 sbi_statztabgruntbar	?SerializeFields@CSBI_StatzTabGruntBar@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	13	e8afd363a124	0xea990	100.0000	
 sbi_statztabgruntbar	?UpdateIcons@CSBI_StatzTabGruntBar@@QAEHXZ	97.4725	97.4725	40	c42fd8531e07	0xea6c0	97.4725	
-sbi_warlordhead	?Render@CSBI_WarlordHead@@UAEHXZ	100.0000	99.6757	9	84e0a0544b2e	0xeb880	100.0000	
+sbi_warlordhead	?Render@CSBI_WarlordHead@@UAEHXZ	100.0000	96.4189	9	84e0a0544b2e	0xeb880	100.0000	
 sbi_warlordhead	?SerializeFields@CSBI_WarlordHead@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	4	86931b43e800	0xeb970	100.0000	
 sbi_warlordhead	?SetDisplayState@CSBI_WarlordHead@@QAEHH@Z	100.0000	100.0000	2	a7b17a909594	0xeb830	100.0000	
 sbi_warlordhead	?SetHeadShading@CSBI_WarlordHead@@QAEHW4ShadeMode@@PAUCShadeTable@@@Z	100.0000	100.0000	6	0abbb782746c	0xeb740	100.0000	
@@ -3939,42 +3978,6 @@ soundfontpath	?CloseSoundFontDevice@@YAXXZ	100.0000	100.0000	2	96b8af9bf948	0xf8
 soundfontpath	?FileExists@?A0xcdbc6048e09ac61a@@YAHPBD@Z	100.0000	100.0000	1	e5c9aa406338	0xf90f0	100.0000	
 soundfontpath	?SfDeviceInitKeys@@YAHXZ	100.0000	100.0000	3	779ff6222ae3	0xf8ec0	100.0000	
 soundfontpath	?SoundFontDeviceReady@@YAHXZ	100.0000	100.0000	1	5ae36edefe5e	0xf8ea0	100.0000	
-soundstream	??0SoundStream@@QAE@XZ	100.0000	100.0000	1	c292fd718c41	0x1376d0	100.0000	
-soundstream	??0StreamFeeder@@QAE@XZ	100.0000	100.0000	3	256c1cc1af4e	0x137cd0	100.0000	
-soundstream	??0StreamVoice@@QAE@PAUIDirectSoundBuffer@@PAVSoundStream@@HH@Z	100.0000	100.0000	3	27e3e7f83111	0x1375b0	100.0000	
-soundstream	??1SoundStream@@UAE@XZ	100.0000	100.0000	1	c747f9f00c89	0x137710	100.0000	
-soundstream	??1StreamFeeder@@QAE@XZ	100.0000	100.0000	3	5d9f14cd9d4c	0x137cf0	100.0000	
-soundstream	??1StreamVoice@@UAE@XZ	100.0000	100.0000	2	b75443a34845	0x137650	100.0000	
-soundstream	??1StreamVoiceFeeder@@QAE@XZ	100.0000	100.0000	1	cpp:06704848dbd8	0x1376c0	100.0000	
-soundstream	??_GSoundStream@@UAEPAXI@Z	100.0000	100.0000	1	cpp:06704848dbd8	0x1376f0	100.0000	
-soundstream	??_GStreamVoice@@UAEPAXI@Z	100.0000	100.0000	1	cpp:06704848dbd8	0x137630	100.0000	
-soundstream	?Configure@StreamVoice@@QAEHHHHH@Z	100.0000	100.0000	4	942e85c8f144	0x137520	100.0000	
-soundstream	?ConfigureSoundErrorReporting@@YAXHHHH@Z	100.0000	100.0000	3	a924f9864f2f	0x138120	100.0000	
-soundstream	?CreateStreamVoice@SoundStream@@QAEPAUStreamVoice@@PAUtWAVEFORMATEX@@IHHH@Z	100.0000	100.0000	12	4e19a01ed10d	0x137780	100.0000	
-soundstream	?DestroyVoice@SoundStream@@QAEXPAUStreamVoice@@@Z	100.0000	100.0000	5	40e92fcdd792	0x1379d0	100.0000	
-soundstream	?Feed@StreamVoiceFeeder@@UAEHPAEIPAI0I1@Z	100.0000	100.0000	4	2aaed115fc9f	0x137380	100.0000	
-soundstream	?FillBuffer@StreamFeeder@@QAEHII@Z	100.0000	100.0000	5	edf9f5c5a31f	0x137f30	100.0000	
-soundstream	?GetDurationMs@StreamVoice@@QAEIXZ	100.0000	100.0000	3	a8cb7c05701d	0x137590	100.0000	
-soundstream	?Initialize@StreamFeeder@@QAEHPAVSoundDevice@@PAUtWAVEFORMATEX@@IIPAVSoundBuffer@@H@Z	100.0000	100.0000	7	025f4a829fae	0x137d10	100.0000	
-soundstream	?InitializeDevice@SoundStream@@QAEHPAUHWND__@@H@Z	100.0000	100.0000	3	82a9ce1e3790	0x137720	100.0000	
-soundstream	?OnReset@StreamFeeder@@UAEXXZ	100.0000	100.0000	2	0dd29eeb7b53	0x137e20	100.0000	
-soundstream	?OnReset@StreamVoiceFeeder@@UAEXXZ	100.0000	100.0000	2	3566461919f9	0x1374b0	100.0000	
-soundstream	?OpenStream@SoundStream@@QAEPAUStreamVoice@@PAVCRezItm@@HHHHH@Z	100.0000	100.0000	9	1c6caafaf1d7	0x137900	100.0000	
-soundstream	?ParseWave@SoundStream@@QAEHPAVCRezItm@@PAUtWAVEFORMATEX@@PAI2@Z	100.0000	100.0000	8	c9b99dc98544	0x137b70	100.0000	
-soundstream	?Pause@StreamFeeder@@QAEHXZ	100.0000	100.0000	3	83020e469417	0x137f00	100.0000	
-soundstream	?PlayStream@SoundStream@@QAEPAUStreamVoice@@PAVCRezItm@@HHH@Z	100.0000	100.0000	6	4a7d2cc89131	0x137a30	100.0000	
-soundstream	?PrimeBuffer@StreamFeeder@@QAEHH@Z	100.0000	100.0000	3	e3dad17a9774	0x1380d0	100.0000	
-soundstream	?ReportError@SoundBuffer@@SAXPADHH@Z	100.0000	100.0000	4	cf9804abc379	0x138150	100.0000	
-soundstream	?Reset@StreamFeeder@@QAEXH@Z	100.0000	100.0000	3	279421c0f45a	0x137dc0	100.0000	
-soundstream	?ResetSource@StreamFeeder@@UAEHXZ	100.0000	100.0000	2	2c588fce96b0	0x137e10	100.0000	
-soundstream	?ResetSource@StreamVoiceFeeder@@UAEHXZ	100.0000	100.0000	2	700723b7a75e	0x137490	100.0000	
-soundstream	?Resume@StreamFeeder@@QAEHXZ	100.0000	100.0000	3	d64009ae9793	0x137ed0	100.0000	
-soundstream	?SeedWindow@StreamFeeder@@QAEHPAVCRezItm@@II@Z	100.0000	100.0000	4	7c1badb98cd3	0x137340	100.0000	
-soundstream	?SetSource@StreamVoice@@QAEHPAVCRezItm@@@Z	100.0000	100.0000	6	182ea3c4004f	0x1374c0	100.0000	
-soundstream	?ShutdownStreams@SoundStream@@QAEXXZ	100.0000	100.0000	4	f5ca169a650b	0x137740	100.0000	
-soundstream	?StopAllStreams@SoundStream@@QAEXXZ	100.0000	100.0000	5	83f2f287b484	0x137a80	100.0000	
-soundstream	?Tick@StreamFeeder@@QAEHH@Z	100.0000	100.0000	3	1c97ba1848f9	0x137e30	100.0000	
-soundstream	?TickStreams@SoundStream@@QAEHH@Z	100.0000	100.0000	10	285f84689e87	0x137ac0	100.0000	
 sparam	?Sparam_Add@@YAHPADPBD1@Z	100.0000	100.0000	3	866b58e2eac4	0xf9280	100.0000	
 sparam	?Sparam_Add@@YAHPADPBDH@Z	100.0000	100.0000	6	866b58e2eac4	0xf93b0	100.0000	
 sparam	?Sparam_Get@@YAHPADPBD1@Z	100.0000	100.0000	25	8d1ce5154a8d	0xf9160	100.0000	
@@ -3996,7 +3999,7 @@ spriteloaders	?Serialize@CLevelTimer@@QAEHPAVCFileMemBase@@@Z	100.0000	100.0000	
 spriteloaders	?SerializeDispatch@CLevelTimer@@QAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	7	290c500345e6	0x9c1c0	100.0000	
 spriteloaders	?SetTime@CLevelTimer@@QAEXHH@Z	100.0000	100.0000	7	2b73958eb2b9	0x9c090	100.0000	
 spriteloaders	?Tick@CLevelTimer@@QAEHH@Z	98.8075	98.8075	64	df93ed7c34b2	0x9bca0	98.8075	
-spriteref	?Build@CGruntPalette@@QAEHPAVCShadeTableCache@@PAUCShadeTable@@W4ColorTint@@@Z	100.0000	100.0000	3	80eee5267547	0xe2df0	100.0000	
+spriteref	?Build@CGruntPalette@@QAEHPAVCShadeTableCache@@PAUCShadeTable@@W4ColorTint@@@Z	100.0000	96.4676	3	80eee5267547	0xe2df0	100.0000	
 spriteref	?Free@CGruntPalette@@QAEXXZ	100.0000	100.0000	7	7e59314982f9	0xe32e0	100.0000	
 spritereftable	?Add@CGruntPaletteTable@@QAEPAVCGruntPalette@@PADW4ColorTint@@@Z	100.0000	100.0000	13	bbaf275c30a2	0xe2890	100.0000	
 spritereftable	?BuildToolToyColorTable@CGruntPaletteTable@@QAEHPAVCRezMgr@@@Z	100.0000	100.0000	5	2042ce49a763	0xe2400	100.0000	
@@ -4150,7 +4153,7 @@ statusbarmgr	?UpdateGruntOvens@CStatusBarMgr@@QAEXXZ	99.7895	99.7895	18	1ee1f9c2
 statusbarmgr	?UpdateResourceDeliveryAnimation@CStatusBarMgr@@QAEXXZ	100.0000	100.0000	28	38b72de896d8	0x106bb0	100.0000	
 statusbarmgr	?UpdateResourceGrinderAnimation@CStatusBarMgr@@QAEXXZ	100.0000	100.0000	24	e9a5a895230d	0x1076a0	100.0000	
 statusbarmgr	?UpdateResourceMachineAnimation@CStatusBarMgr@@QAEXXZ	100.0000	100.0000	24	2ee77b73e99c	0x105e40	100.0000	
-statusbarmgr	?UpdateStatusBar@CStatusBarMgr@@QAEHH@Z	100.0000	100.0000	19	013b638a44fd	0xffb20	100.0000	
+statusbarmgr	?UpdateStatusBar@CStatusBarMgr@@QAEHH@Z	100.0000	100.0000	20	25215c9bbf4a	0xffb20	100.0000	
 statusbarmgr	?UpdateStatusSystems@CStatusBarMgr@@QAEXXZ	100.0000	100.0000	6	f3df898b153c	0x1058d0	100.0000	
 statusbarspriteacts	??0CStatusBarSprite@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	7	52f08edc5e0a	0x10c230	100.0000	
 statusbarspriteacts	?AdvanceAnim@CStatusBarSprite@@QAEHXZ	100.0000	100.0000	3	837badcbb927	0x10c810	100.0000	
@@ -4313,7 +4316,7 @@ triggermgr	?ClearSelectionGroups@CTriggerMgr@@QAEXXZ	100.0000	100.0000	3	72c0a3c
 triggermgr	?CloseActionOptionsMenu@CTriggerMgr@@QAEXXZ	100.0000	100.0000	3	1a9fcbfa21a2	0x78a30	100.0000	
 triggermgr	?CollectLevelWarpStone@CTriggerMgr@@QAEXHH@Z	100.0000	100.0000	21	1884ba2efb06	0x79b80	100.0000	
 triggermgr	?ConvertGrunt@CTriggerMgr@@QAEHHHHH@Z	100.0000	100.0000	25	ebef3a6ceecd	0x7c110	100.0000	
-triggermgr	?DestroyAllAnims@CTriggerMgr@@QAEXXZ	98.7857	98.7857	16	9e17dbe8ee02	0x7d330	98.7857	
+triggermgr	?DestroyAllAnims@CTriggerMgr@@QAEXXZ	98.7857	98.7857	17	8d2399a41791	0x7d330	98.7857	
 triggermgr	?DropBattlezWarpStone@CTriggerMgr@@QAEHHHH@Z	100.0000	100.0000	10	06a6dee35546	0x79ea0	100.0000	
 triggermgr	?EnqueueSelectedMove@CTriggerMgr@@QAEXHHH@Z	100.0000	100.0000	13	9ba635c1fc5b	0x78520	100.0000	
 triggermgr	?EnqueueSelectedStop@CTriggerMgr@@QAEHXZ	100.0000	100.0000	12	8fb19c1692dc	0x7d6e0	100.0000	
@@ -4346,11 +4349,11 @@ triggermgr	?SpawnToyBox@CTriggerMgr@@QAEHHHHW4PickupType@@H@Z	100.0000	100.0000	
 triggermgr	?StartPlayerDefeatSequence@CTriggerMgr@@QAEHH@Z	100.0000	100.0000	15	4fe181dcccfb	0x7a510	100.0000	
 triggermgr	?StartPlayerVictorySequence@CTriggerMgr@@QAEHH@Z	100.0000	100.0000	11	78414c4ca881	0x7d140	100.0000	
 triggermgr	?ToggleToolTargeting@CTriggerMgr@@QAEHXZ	100.0000	91.3976	13	c7f5a6f166df	0x7d450	100.0000	
-triggermgr	?ToggleToyTargeting@CTriggerMgr@@QAEHXZ	100.0000	99.7297	15	68a1766cc581	0x7d5c0	100.0000	
+triggermgr	?ToggleToyTargeting@CTriggerMgr@@QAEHXZ	100.0000	100.0000	15	68a1766cc581	0x7d5c0	100.0000	
 triggermgr	?UnregisterUnit@CTriggerMgr@@QAEXHHH@Z	99.8039	99.8039	17	5ba240ceaa3a	0x79fb0	99.8039	
 triggermgr	?UpdateCameraTracking@CTriggerMgr@@QAEHXZ	100.0000	99.1379	11	df5318c0bc7a	0x788d0	100.0000	
 triggermgr	?UpdateTargetingCursor@CTriggerMgr@@QAEHJJ@Z	91.2161	91.2161	55	1516bbbf17df	0x78a50	91.3955	
-triggermgrgrid	?ApplySwitch@CTriggerMgr@@QAEHPAVCGrunt@@HH@Z	99.9548	99.9548	25	d92db394f832	0x6d300	99.9548	
+triggermgrgrid	?ApplySwitch@CTriggerMgr@@QAEHPAVCGrunt@@HH@Z	99.9548	94.6968	25	d92db394f832	0x6d300	99.9548	
 triggermgrgrid	?CheckWarpStoneExit@CTriggerMgr@@QAEXHHTHitSpanArg@1@@Z	100.0000	100.0000	19	a9d5ef577f56	0x6ea00	100.0000	
 triggermgrgrid	?Cleanup@CTriggerMgr@@QAEXXZ	100.0000	100.0000	5	4b9bb7b4ce3f	0x6b680	100.0000	
 triggermgrgrid	?EnqueueGuardBegin@CTriggerMgr@@QAEXHH@Z	100.0000	100.0000	6	d6022cf19504	0x6da60	100.0000	
@@ -4365,7 +4368,7 @@ triggermgrgrid	?SetWorld@CTriggerMgr@@QAEHPAVCGameWorld@@@Z	100.0000	100.0000	7	
 triggermgrgrid	?SpawnGrunt@CTriggerMgr@@QAEHHHHHW4GruntEntranceMode@@HHHHHHHPAUtagRECT@@@Z	92.1650	92.1650	35	9e24b04dd3ce	0x6b6d0	92.1650	
 triggermgrgrid	?StartUnitDeath@CTriggerMgr@@QAEHHHW4GruntDeathType@@H@Z	100.0000	100.0000	7	6a789bf9ac63	0x6bcb0	100.0000	
 triggermgrgrid	?StartUnitDeathForObject@CTriggerMgr@@QAEHPAVCGrunt@@HW4GruntDeathType@@H@Z	100.0000	100.0000	4	cf5073558a24	0x6bc20	100.0000	
-triggermgrgrid	?UseEquippedToolAt@CTriggerMgr@@QAEHHHHH@Z	90.2044	90.2044	34	ad22fa0dbb66	0x6dae0	90.2044	
+triggermgrgrid	?UseEquippedToolAt@CTriggerMgr@@QAEHHHHH@Z	90.2044	90.1934	34	ad22fa0dbb66	0x6dae0	90.2044	
 triggermgrgrid	?UseToyAt@CTriggerMgr@@QAEHHHHH@Z	96.8207	96.8207	44	387d2388ae62	0x6e120	96.8207	
 triggermgrgrid	?WireTileSwitchLogic@CTriggerMgr@@QAEHPAVCGrunt@@HH@Z	91.2597	89.1185	61	76ff5ae0599a	0x6c130	92.5538	
 triggermgrhittest	?CellFlagsAt@CMapMgr@@QAEHHH@Z	100.0000	100.0000	1	cpp:361d22688f29	0x75a40	100.0000	
@@ -4498,8 +4501,8 @@ worldsoundset	?Deactivate@CWorldSoundSet@@QAEXXZ	100.0000	100.0000	5	4f465e40046
 worldsoundset	?DispatchAmbientPosSoundLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	2	096e30ece4c1	0xc9d0	100.0000	
 worldsoundset	?DispatchAmbientSoundLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	17	0b2a7dfb566a	0xc840	100.0000	
 worldsoundset	?DispatchGlobalAmbientSoundLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	2	c259d74893ca	0xc810	100.0000	
-worldsoundset	?DispatchSpotAmbientSoundLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	17	a0ceade98b49	0xca00	100.0000	
-worldsoundset	?FadePlayback@CAmbientSound@@QAEXHHH@Z	100.0000	100.0000	11	a514b023a377	0xc2a0	100.0000	
+worldsoundset	?DispatchSpotAmbientSoundLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	18	d4a910978ba8	0xca00	100.0000	
+worldsoundset	?FadePlayback@CAmbientSound@@QAEXHHH@Z	100.0000	100.0000	12	350eac195b62	0xc2a0	100.0000	
 worldsoundset	?Init@CWorldSoundSet@@QAEHPAVSoundCueRegistry@@H@Z	100.0000	100.0000	5	185cf21ba7ea	0xb5e0	100.0000	
 worldsoundset	?InitCycleTiming@CRandomAmbientSound@@QAEXHHHH@Z	100.0000	100.0000	7	ccc3a8e458f4	0xcd70	100.0000	
 worldsoundset	?InitFromKey@CAmbientPosSound@@QAEHPAVSoundCueRegistry@@PBDHHPAUAmbientPoint@@H@Z	100.0000	100.0000	7	62aab77e715d	0xc4b0	100.0000	
@@ -4512,9 +4515,9 @@ worldsoundset	?SetListenerPosition@CWorldSoundSet@@QAEXHH@Z	100.0000	100.0000	8	
 worldsoundset	?SetMasterVolume@CWorldSoundSet@@QAEXH@Z	100.0000	100.0000	7	ce4d3f1bf9a3	0xbc30	100.0000	
 worldsoundset	?SetVolumeLevel@CAmbientSound@@QAEHHHH@Z	100.0000	100.0000	6	f258f9d0bab2	0xc200	100.0000	
 worldsoundset	?StartPlayback@CAmbientSound@@QAEXXZ	100.0000	100.0000	8	31878ebd2a96	0xbfb0	100.0000	
-worldsoundset	?Stop@CWorldSoundSet@@QAEXXZ	100.0000	100.0000	8	724b604cf5bc	0xbc80	100.0000	
+worldsoundset	?Stop@CWorldSoundSet@@QAEXXZ	100.0000	100.0000	9	215e38b03823	0xbc80	100.0000	
 worldsoundset	?Teardown@CWorldSoundSet@@QAEXXZ	100.0000	100.0000	2	c04f7b07080c	0xb660	100.0000	
-worldsoundset	?Update@CAmbientPosSound@@UAEXHHH@Z	100.0000	100.0000	10	3d3c900de376	0xc5b0	100.0000	
+worldsoundset	?Update@CAmbientPosSound@@UAEXHHH@Z	100.0000	100.0000	11	c6ee51153454	0xc5b0	100.0000	
 worldsoundset	?Update@CAmbientSound@@UAEXHHH@Z	100.0000	100.0000	6	ef77d7d560dc	0xc090	100.0000	
 worldsoundset	?Update@CRandomAmbientSound@@UAEXHHH@Z	97.8623	97.8623	9	8721318a4c0a	0xcb30	97.8623	
 wwdfactoryobject	??0CAniAdvanceCursor@@QAE@PAVCGameWorld@@HH@Z	100.0000	100.0000	4	f46407072c0f	0x15b730	100.0000	
