@@ -8,17 +8,15 @@ BOOL CALLBACK GruntzLoadGameDlgProc(HWND, UINT, WPARAM, LPARAM);
 struct SaveSlot;
 class CSaveGame;
 
-void FillGameInfoDialog(HWND hDlg, CSaveGame* dlg);
-void LabelGameInfoSlot(
-    HWND hWnd,
-    SaveSlot* item,
+void FillLoadDialog(HWND hDlg, CSaveGame* saveGame);
+void LabelLoadSlot(
+    HWND hDlg,
+    SaveSlot* slot,
     i32 nameControlId,
     i32 loadControlId,
     i32 infoControlId,
     i32 deleteControlId
 );
-
-int TempFileExists(SaveSlot* p);
-i32 LoadGameCommand(HWND hwnd, i32 cmdId, CSaveGame* dlg);
+b32 LoadGameCommand(HWND hDlg, i32 command, CSaveGame* saveGame);
 
 #endif // GRUNTZ_GRUNTZ_LOADGAMEMENU_H

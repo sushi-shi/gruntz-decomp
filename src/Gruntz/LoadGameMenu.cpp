@@ -13,115 +13,113 @@
 #include <Gruntz/SaveSlotCtrlId.h>
 
 DATA(0x00245ca4)
-CSaveGame* g_dlgLoadSink = NULL;
+CSaveGame* g_loadDlgSaveGame = NULL;
 
 RVA(0x0009dff0, 0x8c)
 BOOL CALLBACK GruntzLoadGameDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
+        case WM_INITDIALOG:
+            g_loadDlgSaveGame = g_gameReg->GetSaveGame();
+            FillLoadDialog(hDlg, g_loadDlgSaveGame);
+            return true;
+
         case WM_COMMAND:
             if (wParam == IDCANCEL || wParam == IDOK) {
-
-                CPlay* obj = g_gameReg->PickPlayOrPausedState();
-                if (obj) {
-                    obj->m_stepCountdown = 2;
+                CPlay* play = g_gameReg->PickPlayOrPausedState();
+                if (play) {
+                    play->m_stepCountdown = 2;
                 }
                 EndDialog(hDlg, 0);
                 return true;
             }
-            if (LoadGameCommand(hDlg, static_cast<i32>(wParam), g_dlgLoadSink) != 0) {
+            if (LoadGameCommand(hDlg, wParam, g_loadDlgSaveGame)) {
                 return true;
             }
-
-        default:
-            return false;
-        case WM_INITDIALOG: {
-            g_dlgLoadSink = g_gameReg->GetSaveGame();
-            FillGameInfoDialog(hDlg, g_dlgLoadSink);
-            return true;
-        }
+            break;
     }
+    return false;
 }
 
 RVA(0x0009e0b0, 0x1a3)
-void FillGameInfoDialog(HWND hWnd, CSaveGame* sg) {
-    if (hWnd == NULL || sg == NULL) {
+void FillLoadDialog(HWND hDlg, CSaveGame* saveGame) {
+    if (hDlg == NULL || saveGame == NULL) {
         return;
     }
-    LabelGameInfoSlot(
-        hWnd,
-        sg->GetSlot(0),
+    LabelLoadSlot(
+        hDlg,
+        saveGame->GetSlot(0),
         CTRL_SAVEDLG_SLOT0,
         CTRL_SAVESLOT_LOAD0,
         CTRL_SAVESLOT_INFO0,
         CTRL_SAVESLOT_DELETE0
     );
-    LabelGameInfoSlot(
-        hWnd,
-        sg->GetSlot(1),
+    LabelLoadSlot(
+        hDlg,
+        saveGame->GetSlot(1),
         CTRL_SAVEDLG_SLOT1,
         CTRL_SAVESLOT_LOAD1,
         CTRL_SAVESLOT_INFO1,
         CTRL_SAVESLOT_DELETE1
     );
-    LabelGameInfoSlot(
-        hWnd,
-        sg->GetSlot(2),
+    LabelLoadSlot(
+        hDlg,
+        saveGame->GetSlot(2),
         CTRL_SAVEDLG_SLOT2,
         CTRL_SAVESLOT_LOAD2,
         CTRL_SAVESLOT_INFO2,
         CTRL_SAVESLOT_DELETE2
     );
-    LabelGameInfoSlot(
-        hWnd,
-        sg->GetSlot(3),
+    LabelLoadSlot(
+        hDlg,
+        saveGame->GetSlot(3),
         CTRL_SAVEDLG_SLOT3,
         CTRL_SAVESLOT_LOAD3,
         CTRL_SAVESLOT_INFO3,
         CTRL_SAVESLOT_DELETE3
     );
-    LabelGameInfoSlot(
-        hWnd,
-        sg->GetSlot(4),
+    LabelLoadSlot(
+        hDlg,
+        saveGame->GetSlot(4),
         CTRL_SAVEDLG_SLOT4,
         CTRL_SAVESLOT_LOAD4,
         CTRL_SAVESLOT_INFO4,
         CTRL_SAVESLOT_DELETE4
     );
-    LabelGameInfoSlot(
-        hWnd,
-        sg->GetSlot(5),
+    LabelLoadSlot(
+        hDlg,
+        saveGame->GetSlot(5),
         CTRL_SAVEDLG_SLOT5,
         CTRL_SAVESLOT_LOAD5,
         CTRL_SAVESLOT_INFO5,
         CTRL_SAVESLOT_DELETE5
     );
-    LabelGameInfoSlot(
-        hWnd,
-        sg->GetSlot(6),
+    LabelLoadSlot(
+        hDlg,
+        saveGame->GetSlot(6),
         CTRL_SAVEDLG_SLOT6,
         CTRL_SAVESLOT_LOAD6,
         CTRL_SAVESLOT_INFO6,
         CTRL_SAVESLOT_DELETE6
     );
-    LabelGameInfoSlot(
-        hWnd,
-        sg->GetSlot(7),
+    LabelLoadSlot(
+        hDlg,
+        saveGame->GetSlot(7),
         CTRL_SAVEDLG_SLOT7,
         CTRL_SAVESLOT_LOAD7,
         CTRL_SAVESLOT_INFO7,
         CTRL_SAVESLOT_DELETE7
     );
-    LabelGameInfoSlot(
-        hWnd,
-        sg->GetSlot(8),
+    LabelLoadSlot(
+        hDlg,
+        saveGame->GetSlot(8),
         CTRL_SAVEDLG_SLOT8,
         CTRL_SAVESLOT_LOAD8,
         CTRL_SAVESLOT_INFO8,
         CTRL_SAVESLOT_DELETE8
     );
-    LabelGameInfoSlot(
-        hWnd,
-        sg->GetSlot(9),
+    LabelLoadSlot(
+        hDlg,
+        saveGame->GetSlot(9),
         CTRL_SAVEDLG_SLOT9,
         CTRL_SAVESLOT_LOAD9,
         CTRL_SAVESLOT_INFO9,
@@ -130,169 +128,188 @@ void FillGameInfoDialog(HWND hWnd, CSaveGame* sg) {
 }
 
 RVA(0x0009e2d0, 0x84)
-void LabelGameInfoSlot(
-    HWND hWnd,
-    SaveSlot* item,
+void LabelLoadSlot(
+    HWND hDlg,
+    SaveSlot* slot,
     i32 nameControlId,
     i32 loadControlId,
     i32 infoControlId,
     i32 deleteControlId
 ) {
-    b32 flag;
-    if (TempFileExists(item)) {
-        SetDlgItemTextA(hWnd, nameControlId, item->m_name);
-        flag = true;
+    b32 used;
+    if (TempFileExists(slot)) {
+        SetDlgItemTextA(hDlg, nameControlId, slot->m_name);
+        used = true;
     } else {
-        SetDlgItemTextA(hWnd, nameControlId, "(Empty)");
-        flag = false;
+        SetDlgItemTextA(hDlg, nameControlId, "(Empty)");
+        used = false;
     }
-    EnableWindow(GetDlgItem(hWnd, nameControlId), flag);
-    EnableWindow(GetDlgItem(hWnd, loadControlId), flag);
-    EnableWindow(GetDlgItem(hWnd, infoControlId), flag);
-    EnableWindow(GetDlgItem(hWnd, deleteControlId), flag);
+    EnableWindow(GetDlgItem(hDlg, nameControlId), used);
+    EnableWindow(GetDlgItem(hDlg, loadControlId), used);
+    EnableWindow(GetDlgItem(hDlg, infoControlId), used);
+    EnableWindow(GetDlgItem(hDlg, deleteControlId), used);
 }
 
-// @early-stop
 RVA(0x0009e390, 0x2bc)
-i32 LoadGameCommand(HWND hwnd, i32 cmdId, CSaveGame* dlg) {
-    i32 idx = -1;
-    switch (cmdId) {
+b32 LoadGameCommand(HWND hDlg, i32 command, CSaveGame* saveGame) {
+    i32 info = -1;
+    switch (command) {
         case CTRL_SAVESLOT_INFO0:
-            idx = 0;
+            info = 0;
             break;
         case CTRL_SAVESLOT_INFO1:
-            idx = 1;
+            info = 1;
             break;
         case CTRL_SAVESLOT_INFO2:
-            idx = 2;
+            info = 2;
             break;
         case CTRL_SAVESLOT_INFO3:
-            idx = 3;
+            info = 3;
             break;
         case CTRL_SAVESLOT_INFO4:
-            idx = 4;
+            info = 4;
             break;
         case CTRL_SAVESLOT_INFO5:
-            idx = 5;
+            info = 5;
             break;
         case CTRL_SAVESLOT_INFO6:
-            idx = 6;
+            info = 6;
             break;
         case CTRL_SAVESLOT_INFO7:
-            idx = 7;
+            info = 7;
             break;
         case CTRL_SAVESLOT_INFO8:
-            idx = 8;
+            info = 8;
             break;
         case CTRL_SAVESLOT_INFO9:
-            idx = 9;
+            info = 9;
             break;
     }
-    if (idx != -1) {
-        g_slotState = dlg->GetSlot(idx);
-        if (g_slotState) {
-            EnableWindow(hwnd, false);
-            g_gameReg->RunModalDialog("GAME_INFO", LevelPreviewDlgProc, false);
-            EnableWindow(hwnd, true);
+    if (info != -1) {
+        g_slotState = saveGame->GetSlot(info);
+        if (g_slotState == NULL) {
+            return false;
         }
-        return 0;
+        EnableWindow(hDlg, false);
+        g_gameReg->RunModalDialog("GAME_INFO", LevelPreviewDlgProc, false);
+        EnableWindow(hDlg, true);
+        return false;
     }
-    idx = -1;
-    switch (cmdId) {
+
+    i32 del = -1;
+    switch (command) {
         case CTRL_SAVESLOT_DELETE0:
-            idx = 0;
+            del = 0;
             break;
         case CTRL_SAVESLOT_DELETE1:
-            idx = 1;
+            del = 1;
             break;
         case CTRL_SAVESLOT_DELETE2:
-            idx = 2;
+            del = 2;
             break;
         case CTRL_SAVESLOT_DELETE3:
-            idx = 3;
+            del = 3;
             break;
         case CTRL_SAVESLOT_DELETE4:
-            idx = 4;
+            del = 4;
             break;
         case CTRL_SAVESLOT_DELETE5:
-            idx = 5;
+            del = 5;
             break;
         case CTRL_SAVESLOT_DELETE6:
-            idx = 6;
+            del = 6;
             break;
         case CTRL_SAVESLOT_DELETE7:
-            idx = 7;
+            del = 7;
             break;
         case CTRL_SAVESLOT_DELETE8:
-            idx = 8;
+            del = 8;
             break;
         case CTRL_SAVESLOT_DELETE9:
-            idx = 9;
+            del = 9;
             break;
     }
-    if (idx != -1) {
-        g_slotState = dlg->GetSlot(idx);
-        if (g_slotState) {
-            EnableWindow(hwnd, false);
-            i32 r = g_gameReg->RunModalDialog("GAME_DELETE", DeleteSaveDialogProc, false);
-            EnableWindow(hwnd, true);
-            if (r) {
-                FillGameInfoDialog(hwnd, dlg);
-            }
+    if (del != -1) {
+        g_slotState = saveGame->GetSlot(del);
+        if (g_slotState == NULL) {
+            return false;
         }
-        return 0;
+        EnableWindow(hDlg, false);
+        b32 deleted = g_gameReg->RunModalDialog("GAME_DELETE", DeleteSaveDialogProc, false);
+        EnableWindow(hDlg, true);
+        if (!deleted) {
+            return false;
+        }
+        FillLoadDialog(hDlg, saveGame);
+        return false;
     }
-    switch (cmdId) {
+
+    i32 slot = -1;
+    i32 nameControlId;
+    switch (command) {
         case CTRL_SAVESLOT_LOAD0:
-            idx = 0;
+            slot = 0;
+            nameControlId = CTRL_SAVEDLG_SLOT0;
             break;
         case CTRL_SAVESLOT_LOAD1:
-            idx = 1;
+            slot = 1;
+            nameControlId = CTRL_SAVEDLG_SLOT1;
             break;
         case CTRL_SAVESLOT_LOAD2:
-            idx = 2;
+            slot = 2;
+            nameControlId = CTRL_SAVEDLG_SLOT2;
             break;
         case CTRL_SAVESLOT_LOAD3:
-            idx = 3;
+            slot = 3;
+            nameControlId = CTRL_SAVEDLG_SLOT3;
             break;
         case CTRL_SAVESLOT_LOAD4:
-            idx = 4;
+            slot = 4;
+            nameControlId = CTRL_SAVEDLG_SLOT4;
             break;
         case CTRL_SAVESLOT_LOAD5:
-            idx = 5;
+            slot = 5;
+            nameControlId = CTRL_SAVEDLG_SLOT5;
             break;
         case CTRL_SAVESLOT_LOAD6:
-            idx = 6;
+            slot = 6;
+            nameControlId = CTRL_SAVEDLG_SLOT6;
             break;
         case CTRL_SAVESLOT_LOAD7:
-            idx = 7;
+            slot = 7;
+            nameControlId = CTRL_SAVEDLG_SLOT7;
             break;
         case CTRL_SAVESLOT_LOAD8:
-            idx = 8;
+            slot = 8;
+            nameControlId = CTRL_SAVEDLG_SLOT8;
             break;
         case CTRL_SAVESLOT_LOAD9:
-            idx = 9;
+            slot = 9;
+            nameControlId = CTRL_SAVEDLG_SLOT9;
             break;
+        default:
+            return false;
     }
-    if (idx != -1) {
-        SaveSlot* slot = dlg->GetSlot(idx);
-        if (slot) {
-            EnableWindow(hwnd, false);
-            i32 r = dlg->VerifySlot(slot);
-            EnableWindow(hwnd, true);
-            if (r == 0) {
-                return 1;
-            }
-            g_gameReg->SetSaveSlot(slot);
-            PostMessageA(
-                g_gameReg->GetGameWindow()->GetHwnd(),
-                WM_COMMAND,
-                IDX(CMD_LOAD_SAVED_GAME),
-                0
-            );
-            EndDialog(hwnd, 1);
-            return 1;
+    if (slot != -1) {
+        SaveSlot* saveSlot = saveGame->GetSlot(slot);
+        if (saveSlot == NULL) {
+            return false;
         }
+        EnableWindow(hDlg, false);
+        b32 valid = saveGame->VerifySlot(saveSlot);
+        EnableWindow(hDlg, true);
+        if (!valid) {
+            return true;
+        }
+        g_gameReg->SetSaveSlot(saveSlot);
+        PostMessageA(
+            g_gameReg->GetGameWindow()->GetHwnd(),
+            WM_COMMAND,
+            IDX(CMD_LOAD_SAVED_GAME),
+            0
+        );
+        EndDialog(hDlg, 1);
+        return true;
     }
-    return 0;
+    return false;
 }
