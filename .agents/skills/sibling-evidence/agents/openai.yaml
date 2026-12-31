@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gruntz Sibling Evidence"
+  short_description: "Use other builds and sibling games as source evidence"
+  default_prompt: "Use $sibling-evidence to find this Gruntz function in the other Gruntz builds, Claw, Get Medieval and the debug builds, and turn what they show into a source hypothesis to test against retail."

@@ -1,17 +1,27 @@
 ---
-name: matcher
+name: match
 description: Reconstruct and byte-match Gruntz C++ functions, translation units, classes, globals, and referents against retail GRUNTZ.EXE with MSVC 5.0 SP3. Use for function matching, low historical-MAX work, TU reconstruction, class/type recovery, vtable or calling-convention recovery, relocation/referent correction, data modeling, and diagnosing a plateau before declaring it bounded.
 ---
 
-# Gruntz matcher
+# Gruntz matching
 
 Recover the source structure that explains retail bytes. `AGENTS.md` holds the
 authority, modeling rules, and validation cadence; this skill is the working
 loop. Use `wall-identifier` to classify a plateau. Choose the next edit from
 a source or binary observation and predict which instructions it explains.
 
-Do not write per-function plan files or formal matching plans unless the user
-asks. A brief note of target, hypothesis, and next compiler control is enough.
+The loop is evidence, C++, VC5, retail comparison. Do not write per-function
+plan files or formal matching plans unless the user asks; a brief note of
+target, hypothesis, and next compiler control is enough. Do not write or run
+per-function mock behaviour suites: agreement with a mock is not a retail
+match. Resolve a semantic doubt with native evidence and a targeted compiler
+comparison (`AGENTS.md` "Tests").
+
+Related skills: [sibling-evidence](../sibling-evidence/SKILL.md) for the other
+builds and games, [holista](../holista/SKILL.md) and
+[helper-placement](../helper-placement/SKILL.md) for inline helpers and where
+their bodies live, [era-review](../era-review/SKILL.md) for whether source is
+what the developers wrote.
 
 ## Choose work
 
@@ -25,9 +35,13 @@ asks. A brief note of target, hypothesis, and next compiler control is enough.
 - Before inventing a spelling, run `gruntz walls priors <rva>`: many rows
   already carry a written verdict in the source comment or review ledger.
 
-## Evidence pass (before editing)
+## Explain the mismatch (before editing)
+
+Read in this order and stop at the first level that differs: prior verdict,
+referents and constants, call set, control flow, then registers and stack.
 
 ```sh
+gruntz walls priors <rva>           # a verdict already written for this row
 gruntz walls diagnose <rva> --asm   # first divergence class, counts, both sides
 gruntz walls diagnose <rva> --source # verified candidate lines near the first difference
 gruntz walls semdiff <rva>          # operands, FP opcodes, constants, ordered referents
@@ -42,10 +56,21 @@ gruntz sema xref <rva>              # callers/callees, identity
 gruntz sema class <Class>           # vtable slots, hierarchy
 ```
 
+`--source` labels come from a `/Z7` compile of our candidate: they name the
+candidate statement that produces a difference, never retail's source. A
+masked comparison hides immediates and relocation targets; `semdiff` and
+`gruntz verify assert-relocs <rva>` show them when they could be the residue.
+A changed branch displacement can come from a later instruction changing size.
+A `switchmap` hit is a lead: inspect the named retail table and both arms
+before changing C++.
+
 Also read the whole source function, declaration, callers, callees, adjacent
 family members, class layout, and any lineage candidate
-(`gruntz lineage inventory`). Resolve identity or layout doubts before calling
-a row codegen residue. Mine history every time:
+(`gruntz lineage inventory`). Check whether another build or a sibling game
+holds a second version of the function (`sibling-evidence`). Resolve identity
+or layout doubts before calling a row codegen residue. An unreconstructed
+callee is not a blocker: declare it and match the caller. Mine history every
+time:
 
 ```sh
 git log -S'<function-name>' -- src include config/match_baseline.tsv
@@ -65,6 +90,12 @@ Prioritize hypotheses by evidence:
 4. local census, scope, lifetime, initialization, parameter reuse, and
    statement/control-flow shape;
 5. expression, loop, library/MFC idiom, and evaluation order.
+
+Keep proven types, layout, ABI, declaration ownership, and one canonical
+definition of each helper. Match a retained helper body and its expansions in
+callers as separate questions. Returned objects and temporary lifetimes can
+expose nested helpers; do not manufacture caller braces, a false `inline`,
+alternate declarations, dummy operations, or pragma pins to move a score.
 
 When reviewing a shared helper, check surviving debug records or a retained
 out-of-line copy, then compare the same operation across its callers. A
@@ -91,6 +122,13 @@ real divergence: instructions, constants, call/CFG structure, and ordered
 relocations. Fuzzy alone is insufficient. A single dip does not reject a
 sourced or structurally convergent base, but confirm the
 feature you are chasing was absent from the baseline first.
+
+A source-supported combined model (interface, helper, and callers changed
+together) may lower scores at first. Investigate what it concretely predicts
+in the emitted code instead of rejecting it on a percentage. Revise a model
+only when it contradicts proven behaviour, ABI, layout, or source facts. A
+finding recorded in an old comment or ledger is a hypothesis to recheck
+against the current source and compiler context.
 
 "Checked" means a real-TU A/B was compiled, or retail/source evidence proves
 the form inapplicable. Do not mix several independent levers in one
@@ -148,6 +186,33 @@ Route in this order; do not call a wall class N while class N-1 still diverges:
 
 Details and proven exceptions: the `wall-identifier` skill.
 
+## Target MAX, not CUR
+
+Optimize and report MAX (`AGENTS.md` "Objective and scores"). MAX is the best
+score of the function's current source; HIST is a recovery lead to older
+source. Headers and TU context move emitted code without touching a
+function's own source, so a CUR dip with MAX held is not a lost match, not a
+regression, and not a reason to reject a candidate. Use CUR only to read the
+emitted code and to confirm a result reproduces.
+
+`gruntz match` prints MAX movement only: `up`, `drop` (an edit moved the
+function's score down), `reset` (the edit left CUR where it was and only the
+new source hash lowered MAX; recorded in `docs/todos/syntactic-recovery.tsv`,
+not chased here), `edited`, and `new`. Check that output before claiming a
+collateral loss, including for a shared helper's other callers. Never edit a
+score by hand.
+
+## Renamed compared symbols
+
+Retyping a parameter, moving a member to another class, or changing a calling
+convention changes the mangled name the comparison pairs on. `gruntz match`
+relabels and re-delinks only the units it is given (it prints `labels
+changed: delinked`); every other unit keeps its last targets. Pass each unit
+that defines or references the renamed symbol in one `gruntz match` call, or
+run `gruntz build`, before reading their scores. `gruntz match` lists the
+renamed function as `new`; the MAX gate pairs it by RVA (`RENAMED`, or
+`MOVED` across units) and carries its MAX, so do not report it as lost.
+
 ## Model real entities
 
 `AGENTS.md` "Source rules" governs. In practice:
@@ -189,7 +254,12 @@ Details and proven exceptions: the `wall-identifier` skill.
 
 Commit the focused source, reusable pattern docs, and baseline rows once
 `gruntz build` is clean; `gruntz build verify` runs the gates at merge
-preparation. Matching work runs no test suites (`AGENTS.md` "Tests").
+preparation. Matching work runs no test suites (`AGENTS.md` "Tests"). Keep
+one-off candidates, captures, and diagnostics under ignored `build/`; commit
+recovered C++ and concise evidence, not an experiment diary.
 
-Report the MAX change, the structural correction, its evidence and
-compiler controls, the referent verdict, and any remaining wall.
+Report per target the MAX change, the structural correction, its evidence and
+compiler controls, the referent verdict, and any remaining difference.
+Mention collateral only when another function's MAX fell or a build or
+correctness failure needs action. Leave out unchanged exact counts and CUR
+dips whose MAX held.

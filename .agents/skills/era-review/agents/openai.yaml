@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gruntz Era Review"
+  short_description: "Review source as its 1998 Monolith authors wrote it"
+  default_prompt: "Use $era-review to read this Gruntz source file function by function as a 1998 Monolith programmer and report fitted, steered or anachronistic code with the evidence checked."

@@ -39,9 +39,10 @@ storage, control flow, calling conventions, referents) outranks any score.
    Check referents first, then calls and inlining, control flow, and finally
    registers and scheduling. Use `diagnose <rva> --source` to locate the first
    difference in the candidate. A branch displacement can reflect a later edit.
-3. Reconstruct with `matcher` and classify plateaus with `wall-identifier`.
-   Use surviving sources, debug information, related builds, callers and
-   sibling functions to predict a specific change before recompiling.
+3. Reconstruct with the `match` skill and classify plateaus with
+   `wall-identifier`. Use surviving sources, debug information, related
+   builds, callers and sibling functions to predict a specific change before
+   recompiling.
    Do not run permutation searches or vary declarations to steer codegen.
 4. Iterate with `gruntz match <unit|source>`: it compiles, labels, delinks,
    and compares only that TU (a few seconds), even after a header edit other

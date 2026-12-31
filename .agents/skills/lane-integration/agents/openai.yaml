@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gruntz Lane Integration"
+  short_description: "Run parallel matching lanes and merge them"
+  default_prompt: "Use $lane-integration to plan disjoint lanes, run matching workers through matching, holista and structural passes, and merge each lane into main with its earned MAX and HIST."

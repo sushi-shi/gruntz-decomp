@@ -64,7 +64,7 @@ distinct states:
 Route a referent frontier back to identity evidence. Route call-set differences
 to inline reconstruction. Route branch/return changes to CFG reconstruction.
 Use permutation directly for a proven regalloc/scheduling residue. Follow the
-`wall-identifier` and `matcher` skills for those investigations.
+`wall-identifier` and `match` skills for those investigations.
 
 ## Apply one source A/B and repeat
 

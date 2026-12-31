@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gruntz Match"
+  short_description: "Reconstruct and byte-match Gruntz C++"
+  default_prompt: "Use $match to reconstruct and verify a Gruntz function against retail."

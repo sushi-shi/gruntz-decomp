@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gruntz Helper Placement"
+  short_description: "Place a recovered helper body in a header or source file"
+  default_prompt: "Use $helper-placement to decide where this recovered Gruntz helper's single body lived and whether it was declared inline."
