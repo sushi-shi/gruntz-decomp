@@ -17,6 +17,7 @@
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CBrickz.h>
 #include <Gruntz/CheckpointTrigger.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameObjectLogicTypes.h>
@@ -50,7 +51,6 @@
 #include <Gruntz/WarpStonePad.h>
 #include <Image/CImage.h>
 #include <Io/FileMem.h>
-#include <Rez/FrameClock.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/LogicRecordEvent.h>

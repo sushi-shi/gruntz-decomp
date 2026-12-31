@@ -3,10 +3,10 @@
 
 #include <Dsndmgr/SoundBuffer.h>
 #include <Dsndmgr/SoundStream.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/SoundCueInline.h>
 #include <Gruntz/SoundCueRegistry.h>
 #include <Gruntz/SoundState.h>
-#include <Rez/FrameClock.h>
 
 inline void SoundCueRegistry::TickVolumeRamps() {
     if (m_soundStream != NULL) {

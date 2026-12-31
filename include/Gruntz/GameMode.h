@@ -17,7 +17,7 @@
 
 extern CRect g_versionRect;
 
-#include <Rez/FrameClock.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/WarpLetter.h>
 
 GZ_ENUM_FORWARD(GruntDirection);

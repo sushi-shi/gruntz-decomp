@@ -6,10 +6,10 @@
 #include <Dsndmgr/SoundBuffer.h>
 #include <Globals.h>
 #include <Gruntz/AmbientSound.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Ints.h>
-#include <Rez/FrameClock.h>
 
 class CRandomAmbientSound : public CAmbientSound {
 public:

@@ -4,7 +4,7 @@
 
 #include <Gruntz/Multi.h>
 
-#include <Bute/ButeMgr.h>
+#include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/DDrawChildGroup.h>
 #include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDrawSubMgrPages.h>
@@ -25,6 +25,7 @@
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FileStream.h>
 #include <Gruntz/FontConfig.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameRegistry.h>
@@ -43,6 +44,7 @@
 #include <Gruntz/NetPackets.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/PlayInline.h>
+#include <Gruntz/RezSync.h>
 #include <Gruntz/SoundCue.h>
 #include <Gruntz/SoundCueInline.h>
 #include <Gruntz/SoundCueRegistry.h>
@@ -64,13 +66,11 @@
 #include <NetMgr/NetMsgId.h>
 #include <NetMgr/NetProviderNode.h>
 #include <NetMgr/NetSlotState.h>
-#include <Rez/FrameClock.h>
-#include <Rez/rezmgr.h>
-#include <Rez/RezSync.h>
+#include <RegMgr/RegMgr.h>
+#include <RezMgr/rezmgr.h>
 #include <SafeDelete.h>
 #include <Utils/DebugTiming.h>
 #include <Utils/MapTyped.h>
-#include <Utils/RegMgr.h>
 #include <Wap32/EngStr.h>
 #include <Wwd/WwdFile.h>
 

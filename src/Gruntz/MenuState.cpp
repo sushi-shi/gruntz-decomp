@@ -4,7 +4,7 @@
 
 #include <Gruntz/MenuState.h>
 
-#include <Bute/ButeMgr.h>
+#include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/DDrawSubMgrPages.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DDrawSurfacePair.h>
@@ -18,6 +18,7 @@
 #include <Gruntz/Attract.h>
 #include <Gruntz/BankMgr.h>
 #include <Gruntz/Fader.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameMode.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -31,6 +32,7 @@
 #include <Gruntz/MenuTree.h>
 #include <Gruntz/MenuVersion.h>
 #include <Gruntz/Play.h>
+#include <Gruntz/RezSync.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SoundCue.h>
 #include <Gruntz/SoundCueInline.h>
@@ -44,10 +46,8 @@
 #include <Image/CImage.h>
 #include <Io/FileMem.h>
 #include <RectMacros.h>
-#include <Rez/FrameClock.h>
-#include <Rez/rezmgr.h>
-#include <Rez/RezSync.h>
-#include <Rez/RezTypeTag.h>
+#include <RezMgr/rezmgr.h>
+#include <RezMgr/RezTypeTag.h>
 #include <Utils/MapTyped.h>
 #include <Wap32/EngStr.h>
 

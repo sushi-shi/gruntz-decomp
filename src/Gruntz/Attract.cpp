@@ -4,7 +4,7 @@
 
 #include <Gruntz/Attract.h>
 
-#include <Bute/ButeMgr.h>
+#include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/DDrawSubMgrPages.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DDrawSurfacePair.h>
@@ -29,8 +29,8 @@
 #include <Gruntz/String.h>
 #include <Io/FileMem.h>
 #include <RectMacros.h>
-#include <Rez/rezmgr.h>
-#include <Rez/RezTypeTag.h>
+#include <RezMgr/rezmgr.h>
+#include <RezMgr/RezTypeTag.h>
 #include <Wap32/EngStr.h>
 
 #include <ddraw.h>

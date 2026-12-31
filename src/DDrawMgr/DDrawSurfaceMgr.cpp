@@ -15,13 +15,13 @@
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>
 #include <Gruntz/AnimationRegistry.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/LevelCollisionInline.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SoundCueRegistry.h>
 #include <Io/FileMem.h>
-#include <Rez/FrameClock.h>
 #include <SafeDelete.h>
 #include <Wap32/Object.h>
 #include <Wap32/WapObj.h>

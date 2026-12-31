@@ -9,6 +9,7 @@
 #include <Gruntz/ActRegistry.h>
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/CursorSnapActReg.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/LogicEventDispatch.h>
 #include <Gruntz/LogicRecordHandler.h>
@@ -16,7 +17,6 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/UserLogic.h>
-#include <Rez/FrameClock.h>
 #include <Wwd/LogicRecordEvent.h>
 
 #include <stddef.h>

@@ -4,7 +4,7 @@
 
 #include <Gruntz/WinAPICdRom.h>
 
-#include <Utils/RegMgr.h>
+#include <RegMgr/RegMgr.h>
 
 #include <stdio.h>
 

@@ -13,6 +13,7 @@
 #include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/AniElement.h>
 #include <Gruntz/AnimationRegistry.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -25,7 +26,6 @@
 #include <Gruntz/SerialArchive.h>
 #include <Image/ImageSet.h>
 #include <Io/FileMem.h>
-#include <Rez/FrameClock.h>
 #include <Utils/MapTyped.h>
 #include <ZTools/ZDArray.h>
 

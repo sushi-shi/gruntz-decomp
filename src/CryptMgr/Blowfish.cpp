@@ -2,9 +2,9 @@
 
 #include <rva.h>
 
-#include <Crypto/Blowfish.h>
+#include <CryptMgr/Blowfish.h>
 
-#include <Crypto/BlowfishPi.h>
+#include <CryptMgr/BlowfishPi.h>
 #include <Ints.h>
 
 #include <iostream.h>

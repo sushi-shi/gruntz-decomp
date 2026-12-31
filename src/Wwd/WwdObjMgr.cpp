@@ -16,6 +16,7 @@
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/AniAdvanceCursor.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/ObList.h>
@@ -26,7 +27,6 @@
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/WwdGameObject.h>
 #include <Io/FileMem.h>
-#include <Rez/FrameClock.h>
 #include <Utils/MapTyped.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>

@@ -3,8 +3,8 @@
 
 // Includes...
 
-#include <Image/Dib.h>
-#include <Image/DibPal.h>
+#include <DibMgr/Dib.h>
+#include <DibMgr/DibPal.h>
 
 // Defines...
 

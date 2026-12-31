@@ -13,6 +13,7 @@
 #include <Gruntz/BridgeTileId.h>
 #include <Gruntz/CurPlayer.h>
 #include <Gruntz/ErrorStringId.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -38,7 +39,6 @@
 #include <Gruntz/UserLogic.h>
 #include <Io/FileMem.h>
 #include <RectMacros.h>
-#include <Rez/FrameClock.h>
 #include <Utils/MapTyped.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/TileGeometry.h>

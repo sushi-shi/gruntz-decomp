@@ -36,8 +36,8 @@
 #include <Io/FileMem.h>
 #include <Pix16.h>
 #include <RectMacros.h>
-#include <Rez/rezmgr.h>
-#include <Rez/RezTypeTag.h>
+#include <RezMgr/rezmgr.h>
+#include <RezMgr/RezTypeTag.h>
 #include <Utils/MapTyped.h>
 #include <Wwd/WwdObjMgrInline.h>
 

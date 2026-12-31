@@ -4,7 +4,7 @@
 
 #include <Gruntz/StaticHazard.h>
 
-#include <Bute/ButeMgr.h>
+#include <ButeMgr/ButeMgr.h>
 #include <Enums.h>
 #include <Gruntz/ActName.h>
 #include <Gruntz/ActNameRegistry.h>
@@ -16,6 +16,7 @@
 #include <Gruntz/AniElementInline.h>
 #include <Gruntz/AnimationRegistry.h>
 #include <Gruntz/ErrorStringId.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDeathType.h>
@@ -34,7 +35,6 @@
 #include <Gruntz/TypeKeyColl.h>
 #include <Io/FileMem.h>
 #include <RectMacros.h>
-#include <Rez/FrameClock.h>
 #include <Utils/MapTyped.h>
 #include <Wap32/TileGeometry.h>
 #include <ZTools/BitSet.h>

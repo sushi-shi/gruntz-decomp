@@ -4,6 +4,7 @@
 
 #include <DDrawMgr/ColorDepth.h>
 #include <DDrawMgr/DDrawSubMgrPages.h>
+#include <DibMgr/DibMgr.h>
 #include <Enums.h>
 #include <Gruntz/ChainForward.h>
 #include <Gruntz/CheatMgr.h>
@@ -16,12 +17,11 @@
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/SaveGame.h>
 #include <Gruntz/SaveSlotCtrlId.h>
-#include <Image/DibMgr.h>
 #include <Image/Image.h>
 #include <Io/GameSave.h>
 #include <MsgParam.h>
 #include <RectMacros.h>
-#include <Utils/RegMgr.h>
+#include <RegMgr/RegMgr.h>
 #include <Wap32/ScreenGeometry.h>
 
 #include <stdio.h>

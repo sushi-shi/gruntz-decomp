@@ -4,7 +4,7 @@
 
 #include <Gruntz/BattlezMapConfig.h>
 
-#include <Bute/ButeMgr.h>
+#include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/DDrawChildGroup.h>
 #include <DDrawMgr/DDrawChildGroupScanInline.h>
 #include <DDrawMgr/DDrawWorkerHost.h>

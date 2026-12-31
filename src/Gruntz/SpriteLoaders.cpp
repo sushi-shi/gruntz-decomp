@@ -6,6 +6,7 @@
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/WorkerLookup.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
@@ -20,7 +21,6 @@
 #include <Gruntz/Warlord.h>
 #include <Image/CImage.h>
 #include <Io/FileMem.h>
-#include <Rez/FrameClock.h>
 #include <Utils/MapTyped.h>
 #include <Utils/MillisPer.h>
 #include <Wap32/TileGeometry.h>

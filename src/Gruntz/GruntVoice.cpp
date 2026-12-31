@@ -23,6 +23,7 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
+#include <Gruntz/RezSync.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/SpriteStateFlags.h>
@@ -34,7 +35,6 @@
 #include <Gruntz/VoiceManager.h>
 #include <Gruntz/VoiceTrigger.h>
 #include <Image/CImage.h>
-#include <Rez/RezSync.h>
 #include <Utils/MapTyped.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/LogicRecordEvent.h>

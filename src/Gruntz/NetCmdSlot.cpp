@@ -18,7 +18,7 @@
 #include <NetMgr/NetMgr.h>
 #include <NetMgr/NetSlotState.h>
 #include <Pix16.h>
-#include <Rez/rezmgr.h>
+#include <RezMgr/rezmgr.h>
 #include <Utils/PackedReadWrite.h>
 
 #include <dplay.h>

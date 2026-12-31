@@ -4,7 +4,7 @@
 
 #include <Gruntz/GruntzPlayer.h>
 
-#include <Bute/ButeMgr.h>
+#include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/DDrawChildGroup.h>
 #include <DDrawMgr/DDrawSubMgrPages.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
@@ -33,6 +33,7 @@
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FontConfig.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameObjectLogicTypes.h>
@@ -89,9 +90,8 @@
 #include <Io/FileMem.h>
 #include <MidiMgr/MidiMgr.h>
 #include <Pix16.h>
-#include <Rez/FrameClock.h>
-#include <Rez/rezmgr.h>
-#include <Rez/RezTypeTag.h>
+#include <RezMgr/rezmgr.h>
+#include <RezMgr/RezTypeTag.h>
 #include <Utils/MapTyped.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/EngStr.h>

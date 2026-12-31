@@ -6,6 +6,7 @@
 
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActReg.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
@@ -14,7 +15,6 @@
 #include <Gruntz/StatusBarSprite.h>
 #include <Gruntz/TileTriggerTransition.h>
 #include <Gruntz/UserLogic.h>
-#include <Rez/FrameClock.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <ZTools/ZDArray.h>
 

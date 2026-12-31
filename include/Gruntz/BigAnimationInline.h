@@ -1,7 +1,7 @@
 #ifndef GRUNTZ_BIGANIMATIONINLINE_H
 #define GRUNTZ_BIGANIMATIONINLINE_H
 
-#include <Bute/ButeMgr.h>
+#include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/LogicRecord.h>
 #include <DDrawMgr/LogicRecordFlags.h>
 #include <Gruntz/UserLogic.h>

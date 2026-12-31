@@ -2,7 +2,7 @@
 
 #include <Gruntz/TriggerMgr.h>
 
-#include <Bute/ButeMgr.h>
+#include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/DDrawChildGroup.h>
 #include <DDrawMgr/PixelShift.h>
 #include <Dsndmgr/SoundBuffer.h>

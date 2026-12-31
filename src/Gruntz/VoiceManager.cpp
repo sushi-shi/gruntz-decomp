@@ -4,7 +4,7 @@
 
 #include <Gruntz/VoiceManager.h>
 
-#include <Bute/ButeMgr.h>
+#include <ButeMgr/ButeMgr.h>
 #include <Dsndmgr/SoundStream.h>
 #include <Dsndmgr/StreamFeeder.h>
 #include <Dsndmgr/StreamVoice.h>
@@ -18,8 +18,8 @@
 #include <Gruntz/PickupType.h>
 #include <Gruntz/SpawnList.h>
 #include <Gruntz/SpawnListInline.h>
-#include <Rez/rezmgr.h>
-#include <Rez/RezTypeTag.h>
+#include <RezMgr/rezmgr.h>
+#include <RezMgr/RezTypeTag.h>
 
 #include <dsound.h>
 

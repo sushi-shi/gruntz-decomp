@@ -4,7 +4,7 @@
 
 #include <Gruntz/Demo.h>
 
-#include <Bute/ButeMgr.h>
+#include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/DDrawChildGroup.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DinMgr2/DirectInputMgr2.h>
@@ -12,6 +12,7 @@
 #include <Gruntz/DemoMoverState.h>
 #include <Gruntz/ExitTrigger.h>
 #include <Gruntz/FortressFlag.h>
+#include <Gruntz/FrameCountdown.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRand.h>
@@ -35,9 +36,8 @@
 #include <Gruntz/Wormhole.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
-#include <Rez/FrameCountdown.h>
-#include <Rez/rezmgr.h>
-#include <Rez/RezTypeTag.h>
+#include <RezMgr/rezmgr.h>
+#include <RezMgr/RezTypeTag.h>
 #include <Wwd/LogicRecordEvent.h>
 
 #include <fstream.h>

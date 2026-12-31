@@ -2,12 +2,12 @@
 
 #include <rva.h>
 
+#include <Gruntz/FrameClock.h>
+#include <Gruntz/FrameCountdown.h>
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Rez/FrameClock.h>
-#include <Rez/FrameCountdown.h>
-#include <Rez/rezmgr.h>
-#include <Rez/RezSync.h>
+#include <Gruntz/RezSync.h>
+#include <RezMgr/rezmgr.h>
 #include <Wap32/GameApp.h>
 
 #include <stddef.h>

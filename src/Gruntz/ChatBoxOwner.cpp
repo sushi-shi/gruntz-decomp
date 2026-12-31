@@ -4,9 +4,9 @@
 
 #include <Gruntz/ChatBoxOwner.h>
 
-#include <Bute/ButeMgr.h>
-#include <Crypto/BitStreamBlowfish.h>
-#include <Crypto/Blowfish.h>
+#include <ButeMgr/ButeMgr.h>
+#include <CryptMgr/BitStreamBlowfish.h>
+#include <CryptMgr/Blowfish.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDrawWorker.h>
@@ -23,8 +23,8 @@
 #include <Gruntz/Sprite.h>
 #include <Image/CImage.h>
 #include <RectMacros.h>
-#include <Rez/rezmgr.h>
-#include <Rez/RezTypeTag.h>
+#include <RezMgr/rezmgr.h>
+#include <RezMgr/RezTypeTag.h>
 
 #include <ddraw.h>
 #include <string.h>

@@ -2,10 +2,10 @@
 #define GRUNTZ_SOUNDCUEINLINE_H
 
 #include <Dsndmgr/SoundBuffer.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/SoundCue.h>
 #include <Gruntz/SoundCueRegistry.h>
 #include <Gruntz/SoundState.h>
-#include <Rez/FrameClock.h>
 
 inline i32 SoundCue::IsPlaying() const {
     return m_sound->IsPlaying();

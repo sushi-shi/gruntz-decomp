@@ -10,6 +10,7 @@
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/Explosion.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -28,7 +29,6 @@
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Image/CImage.h>
-#include <Rez/FrameClock.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>

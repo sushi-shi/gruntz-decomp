@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <Bute/ButeMgr.h>
+#include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/DDrawChildGroup.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DinMgr2/DirectInputMgr2.h>
@@ -22,8 +22,8 @@
 #include <Gruntz/UserLogic.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
-#include <Rez/rezmgr.h>
-#include <Rez/RezTypeTag.h>
+#include <RezMgr/rezmgr.h>
+#include <RezMgr/RezTypeTag.h>
 
 #include <fstream.h>
 #include <stdlib.h>

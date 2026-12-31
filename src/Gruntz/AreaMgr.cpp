@@ -14,7 +14,7 @@
 #include <Gruntz/SpawnList.h>
 #include <Gruntz/SpawnListInline.h>
 #include <Image/CImage.h>
-#include <Rez/rezmgr.h>
+#include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>
 
 #include <stdio.h>

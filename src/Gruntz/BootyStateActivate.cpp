@@ -4,7 +4,7 @@
 
 #include <Gruntz/BootyStateActivate.h>
 
-#include <Bute/ButeMgr.h>
+#include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/DDrawChildGroup.h>
 #include <DDrawMgr/DDrawSubMgrPages.h>
 #include <DDrawMgr/DDrawSubMgrPagesInline.h>
@@ -32,6 +32,7 @@
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/DirectionRingIndex.h>
 #include <Gruntz/ErrorStringId.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameMode.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
@@ -53,6 +54,7 @@
 #include <Gruntz/Play.h>
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/ResolveNodeInline.h>
+#include <Gruntz/RezSync.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/SoundCue.h>
 #include <Gruntz/SoundCueInline.h>
@@ -73,9 +75,7 @@
 #include <Image/CImage.h>
 #include <Ints.h>
 #include <RectMacros.h>
-#include <Rez/FrameClock.h>
-#include <Rez/rezmgr.h>
-#include <Rez/RezSync.h>
+#include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>
 #include <Utils/MillisPer.h>
 #include <Wap32/ScreenGeometry.h>

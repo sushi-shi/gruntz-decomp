@@ -2,9 +2,9 @@
 
 #include <rva.h>
 
-#include <Image/DibPal.h>
+#include <DibMgr/DibPal.h>
 
-#include <Image/DibMgr.h>
+#include <DibMgr/DibMgr.h>
 
 // Functions...
 

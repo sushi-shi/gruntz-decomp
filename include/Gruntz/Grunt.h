@@ -10,6 +10,7 @@
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/CurPlayer.h>
 #include <Gruntz/DoubleVector.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntDeathType.h>
@@ -27,7 +28,6 @@
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Ints.h>
-#include <Rez/FrameClock.h>
 
 #include <stdlib.h>
 

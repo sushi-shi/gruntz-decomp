@@ -12,6 +12,7 @@
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <DDrawMgr/WorkerLookup.h>
 #include <Dsndmgr/SoundBuffer.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/MenuPage.h>
 #include <Gruntz/SoundCueRegistry.h>
@@ -20,7 +21,6 @@
 #include <Image/CImage.h>
 #include <Image/ImageSet.h>
 #include <RectMacros.h>
-#include <Rez/FrameClock.h>
 #include <Utils/MapTyped.h>
 #include <Wap32/CoordUnset.h>
 

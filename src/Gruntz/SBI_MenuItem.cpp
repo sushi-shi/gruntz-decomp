@@ -11,6 +11,7 @@
 #include <DDrawMgr/WorkerLookup.h>
 #include <Dsndmgr/SoundBuffer.h>
 #include <Globals.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
@@ -29,7 +30,6 @@
 #include <Gruntz/StatusBarTab.h>
 #include <Image/CImage.h>
 #include <Io/FileMem.h>
-#include <Rez/FrameClock.h>
 #include <Utils/MapTyped.h>
 
 // @early-stop

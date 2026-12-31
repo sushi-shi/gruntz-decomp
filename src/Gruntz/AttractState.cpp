@@ -12,6 +12,8 @@
 #include <Enums.h>
 #include <Gruntz/Attract.h>
 #include <Gruntz/ErrorStringId.h>
+#include <Gruntz/FrameClock.h>
+#include <Gruntz/FrameCountdown.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -20,14 +22,12 @@
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/InputDeviceGroup.h>
+#include <Gruntz/RezSync.h>
 #include <Gruntz/SoundCueRegistry.h>
 #include <Gruntz/SoundCueRegistryInline.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/String.h>
-#include <Rez/FrameClock.h>
-#include <Rez/FrameCountdown.h>
-#include <Rez/rezmgr.h>
-#include <Rez/RezSync.h>
+#include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>
 
 #include <ddraw.h>

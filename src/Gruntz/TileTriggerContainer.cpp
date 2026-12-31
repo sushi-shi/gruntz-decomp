@@ -9,6 +9,7 @@
 #include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDSurface.h>
 #include <Gruntz/FontConfig.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDirStatics.h>
@@ -21,7 +22,6 @@
 #include <Gruntz/TileTriggerLogicInline.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
 #include <Io/FileMem.h>
-#include <Rez/FrameClock.h>
 #include <Wap32/CoordUnset.h>
 #include <Wwd/WwdGameObjectFamily.h>
 

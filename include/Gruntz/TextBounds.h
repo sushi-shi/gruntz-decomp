@@ -1,7 +1,7 @@
 #ifndef GRUNTZ_GRUNTZ_TEXTBOUNDS_H
 #define GRUNTZ_GRUNTZ_TEXTBOUNDS_H
 
-#include <Bute/ButeMgr.h>
+#include <ButeMgr/ButeMgr.h>
 
 #define GET_TEXT_BOUNDS(result, bounds)                                                            \
     i32 bottom = (bounds).bottom - g_buteMgr.GetInt("Font", "TextBottomEdge");                     \

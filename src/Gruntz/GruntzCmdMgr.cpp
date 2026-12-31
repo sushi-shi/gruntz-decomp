@@ -11,11 +11,11 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/Play.h>
+#include <Gruntz/RezSync.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/State.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Io/FileMem.h>
-#include <Rez/RezSync.h>
 #include <Utils/PackedReadWrite.h>
 #include <Wap32/TileGeometry.h>
 

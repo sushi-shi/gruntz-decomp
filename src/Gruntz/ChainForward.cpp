@@ -10,7 +10,7 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/SaveScreenshot.h>
 #include <Ints.h>
-#include <Utils/RegMgr.h>
+#include <RegMgr/RegMgr.h>
 
 #include <stddef.h>
 

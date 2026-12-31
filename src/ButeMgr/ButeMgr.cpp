@@ -2,9 +2,9 @@
 
 #include <rva.h>
 
-#include <Bute/ButeMgr.h>
+#include <ButeMgr/ButeMgr.h>
 
-#include <Bute/TranType.h>
+#include <ButeMgr/TranType.h>
 
 #include <stdio.h>
 

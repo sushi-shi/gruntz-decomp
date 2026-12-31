@@ -3,12 +3,12 @@
 # domain compares, magic case labels) do not count their text: the original
 # spelling outranks our style rules. Every other metric still counts them.
 # path	lineage row
-src/Image/DibMgr.cpp	src-libs-dibmgr-dibmgr-cpp
-src/Image/Dib.cpp	src-libs-dibmgr-dib-cpp
-src/Image/DibPal.cpp	src-libs-dibmgr-dibpal-cpp
-include/Image/DibMgr.h	src-libs-dibmgr-dibmgr-h
-include/Image/Dib.h	src-libs-dibmgr-dib-h
-include/Image/DibPal.h	src-libs-dibmgr-dibpal-h
+src/DibMgr/DibMgr.cpp	src-libs-dibmgr-dibmgr-cpp
+src/DibMgr/Dib.cpp	src-libs-dibmgr-dib-cpp
+src/DibMgr/DibPal.cpp	src-libs-dibmgr-dibpal-cpp
+include/DibMgr/DibMgr.h	src-libs-dibmgr-dibmgr-h
+include/DibMgr/Dib.h	src-libs-dibmgr-dib-h
+include/DibMgr/DibPal.h	src-libs-dibmgr-dibpal-h
 src/Lith/baselist.cpp	src-libs-lith-baselist-cpp
 src/Lith/basehash.cpp	src-libs-lith-basehash-cpp
 src/Lith/virtlist.cpp	src-libs-lith-virtlist-cpp
@@ -19,11 +19,11 @@ include/Lith/virtlist.h	avp2-lith-virtlist-h
 include/Lith/dprintf.h	avp2-lith-dprintf-h
 include/Lith/lith.h	avp2-lith-lith-h
 include/Lith/dprintfinternals.h	dprintf-private-declaration-placement
-src/Rez/rezmgr.cpp	src-libs-rezmgr-rezmgr-cpp
-src/Rez/rezhash.cpp	src-libs-rezmgr-rezhash-cpp
-src/Rez/rezfile.cpp	src-libs-rezmgr-rezfile-cpp
-include/Rez/rezmgr.h	avp2-rezmgr-rezmgr-h
-include/Rez/rezfile.h	avp2-rezmgr-rezfile-h
-include/Rez/rezhash.h	avp2-rezmgr-rezhash-h
-include/Rez/reztypes.h	avp2-rezmgr-reztypes-h
-include/Rez/rezmgrinternals.h	rez-serialized-header-fields
+src/RezMgr/rezmgr.cpp	src-libs-rezmgr-rezmgr-cpp
+src/RezMgr/rezhash.cpp	src-libs-rezmgr-rezhash-cpp
+src/RezMgr/rezfile.cpp	src-libs-rezmgr-rezfile-cpp
+include/RezMgr/rezmgr.h	avp2-rezmgr-rezmgr-h
+include/RezMgr/rezfile.h	avp2-rezmgr-rezfile-h
+include/RezMgr/rezhash.h	avp2-rezmgr-rezhash-h
+include/RezMgr/reztypes.h	avp2-rezmgr-reztypes-h
+include/RezMgr/rezmgrinternals.h	rez-serialized-header-fields

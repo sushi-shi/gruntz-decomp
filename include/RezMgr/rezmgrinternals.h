@@ -2,7 +2,7 @@
 #define RezMgrInternals_H
 
 #include <Enums.h>
-#include <Rez/rezmgr.h>
+#include <RezMgr/rezmgr.h>
 
 // file format data structures
 

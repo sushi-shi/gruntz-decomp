@@ -6,8 +6,8 @@
 #include <Gruntz/FileStream.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LevelArea.h>
-#include <Rez/rezmgr.h>
-#include <Rez/RezTypeTag.h>
+#include <RezMgr/rezmgr.h>
+#include <RezMgr/RezTypeTag.h>
 #include <Wwd/WwdFile.h>
 
 #include <stdio.h>

@@ -10,6 +10,8 @@
 #include <DDrawMgr/PixelShift.h>
 #include <Globals.h>
 #include <Gruntz/Brickz.h>
+#include <Gruntz/FrameClock.h>
+#include <Gruntz/FrameCountdown.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -25,8 +27,6 @@
 #include <Gruntz/TriggerMgr.h>
 #include <Pix16.h>
 #include <RectMacros.h>
-#include <Rez/FrameClock.h>
-#include <Rez/FrameCountdown.h>
 #include <Wap32/TileGeometry.h>
 
 #include <ddraw.h>

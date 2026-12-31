@@ -2,9 +2,11 @@
 
 #include <rva.h>
 
-#include <Bute/ButeMgr.h>
+#include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/DDrawSubMgrPages.h>
 #include <DDrawMgr/DDrawWorkerRegistry.h>
+#include <Gruntz/FrameClock.h>
+#include <Gruntz/FrameCountdown.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDirStatics.h>
@@ -16,8 +18,6 @@
 #include <Gruntz/StatusBarMgr.h>
 #include <Ints.h>
 #include <RectMacros.h>
-#include <Rez/FrameClock.h>
-#include <Rez/FrameCountdown.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/WwdFile.h>
 

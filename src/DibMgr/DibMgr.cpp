@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <Image/DibMgr.h>
+#include <DibMgr/DibMgr.h>
 
 // Statics...
 

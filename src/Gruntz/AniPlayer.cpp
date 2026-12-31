@@ -7,6 +7,7 @@
 #include <DDrawMgr/DDrawSubMgrPages.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DDrawWorkerRegistry.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDirStatics.h>
@@ -17,7 +18,6 @@
 #include <Gruntz/SerialRecords.h>
 #include <Image/CImage.h>
 #include <Io/FileMem.h>
-#include <Rez/FrameClock.h>
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.

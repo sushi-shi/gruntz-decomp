@@ -7,7 +7,7 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/StartUpPrompt.h>
 #include <MsgParam.h>
-#include <Utils/RegMgr.h>
+#include <RegMgr/RegMgr.h>
 
 typedef enum AdvancedOptionsDlgId {
     IDC_DISABLE_VIDEO = 0x46c,

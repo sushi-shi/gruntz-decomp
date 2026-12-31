@@ -7,6 +7,7 @@
 #include <Dsndmgr/SoundStream.h>
 #include <Globals.h>
 #include <Gruntz/AmbientSound.h>
+#include <Gruntz/FrameCountdown.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GruntDirStatics.h>
@@ -18,8 +19,7 @@
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/UserLogic.h>
 #include <Lith/BDefs.h>
-#include <Rez/FrameCountdown.h>
-#include <Rez/rezmgr.h>
+#include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>
 #include <Wap32/CoordUnset.h>
 #include <Wwd/WwdGameObjectFamily.h>

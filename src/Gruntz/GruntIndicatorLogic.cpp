@@ -8,6 +8,7 @@
 #include <Gruntz/ActReg.h>
 #include <Gruntz/ActRegistry.h>
 #include <Gruntz/AniAdvanceCursor.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
@@ -38,7 +39,6 @@
 #include <Image/CImage.h>
 #include <Io/FileMem.h>
 #include <Lith/BDefs.h>
-#include <Rez/FrameClock.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <ZTools/ZDArray.h>
 

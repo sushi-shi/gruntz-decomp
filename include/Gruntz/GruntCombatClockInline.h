@@ -1,9 +1,9 @@
 #ifndef GRUNTZ_GRUNTCOMBATCLOCKINLINE_H
 #define GRUNTZ_GRUNTCOMBATCLOCKINLINE_H
 
-#include <Bute/ButeMgr.h>
+#include <ButeMgr/ButeMgr.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/Grunt.h>
-#include <Rez/FrameClock.h>
 
 inline void CGrunt::StartHudRetireTimer() {
     m_hudRetireTiming.Start(g_buteMgr.GetDword("Grunt", "CombatTimeout", 0x1388));

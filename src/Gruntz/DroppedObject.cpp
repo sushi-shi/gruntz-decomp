@@ -16,6 +16,7 @@
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CardinalDir.h>
 #include <Gruntz/DroppedObjectShadow.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameObjectLogicTypes.h>
@@ -43,7 +44,6 @@
 #include <Image/CImage.h>
 #include <Io/FileMem.h>
 #include <RectMacros.h>
-#include <Rez/FrameClock.h>
 #include <Wap32/TileGeometry.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>

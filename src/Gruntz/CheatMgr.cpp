@@ -4,7 +4,7 @@
 
 #include <Gruntz/CheatMgr.h>
 
-#include <Bute/ButeMgr.h>
+#include <ButeMgr/ButeMgr.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Utils/MapTyped.h>
 

@@ -7,6 +7,7 @@
 #include <Gruntz/ClockInterval.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CoordNode.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/GlyphStringDraw.h>
@@ -22,7 +23,6 @@
 #include <Gruntz/Timer.h>
 #include <Gruntz/View.h>
 #include <Gruntz/ViewportResizeMode.h>
-#include <Rez/FrameClock.h>
 #include <Wwd/WwdObjectType.h>
 
 class MidiManager;

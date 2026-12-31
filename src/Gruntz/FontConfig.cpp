@@ -4,14 +4,14 @@
 
 #include <Gruntz/FontConfig.h>
 
-#include <Bute/ButeMgr.h>
+#include <ButeMgr/ButeMgr.h>
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/ColorTintRef.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <RectMacros.h>
-#include <Rez/FrameClock.h>
 
 #include <string.h>
 

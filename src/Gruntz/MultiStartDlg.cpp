@@ -26,8 +26,8 @@
 #include <MsgParam.h>
 #include <NetMgr/NetMgr.h>
 #include <NetMgr/NetProviderNode.h>
-#include <Rez/rezmgr.h>
-#include <Utils/RegMgr.h>
+#include <RegMgr/RegMgr.h>
+#include <RezMgr/rezmgr.h>
 
 #include <stdio.h>
 #include <string.h>

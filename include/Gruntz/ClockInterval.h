@@ -3,10 +3,10 @@
 
 #include <rva.h>
 
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>
-#include <Rez/FrameClock.h>
 
 class CFileMemBase;
 struct CGameObject;

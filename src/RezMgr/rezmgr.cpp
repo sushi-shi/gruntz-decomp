@@ -2,9 +2,9 @@
 
 #include <rva.h>
 
-#include <Rez/rezmgr.h>
+#include <RezMgr/rezmgr.h>
 
-#include <Rez/rezmgrinternals.h>
+#include <RezMgr/rezmgrinternals.h>
 
 #include <assert.h>
 #include <io.h>

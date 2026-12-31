@@ -11,7 +11,7 @@
 #include <Enums.h>
 #include <Lith/baselist.h>
 #include <Pix16.h>
-#include <Rez/rezmgr.h>
+#include <RezMgr/rezmgr.h>
 #include <SafeDelete.h>
 #include <Utils/MillisPer.h>
 #include <Wap32/Wap32.h>

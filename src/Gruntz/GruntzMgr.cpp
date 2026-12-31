@@ -4,9 +4,9 @@
 
 #include <Gruntz/GruntzMgr.h>
 
-#include <Bute/ButeMgr.h>
-#include <Crypto/BitStreamBlowfish.h>
-#include <Crypto/Blowfish.h>
+#include <ButeMgr/ButeMgr.h>
+#include <CryptMgr/BitStreamBlowfish.h>
+#include <CryptMgr/Blowfish.h>
 #include <Crypto/FecCrypt.h>
 #include <DDrawMgr/ColorDepth.h>
 #include <DDrawMgr/DDrawChildGroup.h>
@@ -40,6 +40,7 @@
 #include <Gruntz/FileStream.h>
 #include <Gruntz/FontConfig.h>
 #include <Gruntz/Fonts.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameMode.h>
 #include <Gruntz/GameModeId.h>
@@ -77,6 +78,7 @@
 #include <Gruntz/PortalPath.h>
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/Resolution.h>
+#include <Gruntz/RezSync.h>
 #include <Gruntz/SaveGame.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialCounter.h>
@@ -105,13 +107,11 @@
 #include <NetMgr/NetMgr.h>
 #include <Pix16.h>
 #include <RectMacros.h>
-#include <Rez/FrameClock.h>
-#include <Rez/rezmgr.h>
-#include <Rez/RezSync.h>
-#include <Rez/RezTypeTag.h>
+#include <RegMgr/RegMgr.h>
+#include <RezMgr/rezmgr.h>
+#include <RezMgr/RezTypeTag.h>
 #include <SafeDelete.h>
 #include <Utils/MapTyped.h>
-#include <Utils/RegMgr.h>
 #include <Wap32/GameApp.h>
 #include <Wap32/Object.h>
 #include <Wap32/ScreenGeometry.h>

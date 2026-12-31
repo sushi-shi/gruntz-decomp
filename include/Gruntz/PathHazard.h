@@ -3,7 +3,7 @@
 
 #include <rva.h>
 
-#include <Bute/ButeMgr.h>
+#include <ButeMgr/ButeMgr.h>
 #include <Gruntz/ClockInterval.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -17,7 +17,7 @@ struct CPathWaypoint {
     i32 m_y;
 };
 
-#include <Rez/FrameClock.h>
+#include <Gruntz/FrameClock.h>
 
 class CPathHazard : public CUserLogic, public CWapX {
 public:

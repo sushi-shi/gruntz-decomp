@@ -2,7 +2,7 @@
 #define GRUNTZ_GRUNTZ_ADVANCEDOPTIONS_H
 
 #include <Ints.h>
-#include <Utils/RegMgr.h>
+#include <RegMgr/RegMgr.h>
 
 BOOL CALLBACK AdvancedOptionsDialogProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam);
 

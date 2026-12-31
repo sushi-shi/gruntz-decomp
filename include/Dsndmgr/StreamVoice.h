@@ -6,7 +6,7 @@
 #include <Dsndmgr/RiffWave.h>
 #include <Dsndmgr/SoundBuffer.h>
 #include <Dsndmgr/StreamFeeder.h>
-#include <Rez/rezmgr.h>
+#include <RezMgr/rezmgr.h>
 
 struct IDirectSoundBuffer;
 

@@ -4,7 +4,7 @@
 
 #include <Gruntz/CreditsState.h>
 
-#include <Bute/ButeMgr.h>
+#include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/DDrawSubMgrPages.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DDrawSurfacePair.h>
@@ -18,6 +18,7 @@
 #include <Gruntz/BankMgr.h>
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/Fader.h>
+#include <Gruntz/FrameCountdown.h>
 #include <Gruntz/GameMode.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
@@ -28,6 +29,7 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LevelPreview.h>
 #include <Gruntz/Play.h>
+#include <Gruntz/RezSync.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SoundCueRegistry.h>
 #include <Gruntz/SoundCueRegistryInline.h>
@@ -35,10 +37,8 @@
 #include <Io/FileMem.h>
 #include <Io/MoviePlayer.h>
 #include <MidiMgr/MidiMgr.h>
-#include <Rez/FrameCountdown.h>
-#include <Rez/rezmgr.h>
-#include <Rez/RezSync.h>
-#include <Rez/RezTypeTag.h>
+#include <RezMgr/rezmgr.h>
+#include <RezMgr/RezTypeTag.h>
 #include <Wap32/EngStr.h>
 #include <Wap32/ScreenGeometry.h>
 

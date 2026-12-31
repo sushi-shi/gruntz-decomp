@@ -74,10 +74,10 @@
 #include <Io/FileMem.h>
 #include <MakeRect.h>
 #include <RectMacros.h>
-#include <Rez/rezmgr.h>
+#include <RegMgr/RegMgr.h>
+#include <RezMgr/rezmgr.h>
 #include <SafeDelete.h>
 #include <Utils/MapTyped.h>
-#include <Utils/RegMgr.h>
 #include <Wap32/ScreenGeometry.h>
 #include <Wap32/TileGeometry.h>
 

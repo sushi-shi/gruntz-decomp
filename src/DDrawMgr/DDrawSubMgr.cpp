@@ -29,6 +29,7 @@
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniElement.h>
 #include <Gruntz/AnimationRegistry.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SoundCue.h>
@@ -39,8 +40,7 @@
 #include <Image/CImage.h>
 #include <Io/FileMem.h>
 #include <Pix16.h>
-#include <Rez/FrameClock.h>
-#include <Rez/rezmgr.h>
+#include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/Object.h>

@@ -12,6 +12,7 @@
 #include <Gruntz/NetLobby.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/Resolution.h>
+#include <Gruntz/RezSync.h>
 #include <Gruntz/SoundCue.h>
 #include <Gruntz/SoundCueInline.h>
 #include <Gruntz/SoundCueRegistry.h>
@@ -22,7 +23,6 @@
 #include <MsgParam.h>
 #include <NetMgr/NetMgr.h>
 #include <RectMacros.h>
-#include <Rez/RezSync.h>
 #include <Utils/MapTyped.h>
 #include <Wap32/ScreenGeometry.h>
 

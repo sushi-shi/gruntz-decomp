@@ -3,11 +3,11 @@
 
 #include <rva.h>
 
-#include <Bute/ARange.h>
-#include <Bute/AVector.h>
-#include <Crypto/CryptMgr.h>
+#include <ButeMgr/ARange.h>
+#include <ButeMgr/AVector.h>
+#include <CryptMgr/CryptMgr.h>
 #include <Enums.h>
-#include <Rez/rezmgr.h>
+#include <RezMgr/rezmgr.h>
 #include <ZTools/Error.h>
 #include <ZTools/PTree.h>
 

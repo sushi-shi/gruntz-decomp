@@ -432,7 +432,7 @@ flags = "cpp"
 
 [[unit]]
 unit = "rezfile"
-source = "src/Rez/rezfile.cpp"
+source = "src/RezMgr/rezfile.cpp"
 flags = "cpp"
 
 [[unit]]
@@ -447,7 +447,7 @@ flags = "cpp"
 
 [[unit]]
 unit = "registryhelper"
-source = "src/Utils/RegMgr.cpp"
+source = "src/RegMgr/RegMgr.cpp"
 flags = "cpp"
 
 [[unit]]
@@ -497,17 +497,17 @@ flags = "cpp-rtti"
 
 [[unit]]
 unit = "butemgr"
-source = "src/Bute/ButeMgr.cpp"
+source = "src/ButeMgr/ButeMgr.cpp"
 flags = "cpp"
 
 [[unit]]
 unit = "rezmgr"
-source = "src/Rez/rezmgr.cpp"
+source = "src/RezMgr/rezmgr.cpp"
 flags = "cpp"
 
 [[unit]]
 unit = "rezhash"
-source = "src/Rez/rezhash.cpp"
+source = "src/RezMgr/rezhash.cpp"
 flags = "cpp"
 
 
@@ -1106,7 +1106,7 @@ flags = "cpp"
 
 [[unit]]
 unit = "blowfish"
-source = "src/Crypto/Blowfish.cpp"
+source = "src/CryptMgr/Blowfish.cpp"
 flags = "cpp"
 
 
@@ -1286,17 +1286,17 @@ source = "src/Gruntz/MultiHelpDlg.cpp"
 flags = "cpp-rtti"
 [[unit]]
 unit = "dibmgr"
-source = "src/Image/DibMgr.cpp"
+source = "src/DibMgr/DibMgr.cpp"
 flags = "cpp"
 
 [[unit]]
 unit = "dib"
-source = "src/Image/Dib.cpp"
+source = "src/DibMgr/Dib.cpp"
 flags = "cpp"
 
 [[unit]]
 unit = "dibpal"
-source = "src/Image/DibPal.cpp"
+source = "src/DibMgr/DibPal.cpp"
 flags = "cpp"
 
 [[unit]]
@@ -1311,7 +1311,7 @@ flags = "cpp-rtti"
 
 [[unit]]
 unit = "cryptmgr"
-source = "src/Crypto/CryptMgr.cpp"
+source = "src/CryptMgr/CryptMgr.cpp"
 flags = "cpp"
 
 

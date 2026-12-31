@@ -15,6 +15,7 @@
 #include <Gruntz/DoNothingNormal.h>
 #include <Gruntz/EyeCandy.h>
 #include <Gruntz/EyeCandyAni.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/FrontCandy.h>
 #include <Gruntz/FrontCandyAni.h>
 #include <Gruntz/GameIconFlashState.h>
@@ -43,7 +44,6 @@
 #include <Image/CImage.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
-#include <Rez/FrameClock.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 

@@ -9,7 +9,7 @@
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <RectMacros.h>
-#include <Utils/RegMgr.h>
+#include <RegMgr/RegMgr.h>
 
 RVA(0x00114ff0, 0x1b3)
 i32 SaveScreenshot(

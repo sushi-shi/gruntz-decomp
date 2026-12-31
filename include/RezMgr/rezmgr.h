@@ -7,8 +7,8 @@
 
 // Includes...
 
-#include <Rez/rezfile.h>
-#include <Rez/reztypes.h>
+#include <RezMgr/rezfile.h>
+#include <RezMgr/reztypes.h>
 
 #include <stdio.h>
 
@@ -17,7 +17,7 @@ class CRezItm;
 class CRezTyp;
 class CRezDir;
 class CRezMgr;
-#include <Rez/rezhash.h>
+#include <RezMgr/rezhash.h>
 
 // CRezItm
 

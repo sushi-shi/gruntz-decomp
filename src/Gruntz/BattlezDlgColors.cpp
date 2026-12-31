@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <Bute/ButeMgr.h>
+#include <ButeMgr/ButeMgr.h>
 #include <Enums.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/ColorTintRef.h>
@@ -14,8 +14,8 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <MsgParam.h>
-#include <Rez/rezmgr.h>
-#include <Utils/RegMgr.h>
+#include <RegMgr/RegMgr.h>
+#include <RezMgr/rezmgr.h>
 
 #include <stdio.h>
 #include <string.h>

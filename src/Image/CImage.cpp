@@ -11,6 +11,7 @@
 #include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDSurface.h>
 #include <Enums.h>
+#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/ResolveNode.h>
 #include <Gruntz/State.h>
@@ -18,9 +19,8 @@
 #include <Image/ImageClipMacros.h>
 #include <Pix16.h>
 #include <RectMacros.h>
-#include <Rez/FrameClock.h>
-#include <Rez/rezmgr.h>
-#include <Rez/RezTypeTag.h>
+#include <RezMgr/rezmgr.h>
+#include <RezMgr/RezTypeTag.h>
 #include <Wap32/CoordUnset.h>
 #include <Wwd/WwdFile.h>
 

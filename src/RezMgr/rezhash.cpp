@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <Rez/rezmgr.h>
+#include <RezMgr/rezmgr.h>
 
 #include <assert.h>
 #include <stdio.h>

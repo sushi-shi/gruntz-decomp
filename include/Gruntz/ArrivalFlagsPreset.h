@@ -1,7 +1,7 @@
 #ifndef GRUNTZ_GRUNTZ_ARRIVALFLAGSPRESET_H
 #define GRUNTZ_GRUNTZ_ARRIVALFLAGSPRESET_H
 
-#include <Bute/ButeMgr.h>
+#include <ButeMgr/ButeMgr.h>
 #include <Enums.h>
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/GameModeId.h>

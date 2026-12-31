@@ -1,7 +1,7 @@
 #ifndef RezTypes_H
 #define RezTypes_H
 
-#include <Rez/RezTypeTag.h>
+#include <RezMgr/RezTypeTag.h>
 
 // Types specific to the resource manager
 

@@ -20,8 +20,8 @@ storage; cleanup then deallocates the erased body and the node.
 The traversal callback reaches
 [zPTree::_trav](../../../src/ZTools/ptree/pttrav.cpp), which calls
 `f(p->symbol, p->body, supplementary)` through the converted type.
-[ButeMgr.h](../../../include/Bute/ButeMgr.h) instantiates item and nested tag
-tables; [ButeMgr.cpp](../../../src/Bute/ButeMgr.cpp) traverses them through
+[ButeMgr.h](../../../include/ButeMgr/ButeMgr.h) instantiates item and nested tag
+tables; [ButeMgr.cpp](../../../src/ButeMgr/ButeMgr.cpp) traverses them through
 `AuxTabItemsSave` and `NewTabsSave`.
 
 ## Language and ABI assessment

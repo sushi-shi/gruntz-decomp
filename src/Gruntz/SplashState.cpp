@@ -26,7 +26,7 @@
 #include <Gruntz/SplashStateInline.h>
 #include <Gruntz/State.h>
 #include <Gruntz/View.h>
-#include <Rez/rezmgr.h>
+#include <RezMgr/rezmgr.h>
 #include <Wap32/GameApp.h>
 
 #include <ddraw.h>

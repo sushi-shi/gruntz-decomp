@@ -1,7 +1,7 @@
 #ifndef IMAGE_FILEIMAGEPARSE_H
 #define IMAGE_FILEIMAGEPARSE_H
 
-#include <Rez/rezmgr.h>
+#include <RezMgr/rezmgr.h>
 
 #define BEGIN_FILE_IMAGE_PARSE(source, format, bytes)                                              \
     FileImageFormat format;                                                                        \

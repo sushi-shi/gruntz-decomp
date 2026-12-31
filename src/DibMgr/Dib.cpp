@@ -2,9 +2,9 @@
 
 #include <rva.h>
 
-#include <Image/Dib.h>
+#include <DibMgr/Dib.h>
 
-#include <Image/DibMgr.h>
+#include <DibMgr/DibMgr.h>
 
 #define RGB_TO_16(x) (WORD)(((x.peRed >> 3) << 10) | ((x.peGreen >> 3) << 5) | (x.peBlue >> 3))
 
