@@ -86,6 +86,7 @@ rva	size	name	unit	note
 0x1ee484	0xb8	??_7CDocument@@6B@		MFC/CRT (statically linked; not reconstructed)
 0x1ee54c	0x5c	??_7CMirrorFile@@6B@		MFC/CRT (statically linked; not reconstructed)
 0x1ee5ac	0x4	??_7type_info@@6B@	library_data	MFC/CRT (statically linked; not reconstructed)
+0x1ee8ec	0x2	??_C@_01PJCK@?4?$AA@	library_data	CRT read-only "." string (lc_lctostr, init_numeric); the pick-any "." literals of MidiSequence::LoadFile, CRezMgr::ReadEmulationDirectory and CDDrawDeviceManager::LoadNumberedSurfaces fold onto it
 0x1ef458	0x10	_IID_IDirectInputDevice2A	library_data	dxguid.lib GUID named directly by game code
 0x1ef538	0x10	_GUID_SysMouse	library_data	dxguid.lib GUID named directly by game code
 0x1ef548	0x10	_GUID_SysKeyboard	library_data	dxguid.lib GUID named directly by game code

@@ -10,7 +10,7 @@
 #include <stddef.h>
 
 class SoundSample;
-struct CRezItm;
+class CRezItm;
 struct RiffWaveHeader;
 
 struct SoundCue : public CWapObj {

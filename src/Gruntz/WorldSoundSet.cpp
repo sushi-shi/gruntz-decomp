@@ -19,7 +19,7 @@
 #include <Gruntz/UserLogic.h>
 #include <Lith/BDefs.h>
 #include <Rez/FrameCountdown.h>
-#include <Rez/RezMgr.h>
+#include <Rez/rezmgr.h>
 #include <Utils/MapTyped.h>
 #include <Wap32/CoordUnset.h>
 #include <Wwd/WwdGameObjectFamily.h>

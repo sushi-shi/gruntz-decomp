@@ -1,15 +1,15 @@
 #ifndef LITH_TYPEDLIST_H
 #define LITH_TYPEDLIST_H
 
-#include <Lith/BaseList.h>
+#include <Lith/baselist.h>
 
-template<class T> class CLTList : public CLTBaseList {
+template<class T> class CLTList : public CBaseList {
 public:
     T* GetFirst() {
-        return static_cast<T*>(CLTBaseList::GetFirst());
+        return static_cast<T*>(CBaseList::GetFirst());
     }
     T* GetLast() {
-        return static_cast<T*>(CLTBaseList::GetLast());
+        return static_cast<T*>(CBaseList::GetLast());
     }
 };
 

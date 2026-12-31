@@ -36,10 +36,7 @@
 #include <Io/FileMem.h>
 #include <Io/MoviePlayer.h>
 #include <Rez/FrameCountdown.h>
-#include <Rez/RezArchive.h>
-#include <Rez/RezArchiveDir.h>
-#include <Rez/RezArchiveEntry.h>
-#include <Rez/RezMgr.h>
+#include <Rez/rezmgr.h>
 #include <Rez/RezSync.h>
 #include <Rez/RezTypeTag.h>
 #include <Wap32/EngStr.h>

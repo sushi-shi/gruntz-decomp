@@ -14,9 +14,7 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <MsgParam.h>
-#include <Rez/RezArchive.h>
-#include <Rez/RezArchiveDir.h>
-#include <Rez/RezArchiveEntry.h>
+#include <Rez/rezmgr.h>
 #include <Utils/RegMgr.h>
 
 #include <stdio.h>

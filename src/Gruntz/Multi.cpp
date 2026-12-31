@@ -65,7 +65,7 @@
 #include <NetMgr/NetProviderNode.h>
 #include <NetMgr/NetSlotState.h>
 #include <Rez/FrameClock.h>
-#include <Rez/RezArchive.h>
+#include <Rez/rezmgr.h>
 #include <Rez/RezSync.h>
 #include <SafeDelete.h>
 #include <Utils/DebugTiming.h>

@@ -9,7 +9,7 @@
 
 #include <stddef.h>
 
-struct CRezItm;
+class CRezItm;
 
 class CDDrawDeviceManager;
 

@@ -7,7 +7,7 @@
 #include <Bute/AVector.h>
 #include <Crypto/CryptMgr.h>
 #include <Enums.h>
-#include <Rez/RezArchiveEntry.h>
+#include <Rez/rezmgr.h>
 #include <ZTools/Error.h>
 #include <ZTools/PTree.h>
 

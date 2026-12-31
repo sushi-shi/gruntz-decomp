@@ -23,8 +23,7 @@
 #include <Gruntz/Sprite.h>
 #include <Image/CImage.h>
 #include <RectMacros.h>
-#include <Rez/RezArchive.h>
-#include <Rez/RezArchiveEntry.h>
+#include <Rez/rezmgr.h>
 #include <Rez/RezTypeTag.h>
 
 #include <ddraw.h>

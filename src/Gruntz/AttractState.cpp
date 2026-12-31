@@ -26,7 +26,7 @@
 #include <Gruntz/String.h>
 #include <Rez/FrameClock.h>
 #include <Rez/FrameCountdown.h>
-#include <Rez/RezArchive.h>
+#include <Rez/rezmgr.h>
 #include <Rez/RezSync.h>
 #include <Utils/MapTyped.h>
 

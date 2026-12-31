@@ -53,7 +53,7 @@ static const i32 s_tileInvisible = -1;
 #include <Gruntz/ImageSets.h>
 #include <Wap32/CoordUnset.h>
 
-struct CRezItm;
+class CRezItm;
 
 struct CGameObject;
 class CDDrawChildGroup;

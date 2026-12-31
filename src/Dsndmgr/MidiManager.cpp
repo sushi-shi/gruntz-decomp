@@ -4,7 +4,6 @@
 
 #include <Dsndmgr/MidiManager.h>
 
-#include <Dsndmgr/SoundBankLoad.h>
 #include <Dsndmgr/VolumeScale.h>
 #include <Enums.h>
 #include <SafeDelete.h>
@@ -12,9 +11,6 @@
 #include <mss.h>
 #include <stdio.h>
 #include <string.h>
-
-DATA(0x001ee8ec)
-const char g_singleDot[] = ".";
 
 DATA(0x00253c5c)
 HMDIDRIVER g_ailMidiDriver = NULL;
@@ -282,7 +278,7 @@ MidiSequence::~MidiSequence() {
 
 RVA(0x00138aa0, 0x175)
 i32 MidiSequence::LoadFile(const char* path, const char* name) {
-    if (strstr(path, g_singleDot) == NULL) {
+    if (strstr(path, ".") == NULL) {
         return LoadResource(path, name);
     }
     CFile file;

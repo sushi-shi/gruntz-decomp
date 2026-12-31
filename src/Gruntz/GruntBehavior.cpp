@@ -97,7 +97,7 @@
 #include <Pix16.h>
 #include <RectMacros.h>
 #include <Rez/FrameClock.h>
-#include <Rez/RezArchiveDir.h>
+#include <Rez/rezmgr.h>
 #include <Rez/RezTypeTag.h>
 #include <Utils/MapTyped.h>
 #include <Utils/MillisPer.h>

@@ -31,11 +31,12 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/String.h>
 #include <Gruntz/UserLogic.h>
+#include <Image/FileImageParse.h>
 #include <Image/ImageSet.h>
 #include <Io/FileMem.h>
 #include <Pix16.h>
 #include <RectMacros.h>
-#include <Rez/RezArchiveEntry.h>
+#include <Rez/rezmgr.h>
 #include <Rez/RezTypeTag.h>
 #include <Utils/MapTyped.h>
 #include <Wwd/WwdObjMgrInline.h>

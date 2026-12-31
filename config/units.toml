@@ -426,13 +426,13 @@ unit = "savegamedialogs"
 source = "src/Gruntz/SaveGameDialogs.cpp"
 flags = "cpp-rtti"
 [[unit]]
-unit = "rezmgr"
-source = "src/Gruntz/RezMgr.cpp"
+unit = "gruntzmgrtick"
+source = "src/Gruntz/GruntzMgrTick.cpp"
 flags = "cpp"
 
 [[unit]]
 unit = "rezfile"
-source = "src/Rez/RezFile.cpp"
+source = "src/Rez/rezfile.cpp"
 flags = "cpp"
 
 [[unit]]
@@ -501,13 +501,13 @@ source = "src/Bute/ButeMgr.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "rezarchive"
-source = "src/Rez/RezArchive.cpp"
+unit = "rezmgr"
+source = "src/Rez/rezmgr.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "hash"
-source = "src/Rez/RezHash.cpp"
+unit = "rezhash"
+source = "src/Rez/rezhash.cpp"
 flags = "cpp"
 
 
@@ -888,8 +888,8 @@ source = "src/Dsndmgr/SoundBuffer.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "soundvoicelist"
-source = "src/Lith/BaseList.cpp"
+unit = "baselist"
+source = "src/Lith/baselist.cpp"
 flags = "cpp"
 
 [[unit]]
@@ -1071,13 +1071,13 @@ source = "src/Gruntz/StatusBarSpriteActs.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
-unit = "rezlist"
-source = "src/Lith/VirtList.cpp"
+unit = "virtlist"
+source = "src/Lith/virtlist.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "rezcoll"
-source = "src/Lith/BaseHash.cpp"
+unit = "basehash"
+source = "src/Lith/basehash.cpp"
 flags = "cpp"
 
 [[unit]]
@@ -1323,8 +1323,8 @@ source = "src/Gruntz/DestructButton.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
-unit = "debugprintf"
-source = "src/Rez/DebugPrintf.cpp"
+unit = "dprintf"
+source = "src/Lith/dprintf.cpp"
 flags = "cpp"
 
 [[unit]]

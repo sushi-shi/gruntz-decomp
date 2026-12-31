@@ -44,7 +44,7 @@ public:
     }
 
     i32 ResolvePageImage(char* name, DDrawPageKind pageIndex);
-    i32 LoadPageImage(struct CRezItm* src, DDrawPageKind pageIndex);
+    i32 LoadPageImage(class CRezItm* src, DDrawPageKind pageIndex);
     void BltDirtyChildrenEx();
     void FlipAndNotify();
     i32 RestoreLostSurfaces();

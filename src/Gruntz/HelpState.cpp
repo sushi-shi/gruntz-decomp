@@ -21,8 +21,7 @@
 #include <Gruntz/InputDeviceGroup.h>
 #include <Gruntz/SoundCueRegistryInline.h>
 #include <Gruntz/SplashState.h>
-#include <Rez/RezArchive.h>
-#include <Rez/RezArchiveDir.h>
+#include <Rez/rezmgr.h>
 
 #include <ddraw.h>
 

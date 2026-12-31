@@ -40,8 +40,8 @@ public:
     void ClearVoiceIndicatorSlots();
     i32 ResolveGruntVoiceGroup(CGrunt* grunt, i32 cueId);
 
-    struct CRezItm* SelectVoiceVariant(i32 voiceGroup, i32 variantIndex);
-    struct CRezItm* SelectVoiceVariant(i32 voiceGroup);
+    class CRezItm* SelectVoiceVariant(i32 voiceGroup, i32 variantIndex);
+    class CRezItm* SelectVoiceVariant(i32 voiceGroup);
     BOOL BuildVoiceGroups();
 
     CResourceNameList* GetVoiceGroup(i32 index) const {

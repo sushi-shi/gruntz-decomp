@@ -14,7 +14,7 @@
 #include <NetMgr/NetPacketLayout.h>
 #include <NetMgr/NetProviderNode.h>
 #include <NetMgr/NetSlotState.h>
-#include <Rez/RezMgr.h>
+#include <Rez/rezmgr.h>
 #include <Utils/RegMgr.h>
 #include <Wap32/Object.h>
 

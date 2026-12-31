@@ -13,7 +13,7 @@
 
 class CDDSurface;
 class CGameWorld;
-struct CRezItm;
+class CRezItm;
 
 GZ_ENUM_FLAGS_BEGIN(RenderBufferFlags, i32)
     RENDER_BUFFER_SYSTEM_MEMORY = 0x10000,

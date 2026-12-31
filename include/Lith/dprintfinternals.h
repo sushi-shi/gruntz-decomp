@@ -1,8 +1,7 @@
-#ifndef GRUNTZ_REZ_DEBUGPRINTFINTERNALS_H
-#define GRUNTZ_REZ_DEBUGPRINTFINTERNALS_H
+#ifndef __DPRINTFINTERNALS_H
+#define __DPRINTFINTERNALS_H
 
 #include <Enums.h>
-#include <Ints.h>
 
 GZ_ENUM_BEGIN(dprintfOutputType)
     DPRINTF_UNKNOWN = 0,
@@ -18,33 +17,28 @@ GZ_ENUM_BEGIN(dprintfOutputType)
     DPRINTF_PRN = 10
 GZ_ENUM_END(dprintfOutputType)
 
-GZ_ENUM_CONST_BEGIN(dprintfConstants)
-    BUFSIZE = 256,
-    CPL = 80,
-    LPP = 25,
-    ATTR = 0x700,
-    MAX_EXCLUDE_REGIONS = 16
-GZ_ENUM_CONST_END(dprintfConstants)
-
 class dprintfinittype {
 public:
     dprintfinittype();
     ~dprintfinittype();
 };
 
+#define MaxExcludeRegions 16
+
 class dprintfFromTo {
 public:
-    u32 m_from;
-    u32 m_to;
+    unsigned int From;
+    unsigned int To;
 };
 
 class dprintfExcludeRegions {
 public:
-    u32 m_numRegions;
-    dprintfFromTo m_ary[MAX_EXCLUDE_REGIONS];
-    BOOLEAN In(u32 Num);
-    void Add(u32 From, u32 To);
+    unsigned int NumRegions;
+    dprintfFromTo Ary[MaxExcludeRegions];
+    BOOLEAN In(unsigned int Num);
+    void Add(unsigned int From, unsigned int To);
+    // scans a string and adds excludes for all x=from-to or x=num
     void Scan(char* Str);
 };
 
-#endif // GRUNTZ_REZ_DEBUGPRINTFINTERNALS_H
+#endif

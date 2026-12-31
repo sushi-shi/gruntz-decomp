@@ -15,7 +15,7 @@
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/State.h>
 #include <Image/CImage.h>
-#include <Rez/RezArchive.h>
+#include <Rez/rezmgr.h>
 
 #include <stdio.h>
 

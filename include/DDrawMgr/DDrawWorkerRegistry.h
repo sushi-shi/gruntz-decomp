@@ -48,9 +48,9 @@ public:
     );
 
     virtual CImage*
-    InsertFrameForImageSet(struct CRezItm* rec, CImageSet* worker, i32 index, i32 mode);
+    InsertFrameForImageSet(class CRezItm* rec, CImageSet* worker, i32 index, i32 mode);
 
-    virtual CImage* InsertFrameByKey(struct CRezItm* rec, const char* key, i32 index, i32 mode);
+    virtual CImage* InsertFrameByKey(class CRezItm* rec, const char* key, i32 index, i32 mode);
 
     virtual CImage* LoadFrameForImageSet(char* path, CImageSet* worker, i32 index, i32 keyed);
     virtual CImage* LoadFrameByKey(char* path, const char* key, i32 index, i32 keyed);

@@ -6,7 +6,7 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Rez/FrameClock.h>
 #include <Rez/FrameCountdown.h>
-#include <Rez/RezMgr.h>
+#include <Rez/rezmgr.h>
 #include <Rez/RezSync.h>
 #include <Wap32/GameApp.h>
 

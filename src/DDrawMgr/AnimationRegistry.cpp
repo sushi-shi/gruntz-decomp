@@ -6,8 +6,7 @@
 #include <Gruntz/AniElement.h>
 #include <Gruntz/AnimationRegistry.h>
 #include <Gruntz/SoundCueRegistry.h>
-#include <Rez/RezArchiveDir.h>
-#include <Rez/RezArchiveEntry.h>
+#include <Rez/rezmgr.h>
 #include <Rez/RezTypeTag.h>
 #include <Utils/MapTyped.h>
 

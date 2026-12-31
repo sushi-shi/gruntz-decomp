@@ -11,7 +11,7 @@
 #include <DDrawMgr/ShadeTableCache.h>
 #include <Enums.h>
 #include <Gruntz/ColorTint.h>
-#include <Rez/RezArchive.h>
+#include <Rez/rezmgr.h>
 #include <Utils/MapTyped.h>
 
 #include <stdio.h>

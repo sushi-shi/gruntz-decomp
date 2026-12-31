@@ -74,8 +74,7 @@
 #include <Ints.h>
 #include <RectMacros.h>
 #include <Rez/FrameClock.h>
-#include <Rez/RezArchive.h>
-#include <Rez/RezArchiveDir.h>
+#include <Rez/rezmgr.h>
 #include <Rez/RezSync.h>
 #include <Utils/MapTyped.h>
 #include <Utils/MillisPer.h>

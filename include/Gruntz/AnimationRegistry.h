@@ -8,7 +8,7 @@
 
 class CAnimationSequence;
 class CRezDir;
-struct CRezItm;
+class CRezItm;
 
 class AnimationRegistry : public CWapObj {
 public:

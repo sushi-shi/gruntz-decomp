@@ -74,8 +74,7 @@
 #include <Io/FileMem.h>
 #include <MakeRect.h>
 #include <RectMacros.h>
-#include <Rez/RezList.h>
-#include <Rez/RezMgr.h>
+#include <Rez/rezmgr.h>
 #include <SafeDelete.h>
 #include <Utils/MapTyped.h>
 #include <Utils/RegMgr.h>

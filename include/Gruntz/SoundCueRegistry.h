@@ -11,7 +11,7 @@
 
 struct SoundStream;
 class CRezDir;
-struct CRezItm;
+class CRezItm;
 
 class SoundCueRegistry : public CWapObj {
 public:

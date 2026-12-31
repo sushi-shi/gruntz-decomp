@@ -36,7 +36,7 @@
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <Rez/FrameCountdown.h>
-#include <Rez/RezArchiveDir.h>
+#include <Rez/rezmgr.h>
 #include <Rez/RezTypeTag.h>
 #include <Wwd/LogicRecordEvent.h>
 

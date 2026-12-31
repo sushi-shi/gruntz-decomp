@@ -14,7 +14,7 @@
 #include <Ints.h>
 #include <Pix16.h>
 #include <RectMacros.h>
-#include <Rez/RezMgr.h>
+#include <Rez/rezmgr.h>
 
 #include <ddraw.h>
 #include <string.h>

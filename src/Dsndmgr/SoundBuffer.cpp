@@ -9,9 +9,9 @@
 #include <Dsndmgr/SoundVolumeRamp.h>
 #include <Dsndmgr/VolumeScale.h>
 #include <Enums.h>
-#include <Lith/BaseList.h>
+#include <Lith/baselist.h>
 #include <Pix16.h>
-#include <Rez/RezMgr.h>
+#include <Rez/rezmgr.h>
 #include <SafeDelete.h>
 #include <Utils/MillisPer.h>
 #include <Wap32/Wap32.h>

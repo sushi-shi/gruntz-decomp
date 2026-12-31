@@ -18,7 +18,7 @@
 #include <Gruntz/PickupType.h>
 #include <Gruntz/SpawnList.h>
 #include <Gruntz/SpawnListInline.h>
-#include <Rez/RezArchive.h>
+#include <Rez/rezmgr.h>
 #include <Rez/RezTypeTag.h>
 
 #include <dsound.h>

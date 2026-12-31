@@ -6,7 +6,7 @@
 #include <DDrawMgr/DDrawPaletteResource.h>
 #include <Gruntz/MapStringToOb.h>
 #include <Ints.h>
-#include <Rez/RezArchiveEntry.h>
+#include <Rez/rezmgr.h>
 #include <Wap32/WapObj.h>
 
 #include <stddef.h>

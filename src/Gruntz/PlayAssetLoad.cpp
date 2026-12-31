@@ -89,9 +89,7 @@
 #include <Io/FileMem.h>
 #include <Pix16.h>
 #include <Rez/FrameClock.h>
-#include <Rez/RezArchive.h>
-#include <Rez/RezArchiveDir.h>
-#include <Rez/RezArchiveEntry.h>
+#include <Rez/rezmgr.h>
 #include <Rez/RezTypeTag.h>
 #include <Utils/MapTyped.h>
 #include <Wap32/CoordUnset.h>

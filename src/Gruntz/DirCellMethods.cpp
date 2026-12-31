@@ -22,7 +22,7 @@
 #include <Gruntz/UserLogic.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
-#include <Rez/RezArchiveDir.h>
+#include <Rez/rezmgr.h>
 #include <Rez/RezTypeTag.h>
 
 #include <fstream.h>

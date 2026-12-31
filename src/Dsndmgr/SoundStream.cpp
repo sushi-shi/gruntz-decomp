@@ -6,7 +6,7 @@
 
 #include <Dsndmgr/StreamFeeder.h>
 #include <Dsndmgr/StreamVoice.h>
-#include <Rez/RezMgr.h>
+#include <Rez/rezmgr.h>
 #include <Utils/MillisPer.h>
 
 #include <dsound.h>

@@ -4,7 +4,7 @@
 #include <rva.h>
 
 #include <Dsndmgr/RiffWave.h>
-#include <Rez/RezArchiveEntry.h>
+#include <Rez/rezmgr.h>
 
 class SoundDevice;
 

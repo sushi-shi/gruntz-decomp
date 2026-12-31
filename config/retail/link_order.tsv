@@ -76,7 +76,7 @@
 56	brickz	0x00081e10	0x00085436	cmdline	Gruntz	4	thunk(4)	pool-region;interleaves:gruntzmapmgr+gruntzmgr
 57	gruntzmapmgr	0x00082430	0x00085db7	cmdline	Gruntz	3	thunk(3)	pool-region;interleaves:brickz+gruntzmgr
 58	gruntzmgrcmd	0x000862f0	0x0008a659	cmdline	Gruntz	1	thunk(1)	pool-region
-59	rezmgr	0x0008b740	0x0008b86d	cmdline	Gruntz	1	thunk(1)	pool-region
+59	gruntzmgrtick	0x0008b740	0x0008b86d	cmdline	Gruntz	1	thunk(1)	pool-region
 60	gruntzmgr	0x000901d0	0x00093ce7	cmdline	Gruntz	62	thunk(62),xcu:660
 61	levelrezpath	0x00093d40	0x000941b3	cmdline	Gruntz	1	thunk(1)
 62	gruntzwnd	0x00094640	0x00094d65	cmdline	Gruntz	27	thunk(27),xcu:685
@@ -176,11 +176,11 @@
 156	directsoundmgr	0x001350b0	0x00137323	lib	Dsndmgr	69	position
 157	soundstream	0x00137340	0x0013848b	lib	Dsndmgr	33	position
 158	gruntzsoundz	0x00138490	0x0013907c	lib	Dsndmgr	34	position
-159	soundvoicelist	0x001390e0	0x00139210	lib	Dsndmgr	5	position
+159	baselist	0x001390e0	0x00139210	lib	Lith	5	position
 160	registryhelper	0x00139210	0x00139682	lib	Utils	11	position
-161	rezarchive	0x001396f0	0x0013c22a	lib	Rez	66	position
-162	hash	0x0013c230	0x0013c4c1	lib	Bute	10	position
-163	rezfile	0x0013c4d0	0x0013cef1	lib	Rez	31	position
+161	rezmgr	0x001396f0	0x0013c22a	lib	Rez	66	position
+162	rezhash	0x0013c230	0x0013c4ba	lib	Rez	9	position
+163	rezfile	0x0013c4c0	0x0013cef1	lib	Rez	32	position
 164	gamewnd	0x0013cf00	0x0013d585	lib	Wap32	17	position
 165	gameapp	0x0013d590	0x0013dfdf	lib	Wap32	23	position
 166	debugtiming	0x0013dfe0	0x0013e042	lib	Utils	2	position
@@ -259,9 +259,9 @@
 239	scattersamples	0x00182940	0x00182aae	lib	Gruntz	2	position
 240	menutree	0x00182ab0	0x00183246	lib	Gruntz	28	position
 241	menupage	0x001832d0	0x001848aa	lib	Gruntz	31	position
-242	rezcoll	0x001848b0	0x00184b5d	lib	Rez	12	position
-243	debugprintf	0x00184ba0	0x001851d3	lib	Rez	14	position,xcu:1493
-244	rezlist	0x001851e0	0x00185315	lib	Rez	5	position
+242	basehash	0x001848b0	0x00184b5d	lib	Lith	12	position
+243	dprintf	0x00184ba0	0x001851d3	lib	Lith	14	position,xcu:1493
+244	virtlist	0x001851e0	0x00185315	lib	Lith	5	position
 245	uncompr	0x00185320	0x00185320	lib	vendor	1	position	extent-fallback
 246	wapcompress	0x001853b0	0x00185456	lib	Wap32	1	position
 247	menuitem	0x00185460	0x00185a0e	lib	Gruntz	20	position

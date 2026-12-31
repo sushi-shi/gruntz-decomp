@@ -107,9 +107,7 @@
 #include <Pix16.h>
 #include <RectMacros.h>
 #include <Rez/FrameClock.h>
-#include <Rez/RezArchive.h>
-#include <Rez/RezArchiveEntry.h>
-#include <Rez/RezMgr.h>
+#include <Rez/rezmgr.h>
 #include <Rez/RezSync.h>
 #include <Rez/RezTypeTag.h>
 #include <SafeDelete.h>

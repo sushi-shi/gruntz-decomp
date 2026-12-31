@@ -8,7 +8,7 @@
 #include <Utils/MapTyped.h>
 #include <Wap32/Object.h>
 
-struct CRezItm;
+class CRezItm;
 
 struct CAniSource {
     // @identity-TODO: Build starts with m_flags and reaches frame data through

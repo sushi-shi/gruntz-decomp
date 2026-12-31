@@ -115,9 +115,7 @@
 #include <Pix16.h>
 #include <RectMacros.h>
 #include <Rez/FrameClock.h>
-#include <Rez/RezArchive.h>
-#include <Rez/RezArchiveDir.h>
-#include <Rez/RezArchiveEntry.h>
+#include <Rez/rezmgr.h>
 #include <Rez/RezTypeTag.h>
 #include <SafeDelete.h>
 #include <Utils/MapTyped.h>

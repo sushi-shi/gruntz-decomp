@@ -4,8 +4,8 @@
 # when reading the measured link_order.tsv arrivals. No archive names
 # survive. Check the generated .pulls.tsv before revising a boundary.
 directinputmgr2	inputdevice
-directsoundmgr	gruntzsoundz	soundstream	soundvoicelist
-hash	registryhelper	rezarchive	rezfile
+baselist	directsoundmgr	gruntzsoundz	soundstream
+registryhelper	rezfile	rezhash	rezmgr
 debugtiming	gameapp	gamewnd
 ddpalette	ddsurface	directdrawmgr	fileimage	imagepolyclip
 ddrawptrcollections
@@ -22,5 +22,5 @@ __cipp	__ip	blowfish	buteglobals	cryptmgr	deferr	ehctdt	ehhandle	ehling	ehset	eh
 butemgr	dib	dibmgr	dibpal
 font	netmgr	netmgrerror
 ddpagemgr	fader	faderflat	faderlight	fadermesh	fadermgr	faderradial	fadershape	fadersine	feccrypt	scattersamples
-adler32	debugprintf	deflate	infblock	infcodes	inffast	inflate	inftrees	infutil	menuitem	menupage	menutree	rezcoll	rezlist	trees	uncompr	wapcompress	zutil
+adler32	basehash	deflate	dprintf	infblock	infcodes	inffast	inflate	inftrees	infutil	menuitem	menupage	menutree	trees	uncompr	virtlist	wapcompress	zutil
 bitarray	bitarraystream	ptins	pttrav	wwdgrid

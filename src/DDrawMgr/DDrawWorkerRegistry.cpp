@@ -11,7 +11,7 @@
 #include <Gruntz/String.h>
 #include <Image/CImage.h>
 #include <Image/ImageSet.h>
-#include <Rez/RezArchiveDir.h>
+#include <Rez/rezmgr.h>
 #include <Wap32/WapObj.h>
 
 #include <ddraw.h>

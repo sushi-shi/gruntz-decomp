@@ -45,8 +45,7 @@
 #include <Io/FileMem.h>
 #include <RectMacros.h>
 #include <Rez/FrameClock.h>
-#include <Rez/RezArchive.h>
-#include <Rez/RezArchiveDir.h>
+#include <Rez/rezmgr.h>
 #include <Rez/RezSync.h>
 #include <Rez/RezTypeTag.h>
 #include <Utils/MapTyped.h>

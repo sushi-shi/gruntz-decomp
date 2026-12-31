@@ -29,7 +29,7 @@
 #include <Gruntz/String.h>
 #include <Io/FileMem.h>
 #include <RectMacros.h>
-#include <Rez/RezArchive.h>
+#include <Rez/rezmgr.h>
 #include <Rez/RezTypeTag.h>
 #include <Wap32/EngStr.h>
 

@@ -6,7 +6,7 @@
 #include <Dsndmgr/SoundDevice.h>
 #include <Dsndmgr/StreamVoice.h>
 #include <Lith/TypedList.h>
-#include <Rez/RezArchiveEntry.h>
+#include <Rez/rezmgr.h>
 
 class SoundStream;
 

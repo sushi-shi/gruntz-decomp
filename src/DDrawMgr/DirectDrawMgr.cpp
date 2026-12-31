@@ -11,7 +11,6 @@
 #include <DDrawMgr/DirPal.h>
 #include <DDrawMgr/PaletteSize.h>
 #include <DDrawMgr/PixelShift.h>
-#include <Dsndmgr/SoundBankLoad.h>
 #include <Gruntz/FileStream.h>
 #include <Image/Image.h>
 #include <SafeDelete.h>
@@ -565,7 +564,7 @@ i32 CDDrawDeviceManager::LoadNumberedSurfaces(
         sprintf(buf, "%s%i", baseName, i);
         if (suffix != NULL) {
             if (suffix[0] != '.') {
-                strcat(buf, g_singleDot);
+                strcat(buf, ".");
             }
             strcat(buf, suffix);
         }

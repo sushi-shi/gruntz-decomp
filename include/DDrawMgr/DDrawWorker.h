@@ -15,7 +15,7 @@ struct PidHeader;
 class CImage;
 
 class CRezDir;
-struct CRezItm;
+class CRezItm;
 class CGameWorld;
 
 // @identity-TODO: original class spelling is unavailable; runtime class is inherited.
@@ -40,7 +40,7 @@ public:
     CreateDescriptorFrame(PidHeader* desc, FileImageFormat mode, i32 index, u32 size);
     virtual CImage* LoadFrame(char* path, i32 index, i32 keyed);
 
-    virtual CImage* InsertFrame(struct CRezItm* rec, i32 n, i32 flag);
+    virtual CImage* InsertFrame(class CRezItm* rec, i32 n, i32 flag);
     virtual i32 ReloadFramesFromArchive(CRezDir* tab);
 
     virtual i32 ReloadFrame(CRezItm* rec, i32 n, i32 flag);
