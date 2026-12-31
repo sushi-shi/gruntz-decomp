@@ -59,3 +59,7 @@
 # `git add -A` and lived in the tree for several commits.
 /scratch_*
 /*.tmp
+
+# A worktree may link its build directory to another checkout: the link is
+# never tracked either (`/build/` above matches only a directory).
+/build

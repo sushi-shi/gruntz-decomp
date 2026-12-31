@@ -24,7 +24,9 @@ owns = "The reconstruction that matches retail GRUNTZ.EXE: labelled source, evid
 
 [role.source]
 branch = "source"
-remote_branch = "source"
+# No `remote_branch` yet, so nothing can push this role. The owner decided
+# (2026-12-31) that the first export starts a fresh orphan history instead
+# of building on the hand-made snapshot at origin/source.
 upstream = "decomp"
 edge = "export"
 owns = "The generated C++ project without labels or matching tools. Never edited by hand."
