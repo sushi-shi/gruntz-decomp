@@ -133,6 +133,7 @@ VERIFY_BASELINES = [
     "config/cleanliness/tu-order-baseline.tsv",
     "config/cleanliness/data-tu-order-baseline.tsv",
     "config/cleanliness/kept-comdat-exiles.tsv",
+    "config/cleanliness/include-order-pinned.tsv",
 ]
 FINGERPRINTS = "build/gen/func_fingerprints.tsv"
 VERIFY_STAMP = "build/objdiff/.verify.stamp"

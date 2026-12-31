@@ -788,6 +788,31 @@ class IncludeOrderControls(unittest.TestCase):
                                 p.read_text().splitlines())   # out of order
             io.assert_conserved(p, p.read_text().splitlines(), want, dropped)
 
+    def test_a_pinned_file_keeps_its_project_header_order(self):
+        from gruntz.verify import include_order as io
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "Probe.cpp"
+            p.write_text("#include <string.h>\n#include <StdAfx.h>\n"
+                         "#include <Ints.h>\n#include <Enums.h>\n\nint x;\n")
+            head, entries, tail = io.parse(p)
+            sorted_text = io.render(head, entries, tail, None)
+            pinned_text = io.render(head, entries, tail, None, True)
+            self.assertLess(sorted_text.index("#include <Enums.h>"),
+                            sorted_text.index("#include <Ints.h>"))
+            self.assertLess(pinned_text.index("#include <Ints.h>"),
+                            pinned_text.index("#include <Enums.h>"))
+            # the groups are still put in order around the pinned block
+            self.assertLess(pinned_text.index("#include <StdAfx.h>"),
+                            pinned_text.index("#include <Ints.h>"))
+            self.assertLess(pinned_text.index("#include <Enums.h>"),
+                            pinned_text.index("#include <string.h>"))
+            ledger = Path(td) / "pinned.tsv"
+            ledger.write_text("# comment\nsrc/A/B.cpp\tevidence\n\n")
+            self.assertEqual(io.pinned_orders(ledger), {"src/A/B.cpp"})
+            self.assertEqual(io.pinned_orders(Path(td) / "absent"), set())
+        for rel in io.pinned_orders():
+            self.assertTrue((io.REPO / rel).is_file(), rel)
+
     def test_a_lost_line_aborts_the_rewrite(self):
         from gruntz.verify import include_order as io
         with tempfile.TemporaryDirectory() as td:

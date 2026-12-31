@@ -1,0 +1,7 @@
+# Files whose project headers keep the written order instead of the alphabetical
+# one (gruntz verify include-order). cl 5.0 emits the inline members, vtables
+# and deleting destructors of a unit in the order the classes are defined, so
+# retail's address order of those COMDATs is the include order of the original
+# file. Duplicates, the prelude and the group order are still checked.
+# path	evidence
+src/Gruntz/SerialObjectFactory.cpp	retail 0x00f2a0-0x0135a0 and the vtables at 0x1e7154-0x1e885c: the inline members of the logic classes GameSerializationCallback creates stand in class-definition order

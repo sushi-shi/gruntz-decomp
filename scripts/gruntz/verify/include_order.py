@@ -8,6 +8,12 @@ the prelude: they rely on the including .cpp, as the LithTech sources do, and
 no file but StdAfx.h includes <afx*.h> or <windows.h> directly. Anything
 unrecognised in the block makes the file MANUAL: reported, never mangled.
 
+cl 5.0 emits a unit's inline members, vtables and deleting destructors in the
+order the classes are defined, so where retail shows that order it is the
+include order of the original file. A file listed in
+config/cleanliness/include-order-pinned.tsv keeps the written order of its
+project headers; every other check still applies to it.
+
     python3 -m gruntz.verify.include_order            # report
     python3 -m gruntz.verify.include_order --gate     # exit 1 on violations
     python3 -m gruntz.verify.include_order --fix-dupes | --fix | --fix-prelude
@@ -19,7 +25,7 @@ import argparse
 import re
 from pathlib import Path
 
-from gruntz.core.paths import REPO
+from gruntz.core.paths import CONFIG, REPO
 
 SRC_DIRS = ("src", "include")
 EXTS = (".h", ".cpp", ".hpp", ".inl", ".c")
@@ -28,6 +34,8 @@ INC_RE = re.compile(r'^\s*#\s*include\s*[<"]([^>"]+)[>"]')
 IFNDEF_RE = re.compile(r"^\s*#\s*ifndef\s+(\w+)\s*$")
 DEFINE_RE = re.compile(r"^\s*#\s*define\s+(\w+)\s*$")
 PP_RE = re.compile(r"^\s*#\s*(\w+)")
+
+PINNED = CONFIG / "cleanliness/include-order-pinned.tsv"
 
 RVA_H = "rva.h"
 
@@ -73,6 +81,18 @@ def classify(header: str, own: str | None) -> int:
 
 def sort_key(group: int, header: str):
     return (header.lower(),)
+
+
+def pinned_orders(path: Path | None = None) -> set[str]:
+    """Repo-relative paths whose project-header order retail proves."""
+    path = PINNED if path is None else path
+    out: set[str] = set()
+    if not path.is_file():
+        return out
+    for line in path.read_text().splitlines():
+        if line.strip() and not line.startswith("#"):
+            out.add(line.split("\t", 1)[0].strip())
+    return out
 
 
 class Manual(Exception):
@@ -148,7 +168,8 @@ def parse(path: Path):
     return head, entries, lines[i:]
 
 
-def render(head, entries, tail, own):
+def render(head, entries, tail, own, pinned=False):
+    """The canonical text. `pinned` keeps the project headers as written."""
     groups: dict[int, list] = {}
     seen: set[str] = set()
     for comments, h in entries:
@@ -172,7 +193,10 @@ def render(head, entries, tail, own):
         if not first:
             out.append("")
         first = False
-        for comments, h in sorted(groups[g], key=lambda e: sort_key(g, e[1])):
+        block = groups[g]
+        if not (pinned and g == G_PROJECT):
+            block = sorted(block, key=lambda e: sort_key(g, e[1]))
+        for comments, h in block:
             out.extend(comments)
             out.append(f"#include <{h}>")
     body = list(tail)
@@ -255,6 +279,7 @@ def audit(fix=False, fix_dupes=False, fix_prelude=False):
     """(dupes, preludes, unordered, manual, changed)."""
     dupes, preludes, unordered, manual = {}, {}, [], {}
     changed = 0
+    pinned = pinned_orders()
     for path in repo_files():
         rel = path.relative_to(REPO).as_posix()
         if path.name == PRELUDE:
@@ -279,7 +304,7 @@ def audit(fix=False, fix_dupes=False, fix_prelude=False):
         work = list(entries)
         if fix_prelude:
             work.extend(([], h) for h in want_add)
-        want = render(head, work, tail, own)
+        want = render(head, work, tail, own, rel in pinned)
         have = path.read_text(encoding="utf-8", errors="replace").splitlines()
         if want != have:
             if not dropped and not found:
