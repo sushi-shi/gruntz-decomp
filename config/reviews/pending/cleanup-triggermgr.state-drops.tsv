@@ -1,0 +1,5 @@
+rva	unit	function	lost_max	cur	cause
+0x078430	triggermgr	?ClearSelection@CTriggerMgr@@QAEXXZ	100.0000	99.3902	a cast of a CGrunt* to itself removed and a local renamed; it already compiled at 99.3902 before the lane; the row base is added to the unit index the other way round
+0x07cf40	triggermgr	?CenterOnGroup@CTriggerMgr@@QAEHH@Z	100.0000	94.7345	b32 result, accessors and renamed locals; it already compiled at 94.7345 before the lane; same operand order in UnitAt
+0x0788d0	triggermgr	?UpdateCameraTracking@CTriggerMgr@@QAEHXZ	100.0000	99.1379	b32 result only; it already compiled at 99.1379 before the lane; same operand order in UnitAt
+0x078a50	triggermgr	?UpdateTargetingCursor@CTriggerMgr@@QAEHJJ@Z	91.2161	86.8616	not compiler state: the reach test gets the world position, as retail passes it; the old source passed viewport coordinates
