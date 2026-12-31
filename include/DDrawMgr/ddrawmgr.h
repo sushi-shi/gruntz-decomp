@@ -17,7 +17,7 @@ struct IDirectDraw2;
 class CDDrawOverlaySurface : public CDDSurface {
 public:
     virtual DDSurfacePoolKind GetPoolKind() OVERRIDE;
-    virtual i32 CreateOverlay(CDirectDrawMgr* manager, i32 width, i32 height, i32 caps);
+    virtual b32 CreateOverlay(CDirectDrawMgr* manager, i32 width, i32 height, i32 caps);
 
     virtual i32
     UpdateOverlay(RECT* srcRect, CDDSurface* dest, RECT* destRect, u32 flags, DDOVERLAYFX* fx);
@@ -25,19 +25,19 @@ public:
 
 class CDDrawPrimarySurface : public CDDSurface {
 public:
-    virtual i32 CreateFromDesc(CDirectDrawMgr*, const DDSURFACEDESC*) OVERRIDE;
+    virtual b32 CreateFromDesc(CDirectDrawMgr*, const DDSURFACEDESC*) OVERRIDE;
     virtual DDSurfacePoolKind GetPoolKind() OVERRIDE;
-    virtual i32
+    virtual b32
     CreatePrimary(CDirectDrawMgr* manager, i32 caps, i32 descFlags, i32 backBufferCount);
-    virtual i32 InstallColorFormat();
+    virtual b32 InstallColorFormat();
 };
 
 class CDDrawZBufferSurface : public CDDSurface {
 public:
-    virtual i32 CreateFromDesc(CDirectDrawMgr*, const DDSURFACEDESC*) OVERRIDE;
+    virtual b32 CreateFromDesc(CDirectDrawMgr*, const DDSURFACEDESC*) OVERRIDE;
     virtual DDSurfacePoolKind GetPoolKind() OVERRIDE;
 
-    virtual i32 CreateZBuffer(
+    virtual b32 CreateZBuffer(
         CDirectDrawMgr* manager,
         i32 width,
         i32 height,
@@ -97,10 +97,10 @@ public:
         return m_displayColorDepth;
     }
 
-    i32
+    b32
     CreateDevice(HWND hwnd, GUID* driverGuid, i32 width, i32 height, ColorDepth bpp, u32 coopFlags);
 
-    i32 GetDisplayMode(i32* pWidth, i32* pHeight, i32* pBpp);
+    b32 GetDisplayMode(i32* pWidth, i32* pHeight, i32* pBpp);
 
     IDirectDrawSurface* GetGDISurface();
 
@@ -112,7 +112,7 @@ public:
 
     CDDSurface* WrapAttachedSurface(CDDSurface* srcSurface, i32 caps);
 
-    i32 ShouldSwapDisplayModes(DDSURFACEDESC* first, DDSURFACEDESC* second);
+    b32 ShouldSwapDisplayModes(DDSURFACEDESC* first, DDSURFACEDESC* second);
 
     i32 FindResolutionIndex(i32 width, i32 height, ColorDepth colorDepth);
     i32 FindFirstFittingResolutionIndex(u32 minWidth, u32 minHeight, i32 colorDepth);
@@ -122,14 +122,14 @@ public:
 
     DisplayResolution FindSmallestFittingResolution(u32 minWidth, u32 minHeight, i32 colorDepth);
 
-    i32 Init(void* factory, HWND hwnd, i32 width, i32 height, ColorDepth bpp, u32 coop);
+    b32 Init(void* factory, HWND hwnd, i32 width, i32 height, ColorDepth bpp, u32 coop);
 
-    i32 GetAvailableVidMem(u32 caps, DWORD* total, DWORD* free);
+    b32 GetAvailableVidMem(u32 caps, DWORD* total, DWORD* free);
 
     CDirectDrawMgr();
     ~CDirectDrawMgr();
 
-    void Clear(i32 restoreDisplayMode);
+    void Clear(b32 restoreDisplayMode);
     void ClearSurfaces();
     void ClearPalettes();
     void RegisterSurface(CDDSurface* item);
@@ -178,16 +178,16 @@ public:
     CDDPalette* LoadPaletteFromFile(char* path, i32 flags);
     CDDPalette* CreatePaletteFromTrailingData(void* data, u32 size, i32 flags);
 
-    CDDPalette* LoadTrailingRgbPalette(const char* path, i32 z);
-    i32 LoadDisplayPaletteFromFile(const char* path, i32 z);
-    i32 SetDisplayPaletteFromRgb(u8* buf, i32 z);
+    CDDPalette* LoadTrailingRgbPalette(const char* path, i32 flags);
+    b32 LoadDisplayPaletteFromFile(const char* path, i32 tag);
+    b32 SetDisplayPaletteFromRgb(u8* rgb, i32 tag);
 
-    i32 SetDisplayPaletteFromTrailingRgb(u8* buf, i32 size, i32 tag);
+    b32 SetDisplayPaletteFromTrailingRgb(u8* data, u32 size, i32 tag);
 
-    i32 SetDisplayPaletteFrom(CDDPalette* pal, i32 tag);
-    i32 SetDisplayPaletteDirect(PALETTEENTRY* entries, i32 tag);
+    b32 SetDisplayPaletteFrom(CDDPalette* pal, i32 tag);
+    b32 SetDisplayPaletteDirect(PALETTEENTRY* entries, i32 tag);
 
-    i32 ComputeColorMasks();
+    b32 ComputeColorMasks();
 
     i32 ConfigureSurface(i32 width, i32 height, ColorDepth bpp, i32 refreshRate, i32 flags);
 
@@ -197,9 +197,7 @@ public:
 
     DDCAPS m_driverCaps;
     DDCAPS m_helCaps;
-    // @identity-TODO: no separate access identifies this span; m_surfaces' retail
-    // offset requires it. GetCapsChecked uses m_driverCaps and m_helCaps only.
-    char m_pad300[0x47c - 0x300];
+    DDCAPS m_caps;
     CPtrList m_surfaces;
     CPtrList m_palettes;
     CPtrArray m_displayModes;
