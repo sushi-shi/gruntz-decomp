@@ -494,7 +494,7 @@ field:CDDrawShadeBlit::m_light	field	CDDrawShadeBlit::m_light	include/DDrawMgr/D
 field:CDDrawShadeBlit::m_lutBank0	field	CDDrawShadeBlit::m_lutBank0	include/DDrawMgr/DDrawShadeBlit.h	13	ours			4f87633cd5c3	pending	
 field:CDDrawShadeBlit::m_lutBank1	field	CDDrawShadeBlit::m_lutBank1	include/DDrawMgr/DDrawShadeBlit.h	13	ours			4f87633cd5c3	pending	
 field:CDDrawShadeBlit::m_lutBank2	field	CDDrawShadeBlit::m_lutBank2	include/DDrawMgr/DDrawShadeBlit.h	13	ours			4f87633cd5c3	pending	
-field:CDDrawShadeBlit::m_palDescr	field	CDDrawShadeBlit::m_palDescr	include/DDrawMgr/DDrawShadeBlit.h	36	ours			4f87633cd5c3	pending	
+field:CDDrawShadeBlit::m_palDescr	field	CDDrawShadeBlit::m_palDescr	include/DDrawMgr/DDrawShadeBlit.h	29	ours			4f87633cd5c3	pending	
 field:CDDrawShadeBlit::m_palette	field	CDDrawShadeBlit::m_palette	include/DDrawMgr/DDrawShadeBlit.h	25	ours			4f87633cd5c3	pending	
 field:CDDrawShadeBlit::m_rleData	field	CDDrawShadeBlit::m_rleData	include/DDrawMgr/DDrawShadeBlit.h	160	ours			4f87633cd5c3	pending	
 field:CDDrawShadeBlit::m_rleLen	field	CDDrawShadeBlit::m_rleLen	include/DDrawMgr/DDrawShadeBlit.h	28	ours			4f87633cd5c3	pending	
@@ -534,7 +534,7 @@ method:CDDrawShadeBlit::Decompress	method	CDDrawShadeBlit::Decompress	include/DD
 method:CDDrawShadeBlit::EncodeRle16	method	CDDrawShadeBlit::EncodeRle16	include/DDrawMgr/DDrawShadeBlit.h	1	ours			c6c21d9c9a3e	pending	
 method:CDDrawShadeBlit::LoadFromFile	method	CDDrawShadeBlit::LoadFromFile	include/DDrawMgr/DDrawShadeBlit.h	0	ours			c6c21d9c9a3e	pending	
 method:CDDrawShadeBlit::SavePid	method	CDDrawShadeBlit::SavePid	include/DDrawMgr/DDrawShadeBlit.h	0	ours			c6c21d9c9a3e	pending	
-method:CDDrawShadeBlit::Select	method	CDDrawShadeBlit::Select	include/DDrawMgr/DDrawShadeBlit.h	14	ours			c6c21d9c9a3e	pending	
+method:CDDrawShadeBlit::Select	method	CDDrawShadeBlit::Select	include/DDrawMgr/DDrawShadeBlit.h	7	ours			c6c21d9c9a3e	pending	
 method:CDDrawShadeBlit::Teardown	method	CDDrawShadeBlit::Teardown	include/DDrawMgr/DDrawShadeBlit.h	1	ours			c6c21d9c9a3e	pending	
 method:CDDrawShadeBlit::WritePidFile	method	CDDrawShadeBlit::WritePidFile	include/DDrawMgr/DDrawShadeBlit.h	1	ours			c6c21d9c9a3e	pending	
 struct:PidWriteHeader	struct	PidWriteHeader	include/DDrawMgr/DDrawShadeBlit.h	3	ours			7ae4e7f923fe	pending	
@@ -550,7 +550,7 @@ enum:DDrawPageKind	enum	DDrawPageKind	include/DDrawMgr/DDrawSubMgrPages.h	7	ours
 enumerator:CRenderSurface::InlineCtorTag::INLINE_CTOR	enumerator	CRenderSurface::InlineCtorTag::INLINE_CTOR	include/DDrawMgr/DDrawSubMgrPages.h	1	ours			a664223f16b7	pending	
 enumerator:DDrawPageKind::DDRAW_PAGE_BACK	enumerator	DDrawPageKind::DDRAW_PAGE_BACK	include/DDrawMgr/DDrawSubMgrPages.h	9	ours			a664223f16b7	pending	
 enumerator:DDrawPageKind::DDRAW_PAGE_OVERLAY	enumerator	DDrawPageKind::DDRAW_PAGE_OVERLAY	include/DDrawMgr/DDrawSubMgrPages.h	5	ours			a664223f16b7	pending	
-field:CDisplayBuffers::m_backBuffer	field	CDisplayBuffers::m_backBuffer	include/DDrawMgr/DDrawSubMgrPages.h	27	ours			e7f34df1cd4b	pending	
+field:CDisplayBuffers::m_backBuffer	field	CDisplayBuffers::m_backBuffer	include/DDrawMgr/DDrawSubMgrPages.h	23	ours			e7f34df1cd4b	pending	
 field:CDisplayBuffers::m_frontSurface	field	CDisplayBuffers::m_frontSurface	include/DDrawMgr/DDrawSubMgrPages.h	20	ours			e7f34df1cd4b	pending	
 field:CDisplayBuffers::m_overlayBuffer	field	CDisplayBuffers::m_overlayBuffer	include/DDrawMgr/DDrawSubMgrPages.h	28	ours			e7f34df1cd4b	pending	
 field:CRenderSurface::m_bpp	field	CRenderSurface::m_bpp	include/DDrawMgr/DDrawSubMgrPages.h	12	ours			e7f34df1cd4b	pending	
@@ -573,7 +573,7 @@ method:CDisplayBuffers::CopyOverlayToBack	method	CDisplayBuffers::CopyOverlayToB
 method:CDisplayBuffers::CreateChildren	method	CDisplayBuffers::CreateChildren	include/DDrawMgr/DDrawSubMgrPages.h	1	ours			1de658061dda	pending	
 method:CDisplayBuffers::CreateOverlay	method	CDisplayBuffers::CreateOverlay	include/DDrawMgr/DDrawSubMgrPages.h	5	ours			1de658061dda	pending	
 method:CDisplayBuffers::FlipAndNotify	method	CDisplayBuffers::FlipAndNotify	include/DDrawMgr/DDrawSubMgrPages.h	0	ours			1de658061dda	pending	
-method:CDisplayBuffers::GetBackBuffer	method	CDisplayBuffers::GetBackBuffer	include/DDrawMgr/DDrawSubMgrPages.h	68	ours			1de658061dda	pending	
+method:CDisplayBuffers::GetBackBuffer	method	CDisplayBuffers::GetBackBuffer	include/DDrawMgr/DDrawSubMgrPages.h	72	ours			1de658061dda	pending	
 method:CDisplayBuffers::GetClassId	method	CDisplayBuffers::GetClassId	include/DDrawMgr/DDrawSubMgrPages.h	0	ours			1de658061dda	pending	
 method:CDisplayBuffers::GetFrontSurface	method	CDisplayBuffers::GetFrontSurface	include/DDrawMgr/DDrawSubMgrPages.h	51	ours			1de658061dda	pending	
 method:CDisplayBuffers::GetOverlayBuffer	method	CDisplayBuffers::GetOverlayBuffer	include/DDrawMgr/DDrawSubMgrPages.h	14	ours			1de658061dda	pending	
@@ -598,7 +598,7 @@ method:CRenderSurface::Unload	method	CRenderSurface::Unload	include/DDrawMgr/DDr
 file:DDrawSubMgrPagesInline.h	file	DDrawSubMgrPagesInline.h	include/DDrawMgr/DDrawSubMgrPagesInline.h	2	ours			d4017813e9b9	pending	
 function:FlipFrontAndRestoreOverlay	function	FlipFrontAndRestoreOverlay	include/DDrawMgr/DDrawSubMgrPagesInline.h	3	ours			bfacd245cfc0	pending	
 file:DDrawSurfaceMgr.h	file	DDrawSurfaceMgr.h	include/DDrawMgr/DDrawSurfaceMgr.h	173	ours			10499d79304a	pending	
-class:CGameWorld	class	CGameWorld	include/DDrawMgr/DDrawSurfaceMgr.h	207	ours			df2efcca98cc	pending	
+class:CGameWorld	class	CGameWorld	include/DDrawMgr/DDrawSurfaceMgr.h	205	ours			df2efcca98cc	pending	
 enumerator:SURFACEMGR_CONSUME_ANIMATION_EVENTS	enumerator	SURFACEMGR_CONSUME_ANIMATION_EVENTS	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours			88a50507f0c0	pending	
 enumerator:SURFACEMGR_DIRECT_OBJECT_MOVEMENT	enumerator	SURFACEMGR_DIRECT_OBJECT_MOVEMENT	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours			88a50507f0c0	pending	
 enumerator:SURFACEMGR_DISABLE_SOUND	enumerator	SURFACEMGR_DISABLE_SOUND	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours			88a50507f0c0	pending	
@@ -611,7 +611,7 @@ enumerator:SURFACEMGR_TRIPLE_BUFFER	enumerator	SURFACEMGR_TRIPLE_BUFFER	include/
 field:CGameWorld::m_animRegistry	field	CGameWorld::m_animRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	12	ours			345965b40bea	pending	
 field:CGameWorld::m_childGroup	field	CGameWorld::m_childGroup	include/DDrawMgr/DDrawSurfaceMgr.h	17	ours			345965b40bea	pending	
 field:CGameWorld::m_deviceManager	field	CGameWorld::m_deviceManager	include/DDrawMgr/DDrawSurfaceMgr.h	4	ours			345965b40bea	pending	
-field:CGameWorld::m_displayBuffers	field	CGameWorld::m_displayBuffers	include/DDrawMgr/DDrawSurfaceMgr.h	13	ours			345965b40bea	pending	
+field:CGameWorld::m_displayBuffers	field	CGameWorld::m_displayBuffers	include/DDrawMgr/DDrawSurfaceMgr.h	11	ours			345965b40bea	pending	
 field:CGameWorld::m_flags	field	CGameWorld::m_flags	include/DDrawMgr/DDrawSurfaceMgr.h	10	ours			345965b40bea	pending	
 field:CGameWorld::m_hWnd	field	CGameWorld::m_hWnd	include/DDrawMgr/DDrawSurfaceMgr.h	4	ours			345965b40bea	pending	
 field:CGameWorld::m_imageRegistry	field	CGameWorld::m_imageRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	7	ours			345965b40bea	pending	
@@ -636,12 +636,12 @@ method:CGameWorld::ChildGroup	method	CGameWorld::ChildGroup	include/DDrawMgr/DDr
 method:CGameWorld::Cleanup	method	CGameWorld::Cleanup	include/DDrawMgr/DDrawSurfaceMgr.h	2	ours			cf0a8494f607	pending	
 method:CGameWorld::DispatchSerializationCallback	method	CGameWorld::DispatchSerializationCallback	include/DDrawMgr/DDrawSurfaceMgr.h	2	ours			cf0a8494f607	pending	
 method:CGameWorld::EnsureSoundInitialized	method	CGameWorld::EnsureSoundInitialized	include/DDrawMgr/DDrawSurfaceMgr.h	0	ours			cf0a8494f607	pending	
-method:CGameWorld::FindFrame	method	CGameWorld::FindFrame	include/DDrawMgr/DDrawSurfaceMgr.h	20	ours			cf0a8494f607	pending	
+method:CGameWorld::FindFrame	method	CGameWorld::FindFrame	include/DDrawMgr/DDrawSurfaceMgr.h	37	ours			cf0a8494f607	pending	
 method:CGameWorld::FindImageSet	method	CGameWorld::FindImageSet	include/DDrawMgr/DDrawSurfaceMgr.h	48	ours			cf0a8494f607	pending	
 method:CGameWorld::GetAnimationRegistry	method	CGameWorld::GetAnimationRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	220	ours			cf0a8494f607	pending	
 method:CGameWorld::GetDeviceManager	method	CGameWorld::GetDeviceManager	include/DDrawMgr/DDrawSurfaceMgr.h	48	ours			cf0a8494f607	pending	
-method:CGameWorld::GetDisplayBuffers	method	CGameWorld::GetDisplayBuffers	include/DDrawMgr/DDrawSurfaceMgr.h	177	ours			cf0a8494f607	pending	
-method:CGameWorld::GetImageRegistry	method	CGameWorld::GetImageRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	102	ours			cf0a8494f607	pending	
+method:CGameWorld::GetDisplayBuffers	method	CGameWorld::GetDisplayBuffers	include/DDrawMgr/DDrawSurfaceMgr.h	179	ours			cf0a8494f607	pending	
+method:CGameWorld::GetImageRegistry	method	CGameWorld::GetImageRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	85	ours			cf0a8494f607	pending	
 method:CGameWorld::GetLevel	method	CGameWorld::GetLevel	include/DDrawMgr/DDrawSurfaceMgr.h	213	ours			cf0a8494f607	pending	
 method:CGameWorld::GetLogicRegistry	method	CGameWorld::GetLogicRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	100	ours			cf0a8494f607	pending	
 method:CGameWorld::GetSoundStream	method	CGameWorld::GetSoundStream	include/DDrawMgr/DDrawSurfaceMgr.h	21	ours			cf0a8494f607	pending	
@@ -662,7 +662,7 @@ typedef:DDrawSurfaceMgrFlags	typedef	DDrawSurfaceMgrFlags	include/DDrawMgr/DDraw
 typedef:SurfaceRestoreFn	typedef	SurfaceRestoreFn	include/DDrawMgr/DDrawSurfaceMgr.h	4	ours			c611e7cd2658	pending	
 typedef:WorldSerializationCallback	typedef	WorldSerializationCallback	include/DDrawMgr/DDrawSurfaceMgr.h	7	ours			c611e7cd2658	pending	
 file:DDrawSurfacePair.h	file	DDrawSurfacePair.h	include/DDrawMgr/DDrawSurfacePair.h	36	ours			24313a8326be	pending	
-class:CRenderBuffer	class	CRenderBuffer	include/DDrawMgr/DDrawSurfacePair.h	226	ours			0ef834acede4	pending	
+class:CRenderBuffer	class	CRenderBuffer	include/DDrawMgr/DDrawSurfacePair.h	225	ours			0ef834acede4	pending	
 enumerator:RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW	enumerator	RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW	include/DDrawMgr/DDrawSurfacePair.h	4	ours			5c3599d8b64d	pending	
 enumerator:RENDER_BUFFER_SYSTEM_MEMORY	enumerator	RENDER_BUFFER_SYSTEM_MEMORY	include/DDrawMgr/DDrawSurfacePair.h	3	ours			5c3599d8b64d	pending	
 field:CRenderBuffer::m_ownsSurface	field	CRenderBuffer::m_ownsSurface	include/DDrawMgr/DDrawSurfacePair.h	4	ours			19e2cca45b54	pending	
@@ -683,7 +683,7 @@ method:CRenderBuffer::SetGeom	method	CRenderBuffer::SetGeom	include/DDrawMgr/DDr
 method:CRenderBuffer::Unload	method	CRenderBuffer::Unload	include/DDrawMgr/DDrawSurfacePair.h	2	ours			8a5dc62c5fb7	pending	
 typedef:RenderBufferFlags	typedef	RenderBufferFlags	include/DDrawMgr/DDrawSurfacePair.h	3	ours			b22c365270f9	pending	
 file:DDrawWorker.h	file	DDrawWorker.h	include/DDrawMgr/DDrawWorker.h	174	ours			f7069926c3df	pending	
-class:CImageSet	class	CImageSet	include/DDrawMgr/DDrawWorker.h	194	ours			2781835557a0	pending	
+class:CImageSet	class	CImageSet	include/DDrawMgr/DDrawWorker.h	167	ours			2781835557a0	pending	
 field:CImageSet::m_frames	field	CImageSet::m_frames	include/DDrawMgr/DDrawWorker.h	41	ours			f75870348fa9	pending	
 field:CImageSet::m_maxIndex	field	CImageSet::m_maxIndex	include/DDrawMgr/DDrawWorker.h	13	ours			f75870348fa9	pending	
 field:CImageSet::m_minIndex	field	CImageSet::m_minIndex	include/DDrawMgr/DDrawWorker.h	15	ours			f75870348fa9	pending	
@@ -696,7 +696,7 @@ method:CImageSet::BuildFramesFromArchive	method	CImageSet::BuildFramesFromArchiv
 method:CImageSet::CreateBlankFrame	method	CImageSet::CreateBlankFrame	include/DDrawMgr/DDrawWorker.h	2	ours			90fed78deb50	pending	
 method:CImageSet::CreateDescriptorFrame	method	CImageSet::CreateDescriptorFrame	include/DDrawMgr/DDrawWorker.h	2	ours			90fed78deb50	pending	
 method:CImageSet::FindFrame	method	CImageSet::FindFrame	include/DDrawMgr/DDrawWorker.h	1	ours			90fed78deb50	pending	
-method:CImageSet::GetAt	method	CImageSet::GetAt	include/DDrawMgr/DDrawWorker.h	98	ours			90fed78deb50	pending	
+method:CImageSet::GetAt	method	CImageSet::GetAt	include/DDrawMgr/DDrawWorker.h	81	ours			90fed78deb50	pending	
 method:CImageSet::GetClassId	method	CImageSet::GetClassId	include/DDrawMgr/DDrawWorker.h	0	ours			90fed78deb50	pending	
 method:CImageSet::GetFirstFrameLightLevel	method	CImageSet::GetFirstFrameLightLevel	include/DDrawMgr/DDrawWorker.h	0	ours			90fed78deb50	pending	
 method:CImageSet::GetFirstFrameShadeMode	method	CImageSet::GetFirstFrameShadeMode	include/DDrawMgr/DDrawWorker.h	0	ours			90fed78deb50	pending	
@@ -814,7 +814,7 @@ method:CTransientDrawList::RenderAndPrune	method	CTransientDrawList::RenderAndPr
 method:CTransientDrawList::Unload	method	CTransientDrawList::Unload	include/DDrawMgr/DDrawWorkerList.h	1	ours			e10fbed0bfdb	pending	
 file:DDrawWorkerRegistry.h	file	DDrawWorkerRegistry.h	include/DDrawMgr/DDrawWorkerRegistry.h	42	ours			90d112258615	pending	
 class:CImageSetRegistry	class	CImageSetRegistry	include/DDrawMgr/DDrawWorkerRegistry.h	40	ours			abab73274ec7	pending	
-field:CImageSetRegistry::m_imageSetsByName	field	CImageSetRegistry::m_imageSetsByName	include/DDrawMgr/DDrawWorkerRegistry.h	50	ours			d4721b39c5aa	pending	
+field:CImageSetRegistry::m_imageSetsByName	field	CImageSetRegistry::m_imageSetsByName	include/DDrawMgr/DDrawWorkerRegistry.h	33	ours			d4721b39c5aa	pending	
 method:CImageSetRegistry::ClearImageSets	method	CImageSetRegistry::ClearImageSets	include/DDrawMgr/DDrawWorkerRegistry.h	2	ours			c584e067ef35	pending	
 method:CImageSetRegistry::CreateBlankFrameByKey	method	CImageSetRegistry::CreateBlankFrameByKey	include/DDrawMgr/DDrawWorkerRegistry.h	0	ours			c584e067ef35	pending	
 method:CImageSetRegistry::CreateBlankFrameForImageSet	method	CImageSetRegistry::CreateBlankFrameForImageSet	include/DDrawMgr/DDrawWorkerRegistry.h	0	ours			c584e067ef35	pending	
@@ -1080,7 +1080,7 @@ enumerator:RasterRowOrder::RASTER_ROWS_TOP_DOWN	enumerator	RasterRowOrder::RASTE
 file:ResolveNodeMacros.h	file	ResolveNodeMacros.h	include/DDrawMgr/ResolveNodeMacros.h	1	ours			2310494e58eb	pending	
 macro:SET_POSITION_AND_RESET_RENDER_PASSES	macro	SET_POSITION_AND_RESET_RENDER_PASSES	include/DDrawMgr/ResolveNodeMacros.h	5	ours			3023c6d85b9c	pending	
 file:ShadeMode.h	file	ShadeMode.h	include/DDrawMgr/ShadeMode.h	187	ours			bb1210ae6001	pending	
-enum:ShadeMode	enum	ShadeMode	include/DDrawMgr/ShadeMode.h	23	ours			772fbb335ec4	pending	
+enum:ShadeMode	enum	ShadeMode	include/DDrawMgr/ShadeMode.h	24	ours			772fbb335ec4	pending	
 enumerator:ShadeMode::SHADE_ALPHA_16	enumerator	ShadeMode::SHADE_ALPHA_16	include/DDrawMgr/ShadeMode.h	8	ours			9adf9fa50808	pending	
 enumerator:ShadeMode::SHADE_COPY	enumerator	ShadeMode::SHADE_COPY	include/DDrawMgr/ShadeMode.h	8	ours			9adf9fa50808	pending	
 enumerator:ShadeMode::SHADE_DST_BY_LEVEL	enumerator	ShadeMode::SHADE_DST_BY_LEVEL	include/DDrawMgr/ShadeMode.h	8	ours			9adf9fa50808	pending	
@@ -1142,7 +1142,7 @@ method:CShadeTableCache::HueSortTable	method	CShadeTableCache::HueSortTable	incl
 method:CShadeTableCache::Init	method	CShadeTableCache::Init	include/DDrawMgr/ShadeTableCache.h	2	ours			e6ebd335a456	pending	
 method:CShadeTableCache::LumaSortTable	method	CShadeTableCache::LumaSortTable	include/DDrawMgr/ShadeTableCache.h	0	ours			e6ebd335a456	pending	
 method:CShadeTableCache::SubTable	method	CShadeTableCache::SubTable	include/DDrawMgr/ShadeTableCache.h	9	ours			e6ebd335a456	pending	
-struct:CShadeTable	struct	CShadeTable	include/DDrawMgr/ShadeTableCache.h	155	ours			3c8791b02a53	pending	
+struct:CShadeTable	struct	CShadeTable	include/DDrawMgr/ShadeTableCache.h	156	ours			3c8791b02a53	pending	
 typedef:CShadeTableArray	typedef	CShadeTableArray	include/DDrawMgr/ShadeTableCache.h	1	ours			d705c7b5e29f	pending	
 file:WallProject.h	file	WallProject.h	include/DDrawMgr/WallProject.h	2	ours			d5b837b5363b	pending	
 function:ProjectWallQuad	function	ProjectWallQuad	include/DDrawMgr/WallProject.h	1	ours			417940b22317	pending	
@@ -1803,12 +1803,12 @@ function:PercentToMidiVolume	function	PercentToMidiVolume	include/Dsndmgr/Volume
 file:Enums.h	file	Enums.h	include/Enums.h	250	ours			d60079d85bab	pending	
 macro:AT	macro	AT	include/Enums.h	83	ours			b6a495f506f5	pending	
 macro:BIT	macro	BIT	include/Enums.h	0	ours			b6a495f506f5	pending	
-macro:GZ_ENUM_BEGIN	macro	GZ_ENUM_BEGIN	include/Enums.h	114	ours			b6a495f506f5	pending	
+macro:GZ_ENUM_BEGIN	macro	GZ_ENUM_BEGIN	include/Enums.h	115	ours			b6a495f506f5	pending	
 macro:GZ_ENUM_BEGIN_SPLIT	macro	GZ_ENUM_BEGIN_SPLIT	include/Enums.h	8	ours			b6a495f506f5	pending	
 macro:GZ_ENUM_BITFIELD	macro	GZ_ENUM_BITFIELD	include/Enums.h	0	ours			b6a495f506f5	pending	
-macro:GZ_ENUM_CONST_BEGIN	macro	GZ_ENUM_CONST_BEGIN	include/Enums.h	86	ours			b6a495f506f5	pending	
-macro:GZ_ENUM_CONST_END	macro	GZ_ENUM_CONST_END	include/Enums.h	86	ours			b6a495f506f5	pending	
-macro:GZ_ENUM_END	macro	GZ_ENUM_END	include/Enums.h	114	ours			b6a495f506f5	pending	
+macro:GZ_ENUM_CONST_BEGIN	macro	GZ_ENUM_CONST_BEGIN	include/Enums.h	92	ours			b6a495f506f5	pending	
+macro:GZ_ENUM_CONST_END	macro	GZ_ENUM_CONST_END	include/Enums.h	92	ours			b6a495f506f5	pending	
+macro:GZ_ENUM_END	macro	GZ_ENUM_END	include/Enums.h	115	ours			b6a495f506f5	pending	
 macro:GZ_ENUM_END_SPLIT	macro	GZ_ENUM_END_SPLIT	include/Enums.h	8	ours			b6a495f506f5	pending	
 macro:GZ_ENUM_FLAGS_BEGIN	macro	GZ_ENUM_FLAGS_BEGIN	include/Enums.h	27	ours			b6a495f506f5	pending	
 macro:GZ_ENUM_FLAGS_END	macro	GZ_ENUM_FLAGS_END	include/Enums.h	27	ours			b6a495f506f5	pending	
@@ -1821,7 +1821,7 @@ macro:GZ_ENUM_STEPPED	macro	GZ_ENUM_STEPPED	include/Enums.h	2	ours			b6a495f506f
 macro:GZ_ENUM_STORAGE	macro	GZ_ENUM_STORAGE	include/Enums.h	36	ours			b6a495f506f5	pending	
 macro:GZ_STRICT_ENUMS	macro	GZ_STRICT_ENUMS	include/Enums.h	3	ours			b6a495f506f5	pending	
 macro:HAS	macro	HAS	include/Enums.h	140	ours			b6a495f506f5	pending	
-macro:IDX	macro	IDX	include/Enums.h	1538	ours			b6a495f506f5	pending	
+macro:IDX	macro	IDX	include/Enums.h	1549	ours			b6a495f506f5	pending	
 file:Font.h	file	Font.h	include/Font/Font.h	4	ours			f082d3d92718	pending	
 class:Font	class	Font	include/Font/Font.h	21	asset-key	"Font"		c8554ea0a006	pending	
 class:FontRenderer	class	FontRenderer	include/Font/Font.h	13	ours			0e879ccbb4b8	pending	
@@ -2660,7 +2660,7 @@ enumerator:ColorTint::TINT_DKBLUE	enumerator	ColorTint::TINT_DKBLUE	include/Grun
 enumerator:ColorTint::TINT_DKGREEN	enumerator	ColorTint::TINT_DKGREEN	include/Gruntz/ColorTint.h	6	ours			c77466084abe	pending	
 enumerator:ColorTint::TINT_DKRED	enumerator	ColorTint::TINT_DKRED	include/Gruntz/ColorTint.h	6	ours			c77466084abe	pending	
 enumerator:ColorTint::TINT_DKYELLOW	enumerator	ColorTint::TINT_DKYELLOW	include/Gruntz/ColorTint.h	7	ours			c77466084abe	pending	
-enumerator:ColorTint::TINT_GREEN	enumerator	ColorTint::TINT_GREEN	include/Gruntz/ColorTint.h	9	ours			c77466084abe	pending	
+enumerator:ColorTint::TINT_GREEN	enumerator	ColorTint::TINT_GREEN	include/Gruntz/ColorTint.h	12	ours			c77466084abe	pending	
 enumerator:ColorTint::TINT_GREY	enumerator	ColorTint::TINT_GREY	include/Gruntz/ColorTint.h	5	ours			c77466084abe	pending	
 enumerator:ColorTint::TINT_HOTPINK	enumerator	ColorTint::TINT_HOTPINK	include/Gruntz/ColorTint.h	6	ours			c77466084abe	pending	
 enumerator:ColorTint::TINT_ORANGE	enumerator	ColorTint::TINT_ORANGE	include/Gruntz/ColorTint.h	16	ours			c77466084abe	pending	
@@ -4147,7 +4147,7 @@ method:CGrunt::FinishKnockbackAnimation	method	CGrunt::FinishKnockbackAnimation	
 method:CGrunt::FinishStruckAnimation	method	CGrunt::FinishStruckAnimation	include/Gruntz/Grunt.h	1	ours			dfc02efd0d2e	pending	
 method:CGrunt::FinishToobMoveAnimation	method	CGrunt::FinishToobMoveAnimation	include/Gruntz/Grunt.h	1	ours			dfc02efd0d2e	pending	
 method:CGrunt::FireActivation	method	CGrunt::FireActivation	include/Gruntz/Grunt.h	0	ours			dfc02efd0d2e	pending	
-method:CGrunt::GetActivePickupType	method	CGrunt::GetActivePickupType	include/Gruntz/Grunt.h	40	ours			dfc02efd0d2e	pending	
+method:CGrunt::GetActivePickupType	method	CGrunt::GetActivePickupType	include/Gruntz/Grunt.h	43	ours			dfc02efd0d2e	pending	
 method:CGrunt::GetAiState	method	CGrunt::GetAiState	include/Gruntz/Grunt.h	29	ours			dfc02efd0d2e	pending	
 method:CGrunt::GetAiType	method	CGrunt::GetAiType	include/Gruntz/Grunt.h	1	ours			dfc02efd0d2e	pending	
 method:CGrunt::GetArrivalAction	method	CGrunt::GetArrivalAction	include/Gruntz/Grunt.h	2	ours			dfc02efd0d2e	pending	
@@ -4155,7 +4155,7 @@ method:CGrunt::GetArrivalFlags	method	CGrunt::GetArrivalFlags	include/Gruntz/Gru
 method:CGrunt::GetBattlezTargetPlayerIndex	method	CGrunt::GetBattlezTargetPlayerIndex	include/Gruntz/Grunt.h	5	ours			dfc02efd0d2e	pending	
 method:CGrunt::GetBattlezTask	method	CGrunt::GetBattlezTask	include/Gruntz/Grunt.h	21	ours			dfc02efd0d2e	pending	
 method:CGrunt::GetBrickPickupType	method	CGrunt::GetBrickPickupType	include/Gruntz/Grunt.h	2	ours			dfc02efd0d2e	pending	
-method:CGrunt::GetCarriedToyType	method	CGrunt::GetCarriedToyType	include/Gruntz/Grunt.h	20	ours			dfc02efd0d2e	pending	
+method:CGrunt::GetCarriedToyType	method	CGrunt::GetCarriedToyType	include/Gruntz/Grunt.h	19	ours			dfc02efd0d2e	pending	
 method:CGrunt::GetColorIndex	method	CGrunt::GetColorIndex	include/Gruntz/Grunt.h	4	ours			dfc02efd0d2e	pending	
 method:CGrunt::GetCoordAt	method	CGrunt::GetCoordAt	include/Gruntz/Grunt.h	8	ours			dfc02efd0d2e	pending	
 method:CGrunt::GetCoordList	method	CGrunt::GetCoordList	include/Gruntz/Grunt.h	8	ours			dfc02efd0d2e	pending	
@@ -4163,7 +4163,7 @@ method:CGrunt::GetDefenderPickupType	method	CGrunt::GetDefenderPickupType	includ
 method:CGrunt::GetDefenderQueuePosition	method	CGrunt::GetDefenderQueuePosition	include/Gruntz/Grunt.h	6	ours			dfc02efd0d2e	pending	
 method:CGrunt::GetDefenderRadius	method	CGrunt::GetDefenderRadius	include/Gruntz/Grunt.h	5	ours			dfc02efd0d2e	pending	
 method:CGrunt::GetDwell	method	CGrunt::GetDwell	include/Gruntz/Grunt.h	20	ours			dfc02efd0d2e	pending	
-method:CGrunt::GetEquippedToolType	method	CGrunt::GetEquippedToolType	include/Gruntz/Grunt.h	37	ours			dfc02efd0d2e	pending	
+method:CGrunt::GetEquippedToolType	method	CGrunt::GetEquippedToolType	include/Gruntz/Grunt.h	36	ours			dfc02efd0d2e	pending	
 method:CGrunt::GetHeadCoord	method	CGrunt::GetHeadCoord	include/Gruntz/Grunt.h	16	ours			dfc02efd0d2e	pending	
 method:CGrunt::GetHealth	method	CGrunt::GetHealth	include/Gruntz/Grunt.h	12	ours			dfc02efd0d2e	pending	
 method:CGrunt::GetNextCoord	method	CGrunt::GetNextCoord	include/Gruntz/Grunt.h	13	ours			dfc02efd0d2e	pending	
@@ -4172,7 +4172,7 @@ method:CGrunt::GetPlayerIndex	method	CGrunt::GetPlayerIndex	include/Gruntz/Grunt
 method:CGrunt::GetPowerupType	method	CGrunt::GetPowerupType	include/Gruntz/Grunt.h	20	ours			dfc02efd0d2e	pending	
 method:CGrunt::GetRouteBlockedMask	method	CGrunt::GetRouteBlockedMask	include/Gruntz/Grunt.h	2	ours			dfc02efd0d2e	pending	
 method:CGrunt::GetRoutePassableMask	method	CGrunt::GetRoutePassableMask	include/Gruntz/Grunt.h	4	ours			dfc02efd0d2e	pending	
-method:CGrunt::GetSavedToolType	method	CGrunt::GetSavedToolType	include/Gruntz/Grunt.h	16	ours			dfc02efd0d2e	pending	
+method:CGrunt::GetSavedToolType	method	CGrunt::GetSavedToolType	include/Gruntz/Grunt.h	17	ours			dfc02efd0d2e	pending	
 method:CGrunt::GetScreenTileX	method	CGrunt::GetScreenTileX	include/Gruntz/Grunt.h	17	ours			dfc02efd0d2e	pending	
 method:CGrunt::GetScreenTileY	method	CGrunt::GetScreenTileY	include/Gruntz/Grunt.h	19	ours			dfc02efd0d2e	pending	
 method:CGrunt::GetStamina	method	CGrunt::GetStamina	include/Gruntz/Grunt.h	18	ours			dfc02efd0d2e	pending	
@@ -4522,9 +4522,9 @@ function:AttackTileNeighborhood	function	AttackTileNeighborhood	include/Gruntz/G
 function:ScreenPosition	function	ScreenPosition	include/Gruntz/GruntNeighborhoodInline.h	6	ours			30377610e84b	pending	
 file:GruntPickupInline.h	file	GruntPickupInline.h	include/Gruntz/GruntPickupInline.h	12	ours			77aedd724d42	pending	
 macro:ADD_BATTLEZ_TRAVERSAL_FLAGS	macro	ADD_BATTLEZ_TRAVERSAL_FLAGS	include/Gruntz/GruntPickupInline.h	2	ours			2c5b8447cb26	pending	
-macro:EQUIPPED_TOOL_OF_TERNARY_LE	macro	EQUIPPED_TOOL_OF_TERNARY_LE	include/Gruntz/GruntPickupInline.h	6	ours			2c5b8447cb26	pending	
+macro:EQUIPPED_TOOL_OF_TERNARY_LE	macro	EQUIPPED_TOOL_OF_TERNARY_LE	include/Gruntz/GruntPickupInline.h	4	ours			2c5b8447cb26	pending	
 macro:EQUIPPED_TOOL_TERNARY_GT	macro	EQUIPPED_TOOL_TERNARY_GT	include/Gruntz/GruntPickupInline.h	6	ours			2c5b8447cb26	pending	
-macro:EQUIPPED_TOOL_TERNARY_LE	macro	EQUIPPED_TOOL_TERNARY_LE	include/Gruntz/GruntPickupInline.h	4	ours			2c5b8447cb26	pending	
+macro:EQUIPPED_TOOL_TERNARY_LE	macro	EQUIPPED_TOOL_TERNARY_LE	include/Gruntz/GruntPickupInline.h	6	ours			2c5b8447cb26	pending	
 file:GruntPoweredStateMacros.h	file	GruntPoweredStateMacros.h	include/Gruntz/GruntPoweredStateMacros.h	15	ours			fd953907a2a9	pending	
 macro:RESET_GRUNT_COMBAT_STATE	macro	RESET_GRUNT_COMBAT_STATE	include/Gruntz/GruntPoweredStateMacros.h	31	ours			379141149dcf	pending	
 file:GruntPowerupSprite.h	file	GruntPowerupSprite.h	include/Gruntz/GruntPowerupSprite.h	5	ours			8d624809e0dd	pending	
@@ -5024,7 +5024,7 @@ field:CGruntzMgr::m_triggerMgr	field	CGruntzMgr::m_triggerMgr	include/Gruntz/Gru
 field:CGruntzMgr::m_viewBounds	field	CGruntzMgr::m_viewBounds	include/Gruntz/GruntzMgr.h	10	ours			53f2bbf27f55	pending	
 field:CGruntzMgr::m_voiceManager	field	CGruntzMgr::m_voiceManager	include/Gruntz/GruntzMgr.h	12	ours			53f2bbf27f55	pending	
 field:CGruntzMgr::m_voiceVolume	field	CGruntzMgr::m_voiceVolume	include/Gruntz/GruntzMgr.h	3	ours			53f2bbf27f55	pending	
-field:CGruntzMgr::m_world	field	CGruntzMgr::m_world	include/Gruntz/GruntzMgr.h	250	ours			53f2bbf27f55	pending	
+field:CGruntzMgr::m_world	field	CGruntzMgr::m_world	include/Gruntz/GruntzMgr.h	248	ours			53f2bbf27f55	pending	
 field:CGruntzMgr::m_worldSounds	field	CGruntzMgr::m_worldSounds	include/Gruntz/GruntzMgr.h	39	ours			53f2bbf27f55	pending	
 function:GetGruntzDriveLetter	function	GetGruntzDriveLetter	include/Gruntz/GruntzMgr.h	2	ours			d0f42a5492a5	pending	
 function:JumpLevelDialogProc	function	JumpLevelDialogProc	include/Gruntz/GruntzMgr.h	1	ours			d0f42a5492a5	pending	
@@ -5211,7 +5211,7 @@ method:CGruntzMgr::TryPreviousResolution	method	CGruntzMgr::TryPreviousResolutio
 method:CGruntzMgr::UpdateGameplayInput	method	CGruntzMgr::UpdateGameplayInput	include/Gruntz/GruntzMgr.h	2	ours			ea12605d6fc3	pending	
 method:CGruntzMgr::VoiceMgr	method	CGruntzMgr::VoiceMgr	include/Gruntz/GruntzMgr.h	138	ours			ea12605d6fc3	pending	
 method:CGruntzMgr::WarpCheat	method	CGruntzMgr::WarpCheat	include/Gruntz/GruntzMgr.h	0	ours			ea12605d6fc3	pending	
-method:CGruntzMgr::World	method	CGruntzMgr::World	include/Gruntz/GruntzMgr.h	336	ours			ea12605d6fc3	pending	
+method:CGruntzMgr::World	method	CGruntzMgr::World	include/Gruntz/GruntzMgr.h	338	ours			ea12605d6fc3	pending	
 method:CGruntzMgr::XorLiveObjectFlags	method	CGruntzMgr::XorLiveObjectFlags	include/Gruntz/GruntzMgr.h	0	ours			ea12605d6fc3	pending	
 typedef:CGruntzMgr::ScanCb	typedef	CGruntzMgr::ScanCb	include/Gruntz/GruntzMgr.h	4	ours			008859749bf2	pending	
 file:GruntzMgrCmd.h	file	GruntzMgrCmd.h	include/Gruntz/GruntzMgrCmd.h	1	ours			fa03b17dad74	pending	
@@ -5296,8 +5296,18 @@ class:CGuardPoint	class	CGuardPoint	include/Gruntz/GuardPoint.h	3	rtti	RTTI clas
 method:CGuardPoint::GetTypeTag	method	CGuardPoint::GetTypeTag	include/Gruntz/GuardPoint.h	0	ours			a6c21220e96d	pending	
 method:CGuardPoint::SerializeDispatch	method	CGuardPoint::SerializeDispatch	include/Gruntz/GuardPoint.h	0	ours			a6c21220e96d	pending	
 file:HaznColl.h	file	HaznColl.h	include/Gruntz/HaznColl.h	8	ours			a8229394cff8	pending	
-file:HealthGlyph.h	file	HealthGlyph.h	include/Gruntz/HealthGlyph.h	2	ours			42ada2062531	pending	
-function:HealthGlyphIndex	function	HealthGlyphIndex	include/Gruntz/HealthGlyph.h	2	ours			e4de6ec9b329	pending	
+file:HealthGlyph.h	file	HealthGlyph.h	include/Gruntz/HealthGlyph.h	3	ours			42ada2062531	rename:SmallIconFrame.h	proposal, files are not renamed in a lane: it now holds the frame names of the SMALLICONZ set and HealthIconFrame; two units include it directly
+enumerator:SMALLICON_BRICKZ_FIRST	enumerator	SMALLICON_BRICKZ_FIRST	include/Gruntz/HealthGlyph.h	1	ours			6bb35871bdad	keep	new key; named after the art of the set (GRUNTDEM.REZ, SMALLICONZ, frames 51 to 55 are the five bricks)
+enumerator:SMALLICON_CELL_LEFT	enumerator	SMALLICON_CELL_LEFT	include/Gruntz/HealthGlyph.h	1	ours			6bb35871bdad	keep	new key; named after the art of the set (GRUNTDEM.REZ, SMALLICONZ, frame 33, the left cell of a grunt bar)
+enumerator:SMALLICON_CELL_MIDDLE	enumerator	SMALLICON_CELL_MIDDLE	include/Gruntz/HealthGlyph.h	2	ours			6bb35871bdad	keep	new key; named after the art of the set (GRUNTDEM.REZ, SMALLICONZ, frame 34, a middle cell)
+enumerator:SMALLICON_CELL_RIGHT	enumerator	SMALLICON_CELL_RIGHT	include/Gruntz/HealthGlyph.h	2	ours			6bb35871bdad	keep	new key; named after the art of the set (GRUNTDEM.REZ, SMALLICONZ, frame 35, the right cell)
+enumerator:SMALLICON_DEAD	enumerator	SMALLICON_DEAD	include/Gruntz/HealthGlyph.h	1	ours			6bb35871bdad	keep	new key; named after the art of the set (GRUNTDEM.REZ, SMALLICONZ, frame 39, a skull)
+enumerator:SMALLICON_GROUP_BASE	enumerator	SMALLICON_GROUP_BASE	include/Gruntz/HealthGlyph.h	1	ours			6bb35871bdad	keep	new key; named after the art of the set (GRUNTDEM.REZ, SMALLICONZ, frames 41 to 50 are the digits 1 to 9 and a star, 40 is missing)
+enumerator:SMALLICON_HEALTH_GREEN	enumerator	SMALLICON_HEALTH_GREEN	include/Gruntz/HealthGlyph.h	1	ours			6bb35871bdad	keep	new key; named after the art of the set (GRUNTDEM.REZ, SMALLICONZ, frame 36, a grunt on green)
+enumerator:SMALLICON_HEALTH_RED	enumerator	SMALLICON_HEALTH_RED	include/Gruntz/HealthGlyph.h	1	ours			6bb35871bdad	keep	new key; named after the art of the set (GRUNTDEM.REZ, SMALLICONZ, frame 38, a grunt on red)
+enumerator:SMALLICON_HEALTH_YELLOW	enumerator	SMALLICON_HEALTH_YELLOW	include/Gruntz/HealthGlyph.h	1	ours			6bb35871bdad	keep	new key; named after the art of the set (GRUNTDEM.REZ, SMALLICONZ, frame 37, a grunt on yellow)
+enumerator:SMALLICON_NONE	enumerator	SMALLICON_NONE	include/Gruntz/HealthGlyph.h	10	ours			6bb35871bdad	keep	new key; index of no icon, GetAt gives no image for it
+function:HealthIconFrame	function	HealthIconFrame	include/Gruntz/HealthGlyph.h	2	ours			e4de6ec9b329	keep	new key, was HealthGlyphIndex: health to a frame of SMALLICONZ
 file:HealthPct.h	file	HealthPct.h	include/Gruntz/HealthPct.h	6	ours			9e80fa2d39c6	pending	
 enumerator:HEALTH_EMPTY	enumerator	HEALTH_EMPTY	include/Gruntz/HealthPct.h	0	ours			9799ae451c9c	pending	
 enumerator:HEALTH_FULL	enumerator	HEALTH_FULL	include/Gruntz/HealthPct.h	8	ours			9799ae451c9c	pending	
@@ -6453,7 +6463,7 @@ method:CPathHazard::UpdateWaypointPause	method	CPathHazard::UpdateWaypointPause	
 struct:CPathWaypoint	struct	CPathWaypoint	include/Gruntz/PathHazard.h	3	ours			cbcfbfc1d591	pending	
 file:PathHazardActReg.h	file	PathHazardActReg.h	include/Gruntz/PathHazardActReg.h	1	ours			2faa912570a7	pending	
 file:PickupType.h	file	PickupType.h	include/Gruntz/PickupType.h	128	ours			91cf8eeb7889	pending	
-enum:PickupType	enum	PickupType	include/Gruntz/PickupType.h	208	ours			6e310f54722a	pending	
+enum:PickupType	enum	PickupType	include/Gruntz/PickupType.h	206	ours			6e310f54722a	pending	
 enumerator:PickupType::GRUNT_BABYWALKER	enumerator	PickupType::GRUNT_BABYWALKER	include/Gruntz/PickupType.h	1	ours			a97daf280bc3	pending	
 enumerator:PickupType::GRUNT_BEACHBALL	enumerator	PickupType::GRUNT_BEACHBALL	include/Gruntz/PickupType.h	1	ours			a97daf280bc3	pending	
 enumerator:PickupType::GRUNT_BIGWHEEL	enumerator	PickupType::GRUNT_BIGWHEEL	include/Gruntz/PickupType.h	1	ours			a97daf280bc3	pending	
@@ -6507,7 +6517,7 @@ enumerator:PickupType::PICKUP_BLUEBRICK	enumerator	PickupType::PICKUP_BLUEBRICK	
 enumerator:PickupType::PICKUP_BOMB	enumerator	PickupType::PICKUP_BOMB	include/Gruntz/PickupType.h	49	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_BOOMERANG	enumerator	PickupType::PICKUP_BOOMERANG	include/Gruntz/PickupType.h	33	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_BRICK	enumerator	PickupType::PICKUP_BRICK	include/Gruntz/PickupType.h	41	ours			a97daf280bc3	pending	
-enumerator:PickupType::PICKUP_BRICKZ_FIRST	enumerator	PickupType::PICKUP_BRICKZ_FIRST	include/Gruntz/PickupType.h	9	ours			a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_BRICKZ_FIRST	enumerator	PickupType::PICKUP_BRICKZ_FIRST	include/Gruntz/PickupType.h	10	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_BRICKZ_LAST	enumerator	PickupType::PICKUP_BRICKZ_LAST	include/Gruntz/PickupType.h	1	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_BROWNBRICK	enumerator	PickupType::PICKUP_BROWNBRICK	include/Gruntz/PickupType.h	5	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_CLUB	enumerator	PickupType::PICKUP_CLUB	include/Gruntz/PickupType.h	26	ours			a97daf280bc3	pending	
@@ -6520,7 +6530,7 @@ enumerator:PickupType::PICKUP_CURSEZ_LAST	enumerator	PickupType::PICKUP_CURSEZ_L
 enumerator:PickupType::PICKUP_DEATHTOUCH	enumerator	PickupType::PICKUP_DEATHTOUCH	include/Gruntz/PickupType.h	10	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_EQUIPPABLE_END	enumerator	PickupType::PICKUP_EQUIPPABLE_END	include/Gruntz/PickupType.h	1	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_EQUIPPABLE_FIRST	enumerator	PickupType::PICKUP_EQUIPPABLE_FIRST	include/Gruntz/PickupType.h	6	ours			a97daf280bc3	pending	
-enumerator:PickupType::PICKUP_EQUIPPABLE_LAST	enumerator	PickupType::PICKUP_EQUIPPABLE_LAST	include/Gruntz/PickupType.h	24	ours			a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_EQUIPPABLE_LAST	enumerator	PickupType::PICKUP_EQUIPPABLE_LAST	include/Gruntz/PickupType.h	25	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_GAUNTLETZ	enumerator	PickupType::PICKUP_GAUNTLETZ	include/Gruntz/PickupType.h	38	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_GHOST	enumerator	PickupType::PICKUP_GHOST	include/Gruntz/PickupType.h	13	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_GLOVEZ	enumerator	PickupType::PICKUP_GLOVEZ	include/Gruntz/PickupType.h	26	ours			a97daf280bc3	pending	
@@ -7190,77 +7200,77 @@ method:CRollingBall::GetTypeTag	method	CRollingBall::GetTypeTag	include/Gruntz/R
 method:CRollingBall::RegisterActs	method	CRollingBall::RegisterActs	include/Gruntz/RollingBall.h	1	ours			84bdfe7be536	pending	
 method:CRollingBall::SerializeDispatch	method	CRollingBall::SerializeDispatch	include/Gruntz/RollingBall.h	0	ours			84bdfe7be536	pending	
 method:CRollingBall::Update	method	CRollingBall::Update	include/Gruntz/RollingBall.h	1	ours			84bdfe7be536	pending	
-file:SBI_Image.h	file	SBI_Image.h	include/Gruntz/SBI_Image.h	16	ours			2cebfcc72951	pending	
+file:SBI_Image.h	file	SBI_Image.h	include/Gruntz/SBI_Image.h	16	ours			2cebfcc72951	keep	named for CSBI_Image (RTTI); also holds its base CSBI_RectOnly
 class:CSBI_Image	class	CSBI_Image	include/Gruntz/SBI_Image.h	30	rtti	RTTI class CSBI_Image		20f2447fd258	auto:rtti	
 class:CSBI_RectOnly	class	CSBI_RectOnly	include/Gruntz/SBI_Image.h	12	rtti	RTTI class CSBI_RectOnly		20f2447fd258	auto:rtti	
-field:CSBI_Image::m_frame	field	CSBI_Image::m_frame	include/Gruntz/SBI_Image.h	17	ours			cc3d431d53e9	pending	
-method:CSBI_Image::Refresh	method	CSBI_Image::Refresh	include/Gruntz/SBI_Image.h	0	ours			6631c86ebc38	pending	
-method:CSBI_Image::Render	method	CSBI_Image::Render	include/Gruntz/SBI_Image.h	0	ours			6631c86ebc38	pending	
-method:CSBI_Image::Reset	method	CSBI_Image::Reset	include/Gruntz/SBI_Image.h	1	ours			6631c86ebc38	pending	
-method:CSBI_Image::SerializeFields	method	CSBI_Image::SerializeFields	include/Gruntz/SBI_Image.h	3	ours			6631c86ebc38	pending	
-method:CSBI_Image::SetFrame	method	CSBI_Image::SetFrame	include/Gruntz/SBI_Image.h	18	ours			6631c86ebc38	pending	
-method:CSBI_Image::SetupImage	method	CSBI_Image::SetupImage	include/Gruntz/SBI_Image.h	19	ours			6631c86ebc38	pending	
-method:CSBI_RectOnly::Refresh	method	CSBI_RectOnly::Refresh	include/Gruntz/SBI_Image.h	0	ours			6631c86ebc38	pending	
-method:CSBI_RectOnly::Reset	method	CSBI_RectOnly::Reset	include/Gruntz/SBI_Image.h	1	ours			6631c86ebc38	pending	
-method:CSBI_RectOnly::Setup	method	CSBI_RectOnly::Setup	include/Gruntz/SBI_Image.h	3	ours			6631c86ebc38	pending	
-file:SBI_ImageSet.h	file	SBI_ImageSet.h	include/Gruntz/SBI_ImageSet.h	10	ours			d6f297024b63	pending	
+field:CSBI_Image::m_frame	field	CSBI_Image::m_frame	include/Gruntz/SBI_Image.h	16	ours			cc3d431d53e9	keep	the CImage it draws
+method:CSBI_Image::Refresh	method	CSBI_Image::Refresh	include/Gruntz/SBI_Image.h	0	ours			6631c86ebc38	keep	override of slot 4, the per-tick update; no override reads the elapsed time it is given
+method:CSBI_Image::Render	method	CSBI_Image::Render	include/Gruntz/SBI_Image.h	0	ours			6631c86ebc38	keep	override of slot 5: draws the item into the back buffer
+method:CSBI_Image::Reset	method	CSBI_Image::Reset	include/Gruntz/SBI_Image.h	1	ours			6631c86ebc38	keep	override of slot 3: clears the image pointers; the destructors call it
+method:CSBI_Image::SerializeFields	method	CSBI_Image::SerializeFields	include/Gruntz/SBI_Image.h	3	ours			6631c86ebc38	keep	override of slot 1: every reader and writer passes it a save-game stream; one name across the family
+method:CSBI_Image::SetFrame	method	CSBI_Image::SetFrame	include/Gruntz/SBI_Image.h	16	ours			6631c86ebc38	keep	sets m_frame
+method:CSBI_Image::SetupImage	method	CSBI_Image::SetupImage	include/Gruntz/SBI_Image.h	19	ours			6631c86ebc38	keep	slot 11, introduced by CSBI_Image; see the proposals on one name for the four setup methods
+method:CSBI_RectOnly::Refresh	method	CSBI_RectOnly::Refresh	include/Gruntz/SBI_Image.h	0	ours			6631c86ebc38	keep	override of slot 4, the per-tick update; no override reads the elapsed time it is given
+method:CSBI_RectOnly::Reset	method	CSBI_RectOnly::Reset	include/Gruntz/SBI_Image.h	1	ours			6631c86ebc38	keep	override of slot 3: clears the image pointers; the destructors call it
+method:CSBI_RectOnly::Setup	method	CSBI_RectOnly::Setup	include/Gruntz/SBI_Image.h	3	ours			6631c86ebc38	keep	slot 2: owner, world, tab, rectangle and command; the base body is what every other setup calls
+file:SBI_ImageSet.h	file	SBI_ImageSet.h	include/Gruntz/SBI_ImageSet.h	10	ours			d6f297024b63	keep	named for CSBI_ImageSet (RTTI)
 class:CSBI_ImageSet	class	CSBI_ImageSet	include/Gruntz/SBI_ImageSet.h	70	rtti	RTTI class CSBI_ImageSet		af5a62e99dd0	auto:rtti	
-field:CSBI_ImageSet::m_frameIndex	field	CSBI_ImageSet::m_frameIndex	include/Gruntz/SBI_ImageSet.h	23	ours			ef17b547e09c	pending	
-field:CSBI_ImageSet::m_frameSet	field	CSBI_ImageSet::m_frameSet	include/Gruntz/SBI_ImageSet.h	24	ours			ef17b547e09c	pending	
-method:CSBI_ImageSet::GetFrameSet	method	CSBI_ImageSet::GetFrameSet	include/Gruntz/SBI_ImageSet.h	2	ours			876034b47169	pending	
-method:CSBI_ImageSet::Refresh	method	CSBI_ImageSet::Refresh	include/Gruntz/SBI_ImageSet.h	0	ours			876034b47169	pending	
-method:CSBI_ImageSet::Render	method	CSBI_ImageSet::Render	include/Gruntz/SBI_ImageSet.h	0	ours			876034b47169	pending	
-method:CSBI_ImageSet::Reset	method	CSBI_ImageSet::Reset	include/Gruntz/SBI_ImageSet.h	4	ours			876034b47169	pending	
-method:CSBI_ImageSet::SerializeFields	method	CSBI_ImageSet::SerializeFields	include/Gruntz/SBI_ImageSet.h	8	ours			876034b47169	pending	
-method:CSBI_ImageSet::SetFrameIndex	method	CSBI_ImageSet::SetFrameIndex	include/Gruntz/SBI_ImageSet.h	17	ours			876034b47169	pending	
-method:CSBI_ImageSet::SetupImage	method	CSBI_ImageSet::SetupImage	include/Gruntz/SBI_ImageSet.h	17	ours			876034b47169	pending	
-file:SBI_ImageSetAni.h	file	SBI_ImageSetAni.h	include/Gruntz/SBI_ImageSetAni.h	5	ours			a5509982f244	pending	
+field:CSBI_ImageSet::m_frameIndex	field	CSBI_ImageSet::m_frameIndex	include/Gruntz/SBI_ImageSet.h	25	ours			ef17b547e09c	keep	index into m_frameSet at every use
+field:CSBI_ImageSet::m_frameSet	field	CSBI_ImageSet::m_frameSet	include/Gruntz/SBI_ImageSet.h	22	ours			ef17b547e09c	keep	the CImageSet the frames come from
+method:CSBI_ImageSet::GetFrameSet	method	CSBI_ImageSet::GetFrameSet	include/Gruntz/SBI_ImageSet.h	2	ours			876034b47169	keep	returns m_frameSet
+method:CSBI_ImageSet::Refresh	method	CSBI_ImageSet::Refresh	include/Gruntz/SBI_ImageSet.h	0	ours			876034b47169	keep	override of slot 4, the per-tick update; no override reads the elapsed time it is given
+method:CSBI_ImageSet::Render	method	CSBI_ImageSet::Render	include/Gruntz/SBI_ImageSet.h	0	ours			876034b47169	keep	override of slot 5: draws the item into the back buffer
+method:CSBI_ImageSet::Reset	method	CSBI_ImageSet::Reset	include/Gruntz/SBI_ImageSet.h	4	ours			876034b47169	keep	override of slot 3: clears the image pointers; the destructors call it
+method:CSBI_ImageSet::SerializeFields	method	CSBI_ImageSet::SerializeFields	include/Gruntz/SBI_ImageSet.h	8	ours			876034b47169	keep	override of slot 1: every reader and writer passes it a save-game stream; one name across the family
+method:CSBI_ImageSet::SetFrameIndex	method	CSBI_ImageSet::SetFrameIndex	include/Gruntz/SBI_ImageSet.h	17	ours			876034b47169	keep	slot 12: sets m_frameIndex and requests a redraw
+method:CSBI_ImageSet::SetupImage	method	CSBI_ImageSet::SetupImage	include/Gruntz/SBI_ImageSet.h	17	ours			876034b47169	keep	slot 11, introduced by CSBI_Image; see the proposals on one name for the four setup methods
+file:SBI_ImageSetAni.h	file	SBI_ImageSetAni.h	include/Gruntz/SBI_ImageSetAni.h	5	ours			a5509982f244	keep	named for CSBI_ImageSetAni (RTTI); also holds CSBI_StatzTabArrow
 class:CSBI_ImageSetAni	class	CSBI_ImageSetAni	include/Gruntz/SBI_ImageSetAni.h	13	rtti	RTTI class CSBI_ImageSetAni		aff21894e3a6	auto:rtti	
 class:CSBI_StatzTabArrow	class	CSBI_StatzTabArrow	include/Gruntz/SBI_ImageSetAni.h	5	rtti	RTTI class CSBI_StatzTabArrow		aff21894e3a6	auto:rtti	
-field:CSBI_ImageSetAni::m_frameDelayMs	field	CSBI_ImageSetAni::m_frameDelayMs	include/Gruntz/SBI_ImageSetAni.h	10	ours			9e878337636b	pending	
-field:CSBI_ImageSetAni::m_frameEnd	field	CSBI_ImageSetAni::m_frameEnd	include/Gruntz/SBI_ImageSetAni.h	15	ours			9e878337636b	pending	
-field:CSBI_ImageSetAni::m_frameStart	field	CSBI_ImageSetAni::m_frameStart	include/Gruntz/SBI_ImageSetAni.h	17	ours			9e878337636b	pending	
-field:CSBI_ImageSetAni::m_frameStep	field	CSBI_ImageSetAni::m_frameStep	include/Gruntz/SBI_ImageSetAni.h	9	ours			9e878337636b	pending	
-field:CSBI_ImageSetAni::m_lastFrameTimeMs	field	CSBI_ImageSetAni::m_lastFrameTimeMs	include/Gruntz/SBI_ImageSetAni.h	7	ours			9e878337636b	pending	
-field:CSBI_ImageSetAni::m_looping	field	CSBI_ImageSetAni::m_looping	include/Gruntz/SBI_ImageSetAni.h	9	ours			9e878337636b	pending	
-method:CSBI_ImageSetAni::Init	method	CSBI_ImageSetAni::Init	include/Gruntz/SBI_ImageSetAni.h	4	ours			9750cf55a93f	pending	
-method:CSBI_ImageSetAni::Refresh	method	CSBI_ImageSetAni::Refresh	include/Gruntz/SBI_ImageSetAni.h	0	ours			9750cf55a93f	pending	
-method:CSBI_ImageSetAni::Render	method	CSBI_ImageSetAni::Render	include/Gruntz/SBI_ImageSetAni.h	0	ours			9750cf55a93f	pending	
-method:CSBI_ImageSetAni::SerializeFields	method	CSBI_ImageSetAni::SerializeFields	include/Gruntz/SBI_ImageSetAni.h	2	ours			9750cf55a93f	pending	
-method:CSBI_ImageSetAni::SetRange	method	CSBI_ImageSetAni::SetRange	include/Gruntz/SBI_ImageSetAni.h	8	ours			9750cf55a93f	pending	
-method:CSBI_StatzTabArrow::SetSampledDirection	method	CSBI_StatzTabArrow::SetSampledDirection	include/Gruntz/SBI_ImageSetAni.h	2	ours			9750cf55a93f	pending	
-method:CSBI_StatzTabArrow::SetUnsampledDirection	method	CSBI_StatzTabArrow::SetUnsampledDirection	include/Gruntz/SBI_ImageSetAni.h	2	ours			9750cf55a93f	pending	
-file:SBI_MenuItem.h	file	SBI_MenuItem.h	include/Gruntz/SBI_MenuItem.h	6	ours			f3ff450a5381	pending	
+field:CSBI_ImageSetAni::m_frameDelayMs	field	CSBI_ImageSetAni::m_frameDelayMs	include/Gruntz/SBI_ImageSetAni.h	10	ours			9e878337636b	keep	milliseconds per frame, compared with timeGetTime differences; now u32
+field:CSBI_ImageSetAni::m_frameEnd	field	CSBI_ImageSetAni::m_frameEnd	include/Gruntz/SBI_ImageSetAni.h	15	ours			9e878337636b	keep	last frame of the range
+field:CSBI_ImageSetAni::m_frameStart	field	CSBI_ImageSetAni::m_frameStart	include/Gruntz/SBI_ImageSetAni.h	17	ours			9e878337636b	keep	first frame of the range
+field:CSBI_ImageSetAni::m_frameStep	field	CSBI_ImageSetAni::m_frameStep	include/Gruntz/SBI_ImageSetAni.h	9	ours			9e878337636b	keep	signed step, 0 holds the frame
+field:CSBI_ImageSetAni::m_lastFrameTimeMs	field	CSBI_ImageSetAni::m_lastFrameTimeMs	include/Gruntz/SBI_ImageSetAni.h	7	ours			9e878337636b	keep	timeGetTime of the last step; now u32
+field:CSBI_ImageSetAni::m_looping	field	CSBI_ImageSetAni::m_looping	include/Gruntz/SBI_ImageSetAni.h	9	ours			9e878337636b	keep	restart at the end or stop; now b32
+method:CSBI_ImageSetAni::Init	method	CSBI_ImageSetAni::Init	include/Gruntz/SBI_ImageSetAni.h	4	ours			9750cf55a93f	keep	slot 13, the setup of an animated item; see the proposals on one name for the four setup methods
+method:CSBI_ImageSetAni::Refresh	method	CSBI_ImageSetAni::Refresh	include/Gruntz/SBI_ImageSetAni.h	0	ours			9750cf55a93f	keep	override of slot 4, the per-tick update; no override reads the elapsed time it is given
+method:CSBI_ImageSetAni::Render	method	CSBI_ImageSetAni::Render	include/Gruntz/SBI_ImageSetAni.h	0	ours			9750cf55a93f	keep	override of slot 5: draws the item into the back buffer
+method:CSBI_ImageSetAni::SerializeFields	method	CSBI_ImageSetAni::SerializeFields	include/Gruntz/SBI_ImageSetAni.h	2	ours			9750cf55a93f	keep	override of slot 1: every reader and writer passes it a save-game stream; one name across the family
+method:CSBI_ImageSetAni::SetRange	method	CSBI_ImageSetAni::SetRange	include/Gruntz/SBI_ImageSetAni.h	8	ours			9750cf55a93f	keep	slot 14: sets start, end, step, looping and delay
+method:CSBI_StatzTabArrow::SetSampledDirection	method	CSBI_StatzTabArrow::SetSampledDirection	include/Gruntz/SBI_ImageSetAni.h	2	ours			9750cf55a93f	keep	the arrow of a unit whose side tab is out points at the side the tab is on (ARROW art, frames 1 left and 4 right)
+method:CSBI_StatzTabArrow::SetUnsampledDirection	method	CSBI_StatzTabArrow::SetUnsampledDirection	include/Gruntz/SBI_ImageSetAni.h	2	ours			9750cf55a93f	keep	the arrow of a unit without a side tab points away from that side (ARROW art)
+file:SBI_MenuItem.h	file	SBI_MenuItem.h	include/Gruntz/SBI_MenuItem.h	6	ours			f3ff450a5381	keep	named for CSBI_MenuItem (RTTI)
 class:CSBI_MenuItem	class	CSBI_MenuItem	include/Gruntz/SBI_MenuItem.h	69	rtti	RTTI class CSBI_MenuItem		7ace74da79a6	auto:rtti	
-field:CSBI_MenuItem::m_state	field	CSBI_MenuItem::m_state	include/Gruntz/SBI_MenuItem.h	13	ours			0b9cec7f916d	pending	
-field:CSBI_MenuItem::m_stateFrames	field	CSBI_MenuItem::m_stateFrames	include/Gruntz/SBI_MenuItem.h	8	ours			0b9cec7f916d	pending	
-method:CSBI_MenuItem::ClearHighlight	method	CSBI_MenuItem::ClearHighlight	include/Gruntz/SBI_MenuItem.h	15	ours			9bf5c21b5176	pending	
-method:CSBI_MenuItem::ClearMatchingState	method	CSBI_MenuItem::ClearMatchingState	include/Gruntz/SBI_MenuItem.h	54	ours			9bf5c21b5176	pending	
-method:CSBI_MenuItem::Refresh	method	CSBI_MenuItem::Refresh	include/Gruntz/SBI_MenuItem.h	0	ours			9bf5c21b5176	pending	
-method:CSBI_MenuItem::Render	method	CSBI_MenuItem::Render	include/Gruntz/SBI_MenuItem.h	0	ours			9bf5c21b5176	pending	
-method:CSBI_MenuItem::Reset	method	CSBI_MenuItem::Reset	include/Gruntz/SBI_MenuItem.h	1	ours			9bf5c21b5176	pending	
-method:CSBI_MenuItem::ResolveFrame	method	CSBI_MenuItem::ResolveFrame	include/Gruntz/SBI_MenuItem.h	3	ours			9bf5c21b5176	pending	
-method:CSBI_MenuItem::SerializeFields	method	CSBI_MenuItem::SerializeFields	include/Gruntz/SBI_MenuItem.h	16	ours			9bf5c21b5176	pending	
-method:CSBI_MenuItem::SetState	method	CSBI_MenuItem::SetState	include/Gruntz/SBI_MenuItem.h	19	ours			9bf5c21b5176	pending	
-method:CSBI_MenuItem::SetupImage	method	CSBI_MenuItem::SetupImage	include/Gruntz/SBI_MenuItem.h	22	ours			9bf5c21b5176	pending	
-file:SBI_SideTab.h	file	SBI_SideTab.h	include/Gruntz/SBI_SideTab.h	2	ours			21d976184178	pending	
+field:CSBI_MenuItem::m_state	field	CSBI_MenuItem::m_state	include/Gruntz/SBI_MenuItem.h	13	ours			0b9cec7f916d	keep	SbiMenuItemState
+field:CSBI_MenuItem::m_stateFrames	field	CSBI_MenuItem::m_stateFrames	include/Gruntz/SBI_MenuItem.h	8	ours			0b9cec7f916d	keep	one frame per SbiMenuItemState
+method:CSBI_MenuItem::ClearHighlight	method	CSBI_MenuItem::ClearHighlight	include/Gruntz/SBI_MenuItem.h	15	ours			9bf5c21b5176	keep	highlight back to normal
+method:CSBI_MenuItem::ClearMatchingState	method	CSBI_MenuItem::ClearMatchingState	include/Gruntz/SBI_MenuItem.h	54	ours			9bf5c21b5176	keep	back to normal when the item is in the state given
+method:CSBI_MenuItem::Refresh	method	CSBI_MenuItem::Refresh	include/Gruntz/SBI_MenuItem.h	0	ours			9bf5c21b5176	keep	override of slot 4, the per-tick update; no override reads the elapsed time it is given
+method:CSBI_MenuItem::Render	method	CSBI_MenuItem::Render	include/Gruntz/SBI_MenuItem.h	0	ours			9bf5c21b5176	keep	override of slot 5: draws the item into the back buffer
+method:CSBI_MenuItem::Reset	method	CSBI_MenuItem::Reset	include/Gruntz/SBI_MenuItem.h	1	ours			9bf5c21b5176	keep	override of slot 3: clears the image pointers; the destructors call it
+method:CSBI_MenuItem::ResolveFrame	method	CSBI_MenuItem::ResolveFrame	include/Gruntz/SBI_MenuItem.h	3	ours			9bf5c21b5176	keep	looks the state frames up by key and picks one
+method:CSBI_MenuItem::SerializeFields	method	CSBI_MenuItem::SerializeFields	include/Gruntz/SBI_MenuItem.h	16	ours			9bf5c21b5176	keep	override of slot 1: every reader and writer passes it a save-game stream; one name across the family
+method:CSBI_MenuItem::SetState	method	CSBI_MenuItem::SetState	include/Gruntz/SBI_MenuItem.h	19	ours			9bf5c21b5176	keep	sets m_state and its frame; a selected tab rebuilds the bar
+method:CSBI_MenuItem::SetupImage	method	CSBI_MenuItem::SetupImage	include/Gruntz/SBI_MenuItem.h	22	ours			9bf5c21b5176	keep	slot 11, introduced by CSBI_Image; see the proposals on one name for the four setup methods
+file:SBI_SideTab.h	file	SBI_SideTab.h	include/Gruntz/SBI_SideTab.h	2	ours			21d976184178	keep	named for CSBI_SideTab (RTTI)
 class:CSBI_SideTab	class	CSBI_SideTab	include/Gruntz/SBI_SideTab.h	12	rtti	RTTI class CSBI_SideTab		982cb5e037dd	auto:rtti	
-field:CSBI_SideTab::m_backgroundImage	field	CSBI_SideTab::m_backgroundImage	include/Gruntz/SBI_SideTab.h	8	ours			dbf297a18354	pending	
-field:CSBI_SideTab::m_drawPosition	field	CSBI_SideTab::m_drawPosition	include/Gruntz/SBI_SideTab.h	11	ours			dbf297a18354	pending	
-field:CSBI_SideTab::m_hasSample	field	CSBI_SideTab::m_hasSample	include/Gruntz/SBI_SideTab.h	7	ours			dbf297a18354	pending	
-field:CSBI_SideTab::m_iconImage	field	CSBI_SideTab::m_iconImage	include/Gruntz/SBI_SideTab.h	6	ours			dbf297a18354	pending	
-field:CSBI_SideTab::m_iconIndex	field	CSBI_SideTab::m_iconIndex	include/Gruntz/SBI_SideTab.h	8	ours			dbf297a18354	pending	
-field:CSBI_SideTab::m_iconOffsetX	field	CSBI_SideTab::m_iconOffsetX	include/Gruntz/SBI_SideTab.h	7	ours			dbf297a18354	pending	
-field:CSBI_SideTab::m_onLeft	field	CSBI_SideTab::m_onLeft	include/Gruntz/SBI_SideTab.h	5	ours			dbf297a18354	pending	
-field:CSBI_SideTab::m_playerIndex	field	CSBI_SideTab::m_playerIndex	include/Gruntz/SBI_SideTab.h	6	ours			dbf297a18354	pending	
-field:CSBI_SideTab::m_sampleMode	field	CSBI_SideTab::m_sampleMode	include/Gruntz/SBI_SideTab.h	12	ours			dbf297a18354	pending	
-field:CSBI_SideTab::m_unitIndex	field	CSBI_SideTab::m_unitIndex	include/Gruntz/SBI_SideTab.h	7	ours			dbf297a18354	pending	
-method:CSBI_SideTab::Initialize	method	CSBI_SideTab::Initialize	include/Gruntz/SBI_SideTab.h	1	ours			d992ac3dc9d3	pending	
-method:CSBI_SideTab::Refresh	method	CSBI_SideTab::Refresh	include/Gruntz/SBI_SideTab.h	0	ours			d992ac3dc9d3	pending	
-method:CSBI_SideTab::Render	method	CSBI_SideTab::Render	include/Gruntz/SBI_SideTab.h	0	ours			d992ac3dc9d3	pending	
-method:CSBI_SideTab::Reset	method	CSBI_SideTab::Reset	include/Gruntz/SBI_SideTab.h	1	ours			d992ac3dc9d3	pending	
-method:CSBI_SideTab::SerializeFields	method	CSBI_SideTab::SerializeFields	include/Gruntz/SBI_SideTab.h	1	ours			d992ac3dc9d3	pending	
-method:CSBI_SideTab::UpdateSampleIcon	method	CSBI_SideTab::UpdateSampleIcon	include/Gruntz/SBI_SideTab.h	2	ours			d992ac3dc9d3	pending	
+field:CSBI_SideTab::m_backgroundImage	field	CSBI_SideTab::m_backgroundImage	include/Gruntz/SBI_SideTab.h	8	ours			dbf297a18354	keep	the tab itself
+field:CSBI_SideTab::m_drawPosition	field	CSBI_SideTab::m_drawPosition	include/Gruntz/SBI_SideTab.h	11	ours			dbf297a18354	keep	where both images are drawn
+field:CSBI_SideTab::m_hasSample	field	CSBI_SideTab::m_hasSample	include/Gruntz/SBI_SideTab.h	7	ours			dbf297a18354	keep	result of UpdateSampleIcon, guards Render; now b32
+field:CSBI_SideTab::m_iconImage	field	CSBI_SideTab::m_iconImage	include/Gruntz/SBI_SideTab.h	6	ours			dbf297a18354	keep	the small icon on the tab
+field:CSBI_SideTab::m_iconIndex	field	CSBI_SideTab::m_iconIndex	include/Gruntz/SBI_SideTab.h	8	ours			dbf297a18354	keep	its frame in STATZTAB_SMALLICONZ
+field:CSBI_SideTab::m_iconOffsetX	field	CSBI_SideTab::m_iconOffsetX	include/Gruntz/SBI_SideTab.h	7	ours			dbf297a18354	keep	one pixel towards the bar
+field:CSBI_SideTab::m_onLeft	field	CSBI_SideTab::m_onLeft	include/Gruntz/SBI_SideTab.h	5	ours			dbf297a18354	keep	the tab is on the left of the bar; now b32
+field:CSBI_SideTab::m_playerIndex	field	CSBI_SideTab::m_playerIndex	include/Gruntz/SBI_SideTab.h	6	ours			dbf297a18354	keep	first index of UnitAt
+field:CSBI_SideTab::m_sampleMode	field	CSBI_SideTab::m_sampleMode	include/Gruntz/SBI_SideTab.h	14	ours			dbf297a18354	keep	StatusSampleMode: health, tool or toy
+field:CSBI_SideTab::m_unitIndex	field	CSBI_SideTab::m_unitIndex	include/Gruntz/SBI_SideTab.h	7	ours			dbf297a18354	keep	second index of UnitAt
+method:CSBI_SideTab::Initialize	method	CSBI_SideTab::Initialize	include/Gruntz/SBI_SideTab.h	1	ours			d992ac3dc9d3	keep	the setup of a side tab; see the proposals on one name for the four setup methods
+method:CSBI_SideTab::Refresh	method	CSBI_SideTab::Refresh	include/Gruntz/SBI_SideTab.h	0	ours			d992ac3dc9d3	keep	override of slot 4, the per-tick update; no override reads the elapsed time it is given
+method:CSBI_SideTab::Render	method	CSBI_SideTab::Render	include/Gruntz/SBI_SideTab.h	0	ours			d992ac3dc9d3	keep	override of slot 5: draws the item into the back buffer
+method:CSBI_SideTab::Reset	method	CSBI_SideTab::Reset	include/Gruntz/SBI_SideTab.h	1	ours			d992ac3dc9d3	keep	override of slot 3: clears the image pointers; the destructors call it
+method:CSBI_SideTab::SerializeFields	method	CSBI_SideTab::SerializeFields	include/Gruntz/SBI_SideTab.h	1	ours			d992ac3dc9d3	keep	override of slot 1: every reader and writer passes it a save-game stream; one name across the family
+method:CSBI_SideTab::UpdateSampleIcon	method	CSBI_SideTab::UpdateSampleIcon	include/Gruntz/SBI_SideTab.h	2	ours			d992ac3dc9d3	keep	picks the icon for the sample mode
 file:SFSelectDevice.h	file	SFSelectDevice.h	include/Gruntz/SFSelectDevice.h	2	ours			8df88291abf0	pending	
 enumerator:SF_DEVICE_RATING_UNUSABLE	enumerator	SF_DEVICE_RATING_UNUSABLE	include/Gruntz/SFSelectDevice.h	1	ours			aab58c32c26f	pending	
 global:g_sfCandidateSampleBytes	global	g_sfCandidateSampleBytes	include/Gruntz/SFSelectDevice.h	2	ours			ece34a5733df	pending	
@@ -7443,7 +7453,7 @@ enumerator:SbiCommandId::SBICMD_MULTIPLAYER_HEAD3	enumerator	SbiCommandId::SBICM
 enumerator:SbiCommandId::SBICMD_MULTIPLAYER_HEAD4	enumerator	SbiCommandId::SBICMD_MULTIPLAYER_HEAD4	include/Gruntz/SbiCommandId.h	2	ours			c7173a910574	pending	
 enumerator:SbiCommandId::SBICMD_MULTIPLAYER_HEAD_FIRST	enumerator	SbiCommandId::SBICMD_MULTIPLAYER_HEAD_FIRST	include/Gruntz/SbiCommandId.h	2	ours			c7173a910574	pending	
 enumerator:SbiCommandId::SBICMD_MULTIPLAYER_HEAD_LAST	enumerator	SbiCommandId::SBICMD_MULTIPLAYER_HEAD_LAST	include/Gruntz/SbiCommandId.h	1	ours			c7173a910574	pending	
-enumerator:SbiCommandId::SBICMD_NONE	enumerator	SbiCommandId::SBICMD_NONE	include/Gruntz/SbiCommandId.h	2	ours			c7173a910574	pending	
+enumerator:SbiCommandId::SBICMD_NONE	enumerator	SbiCommandId::SBICMD_NONE	include/Gruntz/SbiCommandId.h	1	ours			c7173a910574	pending	
 enumerator:SbiCommandId::SBICMD_PAUSE	enumerator	SbiCommandId::SBICMD_PAUSE	include/Gruntz/SbiCommandId.h	4	ours			c7173a910574	pending	
 enumerator:SbiCommandId::SBICMD_QUIT	enumerator	SbiCommandId::SBICMD_QUIT	include/Gruntz/SbiCommandId.h	3	ours			c7173a910574	pending	
 enumerator:SbiCommandId::SBICMD_RESOURCE_BELT_BRICKS	enumerator	SbiCommandId::SBICMD_RESOURCE_BELT_BRICKS	include/Gruntz/SbiCommandId.h	1	ours			c7173a910574	pending	
@@ -7516,7 +7526,7 @@ enumerator:SbiMachineState::MACHINE_WAKING	enumerator	SbiMachineState::MACHINE_W
 file:SbiMenuItemState.h	file	SbiMenuItemState.h	include/Gruntz/SbiMenuItemState.h	22	ours			bd1188db480d	pending	
 enum:SbiMenuItemState	enum	SbiMenuItemState	include/Gruntz/SbiMenuItemState.h	7	ours			2facbe06381f	pending	
 enumerator:SbiMenuItemState::MENUITEM_DISABLED	enumerator	SbiMenuItemState::MENUITEM_DISABLED	include/Gruntz/SbiMenuItemState.h	2	ours			8ce238ae1e3e	pending	
-enumerator:SbiMenuItemState::MENUITEM_HIGHLIGHT	enumerator	SbiMenuItemState::MENUITEM_HIGHLIGHT	include/Gruntz/SbiMenuItemState.h	7	ours			8ce238ae1e3e	pending	
+enumerator:SbiMenuItemState::MENUITEM_HIGHLIGHT	enumerator	SbiMenuItemState::MENUITEM_HIGHLIGHT	include/Gruntz/SbiMenuItemState.h	8	ours			8ce238ae1e3e	pending	
 enumerator:SbiMenuItemState::MENUITEM_NORMAL	enumerator	SbiMenuItemState::MENUITEM_NORMAL	include/Gruntz/SbiMenuItemState.h	5	ours			8ce238ae1e3e	pending	
 enumerator:SbiMenuItemState::MENUITEM_SELECTED	enumerator	SbiMenuItemState::MENUITEM_SELECTED	include/Gruntz/SbiMenuItemState.h	20	ours			8ce238ae1e3e	pending	
 enumerator:SbiMenuItemState::MENUITEM_UNSET	enumerator	SbiMenuItemState::MENUITEM_UNSET	include/Gruntz/SbiMenuItemState.h	1	ours			8ce238ae1e3e	pending	
@@ -7549,7 +7559,7 @@ method:CSecretTeleporterTrigger::SerializeDispatch	method	CSecretTeleporterTrigg
 method:CSecretTeleporterTrigger::SpawnTeleporter	method	CSecretTeleporterTrigger::SpawnTeleporter	include/Gruntz/SecretTeleporterTrigger.h	1	ours			d80960b41ac4	pending	
 file:SerialArchive.h	file	SerialArchive.h	include/Gruntz/SerialArchive.h	180	ours			0636da84f360	pending	
 enum:SerialMode	enum	SerialMode	include/Gruntz/SerialArchive.h	199	ours			103d3f2aab04	pending	
-enumerator:SERIAL_NAME_LEN	enumerator	SERIAL_NAME_LEN	include/Gruntz/SerialArchive.h	219	ours			f781174f84af	pending	
+enumerator:SERIAL_NAME_LEN	enumerator	SERIAL_NAME_LEN	include/Gruntz/SerialArchive.h	210	ours			f781174f84af	pending	
 enumerator:SerialMode::SERIAL_CREATE	enumerator	SerialMode::SERIAL_CREATE	include/Gruntz/SerialArchive.h	2	ours			f781174f84af	pending	
 enumerator:SerialMode::SERIAL_CREATE_BY_SERIAL_ID	enumerator	SerialMode::SERIAL_CREATE_BY_SERIAL_ID	include/Gruntz/SerialArchive.h	2	ours			f781174f84af	pending	
 enumerator:SerialMode::SERIAL_LOAD	enumerator	SerialMode::SERIAL_LOAD	include/Gruntz/SerialArchive.h	96	ours			f781174f84af	pending	
@@ -7572,15 +7582,20 @@ file:SerialRecords.h	file	SerialRecords.h	include/Gruntz/SerialRecords.h	66	ours
 function:SerializeClockPair	function	SerializeClockPair	include/Gruntz/SerialRecords.h	25	ours			9d911098ea61	pending	
 file:SerialRefLookup.h	file	SerialRefLookup.h	include/Gruntz/SerialRefLookup.h	8	ours			56e8b6f17b11	pending	
 function:LookupSpriteObjectById	function	LookupSpriteObjectById	include/Gruntz/SerialRefLookup.h	15	ours			19e0a8ba6f43	pending	
-file:SerialWorkerRefMacros.h	file	SerialWorkerRefMacros.h	include/Gruntz/SerialWorkerRefMacros.h	13	ours			add82be797a5	pending	
-macro:GS_IDXREF	macro	GS_IDXREF	include/Gruntz/SerialWorkerRefMacros.h	14	ours			f4222c301a8c	pending	
-macro:GS_NAMEREF	macro	GS_NAMEREF	include/Gruntz/SerialWorkerRefMacros.h	3	ours			f4222c301a8c	pending	
+file:SerialRefMacros.h	file	SerialRefMacros.h	include/Gruntz/SerialRefMacros.h	7	ours			146ebeebeb0c	keep	new key; the self-contained reference macros, to replace those of SerialWorkerRefMacros.h
+macro:SERIAL_READ_FRAME_REF	macro	SERIAL_READ_FRAME_REF	include/Gruntz/SerialRefMacros.h	17	ours			a48dc110a501	keep	new key; reads the set name and the index of one frame
+macro:SERIAL_READ_IMAGE_SET_REF	macro	SERIAL_READ_IMAGE_SET_REF	include/Gruntz/SerialRefMacros.h	5	ours			a48dc110a501	keep	new key; reads the name of one image set
+macro:SERIAL_WRITE_FRAME_REF	macro	SERIAL_WRITE_FRAME_REF	include/Gruntz/SerialRefMacros.h	17	ours			a48dc110a501	keep	new key; writes the set name and the index of one frame
+macro:SERIAL_WRITE_IMAGE_SET_REF	macro	SERIAL_WRITE_IMAGE_SET_REF	include/Gruntz/SerialRefMacros.h	5	ours			a48dc110a501	keep	new key; writes the name of one image set
+file:SerialWorkerRefMacros.h	file	SerialWorkerRefMacros.h	include/Gruntz/SerialWorkerRefMacros.h	8	ours			add82be797a5	pending	
+macro:GS_IDXREF	macro	GS_IDXREF	include/Gruntz/SerialWorkerRefMacros.h	0	ours			f4222c301a8c	pending	
+macro:GS_NAMEREF	macro	GS_NAMEREF	include/Gruntz/SerialWorkerRefMacros.h	0	ours			f4222c301a8c	pending	
 macro:SERIAL_READ_ANIMATION	macro	SERIAL_READ_ANIMATION	include/Gruntz/SerialWorkerRefMacros.h	30	ours			f4222c301a8c	pending	
-macro:SERIAL_READ_FRAME	macro	SERIAL_READ_FRAME	include/Gruntz/SerialWorkerRefMacros.h	12	ours			f4222c301a8c	pending	
-macro:SERIAL_READ_IMAGE_SET	macro	SERIAL_READ_IMAGE_SET	include/Gruntz/SerialWorkerRefMacros.h	6	ours			f4222c301a8c	pending	
+macro:SERIAL_READ_FRAME	macro	SERIAL_READ_FRAME	include/Gruntz/SerialWorkerRefMacros.h	10	ours			f4222c301a8c	pending	
+macro:SERIAL_READ_IMAGE_SET	macro	SERIAL_READ_IMAGE_SET	include/Gruntz/SerialWorkerRefMacros.h	5	ours			f4222c301a8c	pending	
 macro:SERIAL_WRITE_ANIMATION	macro	SERIAL_WRITE_ANIMATION	include/Gruntz/SerialWorkerRefMacros.h	30	ours			f4222c301a8c	pending	
-macro:SERIAL_WRITE_FRAME	macro	SERIAL_WRITE_FRAME	include/Gruntz/SerialWorkerRefMacros.h	21	ours			f4222c301a8c	pending	
-macro:SERIAL_WRITE_IMAGE_SET	macro	SERIAL_WRITE_IMAGE_SET	include/Gruntz/SerialWorkerRefMacros.h	8	ours			f4222c301a8c	pending	
+macro:SERIAL_WRITE_FRAME	macro	SERIAL_WRITE_FRAME	include/Gruntz/SerialWorkerRefMacros.h	5	ours			f4222c301a8c	pending	
+macro:SERIAL_WRITE_IMAGE_SET	macro	SERIAL_WRITE_IMAGE_SET	include/Gruntz/SerialWorkerRefMacros.h	4	ours			f4222c301a8c	pending	
 file:ShapeFaderConfig.h	file	ShapeFaderConfig.h	include/Gruntz/ShapeFaderConfig.h	3	ours			e391de287cdb	pending	
 class:CShapeFaderConfig	class	CShapeFaderConfig	include/Gruntz/ShapeFaderConfig.h	4	ours			23d807960b94	pending	
 field:CShapeFaderConfig::m_halfWidth	field	CShapeFaderConfig::m_halfWidth	include/Gruntz/ShapeFaderConfig.h	2	ours			a8cc826623ec	pending	
@@ -7932,50 +7947,51 @@ enumerator:ResourceSlotRow::RESOURCE_ROW_LOWER_MIDDLE	enumerator	ResourceSlotRow
 enumerator:ResourceSlotRow::RESOURCE_ROW_NONE	enumerator	ResourceSlotRow::RESOURCE_ROW_NONE	include/Gruntz/StatusBarHighlightRow.h	5	ours			a1eba2bf195d	pending	
 enumerator:ResourceSlotRow::RESOURCE_ROW_TOP	enumerator	ResourceSlotRow::RESOURCE_ROW_TOP	include/Gruntz/StatusBarHighlightRow.h	6	ours			a1eba2bf195d	pending	
 enumerator:ResourceSlotRow::RESOURCE_ROW_UPPER_MIDDLE	enumerator	ResourceSlotRow::RESOURCE_ROW_UPPER_MIDDLE	include/Gruntz/StatusBarHighlightRow.h	6	ours			a1eba2bf195d	pending	
-file:StatusBarItem.h	file	StatusBarItem.h	include/Gruntz/StatusBarItem.h	28	ours			6ccba3d89610	pending	
-class:CStatusBarItem	class	CStatusBarItem	include/Gruntz/StatusBarItem.h	49	rtti	RTTI class CStatusBarItem		608294a9ee7b	auto:rtti	
-field:CStatusBarItem::m_cmd	field	CStatusBarItem::m_cmd	include/Gruntz/StatusBarItem.h	16	ours			66fc78d95e3e	pending	
-field:CStatusBarItem::m_enabled	field	CStatusBarItem::m_enabled	include/Gruntz/StatusBarItem.h	6	ours			66fc78d95e3e	pending	
-field:CStatusBarItem::m_host	field	CStatusBarItem::m_host	include/Gruntz/StatusBarItem.h	14	ours			66fc78d95e3e	pending	
-field:CStatusBarItem::m_kind	field	CStatusBarItem::m_kind	include/Gruntz/StatusBarItem.h	17	ours			66fc78d95e3e	pending	
-field:CStatusBarItem::m_owner	field	CStatusBarItem::m_owner	include/Gruntz/StatusBarItem.h	10	ours			66fc78d95e3e	pending	
-field:CStatusBarItem::m_rect	field	CStatusBarItem::m_rect	include/Gruntz/StatusBarItem.h	65	ours			66fc78d95e3e	pending	
-field:CStatusBarItem::m_redrawFrames	field	CStatusBarItem::m_redrawFrames	include/Gruntz/StatusBarItem.h	30	ours			66fc78d95e3e	pending	
-field:CStatusBarItem::m_tab	field	CStatusBarItem::m_tab	include/Gruntz/StatusBarItem.h	10	ours			66fc78d95e3e	pending	
-method:CStatusBarItem::ContainsPoint	method	CStatusBarItem::ContainsPoint	include/Gruntz/StatusBarItem.h	4	ours			a837122dde87	pending	
-method:CStatusBarItem::GetBounds	method	CStatusBarItem::GetBounds	include/Gruntz/StatusBarItem.h	1	ours		accessor:m_rect	c1f5e8733c62	pending	
-method:CStatusBarItem::GetCommandId	method	CStatusBarItem::GetCommandId	include/Gruntz/StatusBarItem.h	4	ours		accessor:m_cmd	5318b7f9f8f5	pending	
-method:CStatusBarItem::GetKind	method	CStatusBarItem::GetKind	include/Gruntz/StatusBarItem.h	1	ours			a837122dde87	pending	
-method:CStatusBarItem::GetTab	method	CStatusBarItem::GetTab	include/Gruntz/StatusBarItem.h	4	ours			a837122dde87	pending	
-method:CStatusBarItem::Initialize	method	CStatusBarItem::Initialize	include/Gruntz/StatusBarItem.h	6	ours			a837122dde87	pending	
-method:CStatusBarItem::IsEnabled	method	CStatusBarItem::IsEnabled	include/Gruntz/StatusBarItem.h	5	ours			a837122dde87	pending	
-method:CStatusBarItem::OnClick	method	CStatusBarItem::OnClick	include/Gruntz/StatusBarItem.h	1	ours			a837122dde87	pending	
-method:CStatusBarItem::OnDoubleClick	method	CStatusBarItem::OnDoubleClick	include/Gruntz/StatusBarItem.h	1	ours			a837122dde87	pending	
-method:CStatusBarItem::OnPointerDrag	method	CStatusBarItem::OnPointerDrag	include/Gruntz/StatusBarItem.h	1	ours			a837122dde87	pending	
-method:CStatusBarItem::Refresh	method	CStatusBarItem::Refresh	include/Gruntz/StatusBarItem.h	3	ours			a837122dde87	pending	
-method:CStatusBarItem::Render	method	CStatusBarItem::Render	include/Gruntz/StatusBarItem.h	3	ours			a837122dde87	pending	
-method:CStatusBarItem::RequestRedraw	method	CStatusBarItem::RequestRedraw	include/Gruntz/StatusBarItem.h	14	ours			a837122dde87	pending	
-method:CStatusBarItem::Reset	method	CStatusBarItem::Reset	include/Gruntz/StatusBarItem.h	1	ours			a837122dde87	pending	
-method:CStatusBarItem::SerializeFields	method	CStatusBarItem::SerializeFields	include/Gruntz/StatusBarItem.h	9	ours			a837122dde87	pending	
-method:CStatusBarItem::SetBounds	method	CStatusBarItem::SetBounds	include/Gruntz/StatusBarItem.h	4	ours			a837122dde87	pending	
-method:CStatusBarItem::SetEnabled	method	CStatusBarItem::SetEnabled	include/Gruntz/StatusBarItem.h	16	ours			a837122dde87	pending	
-method:CStatusBarItem::Setup	method	CStatusBarItem::Setup	include/Gruntz/StatusBarItem.h	0	ours			a837122dde87	pending	
-method:CStatusBarItem::UnusedPointerAction	method	CStatusBarItem::UnusedPointerAction	include/Gruntz/StatusBarItem.h	0	ours			a837122dde87	pending	
-file:StatusBarItemKind.h	file	StatusBarItemKind.h	include/Gruntz/StatusBarItemKind.h	28	ours			663b933674e0	pending	
-enum:StatusBarItemKind	enum	StatusBarItemKind	include/Gruntz/StatusBarItemKind.h	2	ours			01ff8b8bbd00	pending	
-enumerator:StatusBarItemKind::SBI_KIND_BASE	enumerator	StatusBarItemKind::SBI_KIND_BASE	include/Gruntz/StatusBarItemKind.h	1	ours			d75a91afb3c4	pending	
-enumerator:StatusBarItemKind::SBI_KIND_GRUNT_MACHINE	enumerator	StatusBarItemKind::SBI_KIND_GRUNT_MACHINE	include/Gruntz/StatusBarItemKind.h	1	ours			d75a91afb3c4	pending	
-enumerator:StatusBarItemKind::SBI_KIND_IMAGE	enumerator	StatusBarItemKind::SBI_KIND_IMAGE	include/Gruntz/StatusBarItemKind.h	1	ours			d75a91afb3c4	pending	
-enumerator:StatusBarItemKind::SBI_KIND_IMAGE_SET	enumerator	StatusBarItemKind::SBI_KIND_IMAGE_SET	include/Gruntz/StatusBarItemKind.h	1	ours			d75a91afb3c4	pending	
-enumerator:StatusBarItemKind::SBI_KIND_IMAGE_SET_ANI	enumerator	StatusBarItemKind::SBI_KIND_IMAGE_SET_ANI	include/Gruntz/StatusBarItemKind.h	1	ours			d75a91afb3c4	pending	
-enumerator:StatusBarItemKind::SBI_KIND_MENU_ITEM	enumerator	StatusBarItemKind::SBI_KIND_MENU_ITEM	include/Gruntz/StatusBarItemKind.h	3	ours			d75a91afb3c4	pending	
-enumerator:StatusBarItemKind::SBI_KIND_RECT_ONLY	enumerator	StatusBarItemKind::SBI_KIND_RECT_ONLY	include/Gruntz/StatusBarItemKind.h	1	ours			d75a91afb3c4	pending	
-enumerator:StatusBarItemKind::SBI_KIND_STATZ_TAB_ARROW	enumerator	StatusBarItemKind::SBI_KIND_STATZ_TAB_ARROW	include/Gruntz/StatusBarItemKind.h	1	ours			d75a91afb3c4	pending	
-enumerator:StatusBarItemKind::SBI_KIND_STATZ_TAB_GRUNT_BAR	enumerator	StatusBarItemKind::SBI_KIND_STATZ_TAB_GRUNT_BAR	include/Gruntz/StatusBarItemKind.h	1	ours			d75a91afb3c4	pending	
-enumerator:StatusBarItemKind::SBI_KIND_WARLORD_HEAD	enumerator	StatusBarItemKind::SBI_KIND_WARLORD_HEAD	include/Gruntz/StatusBarItemKind.h	1	ours			d75a91afb3c4	pending	
-enumerator:StatusBarItemKind::SBI_KIND_WELL_GOO	enumerator	StatusBarItemKind::SBI_KIND_WELL_GOO	include/Gruntz/StatusBarItemKind.h	1	ours			d75a91afb3c4	pending	
+file:StatusBarItem.h	file	StatusBarItem.h	include/Gruntz/StatusBarItem.h	28	ours			6ccba3d89610	keep	named for CStatusBarItem (RTTI)
+class:CStatusBarItem	class	CStatusBarItem	include/Gruntz/StatusBarItem.h	56	rtti	RTTI class CStatusBarItem		608294a9ee7b	auto:rtti	
+enumerator:SBI_DEFAULT	enumerator	SBI_DEFAULT	include/Gruntz/StatusBarItem.h	30	ours			d493a1996560	keep	new key; as a frame or a delay: the set's own value, or the current one
+enumerator:SBI_REDRAW_FRAMES	enumerator	SBI_REDRAW_FRAMES	include/Gruntz/StatusBarItem.h	4	ours			d493a1996560	keep	new key; an item is drawn once into each display buffer
+field:CStatusBarItem::m_cmd	field	CStatusBarItem::m_cmd	include/Gruntz/StatusBarItem.h	7	ours			66fc78d95e3e	keep	the SbiCommandId; the accessor GetCommandId spells the word out
+field:CStatusBarItem::m_enabled	field	CStatusBarItem::m_enabled	include/Gruntz/StatusBarItem.h	6	ours			66fc78d95e3e	keep	hit tests skip a disabled item
+field:CStatusBarItem::m_kind	field	CStatusBarItem::m_kind	include/Gruntz/StatusBarItem.h	17	ours			66fc78d95e3e	keep	StatusBarItemKind
+field:CStatusBarItem::m_owner	field	CStatusBarItem::m_owner	include/Gruntz/StatusBarItem.h	6	ours			66fc78d95e3e	keep	the CStatusBarMgr
+field:CStatusBarItem::m_rect	field	CStatusBarItem::m_rect	include/Gruntz/StatusBarItem.h	56	ours			66fc78d95e3e	keep	the class name CSBI_RectOnly (RTTI) has the word
+field:CStatusBarItem::m_redrawFrames	field	CStatusBarItem::m_redrawFrames	include/Gruntz/StatusBarItem.h	35	ours			66fc78d95e3e	keep	how many more frames Render draws
+field:CStatusBarItem::m_tab	field	CStatusBarItem::m_tab	include/Gruntz/StatusBarItem.h	6	ours			66fc78d95e3e	keep	StatusBarTab
+field:CStatusBarItem::m_world	field	CStatusBarItem::m_world	include/Gruntz/StatusBarItem.h	10	ours			66fc78d95e3e	keep	new key, was m_host: a CGameWorld, m_world in every other class that holds one
+method:CStatusBarItem::ContainsPoint	method	CStatusBarItem::ContainsPoint	include/Gruntz/StatusBarItem.h	4	ours			a837122dde87	keep	PtInRect on m_rect
+method:CStatusBarItem::GetBounds	method	CStatusBarItem::GetBounds	include/Gruntz/StatusBarItem.h	1	ours		accessor:m_rect	c1f5e8733c62	rename:GetRect	proposal: returns m_rect; the caller is StatusBarMgr.cpp
+method:CStatusBarItem::GetCommandId	method	CStatusBarItem::GetCommandId	include/Gruntz/StatusBarItem.h	4	ours		accessor:m_cmd	5318b7f9f8f5	keep	returns m_cmd, a SbiCommandId
+method:CStatusBarItem::GetKind	method	CStatusBarItem::GetKind	include/Gruntz/StatusBarItem.h	1	ours			a837122dde87	keep	returns m_kind
+method:CStatusBarItem::GetTab	method	CStatusBarItem::GetTab	include/Gruntz/StatusBarItem.h	4	ours			a837122dde87	keep	returns m_tab
+method:CStatusBarItem::IsEnabled	method	CStatusBarItem::IsEnabled	include/Gruntz/StatusBarItem.h	5	ours			a837122dde87	keep	returns m_enabled
+method:CStatusBarItem::OnClick	method	CStatusBarItem::OnClick	include/Gruntz/StatusBarItem.h	1	ours			a837122dde87	rename:OnLButtonDown	proposal: CPlay::OnLButtonDown reaches it through CStatusBarMgr::HandleClick; the caller is in StatusBarMgr.cpp
+method:CStatusBarItem::OnDoubleClick	method	CStatusBarItem::OnDoubleClick	include/Gruntz/StatusBarItem.h	1	ours			a837122dde87	rename:OnLButtonDblClk	proposal: CPlay::OnLButtonDblClk reaches it through CStatusBarMgr::HandleDoubleClick; the caller is in StatusBarMgr.cpp
+method:CStatusBarItem::OnPointerDrag	method	CStatusBarItem::OnPointerDrag	include/Gruntz/StatusBarItem.h	1	ours			a837122dde87	rename:OnMouseMove	proposal: CPlay::OnMouseMove reaches it through CStatusBarMgr::HandlePointerDrag; the caller is in StatusBarMgr.cpp; it highlights on hover, no button is down
+method:CStatusBarItem::OnPointerRelease	method	CStatusBarItem::OnPointerRelease	include/Gruntz/StatusBarItem.h	0	ours			a837122dde87	rename:OnLButtonUp	new key, was UnusedPointerAction; proposal: with the other three handlers
+method:CStatusBarItem::Refresh	method	CStatusBarItem::Refresh	include/Gruntz/StatusBarItem.h	3	ours			a837122dde87	keep	override of slot 4, the per-tick update; no override reads the elapsed time it is given
+method:CStatusBarItem::Render	method	CStatusBarItem::Render	include/Gruntz/StatusBarItem.h	3	ours			a837122dde87	keep	override of slot 5: draws the item into the back buffer
+method:CStatusBarItem::RequestRedraw	method	CStatusBarItem::RequestRedraw	include/Gruntz/StatusBarItem.h	14	ours			a837122dde87	keep	slot 10: draws the item for the next two frames
+method:CStatusBarItem::Reset	method	CStatusBarItem::Reset	include/Gruntz/StatusBarItem.h	1	ours			a837122dde87	keep	override of slot 3: clears the image pointers; the destructors call it
+method:CStatusBarItem::SerializeFields	method	CStatusBarItem::SerializeFields	include/Gruntz/StatusBarItem.h	9	ours			a837122dde87	keep	override of slot 1: every reader and writer passes it a save-game stream; one name across the family
+method:CStatusBarItem::SetBounds	method	CStatusBarItem::SetBounds	include/Gruntz/StatusBarItem.h	4	ours			a837122dde87	rename:SetRect	proposal: sets m_rect; the four callers are in StatusBarMgr.cpp
+method:CStatusBarItem::SetEnabled	method	CStatusBarItem::SetEnabled	include/Gruntz/StatusBarItem.h	21	ours			a837122dde87	keep	sets m_enabled; now b32
+method:CStatusBarItem::Setup	method	CStatusBarItem::Setup	include/Gruntz/StatusBarItem.h	9	ours			a837122dde87	keep	slot 2: owner, world, tab, rectangle and command; the base body is what every other setup calls
+file:StatusBarItemKind.h	file	StatusBarItemKind.h	include/Gruntz/StatusBarItemKind.h	28	ours			663b933674e0	keep	named for its enum
+enum:StatusBarItemKind	enum	StatusBarItemKind	include/Gruntz/StatusBarItemKind.h	2	ours			01ff8b8bbd00	keep	type of m_kind, one enumerator per widget class; no constructor stores 10, see the CAniPlayer proposal
+enumerator:StatusBarItemKind::SBI_KIND_BASE	enumerator	StatusBarItemKind::SBI_KIND_BASE	include/Gruntz/StatusBarItemKind.h	1	ours			d75a91afb3c4	keep	the constructor of CStatusBarItem (RTTI) stores it
+enumerator:StatusBarItemKind::SBI_KIND_GRUNT_MACHINE	enumerator	StatusBarItemKind::SBI_KIND_GRUNT_MACHINE	include/Gruntz/StatusBarItemKind.h	1	ours			d75a91afb3c4	keep	the constructor of CSBI_GruntMachine (RTTI) stores it
+enumerator:StatusBarItemKind::SBI_KIND_IMAGE	enumerator	StatusBarItemKind::SBI_KIND_IMAGE	include/Gruntz/StatusBarItemKind.h	1	ours			d75a91afb3c4	keep	the constructor of CSBI_Image (RTTI) stores it
+enumerator:StatusBarItemKind::SBI_KIND_IMAGE_SET	enumerator	StatusBarItemKind::SBI_KIND_IMAGE_SET	include/Gruntz/StatusBarItemKind.h	1	ours			d75a91afb3c4	keep	the constructor of CSBI_ImageSet (RTTI) stores it
+enumerator:StatusBarItemKind::SBI_KIND_IMAGE_SET_ANI	enumerator	StatusBarItemKind::SBI_KIND_IMAGE_SET_ANI	include/Gruntz/StatusBarItemKind.h	1	ours			d75a91afb3c4	keep	the constructor of CSBI_ImageSetAni (RTTI) stores it
+enumerator:StatusBarItemKind::SBI_KIND_MENU_ITEM	enumerator	StatusBarItemKind::SBI_KIND_MENU_ITEM	include/Gruntz/StatusBarItemKind.h	3	ours			d75a91afb3c4	keep	the constructor of CSBI_MenuItem (RTTI) stores it
+enumerator:StatusBarItemKind::SBI_KIND_RECT_ONLY	enumerator	StatusBarItemKind::SBI_KIND_RECT_ONLY	include/Gruntz/StatusBarItemKind.h	1	ours			d75a91afb3c4	keep	the constructor of CSBI_RectOnly (RTTI) stores it
+enumerator:StatusBarItemKind::SBI_KIND_STATZ_TAB_ARROW	enumerator	StatusBarItemKind::SBI_KIND_STATZ_TAB_ARROW	include/Gruntz/StatusBarItemKind.h	1	ours			d75a91afb3c4	keep	the constructor of CSBI_StatzTabArrow (RTTI) stores it
+enumerator:StatusBarItemKind::SBI_KIND_STATZ_TAB_GRUNT_BAR	enumerator	StatusBarItemKind::SBI_KIND_STATZ_TAB_GRUNT_BAR	include/Gruntz/StatusBarItemKind.h	1	ours			d75a91afb3c4	keep	the constructor of CSBI_StatzTabGruntBar (RTTI) stores it
+enumerator:StatusBarItemKind::SBI_KIND_WARLORD_HEAD	enumerator	StatusBarItemKind::SBI_KIND_WARLORD_HEAD	include/Gruntz/StatusBarItemKind.h	1	ours			d75a91afb3c4	keep	the constructor of CSBI_WarlordHead (RTTI) stores it
+enumerator:StatusBarItemKind::SBI_KIND_WELL_GOO	enumerator	StatusBarItemKind::SBI_KIND_WELL_GOO	include/Gruntz/StatusBarItemKind.h	1	ours			d75a91afb3c4	keep	the constructor of CSBI_WellGoo (RTTI) stores it
 file:StatusBarMgr.h	file	StatusBarMgr.h	include/Gruntz/StatusBarMgr.h	18	ours			d6d8eb7eefda	pending	
-class:CStatusBarMgr	class	CStatusBarMgr	include/Gruntz/StatusBarMgr.h	146	ours			1f7f93921580	pending	
+class:CStatusBarMgr	class	CStatusBarMgr	include/Gruntz/StatusBarMgr.h	145	ours			1f7f93921580	pending	
 enum:GruntOvenSlotState	enum	GruntOvenSlotState	include/Gruntz/StatusBarMgr.h	1	ours			b7e1992f852a	pending	
 enumerator:GRUNT_WELL_EMPTY	enumerator	GRUNT_WELL_EMPTY	include/Gruntz/StatusBarMgr.h	6	ours			6a95fc0e358e	pending	
 enumerator:GRUNT_WELL_FULL	enumerator	GRUNT_WELL_FULL	include/Gruntz/StatusBarMgr.h	3	ours			6a95fc0e358e	pending	
@@ -8196,9 +8212,8 @@ method:CStatusBarSprite::FireActivation	method	CStatusBarSprite::FireActivation	
 method:CStatusBarSprite::GetTypeTag	method	CStatusBarSprite::GetTypeTag	include/Gruntz/StatusBarSprite.h	0	ours			2200b272d398	pending	
 method:CStatusBarSprite::RegisterActs	method	CStatusBarSprite::RegisterActs	include/Gruntz/StatusBarSprite.h	1	ours			2200b272d398	pending	
 method:CStatusBarSprite::SerializeDispatch	method	CStatusBarSprite::SerializeDispatch	include/Gruntz/StatusBarSprite.h	0	ours			2200b272d398	pending	
-file:StatusBarSpriteActs.h	file	StatusBarSpriteActs.h	include/Gruntz/StatusBarSpriteActs.h	1	ours			146ee757faca	pending	
 file:StatusBarTab.h	file	StatusBarTab.h	include/Gruntz/StatusBarTab.h	28	ours			2e60f7c64283	pending	
-enum:StatusBarTab	enum	StatusBarTab	include/Gruntz/StatusBarTab.h	34	ours			5e218e522e36	pending	
+enum:StatusBarTab	enum	StatusBarTab	include/Gruntz/StatusBarTab.h	33	ours			5e218e522e36	pending	
 enumerator:StatusBarTab::TAB_ALL	enumerator	StatusBarTab::TAB_ALL	include/Gruntz/StatusBarTab.h	7	ours			e911c262c1dc	pending	
 enumerator:StatusBarTab::TAB_CONTROLS	enumerator	StatusBarTab::TAB_CONTROLS	include/Gruntz/StatusBarTab.h	12	ours			e911c262c1dc	pending	
 enumerator:StatusBarTab::TAB_DIALOG	enumerator	StatusBarTab::TAB_DIALOG	include/Gruntz/StatusBarTab.h	19	ours			e911c262c1dc	pending	
@@ -8214,40 +8229,40 @@ class:CSBI_GruntMachine	class	CSBI_GruntMachine	include/Gruntz/StatusBarTabWidge
 class:CSBI_StatzTabGruntBar	class	CSBI_StatzTabGruntBar	include/Gruntz/StatusBarTabWidgets.h	10	rtti	RTTI class CSBI_StatzTabGruntBar		0f40b9f756b5	auto:rtti	
 class:CSBI_WarlordHead	class	CSBI_WarlordHead	include/Gruntz/StatusBarTabWidgets.h	13	rtti	RTTI class CSBI_WarlordHead		0f40b9f756b5	auto:rtti	
 class:CSBI_WellGoo	class	CSBI_WellGoo	include/Gruntz/StatusBarTabWidgets.h	9	rtti	RTTI class CSBI_WellGoo		0f40b9f756b5	auto:rtti	
-field:CSBI_GruntMachine::m_backgroundImage	field	CSBI_GruntMachine::m_backgroundImage	include/Gruntz/StatusBarTabWidgets.h	5	ours			28bba37f5773	pending	
-field:CSBI_GruntMachine::m_leftFrame	field	CSBI_GruntMachine::m_leftFrame	include/Gruntz/StatusBarTabWidgets.h	7	ours			28bba37f5773	pending	
+field:CSBI_GruntMachine::m_backgroundImage	field	CSBI_GruntMachine::m_backgroundImage	include/Gruntz/StatusBarTabWidgets.h	6	ours			28bba37f5773	pending	
+field:CSBI_GruntMachine::m_leftFrame	field	CSBI_GruntMachine::m_leftFrame	include/Gruntz/StatusBarTabWidgets.h	8	ours			28bba37f5773	pending	
 field:CSBI_GruntMachine::m_leftFrameIndex	field	CSBI_GruntMachine::m_leftFrameIndex	include/Gruntz/StatusBarTabWidgets.h	7	ours			28bba37f5773	pending	
-field:CSBI_GruntMachine::m_machineFrames	field	CSBI_GruntMachine::m_machineFrames	include/Gruntz/StatusBarTabWidgets.h	10	ours			28bba37f5773	pending	
-field:CSBI_GruntMachine::m_rightFrame	field	CSBI_GruntMachine::m_rightFrame	include/Gruntz/StatusBarTabWidgets.h	7	ours			28bba37f5773	pending	
+field:CSBI_GruntMachine::m_machineFrames	field	CSBI_GruntMachine::m_machineFrames	include/Gruntz/StatusBarTabWidgets.h	12	ours			28bba37f5773	pending	
+field:CSBI_GruntMachine::m_rightFrame	field	CSBI_GruntMachine::m_rightFrame	include/Gruntz/StatusBarTabWidgets.h	8	ours			28bba37f5773	pending	
 field:CSBI_GruntMachine::m_rightFrameIndex	field	CSBI_GruntMachine::m_rightFrameIndex	include/Gruntz/StatusBarTabWidgets.h	8	ours			28bba37f5773	pending	
-field:CSBI_StatzTabGruntBar::m_groupBackgroundImage	field	CSBI_StatzTabGruntBar::m_groupBackgroundImage	include/Gruntz/StatusBarTabWidgets.h	13	ours			28bba37f5773	pending	
+field:CSBI_StatzTabGruntBar::m_groupBackgroundImage	field	CSBI_StatzTabGruntBar::m_groupBackgroundImage	include/Gruntz/StatusBarTabWidgets.h	14	ours			28bba37f5773	pending	
 field:CSBI_StatzTabGruntBar::m_groupIconImage	field	CSBI_StatzTabGruntBar::m_groupIconImage	include/Gruntz/StatusBarTabWidgets.h	8	ours			28bba37f5773	pending	
 field:CSBI_StatzTabGruntBar::m_groupMarker	field	CSBI_StatzTabGruntBar::m_groupMarker	include/Gruntz/StatusBarTabWidgets.h	8	ours			28bba37f5773	pending	
-field:CSBI_StatzTabGruntBar::m_healthBackgroundImage	field	CSBI_StatzTabGruntBar::m_healthBackgroundImage	include/Gruntz/StatusBarTabWidgets.h	10	ours			28bba37f5773	pending	
+field:CSBI_StatzTabGruntBar::m_healthBackgroundImage	field	CSBI_StatzTabGruntBar::m_healthBackgroundImage	include/Gruntz/StatusBarTabWidgets.h	11	ours			28bba37f5773	pending	
 field:CSBI_StatzTabGruntBar::m_healthIconImage	field	CSBI_StatzTabGruntBar::m_healthIconImage	include/Gruntz/StatusBarTabWidgets.h	7	ours			28bba37f5773	pending	
 field:CSBI_StatzTabGruntBar::m_healthIconIndex	field	CSBI_StatzTabGruntBar::m_healthIconIndex	include/Gruntz/StatusBarTabWidgets.h	7	ours			28bba37f5773	pending	
-field:CSBI_StatzTabGruntBar::m_iconFrames	field	CSBI_StatzTabGruntBar::m_iconFrames	include/Gruntz/StatusBarTabWidgets.h	12	ours			28bba37f5773	pending	
+field:CSBI_StatzTabGruntBar::m_iconFrames	field	CSBI_StatzTabGruntBar::m_iconFrames	include/Gruntz/StatusBarTabWidgets.h	15	ours			28bba37f5773	pending	
 field:CSBI_StatzTabGruntBar::m_playerIndex	field	CSBI_StatzTabGruntBar::m_playerIndex	include/Gruntz/StatusBarTabWidgets.h	6	ours			28bba37f5773	pending	
 field:CSBI_StatzTabGruntBar::m_selectionAnimationClock	field	CSBI_StatzTabGruntBar::m_selectionAnimationClock	include/Gruntz/StatusBarTabWidgets.h	3	ours			28bba37f5773	pending	
 field:CSBI_StatzTabGruntBar::m_selectionFrameIndex	field	CSBI_StatzTabGruntBar::m_selectionFrameIndex	include/Gruntz/StatusBarTabWidgets.h	8	ours			28bba37f5773	pending	
-field:CSBI_StatzTabGruntBar::m_selectionFrames	field	CSBI_StatzTabGruntBar::m_selectionFrames	include/Gruntz/StatusBarTabWidgets.h	7	ours			28bba37f5773	pending	
+field:CSBI_StatzTabGruntBar::m_selectionFrames	field	CSBI_StatzTabGruntBar::m_selectionFrames	include/Gruntz/StatusBarTabWidgets.h	9	ours			28bba37f5773	pending	
 field:CSBI_StatzTabGruntBar::m_selectionImage	field	CSBI_StatzTabGruntBar::m_selectionImage	include/Gruntz/StatusBarTabWidgets.h	9	ours			28bba37f5773	pending	
-field:CSBI_StatzTabGruntBar::m_toolBackgroundImage	field	CSBI_StatzTabGruntBar::m_toolBackgroundImage	include/Gruntz/StatusBarTabWidgets.h	10	ours			28bba37f5773	pending	
+field:CSBI_StatzTabGruntBar::m_toolBackgroundImage	field	CSBI_StatzTabGruntBar::m_toolBackgroundImage	include/Gruntz/StatusBarTabWidgets.h	11	ours			28bba37f5773	pending	
 field:CSBI_StatzTabGruntBar::m_toolIconImage	field	CSBI_StatzTabGruntBar::m_toolIconImage	include/Gruntz/StatusBarTabWidgets.h	7	ours			28bba37f5773	pending	
 field:CSBI_StatzTabGruntBar::m_toolIconIndex	field	CSBI_StatzTabGruntBar::m_toolIconIndex	include/Gruntz/StatusBarTabWidgets.h	7	ours			28bba37f5773	pending	
-field:CSBI_StatzTabGruntBar::m_toyBackgroundImage	field	CSBI_StatzTabGruntBar::m_toyBackgroundImage	include/Gruntz/StatusBarTabWidgets.h	10	ours			28bba37f5773	pending	
+field:CSBI_StatzTabGruntBar::m_toyBackgroundImage	field	CSBI_StatzTabGruntBar::m_toyBackgroundImage	include/Gruntz/StatusBarTabWidgets.h	12	ours			28bba37f5773	pending	
 field:CSBI_StatzTabGruntBar::m_toyIconImage	field	CSBI_StatzTabGruntBar::m_toyIconImage	include/Gruntz/StatusBarTabWidgets.h	7	ours			28bba37f5773	pending	
 field:CSBI_StatzTabGruntBar::m_toyIconIndex	field	CSBI_StatzTabGruntBar::m_toyIconIndex	include/Gruntz/StatusBarTabWidgets.h	7	ours			28bba37f5773	pending	
 field:CSBI_StatzTabGruntBar::m_unitIndex	field	CSBI_StatzTabGruntBar::m_unitIndex	include/Gruntz/StatusBarTabWidgets.h	6	ours			28bba37f5773	pending	
 field:CSBI_WarlordHead::m_displayState	field	CSBI_WarlordHead::m_displayState	include/Gruntz/StatusBarTabWidgets.h	7	ours			28bba37f5773	pending	
-field:CSBI_WellGoo::m_bottomImage	field	CSBI_WellGoo::m_bottomImage	include/Gruntz/StatusBarTabWidgets.h	10	ours			28bba37f5773	pending	
+field:CSBI_WellGoo::m_bottomImage	field	CSBI_WellGoo::m_bottomImage	include/Gruntz/StatusBarTabWidgets.h	9	ours			28bba37f5773	pending	
 field:CSBI_WellGoo::m_centerX	field	CSBI_WellGoo::m_centerX	include/Gruntz/StatusBarTabWidgets.h	7	ours			28bba37f5773	pending	
 field:CSBI_WellGoo::m_fillBlitter	field	CSBI_WellGoo::m_fillBlitter	include/Gruntz/StatusBarTabWidgets.h	3	ours			28bba37f5773	pending	
 field:CSBI_WellGoo::m_fillDestRect	field	CSBI_WellGoo::m_fillDestRect	include/Gruntz/StatusBarTabWidgets.h	10	ours			28bba37f5773	pending	
 field:CSBI_WellGoo::m_fillPercent	field	CSBI_WellGoo::m_fillPercent	include/Gruntz/StatusBarTabWidgets.h	8	ours			28bba37f5773	pending	
 field:CSBI_WellGoo::m_fillSourceRect	field	CSBI_WellGoo::m_fillSourceRect	include/Gruntz/StatusBarTabWidgets.h	12	ours			28bba37f5773	pending	
 field:CSBI_WellGoo::m_fillSurface	field	CSBI_WellGoo::m_fillSurface	include/Gruntz/StatusBarTabWidgets.h	10	ours			28bba37f5773	pending	
-field:CSBI_WellGoo::m_topImage	field	CSBI_WellGoo::m_topImage	include/Gruntz/StatusBarTabWidgets.h	10	ours			28bba37f5773	pending	
+field:CSBI_WellGoo::m_topImage	field	CSBI_WellGoo::m_topImage	include/Gruntz/StatusBarTabWidgets.h	9	ours			28bba37f5773	pending	
 method:CSBI_GruntMachine::Initialize	method	CSBI_GruntMachine::Initialize	include/Gruntz/StatusBarTabWidgets.h	1	ours			509f0ca7dcb4	pending	
 method:CSBI_GruntMachine::Refresh	method	CSBI_GruntMachine::Refresh	include/Gruntz/StatusBarTabWidgets.h	0	ours			509f0ca7dcb4	pending	
 method:CSBI_GruntMachine::Render	method	CSBI_GruntMachine::Render	include/Gruntz/StatusBarTabWidgets.h	0	ours			509f0ca7dcb4	pending	
@@ -8272,7 +8287,7 @@ method:CSBI_WellGoo::Reset	method	CSBI_WellGoo::Reset	include/Gruntz/StatusBarTa
 method:CSBI_WellGoo::SerializeFields	method	CSBI_WellGoo::SerializeFields	include/Gruntz/StatusBarTabWidgets.h	1	ours			509f0ca7dcb4	pending	
 method:CSBI_WellGoo::Setup	method	CSBI_WellGoo::Setup	include/Gruntz/StatusBarTabWidgets.h	1	ours			509f0ca7dcb4	pending	
 file:StatusSampleMode.h	file	StatusSampleMode.h	include/Gruntz/StatusSampleMode.h	18	ours			7898a132929b	pending	
-enum:StatusSampleMode	enum	StatusSampleMode	include/Gruntz/StatusSampleMode.h	9	ours			6a95da954566	pending	
+enum:StatusSampleMode	enum	StatusSampleMode	include/Gruntz/StatusSampleMode.h	8	ours			6a95da954566	pending	
 enumerator:StatusSampleMode::STATUS_SAMPLE_HEALTH	enumerator	StatusSampleMode::STATUS_SAMPLE_HEALTH	include/Gruntz/StatusSampleMode.h	4	ours			e5e3f9a3ac45	pending	
 enumerator:StatusSampleMode::STATUS_SAMPLE_NONE	enumerator	StatusSampleMode::STATUS_SAMPLE_NONE	include/Gruntz/StatusSampleMode.h	6	ours			e5e3f9a3ac45	pending	
 enumerator:StatusSampleMode::STATUS_SAMPLE_TOOL	enumerator	StatusSampleMode::STATUS_SAMPLE_TOOL	include/Gruntz/StatusSampleMode.h	1	ours			e5e3f9a3ac45	pending	
@@ -9001,6 +9016,11 @@ method:CWarlord::ResolveMovingAnimation	method	CWarlord::ResolveMovingAnimation	
 method:CWarlord::SerializeDispatch	method	CWarlord::SerializeDispatch	include/Gruntz/Warlord.h	0	ours			ef6438924c07	pending	
 method:CWarlord::UpdateMovingState	method	CWarlord::UpdateMovingState	include/Gruntz/Warlord.h	1	ours			ef6438924c07	pending	
 method:CWarlord::UpdatePanicState	method	CWarlord::UpdatePanicState	include/Gruntz/Warlord.h	1	ours			ef6438924c07	pending	
+file:WarlordHeadState.h	file	WarlordHeadState.h	include/Gruntz/WarlordHeadState.h	1	ours			68a4813005ad	keep	new key; named for its enum
+enum:WarlordHeadState	enum	WarlordHeadState	include/Gruntz/WarlordHeadState.h	0	ours			450a12d3333b	keep	new key; the domain of CSBI_WarlordHead::m_displayState
+enumerator:WarlordHeadState::WARLORD_HEAD_NORMAL	enumerator	WarlordHeadState::WARLORD_HEAD_NORMAL	include/Gruntz/WarlordHeadState.h	2	ours			fa77d649bbfe	keep	new key; the state SetupImage leaves
+enumerator:WarlordHeadState::WARLORD_HEAD_OUT	enumerator	WarlordHeadState::WARLORD_HEAD_OUT	include/Gruntz/WarlordHeadState.h	0	ours			fa77d649bbfe	keep	new key; StatusBarMgr.cpp sets it for a player who has not joined the round or has dropped
+enumerator:WarlordHeadState::WARLORD_HEAD_VIEWED	enumerator	WarlordHeadState::WARLORD_HEAD_VIEWED	include/Gruntz/WarlordHeadState.h	2	ours			fa77d649bbfe	keep	new key; StatusBarMgr.cpp sets it for the player whose gruntz the tab lists
 file:WarlordOwner.h	file	WarlordOwner.h	include/Gruntz/WarlordOwner.h	2	ours			dddefd957bd2	pending	
 enum:WarlordOwner	enum	WarlordOwner	include/Gruntz/WarlordOwner.h	4	ours			c5c3a8db30bb	pending	
 enumerator:WarlordOwner::WARLORDZ_COUNT	enumerator	WarlordOwner::WARLORDZ_COUNT	include/Gruntz/WarlordOwner.h	0	ours			67dd6a281b36	pending	
@@ -9167,7 +9187,7 @@ enumerator:BYTE_RUN_LENGTH_MASK	enumerator	BYTE_RUN_LENGTH_MASK	include/Image/By
 enumerator:BYTE_RUN_MARKER	enumerator	BYTE_RUN_MARKER	include/Image/ByteRunEncoding.h	8	ours			6398c0ba4832	pending	
 macro:DECODE_BYTE_RUN_LINE	macro	DECODE_BYTE_RUN_LINE	include/Image/ByteRunEncoding.h	8	ours			b61bf484bee5	pending	
 file:CImage.h	file	CImage.h	include/Image/CImage.h	174	ours			421c744cf600	pending	
-class:CImage	class	CImage	include/Image/CImage.h	242	rtti	RTTI class CImage		4346059bdc2e	auto:rtti	
+class:CImage	class	CImage	include/Image/CImage.h	219	rtti	RTTI class CImage		4346059bdc2e	auto:rtti	
 field:CImage::m_anchorX	field	CImage::m_anchorX	include/Image/CImage.h	13	ours			eb3ee97e6927	pending	
 field:CImage::m_anchorY	field	CImage::m_anchorY	include/Image/CImage.h	13	ours			eb3ee97e6927	pending	
 field:CImage::m_bltFastFlags	field	CImage::m_bltFastFlags	include/Image/CImage.h	13	ours			eb3ee97e6927	pending	
@@ -9198,7 +9218,7 @@ method:CImage::GetAnchorX	method	CImage::GetAnchorX	include/Image/CImage.h	34	ou
 method:CImage::GetAnchorY	method	CImage::GetAnchorY	include/Image/CImage.h	42	ours			9edafbd06ba7	pending	
 method:CImage::GetClassId	method	CImage::GetClassId	include/Image/CImage.h	0	ours			9edafbd06ba7	pending	
 method:CImage::GetHeight	method	CImage::GetHeight	include/Image/CImage.h	12	ours			9edafbd06ba7	pending	
-method:CImage::GetShadeBlitter	method	CImage::GetShadeBlitter	include/Image/CImage.h	46	ours		accessor:m_owned	ebaa22e2f3e8	pending	
+method:CImage::GetShadeBlitter	method	CImage::GetShadeBlitter	include/Image/CImage.h	18	ours		accessor:m_owned	ebaa22e2f3e8	pending	
 method:CImage::GetWidth	method	CImage::GetWidth	include/Image/CImage.h	12	ours			9edafbd06ba7	pending	
 method:CImage::IsLoaded	method	CImage::IsLoaded	include/Image/CImage.h	0	ours			9edafbd06ba7	pending	
 method:CImage::LoadDispatch	method	CImage::LoadDispatch	include/Image/CImage.h	2	ours			9edafbd06ba7	pending	
@@ -9211,6 +9231,9 @@ method:CImage::SetBltFastFlags	method	CImage::SetBltFastFlags	include/Image/CIma
 method:CImage::SetOrigin	method	CImage::SetOrigin	include/Image/CImage.h	0	ours			9edafbd06ba7	pending	
 method:CImage::Unload	method	CImage::Unload	include/Image/CImage.h	2	ours			9edafbd06ba7	pending	
 typedef:BlitRect	typedef	BlitRect	include/Image/CImage.h	0	ours			72c43e3a6241	pending	
+file:CImageShade.h	file	CImageShade.h	include/Image/CImageShade.h	2	ours			9f8be73d517f	keep	new key; the two shade helpers of one image until they are CImage members
+function:SetImageShadeMode	function	SetImageShadeMode	include/Image/CImageShade.h	8	ours			784fc1e3ff6a	keep	new key; proposal: CImage::SetShadeMode
+function:SetImageShadeTable	function	SetImageShadeTable	include/Image/CImageShade.h	8	ours			784fc1e3ff6a	keep	new key; proposal: CImage::SetShadeTable
 file:FileImage.h	file	FileImage.h	include/Image/FileImage.h	1	ours			125a26b33978	pending	
 global:g_grayRamp	global	g_grayRamp	include/Image/FileImage.h	2	ours			214db948d95f	pending	
 global:g_paletteRampBuf	global	g_paletteRampBuf	include/Image/FileImage.h	2	ours			214db948d95f	pending	
@@ -9307,9 +9330,9 @@ global:g_warpUStep	global	g_warpUStep	include/Image/WarpTextureBlit.h	6	ours			d
 global:g_warpV	global	g_warpV	include/Image/WarpTextureBlit.h	12	ours			d8aebb2726a1	pending	
 global:g_warpVStep	global	g_warpVStep	include/Image/WarpTextureBlit.h	9	ours			d8aebb2726a1	pending	
 file:Ints.h	file	Ints.h	include/Ints.h	260	ours			147c9098506d	pending	
-typedef:b32	typedef	b32	include/Ints.h	1214	ours			384d2ce2574b	pending	
+typedef:b32	typedef	b32	include/Ints.h	1309	ours			384d2ce2574b	pending	
 typedef:i16	typedef	i16	include/Ints.h	94	ours			384d2ce2574b	pending	
-typedef:i32	typedef	i32	include/Ints.h	14434	ours			384d2ce2574b	pending	
+typedef:i32	typedef	i32	include/Ints.h	14334	ours			384d2ce2574b	pending	
 typedef:i64	typedef	i64	include/Ints.h	39	ours			384d2ce2574b	pending	
 typedef:i8	typedef	i8	include/Ints.h	3	ours			384d2ce2574b	pending	
 typedef:u16	typedef	u16	include/Ints.h	450	ours			384d2ce2574b	pending	
@@ -9338,13 +9361,13 @@ method:CFileMemBase::GetLength	method	CFileMemBase::GetLength	include/Io/FileMem
 method:CFileMemBase::GetName	method	CFileMemBase::GetName	include/Io/FileMem.h	0	ours			736504f6edd6	pending	
 method:CFileMemBase::GetOffset	method	CFileMemBase::GetOffset	include/Io/FileMem.h	0	ours			736504f6edd6	pending	
 method:CFileMemBase::Open	method	CFileMemBase::Open	include/Io/FileMem.h	0	ours			736504f6edd6	pending	
-method:CFileMemBase::Read	method	CFileMemBase::Read	include/Io/FileMem.h	895	ours			736504f6edd6	pending	
+method:CFileMemBase::Read	method	CFileMemBase::Read	include/Io/FileMem.h	894	ours			736504f6edd6	pending	
 method:CFileMemBase::Ready	method	CFileMemBase::Ready	include/Io/FileMem.h	0	ours			736504f6edd6	pending	
 method:CFileMemBase::Reset	method	CFileMemBase::Reset	include/Io/FileMem.h	1	ours			736504f6edd6	pending	
 method:CFileMemBase::SetName	method	CFileMemBase::SetName	include/Io/FileMem.h	3	ours			736504f6edd6	pending	
 method:CFileMemBase::WantCreate	method	CFileMemBase::WantCreate	include/Io/FileMem.h	0	ours			736504f6edd6	pending	
 method:CFileMemBase::WantRead	method	CFileMemBase::WantRead	include/Io/FileMem.h	1	ours			736504f6edd6	pending	
-method:CFileMemBase::Write	method	CFileMemBase::Write	include/Io/FileMem.h	903	ours			736504f6edd6	pending	
+method:CFileMemBase::Write	method	CFileMemBase::Write	include/Io/FileMem.h	902	ours			736504f6edd6	pending	
 file:GameSave.h	file	GameSave.h	include/Io/GameSave.h	4	ours			1912f3946802	pending	
 function:SaveGame	function	SaveGame	include/Io/GameSave.h	1	ours			60a22eca1a32	pending	
 global:g_saveBuf	global	g_saveBuf	include/Io/GameSave.h	9	ours			b41cf815935d	pending	
@@ -10827,7 +10850,7 @@ file:WwdGameObjectFamily.h	file	WwdGameObjectFamily.h	include/Wwd/WwdGameObjectF
 class:CWwdDeferredObject	class	CWwdDeferredObject	include/Wwd/WwdGameObjectFamily.h	14	ours			3e0ab60b95ce	keep	our name; no native witness, fits its uses
 class:CWwdDotObject	class	CWwdDotObject	include/Wwd/WwdGameObjectFamily.h	16	ours			3e0ab60b95ce	keep	our name; no native witness, fits its uses
 class:CWwdGameObject	class	CWwdGameObject	include/Wwd/WwdGameObjectFamily.h	113	ours			3e0ab60b95ce	todo	this class is the container object (CLASSID_WWD_CONTAINER_OBJECT, CDDrawChildGroup::CreateContainerObject, list m_children), yet most of its 113 uses are casts of list children to it as if it were the common object type; the name fits the misuse, not the class
-class:CWwdSpriteObject	class	CWwdSpriteObject	include/Wwd/WwdGameObjectFamily.h	373	ours			3e0ab60b95ce	keep	our name; no native witness, fits its uses
+class:CWwdSpriteObject	class	CWwdSpriteObject	include/Wwd/WwdGameObjectFamily.h	372	ours			3e0ab60b95ce	keep	our name; no native witness, fits its uses
 enum:CGameObject::EInlineBase	enum	CGameObject::EInlineBase	include/Wwd/WwdGameObjectFamily.h	3	ours			511e4b7e41b9	todo	constructor tag that selects an inlining variant; see CWapObj::ENoSeed
 enum:CGameObject::EInlineBaseAndRegion	enum	CGameObject::EInlineBaseAndRegion	include/Wwd/WwdGameObjectFamily.h	2	ours			511e4b7e41b9	todo	constructor tag that selects an inlining variant; see CWapObj::ENoSeed
 enumerator:CGameObject::EInlineBase::INLINE_BASE	enumerator	CGameObject::EInlineBase::INLINE_BASE	include/Wwd/WwdGameObjectFamily.h	2	ours			b61b53b681bc	todo	see enum
@@ -11733,17 +11756,29 @@ file:PlayAssetLoad.cpp	file	PlayAssetLoad.cpp	src/Gruntz/PlayAssetLoad.cpp	1	our
 file:Projectile.cpp	file	Projectile.cpp	src/Gruntz/Projectile.cpp	1	ours			804e43c147bd	pending	
 global:CActRegPool::s_table@Projectile.cpp	global	CActRegPool::s_table	src/Gruntz/Projectile.cpp	2	ours			b3a6c7693883	pending	
 file:RectTileImageSet.cpp	file	RectTileImageSet.cpp	src/Gruntz/RectTileImageSet.cpp	1	ours			afd6ad381b27	pending	
-file:SBI_GruntMachine.cpp	file	SBI_GruntMachine.cpp	src/Gruntz/SBI_GruntMachine.cpp	1	ours			0094b9456a88	pending	
-file:SBI_Image.cpp	file	SBI_Image.cpp	src/Gruntz/SBI_Image.cpp	1	ours			321db8bd1aa9	pending	
-file:SBI_ImageSet.cpp	file	SBI_ImageSet.cpp	src/Gruntz/SBI_ImageSet.cpp	1	ours			aaf87b0a0022	pending	
-file:SBI_ImageSetAni.cpp	file	SBI_ImageSetAni.cpp	src/Gruntz/SBI_ImageSetAni.cpp	1	ours			32ddfa4e24d9	pending	
-file:SBI_MenuItem.cpp	file	SBI_MenuItem.cpp	src/Gruntz/SBI_MenuItem.cpp	1	ours			eda67d5fa10a	pending	
-file:SBI_RectOnly.cpp	file	SBI_RectOnly.cpp	src/Gruntz/SBI_RectOnly.cpp	1	ours			90a779263eb0	pending	
-file:SBI_SideTab.cpp	file	SBI_SideTab.cpp	src/Gruntz/SBI_SideTab.cpp	1	ours			59caf4d61828	pending	
-file:SBI_StatzTabArrow.cpp	file	SBI_StatzTabArrow.cpp	src/Gruntz/SBI_StatzTabArrow.cpp	1	ours			25b07975b86f	pending	
-file:SBI_StatzTabGruntBar.cpp	file	SBI_StatzTabGruntBar.cpp	src/Gruntz/SBI_StatzTabGruntBar.cpp	1	ours			a9fe14133c7b	pending	
-file:SBI_WarlordHead.cpp	file	SBI_WarlordHead.cpp	src/Gruntz/SBI_WarlordHead.cpp	1	ours			9153d4196c54	pending	
-file:SBI_WellGoo.cpp	file	SBI_WellGoo.cpp	src/Gruntz/SBI_WellGoo.cpp	1	ours			24d403e2f0e3	pending	
+file:SBI_GruntMachine.cpp	file	SBI_GruntMachine.cpp	src/Gruntz/SBI_GruntMachine.cpp	1	ours			0094b9456a88	keep	named for its one class (RTTI)
+file:SBI_Image.cpp	file	SBI_Image.cpp	src/Gruntz/SBI_Image.cpp	1	ours			321db8bd1aa9	keep	named for its one class (RTTI)
+file:SBI_ImageSet.cpp	file	SBI_ImageSet.cpp	src/Gruntz/SBI_ImageSet.cpp	1	ours			aaf87b0a0022	keep	named for its one class (RTTI)
+file:SBI_ImageSetAni.cpp	file	SBI_ImageSetAni.cpp	src/Gruntz/SBI_ImageSetAni.cpp	1	ours			32ddfa4e24d9	keep	named for its one class (RTTI)
+file:SBI_MenuItem.cpp	file	SBI_MenuItem.cpp	src/Gruntz/SBI_MenuItem.cpp	1	ours			eda67d5fa10a	keep	named for its one class (RTTI)
+file:SBI_RectOnly.cpp	file	SBI_RectOnly.cpp	src/Gruntz/SBI_RectOnly.cpp	1	ours			90a779263eb0	keep	named for its one class (RTTI)
+file:SBI_SideTab.cpp	file	SBI_SideTab.cpp	src/Gruntz/SBI_SideTab.cpp	1	ours			59caf4d61828	keep	named for its one class (RTTI)
+file:SBI_StatzTabArrow.cpp	file	SBI_StatzTabArrow.cpp	src/Gruntz/SBI_StatzTabArrow.cpp	1	ours			25b07975b86f	keep	named for its one class (RTTI)
+enumerator:STATZ_ARROW_LEFT@SBI_StatzTabArrow.cpp	enumerator	STATZ_ARROW_LEFT	src/Gruntz/SBI_StatzTabArrow.cpp	2	ours			78ba3936d0d9	keep	new key; named after the art of the set (GRUNTDEM.REZ, ARROW, frame 1 points left)
+enumerator:STATZ_ARROW_RIGHT@SBI_StatzTabArrow.cpp	enumerator	STATZ_ARROW_RIGHT	src/Gruntz/SBI_StatzTabArrow.cpp	2	ours			78ba3936d0d9	keep	new key; named after the art of the set (GRUNTDEM.REZ, ARROW, frame 4 points right)
+file:SBI_StatzTabGruntBar.cpp	file	SBI_StatzTabGruntBar.cpp	src/Gruntz/SBI_StatzTabGruntBar.cpp	1	ours			a9fe14133c7b	keep	named for its one class (RTTI)
+enumerator:SELECTED_BAR_FIRST@SBI_StatzTabGruntBar.cpp	enumerator	SELECTED_BAR_FIRST	src/Gruntz/SBI_StatzTabGruntBar.cpp	2	ours			770599aa5f8b	keep	new key; named after the art of the set (GRUNTDEM.REZ, SELECTEDBAR, frames 1 to 10)
+enumerator:SELECTED_BAR_LAST@SBI_StatzTabGruntBar.cpp	enumerator	SELECTED_BAR_LAST	src/Gruntz/SBI_StatzTabGruntBar.cpp	1	ours			770599aa5f8b	keep	new key; named after the art of the set (GRUNTDEM.REZ, SELECTEDBAR, frames 1 to 10)
+enumerator:SELECTED_BAR_NONE@SBI_StatzTabGruntBar.cpp	enumerator	SELECTED_BAR_NONE	src/Gruntz/SBI_StatzTabGruntBar.cpp	3	ours			770599aa5f8b	keep	new key; no selection drawn; moves to StatusBarTabWidgets.h with the constructor's -1
+file:SBI_WarlordHead.cpp	file	SBI_WarlordHead.cpp	src/Gruntz/SBI_WarlordHead.cpp	1	ours			9153d4196c54	keep	named for its one class (RTTI)
+enumerator:WARLORD_HEAD_FRAME_BACKGROUND@SBI_WarlordHead.cpp	enumerator	WARLORD_HEAD_FRAME_BACKGROUND	src/Gruntz/SBI_WarlordHead.cpp	1	ours			2bf87dcff468	keep	new key; named after the art of the set (GRUNTDEM.REZ, HEAD1, frame 4, the plain background)
+enumerator:WARLORD_HEAD_FRAME_NORMAL@SBI_WarlordHead.cpp	enumerator	WARLORD_HEAD_FRAME_NORMAL	src/Gruntz/SBI_WarlordHead.cpp	2	ours			2bf87dcff468	keep	new key; named after the art of the set (GRUNTDEM.REZ, HEAD1, frame 1, the head in colour)
+enumerator:WARLORD_HEAD_FRAME_OUT@SBI_WarlordHead.cpp	enumerator	WARLORD_HEAD_FRAME_OUT	src/Gruntz/SBI_WarlordHead.cpp	2	ours			2bf87dcff468	keep	new key; named after the art of the set (GRUNTDEM.REZ, HEAD1, frame 2, the head in grey)
+enumerator:WARLORD_HEAD_FRAME_VIEWED_BACKGROUND@SBI_WarlordHead.cpp	enumerator	WARLORD_HEAD_FRAME_VIEWED_BACKGROUND	src/Gruntz/SBI_WarlordHead.cpp	1	ours			2bf87dcff468	keep	new key; named after the art of the set (GRUNTDEM.REZ, HEAD1, frame 3, the background with a glow)
+file:SBI_WellGoo.cpp	file	SBI_WellGoo.cpp	src/Gruntz/SBI_WellGoo.cpp	1	ours			24d403e2f0e3	keep	named for its one class (RTTI)
+enumerator:WELL_GOO_FRAME_BOTTOM@SBI_WellGoo.cpp	enumerator	WELL_GOO_FRAME_BOTTOM	src/Gruntz/SBI_WellGoo.cpp	1	ours			4de43a7eef36	keep	new key; named after the art of the set (GRUNTDEM.REZ, WELLGOO, frame 2); drawn at the bottom of the well
+enumerator:WELL_GOO_FRAME_FILL@SBI_WellGoo.cpp	enumerator	WELL_GOO_FRAME_FILL	src/Gruntz/SBI_WellGoo.cpp	1	ours			4de43a7eef36	keep	new key; named after the art of the set (GRUNTDEM.REZ, WELLGOO, frame 4); stretched between the two
+enumerator:WELL_GOO_FRAME_TOP@SBI_WellGoo.cpp	enumerator	WELL_GOO_FRAME_TOP	src/Gruntz/SBI_WellGoo.cpp	1	ours			4de43a7eef36	keep	new key; named after the art of the set (GRUNTDEM.REZ, WELLGOO, frame 3); drawn at the surface
 file:SFSelectDevice.cpp	file	SFSelectDevice.cpp	src/Gruntz/SFSelectDevice.cpp	1	ours			0419f2c92e10	pending	
 global:g_routerSysEx@SFSelectDevice.cpp	global	g_routerSysEx	src/Gruntz/SFSelectDevice.cpp	4	ours			bac70569da28	pending	
 global:g_sfCaps@SFSelectDevice.cpp	global	g_sfCaps	src/Gruntz/SFSelectDevice.cpp	14	ours			bac70569da28	pending	
@@ -11772,10 +11807,10 @@ file:StateDispatch.cpp	file	StateDispatch.cpp	src/Gruntz/StateDispatch.cpp	1	our
 file:StateReleaseResources.cpp	file	StateReleaseResources.cpp	src/Gruntz/StateReleaseResources.cpp	1	ours			2cfc27516e8b	rename:State.cpp	one function of CState between GameAssetNamespaces.cpp and Attract.cpp; the three are one object, see proposals
 file:StaticHazard.cpp	file	StaticHazard.cpp	src/Gruntz/StaticHazard.cpp	1	ours			3552047b0604	pending	
 global:CActRegPool::s_table@StaticHazard.cpp	global	CActRegPool::s_table	src/Gruntz/StaticHazard.cpp	2	ours			5fa9d42f228e	pending	
-file:StatusBarItem.cpp	file	StatusBarItem.cpp	src/Gruntz/StatusBarItem.cpp	1	ours			1fcfb2558aeb	pending	
+file:StatusBarItem.cpp	file	StatusBarItem.cpp	src/Gruntz/StatusBarItem.cpp	1	ours			1fcfb2558aeb	keep	named for its one class (RTTI)
 file:StatusBarMgr.cpp	file	StatusBarMgr.cpp	src/Gruntz/StatusBarMgr.cpp	1	ours			8e97cde85b30	pending	
-file:StatusBarSpriteActs.cpp	file	StatusBarSpriteActs.cpp	src/Gruntz/StatusBarSpriteActs.cpp	1	ours			88be0fe35662	pending	
-global:CActRegPool::s_table@StatusBarSpriteActs.cpp	global	CActRegPool::s_table	src/Gruntz/StatusBarSpriteActs.cpp	1	ours			d5e6274812ea	pending	
+file:StatusBarSpriteActs.cpp	file	StatusBarSpriteActs.cpp	src/Gruntz/StatusBarSpriteActs.cpp	1	ours			88be0fe35662	keep	the logic of CStatusBarSprite (RTTI) and its act table; one retail object
+global:CActRegPool::s_table@StatusBarSpriteActs.cpp	global	CActRegPool::s_table	src/Gruntz/StatusBarSpriteActs.cpp	1	ours			d5e6274812ea	keep	member of the act-pool template, named in ActReg.h (other lane)
 file:StdAfx.cpp	file	StdAfx.cpp	src/Gruntz/StdAfx.cpp	1	ours			74d6562af3bd	pending	
 file:StreamRecordLoaders.cpp	file	StreamRecordLoaders.cpp	src/Gruntz/StreamRecordLoaders.cpp	1	ours			30196b24993e	pending	
 file:TerrainTileLoader.cpp	file	TerrainTileLoader.cpp	src/Gruntz/TerrainTileLoader.cpp	1	ours			f3614c6e6350	pending	

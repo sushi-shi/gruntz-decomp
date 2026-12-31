@@ -241,15 +241,15 @@ savegamedialogs	10	10
 savescreenshot	1	1
 sbi_gruntmachine	6	4
 sbi_image	5	5
-sbi_imageset	6	4
-sbi_imagesetani	5	5
+sbi_imageset	6	6
+sbi_imagesetani	5	4
 sbi_menuitem	9	8
 sbi_rectonly	3	3
-sbi_sidetab	6	5
+sbi_sidetab	6	6
 sbi_statztabarrow	2	2
-sbi_statztabgruntbar	6	4
-sbi_warlordhead	5	5
-sbi_wellgoo	4	3
+sbi_statztabgruntbar	6	5
+sbi_warlordhead	5	4
+sbi_wellgoo	4	4
 scattersamples	2	2
 serialobjectfactory	246	246
 sfselectdevice	1	1
@@ -266,7 +266,7 @@ statemgrbz	7	6
 statereleaseresources	1	1
 statichazard	7	6
 statusbaritem	2	2
-statusbarmgr	124	114
+statusbarmgr	124	113
 statusbarspriteacts	5	5
 streamrecordloaders	1	1
 terraintileloader	1	0
@@ -2133,7 +2133,7 @@ grunt	?SetKinematics@CMotionState@@QAEHNNNNNNNNNNN@Z	100.0000	100.0000	3	2761399
 grunt	?SetMaxStep@CMotionState@@QAEXN@Z	100.0000	100.0000	4	e837b01d910f	0x58ca0	100.0000	
 grunt	?SetToobWaterMode@CGrunt@@QAEHH@Z	100.0000	100.0000	33	b7b64e54fcac	0x50a50	100.0000	
 grunt	?SnapToLastTile@CGrunt@@QAEXH@Z	100.0000	100.0000	8	4b6dbbf51c58	0x517b0	100.0000	
-grunt	?StepCompassMove@CGrunt@@QAEHXZ	85.1621	73.2935	36	fc18c2ad2a4e	0x51c00	85.1621	
+grunt	?StepCompassMove@CGrunt@@QAEHXZ	85.1621	85.1621	36	fc18c2ad2a4e	0x51c00	85.1621	
 grunt	?StepGruntMovement@CGrunt@@QAEHXZ	75.3232	75.3232	50	2bbdac12f2a3	0x4c170	76.5825	
 grunt	?StopPowerupLoopSound@CGrunt@@QAEXXZ	100.0000	100.0000	4	5b313f08fc7d	0x57ce0	100.0000	
 grunt	?StopVehicleLoopSound@CGrunt@@QAEXXZ	100.0000	100.0000	4	32723f74d551	0x57c10	100.0000	
@@ -2539,7 +2539,7 @@ gruntzmgr	?UpdateGameplayInput@CGruntzMgr@@QAEHXZ	100.0000	100.0000	3	952d0d635f
 gruntzmgr	?WarpCheat@CGruntzMgr@@QAEHXZ	100.0000	100.0000	6	2f65c6c117f3	0x8eaf0	100.0000	
 gruntzmgr	?WarpDialogProc@@YGHPAUHWND__@@IIJ@Z	100.0000	100.0000	11	b259f1c00ba3	0x8e4e0	100.0000	
 gruntzmgr	?XorLiveObjectFlags@CGruntzMgr@@QAEXH@Z	100.0000	100.0000	11	fade50966be8	0x8dc20	100.0000	
-gruntzmgrcmd	?HandleCommand@CGruntzMgr@@UAEHHW4GruntzCommandId@@H@Z	98.7963	98.7567	56	d508bfc18c94	0x862f0	98.7963	
+gruntzmgrcmd	?HandleCommand@CGruntzMgr@@UAEHHW4GruntzCommandId@@H@Z	98.7963	98.7661	56	d508bfc18c94	0x862f0	98.7963	
 gruntzmgrtick	?PerFrameTick@CGruntzMgr@@UAEHXZ	100.0000	100.0000	9	66fb65bf5219	0x8b740	100.0000	
 gruntzplayer	??0GruntzPlayer@@QAE@XZ	100.0000	100.0000	5	20cb90805030	0xda790	100.0000	
 gruntzplayer	?Clear@GruntzPlayer@@QAEXXZ	100.0000	100.0000	2	7f53b8870337	0xda960	100.0000	
@@ -3652,63 +3652,63 @@ savegamedialogs	?OkCancelDialogProc@@YGHPAUHWND__@@IIJ@Z	100.0000	100.0000	3	a11
 savegamedialogs	?SaveGameDialogProc@@YGHPAUHWND__@@IIJ@Z	100.0000	100.0000	5	cdcef8ef6605	0xe35f0	100.0000	
 savegamedialogs	?SetSaveSlotDialogName@@YAXPAUHWND__@@PAVCSaveGame@@PAUSaveSlot@@@Z	100.0000	100.0000	3	abe8be1542f8	0xe4850	100.0000	
 savescreenshot	?SaveScreenshot@@YAHPAVCDDSurface@@PAVCRegMgr@@PAVCGruntzMgr@@HHPADH@Z	100.0000	100.0000	12	7781eca6cfd4	0x114ff0	100.0000	
-sbi_gruntmachine	?Initialize@CSBI_GruntMachine@@QAEHPAVCStatusBarMgr@@PAVCGameWorld@@W4SbiCommandId@@W4StatusBarTab@@UtagRECT@@PBDHH@Z	97.8370	97.8370	20	2faf8646ecd6	0xe8a70	97.8370	
-sbi_gruntmachine	?Refresh@CSBI_GruntMachine@@UAEHH@Z	100.0000	100.0000	1	d7ecb21a8c97	0xe8c90	100.0000	
-sbi_gruntmachine	?Render@CSBI_GruntMachine@@UAEHXZ	100.0000	99.5385	11	63689e1b6e06	0xe8cb0	100.0000	
+sbi_gruntmachine	?Initialize@CSBI_GruntMachine@@QAEHPAVCStatusBarMgr@@PAVCGameWorld@@W4SbiCommandId@@W4StatusBarTab@@UtagRECT@@PBDHH@Z	97.8370	97.8370	21	788fa92b9f98	0xe8a70	97.8370	
+sbi_gruntmachine	?Refresh@CSBI_GruntMachine@@UAEHH@Z	100.0000	100.0000	2	8f858e8f1c9c	0xe8c90	100.0000	
+sbi_gruntmachine	?Render@CSBI_GruntMachine@@UAEHXZ	95.3077	95.3077	12	0446e6795d73	0xe8cb0	100.0000	
 sbi_gruntmachine	?Reset@CSBI_GruntMachine@@UAEXXZ	100.0000	100.0000	3	2ad77e892d4e	0xe8c70	100.0000	
-sbi_gruntmachine	?SerializeFields@CSBI_GruntMachine@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	11	5417b7a199ba	0xe8e00	100.0000	
-sbi_gruntmachine	?SetFrames@CSBI_GruntMachine@@QAEXHH@Z	100.0000	100.0000	4	7bf24625b1a5	0xe8dc0	100.0000	
-sbi_image	?Refresh@CSBI_Image@@UAEHH@Z	100.0000	100.0000	1	5a3e4e512f95	0xe6db0	100.0000	
-sbi_image	?Render@CSBI_Image@@UAEHXZ	100.0000	100.0000	5	3a0a196a3f62	0xe6dd0	100.0000	
+sbi_gruntmachine	?SerializeFields@CSBI_GruntMachine@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	12	428ccf1623df	0xe8e00	100.0000	
+sbi_gruntmachine	?SetFrames@CSBI_GruntMachine@@QAEXHH@Z	100.0000	100.0000	5	20bfc7fad194	0xe8dc0	100.0000	
+sbi_image	?Refresh@CSBI_Image@@UAEHH@Z	100.0000	100.0000	2	61c3b38f7d47	0xe6db0	100.0000	
+sbi_image	?Render@CSBI_Image@@UAEHXZ	100.0000	100.0000	6	897b6554c6f3	0xe6dd0	100.0000	
 sbi_image	?Reset@CSBI_Image@@UAEXXZ	100.0000	100.0000	2	4ca1bc6a97f7	0xe6d90	100.0000	
-sbi_image	?SerializeFields@CSBI_Image@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	15	7739355ee935	0xe6e40	100.0000	
-sbi_image	?SetupImage@CSBI_Image@@UAEHPAVCStatusBarMgr@@PAVCGameWorld@@W4SbiCommandId@@W4StatusBarTab@@UtagRECT@@PBDHH@Z	100.0000	100.0000	11	26c933167734	0xe6c80	100.0000	
-sbi_imageset	?Refresh@CSBI_ImageSet@@UAEHH@Z	100.0000	100.0000	1	07d01bc2ec75	0xe7420	100.0000	
-sbi_imageset	?Render@CSBI_ImageSet@@UAEHXZ	100.0000	99.6842	9	c49af51b1830	0xe7440	100.0000	
+sbi_image	?SerializeFields@CSBI_Image@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	16	2142259f90a9	0xe6e40	100.0000	
+sbi_image	?SetupImage@CSBI_Image@@UAEHPAVCStatusBarMgr@@PAVCGameWorld@@W4SbiCommandId@@W4StatusBarTab@@UtagRECT@@PBDHH@Z	100.0000	100.0000	12	1249866997a3	0xe6c80	100.0000	
+sbi_imageset	?Refresh@CSBI_ImageSet@@UAEHH@Z	100.0000	100.0000	2	cfa0ac014dfd	0xe7420	100.0000	
+sbi_imageset	?Render@CSBI_ImageSet@@UAEHXZ	100.0000	100.0000	10	7ce712f63dec	0xe7440	100.0000	
 sbi_imageset	?Reset@CSBI_ImageSet@@UAEXXZ	100.0000	100.0000	2	12aa521073b2	0xe7400	100.0000	
-sbi_imageset	?SerializeFields@CSBI_ImageSet@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	12	7a7c253785b4	0xe74f0	100.0000	
-sbi_imageset	?SetFrameIndex@CSBI_ImageSet@@UAEXH@Z	100.0000	100.0000	2	7b8f561f0797	0xe74c0	100.0000	
-sbi_imageset	?SetupImage@CSBI_ImageSet@@UAEHPAVCStatusBarMgr@@PAVCGameWorld@@W4SbiCommandId@@W4StatusBarTab@@UtagRECT@@PBDHH@Z	81.7692	81.7692	14	ac1fcd769d29	0xe72f0	81.7692	
-sbi_imagesetani	?Init@CSBI_ImageSetAni@@UAEHPAVCStatusBarMgr@@PAVCGameWorld@@W4SbiCommandId@@W4StatusBarTab@@UtagRECT@@PBDHHHHH@Z	100.0000	100.0000	13	786d31a5f062	0xe7980	100.0000	
-sbi_imagesetani	?Refresh@CSBI_ImageSetAni@@UAEHH@Z	100.0000	100.0000	1	e19451579b19	0xe7ae0	100.0000	
-sbi_imagesetani	?Render@CSBI_ImageSetAni@@UAEHXZ	100.0000	100.0000	8	4320b620fd04	0xe7b00	100.0000	
-sbi_imagesetani	?SerializeFields@CSBI_ImageSetAni@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	4	3a3c10c1feea	0xe7cd0	100.0000	
-sbi_imagesetani	?SetRange@CSBI_ImageSetAni@@UAEXHHHHH@Z	100.0000	100.0000	8	58007d79ca10	0xe7c30	100.0000	
-sbi_menuitem	?ClearHighlight@CSBI_MenuItem@@QAEHXZ	100.0000	100.0000	2	0ad13c31c7a7	0xe84f0	100.0000	
-sbi_menuitem	?ClearMatchingState@CSBI_MenuItem@@QAEHW4SbiMenuItemState@@@Z	100.0000	100.0000	2	1ee592a13f12	0xe8480	100.0000	
-sbi_menuitem	?Refresh@CSBI_MenuItem@@UAEHH@Z	100.0000	100.0000	1	f96c2003405f	0xe81c0	100.0000	
-sbi_menuitem	?Render@CSBI_MenuItem@@UAEHXZ	100.0000	100.0000	7	6260a296b949	0xe82a0	100.0000	
+sbi_imageset	?SerializeFields@CSBI_ImageSet@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	13	2d4ae299cc72	0xe74f0	100.0000	
+sbi_imageset	?SetFrameIndex@CSBI_ImageSet@@UAEXH@Z	100.0000	100.0000	3	c3992f4b0f9c	0xe74c0	100.0000	
+sbi_imageset	?SetupImage@CSBI_ImageSet@@UAEHPAVCStatusBarMgr@@PAVCGameWorld@@W4SbiCommandId@@W4StatusBarTab@@UtagRECT@@PBDHH@Z	100.0000	100.0000	15	d656484d9ab9	0xe72f0	100.0000	
+sbi_imagesetani	?Init@CSBI_ImageSetAni@@UAEHPAVCStatusBarMgr@@PAVCGameWorld@@W4SbiCommandId@@W4StatusBarTab@@UtagRECT@@PBDHHHHH@Z	100.0000	100.0000	14	b1c54d115fc6	0xe7980	100.0000	
+sbi_imagesetani	?Refresh@CSBI_ImageSetAni@@UAEHH@Z	100.0000	100.0000	2	08d4c8a9bb9b	0xe7ae0	100.0000	
+sbi_imagesetani	?Render@CSBI_ImageSetAni@@UAEHXZ	99.8667	99.8667	9	9d8f3a842d3b	0xe7b00	100.0000	
+sbi_imagesetani	?SerializeFields@CSBI_ImageSetAni@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	5	912b92da10b1	0xe7cd0	100.0000	
+sbi_imagesetani	?SetRange@CSBI_ImageSetAni@@UAEXHHHHH@Z	100.0000	100.0000	9	d907c94f09fd	0xe7c30	100.0000	
+sbi_menuitem	?ClearHighlight@CSBI_MenuItem@@QAEHXZ	100.0000	100.0000	3	74f34d9663b8	0xe84f0	100.0000	
+sbi_menuitem	?ClearMatchingState@CSBI_MenuItem@@QAEHW4SbiMenuItemState@@@Z	100.0000	100.0000	3	2bf59c49ad0d	0xe8480	100.0000	
+sbi_menuitem	?Refresh@CSBI_MenuItem@@UAEHH@Z	100.0000	100.0000	2	822386494d26	0xe81c0	100.0000	
+sbi_menuitem	?Render@CSBI_MenuItem@@UAEHXZ	92.0357	92.0357	8	74a8d20725e9	0xe82a0	100.0000	
 sbi_menuitem	?Reset@CSBI_MenuItem@@UAEXXZ	100.0000	100.0000	2	3b4d600759d4	0xe81a0	100.0000	
-sbi_menuitem	?ResolveFrame@CSBI_MenuItem@@QAEHPBDH@Z	100.0000	100.0000	12	2ce2cb818c80	0xe81e0	100.0000	
-sbi_menuitem	?SerializeFields@CSBI_MenuItem@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	11	1bfe3137a915	0xe8520	100.0000	
-sbi_menuitem	?SetState@CSBI_MenuItem@@QAEHW4SbiMenuItemState@@H@Z	100.0000	100.0000	21	a2f2feb82fed	0xe8310	100.0000	
-sbi_menuitem	?SetupImage@CSBI_MenuItem@@UAEHPAVCStatusBarMgr@@PAVCGameWorld@@W4SbiCommandId@@W4StatusBarTab@@UtagRECT@@PBDHH@Z	92.1739	92.1739	7	8c2c8aff6d3a	0xe80e0	92.1739	
-sbi_rectonly	?Refresh@CSBI_RectOnly@@UAEHH@Z	100.0000	100.0000	1	09a4412d68bc	0xe8780	100.0000	
+sbi_menuitem	?ResolveFrame@CSBI_MenuItem@@QAEHPBDH@Z	100.0000	100.0000	13	5088b7a7e0bb	0xe81e0	100.0000	
+sbi_menuitem	?SerializeFields@CSBI_MenuItem@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	12	5fac9bebcb56	0xe8520	100.0000	
+sbi_menuitem	?SetState@CSBI_MenuItem@@QAEHW4SbiMenuItemState@@H@Z	100.0000	100.0000	22	5bb8810c959f	0xe8310	100.0000	
+sbi_menuitem	?SetupImage@CSBI_MenuItem@@UAEHPAVCStatusBarMgr@@PAVCGameWorld@@W4SbiCommandId@@W4StatusBarTab@@UtagRECT@@PBDHH@Z	100.0000	100.0000	8	4d2b56882a8a	0xe80e0	100.0000	
+sbi_rectonly	?Refresh@CSBI_RectOnly@@UAEHH@Z	100.0000	100.0000	2	a3fcb5a7da1b	0xe8780	100.0000	
 sbi_rectonly	?Reset@CSBI_RectOnly@@UAEXXZ	100.0000	100.0000	1	e5dedd6092ab	0xe8760	100.0000	
-sbi_rectonly	?Setup@CSBI_RectOnly@@UAEHPAVCStatusBarMgr@@PAVCGameWorld@@W4SbiCommandId@@W4StatusBarTab@@UtagRECT@@PBDH@Z	100.0000	100.0000	6	a837e3816298	0xe86e0	100.0000	
-sbi_sidetab	?Initialize@CSBI_SideTab@@QAEHPAVCStatusBarMgr@@PAVCGameWorld@@W4SbiCommandId@@W4StatusBarTab@@UtagRECT@@PBDHHW4StatusSampleMode@@H@Z	100.0000	100.0000	12	8a9e21803f74	0xe9600	100.0000	
-sbi_sidetab	?Refresh@CSBI_SideTab@@UAEHH@Z	100.0000	100.0000	2	f5b9c8572536	0xe9820	100.0000	
-sbi_sidetab	?Render@CSBI_SideTab@@UAEHXZ	100.0000	100.0000	5	4273b2e9f594	0xe99c0	100.0000	
+sbi_rectonly	?Setup@CSBI_RectOnly@@UAEHPAVCStatusBarMgr@@PAVCGameWorld@@W4SbiCommandId@@W4StatusBarTab@@UtagRECT@@PBDH@Z	100.0000	100.0000	7	f133fddc7cac	0xe86e0	100.0000	
+sbi_sidetab	?Initialize@CSBI_SideTab@@QAEHPAVCStatusBarMgr@@PAVCGameWorld@@W4SbiCommandId@@W4StatusBarTab@@UtagRECT@@PBDHHW4StatusSampleMode@@H@Z	100.0000	100.0000	13	61053503433f	0xe9600	100.0000	
+sbi_sidetab	?Refresh@CSBI_SideTab@@UAEHH@Z	100.0000	100.0000	3	23d08bf2b69c	0xe9820	100.0000	
+sbi_sidetab	?Render@CSBI_SideTab@@UAEHXZ	100.0000	100.0000	6	3ed516741a85	0xe99c0	100.0000	
 sbi_sidetab	?Reset@CSBI_SideTab@@UAEXXZ	100.0000	100.0000	2	f11fbbb7b7b3	0xe9800	100.0000	
-sbi_sidetab	?SerializeFields@CSBI_SideTab@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	10	48a1bb145b80	0xe9a30	100.0000	
-sbi_sidetab	?UpdateSampleIcon@CSBI_SideTab@@QAEHXZ	96.1616	96.1616	19	fba5a1a78d24	0xe9850	96.1616	
-sbi_statztabarrow	?SetSampledDirection@CSBI_StatzTabArrow@@QAEXW4StatusBarDock@@H@Z	100.0000	100.0000	3	149e60034936	0xea170	100.0000	
-sbi_statztabarrow	?SetUnsampledDirection@CSBI_StatzTabArrow@@QAEXW4StatusBarDock@@H@Z	100.0000	100.0000	3	1c75d2866f02	0xea0f0	100.0000	
-sbi_statztabgruntbar	?Initialize@CSBI_StatzTabGruntBar@@QAEHPAVCStatusBarMgr@@PAVCGameWorld@@W4SbiCommandId@@W4StatusBarTab@@UtagRECT@@PBDHHH@Z	99.0608	99.0608	18	d24a92670f8f	0xea1f0	99.0608	
-sbi_statztabgruntbar	?Refresh@CSBI_StatzTabGruntBar@@UAEHH@Z	100.0000	100.0000	3	6e8669de69d4	0xea4b0	100.0000	
-sbi_statztabgruntbar	?Render@CSBI_StatzTabGruntBar@@UAEHXZ	100.0000	100.0000	7	f76d4498614a	0xea4e0	100.0000	
+sbi_sidetab	?SerializeFields@CSBI_SideTab@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	11	f9b0878e48d8	0xe9a30	100.0000	
+sbi_sidetab	?UpdateSampleIcon@CSBI_SideTab@@QAEHXZ	100.0000	100.0000	20	9eeee1148074	0xe9850	100.0000	
+sbi_statztabarrow	?SetSampledDirection@CSBI_StatzTabArrow@@QAEXW4StatusBarDock@@H@Z	100.0000	100.0000	4	c539c78cf63d	0xea170	100.0000	
+sbi_statztabarrow	?SetUnsampledDirection@CSBI_StatzTabArrow@@QAEXW4StatusBarDock@@H@Z	100.0000	100.0000	4	998a0a372991	0xea0f0	100.0000	
+sbi_statztabgruntbar	?Initialize@CSBI_StatzTabGruntBar@@QAEHPAVCStatusBarMgr@@PAVCGameWorld@@W4SbiCommandId@@W4StatusBarTab@@UtagRECT@@PBDHHH@Z	99.0608	99.0608	19	1e12905a1ed4	0xea1f0	99.0608	
+sbi_statztabgruntbar	?Refresh@CSBI_StatzTabGruntBar@@UAEHH@Z	100.0000	100.0000	4	b6139093f32a	0xea4b0	100.0000	
+sbi_statztabgruntbar	?Render@CSBI_StatzTabGruntBar@@UAEHXZ	100.0000	100.0000	8	8046103edfdb	0xea4e0	100.0000	
 sbi_statztabgruntbar	?Reset@CSBI_StatzTabGruntBar@@UAEXXZ	100.0000	100.0000	2	6cecc79a8ab6	0xea470	100.0000	
-sbi_statztabgruntbar	?SerializeFields@CSBI_StatzTabGruntBar@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	13	e8afd363a124	0xea990	100.0000	
-sbi_statztabgruntbar	?UpdateIcons@CSBI_StatzTabGruntBar@@QAEHXZ	97.4725	97.4725	40	c42fd8531e07	0xea6c0	97.4725	
-sbi_warlordhead	?Render@CSBI_WarlordHead@@UAEHXZ	100.0000	100.0000	9	84e0a0544b2e	0xeb880	100.0000	
-sbi_warlordhead	?SerializeFields@CSBI_WarlordHead@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	4	86931b43e800	0xeb970	100.0000	
-sbi_warlordhead	?SetDisplayState@CSBI_WarlordHead@@QAEHH@Z	100.0000	100.0000	2	a7b17a909594	0xeb830	100.0000	
-sbi_warlordhead	?SetHeadShading@CSBI_WarlordHead@@QAEHW4ShadeMode@@PAUCShadeTable@@@Z	100.0000	100.0000	6	0abbb782746c	0xeb740	100.0000	
-sbi_warlordhead	?SetupImage@CSBI_WarlordHead@@UAEHPAVCStatusBarMgr@@PAVCGameWorld@@W4SbiCommandId@@W4StatusBarTab@@UtagRECT@@PBDHH@Z	100.0000	100.0000	4	11130b0e6807	0xeb6b0	100.0000	
-sbi_wellgoo	?Refresh@CSBI_WellGoo@@UAEHH@Z	100.0000	100.0000	1	96e7233b789c	0xe6360	100.0000	
-sbi_wellgoo	?Render@CSBI_WellGoo@@UAEHXZ	100.0000	100.0000	9	dce377f7a395	0xe6380	100.0000	
-sbi_wellgoo	?SerializeFields@CSBI_WellGoo@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	99.4189	99.4189	22	b287ad398c33	0xe64c0	99.4189	
-sbi_wellgoo	?Setup@CSBI_WellGoo@@UAEHPAVCStatusBarMgr@@PAVCGameWorld@@W4SbiCommandId@@W4StatusBarTab@@UtagRECT@@PBDH@Z	100.0000	100.0000	25	9acebad8c225	0xe6020	100.0000	
+sbi_statztabgruntbar	?SerializeFields@CSBI_StatzTabGruntBar@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	14	3eeca9a74a06	0xea990	100.0000	
+sbi_statztabgruntbar	?UpdateIcons@CSBI_StatzTabGruntBar@@QAEHXZ	100.0000	100.0000	41	158930b8d60d	0xea6c0	100.0000	
+sbi_warlordhead	?Render@CSBI_WarlordHead@@UAEHXZ	96.5811	96.5811	10	4242b4ba3dd8	0xeb880	100.0000	
+sbi_warlordhead	?SerializeFields@CSBI_WarlordHead@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	5	aefa83fe4cde	0xeb970	100.0000	
+sbi_warlordhead	?SetDisplayState@CSBI_WarlordHead@@QAEHH@Z	100.0000	100.0000	3	aa30275753fa	0xeb830	100.0000	
+sbi_warlordhead	?SetHeadShading@CSBI_WarlordHead@@QAEHW4ShadeMode@@PAUCShadeTable@@@Z	100.0000	100.0000	7	f1b6ae041cd5	0xeb740	100.0000	
+sbi_warlordhead	?SetupImage@CSBI_WarlordHead@@UAEHPAVCStatusBarMgr@@PAVCGameWorld@@W4SbiCommandId@@W4StatusBarTab@@UtagRECT@@PBDHH@Z	100.0000	100.0000	5	901b912a4485	0xeb6b0	100.0000	
+sbi_wellgoo	?Refresh@CSBI_WellGoo@@UAEHH@Z	100.0000	100.0000	2	aa920c8ad0a0	0xe6360	100.0000	
+sbi_wellgoo	?Render@CSBI_WellGoo@@UAEHXZ	100.0000	100.0000	10	ba25ddb280ec	0xe6380	100.0000	
+sbi_wellgoo	?SerializeFields@CSBI_WellGoo@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	23	1411d22fb2a8	0xe64c0	100.0000	
+sbi_wellgoo	?Setup@CSBI_WellGoo@@UAEHPAVCStatusBarMgr@@PAVCGameWorld@@W4SbiCommandId@@W4StatusBarTab@@UtagRECT@@PBDH@Z	100.0000	100.0000	26	e769a5ab20df	0xe6020	100.0000	
 scattersamples	?IsPrime@@YAHH@Z	100.0000	100.0000	1	633e870936e7	0x182a80	100.0000	
 scattersamples	?ScatterSamples@@YAXPAHHHH@Z	100.0000	100.0000	28	c9dc895571a6	0x182940	100.0000	
 serialobjectfactory	??0CGruntDirectionData@@QAE@XZ	100.0000	100.0000	1	245e9b5fd7eb	0xf400	100.0000	
@@ -4041,7 +4041,7 @@ statichazard	?SerializeDispatch@CStaticHazard@@UAEHPAVCFileMemBase@@W4SerialMode
 statichazard	?UpdateActiveState@CStaticHazard@@QAEHXZ	100.0000	100.0000	24	072f7140b68d	0xfc1a0	100.0000	
 statichazard	?UpdateIdleState@CStaticHazard@@QAEHXZ	100.0000	100.0000	12	37b68b2a240b	0xfc0b0	100.0000	
 statusbaritem	?Reset@CStatusBarItem@@UAEXXZ	100.0000	100.0000	1	3f65d1aef442	0x10bfa0	100.0000	
-statusbaritem	?SerializeFields@CStatusBarItem@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	6	560255e0827a	0x10bfc0	100.0000	
+statusbaritem	?SerializeFields@CStatusBarItem@@UAEHPAVCFileMemBase@@W4SerialMode@@W4LogicTypeId@@H@Z	100.0000	100.0000	7	724c34a54d52	0x10bfc0	100.0000	
 statusbarmgr	??0CSBI_RectOnly@@QAE@XZ	100.0000	100.0000	1	4d3cea7cadbe	0x101fa0	100.0000	
 statusbarmgr	??0CStatusBarItem@@QAE@XZ	100.0000	100.0000	1	0b52fe52f1b7	0x1005d0	100.0000	
 statusbarmgr	??0CWarpStoneFly@@QAE@XZ	100.0000	100.0000	2	f7462c239ae7	0x109bb0	100.0000	
@@ -4110,13 +4110,14 @@ statusbarmgr	?LockDestructButton@CStatusBarMgr@@QAEXH@Z	100.0000	100.0000	4	6080
 statusbarmgr	?OnClick@CStatusBarItem@@UAEHHHH@Z	100.0000	100.0000	2	fc30e0746985	0x100530	100.0000	
 statusbarmgr	?OnDoubleClick@CStatusBarItem@@UAEHHHH@Z	100.0000	100.0000	2	776837415b4a	0x100550	100.0000	
 statusbarmgr	?OnPointerDrag@CStatusBarItem@@UAEHHHH@Z	100.0000	100.0000	2	a8b53c727ade	0x100590	100.0000	
+statusbarmgr	?OnPointerRelease@CStatusBarItem@@UAEHHHH@Z	100.0000	100.0000	1	386d8b544f2f	0x100570	100.0000	
 statusbarmgr	?OnPointerRelease@CStatusBarMgr@@QAEHHHH@Z	100.0000	100.0000	1	d09bc4721d0e	0xff9d0	100.0000	
 statusbarmgr	?PrepareNextResource@CStatusBarMgr@@QAEHXZ	98.4768	98.4768	15	bd30b34637f0	0x107d00	98.4768	
 statusbarmgr	?QueuePickupReward@CStatusBarMgr@@QAEHHH@Z	100.0000	100.0000	11	3aff2586824d	0x108410	100.0000	
 statusbarmgr	?Refresh@CStatusBarItem@@UAEHH@Z	100.0000	100.0000	1	7dcb0acb0e2f	0x100600	100.0000	
 statusbarmgr	?RefreshResourceImages@CStatusBarMgr@@QAEXXZ	100.0000	100.0000	7	440d9728cf58	0x106a00	100.0000	
 statusbarmgr	?Render@CStatusBarItem@@UAEHXZ	100.0000	100.0000	1	2ffb89dba9f9	0x100510	100.0000	
-statusbarmgr	?Render@CStatusBarMgr@@QAEHXZ	100.0000	100.0000	13	4b3c8fc574f0	0xfe6b0	100.0000	
+statusbarmgr	?Render@CStatusBarMgr@@QAEHXZ	100.0000	99.7895	13	4b3c8fc574f0	0xfe6b0	100.0000	
 statusbarmgr	?RequestRedraw@CStatusBarItem@@UAEXXZ	100.0000	100.0000	2	2a89854d7364	0x1005b0	100.0000	
 statusbarmgr	?RequestRedraw@CStatusBarMgr@@QAEHXZ	100.0000	100.0000	3	25629031a958	0x100cb0	100.0000	
 statusbarmgr	?RequestResourceDelivery@CStatusBarMgr@@QAEHXZ	100.0000	100.0000	7	75db5909fee7	0x107a10	100.0000	
@@ -4157,7 +4158,6 @@ statusbarmgr	?TickGruntWell@CStatusBarMgr@@QAEXXZ	100.0000	100.0000	6	a9c8d1c78a
 statusbarmgr	?ToggleUnitSample@CStatusBarMgr@@QAEXH@Z	100.0000	100.0000	2	3fdaf82dcf6d	0x107aa0	100.0000	
 statusbarmgr	?TryActivate@CStatusBarMgr@@QAEHXZ	100.0000	100.0000	4	8497cb64768e	0x104d60	100.0000	
 statusbarmgr	?TryDiscardSelectedResourceAt@CStatusBarMgr@@QAEHHHH@Z	100.0000	100.0000	7	4dc242728ec4	0x107920	100.0000	
-statusbarmgr	?UnusedPointerAction@CStatusBarItem@@UAEHHHH@Z	100.0000	100.0000	1	386d8b544f2f	0x100570	100.0000	
 statusbarmgr	?UpdateConveyorAnimations@CStatusBarMgr@@QAEXXZ	100.0000	100.0000	20	69ba44c91f1a	0x105990	100.0000	
 statusbarmgr	?UpdateDestructWarningAnimation@CStatusBarMgr@@QAEXXZ	100.0000	100.0000	11	68552b1dad7f	0x10b320	100.0000	
 statusbarmgr	?UpdateGruntOvens@CStatusBarMgr@@QAEXXZ	99.7895	99.7895	18	1ee1f9c25dbf	0x105310	99.7895	
@@ -4166,13 +4166,13 @@ statusbarmgr	?UpdateResourceGrinderAnimation@CStatusBarMgr@@QAEXXZ	100.0000	100.
 statusbarmgr	?UpdateResourceMachineAnimation@CStatusBarMgr@@QAEXXZ	100.0000	100.0000	24	2ee77b73e99c	0x105e40	100.0000	
 statusbarmgr	?UpdateStatusBar@CStatusBarMgr@@QAEHH@Z	100.0000	100.0000	20	25215c9bbf4a	0xffb20	100.0000	
 statusbarmgr	?UpdateStatusSystems@CStatusBarMgr@@QAEXXZ	100.0000	100.0000	6	f3df898b153c	0x1058d0	100.0000	
-statusbarspriteacts	??0CStatusBarSprite@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	7	52f08edc5e0a	0x10c230	100.0000	
+statusbarspriteacts	??0CStatusBarSprite@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	8	c0e77c817b89	0x10c230	100.0000	
 statusbarspriteacts	?AdvanceAnim@CStatusBarSprite@@QAEHXZ	100.0000	100.0000	3	837badcbb927	0x10c810	100.0000	
 statusbarspriteacts	?DispatchStatusBarSpriteLogic@@YAHPAUCGameObject@@@Z	100.0000	100.0000	11	fe922e08201f	0x10c0f0	100.0000	
-statusbarspriteacts	?FireActivation@CStatusBarSprite@@UAEXH@Z	100.0000	100.0000	4	4b318b94351e	0x10c4b0	100.0000	
+statusbarspriteacts	?FireActivation@CStatusBarSprite@@UAEXH@Z	100.0000	100.0000	5	27c0313c411f	0x10c4b0	100.0000	
 statusbarspriteacts	?RegisterActs@CStatusBarSprite@@SAXXZ	100.0000	100.0000	2	e96d51907419	0x10c610	100.0000	
 streamrecordloaders	?Deserialize@CLevelTimer@@QAEHPAVCFileMemBase@@@Z	100.0000	100.0000	10	3ef8a27eb2d6	0x9c650	100.0000	
-terraintileloader	?HandleToolAnimationCue@CTriggerMgr@@QAEHHHHHW4PickupType@@W4AnimationEventCode@@@Z	88.4970	87.8625	60	ade5af9d8389	0x75e90	88.4970	
+terraintileloader	?HandleToolAnimationCue@CTriggerMgr@@QAEHHHHHW4PickupType@@W4AnimationEventCode@@@Z	88.4970	87.8129	60	ade5af9d8389	0x75e90	88.4970	
 tilelogicpump	??0CBrickz@@QAE@PAUCGameObject@@@Z	92.8982	92.8982	7	bf587a95bf12	0x10e800	92.8982	
 tilelogicpump	??0CCheckpointTrigger@@QAE@PAUCGameObject@@@Z	99.8675	99.8675	13	dcbbfc2982e7	0x10ee20	99.9398	
 tilelogicpump	??0CCoveredPowerup@@QAE@PAUCGameObject@@@Z	100.0000	100.0000	1	ee3b05c7a050	0x10fac0	100.0000	
