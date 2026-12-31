@@ -16,6 +16,8 @@
                                      (integer-scaled; --retail = the control)
     gruntz clean [--verify]          export a standalone C++ source project
     gruntz configure                 re-emit build/build.ninja
+    gruntz names-in-front [--write]  how many names more the compiler counts
+                                     in front of a unit (config/exact/)
     gruntz sema <sub>                read-only investigation views (disasm,
                                      xref, rva, vtable, classof, strings, ...)
     gruntz walls <sub>               the wall campaign: inventory, diagnose,
@@ -151,6 +153,9 @@ def _dispatch(argv: list[str]) -> int:
     if cmd in ("build", "link", "match", "play"):
         from gruntz.graph.verbs import VERBS
         return VERBS[cmd](rest)
+    if cmd == "names-in-front":
+        from gruntz.names_in_front import main as names_in_front
+        return names_in_front(rest)
     if cmd == "configure":
         from gruntz.graph.emit import main as configure
         sys.argv = ["gruntz configure", *rest]

@@ -112,7 +112,22 @@ def build_main(argv: list[str] | None = None) -> int:
     configure_if_needed(a.reconfigure)
     if a.force_delink:
         (REPO / graph.DELINK_STAMP).unlink(missing_ok=True)
-    return ninja(a.targets, jobs=a.jobs, verbose=a.verbose)
+    rc = ninja(a.targets, jobs=a.jobs, verbose=a.verbose)
+    if not rc and not a.targets:
+        print_told_summary()
+    return rc
+
+
+def print_told_summary() -> None:
+    """After a full build: how many functions are exact only because the
+    compiler is told a count of names in front (config/exact/)."""
+    from gruntz import names_in_front
+    from gruntz.verify import scores
+    if not names_in_front.TABLE.is_file() or not (REPO / graph.REPORT_JSON).exists():
+        return
+    for line in names_in_front.summary(
+            scores.functions(scores.load(REPO / graph.REPORT_JSON))):
+        print(line)
 
 
 # --------------------------------------------------------------------------- #
@@ -295,9 +310,11 @@ def print_unit_functions(units: list[str], after: dict) -> None:
     from contextlib import redirect_stdout
     from io import StringIO
 
+    from gruntz import names_in_front
     from gruntz.verify import baseline
     from gruntz.verify.baseline import EPS
     from gruntz.verify.fingerprints import fingerprinter, real_edit, regenerate
+    told = names_in_front.lines(units, after)
     with redirect_stdout(StringIO()):
         regenerate()
     fp, _cpp_of, _stale = fingerprinter()
@@ -334,6 +351,8 @@ def print_unit_functions(units: list[str], after: dict) -> None:
             elif not edited and pct > row["best"] + EPS:
                 shown.append((pct, row["best"], name, "up"))
         print(f"\n{unit}: {at_max}/{len(rows)} at MAX 100")
+        for line in told.get(unit, []):
+            print(f"  {line}")
         if not shown:
             print("  no MAX change")
             continue
@@ -431,6 +450,7 @@ def match_main(argv: list[str] | None = None) -> int:
                              scores.functions(scores.load(report_path)))
     else:
         print_changed(report, changed, functions=False)
+    print_told_summary()
     if a.reference is not None:
         try:
             reference = objdiff.load(a.reference)

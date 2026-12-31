@@ -667,7 +667,7 @@ def try_flags(units: list[str], drop: list[str], add: list[str], *,
     the build does, and return the functions whose score moves."""
     from concurrent.futures import ThreadPoolExecutor
 
-    from gruntz import graph, manifest
+    from gruntz import graph, manifest, names_in_front
     from gruntz.compare import normalize, project
     from gruntz.tool import ToolError, cl, objdiff
     from gruntz.verify import scores
@@ -683,7 +683,8 @@ def try_flags(units: list[str], drop: list[str], add: list[str], *,
 
     def one(unit):
         spec = by_unit[unit]
-        flags = [f for f in profiles[spec["flags"]] if f not in drop] + list(add)
+        flags = ([f for f in profiles[spec["flags"]] if f not in drop] + list(add)
+                 + names_in_front.cl_flags(unit))
         try:
             cl.compile(REPO / spec["source"], base_dir / f"{unit}.obj", flags)
         except ToolError as exc:

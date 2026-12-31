@@ -1,0 +1,6 @@
+# GENERATED: `gruntz names-in-front --write` makes it again.
+# What the compiler is told: it counts `names` names more in front of the
+# unit. docs/tooling/names-in-front.md.
+# fits: every count below 512 that turns the same functions.
+# turns: the functions that are exact with the count and not without it.
+unit	names	fits	turns

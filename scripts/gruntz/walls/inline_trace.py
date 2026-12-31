@@ -201,12 +201,15 @@ def parse(text: str) -> dict:
 
 
 def unit_source(unit: str) -> tuple[Path, list[str]]:
+    """The unit's source and the flags the build compiles it with, the told
+    front end of config/exact/names-in-front.tsv included."""
+    from gruntz import names_in_front
     from gruntz.graph.emit import load_units
 
     _manifest, units = load_units()
     for entry in units:
         if entry["unit"] == unit:
-            return REPO / entry["source"], entry["cflags"]
+            return REPO / entry["source"], [*entry["cflags"], *names_in_front.cl_flags(unit)]
     raise SystemExit(f"inline-trace: no unit {unit!r} in config/units.toml")
 
 

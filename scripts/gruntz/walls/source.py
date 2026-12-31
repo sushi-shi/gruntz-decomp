@@ -13,7 +13,7 @@ import struct
 import tempfile
 from pathlib import Path, PureWindowsPath
 
-from gruntz import manifest
+from gruntz import manifest, names_in_front
 from gruntz.compare.canonicalize import CoffObject, SYMBOL_SIZE, Symbol, canonicalize_coff
 from gruntz.core.paths import BUILD, REPO
 from gruntz.graph.scan import Scanner
@@ -125,7 +125,7 @@ def load(unit: str, name: str, base: Path) -> dict[int, list[str]]:
     flags = manifest.flag_profiles()[spec["flags"]]
     with tempfile.TemporaryDirectory(dir=BUILD, prefix="source-lines-") as directory:
         obj = Path(directory) / (unit + ".obj")
-        cl.compile(REPO / spec["source"], obj, [*flags, "/Z7"])
+        cl.compile(REPO / spec["source"], obj, [*flags, *names_in_front.cl_flags(unit), "/Z7"])
         return verified_lines(obj.read_bytes(), base.read_bytes(), name, spec["source"])
 
 

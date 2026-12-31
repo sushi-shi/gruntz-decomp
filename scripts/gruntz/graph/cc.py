@@ -1,6 +1,7 @@
 """gruntz.graph.cc - the `cl` edge driver: compile, stabilise, write-if-changed.
 
-    python3 -m gruntz.graph.cc --out <obj> --src <src> [--unit U] -- <cl flags>
+    python3 -m gruntz.graph.cc --out <obj> --src <src> [--unit U]
+                               [--names-in-front N] -- <cl flags>
 
 gruntz.tool.cl runs the compiler (and already owns the wine plumbing: the
 persistent wineserver, the temp-FILE capture and process-group kill that keep
@@ -134,8 +135,15 @@ def install(new: bytes, out: Path) -> bool:
     return True
 
 
-def compile_unit(src: Path | str, out: Path | str, flags: list[str]) -> bool:
-    """Compile one TU into `out`. Returns True when the object changed."""
+def compile_unit(src: Path | str, out: Path | str, flags: list[str], *,
+                 names_in_front: int = 0) -> bool:
+    """Compile one TU into `out`. Returns True when the object changed.
+
+    `names_in_front` is the unit's count from config/exact/names-in-front.tsv:
+    the front end is then a copy that numbers the unit's names that much
+    higher (gruntz.names_in_front.compiler). 0 adds nothing to the command.
+    """
+    from gruntz.names_in_front.compiler import flag
     from gruntz.tool import cl
 
     src, out = Path(src), Path(out)
@@ -147,7 +155,7 @@ def compile_unit(src: Path | str, out: Path | str, flags: list[str]) -> bool:
     scratch.mkdir(parents=True, exist_ok=True)
     staged = scratch / out.name
     try:
-        cl.compile(src, staged, flags)
+        cl.compile(src, staged, [*flags, *flag(names_in_front)])
         return install(staged.read_bytes(), out)
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
@@ -161,12 +169,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--src", required=True)
     ap.add_argument("--unit", help="manifest unit name (diagnostics only)")
+    ap.add_argument("--names-in-front", type=int, default=0, metavar="N",
+                    help="compile with the front end that counts N names "
+                         "more (config/exact/names-in-front.tsv)")
     ap.add_argument("flags", nargs=argparse.REMAINDER,
                     help="cl flags after `--`")
     a = ap.parse_args(argv)
     flags = a.flags[1:] if a.flags and a.flags[0] == "--" else a.flags
     try:
-        compile_unit(a.src, a.out, flags)
+        compile_unit(a.src, a.out, flags, names_in_front=a.names_in_front)
     except ToolError as e:
         print(f"[cl] {a.unit or a.src}: {e}", file=sys.stderr)
         return 1

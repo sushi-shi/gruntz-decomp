@@ -65,6 +65,8 @@ from gruntz import graph
 from gruntz.core.paths import REPO
 from gruntz.graph import ninja_syntax
 from gruntz.graph.scan import Scanner
+from gruntz.names_in_front import TABLE_REL as NAMES_IN_FRONT
+from gruntz.names_in_front import table as names_in_front_table
 
 SCRIPTS = "scripts/gruntz"
 MANIFEST = "config/units.toml"
@@ -103,6 +105,9 @@ def _mods(*rel: str) -> list[str]:
 #: toolchain would re-run all of them whenever an unrelated module is touched.
 TOOL_MODS = _mods("tool/__init__.py", "tool/wine.py", "core/paths.py")
 CL_MODS = _mods("graph/cc.py", "tool/cl.py") + TOOL_MODS
+#: What a unit with a row in the names-in-front table is compiled by, beyond
+#: CL_MODS: the module that makes the told copy of the front end.
+TOLD_MODS = _mods("names_in_front/compiler.py")
 COMPDB_MODS = _mods("graph/compdb.py", "tool/clang.py", "manifest.py",
                     "core/paths.py")
 LABELS_MODS = _mods("retail_labels/", "tool/clang.py", "core/coff.py",
@@ -138,7 +143,8 @@ VERIFY_BASELINES = [
 FINGERPRINTS = "build/gen/func_fingerprints.tsv"
 VERIFY_STAMP = "build/objdiff/.verify.stamp"
 README_STAMP = "build/gen/readme.stamp"
-CONFIGURE_MODS = _mods("graph/", "manifest.py", "core/paths.py")
+CONFIGURE_MODS = _mods("graph/", "manifest.py", "core/paths.py",
+                       "names_in_front/__init__.py", "names_in_front/table.py")
 
 
 # --------------------------------------------------------------------------- #
@@ -366,6 +372,7 @@ def emit(out: Path | None = None) -> tuple[int, int]:
     cl_edges = [(f"{graph.BASE_DIR}/{u['unit']}.obj", u["source"],
                  scan.headers(u["source"]), u["cflags"], u["unit"]) for u in units]
     base_objs = [e[0] for e in cl_edges]
+    told = names_in_front_table.names(REPO / NAMES_IN_FRONT)
     headers_by_unit = {e[4]: e[2] for e in cl_edges}
 
     with out.open("w", encoding="utf-8") as f:
@@ -402,7 +409,8 @@ def emit(out: Path | None = None) -> tuple[int, int]:
         # rebuild its TU. That is silent, and it is exactly the failure a
         # byte-neutrality claim from a header edit depends on not happening.
         w.build(graph.NINJA, "configure",
-                implicit=[MANIFEST, *CONFIGURE_MODS, *sorted(scan.scanned())])
+                implicit=[MANIFEST, *CONFIGURE_MODS, *sorted(scan.scanned()),
+                          *([NAMES_IN_FRONT] if (REPO / NAMES_IN_FRONT).is_file() else [])])
         w.newline()
 
         w.comment("=== cl: source -> base .obj (cl 5.0 /O2 /MT under wine) ===")
@@ -410,14 +418,26 @@ def emit(out: Path | None = None) -> tuple[int, int]:
                command="$py -m gruntz.graph.cc --out $out --src $in "
                        "--unit $unit -- $cflags",
                description="cl $unit", pool="wine", restat=True)
+        # A unit with a row in the names-in-front table has a rule of its own,
+        # so every other unit keeps the command line it always had. The count
+        # stands ON the command line: when the table is written again, ninja
+        # reruns exactly the edges whose count moved.
+        w.rule("cl_told",
+               command="$py -m gruntz.graph.cc --out $out --src $in "
+                       "--unit $unit --names-in-front $told -- $cflags",
+               description="cl $unit (told $told names in front)",
+               pool="wine", restat=True)
         w.newline()
         for obj, src, headers, cflags, unit in cl_edges:
             variables = {"unit": unit}
             if cflags != global_cflags:
                 variables["cflags"] = " ".join(cflags)
-            w.build(obj, "cl", inputs=src,
-                    implicit=headers + CL_MODS + [graph.TOOLCHAIN_ID],
-                    variables=variables)
+            implicit = headers + CL_MODS + [graph.TOOLCHAIN_ID]
+            if unit in told:
+                variables["told"] = str(told[unit])
+                implicit = implicit + TOLD_MODS
+            w.build(obj, "cl_told" if unit in told else "cl", inputs=src,
+                    implicit=implicit, variables=variables)
         w.newline()
 
         w.comment("=== compdb: units.toml -> the clang-cl compilation db ===")
