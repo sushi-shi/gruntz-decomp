@@ -61,6 +61,11 @@
 
 #include <string.h>
 
+GZ_ENUM_CONST_BEGIN(ToyPeekConstants)
+    TOY_PEEK_RISE_PX = 24,
+    TOY_PEEK_DURATION_MS = 5000
+GZ_ENUM_CONST_END(ToyPeekConstants)
+
 RVA(0x00095750, 0xf4)
 i32 DispatchInGameIconLogic(CGameObject* owner) {
     LOGIC_RECORD_DISPATCH(CInGameIcon)
@@ -80,9 +85,7 @@ i32 DispatchToyPeekLogic(CGameObject* owner) {
 RVA(0x00095b10, 0x15f0)
 CInGameIcon::CInGameIcon(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SNAP_OBJECT_TO_TILE_CENTER_COPY(m_object, snapX, snapY)
-
-    CWwdSpriteObject* snapped = m_object;
-    snapped->SetSortKey(SORTKEY_INGAME_INFO);
+    m_object->SetSortKey(SORTKEY_INGAME_INFO);
 
     SET_ANIMATION_ACT("A");
     SwitchAnimationByName("GAME_CYCLE100", 0);
@@ -94,10 +97,10 @@ CInGameIcon::CInGameIcon(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_
     m_colorCycleTimer.Clear();
 
     InGameIconGlitter glitter = ICON_GLITTER_NONE;
-    CImageSet* frameSet = m_wwdObject->GetImageSet();
-    if (frameSet != NULL) {
+    CImageSet* imageSet = m_wwdObject->GetImageSet();
+    if (imageSet != NULL) {
         CString name;
-        name = frameSet->GetName();
+        name = imageSet->GetName();
 
         if (name.Compare("GAME_INGAMEICONZ_TOOLZ_BOMBZ") == 0) {
             m_object->SetSmarts(IDX(PICKUP_BOMB));
@@ -159,38 +162,30 @@ CInGameIcon::CInGameIcon(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ1") == 0) {
             m_object->SetSmarts(IDX(PICKUP_WARPSTONE));
             m_object->SetHealth(IDX(WARPSTONE_FRAGMENT_FIRST));
-            CPlay* lvl = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-            i32 anchorX = m_object->m_screenX;
-            i32 anchorY = m_object->m_screenY;
-            lvl->m_anchors[0].m_x = anchorX;
-            lvl->m_anchors[0].m_y = anchorY;
+            CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
+            play->m_anchors[0].m_x = m_object->m_screenX;
+            play->m_anchors[0].m_y = m_object->m_screenY;
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ2") == 0) {
             m_object->SetSmarts(IDX(PICKUP_WARPSTONE));
             m_object->SetHealth(IDX(WARPSTONE_FRAGMENT_SECOND));
-            CPlay* lvl = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-            i32 anchorX = m_object->m_screenX;
-            i32 anchorY = m_object->m_screenY;
-            lvl->m_anchors[1].m_x = anchorX;
-            lvl->m_anchors[1].m_y = anchorY;
+            CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
+            play->m_anchors[1].m_x = m_object->m_screenX;
+            play->m_anchors[1].m_y = m_object->m_screenY;
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ3") == 0) {
             m_object->SetSmarts(IDX(PICKUP_WARPSTONE));
             m_object->SetHealth(IDX(WARPSTONE_FRAGMENT_THIRD));
-            CPlay* lvl = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-            i32 anchorX = m_object->m_screenX;
-            i32 anchorY = m_object->m_screenY;
-            lvl->m_anchors[2].m_x = anchorX;
-            lvl->m_anchors[2].m_y = anchorY;
+            CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
+            play->m_anchors[2].m_x = m_object->m_screenX;
+            play->m_anchors[2].m_y = m_object->m_screenY;
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ4") == 0) {
             m_object->SetSmarts(IDX(PICKUP_WARPSTONE));
             m_object->SetHealth(IDX(WARPSTONE_FRAGMENT_FOURTH));
-            CPlay* lvl = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-            i32 anchorX = m_object->m_screenX;
-            i32 anchorY = m_object->m_screenY;
-            lvl->m_anchors[3].m_x = anchorX;
-            lvl->m_anchors[3].m_y = anchorY;
+            CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
+            play->m_anchors[3].m_x = m_object->m_screenX;
+            play->m_anchors[3].m_y = m_object->m_screenY;
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WELDERZ") == 0) {
             m_object->SetSmarts(IDX(PICKUP_WELDER));
@@ -324,20 +319,19 @@ CInGameIcon::CInGameIcon(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_
         }
     }
 
-    PickupType pickup = GetPickupType();
-    if (pickup == PICKUP_WARPSTONE && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
-        CPlay* lvl = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-        CString levelStr;
-        levelStr.Format("Level%i", lvl->m_levelIndex);
-        CString warpName;
-        i32 target = g_buteMgr.GetInt("WarpStone", levelStr);
-        warpName.Format("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ%i", target);
-        m_object->SetImageSetByName(warpName);
-        m_object->SetHealth(target);
+    if (GetPickupType() == PICKUP_WARPSTONE && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+        CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
+        CString levelTag;
+        levelTag.Format("Level%i", play->m_levelIndex);
+        CString imageSetName;
+        i32 fragment = g_buteMgr.GetInt("WarpStone", levelTag);
+        imageSetName.Format("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ%i", fragment);
+        m_object->SetImageSetByName(imageSetName);
+        m_object->SetHealth(fragment);
     }
 
     if (glitter != ICON_GLITTER_NONE) {
-        CWwdSpriteObject* fx = g_gameReg->World()->ChildGroup()->CreateSprite(
+        m_glitterSprite = g_gameReg->World()->ChildGroup()->CreateSprite(
             0,
             m_object->m_screenX,
             m_object->m_screenY,
@@ -345,9 +339,8 @@ CInGameIcon::CInGameIcon(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_
             "SimpleAnimation",
             WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
         );
-        m_glitterSprite = fx;
         if (glitter == ICON_GLITTER_POWERUP_RED) {
-            fx->SetImageSetByName("GAME_GLITTERRED");
+            m_glitterSprite->SetImageSetByName("GAME_GLITTERRED");
         }
         if (glitter == ICON_GLITTER_CURSE_GREEN) {
             m_glitterSprite->SetImageSetByName("GAME_GLITTERGREEN");
@@ -355,7 +348,7 @@ CInGameIcon::CInGameIcon(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_
         m_glitterSprite->SetAnimationByName("GAME_CYCLE100", 0);
     }
 
-    if (ApplyPickupPalette() == 0) {
+    if (ApplyPickupPalette() == false) {
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         return;
     }
@@ -369,15 +362,14 @@ CInGameIcon::CInGameIcon(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_
 }
 
 RVA(0x00097680, 0x110)
-i32 CInGameIcon::ApplyPickupPalette() {
-    CWwdSpriteObject* sprite = m_object;
+b32 CInGameIcon::ApplyPickupPalette() {
     PickupType pickupType = GetPickupType();
     CShadeTable* palette;
     if (pickupType == PICKUP_TOYBOX) {
         i32 playerIndex = GetPlayerIndex();
         PickupType toyType = GetToyType();
         if (toyType < PICKUP_TOYZ_FIRST || toyType > PICKUP_TOYZ_LAST) {
-            return 0;
+            return false;
         }
         i32 colorIndex = IDX(g_gameReg->GetPlayer(playerIndex).GetColor());
         if (colorIndex < 0 || colorIndex >= TINT_COUNT) {
@@ -389,7 +381,7 @@ i32 CInGameIcon::ApplyPickupPalette() {
         }
     } else if (pickupType == PICKUP_SCROLL || pickupType == PICKUP_WAND) {
         i32 colorIndex;
-        switch (static_cast<SpellId>(sprite->GetFaceDirection())) {
+        switch (static_cast<SpellId>(m_object->GetFaceDirection())) {
             case SPELL_FREEZE:
                 colorIndex = IDX(TINT_WHITE);
                 break;
@@ -417,11 +409,10 @@ i32 CInGameIcon::ApplyPickupPalette() {
             palette = g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
         }
     } else {
-        return 1;
+        return true;
     }
-    CWwdSpriteObject* renderSprite = m_object;
-    renderSprite->SetDrawFill(SHADE_PAL_16, palette);
-    return 1;
+    m_object->SetDrawFill(SHADE_PAL_16, palette);
+    return true;
 }
 
 RVA_DYNINIT(0x000977e0, 0xa, CActRegPool<CInGameIcon>::s_table)
@@ -438,13 +429,12 @@ void CInGameIcon::FireActivation(i32 id) {
 
 RVA(0x000979e0, 0x2ac)
 void RegisterIconActions() {
-    ACT_NAME_ID(idxA, "A")
-    CActHandler* dslotA = &CActRegPool<CInGameIcon>::s_table[idxA];
-    *dslotA = static_cast<CActHandler>(&CInGameIcon::UpdateAvailablePickup);
+    ACT_NAME_ID(id, "A")
+    CActRegPool<CInGameIcon>::s_table[id] =
+        static_cast<CActHandler>(&CInGameIcon::UpdateAvailablePickup);
 
-    ACT_NAME_ID(idxB, "B")
-    CActHandler* dslotB = &CActRegPool<CInGameIcon>::s_table[idxB];
-    *dslotB = static_cast<CActHandler>(&CInGameIcon::UpdateRespawn);
+    ACT_NAME_ID(id2, "B")
+    CActRegPool<CInGameIcon>::s_table[id2] = static_cast<CActHandler>(&CInGameIcon::UpdateRespawn);
 }
 
 RVA_DYNINIT(0x00097d40, 0xa, CActRegPool<CToyPeek>::s_table)
@@ -461,40 +451,33 @@ void CToyPeek::FireActivation(i32 id) {
 
 RVA(0x00097f40, 0x18d)
 void RegisterIconState() {
-    ACT_NAME_ID(idx, "A")
-    CActHandler* dslot = &CActRegPool<CToyPeek>::s_table[idx];
-    *dslot = static_cast<CActHandler>(&CInGameIcon::RefreshCell);
+    ACT_NAME_ID(id, "A")
+    CActRegPool<CToyPeek>::s_table[id] = static_cast<CActHandler>(&CToyPeek::Update);
 }
 
 // @early-stop
 RVA(0x00098140, 0x18e)
 CToyPeek::CToyPeek(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
-    m_object->m_screenY -= 0x18;
-    CWwdSpriteObject* o = m_object;
-    o->SetSortKey(SORTKEY_GRUNT_HUD);
+    m_object->m_screenY -= TOY_PEEK_RISE_PX;
+    m_object->SetSortKey(SORTKEY_GRUNT_HUD);
     SetImageFrameByName("GAME_STATUSBAR_TABZ_STATZTAB_SMALLICONZ", m_object->GetSmarts());
-    m_countdownTiming.Start(0x1388);
+    m_countdownTiming.Start(TOY_PEEK_DURATION_MS);
     SET_ANIMATION_ACT("A");
 }
 
 RVA(0x00098340, 0x71)
-i32 CInGameIcon::RefreshCell() {
-    CWwdSpriteObject* obj = m_object;
-    i32 tileX = obj->m_screenX >> TILE_SHIFT_PX;
-    i32 tileY = (obj->m_screenY + 0x18) >> TILE_SHIFT_PX;
-    if (!m_driftTiming.Expired()) {
-        CMapMgr* grid = g_gameReg->GetTileGrid();
-        if (grid->ObjectIdAt(tileX, tileY) != 0) {
-            return 0;
-        }
+i32 CToyPeek::Update() {
+    i32 tileX = m_object->m_screenX >> TILE_SHIFT_PX;
+    i32 tileY = (m_object->m_screenY + TOY_PEEK_RISE_PX) >> TILE_SHIFT_PX;
+    if (!m_countdownTiming.Expired() && g_gameReg->GetTileGrid()->ObjectIdAt(tileX, tileY) != 0) {
+        return 0;
     }
-    CWwdSpriteObject* r = m_wwdObject;
-    r->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
     return 0;
 }
 
 RVA(0x000983e0, 0x98)
-i32 CToyPeek::SerializeDispatch(
+b32 CToyPeek::SerializeDispatch(
     CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
@@ -503,198 +486,159 @@ i32 CToyPeek::SerializeDispatch(
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
 
     m_countdownTiming.Serialize(ar, mode, typeId, object);
-    return 1;
+    return true;
 }
 
-// @early-stop
 RVA(0x000984b0, 0x186)
 i32 CInGameIcon::UpdateAvailablePickup() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
-    CWwdSpriteObject* pickupObject = m_object;
     PickupType pickupType = GetPickupType();
     if (pickupType == PICKUP_TOYBOX) {
-        i32 tileY = pickupObject->m_screenY >> TILE_SHIFT_PX;
         CMapMgr* tileGrid = g_gameReg->GetTileGrid();
-        i32 tileX = pickupObject->m_screenX >> TILE_SHIFT_PX;
+        i32 tileY = m_object->m_screenY >> TILE_SHIFT_PX;
+        i32 tileX = m_object->m_screenX >> TILE_SHIFT_PX;
         i32 cellFlags = tileGrid->CellFlagsAt(tileX, tileY);
         if ((cellFlags & BRICKZ_BLOCKED_MASK) != 0 || (cellFlags & IDX(CELL_FLAG_SPECIAL)) != 0) {
-            tileGrid->SetObjectIdAt(tileX, tileY, 0);
+            g_gameReg->GetTileGrid()->SetObjectIdAt(tileX, tileY, 0);
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         }
-        return 0;
-    }
-    if (pickupType != PICKUP_WAND && pickupType != PICKUP_SCROLL) {
-        return 0;
-    }
-    if (pickupObject->GetFaceDirection() != 0) {
-        return 0;
-    }
-    if (m_colorCycleTimer.Expired()) {
-        CShadeTable* palette =
-            g_gameReg->GruntPalettes()->GetShadeTable(GetRandomNumber() % 0x11, 0);
-        CWwdSpriteObject* renderSprite = m_object;
-        renderSprite->SetDrawFill(SHADE_PAL_16, palette);
-        m_colorCycleTimer.Start(0xfa);
+    } else if ((pickupType == PICKUP_WAND || pickupType == PICKUP_SCROLL)
+               && m_object->GetFaceDirection() == IDX(SPELL_RANDOM)
+               && m_colorCycleTimer.Expired()) {
+        m_object->SetDrawFill(
+            SHADE_PAL_16,
+            g_gameReg->GruntPalettes()->GetShadeTable(GetRandomNumber() % TINT_COUNT, 0)
+        );
+        m_colorCycleTimer.Start(250);
     }
     return 0;
 }
 
+static inline b32 GivePickup(
+    CTriggerMgr* triggerMgr,
+    i32 playerIndex,
+    i32 unitIndex,
+    PickupType type,
+    b32 fresh,
+    i32 param,
+    b32 countStats
+) {
+    CGrunt* grunt = triggerMgr->UnitAt(playerIndex, unitIndex);
+    if (grunt == NULL || grunt->IsEntranceCommitted() == false) {
+        return false;
+    }
+    return grunt->BeginPickupAnimation(type, fresh, 0, param, countStats);
+}
+
 RVA(0x000986b0, 0x30c)
-
-i32 CInGameIcon::TryGivePickupToGrunt(i32 playerIndex, i32 unitIndex) {
-    CWwdSpriteObject* pickupObject;
-    CWwdSpriteObject* audibleObject;
-    CWwdSpriteObject* expiredObject;
-    CWwdSpriteObject* respawnObject;
-    CWwdSpriteObject* glitterObject;
-    CGrunt* recipient;
-    CGrunt* warpstoneRecipient;
-    PickupType pickupType;
-    PickupType toyboxPickup;
-    b32 ownedByRecipient;
-    b32 fromOtherPlayer;
-    i32 pickupParam;
-    b32 pickupAccepted;
-    PickupType initialPickupType;
-    CGruntzMgr* gameMgr = g_gameReg;
-    if (gameMgr->GetGameMode() == GAMEMODE_QUESTZ && playerIndex != g_curPlayer
-        && GetPickupType() != PICKUP_TOYBOX) {
-        goto fail;
-    }
-    initialPickupType = GetPickupType();
-    pickupObject = m_object;
-    if (initialPickupType == PICKUP_TOYBOX) {
-
-        toyboxPickup = GetToyType();
-        ownedByRecipient = false;
-        fromOtherPlayer = true;
-        if (GetPlayerIndex() == playerIndex) {
-            ownedByRecipient = true;
-            fromOtherPlayer = false;
-        }
-        pickupParam = pickupObject->m_faceDirection;
-        recipient = gameMgr->GetTriggerMgr()->UnitAt(playerIndex, unitIndex);
-        if (recipient == NULL || recipient->IsEntranceCommitted() == false) {
-            pickupAccepted = false;
-        } else if (ownedByRecipient) {
-            pickupAccepted =
-                recipient->BeginPickupAnimation(toyboxPickup, fromOtherPlayer, 0, pickupParam, 0);
+b32 CInGameIcon::TryGivePickupToGrunt(i32 playerIndex, i32 unitIndex) {
+    if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ || playerIndex == g_curPlayer
+        || GetPickupType() == PICKUP_TOYBOX) {
+        PickupType pickupType = GetPickupType();
+        if (pickupType == PICKUP_TOYBOX) {
+            PickupType toyType = GetToyType();
+            b32 animate = false;
+            b32 fresh = true;
+            if (GetPlayerIndex() == playerIndex) {
+                animate = true;
+                fresh = false;
+            }
+            i32 scrollSpell = m_object->m_faceDirection;
+            CGrunt* grunt = g_gameReg->GetTriggerMgr()->UnitAt(playerIndex, unitIndex);
+            b32 given;
+            if (grunt == NULL || grunt->IsEntranceCommitted() == false) {
+                given = false;
+            } else if (animate != false) {
+                given = grunt->BeginPickupAnimation(toyType, fresh, 0, scrollSpell, false);
+            } else {
+                given = grunt->ApplyPickup(toyType, fresh, scrollSpell, 0);
+            }
+            if (given != false) {
+                if (m_pickupSoundCue != NULL
+                    && ::PtInRect(
+                        &g_gameReg->m_viewBounds,
+                        m_object->m_screenX,
+                        m_object->m_screenY
+                    )) {
+                    m_pickupSoundCue->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
+                }
+                ClearTileBit(g_gameReg, m_object);
+                m_wwdObject->m_flags |= IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE);
+                return true;
+            }
         } else {
-            pickupAccepted = recipient->ApplyPickup(toyboxPickup, fromOtherPlayer, pickupParam, 0);
-        }
-        gameMgr = g_gameReg;
-        if (pickupAccepted == false) {
-            goto fail;
-        }
-        if (m_pickupSoundCue != NULL) {
-            audibleObject = m_object;
-            if (::PtInRect(
-                    &gameMgr->m_viewBounds,
-                    audibleObject->m_screenX,
-                    audibleObject->m_screenY
-                )) {
-
-                m_pickupSoundCue->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
-                gameMgr = g_gameReg;
+            i32 scrollSpell = m_object->m_faceDirection;
+            b32 given = GivePickup(
+                g_gameReg->GetTriggerMgr(),
+                playerIndex,
+                unitIndex,
+                pickupType,
+                false,
+                scrollSpell,
+                true
+            );
+            if (given != false) {
+                if (pickupType == PICKUP_WARPSTONE) {
+                    CGrunt* grunt = g_gameReg->GetTriggerMgr()->UnitAt(playerIndex, unitIndex);
+                    if (grunt != NULL) {
+                        grunt->m_warpstoneAnchorIndex = m_object->m_health;
+                    }
+                }
+                if (m_pickupSoundCue != NULL
+                    && ::PtInRect(
+                        &g_gameReg->m_viewBounds,
+                        m_object->m_screenX,
+                        m_object->m_screenY
+                    )) {
+                    m_pickupSoundCue->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
+                }
+                ClearTileBit(g_gameReg, m_object);
+                if (m_wwdObject->m_damage > 0) {
+                    m_wwdObject->Hide();
+                    SET_ANIMATION_ACT("B");
+                    m_respawnTimer.Start(m_wwdObject->m_damage);
+                    return true;
+                }
+                if (m_glitterSprite != NULL) {
+                    m_glitterSprite->m_flags |= IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE);
+                    m_glitterSprite = NULL;
+                }
+                m_wwdObject->m_flags |= IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE);
+                return true;
             }
         }
-        ClearTileBit(gameMgr, m_object);
-        expiredObject = m_wwdObject;
-        expiredObject->m_flags |= IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE);
-        return 1;
     }
-
-    pickupParam = pickupObject->m_faceDirection;
-    pickupType = GetPickupType();
-    recipient = gameMgr->GetTriggerMgr()->UnitAt(playerIndex, unitIndex);
-    if (recipient == NULL || recipient->IsEntranceCommitted() == false) {
-        pickupAccepted = false;
-    } else {
-        pickupAccepted = recipient->BeginPickupAnimation(pickupType, 0, 0, pickupParam, 1);
-    }
-    gameMgr = g_gameReg;
-    if (pickupAccepted != false) {
-        if (pickupType == PICKUP_WARPSTONE) {
-            warpstoneRecipient = gameMgr->GetTriggerMgr()->UnitAt(playerIndex, unitIndex);
-            if (warpstoneRecipient != NULL) {
-                warpstoneRecipient->m_warpstoneAnchorIndex = m_object->m_health;
-                gameMgr = g_gameReg;
-            }
-        }
-        if (m_pickupSoundCue != NULL) {
-            audibleObject = m_object;
-            if (::PtInRect(
-                    &gameMgr->m_viewBounds,
-                    audibleObject->m_screenX,
-                    audibleObject->m_screenY
-                )) {
-
-                m_pickupSoundCue->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
-                gameMgr = g_gameReg;
-            }
-        }
-        ClearTileBit(gameMgr, m_object);
-        respawnObject = m_wwdObject;
-        if (respawnObject->m_damage > 0) {
-            respawnObject->Hide();
-            SET_ANIMATION_ACT("B");
-            respawnObject = m_wwdObject;
-            m_driftTiming.Start(respawnObject->m_damage);
-            return 1;
-        }
-        glitterObject = m_glitterSprite;
-        if (glitterObject != NULL) {
-            glitterObject->m_flags |= IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE);
-            m_glitterSprite = NULL;
-        }
-        expiredObject = m_wwdObject;
-        expiredObject->m_flags |= IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE);
-        return 1;
-    }
-fail:
-    return 0;
+    return false;
 }
 
 // @early-stop
 RVA(0x00098a90, 0x18d)
 i32 CInGameIcon::UpdateRespawn() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
-    if (m_driftTiming.Expired()) {
-        CWwdSpriteObject* respawnObject = m_wwdObject;
-        respawnObject->Show();
+    if (m_respawnTimer.Expired()) {
+        Show();
         SET_ANIMATION_ACT("A");
 
-        CGruntzMgr* gameMgr = g_gameReg;
-        CWwdSpriteObject* pickupObject = m_object;
-        i32 tileX = pickupObject->m_screenX >> TILE_SHIFT_PX;
-        i32 tileY = pickupObject->m_screenY >> TILE_SHIFT_PX;
-        CMapMgr* tileGrid = gameMgr->GetTileGrid();
-        i32 occupantObjectId = tileGrid->ObjectIdAt(tileX, tileY);
-        if (occupantObjectId != 0) {
-
-            CGameObject* occupantObject = NULL;
-            if (gameMgr->World()->ChildGroup()->LookupRegisteredObject(
-                    occupantObjectId,
-                    occupantObject
-                )
-                && occupantObject != NULL) {
-                occupantObject->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+        i32 tileX = m_object->m_screenX >> TILE_SHIFT_PX;
+        i32 tileY = m_object->m_screenY >> TILE_SHIFT_PX;
+        i32 occupantId = g_gameReg->GetTileGrid()->ObjectIdAt(tileX, tileY);
+        if (occupantId != 0) {
+            CGameObject* occupant = NULL;
+            if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(occupantId, occupant)
+                && occupant != NULL) {
+                occupant->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             }
-            gameMgr = g_gameReg;
-            tileGrid = gameMgr->GetTileGrid();
-            tileGrid->SetObjectIdAt(tileX, tileY, 0);
+            g_gameReg->GetTileGrid()->SetObjectIdAt(tileX, tileY, 0);
         }
-        pickupObject = m_object;
         g_gameReg->GetTileGrid()->SetObjectIdAt(
-            pickupObject->m_screenX >> TILE_SHIFT_PX,
-            pickupObject->m_screenY >> TILE_SHIFT_PX,
-            pickupObject->GetObjectId()
+            m_object->m_screenX >> TILE_SHIFT_PX,
+            m_object->m_screenY >> TILE_SHIFT_PX,
+            m_object->GetObjectId()
         );
     }
     return 0;
 }
 
-// @early-stop
 RVA(0x00098c90, 0x382)
 b32 CInGameIcon::SerializeDispatch(
     CFileMemBase* ar,
@@ -707,7 +651,7 @@ b32 CInGameIcon::SerializeDispatch(
     }
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
 
-    m_driftTiming.Serialize(ar, mode, typeId, object);
+    m_respawnTimer.Serialize(ar, mode, typeId, object);
     m_colorCycleTimer.Serialize(ar, mode, typeId, object);
 
     switch (mode) {
@@ -758,7 +702,6 @@ CInGameText::CInGameText(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_
 
     InGameTextVisibility visibilityMode = static_cast<InGameTextVisibility>(m_object->GetHealth());
     if (visibilityMode == INGAME_TEXT_EASY_ONLY) {
-
         if (g_gameReg->GetEasyMode() == false || g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             return;
@@ -771,8 +714,7 @@ CInGameText::CInGameText(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_
     }
 
     SNAP_OBJECT_TO_TILE_CENTER(m_object)
-    CWwdSpriteObject* helpObject = m_object;
-    helpObject->SetSortKey(SORTKEY_INGAME_INFO);
+    m_object->SetSortKey(SORTKEY_INGAME_INFO);
     m_lastReaderPlayerIndex = -1;
     m_lastReaderUnitIndex = -1;
 }
@@ -785,20 +727,19 @@ template<> DATA(0x00245950)
 CActReg CActRegPool<CInGameText>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00099460, 0x102)
-void CInGameText::FireActivation(i32 idx) {
-    DispatchRegisteredAct(this, idx);
+void CInGameText::FireActivation(i32 id) {
+    DispatchRegisteredAct(this, id);
 }
 
 RVA(0x000995c0, 0x18d)
 void RegisterTextLogic() {
-    ACT_NAME_ID(idx, "A")
-    CActHandler* dslot = &CActRegPool<CInGameText>::s_table[idx];
-    *dslot = static_cast<CActHandler>(&CInGameText::UpdateHelpBook);
+    ACT_NAME_ID(id, "A")
+    CActRegPool<CInGameText>::s_table[id] = static_cast<CActHandler>(&CInGameText::UpdateHelpBook);
 }
 
 RVA(0x000997c0, 0x1e7)
 i32 CInGameText::UpdateHelpBook() {
-    m_wwdObject->GetAnimationCursor().Advance(static_cast<i32>(g_engineFrameDelta));
+    m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
 
     i32 playerIndex;
     i32 unitIndex;
@@ -807,7 +748,7 @@ i32 CInGameText::UpdateHelpBook() {
         m_object->m_screenY,
         &playerIndex,
         &unitIndex,
-        1
+        true
     );
 
     if (reader != NULL) {
@@ -818,18 +759,15 @@ i32 CInGameText::UpdateHelpBook() {
             && unitIndex == m_lastReaderUnitIndex) {
             return 0;
         }
-
         if (reader->GetAnimationActName() == "K") {
             return 0;
         }
-
         if (!reader->BeginPickupAnimation(PICKUP_HELPBOX, 0, m_object->GetSmarts(), 0, 1)) {
             return 0;
         }
 
-        CWwdSpriteObject* helpObject = m_object;
-        i32 screenY = helpObject->m_screenY;
-        i32 screenX = helpObject->m_screenX;
+        i32 screenY = m_object->m_screenY;
+        i32 screenX = m_object->m_screenX;
         CGruntzMgr* gameMgr = g_gameReg;
         if (::PtInRect(&gameMgr->m_viewBounds, screenX, screenY)) {
             PlayRegistryCueIfElapsed(gameMgr->World()->SoundRegistry(), "GAME_HELPBOOK");
@@ -846,14 +784,14 @@ i32 CInGameText::UpdateHelpBook() {
 }
 
 RVA(0x00099a30, 0xaa)
-i32 CInGameText::SerializeDispatch(
+b32 CInGameText::SerializeDispatch(
     CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
     CGameObject* object
 ) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     switch (mode) {
@@ -866,15 +804,14 @@ i32 CInGameText::SerializeDispatch(
             ar->Read(&m_lastReaderUnitIndex, sizeof(m_lastReaderUnitIndex));
             break;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00099b10, 0x36)
 void CInGameIcon::SetPickupSoundCue(const char* soundKey) {
-    SoundCue* found = NULL;
     if (soundKey != NULL) {
-        found = NULL;
-        MapLookup(g_gameReg->World()->SoundRegistry()->m_cues, soundKey, found);
+        m_pickupSoundCue = g_gameReg->World()->SoundRegistry()->FindCue(soundKey);
+    } else {
+        m_pickupSoundCue = NULL;
     }
-    m_pickupSoundCue = found;
 }

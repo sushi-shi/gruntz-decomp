@@ -32,13 +32,14 @@ GZ_ENUM_END(InGameTextVisibility)
 
 class CInGameIcon : public CUserLogic, public CWapX {
 public:
-    virtual i32 SerializeDispatch(CFileMemBase*, SerialMode, LogicTypeId, CGameObject*) OVERRIDE;
+    virtual b32
+    SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, CGameObject* object)
+        OVERRIDE;
     RVA(0x00011cb0, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {
         return LOGIC_INGAMEICON;
     }
 
-public:
     CInGameIcon() {}
     CInGameIcon(CGameObject* obj);
 
@@ -60,16 +61,15 @@ public:
 
     void SetPickupSoundCue(const char* soundKey);
 
-    i32 ApplyPickupPalette();
+    b32 ApplyPickupPalette();
     virtual void FireActivation(i32 id) OVERRIDE;
 
-    i32 RefreshCell();
     i32 UpdateAvailablePickup();
-    i32 TryGivePickupToGrunt(i32 playerIndex, i32 unitIndex);
+    b32 TryGivePickupToGrunt(i32 playerIndex, i32 unitIndex);
     i32 UpdateRespawn();
 
     SoundCue* m_pickupSoundCue;
-    ClockInterval m_driftTiming;
+    ClockInterval m_respawnTimer;
     ClockInterval m_colorCycleTimer;
     CWwdSpriteObject* m_glitterSprite;
 };

@@ -23,6 +23,8 @@ public:
     CToyPeek() {}
     CToyPeek(CGameObject* obj);
 
+    i32 Update();
+
     ClockInterval m_countdownTiming;
 };
 
