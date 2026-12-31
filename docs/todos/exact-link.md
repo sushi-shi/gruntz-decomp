@@ -9,11 +9,10 @@ the report no longer shows it.
 ## Link line
 
 - `dxguid.lib` stands on the line although retail did not link it. It goes
-  when the three objects below define their GUIDs.
+  when the objects below define their GUIDs.
 - Three archive boundaries of `config/link_archives.tsv` are marked weak, and
-  which archive holds the unit at `0x1915c0` is not decided. None of this
-  changes the image; it is open only as a statement about retail's
-  libraries.
+  which archive holds `wwdgrid` is not decided. None of this changes the
+  image; it is open only as a statement about retail's libraries.
 - The incremental thunk table is in another order than retail's, and the
   link line does not move it: the order follows the decorated names. Thunks
   of scalar deleting destructors, whose name follows from the class name
@@ -26,32 +25,45 @@ the report no longer shows it.
 ## Source: what the objects ask the libraries for
 
 The order in which the linker loads library members follows the objects'
-undefined symbols. `python3 -m gruntz.graph.archives --rename UNIT:OLD:NEW`
-replays a change before it is made. With the six below, the replay gives
-retail's arrival order for every archive member, every CRT and iostream
-member and every import thunk, and retail's import for every IAT slot.
+undefined symbols. `python3 -m gruntz.graph.archives` names the archived
+units that leave retail's arrival order, and `--rename UNIT:OLD:NEW` replays
+a change before it is made.
+
+Archived units out of retail's order:
+
+- `typekeycoll` arrives in the second round. Only `movinglogic` asks for it
+  (`WriteCurve(ostream&, const CMotionState&)`), and retail loads
+  `movinglogic` after it. In retail it is the first arrival after libcimt, so
+  an object loaded earlier references something it defines. `ptlook` and
+  `bitarraystream` are reported with it and follow from it.
+- `zbitsetctdt` references `zErrHandler::zErrHandler(const char*)` before
+  `zBitSet::fixup`; retail loads `zbitsetfixup` before `ehctdt` and `ehsrch`.
+
+References that differ from retail's objects. With all five changed, the
+replay gives retail's arrival order for every CRT and iostream member and
+every import thunk, and retail's import for every IAT slot:
 
 | unit | references | retail's object references | evidence |
 | --- | --- | --- | --- |
 | `customworlddialog` | `__chdir` | `_chdir` (`chdir`) | `chdir.obj` arrives in LIBCMT's second visit, after OLDNAMES queued it |
-| `gruntzmgr`, `rezarchive` | `__strupr` | `_strupr` (`strupr`) | `strupr.obj` arrives behind `chdir.obj` |
+| `gruntzmgr` | `__strupr` | `_strupr` (`strupr`) | `strupr.obj` arrives behind `chdir.obj` |
 | `fadershape` | `__access` | `_access` (`access`) | `access.obj` arrives in LIBCMT's third visit |
 | `savegame` | `__itoa` | `_itoa` (`itoa`) | `xtoa.obj` arrives where a CRT member asks for it, not where `savegame` would |
 | `gruntzmgr` | `_memmove` | nothing | `memmove.obj` arrives where MFC asks for it; the reference comes from the `CArray` members below |
-| `directsoundmgr` | `__CIacos` | `__CIlog` | the routine at `0x18bf30` is LIBCMT's `log.obj` byte for byte; `acos.obj` is at `0x18d4b0`, where `fadershape` asks for it. The census labels both `__CIacos` |
 
 Also open:
 
 - `actionarea` references `CMapStringToOb::Lookup` before
   `CString::operator=(const char*)`. Retail loaded MFC's `strcore.obj` before
   `map_so.obj`: LIBCMT's `memset` and `_mbscmp` arrive after `_mbsrev`.
-- Retail defines its DirectX GUIDs in three objects, each block at the head
-  of the object's `.rdata` in header order: `directinputmgr2` (`dinput.h`,
-  37 GUIDs before `CKeyboardDevice`'s vtable), `directdrawmgr` (`ddraw.h`
-  and `d3d.h`, 36 GUIDs between `CDDSurface`'s vtable and
-  `CFileImageSurface`'s) and `netmgr` (`dplay.h` and `dplobby.h`, 33 GUIDs
-  before `CNetProviderNode`'s vtable). Ours reference them, so `dxguid.lib`
-  brings in every GUID it has.
+- Retail defines its DirectX GUIDs in its own objects, each block in header
+  order where the archive's `.rdata` begins: `dinput.h` (37 GUIDs at
+  `0x1ef3d8`, the head of DinMgr2's `.rdata`, so `dinmgr2`), `ddraw.h` and
+  `d3d.h` (36 GUIDs at `0x1ef818`, between `CDDSurface`'s vtable and
+  `CFileImageSurface`'s: `ddrawmgrerror` or `ddrawmgr`), `dplay.h` and
+  `dplobby.h` (33 GUIDs at `0x1f0538`, before `CNetProviderNode`'s vtable:
+  `netmgrerror` or `netmgr`). Ours reference them, so `dxguid.lib` brings in
+  every GUID it has.
 
 ## Source: what the objects contain
 
@@ -61,15 +73,15 @@ Also open:
   incremental thunks.
 - `gruntbehavior` emits `CGameObject::SetSortKey` out of line, with a thunk;
   retail has no such body.
-- `actionarea` has 18 `$E` initializer helpers retail lacks.
+- Startup: `actionarea` has 18 `$E` initializer helpers retail lacks.
 - Incremental thunks: `BattlezMapComboEditProc`, `MultiMapComboEditProc` and
   `NoopSync` have one and retail reaches them without. Retail has thunks to
   `0x0bd4c0`, `0x0bd4e0` and `0x0e57d0`, which the census does not list as
   functions.
 - Definition order inside an object differs from retail's in `.text`
-  (`serialobjectfactory` worst, then `gamelevel`, `attractstate`,
-  `ddrawsurfacemgr`, `triggermgrhittest`, `wwdobjmgr`, `mapmgr`) and in
-  `.data`.
+  (`serialobjectfactory` worst, then `gamelevel`, `ddrawsurfacemgr`,
+  `wwdobjmgr`, `mapmgr`, `actionarea`, `menupage`), in `.rdata`
+  (`serialobjectfactory`, `statusbarmgr`, `gruntzmgr`) and in `.data`.
 - Functions kept from another object than the unit whose retail band holds
   them: `ddrawsubmgr` from `ddrawsurfacemgr`, `gruntzmapmgr` from
   `gruntzmgr`, `wwdfactoryobject` from `wwdobjmgr`, `imageset3g` from
@@ -85,23 +97,25 @@ Also open:
 
 Byte-equal functions whose masked fields name something else than retail's:
 
-- `CBattlezDlg::ShowCustomDlg`, `CMultiStartDlg::InitializeWorldCombo` and
-  `CMultiStartDlg::OnCustomWorld` call `CString::MakeUpper`; retail's target
-  is the routine the MFC library layout puts at `MakeLower`. The census labels
-  three consecutive routines `MakeUpper`.
-- `zBitSet::operator=`, `_zdvec::realloc` and `zErrHandler::set_ef` call
-  `memcpy`; retail's target is the body other callers identify as `memmove`.
-  The census labels both `_memcpy`.
-- Five functions reference a direction static whose name in
-  `config/retail/data_compgen.tsv` disagrees with the one our code uses.
-- `_s_palPcx$S` (`fileimage`) is claimed at the address the code's references
-  pair with `_s_palBmp$S`.
-- `ImagePolyClipRect` and `BuildColorChannelTables` address past the end of
-  one array into its neighbour, and the neighbours differ from retail's.
-- 65 public names are claimed at several retail addresses.
+- `CBattlezDlgCustom::DoDataExchange` and `FillCustomLevelList`: the unwind
+  funclet of the `CWaitCursor` local is three bytes shorter than retail's
+  (`lea ecx,[ebp-0xc]` against retail's `lea ecx,[ebp-0x520]`), so the frame
+  handler behind it sits three bytes earlier.
+
+## Labels
+
+- Seven rows of `config/retail/functions_static_libs.tsv` are still `AMBIG`
+  (two `TrailDown3` labels inside `memcpy` and `memmove`, a label inside
+  `__nan2`, four per-member `$E` initializers of nafxcw). No game function
+  references them; `gruntz verify library-labels` fails if one ever does.
+- `config/retail/data_static_libs.tsv` names CRT data with placeholder
+  `??_7CrtDataPtr_<rva>@@6B@` labels and a `vtable` census kind
+  (`0x216450` is the pointer the candidate links as
+  `__pMyUnhandledExceptionFilter`).
 
 ## The report
 
-- Retail's `.CRT$XI`, `.CRT$XP` and `.CRT$XT` runs are counted as unnamed
-  data rows instead of startup tables, which makes the candidate's tables
-  look longer by their size.
+- The two `$E` helpers of each of `zbitsetctdt`, `zvecctdt`, `ptctdt`,
+  `ehling` and `ehctdt` are counted on both sides instead of paired: the
+  units' `link_order.tsv` rows carry no `xcu:` slot for the report to pair
+  them by.
