@@ -185,11 +185,10 @@ unparsed:AniElement.h	unparsed	include/Gruntz/AniElement.h		0	1	include/Gruntz/A
 value:c:@S@CAnimationSequence@FI@m_flags	value	value CAnimationSequence::m_flags	i32	0	1	include/Gruntz/AniElement.h	1		0	fdd9e0d8c355	pending	
 operand(>=):c:AniElementInline.h@S@CAnimationSequence@F@GetAt#I#1@i	operand(>=)	operand(>=) GetAt::i	i32	0	1	include/Gruntz/AniElementInline.h	1		0	5e942ec93496	auto:sign-test	
 value:c:@S@CAniFrameRecord@FI@m_cueCount	value	value CAniFrameRecord::m_cueCount	i32	0	4	include/Gruntz/AniRecordView.h	2		0	c1e16f0b57d6	pending	
-call:c:@S@CAnimatedMenuItem@F@SetFramePeriod#I#:argument:1	call	call CAnimatedMenuItem::SetFramePeriod(i32):argument:1	i32	100	1	include/Gruntz/AnimatedMenuItem.h	1		0	20de802a1d8c	pending	
-return:c:@S@CAnimatedMenuItem@F@UsesStateAnimations#	return	return CAnimatedMenuItem::UsesStateAnimations()	i32	1	1	include/Gruntz/AnimatedMenuItem.h	1		0	fba8c8985604	pending	
-value:c:@S@CAnimatedMenuItem@FI@m_frameIndex	value	value CAnimatedMenuItem::m_frameIndex	i32	0	4	include/Gruntz/AnimatedMenuItem.h	2		0	15beb55aa621	pending	
-value:c:@S@CAnimatedMenuItem@FI@m_framePeriodMs	value	value CAnimatedMenuItem::m_framePeriodMs	i32	100	2	include/Gruntz/AnimatedMenuItem.h	2		0	b5e400baa1a9	pending	
-value:c:@S@CAnimatedMenuItem@FI@m_frameTimerMs	value	value CAnimatedMenuItem::m_frameTimerMs	i32	0	3	include/Gruntz/AnimatedMenuItem.h	2		0	7d1c7b8b4f81	pending	
+call:c:@S@CAnimatedMenuItem@F@SetFramePeriod#i#:argument:1	call	call CAnimatedMenuItem::SetFramePeriod(u32):argument:1	u32	100	1	include/Gruntz/AnimatedMenuItem.h	1		0	a1c6747024b1	pending	
+value:c:@S@CAnimatedMenuItem@FI@m_frameIndex	value	value CAnimatedMenuItem::m_frameIndex	i32	0	4	include/Gruntz/AnimatedMenuItem.h	2		0	15beb55aa621	keep	frame numbers start at 0; GetCurrentFrame falls back to the set's first
+value:c:@S@CAnimatedMenuItem@FI@m_framePeriodMs	value	value CAnimatedMenuItem::m_framePeriodMs	u32	100	2	include/Gruntz/AnimatedMenuItem.h	2		0	b5e400baa1a9	keep	milliseconds, written 100
+value:c:@S@CAnimatedMenuItem@FI@m_frameTimerMs	value	value CAnimatedMenuItem::m_frameTimerMs	u32	0	3	include/Gruntz/AnimatedMenuItem.h	2		0	7d1c7b8b4f81	keep	0 ms left: the next Update shows a frame
 nodest:AnimationRegistry.h:AnimationRegistry(CGameWorld *):call-argument	nodest	AnimationRegistry(CGameWorld *): call-argument		0	2	include/Gruntz/AnimationRegistry.h	1		0	efea93f14b80	pending	
 unparsed:ArrivalFlagsPreset.h	unparsed	include/Gruntz/ArrivalFlagsPreset.h		0,1,3	11	include/Gruntz/ArrivalFlagsPreset.h	1		0	fb8cedc2540a	keep	macro bodies: default radius 3 of PlayerDefenderRadius, + 1 as arithmetic, boolean arguments
 extent:c:@S@CBattlezAiController@FI@m_reserved12c	extent	extent CBattlezAiController::m_reserved12c	i32[4]	4	1	include/Gruntz/BattlezMapConfig.h	1		0	8e86c8f0e713	count/size	extent of an @identity-TODO member that is only streamed
@@ -459,8 +458,6 @@ operand(>):c:MapTraversalInline.h@S@CMapMgr@F@CanStepBetween#I#I#I#I#I#I#1@dy	op
 value:c:MapTraversalInline.h@S@CMapMgr@F@CanStepBetween#I#I#I#I#I#I#1@blocked	value	value CanStepBetween::blocked	i32	0	1	include/Gruntz/MapTraversalInline.h	1		0	f76939a5ab1c	keep	zero tests of a mask or a difference
 value:c:MapTraversalInline.h@S@CMapMgr@F@CanStepBetween#I#I#I#I#I#I#1@dx	value	value CanStepBetween::dx	i32	0	1	include/Gruntz/MapTraversalInline.h	1		0	d6ea4dd148bd	arithmetic	tile offset
 value:c:MapTraversalInline.h@S@CMapMgr@F@CanStepBetween#I#I#I#I#I#I#1@dy	value	value CanStepBetween::dy	i32	0	1	include/Gruntz/MapTraversalInline.h	1		0	b9bc7a5596ba	arithmetic	tile offset
-return:c:@S@CMenuItem@F@UsesStateAnimations#	return	return CMenuItem::UsesStateAnimations()	i32	0	1	include/Gruntz/MenuItem.h	1		0	c8052e449efe	pending	
-value:c:MenuStateInline.h@S@CMenuState@F@HandleControllerInput#@i	value	value HandleControllerInput::i	i32	0	6	include/Gruntz/MenuStateInline.h	1		0	02c75bfe36c2	auto:loop-counter	
 extent:c:@S@CMinimap@FI@m_pad14	extent	extent CMinimap::m_pad14	char[16]	16	1	include/Gruntz/Minimap.h	1		0	42aa970dbd2f	pending	
 value:c:@S@CMinimap@FI@m_refreshInterval	value	value CMinimap::m_refreshInterval	i32	0	2	include/Gruntz/Minimap.h	2		0	5f3cc4037adb	pending	
 unparsed:MotionMacros.h	unparsed	include/Gruntz/MotionMacros.h		0	3	include/Gruntz/MotionMacros.h	1		0	95ebcbe3d363	pending	
@@ -1848,7 +1845,7 @@ value:c:@S@CWwdSpatialMgr@FI@m_smallRegionHalfHeight/via:/[1]	value	value CWwdSp
 value:c:@S@CWwdSpatialMgr@FI@m_smallRegionHalfWidth/via:/[1]	value	value CWwdSpatialMgr::m_smallRegionHalfWidth via /[1]	i32	2	2	src/DDrawMgr/LevelPlane.cpp	2		0	6f3e04b93bf6	pending	
 value:c:@S@CWwdSpriteObject@F@Setup#I#I#I#*$@S@CLogicRecord#	value	value CWwdSpriteObject::Setup(i32, i32, i32, CLogicRecord *)	b32	0	3	src/DDrawMgr/LevelPlane.cpp	3		0	c7eed4d8757f	auto:proven-replacement	
 value:c:@S@WwdPlaneHeader@FI@m_objectsOffset	value	value WwdPlaneHeader::m_objectsOffset	u32	0	1	src/DDrawMgr/LevelPlane.cpp	1		0	bdb6c6e050f7	pending	
-value:c:@S@tagRECT@FI@left	value	value tagRECT::left	LONG	0,1,109,150	81	src/DDrawMgr/LevelPlane.cpp	30	CLEAR_OBJECT_AREA=0	2	8c3b37bc28f8	pending	
+value:c:@S@tagRECT@FI@left	value	value tagRECT::left	LONG	0,1,109,150	81	src/DDrawMgr/LevelPlane.cpp	30	CLEAR_OBJECT_AREA=0	3	8c3b37bc28f8	pending	
 value:c:@S@tagRECT@FI@top	value	value tagRECT::top	LONG	0,1,8,15,36,260,440	55	src/DDrawMgr/LevelPlane.cpp	24	CLEAR_OBJECT_AREA=0	1	c259bf7a8c07	pending	
 value:c:LevelPlane.cpp@F@ReadPlaneString#*C#&*1C#I#@n	value	value ReadPlaneString::n	i32	0	1	src/DDrawMgr/LevelPlane.cpp	1		0	b2f543d59d47	auto:local-zero-init	
 value:c:LevelPlane.cpp@S@CLevelPlane@F@ActivateVisibleObjects#@x/via:+[0]//[1]	value	value ActivateVisibleObjects::x via +[0]//[1]	i32	2	1	src/DDrawMgr/LevelPlane.cpp	1		0	12ff7cfb2ede	pending	
@@ -2751,7 +2748,7 @@ call:c:@F@DrawTextToBackSurface#*$@S@CGameWorld#*$@S@CString#*$@S@tagRECT#I#I#I#
 call:c:@F@DrawTextToBackSurface#*$@S@CGameWorld#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:8	call	call DrawTextToBackSurface(CGameWorld *, CString *, RECT *, i32, i32, i32, i32, i32, i32):argument:8	i32	0	2	src/Gruntz/BootyStateActivate.cpp	2		0	3beeb26363ba	pending	
 call:c:@F@DrawTextToBackSurface#*$@S@CGameWorld#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:9	call	call DrawTextToBackSurface(CGameWorld *, CString *, RECT *, i32, i32, i32, i32, i32, i32):argument:9	i32	1	2	src/Gruntz/BootyStateActivate.cpp	2		0	80710458012d	pending	
 call:c:@F@DrawTextToOverlaySurface#*$@S@CGameWorld#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:4	call	call DrawTextToOverlaySurface(CGameWorld *, CString *, RECT *, i32, i32, i32, i32, i32, i32):argument:4	i32	100,110,120,130	30	src/Gruntz/BootyStateActivate.cpp	4		0	55a050a4e891	pending	
-call:c:@F@DrawTextToOverlaySurface#*$@S@CGameWorld#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:5	call	call DrawTextToOverlaySurface(CGameWorld *, CString *, RECT *, i32, i32, i32, i32, i32, i32):argument:5	i32	0,1	30	src/Gruntz/BootyStateActivate.cpp	4		0	4f1a66ef3cf3	pending	
+call:c:@F@DrawTextToOverlaySurface#*$@S@CGameWorld#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:5	call	call DrawTextToOverlaySurface(CGameWorld *, CString *, RECT *, i32, i32, i32, i32, i32, i32):argument:5	i32	0,1	29	src/Gruntz/BootyStateActivate.cpp	3		0	4f1a66ef3cf3	pending	
 call:c:@F@DrawTextToOverlaySurface#*$@S@CGameWorld#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:6	call	call DrawTextToOverlaySurface(CGameWorld *, CString *, RECT *, i32, i32, i32, i32, i32, i32):argument:6	i32	255	29	src/Gruntz/BootyStateActivate.cpp	4		0	ceed8ce3fad9	pending	
 call:c:@F@DrawTextToOverlaySurface#*$@S@CGameWorld#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:7	call	call DrawTextToOverlaySurface(CGameWorld *, CString *, RECT *, i32, i32, i32, i32, i32, i32):argument:7	i32	255	29	src/Gruntz/BootyStateActivate.cpp	4		0	2d3188b92ad3	pending	
 call:c:@F@DrawTextToOverlaySurface#*$@S@CGameWorld#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:7/via:&[0]/>>[1]	call	call DrawTextToOverlaySurface(CGameWorld *, CString *, RECT *, i32, i32, i32, i32, i32, i32):argument:7 via &[0]/>>[1]	i32	8	1	src/Gruntz/BootyStateActivate.cpp	1		0	9b2c70168a5a	pending	
@@ -2759,7 +2756,7 @@ call:c:@F@DrawTextToOverlaySurface#*$@S@CGameWorld#*$@S@CString#*$@S@tagRECT#I#I
 call:c:@F@DrawTextToOverlaySurface#*$@S@CGameWorld#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:8	call	call DrawTextToOverlaySurface(CGameWorld *, CString *, RECT *, i32, i32, i32, i32, i32, i32):argument:8	i32	0	29	src/Gruntz/BootyStateActivate.cpp	4		0	1232c646c3ad	pending	
 call:c:@F@DrawTextToOverlaySurface#*$@S@CGameWorld#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:8/via:&[0]/>>[1]	call	call DrawTextToOverlaySurface(CGameWorld *, CString *, RECT *, i32, i32, i32, i32, i32, i32):argument:8 via &[0]/>>[1]	i32	16	1	src/Gruntz/BootyStateActivate.cpp	1		0	1417e51e480b	pending	
 call:c:@F@DrawTextToOverlaySurface#*$@S@CGameWorld#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:8/via:&[1]	call	call DrawTextToOverlaySurface(CGameWorld *, CString *, RECT *, i32, i32, i32, i32, i32, i32):argument:8 via &[1]	i32	255	1	src/Gruntz/BootyStateActivate.cpp	1		0	327218c9251d	pending	
-call:c:@F@DrawTextToOverlaySurface#*$@S@CGameWorld#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:9	call	call DrawTextToOverlaySurface(CGameWorld *, CString *, RECT *, i32, i32, i32, i32, i32, i32):argument:9	i32	0,1	30	src/Gruntz/BootyStateActivate.cpp	4		0	bde76d21a516	pending	
+call:c:@F@DrawTextToOverlaySurface#*$@S@CGameWorld#*$@S@CString#*$@S@tagRECT#I#I#I#I#I#I#:argument:9	call	call DrawTextToOverlaySurface(CGameWorld *, CString *, RECT *, i32, i32, i32, i32, i32, i32):argument:9	i32	1	29	src/Gruntz/BootyStateActivate.cpp	3		0	0f61d072b4e5	pending	
 call:c:@F@PlaySoundCueIfElapsed#*$@S@SoundCue#I#I#I#I#:argument:3	call	call PlaySoundCueIfElapsed(SoundCue *, i32, i32, i32, b32):argument:3	i32	0	8	src/Gruntz/BootyStateActivate.cpp	6		0	f54c0032f299	pending	
 call:c:@F@PlaySoundCueIfElapsed#*$@S@SoundCue#I#I#I#I#:argument:4	call	call PlaySoundCueIfElapsed(SoundCue *, i32, i32, i32, b32):argument:4	i32	0	8	src/Gruntz/BootyStateActivate.cpp	6		0	7124f1304323	pending	
 call:c:@F@SetRect:argument:2	call	call SetRect(LPRECT, int, int, int, int):argument:2	int	0,8,20,73,404	36	src/Gruntz/BootyStateActivate.cpp	7		1	eb8fccb8d1b4	pending	
@@ -2780,10 +2777,10 @@ call:c:@S@CGruntzMgr@F@RandRange#I#I#:argument:2	call	call CGruntzMgr::RandRange
 call:c:@S@CState@F@FadeSineToBuffer#I#I#I#I#:argument:1	call	call CState::FadeSineToBuffer(i32, i32, i32, b32):argument:1	i32	80	19	src/Gruntz/BootyStateActivate.cpp	7		0	54184ad0e5a7	pending	
 call:c:@S@CState@F@FadeSineToBuffer#I#I#I#I#:argument:2	call	call CState::FadeSineToBuffer(i32, i32, i32, b32):argument:2	i32	1000	19	src/Gruntz/BootyStateActivate.cpp	7		0	7c6bd031586b	pending	
 call:c:@S@CState@F@FadeSineToBuffer#I#I#I#I#:argument:3	call	call CState::FadeSineToBuffer(i32, i32, i32, b32):argument:3	i32	0	19	src/Gruntz/BootyStateActivate.cpp	7		0	be2421d1f65f	pending	
-call:c:@S@CState@F@LoadTitlePage#*1C#I#I#I#I#I#:argument:2	call	call CState::LoadTitlePage(const char *, i32, i32, i32, i32, b32):argument:2	i32	0	10	src/Gruntz/BootyStateActivate.cpp	4		0	c8bfd3bd0a3e	pending	
-call:c:@S@CState@F@LoadTitlePage#*1C#I#I#I#I#I#:argument:3	call	call CState::LoadTitlePage(const char *, i32, i32, i32, i32, b32):argument:3	i32	0	10	src/Gruntz/BootyStateActivate.cpp	4		0	2ccad5d2a523	pending	
-call:c:@S@CState@F@LoadTitlePage#*1C#I#I#I#I#I#:argument:4	call	call CState::LoadTitlePage(const char *, i32, i32, i32, i32, b32):argument:4	i32	0	10	src/Gruntz/BootyStateActivate.cpp	4		0	9e30e9cdc9c4	pending	
-call:c:@S@CState@F@LoadTitlePage#*1C#I#I#I#I#I#:argument:5	call	call CState::LoadTitlePage(const char *, i32, i32, i32, i32, b32):argument:5	i32	0	10	src/Gruntz/BootyStateActivate.cpp	4		0	3feb367eeb04	pending	
+call:c:@S@CState@F@LoadTitlePage#*1C#I#I#I#I#I#:argument:2	call	call CState::LoadTitlePage(const char *, i32, i32, i32, i32, b32):argument:2	i32	0	12	src/Gruntz/BootyStateActivate.cpp	5		0	c8bfd3bd0a3e	pending	
+call:c:@S@CState@F@LoadTitlePage#*1C#I#I#I#I#I#:argument:3	call	call CState::LoadTitlePage(const char *, i32, i32, i32, i32, b32):argument:3	i32	0	12	src/Gruntz/BootyStateActivate.cpp	5		0	2ccad5d2a523	pending	
+call:c:@S@CState@F@LoadTitlePage#*1C#I#I#I#I#I#:argument:4	call	call CState::LoadTitlePage(const char *, i32, i32, i32, i32, b32):argument:4	i32	0,1	12	src/Gruntz/BootyStateActivate.cpp	5		0	8dd43b159dfb	pending	
+call:c:@S@CState@F@LoadTitlePage#*1C#I#I#I#I#I#:argument:5	call	call CState::LoadTitlePage(const char *, i32, i32, i32, i32, b32):argument:5	i32	0	12	src/Gruntz/BootyStateActivate.cpp	5		0	3feb367eeb04	pending	
 call:c:@S@CString@F@Format#*1C.#:argument:2/via:+[0]//[1]	call	call CString::Format(LPCTSTR, ...):argument:2 via +[0]//[1]		3	1	src/Gruntz/BootyStateActivate.cpp	1		0	486101844cba	pending	
 call:c:@S@CString@F@Format#*1C.#:argument:2/via:+[1]	call	call CString::Format(LPCTSTR, ...):argument:2 via +[1]		1	5	src/Gruntz/BootyStateActivate.cpp	3		0	8f4e51ad5a90	pending	
 call:c:@S@CString@F@Format#*1C.#:argument:2/via:/[1]	call	call CString::Format(LPCTSTR, ...):argument:2 via /[1]		60,3600	3	src/Gruntz/BootyStateActivate.cpp	1		0	044492fad318	pending	
@@ -2946,7 +2943,7 @@ value:c:@S@CRenderState@FI@m_screenY/via:/[1]	value	value CRenderState::m_screen
 value:c:@S@CState@F@IsActive#	value	value CState::IsActive()	i32	0	6	src/Gruntz/BootyStateActivate.cpp	3		0	0d5e4a8a9ba3	pending	
 value:c:@S@CState@F@LoadTitlePage#*1C#I#I#I#I#I#	value	value CState::LoadTitlePage(const char *, i32, i32, i32, i32, b32)	i32	0	2	src/Gruntz/BootyStateActivate.cpp	2		0	cc8dd37e797c	named	the result is b32 and tested as a boolean
 value:c:@S@CState@F@OnPaint#	value	value CState::OnPaint()	i32	0	3	src/Gruntz/BootyStateActivate.cpp	2		0	547c9bb7e2ab	pending	
-value:c:@S@CState@F@RestoreGraphics#	value	value CState::RestoreGraphics()	i32	0	4	src/Gruntz/BootyStateActivate.cpp	4		0	e4216c96c15c	pending	
+value:c:@S@CState@F@RestoreGraphics#	value	value CState::RestoreGraphics()	i32	0	3	src/Gruntz/BootyStateActivate.cpp	3		0	f9d5452be3ad	pending	
 value:c:@S@SoundCue@F@IsPlaying#1	value	value SoundCue::IsPlaying()	i32	0	1	src/Gruntz/BootyStateActivate.cpp	1		0	45f1c91c6cf8	pending	
 value:c:BootyStateActivate.cpp@S@CBootyState@F@BuildBootyPerfectAnimation#@spr	value	value BuildBootyPerfectAnimation::spr	CWwdSpriteObject *	0,100,240	3	src/Gruntz/BootyStateActivate.cpp	1		1	6219aa737aa5	pending	
 value:c:BootyStateActivate.cpp@S@CBootyState@F@BuildBootyPerfectAnimation#@spr/via:CXX_STATIC_CAST_EXPR	value	value BuildBootyPerfectAnimation::spr via CXX_STATIC_CAST_EXPR	CWwdSpriteObject *	4294967166	1	src/Gruntz/BootyStateActivate.cpp	1		0	9cf12544ff7f	pending	
@@ -4366,8 +4363,8 @@ call:c:@F@SendMessageA:argument:4	call	call SendMessageA(HWND, UINT, WPARAM, LPA
 call:c:@F@SetDlgItemInt:argument:2	call	call SetDlgItemInt(HWND, int, UINT, BOOL):argument:2	int	1036,1038,1039,1242,1243,1244,1245,1246,1247,1248,1251,1252,+3	16	src/Gruntz/GruntzMgr.cpp	1		0	30fd9e1477d8	pending	
 call:c:@F@srand:argument:1/via:>>[1]	call	call srand(unsigned int):argument:1 via >>[1]	unsigned int	1	1	src/Gruntz/GruntzMgr.cpp	1		0	8b245bf3b6bc	pending	
 call:c:@F@strstr:argument:1/via:+[1]	call	call strstr(const char *, const char *):argument:1 via +[1]	char *	16	1	src/Gruntz/GruntzMgr.cpp	1		0	336909b711bb	pending	
-call:c:@S@CDisplayBuffers@F@CreateOverlay#I#I#:argument:1	call	call CDisplayBuffers::CreateOverlay(i32, i32):argument:1	i32	0	3	src/Gruntz/GruntzMgr.cpp	3		0	f9247b37c26e	named	false: do not copy the back page; the parameter should be b32
-call:c:@S@CDisplayBuffers@F@CreateOverlay#I#I#:argument:2	call	call CDisplayBuffers::CreateOverlay(i32, i32):argument:2	i32	196608	3	src/Gruntz/GruntzMgr.cpp	3		0	b0de73843b9c	enum:RenderBufferFlags	RENDER_BUFFER_SYSTEM_MEMORY | RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW; done in CreditsState.cpp and HelpState.cpp, still 0x30000 in GruntzMgr.cpp, MenuState.cpp and Play.cpp
+call:c:@S@CDisplayBuffers@F@CreateOverlay#I#I#:argument:1	call	call CDisplayBuffers::CreateOverlay(i32, i32):argument:1	i32	0	2	src/Gruntz/GruntzMgr.cpp	2		0	f9247b37c26e	named	false: do not copy the back page; the parameter should be b32
+call:c:@S@CDisplayBuffers@F@CreateOverlay#I#I#:argument:2	call	call CDisplayBuffers::CreateOverlay(i32, i32):argument:2	i32	196608	2	src/Gruntz/GruntzMgr.cpp	2		0	b0de73843b9c	enum:RenderBufferFlags	RENDER_BUFFER_SYSTEM_MEMORY | RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW; done in CreditsState.cpp and HelpState.cpp, still 0x30000 in GruntzMgr.cpp, MenuState.cpp and Play.cpp
 call:c:@S@CGameStats@F@SetLevelNumber#I#:argument:1	call	call CGameStats::SetLevelNumber(i32):argument:1	i32	1	1	src/Gruntz/GruntzMgr.cpp	1		0	f8be69a52d13	pending	
 call:c:@S@CGameText@F@AddMessage#*1C#I#I#:argument:3	call	call CGameText::AddMessage(const char *, i32, i32):argument:3	i32	17	7	src/Gruntz/GruntzMgr.cpp	3		0	ee9ddd0a7023	pending	
 call:c:@S@CGameText@F@Initialize#I#I#:argument:1	call	call CGameText::Initialize(i32, i32):argument:1	i32	5000	1	src/Gruntz/GruntzMgr.cpp	1		0	ef6107b9ce37	pending	
@@ -4920,12 +4917,13 @@ operand(>=):c:LightFxMgr.cpp@S@CLightFxMgr@F@ApplyShadeTable#*$@S@CImageSet#I#$@
 return:c:@S@CLightFxMgr@F@ApplyShadeTable#*$@S@CImageSet#I#$@E@ShadeMode#	return	return CLightFxMgr::ApplyShadeTable(CImageSet *, i32, ShadeMode)	i32	0,1	2	src/Gruntz/LightFxMgr.cpp	1		0	8641964474f5	pending	
 return:c:@S@CLightFxMgr@F@Init#*$@S@CGruntzMgr#S0_#	return	return CLightFxMgr::Init(CGruntzMgr *, CGruntzMgr *)	i32	0,1	14	src/Gruntz/LightFxMgr.cpp	1		0	5fe88744ec20	pending	
 value:c:LightFxMgr.cpp@S@CLightFxMgr@F@ApplyShadeTable#*$@S@CImageSet#I#$@E@ShadeMode#@tableIndex	value	value ApplyShadeTable::tableIndex	i32	0	1	src/Gruntz/LightFxMgr.cpp	1		0	fd37586c5ab5	auto:local-zero-init	
-call:c:@S@CSaveGame@F@GetSlot#I#:argument:1	call	call CSaveGame::GetSlot(i32):argument:1	i32	0,1,2,3,4,5,6,7,8,9	20	src/Gruntz/LoadGameMenu.cpp	2		0	603b0a2d3cec	pending	
-return:c:@F@LoadGameCommand#*$@S@HWND__#I#*$@S@CSaveGame#	return	return LoadGameCommand(HWND, i32, CSaveGame *)	i32	0,1	5	src/Gruntz/LoadGameMenu.cpp	1		0	9af7aa15986c	pending	
-value:c:@F@LoadGameCommand#*$@S@HWND__#I#*$@S@CSaveGame#	value	value LoadGameCommand(HWND, i32, CSaveGame *)	i32	0	1	src/Gruntz/LoadGameMenu.cpp	1		0	91f49f62106e	pending	
-value:c:LoadGameMenu.cpp@F@LoadGameCommand#*$@S@HWND__#I#*$@S@CSaveGame#@idx	value	value LoadGameCommand::idx	i32	0,1,2,3,4,5,6,7,8,9	30	src/Gruntz/LoadGameMenu.cpp	1		0	61e3bfb369e6	pending	
-value:c:LoadGameMenu.cpp@F@LoadGameCommand#*$@S@HWND__#I#*$@S@CSaveGame#@idx/via:UNARY_OPERATOR	value	value LoadGameCommand::idx via UNARY_OPERATOR	i32	-1	5	src/Gruntz/LoadGameMenu.cpp	1		0	45ba9015f545	pending	
-value:c:LoadGameMenu.cpp@F@LoadGameCommand#*$@S@HWND__#I#*$@S@CSaveGame#@r	value	value LoadGameCommand::r	i32	0	1	src/Gruntz/LoadGameMenu.cpp	1		0	30c09f00b052	pending	
+call:c:@S@CSaveGame@F@GetSlot#I#:argument:1	call	call CSaveGame::GetSlot(i32):argument:1	i32	0,1,2,3,4,5,6,7,8,9	20	src/Gruntz/LoadGameMenu.cpp	2		0	603b0a2d3cec	keep	the ten save slots by index
+value:c:LoadGameMenu.cpp@F@LoadGameCommand#*$@S@HWND__#I#*$@S@CSaveGame#@del	value	value LoadGameCommand::del	i32	0,1,2,3,4,5,6,7,8,9	10	src/Gruntz/LoadGameMenu.cpp	1		0	800deb1bbbcf	pending	
+value:c:LoadGameMenu.cpp@F@LoadGameCommand#*$@S@HWND__#I#*$@S@CSaveGame#@del/via:UNARY_OPERATOR	value	value LoadGameCommand::del via UNARY_OPERATOR	i32	-1	2	src/Gruntz/LoadGameMenu.cpp	1		0	20b2a2c0e1b2	pending	
+value:c:LoadGameMenu.cpp@F@LoadGameCommand#*$@S@HWND__#I#*$@S@CSaveGame#@info	value	value LoadGameCommand::info	i32	0,1,2,3,4,5,6,7,8,9	10	src/Gruntz/LoadGameMenu.cpp	1		0	f0ee10d970be	pending	
+value:c:LoadGameMenu.cpp@F@LoadGameCommand#*$@S@HWND__#I#*$@S@CSaveGame#@info/via:UNARY_OPERATOR	value	value LoadGameCommand::info via UNARY_OPERATOR	i32	-1	2	src/Gruntz/LoadGameMenu.cpp	1		0	f7c061e35d11	pending	
+value:c:LoadGameMenu.cpp@F@LoadGameCommand#*$@S@HWND__#I#*$@S@CSaveGame#@slot	value	value LoadGameCommand::slot	i32	0,1,2,3,4,5,6,7,8,9	10	src/Gruntz/LoadGameMenu.cpp	1		0	3ba26a6c0afd	pending	
+value:c:LoadGameMenu.cpp@F@LoadGameCommand#*$@S@HWND__#I#*$@S@CSaveGame#@slot/via:UNARY_OPERATOR	value	value LoadGameCommand::slot via UNARY_OPERATOR	i32	-1	2	src/Gruntz/LoadGameMenu.cpp	1		0	1b2196d8231e	pending	
 call:c:@F@GetWindowTextA:argument:3	call	call GetWindowTextA(HWND, LPSTR, int):argument:3	int	100	1	src/Gruntz/LobbyDialogs.cpp	1		0	4253660500c0	pending	
 call:c:@F@KillTimer:argument:2	call	call KillTimer(HWND, UINT):argument:2	UINT	1	19	src/Gruntz/LobbyDialogs.cpp	2		0	042db0c78adf	pending	
 call:c:@F@SetTimer:argument:2	call	call SetTimer(HWND, UINT, UINT, TIMERPROC):argument:2	UINT	1	9	src/Gruntz/LobbyDialogs.cpp	2		0	41d246b18f76	pending	
@@ -4945,8 +4943,8 @@ call:c:@S@CMenuPage@F@AddItem#*1C#S0_#I#I#I#S0_#I#:argument:4	call	call CMenuPag
 call:c:@S@CMenuPage@F@AddItem#*1C#S0_#I#I#I#S0_#I#:argument:5	call	call CMenuPage::AddItem(const char *, const char *, i32, i32, i32, const char *, i32):argument:5	i32	0	52	src/Gruntz/MainMenuBuilder.cpp	1		0	43f9ec34bf1f	pending	
 call:c:@S@CMenuPage@F@AddItem#*1C#S0_#I#S0_#I#:argument:3	call	call CMenuPage::AddItem(const char *, const char *, i32, const char *, i32):argument:3	i32	0,32776,32801,32821,32834,32974,32978,32979,32993,32994,33136,33137,+2	23	src/Gruntz/MainMenuBuilder.cpp	1		0	80ce6998431e	pending	
 return:c:@F@BuildMainMenuTree#*$@S@CMenuTree#I#	return	return BuildMainMenuTree(CMenuTree *, i32)	i32	0	28	src/Gruntz/MainMenuBuilder.cpp	1		0	f5d82c816e23	pending	
-value:c:@S@CMenuPage@F@Configure#*$@S@CMenuTree#*1C#S2_#S2_#I#	value	value CMenuPage::Configure(CMenuTree *, const char *, const char *, const char *, i32)	i32	0	14	src/Gruntz/MainMenuBuilder.cpp	1		0	3e3e1972142e	pending	
-value:c:@S@CMenuTree@F@AddPage#*$@S@CMenuPage#	value	value CMenuTree::AddPage(CMenuPage *)	i32	0	14	src/Gruntz/MainMenuBuilder.cpp	1		0	8f040f7cd9a2	pending	
+value:c:@S@CMenuPage@F@Configure#*$@S@CMenuTree#*1C#S2_#S2_#I#	value	value CMenuPage::Configure(CMenuTree *, const char *, const char *, const char *, i32)	b32	0	14	src/Gruntz/MainMenuBuilder.cpp	1		0	3e3e1972142e	auto:proven-replacement	
+value:c:@S@CMenuTree@F@AddPage#*$@S@CMenuPage#	value	value CMenuTree::AddPage(CMenuPage *)	b32	0	14	src/Gruntz/MainMenuBuilder.cpp	1		0	8f040f7cd9a2	auto:proven-replacement	
 value:c:@S@CSaveGame@F@CheckMagic#	value	value CSaveGame::CheckMagic()	i32	0	1	src/Gruntz/MainMenuBuilder.cpp	1		0	cf3aa76f3e52	pending	
 value:c:@g_menuTextRect	value	value g_menuTextRect	CRect	5,453,478,635	4	src/Gruntz/MainMenuBuilder.cpp	1		0	bdec5047ebd4	pending	
 return:c:@F@SerializeScrollState#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#I#	return	return SerializeScrollState(CFileMemBase *, SerialMode, LogicTypeId, i32)	i32	0,1	2	src/Gruntz/MapLogic.cpp	1		0	1432a9435878	pending	
@@ -5007,150 +5005,44 @@ value:c:MapMgr.cpp@S@CMapMgr@F@RecycleClosedNodes#@i	value	value RecycleClosedNo
 value:c:MapMgr.cpp@S@CMapMgr@F@Save#*$@S@CFileMemBase#@i	value	value Save::i	u32	0	1	src/Gruntz/MapMgr.cpp	1		0	b9b6d60c9f15	auto:loop-counter	
 value:c:MapMgr.cpp@S@CMapMgr@F@Save#*$@S@CFileMemBase#@j	value	value Save::j	u32	0	1	src/Gruntz/MapMgr.cpp	1		0	0615d3b651cf	auto:loop-counter	
 value:c:MapMgr.cpp@S@CMapMgr@F@UnlinkClosedNode#*$@S@BrickzNode#I#@recycleSearchNode	value	value UnlinkClosedNode::recycleSearchNode	i32	0	1	src/Gruntz/MapMgr.cpp	1		0	4a4e0548bd07	pending	
-extent:c:MenuItem.cpp@S@CAnimatedMenuItem@F@Init#*$@S@CMenuPage#*1C#S2_#I#S2_#I#@imageSetName	extent	extent Init::imageSetName	char[128]	128	1	src/Gruntz/MenuItem.cpp	1		0	7e7a13c2dd0b	pending	
-return:c:@S@CAnimatedMenuItem@F@AdvanceFrame#	return	return CAnimatedMenuItem::AdvanceFrame()	i32	0,1	2	src/Gruntz/MenuItem.cpp	1		0	14e092de5f6a	pending	
-return:c:@S@CAnimatedMenuItem@F@DrawAt#*$@S@CRenderBuffer#I#I#	return	return CAnimatedMenuItem::DrawAt(CRenderBuffer *, i32, i32)	i32	0,1	2	src/Gruntz/MenuItem.cpp	1		0	b9c01c188d63	pending	
-return:c:@S@CAnimatedMenuItem@F@GetFrameHeight#	return	return CAnimatedMenuItem::GetFrameHeight()	i32	0	1	src/Gruntz/MenuItem.cpp	1		0	006458f93792	pending	
-return:c:@S@CAnimatedMenuItem@F@GetFrameWidth#	return	return CAnimatedMenuItem::GetFrameWidth()	i32	0	1	src/Gruntz/MenuItem.cpp	1		0	701ce9a9ebe4	pending	
-return:c:@S@CAnimatedMenuItem@F@Init#*$@S@CMenuPage#*1C#S2_#I#S2_#I#	return	return CAnimatedMenuItem::Init(CMenuPage *, const char *, const char *, i32, const char *, i32)	i32	0,1	3	src/Gruntz/MenuItem.cpp	1		0	54facc69f7f6	pending	
-return:c:@S@CAnimatedMenuItem@F@Update#i#	return	return CAnimatedMenuItem::Update(u32)	i32	1	2	src/Gruntz/MenuItem.cpp	1		0	f837e583e9ec	pending	
-return:c:@S@CMenuItem@F@Activate#	return	return CMenuItem::Activate()	i32	1	1	src/Gruntz/MenuItem.cpp	1		0	feb6ff9fe647	pending	
-return:c:@S@CMenuItem@F@Deselect#	return	return CMenuItem::Deselect()	i32	1	1	src/Gruntz/MenuItem.cpp	1		0	7449f8034b85	pending	
-return:c:@S@CMenuItem@F@DrawAt#*$@S@CRenderBuffer#I#I#	return	return CMenuItem::DrawAt(CRenderBuffer *, i32, i32)	i32	0,1	3	src/Gruntz/MenuItem.cpp	1		0	6eea0a433014	pending	
-return:c:@S@CMenuItem@F@GetFrameHeight#	return	return CMenuItem::GetFrameHeight()	i32	0	2	src/Gruntz/MenuItem.cpp	1		0	5e1613f527db	pending	
-return:c:@S@CMenuItem@F@GetFrameWidth#	return	return CMenuItem::GetFrameWidth()	i32	0	2	src/Gruntz/MenuItem.cpp	1		0	797e80b391a7	pending	
-return:c:@S@CMenuItem@F@HitTest#I#I#	return	return CMenuItem::HitTest(i32, i32)	i32	0	4	src/Gruntz/MenuItem.cpp	1		0	e9a0b621a21c	pending	
-return:c:@S@CMenuItem@F@Init#*$@S@CMenuPage#*1C#S2_#I#S2_#I#	return	return CMenuItem::Init(CMenuPage *, const char *, const char *, i32, const char *, i32)	i32	0,1	3	src/Gruntz/MenuItem.cpp	1		0	c4a8790aff32	pending	
-return:c:@S@CMenuItem@F@OnPageActivated#	return	return CMenuItem::OnPageActivated()	i32	1	1	src/Gruntz/MenuItem.cpp	1		0	ed2220ba07f0	pending	
-return:c:@S@CMenuItem@F@PostCommands#	return	return CMenuItem::PostCommands()	i32	1	1	src/Gruntz/MenuItem.cpp	1		0	f8403a294358	pending	
-return:c:@S@CMenuItem@F@Select#I#	return	return CMenuItem::Select(i32)	i32	1	1	src/Gruntz/MenuItem.cpp	1		0	0f1a2ea39673	pending	
-return:c:@S@CMenuItem@F@Update#i#	return	return CMenuItem::Update(u32)	i32	1	1	src/Gruntz/MenuItem.cpp	1		0	c79a6fa3c651	pending	
-value:c:@S@CAnimatedMenuItem@FI@m_frameIndex/via:+[1]	value	value CAnimatedMenuItem::m_frameIndex via +[1]	i32	1	1	src/Gruntz/MenuItem.cpp	1		0	7e7b076e493a	pending	
-value:c:@S@CAnimatedMenuItem@FI@m_frameIndex/via:-[1]	value	value CAnimatedMenuItem::m_frameIndex via -[1]	i32	1	1	src/Gruntz/MenuItem.cpp	1		0	4cd8bb884da6	pending	
-value:c:@S@CMenuItem@FI@m_commandParam	value	value CMenuItem::m_commandParam	i32	0	1	src/Gruntz/MenuItem.cpp	1		0	eb478115d7ca	pending	
-value:c:@S@CMenuItem@FI@m_secondaryCommandId	value	value CMenuItem::m_secondaryCommandId	i32	0	1	src/Gruntz/MenuItem.cpp	1		0	38615d0bbaf0	pending	
-value:c:MenuItem.cpp@S@CMenuItem@F@GetFrameHeight#@frame	value	value GetFrameHeight::frame	CImage *	2	1	src/Gruntz/MenuItem.cpp	1		0	aedef2bd80e6	pending	
-value:c:MenuItem.cpp@S@CMenuItem@F@GetFrameWidth#@frame	value	value GetFrameWidth::frame	CImage *	2	1	src/Gruntz/MenuItem.cpp	1		0	221f1c538f92	pending	
-call:c:@S@CMenuPage@F@SetFocusedItem#*$@S@CMenuItem#I#:argument:2	call	call CMenuPage::SetFocusedItem(CMenuItem *, i32):argument:2	i32	0,1	12	src/Gruntz/MenuPage.cpp	1		0	11758759fa11	pending	
-operand(&):c:MenuPage.cpp@S@CMenuPage@F@CanWrap#@treeWrapFlags	operand(&)	operand(&) CanWrap::treeWrapFlags	i32	1	1	src/Gruntz/MenuPage.cpp	1		0	81777e4c4db2	pending	
-operand(>=):c:MenuPage.cpp@S@CMenuPage@F@MoveFocusLeftColumn#@stepsRemaining	operand(>=)	operand(>=) MoveFocusLeftColumn::stepsRemaining	i32	0	1	src/Gruntz/MenuPage.cpp	1		0	9cbdeeacbf28	auto:sign-test	
-operand(>=):c:MenuPage.cpp@S@CMenuPage@F@MoveFocusRightColumn#@stepsRemaining	operand(>=)	operand(>=) MoveFocusRightColumn::stepsRemaining	i32	0	1	src/Gruntz/MenuPage.cpp	1		0	5619180cac54	auto:sign-test	
-return:c:@S@CMenuPage@F@ActivateFocusedItem#	return	return CMenuPage::ActivateFocusedItem()	i32	0	1	src/Gruntz/MenuPage.cpp	1		0	1744e1f104e7	pending	
-return:c:@S@CMenuPage@F@AppendItem#*$@S@CMenuItem#	return	return CMenuPage::AppendItem(CMenuItem *)	i32	0,1	2	src/Gruntz/MenuPage.cpp	1		0	fb8eaa28c03f	pending	
-return:c:@S@CMenuPage@F@CanWrap#	return	return CMenuPage::CanWrap()	i32	0,1	4	src/Gruntz/MenuPage.cpp	1		0	d8a64483e8d2	pending	
-return:c:@S@CMenuPage@F@ClickAt#I#I#	return	return CMenuPage::ClickAt(i32, i32)	i32	0,1	4	src/Gruntz/MenuPage.cpp	1		0	5da913901238	pending	
-return:c:@S@CMenuPage@F@Configure#*$@S@CMenuTree#*1C#S2_#S2_#I#	return	return CMenuPage::Configure(CMenuTree *, const char *, const char *, const char *, i32)	i32	0	1	src/Gruntz/MenuPage.cpp	1		0	a2efa1723a11	pending	
-return:c:@S@CMenuPage@F@Draw#*$@S@CRenderBuffer#	return	return CMenuPage::Draw(CRenderBuffer *)	i32	1	1	src/Gruntz/MenuPage.cpp	1		0	6e86aaf10ac9	pending	
-return:c:@S@CMenuPage@F@DrawMultiColumn#*$@S@CRenderBuffer#	return	return CMenuPage::DrawMultiColumn(CRenderBuffer *)	i32	1	1	src/Gruntz/MenuPage.cpp	1		0	60151ae9097b	pending	
-return:c:@S@CMenuPage@F@FocusInitialItem#	return	return CMenuPage::FocusInitialItem()	i32	0,1	3	src/Gruntz/MenuPage.cpp	1		0	8cd66eb7ff26	pending	
-return:c:@S@CMenuPage@F@FocusItemAt#I#I#	return	return CMenuPage::FocusItemAt(i32, i32)	i32	0	1	src/Gruntz/MenuPage.cpp	1		0	13c83609168a	pending	
-return:c:@S@CMenuPage@F@MoveFocusDown#	return	return CMenuPage::MoveFocusDown()	i32	0	3	src/Gruntz/MenuPage.cpp	1		0	4dcc76cbd65d	pending	
-return:c:@S@CMenuPage@F@MoveFocusDownSequential#	return	return CMenuPage::MoveFocusDownSequential()	i32	0	6	src/Gruntz/MenuPage.cpp	1		0	e8e55827e59e	pending	
-return:c:@S@CMenuPage@F@MoveFocusLeft#	return	return CMenuPage::MoveFocusLeft()	i32	0	3	src/Gruntz/MenuPage.cpp	1		0	4ebcd8710b47	pending	
-return:c:@S@CMenuPage@F@MoveFocusLeftColumn#	return	return CMenuPage::MoveFocusLeftColumn()	i32	0	6	src/Gruntz/MenuPage.cpp	1		0	801b1c0ca46f	pending	
-return:c:@S@CMenuPage@F@MoveFocusRight#	return	return CMenuPage::MoveFocusRight()	i32	0	3	src/Gruntz/MenuPage.cpp	1		0	d61912d3585d	pending	
-return:c:@S@CMenuPage@F@MoveFocusRightColumn#	return	return CMenuPage::MoveFocusRightColumn()	i32	0	6	src/Gruntz/MenuPage.cpp	1		0	0202e6666e4e	pending	
-return:c:@S@CMenuPage@F@MoveFocusUp#	return	return CMenuPage::MoveFocusUp()	i32	0	3	src/Gruntz/MenuPage.cpp	1		0	b0b024d1792f	pending	
-return:c:@S@CMenuPage@F@MoveFocusUpSequential#	return	return CMenuPage::MoveFocusUpSequential()	i32	0	6	src/Gruntz/MenuPage.cpp	1		0	c7178a51df6e	pending	
-return:c:@S@CMenuPage@F@PrepareForActivation#	return	return CMenuPage::PrepareForActivation()	i32	1	1	src/Gruntz/MenuPage.cpp	1		0	6173b7999a7d	pending	
-return:c:@S@CMenuPage@F@ReturnToParentPage#I#	return	return CMenuPage::ReturnToParentPage(i32)	i32	0,1	3	src/Gruntz/MenuPage.cpp	1		0	003b54f0425a	pending	
-return:c:@S@CMenuPage@F@SetFocusedItem#*$@S@CMenuItem#I#	return	return CMenuPage::SetFocusedItem(CMenuItem *, i32)	i32	0,1	3	src/Gruntz/MenuPage.cpp	1		0	87f9e1de07c7	pending	
-return:c:@S@CMenuPage@F@UpdateItems#i#	return	return CMenuPage::UpdateItems(u32)	i32	1	1	src/Gruntz/MenuPage.cpp	1		0	f79ade7cbc4f	pending	
-value:c:@S@CAnimatedMenuItem@F@Init#*$@S@CMenuPage#*1C#S2_#I#S2_#I#	value	value CAnimatedMenuItem::Init(CMenuPage *, const char *, const char *, i32, const char *, i32)	i32	0	2	src/Gruntz/MenuPage.cpp	1		0	38f063bf8a9b	pending	
-value:c:@S@CMenuItem@F@Activate#	value	value CMenuItem::Activate()	i32	0	1	src/Gruntz/MenuPage.cpp	1		0	dc36e48c4451	pending	
-value:c:@S@CMenuItem@F@Init#*$@S@CMenuPage#*1C#S2_#I#S2_#I#	value	value CMenuItem::Init(CMenuPage *, const char *, const char *, i32, const char *, i32)	i32	0	2	src/Gruntz/MenuPage.cpp	1		0	3631a626377a	pending	
-value:c:@S@CMenuItem@F@Select#I#	value	value CMenuItem::Select(i32)	i32	0	1	src/Gruntz/MenuPage.cpp	1		0	d82f45f98815	pending	
-value:c:@S@CMenuPage@F@SetFocusedItem#*$@S@CMenuItem#I#	value	value CMenuPage::SetFocusedItem(CMenuItem *, i32)	i32	0	5	src/Gruntz/MenuPage.cpp	1		0	3874da02291f	auto:zero-count-compare	
-value:c:@S@CMenuPage@FI@m_contentOffsetX	value	value CMenuPage::m_contentOffsetX	i32	0	1	src/Gruntz/MenuPage.cpp	1		0	bbcec1e2f85f	pending	
-value:c:@S@CMenuPage@FI@m_contentOffsetY	value	value CMenuPage::m_contentOffsetY	i32	0	1	src/Gruntz/MenuPage.cpp	1		0	36b4ac859cc5	pending	
-value:c:MenuPage.cpp@S@CMenuPage@F@Draw#*$@S@CRenderBuffer#@centerX/via:+[0]/+[0]//[0]/+[1]	value	value Draw::centerX via +[0]/+[0]//[0]/+[1]	i32	1	1	src/Gruntz/MenuPage.cpp	1		0	4b39992b5a60	pending	
-value:c:MenuPage.cpp@S@CMenuPage@F@Draw#*$@S@CRenderBuffer#@centerX/via:+[0]/+[0]//[1]	value	value Draw::centerX via +[0]/+[0]//[1]	i32	2	1	src/Gruntz/MenuPage.cpp	1		0	6de234cc9616	pending	
-value:c:MenuPage.cpp@S@CMenuPage@F@Draw#*$@S@CRenderBuffer#@drawY/via:+=//[1]	value	value Draw::drawY via +=//[1]	i32	2	2	src/Gruntz/MenuPage.cpp	1		0	77f85ecb1741	pending	
-value:c:MenuPage.cpp@S@CMenuPage@F@DrawMultiColumn#*$@S@CRenderBuffer#@centerX/via:+[0]/+[0]//[0]/+[1]	value	value DrawMultiColumn::centerX via +[0]/+[0]//[0]/+[1]	i32	1	1	src/Gruntz/MenuPage.cpp	1		0	174721d98f48	pending	
-value:c:MenuPage.cpp@S@CMenuPage@F@DrawMultiColumn#*$@S@CRenderBuffer#@centerX/via:+[0]/+[0]//[1]	value	value DrawMultiColumn::centerX via +[0]/+[0]//[1]	i32	2	1	src/Gruntz/MenuPage.cpp	1		0	b6628bd9f022	pending	
-value:c:MenuPage.cpp@S@CMenuPage@F@DrawMultiColumn#*$@S@CRenderBuffer#@columnX/via:+[0]/+[0]//[1]	value	value DrawMultiColumn::columnX via +[0]/+[0]//[1]	i32	2	1	src/Gruntz/MenuPage.cpp	1		0	3ad7590ca085	pending	
-value:c:MenuPage.cpp@S@CMenuPage@F@DrawMultiColumn#*$@S@CRenderBuffer#@drawY/via:+=//[1]	value	value DrawMultiColumn::drawY via +=//[1]	i32	2	2	src/Gruntz/MenuPage.cpp	1		0	d8e39959cf7e	pending	
+extent:c:MenuItem.cpp@S@CAnimatedMenuItem@F@Init#*$@S@CMenuPage#*1C#S2_#I#S2_#I#@imageSetName	extent	extent Init::imageSetName	char[128]	128	1	src/Gruntz/MenuItem.cpp	1		0	7e7a13c2dd0b	count/size	a local text buffer, now written in decimal
+return:c:@S@CAnimatedMenuItem@F@GetFrameHeight#	return	return CAnimatedMenuItem::GetFrameHeight()	i32	0	1	src/Gruntz/MenuItem.cpp	1		0	006458f93792	keep	0 pixels without a frame
+return:c:@S@CAnimatedMenuItem@F@GetFrameWidth#	return	return CAnimatedMenuItem::GetFrameWidth()	i32	0	1	src/Gruntz/MenuItem.cpp	1		0	701ce9a9ebe4	keep	0 pixels without a frame
+return:c:@S@CMenuItem@F@GetFrameHeight#	return	return CMenuItem::GetFrameHeight()	i32	0	2	src/Gruntz/MenuItem.cpp	1		0	5e1613f527db	keep	0 pixels without a frame
+return:c:@S@CMenuItem@F@GetFrameWidth#	return	return CMenuItem::GetFrameWidth()	i32	0	2	src/Gruntz/MenuItem.cpp	1		0	797e80b391a7	keep	0 pixels without a frame
+value:c:@S@CMenuItem@FI@m_commandParam	value	value CMenuItem::m_commandParam	i32	0	1	src/Gruntz/MenuItem.cpp	1		0	eb478115d7ca	keep	lParam 0
+value:c:@S@CMenuItem@FI@m_secondaryCommandId	value	value CMenuItem::m_secondaryCommandId	i32	0	1	src/Gruntz/MenuItem.cpp	1		0	38615d0bbaf0	keep	0: no second command
+value:c:@S@CMenuPage@FI@m_contentOffsetX	value	value CMenuPage::m_contentOffsetX	i32	0	1	src/Gruntz/MenuPage.cpp	1		0	bbcec1e2f85f	keep	pixels, none by default
+value:c:@S@CMenuPage@FI@m_contentOffsetY	value	value CMenuPage::m_contentOffsetY	i32	0	1	src/Gruntz/MenuPage.cpp	1		0	36b4ac859cc5	keep	pixels, none by default
+value:c:MenuPage.cpp@S@CMenuPage@F@Draw#*$@S@CRenderBuffer#@centerX/via:+[0]/+[1]//[0]/+[1]	value	value Draw::centerX via +[0]/+[1]//[0]/+[1]	i32	1	1	src/Gruntz/MenuPage.cpp	1		0	f35c74288070	pending	
+value:c:MenuPage.cpp@S@CMenuPage@F@Draw#*$@S@CRenderBuffer#@centerX/via:+[0]/+[1]//[1]	value	value Draw::centerX via +[0]/+[1]//[1]	i32	2	1	src/Gruntz/MenuPage.cpp	1		0	3d63929084b9	pending	
+value:c:MenuPage.cpp@S@CMenuPage@F@Draw#*$@S@CRenderBuffer#@drawY/via:+=//[1]	value	value Draw::drawY via +=//[1]	i32	2	2	src/Gruntz/MenuPage.cpp	1		0	77f85ecb1741	arithmetic	half of a width or height
+value:c:MenuPage.cpp@S@CMenuPage@F@DrawMultiColumn#*$@S@CRenderBuffer#@centerX/via:+[0]/+[1]//[0]/+[1]	value	value DrawMultiColumn::centerX via +[0]/+[1]//[0]/+[1]	i32	1	1	src/Gruntz/MenuPage.cpp	1		0	0a28f89d1e04	pending	
+value:c:MenuPage.cpp@S@CMenuPage@F@DrawMultiColumn#*$@S@CRenderBuffer#@centerX/via:+[0]/+[1]//[1]	value	value DrawMultiColumn::centerX via +[0]/+[1]//[1]	i32	2	1	src/Gruntz/MenuPage.cpp	1		0	b5f37146a259	pending	
+value:c:MenuPage.cpp@S@CMenuPage@F@DrawMultiColumn#*$@S@CRenderBuffer#@columnX/via:+[0]/+[1]//[1]	value	value DrawMultiColumn::columnX via +[0]/+[1]//[1]	i32	2	1	src/Gruntz/MenuPage.cpp	1		0	fb9b663f1556	pending	
+value:c:MenuPage.cpp@S@CMenuPage@F@DrawMultiColumn#*$@S@CRenderBuffer#@drawY/via:+=//[1]	value	value DrawMultiColumn::drawY via +=//[1]	i32	2	2	src/Gruntz/MenuPage.cpp	1		0	d8e39959cf7e	arithmetic	half of a width or height
 value:c:MenuPage.cpp@S@CMenuPage@F@DrawMultiColumn#*$@S@CRenderBuffer#@rowInColumn	value	value DrawMultiColumn::rowInColumn	i32	0	2	src/Gruntz/MenuPage.cpp	1		0	4c11d9a1d53c	auto:local-zero-init	
-call:c:@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#:argument:2/via:CXX_STATIC_CAST_EXPR	call	call CDDSurface::ShadeRect(i32, RECT *):argument:2 via CXX_STATIC_CAST_EXPR	RECT *	0	3	src/Gruntz/MenuState.cpp	1		0	8925287c8324	pending	
-call:c:@S@CMenuTree@F@Configure#*$@S@CGameWorld#*$@S@HWND__#*$@S@tagRECT#I#I#I#:argument:4	call	call CMenuTree::Configure(CGameWorld *, HWND, RECT *, i32, i32, i32):argument:4	i32	20	1	src/Gruntz/MenuState.cpp	1		0	7fb8aa68ec41	pending	
-call:c:@S@CMenuTree@F@Configure#*$@S@CGameWorld#*$@S@HWND__#*$@S@tagRECT#I#I#I#:argument:5	call	call CMenuTree::Configure(CGameWorld *, HWND, RECT *, i32, i32, i32):argument:5	i32	10	1	src/Gruntz/MenuState.cpp	1		0	d97e8f17fc7e	pending	
-call:c:@S@CMenuTree@F@Configure#*$@S@CGameWorld#*$@S@HWND__#*$@S@tagRECT#I#I#I#:argument:6	call	call CMenuTree::Configure(CGameWorld *, HWND, RECT *, i32, i32, i32):argument:6	i32	1	1	src/Gruntz/MenuState.cpp	1		0	da3837336f72	pending	
-call:c:@S@CMenuTree@F@ConfigureLeftCursorAnimation#*1C#I#I#:argument:2	call	call CMenuTree::ConfigureLeftCursorAnimation(const char *, i32, i32):argument:2	i32	100	1	src/Gruntz/MenuState.cpp	1		0	6bb5ea4518d9	pending	
-call:c:@S@CMenuTree@F@ConfigureLeftCursorAnimation#*1C#I#I#:argument:3	call	call CMenuTree::ConfigureLeftCursorAnimation(const char *, i32, i32):argument:3	i32	32	1	src/Gruntz/MenuState.cpp	1		0	30417dbacbc5	pending	
-call:c:@S@CMenuTree@F@ConfigureRightCursorAnimation#*1C#I#I#:argument:2	call	call CMenuTree::ConfigureRightCursorAnimation(const char *, i32, i32):argument:2	i32	100	1	src/Gruntz/MenuState.cpp	1		0	75e7c266721a	pending	
-call:c:@S@CMenuTree@F@ConfigureRightCursorAnimation#*1C#I#I#:argument:3	call	call CMenuTree::ConfigureRightCursorAnimation(const char *, i32, i32):argument:3	i32	32	1	src/Gruntz/MenuState.cpp	1		0	6fbe0a0e7c74	pending	
-call:c:MenuState.cpp@S@CMenuState@F@RestoreGraphics#@sc:argument:1	call	call RestoreGraphics::sc:argument:1		1	1	src/Gruntz/MenuState.cpp	1		0	b764822664e0	pending	
-extent:c:MenuState.cpp@S@CMenuState@F@EnterState#$@E@GameStateId#@stateName	extent	extent EnterState::stateName	char[32]	32	1	src/Gruntz/MenuState.cpp	1		0	d0d237f78c86	pending	
-extent:c:MenuState.cpp@S@CMenuState@F@EnterState#$@E@GameStateId#@titleName	extent	extent EnterState::titleName	char[32]	32	1	src/Gruntz/MenuState.cpp	1		0	1f45a460e25b	pending	
-extent:c:MenuState.cpp@S@CMenuState@F@RestoreDisplay#@stateName	extent	extent RestoreDisplay::stateName	char[32]	32	1	src/Gruntz/MenuState.cpp	1		0	d3325749ed8f	pending	
-extent:c:MenuState.cpp@S@CMenuState@F@RestoreDisplay#@titleName	extent	extent RestoreDisplay::titleName	char[32]	32	1	src/Gruntz/MenuState.cpp	1		0	cc4398cd5a44	pending	
-operand(<):c:@F@ShowCursor	operand(<)	operand(<) ShowCursor(BOOL)	int	0	9	src/Gruntz/MenuState.cpp	6		0	be724cbf135e	auto:sign-test	
-operand(<):c:MenuState.cpp@S@CMenuState@F@RestoreGraphics#@r	operand(<)	operand(<) RestoreGraphics::r	i32	0	1	src/Gruntz/MenuState.cpp	1		0	816aa4944b13	auto:sign-test	
-return:c:@S@CMenuState@F@EnterState#$@E@GameStateId#	return	return CMenuState::EnterState(GameStateId)	i32	0,1	3	src/Gruntz/MenuState.cpp	1		0	43519e3e38f1	pending	
-return:c:@S@CMenuState@F@LeaveState#$@E@GameStateId#	return	return CMenuState::LeaveState(GameStateId)	i32	1	1	src/Gruntz/MenuState.cpp	1		0	a892d2291c0b	pending	
-return:c:@S@CMenuState@F@LoadGameAssetNamespaces#*$@S@CGruntzMgr#I#I#	return	return CMenuState::LoadGameAssetNamespaces(CGruntzMgr *, i32, i32)	i32	0,1	9	src/Gruntz/MenuState.cpp	1		0	d3596fb36007	pending	
-return:c:@S@CMenuState@F@OnKeyDown#I#I#	return	return CMenuState::OnKeyDown(i32, i32)	i32	1	1	src/Gruntz/MenuState.cpp	1		0	55ad13d34c99	pending	
-return:c:@S@CMenuState@F@OnLButtonDblClk#I#I#I#	return	return CMenuState::OnLButtonDblClk(i32, i32, i32)	i32	1	1	src/Gruntz/MenuState.cpp	1		0	f4578f39cc96	pending	
-return:c:@S@CMenuState@F@OnLButtonDown#I#I#I#	return	return CMenuState::OnLButtonDown(i32, i32, i32)	i32	1	1	src/Gruntz/MenuState.cpp	1		0	45f9f436f7db	pending	
-return:c:@S@CMenuState@F@OnMouseMove#I#I#I#	return	return CMenuState::OnMouseMove(i32, i32, i32)	i32	1	1	src/Gruntz/MenuState.cpp	1		0	ce369e80f942	pending	
-return:c:@S@CMenuState@F@Render#	return	return CMenuState::Render()	i32	1	1	src/Gruntz/MenuState.cpp	1		0	22171b6cd8d8	pending	
-return:c:@S@CMenuState@F@RestoreDisplay#	return	return CMenuState::RestoreDisplay()	i32	0,1	3	src/Gruntz/MenuState.cpp	1		0	b6882661adfe	pending	
-return:c:@S@CMenuState@F@RestoreGraphics#	return	return CMenuState::RestoreGraphics()	i32	0,1	5	src/Gruntz/MenuState.cpp	1		0	8af5d8be8a84	pending	
-value:c:@S@CMenuState@F@RestoreDisplay#	value	value CMenuState::RestoreDisplay()	i32	0	1	src/Gruntz/MenuState.cpp	1		0	6fcb1eadb712	pending	
-value:c:@S@CMenuState@FI@m_activateCueDurationMs	value	value CMenuState::m_activateCueDurationMs	i32	0	2	src/Gruntz/MenuState.cpp	1		0	081d201c1287	pending	
-value:c:@S@CMenuTree@F@ReturnToPreviousPage#	value	value CMenuTree::ReturnToPreviousPage()	i32	0	1	src/Gruntz/MenuState.cpp	1		0	31e462fee252	pending	
-value:c:@g_versionMajor	value	value g_versionMajor	i32	0	1	src/Gruntz/MenuState.cpp	1		0	856dffd4f527	pending	
-value:c:@g_versionMid	value	value g_versionMid	i32	0	2	src/Gruntz/MenuState.cpp	1		0	cb31e9055965	pending	
-value:c:@g_versionMinor	value	value g_versionMinor	i32	0	1	src/Gruntz/MenuState.cpp	1		0	f2e366285fe5	pending	
-value:c:MenuState.cpp@S@CMenuState@F@EnterState#$@E@GameStateId#@faded	value	value EnterState::faded	i32	0,1	5	src/Gruntz/MenuState.cpp	1		0	23893e0baf0e	pending	
-value:c:MenuState.cpp@S@CMenuState@F@EnterState#$@E@GameStateId#@idx/via:+[1]	value	value EnterState::idx via +[1]	i32	1	1	src/Gruntz/MenuState.cpp	1		0	48f3b1b80536	pending	
-value:c:MenuState.cpp@S@CMenuState@F@LoadGameAssetNamespaces#*$@S@CGruntzMgr#I#I#@previousStateId	value	value LoadGameAssetNamespaces::previousStateId	i32	0	1	src/Gruntz/MenuState.cpp	1		0	2c31fc1410bd	pending	
-value:c:MenuState.cpp@S@CMenuState@F@OnPaint#@r	value	value OnPaint::r	i32	0	2	src/Gruntz/MenuState.cpp	1		0	391fd5c2afdc	pending	
+value:c:MenuPage.cpp@S@CMenuPage@F@MoveFocusLeft#@i	value	value MoveFocusLeft::i	i32	0	1	src/Gruntz/MenuPage.cpp	1		0	c3c1716acb72	auto:loop-counter	
+value:c:MenuPage.cpp@S@CMenuPage@F@MoveFocusRight#@i	value	value MoveFocusRight::i	i32	0	1	src/Gruntz/MenuPage.cpp	1		0	adfe33d7315e	auto:loop-counter	
+call:c:@S@CMenuTree@F@Configure#*$@S@CGameWorld#*$@S@HWND__#*$@S@tagRECT#I#I#I#:argument:4	call	call CMenuTree::Configure(CGameWorld *, HWND, RECT *, i32, i32, i32):argument:4	i32	20	1	src/Gruntz/MenuState.cpp	1		0	7fb8aa68ec41	keep	20 pixels under the title, now in decimal
+call:c:@S@CMenuTree@F@Configure#*$@S@CGameWorld#*$@S@HWND__#*$@S@tagRECT#I#I#I#:argument:5	call	call CMenuTree::Configure(CGameWorld *, HWND, RECT *, i32, i32, i32):argument:5	i32	10	1	src/Gruntz/MenuState.cpp	1		0	d97e8f17fc7e	keep	10 pixels between rows, now in decimal
+call:c:@S@CMenuTree@F@ConfigureCursorAnimations#*1C#i#I#:argument:2	call	call CMenuTree::ConfigureCursorAnimations(const char *, u32, i32):argument:2	u32	100	1	src/Gruntz/MenuState.cpp	1		0	506a782c03b1	pending	
+call:c:@S@CMenuTree@F@ConfigureCursorAnimations#*1C#i#I#:argument:3	call	call CMenuTree::ConfigureCursorAnimations(const char *, u32, i32):argument:3	i32	32	1	src/Gruntz/MenuState.cpp	1		0	53c84f003fdb	pending	
+extent:c:MenuState.cpp@S@CMenuState@F@EnterState#$@E@GameStateId#@stateName	extent	extent EnterState::stateName	char[32]	32	1	src/Gruntz/MenuState.cpp	1		0	d0d237f78c86	count/size	a local text buffer, now written in decimal
+extent:c:MenuState.cpp@S@CMenuState@F@EnterState#$@E@GameStateId#@titleName	extent	extent EnterState::titleName	char[32]	32	1	src/Gruntz/MenuState.cpp	1		0	1f45a460e25b	count/size	a local text buffer, now written in decimal
+extent:c:MenuState.cpp@S@CMenuState@F@RestoreDisplay#@stateName	extent	extent RestoreDisplay::stateName	char[32]	32	1	src/Gruntz/MenuState.cpp	1		0	d3325749ed8f	count/size	a local text buffer, now written in decimal
+extent:c:MenuState.cpp@S@CMenuState@F@RestoreDisplay#@titleName	extent	extent RestoreDisplay::titleName	char[32]	32	1	src/Gruntz/MenuState.cpp	1		0	cc4398cd5a44	count/size	a local text buffer, now written in decimal
+operand(<):c:@F@ShowCursor	operand(<)	operand(<) ShowCursor(BOOL)	int	0	8	src/Gruntz/MenuState.cpp	6		0	be724cbf135e	auto:sign-test	
+value:c:@S@CMenuState@FI@m_activateCueDurationMs	value	value CMenuState::m_activateCueDurationMs	i32	0	2	src/Gruntz/MenuState.cpp	1		0	081d201c1287	keep	0 ms: LeaveState does not wait
+value:c:@g_versionMajor	value	value g_versionMajor	i32	0	1	src/Gruntz/MenuState.cpp	1		0	856dffd4f527	keep	version numbers; the middle one is printed only when it is not 0
+value:c:@g_versionMid	value	value g_versionMid	i32	0	2	src/Gruntz/MenuState.cpp	1		0	cb31e9055965	keep	version numbers; the middle one is printed only when it is not 0
+value:c:@g_versionMinor	value	value g_versionMinor	i32	0	1	src/Gruntz/MenuState.cpp	1		0	f2e366285fe5	keep	version numbers; the middle one is printed only when it is not 0
+value:c:MenuState.cpp@F@IsPressed#*$@S@CInputDeviceGroup#i#@i	value	value IsPressed::i	i32	0	1	src/Gruntz/MenuState.cpp	1		0	9a0fbf1c2290	auto:loop-counter	
+value:c:MenuState.cpp@S@CMenuState@F@EnterState#$@E@GameStateId#@titleNumber/via:+[1]	value	value EnterState::titleNumber via +[1]	i32	1	1	src/Gruntz/MenuState.cpp	1		0	a8e22d20f2d6	pending	
 value:c:MenuState.cpp@S@CMenuState@F@Render#@i	value	value Render::i	i32	0	1	src/Gruntz/MenuState.cpp	1		0	f44081adde9f	auto:loop-counter	
-value:c:MenuState.cpp@S@CMenuState@F@RestoreDisplay#@faded	value	value RestoreDisplay::faded	i32	0,1	5	src/Gruntz/MenuState.cpp	1		0	7117af118510	pending	
-value:c:MenuState.cpp@S@CMenuState@F@RestoreDisplay#@idx/via:+[1]	value	value RestoreDisplay::idx via +[1]	i32	1	1	src/Gruntz/MenuState.cpp	1		0	b34c4c182423	pending	
-value:c:MenuState.cpp@S@CMenuState@F@RestoreGraphics#@r	value	value RestoreGraphics::r	i32	1	1	src/Gruntz/MenuState.cpp	1		0	a0bbd734b31e	pending	
-call:c:@S@CMenuPage@F@ReturnToParentPage#I#:argument:1	call	call CMenuPage::ReturnToParentPage(i32):argument:1	i32	1	1	src/Gruntz/MenuTree.cpp	1		0	84b158fb123c	pending	
-return:c:@S@CMenuTree@F@ActivateFocusedItem#	return	return CMenuTree::ActivateFocusedItem()	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	591616c3bcf5	pending	
-return:c:@S@CMenuTree@F@AddPage#*$@S@CMenuPage#	return	return CMenuTree::AddPage(CMenuPage *)	i32	0,1	2	src/Gruntz/MenuTree.cpp	1		0	55e7a504baf0	pending	
-return:c:@S@CMenuTree@F@ClickAt#I#I#	return	return CMenuTree::ClickAt(i32, i32)	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	9da025126e04	pending	
-return:c:@S@CMenuTree@F@Configure#*$@S@CGameWorld#*$@S@HWND__#*$@S@tagRECT#I#I#I#	return	return CMenuTree::Configure(CGameWorld *, HWND, RECT *, i32, i32, i32)	i32	0,1	3	src/Gruntz/MenuTree.cpp	1		0	db4514500043	pending	
-return:c:@S@CMenuTree@F@ConfigureLeftCursorAnimation#*1C#I#I#	return	return CMenuTree::ConfigureLeftCursorAnimation(const char *, i32, i32)	i32	0,1	3	src/Gruntz/MenuTree.cpp	1		0	c116f7596aef	pending	
-return:c:@S@CMenuTree@F@ConfigureRightCursorAnimation#*1C#I#I#	return	return CMenuTree::ConfigureRightCursorAnimation(const char *, i32, i32)	i32	0,1	3	src/Gruntz/MenuTree.cpp	1		0	5d739e38b5fd	pending	
-return:c:@S@CMenuTree@F@DrawActivePage#	return	return CMenuTree::DrawActivePage()	i32	0	2	src/Gruntz/MenuTree.cpp	1		0	f4688c2fb057	pending	
-return:c:@S@CMenuTree@F@DrawFocusCursors#*$@S@CRenderBuffer#*$@S@CMenuItem#I#I#	return	return CMenuTree::DrawFocusCursors(CRenderBuffer *, CMenuItem *, i32, i32)	i32	0,1	2	src/Gruntz/MenuTree.cpp	1		0	aa1ce98e610f	pending	
-return:c:@S@CMenuTree@F@FocusItemAt#I#I#	return	return CMenuTree::FocusItemAt(i32, i32)	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	158f01b17f57	pending	
-return:c:@S@CMenuTree@F@MoveFocusDown#	return	return CMenuTree::MoveFocusDown()	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	268a9ac4756c	pending	
-return:c:@S@CMenuTree@F@MoveFocusDownFollowingLinks#	return	return CMenuTree::MoveFocusDownFollowingLinks()	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	c4a9d1787cc4	pending	
-return:c:@S@CMenuTree@F@MoveFocusLeft#	return	return CMenuTree::MoveFocusLeft()	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	e2390b1daf18	pending	
-return:c:@S@CMenuTree@F@MoveFocusLeftFollowingLinks#	return	return CMenuTree::MoveFocusLeftFollowingLinks()	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	f67bd4d12ce3	pending	
-return:c:@S@CMenuTree@F@MoveFocusRight#	return	return CMenuTree::MoveFocusRight()	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	f6085992082f	pending	
-return:c:@S@CMenuTree@F@MoveFocusRightFollowingLinks#	return	return CMenuTree::MoveFocusRightFollowingLinks()	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	a48d6e44d045	pending	
-return:c:@S@CMenuTree@F@MoveFocusUp#	return	return CMenuTree::MoveFocusUp()	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	17aad20bbc80	pending	
-return:c:@S@CMenuTree@F@MoveFocusUpFollowingLinks#	return	return CMenuTree::MoveFocusUpFollowingLinks()	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	77c3f2b7caee	pending	
-return:c:@S@CMenuTree@F@PlayActivationSound#	return	return CMenuTree::PlayActivationSound()	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	304ae04fefc9	pending	
-return:c:@S@CMenuTree@F@PlayFocusSound#	return	return CMenuTree::PlayFocusSound()	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	4fc96e7a5f29	pending	
-return:c:@S@CMenuTree@F@PresentFrame#	return	return CMenuTree::PresentFrame()	i32	1	1	src/Gruntz/MenuTree.cpp	1		0	87fb16becac1	pending	
-return:c:@S@CMenuTree@F@ReturnToPreviousPage#	return	return CMenuTree::ReturnToPreviousPage()	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	37de4a8fcc07	pending	
-return:c:@S@CMenuTree@F@SetActivePage#*$@S@CMenuPage#	return	return CMenuTree::SetActivePage(CMenuPage *)	i32	0,1	2	src/Gruntz/MenuTree.cpp	1		0	86daa6fb76af	pending	
-return:c:@S@CMenuTree@F@Update#i#	return	return CMenuTree::Update(u32)	i32	0	2	src/Gruntz/MenuTree.cpp	1		0	9bbf5266040e	pending	
-return:c:@S@CMenuTree@F@UpdateCursorAnimations#I#	return	return CMenuTree::UpdateCursorAnimations(i32)	i32	1	2	src/Gruntz/MenuTree.cpp	1		0	264d6dffaac4	pending	
-value:c:@S@CMenuPage@F@ActivateFocusedItem#	value	value CMenuPage::ActivateFocusedItem()	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	209a03658e26	auto:zero-count-compare	
-value:c:@S@CMenuPage@F@ClickAt#I#I#	value	value CMenuPage::ClickAt(i32, i32)	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	d7851a3a55d1	pending	
-value:c:@S@CMenuPage@F@Draw#*$@S@CRenderBuffer#	value	value CMenuPage::Draw(CRenderBuffer *)	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	132dbdc0a83a	pending	
-value:c:@S@CMenuPage@F@FocusItemAt#I#I#	value	value CMenuPage::FocusItemAt(i32, i32)	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	66da11188cd3	pending	
-value:c:@S@CMenuPage@F@MoveFocusDown#	value	value CMenuPage::MoveFocusDown()	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	0680be07a167	pending	
-value:c:@S@CMenuPage@F@MoveFocusDownSequential#	value	value CMenuPage::MoveFocusDownSequential()	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	3849d6867a4d	pending	
-value:c:@S@CMenuPage@F@MoveFocusLeft#	value	value CMenuPage::MoveFocusLeft()	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	488ec4b5b0c7	pending	
-value:c:@S@CMenuPage@F@MoveFocusLeftColumn#	value	value CMenuPage::MoveFocusLeftColumn()	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	86296232dc53	pending	
-value:c:@S@CMenuPage@F@MoveFocusRight#	value	value CMenuPage::MoveFocusRight()	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	4052d80f1510	pending	
-value:c:@S@CMenuPage@F@MoveFocusRightColumn#	value	value CMenuPage::MoveFocusRightColumn()	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	00257aa07c8f	pending	
-value:c:@S@CMenuPage@F@MoveFocusUp#	value	value CMenuPage::MoveFocusUp()	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	96e408c0aaf6	pending	
-value:c:@S@CMenuPage@F@MoveFocusUpSequential#	value	value CMenuPage::MoveFocusUpSequential()	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	e0bf3a3f28a7	pending	
-value:c:@S@CMenuPage@F@ReturnToParentPage#I#	value	value CMenuPage::ReturnToParentPage(i32)	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	02adc545fbcc	pending	
-value:c:@S@CMenuTree@F@UpdateCursorAnimations#I#	value	value CMenuTree::UpdateCursorAnimations(i32)	i32	0	1	src/Gruntz/MenuTree.cpp	1		0	fdf5fdb2e4fe	pending	
-value:c:MenuTree.cpp@S@CMenuTree@F@DrawFocusCursors#*$@S@CRenderBuffer#*$@S@CMenuItem#I#I#@cursorX/via:+[0]/+[0]//[1]	value	value DrawFocusCursors::cursorX via +[0]/+[0]//[1]	i32	2	1	src/Gruntz/MenuTree.cpp	1		0	2e0c45f1290f	pending	
-value:c:MenuTree.cpp@S@CMenuTree@F@DrawFocusCursors#*$@S@CRenderBuffer#*$@S@CMenuItem#I#I#@cursorX/via:+[0]/-[0]/UNARY_OPERATOR//[1]	value	value DrawFocusCursors::cursorX via +[0]/-[0]/UNARY_OPERATOR//[1]	i32	2	1	src/Gruntz/MenuTree.cpp	1		0	9c280ab5c659	pending	
+value:c:MenuState.cpp@S@CMenuState@F@RestoreDisplay#@titleNumber/via:+[1]	value	value RestoreDisplay::titleNumber via +[1]	i32	1	1	src/Gruntz/MenuState.cpp	1		0	e55003a76400	pending	
+value:c:MenuTree.cpp@S@CMenuTree@F@DrawFocusCursors#*$@S@CRenderBuffer#*$@S@CMenuItem#I#I#@cursorX/via:+[0]/+[1]//[1]	value	value DrawFocusCursors::cursorX via +[0]/+[1]//[1]	i32	2	1	src/Gruntz/MenuTree.cpp	1		0	46611d5112b8	pending	
+value:c:MenuTree.cpp@S@CMenuTree@F@DrawFocusCursors#*$@S@CRenderBuffer#*$@S@CMenuItem#I#I#@cursorX/via:+[0]/-[0]/UNARY_OPERATOR//[1]	value	value DrawFocusCursors::cursorX via +[0]/-[0]/UNARY_OPERATOR//[1]	i32	2	1	src/Gruntz/MenuTree.cpp	1		0	9c280ab5c659	arithmetic	half of a width or height
 call:c:@S@CMinimap@F@FillSpan#i#i#s#:argument:1	call	call CMinimap::FillSpan(u32, u32, u16):argument:1	u32	1,9,17,39,40,77,92,102,104,114,116,117,+35	322	src/Gruntz/Minimap.cpp	1		0	d00ddbd47742	pending	
 call:c:@S@CMinimap@F@FillSpan#i#i#s#:argument:2	call	call CMinimap::FillSpan(u32, u32, u16):argument:2	u32	8,16,36,73,74,84,95,113,115,118,121,123,+33	322	src/Gruntz/Minimap.cpp	1		0	9989c5066501	pending	
 call:c:Minimap.h@F@SetTileColor#*s#i#s#:argument:2	call	call SetTileColor(u16 *, u32, u16):argument:2	u32	90,91,199,257,258,259,260,263,264,265,266,301	98	src/Gruntz/Minimap.cpp	1		0	7cd8c28048b4	pending	
@@ -5901,7 +5793,7 @@ call:c:@F@DrawTextToFrontSurface#*$@S@CGameWorld#*$@S@CString#*$@S@tagRECT#I#I#I
 call:c:@F@LayerBlitFrame#*$@S@CGameWorld#*$@S@CImage#I#I#I#I#:argument:3	call	call LayerBlitFrame(CGameWorld *, CImage *, i32, i32, b32, b32):argument:3	i32	224,436	2	src/Gruntz/Play.cpp	1		1	735d8db0d38b	pending	
 call:c:@F@LayerBlitFrame#*$@S@CGameWorld#*$@S@CImage#I#I#I#I#:argument:3/via:+[1]	call	call LayerBlitFrame(CGameWorld *, CImage *, i32, i32, b32, b32):argument:3 via +[1]	i32	224	1	src/Gruntz/Play.cpp	1		0	5748bfd0e598	pending	
 call:c:@F@LayerBlitFrame#*$@S@CGameWorld#*$@S@CImage#I#I#I#I#:argument:4	call	call LayerBlitFrame(CGameWorld *, CImage *, i32, i32, b32, b32):argument:4	i32	422	5	src/Gruntz/Play.cpp	1		0	e9d293a4fb9b	pending	
-call:c:@F@PostMessageA:argument:4	call	call PostMessageA(HWND, UINT, WPARAM, LPARAM):argument:4	LPARAM	0	57	src/Gruntz/Play.cpp	21		0	8bbef2f7adf4	pending	
+call:c:@F@PostMessageA:argument:4	call	call PostMessageA(HWND, UINT, WPARAM, LPARAM):argument:4	LPARAM	0	57	src/Gruntz/Play.cpp	20		0	8bbef2f7adf4	pending	
 call:c:@F@SetBkColor:argument:2/via:CSTYLE_CAST_EXPR/|[0]/|[0]/CSTYLE_CAST_EXPR	call	call SetBkColor(HDC, COLORREF):argument:2 via CSTYLE_CAST_EXPR/|[0]/|[0]/CSTYLE_CAST_EXPR	COLORREF	0	4	src/Gruntz/Play.cpp	3		0	1620faeb400b	pending	
 call:c:@F@SetBkColor:argument:2/via:CSTYLE_CAST_EXPR/|[0]/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	call	call SetBkColor(HDC, COLORREF):argument:2 via CSTYLE_CAST_EXPR/|[0]/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	COLORREF	0	4	src/Gruntz/Play.cpp	3		0	5dca54254875	pending	
 call:c:@F@SetBkColor:argument:2/via:CSTYLE_CAST_EXPR/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	call	call SetBkColor(HDC, COLORREF):argument:2 via CSTYLE_CAST_EXPR/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	COLORREF	0	4	src/Gruntz/Play.cpp	3		0	f6b4d44c728b	pending	

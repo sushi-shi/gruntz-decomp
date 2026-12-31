@@ -224,7 +224,7 @@ file:ColorHsvMacros.h	file	ColorHsvMacros.h	include/DDrawMgr/ColorHsvMacros.h	1	
 macro:INTERPOLATE	macro	INTERPOLATE	include/DDrawMgr/ColorHsvMacros.h	9	ours			0e0ffc1dcbc5	pending	
 file:DDScreen.h	file	DDScreen.h	include/DDrawMgr/DDScreen.h	1	ours			30d93409229d	pending	
 file:DDSurface.h	file	DDSurface.h	include/DDrawMgr/DDSurface.h	193	ours			67bf5bb4bc4e	pending	
-class:CDDSurface	class	CDDSurface	include/DDrawMgr/DDSurface.h	312	ours			1347b34c01e1	pending	
+class:CDDSurface	class	CDDSurface	include/DDrawMgr/DDSurface.h	310	ours			1347b34c01e1	pending	
 enum:DDSurfacePoolKind	enum	DDSurfacePoolKind	include/DDrawMgr/DDSurface.h	10	ours			517d196385ae	pending	
 enum:FileImageFormat	enum	FileImageFormat	include/DDrawMgr/DDSurface.h	21	ours			517d196385ae	pending	
 enumerator:DDSurfacePoolKind::POOLKIND_FILEIMAGE	enumerator	DDSurfacePoolKind::POOLKIND_FILEIMAGE	include/DDrawMgr/DDSurface.h	1	ours			65f4d7fa0b1f	pending	
@@ -543,7 +543,7 @@ file:DDrawSubMgr.h	file	DDrawSubMgr.h	include/DDrawMgr/DDrawSubMgr.h	3	ours			5c
 global:g_volumePercentUnitScale	global	g_volumePercentUnitScale	include/DDrawMgr/DDrawSubMgr.h	1	ours			80ceb4c81eb7	pending	
 file:DDrawSubMgrPages.h	file	DDrawSubMgrPages.h	include/DDrawMgr/DDrawSubMgrPages.h	49	ours			64b6f1268ece	pending	
 class:CDDrawFrontSurface	class	CDDrawFrontSurface	include/DDrawMgr/DDrawSubMgrPages.h	15	ours			976ad345e945	pending	
-class:CDisplayBuffers	class	CDisplayBuffers	include/DDrawMgr/DDrawSubMgrPages.h	34	ours			976ad345e945	pending	
+class:CDisplayBuffers	class	CDisplayBuffers	include/DDrawMgr/DDrawSubMgrPages.h	33	ours			976ad345e945	pending	
 class:CRenderSurface	class	CRenderSurface	include/DDrawMgr/DDrawSubMgrPages.h	30	ours			976ad345e945	pending	
 enum:CRenderSurface::InlineCtorTag	enum	CRenderSurface::InlineCtorTag	include/DDrawMgr/DDrawSubMgrPages.h	1	ours			9123f14ad501	pending	
 enum:DDrawPageKind	enum	DDrawPageKind	include/DDrawMgr/DDrawSubMgrPages.h	7	ours			9123f14ad501	pending	
@@ -663,8 +663,8 @@ typedef:SurfaceRestoreFn	typedef	SurfaceRestoreFn	include/DDrawMgr/DDrawSurfaceM
 typedef:WorldSerializationCallback	typedef	WorldSerializationCallback	include/DDrawMgr/DDrawSurfaceMgr.h	7	ours			c611e7cd2658	pending	
 file:DDrawSurfacePair.h	file	DDrawSurfacePair.h	include/DDrawMgr/DDrawSurfacePair.h	36	ours			24313a8326be	pending	
 class:CRenderBuffer	class	CRenderBuffer	include/DDrawMgr/DDrawSurfacePair.h	225	ours			0ef834acede4	pending	
-enumerator:RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW	enumerator	RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW	include/DDrawMgr/DDrawSurfacePair.h	4	ours			5c3599d8b64d	pending	
-enumerator:RENDER_BUFFER_SYSTEM_MEMORY	enumerator	RENDER_BUFFER_SYSTEM_MEMORY	include/DDrawMgr/DDrawSurfacePair.h	3	ours			5c3599d8b64d	pending	
+enumerator:RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW	enumerator	RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW	include/DDrawMgr/DDrawSurfacePair.h	5	ours			5c3599d8b64d	pending	
+enumerator:RENDER_BUFFER_SYSTEM_MEMORY	enumerator	RENDER_BUFFER_SYSTEM_MEMORY	include/DDrawMgr/DDrawSurfacePair.h	4	ours			5c3599d8b64d	pending	
 field:CRenderBuffer::m_ownsSurface	field	CRenderBuffer::m_ownsSurface	include/DDrawMgr/DDrawSurfacePair.h	4	ours			19e2cca45b54	pending	
 macro:COPY_RENDER_BUFFER	macro	COPY_RENDER_BUFFER	include/DDrawMgr/DDrawSurfacePair.h	5	ours			dbbe4755b140	pending	
 method:CRenderBuffer::BlitDirtyRect	method	CRenderBuffer::BlitDirtyRect	include/DDrawMgr/DDrawSurfacePair.h	10	ours			8a5dc62c5fb7	pending	
@@ -683,7 +683,7 @@ method:CRenderBuffer::SetGeom	method	CRenderBuffer::SetGeom	include/DDrawMgr/DDr
 method:CRenderBuffer::Unload	method	CRenderBuffer::Unload	include/DDrawMgr/DDrawSurfacePair.h	2	ours			8a5dc62c5fb7	pending	
 typedef:RenderBufferFlags	typedef	RenderBufferFlags	include/DDrawMgr/DDrawSurfacePair.h	3	ours			b22c365270f9	pending	
 file:DDrawWorker.h	file	DDrawWorker.h	include/DDrawMgr/DDrawWorker.h	174	ours			f7069926c3df	pending	
-class:CImageSet	class	CImageSet	include/DDrawMgr/DDrawWorker.h	167	ours			2781835557a0	pending	
+class:CImageSet	class	CImageSet	include/DDrawMgr/DDrawWorker.h	156	ours			2781835557a0	pending	
 field:CImageSet::m_frames	field	CImageSet::m_frames	include/DDrawMgr/DDrawWorker.h	41	ours			f75870348fa9	pending	
 field:CImageSet::m_maxIndex	field	CImageSet::m_maxIndex	include/DDrawMgr/DDrawWorker.h	13	ours			f75870348fa9	pending	
 field:CImageSet::m_minIndex	field	CImageSet::m_minIndex	include/DDrawMgr/DDrawWorker.h	15	ours			f75870348fa9	pending	
@@ -1525,7 +1525,7 @@ method:CInputDevice::Escape	method	CInputDevice::Escape	include/DinMgr2/DirectIn
 method:CInputDevice::GetCapabilities	method	CInputDevice::GetCapabilities	include/DinMgr2/DirectInputMgr2.h	0	ours			55cb2dbf45a5	pending	
 method:CInputDevice::GetDeviceInfo	method	CInputDevice::GetDeviceInfo	include/DinMgr2/DirectInputMgr2.h	0	ours			55cb2dbf45a5	pending	
 method:CInputDevice::GetHeldButtons	method	CInputDevice::GetHeldButtons	include/DinMgr2/DirectInputMgr2.h	4	ours			55cb2dbf45a5	pending	
-method:CInputDevice::GetPressedButtons	method	CInputDevice::GetPressedButtons	include/DinMgr2/DirectInputMgr2.h	15	ours			55cb2dbf45a5	pending	
+method:CInputDevice::GetPressedButtons	method	CInputDevice::GetPressedButtons	include/DinMgr2/DirectInputMgr2.h	10	ours			55cb2dbf45a5	pending	
 method:CInputDevice::GetProperty	method	CInputDevice::GetProperty	include/DinMgr2/DirectInputMgr2.h	0	ours			55cb2dbf45a5	pending	
 method:CInputDevice::IsValid	method	CInputDevice::IsValid	include/DinMgr2/DirectInputMgr2.h	0	ours			55cb2dbf45a5	pending	
 method:CInputDevice::PollDevice	method	CInputDevice::PollDevice	include/DinMgr2/DirectInputMgr2.h	1	ours			55cb2dbf45a5	pending	
@@ -1570,14 +1570,14 @@ typedef:InputButtonFlags	typedef	InputButtonFlags	include/DinMgr2/DirectInputMgr
 union:DinJoystickEnumFn	union	DinJoystickEnumFn	include/DinMgr2/DirectInputMgr2.h	1	ours			a3ab8b9e4375	pending	
 file:DinMgr2/InputDeviceGroup.h	file	InputDeviceGroup.h	include/DinMgr2/InputDeviceGroup.h	26	ours			1bbb1cf40d09	pending	
 class:CInputDeviceGroup	class	CInputDeviceGroup	include/DinMgr2/InputDeviceGroup.h	25	ours			5c3fd7ab0a86	pending	
-field:CInputDeviceGroup::m_count	field	CInputDeviceGroup::m_count	include/DinMgr2/InputDeviceGroup.h	16	ours			9895fa44d9fe	pending	
-field:CInputDeviceGroup::m_items	field	CInputDeviceGroup::m_items	include/DinMgr2/InputDeviceGroup.h	19	ours			9895fa44d9fe	pending	
+field:CInputDeviceGroup::m_count	field	CInputDeviceGroup::m_count	include/DinMgr2/InputDeviceGroup.h	14	ours			9895fa44d9fe	pending	
+field:CInputDeviceGroup::m_items	field	CInputDeviceGroup::m_items	include/DinMgr2/InputDeviceGroup.h	12	ours			9895fa44d9fe	pending	
 field:CInputDeviceGroup::m_reserved00	field	CInputDeviceGroup::m_reserved00	include/DinMgr2/InputDeviceGroup.h	2	ours		address-name	24d2c4d08876	pending	
 method:CInputDeviceGroup::Add	method	CInputDeviceGroup::Add	include/DinMgr2/InputDeviceGroup.h	1	ours			cc33cc768fd1	pending	
 method:CInputDeviceGroup::Clear	method	CInputDeviceGroup::Clear	include/DinMgr2/InputDeviceGroup.h	2	ours			cc33cc768fd1	pending	
 method:CInputDeviceGroup::FillFrom	method	CInputDeviceGroup::FillFrom	include/DinMgr2/InputDeviceGroup.h	1	ours			cc33cc768fd1	pending	
-method:CInputDeviceGroup::GetAt	method	CInputDeviceGroup::GetAt	include/DinMgr2/InputDeviceGroup.h	3	ours			cc33cc768fd1	pending	
-method:CInputDeviceGroup::GetCount	method	CInputDeviceGroup::GetCount	include/DinMgr2/InputDeviceGroup.h	5	ours			cc33cc768fd1	pending	
+method:CInputDeviceGroup::GetAt	method	CInputDeviceGroup::GetAt	include/DinMgr2/InputDeviceGroup.h	5	ours			cc33cc768fd1	pending	
+method:CInputDeviceGroup::GetCount	method	CInputDeviceGroup::GetCount	include/DinMgr2/InputDeviceGroup.h	7	ours			cc33cc768fd1	pending	
 method:CInputDeviceGroup::GetData	method	CInputDeviceGroup::GetData	include/DinMgr2/InputDeviceGroup.h	1	ours		accessor:m_items	bd1fd951797f	pending	
 file:InputMgrPtr.h	file	InputMgrPtr.h	include/DinMgr2/InputMgrPtr.h	5	ours			ba607059c84e	pending	
 global:g_inputMgr	global	g_inputMgr	include/DinMgr2/InputMgrPtr.h	17	ours			0edff8a80b56	pending	
@@ -1810,18 +1810,18 @@ macro:GZ_ENUM_CONST_BEGIN	macro	GZ_ENUM_CONST_BEGIN	include/Enums.h	96	ours			b6
 macro:GZ_ENUM_CONST_END	macro	GZ_ENUM_CONST_END	include/Enums.h	96	ours			b6a495f506f5	pending	
 macro:GZ_ENUM_END	macro	GZ_ENUM_END	include/Enums.h	114	ours			b6a495f506f5	pending	
 macro:GZ_ENUM_END_SPLIT	macro	GZ_ENUM_END_SPLIT	include/Enums.h	8	ours			b6a495f506f5	pending	
-macro:GZ_ENUM_FLAGS_BEGIN	macro	GZ_ENUM_FLAGS_BEGIN	include/Enums.h	27	ours			b6a495f506f5	pending	
-macro:GZ_ENUM_FLAGS_END	macro	GZ_ENUM_FLAGS_END	include/Enums.h	27	ours			b6a495f506f5	pending	
-macro:GZ_ENUM_FLAGS_OPS	macro	GZ_ENUM_FLAGS_OPS	include/Enums.h	25	ours			b6a495f506f5	pending	
-macro:GZ_ENUM_FORWARD	macro	GZ_ENUM_FORWARD	include/Enums.h	19	ours			b6a495f506f5	pending	
+macro:GZ_ENUM_FLAGS_BEGIN	macro	GZ_ENUM_FLAGS_BEGIN	include/Enums.h	28	ours			b6a495f506f5	pending	
+macro:GZ_ENUM_FLAGS_END	macro	GZ_ENUM_FLAGS_END	include/Enums.h	28	ours			b6a495f506f5	pending	
+macro:GZ_ENUM_FLAGS_OPS	macro	GZ_ENUM_FLAGS_OPS	include/Enums.h	26	ours			b6a495f506f5	pending	
+macro:GZ_ENUM_FORWARD	macro	GZ_ENUM_FORWARD	include/Enums.h	17	ours			b6a495f506f5	pending	
 macro:GZ_ENUM_FORWARD_SPLIT	macro	GZ_ENUM_FORWARD_SPLIT	include/Enums.h	0	ours			b6a495f506f5	pending	
-macro:GZ_ENUM_PARAM	macro	GZ_ENUM_PARAM	include/Enums.h	23	ours			b6a495f506f5	pending	
+macro:GZ_ENUM_PARAM	macro	GZ_ENUM_PARAM	include/Enums.h	25	ours			b6a495f506f5	pending	
 macro:GZ_ENUM_RETURN	macro	GZ_ENUM_RETURN	include/Enums.h	2	ours			b6a495f506f5	pending	
 macro:GZ_ENUM_STEPPED	macro	GZ_ENUM_STEPPED	include/Enums.h	2	ours			b6a495f506f5	pending	
 macro:GZ_ENUM_STORAGE	macro	GZ_ENUM_STORAGE	include/Enums.h	36	ours			b6a495f506f5	pending	
 macro:GZ_STRICT_ENUMS	macro	GZ_STRICT_ENUMS	include/Enums.h	3	ours			b6a495f506f5	pending	
-macro:HAS	macro	HAS	include/Enums.h	140	ours			b6a495f506f5	pending	
-macro:IDX	macro	IDX	include/Enums.h	1619	ours			b6a495f506f5	pending	
+macro:HAS	macro	HAS	include/Enums.h	141	ours			b6a495f506f5	pending	
+macro:IDX	macro	IDX	include/Enums.h	1623	ours			b6a495f506f5	pending	
 file:Font.h	file	Font.h	include/Font/Font.h	4	ours			f082d3d92718	pending	
 class:Font	class	Font	include/Font/Font.h	21	asset-key	"Font"		c8554ea0a006	pending	
 class:FontRenderer	class	FontRenderer	include/Font/Font.h	13	ours			0e879ccbb4b8	pending	
@@ -2077,26 +2077,26 @@ method:CAniFrameRecord::PickCue	method	CAniFrameRecord::PickCue	include/Gruntz/A
 method:CAniFrameRecord::ResolveSoundCues	method	CAniFrameRecord::ResolveSoundCues	include/Gruntz/AniRecordView.h	1	ours			9493b1adf482	pending	
 struct:CAniFrameRecord	struct	CAniFrameRecord	include/Gruntz/AniRecordView.h	56	ours			f9779e5e1f68	pending	
 typedef:AniRecordFlags	typedef	AniRecordFlags	include/Gruntz/AniRecordView.h	0	ours			b7ccff98df89	pending	
-file:AnimatedMenuItem.h	file	AnimatedMenuItem.h	include/Gruntz/AnimatedMenuItem.h	4	ours			539e1c056f9c	pending	
-class:CAnimatedMenuItem	class	CAnimatedMenuItem	include/Gruntz/AnimatedMenuItem.h	18	ours			ee110e393e7c	pending	
-field:CAnimatedMenuItem::m_disabledFrames	field	CAnimatedMenuItem::m_disabledFrames	include/Gruntz/AnimatedMenuItem.h	4	ours			f07fff532fa1	pending	
-field:CAnimatedMenuItem::m_frameIndex	field	CAnimatedMenuItem::m_frameIndex	include/Gruntz/AnimatedMenuItem.h	12	ours			f07fff532fa1	pending	
-field:CAnimatedMenuItem::m_framePeriodMs	field	CAnimatedMenuItem::m_framePeriodMs	include/Gruntz/AnimatedMenuItem.h	5	ours			f07fff532fa1	pending	
-field:CAnimatedMenuItem::m_frameTimerMs	field	CAnimatedMenuItem::m_frameTimerMs	include/Gruntz/AnimatedMenuItem.h	8	ours			f07fff532fa1	pending	
-field:CAnimatedMenuItem::m_normalFrames	field	CAnimatedMenuItem::m_normalFrames	include/Gruntz/AnimatedMenuItem.h	4	ours			f07fff532fa1	pending	
-field:CAnimatedMenuItem::m_selectedFrames	field	CAnimatedMenuItem::m_selectedFrames	include/Gruntz/AnimatedMenuItem.h	4	ours			f07fff532fa1	pending	
-method:CAnimatedMenuItem::AdvanceFrame	method	CAnimatedMenuItem::AdvanceFrame	include/Gruntz/AnimatedMenuItem.h	1	ours			f7a1a8fcd3f3	pending	
-method:CAnimatedMenuItem::DrawAt	method	CAnimatedMenuItem::DrawAt	include/Gruntz/AnimatedMenuItem.h	0	ours			f7a1a8fcd3f3	pending	
-method:CAnimatedMenuItem::GetCurrentFrame	method	CAnimatedMenuItem::GetCurrentFrame	include/Gruntz/AnimatedMenuItem.h	5	ours			f7a1a8fcd3f3	pending	
-method:CAnimatedMenuItem::GetFrameHeight	method	CAnimatedMenuItem::GetFrameHeight	include/Gruntz/AnimatedMenuItem.h	0	ours			f7a1a8fcd3f3	pending	
-method:CAnimatedMenuItem::GetFrameWidth	method	CAnimatedMenuItem::GetFrameWidth	include/Gruntz/AnimatedMenuItem.h	0	ours			f7a1a8fcd3f3	pending	
-method:CAnimatedMenuItem::GetStateFrames	method	CAnimatedMenuItem::GetStateFrames	include/Gruntz/AnimatedMenuItem.h	2	ours			f7a1a8fcd3f3	pending	
-method:CAnimatedMenuItem::Init	method	CAnimatedMenuItem::Init	include/Gruntz/AnimatedMenuItem.h	2	ours			f7a1a8fcd3f3	pending	
-method:CAnimatedMenuItem::Reset	method	CAnimatedMenuItem::Reset	include/Gruntz/AnimatedMenuItem.h	0	ours			f7a1a8fcd3f3	pending	
-method:CAnimatedMenuItem::SetFramePeriod	method	CAnimatedMenuItem::SetFramePeriod	include/Gruntz/AnimatedMenuItem.h	3	ours			f7a1a8fcd3f3	pending	
-method:CAnimatedMenuItem::SetState	method	CAnimatedMenuItem::SetState	include/Gruntz/AnimatedMenuItem.h	0	ours			f7a1a8fcd3f3	pending	
-method:CAnimatedMenuItem::Update	method	CAnimatedMenuItem::Update	include/Gruntz/AnimatedMenuItem.h	0	ours			f7a1a8fcd3f3	pending	
-method:CAnimatedMenuItem::UsesStateAnimations	method	CAnimatedMenuItem::UsesStateAnimations	include/Gruntz/AnimatedMenuItem.h	0	ours			f7a1a8fcd3f3	pending	
+file:AnimatedMenuItem.h	file	AnimatedMenuItem.h	include/Gruntz/AnimatedMenuItem.h	4	ours			539e1c056f9c	keep	holds CAnimatedMenuItem
+class:CAnimatedMenuItem	class	CAnimatedMenuItem	include/Gruntz/AnimatedMenuItem.h	18	ours			ee110e393e7c	keep	a CMenuItem with one animated image set per state; library class without RTTI; Claw and Get Medieval do not hold it (their menus are CButtonTree/CButtonMgr, other code)
+field:CAnimatedMenuItem::m_disabledFrames	field	CAnimatedMenuItem::m_disabledFrames	include/Gruntz/AnimatedMenuItem.h	4	ours			f07fff532fa1	keep	loaded from %s_DISABLED
+field:CAnimatedMenuItem::m_frameIndex	field	CAnimatedMenuItem::m_frameIndex	include/Gruntz/AnimatedMenuItem.h	10	ours			f07fff532fa1	keep	frame drawn from the state's set
+field:CAnimatedMenuItem::m_framePeriodMs	field	CAnimatedMenuItem::m_framePeriodMs	include/Gruntz/AnimatedMenuItem.h	5	ours			f07fff532fa1	keep	reload value of the timer; now u32
+field:CAnimatedMenuItem::m_frameTimerMs	field	CAnimatedMenuItem::m_frameTimerMs	include/Gruntz/AnimatedMenuItem.h	7	ours			f07fff532fa1	keep	milliseconds to the next frame; now u32, compared unsigned
+field:CAnimatedMenuItem::m_normalFrames	field	CAnimatedMenuItem::m_normalFrames	include/Gruntz/AnimatedMenuItem.h	4	ours			f07fff532fa1	keep	loaded from %s_NORMAL
+field:CAnimatedMenuItem::m_selectedFrames	field	CAnimatedMenuItem::m_selectedFrames	include/Gruntz/AnimatedMenuItem.h	4	ours			f07fff532fa1	keep	loaded from %s_SELECTED
+method:CAnimatedMenuItem::AdvanceFrame	method	CAnimatedMenuItem::AdvanceFrame	include/Gruntz/AnimatedMenuItem.h	1	ours			f7a1a8fcd3f3	keep	describes what the body does; no original name survives
+method:CAnimatedMenuItem::DrawAt	method	CAnimatedMenuItem::DrawAt	include/Gruntz/AnimatedMenuItem.h	0	ours			f7a1a8fcd3f3	keep	describes what the body does; no original name survives
+method:CAnimatedMenuItem::GetCurrentFrame	method	CAnimatedMenuItem::GetCurrentFrame	include/Gruntz/AnimatedMenuItem.h	5	ours			f7a1a8fcd3f3	keep	describes what the body does; no original name survives
+method:CAnimatedMenuItem::GetFrameHeight	method	CAnimatedMenuItem::GetFrameHeight	include/Gruntz/AnimatedMenuItem.h	0	ours			f7a1a8fcd3f3	keep	describes what the body does; no original name survives
+method:CAnimatedMenuItem::GetFrameWidth	method	CAnimatedMenuItem::GetFrameWidth	include/Gruntz/AnimatedMenuItem.h	0	ours			f7a1a8fcd3f3	keep	describes what the body does; no original name survives
+method:CAnimatedMenuItem::GetStateFrames	method	CAnimatedMenuItem::GetStateFrames	include/Gruntz/AnimatedMenuItem.h	2	ours			f7a1a8fcd3f3	keep	describes what the body does; no original name survives
+method:CAnimatedMenuItem::Init	method	CAnimatedMenuItem::Init	include/Gruntz/AnimatedMenuItem.h	2	ours			f7a1a8fcd3f3	keep	describes what the body does; no original name survives
+method:CAnimatedMenuItem::Reset	method	CAnimatedMenuItem::Reset	include/Gruntz/AnimatedMenuItem.h	0	ours			f7a1a8fcd3f3	keep	describes what the body does; no original name survives
+method:CAnimatedMenuItem::SetFramePeriod	method	CAnimatedMenuItem::SetFramePeriod	include/Gruntz/AnimatedMenuItem.h	3	ours			f7a1a8fcd3f3	keep	describes what the body does; no original name survives
+method:CAnimatedMenuItem::SetState	method	CAnimatedMenuItem::SetState	include/Gruntz/AnimatedMenuItem.h	0	ours			f7a1a8fcd3f3	keep	describes what the body does; no original name survives
+method:CAnimatedMenuItem::Update	method	CAnimatedMenuItem::Update	include/Gruntz/AnimatedMenuItem.h	0	ours			f7a1a8fcd3f3	keep	describes what the body does; no original name survives
+method:CAnimatedMenuItem::UsesStateAnimations	method	CAnimatedMenuItem::UsesStateAnimations	include/Gruntz/AnimatedMenuItem.h	0	ours			f7a1a8fcd3f3	keep	describes what the body does; no original name survives
 file:AnimationRegistry.h	file	AnimationRegistry.h	include/Gruntz/AnimationRegistry.h	20	ours			36a270e3a27e	pending	
 class:AnimationRegistry	class	AnimationRegistry	include/Gruntz/AnimationRegistry.h	18	ours			830054051aa9	pending	
 field:AnimationRegistry::m_animations	field	AnimationRegistry::m_animations	include/Gruntz/AnimationRegistry.h	168	ours			a67dd9956767	pending	
@@ -2676,11 +2676,11 @@ enumerator:TINT_COUNT	enumerator	TINT_COUNT	include/Gruntz/ColorTint.h	14	ours		
 file:ColorTintRef.h	file	ColorTintRef.h	include/Gruntz/ColorTintRef.h	4	ours			5f83a899bb52	pending	
 function:TintColorRef	function	TintColorRef	include/Gruntz/ColorTintRef.h	10	ours			06085fabfa14	pending	
 file:CoordNode.h	file	CoordNode.h	include/Gruntz/CoordNode.h	172	ours			512cc41e333c	pending	
-field:Coord::m_x	field	Coord::m_x	include/Gruntz/CoordNode.h	877	ours			61112bae0dd4	pending	
+field:Coord::m_x	field	Coord::m_x	include/Gruntz/CoordNode.h	875	ours			61112bae0dd4	pending	
 field:Coord::m_y	field	Coord::m_y	include/Gruntz/CoordNode.h	866	ours			61112bae0dd4	pending	
 macro:UNSET_COORD	macro	UNSET_COORD	include/Gruntz/CoordNode.h	9	ours			0e02dd1c1bb7	pending	
 method:Coord::Set	method	Coord::Set	include/Gruntz/CoordNode.h	220	ours			e60d84fa2e47	pending	
-struct:Coord	struct	Coord	include/Gruntz/CoordNode.h	728	ours			a43d56ba8832	pending	
+struct:Coord	struct	Coord	include/Gruntz/CoordNode.h	729	ours			a43d56ba8832	pending	
 file:CoordPool.h	file	CoordPool.h	include/Gruntz/CoordPool.h	122	ours			10192b22cc40	pending	
 function:RecycleCoordList	function	RecycleCoordList	include/Gruntz/CoordPool.h	5	ours			99da60d081fc	pending	
 global:g_coordPool	global	g_coordPool	include/Gruntz/CoordPool.h	77	ours			bb1b54786936	pending	
@@ -3601,8 +3601,8 @@ field:CCreditsState::m_scrollStep	field	CCreditsState::m_scrollStep	include/Grun
 field:CCreditsState::m_videoHandle	field	CCreditsState::m_videoHandle	include/Gruntz/GameMode.h	7	ours			4d85dac35b28	pending	
 field:CCreditsState::m_videoPlaying	field	CCreditsState::m_videoPlaying	include/Gruntz/GameMode.h	4	ours			4d85dac35b28	pending	
 field:CMenuState::m_activateCueDurationMs	field	CMenuState::m_activateCueDurationMs	include/Gruntz/GameMode.h	4	ours			4d85dac35b28	pending	
-field:CMenuState::m_menuMusicCue	field	CMenuState::m_menuMusicCue	include/Gruntz/GameMode.h	8	ours			4d85dac35b28	pending	
-field:CMenuState::m_menuTree	field	CMenuState::m_menuTree	include/Gruntz/GameMode.h	27	ours			4d85dac35b28	pending	
+field:CMenuState::m_menuMusicCue	field	CMenuState::m_menuMusicCue	include/Gruntz/GameMode.h	7	ours			4d85dac35b28	pending	
+field:CMenuState::m_menuTree	field	CMenuState::m_menuTree	include/Gruntz/GameMode.h	28	ours			4d85dac35b28	pending	
 field:CMultiBootyState::m_curseIcons	field	CMultiBootyState::m_curseIcons	include/Gruntz/GameMode.h	8	ours			4d85dac35b28	pending	
 field:CMultiBootyState::m_flagSprites	field	CMultiBootyState::m_flagSprites	include/Gruntz/GameMode.h	8	ours			4d85dac35b28	pending	
 field:CMultiBootyState::m_gruntSprites	field	CMultiBootyState::m_gruntSprites	include/Gruntz/GameMode.h	14	ours			4d85dac35b28	pending	
@@ -3616,7 +3616,7 @@ field:CMultiBootyState::m_toyIcons	field	CMultiBootyState::m_toyIcons	include/Gr
 field:CMultiBootyState::m_winnerFortSprite	field	CMultiBootyState::m_winnerFortSprite	include/Gruntz/GameMode.h	8	ours			4d85dac35b28	pending	
 field:CMultiBootyState::m_winnerWarlordSprite	field	CMultiBootyState::m_winnerWarlordSprite	include/Gruntz/GameMode.h	9	ours			4d85dac35b28	pending	
 global:g_bootyStatValueRects	global	g_bootyStatValueRects	include/Gruntz/GameMode.h	13	ours			c359ac001578	pending	
-global:g_versionRect	global	g_versionRect	include/Gruntz/GameMode.h	1	ours			c359ac001578	pending	
+global:g_versionRect	global	g_versionRect	include/Gruntz/GameMode.h	1	ours			c359ac001578	rename:s_versionRect	a header static with a copy in menustate and one in mainmenubuilder; see proposals
 method:CBootyState::BuildBootyPerfectAnimation	method	CBootyState::BuildBootyPerfectAnimation	include/Gruntz/GameMode.h	1	ours			e5d03710339f	pending	
 method:CBootyState::BuildGruntSprintAnimation	method	CBootyState::BuildGruntSprintAnimation	include/Gruntz/GameMode.h	1	ours			e5d03710339f	pending	
 method:CBootyState::BuildStatRevealSprites	method	CBootyState::BuildStatRevealSprites	include/Gruntz/GameMode.h	1	ours			e5d03710339f	pending	
@@ -3661,7 +3661,7 @@ method:CCreditsState::RestoreDisplay	method	CCreditsState::RestoreDisplay	includ
 method:CCreditsState::RestoreGraphics	method	CCreditsState::RestoreGraphics	include/Gruntz/GameMode.h	1	ours			e5d03710339f	pending	
 method:CCreditsState::SetupTitle	method	CCreditsState::SetupTitle	include/Gruntz/GameMode.h	1	ours			e5d03710339f	pending	
 method:CCreditsState::StepVideo	method	CCreditsState::StepVideo	include/Gruntz/GameMode.h	1	ours			e5d03710339f	pending	
-method:CMenuState::BuildVersionString	method	CMenuState::BuildVersionString	include/Gruntz/GameMode.h	1	ours			e5d03710339f	pending	
+method:CMenuState::BuildVersionString	method	CMenuState::BuildVersionString	include/Gruntz/GameMode.h	1	ours			e5d03710339f	rename:CMenuState::DrawVersionString	formats the version and draws it on the overlay; GameMode.h declares it, so proposed
 method:CMenuState::CommitState	method	CMenuState::CommitState	include/Gruntz/GameMode.h	0	ours			e5d03710339f	pending	
 method:CMenuState::EnterState	method	CMenuState::EnterState	include/Gruntz/GameMode.h	0	ours			e5d03710339f	pending	
 method:CMenuState::GetStateId	method	CMenuState::GetStateId	include/Gruntz/GameMode.h	0	ours			e5d03710339f	pending	
@@ -3678,7 +3678,7 @@ method:CMenuState::Render	method	CMenuState::Render	include/Gruntz/GameMode.h	0	
 method:CMenuState::RestoreDisplay	method	CMenuState::RestoreDisplay	include/Gruntz/GameMode.h	2	ours			e5d03710339f	pending	
 method:CMenuState::RestoreGraphics	method	CMenuState::RestoreGraphics	include/Gruntz/GameMode.h	0	ours			e5d03710339f	pending	
 method:CMenuState::StartMusic	method	CMenuState::StartMusic	include/Gruntz/GameMode.h	6	ours			e5d03710339f	pending	
-method:CMenuState::StopMusicChain	method	CMenuState::StopMusicChain	include/Gruntz/GameMode.h	6	ours			e5d03710339f	pending	
+method:CMenuState::StopMusicChain	method	CMenuState::StopMusicChain	include/Gruntz/GameMode.h	6	ours			e5d03710339f	rename:CMenuState::StopMusic	fades the menu music out and waits for it; the pair of StartMusic; GruntzMgrCmd.cpp and GruntzCommandMacros.h call it, so proposed
 method:CMultiBootyState::BuildPickupIconKey	method	CMultiBootyState::BuildPickupIconKey	include/Gruntz/GameMode.h	4	ours			e5d03710339f	pending	
 method:CMultiBootyState::DrawBattleStats	method	CMultiBootyState::DrawBattleStats	include/Gruntz/GameMode.h	2	ours			e5d03710339f	pending	
 method:CMultiBootyState::EnterState	method	CMultiBootyState::EnterState	include/Gruntz/GameMode.h	0	ours			e5d03710339f	pending	
@@ -3801,7 +3801,7 @@ enumerator:GameStateId::GAMESTATE_LEVEL_SELECT	enumerator	GameStateId::GAMESTATE
 enumerator:GameStateId::GAMESTATE_MENU	enumerator	GameStateId::GAMESTATE_MENU	include/Gruntz/GameStateId.h	24	ours			d1c0ec30a22f	pending	
 enumerator:GameStateId::GAMESTATE_MULTI	enumerator	GameStateId::GAMESTATE_MULTI	include/Gruntz/GameStateId.h	29	ours			d1c0ec30a22f	pending	
 enumerator:GameStateId::GAMESTATE_MULTIBOOTY	enumerator	GameStateId::GAMESTATE_MULTIBOOTY	include/Gruntz/GameStateId.h	5	ours			d1c0ec30a22f	pending	
-enumerator:GameStateId::GAMESTATE_NONE	enumerator	GameStateId::GAMESTATE_NONE	include/Gruntz/GameStateId.h	5	ours			d1c0ec30a22f	pending	
+enumerator:GameStateId::GAMESTATE_NONE	enumerator	GameStateId::GAMESTATE_NONE	include/Gruntz/GameStateId.h	6	ours			d1c0ec30a22f	pending	
 enumerator:GameStateId::GAMESTATE_PLAY	enumerator	GameStateId::GAMESTATE_PLAY	include/Gruntz/GameStateId.h	40	ours			d1c0ec30a22f	pending	
 enumerator:GameStateId::GAMESTATE_RESERVED_0F	enumerator	GameStateId::GAMESTATE_RESERVED_0F	include/Gruntz/GameStateId.h	1	ours		address-name	fc4076173b5c	pending	
 enumerator:GameStateId::GAMESTATE_SPLASH	enumerator	GameStateId::GAMESTATE_SPLASH	include/Gruntz/GameStateId.h	4	ours			d1c0ec30a22f	pending	
@@ -4797,9 +4797,9 @@ enumerator:GruntzCommandId::CHEAT_WAWA	enumerator	GruntzCommandId::CHEAT_WAWA	in
 enumerator:GruntzCommandId::CHEAT_WILD_WACKY	enumerator	GruntzCommandId::CHEAT_WILD_WACKY	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	pending	
 enumerator:GruntzCommandId::CHEAT_WORLD_POSITION_DISPLAY	enumerator	GruntzCommandId::CHEAT_WORLD_POSITION_DISPLAY	include/Gruntz/GruntzCommandId.h	2	ours			8c50d2cc37b9	pending	
 enumerator:GruntzCommandId::CMD_ATTRACT	enumerator	GruntzCommandId::CMD_ATTRACT	include/Gruntz/GruntzCommandId.h	7	ours			8c50d2cc37b9	pending	
-enumerator:GruntzCommandId::CMD_CAPTURE_WORLD	enumerator	GruntzCommandId::CMD_CAPTURE_WORLD	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	pending	
-enumerator:GruntzCommandId::CMD_CONFIG_SETTINGS	enumerator	GruntzCommandId::CMD_CONFIG_SETTINGS	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	pending	
-enumerator:GruntzCommandId::CMD_CONTINUE_AT_MAX_LEVEL	enumerator	GruntzCommandId::CMD_CONTINUE_AT_MAX_LEVEL	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	pending	
+enumerator:GruntzCommandId::CMD_CAPTURE_WORLD	enumerator	GruntzCommandId::CMD_CAPTURE_WORLD	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	rename:CMD_CUSTOM_LEVEL	handler asks for a custom level file and starts it; menu item CUSTOMLEVELZ sends it
+enumerator:GruntzCommandId::CMD_CONFIG_SETTINGS	enumerator	GruntzCommandId::CMD_CONFIG_SETTINGS	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	rename:CMD_OPTIONS	menu item OPTIONZ sends it
+enumerator:GruntzCommandId::CMD_CONTINUE_AT_MAX_LEVEL	enumerator	GruntzCommandId::CMD_CONTINUE_AT_MAX_LEVEL	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	rename:CMD_QUICK_START	menu item QUICKSTART sends it
 enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL1	enumerator	GruntzCommandId::CMD_DEBUG_WARP_LEVEL1	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	pending	
 enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL10	enumerator	GruntzCommandId::CMD_DEBUG_WARP_LEVEL10	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	pending	
 enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL101	enumerator	GruntzCommandId::CMD_DEBUG_WARP_LEVEL101	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	pending	
@@ -4882,7 +4882,7 @@ enumerator:GruntzCommandId::CMD_NEW_GAME	enumerator	GruntzCommandId::CMD_NEW_GAM
 enumerator:GruntzCommandId::CMD_NEW_GAME_ALT	enumerator	GruntzCommandId::CMD_NEW_GAME_ALT	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	pending	
 enumerator:GruntzCommandId::CMD_NEXT_LEVEL	enumerator	GruntzCommandId::CMD_NEXT_LEVEL	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	pending	
 enumerator:GruntzCommandId::CMD_NEXT_RESOLUTION	enumerator	GruntzCommandId::CMD_NEXT_RESOLUTION	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	pending	
-enumerator:GruntzCommandId::CMD_NEXT_STATE	enumerator	GruntzCommandId::CMD_NEXT_STATE	include/Gruntz/GruntzCommandId.h	5	ours			8c50d2cc37b9	pending	
+enumerator:GruntzCommandId::CMD_NEXT_STATE	enumerator	GruntzCommandId::CMD_NEXT_STATE	include/Gruntz/GruntzCommandId.h	5	ours			8c50d2cc37b9	rename:CMD_PREVIOUS_STATE	SwitchToNextState leaves the current state for the one suspended below it; any key on the help screen sends it
 enumerator:GruntzCommandId::CMD_NO_OP80_8	enumerator	GruntzCommandId::CMD_NO_OP80_8	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	pending	
 enumerator:GruntzCommandId::CMD_OPEN_BATTLEZ_SETUP	enumerator	GruntzCommandId::CMD_OPEN_BATTLEZ_SETUP	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	pending	
 enumerator:GruntzCommandId::CMD_PAUSE_TOGGLE	enumerator	GruntzCommandId::CMD_PAUSE_TOGGLE	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	pending	
@@ -4894,10 +4894,10 @@ enumerator:GruntzCommandId::CMD_QUICK_SAVE	enumerator	GruntzCommandId::CMD_QUICK
 enumerator:GruntzCommandId::CMD_QUICK_SAVE_PROMPT	enumerator	GruntzCommandId::CMD_QUICK_SAVE_PROMPT	include/Gruntz/GruntzCommandId.h	2	ours			8c50d2cc37b9	pending	
 enumerator:GruntzCommandId::CMD_QUIT	enumerator	GruntzCommandId::CMD_QUIT	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	pending	
 enumerator:GruntzCommandId::CMD_RELOAD_LEVEL	enumerator	GruntzCommandId::CMD_RELOAD_LEVEL	include/Gruntz/GruntzCommandId.h	2	ours			8c50d2cc37b9	pending	
-enumerator:GruntzCommandId::CMD_RESTART_GAME	enumerator	GruntzCommandId::CMD_RESTART_GAME	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	pending	
-enumerator:GruntzCommandId::CMD_RESTART_LEVEL	enumerator	GruntzCommandId::CMD_RESTART_LEVEL	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	pending	
-enumerator:GruntzCommandId::CMD_RESTART_WORLD	enumerator	GruntzCommandId::CMD_RESTART_WORLD	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	pending	
-enumerator:GruntzCommandId::CMD_RESTART_WORLD_NO_CURSOR	enumerator	GruntzCommandId::CMD_RESTART_WORLD_NO_CURSOR	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	pending	
+enumerator:GruntzCommandId::CMD_RESTART_GAME	enumerator	GruntzCommandId::CMD_RESTART_GAME	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	rename:CMD_PLAY_FINAL_MOVIE	handler plays MOVIE_ENTRY_ENDING; menu item FINAL sends it
+enumerator:GruntzCommandId::CMD_RESTART_LEVEL	enumerator	GruntzCommandId::CMD_RESTART_LEVEL	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	rename:CMD_PLAY_LOGO_MOVIE	handler plays MOVIE_ENTRY_LOGO; menu item LOGO sends it
+enumerator:GruntzCommandId::CMD_RESTART_WORLD	enumerator	GruntzCommandId::CMD_RESTART_WORLD	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	rename:CMD_PLAY_INTRO_MOVIE	handler plays MOVIE_ENTRY_INTRO; menu item INTRO sends it
+enumerator:GruntzCommandId::CMD_RESTART_WORLD_NO_CURSOR	enumerator	GruntzCommandId::CMD_RESTART_WORLD_NO_CURSOR	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	rename:CMD_PLAY_INTRO_MOVIE_NO_CURSOR	the same movie without the cursor loops
 enumerator:GruntzCommandId::CMD_RETURN_TO_ATTRACT	enumerator	GruntzCommandId::CMD_RETURN_TO_ATTRACT	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	pending	
 enumerator:GruntzCommandId::CMD_RETURN_TO_MENU	enumerator	GruntzCommandId::CMD_RETURN_TO_MENU	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	pending	
 enumerator:GruntzCommandId::CMD_SCREENSHOT	enumerator	GruntzCommandId::CMD_SCREENSHOT	include/Gruntz/GruntzCommandId.h	1	ours			8c50d2cc37b9	pending	
@@ -5260,7 +5260,7 @@ method:GruntzPlayer::SetWarlordObjectId	method	GruntzPlayer::SetWarlordObjectId	
 method:GruntzPlayer::TrySetColor	method	GruntzPlayer::TrySetColor	include/Gruntz/GruntzPlayer.h	1	ours			0d49b3f78fa2	pending	
 method:PlayerLatency::Clear	method	PlayerLatency::Clear	include/Gruntz/GruntzPlayer.h	7	ours			0d49b3f78fa2	pending	
 struct:PlayerLatency	struct	PlayerLatency	include/Gruntz/GruntzPlayer.h	2	ours			7b87be5504af	pending	
-file:GruntzWnd.h	file	GruntzWnd.h	include/Gruntz/GruntzWnd.h	4	ours			b06f3a8f036a	pending	
+file:GruntzWnd.h	file	GruntzWnd.h	include/Gruntz/GruntzWnd.h	3	ours			b06f3a8f036a	pending	
 class:CGruntzWnd	class	CGruntzWnd	include/Gruntz/GruntzWnd.h	21	rtti	RTTI class CGruntzWnd		a848d2c417e2	auto:rtti	
 method:CGruntzWnd::CreateAndShow	method	CGruntzWnd::CreateAndShow	include/Gruntz/GruntzWnd.h	0	ours			35a266d708b4	pending	
 method:CGruntzWnd::Destroy	method	CGruntzWnd::Destroy	include/Gruntz/GruntzWnd.h	1	ours			35a266d708b4	pending	
@@ -5428,7 +5428,7 @@ field:CInputConfig::m_deviceId	field	CInputConfig::m_deviceId	include/Gruntz/Inp
 field:CInputConfig::m_pad00	field	CInputConfig::m_pad00	include/Gruntz/InputConfig.h	0	ours		address-name	a3b8722dc9aa	pending	
 method:CInputConfig::GetInputDeviceName	method	CInputConfig::GetInputDeviceName	include/Gruntz/InputConfig.h	0	ours			fb8a5bb82dbd	pending	
 file:Gruntz/InputDeviceGroup.h	file	InputDeviceGroup.h	include/Gruntz/InputDeviceGroup.h	17	ours			1bbb1cf40d09	pending	
-global:g_joystickDevices	global	g_joystickDevices	include/Gruntz/InputDeviceGroup.h	17	ours			d3404ffd948a	pending	
+global:g_joystickDevices	global	g_joystickDevices	include/Gruntz/InputDeviceGroup.h	22	ours			d3404ffd948a	pending	
 file:InputDeviceSel.h	file	InputDeviceSel.h	include/Gruntz/InputDeviceSel.h	3	ours			d743396c13c7	pending	
 enum:InputDeviceSel	enum	InputDeviceSel	include/Gruntz/InputDeviceSel.h	8	ours			cf265ef9b74c	pending	
 enumerator:InputDeviceSel::INPUTDEV_JOYSTICK1	enumerator	InputDeviceSel::INPUTDEV_JOYSTICK1	include/Gruntz/InputDeviceSel.h	2	ours			21faa84c5e12	pending	
@@ -5559,12 +5559,11 @@ method:CLightFxMgr::ApplyShadeTable	method	CLightFxMgr::ApplyShadeTable	include/
 method:CLightFxMgr::GetShadeTable	method	CLightFxMgr::GetShadeTable	include/Gruntz/LightFxMgr.h	19	ours			9e27fc48af68	pending	
 method:CLightFxMgr::Init	method	CLightFxMgr::Init	include/Gruntz/LightFxMgr.h	1	ours			9e27fc48af68	pending	
 method:CLightFxMgr::Reset	method	CLightFxMgr::Reset	include/Gruntz/LightFxMgr.h	1	ours			9e27fc48af68	pending	
-file:LoadGameMenu.h	file	LoadGameMenu.h	include/Gruntz/LoadGameMenu.h	2	ours			f553507df92a	pending	
-function:FillGameInfoDialog	function	FillGameInfoDialog	include/Gruntz/LoadGameMenu.h	2	ours			fc96b4a2be2d	pending	
-function:GruntzLoadGameDlgProc	function	GruntzLoadGameDlgProc	include/Gruntz/LoadGameMenu.h	1	ours			fc96b4a2be2d	pending	
-function:LabelGameInfoSlot	function	LabelGameInfoSlot	include/Gruntz/LoadGameMenu.h	10	ours			fc96b4a2be2d	pending	
-function:LoadGameCommand	function	LoadGameCommand	include/Gruntz/LoadGameMenu.h	1	ours			fc96b4a2be2d	pending	
-function:TempFileExists	function	TempFileExists	include/Gruntz/LoadGameMenu.h	4	ours			fc96b4a2be2d	pending	
+file:LoadGameMenu.h	file	LoadGameMenu.h	include/Gruntz/LoadGameMenu.h	2	ours			f553507df92a	rename:LoadGameDialog.h	with LoadGameMenu.cpp; see proposals
+function:FillLoadDialog	function	FillLoadDialog	include/Gruntz/LoadGameMenu.h	2	ours			fc96b4a2be2d	pending	
+function:GruntzLoadGameDlgProc	function	GruntzLoadGameDlgProc	include/Gruntz/LoadGameMenu.h	1	ours			fc96b4a2be2d	rename:LoadGameDialogProc	as SaveGameDialogProc and DeleteSaveDialogProc; GruntzMgr.cpp names it too, so proposed
+function:LabelLoadSlot	function	LabelLoadSlot	include/Gruntz/LoadGameMenu.h	10	ours			fc96b4a2be2d	pending	
+function:LoadGameCommand	function	LoadGameCommand	include/Gruntz/LoadGameMenu.h	1	ours			fc96b4a2be2d	keep	the load dialog's WM_COMMAND handler: info, delete and load buttons
 file:LobbyDialogs.h	file	LobbyDialogs.h	include/Gruntz/LobbyDialogs.h	3	ours			0b5b307e7934	pending	
 function:NetLobby::HostWaitDlgProc	function	NetLobby::HostWaitDlgProc	include/Gruntz/LobbyDialogs.h	1	ours			731b71e8d1f4	pending	
 function:NetLobby::InitializeDropInDialog	function	NetLobby::InitializeDropInDialog	include/Gruntz/LobbyDialogs.h	1	ours			731b71e8d1f4	pending	
@@ -5773,118 +5772,117 @@ method:CMapMgr::UnlinkOpenNode	method	CMapMgr::UnlinkOpenNode	include/Gruntz/Map
 method:CMapMgr::UpdateDiagonals	method	CMapMgr::UpdateDiagonals	include/Gruntz/MapMgr.h	3	ours			23ce534dbc37	pending	
 file:MapStringToOb.h	file	MapStringToOb.h	include/Gruntz/MapStringToOb.h	163	ours			232219df7a00	pending	
 file:MapTraversalInline.h	file	MapTraversalInline.h	include/Gruntz/MapTraversalInline.h	3	ours			43dae726fdcb	keep	file name fits its content
-file:MenuItem.h	file	MenuItem.h	include/Gruntz/MenuItem.h	4	ours			0a466fd9584a	pending	
-class:CMenuItem	class	CMenuItem	include/Gruntz/MenuItem.h	65	ours			6d40b979c1d1	pending	
-enumerator:MENU_ITEM_FLAGS_NONE	enumerator	MENU_ITEM_FLAGS_NONE	include/Gruntz/MenuItem.h	75	ours			585c5b66c183	pending	
-enumerator:MENU_ITEM_HOLD_FINAL_ANIMATION_FRAME	enumerator	MENU_ITEM_HOLD_FINAL_ANIMATION_FRAME	include/Gruntz/MenuItem.h	1	ours			585c5b66c183	pending	
-enumerator:MENU_ITEM_INITIAL_DISABLED	enumerator	MENU_ITEM_INITIAL_DISABLED	include/Gruntz/MenuItem.h	1	ours			585c5b66c183	pending	
-field:CMenuItem::m_commandId	field	CMenuItem::m_commandId	include/Gruntz/MenuItem.h	2	ours			253816bf44c8	pending	
-field:CMenuItem::m_commandParam	field	CMenuItem::m_commandParam	include/Gruntz/MenuItem.h	3	ours			253816bf44c8	pending	
-field:CMenuItem::m_downItemName	field	CMenuItem::m_downItemName	include/Gruntz/MenuItem.h	2	ours			253816bf44c8	pending	
-field:CMenuItem::m_fixedCenter	field	CMenuItem::m_fixedCenter	include/Gruntz/MenuItem.h	9	ours			253816bf44c8	pending	
-field:CMenuItem::m_flags	field	CMenuItem::m_flags	include/Gruntz/MenuItem.h	3	ours			253816bf44c8	pending	
-field:CMenuItem::m_hitBottom	field	CMenuItem::m_hitBottom	include/Gruntz/MenuItem.h	3	ours			253816bf44c8	pending	
-field:CMenuItem::m_hitLeft	field	CMenuItem::m_hitLeft	include/Gruntz/MenuItem.h	5	ours			253816bf44c8	pending	
-field:CMenuItem::m_hitRight	field	CMenuItem::m_hitRight	include/Gruntz/MenuItem.h	3	ours			253816bf44c8	pending	
-field:CMenuItem::m_hitTop	field	CMenuItem::m_hitTop	include/Gruntz/MenuItem.h	3	ours			253816bf44c8	pending	
-field:CMenuItem::m_itemName	field	CMenuItem::m_itemName	include/Gruntz/MenuItem.h	2	ours			253816bf44c8	pending	
-field:CMenuItem::m_leftItemName	field	CMenuItem::m_leftItemName	include/Gruntz/MenuItem.h	2	ours			253816bf44c8	pending	
-field:CMenuItem::m_listPosition	field	CMenuItem::m_listPosition	include/Gruntz/MenuItem.h	8	ours			253816bf44c8	pending	
-field:CMenuItem::m_menuTree	field	CMenuItem::m_menuTree	include/Gruntz/MenuItem.h	6	ours			253816bf44c8	pending	
-field:CMenuItem::m_page	field	CMenuItem::m_page	include/Gruntz/MenuItem.h	2	ours			253816bf44c8	pending	
-field:CMenuItem::m_rightItemName	field	CMenuItem::m_rightItemName	include/Gruntz/MenuItem.h	2	ours			253816bf44c8	pending	
-field:CMenuItem::m_secondaryCommandId	field	CMenuItem::m_secondaryCommandId	include/Gruntz/MenuItem.h	4	ours			253816bf44c8	pending	
-field:CMenuItem::m_state	field	CMenuItem::m_state	include/Gruntz/MenuItem.h	11	ours			253816bf44c8	pending	
-field:CMenuItem::m_stateFrames	field	CMenuItem::m_stateFrames	include/Gruntz/MenuItem.h	6	ours			253816bf44c8	pending	
-field:CMenuItem::m_targetPageKey	field	CMenuItem::m_targetPageKey	include/Gruntz/MenuItem.h	2	ours			253816bf44c8	pending	
-field:CMenuItem::m_upItemName	field	CMenuItem::m_upItemName	include/Gruntz/MenuItem.h	2	ours			253816bf44c8	pending	
-field:CMenuItem::m_world	field	CMenuItem::m_world	include/Gruntz/MenuItem.h	6	ours			253816bf44c8	pending	
-method:CMenuItem::Activate	method	CMenuItem::Activate	include/Gruntz/MenuItem.h	1	ours			31c4c1c1bc41	pending	
-method:CMenuItem::Cleanup	method	CMenuItem::Cleanup	include/Gruntz/MenuItem.h	2	ours			31c4c1c1bc41	pending	
-method:CMenuItem::Deselect	method	CMenuItem::Deselect	include/Gruntz/MenuItem.h	2	ours			31c4c1c1bc41	pending	
-method:CMenuItem::DrawAt	method	CMenuItem::DrawAt	include/Gruntz/MenuItem.h	2	ours			31c4c1c1bc41	pending	
-method:CMenuItem::GetDownItemName	method	CMenuItem::GetDownItemName	include/Gruntz/MenuItem.h	1	ours			31c4c1c1bc41	pending	
-method:CMenuItem::GetFrameHeight	method	CMenuItem::GetFrameHeight	include/Gruntz/MenuItem.h	4	ours			31c4c1c1bc41	pending	
-method:CMenuItem::GetFrameWidth	method	CMenuItem::GetFrameWidth	include/Gruntz/MenuItem.h	2	ours			31c4c1c1bc41	pending	
-method:CMenuItem::GetItemName	method	CMenuItem::GetItemName	include/Gruntz/MenuItem.h	2	ours			31c4c1c1bc41	pending	
-method:CMenuItem::GetLeftItemName	method	CMenuItem::GetLeftItemName	include/Gruntz/MenuItem.h	1	ours			31c4c1c1bc41	pending	
-method:CMenuItem::GetRightItemName	method	CMenuItem::GetRightItemName	include/Gruntz/MenuItem.h	1	ours			31c4c1c1bc41	pending	
-method:CMenuItem::GetUpItemName	method	CMenuItem::GetUpItemName	include/Gruntz/MenuItem.h	1	ours			31c4c1c1bc41	pending	
-method:CMenuItem::HitTest	method	CMenuItem::HitTest	include/Gruntz/MenuItem.h	1	string	word in: Input=%i, Activate=%i, Deact=%i, Update=%i, HitTest=%i, Draw=%i, Fixed=%i, Statu		6a9ffb626e0f	pending	
-method:CMenuItem::Init	method	CMenuItem::Init	include/Gruntz/MenuItem.h	3	ours			31c4c1c1bc41	pending	
-method:CMenuItem::IsSelectable	method	CMenuItem::IsSelectable	include/Gruntz/MenuItem.h	14	ours			31c4c1c1bc41	pending	
-method:CMenuItem::OnPageActivated	method	CMenuItem::OnPageActivated	include/Gruntz/MenuItem.h	1	ours			31c4c1c1bc41	pending	
-method:CMenuItem::PostCommands	method	CMenuItem::PostCommands	include/Gruntz/MenuItem.h	1	ours			31c4c1c1bc41	pending	
-method:CMenuItem::Reset	method	CMenuItem::Reset	include/Gruntz/MenuItem.h	2	ours			31c4c1c1bc41	pending	
-method:CMenuItem::Select	method	CMenuItem::Select	include/Gruntz/MenuItem.h	1	ours			31c4c1c1bc41	pending	
-method:CMenuItem::SetCommandParam	method	CMenuItem::SetCommandParam	include/Gruntz/MenuItem.h	2	ours			31c4c1c1bc41	pending	
-method:CMenuItem::SetSecondaryCommandId	method	CMenuItem::SetSecondaryCommandId	include/Gruntz/MenuItem.h	2	ours			31c4c1c1bc41	pending	
-method:CMenuItem::SetState	method	CMenuItem::SetState	include/Gruntz/MenuItem.h	44	ours			31c4c1c1bc41	pending	
-method:CMenuItem::Update	method	CMenuItem::Update	include/Gruntz/MenuItem.h	1	ours			31c4c1c1bc41	pending	
-method:CMenuItem::UsesStateAnimations	method	CMenuItem::UsesStateAnimations	include/Gruntz/MenuItem.h	1	ours			31c4c1c1bc41	pending	
-typedef:MenuItemFlags	typedef	MenuItemFlags	include/Gruntz/MenuItem.h	1	ours			f9920d920837	pending	
-file:MenuItemState.h	file	MenuItemState.h	include/Gruntz/MenuItemState.h	4	ours			fd3cbeb0d8d3	pending	
-enum:MenuItemState	enum	MenuItemState	include/Gruntz/MenuItemState.h	5	ours			d6933c4c5f73	pending	
-enumerator:MenuItemState::MENUSTATE_DISABLED	enumerator	MenuItemState::MENUSTATE_DISABLED	include/Gruntz/MenuItemState.h	44	ours			0d9cab171cb0	pending	
-enumerator:MenuItemState::MENUSTATE_NORMAL	enumerator	MenuItemState::MENUSTATE_NORMAL	include/Gruntz/MenuItemState.h	5	ours			0d9cab171cb0	pending	
-enumerator:MenuItemState::MENUSTATE_SELECTED	enumerator	MenuItemState::MENUSTATE_SELECTED	include/Gruntz/MenuItemState.h	6	ours			0d9cab171cb0	pending	
-file:MenuPage.h	file	MenuPage.h	include/Gruntz/MenuPage.h	4	ours			f45d5683233b	pending	
-class:CMenuPage	class	CMenuPage	include/Gruntz/MenuPage.h	67	ours			9f97f49abba9	pending	
-enumerator:MENU_PAGE_DISABLE_WRAP	enumerator	MENU_PAGE_DISABLE_WRAP	include/Gruntz/MenuPage.h	1	ours			dde6e9882b7f	pending	
-enumerator:MENU_PAGE_FLAGS_NONE	enumerator	MENU_PAGE_FLAGS_NONE	include/Gruntz/MenuPage.h	16	ours			dde6e9882b7f	pending	
-enumerator:MENU_PAGE_FORCE_WRAP	enumerator	MENU_PAGE_FORCE_WRAP	include/Gruntz/MenuPage.h	1	ours			dde6e9882b7f	pending	
-enumerator:MENU_PAGE_HIDE_FOCUS_CURSORS	enumerator	MENU_PAGE_HIDE_FOCUS_CURSORS	include/Gruntz/MenuPage.h	2	ours			dde6e9882b7f	pending	
-enumerator:MENU_PAGE_MULTI_COLUMN	enumerator	MENU_PAGE_MULTI_COLUMN	include/Gruntz/MenuPage.h	3	ours			dde6e9882b7f	pending	
-field:CMenuPage::m_bounds	field	CMenuPage::m_bounds	include/Gruntz/MenuPage.h	8	ours			c68da3374a5a	pending	
-field:CMenuPage::m_columnOffsetX	field	CMenuPage::m_columnOffsetX	include/Gruntz/MenuPage.h	1	ours			c68da3374a5a	pending	
-field:CMenuPage::m_columnWidth	field	CMenuPage::m_columnWidth	include/Gruntz/MenuPage.h	2	ours			c68da3374a5a	pending	
-field:CMenuPage::m_contentOffsetX	field	CMenuPage::m_contentOffsetX	include/Gruntz/MenuPage.h	3	ours			c68da3374a5a	pending	
-field:CMenuPage::m_contentOffsetY	field	CMenuPage::m_contentOffsetY	include/Gruntz/MenuPage.h	3	ours			c68da3374a5a	pending	
-field:CMenuPage::m_flags	field	CMenuPage::m_flags	include/Gruntz/MenuPage.h	9	ours			c68da3374a5a	pending	
-field:CMenuPage::m_focusedItem	field	CMenuPage::m_focusedItem	include/Gruntz/MenuPage.h	32	ours			c68da3374a5a	pending	
-field:CMenuPage::m_headerFrames	field	CMenuPage::m_headerFrames	include/Gruntz/MenuPage.h	6	ours			c68da3374a5a	pending	
-field:CMenuPage::m_headerGap	field	CMenuPage::m_headerGap	include/Gruntz/MenuPage.h	3	ours			c68da3374a5a	pending	
-field:CMenuPage::m_initialFocusItemName	field	CMenuPage::m_initialFocusItemName	include/Gruntz/MenuPage.h	2	ours			c68da3374a5a	pending	
-field:CMenuPage::m_items	field	CMenuPage::m_items	include/Gruntz/MenuPage.h	13	ours			c68da3374a5a	pending	
-field:CMenuPage::m_menuTree	field	CMenuPage::m_menuTree	include/Gruntz/MenuPage.h	9	ours			c68da3374a5a	pending	
-field:CMenuPage::m_pageKey	field	CMenuPage::m_pageKey	include/Gruntz/MenuPage.h	2	ours			c68da3374a5a	pending	
-field:CMenuPage::m_parentPageKey	field	CMenuPage::m_parentPageKey	include/Gruntz/MenuPage.h	3	ours			c68da3374a5a	pending	
-field:CMenuPage::m_rowSpacing	field	CMenuPage::m_rowSpacing	include/Gruntz/MenuPage.h	3	ours			c68da3374a5a	pending	
-field:CMenuPage::m_rowsPerColumn	field	CMenuPage::m_rowsPerColumn	include/Gruntz/MenuPage.h	3	ours			c68da3374a5a	pending	
-field:CMenuPage::m_world	field	CMenuPage::m_world	include/Gruntz/MenuPage.h	6	ours			c68da3374a5a	pending	
-macro:RESOLVE_MENU_HEADER_FRAMES	macro	RESOLVE_MENU_HEADER_FRAMES	include/Gruntz/MenuPage.h	2	ours			5e49663e4803	pending	
-method:CMenuPage::ActivateFocusedItem	method	CMenuPage::ActivateFocusedItem	include/Gruntz/MenuPage.h	2	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::AddAnimatedItem	method	CMenuPage::AddAnimatedItem	include/Gruntz/MenuPage.h	0	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::AddItem	method	CMenuPage::AddItem	include/Gruntz/MenuPage.h	75	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::AppendItem	method	CMenuPage::AppendItem	include/Gruntz/MenuPage.h	4	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::CanWrap	method	CMenuPage::CanWrap	include/Gruntz/MenuPage.h	2	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::ClearItems	method	CMenuPage::ClearItems	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::ClickAt	method	CMenuPage::ClickAt	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::Configure	method	CMenuPage::Configure	include/Gruntz/MenuPage.h	14	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::Draw	method	CMenuPage::Draw	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::DrawMultiColumn	method	CMenuPage::DrawMultiColumn	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::FindItemByName	method	CMenuPage::FindItemByName	include/Gruntz/MenuPage.h	4	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::FocusInitialItem	method	CMenuPage::FocusInitialItem	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::FocusItemAt	method	CMenuPage::FocusItemAt	include/Gruntz/MenuPage.h	2	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::GetPageKey	method	CMenuPage::GetPageKey	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::HitTest	method	CMenuPage::HitTest	include/Gruntz/MenuPage.h	2	string	word in: Input=%i, Activate=%i, Deact=%i, Update=%i, HitTest=%i, Draw=%i, Fixed=%i, Statu		e4c6aa7101d0	pending	
-method:CMenuPage::MoveFocusDown	method	CMenuPage::MoveFocusDown	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::MoveFocusDownSequential	method	CMenuPage::MoveFocusDownSequential	include/Gruntz/MenuPage.h	2	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::MoveFocusLeft	method	CMenuPage::MoveFocusLeft	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::MoveFocusLeftColumn	method	CMenuPage::MoveFocusLeftColumn	include/Gruntz/MenuPage.h	2	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::MoveFocusRight	method	CMenuPage::MoveFocusRight	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::MoveFocusRightColumn	method	CMenuPage::MoveFocusRightColumn	include/Gruntz/MenuPage.h	2	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::MoveFocusUp	method	CMenuPage::MoveFocusUp	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::MoveFocusUpSequential	method	CMenuPage::MoveFocusUpSequential	include/Gruntz/MenuPage.h	2	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::NextItem	method	CMenuPage::NextItem	include/Gruntz/MenuPage.h	14	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::PrepareForActivation	method	CMenuPage::PrepareForActivation	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::PrevItem	method	CMenuPage::PrevItem	include/Gruntz/MenuPage.h	5	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::Reset	method	CMenuPage::Reset	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::ResolveHeaderFrames	method	CMenuPage::ResolveHeaderFrames	include/Gruntz/MenuPage.h	0	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::ReturnToParentPage	method	CMenuPage::ReturnToParentPage	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::SetFocusedItem	method	CMenuPage::SetFocusedItem	include/Gruntz/MenuPage.h	12	ours			5ba1a3ceb6e1	pending	
-method:CMenuPage::UpdateItems	method	CMenuPage::UpdateItems	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	pending	
-typedef:MenuPageFlags	typedef	MenuPageFlags	include/Gruntz/MenuPage.h	2	ours			f92f52c3e33c	pending	
+file:MenuItem.h	file	MenuItem.h	include/Gruntz/MenuItem.h	4	ours			0a466fd9584a	keep	holds CMenuItem
+class:CMenuItem	class	CMenuItem	include/Gruntz/MenuItem.h	62	ours			6d40b979c1d1	keep	one entry of a menu page; library class without RTTI; Claw and Get Medieval do not hold it (their menus are CButtonTree/CButtonMgr, other code)
+enumerator:MENU_ITEM_FLAGS_NONE	enumerator	MENU_ITEM_FLAGS_NONE	include/Gruntz/MenuItem.h	75	ours			585c5b66c183	keep	no flag
+enumerator:MENU_ITEM_HOLD_FINAL_ANIMATION_FRAME	enumerator	MENU_ITEM_HOLD_FINAL_ANIMATION_FRAME	include/Gruntz/MenuItem.h	1	ours			585c5b66c183	keep	AdvanceFrame stops at the last frame with it
+enumerator:MENU_ITEM_INITIAL_DISABLED	enumerator	MENU_ITEM_INITIAL_DISABLED	include/Gruntz/MenuItem.h	1	ours			585c5b66c183	keep	Init starts the item disabled with it
+field:CMenuItem::m_commandId	field	CMenuItem::m_commandId	include/Gruntz/MenuItem.h	3	ours			253816bf44c8	keep	posted as WM_COMMAND by PostCommands
+field:CMenuItem::m_commandParam	field	CMenuItem::m_commandParam	include/Gruntz/MenuItem.h	3	ours			253816bf44c8	keep	lParam of the first WM_COMMAND
+field:CMenuItem::m_downItemName	field	CMenuItem::m_downItemName	include/Gruntz/MenuItem.h	2	ours			253816bf44c8	keep	item MoveFocusDownFollowingLinks goes to
+field:CMenuItem::m_fixedCenter	field	CMenuItem::m_fixedCenter	include/Gruntz/MenuItem.h	7	ours			253816bf44c8	keep	overrides the centre the page passes to DrawAt; UNINIT_FILL when unset
+field:CMenuItem::m_flags	field	CMenuItem::m_flags	include/Gruntz/MenuItem.h	3	ours			253816bf44c8	keep	MenuItemFlags of Init
+field:CMenuItem::m_hitRect	field	CMenuItem::m_hitRect	include/Gruntz/MenuItem.h	14	ours			253816bf44c8	pending	
+field:CMenuItem::m_itemName	field	CMenuItem::m_itemName	include/Gruntz/MenuItem.h	2	ours			253816bf44c8	keep	compared by FocusInitialItem and FindItemByName
+field:CMenuItem::m_leftItemName	field	CMenuItem::m_leftItemName	include/Gruntz/MenuItem.h	2	ours			253816bf44c8	keep	item MoveFocusLeftFollowingLinks goes to
+field:CMenuItem::m_listPosition	field	CMenuItem::m_listPosition	include/Gruntz/MenuItem.h	8	ours			253816bf44c8	keep	POSITION AppendItem gets from the page's list
+field:CMenuItem::m_menuTree	field	CMenuItem::m_menuTree	include/Gruntz/MenuItem.h	6	ours			253816bf44c8	keep	the CMenuTree of the page
+field:CMenuItem::m_page	field	CMenuItem::m_page	include/Gruntz/MenuItem.h	2	ours			253816bf44c8	keep	the page of Init
+field:CMenuItem::m_rightItemName	field	CMenuItem::m_rightItemName	include/Gruntz/MenuItem.h	2	ours			253816bf44c8	keep	item MoveFocusRightFollowingLinks goes to
+field:CMenuItem::m_secondaryCommandId	field	CMenuItem::m_secondaryCommandId	include/Gruntz/MenuItem.h	4	ours			253816bf44c8	keep	second WM_COMMAND of PostCommands
+field:CMenuItem::m_state	field	CMenuItem::m_state	include/Gruntz/MenuItem.h	12	ours			253816bf44c8	keep	MenuItemState
+field:CMenuItem::m_stateFrames	field	CMenuItem::m_stateFrames	include/Gruntz/MenuItem.h	9	ours			253816bf44c8	keep	image set with one frame per state
+field:CMenuItem::m_targetPageKey	field	CMenuItem::m_targetPageKey	include/Gruntz/MenuItem.h	2	ours			253816bf44c8	keep	page Activate opens
+field:CMenuItem::m_upItemName	field	CMenuItem::m_upItemName	include/Gruntz/MenuItem.h	2	ours			253816bf44c8	keep	item MoveFocusUpFollowingLinks goes to
+field:CMenuItem::m_world	field	CMenuItem::m_world	include/Gruntz/MenuItem.h	6	ours			253816bf44c8	keep	the page's CGameWorld
+method:CMenuItem::Activate	method	CMenuItem::Activate	include/Gruntz/MenuItem.h	1	ours			31c4c1c1bc41	keep	describes what the body does; no original name survives
+method:CMenuItem::Cleanup	method	CMenuItem::Cleanup	include/Gruntz/MenuItem.h	2	ours			31c4c1c1bc41	keep	describes what the body does; no original name survives
+method:CMenuItem::Deselect	method	CMenuItem::Deselect	include/Gruntz/MenuItem.h	2	ours			31c4c1c1bc41	keep	describes what the body does; no original name survives
+method:CMenuItem::DrawAt	method	CMenuItem::DrawAt	include/Gruntz/MenuItem.h	2	ours			31c4c1c1bc41	keep	describes what the body does; no original name survives
+method:CMenuItem::GetDownItemName	method	CMenuItem::GetDownItemName	include/Gruntz/MenuItem.h	1	ours			31c4c1c1bc41	keep	describes what the body does; no original name survives
+method:CMenuItem::GetFixedCenter	method	CMenuItem::GetFixedCenter	include/Gruntz/MenuItem.h	1	ours			31c4c1c1bc41	pending	
+method:CMenuItem::GetFrameHeight	method	CMenuItem::GetFrameHeight	include/Gruntz/MenuItem.h	4	ours			31c4c1c1bc41	keep	describes what the body does; no original name survives
+method:CMenuItem::GetFrameWidth	method	CMenuItem::GetFrameWidth	include/Gruntz/MenuItem.h	2	ours			31c4c1c1bc41	keep	describes what the body does; no original name survives
+method:CMenuItem::GetItemName	method	CMenuItem::GetItemName	include/Gruntz/MenuItem.h	2	ours			31c4c1c1bc41	keep	describes what the body does; no original name survives
+method:CMenuItem::GetLeftItemName	method	CMenuItem::GetLeftItemName	include/Gruntz/MenuItem.h	1	ours			31c4c1c1bc41	keep	describes what the body does; no original name survives
+method:CMenuItem::GetRightItemName	method	CMenuItem::GetRightItemName	include/Gruntz/MenuItem.h	1	ours			31c4c1c1bc41	keep	describes what the body does; no original name survives
+method:CMenuItem::GetUpItemName	method	CMenuItem::GetUpItemName	include/Gruntz/MenuItem.h	1	ours			31c4c1c1bc41	keep	describes what the body does; no original name survives
+method:CMenuItem::HasFixedCenter	method	CMenuItem::HasFixedCenter	include/Gruntz/MenuItem.h	3	ours			31c4c1c1bc41	pending	
+method:CMenuItem::HitTest	method	CMenuItem::HitTest	include/Gruntz/MenuItem.h	1	string	word in: Input=%i, Activate=%i, Deact=%i, Update=%i, HitTest=%i, Draw=%i, Fixed=%i, Statu		6a9ffb626e0f	keep	the word also stands in an MFC string, which proves nothing here; tests a screen point
+method:CMenuItem::Init	method	CMenuItem::Init	include/Gruntz/MenuItem.h	3	ours			31c4c1c1bc41	keep	describes what the body does; no original name survives
+method:CMenuItem::IsSelectable	method	CMenuItem::IsSelectable	include/Gruntz/MenuItem.h	14	ours			31c4c1c1bc41	keep	describes what the body does; no original name survives
+method:CMenuItem::OnPageActivated	method	CMenuItem::OnPageActivated	include/Gruntz/MenuItem.h	1	ours			31c4c1c1bc41	keep	describes what the body does; no original name survives
+method:CMenuItem::PostCommands	method	CMenuItem::PostCommands	include/Gruntz/MenuItem.h	1	ours			31c4c1c1bc41	keep	describes what the body does; no original name survives
+method:CMenuItem::Reset	method	CMenuItem::Reset	include/Gruntz/MenuItem.h	2	ours			31c4c1c1bc41	keep	describes what the body does; no original name survives
+method:CMenuItem::Select	method	CMenuItem::Select	include/Gruntz/MenuItem.h	1	ours			31c4c1c1bc41	keep	describes what the body does; no original name survives
+method:CMenuItem::SetCommandParam	method	CMenuItem::SetCommandParam	include/Gruntz/MenuItem.h	2	ours			31c4c1c1bc41	keep	describes what the body does; no original name survives
+method:CMenuItem::SetSecondaryCommandId	method	CMenuItem::SetSecondaryCommandId	include/Gruntz/MenuItem.h	2	ours			31c4c1c1bc41	keep	describes what the body does; no original name survives
+method:CMenuItem::SetState	method	CMenuItem::SetState	include/Gruntz/MenuItem.h	44	ours			31c4c1c1bc41	keep	describes what the body does; no original name survives
+method:CMenuItem::Update	method	CMenuItem::Update	include/Gruntz/MenuItem.h	1	ours			31c4c1c1bc41	keep	describes what the body does; no original name survives
+method:CMenuItem::UsesStateAnimations	method	CMenuItem::UsesStateAnimations	include/Gruntz/MenuItem.h	1	ours			31c4c1c1bc41	keep	describes what the body does; no original name survives
+typedef:MenuItemFlags	typedef	MenuItemFlags	include/Gruntz/MenuItem.h	1	ours			f9920d920837	keep	last parameter of Init
+file:MenuItemState.h	file	MenuItemState.h	include/Gruntz/MenuItemState.h	4	ours			fd3cbeb0d8d3	keep	the state enum of CMenuItem
+enum:MenuItemState	enum	MenuItemState	include/Gruntz/MenuItemState.h	3	ours			d6933c4c5f73	keep	frame number in the item's image set; CAnimatedMenuItem loads %s_NORMAL, %s_SELECTED and %s_DISABLED
+enumerator:MenuItemState::MENUSTATE_DISABLED	enumerator	MenuItemState::MENUSTATE_DISABLED	include/Gruntz/MenuItemState.h	44	ours			0d9cab171cb0	rename:MENU_ITEM_DISABLED	string %s_DISABLED; proposed with MENU_ITEM_NORMAL
+enumerator:MenuItemState::MENUSTATE_NORMAL	enumerator	MenuItemState::MENUSTATE_NORMAL	include/Gruntz/MenuItemState.h	5	ours			0d9cab171cb0	rename:MENU_ITEM_NORMAL	the state of an item, not of CMenuState; string %s_NORMAL; MainMenuBuilder.cpp uses the family, so proposed
+enumerator:MenuItemState::MENUSTATE_SELECTED	enumerator	MenuItemState::MENUSTATE_SELECTED	include/Gruntz/MenuItemState.h	8	ours			0d9cab171cb0	rename:MENU_ITEM_SELECTED	string %s_SELECTED; proposed with MENU_ITEM_NORMAL
+file:MenuPage.h	file	MenuPage.h	include/Gruntz/MenuPage.h	4	ours			f45d5683233b	keep	holds CMenuPage
+class:CMenuPage	class	CMenuPage	include/Gruntz/MenuPage.h	62	ours			9f97f49abba9	keep	one page of a menu: title image, items, parent page; library class without RTTI; Claw and Get Medieval do not hold it (their menus are CButtonTree/CButtonMgr, other code)
+enumerator:MENU_PAGE_DISABLE_WRAP	enumerator	MENU_PAGE_DISABLE_WRAP	include/Gruntz/MenuPage.h	1	ours			dde6e9882b7f	keep	CanWrap: no whatever the tree says
+enumerator:MENU_PAGE_FLAGS_NONE	enumerator	MENU_PAGE_FLAGS_NONE	include/Gruntz/MenuPage.h	15	ours			dde6e9882b7f	keep	no flag
+enumerator:MENU_PAGE_FORCE_WRAP	enumerator	MENU_PAGE_FORCE_WRAP	include/Gruntz/MenuPage.h	1	ours			dde6e9882b7f	keep	CanWrap: yes whatever the tree says
+enumerator:MENU_PAGE_HIDE_FOCUS_CURSORS	enumerator	MENU_PAGE_HIDE_FOCUS_CURSORS	include/Gruntz/MenuPage.h	2	ours			dde6e9882b7f	keep	both draw loops skip DrawFocusCursors with it
+enumerator:MENU_PAGE_MULTI_COLUMN	enumerator	MENU_PAGE_MULTI_COLUMN	include/Gruntz/MenuPage.h	3	ours			dde6e9882b7f	keep	Draw goes to DrawMultiColumn, left and right move between columns
+field:CMenuPage::m_bounds	field	CMenuPage::m_bounds	include/Gruntz/MenuPage.h	10	ours			c68da3374a5a	keep	fits every reader and writer in the three library files
+field:CMenuPage::m_columnOffsetX	field	CMenuPage::m_columnOffsetX	include/Gruntz/MenuPage.h	1	ours			c68da3374a5a	keep	fits every reader and writer in the three library files
+field:CMenuPage::m_columnWidth	field	CMenuPage::m_columnWidth	include/Gruntz/MenuPage.h	2	ours			c68da3374a5a	keep	fits every reader and writer in the three library files
+field:CMenuPage::m_contentOffsetX	field	CMenuPage::m_contentOffsetX	include/Gruntz/MenuPage.h	3	ours			c68da3374a5a	keep	fits every reader and writer in the three library files
+field:CMenuPage::m_contentOffsetY	field	CMenuPage::m_contentOffsetY	include/Gruntz/MenuPage.h	3	ours			c68da3374a5a	keep	fits every reader and writer in the three library files
+field:CMenuPage::m_flags	field	CMenuPage::m_flags	include/Gruntz/MenuPage.h	9	ours			c68da3374a5a	keep	fits every reader and writer in the three library files
+field:CMenuPage::m_focusedItem	field	CMenuPage::m_focusedItem	include/Gruntz/MenuPage.h	35	ours			c68da3374a5a	keep	fits every reader and writer in the three library files
+field:CMenuPage::m_headerFrames	field	CMenuPage::m_headerFrames	include/Gruntz/MenuPage.h	9	ours			c68da3374a5a	keep	fits every reader and writer in the three library files
+field:CMenuPage::m_headerGap	field	CMenuPage::m_headerGap	include/Gruntz/MenuPage.h	3	ours			c68da3374a5a	keep	fits every reader and writer in the three library files
+field:CMenuPage::m_initialFocusItemName	field	CMenuPage::m_initialFocusItemName	include/Gruntz/MenuPage.h	2	ours			c68da3374a5a	keep	item FocusInitialItem tries first
+field:CMenuPage::m_items	field	CMenuPage::m_items	include/Gruntz/MenuPage.h	13	ours			c68da3374a5a	keep	fits every reader and writer in the three library files
+field:CMenuPage::m_menuTree	field	CMenuPage::m_menuTree	include/Gruntz/MenuPage.h	8	ours			c68da3374a5a	keep	fits every reader and writer in the three library files
+field:CMenuPage::m_pageKey	field	CMenuPage::m_pageKey	include/Gruntz/MenuPage.h	2	ours			c68da3374a5a	keep	compared by CMenuTree::FindPage
+field:CMenuPage::m_parentPageKey	field	CMenuPage::m_parentPageKey	include/Gruntz/MenuPage.h	3	ours			c68da3374a5a	keep	page ReturnToParentPage opens
+field:CMenuPage::m_rowSpacing	field	CMenuPage::m_rowSpacing	include/Gruntz/MenuPage.h	3	ours			c68da3374a5a	keep	fits every reader and writer in the three library files
+field:CMenuPage::m_rowsPerColumn	field	CMenuPage::m_rowsPerColumn	include/Gruntz/MenuPage.h	3	ours			c68da3374a5a	keep	fits every reader and writer in the three library files
+field:CMenuPage::m_world	field	CMenuPage::m_world	include/Gruntz/MenuPage.h	5	ours			c68da3374a5a	keep	fits every reader and writer in the three library files
+method:CMenuPage::ActivateFocusedItem	method	CMenuPage::ActivateFocusedItem	include/Gruntz/MenuPage.h	2	ours			5ba1a3ceb6e1	keep	describes what the body does; no original name survives
+method:CMenuPage::AddAnimatedItem	method	CMenuPage::AddAnimatedItem	include/Gruntz/MenuPage.h	0	ours			5ba1a3ceb6e1	keep	describes what the body does; no original name survives
+method:CMenuPage::AddItem	method	CMenuPage::AddItem	include/Gruntz/MenuPage.h	75	ours			5ba1a3ceb6e1	keep	describes what the body does; no original name survives
+method:CMenuPage::AppendItem	method	CMenuPage::AppendItem	include/Gruntz/MenuPage.h	4	ours			5ba1a3ceb6e1	keep	describes what the body does; no original name survives
+method:CMenuPage::CanWrap	method	CMenuPage::CanWrap	include/Gruntz/MenuPage.h	2	ours			5ba1a3ceb6e1	keep	describes what the body does; no original name survives
+method:CMenuPage::ClearItems	method	CMenuPage::ClearItems	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	keep	describes what the body does; no original name survives
+method:CMenuPage::ClickAt	method	CMenuPage::ClickAt	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	keep	describes what the body does; no original name survives
+method:CMenuPage::Configure	method	CMenuPage::Configure	include/Gruntz/MenuPage.h	14	ours			5ba1a3ceb6e1	keep	describes what the body does; no original name survives
+method:CMenuPage::Draw	method	CMenuPage::Draw	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	keep	describes what the body does; no original name survives
+method:CMenuPage::DrawMultiColumn	method	CMenuPage::DrawMultiColumn	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	keep	describes what the body does; no original name survives
+method:CMenuPage::FindItemByName	method	CMenuPage::FindItemByName	include/Gruntz/MenuPage.h	4	ours			5ba1a3ceb6e1	keep	describes what the body does; no original name survives
+method:CMenuPage::FocusInitialItem	method	CMenuPage::FocusInitialItem	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	keep	describes what the body does; no original name survives
+method:CMenuPage::FocusItemAt	method	CMenuPage::FocusItemAt	include/Gruntz/MenuPage.h	2	ours			5ba1a3ceb6e1	keep	describes what the body does; no original name survives
+method:CMenuPage::GetPageKey	method	CMenuPage::GetPageKey	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	keep	describes what the body does; no original name survives
+method:CMenuPage::HitTest	method	CMenuPage::HitTest	include/Gruntz/MenuPage.h	2	string	word in: Input=%i, Activate=%i, Deact=%i, Update=%i, HitTest=%i, Draw=%i, Fixed=%i, Statu		e4c6aa7101d0	keep	the word also stands in an MFC string, which proves nothing here; tests a screen point
+method:CMenuPage::InitializeMembers	method	CMenuPage::InitializeMembers	include/Gruntz/MenuPage.h	2	ours			5ba1a3ceb6e1	pending	
+method:CMenuPage::MoveFocusDown	method	CMenuPage::MoveFocusDown	include/Gruntz/MenuPage.h	2	ours			5ba1a3ceb6e1	rename:CMenuPage::MoveFocusDownFollowingLinks	done; goes to the item named by m_downItemName first
+method:CMenuPage::MoveFocusDownFollowingLinks	method	CMenuPage::MoveFocusDownFollowingLinks	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	pending	
+method:CMenuPage::MoveFocusLeft	method	CMenuPage::MoveFocusLeft	include/Gruntz/MenuPage.h	2	ours			5ba1a3ceb6e1	rename:CMenuPage::MoveFocusLeftFollowingLinks	done; goes to the item named by m_leftItemName first
+method:CMenuPage::MoveFocusLeftFollowingLinks	method	CMenuPage::MoveFocusLeftFollowingLinks	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	pending	
+method:CMenuPage::MoveFocusRight	method	CMenuPage::MoveFocusRight	include/Gruntz/MenuPage.h	2	ours			5ba1a3ceb6e1	rename:CMenuPage::MoveFocusRightFollowingLinks	done; goes to the item named by m_rightItemName first
+method:CMenuPage::MoveFocusRightFollowingLinks	method	CMenuPage::MoveFocusRightFollowingLinks	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	pending	
+method:CMenuPage::MoveFocusUp	method	CMenuPage::MoveFocusUp	include/Gruntz/MenuPage.h	2	ours			5ba1a3ceb6e1	rename:CMenuPage::MoveFocusUpFollowingLinks	done; goes to the item named by m_upItemName first; the name CMenuTree uses
+method:CMenuPage::MoveFocusUpFollowingLinks	method	CMenuPage::MoveFocusUpFollowingLinks	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	pending	
+method:CMenuPage::NextItem	method	CMenuPage::NextItem	include/Gruntz/MenuPage.h	14	ours			5ba1a3ceb6e1	keep	describes what the body does; no original name survives
+method:CMenuPage::PrepareForActivation	method	CMenuPage::PrepareForActivation	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	keep	describes what the body does; no original name survives
+method:CMenuPage::PrevItem	method	CMenuPage::PrevItem	include/Gruntz/MenuPage.h	5	ours			5ba1a3ceb6e1	keep	describes what the body does; no original name survives
+method:CMenuPage::Reset	method	CMenuPage::Reset	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	keep	describes what the body does; no original name survives
+method:CMenuPage::ResolveHeaderFrames	method	CMenuPage::ResolveHeaderFrames	include/Gruntz/MenuPage.h	0	ours			5ba1a3ceb6e1	keep	describes what the body does; no original name survives
+method:CMenuPage::ReturnToParentPage	method	CMenuPage::ReturnToParentPage	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	keep	describes what the body does; no original name survives
+method:CMenuPage::SetFocusedItem	method	CMenuPage::SetFocusedItem	include/Gruntz/MenuPage.h	12	ours			5ba1a3ceb6e1	keep	describes what the body does; no original name survives
+method:CMenuPage::UpdateItems	method	CMenuPage::UpdateItems	include/Gruntz/MenuPage.h	1	ours			5ba1a3ceb6e1	keep	describes what the body does; no original name survives
+typedef:MenuPageFlags	typedef	MenuPageFlags	include/Gruntz/MenuPage.h	1	ours			f92f52c3e33c	keep	last parameter of CMenuPage::Configure
 file:MenuSparkle.h	file	MenuSparkle.h	include/Gruntz/MenuSparkle.h	2	ours			b8e578cf0039	pending	
 class:CMenuSparkle	class	CMenuSparkle	include/Gruntz/MenuSparkle.h	9	rtti	RTTI class CMenuSparkle		b414f7d0a3a9	auto:rtti	
 method:CMenuSparkle::AdvanceAnim	method	CMenuSparkle::AdvanceAnim	include/Gruntz/MenuSparkle.h	1	ours			619979c4065f	pending	
@@ -5894,62 +5892,64 @@ method:CMenuSparkle::SerializeDispatch	method	CMenuSparkle::SerializeDispatch	in
 file:MenuSparkleSerial.h	file	MenuSparkleSerial.h	include/Gruntz/MenuSparkleSerial.h	1	ours			315f12ae76a3	pending	
 global:g_menuSparkleHi	global	g_menuSparkleHi	include/Gruntz/MenuSparkleSerial.h	6	ours			102ccac33f97	pending	
 global:g_menuSparkleLo	global	g_menuSparkleLo	include/Gruntz/MenuSparkleSerial.h	6	ours			102ccac33f97	pending	
-file:MenuState.h	file	MenuState.h	include/Gruntz/MenuState.h	1	ours			b96da44cfae5	pending	
-file:MenuStateInline.h	file	MenuStateInline.h	include/Gruntz/MenuStateInline.h	1	ours			4e3b6a6a7768	pending	
-file:MenuTree.h	file	MenuTree.h	include/Gruntz/MenuTree.h	12	ours			dff11d82171c	pending	
-class:CMenuTree	class	CMenuTree	include/Gruntz/MenuTree.h	40	ours			df0aee24ae80	pending	
-field:CMenuTree::m_activationSoundKey	field	CMenuTree::m_activationSoundKey	include/Gruntz/MenuTree.h	5	ours			13b8b5f3dea3	pending	
-field:CMenuTree::m_activePage	field	CMenuTree::m_activePage	include/Gruntz/MenuTree.h	30	ours			13b8b5f3dea3	pending	
-field:CMenuTree::m_bounds	field	CMenuTree::m_bounds	include/Gruntz/MenuTree.h	3	ours			13b8b5f3dea3	pending	
-field:CMenuTree::m_focusSoundKey	field	CMenuTree::m_focusSoundKey	include/Gruntz/MenuTree.h	5	ours			13b8b5f3dea3	pending	
-field:CMenuTree::m_headerGap	field	CMenuTree::m_headerGap	include/Gruntz/MenuTree.h	2	ours			13b8b5f3dea3	pending	
-field:CMenuTree::m_leftCursorFrame	field	CMenuTree::m_leftCursorFrame	include/Gruntz/MenuTree.h	7	ours			13b8b5f3dea3	pending	
-field:CMenuTree::m_leftCursorFrameIndex	field	CMenuTree::m_leftCursorFrameIndex	include/Gruntz/MenuTree.h	3	ours			13b8b5f3dea3	pending	
-field:CMenuTree::m_leftCursorFramePeriodMs	field	CMenuTree::m_leftCursorFramePeriodMs	include/Gruntz/MenuTree.h	2	ours			13b8b5f3dea3	pending	
-field:CMenuTree::m_leftCursorFrameTimerMs	field	CMenuTree::m_leftCursorFrameTimerMs	include/Gruntz/MenuTree.h	4	ours			13b8b5f3dea3	pending	
-field:CMenuTree::m_leftCursorFrames	field	CMenuTree::m_leftCursorFrames	include/Gruntz/MenuTree.h	4	ours			13b8b5f3dea3	pending	
-field:CMenuTree::m_leftCursorOffsetX	field	CMenuTree::m_leftCursorOffsetX	include/Gruntz/MenuTree.h	2	ours			13b8b5f3dea3	pending	
-field:CMenuTree::m_pages	field	CMenuTree::m_pages	include/Gruntz/MenuTree.h	6	ours			13b8b5f3dea3	pending	
-field:CMenuTree::m_rightCursorFrame	field	CMenuTree::m_rightCursorFrame	include/Gruntz/MenuTree.h	7	ours			13b8b5f3dea3	pending	
-field:CMenuTree::m_rightCursorFrameIndex	field	CMenuTree::m_rightCursorFrameIndex	include/Gruntz/MenuTree.h	3	ours			13b8b5f3dea3	pending	
-field:CMenuTree::m_rightCursorFramePeriodMs	field	CMenuTree::m_rightCursorFramePeriodMs	include/Gruntz/MenuTree.h	2	ours			13b8b5f3dea3	pending	
-field:CMenuTree::m_rightCursorFrameTimerMs	field	CMenuTree::m_rightCursorFrameTimerMs	include/Gruntz/MenuTree.h	4	ours			13b8b5f3dea3	pending	
-field:CMenuTree::m_rightCursorFrames	field	CMenuTree::m_rightCursorFrames	include/Gruntz/MenuTree.h	4	ours			13b8b5f3dea3	pending	
-field:CMenuTree::m_rightCursorOffsetX	field	CMenuTree::m_rightCursorOffsetX	include/Gruntz/MenuTree.h	2	ours			13b8b5f3dea3	pending	
-field:CMenuTree::m_rowSpacing	field	CMenuTree::m_rowSpacing	include/Gruntz/MenuTree.h	2	ours			13b8b5f3dea3	pending	
-field:CMenuTree::m_windowHandle	field	CMenuTree::m_windowHandle	include/Gruntz/MenuTree.h	4	ours			13b8b5f3dea3	pending	
-field:CMenuTree::m_world	field	CMenuTree::m_world	include/Gruntz/MenuTree.h	12	ours			13b8b5f3dea3	pending	
-field:CMenuTree::m_wrapFlags	field	CMenuTree::m_wrapFlags	include/Gruntz/MenuTree.h	2	ours			13b8b5f3dea3	pending	
-macro:INITIALIZE_MENU_TREE_MEMBERS	macro	INITIALIZE_MENU_TREE_MEMBERS	include/Gruntz/MenuTree.h	2	ours			0969f10021aa	pending	
-method:CMenuTree::ActivateFocusedItem	method	CMenuTree::ActivateFocusedItem	include/Gruntz/MenuTree.h	2	ours			da554420cd23	pending	
-method:CMenuTree::AddPage	method	CMenuTree::AddPage	include/Gruntz/MenuTree.h	14	ours			da554420cd23	pending	
-method:CMenuTree::ClearPages	method	CMenuTree::ClearPages	include/Gruntz/MenuTree.h	1	ours			da554420cd23	pending	
-method:CMenuTree::ClickAt	method	CMenuTree::ClickAt	include/Gruntz/MenuTree.h	2	ours			da554420cd23	pending	
-method:CMenuTree::Configure	method	CMenuTree::Configure	include/Gruntz/MenuTree.h	1	ours			da554420cd23	pending	
-method:CMenuTree::ConfigureLeftCursorAnimation	method	CMenuTree::ConfigureLeftCursorAnimation	include/Gruntz/MenuTree.h	1	ours			da554420cd23	pending	
-method:CMenuTree::ConfigureRightCursorAnimation	method	CMenuTree::ConfigureRightCursorAnimation	include/Gruntz/MenuTree.h	1	ours			da554420cd23	pending	
-method:CMenuTree::DrawActivePage	method	CMenuTree::DrawActivePage	include/Gruntz/MenuTree.h	1	ours			da554420cd23	pending	
-method:CMenuTree::DrawFocusCursors	method	CMenuTree::DrawFocusCursors	include/Gruntz/MenuTree.h	2	ours			da554420cd23	pending	
-method:CMenuTree::FindPage	method	CMenuTree::FindPage	include/Gruntz/MenuTree.h	1	ours			da554420cd23	pending	
-method:CMenuTree::FocusItemAt	method	CMenuTree::FocusItemAt	include/Gruntz/MenuTree.h	0	ours			da554420cd23	pending	
-method:CMenuTree::InitializeMembers	method	CMenuTree::InitializeMembers	include/Gruntz/MenuTree.h	1	ours			da554420cd23	pending	
-method:CMenuTree::MoveFocusDown	method	CMenuTree::MoveFocusDown	include/Gruntz/MenuTree.h	1	ours			da554420cd23	pending	
-method:CMenuTree::MoveFocusDownFollowingLinks	method	CMenuTree::MoveFocusDownFollowingLinks	include/Gruntz/MenuTree.h	1	ours			da554420cd23	pending	
-method:CMenuTree::MoveFocusLeft	method	CMenuTree::MoveFocusLeft	include/Gruntz/MenuTree.h	1	ours			da554420cd23	pending	
-method:CMenuTree::MoveFocusLeftFollowingLinks	method	CMenuTree::MoveFocusLeftFollowingLinks	include/Gruntz/MenuTree.h	1	ours			da554420cd23	pending	
-method:CMenuTree::MoveFocusRight	method	CMenuTree::MoveFocusRight	include/Gruntz/MenuTree.h	1	ours			da554420cd23	pending	
-method:CMenuTree::MoveFocusRightFollowingLinks	method	CMenuTree::MoveFocusRightFollowingLinks	include/Gruntz/MenuTree.h	1	ours			da554420cd23	pending	
-method:CMenuTree::MoveFocusUp	method	CMenuTree::MoveFocusUp	include/Gruntz/MenuTree.h	1	ours			da554420cd23	pending	
-method:CMenuTree::MoveFocusUpFollowingLinks	method	CMenuTree::MoveFocusUpFollowingLinks	include/Gruntz/MenuTree.h	1	ours			da554420cd23	pending	
-method:CMenuTree::PlayActivationSound	method	CMenuTree::PlayActivationSound	include/Gruntz/MenuTree.h	2	ours			da554420cd23	pending	
-method:CMenuTree::PlayFocusSound	method	CMenuTree::PlayFocusSound	include/Gruntz/MenuTree.h	1	ours			da554420cd23	pending	
-method:CMenuTree::PresentFrame	method	CMenuTree::PresentFrame	include/Gruntz/MenuTree.h	1	ours			da554420cd23	pending	
-method:CMenuTree::Reset	method	CMenuTree::Reset	include/Gruntz/MenuTree.h	1	ours			da554420cd23	pending	
-method:CMenuTree::ReturnToPreviousPage	method	CMenuTree::ReturnToPreviousPage	include/Gruntz/MenuTree.h	2	ours			da554420cd23	pending	
-method:CMenuTree::SetActivePage	method	CMenuTree::SetActivePage	include/Gruntz/MenuTree.h	2	ours			da554420cd23	pending	
-method:CMenuTree::SetActivePageByKey	method	CMenuTree::SetActivePageByKey	include/Gruntz/MenuTree.h	2	ours			da554420cd23	pending	
-method:CMenuTree::Update	method	CMenuTree::Update	include/Gruntz/MenuTree.h	1	ours			da554420cd23	pending	
-method:CMenuTree::UpdateCursorAnimations	method	CMenuTree::UpdateCursorAnimations	include/Gruntz/MenuTree.h	1	ours			da554420cd23	pending	
+file:MenuState.h	file	MenuState.h	include/Gruntz/MenuState.h	1	ours			b96da44cfae5	keep	the place for CMenuState, which still stands in GameMode.h; see proposals
+file:MenuTree.h	file	MenuTree.h	include/Gruntz/MenuTree.h	12	ours			dff11d82171c	keep	holds CMenuTree
+class:CMenuTree	class	CMenuTree	include/Gruntz/MenuTree.h	36	ours			df0aee24ae80	keep	pages linked by their parent and target keys; library class without RTTI; Claw and Get Medieval do not hold it (their menus are CButtonTree/CButtonMgr, other code)
+enumerator:MENU_TREE_WRAP	enumerator	MENU_TREE_WRAP	include/Gruntz/MenuTree.h	2	ours			d1db94f60f7b	pending	
+field:CMenuTree::m_activationSoundKey	field	CMenuTree::m_activationSoundKey	include/Gruntz/MenuTree.h	4	ours			13b8b5f3dea3	keep	fits every reader and writer in the three library files
+field:CMenuTree::m_activePage	field	CMenuTree::m_activePage	include/Gruntz/MenuTree.h	34	ours			13b8b5f3dea3	keep	fits every reader and writer in the three library files
+field:CMenuTree::m_bounds	field	CMenuTree::m_bounds	include/Gruntz/MenuTree.h	3	ours			13b8b5f3dea3	keep	fits every reader and writer in the three library files
+field:CMenuTree::m_flags	field	CMenuTree::m_flags	include/Gruntz/MenuTree.h	2	ours			13b8b5f3dea3	pending	
+field:CMenuTree::m_focusSoundKey	field	CMenuTree::m_focusSoundKey	include/Gruntz/MenuTree.h	4	ours			13b8b5f3dea3	keep	fits every reader and writer in the three library files
+field:CMenuTree::m_headerGap	field	CMenuTree::m_headerGap	include/Gruntz/MenuTree.h	2	ours			13b8b5f3dea3	keep	fits every reader and writer in the three library files
+field:CMenuTree::m_leftCursorFrame	field	CMenuTree::m_leftCursorFrame	include/Gruntz/MenuTree.h	7	ours			13b8b5f3dea3	keep	fits every reader and writer in the three library files
+field:CMenuTree::m_leftCursorFrameIndex	field	CMenuTree::m_leftCursorFrameIndex	include/Gruntz/MenuTree.h	4	ours			13b8b5f3dea3	keep	fits every reader and writer in the three library files
+field:CMenuTree::m_leftCursorFramePeriodMs	field	CMenuTree::m_leftCursorFramePeriodMs	include/Gruntz/MenuTree.h	2	ours			13b8b5f3dea3	keep	fits every reader and writer in the three library files
+field:CMenuTree::m_leftCursorFrameTimerMs	field	CMenuTree::m_leftCursorFrameTimerMs	include/Gruntz/MenuTree.h	4	ours			13b8b5f3dea3	keep	fits every reader and writer in the three library files
+field:CMenuTree::m_leftCursorFrames	field	CMenuTree::m_leftCursorFrames	include/Gruntz/MenuTree.h	9	ours			13b8b5f3dea3	keep	fits every reader and writer in the three library files
+field:CMenuTree::m_leftCursorOffsetX	field	CMenuTree::m_leftCursorOffsetX	include/Gruntz/MenuTree.h	2	ours			13b8b5f3dea3	keep	fits every reader and writer in the three library files
+field:CMenuTree::m_pages	field	CMenuTree::m_pages	include/Gruntz/MenuTree.h	6	ours			13b8b5f3dea3	keep	fits every reader and writer in the three library files
+field:CMenuTree::m_rightCursorFrame	field	CMenuTree::m_rightCursorFrame	include/Gruntz/MenuTree.h	7	ours			13b8b5f3dea3	keep	fits every reader and writer in the three library files
+field:CMenuTree::m_rightCursorFrameIndex	field	CMenuTree::m_rightCursorFrameIndex	include/Gruntz/MenuTree.h	4	ours			13b8b5f3dea3	keep	fits every reader and writer in the three library files
+field:CMenuTree::m_rightCursorFramePeriodMs	field	CMenuTree::m_rightCursorFramePeriodMs	include/Gruntz/MenuTree.h	2	ours			13b8b5f3dea3	keep	fits every reader and writer in the three library files
+field:CMenuTree::m_rightCursorFrameTimerMs	field	CMenuTree::m_rightCursorFrameTimerMs	include/Gruntz/MenuTree.h	4	ours			13b8b5f3dea3	keep	fits every reader and writer in the three library files
+field:CMenuTree::m_rightCursorFrames	field	CMenuTree::m_rightCursorFrames	include/Gruntz/MenuTree.h	9	ours			13b8b5f3dea3	keep	fits every reader and writer in the three library files
+field:CMenuTree::m_rightCursorOffsetX	field	CMenuTree::m_rightCursorOffsetX	include/Gruntz/MenuTree.h	2	ours			13b8b5f3dea3	keep	fits every reader and writer in the three library files
+field:CMenuTree::m_rowSpacing	field	CMenuTree::m_rowSpacing	include/Gruntz/MenuTree.h	2	ours			13b8b5f3dea3	keep	fits every reader and writer in the three library files
+field:CMenuTree::m_windowHandle	field	CMenuTree::m_windowHandle	include/Gruntz/MenuTree.h	3	ours			13b8b5f3dea3	keep	fits every reader and writer in the three library files
+field:CMenuTree::m_world	field	CMenuTree::m_world	include/Gruntz/MenuTree.h	11	ours			13b8b5f3dea3	keep	fits every reader and writer in the three library files
+method:CMenuTree::ActivateFocusedItem	method	CMenuTree::ActivateFocusedItem	include/Gruntz/MenuTree.h	2	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::AddPage	method	CMenuTree::AddPage	include/Gruntz/MenuTree.h	14	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::ClearPages	method	CMenuTree::ClearPages	include/Gruntz/MenuTree.h	1	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::ClickAt	method	CMenuTree::ClickAt	include/Gruntz/MenuTree.h	2	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::Configure	method	CMenuTree::Configure	include/Gruntz/MenuTree.h	1	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::ConfigureCursorAnimations	method	CMenuTree::ConfigureCursorAnimations	include/Gruntz/MenuTree.h	1	ours			da554420cd23	pending	
+method:CMenuTree::ConfigureLeftCursorAnimation	method	CMenuTree::ConfigureLeftCursorAnimation	include/Gruntz/MenuTree.h	1	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::ConfigureRightCursorAnimation	method	CMenuTree::ConfigureRightCursorAnimation	include/Gruntz/MenuTree.h	1	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::DrawActivePage	method	CMenuTree::DrawActivePage	include/Gruntz/MenuTree.h	1	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::DrawFocusCursors	method	CMenuTree::DrawFocusCursors	include/Gruntz/MenuTree.h	2	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::FindPage	method	CMenuTree::FindPage	include/Gruntz/MenuTree.h	1	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::FocusItemAt	method	CMenuTree::FocusItemAt	include/Gruntz/MenuTree.h	0	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::InitializeMembers	method	CMenuTree::InitializeMembers	include/Gruntz/MenuTree.h	2	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::MoveFocusDown	method	CMenuTree::MoveFocusDown	include/Gruntz/MenuTree.h	1	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::MoveFocusDownFollowingLinks	method	CMenuTree::MoveFocusDownFollowingLinks	include/Gruntz/MenuTree.h	1	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::MoveFocusLeft	method	CMenuTree::MoveFocusLeft	include/Gruntz/MenuTree.h	1	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::MoveFocusLeftFollowingLinks	method	CMenuTree::MoveFocusLeftFollowingLinks	include/Gruntz/MenuTree.h	1	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::MoveFocusRight	method	CMenuTree::MoveFocusRight	include/Gruntz/MenuTree.h	1	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::MoveFocusRightFollowingLinks	method	CMenuTree::MoveFocusRightFollowingLinks	include/Gruntz/MenuTree.h	1	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::MoveFocusUp	method	CMenuTree::MoveFocusUp	include/Gruntz/MenuTree.h	1	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::MoveFocusUpFollowingLinks	method	CMenuTree::MoveFocusUpFollowingLinks	include/Gruntz/MenuTree.h	1	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::PlayActivationSound	method	CMenuTree::PlayActivationSound	include/Gruntz/MenuTree.h	2	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::PlayFocusSound	method	CMenuTree::PlayFocusSound	include/Gruntz/MenuTree.h	1	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::PresentFrame	method	CMenuTree::PresentFrame	include/Gruntz/MenuTree.h	1	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::Reset	method	CMenuTree::Reset	include/Gruntz/MenuTree.h	1	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::ReturnToParentPage	method	CMenuTree::ReturnToParentPage	include/Gruntz/MenuTree.h	2	ours			da554420cd23	pending	
+method:CMenuTree::SetActivePage	method	CMenuTree::SetActivePage	include/Gruntz/MenuTree.h	2	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::SetActivePageByKey	method	CMenuTree::SetActivePageByKey	include/Gruntz/MenuTree.h	2	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::SetSoundKeys	method	CMenuTree::SetSoundKeys	include/Gruntz/MenuTree.h	1	ours			da554420cd23	pending	
+method:CMenuTree::Update	method	CMenuTree::Update	include/Gruntz/MenuTree.h	1	ours			da554420cd23	keep	describes what the body does; no original name survives
+method:CMenuTree::UpdateCursorAnimations	method	CMenuTree::UpdateCursorAnimations	include/Gruntz/MenuTree.h	1	ours			da554420cd23	keep	describes what the body does; no original name survives
+typedef:MenuTreeFlags	typedef	MenuTreeFlags	include/Gruntz/MenuTree.h	1	ours			f5982ed8f1a4	pending	
 file:MenuVersion.h	file	MenuVersion.h	include/Gruntz/MenuVersion.h	2	ours			dfc45147d970	pending	
 global:g_versionMajor	global	g_versionMajor	include/Gruntz/MenuVersion.h	3	ours			c4981ff667fb	pending	
 global:g_versionMid	global	g_versionMid	include/Gruntz/MenuVersion.h	3	ours			c4981ff667fb	pending	
@@ -7317,6 +7317,7 @@ function:LevelPreviewDlgProc	function	LevelPreviewDlgProc	include/Gruntz/SaveGam
 function:OkCancelDialogProc	function	OkCancelDialogProc	include/Gruntz/SaveGame.h	1	ours			f628e7285d25	pending	
 function:SaveGameDialogProc	function	SaveGameDialogProc	include/Gruntz/SaveGame.h	1	ours			f628e7285d25	pending	
 function:SetSaveSlotDialogName	function	SetSaveSlotDialogName	include/Gruntz/SaveGame.h	2	ours			f628e7285d25	pending	
+function:TempFileExists	function	TempFileExists	include/Gruntz/SaveGame.h	4	ours			f628e7285d25	keep	duplicate declaration removed here; SaveGame.h declares it
 global:g_previewImage	global	g_previewImage	include/Gruntz/SaveGame.h	7	ours			647aa00dbcad	pending	
 global:g_previewMgr	global	g_previewMgr	include/Gruntz/SaveGame.h	8	ours			647aa00dbcad	pending	
 global:g_saveDlgSink	global	g_saveDlgSink	include/Gruntz/SaveGame.h	2	ours			647aa00dbcad	pending	
@@ -7346,20 +7347,20 @@ method:CSaveGame::TempFileExistsAt	method	CSaveGame::TempFileExistsAt	include/Gr
 method:CSaveGame::Verify	method	CSaveGame::Verify	include/Gruntz/SaveGame.h	2	ours			515325137267	pending	
 method:CSaveGame::VerifySlot	method	CSaveGame::VerifySlot	include/Gruntz/SaveGame.h	2	ours			515325137267	pending	
 struct:SaveGameProgress	struct	SaveGameProgress	include/Gruntz/SaveGame.h	1	ours			d0c1004a39d8	pending	
-struct:SaveSlot	struct	SaveSlot	include/Gruntz/SaveGame.h	46	ours			d0c1004a39d8	pending	
+struct:SaveSlot	struct	SaveSlot	include/Gruntz/SaveGame.h	45	ours			d0c1004a39d8	pending	
 file:SaveScreenshot.h	file	SaveScreenshot.h	include/Gruntz/SaveScreenshot.h	2	ours			0dc38f819c7a	pending	
 function:SaveScreenshot	function	SaveScreenshot	include/Gruntz/SaveScreenshot.h	3	ours			21264cfc3b9e	pending	
 file:SaveSlotCtrlId.h	file	SaveSlotCtrlId.h	include/Gruntz/SaveSlotCtrlId.h	3	ours			7ba48ea5b85e	pending	
-enumerator:CTRL_SAVEDLG_SLOT0	enumerator	CTRL_SAVEDLG_SLOT0	include/Gruntz/SaveSlotCtrlId.h	4	ours			78971fa7742e	pending	
-enumerator:CTRL_SAVEDLG_SLOT1	enumerator	CTRL_SAVEDLG_SLOT1	include/Gruntz/SaveSlotCtrlId.h	4	ours			78971fa7742e	pending	
-enumerator:CTRL_SAVEDLG_SLOT2	enumerator	CTRL_SAVEDLG_SLOT2	include/Gruntz/SaveSlotCtrlId.h	4	ours			78971fa7742e	pending	
-enumerator:CTRL_SAVEDLG_SLOT3	enumerator	CTRL_SAVEDLG_SLOT3	include/Gruntz/SaveSlotCtrlId.h	4	ours			78971fa7742e	pending	
-enumerator:CTRL_SAVEDLG_SLOT4	enumerator	CTRL_SAVEDLG_SLOT4	include/Gruntz/SaveSlotCtrlId.h	4	ours			78971fa7742e	pending	
-enumerator:CTRL_SAVEDLG_SLOT5	enumerator	CTRL_SAVEDLG_SLOT5	include/Gruntz/SaveSlotCtrlId.h	4	ours			78971fa7742e	pending	
-enumerator:CTRL_SAVEDLG_SLOT6	enumerator	CTRL_SAVEDLG_SLOT6	include/Gruntz/SaveSlotCtrlId.h	4	ours			78971fa7742e	pending	
-enumerator:CTRL_SAVEDLG_SLOT7	enumerator	CTRL_SAVEDLG_SLOT7	include/Gruntz/SaveSlotCtrlId.h	4	ours			78971fa7742e	pending	
-enumerator:CTRL_SAVEDLG_SLOT8	enumerator	CTRL_SAVEDLG_SLOT8	include/Gruntz/SaveSlotCtrlId.h	4	ours			78971fa7742e	pending	
-enumerator:CTRL_SAVEDLG_SLOT9	enumerator	CTRL_SAVEDLG_SLOT9	include/Gruntz/SaveSlotCtrlId.h	4	ours			78971fa7742e	pending	
+enumerator:CTRL_SAVEDLG_SLOT0	enumerator	CTRL_SAVEDLG_SLOT0	include/Gruntz/SaveSlotCtrlId.h	5	ours			78971fa7742e	pending	
+enumerator:CTRL_SAVEDLG_SLOT1	enumerator	CTRL_SAVEDLG_SLOT1	include/Gruntz/SaveSlotCtrlId.h	5	ours			78971fa7742e	pending	
+enumerator:CTRL_SAVEDLG_SLOT2	enumerator	CTRL_SAVEDLG_SLOT2	include/Gruntz/SaveSlotCtrlId.h	5	ours			78971fa7742e	pending	
+enumerator:CTRL_SAVEDLG_SLOT3	enumerator	CTRL_SAVEDLG_SLOT3	include/Gruntz/SaveSlotCtrlId.h	5	ours			78971fa7742e	pending	
+enumerator:CTRL_SAVEDLG_SLOT4	enumerator	CTRL_SAVEDLG_SLOT4	include/Gruntz/SaveSlotCtrlId.h	5	ours			78971fa7742e	pending	
+enumerator:CTRL_SAVEDLG_SLOT5	enumerator	CTRL_SAVEDLG_SLOT5	include/Gruntz/SaveSlotCtrlId.h	5	ours			78971fa7742e	pending	
+enumerator:CTRL_SAVEDLG_SLOT6	enumerator	CTRL_SAVEDLG_SLOT6	include/Gruntz/SaveSlotCtrlId.h	5	ours			78971fa7742e	pending	
+enumerator:CTRL_SAVEDLG_SLOT7	enumerator	CTRL_SAVEDLG_SLOT7	include/Gruntz/SaveSlotCtrlId.h	5	ours			78971fa7742e	pending	
+enumerator:CTRL_SAVEDLG_SLOT8	enumerator	CTRL_SAVEDLG_SLOT8	include/Gruntz/SaveSlotCtrlId.h	5	ours			78971fa7742e	pending	
+enumerator:CTRL_SAVEDLG_SLOT9	enumerator	CTRL_SAVEDLG_SLOT9	include/Gruntz/SaveSlotCtrlId.h	5	ours			78971fa7742e	pending	
 enumerator:CTRL_SAVESLOT_DELETE0	enumerator	CTRL_SAVESLOT_DELETE0	include/Gruntz/SaveSlotCtrlId.h	4	ours			78971fa7742e	pending	
 enumerator:CTRL_SAVESLOT_DELETE1	enumerator	CTRL_SAVESLOT_DELETE1	include/Gruntz/SaveSlotCtrlId.h	4	ours			78971fa7742e	pending	
 enumerator:CTRL_SAVESLOT_DELETE2	enumerator	CTRL_SAVESLOT_DELETE2	include/Gruntz/SaveSlotCtrlId.h	4	ours			78971fa7742e	pending	
@@ -7646,19 +7647,19 @@ field:SoundCue::m_replayDelayMs	field	SoundCue::m_replayDelayMs	include/Gruntz/S
 field:SoundCue::m_sound	field	SoundCue::m_sound	include/Gruntz/SoundCue.h	14	ours			6eaee9f765b1	pending	
 method:SoundCue::GetSound	method	SoundCue::GetSound	include/Gruntz/SoundCue.h	31	ours			103f6ee96148	pending	
 method:SoundCue::IsLoaded	method	SoundCue::IsLoaded	include/Gruntz/SoundCue.h	0	ours			103f6ee96148	pending	
-method:SoundCue::IsPlaying	method	SoundCue::IsPlaying	include/Gruntz/SoundCue.h	10	ours			103f6ee96148	pending	
+method:SoundCue::IsPlaying	method	SoundCue::IsPlaying	include/Gruntz/SoundCue.h	9	ours			103f6ee96148	pending	
 method:SoundCue::LoadFromFile	method	SoundCue::LoadFromFile	include/Gruntz/SoundCue.h	1	ours			103f6ee96148	pending	
 method:SoundCue::LoadFromSource	method	SoundCue::LoadFromSource	include/Gruntz/SoundCue.h	1	ours			103f6ee96148	pending	
 method:SoundCue::LoadFromWave	method	SoundCue::LoadFromWave	include/Gruntz/SoundCue.h	0	ours			103f6ee96148	pending	
 method:SoundCue::PlayIfElapsed	method	SoundCue::PlayIfElapsed	include/Gruntz/SoundCue.h	91	ours			103f6ee96148	pending	
 method:SoundCue::PlaySpatialized	method	SoundCue::PlaySpatialized	include/Gruntz/SoundCue.h	2	ours			103f6ee96148	pending	
 method:SoundCue::Unload	method	SoundCue::Unload	include/Gruntz/SoundCue.h	1	ours			103f6ee96148	pending	
-struct:SoundCue	struct	SoundCue	include/Gruntz/SoundCue.h	190	ours			674ec8a8fcbe	pending	
+struct:SoundCue	struct	SoundCue	include/Gruntz/SoundCue.h	188	ours			674ec8a8fcbe	pending	
 file:SoundCueInline.h	file	SoundCueInline.h	include/Gruntz/SoundCueInline.h	23	ours			cd136ba5db44	pending	
 function:PlayRegistryCueIfElapsed	function	PlayRegistryCueIfElapsed	include/Gruntz/SoundCueInline.h	26	ours			983552d5e994	pending	
 function:PlaySoundCueIfElapsed	function	PlaySoundCueIfElapsed	include/Gruntz/SoundCueInline.h	9	ours			983552d5e994	pending	
 file:SoundCueRegistry.h	file	SoundCueRegistry.h	include/Gruntz/SoundCueRegistry.h	39	ours			7932c3c239bd	pending	
-class:SoundCueRegistry	class	SoundCueRegistry	include/Gruntz/SoundCueRegistry.h	98	ours			f6826b945eef	pending	
+class:SoundCueRegistry	class	SoundCueRegistry	include/Gruntz/SoundCueRegistry.h	97	ours			f6826b945eef	pending	
 field:SoundCueRegistry::m_cues	field	SoundCueRegistry::m_cues	include/Gruntz/SoundCueRegistry.h	29	ours			bb5bef73ea1d	pending	
 field:SoundCueRegistry::m_defaultReplayDelayMs	field	SoundCueRegistry::m_defaultReplayDelayMs	include/Gruntz/SoundCueRegistry.h	4	ours			bb5bef73ea1d	pending	
 field:SoundCueRegistry::m_silentMode	field	SoundCueRegistry::m_silentMode	include/Gruntz/SoundCueRegistry.h	14	ours			bb5bef73ea1d	pending	
@@ -7843,7 +7844,7 @@ field:CState::m_gruntResources	field	CState::m_gruntResources	include/Gruntz/Sta
 field:CState::m_levelArea	field	CState::m_levelArea	include/Gruntz/State.h	14	ours			af2086da2056	pending	
 field:CState::m_levelIndex	field	CState::m_levelIndex	include/Gruntz/State.h	42	ours			af2086da2056	pending	
 field:CState::m_levelResources	field	CState::m_levelResources	include/Gruntz/State.h	17	ours			af2086da2056	pending	
-field:CState::m_mgr	field	CState::m_mgr	include/Gruntz/State.h	296	ours			af2086da2056	pending	
+field:CState::m_mgr	field	CState::m_mgr	include/Gruntz/State.h	295	ours			af2086da2056	pending	
 field:CState::m_ownedSurface0	field	CState::m_ownedSurface0	include/Gruntz/State.h	4	ours			af2086da2056	pending	
 field:CState::m_ownedSurface1	field	CState::m_ownedSurface1	include/Gruntz/State.h	4	ours			af2086da2056	pending	
 field:CState::m_previousStateId	field	CState::m_previousStateId	include/Gruntz/State.h	9	ours			af2086da2056	pending	
@@ -7852,13 +7853,13 @@ field:CState::m_reserved14c	field	CState::m_reserved14c	include/Gruntz/State.h	5
 field:CState::m_reserved38	field	CState::m_reserved38	include/Gruntz/State.h	5	ours		address-name	7f89dd212b2a	pending	
 field:CState::m_reserved44	field	CState::m_reserved44	include/Gruntz/State.h	5	ours		address-name	7f89dd212b2a	pending	
 field:CState::m_reserved48	field	CState::m_reserved48	include/Gruntz/State.h	5	ours		address-name	7f89dd212b2a	pending	
-field:CState::m_resourceArchive	field	CState::m_resourceArchive	include/Gruntz/State.h	31	ours			af2086da2056	pending	
+field:CState::m_resourceArchive	field	CState::m_resourceArchive	include/Gruntz/State.h	30	ours			af2086da2056	pending	
 field:CState::m_returningToMenu	field	CState::m_returningToMenu	include/Gruntz/State.h	10	ours			af2086da2056	pending	
-field:CState::m_stateResources	field	CState::m_stateResources	include/Gruntz/State.h	42	ours			af2086da2056	pending	
+field:CState::m_stateResources	field	CState::m_stateResources	include/Gruntz/State.h	44	ours			af2086da2056	pending	
 field:CState::m_statusBarDragOffsetX	field	CState::m_statusBarDragOffsetX	include/Gruntz/State.h	6	ours			af2086da2056	pending	
 field:CState::m_statusBarDragOffsetY	field	CState::m_statusBarDragOffsetY	include/Gruntz/State.h	7	ours			af2086da2056	pending	
 field:CState::m_versionString	field	CState::m_versionString	include/Gruntz/State.h	6	ours			af2086da2056	pending	
-field:CState::m_world	field	CState::m_world	include/Gruntz/State.h	531	ours			af2086da2056	pending	
+field:CState::m_world	field	CState::m_world	include/Gruntz/State.h	522	ours			af2086da2056	pending	
 method:CState::CompleteLevel	method	CState::CompleteLevel	include/Gruntz/State.h	1	ours			7062cb6e687d	pending	
 method:CState::DrawScreenTextImage	method	CState::DrawScreenTextImage	include/Gruntz/State.h	0	ours			7062cb6e687d	pending	
 method:CState::DrawStateText	method	CState::DrawStateText	include/Gruntz/State.h	0	ours			7062cb6e687d	pending	
@@ -7868,7 +7869,7 @@ method:CState::FadeLightToBlack	method	CState::FadeLightToBlack	include/Gruntz/S
 method:CState::FadeSineToBackBuffer	method	CState::FadeSineToBackBuffer	include/Gruntz/State.h	0	ours			7062cb6e687d	pending	
 method:CState::FadeSineToBlack	method	CState::FadeSineToBlack	include/Gruntz/State.h	0	ours			7062cb6e687d	pending	
 method:CState::FadeSineToBuffer	method	CState::FadeSineToBuffer	include/Gruntz/State.h	19	ours			7062cb6e687d	pending	
-method:CState::GetGameManager	method	CState::GetGameManager	include/Gruntz/State.h	20	ours		accessor:m_mgr	5896df94efb4	pending	
+method:CState::GetGameManager	method	CState::GetGameManager	include/Gruntz/State.h	21	ours		accessor:m_mgr	5896df94efb4	pending	
 method:CState::GetLevelArea	method	CState::GetLevelArea	include/Gruntz/State.h	6	ours			7062cb6e687d	pending	
 method:CState::GetStateId	method	CState::GetStateId	include/Gruntz/State.h	84	ours			7062cb6e687d	pending	
 method:CState::HeaderRead	method	CState::HeaderRead	include/Gruntz/State.h	1	ours			7062cb6e687d	pending	
@@ -7893,7 +7894,7 @@ method:CState::PauseGame	method	CState::PauseGame	include/Gruntz/State.h	1	ours	
 method:CState::PresentTitlePage	method	CState::PresentTitlePage	include/Gruntz/State.h	1	ours			7062cb6e687d	pending	
 method:CState::ReleaseResources	method	CState::ReleaseResources	include/Gruntz/State.h	10	ours			7062cb6e687d	pending	
 method:CState::Render	method	CState::Render	include/Gruntz/State.h	1	ours			7062cb6e687d	pending	
-method:CState::ResourceArchive	method	CState::ResourceArchive	include/Gruntz/State.h	4	ours			7062cb6e687d	pending	
+method:CState::ResourceArchive	method	CState::ResourceArchive	include/Gruntz/State.h	5	ours			7062cb6e687d	pending	
 method:CState::RestoreDisplay	method	CState::RestoreDisplay	include/Gruntz/State.h	3	ours			7062cb6e687d	pending	
 method:CState::RestoreGraphics	method	CState::RestoreGraphics	include/Gruntz/State.h	6	ours			7062cb6e687d	pending	
 method:CState::ResumeGame	method	CState::ResumeGame	include/Gruntz/State.h	1	ours			7062cb6e687d	pending	
@@ -7902,7 +7903,7 @@ method:CState::ShadeAndPresentScreen	method	CState::ShadeAndPresentScreen	includ
 method:CState::ShadeBackBuffer	method	CState::ShadeBackBuffer	include/Gruntz/State.h	0	ours			7062cb6e687d	pending	
 method:CState::StateResources	method	CState::StateResources	include/Gruntz/State.h	18	ours			7062cb6e687d	pending	
 method:CState::UnusedStateAction	method	CState::UnusedStateAction	include/Gruntz/State.h	0	ours			7062cb6e687d	pending	
-method:CState::World	method	CState::World	include/Gruntz/State.h	20	ours			7062cb6e687d	pending	
+method:CState::World	method	CState::World	include/Gruntz/State.h	29	ours			7062cb6e687d	pending	
 file:StateId.h	file	StateId.h	include/Gruntz/StateId.h	42	ours			70a2fff36ce6	pending	
 enum:StateId	enum	StateId	include/Gruntz/StateId.h	0	ours			9b92fea1e554	pending	
 enumerator:StateId::STATE_ANIMWORKER	enumerator	StateId::STATE_ANIMWORKER	include/Gruntz/StateId.h	0	ours			ce212324f617	pending	
@@ -9363,7 +9364,7 @@ enumerator:BYTE_RUN_LENGTH_MASK	enumerator	BYTE_RUN_LENGTH_MASK	include/Image/By
 enumerator:BYTE_RUN_MARKER	enumerator	BYTE_RUN_MARKER	include/Image/ByteRunEncoding.h	8	ours			6398c0ba4832	pending	
 macro:DECODE_BYTE_RUN_LINE	macro	DECODE_BYTE_RUN_LINE	include/Image/ByteRunEncoding.h	8	ours			b61bf484bee5	pending	
 file:CImage.h	file	CImage.h	include/Image/CImage.h	174	ours			421c744cf600	pending	
-class:CImage	class	CImage	include/Image/CImage.h	219	rtti	RTTI class CImage		4346059bdc2e	auto:rtti	
+class:CImage	class	CImage	include/Image/CImage.h	217	rtti	RTTI class CImage		4346059bdc2e	auto:rtti	
 field:CImage::m_anchorX	field	CImage::m_anchorX	include/Image/CImage.h	13	ours			eb3ee97e6927	pending	
 field:CImage::m_anchorY	field	CImage::m_anchorY	include/Image/CImage.h	13	ours			eb3ee97e6927	pending	
 field:CImage::m_bltFastFlags	field	CImage::m_bltFastFlags	include/Image/CImage.h	13	ours			eb3ee97e6927	pending	
@@ -9506,13 +9507,13 @@ global:g_warpUStep	global	g_warpUStep	include/Image/WarpTextureBlit.h	6	ours			d
 global:g_warpV	global	g_warpV	include/Image/WarpTextureBlit.h	12	ours			d8aebb2726a1	pending	
 global:g_warpVStep	global	g_warpVStep	include/Image/WarpTextureBlit.h	9	ours			d8aebb2726a1	pending	
 file:Ints.h	file	Ints.h	include/Ints.h	260	ours			147c9098506d	pending	
-typedef:b32	typedef	b32	include/Ints.h	1343	ours			384d2ce2574b	pending	
+typedef:b32	typedef	b32	include/Ints.h	1487	ours			384d2ce2574b	pending	
 typedef:i16	typedef	i16	include/Ints.h	94	ours			384d2ce2574b	pending	
-typedef:i32	typedef	i32	include/Ints.h	14217	ours			384d2ce2574b	pending	
+typedef:i32	typedef	i32	include/Ints.h	14041	ours			384d2ce2574b	pending	
 typedef:i64	typedef	i64	include/Ints.h	33	ours			384d2ce2574b	pending	
 typedef:i8	typedef	i8	include/Ints.h	3	ours			384d2ce2574b	pending	
 typedef:u16	typedef	u16	include/Ints.h	450	ours			384d2ce2574b	pending	
-typedef:u32	typedef	u32	include/Ints.h	1271	ours			384d2ce2574b	pending	
+typedef:u32	typedef	u32	include/Ints.h	1281	ours			384d2ce2574b	pending	
 typedef:u64	typedef	u64	include/Ints.h	0	ours			384d2ce2574b	pending	
 typedef:u8	typedef	u8	include/Ints.h	862	ours			384d2ce2574b	pending	
 file:FileMem.h	file	FileMem.h	include/Io/FileMem.h	99	ours			96f42def7bbf	pending	
@@ -10394,7 +10395,7 @@ method:CRezTypeHashTable::GetLast	method	CRezTypeHashTable::GetLast	include/RezM
 method:CRezTypeHashTable::HashFunc	method	CRezTypeHashTable::HashFunc	include/RezMgr/rezhash.h	2	lineage	avp2-rezmgr-rezhash-h		1511172ceed2	auto:lineage	
 method:CRezTypeHashTable::Insert	method	CRezTypeHashTable::Insert	include/RezMgr/rezhash.h	1	lineage	avp2-rezmgr-rezhash-h		1511172ceed2	auto:lineage	
 file:rezmgr.h	file	rezmgr.h	include/RezMgr/rezmgr.h	182	lineage	avp2-rezmgr-rezmgr-h		2aa59e5dfefb	auto:lineage	
-class:CRezDir	class	CRezDir	include/RezMgr/rezmgr.h	219	string	word in: CRezDir::Load Failed! (File is not sorted!)		9571030b1d05	pending	
+class:CRezDir	class	CRezDir	include/RezMgr/rezmgr.h	216	string	word in: CRezDir::Load Failed! (File is not sorted!)		9571030b1d05	pending	
 class:CRezItm	class	CRezItm	include/RezMgr/rezmgr.h	155	lineage	avp2-rezmgr-rezmgr-h		2db7932bbab5	auto:lineage	
 class:CRezMgr	class	CRezMgr	include/RezMgr/rezmgr.h	57	lineage	avp2-rezmgr-rezmgr-h		2db7932bbab5	auto:lineage	
 class:CRezMgr::CRezItmChunk	class	CRezMgr::CRezItmChunk	include/RezMgr/rezmgr.h	7	lineage	avp2-rezmgr-rezmgr-h		2db7932bbab5	auto:lineage	
@@ -10650,7 +10651,7 @@ file:Square.h	file	Square.h	include/Utils/Square.h	1	ours			f90bb2083515	pending
 function:Sqr	function	Sqr	include/Utils/Square.h	0	ours			dba53858becb	pending	
 file:CoordUnset.h	file	CoordUnset.h	include/Wap32/CoordUnset.h	176	ours			bc9ea56861e8	keep	engine sentinel COORD_UNSET; the header no longer includes itself
 enumerator:COORD_UNSET	enumerator	COORD_UNSET	include/Wap32/CoordUnset.h	55	ours			028168f0a827	keep	engine sentinel 0x80000000 for "no rectangle / no position" (m_extent.left, m_clip.left, m_screenX); the two window-placement sites use CW_USEDEFAULT now
-enumerator:UNINIT_FILL	enumerator	UNINIT_FILL	include/Wap32/CoordUnset.h	6	ours			028168f0a827	todo	0xeeeeeeee as "unset" in CMenuItem only (m_hitLeft, m_fixedCenter); same value as WWD_TILE_FILLED but another domain; owner is the menu header, name says nothing about menus (cross-file)
+enumerator:UNINIT_FILL	enumerator	UNINIT_FILL	include/Wap32/CoordUnset.h	4	ours			028168f0a827	todo	0xeeeeeeee as "unset" in CMenuItem only (m_hitLeft, m_fixedCenter); same value as WWD_TILE_FILLED but another domain; owner is the menu header, name says nothing about menus (cross-file)
 file:EngStr.h	file	EngStr.h	include/Wap32/EngStr.h	9	ours			b7a9c09214b0	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
 enumerator:ENGSTR_SHADOW_COLOR	enumerator	ENGSTR_SHADOW_COLOR	include/Wap32/EngStr.h	1	ours			5a94aaa7acc3	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:ENGSTR_SHADOW_OFFSET_X_PX	enumerator	ENGSTR_SHADOW_OFFSET_X_PX	include/Wap32/EngStr.h	1	ours			5a94aaa7acc3	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
@@ -11845,8 +11846,8 @@ global:g_logFile@LevelRezPath.cpp	global	g_logFile	src/Gruntz/LevelRezPath.cpp	4
 file:LightFx.cpp	file	LightFx.cpp	src/Gruntz/LightFx.cpp	1	ours			4bb46ba2e030	pending	
 global:CActRegPool::s_table@LightFx.cpp	global	CActRegPool::s_table	src/Gruntz/LightFx.cpp	1	ours			8018b16cd7f2	pending	
 file:LightFxMgr.cpp	file	LightFxMgr.cpp	src/Gruntz/LightFxMgr.cpp	1	ours			2189a5debebb	pending	
-file:LoadGameMenu.cpp	file	LoadGameMenu.cpp	src/Gruntz/LoadGameMenu.cpp	1	ours			4a5a752568c6	pending	
-global:g_dlgLoadSink@LoadGameMenu.cpp	global	g_dlgLoadSink	src/Gruntz/LoadGameMenu.cpp	3	ours			4db72751323f	pending	
+file:LoadGameMenu.cpp	file	LoadGameMenu.cpp	src/Gruntz/LoadGameMenu.cpp	1	ours			4a5a752568c6	rename:LoadGameDialog.cpp	holds the GAME_LOAD dialog procedure and its helpers, the twin of SaveGameDialogs.cpp; no menu in it
+global:s_loadDlgSaveGame@LoadGameMenu.cpp	global	s_loadDlgSaveGame	src/Gruntz/LoadGameMenu.cpp	3	ours			4db72751323f	pending	
 file:LobbyDialogs.cpp	file	LobbyDialogs.cpp	src/Gruntz/LobbyDialogs.cpp	1	ours			b1486a7b339c	pending	
 function:NetLobby::DropInDlgProc@LobbyDialogs.cpp	function	NetLobby::DropInDlgProc	src/Gruntz/LobbyDialogs.cpp	0	ours			685303236253	pending	
 function:NetLobby::LobbyDlgProc@LobbyDialogs.cpp	function	NetLobby::LobbyDlgProc	src/Gruntz/LobbyDialogs.cpp	0	ours			685303236253	pending	
@@ -11854,13 +11855,14 @@ global:NetLobby::g_curMulti@LobbyDialogs.cpp	global	NetLobby::g_curMulti	src/Gru
 global:NetLobby::g_dropInPlayerName@LobbyDialogs.cpp	global	NetLobby::g_dropInPlayerName	src/Gruntz/LobbyDialogs.cpp	2	ours			e2934f40fba7	pending	
 file:LogicEventDispatch.cpp	file	LogicEventDispatch.cpp	src/Gruntz/LogicEventDispatch.cpp	1	ours			5fb3f3d9fc35	pending	
 file:MainMenuBuilder.cpp	file	MainMenuBuilder.cpp	src/Gruntz/MainMenuBuilder.cpp	1	ours			b22bcb5a36e0	pending	
-global:g_menuTextRect@MainMenuBuilder.cpp	global	g_menuTextRect	src/Gruntz/MainMenuBuilder.cpp	0	ours			e3d8ed45a883	pending	
+global:g_menuTextRect@MainMenuBuilder.cpp	global	g_menuTextRect	src/Gruntz/MainMenuBuilder.cpp	0	ours			e3d8ed45a883	rename:s_versionRect	the unused second copy of the header static g_versionRect; see proposals
 file:MapLogic.cpp	file	MapLogic.cpp	src/Gruntz/MapLogic.cpp	1	ours			ede37a9b82b4	pending	
 file:MapMgr.cpp	file	MapMgr.cpp	src/Gruntz/MapMgr.cpp	1	ours			8c0ccd91f110	pending	
-file:MenuItem.cpp	file	MenuItem.cpp	src/Gruntz/MenuItem.cpp	1	ours			4c9f8c0f6149	pending	
-file:MenuPage.cpp	file	MenuPage.cpp	src/Gruntz/MenuPage.cpp	1	ours			65f5a43f24e0	pending	
-file:MenuState.cpp	file	MenuState.cpp	src/Gruntz/MenuState.cpp	1	ours			98fdb91a4545	pending	
-file:MenuTree.cpp	file	MenuTree.cpp	src/Gruntz/MenuTree.cpp	1	ours			375df56a419a	pending	
+file:MenuItem.cpp	file	MenuItem.cpp	src/Gruntz/MenuItem.cpp	1	ours			4c9f8c0f6149	keep	holds CMenuItem and CAnimatedMenuItem, one retail object
+file:MenuPage.cpp	file	MenuPage.cpp	src/Gruntz/MenuPage.cpp	1	ours			65f5a43f24e0	keep	holds CMenuPage; all of its object is that class and the inline members of the items
+file:MenuState.cpp	file	MenuState.cpp	src/Gruntz/MenuState.cpp	1	ours			98fdb91a4545	keep	holds CMenuState
+function:IsPressed@MenuState.cpp	function	IsPressed	src/Gruntz/MenuState.cpp	6	ours			d781b6dbd1f1	pending	
+file:MenuTree.cpp	file	MenuTree.cpp	src/Gruntz/MenuTree.cpp	1	ours			375df56a419a	keep	holds CMenuTree
 file:Minimap.cpp	file	Minimap.cpp	src/Gruntz/Minimap.cpp	1	ours			e9e19ee39e66	pending	
 file:MovingLogic.cpp	file	MovingLogic.cpp	src/Gruntz/MovingLogic.cpp	1	ours			6cd1dcc0c864	pending	
 file:MovingLogicSerial.cpp	file	MovingLogicSerial.cpp	src/Gruntz/MovingLogicSerial.cpp	1	ours			f7f76a30b70a	pending	
