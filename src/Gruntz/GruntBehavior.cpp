@@ -1795,7 +1795,7 @@ i32 CGrunt::UpdateArrival(i32 walking, i32 commit) {
 
 RVA(0x00062840, 0x25d)
 i32 CGrunt::UpdateToyUseAnimation() {
-    b32 ready = m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
+    i32 event = m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (m_wwdObject->GetAnimationCursor().IsComplete()) {
         if (m_selected != false) {
             CreateHealthSprite();
@@ -1805,11 +1805,10 @@ i32 CGrunt::UpdateToyUseAnimation() {
         SET_ANIMATION_ACT("A");
         ApplyPickup(m_savedToolType, 1, 0, 0);
         m_busy = false;
-        CGruntzMgr* g = g_gameReg;
-        CMapMgr* grid = g->GetTileGrid();
-        i32 tx = m_lastTilePx.m_x >> TILE_SHIFT_PX;
-        i32 ty = m_lastTilePx.m_y >> TILE_SHIFT_PX;
-        i32 flags = grid->CellFlagsAt(tx, ty);
+        i32 flags = g_gameReg->GetTileGrid()->CellFlagsAt(
+            m_lastTilePx.m_x >> TILE_SHIFT_PX,
+            m_lastTilePx.m_y >> TILE_SHIFT_PX
+        );
         if (flags & IDX(CELL_FLAG_ARROW)) {
             SetEntrancePos(1, 1);
             m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
@@ -1819,8 +1818,7 @@ i32 CGrunt::UpdateToyUseAnimation() {
         return 0;
     }
 
-    i64 diff = static_cast<i64>(g_frameTime) - m_toyTiming.GetStartTime();
-    if (diff >= m_toyTiming.GetInterval() && m_toyBreakStarted == false && ready == true) {
+    if (m_toyTiming.Expired() && m_toyBreakStarted == false && event == ANIM_EVENT_COMPLETE) {
         HIDE_AND_CLEAR_GRUNT_SPRITE(m_toyTimeSprite)
         SwitchAnimation(AT(m_poseToy, GRUNT_TOY_BREAK));
         DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
@@ -1830,7 +1828,7 @@ i32 CGrunt::UpdateToyUseAnimation() {
         return 0;
     }
     StopVehicleLoopSound();
-    if (ready == true) {
+    if (event == ANIM_EVENT_COMPLETE) {
         UpdateArrival(0, 0);
     }
     return 0;
@@ -1844,55 +1842,49 @@ i32 CGrunt::RecordFrameTick() {
 
 // @early-stop
 RVA(0x00062b70, 0x205)
-i32 CGrunt::RectSegProbe(RECT* p, POINT* e1, POINT* e2) {
-    i32 e1y = e1->y;
-    i32 e2y = e2->y;
+b32 CGrunt::RectSegProbe(RECT* rect, POINT* start, POINT* end) {
+    i32 startY = start->y;
+    i32 endY = end->y;
 
-    i32 py = p->top;
-    if ((e1y < py) != (e2y < py)) {
-        float t = static_cast<float>((py - e1y)) / static_cast<float>((e2y - e1y));
-        float ix = static_cast<float>(e1->x) + t * static_cast<float>((e2->x - e1->x));
-
-        if (ix >= static_cast<float>(p->left) && ix <= static_cast<float>(p->right)) {
-            return 1;
+    i32 top = rect->top;
+    if ((startY < top) != (endY < top)) {
+        float t = static_cast<float>(top - startY) / static_cast<float>(endY - startY);
+        float crossX = static_cast<float>(start->x) + t * static_cast<float>(end->x - start->x);
+        if (crossX >= static_cast<float>(rect->left) && crossX <= static_cast<float>(rect->right)) {
+            return true;
         }
     }
 
-    i32 pyc = p->bottom;
-    if ((e1y < pyc) != (e2y < pyc)) {
-        float t = static_cast<float>((pyc - e1y)) / static_cast<float>((e2y - e1y));
-        float ix = static_cast<float>(e1->x) + t * static_cast<float>((e2->x - e1->x));
-
-        if (ix >= static_cast<float>(p->left) && ix <= static_cast<float>(p->right)) {
-            return 1;
+    i32 bottom = rect->bottom;
+    if ((startY < bottom) != (endY < bottom)) {
+        float t = static_cast<float>(bottom - startY) / static_cast<float>(endY - startY);
+        float crossX = static_cast<float>(start->x) + t * static_cast<float>(end->x - start->x);
+        if (crossX >= static_cast<float>(rect->left) && crossX <= static_cast<float>(rect->right)) {
+            return true;
         }
     }
 
-    i32 e1x = e1->x;
-    i32 px = p->left;
-    i32 e2x = e2->x;
-    if ((e1x > px) != (e2x > px)) {
-
-        float t = static_cast<float>((px - e1x)) / static_cast<float>((e2x - e1x));
-        float iy = static_cast<float>(e1y) + t * static_cast<float>((e2y - e1y));
-
-        if (iy < static_cast<float>(p->bottom) && iy > static_cast<float>(p->top)) {
-            return 1;
+    i32 startX = start->x;
+    i32 left = rect->left;
+    i32 endX = end->x;
+    if ((startX > left) != (endX > left)) {
+        float t = static_cast<float>(left - startX) / static_cast<float>(endX - startX);
+        float crossY = static_cast<float>(startY) + t * static_cast<float>(endY - startY);
+        if (crossY < static_cast<float>(rect->bottom) && crossY > static_cast<float>(rect->top)) {
+            return true;
         }
     }
 
-    i32 pxr = p->right;
-    if ((e1x > pxr) != (e2x > pxr)) {
-
-        float t = static_cast<float>((pxr - e1x)) / static_cast<float>((e2x - e1x));
-        float iy = static_cast<float>(e1y) + t * static_cast<float>((e2y - e1y));
-
-        if (iy < static_cast<float>(p->bottom) && iy > static_cast<float>(p->top)) {
-            return 1;
+    i32 right = rect->right;
+    if ((startX > right) != (endX > right)) {
+        float t = static_cast<float>(right - startX) / static_cast<float>(endX - startX);
+        float crossY = static_cast<float>(startY) + t * static_cast<float>(endY - startY);
+        if (crossY < static_cast<float>(rect->bottom) && crossY > static_cast<float>(rect->top)) {
+            return true;
         }
     }
 
-    return 0;
+    return false;
 }
 
 // @early-stop
