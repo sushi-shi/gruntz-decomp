@@ -117,3 +117,12 @@ file yet.
 - The static action table of each logic is judged out of place in `.bss` for
   four of ten classes. `CActRegPool<T>::s_table` is our name, and the functions
   that fill and use it are `BuildStateMap` and `ProcessState`.
+
+## Ledgers
+
+- `docs/todos/syntactic-recovery.tsv`: drop `0x0c68b0` (95.17 again),
+  `0x0986b0` and `0x0984b0` (both exact) and `0x0dec60` (exact).
+- `docs/todos/rule-exceptions.tsv`, `0x0986b0`: the rows still hold and the
+  function is exact now. One to add: its three
+  `m_flags |= IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE)` stay direct, with
+  `AddFlags` or `SetObjectFlags` it falls to 91.15.
