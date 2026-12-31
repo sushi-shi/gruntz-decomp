@@ -1082,7 +1082,7 @@ flags = "cpp"
 
 [[unit]]
 unit = "typekeycoll"
-source = "src/Gruntz/TypeKeyColl.cpp"
+source = "src/Gruntz/MovingLogicSerial.cpp"
 flags = "cpp"
 
 [[unit]]

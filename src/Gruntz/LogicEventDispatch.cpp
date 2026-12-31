@@ -2,9 +2,10 @@
 
 #include <rva.h>
 
+#include <Gruntz/LogicEventDispatch.h>
+
 #include <Gruntz/ActRegistry.h>
 #include <Gruntz/GameObjectLogicTypes.h>
-#include <Gruntz/LogicEventDispatch.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>

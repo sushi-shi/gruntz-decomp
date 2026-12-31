@@ -2,23 +2,9 @@
 
 #include <rva.h>
 
-#include <ZTools/PTree.h>
-#include <Enums.h>
-#include <Gruntz/GameObjectLogicTypes.h>
-#include <Gruntz/LogicEventDispatch.h>
 #include <Gruntz/MovingLogicSerial.h>
-#include <Gruntz/TypeKeyColl.h>
-#include <Gruntz/UserLogic.h>
-#include <Utils/BitArrayWord.h>
-#include <ZTools/BitSet.h>
-#include <ZTools/Error.h>
-#include <ZTools/PTree.h>
-#include <ZTools/ZVec.h>
 
-#include <ctype.h>
 #include <iostream.h>
-#include <stdlib.h>
-#include <string.h>
 
 RVA(0x0016cdd0, 0x22f)
 ostream& WriteCurve(ostream& accum, const CMotionState& c) {
