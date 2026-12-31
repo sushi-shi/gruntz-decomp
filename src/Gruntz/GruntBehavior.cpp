@@ -90,6 +90,7 @@
 #include <Gruntz/TriggerMgrRecords.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
+#include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceManager.h>
 #include <Image/ImageSet.h>
 #include <Ints.h>
@@ -582,7 +583,7 @@ void CGrunt::StepBehavior(char*) {
                     return;
                 }
             }
-            PLAY_VOICE_IN_VIEW(0x348);
+            PLAY_VOICE_IN_VIEW(VOICE_DAMAGETILE);
             m_entranceTiming.Start(0x3e8);
         } else if (flags & 0x2000000) {
             if (m_activePickupType == PICKUP_TOOB) {
@@ -1195,7 +1196,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             );
             SwitchAnimationAndMaybeAdvance(m_poseDeath, 0);
             APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_SQUASH", DEATH_FRAME());
-            PLAY_VOICE_IF_VISIBLE(0x35b);
+            PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_SQUASH);
             goto finalize;
 
         case DEATH_DROP:
@@ -1209,7 +1210,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             );
             SwitchAnimationAndMaybeAdvance(m_poseDeath, 0);
             APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_SINK", DEATH_FRAME());
-            PLAY_VOICE_IF_VISIBLE(0x35a);
+            PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_SINK);
             m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, 0);
             StartDeathMovement();
             goto tail;
@@ -1220,7 +1221,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             );
             SwitchAnimationAndMaybeAdvance(m_poseDeath, 0);
             APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_HOLE", DEATH_FRAME());
-            PLAY_VOICE_IF_VISIBLE(0x357);
+            PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_HOLE);
             goto finalize;
 
         case DEATH_SHATTER:
@@ -1229,7 +1230,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             );
             SwitchAnimationAndMaybeAdvance(m_poseDeath, 0);
             APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_FREEZE", DEATH_FRAME());
-            PLAY_VOICE_IF_VISIBLE(0x354);
+            PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_EXPLODE);
             goto finalize;
 
         case DEATH_BURN:
@@ -1238,7 +1239,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             );
             SwitchAnimationAndMaybeAdvance(m_poseDeath, 0);
             APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_BURN", DEATH_FRAME());
-            PLAY_VOICE_IF_VISIBLE(0x352);
+            PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_BURN);
             goto finalize;
 
         case DEATH_QUICKFALL:
@@ -1252,7 +1253,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
                 CWwdSpriteObject* o = m_object;
                 o->SetSortKey(-1);
             }
-            PLAY_VOICE_IF_VISIBLE(0x357);
+            PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_HOLE);
             goto finalize;
 
         case DEATH_FALL: {
@@ -1261,9 +1262,9 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
                 m_object->m_screenX >> TILE_SHIFT_PX,
                 m_object->m_screenY >> TILE_SHIFT_PX
             );
-            i32 tag = 0x355;
+            i32 tag = VOICE_DEATHZ_FALL;
             if (attr == TILEKIND_DEATHBRIDGE_UP || attr == TILEKIND_TOGGLEDEATHBRIDGE_UP) {
-                tag = 0x357;
+                tag = VOICE_DEATHZ_HOLE;
                 m_poseDeath = m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation(
                     "GRUNTZ_DEATHZ_QUICKFALL"
                 );
@@ -1291,9 +1292,9 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
                 m_object->m_screenX >> TILE_SHIFT_PX,
                 m_object->m_screenY >> TILE_SHIFT_PX
             );
-            i32 tag = 0x355;
+            i32 tag = VOICE_DEATHZ_FALL;
             if (attr == TILEKIND_DEATHBRIDGE_UP || attr == TILEKIND_TOGGLEDEATHBRIDGE_UP) {
-                tag = 0x357;
+                tag = VOICE_DEATHZ_HOLE;
                 m_poseDeath = m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation(
                     "GRUNTZ_DEATHZ_QUICKFALL2"
                 );
@@ -1323,7 +1324,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             );
             SwitchAnimationAndMaybeAdvance(m_poseDeath, 0);
             APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_ELECTROCUTE", DEATH_FRAME());
-            PLAY_VOICE_IF_VISIBLE(0x353);
+            PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_ELECTROCUTE);
             goto finalize;
         }
 
@@ -1335,7 +1336,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             );
             SwitchAnimationAndMaybeAdvance(m_poseDeath, 0);
             APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_MELT", DEATH_FRAME());
-            PLAY_VOICE_IF_VISIBLE(0x359);
+            PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_MELT);
             goto finalize;
         }
 
@@ -1346,7 +1347,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             );
             SwitchAnimationAndMaybeAdvance(m_poseDeath, 0);
             APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_KAROKE", DEATH_FRAME());
-            PLAY_VOICE_IF_VISIBLE(0x358);
+            PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_KARAOKE);
             goto tail;
         }
 
@@ -1361,7 +1362,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             );
             SwitchAnimation(m_poseDeath);
             APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_EXPLODE", DEATH_FRAME());
-            PLAY_VOICE_IF_VISIBLE(0x354);
+            PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_EXPLODE);
             goto finalize;
         }
 
@@ -1379,7 +1380,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
         default:
             SwitchAnimation(m_poseDeath);
             APPLY_NAME_INLINE(static_cast<const char*>(m_deathFrameSetName));
-            PLAY_GRUNT_CUE_IN_VIEW(3);
+            PLAY_GRUNT_CUE_IN_VIEW(GRUNT_VOICE_DEATH);
 
             if (m_activePickupType == PICKUP_WARPSTONE
                 && g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
@@ -1391,7 +1392,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
 
 pathA:
     APPLY_NAME_INLINE(static_cast<const char*>(m_deathFrameSetName));
-    PLAY_GRUNT_CUE_IF_VISIBLE(3);
+    PLAY_GRUNT_CUE_IF_VISIBLE(GRUNT_VOICE_DEATH);
     deathType = DEATH_NORMAL;
     goto tail;
 
@@ -1534,7 +1535,7 @@ i32 CGrunt::UpdateAttackIdleAnimation() {
         }
     } else if (m_stamina > STAMINA_HALF) {
         if (m_lowStaminaCued == false) {
-            PLAY_GRUNT_CUE_IN_VIEW(2);
+            PLAY_GRUNT_CUE_IN_VIEW(GRUNT_VOICE_ATTACKIDLE);
             m_lowStaminaCued = true;
         }
     }
@@ -1579,7 +1580,7 @@ i32 CGrunt::StartTargetedAttackAnimation(i32 targetPlayerIndex, i32 targetUnitIn
 
     ArmCombatTimeout();
 
-    PLAY_GRUNT_CUE_IN_VIEW(1);
+    PLAY_GRUNT_CUE_IN_VIEW(GRUNT_VOICE_ATTACK);
 
     {
         CWwdSpriteObject* sprite = m_object;
@@ -1891,11 +1892,11 @@ i32 CGrunt::UpdateArrival(i32 walking, i32 commit) {
 
     if (sel == 0) {
         if (::PtInRect(g->World()->GetLevel()->m_mainPlane->GetPlaneViewRect(), xx, yy)) {
-            g->VoiceMgr()->PlayGruntVoiceCue(this, 0xa, -1, -1, -1);
+            g->VoiceMgr()->PlayGruntVoiceCue(this, GRUNT_VOICE_TOY1, -1, -1, -1);
         }
     } else {
         if (::PtInRect(g->World()->GetLevel()->m_mainPlane->GetPlaneViewRect(), xx, yy)) {
-            g->VoiceMgr()->PlayGruntVoiceCue(this, 0xb, -1, -1, -1);
+            g->VoiceMgr()->PlayGruntVoiceCue(this, GRUNT_VOICE_TOY2, -1, -1, -1);
         }
     }
     return 0;
@@ -1938,7 +1939,7 @@ i32 CGrunt::UpdateToyUseAnimation() {
         char* nm = (&m_frameSetName)->GetBuffer(0);
         SetImageFrameByName(nm, frame);
         m_toyBreakStarted = true;
-        PLAY_GRUNT_CUE_IN_VIEW(0xc);
+        PLAY_GRUNT_CUE_IN_VIEW(GRUNT_VOICE_TOYBREAK);
         return 0;
     }
     StopVehicleLoopSound();
@@ -2033,14 +2034,14 @@ void CGrunt::ResetIdleAnimation(i32 refreshFrame, i32 chooseIdleVariant, i32 pla
                 g_gameReg->Rand();
                 b32 focused = (m_playerIndex == g_curPlayer);
                 if (focused && idx > 0x5a) {
-                    PLAY_GRUNT_CUE_IF_VISIBLE(4);
+                    PLAY_GRUNT_CUE_IF_VISIBLE(GRUNT_VOICE_IDLE1);
                 } else if (focused || m_activePickupType != PICKUP_NONE) {
                     switch (idx) {
                         case GRUNT_IDLE_VARIANT_PRIMARY:
-                            PLAY_GRUNT_CUE_IF_VISIBLE(5);
+                            PLAY_GRUNT_CUE_IF_VISIBLE(GRUNT_VOICE_IDLE2);
                             break;
                         case GRUNT_IDLE_VARIANT_SECONDARY:
-                            PLAY_GRUNT_CUE_IF_VISIBLE(6);
+                            PLAY_GRUNT_CUE_IF_VISIBLE(GRUNT_VOICE_IDLE3);
                             break;
                         default:
                             break;
@@ -2226,9 +2227,9 @@ i32 CGrunt::UpdateWalkAnimation() {
     }
     i32 pick = GetRandomNumber() % 0x65;
     if (pick > 0x19) {
-        PLAY_VOICE_IN_VIEW(0x15d);
+        PLAY_VOICE_IN_VIEW(VOICE_NORMALGRUNT_WALK);
     } else {
-        PLAY_GRUNT_CUE_IN_VIEW(9);
+        PLAY_GRUNT_CUE_IN_VIEW(GRUNT_VOICE_WALK);
     }
     return 0;
 }
@@ -2275,7 +2276,7 @@ i32 CGrunt::UpdateVehicleUseAnimation() {
             i32 screenX = gruntSprite->m_screenX;
             const RECT& rect = *game->World()->GetLevel()->m_mainPlane->GetPlaneViewRect();
             if (::PtInRect(&rect, screenX, screenY)) {
-                game->VoiceMgr()->PlayGruntVoiceCue(this, 0xc, -1, -1, -1);
+                game->VoiceMgr()->PlayGruntVoiceCue(this, GRUNT_VOICE_TOYBREAK, -1, -1, -1);
                 StopVehicleLoopSound();
                 return 0;
             }
@@ -2286,7 +2287,7 @@ i32 CGrunt::UpdateVehicleUseAnimation() {
 
     i64 idleCueElapsedMs = static_cast<i64>(g_frameTime) - m_idleDelayTiming.GetStartTime();
     if (idleCueElapsedMs >= m_idleDelayTiming.GetInterval()) {
-        PLAY_GRUNT_CUE_IN_VIEW(0xd);
+        PLAY_GRUNT_CUE_IN_VIEW(GRUNT_VOICE_TOYWALK);
     }
 
     CWwdSpriteObject* vehicleSprite = m_object;
@@ -2342,14 +2343,14 @@ i32 CGrunt::StartExitAnimation() {
     i32 r = GetRandom(480);
     if (r > 0x140) {
         found = m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation("GRUNTZ_EXITZ_ONE");
-        PLAY_VOICE_IF_VISIBLE(0x384);
+        PLAY_VOICE_IF_VISIBLE(VOICE_EXITZ_ONE);
     } else if (r > 0xa0) {
         found = m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation("GRUNTZ_EXITZ_TWO");
-        PLAY_VOICE_IF_VISIBLE(0x385);
+        PLAY_VOICE_IF_VISIBLE(VOICE_EXITZ_TWO);
     } else {
         found =
             m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation("GRUNTZ_EXITZ_THREE");
-        PLAY_VOICE_IF_VISIBLE(0x386);
+        PLAY_VOICE_IF_VISIBLE(VOICE_EXITZ_THREE);
     }
 
     CWapX::ApplyAnimation(found, 0);
@@ -2503,7 +2504,7 @@ tail:
         char* cn = FacingData()->StruckName().GetBuffer(0);
         SetImageFrameByName(cn, frame);
     }
-    PLAY_GRUNT_CUE_IN_VIEW(7);
+    PLAY_GRUNT_CUE_IN_VIEW(GRUNT_VOICE_STRUCK);
     return 0;
 }
 
@@ -2580,7 +2581,7 @@ i32 CGrunt::StartToolUseAnimation(i32 tileX, i32 tileY) {
     if (IsAnimationAct("I")) {
         CancelToolAnimationEffects();
     } else {
-        PLAY_GRUNT_CUE_IF_VISIBLE(8);
+        PLAY_GRUNT_CUE_IF_VISIBLE(GRUNT_VOICE_ITEM);
     }
 
     FaceTowardTile(tileX, tileY);
@@ -2606,10 +2607,10 @@ i32 CGrunt::StartToolUseAnimation(i32 tileX, i32 tileY) {
         i32 voiceBase;
         if (GetRandom(99) < 80) {
             pose = GRUNT_ITEM2;
-            voiceBase = 0x41a;
+            voiceBase = VOICE_WANDSPELL_FREEZE;
         } else {
             pose = GRUNT_ITEM1;
-            voiceBase = 0x424;
+            voiceBase = VOICE_WANDSPELL_FREEZE2;
         }
 
         i32 spellOverride = m_wandSpellOverride;
@@ -2819,138 +2820,138 @@ i32 CGrunt::BeginPickupAnimation(
         case PICKUP_NONE:
             return 1;
         case PICKUP_BOMB:
-            PICKUP("GRUNTZ_PICKUPS_BOMB", 0x3c3);
+            PICKUP("GRUNTZ_PICKUPS_BOMB", VOICE_PICKUPZ_BOMB);
             break;
         case PICKUP_BOOMERANG:
-            PICKUP("GRUNTZ_PICKUPS_BOOMERANG", 0x3c4);
+            PICKUP("GRUNTZ_PICKUPS_BOOMERANG", VOICE_PICKUPZ_BOOMERANG);
             break;
         case PICKUP_BRICK:
-            PICKUP("GRUNTZ_PICKUPS_BRICK", 0x3c5);
+            PICKUP("GRUNTZ_PICKUPS_BRICK", VOICE_PICKUPZ_BRICK);
             break;
         case PICKUP_CLUB:
-            PICKUP("GRUNTZ_PICKUPS_CLUB", 0x3c6);
+            PICKUP("GRUNTZ_PICKUPS_CLUB", VOICE_PICKUPZ_CLUB);
             break;
         case PICKUP_GAUNTLETZ:
-            PICKUP("GRUNTZ_PICKUPS_GAUNTLETZ", 0x3c7);
+            PICKUP("GRUNTZ_PICKUPS_GAUNTLETZ", VOICE_PICKUPZ_GAUNTLETZ);
             break;
         case PICKUP_GLOVEZ:
-            PICKUP("GRUNTZ_PICKUPS_GLOVEZ", 0x3c8);
+            PICKUP("GRUNTZ_PICKUPS_GLOVEZ", VOICE_PICKUPZ_GLOVEZ);
             break;
         case PICKUP_GOOBER:
-            PICKUP("GRUNTZ_PICKUPS_GOOBER", 0x3ca);
+            PICKUP("GRUNTZ_PICKUPS_GOOBER", VOICE_PICKUPZ_GOOBER);
             break;
         case PICKUP_GRAVITYBOOTZ:
-            PICKUP("GRUNTZ_PICKUPS_GRAVITYBOOTZ", 0x3cb);
+            PICKUP("GRUNTZ_PICKUPS_GRAVITYBOOTZ", VOICE_PICKUPZ_GRAVITYBOOTZ);
             break;
         case PICKUP_GUNHAT:
-            PICKUP("GRUNTZ_PICKUPS_GUNHAT", 0x3cc);
+            PICKUP("GRUNTZ_PICKUPS_GUNHAT", VOICE_PICKUPZ_GUNHAT);
             break;
         case PICKUP_NERFGUN:
-            PICKUP("GRUNTZ_PICKUPS_NERFGUN", 0x3cf);
+            PICKUP("GRUNTZ_PICKUPS_NERFGUN", VOICE_PICKUPZ_NERFGUN);
             break;
         case PICKUP_ROCK:
-            PICKUP("GRUNTZ_PICKUPS_ROCK", 0x3d1);
+            PICKUP("GRUNTZ_PICKUPS_ROCK", VOICE_PICKUPZ_ROCK);
             break;
         case PICKUP_SHIELD:
-            PICKUP("GRUNTZ_PICKUPS_SHIELD", 0x3d3);
+            PICKUP("GRUNTZ_PICKUPS_SHIELD", VOICE_PICKUPZ_SHIELD);
             break;
         case PICKUP_SHOVEL:
-            PICKUP("GRUNTZ_PICKUPS_SHOVEL", 0x3d4);
+            PICKUP("GRUNTZ_PICKUPS_SHOVEL", VOICE_PICKUPZ_SHOVEL);
             break;
         case PICKUP_SPRING:
-            PICKUP("GRUNTZ_PICKUPS_SPRING", 0x3d5);
+            PICKUP("GRUNTZ_PICKUPS_SPRING", VOICE_PICKUPZ_SPRING);
             break;
         case PICKUP_SPY:
-            PICKUP("GRUNTZ_PICKUPS_SPY", 0x3d6);
+            PICKUP("GRUNTZ_PICKUPS_SPY", VOICE_PICKUPZ_SPY);
             break;
         case PICKUP_SWORD:
-            PICKUP("GRUNTZ_PICKUPS_SWORD", 0x3d8);
+            PICKUP("GRUNTZ_PICKUPS_SWORD", VOICE_PICKUPZ_SWORD);
             break;
         case PICKUP_TIMEBOMB:
-            PICKUP("GRUNTZ_PICKUPS_TIMEBOMB", 0x3d9);
+            PICKUP("GRUNTZ_PICKUPS_TIMEBOMB", VOICE_PICKUPZ_TIMEBOMB);
             break;
         case PICKUP_TOOB:
-            PICKUP("GRUNTZ_PICKUPS_TOOB", 0x3da);
+            PICKUP("GRUNTZ_PICKUPS_TOOB", VOICE_PICKUPZ_TOOB);
             break;
         case PICKUP_WAND:
-            PICKUP("GRUNTZ_PICKUPS_WAND", 0x3db);
+            PICKUP("GRUNTZ_PICKUPS_WAND", VOICE_PICKUPZ_WAND);
             m_wandSpellOverride = pickupParam;
             break;
         case PICKUP_WARPSTONE:
-            PICKUP("GRUNTZ_PICKUPS_WARPSTONE", 0x3dc);
+            PICKUP("GRUNTZ_PICKUPS_WARPSTONE", VOICE_PICKUPZ_WARPSTONE);
             break;
         case PICKUP_WELDER:
-            PICKUP("GRUNTZ_PICKUPS_WELDER", 0x3dd);
+            PICKUP("GRUNTZ_PICKUPS_WELDER", VOICE_PICKUPZ_WELDER);
             break;
         case PICKUP_WINGZ:
-            PICKUP("GRUNTZ_PICKUPS_WINGZ", 0x3de);
+            PICKUP("GRUNTZ_PICKUPS_WINGZ", VOICE_PICKUPZ_WINGZ);
             break;
         case PICKUP_BABYWALKER:
-            PICKUP("GRUNTZ_PICKUPS_BABYWALKER", 0x3c0);
+            PICKUP("GRUNTZ_PICKUPS_BABYWALKER", VOICE_PICKUPZ_BABYWALKER);
             break;
         case PICKUP_BEACHBALL:
-            PICKUP("GRUNTZ_PICKUPS_BEACHBALL", 0x3c1);
+            PICKUP("GRUNTZ_PICKUPS_BEACHBALL", VOICE_PICKUPZ_BEACHBALL);
             break;
         case PICKUP_BIGWHEEL:
-            PICKUP("GRUNTZ_PICKUPS_BIGWHEEL", 0x3c2);
+            PICKUP("GRUNTZ_PICKUPS_BIGWHEEL", VOICE_PICKUPZ_BIGWHEEL);
             break;
         case PICKUP_GOKART:
-            PICKUP("GRUNTZ_PICKUPS_GOKART", 0x3c9);
+            PICKUP("GRUNTZ_PICKUPS_GOKART", VOICE_PICKUPZ_GOKART);
             break;
         case PICKUP_JACKINTHEBOX:
-            PICKUP("GRUNTZ_PICKUPS_JACKINTHEBOX", 0x3cd);
+            PICKUP("GRUNTZ_PICKUPS_JACKINTHEBOX", VOICE_PICKUPZ_JACKINTHEBOX);
             break;
         case PICKUP_JUMPROPE:
-            PICKUP("GRUNTZ_PICKUPS_JUMPROPE", 0x3ce);
+            PICKUP("GRUNTZ_PICKUPS_JUMPROPE", VOICE_PICKUPZ_JUMPROPE);
             break;
         case PICKUP_POGOSTICK:
-            PICKUP("GRUNTZ_PICKUPS_POGOSTICK", 0x3d0);
+            PICKUP("GRUNTZ_PICKUPS_POGOSTICK", VOICE_PICKUPZ_POGOSTICK);
             break;
         case PICKUP_SCROLL:
-            PICKUP("GRUNTZ_PICKUPS_SCROLL", 0x3d2);
+            PICKUP("GRUNTZ_PICKUPS_SCROLL", VOICE_PICKUPZ_SCROLL);
             m_scrollSpell = pickupParam;
             break;
         case PICKUP_SQUEAKTOY:
-            PICKUP("GRUNTZ_PICKUPS_SQUEAKTOY", 0x3d7);
+            PICKUP("GRUNTZ_PICKUPS_SQUEAKTOY", VOICE_PICKUPZ_SQUEAKTOY);
             break;
         case PICKUP_YOYO:
-            PICKUP("GRUNTZ_PICKUPS_YOYO", 0x3df);
+            PICKUP("GRUNTZ_PICKUPS_YOYO", VOICE_PICKUPZ_YOYO);
             break;
         case PICKUP_HEALTH1:
-            PICKUP("GRUNTZ_PICKUPS_HEALTH1", 0x3e4);
+            PICKUP("GRUNTZ_PICKUPS_HEALTH1", VOICE_PICKUPZ_HEALTH1);
             break;
         case PICKUP_HEALTH2:
-            PICKUP("GRUNTZ_PICKUPS_HEALTH2", 0x3e5);
+            PICKUP("GRUNTZ_PICKUPS_HEALTH2", VOICE_PICKUPZ_HEALTH2);
             break;
         case PICKUP_HEALTH3:
-            PICKUP("GRUNTZ_PICKUPS_HEALTH3", 0x3e6);
+            PICKUP("GRUNTZ_PICKUPS_HEALTH3", VOICE_PICKUPZ_HEALTH3);
             break;
         case PICKUP_CONVERSION:
-            PICKUP("GRUNTZ_PICKUPS_CONVERSION", 0x3e7);
+            PICKUP("GRUNTZ_PICKUPS_CONVERSION", VOICE_PICKUPZ_CONVERSION);
             m_powerupDuration = pickupParam;
             break;
         case PICKUP_DEATHTOUCH:
-            PICKUP("GRUNTZ_PICKUPS_DEATHTOUCH", 0x3e8);
+            PICKUP("GRUNTZ_PICKUPS_DEATHTOUCH", VOICE_PICKUPZ_DEATHTOUCH);
             m_powerupDuration = pickupParam;
             break;
         case PICKUP_GHOST:
-            PICKUP("GRUNTZ_PICKUPS_GHOST", 0x3ed);
+            PICKUP("GRUNTZ_PICKUPS_GHOST", VOICE_PICKUPZ_GHOST);
             m_powerupDuration = pickupParam;
             break;
         case PICKUP_INVULNERABILITY:
-            PICKUP("GRUNTZ_PICKUPS_INVULNERABILITY", 0x3ec);
+            PICKUP("GRUNTZ_PICKUPS_INVULNERABILITY", VOICE_PICKUPZ_INVULNERABILITY);
             m_powerupDuration = pickupParam;
             break;
         case PICKUP_REACTIVEARMOR:
-            PICKUP("GRUNTZ_PICKUPS_REACTIVEARMOR", 0x3eb);
+            PICKUP("GRUNTZ_PICKUPS_REACTIVEARMOR", VOICE_PICKUPZ_REACTIVEARMOR);
             m_powerupDuration = pickupParam;
             break;
         case PICKUP_ROIDZ:
-            PICKUP("GRUNTZ_PICKUPS_ROIDZ", 0x3ea);
+            PICKUP("GRUNTZ_PICKUPS_ROIDZ", VOICE_PICKUPZ_ROIDZ);
             m_powerupDuration = pickupParam;
             break;
         case PICKUP_SUPERSPEED:
-            PICKUP("GRUNTZ_PICKUPS_SUPERSPEED", 0x3e9);
+            PICKUP("GRUNTZ_PICKUPS_SUPERSPEED", VOICE_PICKUPZ_SUPERSPEED);
             m_powerupDuration = pickupParam;
             break;
         case PICKUP_MEGAPHONE: {
@@ -2975,113 +2976,113 @@ i32 CGrunt::BeginPickupAnimation(
             }
             switch (n) {
                 case PICKUP_BOMB:
-                    id = 0x39b;
+                    id = VOICE_MEGAPHONEZ_BOMB;
                     break;
                 case PICKUP_BOOMERANG:
-                    id = 0x39c;
+                    id = VOICE_MEGAPHONEZ_BOOMERANG;
                     break;
                 case PICKUP_BRICK:
-                    id = 0x39d;
+                    id = VOICE_MEGAPHONEZ_BRICK;
                     break;
                 case PICKUP_CLUB:
-                    id = 0x39e;
+                    id = VOICE_MEGAPHONEZ_CLUB;
                     break;
                 case PICKUP_GAUNTLETZ:
-                    id = 0x39f;
+                    id = VOICE_MEGAPHONEZ_GAUNTLETZ;
                     break;
                 case PICKUP_GLOVEZ:
-                    id = 0x3a0;
+                    id = VOICE_MEGAPHONEZ_GLOVEZ;
                     break;
                 case PICKUP_GOOBER:
-                    id = 0x3a2;
+                    id = VOICE_MEGAPHONEZ_GOOBER;
                     break;
                 case PICKUP_GRAVITYBOOTZ:
-                    id = 0x3a3;
+                    id = VOICE_MEGAPHONEZ_GRAVITYBOOTZ;
                     break;
                 case PICKUP_GUNHAT:
-                    id = 0x3a4;
+                    id = VOICE_MEGAPHONEZ_GUNHAT;
                     break;
                 case PICKUP_NERFGUN:
-                    id = 0x3a7;
+                    id = VOICE_MEGAPHONEZ_NERFGUN;
                     break;
                 case PICKUP_ROCK:
-                    id = 0x3a9;
+                    id = VOICE_MEGAPHONEZ_ROCK;
                     break;
                 case PICKUP_SHIELD:
-                    id = 0x3ab;
+                    id = VOICE_MEGAPHONEZ_SHIELD;
                     break;
                 case PICKUP_SHOVEL:
-                    id = 0x3ac;
+                    id = VOICE_MEGAPHONEZ_SHOVEL;
                     break;
                 case PICKUP_SPRING:
-                    id = 0x3ad;
+                    id = VOICE_MEGAPHONEZ_SPRING;
                     break;
                 case PICKUP_SPY:
-                    id = 0x3ae;
+                    id = VOICE_MEGAPHONEZ_SPY;
                     break;
                 case PICKUP_SWORD:
-                    id = 0x3b0;
+                    id = VOICE_MEGAPHONEZ_SWORD;
                     break;
                 case PICKUP_TIMEBOMB:
-                    id = 0x3b1;
+                    id = VOICE_MEGAPHONEZ_TIMEBOMB;
                     break;
                 case PICKUP_TOOB:
-                    id = 0x3b2;
+                    id = VOICE_MEGAPHONEZ_TOOB;
                     break;
                 case PICKUP_WAND:
-                    id = 0x3b3;
+                    id = VOICE_MEGAPHONEZ_WAND;
                     break;
                 case PICKUP_WARPSTONE:
-                    id = 0x3b4;
+                    id = VOICE_MEGAPHONEZ_WARPSTONE;
                     forced = 1;
                     break;
                 case PICKUP_WELDER:
-                    id = 0x3b5;
+                    id = VOICE_MEGAPHONEZ_WELDER;
                     break;
                 case PICKUP_WINGZ:
-                    id = 0x3b6;
+                    id = VOICE_MEGAPHONEZ_WINGZ;
                     break;
                 case PICKUP_BABYWALKER:
-                    id = 0x398;
+                    id = VOICE_MEGAPHONEZ_BABYWALKER;
                     break;
                 case PICKUP_BEACHBALL:
-                    id = 0x399;
+                    id = VOICE_MEGAPHONEZ_BEACHBALL;
                     break;
                 case PICKUP_BIGWHEEL:
-                    id = 0x39a;
+                    id = VOICE_MEGAPHONEZ_BIGWHEEL;
                     break;
                 case PICKUP_GOKART:
-                    id = 0x3a1;
+                    id = VOICE_MEGAPHONEZ_GOKART;
                     break;
                 case PICKUP_JACKINTHEBOX:
-                    id = 0x3a5;
+                    id = VOICE_MEGAPHONEZ_JACKINTHEBOX;
                     break;
                 case PICKUP_JUMPROPE:
-                    id = 0x3a6;
+                    id = VOICE_MEGAPHONEZ_JUMPROPE;
                     break;
                 case PICKUP_POGOSTICK:
-                    id = 0x3a8;
+                    id = VOICE_MEGAPHONEZ_POGOSTICK;
                     break;
                 case PICKUP_SCROLL:
-                    id = 0x3aa;
+                    id = VOICE_MEGAPHONEZ_SCROLL;
                     break;
                 case PICKUP_SQUEAKTOY:
-                    id = 0x3af;
+                    id = VOICE_MEGAPHONEZ_SQUEAKTOY;
                     break;
                 case PICKUP_YOYO:
-                    id = 0x3b7;
+                    id = VOICE_MEGAPHONEZ_YOYO;
                     break;
                 case PICKUP_REDBRICK:
-                    id = 0x3bb;
+                    id = VOICE_MEGAPHONEZ_GAUNTLETBREAKERBRICK;
                     break;
                 case PICKUP_BLUEBRICK:
-                    id = 0x3b9;
+                    id = VOICE_MEGAPHONEZ_TELEPORTBRICK;
                     break;
                 case PICKUP_GOLDBRICK:
-                    id = 0x3ba;
+                    id = VOICE_MEGAPHONEZ_INDESTRUCTIBLEBRICK;
                     break;
                 case PICKUP_BLACKBRICK:
-                    id = 0x3b8;
+                    id = VOICE_MEGAPHONEZ_BOMBBRICK;
                     break;
                 default:
                     break;
@@ -3089,53 +3090,53 @@ i32 CGrunt::BeginPickupAnimation(
             break;
         }
         case PICKUP_REDBRICK:
-            PICKUP("GRUNTZ_PICKUPS_REDBRICK", 0x3e3);
+            PICKUP("GRUNTZ_PICKUPS_REDBRICK", VOICE_PICKUPZ_GAUNTLETBREAKERBRICK);
             break;
         case PICKUP_BLUEBRICK:
-            PICKUP("GRUNTZ_PICKUPS_BLUEBRICK", 0x3e1);
+            PICKUP("GRUNTZ_PICKUPS_BLUEBRICK", VOICE_PICKUPZ_TELEPORTBRICK);
             break;
         case PICKUP_GOLDBRICK:
-            PICKUP("GRUNTZ_PICKUPS_GOLDBRICK", 0x3e2);
+            PICKUP("GRUNTZ_PICKUPS_GOLDBRICK", VOICE_PICKUPZ_INDESTRUCTIBLEBRICK);
             break;
         case PICKUP_BLACKBRICK:
-            PICKUP("GRUNTZ_PICKUPS_BLACKBRICK", 0x3e0);
+            PICKUP("GRUNTZ_PICKUPS_BLACKBRICK", VOICE_PICKUPZ_BOMBBRICK);
             break;
         case PICKUP_RANDOMCOLORZ:
-            PICKUP("GRUNTZ_PICKUPS_RANDOMCOLORZ", 0x3f1);
+            PICKUP("GRUNTZ_PICKUPS_RANDOMCOLORZ", VOICE_PICKUPZ_RANDOMCOLORZ);
             forced = 1;
             break;
         case PICKUP_SCREENSHAKE:
-            PICKUP("GRUNTZ_PICKUPS_SCREENSHAKE", 0x3f0);
+            PICKUP("GRUNTZ_PICKUPS_SCREENSHAKE", VOICE_PICKUPZ_SCREENSHAKE);
             forced = 1;
             break;
         case PICKUP_BLACKSCREEN:
-            PICKUP("GRUNTZ_PICKUPS_BLACKSCREEN", 0x3ef);
+            PICKUP("GRUNTZ_PICKUPS_BLACKSCREEN", VOICE_PICKUPZ_BLACKSCREEN);
             forced = 1;
             break;
         case PICKUP_MINICAM:
-            PICKUP("GRUNTZ_PICKUPS_MINICAM", 0x3ee);
+            PICKUP("GRUNTZ_PICKUPS_MINICAM", VOICE_PICKUPZ_MINICAM);
             forced = 1;
             break;
         case PICKUP_W:
-            PICKUP("GRUNTZ_PICKUPS_W", 0x3bf);
+            PICKUP("GRUNTZ_PICKUPS_W", VOICE_PICKUPZ_GENERIC);
             break;
         case PICKUP_A:
-            PICKUP("GRUNTZ_PICKUPS_A", 0x3bf);
+            PICKUP("GRUNTZ_PICKUPS_A", VOICE_PICKUPZ_GENERIC);
             break;
         case PICKUP_R:
-            PICKUP("GRUNTZ_PICKUPS_R", 0x3bf);
+            PICKUP("GRUNTZ_PICKUPS_R", VOICE_PICKUPZ_GENERIC);
             break;
         case PICKUP_P:
-            PICKUP("GRUNTZ_PICKUPS_P", 0x3bf);
+            PICKUP("GRUNTZ_PICKUPS_P", VOICE_PICKUPZ_GENERIC);
             break;
         case PICKUP_HELPBOX:
-            PICKUP("GRUNTZ_PICKUPS_HELPBOX", 0x3be);
+            PICKUP("GRUNTZ_PICKUPS_HELPBOX", VOICE_PICKUPZ_HELPBOOK);
             break;
         case PICKUP_COIN:
-            PICKUP("GRUNTZ_PICKUPS_COIN", 0x3bf);
+            PICKUP("GRUNTZ_PICKUPS_COIN", VOICE_PICKUPZ_GENERIC);
             break;
         case PICKUP_STOPWATCH:
-            PICKUP("GRUNTZ_PICKUPS_STOPWATCH", 0x3bf);
+            PICKUP("GRUNTZ_PICKUPS_STOPWATCH", VOICE_PICKUPZ_GENERIC);
             break;
         default:
             return 0;
@@ -3259,7 +3260,7 @@ i32 CGrunt::StartEntranceAnimation(GruntEntranceMode mode) {
                 "GRUNTZ_ENTRANCEZ_ONE"
             );
             if (onScreen) {
-                g_gameReg->VoiceMgr()->PlayVoice(this, 0x37a, -1, 0, -1, -1);
+                g_gameReg->VoiceMgr()->PlayVoice(this, VOICE_ENTRANCEZ_ONE, -1, 0, -1, -1);
             }
             key = "GRUNTZ_ENTRANCEZ";
         } else if (r > 0xa0) {
@@ -3268,7 +3269,7 @@ i32 CGrunt::StartEntranceAnimation(GruntEntranceMode mode) {
                 "GRUNTZ_ENTRANCEZ_TWO"
             );
             if (onScreen) {
-                g_gameReg->VoiceMgr()->PlayVoice(this, 0x37b, -1, 0, -1, -1);
+                g_gameReg->VoiceMgr()->PlayVoice(this, VOICE_ENTRANCEZ_TWO, -1, 0, -1, -1);
             }
             key = "GRUNTZ_ENTRANCEZ";
         } else {
@@ -3277,7 +3278,7 @@ i32 CGrunt::StartEntranceAnimation(GruntEntranceMode mode) {
                 "GRUNTZ_ENTRANCEZ_THREE"
             );
             if (onScreen) {
-                g_gameReg->VoiceMgr()->PlayVoice(this, 0x37c, -1, 0, -1, -1);
+                g_gameReg->VoiceMgr()->PlayVoice(this, VOICE_ENTRANCEZ_THREE, -1, 0, -1, -1);
             }
             key = "GRUNTZ_ENTRANCEZ";
         }
@@ -3333,7 +3334,7 @@ i32 CGrunt::StartEntranceAnimation(GruntEntranceMode mode) {
         );                                                                                         \
         if (found == cached) {                                                                     \
             if (m_playerIndex == g_curPlayer) {                                                    \
-                g_gameReg->VoiceMgr()->PlayVoice(this, 0x33f, -1, 0, -1, -1);                      \
+                g_gameReg->VoiceMgr()->PlayVoice(this, VOICE_CURSOR_GOOD, -1, 0, -1, -1);                      \
                 m_triggerMgr->SelectUnit(m_playerIndex, m_unitIndex, 0, 0);                        \
             }                                                                                      \
             m_spawnProtectionActive = true;                                                        \
@@ -3459,7 +3460,7 @@ i32 CGrunt::StartBombGruntRun() {
     SET_ANIMATION_ACT("M");
     m_timePerTile = static_cast<i32>(g_buteMgr.GetDword("BOMBGRUNT", "RunningTimePerTile", 0x64));
     m_bombRunStarting = true;
-    PLAY_GRUNT_CUE_IN_VIEW(8);
+    PLAY_GRUNT_CUE_IN_VIEW(GRUNT_VOICE_ITEM);
     SwitchAnimation(AT(m_poseItem, GRUNT_ITEM1));
     char* cn = FacingData()->ItemName().GetBuffer(0);
     SetImageSetByName(cn);
@@ -3507,7 +3508,7 @@ i32 CGrunt::SetWingzEnabled(b32 enable) {
         AT(m_poseIdle, GRUNT_IDLE4) = NULL;
         AT(m_poseIdle, GRUNT_IDLE5) = NULL;
 
-        PLAY_GRUNT_CUE_IN_VIEW(8);
+        PLAY_GRUNT_CUE_IN_VIEW(GRUNT_VOICE_ITEM);
     } else {
         ClearWingz();
 
@@ -3724,7 +3725,7 @@ i32 CGrunt::UpdateFreezeAnimation() {
     if (m_freezeDelayDone == false) {
         if (m_idleDelayTiming.Expired()) {
             SwitchAnimationByName("GRUNTZ_DEATHZ_UNFREEZE", 0);
-            PLAY_VOICE_IN_VIEW(0x35c);
+            PLAY_VOICE_IN_VIEW(VOICE_DEATHZ_UNFREEZE);
             m_freezeUnfrozen = true;
             m_freezeDelayDone = true;
         }
