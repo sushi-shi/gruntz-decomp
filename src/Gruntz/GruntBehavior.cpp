@@ -2395,36 +2395,35 @@ i32 CGrunt::StartToolUseAnimation(i32 tileX, i32 tileY) {
     if (m_activePickupType == PICKUP_BOMB) {
         SET_ANIMATION_ACT("M");
         m_object->StopFlashing();
-        m_timePerTile = g_buteMgr.GetDword("BOMBGRUNT", "RunningTimePerTile", 0x64);
+        m_timePerTile = g_buteMgr.GetDword("BOMBGRUNT", "RunningTimePerTile", 100);
         m_busy = true;
         m_bombRunStarting = true;
         SetEntrancePos(1, 1);
     } else if (m_activePickupType == PICKUP_TOOB) {
         m_busy = true;
         SET_ANIMATION_ACT("N");
-        m_toobWaterMode = (m_toobWaterMode == false);
+        m_toobWaterMode = m_toobWaterMode == false;
     } else if (m_activePickupType == PICKUP_WAND) {
-        i32 voiceBase;
+        i32 firstVoice;
         if (GetRandom(99) < 80) {
             pose = GRUNT_ITEM2;
-            voiceBase = VOICE_WANDSPELL_FREEZE;
+            firstVoice = VOICE_WANDSPELL_FREEZE;
         } else {
             pose = GRUNT_ITEM1;
-            voiceBase = VOICE_WANDSPELL_FREEZE2;
+            firstVoice = VOICE_WANDSPELL_FREEZE2;
         }
 
-        i32 spellOverride = m_wandSpellOverride;
-        m_activeSpell = spellOverride;
-        if (spellOverride == 0) {
-            i32 spellCount = 3;
+        m_activeSpell = m_wandSpellOverride;
+        if (m_activeSpell == IDX(SPELL_RANDOM)) {
+            i32 spellCount = SPELL_COUNT_QUESTZ;
             if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
-                spellCount = 6;
+                spellCount = SPELL_COUNT_BATTLEZ;
             }
-            m_activeSpell = GetRandom(1, spellCount);
+            m_activeSpell = GetRandom(IDX(SPELL_FREEZE), spellCount);
         }
 
-        i32 cueId = voiceBase + m_activeSpell - 1;
-        PLAY_VOICE_IN_VIEW(cueId);
+        i32 voiceGroup = firstVoice + m_activeSpell - IDX(SPELL_FREEZE);
+        PLAY_VOICE_IN_VIEW(voiceGroup);
 
         SET_ANIMATION_ACT("I");
         m_busy = true;
@@ -3250,7 +3249,7 @@ i32 CGrunt::StartBombGruntRun() {
     m_toolTargetTile.m_x = dx;
     m_toolTargetTile.m_y = dy;
     SET_ANIMATION_ACT("M");
-    m_timePerTile = static_cast<i32>(g_buteMgr.GetDword("BOMBGRUNT", "RunningTimePerTile", 0x64));
+    m_timePerTile = static_cast<i32>(g_buteMgr.GetDword("BOMBGRUNT", "RunningTimePerTile", 100));
     m_bombRunStarting = true;
     PLAY_GRUNT_CUE_IN_VIEW(GRUNT_VOICE_ITEM);
     SwitchAnimation(AT(m_poseItem, GRUNT_ITEM1));
