@@ -365,7 +365,7 @@ i32 CTileTriggerLogic::Tick() {
                             CTileTriggerTransition* lg = static_cast<CTileTriggerTransition*>(
                                 o->GetLogicRecord()->UserLogic()
                             );
-                            if (lg->StartTransitionAnimation(
+                            if (lg->Init(
                                     "GAME_REDPYRAMIDZ",
                                     static_cast<const char*>(anim)
                                 )
@@ -587,7 +587,7 @@ i32 CTileTriggerLogic::Tick() {
     }
 
     if (trans != NULL) {
-        if (trans->StartTransitionAnimation(
+        if (trans->Init(
                 static_cast<const char*>(key),
                 static_cast<const char*>(anim)
             )

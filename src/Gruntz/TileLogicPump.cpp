@@ -2,8 +2,6 @@
 
 #include <rva.h>
 
-#include <Gruntz/TileLogicPump.h>
-
 #include <DDrawMgr/AniAdvance.h>
 #include <DDrawMgr/DDrawWorkerHost.h>
 #include <Enums.h>
@@ -35,6 +33,7 @@
 #include <Gruntz/MapMgr.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/SerialArchive.h>
+#include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/SoundCue.h>
 #include <Gruntz/SoundCueRegistry.h>
 #include <Gruntz/SoundState.h>
@@ -47,6 +46,7 @@
 #include <Gruntz/Timer.h>
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TypeKeyColl.h>
+#include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceManager.h>
 #include <Gruntz/WarpStonePad.h>
 #include <Image/CImage.h>
@@ -123,15 +123,13 @@ template<> DATA(0x0024e6a0)
 CActReg CActRegPool<CWarpStonePad>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0010d8c0, 0x102)
-void CWarpStonePad::FireActivation(i32 coord) {
-    DispatchRegisteredAct(this, coord);
+void CWarpStonePad::FireActivation(i32 id) {
+    DispatchRegisteredAct(this, id);
 }
 
 RVA(0x0010da20, 0x18d)
 void CWarpStonePad::RegisterActs() {
-    ACT_NAME_ID(id, "A")
-    (CActRegPool<CWarpStonePad>::s_table[id]) =
-        static_cast<i32 (CUserLogic::*)()>(&CWarpStonePad::AdvanceAnim);
+    REGISTER_ACT(CActRegPool<CWarpStonePad>::s_table, "A", &CWarpStonePad::AdvanceAnim);
 }
 
 RVA(0x0010dc20, 0x3)
@@ -157,15 +155,13 @@ template<> DATA(0x0024e798)
 CActReg CActRegPool<CTileTriggerSwitch>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0010dea0, 0x102)
-void CTileTriggerSwitch::FireActivation(i32 coord) {
-    DispatchRegisteredAct(this, coord);
+void CTileTriggerSwitch::FireActivation(i32 id) {
+    DispatchRegisteredAct(this, id);
 }
 
 RVA(0x0010e000, 0x18d)
 void CTileTriggerSwitch::RegisterActs() {
-    ACT_NAME_ID(id, "A")
-    (CActRegPool<CTileTriggerSwitch>::s_table[id]) =
-        static_cast<i32 (CUserLogic::*)()>(&CTileTriggerSwitch::AdvanceAnim);
+    REGISTER_ACT(CActRegPool<CTileTriggerSwitch>::s_table, "A", &CTileTriggerSwitch::AdvanceAnim);
 }
 
 RVA(0x0010e200, 0x3)
@@ -197,15 +193,13 @@ template<> DATA(0x0024e810)
 CActReg CActRegPool<CTileTrigger>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0010e4a0, 0x102)
-void CTileTrigger::FireActivation(i32 coord) {
-    DispatchRegisteredAct(this, coord);
+void CTileTrigger::FireActivation(i32 id) {
+    DispatchRegisteredAct(this, id);
 }
 
 RVA(0x0010e600, 0x18d)
 void CTileTrigger::RegisterActs() {
-    ACT_NAME_ID(id, "A")
-    (CActRegPool<CTileTrigger>::s_table[id]) =
-        static_cast<i32 (CUserLogic::*)()>(&CTileTrigger::AdvanceAnim);
+    REGISTER_ACT(CActRegPool<CTileTrigger>::s_table, "A", &CTileTrigger::AdvanceAnim);
 }
 
 // @early-stop
@@ -231,14 +225,13 @@ template<> DATA(0x0024e7c0)
 CActReg CActRegPool<CBrickz>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0010ea80, 0x102)
-void CBrickz::FireActivation(i32 coord) {
-    DispatchRegisteredAct(this, coord);
+void CBrickz::FireActivation(i32 id) {
+    DispatchRegisteredAct(this, id);
 }
 
 RVA(0x0010ebe0, 0x18d)
 void CBrickz::RegisterActs() {
-    ACT_NAME_ID(id, "A")
-    (CActRegPool<CBrickz>::s_table[id]) = static_cast<i32 (CUserLogic::*)()>(&CBrickz::Trigger);
+    REGISTER_ACT(CActRegPool<CBrickz>::s_table, "A", &CBrickz::Trigger);
 }
 
 RVA(0x0010ede0, 0x3)
@@ -259,9 +252,9 @@ CCheckpointTrigger::CCheckpointTrigger(CGameObject* obj)
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
 
-    CWwdSpriteObject* o = m_object;
-    i32 zk = o->GetFrameImage()->GetAnchorY() + o->m_screenY + 0x186a0;
-    o->SetSortKey(zk);
+    m_object->SetSortKey(
+        m_object->m_screenY + m_object->GetFrameImage()->GetAnchorY() + SORTKEY_ROLLING_BALL_BASE
+    );
     memset(m_switchKeys, 0, sizeof(m_switchKeys));
     if (!m_object->HasMovementBounds()) {
         m_object->m_extent.left = 0;
@@ -293,8 +286,7 @@ CCheckpointTrigger::CCheckpointTrigger(CGameObject* obj)
 
     b32 found = false;
     m_switchCount = 0;
-    while (found == false && m_switchCount < 15) {
-
+    while (found == false && m_switchCount < CHECKPOINT_SWITCH_MAX) {
         if (m_switchKeys[m_switchCount] != 0) {
             m_switchCount++;
         } else {
@@ -311,23 +303,18 @@ template<> DATA(0x0024e7e8)
 CActReg CActRegPool<CCheckpointTrigger>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0010f1e0, 0x102)
-void CCheckpointTrigger::FireActivation(i32 coord) {
-    DispatchRegisteredAct(this, coord);
+void CCheckpointTrigger::FireActivation(i32 id) {
+    DispatchRegisteredAct(this, id);
 }
 
 RVA(0x0010f340, 0x2ac)
 void CCheckpointTrigger::RegisterActs() {
-    ACT_NAME_ID(id, "A")
-    (CActRegPool<CCheckpointTrigger>::s_table[id]) =
-        static_cast<i32 (CUserLogic::*)()>(&CCheckpointTrigger::TryActivateCheckpoint);
-
-    ACT_NAME_ID(id2, "B")
-    (CActRegPool<CCheckpointTrigger>::s_table[id2]) =
-        static_cast<i32 (CUserLogic::*)()>(&CCheckpointTrigger::AdvanceCheckpointAnimation);
+    REGISTER_ACT(CActRegPool<CCheckpointTrigger>::s_table, "A", &CCheckpointTrigger::Unset);
+    REGISTER_ACT(CActRegPool<CCheckpointTrigger>::s_table, "B", &CCheckpointTrigger::Set);
 }
 
 RVA(0x0010f6a0, 0x235)
-i32 CCheckpointTrigger::TryActivateCheckpoint() {
+i32 CCheckpointTrigger::Unset() {
     CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
 
     for (i32 i = 0; i < m_switchCount; i++) {
@@ -335,13 +322,13 @@ i32 CCheckpointTrigger::TryActivateCheckpoint() {
         if (key == 0) {
             return 0;
         }
-        CTileTriggerSwitchLogic* child =
+        CTileTriggerSwitchLogic* checkpointSwitch =
             play->GetTileTriggers()->FindSwitchLogic(key, TRIGID_CHECKPOINT_SWITCH_8);
-        if (child == NULL) {
-            g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), 0x44c);
+        if (checkpointSwitch == NULL) {
+            g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), IDX(TRIGSITE_CHECKPOINT_KEY_MISS));
             return 0;
         }
-        if (child->m_active == false) {
+        if (checkpointSwitch->m_active == false) {
             return 0;
         }
     }
@@ -355,17 +342,18 @@ i32 CCheckpointTrigger::TryActivateCheckpoint() {
         if (g_gameReg->GetEasyMode() != false && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
             seconds += seconds;
             minutes += minutes;
-            if (seconds > 0x3b) {
+            if (seconds > 59) {
                 minutes++;
-                seconds -= 0x3c;
+                seconds -= 60;
             }
         }
         play->m_levelTimer->AddTime(minutes, seconds);
     }
 
-    CObject* cue = m_wwdObject->GetWorld()->SoundRegistry()->Lookup("GAME_FLAGRISE");
+    SoundCue* cue =
+        static_cast<SoundCue*>(m_wwdObject->GetWorld()->SoundRegistry()->Lookup("GAME_FLAGRISE"));
     if (cue != NULL) {
-        static_cast<SoundCue*>(cue)->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
+        cue->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
     }
     g_gameReg->OnCheckpointReached();
 
@@ -384,65 +372,61 @@ i32 CCheckpointTrigger::TryActivateCheckpoint() {
         pick = reg->Rand() % span;
     }
 
-    CTileTriggerSwitchLogic* pad =
+    CTileTriggerSwitchLogic* pickedSwitch =
         play->GetTileTriggers()->FindSwitchLogic(m_switchKeys[pick], TRIGID_CHECKPOINT_SWITCH_8);
-    if (pad == NULL) {
-        g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), 0x44c);
+    if (pickedSwitch == NULL) {
+        g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), IDX(TRIGSITE_CHECKPOINT_KEY_MISS));
         return 0;
     }
 
-    i32 gy = pad->GetTileY();
-    i32 gx = pad->GetTileX();
-    CGruntzMapMgr* grid = g_gameReg->GetTileGrid();
-    i32 owner = grid->OccupantAt(gx, gy);
-    if (owner == -1) {
+    i32 occupant = g_gameReg->GetTileGrid()->OccupantAt(
+        pickedSwitch->GetTileX(),
+        pickedSwitch->GetTileY()
+    );
+    if (occupant == -1) {
         return 0;
     }
-
     GruntIdentity identity;
-    identity.m_playerIndex = GruntIdentity::UnpackPlayerIndex(owner);
-    owner = GruntIdentity::UnpackUnitIndex(owner);
-    identity.m_unitIndex = owner;
-    CGrunt* g = FindGruntByIdentity(g_gameReg, identity);
-    if (g == NULL) {
+    identity.m_playerIndex = GruntIdentity::UnpackPlayerIndex(occupant);
+    occupant = GruntIdentity::UnpackUnitIndex(occupant);
+    identity.m_unitIndex = occupant;
+    CGrunt* grunt = FindGruntByIdentity(g_gameReg, identity);
+    if (grunt == NULL) {
         return 0;
     }
 
-    i32 sy = g->GetSpriteObject()->m_screenY;
-    i32 sx = g->GetSpriteObject()->m_screenX;
-    const RECT* view = &g_gameReg->World()->GetLevel()->m_mainPlane->m_planeViewRect;
-    if (!PtInRect(view, sx, sy)) {
-        return 0;
+    i32 y = grunt->GetSpriteObject()->m_screenY;
+    i32 x = grunt->GetSpriteObject()->m_screenX;
+    if (PtInRect(g_gameReg->World()->GetLevel()->m_mainPlane->GetPlaneViewRect(), x, y)) {
+        g_gameReg->VoiceMgr()->PlayVoice(grunt, VOICE_CHECKPOINT_GOOD, -1, 0, -1, -1);
     }
-    g_gameReg->VoiceMgr()->PlayVoice(g, 0x334, -1, 0, -1, -1);
     return 0;
 }
 
 RVA(0x0010f970, 0x17)
-i32 CCheckpointTrigger::AdvanceCheckpointAnimation() {
+i32 CCheckpointTrigger::Set() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     return 0;
 }
 
 RVA(0x0010f9a0, 0x8f)
 i32 CCheckpointTrigger::SerializeDispatch(
-    CFileMemBase* arc,
+    CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
     CGameObject* object
 ) {
-    CFileMemBase* sa = static_cast<CFileMemBase*>(arc);
     switch (mode) {
         case SERIAL_LOAD:
-            sa->Read(m_switchKeys, sizeof(m_switchKeys));
-            sa->Read(&m_switchCount, sizeof(m_switchCount));
+            ar->Read(m_switchKeys, sizeof(m_switchKeys));
+            ar->Read(&m_switchCount, sizeof(m_switchCount));
             break;
         case SERIAL_SAVE:
-            sa->Write(m_switchKeys, sizeof(m_switchKeys));
-            sa->Write(&m_switchCount, sizeof(m_switchCount));
+            ar->Write(m_switchKeys, sizeof(m_switchKeys));
+            ar->Write(&m_switchCount, sizeof(m_switchCount));
             break;
     }
-    SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_FROM(arc, sa, mode, typeId, object)
+    SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
 }
 
 RVA(0x0010fa60, 0x19)
@@ -456,9 +440,7 @@ RVA(0x0010faf0, 0x128)
 CTileTriggerTransition::CTileTriggerTransition(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_SMALL_ACTIVE_REGION));
-
-    CGameObject* o = m_object;
-    o->SetSortKey(0);
+    m_object->SetSortKey(0);
 }
 
 RVA_DYNINIT(0x0010fc70, 0xa, CActRegPool<CTileTriggerTransition>::s_table)
@@ -469,28 +451,23 @@ template<> DATA(0x0024e720)
 CActReg CActRegPool<CTileTriggerTransition>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0010fd10, 0x102)
-void CTileTriggerTransition::FireActivation(i32 coord) {
-    DispatchRegisteredAct(this, coord);
+void CTileTriggerTransition::FireActivation(i32 id) {
+    DispatchRegisteredAct(this, id);
 }
 
 RVA(0x0010fe70, 0x18d)
 void CTileTriggerTransition::RegisterActs() {
-    ACT_NAME_ID(id, "A")
-    (CActRegPool<CTileTriggerTransition>::s_table[id]) =
-        static_cast<i32 (CUserLogic::*)()>(&CTileTriggerTransition::UpdateTransitionAnimation);
+    REGISTER_ACT(CActRegPool<CTileTriggerTransition>::s_table, "A", &CTileTriggerTransition::UpdateTransitionAnimation);
 }
 
 RVA(0x00110070, 0x71)
-i32 CTileTriggerTransition::StartTransitionAnimation(
-    const char* imageSetName,
-    const char* animationName
-) {
+b32 CTileTriggerTransition::Init(const char* imageSetName, const char* animationName) {
     if (SwitchAnimationByName(animationName, 0) == 0) {
-        return 0;
+        return false;
     }
     APPLY_FIRST_ANIMATION_FRAME_SPRITE(imageSetName, animation, firstFrame)
     SET_ANIMATION_ACT("A");
-    return 1;
+    return true;
 }
 
 RVA(0x00110110, 0x39)

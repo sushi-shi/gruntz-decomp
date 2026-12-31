@@ -21,7 +21,6 @@ class CWarpStonePad : public CUserLogic, public CWapX {
     }
 
 public:
-public:
     CWarpStonePad() {}
     CWarpStonePad(CGameObject* obj);
 

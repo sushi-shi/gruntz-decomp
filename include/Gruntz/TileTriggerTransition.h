@@ -16,7 +16,6 @@ public:
         return LOGIC_TILETRIGGERTRANSITION;
     }
 
-public:
     CTileTriggerTransition() {}
     CTileTriggerTransition(CGameObject* obj);
 
@@ -28,7 +27,7 @@ public:
     }
     virtual void FireActivation(i32 id) OVERRIDE;
     static void RegisterActs();
-    i32 StartTransitionAnimation(const char* imageSetName, const char* animationName);
+    b32 Init(const char* imageSetName, const char* animationName);
     i32 UpdateTransitionAnimation();
 };
 

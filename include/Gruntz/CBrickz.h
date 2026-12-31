@@ -9,7 +9,6 @@
 
 class CBrickz : public CUserLogic, public CWapX {
 public:
-public:
     CBrickz() {}
     CBrickz(CGameObject* obj);
 
