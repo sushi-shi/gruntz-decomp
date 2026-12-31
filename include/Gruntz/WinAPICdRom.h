@@ -3,7 +3,7 @@
 
 #include <Ints.h>
 
-i32 IsGruntzCDInAnyDrive();
+b32 IsGruntzCDInAnyDrive();
 
 char GetGruntzDriveLetter();
 

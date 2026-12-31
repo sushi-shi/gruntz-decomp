@@ -8,20 +8,27 @@
 
 #include <stdio.h>
 
-namespace {
-#include <Utils/FileExists.h>
-} // namespace
-
 DATA(0x0022b25c)
 char g_cdDriveLetter;
 
 RVA(0x0001fd50, 0xf)
-i32 IsGruntzCDInAnyDrive() {
-    char letter = GetGruntzDriveLetter();
-    return letter != 0;
+b32 IsGruntzCDInAnyDrive() {
+    char cdDrive = GetGruntzDriveLetter();
+    return cdDrive != 0;
 }
 
-RVA_COMPGEN(0x0001fd70, 0x45, ?FileExists@?A0xf07d6c09a448808b@@YAHPBD@Z)
+RVA(0x0001fd70, 0x45)
+b32 CdFileExists(const char* szPath) {
+    OFSTRUCT of;
+
+    if (!szPath) {
+        return false;
+    }
+    if (!*szPath) {
+        return false;
+    }
+    return OpenFile(szPath, &of, OF_EXIST) != HFILE_ERROR;
+}
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
@@ -62,54 +69,50 @@ char CheckCdRomRegistry() {
         }
         cdDrive++;
     }
-    cdDrive = 0;
-    return cdDrive;
+    return 0;
 }
 
 RVA(0x0001ffe0, 0x192)
 char GetGruntzDriveLetter() {
-    if (g_cdDriveLetter == 0) {
-        DWORD valueSize;
-        char value[32];
-        char drivePath[32];
-        char exePath[256];
-        CRegMgr reg;
-        char drivePathScan[256];
-        char letter;
-
-        if (reg.Init("Monolith Productions", "Gruntz", "1.0", NULL, HKEY_LOCAL_MACHINE, NULL)) {
-            valueSize = 0x1e;
-            value[0] = 0;
-            if (reg.Get("CdRom Drive", value, valueSize, NULL)
-                && static_cast<i8>(value[0]) > 0x14) {
-                char regLetter = value[0];
-                sprintf(drivePath, "%c:\\", regLetter);
-                if (GetDriveTypeA(drivePath) == DRIVE_CDROM) {
-                    letter = regLetter;
-                    sprintf(exePath, "%c:\\GAME\\GRUNTZ.EXE", letter);
-                    if (FileExists(exePath)) {
-                        goto found;
-                    }
-                }
-            }
-        }
-
-        for (letter = 'A'; letter <= 'Z'; letter++) {
-            sprintf(drivePathScan, "%c:\\", letter);
-            if (GetDriveTypeA(drivePathScan) == DRIVE_CDROM) {
-                sprintf(exePath, "%c:\\GAME\\GRUNTZ.EXE", letter);
-                if (FileExists(exePath)) {
-                    goto found;
-                }
-            }
-        }
-        return 0;
-
-    found:
-        g_cdDriveLetter = letter;
-        return letter;
+    if (g_cdDriveLetter != 0) {
+        return g_cdDriveLetter;
     }
-    return g_cdDriveLetter;
+
+    DWORD bufsize;
+    char sDrive[32];
+    char drivePath[32];
+    char exePath[256];
+    CRegMgr reg;
+    char sDir[256];
+    char cdDrive;
+
+    if (reg.Init("Monolith Productions", "Gruntz", "1.0", NULL, HKEY_LOCAL_MACHINE, NULL)) {
+        bufsize = 30;
+        sDrive[0] = '\0';
+        if (reg.Get("CdRom Drive", sDrive, bufsize, NULL) && sDrive[0] > 20) {
+            cdDrive = sDrive[0];
+            sprintf(drivePath, "%c:\\", cdDrive);
+            if (GetDriveTypeA(drivePath) == DRIVE_CDROM) {
+                sprintf(exePath, "%c:\\GAME\\GRUNTZ.EXE", cdDrive);
+                if (CdFileExists(exePath)) {
+                    g_cdDriveLetter = cdDrive;
+                    return cdDrive;
+                }
+            }
+        }
+    }
+
+    for (cdDrive = 'A'; cdDrive <= 'Z'; cdDrive++) {
+        sprintf(sDir, "%c:\\", cdDrive);
+        if (GetDriveTypeA(sDir) == DRIVE_CDROM) {
+            sprintf(exePath, "%c:\\GAME\\GRUNTZ.EXE", cdDrive);
+            if (CdFileExists(exePath)) {
+                g_cdDriveLetter = cdDrive;
+                return cdDrive;
+            }
+        }
+    }
+    return 0;
 }
 
 RVA_COMPGEN(0x000201f0, 0x5, ??1CRegMgr@@QAE@XZ)
