@@ -937,7 +937,7 @@ i32 CCheckpointTriggerSwitchLogic::BuildSmall(
             py,
             0,
             "BehindCandy",
-            WWD_GAME_OBJECT_FLAGS_WORLD_SPACE_SKIP_COLLISION
+            WWD_GAME_OBJECT_FLAGS_WORLD_SPACE_NO_HIT
         );
         if (!spr) {
             return 0;

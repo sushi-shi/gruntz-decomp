@@ -33,7 +33,7 @@ template<class Logic> inline void CheckLargeAnimation(Logic* logic) {
             IDX(LOGIC_RECORD_FLAG_LARGE_ACTIVE_REGION)
         );
         logic->m_wwdObject->ClearFlags(
-            IDX(WWD_GAME_OBJECT_FLAG_SMALL_ACTIVE_REGION) | IDX(WWD_GAME_OBJECT_FLAG_KEEP_ACTIVE)
+            IDX(WWD_GAME_OBJECT_FLAG_SMALL_ACTIVE_REGION) | IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE)
         );
         logic->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_LARGE_ACTIVE_REGION));
     }

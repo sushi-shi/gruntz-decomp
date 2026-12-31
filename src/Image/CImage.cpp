@@ -285,11 +285,11 @@ i32 CImage::Reload(CRezItm* src, i32 keyed) {
 RVA(0x00153470, 0x31a)
 void CImage::RenderImage(CRenderState* info, CRenderBuffer* dst) {
     SpriteStateFlags mode = info->m_stateFlags;
-    if (HAS(mode, SPRITE_STATE_HIDDEN)) {
+    if (HAS(mode, SPRITE_STATE_NO_DRAW)) {
         info->m_dirty.Invalidate();
         return;
     }
-    if (HAS(mode, SPRITE_STATE_FLASHING)) {
+    if (HAS(mode, SPRITE_STATE_FLASH)) {
         if (g_engineFrameDelta >= info->m_flashCountdown) {
             info->m_flashCountdown = info->m_flashInterval;
             mode ^= SPRITE_STATE_FLASH_VISIBLE;
@@ -303,8 +303,8 @@ void CImage::RenderImage(CRenderState* info, CRenderBuffer* dst) {
             return;
         }
     }
-    i32 mirrorX = HAS(mode, SPRITE_STATE_MIRROR_X);
-    i32 mirrorY = HAS(mode, SPRITE_STATE_MIRROR_Y);
+    i32 mirrorX = HAS(mode, SPRITE_STATE_MIRROR);
+    i32 mirrorY = HAS(mode, SPRITE_STATE_INVERT);
     if (mirrorX && mirrorY) {
         if (m_owned) {
             BlitShadeNorm(info, dst);

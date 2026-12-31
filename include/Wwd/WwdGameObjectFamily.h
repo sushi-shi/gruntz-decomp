@@ -17,6 +17,7 @@
 #include <Wap32/WapObj.h>
 #include <Wwd/WwdGameObjectFlags.h>
 #include <Wwd/WwdObjMgr.h>
+#include <Wwd/WwdObjectType.h>
 
 GZ_ENUM_FORWARD(MoveMode);
 
@@ -150,7 +151,7 @@ public:
 
     i32 AttackBits(CGameObject* target) const;
     i32 CollisionBits(CGameObject* target) const {
-        return static_cast<i32>(target->m_objectType) & m_collMask;
+        return static_cast<i32>(target->m_objectType) & IDX(m_collMask);
     }
     RECT& ExtentAt(const i32& x, const i32& y, RECT& bounds) const {
         i32 left = m_extent.left + x;
@@ -231,12 +232,12 @@ public:
     i32 m_reservede0;
 
     MoveMode m_moveMode;
-    u32 m_objectType;
+    GZ_ENUM_STORAGE(WwdObjectType, u32) m_objectType;
 
-    i32 m_hitTypeFlags;
-    i32 m_attackTypeMask;
+    WwdObjectType m_hitTypeFlags;
+    WwdObjectType m_attackTypeMask;
 
-    u32 m_collMask;
+    GZ_ENUM_STORAGE(WwdObjectType, u32) m_collMask;
     i32 m_strideX;
     i32 m_strideY;
     i32 m_reserved100;
@@ -288,7 +289,7 @@ public:
 };
 
 inline i32 CGameObject::AttackBits(CGameObject* target) const {
-    i32 bits = static_cast<i32>(target->m_objectType) & m_attackTypeMask;
+    i32 bits = static_cast<i32>(target->m_objectType) & IDX(m_attackTypeMask);
     return bits;
 }
 

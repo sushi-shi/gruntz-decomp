@@ -64,17 +64,17 @@ struct WwdDirtyRect {
 class CRenderState : public CWapObj {
 public:
     b32 IsHidden() const {
-        return HAS(m_stateFlags, SPRITE_STATE_HIDDEN);
+        return HAS(m_stateFlags, SPRITE_STATE_NO_DRAW);
     }
     void Hide() {
-        m_stateFlags |= SPRITE_STATE_HIDDEN;
+        m_stateFlags |= SPRITE_STATE_NO_DRAW;
     }
     void Show() {
-        m_stateFlags &= ~SPRITE_STATE_HIDDEN;
+        m_stateFlags &= ~SPRITE_STATE_NO_DRAW;
     }
 
     void StopFlashing() {
-        m_stateFlags &= ~SPRITE_STATE_FLASHING;
+        m_stateFlags &= ~SPRITE_STATE_FLASH;
     }
 
     inline void SetDrawFillReversed(ShadeMode mode, CShadeTable* table);

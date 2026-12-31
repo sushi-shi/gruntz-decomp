@@ -159,8 +159,8 @@ CGruntStartingPoint::CGruntStartingPoint(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetImageSetByName("GAME_EXIT");
     SET_ANIMATION_ACT("A");
-    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_SKIP_COLLISION));
-    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_KEEP_ACTIVE));
+    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
+    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     Hide();
 }
 
@@ -192,7 +192,7 @@ i32 CGruntStartingPoint::Idle() {
 RVA(0x0003e520, 0x1fd)
 CGruntCreationPoint::CGruntCreationPoint(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
-    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_KEEP_ACTIVE));
+    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     CWwdSpriteObject* o = m_object;
     o->SetSortKey(SORTKEY_GRUNT_CREATION);
     SwitchAnimationByName("GAME_CYCLE100", 0);
@@ -273,7 +273,7 @@ i32 CGruntCreationPoint::AdvanceAnim() {
 RVA(0x0003ecf0, 0x292)
 CExitTrigger::CExitTrigger(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
-    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_KEEP_ACTIVE));
+    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     SET_ANIMATION_ACT("A");
     SNAP_OBJECT_TO_TILE_CENTER(m_object)
     CWwdSpriteObject* o = m_object;
@@ -544,7 +544,7 @@ char g_puddleSpriteKey[] = "GRUNTZ_GRUNTPUDDLE_GRUNTPUDDLE2";
 
 RVA(0x0003fc70, 0x1db)
 CWormhole::CWormhole(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
-    SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_KEEP_ACTIVE);
+    SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
     SetImageSetByName("GAME_WORMHOLE");
     SwitchAnimationByName("GAME_WORMHOLE", 0);
     CWwdSpriteObject* o = m_object;
@@ -648,7 +648,7 @@ i32 CWormhole::SpawnPartners() {
 RVA(0x00040490, 0x1ab)
 CGruntPuddle::CGruntPuddle(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
-    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_KEEP_ACTIVE));
+    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     CWwdSpriteObject* o = m_object;
     o->SetSortKey(SORTKEY_GRUNT_PUDDLE);
     SetImageSetByName("GRUNTZ_GRUNTPUDDLE");
@@ -785,7 +785,7 @@ i32 CGruntPuddle::SerializeDispatch(
 // @early-stop
 RVA(0x00041020, 0x170)
 CTeleporter::CTeleporter(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
-    SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_KEEP_ACTIVE);
+    SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
     CWwdSpriteObject* o = m_object;
     o->SetSortKey(SORTKEY_TELEPORT);
     SNAP_OBJECT_TO_TILE_CENTER(m_object)
@@ -994,7 +994,7 @@ CSecretTeleporterTrigger::CSecretTeleporterTrigger(CGameObject* obj)
         SNAP_OBJECT_TO_TILE_CENTER(m_object)
         CWwdSpriteObject* o = m_object;
         o->SetSortKey(0);
-        SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_KEEP_ACTIVE));
+        SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
         Hide();
         SET_ANIMATION_ACT("A");
         g_gameReg->GetGameStats()->AddAvailableSecret();
@@ -1028,7 +1028,7 @@ CSecretLevelTrigger::CSecretLevelTrigger(CGameObject* obj)
         SNAP_OBJECT_TO_TILE_CENTER(m_object)
         CWwdSpriteObject* o = m_object;
         o->SetSortKey(0);
-        SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_KEEP_ACTIVE));
+        SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
         Hide();
         SET_ANIMATION_ACT("A");
     } else {
@@ -1136,7 +1136,7 @@ CWarlord::CWarlord(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE),
 
     CWwdSpriteObject* o = m_object;
     o->SetSortKey(SORTKEY_WARLORD);
-    SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_KEEP_ACTIVE);
+    SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
 
     WarlordOwner owner = static_cast<WarlordOwner>(m_object->GetSmarts());
     i32 cfg = IDX(g_gameReg->GetPlayer(IDX(owner)).GetColor());
@@ -1679,7 +1679,7 @@ CFortressFlag::CFortressFlag(CGameObject* obj)
     }
     SET_ANIMATION_ACT("A");
     SwitchAnimationByName("GAME_CYCLE100", 0);
-    SetObjectFlags(WWD_GAME_OBJECT_FLAGS_SKIP_COLLISION_KEEP_ACTIVE);
+    SetObjectFlags(WWD_GAME_OBJECT_FLAGS_NO_HIT_ALWAYS_ACTIVE);
     i32 idx = IDX(g_gameReg->GetPlayer(m_object->m_smarts).GetColor());
     CShadeTable* sel = g_gameReg->GruntPalettes()->GetShadeTable(idx, 0);
     CWwdSpriteObject* spr = m_object;

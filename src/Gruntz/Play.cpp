@@ -1329,7 +1329,7 @@ i32 CPlay::LoadLevel(i32 level, i32) {
             0,
             0x13880,
             "CursorSnapSprite",
-            WWD_GAME_OBJECT_FLAGS_WORLD_SPACE_SKIP_COLLISION
+            WWD_GAME_OBJECT_FLAGS_WORLD_SPACE_NO_HIT
         );
         self->m_cursorSnapSprite = scrollSink;
         if (scrollSink != NULL) {
@@ -3335,7 +3335,7 @@ i32 CPlay::ResolveSharedAssetDirectories() {
 }
 
 RVA(0x000d0050, 0x3a)
-i32 CPlay::CountObjectsByCategory(i32 category) {
+i32 CPlay::CountObjectsByCategory(WwdObjectType category) {
     CObList* container = m_world->ChildGroup()->GetList();
     if (container == NULL) {
         return 0;
@@ -3344,7 +3344,7 @@ i32 CPlay::CountObjectsByCategory(i32 category) {
     i32 count = 0;
     while (pos != NULL) {
         CGameObject* sprite = m_world->ChildGroup()->NextChild(pos);
-        if (sprite != NULL && sprite->m_objectType == static_cast<u32>(category)) {
+        if (sprite != NULL && sprite->m_objectType == category) {
             count++;
         }
     }

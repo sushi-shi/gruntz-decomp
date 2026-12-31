@@ -4,7 +4,7 @@
 #include <Enums.h>
 
 GZ_ENUM_BEGIN(TileCollisionKind)
-    TILEKIND_PASSABLE = 0,
+    TILEKIND_CLEAR = 0,
     TILEKIND_SOLID = 1,
     TILEKIND_GROUND = 2,
     TILEKIND_CLIMB = 3,

@@ -601,12 +601,12 @@ i32 DispatchAmbientSoundLogic(CGameObject* obj) {
     CLogicRecord* record = obj->GetLogicRecord();
     CWwdSpriteObject* sprite = static_cast<CWwdSpriteObject*>(obj);
     if (record->m_eventCode == 0) {
-        obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_SKIP_COLLISION));
+        obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
         obj->Hide();
         if (record->GetDispatch() == DispatchGlobalAmbientSoundLogic) {
-            obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_KEEP_ACTIVE));
+            obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
         } else {
-            obj->ClearFlags(IDX(WWD_GAME_OBJECT_FLAG_KEEP_ACTIVE));
+            obj->ClearFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
         }
         SoundCue* layer = sprite->m_soundCue;
         if (layer && g_gameReg) {
@@ -685,10 +685,8 @@ i32 DispatchSpotAmbientSoundLogic(CGameObject* obj) {
 
     obj->Hide();
     obj->m_flags =
-        (obj->m_flags & ~IDX(WWD_GAME_OBJECT_FLAG_KEEP_ACTIVE))
-        | IDX(
-            WWD_GAME_OBJECT_FLAG_SKIP_COLLISION | WWD_GAME_OBJECT_FLAG_DISPATCH_LEAVE_ACTIVE_REGION
-        );
+        (obj->m_flags & ~IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE))
+        | IDX(WWD_GAME_OBJECT_FLAG_NO_HIT | WWD_GAME_OBJECT_FLAG_DISPATCH_LEAVE_ACTIVE_REGION);
     record->m_positionedSound = NULL;
     SoundCue* layer = sprite->m_soundCue;
     if (layer != NULL && g_gameReg != NULL) {

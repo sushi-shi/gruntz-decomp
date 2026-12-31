@@ -106,8 +106,8 @@ i32 DispatchWarpStonePadLogic(CGameObject* owner) {
 RVA(0x0010d650, 0x16c)
 CWarpStonePad::CWarpStonePad(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
-    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_KEEP_ACTIVE));
-    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_SKIP_COLLISION));
+    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
+    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
         Hide();
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
@@ -144,8 +144,8 @@ CTileTriggerSwitch::CTileTriggerSwitch(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SET_ANIMATION_ACT("A");
 
-    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_KEEP_ACTIVE));
-    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_SKIP_COLLISION));
+    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
+    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
     Hide();
 }
 
@@ -178,8 +178,8 @@ RVA(0x0010e220, 0x17d)
 CTileTrigger::CTileTrigger(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SET_ANIMATION_ACT("A");
-    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_KEEP_ACTIVE));
-    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_SKIP_COLLISION));
+    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
+    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
     Hide();
 
     i32 tileX = m_object->m_screenX >> TILE_SHIFT_PX;
@@ -212,8 +212,8 @@ void CTileTrigger::RegisterActs() {
 RVA(0x0010e800, 0x17d)
 CBrickz::CBrickz(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SET_ANIMATION_ACT("A");
-    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_KEEP_ACTIVE));
-    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_SKIP_COLLISION));
+    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
+    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
     Hide();
 
     i32 tileX = m_object->m_screenX >> TILE_SHIFT_PX;
@@ -256,8 +256,8 @@ RVA(0x0010ee20, 0x27d)
 CCheckpointTrigger::CCheckpointTrigger(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SET_ANIMATION_ACT("A");
-    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_KEEP_ACTIVE));
-    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_SKIP_COLLISION));
+    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
+    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
 
     CWwdSpriteObject* o = m_object;
     i32 zk = o->GetFrameImage()->GetAnchorY() + o->m_screenY + 0x186a0;

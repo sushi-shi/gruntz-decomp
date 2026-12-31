@@ -11,9 +11,9 @@
 #include <stddef.h>
 
 GZ_ENUM_CONST_BEGIN(TileImageSetKind)
-    TILE_IMAGESET_UNIFORM = 1,
-    TILE_IMAGESET_RECT = 2,
-    TILE_IMAGESET_PIXELS = 3
+    TILE_IMAGESET_SINGLE = 1,
+    TILE_IMAGESET_DOUBLE = 2,
+    TILE_IMAGESET_MASK = 3
 GZ_ENUM_CONST_END(TileImageSetKind)
 
 struct WwdTileImageRecord {
@@ -46,7 +46,7 @@ struct CUniformTileImageSet : public CTileImageSet {
 
     RVA(0x00161340, 0x6)
     virtual i32 GetKind() OVERRIDE {
-        return TILE_IMAGESET_UNIFORM;
+        return TILE_IMAGESET_SINGLE;
     }
 
     RVA(0x00161380, 0x6)
@@ -102,7 +102,7 @@ struct CRectTileImageSet : public CTileImageSet {
     virtual void FreePixels() OVERRIDE {}
     RVA(0x00161430, 0x6)
     virtual i32 GetKind() OVERRIDE {
-        return TILE_IMAGESET_RECT;
+        return TILE_IMAGESET_DOUBLE;
     }
     RVA(0x00161470, 0x2c)
     virtual TileCollisionKind GetCollisionAt(i32 x, i32 y) OVERRIDE {

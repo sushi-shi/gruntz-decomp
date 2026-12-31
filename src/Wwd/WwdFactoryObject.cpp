@@ -81,7 +81,7 @@ RVA_COMPGEN(0x0015b4f0, 0xde, ??1CGameObject@@UAE@XZ)
 
 RVA(0x0015b650, 0x4d)
 void CGameObject::Notify(CGameObject* p) {
-    if (m_flags & IDX(WWD_GAME_OBJECT_FLAG_DAMAGE_HEALTH_DIRECTLY)) {
+    if (m_flags & IDX(WWD_GAME_OBJECT_FLAG_AUTO_HIT_DAMAGE)) {
         m_health -= p->GetDamage();
         if (m_health <= 0) {
             m_logicRecord->SetLogicEvent(ACT_HEALTH_DEPLETED);
@@ -439,7 +439,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
                 i32 x = sprite->m_screenX;
                 i32 dy = positionRecord->m_positionParameterY;
                 i32 dx = positionRecord->m_positionParameterX;
-                if (HAS(sprite->m_stateFlags, SPRITE_STATE_MIRROR_X)) {
+                if (HAS(sprite->m_stateFlags, SPRITE_STATE_MIRROR)) {
                     sprite->m_screenX = x - dx;
                 } else {
                     sprite->m_screenX = x + dx;

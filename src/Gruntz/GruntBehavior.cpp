@@ -776,10 +776,10 @@ updatePowerup:
                 SET_DRAW_FILL_FRACTION(obj, SHADE_PAL_ALPHA_16, frac);
             } else {
                 CWwdSpriteObject* obj = m_object;
-                if (!HAS(obj->m_stateFlags, SPRITE_STATE_FLASHING)) {
+                if (!HAS(obj->m_stateFlags, SPRITE_STATE_FLASH)) {
                     obj->m_flashInterval = 0x7d;
                     obj->m_flashCountdown = 0;
-                    m_object->m_stateFlags |= SPRITE_STATE_FLASHING;
+                    m_object->m_stateFlags |= SPRITE_STATE_FLASH;
                 }
             }
             if (leftMs == 0) {
@@ -1173,7 +1173,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
 
     SET_ANIMATION_ACT("C");
 
-    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_SKIP_COLLISION));
+    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
     {
         CWwdSpriteObject* o = m_object;
         o->SetSortKey(SORTKEY_GRUNT_DEATH);

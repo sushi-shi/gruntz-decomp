@@ -23,6 +23,7 @@
 #include <Gruntz/View.h>
 #include <Gruntz/ViewportResizeMode.h>
 #include <Rez/FrameClock.h>
+#include <Wwd/WwdObjectType.h>
 
 class MidiManager;
 class MidiSequence;
@@ -116,7 +117,7 @@ public:
         return 0;
     }
 
-    virtual i32 CountObjectsByCategory(i32 category);
+    virtual i32 CountObjectsByCategory(WwdObjectType category);
 
     virtual i32 ResolveSharedAssetDirectories();
 

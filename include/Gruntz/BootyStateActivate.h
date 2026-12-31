@@ -31,7 +31,7 @@ inline CWwdSpriteObject* CreateSimpleAnimationSprite(i32 sortKey) {
         0,
         sortKey,
         "SimpleAnimation",
-        WWD_GAME_OBJECT_FLAGS_SKIP_COLLISION_KEEP_ACTIVE
+        WWD_GAME_OBJECT_FLAGS_NO_HIT_ALWAYS_ACTIVE
     );
 }
 

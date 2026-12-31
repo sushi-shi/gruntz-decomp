@@ -134,7 +134,7 @@ i32 CLevelPlane::Read(const WwdPlaneHeader* pd, const char* blockBase, LevelCoor
     i32 originX = pd->m_scrollX;
     float sy = static_cast<float>(originY);
     float sx = static_cast<float>(originX);
-    if ((m_flags & IDX(WWD_PLANE_FLAG_MAIN)) == 0) {
+    if ((m_flags & IDX(WWD_PLANE_FLAG_MAIN_PLANE)) == 0) {
         sx *= m_scrollScaleX;
         sy *= m_scrollScaleY;
     }
@@ -232,7 +232,7 @@ RVA(0x00161c90, 0x1e4)
 void CLevelPlane::UpdatePlaneViewRect() {
     WwdPlaneFlags flags = static_cast<WwdPlaneFlags>(m_flags);
     i32 wrapX, wrapY;
-    wrapX = HAS(flags, WWD_PLANE_FLAG_WRAP_X);
+    wrapX = HAS(flags, WWD_PLANE_FLAG_X_WRAPPING);
 
     if (wrapX) {
         if (m_scrollCenterX < 0.0f) {
@@ -255,7 +255,7 @@ void CLevelPlane::UpdatePlaneViewRect() {
         }
     }
 
-    wrapY = HAS(flags, WWD_PLANE_FLAG_WRAP_Y);
+    wrapY = HAS(flags, WWD_PLANE_FLAG_Y_WRAPPING);
     if (wrapY) {
         if (m_scrollCenterY < 0.0f) {
             do {
@@ -704,8 +704,8 @@ i32 CLevelPlane::ReadObjectRecord(const PlaneObjectRecord* record) {
     obj->m_faceDirection = *fields++;
     logicRecord->m_timeDelay = *fields++;
     logicRecord->m_frameDelay = *fields++;
-    obj->m_objectType = *fields++;
-    obj->m_hitTypeFlags = *fields++;
+    obj->m_objectType = static_cast<WwdObjectType>(*fields++);
+    obj->m_hitTypeFlags = static_cast<WwdObjectType>(*fields++);
 
     u32 w = static_cast<u32>(*fields++);
     if (w > 0) {
@@ -731,13 +731,13 @@ i32 CLevelPlane::ActivateVisibleObjects() {
     u32 flags = m_flags;
 
     i32 x, y;
-    if (flags & IDX(WWD_PLANE_FLAG_WRAP_X)) {
+    if (flags & IDX(WWD_PLANE_FLAG_X_WRAPPING)) {
         x = static_cast<i32>(m_scrollCenterX);
     } else {
         i32 right = m_planeViewRect.right;
         x = (right + m_planeViewRect.left) / 2 + 1;
     }
-    if (flags & IDX(WWD_PLANE_FLAG_WRAP_Y)) {
+    if (flags & IDX(WWD_PLANE_FLAG_Y_WRAPPING)) {
         y = static_cast<i32>(m_scrollCenterY);
     } else {
         i32 bottom = m_planeViewRect.bottom;
@@ -756,13 +756,13 @@ i32 CLevelPlane::DeactivateDistantObjects() {
     u32 flags = m_flags;
 
     i32 x, y;
-    if (flags & IDX(WWD_PLANE_FLAG_WRAP_X)) {
+    if (flags & IDX(WWD_PLANE_FLAG_X_WRAPPING)) {
         x = static_cast<i32>(m_scrollCenterX);
     } else {
         i32 right = m_planeViewRect.right;
         x = (right + m_planeViewRect.left) / 2 + 1;
     }
-    if (flags & IDX(WWD_PLANE_FLAG_WRAP_Y)) {
+    if (flags & IDX(WWD_PLANE_FLAG_Y_WRAPPING)) {
         y = static_cast<i32>(m_scrollCenterY);
     } else {
         i32 bottom = m_planeViewRect.bottom;
@@ -841,7 +841,7 @@ i32 CLevelPlane::ValidateTiles(char* errOut) {
     for (i32 row = 0; row < m_tileRows; row++) {
         for (i32 col = 0; col < m_tileColumns; col++) {
             i32 handle = m_tileHandles[m_tileRowOffsets[row] + col];
-            if (handle == s_tileClear || static_cast<u32>(handle) == UNINIT_FILL) {
+            if (handle == s_tileInvisible || static_cast<u32>(handle) == WWD_TILE_FILLED) {
                 continue;
             }
             u32 setIdx = static_cast<u32>(handle) >> 16;

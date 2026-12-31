@@ -128,7 +128,7 @@ i32 DispatchGuardPointLogic(CGameObject* owner) {
 
 RVA(0x000aad20, 0x15c)
 CAniCycle::CAniCycle(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
-    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_SKIP_COLLISION));
+    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
     if (m_wwdObject->GetAnimationCursor().GetAnimation() == NULL) {
         SwitchAnimationByName("GAME_CYCLE100", 0);
     }
@@ -247,7 +247,7 @@ CFrontCandy::CFrontCandy(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_
 // @early-stop
 RVA(0x000ac1d0, 0x1a5)
 CDoNothing::CDoNothing(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
-    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_SKIP_COLLISION));
+    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
     CheckLargeAnimation(this);
 }
 
@@ -481,7 +481,7 @@ i32 GameIconFlashEffect(CGameObject* obj) {
         }
         return 1;
     }
-    obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_SKIP_COLLISION));
+    obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
     static_cast<CWwdSpriteObject*>(obj)->SetAnimationByName("GAME_ICONFLASH", 0);
     record->SetEventCode(IDX(GAME_ICON_FLASH_ACTIVE));
     return 1;
@@ -500,7 +500,7 @@ CGuardPoint::CGuardPoint(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_
 RVA(0x000ae7f0, 0x13d)
 CSingleAnimation::CSingleAnimation(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
-    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_KEEP_ACTIVE));
+    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     SET_ANIMATION_ACT("A");
 }
 

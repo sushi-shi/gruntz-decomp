@@ -1,0 +1,13 @@
+#ifndef GRUNTZ_WWD_WWDFLAGS_H
+#define GRUNTZ_WWD_WWDFLAGS_H
+
+#include <Enums.h>
+#include <Ints.h>
+
+GZ_ENUM_FLAGS_BEGIN(WwdFlags, u32)
+    WWD_FLAG_USE_Z_COORDS = 0x1,
+    WWD_FLAG_COMPRESS = 0x2
+GZ_ENUM_FLAGS_END(WwdFlags, u32)
+GZ_ENUM_FLAGS_OPS(WwdFlags)
+
+#endif // GRUNTZ_WWD_WWDFLAGS_H

@@ -68,6 +68,7 @@ rva	unit	function	lost_max	cur
 0x07f960	gruntindicatorlogic	?Update@CGruntToySprite@@QAEHXZ	100.0000	99.3000
 0x0f42f0	gruntscantarget	?StepSmartChaserBehavior@CGrunt@@QAEHXZ	95.8975	95.7170
 0x032ce0	grunttilescan	?ScanRegion@CBattlezAiController@@QAEHPAVCGrunt@@@Z	81.9104	80.2577
+0x119b50	gruntvoice	??0CVoiceTrigger@@QAE@PAUCGameObject@@@Z	98.3167	92.5083
 0x0ed9f0	gruntwanderstep	?StepHitAndRunnerBehavior@CGrunt@@QAEHXZ	91.6176	91.5551
 0x023d90	gruntzcmdmgr	?EnqueuePlaceGruntAtScreenPoint@CGruntzCmdMgr@@QAEXHHHHH@Z	100.0000	83.7895
 0x083450	gruntzmgr	?Run@CGruntzMgr@@UAEHPAVCGameWnd@@PAD@Z	100.0000	99.1669

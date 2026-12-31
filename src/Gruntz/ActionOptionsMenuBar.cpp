@@ -379,7 +379,7 @@ i32 CActionOptionsMenuBar::Deserialize(CFileMemBase* s) {
 
 RVA(0x0000a000, 0xac)
 void CLevelPlane::WorldToViewport(LONG* px, LONG* py) {
-    if (m_flags & IDX(WWD_PLANE_FLAG_WRAP_X)) {
+    if (m_flags & IDX(WWD_PLANE_FLAG_X_WRAPPING)) {
         if (*px < 0) {
             *px += m_planePixelWidth;
         } else if (*px >= m_planePixelWidth) {
@@ -391,7 +391,7 @@ void CLevelPlane::WorldToViewport(LONG* px, LONG* py) {
         }
     }
 
-    if (m_flags & IDX(WWD_PLANE_FLAG_WRAP_Y)) {
+    if (m_flags & IDX(WWD_PLANE_FLAG_Y_WRAPPING)) {
         if (*py < 0) {
             *py += m_planePixelHeight;
         } else if (*py >= m_planePixelHeight) {

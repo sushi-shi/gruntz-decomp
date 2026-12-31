@@ -12,7 +12,7 @@ public:
     CDoNothingNormal() : CUserLogic(CUserLogic::INLINE_BASE) {}
 
     CDoNothingNormal(CGameObject* owner) : CUserLogic(owner), CWapX(owner) {
-        SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_SKIP_COLLISION));
+        SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
     }
     RVA(0x0000f7e0, 0x6)
     virtual LogicTypeId GetTypeTag() OVERRIDE {

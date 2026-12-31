@@ -78,7 +78,7 @@ void CLightFx::Activate(
         object->m_imageSet = imageSet;
         object->SetImageFrame(firstFrameIndex);
     }
-    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_KEEP_ACTIVE));
+    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     m_shadeTableIndex = shadeTableIndex;
     m_deleteWhenComplete = deleteWhenComplete;
 

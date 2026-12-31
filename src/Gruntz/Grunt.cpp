@@ -189,11 +189,16 @@ CGrunt::CGrunt(CGameObject* owner) : CMovingLogic(owner, CMovingLogic::GRUNT_SCA
     memset(m_poseToy, 0, sizeof(m_poseToy));
     m_pickupAnimation = NULL;
     m_selected = false;
-    m_wwdObject->m_objectType = WWD_OBJECT_TYPE_GRUNT;
-    m_wwdObject->m_hitTypeFlags = 0x3d1;
+    m_wwdObject->m_objectType = WWD_OBJECT_TYPE_USER_1;
+    m_wwdObject->m_hitTypeFlags = WWD_OBJECT_TYPE_GENERIC | WWD_OBJECT_TYPE_SHOT
+                                  | WWD_OBJECT_TYPE_ESHOT | WWD_OBJECT_TYPE_SPECIAL
+                                  | static_cast<WwdObjectType>(0x300);
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_COLLIDE);
-    m_wwdObject->m_collMask |= 0x103f;
-    m_wwdObject->m_attackTypeMask = 1;
+    m_wwdObject->m_collMask |= WWD_OBJECT_TYPE_GENERIC | WWD_OBJECT_TYPE_PLAYER
+                               | WWD_OBJECT_TYPE_ENEMY | WWD_OBJECT_TYPE_POWERUP
+                               | WWD_OBJECT_TYPE_SHOT | WWD_OBJECT_TYPE_PSHOT
+                               | WWD_OBJECT_TYPE_USER_1;
+    m_wwdObject->m_attackTypeMask = WWD_OBJECT_TYPE_GENERIC;
     m_playerIndex = -1;
     m_unitIndex = -1;
     m_attackTarget.m_playerIndex = -1;

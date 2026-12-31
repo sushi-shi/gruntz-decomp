@@ -71,7 +71,8 @@ i32 CWwdSpatialMgr::ActivateKeepActiveFromGrid(CWwdGrid* grid) {
     CWwdGridIter it;
     for (WwdRegion* obj = it.Start(grid, 0); obj != NULL; obj = it.GetNext()) {
         CGameObject* record = obj->m_object;
-        if (HAS(static_cast<WwdGameObjectFlags>(record->m_flags), WWD_GAME_OBJECT_FLAG_KEEP_ACTIVE)
+        if (HAS(static_cast<WwdGameObjectFlags>(record->m_flags),
+                WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE)
             || HAS(
                 static_cast<LogicRecordFlags>(record->GetLogicRecord()->m_flags),
                 LOGIC_RECORD_FLAG_KEEP_ACTIVE
@@ -133,7 +134,10 @@ i32 CWwdSpatialMgr::DeactivateOutside(i32 centerX, i32 centerY) {
             }
         }
         if (obj != NULL
-            && !HAS(static_cast<WwdGameObjectFlags>(obj->m_flags), WWD_GAME_OBJECT_FLAG_KEEP_ACTIVE)
+            && !HAS(
+                static_cast<WwdGameObjectFlags>(obj->m_flags),
+                WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE
+            )
             && HAS(
                 static_cast<WwdGameObjectFlags>(obj->m_flags),
                 WWD_GAME_OBJECT_FLAG_WORLD_SPACE

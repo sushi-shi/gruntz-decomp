@@ -84,7 +84,7 @@ public:
     void SetCell(i32 tileX, i32 tileY, i32 tileHandle);
     void UpdatePlaneViewRect();
     void SetScrollPosition(i32 x, i32 y) {
-        if (!HAS(static_cast<WwdPlaneFlags>(m_flags), WWD_PLANE_FLAG_MAIN)) {
+        if (!HAS(static_cast<WwdPlaneFlags>(m_flags), WWD_PLANE_FLAG_MAIN_PLANE)) {
             m_scrollCenterX = static_cast<float>(x) * m_scrollScaleX;
             m_scrollCenterY = static_cast<float>(y) * m_scrollScaleY;
         } else {

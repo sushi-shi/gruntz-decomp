@@ -17,7 +17,7 @@ class CFileMemBase;
 class CRenderBuffer;
 struct WwdTileImageRecord;
 
-static const i32 s_tileClear = -1;
+static const i32 s_tileInvisible = -1;
 
 #define PROBE_TILE(LVL, X, Y, RESULT)                                                              \
     do {                                                                                           \
@@ -89,8 +89,8 @@ public:
     }
 
     TileCollisionKind CollisionAtHandle(i32 cell, i32 x, i32 y) {
-        if (cell == UNINIT_FILL || cell == s_tileClear) {
-            return TILEKIND_PASSABLE;
+        if (cell == WWD_TILE_FILLED || cell == s_tileInvisible) {
+            return TILEKIND_CLEAR;
         }
         return TileImageAt(cell)->GetCollisionAt(x, y);
     }
@@ -308,7 +308,8 @@ public:
     m_mainIndex = -1;                                                                              \
     m_mainPlane = NULL;                                                                            \
     for (i32 index = 0; index < m_planes.GetSize(); index++) {                                     \
-        static_cast<CLevelPlane*>(m_planes.GetAt(index))->ClearFlags(IDX(WWD_PLANE_FLAG_MAIN));    \
+        static_cast<CLevelPlane*>(m_planes.GetAt(index))                                           \
+            ->ClearFlags(IDX(WWD_PLANE_FLAG_MAIN_PLANE));                                          \
     }
 
 #define RELEASE_LEVEL_CHILDREN                                                                     \

@@ -5,6 +5,7 @@
 
 #include <Enums.h>
 #include <Ints.h>
+#include <Wwd/WwdFlags.h>
 
 #if GZ_STRICT_ENUMS && !defined(GRUNTZ_WWD_WWDPLANEFLAGS_H)
 GZ_ENUM_FORWARD_SPLIT(WwdPlaneFlags, u32);
@@ -86,14 +87,14 @@ struct PlaneObjectRecord {
             i32 m_nameLen;
             i32 m_logicLen;
             i32 m_imageSetLen;
-            i32 m_soundLen;
+            i32 m_animationLen;
             i32 m_x;
             i32 m_y;
             i32 m_z;
-            i32 m_gridIndex;
+            i32 m_i;
             i32 m_addFlags;
             i32 m_dynamicFlags;
-            i32 m_stateFlags;
+            i32 m_drawFlags;
             i32 m_userFlags;
             i32 m_score;
             i32 m_points;
@@ -101,10 +102,10 @@ struct PlaneObjectRecord {
             i32 m_damage;
             i32 m_smarts;
             i32 m_health;
-            RECT m_extent;
-            RECT m_area;
-            RECT m_switchRect;
-            RECT m_clip;
+            RECT m_moveRect;
+            RECT m_hitRect;
+            RECT m_attackRect;
+            RECT m_clipRect;
             RECT m_userRect1;
             RECT m_userRect2;
             i32 m_user[8];
@@ -126,8 +127,8 @@ struct PlaneObjectRecord {
             i32 m_frameDelay;
             i32 m_objectType;
             i32 m_hitTypeFlags;
-            i32 m_strideX;
-            i32 m_strideY;
+            i32 m_moveResX;
+            i32 m_moveResY;
         };
         i32 m_fields[(0x11c - 0x4) / 4];
     };

@@ -398,7 +398,7 @@ i32 CTriggerMgr::LoadCameraSprite() {
         cx,
         SORTKEY_OVERLAY,
         "DoNothing",
-        IDX(WWD_GAME_OBJECT_FLAG_SKIP_COLLISION)
+        IDX(WWD_GAME_OBJECT_FLAG_NO_HIT)
     );
     m_cameraSprite = spr;
     spr->GetLogicRecord()->Dispatch(spr);
@@ -604,7 +604,7 @@ i32 CTriggerMgr::UpdateTargetingCursor(LONG x, LONG y) {
                     i32 dx = x;
                     i32 dy = y;
                     WwdPlaneFlags wflags = static_cast<WwdPlaneFlags>(plane->m_flags);
-                    if (HAS(wflags, WWD_PLANE_FLAG_WRAP_X)) {
+                    if (HAS(wflags, WWD_PLANE_FLAG_X_WRAPPING)) {
                         i32 w = plane->GetPlanePixelWidth();
                         if (dx < 0) {
                             dx = dx + w;
@@ -616,7 +616,7 @@ i32 CTriggerMgr::UpdateTargetingCursor(LONG x, LONG y) {
                             dx = dx + w;
                         }
                     }
-                    if (HAS(wflags, WWD_PLANE_FLAG_WRAP_Y)) {
+                    if (HAS(wflags, WWD_PLANE_FLAG_Y_WRAPPING)) {
                         i32 h = plane->GetPlanePixelHeight();
                         if (dy < 0) {
                             dy = dy + h;

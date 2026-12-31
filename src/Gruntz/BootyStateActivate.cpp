@@ -459,7 +459,7 @@ i32 CBootyState::BuildWarpStoneGlitterAnimation() {
             0,
             (i != m_warpStonePieceIndex) ? 1 : 3,
             "DoNothing",
-            WWD_GAME_OBJECT_FLAGS_SKIP_COLLISION_KEEP_ACTIVE
+            WWD_GAME_OBJECT_FLAGS_NO_HIT_ALWAYS_ACTIVE
         );
         pieces[i] = piece;
         if (piece == NULL) {
@@ -755,14 +755,8 @@ i32 CBootyState::BuildStatRevealSprites() {
 
     CDDrawChildGroup* f = g_gameReg->World()->ChildGroup();
 
-    CWwdSpriteObject* sw = f->CreateSprite(
-        0,
-        0,
-        0,
-        0,
-        "SimpleAnimation",
-        WWD_GAME_OBJECT_FLAGS_SKIP_COLLISION_KEEP_ACTIVE
-    );
+    CWwdSpriteObject* sw =
+        f->CreateSprite(0, 0, 0, 0, "SimpleAnimation", WWD_GAME_OBJECT_FLAGS_NO_HIT_ALWAYS_ACTIVE);
     m_statIcons[0] = sw;
     if (sw == NULL) {
         return 0;
@@ -1191,7 +1185,7 @@ i32 CBootyState::UpdateWarpLetterRevealAnimation() {
             return 1;
         }
         if (res->IsPlaying() != 0) {
-            m_letterPlaceholderSprites[m_warpLetterIndex]->m_stateFlags ^= SPRITE_STATE_HIDDEN;
+            m_letterPlaceholderSprites[m_warpLetterIndex]->m_stateFlags ^= SPRITE_STATE_NO_DRAW;
         } else {
             m_letterPlaceholderSprites[m_warpLetterIndex]->Hide();
         }
@@ -1296,7 +1290,7 @@ i32 CBootyState::BuildBootyPerfectAnimation() {
         0xf0,
         0x64,
         "SimpleAnimation",
-        WWD_GAME_OBJECT_FLAGS_SKIP_COLLISION_KEEP_ACTIVE
+        WWD_GAME_OBJECT_FLAGS_NO_HIT_ALWAYS_ACTIVE
     );
     m_bootyPerfectSprite = spr;
     if (!spr) {
@@ -1860,14 +1854,10 @@ i32 CMultiBootyState::LoadGameAssetNamespaces(
         tabKey.Format("GAME_STATUSBAR_TABZ_MULTIPLAYERTAB_HEAD%d", t + 1);
         flagKey.Format("GAME_FORTRESSFLAGZ_%s", static_cast<const char*>(GetWarlordName(t)));
 
-        m_tabSprites[t] = g_gameReg->World()->ChildGroup()->CreateSprite(
-            0,
-            0,
-            0,
-            0,
-            "DoNothing",
-            WWD_GAME_OBJECT_FLAGS_SKIP_COLLISION_KEEP_ACTIVE
-        );
+        m_tabSprites[t] =
+            g_gameReg->World()
+                ->ChildGroup()
+                ->CreateSprite(0, 0, 0, 0, "DoNothing", WWD_GAME_OBJECT_FLAGS_NO_HIT_ALWAYS_ACTIVE);
         if (m_tabSprites[t] == NULL) {
             return 0;
         }
@@ -1876,14 +1866,10 @@ i32 CMultiBootyState::LoadGameAssetNamespaces(
         (m_tabSprites[t])->SetDrawFill(SHADE_PAL_16, tint);
         m_tabSprites[t]->Hide();
 
-        m_flagSprites[t] = g_gameReg->World()->ChildGroup()->CreateSprite(
-            0,
-            0,
-            0,
-            0,
-            "DoNothing",
-            WWD_GAME_OBJECT_FLAGS_SKIP_COLLISION_KEEP_ACTIVE
-        );
+        m_flagSprites[t] =
+            g_gameReg->World()
+                ->ChildGroup()
+                ->CreateSprite(0, 0, 0, 0, "DoNothing", WWD_GAME_OBJECT_FLAGS_NO_HIT_ALWAYS_ACTIVE);
         if (m_flagSprites[t] == NULL) {
             return 0;
         }

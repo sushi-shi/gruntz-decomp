@@ -1912,7 +1912,7 @@ i32 CGruntzMgr::ToggleObjectLayer() {
                 idx--;
             }
             CLevelPlane* layer = view->GetPlane(idx - 1);
-            if (layer && !(layer->m_flags & IDX(WWD_PLANE_FLAG_MAIN))) {
+            if (layer && !(layer->m_flags & IDX(WWD_PLANE_FLAG_MAIN_PLANE))) {
                 layer->m_flags ^= IDX(WWD_PLANE_FLAG_NO_DRAW);
                 return 1;
             }
@@ -1946,7 +1946,7 @@ i32 CGruntzMgr::ToggleBaseLayer() {
         CGameLevel* view = World()->GetLevel();
         if (view) {
             CLevelPlane* layer = view->GetPlane(0);
-            if (layer && !(layer->m_flags & IDX(WWD_PLANE_FLAG_MAIN))) {
+            if (layer && !(layer->m_flags & IDX(WWD_PLANE_FLAG_MAIN_PLANE))) {
                 layer->m_flags ^= IDX(WWD_PLANE_FLAG_NO_DRAW);
                 return 1;
             }
@@ -2719,7 +2719,7 @@ i32 CGruntzMgr::ToggleMonolithOverlay() {
             return 0;
         }
         spr->m_imageSets.SetAtGrow(0, static_cast<CObject*>(rec));
-        spr->AddFlags(IDX(WWD_PLANE_FLAG_WRAP_X | WWD_PLANE_FLAG_WRAP_Y));
+        spr->AddFlags(IDX(WWD_PLANE_FLAG_X_WRAPPING | WWD_PLANE_FLAG_Y_WRAPPING));
         spr->m_zCoord = 0xf4241;
         i32 parity = 1;
         for (i32 i = 0; i < spr->GetTileRows(); i++) {
@@ -3221,7 +3221,14 @@ i32 CGruntzMgr::PostSlotCommandB6(i32 slot) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00092180, 0x98)
-i32 CGruntzMgr::ScanObjectsInRadius(i32 x, i32 y, i32 radius, i32 mask, ScanCb cb, i32 user) {
+i32 CGruntzMgr::ScanObjectsInRadius(
+    i32 x,
+    i32 y,
+    i32 radius,
+    WwdObjectType mask,
+    ScanCb cb,
+    i32 user
+) {
     if (cb == NULL) {
         return 0;
     }
@@ -3231,7 +3238,7 @@ i32 CGruntzMgr::ScanObjectsInRadius(i32 x, i32 y, i32 radius, i32 mask, ScanCb c
     POSITION pos = children->GetHeadPosition();
     while (pos != NULL) {
         CGameObject* obj = children->NextChild(pos);
-        if (obj->m_objectType & mask) {
+        if (HAS(obj->m_objectType, mask)) {
             i32 adx = abs(obj->m_screenX - x);
             i32 ady = abs(obj->m_screenY - y);
             if (SQR(adx) + ady + ady < r2) {
@@ -3249,7 +3256,14 @@ i32 CGruntzMgr::ScanObjectsInRadius(i32 x, i32 y, i32 radius, i32 mask, ScanCb c
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00092250, 0xba)
-i32 CGruntzMgr::ScanObjectsInRect(i32 offX, i32 offY, RECT* rect, i32 mask, ScanCb cb, i32 user) {
+i32 CGruntzMgr::ScanObjectsInRect(
+    i32 offX,
+    i32 offY,
+    RECT* rect,
+    WwdObjectType mask,
+    ScanCb cb,
+    i32 user
+) {
     if (cb == NULL) {
         return 0;
     }
@@ -3262,7 +3276,7 @@ i32 CGruntzMgr::ScanObjectsInRect(i32 offX, i32 offY, RECT* rect, i32 mask, Scan
     POSITION pos = children->GetHeadPosition();
     while (pos != NULL) {
         CGameObject* obj = children->NextChild(pos);
-        if (obj->m_objectType & mask) {
+        if (HAS(obj->m_objectType, mask)) {
             i32 ox = obj->m_screenX;
             if (ox >= box.left && ox <= box.right) {
                 i32 oy = obj->m_screenY;

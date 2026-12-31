@@ -323,10 +323,10 @@ i32 CGameObject::Setup(i32 x, i32 y, i32 sortKey, CLogicRecord* logicTemplate) {
     m_hitSource = NULL;
     m_attackTarget = NULL;
     m_hitOther = NULL;
-    m_objectType = 0;
-    m_hitTypeFlags = 0;
-    m_attackTypeMask = 0;
-    m_collMask = 0;
+    m_objectType = WWD_OBJECT_TYPE_NONE;
+    m_hitTypeFlags = WWD_OBJECT_TYPE_NONE;
+    m_attackTypeMask = WWD_OBJECT_TYPE_NONE;
+    m_collMask = WWD_OBJECT_TYPE_NONE;
     m_extent.left = COORD_UNSET;
     m_area.left = COORD_UNSET;
     m_switchRect.left = COORD_UNSET;

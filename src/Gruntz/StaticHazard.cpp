@@ -80,7 +80,7 @@ CStaticHazard::CStaticHazard(CGameObject* obj)
         m_object->m_area.top + 14
     );
     SET_ANIMATION_ACT("A");
-    SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_KEEP_ACTIVE);
+    SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
     m_object->m_animationCursor.SetConsumeAnimationEvents(false);
     m_object->SetSmarts(IDX(g_areaHazardDeath));
     m_activeWindow = 0;

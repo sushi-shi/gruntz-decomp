@@ -11,6 +11,7 @@
 #include <Utils/MapTyped.h>
 #include <Wap32/WapObj.h>
 #include <Wwd/WwdGameObjectFlags.h>
+#include <Wwd/WwdObjectType.h>
 
 struct CLogicRecord;
 
@@ -126,7 +127,8 @@ public:
     CWwdGameObject* FindById(i32 id);
     CWwdGameObject* FindSpriteById(i32 id);
     CWwdGameObject* FindByLogicRecord(i32 id, CLogicRecord* logicRecord);
-    CWwdGameObject* FindByIdAndCollisionCategory(i32 id, u32 collisionCategory);
+    CWwdGameObject*
+    FindByIdAndCollisionCategory(i32 id, GZ_ENUM_PARAM(WwdObjectType, u32) collisionCategory);
 
     CGameObject* Find(i32 id, const char* key);
     BOOL LookupRegisteredObject(i32 objectId, CGameObject*& object) {

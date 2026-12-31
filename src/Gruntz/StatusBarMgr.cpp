@@ -2247,7 +2247,7 @@ i32 CStatusBarMgr::CreateCollapsedSprite() {
         m_collapsedSpriteY,
         SORTKEY_OVERLAY,
         "StatusBarSprite",
-        IDX(WWD_GAME_OBJECT_FLAG_SKIP_COLLISION)
+        IDX(WWD_GAME_OBJECT_FLAG_NO_HIT)
     );
     return m_collapsedSprite != NULL;
 }

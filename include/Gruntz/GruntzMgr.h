@@ -12,6 +12,7 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/TileTriggerLogic.h>
+#include <Wwd/WwdObjectType.h>
 
 #include <dplay.h>
 
@@ -173,9 +174,9 @@ public:
     i32 WarpCheat();
 
     typedef i32(__cdecl* ScanCb)(CGameObject* obj, i32 user);
-    i32 ScanObjectsInRadius(i32 x, i32 y, i32 radius, i32 mask, ScanCb cb, i32 user);
+    i32 ScanObjectsInRadius(i32 x, i32 y, i32 radius, WwdObjectType mask, ScanCb cb, i32 user);
 
-    i32 ScanObjectsInRect(i32 offX, i32 offY, RECT* rect, i32 mask, ScanCb cb, i32 user);
+    i32 ScanObjectsInRect(i32 offX, i32 offY, RECT* rect, WwdObjectType mask, ScanCb cb, i32 user);
     i32 ConfigureSurfaceColorKey(ColorDepth depth);
     i32 ReinitializeWorldForColorDepth(ColorDepth depth);
     void OnWorldModeLoaded(ColorDepth mode);

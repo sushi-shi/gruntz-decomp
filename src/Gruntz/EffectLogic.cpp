@@ -68,7 +68,7 @@ i32 DispatchExplosionLogic(CGameObject* owner) {
 RVA(0x00046ad0, 0x15e)
 CParticlez::CParticlez(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SET_ANIMATION_ACT("A");
-    SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_KEEP_ACTIVE);
+    SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
     CWwdSpriteObject* o = m_object;
     o->SetSortKey(SORTKEY_ACTOR_BEHIND);
     m_object->m_dirty.Validate();
@@ -107,7 +107,7 @@ RVA(0x000470e0, 0x16b)
 CExplosion::CExplosion(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     SetImageSetByName("GAME_EXPLOSION");
     SET_ANIMATION_ACT("A");
-    SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_KEEP_ACTIVE);
+    SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
     CWwdSpriteObject* o = m_object;
     o->SetSortKey(SORTKEY_OVERLAY);
     m_object->m_dirty.Validate();

@@ -86,7 +86,7 @@ CGruntVoice::CGruntVoice(CGameObject* obj) : CUserLogic(obj, CUserLogic::INLINE_
     o->SetSortKey(SORTKEY_GRUNT_VOICE);
     m_stream = NULL;
     m_playbackTiming.Clear();
-    SetObjectFlags(WWD_GAME_OBJECT_FLAGS_SKIP_SERIALIZATION_KEEP_ACTIVE);
+    SetObjectFlags(WWD_GAME_OBJECT_FLAGS_SKIP_SERIALIZATION_ALWAYS_ACTIVE);
     Hide();
     m_priority = 0;
     SET_ANIMATION_ACT("A");
@@ -101,7 +101,7 @@ RVA_COMPGEN(0x00119ae0, 0x44, ??1CGruntVoice@@UAE@XZ)
 RVA(0x00119b50, 0x1ce)
 CVoiceTrigger::CVoiceTrigger(CGameObject* obj)
     : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
-    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_KEEP_ACTIVE));
+    SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     Hide();
     SET_ANIMATION_ACT("A");
     SNAP_OBJECT_TO_TILE_CENTER(m_object)

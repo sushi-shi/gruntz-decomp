@@ -487,12 +487,12 @@ void CDDrawChildGroup::CollideBroadcast() {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
         CGameObject* oi = NextChild(pos);
-        if (!(oi->m_flags & IDX(WWD_GAME_OBJECT_FLAG_SKIP_COLLISION))) {
+        if (!(oi->m_flags & IDX(WWD_GAME_OBJECT_FLAG_NO_HIT))) {
             POSITION ip = pos;
             while (ip != NULL) {
                 CGameObject* oj = NextChild(ip);
                 i32 fj = oj->m_flags;
-                if (fj & IDX(WWD_GAME_OBJECT_FLAG_SKIP_COLLISION)) {
+                if (fj & IDX(WWD_GAME_OBJECT_FLAG_NO_HIT)) {
                     continue;
                 }
                 i32 fi = oi->m_flags;
@@ -500,7 +500,7 @@ void CDDrawChildGroup::CollideBroadcast() {
                     continue;
                 }
 
-                if (!(fi & IDX(WWD_GAME_OBJECT_FLAG_IGNORE_HITS))
+                if (!(fi & IDX(WWD_GAME_OBJECT_FLAG_SAFE))
                     && !(fj & IDX(WWD_GAME_OBJECT_FLAG_DISABLE_ATTACKS))) {
                     mask1 = ObjectTypeBits(oj->m_objectType, oi->m_hitTypeFlags);
                     mask2 = oj->AttackBits(oi);
@@ -526,8 +526,7 @@ void CDDrawChildGroup::CollideBroadcast() {
                                 }
                             }
                             if (mask1) {
-                                if (oi->m_flags
-                                    & IDX(WWD_GAME_OBJECT_FLAG_DAMAGE_HEALTH_DIRECTLY)) {
+                                if (oi->m_flags & IDX(WWD_GAME_OBJECT_FLAG_AUTO_HIT_DAMAGE)) {
                                     oi->SetHealth(oi->GetHealth() - oj->GetDamage());
                                     if (oi->GetHealth() <= 0) {
 
@@ -545,7 +544,7 @@ void CDDrawChildGroup::CollideBroadcast() {
                     }
                 }
 
-                if (oj->m_flags & IDX(WWD_GAME_OBJECT_FLAG_IGNORE_HITS)) {
+                if (oj->m_flags & IDX(WWD_GAME_OBJECT_FLAG_SAFE)) {
                     continue;
                 }
                 if (oi->m_flags & IDX(WWD_GAME_OBJECT_FLAG_DISABLE_ATTACKS)) {
@@ -644,7 +643,7 @@ void CDDrawChildGroup::DrawObjectDebugGeometry() {
 
                     WwdPlaneFlags fl = static_cast<WwdPlaneFlags>(view->m_flags);
                     i32 y = obj->m_screenY;
-                    if (HAS(fl, WWD_PLANE_FLAG_WRAP_X)) {
+                    if (HAS(fl, WWD_PLANE_FLAG_X_WRAPPING)) {
                         i32 w = view->GetPlanePixelWidth();
                         if (x < 0) {
                             x = x + w;
@@ -657,7 +656,7 @@ void CDDrawChildGroup::DrawObjectDebugGeometry() {
                             x = x + w;
                         }
                     }
-                    if (HAS(fl, WWD_PLANE_FLAG_WRAP_Y)) {
+                    if (HAS(fl, WWD_PLANE_FLAG_Y_WRAPPING)) {
                         i32 h = view->GetPlanePixelHeight();
                         if (y < 0) {
                             y = y + h;
@@ -744,7 +743,7 @@ void CDDrawChildGroup::DrawObjectCounts() {
         rc.right = box.right;
         rc.bottom = box.bottom;
         WwdPlaneFlags fl = static_cast<WwdPlaneFlags>(view->m_flags);
-        if (HAS(fl, WWD_PLANE_FLAG_WRAP_X)) {
+        if (HAS(fl, WWD_PLANE_FLAG_X_WRAPPING)) {
             w = view->GetPlanePixelWidth();
             if (box.left < 0) {
                 wl = box.left + w;
@@ -756,7 +755,7 @@ void CDDrawChildGroup::DrawObjectCounts() {
                 wl += w;
             }
         }
-        if (HAS(fl, WWD_PLANE_FLAG_WRAP_Y)) {
+        if (HAS(fl, WWD_PLANE_FLAG_Y_WRAPPING)) {
             h = view->GetPlanePixelHeight();
             if (box.top < 0) {
                 wt = box.top + h;
@@ -883,7 +882,10 @@ CGameObject* CDDrawChildGroup::Find(i32 id, const char* key) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015a940, 0x52)
-CWwdGameObject* CDDrawChildGroup::FindByIdAndCollisionCategory(i32 id, u32 collisionCategory) {
+CWwdGameObject* CDDrawChildGroup::FindByIdAndCollisionCategory(
+    i32 id,
+    GZ_ENUM_PARAM(WwdObjectType, u32) collisionCategory
+) {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
         CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));

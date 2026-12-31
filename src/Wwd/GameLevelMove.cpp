@@ -52,7 +52,7 @@ inline i32 CGameLevel::BacktrackRightX(CGameObject* t, i32 x, i32 y) {
     i32 sx = t->m_screenX;
     i32 limit = sx + t->m_extent.right;
     for (x--; x > limit; x--) {
-        if (AxisProbe(x, y) == TILEKIND_PASSABLE) {
+        if (AxisProbe(x, y) == TILEKIND_CLEAR) {
             return x - t->m_extent.right;
         }
     }
@@ -63,7 +63,7 @@ inline i32 CGameLevel::BacktrackLeftX(CGameObject* t, i32 x, i32 y) {
     i32 limit = t->m_screenX;
     limit += t->m_extent.left;
     for (x++; x < limit; x++) {
-        if (AxisProbe(x, y) == TILEKIND_PASSABLE) {
+        if (AxisProbe(x, y) == TILEKIND_CLEAR) {
             return x - t->m_extent.left;
         }
     }
@@ -74,7 +74,7 @@ inline i32 CGameLevel::BacktrackBottomY(CGameObject* t, i32 x, i32 y) {
     i32 sy = t->m_screenY;
     i32 limit = sy + t->m_extent.bottom;
     for (y--; y > limit; y--) {
-        if (AxisProbe(x, y) == TILEKIND_PASSABLE) {
+        if (AxisProbe(x, y) == TILEKIND_CLEAR) {
             return y - t->m_extent.bottom;
         }
     }
@@ -86,7 +86,7 @@ inline i32 CGameLevel::BacktrackTopY(CGameObject* t, i32 x, i32 y) {
     i32 e = t->m_extent.top;
     i32 limit = sy + e;
     for (y++; y < limit; y++) {
-        if (AxisProbe(x, y) == TILEKIND_PASSABLE) {
+        if (AxisProbe(x, y) == TILEKIND_CLEAR) {
             return y - t->m_extent.top;
         }
     }
@@ -124,7 +124,7 @@ i32 CGameLevel::MoveStepXHi(CGameObject* t, i32 x, i32 y, i32* px, i32 flags) {
         PROBE_TILE(this, xEnd, yLo, result);
         if (result == TILEKIND_GROUND
             && (t->m_flags & IDX(WWD_GAME_OBJECT_FLAG_GROUND_IS_PASSABLE))) {
-            result = TILEKIND_PASSABLE;
+            result = TILEKIND_CLEAR;
         }
         if (result == TILEKIND_SOLID || result == TILEKIND_GROUND) {
             state |= IDX(MOVE_RESULT_AXIS_BLOCKED | MOVE_RESULT_TILE_RIGHT);
@@ -161,7 +161,7 @@ i32 CGameLevel::MoveStepXLo(CGameObject* t, i32 x, i32 y, i32* px, i32 flags) {
         PROBE_TILE(this, xEnd, yLo, result);
         if (result == TILEKIND_GROUND
             && (t->m_flags & IDX(WWD_GAME_OBJECT_FLAG_GROUND_IS_PASSABLE))) {
-            result = TILEKIND_PASSABLE;
+            result = TILEKIND_CLEAR;
         }
         if (result == TILEKIND_SOLID || result == TILEKIND_GROUND) {
             state |= IDX(MOVE_RESULT_AXIS_BLOCKED | MOVE_RESULT_TILE_LEFT);
@@ -198,7 +198,7 @@ i32 CGameLevel::MoveStepYHi(CGameObject* t, i32 x, i32 y, i32* py, i32 flags) {
         PROBE_TILE(this, col, fixedY, result);
         if (result == TILEKIND_GROUND
             && (t->m_flags & IDX(WWD_GAME_OBJECT_FLAG_GROUND_IS_PASSABLE))) {
-            result = TILEKIND_PASSABLE;
+            result = TILEKIND_CLEAR;
         }
         if (result == TILEKIND_SOLID || result == TILEKIND_GROUND) {
             state |= IDX(MOVE_RESULT_AXIS_BLOCKED | MOVE_RESULT_TILE_BOTTOM);
@@ -235,7 +235,7 @@ i32 CGameLevel::MoveStepYLo(CGameObject* t, i32 x, i32 y, i32* py, i32 flags) {
         PROBE_TILE(this, col, fixedY, result);
         if (result == TILEKIND_GROUND
             && (t->m_flags & IDX(WWD_GAME_OBJECT_FLAG_GROUND_IS_PASSABLE))) {
-            result = TILEKIND_PASSABLE;
+            result = TILEKIND_CLEAR;
         }
         if (result == TILEKIND_SOLID || result == TILEKIND_GROUND) {
             state |= IDX(MOVE_RESULT_AXIS_BLOCKED | MOVE_RESULT_TILE_TOP);
@@ -269,7 +269,7 @@ i32 CGameLevel::ResolveRightX(CGameObject* t, i32 x, i32 y) {
     for (x--; x > limit; x--) {
         TileCollisionKind result;
         PROBE_TILE(this, x, y, result);
-        if (result == TILEKIND_PASSABLE) {
+        if (result == TILEKIND_CLEAR) {
             return x - t->m_extent.right;
         }
     }
@@ -285,7 +285,7 @@ i32 CGameLevel::ResolveLeftX(CGameObject* t, i32 x, i32 y) {
     for (x++; x < limit; x++) {
         TileCollisionKind result;
         PROBE_TILE(this, x, y, result);
-        if (result == TILEKIND_PASSABLE) {
+        if (result == TILEKIND_CLEAR) {
             return x - t->m_extent.left;
         }
     }
@@ -301,7 +301,7 @@ i32 CGameLevel::ResolveBottomY(CGameObject* t, i32 x, i32 y) {
     for (y--; y > limit; y--) {
         TileCollisionKind result;
         PROBE_TILE(this, x, y, result);
-        if (result == TILEKIND_PASSABLE) {
+        if (result == TILEKIND_CLEAR) {
             return y - t->m_extent.bottom;
         }
     }
@@ -318,7 +318,7 @@ i32 CGameLevel::ResolveTopY(CGameObject* t, i32 x, i32 y) {
     for (y++; y < limit; y++) {
         TileCollisionKind result;
         PROBE_TILE(this, x, y, result);
-        if (result == TILEKIND_PASSABLE) {
+        if (result == TILEKIND_CLEAR) {
             return y - t->m_extent.top;
         }
     }

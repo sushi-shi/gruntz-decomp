@@ -16,7 +16,7 @@ void CPixelTileImageSet::FreePixels() {
 
 RVA(0x001614d0, 0x6)
 i32 CPixelTileImageSet::GetKind() {
-    return TILE_IMAGESET_PIXELS;
+    return TILE_IMAGESET_MASK;
 }
 
 RVA(0x00161570, 0x1d)

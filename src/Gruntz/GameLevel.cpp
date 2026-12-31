@@ -137,7 +137,7 @@ i32 CGameLevel::LoadWwd(WwdHeader* hdr) {
 
     u32* pflags = &source->m_flags;
 
-    if (*pflags & 0x2) {
+    if (*pflags & IDX(WWD_FLAG_COMPRESS)) {
         u32 capacity = source->m_mainBlockLength + source->m_headerSize + 0x20;
         Bytef* buf = new Bytef[capacity + 0x20];
         if (buf == NULL) {
@@ -335,13 +335,13 @@ CTileImageSet* CGameLevel::ReadImageSet(WwdTileImageRecord* record) {
     }
     CTileImageSet* set;
     switch (record->m_kind) {
-        case TILE_IMAGESET_UNIFORM:
+        case TILE_IMAGESET_SINGLE:
             set = new CUniformTileImageSet;
             break;
-        case TILE_IMAGESET_RECT:
+        case TILE_IMAGESET_DOUBLE:
             set = new CRectTileImageSet;
             break;
-        case TILE_IMAGESET_PIXELS:
+        case TILE_IMAGESET_MASK:
             set = new CPixelTileImageSet;
             break;
         default:
@@ -371,7 +371,7 @@ CLevelPlane* CGameLevel::ReadPlane(const WwdPlaneHeader* planeData, const char* 
     // Keep the size read at the call site; Add's local changes register lifetimes.
     m_planes.SetAtGrow(m_planes.GetSize(), static_cast<CObject*>(plane));
 
-    if (HAS(static_cast<WwdPlaneFlags>(plane->m_flags), WWD_PLANE_FLAG_MAIN)) {
+    if (HAS(static_cast<WwdPlaneFlags>(plane->m_flags), WWD_PLANE_FLAG_MAIN_PLANE)) {
         m_mainPlane = plane;
         m_mainIndex = m_planes.GetUpperBound();
     }
@@ -401,7 +401,7 @@ CLevelPlane* CGameLevel::ReadObjectPlane(
     // Keep the size read at the call site; Add's local changes register lifetimes.
     m_planes.SetAtGrow(m_planes.GetSize(), static_cast<CObject*>(plane));
 
-    if (HAS(static_cast<WwdPlaneFlags>(plane->m_flags), WWD_PLANE_FLAG_MAIN)) {
+    if (HAS(static_cast<WwdPlaneFlags>(plane->m_flags), WWD_PLANE_FLAG_MAIN_PLANE)) {
         m_mainPlane = plane;
         m_mainIndex = m_planes.GetUpperBound();
     }
@@ -435,7 +435,7 @@ i32 CGameLevel::RemovePlane(i32 index) {
     if (p == NULL) {
         return 0;
     }
-    b32 wasMain = HAS(static_cast<WwdPlaneFlags>(p->m_flags), WWD_PLANE_FLAG_MAIN);
+    b32 wasMain = HAS(static_cast<WwdPlaneFlags>(p->m_flags), WWD_PLANE_FLAG_MAIN_PLANE);
     delete p;
     m_planes.RemoveAt(index, 1);
     if (wasMain) {
@@ -445,7 +445,7 @@ i32 CGameLevel::RemovePlane(i32 index) {
             RESET_MAIN_PLANE_SELECTION(i)
             m_mainIndex = last;
             m_mainPlane = lp;
-            lp->AddFlags(IDX(WWD_PLANE_FLAG_MAIN));
+            lp->AddFlags(IDX(WWD_PLANE_FLAG_MAIN_PLANE));
         }
     }
     return 1;
@@ -482,7 +482,7 @@ void CGameLevel::VisitVisible(CRenderBuffer* visitor, CDDrawChildGroup* ctx) {
 
     CObList* chain = ctx->GetList();
 
-    if ((m_flags & 1) && chain != NULL && GetPlane(0) != NULL) {
+    if ((m_flags & IDX(WWD_FLAG_USE_Z_COORDS)) && chain != NULL && GetPlane(0) != NULL) {
         GetPlane(0)->Draw(visitor);
         POSITION pos = chain->GetHeadPosition();
 
@@ -1267,7 +1267,7 @@ i32 CGameLevel::TryLandOnPlatform(
     POSITION pos = children->GetHeadPosition();
     while (pos != NULL) {
         CGameObject* platform = children->NextChild(pos);
-        if (platform->m_objectType == WWD_OBJECT_TYPE_PLATFORM) {
+        if (platform->m_objectType == WWD_OBJECT_TYPE_SPECIAL) {
             if (CanLandOnPlatform(object, platform, destX, destY, outLandingY, moveFlags) != 0) {
                 object->SetMoveMode(MOVE_GROUNDED);
                 object->m_carrier = platform;
@@ -1350,7 +1350,7 @@ i32 CGameLevel::HoldMove(CGameObject* et, CGameObject* p, i32 destX, i32 destY, 
     if ((moveFlags & IDX(MOVE_REQUEST_LAND_ON_PLATFORM)) == 0) {
         return 0;
     }
-    if (p->m_objectType != WWD_OBJECT_TYPE_PLATFORM) {
+    if (p->m_objectType != WWD_OBJECT_TYPE_SPECIAL) {
         return 0;
     }
     if (p->m_area.left == -1) {
@@ -1386,7 +1386,7 @@ i32 CGameLevel::ClampSpan(i32 x, i32 y, i32* outLo, i32* outHi) {
     i32 qy = y >> pl->m_shiftY;
     i32 idx = pl->m_tileRowOffsets[qy] + qx;
     i32 tile = pl->m_tileHandles[idx];
-    if (tile == UNINIT_FILL || tile == s_tileClear) {
+    if (tile == WWD_TILE_FILLED || tile == s_tileInvisible) {
         return 0;
     }
     CTileImageSet* set = TileImageAt(tile);
@@ -1516,7 +1516,7 @@ Bytef* CGameLevel::InflateMainBlock(WwdHeader* src, Bytef* dest, u32 destLen) {
     if (src->m_headerSize > sizeof(*src)) {
         return NULL;
     }
-    if ((src->m_flags & 0x2) == 0) {
+    if ((src->m_flags & IDX(WWD_FLAG_COMPRESS)) == 0) {
         return NULL;
     }
     if (src->m_mainBlockLength == 0) {

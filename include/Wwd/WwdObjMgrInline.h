@@ -17,8 +17,8 @@ static inline i32 WorldSpaceDifference(i32 leftFlags, i32 rightFlags) {
     return (leftFlags ^ rightFlags) & IDX(WWD_GAME_OBJECT_FLAG_WORLD_SPACE);
 }
 
-static inline i32 ObjectTypeBits(u32 objectType, i32 mask) {
-    return static_cast<i32>(objectType) & mask;
+static inline i32 ObjectTypeBits(GZ_ENUM_PARAM(WwdObjectType, u32) objectType, WwdObjectType mask) {
+    return static_cast<i32>(objectType) & IDX(mask);
 }
 
 static inline void DrawObjectDebugRect(
