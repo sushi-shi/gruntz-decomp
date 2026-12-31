@@ -85,13 +85,6 @@ i32 DispatchTimeBombLogic(CGameObject* owner) {
     LOGIC_RECORD_DISPATCH(CTimeBomb)
 }
 
-DATA(0x001f04b0)
-const double g_movingLogicMin = -2147483647.0;
-DATA(0x001f04b8)
-const double g_movingLogicMax = 2147483646.0;
-DATA(0x001f04e8)
-const u32 g_defaultMaxStep = 24;
-
 // @early-stop
 RVA(0x000dec60, 0x255)
 CProjectile::CProjectile(CGameObject* owner) : CMovingLogic(owner), CWapX(owner) {

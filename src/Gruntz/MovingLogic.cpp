@@ -19,6 +19,9 @@
 #include <stddef.h>
 #include <strstrea.h>
 
+DATA(0x001f04e8)
+const u32 g_defaultMaxStep = 24;
+
 // @early-stop
 RVA(0x0016ea90, 0x234)
 void CMovingLogic::AdvanceMotion() {
