@@ -37,13 +37,11 @@ bridges are reused. Exported builds use their own Wine prefix and ordinary
 object/resource linking, without retail layout controls. No retail executable
 is read during generation or building.
 
-Miles and Smacker import libraries are built from the small checked-in C export
-bodies under `scripts/gruntz/clean/project/imports/`. VC5's `/DLL /NOENTRY
-/IMPLIB` produces correctly decorated loader imports. Only the resulting `.lib`
-files enter the game link; temporary DLLs and objects are discarded, including
-on failure. No hint padding or matching tables are needed. The launcher obtains
-the real DLLs through the shared `nix/runtime.nix` pins; game data is supplied
-locally and stays outside the export.
+Miles and Smacker import libraries are written by the reconstruction's own
+[import_library.py](../../scripts/gruntz/tool/import_library.py) from the export
+tables of the real DLLs, so every import has the hint it has in retail. The
+build shell and the launcher get the DLLs through the shared `nix/runtime.nix`
+pins; game data is supplied locally and stays outside the export.
 
 `--verify` enters the exported project's own Nix shell and compiles and links
 `build/GRUNTZ.EXE`. It does not launch the game or claim gameplay verification.

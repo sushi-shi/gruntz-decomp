@@ -4065,17 +4065,17 @@ class FloorAbsenceControls(unittest.TestCase):
 class LinkClosureScanSetControls(unittest.TestCase):
     """The closure check must scan the link line we actually use.
 
-    graph.link substitutes our synthesized import libs into LINK_LIBS, so
+    graph.link puts our own import libs on the link line, so
     mss32/smackw32 imports resolve at link time; scanning only the
     toolchain reported 26 of them as guaranteed-unresolved.
     """
 
-    def test_synthesized_import_libs_are_in_the_scan_set(self):
+    def test_vendor_import_libs_are_in_the_scan_set(self):
         from gruntz.graph import implib
         from gruntz.verify import undefined_closure as uc
         made = [p for p in implib.on_disk() if p.is_file()]
         if not made:
-            self.skipTest("no synthesized import libs on disk")
+            self.skipTest("no vendor import libs on disk")
         scanned = set(uc._toolchain_libs())
         for p in made:
             self.assertIn(p, scanned, f"{p.name} is on the link line but unscanned")
@@ -4812,25 +4812,21 @@ class LinkVerbTargetControls(unittest.TestCase):
         self.assertIn("NO .rsrc", sout.getvalue())
 
 
-class ImplibScaffoldControls(unittest.TestCase):
-    """The synthesis cleaned up `<stem>.exp`, a name link.exe never writes.
+class ImplibRetailControls(unittest.TestCase):
+    """An import library written from the wrong DLL links, and gives every
+    import a wrong hint; retail's import table is what stops it."""
 
-    The .exp is named after the /IMPLIB path, and synthesis links through
-    `<stem>.lib.tmp`, so the real leftovers were `mss32.lib.exp` and
-    `smackw32.lib.exp` - both still sitting in build/lib/ weeks later.
-    """
-
-    def test_the_cleanup_names_the_exp_link_actually_writes(self):
-        import inspect
+    def _wrong(self, names, dll="probe.dll"):
         from gruntz.graph import implib
-        src = inspect.getsource(implib.synthesize)
-        self.assertIn('tmp_lib.with_suffix(".exp")', src)
+        from gruntz.tool.import_library import Exports
+        return implib.disagreements(Exports(dll, tuple(names)), "probe.dll",
+                                    {"_Alpha@4": 0, "_Beta@0": 1})
 
-    def test_the_temp_lib_derives_the_observed_exp_name(self):
-        from gruntz.graph import implib
-        lib = Path(implib.OUT_DIR) / "mss32.lib"
-        tmp_lib = lib.with_suffix(".lib.tmp")
-        self.assertEqual(tmp_lib.with_suffix(".exp").name, "mss32.lib.exp")
+    def test_only_the_dll_retail_was_linked_for_passes(self):
+        self.assertEqual(self._wrong(["_Alpha@4", "_Beta@0", "_Gamma@8"]), [])
+        self.assertTrue(self._wrong(["_Alpha@4", "_Aside@0", "_Beta@0"]))
+        self.assertTrue(self._wrong(["_Alpha@4"]))
+        self.assertTrue(self._wrong(["_Alpha@4", "_Beta@0"], dll="PROBE.dll"))
 
 
 class ConfigureWriteControls(unittest.TestCase):

@@ -5,9 +5,10 @@ the reconstruction flake and the standalone source export. The dev shell exposes
 their directory as `GRUNTZ_RUNTIME`; the runtime package contains `MSS32.DLL`
 and `SMACKW32.DLL`.
 
-Build-time import libraries and runtime DLL implementations are different.
-[implib.py](../../scripts/gruntz/graph/implib.py) can reconstruct the import libraries
-from retail's imports; that does not provide executable DLL implementations.
+The toolchain has no import library for either DLL.
+[implib.py](../../scripts/gruntz/graph/implib.py) writes both from the pinned
+DLLs' export tables ([the format](../../scripts/gruntz/tool/import_library.py))
+and checks every name and hint retail imports against them.
 
 The SFMAN32 source in the flake is currently guarded by an availability flag and
 an unpinned placeholder. Do not substitute an arbitrary same-named DLL: the API

@@ -90,7 +90,7 @@ _CACHE_STAMP = "# libs "
 def _toolchain_libs() -> list[Path]:
     """Every archive the REAL link line searches.
 
-    The toolchain/SDK dirs, PLUS the import libs we synthesize into
+    The toolchain/SDK dirs, PLUS the import libs implib writes into
     build/lib and pass to link.exe by substitution (gruntz.graph.link
     LINK_LIBS/implib): mss32 and smackw32 ship no .LIB, so their
     `__imp__AIL_*` / `__imp__Smack*` imports resolve from ours. Scanning

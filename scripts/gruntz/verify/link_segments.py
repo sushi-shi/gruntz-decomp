@@ -30,6 +30,10 @@ tail of `.data`, `.idata`, `.rsrc`, `.reloc`) along four axes:
   TABLES   the incremental-link thunk table, the import directory, the
            resource tree and the base-relocation table, each in its own terms.
 
+In front of the segments stand the headers (`gruntz.verify.pe_header`): every
+PE header field, and the Rich block's counts of the objects by the tool that
+wrote them.
+
 Pairing is by name: a public by its decorated name, a TU-local symbol by
 (unit, ordinal-free name). What no name reaches is paired by evidence, each
 kind counted separately:
@@ -58,7 +62,7 @@ from pathlib import Path
 
 from gruntz.core import msvc_names
 from gruntz.core.paths import BUILD, RETAIL
-from gruntz.verify import link_layout
+from gruntz.verify import link_layout, pe_header
 from gruntz.verify.link_layout import (COMDAT_ASSOCIATIVE, REL_DIR32,
                                        REL_REL32, SCL_EXTERNAL, SCL_STATIC,
                                        SCN_CODE, Layout, Member)
@@ -1480,6 +1484,7 @@ class Comparison:
     thunks: ThunkStats | None = None
     units: UnitOrder | None = None
     tables: dict[str, TableStats] = field(default_factory=dict)
+    headers: pe_header.Headers | None = None
 
 
 def _thunk_item(pe) -> Item:
@@ -1761,6 +1766,7 @@ def load(cand_exe: Path | None = None, cand_map: Path | None = None) -> Comparis
                    startup_evidence(RETAIL / "link_order.tsv"),
                    read_link_order(RETAIL / "link_order.tsv"))
     image_tables(comp)
+    comp.headers = pe_header.compare(retail_pe.data, cand_pe.data)
     comp.stale = stale
     return comp
 
@@ -2096,6 +2102,10 @@ def report(comp: Comparison, top: int = 10) -> list[str]:
                    + ", ".join(f"{_short(k, 40)} x{n}" for k, n in
                                sorted(twice.items(), key=lambda kv: -kv[1])[:3]))
     out.append("")
+    if comp.headers is not None:
+        out.append("== headers  - what the linker writes in front of .text")
+        out += ["  " + line for line in pe_header.report(comp.headers)]
+        out.append("")
     for seg in LAID:
         out += report_segment(comp, seg, top)
         if seg == ".text":
@@ -2122,6 +2132,12 @@ def report(comp: Comparison, top: int = 10) -> list[str]:
             f"{row['raw_cand'] - row['raw_retail']:>+10,} "
             f"{row['paired']:>7.1f}% {row['ordered']:>8.1f}% "
             f"{row['equal']:>7.1f}%  {row['unit']}")
+    if comp.headers is not None:
+        found = comp.headers
+        out.append(f"  headers  {len(found.rows) - len(found.differing)} of "
+                   f"{len(found.rows)} fields equal; Rich block "
+                   f"{sum(1 for _i, a, b in found.counts if a == b)} of "
+                   f"{len(found.counts)} counts equal")
     out.append("  paired: footprint bytes of retail items that have a "
                "candidate partner; in order: of those on the longest")
     out.append("  increasing subsequence; equal: of those byte-equal under "
@@ -2202,6 +2218,9 @@ def write_tsv(comp: Comparison, directory: Path) -> list[Path]:
           "candidate_bytes", "state"], comp.tables[".rsrc"].rows)
     emit("relocations.tsv", ["segment", "retail_sites", "candidate_sites",
                              "delta"], comp.tables[".reloc"].rows)
+    if comp.headers is not None:
+        emit("headers.tsv", ["field", "retail", "candidate", "state"],
+             pe_header.tsv_rows(comp.headers))
     emit("layout.tsv", ["output_group", "state", "sections", "bytes"],
          [(group, state, n, b) for (group, state), (n, b) in
           sorted(comp.layout.census().items())])

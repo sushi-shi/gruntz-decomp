@@ -1,7 +1,7 @@
 # The libraries of retail's link line, in search order.
 #
 # library   file name passed to link.exe
-# kind      toolchain: found in the toolchain or synthesised by gruntz.graph.implib
+# kind      toolchain: found in the toolchain or written by gruntz.graph.implib
 #           archive:   built with LIB.EXE from our objects
 # spans     archives only: the retail .text ranges [lo-hi) whose library-class
 #           rows of config/retail/link_order.tsv are the members. Keyed on

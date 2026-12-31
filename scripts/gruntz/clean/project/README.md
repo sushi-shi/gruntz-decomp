@@ -51,11 +51,10 @@ Objects are cached against source, header, build-script and toolchain inputs.
 
 ## What's included
 
-The build needs no original game executable. `imports/` contains temporary DLL
-export bodies used to generate Miles and Smacker import libraries. Their DLLs
-are deleted immediately; only the import libraries enter the game link.
-Game data stays outside the source tree; Nix fetches the real runtime DLLs
-from pinned sources when you launch.
+The build needs no original game executable. The Miles and Smacker import
+libraries are written from the export tables of the real DLLs, which Nix
+fetches from pinned sources; the same DLLs are installed when you launch.
+Game data stays outside the source tree.
 
 Generation preserves the existing compiler, platform APIs and source behavior.
 This is a base for further development, not a modern compiler or platform port.

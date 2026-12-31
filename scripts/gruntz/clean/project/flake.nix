@@ -30,6 +30,8 @@
         packages = [ pkgs.python3 pkgs.wineWow64Packages.staging ];
         MSVC_DIR = "${toolchain}/msvc";
         DXSDK_DIR = "${toolchain}/dx";
+        GRUNTZ_MSS32 = "${runtime.mss32}";
+        GRUNTZ_SMACKW32 = "${runtime.smackw32}";
         shellHook = ''
           export WINEPREFIX="$PWD/build/wineprefix"
           export WINEDEBUG="fixme-all,err-kerberos"

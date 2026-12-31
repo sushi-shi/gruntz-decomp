@@ -7,12 +7,11 @@ import json
 import os
 from pathlib import Path
 import sys
-import tempfile
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 
-from gruntzbuild.tool import ToolError, cl, link, rc
+from gruntzbuild.tool import ToolError, cl, import_library, link, rc
 from gruntzbuild.tool.wine import init_prefix, shutdown_wineserver, verify_prefix, winepath
 
 LIBRARIES = [
@@ -23,20 +22,16 @@ LIBRARIES = [
 ]
 
 
-def build_import_library(stem, directory):
-    """Discard the build-time DLL even on failure; the game uses the real DLL."""
-    library = directory / f'{stem}.lib'
-    with tempfile.TemporaryDirectory(prefix=f'{stem}-', dir=directory) as temp:
-        scratch = Path(temp)
-        obj = scratch / f'{stem}.obj'
-        dll = scratch / f'{stem}.dll'
-        generated = scratch / f'{stem}.lib'
-        cl.compile(ROOT / 'imports' / f'{stem}.c', obj, ['/nologo', '/c'])
-        link.link(['/NOLOGO', '/DLL', '/NOENTRY', f'/OUT:{winepath(dll)}',
-                   f'/IMPLIB:{winepath(generated)}', winepath(obj)],
-                  cwd=scratch, expect=[generated, dll])
-        generated.replace(library)
-    return library
+#: import library -> the variable that names the vendor's own DLL (flake.nix)
+VENDOR_DLLS = {'mss32.lib': 'GRUNTZ_MSS32', 'smackw32.lib': 'GRUNTZ_SMACKW32'}
+
+
+def build_import_library(name, directory):
+    """The library of a vendor DLL, from the DLL's own export table."""
+    dll = os.environ.get(VENDOR_DLLS[name])
+    if not dll:
+        raise ToolError(f'{VENDOR_DLLS[name]} is not set: run inside `nix develop path:.`')
+    return import_library.write(import_library.dll_exports(Path(dll)), directory / name)
 
 
 def shared_fingerprint():
@@ -96,8 +91,7 @@ def main(argv=None):
                 if changed:
                     print(f'[{count}/{len(units)}] {obj.stem}', flush=True)
         print(f'Compiled {compiled} of {len(units)} units', flush=True)
-        imports = {f'{stem}.lib': build_import_library(stem, libraries)
-                   for stem in ('mss32', 'smackw32')}
+        imports = {name: build_import_library(name, libraries) for name in VENDOR_DLLS}
         resource = build / 'Gruntz.res'
         rc.compile(ROOT / 'src/Gruntz/Gruntz.rc', resource)
         executable = build / 'GRUNTZ.EXE'

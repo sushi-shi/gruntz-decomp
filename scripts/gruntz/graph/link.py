@@ -31,8 +31,8 @@ passed: named, the entry point heads the queue and LIBCMT's startup object
 arrives first; left to /SUBSYSTEM it is queued after the command-line objects,
 where retail has it. The objects' own `-defaultlib:` directives name nothing
 that is not already on the line except uuid, libcpmt and MFC's wininet, which
-are searched last and load nothing. mss32 and smackw32 are SYNTHESISED from
-retail's import table by gruntz.graph.implib.
+are searched last and load nothing. The import libraries of mss32 and smackw32
+are written from the pinned DLLs by gruntz.graph.implib.
 
 THE LINKER SORTS WITH ITS HOST'S QSORT. link.exe imports `qsort` from
 MSVCRT.DLL and uses it with comparators that leave ties - the import

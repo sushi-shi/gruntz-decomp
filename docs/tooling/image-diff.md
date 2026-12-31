@@ -81,7 +81,9 @@ present access otherwise; the class has to be defined in the unit's headers.
 [link_segments.py](../../scripts/gruntz/verify/link_segments.py) on top of
 [link_layout.py](../../scripts/gruntz/verify/link_layout.py), and compares the
 candidate with retail segment by segment: `.text`, `.rdata`, `.data`, `.bss`
-(the part of `.data` past its raw size), `.idata`, `.rsrc`, `.reloc`.
+(the part of `.data` past its raw size), `.idata`, `.rsrc`, `.reloc`. In front
+of them it compares the headers
+([pe_header.py](../../scripts/gruntz/verify/pe_header.py)).
 
 ### Where candidate symbols come from
 
@@ -125,6 +127,12 @@ keeps its unit and its `link_order.tsv` class.
   same symbol at the same distance and not the neighbour each image happens to
   place there. A differing COMDAT function is checked against the copies
   other objects offered.
+- **Headers.** The MS-DOS stub, every field of the PE header and the section
+  table, and the `Rich` block. A field that restates a segment's size or
+  place is told from one that differs on its own. The `Rich` block counts the
+  objects of the link by the tool that wrote them (`product/build` of their
+  `@comp.id`, `0/0` for objects without one): a parts list of the link line. A
+  count of a product retail does not have names a wrong library.
 - **Tables.** `.idata`: descriptor order, import order per DLL, IAT slots.
   `.rsrc`: the resource tree leaf by leaf, equal or the first difference.
   `.reloc`: site counts per segment and sites inside paired items.

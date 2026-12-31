@@ -125,7 +125,7 @@ NORMALIZE_MODS = _mods("compare/normalize.py", "compare/canonicalize.py",
 PROJECT_MODS = _mods("compare/project.py", "compare/normalize.py", "manifest.py")
 REPORT_MODS = _mods("tool/objdiff.py")
 LINK_MODS = _mods("graph/link.py", "graph/archives.py", "graph/implib.py",
-                  "tool/link.py", "core/pe.py") + TOOL_MODS
+                  "tool/link.py", "tool/import_library.py", "core/pe.py") + TOOL_MODS
 #: The link line: retail's arrival order and the libraries it was pulled from.
 LINK_TABLES = ["config/retail/link_order.tsv", "config/link_archives.tsv"]
 VERIFY_MODS = _mods("verify/", "model.py", "core/tsv.py", "core/paths.py",

@@ -540,34 +540,28 @@ Use `gruntz walls initializers --linked build/exe/control.EXE` to check the
 resulting startup sequence against retail. See
 [data attribution](../matching/data-attribution.md) for the limits of this check.
 
-### The library set (and the two libs we have to synthesise)
+### The library set (and the two libs the toolchain lacks)
 
 Every library is named on the link line, in the order of
 `config/link_archives.tsv`. The objects' own directives (`cl /MT` writes
 `-defaultlib:LIBCMT` + `-defaultlib:OLDNAMES`, MFC's headers add `nafxcw` and
 the Win32 set) then name nothing new except `uuid`, `libcpmt` and MFC's
-`wininet`, which load nothing. Two libraries exist nowhere and are
-synthesised: `mss32` and `smackw32`, the RAD SDKs' import libraries.
+`wininet`, which load nothing. Two libraries are not in the toolchain: `mss32`
+and `smackw32`, the RAD SDKs' import libraries.
 
-`gruntz.graph.implib` rebuilds the two missing RAD import libs into `build/lib/`
-from **retail's own import table**, which is ground truth: the stored names
-(`_AIL_startup@0`) are already decorated exactly as the original import lib
-produced them. It generates a throwaway **stub DLL** of `__declspec(dllexport)
-__stdcall` functions with matching argument-byte counts and keeps link.exe's
-`/IMPLIB:` — `LIB /DEF:` cannot express it, because it derives the public symbol
-by prefixing an underscore (`__imp___AIL_startup@0`, one too many) or, with the
-underscore dropped in the `.def`, writes the wrong hint/name string.
+`gruntz.graph.implib` writes them into `build/lib/` from the export tables of
+the **DLLs themselves**, which `nix/runtime.nix` pins. Each export becomes one
+member; its hint is its index in the DLL's name table. `LIB /DEF:` cannot
+express a stdcall export: it derives the public symbol by prefixing an
+underscore (`__imp___AIL_startup@0`, one too many) or, with the underscore
+dropped in the `.def`, writes the wrong hint/name string.
 
-The **hints** are reproduced too: a hint is the name's index in the vendor DLL's
-sorted export-name table, and retail's import table stores the vendor's values
-(`_AIL_release_sequence_handle@4` = 126 of the real Miles DLL's ~196 exports),
-which makes retail itself the evidence for the vendor DLL's name table. The stub
-pads its export list with `__cdecl` filler names that sort strictly between the
-real decorated names until every real export sits at exactly its retail index.
-The fillers never reach the image — nothing references them, so no member of
-theirs is ever pulled (measured: thunk order byte-identical with and without
-them) — and the synthesis re-reads the produced archive's `.idata$6` and fails on
-any mismatch.
+`gruntz.tool.import_library` writes the members as linkers before Visual C++
+5.0 SP3 did: one COFF object per import, without a `@comp.id`. The DLLs were
+linked by LINK 4.20, and retail's Rich block counts no signed import object; a
+library made with `link /IMPLIB` adds 30 of them, which also moves the PE
+header. Retail's import table is the check: a name or hint in it that the DLL
+does not have stops the link.
 
 Result: the candidate's import table has the same 16 DLLs in retail's
 descriptor order, the same imported-name set per DLL, and every named import
@@ -608,7 +602,7 @@ and everything under `build/`.
 | `pdb/` | the synthesized PDB (`gruntz_named.pdb` + `.yaml`) | `gruntz.delink.pdb_synth` |
 | `exe/` | `GRUNTZ.EXE` (a stable-named copy of `$GRUNTZ_EXE`), plus the candidate EXE/map/logs | `gruntz init` / `gruntz link` |
 | `clangd/` | `compile_commands.json` + the lowercase include mirrors | `gruntz.graph.compdb` |
-| `lib/` | the synthesised `mss32`/`smackw32` import libs | `gruntz.graph.implib` |
+| `lib/` | the `mss32`/`smackw32` import libraries, written from the pinned DLLs | `gruntz.graph.implib` |
 | `ghidra/` | the viewer payload (`knowledge.json`) and the project | `gruntz ghidra export` / `build` |
 | `wineprefix/` | the Wine prefix with the MSVC 5.0 toolchain registered | `gruntz init` |
 

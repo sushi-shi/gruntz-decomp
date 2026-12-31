@@ -15,7 +15,7 @@ from gruntz.clean.lexer import clean_source
 
 TEMPLATE = 'scripts/gruntz/clean/project/'
 MARKER = '.gruntz-source-export'
-BRIDGES = ('__init__.py', 'wine.py', 'cl.py', 'link.py', 'rc.py')
+BRIDGES = ('__init__.py', 'wine.py', 'cl.py', 'import_library.py', 'link.py', 'rc.py')
 
 
 def snapshot(repo, revision, working=False):
@@ -85,8 +85,7 @@ def generate(files):
         path = PurePosixPath(name)
         if path.is_absolute() or any(part in ('..', '.git', 'tests', '__pycache__') for part in path.parts):
             raise ValueError(f'unsafe output name: {name}')
-    for name in ('build.py', 'flake.nix', 'scripts/gruntzbuild/core/paths.py',
-                 'imports/mss32.c', 'imports/smackw32.c'):
+    for name in ('build.py', 'flake.nix', 'scripts/gruntzbuild/core/paths.py'):
         if name not in output:
             raise ValueError(f'missing export template: {name}')
     return output

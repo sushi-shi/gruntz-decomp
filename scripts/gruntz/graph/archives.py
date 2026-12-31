@@ -589,7 +589,7 @@ def read_object(path: Path) -> Module:
 
 def library_dirs() -> list[Path]:
     """Where a library named on the link line is looked up, in order: the
-    synthesised import libraries, then the linker's own LIB path."""
+    vendor import libraries, then the linker's own LIB path."""
     from gruntz.core.paths import BUILD
     from gruntz.graph import implib
     return [BUILD / "lib", *implib.lib_dirs()]
