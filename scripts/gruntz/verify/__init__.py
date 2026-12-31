@@ -69,6 +69,7 @@ _GATES = {"board": "gruntz.verify.board", "bans": "gruntz.verify.bans",
           "library-overlap": "gruntz.verify.library_overlap",
           "tu-order": "gruntz.verify.tu_order",
           "data-tu-order": "gruntz.verify.data_tu_order",
+          "bss-order": "gruntz.verify.bss_order",
           "dead-code": "gruntz.verify.dead_code",
           "undefined-closure": "gruntz.verify.undefined_closure",
           # the one gate whose module lives OUTSIDE gruntz.verify: the wall
@@ -95,9 +96,10 @@ _GATES = {"board": "gruntz.verify.board", "bans": "gruntz.verify.bans",
 #: consumes. Neither returns findings, so neither can fail a build.
 _QUERY_ONLY = ("layout", "library-data-refs", "vtable-scan")
 
-#: Audits that are deliberately explicit because they parse the whole source
-#: tree and are not part of a normal build tier.
-_STANDALONE = ("constants", "enum-reuse")
+#: Audits that are deliberately explicit and not part of a normal build tier:
+#: `constants` and `enum-reuse` parse the whole source tree; `bss-order`
+#: reports on the names of .bss globals and fails only under its own --gate.
+_STANDALONE = ("bss-order", "constants", "enum-reuse")
 
 #: tier label -> verb, where the two spellings differ. gruntz.verify.tiers
 #: labels the bans row `vtable-bans` (so do docs/tooling/tooling-map.md and every
