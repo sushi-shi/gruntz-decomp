@@ -46,6 +46,9 @@ all read).
 | `gruntz verify selftest` | `gruntz.verify.selftest` | the NEGATIVE controls: feed every gate a known violation, assert it fails |
 | `gruntz verify compiler-artifacts` | `gruntz.verify.compiler_artifacts` | reject explicit allocation/deallocation calls, forced-emission helpers, and unreviewed raw-storage or low-level lifetime seams; `--base-only` prints derived unpaired COFF definitions |
 | `gruntz verify constants` | `gruntz.verify.constants` | AST literal census with a lexical coverage backstop for macros, inactive code and unused headers; writes site and destination-group reports. `--gate` checks proven pointer/bool/enum replacements, not completion of the semantic review. See [constant review](../cleanup/constant-review.md). |
+| `gruntz verify constants --ledger` | `gruntz.verify.constants_ledger` | the bare-number review list `config/reviews/constants.tsv`: one row per destination group with its values, existing candidate names and a verdict; trivial groups are pre-classified `auto:<reason>`. `--extend-ledger` rewrites it, `--gate` fails when it is out of step, `--todo [--unit U \| --file F]` and `--stats` read it. |
+| `gruntz verify globals` | `gruntz.verify.globals_ledger` | the global-data review list `config/reviews/globals.tsv`: identity, owner, linkage, storage, and the definition, declaration, retail-order, `.bss`-name and linked-candidate checks per datum. Same `--extend-ledger`, `--gate`, `--todo`, `--stats`. Standalone. |
+| `gruntz verify names` | `gruntz.verify.names_ledger` | the name review list `config/reviews/names.tsv`: every project-written identifier and file name with the provenance of its spelling (RTTI, executable string, lineage, SDK, library, editor label, asset key) and consistency flags. Same flags. Standalone. See [cleanup lanes](../cleanup/README.md). |
 | `gruntz verify enum-reuse` | `gruntz.verify.enum_reuse` | compiler-evaluated enumerators, object-like macros and const integrals; checks source coverage and the existing review ledger, ranks equal-valued names by shared semantic destinations, and reports literal collisions |
 | `gruntz verify bss-order` | `gruntz.verify.bss_order` | predict each unit's `.bss` order from the names of its globals and compare it with the retail address order; `--unit` prints one table, `--candidates NAME=alt,...` tests other names, `--tsv` writes one row per global. A report in no tier; `--gate` exits 1 on a failing unit. See [data layout](../vc5/data-layout.md). |
 
@@ -256,7 +259,10 @@ answered against one loaded Model and image).
 `build/exe-map/`; `--check` reports without writing. The view is a model-based
 heuristic, not original debug information.
 
-The enum verifier reads `config/reviews/enum-reuse.tsv`.
+The enum verifier reads `config/reviews/enum-reuse.tsv`. `verify globals`,
+`verify names` and `verify constants --ledger` each read and, under
+`--extend-ledger`, rewrite their list in `config/reviews/`; their parse cache
+and derived site reports go to `build/gen/reviews/`.
 `scripts/audit-template-models.py` defaults to
 `config/reviews/compiler-methods.tsv` and writes its census under
 `build/audits/template-models/`. Reviews may become stale; their presence is not

@@ -5321,6 +5321,114 @@ class MaxGateClassificationControls(unittest.TestCase):
                          ["drop"])
 
 
+# --------------------------------------------------------------------------- #
+# standalone: the cleanup review lists                                        #
+# --------------------------------------------------------------------------- #
+class ReviewListControls(unittest.TestCase):
+    """`verify globals`, `verify names` and `verify constants --ledger` each
+    FAIL their gate on a list that is out of step, and pass one that is not."""
+
+    def _gate(self, spec, committed, current):
+        import contextlib
+        import io
+
+        from gruntz.verify import ledger
+        with contextlib.redirect_stdout(io.StringIO()), \
+                contextlib.redirect_stderr(io.StringIO()):
+            return ledger.report(spec, committed, current, extend=False, gate=True)
+
+    def _controls(self, spec, row, change):
+        """Clean passes; a missing row, a vanished row and a reviewed row
+        whose fingerprint moved each fail."""
+        from gruntz.verify import ledger
+        committed = ledger.merge(spec, [], [row]).rows
+        self.assertEqual(self._gate(spec, committed, [row]), 0)
+        self.assertEqual(self._gate(spec, [], [row]), 1)
+        self.assertEqual(self._gate(spec, committed, []), 1)
+        committed[0][ledger.VERDICT] = spec.verdicts[0].rstrip(":") + (
+            ":X" if spec.verdicts[0].endswith(":") else "")
+        self.assertEqual(self._gate(spec, committed, [row]), 0)
+        moved = {**row, **change}
+        self.assertEqual(self._gate(spec, committed, [moved]), 1)
+        reopened = ledger.merge(spec, committed, [moved]).rows
+        self.assertEqual(reopened[0][ledger.VERDICT], ledger.PENDING)
+        self.assertIn("reopened (was ", reopened[0][ledger.NOTE])
+        self.assertEqual(self._gate(spec, reopened, [moved]), 0)
+        committed[0][ledger.VERDICT] = "no-such-verdict"
+        self.assertEqual(self._gate(spec, committed, [row]), 1)
+
+    def test_globals_list_gate(self):
+        from gruntz.verify import globals_ledger, ledger
+        row = {"key": "0x00001000", "rva": "0x00001000", "name": "g_probe",
+               "decorated": "?g_probe@@3HA", "linkage": "extern",
+               "storage": ".data", "size": 4, "copies": 1, "unit": "probe",
+               "file": "src/Probe.cpp", "headers": "", "defined": 1, "declared": 0,
+               "externs": "", "users": 1, "order": "ok", "bss": "", "link": "agrees",
+               ledger.HIDDEN: "int g_probe = 1 ;", ledger.MACHINE: ledger.PENDING}
+        self._controls(globals_ledger.SPEC, row, {"externs": "Other.cpp"})
+        self._controls(globals_ledger.SPEC, row, {"order": "out of order"})
+        self._controls(globals_ledger.SPEC, row, {ledger.HIDDEN: "long g_probe ;"})
+
+    def test_names_list_gate(self):
+        from gruntz.verify import ledger, names_ledger
+        row = {"key": "class:CProbe", "kind": "class", "name": "CProbe",
+               "owner": "include/Probe.h", "uses": 3, "provenance": "ours",
+               "evidence": "", "flags": "", ledger.MACHINE: ledger.PENDING}
+        self._controls(names_ledger.SPEC, row, {"provenance": "rtti"})
+        self._controls(names_ledger.SPEC, row, {"flags": "no-rtti"})
+
+    def test_constants_list_gate(self):
+        from gruntz.verify import constants_ledger, ledger
+        row = {"key": "value:c:@S@CProbe@FI@m_mode", "kind": "value",
+               "destination": "value CProbe::m_mode", "type": "i32",
+               "values": "0,3", "sites": 2, "owner": "src/Probe.cpp", "files": 1,
+               "candidates": "", "named_here": 0, ledger.HIDDEN: "0,3",
+               ledger.MACHINE: ledger.PENDING}
+        self._controls(constants_ledger.SPEC, row,
+                       {"values": "0,3,4", ledger.HIDDEN: "0,3,4"})
+        self._controls(constants_ledger.SPEC, row, {"sites": 9})
+
+    def test_small_values_get_rows(self):
+        """0, 1 and -1 are not waved through: only a proven shape is `auto:`."""
+        from gruntz.verify import constants_ledger
+        from gruntz.verify.constants import Site
+
+        def site(value, traits, key):
+            return Site("src/Probe.cpp", 1, 1, value + 5, "F()", "function-body",
+                        str(value), value, "numeric", "", "",
+                        "trivial-function-literal", "", "", key, key, "ast",
+                        traits, "i32")
+        rows = constants_ledger.build_rows([
+            site(0, "init,type:integer", "value:c:@S@C@FI@m_state"),
+            site(1, "init,type:integer", "value:c:@S@C@FI@m_state"),
+            site(-1, "type:integer", "call:c:@F@Go#I#:argument:1"),
+            site(0, "loop,local,type:integer", "value:c:P.cpp@9@F@F#@i"),
+        ], {}, {})
+        from gruntz.verify import ledger
+        self.assertEqual(
+            sorted((row["key"], row[ledger.MACHINE]) for row in rows),
+            [("call:c:@F@Go#I#:argument:1", "pending"),
+             ("value:c:@S@C@FI@m_state", "pending"),
+             ("value:c:P.cpp@F@F#@i", "auto:loop-counter")])
+
+    def test_flagged_or_weak_names_are_never_auto(self):
+        from gruntz.verify import ledger, names_ledger
+        from gruntz.verify.decl_census import Census, Decl
+        decls = [Decl("u1", "class", "CGrunt", "CGrunt", "include/G.h", 1, 1,
+                      True, True, (("key", "class"),)),
+                 Decl("u2", "struct", "Plain", "Plain", "include/G.h", 9, 2,
+                      True, True, (("key", "struct"),)),
+                 Decl("u3", "class", "CMystery", "CMystery", "include/G.h", 20, 3,
+                      True, True, (("key", "class"),))]
+        oracles = names_ledger.Oracles(
+            {"CGrunt": "class", "Plain": "class"}, set(), {}, {}, {}, set(), {},
+            {}, {}, set(), {}, set())
+        rows = names_ledger.build_rows(Census(decls, {}, {}, [], []), oracles, [])
+        self.assertEqual(
+            {row["name"]: row[ledger.MACHINE] for row in rows},
+            {"CGrunt": "auto:rtti", "Plain": "pending", "CMystery": "pending"})
+
+
 def main(argv=None) -> int:
     import argparse
     ap = argparse.ArgumentParser(

@@ -25,7 +25,7 @@ def _identity(node):
     label = ref.displayname or ref.spelling
     if owner and owner.spelling and owner.kind.name != "TRANSLATION_UNIT":
         label = owner.spelling + "::" + label
-    return usr, label
+    return usr, label, ref
 
 
 def _operand(cidx, node):
@@ -50,13 +50,19 @@ def semantic_context(cidx, node, stack):
     nearest meaningful destination wins.  Unknown expressions stay distinct
     by source location instead of creating a spurious shared domain.
     """
+    return semantic_destination(cidx, node, stack)[:2]
+
+
+def semantic_destination(cidx, node, stack):
+    """`semantic_context` plus the declaration the destination names (or None)."""
     operations = []
 
     def result(kind, identity, suffix=""):
-        key, label = identity
+        key, label, declaration = identity
         path = "/".join(reversed(operations))
         return (f"{kind}:{key}{suffix}" + (f"/via:{path}" if path else ""),
-                f"{kind} {label}{suffix}" + (f" via {path}" if path else ""))
+                f"{kind} {label}{suffix}" + (f" via {path}" if path else ""),
+                declaration)
 
     for parent in reversed(stack):
         kind = parent.kind
@@ -123,4 +129,4 @@ def semantic_context(cidx, node, stack):
                        cidx.CursorKind.CSTYLE_CAST_EXPR,
                        cidx.CursorKind.CONDITIONAL_OPERATOR):
             operations.append(kind.name)
-    return "", "no identified destination"
+    return "", "no identified destination", None

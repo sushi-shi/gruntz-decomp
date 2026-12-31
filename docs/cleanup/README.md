@@ -1,0 +1,170 @@
+# Cleanup lanes and their review lists
+
+A cleanup pass looks at every item of one kind and records what it decided.
+Each kind has a committed list in [config/reviews](../../config/reviews/) with
+one row per item. The owning tool regenerates the rows from source; the
+reviewer writes the verdict. A row whose facts change after its verdict goes
+back to `pending`, so a list never certifies code that has moved on.
+
+| lane | list | tool | one row per |
+| :-- | :-- | :-- | :-- |
+| globals | `globals.tsv` | `gruntz verify globals` | file-scope, class-static or function-static datum the source defines or declares |
+| names | `names.tsv` | `gruntz verify names` | project-written identifier visible outside one function, and each source file name |
+| bare numbers | `constants.tsv` | `gruntz verify constants --ledger` | destination that receives integer literals |
+| enum domains | `enum-reuse.tsv` | `gruntz verify enum-reuse` | enum, constant macro or const integral declaration |
+
+The first three share one contract, implemented in
+[ledger.py](../../scripts/gruntz/verify/ledger.py). `enum-reuse.tsv` has its
+own schema; see [constant review](constant-review.md).
+
+Run everything inside `nix develop` with `GRUNTZ_DIR` set to the worktree.
+
+## Taking rows
+
+```sh
+gruntz verify globals --todo --unit grunt        # pending rows of one unit
+gruntz verify names --todo --file Grunt.h        # pending rows of one file
+gruntz verify constants --todo --file Grunt.cpp
+gruntz verify names --stats                      # totals of the list
+```
+
+`--todo` and `--stats` read the committed list and parse nothing. A lane is a
+unit or a file: `--unit U` selects by the owning unit (for names and numbers,
+the unit's source file and the headers of the same stem), `--file F` by path
+or basename. Every row has exactly one owner, so two lanes never share a row.
+
+## Recording a verdict
+
+Edit only the last two columns of your rows:
+
+- `verdict`: the lane's vocabulary below. `pending` and `auto:<reason>` are
+  the tool's own verdicts; write neither by hand.
+- `note`: the evidence, in one line. A verdict other than `ok`, `proven` or
+  `keep` should say what to do (`rename` to what, `move` to where).
+
+Make the source change the verdict calls for, then run the tool with
+`--extend-ledger`. A source change usually changes the row's fingerprint, so
+the row reopens with the old verdict kept in its note; confirm the new state
+and set the final verdict. Commit the list with the source change.
+
+Do not edit mechanical columns, do not add or delete rows by hand, and do not
+resolve a merge conflict in a list by taking one side: merge the verdict and
+note columns per row, then run `--extend-ledger` on the merged tree.
+
+## What the tool does to a list
+
+```sh
+gruntz verify globals                  # report: what --extend-ledger would do
+gruntz verify globals --extend-ledger  # rewrite the list in place
+gruntz verify globals --gate           # exit 1 when the list is out of step
+```
+
+`--extend-ledger`:
+
+- regenerates every mechanical column;
+- adds a row for each new item, with verdict `pending` or `auto:<reason>`;
+- drops a row whose item is gone, and prints it when it carried a verdict;
+- reopens a reviewed row whose fingerprint changed: the verdict returns to the
+  tool's verdict and the note becomes
+  `reopened (was <verdict>; changed: <columns>) <old note>`;
+- rewrites a `pending` or `auto:` verdict whenever the tool's own verdict for
+  the row changes. A reviewer's verdict is never replaced without reopening.
+
+`--gate` fails on a missing row, a vanished row, a reviewed row whose
+fingerprint changed, a stale mechanical row, a changed machine verdict, and a
+verdict outside the vocabulary. Pending rows do not fail it. The three gates
+are standalone: no build tier runs them.
+
+The `fingerprint` column is a digest of the columns listed per lane below. A
+file is fingerprinted by its basename, so moving a directory reopens nothing
+and moving an item to another file reopens it. Columns outside the fingerprint
+(use counts, evidence text, candidate names) are refreshed without reopening.
+
+The lists parse every translation unit through
+`build/clangd/compile_commands.json`. A database written for another checkout
+lends only its flags; the unit list comes from `config/units.toml`, and the
+tool prints each file the two disagree on. The parse is cached under
+`build/gen/reviews/` until a source file changes.
+
+## Globals
+
+`key` is the retail address of a `DATA()`-pinned datum, otherwise
+`<file>:<qualified name>`. Renaming a pinned global keeps its row.
+
+| column | meaning |
+| :-- | :-- |
+| `rva`, `name`, `decorated` | identity: the pin, the source name, cl's symbol |
+| `linkage` | as written: `file static`, `function static`, `class static`, `extern`, `header static` |
+| `storage`, `size` | `.data`, `.rdata`, `.bss` or `pooled literal`, from the retail image; `-` without an address |
+| `copies` | retail addresses known for it; a header static has one per including unit |
+| `unit`, `file` | where it is defined |
+| `headers` | every header that declares it |
+| `defined` | definitions in source; `1` is right, `0` is a declaration with no definition |
+| `declared` | headers that declare it; `0` or `1` is right |
+| `externs` | files that declare it themselves instead of including the owner's header |
+| `users` | files that refer to it (not fingerprinted) |
+| `order` | `ok`; `inside <unit>` when the address lies in another unit's band (`verify data-tu-order`); `out of order` when a `.data`/`.rdata` definition's position in its unit disagrees with the address order |
+| `bss` | for `.bss`: `fits`, `out of place` or `not judged: <reason>` from `verify bss-order`; a header static reports its copies |
+| `link` | the linked candidate against retail, from `build/link-segments/symbols.tsv`: `agrees`, `referents differ`, `differs (<what>)` or the pairing status |
+
+`bss` and `link` need the build's objects and the link report. Without them
+the committed value is carried forward and a new row shows `?`.
+
+Fingerprint: every column except `key` and `users`, plus the definition's
+token text. Verdicts: `ok`, `rename`, `move`, `relink`, `retype`,
+`not-a-global`.
+
+A `const` scalar with a constant initializer and no address is a named value,
+not a datum; it is a row of the names list only.
+
+## Names
+
+`key` is `<kind>:<qualified name>`, with `@<file>` appended when the name is
+local to a source file. Overloads share a row. Names that an SDK macro
+produces (`messageMap`) are not rows.
+
+`provenance` is the strongest thing that proves the spelling:
+
+| value | proof |
+| :-- | :-- |
+| `rtti` | the executable holds the type's RTTI descriptor |
+| `string` | a string of the executable quotes `Class::member`, the file name, or the bare word |
+| `lineage` | a `take` in `config/lithtech_lineage.tsv` from outside the tree names it, or its file is in `config/cleanliness/verbatim-sources.tsv` |
+| `sdk` | an SDK base class declares the method |
+| `library` | a label in `config/retail/functions_static_libs.tsv` |
+| `editor` | a name in the tables of [level-editor labels](../oracles/level-editor-labels.md) |
+| `asset-key` | an identifier-shaped string literal the source and the executable both hold |
+| `ours` | none of these |
+
+`evidence` shows the witness. A bare word in a string (`word in: ...`) and an
+asset key are leads, so those rows stay `pending`; the other proofs give the
+row `auto:<provenance>` unless it carries a flag.
+
+`flags` are consistency leads:
+
+| flag | meaning |
+| :-- | :-- |
+| `accessor:<field>` | a `Get`/`Set`/`Is`/`Has` method whose body returns or sets a member with which its name shares no word |
+| `key-text` | a text constant whose name disagrees with the identifier it holds |
+| `address-name` | named for an address or an offset (`m_pad10`, `sub_401000`) |
+| `ordinal-name` | a generic word and a number (`Helper2`, `m_byte1`) |
+| `placeholder` | `Unknown`, `Unk`, `Field<n>` |
+| `no-rtti` | a polymorphic class defined in `/GR` units with no RTTI descriptor under its name |
+| `rtti-key:<key>` | declared `struct` where the descriptor says `class`, or the reverse |
+
+Fingerprint: `kind`, the owner's basename, `provenance`, `flags`. Verdicts:
+`proven`, `keep`, `rename:<new>`, `todo`. When a `rename:<new>` row vanishes
+and `<new>` appears, the new row's note says which rename made it.
+
+## Bare numbers
+
+See [constant review](constant-review.md).
+
+## Order of work
+
+1. Globals and names of one unit can be reviewed together: a `rename` verdict
+   on a global is also a `rename:<new>` on its name row.
+2. Run `--extend-ledger` for every list a source change touches before
+   committing; a rename moves rows in all three.
+3. The integrator runs the three `--gate` checks after each merge and
+   `--extend-ledger` when they fail.

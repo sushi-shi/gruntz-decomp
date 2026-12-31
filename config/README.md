@@ -42,6 +42,26 @@ merged per row; remeasure the merged tree rather than taking one side wholesale.
   rows: `AMBIG` static-library labels that game code references and that
   could not be resolved. Gate policy, not retail labeling.
 
+## `reviews/` review lists
+
+One row per reviewed item. The owning tool regenerates the mechanical columns
+and never the reviewer's `verdict` and `note`; merge those two columns per
+row, then let the tool rewrite the rest. See
+[docs/cleanup](../docs/cleanup/README.md).
+
+- **`globals.tsv`** — every global datum of the source with its owner,
+  linkage, storage and layout checks (`gruntz verify globals`).
+- **`names.tsv`** — every project-written name with the evidence for its
+  spelling (`gruntz verify names`).
+- **`constants.tsv`** — every destination that receives bare integer literals
+  (`gruntz verify constants --ledger`).
+- **`enum-reuse.tsv`** — enum, constant-macro and const-integral domains
+  (`gruntz verify enum-reuse`).
+- **`compiler-methods.tsv`** — read by `scripts/audit-template-models.py`.
+
+For the first three, `--extend-ledger` rewrites the list and `--gate` fails
+when it is out of step with source.
+
 ## `retail/` executable labels — the channel model
 
 One BASE census per address space, structural only (starts + kinds, no sizes,

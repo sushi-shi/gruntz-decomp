@@ -14,12 +14,78 @@ parse is an incomplete census, never evidence that the affected files have no
 findings. Reports are derived files under `build/gen/`; regenerate them after
 source changes.
 
+The review itself is recorded in two committed lists:
+`config/reviews/constants.tsv` for bare numbers (below) and
+`config/reviews/enum-reuse.tsv` for named constants. The other cleanup lists
+and the contract they share are in [the cleanup README](README.md).
+
+## The bare-number review list
+
+```
+gruntz verify constants --ledger                  # report against the list
+gruntz verify constants --ledger --extend-ledger  # rewrite the list
+gruntz verify constants --ledger --gate           # exit 1 when out of step
+gruntz verify constants --todo --file Grunt.cpp   # pending rows of one file
+gruntz verify constants --stats
+```
+
+`config/reviews/constants.tsv` has one row per destination group: every
+literal that reaches one callee parameter, field, variable, comparison
+operand, switch discriminator, array extent or function return, whatever its
+value. Groups that hold only `0`, `1` or `-1` have rows like every other.
+
+| column | meaning |
+| :-- | :-- |
+| `key` | the census's declaration identity. The byte offset that the identity of a local or of a file static carries is removed, so an edit above it keeps the row |
+| `kind` | `call`, `value` (assignment, initializer, `==`, `!=`, `case`), `operand(<)` and the other ordered or mask operators, `index`, `extent`, `return`, `initializer`; `nodest` for literals with no identified destination, grouped by function and expression role; `unparsed`, `preprocessor` and `resource` for literals no AST reaches, grouped by file |
+| `destination`, `type` | the readable destination and its declared type |
+| `values`, `sites`, `files` | distinct values (the first twelve), literal sites, files that hold them |
+| `owner` | the file with the most sites: the lane the row belongs to |
+| `candidates` | names that already exist for these values: every enumerator or macro-spelled constant that reaches the same destination with one of them, and the members of an enum-typed destination |
+| `named_here` | distinct names that reach the destination with any value |
+
+`--ledger` also writes `build/gen/reviews/constant_sites.tsv`: every literal
+site with the key of its row. Address labels (`RVA`, `DATA`) and enumerator
+definitions are not rows; the second belong to `enum-reuse.tsv`.
+
+The tool gives a provably trivial group a machine verdict:
+
+| verdict | the whole group is |
+| :-- | :-- |
+| `auto:proven-replacement` | sites `constants --fix` rewrites to `NULL`, `true`/`false` or an enumerator |
+| `auto:named-definition` | the initializer of a `const` integral at file or class scope |
+| `auto:loop-counter` | `0`, `1` or `-1` in the init or step clause of a `for` |
+| `auto:local-zero-init` | a plain integer local that only ever receives `0` |
+| `auto:index-zero` | subscript `0` |
+| `auto:pointer-arithmetic` | `0`, `1` or `-1` added to or taken from a pointer |
+| `auto:sizeof-arithmetic` | an operand of an expression over `sizeof` |
+| `auto:sign-test` | `<`, `>`, `<=` or `>=` between a plain number and `0` |
+| `auto:zero-count-compare` | `== 0` or `!= 0` on a plain integer whose name says count, size or length |
+| `auto:resource-script` | resource compiler input |
+
+One site outside the shape leaves the group `pending`. A reviewer then writes:
+
+| verdict | meaning |
+| :-- | :-- |
+| `named` | the sites now use a project name; the note says which |
+| `sdk:<NAME>` | the values are an SDK domain; name the macro or enum family |
+| `enum:<Type>` | the destination is that enum's domain |
+| `count/size` | a count, an extent or a byte size with no shared name |
+| `arithmetic` | part of a computation, not a domain value |
+| `keep` | reviewed and left as written; the note says why |
+
+The fingerprint is the key, the full value set and the site count by power of
+two (`1`, `2-3`, `4-7`, ...). A new value or a doubling of the sites reopens a
+reviewed row; a moved site does not.
+
 ## Literal coverage and destinations
 
 `bare_constants.tsv` records source position, enclosing function, expression
 classification, value, semantic destination and coverage origin. AST rows carry
 the compiler's expression context. A lexical backstop also records integers in
 unused macros, inactive branches, unreferenced headers and resource scripts.
+A literal written as a macro argument is an AST row at the place it is
+written; a literal in a macro's own body stays a lexical row.
 Resource-script rows are identified separately from C++ expressions. These rows explicitly
 lack AST evidence. Retail address/size annotations are identified separately;
 unparsed source is still review work.
@@ -44,10 +110,10 @@ classified as safe to leave unnamed.
 
 For each domain, inspect its complete producers and consumers. Use an existing
 name when the identity agrees, introduce only evidence-backed names, and keep
-obvious arithmetic/data literals. A pending report row means this review has
-not been completed. `constants --gate` checks only the small compiler-proven
-replacement set and legacy boolean spellings; passing it cannot establish that
-every literal has been accounted for.
+obvious arithmetic/data literals. A pending row of the review list means this
+review has not been completed. Plain `constants --gate` checks only the small
+compiler-proven replacement set and legacy boolean spellings; passing it
+cannot establish that every literal has been accounted for.
 
 ## Named constants and uniqueness
 

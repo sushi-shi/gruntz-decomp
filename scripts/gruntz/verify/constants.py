@@ -21,14 +21,23 @@ is zero or one.
     gruntz verify constants -v          # print every proven replacement
     gruntz verify constants --fix       # apply only compiler-proven replacements
     gruntz verify constants --gate      # nonzero while proven sites remain
+
+The review of everything else is kept in `config/reviews/constants.tsv`, one
+row per destination group (gruntz.verify.constants_ledger):
+
+    gruntz verify constants --ledger                  # report against the list
+    gruntz verify constants --ledger --extend-ledger  # rewrite the list
+    gruntz verify constants --ledger --gate           # list out of step: exit 1
+    gruntz verify constants --todo --file F           # pending rows of one file
+    gruntz verify constants --stats                   # totals of the list
 """
 
 from __future__ import annotations
 
 import argparse
-import json
 import multiprocessing
 import re
+import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict, dataclass, fields
@@ -36,7 +45,7 @@ from pathlib import Path
 
 from gruntz.core.paths import BUILD, REPO
 from gruntz.verify.srcscan import blank_comments
-from gruntz.verify.constant_context import semantic_context
+from gruntz.verify.constant_context import semantic_destination
 
 
 CDB = BUILD / "clangd/compile_commands.json"
@@ -73,6 +82,8 @@ class Site:
     context_key: str = ""
     context_label: str = ""
     coverage: str = "ast"
+    traits: str = ""        # machine facts of the site, comma-joined
+    dest_type: str = ""     # the destination's declared type
 
     @property
     def proven(self) -> bool:
@@ -168,17 +179,22 @@ def _explicit_cast_ancestor(cidx, stack) -> bool:
     return False
 
 
-def _enum_values(cidx, root) -> dict[str, dict[int, set[str]]]:
-    out: dict[str, dict[int, set[str]]] = {}
-    for node in root.walk_preorder():
-        if node.kind != cidx.CursorKind.ENUM_CONSTANT_DECL:
-            continue
-        parent = node.semantic_parent
-        if parent is None or not parent.spelling:
-            continue
-        out.setdefault(parent.spelling, {}).setdefault(node.enum_value, set()).add(
-            node.spelling)
+def _enum_values(cidx, declaration) -> dict[int, set[str]]:
+    """value -> enumerator names of one enum declaration."""
+    out: dict[int, set[str]] = {}
+    for node in declaration.get_children():
+        if node.kind == cidx.CursorKind.ENUM_CONSTANT_DECL:
+            out.setdefault(node.enum_value, set()).add(node.spelling)
     return out
+
+
+def _enum_table(cidx, ty, cache: dict) -> dict[int, set[str]]:
+    """The enumerators of enum type `ty`; `cache` keeps one table per enum."""
+    declaration = ty.get_canonical().get_declaration()
+    usr = declaration.get_usr() or declaration.spelling
+    if usr not in cache:
+        cache[usr] = _enum_values(cidx, declaration)
+    return cache[usr]
 
 
 def _same_cursor(left, right) -> bool:
@@ -251,7 +267,7 @@ def _binary_enum_context(cidx, literal, stack, enum_values):
     canonical = ty.get_canonical()
     if canonical.kind == cidx.TypeKind.ENUM:
         spelling = ty.spelling or canonical.spelling
-        return spelling, enum_values.get(spelling, {})
+        return spelling, _enum_table(cidx, ty, enum_values)
     return None
 
 
@@ -474,103 +490,338 @@ def _review_group(cidx, literal, stack, scope, value, classification):
     return "unresolved", "no narrower AST context"
 
 
-def _scan_entry(payload):
+_IDENTIFIER_AT = re.compile(rb"[A-Za-z_]\w*")
+
+
+def _type_class(cidx, ty) -> str:
+    """enum | bool | pointer | integer | char | float | other."""
+    canonical = ty.get_canonical()
+    kind = canonical.kind
+    T = cidx.TypeKind
+    if kind == T.ENUM:
+        return "enum"
+    if _semantic_type_role(cidx, ty) == "boolean":
+        return "bool"
+    if kind in (T.POINTER, T.MEMBERPOINTER):
+        return "pointer"
+    if kind in (T.CHAR_U, T.UCHAR, T.CHAR_S, T.SCHAR, T.WCHAR):
+        return "char"
+    if kind in (T.USHORT, T.UINT, T.ULONG, T.ULONGLONG, T.SHORT, T.INT, T.LONG,
+                T.LONGLONG):
+        return "integer"
+    if kind in (T.FLOAT, T.DOUBLE, T.LONGDOUBLE):
+        return "float"
+    return "other"
+
+
+def _destination_type(cidx, key: str, declaration):
+    """The declared type a destination key stands for, or None."""
+    if declaration is None:
+        return None
+    K = cidx.CursorKind
+    head = key.split(":", 1)[0]
+    if head == "call":
+        marker = key.rfind(":argument:")
+        try:
+            index = int(key[marker + len(":argument:"):].split("/", 1)[0]) - 1
+        except ValueError:
+            return None
+        parameters = list(declaration.get_arguments())
+        return parameters[index].type if 0 <= index < len(parameters) else None
+    if head == "index":
+        return None
+    if declaration.kind in (K.FUNCTION_DECL, K.CXX_METHOD, K.FUNCTION_TEMPLATE,
+                            K.CONVERSION_FUNCTION):
+        return declaration.result_type
+    return declaration.type
+
+
+def _site_traits(cidx, literal, stack, declaration, scope) -> list[str]:
+    """Machine facts the review list pre-classifies trivial groups from."""
+    K = cidx.CursorKind
+    traits = []
+    transparent = {K.PAREN_EXPR, K.UNEXPOSED_EXPR, K.UNARY_OPERATOR}
+    functions = {K.FUNCTION_DECL, K.CXX_METHOD, K.CONSTRUCTOR, K.DESTRUCTOR,
+                 K.CONVERSION_FUNCTION, K.FUNCTION_TEMPLATE}
+    # the nearest operator the literal is a direct operand of
+    for pos in range(len(stack) - 1, -1, -1):
+        node = stack[pos]
+        if node.kind in transparent:
+            continue
+        below = stack[pos + 1] if pos + 1 < len(stack) else literal
+        if node.kind in (K.BINARY_OPERATOR, K.COMPOUND_ASSIGNMENT_OPERATOR):
+            op = node.spelling
+            children = list(node.get_children())
+            other = None
+            if len(children) == 2:
+                other = children[1] if _same_cursor(children[0], below) else children[0]
+            if op in ("==", "!="):
+                traits.append("eq")
+            elif op == "=":
+                traits.append("init")
+            elif op in ("+", "-", "+=", "-=") and other is not None \
+                    and _type_class(cidx, other.type) == "pointer":
+                traits.append("ptr")
+            if op in ("*", "/", "+", "-", "%") and other is not None and any(
+                    child.kind == K.CXX_UNARY_EXPR
+                    for child in other.walk_preorder()):
+                traits.append("sizeof")
+        elif node.kind in (K.VAR_DECL, K.FIELD_DECL):
+            traits.append("init")
+            if node.kind == K.VAR_DECL and scope != "function-body" \
+                    and node.type.is_const_qualified() \
+                    and _type_class(cidx, node.type) in ("integer", "char", "enum", "bool"):
+                traits.append("named-def")
+        elif node.kind == K.CXX_UNARY_EXPR:
+            traits.append("sizeof")
+        break
+    # the init or the step clause of a for statement, never its condition
+    for pos in range(len(stack) - 1, -1, -1):
+        node = stack[pos]
+        if node.kind in functions or node.kind in (
+                K.COMPOUND_STMT, K.IF_STMT, K.WHILE_STMT, K.DO_STMT, K.SWITCH_STMT):
+            break
+        if node.kind == K.FOR_STMT:
+            clause = stack[pos + 1] if pos + 1 < len(stack) else literal
+            body = list(node.get_children())[-1]
+            if not _same_cursor(body, clause) and (
+                    clause.kind in (K.DECL_STMT, K.COMPOUND_ASSIGNMENT_OPERATOR)
+                    or (clause.kind == K.BINARY_OPERATOR
+                        and clause.spelling in ("=", ","))):
+                traits.append("loop")
+            break
+    if declaration is not None and declaration.kind in (K.VAR_DECL, K.PARM_DECL):
+        owner = declaration.semantic_parent
+        if owner is not None and owner.kind in functions:
+            traits.append("local")
+    return traits
+
+
+def _scan_entry_full(payload):
+    """(sites, named uses, enum tables, error) of one translation unit.
+
+    `named uses` maps a destination key to {name: value} for every enumerator
+    and every macro-spelled constant that reaches it; `enum tables` maps an
+    enum type's spelling to {value: [names]} for each enum-typed destination.
+    """
     entry, repo_text = payload
     repo = Path(repo_text)
+    import ctypes
+
     import clang.cindex as cidx
+    K = cidx.CursorKind
 
     path = _source_path(entry, repo)
     args = _flags(entry)
     try:
         _require_cl_mode(args)
     except RuntimeError as exc:
-        return [], f"{path}: {exc}"
+        return [], {}, {}, f"{path}: {exc}"
     try:
         tu = cidx.Index.create().parse(
             str(path), args=args,
             options=cidx.TranslationUnit.PARSE_DETAILED_PROCESSING_RECORD)
     except cidx.TranslationUnitLoadError as exc:
-        return [], f"{path}: libclang could not load TU: {exc}"
+        return [], {}, {}, f"{path}: libclang could not load TU: {exc}"
     errors = [d for d in tu.diagnostics if d.severity >= cidx.Diagnostic.Error]
     if errors:
-        return [], f"{path}: parse error: {errors[0]}"
+        return [], {}, {}, f"{path}: parse error: {errors[0]}"
 
-    enum_values = _enum_values(cidx, tu.cursor)
+    lib = cidx.conf.lib
+    lib.clang_getSpellingLocation.argtypes = lib.clang_getInstantiationLocation.argtypes
+    enum_values: dict = {}
+    top_level = list(tu.cursor.get_children())
     null_available = any(
-        node.kind == cidx.CursorKind.MACRO_DEFINITION and node.spelling == "NULL"
-        for node in tu.cursor.get_children())
+        node.kind == K.MACRO_DEFINITION and node.spelling == "NULL"
+        for node in top_level)
     cache: dict[Path, bytes] = {}
     sites: list[Site] = []
+    named: dict[str, dict[str, int]] = {}
+    enums: dict[str, dict[int, list[str]]] = {}
+    project: dict[str, tuple] = {}
 
-    def walk(node, stack=()):
-        if node.kind == cidx.CursorKind.INTEGER_LITERAL and node.location.file:
-            source = Path(node.location.file.name).resolve()
+    def locate(name: str):
+        """(resolved path, repo-relative path) of a project file, else None."""
+        if name not in project:
+            source = Path(name).resolve()
             try:
                 rel = source.relative_to(repo)
             except ValueError:
                 rel = None
-            if rel is not None and rel.parts[0] in ("src", "include"):
-                raw = _raw_number(source, node.location.offset, cache)
-                if raw is not None:
-                    spelling, value = raw
-                    site_null_available = null_available
-                    if source.suffix.lower() in (".h", ".hpp", ".inl"):
-                        site_null_available = bool(
-                            re.search(rb"\bNULL\b", cache[source]))
-                    if stack and stack[-1].kind == cidx.CursorKind.UNARY_OPERATOR:
-                        unary = "".join(tok.spelling
-                                        for tok in stack[-1].get_tokens())
-                        if unary.startswith("-") and value is not None:
-                            value = -value
-                            spelling = "-" + spelling
-                    scope, function = _scope(cidx, stack)
-                    cls, repl, context, reason = _classify(
-                        cidx, node, stack, value, enum_values,
-                        site_null_available)
-                    review_group, review_context = _review_group(
-                        cidx, node, stack, scope, value, cls)
-                    key, label = semantic_context(cidx, node, stack)
-                    sites.append(Site(
-                        str(rel), node.location.line, node.location.column,
-                        node.location.offset, function, scope, spelling, value,
-                        cls, repl, context, review_group, review_context, reason,
-                        key, label))
+            project[name] = (source, rel) if rel is not None \
+                and rel.parts[0] in ("src", "include") else None
+        return project[name]
+
+    def written(node):
+        """Where the literal's own token is written, when that is a project
+        file: a macro argument is written at the call, not at the macro."""
+        handle, line, column, offset = (cidx.c_object_p(), ctypes.c_uint(),
+                                        ctypes.c_uint(), ctypes.c_uint())
+        lib.clang_getSpellingLocation(node.location, ctypes.byref(handle),
+                                      ctypes.byref(line), ctypes.byref(column),
+                                      ctypes.byref(offset))
+        if not handle:
+            return None
+        found = locate(cidx.File(handle).name)
+        if found is None:
+            return None
+        return found[0], found[1], line.value, column.value, offset.value
+
+    def name_use(node, stack, name, value):
+        key, _label, _declaration = semantic_destination(cidx, node, stack)
+        if key and value is not None:
+            named.setdefault(key, {}).setdefault(name, value)
+
+    def literal(node, stack):
+        found = locate(node.location.file.name)
+        position = None
+        if found is not None:
+            source, rel = found
+            raw = _raw_number(source, node.location.offset, cache)
+            if raw is not None:
+                position = (source, rel, node.location.line, node.location.column,
+                            node.location.offset)
+        macro_argument = False
+        if position is None:
+            # An argument is written after the macro's name, in the same
+            # file. A literal of a macro BODY is the macro's own text: it
+            # stays a lexical row and the use counts as a named one.
+            spelled = written(node)
+            if spelled is not None and not (
+                    found is not None and spelled[0] == found[0]
+                    and spelled[4] > node.location.offset):
+                spelled = None
+            raw = _raw_number(spelled[0], spelled[4], cache) if spelled else None
+            if raw is None:
+                # a constant some macro names: TRUE, MAX_PATH, a project macro
+                if found is not None:
+                    text = cache[found[0]]
+                    match = _IDENTIFIER_AT.match(text, node.location.offset)
+                    # `NAME(...)` computes; only an object-like macro names
+                    if match and text[match.end():].lstrip()[:1] != b"(":
+                        from gruntz.verify.enum_reuse import _evaluate_integer
+                        name_use(node, stack, match.group().decode("ascii"),
+                                 _evaluate_integer(cidx, node))
+                return
+            position, macro_argument = spelled, True
+        source, rel, line, column, offset = position
+        spelling, value = raw
+        site_null_available = null_available
+        if source.suffix.lower() in (".h", ".hpp", ".inl"):
+            site_null_available = bool(re.search(rb"\bNULL\b", cache[source]))
+        if stack and stack[-1].kind == K.UNARY_OPERATOR:
+            unary = "".join(tok.spelling for tok in stack[-1].get_tokens())
+            if unary.startswith("-") and value is not None:
+                value = -value
+                spelling = "-" + spelling
+        scope, function = _scope(cidx, stack)
+        cls, repl, context, reason = _classify(
+            cidx, node, stack, value, enum_values, site_null_available)
+        review_group, review_context = _review_group(
+            cidx, node, stack, scope, value, cls)
+        key, label, declaration = semantic_destination(cidx, node, stack)
+        traits = _site_traits(cidx, node, stack, declaration, scope)
+        if macro_argument:
+            traits.append("macro-argument")
+        dest_type = ""
+        ty = _destination_type(cidx, key, declaration) if key else None
+        if ty is not None:
+            dest_type = _type_spelling(ty)
+            kind = _type_class(cidx, ty)
+            traits.append("type:" + kind)
+            if kind == "enum" and dest_type not in enums:
+                enums[dest_type] = {
+                    number: sorted(names) for number, names in
+                    _enum_table(cidx, ty, enum_values).items()}
+        sites.append(Site(
+            str(rel), line, column, offset, function, scope, spelling, value,
+            cls, repl, context, review_group, review_context, reason,
+            key, label, "ast", ",".join(sorted(set(traits))), dest_type))
+
+    def walk(node, stack=()):
+        kind = node.kind
+        if kind == K.INTEGER_LITERAL and node.location.file:
+            literal(node, stack)
+        elif kind == K.DECL_REF_EXPR and node.referenced is not None \
+                and node.referenced.kind == K.ENUM_CONSTANT_DECL:
+            name_use(node, stack, node.referenced.spelling,
+                     node.referenced.enum_value)
         for child in node.get_children():
             walk(child, stack + (node,))
 
-    walk(tu.cursor)
-    return sites, None
+    # Only declarations written in the project can hold a project literal;
+    # the SDK and vendor headers are parsed, never walked.
+    root = (tu.cursor,)
+    for top in top_level:
+        if top.location.file is not None and locate(top.location.file.name):
+            walk(top, root)
+    return sites, named, enums, None
+
+
+def _scan_entry(payload):
+    sites, _named, _enums, error = _scan_entry_full(payload)
+    return sites, error
+
+
+def _merge_sites(results):
+    rows: dict[tuple[str, int], Site] = {}
+    errors: list[str] = []
+    for sites, error in results:
+        if error:
+            errors.append(error)
+            continue
+        for site in sites:
+            key = (site.file, site.offset)
+            old = rows.get(key)
+            unavailable = "NULL is not visible" in site.reason
+            old_unavailable = old is not None and "NULL is not visible" in old.reason
+            if old is None or unavailable or (site.proven and not old.proven
+                                               and not old_unavailable):
+                rows[key] = site
+    return rows, errors
 
 
 def scan_entries(entries: list[dict], *, repo: Path = REPO, jobs: int = 1):
     before = source_stamp(repo)
     payloads = [(entry, str(repo.resolve())) for entry in entries]
-    rows: dict[tuple[str, int], Site] = {}
-    errors: list[str] = []
     if jobs <= 1:
         results = map(_scan_entry, payloads)
     else:
         pool = ProcessPoolExecutor(max_workers=jobs)
         results = pool.map(_scan_entry, payloads)
     try:
-        for sites, error in results:
-            if error:
-                errors.append(error)
-                continue
-            for site in sites:
-                key = (site.file, site.offset)
-                old = rows.get(key)
-                unavailable = "NULL is not visible" in site.reason
-                old_unavailable = old is not None and "NULL is not visible" in old.reason
-                if old is None or unavailable or (site.proven and not old.proven
-                                                   and not old_unavailable):
-                    rows[key] = site
+        rows, errors = _merge_sites(results)
     finally:
         if jobs > 1:
             pool.shutdown()
     if source_stamp(repo) != before:
         errors.append("project source changed during the constant census; rerun on a stable tree")
     return sorted(rows.values(), key=lambda x: (x.file, x.offset)), errors
+
+
+def scan_named(entries: list[dict], *, repo: Path = REPO, jobs: int = 1):
+    """`scan_entries` plus the named constants and enum tables of every
+    destination: (sites, named uses, enum tables, errors)."""
+    before = source_stamp(repo)
+    payloads = [(entry, str(repo.resolve())) for entry in entries]
+    if jobs <= 1:
+        results = list(map(_scan_entry_full, payloads))
+    else:
+        with ProcessPoolExecutor(max_workers=jobs) as pool:
+            results = list(pool.map(_scan_entry_full, payloads))
+    rows, errors = _merge_sites((sites, error) for sites, _n, _e, error in results)
+    named: dict[str, dict[str, int]] = {}
+    enums: dict[str, dict[int, list[str]]] = {}
+    for _sites, unit_named, unit_enums, error in results:
+        if error:
+            continue
+        for key, names in unit_named.items():
+            named.setdefault(key, {}).update(names)
+        for name, table in unit_enums.items():
+            enums.setdefault(name, table)
+    if source_stamp(repo) != before:
+        errors.append("project source changed during the constant census; rerun on a stable tree")
+    return sorted(rows.values(), key=lambda x: (x.file, x.offset)), named, enums, errors
 
 
 def source_stamp(repo: Path):
@@ -581,15 +832,20 @@ def source_stamp(repo: Path):
             if path.is_file() and path.suffix in _SOURCE_EXTENSIONS}
 
 
+def project_entries(*, cdb: Path = CDB, repo: Path = REPO):
+    """Every project C++ translation unit's database entry, or raise."""
+    from gruntz.verify import census
+    entries, notes, fatal = census.project_entries(cdb, repo=repo)
+    if fatal:
+        raise (FileNotFoundError if "no compile database" in fatal
+               else RuntimeError)(fatal)
+    for note in notes:
+        print(f"[constants] note: {note}", file=sys.stderr)
+    return entries
+
+
 def scan(*, cdb: Path = CDB, repo: Path = REPO, jobs: int = 1):
-    if not cdb.is_file():
-        raise FileNotFoundError(f"{cdb}: no compile database; run gruntz configure")
-    entries = json.loads(cdb.read_text())
-    entries = [entry for entry in entries
-               if Path(entry["file"]).suffix == ".cpp"
-               and str(entry["file"]).replace("\\", "/").startswith("src/")]
-    if not entries:
-        raise RuntimeError(f"{cdb}: no project C++ translation units")
+    entries = project_entries(cdb=cdb, repo=repo)
     sites, errors = scan_entries(entries, repo=repo, jobs=jobs)
     return complete_source_coverage(sites, repo=repo), errors
 
@@ -754,10 +1010,13 @@ def summary(sites: list[Site]) -> str:
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(prog="gruntz verify constants",
-                                     description=__doc__)
+    parser = argparse.ArgumentParser(
+        prog="gruntz verify constants", description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--gate", action="store_true",
-                        help="fail while any compiler-proven replacement remains")
+                        help="fail while any compiler-proven replacement remains; "
+                             "with --ledger, fail when the review list is out of "
+                             "step with the tree")
     parser.add_argument("-v", "--verbose", action="store_true",
                         help="print every compiler-proven replacement")
     parser.add_argument("--fix", action="store_true",
@@ -767,7 +1026,33 @@ def main(argv=None) -> int:
     parser.add_argument("--jobs", type=int,
                         default=min(4, multiprocessing.cpu_count()),
                         help="parallel libclang workers (default: up to 4)")
+    parser.add_argument("--ledger", action="store_true",
+                        help="report the destination groups against "
+                             "config/reviews/constants.tsv instead of the census")
+    parser.add_argument("--extend-ledger", action="store_true",
+                        help="rewrite config/reviews/constants.tsv: regenerate the "
+                             "mechanical columns, add new groups, drop vanished "
+                             "ones, reopen rows whose fingerprint changed")
+    parser.add_argument("--todo", action="store_true",
+                        help="print the pending rows of the review list (no scan)")
+    parser.add_argument("--unit", default="",
+                        help="with --todo: only groups owned by this unit's source")
+    parser.add_argument("--file", default="",
+                        help="with --todo: only groups owned by this file "
+                             "(path or basename)")
+    parser.add_argument("--stats", action="store_true",
+                        help="print verdict totals of the review list (no scan)")
     args = parser.parse_args(argv)
+    if args.ledger or args.extend_ledger or args.todo or args.stats:
+        from gruntz.verify import constants_ledger
+        if args.stats:
+            return constants_ledger.print_stats()
+        if args.todo:
+            return constants_ledger.print_todo(unit=args.unit, file=args.file)
+        return constants_ledger.run(jobs=max(1, args.jobs),
+                                    extend=args.extend_ledger, gate=args.gate,
+                                    sites_report=not args.no_report)
+
     def discard_stale_reports():
         if not args.no_report:
             REPORT.unlink(missing_ok=True)

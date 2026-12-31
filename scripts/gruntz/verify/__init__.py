@@ -63,6 +63,8 @@ _GATES = {"board": "gruntz.verify.board", "bans": "gruntz.verify.bans",
           "constants": "gruntz.verify.constants",
           "enum-domains": "gruntz.verify.enum_domains",
           "enum-reuse": "gruntz.verify.enum_reuse",
+          "globals": "gruntz.verify.globals_ledger",
+          "names": "gruntz.verify.names_ledger",
           "label-style": "gruntz.verify.label_style",
           "include-order": "gruntz.verify.include_order",
           "unique-names": "gruntz.verify.unique_names",
@@ -98,9 +100,11 @@ _GATES = {"board": "gruntz.verify.board", "bans": "gruntz.verify.bans",
 _QUERY_ONLY = ("layout", "library-data-refs", "vtable-scan")
 
 #: Audits that are deliberately explicit and not part of a normal build tier:
-#: `constants` and `enum-reuse` parse the whole source tree; `bss-order`
-#: reports on the names of .bss globals and fails only under its own --gate.
-_STANDALONE = ("bss-order", "constants", "enum-reuse")
+#: `constants`, `enum-reuse`, `globals` and `names` parse the whole source
+#: tree; `bss-order` reports on the names of .bss globals and fails only under
+#: its own --gate. `globals`, `names` and `constants --ledger` keep the
+#: cleanup review lists of config/reviews in step with source.
+_STANDALONE = ("bss-order", "constants", "enum-reuse", "globals", "names")
 
 #: tier label -> verb, where the two spellings differ. gruntz.verify.tiers
 #: labels the bans row `vtable-bans` (so do docs/tooling/tooling-map.md and every

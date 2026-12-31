@@ -9,6 +9,7 @@ Start with the root [README](../README.md) for setup and the build loop.
 - [Match tracking](matching/match-status.md), [permuter](tooling/permuter.md), [inline trace and solver](tooling/inline-solver.md), [pattern sweeps](tooling/pattern-sweeps.md), and the small [compiler-pattern reference](vc5/patterns/INDEX.md).
 - [Level-editor labels](oracles/level-editor-labels.md): the names Monolith's WAP editors and the GruntzEdit help give WWD flags, types and ids.
 - [Data attribution](matching/data-attribution.md), [linked-image comparison](tooling/image-diff.md), [cleanliness](cleanup/cleanliness-metrics.md), and [source markers](matching/comment-markers.md).
+- [Cleanup lanes and review lists](cleanup/README.md): the globals, names and bare-number lists, how a worker takes rows and records verdicts; [constant review](cleanup/constant-review.md).
 - [Const-cast contracts](cleanup/const-casts/README.md): every remaining cast, the declarations that require it, provenance, and GitHub comparisons.
 - [Reinterpret-cast contracts](cleanup/reinterpret-casts/README.md): pointer, record, callback and SDK boundaries, including repaired sites.
 - [clangd](tooling/clangd.md) and [runtime DLLs](vc5/runtime-dlls.md).
@@ -20,9 +21,11 @@ Start with the root [README](../README.md) for setup and the build loop.
 
 Tool inputs belong in `config/`; generated reports belong in ignored `build/`.
 Documentation is neither a runtime input nor a maintained copy of generated state.
-The two review ledgers live in [config/reviews](../config/reviews/):
-`enum-reuse.tsv` is read by the enum verifier; `compiler-methods.tsv` by
-`scripts/audit-template-models.py`. Their schemas and validation live in those consumers.
+The review lists live in [config/reviews](../config/reviews/):
+`globals.tsv`, `names.tsv` and `constants.tsv` belong to the
+[cleanup lanes](cleanup/README.md); `enum-reuse.tsv` is read by the enum
+verifier; `compiler-methods.tsv` by `scripts/audit-template-models.py`.
+Their schemas and validation live in those consumers.
 Source-lineage decisions remain in [the lineage ledger](../config/lithtech_lineage.tsv).
 
 Format layouts belong beside the implementations: the
