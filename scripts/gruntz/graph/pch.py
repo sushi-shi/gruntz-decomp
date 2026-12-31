@@ -8,7 +8,16 @@
     ...
     pch = "gruntz"                        # compiled with /Yu against it
 
-A unit with `pch` is compiled as its project compiled it: the header is
+    [[unit]]
+    ...
+    pch = "auto"                          # compiled with /YX: no table row
+
+A unit with `pch = "auto"` is compiled as Monolith's static library projects
+were (`/YX`, the wizard's setting in every surviving .dsp): cl precompiles
+every header the source includes before its first declaration, into an image
+of the unit's own that is made again with each compile.
+
+A unit with any other `pch` is compiled as its project compiled it: the header is
 precompiled once (`/Yc`) and every unit of the project starts from that image
 (`/Yu`). cl 5.0 then writes the inline bodies of the classes inside the header
 behind the unit's own functions (docs/vc5/patterns/
@@ -33,6 +42,8 @@ from gruntz.core.paths import BUILD, REPO
 
 #: Repo-relative directory of the images.
 DIR = "build/pch"
+#: The `pch` value of a unit whose own headers are precompiled (/YX).
+AUTO = "auto"
 
 
 def table(manifest: dict | None = None) -> dict[str, dict]:
@@ -46,6 +57,8 @@ def table(manifest: dict | None = None) -> dict[str, dict]:
 def check(manifest: dict) -> None:
     """Reject a manifest whose [pch] rows or `pch` keys cannot be built."""
     projects = table(manifest)
+    if AUTO in projects:
+        raise SystemExit(f"config/units.toml: [pch.{AUTO}] is reserved for /YX")
     for name, spec in projects.items():
         for key in ("header", "source"):
             if key not in spec:
@@ -55,7 +68,7 @@ def check(manifest: dict) -> None:
                              f"{spec['source']} does not exist")
     for unit in manifest.get("unit", []):
         name = unit.get("pch")
-        if name is not None and name not in projects:
+        if name is not None and name != AUTO and name not in projects:
             raise SystemExit(f"config/units.toml: unit '{unit['unit']}' names the "
                              f"unknown precompiled header '{name}' "
                              f"(defined: {sorted(projects)})")
@@ -73,8 +86,12 @@ def create_flags(header: str, image_file: Path | str) -> list[str]:
 
 
 def use_flags(header: str, image_file: Path | str) -> list[str]:
+    """The flags of a unit: `/Yu` from a project's image, or `/YX` into
+    `image_file` for header AUTO (the caller gives a path that does not exist
+    yet, so the compile is the one that makes the image)."""
     from gruntz.tool.wine import winepath
-    return [f"/Yu{header}", f"/Fp{winepath(Path(image_file).resolve())}"]
+    where = f"/Fp{winepath(Path(image_file).resolve())}"
+    return ["/YX", where] if header == AUTO else [f"/Yu{header}", where]
 
 
 def create(source: Path | str, image_file: Path | str, header: str,
@@ -100,10 +117,11 @@ def create(source: Path | str, image_file: Path | str, header: str,
         obj.unlink(missing_ok=True)
 
 
-def for_unit(unit: str, *, names_in_front: int = 0) -> tuple[str, Path] | None:
+def for_unit(unit: str, *, names_in_front: int = 0) -> tuple[str, Path | None] | None:
     """(header, image) that compiles `unit` as the build does, with the image
     made first when it is missing or older than what it is made from. None
-    for a unit without `pch`.
+    for a unit without `pch`; (AUTO, None) for a /YX unit, whose image
+    `gruntz.graph.cc.compile_unit` makes beside the object it stages.
 
     For the tools that compile a unit outside the ninja graph: they must start
     from the same image, or they score another compiler state.
@@ -115,6 +133,8 @@ def for_unit(unit: str, *, names_in_front: int = 0) -> tuple[str, Path] | None:
     project = spec.get("pch")
     if project is None:
         return None
+    if project == AUTO:
+        return AUTO, None
     row = table(load())[project]
     image_file = REPO / image(project, spec["flags"], names_in_front)
     inputs = [REPO / row["source"],
@@ -132,4 +152,16 @@ def for_unit(unit: str, *, names_in_front: int = 0) -> tuple[str, Path] | None:
 def ensure(unit: str, *, names_in_front: int = 0) -> list[str]:
     """`for_unit` as the `/Yu` flags; nothing for a unit without `pch`."""
     found = for_unit(unit, names_in_front=names_in_front)
+    if found and found[0] == AUTO:
+        # A fresh image per compile: one path per process, emptied first,
+        # and what an earlier process left there is cleared after an hour.
+        import time
+        folder = BUILD / "pch" / "auto"
+        folder.mkdir(parents=True, exist_ok=True)
+        for old in folder.glob("*.pch"):
+            if time.time() - old.stat().st_mtime > 3600:
+                old.unlink(missing_ok=True)
+        fresh = folder / f"{unit}.{os.getpid()}.pch"
+        fresh.unlink(missing_ok=True)
+        return use_flags(AUTO, fresh)
     return use_flags(*found) if found else []

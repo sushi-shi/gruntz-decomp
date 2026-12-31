@@ -450,6 +450,11 @@ def emit(out: Path | None = None) -> tuple[int, int]:
                        "--pch-header $pch_header --pch-use $pch -- $cflags",
                description="cl $unit (/Yu $pch_header)",
                pool="wine", restat=True)
+        w.rule("cl_yx",
+               command="$py -m gruntz.graph.cc --out $out --src $in "
+                       "--unit $unit --names-in-front $told --pch-auto "
+                       "-- $cflags",
+               description="cl $unit (/YX)", pool="wine", restat=True)
         w.newline()
         images: dict[str, tuple] = {}
         for obj, src, headers, cflags, unit in cl_edges:
@@ -461,7 +466,11 @@ def emit(out: Path | None = None) -> tuple[int, int]:
                 variables["told"] = str(told[unit])
                 implicit = implicit + TOLD_MODS
             rule = "cl_told" if unit in told else "cl"
-            if unit in pch_of:
+            if unit in pch_of and pch_of[unit][0] == pch.AUTO:
+                variables["told"] = str(told.get(unit, 0))
+                implicit = implicit + PCH_MODS
+                rule = "cl_yx"
+            elif unit in pch_of:
                 project, profile = pch_of[unit]
                 image = pch.image(project, profile, told.get(unit, 0))
                 images[image] = (project, cflags, told.get(unit, 0))

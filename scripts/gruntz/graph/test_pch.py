@@ -23,6 +23,14 @@ class PrecompiledHeader(unittest.TestCase):
         self.assertEqual(pch.table(self.MANIFEST)["game"]["header"], "Game/StdAfx.h")
         self.assertEqual(pch.table({"unit": []}), {})
 
+    def test_a_unit_may_precompile_its_own_headers(self):
+        pch.check({"pch": {}, "unit": [{"unit": "a", "source": "a.cpp",
+                                        "flags": "cpp", "pch": pch.AUTO}]})
+        with self.assertRaises(SystemExit):
+            pch.check({"pch": {pch.AUTO: {"header": "h", "source": "s"}}, "unit": []})
+        with mock.patch("gruntz.tool.wine.winepath", lambda p: f"Z:{p}"):
+            self.assertEqual(pch.use_flags(pch.AUTO, "/x/a.pch"), ["/YX", "/FpZ:/x/a.pch"])
+
     def test_a_unit_naming_an_unknown_header_is_refused(self):
         bad = {"pch": {}, "unit": [{"unit": "a", "source": "a.cpp", "flags": "cpp",
                                     "pch": "game"}]}

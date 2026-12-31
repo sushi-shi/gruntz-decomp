@@ -138,6 +138,11 @@ a unit outside the graph (`gruntz names-in-front`, `gruntz walls diagnose
 --source`, `inline-trace`, `patterns flags --try`) takes the same image
 through `gruntz.graph.pch.for_unit`, which makes it when it is missing.
 
+`pch = "auto"` needs no table row: the unit is compiled with `/YX`, the
+setting of Monolith's static library projects, and cl precompiles every
+header the source includes in front of its first declaration into an image
+of the unit's own, made again with each compile.
+
 A header belongs in a project's prelude when retail shows its classes were
 precompiled; `docs/todos/exact-link.md` lists what is measured for each
 project.

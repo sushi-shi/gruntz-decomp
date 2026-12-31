@@ -26,45 +26,58 @@ The order in which the linker loads library members follows the objects'
 undefined symbols. `python3 -m gruntz.graph.archives` names the archived
 units that leave retail's arrival order, and `--rename UNIT:OLD:NEW` replays
 a change before it is made. The archived units arrive in retail's order and
-every IAT slot holds retail's import.
+446 of the 456 IAT slots hold retail's import.
 
-- `actionarea` references `CMapStringToOb::Lookup` before
-  `CString::operator=(const char*)`. Retail loaded MFC's `strcore.obj` before
-  `map_so.obj`: LIBCMT's `memset` and `_mbscmp` arrive after `_mbsrev`. This
-  is the precompiled header below, not a statement order.
+- `dialogs` references `EnableWindow` (through `CWnd::BeginModalState`) ten
+  slots later than retail: the two inline virtuals stand two functions later
+  in the object since the game is compiled from its precompiled header (see
+  below).
 - Spellings the arrival order does not decide, because either gives retail's
   order: `_getcwd` in `customworlddialog`, `_chdir` and `_getcwd` in
   `feccrypt`, and each `stricmp` call.
 
-## Source: the precompiled header
+## Source: preludes and precompiled headers
 
-Retail's `actionarea` object was compiled against a precompiled header, so
-the game project used one; the build compiles every unit without.
+Each project compiled its sources behind its own prelude, and most of them
+from a precompiled header. Both are part of the source: the prelude decides
+how many names stand in front of every function
+([names in front](../vc5/names-in-front.md)), and a precompiled header decides
+where the inline bodies of its classes are written
+([pattern](../vc5/patterns/precompiled-header-inlines-are-emitted-last.md)).
+`config/units.toml` holds what is built ([build system](../tooling/build-system.md)).
+Monolith's surviving project files compile a static library with `/YX` and
+an MFC application with `/Yu"stdafx.h"`, both with
+`/D "WIN32" /D "NDEBUG" /D "_WINDOWS"` and without `_MBCS`.
 
-- Evidence. Retail's `actionarea` object ends, behind its last own function
-  and its template instances, with the inline virtuals of `CUserBase` and
-  `CUserLogic` and with `CUserLogic::BuildLogicTypeTable`; the inline members
-  of `CActionArea`, which the `.cpp` declares itself, follow its constructor.
-  cl emits the inline bodies of a class there when the class comes from a
-  precompiled header, and behind the first function that needs them when it
-  does not ([pattern](../vc5/patterns/precompiled-header-inlines-are-emitted-last.md)).
-- Control. `ActionArea.cpp` compiled with `/Yu` against a header that holds
-  `UserLogic.h` and `LogicTypeTableInline.h` has retail's function order and
-  retail's reference order (`operator=` before `Lookup`), and its 32
-  functions are byte-equal to the plain compile.
-- What it covers. Inline members a unit emits behind the function that needs
-  them where retail has them at the end of the object. It is the first thing
-  to test for every unit of the order item below.
-- What it does not cover, by the same controls. Under `/Yu` the scalar
-  deleting destructor of a class from the header stays behind the first
-  function of the unit that stores the vtable, constructor or destructor, and
-  goes to the end with the inline virtuals when only an inline constructor
-  stores it. Neither puts it in front of a destructor the unit defines, and a
-  unit that stores the vtable through an inline constructor still emits its
-  own copy.
-- Open. Which header each project precompiled and what it held; the build
-  has no `/Yc` and `/Yu` edges. A precompiled header changes what the compiler
-  has seen before a unit, so scores move with it.
+| project | built | evidence | open |
+| --- | --- | --- | --- |
+| Gruntz (the command-line objects) | `/Yu` from `Gruntz/StdAfx.h` | retail has `CUserBase`, `CUserLogic` and `BuildLogicTypeTable` (`actionarea`), `CGameApp` (`gruntzapp`), `CGameWnd` (`gruntzwnd`), `CButeMgr` with its iostream and zTools bases (`chatboxowner`), `CRegMgr` (`winapicdrom`) and `CWaitCursor` (`customleveldlg`) behind the unit's own functions; no function of the game calls `_mbscmp`, which an inline `CString::Compare` would under `_MBCS` | what else the header held: `dialogs` has `CWnd::BeginModalState` and `EndModalState` two functions later than retail (and with them the import slot of `EnableWindow`), `fontconfig` has `CPen::~CPen` at the end and `triggermgrhittest` one inline accessor later, where retail has them in place |
+| lith (`basehash`, `baselist`, `dprintf`, `virtlist`) | `Lith/StdAfx.h`: `windows.h` and `lithtypes.h`, no MFC, no precompiled header | the sources include `"windows.h"`; with these names in front and none of ours all thirteen `basehash` bodies are exact, inside the one run of eight counts in 512 that has all of them | the lith headers read `lithtypes.h` themselves in the source; here only lith's own units get its seven names |
+| Dsndmgr, the MIDI manager, DDrawMgr (`dirsurf`, `ddrawmgr`, `ddrawmgrerror`, `fileimage`, `imagepolyclip`, `dirpal`), `cimage` and `cremusnode`, `font`, the menu units | `/YX` | the unit's own header classes stand behind its functions in retail (`MidiSequence`, `CDDSurface`, `CRenderState`, `CMenuItem`, `CAnimatedMenuItem`, `CMenuPage`, `SoundTask`), and with every header precompiled the object has that order; no function scores lower | whether it was `/YX` or `/Yu` with a `stdafx.h` that named the library header: both give this object |
+| the world framework (`gamelevel`, `wwdobjmgr`, `wwdfactoryobject`, `imageset3g`, `levelplane`, `ddrawsubmgr`, ...) | no precompiled header | mixed: with every header precompiled `gamelevel` gains 15 functions in retail's order and `levelplane` 2, `wwdfactoryobject` loses 4 and `ddrawsubmgr` 4 | see the deleting destructor below |
+| DinMgr2, ButeMgr | no precompiled header | with every header precompiled `dinmgr2` and `butemgr` lose order | |
+| dibmgr | the MFC prelude | the surviving `stdafx.h` is `afxwin.h` and `afxext.h`; behind it without `_MBCS` no `CDib` function gains, with `_MBCS` three gain and two others are lost; all of `dib` is exact only some twenty names below that | the prelude and the headers of 1998 |
+| NetMgr, RezMgr, RegMgr, CryptMgr, zTools, zlib, the fader library | unchanged | no object of theirs shows either order, and no function of theirs is a witness | |
+
+- A project's precompiled header is compiler state beyond the order: six
+  unchanged functions of the game turned exact with it and eight others
+  left 100, all of them functions that also change with the count of names
+  in front. `gruntz names-in-front` takes them.
+- The deleting destructor in front of a destructor. Where retail has it at
+  the end of an object, behind the inline virtuals of the class
+  (`CGameLevel` in `gamelevel`, `CAttract` in `gruntzmgr`), the destructor
+  is an inline one that only the deleting destructor needs: cl writes that
+  pair, and ours defines the destructor in a `.cpp`. In the world
+  framework's objects the group is different: the virtuals stand in vtable
+  slot order with the deleting destructor in the destructor's slot and the
+  destructor behind it (`IsLoaded`, `GetClassId`, deleting destructor,
+  destructor, `IsReady` for each class of `ddrawsubmgr`;
+  `CUniformTileImageSet` and `CRectTileImageSet` in `gamelevel`). The pinned
+  cl writes the deleting destructor behind the last declared member under
+  every flag set, precompiled header mode and source form tried, so either
+  the functions are `.cpp` definitions in slot order and the deleting
+  destructor is placed by something not found, or those libraries were
+  compiled by another front end.
 
 ## Source: what the objects contain
 
@@ -81,16 +94,14 @@ the game project used one; the build compiles every unit without.
     members of a class in declaration order. They stand elsewhere where a
     function is inline in ours and out of line in retail or the reverse,
     where another function needs them first, or where the class came from
-    the precompiled header: `gamelevel`, `ddrawsurfacemgr`, `wwdobjmgr`,
-    `menupage`, `gruntzwnd`, `gruntzmgr`, `actionarea` (there all of it is
-    the precompiled header). In
+    a precompiled header that the build does not have: `gamelevel`,
+    `ddrawsurfacemgr`, `wwdobjmgr`, `gruntzmgr`. In
     `serialobjectfactory` six constructors that retail emits among the inline
     members of their classes are `.cpp` definitions, and `CTileTrigger` is
     defined in `UserLogic.h`, in front of every other logic class.
   - Retail has the deleting destructor, with the inline virtuals of the
-    class, directly in front of a destructor the unit defines. The pinned cl
-    emits that group behind the destructor, under every flag set tried, and
-    with the class in a precompiled header as well.
+    class, directly in front of a destructor the unit defines: two different
+    things, both under the precompiled headers above.
   - RTTI records follow a table walk that changes with the declarations in
     front of it: `serialobjectfactory` (254 records), `statusbarmgr`,
     `dialogs`.

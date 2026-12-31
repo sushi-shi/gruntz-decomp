@@ -73,6 +73,40 @@ It stays behind the first function of the unit that stores the vtable and
 goes to the end only when an inline constructor is all that stores it. None
 of the three puts it in front of the destructor.
 
+An inline destructor that only the scalar deleting destructor needs is
+written directly behind it, with or without a precompiled header: a class
+with inline virtuals `F`, `G` and an inline or implicit `~K` gives `K::F`,
+`K::G`, `K` scalar deleting destructor, `K::~K`. So a deleting destructor
+directly in front of a destructor, in the trailing part of an object, is the
+signature of a destructor that is inline in the header and not defined by the
+`.cpp`.
+
+## Which compiles write this order
+
+| compile | order |
+| --- | --- |
+| `/Yu` from an image another file made with `/Yc` | the bodies of the image's classes behind the unit's own functions |
+| `/YX`, the compile that makes the image | the same, for every header the source includes in front of its first declaration |
+| `/YX` from an image an earlier file made | the image's bodies between the unit's functions, from the first user on |
+| `/Gi`, no precompiled header | the unit's functions first, too, but a base class's bodies stay behind the constructor in reverse order |
+
+`/YX` keeps an image whose headers are the first headers of the next source
+and makes it again for any other source, so a project of files with unlike
+include lists precompiles every file's own headers.
+
+"Behind the unit's own functions" is not a law. In small units the bodies
+come one at a time between the functions that follow the first user, and a
+change of the image's content moves them: with one more header in the image,
+`CWnd::BeginModalState` and `EndModalState` stand two functions later in
+`dialogs`. The classes of the image decide which bodies are held back; the
+whole content of the image decides where they land.
+
+The image also counts as one more name in front of the unit
+([names in front](../names-in-front.md)): the key of the first name behind
+`/Yu` is one higher than without it, and with `/YX` it is the same. More than
+that one count changes: some unchanged functions compile differently from
+the image than from the same headers read as text.
+
 ## Signature
 
 A command-line object whose band ends with the inline members of classes
@@ -91,7 +125,10 @@ behind the unit's own ([candidate linking](../linker-flags.md)).
 
 - The observation shows that a precompiled header was used for the unit and
   that the class was inside it. It does not name the header file or list what
-  else it held.
+  else it held, and it does not tell `/Yu` from `/YX`.
+- Only the first object on the link line that needs a class shows where its
+  bodies stand; every later object's copy is discarded. So each class is one
+  observation.
 - A function body unchanged in bytes says nothing about the others: a
   precompiled header changes what the compiler has seen before the unit.
 - Unused inline functions of the precompiled header leave no undefined symbol

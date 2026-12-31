@@ -161,8 +161,12 @@ def compile_unit(src: Path | str, out: Path | str, flags: list[str], *,
     try:
         use = []
         if pch is not None:
-            from gruntz.graph.pch import use_flags
-            use = use_flags(*pch)
+            from gruntz.graph.pch import AUTO, use_flags
+            # /YX makes its image with this compile: in the scratch folder,
+            # so it is never one an earlier compile left.
+            header, image = pch
+            use = use_flags(header, scratch / (out.stem + ".pch")
+                            if header == AUTO else image)
         cl.compile(src, staged, [*flags, *flag(names_in_front), *use])
         return install(staged.read_bytes(), out)
     finally:
@@ -184,6 +188,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="the precompiled header as the sources spell it")
     ap.add_argument("--pch-use", metavar="IMAGE",
                     help="compile from this image of --pch-header (/Yu)")
+    ap.add_argument("--pch-auto", action="store_true",
+                    help="precompile the unit's own headers (/YX)")
     ap.add_argument("--pch-create", action="store_true",
                     help="--out is the image of --pch-header to make (/Yc)")
     ap.add_argument("flags", nargs=argparse.REMAINDER,
@@ -198,8 +204,12 @@ def main(argv: list[str] | None = None) -> int:
             pch.create(a.src, a.out, a.pch_header, flags,
                        names_in_front=a.names_in_front)
             return 0
+        found = (a.pch_header, a.pch_use) if a.pch_use else None
+        if a.pch_auto:
+            from gruntz.graph.pch import AUTO
+            found = (AUTO, None)
         compile_unit(a.src, a.out, flags, names_in_front=a.names_in_front,
-                     pch=(a.pch_header, a.pch_use) if a.pch_use else None)
+                     pch=found)
     except ToolError as e:
         print(f"[cl] {a.unit or a.src}: {e}", file=sys.stderr)
         return 1
