@@ -55,7 +55,7 @@ b32 CBattlezAiController::RetargetIdleUnit(CGrunt* unit) {
             if (static_cast<u32>(unit->GetDwell()) <= static_cast<u32>(m_moveBudget)) {
                 return true;
             }
-            i32 index = ChooseBattlezOpponent(this);
+            i32 index = ChooseOpponent();
             CBattlezAiController* target = m_game->GetPlayer(index).GetBattlezAiController();
             if (target != NULL) {
                 i32 count = target->GetAttackWaypointCount();

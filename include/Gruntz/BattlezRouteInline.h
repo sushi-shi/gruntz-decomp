@@ -6,9 +6,9 @@
 
 #include <stdlib.h>
 
-static inline i32 ChooseBattlezOpponent(const CBattlezAiController* ai) {
+inline i32 CBattlezAiController::ChooseOpponent() const {
     i32 player = rand() % PLAYER_SLOT_COUNT;
-    if (player == ai->m_playerIndex) {
+    if (player == m_playerIndex) {
         ++player;
     }
     return player % PLAYER_SLOT_COUNT;

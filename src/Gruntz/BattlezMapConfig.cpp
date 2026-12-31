@@ -420,7 +420,7 @@ b32 CBattlezAiController::Update() {
                 }
 
                 PickupType mode = unit->GetDefenderPickupType();
-                if (PathCrossesMarkedTile(unit) != 0) {
+                if (PathCrossesMarkedTile(unit) != false) {
                     unit->SetAiState(AISTATE_RETREAT);
                 } else {
                     unit->SetAiState(AISTATE_SEEK);
@@ -587,18 +587,18 @@ static inline void DelayOrdersAfterEscape(CGrunt* unit) {
     unit->m_arrivalRerollTiming.Start(8000);
 }
 
-static inline bool CheckBattlezUnitContact(CBattlezAiController* ai, CGrunt* unit) {
+inline bool CBattlezAiController::CheckUnitContact(CGrunt* unit) {
     for (i32 player = 0; player < PLAYER_SLOT_COUNT; ++player) {
-        if (player != ai->m_playerIndex) {
+        if (player != m_playerIndex) {
             for (i32 i = 0; i < TM_UNITS_PER_PLAYER; ++i) {
-                CGrunt* other = ai->m_triggerMgr->UnitAt(player, i);
+                CGrunt* other = m_triggerMgr->UnitAt(player, i);
                 if (other != NULL
                     && unit->IsWithinReach(
                         other->GetSpriteObject()->m_screenX,
                         other->GetSpriteObject()->m_screenY
                     )
                     && unit->GetPowerupType() != PICKUP_GHOST && other->IsInCombat() == false
-                    && ai->HandleUnitContact(unit, other)) {
+                    && HandleUnitContact(unit, other)) {
                     return true;
                 }
             }
@@ -607,14 +607,14 @@ static inline bool CheckBattlezUnitContact(CBattlezAiController* ai, CGrunt* uni
     return false;
 }
 
-static inline bool BattlezEnemyInRect(CBattlezAiController* ai, const CRect& spell) {
+inline bool CBattlezAiController::IsEnemyInRect(const CRect& rect) {
     for (i32 player = 0; player < PLAYER_SLOT_COUNT; ++player) {
-        if (player != ai->m_playerIndex) {
+        if (player != m_playerIndex) {
             for (i32 i = 0; i < TM_UNITS_PER_PLAYER; ++i) {
-                CGrunt* enemy = ai->m_triggerMgr->UnitAt(player, i);
+                CGrunt* enemy = m_triggerMgr->UnitAt(player, i);
                 if (enemy != NULL) {
                     CPoint tile(enemy->GetScreenTileX(), enemy->GetScreenTileY());
-                    if (spell.PtInRect(tile)) {
+                    if (rect.PtInRect(tile)) {
                         return true;
                     }
                 }
@@ -718,7 +718,7 @@ b32 CBattlezAiController::UpdateUnits() {
             if (unit->CoordsEmpty() && unit->GetAiState() == AISTATE_RETREAT) {
                 unit->SetAiState(AISTATE_SEEK);
             }
-            if (unit->GetAiState() == AISTATE_RETREAT && PathCrossesMarkedTile(unit) == 0) {
+            if (unit->GetAiState() == AISTATE_RETREAT && PathCrossesMarkedTile(unit) == false) {
                 unit->SetAiState(AISTATE_SEEK);
             }
             if (unit->GetAnimationActName() != "C" && unit->GetAnimationActName() != "R"
@@ -866,7 +866,7 @@ b32 CBattlezAiController::UpdateUnits() {
                 && unit->IsDeathAnimationStarted() == false && unit->IsBusy() == false
                 && unit->IsInCombat() == false) {
                 if (BattlezActDiffersFromIGLPJCR(unit)) {
-                    if (CheckBattlezUnitContact(this, unit)) {
+                    if (CheckUnitContact(unit)) {
                         return true;
                     }
                 }
@@ -883,7 +883,7 @@ b32 CBattlezAiController::UpdateUnits() {
                 && unit->GetAnimationActName() != "L" && unit->GetAnimationActName() != "P"
                 && unit->GetAnimationActName() != "J" && unit->GetAnimationActName() != "C"
                 && unit->GetAnimationActName() != "R" && unit->GetBattlezTask() != BZTASK_UNASSIGNED
-                && RouteToNearbyEnemy(unit) != 0) {
+                && RouteToNearbyEnemy(unit) != false) {
                 routed = true;
             }
         }
@@ -905,7 +905,7 @@ b32 CBattlezAiController::UpdateUnits() {
                 lowerRight.m_x + radius,
                 lowerRight.m_y + radius
             );
-            if (BattlezEnemyInRect(this, spell)) {
+            if (IsEnemyInRect(spell)) {
                 m_triggerMgr->UseEquippedToolAt(
                     unit->GetPlayerIndex(),
                     unit->GetUnitIndex(),
@@ -916,7 +916,7 @@ b32 CBattlezAiController::UpdateUnits() {
             }
         }
 
-        if (PathToNearbyUnit(unit) != 0) {
+        if (PathToNearbyUnit(unit) != false) {
             return true;
         }
         if (unit->CoordsEmpty() && unit->GetAiState() == AISTATE_COOLDOWN) {
@@ -938,7 +938,7 @@ b32 CBattlezAiController::UpdateUnits() {
                 case BZTASK_UNASSIGNED:
                     StepDefenderUnit(unit);
                     break;
-                case BZTASK_STEP:
+                case BZTASK_PURSUE_ENEMY:
                     PursueNearbyEnemy(unit);
                     break;
                 case BZTASK_ASSIGNED_TARGET:
@@ -1167,7 +1167,7 @@ b32 CBattlezAiController::ValidateUnitPath(CGrunt* unit) {
             unit->RecycleCoords();
             return false;
         }
-        if ((pathHeadFlags & IDX(CELL_FLAG_HIDDEN_POWERUP)) && PathCrossesMarkedTile(unit) == 0
+        if ((pathHeadFlags & IDX(CELL_FLAG_HIDDEN_POWERUP)) && PathCrossesMarkedTile(unit) == false
             && unit->GetAiState() == AISTATE_BATTLEZ_FINAL_ROUTE) {
             POSITION head = unit->CoordHead();
             if (head != NULL) {
@@ -1213,7 +1213,7 @@ b32 CBattlezAiController::ValidateUnitPath(CGrunt* unit) {
                     return true;
                 }
             }
-            if (PathToNearestGoal(unit, cx, cy) != 0) {
+            if (PathToNearestGoal(unit, cx, cy) != false) {
                 goto returnOne;
             }
             i32 currentCellFlags = currentCell.m_flags;
@@ -1396,12 +1396,12 @@ CGrunt* CBattlezAiController::FindNearestEnemyInBox(i32 cx, i32 cy, i32 halfW, i
     SET_RECT_COMPONENTS(rect, cx - halfW, cy - halfH, cx + halfW, cy + halfH);
     CGrunt* best = NULL;
     i32 bestDist = INT_MAX;
-    for (i32 band = 0; band < PLAYER_SLOT_COUNT; band++) {
-        if (band == m_playerIndex) {
+    for (i32 player = 0; player < PLAYER_SLOT_COUNT; player++) {
+        if (player == m_playerIndex) {
             continue;
         }
         for (i32 i = 0; i < TM_UNITS_PER_PLAYER; i++) {
-            CGrunt* u = m_triggerMgr->UnitAt(band, i);
+            CGrunt* u = m_triggerMgr->UnitAt(player, i);
             if (u == NULL) {
                 continue;
             }
@@ -1444,7 +1444,7 @@ CGrunt* CBattlezAiController::FindNearestEnemyInBox(i32 cx, i32 cy, i32 halfW, i
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0002ad40, 0x71)
 CGrunt* CBattlezAiController::PickRandomIdleUnit(i32) {
-    i32 opponent = ChooseBattlezOpponent(this);
+    i32 opponent = ChooseOpponent();
     // The random cursor advances separately from the sequential unit scan.
     i32 cell = GetRandom(TM_UNITS_PER_PLAYER - 1);
     for (i32 i = 0; i < TM_UNITS_PER_PLAYER; i++) {
@@ -1762,12 +1762,12 @@ b32 CBattlezAiController::SerializeState(
     SerialMode mode = modeArg;
     switch (mode) {
         case SERIAL_SAVE:
-            if (this->Serialize(ar) == 0) {
+            if (this->Serialize(ar) == false) {
                 return false;
             }
             break;
         case SERIAL_LOAD:
-            if (this->Deserialize(ar) == 0) {
+            if (this->Deserialize(ar) == false) {
                 return false;
             }
             break;
@@ -1886,7 +1886,7 @@ b32 CBattlezAiController::RouteToNearbyPickup(CGrunt* unit) {
                             0,
                             0
                         )
-                        != 0) {
+                        != false) {
                         CMapMgr* bd = m_tileGrid;
                         bd->Clip(NULL);
                         return true;
@@ -1903,7 +1903,7 @@ b32 CBattlezAiController::RouteToNearbyPickup(CGrunt* unit) {
                                 0,
                                 0
                             )
-                            != 0) {
+                            != false) {
                             CMapMgr* bd = m_tileGrid;
                             bd->Clip(NULL);
                             return true;
@@ -2085,7 +2085,7 @@ b32 CBattlezAiController::ResolveArrival(CGrunt* g) {
     }
 
     if (maskFlags & IDX(CELL_FLAG_PYRAMID_OR_BRIDGE)) {
-        if (PathToNearestGoal(g, first.m_x, first.m_y) != 0) {
+        if (PathToNearestGoal(g, first.m_x, first.m_y) != false) {
             return true;
         }
         EnterDefenderMode(g, PICKUP_TOOB);
@@ -2224,7 +2224,7 @@ b32 CBattlezAiController::ResolveArrival(CGrunt* g) {
     }
 
     PathToNearestCandidate(g, false, 0, 0);
-    if (PathCrossesMarkedTile(g) != 0) {
+    if (PathCrossesMarkedTile(g) != false) {
         return true;
     }
     {
@@ -2265,6 +2265,8 @@ inline void CBattlezAiController::SetClaimTarget(i32 col, i32 row) {
     g_battlezClaimTargetRow = row;
 }
 
+// @identity-TODO: retail has 0x24 bytes of .bss that nothing reads or writes and
+// an initializer pair that only returns; the type, extent and name are not established.
 RVA_DYNINIT(0x0002d7c0, 0x5, s_gruntDirSpare)
 RVA_DYNINIT(0x0002d7e0, 0x1, s_gruntDirSpare)
 DATA(0x0022b73c)
@@ -2442,12 +2444,12 @@ b32 CBattlezAiController::RouteToNearbyEnemy(CGrunt* unit) {
 
     CGrunt* best = NULL;
     i32 bestDist = INT_MAX;
-    for (i32 band = 0; band < PLAYER_SLOT_COUNT; band++) {
-        if (band == m_playerIndex) {
+    for (i32 player = 0; player < PLAYER_SLOT_COUNT; player++) {
+        if (player == m_playerIndex) {
             continue;
         }
         for (i32 i = 0; i < TM_UNITS_PER_PLAYER; i++) {
-            CGrunt* u = m_triggerMgr->UnitAt(band, i);
+            CGrunt* u = m_triggerMgr->UnitAt(player, i);
             if (u == NULL) {
                 continue;
             }
@@ -2537,7 +2539,7 @@ b32 CBattlezAiController::RouteToNearbyEnemy(CGrunt* unit) {
                     flags,
                     1
                 )
-                != 0) {
+                != false) {
                 if (unit->GetAiState() != AISTATE_RETURN) {
                     unit->SetAiState(AISTATE_SEEK);
                     unit->SetRoutePassableMask(0);
@@ -2607,14 +2609,14 @@ b32 CBattlezAiController::PathToNearestCandidate(CGrunt* unit, b32 useArg, i32 a
             }
         }
         if (found != false) {
-            if (IsCoordOccupied(unit, target.m_x, target.m_y) != 0) {
+            if (IsCoordOccupied(unit, target.m_x, target.m_y) != false) {
 
                 unit->RecycleCoords();
                 unit->SetAiState(AISTATE_SEEK);
                 return true;
             }
         }
-        if (found != false && PathCrossesMarkedTile(unit) != 0) {
+        if (found != false && PathCrossesMarkedTile(unit) != false) {
 
             if (!unit->CoordsEmpty()) {
                 POSITION p = unit->CoordHead();
@@ -2633,7 +2635,7 @@ b32 CBattlezAiController::PathToNearestCandidate(CGrunt* unit, b32 useArg, i32 a
     if (found == false) {
         return false;
     }
-    if (IsCoordOccupied(unit, target.m_x, target.m_y) != 0) {
+    if (IsCoordOccupied(unit, target.m_x, target.m_y) != false) {
         return false;
     }
 
@@ -2665,17 +2667,16 @@ b32 CBattlezAiController::PathToNearestCandidate(CGrunt* unit, b32 useArg, i32 a
                         CPtrList list(10);
                         Coord oc;
                         GET_SCREEN_TILE_Y_FIRST(static_cast<CUserLogic*>(cand), oc)
-                        if ((m_tileGrid)
-                                ->FindPathWithEndpointOverrides(
-                                    oc.m_x,
-                                    oc.m_y,
-                                    target.m_x,
-                                    target.m_y,
-                                    &list,
-                                    1,
-                                    BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_PYRAMID_OR_BRIDGE),
-                                    flags
-                                )
+                        if (m_tileGrid->FindPathWithEndpointOverrides(
+                                oc.m_x,
+                                oc.m_y,
+                                target.m_x,
+                                target.m_y,
+                                &list,
+                                1,
+                                BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_PYRAMID_OR_BRIDGE),
+                                flags
+                            )
                             != 0) {
                             if (list.GetHeadPosition() != NULL) {
                                 RECYCLE_HEAD_COORD(list)
@@ -2792,15 +2793,15 @@ b32 CBattlezAiController::ChooseIdleBehavior(CGrunt* unit) {
         if (mode == PICKUP_BRICK) {
 
             CGrunt** units = m_triggerMgr->PlayerUnits(m_playerIndex);
-            i32 nIdle = 0;
+            i32 brickCarriers = 0;
             for (i32 s = TM_UNITS_PER_PLAYER; s != 0; s--) {
                 CGrunt* u = *units;
                 if (u != NULL && u->GetBattlezTask() == BZTASK_CARRY_BRICK) {
-                    nIdle++;
+                    brickCarriers++;
                 }
                 units++;
             }
-            if (nIdle >= 2) {
+            if (brickCarriers >= 2) {
                 return true;
             }
             for (i32 b = 0; b < TM_UNITS_PER_PLAYER; b++) {
@@ -3207,7 +3208,7 @@ b32 CBattlezAiController::PathToNearestGoal(CGrunt* unit, i32 col, i32 row) {
             if (rec != NULL) {
                 i32 cx = rec->GetTileX();
                 i32 cy = rec->GetTileY();
-                if (IsCoordOccupied(unit, cx, cy) != 0) {
+                if (IsCoordOccupied(unit, cx, cy) != false) {
                     return true;
                 }
             }
@@ -3238,7 +3239,7 @@ b32 CBattlezAiController::PathToNearestGoal(CGrunt* unit, i32 col, i32 row) {
     if (bestDist == INT_MAX) {
         return false;
     }
-    if (IsCoordOccupied(unit, bestX, bestY) != 0) {
+    if (IsCoordOccupied(unit, bestX, bestY) != false) {
         return false;
     }
     CPtrList list(10);
@@ -3252,17 +3253,16 @@ b32 CBattlezAiController::PathToNearestGoal(CGrunt* unit, i32 col, i32 row) {
         flags |= BATTLEZ_ROUTE_TOOB_TRAVERSAL;
     }
     Coord start = ScreenTile(unit);
-    if ((m_tileGrid)
-            ->FindPathWithEndpointOverrides(
-                start.m_x,
-                start.m_y,
-                bestX,
-                bestY,
-                &list,
-                1,
-                BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_PYRAMID_OR_BRIDGE),
-                flags
-            )
+    if (m_tileGrid->FindPathWithEndpointOverrides(
+            start.m_x,
+            start.m_y,
+            bestX,
+            bestY,
+            &list,
+            1,
+            BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_PYRAMID_OR_BRIDGE),
+            flags
+        )
         != 0) {
         if (!list.IsEmpty()) {
             RECYCLE_HEAD_COORD(list)

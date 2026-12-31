@@ -208,7 +208,7 @@ b32 CBattlezAiController::AdvanceToEnemyBase(CGrunt* unit) {
     }
     i32 targetPlayerIndex = unit->GetBattlezTargetPlayerIndex();
     if (targetPlayerIndex == -1) {
-        targetPlayerIndex = ChooseBattlezOpponent(this);
+        targetPlayerIndex = ChooseOpponent();
         GruntzPlayer* slot = &m_game->GetPlayer(targetPlayerIndex);
         if (slot->IsEliminated() != false) {
             return true;
