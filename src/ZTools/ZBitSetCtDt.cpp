@@ -15,14 +15,6 @@
 #undef isspace
 #undef isdigit
 
-DATA(0x0021ad28)
-u32 zBitSet::defcap = BITARRAY_WORD_BITS;
-
-RVA_DYNINIT(0x0016d6f0, 0x5, zBitSet::ceh)
-RVA_DYNINIT(0x0016d700, 0x10, zBitSet::ceh)
-DATA(0x002bf408)
-zErrHandler zBitSet::ceh("zBitSet: ");
-
 RVA(0x0016d2a0, 0x26)
 zBitSet::~zBitSet() {
     if (m_capacity > BITARRAY_WORD_BITS) {
@@ -181,6 +173,14 @@ badchar: {
     return;
 }
 }
+
+DATA(0x0021ad28)
+u32 zBitSet::defcap = BITARRAY_WORD_BITS;
+
+RVA_DYNINIT(0x0016d6f0, 0x5, zBitSet::ceh)
+RVA_DYNINIT(0x0016d700, 0x10, zBitSet::ceh)
+DATA(0x002bf408)
+zErrHandler zBitSet::ceh("zBitSet: ");
 
 RVA(0x0016d710, 0x76)
 zBitSet::zBitSet() : zErrHandling(&zBitSet::ceh) {
