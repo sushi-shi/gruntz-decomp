@@ -1,0 +1,158 @@
+list	key	verdict	note
+globals	0x0020d008	ok	direction one step clockwise per grid cell; only this object refers to it in retail; nothing decides between static and extern, so the linkage stays
+globals	0x0020d078	ok	direction one step counterclockwise per grid cell; only this object refers to it in retail; nothing decides between static and extern, so the linkage stays
+globals	0x0022c450	ok	renamed g_attribsLength (was g_buteEditLen); the four names of the two dialogs fall in retail's .bss order among themselves (buckets 0x8d < 0x1fa < 0x252 < 0x27a), weak evidence; only this object refers to it in retail; nothing decides between static and extern, so the linkage stays
+globals	0x0022c458	ok	renamed g_attribsText (was g_buteEditBuf): text of attributez.txt in the EDIT_ATTRIBS dialog; the four names of the two dialogs fall in retail's .bss order among themselves (buckets 0x8d < 0x1fa < 0x252 < 0x27a), weak evidence; only this object refers to it in retail; nothing decides between static and extern, so the linkage stays
+globals	0x0023f790	ok	renamed g_dwRectsText (was g_dwRectsEditBuf, which did not fit): text of dwrects.txt in the EDIT_RECTS dialog; the four names of the two dialogs fall in retail's .bss order among themselves (buckets 0x8d < 0x1fa < 0x252 < 0x27a), weak evidence; only this object refers to it in retail; nothing decides between static and extern, so the linkage stays
+globals	0x00243790	ok	renamed g_dwRectsLength (was g_dwRectsEditLen, which did not fit); the four names of the two dialogs fall in retail's .bss order among themselves (buckets 0x8d < 0x1fa < 0x252 < 0x27a), weak evidence; only this object refers to it in retail; nothing decides between static and extern, so the linkage stays
+globals	0x00244d30	ok	act table of CGruntPowerupSprite, one per class; the .bss place depends on the template and member names of ActReg.h (other lane), not on this file
+globals	0x00244d58	ok	act table of CGruntToySprite, one per class; the .bss place depends on the template and member names of ActReg.h (other lane), not on this file
+globals	0x00244d80	ok	act table of CGruntHealthSprite, one per class; the .bss place depends on the template and member names of ActReg.h (other lane), not on this file
+globals	0x00244da8	ok	act table of CGruntSelectedSprite, one per class; the .bss place depends on the template and member names of ActReg.h (other lane), not on this file
+names	file:GruntWanderStep.cpp	rename:GruntHitAndRunnerStep.cpp	retail links the AI step objects in the order of their AI types' names (SBI_WarlordHead < 16 objects < SplashState); confirmed from the code: holds only StepHitAndRunnerBehavior
+names	file:GruntReticleScan.cpp	rename:GruntDefenderStep.cpp	retail links the AI step objects in the order of their AI types' names (SBI_WarlordHead < 16 objects < SplashState); confirmed from the code: holds only StepDefenderBehavior
+names	file:GruntScanTarget.cpp	rename:GruntSmartChaserStep.cpp	retail links the AI step objects in the order of their AI types' names (SBI_WarlordHead < 16 objects < SplashState); confirmed from the code: holds only StepSmartChaserBehavior
+names	file:GruntSeekTarget.cpp	rename:GruntToolThiefStep.cpp	retail links the AI step objects in the order of their AI types' names (SBI_WarlordHead < 16 objects < SplashState); confirmed from the code: holds only StepToolThiefBehavior
+names	file:GruntPeerTracking.cpp	rename:GruntToyerStep.cpp	retail links the AI step objects in the order of their AI types' names (SBI_WarlordHead < 16 objects < SplashState); confirmed from the code: holds only StepToyerBehavior
+names	file:GruntTileScan.cpp	rename:BattlezBrickStep.cpp	the Battlez handler objects 20-28 link in the order Attack, Brick, Defender, (queued spawn), Goo, (reserve), Spy, Switch: holds the BZTASK_CARRY_BRICK handler
+names	file:GruntStateStep.cpp	rename:BattlezDefenderStep.cpp	the Battlez handler objects 20-28 link in the order Attack, Brick, Defender, (queued spawn), Goo, (reserve), Spy, Switch: holds StepDefenderUnit; BattlezSpecialAnim.cpp is part of the same retail object, see proposals
+names	file:TileScan.cpp	rename:BattlezSwitchStep.cpp	the Battlez handler objects 20-28 link in the order Attack, Brick, Defender, (queued spawn), Goo, (reserve), Spy, Switch: holds the BZTASK_SEEK_SWITCH handler
+names	file:BattlezSpecialAnim.cpp	todo	not a retail object: its three bodies stand between StepDefenderUnit and the only set of direction-static initializers of that object (0x349a0-0x34c60); merge into GruntStateStep.cpp, see proposals
+names	file:DirCellMethods.cpp	rename:GruntDirection.cpp	defines the methods of GruntDirectionCell and CGruntDirectionRecord (GruntDirection.h); retail links it between Demo and FortressLogic, where Direction sorts
+names	file:GruntIndicatorLogic.cpp	keep	the seven sprites drawn over or under a grunt and their logic; fits every class in it
+names	file:ChainForward.cpp	rename:SaveBufferShot.cpp	nothing is chained or forwarded: it saves the back and the overlay buffer through SaveScreenshot; probably one file with SaveFrontBufferShot.cpp and SaveScreenshot.cpp, see proposals
+names	file:ChainForward.h	rename:SaveBufferShot.h	nothing is chained or forwarded: it saves the back and the overlay buffer through SaveScreenshot; probably one file with SaveFrontBufferShot.cpp and SaveScreenshot.cpp, see proposals
+names	function:SaveBackBufferShot	keep	ours; saves CDDrawSubMgrPages::GetBackBuffer; no caller in retail
+names	function:SaveOverlayBufferShot	keep	ours; saves the overlay buffer, called by CSaveGame::Save after CopyFrontToOverlay
+names	function:ClearAssignedEnemy@GruntStateStep.cpp	keep	ours; fits both callers
+names	function:SetAssignedEnemy@GruntStateStep.cpp	keep	ours; fits its caller
+names	function:ButeAttributezDlgProc@DirCellMethods.cpp	rename:EditAttribsDlgProc	made: the template is EDIT_ATTRIBS in Gruntz.rc; edits attributez.txt; no caller in retail
+names	function:EditDwRectsDlgProc@DirCellMethods.cpp	rename:EditRectsDlgProc	made: the template is EDIT_RECTS in Gruntz.rc; edits dwrects.txt; no caller in retail
+names	function:EditAttribsDlgProc@DirCellMethods.cpp	keep	inferred from the EDIT_ATTRIBS template and the file it edits
+names	function:EditRectsDlgProc@DirCellMethods.cpp	keep	inferred from the EDIT_RECTS template and the file it edits
+names	global:g_buteEditBuf@DirCellMethods.cpp	rename:g_attribsText	made: named for the file and dialog it serves; the four fit retail's .bss order among themselves
+names	global:g_attribsText@DirCellMethods.cpp	keep	inferred, see its globals row
+names	global:g_buteEditLen@DirCellMethods.cpp	rename:g_attribsLength	made: named for the file and dialog it serves; the four fit retail's .bss order among themselves
+names	global:g_attribsLength@DirCellMethods.cpp	keep	inferred, see its globals row
+names	global:g_dwRectsEditBuf@DirCellMethods.cpp	rename:g_dwRectsText	made: named for the file and dialog it serves; the four fit retail's .bss order among themselves
+names	global:g_dwRectsText@DirCellMethods.cpp	keep	inferred, see its globals row
+names	global:g_dwRectsEditLen@DirCellMethods.cpp	rename:g_dwRectsLength	made: named for the file and dialog it serves; the four fit retail's .bss order among themselves
+names	global:g_dwRectsLength@DirCellMethods.cpp	keep	inferred, see its globals row
+names	global:g_directionClockwiseTable@DirCellMethods.cpp	keep	ours; says what the table maps to
+names	global:g_directionCounterclockwiseTable@DirCellMethods.cpp	keep	ours; says what the table maps to
+names	global:CActRegPool::s_table@GruntIndicatorLogic.cpp	keep	ours; the act table of one class; the name belongs to ActReg.h
+names	enumerator:IDC_EDIT_TEXT@DirCellMethods.cpp	keep	ours; control 1077, the edit box of both templates; the original symbol is not known
+names	enumerator:METER_FRAME_EMPTY@GruntIndicatorLogic.cpp	keep	ours; last frame of a meter image set, shown at 0 percent
+names	enumerator:METER_FRAME_FULL@GruntIndicatorLogic.cpp	keep	ours; first frame of a meter image set, shown at 100 percent
+names	function:MeterFrame@GruntIndicatorLogic.cpp	keep	ours; the percent-to-frame expression that stood in two functions; both stay exact
+names	method:CBattlezAiController::ScanRegion	rename:RouteToNearbyBrick	proposal: the BZTASK_CARRY_BRICK handler; routes the unit to a hidden-powerup or breakable brick within 5 tiles, else to an attack waypoint
+names	method:CGruntHealthSprite::HealthUpdate	rename:Update	proposal: also the frame step of the stamina, toy-time and wingz-time sprites, which only override GetDisplayedValue; its three siblings are Update
+names	field:CGruntToySprite::m_lastLayer	rename:m_toyType	proposal: the PickupType of the toy whose icon is shown; no layer
+names	function:ScreenTile	keep	name fits; its CGrunt* body should read the sprite for each coordinate: FindNearestEnemy becomes exact, see proposals
+names	method:CGrunt::GetTilePos	todo	its retail body is the operation ScreenTile(CGrunt*) stands for, and it is emitted right behind its first caller as retained inlines are; as an inline it still has to explain the calls in PursueNearbyEnemy and StepDefenderUnit
+names	function:AdjacentTileNeighborhood	todo	no user left: RerouteSwitchSeeker builds the box from four ScreenTile calls; delete
+names	macro:FIND_NEAREST_ENEMY_AT_TARGET_WITH_FLAG	keep	retail clears the flag before the search in Hit and Runner and Object Guard, after it in the others
+names	macro:COPY_LAST_TILE_TO_DEFENDER	todo	no user left after this lane; delete
+names	macro:GRUNT_X_AT_SAVED_POS	todo	no user left after this lane; delete
+names	macro:GRUNT_SCREEN_Y_AT_SAVED_POS	todo	no user left after this lane; delete
+names	macro:PRIO	rename:PICKUP_RANK	proposal: the rank of a tool in PickupType order of strength, compared by the Smart Chaser and by NetSessionMgr
+names	method:CGrunt::StepDefenderBehavior	keep	one frame of the AI type the level editor names; every path returns true: the definition says b32, Grunt.h should
+names	method:CGrunt::StepSmartChaserBehavior	keep	one frame of the AI type the level editor names; every path returns true: the definition says b32, Grunt.h should
+names	method:CGrunt::StepToolThiefBehavior	keep	one frame of the AI type the level editor names; every path returns true: the definition says b32, Grunt.h should
+names	method:CGrunt::StepHitAndRunnerBehavior	keep	one frame of the AI type the level editor names; every path returns true: the definition says b32, Grunt.h should
+names	method:CGrunt::StepToyerBehavior	keep	one frame of the AI type the level editor names; every path returns true: the definition says b32, Grunt.h should
+constants	return:c:@S@CGrunt@F@StepDefenderBehavior#	named	every result is true now (b32)
+constants	return:c:@S@CGrunt@F@StepSmartChaserBehavior#	named	every result is true now (b32)
+constants	return:c:@S@CGrunt@F@StepToolThiefBehavior#	named	every result is true now (b32)
+constants	return:c:@S@CGrunt@F@StepHitAndRunnerBehavior#	named	every result is true now (b32)
+constants	return:c:@S@CGrunt@F@StepToyerBehavior#	named	every result is true now (b32)
+constants	return:c:@S@CBattlezAiController@F@StepDefenderUnit#*$@S@CGrunt#	named	every result is true now (b32)
+constants	return:c:@S@CBattlezAiController@F@ScanRegion#*$@S@CGrunt#	named	every result is true now (b32)
+constants	return:c:@S@CBattlezAiController@F@RerouteSwitchSeeker#*$@S@CGrunt#	named	every result is true now (b32)
+constants	return:c:@F@SaveBackBufferShot#*$@S@CRegMgr#*$@S@CGruntzMgr#I#I#*C#I#	named	false (b32)
+constants	return:c:@F@SaveOverlayBufferShot#*$@S@CRegMgr#*$@S@CGruntzMgr#I#I#*C#I#	named	false (b32)
+constants	return:c:@S@CGruntDirectionRecord@F@Serialize#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	named	every result is true now (b32)
+constants	return:c:@S@CGruntHealthSprite@F@BindToGrunt#$@S@GruntIdentity#I#	named	every result is true now (b32)
+constants	return:c:@S@CGruntPowerupSprite@F@BindToGrunt#$@S@GruntIdentity#I#	named	every result is true now (b32)
+constants	return:c:@S@CGruntSelectedSprite@F@BindToGrunt#$@S@GruntIdentity#	named	every result is true now (b32)
+constants	return:c:@S@CGruntToySprite@F@BindToGrunt#$@S@GruntIdentity#	named	every result is true now (b32)
+constants	return:c:@S@CGruntHealthSprite@F@HealthUpdate#	keep	result of an act callback (i32 (CUserLogic::*)()); its values are not named in ActReg.h
+constants	return:c:@S@CGruntPowerupSprite@F@Update#	keep	result of an act callback (i32 (CUserLogic::*)()); its values are not named in ActReg.h
+constants	return:c:@S@CGruntSelectedSprite@F@Update#	keep	result of an act callback (i32 (CUserLogic::*)()); its values are not named in ActReg.h
+constants	return:c:@S@CGruntToySprite@F@Update#	keep	result of an act callback (i32 (CUserLogic::*)()); its values are not named in ActReg.h
+constants	return:c:@S@CGruntPowerupSprite@F@SerializeDispatch#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#*$@S@CGameObject#	keep	the virtual CUserBase::SerializeDispatch says i32; b32 true when the base does
+constants	operand(<):c:GruntReticleScan.cpp@S@CGrunt@F@StepDefenderBehavior#@borderX/via:+[1]	arithmetic	inclusive upper edge of the walk
+constants	operand(<):c:GruntReticleScan.cpp@S@CGrunt@F@StepDefenderBehavior#@borderY/via:+[1]	arithmetic	inclusive upper edge of the walk
+constants	operand(<):c:GruntReticleScan.cpp@S@CGrunt@F@StepDefenderBehavior#@restoreX/via:+[1]	arithmetic	inclusive upper edge of the walk
+constants	operand(<):c:GruntReticleScan.cpp@S@CGrunt@F@StepDefenderBehavior#@restoreY/via:+[1]	arithmetic	inclusive upper edge of the walk
+constants	operand(<):c:GruntReticleScan.cpp@S@CGrunt@F@StepDefenderBehavior#@x/via:+[1]	arithmetic	inclusive upper edge of the walk
+constants	operand(<):c:GruntReticleScan.cpp@S@CGrunt@F@StepDefenderBehavior#@y/via:+[1]	arithmetic	inclusive upper edge of the walk
+constants	operand(<):c:GruntReticleScan.cpp@S@CGrunt@F@StepDefenderBehavior#@saveX/via:+[1]	arithmetic	inclusive upper edge of the walk
+constants	operand(<):c:GruntReticleScan.cpp@S@CGrunt@F@StepDefenderBehavior#@saveY/via:+[1]	arithmetic	inclusive upper edge of the walk
+constants	operand(>):c:@S@CGrunt@FI@m_defenderRadius	arithmetic	a radius of 1 leaves nothing inside the ring to route through
+constants	value:c:GruntReticleScan.cpp@S@CGrunt@F@StepDefenderBehavior#@scanBounds/via:+[1]	arithmetic	exclusive right and bottom edge
+constants	value:c:GruntReticleScan.cpp@S@CGrunt@F@StepDefenderBehavior#@reachArea/via:+[1]	arithmetic	exclusive right and bottom edge
+constants	value:c:GruntReticleScan.cpp@S@CGrunt@F@StepDefenderBehavior#@scanRadius/via:-[1]	arithmetic	one tile inside the radius
+constants	value:c:GruntReticleScan.cpp@S@CGrunt@F@StepDefenderBehavior#@trimRadius/via:-[1]	arithmetic	one tile inside the radius
+constants	value:c:GruntReticleScan.cpp@S@CGrunt@F@StepDefenderBehavior#@reach/via:-[1]	arithmetic	one tile inside the radius
+constants	value:c:GruntReticleScan.cpp@S@CGrunt@F@StepDefenderBehavior#@routeRadius/via:-[1]	arithmetic	one tile inside the radius
+constants	value:c:GruntScanTarget.cpp@S@CGrunt@F@StepSmartChaserBehavior#@atTarget	named	false and true (b32)
+constants	value:c:GruntScanTarget.cpp@S@CGrunt@F@StepSmartChaserBehavior#@steps	count/size	route length, now routeLength
+constants	value:c:GruntScanTarget.cpp@S@CGrunt@F@StepSmartChaserBehavior#@halfBox/via:+[1]	arithmetic	one tile beyond the reach
+constants	value:c:GruntScanTarget.cpp@S@CGrunt@F@StepSmartChaserBehavior#@reach/via:+[1]	arithmetic	one tile beyond the reach
+constants	value:c:GruntScanTarget.cpp@S@CGrunt@F@StepSmartChaserBehavior#@attacked	keep	argument 1 of TryAttackRememberedTarget, requireTargetAtTile: a boolean whose parameter should be b32 (Grunt.h)
+constants	call:c:@S@CTriggerMgr@F@UnitAt#I#I#:argument:1	keep	player 0, the one human in a quest level, whose tools the thief takes; no named player index exists
+constants	nodest:GruntSeekTarget.cpp:StepToolThiefBehavior():comparison-or-bound	named	DWELL_SEEK_PATH_MS
+constants	operand(<):c:GruntSeekTarget.cpp@S@CGrunt@F@StepToolThiefBehavior#@i	named	TM_UNITS_PER_PLAYER
+constants	operand(<):c:GruntSeekTarget.cpp@S@CGrunt@F@StepToolThiefBehavior#@reason	named	TM_UNITS_PER_PLAYER
+constants	value:c:GruntSeekTarget.cpp@S@CGrunt@F@StepToolThiefBehavior#@bestIdx/via:UNARY_OPERATOR	keep	-1: no unit found; the same -1 goes into m_arrivalCell.m_x for "nobody chased"
+constants	value:c:GruntSeekTarget.cpp@S@CGrunt@F@StepToolThiefBehavior#@bestUnit/via:UNARY_OPERATOR	keep	-1: no unit found; the same -1 goes into m_arrivalCell.m_x for "nobody chased"
+constants	value:c:GruntSeekTarget.cpp@S@CGrunt@F@StepToolThiefBehavior#@reason	named	PICKUP_NONE
+constants	value:c:GruntSeekTarget.cpp@S@CGrunt@F@StepToolThiefBehavior#@seekable	named	false and true (b32)
+constants	value:c:GruntSeekTarget.cpp@S@CGrunt@F@StepToolThiefBehavior#@slot	keep	player 0, see CTriggerMgr::UnitAt
+constants	value:c:GruntSeekTarget.cpp@S@CGrunt@F@StepToolThiefBehavior#@slots	keep	player 0, see CTriggerMgr::UnitAt
+constants	value:c:GruntSeekTarget.cpp@S@CGrunt@F@StepToolThiefBehavior#@target	keep	player 0, see CTriggerMgr::UnitAt
+constants	value:c:GruntSeekTarget.cpp@S@CGrunt@F@StepToolThiefBehavior#@candidate	keep	player 0, see CTriggerMgr::UnitAt
+constants	operand(<=):c:GruntSeekTarget.cpp@S@CGrunt@F@StepToolThiefBehavior#@dx	arithmetic	a neighbouring tile
+constants	operand(<=):c:GruntSeekTarget.cpp@S@CGrunt@F@StepToolThiefBehavior#@dy	arithmetic	a neighbouring tile
+constants	value:c:GruntSeekTarget.cpp@S@CGrunt@F@StepToolThiefBehavior#@attacked	keep	argument 1 of TryAttackRememberedTarget, requireTargetAtTile: a boolean whose parameter should be b32 (Grunt.h)
+constants	operand(<=):c:GruntStateStep.cpp@S@CBattlezAiController@F@StepDefenderUnit#*$@S@CGrunt#@manhattanDistance	keep	10 tiles: the target lies inside the box of 5 tiles each way that the route search is clipped to
+constants	value:c:GruntStateStep.cpp@S@CBattlezAiController@F@StepDefenderUnit#*$@S@CGrunt#@arrivalMask	named	BATTLEZ_BLOCKED_TERRAIN with CELL_FLAG_SWITCH, REVEALED_POWERUP and SPIKES, and BRICKZ_CELL_OCCUPIED for a near target
+constants	operand(<):c:GruntTileScan.cpp@S@CBattlezAiController@F@ScanRegion#*$@S@CGrunt#@hits	keep	at most 5 routes tried in one search
+constants	operand(>):c:GruntTileScan.cpp@S@CBattlezAiController@F@ScanRegion#*$@S@CGrunt#@hits	keep	at most 5 routes tried in one search; retail compares with 4 here and 5 in the inner loop
+constants	operand(<):c:GruntTileScan.cpp@S@CBattlezAiController@F@ScanRegion#*$@S@CGrunt#@attempts	keep	at most 5 routes tried in one search
+constants	operand(>):c:GruntTileScan.cpp@S@CBattlezAiController@F@ScanRegion#*$@S@CGrunt#@attempts	keep	at most 5 routes tried in one search; retail compares with 4 here and 5 in the inner loop
+constants	value:c:GruntTileScan.cpp@S@CBattlezAiController@F@ScanRegion#*$@S@CGrunt#@gb	keep	origin of the map rectangle
+constants	value:c:GruntTileScan.cpp@S@CBattlezAiController@F@ScanRegion#*$@S@CGrunt#@map	keep	origin of the map rectangle
+constants	nodest:TileScan.cpp:RerouteSwitchSeeker(CGrunt *):trivial-function-literal	keep	arrivalAction 0 of MoveToTile (ARRIVAL_ACTION_NONE when the parameter gets that type)
+constants	value:c:TileScan.cpp@S@CBattlezAiController@F@RerouteSwitchSeeker#*$@S@CGrunt#@targetPlayerIndex/via:UNARY_OPERATOR	keep	-1: no target player; the sentinel is shared with BattlezMapConfig.cpp and unnamed there
+constants	value:c:TileScan.cpp@S@CBattlezAiController@F@RerouteSwitchSeeker#*$@S@CGrunt#@targetUnavailable	named	false and true (b32)
+constants	nodest:GruntWanderStep.cpp:StepHitAndRunnerBehavior():comparison-or-bound	named	PLAYER_SLOT_COUNT and TM_UNITS_PER_PLAYER
+constants	value:c:GruntWanderStep.cpp@S@CGrunt@F@StepHitAndRunnerBehavior#@clip	named	false and true (b32 clearOfTarget)
+constants	value:c:GruntWanderStep.cpp@S@CGrunt@F@StepHitAndRunnerBehavior#@flag	named	false (b32 atTarget)
+constants	value:c:GruntWanderStep.cpp@S@CGrunt@F@StepHitAndRunnerBehavior#@px/via:-[1]	arithmetic	GetRandom(3) - 2: one of the tiles from -2 to +1
+constants	value:c:GruntWanderStep.cpp@S@CGrunt@F@StepHitAndRunnerBehavior#@py/via:-[1]	arithmetic	GetRandom(3) - 2: one of the tiles from -2 to +1
+constants	value:c:GruntWanderStep.cpp@S@CGrunt@F@StepHitAndRunnerBehavior#@retreatX/via:-[1]	arithmetic	GetRandom(3) - 2: one of the tiles from -2 to +1
+constants	value:c:GruntWanderStep.cpp@S@CGrunt@F@StepHitAndRunnerBehavior#@retreatY/via:-[1]	arithmetic	GetRandom(3) - 2: one of the tiles from -2 to +1
+constants	value:c:GruntWanderStep.cpp@S@CGrunt@F@StepHitAndRunnerBehavior#@attacked	keep	argument 1 of TryAttackRememberedTarget, requireTargetAtTile: a boolean whose parameter should be b32 (Grunt.h)
+constants	call:c:@F@GetDlgItemTextA:argument:2	named	IDC_EDIT_TEXT for 1077 here; 1307 and 1308 are in other files
+constants	call:c:@F@GetDlgItemTextA:argument:4	count/size	sizeof the buffers here; the others are in other files
+constants	extent:c:@g_buteEditBuf	count/size	64 KB text buffer
+constants	extent:c:@g_attribsText	count/size	64 KB text buffer
+constants	extent:c:@g_dwRectsEditBuf	count/size	16 KB text buffer
+constants	extent:c:@g_dwRectsText	count/size	16 KB text buffer
+constants	extent:c:@g_directionClockwiseTable	named	DIR_COUNT
+constants	index:c:@g_directionClockwiseTable/via:+[0]/*[1]	named	GRUNT_DIRECTION_GRID_WIDTH
+constants	initializer:c:@g_directionClockwiseTable	keep	row and column of the cell; the third value is the DIR_ enumerator
+constants	extent:c:@g_directionCounterclockwiseTable	named	DIR_COUNT
+constants	index:c:@g_directionCounterclockwiseTable/via:+[0]/*[1]	named	GRUNT_DIRECTION_GRID_WIDTH
+constants	initializer:c:@g_directionCounterclockwiseTable	keep	row and column of the cell; the third value is the DIR_ enumerator
+constants	nodest:DirCellMethods.cpp:ButeAttributezDlgProc(HWND, UINT, WPARAM, LPARAM):trivial-function-literal	keep	the terminating NUL of the text
+constants	nodest:DirCellMethods.cpp:EditDwRectsDlgProc(HWND, UINT, WPARAM, LPARAM):trivial-function-literal	keep	the terminating NUL of the text
+constants	nodest:DirCellMethods.cpp:EditAttribsDlgProc(HWND, UINT, WPARAM, LPARAM):trivial-function-literal	keep	the terminating NUL of the text
+constants	nodest:DirCellMethods.cpp:EditRectsDlgProc(HWND, UINT, WPARAM, LPARAM):trivial-function-literal	keep	the terminating NUL of the text
+constants	call:c:@S@CWapX@F@SetImageFrameByName#*1C#I#:argument:2	named	METER_FRAME_FULL for the four meters; 0 is the first toy icon, shown hidden
+constants	value:c:@S@CGruntHealthSprite@FI@m_displayedValue	keep	0 percent: toy time and wingz time start empty
+constants	value:c:@S@CGruntHealthSprite@FI@m_yOffset/via:UNARY_OPERATOR	keep	pixels above the grunt, decimal now
+constants	value:c:GruntIndicatorLogic.cpp@S@CGruntHealthSprite@F@BindToGrunt#$@S@GruntIdentity#I#@slot/via:-[0]	named	METER_FRAME_EMPTY
+constants	value:c:GruntIndicatorLogic.cpp@S@CGruntHealthSprite@F@HealthUpdate#@slot/via:-[0]	named	METER_FRAME_EMPTY

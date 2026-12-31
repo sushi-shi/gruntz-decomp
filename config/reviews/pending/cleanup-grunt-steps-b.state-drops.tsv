@@ -1,0 +1,2 @@
+rva	unit	function	lost_max	cur	cause
+0x33520	gruntstatestep	?StepDefenderUnit@CBattlezAiController@@QAEHPAVCGrunt@@@Z	99.9948	99.2848	the names of BattlezRouteMaskPreset.h and MapCellFlags.h in front and the named route masks in the body; same calls, branches and constants as retail, only the registers of the second tile-distance expression differ (its best before was itself compiler state: the banked source compiled to 98.79)
