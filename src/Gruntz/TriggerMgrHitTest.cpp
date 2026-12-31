@@ -1027,7 +1027,7 @@ CGrunt* CTriggerMgr::FindGruntAtPoint(
     i32 worldY,
     i32* outPlayerIndex,
     i32* outUnitIndex,
-    i32 requireExactPosition
+    b32 requireExactPosition
 ) {
     i32 tileX = worldX >> TILE_SHIFT_PX;
     i32 tileY = worldY >> TILE_SHIFT_PX;
@@ -1043,17 +1043,18 @@ CGrunt* CTriggerMgr::FindGruntAtPoint(
         return NULL;
     }
 
-    if (requireExactPosition == 0) {
+    if (requireExactPosition == false) {
         CGameObject* object = grunt->GetSpriteObject();
         RECT queryBounds;
-        queryBounds.top = worldY - 7;
-        queryBounds.bottom = worldY + 7;
-        queryBounds.left = worldX - 7;
-        queryBounds.right = worldX + 7;
-        i32 gruntLeft = object->m_screenX - 7;
-        i32 gruntTop = object->m_screenY - 7;
-        if (queryBounds.left > gruntLeft + 14 || queryBounds.right < gruntLeft
-            || queryBounds.top > gruntTop + 14 || queryBounds.bottom < gruntTop) {
+        queryBounds.top = worldY - GRUNT_BODY_HALF_PX;
+        queryBounds.bottom = worldY + GRUNT_BODY_HALF_PX;
+        queryBounds.left = worldX - GRUNT_BODY_HALF_PX;
+        queryBounds.right = worldX + GRUNT_BODY_HALF_PX;
+        i32 gruntLeft = object->m_screenX - GRUNT_BODY_HALF_PX;
+        i32 gruntTop = object->m_screenY - GRUNT_BODY_HALF_PX;
+        if (queryBounds.left > gruntLeft + GRUNT_BODY_HALF_PX * 2 || queryBounds.right < gruntLeft
+            || queryBounds.top > gruntTop + GRUNT_BODY_HALF_PX * 2
+            || queryBounds.bottom < gruntTop) {
             return NULL;
         }
         *outPlayerIndex = playerIndex;
@@ -1086,10 +1087,10 @@ CGrunt* CTriggerMgr::FindGruntInArea(
     } else {
         SetRect(
             &rc,
-            worldX - tileExtents->left * TILE_SIZE_PX - 7,
-            worldY - tileExtents->top * TILE_SIZE_PX - 7,
-            tileExtents->right * TILE_SIZE_PX + worldX + 7,
-            tileExtents->bottom * TILE_SIZE_PX + worldY + 7
+            worldX - tileExtents->left * TILE_SIZE_PX - GRUNT_BODY_HALF_PX,
+            worldY - tileExtents->top * TILE_SIZE_PX - GRUNT_BODY_HALF_PX,
+            tileExtents->right * TILE_SIZE_PX + worldX + GRUNT_BODY_HALF_PX,
+            tileExtents->bottom * TILE_SIZE_PX + worldY + GRUNT_BODY_HALF_PX
         );
     }
     i32 x = tcol - tileExtents->left - 1;
@@ -1120,10 +1121,10 @@ CGrunt* CTriggerMgr::FindGruntInArea(
                 if (!g->IsEntranceCommitted()) {
                     continue;
                 }
-                i32 sx = g->GetSpriteObject()->m_screenX - 7;
-                i32 sy = g->GetSpriteObject()->m_screenY - 7;
-                i32 sx2 = sx + 0xe;
-                i32 sy2 = sy + 0xe;
+                i32 sx = g->GetSpriteObject()->m_screenX - GRUNT_BODY_HALF_PX;
+                i32 sy = g->GetSpriteObject()->m_screenY - GRUNT_BODY_HALF_PX;
+                i32 sx2 = sx + GRUNT_BODY_HALF_PX * 2;
+                i32 sy2 = sy + GRUNT_BODY_HALF_PX * 2;
                 if (rc.left <= sx2 && rc.right >= sx && rc.top <= sy2 && rc.bottom >= sy) {
                     *outPlayerIndex = playerIndex;
                     *outUnitIndex = unitIndex;
