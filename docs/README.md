@@ -7,6 +7,7 @@ Start with the root [README](../README.md) for setup and the build loop.
 - [Compiler profiles](vc5/compiler-flags.md), [linking](vc5/linker-flags.md), [toolchain setup](vc5/toolchain-vc50-sp3.md), and [compiler identification](vc5/compiler-detection.md).
 - [Data layout](vc5/data-layout.md): how cl 5.0 orders a unit's globals, and the `.bss` order as a test of their names.
 - [Match tracking](matching/match-status.md), [permuter](tooling/permuter.md), [inline trace and solver](tooling/inline-solver.md), [pattern sweeps](tooling/pattern-sweeps.md), and the small [compiler-pattern reference](vc5/patterns/INDEX.md).
+- [Level-editor labels](oracles/level-editor-labels.md): the names Monolith's WAP editors and the GruntzEdit help give WWD flags, types and ids.
 - [Data attribution](matching/data-attribution.md), [linked-image comparison](tooling/image-diff.md), [cleanliness](cleanup/cleanliness-metrics.md), and [source markers](matching/comment-markers.md).
 - [Const-cast contracts](cleanup/const-casts/README.md): every remaining cast, the declarations that require it, provenance, and GitHub comparisons.
 - [Reinterpret-cast contracts](cleanup/reinterpret-casts/README.md): pointer, record, callback and SDK boundaries, including repaired sites.
