@@ -6,19 +6,20 @@
 #include <Enums.h>
 
 GZ_ENUM_CONST_BEGIN(CustomWorldCtrlId)
-    CTRL_CUSTOM_WORLD_LIST = 0x3fc,
-    CTRL_CUSTOM_WORLD_INFO = 0x42a
+    IDC_CUSTOM_WORLD_LIST = 0x3fc,
+    IDC_CUSTOM_WORLD_NAME = 0x408,
+    IDC_CUSTOM_WORLD_BASE_LEVEL = 0x40c,
+    IDC_CUSTOM_WORLD_AUTHOR = 0x428,
+    IDC_CUSTOM_WORLD_CREATION = 0x429,
+    IDC_CUSTOM_WORLD_INFO = 0x42a
 GZ_ENUM_CONST_END(CustomWorldCtrlId)
 
-class CGameWorld;
-extern class CGameWorld* g_customWorldSurfaceMgr;
-extern char g_mapNameBuf[0x200];
+b32 LoadCustomWorldInfo(HWND hDlg);
+b32 FillLevelInfoDialog(HWND hDlg);
+b32 LoadCustomWorldSelection(HWND hDlg);
+b32 FillCustomLevelList(HWND hDlg);
 
-i32 LoadCustomWorldInfo(HWND hDlg);
-i32 FillLevelInfoDialog(HWND hDlg);
-i32 LoadCustomWorldSelection(HWND hWnd);
-i32 FillCustomLevelList(HWND hWnd);
-
+BOOL CALLBACK CustomWorldDlgProc(HWND, UINT, WPARAM, LPARAM);
 BOOL CALLBACK CustomWorldInfoDlgProc(HWND, UINT, WPARAM, LPARAM);
 
 #endif // GRUNTZ_GRUNTZ_CUSTOMWORLDDIALOG_H
