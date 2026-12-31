@@ -194,9 +194,15 @@ def load(spec: Spec) -> list[dict]:
     if not spec.path.is_file():
         return []
     _banner, header, rows = tsv.read(spec.path)
-    if tuple(header) != spec.columns:
+    # a list written before the tool had one of its columns is still a list:
+    # --extend-ledger fills the column. Nothing a verdict rests on may lack.
+    new = [column for column in spec.mechanical if column not in header
+           and column != spec.key and column not in spec.fingerprinted]
+    if tuple(header) != tuple(c for c in spec.columns if c not in new):
         raise ValueError(f"{spec.path}: expected columns "
                          f"{', '.join(spec.columns)}")
+    for row in rows:
+        row.update(dict.fromkeys(new, ""))
     return rows
 
 

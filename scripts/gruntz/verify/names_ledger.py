@@ -25,6 +25,13 @@ disagrees with its string), `address-name`, `ordinal-name`, `placeholder`,
 `no-rtti` (a polymorphic class of an RTTI unit that the executable does not
 name) and `rtti-key` (class against struct).
 
+`thunk` tests the name against its slot in retail's incremental jump table
+(`gruntz verify thunk-order`), which orders functions by a hash of the whole
+decorated name: `fits`, `out` (the name or a type of the signature is not the
+original), `out (2 of 3)` when overloads differ, or `not judged: <reason>`. A
+class or struct is tested by its destructor and default constructor, whose
+decorated names hold nothing but the class.
+
 A row with a provenance and no flag carries the machine verdict
 `auto:<provenance>`; every other row is `pending` until a reviewer writes
 `proven`, `keep`, `rename:<new>` or `todo`.
@@ -71,7 +78,9 @@ SPEC = ledger.Spec(
     path=LEDGER,
     key="key",
     mechanical=("key", "kind", "name", "owner", "uses", "provenance",
-                "evidence", "flags"),
+                "evidence", "flags", "thunk"),
+    # `thunk` stays out: a verdict is about the spelling, the column also moves
+    # with the signature, and a new test is a lead, not a change of the row
     fingerprinted=("kind", "owner", "provenance", "flags"),
     verdicts=("proven", "keep", "rename:", "todo"),
     banner=(
@@ -81,6 +90,7 @@ SPEC = ledger.Spec(
         "# verdict: pending | auto:<provenance> | proven | keep | rename:<new> "
         "| todo. See docs/cleanup/README.md.",
     ),
+    carried=("thunk",),
     hidden_label="identity",
     file_columns=("owner",),
     coarse={"owner": lambda value: Path(value).name},
@@ -102,6 +112,7 @@ class Oracles(NamedTuple):
     editor: set
     asset_keys: dict       # folded key -> the registered spelling
     rtti_sources: set      # translation units compiled with /GR
+    thunks: dict | None = None     # decorated name -> verdict of thunk-order
 
 
 _RTTI = re.compile(rb"\.\?A([VUTW])(4?)([^\x00 ]{1,200}?)@@\x00")
@@ -271,7 +282,17 @@ def load_oracles(repo: Path = REPO) -> Oracles:
                     if str(unit.get("flags", "")).startswith("cpp-rtti")}
     return Oracles(rtti, templates, tokens, qualified, files, whole, verbatim,
                    lineage_names(lineage_rows), library, editor,
-                   asset_keys(repo, whole), rtti_sources)
+                   asset_keys(repo, whole), rtti_sources, thunk_verdicts())
+
+
+def thunk_verdicts() -> dict | None:
+    """decorated name -> its verdict in retail's jump table; None when the
+    build's objects are not there to tell external functions from static."""
+    if not retail_exe().is_file() or not (BUILD / "objdiff/base").is_dir():
+        return None
+    from gruntz.verify import thunk_order
+    return {name: verdict for name, (verdict, _unit) in
+            thunk_order.verdicts().items()}
 
 
 # --- pure name checks -------------------------------------------------------------
@@ -430,6 +451,34 @@ def consistency_flags(item: Item, provenance: str, oracles: Oracles) -> list[str
     return flags
 
 
+def thunk_column(item: Item, thunks: dict | None) -> str:
+    """What retail's jump table says of a function's or a class's name."""
+    if thunks is None:
+        return ledger.UNMEASURED
+    if item.kind in ("class", "struct"):
+        scope = "@".join(reversed(item.qualified.split("::")))
+        own = [f"??1{scope}@@{access}AE@XZ" for access in "UMEQIA"] \
+            + [f"??_{code}{scope}@@{access}AEPAXI@Z" for code in "GE" for access in "UME"] \
+            + [f"??0{scope}@@{access}AE@XZ" for access in "QIA"]
+        found = {thunks[name] for name in own if name in thunks}
+        # one of them in place settles the class; another may differ in access
+        return next((verdict for verdict in ("fits", "out") if verdict in found),
+                    "not judged: no destructor or default constructor has a jump")
+    if item.kind not in ("method", "function"):
+        return ""
+    from gruntz.core import msvc_names
+    spelled = [msvc_names.func(mangled, decorated=True)
+               for mangled in item.facts.get("mangled", "").split(";") if mangled]
+    found = [thunks[name] for name in spelled if name in thunks]
+    judged = [verdict for verdict in found if verdict in ("fits", "out")]
+    if not judged:
+        return found[0] if found else "not judged: no retail address"
+    out = judged.count("out")
+    if not out:
+        return "fits"
+    return "out" if out == len(judged) else f"out ({out} of {len(judged)})"
+
+
 # --- rows -------------------------------------------------------------------------
 
 def _owner_site(kind: str, sites):
@@ -518,6 +567,7 @@ def build_rows(census: Census, oracles: Oracles, files: list[str]) -> list[dict]
             "key": key, "kind": item.kind, "name": item.qualified,
             "owner": item.owner, "uses": uses, "provenance": provenance,
             "evidence": evidence, "flags": ",".join(flags),
+            "thunk": thunk_column(item, oracles.thunks),
             ledger.MACHINE: machine,
         })
     rows.sort(key=lambda row: (row["owner"], row["kind"] != "file", row["key"]))
@@ -555,6 +605,15 @@ def flag_lines(rows: list[dict]) -> list[str]:
                     for flag in row["flags"].split(",") if flag)
     lines.append("  flags: " + (", ".join(
         f"{name} {count}" for name, count in flags.most_common()) or "none"))
+    thunks = Counter(row["thunk"].split(" (", 1)[0].split(":", 1)[0] for row in rows
+                     if row["thunk"])
+    lines.append("  thunk: " + (", ".join(
+        f"{name} {count}" for name, count in thunks.most_common()) or "not measured"))
+    refuted = sum(1 for row in rows if row["thunk"] == "out"
+                  and row.get(ledger.VERDICT) == "proven")
+    if refuted:
+        lines.append(f"  reviewed as proven, but out of place in the jump table: "
+                     f"{refuted} (a type of the signature can be the reason)")
     return lines
 
 
@@ -597,7 +656,7 @@ def main(argv=None) -> int:
         return ledger.print_todo(
             SPEC, committed, unit="", files=files, scope=args.unit or args.file,
             show=("key", "kind", "name", "owner", "uses", "provenance", "flags",
-                  "note"))
+                  "thunk", "note"))
     rows, census = current_rows(jobs=max(1, args.jobs), use_cache=not args.no_cache)
     for note in census.notes:
         print(f"[names] note: {note}", file=sys.stderr)

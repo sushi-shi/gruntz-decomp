@@ -190,6 +190,26 @@ class FileTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 ledger.load(spec(path))
 
+    def test_a_list_older_than_a_column_is_read_and_filled(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "list.tsv"
+            old = spec(path)
+            rows = ledger.merge(old, [], [current()]).rows
+            rows[0][ledger.VERDICT] = "ok"
+            ledger.save(old, rows)
+            new = spec(path, mechanical=(*old.mechanical, "test"))
+            loaded = ledger.load(new)
+            self.assertEqual(loaded[0]["test"], "")
+            merged = ledger.merge(new, loaded, [{**current(), "test": "fits"}])
+            self.assertTrue(merged.in_step)
+            self.assertEqual((merged.rows[0]["test"], merged.rows[0][ledger.VERDICT]),
+                             ("fits", "ok"))
+            # a column a verdict rests on is not optional
+            strict = spec(path, mechanical=(*old.mechanical, "test"),
+                          fingerprinted=(*old.fingerprinted, "test"))
+            with self.assertRaises(ValueError):
+                ledger.load(strict)
+
     def test_missing_list_is_empty(self):
         self.assertEqual(ledger.load(spec()), [])
 

@@ -152,9 +152,43 @@ row `auto:<provenance>` unless it carries a flag.
 | `no-rtti` | a polymorphic class defined in `/GR` units with no RTTI descriptor under its name |
 | `rtti-key:<key>` | declared `struct` where the descriptor says `class`, or the reverse |
 
-Fingerprint: `kind`, the owner's basename, `provenance`, `flags`. Verdicts:
+`thunk` tests a function's, class's or struct's name against retail's own
+order (next section): `fits`, `out`, `out (2 of 3)` for a row whose overloads
+differ, or `not judged: <reason>`. A class is tested by its destructor and
+default constructor, whose decorated names hold nothing but the class. The
+column needs the build's objects; without them the committed value is carried
+forward.
+
+Fingerprint: `kind`, the owner's basename, `provenance`, `flags`; a changed
+`thunk` does not reopen a row. Verdicts:
 `proven`, `keep`, `rename:<new>`, `todo`. When a `rename:<new>` row vanishes
 and `<new>` appears, the new row's note says which rename made it.
+
+### Retail tests function names and signatures
+
+The game's functions stand in retail's incremental jump table in the order of
+a hash of their full decorated names ([the jump table](../vc5/thunk-order.md)),
+so retail itself says whether a name can be the original. Use it before you
+settle a name, a class or a signature:
+
+```sh
+gruntz verify thunk-order --class CPlay                    # what fits already
+gruntz verify thunk-order --candidates 0x8c570=OnKey,KeyDown
+gruntz verify thunk-order --try 'CState::OnKeyDown: virtual int CState::OnKeyDown(int, long)'
+gruntz verify thunk-order --signatures CState::OnKeyDown   # search the types
+gruntz verify thunk-order --rename CNetSession=CNetGame    # a class, everywhere
+```
+
+- `out` means that something in the decorated name is not the original: the
+  method, its class, a class or enum in the parameters, `int` for `long`,
+  `public` for `protected`, a missing `const`. It does not say which, and it is
+  no reason to rename a method whose spelling is proven; look at the signature.
+- `fits` at the usual half a percent supports a name that has a reason of its
+  own. It does not support one picked from many: a search finds chance hits.
+- A member that several classes override is decided by all of its slots
+  together. The verb tries every candidate on all of them.
+- Do not adopt a name because it fits when nothing else speaks for it, and do
+  not leave a better semantic name because it is `out`: most of ours are.
 
 ## Bare numbers
 

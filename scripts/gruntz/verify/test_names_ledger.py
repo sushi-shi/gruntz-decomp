@@ -216,6 +216,45 @@ class RowTests(unittest.TestCase):
              "class:CGruntPuddle": "pending"})
         self.assertEqual(rows["struct:Plain"]["flags"], "rtti-key:class")
 
+    def test_the_jump_table_column(self):
+        thunks = {"?Pick@CGrunt@@QAEHXZ": "fits", "?Pick@CGrunt@@QAEHH@Z": "out",
+                  "?Lib@CGrunt@@QAEXXZ": "not judged: library object",
+                  "??1CGrunt@@QAE@XZ": "fits", "??0CGrunt@@QAE@XZ": "out",
+                  "??0CWrong@@QAE@XZ": "out"}
+        def column(kind, qualified, **facts):
+            return nl.thunk_column(item(kind, qualified, **facts), thunks)
+        self.assertEqual(column("method", "CGrunt::Pick",
+                                mangled="?Pick@CGrunt@@QAEHXZ"), "fits")
+        self.assertEqual(column("method", "CGrunt::Pick", mangled=
+                                "?Pick@CGrunt@@QAEHH@Z;?Pick@CGrunt@@QAEHXZ"),
+                         "out (1 of 2)")
+        self.assertEqual(column("method", "CGrunt::Lib",
+                                mangled="?Lib@CGrunt@@QAEXXZ"),
+                         "not judged: library object")
+        self.assertEqual(column("function", "Free", mangled="?Free@@YAXXZ"),
+                         "not judged: no retail address")
+        self.assertEqual(column("class", "CGrunt"), "fits")
+        self.assertEqual(column("class", "CWrong"), "out")
+        self.assertTrue(column("struct", "Plain").startswith("not judged: "))
+        self.assertEqual(column("field", "CGrunt::m_x"), "")
+        self.assertEqual(nl.thunk_column(item("class", "CGrunt"), None),
+                         ledger.UNMEASURED)
+
+    def test_the_jump_table_column_reopens_nothing(self):
+        row = {"key": "method:C::F", "kind": "method", "name": "C::F",
+               "owner": "include/A/One.h", "uses": 1, "provenance": "ours",
+               "evidence": "", "flags": "", "thunk": "fits",
+               ledger.MACHINE: ledger.PENDING}
+        rows = ledger.merge(nl.SPEC, [], [row]).rows
+        rows[0][ledger.VERDICT] = "keep"
+        merged = ledger.merge(nl.SPEC, rows, [{**row, "thunk": "out"}])
+        self.assertTrue(merged.in_step)
+        self.assertEqual((merged.rows[0]["thunk"], merged.rows[0][ledger.VERDICT]),
+                         ("out", "keep"))
+        # without a build the committed value stands
+        kept = ledger.merge(nl.SPEC, rows, [{**row, "thunk": ledger.UNMEASURED}])
+        self.assertEqual(kept.rows[0]["thunk"], "fits")
+
     def test_provenance_or_flag_change_reopens_a_reviewed_name(self):
         def current(**changes):
             base = {"key": "class:CThing", "kind": "class", "name": "CThing",
