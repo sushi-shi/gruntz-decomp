@@ -1117,10 +1117,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
     SET_ANIMATION_ACT("C");
 
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
-    {
-        CWwdSpriteObject* o = m_object;
-        o->SetSortKey(SORTKEY_GRUNT_DEATH);
-    }
+    m_object->SetSortKey(SORTKEY_GRUNT_DEATH);
 
     if (killerPlayerIndex != -1) {
         m_killerPlayerIndex = killerPlayerIndex;
@@ -1131,7 +1128,10 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
         case DEATH_SQUASH:
             if (m_activePickupType == PICKUP_BOMB) {
                 SwitchAnimationAndMaybeAdvance(m_poseDeath, 0);
-                goto pathA;
+                APPLY_NAME_INLINE(static_cast<const char*>(m_deathFrameSetName));
+                PLAY_GRUNT_CUE_IF_VISIBLE(GRUNT_VOICE_DEATH);
+                deathType = DEATH_NORMAL;
+                break;
             }
             m_poseDeath = m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation(
                 "GRUNTZ_DEATHZ_SQUASH"
@@ -1139,12 +1139,13 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             SwitchAnimationAndMaybeAdvance(m_poseDeath, 0);
             APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_SQUASH", DEATH_FRAME());
             PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_SQUASH);
-            goto finalize;
+            m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, 0);
+            break;
 
         case DEATH_DROP:
             m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, 0);
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
-            goto tail;
+            break;
 
         case DEATH_SINK:
             m_poseDeath = m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation(
@@ -1155,7 +1156,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_SINK);
             m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, 0);
             StartDeathMovement();
-            goto tail;
+            break;
 
         case DEATH_HOLE:
             m_poseDeath = m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation(
@@ -1164,7 +1165,8 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             SwitchAnimationAndMaybeAdvance(m_poseDeath, 0);
             APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_HOLE", DEATH_FRAME());
             PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_HOLE);
-            goto finalize;
+            m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, 0);
+            break;
 
         case DEATH_SHATTER:
             m_poseDeath = m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation(
@@ -1173,7 +1175,8 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             SwitchAnimationAndMaybeAdvance(m_poseDeath, 0);
             APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_FREEZE", DEATH_FRAME());
             PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_EXPLODE);
-            goto finalize;
+            m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, 0);
+            break;
 
         case DEATH_BURN:
             m_poseDeath = m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation(
@@ -1182,7 +1185,8 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             SwitchAnimationAndMaybeAdvance(m_poseDeath, 0);
             APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_BURN", DEATH_FRAME());
             PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_BURN);
-            goto finalize;
+            m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, 0);
+            break;
 
         case DEATH_QUICKFALL:
             SNAP_OBJECT_TO_TILE_CENTER(m_object)
@@ -1191,29 +1195,24 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             );
             SwitchAnimationAndMaybeAdvance(m_poseDeath, 0);
             APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_FALL", DEATH_FRAME());
-            {
-                CWwdSpriteObject* o = m_object;
-                o->SetSortKey(-1);
-            }
+            m_object->SetSortKey(-1);
             PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_HOLE);
-            goto finalize;
+            m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, 0);
+            break;
 
         case DEATH_FALL: {
             CMapMgr* grid = g_gameReg->GetTileGrid();
-            TileCollisionKind attr = grid->CellTypeAt(
+            TileCollisionKind tileKind = grid->CellTypeAt(
                 m_object->m_screenX >> TILE_SHIFT_PX,
                 m_object->m_screenY >> TILE_SHIFT_PX
             );
-            i32 tag = VOICE_DEATHZ_FALL;
-            if (attr == TILEKIND_DEATHBRIDGE_UP || attr == TILEKIND_TOGGLEDEATHBRIDGE_UP) {
-                tag = VOICE_DEATHZ_HOLE;
+            i32 voiceGroup = VOICE_DEATHZ_FALL;
+            if (tileKind == TILEKIND_DEATHBRIDGE_UP || tileKind == TILEKIND_TOGGLEDEATHBRIDGE_UP) {
+                voiceGroup = VOICE_DEATHZ_HOLE;
                 m_poseDeath = m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation(
                     "GRUNTZ_DEATHZ_QUICKFALL"
                 );
-                {
-                    CWwdSpriteObject* o = m_object;
-                    o->SetSortKey(-1);
-                }
+                m_object->SetSortKey(-1);
                 SNAP_OBJECT_TO_TILE_CENTER(m_object)
             } else {
                 m_poseDeath = m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation(
@@ -1222,28 +1221,25 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             }
             SwitchAnimationAndMaybeAdvance(m_poseDeath, 0);
             APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_FALL", DEATH_FRAME());
-            PLAY_VOICE_IF_VISIBLE(tag);
+            PLAY_VOICE_IF_VISIBLE(voiceGroup);
             m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, 0);
             StartDeathMovement();
-            goto tail;
+            break;
         }
 
         case DEATH_FALL2: {
             CMapMgr* grid = g_gameReg->GetTileGrid();
-            TileCollisionKind attr = grid->CellTypeAt(
+            TileCollisionKind tileKind = grid->CellTypeAt(
                 m_object->m_screenX >> TILE_SHIFT_PX,
                 m_object->m_screenY >> TILE_SHIFT_PX
             );
-            i32 tag = VOICE_DEATHZ_FALL;
-            if (attr == TILEKIND_DEATHBRIDGE_UP || attr == TILEKIND_TOGGLEDEATHBRIDGE_UP) {
-                tag = VOICE_DEATHZ_HOLE;
+            i32 voiceGroup = VOICE_DEATHZ_FALL;
+            if (tileKind == TILEKIND_DEATHBRIDGE_UP || tileKind == TILEKIND_TOGGLEDEATHBRIDGE_UP) {
+                voiceGroup = VOICE_DEATHZ_HOLE;
                 m_poseDeath = m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation(
                     "GRUNTZ_DEATHZ_QUICKFALL2"
                 );
-                {
-                    CWwdSpriteObject* o = m_object;
-                    o->SetSortKey(-1);
-                }
+                m_object->SetSortKey(-1);
                 SNAP_OBJECT_TO_TILE_CENTER(m_object)
             } else {
                 m_poseDeath = MapFind<CAnimationSequence>(
@@ -1253,13 +1249,13 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             }
             SwitchAnimationAndMaybeAdvance(m_poseDeath, 0);
             APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_FALL", DEATH_FRAME());
-            PLAY_VOICE_IF_VISIBLE(tag);
+            PLAY_VOICE_IF_VISIBLE(voiceGroup);
             m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, 0);
             StartDeathMovement();
-            goto tail;
+            break;
         }
 
-        case DEATH_ELECTROCUTE: {
+        case DEATH_ELECTROCUTE:
             m_poseDeath = MapFind<CAnimationSequence>(
                 m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
                 "GRUNTZ_DEATHZ_ELECTROCUTE"
@@ -1267,10 +1263,10 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             SwitchAnimationAndMaybeAdvance(m_poseDeath, 0);
             APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_ELECTROCUTE", DEATH_FRAME());
             PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_ELECTROCUTE);
-            goto finalize;
-        }
+            m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, 0);
+            break;
 
-        case DEATH_MELT: {
+        case DEATH_MELT:
             SnapToLastTile(1);
             m_poseDeath = MapFind<CAnimationSequence>(
                 m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
@@ -1279,10 +1275,10 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             SwitchAnimationAndMaybeAdvance(m_poseDeath, 0);
             APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_MELT", DEATH_FRAME());
             PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_MELT);
-            goto finalize;
-        }
+            m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, 0);
+            break;
 
-        case DEATH_KAROKE: {
+        case DEATH_KAROKE:
             m_poseDeath = MapFind<CAnimationSequence>(
                 m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
                 "GRUNTZ_DEATHZ_KAROKE"
@@ -1290,13 +1286,15 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             SwitchAnimationAndMaybeAdvance(m_poseDeath, 0);
             APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_KAROKE", DEATH_FRAME());
             PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_KARAOKE);
-            goto tail;
-        }
+            break;
 
-        case DEATH_EXPLODE: {
+        case DEATH_EXPLODE:
             if (m_activePickupType == PICKUP_BOMB) {
                 SwitchAnimation(m_poseDeath);
-                goto pathA;
+                APPLY_NAME_INLINE(static_cast<const char*>(m_deathFrameSetName));
+                PLAY_GRUNT_CUE_IF_VISIBLE(GRUNT_VOICE_DEATH);
+                deathType = DEATH_NORMAL;
+                break;
             }
             m_poseDeath = MapFind<CAnimationSequence>(
                 m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
@@ -1305,10 +1303,10 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             SwitchAnimation(m_poseDeath);
             APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_EXPLODE", DEATH_FRAME());
             PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_EXPLODE);
-            goto finalize;
-        }
+            m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, 0);
+            break;
 
-        case DEATH_DRAIN: {
+        case DEATH_DRAIN:
             m_poseDeath = MapFind<CAnimationSequence>(
                 m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,
                 "GRUNTZ_EXITZ_DRAIN"
@@ -1316,8 +1314,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             SwitchAnimation(m_poseDeath);
             APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_EXITZ", DEATH_FRAME());
             SET_ANIMATION_ACT("B");
-            goto tail;
-        }
+            break;
 
         default:
             SwitchAnimation(m_poseDeath);
@@ -1329,19 +1326,8 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
                 SwitchAnimationByName("GRUNTZ_NORMALGRUNT_DEATH", 0);
                 APPLY_NAME_INLINE("GRUNTZ_NORMALGRUNT_DEATH");
             }
-            goto tail;
+            break;
     }
-
-pathA:
-    APPLY_NAME_INLINE(static_cast<const char*>(m_deathFrameSetName));
-    PLAY_GRUNT_CUE_IF_VISIBLE(GRUNT_VOICE_DEATH);
-    deathType = DEATH_NORMAL;
-    goto tail;
-
-finalize:
-    m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, 0);
-
-tail:
 
     if (m_activePickupType == PICKUP_WARPSTONE && g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
         m_triggerMgr->DropBattlezWarpStone(
