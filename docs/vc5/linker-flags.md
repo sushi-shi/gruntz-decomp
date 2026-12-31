@@ -131,12 +131,9 @@ member. Nothing else in the linker is changed. The replay applies the same
 sort (`archives.import_tables`) and reports how many IAT slots hold retail's
 import.
 
-The incremental thunk table is not in arrival order, and the era qsort does
-not change it. Moving the library objects off the command line leaves the
-relative order of the remaining thunks untouched. The order follows the
-decorated names of the functions: thunks whose names are certain stand in
-retail's relative order, the others do not
-([open causes](../todos/exact-link.md)).
+The incremental thunk table is not sorted at all: it is a walk over the
+linker's hash table of external names, so its order follows the decorated
+names of the functions ([the jump table](thunk-order.md)).
 
 ## Limits
 

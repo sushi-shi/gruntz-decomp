@@ -5367,6 +5367,48 @@ class MaxGateClassificationControls(unittest.TestCase):
 # --------------------------------------------------------------------------- #
 # standalone: the cleanup review lists                                        #
 # --------------------------------------------------------------------------- #
+class ThunkOrderControls(unittest.TestCase):
+    """`verify thunk-order --gate` holds what must hold whatever our names
+    are: the rule reproduces our own link, every proven name stands in order,
+    and an external function has a jump in retail."""
+
+    CLASSES = [f"CProbe{k}" for k in range(64)]
+
+    def _table(self, swap=False):
+        from gruntz.verify import thunk_order
+        names = [f"??1{name}@@UAE@XZ" for name in self.CLASSES] + ["?Go@CGame@@QAEXXZ"]
+        laid = sorted(names, key=lambda n: thunk_order.bucket(
+            thunk_order.symbol_hash(n), 1500))
+        if swap:
+            laid[5], laid[40] = laid[40], laid[5]
+        return thunk_order.build(
+            [(0x1005 + 5 * k, 0x2000 + 16 * k) for k in range(len(laid))],
+            {0x2000 + 16 * k: (name, "probe") for k, name in enumerate(laid)},
+            set(self.CLASSES), set())
+
+    def _gate(self, table, proof, unjudged=()):
+        import contextlib
+        import io
+        from gruntz.verify import thunk_order
+        with mock.patch.object(thunk_order, "survey",
+                               lambda: thunk_order.Survey(table, list(unjudged))), \
+                mock.patch.object(thunk_order, "prove", lambda: proof), \
+                contextlib.redirect_stdout(io.StringIO()), \
+                contextlib.redirect_stderr(io.StringIO()):
+            return thunk_order.main(["--gate"])
+
+    def test_the_gate_passes_and_each_defect_fails_it(self):
+        from gruntz.verify.thunk_order import Proof
+        good = Proof(9, 9, 20, 1024)
+        self.assertEqual(self._gate(self._table(), good), 0)
+        self.assertEqual(self._gate(self._table(), Proof(8, 9, 20, 1024)), 1)
+        self.assertEqual(self._gate(self._table(), Proof(0, 0, 0, 0, "no image")), 1)
+        self.assertEqual(self._gate(self._table(swap=True), good), 1)
+        self.assertEqual(self._gate(self._table(), good, [
+            (0x9000, "?f@@YAXXZ", "probe",
+             "external in our object, but retail has no jump to it")]), 1)
+
+
 class ReviewListControls(unittest.TestCase):
     """`verify globals`, `verify names` and `verify constants --ledger` each
     FAIL their gate on a list that is out of step, and pass one that is not."""

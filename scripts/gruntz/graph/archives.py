@@ -346,6 +346,9 @@ class Search:
         self._loaded: set[tuple[str, object]] = set()
         self.pulls: list[Pull] = []
         self.pulled: list[Module] = []      # the member behind each pull
+        #: every external name in the order link.exe entered it in its symbol
+        #: table (an ordered set); gruntz.verify.thunk_order reads the rest
+        self.externals: dict[str, None] = {}
 
     def add_library(self, name: str) -> None:
         key = name.lower()
@@ -363,6 +366,12 @@ class Search:
             self.queue[symbol] = requester
 
     def load(self, module: Module) -> None:
+        # link.exe reads the symbol table twice: what the object defines is
+        # entered first, then what it refers to (weak externals among it).
+        self.externals.update(dict.fromkeys(module.includes))
+        for defined in (True, False):
+            self.externals.update((symbol, None) for role, symbol in module.symbols
+                                  if (role == "D") == defined)
         for symbol in module.includes:
             self.want(symbol, module.label)
         for name in module.defaultlibs:
@@ -420,9 +429,11 @@ def search(cmdline: list[Module], libraries: list[str], find_library, *,
     for name in libraries:
         state.add_library(name)
     if explicit_entry:
+        state.externals[entry] = None
         state.want(entry, "/ENTRY")
     for module in cmdline:
         state.load(module)
+    state.externals.setdefault(entry)
     state.want(entry, "(entry point)")
     state.run()
     return state

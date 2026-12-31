@@ -30,6 +30,50 @@ identity matters. See [data attribution](../matching/data-attribution.md).
 The link tier is opt-in. A regular `gruntz build` does not certify a candidate
 image, and an exact object function does not certify all its callers.
 
+## The jump table as a test of names
+
+Every slot of retail's incremental jump table bounds the decorated name of the
+function it leads to ([the rule and its proof](../vc5/thunk-order.md)).
+`gruntz verify thunk-order` reports which of our names fit:
+
+```sh
+gruntz verify thunk-order                          # proof, totals, worst units and classes
+gruntz verify thunk-order --unit gruntzapp         # every function of one unit
+gruntz verify thunk-order --class CGruntzApp       # every function of one class
+gruntz verify thunk-order --tsv build/thunk-order.tsv
+gruntz verify thunk-order --gate                   # rule, proven names and linkage only
+```
+
+A listing row reads `verdict rva bucket in low..high chance name`: `fits`,
+`OUT`, or `rtti`/`library` for a name that is proven otherwise. `chance` is the
+probability that an unrelated name would fit that slot. A function without a
+jump is listed with `-` and the reason.
+
+To test another name for one function, given as its rva, its decorated name or
+`Class::Method`:
+
+```sh
+# the interval, and what retail has in the slots around it
+gruntz verify thunk-order --window CGrunt::Select
+# other names: a decorated name, a method name, or Class::Method
+gruntz verify thunk-order --candidates 0x8c570=OnKey,CState::KeyDown
+# another signature, decorated by cl with the types of the unit's headers
+gruntz verify thunk-order --try 'CState::OnKeyDown: virtual int CState::OnKeyDown(int, long)'
+# search the signatures one or two types away from ours
+gruntz verify thunk-order --signatures CState::OnKeyDown [--changes N]
+# search a word list for the method's name
+gruntz verify thunk-order --signatures CState::GetStateId --names words.txt
+# a class, enum or function renamed wherever a decorated name mentions it
+gruntz verify thunk-order --rename CFileMemBase=CFileStream
+```
+
+`--candidates`, `--try` and `--signatures` also apply the change to every
+function with the same method name and signature. One slot admits an unrelated
+name about once in two hundred, so a search over thousands of names always
+finds some: believe a search only where several classes share the member.
+`--try` accepts `public:`, `protected:` and `private:` in front and takes the
+present access otherwise; the class has to be defined in the unit's headers.
+
 ## The segment report
 
 `--segments` is a report, not a gate: it exits 0 and writes nothing unless

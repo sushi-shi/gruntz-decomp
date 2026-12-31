@@ -7,6 +7,7 @@ Start with the root [README](../README.md) for setup and the build loop.
 - [Branches and `gruntz ripple`](tooling/ripple.md): the decomp, source, engine and new-world roles, where a change starts, and how it is carried downstream.
 - [Compiler profiles](vc5/compiler-flags.md), [linking](vc5/linker-flags.md), [toolchain setup](vc5/toolchain-vc50-sp3.md), and [compiler identification](vc5/compiler-detection.md).
 - [Data layout](vc5/data-layout.md): how cl 5.0 orders a unit's globals, and the `.bss` order as a test of their names.
+- [The jump table](vc5/thunk-order.md): how link 5.10 orders the incremental jumps by decorated name, and retail's order as a test of function names and signatures.
 - [The number of names in front](tooling/names-in-front.md): the count the compiler is told for a unit, and [what it turns on VC5](vc5/names-in-front.md).
 - [Match tracking](matching/match-status.md), [permuter](tooling/permuter.md), [inline trace and solver](tooling/inline-solver.md), [pattern sweeps](tooling/pattern-sweeps.md), and the small [compiler-pattern reference](vc5/patterns/INDEX.md).
 - [Level-editor labels](oracles/level-editor-labels.md): the names Monolith's WAP editors and the GruntzEdit help give WWD flags, types and ids.
