@@ -643,4 +643,3 @@ RVA_COMPGEN(0x0014fe30, 0x51, ??1?$CArray@PAUCShadeTable@@PAU1@@@UAE@XZ)
 RVA_COMPGEN(0x0014fe90, 0x188, ?Serialize@?$CArray@PAUCShadeTable@@PAU1@@@UAEXAAVCArchive@@@Z)
 RVA_COMPGEN(0x00150020, 0x1e, ??_G?$CArray@PAUCShadeTable@@PAU1@@@UAEPAXI@Z)
 RVA_COMPGEN(0x00150040, 0x136, ?SetSize@?$CArray@PAUCShadeTable@@PAU1@@@QAEXHH@Z)
-template class CArray<CShadeTable*, CShadeTable*>;

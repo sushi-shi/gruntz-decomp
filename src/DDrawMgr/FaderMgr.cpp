@@ -267,4 +267,3 @@ void CFaderMgr::Trace(CString s) {
 RVA_COMPGEN(0x0017e240, 0x51, ??1?$CArray@PAVCFader@@PAV1@@@UAE@XZ)
 RVA_COMPGEN(0x0017e2a0, 0x188, ?Serialize@?$CArray@PAVCFader@@PAV1@@@UAEXAAVCArchive@@@Z)
 RVA_COMPGEN(0x0017e430, 0x1e, ??_G?$CArray@PAVCFader@@PAV1@@@UAEPAXI@Z)
-template class CArray<CFader*, CFader*>;

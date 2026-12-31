@@ -149,4 +149,3 @@ RVA_COMPGEN(0x0017f310, 0x1e, ??_G?$CArray@UFaderMeshTile@@ABU1@@@UAEPAXI@Z)
 RVA_COMPGEN(0x0017f330, 0x51, ??1?$CArray@UFaderMeshTile@@ABU1@@@UAE@XZ)
 RVA_COMPGEN(0x0017f390, 0x164, ?SetSize@?$CArray@UFaderMeshTile@@ABU1@@@QAEXHH@Z)
 RVA_COMPGEN(0x0017f500, 0x23, ?ConstructElements@@YGXPAUFaderMeshTile@@H@Z)
-template void CArray<FaderMeshTile, const FaderMeshTile&>::SetSize(int, int);
