@@ -58,7 +58,7 @@ b32 CBattlezAiController::ForcePlaceFromReserve(CGrunt* unit) {
     if (!unit->CoordsEmpty()) {
         return true;
     }
-    if (static_cast<u32>(unit->GetDwell()) <= static_cast<u32>(m_reserveBudget)) {
+    if (static_cast<u32>(unit->GetDwell()) <= static_cast<u32>(m_targetRerouteDelay)) {
         return true;
     }
     unit->MoveToTile(

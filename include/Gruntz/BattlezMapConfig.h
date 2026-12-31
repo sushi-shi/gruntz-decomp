@@ -33,17 +33,17 @@ public:
     b32 SpawnInitialGrunts();
     void Deactivate();
     b32 EnterDefenderMode(CGrunt* unit, PickupType tool);
-    b32 PathCrossesMarkedTile(CGrunt*);
-    b32 IsCoordOccupied(CGrunt*, i32, i32);
-    b32 SerializeState(CFileMemBase*, SerialMode, LogicTypeId, i32);
-    b32 PathToNearbyUnit(CGrunt*);
-    b32 Serialize(CFileMemBase*);
-    b32 Deserialize(CFileMemBase*);
-    b32 ClaimCellFromRow(i32, i32, i32, i32);
+    b32 PathCrossesSwitch(CGrunt* unit);
+    b32 IsCoordOccupied(CGrunt* selfUnit, i32 tileX, i32 tileY);
+    b32 SerializeState(CFileMemBase* ar, SerialMode mode, LogicTypeId, i32);
+    b32 PathToNearbyUnit(CGrunt* unit);
+    b32 Serialize(CFileMemBase* ar);
+    b32 Deserialize(CFileMemBase* ar);
+    b32 ClaimCellFromRow(i32 intruderPlayer, i32 intruderUnit, i32 tileX, i32 tileY);
     b32 TryResurrectGruntAt(i32 tileX, i32 tileY);
     b32 RouteToNearestGooPuddle(CGrunt* unit);
     b32 HasAvailableGooPuddleAt(i32 tileX, i32 tileY);
-    b32 ForcePlaceFromReserve(CGrunt*);
+    b32 ForcePlaceFromReserve(CGrunt* unit);
     Coord PickAttackWaypoint(CGrunt* unit, i32 targetPlayerIndex);
 
     b32 RouteUnitTo(
@@ -57,43 +57,36 @@ public:
 
     b32 RouteUnitToGoal(CGrunt* unit, Coord goal, i32 blockedMask, i32 passableMask);
     b32 TrySpawnGrunt(b32 allowReserved);
-    b32 CanIssueAiOrders(CGrunt*);
+    b32 CanIssueAiOrders(CGrunt* unit);
     b32 Update();
-    b32 ChooseIdleBehavior(CGrunt*);
+    b32 ChooseIdleBehavior(CGrunt* unit);
 
-    void RerouteIdleUnit(
-        CGrunt* unit,
-        i32 col,
-        i32 row,
-        i32 burnFirstRandom,
-        i32 burnSecondRandom,
-        i32 unused
-    );
+    void RerouteIdleUnit(CGrunt* unit, i32 col, i32 row, i32 rangeX, i32 rangeY, i32 unused);
 
-    b32 ValidateUnitPath(CGrunt*);
+    b32 ValidateUnitPath(CGrunt* unit);
 
     void ClaimTilesAround(CGrunt* unit, i32 col, i32 row, b32 requireUnoccupied);
     static void SetClaimTarget(i32 col, i32 row);
-    b32 PathToNearestCandidate(CGrunt*, b32, i32, i32);
-    b32 PathToNearestGoal(CGrunt*, i32, i32);
-    CGrunt* PickRandomIdleUnit(i32);
-    b32 AcceptAlways(CGrunt*);
-    b32 CheckQueuedSpawnTile(CGrunt*);
-    b32 RetargetIdleUnit(CGrunt*);
+    b32 SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, i32 tileX, i32 tileY);
+    b32 RouteToLinkedSwitch(CGrunt* unit, i32 col, i32 row);
+    CGrunt* PickRandomIdleUnit(i32 unused);
+    b32 AcceptAlways(CGrunt* unit);
+    b32 CheckQueuedSpawnTile(CGrunt* unit);
+    b32 SendSpyToEnemyBase(CGrunt* unit);
     b32 UpdateUnits();
-    b32 RepathAroundBlockedTiles(CGrunt*);
+    b32 RepathAroundBlockedTiles(CGrunt* unit);
     CGrunt* FindNearestEnemyInBox(i32 cx, i32 cy, i32 halfW, i32 halfH);
     CGrunt* FindNearbyEnemy(CGrunt* unit);
     i32 ChooseOpponent() const;
     bool CheckUnitContact(CGrunt* unit);
     bool IsEnemyInRect(const CRect& rect);
     b32 HandleUnitContact(CGrunt* actor, CGrunt* other);
-    b32 RouteToNearbyPickup(CGrunt*);
+    b32 RouteToNearbyPickup(CGrunt* unit);
 
     b32 ResolveTileClaim(CGrunt* unit, Coord cell, b32 requireUnoccupied);
-    b32 RouteToNearbyEnemy(CGrunt*);
-    b32 TrackAssignedEnemy(CGrunt*);
-    b32 AdvanceToEnemyBase(CGrunt*);
+    b32 RouteToNearbyEnemy(CGrunt* unit);
+    b32 TrackAssignedEnemy(CGrunt* unit);
+    b32 AdvanceToEnemyBase(CGrunt* unit);
 
     b32 ResolveArrival(CGrunt* g);
     b32 PursueNearbyEnemy(CGrunt* unit);
@@ -128,8 +121,8 @@ public:
     u32 m_spawnTimer;
     u32 m_spawnLastFire;
     u32 m_resourceCreationTime;
-    u32 m_repickLastFire;
-    u32 m_repickTimer;
+    u32 m_resourceLastFire;
+    u32 m_resourceTimer;
     i32 m_gauntletzChance;
     i32 m_shovelzChance;
     i32 m_spyzChance;
@@ -137,7 +130,7 @@ public:
     i32 m_gooberzChance;
     u32 m_gruntRatio;
 
-    ClockInterval m_routeTiming;
+    ClockInterval m_blockedVoiceTiming;
     i32 m_reserved088;
     i32 m_defenderSearchRadiusX;
     i32 m_defenderSearchRadiusY;
@@ -147,11 +140,11 @@ public:
     i32 m_idleAttackWaypointDelay;
     i32 m_defenderTargetMaxDistance;
     i32 m_reserved0a8;
-    i32 m_idleBurnRandX;
-    i32 m_idleBurnRandY;
-    i32 m_reserveBudget;
+    i32 m_idleWanderRangeX;
+    i32 m_idleWanderRangeY;
+    i32 m_targetRerouteDelay;
     i32 m_idleRerouteDelay;
-    i32 m_moveBudget;
+    i32 m_advanceRouteDelay;
     i32 m_assignedTargetMaxDistance;
     i32 m_gooPuddleSearchDelay;
     i32 m_inactiveTargetRerouteDelay;

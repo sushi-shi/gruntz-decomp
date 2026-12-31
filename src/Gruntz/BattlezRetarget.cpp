@@ -42,7 +42,7 @@ static inline b32 NearAttackWaypoint(CGrunt* unit, CBattlezAiController* opponen
 }
 
 RVA(0x000358a0, 0x2d6)
-b32 CBattlezAiController::RetargetIdleUnit(CGrunt* unit) {
+b32 CBattlezAiController::SendSpyToEnemyBase(CGrunt* unit) {
     i32 targetPlayer = unit->ArrivalCell().m_x;
     GruntzPlayer* player = NULL;
     CBattlezAiController* opponent = NULL;
@@ -52,7 +52,7 @@ b32 CBattlezAiController::RetargetIdleUnit(CGrunt* unit) {
     }
     if (unit->CoordsEmpty()) {
         if (targetPlayer == -1) {
-            if (static_cast<u32>(unit->GetDwell()) <= static_cast<u32>(m_moveBudget)) {
+            if (static_cast<u32>(unit->GetDwell()) <= static_cast<u32>(m_advanceRouteDelay)) {
                 return true;
             }
             i32 index = ChooseOpponent();

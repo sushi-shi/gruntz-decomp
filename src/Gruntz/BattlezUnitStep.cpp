@@ -75,8 +75,8 @@ b32 CBattlezAiController::PursueNearbyEnemy(CGrunt* unit) {
                     unit,
                     currentTile.m_x,
                     currentTile.m_y,
-                    m_idleBurnRandX,
-                    m_idleBurnRandY,
+                    m_idleWanderRangeX,
+                    m_idleWanderRangeY,
                     -1
                 );
                 if (unit->CoordCount() > m_idleRouteLimitX + m_idleRouteLimitY) {
@@ -123,7 +123,7 @@ b32 CBattlezAiController::PursueNearbyEnemy(CGrunt* unit) {
             return true;
         }
 
-        if (static_cast<u32>(unit->GetDwell()) <= static_cast<u32>(m_reserveBudget)) {
+        if (static_cast<u32>(unit->GetDwell()) <= static_cast<u32>(m_targetRerouteDelay)) {
             return true;
         }
         Coord currentTile;
@@ -271,7 +271,7 @@ b32 CBattlezAiController::AdvanceToEnemyBase(CGrunt* unit) {
                 return true;
             }
             case AISTATE_BATTLEZ_ROUTE_TARGET: {
-                if (static_cast<u32>(unit->GetDwell()) <= static_cast<u32>(m_moveBudget)) {
+                if (static_cast<u32>(unit->GetDwell()) <= static_cast<u32>(m_advanceRouteDelay)) {
                     return true;
                 }
                 Coord defender = unit->DefenderPosition();
@@ -324,8 +324,7 @@ b32 CBattlezAiController::AdvanceToEnemyBase(CGrunt* unit) {
                 goto routeSuccess;
             }
             case AISTATE_BATTLEZ_FINAL_ROUTE: {
-                CMapMgr* board = m_tileGrid;
-                board->Clip(NULL);
+                m_tileGrid->Clip(NULL);
                 i32 passableMask = unit->GetRoutePassableMask();
                 ADD_BATTLEZ_TRAVERSAL_FLAGS(unit, passableMask);
                 if (unit->MoveToTile(
