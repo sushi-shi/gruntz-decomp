@@ -35,7 +35,6 @@
 #include <Gruntz/GruntActionInline.h>
 #include <Gruntz/GruntAiState.h>
 #include <Gruntz/GruntCombatClockInline.h>
-#include <Gruntz/GruntCombatDirection.h>
 #include <Gruntz/GruntCoordRecycleMacros.h>
 #include <Gruntz/GruntDeathType.h>
 #include <Gruntz/GruntDirection.h>
@@ -494,7 +493,7 @@ void CGrunt::StepBehavior(char*) {
                     break;
                 default: {
                     i32 tileId = g_gameReg->GetTileGrid()->TileIdAt(hazardTileX, hazardTileY);
-                    if (tileId == -1) {
+                    if (tileId == s_tileInvisible) {
                         hazard = g_areaPitDeath;
                     } else {
                         hazard = DEATH_EXPLODE;
@@ -811,81 +810,76 @@ inline void CGrunt::AdvanceAlongFacing() {
     m_object->m_screenY = y;
 }
 
+static inline i32 OppositeGridIndex(i32 index) {
+    switch (index) {
+        case GRUNT_DIRECTION_GRID_LOW:
+            index = GRUNT_DIRECTION_GRID_HIGH;
+            break;
+        case GRUNT_DIRECTION_GRID_HIGH:
+            index = GRUNT_DIRECTION_GRID_LOW;
+            break;
+        default:
+            break;
+    }
+    return index;
+}
+
 RVA(0x0005ecd0, 0x4f3)
 void CGrunt::FinalizeStep(char* name) {
     CUserLogic::FinalizeStep(name);
     AdvanceMotion();
     if (m_vehicleLoopSound != NULL) {
-        bool neL = IsNotAnimationAct("L");
-        if (neL) {
-            bool neG = IsNotAnimationAct("G");
-            if (neG) {
-                StopVehicleLoopSound();
-            }
+        if (IsNotAnimationAct("L") && IsNotAnimationAct("G")) {
+            StopVehicleLoopSound();
         }
     }
     if (m_powerupLoopSound != NULL) {
         if (m_powerupType == GRUNT_NORMAL) {
             StopPowerupLoopSound();
         } else {
-            CGruntzMgr* g = g_gameReg;
-            i32 y = m_object->m_screenY;
-            i32 x = m_object->m_screenX;
-            if (!::PtInRect(g->GetViewBounds(), x, y)) {
+            if (!::PtInRect(g_gameReg->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
                 StopPowerupLoopSound();
             }
         }
     }
-    bool eqO = IsAnimationAct("O");
-    if (eqO && !IsGruntAtSavedScreenPos(this)) {
-        GruntDirectionCell c = m_facing;
-        i32 row = OppositeGridIndex(c.m_row);
-        i32 column = OppositeGridIndex(c.m_column);
-        double moveDirectionX = GruntDirectionDataAt(this, row, column)->m_motion.m_direction.m_x;
-        double moveDirectionY = GruntDirectionDataAt(this, row, column)->m_motion.m_direction.m_y;
-        m_movePosX = static_cast<double>(g_frameDelta) * moveDirectionX * m_moveSpeed + m_movePosX;
-        m_movePosY = static_cast<double>(g_frameDelta) * moveDirectionY * m_moveSpeed + m_movePosY;
-        i32 nx = static_cast<i32>(
-            (GruntDirectionDataAt(this, row, column)->m_motion.m_step.m_x + m_movePosX)
-        );
-        i32 ny = static_cast<i32>(
-            (GruntDirectionDataAt(this, row, column)->m_motion.m_step.m_y + m_movePosY)
-        );
-        if (moveDirectionX > 0.0) {
-            if (nx > m_lastTilePx.m_x) {
-                nx = m_lastTilePx.m_x;
+    if (IsAnimationAct("O") && !IsGruntAtSavedScreenPos(this)) {
+        GruntDirectionCell opposite = m_facing;
+        opposite.m_row = OppositeGridIndex(opposite.m_row);
+        opposite.m_column = OppositeGridIndex(opposite.m_column);
+        double dirX = DirectionData(opposite)->m_motion.m_direction.m_x;
+        double dirY = DirectionData(opposite)->m_motion.m_direction.m_y;
+        m_movePosX = static_cast<double>(g_frameDelta) * dirX * m_moveSpeed + m_movePosX;
+        m_movePosY = static_cast<double>(g_frameDelta) * dirY * m_moveSpeed + m_movePosY;
+        i32 x = static_cast<i32>((DirectionData(opposite)->m_motion.m_step.m_x + m_movePosX));
+        i32 y = static_cast<i32>((DirectionData(opposite)->m_motion.m_step.m_y + m_movePosY));
+        if (dirX > 0.0) {
+            if (x > m_lastTilePx.m_x) {
+                x = m_lastTilePx.m_x;
             }
-        } else if (moveDirectionX < 0.0 && nx < m_lastTilePx.m_x) {
-            nx = m_lastTilePx.m_x;
+        } else if (dirX < 0.0 && x < m_lastTilePx.m_x) {
+            x = m_lastTilePx.m_x;
         }
-        if (moveDirectionY > 0.0) {
-            if (ny > m_lastTilePx.m_y) {
-                ny = m_lastTilePx.m_y;
+        if (dirY > 0.0) {
+            if (y > m_lastTilePx.m_y) {
+                y = m_lastTilePx.m_y;
             }
-        } else if (moveDirectionY < 0.0 && ny < m_lastTilePx.m_y) {
-            ny = m_lastTilePx.m_y;
+        } else if (dirY < 0.0 && y < m_lastTilePx.m_y) {
+            y = m_lastTilePx.m_y;
         }
-        SET_SCREEN_POS(m_object, nx, ny);
-        CWwdSpriteObject* h = m_object;
-        i32 v = h->m_screenY + 0x186a0;
-        h->SetSortKey(v);
+        SET_SCREEN_POS(m_object, x, y);
+        m_object->SetSortKey(m_object->m_screenY + 0x186a0);
         return;
     }
 
-    if (IsAnimationAct("S")) {
-        if (IsGruntAtSavedScreenPos(this)) {
-            return;
-        }
+    if (IsAnimationAct("S") && !IsGruntAtSavedScreenPos(this)) {
         AdvanceAlongFacing();
     }
-    return;
 }
 
 RVA(0x0005f310, 0xb5e)
 void CGrunt::AdvanceMotion() {
     if (m_aiType != AI_BATTLEZ_PATH) {
-        bool isIdle = IsAnimationAct("A");
-        if (isIdle && !CoordsEmpty()) {
+        if (IsAnimationAct("A") && !CoordsEmpty()) {
             Coord nextPathTile = *GetHeadCoord();
             i32 nextCellFlags =
                 g_gameReg->GetTileGrid()->CellFlagsAtUnchecked(nextPathTile.m_x, nextPathTile.m_y);

@@ -39,7 +39,6 @@
 #include <Gruntz/GruntActionInline.h>
 #include <Gruntz/GruntAiState.h>
 #include <Gruntz/GruntCombatClockInline.h>
-#include <Gruntz/GruntCombatDirection.h>
 #include <Gruntz/GruntConfigMacros.h>
 #include <Gruntz/GruntCoordRecycleMacros.h>
 #include <Gruntz/GruntDeathType.h>
