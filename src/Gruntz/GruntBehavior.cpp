@@ -2925,11 +2925,9 @@ i32 CGrunt::BeginPickupAnimation(
         return 0;
     }
     if (id != 0) {
-        CWwdSpriteObject* object = m_object;
-        CGruntzMgr* g = g_gameReg;
-        if ((::PtInRect(g->GetViewBounds(), object->m_screenX, object->m_screenY))
+        if (::PtInRect(g_gameReg->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)
             || alwaysPlay != false) {
-            g->VoiceMgr()->PlayVoice(this, id, -1, 0, -1, -1);
+            g_gameReg->VoiceMgr()->PlayVoice(this, id, -1, 0, -1, -1);
         }
     }
     m_busy = true;
