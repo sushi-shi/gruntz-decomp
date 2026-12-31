@@ -70,10 +70,10 @@ b32 CTriggerMgr::SetWorld(CGameWorld* world) {
 
 RVA(0x0006b680, 0x39)
 void CTriggerMgr::Cleanup() {
-    CActionOptionsMenuBar* ov = m_actionOptionsMenu;
-    if (ov != NULL) {
-        ov->Clear();
-        delete ov;
+    CActionOptionsMenuBar* menu = m_actionOptionsMenu;
+    if (menu != NULL) {
+        menu->Clear();
+        delete menu;
         m_actionOptionsMenu = NULL;
     }
     ClearSelectedUnitIds();
@@ -108,10 +108,10 @@ i32 CTriggerMgr::SpawnGrunt(
             passableFlags = IDX(CELL_FLAG_WATER);
             hasToob = true;
         }
-        CGruntzMapMgr* plane = g_gameReg->GetTileGrid();
+        CGruntzMapMgr* grid = g_gameReg->GetTileGrid();
         i32 tx = x >> TILE_SHIFT_PX;
         i32 ty = y >> TILE_SHIFT_PX;
-        i32 attr = plane->CellFlagsAt(tx, ty);
+        i32 attr = grid->CellFlagsAt(tx, ty);
         if ((attr & ARRIVAL_FLAGS_PLAYER_SINGLE) != 0 && (passableFlags & attr) == 0) {
             goto fail;
         }
@@ -422,16 +422,16 @@ CGrunt* CTriggerMgr::PickGruntAtWorldPoint(
 
 RVA(0x0006bfd0, 0x106)
 b32 CTriggerMgr::SelectUnit(i32 playerIndex, i32 unitIndex, b32 extendSelection, b32 keepSelected) {
-    CGrunt* cell = UnitAt(playerIndex, unitIndex);
-    if (cell == NULL || cell->IsEntranceCommitted() == false) {
+    CGrunt* grunt = UnitAt(playerIndex, unitIndex);
+    if (grunt == NULL || grunt->IsEntranceCommitted() == false) {
         return false;
     }
     if (playerIndex != g_curPlayer) {
 
-        cell->CreateHealthSprite();
-        cell->CreateStaminaSprite();
-        cell->CreateToySprite();
-        cell->StartHudRetireTimer();
+        grunt->CreateHealthSprite();
+        grunt->CreateStaminaSprite();
+        grunt->CreateToySprite();
+        grunt->StartHudRetireTimer();
         return false;
     }
     if (extendSelection == false) {
@@ -446,14 +446,14 @@ b32 CTriggerMgr::SelectUnit(i32 playerIndex, i32 unitIndex, b32 extendSelection,
     Coord* slot = g_coordPool.PopCopy(*identity.Set(playerIndex, unitIndex));
     m_selectedUnitIds.AddTail(slot);
 
-    return cell->Select();
+    return grunt->Select();
 }
 
 // @early-stop
 RVA(0x0006c130, 0xe38)
 b32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
 
-    CPlay* state = static_cast<CPlay*>(g_gameReg->GetCurrentState());
+    CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
 
     if (g != NULL) {
         g->m_neighborScanEnabled = true;
@@ -470,7 +470,7 @@ b32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
 
     switch (tag) {
         case TILEKIND_TIME_SWITCH:
-            sw = state->GetTileTriggers()->FindSwitchLogic(
+            sw = play->GetTileTriggers()->FindSwitchLogic(
                 CellKey(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX),
                 TRIGID_TIME_SWITCH_7
             );
@@ -486,16 +486,16 @@ b32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
             }
             sw->SwitchDown();
             found = false;
-            pos = state->GetTileTriggers()->GetTimedHeadPosition();
+            pos = play->GetTileTriggers()->GetTimedHeadPosition();
             while (pos != NULL) {
-                CTileTriggerLogic* el = state->GetTileTriggers()->GetNextTimedLogic(pos);
+                CTileTriggerLogic* el = play->GetTileTriggers()->GetNextTimedLogic(pos);
                 if (el->HasLinkKey(sw->GetCellKey()) != false) {
                     return true;
                 }
             }
-            pos = state->GetTileTriggers()->GetIdleHeadPosition();
+            pos = play->GetTileTriggers()->GetIdleHeadPosition();
             while (pos != NULL) {
-                CTileTriggerLogic* el = state->GetTileTriggers()->GetNextIdleLogic(pos);
+                CTileTriggerLogic* el = play->GetTileTriggers()->GetNextIdleLogic(pos);
                 if (el->HasLinkKey(sw->GetCellKey()) != false) {
                     el->StartTimedSequence();
                     found = true;
@@ -514,7 +514,7 @@ b32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
             return true;
 
         case TILEKIND_SECRET_SWITCH:
-            sw = state->GetTileTriggers()->FindSwitchLogic(
+            sw = play->GetTileTriggers()->FindSwitchLogic(
                 CellKey(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX),
                 TRIGID_SECRET_SWITCH_6
             );
@@ -530,9 +530,9 @@ b32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
             }
             sw->SwitchDown();
             found = false;
-            pos = state->GetTileTriggers()->GetIdleHeadPosition();
+            pos = play->GetTileTriggers()->GetIdleHeadPosition();
             while (pos != NULL) {
-                CTileTriggerLogic* el = state->GetTileTriggers()->GetNextIdleLogic(pos);
+                CTileTriggerLogic* el = play->GetTileTriggers()->GetNextIdleLogic(pos);
                 if (el->HasLinkKey(sw->GetCellKey()) != false) {
                     el->StartTimedSequence();
                     found = true;
@@ -564,7 +564,7 @@ b32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
         case TILEKIND_SWITCH_A:
         case TILEKIND_SWITCH_B:
         case TILEKIND_SWITCH_C:
-            sw = state->GetTileTriggers()->FindSwitchLogic(
+            sw = play->GetTileTriggers()->FindSwitchLogic(
                 CellKey(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX),
                 TRIGID_ANY
             );
@@ -581,9 +581,9 @@ b32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
             sw->SwitchDown();
             found = false;
             stop = false;
-            pos = state->GetTileTriggers()->GetIdleHeadPosition();
+            pos = play->GetTileTriggers()->GetIdleHeadPosition();
             while (pos != NULL && stop == false) {
-                CTileTriggerLogic* el = state->GetTileTriggers()->GetNextIdleLogic(pos);
+                CTileTriggerLogic* el = play->GetTileTriggers()->GetNextIdleLogic(pos);
                 if (el->HasLinkKey(sw->GetCellKey()) != false) {
                     if (el->Tick() == false) {
                         stop = true;
@@ -604,7 +604,7 @@ b32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
             return true;
 
         case TILEKIND_MULTI_SWITCH:
-            sw = state->GetTileTriggers()->FindSwitchLogic(
+            sw = play->GetTileTriggers()->FindSwitchLogic(
                 CellKey(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX),
                 TRIGID_MULTI_SWITCH_3
             );
@@ -624,9 +624,9 @@ b32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
             }
             found = false;
             stop = false;
-            pos = state->GetTileTriggers()->GetIdleHeadPosition();
+            pos = play->GetTileTriggers()->GetIdleHeadPosition();
             while (pos != NULL && stop == false) {
-                CTileTriggerLogic* el = state->GetTileTriggers()->GetNextIdleLogic(pos);
+                CTileTriggerLogic* el = play->GetTileTriggers()->GetNextIdleLogic(pos);
                 if (el->HasLinkKey(sw->GetCellKey()) != false) {
                     if (el->Tick() == false) {
                         stop = true;
@@ -647,7 +647,7 @@ b32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
             return true;
 
         case TILEKIND_EXCLUSIVE_SWITCH:
-            sw = state->GetTileTriggers()->FindSwitchLogic(
+            sw = play->GetTileTriggers()->FindSwitchLogic(
                 CellKey(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX),
                 TRIGID_EXCLUSIVE_SWITCH_4
             );
@@ -666,9 +666,9 @@ b32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
             }
             found = false;
             stop = false;
-            pos = state->GetTileTriggers()->GetIdleHeadPosition();
+            pos = play->GetTileTriggers()->GetIdleHeadPosition();
             while (pos != NULL && stop == false) {
-                CTileTriggerLogic* el = state->GetTileTriggers()->GetNextIdleLogic(pos);
+                CTileTriggerLogic* el = play->GetTileTriggers()->GetNextIdleLogic(pos);
                 if (el->HasLinkKey(sw->GetCellKey()) != false) {
                     if (el->Tick() == false) {
                         stop = true;
@@ -748,7 +748,7 @@ b32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
             }
 
         case TILEKIND_CRUMBLEWATERBRIDGE: {
-            CTileTriggerLogic* logic = state->GetTileTriggers()->AddLogicDefaults(
+            CTileTriggerLogic* logic = play->GetTileTriggers()->AddLogicDefaults(
                 tag,
                 TRIGID_TILE_TRIGGER_24,
                 x >> TILE_SHIFT_PX,
@@ -769,10 +769,10 @@ b32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
             i32 tileX = x >> TILE_SHIFT_PX;
             i32 tileY = y >> TILE_SHIFT_PX;
             i32 tileToken = 0x75;
-            if (state->GetLevelArea() > AREA_TILESET_A_LAST) {
+            if (play->GetLevelArea() > AREA_TILESET_A_LAST) {
                 tileToken = 0x72;
             }
-            CTileTriggerLogic* logic = state->GetTileTriggers()->AddLogicDefaults(
+            CTileTriggerLogic* logic = play->GetTileTriggers()->AddLogicDefaults(
                 tag,
                 TRIGID_TILE_TRIGGER_24,
                 tileX,
@@ -794,7 +794,7 @@ b32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
                 || g->GetPlayerIndex() != g_curPlayer) {
                 return false;
             }
-            sw = state->GetTileTriggers()->FindSwitchLogic(
+            sw = play->GetTileTriggers()->FindSwitchLogic(
                 CellKey(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX),
                 TRIGID_CHECKPOINT_SWITCH_8
             );
@@ -832,9 +832,9 @@ b32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
             }
             found = false;
             stop = false;
-            pos = state->GetTileTriggers()->GetIdleHeadPosition();
+            pos = play->GetTileTriggers()->GetIdleHeadPosition();
             while (pos != NULL && stop == false) {
-                CTileTriggerLogic* el = state->GetTileTriggers()->GetNextIdleLogic(pos);
+                CTileTriggerLogic* el = play->GetTileTriggers()->GetNextIdleLogic(pos);
                 if (el->HasLinkKey(sw->GetCellKey()) != false) {
                     if (el->Tick() == false) {
                         stop = true;
@@ -859,13 +859,13 @@ b32 CTriggerMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
 // @early-stop
 RVA(0x0006d300, 0x5db)
 b32 CTriggerMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
-    CPlay* state = static_cast<CPlay*>(g_gameReg->GetCurrentState());
+    CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
     CGameLevel* view = m_world->GetLevel();
     TileCollisionKind kind;
     PROBE_TILE(view, sx, sy, kind);
     switch (kind) {
         case TILEKIND_TIME_SWITCH_UP: {
-            CTileTriggerSwitchLogic* obj = state->GetTileTriggers()->FindSwitchLogic(
+            CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->FindSwitchLogic(
                 CellKey(sx >> TILE_SHIFT_PX, sy >> TILE_SHIFT_PX),
                 TRIGID_TIME_SWITCH_7
             );
@@ -883,7 +883,7 @@ b32 CTriggerMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
             return true;
         }
         case TILEKIND_SWITCH_A_UP: {
-            CTileTriggerSwitchLogic* obj = state->GetTileTriggers()->FindSwitchLogic(
+            CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->FindSwitchLogic(
                 CellKey(sx >> TILE_SHIFT_PX, sy >> TILE_SHIFT_PX),
                 TRIGID_ANY
             );
@@ -901,7 +901,7 @@ b32 CTriggerMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
             return true;
         }
         case TILEKIND_SWITCH_B_UP: {
-            CTileTriggerSwitchLogic* obj = state->GetTileTriggers()->FindSwitchLogic(
+            CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->FindSwitchLogic(
                 CellKey(sx >> TILE_SHIFT_PX, sy >> TILE_SHIFT_PX),
                 TRIGID_ANY
             );
@@ -917,14 +917,14 @@ b32 CTriggerMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
             }
             obj->SwitchUp();
 
-            POSITION pos = state->GetTileTriggers()->GetIdleHeadPosition();
+            POSITION pos = play->GetTileTriggers()->GetIdleHeadPosition();
             b32 found = false;
             b32 stop = false;
             while (pos != NULL) {
                 if (stop != false) {
                     break;
                 }
-                CTileTriggerLogic* child = state->GetTileTriggers()->GetNextIdleLogic(pos);
+                CTileTriggerLogic* child = play->GetTileTriggers()->GetNextIdleLogic(pos);
                 if (child->HasLinkKey(obj->GetCellKey()) != false) {
                     if (child->Tick() == false) {
                         stop = true;
@@ -945,7 +945,7 @@ b32 CTriggerMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
             return true;
         }
         case TILEKIND_MULTI_SWITCH_UP: {
-            CTileTriggerSwitchLogic* obj = state->GetTileTriggers()->FindSwitchLogic(
+            CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->FindSwitchLogic(
                 CellKey(sx >> TILE_SHIFT_PX, sy >> TILE_SHIFT_PX),
                 TRIGID_MULTI_SWITCH_3
             );
@@ -961,13 +961,13 @@ b32 CTriggerMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
             }
             b32 found = false;
             if (obj->AreMultiSwitchLinksActive() != false) {
-                POSITION pos = state->GetTileTriggers()->GetIdleHeadPosition();
+                POSITION pos = play->GetTileTriggers()->GetIdleHeadPosition();
                 b32 stop = false;
                 while (pos != NULL) {
                     if (stop != false) {
                         break;
                     }
-                    CTileTriggerLogic* child = state->GetTileTriggers()->GetNextIdleLogic(pos);
+                    CTileTriggerLogic* child = play->GetTileTriggers()->GetNextIdleLogic(pos);
                     if (child->HasLinkKey(obj->GetCellKey()) != false) {
                         if (child->Tick() == false) {
                             stop = true;
@@ -1000,7 +1000,7 @@ b32 CTriggerMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
             if (g->GetPlayerIndex() != g_curPlayer) {
                 return false;
             }
-            CTileTriggerSwitchLogic* obj = state->GetTileTriggers()->FindSwitchLogic(
+            CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->FindSwitchLogic(
                 CellKey(sx >> TILE_SHIFT_PX, sy >> TILE_SHIFT_PX),
                 TRIGID_CHECKPOINT_SWITCH_8
             );
@@ -1056,42 +1056,42 @@ RVA(0x0006dae0, 0x4f9)
 i32 CTriggerMgr::UseEquippedToolAt(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
     i32 hitPlayerIndex;
     i32 hitUnitIndex;
-    CGrunt* cell = UnitAt(playerIndex, unitIndex);
-    if (cell == NULL || cell->IsEntranceCommitted() == false) {
+    CGrunt* grunt = UnitAt(playerIndex, unitIndex);
+    if (grunt == NULL || grunt->IsEntranceCommitted() == false) {
         return UNIT_ACTION_REFUSED;
     }
-    i32 cellTileX = cell->LastTilePx().m_x >> TILE_SHIFT_PX;
-    i32 cellTileY = cell->LastTilePx().m_y >> TILE_SHIFT_PX;
+    i32 cellTileX = grunt->LastTilePx().m_x >> TILE_SHIFT_PX;
+    i32 cellTileY = grunt->LastTilePx().m_y >> TILE_SHIFT_PX;
     i32 argTileX = worldX >> TILE_SHIFT_PX;
     i32 argTileY = worldY >> TILE_SHIFT_PX;
-    CGameObject* o = cell->GetSpriteObject();
-    if (o->m_screenX != cell->m_lastTilePx.m_x) {
+    CGameObject* o = grunt->GetSpriteObject();
+    if (o->m_screenX != grunt->m_lastTilePx.m_x) {
         goto outOfRange;
     }
     {
-        if (o->m_screenY != cell->m_lastTilePx.m_y) {
+        if (o->m_screenY != grunt->m_lastTilePx.m_y) {
             return UNIT_ACTION_OUT_OF_RANGE;
         }
-        PickupType k = cell->GetEquippedToolType();
-        if (k == PICKUP_WAND && cell->CanShowStamina() != false) {
+        PickupType k = grunt->GetEquippedToolType();
+        if (k == PICKUP_WAND && grunt->CanShowStamina() != false) {
             if (cellTileX != argTileX || cellTileY != argTileY) {
                 return UNIT_ACTION_REFUSED;
             }
-            cell->StartToolUseAnimation(cellTileX, cellTileY + 1);
+            grunt->StartToolUseAnimation(cellTileX, cellTileY + 1);
             return UNIT_ACTION_DONE;
         }
         if (cellTileX == argTileX && cellTileY == argTileY) {
-            PickupType kSame = cell->GetEquippedToolType();
+            PickupType kSame = grunt->GetEquippedToolType();
             if (kSame != PICKUP_SPY) {
                 return UNIT_ACTION_REFUSED;
             }
-            if (cell->CanShowStamina() == false) {
+            if (grunt->CanShowStamina() == false) {
                 return UNIT_ACTION_REFUSED;
             }
-            cell->StartToolUseAnimation(cellTileX, cellTileY);
+            grunt->StartToolUseAnimation(cellTileX, cellTileY);
             return UNIT_ACTION_DONE;
         }
-        PickupType kDiag = cell->GetEquippedToolType();
+        PickupType kDiag = grunt->GetEquippedToolType();
         if (kDiag == PICKUP_BOMB) {
 
             if (cellTileY != argTileY && cellTileX != argTileX) {
@@ -1101,32 +1101,32 @@ i32 CTriggerMgr::UseEquippedToolAt(i32 playerIndex, i32 unitIndex, i32 worldX, i
                     return UNIT_ACTION_OUT_OF_RANGE;
                 }
             }
-            if (cell->CanShowStamina() == false) {
+            if (grunt->CanShowStamina() == false) {
                 return UNIT_ACTION_REFUSED;
             }
-            cell->StartToolUseAnimation(argTileX, argTileY);
+            grunt->StartToolUseAnimation(argTileX, argTileY);
             return UNIT_ACTION_DONE;
         }
         i32 by = (worldY & ~TILE_MASK_PX) + TILE_HALF_PX;
         i32 bx = (worldX & ~TILE_MASK_PX) + TILE_HALF_PX;
-        if (cell->IsWithinReach(bx, by) == false) {
+        if (grunt->IsWithinReach(bx, by) == false) {
             goto outOfRange;
         }
-        cell->ClearArrivalAction();
+        grunt->ClearArrivalAction();
         CGrunt* hit =
             PickGruntAtWorldPoint(worldX, worldY, &hitPlayerIndex, &hitUnitIndex, PLAYER_SLOT_ALL);
         if (hit != NULL) {
-            if (hit->GetPlayerIndex() == cell->GetPlayerIndex() && g_traitorMode == false) {
+            if (hit->GetPlayerIndex() == grunt->GetPlayerIndex() && g_traitorMode == false) {
                 return UNIT_ACTION_REFUSED;
             }
-            return cell->AttackGrunt(hitPlayerIndex, hitUnitIndex, bx, by) != false;
+            return grunt->AttackGrunt(hitPlayerIndex, hitUnitIndex, bx, by) != false;
         }
-        if (cell->CanShowStamina() == false) {
+        if (grunt->CanShowStamina() == false) {
             return UNIT_ACTION_REFUSED;
         }
-        CGruntzMapMgr* map = g_gameReg->GetTileGrid();
-        TileCollisionKind collision = map->CellTypeAt(bx >> TILE_SHIFT_PX, by >> TILE_SHIFT_PX);
-        PickupType kind = cell->GetEquippedToolType();
+        CGruntzMapMgr* grid = g_gameReg->GetTileGrid();
+        TileCollisionKind collision = grid->CellTypeAt(bx >> TILE_SHIFT_PX, by >> TILE_SHIFT_PX);
+        PickupType kind = grunt->GetEquippedToolType();
 
         switch (kind) {
             case PICKUP_GAUNTLETZ:
@@ -1134,14 +1134,14 @@ i32 CTriggerMgr::UseEquippedToolAt(i32 playerIndex, i32 unitIndex, i32 worldX, i
                     || collision == TILEKIND_GIANT_ROCK || collision == TILEKIND_GAUNTLET_BRICK_A
                     || collision == TILEKIND_GAUNTLET_BRICK_B
                     || collision == TILEKIND_GAUNTLET_BRICK_C) {
-                    cell->StartToolUseAnimation(argTileX, argTileY);
+                    grunt->StartToolUseAnimation(argTileX, argTileY);
                     return UNIT_ACTION_DONE;
                 }
                 return UNIT_ACTION_REFUSED;
             case PICKUP_SHOVEL:
                 if (collision == TILEKIND_COVERED_POWERUP
                     || collision == TILEKIND_REVEALED_POWERUP) {
-                    cell->StartToolUseAnimation(argTileX, argTileY);
+                    grunt->StartToolUseAnimation(argTileX, argTileY);
                     return UNIT_ACTION_DONE;
                 }
                 return UNIT_ACTION_REFUSED;
@@ -1151,7 +1151,7 @@ i32 CTriggerMgr::UseEquippedToolAt(i32 playerIndex, i32 unitIndex, i32 worldX, i
                     CGruntPuddle* cand = GetNextPuddle(pos);
                     if (cand->IsPending() == false && cand->GetTileX() == argTileX
                         && cand->GetTileY() == argTileY) {
-                        cell->StartToolUseAnimation(argTileX, argTileY);
+                        grunt->StartToolUseAnimation(argTileX, argTileY);
                         cand->SwitchAnimationByName("GRUNTZ_GRUNTPUDDLE_GRUNTPUDDLE3", 0);
                         cand->m_pending = true;
                         return UNIT_ACTION_DONE;
@@ -1160,41 +1160,41 @@ i32 CTriggerMgr::UseEquippedToolAt(i32 playerIndex, i32 unitIndex, i32 worldX, i
                 return UNIT_ACTION_REFUSED;
             }
             case PICKUP_SPY:
-                cell->StartToolUseAnimation(cellTileX, cellTileY);
+                grunt->StartToolUseAnimation(cellTileX, cellTileY);
                 return UNIT_ACTION_DONE;
             case PICKUP_BRICK:
                 if (collision == TILEKIND_HIDDEN_POWERUP || collision == TILEKIND_GAUNTLET_BRICK_A
                     || collision == TILEKIND_GAUNTLET_BRICK_B) {
-                    cell->StartToolUseAnimation(argTileX, argTileY);
+                    grunt->StartToolUseAnimation(argTileX, argTileY);
                     return UNIT_ACTION_DONE;
                 }
                 return UNIT_ACTION_REFUSED;
             case PICKUP_BOOMERANG:
-                return cell->BeginAttack(bx, by) != false;
+                return grunt->BeginAttack(bx, by) != false;
             case PICKUP_GUNHAT:
             case PICKUP_NERFGUN:
             case PICKUP_ROCK:
-                return cell->BeginAttack(bx, by) != false;
+                return grunt->BeginAttack(bx, by) != false;
             case PICKUP_TIMEBOMB:
-                return cell->BeginAttack(bx, by) != false;
+                return grunt->BeginAttack(bx, by) != false;
             case PICKUP_WELDER:
             case PICKUP_WINGZ:
-                return cell->BeginAttack(bx, by) != false;
+                return grunt->BeginAttack(bx, by) != false;
             case PICKUP_WARPSTONE: {
                 if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
                     return UNIT_ACTION_REFUSED;
                 }
-                i32 flags = map->CellFlagsAt(argTileX, argTileY);
+                i32 flags = grid->CellFlagsAt(argTileX, argTileY);
                 if ((flags & (BRICKZ_BLOCKED_MASK | IDX(CELL_FLAG_OBJECT))) != 0
                     || (flags & IDX(CELL_FLAG_SPECIAL)) != 0) {
                     return UNIT_ACTION_REFUSED;
                 }
-                SpawnPickup(PICKUP_WARPSTONE, bx, by, 0, cell->m_warpstoneAnchorIndex, 0);
-                cell->FaceTowardPixel(bx, by);
-                if (cell->IsInCombat() != false && cell->IsAttackQueued() == false) {
-                    RESET_GRUNT_COMBAT_STATE(cell)
+                SpawnPickup(PICKUP_WARPSTONE, bx, by, 0, grunt->m_warpstoneAnchorIndex, 0);
+                grunt->FaceTowardPixel(bx, by);
+                if (grunt->IsInCombat() != false && grunt->IsAttackQueued() == false) {
+                    RESET_GRUNT_COMBAT_STATE(grunt)
                 }
-                cell->ApplyPickup(PICKUP_NONE, 1, 0, 0);
+                grunt->ApplyPickup(PICKUP_NONE, 1, 0, 0);
                 return UNIT_ACTION_DONE;
             }
         }
@@ -1223,62 +1223,62 @@ i32 CTriggerMgr::UseToyAt(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY
     Coord destination;
     CGrunt* hit;
     i32 scrollSpell;
-    CGrunt* cell = UnitAt(playerIndex, unitIndex);
-    if (cell == NULL || cell->IsEntranceCommitted() == false || cell->IsBusy() != false) {
+    CGrunt* grunt = UnitAt(playerIndex, unitIndex);
+    if (grunt == NULL || grunt->IsEntranceCommitted() == false || grunt->IsBusy() != false) {
         return UNIT_ACTION_REFUSED;
     }
     i32 argTileX = worldX >> TILE_SHIFT_PX;
     i32 argTileY = worldY >> TILE_SHIFT_PX;
-    i32 cellTileX = cell->LastTilePx().m_x >> TILE_SHIFT_PX;
-    i32 cellTileY = cell->LastTilePx().m_y >> TILE_SHIFT_PX;
-    CGameObject* o = cell->m_object;
-    if (o->m_screenX != cell->LastTilePx().m_x) {
+    i32 cellTileX = grunt->LastTilePx().m_x >> TILE_SHIFT_PX;
+    i32 cellTileY = grunt->LastTilePx().m_y >> TILE_SHIFT_PX;
+    CGameObject* o = grunt->m_object;
+    if (o->m_screenX != grunt->LastTilePx().m_x) {
         goto outOfRange;
     }
-    if (o->m_screenY != cell->LastTilePx().m_y) {
+    if (o->m_screenY != grunt->LastTilePx().m_y) {
         return UNIT_ACTION_OUT_OF_RANGE;
     }
 
-    if (cellTileX == argTileX && cellTileY == argTileY && cell->GetCarriedToyType() != PICKUP_SCROLL
-        && g_traitorMode == false) {
+    if (cellTileX == argTileX && cellTileY == argTileY
+        && grunt->GetCarriedToyType() != PICKUP_SCROLL && g_traitorMode == false) {
         return UNIT_ACTION_REFUSED;
     }
     destination.Set(
         (worldX & ~TILE_MASK_PX) + TILE_HALF_PX,
         (worldY & ~TILE_MASK_PX) + TILE_HALF_PX
     );
-    if (cell->IsInToyUseRange(destination.m_x, destination.m_y) == false) {
+    if (grunt->IsInToyUseRange(destination.m_x, destination.m_y) == false) {
         goto outOfRange;
     }
 
-    cell->ClearArrivalAction();
+    grunt->ClearArrivalAction();
     i32 hitPlayerIndex;
     i32 hitUnitIndex;
     hit = PickGruntAtWorldPoint(worldX, worldY, &hitPlayerIndex, &hitUnitIndex, PLAYER_SLOT_ALL);
     if (hit == NULL) {
-        CGruntzMapMgr* map = g_gameReg->GetTileGrid();
-        i32 flags = map->CellFlagsAt(argTileX, argTileY);
+        CGruntzMapMgr* grid = g_gameReg->GetTileGrid();
+        i32 flags = grid->CellFlagsAt(argTileX, argTileY);
         if ((flags & (BRICKZ_BLOCKED_MASK | IDX(CELL_FLAG_OBJECT))) != 0
             || (flags & IDX(CELL_FLAG_SPECIAL | CELL_FLAG_ARROW)) != 0) {
             return UNIT_ACTION_REFUSED;
         }
 
-        PickupType kind = cell->GetCarriedToyType();
+        PickupType kind = grunt->GetCarriedToyType();
         i32 scrollSpell = 0;
         if (kind == PICKUP_SCROLL) {
-            scrollSpell = cell->m_scrollSpell;
+            scrollSpell = grunt->m_scrollSpell;
         }
         if (SpawnToyBox(destination.m_x, destination.m_y, playerIndex, kind, scrollSpell)
             == false) {
             return UNIT_ACTION_REFUSED;
         }
 
-        CANCEL_UNIT_TOOL_EFFECTS(cell, playerIndex, unitIndex);
-        cell->FaceTowardPixel(destination.m_x, destination.m_y);
-        if (cell->IsInCombat() != false && cell->IsAttackQueued() == false) {
-            RESET_GRUNT_COMBAT_STATE(cell)
+        CANCEL_UNIT_TOOL_EFFECTS(grunt, playerIndex, unitIndex);
+        grunt->FaceTowardPixel(destination.m_x, destination.m_y);
+        if (grunt->IsInCombat() != false && grunt->IsAttackQueued() == false) {
+            RESET_GRUNT_COMBAT_STATE(grunt)
         }
-        cell->SetCarriedToy(PICKUP_NONE);
+        grunt->SetCarriedToy(PICKUP_NONE);
         return UNIT_ACTION_DONE;
     }
 
@@ -1295,26 +1295,26 @@ i32 CTriggerMgr::UseToyAt(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY
     }
 
     scrollSpell = 0;
-    if (cell->GetCarriedToyType() == PICKUP_SCROLL) {
-        scrollSpell = cell->m_scrollSpell;
+    if (grunt->GetCarriedToyType() == PICKUP_SCROLL) {
+        scrollSpell = grunt->m_scrollSpell;
     }
-    cell->FaceTowardPixel(destination.m_x, destination.m_y);
-    cell->m_attackQueued = false;
-    if (cell->IsInCombat() != false) {
-        RESET_GRUNT_COMBAT_STATE(cell)
+    grunt->FaceTowardPixel(destination.m_x, destination.m_y);
+    grunt->m_attackQueued = false;
+    if (grunt->IsInCombat() != false) {
+        RESET_GRUNT_COMBAT_STATE(grunt)
     }
 
-    CANCEL_UNIT_TOOL_EFFECTS(cell, playerIndex, unitIndex);
-    if (hit->ApplyPickup(cell->GetCarriedToyType(), 1, scrollSpell, 0) != false) {
-        cell->SetCarriedToy(PICKUP_NONE);
+    CANCEL_UNIT_TOOL_EFFECTS(grunt, playerIndex, unitIndex);
+    if (hit->ApplyPickup(grunt->GetCarriedToyType(), 1, scrollSpell, 0) != false) {
+        grunt->SetCarriedToy(PICKUP_NONE);
 
         if (hit->GetPlayerIndex() != playerIndex) {
-            CGameObject* obj = cell->m_object;
+            CGameObject* obj = grunt->m_object;
             i32 sy = obj->m_screenY;
             i32 sx = obj->m_screenX;
             RECT* vr = g_gameReg->World()->m_level->m_mainPlane->GetPlaneViewRect();
             if (::PtInRect(vr, sx, sy)) {
-                g_gameReg->VoiceMgr()->PlayVoice(cell, 0x38e, -1, 0, -1, -1);
+                g_gameReg->VoiceMgr()->PlayVoice(grunt, 0x38e, -1, 0, -1, -1);
             }
         }
         return UNIT_ACTION_DONE;
@@ -1338,19 +1338,19 @@ b32 CTriggerMgr::MoveUnitTo(
     i32 worldY,
     i32 arrivalAction
 ) {
-    CGrunt* cell = UnitAt(playerIndex, unitIndex);
-    if (cell == NULL || cell->IsEntranceCommitted() == false) {
+    CGrunt* grunt = UnitAt(playerIndex, unitIndex);
+    if (grunt == NULL || grunt->IsEntranceCommitted() == false) {
         return false;
     }
-    if (cell->IsGuarding() != false) {
-        END_GUARD(cell);
+    if (grunt->IsGuarding() != false) {
+        END_GUARD(grunt);
     }
-    if (cell->IsBusy() != false) {
+    if (grunt->IsBusy() != false) {
         return false;
     }
-    CANCEL_UNIT_TOOL_EFFECTS(cell, playerIndex, unitIndex);
-    cell->m_coordRetryCount = 0;
-    return cell->MoveTo(
+    CANCEL_UNIT_TOOL_EFFECTS(grunt, playerIndex, unitIndex);
+    grunt->m_coordRetryCount = 0;
+    return grunt->MoveTo(
                (worldX & ~TILE_MASK_PX) + TILE_HALF_PX,
                (worldY & ~TILE_MASK_PX) + TILE_HALF_PX,
                arrivalAction,
