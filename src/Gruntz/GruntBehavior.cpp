@@ -20,6 +20,7 @@
 #include <Gruntz/ArrivalFlagsPreset.h>
 #include <Gruntz/BattlezMapConfig.h>
 #include <Gruntz/Brickz.h>
+#include <Gruntz/ColorTint.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/FrameClock.h>
@@ -329,15 +330,20 @@ static inline i32 ElapsedPercent(const ClockInterval& timer) {
 }
 
 static inline void ExpireBattlezCombatState(CGrunt* grunt) {
-    if (grunt->IsInCombat() && grunt->GetStamina() >= STAMINA_FULL) {
-        bool canExpire = grunt->IsAnimationAct("E");
-        if (!canExpire) {
-            canExpire = grunt->IsAnimationAct("A");
-        }
-        if (canExpire && grunt->m_inCombat != false && grunt->m_attackQueued == false) {
+    if (grunt->IsInCombat() != false && grunt->GetStamina() >= STAMINA_FULL
+        && (grunt->IsAnimationAct("E") || grunt->IsAnimationAct("A"))) {
+        if (grunt->m_inCombat != false && grunt->m_attackQueued == false) {
             RESET_GRUNT_COMBAT_STATE(grunt)
         }
     }
+}
+
+static inline CGameObject* FindRegisteredObject(CDDrawChildGroup* group, i32 objectId) {
+    CGameObject* object = NULL;
+    if (!group->LookupRegisteredObject(objectId, object)) {
+        object = NULL;
+    }
+    return object;
 }
 
 static inline void ClipGruntSearch(const RECT* bounds) {
@@ -352,42 +358,31 @@ void CGrunt::StepBehavior(char*) {
     m_dwell += g_frameDelta;
 
     if (m_spawnProtectionActive != false) {
-        bool differs = IsNotAnimationAct("A");
-        if (differs) {
-            differs = IsNotAnimationAct("K");
-            if (differs) {
-                goto expireSpawnProtection;
-            }
-        }
-
-        if (m_entranceTiming.Expired()) {
-        expireSpawnProtection: {
-            CWwdSpriteObject* obj = m_object;
+        if ((IsNotAnimationAct("A") && IsNotAnimationAct("K")) || m_entranceTiming.Expired()) {
             m_spawnProtectionActive = false;
-            SET_DRAW_FILL_MODE(obj, SHADE_PAL_16);
-        }
-            m_entranceTiming.m_intervalLo = 0;
-            m_entranceTiming.m_intervalHi = 0;
+            CWwdSpriteObject* sprite = m_object;
+            SET_DRAW_FILL_MODE(sprite, SHADE_PAL_16);
+            m_entranceTiming.m_interval = 0;
         } else if (m_flashTiming.Expired()) {
-            CWwdSpriteObject* obj = m_object;
-            if (obj->GetShadeMode() == SHADE_PAL_ALPHA_16) {
-                SET_DRAW_FILL_MODE(obj, SHADE_PAL_16);
+            CWwdSpriteObject* sprite = m_object;
+            if (sprite->GetShadeMode() == SHADE_PAL_ALPHA_16) {
+                SET_DRAW_FILL_MODE(sprite, SHADE_PAL_16);
             } else {
-                i32 fade = g_buteMgr.GetInt("Grunt", "FadeTransparency", 0xc0);
-                CWwdSpriteObject* o2 = m_object;
-                SET_DRAW_FILL_FRACTION(o2, SHADE_PAL_ALPHA_16, fade);
+                i32 fade = g_buteMgr.GetInt("Grunt", "FadeTransparency", 192);
+                sprite = m_object;
+                SET_DRAW_FILL_FRACTION(sprite, SHADE_PAL_ALPHA_16, fade);
             }
-            i32 flash = g_buteMgr.GetInt("Grunt", "SafeFlashTime", 0x32);
+            i32 flash = g_buteMgr.GetInt("Grunt", "SafeFlashTime", 50);
             if (g_buteMgr.GetInt("Grunt", "AccelerateFlash", 0) == 1) {
                 u32 elapsed = m_entranceTiming.Elapsed();
 
                 double span =
-                    static_cast<double>(g_buteMgr.GetDword("Grunt", "EntranceSafeTime", 0x1388));
-                double frac = static_cast<double>(elapsed) / span - 1.0;
-                flash = static_cast<i32>(SQR(frac) * 750.0);
+                    static_cast<double>(g_buteMgr.GetDword("Grunt", "EntranceSafeTime", 5000));
+                double fraction = static_cast<double>(elapsed) / span - 1.0;
+                flash = static_cast<i32>(SQR(fraction) * 750.0);
             }
-            if (flash < 0x1e) {
-                flash = 0x1e;
+            if (flash < 30) {
+                flash = 30;
             }
             m_flashTiming.Start(flash);
         }
@@ -400,18 +395,16 @@ void CGrunt::StepBehavior(char*) {
     if (IsGruntAtSavedScreenPos(this)) {
         CGruntzMgr* reg = g_gameReg;
         CMapMgr* grid = reg->GetTileGrid();
-        i32 tx = m_lastTilePx.m_x >> TILE_SHIFT_PX;
-        i32 ty = m_lastTilePx.m_y >> TILE_SHIFT_PX;
-        i32 cellObj = grid->ObjectIdAt(tx, ty);
-        if (cellObj != 0) {
-            CGameObject* found = NULL;
-            CGameObject* result =
-                reg->World()->ChildGroup()->LookupRegisteredObject(cellObj, found) ? found : NULL;
-            if (result == NULL) {
-                g_gameReg->GetTileGrid()->SetObjectIdAt(tx, ty, 0);
+        i32 tileX = m_lastTilePx.m_x >> TILE_SHIFT_PX;
+        i32 tileY = m_lastTilePx.m_y >> TILE_SHIFT_PX;
+        i32 objectId = grid->ObjectIdAt(tileX, tileY);
+        if (objectId != 0) {
+            CGameObject* object = FindRegisteredObject(reg->World()->ChildGroup(), objectId);
+            if (object == NULL) {
+                g_gameReg->GetTileGrid()->SetObjectIdAt(tileX, tileY, 0);
             } else {
                 CInGameIcon* icon =
-                    static_cast<CInGameIcon*>(result->GetLogicRecord()->UserLogic());
+                    static_cast<CInGameIcon*>(object->GetLogicRecord()->UserLogic());
                 icon->TryGivePickupToGrunt(m_playerIndex, m_unitIndex);
             }
         }
@@ -425,31 +418,27 @@ void CGrunt::StepBehavior(char*) {
             hasWingz = true;
         }
 
-        CGruntzMgr* reg2 = g_gameReg;
-        i32 flags;
-        {
-            CMapMgr* bd = reg2->GetTileGrid();
-            flags = bd->CellFlagsAt(tx, ty);
-        }
+        reg = g_gameReg;
+        i32 flags = reg->GetTileGrid()->CellFlagsAt(tileX, tileY);
         if (flags & 0x100000) {
-            reg2->GetPlayer(0)
+            reg->GetPlayer(0)
                 .GetBattlezAiController()
-                ->ClaimCellFromRow(m_playerIndex, m_unitIndex, tx, ty);
+                ->ClaimCellFromRow(m_playerIndex, m_unitIndex, tileX, tileY);
         } else if (flags & 0x200000) {
-            reg2->GetPlayer(1)
+            reg->GetPlayer(1)
                 .GetBattlezAiController()
-                ->ClaimCellFromRow(m_playerIndex, m_unitIndex, tx, ty);
+                ->ClaimCellFromRow(m_playerIndex, m_unitIndex, tileX, tileY);
         } else if (flags & 0x400000) {
-            reg2->GetPlayer(2)
+            reg->GetPlayer(2)
                 .GetBattlezAiController()
-                ->ClaimCellFromRow(m_playerIndex, m_unitIndex, tx, ty);
+                ->ClaimCellFromRow(m_playerIndex, m_unitIndex, tileX, tileY);
         } else if (flags & 0x800000) {
-            reg2->GetPlayer(3)
+            reg->GetPlayer(3)
                 .GetBattlezAiController()
-                ->ClaimCellFromRow(m_playerIndex, m_unitIndex, tx, ty);
+                ->ClaimCellFromRow(m_playerIndex, m_unitIndex, tileX, tileY);
         }
 
-        if (hasWingz) {
+        if (hasWingz != false) {
             if (flags
                 & IDX(
                     CELL_FLAG_SPECIAL | CELL_FLAG_WATER | CELL_FLAG_SPIKES | CELL_FLAG_SINK_HAZARD
@@ -462,7 +451,7 @@ void CGrunt::StepBehavior(char*) {
                 SetWingzEnabled(false);
                 return;
             }
-        } else if (hasToob) {
+        } else if (hasToob != false) {
             if (flags & IDX(CELL_FLAG_WATER)) {
                 if (m_toobWaterMode == false) {
                     StartToolUseAnimation(
@@ -480,27 +469,18 @@ void CGrunt::StepBehavior(char*) {
             }
         }
 
-        if ((flags & IDX(CELL_FLAG_SPECIAL)) == 0 || m_wingzEnabled != false) {
-            i32 mask = m_arrivalFlags & flags;
-            if (!(mask & BRICKZ_CELL_OCCUPIED)) {
-                if (mask == 0) {
-                    goto tileKindDone;
-                }
-                if (flags & m_passableMask) {
-                    goto tileKindDone;
-                }
-            }
-        }
-
-        {
-            i32 ptx = m_lastTilePx.m_x >> TILE_SHIFT_PX;
-            i32 pty = m_lastTilePx.m_y >> TILE_SHIFT_PX;
+        if (((flags & IDX(CELL_FLAG_SPECIAL)) && m_wingzEnabled == false)
+            || (m_arrivalFlags & flags & BRICKZ_CELL_OCCUPIED)
+            || ((m_arrivalFlags & flags) && !(flags & m_passableMask))) {
+            i32 hazardTileX = m_lastTilePx.m_x >> TILE_SHIFT_PX;
+            i32 hazardTileY = m_lastTilePx.m_y >> TILE_SHIFT_PX;
             CGameLevel* level = g_gameReg->World()->GetLevel();
-            TileCollisionKind kind = LookupTileOriginCollisionDirect(level, ptx, pty);
+            TileCollisionKind tileKind =
+                LookupTileOriginCollisionDirect(level, hazardTileX, hazardTileY);
 
-            b32 gate = true;
+            b32 lethal = true;
             GruntDeathType hazard;
-            switch (kind) {
+            switch (tileKind) {
                 case TILEKIND_REVEALED_POWERUP:
                     hazard = DEATH_HOLE;
                     break;
@@ -510,17 +490,17 @@ void CGrunt::StepBehavior(char*) {
                     hazard = DEATH_SINK;
                     break;
                 case TILEKIND_SPIKES:
-                    gate = false;
+                    lethal = false;
                     break;
                 default: {
-                    i32 cellId = g_gameReg->GetTileGrid()->TileIdAt(ptx, pty);
-                    if (cellId == -1) {
+                    i32 tileId = g_gameReg->GetTileGrid()->TileIdAt(hazardTileX, hazardTileY);
+                    if (tileId == -1) {
                         hazard = g_areaPitDeath;
                     } else {
                         hazard = DEATH_EXPLODE;
                         if ((flags & IDX(CELL_FLAG_ARROW)) != 0
                             || (flags & BRICKZ_BLOCKED_MASK) == 0) {
-                            gate = false;
+                            lethal = false;
                         }
                     }
                     break;
@@ -531,160 +511,139 @@ void CGrunt::StepBehavior(char*) {
                     hazard = g_areaPitDeath;
                     break;
             }
-            if (gate != false) {
+            if (lethal != false) {
                 m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, hazard, -1);
                 return;
             }
         }
 
-    tileKindDone:
         if (flags & IDX(CELL_FLAG_SPIKES)) {
-            PickupType reason = m_activePickupType;
-            if (ResolveEquippedToolType(reason) == PICKUP_GRAVITYBOOTZ) {
-                goto afterTile;
-            }
-            if (reason == PICKUP_SPRING || reason == PICKUP_TOOB) {
-                LoseMovementTool();
-            }
-            if (m_wingzEnabled != false) {
-                goto afterTile;
-            }
-            if (m_powerupType == GRUNT_INVULNERABLE) {
-                goto afterTile;
-            }
-            if (m_activePickupType == PICKUP_BOMB) {
-                bool nameDiffers = IsNotAnimationAct("M");
-                if (!nameDiffers) {
-                    goto afterTile;
+            PickupType tool = m_activePickupType;
+            if (ResolveEquippedToolType(tool) != PICKUP_GRAVITYBOOTZ) {
+                if (tool == PICKUP_SPRING || tool == PICKUP_TOOB) {
+                    LoseMovementTool();
+                }
+                if (m_wingzEnabled == false && m_powerupType != GRUNT_INVULNERABLE
+                    && (m_activePickupType != PICKUP_BOMB || IsNotAnimationAct("M"))
+                    && m_entranceTiming.Expired()) {
+                    i32 health;
+                    if (g_gameReg->GetEasyMode() != false
+                        && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+                        i32 damaged = m_health - 5;
+                        health = max(0, damaged);
+                    } else {
+                        i32 damaged = m_health - 10;
+                        health = max(0, damaged);
+                    }
+                    m_health = health;
+                    if (health <= 0) {
+                        ConsiderArrival(1);
+                        m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
+                        return;
+                    }
+                    PLAY_VOICE_IN_VIEW(VOICE_DAMAGETILE);
+                    m_entranceTiming.Start(1000);
                 }
             }
-            if (!m_entranceTiming.Expired()) {
-                goto afterTile;
-            }
-            {
-                CGruntzMgr* reg3 = g_gameReg;
-                i32 hp;
-
-                if (reg3->GetEasyMode() != false && reg3->GetGameMode() == GAMEMODE_QUESTZ) {
-                    i32 bite = GetHealth() - 5;
-                    hp = max(0, bite);
-                } else {
-                    i32 bite = GetHealth() - 0xa;
-                    hp = max(0, bite);
-                }
-                SetHealth(hp);
-                if (hp <= 0) {
-                    ConsiderArrival(1);
-                    m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
-                    return;
-                }
-            }
-            PLAY_VOICE_IN_VIEW(VOICE_DAMAGETILE);
-            m_entranceTiming.Start(0x3e8);
         } else if (flags & 0x2000000) {
             if (m_activePickupType == PICKUP_TOOB) {
-                bool nameDiffers = IsNotAnimationAct("N");
-                if (nameDiffers) {
+                if (IsNotAnimationAct("N")) {
                     LoseMovementTool();
                 }
             }
         }
     }
 
-afterTile:
     if (m_busy == false && m_entranceCommitted != false) {
-        CWwdSpriteObject* obj = m_object;
-        i32 sx = obj->m_screenX;
-        if (sx != m_lastTilePx.m_x) {
-            goto afterArrival;
-        }
-        i32 sy = obj->m_screenY;
-        if (sy != m_lastTilePx.m_y) {
-            goto afterArrival;
-        }
-        {
-            i32 hp = GetHealth();
-            if (hp <= 5 && hp > 0 && (m_aiType == AI_SMARTCHASER || m_aiType == AI_HITANDRUNNER)) {
+        if (IsGruntAtSavedScreenPos(this)) {
+            if (m_health <= 5 && m_health > 0
+                && (m_aiType == AI_SMARTCHASER || m_aiType == AI_HITANDRUNNER)) {
                 if (static_cast<u32>(m_dwell) > DWELL_SEEK_PATH_MS) {
-                    i32 baseRow = sy >> TILE_SHIFT_PX;
-                    i32 baseCol = sx >> TILE_SHIFT_PX;
+                    i32 baseRow = m_object->m_screenY >> TILE_SHIFT_PX;
+                    i32 baseCol = m_object->m_screenX >> TILE_SHIFT_PX;
                     i32 wanderRow = GetRandom(5) + baseRow - 3;
                     i32 wanderCol = GetRandom(5) + baseCol - 3;
                     MoveToTile(wanderCol, wanderRow, 0, m_arrivalFlags, 0, 0);
                     m_dwell = 0;
                 }
-                goto afterArrival;
-            }
-        }
-        {
-            i32 col = m_defenderPx.m_x >> TILE_SHIFT_PX;
-            i32 row = m_defenderPx.m_y >> TILE_SHIFT_PX;
-            i32 reach = m_defenderRadius + m_reachRect.right;
-            RECT bounds;
-            SET_RECT_COMPONENTS(bounds, col - reach, row - reach, col + reach + 1, row + reach + 1);
-            ClipGruntSearch(&bounds);
-        }
-        if (m_aiType != AI_NONE) {
-            if (!IsHoldPending()) {
-                switch (m_aiType) {
-                    case AI_DUMBCHASER:
-                        StepDumbChaserBehavior();
-                        break;
-                    case AI_SMARTCHASER:
-                        StepSmartChaserBehavior();
-                        break;
-                    case AI_HITANDRUNNER:
-                        StepHitAndRunnerBehavior();
-                        break;
-                    case AI_DEFENDER:
-                        StepDefenderBehavior();
-                        break;
-                    case AI_POSTGUARD:
-                        StepPostGuardBehavior();
-                        break;
-                    case AI_OBJECTGUARD:
-                        StepObjectGuardBehavior();
-                        break;
-                    case AI_BOMBER:
-                        StepBomberBehavior();
-                        break;
-                    case AI_BRICKLAYER:
-                        StepBrickLayerBehavior();
-                        break;
-                    case AI_GOOSUCKER:
-                        StepGooSuckerBehavior();
-                        break;
-                    case AI_DIGGER:
-                        StepDiggerBehavior();
-                        break;
-                    case AI_GAUNTLETZGRUNT:
-                        StepGauntletGruntBehavior();
-                        break;
-                    case AI_TIMEBOMBER:
-                        StepTimeBomberBehavior();
-                        break;
-                    case AI_TOOLTHIEF:
-                        StepToolThiefBehavior();
-                        break;
-                    case AI_TOYER:
-                        StepToyerBehavior();
-                        break;
-                    case AI_MAGICWANDGRUNT:
-                        StepMagicWandGruntBehavior();
-                        break;
-                    case AI_SCROLLGRUNT:
-                        StepScrollGruntBehavior();
-                        break;
+            } else {
+                {
+                    i32 col = m_defenderPx.m_x >> TILE_SHIFT_PX;
+                    i32 row = m_defenderPx.m_y >> TILE_SHIFT_PX;
+                    i32 reach = m_defenderRadius + m_reachRect.right;
+                    RECT bounds;
+                    SET_RECT_COMPONENTS(
+                        bounds,
+                        col - reach,
+                        row - reach,
+                        col + reach + 1,
+                        row + reach + 1
+                    );
+                    ClipGruntSearch(&bounds);
                 }
+                if (m_aiType != AI_NONE) {
+                    if (!IsHoldPending()) {
+                        switch (m_aiType) {
+                            case AI_DUMBCHASER:
+                                StepDumbChaserBehavior();
+                                break;
+                            case AI_SMARTCHASER:
+                                StepSmartChaserBehavior();
+                                break;
+                            case AI_HITANDRUNNER:
+                                StepHitAndRunnerBehavior();
+                                break;
+                            case AI_DEFENDER:
+                                StepDefenderBehavior();
+                                break;
+                            case AI_POSTGUARD:
+                                StepPostGuardBehavior();
+                                break;
+                            case AI_OBJECTGUARD:
+                                StepObjectGuardBehavior();
+                                break;
+                            case AI_BOMBER:
+                                StepBomberBehavior();
+                                break;
+                            case AI_BRICKLAYER:
+                                StepBrickLayerBehavior();
+                                break;
+                            case AI_GOOSUCKER:
+                                StepGooSuckerBehavior();
+                                break;
+                            case AI_DIGGER:
+                                StepDiggerBehavior();
+                                break;
+                            case AI_GAUNTLETZGRUNT:
+                                StepGauntletGruntBehavior();
+                                break;
+                            case AI_TIMEBOMBER:
+                                StepTimeBomberBehavior();
+                                break;
+                            case AI_TOOLTHIEF:
+                                StepToolThiefBehavior();
+                                break;
+                            case AI_TOYER:
+                                StepToyerBehavior();
+                                break;
+                            case AI_MAGICWANDGRUNT:
+                                StepMagicWandGruntBehavior();
+                                break;
+                            case AI_SCROLLGRUNT:
+                                StepScrollGruntBehavior();
+                                break;
+                        }
+                    }
+                } else if (m_inCombat != false && m_attackQueued == false
+                           && m_attackWindupActive == false && GetStamina() >= STAMINA_FULL
+                           && m_neighborScanEnabled != false) {
+                    TryAttackRememberedTarget(0);
+                }
+                ClipGruntSearch(NULL);
             }
-        } else if (m_inCombat != false && m_attackQueued == false && m_attackWindupActive == false
-                   && GetStamina() >= STAMINA_FULL && m_neighborScanEnabled != false) {
-            TryAttackRememberedTarget(0);
         }
-        ClipGruntSearch(NULL);
     }
 
-afterArrival:
     if (GetToyTimePercent() > 0) {
         m_toyTime = RemainingPercent(m_toyTiming);
         if (m_toyTiming.Remaining() == 0) {
@@ -717,74 +676,67 @@ afterArrival:
 
     if (m_aiType == AI_BATTLEZ_PATH) {
         ExpireBattlezCombatState(this);
-    } else {
-        if (IsCombatTimeoutExpired()) {
-            if (m_inCombat != false && m_attackQueued == false) {
-                RESET_GRUNT_COMBAT_STATE(this)
-            }
-            if (m_selected == false && m_hudRetireTiming.Expired()) {
-                HIDE_AND_CLEAR_GRUNT_SPRITE(m_healthSprite)
-                HIDE_AND_CLEAR_GRUNT_SPRITE(m_toySprite)
-                HIDE_AND_CLEAR_GRUNT_SPRITE(m_staminaSprite)
-            }
+    } else if (IsCombatTimeoutExpired()) {
+        if (m_inCombat != false && m_attackQueued == false) {
+            RESET_GRUNT_COMBAT_STATE(this)
+        }
+        if (m_selected == false && m_hudRetireTiming.Expired()) {
+            HIDE_AND_CLEAR_GRUNT_SPRITE(m_healthSprite)
+            HIDE_AND_CLEAR_GRUNT_SPRITE(m_toySprite)
+            HIDE_AND_CLEAR_GRUNT_SPRITE(m_staminaSprite)
         }
     }
 
-updatePowerup:
     if (m_powerupType != GRUNT_NORMAL) {
         if (m_powerupType == GRUNT_CONVERSION) {
 
             if (!m_powerupTiming.Expired()) {
                 return;
             }
-            i32 bite = GetHealth() - 5;
-            i32 hp = max(0, bite);
-            SetHealth(hp);
-            if (hp <= 0) {
+            i32 health = m_health - 5;
+            health = max(0, health);
+            m_health = health;
+            if (health <= 0) {
                 ConsiderArrival(1);
                 m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
                 return;
             }
-            m_powerupTiming.Start(g_buteMgr.GetDword("Powerupz", "ConversionTime", 0x1f4));
+            m_powerupTiming.Start(g_buteMgr.GetDword("Powerupz", "ConversionTime", 500));
             return;
         }
-        if (m_powerupType == GRUNT_INVULNERABLE) {
-
-            if (m_shimmerTiming.Expired()) {
-                i32 pick = GetRandom(15);
-                if (pick == IDX(m_colorIndex)) {
-                    pick = 0x10;
-                }
-                ApplyGruntPalette(this, pick, m_activePickupType >= PICKUP_TOYZ_FIRST);
+        if (m_powerupType == GRUNT_INVULNERABLE && m_shimmerTiming.Expired()) {
+            i32 tint = GetRandom(IDX(TINT_CYAN));
+            if (tint == IDX(m_colorIndex)) {
+                tint = IDX(TINT_WHITE);
             }
+            ApplyGruntPalette(this, tint, m_activePickupType >= PICKUP_TOYZ_FIRST);
         }
         i32 leftMs = static_cast<i32>(m_powerupTiming.Remaining());
-        if (leftMs <= 0xbb8) {
+        if (leftMs <= 3000) {
             if (m_powerupType == GRUNT_GHOST) {
-
-                u32 remMs = m_powerupTiming.Remaining();
-                i32 frac = static_cast<i32>(
+                u32 fadeMs = m_powerupTiming.Remaining();
+                i32 fade = static_cast<i32>(
                     static_cast<double>(
-                        g_buteMgr.GetInt("Powerupz", "GruntGhostTransparencyOn", 0x100)
+                        g_buteMgr.GetInt("Powerupz", "GruntGhostTransparencyOn", 256)
                     )
-                    * static_cast<double>(remMs) * 0.0003333333333333333
+                    * static_cast<double>(fadeMs) * 0.0003333333333333333
                 );
-                CWwdSpriteObject* obj = m_object;
-                SET_DRAW_FILL_FRACTION(obj, SHADE_PAL_ALPHA_16, frac);
+                CWwdSpriteObject* sprite = m_object;
+                SET_DRAW_FILL_FRACTION(sprite, SHADE_PAL_ALPHA_16, fade);
             } else {
-                CWwdSpriteObject* obj = m_object;
-                if (!HAS(obj->m_stateFlags, SPRITE_STATE_FLASH)) {
-                    obj->m_flashInterval = 0x7d;
-                    obj->m_flashCountdown = 0;
+                CWwdSpriteObject* sprite = m_object;
+                if (!HAS(sprite->m_stateFlags, SPRITE_STATE_FLASH)) {
+                    sprite->m_flashInterval = 125;
+                    sprite->m_flashCountdown = 0;
                     m_object->m_stateFlags |= SPRITE_STATE_FLASH;
                 }
             }
             if (leftMs == 0) {
                 switch (m_powerupType) {
                     case PICKUP_GHOST: {
-                        CWwdSpriteObject* obj = m_object;
+                        CWwdSpriteObject* sprite = m_object;
                         m_powerupType = GRUNT_NORMAL;
-                        SET_DRAW_FILL_MODE(obj, SHADE_PAL_16);
+                        SET_DRAW_FILL_MODE(sprite, SHADE_PAL_16);
                         break;
                     }
                     case PICKUP_INVULNERABILITY:
@@ -800,29 +752,29 @@ updatePowerup:
                     case PICKUP_DEATHTOUCH: {
                         m_powerupType = GRUNT_NORMAL;
                         HIDE_AND_CLEAR_GRUNT_SPRITE(m_powerupSprite)
-                        PickupType typeId = m_savedToolType;
+                        PickupType savedTool = m_savedToolType;
                         m_activePickupType = PICKUP_INVALID;
-                        ApplyPickup(typeId, 1, 0, 0);
+                        ApplyPickup(savedTool, 1, 0, 0);
                         break;
                     }
                 }
                 m_object->StopFlashing();
                 ReadConfigFromButeMgr();
-                PickupType reason = m_activePickupType;
-                i32 vehicle = (reason >= PICKUP_TOYZ_FIRST) ? 1 : 0;
-                i32 variant = 0;
-                if (vehicle != 0) {
-                    switch (reason) {
+                PickupType activePickup = m_activePickupType;
+                b32 toyMode = activePickup >= PICKUP_TOYZ_FIRST;
+                b32 mobileToy = false;
+                if (toyMode != false) {
+                    switch (activePickup) {
                         case PICKUP_BABYWALKER:
                         case PICKUP_BIGWHEEL:
                         case PICKUP_GOKART:
                         case PICKUP_POGOSTICK:
-                            variant = 1;
+                            mobileToy = true;
                             break;
                     }
                 }
-                BuildImageSetNames(vehicle, variant);
-                LoadAnimationSet(vehicle, variant);
+                BuildImageSetNames(toyMode, mobileToy);
+                LoadAnimationSet(toyMode, mobileToy);
             }
         }
     }
@@ -2719,10 +2671,7 @@ i32 CGrunt::FinishToobMoveAnimation() {
     if (objectId == 0) {
         return 0;
     }
-    CGameObject* found = NULL;
-    if (!g->World()->ChildGroup()->LookupRegisteredObject(objectId, found)) {
-        found = NULL;
-    }
+    CGameObject* found = FindRegisteredObject(g->World()->ChildGroup(), objectId);
     if (found == NULL) {
         grid = g_gameReg->GetTileGrid();
         grid->SetObjectIdAt(tx, ty, 0);
