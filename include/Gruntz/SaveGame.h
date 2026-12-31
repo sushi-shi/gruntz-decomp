@@ -67,8 +67,8 @@ public:
     b32 InitializeLevelSlot(SaveSlot* slot, i32 levelId, CGruntzMgr* mgr);
     b32 VerifySlot(SaveSlot* slot);
     i32 ComputeLevelChecksum(SaveSlot* slot);
-    i32 Encode(u8* buf);
-    i32 Decode(u8* buf);
+    i32 Encode(void* slot);
+    i32 Decode(void* slot);
     SaveSlot* GetSlot(i32 index);
     b32 TempFileExistsAt(i32 index);
     b32 InitializeNamedSlotAt(i32 index, const char* name, CGruntzMgr* mgr);

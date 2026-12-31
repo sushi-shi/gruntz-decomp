@@ -120,7 +120,7 @@ RVA(0x000e50a0, 0x3e)
 b32 CSaveGame::EncodeSlots() {
     i32 sum = 0;
     for (i32 i = 0; i < SAVE_SLOT_COUNT; i++) {
-        sum += Encode(reinterpret_cast<u8*>(GetSlot(i)));
+        sum += Encode(GetSlot(i));
     }
     m_progress.m_header[0] = 0;
     m_progress.m_header[1] = 1;
@@ -133,7 +133,7 @@ RVA(0x000e50f0, 0x2f)
 b32 CSaveGame::DecodeSlots() {
     i32 sum = 0;
     for (i32 i = 0; i < SAVE_SLOT_COUNT; i++) {
-        sum += Decode(reinterpret_cast<u8*>(GetSlot(i)));
+        sum += Decode(GetSlot(i));
     }
     return m_progress.m_header[SAVE_HEADER_CHECKSUM] == sum;
 }
@@ -244,28 +244,30 @@ i32 CSaveGame::ComputeLevelChecksum(SaveSlot* slot) {
 }
 
 RVA(0x000e5410, 0x3d)
-i32 CSaveGame::Encode(u8* buf) {
-    if (buf == NULL) {
+i32 CSaveGame::Encode(void* slot) {
+    if (slot == NULL) {
         return 0;
     }
+    u8* bytes = static_cast<u8*>(slot);
     i32 sum = 0;
     for (i32 i = 0; i < sizeof(SaveSlot); i++) {
-        u8 value = buf[i];
+        u8 value = bytes[i];
         sum += value * i;
-        buf[i] = value ^ i;
+        bytes[i] = value ^ i;
     }
     return sum;
 }
 
 RVA(0x000e5460, 0x3f)
-i32 CSaveGame::Decode(u8* buf) {
-    if (buf == NULL) {
+i32 CSaveGame::Decode(void* slot) {
+    if (slot == NULL) {
         return 0;
     }
+    u8* bytes = static_cast<u8*>(slot);
     i32 sum = 0;
     for (i32 i = 0; i < sizeof(SaveSlot); i++) {
-        u8 value = buf[i] ^ i;
-        buf[i] = value;
+        u8 value = bytes[i] ^ i;
+        bytes[i] = value;
         sum += value * i;
     }
     return sum;
