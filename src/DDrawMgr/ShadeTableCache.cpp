@@ -30,7 +30,7 @@ CShadeTableCache::CShadeTableCache() {
 RVA(0x0014de50, 0x6b)
 CShadeTableCache::~CShadeTableCache() {
     if (m_initialized) {
-        FreeNodes();
+        FreeTables();
     }
 }
 
@@ -41,7 +41,7 @@ b32 CShadeTableCache::Init() {
 }
 
 RVA(0x0014ded0, 0x64)
-void CShadeTableCache::FreeNodes() {
+void CShadeTableCache::FreeTables() {
     for (i32 i = 0; i < m_arr.GetSize(); i++) {
         m_arr[i]->Free();
         delete m_arr[i];
@@ -472,7 +472,7 @@ CShadeTable* CShadeTableCache::AddFromArray(CString name) {
     CShadeTable* t = new CShadeTable;
     m_arr.Add(t);
     if (!t->LoadFromFile(name, 0)) {
-        FindRemove(t);
+        Remove(t);
         return NULL;
     }
     return t;
@@ -485,7 +485,7 @@ CShadeTable* CShadeTableCache::AddFromBuffer(u8* data, i32 size) {
     CShadeTable* t = new CShadeTable;
     m_arr.Add(t);
     if (!t->LoadFromMem(data, size, 0)) {
-        FindRemove(t);
+        Remove(t);
         return NULL;
     }
     return t;
@@ -520,7 +520,7 @@ CShadeTable* CShadeTableCache::FindByKey(i32 key) {
 }
 
 RVA(0x0014fb80, 0x68)
-void CShadeTableCache::FindRemove(CShadeTable* key) {
+void CShadeTableCache::Remove(CShadeTable* key) {
     i32 n = m_arr.GetSize();
     for (i32 i = 0; i < n; i++) {
         if (m_arr[i] == key) {

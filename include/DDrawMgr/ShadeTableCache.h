@@ -58,7 +58,7 @@ public:
     CShadeTableCache();
     ~CShadeTableCache();
     b32 Init();
-    void FreeNodes();
+    void FreeTables();
 
     CShadeTable*
     FlashTable(PALETTEENTRY* pal, i32 darkRampSteps, i32 brightRampSteps, i32 startPct, i32 endPct);
@@ -74,7 +74,7 @@ public:
     CShadeTable* SubTable(i32 color);
     CShadeTable* AlphaTable(PALETTEENTRY* pal);
     CShadeTable* FindByKey(i32 key);
-    void FindRemove(CShadeTable* t);
+    void Remove(CShadeTable* t);
 
     static i32 __cdecl CompareLuma(const void* a, const void* b);
 
