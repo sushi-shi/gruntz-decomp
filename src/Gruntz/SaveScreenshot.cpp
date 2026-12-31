@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawDeviceManager.h>
+#include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDSurface.h>
 #include <Enums.h>
 #include <Gruntz/GameRegistry.h>
@@ -44,7 +44,7 @@ i32 SaveScreenshot(
         name = nameBuf;
     }
 
-    CDDrawDeviceManager* manager = owner->World()->GetDeviceManager();
+    CDirectDrawMgr* manager = owner->World()->GetDeviceManager();
     if (manager == NULL) {
         return 0;
     }

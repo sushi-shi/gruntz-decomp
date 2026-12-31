@@ -3,13 +3,13 @@
 # Boundaries follow backwards steps in the COFF undefined-symbol queue
 # when reading the measured link_order.tsv arrivals. No archive names
 # survive. Check the generated .pulls.tsv before revising a boundary.
-directinputmgr2	inputdevice
+dinmgr2	dinmgr2error	gamedevice	inputdevice	inputdevicegroup	joystickdevice	keyboarddevice	mousedevice
 baselist	dsmstrm	dsnderr	dsndmgr	dsndmgsr
 midi	midimgr
 registryhelper	rezfile	rezhash	rezmgr
 debugtiming	gameapp	gamewnd
-ddpalette	ddsurface	directdrawmgr	fileimage	imagepolyclip
-ddrawptrcollections
+ddrawmgr	ddrawmgrerror	dirpal	dirsurf	fileimage	imagepolyclip
+ddsurfacekinds
 ddrawshadeblit
 databuffer	shadetablecache
 animationregistry	wwdgameobject
@@ -21,7 +21,7 @@ ddrawsurfacepair	imageset2	wwdgameobjectrender
 anirecord	gamelevelmove	imageset1	imageset3	wwdspatialmgr
 __cipp	__ip	blowfish	buteglobals	cryptmgr	deferr	ehctdt	ehhandle	ehling	ehset	ehsrch	minerr	movinglogic	ptadd	ptctdt	ptdiff	ptlook	ptrcctdt	typekeycoll	zbitsetctdt	zbitsetfixup	zdvecctdt	zdvecrealloc	zvecctdt
 butemgr	dib	dibmgr	dibpal
-font	netmgr	netmgrerror
+font	netmgr	netmgrerror	netmgrnodes
 ddpagemgr	fader	faderflat	faderlight	fadermesh	fadermgr	faderradial	fadershape	fadersine	feccrypt	scattersamples
 adler32	basehash	deflate	dprintf	infblock	infcodes	inffast	inflate	inftrees	infutil	menuitem	menupage	menutree	trees	uncompr	virtlist	wapcompress	zutil
 bitarray	bitarraystream	ptins	pttrav	wwdgrid

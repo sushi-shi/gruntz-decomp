@@ -4,7 +4,7 @@
 
 #include <Gruntz/GameAssetNamespaces.h>
 
-#include <DDrawMgr/DDrawDeviceManager.h>
+#include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <Gruntz/AnimationRegistry.h>
 #include <Gruntz/FaderMgr.h>
@@ -72,7 +72,7 @@ i32 CState::LoadGameAssetNamespaces(CGruntzMgr* gameManager, i32 levelIndex, i32
         return 0;
     }
     if (m_cursorSavedSurfaces[0] == NULL && m_cursorSavedSurfaces[1] == NULL) {
-        CDDrawDeviceManager* deviceManager = m_world->GetDeviceManager();
+        CDirectDrawMgr* deviceManager = m_world->GetDeviceManager();
         if (deviceManager == NULL) {
             return 0;
         }

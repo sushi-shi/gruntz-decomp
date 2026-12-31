@@ -112,7 +112,7 @@ void CFader::SetDefaultSurfaces(CDDSurface* primary, CDDSurface* secondary) {
 }
 
 RVA(0x0017e780, 0xa)
-void CFader::SetDeviceManager(CDDrawDeviceManager* manager) {
+void CFader::SetDeviceManager(CDirectDrawMgr* manager) {
     m_deviceManager = manager;
 }
 

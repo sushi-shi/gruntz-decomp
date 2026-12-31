@@ -3,23 +3,23 @@
 
 #include <Ints.h>
 
-class CInputDevBase;
+class CGameDevice;
 
 class CInputDeviceGroup {
 public:
     CInputDeviceGroup() : m_reserved00(0), m_count(0) {}
 
     void Clear();
-    i32 FillFrom(CInputDevBase** src, i32 n, i32 unused);
-    i32 Add(CInputDevBase* item);
+    i32 FillFrom(CGameDevice** src, i32 n, i32 unused);
+    i32 Add(CGameDevice* item);
 
     i32 GetCount() const {
         return m_count;
     }
-    CInputDevBase* GetAt(i32 index) const {
+    CGameDevice* GetAt(i32 index) const {
         return m_items[index];
     }
-    CInputDevBase** GetData() {
+    CGameDevice** GetData() {
         return m_items;
     }
 
@@ -27,7 +27,7 @@ public:
     // m_count and m_items without reading it.
     i32 m_reserved00;
     i32 m_count;
-    CInputDevBase* m_items[32];
+    CGameDevice* m_items[32];
 };
 
 #endif // DINMGR2_INPUTDEVICEGROUP_H

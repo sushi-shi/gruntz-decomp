@@ -578,6 +578,11 @@ source = "src/NetMgr/NetMgr.cpp"
 flags = "cpp"
 
 [[unit]]
+unit = "netmgrnodes"
+source = "src/NetMgr/NetMgrNodes.cpp"
+flags = "cpp"
+
+[[unit]]
 unit = "netmgrerror"
 source = "src/NetMgr/NetMgrReportError.cpp"
 flags = "cpp"
@@ -848,23 +853,28 @@ source = "src/Wwd/WwdObjMgr.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "ddrawptrcollections"
-source = "src/DDrawMgr/DDrawDeviceManager.cpp"
+unit = "ddsurfacekinds"
+source = "src/DDrawMgr/DDSurfaceKinds.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "directdrawmgr"
-source = "src/DDrawMgr/DirectDrawMgr.cpp"
+unit = "ddrawmgr"
+source = "src/DDrawMgr/DDRAWMGR.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "ddsurface"
-source = "src/DDrawMgr/DDSurface.cpp"
+unit = "ddrawmgrerror"
+source = "src/DDrawMgr/DDrawMgrReportError.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "ddpalette"
-source = "src/DDrawMgr/DirPal.cpp"
+unit = "dirsurf"
+source = "src/DDrawMgr/DIRSURF.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "dirpal"
+source = "src/DDrawMgr/DIRPAL.cpp"
 flags = "cpp"
 
 [[unit]]
@@ -873,8 +883,38 @@ source = "src/DDrawMgr/DDrawSurfacePair.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "directinputmgr2"
+unit = "dinmgr2"
 source = "src/DinMgr2/DinMgr2.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "dinmgr2error"
+source = "src/DinMgr2/DinMgr2ReportError.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "keyboarddevice"
+source = "src/DinMgr2/KeyboardDevice.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "gamedevice"
+source = "src/DinMgr2/GameDevice.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "mousedevice"
+source = "src/DinMgr2/MouseDevice.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "joystickdevice"
+source = "src/DinMgr2/JoystickDevice.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "inputdevicegroup"
+source = "src/DinMgr2/InputDeviceGroup.cpp"
 flags = "cpp"
 
 [[unit]]

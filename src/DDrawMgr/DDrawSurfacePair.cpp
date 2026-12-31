@@ -7,7 +7,7 @@
 #include <DDrawMgr/AniRecord.h>
 #include <DDrawMgr/ColorDepth.h>
 #include <DDrawMgr/DDrawChildGroup.h>
-#include <DDrawMgr/DDrawDeviceManager.h>
+#include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDrawPaletteRegistry.h>
 #include <DDrawMgr/DDrawPaletteResource.h>
 #include <DDrawMgr/DDrawPlacedWorker.h>
@@ -151,7 +151,7 @@ i32 CRenderBuffer::InitFromSurface(CDDSurface* src) {
 RVA(0x00163e20, 0x2d)
 void CRenderBuffer::Unload() {
     if (m_surface != NULL && m_ownsSurface != false) {
-        CDDrawDeviceManager* manager = GetWorld()->GetDeviceManager();
+        CDirectDrawMgr* manager = GetWorld()->GetDeviceManager();
         manager->RemoveSurface(m_surface);
         m_surface = NULL;
     }
@@ -395,7 +395,7 @@ i32 CDDrawFrontSurface::SetGeometry(i32 w, i32 h, ColorDepth bpp) {
     m_width = w;
     m_height = h;
     m_bpp = bpp;
-    CDDrawDeviceManager* deviceManager = surfaceManager->GetDeviceManager();
+    CDirectDrawMgr* deviceManager = surfaceManager->GetDeviceManager();
     i32 mode = DDSCL_FULLSCREEN | DDSCL_EXCLUSIVE;
     if (w <= 0x140) {
         mode |= DDSCL_ALLOWMODEX;
@@ -478,7 +478,7 @@ i32 CDDrawFrontSurface::SetGeom(i32 w, i32 h, ColorDepth bpp) {
     if (m_width == w && m_height == h && m_bpp == bpp) {
         return 1;
     }
-    CDDrawDeviceManager* manager = GetWorld()->GetDeviceManager();
+    CDirectDrawMgr* manager = GetWorld()->GetDeviceManager();
     if (manager == NULL) {
         return 0;
     }

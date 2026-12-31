@@ -4,7 +4,7 @@
 
 #include <Gruntz/Minimap.h>
 
-#include <DDrawMgr/DDrawDeviceManager.h>
+#include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDrawSurfacePair.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/PixelShift.h>

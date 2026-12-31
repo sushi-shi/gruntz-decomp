@@ -4,7 +4,7 @@
 #include <rva.h>
 
 #include <DDrawMgr/ColorDepth.h>
-#include <DDrawMgr/DDrawDeviceManager.h>
+#include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDSurface.h>
 
 struct IDirectDraw;
@@ -100,9 +100,9 @@ i32 __stdcall DdEnumModesCallback(DDSURFACEDESC* mode, i32 unused);
 #include <stdio.h>
 
 extern i32 (*g_restoreHandler)();
-class CDDrawDeviceManager;
+class CDirectDrawMgr;
 
-extern CDDrawDeviceManager* g_directDrawMgr;
+extern CDirectDrawMgr* g_directDrawMgr;
 
 void BuildColorChannelTables();
 i32 __stdcall CreateDirectDrawVia(

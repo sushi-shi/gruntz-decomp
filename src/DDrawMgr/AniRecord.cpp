@@ -5,7 +5,7 @@
 #include <DDrawMgr/AniRecord.h>
 
 #include <DDrawMgr/ColorDepth.h>
-#include <DDrawMgr/DDrawDeviceManager.h>
+#include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDrawPaletteResource.h>
 #include <DDrawMgr/DDrawSubMgrPages.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>

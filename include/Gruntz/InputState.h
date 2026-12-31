@@ -20,7 +20,7 @@ GZ_ENUM_FLAGS_END(InputDirectionBits, u8)
 GZ_ENUM_FLAGS_OPS(InputDirectionBits)
 
 class DirectInputMgr2;
-class CInputDevBase;
+class CGameDevice;
 #include <Gruntz/InputDeviceGroup.h>
 class CJoystickDevice;
 class CKeyboardDevice;
@@ -54,7 +54,7 @@ public:
     u8 GetDirectionBits();
     i32 SetDirectionBits(i32 flags);
 
-    CInputDevBase* m_primaryDevice;
+    CGameDevice* m_primaryDevice;
     CKeyboardDevice* m_keyboard;
     CJoystickDevice* m_joystick;
     CMouseDevice* m_mouse;

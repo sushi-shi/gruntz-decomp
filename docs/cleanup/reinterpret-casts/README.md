@@ -102,10 +102,10 @@ contract and provenance. Source line numbers can move.
 | [src/Gruntz/Utils.cpp:294](../../../src/Gruntz/Utils.cpp#L294) | `reinterpret_cast<MODULEWALK>(GetProcAddress(hKernel, "Module32Next"))` | [win32-procedures](win32-procedures.md) |
 | [src/Gruntz/SaveGame.cpp:144](../../../src/Gruntz/SaveGame.cpp#L144) | `reinterpret_cast<u8*>(GetSlot(i))` | [save-bytes](save-bytes.md) |
 | [src/Gruntz/SaveGame.cpp:158](../../../src/Gruntz/SaveGame.cpp#L158) | `reinterpret_cast<u8*>(GetSlot(i))` | [save-bytes](save-bytes.md) |
-| [src/NetMgr/NetMgr.cpp:253](../../../src/NetMgr/NetMgr.cpp#L253) | `reinterpret_cast<LPARAM>(provider)` | [net-records](net-records.md) |
-| [src/NetMgr/NetMgr.cpp:286](../../../src/NetMgr/NetMgr.cpp#L286) | `reinterpret_cast<CNetProviderNode*>(itemData)` | [net-records](net-records.md) |
-| [src/NetMgr/NetMgr.cpp:431](../../../src/NetMgr/NetMgr.cpp#L431) | `reinterpret_cast<CNetSessionListNode*>(itemData)` | [net-records](net-records.md) |
-| [src/NetMgr/NetMgr.cpp:494](../../../src/NetMgr/NetMgr.cpp#L494) | `reinterpret_cast<LPDPSESSIONDESC2>(descriptionBytes)` | [net-records](net-records.md) |
+| [src/NetMgr/NetMgr.cpp:256](../../../src/NetMgr/NetMgr.cpp#L256) | `reinterpret_cast<LPARAM>(provider)` | [net-records](net-records.md) |
+| [src/NetMgr/NetMgr.cpp:289](../../../src/NetMgr/NetMgr.cpp#L289) | `reinterpret_cast<CNetProviderNode*>(itemData)` | [net-records](net-records.md) |
+| [src/NetMgr/NetMgr.cpp:434](../../../src/NetMgr/NetMgr.cpp#L434) | `reinterpret_cast<CNetSessionListNode*>(itemData)` | [net-records](net-records.md) |
+| [src/NetMgr/NetMgr.cpp:497](../../../src/NetMgr/NetMgr.cpp#L497) | `reinterpret_cast<LPDPSESSIONDESC2>(descriptionBytes)` | [net-records](net-records.md) |
 | [src/Wwd/WwdGameObject.cpp:461](../../../src/Wwd/WwdGameObject.cpp#L461) | `reinterpret_cast<void*>(node)` | [typed-maps](typed-maps.md) |
 | [src/ZTools/ZDVecRealloc.cpp:47](../../../src/ZTools/ZDVecRealloc.cpp#L47) | `reinterpret_cast<i32>(p)` | [ztools-identities](ztools-identities.md) |
 | [src/ZTools/errclass/ehsrch.cpp:16](../../../src/ZTools/errclass/ehsrch.cpp#L16) | `reinterpret_cast<long>(dl[slot].object)` | [ztools-identities](ztools-identities.md) |

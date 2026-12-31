@@ -10,7 +10,7 @@
 #include <Crypto/FecCrypt.h>
 #include <DDrawMgr/ColorDepth.h>
 #include <DDrawMgr/DDrawChildGroup.h>
-#include <DDrawMgr/DDrawDeviceManager.h>
+#include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDrawShadeBlit.h>
 #include <DDrawMgr/DDrawSubMgrPages.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
@@ -1383,11 +1383,13 @@ void CGruntzMgr::RegisterLevelAssetKeys() {
     w->SoundRegistry()->SumAudioBytes("LEVEL");
 }
 
+// Retail reports this body from ddrawmgr.h line 309: it is an inline of that
+// header. Defined there, cl expands both calls above and emits no copy.
 RVA(0x0008dd80, 0x31)
-i32 CDDrawDeviceManager::GetCapsChecked() {
+i32 CDirectDrawMgr::GetCapsChecked() {
     i32 hr = m_device->GetCaps(&m_driverCaps, &m_helCaps);
     if (hr != 0) {
-        CDDrawDeviceManager::ReportError("c:\\proj\\incs\\ddrawmgr.h", 0x135, hr);
+        CDirectDrawMgr::ReportError(DDRAWMGR_H_FILE, 309, hr);
     }
     return hr;
 }
@@ -1797,7 +1799,7 @@ i32 CGruntzMgr::InitializeLobbyConnectionSettings() {
 
     i32 hr = DirectPlayLobbyCreate(NULL, &m_lobby, NULL, NULL, 0);
     if (hr) {
-        CNetMgr::ReportError("C:\\Proj\\Gruntz\\GruntzMgr.cpp", 0x120d, hr, m_gameWnd->GetHwnd());
+        CNetMgr::ReportError("C:\\Proj\\Gruntz\\GruntzMgr.cpp", 4621, hr, m_gameWnd->GetHwnd());
         return 0;
     }
     if (!m_lobby) {
@@ -1815,7 +1817,7 @@ i32 CGruntzMgr::InitializeLobbyConnectionSettings() {
     DWORD dwSize = 0;
     hr = m_lobby->GetConnectionSettings(0, NULL, &dwSize);
     if (hr != 0 && hr != static_cast<i32>(DPERR_BUFFERTOOSMALL)) {
-        CNetMgr::ReportError("C:\\Proj\\Gruntz\\GruntzMgr.cpp", 0x1221, hr, m_gameWnd->GetHwnd());
+        CNetMgr::ReportError("C:\\Proj\\Gruntz\\GruntzMgr.cpp", 4641, hr, m_gameWnd->GetHwnd());
         m_lobby->Release();
         m_lobby = NULL;
         return 0;
@@ -1832,7 +1834,7 @@ i32 CGruntzMgr::InitializeLobbyConnectionSettings() {
 
     hr = m_lobby->GetConnectionSettings(0, m_connSettings, &dwSize);
     if (hr) {
-        CNetMgr::ReportError("C:\\Proj\\Gruntz\\GruntzMgr.cpp", 0x1232, hr, m_gameWnd->GetHwnd());
+        CNetMgr::ReportError("C:\\Proj\\Gruntz\\GruntzMgr.cpp", 4658, hr, m_gameWnd->GetHwnd());
         m_lobby->Release();
         m_lobby = NULL;
         return 0;
@@ -1851,7 +1853,7 @@ i32 CGruntzMgr::ShowMessageBox(const char* text, u32 type) {
             m_world->GetDisplayBuffers()->GetBackBuffer()
         );
 
-        CDDrawDeviceManager* deviceManager = m_world->GetDeviceManager();
+        CDirectDrawMgr* deviceManager = m_world->GetDeviceManager();
         deviceManager->FlipToGDISurface();
     }
     i32 wasShown = ShowCursor(true);
@@ -1879,7 +1881,7 @@ void CGruntzMgr::ShowModalMessage(const char* msg) {
             m_world->GetDisplayBuffers()->GetBackBuffer()
         );
 
-        CDDrawDeviceManager* deviceManager = m_world->GetDeviceManager();
+        CDirectDrawMgr* deviceManager = m_world->GetDeviceManager();
         deviceManager->FlipToGDISurface();
     }
 
@@ -2406,7 +2408,7 @@ i32 CGruntzMgr::RunModalDialog(const char* tmpl, DLGPROC dlgProc, b32 notify) {
             notify = false;
         }
 
-        CDDrawDeviceManager* deviceManager = World()->GetDeviceManager();
+        CDirectDrawMgr* deviceManager = World()->GetDeviceManager();
         deviceManager->FlipToGDISurface();
     }
 
@@ -2454,7 +2456,7 @@ i32 CGruntzMgr::RunMfcDialog(CDialog* dlg, b32 notify) {
             notify = false;
         }
 
-        CDDrawDeviceManager* deviceManager = World()->GetDeviceManager();
+        CDirectDrawMgr* deviceManager = World()->GetDeviceManager();
         deviceManager->FlipToGDISurface();
     }
 

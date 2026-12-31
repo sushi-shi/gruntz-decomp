@@ -112,7 +112,7 @@ i32 CInputState::SelectDevices(DirectInputMgr2* manager, InputDeviceSel selectio
 
 RVA(0x000385e0, 0x9f)
 i32 CInputState::Update() {
-    CInputDevBase* dev = m_primaryDevice;
+    CGameDevice* dev = m_primaryDevice;
     CInputDeviceGroup* group = m_deviceGroup;
     if (dev) {
         m_heldButtons = dev->GetHeldButtons();
@@ -142,13 +142,13 @@ i32 CInputState::Update() {
 
 RVA(0x000386b0, 0x5d)
 i32 CInputState::ResetInputState() {
-    CInputDevBase* d = m_primaryDevice;
+    CGameDevice* d = m_primaryDevice;
     if (d) {
         d->ResetState();
     } else {
         CInputDeviceGroup* group = m_deviceGroup;
         if (group && group->GetCount() > 0) {
-            CInputDevBase** p = group->GetData();
+            CGameDevice** p = group->GetData();
             i32 i = 0;
             do {
                 (*p)->ResetState();

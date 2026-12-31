@@ -22,11 +22,7 @@ CFaderMgr::~CFaderMgr() {
 }
 
 RVA(0x0017d980, 0x1f)
-i32 CFaderMgr::SetDefaults(
-    CDDSurface* primary,
-    CDDSurface* secondary,
-    CDDrawDeviceManager* manager
-) {
+i32 CFaderMgr::SetDefaults(CDDSurface* primary, CDDSurface* secondary, CDirectDrawMgr* manager) {
     m_primarySurface = primary;
     m_secondarySurface = secondary;
     m_deviceManager = manager;

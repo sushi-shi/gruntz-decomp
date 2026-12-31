@@ -11,7 +11,7 @@
 #include <ddraw.h>
 
 struct CDDPalette;
-class CDDrawDeviceManager;
+class CDirectDrawMgr;
 class CFileImagePal;
 struct PcxHeader;
 struct BmpFileImage;
@@ -74,15 +74,15 @@ public:
     virtual ~CDDSurface();
     virtual i32 Refresh(IDirectDrawSurface* surface);
 
-    virtual i32 CreateFromDesc(CDDrawDeviceManager* manager, const DDSURFACEDESC* desc);
+    virtual i32 CreateFromDesc(CDirectDrawMgr* manager, const DDSURFACEDESC* desc);
     virtual i32
-    BlitSurf(CDDrawDeviceManager* manager, i32 width, i32 height, ColorDepth bitDepth, i32 caps);
+    BlitSurf(CDirectDrawMgr* manager, i32 width, i32 height, ColorDepth bitDepth, i32 caps);
     virtual void FreeSurfaces();
     virtual i32 IsValid();
 
     virtual DDSurfacePoolKind GetPoolKind();
     virtual i32 RestoreLost();
-    virtual i32 BlitIntoDesc(CDDrawDeviceManager* manager);
+    virtual i32 BlitIntoDesc(CDirectDrawMgr* manager);
 
     IDirectDrawSurface* GetDirectDrawSurface() const {
         return m_ddSurface;
@@ -138,43 +138,34 @@ public:
     i32 SaveTga(const char* path, CFileImagePal* pal, i32 mode);
 
     i32 Resolve(
-        class CDDrawDeviceManager* manager,
+        class CDirectDrawMgr* manager,
         void* data,
         FileImageFormat format,
         u32 dataSize,
         u32 colorKey
     );
 
-    i32 DecodeBmp(class CDDrawDeviceManager* manager, BmpFileImage* image, u32 dataSize);
-    i32 DecodePcx(class CDDrawDeviceManager* manager, struct PcxHeader* image, u32 dataSize);
-    i32 DecodePid(class CDDrawDeviceManager* manager, PidHeader* image, u32 dataSize, u32 colorKey);
+    i32 DecodeBmp(class CDirectDrawMgr* manager, BmpFileImage* image, u32 dataSize);
+    i32 DecodePcx(class CDirectDrawMgr* manager, struct PcxHeader* image, u32 dataSize);
+    i32 DecodePid(class CDirectDrawMgr* manager, PidHeader* image, u32 dataSize, u32 colorKey);
     i32 DecodePcxData(
-        class CDDrawDeviceManager* manager,
+        class CDirectDrawMgr* manager,
         PidHeader* image,
         i32 dataSize,
         i32 surfaceCaps,
         u32 colorKey
     );
 
-    i32 LoadBmp(class CDDrawDeviceManager* manager, char* path);
-    i32 LoadPcx(class CDDrawDeviceManager* manager, char* path);
-    i32 LoadPid(class CDDrawDeviceManager* manager, char* path, u32 colorKey);
+    i32 LoadBmp(class CDirectDrawMgr* manager, char* path);
+    i32 LoadPcx(class CDirectDrawMgr* manager, char* path);
+    i32 LoadPid(class CDirectDrawMgr* manager, char* path, u32 colorKey);
 
-    i32 MakeImageKey(class CDDrawDeviceManager* manager, char* sFile, u32 colorKey);
-    i32 DecodePcxEx(class CDDrawDeviceManager* manager, char* path, i32 surfaceCaps, u32 colorKey);
+    i32 MakeImageKey(class CDirectDrawMgr* manager, char* sFile, u32 colorKey);
+    i32 DecodePcxEx(class CDirectDrawMgr* manager, char* path, i32 surfaceCaps, u32 colorKey);
 
-    i32 CreateFromBmpData(
-        CDDrawDeviceManager* manager,
-        BmpFileImage* image,
-        i32 dataSize,
-        i32 surfaceCaps
-    );
-    i32 CreateFromPcxData(
-        CDDrawDeviceManager* manager,
-        PcxHeader* image,
-        i32 dataSize,
-        i32 surfaceCaps
-    );
+    i32
+    CreateFromBmpData(CDirectDrawMgr* manager, BmpFileImage* image, i32 dataSize, i32 surfaceCaps);
+    i32 CreateFromPcxData(CDirectDrawMgr* manager, PcxHeader* image, i32 dataSize, i32 surfaceCaps);
 
     void FlipVertical();
 
@@ -210,9 +201,9 @@ public:
     i32 StretchBlit(CDDSurface* src, RECT* srcRect, RECT* dstRect, i32 mode, i32 colorkey);
 
     void DecodeThunk(i32 x0, i32 y0, i32 x1, i32 y1, i32 halfWidth, i16 color, RECT clip);
-    i32 CreateFromBmpFile(CDDrawDeviceManager* manager, const char* path, i32 surfaceCaps);
-    i32 CreateFromPcxFile(CDDrawDeviceManager* manager, const char* path, i32 surfaceCaps);
-    i32 Load(CDDrawDeviceManager* manager, char* resourceName, i32 surfaceCaps);
+    i32 CreateFromBmpFile(CDirectDrawMgr* manager, const char* path, i32 surfaceCaps);
+    i32 CreateFromPcxFile(CDirectDrawMgr* manager, const char* path, i32 surfaceCaps);
+    i32 Load(CDirectDrawMgr* manager, char* resourceName, i32 surfaceCaps);
 
     i32 Blit(u8* src, ColorDepth bitcount, PALETTEENTRY* palette, RasterRowOrder rowOrder);
     i32 BlitDirect(u8* src, RasterRowOrder rowOrder);

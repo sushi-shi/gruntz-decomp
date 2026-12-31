@@ -41,7 +41,7 @@ class CLogicRecordRegistry;
 class CDDrawPaletteRegistry;
 class SoundCueRegistry;
 class AnimationRegistry;
-class CDDrawDeviceManager;
+class CDirectDrawMgr;
 class SoundStream;
 
 class CGameWorld;
@@ -95,7 +95,7 @@ public:
         return m_childGroup;
     }
 
-    CDDrawDeviceManager* GetDeviceManager() {
+    CDirectDrawMgr* GetDeviceManager() {
         return m_deviceManager;
     }
 
@@ -172,7 +172,7 @@ public:
 
     CLogicRecordRegistry* m_logicRegistry;
     CDDrawPaletteRegistry* m_paletteRegistry;
-    CDDrawDeviceManager* m_deviceManager;
+    CDirectDrawMgr* m_deviceManager;
     SoundStream* m_soundStream;
 
     class CGameLevel* m_level;

@@ -3721,7 +3721,7 @@ i32 CPlay::SaveUnderAndDrawCursor(CRenderBuffer* pair) {
 
     i32 result = savedPixels->BltFast(0, 0, target, screenRect, DDBLTFAST_WAIT);
     if (result != 0) {
-        CDDrawDeviceManager::ReportError(NULL, 0, result);
+        CDirectDrawMgr::ReportError(NULL, 0, result);
     }
 
     if (m_drewThisFrame != false) {
@@ -3885,7 +3885,7 @@ i32 CPlay::RestoreCursorSaveUnder() {
         backSurface
             ->BltFast(screenRect->left, screenRect->top, savedPixels, savedRect, DDBLTFAST_WAIT);
     if (result != 0) {
-        CDDrawDeviceManager::ReportError(NULL, 0, result);
+        CDirectDrawMgr::ReportError(NULL, 0, result);
     }
     return 1;
 }

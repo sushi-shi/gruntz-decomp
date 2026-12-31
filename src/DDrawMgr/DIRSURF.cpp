@@ -2,12 +2,11 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDSurface.h>
-
 #include <ComOutRef.h>
 #include <DDrawMgr/ClutTable.h>
 #include <DDrawMgr/ColorDepth.h>
-#include <DDrawMgr/DDrawDeviceManager.h>
+#include <DDrawMgr/ddrawmgr.h>
+#include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <DDrawMgr/PaletteColorInline.h>
 #include <DDrawMgr/PaletteSize.h>
@@ -30,6 +29,7 @@
 #include <stdio.h>
 #include <string.h>
 
+// Retail value of __FILE__ here; the line arguments are its __LINE__ values.
 #define DIRSURF_FILE "C:\\Proj\\DDrawMgr\\DIRSURF.CPP"
 
 RVA_DYNINIT(0x0013e060, 0xa, g_imageCache)
@@ -58,7 +58,7 @@ DATA(0x00283eb4)
 i32 g_bDown;
 
 RVA(0x0013e0a0, 0x27)
-i32 CDDSurface::CreateFromDesc(CDDrawDeviceManager* manager, const DDSURFACEDESC* desc) {
+i32 CDDSurface::CreateFromDesc(CDirectDrawMgr* manager, const DDSURFACEDESC* desc) {
     if (desc != NULL) {
         memcpy(&m_apiDesc, desc, sizeof(m_apiDesc));
     }
@@ -67,7 +67,7 @@ i32 CDDSurface::CreateFromDesc(CDDrawDeviceManager* manager, const DDSURFACEDESC
 
 RVA(0x0013e0d0, 0x66)
 i32 CDDSurface::BlitSurf(
-    CDDrawDeviceManager* manager,
+    CDirectDrawMgr* manager,
     i32 width,
     i32 height,
     ColorDepth bitDepth,
@@ -95,7 +95,7 @@ i32 CDDSurface::Refresh(IDirectDrawSurface* surface) {
     m_apiDesc.dwSize = sizeof(DDSURFACEDESC);
     i32 hr = m_ddSurface->GetSurfaceDesc(&m_apiDesc);
     if (hr != 0) {
-        CDDrawDeviceManager::ReportError(DIRSURF_FILE, 0x7e, hr);
+        CDirectDrawMgr::ReportError(DIRSURF_FILE, 126, hr);
     }
 
     ColorDepth bits = static_cast<ColorDepth>(m_apiDesc.ddpfPixelFormat.dwRGBBitCount);
@@ -149,14 +149,14 @@ i32 CDDSurface::Refresh(IDirectDrawSurface* surface) {
 }
 
 RVA(0x0013e2e0, 0x1f0)
-i32 CDDSurface::BlitIntoDesc(CDDrawDeviceManager* manager) {
+i32 CDDSurface::BlitIntoDesc(CDirectDrawMgr* manager) {
     if (manager->GetDirectDraw() == NULL) {
         return 0;
     }
 
     i32 hr = manager->GetDirectDraw()->CreateSurface(&m_apiDesc, &m_ddSurfaceBack, NULL);
     if (hr != 0) {
-        CDDrawDeviceManager::ReportError(DIRSURF_FILE, 0xd5, hr);
+        CDirectDrawMgr::ReportError(DIRSURF_FILE, 213, hr);
         return 0;
     }
 
@@ -164,7 +164,7 @@ i32 CDDSurface::BlitIntoDesc(CDDrawDeviceManager* manager) {
     surfOut.m_asTyped = &m_ddSurface;
     hr = m_ddSurfaceBack->QueryInterface(IID_IDirectDrawSurface3, surfOut.m_asVoid);
     if (hr != 0) {
-        CDDrawDeviceManager::ReportError(NULL, 0, hr);
+        CDirectDrawMgr::ReportError(NULL, 0, hr);
         return 0;
     }
 
@@ -172,7 +172,7 @@ i32 CDDSurface::BlitIntoDesc(CDDrawDeviceManager* manager) {
     m_apiDesc.dwSize = sizeof(DDSURFACEDESC);
     hr = m_ddSurface->GetSurfaceDesc(&m_apiDesc);
     if (hr != 0) {
-        CDDrawDeviceManager::ReportError(DIRSURF_FILE, 0xeb, hr);
+        CDirectDrawMgr::ReportError(DIRSURF_FILE, 235, hr);
     }
 
     ColorDepth bits = static_cast<ColorDepth>(m_apiDesc.ddpfPixelFormat.dwRGBBitCount);
@@ -248,7 +248,7 @@ void CDDSurface::FreeSurfaces() {
 
 RVA(0x0013e550, 0x71)
 i32 CDDSurface::Resolve(
-    CDDrawDeviceManager* manager,
+    CDirectDrawMgr* manager,
     void* data,
     FileImageFormat format,
     u32 dataSize,
@@ -280,7 +280,7 @@ i32 CDDSurface::Resolve(
 }
 
 RVA(0x0013e5d0, 0xb1)
-i32 CDDSurface::MakeImageKey(CDDrawDeviceManager* manager, char* sFile, u32 colorKey) {
+i32 CDDSurface::MakeImageKey(CDirectDrawMgr* manager, char* sFile, u32 colorKey) {
     char* pExt = strrchr(sFile, '.');
     if (pExt && stricmp(pExt, ".BMP") == 0) {
         if (!LoadBmp(manager, sFile)) {
@@ -304,7 +304,7 @@ i32 CDDSurface::SetPalette(CDDPalette* palette, i32 unused) {
     if (hr == 0) {
         return 1;
     }
-    CDDrawDeviceManager::ReportError(DIRSURF_FILE, 0x1d2, hr);
+    CDirectDrawMgr::ReportError(DIRSURF_FILE, 466, hr);
     return 0;
 }
 
@@ -322,10 +322,10 @@ void* CDDSurface::Lock(RECT* rect) {
         if (hr == 0) {
             return m_apiDesc.lpSurface;
         }
-        CDDrawDeviceManager::ReportError(DIRSURF_FILE, 0x203, hr);
+        CDirectDrawMgr::ReportError(DIRSURF_FILE, 515, hr);
         return NULL;
     }
-    CDDrawDeviceManager::ReportError(DIRSURF_FILE, 0x209, hr);
+    CDirectDrawMgr::ReportError(DIRSURF_FILE, 521, hr);
     return NULL;
 }
 
@@ -337,7 +337,7 @@ i32 CDDSurface::Fill(u32 color) {
     fx.dwFillColor = color;
     i32 hr = this->BltEx(NULL, NULL, NULL, DDBLT_WAIT | DDBLT_COLORFILL, &fx);
     if (hr != 0) {
-        CDDrawDeviceManager::ReportError("C:\\Proj\\DDrawMgr\\DIRSURF.CPP", 0x22c, hr);
+        CDirectDrawMgr::ReportError(DIRSURF_FILE, 556, hr);
     }
     return hr == 0;
 }
@@ -353,7 +353,7 @@ i32 CDDSurface::Restore(RECT* dstRect, i32 fillColor) {
     fx.dwFillColor = fillColor;
     i32 hr = BltEx(dstRect, NULL, NULL, DDBLT_WAIT | DDBLT_COLORFILL, &fx);
     if (hr) {
-        CDDrawDeviceManager::ReportError(DIRSURF_FILE, 0x26d, hr);
+        CDirectDrawMgr::ReportError(DIRSURF_FILE, 621, hr);
     }
     return hr == 0;
 }
@@ -376,10 +376,10 @@ i32 CDDSurface::Flip(CDDSurface* target) {
         if (hr == 0) {
             return 0;
         }
-        CDDrawDeviceManager::ReportError(DIRSURF_FILE, 0x2ae, hr);
+        CDirectDrawMgr::ReportError(DIRSURF_FILE, 686, hr);
         return hr;
     }
-    CDDrawDeviceManager::ReportError(DIRSURF_FILE, 0x2b4, hr);
+    CDirectDrawMgr::ReportError(DIRSURF_FILE, 692, hr);
     return hr;
 }
 
@@ -401,7 +401,7 @@ void CDDSurface::ReloadImageCache() {
     g_imageCache.RemoveAll();
     i32 hr = m_ddSurface->EnumAttachedSurfaces(NULL, &EnumSurfacesCallback);
     if (hr != 0) {
-        CDDrawDeviceManager::ReportError(DIRSURF_FILE, 0x2dd, hr);
+        CDirectDrawMgr::ReportError(DIRSURF_FILE, 733, hr);
     }
     u32 j = 0;
     if (static_cast<u32>(g_imageCache.GetSize()) > 0) {
@@ -444,7 +444,7 @@ RVA(0x0013eaa0, 0x39)
 i32 CDDSurface::SetColorKey(u32 flags, DDCOLORKEY* key) {
     i32 hr = m_ddSurface->SetColorKey(flags, key);
     if (hr != 0) {
-        CDDrawDeviceManager::ReportError(DIRSURF_FILE, 0x353, hr);
+        CDirectDrawMgr::ReportError(DIRSURF_FILE, 851, hr);
         return hr;
     }
     return 0;
@@ -628,7 +628,7 @@ i32 CDDSurface::Blt(CDDSurface* src) {
         }
     }
     if (hr != 0) {
-        CDDrawDeviceManager::ReportError(DIRSURF_FILE, 0x48c, hr);
+        CDirectDrawMgr::ReportError(DIRSURF_FILE, 1164, hr);
     }
     return hr;
 }
@@ -649,7 +649,7 @@ i32 CDDSurface::BltEx(RECT* dstRect, CDDSurface* src, RECT* srcRect, u32 flags, 
         }
     }
     if (hr != 0) {
-        CDDrawDeviceManager::ReportError(DIRSURF_FILE, 0x4b0, hr);
+        CDirectDrawMgr::ReportError(DIRSURF_FILE, 1200, hr);
     }
     return hr;
 }
@@ -665,7 +665,7 @@ i32 CDDSurface::BltFast(u32 x, u32 y, CDDSurface* src, RECT* srcRect, u32 trans)
         }
     }
     if (hr != 0) {
-        CDDrawDeviceManager::ReportError(DIRSURF_FILE, 0x4da, hr);
+        CDirectDrawMgr::ReportError(DIRSURF_FILE, 1242, hr);
     }
     return hr;
 }
@@ -1070,7 +1070,7 @@ i32 CDDSurface::GetColorKey() {
         if (hr == 0) {
             return key.dwColorSpaceLowValue;
         }
-        CDDrawDeviceManager::ReportError(DIRSURF_FILE, 0x695, hr);
+        CDirectDrawMgr::ReportError(DIRSURF_FILE, 1685, hr);
     }
     return -1;
 }

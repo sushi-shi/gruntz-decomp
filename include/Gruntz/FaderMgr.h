@@ -18,7 +18,7 @@ public:
     i32 SetDefaults(
         class CDDSurface* primary,
         class CDDSurface* secondary,
-        class CDDrawDeviceManager* manager
+        class CDirectDrawMgr* manager
     );
     void FreeAll();
     CFader* Add(FaderKind nFaderType, class CFaderConfig* pInit);
@@ -35,7 +35,7 @@ public:
     b32 m_traceEnabled;
     CFaderArray m_arr;
 
-    class CDDrawDeviceManager* m_deviceManager;
+    class CDirectDrawMgr* m_deviceManager;
 };
 
 #endif // GRUNTZ_GRUNTZ_CFADERMGR_H

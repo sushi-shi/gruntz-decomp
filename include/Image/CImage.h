@@ -11,7 +11,7 @@
 
 class CRezItm;
 
-class CDDrawDeviceManager;
+class CDirectDrawMgr;
 
 class CString;
 class CRenderState;

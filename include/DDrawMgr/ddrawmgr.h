@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_DDRAWMGR_DDRAWDEVICEMANAGER_H
-#define GRUNTZ_DDRAWMGR_DDRAWDEVICEMANAGER_H
+#ifndef GRUNTZ_DDRAWMGR_DDRAWMGR_H
+#define GRUNTZ_DDRAWMGR_DDRAWMGR_H
 
 #include <rva.h>
 
@@ -17,7 +17,7 @@ struct IDirectDraw2;
 class CDDrawOverlaySurface : public CDDSurface {
 public:
     virtual DDSurfacePoolKind GetPoolKind() OVERRIDE;
-    virtual i32 CreateOverlay(CDDrawDeviceManager* manager, i32 width, i32 height, i32 caps);
+    virtual i32 CreateOverlay(CDirectDrawMgr* manager, i32 width, i32 height, i32 caps);
 
     virtual i32
     UpdateOverlay(RECT* srcRect, CDDSurface* dest, RECT* destRect, u32 flags, DDOVERLAYFX* fx);
@@ -25,20 +25,20 @@ public:
 
 class CDDrawPrimarySurface : public CDDSurface {
 public:
-    virtual i32 CreateFromDesc(CDDrawDeviceManager*, const DDSURFACEDESC*) OVERRIDE;
+    virtual i32 CreateFromDesc(CDirectDrawMgr*, const DDSURFACEDESC*) OVERRIDE;
     virtual DDSurfacePoolKind GetPoolKind() OVERRIDE;
     virtual i32
-    CreatePrimary(CDDrawDeviceManager* manager, i32 caps, i32 descFlags, i32 backBufferCount);
+    CreatePrimary(CDirectDrawMgr* manager, i32 caps, i32 descFlags, i32 backBufferCount);
     virtual i32 InstallColorFormat();
 };
 
 class CDDrawZBufferSurface : public CDDSurface {
 public:
-    virtual i32 CreateFromDesc(CDDrawDeviceManager*, const DDSURFACEDESC*) OVERRIDE;
+    virtual i32 CreateFromDesc(CDirectDrawMgr*, const DDSURFACEDESC*) OVERRIDE;
     virtual DDSurfacePoolKind GetPoolKind() OVERRIDE;
 
     virtual i32 CreateZBuffer(
-        CDDrawDeviceManager* manager,
+        CDirectDrawMgr* manager,
         i32 width,
         i32 height,
         i32 caps,
@@ -50,11 +50,29 @@ public:
 
 struct DisplayResolution;
 
-class CDDrawDeviceManager {
+// Retail value of __FILE__ in this header. The library compiled the copy beside
+// its sources; every other project included the one in incs.
+#ifdef DDRAWMGR_LIBRARY
+#define DDRAWMGR_H_FILE "C:\\Proj\\DDrawMgr\\ddrawmgr.h"
+#else
+#define DDRAWMGR_H_FILE "c:\\proj\\incs\\ddrawmgr.h"
+#endif
+
+class CDirectDrawMgr {
 public:
+    HRESULT SetCooperativeLevel(HWND hwnd, u32 flags) {
+        HRESULT hr = m_device->SetCooperativeLevel(hwnd, flags);
+        if (hr != DD_OK) {
+            ReportError(DDRAWMGR_H_FILE, 288, hr);
+        }
+        return hr;
+    }
+
     HRESULT FlipToGDISurface() {
         return m_device->FlipToGDISurface();
     }
+
+    i32 GetCapsChecked();
 
     IDirectDraw2* GetDirectDraw() const {
         return m_device;
@@ -108,8 +126,8 @@ public:
 
     i32 GetAvailableVidMem(u32 caps, DWORD* total, DWORD* free);
 
-    CDDrawDeviceManager();
-    ~CDDrawDeviceManager();
+    CDirectDrawMgr();
+    ~CDirectDrawMgr();
 
     void Clear(i32 restoreDisplayMode);
     void ClearSurfaces();
@@ -173,8 +191,6 @@ public:
 
     i32 ConfigureSurface(i32 width, i32 height, ColorDepth bpp, i32 refreshRate, i32 flags);
 
-    i32 GetCapsChecked();
-
     IDirectDraw2* m_device;
 
     IDirectDraw* m_directDraw1;
@@ -210,4 +226,4 @@ public:
 
 void BuildColorChannelTables();
 
-#endif // GRUNTZ_DDRAWMGR_DDRAWDEVICEMANAGER_H
+#endif // GRUNTZ_DDRAWMGR_DDRAWMGR_H

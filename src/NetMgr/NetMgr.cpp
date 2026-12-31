@@ -20,6 +20,9 @@
 #include <string.h>
 #include <windowsx.h>
 
+// Retail value of __FILE__ here; the line arguments are its __LINE__ values.
+#define NETMGR_FILE "C:\\Proj\\NetMgr\\NetMgr.cpp"
+
 DATA(0x002bf840)
 b32 g_validateProviders = false;
 
@@ -58,7 +61,7 @@ i32 CNetMgr::InitializeFromProvider(CNetProviderNode* provider, GUID appGuid) {
     }
     i32 hr = DirectPlayCreate(guid, &m_directPlayBase, NULL);
     if (hr != 0 || m_directPlayBase == NULL) {
-        ReportError("C:\\Proj\\NetMgr\\NetMgr.cpp", 0x41, hr, NULL);
+        ReportError(NETMGR_FILE, 65, hr, NULL);
         return 0;
     }
 
@@ -67,7 +70,7 @@ i32 CNetMgr::InitializeFromProvider(CNetProviderNode* provider, GUID appGuid) {
 
     hr = m_directPlayBase->QueryInterface(IID_IDirectPlay4A, PtrOut(&m_directPlay));
     if (hr != 0) {
-        ReportError("C:\\Proj\\NetMgr\\NetMgr.cpp", 0x50, hr, NULL);
+        ReportError(NETMGR_FILE, 80, hr, NULL);
         Destroy();
         return 0;
     }
@@ -109,13 +112,13 @@ i32 CNetMgr::Initialize(void* lobbyIface, GUID appGuid) {
     IDirectPlay2* opened = NULL;
     i32 hr = lobby->Connect(0, &opened, NULL);
     if (hr != 0) {
-        ReportError("C:\\Proj\\NetMgr\\NetMgr.cpp", 0x78, hr, NULL);
+        ReportError(NETMGR_FILE, 120, hr, NULL);
         Destroy();
         return 0;
     }
     hr = opened->QueryInterface(IID_IDirectPlay4A, PtrOut(&m_directPlay));
     if (hr != 0) {
-        ReportError("C:\\Proj\\NetMgr\\NetMgr.cpp", 0x81, hr, NULL);
+        ReportError(NETMGR_FILE, 129, hr, NULL);
         Destroy();
         return 0;
     }
@@ -160,7 +163,7 @@ i32 CNetMgr::EnumServiceProviders(b32 validateProviders) {
     g_validateProviders = validateProviders;
     i32 hr = DirectPlayEnumerate(&NetEnumProviderCallback, this);
     if (hr != 0) {
-        ReportError("C:\\Proj\\NetMgr\\NetMgr.cpp", 0xda, hr, NULL);
+        ReportError(NETMGR_FILE, 218, hr, NULL);
         return hr;
     }
     return 0;
@@ -183,7 +186,7 @@ static BOOL __stdcall NetEnumProviderCallback(
         IDirectPlay* dp = NULL;
         i32 hr = DirectPlayCreate(providerGuid, &dp, NULL);
         if (hr != 0) {
-            CNetMgr::ReportError("C:\\Proj\\NetMgr\\NetMgr.cpp", 0xfe, hr, NULL);
+            CNetMgr::ReportError(NETMGR_FILE, 254, hr, NULL);
             return true;
         }
         if (dp == NULL) {
@@ -307,7 +310,7 @@ i32 CNetMgr::EnumerateSessions(DWORD timeoutMs, DWORD flags) {
     IDirectPlay4A* directPlay = m_directPlay;
     i32 hr = directPlay->EnumSessions(&desc, timeoutMs, &NetEnumSessionCallback, this, flags);
     if (hr) {
-        ReportError("C:\\Proj\\NetMgr\\NetMgr.cpp", 0x1c9, hr, NULL);
+        ReportError(NETMGR_FILE, 457, hr, NULL);
         return hr;
     }
     return 0;
@@ -467,7 +470,7 @@ CNetMgr::CreateSession(
     IDirectPlay4A* directPlay = m_directPlay;
     i32 hr = directPlay->Open(&buf, DPOPEN_CREATE);
     if (hr != 0) {
-        ReportError("C:\\Proj\\NetMgr\\NetMgr.cpp", 0x29e, hr, NULL);
+        ReportError(NETMGR_FILE, 670, hr, NULL);
         return NULL;
     }
 
@@ -485,7 +488,7 @@ CNetMgr::CreateSession(
     hr = directPlay->GetSessionDesc(descriptionBytes, &descriptionSize);
     if (hr != 0) {
         delete[] descriptionBytes;
-        ReportError("C:\\Proj\\NetMgr\\NetMgr.cpp", 0x2b1, hr, NULL);
+        ReportError(NETMGR_FILE, 689, hr, NULL);
         return NULL;
     }
     // byte-forced: the session description is variable length - the record and
@@ -511,7 +514,7 @@ CNetMgr::JoinSessionAndCreatePlayer(
     IDirectPlay4A* directPlay = m_directPlay;
     i32 hr = directPlay->Open(&session->m_sessionDesc, DPOPEN_JOIN);
     if (hr != 0) {
-        ReportError("C:\\Proj\\NetMgr\\NetMgr.cpp", 0x2dc, hr, NULL);
+        ReportError(NETMGR_FILE, 732, hr, NULL);
         return NULL;
     }
     return CreatePlayer(shortName, longName, eventHandle);
@@ -526,7 +529,7 @@ i32 CNetMgr::EnumerateAllPlayers() {
     IDirectPlay4A* directPlay = m_directPlay;
     i32 hr = directPlay->EnumPlayers(NULL, &NetEnumPlayerCallback, this, DPENUMPLAYERS_ALL);
     if (hr != 0) {
-        ReportError("C:\\Proj\\NetMgr\\NetMgr.cpp", 0x30a, hr, NULL);
+        ReportError(NETMGR_FILE, 778, hr, NULL);
         return hr;
     }
     return 0;
@@ -548,7 +551,7 @@ i32 CNetMgr::EnumerateSessionPlayers(CNetSessionListNode* session, DWORD flags) 
     IDirectPlay4A* directPlay = m_directPlay;
     i32 hr = directPlay->EnumPlayers(&sessionGuid, &NetEnumPlayerCallback, this, flags);
     if (hr != 0) {
-        ReportError("C:\\Proj\\NetMgr\\NetMgr.cpp", 0x327, hr, NULL);
+        ReportError(NETMGR_FILE, 807, hr, NULL);
         return hr;
     }
     return 0;
@@ -596,7 +599,7 @@ CNetMgr::AddPlayer(DPID playerId, const char* shortName, const char* longName, D
 
     i32 hr = m_directPlay->SetPlayerData(node->GetPlayerId(), &node, 4, DPSET_LOCAL);
     if (hr != 0) {
-        ReportError("C:\\Proj\\NetMgr\\NetMgr.cpp", 0x36c, hr, NULL);
+        ReportError(NETMGR_FILE, 876, hr, NULL);
     } else {
         __POSITION* pos =
             static_cast<__POSITION*>(m_players.AddTail(static_cast<CObject*>(node)));
@@ -648,7 +651,7 @@ CNetMgr::CreatePlayer(const char* shortName, const char* longName, HANDLE eventH
     IDirectPlay4A* directPlay = m_directPlay;
     i32 hr = directPlay->CreatePlayer(&playerId, &name, eventHandle, NULL, 0, 0);
     if (hr != 0) {
-        ReportError("C:\\Proj\\NetMgr\\NetMgr.cpp", 0x3bb, hr, NULL);
+        ReportError(NETMGR_FILE, 955, hr, NULL);
         return NULL;
     }
     return AddPlayer(playerId, shortName, longName, 0);
@@ -759,7 +762,7 @@ i32 CNetMgr::Send(
     DPID recipientId = PlayerIdOf(recipient);
     i32 hr = m_directPlay->Send(senderId, recipientId, flags, message, messageSize);
     if (hr) {
-        ReportError("C:\\Proj\\NetMgr\\NetMgr.cpp", 0x46d, hr, NULL);
+        ReportError(NETMGR_FILE, 1133, hr, NULL);
     }
     return hr;
 }
@@ -790,7 +793,7 @@ i32 CNetMgr::SendEx(
         messageId
     );
     if (hr && hr != DPERR_PENDING) {
-        ReportError("C:\\Proj\\NetMgr\\NetMgr.cpp", 0x481, hr, NULL);
+        ReportError(NETMGR_FILE, 1153, hr, NULL);
     }
     return hr;
 }
@@ -805,7 +808,7 @@ i32 CNetMgr::SendById(
 ) {
     i32 hr = m_directPlay->Send(senderId, recipientId, flags, message, messageSize);
     if (hr) {
-        ReportError("C:\\Proj\\NetMgr\\NetMgr.cpp", 0x492, hr, NULL);
+        ReportError(NETMGR_FILE, 1170, hr, NULL);
     }
     return hr;
 }
@@ -824,7 +827,7 @@ i32 CNetMgr::Receive(
     DPID recipientId = PlayerIdOf(recipient);
     i32 hr = m_directPlay->Receive(&senderId, &recipientId, flags, message, messageSize);
     if (hr) {
-        ReportError("C:\\Proj\\NetMgr\\NetMgr.cpp", 0x4b7, hr, NULL);
+        ReportError(NETMGR_FILE, 1207, hr, NULL);
     }
     return hr;
 }
@@ -839,7 +842,7 @@ i32 CNetMgr::BroadcastFrom(
     DPID senderId = PlayerIdOf(sender);
     i32 hr = m_directPlay->Send(senderId, DPID_ALLPLAYERS, flags, message, messageSize);
     if (hr) {
-        ReportError("C:\\Proj\\NetMgr\\NetMgr.cpp", 0x4da, hr, NULL);
+        ReportError(NETMGR_FILE, 1242, hr, NULL);
     }
     return hr;
 }
@@ -873,7 +876,7 @@ i32 CNetMgr::GetCaps(LPDPCAPS caps, DWORD flags) {
     caps->dwSize = sizeof(*caps);
     i32 hr = m_directPlay->GetCaps(caps, flags);
     if (hr) {
-        ReportError("C:\\Proj\\NetMgr\\NetMgr.cpp", 0x52a, hr, NULL);
+        ReportError(NETMGR_FILE, 1322, hr, NULL);
         return 0;
     }
     return 1;
@@ -898,7 +901,7 @@ i32 CNetMgr::GetPlayerCaps(CNetPlayerNode* player, LPDPCAPS caps, DWORD flags) {
     DPID playerId = player->GetPlayerId();
     i32 hr = directPlay->GetPlayerCaps(playerId, caps, flags);
     if (hr) {
-        ReportError("C:\\Proj\\NetMgr\\NetMgr.cpp", 0x553, hr, NULL);
+        ReportError(NETMGR_FILE, 1363, hr, NULL);
         return 0;
     }
     return 1;
@@ -1004,87 +1007,4 @@ CNetPlayerNode::~CNetPlayerNode() {
         delete[] m_ownedBufferB;
     }
     m_ownedBufferB = NULL;
-}
-RVA(0x001794b0, 0x21)
-i32 CNetProviderNode::IsIpxProvider() {
-    if (!m_providerGuid) {
-        return 0;
-    }
-    return IsEqualGUID(*m_providerGuid, g_directPlayIpxProviderGuid);
-}
-
-RVA(0x001794e0, 0x21)
-i32 CNetProviderNode::IsTcpIpProvider() {
-    if (!m_providerGuid) {
-        return 0;
-    }
-    return IsEqualGUID(*m_providerGuid, g_directPlayTcpIpProviderGuid);
-}
-
-RVA(0x00179510, 0x21)
-i32 CNetProviderNode::IsModemProvider() {
-    if (!m_providerGuid) {
-        return 0;
-    }
-    return IsEqualGUID(*m_providerGuid, g_directPlayModemProviderGuid);
-}
-
-RVA(0x00179540, 0x21)
-i32 CNetProviderNode::IsSerialProvider() {
-    if (!m_providerGuid) {
-        return 0;
-    }
-    return IsEqualGUID(*m_providerGuid, g_directPlaySerialProviderGuid);
-}
-
-RVA(0x00179570, 0x21)
-i32 CNetProviderNode::MatchesUnclassifiedProvider() {
-    if (!m_providerGuid) {
-        return 0;
-    }
-    return IsEqualGUID(*m_providerGuid, g_unclassifiedProviderGuid);
-}
-
-RVA(0x001795a0, 0xdb)
-i32 CNetSessionListNode::Initialize(LPCDPSESSIONDESC2 sessionDesc) {
-    if (!sessionDesc) {
-        return 0;
-    }
-    memcpy(&m_sessionDesc, sessionDesc, sizeof(*sessionDesc));
-    m_sessionDesc.dwSize = sizeof(m_sessionDesc);
-    m_sessionDesc.lpszSessionNameA = NULL;
-    m_sessionDesc.lpszPasswordA = NULL;
-    if (sessionDesc->lpszSessionNameA && strlen(sessionDesc->lpszSessionNameA)) {
-        m_sessionDesc.lpszSessionNameA = new char[strlen(sessionDesc->lpszSessionNameA) + 8];
-        strcpy(m_sessionDesc.lpszSessionNameA, sessionDesc->lpszSessionNameA);
-    }
-    if (sessionDesc->lpszPasswordA && strlen(sessionDesc->lpszPasswordA)) {
-        m_sessionDesc.lpszPasswordA = new char[strlen(sessionDesc->lpszPasswordA) + 8];
-        strcpy(m_sessionDesc.lpszPasswordA, sessionDesc->lpszPasswordA);
-    }
-    return 1;
-}
-
-RVA(0x00179680, 0x3a)
-void CNetSessionListNode::FreeSessionStrings() {
-    SAFE_DELETE_ARRAY(m_sessionDesc.lpszSessionNameA);
-    SAFE_DELETE_ARRAY(m_sessionDesc.lpszPasswordA);
-    m_sessionDesc.dwSize = 0;
-}
-
-RVA(0x001796c0, 0x3f)
-i32 CNetPlayerNode::Initialize(
-    DPID playerId,
-    const char* shortName,
-    const char* longName,
-    DWORD flags
-) {
-    m_playerId = playerId;
-    m_shortName = shortName;
-    m_longName = longName;
-    m_flags = flags;
-    m_ownedBufferA = NULL;
-    m_reserved1c = 0;
-    m_ownedBufferB = NULL;
-    return 1;
 }

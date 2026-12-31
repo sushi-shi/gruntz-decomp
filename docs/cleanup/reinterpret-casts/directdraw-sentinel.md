@@ -11,7 +11,7 @@ hr = deviceManager->CreateDevice(surfaceManager->m_hWnd, emulationOnly, w, h, bp
 
 The actual build SDK `dx/Include/ddraw.h` defines `DDCREATE_EMULATIONONLY`
 as `0x00000002l` (line 193), but `DirectDrawCreate` accepts `GUID*` (line 159).
-Our [CreateDevice](../../../src/DDrawMgr/DirectDrawMgr.cpp) carries that argument
+Our [CreateDevice](../../../src/DDrawMgr/DDRAWMGR.cpp) carries that argument
 unchanged to the API when creating the device. It never dereferences address
 2 as a GUID. If an existing shared device is reused, the creation call is
 skipped.

@@ -28,7 +28,7 @@ return g_gameReg->SerializeGameState(archive, mode, typeId, reinterpret_cast<i32
        != 0;
 ```
 
-[WorldSerializationCallback](../../../include/DDrawMgr/DDrawSurfaceMgr.h#L50) is a `__cdecl` callback with a final `void*` parameter. The destination [CGruntzMgr::SerializeGameState](../../../include/Gruntz/GruntzMgr.h#L275) instead takes final `i32`; its [body](../../../src/Gruntz/GruntzMgr.cpp#L3630) forwards that word to players, triggers, play state, commands, tile grid, scroll state and statistics.
+[WorldSerializationCallback](../../../include/DDrawMgr/DDrawSurfaceMgr.h#L50) is a `__cdecl` callback with a final `void*` parameter. The destination [CGruntzMgr::SerializeGameState](../../../include/Gruntz/GruntzMgr.h#L275) instead takes final `i32`; its [body](../../../src/Gruntz/GruntzMgr.cpp#L3632) forwards that word to players, triggers, play state, commands, tile grid, scroll state and statistics.
 
 The world owns the callback protocol. [SaveSnapshot](../../../src/DDrawMgr/DDrawSurfaceMgr.cpp#L245) supplies null in save phases. [LoadSnapshot](../../../src/DDrawMgr/DDrawSurfaceMgr.cpp#L284) supplies the address of its live local snapshot header during load phases. Object-creation phases supply a result-pointer slot and return from the factory arm before reaching this integer forwarding expression. Thus the callback payload is demonstrably not always an integer ID.
 

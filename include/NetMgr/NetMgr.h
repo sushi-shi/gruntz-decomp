@@ -375,6 +375,9 @@ extern i32 g_playersInOptionsCount;
 
 struct CNetProviderNode;
 
+// Retail value of __FILE__ in this header.
+#define NETMGR_H_FILE "c:\\proj\\incs\\netmgr.h"
+
 class CNetMgr : public CObject {
 public:
     virtual ~CNetMgr() OVERRIDE;
@@ -541,7 +544,7 @@ public:
         DPID recipientId = recipient->GetPlayerId();
         i32 hr = m_directPlay->Receive(sender, &recipientId, DPRECEIVE_ALL, message, messageSize);
         if (hr) {
-            ReportError("c:\\proj\\incs\\netmgr.h", 0x141, hr, NULL);
+            ReportError(NETMGR_H_FILE, 321, hr, NULL);
         }
         return hr;
     }

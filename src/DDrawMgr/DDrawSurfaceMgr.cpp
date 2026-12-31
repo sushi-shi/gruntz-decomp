@@ -5,7 +5,7 @@
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 
 #include <DDrawMgr/DDrawChildGroup.h>
-#include <DDrawMgr/DDrawDeviceManager.h>
+#include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDrawPaletteRegistry.h>
 #include <DDrawMgr/DDrawSubMgrPages.h>
 #include <DDrawMgr/DDrawSurfacePair.h>
@@ -70,7 +70,7 @@ i32 CGameWorld::Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags) {
     m_level = new CGameLevel(this, 0, 0);
     m_soundRegistry = new SoundCueRegistry(this);
     m_animRegistry = new AnimationRegistry(this);
-    m_deviceManager = new CDDrawDeviceManager();
+    m_deviceManager = new CDirectDrawMgr();
     m_soundStream = new SoundStream();
 
     if (!m_childGroup->IsReady()) {

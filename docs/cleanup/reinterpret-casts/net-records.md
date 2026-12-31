@@ -6,16 +6,16 @@ These four expressions cross Win32 or DirectPlay boundaries. They do not reinter
 
 | Site | Current expression | Actual conversion | Storage owner |
 | --- | --- | --- | --- |
-| [PopulateProviderList](../../../src/NetMgr/NetMgr.cpp#L253) | `reinterpret_cast<LPARAM>(provider)` | `CNetProviderNode*` → SDK `LPARAM` (`LONG` on this target) | A node allocated by `AddProvider`, owned by `m_providers`; the list box holds a non-owning cookie. |
-| [ReadProviderSelection](../../../src/NetMgr/NetMgr.cpp#L286) | `reinterpret_cast<CNetProviderNode*>(itemData)` | `i32` → `CNetProviderNode*` | Recovers that cookie after `ListBox_GetItemData`; no new object is constructed. |
-| [ReadSessionSelection](../../../src/NetMgr/NetMgr.cpp#L431) | `reinterpret_cast<CNetSessionListNode*>(itemData)` | `i32` → `CNetSessionListNode*` | Recovers a node owned by `m_sessionListings`. |
-| [CreateSession](../../../src/NetMgr/NetMgr.cpp#L494) | `reinterpret_cast<LPDPSESSIONDESC2>(descriptionBytes)` | `u8*` (`unsigned char*`) → SDK `DPSESSIONDESC2*` | Temporary `new u8[descriptionSize]` buffer, filled by DirectPlay; copied before `delete[]`. |
+| [PopulateProviderList](../../../src/NetMgr/NetMgr.cpp#L256) | `reinterpret_cast<LPARAM>(provider)` | `CNetProviderNode*` → SDK `LPARAM` (`LONG` on this target) | A node allocated by `AddProvider`, owned by `m_providers`; the list box holds a non-owning cookie. |
+| [ReadProviderSelection](../../../src/NetMgr/NetMgr.cpp#L289) | `reinterpret_cast<CNetProviderNode*>(itemData)` | `i32` → `CNetProviderNode*` | Recovers that cookie after `ListBox_GetItemData`; no new object is constructed. |
+| [ReadSessionSelection](../../../src/NetMgr/NetMgr.cpp#L434) | `reinterpret_cast<CNetSessionListNode*>(itemData)` | `i32` → `CNetSessionListNode*` | Recovers a node owned by `m_sessionListings`. |
+| [CreateSession](../../../src/NetMgr/NetMgr.cpp#L497) | `reinterpret_cast<LPDPSESSIONDESC2>(descriptionBytes)` | `u8*` (`unsigned char*`) → SDK `DPSESSIONDESC2*` | Temporary `new u8[descriptionSize]` buffer, filled by DirectPlay; copied before `delete[]`. |
 
 ## List-box cookies
 
 The actual build SDK's `msvc/include/WINDEF.H` defines `LPARAM` and `LRESULT` as `LONG`. Its `WINDOWSX.H` lines 1057–1058 implement the `LB_GETITEMDATA`/`LB_SETITEMDATA` message macros. These APIs store an application value; they do not construct or own a `CNetProviderNode`.
 
-[AddProvider and ClearProviders](../../../src/NetMgr/NetMgr.cpp#L199) allocate/delete provider nodes. [AddSessionListing and ClearSessionListings](../../../src/NetMgr/NetMgr.cpp#L341) do the same for session nodes. [PopulateSessionList](../../../src/NetMgr/NetMgr.cpp#L377) stores session node addresses through a `MsgParam` union; that is the corresponding producer even though it is not a spelled `reinterpret_cast`. It is marked as having no retail caller. These address cookies must not outlive their manager-owned nodes.
+[AddProvider and ClearProviders](../../../src/NetMgr/NetMgr.cpp#L202) allocate/delete provider nodes. [AddSessionListing and ClearSessionListings](../../../src/NetMgr/NetMgr.cpp#L344) do the same for session nodes. [PopulateSessionList](../../../src/NetMgr/NetMgr.cpp#L380) stores session node addresses through a `MsgParam` union; that is the corresponding producer even though it is not a spelled `reinterpret_cast`. It is marked as having no retail caller. These address cookies must not outlive their manager-owned nodes.
 
 The selection readers reject an invalid selection, a selection beyond the current manager list count, `LB_ERR`, and zero item data. These checks do **not** prove that an arbitrary nonzero cookie belongs to the list, nor prevent stale cookies after a separate list clear. No new use-after-free path is established here; validity depends on the UI population/clear ordering. The casts themselves perform no misaligned memory access. Dereferencing the recovered pointer is sound only when it is the original live node of the stated type.
 
@@ -30,9 +30,9 @@ These are reconstruction commits, not preserved original NetMgr source declarati
 
 ## DirectPlay's variable-size descriptor
 
-[CreateSession](../../../src/NetMgr/NetMgr.cpp#L474) queries the required size, allocates a byte array, passes it to `GetSessionDesc`, checks the second result, and then casts the buffer head. The build SDK's `dx/Include/dplay.h` declares `GetSessionDesc(LPVOID, LPDWORD)` and `LPDPSESSIONDESC2` as a pointer to its native descriptor. A fixed `new DPSESSIONDESC2` would omit the variable trailing strings. This is an SDK-produced record, not arbitrary file bytes guessed to have that layout.
+[CreateSession](../../../src/NetMgr/NetMgr.cpp#L477) queries the required size, allocates a byte array, passes it to `GetSessionDesc`, checks the second result, and then casts the buffer head. The build SDK's `dx/Include/dplay.h` declares `GetSessionDesc(LPVOID, LPDWORD)` and `LPDPSESSIONDESC2` as a pointer to its native descriptor. A fixed `new DPSESSIONDESC2` would omit the variable trailing strings. This is an SDK-produced record, not arbitrary file bytes guessed to have that layout.
 
-[CNetSessionListNode::Initialize](../../../src/NetMgr/NetMgr.cpp#L1049) copies the fixed descriptor and duplicates its nonempty session-name/password strings into separate arrays. Therefore deleting `descriptionBytes` afterward does not leave those two pointers dangling. The node's destructor releases the copied strings. No pointer into the temporary buffer is deliberately retained by this path.
+[CNetSessionListNode::Initialize](../../../src/NetMgr/NetMgrNodes.cpp#L55) copies the fixed descriptor and duplicates its nonempty session-name/password strings into separate arrays. Therefore deleting `descriptionBytes` afterward does not leave those two pointers dangling. The node's destructor releases the copied strings. No pointer into the temporary buffer is deliberately retained by this path.
 
 The heap allocation at its base supplies the target ABI's required alignment. This establishes neither a universal C++ object-lifetime rule nor bounds by itself: the code relies on DirectPlay's successful output contract to supply at least a complete descriptor and valid strings. It does not independently check `descriptionSize >= sizeof(DPSESSIONDESC2)` and ignores the first probe's HRESULT. The second call is checked and a size-change/error exits before decoding. These are existing API-contract dependencies, not newly demonstrated malformed-output exploits.
 

@@ -2,8 +2,7 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawDeviceManager.h>
-
+#include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/PixelShift.h>
 #include <Image/Image.h>
 #include <Ints.h>
@@ -13,7 +12,7 @@
 
 RVA(0x00148840, 0x47)
 i32 CFileImageSurface::LoadKeyed(
-    CDDrawDeviceManager* manager,
+    CDirectDrawMgr* manager,
     i32 width,
     i32 height,
     ColorDepth bitDepth,
@@ -33,7 +32,7 @@ i32 CFileImageSurface::LoadKeyed(
 
 RVA(0x00148890, 0xad)
 i32 CFileImageSurface::ResolveEx(
-    CDDrawDeviceManager* manager,
+    CDirectDrawMgr* manager,
     void* data,
     FileImageFormat format,
     u32 dataSize,
@@ -87,7 +86,7 @@ i32 CFileImageSurface::ResolveEx(
 
 RVA(0x00148940, 0x102)
 i32 CFileImageSurface::LoadByExt(
-    CDDrawDeviceManager* manager,
+    CDirectDrawMgr* manager,
     char* sFile,
     i32 surfaceCaps,
     i32 colorKey
@@ -118,12 +117,7 @@ i32 CFileImageSurface::LoadByExt(
 }
 
 RVA(0x00148a50, 0x6b)
-i32 CDDrawOverlaySurface::CreateOverlay(
-    CDDrawDeviceManager* manager,
-    i32 width,
-    i32 height,
-    i32 caps
-) {
+i32 CDDrawOverlaySurface::CreateOverlay(CDirectDrawMgr* manager, i32 width, i32 height, i32 caps) {
     DDSURFACEDESC desc;
     memset(&desc, 0, sizeof(desc));
     desc.ddsCaps.dwCaps = caps | DDSCAPS_OVERLAY;
@@ -149,7 +143,7 @@ i32 CDDrawOverlaySurface::UpdateOverlay(
 
 RVA(0x00148af0, 0x58)
 i32 CDDrawPrimarySurface::CreatePrimary(
-    CDDrawDeviceManager* manager,
+    CDirectDrawMgr* manager,
     i32 caps,
     i32 descFlags,
     i32 backBufferCount
@@ -167,7 +161,7 @@ i32 CDDrawPrimarySurface::CreatePrimary(
 }
 
 RVA(0x00148b50, 0x2c)
-i32 CDDrawPrimarySurface::CreateFromDesc(CDDrawDeviceManager* manager, const DDSURFACEDESC* desc) {
+i32 CDDrawPrimarySurface::CreateFromDesc(CDirectDrawMgr* manager, const DDSURFACEDESC* desc) {
     if (CDDSurface::CreateFromDesc(manager, desc) == 0) {
         return 0;
     }
@@ -229,7 +223,7 @@ i32 CDDrawPrimarySurface::InstallColorFormat() {
 
 RVA(0x00148c40, 0x75)
 i32 CDDrawZBufferSurface::CreateZBuffer(
-    CDDrawDeviceManager* manager,
+    CDirectDrawMgr* manager,
     i32 width,
     i32 height,
     i32 caps,
@@ -250,6 +244,6 @@ i32 CDDrawZBufferSurface::CreateZBuffer(
 }
 
 RVA(0x00148cc0, 0x18)
-i32 CDDrawZBufferSurface::CreateFromDesc(CDDrawDeviceManager* manager, const DDSURFACEDESC* desc) {
+i32 CDDrawZBufferSurface::CreateFromDesc(CDirectDrawMgr* manager, const DDSURFACEDESC* desc) {
     return CDDSurface::CreateFromDesc(manager, desc) != 0;
 }

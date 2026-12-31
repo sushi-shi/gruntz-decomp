@@ -13,7 +13,7 @@
 #include <DinMgr2/InputDeviceGroup.h>
 #include <dinput.h>
 
-class CInputDevBase;
+class CGameDevice;
 class CJoystickDevice;
 class CKeyboardDevice;
 class CMouseDevice;
@@ -92,14 +92,14 @@ public:
 
     void FreeDeviceGroups();
 
-    CInputDeviceGroup* CreateDeviceGroup(CInputDevBase** devices, i32 n, i32 unused);
+    CInputDeviceGroup* CreateDeviceGroup(CGameDevice** devices, i32 n, i32 unused);
     CInputDeviceGroup* CreateDeviceGroup(
-        CInputDevBase* dev0,
-        CInputDevBase* dev1,
-        CInputDevBase* dev2,
-        CInputDevBase* dev3,
-        CInputDevBase* dev4,
-        CInputDevBase* dev5,
+        CGameDevice* dev0,
+        CGameDevice* dev1,
+        CGameDevice* dev2,
+        CGameDevice* dev3,
+        CGameDevice* dev4,
+        CGameDevice* dev5,
         i32 unused
     );
 
@@ -134,11 +134,11 @@ inline DirectInputMgr2::~DirectInputMgr2() {
     Shutdown();
 }
 
-class CInputDevRoot {
+class CInputDevice {
 public:
-    CInputDevRoot();
-    virtual ~CInputDevRoot() {
-        CInputDevRoot::ReleaseDevices();
+    CInputDevice();
+    virtual ~CInputDevice() {
+        CInputDevice::ReleaseDevices();
     }
 
     virtual i32 Create(IDirectInputA* di, const GUID* deviceGuid, HWND hwnd);
@@ -186,10 +186,10 @@ public:
     u32 m_heldButtons;
 };
 
-class CInputDevBase : public CInputDevRoot {
+class CGameDevice : public CInputDevice {
 public:
-    virtual ~CInputDevBase() OVERRIDE {
-        CInputDevBase::ReleaseDevices();
+    virtual ~CGameDevice() OVERRIDE {
+        CGameDevice::ReleaseDevices();
     }
 
     virtual i32 Create(IDirectInputA* di, const GUID* guid, HWND hwnd) OVERRIDE;
@@ -219,7 +219,7 @@ public:
     u32 m_keys[INPUT_BINDING_COUNT];
 };
 
-class CKeyboardDevice : public CInputDevBase {
+class CKeyboardDevice : public CGameDevice {
 public:
     CKeyboardDevice();
     virtual ~CKeyboardDevice() OVERRIDE;
@@ -236,7 +236,7 @@ public:
     i32 m_createFlags;
 };
 
-class CMouseDevice : public CInputDevBase {
+class CMouseDevice : public CGameDevice {
 public:
     CMouseDevice();
     virtual ~CMouseDevice() OVERRIDE;
@@ -252,7 +252,7 @@ public:
     char m_pad2b8[0x2c8 - 0x2b8];
 };
 
-class CJoystickDevice : public CInputDevBase {
+class CJoystickDevice : public CGameDevice {
 public:
     CJoystickDevice();
     virtual ~CJoystickDevice() OVERRIDE;
@@ -271,7 +271,7 @@ union DinJoystickEnumFn {
     i32(__stdcall* m_body)(LPCDIDEVICEINSTANCEA, void*);
 };
 
-inline CInputDevRoot::CInputDevRoot() {
+inline CInputDevice::CInputDevice() {
     m_device = NULL;
     m_device2 = NULL;
     m_hwnd = NULL;

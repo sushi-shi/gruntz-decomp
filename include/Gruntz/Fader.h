@@ -20,7 +20,7 @@ public:
 
     void Wait(i32 delay);
     void SetDefaultSurfaces(CDDSurface* primary, CDDSurface* secondary);
-    void SetDeviceManager(class CDDrawDeviceManager* manager);
+    void SetDeviceManager(class CDirectDrawMgr* manager);
 
     void RunFadeStepped(i32 step, i32 lead, i32 vsync);
 
@@ -47,7 +47,7 @@ public:
     CDDSurface* m_primarySurface;
     CDDSurface* m_secondarySurface;
 
-    class CDDrawDeviceManager* m_deviceManager;
+    class CDirectDrawMgr* m_deviceManager;
     b32 m_ownsTable;
     i32 m_measuredFps;
 };

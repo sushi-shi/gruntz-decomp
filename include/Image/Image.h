@@ -7,23 +7,23 @@
 #include <Enums.h>
 #include <Gruntz/FileStream.h>
 
-class CDDrawDeviceManager;
+class CDirectDrawMgr;
 
 class CFileImageSurface : public CDDSurface {
 public:
     virtual DDSurfacePoolKind GetPoolKind() OVERRIDE;
 
     virtual i32 ResolveEx(
-        CDDrawDeviceManager* manager,
+        CDirectDrawMgr* manager,
         void* data,
         FileImageFormat format,
         u32 dataSize,
         i32 surfaceCaps,
         i32 colorKey
     );
-    virtual i32 LoadByExt(CDDrawDeviceManager* manager, char* sFile, i32 surfaceCaps, i32 colorKey);
+    virtual i32 LoadByExt(CDirectDrawMgr* manager, char* sFile, i32 surfaceCaps, i32 colorKey);
     virtual i32 LoadKeyed(
-        CDDrawDeviceManager* manager,
+        CDirectDrawMgr* manager,
         i32 width,
         i32 height,
         ColorDepth bitDepth,

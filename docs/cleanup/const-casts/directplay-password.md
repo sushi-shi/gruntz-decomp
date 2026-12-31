@@ -2,7 +2,7 @@
 
 ## Site and conflicting types
 
-[CNetMgr::CreateSession](../../../src/NetMgr/NetMgr.cpp#L448) receives `const char* password` in [our declaration](../../../include/NetMgr/NetMgr.h#L461). The remaining cast is:
+[CNetMgr::CreateSession](../../../src/NetMgr/NetMgr.cpp#L451) receives `const char* password` in [our declaration](../../../include/NetMgr/NetMgr.h#L464). The remaining cast is:
 
 ```cpp
     if (password != NULL && *password != 0) {

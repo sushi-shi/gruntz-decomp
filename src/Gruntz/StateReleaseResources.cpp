@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawDeviceManager.h>
+#include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <Gruntz/State.h>
 #include <Ints.h>

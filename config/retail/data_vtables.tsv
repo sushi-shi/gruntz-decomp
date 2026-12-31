@@ -138,8 +138,8 @@ rva	size	name	kind	note
 0x1ef628	0x18	??_7CKeyboardDevice@@6B@	primary	
 0x1ef640	0x18	??_7CMouseDevice@@6B@	primary	
 0x1ef658	0x18	??_7CJoystickDevice@@6B@	primary	
-0x1ef670	0x10	??_7CInputDevRoot@@6B@	primary	
-0x1ef680	0x18	??_7CInputDevBase@@6B@	primary	
+0x1ef670	0x10	??_7CInputDevice@@6B@	primary	
+0x1ef680	0x18	??_7CGameDevice@@6B@	primary	
 0x1ef6b8	0x4	??_7SoundBuffer@@6B@	primary	
 0x1ef6bc	0x4	??_7SoundSample@@6B@	primary	
 0x1ef6c0	0x4	??_7SoundBufferInstance@@6B@	primary	
