@@ -3111,29 +3111,26 @@ i32 CGrunt::StartEntranceAnimation(GruntEntranceMode mode) {
         LoadAnimationSet(0, 0);                                                                    \
     } while (0)
 
-RVA(0x00067f80, 0x313)
 // @early-stop
+RVA(0x00067f80, 0x313)
 i32 CGrunt::UpdateEntranceAnimation() {
-    if (m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta) == 1) {
+    if (m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta) == ANIM_EVENT_COMPLETE) {
         RESOLVE_ENTRANCE_OCCUPANT();
-        CWwdSpriteObject* h = m_object;
-        i32 oldX = m_lastTilePx.m_x;
+        CWwdSpriteObject* sprite = m_object;
+        i32 oldPxX = m_lastTilePx.m_x;
         m_entranceArmed = false;
-        i32 newPxX = h->m_screenX;
-        i32 newPxY = h->m_screenY;
-        i32 oldTileX = oldX >> TILE_SHIFT_PX;
+        i32 newPxX = sprite->m_screenX;
+        i32 newPxY = sprite->m_screenY;
+        i32 oldTileX = oldPxX >> TILE_SHIFT_PX;
         i32 oldTileY = m_lastTilePx.m_y >> TILE_SHIFT_PX;
         i32 newTileX = newPxX >> TILE_SHIFT_PX;
         i32 newTileY = newPxY >> TILE_SHIFT_PX;
 
-        if (oldX != -1 && m_lastTilePx.m_y != -1) {
-            CGruntzMapMgr* og = g_gameReg->GetTileGrid();
-            og->ReleaseCellOccupancy(oldTileX, oldTileY);
+        if (oldPxX != -1 && m_lastTilePx.m_y != -1) {
+            g_gameReg->GetTileGrid()->ReleaseCellOccupancy(oldTileX, oldTileY);
         }
-        {
-            CGruntzMapMgr* ng = g_gameReg->GetTileGrid();
-            ng->AcquireCellOccupancy(newTileX, newTileY, m_playerIndex, m_unitIndex);
-        }
+        g_gameReg->GetTileGrid()
+            ->AcquireCellOccupancy(newTileX, newTileY, m_playerIndex, m_unitIndex);
         m_lastTilePx.m_x = newPxX;
         m_lastTilePx.m_y = newPxY;
         m_triggerMgr->WireTileSwitchLogic(this, newPxX, newPxY);
@@ -3199,25 +3196,21 @@ i32 CGrunt::StartBombGruntRun() {
     SnapToLastTile(1);
     SetEntrancePos(1, 1);
     if (ApplyPickup(PICKUP_BOMB, 1, 0, 1) == 0) {
-        CWwdSpriteObject* h = m_object;
-        m_triggerMgr->SpawnExplosion(h->m_screenX, h->m_screenY, -1, 0);
+        m_triggerMgr->SpawnExplosion(m_object->m_screenX, m_object->m_screenY, -1, 0);
         return 0;
     }
-    i32 dx = GetRandom(-1, 1);
-    i32 dy = GetRandom(-1, 1);
-    if (dx == 0 && dy == 0) {
-        dx = 1;
+    i32 tileX = GetRandom(-1, 1);
+    i32 tileY = GetRandom(-1, 1);
+    if (tileX == 0 && tileY == 0) {
+        tileX = 1;
     }
-    {
-        CWwdSpriteObject* h = m_object;
-        dx += h->m_screenX >> TILE_SHIFT_PX;
-        dy += h->m_screenY >> TILE_SHIFT_PX;
-    }
-    FaceTowardTile(dx, dy);
-    m_toolTargetTile.m_x = dx;
-    m_toolTargetTile.m_y = dy;
+    tileX += m_object->m_screenX >> TILE_SHIFT_PX;
+    tileY += m_object->m_screenY >> TILE_SHIFT_PX;
+    FaceTowardTile(tileX, tileY);
+    m_toolTargetTile.m_x = tileX;
+    m_toolTargetTile.m_y = tileY;
     SET_ANIMATION_ACT("M");
-    m_timePerTile = static_cast<i32>(g_buteMgr.GetDword("BOMBGRUNT", "RunningTimePerTile", 100));
+    m_timePerTile = g_buteMgr.GetDword("BOMBGRUNT", "RunningTimePerTile", 100);
     m_bombRunStarting = true;
     PLAY_GRUNT_CUE_IN_VIEW(GRUNT_VOICE_ITEM);
     SwitchAnimation(AT(m_poseItem, GRUNT_ITEM1));
