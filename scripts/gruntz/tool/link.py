@@ -23,16 +23,19 @@ from gruntz.tool.wine import ensure_link_deps, era_tool, run
 
 def link(args: list[str], *, cwd: Path | None = None,
          expect: list[Path] = (), timeout: float | None = None,
-         exe: Path | None = None) -> str:
+         exe: Path | None = None, env: dict[str, str] | None = None) -> str:
     """Run link.exe with `args`; verify every `expect` path exists after.
-    `exe` names another build of the linker to run instead of the stock one."""
+    `exe` names another build of the linker to run instead of the stock one,
+    `env` adds to its environment."""
     ensure_link_deps()
     link_exe = exe or era_tool("link.exe")
     expect = [Path(p) for p in expect]
     for p in expect:
         p.unlink(missing_ok=True)
-    output, rc = run(["wine", str(link_exe), *args], cwd=cwd, timeout=timeout,
-                     success=expect[0] if expect else None)
+    # for this process alone: the wineserver `run` starts keeps the caller's
+    front = ["env", *(f"{name}={value}" for name, value in env.items())] if env else []
+    output, rc = run([*front, "wine", str(link_exe), *args], cwd=cwd,
+                     timeout=timeout, success=expect[0] if expect else None)
     missing = [p for p in expect if not p.exists()]
     if missing or (not expect and rc != 0):
         tail = "\n".join(output.strip().splitlines()[-12:])

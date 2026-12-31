@@ -135,6 +135,16 @@ The incremental thunk table is not sorted at all: it is a walk over the
 linker's hash table of external names, so its order follows the decorated
 names of the functions ([the jump table](thunk-order.md)).
 
+## The linker's clock
+
+link.exe stamps the PE header with the present time. `gruntz link` runs it
+with the wall clock frozen at the second in retail's header (1998-12-05
+00:26:55 UTC): `libfaketime`, from `$GRUNTZ_FAKETIME_LIB`, is preloaded into
+that one process, never into the wineserver. The candidate is then a function
+of its inputs, and two links of the same objects are the same file.
+`--host-clock` stamps the present time. Without the library the link still
+runs and says that the stamp is not retail's.
+
 ## Limits
 
 Do not infer original source ownership from proximity alone, fabricate padding

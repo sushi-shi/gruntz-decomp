@@ -534,6 +534,42 @@ class EraLinker(unittest.TestCase):
                              slots["MSVCRT.dll", "qsort"])
 
 
+class Clock(unittest.TestCase):
+    def test_the_link_second_is_the_images_stamp(self):
+        pe, _slots = image([("MSVCRT.dll", ["qsort"])])
+        stamped = bytearray(pe)
+        struct.pack_into("<I", stamped, struct.unpack_from("<I", pe, 0x3C)[0] + 8,
+                         0x36687DCF)
+        self.assertEqual(link.link_second(bytes(stamped)), 0x36687DCF)
+        with self.assertRaises(ValueError):
+            link.link_second(b"MZ" + bytes(100))
+
+    def test_the_wall_clock_alone_stands_still_in_utc(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            library = Path(tmp) / "libfaketime.so.1"
+            with patch.dict("os.environ", {"GRUNTZ_FAKETIME_LIB": str(library)}):
+                with self.assertRaisesRegex(ToolError, "nix develop"):
+                    link.frozen_clock(0)
+                library.write_bytes(b"")
+                env = link.frozen_clock(0x36687DCF)
+        self.assertEqual(env["FAKETIME"], "1998-12-05 00:26:55")
+        self.assertEqual((env["LD_PRELOAD"], env["TZ"]), (str(library), "UTC"))
+        self.assertEqual(env["FAKETIME_DONT_FAKE_MONOTONIC"], "1")
+        self.assertEqual(env["NO_FAKE_STAT"], "1")
+
+    def test_the_clock_reaches_the_linkers_process_only(self):
+        from gruntz.tool import link as link_tool
+        with patch.object(link_tool, "ensure_link_deps"), \
+                patch.object(link_tool, "run", return_value=("", 0)) as run, \
+                patch.dict("os.environ", clear=False) as environ:
+            link_tool.link(["/X"], exe=Path("/l.exe"), env={"FAKETIME": "1998-12-05 00:26:55"})
+            self.assertEqual(run.call_args.args[0], [
+                "env", "FAKETIME=1998-12-05 00:26:55", "wine", "/l.exe", "/X"])
+            self.assertNotIn("FAKETIME", environ)
+            link_tool.link(["/X"], exe=Path("/l.exe"))
+            self.assertEqual(run.call_args.args[0], ["wine", "/l.exe", "/X"])
+
+
 class Candidate(unittest.TestCase):
     PLAN = ("first.lib\ttoolchain\t\tposition\n"
             "Engine.lib\tarchive\t0x100-0x200\torder\n"

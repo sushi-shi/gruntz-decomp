@@ -389,9 +389,11 @@
           export JAVA_HOME="${pkgs.jdk21}/lib/openjdk"
 
           # Proprietary runtime DLLs (mss32 + smackw32, and sfman32 once pinned).
-          # These run ALONGSIDE the recompiled EXE under wine - none are needed
-          # to build/link it. See docs/vc5/runtime-dlls.md.
+          # They run ALONGSIDE the recompiled EXE under wine, and `gruntz link`
+          # writes their import libraries from them. See docs/vc5/runtime-dlls.md.
           export GRUNTZ_RUNTIME="${gruntz-runtime}"
+          # `gruntz link` runs link.exe with its clock at retail's link second.
+          export GRUNTZ_FAKETIME_LIB="${pkgs.libfaketime}/lib/libfaketime.so.1"
 
           # Banner -> stderr so stdout stays clean for `nix develop --command`
           # piping (e.g. gruntz status ... --json | jq).

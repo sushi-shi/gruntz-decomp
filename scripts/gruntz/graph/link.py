@@ -44,6 +44,11 @@ The candidate is therefore linked by a copy of link.exe whose `qsort` import
 is bound to `qsort50.dll`, which the stock linker builds from the toolchain's
 own LIBCMT.LIB member. `--host-qsort` links with the unmodified linker.
 
+THE LINKER'S CLOCK STANDS AT RETAIL'S LINK SECOND, read from the TimeDateStamp
+of retail's header. libfaketime freezes it for link.exe alone, so the image is
+a function of its inputs and two links of one tree are byte-identical.
+`--host-clock` stamps the present time.
+
 EVERY LINK IS A FRESH LINK. `/INCREMENTAL:YES` stays on because retail is an
 incremental link (the E9 thunk band at the top of .text, the padded IAT, the
 separate .idata) and reproducing that layout is the point - but a FIRST
@@ -358,12 +363,47 @@ def era_qsort_linker(work: Path = LINKER_DIR) -> Path:
     return linker
 
 
+def link_second(image: bytes) -> int:
+    """The TimeDateStamp of a PE image: when its linker ran, in UTC seconds."""
+    pe = struct.unpack_from("<I", image, 0x3C)[0]
+    if image[pe:pe + 4] != b"PE\0\0":
+        raise ValueError("not a PE image")
+    return struct.unpack_from("<I", image, pe + 8)[0]
+
+
+def frozen_clock(second: int) -> dict[str, str]:
+    """What to add to a process's environment so that its wall clock stands
+    still at `second` (UTC); a ToolError when the shell has no libfaketime.
+
+    Only the wall clock: Wine waits on the monotonic one, and the times of
+    files stay their own."""
+    import datetime
+    import os
+    library = os.environ.get("GRUNTZ_FAKETIME_LIB")
+    if not library or not Path(library).is_file():
+        raise ToolError("GRUNTZ_FAKETIME_LIB names no libfaketime - run inside "
+                        "`nix develop`")
+    at = datetime.datetime.fromtimestamp(second, datetime.timezone.utc)
+    return {"LD_PRELOAD": library, "TZ": "UTC",
+            "FAKETIME": at.strftime("%Y-%m-%d %H:%M:%S"),
+            "FAKETIME_DONT_FAKE_MONOTONIC": "1", "NO_FAKE_STAT": "1"}
+
+
+def retail_clock() -> dict[str, str]:
+    """`frozen_clock` at the second retail was linked."""
+    from gruntz.core.paths import retail_exe
+    try:
+        return frozen_clock(link_second(retail_exe().read_bytes()))
+    except (OSError, RuntimeError, ValueError, struct.error) as exc:
+        raise ToolError(f"retail's link time cannot be read: {exc}") from exc
+
+
 def candidate(out: Path, objs_dir: Path, *, mapfile: Path | None = None,
               res: Path | None = None, order: Path | None = None,
               explicit: list[str] = (), extra_libs: list[str] = (),
               flat: bool = False, plan: Path | None = None,
-              host_qsort: bool = False, incremental: bool = True,
-              base: str = "0x400000", keep_all: bool = True,
+              host_qsort: bool = False, host_clock: bool = False,
+              incremental: bool = True, base: str = "0x400000", keep_all: bool = True,
               extra_flags: list[str] = (), dry_run: bool = False) -> dict:
     """Link the candidate image; returns {objs, libs, unresolved, duplicates}.
 
@@ -441,10 +481,17 @@ def candidate(out: Path, objs_dir: Path, *, mapfile: Path | None = None,
         except (ToolError, OSError) as e:
             print(f"[link] linking with the host's qsort, so tied sorts (the "
                   f"import tables) are not retail's: {e}")
+    clock = None
+    if not host_clock:
+        try:
+            clock = retail_clock()
+        except ToolError as e:
+            print(f"[link] linking with the host's clock, so the time stamp is "
+                  f"not retail's: {e}")
     logf = out.parent / f"{out.stem}.link.log"
     try:
         output = link_tool.link([f"@{winepath(rsp)}"], cwd=out.parent,
-                                expect=[out, mapf], exe=linker)
+                                expect=[out, mapf], exe=linker, env=clock)
     except ToolError as e:
         logf.write_text(str(e))
         raise
@@ -512,6 +559,9 @@ def main() -> int:
     ap.add_argument("--host-qsort", action="store_true",
                     help="link with the unmodified link.exe, whose sorts then "
                          "break ties as wine's msvcrt does")
+    ap.add_argument("--host-clock", action="store_true",
+                    help="stamp the image with the present time instead of "
+                         "retail's link second")
     ap.add_argument("--no-incremental", action="store_true",
                     help="/INCREMENTAL:NO - the flat layout. Default is YES "
                          "because retail is an incremental link; use this only "
@@ -528,7 +578,7 @@ def main() -> int:
     try:
         candidate(a.out, a.objs_dir, mapfile=a.mapfile, res=a.res, order=a.order,
                   explicit=a.obj, extra_libs=a.lib, flat=a.flat, plan=a.plan,
-                  host_qsort=a.host_qsort,
+                  host_qsort=a.host_qsort, host_clock=a.host_clock,
                   incremental=not a.no_incremental, base=a.base,
                   keep_all=a.keep_all, extra_flags=extra, dry_run=a.dry_run)
     except (ToolError, OSError) as e:
