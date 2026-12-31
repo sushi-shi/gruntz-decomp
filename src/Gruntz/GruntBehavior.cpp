@@ -2105,7 +2105,7 @@ i32 CGrunt::StartExitAnimation() {
         PLAY_VOICE_IF_VISIBLE(VOICE_EXITZ_THREE);
     }
 
-    CWapX::ApplyAnimation(exitAnimation, 0);
+    CWapX::ApplyAnimation(exitAnimation, false);
     i32 frame = static_cast<CAniFrameRecord*>(
                     m_wwdObject->GetAnimationCursor().GetAnimation()->AtChecked(0)
     )

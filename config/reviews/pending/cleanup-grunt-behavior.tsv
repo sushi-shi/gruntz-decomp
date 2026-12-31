@@ -1,0 +1,457 @@
+list	key	verdict	note
+globals	0x002455b0	ok	one definition in Grunt.cpp, one declaration in TraitorMode.h; users in five units; the cheat message in GruntzMgrCmd.cpp calls it "Traitor Mode"
+globals	0x00244af0	ok	the act table of CGrunt, defined where retail constructs it; bss-order fits
+globals	0x001e9788	ok	retail refers to it only from ApplyCombatHitEffects: file static s_toolDamage now, GruntCombat.h removed
+globals	0x001f04b0	ok	defined once in MovingLogicSerial.cpp, declared in MotionState.h, used by the inline CMotionState and CMovingLogic code of several units
+globals	0x001f04b8	ok	defined once in MovingLogicSerial.cpp, declared in MotionState.h, used by the inline CMotionState and CMovingLogic code of several units
+globals	0x001e9a68	not-a-global	pooled 0.0 literal: it lies between the literals of StepBehavior and UpdateDeathAnimation in first-use order; source writes 0.0
+globals	GruntBehavior.cpp:s_normalgruntDeath	not-a-global	unused declaration, removed
+names	file:ArrivalFlagsPreset.h	rename:BlockedMaskPreset.h	cross-file: goes with CGrunt::m_arrivalFlags -> m_blockedMask
+names	enumerator:ARRIVAL_FLAGS_BATTLEZ	rename:BLOCKED_MASK_BATTLEZ	cross-file: every reader passes m_arrivalFlags as blockedMask (MoveTo, MoveToTile, CanStepBetween, CanEnterCell)
+names	enumerator:ARRIVAL_FLAGS_ENEMY	rename:BLOCKED_MASK_ENEMY	cross-file: same evidence as BLOCKED_MASK_BATTLEZ
+names	enumerator:ARRIVAL_FLAGS_GUARD	rename:BLOCKED_MASK_GUARD	cross-file: same evidence; set by BEGIN_GUARD, cleared by END_GUARD
+names	enumerator:ARRIVAL_FLAGS_PLAYER	rename:BLOCKED_MASK_PLAYER	cross-file: same evidence as BLOCKED_MASK_BATTLEZ
+names	enumerator:ARRIVAL_FLAGS_PLAYER_SINGLE	rename:BLOCKED_MASK_PLAYER_QUESTZ	cross-file: adds the exit area in GAMEMODE_QUESTZ (Grunt.cpp Place)
+names	enumerator:PASSABLE_FLAGS_INVOLUNTARY	keep	passable mask of a knockback; Grunt.cpp uses the same value twice for toy moves
+names	function:MarkQuestzArrival	rename:BlockQuestzExitArea	cross-file: adds CELL_FLAG_EXIT_AREA to the blocked mask in GAMEMODE_QUESTZ
+names	macro:BEGIN_GUARD	keep	starts guarding; matches EnqueueGuardBegin and m_guarding
+names	macro:END_GUARD	keep	undoes BEGIN_GUARD
+names	file:GruntCombatClockInline.h	keep	holds the two combat timeout starters
+names	file:HealthPct.h	keep	health percentages
+names	enumerator:HEALTH_EMPTY	todo	no use anywhere; delete it (moves CGrunt::Place through compiler state, so left for one pass over the shared headers)
+names	enumerator:HEALTH_FULL	keep	100 percent
+names	enumerator:HEALTH_RESPAWN	keep	health of a resurrected grunt
+names	file:MapTraversalInline.h	keep	file name fits its content
+names	file:MotionState.h	keep	file name fits its content
+names	class:CMotionState	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
+names	enum:CMotionState::EInlineBase	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
+names	enumerator:CMotionState::EInlineBase::INLINE_BASE	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
+names	field:CMotionState::m_acceleration	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
+names	field:CMotionState::m_deltaTime	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
+names	field:CMotionState::m_maxBounds	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
+names	field:CMotionState::m_maxStep	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
+names	field:CMotionState::m_maxVelocity	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
+names	field:CMotionState::m_minBounds	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
+names	field:CMotionState::m_position	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
+names	field:CMotionState::m_previousPosition	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
+names	field:CMotionState::m_reservedc0	rename:m_reservedVector	cross-file: offset in the name; zeroed and streamed by MovingLogicSerial.cpp, never read
+names	field:CMotionState::m_step	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
+names	field:CMotionState::m_stepDisabled	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
+names	field:CMotionState::m_time	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
+names	field:CMotionState::m_velocity	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
+names	global:g_movingLogicMax	keep	the bounds CMotionState and CMovingLogic start from
+names	global:g_movingLogicMin	keep	the bounds CMotionState and CMovingLogic start from
+names	method:CMotionState::ArrivalVelX	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
+names	method:CMotionState::ArrivalVelY	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
+names	method:CMotionState::CorrectX	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
+names	method:CMotionState::CorrectY	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
+names	method:CMotionState::InitializeDefaults	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
+names	method:CMotionState::SetKinematics	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
+names	method:CMotionState::SetMaxStep	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
+names	method:CMotionState::Step	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
+names	file:MovingDeathTileId.h	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enum:MovingDeathTileSetAId	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enum:MovingDeathTileSetBId	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetAId::MOVING_DEATH_A_E_1	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetAId::MOVING_DEATH_A_E_2	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetAId::MOVING_DEATH_A_NE_1	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetAId::MOVING_DEATH_A_NE_2	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetAId::MOVING_DEATH_A_NE_3	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetAId::MOVING_DEATH_A_NW_1	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetAId::MOVING_DEATH_A_NW_2	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetAId::MOVING_DEATH_A_NW_3	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetAId::MOVING_DEATH_A_N_1	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetAId::MOVING_DEATH_A_N_2	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetAId::MOVING_DEATH_A_SE_1	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetAId::MOVING_DEATH_A_SE_2	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetAId::MOVING_DEATH_A_SE_3	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetAId::MOVING_DEATH_A_SW_1	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetAId::MOVING_DEATH_A_SW_2	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetAId::MOVING_DEATH_A_SW_3	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetAId::MOVING_DEATH_A_S_1	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetAId::MOVING_DEATH_A_S_2	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetAId::MOVING_DEATH_A_W_1	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetAId::MOVING_DEATH_A_W_2	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_E_1	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_E_2	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_E_3	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_E_4	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_NE_1	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_NE_2	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_NE_3	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_NE_4	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_NE_5	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_NW_1	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_NW_2	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_NW_3	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_NW_4	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_NW_5	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_N_1	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_N_2	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_N_3	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_N_4	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_SE_1	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_SE_2	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_SE_3	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_SE_4	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_SE_5	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_SE_6	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_SW_1	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_SW_2	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_SW_3	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_SW_4	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_SW_5	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_SW_6	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_S_1	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_S_2	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_W_1	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_W_2	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_W_3	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	enumerator:MovingDeathTileSetBId::MOVING_DEATH_B_W_4	keep	drift direction of a death tile, checked against the MV_ arms of StartDeathMovement
+names	file:SerialRecords.h	keep	file name fits its content
+names	function:SerializeClockPair	keep	streams a ClockInterval, which is a pair of clock values
+names	file:SpellId.h	keep	file name fits its content
+names	enum:SpellId	proven	level editor help, appendix B "Spell ID numbers" (docs/oracles/level-editor-labels.md)
+names	enumerator:SPELL_COUNT_BATTLEZ	keep	random draws take all six spells elsewhere
+names	enumerator:SPELL_COUNT_QUESTZ	keep	random draws take the first three spells in GAMEMODE_QUESTZ
+names	enumerator:SpellId::SPELL_FREEZE	proven	level editor help, appendix B "Spell ID numbers" (docs/oracles/level-editor-labels.md)
+names	enumerator:SpellId::SPELL_HEALTH	proven	level editor help, appendix B "Spell ID numbers" (docs/oracles/level-editor-labels.md)
+names	enumerator:SpellId::SPELL_RANDOM	proven	level editor help, appendix B "Spell ID numbers" (docs/oracles/level-editor-labels.md)
+names	enumerator:SpellId::SPELL_RANDOM_TOYZ	proven	level editor help, appendix B "Spell ID numbers" (docs/oracles/level-editor-labels.md)
+names	enumerator:SpellId::SPELL_RESURRECTION	proven	level editor help, appendix B "Spell ID numbers" (docs/oracles/level-editor-labels.md)
+names	enumerator:SpellId::SPELL_ROLLING_BALLZ	proven	level editor help, appendix B "Spell ID numbers" (docs/oracles/level-editor-labels.md)
+names	enumerator:SpellId::SPELL_TELEPORT	proven	level editor help, appendix B "Spell ID numbers" (docs/oracles/level-editor-labels.md)
+names	file:TileCoordMacros.h	keep	file name fits its content
+names	macro:DECLARE_TILE_CENTER_PIXEL_PAIR	keep	says what it expands to
+names	macro:DECLARE_TILE_CENTER_PIXEL_PAIR_Y_FIRST	keep	one user stores y first in retail
+names	macro:SET_TILE_CENTER_PIXEL_PAIR	keep	says what it expands to
+names	file:TraitorMode.h	keep	declares g_traitorMode
+names	global:g_traitorMode	proven	the cheat toggle shows "Traitor Mode" for it (GruntzMgrCmd.cpp)
+names	file:VoiceGroupId.h	keep	the two number spaces of CVoiceManager
+names	enumerator:GRUNT_VOICE_ATTACK	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the same key in [GruntPriority] and [GruntPercent]
+names	enumerator:GRUNT_VOICE_ATTACKIDLE	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the same key in [GruntPriority] and [GruntPercent]
+names	enumerator:GRUNT_VOICE_DEATH	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the same key in [GruntPriority] and [GruntPercent]
+names	enumerator:GRUNT_VOICE_IDLE1	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the same key in [GruntPriority] and [GruntPercent]
+names	enumerator:GRUNT_VOICE_IDLE2	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the same key in [GruntPriority] and [GruntPercent]
+names	enumerator:GRUNT_VOICE_IDLE3	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the same key in [GruntPriority] and [GruntPercent]
+names	enumerator:GRUNT_VOICE_ITEM	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the same key in [GruntPriority] and [GruntPercent]
+names	enumerator:GRUNT_VOICE_LOSEITEM	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the same key in [GruntPriority] and [GruntPercent]
+names	enumerator:GRUNT_VOICE_STRUCK	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the same key in [GruntPriority] and [GruntPercent]
+names	enumerator:GRUNT_VOICE_TOY1	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the same key in [GruntPriority] and [GruntPercent]
+names	enumerator:GRUNT_VOICE_TOY2	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the same key in [GruntPriority] and [GruntPercent]
+names	enumerator:GRUNT_VOICE_TOYBREAK	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the same key in [GruntPriority] and [GruntPercent]
+names	enumerator:GRUNT_VOICE_TOYWALK	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the same key in [GruntPriority] and [GruntPercent]
+names	enumerator:GRUNT_VOICE_WALK	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the same key in [GruntPriority] and [GruntPercent]
+names	enumerator:VOICE_ACKNOWLEDGE_ATTACKCOMMAND	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_ACKNOWLEDGE_BADCOMMAND	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_ACKNOWLEDGE_GOODCOMMAND	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_ACKNOWLEDGE_SELECTGRUNT1	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_ACKNOWLEDGE_SELECTGRUNT2	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_ACKNOWLEDGE_SELECTGRUNT3	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_AREATRIGGER_CONFUSING	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_AREATRIGGER_DEADLY	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_AREATRIGGER_TIMING	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_BOOTY_SOUNDZ	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_CHECKPOINT_BAD	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_CHECKPOINT_GOOD	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_CURSOR_BAD	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_CURSOR_GOOD	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_CURSOR_SCARED	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_DAMAGETILE	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_DEATHNAPOLEAN	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_DEATHZKING	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_DEATHZPATTON	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_DEATHZVIKING	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_DEATHZ_BURN	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_DEATHZ_ELECTROCUTE	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_DEATHZ_EXPLODE	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_DEATHZ_FALL	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_DEATHZ_FREEZE	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_DEATHZ_HOLE	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_DEATHZ_KARAOKE	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_DEATHZ_MELT	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_DEATHZ_SINK	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_DEATHZ_SPECIAL	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_DEATHZ_SQUASH	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_DEATHZ_UNFREEZE	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_ENEMYDETECT	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_ENEMYSELECT	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_ENEMYSELECT2	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_ENTRANCEZ_ONE	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_ENTRANCEZ_THREE	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_ENTRANCEZ_TWO	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_EXITZ_ONE	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_EXITZ_THREE	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_EXITZ_TWO	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_GIVETOY	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_BABYWALKER	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_BEACHBALL	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_BIGWHEEL	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_BOMB	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_BOMBBRICK	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_BOOMERANG	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_BRICK	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_CLUB	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_GAUNTLETBREAKERBRICK	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_GAUNTLETZ	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_GLOVEZ	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_GOKART	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_GOOBER	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_GRAVITYBOOTZ	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_GUNHAT	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_INDESTRUCTIBLEBRICK	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_JACKINTHEBOX	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_JUMPROPE	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_NERFGUN	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_POGOSTICK	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_ROCK	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_SCROLL	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_SHIELD	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_SHOVEL	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_SPRING	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_SPY	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_SQUEAKTOY	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_SWORD	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_TELEPORTBRICK	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_TIMEBOMB	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_TOOB	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_WAND	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_WARPSTONE	keep	inferred: section SG948 is absent from the demo; the id is PICKUP_WARPSTONE's in BeginPickupAnimation
+names	enumerator:VOICE_MEGAPHONEZ_WELDER	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_WINGZ	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_MEGAPHONEZ_YOYO	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_NORMALGRUNT_WALK	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_BABYWALKER	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_BEACHBALL	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_BIGWHEEL	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_BLACKSCREEN	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_BOMB	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_BOMBBRICK	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_BOOMERANG	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_BRICK	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_CLUB	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_CONVERSION	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_DEATHTOUCH	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_GAUNTLETBREAKERBRICK	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_GAUNTLETZ	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_GENERIC	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_GHOST	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_GLOVEZ	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_GOKART	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_GOOBER	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_GRAVITYBOOTZ	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_GUNHAT	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_HEALTH1	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_HEALTH2	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_HEALTH3	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_HELPBOOK	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_INDESTRUCTIBLEBRICK	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_INVULNERABILITY	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_JACKINTHEBOX	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_JUMPROPE	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_MINICAM	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_NERFGUN	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_POGOSTICK	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_RANDOMCOLORZ	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_REACTIVEARMOR	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_ROCK	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_ROIDZ	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_SCREENSHAKE	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_SCROLL	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_SHIELD	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_SHOVEL	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_SPRING	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_SPY	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_SQUEAKTOY	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_SUPERSPEED	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_SWORD	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_TELEPORTBRICK	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_TIMEBOMB	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_TOOB	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_WAND	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_WARPSTONE	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_WELDER	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_WINGZ	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_PICKUPZ_YOYO	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_SCROLLSPELL_FREEZE	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_SCROLLSPELL_FREEZE2	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): second section with the same comment; the 2 is ours, after ENEMYSELECT2
+names	enumerator:VOICE_SCROLLSPELL_HEALTHREFILL	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_SCROLLSPELL_HEALTHREFILL2	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): second section with the same comment; the 2 is ours, after ENEMYSELECT2
+names	enumerator:VOICE_SCROLLSPELL_RANDOMTELEPORT	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_SCROLLSPELL_RANDOMTELEPORT2	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): second section with the same comment; the 2 is ours, after ENEMYSELECT2
+names	enumerator:VOICE_SCROLLSPELL_RANDOMTOYZ	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_SCROLLSPELL_RANDOMTOYZ2	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): second section with the same comment; the 2 is ours, after ENEMYSELECT2
+names	enumerator:VOICE_SCROLLSPELL_RESSURECTION	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_SCROLLSPELL_RESSURECTION2	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): second section with the same comment; the 2 is ours, after ENEMYSELECT2
+names	enumerator:VOICE_SCROLLSPELL_ROLLINGBALLZ	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_SCROLLSPELL_ROLLINGBALLZ2	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): second section with the same comment; the 2 is ours, after ENEMYSELECT2
+names	enumerator:VOICE_SECRETSPOT	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_SECRETSWITCH	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_WANDSPELL_FREEZE	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_WANDSPELL_FREEZE2	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): second section with the same comment; the 2 is ours, after ENEMYSELECT2
+names	enumerator:VOICE_WANDSPELL_HEALTHREFILL	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_WANDSPELL_HEALTHREFILL2	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): second section with the same comment; the 2 is ours, after ENEMYSELECT2
+names	enumerator:VOICE_WANDSPELL_RANDOMTELEPORT	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_WANDSPELL_RANDOMTELEPORT2	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): second section with the same comment; the 2 is ours, after ENEMYSELECT2
+names	enumerator:VOICE_WANDSPELL_RANDOMTOYZ	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_WANDSPELL_RANDOMTOYZ2	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): second section with the same comment; the 2 is ours, after ENEMYSELECT2
+names	enumerator:VOICE_WANDSPELL_RESSURECTION	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_WANDSPELL_RESSURECTION2	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): second section with the same comment; the 2 is ours, after ENEMYSELECT2
+names	enumerator:VOICE_WANDSPELL_ROLLINGBALLZ	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_WANDSPELL_ROLLINGBALLZ2	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): second section with the same comment; the 2 is ours, after ENEMYSELECT2
+names	enumerator:VOICE_WARLORDZMULTIPLAYER_BATTLECRY1	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_WARLORDZMULTIPLAYER_BATTLECRY2	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_WARLORDZMULTIPLAYER_BATTLECRY3	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_WARLORDZMULTIPLAYER_IDLE2	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_WARLORDZMULTIPLAYER_IDLE3	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_WARLORDZMULTIPLAYER_IDLE4	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_WARLORDZMULTIPLAYER_JOY	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_WARLORDZMULTIPLAYER_PANIC	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_WARLORDZSINGLEPLAYER_BATTLECRY1	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_WARLORDZSINGLEPLAYER_BATTLECRY2	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_WARLORDZSINGLEPLAYER_BATTLECRY3	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_WARLORDZSINGLEPLAYER_IDLE2	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_WARLORDZSINGLEPLAYER_IDLE3	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_WARLORDZSINGLEPLAYER_IDLE4	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_WARLORDZSINGLEPLAYER_JOY	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	enumerator:VOICE_WARLORDZSINGLEPLAYER_PANIC	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+names	file:GruntBehavior.cpp	keep	file name fits its content
+names	function:ClipGruntSearch@GruntBehavior.cpp	keep	says what it returns or does
+names	function:ElapsedPercent@GruntBehavior.cpp	keep	says what it returns or does
+names	function:ExpireBattlezCombatState@GruntBehavior.cpp	keep	one user; retail expands the two act queries at the depth of a nested helper, written in place they expand differently
+names	function:FindRegisteredObject@GruntBehavior.cpp	keep	inferred; both users have the same lookup-or-null shape in retail; belongs on CDDrawChildGroup
+names	function:OppositeGridIndex@GruntBehavior.cpp	keep	flips one grid coordinate of a facing; moved from GruntCombatDirection.h to its only user
+names	function:PercentOfInterval@GruntBehavior.cpp	keep	says what it returns or does
+names	function:RemainingPercent@GruntBehavior.cpp	keep	says what it returns or does
+names	global:CActRegPool::s_table@GruntBehavior.cpp	keep	act table of the pool
+names	macro:COMPLETE_ENTRANCE_COMMIT@GruntBehavior.cpp	keep	says what it expands to
+names	macro:FINISH_ENTRANCE_DROP@GruntBehavior.cpp	keep	says what it expands to
+names	macro:RESOLVE_ENTRANCE_OCCUPANT@GruntBehavior.cpp	keep	says what it expands to
+names	file:GruntCombat.cpp	keep	file name fits its content
+names	global:s_toolDamage@GruntCombat.cpp	keep	percent of health lost per defender tool and attacker tool
+constants	unparsed:ArrivalFlagsPreset.h	keep	macro bodies: default radius 3 of PlayerDefenderRadius, + 1 as arithmetic, boolean arguments
+constants	nodest:MapTraversalInline.h:CanStepBetween(i32, i32, i32, i32, i32, i32):trivial-function-literal	keep	zero tests of a mask or a difference
+constants	value:c:MapTraversalInline.h@S@CMapMgr@F@CanStepBetween#I#I#I#I#I#I#1@blocked	keep	zero tests of a mask or a difference
+constants	value:c:MapTraversalInline.h@S@CMapMgr@F@CanStepBetween#I#I#I#I#I#I#1@dx	arithmetic	tile offset
+constants	value:c:MapTraversalInline.h@S@CMapMgr@F@CanStepBetween#I#I#I#I#I#I#1@dy	arithmetic	tile offset
+constants	call:c:@F@Max<#I>#I#I#:argument:1	arithmetic	lower bound of health
+constants	call:c:@S@CGameObject@F@SetDamage#I#:argument:1	keep	a planted time bomb starts without damage
+constants	call:c:@S@CGrunt@F@ApplyPickup#$@E@PickupType#I#I#I#:argument:3	keep	scroll spell, 0 where the pickup is no scroll
+constants	call:c:@S@CString@F@GetBuffer#I#:argument:1	keep	CString::GetBuffer minimum length
+constants	call:c:@S@CTriggerMgr@F@SpawnExplosion#I#I#I#I#:argument:4	keep	number of the GAME_EXPLOSION%d animation, 0 draws one
+constants	call:c:@S@CTriggerMgr@F@SpawnPuddle#I#I#I#I#I#I#:argument:6	keep	goo points of one grunt
+constants	call:c:@S@ClockInterval@F@Start#i#:argument:1	keep	durations in milliseconds; the default is the attribute key's own
+constants	call:c:@S@ClockInterval@F@Start#i#:argument:1/via:+[0]	keep	durations in milliseconds; the default is the attribute key's own
+constants	call:c:@S@ClockInterval@F@Start#i#:argument:1/via:>>[1]	arithmetic	half of the toy time
+constants	call:c:GameRand.h@F@RandRange#I#I#:argument:1	keep	percent rolls and millisecond bounds of the walk voice
+constants	call:c:GameRand.h@F@RandRange#I#I#:argument:2	keep	percent rolls and millisecond bounds of the walk voice
+constants	nodest:GruntBehavior.cpp:AdvanceMotion():comparison-or-bound	count/size	five path retries
+constants	nodest:GruntBehavior.cpp:StepBehavior(char *):trivial-function-literal	keep	zero tests of a mask or a difference
+constants	nodest:GruntBehavior.cpp:UpdateWalkAnimation():trivial-function-literal	keep	zero tests of a mask or a difference
+constants	operand(<):c:GruntBehavior.cpp@S@CGrunt@F@StepBehavior#*C#@flash	keep	milliseconds, or the default of the named attribute key
+constants	operand(<=):c:@S@CGrunt@FI@m_health	keep	percent; 0 is empty
+constants	operand(<=):c:GameRand.h@F@RandRange#I#I#	keep	percent rolls and millisecond bounds of the walk voice
+constants	operand(<=):c:GruntBehavior.cpp@S@CGrunt@F@StepBehavior#*C#@leftMs	keep	milliseconds, or the default of the named attribute key
+constants	operand(<=):c:GruntBehavior.cpp@S@CGrunt@F@UpdateWalkAnimation#@elapsed	keep	milliseconds, or the default of the named attribute key
+constants	operand(>):c:@S@CGrunt@FI@m_health	keep	percent; 0 is empty
+constants	operand(>):c:GameRand.h@F@RandRange#I#I#	keep	percent rolls and millisecond bounds of the walk voice
+constants	operand(>):c:GruntBehavior.cpp@S@CGrunt@F@ResetIdleAnimation#I#I#I#@idle	keep	bounds of a random roll
+constants	operand(>):c:GruntBehavior.cpp@S@CGrunt@F@StartEntranceAnimation#$@E@GruntEntranceMode#@roll	keep	bounds of a random roll
+constants	operand(>):c:GruntBehavior.cpp@S@CGrunt@F@StartExitAnimation#@roll	keep	bounds of a random roll
+constants	return:c:@S@CGrunt@F@BeginFreezeAnimation#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@FinishKnockbackAnimation#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@FinishStruckAnimation#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@FinishToobMoveAnimation#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@StartAttackIdleAnimation#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@StartBombGruntRun#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@StartDeath#$@E@GruntDeathType#I#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@StartEntranceAnimation#$@E@GruntEntranceMode#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@StartExitAnimation#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@StartRangedAttackAnimation#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@StartTargetedAttackAnimation#I#I#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@StartToolUseAnimation#I#I#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@StartWalkAnimation#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@StepAttackFire#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@StepCombatReaction#$@E@PickupType#I#I#I#I#I#I#S0_#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@UpdateArrival#I#I#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@UpdateAttackIdleAnimation#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@UpdateBombRunAnimation#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@UpdateDeathAnimation#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@UpdateDecayFade#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@UpdateEntranceAnimation#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@UpdateExitAnimation#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@UpdateFreezeAnimation#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@UpdateIdleAnimation#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@UpdateMovingDeathAnimation#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@UpdateScrollUseAnimation#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@UpdateToolUseAnimation#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@UpdateToyUseAnimation#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@UpdateVehicleUseAnimation#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	return:c:@S@CGrunt@F@UpdateWalkAnimation#	keep	act handlers and starters that always return 0; no dispatcher reads the value
+constants	value:c:@S@CGrunt@F@ApplyCombatHitEffects#$@E@PickupType#I#I#I#I#I#I#S0_#	keep	test of a 0/1 result; becomes != false when the function returns b32
+constants	value:c:@S@CGrunt@F@ApplyPickup#$@E@PickupType#I#I#I#	keep	test of a 0/1 result; becomes != false when the function returns b32
+constants	value:c:@S@CGrunt@F@ClaimSwitchTile#	keep	test of a 0/1 result; becomes != false when the function returns b32
+constants	value:c:@S@CGrunt@F@IsInToyUseRange#I#I#	keep	test of a 0/1 result; becomes != false when the function returns b32
+constants	value:c:@S@CGrunt@F@MoveTo#I#I#I#I#I#I#	keep	test of a 0/1 result; becomes != false when the function returns b32
+constants	value:c:@S@CGrunt@F@StepCompassMove#	keep	test of a 0/1 result; becomes != false when the function returns b32
+constants	value:c:@S@CGrunt@F@StepGruntMovement#	keep	test of a 0/1 result; becomes != false when the function returns b32
+constants	value:c:@S@CGrunt@FI@m_health	keep	percent; 0 is empty
+constants	value:c:@S@CGrunt@FI@m_stamina	keep	percent; 0 is empty
+constants	value:c:@S@CGrunt@FI@m_toyTime	keep	percent; 0 is empty
+constants	value:c:@S@CProjectile@F@LaunchProjectile#$@E@PickupType#I#I#I#I#I#I#	keep	test of a 0/1 result; becomes != false when the function returns b32
+constants	value:c:GruntBehavior.cpp@S@CGrunt@F@BeginPickupAnimation#$@E@PickupType#I#I#I#I#@id	keep	no object, or no voice
+constants	value:c:GruntBehavior.cpp@S@CGrunt@F@FinishToobMoveAnimation#@objectId	keep	no object, or no voice
+constants	value:c:GruntBehavior.cpp@S@CGrunt@F@StartBombGruntRun#@tileX	arithmetic	tile offset
+constants	value:c:GruntBehavior.cpp@S@CGrunt@F@StartBombGruntRun#@tileX/via:UNARY_OPERATOR	arithmetic	tile offset
+constants	value:c:GruntBehavior.cpp@S@CGrunt@F@StartBombGruntRun#@tileY	arithmetic	tile offset
+constants	value:c:GruntBehavior.cpp@S@CGrunt@F@StartBombGruntRun#@tileY/via:UNARY_OPERATOR	arithmetic	tile offset
+constants	value:c:GruntBehavior.cpp@S@CGrunt@F@StartEntranceAnimation#$@E@GruntEntranceMode#@roll	keep	bounds of a random roll
+constants	value:c:GruntBehavior.cpp@S@CGrunt@F@StartExitAnimation#@roll	keep	bounds of a random roll
+constants	value:c:GruntBehavior.cpp@S@CGrunt@F@StepAttackFire#@sprite	keep	null arguments of CreateSprite
+constants	value:c:GruntBehavior.cpp@S@CGrunt@F@StepBehavior#*C#@damaged/via:-[1]	arithmetic	part of the computation: spike damage in percent
+constants	value:c:GruntBehavior.cpp@S@CGrunt@F@StepBehavior#*C#@fade	keep	milliseconds, or the default of the named attribute key
+constants	value:c:GruntBehavior.cpp@S@CGrunt@F@StepBehavior#*C#@flash	keep	milliseconds, or the default of the named attribute key
+constants	value:c:GruntBehavior.cpp@S@CGrunt@F@StepBehavior#*C#@health/via:-[1]	arithmetic	part of the computation: percent per tick or per conversion
+constants	value:c:GruntBehavior.cpp@S@CGrunt@F@StepBehavior#*C#@leftMs	keep	milliseconds, or the default of the named attribute key
+constants	value:c:GruntBehavior.cpp@S@CGrunt@F@StepBehavior#*C#@objectId	keep	no object, or no voice
+constants	value:c:GruntBehavior.cpp@S@CGrunt@F@StepBehavior#*C#@wanderCol/via:-[1]	arithmetic	tile offset
+constants	value:c:GruntBehavior.cpp@S@CGrunt@F@StepBehavior#*C#@wanderRow/via:-[1]	arithmetic	tile offset
+constants	value:c:GruntBehavior.cpp@S@CGrunt@F@UpdateArrival#I#I#@roll	keep	bounds of a random roll
+constants	value:c:GruntBehavior.cpp@S@CGrunt@F@UpdateArrival#I#I#@toy1ExcessMs	keep	no excess
+constants	value:c:GruntBehavior.cpp@S@CGrunt@F@UpdateArrival#I#I#@toy2ExcessMs	keep	no excess
+constants	value:c:GruntBehavior.cpp@S@CGrunt@F@UpdateDeathAnimation#@startTime/via:-[1]//[1]	arithmetic	part of the computation: 256 steps of the fade
+constants	value:c:GruntBehavior.cpp@S@CGrunt@F@UpdateEntranceAnimation#@oldPxX/via:UNARY_OPERATOR	keep	-1 marks a grunt that is not on the board yet
+constants	value:c:GruntBehavior.cpp@S@CGrunt@F@UpdateExitAnimation#@world/via:+[1]	arithmetic	part of the computation: WORLDZ\LEVEL%i numbers start at 100
+constants	initializer:c:GruntCombat.cpp@s_toolDamage	keep	damage table, percent of health
+constants	value:c:@S@CTriggerMgr@F@ConvertGrunt#I#I#I#I#	keep	test of a 0/1 result; becomes != false when the function returns b32
+constants	value:c:GruntCombat.cpp@S@CGrunt@F@ApplyCombatHitEffects#$@E@PickupType#I#I#I#I#I#I#S0_#@damage/via:+[1]/%[1]	arithmetic	part of the computation: round up to a multiple of five
+constants	value:c:GruntCombat.cpp@S@CGrunt@F@ApplyCombatHitEffects#$@E@PickupType#I#I#I#I#I#I#S0_#@dx	arithmetic	tile offset
+constants	value:c:GruntCombat.cpp@S@CGrunt@F@ApplyCombatHitEffects#$@E@PickupType#I#I#I#I#I#I#S0_#@enemyHealth/via:-[1]/*[1]	arithmetic	part of the computation: the three quarters reactive armour returns
+constants	value:c:GruntCombat.cpp@S@CGrunt@F@ApplyCombatHitEffects#$@E@PickupType#I#I#I#I#I#I#S0_#@halfDamage/via:/[1]	arithmetic	part of the computation: half in easy mode
+constants	value:c:GruntCombat.cpp@S@CGrunt@F@ApplyCombatHitEffects#$@E@PickupType#I#I#I#I#I#I#S0_#@health/via:+[1]	arithmetic	part of the computation: percent per tick or per conversion
+names	field:CGrunt::m_arrivalFlags	rename:m_blockedMask	cross-file (Grunt.h): every reader passes it as blockedMask; its partners are m_passableMask and m_routeBlockedMask
+names	method:CGrunt::GetArrivalFlags	rename:GetBlockedMask	cross-file: goes with m_blockedMask
+names	method:CGrunt::ResetArrivalFlags	rename:ResetBlockedMask	cross-file: goes with m_blockedMask
+names	field:CGrunt::m_struckPose	rename:m_attackPose	cross-file: StartTargetedAttackAnimation stores the drawn GruntAttackPose in it (retail stores the same register), StartRangedAttackAnimation stores GRUNT_ATTACK2
+names	method:CGrunt::RectSegProbe	rename:SegmentCrossesRect	cross-file: tells whether a segment crosses a rectangle edge; retype to b32
+names	method:CGrunt::UpdateArrival	rename:StartToyUseAnimation	cross-file: starts acts G, L and P, whose updaters are UpdateToyUseAnimation, UpdateVehicleUseAnimation and UpdateScrollUseAnimation; partner of StartToolUseAnimation
+names	method:CGrunt::ResetIdleAnimation	retype	cross-file (Grunt.h): returns i32, retail clears eax before its only return; measured 97.69 to 98.29
+names	method:CGrunt::SelectCombatHitCue	retype	cross-file (Grunt.h): return the SoundCue* instead of filling a reference; same code
+names	field:CGrunt::m_colorIndex	retype	cross-file (Grunt.h): holds a ColorTint, not a PickupType; StepBehavior draws TINT_ORANGE to TINT_CYAN and falls back to TINT_WHITE
+names	field:CGrunt::m_scrollSpell	retype	cross-file (Grunt.h): SpellId
+names	field:CGrunt::m_activeSpell	retype	cross-file (Grunt.h): SpellId
+names	field:CGrunt::m_wandSpellOverride	retype	cross-file (Grunt.h): SpellId
+names	enumerator:GRUNT_IDLE_VARIANT_PRIMARY	todo	no use left; GRUNT_IDLE2 is the same pose index
+names	enumerator:GRUNT_IDLE_VARIANT_SECONDARY	todo	no use left; GRUNT_IDLE3 is the same pose index
+names	function:GruntScratchTeardown	todo	declared in Grunt.h, GruntEntranceMove.h and GruntEntranceArrival.h, defined and called nowhere: delete the declaration and the two headers that hold nothing else
+names	enumerator:SORTKEY_ROLLING_BALL_BASE	rename:SORTKEY_SCREEN_Y_BASE	cross-file (SortKeyLayer.h): base of every key sorted by screen y; grunts use the bare 100000 in GruntBehavior.cpp, Grunt.cpp, GruntActionInline.h and HazardLogic.cpp
+names	enumerator:AnimationEventCode::ANIM_EVENT_COMPLETE	rename:ANIM_EVENT_KEY_FRAME	cross-file: the demo's .INA files set 1 on the last frame of idle, walk and toy loops, but in the middle of every DEATH and ENTRANCEZ animation
+names	enumerator:CELL_FLAG_SPECIAL	rename:CELL_FLAG_DEATH	cross-file (MapCellFlags.h): SetTileAttributes sets it only for TILEKIND_DEATH, the death bridges, an uncovered hole and the invisible tile
+names	method:CGameLevel::PointInBounds	move	cross-file: retained copy of an inline member of GameLevel.h; with it PLAY_*_IF_VISIBLE and PLAY_*_IN_VIEW are one macro pair
+names	method:AnimationRegistry::FindAnimation	move	cross-file: retained copy of an inline member of AnimationRegistry.h
+names	method:CWapX::ApplyAnimation	move	cross-file: retained copy of an inline member of UserLogic.h, the same body as SwitchAnimationAndMaybeAdvance
+names	method:CAnimationSequence::AtChecked	move	cross-file: retained copy of an inline member of AniElement.h; WwdFactoryObject.cpp calls it too
+names	method:SoundCueRegistry::Lookup	move	cross-file: retained copy of an inline of SoundCueRegistry.h, most likely FindCue itself behind PlayCue
+names	macro:SETDIR	todo	cross-file (GruntMovementMacros.h, one user): store x before y, as every arm of retail does (86.17 to 86.01), and drop this->
+names	enum:WarlordBattleTag@FortressLogic.cpp	todo	cross-file: the values are the voice groups VOICE_DEATHZKING to VOICE_DEATHZVIKING
+names	field:CWarlord::m_ownerTag	rename:m_deathVoiceGroup	cross-file: holds the warlord's death voice group, passed to PlayVoice

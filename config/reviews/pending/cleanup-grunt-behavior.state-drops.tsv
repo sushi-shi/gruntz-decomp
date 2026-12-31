@@ -1,0 +1,2 @@
+rva	unit	function	lost_max	cur	cause
+0x067b00	gruntbehavior	?GruntInRadius@CGrunt@@QAEHHH@Z	90.9592	90.9388	locals renamed; the score moves between the two values with the unit's compiler state
