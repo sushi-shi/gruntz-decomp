@@ -883,8 +883,8 @@ source = "src/DinMgr2/InputDevice.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "directsoundmgr"
-source = "src/Dsndmgr/SoundBuffer.cpp"
+unit = "dsndmgr"
+source = "src/Dsndmgr/DSndMgr.cpp"
 flags = "cpp"
 
 [[unit]]
@@ -893,13 +893,28 @@ source = "src/Lith/baselist.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "soundstream"
-source = "src/Dsndmgr/SoundStream.cpp"
+unit = "dsndmgsr"
+source = "src/Dsndmgr/DSndMgSR.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "gruntzsoundz"
-source = "src/Dsndmgr/MidiManager.cpp"
+unit = "dsmstrm"
+source = "src/Dsndmgr/DSMStrm.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "dsnderr"
+source = "src/Dsndmgr/DSndErr.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "midimgr"
+source = "src/MidiMgr/MidiMgr.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "midi"
+source = "src/MidiMgr/Midi.cpp"
 flags = "cpp"
 
 [[unit]]

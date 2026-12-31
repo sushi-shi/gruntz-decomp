@@ -779,7 +779,7 @@ SoundCue::~SoundCue() {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001586e0, 0x34)
 i32 SoundCue::LoadFromWave(RiffWaveHeader* riff) {
-    SoundDevice* dev = GetWorld()->GetSoundStream();
+    CDirectSoundMgr* dev = GetWorld()->GetSoundStream();
     if (!dev) {
         return 0;
     }
@@ -789,7 +789,7 @@ i32 SoundCue::LoadFromWave(RiffWaveHeader* riff) {
 
 RVA(0x00158720, 0x34)
 i32 SoundCue::LoadFromFile(char* path) {
-    SoundDevice* dev = GetWorld()->GetSoundStream();
+    CDirectSoundMgr* dev = GetWorld()->GetSoundStream();
     if (!dev) {
         return 0;
     }
@@ -803,7 +803,7 @@ i32 SoundCue::LoadFromSource(CRezItm* source) {
     if (blob == NULL) {
         return 0;
     }
-    SoundDevice* dev = GetWorld()->GetSoundStream();
+    CDirectSoundMgr* dev = GetWorld()->GetSoundStream();
     b32 ok;
     if (dev == NULL) {
         ok = false;
@@ -820,7 +820,7 @@ i32 SoundCue::LoadFromSource(CRezItm* source) {
 RVA(0x001587c0, 0x23)
 void SoundCue::Unload() {
     if (m_sound != NULL) {
-        SoundDevice* dev = GetWorld()->GetSoundStream();
+        CDirectSoundMgr* dev = GetWorld()->GetSoundStream();
         if (dev != NULL) {
             dev->DestroyBuffer(m_sound);
             m_sound = NULL;

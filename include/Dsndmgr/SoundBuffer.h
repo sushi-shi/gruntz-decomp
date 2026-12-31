@@ -10,28 +10,40 @@
 
 struct IDirectSound;
 struct IDirectSoundBuffer;
-class SoundDevice;
+class CDirectSoundMgr;
 class SoundBuffer;
 struct RiffWaveHeader;
 
 struct SoundBufferNode : public CBaseListItem {
+    SoundBufferNode* Next() {
+        return static_cast<SoundBufferNode*>(CBaseListItem::Next());
+    }
+
     SoundBuffer* m_buffer;
 };
 
 class SoundSample;
 
+typedef i32(__cdecl* SoundReacquireCallback)(SoundBuffer*, i32);
+
 class SoundBuffer : public CBaseListItem {
 public:
-    SoundBuffer(IDirectSoundBuffer* buffer, SoundDevice* owner);
+    SoundBuffer(IDirectSoundBuffer* buffer, CDirectSoundMgr* owner);
     virtual ~SoundBuffer();
 
     i32 Restore();
     i32 ReacquireBuffer();
-    i32 StopAndRewind();
+    i32 Stop();
     i32 IsPlaying();
-    i32 IsLooping();
+    i32 IsBufferLost();
     i32 IsInHardware();
     void SetLooping(b32 enabled);
+    void SetReusable(b32 reusable) {
+        m_reusable = reusable;
+    }
+    b32 IsAvailable() {
+        return m_reusable && !IsPlaying();
+    }
     i32 IsLoopingEnabled();
     i32 SetVolume(i32 attenuation);
     i32 SetVolumePercent(i32 volumePct);
@@ -49,6 +61,36 @@ public:
         return m_durationMs;
     }
     i32 SetFrequencyOffsetPercent(i32 percentOffset);
+    void SetReacquireCallback(SoundReacquireCallback callback) {
+        m_reacquireCb = callback;
+    }
+    SoundReacquireCallback GetReacquireCallback() const {
+        return m_reacquireCb;
+    }
+    void SetReacquireArg(i32 arg) {
+        m_reacquireArg = arg;
+    }
+    i32 GetReacquireArg() const {
+        return m_reacquireArg;
+    }
+    void SetSampleCount(u32 sampleCount) {
+        m_sampleCount = sampleCount;
+    }
+    u32 GetSampleCount() const {
+        return m_sampleCount;
+    }
+    void SetBaseSampleRate(i32 sampleRate) {
+        m_baseSampleRate = sampleRate;
+    }
+    i32 GetBaseSampleRate() const {
+        return m_baseSampleRate;
+    }
+    void SetSampleRate(u32 sampleRate) {
+        m_sampleRate = sampleRate;
+    }
+    u32 GetSampleRate() const {
+        return m_sampleRate;
+    }
     void UpdateDuration();
     i32 Unlock(u8* audioPtr1, u32 audioBytes1, u8* audioPtr2, u32 audioBytes2);
 
@@ -69,11 +111,9 @@ public:
         u32 flags
     );
 
-    static void ReportError(char* file, i32 line, i32 hr);
-
-    IDirectSoundBuffer* m_buffer;
-    SoundDevice* m_owner;
-    u32 m_playFlags;
+    IDirectSoundBuffer* m_pDSBuffer;
+    CDirectSoundMgr* m_owner;
+    u32 m_dwPlayFlags;
     unsigned long m_baseFrequency;
     long m_pan;
 
@@ -82,7 +122,7 @@ public:
     u32 m_durationMs;
     u32 m_sampleCount;
 
-    i32(__cdecl* m_reacquireCb)(SoundBuffer*, i32);
+    SoundReacquireCallback m_reacquireCb;
     i32 m_reacquireArg;
     i32 m_baseSampleRate;
     u32 m_sampleRate;
@@ -94,15 +134,15 @@ public:
 
 class SoundBufferInstance : public SoundBuffer {
 public:
-    SoundBufferInstance(IDirectSoundBuffer* buffer, SoundDevice* owner);
+    SoundBufferInstance(IDirectSoundBuffer* buffer, CDirectSoundMgr* owner);
 
-    SoundBufferInstance(IDirectSoundBuffer* buffer, SoundDevice* owner, SoundBuffer* original);
+    SoundBufferInstance(IDirectSoundBuffer* buffer, CDirectSoundMgr* owner, SoundBuffer* original);
     virtual ~SoundBufferInstance() OVERRIDE;
 };
 
 class SoundSample : public SoundBufferInstance {
 public:
-    SoundSample(IDirectSoundBuffer* buffer, SoundDevice* owner);
+    SoundSample(IDirectSoundBuffer* buffer, CDirectSoundMgr* owner);
     virtual ~SoundSample() OVERRIDE;
 
     SoundBuffer* CreateInstance(b32 reusable);
@@ -124,9 +164,4 @@ i32 ParseWaveChunks(
 );
 
 i32 ConvertVolumeToPercent(i32 attenuation);
-
-extern const double g_volumePercentScale;
-extern const double g_volumeCurveUnit;
-extern const double g_decibelScale;
-extern const double g_attenuationBase;
 #endif // DSNDMGR_SOUNDBUFFER_H

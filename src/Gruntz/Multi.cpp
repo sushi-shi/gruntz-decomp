@@ -13,7 +13,6 @@
 #include <DDrawMgr/DDrawWorkerList.h>
 #include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/DDSurface.h>
-#include <Dsndmgr/MidiManager.h>
 #include <Dsndmgr/SoundBuffer.h>
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>
@@ -58,6 +57,7 @@
 #include <Gruntz/Utils.h>
 #include <Gruntz/VoiceManager.h>
 #include <Gruntz/WorldSoundSet.h>
+#include <MidiMgr/MidiMgr.h>
 #include <MsgParam.h>
 #include <NetMgr/NetMgr.h>
 #include <NetMgr/NetMgrReportError.h>

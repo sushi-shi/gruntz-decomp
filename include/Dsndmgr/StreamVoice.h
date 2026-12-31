@@ -12,6 +12,30 @@ struct IDirectSoundBuffer;
 
 class SoundStream;
 
+struct StreamVoiceFeeder : CDirectSoundMgrStream {
+    virtual i32 Feed(u8* dst1, u32 bytes1, u32* filled1, u8* dst2, u32 bytes2, u32* filled2)
+        OVERRIDE;
+    virtual i32 ResetSource() OVERRIDE;
+    virtual void OnReset() OVERRIDE;
+
+    inline void ConfigureWindow(CRezItm* source, u32 offset, u32 bytes) {
+        m_source = source;
+        m_looping = false;
+        m_sourceOffset = 0;
+        m_windowStart = offset;
+        m_windowLength = bytes;
+    }
+
+    i32 SeedWindow(CRezItm* source, u32 offset, u32 bytes);
+
+    CRezItm* m_source;
+    b32 m_looping;
+    u32 m_sourceOffset;
+    u32 m_windowStart;
+    u32 m_windowLength;
+    u32 m_windowEnd;
+};
+
 struct StreamVoice : public SoundSample {
 
     StreamVoice(

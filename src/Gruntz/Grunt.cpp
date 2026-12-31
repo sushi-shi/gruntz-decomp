@@ -3939,7 +3939,7 @@ RVA(0x00057c10, 0x1e)
 void CGrunt::StopVehicleLoopSound() {
     SoundBuffer* sound = m_vehicleLoopSound;
     if (sound) {
-        sound->StopAndRewind();
+        sound->Stop();
         m_vehicleLoopSound = NULL;
     }
 }
@@ -3968,7 +3968,7 @@ RVA(0x00057ce0, 0x1e)
 void CGrunt::StopPowerupLoopSound() {
     SoundBuffer* sound = m_powerupLoopSound;
     if (sound) {
-        sound->StopAndRewind();
+        sound->Stop();
         m_powerupLoopSound = NULL;
     }
 }

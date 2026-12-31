@@ -11,7 +11,6 @@
 #include <DDrawMgr/DDrawWorkerRegistry.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DinMgr2/DirectInputMgr2.h>
-#include <Dsndmgr/MidiManager.h>
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>
 #include <Gruntz/AnimationRegistry.h>
@@ -35,6 +34,7 @@
 #include <Gruntz/String.h>
 #include <Io/FileMem.h>
 #include <Io/MoviePlayer.h>
+#include <MidiMgr/MidiMgr.h>
 #include <Rez/FrameCountdown.h>
 #include <Rez/rezmgr.h>
 #include <Rez/RezSync.h>

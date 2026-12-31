@@ -14,7 +14,6 @@
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <DinMgr2/DirectInputMgr2.h>
 #include <DinMgr2/InputMgrPtr.h>
-#include <Dsndmgr/MidiManager.h>
 #include <Enums.h>
 #include <Gruntz/ActionOptionsMenuBar.h>
 #include <Gruntz/AnimationRegistry.h>
@@ -87,6 +86,7 @@
 #include <Image/ImageSet.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
+#include <MidiMgr/MidiMgr.h>
 #include <Pix16.h>
 #include <Rez/FrameClock.h>
 #include <Rez/rezmgr.h>

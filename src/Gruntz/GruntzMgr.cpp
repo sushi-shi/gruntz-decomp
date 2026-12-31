@@ -22,7 +22,6 @@
 #include <DDrawMgr/WorkerLookup.h>
 #include <DinMgr2/DirectInputMgr2.h>
 #include <DinMgr2/InputMgrPtr.h>
-#include <Dsndmgr/MidiManager.h>
 #include <Dsndmgr/SoundBuffer.h>
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>
@@ -103,6 +102,7 @@
 #include <Io/FileMem.h>
 #include <Io/MoviePlayer.h>
 #include <Lith/BDefs.h>
+#include <MidiMgr/MidiMgr.h>
 #include <NetMgr/NetMgr.h>
 #include <Pix16.h>
 #include <RectMacros.h>

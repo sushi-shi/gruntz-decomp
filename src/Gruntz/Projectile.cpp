@@ -107,7 +107,7 @@ CProjectile::CProjectile(CGameObject* owner) : CMovingLogic(owner), CWapX(owner)
 RVA(0x000def60, 0xbc)
 CProjectile::~CProjectile() {
     if (m_sound != NULL) {
-        m_sound->StopAndRewind();
+        m_sound->Stop();
         m_sound = NULL;
     }
     for (POSITION pos = m_hitList.GetHeadPosition(); pos != NULL;) {
@@ -293,7 +293,7 @@ void CProjectile::AdvanceMotion() {
         if (::PtInRect(reg->GetViewBounds(), owner->m_screenX, owner->m_screenY)) {
             LaunchSound("GRUNTZ_WINGZGRUNT_PROJECTILELOOP");
         } else if (m_sound != NULL) {
-            m_sound->StopAndRewind();
+            m_sound->Stop();
             m_sound = NULL;
         }
     }
@@ -383,7 +383,7 @@ void CProjectile::AdvanceMotion() {
     }
 
     if (m_sound != NULL) {
-        m_sound->StopAndRewind();
+        m_sound->Stop();
         m_sound = NULL;
     }
     ScanTargets(0);

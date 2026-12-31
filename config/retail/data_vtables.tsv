@@ -143,13 +143,13 @@ rva	size	name	kind	note
 0x1ef6b8	0x4	??_7SoundBuffer@@6B@	primary	
 0x1ef6bc	0x4	??_7SoundSample@@6B@	primary	
 0x1ef6c0	0x4	??_7SoundBufferInstance@@6B@	primary	
-0x1ef6c4	0x4	??_7SoundDevice@@6B@	primary	
+0x1ef6c4	0x4	??_7CDirectSoundMgr@@6B@	primary	class name inferred, not quoted: Shogo SoftSnd.dll names the derived CDirectSoundMgrStreamThread, softsound.dll names DSMStrm.cpp, the error dialog caption is DirectSoundMgr
 0x1ef6c8	0x8	??_7SoundTask@@6B@	primary	
 0x1ef6d0	0x8	??_7SoundVolumeRamp@@6B@	primary	
 0x1ef6d8	0x4	??_7StreamVoice@@6B@	primary	
 0x1ef6e0	0xc	??_7StreamVoiceFeeder@@6B@	primary	
 0x1ef6ec	0x4	??_7SoundStream@@6B@	primary	
-0x1ef6f0	0xc	??_7StreamFeeder@@6B@	primary	
+0x1ef6f0	0xc	??_7CDirectSoundMgrStream@@6B@	primary	class name inferred, not quoted: Shogo SoftSnd.dll names the derived CDirectSoundMgrStreamThread, softsound.dll names DSMStrm.cpp, the error dialog caption is DirectSoundMgr
 0x1ef700	0x40	??_7MidiSequence@@6B@	primary	
 0x1ef740	0x4	??_7CRezItmHashByName@@6B@	primary	surviving-lineage
 0x1ef744	0x4	??_7CRezTypeHash@@6B@	primary	surviving-lineage

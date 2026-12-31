@@ -4,10 +4,10 @@
 
 #include <Gruntz/GruntzWnd.h>
 
-#include <Dsndmgr/MidiManager.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/NetLobby.h>
+#include <MidiMgr/MidiMgr.h>
 #include <Wap32/Wap32.h>
 
 #include <mmsystem.h>
@@ -73,7 +73,7 @@ i32 CGruntzWnd::PreDispatchMessage(UINT msg, WPARAM wParam, LPARAM lParam) {
             if (mgr->GetMidiManager() == NULL) {
                 return 1;
             }
-            IgnoreMciNotification(wParam, lParam);
+            mgr->GetMidiManager()->HandleMciNotify(wParam, lParam);
             if (wParam != MCI_NOTIFY_SUCCESSFUL) {
                 return 1;
             }

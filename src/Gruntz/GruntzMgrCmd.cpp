@@ -4,7 +4,6 @@
 
 #include <Gruntz/GruntzMgrCmd.h>
 
-#include <Dsndmgr/MidiManager.h>
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>
 #include <Gruntz/CheatMgr.h>
@@ -35,6 +34,7 @@
 #include <Gruntz/Warlord.h>
 #include <Gruntz/WorldSoundSet.h>
 #include <Ints.h>
+#include <MidiMgr/MidiMgr.h>
 #include <Utils/MapTyped.h>
 #include <Wwd/WwdGameObjectFamily.h>
 

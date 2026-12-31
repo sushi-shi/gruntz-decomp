@@ -42,7 +42,7 @@ i32 CTriggerMgr::UpdateFrame(i32 deltaMs) {
                 }
             }
         } else if (m_rollingballLoop) {
-            m_rollingballLoop->StopAndRewind();
+            m_rollingballLoop->Stop();
             m_rollingballLoop = NULL;
         }
 
@@ -57,7 +57,7 @@ i32 CTriggerMgr::UpdateFrame(i32 deltaMs) {
                 }
             }
         } else if (m_teleportLoop) {
-            m_teleportLoop->StopAndRewind();
+            m_teleportLoop->Stop();
             m_teleportLoop = NULL;
         }
     }

@@ -3,20 +3,22 @@
 
 #include <rva.h>
 
-#include <Dsndmgr/RiffWave.h>
-#include <Rez/rezmgr.h>
+#include <Ints.h>
 
-class SoundDevice;
+#include <mmsystem.h>
+
+class CDirectSoundMgr;
 
 class SoundBuffer;
 
-struct StreamFeeder {
+class CDirectSoundMgrStream {
+public:
     virtual i32 Feed(u8* dst1, u32 bytes1, u32* filled1, u8* dst2, u32 bytes2, u32* filled2) = 0;
 
     virtual i32 ResetSource();
     virtual void OnReset();
 
-    SoundDevice* m_owner;
+    CDirectSoundMgr* m_owner;
     SoundBuffer* m_buffer;
     u32 m_writeCursor;
     u32 m_bufferBytes;
@@ -26,34 +28,19 @@ struct StreamFeeder {
     u32 m_silenceBytes;
     u8 m_silenceByte;
     u32 m_lastTickMs;
-    CRezItm* m_source;
-    b32 m_looping;
-    u32 m_sourceOffset;
-    u32 m_windowStart;
-    u32 m_windowLength;
-    u32 m_windowEnd;
 
-    inline void ConfigureWindow(CRezItm* source, u32 offset, u32 bytes) {
-        m_source = source;
-        m_looping = false;
-        m_sourceOffset = 0;
-        m_windowStart = offset;
-        m_windowLength = bytes;
-    }
+    CDirectSoundMgrStream();
 
-    i32 SeedWindow(CRezItm* source, u32 offset, u32 bytes);
-    StreamFeeder();
-
-    ~StreamFeeder();
-    i32 Initialize(
-        SoundDevice* owner,
+    ~CDirectSoundMgrStream();
+    i32 Init(
+        CDirectSoundMgr* owner,
         WAVEFORMATEX* format,
         u32 bufferBytes,
         u32 refillThresholdBytes,
         SoundBuffer* buffer,
         i32 initialTickMs
     );
-    void Reset(i32 destroyBuffer);
+    void Term(i32 destroyBuffer);
     i32 Resume();
     i32 Pause();
     i32 FillBuffer(u32 writePos, u32 bytes);
@@ -61,13 +48,6 @@ struct StreamFeeder {
     i32 Tick(i32 timestampMs);
 
     i32 PrimeBuffer(i32 timestampMs);
-};
-
-struct StreamVoiceFeeder : StreamFeeder {
-    virtual i32 Feed(u8* dst1, u32 bytes1, u32* filled1, u8* dst2, u32 bytes2, u32* filled2)
-        OVERRIDE;
-    virtual i32 ResetSource() OVERRIDE;
-    virtual void OnReset() OVERRIDE;
 };
 
 #endif // DSNDMGR_STREAMFEEDER_H

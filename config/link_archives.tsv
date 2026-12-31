@@ -4,7 +4,8 @@
 # when reading the measured link_order.tsv arrivals. No archive names
 # survive. Check the generated .pulls.tsv before revising a boundary.
 directinputmgr2	inputdevice
-baselist	directsoundmgr	gruntzsoundz	soundstream
+baselist	dsmstrm	dsnderr	dsndmgr	dsndmgsr
+midi	midimgr
 registryhelper	rezfile	rezhash	rezmgr
 debugtiming	gameapp	gamewnd
 ddpalette	ddsurface	directdrawmgr	fileimage	imagepolyclip

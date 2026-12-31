@@ -10,7 +10,7 @@
 
 class SoundStream;
 
-class SoundStream : public SoundDevice {
+class SoundStream : public CDirectSoundMgr {
 public:
     SoundStream();
     virtual ~SoundStream() OVERRIDE;
@@ -47,10 +47,5 @@ public:
 
     CLTList<StreamVoice> m_voices;
 };
-
-extern b32 g_dsoundDebugLog;
-extern b32 g_dsoundErrorDialogs;
-extern b32 g_dsoundErrorBeeps;
-extern b32 g_dsoundFormatErrors;
 
 #endif // DSNDMGR_SOUNDSTREAM_H

@@ -746,7 +746,7 @@ i32 CStatusBarMgr::UpdateStatusBar(i32 deltaMs) {
             }
         } else {
             if (m_destructWarningSound) {
-                m_destructWarningSound->StopAndRewind();
+                m_destructWarningSound->Stop();
                 m_destructWarningSound = NULL;
             }
         }

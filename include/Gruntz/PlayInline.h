@@ -6,7 +6,6 @@
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DDrawWorkerList.h>
 #include <DinMgr2/DirectInputMgr2.h>
-#include <Dsndmgr/MidiManager.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -16,6 +15,7 @@
 #include <Gruntz/Play.h>
 #include <Gruntz/Timer.h>
 #include <Gruntz/TriggerMgr.h>
+#include <MidiMgr/MidiMgr.h>
 #include <Rez/FrameClock.h>
 
 #include <string.h>

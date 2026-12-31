@@ -8,19 +8,22 @@
 #include <Dsndmgr/SoundTask.h>
 #include <Enums.h>
 
-class SoundDevice;
+class CDirectSoundMgr;
 
 class SoundSample;
 
 struct StreamVoice;
 
-class SoundDevice {
+class CDirectSoundMgr {
 public:
-    SoundDevice();
-    virtual ~SoundDevice();
+    CDirectSoundMgr();
+    virtual ~CDirectSoundMgr();
 
     IDirectSound* GetDirectSound() const {
         return m_device;
+    }
+    b32 IsInitialized() const {
+        return m_initialized;
     }
 
     void Shutdown();
@@ -32,7 +35,7 @@ public:
     i32 StartPrimaryBuffer();
     i32 CreatePrimaryBuffer();
     IDirectSoundBuffer* GetPrimary();
-    SoundSample* CreateSample(WAVEFORMATEX* format, u32 bytes, u32 flags);
+    SoundSample* CreateBuffer(WAVEFORMATEX* format, u32 bytes, u32 flags);
     SoundSample* LoadSampleFile(char* path, u32 flags, u32 loadOptions);
     SoundSample* LoadSample(RiffWaveHeader* riff, u32 flags, u32 loadOptions);
     SoundSample* LoadSampleResource(const char* name, u32 flags, u32 loadOptions);
@@ -44,6 +47,7 @@ public:
     i32 Initialize(HWND hwnd, u32 cooperativeLevel, u32 bufferFlags);
     i32 Compact();
     i32 ReacquireViaCallback();
+    i32 ReturnFalse();
     i32 SetCooperativeLevel(HWND hwnd, u32 cooperativeLevel);
 
     i32 TickVolumeRamps(i32 timestampMs);
@@ -61,7 +65,7 @@ public:
     b32 m_initialized;
     i32 m_lastRampTickMs;
 
-    i32 (SoundDevice::*m_reacquireProc)();
+    i32(__cdecl* m_reacquireProc)();
     IDirectSoundBuffer* m_primaryBuffer;
     i32 m_cooperativeLevel;
     u32 m_bufferFlags;

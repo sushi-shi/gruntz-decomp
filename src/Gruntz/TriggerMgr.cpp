@@ -2484,12 +2484,12 @@ void CTriggerMgr::DestroyAllAnims() {
 
     SoundBuffer* rollingballSound = m_rollingballLoop;
     if (rollingballSound != NULL) {
-        rollingballSound->StopAndRewind();
+        rollingballSound->Stop();
         m_rollingballLoop = NULL;
     }
     SoundBuffer* teleportSound = m_teleportLoop;
     if (teleportSound != NULL) {
-        teleportSound->StopAndRewind();
+        teleportSound->Stop();
         m_teleportLoop = NULL;
     }
     CState* state = g_gameReg->PickPausedThenPlayState();
@@ -2498,7 +2498,7 @@ void CTriggerMgr::DestroyAllAnims() {
         if (sub != NULL) {
             SoundBuffer* destructWarningSound = sub->m_destructWarningSound;
             if (destructWarningSound != NULL) {
-                destructWarningSound->StopAndRewind();
+                destructWarningSound->Stop();
                 sub->m_destructWarningSound = NULL;
             }
         }

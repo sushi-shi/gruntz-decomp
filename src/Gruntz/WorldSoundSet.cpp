@@ -244,7 +244,7 @@ void CWorldSoundSet::Stop() {
     while (pos != NULL) {
         CAmbientSound* sound = static_cast<CAmbientSound*>(m_list.GetNext(pos));
         if (sound != NULL && sound->m_sound != NULL) {
-            sound->m_sound->StopAndRewind();
+            sound->m_sound->Stop();
             sound->m_isPlaying = false;
         }
     }
@@ -480,7 +480,7 @@ void CAmbientSound::FadePlayback(b32 startPlaying, i32 volumeLevel, i32 rampMs) 
         return;
     }
     if (rampMs == 0) {
-        m_sound->StopAndRewind();
+        m_sound->Stop();
         m_isPlaying = false;
         return;
     }
@@ -537,7 +537,7 @@ void CAmbientPosSound::Update(i32 x, i32 y, b32 immediate) {
     i32 dist2 = SQR(dx) + SQR(dy);
     if (dx > 0x280 || dy > 0x280) {
         if (m_sound != NULL && m_isPlaying != false) {
-            m_sound->StopAndRewind();
+            m_sound->Stop();
             m_isPlaying = false;
         }
         return;
@@ -671,7 +671,7 @@ i32 DispatchSpotAmbientSoundLogic(CGameObject* obj) {
 
         CWorldSoundSet* set = g_gameReg->m_worldSounds;
         if (sound->m_sound != NULL) {
-            sound->m_sound->StopAndRewind();
+            sound->m_sound->Stop();
             sound->m_isPlaying = false;
         }
         if (sound->m_listNode != NULL) {

@@ -2,9 +2,9 @@
 
 #include <rva.h>
 
-#include <Dsndmgr/SoundBuffer.h>
-
 #include <ComOutRef.h>
+#include <Dsndmgr/DSndErr.h>
+#include <Dsndmgr/SoundBuffer.h>
 #include <Dsndmgr/SoundDevice.h>
 #include <Dsndmgr/SoundVolumeRamp.h>
 #include <Dsndmgr/VolumeScale.h>
@@ -22,15 +22,6 @@
 #include <stdio.h>
 #include <string.h>
 
-DATA(0x001ef698)
-const double g_volumePercentScale = 100.0;
-DATA(0x001ef6a0)
-const double g_volumeCurveUnit = 1.0;
-DATA(0x001ef6a8)
-const double g_decibelScale = 10.0;
-DATA(0x001ef6b0)
-const double g_attenuationBase = 2.0;
-
 #define DSNDMGR_FILE "C:\\Proj\\Dsndmgr\\DSNDMGR.CPP"
 
 DATA(0x00253ab8)
@@ -39,7 +30,7 @@ i32 g_volumeTable[VOLUME_PCT_MAX + 1];
 #pragma optimize("", off)
 
 RVA(0x001350b0, 0x5d)
-i32 SoundDevice::VolumeToAttenuation(i32 volumePct) {
+i32 CDirectSoundMgr::VolumeToAttenuation(i32 volumePct) {
     if (volumePct == VOLUME_PCT_MAX) {
         return DSBVOLUME_MAX;
     }
@@ -47,9 +38,8 @@ i32 SoundDevice::VolumeToAttenuation(i32 volumePct) {
         return DSBVOLUME_MIN;
     }
 
-    double ratio = acos(pow(g_volumeCurveUnit / (volumePct / g_volumePercentScale), g_decibelScale))
-                   / acos(g_attenuationBase);
-    return static_cast<i32>((-(ratio * g_volumePercentScale)));
+    double ratio = log(pow(1.0 / (volumePct / 100.0), 10.0)) / log(2.0);
+    return static_cast<i32>((-(ratio * 100.0)));
 }
 
 RVA(0x00135110, 0x8e)
@@ -63,9 +53,7 @@ i32 ConvertVolumeToPercent(i32 attenuation) {
     } else {
         decibels = static_cast<double>((attenuation / 100));
     }
-    double volume = g_volumePercentScale
-                    - (g_volumeCurveUnit - pow(g_attenuationBase, -decibels / g_decibelScale))
-                          * g_volumePercentScale;
+    double volume = 100.0 - (1.0 - pow(2.0, -decibels / 10.0)) * 100.0;
     if (attenuation < 0) {
         return static_cast<i32>(volume);
     }
@@ -75,59 +63,55 @@ i32 ConvertVolumeToPercent(i32 attenuation) {
 #pragma optimize("", on)
 
 RVA(0x001351a0, 0x23)
-void SoundDevice::BuildVolumeTable() {
+void CDirectSoundMgr::BuildVolumeTable() {
     for (i32 i = 0; i <= VOLUME_PCT_MAX; i++) {
         g_volumeTable[i] = VolumeToAttenuation(i);
     }
 }
 
 RVA(0x001351d0, 0x109)
-SoundBuffer::SoundBuffer(IDirectSoundBuffer* buffer, SoundDevice* owner) {
+SoundBuffer::SoundBuffer(IDirectSoundBuffer* buffer, CDirectSoundMgr* owner) {
 
-    m_buffer = buffer;
+    m_pDSBuffer = buffer;
     m_owner = owner;
-    m_playFlags = 0;
+    m_dwPlayFlags = 0;
     m_durationMs = 0;
     m_reacquireCb = NULL;
     m_reacquireArg = 0;
     m_baseSampleRate = 0;
     m_sampleRate = 0;
-    if (buffer == NULL) {
-        return;
-    }
-
-    DSBCAPS caps;
-    caps.dwSize = sizeof(DSBCAPS);
-    if (buffer->GetCaps(&caps) == 0) {
-        m_caps = caps.dwFlags;
-    } else {
-        m_caps = 0;
-    }
-
-    if ((m_caps & DSBCAPS_CTRLFREQUENCY) == DSBCAPS_CTRLFREQUENCY) {
-        b32 hr = buffer->GetFrequency(&m_baseFrequency) != 0;
-        if (hr) {
-            ReportError(DSNDMGR_FILE, 0x58, hr);
+    if (m_pDSBuffer != NULL) {
+        HRESULT hResult;
+        DSBCAPS caps;
+        caps.dwSize = sizeof(DSBCAPS);
+        if (buffer->GetCaps(&caps) == 0) {
+            m_caps = caps.dwFlags;
+        } else {
+            m_caps = 0;
         }
-    }
-    m_frequency = m_baseFrequency;
 
-    if ((m_caps & DSBCAPS_CTRLPAN) == DSBCAPS_CTRLPAN) {
-        b32 hr = buffer->GetPan(&m_pan) != 0;
-        if (hr) {
-            ReportError(DSNDMGR_FILE, 0x60, hr);
+        if ((m_caps & DSBCAPS_CTRLFREQUENCY) == DSBCAPS_CTRLFREQUENCY) {
+            if (hResult = buffer->GetFrequency(&m_baseFrequency) != DS_OK) {
+                ReportSoundError(DSNDMGR_FILE, 88, hResult);
+            }
         }
-    } else {
-        m_pan = DSBPAN_CENTER;
-    }
+        m_frequency = m_baseFrequency;
 
-    if ((m_caps & DSBCAPS_CTRLVOLUME) == DSBCAPS_CTRLVOLUME) {
-        b32 hr = buffer->GetVolume(&m_volume) != 0;
-        if (hr) {
-            ReportError(DSNDMGR_FILE, 0x68, hr);
+        if ((m_caps & DSBCAPS_CTRLPAN) == DSBCAPS_CTRLPAN) {
+            if (hResult = buffer->GetPan(&m_pan) != DS_OK) {
+                ReportSoundError(DSNDMGR_FILE, 96, hResult);
+            }
+        } else {
+            m_pan = DSBPAN_CENTER;
         }
-    } else {
-        m_volume = DSBVOLUME_MAX;
+
+        if ((m_caps & DSBCAPS_CTRLVOLUME) == DSBCAPS_CTRLVOLUME) {
+            if (hResult = buffer->GetVolume(&m_volume) != DS_OK) {
+                ReportSoundError(DSNDMGR_FILE, 104, hResult);
+            }
+        } else {
+            m_volume = DSBVOLUME_MAX;
+        }
     }
 }
 
@@ -138,9 +122,9 @@ SoundBuffer::~SoundBuffer() {}
 
 RVA(0x00135310, 0x2a)
 i32 SoundBuffer::Restore() {
-    b32 hr = m_buffer->Restore() != 0;
-    if (hr) {
-        ReportError(DSNDMGR_FILE, 0x7b, hr);
+    HRESULT hResult;
+    if (hResult = m_pDSBuffer->Restore() != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 123, hResult);
         return 0;
     }
     return 1;
@@ -148,7 +132,7 @@ i32 SoundBuffer::Restore() {
 
 RVA(0x00135340, 0x37)
 i32 SoundBuffer::ReacquireBuffer() {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
     if (m_reacquireCb != NULL) {
@@ -160,31 +144,30 @@ i32 SoundBuffer::ReacquireBuffer() {
 }
 
 RVA(0x00135380, 0x66)
-i32 SoundBuffer::StopAndRewind() {
-    if (m_owner->m_initialized == false) {
+i32 SoundBuffer::Stop() {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
-    b32 hr = m_buffer->Stop() != 0;
-    if (hr) {
-        ReportError(DSNDMGR_FILE, 0x99, hr);
+    HRESULT hResult;
+    if (hResult = m_pDSBuffer->Stop() != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 153, hResult);
         return 0;
     }
-    hr = m_buffer->SetCurrentPosition(0) != 0;
-    if (hr) {
-        ReportError(DSNDMGR_FILE, 0x9e, hr);
+    if (hResult = m_pDSBuffer->SetCurrentPosition(0) != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 158, hResult);
     }
     return 1;
 }
 
 RVA(0x001353f0, 0x4b)
 i32 SoundBuffer::IsPlaying() {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
     DWORD status;
-    b32 hr = m_buffer->GetStatus(&status) != 0;
-    if (hr) {
-        ReportError(DSNDMGR_FILE, 0xac, hr);
+    HRESULT hResult;
+    if (hResult = m_pDSBuffer->GetStatus(&status) != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 172, hResult);
         return 0;
     }
     if ((status & DSBSTATUS_PLAYING) == DSBSTATUS_PLAYING) {
@@ -194,14 +177,14 @@ i32 SoundBuffer::IsPlaying() {
 }
 
 RVA(0x00135440, 0x4d)
-i32 SoundBuffer::IsLooping() {
-    if (m_owner->m_initialized == false) {
+i32 SoundBuffer::IsBufferLost() {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
     DWORD status;
-    b32 hr = m_buffer->GetStatus(&status) != 0;
-    if (hr) {
-        ReportError(DSNDMGR_FILE, 0xbb, hr);
+    HRESULT hResult;
+    if (hResult = m_pDSBuffer->GetStatus(&status) != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 187, hResult);
         return 0;
     }
     if ((status & DSBSTATUS_BUFFERLOST) == DSBSTATUS_BUFFERLOST) {
@@ -214,15 +197,15 @@ i32 SoundBuffer::IsLooping() {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00135490, 0x73)
 i32 SoundBuffer::IsInHardware() {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
     DSBCAPS caps;
     memset(&caps, 0, sizeof(caps));
     caps.dwSize = sizeof(DSBCAPS);
-    b32 hr = m_buffer->GetCaps(&caps) != 0;
-    if (hr) {
-        ReportError(DSNDMGR_FILE, 0xcc, hr);
+    HRESULT hResult;
+    if (hResult = m_pDSBuffer->GetCaps(&caps) != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 204, hResult);
         return 0;
     }
     if ((caps.dwFlags & DSBCAPS_LOCHARDWARE) == DSBCAPS_LOCHARDWARE) {
@@ -233,13 +216,13 @@ i32 SoundBuffer::IsInHardware() {
 
 RVA(0x00135510, 0x25)
 void SoundBuffer::SetLooping(b32 enabled) {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return;
     }
     if (enabled) {
-        m_playFlags |= DSBPLAY_LOOPING;
+        m_dwPlayFlags |= DSBPLAY_LOOPING;
     } else {
-        m_playFlags &= ~DSBPLAY_LOOPING;
+        m_dwPlayFlags &= ~DSBPLAY_LOOPING;
     }
 }
 
@@ -247,10 +230,10 @@ void SoundBuffer::SetLooping(b32 enabled) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00135540, 0x1a)
 i32 SoundBuffer::IsLoopingEnabled() {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
-    if ((m_playFlags & DSBPLAY_LOOPING) == DSBPLAY_LOOPING) {
+    if ((m_dwPlayFlags & DSBPLAY_LOOPING) == DSBPLAY_LOOPING) {
         return 1;
     }
     return 0;
@@ -258,15 +241,15 @@ i32 SoundBuffer::IsLoopingEnabled() {
 
 RVA(0x00135560, 0x58)
 i32 SoundBuffer::SetVolume(i32 attenuation) {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
     if ((m_caps & DSBCAPS_CTRLVOLUME) != DSBCAPS_CTRLVOLUME) {
         return 0;
     }
-    b32 hr = m_buffer->SetVolume(attenuation) != 0;
-    if (hr) {
-        ReportError(DSNDMGR_FILE, 0xf6, hr);
+    HRESULT hResult;
+    if (hResult = m_pDSBuffer->SetVolume(attenuation) != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 246, hResult);
         return 0;
     }
     return 1;
@@ -274,7 +257,7 @@ i32 SoundBuffer::SetVolume(i32 attenuation) {
 
 RVA(0x001355c0, 0x23)
 i32 SoundBuffer::SetVolumePercent(i32 volumePct) {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
     return SetVolume(g_volumeTable[volumePct]);
@@ -282,13 +265,13 @@ i32 SoundBuffer::SetVolumePercent(i32 volumePct) {
 
 RVA(0x001355f0, 0x42)
 i32 SoundBuffer::GetVolume() {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
     long attenuation;
-    b32 hr = m_buffer->GetVolume(&attenuation) != 0;
-    if (hr) {
-        ReportError(DSNDMGR_FILE, 0x10e, hr);
+    HRESULT hResult;
+    if (hResult = m_pDSBuffer->GetVolume(&attenuation) != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 270, hResult);
         return 0;
     }
     return attenuation;
@@ -296,7 +279,7 @@ i32 SoundBuffer::GetVolume() {
 
 RVA(0x00135640, 0x1c)
 i32 SoundBuffer::GetVolumePercent() {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
     return ConvertVolumeToPercent(GetVolume());
@@ -304,11 +287,10 @@ i32 SoundBuffer::GetVolumePercent() {
 
 RVA(0x00135660, 0xe0)
 i32 SoundBuffer::RampVolumeTo(i32 targetVolumePct, i32 durationMs, b32 stopAndRewind) {
-    SoundDevice* owner = m_owner;
-    if (owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
-    owner->m_volumeRamps.RemoveMatching(this, SOUND_TASK_TAG_VOLUME_RAMP);
+    m_owner->m_volumeRamps.RemoveMatching(this, SOUND_TASK_TAG_VOLUME_RAMP);
 
     if (durationMs == 0) {
         SetVolumePercent(targetVolumePct);
@@ -332,15 +314,15 @@ i32 SoundBuffer::RampVolumeTo(i32 targetVolumePct, i32 durationMs, b32 stopAndRe
 
 RVA(0x00135740, 0x55)
 i32 SoundBuffer::SetPan(i32 pan) {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
     if ((m_caps & DSBCAPS_CTRLPAN) != DSBCAPS_CTRLPAN) {
         return 0;
     }
-    b32 hr = m_buffer->SetPan(pan) != 0;
-    if (hr) {
-        ReportError(DSNDMGR_FILE, 0x141, hr);
+    HRESULT hResult;
+    if (hResult = m_pDSBuffer->SetPan(pan) != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 321, hResult);
         return 0;
     }
     return 1;
@@ -348,7 +330,7 @@ i32 SoundBuffer::SetPan(i32 pan) {
 
 RVA(0x001357a0, 0x42)
 i32 SoundBuffer::SetPanPercent(i32 panPct) {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
     if (panPct >= 0) {
@@ -359,13 +341,13 @@ i32 SoundBuffer::SetPanPercent(i32 panPct) {
 
 RVA(0x001357f0, 0x42)
 i32 SoundBuffer::GetPan() {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
     long pan;
-    b32 hr = m_buffer->GetPan(&pan) != 0;
-    if (hr) {
-        ReportError(DSNDMGR_FILE, 0x15e, hr);
+    HRESULT hResult;
+    if (hResult = m_pDSBuffer->GetPan(&pan) != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 350, hResult);
         return 0;
     }
     return pan;
@@ -375,7 +357,7 @@ i32 SoundBuffer::GetPan() {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00135840, 0x3b)
 i32 SoundBuffer::GetPanPercent() {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
     i32 pan = GetPan();
@@ -390,15 +372,15 @@ i32 SoundBuffer::GetPanPercent() {
 
 RVA(0x00135880, 0x60)
 i32 SoundBuffer::SetFrequency(u32 frequency) {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
     if ((m_caps & DSBCAPS_CTRLFREQUENCY) != DSBCAPS_CTRLFREQUENCY) {
         return 0;
     }
-    i32 hr = m_buffer->SetFrequency(frequency);
-    if (hr) {
-        ReportError(DSNDMGR_FILE, 0x180, hr);
+    HRESULT hResult = m_pDSBuffer->SetFrequency(frequency);
+    if (hResult != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 384, hResult);
         return 0;
     }
     m_frequency = frequency;
@@ -409,7 +391,7 @@ i32 SoundBuffer::SetFrequency(u32 frequency) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001358e0, 0x11)
 u32 SoundBuffer::GetFrequency() {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
     return m_frequency;
@@ -419,7 +401,7 @@ u32 SoundBuffer::GetFrequency() {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00135900, 0x11)
 u32 SoundBuffer::GetBaseFrequency() {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
     return m_baseFrequency;
@@ -427,11 +409,11 @@ u32 SoundBuffer::GetBaseFrequency() {
 
 RVA(0x00135920, 0x80)
 i32 SoundBuffer::SetFrequencyOffsetPercent(i32 percentOffset) {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
     i32 frequency =
-        percentOffset * static_cast<i32>(m_baseFrequency) / 100 + static_cast<i32>(m_baseFrequency);
+        static_cast<i32>(m_baseFrequency) * percentOffset / 100 + static_cast<i32>(m_baseFrequency);
     if (static_cast<u32>(frequency) >= DSBFREQUENCY_MAX) {
         frequency = DSBFREQUENCY_MAX - 1;
     }
@@ -439,7 +421,7 @@ i32 SoundBuffer::SetFrequencyOffsetPercent(i32 percentOffset) {
         frequency = DSBFREQUENCY_MIN + 1;
     }
     i32 result = SetFrequency(frequency);
-    m_sampleRate = percentOffset * m_baseSampleRate / 100 + m_baseSampleRate;
+    SetSampleRate(m_baseSampleRate * percentOffset / 100 + m_baseSampleRate);
     UpdateDuration();
     return result;
 }
@@ -451,12 +433,12 @@ void SoundBuffer::UpdateDuration() {
 
 RVA(0x001359c0, 0x54)
 i32 SoundBuffer::Unlock(u8* audioPtr1, u32 audioBytes1, u8* audioPtr2, u32 audioBytes2) {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
-    b32 hr = m_buffer->Unlock(audioPtr1, audioBytes1, audioPtr2, audioBytes2) != 0;
-    if (hr) {
-        ReportError(DSNDMGR_FILE, 0x1bb, hr);
+    HRESULT hResult;
+    if (hResult = m_pDSBuffer->Unlock(audioPtr1, audioBytes1, audioPtr2, audioBytes2) != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 443, hResult);
         return 0;
     }
     return 1;
@@ -464,12 +446,12 @@ i32 SoundBuffer::Unlock(u8* audioPtr1, u32 audioBytes1, u8* audioPtr2, u32 audio
 
 RVA(0x00135a20, 0x4a)
 i32 SoundBuffer::GetCurrentPosition(DWORD* playCursor, DWORD* writeCursor) {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
-    b32 hr = m_buffer->GetCurrentPosition(playCursor, writeCursor) != 0;
-    if (hr) {
-        ReportError(DSNDMGR_FILE, 0x1c8, hr);
+    HRESULT hResult;
+    if (hResult = m_pDSBuffer->GetCurrentPosition(playCursor, writeCursor) != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 456, hResult);
         return 0;
     }
     return 1;
@@ -477,12 +459,12 @@ i32 SoundBuffer::GetCurrentPosition(DWORD* playCursor, DWORD* writeCursor) {
 
 RVA(0x00135a70, 0x45)
 i32 SoundBuffer::SetCurrentPosition(u32 position) {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
-    b32 hr = m_buffer->SetCurrentPosition(position) != 0;
-    if (hr) {
-        ReportError(DSNDMGR_FILE, 0x1d5, hr);
+    HRESULT hResult;
+    if (hResult = m_pDSBuffer->SetCurrentPosition(position) != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 469, hResult);
         return 0;
     }
     return 1;
@@ -490,23 +472,23 @@ i32 SoundBuffer::SetCurrentPosition(u32 position) {
 
 RVA(0x00135ac0, 0x4f)
 i32 SoundBuffer::GetFormat(WAVEFORMATEX* outFormat, u32 formatBytes, DWORD* writtenBytes) {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
-    b32 hr = m_buffer->GetFormat(outFormat, formatBytes, writtenBytes) != 0;
-    if (hr) {
-        ReportError(DSNDMGR_FILE, 0x1e2, hr);
+    HRESULT hResult;
+    if (hResult = m_pDSBuffer->GetFormat(outFormat, formatBytes, writtenBytes) != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 482, hResult);
         return 0;
     }
     return 1;
 }
 
 RVA(0x00135b10, 0x6b)
-SoundSample::SoundSample(IDirectSoundBuffer* buffer, SoundDevice* owner)
+SoundSample::SoundSample(IDirectSoundBuffer* buffer, CDirectSoundMgr* owner)
     : SoundBufferInstance(buffer, owner) {
 
-    ((&m_instances))->InsertFirst(&m_instanceNode);
-    m_reusable = true;
+    m_instances.InsertFirst(&m_instanceNode);
+    SetReusable(true);
 }
 
 RVA_COMPGEN(0x00135b80, 0x1e, ??_GSoundSample@@UAEPAXI@Z)
@@ -514,42 +496,43 @@ RVA_COMPGEN(0x00135b80, 0x1e, ??_GSoundSample@@UAEPAXI@Z)
 RVA_COMPGEN(0x00135ba0, 0x1, ??1?$CLTList@USoundBufferNode@@@@QAE@XZ)
 RVA(0x00135bb0, 0x63)
 SoundSample::~SoundSample() {
-    while (m_instances.GetFirst() != NULL) {
-        DestroyInstance(m_instances.GetFirst()->m_buffer);
+    SoundBufferNode* node = m_instances.GetFirst();
+    while (node) {
+        DestroyInstance(node->m_buffer);
+        node = m_instances.GetFirst();
     }
 }
 
 RVA(0x00135c20, 0xf6)
 SoundBuffer* SoundSample::CreateInstance(b32 reusable) {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return NULL;
     }
-    SoundBufferInstance* instance = new SoundBufferInstance(m_buffer, m_owner, this);
+    SoundBufferInstance* instance = new SoundBufferInstance(m_pDSBuffer, m_owner, this);
     if (instance == NULL) {
         return NULL;
     }
-    IDirectSound* device = m_owner->GetDirectSound();
-    b32 hr = device->DuplicateSoundBuffer(m_buffer, &instance->m_buffer) != 0;
-    if (hr) {
-        ReportError(DSNDMGR_FILE, 0x217, hr);
+    HRESULT hResult;
+    if (hResult =
+            m_owner->m_device->DuplicateSoundBuffer(m_pDSBuffer, &instance->m_pDSBuffer) != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 535, hResult);
         return NULL;
     }
-    ((&m_instances))->InsertFirst(&instance->m_instanceNode);
-    instance->m_reusable = reusable;
+    m_instances.InsertFirst(&instance->m_instanceNode);
+    instance->SetReusable(reusable);
     return instance;
 }
 
 RVA(0x00135d20, 0x47)
 void SoundSample::DestroyInstance(SoundBuffer* instance) {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return;
     }
     if (instance != this) {
-        IDirectSoundBuffer* buffer = instance->m_buffer;
-        buffer->Release();
-        instance->m_buffer = NULL;
+        instance->m_pDSBuffer->Release();
+        instance->m_pDSBuffer = NULL;
     }
-    ((&m_instances))->Delete(&instance->m_instanceNode);
+    m_instances.Delete(&instance->m_instanceNode);
     if (instance != this) {
         delete instance;
     }
@@ -557,20 +540,15 @@ void SoundSample::DestroyInstance(SoundBuffer* instance) {
 
 RVA(0x00135d70, 0x92)
 SoundBuffer* SoundSample::AcquireInstance() {
-    if (!m_owner->m_initialized) {
+    if (!m_owner->IsInitialized()) {
         return NULL;
     }
     SoundBufferNode* node = m_instances.GetFirst();
-    if (node) {
-        while (true) {
-            if (node->m_buffer->m_reusable && node->m_buffer->IsPlaying() == 0) {
-                break;
-            }
-            node = static_cast<SoundBufferNode*>(node->Next());
-            if (!node) {
-                break;
-            }
+    while (node) {
+        if (node->m_buffer->IsAvailable()) {
+            break;
         }
+        node = node->Next();
     }
     SoundBuffer* instance;
     if (!node) {
@@ -597,7 +575,7 @@ SoundBuffer* SoundSample::AcquireInstance() {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00135e10, 0x124)
 i32 SoundBuffer::LoadFromFile(FILE* file, u32 bytes, i32 offset) {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
     if (offset != -1) {
@@ -610,7 +588,7 @@ i32 SoundBuffer::LoadFromFile(FILE* file, u32 bytes, i32 offset) {
     DWORD audioBytes1;
     u8* audioPtr2;
     DWORD audioBytes2;
-    i32 hr = m_buffer->Lock(
+    HRESULT hResult = m_pDSBuffer->Lock(
         0,
         bytes,
         PtrOut(&audioPtr1),
@@ -619,8 +597,8 @@ i32 SoundBuffer::LoadFromFile(FILE* file, u32 bytes, i32 offset) {
         &audioBytes2,
         DSBLOCK_FROMWRITECURSOR
     );
-    if (hr != 0) {
-        ReportError(DSNDMGR_FILE, 0x27c, hr);
+    if (hResult != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 636, hResult);
         return 0;
     }
 
@@ -635,9 +613,9 @@ i32 SoundBuffer::LoadFromFile(FILE* file, u32 bytes, i32 offset) {
         }
     }
 
-    hr = m_buffer->Unlock(audioPtr1, audioBytes1, audioPtr2, audioBytes2);
-    if (hr != 0) {
-        ReportError(DSNDMGR_FILE, 0x295, hr);
+    hResult = m_pDSBuffer->Unlock(audioPtr1, audioBytes1, audioPtr2, audioBytes2);
+    if (hResult != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 661, hResult);
         return 0;
     }
     return 1;
@@ -645,7 +623,7 @@ i32 SoundBuffer::LoadFromFile(FILE* file, u32 bytes, i32 offset) {
 
 RVA(0x00135f40, 0x169)
 i32 SoundBuffer::LockConvert(u8* sourceAudio, u32 lockBytes, b32 convert16To8) {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
 
@@ -653,18 +631,18 @@ i32 SoundBuffer::LockConvert(u8* sourceAudio, u32 lockBytes, b32 convert16To8) {
     u8* audioPtr2;
     DWORD audioBytes1;
     DWORD audioBytes2;
-    i32 hr = m_buffer->Lock(
-                 0,
-                 lockBytes,
-                 PtrOut(&audioPtr1),
-                 &audioBytes1,
-                 PtrOut(&audioPtr2),
-                 &audioBytes2,
-                 DSBLOCK_ENTIREBUFFER
-             )
-             != 0;
-    if (hr) {
-        ReportError(DSNDMGR_FILE, 0x2bd, hr);
+    HRESULT hResult;
+    if (hResult = m_pDSBuffer->Lock(
+                      0,
+                      lockBytes,
+                      PtrOut(&audioPtr1),
+                      &audioBytes1,
+                      PtrOut(&audioPtr2),
+                      &audioBytes2,
+                      DSBLOCK_ENTIREBUFFER
+                  )
+                  != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 701, hResult);
         return 0;
     }
 
@@ -705,9 +683,8 @@ i32 SoundBuffer::LockConvert(u8* sourceAudio, u32 lockBytes, b32 convert16To8) {
         }
     }
 
-    hr = m_buffer->Unlock(audioPtr1, audioBytes1, audioPtr2, audioBytes2) != 0;
-    if (hr) {
-        ReportError(DSNDMGR_FILE, 0x2e1, hr);
+    if (hResult = m_pDSBuffer->Unlock(audioPtr1, audioBytes1, audioPtr2, audioBytes2) != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 737, hResult);
         return 0;
     }
     return 1;
@@ -717,7 +694,7 @@ i32 SoundBuffer::LockConvert(u8* sourceAudio, u32 lockBytes, b32 convert16To8) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001360b0, 0x1e)
 i32 SoundSample::Play() {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
     SoundBuffer* item = AcquireInstance();
@@ -729,7 +706,7 @@ i32 SoundSample::Play() {
 
 RVA(0x001360d0, 0x7e)
 i32 SoundSample::AcquireAndPlay(i32 volumePct, i32 panPct, i32 frequencyOffsetPct, b32 looping) {
-    if (!m_owner->m_initialized) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
     SoundBuffer* instance = AcquireInstance();
@@ -755,37 +732,38 @@ i32 SoundSample::AcquireAndPlay(i32 volumePct, i32 panPct, i32 frequencyOffsetPc
 
 RVA(0x00136150, 0x22)
 void SoundSample::StopAllInstances() {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return;
     }
-    for (SoundBufferNode* node = m_instances.GetFirst(); node != NULL;
-         node = static_cast<SoundBufferNode*>(node->Next())) {
-        node->m_buffer->StopAndRewind();
+    SoundBufferNode* node = m_instances.GetFirst();
+    while (node) {
+        node->m_buffer->Stop();
+        node = node->Next();
     }
 }
 
 RVA(0x00136180, 0x86)
 SoundBufferInstance::SoundBufferInstance(
     IDirectSoundBuffer* buffer,
-    SoundDevice* owner,
+    CDirectSoundMgr* owner,
     SoundBuffer* original
 )
     : SoundBuffer(buffer, owner) {
     m_instanceNode.m_buffer = this;
     m_restoreSource = original;
     m_reusable = true;
-    m_sampleCount = original->m_sampleCount;
-    m_reacquireCb = original->m_reacquireCb;
-    m_reacquireArg = original->m_reacquireArg;
-    m_sampleRate = original->m_sampleRate;
-    m_baseSampleRate = original->m_baseSampleRate;
+    SetSampleCount(original->GetSampleCount());
+    SetReacquireCallback(original->GetReacquireCallback());
+    SetReacquireArg(original->GetReacquireArg());
+    SetSampleRate(original->GetSampleRate());
+    SetBaseSampleRate(original->GetBaseSampleRate());
     UpdateDuration();
 }
 
 RVA_COMPGEN(0x00136210, 0x1e, ??_GSoundBufferInstance@@UAEPAXI@Z)
 
 RVA(0x00136230, 0x2d)
-SoundBufferInstance::SoundBufferInstance(IDirectSoundBuffer* buffer, SoundDevice* owner)
+SoundBufferInstance::SoundBufferInstance(IDirectSoundBuffer* buffer, CDirectSoundMgr* owner)
     : SoundBuffer(buffer, owner) {
 
     m_instanceNode.m_buffer = this;
@@ -798,23 +776,22 @@ SoundBufferInstance::~SoundBufferInstance() {}
 
 RVA(0x00136270, 0x8b)
 i32 SoundBuffer::Play() {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
-    b32 hr = m_buffer->Play(0, 0, m_playFlags) != 0;
-    if (hr != false) {
-        if (hr == DSERR_BUFFERLOST) {
-            if (m_restoreSource->ReacquireBuffer() != 0) {
-                b32 hr2 = m_buffer->Play(0, 0, m_playFlags) != 0;
-                if (hr2 == false) {
-                    return 1;
+    HRESULT hResult;
+    if (hResult = m_pDSBuffer->Play(0, 0, m_dwPlayFlags) != DS_OK) {
+        if (hResult == DSERR_BUFFERLOST) {
+            if (m_restoreSource->ReacquireBuffer()) {
+                if (hResult = m_pDSBuffer->Play(0, 0, m_dwPlayFlags) != DS_OK) {
+                    ReportSoundError(DSNDMGR_FILE, 844, hResult);
+                    return 0;
                 }
-                ReportError(DSNDMGR_FILE, 0x34c, hr2);
-                return 0;
+                return 1;
             }
-        } else {
-            ReportError(DSNDMGR_FILE, 0x356, hr);
+            return 0;
         }
+        ReportSoundError(DSNDMGR_FILE, 854, hResult);
         return 0;
     }
     return 1;
@@ -822,7 +799,7 @@ i32 SoundBuffer::Play() {
 
 RVA(0x00136300, 0x6f)
 i32 SoundBuffer::ApplyAndPlay(i32 volumePct, i32 panPct, i32 frequencyOffsetPct, b32 looping) {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
     b32 ok = true;
@@ -852,50 +829,47 @@ i32 SoundBuffer::Lock(
     DWORD* audioBytes2,
     u32 flags
 ) {
-    if (m_owner->m_initialized == false) {
+    if (!m_owner->IsInitialized()) {
         return 0;
     }
-    i32 hr = m_buffer->Lock(
-                 offset,
-                 bytes,
-                 PtrOut(audioPtr1),
-                 audioBytes1,
-                 PtrOut(audioPtr2),
-                 audioBytes2,
-                 flags
-             )
-             != 0;
-    if (hr != 0) {
-
-        if (hr == DSERR_BUFFERLOST) {
-            if (m_restoreSource->ReacquireBuffer() != 0) {
-                hr = m_buffer->Lock(
-                         offset,
-                         bytes,
-                         PtrOut(audioPtr1),
-                         audioBytes1,
-                         PtrOut(audioPtr2),
-                         audioBytes2,
-                         flags
-                     )
-                     != 0;
-                if (hr != 0) {
-                    ReportError(DSNDMGR_FILE, 0x37c, hr);
+    HRESULT hResult;
+    if (hResult = m_pDSBuffer->Lock(
+                      offset,
+                      bytes,
+                      PtrOut(audioPtr1),
+                      audioBytes1,
+                      PtrOut(audioPtr2),
+                      audioBytes2,
+                      flags
+                  )
+                  != DS_OK) {
+        if (hResult == DSERR_BUFFERLOST) {
+            if (m_restoreSource->ReacquireBuffer()) {
+                if (hResult = m_pDSBuffer->Lock(
+                                  offset,
+                                  bytes,
+                                  PtrOut(audioPtr1),
+                                  audioBytes1,
+                                  PtrOut(audioPtr2),
+                                  audioBytes2,
+                                  flags
+                              )
+                              != DS_OK) {
+                    ReportSoundError(DSNDMGR_FILE, 892, hResult);
                     return 0;
                 }
-            } else {
-                return 0;
+                return 1;
             }
-        } else {
-            ReportError(DSNDMGR_FILE, 0x386, hr);
             return 0;
         }
+        ReportSoundError(DSNDMGR_FILE, 902, hResult);
+        return 0;
     }
     return 1;
 }
 
 RVA(0x00136440, 0x74)
-SoundDevice::SoundDevice() {
+CDirectSoundMgr::CDirectSoundMgr() {
 
     m_initialized = false;
     BuildVolumeTable();
@@ -906,12 +880,12 @@ SoundDevice::SoundDevice() {
     m_force8Bit = false;
 }
 
-RVA_COMPGEN(0x001364c0, 0x1e, ??_GSoundDevice@@UAEPAXI@Z)
+RVA_COMPGEN(0x001364c0, 0x1e, ??_GCDirectSoundMgr@@UAEPAXI@Z)
 
 RVA_COMPGEN(0x001364e0, 0x1, ??1?$CLTList@VSoundSample@@@@QAE@XZ)
 RVA_COMPGEN(0x001364f0, 0x1, ??1SoundTaskList@@QAE@XZ)
 RVA(0x00136500, 0x43)
-SoundDevice::~SoundDevice() {
+CDirectSoundMgr::~CDirectSoundMgr() {
 
     if (m_initialized) {
         Shutdown();
@@ -919,14 +893,13 @@ SoundDevice::~SoundDevice() {
 }
 
 RVA(0x00136550, 0x8c)
-i32 SoundDevice::Initialize(HWND hwnd, u32 cooperativeLevel, u32 bufferFlags) {
-    b32 createFailed = DirectSoundCreate(NULL, &m_device, NULL) != 0;
-    if (createFailed) {
+i32 CDirectSoundMgr::Initialize(HWND hwnd, u32 cooperativeLevel, u32 bufferFlags) {
+    HRESULT hResult;
+    if (hResult = DirectSoundCreate(NULL, &m_device, NULL) != DS_OK) {
         return 0;
     }
-    b32 hr = m_device->SetCooperativeLevel(hwnd, cooperativeLevel) != 0;
-    if (hr) {
-        SoundBuffer::ReportError(DSNDMGR_FILE, 0x3b0, hr);
+    if (hResult = m_device->SetCooperativeLevel(hwnd, cooperativeLevel) != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 944, hResult);
         m_device->Release();
         return 0;
     }
@@ -938,9 +911,9 @@ i32 SoundDevice::Initialize(HWND hwnd, u32 cooperativeLevel, u32 bufferFlags) {
 }
 
 RVA(0x001365e0, 0xf)
-i32 SoundDevice::ReacquireViaCallback() {
+i32 CDirectSoundMgr::ReacquireViaCallback() {
     if (m_reacquireProc != NULL) {
-        return (this->*m_reacquireProc)();
+        return m_reacquireProc();
     }
     return 0;
 }
@@ -948,13 +921,13 @@ i32 SoundDevice::ReacquireViaCallback() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001365f0, 0x57)
-i32 SoundDevice::SetCooperativeLevel(HWND hwnd, u32 cooperativeLevel) {
-    if (m_initialized == false) {
+i32 CDirectSoundMgr::SetCooperativeLevel(HWND hwnd, u32 cooperativeLevel) {
+    if (!IsInitialized()) {
         return 0;
     }
-    b32 hr = m_device->SetCooperativeLevel(hwnd, cooperativeLevel) != 0;
-    if (hr) {
-        SoundBuffer::ReportError(DSNDMGR_FILE, 0x3cf, hr);
+    HRESULT hResult;
+    if (hResult = m_device->SetCooperativeLevel(hwnd, cooperativeLevel) != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 975, hResult);
         return 0;
     }
     m_cooperativeLevel = cooperativeLevel;
@@ -964,20 +937,20 @@ i32 SoundDevice::SetCooperativeLevel(HWND hwnd, u32 cooperativeLevel) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00136650, 0x37)
-i32 SoundDevice::Compact() {
-    if (m_initialized == false) {
+i32 CDirectSoundMgr::Compact() {
+    if (!IsInitialized()) {
         return 0;
     }
-    b32 hr = m_device->Compact() != 0;
-    if (hr) {
-        SoundBuffer::ReportError(DSNDMGR_FILE, 0x3dc, hr);
+    HRESULT hResult;
+    if (hResult = m_device->Compact() != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 988, hResult);
         return 0;
     }
     return 1;
 }
 
 RVA(0x00136690, 0x58)
-void SoundDevice::Shutdown() {
+void CDirectSoundMgr::Shutdown() {
     if (m_initialized) {
         SoundSample* node = m_samples.GetFirst();
         while (node) {
@@ -993,67 +966,54 @@ void SoundDevice::Shutdown() {
 }
 
 RVA(0x001366f0, 0x168)
-SoundSample* SoundDevice::CreateSample(WAVEFORMATEX* format, u32 bytes, u32 flags) {
-    WAVEFORMATEX bufferFormat;
-    IDirectSoundBuffer* directSoundBuffer;
-    DSBUFFERDESC bufferDesc;
-    i32 hr;
-    SoundSample* result;
-
-    if (m_initialized == false) {
-        result = NULL;
-        goto done;
+SoundSample* CDirectSoundMgr::CreateBuffer(WAVEFORMATEX* format, u32 bytes, u32 flags) {
+    if (!IsInitialized()) {
+        return NULL;
     }
     if (bytes == 0) {
-        result = NULL;
-        goto done;
+        return NULL;
     }
     if (format == NULL) {
-        result = NULL;
-        goto done;
+        return NULL;
     }
     if (format->wFormatTag != WAVE_FORMAT_PCM) {
-        result = NULL;
-        goto done;
+        return NULL;
     }
 
-    bufferFormat = *format;
+    WAVEFORMATEX bufferFormat;
+    memcpy(&bufferFormat, format, sizeof(WAVEFORMATEX));
     bufferFormat.cbSize = 0;
 
+    DSBUFFERDESC bufferDesc;
     memset(&bufferDesc, 0, sizeof(DSBUFFERDESC));
     bufferDesc.dwSize = sizeof(bufferDesc);
     bufferDesc.dwFlags = flags;
     bufferDesc.dwBufferBytes = bytes;
     bufferDesc.lpwfxFormat = &bufferFormat;
 
-    hr = m_device->CreateSoundBuffer(&bufferDesc, &directSoundBuffer, NULL) != 0;
-    if (hr) {
-        SoundBuffer::ReportError(DSNDMGR_FILE, 0x422, hr);
-        result = NULL;
-        goto done;
+    IDirectSoundBuffer* directSoundBuffer;
+    HRESULT hResult;
+    if (hResult = m_device->CreateSoundBuffer(&bufferDesc, &directSoundBuffer, NULL) != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 1058, hResult);
+        return NULL;
     }
     if (directSoundBuffer == NULL) {
-        result = NULL;
-        goto done;
+        return NULL;
     }
 
-    {
-        SoundSample* sample = new SoundSample(directSoundBuffer, this);
-        sample->m_baseFrequency = bufferFormat.nSamplesPerSec;
-        m_samples.InsertFirst(sample);
-        sample->m_baseSampleRate = format->nAvgBytesPerSec;
-        sample->m_sampleRate = format->nAvgBytesPerSec;
-        sample->m_sampleCount = bytes;
-        sample->UpdateDuration();
-        result = sample;
-    }
-done:
-    return result;
+    SoundSample* sample = new SoundSample(directSoundBuffer, this);
+    sample->m_baseFrequency = bufferFormat.nSamplesPerSec;
+    m_samples.InsertFirst(sample);
+    sample->SetBaseSampleRate(format->nAvgBytesPerSec);
+    sample->SetSampleRate(format->nAvgBytesPerSec);
+    sample->SetSampleCount(bytes);
+    sample->UpdateDuration();
+    return sample;
 }
 
 RVA(0x00136860, 0xa9)
-SoundSample* SoundDevice::LoadSampleFile(char* path, u32 flags, u32 loadOptions) {
-    if (m_initialized == false) {
+SoundSample* CDirectSoundMgr::LoadSampleFile(char* path, u32 flags, u32 loadOptions) {
+    if (!IsInitialized()) {
         return NULL;
     }
     FILE* file = fopen(path, "rb");
@@ -1076,8 +1036,8 @@ SoundSample* SoundDevice::LoadSampleFile(char* path, u32 flags, u32 loadOptions)
 }
 
 RVA(0x00136910, 0x119)
-SoundSample* SoundDevice::LoadSample(RiffWaveHeader* riff, u32 flags, u32 loadOptions) {
-    if (m_initialized == false) {
+SoundSample* CDirectSoundMgr::LoadSample(RiffWaveHeader* riff, u32 flags, u32 loadOptions) {
+    if (!IsInitialized()) {
         return NULL;
     }
     if (riff == NULL) {
@@ -1108,7 +1068,7 @@ SoundSample* SoundDevice::LoadSample(RiffWaveHeader* riff, u32 flags, u32 loadOp
         format->nBlockAlign >>= 1;
     }
 
-    SoundSample* sample = CreateSample(format, dataBytes, flags);
+    SoundSample* sample = CreateBuffer(format, dataBytes, flags);
     if (sample == NULL) {
         return NULL;
     }
@@ -1122,8 +1082,8 @@ SoundSample* SoundDevice::LoadSample(RiffWaveHeader* riff, u32 flags, u32 loadOp
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00136a30, 0x76)
-SoundSample* SoundDevice::LoadSampleResource(const char* name, u32 flags, u32 loadOptions) {
-    if (m_initialized == false) {
+SoundSample* CDirectSoundMgr::LoadSampleResource(const char* name, u32 flags, u32 loadOptions) {
+    if (!IsInitialized()) {
         return NULL;
     }
 
@@ -1145,8 +1105,8 @@ SoundSample* SoundDevice::LoadSampleResource(const char* name, u32 flags, u32 lo
 }
 
 RVA(0x00136ab0, 0x41)
-i32 SoundDevice::ValidateRestore(SoundBuffer* buffer, WAVEFORMATEX* format, u32 formatBytes) {
-    if (m_initialized == false) {
+i32 CDirectSoundMgr::ValidateRestore(SoundBuffer* buffer, WAVEFORMATEX* format, u32 formatBytes) {
+    if (!IsInitialized()) {
         return 0;
     }
     if (formatBytes == 0) {
@@ -1158,17 +1118,20 @@ i32 SoundDevice::ValidateRestore(SoundBuffer* buffer, WAVEFORMATEX* format, u32 
     if (format->wFormatTag != WAVE_FORMAT_PCM) {
         return 0;
     }
-    return buffer->Restore() != 0;
+    if (!buffer->Restore()) {
+        return 0;
+    }
+    return 1;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00136b00, 0xc2)
-i32 SoundDevice::ReloadFile(SoundBuffer* buffer, char* path, u32 loadOptions) {
-    if (m_initialized == false) {
+i32 CDirectSoundMgr::ReloadFile(SoundBuffer* buffer, char* path, u32 loadOptions) {
+    if (!IsInitialized()) {
         return 0;
     }
-    if (buffer->IsLooping() == 0) {
+    if (buffer->IsBufferLost() == 0) {
         return 1;
     }
     FILE* fp = fopen(path, "rb");
@@ -1191,14 +1154,14 @@ i32 SoundDevice::ReloadFile(SoundBuffer* buffer, char* path, u32 loadOptions) {
 }
 
 RVA(0x00136bd0, 0x110)
-i32 SoundDevice::ReloadRiff(SoundBuffer* buffer, RiffWaveHeader* riff, u32 loadOptions) {
-    if (m_initialized == false) {
+i32 CDirectSoundMgr::ReloadRiff(SoundBuffer* buffer, RiffWaveHeader* riff, u32 loadOptions) {
+    if (!IsInitialized()) {
         return 0;
     }
     if (riff == NULL) {
         return 0;
     }
-    if (buffer->IsLooping() == 0) {
+    if (buffer->IsBufferLost() == 0) {
         return 1;
     }
 
@@ -1229,17 +1192,20 @@ i32 SoundDevice::ReloadRiff(SoundBuffer* buffer, RiffWaveHeader* riff, u32 loadO
     if (ValidateRestore(buffer, format, dataBytes) == 0) {
         return 0;
     }
-    return buffer->LockConvert(data, dataBytes, convert16To8) != 0;
+    if (buffer->LockConvert(data, dataBytes, convert16To8) == 0) {
+        return 0;
+    }
+    return 1;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00136ce0, 0x92)
-i32 SoundDevice::ReloadResource(SoundBuffer* buffer, const char* name, u32 loadOptions) {
-    if (m_initialized == false) {
+i32 CDirectSoundMgr::ReloadResource(SoundBuffer* buffer, const char* name, u32 loadOptions) {
+    if (!IsInitialized()) {
         return 0;
     }
-    if (buffer->IsLooping() == 0) {
+    if (buffer->IsBufferLost() == 0) {
         return 1;
     }
 
@@ -1261,33 +1227,32 @@ i32 SoundDevice::ReloadResource(SoundBuffer* buffer, const char* name, u32 loadO
 }
 
 RVA(0x00136d80, 0x56)
-void SoundDevice::DestroyBuffer(SoundBuffer* buffer) {
-    if (m_initialized) {
-
-        m_volumeRamps.RemoveMatching(buffer, SOUND_TASK_TAG_ALL);
-        SAFE_RELEASE(buffer->m_buffer);
-        m_samples.Delete(buffer);
-        if (buffer) {
-            delete buffer;
-        }
+void CDirectSoundMgr::DestroyBuffer(SoundBuffer* buffer) {
+    if (!IsInitialized()) {
+        return;
     }
+    m_volumeRamps.RemoveMatching(buffer, SOUND_TASK_TAG_ALL);
+    SAFE_RELEASE(buffer->m_pDSBuffer);
+    m_samples.Delete(buffer);
+    delete buffer;
 }
 
 RVA(0x00136de0, 0x3c)
-void SoundDevice::StopAllBuffers() {
-    if (m_initialized) {
-        SoundSample* node = m_samples.GetFirst();
-        while (node) {
-            node->StopAndRewind();
-            node->StopAllInstances();
-            node = static_cast<SoundSample*>(node->Next());
-        }
+void CDirectSoundMgr::StopAllBuffers() {
+    if (!IsInitialized()) {
+        return;
+    }
+    SoundSample* node = m_samples.GetFirst();
+    while (node) {
+        node->Stop();
+        node->StopAllInstances();
+        node = static_cast<SoundSample*>(node->Next());
     }
 }
 
 RVA(0x00136e20, 0xa8)
-i32 SoundDevice::TickVolumeRamps(i32 timestampMs) {
-    if (m_initialized == false) {
+i32 CDirectSoundMgr::TickVolumeRamps(i32 timestampMs) {
+    if (!IsInitialized()) {
         return 0;
     }
     SoundTask* ramp = m_volumeRamps.GetFirst();
@@ -1302,14 +1267,11 @@ i32 SoundDevice::TickVolumeRamps(i32 timestampMs) {
     }
     m_lastRampTickMs = timestampMs;
     do {
-        CBaseListItem* nextLink = ramp->Next();
-        SoundTask* next = static_cast<SoundTask*>(nextLink);
+        SoundTask* next = ramp->Next();
         if (ramp->Tick(timestampMs) == 0) {
             m_volumeRamps.Delete(ramp);
-            if (ramp) {
-                SoundTask* task = ramp;
-                delete task;
-            }
+            delete ramp;
+            ramp = NULL;
         }
         ramp = next;
     } while (ramp);
@@ -1317,8 +1279,8 @@ i32 SoundDevice::TickVolumeRamps(i32 timestampMs) {
 }
 
 RVA(0x00136ed0, 0x72)
-i32 SoundDevice::ClearVolumeRamps() {
-    if (m_initialized == false) {
+i32 CDirectSoundMgr::ClearVolumeRamps() {
+    if (!IsInitialized()) {
         return 0;
     }
     SoundTask* node = m_volumeRamps.GetFirst();
@@ -1326,46 +1288,40 @@ i32 SoundDevice::ClearVolumeRamps() {
         return 1;
     }
     do {
-        CBaseListItem* nextLink = node->Next();
-        SoundTask* next = static_cast<SoundTask*>(nextLink);
+        SoundTask* next = node->Next();
         node->Stop();
         m_volumeRamps.Delete(node);
-        if (node) {
-
-            SoundTask* task = node;
-            delete task;
-        }
+        delete node;
         node = next;
     } while (node);
     return 1;
 }
 
-// @identity-TODO No surviving call, address-taking site, or receiver access
-// distinguishes the original owner/signature of this false-return leaf.
+// @identity-TODO The owner is proven: the unoptimized softsound.dll build of
+// this function tests the manager's initialized flag through this. Its purpose
+// is not: it returns false on both paths and nothing calls it.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00136f50, 0x3)
-i32 SoundDeviceReturnFalse() {
+i32 CDirectSoundMgr::ReturnFalse() {
+    if (!IsInitialized()) {
+        return 0;
+    }
     return 0;
 }
 
 RVA(0x00136f60, 0x74)
 void SoundTaskList::RemoveMatching(SoundBuffer* buffer, u32 tag) {
-    SoundTask* task = static_cast<SoundTask*>(m_pFirst);
+    SoundTask* task = GetFirst();
     while (task) {
-        CBaseListItem* link = task;
-        CBaseListItem* nextLink = task->Next();
-        SoundTask* next = static_cast<SoundTask*>(nextLink);
-        if (tag != SOUND_TASK_TAG_ALL && task->m_tag != tag) {
+        SoundTask* next = task->Next();
+        if (tag != SOUND_TASK_TAG_ALL && task->GetTag() != tag) {
             continue;
         }
-        if (task->m_buffer == buffer) {
-
+        if (task->GetBuffer() == buffer) {
             Delete(task);
-            if (task) {
-                SoundTask* removed = task;
-                delete removed;
-            }
+            delete task;
+            task = NULL;
         }
         task = next;
     }
@@ -1384,7 +1340,11 @@ SoundVolumeRamp::SoundVolumeRamp(
     m_targetVolumePct = targetVolumePct;
     m_initialVolumePct = initialVolumePct;
     m_rampDurationMs = durationMs;
-    m_rampStartTime = (startTime == -1) ? timeGetTime() : startTime;
+    if (startTime == -1) {
+        m_rampStartTime = timeGetTime();
+    } else {
+        m_rampStartTime = startTime;
+    }
 }
 
 RVA(0x00137060, 0x6b)
@@ -1395,27 +1355,32 @@ i32 SoundVolumeRamp::Tick(i32 timestampMs) {
         timestampMs = m_rampDurationMs;
         done = true;
     }
-    if (m_buffer->IsPlaying() == 0) {
+    if (!GetBuffer()->IsPlaying()) {
         done = true;
     } else {
-        i32 volumePct = (m_targetVolumePct - m_initialVolumePct) * timestampMs / m_rampDurationMs
-                        + m_initialVolumePct;
-        m_buffer->SetVolumePercent(volumePct);
+        GetBuffer()->SetVolumePercent(
+            m_initialVolumePct
+            + (m_targetVolumePct - m_initialVolumePct) * timestampMs / m_rampDurationMs
+        );
     }
-    if (done && m_stopAndRewind != false) {
-        m_buffer->StopAndRewind();
+    if (done && GetStopAndRewind()) {
+        GetBuffer()->Stop();
     }
-    return done == false;
+    if (done) {
+        return 0;
+    }
+    return 1;
 }
 
 RVA(0x001370d0, 0x38)
 i32 SoundVolumeRamp::Stop() {
-    if (m_buffer->IsPlaying() != 0) {
-        if (m_stopAndRewind != false) {
-            m_buffer->StopAndRewind();
-            return 1;
-        }
-        m_buffer->SetVolumePercent(m_targetVolumePct);
+    if (!GetBuffer()->IsPlaying()) {
+        return 1;
+    }
+    if (GetStopAndRewind()) {
+        GetBuffer()->Stop();
+    } else {
+        GetBuffer()->SetVolumePercent(m_targetVolumePct);
     }
     return 1;
 }
@@ -1431,89 +1396,93 @@ i32 ParseWaveChunks(
     cursor.m_rec = riff;
     u32 riffTag = static_cast<u32>(*cursor.m_dwords);
     cursor.m_bytes += 4;
-    u32 riffSize = static_cast<u32>(*cursor.m_dwords);
+    u32 length = static_cast<u32>(*cursor.m_dwords);
     cursor.m_bytes += 4;
-    u32 waveTag = static_cast<u32>(*cursor.m_dwords);
+    u32 type = static_cast<u32>(*cursor.m_dwords);
     cursor.m_bytes += 4;
-    u8* end = cursor.m_bytes + riffSize - 4;
+    u8* end = cursor.m_bytes + length - 4;
     if (riffTag != mmioFOURCC('R', 'I', 'F', 'F')) {
         return 0;
     }
-    if (waveTag != mmioFOURCC('W', 'A', 'V', 'E')) {
+    if (type != mmioFOURCC('W', 'A', 'V', 'E')) {
         return 0;
     }
     *outFormat = NULL;
     *outData = NULL;
     while (cursor.m_bytes < end) {
-        u32 id = static_cast<u32>(*cursor.m_dwords);
+        type = static_cast<u32>(*cursor.m_dwords);
         cursor.m_bytes += 4;
-        u32 size = static_cast<u32>(*cursor.m_dwords);
+        length = static_cast<u32>(*cursor.m_dwords);
         cursor.m_bytes += 4;
-        if (id == mmioFOURCC('f', 'm', 't', ' ')) {
+        if (type == mmioFOURCC('f', 'm', 't', ' ')) {
             RecordBytes<WAVEFORMATEX> fmtView;
             fmtView.m_bytes = cursor.m_bytes;
             *outFormat = fmtView.m_rec;
-        } else if (id == mmioFOURCC('d', 'a', 't', 'a')) {
+        } else if (type == mmioFOURCC('d', 'a', 't', 'a')) {
             *outData = cursor.m_bytes;
-            *outDataBytes = size;
-            return *outFormat != NULL;
+            *outDataBytes = length;
+            if (*outFormat == NULL) {
+                return 0;
+            }
+            return 1;
         }
-        cursor.m_bytes += (size + 1) & ~1;
+        cursor.m_bytes += (length + 1) & ~1;
     }
     return 0;
 }
 
 RVA(0x001371a0, 0x5a)
-i32 SoundDevice::SetPrimaryFormat(WAVEFORMATEX* format) {
-    if (m_initialized == false) {
+i32 CDirectSoundMgr::SetPrimaryFormat(WAVEFORMATEX* format) {
+    if (!IsInitialized()) {
         return 0;
     }
     if (CreatePrimaryBuffer() == 0) {
         return 0;
     }
-    b32 hr = m_primaryBuffer->SetFormat(format) != 0;
-    if (hr) {
-        SoundBuffer::ReportError(DSNDMGR_FILE, 0x678, hr);
+    HRESULT hResult;
+    if (hResult = m_primaryBuffer->SetFormat(format) != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 1656, hResult);
         return 0;
     }
     return 1;
 }
 
 RVA(0x00137200, 0x53)
-i32 SoundDevice::StartPrimaryBuffer() {
-    if (m_initialized == false) {
+i32 CDirectSoundMgr::StartPrimaryBuffer() {
+    if (!IsInitialized()) {
         return 0;
     }
     if (CreatePrimaryBuffer() == 0) {
         return 0;
     }
-    b32 hr = m_primaryBuffer->Play(0, 0, DSBPLAY_LOOPING) != 0;
-    if (hr) {
-        SoundBuffer::ReportError(DSNDMGR_FILE, 0x68b, hr);
+    HRESULT hResult;
+    if (hResult = m_primaryBuffer->Play(0, 0, DSBPLAY_LOOPING) != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 1675, hResult);
         return 0;
     }
     return 1;
 }
 
 RVA(0x00137260, 0x95)
-i32 SoundDevice::CreatePrimaryBuffer() {
-    if (m_initialized == false) {
+i32 CDirectSoundMgr::CreatePrimaryBuffer() {
+    if (!IsInitialized()) {
         return 0;
     }
 
     if (m_cooperativeLevel == DSSCL_NORMAL) {
         return 0;
     }
-    if (m_primaryBuffer == NULL) {
-        DSBUFFERDESC desc;
-        memset(&desc, 0, sizeof(desc));
-        desc.dwSize = sizeof(DSBUFFERDESC);
-        desc.dwFlags = m_bufferFlags | DSBCAPS_PRIMARYBUFFER;
-        b32 hr = m_device->CreateSoundBuffer(&desc, &m_primaryBuffer, NULL) != 0;
-        if (hr) {
-            SoundBuffer::ReportError(DSNDMGR_FILE, 0x6ab, hr);
-            return 0;
-        }
+    if (m_primaryBuffer != NULL) {
+        return 1;
+    }
+    DSBUFFERDESC desc;
+    memset(&desc, 0, sizeof(desc));
+    desc.dwSize = sizeof(DSBUFFERDESC);
+    desc.dwFlags = m_bufferFlags | DSBCAPS_PRIMARYBUFFER;
+    HRESULT hResult;
+    if (hResult = m_device->CreateSoundBuffer(&desc, &m_primaryBuffer, NULL) != DS_OK) {
+        ReportSoundError(DSNDMGR_FILE, 1707, hResult);
+        return 0;
     }
     return 1;
 }
@@ -1521,8 +1490,8 @@ i32 SoundDevice::CreatePrimaryBuffer() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00137300, 0x23)
-IDirectSoundBuffer* SoundDevice::GetPrimary() {
-    if (m_initialized == false) {
+IDirectSoundBuffer* CDirectSoundMgr::GetPrimary() {
+    if (!IsInitialized()) {
         return NULL;
     }
     if (CreatePrimaryBuffer() == 0) {

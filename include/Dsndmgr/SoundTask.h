@@ -17,6 +17,19 @@ struct SoundTask : public CBaseListItem {
     virtual i32 Tick(i32 timestampMs) = 0;
     virtual i32 Stop() = 0;
 
+    SoundTask* Next() {
+        return static_cast<SoundTask*>(CBaseListItem::Next());
+    }
+    u32 GetTag() const {
+        return m_tag;
+    }
+    SoundBuffer* GetBuffer() const {
+        return m_buffer;
+    }
+    b32 GetStopAndRewind() const {
+        return m_stopAndRewind;
+    }
+
     u32 m_tag;
     SoundBuffer* m_buffer;
     b32 m_stopAndRewind;

@@ -1,63 +1,10 @@
-#ifndef GRUNTZ_DSNDMGR_MIDIMANAGER_H
-#define GRUNTZ_DSNDMGR_MIDIMANAGER_H
+#ifndef MIDIMGR_MIDIMGR_H
+#define MIDIMGR_MIDIMGR_H
 
 #include <rva.h>
 
 #include <Enums.h>
-#include <Wap32/Object.h>
-
-typedef struct _SEQUENCE* HSEQUENCE;
-
-typedef struct _MDI_DRIVER* MidiDriverHandle;
-
-extern MidiDriverHandle g_ailMidiDriver;
-
-void __stdcall IgnoreMciNotification(WPARAM notifyCode, LPARAM deviceId);
-
-class MidiSequence : public CObject {
-public:
-    virtual ~MidiSequence() OVERRIDE;
-
-    virtual i32 LoadBuffer(const void* data, u32 dataBytes, const char* name);
-
-    virtual i32 LoadFile(const char* path, const char* name);
-    virtual void Unload();
-    virtual i32 IsLoaded();
-    virtual i32 Play(HWND ownerWindow, b32 looping);
-    virtual i32 Pause();
-    virtual i32 Resume(i32 resumeAll);
-    virtual i32 End();
-    virtual i32 RestartIfIdle();
-
-    virtual i32 IsMidiSequence();
-    virtual i32 LoadResource(const char* resourceName, const char* name);
-
-    MidiSequence() {
-        m_name[0] = 0;
-        m_pauseDepth = 0;
-        m_looping = false;
-        m_ownerWindow = NULL;
-        m_tempoPct = 0x64;
-        m_volumePct = 0x64;
-        m_sequenceHandle = NULL;
-        m_ownedData = NULL;
-    }
-
-    i32 IsPlaying();
-
-    i32 SetTempoPercent(i32 tempoPct, i32 durationMs);
-    i32 SetVolumePercent(i32 volumePct, i32 durationMs);
-    i32 SetLooping(b32 looping);
-
-    char m_name[0x40];
-    i32 m_pauseDepth;
-    b32 m_looping;
-    HWND m_ownerWindow;
-    i32 m_volumePct;
-    i32 m_tempoPct;
-    HSEQUENCE m_sequenceHandle;
-    char* m_ownedData;
-};
+#include <MidiMgr/Midi.h>
 
 class MidiManager {
 public:
@@ -79,6 +26,9 @@ public:
     void SetEnabled(b32 enabled) {
         m_midiAvailable = enabled;
     }
+    b32 IsInitialized() const {
+        return m_ownerWindow != NULL;
+    }
     i32 GetMasterVolume();
     MidiSequence* LoadFile(const char* path, const char* name);
     MidiSequence* LoadBuffer(const void* data, u32 dataBytes, const char* name);
@@ -93,6 +43,7 @@ public:
     i32 ResumeCurrent(i32 resumeAll);
     i32 EndCurrent();
     i32 RestartCurrentIfIdle();
+    void HandleMciNotify(WPARAM notifyCode, LPARAM deviceId);
 
     i32 IsCurrentPlaying() {
         return m_currentSequence ? m_currentSequence->IsPlaying() : 0;
@@ -121,4 +72,4 @@ public:
     b32 m_midiAvailable;
 };
 
-#endif // GRUNTZ_DSNDMGR_MIDIMANAGER_H
+#endif // MIDIMGR_MIDIMGR_H
