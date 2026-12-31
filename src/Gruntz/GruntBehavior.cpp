@@ -33,7 +33,6 @@
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntActionInline.h>
 #include <Gruntz/GruntAiState.h>
-#include <Gruntz/GruntCombat.h>
 #include <Gruntz/GruntCombatClockInline.h>
 #include <Gruntz/GruntCombatDirection.h>
 #include <Gruntz/GruntCoordRecycleMacros.h>
@@ -3329,7 +3328,7 @@ i32 CGrunt::StartEntranceAnimation(GruntEntranceMode mode) {
         );                                                                                         \
         if (found == cached) {                                                                     \
             if (m_playerIndex == g_curPlayer) {                                                    \
-                g_gameReg->VoiceMgr()->PlayVoice(this, VOICE_CURSOR_GOOD, -1, 0, -1, -1);                      \
+                g_gameReg->VoiceMgr()->PlayVoice(this, VOICE_CURSOR_GOOD, -1, 0, -1, -1);          \
                 m_triggerMgr->SelectUnit(m_playerIndex, m_unitIndex, 0, 0);                        \
             }                                                                                      \
             m_spawnProtectionActive = true;                                                        \

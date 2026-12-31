@@ -8,14 +8,23 @@
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntzMgr.h>
+#include <Gruntz/MapCellFlags.h>
 #include <RectMacros.h>
 
 GZ_ENUM_CONST_BEGIN(ArrivalFlagsPreset)
-    ARRIVAL_FLAGS_PLAYER = 0x4000901,
-    ARRIVAL_FLAGS_PLAYER_SINGLE = 0x4000911,
-    ARRIVAL_FLAGS_BATTLEZ = 0x4000983,
-    ARRIVAL_FLAGS_ENEMY = 0x1c000d83
+    ARRIVAL_FLAGS_PLAYER =
+        IDX(CELL_FLAG_SOLID | CELL_FLAG_WATER | CELL_FLAG_SINK_HAZARD | CELL_FLAG_PYRAMID_DOWN),
+    ARRIVAL_FLAGS_PLAYER_SINGLE = ARRIVAL_FLAGS_PLAYER | IDX(CELL_FLAG_EXIT_AREA),
+    ARRIVAL_FLAGS_BATTLEZ = ARRIVAL_FLAGS_PLAYER | IDX(CELL_FLAG_SPECIAL | CELL_FLAG_ARROW),
+    ARRIVAL_FLAGS_ENEMY = ARRIVAL_FLAGS_BATTLEZ | IDX(CELL_FLAG_SPIKES) | 0x18000000,
+    ARRIVAL_FLAGS_GUARD = IDX(CELL_FLAG_SPECIAL | CELL_FLAG_SPIKES | CELL_FLAG_OBJECT) | 0x18000000
 GZ_ENUM_CONST_END(ArrivalFlagsPreset)
+
+// Cells a grunt can be pushed or carried into although it would not walk there.
+GZ_ENUM_CONST_BEGIN(PassableFlagsPreset)
+    PASSABLE_FLAGS_INVOLUNTARY =
+        IDX(CELL_FLAG_SPECIAL | CELL_FLAG_ARROW | CELL_FLAG_SPIKES) | 0x18000000
+GZ_ENUM_CONST_END(PassableFlagsPreset)
 
 inline void CGrunt::ResetArrivalFlags() {
     if (m_aiType == AI_NONE) {
@@ -29,7 +38,7 @@ inline void CGrunt::ResetArrivalFlags() {
 
 inline void MarkQuestzArrival(CGrunt* grunt) {
     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
-        grunt->m_arrivalFlags |= 0x10;
+        grunt->m_arrivalFlags |= IDX(CELL_FLAG_EXIT_AREA);
     }
 }
 
@@ -64,7 +73,7 @@ inline void CGrunt::ResetToyMovement() {
         (grunt)->m_aiState = AISTATE_SEEK;                                                         \
         UNSET_COORD((grunt)->m_arrivalCell);                                                       \
         (grunt)->ClearGruntActionTarget();                                                         \
-        (grunt)->m_arrivalFlags |= 0x18040402;                                                     \
+        (grunt)->m_arrivalFlags |= ARRIVAL_FLAGS_GUARD;                                            \
         SET_RECT_XY_EXTENTS((grunt)->GetSpriteObject()->m_extent, 0, 0, 0, 0);                     \
         (grunt)->SetEntrancePos(1, 1);                                                             \
     }
@@ -74,7 +83,7 @@ inline void CGrunt::ResetToyMovement() {
         (grunt)->m_arrivalRerollTiming.Clear();                                                    \
         (grunt)->m_guarding = false;                                                               \
         (grunt)->m_aiType = AI_NONE;                                                               \
-        (grunt)->m_arrivalFlags &= 0xe7fbfbfd;                                                     \
+        (grunt)->m_arrivalFlags &= ~ARRIVAL_FLAGS_GUARD;                                           \
         (grunt)->SetEntrancePos(1, 1);                                                             \
     }
 
