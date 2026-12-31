@@ -117,6 +117,7 @@ Every profile is **recovered from the retail bytes, not chosen**:
 [pch.gruntz]
 header = "Gruntz/StdAfx.h"          # as the sources, /Yc and /Yu spell it
 source = "src/Gruntz/StdAfx.cpp"    # the file that only includes it
+object_after = "statusbarspriteacts"  # the unit `gruntz link` puts its object behind
 
 [[unit]]
 unit   = "actionarea"

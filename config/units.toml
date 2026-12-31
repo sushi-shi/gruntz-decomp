@@ -38,6 +38,7 @@ cpp-noeh = ["/nologo", "/c", "/O2", "/MT"]
 [pch.gruntz]
 header = "Gruntz/StdAfx.h"
 source = "src/Gruntz/StdAfx.cpp"
+object_after = "statusbarspriteacts"
 
 [[unit]]
 unit = "adler32"

@@ -363,6 +363,58 @@ def era_qsort_linker(work: Path = LINKER_DIR) -> Path:
     return linker
 
 
+def place_preludes(line, objects: list[tuple[Path, str]]) -> None:
+    """Put each (object, unit it stands behind) on the command line."""
+    for obj, after in objects:
+        stems = [p.stem for p in line.cmdline]
+        line.cmdline.insert(stems.index(after) + 1, obj)
+
+
+def prelude_objects(units, *, build: bool = True) -> list[tuple[Path, str]]:
+    """[(object, unit it stands behind)] of the sources that make a project's
+    precompiled header. Such a source is a file of its project like any other,
+    so its object is on the line, although it holds no code and no data; the
+    `object_after` of its [pch.*] row in config/units.toml says where. A line
+    without that unit is not the project's and gets none. `build=False` names
+    the objects without compiling them."""
+    import fcntl
+    import os
+    from gruntz.graph.pch import create_flags, table
+    from gruntz.graph.scan import Scanner
+    from gruntz.manifest import flag_profiles, load
+    from gruntz.tool import cl
+
+    manifest, out = load(), []
+    for project, row in table(manifest).items():
+        after = row.get("object_after")
+        if after not in units:
+            continue
+        source = REPO / row["source"]
+        obj = BUILD / "pch" / f"{project}.{source.stem}.obj"
+        out.append((obj, after))
+        if not build:
+            continue
+        profile = next(unit["flags"] for unit in manifest["unit"]
+                       if unit.get("pch") == project)
+        inputs = [source, *(REPO / h for h in Scanner().headers(row["source"]))]
+        obj.parent.mkdir(parents=True, exist_ok=True)
+        with open(BUILD / "pch" / ".lock", "w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            if obj.is_file() and obj.stat().st_mtime >= max(
+                    p.stat().st_mtime for p in inputs if p.exists()):
+                continue
+            staged = obj.with_name(f".{obj.stem}.{os.getpid()}")
+            try:
+                cl.compile(source, staged.with_suffix(".obj"),
+                           [*flag_profiles()[profile],
+                            *create_flags(row["header"], staged.with_suffix(".pch"))])
+                staged.with_suffix(".obj").replace(obj)
+            finally:
+                staged.with_suffix(".obj").unlink(missing_ok=True)
+                staged.with_suffix(".pch").unlink(missing_ok=True)
+    return out
+
+
 def link_second(image: bytes) -> int:
     """The TimeDateStamp of a PE image: when its linker ran, in UTC seconds."""
     pe = struct.unpack_from("<I", image, 0x3C)[0]
@@ -429,6 +481,8 @@ def candidate(out: Path, objs_dir: Path, *, mapfile: Path | None = None,
                                         if library.kind == "toolchain"], [])
     else:
         line = archives.link_line(objs, plan=libraries, flat=flat)
+        place_preludes(line, prelude_objects(
+            {p.stem for p in line.cmdline}, build=not dry_run))
     for note in line.notes:
         print(f"[link] {note}")
     made = build_archives(line, out, dry_run=dry_run)

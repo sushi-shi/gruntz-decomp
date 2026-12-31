@@ -534,6 +534,24 @@ class EraLinker(unittest.TestCase):
                              slots["MSVCRT.dll", "qsort"])
 
 
+class Prelude(unittest.TestCase):
+    MANIFEST = {"pch": {"game": {"header": "G/StdAfx.h", "source": "src/G/StdAfx.cpp",
+                                 "object_after": "middle"},
+                        "engine": {"header": "E/StdAfx.h", "source": "src/E/StdAfx.cpp"}}}
+
+    def test_the_headers_own_object_stands_behind_its_neighbour(self):
+        line = archives.LinkLine([Path("first.obj"), Path("middle.obj"),
+                                  Path("last.obj")], [], [])
+        with patch("gruntz.manifest.load", return_value=self.MANIFEST):
+            objects = link.prelude_objects({p.stem for p in line.cmdline}, build=False)
+            self.assertEqual(link.prelude_objects({"other"}, build=False), [])
+        self.assertEqual([(p.name, after) for p, after in objects],
+                         [("game.StdAfx.obj", "middle")])
+        link.place_preludes(line, objects)
+        self.assertEqual([p.name for p in line.cmdline],
+                         ["first.obj", "middle.obj", "game.StdAfx.obj", "last.obj"])
+
+
 class Clock(unittest.TestCase):
     def test_the_link_second_is_the_images_stamp(self):
         pe, _slots = image([("MSVCRT.dll", ["qsort"])])

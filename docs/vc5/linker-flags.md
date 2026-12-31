@@ -24,6 +24,14 @@ gruntz.res
 - **Objects.** The `cmdline` rows of `link_order.tsv` stand on the command
   line in sequence. Only these get incremental thunks and incremental padding.
   An object with no row is linked last and named in the output.
+- **The precompiled header's source.** `StdAfx.cpp` makes the image the
+  project's units start from (`/Yc`), and like every file of the project its
+  object stands on the line. It holds nothing but default-library directives,
+  so it leaves no byte in the image; retail's `Rich` block counts it (one
+  unsigned object more than the units, the library members and the resources
+  account for). `object_after` in the `[pch.*]` row of `config/units.toml`
+  names the unit it stands behind; the place is the one its name has among the
+  roughly alphabetical objects and decides nothing.
 - **Archives.** The `lib` rows are packed into archives with LIB.EXE. An
   archive holds the rows whose band starts inside its spans in
   `link_archives.tsv`; members go in by band start.

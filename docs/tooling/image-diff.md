@@ -67,6 +67,16 @@ gruntz verify thunk-order --signatures CState::GetStateId --names words.txt
 gruntz verify thunk-order --rename CFileMemBase=CFileStream
 ```
 
+Two reports say where to look:
+
+```sh
+# classes whose functions fit as protected or private members
+gruntz verify thunk-order --access [--class CPlay]
+# our external symbols by kind, against the number retail's table can have held,
+# and the globals no other object mentions
+gruntz verify thunk-order --externals [--tsv build/externals.tsv]
+```
+
 `--candidates`, `--try` and `--signatures` also apply the change to every
 function with the same method name and signature. One slot admits an unrelated
 name about once in two hundred, so a search over thousands of names always

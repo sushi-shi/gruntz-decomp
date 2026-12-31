@@ -67,6 +67,13 @@ class Rule(unittest.TestCase):
             self.assertLessEqual(symbols * 16 // size, 48)
             self.assertGreater(symbols * 16 // (size - 1), 48)
 
+    def test_a_table_size_bounds_the_number_of_symbols(self):
+        for size in (1025, 4027, 4042):
+            low, high = order.symbols_for(size)
+            self.assertEqual({order.table_size(n) for n in range(low, high + 1)}, {size})
+            self.assertNotEqual(order.table_size(low - 1), size)
+            self.assertNotEqual(order.table_size(high + 1), size)
+
     def test_one_bucket_holds_the_latest_name_first(self):
         seen, pair = {}, None
         for k in range(9000):
@@ -324,6 +331,20 @@ class Tools(unittest.TestCase):
         self.assertIn("20 as CUnit", text)
         self.assertIn("no retail jump", order.rename_lines(table, "CGone", "X")[0])
 
+    def test_a_class_with_a_protected_section_shows(self):
+        right = [method("CDlg", f"OnCommand{k}", "IAEXXZ") for k in range(12)]
+        table, _rvas = world(KNOWN + right, wrong={
+            n: n.replace("IAEXXZ", "QAEXXZ") for n in right})
+        out = [t for t in table.judged if not table.fits(t)]   # some land close
+        self.assertGreater(len(out), 6)
+        ((name, tried, chance, hits),) = order.access_fits(table)
+        self.assertEqual((name, tried), ("CDlg", 2 * len(out)))
+        self.assertLess(chance, 1)
+        self.assertLessEqual({t.name.replace("QAEXXZ", "IAEXXZ") for t in out},
+                             {other for _t, _word, other in hits})
+        self.assertIn("protected", "\n".join(order.access_lines(table, "CDlg")))
+        self.assertEqual(len(order.access_lines(table, "CNobody")), 1)
+
     def test_the_summary_groups_a_repeated_member(self):
         text = "\n".join(order.summary(Survey(self.table, []), None))
         self.assertRegex(text, r"OnKey UAEHHH@Z +9 ")
@@ -426,6 +447,34 @@ class Probe(unittest.TestCase):
                          "??0CGrunt@@QAE@H@Z")
         with self.assertRaises(ToolError):
             probe.find(symbols, "CGrunt", ["CGrunt"], True, set(symbols))
+
+
+class Externals(unittest.TestCase):
+    def test_kinds_owners_and_the_symbols_nobody_else_mentions(self):
+        from gruntz.verify import link_externals as ext
+        modules = [
+            ("a", "a", (("D", "?F@@YAXXZ"), ("D", "?g_own@@3HA"), ("D", "?g_all@@3HA"),
+                        ("D", "??_C@_01A@x?$AA@"), ("D", "?s_x@C@@2HA"),
+                        ("U", "_malloc"), ("U", "?H@@YAXXZ"))),
+            ("eng.lib(b.obj)", "b", (("D", "?H@@YAXXZ"), ("D", "?I@@YAXXZ"),
+                                     ("U", "?g_all@@3HA"), ("U", "__weak"))),
+            ("libc.lib(m.obj)", "", (("D", "_malloc"),))]
+        names = dict.fromkeys(name for _l, _u, symbols in modules for _r, name in symbols)
+        rows, rest = ext.collect(names, modules, {"a": "cmdline", "b": "archived"},
+                                 {"a": {"?F@@YAXXZ"}, "b": {"?H@@YAXXZ", "?I@@YAXXZ"}})
+        kinds = {row.name: (row.kind, row.linked, row.others) for row in rows}
+        self.assertEqual(kinds, {
+            "?F@@YAXXZ": ("function", "cmdline", 0),
+            "?g_own@@3HA": ("global", "cmdline", 0),
+            "?g_all@@3HA": ("global", "cmdline", 1),
+            "??_C@_01A@x?$AA@": ("string literal", "cmdline", 0),
+            "?s_x@C@@2HA": ("class or function static", "cmdline", 0),
+            "?H@@YAXXZ": ("function", "archived", 1),
+            "?I@@YAXXZ": ("function", "archived", 0)})
+        self.assertEqual(sum(rest.values()), 2)
+        self.assertEqual([r.name for r in ext.alone(rows, "global")], ["?g_own@@3HA"])
+        self.assertIn("ours 9, retail 5 to 6 (+3 to +4)",
+                      ext.report(rows, rest, (5, 6))[0])
 
 
 class CommandLine(unittest.TestCase):

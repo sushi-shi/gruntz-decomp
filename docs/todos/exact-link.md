@@ -11,23 +11,75 @@ the report no longer shows it.
 - Three archive boundaries of `config/link_archives.tsv` are marked weak, and
   which archive holds `wwdgrid` is not decided. None of this changes the
   image; it is open only as a statement about retail's libraries.
-- The incremental thunk table is in another order than retail's, and the
-  link line does not move it: the order follows the decorated names. Thunks
-  of scalar deleting destructors, whose name follows from the class name
-  RTTI gives, stand in retail's relative order almost without exception;
-  thunks of member functions with reconstructed names stand in it no more
-  often than chance. So the table is a check on names, one function at a
-  time, once the order the linker gives its symbols is read from `link.exe`.
-  Until then `thunks.tsv` of the segment report lists both orders.
+- The headers differ from retail's only where they restate a segment's size or
+  place. The `Rich` block has retail's counts with `StdAfx.cpp` on the line,
+  which is inferred: the count says that one more unsigned object was linked,
+  and that it left no byte.
+- When `gruntzmapmgr`, `gruntzmgrcmd` and `gruntzmgrtick` are merged into
+  `gruntzmgr` (below), the line has three objects fewer than retail's count
+  again. Objects that leave nothing in the image are the only candidates.
+  `OLDNAMES.LIB` gives one for each old CRT name an object uses: `getcwd`
+  (`customleveldlg`, `customworlddialog`, `feccrypt`), `filelength`
+  (`dsndmgr`) and `stat` (`rezmgr`) are spelled with the underscore in ours,
+  and the arrival order allows either spelling.
+
+## Names: the jump table
+
+The incremental jumps are in the order of the functions' decorated names
+([the rule](../vc5/thunk-order.md)). The same functions have jumps in both
+images, so what is open is the names. `gruntz verify thunk-order` lists the
+ones retail's order refutes; `names.tsv` carries the verdict in its `thunk`
+column. Each jump that moves also moves every call and every vtable slot that
+goes through it.
+
+- Settled by several classes at once, and only the source has to change:
+  * `DoDataExchange`, `OnInitDialog`, `OnOK` and the `OnDrawItem`,
+    `OnMeasureItem` and `OnTimer` handlers of the dialogs are `protected`, as
+    ClassWizard writes them;
+  * `OnKeyDown` and `OnChar` of the `CState` classes take `(int, long)`;
+    `OnLButtonDown`, `OnRButtonDown` and `OnMouseMove` take
+    `(unsigned short, int, int)`;
+  * `CPlay::LoadLevelSounds`, `LoadGameSounds`, `LoadLevelImages`,
+    `LoadGameImages` and `DrawCustomLevelBanner` are `protected`.
+- Members whose name or parameter types are wrong in every class that has
+  them, the most useful to find: `GetTypeTag`, `SerializeDispatch`,
+  `FireActivation`, `RegisterActs`, `Render` of the status bar items,
+  `ReleaseResources`, `GetStateId`, `EnterState`, `LeaveState`,
+  `RestoreDisplay`, `RestoreGraphics`, `Refresh`. The summary's last table
+  has the present list.
+- Names that cannot be found would have to be told to the linker, as
+  `names-in-front.tsv` tells the compiler: a generated table (function,
+  bucket) applied to copies of the objects, whose symbol tables get a spelling
+  that hashes right. Nothing of a function's name is stored in the image, so
+  the link would still do all layout. Not tried. Only symbols defined in
+  command-line objects may be renamed, and the order of each symbol table has
+  to stay, because the library search follows it.
+
+## External symbols
+
+Retail's table held 12,330 to 12,378 external names; ours holds 87 to 135
+more (`gruntz verify thunk-order --externals`). The library members are the
+same and every function of the command-line objects has its jump, so the
+surplus is data, or functions of the archived objects.
+
+- 105 globals have external linkage although no header declares them and only
+  their own file uses them (`linkage` `extern`, `declared` `0` in
+  `config/reviews/globals.tsv`; `cheatmgr`, `videoconfig`,
+  `customworlddialog`, `dircellmethods` and the error-text buffers of the
+  libraries have the most). `static` on them alone would close the gap. The
+  image does not say which of them were static; the `.bss` order does not
+  change with it.
 
 ## Source: what the objects ask the libraries for
 
 The order in which the linker loads library members follows the objects'
 undefined symbols. `python3 -m gruntz.graph.archives` names the archived
 units that leave retail's arrival order, and `--rename UNIT:OLD:NEW` replays
-a change before it is made. The archived units arrive in retail's order and
-446 of the 456 IAT slots hold retail's import.
+a change before it is made. 446 of the 456 IAT slots hold retail's import.
 
+- `imageset1`, `imageset2` and `imageset3` arrive in another order than
+  retail's (`imageset2`, `imageset1`, `imageset3`): `gamelevel` mentions
+  `CUniformTileImageSet::Parse` before the members of `CRectTileImageSet`.
 - `dialogs` references `EnableWindow` (through `CWnd::BeginModalState`) ten
   slots later than retail: the two inline virtuals stand two functions later
   in the object since the game is compiled from its precompiled header (see
@@ -167,6 +219,42 @@ an MFC application with `/Yu"stdafx.h"`, both with
   `gruntz verify bss-order`; the nine `GruntDirectionCell` header statics are
   out of retail's order in every unit, so their names are not the original
   ones.
+
+  That storage is the whole difference in the size of `.data`. cl 5.0 keeps
+  the storage of a `static` that nothing uses and drops only its symbol, so
+  unused statics of the original leave exactly this. The other builds of the
+  game can say what they were. Without such a witness the storage can be told
+  to the linker: a generated table with the length of each object's `.bss`
+  section and the offsets of its symbols, applied to copies of the objects.
+  No row may become a fake global in the source.
+
+## Not started
+
+- **A forced link as a diagnostic.** Copies of the objects with their COMDAT
+  sections and `.bss` symbols in retail's order, linked beside the candidate.
+  What still differs then is content, not order. The rows are generated from
+  the segment report, never written by hand, and nothing of it enters the
+  candidate.
+- **The stock linker.** The candidate is linked by a copy of `link.exe` whose
+  `qsort` import is bound to LIBCMT's. The untouched file on the MSVCRT.DLL of
+  its time, selected for that one program in the Wine prefix, would give the
+  same tables.
+- **Banked link figures.** The segment report gates nothing. The counts that
+  are right already (header fields, `Rich` counts, imports, resources, the
+  number of jumps) could be held by the link tier.
+- **An exact target in the clean source tree.** Its build is a plain
+  `/INCREMENTAL:NO` link with every library unit on the command line. It has
+  the import libraries of the candidate; the link line, the archives, the
+  clock and the bound `qsort` are missing.
+
+## Wrong referents behind equal bytes
+
+Byte-equal functions whose masked fields name something else than retail's:
+
+- `CBattlezDlgCustom::DoDataExchange` and `FillCustomLevelList`: the unwind
+  funclet of the `CWaitCursor` local is three bytes shorter than retail's
+  (`lea ecx,[ebp-0xc]` against retail's `lea ecx,[ebp-0x520]`), so the frame
+  handler behind it sits three bytes earlier.
 
 ## Labels
 

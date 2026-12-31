@@ -33,9 +33,13 @@ the toolchain's own libraries define under the same decorated name.
                                                the unit's own headers
     gruntz verify thunk-order --signatures F   which other result, parameter
                                                types, constness or access fit
+    gruntz verify thunk-order --access         classes whose functions fit as
+                                               protected or private members
     gruntz verify thunk-order --rename OLD=NEW how many functions whose names
                                                mention identifier OLD fit
                                                before and after the rename
+    gruntz verify thunk-order --externals      our external symbols by kind,
+                                               against retail's number of them
     gruntz verify thunk-order --tsv PATH       one row per function
     gruntz verify thunk-order --gate           exit 1 when the rule does not
                                                reproduce our own link, or a
@@ -95,6 +99,11 @@ def table_size(symbols: int) -> int:
     """Buckets of a table holding `symbols` names: it grows by one bucket
     while symbols * 16 / buckets, rounded down, is above 48."""
     return max(FIRST_BUCKETS, symbols * 16 // (FULL + 1) + 1)
+
+
+def symbols_for(buckets: int) -> tuple[int, int]:
+    """The least and the most names a grown table of `buckets` buckets holds."""
+    return (-(-(buckets - 1) * (FULL + 1) // 16), -(-buckets * (FULL + 1) // 16) - 1)
 
 
 def table_order(names, buckets: int | None = None) -> list[str]:
@@ -744,6 +753,11 @@ def displaced(table: Table, parts=(3, 4, 5, 7)) -> float:
     return hits / len(parts)
 
 
+def external_range(table: Table) -> tuple[int, int]:
+    """How many external symbols retail's link can have had."""
+    return symbols_for(min(table.sizes))[0], symbols_for(max(table.sizes))[1]
+
+
 def _groups(table: Table, key) -> list[tuple[str, int, int, float]]:
     """(group, judged, fitting, chance), the most out of place first."""
     groups = defaultdict(list)
@@ -776,6 +790,10 @@ def summary(found: Survey, proof_: Proof | None, top: int = 10) -> list[str]:
         f"{max(table.sizes):,} buckets; {table.in_order:,} of "
         f"{len(table.proven):,} proven names in order ("
         + ", ".join(f"{count} {name}" for name, count in proven.most_common()) + ")")
+    low, high = external_range(table)
+    lines.append(f"  that many buckets hold {low:,} to {high:,} external symbols"
+                 + ("" if proof_ is None or proof_.reason else
+                    f"; ours are {proof_.names - high:+,} to {proof_.names - low:+,}"))
     judged, fits, chance = _rate(table, table.thunks)
     widths = sorted(table.window(t.index)[1] - table.window(t.index)[0] + 1
                     for t in table.judged)
@@ -977,6 +995,42 @@ def rename_lines(table: Table, old: str, new: str) -> list[str]:
     return lines
 
 
+_ACCESS = {"QUS": "public", "IMK": "protected", "AEC": "private"}
+
+
+def access_fits(table: Table) -> list[tuple[str, int, float, list]]:
+    """[(class, functions tried, hits expected by chance, [(thunk, access,
+    name)])] of the member functions that are out of place as declared and fit
+    under another access, for the classes with more hits than chance gives."""
+    tried, chance, hits = Counter(), Counter(), defaultdict(list)
+    for thunk in table.judged:
+        parts = split(thunk.name)
+        if not parts or not parts.scope or table.fits(thunk):
+            continue
+        letters = next((s for s in ("QIA", "UME", "SKC") if parts.type[0] in s), "")
+        name = owner(thunk.name)
+        for letter in letters.replace(parts.type[0], ""):
+            tried[name] += 1
+            chance[name] += table.chance(thunk.index)
+            other = join(parts._replace(type=letter + parts.type[1:]))
+            if table.judge(thunk.index, other).fits:
+                word = next(w for s, w in _ACCESS.items() if letter in s)
+                hits[name].append((thunk, word, other))
+    rows = [(name, tried[name], chance[name], found) for name, found in hits.items()
+            if len(found) > 1 and len(found) > 3 * chance[name]]
+    return sorted(rows, key=lambda row: (-len(row[3]), row[0]))
+
+
+def access_lines(table: Table, only: str = "") -> list[str]:
+    rows = [row for row in access_fits(table) if only in ("", row[0])]
+    lines = [f"classes with functions that fit only under another access: {len(rows)}"]
+    for name, tried, chance, hits in rows:
+        lines.append(f"{name}: {len(hits)} of {tried} tries fit (chance {chance:.1f})")
+        lines += [f"  {word:9} {table.chance(thunk.index):6.2%}  {other}"
+                  for thunk, word, other in hits]
+    return lines
+
+
 def write_tsv(path: Path, found: Survey) -> int:
     from gruntz.core.tsv import write
     table, rows = found.table, []
@@ -1068,12 +1122,20 @@ def main(argv=None) -> int:
                     help="with --signatures: also try every identifier of a "
                          "text file as the method's name. Only a name that "
                          "several overrides share is settled this way")
+    ap.add_argument("--access", action="store_true",
+                    help="list the classes whose functions fit as protected or "
+                         "private members more often than chance allows; with "
+                         "--class, that class only")
     ap.add_argument("--rename", metavar="OLD=NEW", action="append", default=[],
                     help="judge every function that mentions an identifier, "
                          "before and after renaming it")
     ap.add_argument("--tsv", metavar="PATH", type=Path, help="one row per function")
     ap.add_argument("--top", type=int, default=10, metavar="N",
                     help="units and classes in the summary (default 10, 0 = all)")
+    ap.add_argument("--externals", action="store_true",
+                    help="count the external symbols of our link by kind, "
+                         "against the number retail's table can have held; "
+                         "--tsv then writes one row per symbol")
     ap.add_argument("--no-proof", action="store_true",
                     help="skip the comparison with our own link")
     ap.add_argument("--gate", action="store_true",
@@ -1095,12 +1157,22 @@ def main(argv=None) -> int:
 
     found = survey()
     table, out = found.table, []
+    if a.externals:
+        from gruntz.verify import link_externals
+        rows, rest = link_externals.survey()
+        print("\n".join(link_externals.report(rows, rest, external_range(table))))
+        if a.tsv is not None:
+            count = link_externals.write_tsv(a.tsv, rows)
+            print(f"thunk-order: wrote {count} row(s) to {a.tsv}", file=sys.stderr)
+        return 0
     asked = bool(unit or a.owner or a.window or wanted or renames or tries
-                 or a.signatures)
+                 or a.signatures or a.access)
     proof_ = prove() if a.gate or not (asked or a.no_proof) else None
     if unit:
         out += listing(found, unit, lambda _name, owned: owned == unit)
-    if a.owner:
+    if a.access:
+        out += access_lines(table, a.owner or "")
+    elif a.owner:
         out += listing(found, a.owner, lambda name, _unit: owner(name) == a.owner)
     for spec in a.window:
         out += window_lines(table, _one(table, spec))
