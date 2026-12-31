@@ -58,6 +58,7 @@ public:
 
     void Select(ShadeMode mode, CShadeTable* descr);
 
+    inline void CopyRow(u8* dst, u8* src, i32 bytes);
     void BlitCopyForward(ShadeRect* dst, CDDSurface* surf, ShadeRect* clip, i32 vflip);
     void BlitCopyMirrored(ShadeRect* dst, CDDSurface* surf, ShadeRect* clip, i32 vflip);
     inline void CopyRowFlip(u8* dst, u8* src, i32 bytes);

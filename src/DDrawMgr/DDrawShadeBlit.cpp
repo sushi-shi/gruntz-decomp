@@ -181,9 +181,7 @@ i32 CDDrawShadeBlit::LoadFromFile(CString name, ColorDepth fmt) {
 
 RVA(0x001490d0, 0x173)
 i32 CDDrawShadeBlit::Build(PidHeader* src, i32 size, GZ_ENUM_PARAM(ColorDepth, u8) fmt) {
-    PidFlags flags = src->m_flags;
-
-    if ((HAS(flags, PID_SRC_8BPP_SHADE)) || (HAS(flags, PID_SRC_8BPP))) {
+    if (HAS(src->m_flags, PID_SRC_8BPP_SHADE) || HAS(src->m_flags, PID_SRC_8BPP)) {
         if (fmt == BPP_RGB_16) {
             m_srcBpp = PIXEL8_BYTES_PER_PIXEL;
             m_dstBpp = PIXEL16_BYTES_PER_PIXEL;
@@ -205,30 +203,24 @@ i32 CDDrawShadeBlit::Build(PidHeader* src, i32 size, GZ_ENUM_PARAM(ColorDepth, u
         m_colorKey = -1;
     }
 
-    i32 stride = size - 0x20;
-    m_rleLen = stride;
+    m_rleLen = size - sizeof(PidWriteHeader);
     if (fmt != BPP_PALETTED_8 && fmt != BPP_RGB_16) {
         return 0;
     }
 
     if (HAS(src->m_flags, PID_EMBEDDED_PALETTE)) {
-        stride -= PALETTE_RGB_BYTE_COUNT;
-        m_rleLen = stride;
+        m_rleLen -= PALETTE_RGB_BYTE_COUNT;
         if (fmt == BPP_RGB_16) {
             if (m_palette != NULL) {
                 delete[] m_palette;
             }
             m_palette = new PALETTEENTRY[PALETTE_ENTRY_COUNT];
 
-            i32 destIndex = 0;
-            i32 sourceIndex = 0;
-            do {
-                destIndex++;
-                m_palette[destIndex - 1].peRed = src->m_pixels[m_rleLen + sourceIndex];
-                sourceIndex += 3;
-                m_palette[destIndex - 1].peGreen = src->m_pixels[m_rleLen + sourceIndex - 2];
-                m_palette[destIndex - 1].peBlue = src->m_pixels[m_rleLen + sourceIndex - 1];
-            } while (sourceIndex < PALETTE_RGB_BYTE_COUNT);
+            for (i32 i = 0; i < PALETTE_ENTRY_COUNT; i++) {
+                m_palette[i].peRed = *(src->m_pixels + m_rleLen + i * 3);
+                m_palette[i].peGreen = *(src->m_pixels + m_rleLen + i * 3 + 1);
+                m_palette[i].peBlue = *(src->m_pixels + m_rleLen + i * 3 + 2);
+            }
         }
     }
 
@@ -496,6 +488,10 @@ i32 CDDrawShadeBlit::Blit(ShadeRect* dst, CDDSurface* src, ShadeRect* clip, i32 
     return 1;
 }
 
+inline void CDDrawShadeBlit::CopyRow(u8* dst, u8* src, i32 bytes) {
+    memcpy(dst, src, bytes);
+}
+
 RVA(0x00149950, 0x3a1)
 void CDDrawShadeBlit::BlitCopyForward(
     ShadeRect* dst,
@@ -546,7 +542,7 @@ void CDDrawShadeBlit::BlitCopyForward(
                 x += m_rleData[pos] - SHADE_RLE_TRANSPARENT_FLAG;
                 pos++;
             } else {
-                memcpy(
+                CopyRow(
                     base + x * m_dstBpp,
                     &m_rleData[pos + 1],
                     static_cast<i32>(m_rleData[pos]) * m_srcBpp
@@ -568,7 +564,7 @@ void CDDrawShadeBlit::BlitCopyForward(
             }
             if (x < clip->left) {
                 b32 trans;
-                do {
+                while (x < clip->left) {
                     if (m_rleData[pos] & SHADE_RLE_TRANSPARENT_FLAG) {
                         x += m_rleData[pos] - SHADE_RLE_TRANSPARENT_FLAG;
                         pos++;
@@ -578,10 +574,13 @@ void CDDrawShadeBlit::BlitCopyForward(
                         pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
                         trans = false;
                     }
-                } while (x < clip->left);
+                }
                 if (x > clip->left && trans == false) {
-                    i32 bytes = (x - clip->left) * m_srcBpp;
-                    memcpy(base, &m_rleData[pos] - bytes, bytes);
+                    CopyRow(
+                        base,
+                        &m_rleData[pos] - (x - clip->left) * m_srcBpp,
+                        (x - clip->left) * m_srcBpp
+                    );
                 }
             }
             if (x < m_width) {
@@ -589,7 +588,7 @@ void CDDrawShadeBlit::BlitCopyForward(
                     x += m_rleData[pos] - SHADE_RLE_TRANSPARENT_FLAG;
                     pos++;
                 } else {
-                    memcpy(
+                    CopyRow(
                         base + (x - clip->left) * m_dstBpp,
                         &m_rleData[pos + 1],
                         static_cast<i32>(m_rleData[pos]) * m_srcBpp
@@ -613,16 +612,23 @@ void CDDrawShadeBlit::BlitCopyForward(
                 x += m_rleData[pos] - SHADE_RLE_TRANSPARENT_FLAG;
                 pos++;
             } else {
-                i32 bytes;
                 if (x + static_cast<i32>(m_rleData[pos]) >= clip->right) {
-                    i32 vis = (clip->right - x) * m_srcBpp;
-                    bytes = max(0, vis);
+                    CopyRow(
+                        base + x * m_dstBpp,
+                        &m_rleData[pos + 1],
+                        max(0, (clip->right - x) * m_srcBpp)
+                    );
+                    x += m_rleData[pos];
+                    pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
                 } else {
-                    bytes = static_cast<i32>(m_rleData[pos]) * m_srcBpp;
+                    CopyRow(
+                        base + x * m_dstBpp,
+                        &m_rleData[pos + 1],
+                        static_cast<i32>(m_rleData[pos]) * m_srcBpp
+                    );
+                    x += m_rleData[pos];
+                    pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
                 }
-                memcpy(base + x * m_dstBpp, &m_rleData[pos + 1], bytes);
-                x += m_rleData[pos];
-                pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
             }
             if (x >= m_width) {
                 row++;
@@ -679,11 +685,14 @@ void CDDrawShadeBlit::BlitCopyMirrored(
             }
         }
     }
+
+    i32 rowInc;
     if (vflip) {
         base += dst->bottom * pitch + dst->left * m_dstBpp;
-        pitch = -pitch;
+        rowInc = -pitch;
     } else {
         base += dst->top * pitch + dst->left * m_dstBpp;
+        rowInc = pitch;
     }
 
     if (clip->left == 0 && clip->right == m_width - 1) {
@@ -707,7 +716,7 @@ void CDDrawShadeBlit::BlitCopyMirrored(
             }
             if (x <= 0) {
                 row++;
-                base += pitch;
+                base += rowInc;
                 x = m_width;
             }
         }
@@ -722,33 +731,37 @@ void CDDrawShadeBlit::BlitCopyMirrored(
                 x += SHADE_RLE_TRANSPARENT_FLAG - static_cast<i32>(m_rleData[pos]);
                 pos++;
             } else {
-                u8* sd = &m_rleData[pos + 1];
-                if (x - m_rleData[pos] <= clip->left) {
-                    i32 vis = (x - clip->left) * m_srcBpp;
-                    CopyRowFlip(base + (x - clip->left) * m_dstBpp, sd, max(0, vis));
+                if (x - static_cast<i32>(m_rleData[pos]) <= clip->left) {
+                    CopyRowFlip(
+                        base + (x - clip->left) * m_dstBpp,
+                        &m_rleData[pos + 1],
+                        max(0, (x - clip->left) * m_srcBpp)
+                    );
+                    x -= m_rleData[pos];
+                    pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
                 } else {
                     CopyRowFlip(
                         base + (x - clip->left) * m_dstBpp,
-                        sd,
+                        &m_rleData[pos + 1],
                         static_cast<i32>(m_rleData[pos]) * m_srcBpp
                     );
+                    x -= m_rleData[pos];
+                    pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
                 }
-                x -= m_rleData[pos];
-                pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
             }
             if (x <= 0) {
                 row++;
-                base += pitch;
+                base += rowInc;
                 x = m_width;
             }
         }
-    } else if (m_width - 1 != clip->right) {
+    } else if (clip->right != m_width - 1) {
         x = m_width;
 
         while (row < clip->bottom) {
             if (x > clip->right) {
                 b32 trans = false;
-                do {
+                while (x > clip->right) {
                     if (m_rleData[pos] & SHADE_RLE_TRANSPARENT_FLAG) {
                         x += SHADE_RLE_TRANSPARENT_FLAG - static_cast<i32>(m_rleData[pos]);
                         pos++;
@@ -758,11 +771,13 @@ void CDDrawShadeBlit::BlitCopyMirrored(
                         pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
                         trans = false;
                     }
-                } while (x > clip->right);
+                }
                 if (x >= 0 && trans == false) {
-                    i32 bytes = (clip->right - x) * m_srcBpp;
-                    u8* s = &m_rleData[pos] - bytes;
-                    CopyRowFlip(base + clip->right * m_dstBpp, s, bytes);
+                    CopyRowFlip(
+                        base + clip->right * m_dstBpp,
+                        &m_rleData[pos] - (clip->right - x) * m_srcBpp,
+                        (clip->right - x) * m_srcBpp
+                    );
                 }
             }
             if (x > 0) {
@@ -780,7 +795,7 @@ void CDDrawShadeBlit::BlitCopyMirrored(
                 }
             } else {
                 row++;
-                base += pitch;
+                base += rowInc;
                 x = m_width;
             }
         }

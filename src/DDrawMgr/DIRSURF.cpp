@@ -494,68 +494,42 @@ i32 CDDSurface::SetDestColorKey(u32 key) {
 
 RVA(0x0013ebb0, 0x126)
 void CDDSurface::FlipVertical() {
-    if (static_cast<i32>(m_apiDesc.dwHeight) <= 1) {
+    if (GetHeight() <= 1) {
         return;
     }
-    u8* buf = static_cast<u8*>(Lock(NULL));
-    if (buf == NULL) {
+    u8* bits = static_cast<u8*>(Lock(NULL));
+    if (bits == NULL) {
         return;
     }
-    u8* tmp = new u8[m_apiDesc.dwWidth];
-    if (tmp == NULL) {
+    u8* line = new u8[GetWidth()];
+    if (line == NULL) {
         Unlock();
         return;
     }
 
-    i32 height = m_apiDesc.dwHeight;
-    i32 width = m_apiDesc.dwWidth;
-    i32 i = 0;
-    i32 half = height / 2;
-    if (half > 0) {
-        do {
+    i32 height = GetHeight();
+    i32 width = GetWidth();
+    for (i32 y = 0; y < height / 2; y++) {
+        i32 x;
+        i32 top = Scale(y);
+        for (x = 0; x < width; x++) {
+            line[x] = bits[top++];
+        }
 
-            i32 topOff = i * m_apiDesc.lPitch;
-            i32 j = 0;
-            if (width > 0) {
-                u8* top = buf + topOff;
-                do {
-                    tmp[j] = *top;
-                    ++top;
-                    ++j;
-                } while (j < width);
-            }
+        i32 bottom = Scale(height - y - 1);
+        top = Scale(y);
+        for (x = 0; x < width; x++) {
+            bits[top++] = bits[bottom++];
+        }
 
-            i32 botRow = height - i - 1;
-            i32 dstOff = i * m_apiDesc.lPitch;
-            i32 srcOff = botRow * m_apiDesc.lPitch;
-            if (width > 0) {
-                u8* topDst = buf + dstOff;
-                u8* botSrc = buf + srcOff;
-                i32 k = width;
-                do {
-                    *topDst = *botSrc;
-                    ++topDst;
-                    ++botSrc;
-                    --k;
-                } while (k != 0);
-            }
-
-            i32 botOff = botRow * m_apiDesc.lPitch;
-            i32 m = 0;
-            if (width > 0) {
-                u8* botDst = buf + botOff;
-                do {
-                    ++botDst;
-                    botDst[-1] = tmp[m];
-                    ++m;
-                } while (m < width);
-            }
-            ++i;
-        } while (i < half);
+        bottom = Scale(height - y - 1);
+        for (x = 0; x < width; x++) {
+            bits[bottom++] = line[x];
+        }
     }
 
     Unlock();
-    delete[] tmp;
+    delete[] line;
 }
 
 RVA(0x0013ece0, 0xc7)
