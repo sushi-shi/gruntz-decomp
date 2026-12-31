@@ -5,13 +5,8 @@ files of other lanes. Remove an item when it is done.
 
 ## Enums and types
 
-- Delete `BattlezUnitKind` (`include/Gruntz/BattlezUnitKind.h`). It is an
-  alias of `EnemyAiType`: `TriggerMgrGrid.cpp` switches on `SpawnGrunt`'s
-  `aiType` with `BZUNIT_*` labels, and each arm sets that AI type's tool
-  (Bomberz the bomb, Brick Layerz the brick, Diggerz the shovel). Use
-  `AI_DUMBCHASER` to `AI_SCROLLGRUNT` there; the `typeKind = 1/3/5/7/13/17/19`
-  in those arms are `PICKUP_*` values, and `SpawnGrunt`'s `aiType` parameter
-  is `EnemyAiType`.
+- Delete `include/Gruntz/BattlezUnitKind.h`: nothing uses it since
+  `SpawnGrunt` switches on `EnemyAiType`.
 - `b32` results: `CGrunt::MoveToTile`, `CGrunt::IsAtSavedScreenPos`,
   `CMapMgr::FindPathWithEndpointOverrides`, `CBrickStack::IsRevealedToPlayer`,
   `CBrickStack::IsClaimCandidate`, `CLatencyList::Dispatch(NetConnectionType)`.

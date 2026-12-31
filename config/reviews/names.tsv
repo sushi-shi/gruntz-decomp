@@ -620,7 +620,7 @@ field:CGameWorld::m_level	field	CGameWorld::m_level	include/DDrawMgr/DDrawSurfac
 field:CGameWorld::m_logicRegistry	field	CGameWorld::m_logicRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	6	ours			345965b40bea	pending	
 field:CGameWorld::m_paletteRegistry	field	CGameWorld::m_paletteRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	8	ours			345965b40bea	pending	
 field:CGameWorld::m_serializationCallback	field	CGameWorld::m_serializationCallback	include/DDrawMgr/DDrawSurfaceMgr.h	2	ours			345965b40bea	pending	
-field:CGameWorld::m_soundRegistry	field	CGameWorld::m_soundRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	11	ours			345965b40bea	pending	
+field:CGameWorld::m_soundRegistry	field	CGameWorld::m_soundRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	10	ours			345965b40bea	pending	
 field:CGameWorld::m_soundStream	field	CGameWorld::m_soundStream	include/DDrawMgr/DDrawSurfaceMgr.h	15	ours			345965b40bea	pending	
 field:CGameWorld::m_transientDrawList	field	CGameWorld::m_transientDrawList	include/DDrawMgr/DDrawSurfaceMgr.h	11	ours			345965b40bea	pending	
 field:CSnapshotHeader::m_childCount	field	CSnapshotHeader::m_childCount	include/DDrawMgr/DDrawSurfaceMgr.h	3	ours			345965b40bea	pending	
@@ -656,7 +656,7 @@ method:CGameWorld::SetInitError	method	CGameWorld::SetInitError	include/DDrawMgr
 method:CGameWorld::SetRestoreHandler	method	CGameWorld::SetRestoreHandler	include/DDrawMgr/DDrawSurfaceMgr.h	3	ours			cf0a8494f607	pending	
 method:CGameWorld::SetSerializationCallback	method	CGameWorld::SetSerializationCallback	include/DDrawMgr/DDrawSurfaceMgr.h	4	ours			cf0a8494f607	pending	
 method:CGameWorld::ShutdownSound	method	CGameWorld::ShutdownSound	include/DDrawMgr/DDrawSurfaceMgr.h	0	ours			cf0a8494f607	pending	
-method:CGameWorld::SoundRegistry	method	CGameWorld::SoundRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	335	ours			cf0a8494f607	pending	
+method:CGameWorld::SoundRegistry	method	CGameWorld::SoundRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	336	ours			cf0a8494f607	pending	
 struct:CSnapshotHeader	struct	CSnapshotHeader	include/DDrawMgr/DDrawSurfaceMgr.h	4	ours			0eaddd15e1ed	pending	
 typedef:DDrawSurfaceMgrFlags	typedef	DDrawSurfaceMgrFlags	include/DDrawMgr/DDrawSurfaceMgr.h	11	ours			c611e7cd2658	pending	
 typedef:SurfaceRestoreFn	typedef	SurfaceRestoreFn	include/DDrawMgr/DDrawSurfaceMgr.h	4	ours			c611e7cd2658	pending	
@@ -1803,12 +1803,12 @@ function:PercentToMidiVolume	function	PercentToMidiVolume	include/Dsndmgr/Volume
 file:Enums.h	file	Enums.h	include/Enums.h	250	ours			d60079d85bab	pending	
 macro:AT	macro	AT	include/Enums.h	83	ours			b6a495f506f5	pending	
 macro:BIT	macro	BIT	include/Enums.h	0	ours			b6a495f506f5	pending	
-macro:GZ_ENUM_BEGIN	macro	GZ_ENUM_BEGIN	include/Enums.h	115	ours			b6a495f506f5	pending	
+macro:GZ_ENUM_BEGIN	macro	GZ_ENUM_BEGIN	include/Enums.h	114	ours			b6a495f506f5	pending	
 macro:GZ_ENUM_BEGIN_SPLIT	macro	GZ_ENUM_BEGIN_SPLIT	include/Enums.h	8	ours			b6a495f506f5	pending	
 macro:GZ_ENUM_BITFIELD	macro	GZ_ENUM_BITFIELD	include/Enums.h	0	ours			b6a495f506f5	pending	
-macro:GZ_ENUM_CONST_BEGIN	macro	GZ_ENUM_CONST_BEGIN	include/Enums.h	83	ours			b6a495f506f5	pending	
-macro:GZ_ENUM_CONST_END	macro	GZ_ENUM_CONST_END	include/Enums.h	83	ours			b6a495f506f5	pending	
-macro:GZ_ENUM_END	macro	GZ_ENUM_END	include/Enums.h	115	ours			b6a495f506f5	pending	
+macro:GZ_ENUM_CONST_BEGIN	macro	GZ_ENUM_CONST_BEGIN	include/Enums.h	86	ours			b6a495f506f5	pending	
+macro:GZ_ENUM_CONST_END	macro	GZ_ENUM_CONST_END	include/Enums.h	86	ours			b6a495f506f5	pending	
+macro:GZ_ENUM_END	macro	GZ_ENUM_END	include/Enums.h	114	ours			b6a495f506f5	pending	
 macro:GZ_ENUM_END_SPLIT	macro	GZ_ENUM_END_SPLIT	include/Enums.h	8	ours			b6a495f506f5	pending	
 macro:GZ_ENUM_FLAGS_BEGIN	macro	GZ_ENUM_FLAGS_BEGIN	include/Enums.h	27	ours			b6a495f506f5	pending	
 macro:GZ_ENUM_FLAGS_END	macro	GZ_ENUM_FLAGS_END	include/Enums.h	27	ours			b6a495f506f5	pending	
@@ -1821,7 +1821,7 @@ macro:GZ_ENUM_STEPPED	macro	GZ_ENUM_STEPPED	include/Enums.h	2	ours			b6a495f506f
 macro:GZ_ENUM_STORAGE	macro	GZ_ENUM_STORAGE	include/Enums.h	36	ours			b6a495f506f5	pending	
 macro:GZ_STRICT_ENUMS	macro	GZ_STRICT_ENUMS	include/Enums.h	3	ours			b6a495f506f5	pending	
 macro:HAS	macro	HAS	include/Enums.h	140	ours			b6a495f506f5	pending	
-macro:IDX	macro	IDX	include/Enums.h	1504	ours			b6a495f506f5	pending	
+macro:IDX	macro	IDX	include/Enums.h	1535	ours			b6a495f506f5	pending	
 file:Font.h	file	Font.h	include/Font/Font.h	4	ours			f082d3d92718	pending	
 class:Font	class	Font	include/Font/Font.h	21	asset-key	"Font"		c8554ea0a006	pending	
 class:FontRenderer	class	FontRenderer	include/Font/Font.h	13	ours			0e879ccbb4b8	pending	
@@ -1908,11 +1908,11 @@ enum:ActionAreaOwner	enum	ActionAreaOwner	include/Gruntz/ActionAreaOwner.h	1	our
 enumerator:ActionAreaOwner::ACTION_AREA_BLUE_OWNER	enumerator	ActionAreaOwner::ACTION_AREA_BLUE_OWNER	include/Gruntz/ActionAreaOwner.h	1	ours			e61ebdff4451	pending	
 enumerator:ActionAreaOwner::ACTION_AREA_RED_OWNER	enumerator	ActionAreaOwner::ACTION_AREA_RED_OWNER	include/Gruntz/ActionAreaOwner.h	1	ours			e61ebdff4451	pending	
 file:ActionOptionsMenuBar.h	file	ActionOptionsMenuBar.h	include/Gruntz/ActionOptionsMenuBar.h	7	ours			79c55644f4fd	pending	
-class:CActionOptionsMenuBar	class	CActionOptionsMenuBar	include/Gruntz/ActionOptionsMenuBar.h	25	ours			ab184d990e11	pending	
+class:CActionOptionsMenuBar	class	CActionOptionsMenuBar	include/Gruntz/ActionOptionsMenuBar.h	24	ours			ab184d990e11	todo	add an inline ~CActionOptionsMenuBar() { Clear(); }: the three Clear/delete/NULL sequences in TriggerMgr.cpp and TriggerMgrGrid.cpp are then SAFE_DELETE(m_actionOptionsMenu); tried in this lane, Cleanup and OpenActionOptionsMenu stay 100 and Load keeps its score (owner ActionOptionsMenuBar.h)
 enum:ActionOptionButtonState	enum	ActionOptionButtonState	include/Gruntz/ActionOptionsMenuBar.h	7	ours			aed73d4c36f1	pending	
 enum:ActionOptionHit	enum	ActionOptionHit	include/Gruntz/ActionOptionsMenuBar.h	3	ours			aed73d4c36f1	pending	
 enumerator:ActionOptionButtonState::ACTIONOPTION_DISABLED	enumerator	ActionOptionButtonState::ACTIONOPTION_DISABLED	include/Gruntz/ActionOptionsMenuBar.h	7	ours			6b52d878ab64	pending	
-enumerator:ActionOptionButtonState::ACTIONOPTION_HIDDEN	enumerator	ActionOptionButtonState::ACTIONOPTION_HIDDEN	include/Gruntz/ActionOptionsMenuBar.h	5	ours			6b52d878ab64	pending	
+enumerator:ActionOptionButtonState::ACTIONOPTION_HIDDEN	enumerator	ActionOptionButtonState::ACTIONOPTION_HIDDEN	include/Gruntz/ActionOptionsMenuBar.h	4	ours			6b52d878ab64	pending	
 enumerator:ActionOptionButtonState::ACTIONOPTION_NORMAL	enumerator	ActionOptionButtonState::ACTIONOPTION_NORMAL	include/Gruntz/ActionOptionsMenuBar.h	7	ours			6b52d878ab64	pending	
 enumerator:ActionOptionButtonState::ACTIONOPTION_SELECTED	enumerator	ActionOptionButtonState::ACTIONOPTION_SELECTED	include/Gruntz/ActionOptionsMenuBar.h	4	ours			6b52d878ab64	pending	
 enumerator:ActionOptionHit::ACTIONOPTION_HIT_NONE	enumerator	ActionOptionHit::ACTIONOPTION_HIT_NONE	include/Gruntz/ActionOptionsMenuBar.h	2	ours			6b52d878ab64	pending	
@@ -2172,7 +2172,7 @@ file:ArrivalFlagsPreset.h	file	ArrivalFlagsPreset.h	include/Gruntz/ArrivalFlagsP
 enumerator:ARRIVAL_FLAGS_BATTLEZ	enumerator	ARRIVAL_FLAGS_BATTLEZ	include/Gruntz/ArrivalFlagsPreset.h	2	ours			36da49d2c388	pending	
 enumerator:ARRIVAL_FLAGS_ENEMY	enumerator	ARRIVAL_FLAGS_ENEMY	include/Gruntz/ArrivalFlagsPreset.h	2	ours			36da49d2c388	pending	
 enumerator:ARRIVAL_FLAGS_PLAYER	enumerator	ARRIVAL_FLAGS_PLAYER	include/Gruntz/ArrivalFlagsPreset.h	3	ours			36da49d2c388	pending	
-enumerator:ARRIVAL_FLAGS_PLAYER_SINGLE	enumerator	ARRIVAL_FLAGS_PLAYER_SINGLE	include/Gruntz/ArrivalFlagsPreset.h	1	ours			36da49d2c388	pending	
+enumerator:ARRIVAL_FLAGS_PLAYER_SINGLE	enumerator	ARRIVAL_FLAGS_PLAYER_SINGLE	include/Gruntz/ArrivalFlagsPreset.h	2	ours			36da49d2c388	pending	
 function:MarkQuestzArrival	function	MarkQuestzArrival	include/Gruntz/ArrivalFlagsPreset.h	26	ours			7fd65b3791dd	pending	
 macro:BEGIN_GUARD	macro	BEGIN_GUARD	include/Gruntz/ArrivalFlagsPreset.h	2	ours			32598bea05c6	pending	
 macro:END_GUARD	macro	END_GUARD	include/Gruntz/ArrivalFlagsPreset.h	9	ours			32598bea05c6	pending	
@@ -2404,24 +2404,7 @@ enumerator:BattlezTask::BZTASK_CHECK_QUEUED_SPAWN	enumerator	BattlezTask::BZTASK
 enumerator:BattlezTask::BZTASK_PURSUE_ENEMY	enumerator	BattlezTask::BZTASK_PURSUE_ENEMY	include/Gruntz/BattlezTask.h	1	ours			3e64ae72065c	pending	
 enumerator:BattlezTask::BZTASK_SEEK_SWITCH	enumerator	BattlezTask::BZTASK_SEEK_SWITCH	include/Gruntz/BattlezTask.h	8	ours			3e64ae72065c	keep	ours; agrees with the tool test that sets or clears it and with its handler
 enumerator:BattlezTask::BZTASK_UNASSIGNED	enumerator	BattlezTask::BZTASK_UNASSIGNED	include/Gruntz/BattlezTask.h	7	ours			3e64ae72065c	rename:BZTASK_DEFEND	proposal (Grunt.cpp uses it): task 0 is what TrySpawnGrunt gives with the DefenderChance roll while fewer than GruntRatio percent hold it, and its handler is StepDefenderUnit
-file:BattlezUnitKind.h	file	BattlezUnitKind.h	include/Gruntz/BattlezUnitKind.h	1	ours			ff0531f2a278	todo	delete with its enum: alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
-enum:BattlezUnitKind	enum	BattlezUnitKind	include/Gruntz/BattlezUnitKind.h	0	ours			323525a25e35	rename:EnemyAiType	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
-enumerator:BattlezUnitKind::BZUNIT_BOMB	enumerator	BattlezUnitKind::BZUNIT_BOMB	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_DUMBCHASER	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
-enumerator:BattlezUnitKind::BZUNIT_BOOMERANG	enumerator	BattlezUnitKind::BZUNIT_BOOMERANG	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_GAUNTLETZGRUNT	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
-enumerator:BattlezUnitKind::BZUNIT_BRICK	enumerator	BattlezUnitKind::BZUNIT_BRICK	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_BOMBER	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
-enumerator:BattlezUnitKind::BZUNIT_CLUB	enumerator	BattlezUnitKind::BZUNIT_CLUB	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_DEFENDER	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
-enumerator:BattlezUnitKind::BZUNIT_GAUNTLETZ	enumerator	BattlezUnitKind::BZUNIT_GAUNTLETZ	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_HITANDRUNNER	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
-enumerator:BattlezUnitKind::BZUNIT_GLOVEZ	enumerator	BattlezUnitKind::BZUNIT_GLOVEZ	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_OBJECTGUARD	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
-enumerator:BattlezUnitKind::BZUNIT_GOOBER	enumerator	BattlezUnitKind::BZUNIT_GOOBER	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_TOOLTHIEF	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
-enumerator:BattlezUnitKind::BZUNIT_GRAVITYBOOTZ	enumerator	BattlezUnitKind::BZUNIT_GRAVITYBOOTZ	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_BRICKLAYER	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
-enumerator:BattlezUnitKind::BZUNIT_GUNHAT	enumerator	BattlezUnitKind::BZUNIT_GUNHAT	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_SMARTCHASER	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
-enumerator:BattlezUnitKind::BZUNIT_NERFGUN	enumerator	BattlezUnitKind::BZUNIT_NERFGUN	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_DIGGER	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
-enumerator:BattlezUnitKind::BZUNIT_ROCK	enumerator	BattlezUnitKind::BZUNIT_ROCK	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_TIMEBOMBER	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
-enumerator:BattlezUnitKind::BZUNIT_SHIELD	enumerator	BattlezUnitKind::BZUNIT_SHIELD	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_POSTGUARD	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
-enumerator:BattlezUnitKind::BZUNIT_SHOVEL	enumerator	BattlezUnitKind::BZUNIT_SHOVEL	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_MAGICWANDGRUNT	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
-enumerator:BattlezUnitKind::BZUNIT_SHOVEL_MOUNTED	enumerator	BattlezUnitKind::BZUNIT_SHOVEL_MOUNTED	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_SCROLLGRUNT	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
-enumerator:BattlezUnitKind::BZUNIT_SPY	enumerator	BattlezUnitKind::BZUNIT_SPY	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_GOOSUCKER	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
-enumerator:BattlezUnitKind::BZUNIT_SWORD	enumerator	BattlezUnitKind::BZUNIT_SWORD	include/Gruntz/BattlezUnitKind.h	1	ours			f249d2ec6cf4	rename:AI_TOYER	alias of EnemyAiType: TriggerMgrGrid.cpp (other lane) switches on SpawnGrunt's aiType with these labels, and each arm sets the tool of that AI type (Bomberz -> bomb, Brick Layerz -> brick, Gauntletz Gruntz -> gauntletz, Goo Suckerz -> goober, Diggerz -> shovel, Time Bomberz -> time bomb); the values 1..16 are the level editor's AI types. Proposal: use the EnemyAiType enumerator there and delete BattlezUnitKind.h
+file:BattlezUnitKind.h	file	BattlezUnitKind.h	include/Gruntz/BattlezUnitKind.h	0	ours			ff0531f2a278	todo	delete the file: the enum named EnemyAiType values after items whose numbers equal the colours; nothing uses it any more
 file:BehindCandy.h	file	BehindCandy.h	include/Gruntz/BehindCandy.h	2	ours			c425ad65f6c2	pending	
 class:CBehindCandy	class	CBehindCandy	include/Gruntz/BehindCandy.h	3	rtti	RTTI class CBehindCandy		6b0f1a699058	auto:rtti	
 method:CBehindCandy::GetTypeTag	method	CBehindCandy::GetTypeTag	include/Gruntz/BehindCandy.h	0	ours			f97805e50846	pending	
@@ -2537,7 +2520,7 @@ enumerator:BrickTileId::BRICKTILE_RED_3_LOW	enumerator	BrickTileId::BRICKTILE_RE
 enumerator:BrickTileId::BRICKTILE_RED_3_MID	enumerator	BrickTileId::BRICKTILE_RED_3_MID	include/Gruntz/BrickTileId.h	5	ours			cf149783debf	pending	
 enumerator:BrickTileId::BRICKTILE_RED_3_TOP	enumerator	BrickTileId::BRICKTILE_RED_3_TOP	include/Gruntz/BrickTileId.h	6	ours			cf149783debf	pending	
 file:Brickz.h	file	Brickz.h	include/Gruntz/Brickz.h	123	ours			b3a2ddaed8f0	pending	
-enumerator:BRICKZ_BLOCKED_MASK	enumerator	BRICKZ_BLOCKED_MASK	include/Gruntz/Brickz.h	16	ours			ba13d5016a9e	pending	
+enumerator:BRICKZ_BLOCKED_MASK	enumerator	BRICKZ_BLOCKED_MASK	include/Gruntz/Brickz.h	19	ours			ba13d5016a9e	pending	
 enumerator:BRICKZ_CELL_OCCUPIED	enumerator	BRICKZ_CELL_OCCUPIED	include/Gruntz/Brickz.h	48	ours			ba13d5016a9e	pending	
 enumerator:BRICKZ_CELL_ROUTE_MASKB	enumerator	BRICKZ_CELL_ROUTE_MASKB	include/Gruntz/Brickz.h	83	ours			ba13d5016a9e	pending	
 enumerator:BRICKZ_CELL_UNOCCUPIED_MASK	enumerator	BRICKZ_CELL_UNOCCUPIED_MASK	include/Gruntz/Brickz.h	3	ours			ba13d5016a9e	pending	
@@ -2675,24 +2658,24 @@ struct:ClockInterval	struct	ClockInterval	include/Gruntz/ClockInterval.h	67	ours
 file:CmdPool.h	file	CmdPool.h	include/Gruntz/CmdPool.h	2	ours			198a06bc69c3	pending	
 file:ColorTint.h	file	ColorTint.h	include/Gruntz/ColorTint.h	127	ours			113ded1d03ab	pending	
 enum:ColorTint	enum	ColorTint	include/Gruntz/ColorTint.h	55	editor	level-editor-labels.md		60827f9564d5	auto:editor	
-enumerator:ColorTint::TINT_BLACK	enumerator	ColorTint::TINT_BLACK	include/Gruntz/ColorTint.h	5	ours			c77466084abe	pending	
-enumerator:ColorTint::TINT_BLUE	enumerator	ColorTint::TINT_BLUE	include/Gruntz/ColorTint.h	6	ours			c77466084abe	pending	
-enumerator:ColorTint::TINT_CYAN	enumerator	ColorTint::TINT_CYAN	include/Gruntz/ColorTint.h	5	ours			c77466084abe	pending	
-enumerator:ColorTint::TINT_DKBLUE	enumerator	ColorTint::TINT_DKBLUE	include/Gruntz/ColorTint.h	5	ours			c77466084abe	pending	
-enumerator:ColorTint::TINT_DKGREEN	enumerator	ColorTint::TINT_DKGREEN	include/Gruntz/ColorTint.h	5	ours			c77466084abe	pending	
-enumerator:ColorTint::TINT_DKRED	enumerator	ColorTint::TINT_DKRED	include/Gruntz/ColorTint.h	5	ours			c77466084abe	pending	
-enumerator:ColorTint::TINT_DKYELLOW	enumerator	ColorTint::TINT_DKYELLOW	include/Gruntz/ColorTint.h	5	ours			c77466084abe	pending	
-enumerator:ColorTint::TINT_GREEN	enumerator	ColorTint::TINT_GREEN	include/Gruntz/ColorTint.h	8	ours			c77466084abe	pending	
+enumerator:ColorTint::TINT_BLACK	enumerator	ColorTint::TINT_BLACK	include/Gruntz/ColorTint.h	6	ours			c77466084abe	pending	
+enumerator:ColorTint::TINT_BLUE	enumerator	ColorTint::TINT_BLUE	include/Gruntz/ColorTint.h	7	ours			c77466084abe	pending	
+enumerator:ColorTint::TINT_CYAN	enumerator	ColorTint::TINT_CYAN	include/Gruntz/ColorTint.h	6	ours			c77466084abe	pending	
+enumerator:ColorTint::TINT_DKBLUE	enumerator	ColorTint::TINT_DKBLUE	include/Gruntz/ColorTint.h	6	ours			c77466084abe	pending	
+enumerator:ColorTint::TINT_DKGREEN	enumerator	ColorTint::TINT_DKGREEN	include/Gruntz/ColorTint.h	6	ours			c77466084abe	pending	
+enumerator:ColorTint::TINT_DKRED	enumerator	ColorTint::TINT_DKRED	include/Gruntz/ColorTint.h	6	ours			c77466084abe	pending	
+enumerator:ColorTint::TINT_DKYELLOW	enumerator	ColorTint::TINT_DKYELLOW	include/Gruntz/ColorTint.h	7	ours			c77466084abe	pending	
+enumerator:ColorTint::TINT_GREEN	enumerator	ColorTint::TINT_GREEN	include/Gruntz/ColorTint.h	9	ours			c77466084abe	pending	
 enumerator:ColorTint::TINT_GREY	enumerator	ColorTint::TINT_GREY	include/Gruntz/ColorTint.h	5	ours			c77466084abe	pending	
-enumerator:ColorTint::TINT_HOTPINK	enumerator	ColorTint::TINT_HOTPINK	include/Gruntz/ColorTint.h	5	ours			c77466084abe	pending	
+enumerator:ColorTint::TINT_HOTPINK	enumerator	ColorTint::TINT_HOTPINK	include/Gruntz/ColorTint.h	6	ours			c77466084abe	pending	
 enumerator:ColorTint::TINT_ORANGE	enumerator	ColorTint::TINT_ORANGE	include/Gruntz/ColorTint.h	16	ours			c77466084abe	pending	
-enumerator:ColorTint::TINT_PINK	enumerator	ColorTint::TINT_PINK	include/Gruntz/ColorTint.h	6	ours			c77466084abe	pending	
-enumerator:ColorTint::TINT_PURPLE	enumerator	ColorTint::TINT_PURPLE	include/Gruntz/ColorTint.h	5	ours			c77466084abe	pending	
-enumerator:ColorTint::TINT_RED	enumerator	ColorTint::TINT_RED	include/Gruntz/ColorTint.h	6	ours			c77466084abe	pending	
-enumerator:ColorTint::TINT_TURQ	enumerator	ColorTint::TINT_TURQ	include/Gruntz/ColorTint.h	5	ours			c77466084abe	pending	
-enumerator:ColorTint::TINT_WHITE	enumerator	ColorTint::TINT_WHITE	include/Gruntz/ColorTint.h	7	ours			c77466084abe	pending	
-enumerator:ColorTint::TINT_YELLOW	enumerator	ColorTint::TINT_YELLOW	include/Gruntz/ColorTint.h	5	ours			c77466084abe	pending	
-enumerator:TINT_COUNT	enumerator	TINT_COUNT	include/Gruntz/ColorTint.h	13	ours			c77466084abe	pending	
+enumerator:ColorTint::TINT_PINK	enumerator	ColorTint::TINT_PINK	include/Gruntz/ColorTint.h	7	ours			c77466084abe	pending	
+enumerator:ColorTint::TINT_PURPLE	enumerator	ColorTint::TINT_PURPLE	include/Gruntz/ColorTint.h	6	ours			c77466084abe	pending	
+enumerator:ColorTint::TINT_RED	enumerator	ColorTint::TINT_RED	include/Gruntz/ColorTint.h	7	ours			c77466084abe	pending	
+enumerator:ColorTint::TINT_TURQ	enumerator	ColorTint::TINT_TURQ	include/Gruntz/ColorTint.h	6	ours			c77466084abe	pending	
+enumerator:ColorTint::TINT_WHITE	enumerator	ColorTint::TINT_WHITE	include/Gruntz/ColorTint.h	8	ours			c77466084abe	pending	
+enumerator:ColorTint::TINT_YELLOW	enumerator	ColorTint::TINT_YELLOW	include/Gruntz/ColorTint.h	6	ours			c77466084abe	pending	
+enumerator:TINT_COUNT	enumerator	TINT_COUNT	include/Gruntz/ColorTint.h	14	ours			c77466084abe	pending	
 file:ColorTintRef.h	file	ColorTintRef.h	include/Gruntz/ColorTintRef.h	4	ours			5f83a899bb52	pending	
 function:TintColorRef	function	TintColorRef	include/Gruntz/ColorTintRef.h	10	ours			06085fabfa14	pending	
 file:CoordNode.h	file	CoordNode.h	include/Gruntz/CoordNode.h	172	ours			512cc41e333c	pending	
@@ -2700,10 +2683,10 @@ field:Coord::m_x	field	Coord::m_x	include/Gruntz/CoordNode.h	861	ours			61112bae
 field:Coord::m_y	field	Coord::m_y	include/Gruntz/CoordNode.h	850	ours			61112bae0dd4	pending	
 macro:UNSET_COORD	macro	UNSET_COORD	include/Gruntz/CoordNode.h	9	ours			0e02dd1c1bb7	pending	
 method:Coord::Set	method	Coord::Set	include/Gruntz/CoordNode.h	222	ours			e60d84fa2e47	pending	
-struct:Coord	struct	Coord	include/Gruntz/CoordNode.h	719	ours			a43d56ba8832	pending	
+struct:Coord	struct	Coord	include/Gruntz/CoordNode.h	720	ours			a43d56ba8832	pending	
 file:CoordPool.h	file	CoordPool.h	include/Gruntz/CoordPool.h	122	ours			10192b22cc40	pending	
-function:RecycleCoordList	function	RecycleCoordList	include/Gruntz/CoordPool.h	4	ours			99da60d081fc	pending	
-global:g_coordPool	global	g_coordPool	include/Gruntz/CoordPool.h	78	ours			bb1b54786936	pending	
+function:RecycleCoordList	function	RecycleCoordList	include/Gruntz/CoordPool.h	5	ours			99da60d081fc	pending	
+global:g_coordPool	global	g_coordPool	include/Gruntz/CoordPool.h	77	ours			bb1b54786936	pending	
 typedef:CoordPoolNode	typedef	CoordPoolNode	include/Gruntz/CoordPool.h	0	ours			1765a5de061e	pending	
 file:CreditsState.h	file	CreditsState.h	include/Gruntz/CreditsState.h	1	ours			bd55a621cd0f	pending	
 global:g_clipRegionEnabled	global	g_clipRegionEnabled	include/Gruntz/CreditsState.h	2	ours			cd952afb59ad	pending	
@@ -3005,23 +2988,23 @@ method:CDroppedObjectShadow::SerializeDispatch	method	CDroppedObjectShadow::Seri
 file:EnemyAiType.h	file	EnemyAiType.h	include/Gruntz/EnemyAiType.h	28	ours			6e10ab9ec23e	pending	
 enum:EnemyAiType	enum	EnemyAiType	include/Gruntz/EnemyAiType.h	9	ours			0ed81e94c4a7	pending	
 enumerator:EnemyAiType::AI_BATTLEZ_PATH	enumerator	EnemyAiType::AI_BATTLEZ_PATH	include/Gruntz/EnemyAiType.h	17	ours			b22281201681	pending	
-enumerator:EnemyAiType::AI_BOMBER	enumerator	EnemyAiType::AI_BOMBER	include/Gruntz/EnemyAiType.h	3	ours			b22281201681	pending	
-enumerator:EnemyAiType::AI_BRICKLAYER	enumerator	EnemyAiType::AI_BRICKLAYER	include/Gruntz/EnemyAiType.h	2	ours			b22281201681	pending	
-enumerator:EnemyAiType::AI_DEFENDER	enumerator	EnemyAiType::AI_DEFENDER	include/Gruntz/EnemyAiType.h	12	ours			b22281201681	pending	
-enumerator:EnemyAiType::AI_DIGGER	enumerator	EnemyAiType::AI_DIGGER	include/Gruntz/EnemyAiType.h	2	ours			b22281201681	pending	
-enumerator:EnemyAiType::AI_DUMBCHASER	enumerator	EnemyAiType::AI_DUMBCHASER	include/Gruntz/EnemyAiType.h	2	ours			b22281201681	pending	
-enumerator:EnemyAiType::AI_GAUNTLETZGRUNT	enumerator	EnemyAiType::AI_GAUNTLETZGRUNT	include/Gruntz/EnemyAiType.h	2	ours			b22281201681	pending	
-enumerator:EnemyAiType::AI_GOOSUCKER	enumerator	EnemyAiType::AI_GOOSUCKER	include/Gruntz/EnemyAiType.h	2	ours			b22281201681	pending	
-enumerator:EnemyAiType::AI_HITANDRUNNER	enumerator	EnemyAiType::AI_HITANDRUNNER	include/Gruntz/EnemyAiType.h	3	ours			b22281201681	pending	
-enumerator:EnemyAiType::AI_MAGICWANDGRUNT	enumerator	EnemyAiType::AI_MAGICWANDGRUNT	include/Gruntz/EnemyAiType.h	2	ours			b22281201681	pending	
-enumerator:EnemyAiType::AI_NONE	enumerator	EnemyAiType::AI_NONE	include/Gruntz/EnemyAiType.h	17	ours			b22281201681	pending	
-enumerator:EnemyAiType::AI_OBJECTGUARD	enumerator	EnemyAiType::AI_OBJECTGUARD	include/Gruntz/EnemyAiType.h	4	ours			b22281201681	pending	
-enumerator:EnemyAiType::AI_POSTGUARD	enumerator	EnemyAiType::AI_POSTGUARD	include/Gruntz/EnemyAiType.h	5	ours			b22281201681	pending	
-enumerator:EnemyAiType::AI_SCROLLGRUNT	enumerator	EnemyAiType::AI_SCROLLGRUNT	include/Gruntz/EnemyAiType.h	2	ours			b22281201681	pending	
-enumerator:EnemyAiType::AI_SMARTCHASER	enumerator	EnemyAiType::AI_SMARTCHASER	include/Gruntz/EnemyAiType.h	3	ours			b22281201681	pending	
-enumerator:EnemyAiType::AI_TIMEBOMBER	enumerator	EnemyAiType::AI_TIMEBOMBER	include/Gruntz/EnemyAiType.h	2	ours			b22281201681	pending	
-enumerator:EnemyAiType::AI_TOOLTHIEF	enumerator	EnemyAiType::AI_TOOLTHIEF	include/Gruntz/EnemyAiType.h	2	ours			b22281201681	pending	
-enumerator:EnemyAiType::AI_TOYER	enumerator	EnemyAiType::AI_TOYER	include/Gruntz/EnemyAiType.h	1	ours			b22281201681	pending	
+enumerator:EnemyAiType::AI_BOMBER	enumerator	EnemyAiType::AI_BOMBER	include/Gruntz/EnemyAiType.h	4	ours			b22281201681	pending	
+enumerator:EnemyAiType::AI_BRICKLAYER	enumerator	EnemyAiType::AI_BRICKLAYER	include/Gruntz/EnemyAiType.h	3	ours			b22281201681	pending	
+enumerator:EnemyAiType::AI_DEFENDER	enumerator	EnemyAiType::AI_DEFENDER	include/Gruntz/EnemyAiType.h	13	ours			b22281201681	pending	
+enumerator:EnemyAiType::AI_DIGGER	enumerator	EnemyAiType::AI_DIGGER	include/Gruntz/EnemyAiType.h	3	ours			b22281201681	pending	
+enumerator:EnemyAiType::AI_DUMBCHASER	enumerator	EnemyAiType::AI_DUMBCHASER	include/Gruntz/EnemyAiType.h	3	ours			b22281201681	pending	
+enumerator:EnemyAiType::AI_GAUNTLETZGRUNT	enumerator	EnemyAiType::AI_GAUNTLETZGRUNT	include/Gruntz/EnemyAiType.h	3	ours			b22281201681	pending	
+enumerator:EnemyAiType::AI_GOOSUCKER	enumerator	EnemyAiType::AI_GOOSUCKER	include/Gruntz/EnemyAiType.h	3	ours			b22281201681	pending	
+enumerator:EnemyAiType::AI_HITANDRUNNER	enumerator	EnemyAiType::AI_HITANDRUNNER	include/Gruntz/EnemyAiType.h	4	ours			b22281201681	pending	
+enumerator:EnemyAiType::AI_MAGICWANDGRUNT	enumerator	EnemyAiType::AI_MAGICWANDGRUNT	include/Gruntz/EnemyAiType.h	3	ours			b22281201681	pending	
+enumerator:EnemyAiType::AI_NONE	enumerator	EnemyAiType::AI_NONE	include/Gruntz/EnemyAiType.h	19	ours			b22281201681	pending	
+enumerator:EnemyAiType::AI_OBJECTGUARD	enumerator	EnemyAiType::AI_OBJECTGUARD	include/Gruntz/EnemyAiType.h	5	ours			b22281201681	pending	
+enumerator:EnemyAiType::AI_POSTGUARD	enumerator	EnemyAiType::AI_POSTGUARD	include/Gruntz/EnemyAiType.h	6	ours			b22281201681	pending	
+enumerator:EnemyAiType::AI_SCROLLGRUNT	enumerator	EnemyAiType::AI_SCROLLGRUNT	include/Gruntz/EnemyAiType.h	3	ours			b22281201681	pending	
+enumerator:EnemyAiType::AI_SMARTCHASER	enumerator	EnemyAiType::AI_SMARTCHASER	include/Gruntz/EnemyAiType.h	4	ours			b22281201681	pending	
+enumerator:EnemyAiType::AI_TIMEBOMBER	enumerator	EnemyAiType::AI_TIMEBOMBER	include/Gruntz/EnemyAiType.h	3	ours			b22281201681	pending	
+enumerator:EnemyAiType::AI_TOOLTHIEF	enumerator	EnemyAiType::AI_TOOLTHIEF	include/Gruntz/EnemyAiType.h	3	ours			b22281201681	pending	
+enumerator:EnemyAiType::AI_TOYER	enumerator	EnemyAiType::AI_TOYER	include/Gruntz/EnemyAiType.h	2	ours			b22281201681	pending	
 file:ErrorStringId.h	file	ErrorStringId.h	include/Gruntz/ErrorStringId.h	17	ours			945a08d85ea2	pending	
 enum:ErrorStringId	enum	ErrorStringId	include/Gruntz/ErrorStringId.h	0	ours			bb3abd08ac72	pending	
 enumerator:ErrorStringId::IDS_CHANGE_COLOR_DEPTH	enumerator	ErrorStringId::IDS_CHANGE_COLOR_DEPTH	include/Gruntz/ErrorStringId.h	2	ours			6696b870ea76	pending	
@@ -3806,7 +3789,7 @@ function:DispatchWayPointLogic	function	DispatchWayPointLogic	include/Gruntz/Gam
 function:DispatchWormholeLogic	function	DispatchWormholeLogic	include/Gruntz/GameObjectLogicTypes.h	1	ours			d4cd6831ab84	pending	
 function:RegisterGameObjectLogicTypes	function	RegisterGameObjectLogicTypes	include/Gruntz/GameObjectLogicTypes.h	2	ours			d4cd6831ab84	pending	
 file:GameRand.h	file	GameRand.h	include/Gruntz/GameRand.h	72	ours			d71ca430d443	pending	
-function:GetRandom	function	GetRandom	include/Gruntz/GameRand.h	64	lineage	blood2-getrandom-range		f27476c90f26	auto:lineage	
+function:GetRandom	function	GetRandom	include/Gruntz/GameRand.h	65	lineage	blood2-getrandom-range		f27476c90f26	auto:lineage	
 function:GetRandomNumber	function	GetRandomNumber	include/Gruntz/GameRand.h	30	ours			a6171769ffef	pending	
 function:RandRange	function	RandRange	include/Gruntz/GameRand.h	7	ours			a6171769ffef	pending	
 function:WapRand	function	WapRand	include/Gruntz/GameRand.h	4	ours			a6171769ffef	pending	
@@ -3926,14 +3909,14 @@ function:DrawTextToBackSurface	function	DrawTextToBackSurface	include/Gruntz/Gly
 function:DrawTextToOverlaySurface	function	DrawTextToOverlaySurface	include/Gruntz/GlyphStringDraw.h	30	ours			39bec0887813	pending	
 typedef:RECT	typedef	RECT	include/Gruntz/GlyphStringDraw.h	240	lineage	nolf-global-point-in-rect		2d2e1469e6f9	auto:lineage	
 file:Grunt.h	file	Grunt.h	include/Gruntz/Grunt.h	63	ours			5dab704e7788	pending	
-class:CGrunt	class	CGrunt	include/Gruntz/Grunt.h	547	rtti	RTTI class CGrunt		49959b8ddadb	auto:rtti	
+class:CGrunt	class	CGrunt	include/Gruntz/Grunt.h	529	rtti	RTTI class CGrunt		49959b8ddadb	auto:rtti	
 enum:CGruntDirectionData::NameSlot	enum	CGruntDirectionData::NameSlot	include/Gruntz/Grunt.h	0	ours			ecafb2571d1a	pending	
 enum:GruntAttackPose	enum	GruntAttackPose	include/Gruntz/Grunt.h	2	ours			ecafb2571d1a	pending	
 enum:GruntIdlePose	enum	GruntIdlePose	include/Gruntz/Grunt.h	0	ours			ecafb2571d1a	pending	
 enum:GruntItemPose	enum	GruntItemPose	include/Gruntz/Grunt.h	1	ours			ecafb2571d1a	pending	
 enum:GruntStruckPose	enum	GruntStruckPose	include/Gruntz/Grunt.h	0	ours			ecafb2571d1a	pending	
 enum:GruntToyPose	enum	GruntToyPose	include/Gruntz/Grunt.h	0	ours			ecafb2571d1a	pending	
-enumerator:ARRIVAL_ACTION_NONE	enumerator	ARRIVAL_ACTION_NONE	include/Gruntz/Grunt.h	6	ours			0930372d5118	pending	
+enumerator:ARRIVAL_ACTION_NONE	enumerator	ARRIVAL_ACTION_NONE	include/Gruntz/Grunt.h	15	ours			0930372d5118	pending	
 enumerator:ARRIVAL_ACTION_USE_TOOL	enumerator	ARRIVAL_ACTION_USE_TOOL	include/Gruntz/Grunt.h	3	ours			0930372d5118	pending	
 enumerator:ARRIVAL_ACTION_USE_TOY	enumerator	ARRIVAL_ACTION_USE_TOY	include/Gruntz/Grunt.h	5	ours			0930372d5118	pending	
 enumerator:CGruntDirectionData::NameSlot::NAME_ATTACK	enumerator	CGruntDirectionData::NameSlot::NAME_ATTACK	include/Gruntz/Grunt.h	1	ours			0930372d5118	pending	
@@ -3969,13 +3952,13 @@ field:CGrunt::m_activeSpell	field	CGrunt::m_activeSpell	include/Gruntz/Grunt.h	1
 field:CGrunt::m_aiState	field	CGrunt::m_aiState	include/Gruntz/Grunt.h	82	ours			ec113c272ff9	pending	
 field:CGrunt::m_aiType	field	CGrunt::m_aiType	include/Gruntz/Grunt.h	49	ours			ec113c272ff9	pending	
 field:CGrunt::m_animSetName	field	CGrunt::m_animSetName	include/Gruntz/Grunt.h	148	ours			ec113c272ff9	pending	
-field:CGrunt::m_arrivalAction	field	CGrunt::m_arrivalAction	include/Gruntz/Grunt.h	21	ours			ec113c272ff9	pending	
+field:CGrunt::m_arrivalAction	field	CGrunt::m_arrivalAction	include/Gruntz/Grunt.h	20	ours			ec113c272ff9	pending	
 field:CGrunt::m_arrivalCell	field	CGrunt::m_arrivalCell	include/Gruntz/Grunt.h	120	ours			ec113c272ff9	pending	
 field:CGrunt::m_arrivalFlags	field	CGrunt::m_arrivalFlags	include/Gruntz/Grunt.h	75	ours			ec113c272ff9	pending	
 field:CGrunt::m_arrivalPending	field	CGrunt::m_arrivalPending	include/Gruntz/Grunt.h	23	ours			ec113c272ff9	pending	
 field:CGrunt::m_arrivalRerollTiming	field	CGrunt::m_arrivalRerollTiming	include/Gruntz/Grunt.h	20	ours			ec113c272ff9	pending	
 field:CGrunt::m_arrivalTargetPx	field	CGrunt::m_arrivalTargetPx	include/Gruntz/Grunt.h	13	ours			ec113c272ff9	pending	
-field:CGrunt::m_attackQueued	field	CGrunt::m_attackQueued	include/Gruntz/Grunt.h	100	ours			ec113c272ff9	pending	
+field:CGrunt::m_attackQueued	field	CGrunt::m_attackQueued	include/Gruntz/Grunt.h	99	ours			ec113c272ff9	pending	
 field:CGrunt::m_attackTarget	field	CGrunt::m_attackTarget	include/Gruntz/Grunt.h	21	ours			ec113c272ff9	pending	
 field:CGrunt::m_attackTargetPx	field	CGrunt::m_attackTargetPx	include/Gruntz/Grunt.h	10	ours			ec113c272ff9	pending	
 field:CGrunt::m_attackTiming	field	CGrunt::m_attackTiming	include/Gruntz/Grunt.h	6	ours			ec113c272ff9	pending	
@@ -3988,7 +3971,7 @@ field:CGrunt::m_brickPickupType	field	CGrunt::m_brickPickupType	include/Gruntz/G
 field:CGrunt::m_busy	field	CGrunt::m_busy	include/Gruntz/Grunt.h	77	ours			ec113c272ff9	pending	
 field:CGrunt::m_carriedToyType	field	CGrunt::m_carriedToyType	include/Gruntz/Grunt.h	12	ours			ec113c272ff9	pending	
 field:CGrunt::m_cellRemovalNotified	field	CGrunt::m_cellRemovalNotified	include/Gruntz/Grunt.h	7	ours			ec113c272ff9	pending	
-field:CGrunt::m_colorIndex	field	CGrunt::m_colorIndex	include/Gruntz/Grunt.h	18	ours			ec113c272ff9	pending	
+field:CGrunt::m_colorIndex	field	CGrunt::m_colorIndex	include/Gruntz/Grunt.h	18	ours			ec113c272ff9	todo	retype: ColorTint, with parameter 4 of CGrunt::Place, GetColorIndex and SetColorIndex: SpawnGrunt fills it from TINT_ values and Minimap and ApplyGruntPalette index colours with it (owner Grunt.h)
 field:CGrunt::m_combatTiming	field	CGrunt::m_combatTiming	include/Gruntz/Grunt.h	4	ours			ec113c272ff9	pending	
 field:CGrunt::m_commitPx	field	CGrunt::m_commitPx	include/Gruntz/Grunt.h	21	ours			ec113c272ff9	pending	
 field:CGrunt::m_coordList	field	CGrunt::m_coordList	include/Gruntz/Grunt.h	24	ours			ec113c272ff9	pending	
@@ -4004,7 +3987,7 @@ field:CGrunt::m_defenderRadius	field	CGrunt::m_defenderRadius	include/Gruntz/Gru
 field:CGrunt::m_directionData	field	CGrunt::m_directionData	include/Gruntz/Grunt.h	114	ours			ec113c272ff9	pending	
 field:CGrunt::m_dwell	field	CGrunt::m_dwell	include/Gruntz/Grunt.h	65	ours			ec113c272ff9	pending	
 field:CGrunt::m_entranceArmed	field	CGrunt::m_entranceArmed	include/Gruntz/Grunt.h	9	ours			ec113c272ff9	pending	
-field:CGrunt::m_entranceCommitted	field	CGrunt::m_entranceCommitted	include/Gruntz/Grunt.h	27	ours			ec113c272ff9	pending	
+field:CGrunt::m_entranceCommitted	field	CGrunt::m_entranceCommitted	include/Gruntz/Grunt.h	26	ours			ec113c272ff9	pending	
 field:CGrunt::m_entrancePx	field	CGrunt::m_entrancePx	include/Gruntz/Grunt.h	20	ours			ec113c272ff9	pending	
 field:CGrunt::m_entranceTiming	field	CGrunt::m_entranceTiming	include/Gruntz/Grunt.h	10	ours			ec113c272ff9	pending	
 field:CGrunt::m_facing	field	CGrunt::m_facing	include/Gruntz/Grunt.h	51	ours			ec113c272ff9	pending	
@@ -4037,7 +4020,7 @@ field:CGrunt::m_pendingPickupType	field	CGrunt::m_pendingPickupType	include/Grun
 field:CGrunt::m_pendingTrigger	field	CGrunt::m_pendingTrigger	include/Gruntz/Grunt.h	10	ours			ec113c272ff9	pending	
 field:CGrunt::m_pendingTriggerPx	field	CGrunt::m_pendingTriggerPx	include/Gruntz/Grunt.h	9	ours			ec113c272ff9	pending	
 field:CGrunt::m_pickupAnimation	field	CGrunt::m_pickupAnimation	include/Gruntz/Grunt.h	63	ours			ec113c272ff9	pending	
-field:CGrunt::m_playerIndex	field	CGrunt::m_playerIndex	include/Gruntz/Grunt.h	106	ours			ec113c272ff9	pending	
+field:CGrunt::m_playerIndex	field	CGrunt::m_playerIndex	include/Gruntz/Grunt.h	104	ours			ec113c272ff9	pending	
 field:CGrunt::m_poseAttack	field	CGrunt::m_poseAttack	include/Gruntz/Grunt.h	10	ours			ec113c272ff9	pending	
 field:CGrunt::m_poseAttackIdle	field	CGrunt::m_poseAttackIdle	include/Gruntz/Grunt.h	6	ours			ec113c272ff9	pending	
 field:CGrunt::m_poseDeath	field	CGrunt::m_poseDeath	include/Gruntz/Grunt.h	35	ours			ec113c272ff9	pending	
@@ -4140,7 +4123,7 @@ method:CGrunt::CanShowStamina	method	CGrunt::CanShowStamina	include/Gruntz/Grunt
 method:CGrunt::CancelToolAnimationEffects	method	CGrunt::CancelToolAnimationEffects	include/Gruntz/Grunt.h	7	ours			dfc02efd0d2e	pending	
 method:CGrunt::CastSpell	method	CGrunt::CastSpell	include/Gruntz/Grunt.h	9	ours			dfc02efd0d2e	pending	
 method:CGrunt::ClaimSwitchTile	method	CGrunt::ClaimSwitchTile	include/Gruntz/Grunt.h	1	ours			dfc02efd0d2e	pending	
-method:CGrunt::ClearArrivalAction	method	CGrunt::ClearArrivalAction	include/Gruntz/Grunt.h	1	ours			dfc02efd0d2e	pending	
+method:CGrunt::ClearArrivalAction	method	CGrunt::ClearArrivalAction	include/Gruntz/Grunt.h	2	ours			dfc02efd0d2e	pending	
 method:CGrunt::ClearGruntActionTarget	method	CGrunt::ClearGruntActionTarget	include/Gruntz/Grunt.h	7	ours			dfc02efd0d2e	pending	
 method:CGrunt::ClearWingz	method	CGrunt::ClearWingz	include/Gruntz/Grunt.h	2	ours			dfc02efd0d2e	pending	
 method:CGrunt::ComputeFacing	method	CGrunt::ComputeFacing	include/Gruntz/Grunt.h	3	ours			dfc02efd0d2e	pending	
@@ -4160,7 +4143,7 @@ method:CGrunt::DefenderPosition	method	CGrunt::DefenderPosition	include/Gruntz/G
 method:CGrunt::DeleteAllPayloads	method	CGrunt::DeleteAllPayloads	include/Gruntz/Grunt.h	3	ours			dfc02efd0d2e	pending	
 method:CGrunt::DeleteHeadPayload	method	CGrunt::DeleteHeadPayload	include/Gruntz/Grunt.h	1	ours			dfc02efd0d2e	pending	
 method:CGrunt::Deselect	method	CGrunt::Deselect	include/Gruntz/Grunt.h	3	ours			dfc02efd0d2e	pending	
-method:CGrunt::DestroyAnims	method	CGrunt::DestroyAnims	include/Gruntz/Grunt.h	1	ours			dfc02efd0d2e	pending	
+method:CGrunt::DestroyAnims	method	CGrunt::DestroyAnims	include/Gruntz/Grunt.h	1	ours			dfc02efd0d2e	rename:StopLoopSounds	the body is STOP_GRUNT_LOOP_SOUNDS; no animation is touched (owner Grunt.h, caller TriggerMgr.cpp)
 method:CGrunt::DirectionData	method	CGrunt::DirectionData	include/Gruntz/Grunt.h	3	ours			dfc02efd0d2e	pending	
 method:CGrunt::EnsurePowerupLoopSound	method	CGrunt::EnsurePowerupLoopSound	include/Gruntz/Grunt.h	7	ours			dfc02efd0d2e	pending	
 method:CGrunt::EnsureVehicleLoopSound	method	CGrunt::EnsureVehicleLoopSound	include/Gruntz/Grunt.h	2	ours			dfc02efd0d2e	pending	
@@ -4196,7 +4179,7 @@ method:CGrunt::GetHeadCoord	method	CGrunt::GetHeadCoord	include/Gruntz/Grunt.h	1
 method:CGrunt::GetHealth	method	CGrunt::GetHealth	include/Gruntz/Grunt.h	12	ours			dfc02efd0d2e	pending	
 method:CGrunt::GetNextCoord	method	CGrunt::GetNextCoord	include/Gruntz/Grunt.h	13	ours			dfc02efd0d2e	pending	
 method:CGrunt::GetPassableMask	method	CGrunt::GetPassableMask	include/Gruntz/Grunt.h	1	ours			dfc02efd0d2e	pending	
-method:CGrunt::GetPlayerIndex	method	CGrunt::GetPlayerIndex	include/Gruntz/Grunt.h	125	ours			dfc02efd0d2e	pending	
+method:CGrunt::GetPlayerIndex	method	CGrunt::GetPlayerIndex	include/Gruntz/Grunt.h	127	ours			dfc02efd0d2e	pending	
 method:CGrunt::GetPowerupType	method	CGrunt::GetPowerupType	include/Gruntz/Grunt.h	20	ours			dfc02efd0d2e	pending	
 method:CGrunt::GetRouteBlockedMask	method	CGrunt::GetRouteBlockedMask	include/Gruntz/Grunt.h	2	ours			dfc02efd0d2e	pending	
 method:CGrunt::GetRoutePassableMask	method	CGrunt::GetRoutePassableMask	include/Gruntz/Grunt.h	4	ours			dfc02efd0d2e	pending	
@@ -4215,14 +4198,14 @@ method:CGrunt::HeadPayload	method	CGrunt::HeadPayload	include/Gruntz/Grunt.h	1	o
 method:CGrunt::IntersectsTileObjectAxes	method	CGrunt::IntersectsTileObjectAxes	include/Gruntz/Grunt.h	0	ours			dfc02efd0d2e	pending	
 method:CGrunt::IsArrivalRerollPending	method	CGrunt::IsArrivalRerollPending	include/Gruntz/Grunt.h	8	ours			dfc02efd0d2e	pending	
 method:CGrunt::IsAtSavedScreenPos	method	CGrunt::IsAtSavedScreenPos	include/Gruntz/Grunt.h	3	ours			dfc02efd0d2e	pending	
-method:CGrunt::IsAttackQueued	method	CGrunt::IsAttackQueued	include/Gruntz/Grunt.h	10	ours			dfc02efd0d2e	pending	
+method:CGrunt::IsAttackQueued	method	CGrunt::IsAttackQueued	include/Gruntz/Grunt.h	11	ours			dfc02efd0d2e	pending	
 method:CGrunt::IsAttackWindupActive	method	CGrunt::IsAttackWindupActive	include/Gruntz/Grunt.h	7	ours			dfc02efd0d2e	pending	
 method:CGrunt::IsBlockedVoicePending	method	CGrunt::IsBlockedVoicePending	include/Gruntz/Grunt.h	4	ours			dfc02efd0d2e	pending	
 method:CGrunt::IsBusy	method	CGrunt::IsBusy	include/Gruntz/Grunt.h	26	ours			dfc02efd0d2e	pending	
 method:CGrunt::IsCombatTimeoutExpired	method	CGrunt::IsCombatTimeoutExpired	include/Gruntz/Grunt.h	2	ours			dfc02efd0d2e	pending	
 method:CGrunt::IsDeathAnimationStarted	method	CGrunt::IsDeathAnimationStarted	include/Gruntz/Grunt.h	20	ours			dfc02efd0d2e	pending	
 method:CGrunt::IsDropReady	method	CGrunt::IsDropReady	include/Gruntz/Grunt.h	2	ours			dfc02efd0d2e	pending	
-method:CGrunt::IsEntranceCommitted	method	CGrunt::IsEntranceCommitted	include/Gruntz/Grunt.h	85	ours			dfc02efd0d2e	pending	
+method:CGrunt::IsEntranceCommitted	method	CGrunt::IsEntranceCommitted	include/Gruntz/Grunt.h	86	ours			dfc02efd0d2e	pending	
 method:CGrunt::IsGuarding	method	CGrunt::IsGuarding	include/Gruntz/Grunt.h	9	ours			dfc02efd0d2e	pending	
 method:CGrunt::IsHoldPending	method	CGrunt::IsHoldPending	include/Gruntz/Grunt.h	2	ours			dfc02efd0d2e	pending	
 method:CGrunt::IsInCombat	method	CGrunt::IsInCombat	include/Gruntz/Grunt.h	31	ours			dfc02efd0d2e	pending	
@@ -4457,7 +4440,7 @@ global:s_gruntDirSouthEast	global	s_gruntDirSouthEast	include/Gruntz/GruntDirSta
 global:s_gruntDirSouthWest	global	s_gruntDirSouthWest	include/Gruntz/GruntDirStatics.h	25	ours			011656c3d4e0	pending	
 global:s_gruntDirWest	global	s_gruntDirWest	include/Gruntz/GruntDirStatics.h	27	ours			011656c3d4e0	pending	
 file:GruntDirection.h	file	GruntDirection.h	include/Gruntz/GruntDirection.h	115	ours			54009db10ece	pending	
-enum:GruntDirection	enum	GruntDirection	include/Gruntz/GruntDirection.h	10	ours			487816b7826d	pending	
+enum:GruntDirection	enum	GruntDirection	include/Gruntz/GruntDirection.h	9	ours			487816b7826d	pending	
 enumerator:GruntDirection::DIR_CENTER	enumerator	GruntDirection::DIR_CENTER	include/Gruntz/GruntDirection.h	3	ours			30fbaec5686e	pending	
 enumerator:GruntDirection::DIR_COUNT	enumerator	GruntDirection::DIR_COUNT	include/Gruntz/GruntDirection.h	0	ours			30fbaec5686e	pending	
 enumerator:GruntDirection::DIR_EAST	enumerator	GruntDirection::DIR_EAST	include/Gruntz/GruntDirection.h	12	ours			30fbaec5686e	pending	
@@ -4566,7 +4549,7 @@ method:CGruntPowerupSprite::RegisterActs	method	CGruntPowerupSprite::RegisterAct
 method:CGruntPowerupSprite::SerializeDispatch	method	CGruntPowerupSprite::SerializeDispatch	include/Gruntz/GruntPowerupSprite.h	0	ours			381bcb1dc65f	pending	
 method:CGruntPowerupSprite::Update	method	CGruntPowerupSprite::Update	include/Gruntz/GruntPowerupSprite.h	1	ours			381bcb1dc65f	pending	
 file:GruntPuddle.h	file	GruntPuddle.h	include/Gruntz/GruntPuddle.h	28	ours			5a3f4d2ef00f	pending	
-class:CGruntPuddle	class	CGruntPuddle	include/Gruntz/GruntPuddle.h	36	rtti	RTTI class CGruntPuddle		64aa61bfa957	auto:rtti	
+class:CGruntPuddle	class	CGruntPuddle	include/Gruntz/GruntPuddle.h	35	rtti	RTTI class CGruntPuddle		64aa61bfa957	auto:rtti	
 field:CGruntPuddle::m_colorIndex	field	CGruntPuddle::m_colorIndex	include/Gruntz/GruntPuddle.h	7	ours			6d061c846736	pending	
 field:CGruntPuddle::m_gaugePoints	field	CGruntPuddle::m_gaugePoints	include/Gruntz/GruntPuddle.h	6	ours			6d061c846736	pending	
 field:CGruntPuddle::m_pending	field	CGruntPuddle::m_pending	include/Gruntz/GruntPuddle.h	10	ours			6d061c846736	pending	
@@ -4977,7 +4960,7 @@ global:g_debugGruntRow	global	g_debugGruntRow	include/Gruntz/GruntzDebugDialog.h
 global:g_debugGruntTool	global	g_debugGruntTool	include/Gruntz/GruntzDebugDialog.h	3	ours			e731632a3749	pending	
 global:g_debugGruntToy	global	g_debugGruntToy	include/Gruntz/GruntzDebugDialog.h	3	ours			e731632a3749	pending	
 file:GruntzMapMgr.h	file	GruntzMapMgr.h	include/Gruntz/GruntzMapMgr.h	118	ours			875445d2d820	pending	
-class:CGruntzMapMgr	class	CGruntzMapMgr	include/Gruntz/GruntzMapMgr.h	42	rtti	RTTI class CGruntzMapMgr		21d440cf12dc	auto:rtti	
+class:CGruntzMapMgr	class	CGruntzMapMgr	include/Gruntz/GruntzMapMgr.h	43	rtti	RTTI class CGruntzMapMgr		21d440cf12dc	auto:rtti	
 field:CGruntzMapMgr::m_arr	field	CGruntzMapMgr::m_arr	include/Gruntz/GruntzMapMgr.h	17	ours			42cdf75f5cc4	pending	
 field:CGruntzMapMgr::m_reserved90	field	CGruntzMapMgr::m_reserved90	include/Gruntz/GruntzMapMgr.h	5	ours		address-name	bdd045a12b22	pending	
 method:CGruntzMapMgr::AcquireCellOccupancy	method	CGruntzMapMgr::AcquireCellOccupancy	include/Gruntz/GruntzMapMgr.h	8	ours			6bcbcf7bc36a	pending	
@@ -4989,14 +4972,14 @@ method:CGruntzMapMgr::Reset	method	CGruntzMapMgr::Reset	include/Gruntz/GruntzMap
 method:CGruntzMapMgr::SerializeDispatch	method	CGruntzMapMgr::SerializeDispatch	include/Gruntz/GruntzMapMgr.h	1	ours			6bcbcf7bc36a	pending	
 method:CGruntzMapMgr::TileIdAt	method	CGruntzMapMgr::TileIdAt	include/Gruntz/GruntzMapMgr.h	4	ours			6bcbcf7bc36a	pending	
 file:GruntzMgr.h	file	GruntzMgr.h	include/Gruntz/GruntzMgr.h	117	ours			213553d1227b	pending	
-class:CGruntzMgr	class	CGruntzMgr	include/Gruntz/GruntzMgr.h	387	rtti	RTTI class CGruntzMgr		c07a61f84caf	auto:rtti	
+class:CGruntzMgr	class	CGruntzMgr	include/Gruntz/GruntzMgr.h	386	rtti	RTTI class CGruntzMgr		c07a61f84caf	auto:rtti	
 field:CGruntzMgr::m_chatLog	field	CGruntzMgr::m_chatLog	include/Gruntz/GruntzMgr.h	5	ours			53f2bbf27f55	pending	
 field:CGruntzMgr::m_cheatMgr	field	CGruntzMgr::m_cheatMgr	include/Gruntz/GruntzMgr.h	5	ours			53f2bbf27f55	pending	
 field:CGruntzMgr::m_colorDepth	field	CGruntzMgr::m_colorDepth	include/Gruntz/GruntzMgr.h	14	ours			53f2bbf27f55	pending	
 field:CGruntzMgr::m_commandMgr	field	CGruntzMgr::m_commandMgr	include/Gruntz/GruntzMgr.h	7	ours			53f2bbf27f55	pending	
 field:CGruntzMgr::m_computerPlayerCount	field	CGruntzMgr::m_computerPlayerCount	include/Gruntz/GruntzMgr.h	7	ours			53f2bbf27f55	pending	
 field:CGruntzMgr::m_connSettings	field	CGruntzMgr::m_connSettings	include/Gruntz/GruntzMgr.h	11	ours			53f2bbf27f55	pending	
-field:CGruntzMgr::m_curState	field	CGruntzMgr::m_curState	include/Gruntz/GruntzMgr.h	195	ours			53f2bbf27f55	pending	
+field:CGruntzMgr::m_curState	field	CGruntzMgr::m_curState	include/Gruntz/GruntzMgr.h	190	ours			53f2bbf27f55	pending	
 field:CGruntzMgr::m_delayedQuitPending	field	CGruntzMgr::m_delayedQuitPending	include/Gruntz/GruntzMgr.h	4	ours			53f2bbf27f55	pending	
 field:CGruntzMgr::m_driveLetter	field	CGruntzMgr::m_driveLetter	include/Gruntz/GruntzMgr.h	4	ours			53f2bbf27f55	pending	
 field:CGruntzMgr::m_driveLetterProbed	field	CGruntzMgr::m_driveLetterProbed	include/Gruntz/GruntzMgr.h	3	ours			53f2bbf27f55	pending	
@@ -5112,7 +5095,7 @@ method:CGruntzMgr::ForwardRButtonDblClkToState	method	CGruntzMgr::ForwardRButton
 method:CGruntzMgr::ForwardRButtonDownToState	method	CGruntzMgr::ForwardRButtonDownToState	include/Gruntz/GruntzMgr.h	1	ours			ea12605d6fc3	pending	
 method:CGruntzMgr::ForwardRButtonUpToState	method	CGruntzMgr::ForwardRButtonUpToState	include/Gruntz/GruntzMgr.h	1	ours			ea12605d6fc3	pending	
 method:CGruntzMgr::GetCommandMgr	method	CGruntzMgr::GetCommandMgr	include/Gruntz/GruntzMgr.h	25	ours			ea12605d6fc3	pending	
-method:CGruntzMgr::GetCurrentState	method	CGruntzMgr::GetCurrentState	include/Gruntz/GruntzMgr.h	91	ours			ea12605d6fc3	pending	
+method:CGruntzMgr::GetCurrentState	method	CGruntzMgr::GetCurrentState	include/Gruntz/GruntzMgr.h	96	ours			ea12605d6fc3	pending	
 method:CGruntzMgr::GetEasyMode	method	CGruntzMgr::GetEasyMode	include/Gruntz/GruntzMgr.h	23	ours			ea12605d6fc3	pending	
 method:CGruntzMgr::GetGameMode	method	CGruntzMgr::GetGameMode	include/Gruntz/GruntzMgr.h	115	ours			ea12605d6fc3	pending	
 method:CGruntzMgr::GetGameStats	method	CGruntzMgr::GetGameStats	include/Gruntz/GruntzMgr.h	88	ours			ea12605d6fc3	pending	
@@ -5695,25 +5678,25 @@ file:LogicTypeTableInline.h	file	LogicTypeTableInline.h	include/Gruntz/LogicType
 file:MainMenuBuilder.h	file	MainMenuBuilder.h	include/Gruntz/MainMenuBuilder.h	2	ours			7fe12ce4280d	pending	
 function:BuildMainMenuTree	function	BuildMainMenuTree	include/Gruntz/MainMenuBuilder.h	1	ours			7b22db3bc35f	pending	
 file:MapCellFlags.h	file	MapCellFlags.h	include/Gruntz/MapCellFlags.h	123	ours			f8ced5a864ce	pending	
-enumerator:CELL_FLAG_ARROW	enumerator	CELL_FLAG_ARROW	include/Gruntz/MapCellFlags.h	11	ours			01c93881d1f0	pending	
+enumerator:CELL_FLAG_ARROW	enumerator	CELL_FLAG_ARROW	include/Gruntz/MapCellFlags.h	13	ours			01c93881d1f0	pending	
 enumerator:CELL_FLAG_BREAKABLE	enumerator	CELL_FLAG_BREAKABLE	include/Gruntz/MapCellFlags.h	13	ours			01c93881d1f0	pending	
 enumerator:CELL_FLAG_CLAIM_VISITED	enumerator	CELL_FLAG_CLAIM_VISITED	include/Gruntz/MapCellFlags.h	3	ours			01c93881d1f0	pending	
 enumerator:CELL_FLAG_COVERED_POWERUP	enumerator	CELL_FLAG_COVERED_POWERUP	include/Gruntz/MapCellFlags.h	3	ours			01c93881d1f0	pending	
 enumerator:CELL_FLAG_EXIT_AREA	enumerator	CELL_FLAG_EXIT_AREA	include/Gruntz/MapCellFlags.h	1	ours			01c93881d1f0	pending	
 enumerator:CELL_FLAG_GAUNTLET_BRICK	enumerator	CELL_FLAG_GAUNTLET_BRICK	include/Gruntz/MapCellFlags.h	18	ours			01c93881d1f0	pending	
 enumerator:CELL_FLAG_HIDDEN_POWERUP	enumerator	CELL_FLAG_HIDDEN_POWERUP	include/Gruntz/MapCellFlags.h	11	ours			01c93881d1f0	pending	
-enumerator:CELL_FLAG_OBJECT	enumerator	CELL_FLAG_OBJECT	include/Gruntz/MapCellFlags.h	2	ours			01c93881d1f0	pending	
+enumerator:CELL_FLAG_OBJECT	enumerator	CELL_FLAG_OBJECT	include/Gruntz/MapCellFlags.h	5	ours			01c93881d1f0	pending	
 enumerator:CELL_FLAG_PYRAMID_DOWN	enumerator	CELL_FLAG_PYRAMID_DOWN	include/Gruntz/MapCellFlags.h	7	ours			01c93881d1f0	pending	
 enumerator:CELL_FLAG_PYRAMID_OR_BRIDGE	enumerator	CELL_FLAG_PYRAMID_OR_BRIDGE	include/Gruntz/MapCellFlags.h	29	ours			01c93881d1f0	pending	
 enumerator:CELL_FLAG_REVEALED_POWERUP	enumerator	CELL_FLAG_REVEALED_POWERUP	include/Gruntz/MapCellFlags.h	12	ours			01c93881d1f0	pending	
 enumerator:CELL_FLAG_SINK_HAZARD	enumerator	CELL_FLAG_SINK_HAZARD	include/Gruntz/MapCellFlags.h	6	ours			01c93881d1f0	pending	
 enumerator:CELL_FLAG_SOLID	enumerator	CELL_FLAG_SOLID	include/Gruntz/MapCellFlags.h	14	ours			01c93881d1f0	pending	
-enumerator:CELL_FLAG_SPECIAL	enumerator	CELL_FLAG_SPECIAL	include/Gruntz/MapCellFlags.h	29	ours			01c93881d1f0	pending	
-enumerator:CELL_FLAG_SPIKES	enumerator	CELL_FLAG_SPIKES	include/Gruntz/MapCellFlags.h	14	ours			01c93881d1f0	pending	
+enumerator:CELL_FLAG_SPECIAL	enumerator	CELL_FLAG_SPECIAL	include/Gruntz/MapCellFlags.h	31	ours			01c93881d1f0	rename:CELL_FLAG_DEATH	set for the Death tile, raised death bridges, open holes and invisible tiles: a grunt falls (owner MapCellFlags.h; the editor label is Death)
+enumerator:CELL_FLAG_SPIKES	enumerator	CELL_FLAG_SPIKES	include/Gruntz/MapCellFlags.h	15	ours			01c93881d1f0	pending	
 enumerator:CELL_FLAG_SWITCH	enumerator	CELL_FLAG_SWITCH	include/Gruntz/MapCellFlags.h	42	ours			01c93881d1f0	pending	
 enumerator:CELL_FLAG_TIME_BOMB	enumerator	CELL_FLAG_TIME_BOMB	include/Gruntz/MapCellFlags.h	4	ours			01c93881d1f0	pending	
 enumerator:CELL_FLAG_TOGGLE_BRIDGE	enumerator	CELL_FLAG_TOGGLE_BRIDGE	include/Gruntz/MapCellFlags.h	9	ours			01c93881d1f0	pending	
-enumerator:CELL_FLAG_WATER	enumerator	CELL_FLAG_WATER	include/Gruntz/MapCellFlags.h	15	ours			01c93881d1f0	pending	
+enumerator:CELL_FLAG_WATER	enumerator	CELL_FLAG_WATER	include/Gruntz/MapCellFlags.h	17	ours			01c93881d1f0	pending	
 enumerator:CELL_FLAG_WATER_CROSSING	enumerator	CELL_FLAG_WATER_CROSSING	include/Gruntz/MapCellFlags.h	7	ours			01c93881d1f0	pending	
 typedef:MapCellFlags	typedef	MapCellFlags	include/Gruntz/MapCellFlags.h	1	ours			3cdde3ab53f7	pending	
 file:MapCellInline.h	file	MapCellInline.h	include/Gruntz/MapCellInline.h	12	ours			6b54085a6708	pending	
@@ -6534,12 +6517,12 @@ enumerator:PickupType::PICKUP_BLACKBRICK	enumerator	PickupType::PICKUP_BLACKBRIC
 enumerator:PickupType::PICKUP_BLACKSCREEN	enumerator	PickupType::PICKUP_BLACKSCREEN	include/Gruntz/PickupType.h	5	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_BLUEBRICK	enumerator	PickupType::PICKUP_BLUEBRICK	include/Gruntz/PickupType.h	6	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_BOMB	enumerator	PickupType::PICKUP_BOMB	include/Gruntz/PickupType.h	49	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
-enumerator:PickupType::PICKUP_BOOMERANG	enumerator	PickupType::PICKUP_BOOMERANG	include/Gruntz/PickupType.h	34	ours			a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_BOOMERANG	enumerator	PickupType::PICKUP_BOOMERANG	include/Gruntz/PickupType.h	33	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_BRICK	enumerator	PickupType::PICKUP_BRICK	include/Gruntz/PickupType.h	41	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_BRICKZ_FIRST	enumerator	PickupType::PICKUP_BRICKZ_FIRST	include/Gruntz/PickupType.h	9	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_BRICKZ_LAST	enumerator	PickupType::PICKUP_BRICKZ_LAST	include/Gruntz/PickupType.h	1	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_BROWNBRICK	enumerator	PickupType::PICKUP_BROWNBRICK	include/Gruntz/PickupType.h	5	ours			a97daf280bc3	pending	
-enumerator:PickupType::PICKUP_CLUB	enumerator	PickupType::PICKUP_CLUB	include/Gruntz/PickupType.h	27	ours			a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_CLUB	enumerator	PickupType::PICKUP_CLUB	include/Gruntz/PickupType.h	26	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_COIN	enumerator	PickupType::PICKUP_COIN	include/Gruntz/PickupType.h	6	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_COLORBRICK_FIRST	enumerator	PickupType::PICKUP_COLORBRICK_FIRST	include/Gruntz/PickupType.h	1	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_CONVERSION	enumerator	PickupType::PICKUP_CONVERSION	include/Gruntz/PickupType.h	9	ours			a97daf280bc3	pending	
@@ -6552,12 +6535,12 @@ enumerator:PickupType::PICKUP_EQUIPPABLE_FIRST	enumerator	PickupType::PICKUP_EQU
 enumerator:PickupType::PICKUP_EQUIPPABLE_LAST	enumerator	PickupType::PICKUP_EQUIPPABLE_LAST	include/Gruntz/PickupType.h	24	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_GAUNTLETZ	enumerator	PickupType::PICKUP_GAUNTLETZ	include/Gruntz/PickupType.h	38	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_GHOST	enumerator	PickupType::PICKUP_GHOST	include/Gruntz/PickupType.h	13	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
-enumerator:PickupType::PICKUP_GLOVEZ	enumerator	PickupType::PICKUP_GLOVEZ	include/Gruntz/PickupType.h	27	ours			a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_GLOVEZ	enumerator	PickupType::PICKUP_GLOVEZ	include/Gruntz/PickupType.h	26	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_GOKART	enumerator	PickupType::PICKUP_GOKART	include/Gruntz/PickupType.h	14	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_GOLDBRICK	enumerator	PickupType::PICKUP_GOLDBRICK	include/Gruntz/PickupType.h	6	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_GOOBER	enumerator	PickupType::PICKUP_GOOBER	include/Gruntz/PickupType.h	33	ours			a97daf280bc3	pending	
-enumerator:PickupType::PICKUP_GRAVITYBOOTZ	enumerator	PickupType::PICKUP_GRAVITYBOOTZ	include/Gruntz/PickupType.h	30	ours			a97daf280bc3	pending	
-enumerator:PickupType::PICKUP_GUNHAT	enumerator	PickupType::PICKUP_GUNHAT	include/Gruntz/PickupType.h	33	ours			a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_GRAVITYBOOTZ	enumerator	PickupType::PICKUP_GRAVITYBOOTZ	include/Gruntz/PickupType.h	29	ours			a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_GUNHAT	enumerator	PickupType::PICKUP_GUNHAT	include/Gruntz/PickupType.h	32	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_HEALTH1	enumerator	PickupType::PICKUP_HEALTH1	include/Gruntz/PickupType.h	5	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_HEALTH2	enumerator	PickupType::PICKUP_HEALTH2	include/Gruntz/PickupType.h	5	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_HEALTH3	enumerator	PickupType::PICKUP_HEALTH3	include/Gruntz/PickupType.h	5	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
@@ -6569,7 +6552,7 @@ enumerator:PickupType::PICKUP_JUMPROPE	enumerator	PickupType::PICKUP_JUMPROPE	in
 enumerator:PickupType::PICKUP_MEGAPHONE	enumerator	PickupType::PICKUP_MEGAPHONE	include/Gruntz/PickupType.h	13	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_MINICAM	enumerator	PickupType::PICKUP_MINICAM	include/Gruntz/PickupType.h	6	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_MOVEICON_END	enumerator	PickupType::PICKUP_MOVEICON_END	include/Gruntz/PickupType.h	1	ours			a97daf280bc3	pending	
-enumerator:PickupType::PICKUP_NERFGUN	enumerator	PickupType::PICKUP_NERFGUN	include/Gruntz/PickupType.h	33	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
+enumerator:PickupType::PICKUP_NERFGUN	enumerator	PickupType::PICKUP_NERFGUN	include/Gruntz/PickupType.h	32	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_NONE	enumerator	PickupType::PICKUP_NONE	include/Gruntz/PickupType.h	50	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_P	enumerator	PickupType::PICKUP_P	include/Gruntz/PickupType.h	4	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_POGOSTICK	enumerator	PickupType::PICKUP_POGOSTICK	include/Gruntz/PickupType.h	13	ours			a97daf280bc3	pending	
@@ -6579,27 +6562,27 @@ enumerator:PickupType::PICKUP_R	enumerator	PickupType::PICKUP_R	include/Gruntz/P
 enumerator:PickupType::PICKUP_RANDOMCOLORZ	enumerator	PickupType::PICKUP_RANDOMCOLORZ	include/Gruntz/PickupType.h	7	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_REACTIVEARMOR	enumerator	PickupType::PICKUP_REACTIVEARMOR	include/Gruntz/PickupType.h	11	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_REDBRICK	enumerator	PickupType::PICKUP_REDBRICK	include/Gruntz/PickupType.h	7	ours			a97daf280bc3	pending	
-enumerator:PickupType::PICKUP_ROCK	enumerator	PickupType::PICKUP_ROCK	include/Gruntz/PickupType.h	32	ours			a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_ROCK	enumerator	PickupType::PICKUP_ROCK	include/Gruntz/PickupType.h	31	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_ROIDZ	enumerator	PickupType::PICKUP_ROIDZ	include/Gruntz/PickupType.h	9	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_SCREENSHAKE	enumerator	PickupType::PICKUP_SCREENSHAKE	include/Gruntz/PickupType.h	5	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_SCROLL	enumerator	PickupType::PICKUP_SCROLL	include/Gruntz/PickupType.h	31	ours			a97daf280bc3	pending	
-enumerator:PickupType::PICKUP_SHIELD	enumerator	PickupType::PICKUP_SHIELD	include/Gruntz/PickupType.h	27	ours			a97daf280bc3	pending	
-enumerator:PickupType::PICKUP_SHOVEL	enumerator	PickupType::PICKUP_SHOVEL	include/Gruntz/PickupType.h	36	ours			a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_SHIELD	enumerator	PickupType::PICKUP_SHIELD	include/Gruntz/PickupType.h	26	ours			a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_SHOVEL	enumerator	PickupType::PICKUP_SHOVEL	include/Gruntz/PickupType.h	35	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_SPRING	enumerator	PickupType::PICKUP_SPRING	include/Gruntz/PickupType.h	35	ours			a97daf280bc3	pending	
-enumerator:PickupType::PICKUP_SPY	enumerator	PickupType::PICKUP_SPY	include/Gruntz/PickupType.h	35	ours			a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_SPY	enumerator	PickupType::PICKUP_SPY	include/Gruntz/PickupType.h	34	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_SQUEAKTOY	enumerator	PickupType::PICKUP_SQUEAKTOY	include/Gruntz/PickupType.h	11	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_STOPWATCH	enumerator	PickupType::PICKUP_STOPWATCH	include/Gruntz/PickupType.h	4	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_SUPERSPEED	enumerator	PickupType::PICKUP_SUPERSPEED	include/Gruntz/PickupType.h	9	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
-enumerator:PickupType::PICKUP_SWORD	enumerator	PickupType::PICKUP_SWORD	include/Gruntz/PickupType.h	26	ours			a97daf280bc3	pending	
-enumerator:PickupType::PICKUP_TIMEBOMB	enumerator	PickupType::PICKUP_TIMEBOMB	include/Gruntz/PickupType.h	36	ours			a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_SWORD	enumerator	PickupType::PICKUP_SWORD	include/Gruntz/PickupType.h	25	ours			a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_TIMEBOMB	enumerator	PickupType::PICKUP_TIMEBOMB	include/Gruntz/PickupType.h	37	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_TIMEDPOWERUP_FIRST	enumerator	PickupType::PICKUP_TIMEDPOWERUP_FIRST	include/Gruntz/PickupType.h	5	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_TIMEDPOWERUP_LAST	enumerator	PickupType::PICKUP_TIMEDPOWERUP_LAST	include/Gruntz/PickupType.h	4	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_TOOB	enumerator	PickupType::PICKUP_TOOB	include/Gruntz/PickupType.h	49	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_TOYBOX	enumerator	PickupType::PICKUP_TOYBOX	include/Gruntz/PickupType.h	9	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
-enumerator:PickupType::PICKUP_TOYZ_FIRST	enumerator	PickupType::PICKUP_TOYZ_FIRST	include/Gruntz/PickupType.h	23	ours			a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_TOYZ_FIRST	enumerator	PickupType::PICKUP_TOYZ_FIRST	include/Gruntz/PickupType.h	24	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_TOYZ_LAST	enumerator	PickupType::PICKUP_TOYZ_LAST	include/Gruntz/PickupType.h	8	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_W	enumerator	PickupType::PICKUP_W	include/Gruntz/PickupType.h	4	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
-enumerator:PickupType::PICKUP_WAND	enumerator	PickupType::PICKUP_WAND	include/Gruntz/PickupType.h	40	ours			a97daf280bc3	pending	
+enumerator:PickupType::PICKUP_WAND	enumerator	PickupType::PICKUP_WAND	include/Gruntz/PickupType.h	41	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_WARPSTONE	enumerator	PickupType::PICKUP_WARPSTONE	include/Gruntz/PickupType.h	39	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_WELDER	enumerator	PickupType::PICKUP_WELDER	include/Gruntz/PickupType.h	32	ours			a97daf280bc3	pending	
 enumerator:PickupType::PICKUP_WINGZ	enumerator	PickupType::PICKUP_WINGZ	include/Gruntz/PickupType.h	63	editor	level-editor-labels.md		742035ffb2cf	auto:editor	
@@ -6659,7 +6642,7 @@ field:CPlay::m_packetsRcvd	field	CPlay::m_packetsRcvd	include/Gruntz/Play.h	4	ou
 field:CPlay::m_packetsSent	field	CPlay::m_packetsSent	include/Gruntz/Play.h	5	ours			a3de2154bde8	pending	
 field:CPlay::m_pad1b8	field	CPlay::m_pad1b8	include/Gruntz/Play.h	0	ours		address-name	6b85242a9a18	pending	
 field:CPlay::m_pathPreviewColor	field	CPlay::m_pathPreviewColor	include/Gruntz/Play.h	7	ours			a3de2154bde8	pending	
-field:CPlay::m_pathPreviewDestination	field	CPlay::m_pathPreviewDestination	include/Gruntz/Play.h	14	ours			a3de2154bde8	pending	
+field:CPlay::m_pathPreviewDestination	field	CPlay::m_pathPreviewDestination	include/Gruntz/Play.h	13	ours			a3de2154bde8	pending	
 field:CPlay::m_pathPreviewSource	field	CPlay::m_pathPreviewSource	include/Gruntz/Play.h	12	ours			a3de2154bde8	pending	
 field:CPlay::m_pickupPlacementActive	field	CPlay::m_pickupPlacementActive	include/Gruntz/Play.h	17	ours			a3de2154bde8	pending	
 field:CPlay::m_placedObjectCells	field	CPlay::m_placedObjectCells	include/Gruntz/Play.h	6	ours			a3de2154bde8	pending	
@@ -6687,7 +6670,7 @@ field:CPlay::m_statusBarDragActive	field	CPlay::m_statusBarDragActive	include/Gr
 field:CPlay::m_stepCountdown	field	CPlay::m_stepCountdown	include/Gruntz/Play.h	10	ours			a3de2154bde8	pending	
 field:CPlay::m_syncTiming	field	CPlay::m_syncTiming	include/Gruntz/Play.h	1	ours			a3de2154bde8	pending	
 field:CPlay::m_tileClick	field	CPlay::m_tileClick	include/Gruntz/Play.h	6	ours			a3de2154bde8	pending	
-field:CPlay::m_tileTriggers	field	CPlay::m_tileTriggers	include/Gruntz/Play.h	58	ours			a3de2154bde8	pending	
+field:CPlay::m_tileTriggers	field	CPlay::m_tileTriggers	include/Gruntz/Play.h	36	ours			a3de2154bde8	pending	
 field:CPlay::m_tinyViewportCurseActive	field	CPlay::m_tinyViewportCurseActive	include/Gruntz/Play.h	21	ours			a3de2154bde8	pending	
 field:CPlay::m_tinyViewportCurseTimer	field	CPlay::m_tinyViewportCurseTimer	include/Gruntz/Play.h	4	ours			a3de2154bde8	pending	
 field:CPlay::m_viewportResizeMode	field	CPlay::m_viewportResizeMode	include/Gruntz/Play.h	10	ours			a3de2154bde8	pending	
@@ -6758,7 +6741,7 @@ method:CPlay::FreeStartMarkers	method	CPlay::FreeStartMarkers	include/Gruntz/Pla
 method:CPlay::GetMusicVariant	method	CPlay::GetMusicVariant	include/Gruntz/Play.h	6	ours			10251683e091	pending	
 method:CPlay::GetNetworkCommandTick	method	CPlay::GetNetworkCommandTick	include/Gruntz/Play.h	2	ours			10251683e091	pending	
 method:CPlay::GetStateId	method	CPlay::GetStateId	include/Gruntz/Play.h	2	ours			10251683e091	pending	
-method:CPlay::GetTileTriggers	method	CPlay::GetTileTriggers	include/Gruntz/Play.h	30	ours			10251683e091	pending	
+method:CPlay::GetTileTriggers	method	CPlay::GetTileTriggers	include/Gruntz/Play.h	52	ours			10251683e091	pending	
 method:CPlay::HandleDragMove	method	CPlay::HandleDragMove	include/Gruntz/Play.h	2	ours			10251683e091	pending	
 method:CPlay::HandleSelectionGroupKey	method	CPlay::HandleSelectionGroupKey	include/Gruntz/Play.h	9	ours			10251683e091	pending	
 method:CPlay::LeaveState	method	CPlay::LeaveState	include/Gruntz/Play.h	0	ours			10251683e091	pending	
@@ -6850,7 +6833,7 @@ method:CPlay::UpdateWorldFixedSteps	method	CPlay::UpdateWorldFixedSteps	include/
 method:CPlay::UpdateWorldFrame	method	CPlay::UpdateWorldFrame	include/Gruntz/Play.h	2	ours			10251683e091	pending	
 method:CPlay::ValidateLevelTiles	method	CPlay::ValidateLevelTiles	include/Gruntz/Play.h	1	ours			10251683e091	pending	
 struct:CPlay::Anchor	struct	CPlay::Anchor	include/Gruntz/Play.h	4	ours			cc2467eaa6e7	pending	
-file:PlayDefeatCountdown.h	file	PlayDefeatCountdown.h	include/Gruntz/PlayDefeatCountdown.h	2	ours			aa4a8057b6e2	pending	
+file:PlayDefeatCountdown.h	file	PlayDefeatCountdown.h	include/Gruntz/PlayDefeatCountdown.h	2	ours			aa4a8057b6e2	keep	names what the file holds
 file:PlayHudLayoutPx.h	file	PlayHudLayoutPx.h	include/Gruntz/PlayHudLayoutPx.h	1	ours			ffbfc058bcb8	pending	
 enumerator:STATUSBAR_WIDTH_PX	enumerator	STATUSBAR_WIDTH_PX	include/Gruntz/PlayHudLayoutPx.h	4	ours			e798104b4929	pending	
 enumerator:TIMER_ORIGIN_X_PX	enumerator	TIMER_ORIGIN_X_PX	include/Gruntz/PlayHudLayoutPx.h	2	ours			e798104b4929	pending	
@@ -6938,7 +6921,7 @@ enumerator:PlayerCommandKind::PLAYERCMD_USE_TOY_AT_POINT	enumerator	PlayerComman
 enumerator:PlayerCommandKind::PLAYERCMD_USE_TOY_ON_GRUNT	enumerator	PlayerCommandKind::PLAYERCMD_USE_TOY_ON_GRUNT	include/Gruntz/PlayerCommandKind.h	2	ours			cde66fb42ced	pending	
 file:PlayerSlot.h	file	PlayerSlot.h	include/Gruntz/PlayerSlot.h	76	ours			785851270abd	pending	
 enum:PlayerSlot	enum	PlayerSlot	include/Gruntz/PlayerSlot.h	15	editor	level-editor-labels.md		12180a910044	auto:editor	
-enumerator:PLAYER_SLOT_COUNT	enumerator	PLAYER_SLOT_COUNT	include/Gruntz/PlayerSlot.h	60	ours			c73ddb583a60	pending	
+enumerator:PLAYER_SLOT_COUNT	enumerator	PLAYER_SLOT_COUNT	include/Gruntz/PlayerSlot.h	65	ours			c73ddb583a60	pending	
 enumerator:PlayerSlot::PLAYER_SLOT_0	enumerator	PlayerSlot::PLAYER_SLOT_0	include/Gruntz/PlayerSlot.h	12	ours			c73ddb583a60	pending	
 enumerator:PlayerSlot::PLAYER_SLOT_1	enumerator	PlayerSlot::PLAYER_SLOT_1	include/Gruntz/PlayerSlot.h	12	ours			c73ddb583a60	pending	
 enumerator:PlayerSlot::PLAYER_SLOT_2	enumerator	PlayerSlot::PLAYER_SLOT_2	include/Gruntz/PlayerSlot.h	12	ours			c73ddb583a60	pending	
@@ -7651,15 +7634,15 @@ enumerator:SORTKEY_GRUNT_CREATION	enumerator	SORTKEY_GRUNT_CREATION	include/Grun
 enumerator:SORTKEY_GRUNT_DEATH	enumerator	SORTKEY_GRUNT_DEATH	include/Gruntz/SortKeyLayer.h	1	ours			234a85640ac5	pending	
 enumerator:SORTKEY_GRUNT_HUD	enumerator	SORTKEY_GRUNT_HUD	include/Gruntz/SortKeyLayer.h	14	ours			234a85640ac5	pending	
 enumerator:SORTKEY_GRUNT_POWERUP	enumerator	SORTKEY_GRUNT_POWERUP	include/Gruntz/SortKeyLayer.h	1	ours			234a85640ac5	pending	
-enumerator:SORTKEY_GRUNT_PUDDLE	enumerator	SORTKEY_GRUNT_PUDDLE	include/Gruntz/SortKeyLayer.h	1	ours			234a85640ac5	pending	
+enumerator:SORTKEY_GRUNT_PUDDLE	enumerator	SORTKEY_GRUNT_PUDDLE	include/Gruntz/SortKeyLayer.h	2	ours			234a85640ac5	pending	
 enumerator:SORTKEY_GRUNT_SELECTED	enumerator	SORTKEY_GRUNT_SELECTED	include/Gruntz/SortKeyLayer.h	1	ours			234a85640ac5	pending	
 enumerator:SORTKEY_GRUNT_VOICE	enumerator	SORTKEY_GRUNT_VOICE	include/Gruntz/SortKeyLayer.h	1	ours			234a85640ac5	pending	
-enumerator:SORTKEY_INGAME_INFO	enumerator	SORTKEY_INGAME_INFO	include/Gruntz/SortKeyLayer.h	4	ours			234a85640ac5	pending	
+enumerator:SORTKEY_INGAME_INFO	enumerator	SORTKEY_INGAME_INFO	include/Gruntz/SortKeyLayer.h	6	ours			234a85640ac5	pending	
 enumerator:SORTKEY_INGAME_INFO_FX	enumerator	SORTKEY_INGAME_INFO_FX	include/Gruntz/SortKeyLayer.h	1	ours			234a85640ac5	pending	
 enumerator:SORTKEY_KITCHEN_SLIME	enumerator	SORTKEY_KITCHEN_SLIME	include/Gruntz/SortKeyLayer.h	1	ours			234a85640ac5	pending	
 enumerator:SORTKEY_OVERLAY	enumerator	SORTKEY_OVERLAY	include/Gruntz/SortKeyLayer.h	27	ours			234a85640ac5	pending	
-enumerator:SORTKEY_PROJECTILE	enumerator	SORTKEY_PROJECTILE	include/Gruntz/SortKeyLayer.h	1	ours			234a85640ac5	pending	
-enumerator:SORTKEY_ROLLING_BALL_BASE	enumerator	SORTKEY_ROLLING_BALL_BASE	include/Gruntz/SortKeyLayer.h	1	ours			234a85640ac5	pending	
+enumerator:SORTKEY_PROJECTILE	enumerator	SORTKEY_PROJECTILE	include/Gruntz/SortKeyLayer.h	2	ours			234a85640ac5	pending	
+enumerator:SORTKEY_ROLLING_BALL_BASE	enumerator	SORTKEY_ROLLING_BALL_BASE	include/Gruntz/SortKeyLayer.h	1	ours			234a85640ac5	rename:SORTKEY_SCREEN_Y_BASE	every actor sorted by screen Y starts at 100000: grunts, rolling balls, warlords; the bare value stands at 26 places (owner SortKeyLayer.h)
 enumerator:SORTKEY_TELEPORT	enumerator	SORTKEY_TELEPORT	include/Gruntz/SortKeyLayer.h	2	ours			234a85640ac5	pending	
 enumerator:SORTKEY_TOOB_SPIKE	enumerator	SORTKEY_TOOB_SPIKE	include/Gruntz/SortKeyLayer.h	1	ours			234a85640ac5	pending	
 enumerator:SORTKEY_WARLORD	enumerator	SORTKEY_WARLORD	include/Gruntz/SortKeyLayer.h	1	ours			234a85640ac5	pending	
@@ -7683,7 +7666,7 @@ file:SoundCueInline.h	file	SoundCueInline.h	include/Gruntz/SoundCueInline.h	23	o
 function:PlayRegistryCueIfElapsed	function	PlayRegistryCueIfElapsed	include/Gruntz/SoundCueInline.h	26	ours			983552d5e994	pending	
 function:PlaySoundCueIfElapsed	function	PlaySoundCueIfElapsed	include/Gruntz/SoundCueInline.h	9	ours			983552d5e994	pending	
 file:SoundCueRegistry.h	file	SoundCueRegistry.h	include/Gruntz/SoundCueRegistry.h	39	ours			7932c3c239bd	pending	
-class:SoundCueRegistry	class	SoundCueRegistry	include/Gruntz/SoundCueRegistry.h	99	ours			f6826b945eef	pending	
+class:SoundCueRegistry	class	SoundCueRegistry	include/Gruntz/SoundCueRegistry.h	98	ours			f6826b945eef	pending	
 field:SoundCueRegistry::m_cues	field	SoundCueRegistry::m_cues	include/Gruntz/SoundCueRegistry.h	29	ours			bb5bef73ea1d	pending	
 field:SoundCueRegistry::m_defaultReplayDelayMs	field	SoundCueRegistry::m_defaultReplayDelayMs	include/Gruntz/SoundCueRegistry.h	4	ours			bb5bef73ea1d	pending	
 field:SoundCueRegistry::m_silentMode	field	SoundCueRegistry::m_silentMode	include/Gruntz/SoundCueRegistry.h	14	ours			bb5bef73ea1d	pending	
@@ -7948,13 +7931,13 @@ method:CStaticHazard::SerializeDispatch	method	CStaticHazard::SerializeDispatch	
 method:CStaticHazard::UpdateActiveState	method	CStaticHazard::UpdateActiveState	include/Gruntz/StaticHazard.h	1	ours			6dfdd25d3a11	pending	
 method:CStaticHazard::UpdateIdleState	method	CStaticHazard::UpdateIdleState	include/Gruntz/StaticHazard.h	1	ours			6dfdd25d3a11	pending	
 file:StatusBarDock.h	file	StatusBarDock.h	include/Gruntz/StatusBarDock.h	52	ours			14549a487eee	pending	
-enum:StatusBarDock	enum	StatusBarDock	include/Gruntz/StatusBarDock.h	16	ours			c5cb815d994f	pending	
-enumerator:StatusBarDock::STATUSBAR_DOCK_LEFT	enumerator	StatusBarDock::STATUSBAR_DOCK_LEFT	include/Gruntz/StatusBarDock.h	13	ours			651eaecbd06d	pending	
+enum:StatusBarDock	enum	StatusBarDock	include/Gruntz/StatusBarDock.h	15	ours			c5cb815d994f	pending	
+enumerator:StatusBarDock::STATUSBAR_DOCK_LEFT	enumerator	StatusBarDock::STATUSBAR_DOCK_LEFT	include/Gruntz/StatusBarDock.h	14	ours			651eaecbd06d	pending	
 enumerator:StatusBarDock::STATUSBAR_DOCK_RIGHT	enumerator	StatusBarDock::STATUSBAR_DOCK_RIGHT	include/Gruntz/StatusBarDock.h	16	ours			651eaecbd06d	pending	
-enumerator:StatusBarDock::STATUSBAR_HIDDEN	enumerator	StatusBarDock::STATUSBAR_HIDDEN	include/Gruntz/StatusBarDock.h	35	ours			651eaecbd06d	pending	
-enumerator:StatusBarDock::STATUSBAR_NONRIGHT_BEFORE_FIRST	enumerator	StatusBarDock::STATUSBAR_NONRIGHT_BEFORE_FIRST	include/Gruntz/StatusBarDock.h	1	ours			651eaecbd06d	pending	
+enumerator:StatusBarDock::STATUSBAR_HIDDEN	enumerator	StatusBarDock::STATUSBAR_HIDDEN	include/Gruntz/StatusBarDock.h	36	ours			651eaecbd06d	pending	
+enumerator:StatusBarDock::STATUSBAR_NONRIGHT_BEFORE_FIRST	enumerator	StatusBarDock::STATUSBAR_NONRIGHT_BEFORE_FIRST	include/Gruntz/StatusBarDock.h	0	ours			651eaecbd06d	todo	delete with STATUSBAR_NONRIGHT_FIRST and _LAST: they served one range test, which is a switch on the dock state now (owner StatusBarDock.h)
 enumerator:StatusBarDock::STATUSBAR_NONRIGHT_FIRST	enumerator	StatusBarDock::STATUSBAR_NONRIGHT_FIRST	include/Gruntz/StatusBarDock.h	0	ours			651eaecbd06d	pending	
-enumerator:StatusBarDock::STATUSBAR_NONRIGHT_LAST	enumerator	StatusBarDock::STATUSBAR_NONRIGHT_LAST	include/Gruntz/StatusBarDock.h	1	ours			651eaecbd06d	pending	
+enumerator:StatusBarDock::STATUSBAR_NONRIGHT_LAST	enumerator	StatusBarDock::STATUSBAR_NONRIGHT_LAST	include/Gruntz/StatusBarDock.h	0	ours			651eaecbd06d	pending	
 file:StatusBarHighlightRow.h	file	StatusBarHighlightRow.h	include/Gruntz/StatusBarHighlightRow.h	18	ours			ef8dd0d6aa7a	pending	
 enum:ResourceSlotRow	enum	ResourceSlotRow	include/Gruntz/StatusBarHighlightRow.h	15	ours			46f51536db9b	pending	
 enumerator:ResourceSlotRow::RESOURCE_ROW_BOTTOM	enumerator	ResourceSlotRow::RESOURCE_ROW_BOTTOM	include/Gruntz/StatusBarHighlightRow.h	3	ours			a1eba2bf195d	pending	
@@ -8005,7 +7988,7 @@ enumerator:StatusBarItemKind::SBI_KIND_STATZ_TAB_GRUNT_BAR	enumerator	StatusBarI
 enumerator:StatusBarItemKind::SBI_KIND_WARLORD_HEAD	enumerator	StatusBarItemKind::SBI_KIND_WARLORD_HEAD	include/Gruntz/StatusBarItemKind.h	1	ours			d75a91afb3c4	pending	
 enumerator:StatusBarItemKind::SBI_KIND_WELL_GOO	enumerator	StatusBarItemKind::SBI_KIND_WELL_GOO	include/Gruntz/StatusBarItemKind.h	1	ours			d75a91afb3c4	pending	
 file:StatusBarMgr.h	file	StatusBarMgr.h	include/Gruntz/StatusBarMgr.h	18	ours			d6d8eb7eefda	pending	
-class:CStatusBarMgr	class	CStatusBarMgr	include/Gruntz/StatusBarMgr.h	147	ours			1f7f93921580	pending	
+class:CStatusBarMgr	class	CStatusBarMgr	include/Gruntz/StatusBarMgr.h	146	ours			1f7f93921580	pending	
 enum:GruntOvenSlotState	enum	GruntOvenSlotState	include/Gruntz/StatusBarMgr.h	1	ours			b7e1992f852a	pending	
 enumerator:GRUNT_WELL_EMPTY	enumerator	GRUNT_WELL_EMPTY	include/Gruntz/StatusBarMgr.h	6	ours			6a95fc0e358e	pending	
 enumerator:GRUNT_WELL_FULL	enumerator	GRUNT_WELL_FULL	include/Gruntz/StatusBarMgr.h	3	ours			6a95fc0e358e	pending	
@@ -8431,7 +8414,7 @@ macro:DECLARE_TILE_CENTER_PIXEL_PAIR	macro	DECLARE_TILE_CENTER_PIXEL_PAIR	includ
 macro:DECLARE_TILE_CENTER_PIXEL_PAIR_Y_FIRST	macro	DECLARE_TILE_CENTER_PIXEL_PAIR_Y_FIRST	include/Gruntz/TileCoordMacros.h	1	ours			5bfa16c224f5	pending	
 macro:SET_TILE_CENTER_PIXEL_PAIR	macro	SET_TILE_CENTER_PIXEL_PAIR	include/Gruntz/TileCoordMacros.h	4	ours			5bfa16c224f5	pending	
 macro:SET_TILE_CENTER_PIXEL_PAIR_Y_FIRST	macro	SET_TILE_CENTER_PIXEL_PAIR_Y_FIRST	include/Gruntz/TileCoordMacros.h	0	ours			5bfa16c224f5	pending	
-file:TileGrid.h	file	TileGrid.h	include/Gruntz/TileGrid.h	128	ours			ab9596079db6	pending	
+file:TileGrid.h	file	TileGrid.h	include/Gruntz/TileGrid.h	128	ours			ab9596079db6	rename:MapMgr.h	the file only includes MapMgr.h and MapMgr.h names the class (RTTI); delete it and include Gruntz/MapMgr.h in StaticHazard.cpp, Grunt.cpp and GameRegistry.h
 file:TileLogicPump.h	file	TileLogicPump.h	include/Gruntz/TileLogicPump.h	1	ours			0cb93fddeb9c	pending	
 file:TileSnapMacros.h	file	TileSnapMacros.h	include/Gruntz/TileSnapMacros.h	7	ours			9c690cedeb45	pending	
 macro:SNAP_OBJECT_TO_TILE_CENTER	macro	SNAP_OBJECT_TO_TILE_CENTER	include/Gruntz/TileSnapMacros.h	13	ours			36d4b012944d	pending	
@@ -8484,8 +8467,8 @@ method:CTileTriggerContainer::SerializeSwitchLogic	method	CTileTriggerContainer:
 method:CTileTriggerContainer::SerializeTriggerLogic	method	CTileTriggerContainer::SerializeTriggerLogic	include/Gruntz/TileTriggerContainer.h	2	ours			f93f69daf2c2	pending	
 method:CTileTriggerContainer::Shutdown	method	CTileTriggerContainer::Shutdown	include/Gruntz/TileTriggerContainer.h	1	ours			f93f69daf2c2	pending	
 method:CTileTriggerContainer::UpdateTimedLogics	method	CTileTriggerContainer::UpdateTimedLogics	include/Gruntz/TileTriggerContainer.h	3	ours			f93f69daf2c2	pending	
-file:TileTriggerErrorMacros.h	file	TileTriggerErrorMacros.h	include/Gruntz/TileTriggerErrorMacros.h	1	ours			98b0c2e9da57	pending	
-macro:REPORT_TILE_TRIGGER_ERROR	macro	REPORT_TILE_TRIGGER_ERROR	include/Gruntz/TileTriggerErrorMacros.h	19	ours			298ee099f081	pending	
+file:TileTriggerErrorMacros.h	file	TileTriggerErrorMacros.h	include/Gruntz/TileTriggerErrorMacros.h	2	ours			98b0c2e9da57	keep	names what the file holds
+macro:REPORT_TILE_TRIGGER_ERROR	macro	REPORT_TILE_TRIGGER_ERROR	include/Gruntz/TileTriggerErrorMacros.h	20	ours			298ee099f081	keep	names what it expands to
 file:TileTriggerLogic.h	file	TileTriggerLogic.h	include/Gruntz/TileTriggerLogic.h	117	ours			5eacbfa6114e	pending	
 class:CCoveredPowerupLogic	class	CCoveredPowerupLogic	include/Gruntz/TileTriggerLogic.h	10	rtti	RTTI class CCoveredPowerupLogic		a03a4fa584d8	auto:rtti	
 class:CGiantRockLogic	class	CGiantRockLogic	include/Gruntz/TileTriggerLogic.h	21	rtti	RTTI class CGiantRockLogic		a03a4fa584d8	auto:rtti	
@@ -8604,7 +8587,7 @@ field:CTileTriggerSwitchLogic::m_damageParam	field	CTileTriggerSwitchLogic::m_da
 field:CTileTriggerSwitchLogic::m_initialized	field	CTileTriggerSwitchLogic::m_initialized	include/Gruntz/TileTriggerSwitchLogic.h	10	ours			3d201c8b42b2	pending	
 field:CTileTriggerSwitchLogic::m_linkedSwitchKeys	field	CTileTriggerSwitchLogic::m_linkedSwitchKeys	include/Gruntz/TileTriggerSwitchLogic.h	9	ours			3d201c8b42b2	pending	
 field:CTileTriggerSwitchLogic::m_owner	field	CTileTriggerSwitchLogic::m_owner	include/Gruntz/TileTriggerSwitchLogic.h	11	ours			3d201c8b42b2	pending	
-field:CTileTriggerSwitchLogic::m_requiredPickupType	field	CTileTriggerSwitchLogic::m_requiredPickupType	include/Gruntz/TileTriggerSwitchLogic.h	8	ours			3d201c8b42b2	pending	
+field:CTileTriggerSwitchLogic::m_requiredPickupType	field	CTileTriggerSwitchLogic::m_requiredPickupType	include/Gruntz/TileTriggerSwitchLogic.h	8	ours			3d201c8b42b2	todo	retype: PickupType: compared with the equipped tool and the carried toy, 0 is PICKUP_NONE
 field:CTileTriggerSwitchLogic::m_reserved1c	field	CTileTriggerSwitchLogic::m_reserved1c	include/Gruntz/TileTriggerSwitchLogic.h	5	ours		address-name	0d42c455e93a	pending	
 field:CTileTriggerSwitchLogic::m_tileX	field	CTileTriggerSwitchLogic::m_tileX	include/Gruntz/TileTriggerSwitchLogic.h	16	ours			3d201c8b42b2	pending	
 field:CTileTriggerSwitchLogic::m_tileY	field	CTileTriggerSwitchLogic::m_tileY	include/Gruntz/TileTriggerSwitchLogic.h	16	ours			3d201c8b42b2	pending	
@@ -8691,139 +8674,142 @@ method:CToyPeek::SerializeDispatch	method	CToyPeek::SerializeDispatch	include/Gr
 file:TraitorMode.h	file	TraitorMode.h	include/Gruntz/TraitorMode.h	24	ours			b092b45ea2ed	pending	
 global:g_traitorMode	global	g_traitorMode	include/Gruntz/TraitorMode.h	12	ours			75965b96beab	pending	
 file:TriggerGridDimensions.h	file	TriggerGridDimensions.h	include/Gruntz/TriggerGridDimensions.h	63	ours			1bd73bd91522	pending	
-enumerator:TM_UNITS_PER_PLAYER	enumerator	TM_UNITS_PER_PLAYER	include/Gruntz/TriggerGridDimensions.h	71	ours			ddb609283211	pending	
-file:TriggerMgr.h	file	TriggerMgr.h	include/Gruntz/TriggerMgr.h	58	ours			c7ca242e56c3	pending	
-class:CTriggerMgr	class	CTriggerMgr	include/Gruntz/TriggerMgr.h	111	ours			ea6c830f951d	pending	
-field:CTriggerMgr::HitSpanArg::m_outPlayerIndex	field	CTriggerMgr::HitSpanArg::m_outPlayerIndex	include/Gruntz/TriggerMgr.h	2	ours			1fae05026289	pending	
-field:CTriggerMgr::HitSpanArg::m_span	field	CTriggerMgr::HitSpanArg::m_span	include/Gruntz/TriggerMgr.h	2	ours			1fae05026289	pending	
-field:CTriggerMgr::m_actionOptionsMenu	field	CTriggerMgr::m_actionOptionsMenu	include/Gruntz/TriggerMgr.h	26	ours			1fae05026289	pending	
-field:CTriggerMgr::m_cameraSprite	field	CTriggerMgr::m_cameraSprite	include/Gruntz/TriggerMgr.h	10	ours			1fae05026289	pending	
-field:CTriggerMgr::m_cameraTargetIdentity	field	CTriggerMgr::m_cameraTargetIdentity	include/Gruntz/TriggerMgr.h	8	ours			1fae05026289	pending	
-field:CTriggerMgr::m_cameraTrackingActive	field	CTriggerMgr::m_cameraTrackingActive	include/Gruntz/TriggerMgr.h	9	ours			1fae05026289	pending	
-field:CTriggerMgr::m_collectedWarpStoneFragments	field	CTriggerMgr::m_collectedWarpStoneFragments	include/Gruntz/TriggerMgr.h	10	ours			1fae05026289	pending	
-field:CTriggerMgr::m_countdownActive	field	CTriggerMgr::m_countdownActive	include/Gruntz/TriggerMgr.h	10	ours			1fae05026289	pending	
-field:CTriggerMgr::m_finishDelayTiming	field	CTriggerMgr::m_finishDelayTiming	include/Gruntz/TriggerMgr.h	5	ours			1fae05026289	pending	
-field:CTriggerMgr::m_finishReason	field	CTriggerMgr::m_finishReason	include/Gruntz/TriggerMgr.h	8	ours			1fae05026289	pending	
-field:CTriggerMgr::m_finishState	field	CTriggerMgr::m_finishState	include/Gruntz/TriggerMgr.h	20	ours			1fae05026289	pending	
-field:CTriggerMgr::m_gooTimer	field	CTriggerMgr::m_gooTimer	include/Gruntz/TriggerMgr.h	4	ours			1fae05026289	pending	
-field:CTriggerMgr::m_gruntzExitedByPlayer	field	CTriggerMgr::m_gruntzExitedByPlayer	include/Gruntz/TriggerMgr.h	9	ours			1fae05026289	pending	
-field:CTriggerMgr::m_gruntzLostByPlayer	field	CTriggerMgr::m_gruntzLostByPlayer	include/Gruntz/TriggerMgr.h	9	ours			1fae05026289	pending	
-field:CTriggerMgr::m_lastRecalledGroup	field	CTriggerMgr::m_lastRecalledGroup	include/Gruntz/TriggerMgr.h	12	ours			1fae05026289	pending	
-field:CTriggerMgr::m_levelWarpStoneCollected	field	CTriggerMgr::m_levelWarpStoneCollected	include/Gruntz/TriggerMgr.h	8	ours			1fae05026289	pending	
-field:CTriggerMgr::m_localWarlord	field	CTriggerMgr::m_localWarlord	include/Gruntz/TriggerMgr.h	14	ours			1fae05026289	pending	
-field:CTriggerMgr::m_playerControlEnabled	field	CTriggerMgr::m_playerControlEnabled	include/Gruntz/TriggerMgr.h	20	ours			1fae05026289	pending	
-field:CTriggerMgr::m_puddles	field	CTriggerMgr::m_puddles	include/Gruntz/TriggerMgr.h	12	ours			1fae05026289	pending	
-field:CTriggerMgr::m_reserved274	field	CTriggerMgr::m_reserved274	include/Gruntz/TriggerMgr.h	4	ours		address-name	83b7ef0cd3dc	pending	
-field:CTriggerMgr::m_resourceTimer	field	CTriggerMgr::m_resourceTimer	include/Gruntz/TriggerMgr.h	4	ours			1fae05026289	pending	
-field:CTriggerMgr::m_rollingballLoop	field	CTriggerMgr::m_rollingballLoop	include/Gruntz/TriggerMgr.h	11	ours			1fae05026289	pending	
-field:CTriggerMgr::m_rollingballWanted	field	CTriggerMgr::m_rollingballWanted	include/Gruntz/TriggerMgr.h	6	ours			1fae05026289	pending	
-field:CTriggerMgr::m_selectedUnitIds	field	CTriggerMgr::m_selectedUnitIds	include/Gruntz/TriggerMgr.h	30	ours			1fae05026289	pending	
-field:CTriggerMgr::m_selectionGroups	field	CTriggerMgr::m_selectionGroups	include/Gruntz/TriggerMgr.h	11	ours			1fae05026289	pending	
-field:CTriggerMgr::m_targetingCursorId	field	CTriggerMgr::m_targetingCursorId	include/Gruntz/TriggerMgr.h	27	ours			1fae05026289	pending	
-field:CTriggerMgr::m_teleportLoop	field	CTriggerMgr::m_teleportLoop	include/Gruntz/TriggerMgr.h	11	ours			1fae05026289	pending	
-field:CTriggerMgr::m_teleportWanted	field	CTriggerMgr::m_teleportWanted	include/Gruntz/TriggerMgr.h	6	ours			1fae05026289	pending	
-field:CTriggerMgr::m_unitCountByPlayer	field	CTriggerMgr::m_unitCountByPlayer	include/Gruntz/TriggerMgr.h	16	ours			1fae05026289	pending	
-field:CTriggerMgr::m_unitExited	field	CTriggerMgr::m_unitExited	include/Gruntz/TriggerMgr.h	10	ours			1fae05026289	pending	
-field:CTriggerMgr::m_units	field	CTriggerMgr::m_units	include/Gruntz/TriggerMgr.h	17	ours			1fae05026289	pending	
-field:CTriggerMgr::m_world	field	CTriggerMgr::m_world	include/Gruntz/TriggerMgr.h	52	ours			1fae05026289	pending	
-global:g_defaultGruntColorIndex	global	g_defaultGruntColorIndex	include/Gruntz/TriggerMgr.h	7	ours			3ac5377fe88f	pending	
-method:CTriggerMgr::AddWarpStoneFragment	method	CTriggerMgr::AddWarpStoneFragment	include/Gruntz/TriggerMgr.h	3	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::ApplyExplosion	method	CTriggerMgr::ApplyExplosion	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::ApplyGruntAreaEffect	method	CTriggerMgr::ApplyGruntAreaEffect	include/Gruntz/TriggerMgr.h	7	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::ApplySwitch	method	CTriggerMgr::ApplySwitch	include/Gruntz/TriggerMgr.h	9	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::BeginLevelFinish	method	CTriggerMgr::BeginLevelFinish	include/Gruntz/TriggerMgr.h	9	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::CancelTargeting	method	CTriggerMgr::CancelTargeting	include/Gruntz/TriggerMgr.h	3	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::CenterOnGroup	method	CTriggerMgr::CenterOnGroup	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::CheckWarpStoneExit	method	CTriggerMgr::CheckWarpStoneExit	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::Cleanup	method	CTriggerMgr::Cleanup	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::ClearCameraSprite	method	CTriggerMgr::ClearCameraSprite	include/Gruntz/TriggerMgr.h	3	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::ClearSelectedUnitIds	method	CTriggerMgr::ClearSelectedUnitIds	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::ClearSelection	method	CTriggerMgr::ClearSelection	include/Gruntz/TriggerMgr.h	5	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::ClearSelectionGroups	method	CTriggerMgr::ClearSelectionGroups	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::CloseActionOptionsMenu	method	CTriggerMgr::CloseActionOptionsMenu	include/Gruntz/TriggerMgr.h	9	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::CollectLevelWarpStone	method	CTriggerMgr::CollectLevelWarpStone	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::ConvertGrunt	method	CTriggerMgr::ConvertGrunt	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::DestroyAllAnims	method	CTriggerMgr::DestroyAllAnims	include/Gruntz/TriggerMgr.h	6	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::DropBattlezWarpStone	method	CTriggerMgr::DropBattlezWarpStone	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::EnqueueGuardBegin	method	CTriggerMgr::EnqueueGuardBegin	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::EnqueueGuardEnd	method	CTriggerMgr::EnqueueGuardEnd	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::EnqueueSelectedMove	method	CTriggerMgr::EnqueueSelectedMove	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::EnqueueSelectedStop	method	CTriggerMgr::EnqueueSelectedStop	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::EnqueueSelectedToolUse	method	CTriggerMgr::EnqueueSelectedToolUse	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::FindAtPixel	method	CTriggerMgr::FindAtPixel	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::FindGruntAtPoint	method	CTriggerMgr::FindGruntAtPoint	include/Gruntz/TriggerMgr.h	6	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::FindGruntInArea	method	CTriggerMgr::FindGruntInArea	include/Gruntz/TriggerMgr.h	10	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::FindNearestEnemy	method	CTriggerMgr::FindNearestEnemy	include/Gruntz/TriggerMgr.h	23	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::FindNearestUnitForPlayer	method	CTriggerMgr::FindNearestUnitForPlayer	include/Gruntz/TriggerMgr.h	0	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::FirstSelectedUnitId	method	CTriggerMgr::FirstSelectedUnitId	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::GetFinishReason	method	CTriggerMgr::GetFinishReason	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::GetFinishState	method	CTriggerMgr::GetFinishState	include/Gruntz/TriggerMgr.h	9	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::GetLocalWarlord	method	CTriggerMgr::GetLocalWarlord	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::GetNextPuddle	method	CTriggerMgr::GetNextPuddle	include/Gruntz/TriggerMgr.h	12	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::GetPuddleAt	method	CTriggerMgr::GetPuddleAt	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::GetPuddleHeadPosition	method	CTriggerMgr::GetPuddleHeadPosition	include/Gruntz/TriggerMgr.h	12	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::GetUnitSelectionGroupMarker	method	CTriggerMgr::GetUnitSelectionGroupMarker	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::HandleActionOptionsPointer	method	CTriggerMgr::HandleActionOptionsPointer	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::HandleTargetSelection	method	CTriggerMgr::HandleTargetSelection	include/Gruntz/TriggerMgr.h	8	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::HandleToolAnimationCue	method	CTriggerMgr::HandleToolAnimationCue	include/Gruntz/TriggerMgr.h	6	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::HasWarpStoneFragment	method	CTriggerMgr::HasWarpStoneFragment	include/Gruntz/TriggerMgr.h	4	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::IsPlayerControlEnabled	method	CTriggerMgr::IsPlayerControlEnabled	include/Gruntz/TriggerMgr.h	6	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::IsTargeting	method	CTriggerMgr::IsTargeting	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::IsUnitSelected	method	CTriggerMgr::IsUnitSelected	include/Gruntz/TriggerMgr.h	4	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::Load	method	CTriggerMgr::Load	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::LoadCameraSprite	method	CTriggerMgr::LoadCameraSprite	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::LoseLevelWarpStone	method	CTriggerMgr::LoseLevelWarpStone	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::MoveUnitTo	method	CTriggerMgr::MoveUnitTo	include/Gruntz/TriggerMgr.h	5	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::NearestOtherPlayerUnitDistSq	method	CTriggerMgr::NearestOtherPlayerUnitDistSq	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::OpenActionOptionsMenu	method	CTriggerMgr::OpenActionOptionsMenu	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::PickGruntAtScreenPoint	method	CTriggerMgr::PickGruntAtScreenPoint	include/Gruntz/TriggerMgr.h	3	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::PickGruntAtWorldPoint	method	CTriggerMgr::PickGruntAtWorldPoint	include/Gruntz/TriggerMgr.h	8	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::PlacePuddle	method	CTriggerMgr::PlacePuddle	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::PlayerUnits	method	CTriggerMgr::PlayerUnits	include/Gruntz/TriggerMgr.h	15	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::RecallSelectionGroup	method	CTriggerMgr::RecallSelectionGroup	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::RemovePlayerUnitsImmediately	method	CTriggerMgr::RemovePlayerUnitsImmediately	include/Gruntz/TriggerMgr.h	3	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::RemovePuddleAt	method	CTriggerMgr::RemovePuddleAt	include/Gruntz/TriggerMgr.h	5	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::RemoveUnitFromSelection	method	CTriggerMgr::RemoveUnitFromSelection	include/Gruntz/TriggerMgr.h	3	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::RenderActionOptionsMenu	method	CTriggerMgr::RenderActionOptionsMenu	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::ReportN	method	CTriggerMgr::ReportN	include/Gruntz/TriggerMgr.h	0	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::ResurrectGruntsInArea	method	CTriggerMgr::ResurrectGruntsInArea	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::Save	method	CTriggerMgr::Save	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::SaveSelectionGroup	method	CTriggerMgr::SaveSelectionGroup	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::SelectUnit	method	CTriggerMgr::SelectUnit	include/Gruntz/TriggerMgr.h	7	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::SelectUnitsInRect	method	CTriggerMgr::SelectUnitsInRect	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::Serialize	method	CTriggerMgr::Serialize	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::SetCameraTarget	method	CTriggerMgr::SetCameraTarget	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::SetLocalWarlord	method	CTriggerMgr::SetLocalWarlord	include/Gruntz/TriggerMgr.h	4	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::SetRandomGruntColors	method	CTriggerMgr::SetRandomGruntColors	include/Gruntz/TriggerMgr.h	3	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::SetWorld	method	CTriggerMgr::SetWorld	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::SoleSelectedGrunt	method	CTriggerMgr::SoleSelectedGrunt	include/Gruntz/TriggerMgr.h	23	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::SpawnExplosion	method	CTriggerMgr::SpawnExplosion	include/Gruntz/TriggerMgr.h	4	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::SpawnGrunt	method	CTriggerMgr::SpawnGrunt	include/Gruntz/TriggerMgr.h	8	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::SpawnPickup	method	CTriggerMgr::SpawnPickup	include/Gruntz/TriggerMgr.h	6	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::SpawnPuddle	method	CTriggerMgr::SpawnPuddle	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::SpawnToyBox	method	CTriggerMgr::SpawnToyBox	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::StartFinishDelay	method	CTriggerMgr::StartFinishDelay	include/Gruntz/TriggerMgr.h	8	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::StartPlayerDefeatSequence	method	CTriggerMgr::StartPlayerDefeatSequence	include/Gruntz/TriggerMgr.h	6	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::StartPlayerVictorySequence	method	CTriggerMgr::StartPlayerVictorySequence	include/Gruntz/TriggerMgr.h	3	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::StartUnitDeath	method	CTriggerMgr::StartUnitDeath	include/Gruntz/TriggerMgr.h	36	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::StartUnitDeathForObject	method	CTriggerMgr::StartUnitDeathForObject	include/Gruntz/TriggerMgr.h	0	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::StopCameraTracking	method	CTriggerMgr::StopCameraTracking	include/Gruntz/TriggerMgr.h	4	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::ToggleToolTargeting	method	CTriggerMgr::ToggleToolTargeting	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::ToggleToyTargeting	method	CTriggerMgr::ToggleToyTargeting	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::UnitAt	method	CTriggerMgr::UnitAt	include/Gruntz/TriggerMgr.h	108	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::UnregisterUnit	method	CTriggerMgr::UnregisterUnit	include/Gruntz/TriggerMgr.h	7	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::UpdateCameraTracking	method	CTriggerMgr::UpdateCameraTracking	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::UpdateFrame	method	CTriggerMgr::UpdateFrame	include/Gruntz/TriggerMgr.h	4	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::UpdateTargetingCursor	method	CTriggerMgr::UpdateTargetingCursor	include/Gruntz/TriggerMgr.h	3	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::UseEquippedToolAt	method	CTriggerMgr::UseEquippedToolAt	include/Gruntz/TriggerMgr.h	29	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::UseToyAt	method	CTriggerMgr::UseToyAt	include/Gruntz/TriggerMgr.h	12	ours			fdf8edbe14ee	pending	
-method:CTriggerMgr::WireTileSwitchLogic	method	CTriggerMgr::WireTileSwitchLogic	include/Gruntz/TriggerMgr.h	18	ours			fdf8edbe14ee	pending	
-union:CTriggerMgr::HitSpanArg	union	CTriggerMgr::HitSpanArg	include/Gruntz/TriggerMgr.h	3	ours			6d6129583c1e	pending	
-file:TriggerMgrCameraInline.h	file	TriggerMgrCameraInline.h	include/Gruntz/TriggerMgrCameraInline.h	2	ours			134bbe3a05ca	pending	
-file:TriggerMgrRecords.h	file	TriggerMgrRecords.h	include/Gruntz/TriggerMgrRecords.h	20	ours			f52a9d70904e	pending	
-enumerator:kPickupCursorIdBase	enumerator	kPickupCursorIdBase	include/Gruntz/TriggerMgrRecords.h	21	ours			ca6d72fe89e3	pending	
-function:TmDeflectStep	function	TmDeflectStep	include/Gruntz/TriggerMgrRecords.h	0	ours			41686344a32f	pending	
-function:TmFlagsAllow	function	TmFlagsAllow	include/Gruntz/TriggerMgrRecords.h	96	ours			41686344a32f	pending	
+enumerator:TM_UNITS_PER_PLAYER	enumerator	TM_UNITS_PER_PLAYER	include/Gruntz/TriggerGridDimensions.h	69	ours			ddb609283211	pending	
+file:TriggerMgr.h	file	TriggerMgr.h	include/Gruntz/TriggerMgr.h	58	ours			c7ca242e56c3	todo	follows the class name
+class:CTriggerMgr	class	CTriggerMgr	include/Gruntz/TriggerMgr.h	110	ours			ea6c830f951d	todo	manages the units of all four players, their selection and the puddles, not triggers (CTileTriggerContainer does); no RTTI, string or sibling names it, so a better name is the owner's call
+enumerator:SELECTION_GROUP_COUNT	enumerator	SELECTION_GROUP_COUNT	include/Gruntz/TriggerMgr.h	6	ours			423cacc4f76c	pending	
+enumerator:SELECTION_GROUP_MARKER_MULTIPLE	enumerator	SELECTION_GROUP_MARKER_MULTIPLE	include/Gruntz/TriggerMgr.h	1	ours			423cacc4f76c	pending	
+enumerator:UNIT_ACTION_DONE	enumerator	UNIT_ACTION_DONE	include/Gruntz/TriggerMgr.h	11	ours			423cacc4f76c	pending	
+enumerator:UNIT_ACTION_OUT_OF_RANGE	enumerator	UNIT_ACTION_OUT_OF_RANGE	include/Gruntz/TriggerMgr.h	5	ours			423cacc4f76c	pending	
+enumerator:UNIT_ACTION_REFUSED	enumerator	UNIT_ACTION_REFUSED	include/Gruntz/TriggerMgr.h	21	ours			423cacc4f76c	pending	
+field:CTriggerMgr::m_actionOptionsMenu	field	CTriggerMgr::m_actionOptionsMenu	include/Gruntz/TriggerMgr.h	27	ours			1fae05026289	keep	read every reader and writer; the name fits
+field:CTriggerMgr::m_cameraSprite	field	CTriggerMgr::m_cameraSprite	include/Gruntz/TriggerMgr.h	10	ours			1fae05026289	keep	the image set is GAME_CAMERASPRITE
+field:CTriggerMgr::m_cameraTargetIdentity	field	CTriggerMgr::m_cameraTargetIdentity	include/Gruntz/TriggerMgr.h	8	ours			1fae05026289	keep	read every reader and writer; the name fits
+field:CTriggerMgr::m_cameraTrackingActive	field	CTriggerMgr::m_cameraTrackingActive	include/Gruntz/TriggerMgr.h	9	ours			1fae05026289	keep	read every reader and writer; the name fits
+field:CTriggerMgr::m_collectedWarpStoneFragments	field	CTriggerMgr::m_collectedWarpStoneFragments	include/Gruntz/TriggerMgr.h	11	ours			1fae05026289	keep	read every reader and writer; the name fits
+field:CTriggerMgr::m_countdownActive	field	CTriggerMgr::m_countdownActive	include/Gruntz/TriggerMgr.h	10	ours			1fae05026289	rename:m_finishCheckActive	true from level start until the end-of-level overlay opens; it counts nothing. Users: GooWellMgr.cpp, Play.cpp, TriggerMgr.cpp, TriggerMgrGrid.cpp
+field:CTriggerMgr::m_finishDelayTiming	field	CTriggerMgr::m_finishDelayTiming	include/Gruntz/TriggerMgr.h	5	ours			1fae05026289	keep	read every reader and writer; the name fits
+field:CTriggerMgr::m_finishReason	field	CTriggerMgr::m_finishReason	include/Gruntz/TriggerMgr.h	8	ours			1fae05026289	keep	read every reader and writer; the name fits
+field:CTriggerMgr::m_finishState	field	CTriggerMgr::m_finishState	include/Gruntz/TriggerMgr.h	20	ours			1fae05026289	keep	read every reader and writer; the name fits
+field:CTriggerMgr::m_gooTimer	field	CTriggerMgr::m_gooTimer	include/Gruntz/TriggerMgr.h	4	ours			1fae05026289	keep	the attribute key is TimePerGoo
+field:CTriggerMgr::m_gruntzExitedByPlayer	field	CTriggerMgr::m_gruntzExitedByPlayer	include/Gruntz/TriggerMgr.h	9	ours			1fae05026289	keep	read every reader and writer; the name fits
+field:CTriggerMgr::m_gruntzLostByPlayer	field	CTriggerMgr::m_gruntzLostByPlayer	include/Gruntz/TriggerMgr.h	9	ours			1fae05026289	keep	read every reader and writer; the name fits
+field:CTriggerMgr::m_lastRecalledGroup	field	CTriggerMgr::m_lastRecalledGroup	include/Gruntz/TriggerMgr.h	12	ours			1fae05026289	keep	read every reader and writer; the name fits
+field:CTriggerMgr::m_levelWarpStoneCollected	field	CTriggerMgr::m_levelWarpStoneCollected	include/Gruntz/TriggerMgr.h	8	ours			1fae05026289	keep	read every reader and writer; the name fits
+field:CTriggerMgr::m_localWarlord	field	CTriggerMgr::m_localWarlord	include/Gruntz/TriggerMgr.h	14	ours			1fae05026289	keep	read every reader and writer; the name fits
+field:CTriggerMgr::m_playerControlEnabled	field	CTriggerMgr::m_playerControlEnabled	include/Gruntz/TriggerMgr.h	20	ours			1fae05026289	keep	read every reader and writer; the name fits
+field:CTriggerMgr::m_puddles	field	CTriggerMgr::m_puddles	include/Gruntz/TriggerMgr.h	10	ours			1fae05026289	keep	read every reader and writer; the name fits
+field:CTriggerMgr::m_reserved274	field	CTriggerMgr::m_reserved274	include/Gruntz/TriggerMgr.h	4	ours		address-name	83b7ef0cd3dc	todo	16 bytes that only Save and Load touch; @identity-TODO stays
+field:CTriggerMgr::m_resourceTimer	field	CTriggerMgr::m_resourceTimer	include/Gruntz/TriggerMgr.h	4	ours			1fae05026289	keep	the attribute key is TimePerResource
+field:CTriggerMgr::m_rollingballLoop	field	CTriggerMgr::m_rollingballLoop	include/Gruntz/TriggerMgr.h	11	ours			1fae05026289	keep	the cue is LEVEL_ROLLINGBALL
+field:CTriggerMgr::m_rollingballWanted	field	CTriggerMgr::m_rollingballWanted	include/Gruntz/TriggerMgr.h	6	ours			1fae05026289	keep	read every reader and writer; the name fits
+field:CTriggerMgr::m_selectedUnitIds	field	CTriggerMgr::m_selectedUnitIds	include/Gruntz/TriggerMgr.h	29	ours			1fae05026289	keep	read every reader and writer; the name fits
+field:CTriggerMgr::m_selectionGroups	field	CTriggerMgr::m_selectionGroups	include/Gruntz/TriggerMgr.h	19	ours			1fae05026289	keep	read every reader and writer; the name fits
+field:CTriggerMgr::m_targetingCursorId	field	CTriggerMgr::m_targetingCursorId	include/Gruntz/TriggerMgr.h	28	ours			1fae05026289	keep	the cursor id while a target is chosen, 0 otherwise; its type is ToolCursorId, see the move proposal
+field:CTriggerMgr::m_teleportLoop	field	CTriggerMgr::m_teleportLoop	include/Gruntz/TriggerMgr.h	11	ours			1fae05026289	keep	the cue is GAME_TELEPORTLOOP
+field:CTriggerMgr::m_teleportWanted	field	CTriggerMgr::m_teleportWanted	include/Gruntz/TriggerMgr.h	6	ours			1fae05026289	keep	read every reader and writer; the name fits
+field:CTriggerMgr::m_unitCountByPlayer	field	CTriggerMgr::m_unitCountByPlayer	include/Gruntz/TriggerMgr.h	16	ours			1fae05026289	keep	read every reader and writer; the name fits
+field:CTriggerMgr::m_unitExited	field	CTriggerMgr::m_unitExited	include/Gruntz/TriggerMgr.h	10	ours			1fae05026289	keep	read every reader and writer; the name fits
+field:CTriggerMgr::m_units	field	CTriggerMgr::m_units	include/Gruntz/TriggerMgr.h	12	ours			1fae05026289	keep	read every reader and writer; the name fits
+field:CTriggerMgr::m_world	field	CTriggerMgr::m_world	include/Gruntz/TriggerMgr.h	52	ours			1fae05026289	keep	read every reader and writer; the name fits
+global:g_defaultGruntColorIndex	global	g_defaultGruntColorIndex	include/Gruntz/TriggerMgr.h	7	ours			3ac5377fe88f	keep	the colour SpawnGrunt gives a unit without one of its own; saved with the level, never written otherwise
+method:CTriggerMgr::AddWarpStoneFragment	method	CTriggerMgr::AddWarpStoneFragment	include/Gruntz/TriggerMgr.h	3	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::ApplyExplosion	method	CTriggerMgr::ApplyExplosion	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::ApplyGruntAreaEffect	method	CTriggerMgr::ApplyGruntAreaEffect	include/Gruntz/TriggerMgr.h	7	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::ApplySwitch	method	CTriggerMgr::ApplySwitch	include/Gruntz/TriggerMgr.h	9	ours			fdf8edbe14ee	rename:StepOffTile	the opposite of WireTileSwitchLogic: SwitchUp when a unit leaves the tile
+method:CTriggerMgr::BeginLevelFinish	method	CTriggerMgr::BeginLevelFinish	include/Gruntz/TriggerMgr.h	9	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::CancelTargeting	method	CTriggerMgr::CancelTargeting	include/Gruntz/TriggerMgr.h	3	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::CenterOnGroup	method	CTriggerMgr::CenterOnGroup	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	rename:CenterOnSelection	centres the camera on m_selectedUnitIds, no group is involved; caller Play.cpp
+method:CTriggerMgr::CheckWarpStoneExit	method	CTriggerMgr::CheckWarpStoneExit	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::Cleanup	method	CTriggerMgr::Cleanup	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::ClearCameraSprite	method	CTriggerMgr::ClearCameraSprite	include/Gruntz/TriggerMgr.h	3	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::ClearSelectedUnitIds	method	CTriggerMgr::ClearSelectedUnitIds	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::ClearSelection	method	CTriggerMgr::ClearSelection	include/Gruntz/TriggerMgr.h	5	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::ClearSelectionGroups	method	CTriggerMgr::ClearSelectionGroups	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::CloseActionOptionsMenu	method	CTriggerMgr::CloseActionOptionsMenu	include/Gruntz/TriggerMgr.h	9	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::CollectLevelWarpStone	method	CTriggerMgr::CollectLevelWarpStone	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::ConvertGrunt	method	CTriggerMgr::ConvertGrunt	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::DestroyAllAnims	method	CTriggerMgr::DestroyAllAnims	include/Gruntz/TriggerMgr.h	6	ours			fdf8edbe14ee	rename:StopLoopSounds	stops the loop sounds of every grunt, the projectiles, rolling balls, teleporters and the destruct warning; called when sound is switched off. Callers GruntzMgr.cpp, Play.cpp, PlayAssetLoad.cpp
+method:CTriggerMgr::DropBattlezWarpStone	method	CTriggerMgr::DropBattlezWarpStone	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::EnqueueGuardBegin	method	CTriggerMgr::EnqueueGuardBegin	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::EnqueueGuardEnd	method	CTriggerMgr::EnqueueGuardEnd	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::EnqueueSelectedMove	method	CTriggerMgr::EnqueueSelectedMove	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::EnqueueSelectedStop	method	CTriggerMgr::EnqueueSelectedStop	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::EnqueueSelectedToolUse	method	CTriggerMgr::EnqueueSelectedToolUse	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::FindAtPixel	method	CTriggerMgr::FindAtPixel	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	a retail stub that returns NULL; its one caller is dead code
+method:CTriggerMgr::FindGruntAtPoint	method	CTriggerMgr::FindGruntAtPoint	include/Gruntz/TriggerMgr.h	6	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::FindGruntInArea	method	CTriggerMgr::FindGruntInArea	include/Gruntz/TriggerMgr.h	10	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::FindNearestEnemy	method	CTriggerMgr::FindNearestEnemy	include/Gruntz/TriggerMgr.h	23	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::FindNearestUnitForPlayer	method	CTriggerMgr::FindNearestUnitForPlayer	include/Gruntz/TriggerMgr.h	0	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::FirstSelectedUnitId	method	CTriggerMgr::FirstSelectedUnitId	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::GetFinishReason	method	CTriggerMgr::GetFinishReason	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::GetFinishState	method	CTriggerMgr::GetFinishState	include/Gruntz/TriggerMgr.h	9	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::GetLocalWarlord	method	CTriggerMgr::GetLocalWarlord	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::GetNextPuddle	method	CTriggerMgr::GetNextPuddle	include/Gruntz/TriggerMgr.h	13	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::GetPuddleAt	method	CTriggerMgr::GetPuddleAt	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::GetPuddleHeadPosition	method	CTriggerMgr::GetPuddleHeadPosition	include/Gruntz/TriggerMgr.h	13	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::GetUnitSelectionGroupMarker	method	CTriggerMgr::GetUnitSelectionGroupMarker	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::HandleActionOptionsPointer	method	CTriggerMgr::HandleActionOptionsPointer	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::HandleTargetSelection	method	CTriggerMgr::HandleTargetSelection	include/Gruntz/TriggerMgr.h	8	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::HandleToolAnimationCue	method	CTriggerMgr::HandleToolAnimationCue	include/Gruntz/TriggerMgr.h	6	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::HasWarpStoneFragment	method	CTriggerMgr::HasWarpStoneFragment	include/Gruntz/TriggerMgr.h	4	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::IsPlayerControlEnabled	method	CTriggerMgr::IsPlayerControlEnabled	include/Gruntz/TriggerMgr.h	6	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::IsTargeting	method	CTriggerMgr::IsTargeting	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::IsUnitSelected	method	CTriggerMgr::IsUnitSelected	include/Gruntz/TriggerMgr.h	4	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::Load	method	CTriggerMgr::Load	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::LoadCameraSprite	method	CTriggerMgr::LoadCameraSprite	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	rename:CreateCameraSprite	creates the sprite, loads nothing; caller Play.cpp and the inline SetCameraTarget
+method:CTriggerMgr::LoseLevelWarpStone	method	CTriggerMgr::LoseLevelWarpStone	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::MoveUnitTo	method	CTriggerMgr::MoveUnitTo	include/Gruntz/TriggerMgr.h	5	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::NearestOtherPlayerUnitDistSq	method	CTriggerMgr::NearestOtherPlayerUnitDistSq	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::OpenActionOptionsMenu	method	CTriggerMgr::OpenActionOptionsMenu	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::PickGruntAtScreenPoint	method	CTriggerMgr::PickGruntAtScreenPoint	include/Gruntz/TriggerMgr.h	3	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::PickGruntAtWorldPoint	method	CTriggerMgr::PickGruntAtWorldPoint	include/Gruntz/TriggerMgr.h	8	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::PlacePuddle	method	CTriggerMgr::PlacePuddle	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::PlayerUnits	method	CTriggerMgr::PlayerUnits	include/Gruntz/TriggerMgr.h	13	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::RecallSelectionGroup	method	CTriggerMgr::RecallSelectionGroup	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::RemovePlayerUnitsImmediately	method	CTriggerMgr::RemovePlayerUnitsImmediately	include/Gruntz/TriggerMgr.h	3	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::RemovePuddleAt	method	CTriggerMgr::RemovePuddleAt	include/Gruntz/TriggerMgr.h	5	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::RemoveUnitFromSelection	method	CTriggerMgr::RemoveUnitFromSelection	include/Gruntz/TriggerMgr.h	3	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::RenderActionOptionsMenu	method	CTriggerMgr::RenderActionOptionsMenu	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::ResurrectGruntsInArea	method	CTriggerMgr::ResurrectGruntsInArea	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::Save	method	CTriggerMgr::Save	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::SaveSelectionGroup	method	CTriggerMgr::SaveSelectionGroup	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::SelectUnit	method	CTriggerMgr::SelectUnit	include/Gruntz/TriggerMgr.h	7	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::SelectUnitsInRect	method	CTriggerMgr::SelectUnitsInRect	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::Serialize	method	CTriggerMgr::Serialize	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::SetCameraTarget	method	CTriggerMgr::SetCameraTarget	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::SetLocalWarlord	method	CTriggerMgr::SetLocalWarlord	include/Gruntz/TriggerMgr.h	4	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::SetRandomGruntColors	method	CTriggerMgr::SetRandomGruntColors	include/Gruntz/TriggerMgr.h	3	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::SetWorld	method	CTriggerMgr::SetWorld	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::SoleSelectedGrunt	method	CTriggerMgr::SoleSelectedGrunt	include/Gruntz/TriggerMgr.h	23	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::SpawnExplosion	method	CTriggerMgr::SpawnExplosion	include/Gruntz/TriggerMgr.h	4	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::SpawnGrunt	method	CTriggerMgr::SpawnGrunt	include/Gruntz/TriggerMgr.h	8	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::SpawnPickup	method	CTriggerMgr::SpawnPickup	include/Gruntz/TriggerMgr.h	6	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::SpawnPuddle	method	CTriggerMgr::SpawnPuddle	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::SpawnToyBox	method	CTriggerMgr::SpawnToyBox	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::StartFinishDelay	method	CTriggerMgr::StartFinishDelay	include/Gruntz/TriggerMgr.h	8	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::StartPlayerDefeatSequence	method	CTriggerMgr::StartPlayerDefeatSequence	include/Gruntz/TriggerMgr.h	6	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::StartPlayerVictorySequence	method	CTriggerMgr::StartPlayerVictorySequence	include/Gruntz/TriggerMgr.h	3	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::StartUnitDeath	method	CTriggerMgr::StartUnitDeath	include/Gruntz/TriggerMgr.h	36	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::StartUnitDeathForObject	method	CTriggerMgr::StartUnitDeathForObject	include/Gruntz/TriggerMgr.h	0	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::StopCameraTracking	method	CTriggerMgr::StopCameraTracking	include/Gruntz/TriggerMgr.h	4	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::ToggleToolTargeting	method	CTriggerMgr::ToggleToolTargeting	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::ToggleToyTargeting	method	CTriggerMgr::ToggleToyTargeting	include/Gruntz/TriggerMgr.h	1	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::UnitAt	method	CTriggerMgr::UnitAt	include/Gruntz/TriggerMgr.h	115	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::UnregisterUnit	method	CTriggerMgr::UnregisterUnit	include/Gruntz/TriggerMgr.h	7	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::UpdateCameraTracking	method	CTriggerMgr::UpdateCameraTracking	include/Gruntz/TriggerMgr.h	2	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::UpdateFrame	method	CTriggerMgr::UpdateFrame	include/Gruntz/TriggerMgr.h	4	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::UpdateTargetingCursor	method	CTriggerMgr::UpdateTargetingCursor	include/Gruntz/TriggerMgr.h	3	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::UseEquippedToolAt	method	CTriggerMgr::UseEquippedToolAt	include/Gruntz/TriggerMgr.h	29	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::UseToyAt	method	CTriggerMgr::UseToyAt	include/Gruntz/TriggerMgr.h	12	ours			fdf8edbe14ee	keep	read the body and the callers; the name fits
+method:CTriggerMgr::WireTileSwitchLogic	method	CTriggerMgr::WireTileSwitchLogic	include/Gruntz/TriggerMgr.h	18	ours			fdf8edbe14ee	rename:StepOnTile	runs when a unit or rolling ball arrives on a tile: SwitchDown, arrows, crumbling bridges, checkpoints; nothing is wired. Callers GruntBehavior.cpp, HazardLogic.cpp and others
+file:TriggerMgrCameraInline.h	file	TriggerMgrCameraInline.h	include/Gruntz/TriggerMgrCameraInline.h	2	ours			134bbe3a05ca	keep	names what the file holds
+file:TriggerMgrRecords.h	file	TriggerMgrRecords.h	include/Gruntz/TriggerMgrRecords.h	20	ours			f52a9d70904e	todo	holds no records: a cursor id, the grunt extents and the detour helpers. 17 files include it and use none of them
+enumerator:GRUNT_BODY_HALF_PX	enumerator	GRUNT_BODY_HALF_PX	include/Gruntz/TriggerMgrRecords.h	21	ours			ca6d72fe89e3	pending	
+enumerator:GRUNT_PICK_HALF_PX	enumerator	GRUNT_PICK_HALF_PX	include/Gruntz/TriggerMgrRecords.h	8	ours			ca6d72fe89e3	pending	
+enumerator:kPickupCursorIdBase	enumerator	kPickupCursorIdBase	include/Gruntz/TriggerMgrRecords.h	22	ours			ca6d72fe89e3	rename:CURSOR_TOOL_FIRST	the same value and meaning as ToolCursorId in Play.cpp; use that name once the enum has a header
+function:FindDetourStep	function	FindDetourStep	include/Gruntz/TriggerMgrRecords.h	0	ours			41686344a32f	pending	
+function:IsCellPassable	function	IsCellPassable	include/Gruntz/TriggerMgrRecords.h	96	ours			41686344a32f	pending	
 file:TypeKeyColl.h	file	TypeKeyColl.h	include/Gruntz/TypeKeyColl.h	165	ours			693108f0d573	pending	
 function:GetAnimationActName	function	GetAnimationActName	include/Gruntz/TypeKeyColl.h	2	ours			4826c8ffc6e2	pending	
 global:g_typeColl	global	g_typeColl	include/Gruntz/TypeKeyColl.h	88	ours			b13a242b4f62	pending	
@@ -9334,15 +9320,15 @@ global:g_warpUStep	global	g_warpUStep	include/Image/WarpTextureBlit.h	6	ours			d
 global:g_warpV	global	g_warpV	include/Image/WarpTextureBlit.h	12	ours			d8aebb2726a1	pending	
 global:g_warpVStep	global	g_warpVStep	include/Image/WarpTextureBlit.h	9	ours			d8aebb2726a1	pending	
 file:Ints.h	file	Ints.h	include/Ints.h	260	ours			147c9098506d	pending	
-typedef:b32	typedef	b32	include/Ints.h	1014	ours			384d2ce2574b	pending	
+typedef:b32	typedef	b32	include/Ints.h	1123	ours			384d2ce2574b	pending	
 typedef:i16	typedef	i16	include/Ints.h	94	ours			384d2ce2574b	pending	
-typedef:i32	typedef	i32	include/Ints.h	14656	ours			384d2ce2574b	pending	
+typedef:i32	typedef	i32	include/Ints.h	14534	ours			384d2ce2574b	pending	
 typedef:i64	typedef	i64	include/Ints.h	39	ours			384d2ce2574b	pending	
 typedef:i8	typedef	i8	include/Ints.h	3	ours			384d2ce2574b	pending	
 typedef:u16	typedef	u16	include/Ints.h	450	ours			384d2ce2574b	pending	
-typedef:u32	typedef	u32	include/Ints.h	1292	ours			384d2ce2574b	pending	
+typedef:u32	typedef	u32	include/Ints.h	1288	ours			384d2ce2574b	pending	
 typedef:u64	typedef	u64	include/Ints.h	0	ours			384d2ce2574b	pending	
-typedef:u8	typedef	u8	include/Ints.h	864	ours			384d2ce2574b	pending	
+typedef:u8	typedef	u8	include/Ints.h	863	ours			384d2ce2574b	pending	
 file:FileMem.h	file	FileMem.h	include/Io/FileMem.h	99	ours			96f42def7bbf	pending	
 class:CFileMem	class	CFileMem	include/Io/FileMem.h	9	ours			00744439eeba	pending	
 class:CFileMemBase	class	CFileMemBase	include/Io/FileMem.h	351	ours			00744439eeba	pending	
@@ -10503,10 +10489,10 @@ enumerator:SCREEN_HALF_W_PX	enumerator	SCREEN_HALF_W_PX	include/Wap32/ScreenGeom
 enumerator:SCREEN_H_PX	enumerator	SCREEN_H_PX	include/Wap32/ScreenGeometry.h	30	ours			71ec45a95e25	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:SCREEN_W_PX	enumerator	SCREEN_W_PX	include/Wap32/ScreenGeometry.h	39	ours			71ec45a95e25	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 file:TileGeometry.h	file	TileGeometry.h	include/Wap32/TileGeometry.h	166	ours			94298d828130	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
-enumerator:TILE_HALF_PX	enumerator	TILE_HALF_PX	include/Wap32/TileGeometry.h	188	ours			5029fe5bd043	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+enumerator:TILE_HALF_PX	enumerator	TILE_HALF_PX	include/Wap32/TileGeometry.h	190	ours			5029fe5bd043	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:TILE_MASK_PX	enumerator	TILE_MASK_PX	include/Wap32/TileGeometry.h	62	ours			5029fe5bd043	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:TILE_SHIFT_PX	enumerator	TILE_SHIFT_PX	include/Wap32/TileGeometry.h	521	ours			5029fe5bd043	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
-enumerator:TILE_SIZE_PX	enumerator	TILE_SIZE_PX	include/Wap32/TileGeometry.h	144	ours			5029fe5bd043	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+enumerator:TILE_SIZE_PX	enumerator	TILE_SIZE_PX	include/Wap32/TileGeometry.h	152	ours			5029fe5bd043	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 function:SquaredDistance	function	SquaredDistance	include/Wap32/TileGeometry.h	17	lineage	reassess-sqr-tile-geometry		ac3fd946a593	auto:lineage	
 macro:CLAMP_UPPER_INPLACE	macro	CLAMP_UPPER_INPLACE	include/Wap32/TileGeometry.h	12	ours			835b602f7db2	keep	our name; no native witness, fits its uses
 macro:ROUND_BIAS_FOR_SIGN	macro	ROUND_BIAS_FOR_SIGN	include/Wap32/TileGeometry.h	4	ours			835b602f7db2	keep	our name; no native witness, fits its uses
@@ -11022,7 +11008,7 @@ method:CWwdSpriteObject::SetSoundCueByName	method	CWwdSpriteObject::SetSoundCueB
 method:CWwdSpriteObject::Setup	method	CWwdSpriteObject::Setup	include/Wwd/WwdGameObjectFamily.h	3	ours			f427c5c1642a	keep	our name; fits its body; callers in other lanes not re-read
 method:CWwdSpriteObject::Unload	method	CWwdSpriteObject::Unload	include/Wwd/WwdGameObjectFamily.h	1	ours			f427c5c1642a	keep	our name; fits its body; callers in other lanes not re-read
 method:CWwdSpriteObject::WriteSpriteState	method	CWwdSpriteObject::WriteSpriteState	include/Wwd/WwdGameObjectFamily.h	1	ours			f427c5c1642a	keep	our name; fits its body; callers in other lanes not re-read
-struct:CGameObject	struct	CGameObject	include/Wwd/WwdGameObjectFamily.h	767	ours			4e1ca2e9ef9a	keep	name is ours for the engine object base (no RTTI in the /GR-less library; CUserLogic handlers take it); declared struct, which is part of 760 mangled names
+struct:CGameObject	struct	CGameObject	include/Wwd/WwdGameObjectFamily.h	765	ours			4e1ca2e9ef9a	keep	name is ours for the engine object base (no RTTI in the /GR-less library; CUserLogic handlers take it); declared struct, which is part of 760 mangled names
 file:WwdGameObjectFlags.h	file	WwdGameObjectFlags.h	include/Wwd/WwdGameObjectFlags.h	170	ours			ce22e6dddf94	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
 enumerator:WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE	enumerator	WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE	include/Wwd/WwdGameObjectFlags.h	14	ours			0768979503bd	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:WWD_GAME_OBJECT_FLAGS_CULL_SOUND_COLLIDE	enumerator	WWD_GAME_OBJECT_FLAGS_CULL_SOUND_COLLIDE	include/Wwd/WwdGameObjectFlags.h	1	ours			0768979503bd	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
@@ -11712,7 +11698,7 @@ function:NoopSync@NetSessionMgr.cpp	function	NoopSync	src/Gruntz/NetSessionMgr.c
 global:CPtrListPool::s_freeList@NetSessionMgr.cpp	global	CPtrListPool::s_freeList	src/Gruntz/NetSessionMgr.cpp	3	ours			02e0cefcdce8	pending	
 file:Gruntz/PixelTileImageSet.cpp	file	PixelTileImageSet.cpp	src/Gruntz/PixelTileImageSet.cpp	1	ours			a634efd2219a	pending	
 file:Play.cpp	file	Play.cpp	src/Gruntz/Play.cpp	1	ours			b6911c27a01b	pending	
-enum:ToolCursorId@Play.cpp	enum	ToolCursorId	src/Gruntz/Play.cpp	2	ours			5570c7031a95	pending	
+enum:ToolCursorId@Play.cpp	enum	ToolCursorId	src/Gruntz/Play.cpp	2	ours			5570c7031a95	todo	move: from Play.cpp to include/Gruntz/ToolCursorId.h; TriggerMgr.cpp then uses CURSOR_POINTER and CURSOR_TOOL_FIRST instead of 0 and kPickupCursorIdBase
 enumerator:ToolCursorId::CURSOR_CHIP_FIRST@Play.cpp	enumerator	ToolCursorId::CURSOR_CHIP_FIRST	src/Gruntz/Play.cpp	1	ours			43238c47a8d4	pending	
 enumerator:ToolCursorId::CURSOR_CHIP_LAST@Play.cpp	enumerator	ToolCursorId::CURSOR_CHIP_LAST	src/Gruntz/Play.cpp	1	ours			43238c47a8d4	pending	
 enumerator:ToolCursorId::CURSOR_FLAILINGGRUNT@Play.cpp	enumerator	ToolCursorId::CURSOR_FLAILINGGRUNT	src/Gruntz/Play.cpp	2	ours			43238c47a8d4	pending	
@@ -11816,13 +11802,13 @@ macro:DESERIALIZE_TRIGGER_LOGIC@TileTriggerContainer.cpp	macro	DESERIALIZE_TRIGG
 file:TileTriggerSwitchLogic.cpp	file	TileTriggerSwitchLogic.cpp	src/Gruntz/TileTriggerSwitchLogic.cpp	1	ours			d2e38b4f55ef	pending	
 file:ToobSpikez.cpp	file	ToobSpikez.cpp	src/Gruntz/ToobSpikez.cpp	1	ours			77cf24e0a199	pending	
 global:CActRegPool::s_table@ToobSpikez.cpp	global	CActRegPool::s_table	src/Gruntz/ToobSpikez.cpp	1	ours			0e4f53277a9a	pending	
-file:TriggerMgr.cpp	file	TriggerMgr.cpp	src/Gruntz/TriggerMgr.cpp	1	ours			3a2f02e6f095	pending	
-file:TriggerMgrGrid.cpp	file	TriggerMgrGrid.cpp	src/Gruntz/TriggerMgrGrid.cpp	1	ours			6d176542e7db	pending	
-macro:CANCEL_UNIT_TOOL_EFFECTS@TriggerMgrGrid.cpp	macro	CANCEL_UNIT_TOOL_EFFECTS	src/Gruntz/TriggerMgrGrid.cpp	3	ours			4b830608beae	pending	
-file:TriggerMgrHitTest.cpp	file	TriggerMgrHitTest.cpp	src/Gruntz/TriggerMgrHitTest.cpp	1	ours			87b18d8f0f05	pending	
-macro:TM_TRY_DIAGONAL@TriggerMgrHitTest.cpp	macro	TM_TRY_DIAGONAL	src/Gruntz/TriggerMgrHitTest.cpp	25	ours			021a5f246f56	pending	
-macro:TM_TRY_DIAGONAL_COPY@TriggerMgrHitTest.cpp	macro	TM_TRY_DIAGONAL_COPY	src/Gruntz/TriggerMgrHitTest.cpp	19	ours			021a5f246f56	pending	
-macro:TM_TRY_STEP@TriggerMgrHitTest.cpp	macro	TM_TRY_STEP	src/Gruntz/TriggerMgrHitTest.cpp	48	ours			021a5f246f56	pending	
+file:TriggerMgr.cpp	file	TriggerMgr.cpp	src/Gruntz/TriggerMgr.cpp	1	ours			3a2f02e6f095	todo	follows the class name
+file:TriggerMgrGrid.cpp	file	TriggerMgrGrid.cpp	src/Gruntz/TriggerMgrGrid.cpp	1	ours			6d176542e7db	todo	spawning, picking and commanding units, and the tile switches; nothing about a grid. A separate object in retail; rename with the class
+macro:CANCEL_UNIT_TOOL_EFFECTS@TriggerMgrGrid.cpp	macro	CANCEL_UNIT_TOOL_EFFECTS	src/Gruntz/TriggerMgrGrid.cpp	3	ours			4b830608beae	keep	names what it expands to
+file:TriggerMgrHitTest.cpp	file	TriggerMgrHitTest.cpp	src/Gruntz/TriggerMgrHitTest.cpp	1	ours			87b18d8f0f05	todo	the detour search and the two unit lookups; a separate object in retail; rename with the class
+macro:TRY_DETOUR_DIAGONAL@TriggerMgrHitTest.cpp	macro	TRY_DETOUR_DIAGONAL	src/Gruntz/TriggerMgrHitTest.cpp	25	ours			021a5f246f56	pending	
+macro:TRY_DETOUR_DIAGONAL_COPY@TriggerMgrHitTest.cpp	macro	TRY_DETOUR_DIAGONAL_COPY	src/Gruntz/TriggerMgrHitTest.cpp	19	ours			021a5f246f56	pending	
+macro:TRY_DETOUR_STEP@TriggerMgrHitTest.cpp	macro	TRY_DETOUR_STEP	src/Gruntz/TriggerMgrHitTest.cpp	48	ours			021a5f246f56	pending	
 file:UniformTileImageSet.cpp	file	UniformTileImageSet.cpp	src/Gruntz/UniformTileImageSet.cpp	1	ours			9961f16bd2cc	pending	
 file:UserLogic.cpp	file	UserLogic.cpp	src/Gruntz/UserLogic.cpp	1	ours			c3864eee5274	pending	
 file:Utils.cpp	file	Utils.cpp	src/Gruntz/Utils.cpp	1	ours			852bda77ddb2	pending	
