@@ -2022,14 +2022,11 @@ i32 CGrunt::UpdateIdleAnimation() {
 // @early-stop
 RVA(0x000637a0, 0x2f8)
 i32 CGrunt::StartWalkAnimation() {
-    if (IsAnimationAct("D")) {
-        return 0;
-    }
-    if (IsAnimationAct("L")) {
+    if (IsAnimationAct("D") || IsAnimationAct("L")) {
         return 0;
     }
 
-    m_walkVoiceTiming.Start(0x7530);
+    m_walkVoiceTiming.Start(30000);
     m_neighborScanEnabled = false;
 
     if (IsAnimationAct("I")) {
@@ -2052,7 +2049,6 @@ i32 CGrunt::StartWalkAnimation() {
         SetImageSetByName(FacingData()->WalkName().GetBuffer(0));
         return 0;
     } else {
-
         Coord currentTile = ScreenTile(this);
         i32 currentCellFlags = tileGrid->CellFlagsAt(currentTile.m_x, currentTile.m_y);
         if (!(currentCellFlags & IDX(CELL_FLAG_ARROW))) {
