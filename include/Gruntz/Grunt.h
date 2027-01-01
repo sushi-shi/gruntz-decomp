@@ -455,6 +455,8 @@ public:
 
     i32 PathScan();
 
+    GruntDirectionCell* GetDirectionTo(CGrunt* other, bool preferDiagonal);
+
     i32 IntersectsTileObjectAxes();
 
     i32 RectSegProbe(RECT* r, POINT* e1, POINT* e2);

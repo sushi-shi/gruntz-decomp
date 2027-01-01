@@ -24,7 +24,6 @@
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/CurPlayer.h>
-#include <Gruntz/DirectionClassify.h>
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameLevel.h>
@@ -370,80 +369,80 @@ void CGrunt::SetAnis(i32 toyMode, i32 mobileToy) {
 
 #undef LOAD_POSE
 
-// @early-stop
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0004a780, 0x1ec)
-GruntDirectionCell* MotionEntity::GetDirectionTo(MotionEntity* other, char exact) {
+GruntDirectionCell* CGrunt::GetDirectionTo(CGrunt* other, bool preferDiagonal) {
     if (other == NULL) {
         return &None;
     }
-    i32 horizontalDelta = static_cast<i32>((other->m_positionX - m_positionX));
-    double otherY = other->m_positionY;
-    i32 verticalDelta = static_cast<i32>((m_positionY - otherY));
-    if (horizontalDelta == 0) {
-        if (verticalDelta > 0) {
+    double otherX = other->m_motion.m_position.m_x;
+    double otherY = other->m_motion.m_position.m_y;
+    double x = m_motion.m_position.m_x;
+    double y = m_motion.m_position.m_y;
+    i32 dx = static_cast<i32>(otherX - x);
+    i32 dy = static_cast<i32>(y - otherY);
+    if (dx == 0) {
+        if (dy > 0) {
             return &N;
         }
-        if (verticalDelta < 0) {
+        if (dy < 0) {
             return &S;
         }
         return &None;
     }
 
-    char onCell = exact;
-    if (onCell) {
-        onCell =
-            (static_cast<i32>(m_positionX) == m_gridX && static_cast<i32>(m_positionY) == m_gridY)
-                ? 1
-                : 0;
+    if (preferDiagonal) {
+        preferDiagonal =
+            static_cast<i32>(m_motion.m_position.m_x) == m_previousScreenPosition.m_x
+            && static_cast<i32>(m_motion.m_position.m_y) == m_previousScreenPosition.m_y;
     }
-    double ratio = static_cast<double>(verticalDelta) / static_cast<double>(horizontalDelta);
 
-    if (verticalDelta >= 0 && horizontalDelta > 0) {
-        if (onCell) {
+    double slope = static_cast<double>(dy) / static_cast<double>(dx);
+    if (dy >= 0 && dx > 0) {
+        if (preferDiagonal) {
             return &NE;
         }
-        if (ratio <= 0.5) {
+        if (slope <= 0.5) {
             return &E;
         }
-        if (ratio <= 2.0) {
+        if (slope <= 2.0) {
             return &NE;
         }
         return &N;
     }
-    if (verticalDelta >= 0 && horizontalDelta < 0) {
-        if (onCell) {
+    if (dy >= 0 && dx < 0) {
+        if (preferDiagonal) {
             return &NW;
         }
-        if (ratio <= -2.0) {
+        if (slope <= -2.0) {
             return &N;
         }
-        if (ratio <= -0.5) {
+        if (slope <= -0.5) {
             return &NW;
         }
         return &W;
     }
-    if (verticalDelta <= 0 && horizontalDelta > 0) {
-        if (onCell) {
+    if (dy <= 0 && dx > 0) {
+        if (preferDiagonal) {
             return &SE;
         }
-        if (ratio <= -2.0) {
+        if (slope <= -2.0) {
             return &S;
         }
-        if (ratio <= -0.5) {
+        if (slope <= -0.5) {
             return &SE;
         }
         return &E;
     }
 
-    if (onCell) {
+    if (preferDiagonal) {
         return &SW;
     }
-    if (ratio <= 0.5) {
+    if (slope <= 0.5) {
         return &W;
     }
-    if (ratio <= 2.0) {
+    if (slope <= 2.0) {
         return &SW;
     }
     return &S;
@@ -487,7 +486,6 @@ i32 CGrunt::IntersectsTileObjectAxes() {
     return RectSegProbe(&r, &b, &a) != 0;
 }
 
-// @early-stop
 RVA(0x0004ac10, 0x402)
 void CGrunt::SetFacing(i32 unused, GruntDirectionCell facing) {
     if (SameGruntDirection(&m_facing, &facing)) {
@@ -526,7 +524,6 @@ void CGrunt::SetFacing(i32 unused, GruntDirectionCell facing) {
     m_facing = facing;
 }
 
-// @early-stop
 RVA(0x0004b130, 0xc8)
 i32 CGrunt::Select() {
     if (m_selected != false) {
@@ -2213,7 +2210,6 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
     return 1;
 }
 
-// @early-stop
 RVA(0x00050a50, 0x1c5)
 i32 CGrunt::SetToobWaterMode(b32 isWater) {
     m_reachRect = CRect(-1, -1, 1, 1);
