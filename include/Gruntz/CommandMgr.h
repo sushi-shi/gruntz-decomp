@@ -35,7 +35,18 @@ public:
         u16 targetYOrUnitIndex,
         u8 pickupType,
         u8 scheduleSlot
-    );
+    ) {
+        AddCommand(
+            isLocalCommand,
+            playerIndex,
+            unitIndex,
+            commandKind,
+            targetXOrPlayerIndex,
+            targetYOrUnitIndex,
+            pickupType,
+            scheduleSlot
+        );
+    }
 
     void EnqueueMulti(
         b32 isLocalCommand,
@@ -46,9 +57,22 @@ public:
         u16 targetXOrPlayerIndex,
         u16 targetYOrUnitIndex,
         u8 scheduleSlot
-    );
+    ) {
+        AddCommand(
+            isLocalCommand,
+            playerIndex,
+            unitCount,
+            unitIndices,
+            commandKind,
+            targetXOrPlayerIndex,
+            targetYOrUnitIndex,
+            scheduleSlot
+        );
+    }
 
     void AddCommand(b32 isLocalCommand, CGruntzCommand* command);
+
+    void AddCommand(b32 isLocalCommand, u8 playerIndex, u16 screenX, u16 screenY, u8 scheduleSlot);
 
     b32 Archive(CArchiver* stream, i32 mode, u32 typeId, long payload);
 
@@ -62,13 +86,39 @@ public:
         u16 screenX,
         u16 screenY,
         u8 scheduleSlot
-    );
+    ) {
+        AddCommand(isLocalCommand, playerIndex, screenX, screenY, scheduleSlot);
+    }
 
     RVA(0x00085bd0, 0x56)
     ~CCommandMgr() {
         Term();
     }
 
+protected:
+    void AddCommand(
+        b32 isLocalCommand,
+        u8 playerIndex,
+        u8 unitIndex,
+        u8 commandKind,
+        u16 targetXOrPlayerIndex,
+        u16 targetYOrUnitIndex,
+        u8 pickupType,
+        u8 scheduleSlot
+    );
+
+    void AddCommand(
+        b32 isLocalCommand,
+        u8 playerIndex,
+        u8 unitCount,
+        u8* unitIndices,
+        u8 commandKind,
+        u16 targetXOrPlayerIndex,
+        u16 targetYOrUnitIndex,
+        u8 scheduleSlot
+    );
+
+public:
     CPtrList m_queuedCommands;
     CPtrList m_pendingLocalCommands;
     CGruntzMgr* m_manager;

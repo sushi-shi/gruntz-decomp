@@ -54,8 +54,12 @@ RVA_DYNINIT(0x000239a0, 0x1f, s_freeList)
 DATA(0x0022b640)
 CPtrList CGruntzMultiCommand::s_freeList(10);
 
+GZ_ENUM_CONST_BEGIN(MultiCommandLimits)
+    MULTI_COMMAND_UNIT_MAX = 16
+GZ_ENUM_CONST_END(MultiCommandLimits)
+
 DATA(0x001e9608)
-const u16 g_unitIndexBitTable[16] = {
+const u16 g_unitIndexBitTable[MULTI_COMMAND_UNIT_MAX] = {
     0x0001,
     0x0002,
     0x0004,
@@ -156,7 +160,7 @@ void CCommandMgr::ClearCommands() {
 }
 
 RVA(0x00023c30, 0x47)
-void CCommandMgr::EnqueueSingle(
+void CCommandMgr::AddCommand(
     b32 isLocalCommand,
     u8 playerIndex,
     u8 unitIndex,
@@ -180,7 +184,7 @@ void CCommandMgr::EnqueueSingle(
 }
 
 RVA(0x00023ca0, 0x47)
-void CCommandMgr::EnqueueMulti(
+void CCommandMgr::AddCommand(
     b32 isLocalCommand,
     u8 playerIndex,
     u8 unitCount,
@@ -220,7 +224,7 @@ void CCommandMgr::AddCommand(b32 isLocalCommand, CGruntzCommand* command) {
 }
 
 RVA(0x00023d90, 0x64)
-void CCommandMgr::EnqueuePlaceGruntAtScreenPoint(
+void CCommandMgr::AddCommand(
     b32 isLocalCommand,
     u8 playerIndex,
     u16 screenX,
@@ -231,7 +235,7 @@ void CCommandMgr::EnqueuePlaceGruntAtScreenPoint(
     CPoint point = level->ViewportToWorld(CPoint(screenX, screenY));
     point.x = (point.x & ~TILE_MASK_PX) + TILE_HALF_PX;
     point.y = (point.y & ~TILE_MASK_PX) + TILE_HALF_PX;
-    EnqueueSingle(
+    AddCommand(
         isLocalCommand,
         playerIndex,
         0,
@@ -296,7 +300,7 @@ b32 CGruntzMultiCommand::Init(
     if (!unitIndices) {
         return false;
     }
-    if (unitCount > 16) {
+    if (unitCount > MULTI_COMMAND_UNIT_MAX) {
         return false;
     }
     if (!CGruntzCommand::Init(
@@ -403,7 +407,7 @@ b32 CGruntzMultiCommand::Process(CPlay* play) {
         return false;
     }
     b32 ok = true;
-    for (i32 i = 0; i < 16; i++) {
+    for (i32 i = 0; i < MULTI_COMMAND_UNIT_MAX; i++) {
         if (g_unitIndexBitTable[i] & m_unitMask) {
             if (!play->ExecuteCommand(
                     m_playerIndex,
@@ -483,7 +487,7 @@ RVA_COMPGEN(0x00024430, 0x7, ??1CGruntzMultiCommand@@UAE@XZ)
 RVA(0x00024450, 0x29)
 void CGruntzSingleCommand::FreeAll() {
     while (s_freeList.GetCount()) {
-        CGruntzCommand* command = static_cast<CGruntzCommand*>(s_freeList.RemoveTail());
+        CGruntzSingleCommand* command = static_cast<CGruntzSingleCommand*>(s_freeList.RemoveTail());
         if (command) {
             delete command;
         }
@@ -493,7 +497,7 @@ void CGruntzSingleCommand::FreeAll() {
 RVA(0x00024490, 0x29)
 void CGruntzMultiCommand::FreeAll() {
     while (s_freeList.GetCount()) {
-        CGruntzCommand* command = static_cast<CGruntzCommand*>(s_freeList.RemoveTail());
+        CGruntzMultiCommand* command = static_cast<CGruntzMultiCommand*>(s_freeList.RemoveTail());
         if (command) {
             delete command;
         }
@@ -633,12 +637,7 @@ b32 CCommandMgr::Archive(CArchiver* stream, i32 mode, u32 typeId, long payload) 
                     static_cast<CGruntzCommand*>(m_queuedCommands.GetNext(pos));
                 i32 type = command->GetType();
                 stream->Write(&type, sizeof(type));
-                if (!command->Archive(
-                        stream,
-                        SERIAL_SAVE,
-                        static_cast<LogicTypeId>(typeId),
-                        payload
-                    )) {
+                if (!command->Archive(stream, SERIAL_SAVE, typeId, payload)) {
                     return false;
                 }
             }
@@ -657,22 +656,12 @@ b32 CCommandMgr::Archive(CArchiver* stream, i32 mode, u32 typeId, long payload) 
                 CGruntzCommand* command;
                 if (type == IDX(COMMAND_RECORD_SINGLE)) {
                     command = CGruntzSingleCommand::GetFreeCommand();
-                    if (!command->Archive(
-                            stream,
-                            SERIAL_LOAD,
-                            static_cast<LogicTypeId>(typeId),
-                            payload
-                        )) {
+                    if (!command->Archive(stream, SERIAL_LOAD, typeId, payload)) {
                         return false;
                     }
                 } else if (type == IDX(COMMAND_RECORD_MULTI)) {
                     command = CGruntzMultiCommand::GetFreeCommand();
-                    if (!command->Archive(
-                            stream,
-                            SERIAL_LOAD,
-                            static_cast<LogicTypeId>(typeId),
-                            payload
-                        )) {
+                    if (!command->Archive(stream, SERIAL_LOAD, typeId, payload)) {
                         return false;
                     }
                 } else {
@@ -691,13 +680,19 @@ b32 CCommandMgr::Save(CArchiver* stream) {
     if (!stream) {
         return false;
     }
-    return g_gameReg->World() != NULL;
+    if (!g_gameReg->World()) {
+        return false;
+    }
+    return true;
 }
 
 RVA(0x00024ac0, 0x20)
 b32 CCommandMgr::Load(CArchiver* stream) {
-    if (stream == NULL) {
+    if (!stream) {
         return false;
     }
-    return g_gameReg->World() != NULL;
+    if (!g_gameReg->World()) {
+        return false;
+    }
+    return true;
 }
