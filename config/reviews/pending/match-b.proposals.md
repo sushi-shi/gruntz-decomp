@@ -18,6 +18,8 @@ alone.
 - `StartToyUseAnimation` (`gruntbehavior`), 98.28 now: 2 to 7, 16, 32, 64, 128 and 256,
   of 0 to 7, 16, 32, 64, 128, 256. It read 100 until the last renames came in front.
   `SetEnter` is exact at 0 and not at 128 and 256, so 2 to 64 suits both.
+- `CPathHazard::Moving` (`hazardlogic`), 99.99 now: 7, 16 and 32, of 0 to 7, 16, 32,
+  64, 128, 256.
 - `UpdateShovelz` (`gruntshovelzstep`), 99.98 now: 3 to 11 and 256, of 0 to 15, 32,
   64, 96, 128, 192, 256, 384.
 
