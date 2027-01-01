@@ -24,6 +24,7 @@ gruntz names-in-front --write --units-from F   # only the rows of the units list
 gruntz names-in-front --write bitarray         # only this unit's row, from every count
 gruntz names-in-front                          # is each row right, and needed? rc 1 if not
 gruntz names-in-front bitarray                 # which counts make each function of the unit exact
+gruntz names-in-front bitarray --counts 24-40  # only these counts, and the score with each
 gruntz names-in-front --state-drops [UNIT...]  # which lost scores a count brings back
 ```
 
@@ -49,6 +50,13 @@ changed.
   source, the headers it reads, its flags and its retail object are the
   same. The table is written when the last unit is done. `-j N` sets how many
   compiles run at a time.
+- **It cleans up.** Each count needs its own copy of the front end and of each
+  precompiled header, 3 GB for all 512. They are deleted when the command ends
+  or is stopped; the ones the table tells stay for the build. The trials are a
+  few kilobytes and stay.
+
+`--counts A,B,C` tries a few chosen counts and 0 instead of all, and prints for
+each function that moves its score with every one of them. `24-40` is a range.
 
 The line of a unit says what the tool cannot do, too:
 

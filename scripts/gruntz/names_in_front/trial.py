@@ -9,6 +9,7 @@ unit's pairing, so trials run side by side and never touch build/objdiff.
 
 from __future__ import annotations
 
+import shutil
 from pathlib import Path
 
 from gruntz import graph
@@ -22,6 +23,19 @@ def scores(unit: str, more: int) -> table.Scores:
     """The unit compiled with `more` names in front: its functions' scores."""
     from gruntz.graph import trial
     return trial.scores(unit, TRIAL / unit / str(more), names_in_front=more)
+
+
+def discard_images(counts: set[int]) -> None:
+    """Delete the copies of the front end and the precompiled headers made for
+    these counts. Those of a count that config/exact/names-in-front.tsv tells
+    stay: the build uses them."""
+    from gruntz import names_in_front
+    from gruntz.graph import pch
+    kept = set(table.names(names_in_front.TABLE).values()) | {0}
+    for more in counts - kept:
+        shutil.rmtree(BUILD / compiler.TOLD / str(more), ignore_errors=True)
+        for image in (REPO / pch.DIR).glob(f"*.{more}.pch"):
+            image.unlink(missing_ok=True)
 
 
 def told_cplusplus(source: str | Path) -> bool:

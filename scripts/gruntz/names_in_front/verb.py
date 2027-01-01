@@ -30,11 +30,14 @@ def _trial(task: tuple[str, int]) -> table.Scores:
 class Search:
     """The trials of units, kept in build/told/trial/<unit>.json as they are
     made: a search that is stopped goes on from what it has, as long as the
-    unit's source, headers, flags and retail object are the same."""
+    unit's source, headers, flags and retail object are the same. The images
+    of the front end and of the precompiled headers that it made for its counts
+    are deleted when it ends: there can be 512 of each, 3 GB together."""
 
     def __init__(self, jobs: int):
         self.jobs = jobs
         self.pool: ProcessPoolExecutor | None = None
+        self.counts: set[int] = set()
 
     def __enter__(self) -> "Search":
         return self
@@ -42,6 +45,8 @@ class Search:
     def __exit__(self, *_exc) -> None:
         if self.pool is not None:
             self.pool.shutdown(cancel_futures=True)
+        from gruntz.names_in_front import trial
+        trial.discard_images(self.counts)
 
     def tried(self, unit: str, counts: list[int]) -> table.Found:
         """The unit's scores with each of the counts."""
@@ -49,6 +54,7 @@ class Search:
         key = trial.key(unit)
         found = trial.saved(unit, key)
         missing = [more for more in counts if more not in found]
+        self.counts.update(missing)
         if missing and self.pool is None:
             self.pool = ProcessPoolExecutor(self.jobs)
         for start in range(0, len(missing), CHUNK):
@@ -106,6 +112,19 @@ def listed(path: str) -> list[str]:
     except OSError as e:
         raise SystemExit(f"{TAG} cannot read the list of units {path}: {e}") from e
     return [word for line in text.splitlines() for word in line.split("#")[0].split()]
+
+
+def chosen(text: str) -> list[int]:
+    """`0,24-40,256` as numbers; ValueError for anything else."""
+    numbers: set[int] = set()
+    for part in text.split(","):
+        first, dash, last = part.strip().partition("-")
+        if not first.isdigit() or (dash and not last.isdigit()):
+            raise ValueError(f"{part.strip()!r} is neither a count nor a range")
+        numbers.update(range(int(first), int(last or first) + 1))
+    if not numbers:
+        raise ValueError(f"{text!r} holds no count")
+    return sorted(numbers)
 
 
 def said(choice: table.Choice, still: bool) -> str:
@@ -210,6 +229,27 @@ def show(given: list[str], jobs: int) -> int:
     return 0
 
 
+def show_counts(given: list[str], counts: list[int], jobs: int) -> int:
+    """Per function: its score with each of the chosen counts, 0 beside them."""
+    counts = sorted({0, *counts})
+    with Search(jobs) as search:
+        for unit in asked_units(given):
+            found = search.tried(unit, counts)
+            rows = {name: [found[more].get(name, -1.0) for more in counts]
+                    for name in sorted(found[0])}
+            moved = {name: scores for name, scores in rows.items()
+                     if max(scores) - min(scores) > table.EPS}
+            print(f"{unit}: told {names_in_front.told(unit)} now; with each count "
+                  + ", ".join(f"{more}: {len(table.exact(found[more]))} exact" for more in counts))
+            if not moved:
+                print("    no function changes between these counts")
+                continue
+            print("    " + " ".join(f"{more:>7}" for more in counts) + "  function")
+            for name, scores in sorted(moved.items(), key=lambda item: (min(item[1]), item[0])):
+                print("    " + " ".join(f"{score:7.2f}" for score in scores) + f"  {name}")
+    return 0
+
+
 #: The lists round a score to four places.
 ROUNDED = 0.00006
 
@@ -295,6 +335,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--state-drops", action="store_true",
                         help=f"which functions of {' and '.join(DROPS)} a count brings back to "
                              "their lost score (of the named units, or of all); writes nothing")
+    parser.add_argument("--counts", metavar="A,B,C",
+                        help="with units: try only these counts (and 0), `24-40` is a range; "
+                             "prints each moving function's score with every one")
     parser.add_argument("-j", "--jobs", type=int, default=JOBS, help=f"compiles at a time (default {JOBS})")
     args = parser.parse_args(sys.argv[1:] if argv is None else argv)
     if args.jobs < 1:
@@ -303,7 +346,17 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--state-drops writes nothing; it does not go with --write")
     if args.units_from and not args.write:
         parser.error("--units-from goes with --write")
+    counts = None
+    if args.counts is not None:
+        if not args.unit or args.write or args.state_drops:
+            parser.error("--counts goes with units, and with neither --write nor --state-drops")
+        try:
+            counts = chosen(args.counts)
+        except ValueError as e:
+            parser.error(f"--counts: {e}")
     try:
+        if counts is not None:
+            return show_counts(args.unit, counts, args.jobs)
         if args.write:
             return write(args.unit, args.units_from, args.jobs)
         if args.state_drops:

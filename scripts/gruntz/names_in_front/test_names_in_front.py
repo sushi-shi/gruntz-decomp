@@ -204,6 +204,35 @@ class Searching(unittest.TestCase):
             self.assertIsNone(choice.names)
             self.assertEqual(len(trial.saved("u", "k")), len(table.SCREEN))
 
+    def test_the_images_of_a_search_go_with_it(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            made = [root / "build/told/3/c1xx.dll", root / "build/told/7/c1xx.dll",
+                    root / "build/pch/game.cpp.3.pch", root / "build/pch/game.cpp.7.pch",
+                    root / "build/pch/game.cpp.pch", root / "build/told/9/c1xx.dll",
+                    root / "build/told/trial/u.json"]
+            for path in made:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b"image")
+            told = root / "names-in-front.tsv"
+            table.write(told, [{"unit": "u", "names": "7", "fits": "7", "turns": "f"}])
+            with mock.patch.object(trial, "REPO", root), \
+                    mock.patch.object(trial, "BUILD", root / "build"), \
+                    mock.patch.object(trial, "TRIAL", root / "build/told/trial"), \
+                    mock.patch.object(trial, "key", lambda unit: "k"), \
+                    mock.patch.object(names_in_front, "TABLE", told):
+                with verb.Search(4) as search:
+                    search.pool = self.Pool()
+                    search.tried("v", [0, 3, 7])
+            self.assertEqual([path.exists() for path in made],
+                             [False, True, False, True, True, True, True])
+
+    def test_chosen_counts(self):
+        self.assertEqual(verb.chosen("5, 0,24-26"), [0, 5, 24, 25, 26])
+        for bad in ("", "a", "3-", "-3"):
+            with self.assertRaises(ValueError):
+                verb.chosen(bad)
+
     def test_units_from_a_file(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "units.txt"
