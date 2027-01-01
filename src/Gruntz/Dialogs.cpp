@@ -41,10 +41,19 @@ b32 g_battlezResetOptions;
 
 static LRESULT CALLBACK BattlezMapComboEditProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
-RVA(0x00014b10, 0x5)
-void CBattlezDlg::OnPaint() {
-    Default();
+inline CWnd* CBattlezDlg::GetMapEdit() {
+    return GetDlgItem(IDX(IDC_MAPLIST))->GetWindow(GW_CHILD);
 }
+
+inline void CBattlezDlg::UpdateOkButton() {
+    if (GetType(1) || GetType(2) || GetType(3)) {
+        GetDlgItem(IDOK)->EnableWindow(true);
+    } else {
+        GetDlgItem(IDOK)->EnableWindow(false);
+    }
+}
+
+RVA_COMPGEN(0x00014b10, 0x5, ?OnPaint@CWnd@@IAEXXZ)
 
 RVA(0x00014b30, 0x64)
 CBattlezDlg::CBattlezDlg(CGruntzMgr* gameManager, CWnd* pParent) : CDialog(IDD, pParent) {
@@ -63,7 +72,7 @@ RVA_COMPGEN(0x00014c90, 0x47, ??1CBattlezDlg@@UAE@XZ)
 RVA(0x00014d00, 0xa68)
 void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
     CRegMgr* reg = g_gameReg->m_settings;
-    char text[0x100];
+    char text[256];
     i32 i;
 
     if (!pDX->m_bSaveAndValidate) {
@@ -79,7 +88,7 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
             g_gameReg->GetPlayer(i).m_color = g_lastColours[i];
         }
 
-        CEdit* mapEdit = static_cast<CEdit*>(GetDlgItem(IDX(IDC_MAPLIST))->GetWindow(GW_CHILD));
+        CEdit* mapEdit = static_cast<CEdit*>(GetMapEdit());
         if (mapEdit == NULL) {
             return;
         }
@@ -186,7 +195,7 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
         for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
             CComboBox* typeControl = GetTypeComboBox(i);
             CEdit* nameControl = GetNameEditCtrl(i);
-            CWnd* colorControl = GetPlayerColorControl(i);
+            CButton* colorControl = GetColourButton(i);
             CComboBox* maxGruntzControl = GetMaxGruntzComboBox(i);
             nameControl->EnableWindow(true);
             nameControl->SetReadOnly(false);
@@ -203,11 +212,7 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
                 }
             }
         }
-        if (GetType(1) || GetType(2) || GetType(3)) {
-            GetDlgItem(IDOK)->EnableWindow(true);
-        } else {
-            GetDlgItem(IDOK)->EnableWindow(false);
-        }
+        UpdateOkButton();
 
         CustomMapSelection customMap =
             static_cast<CustomMapSelection>(reg->Get("CustomMap", IDX(CUSTOM_MAP_UNINITIALIZED)));
@@ -216,11 +221,11 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
             reg->Get("LastMap", text, size, "");
             m_usesCustomMap = IDX(customMap);
             if (customMap != CUSTOM_MAP_STANDARD) {
-                char path[0x100];
+                char path[256];
                 sprintf(path, "custom\\%s", text);
                 FILE* file = fopen(path, "rb");
                 if (file != NULL) {
-                    CWnd* edit = GetDlgItem(IDX(IDC_MAPLIST))->GetWindow(GW_CHILD);
+                    CWnd* edit = GetMapEdit();
                     if (edit == NULL) {
                         return;
                     }
@@ -228,14 +233,14 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
                     fclose(file);
                 }
             } else {
-                CWnd* edit = GetDlgItem(IDX(IDC_MAPLIST))->GetWindow(GW_CHILD);
+                CWnd* edit = GetMapEdit();
                 if (edit == NULL) {
                     return;
                 }
                 edit->SetWindowTextA(text);
             }
         } else {
-            CWnd* edit = GetDlgItem(IDX(IDC_MAPLIST))->GetWindow(GW_CHILD);
+            CWnd* edit = GetMapEdit();
             CString trainingWorld;
             if (trainingWorld.LoadString(IDS_TRAINING_WORLD_NAME)) {
                 edit->SetWindowTextA(trainingWorld);
@@ -251,14 +256,14 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
                     SetType(i, IDX(MULTI_PLAYER_COMPUTER_EASY));
                     GetNameEditCtrl(i)->EnableWindow(true);
                     GetTypeComboBox(i)->EnableWindow(true);
-                    GetPlayerColorControl(i)->EnableWindow(true);
+                    GetColourButton(i)->EnableWindow(true);
                     GetMaxGruntzComboBox(i)->EnableWindow(true);
                 }
             }
             m_usesCustomMap = false;
         }
     } else {
-        CWnd* mapEdit = GetDlgItem(IDX(IDC_MAPLIST))->GetWindow(GW_CHILD);
+        CWnd* mapEdit = GetMapEdit();
         if (mapEdit == NULL) {
             return;
         }
@@ -304,7 +309,7 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
         }
         NetLobby::g_curDlg = NULL;
     }
-    PaintPlayerColorControls();
+    UpdateButtonColours();
 }
 
 RVA(0x00015a10, 0x70)
@@ -408,20 +413,20 @@ CComboBox* CBattlezDlg::GetMaxGruntzComboBox(i32 slot) {
 }
 
 RVA(0x00015c40, 0x60)
-CWnd* CBattlezDlg::GetPlayerColorControl(i32 slot) {
-    CWnd* result = NULL;
+CButton* CBattlezDlg::GetColourButton(i32 slot) {
+    CButton* result = NULL;
     switch (static_cast<PlayerSlot>(slot)) {
         case PLAYER_SLOT_0:
-            result = GetDlgItem(CTRL_PLAYER_COLOR0);
+            result = static_cast<CButton*>(GetDlgItem(CTRL_PLAYER_COLOR0));
             break;
         case PLAYER_SLOT_1:
-            result = GetDlgItem(CTRL_PLAYER_COLOR1);
+            result = static_cast<CButton*>(GetDlgItem(CTRL_PLAYER_COLOR1));
             break;
         case PLAYER_SLOT_2:
-            result = GetDlgItem(CTRL_PLAYER_COLOR2);
+            result = static_cast<CButton*>(GetDlgItem(CTRL_PLAYER_COLOR2));
             break;
         case PLAYER_SLOT_3:
-            result = GetDlgItem(CTRL_PLAYER_COLOR3);
+            result = static_cast<CButton*>(GetDlgItem(CTRL_PLAYER_COLOR3));
             break;
     }
     return result;
@@ -461,51 +466,35 @@ RVA(0x00015de0, 0x5f)
 void CBattlezDlg::OnSelChangeType1() {
     UpdatePlayerSlotEnabled(0);
     OnPlayerOptionsChanged();
-    if (GetType(1) || GetType(2) || GetType(3)) {
-        GetDlgItem(IDOK)->EnableWindow(true);
-    } else {
-        GetDlgItem(IDOK)->EnableWindow(false);
-    }
+    UpdateOkButton();
 }
 
 RVA(0x00015e60, 0x5f)
 void CBattlezDlg::OnSelChangeType2() {
     UpdatePlayerSlotEnabled(1);
     OnPlayerOptionsChanged();
-    if (GetType(1) || GetType(2) || GetType(3)) {
-        GetDlgItem(IDOK)->EnableWindow(true);
-    } else {
-        GetDlgItem(IDOK)->EnableWindow(false);
-    }
+    UpdateOkButton();
 }
 
 RVA(0x00015ee0, 0x5f)
 void CBattlezDlg::OnSelChangeType3() {
     UpdatePlayerSlotEnabled(2);
     OnPlayerOptionsChanged();
-    if (GetType(1) || GetType(2) || GetType(3)) {
-        GetDlgItem(IDOK)->EnableWindow(true);
-    } else {
-        GetDlgItem(IDOK)->EnableWindow(false);
-    }
+    UpdateOkButton();
 }
 
 RVA(0x00015f60, 0x5f)
 void CBattlezDlg::OnSelChangeType4() {
     UpdatePlayerSlotEnabled(3);
     OnPlayerOptionsChanged();
-    if (GetType(1) || GetType(2) || GetType(3)) {
-        GetDlgItem(IDOK)->EnableWindow(true);
-    } else {
-        GetDlgItem(IDOK)->EnableWindow(false);
-    }
+    UpdateOkButton();
 }
 
 RVA(0x00015fe0, 0xbe)
 void CBattlezDlg::UpdatePlayerSlotEnabled(i32 slot) {
     CComboBox* typeControl = GetTypeComboBox(slot);
     CEdit* nameControl = GetNameEditCtrl(slot);
-    CWnd* colorControl = GetPlayerColorControl(slot);
+    CButton* colorControl = GetColourButton(slot);
     CComboBox* maxGruntzControl = GetMaxGruntzComboBox(slot);
     if (slot == 0) {
         return;
@@ -531,10 +520,10 @@ BOOL CBattlezDlg::OnInitDialog() {
 }
 
 RVA(0x000160f0, 0x245)
-void CBattlezDlg::PaintPlayerColorControls() {
+void CBattlezDlg::UpdateButtonColours() {
     CPaintDC dc(this);
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
-        CWnd* colorControl = GetPlayerColorControl(i);
+        CButton* colorControl = GetColourButton(i);
         if (colorControl == NULL) {
             continue;
         }
@@ -579,7 +568,7 @@ void CBattlezDlg::OnDrawItem(i32 nIDCtl, DRAWITEMSTRUCT* lpdis) {
     b32 shouldDraw = false;
     switch (nIDCtl) {
         case CTRL_PLAYER_COLOR0:
-            if (GetPlayerColorControl(0)->IsWindowEnabled()) {
+            if (GetColourButton(0)->IsWindowEnabled()) {
                 color = TintColorRef(m_gameManager->GetPlayer(0).GetColor());
             } else {
                 color = RGB(200, 200, 200);
@@ -587,7 +576,7 @@ void CBattlezDlg::OnDrawItem(i32 nIDCtl, DRAWITEMSTRUCT* lpdis) {
             shouldDraw = true;
             break;
         case CTRL_PLAYER_COLOR1:
-            if (GetPlayerColorControl(1)->IsWindowEnabled()) {
+            if (GetColourButton(1)->IsWindowEnabled()) {
                 color = TintColorRef(m_gameManager->GetPlayer(1).GetColor());
             } else {
                 color = RGB(200, 200, 200);
@@ -595,7 +584,7 @@ void CBattlezDlg::OnDrawItem(i32 nIDCtl, DRAWITEMSTRUCT* lpdis) {
             shouldDraw = true;
             break;
         case CTRL_PLAYER_COLOR2:
-            if (GetPlayerColorControl(2)->IsWindowEnabled()) {
+            if (GetColourButton(2)->IsWindowEnabled()) {
                 color = TintColorRef(m_gameManager->GetPlayer(2).GetColor());
             } else {
                 color = RGB(200, 200, 200);
@@ -603,7 +592,7 @@ void CBattlezDlg::OnDrawItem(i32 nIDCtl, DRAWITEMSTRUCT* lpdis) {
             shouldDraw = true;
             break;
         case CTRL_PLAYER_COLOR3:
-            if (GetPlayerColorControl(3)->IsWindowEnabled()) {
+            if (GetColourButton(3)->IsWindowEnabled()) {
                 color = TintColorRef(m_gameManager->GetPlayer(3).GetColor());
             } else {
                 color = RGB(200, 200, 200);
@@ -672,7 +661,7 @@ void CBattlezDlg::OnLoadCustom() {
     if (dlg.DoModal() == IDOK) {
         if (!dlg.m_customName.IsEmpty()) {
             dlg.m_customName.MakeLower();
-            CWnd* mapEdit = GetDlgItem(IDX(IDC_MAPLIST))->GetWindow(GW_CHILD);
+            CWnd* mapEdit = GetMapEdit();
             if (mapEdit == NULL) {
                 return;
             }
@@ -697,7 +686,7 @@ void CBattlezDlg::OnSelchangeMaplist() {
     CString worldName;
     mapCombo->GetLBText(selection, worldName);
     if (!worldName.IsEmpty()) {
-        CWnd* mapEdit = GetDlgItem(IDX(IDC_MAPLIST))->GetWindow(GW_CHILD);
+        CWnd* mapEdit = GetMapEdit();
         if (mapEdit != NULL) {
             mapEdit->SetWindowTextA(worldName);
             m_usesCustomMap = false;
@@ -737,24 +726,20 @@ void CBattlezDlg::HandleNameKillfocus(i32 slot) {
 RVA(0x000173e0, 0x1)
 void CBattlezDlg::OnPlayerOptionsChanged() {}
 
-// @identity-TODO BattlezNoOp: no caller or operand proves the name or a receiver.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00017400, 0x1)
-void BattlezNoOp() {}
+void CBattlezDlg::UpdateGameSettings() {}
 
-// @identity-TODO BattlezNoOpArg: `ret 4` proves one callee-popped dword, not the
-// name or a receiver.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00017420, 0x3)
-void __stdcall BattlezNoOpArg(i32) {}
+void CBattlezDlg::UpdatePlayers(b32 force) {}
 
-// @identity-TODO UnusedMsgHandler: no caller proves the name or the receiver.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00017440, 0x3)
-i32 CBattlezDlg::UnusedMsgHandler() {
+i32 CBattlezDlg::GetLocalSlot() {
     return 0;
 }
 
@@ -790,7 +775,7 @@ void CBattlezDlg::OnChangeName4() {
 }
 
 RVA(0x00017540, 0x3)
-void CBattlezDlg::HandleNameChange(i32) {}
+void CBattlezDlg::HandleNameChange(i32 slot) {}
 
 RVA(0x00017560, 0x28)
 void CBattlezDlg::OnSelchangeMaxgruntz1() {

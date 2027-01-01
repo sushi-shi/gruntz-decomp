@@ -12,6 +12,7 @@ constants	call:c:@F@CreateFontA:argument:8	keep	no escapement, no italic, underl
 constants	call:c:@F@GetDlgItem:argument:2	enum:ConfigAudioDlgId	done: every id has its enumerator
 constants	call:c:@F@IsDlgButtonChecked:argument:2	enum:ConfigAudioDlgId	done here as in CheckDlgButton
 constants	call:c:@F@LoadVideoResolutionConfig#*$@S@HWND__#I#$@E@Resolution#:argument:2	enum:ConfigAudioDlgId	done: IDC_RESOLUTION
+constants	call:c:@S@CBattlezDlg@F@GetMaxGruntzComboBox#I#:argument:1	keep	the player slot
 constants	call:c:@S@CCheatMgr@F@AddCheat#*1C#I#I#:argument:3	enum:CheatEntryFlags	done: CHEAT_ENTRY_NON_CHEAT, CHEAT_ENTRY_NO_FLAGS; the 0 in ChatBoxOwner.cpp: proposal
 constants	call:c:@S@CDC@F@LineTo#I#I#:argument:2/via:+[1]	keep	the height of the message font
 constants	call:c:@S@CString@F@GetBufferSetLength#I#:argument:1/via:-[1]	arithmetic	drops the last character
@@ -123,6 +124,7 @@ constants	value:c:CheatMgr.cpp@S@CCheatMgr@F@Empty#@pos/via:CXX_STATIC_CAST_EXPR
 constants	value:c:CheatMgr.cpp@S@CCheatMgr@F@LoadCheatConfig#@expMonth	keep	0: the code has no date
 constants	value:c:CheatMgr.cpp@S@CCheatMgr@F@LoadCheatConfig#@expYear	keep	0: the code has no date
 constants	value:c:CheatMgr.cpp@S@CCheatMgr@F@LoadCheatConfig#@value	enum:GruntzCommandId	done: CHEAT_KEVIN_LAMBERT_ALT
+constants	value:c:Dialogs.cpp@S@CBattlezDlg@F@PaintPlayerColorControls#@shade/via:%[1]	keep	a random grey
 constants	value:c:FontConfig.cpp@S@CChatMgr@F@DrawCenteredText#*1$@S@CString#*$@S@HDC__#*$@S@tagRECT#I#I#I#I#I#I#I#@centerOffsetX/via:/[1]	arithmetic	centers the text
 constants	value:c:FontConfig.cpp@S@CChatMgr@F@DrawCenteredText#*1$@S@CString#*$@S@HDC__#*$@S@tagRECT#I#I#I#I#I#I#I#@centerOffsetY/via:/[1]	arithmetic	centers the text
 constants	value:c:FontConfig.cpp@S@CChatMgr@F@DrawCenteredText#*1$@S@CString#*$@S@HDC__#*$@S@tagRECT#I#I#I#I#I#I#I#@useMessageFont	keep	done: b32, tested with !
@@ -156,6 +158,7 @@ constants	value:c:VideoConfig.cpp@F@ReadMenuOptionsDialog#*$@S@HWND__#@resIndex	
 constants	value:c:VideoConfig.cpp@F@ReadMenuOptionsDialog#*$@S@HWND__#@sv	enum:ConfigAudioDlgId	done: the value was the control id in the initializer
 constants	value:c:VideoConfig.cpp@F@ScrollDialog#*$@S@HWND__#S0_#I#I#@pos/via:+=	named	done: s_scrollPage
 constants	value:c:VideoConfig.cpp@F@ScrollDialog#*$@S@HWND__#S0_#I#I#@pos/via:-=	named	done: s_scrollPage
+globals	0x001e88b8	ok	CBattlezDlg::_messageEntries: MFC BEGIN_MESSAGE_MAP class static; one definition, address order and link agree
 globals	0x0020c7a8	ok	only FontConfig.cpp uses it, so the header extern is gone; one definition in address order
 globals	0x0020c838	not-a-global	done: nineteen arrays were the string literals RegisterCheats passes, in front of the literals of LoadCheatConfig and in the order cl gives them; objdiff could not read their ??_C@ names until the comparison copies spelled them in UTF-8
 globals	0x0020c84c	not-a-global	done: nineteen arrays were the string literals RegisterCheats passes, in front of the literals of LoadCheatConfig and in the order cl gives them; objdiff could not read their ??_C@ names until the comparison copies spelled them in UTF-8
@@ -201,6 +204,12 @@ names	enumerator:AdvancedOptionsDlgId::IDC_DISABLE_MOVIE@AdvancedOptions.cpp	kee
 names	enumerator:AdvancedOptionsDlgId::IDC_DISABLE_MUSIC@AdvancedOptions.cpp	keep	named for the label of the control in Gruntz.rc (CONFIG_ADVANCED); the enum is AdvancedDlgId now
 names	enumerator:AdvancedOptionsDlgId::IDC_DISABLE_SOUND@AdvancedOptions.cpp	keep	named for the label of the control in Gruntz.rc (CONFIG_ADVANCED); the enum is AdvancedDlgId now
 names	enumerator:AdvancedOptionsDlgId::IDC_DISABLE_VIDEO@AdvancedOptions.cpp	keep	named for the label of the control in Gruntz.rc (CONFIG_ADVANCED); the enum is AdvancedDlgId now
+names	enumerator:CBattlezDlg::IDD	keep	MFC's ClassWizard writes this enumerator; the dialogs have numbers in Gruntz.rc
+names	enumerator:CBattlezDlgColors::IDD	keep	MFC's ClassWizard writes this enumerator; the dialogs have numbers in Gruntz.rc
+names	enumerator:CBattlezDlgCustom::IDD	keep	MFC's ClassWizard writes this enumerator; the dialogs have numbers in Gruntz.rc
+names	enumerator:CCheckpointDlg::IDD	keep	MFC's ClassWizard writes this enumerator; the dialogs have numbers in Gruntz.rc
+names	enumerator:CMultiHelpDlg::IDD	keep	MFC's ClassWizard writes this enumerator; the dialogs have numbers in Gruntz.rc
+names	enumerator:CMultiStartDlg::IDD	keep	MFC's ClassWizard writes this enumerator; the dialogs have numbers in Gruntz.rc
 names	enumerator:CTRL_SAVEDLG_SLOT0	rename:IDC_SLOT_NAME0	done: the name field of slot 0; ours with MFC's prefix, Gruntz.rc has numbers only
 names	enumerator:CTRL_SAVEDLG_SLOT1	rename:IDC_SLOT_NAME1	done: the name field of slot 1; ours with MFC's prefix, Gruntz.rc has numbers only
 names	enumerator:CTRL_SAVEDLG_SLOT2	rename:IDC_SLOT_NAME2	done: the name field of slot 2; ours with MFC's prefix, Gruntz.rc has numbers only
@@ -249,6 +258,8 @@ names	enumerator:GAME_TEXT_COLORED	keep	says what the flag does to the message
 names	enumerator:GAME_TEXT_FLAGS_NONE	keep	says what the flag does to the message
 names	enumerator:GAME_TEXT_PREPEND	keep	says what the flag does to the message
 names	enumerator:GAME_TEXT_SHADOW	keep	says what the flag does to the message
+names	enumerator:IDC_CHECKPOINT_DO_NOT_ASK	rename:IDC_AGAIN	cross-file (CheckpointDlg.cpp): ClassWizard names a handler after its control, and the jump table proves OnAgain
+names	enumerator:IDC_CUSTOM_MAP_LIST	keep	ours with MFC's prefix; the name of its handler is not found
 names	enumerator:IDC_CUSTOM_WORLD_AUTHOR	keep	our name for the control of Gruntz.rc; Get Medieval's CUSTOM_WORLD has the same ids, and 1020, 1032 and 1036 serve other dialogs there, so the original names are general ones
 names	enumerator:IDC_CUSTOM_WORLD_BASE_LEVEL	keep	our name for the control of Gruntz.rc; Get Medieval's CUSTOM_WORLD has the same ids, and 1020, 1032 and 1036 serve other dialogs there, so the original names are general ones
 names	enumerator:IDC_CUSTOM_WORLD_CREATION	keep	our name for the control of Gruntz.rc; Get Medieval's CUSTOM_WORLD has the same ids, and 1020, 1032 and 1036 serve other dialogs there, so the original names are general ones
@@ -257,6 +268,7 @@ names	enumerator:IDC_CUSTOM_WORLD_LIST	keep	our name for the control of Gruntz.r
 names	enumerator:IDC_CUSTOM_WORLD_NAME	keep	our name for the control of Gruntz.rc; Get Medieval's CUSTOM_WORLD has the same ids, and 1020, 1032 and 1036 serve other dialogs there, so the original names are general ones
 names	enumerator:IDS_QUICKSAVING_GAME	keep	the message the overlay shows while the game is written
 names	enumerator:IDS_SAVING_GAME	keep	the message the overlay shows while the game is written
+names	enumerator:MULTI_START_UPDATE_TIMER	keep	the timer that polls the session while the dialog is open
 names	enumerator:SAVE_HEADER_CHECKSUM	keep	four words in front of the progress record; the third is the checksum
 names	enumerator:SAVE_HEADER_COUNT	keep	four words in front of the progress record; the third is the checksum
 names	enumerator:TextColorRef::TCLR_BLACK@FontConfig.cpp	todo	delete: done; 15 of the 17 colors had no use, the two others are RGB(0, 0, 0) and RGB(255, 255, 255)
@@ -277,6 +289,7 @@ names	enumerator:TextColorRef::TCLR_TEAL@FontConfig.cpp	todo	delete: done; 15 of
 names	enumerator:TextColorRef::TCLR_WHITE@FontConfig.cpp	todo	delete: done; 15 of the 17 colors had no use, the two others are RGB(0, 0, 0) and RGB(255, 255, 255)
 names	enumerator:TextColorRef::TCLR_YELLOW@FontConfig.cpp	todo	delete: done; 15 of the 17 colors had no use, the two others are RGB(0, 0, 0) and RGB(255, 255, 255)
 names	enumerator:VideoConfigDlgId::IDC_RESCAPTION@VideoConfig.cpp	rename:ConfigAudioDlgId::IDC_RESCAPTION	done: the enum has nine more ids now, each named for its label in Gruntz.rc
+names	field:CBattlezDlg::m_usesCustomMap	keep	the map is a file of the folder Custom
 names	field:CChatMgr::m_arialFont	keep	says what the member holds
 names	field:CChatMgr::m_crowdedMessageHoldMs	keep	says what the member holds
 names	field:CChatMgr::m_inputActive	keep	says what the member holds
@@ -294,6 +307,8 @@ names	field:CCheatMgr::m_entries	keep	says what the member holds
 names	field:CCheatMgr::m_flag	rename:CCheatMgr::m_pendingCode	done: it was the first character of the 256 byte text m_pendingCode, which init, term and an accepted code empty
 names	field:CCheatMgr::m_pendingCode	keep	says what the member holds
 names	field:CCheatMgr::m_pendingCodeLength	keep	says what the member holds
+names	field:CMultiStartDlg::m_latencyList	keep	the connection settings the host chooses from, a CConMgr
+names	field:CMultiStartDlg::m_mapName	keep	the map the host chose
 names	field:CheatEntry::m_commandId	keep	a code's command and its flag; the key NonCheat of the attributes file names the flag
 names	field:CheatEntry::m_nonCheat	rename:CheatEntry::m_flags	done: CheckCode tests its bit 0, CHEAT_ENTRY_NON_CHEAT
 names	field:GameTextMessage::m_colorTint	keep	says what the member holds
@@ -313,6 +328,8 @@ names	file:VideoConfig.cpp	keep	our name; the original file name is not known
 names	file:VideoConfig.h	keep	our name; the file of Config_AudioDlg, whose original file name begins like the others of its band and is not known
 names	file:Wnd.h	todo	delete: done. It declared nothing and had one include
 names	function:ApplyGameOptions	rename:Audio_RestoreSettings	done: proven with the family of Audio_FillDialog; IDCANCEL calls it to put the Org values back
+names	function:BattlezNoOp@Dialogs.cpp	rename:CBattlezDlg::UpdateGameSettings	done: inferred with CMultiStartDlg::EnableChatControls, which stands at the same place: of eight million names twenty fit both slots and this one alone reads like the neighbours UpdatePlayers, UpdateMapControls and SendGameSettings
+names	function:BattlezNoOpArg@Dialogs.cpp	rename:CBattlezDlg::UpdatePlayers	done: proven, CMultiStartDlg has the same member at the same place; void UpdatePlayers(int) fits
 names	function:ConfigureDialogScrollBar	rename:InitScrollBar	done: proven with SetScrollBarPos
 names	function:DialogInit	rename:Display_FillDialog	done: proven, the same verbs as Audio_FillDialog and Audio_ReadDialog fit both slots of VideoOptions.cpp
 names	function:FillCustomLevelList	rename:InitDialog	done: proven with InitDialog of AdvancedOptions.cpp; both it and ReadDialog fit their slots here (0.10% each)
@@ -372,6 +389,9 @@ names	global:g_focusedSlotCommand@SaveGameDialogs.cpp	keep	the save button of th
 names	global:g_infoLevelName@CustomWorldDialog.cpp	keep	the level the info dialog shows; fits the .bss order
 names	global:g_inputCaretOffsetX	keep	says what it holds; the header extern is gone, only this file uses it
 names	global:g_inputTextDrawFormat	keep	says what it holds; the header extern is gone, only this file uses it
+names	global:g_lastColours@Dialogs.cpp	keep	after the registry keys LastColour%d, LastDiff%d and LastMaxGruntz%d
+names	global:g_lastDiffs@Dialogs.cpp	keep	after the registry keys LastColour%d, LastDiff%d and LastMaxGruntz%d
+names	global:g_lastMaxGruntz@Dialogs.cpp	keep	after the registry keys LastColour%d, LastDiff%d and LastMaxGruntz%d
 names	global:g_mapNameBuf@CustomWorldDialog.cpp	keep	the buffer GetMapBaseName cuts the name in
 names	global:g_optHwndEasy@VideoConfig.cpp	rename:g_hwndEasyMode	done: control 1109, Easy Mode
 names	global:g_optHwndMidiVolume@VideoConfig.cpp	rename:g_hwndMusicVolume	done: control 1138
@@ -384,14 +404,21 @@ names	global:g_optHwndVoiceVolume@VideoConfig.cpp	rename:g_hwndVoiceVolume	done:
 names	global:g_previewImage@SaveGameDialogs.cpp	keep	the picture of the info dialog
 names	global:g_previewMgr@SaveGameDialogs.cpp	rename:g_pDibMgr	done: inferred. The .bss order refutes the old name; the CDibMgr pointer's plain name fits (282 in 87 to 385), third name tried
 names	global:g_saveDlgSaveGame@SaveGameDialogs.cpp	keep	the save manager the save dialog works on
+names	global:g_savedBattlezMapEditProc@Dialogs.cpp	keep	the window procedure BattlezMapComboEditProc calls on
 names	global:g_selectedLevelName@CustomWorldDialog.cpp	keep	the level the dialog hands back; fits the .bss order
 names	global:g_slotState	rename:g_dialogSaveSlot	done: the slot the info, delete and overwrite dialogs are about
 names	global:g_unusedMusicEnabledSnapshot	rename:s_nOrgMidiPlaying	done: inferred. The stem Org of its nine neighbours and the .bss order (bucket 0x5d in 0x57 to 0x69); nothing reads it
 names	global:g_videoResolutionMode@VideoConfig.cpp	rename:g_resolution	done: the Resolution the dialog chose; GetResolution and the slider speak of the resolution
 names	global:s_campaignCompleteMagic@SaveMgr.cpp	keep	the value that marks a won campaign
 names	global:s_loadDlgSaveGame@LoadGameMenu.cpp	keep	the save manager the load dialog works on
+names	global:s_noComputerPlayer@Dialogs.cpp	keep	the saved difficulty of a slot without a player
 names	global:s_previewBmpBytes@SaveGameDialogs.cpp	keep	the size of the picture at the end of a save file
 names	global:s_registryHelper@AdvancedOptions.cpp	keep	the settings of the machine, opened for this dialog only; fits the .bss order
+names	method:CBattlezDlg::GetPlayerColorControl	rename:CBattlezDlg::GetColourButton	done: proven, CMultiStartDlg has the same member; CButton* GetColourButton(int) fits both slots
+names	method:CBattlezDlg::OnPaint	todo	delete: done. The dialog declares none; ON_WM_PAINT names MFC's inline CWnd::OnPaint, whose copy this is (?OnPaint@CWnd@@IAEXXZ fits the slot)
+names	method:CBattlezDlg::PaintPlayerColorControls	rename:CBattlezDlg::UpdateButtonColours	done: proven, CMultiStartDlg has the same member; fits both slots, void here
+names	method:CBattlezDlg::UnusedMsgHandler	rename:CBattlezDlg::GetLocalSlot	done: proven, CMultiStartDlg has the same member at the same place, in front of ChangeColor; fits both slots, and the local player is slot 0 here
+names	method:CBattlezDlgCustom::OnDblclkCustomMapList	todo	out of place; the LBN_DBLCLK handler of control 1302, whose name is not found in 700 names of lists
 names	method:CChatMgr::AddMessage	rename:CChatMgr::AddString	cross-file (GruntzMgr.cpp, Multi.cpp, FortressLogic.cpp): inferred. Fits the slot as int AddString(const char*, unsigned long, unsigned int), the flags and the color, beside DrawString and DrawCenteredString of the same class
 names	method:CChatMgr::DrawCenteredText	rename:CChatMgr::DrawCenteredString	done: inferred. Fits the slot with a CString* (one slot, 0.14%), beside DrawString and DrawCursor, which fit as they are; the text is const here because the callers in Tools.cpp hold it const
 names	method:CChatMgr::DrawMessages	keep	ours: says what it does; none of 7,000 names fits with a reason
@@ -407,6 +434,54 @@ names	method:CCheatMgr::FindCheat	keep	ours: an inline, no address in retail
 names	method:CCheatMgr::HasUsedCheats	keep	ours: an inline, no address in retail
 names	method:CCheatMgr::LoadCheatConfig	keep	ours: adds the codes of the attributes file whose date has not passed; 5,000 names do not fit
 names	method:CCheatMgr::RegisterCheats	keep	ours. SetDefaultCheats fits the slot, a lead (one slot)
+names	method:CMultiStartDlg::AddChatMessage	keep	fits the jump table as it stands, like 59 of the class's 62 members
+names	method:CMultiStartDlg::ChangeColor	proven	jump table: the name fits its slot here and in CBattlezDlg
+names	method:CMultiStartDlg::EnableChatControls	rename:CMultiStartDlg::UpdateGameSettings	cross-file (MultiStartDlg.cpp): fits with CBattlezDlg::UpdateGameSettings, the empty member at the same place
+names	method:CMultiStartDlg::GetColourButton	proven	jump table: the name fits its slot here and in CBattlezDlg
+names	method:CMultiStartDlg::GetLocalSlot	proven	jump table: the name fits its slot here and in CBattlezDlg
+names	method:CMultiStartDlg::GetMaxGruntz	proven	jump table: fits with CBattlezDlg's member of the name
+names	method:CMultiStartDlg::GetMaxGruntzComboBox	proven	jump table: the name fits its slot here and in CBattlezDlg
+names	method:CMultiStartDlg::GetNameEditCtrl	proven	jump table: the name fits its slot here and in CBattlezDlg
+names	method:CMultiStartDlg::GetReadyCheck	keep	fits the jump table as it stands, like 59 of the class's 62 members
+names	method:CMultiStartDlg::GetType	proven	jump table: the name fits its slot here and in CBattlezDlg
+names	method:CMultiStartDlg::GetTypeComboBox	proven	jump table: the name fits its slot here and in CBattlezDlg
+names	method:CMultiStartDlg::HandleNameChange	proven	jump table: the name fits its slot here and in CBattlezDlg
+names	method:CMultiStartDlg::HandleTypeSelchange	keep	fits the jump table as it stands, like 59 of the class's 62 members
+names	method:CMultiStartDlg::InitMapControls	keep	fits the jump table as it stands, like 59 of the class's 62 members
+names	method:CMultiStartDlg::InitNetControls	keep	fits the jump table as it stands, like 59 of the class's 62 members
+names	method:CMultiStartDlg::OnChangeName1	proven	jump table: one pattern in all its slots, the ClassWizard handler of its control
+names	method:CMultiStartDlg::OnChangeName2	proven	jump table: one pattern in all its slots, the ClassWizard handler of its control
+names	method:CMultiStartDlg::OnChangeName3	proven	jump table: one pattern in all its slots, the ClassWizard handler of its control
+names	method:CMultiStartDlg::OnChangeName4	proven	jump table: one pattern in all its slots, the ClassWizard handler of its control
+names	method:CMultiStartDlg::OnColor1	proven	jump table: one pattern in all its slots, the ClassWizard handler of its control
+names	method:CMultiStartDlg::OnColor2	proven	jump table: one pattern in all its slots, the ClassWizard handler of its control
+names	method:CMultiStartDlg::OnColor3	proven	jump table: one pattern in all its slots, the ClassWizard handler of its control
+names	method:CMultiStartDlg::OnColor4	proven	jump table: one pattern in all its slots, the ClassWizard handler of its control
+names	method:CMultiStartDlg::OnLoadCustom	proven	jump table: one pattern in all its slots, the ClassWizard handler of its control
+names	method:CMultiStartDlg::OnMultihelp	proven	jump table: the ClassWizard handler of its control
+names	method:CMultiStartDlg::OnReady1	proven	jump table: one pattern in all its slots, the ClassWizard handler of its control
+names	method:CMultiStartDlg::OnReady2	proven	jump table: one pattern in all its slots, the ClassWizard handler of its control
+names	method:CMultiStartDlg::OnReady3	proven	jump table: one pattern in all its slots, the ClassWizard handler of its control
+names	method:CMultiStartDlg::OnReady4	proven	jump table: one pattern in all its slots, the ClassWizard handler of its control
+names	method:CMultiStartDlg::OnSelChangeType1	proven	jump table: one pattern in all its slots, the ClassWizard handler of its control
+names	method:CMultiStartDlg::OnSelChangeType2	proven	jump table: one pattern in all its slots, the ClassWizard handler of its control
+names	method:CMultiStartDlg::OnSelChangeType3	proven	jump table: one pattern in all its slots, the ClassWizard handler of its control
+names	method:CMultiStartDlg::OnSelChangeType4	proven	jump table: one pattern in all its slots, the ClassWizard handler of its control
+names	method:CMultiStartDlg::OnSelchangeMaplist	proven	jump table: one pattern in all its slots, the ClassWizard handler of its control
+names	method:CMultiStartDlg::OnSelchangeMaxgruntz1	proven	jump table: one pattern in all its slots, the ClassWizard handler of its control
+names	method:CMultiStartDlg::OnSelchangeMaxgruntz2	proven	jump table: one pattern in all its slots, the ClassWizard handler of its control
+names	method:CMultiStartDlg::OnSelchangeMaxgruntz3	proven	jump table: one pattern in all its slots, the ClassWizard handler of its control
+names	method:CMultiStartDlg::OnSelchangeMaxgruntz4	proven	jump table: one pattern in all its slots, the ClassWizard handler of its control
+names	method:CMultiStartDlg::OnSelchangeNetlist	proven	jump table: one pattern in all its slots, the ClassWizard handler of its control
+names	method:CMultiStartDlg::OnSend	proven	jump table: the ClassWizard handler of its control
+names	method:CMultiStartDlg::OnUpdate	keep	fits the jump table as it stands, like 59 of the class's 62 members
+names	method:CMultiStartDlg::SetMaxGruntz	proven	jump table: the name fits its slot here and in CBattlezDlg
+names	method:CMultiStartDlg::SetName	proven	jump table: the name fits its slot here and in CBattlezDlg
+names	method:CMultiStartDlg::SetType	proven	jump table: the name fits its slot here and in CBattlezDlg
+names	method:CMultiStartDlg::UpdateButtonColours	proven	jump table: the name fits its slot here and in CBattlezDlg
+names	method:CMultiStartDlg::UpdateMapControls	keep	fits the jump table as it stands, like 59 of the class's 62 members
+names	method:CMultiStartDlg::UpdateNetControls	keep	fits the jump table as it stands, like 59 of the class's 62 members
+names	method:CMultiStartDlg::UpdatePlayers	proven	jump table: the name fits its slot here and in CBattlezDlg
 names	method:CSaveMgr::CheckMagic	rename:CSaveMgr::IsCampaignComplete	done: true once the last campaign level is won; unlocks the final movie
 names	method:CSaveMgr::ComputeLevelChecksum	keep	the checksum of the slot's level; no name fits while SaveSlot's is unknown
 names	method:CSaveMgr::CopySlotAt	keep	CopySlot by index; dead code

@@ -67,6 +67,9 @@ GZ_ENUM_CONST_END(MultiStartTimerId)
 class CConMgr;
 
 class CBattlezDlg : public CDialog {
+    inline CWnd* GetMapEdit();
+    inline void UpdateOkButton();
+
 public:
     enum {
         IDD = 192
@@ -90,7 +93,7 @@ public:
     CComboBox* GetTypeComboBox(i32 slot);
     CEdit* GetNameEditCtrl(i32 slot);
     CComboBox* GetMaxGruntzComboBox(i32 slot);
-    CWnd* GetPlayerColorControl(i32 slot);
+    CButton* GetColourButton(i32 slot);
 
     void SetType(i32 slot, i32 selection);
     i32 GetType(i32 slot);
@@ -110,7 +113,7 @@ public:
 
     void HandleNameKillfocus(i32 slot);
 
-    void PaintPlayerColorControls();
+    void UpdateButtonColours();
 
 protected:
     void OnLoadCustom();
@@ -118,6 +121,9 @@ protected:
 public:
     void UpdatePlayerSlotEnabled(i32 slot);
     void OnPlayerOptionsChanged();
+    void UpdateGameSettings();
+    void UpdatePlayers(b32 force);
+    i32 GetLocalSlot();
 
 protected:
     void OnSelChangeType1();
@@ -132,10 +138,6 @@ protected:
     void OnMeasureItem(i32 nIDCtl, MEASUREITEMSTRUCT* lpmis);
     void OnDrawItem(i32 nIDCtl, DRAWITEMSTRUCT* lpdis);
 
-public:
-    i32 UnusedMsgHandler();
-
-protected:
     void OnChangeName1();
     void OnChangeName2();
     void OnChangeName3();
@@ -149,9 +151,6 @@ protected:
     void OnKillfocusName2();
     void OnKillfocusName3();
     void OnKillfocusName4();
-
-public:
-    void OnPaint();
 
     MFC_MESSAGE_MAP_CLASS(CBattlezDlg)
     DECLARE_MESSAGE_MAP()
