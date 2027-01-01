@@ -196,77 +196,86 @@
 176	aniadvancecursor	0x0015c290	0x0015ccc8	lib	Wwd	14	position
 177	gamelevel	0x0015ccd0	0x0016159b	lib	Gruntz	91	position
 178	levelplane	0x001615a0	0x00163bbd	lib	DDrawMgr	26	position
-179	ddrawsurfacepair	0x00163bc0	0x001660e3	lib	DDrawMgr	48	position
-180	wwdgameobjectrender	0x001660f0	0x00166984	lib	Wwd	15	position
-181	recttileimageset	0x00166990	0x00166d36	lib	Gruntz	9	position
-182	uniformtileimageset	0x00166d40	0x00166d64	lib	Gruntz	1	position
-183	pixeltileimageset	0x00166d70	0x0016712d	lib	Gruntz	9	position
-184	gamelevelmove	0x00167130	0x00168059	lib	Wwd	11	position
-185	wwdspatialmgr	0x00168060	0x00168be5	lib	Wwd	15	position
-186	anirecord	0x00168c60	0x00168ff4	lib	DDrawMgr	9	position
-187	typekeycoll	0x0016cdd0	0x0016d189	lib	Gruntz	2	position,xcu:1486
-188	ptlook	0x0016d190	0x0016d291	lib	ZTools	1	position
-189	zbitsetctdt	0x0016d2a0	0x0016d841	lib	ZTools	5	position
-190	ehhandle	0x0016d850	0x0016d96e	lib	ZTools	1	position
-191	minerr	0x0016d970	0x0016d987	lib	ZTools	1	position
-192	__ip	0x0016d990	0x0016d993	lib	ZTools	1	position
-193	ehling	0x0016d9c0	0x0016da72	lib	ZTools	2	position
-194	zdvecrealloc	0x0016da80	0x0016db8b	lib	ZTools	1	position
-195	ptadd	0x0016db90	0x0016dd96	lib	ZTools	1	position
-196	zdvecctdt	0x0016dda0	0x0016de05	lib	ZTools	1	position
-197	zvecctdt	0x0016de30	0x0016df62	lib	ZTools	2	position
-198	ptrcctdt	0x0016df70	0x0016dfc7	lib	ZTools	2	position
-199	ptctdt	0x0016dff0	0x0016e0eb	lib	ZTools	2	position
-200	__cipp	0x0016e0f0	0x0016e0f4	lib	ZTools	1	position
-201	zbitsetfixup	0x0016e100	0x0016e17f	lib	ZTools	1	position
-202	ehctdt	0x0016e1a0	0x0016e1c3	lib	ZTools	1	position
-203	ehsrch	0x0016e1d0	0x0016e21b	lib	ZTools	1	position
-204	deferr	0x0016e220	0x0016e359	lib	ZTools	1	position
-205	ehset	0x0016e360	0x0016e47a	lib	ZTools	1	position
-206	ptdiff	0x0016e480	0x0016e4be	lib	ZTools	1	position
-207	buteglobals	0x0016e4c0	0x0016ea71	lib	Gruntz	5	position,xcu:1491
-208	movinglogic	0x0016ea90	0x0016f67a	lib	Gruntz	5	position
-209	cryptmgr	0x0016f680	0x0016f7e2	lib	CryptMgr	6	position
-210	blowfish	0x0016f7f0	0x00170204	lib	CryptMgr	3	position
-211	butemgr	0x00170210	0x00174e6c	lib	ButeMgr	51	position
-212	dibmgr	0x00174e90	0x001757bf	lib	DibMgr	17	position
-213	dib	0x001757c0	0x00176deb	lib	DibMgr	25	position
-214	dibpal	0x00176df0	0x00177652	lib	DibMgr	15	position
-215	netmgrerror	0x00177670	0x001780a1	lib	NetMgr	2	position
-216	netmgr	0x001780b0	0x001794aa	lib	NetMgr	43	position
-217	netmgrnodes	0x001794b0	0x001796ff	lib	NetMgr	8	position
-218	font	0x00179700	0x0017b4e6	lib	Font	20	position
-219	feccrypt	0x0017b510	0x0017c03d	lib	Crypto	11	position
-220	ddpagemgr	0x0017c040	0x0017d8a8	lib	DDrawMgr	23	position
-221	fadermgr	0x0017d8f0	0x0017e428	lib	DDrawMgr	9	position
-222	fader	0x0017e450	0x0017e939	lib	DDrawMgr	16	position
-223	fadermesh	0x0017e940	0x0017f126	lib	DDrawMgr	5	position
-224	faderflat	0x0017f530	0x0017f991	lib	DDrawMgr	7	position
-225	faderradial	0x0017f9a0	0x0017fda8	lib	DDrawMgr	6	position
-226	fadersine	0x0017fdb0	0x0018040a	lib	DDrawMgr	5	position
-227	faderlight	0x00180410	0x001816bc	lib	DDrawMgr	7	position
-228	fadershape	0x001816c0	0x00182935	lib	DDrawMgr	7	position
-229	scattersamples	0x00182940	0x00182aae	lib	Gruntz	2	position
-230	menutree	0x00182ab0	0x00183246	lib	Gruntz	28	position
-231	menupage	0x001832d0	0x001848aa	lib	Gruntz	31	position
-232	basehash	0x001848b0	0x00184b5d	lib	Lith	12	position
-233	dprintf	0x00184ba0	0x001851d3	lib	Lith	14	position,xcu:1493
-234	virtlist	0x001851e0	0x00185315	lib	Lith	5	position
-235	uncompr	0x00185320	0x00185320	lib	vendor	1	position	extent-fallback
-236	compress	0x001853b0	0x00185456	lib	vendor	1	position
-237	menuitem	0x00185460	0x00185a0e	lib	Gruntz	20	position
-238	inflate	0x00185a10	0x001860a0	lib	vendor	7	position	extent-fallback
-239	deflate	0x00186180	0x00187170	lib	vendor	17	position	extent-fallback
-240	infblock	0x00187490	0x00188290	lib	vendor	5	position	extent-fallback
-241	adler32	0x001882d0	0x001882d0	lib	vendor	1	position	extent-fallback
-242	zutil	0x00188410	0x00188430	lib	vendor	2	position	extent-fallback
-243	trees	0x00188440	0x0018a290	lib	vendor	21	position	extent-fallback
-244	inftrees	0x0018a330	0x0018aab0	lib	vendor	6	position	extent-fallback
-245	infcodes	0x0018aaf0	0x0018b2e0	lib	vendor	3	position	extent-fallback
-246	infutil	0x0018b300	0x0018b300	lib	vendor	1	position	extent-fallback
-247	inffast	0x0018b440	0x0018b440	lib	vendor	1	position	extent-fallback
-248	wwdgrid	0x001915c0	0x00191d11	lib	Wwd	11	position
-249	bitarraystream	0x00193080	0x0019333a	lib	Utils	2	position
-250	pttrav	0x00193340	0x001933a1	lib	ZTools	1	position
-251	ptins	0x001933b0	0x0019363f	lib	ZTools	1	position
-252	bitarray	0x00193640	0x001937b3	lib	Utils	3	position
+179	transientdrawlist	0x00163bc0	0x00163c8c	lib	Wwd	3	position
+180	virtpage	0x00163c90	0x00164499	lib	Wwd	11	position
+181	ddrawfrontsurface	0x001644a0	0x0016478e	lib	Wwd	4	position
+182	renderstate	0x00164790	0x00164828	lib	Wwd	2	position
+183	logic	0x00164830	0x0016520d	lib	Wwd	5	position
+184	logicmgr	0x00165210	0x00165451	lib	Wwd	3	position
+185	ani	0x00165460	0x00165806	lib	Wwd	6	position
+186	ddrawpaletteregistry	0x00165810	0x00165e2b	lib	Wwd	10	position
+187	filemem	0x00165e30	0x00165f95	lib	Wwd	5	position
+188	transientitems	0x00165fa0	0x001660e3	lib	Wwd	3	position
+189	wwdgameobjectrender	0x001660f0	0x00166984	lib	Wwd	15	position
+190	recttileimageset	0x00166990	0x00166d36	lib	Gruntz	9	position
+191	uniformtileimageset	0x00166d40	0x00166d64	lib	Gruntz	1	position
+192	pixeltileimageset	0x00166d70	0x0016712d	lib	Gruntz	9	position
+193	gamelevelmove	0x00167130	0x00168059	lib	Wwd	11	position
+194	wwdspatialmgr	0x00168060	0x00168be5	lib	Wwd	15	position
+195	anirecord	0x00168c60	0x00168ff4	lib	DDrawMgr	9	position
+196	typekeycoll	0x0016cdd0	0x0016d189	lib	Gruntz	2	position,xcu:1486
+197	ptlook	0x0016d190	0x0016d291	lib	ZTools	1	position
+198	zbitsetctdt	0x0016d2a0	0x0016d841	lib	ZTools	5	position
+199	ehhandle	0x0016d850	0x0016d96e	lib	ZTools	1	position
+200	minerr	0x0016d970	0x0016d987	lib	ZTools	1	position
+201	__ip	0x0016d990	0x0016d993	lib	ZTools	1	position
+202	ehling	0x0016d9c0	0x0016da72	lib	ZTools	2	position
+203	zdvecrealloc	0x0016da80	0x0016db8b	lib	ZTools	1	position
+204	ptadd	0x0016db90	0x0016dd96	lib	ZTools	1	position
+205	zdvecctdt	0x0016dda0	0x0016de05	lib	ZTools	1	position
+206	zvecctdt	0x0016de30	0x0016df62	lib	ZTools	2	position
+207	ptrcctdt	0x0016df70	0x0016dfc7	lib	ZTools	2	position
+208	ptctdt	0x0016dff0	0x0016e0eb	lib	ZTools	2	position
+209	__cipp	0x0016e0f0	0x0016e0f4	lib	ZTools	1	position
+210	zbitsetfixup	0x0016e100	0x0016e17f	lib	ZTools	1	position
+211	ehctdt	0x0016e1a0	0x0016e1c3	lib	ZTools	1	position
+212	ehsrch	0x0016e1d0	0x0016e21b	lib	ZTools	1	position
+213	deferr	0x0016e220	0x0016e359	lib	ZTools	1	position
+214	ehset	0x0016e360	0x0016e47a	lib	ZTools	1	position
+215	ptdiff	0x0016e480	0x0016e4be	lib	ZTools	1	position
+216	buteglobals	0x0016e4c0	0x0016ea71	lib	Gruntz	5	position,xcu:1491
+217	movinglogic	0x0016ea90	0x0016f67a	lib	Gruntz	5	position
+218	cryptmgr	0x0016f680	0x0016f7e2	lib	CryptMgr	6	position
+219	blowfish	0x0016f7f0	0x00170204	lib	CryptMgr	3	position
+220	butemgr	0x00170210	0x00174e6c	lib	ButeMgr	51	position
+221	dibmgr	0x00174e90	0x001757bf	lib	DibMgr	17	position
+222	dib	0x001757c0	0x00176deb	lib	DibMgr	25	position
+223	dibpal	0x00176df0	0x00177652	lib	DibMgr	15	position
+224	netmgrerror	0x00177670	0x001780a1	lib	NetMgr	2	position
+225	netmgr	0x001780b0	0x001794aa	lib	NetMgr	43	position
+226	netmgrnodes	0x001794b0	0x001796ff	lib	NetMgr	8	position
+227	font	0x00179700	0x0017b4e6	lib	Font	20	position
+228	feccrypt	0x0017b510	0x0017c03d	lib	Crypto	11	position
+229	ddpagemgr	0x0017c040	0x0017d8a8	lib	DDrawMgr	23	position
+230	fadermgr	0x0017d8f0	0x0017e428	lib	DDrawMgr	9	position
+231	fader	0x0017e450	0x0017e939	lib	DDrawMgr	16	position
+232	fadermesh	0x0017e940	0x0017f126	lib	DDrawMgr	5	position
+233	faderflat	0x0017f530	0x0017f991	lib	DDrawMgr	7	position
+234	faderradial	0x0017f9a0	0x0017fda8	lib	DDrawMgr	6	position
+235	fadersine	0x0017fdb0	0x0018040a	lib	DDrawMgr	5	position
+236	faderlight	0x00180410	0x001816bc	lib	DDrawMgr	7	position
+237	fadershape	0x001816c0	0x00182935	lib	DDrawMgr	7	position
+238	scattersamples	0x00182940	0x00182aae	lib	Gruntz	2	position
+239	menutree	0x00182ab0	0x00183246	lib	Gruntz	28	position
+240	menupage	0x001832d0	0x001848aa	lib	Gruntz	31	position
+241	basehash	0x001848b0	0x00184b5d	lib	Lith	12	position
+242	dprintf	0x00184ba0	0x001851d3	lib	Lith	14	position,xcu:1493
+243	virtlist	0x001851e0	0x00185315	lib	Lith	5	position
+244	uncompr	0x00185320	0x00185320	lib	vendor	1	position	extent-fallback
+245	compress	0x001853b0	0x00185456	lib	vendor	1	position
+246	menuitem	0x00185460	0x00185a0e	lib	Gruntz	20	position
+247	inflate	0x00185a10	0x001860a0	lib	vendor	7	position	extent-fallback
+248	deflate	0x00186180	0x00187170	lib	vendor	17	position	extent-fallback
+249	infblock	0x00187490	0x00188290	lib	vendor	5	position	extent-fallback
+250	adler32	0x001882d0	0x001882d0	lib	vendor	1	position	extent-fallback
+251	zutil	0x00188410	0x00188430	lib	vendor	2	position	extent-fallback
+252	trees	0x00188440	0x0018a290	lib	vendor	21	position	extent-fallback
+253	inftrees	0x0018a330	0x0018aab0	lib	vendor	6	position	extent-fallback
+254	infcodes	0x0018aaf0	0x0018b2e0	lib	vendor	3	position	extent-fallback
+255	infutil	0x0018b300	0x0018b300	lib	vendor	1	position	extent-fallback
+256	inffast	0x0018b440	0x0018b440	lib	vendor	1	position	extent-fallback
+257	wwdgrid	0x001915c0	0x00191d11	lib	Wwd	11	position
+258	bitarraystream	0x00193080	0x0019333a	lib	Utils	2	position
+259	pttrav	0x00193340	0x001933a1	lib	ZTools	1	position
+260	ptins	0x001933b0	0x0019363f	lib	ZTools	1	position
+261	bitarray	0x00193640	0x001937b3	lib	Utils	3	position

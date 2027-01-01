@@ -22,7 +22,7 @@ virtual i32 Read(void* buf, i32 n) = 0;
 virtual i32 Write(const void* buf, i32 n) = 0;
 ```
 
-`Read` needs writable output storage; `Write` consumes input and accepts const storage. The save call therefore needs no cast. [CFileMem::Read](../../../src/DDrawMgr/DDrawSurfacePair.cpp) forwards the destination to `m_file.Read`, compares the byte count, and returns a success flag. It does not copy into a temporary buffer or make the destination writable.
+`Read` needs writable output storage; `Write` consumes input and accepts const storage. The save call therefore needs no cast. [CFileMem::Read](../../../src/Wwd/FileMem.cpp) forwards the destination to `m_file.Read`, compares the byte count, and returns a success flag. It does not copy into a temporary buffer or make the destination writable.
 
 The shipped VC5 SDK's `msvc/include/AFX.H:1232` declares `CFile::Read` as `virtual UINT Read(void* lpBuf, UINT nCount)`. `WINDEF.H:141` defines `UINT` as `unsigned int`. The four-byte count is representable in both the project's signed count and the SDK's unsigned count; no count conversion explains away the destination conflict. `CArchiver` is the project's virtual interface, not an alias for MFC `CArchive`. A concrete `CFileMem` backend reaches MFC `CFile`; the dynamic backend at every possible sparkle load has not been established.
 

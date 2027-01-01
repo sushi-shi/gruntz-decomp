@@ -93,6 +93,14 @@ public:
     }
 
     void* Lock(RECT* rect);
+
+    b32 IsLost() {
+        return m_ddSurface == NULL || m_ddSurface->IsLost() != DD_OK;
+    }
+    HRESULT Restore() {
+        return m_ddSurface->Restore();
+    }
+
     i32 PixelOffset(i32 x, i32 y) const {
         return y * m_apiDesc.lPitch + x * m_bytesPerPixel;
     }

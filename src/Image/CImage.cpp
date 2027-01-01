@@ -37,10 +37,6 @@ static inline i32 SurfaceColorKey(b32 keyed) {
     return keyed ? g_surfaceColorKey : -1;
 }
 
-static inline HRESULT RestoreSurface(CDDSurface* surface) {
-    return surface->GetDirectDrawSurface()->Restore();
-}
-
 inline void CImage::SetBltFastFlags(CDDSurface* surface) {
     if (surface->m_hasColorKey) {
         m_bltFastFlags = DDBLTFAST_WAIT | DDBLTFAST_SRCCOLORKEY;
@@ -257,7 +253,7 @@ b32 CImage::Reload(CRezItm* src, b32 keyed) {
         && m_surface->GetDirectDrawSurface()->IsLost() == DD_OK) {
         return true;
     }
-    if (RestoreSurface(m_surface) != DD_OK) {
+    if (m_surface->Restore() != DD_OK) {
         Unload();
         return Resolve(src, keyed);
     }

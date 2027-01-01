@@ -965,8 +965,62 @@ flags = "cpp"
 pch = "auto"
 
 [[unit]]
-unit = "ddrawsurfacepair"
-source = "src/DDrawMgr/DDrawSurfacePair.cpp"
+unit = "transientdrawlist"
+source = "src/Wwd/TransientDrawList.cpp"
+flags = "cpp-ob2"
+pch = "auto"
+
+[[unit]]
+unit = "virtpage"
+source = "src/Wwd/VirtPage.cpp"
+flags = "cpp-ob2"
+pch = "auto"
+
+[[unit]]
+unit = "ddrawfrontsurface"
+source = "src/Wwd/DDrawFrontSurface.cpp"
+flags = "cpp-ob2"
+pch = "auto"
+
+[[unit]]
+unit = "renderstate"
+source = "src/Wwd/RenderState.cpp"
+flags = "cpp-ob2"
+pch = "auto"
+
+[[unit]]
+unit = "logic"
+source = "src/Wwd/Logic.cpp"
+flags = "cpp-ob2"
+pch = "auto"
+
+[[unit]]
+unit = "logicmgr"
+source = "src/Wwd/LogicMgr.cpp"
+flags = "cpp-ob2"
+pch = "auto"
+
+[[unit]]
+unit = "ani"
+source = "src/Wwd/Ani.cpp"
+flags = "cpp-ob2"
+pch = "auto"
+
+[[unit]]
+unit = "ddrawpaletteregistry"
+source = "src/Wwd/DDrawPaletteRegistry.cpp"
+flags = "cpp-ob2"
+pch = "auto"
+
+[[unit]]
+unit = "filemem"
+source = "src/Wwd/FileMem.cpp"
+flags = "cpp-ob2"
+pch = "auto"
+
+[[unit]]
+unit = "transientitems"
+source = "src/Wwd/TransientItems.cpp"
 flags = "cpp-ob2"
 pch = "auto"
 

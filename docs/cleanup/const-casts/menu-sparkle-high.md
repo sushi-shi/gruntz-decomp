@@ -22,7 +22,7 @@ virtual i32 Read(void* buf, i32 n) = 0;
 virtual i32 Write(const void* buf, i32 n) = 0;
 ```
 
-Removing constness permits the pointer conversion needed by the writable `Read` interface, but does not make the object writable. Saving through `Write` is compatible with the object's type and requires no cast. [CFileMem::Read](../../../src/DDrawMgr/DDrawSurfacePair.cpp) passes its buffer onward to MFC `CFile::Read` and checks the number of bytes read. Its own result is a success flag. The sparkle caller ignores that flag for both bounds and returns success after the calls; the second call is attempted even if the first returns failure normally.
+Removing constness permits the pointer conversion needed by the writable `Read` interface, but does not make the object writable. Saving through `Write` is compatible with the object's type and requires no cast. [CFileMem::Read](../../../src/Wwd/FileMem.cpp) passes its buffer onward to MFC `CFile::Read` and checks the number of bytes read. Its own result is a success flag. The sparkle caller ignores that flag for both bounds and returns success after the calls; the second call is attempted even if the first returns failure normally.
 
 The actual VC5 SDK contract is `virtual UINT Read(void* lpBuf, UINT nCount)` in `msvc/include/AFX.H:1232`. `UINT` is `unsigned int` in `WINDEF.H:141`. The count here is four, so signed-to-unsigned conversion is not the problem. MFC `CArchive::Read` separately has a writable `void*` parameter (`AFX.H:1727`), but our `CArchiver` is not MFC `CArchive`. The documented `CFileMem` backend reaches `CFile`; this audit does not establish which dynamic backend every runtime sparkle load uses.
 
