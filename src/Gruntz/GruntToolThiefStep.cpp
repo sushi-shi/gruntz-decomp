@@ -52,8 +52,8 @@ b32 CGrunt::UpdateToolThief() {
         && m_arrivalCell.m_x < TM_UNITS_PER_PLAYER) {
         CGrunt* target = g_gameReg->GetGruntMgr()->UnitAt(0, m_arrivalCell.m_x);
         if (target != NULL && target->IsEntranceCommitted() != false) {
-            i32 dx = abs(target->GetScreenTile().m_x - GetScreenTile().m_x);
-            i32 dy = abs(target->GetScreenTile().m_y - GetScreenTile().m_y);
+            i32 dx = abs(target->GetCurLocation().m_x - GetCurLocation().m_x);
+            i32 dy = abs(target->GetCurLocation().m_y - GetCurLocation().m_y);
             if (dx <= 1 && dy <= 1) {
                 PickupType tool = target->GetEquippedToolType();
                 if (tool != PICKUP_WARPSTONE && tool != PICKUP_BOMB) {
@@ -141,7 +141,7 @@ b32 CGrunt::UpdateToolThief() {
                             seekable = false;
                         }
                         if (seekable) {
-                            Coord tile = candidate->GetScreenTile();
+                            Coord tile = candidate->GetCurLocation();
                             tile.m_x -= GetTileX();
                             tile.m_y -= GetTileY();
                             i32 distance = abs(SQR(tile.m_x)) + abs(SQR(tile.m_y));
@@ -163,7 +163,7 @@ b32 CGrunt::UpdateToolThief() {
             ResetDwell();
         }
     } else if (m_aiState == AISTATE_SEEK && static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS) {
-        Coord targetTile = g_gameReg->GetGruntMgr()->UnitAt(0, m_arrivalCell.m_x)->GetScreenTile();
+        Coord targetTile = g_gameReg->GetGruntMgr()->UnitAt(0, m_arrivalCell.m_x)->GetCurLocation();
         MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetBlockedMask(), 1, 0);
         ResetDwell();
     }

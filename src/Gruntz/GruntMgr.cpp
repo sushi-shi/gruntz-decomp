@@ -736,7 +736,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                 return true;
             }
             g->SetBusy(true);
-            g->MoveTo(Coord(px.m_x, px.m_y - TILE_SIZE_PX), ARRIVAL_ACTION_NONE, -1, 1, 0);
+            g->SetFinalDestination(Coord(px.m_x, px.m_y - TILE_SIZE_PX), ARRIVAL_ACTION_NONE, -1, 1, 0);
             return true;
 
         case TILEKIND_ARROW_RIGHT_A:
@@ -745,7 +745,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                 return true;
             }
             g->SetBusy(true);
-            g->MoveTo(Coord(px.m_x + TILE_SIZE_PX, px.m_y), ARRIVAL_ACTION_NONE, -1, 1, 0);
+            g->SetFinalDestination(Coord(px.m_x + TILE_SIZE_PX, px.m_y), ARRIVAL_ACTION_NONE, -1, 1, 0);
             return true;
 
         case TILEKIND_ARROW_DOWN_A:
@@ -754,7 +754,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                 return true;
             }
             g->SetBusy(true);
-            g->MoveTo(Coord(px.m_x, px.m_y + TILE_SIZE_PX), ARRIVAL_ACTION_NONE, -1, 1, 0);
+            g->SetFinalDestination(Coord(px.m_x, px.m_y + TILE_SIZE_PX), ARRIVAL_ACTION_NONE, -1, 1, 0);
             return true;
 
         case TILEKIND_ARROW_LEFT_A:
@@ -763,7 +763,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                 return true;
             }
             g->SetBusy(true);
-            g->MoveTo(Coord(px.m_x - TILE_SIZE_PX, px.m_y), ARRIVAL_ACTION_NONE, -1, 1, 0);
+            g->SetFinalDestination(Coord(px.m_x - TILE_SIZE_PX, px.m_y), ARRIVAL_ACTION_NONE, -1, 1, 0);
             return true;
 
         case TILEKIND_ARROW_CURRENT:
@@ -771,7 +771,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                 g->SetBusy(true);
                 switch (g->m_facing.m_direction) {
                     case DIR_NORTH:
-                        g->MoveTo(
+                        g->SetFinalDestination(
                             Coord(px.m_x, px.m_y - TILE_SIZE_PX),
                             ARRIVAL_ACTION_NONE,
                             -1,
@@ -780,7 +780,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                         );
                         return true;
                     case DIR_EAST:
-                        g->MoveTo(
+                        g->SetFinalDestination(
                             Coord(px.m_x + TILE_SIZE_PX, px.m_y),
                             ARRIVAL_ACTION_NONE,
                             -1,
@@ -789,7 +789,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                         );
                         return true;
                     case DIR_SOUTH:
-                        g->MoveTo(
+                        g->SetFinalDestination(
                             Coord(px.m_x, px.m_y + TILE_SIZE_PX),
                             ARRIVAL_ACTION_NONE,
                             -1,
@@ -798,7 +798,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                         );
                         return true;
                     case DIR_WEST:
-                        g->MoveTo(
+                        g->SetFinalDestination(
                             Coord(px.m_x - TILE_SIZE_PX, px.m_y),
                             ARRIVAL_ACTION_NONE,
                             -1,
@@ -807,7 +807,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                         );
                         return true;
                     default:
-                        g->MoveTo(Coord(px.m_x, px.m_y), ARRIVAL_ACTION_NONE, -1, 1, 0);
+                        g->SetFinalDestination(Coord(px.m_x, px.m_y), ARRIVAL_ACTION_NONE, -1, 1, 0);
                         return true;
                 }
             }
@@ -1378,7 +1378,7 @@ b32 CGruntMgr::MoveUnitTo(
     CANCEL_UNIT_TOOL_EFFECTS(grunt, playerIndex, unitIndex);
     grunt->m_coordRetryCount = 0;
     Coord target = TileCenterAt(worldX, worldY);
-    return grunt->MoveTo(target, arrivalAction, -1, 1, 0) != false;
+    return grunt->SetFinalDestination(target, arrivalAction, -1, 1, 0) != false;
 }
 
 RVA(0x0006ea00, 0x125)
@@ -1641,7 +1641,7 @@ CDirection __stdcall FindDetourStep(
     Coord ySide;
     Coord xSide;
     i32 sideY;
-    if (grunt->DestinationPx() == Coord(goalX, goalY)) {
+    if (grunt->GetFinalDestination() == Coord(goalX, goalY)) {
         return None;
     }
     i32 blockedMask = grunt->m_blockedMask | BRICKZ_CELL_OCCUPIED;
@@ -1650,13 +1650,13 @@ CDirection __stdcall FindDetourStep(
     i32 passableMask = grunt->m_passableMask;
     switch (dir) {
         case DIR_NORTH:
-            if (grunt->DestinationPx().m_x < goalX) {
+            if (grunt->GetFinalDestination().m_x < goalX) {
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY - TILE_SIZE_PX, NW);
                 TRY_DETOUR_STEP(lastX - TILE_SIZE_PX, lastY, W);
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY - TILE_SIZE_PX, NE);
                 TRY_DETOUR_STEP(lastX + TILE_SIZE_PX, lastY, E);
                 return None;
-            } else if (grunt->DestinationPx().m_x > goalX) {
+            } else if (grunt->GetFinalDestination().m_x > goalX) {
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY - TILE_SIZE_PX, NE);
                 TRY_DETOUR_STEP(lastX + TILE_SIZE_PX, lastY, E);
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY - TILE_SIZE_PX, NW);
@@ -1671,13 +1671,13 @@ CDirection __stdcall FindDetourStep(
             }
             break;
         case DIR_SOUTH:
-            if (grunt->DestinationPx().m_x < goalX) {
+            if (grunt->GetFinalDestination().m_x < goalX) {
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY + TILE_SIZE_PX, SW);
                 TRY_DETOUR_STEP(lastX - TILE_SIZE_PX, lastY, W);
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY + TILE_SIZE_PX, SE);
                 TRY_DETOUR_STEP(lastX + TILE_SIZE_PX, lastY, E);
                 return None;
-            } else if (grunt->DestinationPx().m_x > goalX) {
+            } else if (grunt->GetFinalDestination().m_x > goalX) {
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY + TILE_SIZE_PX, SE);
                 TRY_DETOUR_STEP(lastX + TILE_SIZE_PX, lastY, E);
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY + TILE_SIZE_PX, SW);
@@ -1692,13 +1692,13 @@ CDirection __stdcall FindDetourStep(
             }
             break;
         case DIR_EAST:
-            if (grunt->DestinationPx().m_y < goalY) {
+            if (grunt->GetFinalDestination().m_y < goalY) {
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY - TILE_SIZE_PX, NE);
                 TRY_DETOUR_STEP(lastX, lastY - TILE_SIZE_PX, N);
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY + TILE_SIZE_PX, SE);
                 TRY_DETOUR_STEP(lastX, lastY + TILE_SIZE_PX, S);
                 return None;
-            } else if (grunt->DestinationPx().m_y > goalY) {
+            } else if (grunt->GetFinalDestination().m_y > goalY) {
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY + TILE_SIZE_PX, SE);
                 TRY_DETOUR_STEP(lastX, lastY + TILE_SIZE_PX, S);
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY - TILE_SIZE_PX, NE);
@@ -1713,13 +1713,13 @@ CDirection __stdcall FindDetourStep(
             }
             break;
         case DIR_WEST:
-            if (grunt->DestinationPx().m_y < goalY) {
+            if (grunt->GetFinalDestination().m_y < goalY) {
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY - TILE_SIZE_PX, NW);
                 TRY_DETOUR_STEP(lastX, lastY - TILE_SIZE_PX, N);
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY + TILE_SIZE_PX, SW);
                 TRY_DETOUR_STEP(lastX, lastY + TILE_SIZE_PX, S);
                 return None;
-            } else if (grunt->DestinationPx().m_y > goalY) {
+            } else if (grunt->GetFinalDestination().m_y > goalY) {
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY + TILE_SIZE_PX, SW);
                 TRY_DETOUR_STEP(lastX, lastY + TILE_SIZE_PX, S);
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY - TILE_SIZE_PX, NW);
@@ -1734,8 +1734,8 @@ CDirection __stdcall FindDetourStep(
             }
             break;
         case DIR_NORTHEAST: {
-            i32 deltaY = goalY - grunt->DestinationPx().m_y;
-            i32 deltaX = grunt->DestinationPx().m_x - goalX;
+            i32 deltaY = goalY - grunt->GetFinalDestination().m_y;
+            i32 deltaX = grunt->GetFinalDestination().m_x - goalX;
             if (deltaX < deltaY) {
                 TRY_DETOUR_STEP(lastX, lastY - TILE_SIZE_PX, N);
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY - TILE_SIZE_PX, NW);
@@ -1758,8 +1758,8 @@ CDirection __stdcall FindDetourStep(
             break;
         }
         case DIR_SOUTHEAST: {
-            i32 deltaY = grunt->DestinationPx().m_y - goalY;
-            i32 deltaX = grunt->DestinationPx().m_x - goalX;
+            i32 deltaY = grunt->GetFinalDestination().m_y - goalY;
+            i32 deltaX = grunt->GetFinalDestination().m_x - goalX;
             if (deltaX < deltaY) {
                 TRY_DETOUR_STEP(lastX, lastY + TILE_SIZE_PX, S);
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY + TILE_SIZE_PX, SW);
@@ -1782,8 +1782,8 @@ CDirection __stdcall FindDetourStep(
             break;
         }
         case DIR_NORTHWEST: {
-            i32 deltaY = goalY - grunt->DestinationPx().m_y;
-            i32 deltaX = goalX - grunt->DestinationPx().m_x;
+            i32 deltaY = goalY - grunt->GetFinalDestination().m_y;
+            i32 deltaX = goalX - grunt->GetFinalDestination().m_x;
             if (deltaX < deltaY) {
                 TRY_DETOUR_STEP(lastX, lastY - TILE_SIZE_PX, N);
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY - TILE_SIZE_PX, NE);
@@ -1806,8 +1806,8 @@ CDirection __stdcall FindDetourStep(
             break;
         }
         case DIR_SOUTHWEST: {
-            i32 deltaY = grunt->DestinationPx().m_y - goalY;
-            i32 deltaX = goalX - grunt->DestinationPx().m_x;
+            i32 deltaY = grunt->GetFinalDestination().m_y - goalY;
+            i32 deltaX = goalX - grunt->GetFinalDestination().m_x;
             if (deltaX < deltaY) {
                 TRY_DETOUR_STEP(lastX, lastY + TILE_SIZE_PX, S);
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY + TILE_SIZE_PX, SE);
@@ -2483,13 +2483,13 @@ CGrunt* CGruntMgr::GetClosestEnemyGrunt(CGrunt* w) {
     }
     i32 reach = w->GetDefenderRadius() + w->m_toolAA.right + 1;
     CRect box(
-        w->GetScreenTile().m_x - reach,
-        w->GetScreenTile().m_y - reach,
-        w->GetScreenTile().m_x + reach + 1,
-        w->GetScreenTile().m_y + reach + 1
+        w->GetCurLocation().m_x - reach,
+        w->GetCurLocation().m_y - reach,
+        w->GetCurLocation().m_x + reach + 1,
+        w->GetCurLocation().m_y + reach + 1
     );
     if (best != NULL) {
-        Coord tile = best->GetScreenTile();
+        Coord tile = best->GetCurLocation();
         if (!box.PtInRect(CPoint(tile.m_x, tile.m_y))) {
             best = NULL;
         }

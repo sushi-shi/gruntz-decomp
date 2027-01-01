@@ -487,7 +487,7 @@ i32 CInGameIcon::Idle() {
     if (pickupType == PICKUP_TOYBOX) {
         CMapMgr* tileGrid = g_gameReg->GetMapMgr();
         Coord tile;
-        GetScreenTile(&tile);
+        GetCurLocation(&tile);
         i32 cellFlags = tileGrid->CellFlagsAt(tile.m_x, tile.m_y);
         if ((cellFlags & BRICKZ_BLOCKED_MASK) != 0 || (cellFlags & IDX(CELL_FLAG_DEATH)) != 0) {
             g_gameReg->GetMapMgr()->SetObjectIdAt(tile.m_x, tile.m_y, 0);

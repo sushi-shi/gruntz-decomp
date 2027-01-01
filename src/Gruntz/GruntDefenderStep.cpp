@@ -55,8 +55,8 @@ b32 CGrunt::UpdateDefender() {
     );
 
     {
-        i32 dx = abs(GetScreenTile().m_x - (m_defenderPx.m_x >> TILE_SHIFT_PX));
-        i32 dy = abs(GetScreenTile().m_y - (m_defenderPx.m_y >> TILE_SHIFT_PX));
+        i32 dx = abs(GetCurLocation().m_x - (m_defenderPx.m_x >> TILE_SHIFT_PX));
+        i32 dy = abs(GetCurLocation().m_y - (m_defenderPx.m_y >> TILE_SHIFT_PX));
         if (Max(dx, dy) > m_defenderRadius) {
             m_defenderPx = m_tilePx;
             return true;

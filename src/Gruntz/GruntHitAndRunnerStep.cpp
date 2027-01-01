@@ -85,7 +85,7 @@ b32 CGrunt::StepHitAndRunnerBehavior() {
             if (enemy != NULL && static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS) {
                 if (GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
                     Coord targetTile;
-                    enemy->GetScreenTile(&targetTile);
+                    enemy->GetCurLocation(&targetTile);
                     if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetBlockedMask(), 1, 0)) {
                         StopGrunt(1, 1);
                         Coord targetId(enemy->GetPlayerIndex(), enemy->GetUnitIndex());
@@ -188,10 +188,10 @@ b32 CGrunt::StepHitAndRunnerBehavior() {
                         g_gameReg->GetGruntMgr()->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
                     if (target != NULL) {
                         CRect targetArea(
-                            target->GetScreenTile().m_x - 2,
-                            target->GetScreenTile().m_y - 2,
-                            target->GetScreenTile().m_x + 3,
-                            target->GetScreenTile().m_y + 3
+                            target->GetCurLocation().m_x - 2,
+                            target->GetCurLocation().m_y - 2,
+                            target->GetCurLocation().m_x + 3,
+                            target->GetCurLocation().m_y + 3
                         );
                         if (targetArea.PtInRect(CPoint(retreatX, retreatY))) {
                             clearOfTarget = false;

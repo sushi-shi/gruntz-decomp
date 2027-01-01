@@ -250,7 +250,7 @@ public:
     b32 IsAtSavedScreenPos();
 
     RVA(0x000759e0, 0x18)
-    Coord DestinationPx() {
+    Coord GetFinalDestination() {
         return m_destinationPx;
     }
     void SetDestinationPx(const Coord& pixels) {
@@ -793,7 +793,7 @@ public:
     void StopAllLoopingSounds();
 
     b32 CanUseItem();
-    Coord* GetTileAhead(Coord* out);
+    Coord* GetNextTile(Coord* out);
     void CalcSpeed(double dt);
     i32 SetAttackIdle();
 
@@ -824,7 +824,7 @@ public:
 
     i32 SetUsingToy(b32 walking, b32 commit);
 
-    b32 MoveTo(
+    b32 SetFinalDestination(
         Coord targetPx,
         i32 arrivalAction,
         i32 blockedMask,

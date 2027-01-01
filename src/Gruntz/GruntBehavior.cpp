@@ -452,8 +452,8 @@ void CGrunt::PreprocessState(char*) {
             if (m_health <= 5 && m_health > 0
                 && (m_aiType == AI_SMARTCHASER || m_aiType == AI_HITANDRUNNER)) {
                 if (static_cast<u32>(m_dwell) > DWELL_SEEK_PATH_MS) {
-                    i32 row = GetScreenTile().m_y;
-                    i32 col = GetScreenTile().m_x;
+                    i32 row = GetCurLocation().m_y;
+                    i32 col = GetCurLocation().m_x;
                     Coord wander;
                     wander.m_y = GetRandom(5) + row - 3;
                     wander.m_x = GetRandom(5) + col - 3;
@@ -839,7 +839,7 @@ void CGrunt::Move() {
                             if (m_defenderPx.m_x != x || m_defenderPx.m_y != y) {
                                 m_defenderPx.m_x = x;
                                 m_defenderPx.m_y = y;
-                                if (!MoveTo(m_defenderPx, ARRIVAL_ACTION_USE_TOOL, -1, true, 0)) {
+                                if (!SetFinalDestination(m_defenderPx, ARRIVAL_ACTION_USE_TOOL, -1, true, 0)) {
                                     m_arrivalAction = ARRIVAL_ACTION_NONE;
                                 }
                             }
@@ -884,7 +884,7 @@ void CGrunt::Move() {
                             if (m_defenderPx.m_x != x || m_defenderPx.m_y != y) {
                                 m_defenderPx.m_x = x;
                                 m_defenderPx.m_y = y;
-                                if (!MoveTo(m_defenderPx, ARRIVAL_ACTION_USE_TOY, -1, true, 0)) {
+                                if (!SetFinalDestination(m_defenderPx, ARRIVAL_ACTION_USE_TOY, -1, true, 0)) {
                                     m_arrivalAction = ARRIVAL_ACTION_NONE;
                                 }
                             }
@@ -944,7 +944,7 @@ void CGrunt::Move() {
             }
             return;
         }
-        Coord entrance = DestinationPx();
+        Coord entrance = GetFinalDestination();
         if (m_tilePx.m_x == entrance.m_x && m_tilePx.m_y == entrance.m_y) {
             m_arrivalAction = ARRIVAL_ACTION_NONE;
             SetIdle(true, false, false);
@@ -1430,7 +1430,7 @@ i32 CGrunt::Attack() {
             }
             case GRUNT_TIMEBOMB: {
                 Coord pos;
-                GetTileAhead(&pos);
+                GetNextTile(&pos);
                 CDynamic* sprite = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
                     0,
                     pos.m_x,
@@ -2151,7 +2151,7 @@ i32 CGrunt::Struck() {
         return 0;
     }
     if (m_neighborScanEnabled == false && m_tileMoveCommitted != false) {
-        MoveTo(m_previousTilePx, ARRIVAL_ACTION_NONE, -1, true, 0);
+        SetFinalDestination(m_previousTilePx, ARRIVAL_ACTION_NONE, -1, true, 0);
         return 0;
     }
     if (m_activePickupType == PICKUP_WARPSTONE) {
@@ -2186,7 +2186,7 @@ i32 CGrunt::MovingStruck() {
         return 0;
     }
     if (m_neighborScanEnabled == false && m_tileMoveCommitted != false) {
-        MoveTo(m_previousTilePx, ARRIVAL_ACTION_NONE, -1, true, 0);
+        SetFinalDestination(m_previousTilePx, ARRIVAL_ACTION_NONE, -1, true, 0);
         return 0;
     }
     SetAttackIdle();

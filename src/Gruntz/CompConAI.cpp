@@ -593,7 +593,7 @@ b32 CCompConAI::UpdateAllGruntz() {
             if (!unit->CoordsEmpty()) {
                 Coord next = *unit->GetHeadCoord();
                 Coord current;
-                unit->GetScreenTile(&current);
+                unit->GetCurLocation(&current);
                 if (current == next) {
                     unit->DeletePathList();
                     return true;
@@ -613,7 +613,7 @@ b32 CCompConAI::UpdateAllGruntz() {
             }
             if (unit->GetBattlezTask() == BZTASK_SEEK_SWITCH) {
                 i32 flags =
-                    m_mapMgr->CellFlagsAt(unit->GetScreenTile().m_x, unit->GetScreenTile().m_y);
+                    m_mapMgr->CellFlagsAt(unit->GetCurLocation().m_x, unit->GetCurLocation().m_y);
                 if (!(flags & IDX(CELL_FLAG_SWITCH))) {
                     unit->SetBattlezTask(BZTASK_ADVANCE);
                     unit->SetArrivalCell(Coord(-1, -1));
@@ -662,16 +662,16 @@ b32 CCompConAI::UpdateAllGruntz() {
                 && unit->IsEntranceCommitted() != false && unit->IsDeathAnimationStarted() == false
                 && unit->IsBusy() == false) {
                 CRect box(
-                    unit->GetScreenTile().m_x - 4,
-                    unit->GetScreenTile().m_y - 4,
-                    unit->GetScreenTile().m_x + 4,
-                    unit->GetScreenTile().m_y + 4
+                    unit->GetCurLocation().m_x - 4,
+                    unit->GetCurLocation().m_y - 4,
+                    unit->GetCurLocation().m_x + 4,
+                    unit->GetCurLocation().m_y + 4
                 );
                 CRect scan(
-                    unit->GetScreenTile().m_x - 1,
-                    unit->GetScreenTile().m_y - 1,
-                    unit->GetScreenTile().m_x + 2,
-                    unit->GetScreenTile().m_y + 2
+                    unit->GetCurLocation().m_x - 1,
+                    unit->GetCurLocation().m_y - 1,
+                    unit->GetCurLocation().m_x + 2,
+                    unit->GetCurLocation().m_y + 2
                 );
                 m_mapMgr->SetClipRect(&box);
                 for (i32 row = scan.top; row < scan.bottom; row++) {
@@ -683,10 +683,10 @@ b32 CCompConAI::UpdateAllGruntz() {
                             )) {
                             continue;
                         }
-                        for (i32 probeX = unit->GetScreenTile().m_x - 2;
-                             probeX < unit->GetScreenTile().m_x + 3;
+                        for (i32 probeX = unit->GetCurLocation().m_x - 2;
+                             probeX < unit->GetCurLocation().m_x + 3;
                              probeX++) {
-                            Coord top(probeX, unit->GetScreenTile().m_y - 2);
+                            Coord top(probeX, unit->GetCurLocation().m_y - 2);
                             if (m_mapMgr->IsValidTile(top)
                                 && unit->MoveToTile(
                                        top,
@@ -700,7 +700,7 @@ b32 CCompConAI::UpdateAllGruntz() {
                                 m_mapMgr->SetClipRect(NULL);
                                 return true;
                             }
-                            Coord bottom(probeX, unit->GetScreenTile().m_y + 2);
+                            Coord bottom(probeX, unit->GetCurLocation().m_y + 2);
                             if (m_mapMgr->IsValidTile(bottom)
                                 && unit->MoveToTile(
                                        bottom,
@@ -715,10 +715,10 @@ b32 CCompConAI::UpdateAllGruntz() {
                                 return true;
                             }
                         }
-                        for (i32 probeY = unit->GetScreenTile().m_y - 2;
-                             probeY < unit->GetScreenTile().m_y + 3;
+                        for (i32 probeY = unit->GetCurLocation().m_y - 2;
+                             probeY < unit->GetCurLocation().m_y + 3;
                              probeY++) {
-                            Coord left(unit->GetScreenTile().m_x - 2, probeY);
+                            Coord left(unit->GetCurLocation().m_x - 2, probeY);
                             if (m_mapMgr->IsValidTile(left)
                                 && unit->MoveToTile(
                                        left,
@@ -733,7 +733,7 @@ b32 CCompConAI::UpdateAllGruntz() {
                                 return true;
                             }
                             // The right-side bounds check still passes the left column to MoveToTile.
-                            Coord right(unit->GetScreenTile().m_x + 2, probeY);
+                            Coord right(unit->GetCurLocation().m_x + 2, probeY);
                             if (m_mapMgr->IsValidTile(right)
                                 && unit->MoveToTile(
                                        left,
@@ -826,7 +826,7 @@ b32 CCompConAI::UpdateAllGruntz() {
             && rand() % g_battlezWandUseChanceDenominator == 0) {
             i32 radius = g_buteMgr.GetInt("Spellz", "SpellRadius", 8);
             Coord lowerRight;
-            unit->GetScreenPos(&lowerRight);
+            unit->GetPos(&lowerRight);
             Coord upperLeft = lowerRight;
             ScreenTile(&lowerRight);
             ScreenTile(&upperLeft);
@@ -1004,8 +1004,8 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
     }
 
     Coord step = *unit->GetHeadCoord();
-    i32 dx = abs(step.m_x - unit->GetScreenTile().m_x);
-    i32 dy = abs(step.m_y - unit->GetScreenTile().m_y);
+    i32 dx = abs(step.m_x - unit->GetCurLocation().m_x);
+    i32 dy = abs(step.m_y - unit->GetCurLocation().m_y);
     if (dx >= 2 || dy >= 2) {
         unit->DeletePathList();
         return false;
@@ -1024,16 +1024,16 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
         return false;
     }
     Coord pathHead = *static_cast<Coord*>(path->GetHead());
-    Coord current = unit->GetScreenTile();
+    Coord current = unit->GetCurLocation();
     BrickzCell pathHeadCell = m_mapMgr->CellAt(pathHead.m_x, pathHead.m_y);
     PickupType prim = EQUIPPED_TOOL_TERNARY_LE(unit);
 
-    BrickzCell currentCell = m_mapMgr->CellAt(unit->GetScreenTile().m_x, unit->GetScreenTile().m_y);
+    BrickzCell currentCell = m_mapMgr->CellAt(unit->GetCurLocation().m_x, unit->GetCurLocation().m_y);
 
     if ((currentCell.m_flags & IDX(CELL_FLAG_SWITCH))
         && unit->GetBattlezTask() != BZTASK_SEEK_SWITCH) {
         CTileTriggerSwitchLogic* rec = m_tileTriggers->FindSwitchLogic(
-            (unit->GetScreenTile().m_x << 8) + unit->GetScreenTile().m_y,
+            (unit->GetCurLocation().m_x << 8) + unit->GetCurLocation().m_y,
             TRIGID_ANY
         );
         if (rec->GetType() == TRIGID_HOLD_SWITCH) {
@@ -1206,7 +1206,7 @@ b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
         return true;
     }
     POSITION node = coordList->GetHeadPosition();
-    Coord center = unit->GetScreenTile();
+    Coord center = unit->GetCurLocation();
     {
         CRect box(center.m_x - 6, center.m_y - 6, center.m_x + 6, center.m_y + 6);
         m_mapMgr->SetClipRect(&box);
@@ -1416,10 +1416,10 @@ b32 CCompConAI::HandleUnitContact(CGrunt* actor, CGrunt* other) {
     goalY += GetRandom(9) - 5;
     goalX += GetRandom(9) - 5;
     CRect box(
-        actor->GetScreenTile().m_x - 5,
-        actor->GetScreenTile().m_y - 5,
-        actor->GetScreenTile().m_x + 5,
-        actor->GetScreenTile().m_y + 5
+        actor->GetCurLocation().m_x - 5,
+        actor->GetCurLocation().m_y - 5,
+        actor->GetCurLocation().m_x + 5,
+        actor->GetCurLocation().m_y + 5
     );
     m_mapMgr->SetClipRect(&box);
     RouteUnitTo(
@@ -1690,10 +1690,10 @@ b32 CCompConAI::RouteToNearbyPickup(CGrunt* unit) {
     }
 
     CRect box(
-        unit->GetScreenTile().m_x - 3,
-        unit->GetScreenTile().m_y - 3,
-        unit->GetScreenTile().m_x + 4,
-        unit->GetScreenTile().m_y + 4
+        unit->GetCurLocation().m_x - 3,
+        unit->GetCurLocation().m_y - 3,
+        unit->GetCurLocation().m_x + 4,
+        unit->GetCurLocation().m_y + 4
     );
     m_mapMgr->SetClipRect(&box);
 
@@ -1822,7 +1822,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
 
     Coord first = *static_cast<Coord*>(coordList->GetHead());
 
-    BrickzCell dest = m_mapMgr->CellAt(g->GetScreenTile().m_x, g->GetScreenTile().m_y);
+    BrickzCell dest = m_mapMgr->CellAt(g->GetCurLocation().m_x, g->GetCurLocation().m_y);
     i32 ownFlags = m_mapMgr->CellAt(first.m_x, first.m_y).m_flags;
 
     i32 maskFlags = ownFlags & BRICKZ_CELL_UNOCCUPIED_MASK;
@@ -1832,10 +1832,10 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
         && EQUIPPED_TOOL_TERNARY_GT(g) != PICKUP_GRAVITYBOOTZ) {
         if (ownFlags & IDX(CELL_FLAG_GAUNTLET_BRICK)) {
             CRect scan(
-                g->GetScreenTile().m_x - 1,
+                g->GetCurLocation().m_x - 1,
                 ScreenTile(g).m_y - 1,
-                g->GetScreenTile().m_x + 2,
-                g->GetScreenTile().m_y + 2
+                g->GetCurLocation().m_x + 2,
+                g->GetCurLocation().m_y + 2
             );
             m_mapMgr->SetClipRect(&scan);
 
@@ -1844,7 +1844,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
 
             if (g->MoveToTile(
                     g->GetTileX() - first.m_x,
-                    g->GetScreenTile().m_y - first.m_y,
+                    g->GetCurLocation().m_y - first.m_y,
                     0,
                     BATTLEZ_BLOCKED_TERRAIN | BRICKZ_CELL_OCCUPIED,
                     1,
@@ -1900,7 +1900,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
     if ((dest.m_flags & IDX(CELL_FLAG_SWITCH)) && g->GetBattlezTask() != BZTASK_SEEK_SWITCH) {
         Coord tp;
         i32 keyHi = g->GetScreenTileX();
-        g->GetScreenTile(&tp);
+        g->GetCurLocation(&tp);
         i32 key = CellKey(keyHi, tp.m_y);
         CTileTriggerSwitchLogic* r = m_tileTriggers->FindSwitchLogic(key, TRIGID_ANY);
         if (r->GetType() == TRIGID_HOLD_SWITCH) {
@@ -2236,9 +2236,9 @@ b32 CCompConAI::ResolveTileClaim(CGrunt* unit, Coord cell, b32 requireUnoccupied
 
     i32 bottom = unit->GetScreenTileY();
     CRect box(
-        unit->GetScreenTile().m_x - 8,
-        unit->GetScreenTile().m_y - 8,
-        unit->GetScreenTile().m_x + 8,
+        unit->GetCurLocation().m_x - 8,
+        unit->GetCurLocation().m_y - 8,
+        unit->GetCurLocation().m_x + 8,
         bottom + 8
     );
     m_mapMgr->SetClipRect(&box);
@@ -2246,7 +2246,7 @@ b32 CCompConAI::ResolveTileClaim(CGrunt* unit, Coord cell, b32 requireUnoccupied
     ClaimTilesAround(unit, reinterpret_cast<POINT&>(cell), requireUnoccupied);
     b32 searching = g_battlezClaimSearchActive;
     if (searching == false) {
-        cell = unit->DestinationPx();
+        cell = unit->GetFinalDestination();
         Coord entranceTile(cell.m_x >> TILE_SHIFT_PX, cell.m_y >> TILE_SHIFT_PX);
         b32 restoreEntrance =
             (m_mapMgr->CellFlagsAt(entranceTile.m_x, entranceTile.m_y) & IDX(CELL_FLAG_SWITCH))
@@ -2292,10 +2292,10 @@ static inline void FinishRoute(CMapMgr* map, CGrunt* unit) {
 RVA(0x0002e3a0, 0x7e1)
 b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
     CRect box(
-        unit->GetScreenTile().m_x - 7,
-        unit->GetScreenTile().m_y - 7,
-        unit->GetScreenTile().m_x + 7,
-        unit->GetScreenTile().m_y + 7
+        unit->GetCurLocation().m_x - 7,
+        unit->GetCurLocation().m_y - 7,
+        unit->GetCurLocation().m_x + 7,
+        unit->GetCurLocation().m_y + 7
     );
 
     i32 bestDist = INT_MAX;
@@ -2318,13 +2318,13 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
             if (u->GetPowerupType() == GRUNT_GHOST) {
                 continue;
             }
-            Coord c = u->GetScreenTile();
+            Coord c = u->GetCurLocation();
             CPoint wpt(c.m_x, c.m_y);
             if (!box.PtInRect(wpt)) {
                 continue;
             }
-            i32 dx = abs(unit->GetScreenTile().m_x - u->GetScreenTile().m_x);
-            i32 dy = abs(unit->GetScreenTile().m_y - u->GetScreenTile().m_y);
+            i32 dx = abs(unit->GetCurLocation().m_x - u->GetCurLocation().m_x);
+            i32 dy = abs(unit->GetCurLocation().m_y - u->GetCurLocation().m_y);
             i32 dist = SquaredDistance(dx, dy);
             if (dist >= bestDist) {
                 continue;
@@ -2349,7 +2349,7 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
             }
             if (RouteUnitTo(
                     unit,
-                    best->GetScreenTile(),
+                    best->GetCurLocation(),
                     BATTLEZ_BLOCKED_TERRAIN
                         | IDX(
                             CELL_FLAG_SWITCH | CELL_FLAG_PYRAMID_OR_BRIDGE | CELL_FLAG_SPIKES
@@ -2461,7 +2461,7 @@ b32 CCompConAI::SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, Coord tile)
                     flags |= BATTLEZ_ROUTE_TOOB_TRAVERSAL;
                 }
                 CPtrList list(10);
-                Coord oc = cand->GetScreenTile();
+                Coord oc = cand->GetCurLocation();
                 if (m_mapMgr->FindPathWithEndpointOverrides(
                         oc.m_x,
                         oc.m_y,
@@ -2702,10 +2702,10 @@ b32 CCompConAI::RouteUnitTo(
     i32 clearEndpointFlags
 ) {
     CPtrList list(10);
-    if (unit->GetScreenTile().m_x == goalCol && unit->GetScreenTile().m_y == goalRow) {
+    if (unit->GetCurLocation().m_x == goalCol && unit->GetCurLocation().m_y == goalRow) {
         return false;
     }
-    Coord start = unit->GetScreenTile();
+    Coord start = unit->GetCurLocation();
     if (m_mapMgr->FindPathWithEndpointOverrides(
             start.m_x,
             start.m_y,
@@ -2739,7 +2739,7 @@ b32 CCompConAI::RouteUnitTo(
 RVA(0x000302c0, 0x1ec)
 b32 CCompConAI::RouteUnitToGoal(CGrunt* unit, Coord goal, i32 blockedMask, i32 passableMask) {
     CPtrList list(10);
-    if (unit->GetScreenTile().m_x != goal.m_x || unit->GetScreenTile().m_y != goal.m_y) {
+    if (unit->GetCurLocation().m_x != goal.m_x || unit->GetCurLocation().m_y != goal.m_y) {
         POSITION next = unit->CoordHead();
         while (next != NULL) {
             Coord* coord = unit->GetNextCoord(next);
@@ -2827,7 +2827,7 @@ b32 CCompConAI::IsCoordOccupied(CGrunt* selfUnit, i32 qx, i32 qy) {
                     }
                 }
             }
-            Coord entrance = ScreenTile(unit->DestinationPx());
+            Coord entrance = ScreenTile(unit->GetFinalDestination());
             if (entrance.m_x == qx && entrance.m_y == qy) {
                 return true;
             }

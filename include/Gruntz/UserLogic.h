@@ -111,7 +111,7 @@ public:
     }
 
     RVA(0x00029a50, 0x15)
-    void GetScreenPos(Coord* out) {
+    void GetPos(Coord* out) {
         POINT pos;
         pos.x = m_object->GetScreenX();
         pos.y = m_object->GetScreenY();
@@ -119,27 +119,27 @@ public:
         out->m_y = pos.y;
     }
 
-    void GetScreenTile(Coord* out) {
-        GetScreenPos(out);
+    void GetCurLocation(Coord* out) {
+        GetPos(out);
         ScreenTile(out);
     }
 
     i32 GetTileX() {
         Coord pos;
-        GetScreenPos(&pos);
+        GetPos(&pos);
         return pos.m_x >> TILE_SHIFT_PX;
     }
 
     i32 GetTileY() {
         Coord pos;
-        GetScreenPos(&pos);
+        GetPos(&pos);
         return pos.m_y >> TILE_SHIFT_PX;
     }
 
     RVA(0x00031c70, 0x1d)
-    Coord GetScreenTile() {
+    Coord GetCurLocation() {
         Coord tile;
-        GetScreenTile(&tile);
+        GetCurLocation(&tile);
         return tile;
     }
 

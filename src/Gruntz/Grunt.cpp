@@ -574,7 +574,7 @@ b32 CGrunt::MoveToTile(
     b32 clearEndpointFlags,
     i32 extraPassableMask
 ) {
-    return MoveTo(
+    return SetFinalDestination(
         Coord((col << TILE_SHIFT_PX) + TILE_HALF_PX, (row << TILE_SHIFT_PX) + TILE_HALF_PX),
         arrivalAction,
         blockedMask,
@@ -588,7 +588,7 @@ b32 CGrunt::MoveToTile(
 // base: the numbers of its two temporaries have to be 47 to 78 higher, so some forty
 // locals or parameters of inline calls are missing in front of it.
 RVA(0x0004b370, 0xb30)
-b32 CGrunt::MoveTo(
+b32 CGrunt::SetFinalDestination(
     Coord targetPx,
     i32 arrivalAction,
     i32 blockedMask,
@@ -899,7 +899,7 @@ b32 CGrunt::MoveTo(
 // the equal exits are shared with each other's partner.
 RVA(0x0004c170, 0xbe7)
 b32 CGrunt::SetCurrentDestination() {
-    Coord destination = DestinationPx();
+    Coord destination = GetFinalDestination();
     if (m_tilePx != destination) {
         if (m_aiType == AI_BATTLEZ_PATH) {
             CCompConAI* ai = g_gameReg->GetPlayer(m_playerIndex).GetCompConAI();
@@ -1028,7 +1028,7 @@ b32 CGrunt::SetCurrentDestination() {
             if (usingSpring != false
                 && ((flags & IDX(CELL_FLAG_SPIKES | CELL_FLAG_WATER_CROSSING))
                     || (flags & IDX(CELL_FLAG_DEATH)))) {
-                if (target == DestinationPx()) {
+                if (target == GetFinalDestination()) {
                     if (flags & BRICKZ_BLOCKED_MASK) {
                         SetDirection(1000, direction);
                         StopGrunt(true, true);
@@ -1453,7 +1453,7 @@ b32 CGrunt::Init(
                     m_defenderPx = defender;
                     Coord approach = defender;
                     approach.m_y -= TILE_SIZE_PX;
-                    MoveTo(approach, ARRIVAL_ACTION_NONE, -1, 1, 0);
+                    SetFinalDestination(approach, ARRIVAL_ACTION_NONE, -1, 1, 0);
                 }
                 break;
             case AI_BOMBER:
@@ -3262,7 +3262,7 @@ b32 CGruntDirectionData::Load(CArchiver* ar) {
 }
 
 RVA(0x00056f80, 0xb0)
-Coord* CGrunt::GetTileAhead(Coord* out) {
+Coord* CGrunt::GetNextTile(Coord* out) {
     Coord pos = TilePx();
     switch (m_facing.m_direction) {
         case DIR_NORTH:

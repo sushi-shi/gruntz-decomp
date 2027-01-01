@@ -51,8 +51,8 @@ b32 CGrunt::UpdateBrickz() {
     CMapMgr* grid = g_gameReg->GetMapMgr();
     grid->SetClipRect(NULL);
 
-    i32 tileX = GetScreenTile().m_x;
-    i32 tileY = GetScreenTile().m_y;
+    i32 tileX = GetCurLocation().m_x;
+    i32 tileY = GetCurLocation().m_y;
 
     FIND_NEAREST_ENEMY_AT_TARGET(enemy, atTarget)
 

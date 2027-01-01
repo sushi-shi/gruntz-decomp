@@ -34,14 +34,14 @@ b32 CCompConAI::RerouteSwitchSeeker(CGrunt* grunt) {
     }
 
     CRect box(
-        grunt->GetScreenTile().m_x - 1,
-        grunt->GetScreenTile().m_y - 1,
-        grunt->GetScreenTile().m_x + 2,
-        grunt->GetScreenTile().m_y + 2
+        grunt->GetCurLocation().m_x - 1,
+        grunt->GetCurLocation().m_y - 1,
+        grunt->GetCurLocation().m_x + 2,
+        grunt->GetCurLocation().m_y + 2
     );
     for (i32 row = box.top; row < box.bottom; row++) {
         for (i32 col = box.left; col < box.right; col++) {
-            Coord tile = grunt->GetScreenTile();
+            Coord tile = grunt->GetCurLocation();
             if ((col != tile.m_x || row != tile.m_y) && m_mapMgr->IsValidTile(col, row)) {
                 i32 flags = m_mapMgr->CellFlagsAt(col, row);
                 if ((flags & BRICKZ_BLOCKED_MASK) == 0 && (flags & IDX(CELL_FLAG_DEATH)) == 0) {

@@ -39,9 +39,9 @@ b32 CCompConAI::UpdateBrickzGrunt(CGrunt* unit) {
         if (unit->GetDwell() > static_cast<u32>(m_nearbyRouteSearchDelay) && unit->CoordsEmpty()) {
             i32 tileY = unit->GetScreenTileY();
             CRect box(
-                unit->GetScreenTile().m_x - 5,
-                unit->GetScreenTile().m_y - 5,
-                unit->GetScreenTile().m_x + 5,
+                unit->GetCurLocation().m_x - 5,
+                unit->GetCurLocation().m_y - 5,
+                unit->GetCurLocation().m_x + 5,
                 tileY + 5
             );
             CRect map(0, 0, m_mapMgr->GetWidth(), m_mapMgr->GetHeight());

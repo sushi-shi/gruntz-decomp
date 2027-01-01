@@ -62,10 +62,10 @@ b32 CCompConAI::UpdateGooberGrunt(CGrunt* unit) {
             CGruntPuddle* cand = m_gruntMgr->GetNextPuddle(pos);
             if (cand->IsPending() == false) {
                 Coord tile = cand->GetTile();
-                Coord current = unit->GetScreenTile();
+                Coord current = unit->GetCurLocation();
                 if (tile.m_x != current.m_x || tile.m_y != current.m_y) {
-                    i32 dx = abs(tile.m_x - unit->GetScreenTile().m_x);
-                    i32 dy = abs(tile.m_y - unit->GetScreenTile().m_y);
+                    i32 dx = abs(tile.m_x - unit->GetCurLocation().m_x);
+                    i32 dy = abs(tile.m_y - unit->GetCurLocation().m_y);
                     i32 dist = SquaredDistance(dx, dy);
                     if (dist < bestDist) {
                         bestDist = dist;

@@ -74,13 +74,13 @@ b32 CGrunt::UpdateSmartChaser() {
 
     i32 reach = m_defenderRadius + m_toolAA.right + 1;
     CRect box(
-        GetScreenTile().m_x - reach,
-        GetScreenTile().m_y - reach,
-        GetScreenTile().m_x + reach + 1,
-        GetScreenTile().m_y + reach + 1
+        GetCurLocation().m_x - reach,
+        GetCurLocation().m_y - reach,
+        GetCurLocation().m_x + reach + 1,
+        GetCurLocation().m_y + reach + 1
     );
     if (enemy != NULL) {
-        Coord enemyTile = enemy->GetScreenTile();
+        Coord enemyTile = enemy->GetCurLocation();
         b32 inBox = box.PtInRect(CPoint(enemyTile.m_x, enemyTile.m_y));
         if (inBox == false) {
             enemy = NULL;
@@ -141,7 +141,7 @@ b32 CGrunt::UpdateSmartChaser() {
                     if (ownRank <= enemyRank
                         && GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
                         Coord targetTile;
-                        enemy->GetScreenTile(&targetTile);
+                        enemy->GetCurLocation(&targetTile);
                         if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetBlockedMask(), 1, 0)) {
                             StopGrunt(1, 1);
                             Coord targetId(enemy->GetPlayerIndex(), enemy->GetUnitIndex());

@@ -68,8 +68,8 @@ b32 CGrunt::UpdateGooberz() {
     CMapMgr* grid = g_gameReg->GetMapMgr();
     grid->SetClipRect(NULL);
 
-    i32 tileX = GetScreenTile().m_x;
-    i32 tileY = GetScreenTile().m_y;
+    i32 tileX = GetCurLocation().m_x;
+    i32 tileY = GetCurLocation().m_y;
 
     FIND_NEAREST_ENEMY_AT_TARGET(enemy, atTarget)
 
@@ -121,7 +121,7 @@ b32 CGrunt::UpdateGooberz() {
         }
         if (m_inCombat == false && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
             Coord targetTile;
-            enemy->GetScreenTile(&targetTile);
+            enemy->GetCurLocation(&targetTile);
             if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetBlockedMask(), 1, 0)) {
                 if (m_enemyDetectVoicePending != false) {
                     PlayVoiceInView(VOICE_ENEMYDETECT);

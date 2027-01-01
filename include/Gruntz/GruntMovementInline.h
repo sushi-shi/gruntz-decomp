@@ -61,7 +61,7 @@ inline void CGrunt::ResetToSeek() {
 
 inline void CGrunt::RepathToward(CGrunt* target) {
     if (static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
-        MoveTo(target->m_tilePx, 0, m_blockedMask, 1, 0);
+        SetFinalDestination(target->m_tilePx, 0, m_blockedMask, 1, 0);
         ResetDwell();
     }
 }
@@ -77,8 +77,8 @@ inline void CGrunt::RepathToward(CGrunt* target) {
 
 #define BACK_OFF_FROM_ARRIVAL_CELL()                                                               \
     do {                                                                                           \
-        i32 gx = GetScreenTile().m_x - m_arrivalCell.m_x + GetScreenTile().m_x;                    \
-        i32 gy = GetScreenTile().m_y - m_arrivalCell.m_y + GetScreenTile().m_y;                    \
+        i32 gx = GetCurLocation().m_x - m_arrivalCell.m_x + GetCurLocation().m_x;                  \
+        i32 gy = GetCurLocation().m_y - m_arrivalCell.m_y + GetCurLocation().m_y;                  \
         MoveToTile(gx, gy, 0, m_blockedMask, 1, 0);                                                \
     } while (0)
 
@@ -109,8 +109,8 @@ inline i32 CGrunt::GetScreenTileY() const {
 }
 
 inline i32 CGrunt::GetSquaredTileDistance(CGrunt* other) {
-    Coord from = GetScreenTile();
-    Coord to = other->GetScreenTile();
+    Coord from = GetCurLocation();
+    Coord to = other->GetCurLocation();
     i32 dx = abs(to.m_x - from.m_x);
     i32 dy = abs(to.m_y - from.m_y);
     return dx * dx + dy * dy;

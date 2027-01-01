@@ -33,7 +33,7 @@ inline CGrunt* CCompConAI::FindNearbyEnemy(CGrunt* unit) {
     i32 width = m_mapMgr->GetWidth();
     i32 height = m_mapMgr->GetHeight();
     Coord searchTile;
-    unit->GetScreenPos(&searchTile);
+    unit->GetPos(&searchTile);
     ScreenTile(&searchTile);
     return FindNearestEnemyInBox(
         searchTile,
@@ -49,7 +49,7 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
             CGrunt* candidateTarget = FindNearbyEnemy(unit);
             if (candidateTarget != NULL) {
                 Coord targetTile;
-                candidateTarget->GetScreenTile(&targetTile);
+                candidateTarget->GetCurLocation(&targetTile);
                 // The initial chase passes the mask in the arrival-action slot.
                 if (unit->MoveToTile(
                         targetTile.m_x,
@@ -69,7 +69,7 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
 
             if (static_cast<u32>(unit->GetDwell()) > static_cast<u32>(m_idleRerouteDelay)) {
                 Coord currentTile;
-                unit->GetScreenTile(&currentTile);
+                unit->GetCurLocation(&currentTile);
                 RerouteIdleUnit(
                     unit,
                     currentTile.m_x,
@@ -237,8 +237,8 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
                     return true;
                 }
                 goal = unit->DefenderPosition();
-                i32 dx = abs(baseTile.m_x - unit->GetScreenTile().m_x);
-                i32 dy = abs(baseTile.m_y - unit->GetScreenTile().m_y);
+                i32 dx = abs(baseTile.m_x - unit->GetCurLocation().m_x);
+                i32 dy = abs(baseTile.m_y - unit->GetCurLocation().m_y);
                 i32 currentDistanceSquared = SquaredDistance(dx, dy);
                 dx = abs(baseTile.m_x - goal.m_x);
                 dy = abs(baseTile.m_y - goal.m_y);
