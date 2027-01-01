@@ -2783,7 +2783,7 @@ static inline void AdoptBattlezRoute(CGrunt* unit, CPtrList& path) {
     while (pos != NULL) {
         Coord* step = static_cast<Coord*>(path.GetNext(pos));
         if (step != NULL) {
-            unit->AddTailCoord(step);
+            unit->m_coordList.AddTail(step);
         }
     }
     path.RemoveAll();
@@ -2799,14 +2799,13 @@ b32 CCompConAI::RouteUnitTo(
     i32 clearEndpointFlags
 ) {
     CPtrList list(10);
-    CDynamic* sprite = unit->GetSpriteObject();
-    i32 screenX = sprite->m_screenX;
-    if (unit->GetScreenTileX() == goalCol && unit->GetScreenTileY() == goalRow) {
+    if (unit->GetScreenTile().m_x == goalCol && unit->GetScreenTile().m_y == goalRow) {
         return false;
     }
+    Coord start = unit->GetScreenTile();
     if (m_mapMgr->FindPathWithEndpointOverrides(
-            screenX >> TILE_SHIFT_PX,
-            sprite->m_screenY >> TILE_SHIFT_PX,
+            start.m_x,
+            start.m_y,
             goalCol,
             goalRow,
             &list,
