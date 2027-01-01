@@ -299,7 +299,6 @@ b32 CDirectDrawSurface::SaveBmp8(const char* path, CFileImagePal* pal, b32 appen
     return true;
 }
 
-// @early-stop
 RVA(0x00144640, 0x2be)
 b32 CDirectDrawSurface::SaveBmp16(char* path, CFileImagePal* pal, b32 append) {
     if (!IsValid()) {
@@ -364,17 +363,17 @@ b32 CDirectDrawSurface::SaveBmp16(char* path, CFileImagePal* pal, b32 append) {
     file.Write(&bmi, sizeof(bmi));
 
     for (i32 y = GetHeight() - 1; y >= 0; y--) {
-        u16* src = Row16(bytes, y, m_ddsd.lPitch);
-        u8* dst = line;
+        u16* src = Pix16(&bytes[GetRowOffset(y)]);
+        i32 i = 0;
         for (i32 x = 0; x < GetWidth(); x++) {
-            u16 px = *src++;
+            u16 px = src[x];
             u8 r;
             u8 g;
             u8 b;
             UnpackPixel16(px, r, g, b);
-            *dst++ = b;
-            *dst++ = g;
-            *dst++ = r;
+            line[i++] = b;
+            line[i++] = g;
+            line[i++] = r;
         }
         file.Write(line, GetWidth() * 3);
     }
