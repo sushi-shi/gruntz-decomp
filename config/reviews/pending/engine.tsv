@@ -446,3 +446,9 @@ names	field:CDynamic::m_posCache	rename:m_listPos	done: the object's POSITION in
 names	method:CDynamic::ExtentsOverlapAt	rename:MoveRectsOverlapAt	done: the editors' Move Rect of two objects
 names	method:CDynamic::CollisionBits	rename:BumpBits	done: pair of HitBits and AttackBits
 names	field:CDynamic::m_shadow	rename:m_lastDirty	done: the dirty rectangle of the frame before
+constants	return:c:@S@CAniFrameRecord@F@Parse#*$@S@CSoundMgr#*1S#	named	b32 with true and false
+constants	return:c:@S@CDDrawPaletteResource@F@ApplyToFrontSurface#	named	b32 with true and false
+constants	return:c:@S@CDDrawPaletteResource@F@CreatePaletteFromEntries#*$@S@tagPALETTEENTRY#I#	named	b32 with true and false
+constants	return:c:@S@CDDrawPaletteResource@F@CreatePaletteFromRgb#*c#I#	named	b32 with true and false
+constants	return:c:@S@CDDrawPaletteResource@F@CreatePaletteFromTrailingData#*v#I#I#	named	b32 with true and false
+constants	return:c:@S@CDDrawPaletteResource@F@LoadPaletteFromFile#*C#I#	named	b32 with true and false
