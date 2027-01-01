@@ -2859,6 +2859,7 @@ void CPlay::DisplayDebugInfo() {
     surface->GetDirectDrawSurface()->ReleaseDC(hdc);
 }
 
+// @early-stop
 RVA(0x000cf770, 0x35e)
 void CPlay::DrawDebugStats() {
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_SUPPRESS)) {
@@ -3553,6 +3554,7 @@ static inline i32 ReadScrollSpeedRange() {
     return maxSpeed - g_buteMgr.GetInt("Optionz", "MinScrollSpeed");
 }
 
+// @early-stop
 RVA(0x000d12b0, 0x2d5)
 b32 CPlay::LoadScrollSpeedOptions() {
     DATA(0x0024c274)
@@ -5038,6 +5040,7 @@ b32 CPlay::CanCreateGrunt(i32 x, i32 y, i32* outX, i32* outY) {
     return false;
 }
 
+// @early-stop
 RVA(0x000d60b0, 0x2cd)
 b32 CPlay::StartLevelPlay() {
     char sequenceName[64];

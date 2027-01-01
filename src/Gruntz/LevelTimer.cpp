@@ -92,6 +92,7 @@ void CLevelTimer::Term() {
     RESET_TIMER_SPRITES;
 }
 
+// @early-stop
 RVA(0x0009bca0, 0x25d)
 i32 CLevelTimer::Update(unsigned long elapsedMs) {
     static_cast<void>(elapsedMs);

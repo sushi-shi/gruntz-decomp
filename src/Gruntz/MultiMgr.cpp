@@ -668,6 +668,7 @@ b32 CMultiMgr::CheckSyncCRC() {
     return true;
 }
 
+// @early-stop
 RVA(0x000c0590, 0x21c)
 unsigned long CMultiMgr::CalcSyncCRC() {
     i32 sum = 0;

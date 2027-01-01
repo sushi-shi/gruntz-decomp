@@ -1254,6 +1254,7 @@ returnZero:
     return false;
 }
 
+// @early-stop
 RVA(0x0002a570, 0x4c6)
 b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
     CPtrList* coordList = unit->GetCoordList();
@@ -1408,6 +1409,7 @@ void CCompConAI::Deactivate() {
     m_active = false;
 }
 
+// @early-stop
 RVA(0x0002ae00, 0x42e)
 b32 CCompConAI::HandleUnitContact(CGrunt* actor, CGrunt* other) {
     if (other->IsEntranceCommitted() == false) {
@@ -2596,6 +2598,7 @@ b32 CCompConAI::SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, i32 tileX, 
     return false;
 }
 
+// @early-stop
 RVA(0x0002f620, 0x871)
 b32 CCompConAI::GiveRandomResource(CGrunt* unit) {
     if (unit->IsEntranceCommitted() == false) {
@@ -3175,7 +3178,6 @@ b32 CCompConAI::RouteToLinkedSwitch(CGrunt* unit, i32 col, i32 row) {
     return false;
 }
 
-// @early-stop
 RVA(0x00030f20, 0x16d)
 Coord CCompConAI::GetRandomWaypoint(CGrunt* unit, i32 targetPlayerIndex) {
     Coord result;

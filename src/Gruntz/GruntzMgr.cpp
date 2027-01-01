@@ -1394,6 +1394,7 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
     return true;
 }
 
+// @early-stop
 RVA(0x000862f0, 0x4369)
 b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
     switch (nID) {
