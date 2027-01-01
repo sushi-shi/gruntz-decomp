@@ -74,9 +74,8 @@
 
 #define SETDIR(cell, nx, ny)                                                                       \
     do {                                                                                           \
-        newPos.m_y = (ny);                                                                         \
-        newPos.m_x = (nx);                                                                         \
-        this->m_facing = (cell);                                                                   \
+        newPos = Coord((nx), (ny));                                                                \
+        m_facing = (cell);                                                                         \
     } while (0)
 
 #define MV_VEC(V) m_facing = V

@@ -216,6 +216,9 @@ b32 CGrunt::HandleCombatContact(
     return true;
 }
 
+// @early-stop
+// Every call and every referent stands in retail's order; registers and the
+// stack slots of the last third differ.
 RVA(0x000597a0, 0x13c0)
 b32 CGrunt::ApplyCombatHitEffects(
     PickupType attackKind,
@@ -257,7 +260,7 @@ b32 CGrunt::ApplyCombatHitEffects(
     if (attackerPowerupType == GRUNT_DEATHTOUCH) {
         damage = HEALTH_FULL;
     } else if (m_powerupType == GRUNT_REACTIVEARMOR) {
-        damage = static_cast<i32>(static_cast<float>(damage) * 0.25f);
+        damage = static_cast<i32>(static_cast<float>(damage) * DATA_COMPGEN(0x001e999c, 0.25f));
         if (fromProjectile == false) {
             CGrunt* enemy = m_triggerMgr->UnitAt(srcPlayerIndex, srcUnitIndex);
             if (enemy != NULL && enemy->IsEntranceCommitted() != false) {
@@ -516,7 +519,7 @@ b32 CGrunt::ApplyCombatHitEffects(
         return true;
     }
 
-    if (IsAnimationAct("O")) {
+    if (GetAnimationActName() == "O") {
         return true;
     }
 
@@ -558,13 +561,13 @@ b32 CGrunt::ApplyCombatHitEffects(
         }
     } else {
         float slope = static_cast<float>(dy) / dx;
-        if (slope > 2.0f || slope < -2.0f) {
+        if (slope > DATA_COMPGEN(0x001e99a0, 2.0f) || slope < DATA_COMPGEN(0x001e99a4, -2.0f)) {
             if (srcPxY > m_object->m_screenY) {
                 SETDIR(S, m_lastTilePx.m_x, m_lastTilePx.m_y - TILE_SIZE_PX);
             } else {
                 SETDIR(N, m_lastTilePx.m_x, m_lastTilePx.m_y + TILE_SIZE_PX);
             }
-        } else if (slope > 0.5 || slope < -0.5) {
+        } else if (slope > DATA_COMPGEN(0x001e99a8, 0.5) || slope < DATA_COMPGEN(0x001e99b0, -0.5)) {
             if (slope > 0.5) {
                 if (srcPxX > m_object->m_screenX) {
                     SETDIR(SE, m_lastTilePx.m_x - TILE_SIZE_PX, m_lastTilePx.m_y - TILE_SIZE_PX);
@@ -591,11 +594,10 @@ b32 CGrunt::ApplyCombatHitEffects(
     CMapMgr* grid = g_gameReg->GetMapMgr();
     i32 newTileY = newPos.m_y >> TILE_SHIFT_PX;
     i32 newTileX = newPos.m_x >> TILE_SHIFT_PX;
-    i32 tileX = m_lastTilePx.m_x >> TILE_SHIFT_PX;
-    i32 tileY = m_lastTilePx.m_y >> TILE_SHIFT_PX;
+    Coord tile = ScreenTile(LastTilePx());
     if (!grid->CanStepBetween(
-            tileX,
-            tileY,
+            tile.m_x,
+            tile.m_y,
             newTileX,
             newTileY,
             blockedMask,
@@ -607,27 +609,22 @@ b32 CGrunt::ApplyCombatHitEffects(
     if (m_arrivalPending == false) {
         m_triggerMgr->ApplySwitch(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
     }
-    CGruntzMapMgr* oldGrid = g_gameReg->GetMapMgr();
-    i32 ox = m_lastTilePx.m_x >> TILE_SHIFT_PX;
-    i32 oy = m_lastTilePx.m_y >> TILE_SHIFT_PX;
-    oldGrid->ReleaseCellOccupancy(ox, oy);
-
-    CGruntzMapMgr* newGrid = g_gameReg->GetMapMgr();
-    newGrid->AcquireCellOccupancy(newTileX, newTileY, m_playerIndex, m_unitIndex);
+    Coord oldTile = ScreenTile(LastTilePx());
+    g_gameReg->GetMapMgr()->ReleaseCellOccupancy(oldTile.m_x, oldTile.m_y);
+    g_gameReg->GetMapMgr()
+        ->AcquireCellOccupancy(newTileX, newTileY, GetPlayerIndex(), GetUnitIndex());
 
     if (!CoordsEmpty()) {
-        m_coordList.AddHead(g_coordPool.PopCopy(
+        AddHeadCoord(g_coordPool.PopCopy(
             Coord(m_lastTilePx.m_x >> TILE_SHIFT_PX, m_lastTilePx.m_y >> TILE_SHIFT_PX)
         ));
     }
 
     m_lastTilePx = newPos;
     SET_ANIMATION_ACT("O");
-    double distanceX = static_cast<double>(m_lastTilePx.m_x);
-    distanceX -= m_object->m_screenX;
-    double distanceY = static_cast<double>(m_lastTilePx.m_y);
-    distanceY -= m_object->m_screenY;
-    double distance = sqrt(SQR(distanceX) + SQR(distanceY));
+    double distanceX = m_lastTilePx.m_x - m_object->m_screenX;
+    double distanceY = m_lastTilePx.m_y - m_object->m_screenY;
+    double distance = sqrt(distanceX * distanceX + distanceY * distanceY);
     m_moveSpeed =
         distance / static_cast<double>(g_buteMgr.GetDword("Grunt", "KnockBackTimePerTile", 200));
     m_movePosX = static_cast<double>(m_object->m_screenX);
