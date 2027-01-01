@@ -22,7 +22,7 @@ the incremental linker's table. Then
 
 import bisect
 from collections import Counter, defaultdict
-from itertools import groupby
+from itertools import groupby, zip_longest
 import re
 import struct
 from typing import NamedTuple
@@ -63,7 +63,6 @@ class Image:
     """A PE image cut into things by the map of its link."""
 
     def __init__(self, data, text):
-        self.data = data
         pe, = struct.unpack_from('<I', data, 0x3C)
         count, = struct.unpack_from('<H', data, pe + 6)
         optional = pe + 24
@@ -141,9 +140,9 @@ class Image:
         addresses = set(self.addresses)
         records = {at for at, known in names.items()
                    if any(name.startswith('??_R4') for name, *_rest in known)}
-        starts = {}             # first address: (its names, kind, section, object)
+        starts = {}             # first address: (its names, kind, object)
         for section, (first, last, _data) in self.sections.items():
-            starts[first] = ((section,), None, section, '')
+            starts[first] = ((section,), None, '')
             for at in [at for at in names if first <= at < last]:
                 known, start = tuple(sorted({name for name, *_rest in names[at]})), at
                 what = (kind(known, self.read(at, at + 7) if section == '.text' else b'')
@@ -152,12 +151,12 @@ class Image:
                 if (what == VTABLE and at - 4 in addresses and at - 4 not in names
                         and self._pointer(at - 4) in records):
                     start -= 4              # the locator belongs to the vtable
-                starts[start] = (known, what, section, names[at][0][1])
+                starts[start] = (known, what, names[at][0][1])
         self._jumps(names, starts)
         edges = sorted([*starts, *(last for _first, last, _data in self.sections.values())])
         seen, things, groups = Counter(), [], [at for at, _name in self.groups]
         for start in sorted(starts):
-            known, what, _section, owner = starts[start]
+            known, what, owner = starts[start]
             group = self.groups[bisect.bisect_right(groups, start) - 1][1]
             seen[known] += 1
             things.append(Thing((known, seen[known]), start,
@@ -176,10 +175,10 @@ class Image:
         while at + 5 <= last and data[at - first] == 0xE9 and at not in names:
             target = at + 5 + struct.unpack_from('<i', data, at - first + 1)[0]
             leads = sorted(name for name, *_rest in names.get(target, [(f'0x{target:x}',)]))
-            starts[at] = ((JUMP, *leads), JUMP, '.text', '')
+            starts[at] = ((JUMP, *leads), JUMP, '')
             at += 5
         if at > table and at < last and at not in starts:
-            starts[at] = (('behind the jumps',), None, '.text', '')
+            starts[at] = (('behind the jumps',), None, '')
 
     def _pointer(self, at):
         return struct.unpack('<I', self.read(at, at + 4))[0] - self.base
@@ -261,7 +260,7 @@ def compare(ours, theirs):
         if not (ours.of[key].pulled and theirs.of[key].pulled):
             return f'{_named(key)} is another object\'s', {}
     lines, members = zip(*(_steady(image, kept) for image in (ours, theirs)))
-    first = next((mine for mine, other in zip(*lines) if mine != other), None) or next(
+    first = next((mine or other for mine, other in zip_longest(*lines) if mine != other), None) or next(
         (run[0] for run in members[0] - members[1]), None)
     if first:
         return f'{_named(first)} stands in another order', {}
