@@ -145,6 +145,8 @@ b32 CKeyboardDevice::Poll() {
         if (buf[m_keyBindings[IDX(INPUT_BINDING_BUTTON7)]] & DINPUT_STATE_PRESSED) {
             m_pressedButtons |= IDX(INPUT_BUTTON7);
         }
+        // Retail bug: the keys bound to the four directions are not used here; the arrow keys are
+        // read whatever the bindings say. The branch above goes by the bindings.
         if (buf[DIK_LEFT] & DINPUT_STATE_PRESSED) {
             m_pressedButtons |= IDX(INPUT_LEFT);
         }

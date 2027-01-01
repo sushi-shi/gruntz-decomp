@@ -11,6 +11,8 @@ b32 CInputDeviceGroup::FillFrom(CGameDevice** src, i32 n, i32 unused) {
     if (src == NULL) {
         return false;
     }
+    // Retail bug: exactly INPUT_GROUP_MAX_DEVICES devices are refused, though the group has room
+    // for them and Add takes the last one.
     if (n >= INPUT_GROUP_MAX_DEVICES) {
         return false;
     }

@@ -61,6 +61,8 @@ void* CInputDevice::ReadState() {
             CDirectInputMgr::ReportError(INPUTDEVICE_FILE, 132, hr);
             return NULL;
         }
+        // Retail bug: once the device is taken back its state is not read again, so the caller gets
+        // what the buffer held before. PollDevice does it right and polls a second time.
         if (!Acquire()) {
             return NULL;
         }
@@ -201,6 +203,8 @@ b32 CInputDevice::PollDevice() {
         }
         hr = m_device2->Poll();
     }
+    // Retail bug: a device that needs no polling answers DI_NOEFFECT, which is a success. The
+    // library takes it for an error, and the state of such a joystick is never read.
     if (hr != DI_OK) {
         CDirectInputMgr::ReportError(INPUTDEVICE_FILE, 485, hr);
     }
