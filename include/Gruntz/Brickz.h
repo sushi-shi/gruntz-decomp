@@ -16,30 +16,30 @@
 
 class CStatsMgr;
 struct tagRECT;
-struct BrickzNode;
+struct PATHNODE;
 
 struct BrickzCellNode {
-    BrickzNode* m_searchNode;
+    PATHNODE* m_searchNode;
     BrickzCellNode* m_cellPrev;
     BrickzCellNode* m_cellNext;
 };
 
-struct BrickzNode {
+struct PATHNODE {
     i32 m_col;
     i32 m_row;
     i32 m_gCost;
     i32 m_hCost;
     i32 m_fCost;
-    BrickzNode* m_openNext;
-    BrickzNode* m_openPrev;
+    PATHNODE* m_openNext;
+    PATHNODE* m_openPrev;
 
-    BrickzNode* m_parent;
+    PATHNODE* m_parent;
     BrickzCellNode* m_cellLink;
 };
 
-inline BrickzNode* CPathList::Pop() {
-    BrickzNode* node = m_freeList;
-    BrickzNode* next = node->m_openNext;
+inline PATHNODE* CPathList::Pop() {
+    PATHNODE* node = m_freeList;
+    PATHNODE* next = node->m_openNext;
     if (next == NULL) {
         node = NULL;
     } else {
@@ -49,7 +49,7 @@ inline BrickzNode* CPathList::Pop() {
     return node;
 }
 
-inline void CPathList::Push(BrickzNode* node) {
+inline void CPathList::Push(PATHNODE* node) {
     node->m_openNext = m_freeList;
     node->m_openPrev = NULL;
     m_freeList->m_openPrev = node;

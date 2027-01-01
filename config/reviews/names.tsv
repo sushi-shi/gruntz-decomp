@@ -2120,19 +2120,19 @@ field:BrickzCell::m_typeCode	field	BrickzCell::m_typeCode	include/Gruntz/Brickz.
 field:BrickzCellNode::m_cellNext	field	BrickzCellNode::m_cellNext	include/Gruntz/Brickz.h	17	ours				a9341dc4e79d	pending	
 field:BrickzCellNode::m_cellPrev	field	BrickzCellNode::m_cellPrev	include/Gruntz/Brickz.h	17	ours				a9341dc4e79d	pending	
 field:BrickzCellNode::m_searchNode	field	BrickzCellNode::m_searchNode	include/Gruntz/Brickz.h	6	ours				a9341dc4e79d	pending	
-field:BrickzNode::m_cellLink	field	BrickzNode::m_cellLink	include/Gruntz/Brickz.h	4	ours				a9341dc4e79d	pending	
-field:BrickzNode::m_col	field	BrickzNode::m_col	include/Gruntz/Brickz.h	11	ours				a9341dc4e79d	pending	
-field:BrickzNode::m_fCost	field	BrickzNode::m_fCost	include/Gruntz/Brickz.h	6	ours				a9341dc4e79d	pending	
-field:BrickzNode::m_gCost	field	BrickzNode::m_gCost	include/Gruntz/Brickz.h	9	ours				a9341dc4e79d	pending	
-field:BrickzNode::m_hCost	field	BrickzNode::m_hCost	include/Gruntz/Brickz.h	4	ours				a9341dc4e79d	pending	
-field:BrickzNode::m_openNext	field	BrickzNode::m_openNext	include/Gruntz/Brickz.h	28	ours				a9341dc4e79d	pending	
-field:BrickzNode::m_openPrev	field	BrickzNode::m_openPrev	include/Gruntz/Brickz.h	29	ours				a9341dc4e79d	pending	
-field:BrickzNode::m_parent	field	BrickzNode::m_parent	include/Gruntz/Brickz.h	5	ours				a9341dc4e79d	pending	
-field:BrickzNode::m_row	field	BrickzNode::m_row	include/Gruntz/Brickz.h	11	ours				a9341dc4e79d	pending	
+field:PATHNODE::m_cellLink	field	PATHNODE::m_cellLink	include/Gruntz/Brickz.h	4	ours				a9341dc4e79d	pending	
+field:PATHNODE::m_col	field	PATHNODE::m_col	include/Gruntz/Brickz.h	11	ours				a9341dc4e79d	pending	
+field:PATHNODE::m_fCost	field	PATHNODE::m_fCost	include/Gruntz/Brickz.h	6	ours				a9341dc4e79d	pending	
+field:PATHNODE::m_gCost	field	PATHNODE::m_gCost	include/Gruntz/Brickz.h	9	ours				a9341dc4e79d	pending	
+field:PATHNODE::m_hCost	field	PATHNODE::m_hCost	include/Gruntz/Brickz.h	4	ours				a9341dc4e79d	pending	
+field:PATHNODE::m_openNext	field	PATHNODE::m_openNext	include/Gruntz/Brickz.h	28	ours				a9341dc4e79d	pending	
+field:PATHNODE::m_openPrev	field	PATHNODE::m_openPrev	include/Gruntz/Brickz.h	29	ours				a9341dc4e79d	pending	
+field:PATHNODE::m_parent	field	PATHNODE::m_parent	include/Gruntz/Brickz.h	5	ours				a9341dc4e79d	pending	
+field:PATHNODE::m_row	field	PATHNODE::m_row	include/Gruntz/Brickz.h	11	ours				a9341dc4e79d	pending	
 macro:MAP_CELL_FLAGS_AT_UNCHECKED	macro	MAP_CELL_FLAGS_AT_UNCHECKED	include/Gruntz/Brickz.h	0	ours				c889727bc10a	pending	
 struct:BrickzCell	struct	BrickzCell	include/Gruntz/Brickz.h	55	ours			not judged: no destructor or default constructor has a jump	c6fb66e0ea0a	pending	
 struct:BrickzCellNode	struct	BrickzCellNode	include/Gruntz/Brickz.h	25	ours			not judged: no destructor or default constructor has a jump	c6fb66e0ea0a	pending	
-struct:BrickzNode	struct	BrickzNode	include/Gruntz/Brickz.h	47	ours			not judged: no destructor or default constructor has a jump	c6fb66e0ea0a	rename:PATHNODE	jump table: with this struct seven member functions of CMapMgr fit their slots under plain names (PopOpen, PushOpen, AddToClosed, GetOpenNode, GetClosedNode, RemoveFromOpen, RemoveFromClosed; 0.02% to 1.26% each), the best other of 733,000 type names reaches three; defined in Brickz.h
+struct:PATHNODE	struct	PATHNODE	include/Gruntz/Brickz.h	47	ours			not judged: no destructor or default constructor has a jump	c6fb66e0ea0a	proven	jump table: with this struct seven member functions of CMapMgr fit their slots under plain names (PopOpen, PushOpen, AddToClosed, GetOpenNode, GetClosedNode, RemoveFromOpen, RemoveFromClosed; 0.02% to 1.26% each), the best other of 733,000 type names reaches three
 file:BrickzNeighborMacros.h	file	BrickzNeighborMacros.h	include/Gruntz/BrickzNeighborMacros.h	106	ours				668608b5b6a2	pending	
 macro:BRICKZ_OPPOSITE_NEIGHBORS_OPEN	macro	BRICKZ_OPPOSITE_NEIGHBORS_OPEN	include/Gruntz/BrickzNeighborMacros.h	2	ours				e4afec891f4d	pending	
 macro:DECLARE_BRICKZ_NEIGHBORS	macro	DECLARE_BRICKZ_NEIGHBORS	include/Gruntz/BrickzNeighborMacros.h	1	ours				e4afec891f4d	pending	
@@ -5490,7 +5490,7 @@ method:CClosedList::Init	method	CClosedList::Init	include/Gruntz/MapMgr.h	1	ours
 method:CClosedList::Pop	method	CClosedList::Pop	include/Gruntz/MapMgr.h	1	ours			not judged: no retail address	23ce534dbc37	keep	takes a free record; body in Brickz.h
 method:CClosedList::Push	method	CClosedList::Push	include/Gruntz/MapMgr.h	2	ours			not judged: no retail address	23ce534dbc37	keep	gives a record back; body in Brickz.h
 method:CClosedList::Term	method	CClosedList::Term	include/Gruntz/MapMgr.h	2	ours			fits	23ce534dbc37	proven	jump table: common to the managers (was Free)
-method:CMapMgr::AddToClosed	method	CMapMgr::AddToClosed	include/Gruntz/MapMgr.h	1	ours			out	23ce534dbc37	proven	jump table: fits 0x9f470 with struct PATHNODE, as six other members do
+method:CMapMgr::AddToClosed	method	CMapMgr::AddToClosed	include/Gruntz/MapMgr.h	1	ours			fits	23ce534dbc37	proven	jump table: fits 0x9f470 with struct PATHNODE, as six other members do
 method:CMapMgr::AllocGrid	method	CMapMgr::AllocGrid	include/Gruntz/MapMgr.h	1	ours			out	23ce534dbc37	rename:Init	jump table: int CMapMgr::Init(unsigned long,unsigned long,void (*)()) fits 0x9ea60 (0.27%), the fourth Init(unsigned long...) of these classes; called from BrickzLoad.cpp
 method:CMapMgr::Archive	method	CMapMgr::Archive	include/Gruntz/MapMgr.h	1	ours			fits	23ce534dbc37	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CMapMgr::CanStepBetween	method	CMapMgr::CanStepBetween	include/Gruntz/MapMgr.h	4	ours			not judged: no retail address	23ce534dbc37	keep	our name; the test of a step between two cells, body in Brickz.h
@@ -5506,9 +5506,9 @@ method:CMapMgr::DeleteOpen	method	CMapMgr::DeleteOpen	include/Gruntz/MapMgr.h	2	
 method:CMapMgr::ExpandNeighbor	method	CMapMgr::ExpandNeighbor	include/Gruntz/MapMgr.h	8	ours			out	23ce534dbc37	keep	one step of the search from a node; the jump table refuses it and gives no single name back
 method:CMapMgr::FindPath	method	CMapMgr::FindPath	include/Gruntz/MapMgr.h	1	ours			out	23ce534dbc37	keep	finds a path between two cells; the jump table refuses the name with the three mask types tried
 method:CMapMgr::FindPathWithEndpointOverrides	method	CMapMgr::FindPathWithEndpointOverrides	include/Gruntz/MapMgr.h	16	ours			out	23ce534dbc37	keep	lifts the flags of the two ends before the search; body in Brickz.cpp; no single name given back
-method:CMapMgr::GetClosedNode	method	CMapMgr::GetClosedNode	include/Gruntz/MapMgr.h	0	ours			out	23ce534dbc37	proven	jump table: fits 0x9f540 with struct PATHNODE, as six other members do
+method:CMapMgr::GetClosedNode	method	CMapMgr::GetClosedNode	include/Gruntz/MapMgr.h	0	ours			fits	23ce534dbc37	proven	jump table: fits 0x9f540 with struct PATHNODE, as six other members do
 method:CMapMgr::GetHeight	method	CMapMgr::GetHeight	include/Gruntz/MapMgr.h	38	ours			not judged: no retail address	23ce534dbc37	keep	returns m_height
-method:CMapMgr::GetOpenNode	method	CMapMgr::GetOpenNode	include/Gruntz/MapMgr.h	1	ours			out	23ce534dbc37	proven	jump table: fits 0x9f500 with struct PATHNODE, as six other members do
+method:CMapMgr::GetOpenNode	method	CMapMgr::GetOpenNode	include/Gruntz/MapMgr.h	1	ours			fits	23ce534dbc37	proven	jump table: fits 0x9f500 with struct PATHNODE, as six other members do
 method:CMapMgr::GetSearchBounds	method	CMapMgr::GetSearchBounds	include/Gruntz/MapMgr.h	3	ours			not judged: no retail address	23ce534dbc37	keep	returns m_bounds
 method:CMapMgr::GetWidth	method	CMapMgr::GetWidth	include/Gruntz/MapMgr.h	42	ours			not judged: no retail address	23ce534dbc37	keep	returns m_width
 method:CMapMgr::InSearchBounds	method	CMapMgr::InSearchBounds	include/Gruntz/MapMgr.h	3	ours			not judged: no retail address	23ce534dbc37	keep	tests a cell against m_bounds
@@ -5517,10 +5517,10 @@ method:CMapMgr::IsClaimCandidate	method	CMapMgr::IsClaimCandidate	include/Gruntz
 method:CMapMgr::LineIsClear	method	CMapMgr::LineIsClear	include/Gruntz/MapMgr.h	0	ours			out	23ce534dbc37	keep	walks a straight line of cells; no caller
 method:CMapMgr::Load	method	CMapMgr::Load	include/Gruntz/MapMgr.h	1	ours			fits	23ce534dbc37	proven	jump table: fits
 method:CMapMgr::ObjectIdAt	method	CMapMgr::ObjectIdAt	include/Gruntz/MapMgr.h	10	ours			not judged: no retail address	23ce534dbc37	keep	object id kept in a cell
-method:CMapMgr::PopOpen	method	CMapMgr::PopOpen	include/Gruntz/MapMgr.h	1	ours			out	23ce534dbc37	proven	jump table: fits 0x9f430 with struct PATHNODE, as six other members do
-method:CMapMgr::PushOpen	method	CMapMgr::PushOpen	include/Gruntz/MapMgr.h	4	ours			out	23ce534dbc37	proven	jump table: fits 0x9f370 with struct PATHNODE, as six other members do
-method:CMapMgr::RemoveFromClosed	method	CMapMgr::RemoveFromClosed	include/Gruntz/MapMgr.h	3	ours			out	23ce534dbc37	proven	jump table: fits 0x9f710 with struct PATHNODE, as six other members do
-method:CMapMgr::RemoveFromOpen	method	CMapMgr::RemoveFromOpen	include/Gruntz/MapMgr.h	1	ours			out	23ce534dbc37	proven	jump table: fits 0x9f690 with struct PATHNODE, as six other members do
+method:CMapMgr::PopOpen	method	CMapMgr::PopOpen	include/Gruntz/MapMgr.h	1	ours			fits	23ce534dbc37	proven	jump table: fits 0x9f430 with struct PATHNODE, as six other members do
+method:CMapMgr::PushOpen	method	CMapMgr::PushOpen	include/Gruntz/MapMgr.h	4	ours			fits	23ce534dbc37	proven	jump table: fits 0x9f370 with struct PATHNODE, as six other members do
+method:CMapMgr::RemoveFromClosed	method	CMapMgr::RemoveFromClosed	include/Gruntz/MapMgr.h	3	ours			fits	23ce534dbc37	proven	jump table: fits 0x9f710 with struct PATHNODE, as six other members do
+method:CMapMgr::RemoveFromOpen	method	CMapMgr::RemoveFromOpen	include/Gruntz/MapMgr.h	1	ours			fits	23ce534dbc37	proven	jump table: fits 0x9f690 with struct PATHNODE, as six other members do
 method:CMapMgr::Save	method	CMapMgr::Save	include/Gruntz/MapMgr.h	1	ours			fits	23ce534dbc37	proven	jump table: fits
 method:CMapMgr::SetObjectIdAt	method	CMapMgr::SetObjectIdAt	include/Gruntz/MapMgr.h	13	ours			not judged: no retail address	23ce534dbc37	keep	stores an object id in a cell
 method:CMapMgr::Term	method	CMapMgr::Term	include/Gruntz/MapMgr.h	2	ours			fits	23ce534dbc37	proven	jump table: 11 of 11, the family Term (was Reset)

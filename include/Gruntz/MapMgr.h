@@ -12,7 +12,7 @@
 
 struct BrickzCell;
 struct BrickzCellNode;
-struct BrickzNode;
+struct PATHNODE;
 class CWap;
 struct tagRECT;
 
@@ -33,11 +33,11 @@ public:
     ~CPathList();
     b32 Init(unsigned long count);
     void Term();
-    inline BrickzNode* Pop();
-    inline void Push(BrickzNode* node);
+    inline PATHNODE* Pop();
+    inline void Push(PATHNODE* node);
 
-    BrickzNode* m_freeList;
-    BrickzNode* m_storage;
+    PATHNODE* m_freeList;
+    PATHNODE* m_storage;
     u32 m_count;
 };
 
@@ -125,16 +125,16 @@ public:
     ) const;
 
 protected:
-    b32 ExpandNeighbor(BrickzNode* node, i32 dx, i32 dy, i32 cost, b32 diagonal);
-    b32 PushOpen(BrickzNode* node);
-    BrickzNode* PopOpen();
-    void AddToClosed(BrickzNode* node);
-    BrickzNode* GetOpenNode(i32 col, i32 row);
-    BrickzNode* GetClosedNode(i32 col, i32 row);
+    b32 ExpandNeighbor(PATHNODE* node, i32 dx, i32 dy, i32 cost, b32 diagonal);
+    b32 PushOpen(PATHNODE* node);
+    PATHNODE* PopOpen();
+    void AddToClosed(PATHNODE* node);
+    PATHNODE* GetOpenNode(i32 col, i32 row);
+    PATHNODE* GetClosedNode(i32 col, i32 row);
     void DeleteOpen();
     void DeleteClosed();
-    void RemoveFromOpen(BrickzNode* node);
-    void RemoveFromClosed(BrickzNode* node, b32 recycleNode);
+    void RemoveFromOpen(PATHNODE* node);
+    void RemoveFromClosed(PATHNODE* node, b32 recycleNode);
 
 public:
     BrickzCell* m_cellPool;
@@ -142,7 +142,7 @@ public:
     u32 m_width;
     u32 m_height;
     u32 m_cellCount;
-    BrickzNode* m_openList;
+    PATHNODE* m_openList;
     // @identity-TODO: initialized and reset to zero; path searches never read it.
     i32 m_unused;
     Coord m_start;
