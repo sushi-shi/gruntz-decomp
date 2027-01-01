@@ -343,7 +343,6 @@ b32 CAniAdvanceCursor::Serialize(CArchiver* ar) {
     return true;
 }
 
-// @early-stop
 RVA(0x0015ca70, 0x15b)
 b32 CAniAdvanceCursor::Deserialize(CArchiver* ar) {
     if (ar == NULL) {
@@ -374,7 +373,7 @@ b32 CAniAdvanceCursor::Deserialize(CArchiver* ar) {
             m_finished = false;
             m_recordDurationRemaining = 0;
             m_currentEventCode = m_pendingEventCode;
-            m_pendingEventCode = m_currentRecord->m_eventCode;
+            SetPendingEventCode(m_currentRecord->m_eventCode);
         }
     }
     return true;
