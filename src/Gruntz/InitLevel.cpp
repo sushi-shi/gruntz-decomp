@@ -20,15 +20,23 @@
 #include <stdio.h>
 #include <string.h>
 
-DATA(0x0021139c)
-CInitLevel* g_pAreaMgr = &g_areaMgr;
+GZ_ENUM_CONST_BEGIN(ObjectKeyPrefix)
+    OBJECT_KEY_PREFIX_LENGTH = sizeof("OBJECTZ_") - 1
+GZ_ENUM_CONST_END(ObjectKeyPrefix)
 
-RVA_DYNINIT(0x00099b60, 0xa, g_areaMgr)
-RVA_DYNINIT(0x00099b80, 0xa, g_areaMgr)
-RVA_DYNINIT(0x00099be0, 0xe, g_areaMgr)
-RVA_DYNINIT(0x00099c00, 0xa, g_areaMgr)
+static inline b32 IsObjectKey(LPCTSTR key) {
+    return strncmp(key, "OBJECTZ_", OBJECT_KEY_PREFIX_LENGTH) == 0;
+}
+
+DATA(0x0021139c)
+CInitLevel* g_pAreaMgr = &g_initLevel;
+
+RVA_DYNINIT(0x00099b60, 0xa, g_initLevel)
+RVA_DYNINIT(0x00099b80, 0xa, g_initLevel)
+RVA_DYNINIT(0x00099be0, 0xe, g_initLevel)
+RVA_DYNINIT(0x00099c00, 0xa, g_initLevel)
 DATA(0x002459b0)
-CInitLevel g_areaMgr;
+CInitLevel g_initLevel;
 
 RVA(0x00099ba0, 0x29)
 CInitLevel::CInitLevel() {
@@ -37,26 +45,26 @@ CInitLevel::CInitLevel() {
 
 RVA(0x00099c20, 0x5f)
 CInitLevel::~CInitLevel() {
-    Reset();
+    Clear();
 }
 
 RVA_COMPGEN(0x00099ca0, 0x49, ??1CSetList@@QAE@XZ)
 
 RVA(0x00099d10, 0x20)
-i32 InitLevel(i32 levelIndex) {
-    g_areaMgr.Reset();
-    return g_areaMgr.Init(levelIndex) != 0;
+b32 InitLevel(i32 levelIndex) {
+    g_initLevel.Clear();
+    return g_initLevel.Init(levelIndex) != 0;
 }
 
 RVA(0x00099d40, 0x2c0)
-i32 CInitLevel::Init(i32 index) {
+b32 CInitLevel::Init(i32 index) {
     QuestLevel level = static_cast<QuestLevel>(index);
     if (level <= QUESTLEVEL_NONE || level > QUESTLEVEL_TRAINING_LAST) {
-        return 0;
+        return false;
     }
-    Reset();
+    Clear();
     m_currentLevelIndex = index;
-    i32 result = 0;
+    b32 result = false;
     switch (level) {
         case QUESTLEVEL_AREA1_STAGE1:
             result = InitLevel1();
@@ -183,7 +191,7 @@ i32 CInitLevel::Init(i32 index) {
 }
 
 RVA(0x0009a0b0, 0x7)
-void CInitLevel::Reset() {
+void CInitLevel::Clear() {
     m_currentLevelIndex = 0;
 }
 
@@ -196,7 +204,7 @@ CSetInfo* CSetList::GetSetInfo(CString name, b32 allowPrefixMatch) {
         if (e == NULL) {
             continue;
         }
-        if (allowPrefixMatch != false) {
+        if (allowPrefixMatch) {
             CString nm = e->GetSetString();
             if (strncmp(nm, name, nm.GetLength()) == 0) {
                 return e;
@@ -261,26 +269,26 @@ RVA_COMPGEN(0x0009a4a0, 0x5, ??1CSetInfo@@QAE@XZ)
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0009a4c0, 0x3e)
-i32 CInitLevel::LoadObjectResources(CWap* surfaceMgr, CRezDir* src) {
+b32 CInitLevel::LoadObjectResources(CWap* surfaceMgr, CRezDir* src) {
     if (surfaceMgr == NULL) {
-        return 0;
+        return false;
     }
     LoadObjectImages(surfaceMgr, src);
     LoadObjectSounds(surfaceMgr, src);
     LoadObjectAnis(surfaceMgr, src);
-    return 1;
+    return true;
 }
 
 RVA(0x0009a510, 0x275)
-i32 CInitLevel::LoadObjectImages(CWap* surfaceMgr, CRezDir* src) {
+b32 CInitLevel::LoadObjectImages(CWap* surfaceMgr, CRezDir* src) {
     if (surfaceMgr == NULL) {
-        return 0;
+        return false;
     }
     m_objectResources.UnMarkSets();
 
     CMapStringToOb* registryMap = &surfaceMgr->GetImageRegistry()->m_imageSetsByName;
     if (registryMap == NULL) {
-        return 0;
+        return false;
     }
 
     CPtrList toRemove;
@@ -289,7 +297,7 @@ i32 CInitLevel::LoadObjectImages(CWap* surfaceMgr, CRezDir* src) {
         CString key;
         CObject* workerObject = NULL;
         registryMap->GetNextAssoc(pos, key, workerObject);
-        if (strncmp(static_cast<LPCTSTR>(key), "OBJECTZ_", 8) == 0) {
+        if (IsObjectKey(key)) {
             CSetInfo* resourceEntry = m_objectResources.FindSetInfo(key);
             if (resourceEntry != NULL) {
                 resourceEntry->m_resourcePresent = true;
@@ -306,16 +314,15 @@ i32 CInitLevel::LoadObjectImages(CWap* surfaceMgr, CRezDir* src) {
     }
     toRemove.RemoveAll();
 
-    CSetList* resources = &m_objectResources;
-    CSetInfo* resourceEntry = resources->FirstEntry();
+    CSetInfo* resourceEntry = m_objectResources.FirstEntry();
     while (resourceEntry != NULL) {
-        if (resourceEntry->m_resourcePresent == false) {
-            char resourcePath[0x80];
+        if (!resourceEntry->m_resourcePresent) {
+            char resourcePath[128];
             g_resourceInstallActive = true;
             sprintf(resourcePath, "IMAGEZ_%s", static_cast<LPCTSTR>(resourceEntry->GetRezString()));
             CRezDir* resourceTree = src->GetDirFromPath(resourcePath);
             if (resourceTree == NULL) {
-                return 0;
+                return false;
             }
             surfaceMgr->GetImageRegistry()->LoadImageSetsFromTree(
                 resourceTree,
@@ -326,9 +333,9 @@ i32 CInitLevel::LoadObjectImages(CWap* surfaceMgr, CRezDir* src) {
             g_resourceInstallActive = false;
             resourceEntry->m_resourcePresent = true;
         }
-        resourceEntry = resources->NextEntry();
+        resourceEntry = m_objectResources.NextEntry();
     }
-    return 1;
+    return true;
 }
 
 RVA(0x0009a830, 0xa4)
@@ -338,23 +345,23 @@ CString CSetInfo::GetRezString() {
     if (len == 0) {
         return tmp;
     }
-    if (len <= 8) {
+    if (len <= OBJECT_KEY_PREFIX_LENGTH) {
         return tmp;
     }
-    tmp = static_cast<const char*>(m_name) + 8;
+    tmp = static_cast<const char*>(m_name) + OBJECT_KEY_PREFIX_LENGTH;
     return tmp;
 }
 
 RVA(0x0009a910, 0x261)
-i32 CInitLevel::LoadObjectSounds(CWap* surfaceMgr, CRezDir* src) {
+b32 CInitLevel::LoadObjectSounds(CWap* surfaceMgr, CRezDir* src) {
     if (surfaceMgr == NULL) {
-        return 0;
+        return false;
     }
     m_objectResources.UnMarkSets();
 
     CMapStringToPtr* registryMap = &surfaceMgr->SoundRegistry()->m_cues;
     if (registryMap == NULL) {
-        return 0;
+        return false;
     }
 
     CPtrList toRemove;
@@ -363,7 +370,7 @@ i32 CInitLevel::LoadObjectSounds(CWap* surfaceMgr, CRezDir* src) {
         CString key;
         CSound* cue = NULL;
         MapGetNext(*registryMap, pos, key, cue);
-        if (strncmp(static_cast<LPCTSTR>(key), "OBJECTZ_", 8) == 0) {
+        if (IsObjectKey(key)) {
             CSetInfo* resourceEntry = m_objectResources.FindSetInfo(key);
             if (resourceEntry != NULL) {
                 resourceEntry->m_resourcePresent = true;
@@ -380,15 +387,14 @@ i32 CInitLevel::LoadObjectSounds(CWap* surfaceMgr, CRezDir* src) {
     }
     toRemove.RemoveAll();
 
-    CSetList* resources = &m_objectResources;
-    CSetInfo* resourceEntry = resources->FirstEntry();
+    CSetInfo* resourceEntry = m_objectResources.FirstEntry();
     while (resourceEntry != NULL) {
-        if (resourceEntry->m_resourcePresent == false) {
-            char resourcePath[0x80];
+        if (!resourceEntry->m_resourcePresent) {
+            char resourcePath[128];
             sprintf(resourcePath, "SOUNDZ_%s", static_cast<LPCTSTR>(resourceEntry->GetRezString()));
             CRezDir* resourceTree = src->GetDirFromPath(resourcePath);
             if (resourceTree == NULL) {
-                return 0;
+                return false;
             }
             surfaceMgr->SoundRegistry()->LoadFromTree(
                 resourceTree,
@@ -398,21 +404,21 @@ i32 CInitLevel::LoadObjectSounds(CWap* surfaceMgr, CRezDir* src) {
             TRACE("%s\n", static_cast<LPCTSTR>(resourceEntry->GetSetString()));
             resourceEntry->m_resourcePresent = true;
         }
-        resourceEntry = resources->NextEntry();
+        resourceEntry = m_objectResources.NextEntry();
     }
-    return 1;
+    return true;
 }
 
 RVA(0x0009ac20, 0x261)
-i32 CInitLevel::LoadObjectAnis(CWap* surfaceMgr, CRezDir* src) {
+b32 CInitLevel::LoadObjectAnis(CWap* surfaceMgr, CRezDir* src) {
     if (surfaceMgr == NULL) {
-        return 0;
+        return false;
     }
     m_objectResources.UnMarkSets();
 
     CMapStringToPtr* registryMap = &surfaceMgr->GetAnimationRegistry()->m_animations;
     if (registryMap == NULL) {
-        return 0;
+        return false;
     }
 
     CPtrList toRemove;
@@ -421,7 +427,7 @@ i32 CInitLevel::LoadObjectAnis(CWap* surfaceMgr, CRezDir* src) {
         CString key;
         CAni* animation = NULL;
         MapGetNext(*registryMap, pos, key, animation);
-        if (strncmp(static_cast<LPCTSTR>(key), "OBJECTZ_", 8) == 0) {
+        if (IsObjectKey(key)) {
             CSetInfo* resourceEntry = m_objectResources.FindSetInfo(key);
             if (resourceEntry != NULL) {
                 resourceEntry->m_resourcePresent = true;
@@ -438,15 +444,14 @@ i32 CInitLevel::LoadObjectAnis(CWap* surfaceMgr, CRezDir* src) {
     }
     toRemove.RemoveAll();
 
-    CSetList* resources = &m_objectResources;
-    CSetInfo* resourceEntry = resources->FirstEntry();
+    CSetInfo* resourceEntry = m_objectResources.FirstEntry();
     while (resourceEntry != NULL) {
-        if (resourceEntry->m_resourcePresent == false) {
-            char resourcePath[0x80];
+        if (!resourceEntry->m_resourcePresent) {
+            char resourcePath[128];
             sprintf(resourcePath, "ANIZ_%s", static_cast<LPCTSTR>(resourceEntry->GetRezString()));
             CRezDir* resourceTree = src->GetDirFromPath(resourcePath);
             if (resourceTree == NULL) {
-                return 0;
+                return false;
             }
             surfaceMgr->GetAnimationRegistry()->LoadFromTree(
                 resourceTree,
@@ -456,214 +461,214 @@ i32 CInitLevel::LoadObjectAnis(CWap* surfaceMgr, CRezDir* src) {
             TRACE("%s\n", static_cast<LPCTSTR>(resourceEntry->GetSetString()));
             resourceEntry->m_resourcePresent = true;
         }
-        resourceEntry = resources->NextEntry();
+        resourceEntry = m_objectResources.NextEntry();
     }
-    return 1;
+    return true;
 }
 
 RVA(0x0009af30, 0x6)
-i32 CInitLevel::InitLevel1() {
-    return 1;
+b32 CInitLevel::InitLevel1() {
+    return true;
 }
 
 RVA(0x0009af50, 0x6)
-i32 CInitLevel::InitLevel2() {
-    return 1;
+b32 CInitLevel::InitLevel2() {
+    return true;
 }
 
 RVA(0x0009af70, 0x6)
-i32 CInitLevel::InitLevel3() {
-    return 1;
+b32 CInitLevel::InitLevel3() {
+    return true;
 }
 
 RVA(0x0009af90, 0x6)
-i32 CInitLevel::InitLevel4() {
-    return 1;
+b32 CInitLevel::InitLevel4() {
+    return true;
 }
 
 RVA(0x0009afb0, 0x6)
-i32 CInitLevel::InitLevel5() {
-    return 1;
+b32 CInitLevel::InitLevel5() {
+    return true;
 }
 
 RVA(0x0009afd0, 0x6)
-i32 CInitLevel::InitLevel6() {
-    return 1;
+b32 CInitLevel::InitLevel6() {
+    return true;
 }
 
 RVA(0x0009aff0, 0x6)
-i32 CInitLevel::InitLevel7() {
-    return 1;
+b32 CInitLevel::InitLevel7() {
+    return true;
 }
 
 RVA(0x0009b010, 0x6)
-i32 CInitLevel::InitLevel8() {
-    return 1;
+b32 CInitLevel::InitLevel8() {
+    return true;
 }
 
 RVA(0x0009b030, 0x6)
-i32 CInitLevel::InitLevel9() {
-    return 1;
+b32 CInitLevel::InitLevel9() {
+    return true;
 }
 
 RVA(0x0009b050, 0x6)
-i32 CInitLevel::InitLevel10() {
-    return 1;
+b32 CInitLevel::InitLevel10() {
+    return true;
 }
 
 RVA(0x0009b070, 0x6)
-i32 CInitLevel::InitLevel11() {
-    return 1;
+b32 CInitLevel::InitLevel11() {
+    return true;
 }
 
 RVA(0x0009b090, 0x6)
-i32 CInitLevel::InitLevel12() {
-    return 1;
+b32 CInitLevel::InitLevel12() {
+    return true;
 }
 
 RVA(0x0009b0b0, 0x6)
-i32 CInitLevel::InitLevel13() {
-    return 1;
+b32 CInitLevel::InitLevel13() {
+    return true;
 }
 
 RVA(0x0009b0d0, 0x6)
-i32 CInitLevel::InitLevel14() {
-    return 1;
+b32 CInitLevel::InitLevel14() {
+    return true;
 }
 
 RVA(0x0009b0f0, 0x6)
-i32 CInitLevel::InitLevel15() {
-    return 1;
+b32 CInitLevel::InitLevel15() {
+    return true;
 }
 
 RVA(0x0009b110, 0x6)
-i32 CInitLevel::InitLevel16() {
-    return 1;
+b32 CInitLevel::InitLevel16() {
+    return true;
 }
 
 RVA(0x0009b130, 0x6)
-i32 CInitLevel::InitLevel17() {
-    return 1;
+b32 CInitLevel::InitLevel17() {
+    return true;
 }
 
 RVA(0x0009b150, 0x6)
-i32 CInitLevel::InitLevel18() {
-    return 1;
+b32 CInitLevel::InitLevel18() {
+    return true;
 }
 
 RVA(0x0009b170, 0x6)
-i32 CInitLevel::InitLevel19() {
-    return 1;
+b32 CInitLevel::InitLevel19() {
+    return true;
 }
 
 RVA(0x0009b190, 0x6)
-i32 CInitLevel::InitLevel20() {
-    return 1;
+b32 CInitLevel::InitLevel20() {
+    return true;
 }
 
 RVA(0x0009b1b0, 0x6)
-i32 CInitLevel::InitLevel21() {
-    return 1;
+b32 CInitLevel::InitLevel21() {
+    return true;
 }
 
 RVA(0x0009b1d0, 0x6)
-i32 CInitLevel::InitLevel22() {
-    return 1;
+b32 CInitLevel::InitLevel22() {
+    return true;
 }
 
 RVA(0x0009b1f0, 0x6)
-i32 CInitLevel::InitLevel23() {
-    return 1;
+b32 CInitLevel::InitLevel23() {
+    return true;
 }
 
 RVA(0x0009b210, 0x6)
-i32 CInitLevel::InitLevel24() {
-    return 1;
+b32 CInitLevel::InitLevel24() {
+    return true;
 }
 
 RVA(0x0009b230, 0x6)
-i32 CInitLevel::InitLevel25() {
-    return 1;
+b32 CInitLevel::InitLevel25() {
+    return true;
 }
 
 RVA(0x0009b250, 0x6)
-i32 CInitLevel::InitLevel26() {
-    return 1;
+b32 CInitLevel::InitLevel26() {
+    return true;
 }
 
 RVA(0x0009b270, 0x6)
-i32 CInitLevel::InitLevel27() {
-    return 1;
+b32 CInitLevel::InitLevel27() {
+    return true;
 }
 
 RVA(0x0009b290, 0x6)
-i32 CInitLevel::InitLevel28() {
-    return 1;
+b32 CInitLevel::InitLevel28() {
+    return true;
 }
 
 RVA(0x0009b2b0, 0x6)
-i32 CInitLevel::InitLevel29() {
-    return 1;
+b32 CInitLevel::InitLevel29() {
+    return true;
 }
 
 RVA(0x0009b2d0, 0x6)
-i32 CInitLevel::InitLevel30() {
-    return 1;
+b32 CInitLevel::InitLevel30() {
+    return true;
 }
 
 RVA(0x0009b2f0, 0x6)
-i32 CInitLevel::InitLevel31() {
-    return 1;
+b32 CInitLevel::InitLevel31() {
+    return true;
 }
 
 RVA(0x0009b310, 0x6)
-i32 CInitLevel::InitLevel32() {
-    return 1;
+b32 CInitLevel::InitLevel32() {
+    return true;
 }
 
 RVA(0x0009b330, 0x6)
-i32 CInitLevel::InitLevel33() {
-    return 1;
+b32 CInitLevel::InitLevel33() {
+    return true;
 }
 
 RVA(0x0009b350, 0x6)
-i32 CInitLevel::InitLevel34() {
-    return 1;
+b32 CInitLevel::InitLevel34() {
+    return true;
 }
 
 RVA(0x0009b370, 0x6)
-i32 CInitLevel::InitLevel35() {
-    return 1;
+b32 CInitLevel::InitLevel35() {
+    return true;
 }
 
 RVA(0x0009b390, 0x6)
-i32 CInitLevel::InitLevel36() {
-    return 1;
+b32 CInitLevel::InitLevel36() {
+    return true;
 }
 
 RVA(0x0009b3b0, 0x6)
-i32 CInitLevel::InitLevel37() {
-    return 1;
+b32 CInitLevel::InitLevel37() {
+    return true;
 }
 
 RVA(0x0009b3d0, 0x6)
-i32 CInitLevel::InitLevel38() {
-    return 1;
+b32 CInitLevel::InitLevel38() {
+    return true;
 }
 
 RVA(0x0009b3f0, 0x6)
-i32 CInitLevel::InitLevel39() {
-    return 1;
+b32 CInitLevel::InitLevel39() {
+    return true;
 }
 
 RVA(0x0009b410, 0x6)
-i32 CInitLevel::InitLevel40() {
-    return 1;
+b32 CInitLevel::InitLevel40() {
+    return true;
 }
 
 RVA(0x0009b430, 0x49)
 b32 CInitLevel::IsSameArea(i32 levelIndex) {
-    if (levelIndex <= 0) {
+    if (levelIndex <= IDX(QUESTLEVEL_NONE)) {
         return false;
     }
     LevelArea requestedWorld = LevelAreaForLevel(levelIndex);
