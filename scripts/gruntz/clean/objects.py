@@ -1,10 +1,11 @@
 """Are two COFF objects the same contributions to a link?
 
-cl 5.0 writes vtables, RTTI records and inline functions in an order that
-follows the addresses of its own allocations. Comments, macros and the path of
-the source all move it, so the object of a cleaned source can hold the same
-sections in another order. `contributions` is an object without that order;
-`functions` is the order that is the source's own.
+cl 5.0 writes type records, vtables and the thunks of vtables in an order that
+follows the addresses of its own allocations (docs/vc5/comdat-order.md). Every
+macro and every path in front of a class moves it, so the object of a cleaned
+source can hold the same sections in another order, and its symbol table names
+them in another one. `contributions` is an object without any order; `steady`
+is the order that is the source's own, that of everything else.
 
 The name of an unnamed namespace holds the path of the source and the time of
 the compile; both are left out.
@@ -15,8 +16,23 @@ import re
 import struct
 
 _STATIC, _FILE, _WEAK = 3, 103, 105
-_COMDAT, _ANY, _ASSOCIATIVE = 0x1000, 2, 5
+_COMDAT, _ASSOCIATIVE = 0x1000, 5
 _UNNAMED = re.compile(r'\?%[^@]*@')
+#: What cl orders by addresses, and how to say it.
+RECORD, VTABLE, THUNK = 'type record', 'vtable', 'vtable thunk'
+#: `sub ecx, n` and a jump: all an adjusting thunk holds.
+_ADJUSTOR = re.compile(rb'(?:\x83\xe9.|\x81\xe9.{4})\xe9', re.S)
+
+
+def kind(names, code=b''):
+    """Which of the three the thing with these names is, or None; `code` is
+    what it starts with when it is code."""
+    for name in names:
+        if name.startswith('??_R'):
+            return RECORD
+        if name.startswith(('??_7', '??_8')):
+            return VTABLE
+    return THUNK if _ADJUSTOR.match(code) else None
 
 
 def _read(data):
@@ -102,12 +118,16 @@ def contributions(data):
     return Counter(parts), Counter(names)
 
 
-def functions(data):
-    """The sections cl writes in the order of the source: those that are no
-    COMDAT or one that may be defined only once."""
+def steady(data):
+    """The sections cl writes in the order of the source: all but the three
+    kinds and what belongs to one of them."""
+    def moves(identity, content):
+        name, symbols, parent = identity
+        return kind([symbol for _value, symbol in symbols],
+                    content if name == '.text' else b'') or parent and moves(parent, b'')
     parts, _names = _parts(data)
-    return [identity for identity, selection, *_rest in parts
-            if selection is None or selection not in (_ANY, _ASSOCIATIVE)]
+    return [identity for identity, _selection, _flags, content, _relocations in parts
+            if not moves(identity, content)]
 
 
 def emission(data):
@@ -126,6 +146,7 @@ def difference(ours, theirs):
                 [first[0], *(symbol for _value, symbol in first[1][:1])])
             return (f'{len(extra)} {what}(s) of its own and {len(lost)} missing, the first '
                     f'{name}')
-    if functions(ours) != functions(theirs):
-        return 'its functions stand in another order'
+    for mine, other in zip(steady(ours), steady(theirs)):
+        if mine != other:
+            return f'{mine[0]} {mine[1][0][1] if mine[1] else ""} stands in another order'
     return ''

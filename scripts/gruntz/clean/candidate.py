@@ -3,13 +3,14 @@
 Two things have to hold, and together they are the candidate image:
 
 * the project compiles every unit to the object the reconstruction compiles,
-  but for the order cl emitted COMDATs in (gruntz.clean.objects);
+  but for the order of type records, vtables and their thunks, which cl takes
+  from addresses of its own (gruntz.clean.objects);
 * the project's own link of the reconstruction's objects is the candidate byte
   for byte.
 
-The project's own GRUNTZ.EXE is compared too, and reported. It is the
-candidate where no COMDAT moved. An order that follows the addresses inside
-the compiler cannot be asked of sources without labels and comments.
+The project's own GRUNTZ.EXE is the candidate where no such thing moved.
+Otherwise it has to be the same things, with the same bytes, in another order
+of these kinds and of what the linker orders by them (gruntz.clean.images).
 """
 
 import json
@@ -21,7 +22,7 @@ import sys
 import tempfile
 
 from gruntz import graph
-from gruntz.clean import objects
+from gruntz.clean import images, objects
 
 #: Where `gruntz link` leaves its image and its objects, and the project its own.
 CANDIDATE, OBJECTS = graph.CANDIDATE_EXE, graph.BASE_DIR
@@ -76,8 +77,20 @@ def compare_images(ours, theirs):
     return difference(ours.read_bytes(), theirs.read_bytes())
 
 
+def compare_order(ours, theirs):
+    """(why the image `ours` is not the things of `theirs` in another order,
+    what is in another order)."""
+    try:
+        why, found = images.compare(*(images.Image(
+            path.read_bytes(), path.with_suffix('.map').read_text(errors='replace'))
+            for path in (ours, theirs)))
+    except (OSError, ValueError, KeyError, struct.error) as error:
+        return f'it cannot be compared: {error}', ''
+    return why, images.report(found)
+
+
 def compare_objects(project, repo):
-    """(why the objects are not the same, the units whose COMDATs moved)."""
+    """(why the objects are not the same, the units written in another order)."""
     wrong, moved = [], []
     units = [unit['name'] for unit in json.loads((project / 'build.json').read_text())['units']]
     for unit in units:
@@ -124,7 +137,11 @@ def check(project, repo, run, environment=None):
     if problem:
         return f'the project links the same objects to another image: {problem}', ''
     apart = compare_images(project / IMAGE, repo / CANDIDATE)
-    return '', ('the same objects and the same link; '
-                + (f'{IMAGE} itself is not the candidate ({apart}): cl emitted the COMDATs of '
-                   f'{len(moved)} unit(s) in another order: {" ".join(moved)}' if apart else
-                   f'{IMAGE} is the candidate byte for byte'))
+    if not apart:
+        return '', f'the same objects and the same link; {IMAGE} is the candidate byte for byte'
+    why, order = compare_order(project / IMAGE, repo / CANDIDATE)
+    if why:
+        return f'{IMAGE} is not the candidate in another order: {why} ({apart})', ''
+    return '', (f'the same objects and the same link; {IMAGE} is the candidate but for the order '
+                f'of {order} ({apart}): cl wrote {len(moved)} unit(s) in another order: '
+                f'{" ".join(moved)}')

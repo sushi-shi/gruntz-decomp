@@ -90,24 +90,36 @@ orders some COMDATs (RTTI records, the thunks of vtables) by the addresses
 of its own allocations, which the length of the source's path moves, and the
 name of an unnamed namespace holds the path and the time of the compile.
 
-So do the macros that the clean source does without
-([what moves them](../vc5/comdat-order.md)). The objects of the cleaned source
-therefore hold what the reconstruction's objects hold, and in some units the
-COMDATs stand in another order; the image then differs from
-`GRUNTZ.candidate.EXE` in jump-table slots, addresses and RTTI order.
+So does every other text the preprocessor reads in front of a class
+([what moves them](../vc5/comdat-order.md)): the definitions in `rva.h`, its
+name, the conditions on Clang. A label in front of a function costs nothing. The
+clean source does without these, so its objects hold what the reconstruction's
+objects hold, and in some units cl writes type records, vtables or their thunks
+in another order. The object's symbol table follows, and the linker takes two
+more orders from it: that of jumps whose names share a bucket, and that in which
+members of the libraries arrive.
 
-`--verify` therefore checks the two halves, in the project's own Nix shell:
+`--verify` therefore checks three things, in the project's own Nix shell. It
+builds the project and runs `gruntz link` here, and then:
 
-1. it builds the project and runs `gruntz link` here;
-2. every object has to be the reconstruction's: the same sections, bytes,
-   relocations with their referents, and symbols, with every function of the
-   source in the same place. Only shared COMDATs may stand in another order
-   (`gruntz.clean.objects`);
-3. the project links the reconstruction's objects
+1. **The objects.** Every object has to be the reconstruction's: the same
+   sections, bytes, relocations with their referents, and symbols. Only type
+   records, vtables and adjusting thunks may stand in another order; functions,
+   strings and data keep theirs (`gruntz.clean.objects`).
+2. **The link.** The project links the reconstruction's objects
    (`build.py --objects build/objdiff/base`), and that image has to be
-   `GRUNTZ.candidate.EXE` byte for byte;
-4. it prints whether the project's own image is the candidate as well, and if
-   not, the first difference and the units whose COMDATs moved.
+   `GRUNTZ.candidate.EXE` byte for byte.
+3. **The image.** The project's own image has to be the candidate, or the same
+   things in another order of these five kinds (`gruntz.clean.images`).
+
+For the third the maps of the two links cut both images into things: what
+stands from one symbol to the next, and each jump of the linker's table. Both
+images need the same things; each thing needs the same bytes, with every
+address counted as the thing it leads to; and everything but type records,
+vtables, thunks, jumps and whole library members has to stand in the same order.
+The relocation table names every absolute address, so none is missed. Headers,
+imports and resources have to be the same bytes. The report counts what moved,
+and names it where it is little.
 
 The files exported have to be those of the checkout: a clean one at `--ref`, or
 `--working-tree`. It does not launch the game or claim gameplay verification.

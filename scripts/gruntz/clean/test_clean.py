@@ -14,8 +14,8 @@ import tempfile
 import unittest
 from unittest import mock
 
-from gruntz.clean import (MARKER, NAMES_IN_FRONT, candidate, extract, generate, objects, snapshot,
-                          validate_output, write_output)
+from gruntz.clean import (MARKER, NAMES_IN_FRONT, candidate, extract, generate, images, objects,
+                          snapshot, validate_output, write_output)
 from gruntz.clean.lexer import clean_source, tokens
 
 REPO = Path(__file__).resolve().parents[3]
@@ -360,21 +360,159 @@ def coff(functions, path='C:\\a\\x.cpp1234'):
     return header + headers + bodies + symbols + struct.pack('<I', 4 + len(strings)) + strings
 
 
+def linked(jumps, text, records, data, owners=None):
+    """(image, map) of things laid out in the order given: (name, bytes, [(offset,
+    'abs' or 'rel', the thing it names)]). A jump `>f` leads to `f`; `owners` says
+    which things are not own.obj's."""
+    sections = [('.text', 0x1000, [(f'>{name}', b'\xe9\0\0\0\0', [(1, 'rel', name)])
+                                   for name in jumps] + text),
+                ('.rdata', 0x2000, records), ('.data', 0x3000, data)]
+    places, raws, relocated, lines = {}, {}, [], [' Preferred load address is 00400000']
+    for number, (_section, start, things) in enumerate(sections, 1):
+        at = start
+        for name, body, _names in things:
+            places[name] = at
+            if name[0] != '>':
+                lines.append(f' {number:04x}:{at - start:08x}       {name:26} '
+                             f'{0x400000 + at:08x} f   {(owners or {}).get(name, "own.obj")}')
+            at += len(body)
+    for section, start, things in sections:
+        raw = bytearray()
+        for name, body, names in things:
+            raw += body
+            for offset, how, target in names:
+                at = places[name] + offset
+                if how == 'abs':
+                    relocated.append(at)
+                struct.pack_into('<i', raw, at - start, places[target] + (
+                    0x400000 if how == 'abs' else -at - 4))
+        raws[section] = bytes(raw)
+    relocated.sort()
+    for page in sorted({at & ~0xFFF for at in relocated}):
+        entries = [0x3000 | at & 0xFFF for at in relocated if at & ~0xFFF == page]
+        entries += [0] * (len(entries) % 2)
+        raws['.reloc'] = raws.get('.reloc', b'') + struct.pack(
+            f'<II{len(entries)}H', page, 8 + 2 * len(entries), *entries)
+    image = bytearray(0x400)
+    struct.pack_into('<I', image, 0x3C, 0x80)
+    struct.pack_into('<H', image, 0x86, len(raws))
+    struct.pack_into('<H', image, 0x94, 0xE0)
+    struct.pack_into('<I', image, 0x98 + 28, 0x400000)
+    struct.pack_into('<I', image, 0x98 + 60, 0x400)
+    for at, (name, raw) in enumerate(raws.items()):
+        struct.pack_into('<8sIIII', image, 0x178 + at * 40, name.encode(), len(raw),
+                         0x1000 * (at + 1), len(raw), len(image))
+        image += raw
+    return bytes(image), '\n'.join(lines)
+
+
+class ImageOrder(unittest.TestCase):
+    """Two links of the same things."""
+    CODE = [('?f@@YAXXZ', b'\xe8\0\0\0\0\xc3\x90\x90', [(1, 'rel', '>?g@@YAXXZ')]),
+            ('?g@@YAXXZ', b'\xa1\0\0\0\0\xc3\x90\x90', [(1, 'abs', 'g_count')]),
+            ('?t@A@@W7AEXXZ', b'\x83\xe9\x08\xe9\0\0\0\0', [(4, 'rel', '?f@@YAXXZ')])]
+    RECORDS = [('??_R4A@@6B@', b'\1\0\0\0', []), ('??_R4B@@6B@', b'\2\0\0\0', []),
+               ('??_7A@@6B@', b'\0\0\0\0', [(0, 'abs', '>?f@@YAXXZ')]),
+               ('table', b'\0\0\0\0', [(0, 'abs', '??_R4A@@6B@')])]
+    DATA = [('g_count', b'\7\0\0\0', [])]
+    JUMPS = ['?f@@YAXXZ', '?g@@YAXXZ']
+
+    def made(self, jumps=JUMPS, code=CODE, records=RECORDS, data=DATA, owners=None):
+        return linked(jumps, code, records, data, owners)
+
+    def compared(self, other):
+        return images.compare(images.Image(*self.made()), images.Image(*other))
+
+    def test_records_thunks_and_jumps_may_change_places(self):
+        self.assertEqual(self.compared(self.made()), ('', {}))
+        a, b, *rest = self.RECORDS
+        why, found = self.compared(self.made(self.JUMPS[::-1], [self.CODE[2], *self.CODE[:2]],
+                                             [b, a, *rest]))
+        self.assertEqual(why, '')
+        self.assertEqual({what: len(names) for what, names in found.items()},
+                         {'type record': 1, 'vtable thunk': 1, 'jump': 1})
+        self.assertRegex(images.report(found), r'^1 type record \(\?\?_R4.@@6B@\), 1 vtable thunk ')
+
+    def test_nothing_else_may(self):
+        f, g, thunk = self.CODE
+        a, b, table, last = self.RECORDS
+        for other, why in (
+                (self.made(code=[g, f, thunk]), 'stands in another order'),
+                (self.made(records=[a, b, last, table]), ''),
+                (self.made(data=[('g_count', b'\x08\0\0\0', [])]), r'g_count differs at \+0x0'),
+                (self.made(data=[*self.DATA, ('g_more', b'\0\0\0\0', [])]), '0 thing.* and 1 missing'),
+                (self.made(data=[('g_count', b'\7\0\0\0\0\0\0\0', [])]), ''),
+                (self.made(data=[('g_count', b'\7\0\0\0\0\1\0\0', [])]), 'g_count differs'),
+                # The bytes of a call are the same, and it leads to another function.
+                (self.made(self.JUMPS[::-1], [(f[0], f[1], [(1, 'rel', '>?f@@YAXXZ')]), g, thunk]),
+                 r'\?f@@YAXXZ differs at \+0x1'),
+                (self.made(records=[a, b, table, (last[0], last[1], [(0, 'abs', b[0])])]),
+                 r'table differs at \+0x0')):
+            with self.subTest(why=why):
+                found = self.compared(other)[0]
+                self.assertRegex(found, why) if why else self.assertEqual(found, '')
+
+    def test_library_members_may_arrive_in_another_order(self):
+        f, g, thunk = self.CODE
+        more = [(f'?{name}@@YAXXZ', b'\xc3\x90\x90\x90', []) for name in 'hijk']
+        owners = {'?h@@YAXXZ': 'Own:a.obj', '?i@@YAXXZ': 'Own:a.obj',
+                  '?j@@YAXXZ': 'Own:b.obj', '?k@@YAXXZ': 'Own:b.obj'}
+
+        def order(*wanted, owners=owners):
+            code = {name[1]: row for row in more for name in [row[0]]}
+            return images.Image(*self.made(code=[f, g, thunk, *(code[name] for name in wanted)],
+                                           owners=owners))
+        plain = order(*'hijk')
+        self.assertEqual(images.compare(order(*'jkhi'), plain),
+                         ('', {'library member': ['Own:b.obj']}))
+        for other in (order(*'ihjk'), order(*'jhki')):
+            self.assertIn('another order', images.compare(other, plain)[0]
+                          or str(images.compare(other, plain)[1]))
+        self.assertIn('another order', images.compare(order(*'jkhi', owners={}),
+                                                      order(*'hijk', owners={}))[0])
+        other = {**owners, '?h@@YAXXZ': 'Own:b.obj'}
+        self.assertEqual(images.compare(order(*'ijkh', owners=other), plain),
+                         ('', {'shared thing kept from another member': ['?h@@YAXXZ']}))
+        self.assertIn('another object', images.compare(
+            order(*'hijk', owners={**owners, '?h@@YAXXZ': 'own.obj'}), plain)[0])
+
+    def test_a_changed_header_or_relocation_table_is_no_order(self):
+        image, text = self.made()
+        header = bytearray(image)
+        header[0x50] = 1
+        self.assertIn('headers', self.compared((bytes(header), text))[0])
+        table = bytearray(image)
+        table[-1] ^= 0x10
+        with self.assertRaisesRegex(ValueError, 'relocation table'):
+            images.Image(bytes(table), text)
+
+
 class Candidate(unittest.TestCase):
     OWN = [('?a@@YAXXZ', 1, b'\xe8\0\0\0\0\xc3', '_puts'),
            ('?b@@YAXXZ', 1, b'\xe8\0\0\0\0\x90', '?i@C@@QAEXXZ')]
     INLINE = [('?i@C@@QAEXXZ', 2, b'\xe8\0\0\0\0\xcc', '_puts'),
               ('?j@%@QAEXXZ', 2, b'\xe8\0\0\0\0\xcb', '?a@@YAXXZ')]
+    RECORD = ('??_R0?AVC@@@8', 2, b'\0\0\0\0\0', '_puts')
 
-    def test_only_the_order_of_shared_comdats_is_free(self):
-        plain = coff(self.OWN + self.INLINE)
-        moved = coff(self.INLINE[::-1] + self.OWN, 'G:\\elsewhere\\x.cpp98765')
+    def test_the_order_of_functions_is_not_free(self):
+        plain = coff([*self.OWN, *self.INLINE, self.RECORD])
+        moved = coff([self.RECORD, *self.OWN, *self.INLINE], 'G:\\elsewhere\\x.cpp98765')
         self.assertEqual(objects.difference(plain, moved), '')
         self.assertNotEqual(objects.emission(plain), objects.emission(moved))
         self.assertEqual(objects.emission(plain), objects.emission(
-            coff(self.OWN + self.INLINE, 'G:\\elsewhere\\x.cpp98765')))
+            coff([*self.OWN, *self.INLINE, self.RECORD], 'G:\\elsewhere\\x.cpp98765')))
         self.assertIn('another order', objects.difference(
-            plain, coff(self.OWN[::-1] + self.INLINE)))
+            plain, coff([*self.OWN[::-1], *self.INLINE, self.RECORD])))
+
+    def test_type_records_and_thunks_are_all_that_moves(self):
+        record = self.RECORD
+        thunk = ('?i@C@@W7AEXXZ', 2, b'\x83\xe9\x08\xe9\0', '_puts')
+        inline, other = self.INLINE
+        plain = coff([*self.OWN, inline, other, record, thunk])
+        self.assertEqual(objects.difference(
+            plain, coff([thunk, self.OWN[0], record, self.OWN[1], inline, other])), '')
+        self.assertIn('another order', objects.difference(
+            plain, coff([*self.OWN, other, inline, record, thunk])))
 
     def test_bytes_referents_and_sections_count(self):
         plain = coff(self.OWN + self.INLINE)
@@ -408,12 +546,17 @@ class Candidate(unittest.TestCase):
             for name in ('flake.nix', 'flake.lock', 'nix/toolchain.nix'):
                 (project / name).write_text('')
             (project / 'build.json').write_text('{"units": [{"name": "x"}]}')
-            plain, moved = coff(self.OWN + self.INLINE), coff(self.INLINE + self.OWN)
+            plain, moved = (coff([*self.OWN, self.RECORD]), coff([self.RECORD, *self.OWN]))
+            things = ImageOrder()
+            whole, text = things.made()
+            other, order = things.made(things.JUMPS[::-1])
             for path, data in ((repo / candidate.OBJECTS / 'x.obj', plain),
                                (project / candidate.PROJECT_OBJECTS / 'x.obj', moved),
-                               (repo / candidate.CANDIDATE, b'image'),
-                               (project / candidate.LINKED, b'image'),
-                               (project / candidate.IMAGE, b'imaGe')):
+                               (repo / candidate.CANDIDATE, whole),
+                               ((repo / candidate.CANDIDATE).with_suffix('.map'), text.encode()),
+                               (project / candidate.LINKED, whole),
+                               (project / candidate.IMAGE, other),
+                               ((project / candidate.IMAGE).with_suffix('.map'), order.encode())):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(data)
             ran = []
@@ -424,11 +567,16 @@ class Candidate(unittest.TestCase):
 
             problem, report = candidate.check(project, repo, run)
             self.assertEqual(problem, '')
+            self.assertIn('but for the order of 1 jump (the jump to ', report)
             self.assertIn('1 unit(s) in another order: x', report)
             self.assertEqual([where for _argv, where in ran], [repo, project])
             self.assertEqual(ran[1][0][-2:], ('--objects', str(repo / candidate.OBJECTS)))
             self.assertFalse(any(argv[2] == 'path:.' for argv, _where in ran))
-            (project / candidate.IMAGE).write_bytes(b'image')
+            (project / candidate.IMAGE).write_bytes(other.replace(b'\x07', b'\x08'))
+            self.assertIn('g_count differs', candidate.check(project, repo, run)[0])
+            (project / candidate.IMAGE).write_bytes(b'no image')
+            self.assertIn('cannot be compared', candidate.check(project, repo, run)[0])
+            (project / candidate.IMAGE).write_bytes(whole)
             self.assertIn('the candidate byte for byte', candidate.check(project, repo, run)[1])
             (project / candidate.LINKED).write_bytes(b'IMAGE')
             self.assertIn('to another image', candidate.check(project, repo, run)[0])
