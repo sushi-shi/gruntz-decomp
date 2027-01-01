@@ -532,14 +532,10 @@ b32 CPlay::OnUpdate() {
 
                 i32 warlordId = g_gameReg->m_players[0].m_warlordObjectId;
                 if (warlordId != 0) {
-                    CDynamic* found = NULL;
-                    CDynamic* warlord = NULL;
-                    if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(
-                            warlordId,
-                            found
-                        )) {
-                        warlord = found;
-                    }
+                    CDynamic* warlord = LookupObjectById(
+                        g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
+                        warlordId
+                    );
                     if (warlord != NULL && warlord->m_logicRecord->m_userLogic != NULL) {
                         static_cast<CWarlord*>(warlord->m_logicRecord->m_userLogic)->SetDeath();
                     }
