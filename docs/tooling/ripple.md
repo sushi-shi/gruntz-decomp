@@ -46,7 +46,9 @@ was found, and carry it down again.
 | `[[role.KEY.check]]` | A check the edge's result has to pass, in order. `run` is a command and `output` a file it has to leave. On the export edge two checks need no command: `generated = true` compares the checkout with the exporter's file list, `candidate = true` the built checkout with `gruntz link`. |
 
 To establish a planned role, create its branch from its upstream's tip, or
-rename the branch that holds its work, and remove `planned = true`. Add
+rename the branch that holds its work, and remove `planned = true`. Work that
+descends from the pre-export source snapshot ([status](#status)) has to be
+rebased onto the generated history before that. Add
 `remote_branch` when the branch is on the remote.
 
 ## status

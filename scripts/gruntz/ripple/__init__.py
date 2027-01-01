@@ -935,8 +935,9 @@ def explain_planned(graph: Graph, edge: Edge) -> str:
         lines.append(f"  the {role.key} role: no established branch {role.branch}"
                      + (f" (its work is on {role.today} today)" if role.today else ""))
     lines.append(f"To establish a role, create its branch from its upstream's tip (or rename "
-                 f"the branch that holds its work), then remove `planned = true` from its "
-                 f"entry in {CONFIG}. Which branches get which names is the owner's decision")
+                 f"the branch that holds its work, rebased onto the generated history when it "
+                 f"descends from the pre-export snapshot), then remove `planned = true` from "
+                 f"its entry in {CONFIG}. Which branches get which names is the owner's decision")
     return "\n".join(lines)
 
 
