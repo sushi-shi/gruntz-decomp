@@ -21,6 +21,7 @@ particular backend cause. Historical handle strides are measurements of those
 probes, not portable compiler constants.
 
 Do not retain unused declarations, includes, or fake locals to select an output.
-Use the bounded [permuter workflow](../../tooling/permuter.md), not an unbounded hunt for
-a favorable score. Source correctness and the current MAX policy still govern
-what is kept.
+Where the input is only the number of names in front of the function,
+[`gruntz names-in-front`](../../tooling/names-in-front.md) tells the compiler
+another number and records it in a table; the source does not change. Source
+correctness and the current MAX policy still govern what is kept.

@@ -43,7 +43,6 @@
     gruntz sibling <sub>             compare retail functions with the other
                                      builds we hold (status, find, census,
                                      diff, check)
-    gruntz permute <verb>            classified state/variant search or island campaign
     gruntz ghidra <sub>              one-way viewer export: the retail image
                                      as a labelled Ghidra project (build,
                                      update, verify, status, export)
@@ -122,71 +121,6 @@ def _run(cmd: str, rest: list[str]) -> int:
                "sibling", "ripple", "worktree", "lane", "land", "usage"):
         import importlib
         return importlib.import_module(f"gruntz.{cmd}").main(rest)
-    if cmd == "permute":
-        if not rest or rest[0] in ("-h", "--help"):
-            print("gruntz permute candidates [options]\n"
-                  "gruntz permute campaign [--rva <rva>] [options]\n"
-                  "gruntz permute state --source <tu.cpp> --rva <rva> [options]\n"
-                  "gruntz permute variants <tu.cpp> <rva> [options]\n"
-                  "  candidates: classify every live source-owned residual\n"
-                  "  campaign: run N islands and retain M distinct best solutions\n"
-                  "  state: classified, disposable compiler-state search\n"
-                  "  variants: reviewed exact axes x AST shapes x TU state")
-            return 0 if rest else 2
-        if rest[0] in ("candidates", "campaign"):
-            from gruntz.permute.campaign import main as campaign_main
-            return campaign_main(rest)
-        if rest[0] not in ("state", "variants"):
-            print("gruntz permute: unknown verb " + repr(rest[0])
-                  + " (have: candidates, campaign, state, variants)", file=sys.stderr)
-            return 2
-        verb, permute_args = rest[0], rest[1:]
-        if any(value in ("-h", "--help") for value in permute_args):
-            if verb == "state":
-                from gruntz.permute.tu_state_noise import main as permute_main
-            else:
-                from gruntz.permute.match_variants import main as permute_main
-            return permute_main(permute_args)
-        rva_arg = (
-            next((
-                permute_args[index + 1]
-                for index, value in enumerate(permute_args[:-1])
-                if value == "--rva"
-            ), None)
-            if verb == "state"
-            else (permute_args[1] if len(permute_args) >= 2 else None)
-        )
-        if rva_arg is None:
-            print(f"gruntz permute {verb}: an RVA is required", file=sys.stderr)
-            return 2
-        from contextlib import redirect_stdout
-        from io import StringIO
-        from gruntz.walls.diagnose import diagnose
-        diagnosis = StringIO()
-        with redirect_stdout(diagnosis):
-            result = diagnose(rva_arg)
-        report = diagnosis.getvalue()
-        print(report, end="")
-        if result or "class: REGALLOC/SCHEDULING" not in report:
-            print(f"gruntz permute {verb}: refused - permutation requires a "
-                  "REGALLOC/SCHEDULING diagnosis", file=sys.stderr)
-            return 2
-        from gruntz.model import resolve
-        from gruntz.verify.baseline import load as load_baseline
-        rva = int(rva_arg, 0)
-        if rva >= 0x400000:
-            rva -= 0x400000
-        binding = next((row for row in resolve().functions if row.rva == rva), None)
-        bank = load_baseline().get((binding.unit, binding.name)) if binding else None
-        if bank and bank["best"] >= 100.0:
-            print(f"gruntz permute {verb}: refused - MAX is already 100%",
-                  file=sys.stderr)
-            return 2
-        if verb == "state":
-            from gruntz.permute.tu_state_noise import main as permute_main
-        else:
-            from gruntz.permute.match_variants import main as permute_main
-        return permute_main(permute_args)
     if cmd in ("build", "link", "match", "play"):
         from gruntz.graph.verbs import VERBS
         return VERBS[cmd](rest)

@@ -321,7 +321,7 @@
         objdiff-cli
         vostok-delinker
       ] ++ (with pkgs; [
-        (python3.withPackages (ps: [ ps.pyghidra ps.libclang ]))   # pyghidra (Ghidra scripting) + libclang (clang.cindex: the permuter's precedence-correct AST mutations)
+        (python3.withPackages (ps: [ ps.pyghidra ps.libclang ]))   # pyghidra (Ghidra scripting) + libclang (clang.cindex: the labels' data extents and the source gates)
         ghidra
         ninja
 
@@ -363,7 +363,7 @@
           export GRUNTZ_DIR="$(git rev-parse --show-toplevel 2>/dev/null || echo "$PWD")"
           export GRUNTZ_EXE="${gruntz-exe}"
           export GRUNTZ_CLANG="${pkgs.llvmPackages.clang-unwrapped}/bin/clang"
-          export LIBCLANG_PATH="${pkgs.llvmPackages.libclang.lib}/lib"   # clang.cindex finds libclang.so (permuter AST)
+          export LIBCLANG_PATH="${pkgs.llvmPackages.libclang.lib}/lib"   # clang.cindex finds libclang.so
           # scripts/ is THE package root: on PYTHONPATH so `python -m gruntz` and
           # every `python -m gruntz.<x>` (cli/match/analysis tools) import it.
           export PYTHONPATH="$GRUNTZ_DIR/scripts''${PYTHONPATH:+:$PYTHONPATH}"
@@ -406,7 +406,7 @@
           echo "[gruntz] tools      : vostok-delinker, objdiff(-cli), llvm-pdbutil; ghidra is optional" >&2
           echo "[gruntz] clang      : $GRUNTZ_CLANG (unwrapped; ghidra_metadata_generate/gen_labels)" >&2
           echo "[gruntz] runtime    : $GRUNTZ_RUNTIME (MSS32/SMACKW32 DLLs)" >&2
-          echo "[gruntz] cli        : 'gruntz <cmd>' (build/match/link/play/verify/walls/sema/lineage/permute; 'gruntz --help')" >&2
+          echo "[gruntz] cli        : 'gruntz <cmd>' (build/match/link/play/verify/walls/sema/lineage/names-in-front; 'gruntz --help')" >&2
           echo "[gruntz] shell      : ONE shell - 'nix develop' (== '.#build'); everything (analysis + build/init) is here" >&2
           ${nvimShimHook}
           # `gruntz init` is idempotent and Ghidra-free; run it on startup.

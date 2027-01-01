@@ -42,13 +42,13 @@ ARMS = {0xA: 0x10, 0x14: 0x18, 0x1E: 0x20}
 
 
 class SwitchMapControls(unittest.TestCase):
-    def test_a_permuted_table_is_flagged(self):
+    def test_a_reordered_table_is_flagged(self):
         base = _fn("ecx", "esi", ARMS, [0x10, 0x18, 0x20])
         target = _fn("ecx", "esi", ARMS, [0x18, 0x10, 0x20])
         self.assertEqual([c.value for c in base[0].cases], [1, 2, 3])
         self.assertEqual({h.value for h in compare(base, target)}, {1, 2})
 
-    def test_a_permuted_index_table_is_flagged(self):
+    def test_a_reordered_index_table_is_flagged(self):
         table = [0x10, 0x18, 0x20]
         base = _fn("ecx", "esi", ARMS, table, index=[0, 1, 2])
         target = _fn("ecx", "esi", ARMS, table, index=[0, 2, 2])

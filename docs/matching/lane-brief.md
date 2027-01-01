@@ -74,7 +74,7 @@ workers own other units and may be editing them right now.
 
 ## Rules
 
-- No permutation searches, no declarations or locals added to steer codegen,
+- No generated source variants, no declarations or locals added to steer codegen,
   no fake code. A lever is an A/B experiment that is removed again.
 - A change must be explained by evidence: retail's bytes, a sibling build,
   surviving source, or a cost the compiler is known to charge.

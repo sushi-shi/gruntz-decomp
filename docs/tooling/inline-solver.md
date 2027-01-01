@@ -121,8 +121,9 @@ the budget compare, `E` takes C2's admit path and `K` its decline path. Sites
 refused earlier, by argument count or depth, cannot be forced. An empty rule
 list must reproduce the build object, the same identity check as tracing.
 
-Each round aligns our call stream with retail's from the canonicalized retail
-object, so the score matches what `gruntz permute` reports. It proposes rules
+Each round aligns our call stream with retail's. The two objects are
+canonicalized and scored directly against each other, without the pairing of
+`gruntz match`, so the scores can differ a little from its. It proposes rules
 at the differences: `E` on a site of a callee that we call and retail does
 not, and `K` on an expansion of a callee that retail calls. It compiles each
 proposal and keeps the one that most shrinks the traced call difference,

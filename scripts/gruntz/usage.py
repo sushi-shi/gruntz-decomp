@@ -61,7 +61,7 @@ def verb(command: str) -> str:
     if not words:
         return "(help)"
     families = ("verify", "sema", "walls", "worktree", "lane", "ripple", "sibling",
-                "tool", "lsp", "lineage", "permute", "ghidra", "rsrc")
+                "tool", "lsp", "lineage", "ghidra", "rsrc")
     if words[0] in families and len(words) > 1 and not words[1].startswith("-"):
         return " ".join(words[:2])
     if words[0] in ("build", "match") and any(not w.startswith("-") for w in words[1:]):

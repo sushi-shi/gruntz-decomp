@@ -244,8 +244,8 @@ renamed function as `new`; the MAX gate pairs it by RVA (`RENAMED`, or
 ## Stop and hand off
 
 - Verify the intended source and TU with an actual compile. Compare raw
-  bytes and ordered relocation sites, kinds, names and addends. Avoid
-  permutation searches and compiler-state noise.
+  bytes and ordered relocation sites, kinds, names and addends. Never
+  search over generated source variants or compiler-state noise.
 - Claim a bounded residue only after the applicable lever families have
   evidence-backed dispositions; then mark the complete body `@early-stop`.
   It never excuses missing logic, wrong referents, or an unresolved identity.

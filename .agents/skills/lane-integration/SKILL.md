@@ -56,10 +56,9 @@ worker prompt: checks run once, at merge.
    decides where a recovered body lives.
 3. Still stuck: resume for a **structural** pass (types and ownership, API
    level, function boundaries, control structure, surviving sources, the
-   other builds through `sibling-evidence`), not permutation. Stop when the
+   other builds through `sibling-evidence`), not generated variants. Stop when the
    worker reports no open structural lead. Keep the first differing
-   instruction or relocation and the evidence needed to resolve it. Do not
-   start a permutation campaign.
+   instruction or relocation and the evidence needed to resolve it.
 
 ## Read score events
 

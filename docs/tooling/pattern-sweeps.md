@@ -14,7 +14,7 @@ edits nothing. Run `gruntz build` first; a stale pair answers for the old source
 | `flags --try UNITS --drop F --add F` | profile A/B control | compiles the units with the changed profile, normalizes and scores them as the build does, lists every function whose score moves |
 | `inline` | `/Ob1` expansion | per-callee call/expand asymmetries; callee substitutions at aligned call sites |
 | `loops` | loop rotation | conditional vs unconditional back edges |
-| `ctors` | construction shape behind store order | same-base store permutations, ranked by the share of the difference they explain |
+| `ctors` | construction shape behind store order | same-base stores in another order, ranked by the share of the difference they explain |
 
 Common options: `--unit U`, `--limit N` (rows per list, `0` for all), `--json`.
 Only functions with a ledger row are read: an unscored name can pair two

@@ -109,14 +109,14 @@ class StoreOrderTests(unittest.TestCase):
     def test_adjacent_swapped_stores_through_one_base(self):
         ours = self._rows("83c8ff" "8945b8" "8945bc" "c3")
         retail = self._rows("83c8ff" "8945bc" "8945b8" "c3")
-        found = P.store_permutations(ours, retail)
+        found = P.store_reorders(ours, retail)
         self.assertEqual(len(found["blocks"]), 1)
-        self.assertEqual(found["permuted"], 2)
+        self.assertEqual(found["reordered"], 2)
 
-    def test_different_values_are_not_a_permutation(self):
+    def test_different_values_are_not_a_reorder(self):
         ours = self._rows("8945b8" "895dbc" "c3")
         retail = self._rows("8945b8" "8945bc" "c3")
-        self.assertEqual(P.store_permutations(ours, retail)["blocks"], [])
+        self.assertEqual(P.store_reorders(ours, retail)["blocks"], [])
 
 
 class X87Tests(unittest.TestCase):

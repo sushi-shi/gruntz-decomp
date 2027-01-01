@@ -1,12 +1,12 @@
 """gruntz.walls.switchmap - the case-to-arm mapping of every switch jump table.
 
-A switch whose case table is permuted scores within a few percent of exact:
+A switch whose case table is reordered scores within a few percent of exact:
 the arms are the same instructions, and only the 4-byte table entries (and
 the byte index table in front of them) disagree.  objdiff masks the entries
 as relocations, and every multiset screen (`walls semdiff`) sees the same
 constants on both sides - so a wrong case-to-arm mapping is invisible to all
 of them.  It is a real behaviour bug every time: the multiplayer checksum's
-tool permutation and the entrance idle-facing snap were both this.
+tool order and the entrance idle-facing snap were both this.
 
 This module decodes both sides' tables and follows each case:
 
@@ -299,7 +299,7 @@ def compare(sb: list[Switch], st: list[Switch]) -> list[Hit]:
                     differs between the sides (a case moved to, or out of,
                     another case's arm - the default included);
       * closer    - another arm on the other side matches v's arm strictly
-                    better than v's own counterpart does (a permutation).
+                    better than v's own counterpart does (a reordered table).
 
     An arm that reaches nothing but its exit (`test r,r; je`) takes part in
     neither: it carries no evidence, and cl hoists loads across it freely.

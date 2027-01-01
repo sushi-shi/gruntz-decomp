@@ -9,7 +9,7 @@ order reproduced a different, retail store order.
 
 Use data flow to identify each stored value, especially stores interleaved with
 the next call's argument setup. Check helper expansion and real aggregate-copy
-boundaries before permuting individual stores. Compare from the first
+boundaries before reordering individual stores. Compare from the first
 divergence, since changed uses can alter earlier allocation.
 
 Declaration order is a source hypothesis, not a compiler fixed-point rule.

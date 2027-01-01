@@ -5,6 +5,7 @@
 In-process (same function):
     from gruntz.tool import objdiff
     objdiff.report(project_dir, report_json)
+    objdiff.pair(target_obj, candidate_obj, symbol)    # {function: percent}
 
 objdiff-cli (pinned 3.7.3, on PATH from the dev shell) reads `<project>/objdiff.json`
 and scores every unit pairing in it, writing the progress report. It is a native
@@ -60,6 +61,25 @@ def report(project_dir: Path | str, out: Path | str, *,
         tail = "\n".join((proc.stderr or proc.stdout).strip().splitlines()[-12:])
         raise ToolError(f"objdiff-cli produced no report (rc={proc.returncode}):\n{tail}")
     return out
+
+
+def pair(target: Path | str, candidate: Path | str, symbol: str, *,
+         exe: str = OBJDIFF_CLI) -> dict[str, float]:
+    """{function of `candidate`: percent} of two objects without a project dir.
+    `symbol` names the function objdiff lays out; the scores are those of all."""
+    proc = subprocess.run([exe, "diff", "-1", str(target), "-2", str(candidate), symbol,
+                           "-o", "-", "--format", "json"], capture_output=True, text=True)
+    try:
+        found = json.loads(proc.stdout) if proc.returncode == 0 else {}
+    except json.JSONDecodeError:
+        found = {}
+    scores = {entry["name"]: float(entry["match_percent"])
+              for entry in found.get("right", {}).get("symbols", [])
+              if isinstance(entry.get("name"), str) and entry.get("match_percent") is not None}
+    if symbol not in scores:
+        tail = "\n".join((proc.stderr or proc.stdout).strip().splitlines()[-12:])
+        raise ToolError(f"objdiff-cli did not score {symbol} (rc={proc.returncode}):\n{tail}")
+    return scores
 
 
 def load(path: Path | str) -> dict:

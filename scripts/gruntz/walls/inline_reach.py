@@ -142,7 +142,7 @@ def need(site: dict, action: str) -> str:
 def reach(token: str, max_rules: int, width: int = 8, pair_width: int = 4) -> dict:
     from gruntz import graph
     from gruntz.compare.canonicalize import canonicalize_coff
-    from gruntz.permute.tu_state_noise import objdiff_scores
+    from gruntz.tool import ToolError, objdiff
     from gruntz.walls import inline_trace
     from gruntz.walls.diagnose import _locate
 
@@ -167,10 +167,11 @@ def reach(token: str, max_rules: int, width: int = 8, pair_width: int = 4) -> di
             raise SystemExit(f"inline-reach: the trace has no root {symbol}")
         canonical = work / f"{tag}.canonical.obj"
         canonical.write_bytes(canonicalize_coff(raw.read_bytes()).data)
-        scores, _sizes, _counts, log = objdiff_scores(retail, canonical, symbol)
-        if symbol not in scores:
-            raise SystemExit(f"inline-reach: objdiff did not score {symbol}:\n{log[-1000:]}")
-        return scores[symbol], call_stream(canonical, symbol), root
+        try:
+            reached = objdiff.pair(retail, canonical, symbol)[symbol]
+        except ToolError as error:
+            raise SystemExit(f"inline-reach: {error}") from None
+        return reached, call_stream(canonical, symbol), root
 
     score, ours, root = run([], "baseline")
     if inline_trace._comparable((work / "baseline.obj").read_bytes()) != \

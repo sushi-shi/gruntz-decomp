@@ -986,7 +986,7 @@ def masked_rows(insns: dict[int, Insn]) -> list[str]:
     return rows
 
 
-def store_permutations(a: list[str], b: list[str], gap: int = 3) -> dict:
+def store_reorders(a: list[str], b: list[str], gap: int = 3) -> dict:
     """Regions where both row lists hold the same rows in another order and
     every displaced row is a store through one base register. Edits at most
     `gap` equal rows apart form one region (difflib reports a swap as a
@@ -1018,7 +1018,7 @@ def store_permutations(a: list[str], b: list[str], gap: int = 3) -> dict:
         stores = [_STORE.match(row) for row in moved]
         if moved and all(stores) and len({m.group("base") for m in stores}) == 1:
             blocks.append({"ours": left, "retail": right, "rows": len(moved)})
-    return {"blocks": blocks, "permuted": sum(x["rows"] for x in blocks),
+    return {"blocks": blocks, "reordered": sum(x["rows"] for x in blocks),
             "differing": differing}
 
 
@@ -1027,10 +1027,10 @@ def sweep_ctors(fns: list[Function], *, limit=None) -> dict:
     for fn in fns:
         if fn.gap <= 0:
             continue
-        found = store_permutations(masked_rows(fn.ours_insns), masked_rows(fn.retail_insns))
+        found = store_reorders(masked_rows(fn.ours_insns), masked_rows(fn.retail_insns))
         if not found["blocks"]:
             continue
-        share = found["permuted"] / max(found["differing"], 1)
+        share = found["reordered"] / max(found["differing"], 1)
         rows.append({"unit": fn.unit, "symbol": fn.name, "rva": _rva(fn), "gap": fn.gap,
                      "max": fn.best, "share": round(share, 3), **found})
     rows.sort(key=lambda r: (-r["share"], r["gap"]))
@@ -1043,11 +1043,11 @@ def sweep_ctors(fns: list[Function], *, limit=None) -> dict:
 
 def render_ctors(result) -> None:
     rows = result["functions"]
-    print(f"== non-exact functions with same-base store permutations ({len(rows)}); "
-          "share = permuted rows / differing rows")
+    print(f"== non-exact functions with same-base stores in another order ({len(rows)}); "
+          "share = reordered rows / differing rows")
     for r in rows:
         print(f"  {r['rva']:>8} {r['unit']:22} MAX {r['max']:7.3f} share {r['share']:.2f} "
-              f"({r['permuted']}/{r['differing']})  {r['function']}")
+              f"({r['reordered']}/{r['differing']})  {r['function']}")
         for block in r["blocks"][:2]:
             print(f"        ours   {' ; '.join(block['ours'])}\n"
                   f"        retail {' ; '.join(block['retail'])}")
@@ -1063,7 +1063,7 @@ def _parser() -> argparse.ArgumentParser:
                        ("flags", "x87 profile signatures, or an A/B compile with --try"),
                        ("inline", "call-set asymmetries per callee"),
                        ("loops", "back-edge shapes of non-exact functions"),
-                       ("ctors", "store-order permutations (constructor shape)")):
+                       ("ctors", "stores in another order (constructor shape)")):
         p = sub.add_parser(name, help=text)
         p.add_argument("--unit", type=unit_name, help="restrict to one unit of config/units.toml")
         p.add_argument("--json", action="store_true")

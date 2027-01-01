@@ -45,7 +45,7 @@ from gruntz.core.paths import REPO
 from gruntz.manifest import unit_name
 from gruntz.verify.readme import unit_modules
 from gruntz.verify.scores import is_eh_band
-from gruntz.walls import inventory
+from gruntz.walls import inventory, pair_class
 
 
 LEVEL_ORDER = {
@@ -66,7 +66,7 @@ NEXT_ACTION = {
     "call": "run inline-model --gap; combine COMDAT, source, /Ob0, and site-topology evidence",
     "textual": "Cartesian-test authentic inline, macro, and open-code origins before local spelling",
     "algorithm": "reconstruct the first CFG delta: arm, loop, return, or tail-sharing shape",
-    "expression": "run semdiff, then test source origin before schedule/regalloc permutations",
+    "expression": "run semdiff, then test source origin before statement order and register shape",
     "pairing": "repair the normalized pair, report join, or source ownership before source edits",
     "state": "restore or replay the banked compiler/TU state; do not rewrite proven source",
     "generated": "inspect the source-owned parent with eh-frame; do not edit the funclet",
@@ -309,7 +309,6 @@ def queue_priority(row: dict) -> tuple:
 def build(unit: str | None = None, modules: set[str] | None = None,
           below: float = 100.0, todo: bool = False,
           with_aggregates: bool = True) -> list[dict]:
-    from gruntz.permute.campaign import classified_candidates
     from gruntz.walls.reviews import current as current_reviews, load as all_reviews
     from gruntz.verify.fingerprints import fingerprinter, is_fallback
     from gruntz import manifest
@@ -318,14 +317,7 @@ def build(unit: str | None = None, modules: set[str] | None = None,
     module_by_unit = unit_modules()
     if modules:
         raw = [r for r in raw if module_by_unit.get(r["unit"]) in modules]
-    wanted = {(r["unit"], r["symbol"]) for r in raw}
-    classified = {
-        (r["unit"], r["symbol"]): r
-        for r in classified_candidates(
-            unit=unit, below=below, include_eh=False,
-            rvas={int(r["rva"], 0) for r in raw if r["rva"]})
-        if (r["unit"], r["symbol"]) in wanted
-    }
+    classified = pair_class.classes(raw)
     aggregates = aggregate_leads(todo=todo) if with_aggregates else {}
     sources = {u["unit"]: u.get("source", "") for u in manifest.units()}
     source_index = SourceIndex()
@@ -337,8 +329,7 @@ def build(unit: str | None = None, modules: set[str] | None = None,
         key = (row["unit"], row["symbol"])
         rva = int(row["rva"], 0) if row["rva"] else 0
         eh_band = is_eh_band(row["symbol"])
-        pair = classified.get(key, {})
-        pair_class = "generated" if eh_band else pair.get("classification", "unavailable")
+        found_class = "generated" if eh_band else classified.get(key, "unavailable")
         source_name = sources.get(row["unit"], "")
         source = REPO / source_name if source_name else Path()
         origin = (source_index.origin(source, rva)
@@ -346,7 +337,7 @@ def build(unit: str | None = None, modules: set[str] | None = None,
                   else {"body_found": False, "macros": [], "inlines": [],
                         "promote": False})
         aggregate = aggregates.get(key, [])
-        level, evidence = choose_level(pair_class, aggregate, origin, eh_band)
+        level, evidence = choose_level(found_class, aggregate, origin, eh_band)
         if row["proven"] and not eh_band:
             level = "state"
             evidence = ["this source has a banked historical MAX of 100"]
@@ -358,7 +349,7 @@ def build(unit: str | None = None, modules: set[str] | None = None,
         result = {
             **row,
             "module": module_by_unit.get(row["unit"], "?"),
-            "pair_class": pair_class,
+            "pair_class": found_class,
             "level": level,
             "evidence": evidence,
             "next_action": NEXT_ACTION[level],

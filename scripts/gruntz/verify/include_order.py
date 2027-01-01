@@ -218,7 +218,7 @@ def render(head, entries, tail, own, pinned=False):
 
 def assert_conserved(path: Path, before, after, dropped):
     """Nothing but blank lines and duplicate includes may change - the reorder
-    is a permutation, not an edit (a silent loss once ate 38 markers)."""
+    moves lines and edits none (a silent loss once ate 38 markers)."""
     from collections import Counter
     b = Counter(ln.strip() for ln in before if ln.strip())
     a = Counter(ln.strip() for ln in after if ln.strip())

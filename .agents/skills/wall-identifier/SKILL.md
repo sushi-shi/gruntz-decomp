@@ -23,7 +23,7 @@ changing a function whose shape already agrees.
 - `gruntz walls semdiff <rva>` — operand, FP-opcode, constant, and ordered
   referent comparison over that pair.
 - `gruntz walls switchmap <rva>` — switch jump tables: the cases whose arm
-  mapping differs from retail's (a permuted table scores near-exact).
+  mapping differs from retail's (a reordered table scores near-exact).
 - `gruntz sema match <unit|rva>` — current % vs best-ever (proven headroom?).
 - `gruntz sema disasm <rva> --blocks` — retail-only basic-block view.
 - `gruntz verify assert-relocs <rva>` — the actual referent set, unmasked.
@@ -109,9 +109,15 @@ Reached by elimination only. First exhaust the source-shape checklist
 local census and lifetimes, helper boundaries, statement grouping. One
 misplaced register op can mean the TYPE is wrong (a member array modeled as
 scalars, a lost aggregate). Use debug records, other callers and retained
-copies to constrain the local or helper in question. Stop at a documented
-residue if no evidence distinguishes the alternatives. Avoid permutation
-searches and artificial changes to translation-unit state.
+copies to constrain the local or helper in question.
+
+Some of these choices come from in front of the function: its text and types
+are right, and it turns with the number of names the compiler has counted
+before it. `gruntz names-in-front <unit>` shows which counts make which
+function exact; the count is told to the compiler by a table and the source
+stays as it is (`docs/tooling/names-in-front.md`). A choice that no count
+turns and no evidence distinguishes is bounded: document the residue and
+stop. Never add declarations or respell the body to steer the allocator.
 
 `register-trace` and `stack-trace` observe the compiler's own requests,
 queue, costs and slots in a verified compile of our source. Compare requests
@@ -127,8 +133,8 @@ with `gruntz match`.
 Objdiff relocation scoring is strict (target name/address, pointed-to data,
 DIR32 addends), and a masked diff by construction cannot show a wrong callee.
 If the masked bodies agree while the score sits below 100, audit with
-`gruntz verify assert-relocs`, fix the labeling/identity model, and do not
-permute it.
+`gruntz verify assert-relocs` and fix the labeling/identity model; the source
+shape is not the question.
 
 ## Cleanup lifetimes
 

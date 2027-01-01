@@ -273,26 +273,6 @@ Object-local functions have no public MAP requirement. Missing or ambiguous
 symbols stay unresolved. The order check alone cannot establish equal code,
 references or section sizes.
 
-## Reproducing historical permutation experiments
-
-The current matching workflow in [AGENTS.md](../../AGENTS.md) excludes these
-searches. The commands remain available to interpret earlier results.
-
-| verb | module | what it does |
-| :-- | :-- | :-- |
-| `gruntz permute state` | `gruntz.permute.tu_state_noise` | disposable deterministic declaration forests; parallel trials, state census/replay, topology clues, strict exact closure, optional MAX banking |
-| `gruntz permute variants` | `gruntz.permute.match_variants` | reviewed exact-span axes × conservative libclang shapes × every requested TU state |
-
-Both public verbs first run `gruntz walls diagnose` and accept only a
-regalloc/scheduling wall whose MAX is below 100 (lost matches with HIST = 100
-are allowed). Source is restored
-after every compile and checked again byte-for-byte; `state` additionally checks
-the per-function fingerprint.
-Exact means unrounded 100%, retail size, and identical ordered relocation
-offsets/types/identities/addends. A state-bearing exact candidate is retained as
-`exact-disposable.cpp`, never as an apply-ready source file. See
-[`permuter.md`](permuter.md).
-
 ## Standalone export
 
 `gruntz clean [--ref REVISION | --working-tree] [--out DIRECTORY] [--verify]`
