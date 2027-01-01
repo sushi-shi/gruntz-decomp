@@ -1,0 +1,13 @@
+list	key	verdict	note
+names	method:CCompConAI::FindNearestEnemyInBox	keep	inferred: jump table, 0.25% of names fit this slot by chance, as CGrunt* FindClosestGrunt(CPoint, int, int): returns the enemy grunt nearest to a tile (was FindNearestEnemyInBox)
+names	method:CCompConAI::FindClosestGrunt	keep	inferred: jump table, 0.25% of names fit this slot by chance, as CGrunt* FindClosestGrunt(CPoint, int, int): returns the enemy grunt nearest to a tile (was FindNearestEnemyInBox)
+names	method:CUserLogic::GetPos	keep	inferred: jump table, 0.10% of names fit this slot by chance, as CPoint GetPos(): the source has that signature; its cost to expand gives retail's calls in every function of the computer player
+names	method:CGrunt::GetPos	keep	inferred: jump table, 0.10% of names fit this slot by chance, as CPoint GetPos(): the source has that signature; its cost to expand gives retail's calls in every function of the computer player
+names	method:CUserLogic::GetCurLocation	keep	inferred: jump table, 0.05% of names fit this slot by chance, as CPoint GetCurLocation(): the source has that signature; its cost to expand gives retail's calls in every function of the computer player
+names	method:CGrunt::GetCurLocation	keep	inferred: jump table, 0.05% of names fit this slot by chance, as CPoint GetCurLocation(): the source has that signature; its cost to expand gives retail's calls in every function of the computer player
+names	method:CGrunt::GetNextTile	keep	inferred: jump table, 0.05% of names fit this slot by chance, as POINT GetNextTile(): the source has that signature
+names	method:CGrunt::GetFinalDestination	keep	inferred: jump table, 0.07% of names fit this slot by chance, as CPoint GetFinalDestination(): the source has that signature
+names	method:CGrunt::SetFinalDestination	keep	inferred: jump table, 0.02% of names fit this slot by chance, as SetFinalDestination(POINT, int, int, int, int): the source has that signature
+names	method:CGrunt::GetLocation	keep	our name: an inline that passes GetPos on. Retail has it: the point is written in place and GetPos is called, not expanded, at twelve sites
+names	field:CMovingLogic::m_previousScreenX	keep	our name; two ints, not one point: with a CPoint Move expands ArrivalVelY, which retail calls
+names	field:CMovingLogic::m_previousScreenY	keep	our name; two ints, not one point: with a CPoint Move expands ArrivalVelY, which retail calls

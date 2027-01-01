@@ -117,7 +117,8 @@ Seven more names are taken without a row of their own going away.
 `CGruntMgr::CheckExitLevel(int, int, const RECT*)` (was `CheckExit`) fits, and it
 frees the row of `CPlay::UpdateLogic`, which the old name contradicted. `GetPos`,
 `GetCurLocation`, `GetNextTile`, `GetFinalDestination` and `SetFinalDestination`
-fit with `CPoint` or `POINT` for `Coord`, and `CMapMgr::SetClipRect` with `CRect*`.
+fit with `CPoint` or `POINT`, which the source has now, and `CMapMgr::SetClipRect`
+with `CRect*`, which it has not.
 
 ## Adopted: globals
 
@@ -151,19 +152,6 @@ fit with `CPoint` or `POINT` for `Coord`, and `CMapMgr::SetClipRect` with `CRect
 
 ## Not adopted
 
-### `Coord` is `CPoint`
-
-0 of 16 functions with a `UCoord@@` in their name fit; with MFC's `CPoint` (or
-`POINT`) they do, and `Coord::Set(int, int)` is the constructor `CPoint(int,
-int)`. The branch `lane/forced-names-cpoint` has the whole tree converted; it
-compiles. It settles 0x75a10, 0x30f20, 0x759e0 and 0x31c70 by itself and, with
-work on the bodies, 0x29a50 `CPoint CGrunt::GetPos()`, 0x56f80
-`POINT CGrunt::GetNextTile()`, 0x4b370 `SetFinalDestination(POINT, int, int, int,
-int)` and 0x2ab80 `CGrunt* FindClosestGrunt(CPoint, int, int)`.
-Not applied because retail calls `GetPos` in functions where ours then expands
-it: 0x32ce0 (85.95), 0x302c0 (94.82), 0x2edb0 (97.93), 0x31610 (94.70); 0x168340
-(93.85) stores in another order. It is a job for a matching lane, on bodies.
-
 ### Names the order contradicts
 
 Each fits its slot and reads well, and stands on the wrong side of another name.
@@ -182,7 +170,7 @@ Each fits its slot and reads well, and stands on the wrong side of another name.
 
 | rva | fits | why not |
 | :-- | :-- | :-- |
-| 0x2b340 `CMapMgr::SetClipRect` | `(CRect*)` for `(const RECT*)` | 0x2e3a0 then calls the constructor of `CRect` that retail expands (99.95 to 97.00) |
+| 0x2b340 `CMapMgr::SetClipRect` | `(CRect*)` for `(const RECT*)` | 0x2a570 then calls the last `SetClipRect`, which retail expands; 1 unit of budget is missing |
 | 0xe56b0 `CSaveMgr::SetCampaignComplete` | `private: void SetGamePerfect()` | `CGruntzMgr::OnCommand` calls it; possible with a friend |
 | 0xbac90 `CMulti::DeactivatePlayer` | `RemoveCompCon` | it runs for human players as well |
 | 0xda030 `ClearPlacedObjects` | `CheckAllWarpStones` | 3 in 100; but it returns the player whose placed warpstones are all in, so our name is wrong |
@@ -213,7 +201,7 @@ Rows of `config/exact/link-marks.tsv`, before and after this pass: 472 and 382
 | free functions | 44 | the prefix of the file and the name; the screen shots and text functions of `Tools.cpp` (`Tools_Init` and `Tools_Term` fit, none of the other `Tools_` names tried does) |
 | one of two fits | 24 | the name of either; 0x011730 and 0x0b6580 need no name: their buckets are 4034 and above, our link has 4034 buckets and retail 4041 or 4042, so our objects mention some 22 external symbols too few |
 | a parameter of an enum type | 27 | the name, with `int` for the enum |
-| a parameter or result of type `Coord` | 18 | `CPoint`, above; then ten names |
+| a parameter or result that is a point | 10 | the name; the type is `CPoint` or `POINT` now |
 | a class whose name is ours | 19 | `CGruntPaletteTable`, `CGruntPalette`, `CAniPlayer`, `CGruntDirectionData`, `CDirection`: one class name settles all of its functions |
 | the record of a save slot | 15 | its type name; `Encode(X*)` and `Decode(X*)` are the two functions to test it on |
 | the net frame | 5 | its type name |
