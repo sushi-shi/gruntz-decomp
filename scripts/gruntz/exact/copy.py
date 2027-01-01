@@ -4,13 +4,15 @@
     | .text a | .text b | .text c |           | .text c | .text a | .text b |   the section HEADERS change places
     | .bss   `x` at 0, `y` at 4   |           | .bss   `y` at 0, `x` at 0x40 |  a symbol's offset, the section's length
     | symbol `?Ours@@YAXXZ`       |           | symbol `?Ours@@YAXXZ$at$k3F` |  a name in the symbol table
+    | undefined `_a`, `_b`, `_c`  |           | undefined `_c`, `_a`, `_b`   |  the order of what it mentions
 
 Everything happens in the object's tables. No byte of a section's contents
-and no relocation record moves or changes: a header that changes its place
-still points at the same bytes of the file, a relocation names its symbol by
-index and the symbols keep their places, and a new name is appended to the
-string table. `contents` reads back exactly what has to stay, which is how
-`gruntz.exact.apply` proves each copy before it is linked.
+moves or changes, and every relocation keeps its site, its type and the
+symbol it names: a header that changes its place still points at the same
+bytes of the file, a new name is appended to the string table, and where a
+symbol record moves, the relocations say its new number. `contents` reads
+back exactly what has to stay, which is how `gruntz.exact.apply` proves each
+copy before it is linked.
 """
 
 from __future__ import annotations
@@ -33,6 +35,12 @@ class Symbol:
     section: int                # one-based; 0 undefined or COMMON
     storage: int
     aux: bytes
+
+    @property
+    def undefined(self) -> bool:
+        """Mentioned here and defined elsewhere. A COMMON has a length."""
+        return not self.section and (self.storage == WEAK or not self.value
+                                     and self.storage == EXTERNAL)
 
 
 @dataclass
@@ -69,6 +77,8 @@ class ObjectCopy:
         end = self._strings + struct.unpack_from("<I", data, self._strings)[0]
         if end != len(data):
             raise ValueError("something follows the string table")
+        #: a symbol's number now -> the one the compiler gave it
+        self._given: dict[int, int] = {}
         self.symbols = list(self._read_symbols())
         self.sections = self._read_sections()
 
@@ -138,7 +148,7 @@ class ObjectCopy:
     def contents(self) -> list[tuple]:
         """What no change may touch: for each section, whatever its number, its
         name, flags, contents and relocation records, in the file's order of
-        contents."""
+        contents. A record names its symbol by the number the compiler gave."""
         out = []
         for number in range(1, self._count + 1):
             at = self._header(number)
@@ -146,9 +156,14 @@ class ObjectCopy:
                 struct.unpack_from("<IIIIH", self.data, at + 16)
             flags, = struct.unpack_from("<I", self.data, at + 36)
             stored = start and not flags & UNINITIALIZED
+            fields = []
+            for k in range(count):
+                site, index, kind = struct.unpack_from(
+                    "<IIH", self.data, relocations + 10 * k)
+                fields.append((site, self._given.get(index, index), kind))
             out.append((start, relocations, bytes(self.data[at:at + 8]), flags,
                         bytes(self.data[start:start + size]) if stored else b"",
-                        bytes(self.data[relocations:relocations + 10 * count])))
+                        tuple(fields)))
         return sorted(out)
 
     # -- changing -----------------------------------------------------------
@@ -173,6 +188,39 @@ class ObjectCopy:
             self.data += added
             struct.pack_into("<I", self.data, self._strings, end + len(added))
         return found
+
+    def mention(self, name: str, behind: str | None) -> None:
+        """Put the record of an undefined symbol directly behind another one's
+        (None: in front of the first), and say the new numbers wherever a
+        relocation or a weak external names one."""
+        records = [s for s in self.symbols if s.name != name or not s.undefined]
+        mine, = [s for s in self.symbols if s.name == name and s.undefined]
+        at = next(k for k, s in enumerate(records) if s.undefined
+                  and behind in (None, s.name)) + (behind is not None)
+        records.insert(at, mine)
+        table, new = bytearray(), {}
+        for symbol in records:
+            new[symbol.index] = len(table) // SYMBOL
+            start = self._table + SYMBOL * symbol.index
+            table += self.data[start:start + SYMBOL + len(symbol.aux)]
+        # a weak external's second record names the symbol it stands for
+        for symbol in records:
+            if symbol.storage == WEAK and symbol.aux:
+                tag = SYMBOL * (new[symbol.index] + 1)
+                struct.pack_into("<I", table, tag, new[
+                    struct.unpack_from("<I", table, tag)[0]])
+        for number in range(1, self._count + 1):
+            head = self._header(number)
+            where, = struct.unpack_from("<I", self.data, head + 24)
+            count, = struct.unpack_from("<H", self.data, head + 32)
+            for k in range(count):
+                index, = struct.unpack_from("<I", self.data, where + 10 * k + 4)
+                struct.pack_into("<I", self.data, where + 10 * k + 4, new[index])
+        self.data[self._table:self._strings] = table
+        self._given = {number: self._given.get(old, old)
+                       for old, number in new.items()}
+        self.symbols = list(self._read_symbols())
+        self.sections = self._read_sections()
 
     def reorder(self, numbers: list[int]) -> None:
         """Put the section headers in the order `numbers` names them by their

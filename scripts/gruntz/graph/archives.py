@@ -647,7 +647,7 @@ def predict(line: LinkLine, *, built: dict[str, Path] | None = None,
                   explicit_entry=explicit_entry)
 
 
-def _unit(member: str) -> str:
+def unit_of(member: str) -> str:
     """`DDrawMgr.lib(ddsurface.obj)` -> `ddsurface`."""
     m = re.search(r"\(([^()]*)\)$", member)
     return Path(m[1]).stem if m else member
@@ -661,7 +661,7 @@ def compare(state: Search, rows: list[Row], archives: set[str]) -> tuple[list[st
     predecessor among the units that were pulled at all.
     """
     seq = {row.unit: row.seq for row in rows if row.kind == "lib"}
-    pulled = [_unit(p.member) for p in state.pulls if p.library in archives]
+    pulled = [unit_of(p.member) for p in state.pulls if p.library in archives]
     expected = sorted((u for u in pulled if u in seq), key=seq.__getitem__)
     before = dict(zip(expected[1:], expected))
     lines = ["order\tlibrary\tmember\tsymbol\trequester\tretail_seq\tfinding"]
@@ -669,7 +669,7 @@ def compare(state: Search, rows: list[Row], archives: set[str]) -> tuple[list[st
     for index, pull in enumerate(state.pulls):
         finding, retail = "", ""
         if pull.library in archives:
-            unit = _unit(pull.member)
+            unit = unit_of(pull.member)
             if unit in seq:
                 retail = str(seq[unit])
                 if before.get(unit) != previous:

@@ -20,8 +20,10 @@ Two readings of the same comparison (`link_segments`):
                       partner, wherever the two stand, its addresses by what
                       they name. This is what is still to be done:
                         unmatched  the differing bytes of functions that are
-                                   not retail's, and what they are longer or
-                                   shorter
+                                   not retail's, what they are longer or
+                                   shorter, a field of theirs that names
+                                   something else, and what stands elsewhere
+                                   because they call or name it
                         order      things (with their padding) that do not
                                    stand in retail's order, and jumps
                         size       padding and storage of another length
@@ -157,6 +159,38 @@ def _entries(comp: ls.Comparison, seg: str) -> list[Thing]:
             for dll, name, r_at, c_at, _state in [row]]
 
 
+def _differs(item: ls.Item) -> bool:
+    """Is this a function of both images that is not retail's yet?"""
+    return item.pair is not None and item.kind not in ("eh", *ls.SPECIAL) \
+        and (item.verdict not in ("equal", "size") or item.refs == "differ")
+
+
+def unmatched_user(comp: ls.Comparison, item: ls.Item) -> ls.Item | None:
+    """A function that is not retail's yet and names `item` in retail. A
+    literal stands where the first function that needs it puts it, and a
+    shared inline is kept from the first object that calls it, so such a
+    function decides the place of what it names."""
+    retail = comp.retail
+    base = retail.pe.image_base
+    doors = {item.rva, *(stub for stub, rva in retail.thunks.items()
+                         if rva == item.rva)}
+    for user in retail.segments.get(".text", ()):
+        if not _differs(user):
+            continue
+        body = retail.pe.read(user.rva, user.foot) or b""
+        for site in ls.sites_within(retail.sites, user.rva,
+                                    user.rva + len(body)):
+            if int.from_bytes(body[site:site + 4], "little") - base in doors:
+                return user
+        at = body.find(b"\xe8")
+        while at >= 0:
+            if user.rva + at + 5 + int.from_bytes(
+                    body[at + 1:at + 5], "little", signed=True) in doors:
+                return user
+            at = body.find(b"\xe8", at + 1)
+    return None
+
+
 def things(comp: ls.Comparison, seg: str) -> list[Thing]:
     """What the second reading counts, thing by thing. An item can have two
     rows: differing bytes and a place out of order are two reasons."""
@@ -204,9 +238,12 @@ def things(comp: ls.Comparison, seg: str) -> list[Thing]:
             tell("size", abs(own - theirs),
                  f"{own} B in retail, {theirs} in ours")
         if item.refs == "differ":
-            tell("other", 4, item.note)
+            tell("unmatched" if seg == ".text" else "other", 4, item.note)
         if not item.in_order:
-            tell("order", item.foot, "out of retail's order")
+            user = unmatched_user(comp, item)
+            tell("unmatched" if user else "order", item.foot,
+                 "out of retail's order" + (
+                     f"; {user.name} names it there" if user else ""))
         elif own == theirs or item.foot == ours.foot:
             # what differs in length moves the padding behind it, too; and
             # where the next thing is as far away, no padding differs
@@ -269,9 +306,7 @@ def measure(comp: ls.Comparison) -> list[Row]:
 
 def unmatched(comp: ls.Comparison) -> int:
     """How many functions of the linked image are not retail's yet."""
-    return sum(1 for item in comp.retail.segments.get(".text", ())
-               if item.pair is not None and item.kind not in ("eh", *ls.SPECIAL)
-               and item.verdict not in ("equal", "size"))
+    return sum(map(_differs, comp.retail.segments.get(".text", ())))
 
 
 def report(comp: ls.Comparison, told: str = "") -> list[str]:

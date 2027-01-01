@@ -17,9 +17,10 @@ from pathlib import Path
 
 from gruntz.core import msvc_names
 from gruntz.core.paths import BUILD
-from gruntz.exact import sections, variables
+from gruntz.exact import mentions, sections, variables
 from gruntz.exact.copy import ObjectCopy
-from gruntz.exact.table import BSS, EVERY, ORDER, THUNK, Mark, counted
+from gruntz.exact.table import (BSS, EVERY, MENTION, ORDER, THUNK, Mark,
+                               counted)
 from gruntz.tool import ToolError
 
 COPIES = BUILD / "exact" / "obj"
@@ -63,6 +64,11 @@ def changed(unit: str, data: bytes, marks: list[Mark]) -> tuple[bytes, set[Mark]
             variables.apply(copy, told)
         used |= {m for m in marks if m.kind == BSS and m.unit in (EVERY, unit)
                  and m.name in have}
+    asked = {mentions.Mention(unit, m.name, m.behind, m.rva): m
+             for m in marks if m.kind == MENTION and m.unit == unit}
+    if asked:
+        lost = mentions.apply(copy, list(asked))
+        used |= {m for row, m in asked.items() if row not in lost}
     names = {mark.name: mark for mark in marks if mark.kind == THUNK}
     here = {symbol.name: names[name] for symbol in copy.symbols
             if (name := msvc_names.anonymous_namespaces(symbol.name)) in names}

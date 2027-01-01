@@ -5,6 +5,7 @@
     bss    *       0x229338  s_gruntDirSouth      -     -            bucket 0x037  the original name
     bss    multi   0x2473e0  g_netChatPacket      -     -            room 0x1400   the unused storage ...
     order  dialogs 0x014c20  .text:?BeginModal..  -     .text:?Dump  -             where the compiler ...
+    mention dialogs 0x11cd0a __imp__EnableWi..    -     __imp__Fin.. -             the function that ...
 
 Each kind reads the columns its own way (docs/tooling/exact-link.md):
 
@@ -16,7 +17,9 @@ Each kind reads the columns its own way (docs/tooling/exact-link.md):
          object that has the variable;
   order  the sections of one name from `name` through `last` (`-`: only the
          one) stand directly behind the section `behind` (`-`: in front of
-         all); each section goes by `section name:first symbol`.
+         all); each section goes by `section name:first symbol`;
+  mention the undefined symbol `name` of the object stands directly behind the
+         undefined symbol `behind` (`-`: in front of all).
 """
 
 from __future__ import annotations
@@ -29,8 +32,8 @@ from gruntz.core import tsv
 from gruntz.core.paths import CONFIG
 
 TABLE = CONFIG / "exact" / "link-marks.tsv"
-THUNK, BSS, ORDER = "thunk", "bss", "order"
-KINDS = (THUNK, BSS, ORDER)
+THUNK, BSS, ORDER, MENTION = "thunk", "bss", "order", "mention"
+KINDS = (THUNK, BSS, ORDER, MENTION)
 EVERY = "*"                     # the unit of a header's variable
 NONE = "-"
 COLUMNS = ["kind", "unit", "rva", "name", "last", "behind", "told", "why"]
@@ -78,7 +81,8 @@ def read(path: Path = TABLE) -> list[Mark]:
 
 def write(marks: list[Mark], path: Path = TABLE) -> bool:
     """The table, a kind at a time. Rows of one kind keep their order: for
-    `order` and for variables of one bucket it is part of what they say."""
+    `order`, `mention` and for variables of one bucket it is part of what they
+    say."""
     rows = [{**mark._asdict(), "rva": f"0x{mark.rva:06x}"}
             for kind in KINDS for mark in marks if mark.kind == kind]
     return tsv.write(path, BANNER, COLUMNS, rows)

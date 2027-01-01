@@ -15,11 +15,12 @@ import unittest
 from pathlib import Path
 
 from gruntz.delink.coffx import Obj
-from gruntz.exact import apply, marks, places, sections, storage, table, thunks
+from gruntz.exact import (apply, marks, mentions, places, sections, storage,
+                          table, thunks)
 from gruntz.exact import variables as var
 from gruntz.exact.copy import ObjectCopy
 from gruntz.exact.sections import Move
-from gruntz.exact.table import BSS, EVERY, ORDER, THUNK, Mark
+from gruntz.exact.table import BSS, EVERY, MENTION, ORDER, THUNK, Mark
 from gruntz.exact.variables import Told, Variable
 from gruntz.verify import link_segments, thunk_order
 from gruntz.verify.test_link_segments import coff, compared
@@ -475,6 +476,58 @@ class Table(unittest.TestCase):
                 self.assertEqual((out / "u.obj").read_bytes(), sample())
             finally:
                 apply.TOLD = told
+
+
+def asking(*names) -> bytes:
+    """A function that names one undefined symbol after the other."""
+    return coff([code(*((4 * k, name, WHOLE) for k, name in enumerate(names)))],
+                [(".text", 0, 1, 3, 2, 0), ("_asks", 0, 1, 2, None, 0),
+                 *((name, 0, 0, 2, None, 0) for name in names)])
+
+
+class Mentions(unittest.TestCase):
+    def test_a_symbol_that_moves_is_still_the_one_the_code_names(self):
+        data = asking("_a", "_b", "_c")
+        copy = ObjectCopy(data)
+        before = copy.contents()
+        copy.mention("_c", None)
+        self.assertEqual(mentions.undefined(copy), ["_c", "_a", "_b"])
+        copy.mention("_a", "_b")
+        self.assertEqual(mentions.undefined(copy), ["_c", "_b", "_a"])
+        self.assertEqual(copy.contents(), before)
+        self.assertEqual(relocations(bytes(copy.data)), relocations(data))
+
+    def test_the_order_of_a_library_is_the_order_of_its_requests(self):
+        copies = {"asks": ObjectCopy(asking("_x", "_a", "_b", "_c", "_d"))}
+        requests = [mentions.Request("asks", "l.lib", name, where)
+                    for name, where in (("_a", {".text": 30, ".rdata": 5}),
+                                        ("_b", {".text": 10}),
+                                        ("_c", {".text": 20, ".rdata": 9}),
+                                        ("_d", {".text": 40}))]
+        found = mentions.wanted(requests, copies)
+        self.assertEqual([(m.symbol, m.behind) for m in found],
+                         [("_b", "_x"), ("_c", "_b")])
+        # another object's request between them: two visits, nothing to say
+        requests.insert(1, mentions.Request("else", "l.lib", "_z", {}))
+        self.assertEqual(mentions.wanted(requests[:2], copies), [])
+        self.assertEqual(mentions.apply(copies["asks"], found), [])
+        self.assertEqual(mentions.undefined(copies["asks"]),
+                         ["_x", "_b", "_c", "_a", "_d"])
+        gone = mentions.Mention("asks", "_gone", "-", 0)
+        self.assertEqual(mentions.apply(copies["asks"], [gone]), [gone])
+
+    def test_the_first_of_its_library_stands_behind_what_was_there(self):
+        copies = {"asks": ObjectCopy(asking("_x", "_a", "_b"))}
+        requests = [mentions.Request("asks", "l.lib", "_a", {".text": 2}),
+                    mentions.Request("asks", "l.lib", "_b", {".text": 1})]
+        row, = mentions.wanted(requests, copies)
+        self.assertIn((row.symbol, row.behind), {("_a", "_b"), ("_b", "_x")})
+
+    def test_a_row_is_applied_to_its_object(self):
+        row = Mark(MENTION, "asks", 1, "_b", behind="-")
+        new, used = apply.changed("asks", asking("_a", "_b"), [row])
+        self.assertEqual(used, {row})
+        self.assertEqual(mentions.undefined(ObjectCopy(new)), ["_b", "_a"])
 
 
 class Distance(unittest.TestCase):

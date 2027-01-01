@@ -28,7 +28,7 @@ gruntz verify link-tier --segments --exact      # how far its image is from reta
 gruntz verify link-tier --segments --exact --things   # and what is left, thing by thing
 gruntz exact marks                              # every row right, needed, none missing? rc 1 if not
 gruntz exact marks --source                     # what no row can say: work for the source
-gruntz link --exact --kinds thunk               # only these kinds of rows (thunk, bss, order)
+gruntz link --exact --kinds thunk               # only these kinds of rows (thunk, bss, order, mention)
 ```
 
 After a change of the source: `gruntz link`, then `gruntz exact marks`. It
@@ -46,9 +46,11 @@ in a copy only the object's own tables change:
 | `bss` `bucket` | where an uninitialised variable stands in its object | the offset of its symbol in `.bss` | the original name; for a guard byte, the number of declarations in front |
 | `bss` `room` | how much storage lies between it and the next one | the offsets behind it and the length of the section | the unused statics of the original |
 | `order` | where a block of sections stands: inline members, deleting destructors, type records | the order of the section headers | for a function, the place of its body and of what first needs it: headers, class order, precompiled header; for a type record, the original declarations in front of its class ([the rule](../vc5/comdat-order.md)) |
+| `mention` | the order in which an object mentions what it does not define, where that decides in which order the members of a library arrive | the place of a record in the symbol table, and its number in the relocations | the place of what mentions it: a function, or the record of its class |
 
-No contents of a section and no relocation record changes. `gruntz.exact.apply`
-compares both before and after and refuses a copy in which they differ. The
+No contents of a section changes, and every relocation keeps its site, its type
+and the symbol it names. `gruntz.exact.apply` compares both before and after
+and refuses a copy in which they differ. The
 function names a stand-in replaces leave no byte in the image: retail has no
 exports and no debug directory. With an empty table the exact link writes the
 candidate, byte for byte.
@@ -57,12 +59,12 @@ candidate, byte for byte.
 
 | column | |
 | --- | --- |
-| `kind` | `thunk`, `bss` or `order` |
+| `kind` | `thunk`, `bss`, `order` or `mention` |
 | `unit` | the object the row is about; `*` for a static that several objects have (a header's, or file statics of one name) when one bucket is right in all of them. Where one of them needs another, each object has its own row. A thunk row names the function's owner and applies to every object |
 | `rva` | where retail has the thing |
-| `name` | the function's decorated name; the variable as the compiler hashes it; the section as `section name:first symbol` |
+| `name` | the function's decorated name; the variable as the compiler hashes it; the section as `section name:first symbol`; the undefined symbol |
 | `last` | `order`: the last section of the block, `-` for a single one |
-| `behind` | `order`: the section the block stands behind, `-` for the front |
+| `behind` | `order`: the section the block stands behind, `-` for the front; `mention`: the undefined symbol it stands directly behind |
 | `told` | `thunk`: what follows the name in the copies; `bss`: `bucket` or `room` and a number |
 | `why` | what would make the row unnecessary |
 
@@ -111,13 +113,22 @@ of one name in an object are compared with the places the segment report finds
 for them in retail, and the fewest blocks are moved. The exception parts of a
 function follow it.
 
+**`mention`** ([mentions.py](../../scripts/gruntz/exact/mentions.py)). link.exe
+loads the members of a library in the order in which the objects' symbol tables
+ask for them ([the search](../vc5/linker-flags.md#how-link-510-searches-libraries)).
+The members one object of ours gets from one library in one visit are compared
+with the places retail has them at; where the order differs, the object asked
+in another order, and its symbol moves. What another object asked for first is
+no row: the source has to mention it there.
+
 ## What the table cannot say
 
 `gruntz exact marks --source` lists it; all of it is work for the source:
 
 - **Things retail has in another object.** link.exe takes the objects one
   after the other, so a function, string or variable that stands among another
-  object's things was defined there, or was inline there and not in ours. Where
+  object's things was defined there, or was inline there and not in ours, or
+  a function there calls it that holds it expanded in ours. Where
   an object's things stand on both sides of another object, the two are one
   file in retail.
 - **A variable longer than retail's.** The report says how long it can be.

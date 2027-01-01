@@ -93,7 +93,7 @@ def libraries(**named):
 
 
 def members(pulls):
-    return [archives._unit(p.member) for p in pulls]
+    return [archives.unit_of(p.member) for p in pulls]
 
 
 class Tables(unittest.TestCase):
@@ -225,7 +225,7 @@ class Searching(unittest.TestCase):
         find = libraries(one=[module("back", define("back"))],
                          two=[module("fwd", define("fwd"), use("back"), define("start"))])
         state = self.run_search([module("caller", use("fwd"))], ["one.lib", "two.lib"], find)
-        self.assertEqual([(p.library, archives._unit(p.member)) for p in state.pulls],
+        self.assertEqual([(p.library, archives.unit_of(p.member)) for p in state.pulls],
                          [("two.lib", "fwd"), ("one.lib", "back")])
 
     def test_the_entry_point_is_queued_after_the_objects_unless_named(self):
@@ -318,7 +318,7 @@ class ImportTables(unittest.TestCase):
         state = archives.search(
             [module("game", use("b2"), use("a1"), use("bnull"), use("b1"))],
             ["b.lib", "a.lib"], find, entry="start")
-        self.assertEqual([archives._unit(p.member) for p in state.pulls[:3]],
+        self.assertEqual([archives.unit_of(p.member) for p in state.pulls[:3]],
                          ["B", "B", "B"])
         self.assertEqual([m.imports for m in state.pulled], ["#2", "", "One", None, "Solo"])
         self.assertEqual(archives.import_tables(state),
@@ -387,7 +387,7 @@ class Lines(unittest.TestCase):
                 {"_one": 0, "_two": 1}))
             read = archives.predict(line, built={"One.lib": built}, dirs=[libdir])
             for state in (modelled, read):
-                self.assertEqual([(p.library, archives._unit(p.member)) for p in state.pulls],
+                self.assertEqual([(p.library, archives.unit_of(p.member)) for p in state.pulls],
                                  [("sys.lib", "sys"), ("One.lib", "first"),
                                   ("One.lib", "second")])
             (root / "game.obj").write_bytes(b"short")

@@ -5,7 +5,7 @@ table still says it.
                                            is none missing? rc 1 if not
     gruntz exact marks --write             the table made again
     gruntz exact marks --write --kinds K   only the rows of these kinds
-                                           (thunk, bss, order)
+                                           (thunk, bss, order, mention)
     gruntz exact marks --source            what no row can say, for the source
 
 The rows come from the present objects, the image `gruntz link` made of them
@@ -24,9 +24,9 @@ from pathlib import Path
 
 from gruntz.core import msvc_names
 from gruntz.exact import places as placing
-from gruntz.exact import sections, storage, table, thunks, variables
+from gruntz.exact import mentions, sections, storage, table, thunks, variables
 from gruntz.exact.copy import ObjectCopy
-from gruntz.exact.table import BSS, EVERY, NONE, ORDER, THUNK, Mark
+from gruntz.exact.table import BSS, EVERY, MENTION, NONE, ORDER, THUNK, Mark
 from gruntz.tool import ToolError
 
 NAME = "the original name"
@@ -38,6 +38,7 @@ UNREAD = "the unused storage retail keeps behind it"
 LENGTH = "its real length"
 RTTI = "the declarations in front of it: the records follow a table walk"
 EMITTED = "where the compiler first needs it"
+MENTIONED = "the place of what mentions it: a function, or a class's record"
 
 
 @dataclass
@@ -51,6 +52,8 @@ class World:
     alone: list[str]                        # jumps only one of the links has
     places: placing.Places
     units: dict[str, tuple[list, dict]] = field(default_factory=dict)
+    #: the library members our link loaded, in its order
+    requests: list[mentions.Request] = field(default_factory=list)
 
 
 # --- reading the tree -----------------------------------------------------------
@@ -81,13 +84,42 @@ def world(marks: list[Mark] = ()) -> World:
     facts, slots, fits, alone = read_slots(found.table, own, marks)
     copies = {p.stem: ObjectCopy(p.read_bytes())
               for p in sorted((REPO / graph.BASE_DIR).glob("*.obj"))}
+    comparison = link_segments.load(exe)
     out = World(copies, slots, facts, fits,
                 thunk_order.table_size(len(own.state.externals)), alone,
-                placing.read(link_segments.load(exe), copies))
+                placing.read(comparison, copies),
+                requests=requests(own.state.pulls, comparison))
     for unit, copy in copies.items():
         read = variables.read(copy)
         if read:
             out.units[unit] = read, out.places.variables.get(unit, {})
+    return out
+
+
+def requests(pulls, comparison) -> list[mentions.Request]:
+    """Every library member our link loaded, with where retail has it. The
+    members of an import library share a name; each goes by its import."""
+    from gruntz.graph.archives import unit_of
+    places: dict[tuple[str, str], dict[str, int]] = defaultdict(dict)
+    for item in comparison.cand.items:
+        if item.pair is None or not item.owner:
+            continue
+        # a member of an import library is known by its public names only; its
+        # jumps stand in the order the members arrived in
+        label = item.owner.lower().split(":")
+        section = item.segment if item.member is None \
+            else item.member.section(item.secnum)["name"]
+        key = item.name if label[-1].endswith(".dll") else label[-1]
+        kept = places[label[0] if len(label) > 1 else "", key]
+        kept[section] = min(kept.get(section, 1 << 32), item.pair.rva)
+    out = []
+    for pull in pulls:
+        library = pull.library.lower().removesuffix(".lib")
+        member = pull.member.partition("(")[2].rstrip(")").lower()
+        found = places.get((library, pull.symbol.removeprefix("__imp_"))) \
+            or places.get((library, member)) or places.get(("", member)) or {}
+        out.append(mentions.Request(unit_of(pull.requester), pull.library,
+                                    pull.symbol, found, unit_of(pull.member)))
     return out
 
 
@@ -203,6 +235,12 @@ def order_rows(seen: World) -> list[Mark]:
                                       m.unit, m.name.partition(":")[0], m.rva))
 
 
+def mention_rows(seen: World) -> list[Mark]:
+    return [Mark(MENTION, row.unit, row.rva, row.symbol, behind=row.behind,
+                 why=MENTIONED)
+            for row in mentions.wanted(seen.requests, seen.copies)]
+
+
 def rows(seen: World, kinds=table.KINDS) -> tuple[list[Mark], storage.Plan | None]:
     out, plan = [], None
     if THUNK in kinds:
@@ -212,6 +250,8 @@ def rows(seen: World, kinds=table.KINDS) -> tuple[list[Mark], storage.Plan | Non
         out += found
     if ORDER in kinds:
         out += order_rows(seen)
+    if MENTION in kinds:
+        out += mention_rows(seen)
     return out, plan
 
 
@@ -234,7 +274,7 @@ def findings(seen: World, marks: list[Mark], kinds=table.KINDS) -> list[str]:
         out += [f"not needed: thunk {seen.slots[k].name}" for k in
                 thunks.needless(seen.slots, names, seen.buckets)]
     wanted, _plan = rows(seen, [k for k in kinds if k != THUNK])
-    for kind in (BSS, ORDER):
+    for kind in (BSS, ORDER, MENTION):
         if kind not in kinds:
             continue
         old = {m.key: m for m in marks if m.kind == kind}
@@ -257,14 +297,24 @@ def _said(mark: Mark) -> str:
         if mark.last != NONE else f"behind {mark.behind}")
 
 
+def elsewhere(seen: World) -> list[placing.Stray]:
+    """The things retail has in another object, without the library members
+    that a `mention` row lets arrive at retail's time."""
+    asked = {(row.unit, row.symbol)
+             for row in mentions.wanted(seen.requests, seen.copies)}
+    told = {row.member for row in seen.requests if (row.unit, row.symbol) in asked}
+    return [stray for stray in seen.places.strays if stray.unit not in told]
+
+
 def source_lines(seen: World, plan: storage.Plan) -> list[str]:
     """What the table cannot say: things retail has in another object, and
     storage that is not as long as ours."""
     out = []
+    found = elsewhere(seen)
     groups: dict[tuple, list[placing.Stray]] = defaultdict(list)
-    for stray in seen.places.strays:
+    for stray in found:
         groups[stray.unit, stray.home].append(stray)
-    here = Counter((s.unit, s.section) for s in seen.places.strays)
+    here = Counter((s.unit, s.section) for s in found)
     out.append("IN ANOTHER OBJECT  ours <- the object around whose things retail "
                "has them")
     for (unit, home), strays in sorted(groups.items(),
@@ -318,7 +368,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--write", action="store_true",
                     help="make config/exact/link-marks.tsv again")
     ap.add_argument("--kinds", metavar="K[,K]", default=",".join(table.KINDS),
-                    help="only these kinds: thunk, bss, order")
+                    help="only these kinds: thunk, bss, order, mention")
     ap.add_argument("--source", action="store_true",
                     help="list what no row can say")
     ap.add_argument("--table", type=Path, default=table.TABLE,
@@ -346,7 +396,7 @@ def main(argv: list[str] | None = None) -> int:
             for kind in kinds:
                 if before[kind] != after[kind]:
                     print(f"[exact]   {kind}: {before[kind]:,} -> {after[kind]:,}")
-            print(f"[exact] no row can say {len(seen.places.strays)} thing(s) "
+            print(f"[exact] no row can say {len(elsewhere(seen))} thing(s) "
                   "retail has in another object"
                   + (f" and {len(plan.trouble)} length(s) of variables"
                      if plan else "") + ": `gruntz exact marks --source`")
