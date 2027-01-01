@@ -187,7 +187,10 @@ windows of 2%; 435 and 264 names give nothing that reads well.
 
 ## What is left and what it would take
 
-Rows of `config/exact/link-marks.tsv` after this pass: 382 `thunk`, 118 `bss`.
+Rows of `config/exact/link-marks.tsv`, before and after this pass: 473 and 382
+`thunk`, 128 and 118 `bss`, 155 and 159 `order`, 4 and 4 `mention`. The `order`
+rows are the type descriptors of `SerialObjectFactory.cpp` and `GruntzMgr.cpp`,
+which the declarations in front move about: 28 rows came and 24 went.
 
 | group | rows | what would settle it |
 | :-- | --: | :-- |
