@@ -10,6 +10,7 @@
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
+#include <Gruntz/SoundMgr.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/WwdGridIter.h>
 #include <Wap32/TileGeometry.h>
@@ -314,6 +315,18 @@ public:
     i32 SwitchAnimationByName(const char* key, i32 advanceImmediately) {
         m_previousAnimation = m_wwdObject->GetAnimationCursor().GetAnimation();
         return m_wwdObject->SetAnimationByName(key, advanceImmediately);
+    }
+
+    CSound* GetSound(const char* key) const {
+        return m_wwdObject->GetWorld()->SoundRegistry()->GetSound(key);
+    }
+
+    b32 PlaySound(const char* key) {
+        CSound* sound = GetSound(key);
+        if (sound == NULL) {
+            return false;
+        }
+        return sound->Play(g_soundVolumePercent, 0, 0, false);
     }
 };
 

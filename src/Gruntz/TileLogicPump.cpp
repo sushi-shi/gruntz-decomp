@@ -348,11 +348,7 @@ i32 CCheckpointTrigger::Unset() {
         play->m_levelTimer->AddTime(minutes, seconds);
     }
 
-    CSound* cue =
-        static_cast<CSound*>(m_wwdObject->GetWorld()->SoundRegistry()->GetSound("GAME_FLAGRISE"));
-    if (cue != NULL) {
-        cue->Play(g_soundVolumePercent, 0, 0, false);
-    }
+    PlaySound("GAME_FLAGRISE");
     g_gameReg->DoCheckpointDialog();
 
     CTileTriggerSwitchLogic* pickedSwitch = play->GetTileTriggers()->FindSwitchLogic(
