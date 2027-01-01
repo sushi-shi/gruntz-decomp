@@ -110,7 +110,6 @@
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <Lith/BDefs.h>
-#include <MakeRect.h>
 #include <Pix16.h>
 #include <RectMacros.h>
 #include <RezMgr/rezmgr.h>
