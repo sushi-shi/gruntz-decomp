@@ -8,6 +8,18 @@ from gruntz.retail_labels import source
 from gruntz.tool import clang
 
 
+def clang_message_map_class() -> str:
+    """What the game's prelude defines for clang. The probe reads the shared
+    prelude, since the game's own brings the labels of its headers along."""
+    prelude = Path(source.REPO) / "include/Gruntz/StdAfx.h"
+    return next(line + "\n" for line in prelude.read_text().splitlines()
+                if line.startswith("#define MFC_MESSAGE_MAP_CLASS(")
+                and "typedef" in line)
+
+
+MACRO = clang_message_map_class()
+
+
 class MessageMapControls(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -20,7 +32,8 @@ class MessageMapControls(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             path = root / "Probe.cpp"
-            path.write_text('#include <StdAfx.h>\n#include <rva.h>\n' + body)
+            path.write_text('#include <StdAfx.h>\n#include <rva.h>\n'
+                            + MACRO + body)
             with mock.patch.object(source, "REPO", root):
                 return source.extract_unit("probe", "Probe.cpp", {str(path): self.flags})
 
