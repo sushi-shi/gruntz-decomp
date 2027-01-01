@@ -17,7 +17,6 @@
 #include <Ints.h>
 #include <Pix16.h>
 #include <RezMgr/rezmgr.h>
-#include <Utils/PackedReadWrite.h>
 
 #include <dplay.h>
 #include <limits.h>
@@ -73,41 +72,19 @@ void CMultiPlayer::Reset() {
     ClearNetFrameState();
 }
 
-inline void
-CMultiPlayer::QueueNetFrame(NetFrame* frame, u8 commandCount, u8* cursor, i32 remaining) {
-    AddNetFrame(frame);
-
-    for (i32 i = commandCount & 0xff; i > 0; i--) {
-        u8 commandKind = *cursor;
-        CGruntzCommand* command;
-        if (commandKind & IDX(COMMAND_RECORD_SINGLE)) {
-            command = CGruntzSingleCommand::GetFreeCommand();
-        } else if (commandKind & IDX(COMMAND_RECORD_MULTI)) {
-            command = CGruntzMultiCommand::GetFreeCommand();
-        } else {
-            continue;
-        }
-        i32 consumed = command->In(cursor, remaining);
-        command->m_submitFlags = COMMAND_SUBMIT_SCHEDULED;
-        remaining -= consumed;
-        cursor += consumed;
-        m_owner->Mgr()->GetCommandMgr()->AddCommand(false, command);
-    }
-}
-
 RVA(0x000c0c70, 0x20f)
 b32 CMultiPlayer::ProcessMsg(unsigned long playerId, u8* packet, unsigned long packetSize) {
     if (packet == NULL) {
         return false;
     }
-    u8 flags = *packet;
+    u8* start = packet;
+    u8 flags = *packet++;
     b32 isDropPacket = (flags & NET_COMMAND_DROP) != 0;
-    u8* cursor = packet + 1;
     if (m_state != NETSLOT_REMOTE) {
         return true;
     }
     if (flags & NET_PACKET_APPLICATION) {
-        return m_owner->ProcessMessage(m_player->GetNetworkPlayerId(), packet, packetSize);
+        return m_owner->ProcessMessage(m_player->GetNetworkPlayerId(), start, packetSize);
     }
     if (!isDropPacket && m_dropping) {
         return true;
@@ -116,22 +93,23 @@ b32 CMultiPlayer::ProcessMsg(unsigned long playerId, u8* packet, unsigned long p
         return true;
     }
 
-    i32 remaining = packetSize - 1;
+    packetSize--;
     if (isDropPacket) {
-        cursor++;
-        remaining--;
+        packet++;
+        packetSize--;
     }
 
-    i32 netFrame = PeekI32(cursor);
-    cursor += sizeof(netFrame);
-    i32 ackNetFrame = PeekI32(cursor);
-    cursor += sizeof(ackNetFrame);
-    u32 syncCRC = ReadPackedDWORD(cursor);
-    cursor += sizeof(syncCRC);
-    remaining -= 3 * sizeof(i32);
-    u8 commandCount = *cursor;
-    cursor++;
-    remaining--;
+    i32* words = reinterpret_cast<i32*>(packet); // byte-evidenced: a second pointer
+    i32 netFrame = *words++;
+    packetSize -= sizeof(netFrame);
+    i32 ackNetFrame = *words++;
+    packetSize -= sizeof(ackNetFrame);
+    u32* unsignedWords = reinterpret_cast<u32*>(words); // byte-evidenced: a third
+    u32 syncCRC = *unsignedWords++;
+    packetSize -= sizeof(syncCRC);
+    packet = reinterpret_cast<u8*>(unsignedWords);
+    u8 commandCount = *packet++;
+    packetSize--;
 
     if (m_dropping && isDropPacket) {
         CMultiPlayer* slot = m_owner->MultiMgr()->FindPlayerById(playerId);
@@ -167,21 +145,39 @@ b32 CMultiPlayer::ProcessMsg(unsigned long playerId, u8* packet, unsigned long p
     frame->m_commandCount = commandCount;
     frame->m_syncCRC = syncCRC;
     frame->m_netFrame = netFrame;
-    frame->m_payloadLength = remaining;
-    memcpy(frame->m_payload, cursor, remaining);
-    QueueNetFrame(frame, commandCount, cursor, remaining);
+    frame->m_payloadLength = packetSize;
+    memcpy(frame->m_payload, packet, packetSize);
+    AddNetFrame(frame);
+
+    for (i32 i = 0; i < commandCount; i++) {
+        u8 commandKind = *packet;
+        if (commandKind & IDX(COMMAND_RECORD_SINGLE)) {
+            CGruntzSingleCommand* command = CGruntzSingleCommand::GetFreeCommand();
+            i32 consumed = command->In(packet, packetSize);
+            command->m_submitFlags = COMMAND_SUBMIT_SCHEDULED;
+            packetSize -= consumed;
+            packet += consumed;
+            m_owner->Mgr()->GetCommandMgr()->AddCommand(false, command);
+        } else if (commandKind & IDX(COMMAND_RECORD_MULTI)) {
+            CGruntzMultiCommand* command = CGruntzMultiCommand::GetFreeCommand();
+            i32 consumed = command->In(packet, packetSize);
+            command->m_submitFlags = COMMAND_SUBMIT_SCHEDULED;
+            packetSize -= consumed;
+            packet += consumed;
+            m_owner->Mgr()->GetCommandMgr()->AddCommand(false, command);
+        }
+    }
     return true;
 }
 
-// @early-stop
 RVA(0x000c0f10, 0x6e)
 void CMultiPlayer::SetNetFrameReady(i32 netFrame) {
-    if (m_readyNetFrame + 1 == netFrame) {
-        RemoveAdvance(ReadyAdvance(), m_readyNetFrame);
+    if (GetReadyNetFrame() + 1 == netFrame) {
+        RemoveAdvance(ReadyAdvance(), GetReadyNetFrame());
         m_readyNetFrame++;
-        while (IsAdvance(ReadyAdvance(), m_readyNetFrame + 1)) {
+        while (IsAdvance(ReadyAdvance(), GetReadyNetFrame() + 1)) {
             m_readyNetFrame++;
-            RemoveAdvance(ReadyAdvance(), m_readyNetFrame);
+            RemoveAdvance(ReadyAdvance(), GetReadyNetFrame());
         }
     } else {
         AddAdvance(ReadyAdvance(), netFrame);
