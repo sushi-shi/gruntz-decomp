@@ -317,29 +317,29 @@ void CSaveMgr::UpdateMaxLevel(i32 level) {
     }
     m_progress.m_completedLevel = level;
     if (level == QUESTLEVEL_CAMPAIGN_LAST) {
-        SetMagic();
+        SetCampaignComplete();
     }
 }
 
 RVA(0x000e5690, 0xf)
-b32 CSaveMgr::CheckMagic() {
+b32 CSaveMgr::IsCampaignComplete() {
     return m_progress.m_campaignCompleteMagic == s_campaignCompleteMagic;
 }
 
 RVA(0x000e56b0, 0x8)
-void CSaveMgr::SetMagic() {
+void CSaveMgr::SetCampaignComplete() {
     m_progress.m_campaignCompleteMagic = s_campaignCompleteMagic;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000e56d0, 0x16)
-b32 CSaveMgr::TempFileExistsAt(i32 index) {
-    return TempFileExists(GetSlot(index));
+b32 CSaveMgr::SlotFileExistsAt(i32 index) {
+    return SlotFileExists(GetSlot(index));
 }
 
 RVA(0x000e5700, 0x9e)
-b32 TempFileExists(SaveSlot* slot) {
+b32 SlotFileExists(SaveSlot* slot) {
     if (slot != NULL && (slot->m_flags & SAVESLOT_PRESENT)) {
         CFile file;
         if (file.Open(slot->m_savePath, CFile::modeRead, NULL)) {
@@ -350,14 +350,14 @@ b32 TempFileExists(SaveSlot* slot) {
     return false;
 }
 
-// @identity-TODO SlotCheatsUsed: `ret 4` proves one callee-popped pointer, but
-// not whether the original was a member, nor its name.
+// @identity-TODO SlotCheatsUsed: no caller proves the name; `ret 4` with cdecl free
+// functions around it says member.
 // @early-stop
 // Retail loads the whole flag dword and masks it to a byte before the shift.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000e57d0, 0x1a)
-b32 __stdcall SlotCheatsUsed(SaveSlot* slot) {
+b32 CSaveMgr::SlotCheatsUsed(SaveSlot* slot) {
     if (slot == NULL) {
         return false;
     }

@@ -124,7 +124,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
     page->AddItem("LOGO", "MENU_MOVIEZ_LOGO", 0x8170, NULL, MENU_ITEM_FLAGS_NONE);
     page->AddItem("INTRO", "MENU_MOVIEZ_INTRO", 0x8171, NULL, MENU_ITEM_FLAGS_NONE);
     item = page->AddItem("FINAL", "MENU_MOVIEZ_FINAL", 0x8173, NULL, MENU_ITEM_FLAGS_NONE);
-    if (g_gameReg->GetSaveGame()->CheckMagic() == 0) {
+    if (g_gameReg->GetSaveGame()->IsCampaignComplete() == 0) {
         item->SetState(MENUSTATE_DISABLED);
     }
     page->AddItem("CREDITZ", "MENU_MOVIEZ_CREDITZ", 0x8021, NULL, MENU_ITEM_FLAGS_NONE);
@@ -145,7 +145,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         delete page;
         return 0;
     }
-    questProgress = g_gameReg->GetSaveGame()->CurrentLevel();
+    questProgress = g_gameReg->GetSaveGame()->GetCompletedLevel();
     page->AddItem("TRAINING", "MENU_QUESTZ_TRAINING", 0, "TRAINING", MENU_ITEM_FLAGS_NONE);
     page->AddItem(
         "AREA1",

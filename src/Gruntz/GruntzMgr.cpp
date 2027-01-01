@@ -1412,7 +1412,7 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
                         PLAY_CUE("GAME_MAJORCHEAT");
                         if (m_saveGame) {
                             m_saveGame->UpdateMaxLevel(QUESTLEVEL_CAMPAIGN_LAST);
-                            m_saveGame->SetMagic();
+                            m_saveGame->SetCampaignComplete();
                         }
                         AppendChatMessage(
                             "They should call you Cheat Cheatelson from "

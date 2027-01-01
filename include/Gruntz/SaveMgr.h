@@ -80,19 +80,20 @@ public:
     i32 Encode(void* slot);
     i32 Decode(void* slot);
     SaveSlot* GetSlot(i32 index);
-    b32 TempFileExistsAt(i32 index);
+    b32 SlotFileExistsAt(i32 index);
     b32 SetSlot(i32 index, const char* name, CGruntzMgr* mgr);
     b32 CopySlotAt(i32 index, const SaveSlot* src);
     b32 DeleteSlot(SaveSlot* slot);
+    b32 SlotCheatsUsed(SaveSlot* slot);
 
     void UpdateLastLevel(i32 level);
     void UpdateMaxLevel(i32 level);
-    QuestLevel CurrentLevel() const {
+    QuestLevel GetCompletedLevel() const {
         return static_cast<QuestLevel>(m_progress.m_completedLevel);
     }
-    b32 CheckMagic();
+    b32 IsCampaignComplete();
 
-    void SetMagic();
+    void SetCampaignComplete();
 
     CString m_saveDirectory;
     CString m_progressFilePath;
@@ -111,11 +112,11 @@ BOOL CALLBACK SaveMgr_DeleteDlg(HWND, UINT, WPARAM, LPARAM);
 BOOL CALLBACK SaveMgr_OverwriteDlg(HWND, UINT, WPARAM, LPARAM);
 BOOL CALLBACK SaveMgr_MsgDlg(HWND, UINT, WPARAM, LPARAM);
 
-void FillSaveDialog(HWND hDlg, CSaveMgr* saveGame);
-b32 SaveGameCommand(HWND hDlg, i32 command, CSaveMgr* saveGame);
+void Save_InitDialog(HWND hDlg, CSaveMgr* saveGame);
+b32 Save_OnCommand(HWND hDlg, u32 command, CSaveMgr* saveGame);
 
-b32 TempFileExists(SaveSlot* slot);
-void LabelSaveSlot(
+b32 SlotFileExists(SaveSlot* slot);
+void Save_InitSlot(
     HWND hDlg,
     SaveSlot* slot,
     i32 nameControlId,
@@ -125,8 +126,8 @@ void LabelSaveSlot(
 );
 void SetSaveSlotDialogName(HWND hDlg, CSaveMgr* saveGame, SaveSlot* slot);
 
-void FillGameInfoDialog(HWND hDlg, CSaveMgr* saveGame, SaveSlot* slot);
+void Info_InitDialog(HWND hDlg, CSaveMgr* saveGame, SaveSlot* slot);
 
-extern SaveSlot* g_slotState;
+extern SaveSlot* g_dialogSaveSlot;
 
 #endif // SRC_IO_SAVEMGR_H
