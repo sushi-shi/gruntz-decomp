@@ -30,6 +30,7 @@
 #include <Ints.h>
 
 #include <stdlib.h>
+#include <string.h>
 
 GZ_ENUM_FORWARD(BattlezTask);
 GZ_ENUM_FORWARD(EnemyAiType);
@@ -148,6 +149,16 @@ GZ_ENUM_BEGIN(GruntItemPose)
     GRUNT_ITEM1 = 0,
     GRUNT_ITEM2 = 1
 GZ_ENUM_END(GruntItemPose)
+
+// @identity-TODO: GiveItem queues one with m_type 9; only the save code reads it.
+struct GruntOrder {
+    GruntOrder() {
+        memset(this, 0, sizeof(GruntOrder));
+    }
+
+    i32 m_type;
+    i32 m_arguments[10];
+};
 
 class CGrunt : public CMovingLogic, public CWapX {
 public:
@@ -545,7 +556,7 @@ public:
     b32 m_hasExtent;
 
     CPtrList m_coordList;
-    CPtrList m_payloads;
+    CPtrList m_orders;
 
     POSITION CoordHead() const {
         return m_coordList.GetHeadPosition();
@@ -605,20 +616,12 @@ public:
     CGruntDirectionData* FacingData() {
         return DirectionData(m_facing);
     }
-    i32 PayloadCount() const {
-        return m_payloads.GetCount();
+    GruntOrder* HeadOrder() {
+        return m_orders.GetCount() == 0 ? NULL : static_cast<GruntOrder*>(m_orders.GetHead());
     }
-    i32* HeadPayload() {
-        return PayloadCount() == 0 ? NULL : static_cast<i32*>(m_payloads.GetHead());
-    }
-    void DeleteHeadPayload() {
-        if (PayloadCount() != 0) {
-            delete[] static_cast<i32*>(m_payloads.RemoveHead());
-        }
-    }
-    void DeleteAllPayloads() {
-        while (HeadPayload() != NULL) {
-            DeleteHeadPayload();
+    void DeleteHeadOrder() {
+        if (m_orders.GetCount() != 0) {
+            delete static_cast<GruntOrder*>(m_orders.RemoveHead());
         }
     }
 

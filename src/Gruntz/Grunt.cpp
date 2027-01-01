@@ -241,7 +241,9 @@ RVA(0x00048360, 0x7e)
 void CGrunt::Term() {
     this->RecycleCoords();
 
-    DeleteAllPayloads();
+    while (HeadOrder() != NULL) {
+        DeleteHeadOrder();
+    }
 }
 
 RVA(0x00048400, 0x47)
@@ -1594,53 +1596,35 @@ i32 CGrunt::Init(
 
 RVA(0x0004dd50, 0x2400)
 i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
-    if (pickupType == PICKUP_INVALID) {
-        goto fail;
+    if (pickupType == PICKUP_INVALID || m_powerupType == GRUNT_CONVERSION
+        || m_powerupType == GRUNT_DEATHTOUCH) {
+        return 0;
     }
-    if (m_powerupType == GRUNT_CONVERSION) {
-        goto fail;
-    }
-    if (m_powerupType == GRUNT_DEATHTOUCH) {
-        goto fail;
-    }
-    if (fresh == 0) {
-        if (m_busy != false) {
-            goto fail;
-        }
-        if (IsNotAnimationAct("A")) {
-            if (IsNotAnimationAct("D")) {
-                goto fail;
-            }
-        }
+    if (fresh == 0
+        && (m_busy != false || (GetAnimationActName() != "A" && GetAnimationActName() != "D"))) {
+        return 0;
     }
     if (m_activePickupType == pickupType) {
-        if (pickupType != PICKUP_WINGZ) {
-            return 1;
+        if (pickupType == PICKUP_WINGZ) {
+            m_wingzTime = 100;
+            SetWingz(m_wingzEnabled);
         }
-        m_wingzTime = 100;
-        SetWingz(m_wingzEnabled);
         return 1;
     }
-    if (defer == 0) {
-        if (FinishActiveAction() != 0) {
-            if (m_powerupType == GRUNT_CONVERSION) {
-                goto fail;
-            }
-            if (m_powerupType == GRUNT_DEATHTOUCH) {
-                goto fail;
-            }
-            if (m_activePickupType == pickupType) {
-                if (pickupType != PICKUP_WINGZ) {
-                    return 1;
-                }
+    if (defer == 0 && FinishActiveAction() != 0) {
+        if (m_powerupType == GRUNT_CONVERSION || m_powerupType == GRUNT_DEATHTOUCH) {
+            return 0;
+        }
+        if (m_activePickupType == pickupType) {
+            if (pickupType == PICKUP_WINGZ) {
                 m_wingzTime = 100;
                 SetWingz(m_wingzEnabled);
-                return 1;
             }
+            return 1;
         }
     }
     if (m_toobWaterMode != false) {
-        goto fail;
+        return 0;
     }
     if (pickupType != PICKUP_WINGZ) {
         ClearWingz();
@@ -1654,7 +1638,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_NONE: {
             m_animSetName = "NORMALGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             ResetArrivalFlags();
             MarkQuestzArrival(this);
             m_passableMask = 0;
@@ -1664,7 +1648,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_BOMB: {
             m_animSetName = "BOMBGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             ResetArrivalFlags();
             MarkQuestzArrival(this);
             m_passableMask = 0;
@@ -1674,7 +1658,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_BOOMERANG: {
             m_animSetName = "BOOMERANGGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             ResetArrivalFlags();
             if (m_aiType == AI_DEFENDER) {
                 m_defenderRadius = 1;
@@ -1687,7 +1671,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_BRICK: {
             m_animSetName = "BRICKGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             ResetArrivalFlags();
             MarkQuestzArrival(this);
             m_passableMask = 0;
@@ -1697,7 +1681,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_CLUB: {
             m_animSetName = "CLUBGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             ResetArrivalFlags();
             MarkQuestzArrival(this);
             m_passableMask = 0;
@@ -1707,7 +1691,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_GAUNTLETZ: {
             m_animSetName = "GAUNTLETZGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             ResetArrivalFlags();
             MarkQuestzArrival(this);
             m_passableMask = 0;
@@ -1717,7 +1701,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_GLOVEZ: {
             m_animSetName = "GLOVEZGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             ResetArrivalFlags();
             MarkQuestzArrival(this);
             m_passableMask = 0;
@@ -1727,7 +1711,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_GOOBER: {
             m_animSetName = "GOOBERGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             ResetArrivalFlags();
             MarkQuestzArrival(this);
             m_passableMask = 0;
@@ -1735,17 +1719,12 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
             if (m_aiType == AI_BATTLEZ_PATH) {
                 if (m_battlezTask != BZTASK_ADVANCE) {
                     this->RecycleCoords();
-                    DeleteAllPayloads();
-                    i32* mem = new i32[0xb];
-                    i32* payload;
-                    if (mem != NULL) {
-                        memset(mem, 0, 0x2c);
-                        payload = mem;
-                    } else {
-                        payload = NULL;
+                    while (HeadOrder() != NULL) {
+                        DeleteHeadOrder();
                     }
-                    payload[0] = 9;
-                    m_payloads.AddHead(payload);
+                    GruntOrder* order = new GruntOrder;
+                    order->m_type = 9;
+                    m_orders.AddHead(order);
                 }
             }
             break;
@@ -1753,7 +1732,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_GRAVITYBOOTZ: {
             m_animSetName = "GRAVITYBOOTZGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             ResetArrivalFlags();
             MarkQuestzArrival(this);
             m_passableMask = IDX(CELL_FLAG_SPIKES);
@@ -1763,7 +1742,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_GUNHAT: {
             m_animSetName = "GUNHATGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             ResetArrivalFlags();
             if (m_aiType == AI_DEFENDER) {
                 m_defenderRadius = 1;
@@ -1776,7 +1755,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_NERFGUN: {
             m_animSetName = "NERFGUNGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             ResetArrivalFlags();
             MarkQuestzArrival(this);
             if (m_aiType == AI_DEFENDER) {
@@ -1789,7 +1768,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_ROCK: {
             m_animSetName = "ROCKGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             ResetArrivalFlags();
             MarkQuestzArrival(this);
             if (m_aiType == AI_DEFENDER) {
@@ -1802,7 +1781,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_SHIELD: {
             m_animSetName = "SHIELDGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             ResetArrivalFlags();
             MarkQuestzArrival(this);
             m_passableMask = 0;
@@ -1812,7 +1791,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_SHOVEL: {
             m_animSetName = "SHOVELGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             ResetArrivalFlags();
             MarkQuestzArrival(this);
             m_passableMask = 0;
@@ -1822,7 +1801,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_SPRING: {
             m_animSetName = "SPRINGGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             ResetArrivalFlags();
             MarkQuestzArrival(this);
             m_passableMask = IDX(CELL_FLAG_WATER_CROSSING);
@@ -1832,7 +1811,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_SPY: {
             m_animSetName = "SPYGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             ResetArrivalFlags();
             MarkQuestzArrival(this);
             m_passableMask = 0;
@@ -1842,7 +1821,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_SWORD: {
             m_animSetName = "SWORDGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             ResetArrivalFlags();
             MarkQuestzArrival(this);
             m_passableMask = 0;
@@ -1852,7 +1831,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_TIMEBOMB: {
             m_animSetName = "TIMEBOMBGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             ResetArrivalFlags();
             MarkQuestzArrival(this);
             m_passableMask = 0;
@@ -1862,8 +1841,8 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_TOOB: {
             m_animSetName = "TOOBGRUNT";
             LOAD_GRUNT_TOOL_REACH()
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             m_toobWaterMode = false;
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
             ResetArrivalFlags();
             MarkQuestzArrival(this);
             m_passableMask = IDX(CELL_FLAG_WATER);
@@ -1873,7 +1852,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_WAND: {
             m_animSetName = "WANDGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             ResetArrivalFlags();
             MarkQuestzArrival(this);
             m_passableMask = 0;
@@ -1883,7 +1862,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_WARPSTONE: {
             m_animSetName = "WARPSTONEGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             ResetArrivalFlags();
             m_passableMask = 0;
             m_toolConfigured = false;
@@ -1892,7 +1871,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_WELDER: {
             m_animSetName = "WELDERGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             ResetArrivalFlags();
             MarkQuestzArrival(this);
             if (m_aiType == AI_DEFENDER) {
@@ -1905,7 +1884,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_WINGZ: {
             m_animSetName = "WINGZGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             ResetArrivalFlags();
             MarkQuestzArrival(this);
             if (m_aiType == AI_DEFENDER) {
@@ -1921,7 +1900,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_BABYWALKER: {
             ResetToyMovement();
             m_animSetName = "BABYWALKERGRUNT";
-            if (IsAnimationAct("D")) {
+            if (GetAnimationActName() == "D") {
                 ConsiderArrival(0);
             }
             fresh = 1;
@@ -1931,7 +1910,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_BEACHBALL: {
             ResetToyMovement();
             m_animSetName = "BEACHBALLGRUNT";
-            if (IsAnimationAct("D")) {
+            if (GetAnimationActName() == "D") {
                 ConsiderArrival(0);
             }
             fresh = 1;
@@ -1940,7 +1919,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_BIGWHEEL: {
             ResetToyMovement();
             m_animSetName = "BIGWHEELGRUNT";
-            if (IsAnimationAct("D")) {
+            if (GetAnimationActName() == "D") {
                 ConsiderArrival(0);
             }
             fresh = 1;
@@ -1950,7 +1929,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_GOKART: {
             ResetToyMovement();
             m_animSetName = "GOKARTGRUNT";
-            if (IsAnimationAct("D")) {
+            if (GetAnimationActName() == "D") {
                 ConsiderArrival(0);
             }
             fresh = 1;
@@ -1960,7 +1939,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_JACKINTHEBOX: {
             ResetToyMovement();
             m_animSetName = "JACKINTHEBOXGRUNT";
-            if (IsAnimationAct("D")) {
+            if (GetAnimationActName() == "D") {
                 ConsiderArrival(0);
             }
             fresh = 1;
@@ -1969,7 +1948,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_JUMPROPE: {
             ResetToyMovement();
             m_animSetName = "JUMPROPEGRUNT";
-            if (IsAnimationAct("D")) {
+            if (GetAnimationActName() == "D") {
                 ConsiderArrival(0);
             }
             fresh = 1;
@@ -1978,7 +1957,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_POGOSTICK: {
             ResetToyMovement();
             m_animSetName = "POGOSTICKGRUNT";
-            if (IsAnimationAct("D")) {
+            if (GetAnimationActName() == "D") {
                 ConsiderArrival(0);
             }
             fresh = 1;
@@ -1988,10 +1967,10 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_SCROLL: {
             ResetArrivalFlags();
             MarkQuestzArrival(this);
-            m_activeSpell = scrollSpell;
             m_passableMask = 0;
+            m_activeSpell = scrollSpell;
             m_animSetName = "SCROLLGRUNT";
-            if (IsAnimationAct("D")) {
+            if (GetAnimationActName() == "D") {
                 ConsiderArrival(0);
             }
             fresh = 1;
@@ -2000,7 +1979,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_SQUEAKTOY: {
             ResetToyMovement();
             m_animSetName = "SQUEAKTOYGRUNT";
-            if (IsAnimationAct("D")) {
+            if (GetAnimationActName() == "D") {
                 ConsiderArrival(0);
             }
             fresh = 1;
@@ -2009,7 +1988,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_YOYO: {
             ResetToyMovement();
             m_animSetName = "YOYOGRUNT";
-            if (IsAnimationAct("D")) {
+            if (GetAnimationActName() == "D") {
                 ConsiderArrival(0);
             }
             fresh = 1;
@@ -2032,25 +2011,24 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         }
         case PICKUP_CONVERSION: {
             m_savedToolType = m_activePickupType;
-            m_reachRect = MakeRect(-1, -1, 1, 1);
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
-            fresh = 0;
+            pickupType = PICKUP_NONE;
+            m_reachRect = CRect(-1, -1, 1, 1);
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             m_animSetName = "HAREKRISHNAGRUNT";
             ResetArrivalFlags();
             MarkQuestzArrival(this);
             m_passableMask = 0;
             m_powerupType = GRUNT_CONVERSION;
-            m_powerupTiming.m_interval = g_buteMgr.GetDword("Powerupz", "ConversionTime", 500);
-            m_powerupTiming.m_start = g_frameTime;
+            m_powerupTiming.Start(g_buteMgr.GetDword("Powerupz", "ConversionTime", 500));
             StopPowerupLoopSound();
             EnsurePowerupLoopSound("GAME_CONVERSIONLOOP");
             break;
         }
         case PICKUP_DEATHTOUCH: {
             m_savedToolType = m_activePickupType;
-            m_reachRect = MakeRect(-1, -1, 1, 1);
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
-            fresh = 0;
+            pickupType = PICKUP_NONE;
+            m_reachRect = CRect(-1, -1, 1, 1);
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             m_animSetName = "REAPERGRUNT";
             ResetArrivalFlags();
             MarkQuestzArrival(this);
@@ -2059,10 +2037,8 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
             if (m_powerupDuration == 0) {
                 m_powerupDuration = g_buteMgr.GetDword("Powerupz", "DeathTouchTime", 20000);
             }
-            m_powerupTiming.m_interval = static_cast<u32>(m_powerupDuration);
-            m_powerupTiming.m_start = g_frameTime;
-            m_shimmerTiming.m_intervalLo = 0;
-            m_shimmerTiming.m_intervalHi = 0;
+            m_powerupTiming.Start(m_powerupDuration);
+            m_shimmerTiming.m_interval = 0;
             StopPowerupLoopSound();
             EnsurePowerupLoopSound("GAME_DEATHTOUCHLOOP");
             break;
@@ -2070,14 +2046,13 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         case PICKUP_GHOST: {
             m_powerupType = GRUNT_GHOST;
             i32 t = g_buteMgr.GetInt("Powerupz", "GruntGhostTransparencyOn", 224);
-            SET_DRAW_FILL_FRACTION(m_object, SHADE_PAL_ALPHA_16, t);
+            CSprite* object = m_object;
+            SET_DRAW_FILL_FRACTION(object, SHADE_PAL_ALPHA_16, t);
             if (m_powerupDuration == 0) {
                 m_powerupDuration = g_buteMgr.GetDword("Powerupz", "GhostTime", 20000);
             }
-            m_powerupTiming.m_interval = static_cast<u32>(m_powerupDuration);
-            m_powerupTiming.m_start = g_frameTime;
-            m_shimmerTiming.m_intervalLo = 0;
-            m_shimmerTiming.m_intervalHi = 0;
+            m_powerupTiming.Start(m_powerupDuration);
+            m_shimmerTiming.m_interval = 0;
             StopPowerupLoopSound();
             EnsurePowerupLoopSound("GAME_GHOSTLOOP");
             return 1;
@@ -2087,10 +2062,8 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
             if (m_powerupDuration == 0) {
                 m_powerupDuration = g_buteMgr.GetDword("Powerupz", "InvulnerabilityTime", 20000);
             }
-            m_powerupTiming.m_interval = static_cast<u32>(m_powerupDuration);
-            m_powerupTiming.m_start = g_frameTime;
-            m_shimmerTiming.m_intervalLo = 0;
-            m_shimmerTiming.m_intervalHi = 0;
+            m_powerupTiming.Start(m_powerupDuration);
+            m_shimmerTiming.m_interval = 0;
             StopPowerupLoopSound();
             EnsurePowerupLoopSound("GAME_INVULNERABILITYLOOP");
             return 1;
@@ -2101,10 +2074,8 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
             if (m_powerupDuration == 0) {
                 m_powerupDuration = g_buteMgr.GetDword("Powerupz", "ReactiveArmorTime", 20000);
             }
-            m_powerupTiming.m_interval = static_cast<u32>(m_powerupDuration);
-            m_powerupTiming.m_start = g_frameTime;
-            m_shimmerTiming.m_intervalLo = 0;
-            m_shimmerTiming.m_intervalHi = 0;
+            m_powerupTiming.Start(m_powerupDuration);
+            m_shimmerTiming.m_interval = 0;
             StopPowerupLoopSound();
             EnsurePowerupLoopSound("GAME_REACTIVEARMORLOOP");
             return 1;
@@ -2115,10 +2086,8 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
             if (m_powerupDuration == 0) {
                 m_powerupDuration = g_buteMgr.GetDword("Powerupz", "RoidzTime", 20000);
             }
-            m_powerupTiming.m_interval = static_cast<u32>(m_powerupDuration);
-            m_powerupTiming.m_start = g_frameTime;
-            m_shimmerTiming.m_intervalLo = 0;
-            m_shimmerTiming.m_intervalHi = 0;
+            m_powerupTiming.Start(m_powerupDuration);
+            m_shimmerTiming.m_interval = 0;
             StopPowerupLoopSound();
             EnsurePowerupLoopSound("GAME_ROIDZLOOP");
             return 1;
@@ -2129,10 +2098,8 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
             if (m_powerupDuration == 0) {
                 m_powerupDuration = g_buteMgr.GetDword("Powerupz", "SuperSpeedTime", 20000);
             }
-            m_powerupTiming.m_interval = static_cast<u32>(m_powerupDuration);
-            m_powerupTiming.m_start = g_frameTime;
-            m_shimmerTiming.m_intervalLo = 0;
-            m_shimmerTiming.m_intervalHi = 0;
+            m_powerupTiming.Start(m_powerupDuration);
+            m_shimmerTiming.m_interval = 0;
             ReadConfigFromButeMgr();
             SetImages(0, 0);
             SetAnis(0, 0);
@@ -2141,7 +2108,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
             return 1;
         }
         case PICKUP_MEGAPHONE: {
-            CPlay* play = static_cast<CPlay*>(g_gameReg->m_curState);
+            CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
             CGruntzStatusBar* sb = play->m_statusBar;
             if (sb->m_layoutLocked == false) {
                 if (sb->GetDockState() == STATUSBAR_HIDDEN) {
@@ -2160,24 +2127,21 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
             return 1;
         }
         case PICKUP_SCREENSHAKE: {
-            if (m_playerIndex == g_curPlayer) {
-                return 1;
+            if (m_playerIndex != g_curPlayer) {
+                static_cast<CPlay*>(g_gameReg->GetCurrentState())->DoScreenShake(true);
             }
-            (static_cast<CPlay*>(g_gameReg->m_curState))->DoScreenShake(true);
             return 1;
         }
         case PICKUP_BLACKSCREEN: {
-            if (m_playerIndex == g_curPlayer) {
-                return 1;
+            if (m_playerIndex != g_curPlayer) {
+                static_cast<CPlay*>(g_gameReg->GetCurrentState())->DoBlackScreen(true);
             }
-            (static_cast<CPlay*>(g_gameReg->m_curState))->DoBlackScreen(true);
             return 1;
         }
         case PICKUP_MINICAM: {
-            if (m_playerIndex == g_curPlayer) {
-                return 1;
+            if (m_playerIndex != g_curPlayer) {
+                static_cast<CPlay*>(g_gameReg->GetCurrentState())->SetTinyViewportCurse(true);
             }
-            (static_cast<CPlay*>(g_gameReg->m_curState))->SetTinyViewportCurse(true);
             return 1;
         }
         case PICKUP_W:
@@ -2188,7 +2152,7 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
             return 1;
         }
         case PICKUP_HELPBOX: {
-            (static_cast<CPlay*>(g_gameReg->m_curState))->ShowHelpMessage(m_helpMessageId);
+            (static_cast<CPlay*>(g_gameReg->GetCurrentState()))->ShowHelpMessage(m_helpMessageId);
             return 1;
         }
         case PICKUP_COIN: {
@@ -2196,34 +2160,33 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
             return 1;
         }
         case PICKUP_STOPWATCH: {
-            CPlay* play = static_cast<CPlay*>(g_gameReg->m_curState);
-            if (play->m_levelTimer == NULL) {
-                return 1;
-            }
-            i32 mins = g_buteMgr.GetInt("Powerupz", "StopwatchMinutes", 1);
-            i32 secs = g_buteMgr.GetInt("Powerupz", "StopwatchSeconds", 0);
-            if (g_gameReg->GetEasyMode() != false && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
-                secs += secs;
-                mins += mins;
-                if (secs > 59) {
-                    mins++;
-                    secs -= 60;
+            CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
+            if (play->m_levelTimer != NULL) {
+                i32 mins = g_buteMgr.GetInt("Powerupz", "StopwatchMinutes", 1);
+                i32 secs = g_buteMgr.GetInt("Powerupz", "StopwatchSeconds", 0);
+                if (g_gameReg->GetEasyMode() != false
+                    && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+                    secs += secs;
+                    mins += mins;
+                    if (secs > 59) {
+                        mins++;
+                        secs -= 60;
+                    }
                 }
+                play->m_levelTimer->AddTime(mins, secs);
             }
-            play->m_levelTimer->AddTime(mins, secs);
             return 1;
         }
         default: {
-            m_reachRect = MakeRect(-1, -1, 1, 1);
-            m_reachExclusionRect = MakeRect(0, 0, 0, 0);
-            fresh = 0;
+            m_reachRect = CRect(-1, -1, 1, 1);
+            m_reachExclusionRect = CRect(0, 0, 0, 0);
             m_animSetName = "NORMALGRUNT";
             break;
         }
     }
 
     {
-        CPlay* play = static_cast<CPlay*>(g_gameReg->m_curState);
+        CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
         if (pickupType == PICKUP_TOOB) {
             play->LoadGrunt(PICKUP_TOOB, 1, 1, NULL);
         } else {
@@ -2235,14 +2198,14 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
     SetImages(fresh, defer);
     SetAnis(fresh, defer);
     if (fresh == 0) {
-        if (IsAnimationAct("H")) {
+        if (GetAnimationActName() == "H") {
             DECLARE_FIRST_ANIMATION_FRAME(handle, el, first)
             SetImageFrameByName(FacingData()->StruckName().GetBuffer(0), handle);
         } else {
             if (m_inCombat != false && m_attackQueued == false) {
                 RESET_GRUNT_COMBAT_STATE(this)
             }
-            if (IsAnimationAct("D")) {
+            if (GetAnimationActName() == "D") {
                 SetImageSetByName(FacingData()->WalkName().GetBuffer(0));
                 SwitchAnimation(m_poseWalk);
             } else {
@@ -2252,12 +2215,14 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
                 }
             }
         }
-        i32 col = m_lastTilePx.m_x >> TILE_SHIFT_PX;
-        i32 row = m_lastTilePx.m_y >> TILE_SHIFT_PX;
-        TileCollisionKind tk = g_gameReg->m_tileGrid->m_rows[row][col].m_typeCode;
+        TileCollisionKind tk = g_gameReg->GetMapMgr()->CellTypeAt(
+            m_lastTilePx.m_x >> TILE_SHIFT_PX,
+            m_lastTilePx.m_y >> TILE_SHIFT_PX
+        );
         if (tk == TILEKIND_CHECKPOINT || tk == TILEKIND_CHECKPOINT_UP) {
-            if (GRUNT_AT_SAVED_SCREEN_POS(this)) {
-                m_triggerMgr->ApplySwitch(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
+            if (IsGruntAtSavedScreenPos(this)) {
+                Coord tile = LastTilePx();
+                m_triggerMgr->ApplySwitch(this, tile.m_x, tile.m_y);
                 m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
             }
         }
@@ -2273,8 +2238,6 @@ i32 CGrunt::GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer) {
         m_triggerMgr->CollectLevelWarpStone(m_object->m_screenX, m_object->m_screenY);
     }
     return 1;
-fail:
-    return 0;
 }
 
 // @early-stop
@@ -3319,11 +3282,11 @@ i32 CGrunt::Save(CArchiver* ar) {
         }
     }
     {
-        count = m_payloads.GetCount();
+        count = m_orders.GetCount();
         ar->Write(&count, sizeof(count));
-        POSITION pos = m_payloads.GetHeadPosition();
+        POSITION pos = m_orders.GetHeadPosition();
         while (pos != NULL) {
-            ar->Write(m_payloads.GetNext(pos), 0x2c);
+            ar->Write(m_orders.GetNext(pos), sizeof(GruntOrder));
         }
     }
     return 1;
@@ -3498,20 +3461,15 @@ i32 CGrunt::Load(CArchiver* ar) {
         AddTailCoord(item);
     }
 
-    DeleteAllPayloads();
+    while (HeadOrder() != NULL) {
+        DeleteHeadOrder();
+    }
 
     ar->Read(&count, sizeof(count));
     for (i32 b = 0; b < count; ++b) {
-        i32* mem = new i32[0xb];
-        i32* item;
-        if (mem != NULL) {
-            memset(mem, 0, 0xb * 4);
-            item = mem;
-        } else {
-            item = NULL;
-        }
-        ar->Read(item, 0x2c);
-        m_payloads.AddTail(item);
+        GruntOrder* order = new GruntOrder;
+        ar->Read(order, sizeof(GruntOrder));
+        m_orders.AddTail(order);
     }
 
     b32 flag = (m_activePickupType >= PICKUP_TOYZ_FIRST);
