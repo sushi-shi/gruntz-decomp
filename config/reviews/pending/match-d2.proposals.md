@@ -88,14 +88,14 @@ No count moves these, or none helps.
   `(w - 1) << 16 >> 2` unsigned with 0xffff and 16, so a mask or a narrower
   result stands behind the shift.
 - **`CPlane::InitGeometry` and `Read`** (97.71, 98.73): `shl; push` of the first array in
-  front of the first store of the scale. Ten spellings of the scale and ten of
+  front of the first store of the scale. Thirteen spellings of the scale and ten of
   the size move nothing.
 - **`CPlane::Draw`**: `RECT topSrc = {0, ...}` gives retail's early store of the zero,
   and the order top, right, left the best score (84.19); the cells as an inline
   member fit the budget and score less.
 - **`CDDrawShadeBlit::EncodeRle16`** (97.82), **`BuildRle`** (98.58), **`TintTable`**
   (96.36), **`CFaderFlat::RenderFrame`** (99.27), **`CWorldMgr::LoadWwd`** (99.74): as the
-  first pass wrote, with 30, 9, 26, 18 and 13 more spellings tried.
+  first pass wrote; more spellings of each changed nothing for the better.
 - **`CSoundMgr::ConfigurePrimaryFromFirstSound`**: the results in one local, the
   accessor, the tests against `false` and a local for the sound cost 159 and three
   times 6; all four together would pass 175, and nothing speaks for all four.
