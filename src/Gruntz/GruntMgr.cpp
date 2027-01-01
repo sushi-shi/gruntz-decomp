@@ -2825,14 +2825,10 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
             play->SetCursor(0, false);
             return true;
         }
-        {
-            if (toolType != GRUNT_ROCK && toolType != GRUNT_WELDER && toolType != GRUNT_BOOMERANG
-                && toolType != GRUNT_GUNHAT && toolType != GRUNT_NERFGUN
-                && toolType != GRUNT_WINGZ) {
-                play->SetCursor(IDX(toolType) + kPickupCursorIdBase, true);
-                return true;
-            }
-
+        if (toolType != GRUNT_ROCK && toolType != GRUNT_WELDER && toolType != GRUNT_BOOMERANG
+            && toolType != GRUNT_GUNHAT && toolType != GRUNT_NERFGUN && toolType != GRUNT_WINGZ) {
+            play->SetCursor(IDX(toolType) + kPickupCursorIdBase, true);
+        } else {
             LONG sourceX = grunt->GetSpriteObject()->m_screenX;
             LONG sourceY = grunt->GetSpriteObject()->m_screenY;
             LONG targetX = x;
@@ -2848,8 +2844,8 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                 play->SetCursor(m_targetingCursorId, false);
             }
             play->ShowPathPreview(sourceX, sourceY, targetX, targetY, color);
-            return true;
         }
+        return true;
     } else {
         switch (toolType) {
             case PICKUP_GAUNTLETZ:
