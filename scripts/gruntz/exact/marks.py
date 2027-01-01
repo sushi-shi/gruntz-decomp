@@ -302,7 +302,10 @@ def elsewhere(seen: World) -> list[placing.Stray]:
     that a `mention` row lets arrive at retail's time."""
     asked = {(row.unit, row.symbol)
              for row in mentions.wanted(seen.requests, seen.copies)}
-    told = {row.member for row in seen.requests if (row.unit, row.symbol) in asked}
+    lines = {(row.unit, row.library) for row in seen.requests
+             if (row.unit, row.symbol) in asked}
+    told = {row.member for row in seen.requests
+            if (row.unit, row.library) in lines}
     return [stray for stray in seen.places.strays if stray.unit not in told]
 
 

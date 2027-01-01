@@ -9,6 +9,10 @@
    GRUNTZ_C2_COLORS adds global allocation priorities and choices.
    GRUNTZ_C2_STACK also records stack slot membership and offsets.
    GRUNTZ_C2_REGISTERS also records local scratch-register assignments.
+   GRUNTZ_C2_ORDER records each function as it enters the list they are
+   compiled from: where its body begins in the front end's stream, which
+   orders the list, and its flags (bit 0: the stream of the precompiled
+   header).
 
    GRUNTZ_C2_FORCE (tracing only) names a rule file that overrides chosen
    inline decisions at the budget compare, one rule per line:
@@ -24,6 +28,7 @@
 /* c2.exe function record fields (FUN_0042491e / FUN_004249cb). */
 #define RECORD_NAME 0x18
 #define RECORD_HANDLE 0x24
+#define RECORD_PLACE 0x56
 #define RECORD_CB 0x64
 #define RECORD_FLAGS 0x6a
 
@@ -637,6 +642,32 @@ static __declspec(naked) void hookColor(void)
     }
 }
 
+static unsigned long g_resumePlace = 0x420570;
+
+static void __cdecl logPlace(const unsigned char *record)
+{
+    DWORD saved = GetLastError();
+    fprintf(g_log, "place %ld %lx %s\n", *(const long *)(record + RECORD_PLACE),
+            *(const unsigned long *)(record + RECORD_FLAGS), recordName(record));
+    SetLastError(saved);
+}
+
+static __declspec(naked) void hookPlace(void)
+{
+    __asm {
+        mov [ecx], esi
+        mov [esi + 66h], eax
+        pushad
+        pushfd
+        push esi
+        call logPlace
+        add esp, 4
+        popfd
+        popad
+        jmp dword ptr [g_resumePlace]
+    }
+}
+
 struct Hook {
     unsigned long at;
     const char *expect;
@@ -670,6 +701,10 @@ static const struct Hook g_colorHooks[] = {
 static const struct Hook g_stackHooks[] = {
     { 0x43f9f5, "\x89\x3d\x68\x31\x49\x00", 6, hookStack },
     { 0x42b897, "\xa1\xc0\x10\x49\x00", 5, hookHomes },
+};
+
+static const struct Hook g_orderHooks[] = {
+    { 0x42056b, "\x89\x31\x89\x46\x66", 5, hookPlace },
 };
 
 #define INSTALL(hooks) install(hooks, sizeof hooks / sizeof hooks[0])
@@ -765,6 +800,8 @@ BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID reserved)
                 && !INSTALL(g_colorHooks))
             || (GetEnvironmentVariable("GRUNTZ_C2_REGISTERS", path, sizeof path)
                 && !INSTALL(g_registerHooks))
+            || (GetEnvironmentVariable("GRUNTZ_C2_ORDER", path, sizeof path)
+                && !INSTALL(g_orderHooks))
             || (GetEnvironmentVariable("GRUNTZ_C2_STACK", path, sizeof path)
                 && !INSTALL(g_stackHooks))) {
             fprintf(g_log, "refused c2.exe differs at a hook site\n");

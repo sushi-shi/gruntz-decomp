@@ -2,7 +2,7 @@
 
 With `/O2` every function, vtable, type record and pooled string is a section
 of its own, and `link.exe` keeps the sections of one name in the order the
-object lists them. Two rules give that order. Functions follow the source. Type
+object lists them. Two rules give that order. Functions follow the places of their bodies. Type
 records (`??_R4` with its `??_R1`, `??_R2`, `??_R3`, `??_R0`) and the thunks of
 vtables follow **addresses inside the compiler**, which everything declared in
 front of a class moves: names, macros, the paths of the headers.
@@ -31,13 +31,51 @@ int f() { return c() + a(); }     // object: f a c g b   (when none is expanded)
 int g() { return b(); }
 ```
 
-The bodies of a precompiled header come from another stream. They take the
-place their offset in it has among the unit's own, in a short unit the end
-([pattern](patterns/precompiled-header-inlines-are-emitted-last.md)).
+Without a precompiled header no path, macro or count moves this order. A
+function out of retail's order has its body, or what first needs it, in
+another place: another header, another order of classes, another member order.
 
-No path, macro or count moves this order. A function out of retail's order has
-its body, or what first needs it, in another place: another header, another
-order of classes, another member order.
+### Behind a precompiled header: two streams, one comparison
+
+The bodies of a precompiled header (`/Yu`, `/YX`) are in a stream of their own.
+The list compares the plain offsets (`record + 0x56`, a file position; bit 0 of
+`record + 0x6a` says which stream), and each stream counts from its own start:
+the header's from the first line of the prelude, the unit's from 0 behind it.
+
+- A header's function at offset *P* stands, once it is needed, in front of
+  every needed function of the unit whose body begins behind *P* and behind
+  every one that begins before it. In a unit with few bodies in front that is
+  the end of the object.
+- So what counts is the number of bytes of bodies in front: in the unit's own
+  headers, in the `.cpp`, and for the header's functions in the prelude in
+  front of them. Names, macros, typedefs, declarations and whether an inline
+  function is used do not count.
+
+`gruntz walls inline-trace <unit> --order` prints the list with both offsets.
+
+**What a body takes.** `void f() { g = 1; }` takes 56 bytes, a statement such as
+`p[1] = 1;` 24. In it stand the line numbers: one for the opening brace, one for
+the closing one and one for each statement. A line number takes one byte up to
+127 and five from 128 on, so a body of *n* statements below line 127 of its file
+takes `4 * (n + 2)` bytes more.
+
+That is the whole effect of the length of a file. Blank lines on top of
+`WorldMgr.cpp` move the offsets of its later functions so:
+
+| lines | 1 | 2 | 10 | 50 | 100 | 200 | 300 |
+| :-- | --: | --: | --: | --: | --: | --: | --: |
+| bytes | 4 | 4 | 28 | 182 | 342 | 342 | 342 |
+
+Once the whole file stands behind line 127 more lines change nothing. In the
+194 units that are compiled from a precompiled header or make one, 200 lines on
+top move the last function by 278 bytes in the median and by 750 at most. It
+decides where two offsets are that close: in
+`worldmgr` the header's `CObject::operator delete` is at 26,875 and the unit's
+`CheckFooting` at 26,911, and 36 bytes are what the comment lines of our file
+are worth, so the exported tree without them has the two the other way round.
+
+The same holds in each header for the bodies it defines: whether a class stands
+in front of line 128 of its file changes the offsets of everything behind it.
 
 ### The scalar deleting destructor
 

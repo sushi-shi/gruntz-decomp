@@ -132,5 +132,13 @@ class TracedBackEnd(unittest.TestCase):
             self.assertIn(b"?leafAlpha@@YAHH@Z", kept.read_bytes())
 
 
+
+class Places(unittest.TestCase):
+    def test_the_functions_by_the_offset_of_their_bodies(self):
+        self.assertEqual(inline_trace.places(
+            "begin\nplace 900 c9 ?H@@YAXXZ\nplace 56 28 ?f@@YAXXZ\nend\n"),
+            [(56, False, "?f@@YAXXZ"), (900, True, "?H@@YAXXZ")])
+
+
 if __name__ == "__main__":
     unittest.main()

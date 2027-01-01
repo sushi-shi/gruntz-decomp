@@ -64,11 +64,11 @@ first function:
 | 3,000 | `CGruntzMgr::OnCommand` |
 
 The more bodies a unit and its own headers have in front, the earlier the
-precompiled ones come. This fits a back end that orders the functions by the
-offset of their body in its stream and compares the offset in the header's
-stream with the unit's own; the comparison itself was not read. Where retail
-has a precompiled body then says how much stood in front of it, and not in
-which header.
+precompiled ones come: the back end orders the functions by the offset of their
+body and compares the offset in the header's stream with the unit's own
+([the rule and its numbers](../comdat-order.md#behind-a-precompiled-header-two-streams-one-comparison)).
+Where retail has a precompiled body then says how many bytes of bodies stood in
+front of it, and not in which header.
 
 Inside one class the inline members defined in the class body come out in
 the order it declares them (`Mid::F` ahead of `Mid::~Mid`), and the scalar

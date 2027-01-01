@@ -3,10 +3,15 @@
 
     gruntz walls inline-trace <unit> [--root TEXT] [--json]
     gruntz walls inline-trace <unit> --try FILE [--root TEXT]
+    gruntz walls inline-trace <unit> --order [--root TEXT]
 
 `--try FILE` traces another source of the unit without touching the tree
 (gruntz.graph.trial) and, without `--root`, prints the roots that decide
 otherwise than the tree's.
+
+`--order` prints the list the back end compiles the functions from instead:
+where each body begins in the front end's stream, and whether that is the
+unit's stream or the precompiled header's (docs/vc5/comdat-order.md).
 
 Compiles the unit with its manifest profile through a private copy of the
 pinned c2.exe (cl's `/B2` back-end override) whose stand-in mspdb50.dll
@@ -94,7 +99,8 @@ def overlay() -> Path:
 
 def compile_traced(src: Path, flags: list[str], out: Path,
                    rules: list[str] | None = None, *, registers: bool = False,
-                   stack: bool = False, colors: bool = False) -> str:
+                   stack: bool = False, colors: bool = False,
+                   order: bool = False) -> str:
     """Compile `src` through the traced back end; returns the trace text.
 
     `rules` (shim rule lines: root, owner, callee, occurrence, E|K) force
@@ -114,13 +120,15 @@ def compile_traced(src: Path, flags: list[str], out: Path,
         env["GRUNTZ_C2_COLORS"] = "1"
     if stack:
         env["GRUNTZ_C2_STACK"] = "1"
+    if order:
+        env["GRUNTZ_C2_ORDER"] = "1"
     if rules is not None:
         rule_file = out.with_suffix(".rules")
         rule_file.write_text("".join(f"{line}\n" for line in rules))
         env["GRUNTZ_C2_FORCE"] = winepath(rule_file)
     previous = {key: os.environ.pop(key, None) for key in
                 ("GRUNTZ_C2_TRACE", "GRUNTZ_C2_FORCE", "GRUNTZ_C2_REGISTERS",
-                 "GRUNTZ_C2_STACK", "GRUNTZ_C2_COLORS")}
+                 "GRUNTZ_C2_STACK", "GRUNTZ_C2_COLORS", "GRUNTZ_C2_ORDER")}
     os.environ.update(env)
     try:
         cl.compile(src, out, [*flags, f"/B2{winepath(c2)}"])
@@ -204,6 +212,28 @@ def parse(text: str) -> dict:
             site["expanded"] = True
             site["share"] = int(fields["share"])
     return dict(roots=roots)
+
+
+def places(text: str) -> list[tuple[int, bool, str]]:
+    """[(offset of the body, in the precompiled header's stream?, function)]
+    of an `order` trace, as the back end's list has them."""
+    rows = []
+    for line in text.splitlines():
+        if line.startswith("place "):
+            _kind, at, flags, name = line.split(" ", 3)
+            rows.append((int(at), bool(int(flags, 16) & 1), name))
+    return sorted(rows, key=lambda row: row[0])
+
+
+def print_order(unit: str, root: str | None) -> int:
+    src, flags = unit_source(unit)
+    out = TRACES / f"{unit}.order.obj"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    print("offset   stream  function")
+    for at, header, name in places(compile_traced(src, flags, out, order=True)):
+        if not root or root in name:
+            print(f"{at:>7,}  {'header' if header else 'unit':<6}  {name}")
+    return 0
 
 
 def unit_source(unit: str) -> tuple[Path, list[str]]:
@@ -403,12 +433,19 @@ def main(argv=None) -> int:
     ap.add_argument("--root", help="only roots whose mangled name contains TEXT")
     ap.add_argument("--refresh", action="store_true", help="re-trace even when current")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--order", action="store_true",
+                    help="the list of functions by the place of their bodies, "
+                         "which decides their order in the object")
     from gruntz.graph import trial
     ap.add_argument("--try", dest="tries", metavar="[PLACE=]FILE[,...]",
                     type=trial.argument, action="append", default=[],
                     help="trace a trial: " + trial.HELP + ". Without --root, print "
                          "the roots that decide otherwise than the tree's")
     args = ap.parse_args(argv)
+    if args.order:
+        if args.tries or args.json:
+            ap.error("--order prints the tree's unit as text")
+        return print_order(args.unit, args.root)
     if args.tries:
         if args.json or args.refresh:
             ap.error("--try prints text and is never cached")
