@@ -493,63 +493,36 @@ void CGrunt::SetFacing(i32 unused, GruntDirectionCell facing) {
     if (SameGruntDirection(&m_facing, &facing)) {
         return;
     }
-
-    bool eq;
-    eq = GetAnimationActName() == "F";
-    if (eq) {
+    if (GetAnimationActName() == "F") {
         return;
     }
-    bool ne;
-    ne = GetAnimationActName() != "D";
-    if (ne) {
-        eq = GetAnimationActName() == "A";
-        if (!eq) {
-            eq = GetAnimationActName() == "K";
-            if (!eq) {
-                eq = GetAnimationActName() == "E";
-                if (eq) {
 
-                    SwitchAnimation(m_poseAttackIdle);
-                    {
-                        DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
-                        const char* nm = FacingData()->AttackName().GetBuffer(0);
-                        SetImageFrameByName(nm, frame);
-                    }
-                    goto store;
-                }
-                eq = GetAnimationActName() == "I";
-                if (!eq) {
-                    eq = GetAnimationActName() == "M";
-                    if (!eq) {
-                        goto walk;
-                    }
-                }
-
+    if (GetAnimationActName() != "D") {
+        if (!(GetAnimationActName() == "A" || GetAnimationActName() == "K")) {
+            if (GetAnimationActName() == "E") {
+                SwitchAnimation(m_poseAttackIdle);
+                CAni* animation = m_wwdObject->m_animationCursor.m_animation;
+                i32 frame = static_cast<CAniFrameRecord*>(animation->GetAt(0))->m_frameParameter;
+                SetImageFrameByName(FacingData()->AttackName().GetBuffer(0), frame);
+            } else if (GetAnimationActName() == "I" || GetAnimationActName() == "M") {
                 m_facing = facing;
                 SwitchAnimation(AT(m_poseIdle, GRUNT_IDLE2));
                 ResetIdleAnimation(1, 0, 0);
                 return;
+            } else {
+                SwitchAnimation(m_poseWalk);
+                SetImageSetByName(DirectionData(facing)->WalkName().GetBuffer(0));
             }
+        } else {
+            SwitchAnimationAndMaybeAdvance(AT(m_poseIdle, GRUNT_IDLE1), 0);
+            CAni* animation = m_wwdObject->m_animationCursor.m_animation;
+            i32 frame = static_cast<CAniFrameRecord*>(animation->GetAt(0))->m_frameParameter;
+            SetImageFrameByName(DirectionData(facing)->IdleName().GetBuffer(0), frame);
         }
-
-        SwitchAnimationAndMaybeAdvance(AT(m_poseIdle, GRUNT_IDLE1), 0);
-        {
-            DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
-            const char* nm = DirectionData(facing)->IdleName().GetBuffer(0);
-            SetImageFrameByName(nm, frame);
-        }
-        goto store;
+    } else {
+        SwitchAnimation(m_poseWalk);
+        SetImageSetByName(DirectionData(facing)->WalkName().GetBuffer(0));
     }
-
-walk:
-
-    SwitchAnimation(m_poseWalk);
-    {
-        const char* nm = DirectionData(facing)->WalkName().GetBuffer(0);
-        SetImageSetByName(nm);
-    }
-
-store:
     m_facing = facing;
 }
 
