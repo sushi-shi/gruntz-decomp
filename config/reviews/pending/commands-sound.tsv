@@ -1,0 +1,486 @@
+list	key	verdict	note
+names	file:AmbientSound.h	keep	named after its class, which RTTI names
+names	enumerator:AMBIENT_SOUND_ACTIVE	rename:ACT_LEAVE_ACTIVE_REGION	0x1e is the event of an object that leaves the active region, which the same function asks for
+names	field:CAmbientPosSound::m_position	keep	the point Update measures the distance from
+names	field:CAmbientSound::m_isPlaying	keep	set after ApplyAndPlay, cleared after Stop
+names	field:CAmbientSound::m_listNode	keep	its POSITION in the manager's list; Remove uses it
+names	field:CAmbientSound::m_masterVolume	keep	SetMasterVolume (proven) sets it
+names	field:CAmbientSound::m_panPercent	keep	goes to SetPanPercent and ApplyAndPlay
+names	field:CAmbientSound::m_primaryRegion	keep	the sound is heard inside it
+names	field:CAmbientSound::m_secondaryRegion	keep	a second rectangle the sound is heard inside
+names	field:CAmbientSound::m_sound	keep	the CDirectSoundBuffer
+names	field:CAmbientSound::m_volumeLevel	keep	the percentage before the master volume and the scale
+names	field:CAmbientSound::m_volumeScale	keep	a percentage of the volume; zero leaves it
+names	method:CAmbientPosSound::Update	proven	jump table: void Update(int, int, int) fits all three classes
+names	method:CAmbientSound::FadePlayback	rename:SetPlaying	jump table: void SetPlaying(int, int, unsigned long) fits (0.52%); it sets m_isPlaying
+names	method:CAmbientSound::IsListenerInRange	rename:IsInRegion	it tests the two regions; both Updates call it
+names	method:CAmbientSound::ScaleVolume	rename:GetScaledVolume	it reads m_volumeLevel; every caller had just stored its argument there
+names	method:CAmbientSound::SetVolumeLevel	rename:SetVolume	jump table: void SetVolume(int, unsigned long, int) fits (0.10%); spans of time are unsigned long in the class's proven members
+names	method:CAmbientSound::StartPlayback	rename:Restart	jump table: void Restart() fits here (0.35%) and on CAmbientSoundMgr::Resume (0.99%)
+names	method:CAmbientSound::Update	proven	jump table: void Update(int, int, int) fits all three classes
+names	field:CAmbientSoundMgr::m_cueRegistry	rename:m_soundMgr	it holds the CSoundMgr given to Init; the class name is proven
+names	field:CAmbientSoundMgr::m_enabled	keep	SetEnabled; a sound starts only while it is set
+names	field:CAmbientSoundMgr::m_list	keep	every sound of the level
+names	field:CAmbientSoundMgr::m_listenerX	keep	set by SetPosition, given to every Update
+names	field:CAmbientSoundMgr::m_listenerY	keep	set by SetPosition, given to every Update
+names	field:CAmbientSoundMgr::m_masterVolume	keep	SetMasterVolume (proven) sets it
+names	global:g_posSoundReq	rename:s_ambientSoundKind	written by GlobalAmbientSound (1) and AmbientPosSound (2), read by nobody; fits the .bss order, the old name did not; file static
+names	method:CAmbientSoundMgr::Init	proven	jump table: int Init(CSoundMgr*, int) fits (0.40%)
+names	method:CAmbientSoundMgr::Resume	rename:Restart	jump table: void Restart() fits here (0.99%) and on CAmbientSound (0.35%); callers: GruntzMgr.cpp four, Play.cpp three, AmbientSoundMgr.h one
+names	method:CAmbientSoundMgr::SetEnabled	keep	sets m_enabled, then starts or stops the sounds
+names	method:CAmbientSoundMgr::SetMasterVolume	proven	jump table: fits (0.67%), and so does CAmbientSound::SetMasterVolume (0.67%)
+names	field:CGruntzMultiCommand::m_unitMask	keep	one bit for each unit the command is for
+names	field:CGruntzSingleCommand::m_pickupType	keep	the item of a command that gives or uses one
+names	field:CGruntzSingleCommand::m_unitIndex	keep	the unit the command is for
+names	global:CGruntzMultiCommand::s_freeList	keep	fits the .bss order as a class static
+names	global:CGruntzSingleCommand::s_freeList	keep	fits the .bss order as a class static
+names	method:CGruntzCommand::Free	proven	pure virtual of two overrides that both fit the jump table
+names	method:CGruntzCommand::GetType	proven	pure virtual of two overrides that both fit the jump table
+names	method:CGruntzCommand::Init	proven	jump table: fits
+names	method:CGruntzCommand::Process	proven	pure virtual of two overrides that both fit the jump table
+names	method:CGruntzCommand::Term	proven	jump table: fits
+names	method:CGruntzMultiCommand::Free	proven	jump table: both classes fit
+names	method:CGruntzMultiCommand::FreeAll	proven	jump table: both classes fit
+names	method:CGruntzMultiCommand::GetType	proven	jump table: both classes fit
+names	method:CGruntzMultiCommand::Init	proven	jump table: both classes fit
+names	method:CGruntzMultiCommand::Process	proven	jump table: both classes fit
+names	method:CGruntzMultiCommand::Term	proven	jump table: both classes fit
+names	method:CGruntzSingleCommand::Free	proven	jump table: both classes fit
+names	method:CGruntzSingleCommand::FreeAll	proven	jump table: both classes fit
+names	method:CGruntzSingleCommand::GetType	proven	jump table: both classes fit
+names	method:CGruntzSingleCommand::Init	proven	jump table: both classes fit
+names	method:CGruntzSingleCommand::Process	proven	jump table: both classes fit
+names	method:CGruntzSingleCommand::Term	proven	jump table: both classes fit
+names	file:RandomAmbientSound.h	keep	named after its class, which RTTI names
+names	field:CRandomAmbientSound::m_countdownMs	keep	time left of the phase
+names	field:CRandomAmbientSound::m_playDuration	keep	range of the playing phase
+names	field:CRandomAmbientSound::m_playPhase	keep	toggles each time the countdown ends
+names	field:CRandomAmbientSound::m_silenceDuration	keep	range of the silent phase
+names	method:CRandomAmbientSound::InitCycleTiming	rename:SetTimes	jump table: void SetTimes(unsigned long x4) fits (0.99%); AddRandom passes unsigned long (proven)
+names	method:CRandomAmbientSound::Update	proven	jump table: void Update(int, int, int) fits all three classes
+names	field:CStatsMgr::m_coinsAvailable	keep	the coins of the level
+names	field:CStatsMgr::m_coinsCollected	keep	the coins found
+names	field:CStatsMgr::m_currentAreaComplete	keep	SetLevel sets it when the four levels of the area are done
+names	field:CStatsMgr::m_cursePickupsByPlayer	keep	one count for each player and pickup; the booty screen shows the sums
+names	field:CStatsMgr::m_elapsedTimeMs	keep	playing time of the level
+names	field:CStatsMgr::m_flagCapturesByPlayer	keep	who captured whose flag
+names	field:CStatsMgr::m_gruntzExited	keep	gruntz that reached the exit
+names	field:CStatsMgr::m_gruntzLost	keep	GetDeathzArea (proven) sums it
+names	field:CStatsMgr::m_gruntzSpawnedByPlayer	keep	AddGrunt counts here
+names	field:CStatsMgr::m_isCustomLevel	keep	a level that is not of the game
+names	field:CStatsMgr::m_killsByPlayer	keep	IncreaseKillz and GetKillz (proven)
+names	field:CStatsMgr::m_levelNumber	keep	SetLevel (proven) sets it
+names	field:CStatsMgr::m_levelRecords	keep	one QuestLevelStats for each level, in the saved game
+names	field:CStatsMgr::m_powerupzAvailable	keep	GetPossiblePowerupzArea (proven) sums it
+names	field:CStatsMgr::m_powerupzCollected	keep	GetPowerupzArea (proven) sums it
+names	field:CStatsMgr::m_secretsAvailable	keep	GetPossibleSecretzArea (proven) sums it
+names	field:CStatsMgr::m_secretsFound	keep	GetSecretzArea (proven) sums it
+names	field:CStatsMgr::m_timedPowerupPickupsByPlayer	keep	one count for each player and pickup; the booty screen shows the sums
+names	field:CStatsMgr::m_toolPickupsByPlayer	keep	one count for each player and pickup; the booty screen shows the sums
+names	field:CStatsMgr::m_toolzAvailable	keep	GetPossibleToolzArea (proven) sums it
+names	field:CStatsMgr::m_toolzCollected	keep	GetToolzArea (proven) sums it
+names	field:CStatsMgr::m_toyPickupsByPlayer	keep	one count for each player and pickup; the booty screen shows the sums
+names	field:CStatsMgr::m_toyzAvailable	keep	GetPossibleToyzArea (proven) sums it
+names	field:CStatsMgr::m_toyzCollected	keep	GetToyzArea (proven) sums it
+names	field:CStatsMgr::m_warpLetterFound	keep	GotWarpLetter (proven) reads it
+names	global:g_zeroF	keep	gone: a pooled 0.0f
+names	method:CStatsMgr::AddAvailableSecret	keep	one more secret of the level; an inline two units use
+names	method:CStatsMgr::ClearFlagCaptures	keep	ours; the four of the captured flags are out of the jump table; no noun of 130 fits all four
+names	method:CStatsMgr::CountAllFlagCaptures	keep	ours; the four of the captured flags are out of the jump table; no noun of 130 fits all four
+names	method:CStatsMgr::CurrentAreaCoinRatio	keep	ours: coins collected over coins available of the area; out of the jump table, 13000 names tried (float GetAreaCoinPercentage() fits, lead)
+names	method:CStatsMgr::GetCursePickupCounts	keep	a player's row of m_cursePickupsByPlayer
+names	method:CStatsMgr::GetFlagCapture	keep	ours; the four of the captured flags are out of the jump table; no noun of 130 fits all four
+names	method:CStatsMgr::GetLevelNumber	keep	reads m_levelNumber
+names	method:CStatsMgr::GetMostCollectedCurse	keep	the index of the largest count of a player, as a pickup
+names	method:CStatsMgr::GetMostCollectedTimedPowerup	keep	the index of the largest count of a player, as a pickup
+names	method:CStatsMgr::GetMostCollectedTool	keep	the index of the largest count of a player, as a pickup
+names	method:CStatsMgr::GetMostCollectedToy	keep	the index of the largest count of a player, as a pickup
+names	method:CStatsMgr::GetTimedPowerupPickupCounts	keep	a player's row of m_timedPowerupPickupsByPlayer
+names	method:CStatsMgr::GetToolPickupCounts	keep	a player's row of m_toolPickupsByPlayer
+names	method:CStatsMgr::GetToyPickupCounts	keep	a player's row of m_toyPickupsByPlayer
+names	method:CStatsMgr::IsCurrentAreaComplete	keep	reads m_currentAreaComplete
+names	method:CStatsMgr::IsCustomLevel	keep	reads m_isCustomLevel
+names	method:CStatsMgr::RecordFlagCapture	keep	ours; the four of the captured flags are out of the jump table; no noun of 130 fits all four
+names	method:CStatsMgr::RecordSecretFound	keep	one more secret found
+names	method:CStatsMgr::ResetWithLevelRecords	rename:Init	inferred: takes what the class needs, returns true, stands in front of the proven Term as in the other managers; the struct's name is not known, so the jump table cannot test it
+names	method:CStatsMgr::SetCustomLevel	keep	sets m_isCustomLevel
+names	method:CStatsMgr::SumElapsedTimeForCurrentArea	keep	ours; out of the jump table (int GetCompletionTimeArea() fits, lead)
+names	method:CStatsMgr::SumGruntzExitedForCurrentArea	keep	ours; out of the jump table, 1600 names tried
+names	enumerator:VOICE_CUES_PER_BAND	rename:VOICE_GROUPS_PER_GRUNT	sections SG<n> come in twenties, one for each kind of grunt
+names	field:CVoiceMgr::m_game	keep	the CGruntzMgr given to Init
+names	field:CVoiceMgr::m_indicators	rename:m_voiceSprites	AddVoiceSprites and ClearVoiceSprites (proven) fill and clear it
+names	field:CVoiceMgr::m_streamVoices	keep	the two StreamVoices
+names	field:CVoiceMgr::m_voiceGroups	keep	one CSetList for each section SG<n>
+names	field:CVoiceMgr::m_voiceVolume	keep	the setting Voice Volume
+names	field:CVoiceMgr::m_world	keep	the CWap of the game
+names	macro:CLEAR_VOICE_INDICATORS	keep	gone: a plain memset in three places
+names	method:CVoiceMgr::BuildVoiceGroup	keep	ours; reads one section SG<n>; out of the jump table, 22000 names tried
+names	method:CVoiceMgr::BuildVoiceGroups	keep	ours; fits the jump table as a protected member (0.92%), which one slot does not prove
+names	method:CVoiceMgr::GetVoiceGroup	keep	the typed element of m_voiceGroups
+names	method:CVoiceMgr::IsVoiceEnabled	keep	ours; asks the game the same question; out of the jump table, 2100 names tried
+names	method:CVoiceMgr::PlayVoice	keep	ours; out of the jump table, 11000 names tried
+names	method:CVoiceMgr::ResolveGruntVoiceGroup	keep	ours; out of the jump table, 20000 names tried
+names	method:CVoiceMgr::SelectVoiceVariant	keep	ours; out of the jump table, 81000 names tried
+names	method:CVoiceMgr::SetVolume	keep	sets m_voiceVolume
+names	method:CVoiceMgr::StopVoice	keep	ours; out of the jump table, 2600 names tried
+names	file:PackedReadWrite.h	keep	ours; what is left reads an unaligned dword of a packet or a file
+names	function:PeekI16	keep	gone: the words of a packet go through a word pointer, as retail's second register shows
+names	function:PeekI32	keep	reads one dword of a command packet; MultiPlayer.cpp uses it
+names	function:PokeI16	keep	gone: the words of a packet go through a word pointer, as retail's second register shows
+names	function:ReadPackedDWORD	keep	reads one unaligned dword
+names	global:g_unitIndexBitTable@CommandMgr.cpp	keep	the bit of each unit index; config/retail/reloc_referents.tsv names it
+names	method:CAmbientSound::GetScaledVolume	keep	inferred inline: the volume after the master volume and the scale
+names	method:CAmbientSound::IsInRegion	keep	inferred inline of both Updates: inside one of the two regions; CRandomAmbientSound::Update is exact with it
+names	method:CAmbientSound::RampVolume	keep	inferred inline of SetPlaying, two sites
+names	method:CAmbientSound::Restart	keep	inferred: void Restart() fits here (0.35%) and on CAmbientSoundMgr::Resume (0.99%)
+names	method:CAmbientSound::SetPlaying	keep	inferred: void (int, int, unsigned long) fits the jump table (0.52%) and it sets m_isPlaying
+names	method:CAmbientSound::SetVolume	keep	inferred: void (int, unsigned long, int) fits the jump table (0.10%); the one-argument inline is ours
+names	method:CAmbientSound::Stop	keep	inferred inline: StopAll and Remove
+names	enumerator:AMBIENT_AUDIBLE_RANGE_PX	keep	beyond it on either axis CAmbientPosSound::Update stops the sound
+names	enumerator:AMBIENT_FADE_MS	keep	every fade of an ambient sound takes it, the random ones at most
+names	enumerator:AMBIENT_SOUND_KIND_GLOBAL	keep	GlobalAmbientSound stores it
+names	enumerator:AMBIENT_SOUND_KIND_POSITIONED	keep	AmbientPosSound stores it
+names	enumerator:AMBIENT_SOUND_PLACED	keep	event code after the sound is made
+names	enumerator:AMBIENT_SOUND_UNPLACED	keep	event code of a sound logic that has not made its sound
+names	field:CAmbientSoundMgr::m_soundMgr	keep	the CSoundMgr given to Init
+names	method:CAmbientSoundMgr::IsEnabled	keep	reads m_enabled; the pair of SetEnabled
+names	method:CAmbientSoundMgr::Remove	keep	inferred inline of SpotAmbientSound: retail loads the manager before it stops the sound
+names	enumerator:MULTI_COMMAND_UNIT_MAX	keep	the bits of m_unitMask: table, bound of Init, loop of Process
+names	method:CGruntzCommand::In	proven	pure virtual of two overrides that both fit the jump table
+names	method:CGruntzCommand::Out	proven	pure virtual of two overrides that both fit the jump table
+names	method:CRandomAmbientSound::SetTimes	keep	inferred: void (unsigned long x4) fits the jump table (0.99%); InitTimes does too
+names	enumerator:STATS_CURSE_COUNT	keep	PICKUP_CURSEZ_FIRST to _LAST
+names	enumerator:STATS_TIMED_POWERUP_COUNT	keep	PICKUP_TIMEDPOWERUP_FIRST to _LAST
+names	enumerator:STATS_TOOL_COUNT	keep	PICKUP_EQUIPPABLE_FIRST to _LAST
+names	enumerator:STATS_TOY_COUNT	keep	PICKUP_TOYZ_FIRST to _LAST
+names	method:CStatsMgr::Init	keep	inferred: takes what the class needs, returns true, stands in front of the proven Term as in the other managers; the struct's name is not known, so the jump table cannot test it
+names	method:CStatsMgr::RecordCursePickup	keep	inferred inline: BeginPickupAnimation is exact with the four
+names	method:CStatsMgr::RecordTimedPowerupPickup	keep	inferred inline: BeginPickupAnimation is exact with the four
+names	method:CStatsMgr::RecordToolPickup	keep	inferred inline: BeginPickupAnimation is exact with the four
+names	method:CStatsMgr::RecordToyPickup	keep	inferred inline: BeginPickupAnimation is exact with the four
+names	enumerator:VOICES_BABYWALKER	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_BEACHBALL	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_BIGWHEEL	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_BOMB	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_BOOMERANG	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_BRICK	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_CLUB	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_GAUNTLETZ	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_GLOVEZ	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_GOKART	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_GOOBER	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_GRAVITYBOOTZ	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_GUNHAT	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_HAREKRISHNA	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_JACKINTHEBOX	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_JUMPROPE	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_NERFGUN	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_NORMALGRUNT	keep	the first voice group of this kind of grunt; the order is alphabetical, and VOICE_NORMALGRUNT_WALK of the attributes file is its ninth
+names	enumerator:VOICES_POGOSTICK	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_REAPER	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_ROCK	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_SCROLL	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_SHIELD	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_SHOVEL	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_SPRING	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_SPY	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_SQUEAKTOY	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_SWORD	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_TIMEBOMB	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_TOOB	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_TOOBWATER	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_WAND	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_WARPSTONE	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_WELDER	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_WINGZ	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICES_YOYO	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
+names	enumerator:VOICE_ANY_VARIANT	keep	SelectVoiceVariant picks at random
+names	enumerator:VOICE_DEFAULT_PERCENT	keep	the attributes file gives the chance (Per, GruntPercent)
+names	enumerator:VOICE_DEFAULT_PRIORITY	keep	the attributes file gives the priority (Pri, GruntPriority)
+names	enumerator:VOICE_GROUPS_PER_GRUNT	keep	sections SG<n> come in twenties, one for each kind of grunt
+names	enumerator:VOICE_GROUP_COUNT	keep	the sections SG1 to SG1199 are read
+names	enumerator:VOICE_SLOT_COUNT	keep	two voices at once: sprites and streams
+names	enumerator:VOICE_STREAM_BUFFER_BYTES	keep	second argument of OpenStream
+names	enumerator:VOICE_STREAM_REFILL_BYTES	keep	third argument of OpenStream
+names	field:CVoiceMgr::m_voiceSprites	keep	AddVoiceSprites and ClearVoiceSprites (proven) fill and clear it
+names	method:CVoiceMgr::PlayWarlordVoice	keep	inferred: int (unsigned long, int, int, int, int) fits the jump table (0.69%); the pair of PlayGruntVoice, and every caller is a warlord
+names	method:CVoiceMgr::UnusedVoiceQuery	keep	dead in retail; not an overload of SelectVoiceVariant: no name fits both slots with one result type
+names	global:s_ambientSoundKind@AmbientSoundMgr.cpp	keep	written by GlobalAmbientSound and AmbientPosSound, read by nobody; fits the .bss order
+names	function:AreaFirstIndex@StatsMgr.cpp	keep	inferred helper: the expression stood fifteen times; the index of an area's first level
+constants	operand(>):c:AmbientSound.h@S@CAmbientSound@F@ScaleVolume#I#@scale	keep	above five the ambient sounds play fifteen lower; no second use
+constants	operand(>):c:AmbientSound.h@S@CAmbientSound@F@ScaleVolume#I#@volume	named	VOLUME_PCT_MAX
+constants	value:c:AmbientSound.h@S@CAmbientSound@F@ScaleVolume#I#@scale/via:-=	arithmetic	part of the computation
+constants	value:c:AmbientSound.h@S@CAmbientSound@F@ScaleVolume#I#@volume/via:/[1]	arithmetic	part of the computation
+constants	nodest:AmbientSoundMgr.h:CAmbientSoundMgr():call-argument	count/size	block size of a CPtrList, MFC's default
+constants	unparsed:GruntzCommand.h	keep	the include guard
+constants	extent:c:@S@CStatsMgr@FI@m_cursePickupsByPlayer	named	STATS_TOOL_COUNT, STATS_TOY_COUNT, STATS_TIMED_POWERUP_COUNT, STATS_CURSE_COUNT
+constants	extent:c:@S@CStatsMgr@FI@m_timedPowerupPickupsByPlayer	named	STATS_TOOL_COUNT, STATS_TOY_COUNT, STATS_TIMED_POWERUP_COUNT, STATS_CURSE_COUNT
+constants	extent:c:@S@CStatsMgr@FI@m_toolPickupsByPlayer	named	STATS_TOOL_COUNT, STATS_TOY_COUNT, STATS_TIMED_POWERUP_COUNT, STATS_CURSE_COUNT
+constants	extent:c:@S@CStatsMgr@FI@m_toyPickupsByPlayer	named	STATS_TOOL_COUNT, STATS_TOY_COUNT, STATS_TIMED_POWERUP_COUNT, STATS_CURSE_COUNT
+constants	operand(<):c:StatsMgr.h@S@CStatsMgr@F@GetMostCollectedCurse#I#1@i	named	STATS_TOOL_COUNT, STATS_TOY_COUNT, STATS_TIMED_POWERUP_COUNT, STATS_CURSE_COUNT
+constants	operand(<):c:StatsMgr.h@S@CStatsMgr@F@GetMostCollectedTimedPowerup#I#1@i	named	STATS_TOOL_COUNT, STATS_TOY_COUNT, STATS_TIMED_POWERUP_COUNT, STATS_CURSE_COUNT
+constants	operand(<):c:StatsMgr.h@S@CStatsMgr@F@GetMostCollectedTool#I#1@i	named	STATS_TOOL_COUNT, STATS_TOY_COUNT, STATS_TIMED_POWERUP_COUNT, STATS_CURSE_COUNT
+constants	operand(<):c:StatsMgr.h@S@CStatsMgr@F@GetMostCollectedToy#I#1@i	named	STATS_TOOL_COUNT, STATS_TOY_COUNT, STATS_TIMED_POWERUP_COUNT, STATS_CURSE_COUNT
+constants	value:c:StatsMgr.h@S@CStatsMgr@F@GetMostCollectedCurse#I#1@best/via:UNARY_OPERATOR	keep	below every count; for SetLastPicked no pick yet
+constants	value:c:StatsMgr.h@S@CStatsMgr@F@GetMostCollectedTimedPowerup#I#1@best/via:UNARY_OPERATOR	keep	below every count; for SetLastPicked no pick yet
+constants	value:c:StatsMgr.h@S@CStatsMgr@F@GetMostCollectedTool#I#1@best/via:UNARY_OPERATOR	keep	below every count; for SetLastPicked no pick yet
+constants	value:c:StatsMgr.h@S@CStatsMgr@F@GetMostCollectedToy#I#1@best/via:UNARY_OPERATOR	keep	below every count; for SetLastPicked no pick yet
+constants	extent:c:@S@CVoiceMgr@FI@m_indicators	named	VOICE_SLOT_COUNT
+constants	extent:c:@S@CVoiceMgr@FI@m_streamVoices	named	VOICE_SLOT_COUNT
+constants	preprocessor:VoiceMgr.h	keep	the include guard
+constants	call:c:@S@CAmbientSound@F@FadePlayback#I#I#I#:argument:2	named	VOLUME_PCT_MAX
+constants	call:c:@S@CAmbientSound@F@FadePlayback#I#I#I#:argument:3	named	AMBIENT_FADE_MS
+constants	call:c:@S@CAmbientSound@F@SetVolumeLevel#I#I#I#:argument:1	named	VOLUME_PCT_MAX
+constants	call:c:@S@CAmbientSound@F@SetVolumeLevel#I#I#I#:argument:2	named	AMBIENT_FADE_MS
+constants	call:c:@S@CAmbientSoundMgr@F@Add#*$@S@CDirectSoundBuffer#I#*$@S@tagRECT#I#l#:argument:2	named	VOLUME_PCT_MAX
+constants	call:c:@S@CAmbientSoundMgr@F@Add#*$@S@CDirectSoundBuffer#I#*$@S@tagRECT#I#l#:argument:5	keep	the unused last argument
+constants	call:c:@S@CAmbientSoundMgr@F@AddRandom#*$@S@CDirectSoundBuffer#I#*$@S@tagRECT#I#l#l#l#l#l#:argument:2	named	VOLUME_PCT_MAX
+constants	call:c:@S@CAmbientSoundMgr@F@AddRandom#*$@S@CDirectSoundBuffer#I#*$@S@tagRECT#I#l#l#l#l#l#:argument:9	keep	the unused last argument
+constants	call:c:@S@CDirectSoundBuffer@F@ApplyAndPlay#I#I#I#I#:argument:1	keep	starts at one percent: the volume is set behind it; no frequency offset
+constants	call:c:@S@CDirectSoundBuffer@F@ApplyAndPlay#I#I#I#I#:argument:3	keep	starts at one percent: the volume is set behind it; no frequency offset
+constants	call:c:@S@CLogic@F@SetEventCode#I#:argument:1	named	AMBIENT_SOUND_UNPLACED, AMBIENT_SOUND_PLACED
+constants	operand(>):c:AmbientSoundMgr.cpp@S@CAmbientPosSound@F@Update#I#I#I#@dx	named	AMBIENT_AUDIBLE_RANGE_PX
+constants	operand(>):c:AmbientSoundMgr.cpp@S@CAmbientPosSound@F@Update#I#I#I#@dy	named	AMBIENT_AUDIBLE_RANGE_PX
+constants	operand(>):c:AmbientSoundMgr.cpp@S@CAmbientPosSound@F@Update#I#I#I#@pan	keep	a pan of 0 to 100 percent
+constants	operand(>):c:AmbientSoundMgr.cpp@S@CAmbientPosSound@F@Update#I#I#I#@vol	named	VOLUME_PCT_MAX
+constants	return:c:@F@AmbientSound#*$@S@CDynamic#	keep	every logic function returns 1
+constants	return:c:@F@SpotAmbientSound#*$@S@CDynamic#	keep	every logic function returns 1
+constants	return:c:@S@CAmbientPosSound@F@Init#*$@S@CDirectSoundBuffer#I#I#*$@S@tagPOINT#I#	named	b32 with true and false
+constants	return:c:@S@CAmbientPosSound@F@Init#*$@S@CSoundMgr#*1C#I#I#*$@S@tagPOINT#I#	named	b32 with true and false
+constants	return:c:@S@CAmbientSound@F@Init#*$@S@CDirectSoundBuffer#I#I#*$@S@tagRECT#I#	named	b32 with true and false
+constants	return:c:@S@CAmbientSound@F@Init#*$@S@CSoundMgr#*1C#I#I#*$@S@tagRECT#I#	named	b32 with true and false
+constants	return:c:@S@CAmbientSoundMgr@F@Init#*$@S@CSoundMgr#I#	named	b32 with true and false
+constants	value:c:@S@CAmbientPosSound@F@Init#*$@S@CDirectSoundBuffer#I#I#*$@S@tagPOINT#I#	named	b32 with true and false
+constants	value:c:@S@CAmbientPosSound@F@Init#*$@S@CSoundMgr#*1C#I#I#*$@S@tagPOINT#I#	named	b32 with true and false
+constants	value:c:@S@CAmbientSound@F@Init#*$@S@CDirectSoundBuffer#I#I#*$@S@tagRECT#I#	named	b32 with true and false
+constants	value:c:@S@CAmbientSound@F@Init#*$@S@CSoundMgr#*1C#I#I#*$@S@tagRECT#I#	named	b32 with true and false
+constants	value:c:@S@CAmbientSound@FI@m_panPercent	keep	the middle
+constants	value:c:@S@CAmbientSound@FI@m_volumeLevel	named	VOLUME_PCT_MAX
+constants	value:c:@S@CAmbientSoundMgr@FI@m_listenerX	keep	zero until SetPosition
+constants	value:c:@S@CAmbientSoundMgr@FI@m_listenerY	keep	zero until SetPosition
+constants	value:c:@S@CRandomAmbientSound@FI@m_playPhase/via:^=	arithmetic	toggles the phase
+constants	value:c:@g_posSoundReq	named	AMBIENT_SOUND_KIND_GLOBAL, AMBIENT_SOUND_KIND_POSITIONED
+constants	value:c:AmbientSoundMgr.cpp@F@SpotAmbientSound#*$@S@CDynamic#@state	named	AMBIENT_SOUND_UNPLACED
+constants	value:c:AmbientSoundMgr.cpp@F@SpotAmbientSound#*$@S@CDynamic#@v	named	VOLUME_PCT_MAX
+constants	value:c:AmbientSoundMgr.cpp@S@CAmbientPosSound@F@Update#I#I#I#@pan	keep	a pan of 0 to 100 percent
+constants	value:c:AmbientSoundMgr.cpp@S@CAmbientPosSound@F@Update#I#I#I#@pan/via:/[1]	arithmetic	part of the computation
+constants	value:c:AmbientSoundMgr.cpp@S@CAmbientPosSound@F@Update#I#I#I#@vol	named	VOLUME_PCT_MAX
+constants	value:c:AmbientSoundMgr.cpp@S@CAmbientPosSound@F@Update#I#I#I#@vol/via:-[0]	named	VOLUME_PCT_MAX
+constants	value:c:AmbientSoundMgr.cpp@S@CAmbientPosSound@F@Update#I#I#I#@vol/via:-[1]//[1]	arithmetic	part of the computation
+constants	value:c:AmbientSoundMgr.cpp@S@CAmbientSound@F@FadePlayback#I#I#I#@rampMs	keep	at once
+constants	value:c:AmbientSoundMgr.cpp@S@CAmbientSound@F@SetVolumeLevel#I#I#I#@rampMs	keep	at once
+constants	value:c:AmbientSoundMgr.cpp@S@CAmbientSound@F@Update#I#I#I#@inRange	named	b32 with true and false
+constants	value:c:AmbientSoundMgr.cpp@S@CAmbientSound@F@Update#I#I#I#@lvl	keep	silence
+constants	value:c:AmbientSoundMgr.cpp@S@CRandomAmbientSound@F@Update#I#I#I#@half	named	AMBIENT_FADE_MS
+constants	value:c:AmbientSoundMgr.cpp@S@CRandomAmbientSound@F@Update#I#I#I#@half/via:CXX_STATIC_CAST_EXPR/>>[1]	arithmetic	part of the computation
+constants	extent:c:CommandMgr.cpp@g_unitIndexBitTable	named	MULTI_COMMAND_UNIT_MAX
+constants	initializer:c:CommandMgr.cpp@g_unitIndexBitTable	arithmetic	the bits 1 to 0x8000
+constants	operand(<):c:CommandMgr.cpp@S@CGruntzMultiCommand@F@Process#*$@S@CPlay#@i	named	MULTI_COMMAND_UNIT_MAX
+constants	operand(>):c:CommandMgr.cpp@S@CGruntzMultiCommand@F@Init#c#c#c#s#s#c#*c#@unitCount	named	MULTI_COMMAND_UNIT_MAX
+constants	value:c:@S@CGruntzMultiCommand@FI@m_unitMask	keep	no unit
+constants	value:c:@S@CGruntzMultiCommand@s_freeList	count/size	block size of a CPtrList, MFC's default
+constants	value:c:@S@CGruntzSingleCommand@s_freeList	count/size	block size of a CPtrList, MFC's default
+constants	call:c:@S@CArchiver@F@Read#*v#I#:argument:2	count/size	byte sizes
+constants	call:c:@S@CArchiver@F@Write#*1v#I#:argument:2	count/size	byte sizes
+constants	index:c:@S@CStatsMgr@FI@m_levelRecords/via:-[1]	arithmetic	part of the computation
+constants	nodest:StatsMgr.cpp:ClearFlagCaptures():trivial-function-literal	keep	zeroed and marked elements
+constants	nodest:StatsMgr.cpp:RecordFlagCapture(i32, i32):trivial-function-literal	keep	zeroed and marked elements
+constants	nodest:StatsMgr.cpp:Reset():trivial-function-literal	keep	zeroed and marked elements
+constants	nodest:StatsMgr.cpp:ResetKillz():trivial-function-literal	keep	zeroed and marked elements
+constants	operand(<):c:StatsMgr.cpp@S@CStatsMgr@F@Archive#*$@S@CArchiver#I#i#L#@c	named	STATS_TOOL_COUNT, STATS_TOY_COUNT, STATS_TIMED_POWERUP_COUNT, STATS_CURSE_COUNT
+constants	operand(<):c:StatsMgr.cpp@S@CStatsMgr@F@Archive#*$@S@CArchiver#I#i#L#@i	named	PLAYER_SLOT_COUNT
+constants	operand(<):c:StatsMgr.cpp@S@CStatsMgr@F@Archive#*$@S@CArchiver#I#i#L#@r	named	PLAYER_SLOT_COUNT
+constants	operand(<):c:StatsMgr.cpp@S@CStatsMgr@F@CurrentAreaCoinRatio#@i	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	operand(<):c:StatsMgr.cpp@S@CStatsMgr@F@GetCoinzArea#@i/via:+[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	operand(<):c:StatsMgr.cpp@S@CStatsMgr@F@GetDeathzArea#@i/via:+[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	operand(<):c:StatsMgr.cpp@S@CStatsMgr@F@GetPossibleCoinzArea#@i/via:+[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	operand(<):c:StatsMgr.cpp@S@CStatsMgr@F@GetPossiblePowerupzArea#@i/via:+[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	operand(<):c:StatsMgr.cpp@S@CStatsMgr@F@GetPossibleSecretzArea#@i/via:+[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	operand(<):c:StatsMgr.cpp@S@CStatsMgr@F@GetPossibleToolzArea#@i/via:+[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	operand(<):c:StatsMgr.cpp@S@CStatsMgr@F@GetPossibleToyzArea#@i/via:+[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	operand(<):c:StatsMgr.cpp@S@CStatsMgr@F@GetPowerupzArea#@i/via:+[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	operand(<):c:StatsMgr.cpp@S@CStatsMgr@F@GetSecretzArea#@i/via:+[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	operand(<):c:StatsMgr.cpp@S@CStatsMgr@F@GetToolzArea#@i/via:+[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	operand(<):c:StatsMgr.cpp@S@CStatsMgr@F@GetToyzArea#@i/via:+[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	operand(<):c:StatsMgr.cpp@S@CStatsMgr@F@GotAllWarpLetters#@i	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	operand(<):c:StatsMgr.cpp@S@CStatsMgr@F@IsGamePerfect#@levelIndex	named	QUESTLEVEL_CAMPAIGN_LAST
+constants	operand(<):c:StatsMgr.cpp@S@CStatsMgr@F@Reset#@pickup	named	STATS_TOOL_COUNT, STATS_TOY_COUNT, STATS_TIMED_POWERUP_COUNT, STATS_CURSE_COUNT
+constants	operand(<):c:StatsMgr.cpp@S@CStatsMgr@F@SetLevel#I#@i/via:+[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	operand(<):c:StatsMgr.cpp@S@CStatsMgr@F@SumElapsedTimeForCurrentArea#@i/via:+[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	operand(<):c:StatsMgr.cpp@S@CStatsMgr@F@SumGruntzExitedForCurrentArea#@i/via:+[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	operand(>):c:StatsMgr.cpp@S@CStatsMgr@F@SetLevel#I#@levelNumber	named	QUESTLEVEL_LAST
+constants	return:c:@S@CStatsMgr@F@Archive#*$@S@CArchiver#I#i#L#	named	b32 with true and false
+constants	return:c:@S@CStatsMgr@F@CountAllFlagCaptures#I#	keep	no flags for a player that does not exist
+constants	return:c:@S@CStatsMgr@F@GetFlagCapture#I#I#	keep	no flags for a player that does not exist
+constants	return:c:@S@CStatsMgr@F@GotAllWarpLetters#	named	b32 with true and false
+constants	return:c:@S@CStatsMgr@F@IsGamePerfect#	named	b32 with true and false
+constants	return:c:@S@CStatsMgr@F@IsLevelPerfect#I#	named	b32 with true and false
+constants	return:c:@S@CStatsMgr@F@ResetWithLevelRecords#*$@S@QuestLevelStats#	named	b32 with true and false
+constants	value:c:@S@CStatsMgr@FI@m_coinsAvailable	keep	a counter starts at zero
+constants	value:c:@S@CStatsMgr@FI@m_coinsCollected	keep	a counter starts at zero
+constants	value:c:@S@CStatsMgr@FI@m_elapsedTimeMs	keep	a counter starts at zero
+constants	value:c:@S@CStatsMgr@FI@m_gruntzExited	keep	a counter starts at zero
+constants	value:c:@S@CStatsMgr@FI@m_gruntzLost	keep	a counter starts at zero
+constants	value:c:@S@CStatsMgr@FI@m_levelNumber	keep	a counter starts at zero
+constants	value:c:@S@CStatsMgr@FI@m_powerupzAvailable	keep	a counter starts at zero
+constants	value:c:@S@CStatsMgr@FI@m_powerupzCollected	keep	a counter starts at zero
+constants	value:c:@S@CStatsMgr@FI@m_secretsAvailable	keep	a counter starts at zero
+constants	value:c:@S@CStatsMgr@FI@m_secretsFound	keep	a counter starts at zero
+constants	value:c:@S@CStatsMgr@FI@m_toolzAvailable	keep	a counter starts at zero
+constants	value:c:@S@CStatsMgr@FI@m_toolzCollected	keep	a counter starts at zero
+constants	value:c:@S@CStatsMgr@FI@m_toyzAvailable	keep	a counter starts at zero
+constants	value:c:@S@CStatsMgr@FI@m_toyzCollected	keep	a counter starts at zero
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@CountAllFlagCaptures#I#@capture/via:UNARY_OPERATOR	keep	plain zero
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@CurrentAreaCoinRatio#@areaFirstIndex/via:*[0]//[0]/-[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@CurrentAreaCoinRatio#@areaFirstIndex/via:*[0]//[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@CurrentAreaCoinRatio#@areaFirstIndex/via:*[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetCoinzArea#@areaFirstIndex/via:*[0]//[0]/-[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetCoinzArea#@areaFirstIndex/via:*[0]//[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetCoinzArea#@areaFirstIndex/via:*[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetDeathzArea#@areaFirstIndex/via:*[0]//[0]/-[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetDeathzArea#@areaFirstIndex/via:*[0]//[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetDeathzArea#@areaFirstIndex/via:*[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetPossibleCoinzArea#@areaFirstIndex/via:*[0]//[0]/-[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetPossibleCoinzArea#@areaFirstIndex/via:*[0]//[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetPossibleCoinzArea#@areaFirstIndex/via:*[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetPossiblePowerupzArea#@areaFirstIndex/via:*[0]//[0]/-[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetPossiblePowerupzArea#@areaFirstIndex/via:*[0]//[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetPossiblePowerupzArea#@areaFirstIndex/via:*[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetPossibleSecretzArea#@areaFirstIndex/via:*[0]//[0]/-[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetPossibleSecretzArea#@areaFirstIndex/via:*[0]//[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetPossibleSecretzArea#@areaFirstIndex/via:*[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetPossibleToolzArea#@areaFirstIndex/via:*[0]//[0]/-[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetPossibleToolzArea#@areaFirstIndex/via:*[0]//[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetPossibleToolzArea#@areaFirstIndex/via:*[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetPossibleToyzArea#@areaFirstIndex/via:*[0]//[0]/-[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetPossibleToyzArea#@areaFirstIndex/via:*[0]//[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetPossibleToyzArea#@areaFirstIndex/via:*[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetPowerupzArea#@areaFirstIndex/via:*[0]//[0]/-[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetPowerupzArea#@areaFirstIndex/via:*[0]//[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetPowerupzArea#@areaFirstIndex/via:*[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetSecretzArea#@areaFirstIndex/via:*[0]//[0]/-[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetSecretzArea#@areaFirstIndex/via:*[0]//[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetSecretzArea#@areaFirstIndex/via:*[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetToolzArea#@areaFirstIndex/via:*[0]//[0]/-[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetToolzArea#@areaFirstIndex/via:*[0]//[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetToolzArea#@areaFirstIndex/via:*[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetToyzArea#@areaFirstIndex/via:*[0]//[0]/-[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetToyzArea#@areaFirstIndex/via:*[0]//[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GetToyzArea#@areaFirstIndex/via:*[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GotAllWarpLetters#@areaFirstIndex/via:*[0]//[0]/-[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GotAllWarpLetters#@areaFirstIndex/via:*[0]//[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GotAllWarpLetters#@areaFirstIndex/via:*[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GotWarpLetter#I#@levelIndex/via:+[1]/*[0]//[0]/-[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GotWarpLetter#I#@levelIndex/via:+[1]/*[0]//[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GotWarpLetter#I#@levelIndex/via:+[1]/*[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@GotWarpLetter#I#@levelIndex/via:-[1]	arithmetic	part of the computation
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@SetLevel#I#@areaFirstIndex/via:*[0]//[0]/-[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@SetLevel#I#@areaFirstIndex/via:*[0]//[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@SetLevel#I#@areaFirstIndex/via:*[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@SumElapsedTimeForCurrentArea#@areaFirstIndex/via:*[0]//[0]/-[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@SumElapsedTimeForCurrentArea#@areaFirstIndex/via:*[0]//[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@SumElapsedTimeForCurrentArea#@areaFirstIndex/via:*[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@SumGruntzExitedForCurrentArea#@areaFirstIndex/via:*[0]//[0]/-[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@SumGruntzExitedForCurrentArea#@areaFirstIndex/via:*[0]//[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	value:c:StatsMgr.cpp@S@CStatsMgr@F@SumGruntzExitedForCurrentArea#@areaFirstIndex/via:*[1]	named	QUESTLEVEL_PER_AREA, in the helper AreaFirstIndex
+constants	call:c:@S@CButeMgr@F@GetInt#*1C#S0_#I#:argument:3/via:UNARY_OPERATOR	named	VOICE_DEFAULT_PERCENT, VOICE_DEFAULT_PRIORITY
+constants	call:c:@S@CDirectSoundBuffer@F@SetVolumePercent#I#:argument:1/via:/[1]	arithmetic	part of the computation
+constants	call:c:@S@CPtrArray@F@SetAtGrow#I#*v#:argument:1	keep	group 0 does not exist
+constants	call:c:@S@CSetList@F@AddSetInfo#$@S@CString#I#:argument:2	keep	the value nobody reads
+constants	call:c:@S@CSetList@F@SetLastPicked#I#:argument:1/via:UNARY_OPERATOR	keep	below every count; for SetLastPicked no pick yet
+constants	call:c:@S@SoundStream@F@OpenStream#*$@S@CRezItm#I#I#I#I#I#:argument:2	named	VOICE_STREAM_BUFFER_BYTES
+constants	call:c:@S@SoundStream@F@OpenStream#*$@S@CRezItm#I#I#I#I#I#:argument:3	named	VOICE_STREAM_REFILL_BYTES
+constants	call:c:@S@SoundStream@F@OpenStream#*$@S@CRezItm#I#I#I#I#I#:argument:5	keep	neither reprimes nor destroys an idle voice
+constants	call:c:@S@SoundStream@F@OpenStream#*$@S@CRezItm#I#I#I#I#I#:argument:6	keep	neither reprimes nor destroys an idle voice
+constants	call:c:@S@StreamVoice@F@PlaySource#*$@S@CRezItm#I#I#I#I#:argument:3	keep	pan and frequency offset in the middle; zero is failure, from Dsndmgr
+constants	call:c:@S@StreamVoice@F@PlaySource#*$@S@CRezItm#I#I#I#I#:argument:4	keep	pan and frequency offset in the middle; zero is failure, from Dsndmgr
+constants	call:c:GameRand.h@F@RandRange#I#I#:argument:2/via:-[1]	arithmetic	part of the computation
+constants	index:c:@S@CVoiceMgr@FI@m_indicators	keep	the two voices, each against the other
+constants	index:c:@S@CVoiceMgr@FI@m_streamVoices	keep	the two voices, each against the other
+constants	operand(&):c:VoiceMgr.cpp@S@CVoiceMgr@F@SelectVoiceVariant#I#I#@rnd	arithmetic	the low bit of a random number
+constants	operand(<):c:VoiceMgr.cpp@S@CVoiceMgr@F@AddVoiceSprites#@i	named	VOICE_SLOT_COUNT
+constants	operand(<):c:VoiceMgr.cpp@S@CVoiceMgr@F@BuildVoiceGroups#@i	named	VOICE_GROUP_COUNT
+constants	operand(<):c:VoiceMgr.cpp@S@CVoiceMgr@F@IsAnyVoicePlaying#@i	named	VOICE_SLOT_COUNT
+constants	operand(<):c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayGruntVoice#*$@S@CGrunt#I#I#I#I#@i	named	VOICE_SLOT_COUNT
+constants	operand(<):c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayGruntVoice#*$@S@CGrunt#I#I#I#I#@percent	keep	a hundred percent is always
+constants	operand(<):c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayVoice#*$@S@CGrunt#I#I#I#I#I#@i	named	VOICE_SLOT_COUNT
+constants	operand(<):c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayVoice#*$@S@CGrunt#I#I#I#I#I#@percent	keep	a hundred percent is always
+constants	operand(<):c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayVoice#I#I#I#I#I#@i	named	VOICE_SLOT_COUNT
+constants	operand(<):c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayVoice#I#I#I#I#I#@percent	keep	a hundred percent is always
+constants	operand(<):c:VoiceMgr.cpp@S@CVoiceMgr@F@StopAll#@k	named	VOICE_SLOT_COUNT
+constants	operand(<):c:VoiceMgr.cpp@S@CVoiceMgr@F@Term#@k	named	VOICE_SLOT_COUNT
+constants	operand(>):c:@S@CSetList@F@GetCount#1	count/size	a count
+constants	operand(>):c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayGruntVoice#*$@S@CGrunt#I#I#I#I#@percent/via:%[1]	arithmetic	a number from 0 to 100
+constants	operand(>):c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayVoice#*$@S@CGrunt#I#I#I#I#I#@percent/via:%[1]	arithmetic	a number from 0 to 100
+constants	operand(>):c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayVoice#I#I#I#I#I#@percent/via:%[1]	arithmetic	a number from 0 to 100
+constants	operand(>=):c:VoiceMgr.cpp@S@CVoiceMgr@F@BuildVoiceGroup#I#@voiceGroup	named	VOICE_GROUP_COUNT
+constants	return:c:@S@CVoiceMgr@F@IsAnyVoicePlaying#	named	b32 with true and false
+constants	return:c:@S@CVoiceMgr@F@IsVoicePlaying#I#	named	b32 with true and false
+constants	return:c:@S@CVoiceMgr@F@PlayVoice#*$@S@CGrunt#I#I#I#I#I#	named	b32 with true and false
+constants	return:c:@S@CVoiceMgr@F@PlayVoice#I#I#I#I#I#	named	b32 with true and false
+constants	return:c:@S@CVoiceMgr@F@ResolveGruntVoiceGroup#*$@S@CGrunt#I#	keep	no voice group
+constants	return:c:@S@CVoiceMgr@F@ResolveGruntVoiceGroup#*$@S@CGrunt#I#/via:+[0]/*[1]	named	the VOICES_ enumerators
+constants	value:c:@S@CGruntVoice@F@BeginPlayback#I#*$@S@StreamVoice#I#I#	named	b32 with true and false
+constants	value:c:@S@CVoiceMgr@FI@m_voiceVolume	named	VOLUME_PCT_MAX
+constants	value:c:@S@StreamVoice@F@PlaySource#*$@S@CRezItm#I#I#I#I#	keep	pan and frequency offset in the middle; zero is failure, from Dsndmgr
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@BuildVoiceGroup#I#@i	keep	S1 is the first name of a section
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@BuildVoiceGroup#I#@missingResource	named	b32 with true and false
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayGruntVoice#*$@S@CGrunt#I#I#I#I#@firstPriority	keep	priority 0 is a voice that does not play
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayGruntVoice#*$@S@CGrunt#I#I#I#I#@percent/via:UNARY_OPERATOR	named	VOICE_DEFAULT_PERCENT, VOICE_DEFAULT_PRIORITY
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayGruntVoice#*$@S@CGrunt#I#I#I#I#@priority/via:UNARY_OPERATOR	named	VOICE_DEFAULT_PERCENT, VOICE_DEFAULT_PRIORITY
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayGruntVoice#*$@S@CGrunt#I#I#I#I#@secondPriority	keep	priority 0 is a voice that does not play
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayGruntVoice#*$@S@CGrunt#I#I#I#I#@slotIndex	keep	the two voices, each against the other
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayVoice#*$@S@CGrunt#I#I#I#I#I#@firstPriority	keep	priority 0 is a voice that does not play
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayVoice#*$@S@CGrunt#I#I#I#I#I#@percent/via:UNARY_OPERATOR	named	VOICE_DEFAULT_PERCENT, VOICE_DEFAULT_PRIORITY
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayVoice#*$@S@CGrunt#I#I#I#I#I#@priority/via:UNARY_OPERATOR	named	VOICE_DEFAULT_PERCENT, VOICE_DEFAULT_PRIORITY
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayVoice#*$@S@CGrunt#I#I#I#I#I#@secondPriority	keep	priority 0 is a voice that does not play
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayVoice#*$@S@CGrunt#I#I#I#I#I#@slotIndex	keep	the two voices, each against the other
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayVoice#*$@S@CGrunt#I#I#I#I#I#@sourceObjectId	keep	no object
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayVoice#*$@S@CGrunt#I#I#I#I#I#@unpositioned	named	b32 with true and false
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayVoice#I#I#I#I#I#@firstPriority	keep	priority 0 is a voice that does not play
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayVoice#I#I#I#I#I#@percent/via:UNARY_OPERATOR	named	VOICE_DEFAULT_PERCENT, VOICE_DEFAULT_PRIORITY
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayVoice#I#I#I#I#I#@priority/via:UNARY_OPERATOR	named	VOICE_DEFAULT_PERCENT, VOICE_DEFAULT_PRIORITY
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayVoice#I#I#I#I#I#@secondPriority	keep	priority 0 is a voice that does not play
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayVoice#I#I#I#I#I#@slotIndex	keep	the two voices, each against the other
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayVoice#I#I#I#I#I#@sourceObjectId	keep	no object
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@SelectVoiceVariant#I#I#@lastIndex/via:-[1]	arithmetic	part of the computation
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@SelectVoiceVariant#I#I#@selectedIndex/via:CONDITIONAL_OPERATOR	arithmetic	the first index
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@SelectVoiceVariant#I#I#@selectedIndex/via:UNARY_OPERATOR	named	VOICE_ANY_VARIANT
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@SelectVoiceVariant#I#I#@tries	count/size	a count
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@SelectVoiceVariant#I#I#@variantCount/via:+[1]	arithmetic	part of the computation
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@SelectVoiceVariant#I#I#@voiceGroup	keep	group 0 does not exist
+constants	operand(>):c:AmbientSound.h@S@CAmbientSound@F@GetScaledVolume#1@scale	keep	above five the ambient sounds play fifteen lower; no second use
+constants	value:c:AmbientSound.h@S@CAmbientSound@F@GetScaledVolume#1@scale/via:-=	arithmetic	part of the computation
+constants	value:c:AmbientSound.h@S@CAmbientSound@F@GetScaledVolume#1@volume/via:/[1]	arithmetic	part of the computation
+constants	call:c:@S@CAmbientSound@F@RampVolume#I#l#I#:argument:1	keep	silence
+constants	call:c:@S@CAmbientSound@F@SetPlaying#I#I#l#:argument:2	keep	silence
+constants	call:c:@S@CAmbientSound@F@SetVolume#I#l#I#:argument:1	keep	silence
+constants	call:c:@S@CAmbientSound@F@SetVolume#I#l#I#:argument:2	keep	at once
+constants	value:c:AmbientSoundMgr.cpp@F@SpotAmbientSound#*$@S@CDynamic#@placed	keep	plain zero
+constants	value:c:AmbientSoundMgr.cpp@S@CAmbientSound@F@SetPlaying#I#I#l#@rampMs	keep	at once
+constants	value:c:AmbientSoundMgr.cpp@S@CAmbientSound@F@SetVolume#I#l#I#@rampMs	keep	at once
+constants	value:c:AmbientSoundMgr.cpp@S@CAmbientSound@F@Update#I#I#I#@volumeLevel	keep	silence
+constants	value:c:AmbientSoundMgr.cpp@S@CRandomAmbientSound@F@Update#I#I#I#@fadeMs/via:/[1]	arithmetic	part of the computation
+constants	call:c:@S@CCommandMgr@F@AddCommand#I#c#c#c#s#s#c#c#:argument:3	keep	the placed grunt has no unit index yet
+constants	return:c:StatsMgr.cpp@F@AreaFirstIndex#I#/via:*[0]//[0]/-[1]	arithmetic	part of the computation
+constants	index:c:@S@CVoiceMgr@FI@m_voiceSprites	keep	the two voices, each against the other
+constants	operand(<):c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayWarlordVoice#l#I#I#I#I#@percent	keep	a hundred percent is always
+constants	operand(>):c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayWarlordVoice#l#I#I#I#I#@percent/via:%[1]	arithmetic	a number from 0 to 100
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayWarlordVoice#l#I#I#I#I#@firstPriority	keep	priority 0 is a voice that does not play
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayWarlordVoice#l#I#I#I#I#@secondPriority	keep	priority 0 is a voice that does not play
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayWarlordVoice#l#I#I#I#I#@slotIndex	keep	the two voices, each against the other
+constants	value:c:VoiceMgr.cpp@S@CVoiceMgr@F@PlayWarlordVoice#l#I#I#I#I#@sourceObjectId	keep	no object
+globals	0x0022990c	rename	s_ambientSoundKind, file static: written by two functions of this file, read by nobody; fits the .bss order, the old name did not
+globals	0x0022b5d0	ok	class static; fits the .bss order
+globals	0x001eab40	not-a-global	a pooled 0.0f: the function is exact with plain literals
+globals	0x001e9608	ok	const array with internal linkage; only its extent got a name
+names	method:CCommandMgr::EnqueueSingle	rename:AddCommand	done: protected overload; an inline member keeps the old name for its callers in GruntMgr.cpp, GruntMgrGrid.cpp and Play.cpp
+names	method:CCommandMgr::EnqueueMulti	rename:AddCommand	done: protected overload; an inline member keeps the old name for its callers in GruntMgr.cpp
+names	method:CCommandMgr::EnqueuePlaceGruntAtScreenPoint	rename:AddCommand	done: public overload; an inline member keeps the old name for its caller in Play.cpp
+names	method:CCommandMgr::ClearCommands	rename:FreeAll	inferred: private: void FreeAll() fits the jump table (0.69%); it calls the FreeAll of both records, whose name is proven, and only members call it
+names	method:CCommandMgr::FreeAll	keep	inferred: private: void FreeAll() fits the jump table (0.69%); it calls the FreeAll of both records, whose name is proven, and only members call it
+names	method:CCommandMgr::RecycleQueuedCommands	keep	ours; out of the jump table, 3300 names tried
+names	method:CGruntzSingleCommand::In	proven	jump table: unsigned long (unsigned char*, unsigned long) fits both classes
+names	method:CGruntzSingleCommand::Out	proven	jump table: unsigned long (unsigned char*, unsigned long) fits both classes
+names	method:CGruntzMultiCommand::In	proven	jump table: unsigned long (unsigned char*, unsigned long) fits both classes
+names	method:CGruntzMultiCommand::Out	proven	jump table: unsigned long (unsigned char*, unsigned long) fits both classes

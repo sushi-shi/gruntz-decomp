@@ -24,8 +24,6 @@ public:
 
     void RecycleQueuedCommands();
 
-    void ClearCommands();
-
     void EnqueueSingle(
         b32 isLocalCommand,
         u8 playerIndex,
@@ -117,6 +115,9 @@ protected:
         u16 targetYOrUnitIndex,
         u8 scheduleSlot
     );
+
+private:
+    void FreeAll();
 
 public:
     CPtrList m_queuedCommands;

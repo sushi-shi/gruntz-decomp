@@ -83,7 +83,7 @@ b32 CCommandMgr::Init(CGruntzMgr* manager) {
 RVA(0x000239f0, 0xc)
 void CCommandMgr::Term() {
     m_manager = NULL;
-    ClearCommands();
+    FreeAll();
 }
 
 RVA(0x00023a10, 0xe7)
@@ -148,7 +148,7 @@ void CCommandMgr::RecycleQueuedCommands() {
 }
 
 RVA(0x00023c00, 0x1c)
-void CCommandMgr::ClearCommands() {
+void CCommandMgr::FreeAll() {
     RecycleQueuedCommands();
     m_pendingLocalCommands.RemoveAll();
     CGruntzSingleCommand::FreeAll();
@@ -643,7 +643,7 @@ b32 CCommandMgr::Archive(CArchiver* stream, i32 mode, u32 typeId, long payload) 
             if (!Load(stream)) {
                 return false;
             }
-            ClearCommands();
+            FreeAll();
             u32 count;
             stream->Read(&count, sizeof(count));
             for (u32 i = 0; i < count; i++) {
