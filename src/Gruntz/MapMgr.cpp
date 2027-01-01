@@ -272,14 +272,13 @@ b32 CMapMgr::FindPath(
     return false;
 }
 
-// @early-stop
 RVA(0x0009f010, 0x2a1)
 b32 CMapMgr::ExpandNeighbor(PATHNODE* node, i32 dx, i32 dy, i32 cost, b32 diagonal) {
     i32 gCost = node->m_gCost + cost;
-    PATHNODE* open = NULL;
-    PATHNODE* closed = NULL;
     i32 col = node->m_col + dx;
     i32 row = node->m_row + dy;
+    PATHNODE* open = NULL;
+    PATHNODE* closed = NULL;
     if (!InSearchBounds(col, row)) {
         return true;
     }
@@ -358,24 +357,23 @@ b32 CMapMgr::ExpandNeighbor(PATHNODE* node, i32 dx, i32 dy, i32 cost, b32 diagon
     if (closed != NULL) {
         RemoveFromClosed(closed, true);
     }
-    if (open != NULL) {
-        return true;
+    if (open == NULL) {
+        PATHNODE* added = m_pathList.Pop();
+        if (added == NULL) {
+            return false;
+        }
+        added->m_col = col;
+        added->m_row = row;
+        added->m_gCost = gCost;
+        added->m_hCost = (abs(m_goal.m_x - col) + abs(m_goal.m_y - row)) * PATH_COST_STRAIGHT;
+        added->m_fCost = added->m_gCost + added->m_hCost;
+        added->m_parent = node;
+        added->m_openNext = NULL;
+        added->m_openPrev = NULL;
+        added->m_cellLink = NULL;
+        PushOpen(added);
+        neighbor->m_count++;
     }
-    PATHNODE* added = m_pathList.Pop();
-    if (added == NULL) {
-        return false;
-    }
-    added->m_col = col;
-    added->m_row = row;
-    added->m_gCost = gCost;
-    added->m_hCost = (abs(m_goal.m_x - col) + abs(m_goal.m_y - row)) * PATH_COST_STRAIGHT;
-    added->m_fCost = added->m_gCost + added->m_hCost;
-    added->m_parent = node;
-    added->m_openNext = NULL;
-    added->m_openPrev = NULL;
-    added->m_cellLink = NULL;
-    PushOpen(added);
-    neighbor->m_count++;
     return true;
 }
 
