@@ -238,12 +238,12 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
                     return true;
                 }
                 goal = unit->DefenderPosition();
-                i32 currentDx = abs(baseTile.m_x - unit->GetTileX());
-                i32 currentDy = abs(baseTile.m_y - unit->GetTileY());
-                i32 currentDistanceSquared = SquaredDistance(currentDx, currentDy);
-                i32 goalDx = abs(baseTile.m_x - goal.m_x);
-                i32 goalDy = abs(baseTile.m_y - goal.m_y);
-                i32 goalDistanceSquared = SquaredDistance(goalDx, goalDy);
+                i32 dx = abs(baseTile.m_x - unit->GetTileX());
+                i32 dy = abs(baseTile.m_y - unit->GetTileY());
+                i32 currentDistanceSquared = SquaredDistance(dx, dy);
+                dx = abs(baseTile.m_x - goal.m_x);
+                dy = abs(baseTile.m_y - goal.m_y);
+                i32 goalDistanceSquared = SquaredDistance(dx, dy);
                 if (currentDistanceSquared > goalDistanceSquared) {
                     unit->SetAiState(AISTATE_BATTLEZ_ROUTE_TARGET);
                 } else {
@@ -264,9 +264,8 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
                     unit->SetDefenderPosition(Coord(-1, -1));
                     return true;
                 }
-                Coord tile = ScreenTile(unit->GetSpriteObject());
-                i32 dx = abs(defender.m_x - tile.m_x);
-                i32 dy = abs(defender.m_y - tile.m_y);
+                i32 dx = abs(defender.m_x - ScreenTile(unit).m_x);
+                i32 dy = abs(defender.m_y - ScreenTile(unit).m_y);
                 if (SquaredDistance(dx, dy) <= 16) {
                     unit->SetAiState(AISTATE_BATTLEZ_FINAL_ROUTE);
                     unit->SetRouteBlockedMask(g_battlezRouteBlockedMask);
@@ -345,9 +344,8 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
         unit->SetDefenderPosition(Coord(-1, -1));
         return true;
     }
-    Coord tile = ScreenTile(unit->GetSpriteObject());
-    i32 dx = abs(defender.m_x - tile.m_x);
-    i32 dy = abs(defender.m_y - tile.m_y);
+    i32 dx = abs(defender.m_x - ScreenTile(unit).m_x);
+    i32 dy = abs(defender.m_y - ScreenTile(unit).m_y);
     if (SquaredDistance(dx, dy) > 16) {
         return true;
     }
