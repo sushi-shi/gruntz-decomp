@@ -274,7 +274,7 @@ b32 CWorldMgr::BroadPhase(CDynamic* t, i32 candX, i32 candY) {
         if (obj != t && obj->HasFlags(WWD_GAME_OBJECT_FLAG_COLLIDE_WITH_OBJECTS) && t->BumpBits(obj)
             && t->HasMoveRect() && obj->HasMoveRect()) {
             RECT bounds;
-            if (!t->MoveRectsOverlapAt(t->GetScreenX(), t->GetScreenY(), obj, bounds)) {
+            if (!t->MoveRectsOverlapAt(t->m_screenX, t->m_screenY, obj, bounds)) {
                 if (t->MoveRectsOverlapAt(candX, candY, obj, bounds)) {
                     b32 stopped;
                     if (t->m_bumpLogic != NULL) {
