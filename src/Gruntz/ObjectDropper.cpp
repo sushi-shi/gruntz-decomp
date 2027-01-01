@@ -67,7 +67,6 @@ i32 DroppedObjectShadow(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CDroppedObjectShadow)
 }
 
-// @early-stop
 RVA(0x000c59f0, 0x3e3)
 CObjectDropper::CObjectDropper(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SwitchAnimationByName("LEVEL_OBJECTDROPPER", false);
@@ -101,10 +100,10 @@ CObjectDropper::CObjectDropper(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     }
 
     u32 timePerTile = g_buteMgr.GetDword("Hazardz", "ObjectDropperTimePerTile", 1000);
+    m_speed = static_cast<double>(TILE_SIZE_PX) / timePerTile;
     m_dropScope = OBJECT_DROP_ALL_PLAYERS;
     m_lastDropPlayerIndex = -1;
     m_lastDropUnitIndex = -1;
-    m_speed = static_cast<double>(TILE_SIZE_PX) / timePerTile;
     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
         m_dropScope = OBJECT_DROP_PLAYER_ZERO_ONLY;
     }
