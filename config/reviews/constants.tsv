@@ -373,7 +373,7 @@ unparsed:GruntRandomPointMacros.h	unparsed	include/Gruntz/GruntRandomPointMacros
 return:c:GruntRouteInline.h@F@CanEnterCell#I#I#I#/via:||[1]/!=[1]	return	return CanEnterCell(i32, i32, i32) via ||[1]/!=[1]	b32	0	1	include/Gruntz/GruntRouteInline.h	1		0	c6e39c77ae81	pending	
 value:c:GruntRouteInline.h@F@CanEnterCell#I#I#I#@blocked	value	value CanEnterCell::blocked	i32	0	1	include/Gruntz/GruntRouteInline.h	1		0	eceebc247c40	pending	
 unparsed:GruntSpriteMacros.h	unparsed	include/Gruntz/GruntSpriteMacros.h		0,1	20	include/Gruntz/GruntSpriteMacros.h	1		0	16ead6d79a06	pending	
-value:c:@S@CRenderState@FI@m_screenY/via:-[1]	value	value CRenderState::m_screenY via -[1]	i32	32,50	3	include/Gruntz/GruntVoiceInline.h	2		0	27f432cdf135	pending	
+value:c:@S@CRenderState@FI@m_screenY/via:-[1]	value	value CRenderState::m_screenY via -[1]	i32	32,50	3	include/Gruntz/GruntVoiceInline.h	2		1	27f432cdf135	pending	
 value:c:GruntVoiceInline.h@S@CGruntVoice@F@PositionIndicatorAtSourceObject#@dx	value	value PositionIndicatorAtSourceObject::dx	i32	0	1	include/Gruntz/GruntVoiceInline.h	1		0	670b1c9b9852	auto:local-zero-init	
 value:c:GruntVoiceInline.h@S@CGruntVoice@F@PositionIndicatorAtSourceObject#@dy	value	value PositionIndicatorAtSourceObject::dy	i32	0	1	include/Gruntz/GruntVoiceInline.h	1		0	62369d10e7d4	auto:local-zero-init	
 unparsed:GruntzCommand.h	unparsed	include/Gruntz/GruntzCommand.h		0	8	include/Gruntz/GruntzCommand.h	1		0	223fc3a82502	keep	the include guard
@@ -3166,7 +3166,7 @@ value:c:Grunt.cpp@S@CGruntDirectionData@F@Load#*$@S@CArchiver#@i	value	value Loa
 value:c:Grunt.cpp@S@CGruntDirectionData@F@Save#*$@S@CArchiver#@i	value	value Save::i	i32	0	1	src/Gruntz/Grunt.cpp	1		0	5e24f8f01418	auto:loop-counter	
 call:c:@F@Max<#I>#I#I#:argument:1	call	call Max<>(int, int):argument:1	int	0	1	src/Gruntz/GruntBehavior.cpp	1		0	50e8ae66de85	arithmetic	lower bound of health
 call:c:@S@CDynamic@F@SetDamage#I#:argument:1	call	call CDynamic::SetDamage(i32):argument:1	i32	0	1	src/Gruntz/GruntBehavior.cpp	1		0	49c9e7d2e9b6	keep	a planted time bomb starts without damage
-call:c:@S@CDynamic@F@SetSortKey#I#:argument:1/via:+[1]	call	call CDynamic::SetSortKey(i32):argument:1 via +[1]	i32	100000,100033,800000	12	src/Gruntz/GruntBehavior.cpp	3	SORTKEY_ROLLING_BALL_BASE=100000	1	619fc9027dd9	pending	
+call:c:@S@CDynamic@F@SetSortKey#I#:argument:1/via:+[1]	call	call CDynamic::SetSortKey(i32):argument:1 via +[1]	i32	100000,100033,800000	10	src/Gruntz/GruntBehavior.cpp	2	SORTKEY_ROLLING_BALL_BASE=100000	1	619fc9027dd9	pending	
 call:c:@S@CDynamic@F@SetSortKey#I#:argument:1/via:UNARY_OPERATOR	call	call CDynamic::SetSortKey(i32):argument:1 via UNARY_OPERATOR	i32	-1	3	src/Gruntz/GruntBehavior.cpp	1		0	a8218aff1ab4	pending	
 call:c:@S@CGrunt@F@GiveItem#I#I#I#I#:argument:3	call	call CGrunt::GiveItem(i32, b32, i32, b32):argument:3	i32	0	14	src/Gruntz/GruntBehavior.cpp	6	SPELL_RANDOM=0	1	8a5023e6ddf2	pending	reopened (was keep; changed: sites) scroll spell, 0 where the pickup is no scroll
 call:c:@S@CGruntMgr@F@AddGruntPuddle#I#I#I#I#I#I#:argument:6	call	call CGruntMgr::AddGruntPuddle(i32, i32, i32, i32, b32, i32):argument:6	i32	25	2	src/Gruntz/GruntBehavior.cpp	2		0	8f0be3a08083	keep	goo points of one grunt
@@ -3976,19 +3976,19 @@ value:c:HazardLogic.cpp@S@CUFO@F@CUFO#*$@S@CDynamic#@i	value	value CUFO::i	i32	0
 value:c:HazardLogic.cpp@S@CUFO@F@CUFO#*$@S@CDynamic#@light	value	value CUFO::light	CSprite *	0	2	src/Gruntz/HazardLogic.cpp	1	NULL=0	2	8f35b060d5bd	pending	
 value:c:HelpState.cpp@S@CHelpState@F@OnRestore#@presented	value	value OnRestore::presented	b32	0,1	4	src/Gruntz/HelpState.cpp	1		0	153a093c3404	keep	b32 result of LoadAndPresentTitlePage, whose unused parameters take 0 and 1
 value:c:HelpState.cpp@S@CHelpState@F@OnUpdate#@i	value	value OnUpdate::i	i32	0	2	src/Gruntz/HelpState.cpp	1		0	b03dfe0a5c95	auto:loop-counter	
-index:c:@S@CPlay@FI@m_anchors	index	index CPlay::m_anchors		0,1,2,3	8	src/Gruntz/InGameIcon.cpp	1		0	714c42634afe	keep	one anchor per warp stone fragment, the icon number less one
+index:c:@S@CPlay@FI@m_anchors	index	index CPlay::m_anchors		0,1,2,3	4	src/Gruntz/InGameIcon.cpp	1		0	107db11685e0	keep	one anchor per warp stone fragment, the icon number less one
 nodest:InGameIcon.cpp:Idle():trivial-function-literal	nodest	Idle(): trivial-function-literal		0	2	src/Gruntz/InGameIcon.cpp	1		0	bc84473a200b	keep	renamed from UpdateAvailablePickup(): trivial-function-literal. a mask tested against 0
-operand(<):c:InGameIcon.cpp@S@CInGameIcon@F@ApplyPickupPalette#@colorIndex	operand(<)	operand(<) ApplyPickupPalette::colorIndex	i32	0	1	src/Gruntz/InGameIcon.cpp	1		0	e63e8ebad210	auto:sign-test	
+operand(<):c:InGameIcon.cpp@S@CInGameIcon@F@SetColor#@colorIndex	operand(<)	operand(<) SetColor::colorIndex	i32	0	1	src/Gruntz/InGameIcon.cpp	1		0	0bb92aa97e6a	auto:sign-test	
 operand(>):c:@S@CDynamic@FI@m_damage	operand(>)	operand(>) CDynamic::m_damage	i32	0	1	src/Gruntz/InGameIcon.cpp	1		0	490a8ae00718	auto:sign-test	
 return:c:@S@CInGameIcon@F@Idle#	return	return CInGameIcon::Idle()	i32	0	1	src/Gruntz/InGameIcon.cpp	1		0	901180044eb2	keep	renamed from return CInGameIcon::UpdateAvailablePickup(). act callback: the result is always 0 and DispatchRegisteredAct does not read it
-return:c:@S@CInGameIcon@F@UpdateRespawn#	return	return CInGameIcon::UpdateRespawn()	i32	0	1	src/Gruntz/InGameIcon.cpp	1		0	aea3cdee40db	keep	act callback: the result is always 0 and DispatchRegisteredAct does not read it
+return:c:@S@CInGameIcon@F@WaitingToRespawn#	return	return CInGameIcon::WaitingToRespawn()	i32	0	1	src/Gruntz/InGameIcon.cpp	1		0	ac75f18ebe09	keep	renamed from return CInGameIcon::UpdateRespawn(). act callback: the result is always 0 and DispatchRegisteredAct does not read it
 return:c:@S@CInGameText@F@Idle#	return	return CInGameText::Idle()	i32	0	6	src/Gruntz/InGameIcon.cpp	1		0	345825df68c0	keep	renamed from return CInGameText::UpdateHelpBook(). act callback: the result is always 0 and DispatchRegisteredAct does not read it
 return:c:@S@CToyPeek@F@Idle#	return	return CToyPeek::Idle()	i32	0	2	src/Gruntz/InGameIcon.cpp	1		0	3ffdbcdd1c87	keep	renamed from return CToyPeek::Update(). new key; act callback: the result is always 0 and DispatchRegisteredAct does not read it
 value:c:@S@CInGameText@FI@m_lastReaderPlayerIndex/via:UNARY_OPERATOR	value	value CInGameText::m_lastReaderPlayerIndex via UNARY_OPERATOR	i32	-1	1	src/Gruntz/InGameIcon.cpp	1		0	07e556363369	keep	-1: no grunt yet; one name for "no player" is a proposal of the grunt behaviour lane
 value:c:@S@CInGameText@FI@m_lastReaderUnitIndex/via:UNARY_OPERATOR	value	value CInGameText::m_lastReaderUnitIndex via UNARY_OPERATOR	i32	-1	3	src/Gruntz/InGameIcon.cpp	1		0	63178b204888	keep	-1: no grunt yet; one name for "no player" is a proposal of the grunt behaviour lane
 value:c:@S@CMapMgr@F@ObjectIdAt#i#i#1	value	value CMapMgr::ObjectIdAt(u32, u32)	i32	0	1	src/Gruntz/InGameIcon.cpp	1		0	52b68b906e25	keep	object id 0: no object on the tile
 value:c:@S@CString@F@Compare#*1C#1	value	value CString::Compare(LPCTSTR)	int	0	70	src/Gruntz/InGameIcon.cpp	4		0	5d4389270d72	keep	result of CString::Compare: 0 for equal
-value:c:InGameIcon.cpp@S@CInGameIcon@F@UpdateRespawn#@occupantId	value	value UpdateRespawn::occupantId	i32	0	1	src/Gruntz/InGameIcon.cpp	1		0	582b560cddf0	keep	new key; object id 0: no object on the tile
+value:c:InGameIcon.cpp@S@CInGameIcon@F@WaitingToRespawn#@occupantId	value	value WaitingToRespawn::occupantId	i32	0	1	src/Gruntz/InGameIcon.cpp	1		0	3c4c9e48500a	keep	renamed from value UpdateRespawn::occupantId. new key; object id 0: no object on the tile
 call:c:@F@strncmp:argument:3	call	call strncmp(const char *, const char *, size_t):argument:3	size_t	8	3	src/Gruntz/InitLevel.cpp	1		0	6fc93341780f	pending	
 call:c:@S@CString@F@operator=#*1C#:argument:2/via:+[1]	call	call CString::operator=(LPCSTR):argument:2 via +[1]		1,8	2	src/Gruntz/InitLevel.cpp	2		0	fc0cc4634707	pending	
 extent:c:InitLevel.cpp@S@CInitLevel@F@LoadObjectAnis#*$@S@CWap#*$@S@CRezDir#@resourcePath	extent	extent LoadObjectAnis::resourcePath	char[128]	128	1	src/Gruntz/InitLevel.cpp	1		0	9b7cd0d69c4e	pending	
@@ -5025,15 +5025,15 @@ value:c:PlayAssetLoad.cpp@S@CState@F@SetAssetGroupLoaded#&1$@S@CString#I#I#*$@S@
 value:c:PlayAssetLoad.cpp@S@CState@F@SetAssetGroupLoaded#&1$@S@CString#I#I#*$@S@CMulti#@showLoadingText	value	value SetAssetGroupLoaded::showLoadingText	i32	0	1	src/Gruntz/PlayAssetLoad.cpp	1		0	d14024040b2a	pending	
 call:c:@S@CGrunt@F@StartHold#i#:argument:1/via:CXX_STATIC_CAST_EXPR/+[1]	call	call CGrunt::StartHold(u32):argument:1 via CXX_STATIC_CAST_EXPR/+[1]	u32	500	1	src/Gruntz/Projectile.cpp	1		0	cdc3ea6dd401	keep	new key; half a second on top of the flight time before the thrower moves again
 call:c:@S@CProjectile@F@SetFlightAnimation#I#:argument:1	call	call CProjectile::SetFlightAnimation(i32):argument:1	i32	0,1,2,3,4	5	src/Gruntz/Projectile.cpp	1		0	603dc863482c	keep	new key; flight animation by height
+call:c:@S@DoubleVector2@F@Init#d#d#:argument:1/via:/[1]	call	call DoubleVector2::Init(const double, const double):argument:1 via /[1]	double	2	1	src/Gruntz/Projectile.cpp	1		0	ad724cae2fd8	arithmetic	half the sum: the middle between start and target
+call:c:@S@DoubleVector2@F@Init#d#d#:argument:2/via:/[1]	call	call DoubleVector2::Init(const double, const double):argument:2 via /[1]	double	2	1	src/Gruntz/Projectile.cpp	1		0	ae53d596e163	arithmetic	half the sum: the middle between start and target
 index:c:@S@CProjectile@FI@m_animations	index	index CProjectile::m_animations		0,1,2,3,4	7	src/Gruntz/Projectile.cpp	1		2	38f6b6cc473b	keep	flight animations 1 to 5 of the attributes key, by height; IMPACT and FALL have names
 nodest:Projectile.cpp:Idle():trivial-function-literal	nodest	Idle(): trivial-function-literal		0	2	src/Gruntz/Projectile.cpp	1		0	100c02942a99	keep	renamed from UpdateCountdown(): trivial-function-literal. new key; a mask tested against 0
 nodest:Projectile.cpp:Move():trivial-function-literal	nodest	Move(): trivial-function-literal		0	3	src/Gruntz/Projectile.cpp	1		0	dc1e3331cc3e	keep	a mask tested against 0
 operand(>):c:Projectile.cpp@S@CTimeBomb@F@CTimeBomb#*$@S@CDynamic#@fuseMs	operand(>)	operand(>) CTimeBomb::fuseMs	i32	0	1	src/Gruntz/Projectile.cpp	1		0	394eadd39c4d	auto:sign-test	
 return:c:@S@CProjectile@F@Idle#	return	return CProjectile::Idle()	i32	0	1	src/Gruntz/Projectile.cpp	1		0	cfcdf5fcf95c	keep	renamed from return CProjectile::AdvanceAnimationAndDeleteWhenComplete(). act callback: the result is always 0 and DispatchRegisteredAct does not read it
 return:c:@S@CTimeBomb@F@Idle#	return	return CTimeBomb::Idle()	i32	0	2	src/Gruntz/Projectile.cpp	1		0	bb99c65adfa1	keep	renamed from return CTimeBomb::UpdateCountdown(). act callback: the result is always 0 and DispatchRegisteredAct does not read it
-value:c:@S@CBoomerang@FI@m_orbitCenterX/via:/[1]	value	value CBoomerang::m_orbitCenterX via /[1]	double	2	1	src/Gruntz/Projectile.cpp	1		0	de09883c47f2	arithmetic	new key; half the sum
 value:c:@S@CDynamic@FI@m_smarts/via:UNARY_OPERATOR	value	value CDynamic::m_smarts via UNARY_OPERATOR	i32	-1	1	src/Gruntz/Projectile.cpp	1		0	b2c3292627c2	keep	-1: nobody fired this bomb, UpdateCountdown passes it to SpawnExplosion as the killer
-value:c:Projectile.cpp@S@CBoomerang@F@Init#I#I#I#I#I#I#I#@orbitCenterY/via:/[1]	value	value Init::orbitCenterY via /[1]	double	2	1	src/Gruntz/Projectile.cpp	1		0	9077f91efae1	arithmetic	new key; half the sum
 value:c:Projectile.cpp@S@CProjectile@F@Archive#*$@S@CArchiver#I#i#L#@hit	value	value Archive::hit	i32	0	1	src/Gruntz/Projectile.cpp	1		0	38f6f173b17c	auto:loop-counter	
 value:c:Projectile.cpp@S@CProjectile@F@Archive#*$@S@CArchiver#I#i#L#@i	value	value Archive::i	i32	0	2	src/Gruntz/Projectile.cpp	1		0	272acad36e6b	auto:loop-counter	
 value:c:Projectile.cpp@S@CProjectile@F@Init#I#I#I#I#I#I#I#@tileCount	value	value Init::tileCount	i32	1	1	src/Gruntz/Projectile.cpp	1		0	de7b3a383295	keep	new key; flight time of one tile time, or of the distance in tiles for wingz
@@ -5153,15 +5153,10 @@ operand(<=):c:ScatterSamples.cpp@F@ScatterSamples#*I#I#I#I#@span/via:-[1]	operan
 value:c:ScatterSamples.cpp@F@IsPrime#I#@divisor	value	value IsPrime::divisor	i32	2	1	src/Gruntz/ScatterSamples.cpp	1		0	b79aae3ceae6	pending	
 value:c:ScatterSamples.cpp@F@ScatterSamples#*I#I#I#I#@i	value	value ScatterSamples::i	i32	0	3	src/Gruntz/ScatterSamples.cpp	1		0	64d2fc0c2752	auto:loop-counter	
 value:c:ScatterSamples.cpp@F@ScatterSamples#*I#I#I#I#@root	value	value ScatterSamples::root	i32	1	1	src/Gruntz/ScatterSamples.cpp	1		0	8bc34b3f07a3	auto:loop-counter	
-extent:c:@g_syncErrMsgBuf	extent	extent g_syncErrMsgBuf	char[128]	128	1	src/Gruntz/SerialObjectFactory.cpp	1		0	a54731a4238f	pending	
+extent:c:@g_syncErrMsgBuf	extent	extent g_syncErrMsgBuf	char[128]	128	1	src/Gruntz/SerialObjectFactory.cpp	1		0	a54731a4238f	count/size	room for the out of sync message
 index:c:@g_saveBuf	index	index g_saveBuf		0	1	src/Gruntz/SerialObjectFactory.cpp	1		0	5ae1c2f565b9	auto:index-zero	
-nodest:SerialObjectFactory.cpp:SaveGame(CGruntzMgr *, char *):trivial-function-literal	nodest	SaveGame(CGruntzMgr *, char *): trivial-function-literal		1	1	src/Gruntz/SerialObjectFactory.cpp	1		0	84a5aed9621c	pending	
-return:c:@F@GameSerializationCallback#*$@S@CWap#*$@S@CArchiver#$@E@SerialMode#$@E@LogicTypeId#*v#	return	return GameSerializationCallback(CWap *, CArchiver *, SerialMode, LogicTypeId, void *)	i32	0,1	5	src/Gruntz/SerialObjectFactory.cpp	1		0	fac795f7d433	pending	
-return:c:@F@RestoreGameFromFile#*$@S@CGruntzMgr#*C#	return	return RestoreGameFromFile(CGruntzMgr *, char *)	i32	0	4	src/Gruntz/SerialObjectFactory.cpp	1		0	4943d6cb7924	pending	
-return:c:@F@SaveGame#*$@S@CGruntzMgr#*C#	return	return SaveGame(CGruntzMgr *, char *)	i32	0	4	src/Gruntz/SerialObjectFactory.cpp	1		0	e35a29f76c63	pending	
-return:c:@F@SerializeSyncMarker#*$@S@CArchiver#I#*1C#I#	return	return SerializeSyncMarker(CArchiver *, i32, const char *, i32)	i32	0,1	3	src/Gruntz/SerialObjectFactory.cpp	1		0	e392185010da	pending	
-value:c:@S@CGruntzMgr@F@Archive#*$@S@CArchiver#I#i#L#	value	value CGruntzMgr::Archive(CArchiver *, i32, u32, long)	b32	0	1	src/Gruntz/SerialObjectFactory.cpp	1		0	ad83048ef3a6	auto:proven-replacement	
-value:c:@g_serialCounter	value	value g_serialCounter	i32	0	2	src/Gruntz/SerialObjectFactory.cpp	1		0	e7ad42c7e311	pending	
+nodest:SerialObjectFactory.cpp:SaveGame(CGruntzMgr *, char *):trivial-function-literal	nodest	SaveGame(CGruntzMgr *, char *): trivial-function-literal		1	1	src/Gruntz/SerialObjectFactory.cpp	1		0	84a5aed9621c	keep	first number of the block in front of a save, 1 as the version in CSnapshotHeader; the load reads it back and nothing looks at it
+value:c:@g_serialCounter	value	value g_serialCounter	i32	0	2	src/Gruntz/SerialObjectFactory.cpp	1		0	e7ad42c7e311	keep	the count starts at 0 in each save and load
 call:c:@F@sprintf:argument:3/via:&[1]	call	call sprintf(char *, const char *, ...):argument:3 via &[1]		255	1	src/Gruntz/SoundFont.cpp	1		0	45505794ea03	pending	
 call:c:@F@sprintf:argument:4/via:&[1]	call	call sprintf(char *, const char *, ...):argument:4 via &[1]		255	1	src/Gruntz/SoundFont.cpp	1		0	d08bd9e863c1	pending	
 extent:c:SoundFont.cpp@g_routerSysEx	extent	extent g_routerSysEx	unsigned char[12]	12	1	src/Gruntz/SoundFont.cpp	1		0	202e303d1d1c	pending	
@@ -5504,7 +5499,7 @@ value:c:VideoConfig.cpp@F@ReadMenuOptionsDialog#*$@S@HWND__#@sv	value	value Read
 value:c:VideoConfig.cpp@F@ScrollDialog#*$@S@HWND__#S0_#I#I#@pos/via:+=	value	value ScrollDialog::pos via +=	i32	10	1	src/Gruntz/VideoConfig.cpp	1		0	8727b44d8879	pending	
 value:c:VideoConfig.cpp@F@ScrollDialog#*$@S@HWND__#S0_#I#I#@pos/via:-=	value	value ScrollDialog::pos via -=	i32	10	1	src/Gruntz/VideoConfig.cpp	1		0	a68564c05b6e	pending	
 call:c:@S@CAniAdvanceCursor@F@RestartAnimation#I#:argument:1	call	call CAniAdvanceCursor::RestartAnimation(i32):argument:1	i32	1	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	a53f52010cc3	keep	from the first frame
-return:c:@F@GameIconFlashEffect#*$@S@CDynamic#	return	return GameIconFlashEffect(CDynamic *)	i32	1	3	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	076d29dba315	keep	a dispatcher returns 1
+return:c:@F@GameIconFlashEffect#*$@S@CDynamic#	return	return GameIconFlashEffect(CDynamic *)	i32	1	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	ae22ee7e8e90	keep	a dispatcher returns 1
 return:c:@S@CAniCycle@F@Wait#	return	return CAniCycle::Wait()	i32	0	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	b6db702e6982	keep	renamed from return CAniCycle::AdvanceAnim(). a state handler returns 0 and nothing reads it
 return:c:@S@CBehindCandyAni@F@Wait#	return	return CBehindCandyAni::Wait()	i32	0	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	821db9966711	keep	renamed from return CBehindCandyAni::AdvanceAnim(). a state handler returns 0 and nothing reads it
 return:c:@S@CEyeCandyAni@F@Wait#	return	return CEyeCandyAni::Wait()	i32	0	1	src/Gruntz/VisualAndMarkerLogic.cpp	1		0	13e3f5c7061a	keep	renamed from return CEyeCandyAni::AdvanceAnim(). a state handler returns 0 and nothing reads it
