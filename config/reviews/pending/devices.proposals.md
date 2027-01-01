@@ -128,10 +128,11 @@ which of them were left.
   `CreditsState.cpp` (6), `GruntzMgr.cpp` (1), `Play.h` (2).
 - **`CMidiMgr::Initialize` and `Shutdown` are `Init` and `Term`** (inferred).
   The debug `Init` begins with the three assertions of `CDibMgr::Init`:
-  `!IsValid()`, the instance, the window. One caller each, in
-  `GruntzMgr.cpp`. `IsValid` of both classes, and `Init`, `InitRes` and `Term`
+  `!IsValid()`, the instance, the window. `Init` has one caller in
+  `GruntzMgr.cpp`; `Term` has only the destructor in `MidiMgr.h` and was left
+  to go with it. `IsValid` of both classes, and `Init`, `InitRes` and `Term`
   of the sequence, are applied.
-- **`Init` of the sequence was two overloads**, and the vtable proves one name:
+- **`Init` of the sequence is two overloads**, which explains the vtable:
   the slot of the buffer version stands before the file version's, the bodies
   the other way round, and cl 5.0 reverses the slots of overloads declared
   together. Declared file first and both called `Init`, our vtable is retail's.
@@ -199,3 +200,17 @@ score falls anywhere, and `CGruntzMgr::Setup` rises from 99.17 to 99.41.
   `DSndMgr.cpp` they stand between the plain functions, where cl emits them.
   That is what a library built without `/Gy` leaves. `/O2` implies `/Gy` in our
   flags. A lead for the exact link, not tried.
+- **`config/lithtech_lineage.tsv`**: the rows `dsndmgr-sample-lock`, `-unlock`,
+  `-setcurrentposition` and `dsndmgr-sys-createbuffer` keep "the name and
+  argument order"; the parameter types and names are taken as well now. Of the
+  other libraries nothing survives as source: `runtime/kernel/net/src/netmgr`
+  is a later packet router of the same name (`do-not-take` in the ledger), and
+  no `DinMgr`, `MidiMgr` or `DSndMgr` file is in any tree of
+  `monolith-sources.tar.zst`.
+- **`docs/oracles/README.md`, "Surviving source"**: in the archive at hand the
+  folders under `github/` hold 121 compiled files (`.lib`, `.dll`, `.exe`) and
+  no source text. Every source tree, the game trees too, is in
+  `monolith-sources.tar.zst` beside the archive folder.
+- **`config/exact/link-marks.tsv`**: the four `bss` rows of `dinmgr2error` and
+  `dsnderr` can go. The flags are initialised now and lie in retail's order
+  under any name.

@@ -132,7 +132,7 @@ names	method:CMidiMgr::SetCurrentLooping	keep	read with every reader and writer 
 names	method:CMidiMgr::SetCurrentVolumePercent	keep	read with every reader and writer in the library; the name fits
 names	method:CMidiMgr::SetEnabled	keep	GruntzMgr.cpp turns music off with it; the member says whether MIDI can be used
 names	method:CMidiMgr::SetMasterVolume	keep	read with every reader and writer in the library; the name fits
-names	method:CMidiMgr::Shutdown	rename:Term	cross-file: GruntzMgr.cpp's copy of the destructor calls it; inferred, with IsValid
+names	method:CMidiMgr::Shutdown	rename:Term	not applied, to go with Init; only the destructor in MidiMgr.h calls it; inferred
 names	file:DPlaySessionFlags.h	todo	gone: the SDK's dplay.h defines all four flags
 names	file:NetGuids.h	keep	named for what it holds
 names	global:g_directPlayIpxProviderGuid	keep	the service provider it holds: same bytes as the SDK's DPSPGUID
@@ -843,3 +843,44 @@ names	enumerator:MIDI_VOLUME_MAX	keep	read with every reader and writer in the l
 names	enumerator:VOLUME_PCT_MAX	keep	read with every reader and writer in the library; the name fits
 names	function:MidiVolumeToPercent	keep	read with every reader and writer in the library; the name fits
 names	function:PercentToMidiVolume	keep	read with every reader and writer in the library; the name fits
+names	file:NetProviderNode.h	keep	read with every reader and writer in the library; the name fits
+names	field:CNetProviderNode::m_listPosition	keep	read with every reader and writer in the library; the name fits
+names	field:CNetProviderNode::m_providerGuid	keep	read with every reader and writer in the library; the name fits
+names	field:CNetProviderNode::m_providerName	keep	read with every reader and writer in the library; the name fits
+names	method:CNetProviderNode::IsIpxProvider	keep	read with every reader and writer in the library; the name fits
+names	method:CNetProviderNode::IsModemProvider	keep	read with every reader and writer in the library; the name fits
+names	method:CNetProviderNode::IsSerialProvider	keep	read with every reader and writer in the library; the name fits
+names	method:CNetProviderNode::IsTcpIpProvider	keep	read with every reader and writer in the library; the name fits
+names	method:CNetProviderNode::MatchesUnclassifiedProvider	rename:IsEngageProvider	done; Claw 1.3 names the provider: "Unable to access the Engage service provider" after FindProvider(5)
+names	method:CNetProviderNode::ProviderName	rename:GetName	not applied; the accessor of m_providerName, and CSession has GetName; inferred
+names	struct:CNetProviderNode	keep	read with every reader and writer in the library; the name fits
+globals	NetMgr.h:g_validateProviders	relink	a declaration whose variable is a file static of NetMgr.cpp now: take the line out of NetMgr.h
+names	enumerator:INPUT_GROUP_MAX_DEVICES	keep	the length of CInputDeviceGroup::m_items
+names	enumerator:NETPROVIDER_EXCLUDE_IPX	keep	PopulateProviderList leaves this kind out
+names	enumerator:NETPROVIDER_EXCLUDE_TCPIP	keep	PopulateProviderList leaves this kind out
+names	global:s_beepEnabled@DinMgr2ReportError.cpp	keep	one of the four modes of the reporter; same order in the four libraries
+names	global:s_logEnabled@DinMgr2ReportError.cpp	keep	one of the four modes of the reporter; same order in the four libraries
+names	global:s_msgBoxEnabled@DinMgr2ReportError.cpp	keep	one of the four modes of the reporter; same order in the four libraries
+names	global:s_traceEnabled@DinMgr2ReportError.cpp	keep	one of the four modes of the reporter; same order in the four libraries
+names	global:s_beepEnabled@DSndErr.cpp	keep	one of the four modes of the reporter; same order in the four libraries
+names	global:s_logEnabled@DSndErr.cpp	keep	one of the four modes of the reporter; same order in the four libraries
+names	global:s_msgBoxEnabled@DSndErr.cpp	keep	one of the four modes of the reporter; same order in the four libraries
+names	global:s_traceEnabled@DSndErr.cpp	keep	one of the four modes of the reporter; same order in the four libraries
+names	global:s_beepEnabled@NetMgrReportError.cpp	keep	one of the four modes of the reporter; same order in the four libraries
+names	global:s_logEnabled@NetMgrReportError.cpp	keep	one of the four modes of the reporter; same order in the four libraries
+names	global:s_msgBoxEnabled@NetMgrReportError.cpp	keep	one of the four modes of the reporter; same order in the four libraries
+names	global:s_traceEnabled@NetMgrReportError.cpp	keep	one of the four modes of the reporter; same order in the four libraries
+names	global:STREAM_TICK_INTERVAL_MS@DSMStrm.cpp	keep	Tick does nothing sooner after the last one
+names	global:SOUND_LOAD_8BIT@DSndMgr.cpp	keep	the option converts 16-bit samples
+names	global:MIDI_LOOP_FOREVER@Midi.cpp	keep	the loop count Miles takes for it
+names	global:MIDI_PLAY_ONCE@Midi.cpp	keep	the loop count Miles takes for it
+names	global:s_listAllProviders@NetMgr.cpp	keep	the callback adds every provider without trying it
+constants	unparsed:DSMStrm.cpp	keep	the bounds inside ASSERT, which the release build drops
+constants	unparsed:DSndMgr.cpp	keep	the bounds inside ASSERT, which the release build drops
+constants	extent:c:DSndMgr.cpp@s_volumeTable/via:+[1]	count/size	0 to 100 per cent
+constants	value:c:DSndMgr.cpp@F@ConvertVolumeToPercent#I#@decibels/via:/[1]	arithmetic	hundredths of a decibel
+constants	value:c:DSndMgr.cpp@F@ParseWaveChunks#*v#**$@S@tWAVEFORMATEX#**c#*i#@pdw/via:+[1]/&[0]/+[1]	arithmetic	RIFF chunks are padded to an even length
+constants	value:c:DSndMgr.cpp@F@ParseWaveChunks#*v#**$@S@tWAVEFORMATEX#**c#*i#@pdw/via:+[1]/&[1]/UNARY_OPERATOR	arithmetic	RIFF chunks are padded to an even length
+constants	value:c:Midi.cpp@s_sequenceCounter	count/size	a counter
+constants	call:c:@S@CNetMgr@F@GetCaps#*$@SA@DPCAPS#l#:argument:2	keep	SDK: no flags, the capabilities of the unguaranteed transport
+constants	extent:c:NetMgrReportError.cpp@s_szMsg	count/size	text buffer
