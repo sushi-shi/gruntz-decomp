@@ -6197,32 +6197,29 @@ i32 CPlay::SetDefeatCountdown(b32 active, i32 durationMs) {
 
 RVA(0x000d9290, 0x2a7)
 i32 CPlay::RandomizePlayerAssignments() {
-    CWap* world = m_world;
-
-    CObList* objects = world->ChildGroup()->GetList();
+    CObList* objects = m_world->ChildGroup()->GetList();
     if (objects == NULL) {
         return 0;
     }
     POSITION pos = objects->GetHeadPosition();
 
-    i32 playerPermutation[4];
+    i32 playerPermutation[PLAYER_SLOT_COUNT];
     CByteArray remainingPlayerSlots;
     remainingPlayerSlots.Add(0);
     remainingPlayerSlots.Add(1);
     remainingPlayerSlots.Add(2);
     remainingPlayerSlots.Add(3);
-    i32 randomIndex;
-    randomIndex = GetRandom(0, remainingPlayerSlots.GetUpperBound());
+    i32 randomIndex = GetRandom(0, remainingPlayerSlots.GetUpperBound());
     playerPermutation[0] = remainingPlayerSlots.GetAt(randomIndex);
-    remainingPlayerSlots.RemoveAt(randomIndex, 1);
+    remainingPlayerSlots.RemoveAt(randomIndex);
     randomIndex = GetRandom(0, remainingPlayerSlots.GetUpperBound());
     playerPermutation[1] = remainingPlayerSlots.GetAt(randomIndex);
-    remainingPlayerSlots.RemoveAt(randomIndex, 1);
+    remainingPlayerSlots.RemoveAt(randomIndex);
     randomIndex = GetRandom(0, remainingPlayerSlots.GetUpperBound());
     playerPermutation[2] = remainingPlayerSlots.GetAt(randomIndex);
-    remainingPlayerSlots.RemoveAt(randomIndex, 1);
+    remainingPlayerSlots.RemoveAt(randomIndex);
     playerPermutation[3] = remainingPlayerSlots.GetAt(0);
-    remainingPlayerSlots.RemoveAt(0, 1);
+    remainingPlayerSlots.RemoveAt(0);
 
     while (pos != NULL) {
         CDynamic* object = static_cast<CDynamic*>(objects->GetNext(pos));
@@ -6247,7 +6244,7 @@ i32 CPlay::RandomizePlayerAssignments() {
                 object->m_clip.left = 0;
             }
 
-            i32 permutedPlayerFlags[4];
+            i32 permutedPlayerFlags[PLAYER_SLOT_COUNT];
             permutedPlayerFlags[playerPermutation[0]] = object->m_extent.left;
             permutedPlayerFlags[playerPermutation[1]] = object->m_extent.top;
             permutedPlayerFlags[playerPermutation[2]] = object->m_extent.right;
@@ -6305,8 +6302,7 @@ i32 CPlay::DrawLevelInfoText() {
         if (g_gameReg->IsCustomLevel() != false) {
             levelLabel.LoadString(IDS_CUSTOM_QUEST_LEVEL);
         } else {
-            i32 levelIndex = m_levelIndex;
-            if (levelIndex > IDX(QUESTLEVEL_LAST)) {
+            if (m_levelIndex > IDX(QUESTLEVEL_LAST)) {
                 switch (CurrentQuestLevel()) {
                     case QUESTLEVEL_TRAINING_FIRST:
                         levelLabel.LoadString(IDS_TRAINING_STAGE1);
@@ -6324,7 +6320,7 @@ i32 CPlay::DrawLevelInfoText() {
                         levelLabel = "";
                 }
             } else {
-                levelLabel.Format("Stage %d", ((levelIndex - 1) % QUESTLEVEL_PER_AREA) + 1);
+                levelLabel.Format("Stage %d", (m_levelIndex - 1) % QUESTLEVEL_PER_AREA + 1);
             }
             switch (CurrentQuestLevel()) {
                 case QUESTLEVEL_AREA1_STAGE1:
@@ -6461,9 +6457,9 @@ i32 CPlay::DrawLevelInfoText() {
         levelLabel.Format("");
     }
 
-    if (!(g_gameReg)->GetWorldFileName().IsEmpty()) {
+    if (!g_gameReg->GetWorldFileName().IsEmpty()) {
         char worldFileName[128];
-        wsprintfA(worldFileName, (g_gameReg)->GetWorldFileName());
+        wsprintfA(worldFileName, g_gameReg->GetWorldFileName());
         if (strchr(worldFileName, '.')) {
             *strchr(worldFileName, '.') = 0;
         }
@@ -6480,49 +6476,47 @@ i32 CPlay::DrawLevelInfoText() {
     RECT levelLabelRect;
     RECT levelTitleRect;
     RECT loadingTextRect;
-    SetRect(&areaTitleRect, 0, 0, SCREEN_W_PX, 0x38);
-    SetRect(&levelLabelRect, 0, 0x2b, SCREEN_W_PX, 0x59);
-    SetRect(&levelTitleRect, 0, 0x176, SCREEN_W_PX, 0x1a2);
-    SetRect(&loadingTextRect, 0, 0x1b8, SCREEN_W_PX, SCREEN_H_PX);
-    DrawTextToFrontSurface(m_world, &areaTitle, &areaTitleRect, 0x78, 0, 0, 0, 0, 1);
-    DrawTextToFrontSurface(m_world, &levelLabel, &levelLabelRect, 0x6e, 0, 0, 0, 0, 1);
-    DrawTextToFrontSurface(m_world, &levelTitle, &levelTitleRect, 0x6e, 0, 0, 0, 0, 1);
-    DrawTextToFrontSurface(m_world, &loadingText, &loadingTextRect, 0x6e, 0, 0, 0, 0, 1);
+    SetRect(&areaTitleRect, 0, 0, SCREEN_W_PX, 56);
+    SetRect(&levelLabelRect, 0, 43, SCREEN_W_PX, 89);
+    SetRect(&levelTitleRect, 0, 374, SCREEN_W_PX, 418);
+    SetRect(&loadingTextRect, 0, 440, SCREEN_W_PX, SCREEN_H_PX);
+    DrawTextToFrontSurface(m_world, &areaTitle, &areaTitleRect, 120, false, 0, 0, 0, true);
+    DrawTextToFrontSurface(m_world, &levelLabel, &levelLabelRect, 110, false, 0, 0, 0, true);
+    DrawTextToFrontSurface(m_world, &levelTitle, &levelTitleRect, 110, false, 0, 0, 0, true);
+    DrawTextToFrontSurface(m_world, &loadingText, &loadingTextRect, 110, false, 0, 0, 0, true);
     return 1;
 }
 
 RVA(0x000da030, 0x169)
 i32 CPlay::ClearPlacedObjects() {
-    for (i32 blockIdx = 0; blockIdx < 4; ++blockIdx) {
+    for (i32 group = 0; group < PLAYER_SLOT_COUNT; group++) {
         i32 i = 0;
         b32 done = false;
         while (!done) {
-            if (i < PlacedObjectCellCount(blockIdx)) {
-                Coord* obj = PlacedObjectCellAt(blockIdx, i);
-                i32 occupantId = g_gameReg->GetMapMgr()->ObjectIdAt(obj->m_x, obj->m_y);
+            if (i < PlacedObjectCellCount(group)) {
+                Coord* cell = PlacedObjectCellAt(group, i);
+                i32 occupantId = g_gameReg->GetMapMgr()->ObjectIdAt(cell->m_x, cell->m_y);
                 if (occupantId != 0) {
-                    CDynamic* result = LookupObjectById(
+                    CDynamic* occupant = LookupObjectById(
                         g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
                         occupantId
                     );
-                    if (result == NULL) {
-
-                        g_gameReg->GetMapMgr()->SetObjectIdAt(obj->m_x, obj->m_y, 0);
-                        m_placedObjectCells[blockIdx].RemoveAt(i, 1);
-
-                        g_coordPool.Push(obj);
+                    if (occupant == NULL) {
+                        g_gameReg->GetMapMgr()->SetObjectIdAt(cell->m_x, cell->m_y, 0);
+                        m_placedObjectCells[group].RemoveAt(i);
+                        g_coordPool.Push(cell);
                         return -1;
                     }
-                    if (result->GetSmarts() != IDX(PICKUP_WARPSTONE)) {
+                    if (occupant->GetSmarts() != IDX(PICKUP_WARPSTONE)) {
                         done = true;
                     }
                 } else {
                     done = true;
                 }
-                ++i;
+                i++;
             } else {
                 if (i > 0) {
-                    return blockIdx;
+                    return group;
                 }
                 done = true;
             }
@@ -6533,8 +6527,7 @@ i32 CPlay::ClearPlacedObjects() {
 
 RVA(0x000da200, 0x9b)
 i32 CPlay::GetMidi() {
-    CGruntzMgr* gr = g_gameReg;
-    if (gr->GetGameMode() == GAMEMODE_QUESTZ && gr->IsCustomLevel() == false) {
+    if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ && g_gameReg->IsCustomLevel() == false) {
         return (m_levelIndex + 1) % 2;
     }
     DATA(0x0024c26c)
@@ -6549,25 +6542,21 @@ i32 CPlay::ResetCursor() {
     }
     b32 changed = false;
     if (m_gruntPlacementActive != false) {
-        CGruntzStatusBar* statusBar = m_statusBar;
         m_gruntPlacementActive = false;
-        statusBar->FinishGruntPlacement(false);
+        m_statusBar->FinishGruntPlacement(false);
         SelectCursor(0);
         changed = true;
     }
     if (m_pickupPlacementActive != false) {
-        i32 cursorId = m_selectedCursorId;
-        CGruntzStatusBar* statusBar = m_statusBar;
         m_pickupPlacementActive = false;
-        statusBar->FinishResourcePlacement(0, cursorId);
+        m_statusBar->FinishResourcePlacement(0, m_selectedCursorId);
         SelectCursor(0);
         changed = true;
     }
-    CGruntMgr* triggerManager = g_gameReg->GetTriggerMgr();
-    if (triggerManager->IsTargeting() != false) {
+    if (g_gameReg->GetTriggerMgr()->IsTargeting() != false) {
         changed = true;
     }
-    triggerManager->m_targetingCursorId = 0;
+    g_gameReg->GetTriggerMgr()->m_targetingCursorId = 0;
     SetCursor(0, false);
     return changed;
 }
