@@ -2,6 +2,8 @@
 
 #include <rva.h>
 
+#include <Gruntz/GruntzMgr.h>
+
 #include <Gruntz/CompConAI.h>
 
 #include <ButeMgr/ButeMgr.h>
@@ -32,7 +34,6 @@
 #include <Gruntz/GruntPickupInline.h>
 #include <Gruntz/GruntSpriteMacros.h>
 #include <Gruntz/GruntToolInline.h>
-#include <Gruntz/GruntzMgr.h>
 #include <Gruntz/InGameIcon.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellFlags.h>
