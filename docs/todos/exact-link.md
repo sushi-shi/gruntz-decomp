@@ -10,7 +10,9 @@ What only a name or chance decides is told to a second link,
 `gruntz link --exact`, by a generated table
 ([the exact link](../tooling/exact-link.md)). This page is about the source:
 every item here that is recovered takes rows out of that table.
-`gruntz exact marks --source` lists, per object, what no row can say.
+`gruntz exact marks --source` lists, per object, what no row can say, and
+`gruntz link --matched` shows what would still differ if every function
+matched.
 
 ## Link line
 
@@ -21,12 +23,15 @@ every item here that is recovered takes rows out of that table.
   place. The `Rich` block has retail's counts with `StdAfx.cpp` on the line,
   which is inferred: the count says that one more unsigned object was linked,
   and that it left no byte.
-- The line has three unsigned objects fewer than retail's count (1,054 of
-  1,057). Objects that leave nothing in the image are the only candidates.
+- The line has ten unsigned objects fewer than retail's count (1,047 of
+  1,057), which is one byte of the header. Objects that leave nothing in the
+  image are the only candidates.
   `OLDNAMES.LIB` gives one for each old CRT name an object uses: `getcwd`
   (`battlezdlgcustom`, `customworlddialog`, `fecmgr`), `filelength`
   (`dsndmgr`) and `stat` (`rezmgr`) are spelled with the underscore in ours,
-  and the arrival order allows either spelling.
+  and the arrival order allows either spelling. Ours uses no other name with an
+  alias, so at least seven are something else: source files whose every
+  function is inline or unused, or a library's precompiled header.
 
 ## Names: the jump table
 
@@ -72,12 +77,16 @@ surplus is data, or functions of the archived objects.
 The order in which the linker loads library members follows the objects'
 undefined symbols. `python3 -m gruntz.graph.archives` names the archived
 units that leave retail's arrival order, and `--rename UNIT:OLD:NEW` replays
-a change before it is made. 446 of the 456 IAT slots hold retail's import.
+a change before it is made. 446 of the 456 IAT slots hold retail's import. The
+exact link's `mention` rows hold what is left, all 456 with them:
 
 - `battlezdlg` references `EnableWindow` (through `CWnd::BeginModalState`) ten
   slots later than retail: the two inline virtuals stand two functions later
   in the object since the game is compiled from its precompiled header (see
-  below).
+  below). The same object asks for MFC's `CObject` behind `CBrush`, by the order of
+  their type records, so `objcore` arrives behind `wingdi`.
+- `worldmgr` asks for the three tile image sets in the order of their class
+  records.
 - Spellings the arrival order does not decide, because either gives retail's
   order: `_getcwd` in `customworlddialog`, `_chdir` and `_getcwd` in
   `fecmgr`, and each `stricmp` call.
@@ -164,21 +173,23 @@ an MFC application with `/Yu"stdafx.h"`, both with
     `0x0d53a0`). In each a function of the first unit calls the inline member in
     retail and holds it expanded in ours.
 - `.bss`: storage retail keeps that no retail instruction reads or writes, so
-  no global can be given to it. `gruntz exact marks --source` lists it with
-  the number of bytes, which the free fifth of each object gives to within
-  six: 4 KB behind `g_netChatPacket` (the size of four more wire buffers) and
-  1,276 bytes behind the byte `NetDlgSessionStop` clears (`multi`), 1,024
-  before `g_netGruntRecMsg` and about 1,160 behind `s_freeList` of
-  `CPtrListPool<GruntRec>` (`netsessionmgr`), 1,088 behind
-  `g_sequenceListBuffer` (`multiplayer`), about 128 at the end of
-  `gruntbehavior`, `multiplayer`, `multi` and `playerslot`, and about 104 at
-  the end of `winapicdrom`, `attract`, `checkpointdlg`, `battlezswitchstep`,
-  `gruntcombat`, `gruntzmapmgr`, `multihelpdlg`, `hazardlogic` and `play`.
+  no global can be given to it. `gruntz exact marks --source` lists it. Two
+  kinds:
+  - Inside an object, where a name would stand: 4 KB behind `g_chatMessage`
+    (the size of four more wire packets) and 1,276 bytes behind the byte
+    `NetDlgSessionStop` clears (`multi`), some 1,028 and 1,161 in `multimgr`,
+    1,088 behind `g_advanceListBuffer` (`multiplayer`). cl 5.0 keeps the storage of a
+    `static` that nothing uses and drops only its symbol, so unused statics of
+    the original leave exactly this.
+  - Behind the whole section of 25 objects and its free fifth, 8-aligned: 128
+    bytes in fifteen of them (`attract`, `checkpointdlg`, `gruntcombat` and others),
+    24 to 32 in fifteen, both in five. No longer last variable gives these
+    distances, for the free fifth would grow with it: it is another
+    uninitialised section. Ten of the fourteen units that include `Multi.h` have
+    the smaller one.
 
-  cl 5.0 keeps the storage of a `static` that nothing uses and drops only its
-  symbol, so unused statics of the original leave exactly this. The other
-  builds of the game can say what they were. Until then the lengths are told
-  as `room` rows; no row may become a fake global in the source.
+  The other builds of the game can say what they were. Until then the lengths are
+  told as `room` rows; no row may become a fake global in the source.
 - Order inside an object: `gruntz verify bss-order`. The nine
   `CDirection` header statics are out of retail's order in every unit,
   so their names are not the original ones.
