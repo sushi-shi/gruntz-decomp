@@ -585,7 +585,8 @@ b32 CGrunt::MoveToTile(
 
 // @early-stop
 // With its count one address takes its row as the index where retail takes it as the
-// base: the number of a temporary is 64 too low.
+// base: the numbers of its two temporaries have to be 47 to 78 higher, so some forty
+// locals or parameters of inline calls are missing in front of it.
 RVA(0x0004b370, 0xb30)
 b32 CGrunt::MoveTo(
     Coord targetPx,
@@ -1058,7 +1059,7 @@ b32 CGrunt::StepGruntMovement() {
                     }
                 }
                 Coord from = ScreenTile(TilePx());
-                Coord to = ScreenTile(target);
+                Coord to(target.m_x >> TILE_SHIFT_PX, target.m_y >> TILE_SHIFT_PX);
                 if (g_gameReg->GetMapMgr()->CanStepBetween(
                         from.m_x,
                         from.m_y,
