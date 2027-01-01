@@ -256,7 +256,8 @@ def searched(asked: list[str], rows: list[table.Row], before: list[table.Row], w
 
 
 def discard(told: dict[str, table.Counts]) -> None:
-    """Delete the told copies of the compiler that no row asks for."""
+    """Delete the told copies of the compiler that no row asks for and no other
+    run uses."""
     import shutil
 
     from gruntz.core.paths import BUILD
@@ -266,7 +267,8 @@ def discard(told: dict[str, table.Counts]) -> None:
     wanted = {compiler.told(era_tool(compiler.BACK_END), era_tool(compiler.LIBRARY),
                             BUILD / compiler.TOLD, counts).parent for counts in told.values()}
     for folder in (BUILD / compiler.TOLD).iterdir() if (BUILD / compiler.TOLD).is_dir() else ():
-        if folder.is_dir() and folder != FOLDER and folder not in wanted:
+        if folder.is_dir() and folder != FOLDER and folder not in wanted \
+                and compiler.abandoned(folder):
             shutil.rmtree(folder, ignore_errors=True)
 
 

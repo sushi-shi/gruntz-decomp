@@ -166,7 +166,8 @@ def front(unit: str, source: Path | None = None):
     from gruntz.compare.normalize import target_object
     from gruntz.tool.wine import boot
     for left in FOLDER.glob("*.*/"):           # by a run that was killed
-        if left.is_dir() and not Path("/proc", left.suffix[1:]).exists():
+        if left.is_dir() and not Path("/proc", left.suffix[1:]).exists() \
+                and compiler.abandoned(left):
             shutil.rmtree(left, ignore_errors=True)
     folder = FOLDER / f"{unit}.{os.getpid()}"
     shutil.rmtree(folder, ignore_errors=True)

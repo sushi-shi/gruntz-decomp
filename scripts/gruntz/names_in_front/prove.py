@@ -144,7 +144,8 @@ def main(units: list[str], jobs: int) -> int:
                 functions, compared, moved = (a + b for a, b in zip(
                     (functions, compared, moved), numbers))
     finally:
-        shutil.rmtree(WORK, ignore_errors=True)
+        for name in units:
+            shutil.rmtree(WORK / name, ignore_errors=True)
     for text in wrong:
         print(f"[names-in-front] {text}")
     print(f"[names-in-front] {len(units)} unit(s): {functions} function(s) told one at a time, "

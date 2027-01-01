@@ -325,6 +325,23 @@ class Groups(unittest.TestCase):
         self.assertEqual(table.counts(self.grouped(rows, functions)[1:]), {"u": {"g": Count()}})
 
 
+class Copies(unittest.TestCase):
+    def test_a_copy_that_another_run_uses_is_not_deleted(self):
+        with tempfile.TemporaryDirectory() as directory:
+            build = Path(directory)
+            ours, others, old = (build / compiler.TOLD / name for name in ("ours", "others", "old"))
+            for folder in (ours, others, old):
+                folder.mkdir(parents=True)
+            os.utime(old, (0, 0))
+            os.utime(ours, (0, 0))
+            with mock.patch("gruntz.core.paths.BUILD", build), \
+                    mock.patch("gruntz.tool.wine.era_tool"), \
+                    mock.patch.object(compiler, "told", return_value=ours / compiler.BACK_END):
+                verb.discard({"u": {"f": Count(1)}})
+            self.assertEqual([folder.is_dir() for folder in (ours, others, old)],
+                             [True, True, False])
+
+
 class Refresh(unittest.TestCase):
     def refreshed(self, rows, found, scores=(), bank=(), where=()):
         """What a refresh asks for and keeps."""

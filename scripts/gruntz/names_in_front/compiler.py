@@ -40,6 +40,7 @@ from __future__ import annotations
 import hashlib
 import os
 import struct
+import time
 from pathlib import Path
 from typing import NamedTuple
 
@@ -401,6 +402,19 @@ def _patched(stock: bytes, counts: dict[str, list[Count]], search: bool,
     return bytes(data + raw)
 
 
+#: Seconds after which a folder that nobody touched is no other process's.
+ABANDONED = 3600
+
+
+def abandoned(folder: Path) -> bool:
+    """Whether a folder of copies or trials can be deleted. Another run in this
+    worktree may be using one that this run does not know."""
+    try:
+        return time.time() - folder.stat().st_mtime > ABANDONED
+    except OSError:
+        return False
+
+
 def place(path: Path, wanted: bytes) -> None:
     """Write `wanted` unless it is there. Safe against two compiles at once:
     the file appears by one atomic rename."""
@@ -426,6 +440,7 @@ def told(stock: Path, library: Path, folder: Path, counts: dict[str, Count]) -> 
     copy = Path(folder) / hashlib.sha256(wanted).hexdigest()[:16] / BACK_END
     place(copy.with_name(LIBRARY), Path(library).read_bytes())
     place(copy, wanted)
+    os.utime(copy.parent)               # in use (`abandoned`)
     return copy
 
 
