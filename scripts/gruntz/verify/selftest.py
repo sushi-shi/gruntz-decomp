@@ -3879,12 +3879,14 @@ class GateConsumerControls(unittest.TestCase):
                 with mock.patch.object(io, "repo_files", return_value=[p]), \
                      mock.patch.object(io, "REPO", root):
                     return tiers._include_order()
-        dirty = with_file("#include <rva.h>\n#include <Zed.h>\n"
-                          "#include <Abc.h>\n#include <Zed.h>\n\nint x;\n")
-        self.assertTrue(any("duplicate include" in f for f in dirty))
-        clean = with_file("#include <rva.h>\n\n#include <Abc.h>\n"
+        dirty = with_file("#include <StdAfx.h>\n\n#include <rva.h>\n"
+                          "#include <Zed.h>\n#include <Abc.h>\n"
                           "#include <Zed.h>\n\nint x;\n")
-        self.assertEqual(clean, [])
+        self.assertTrue(any("duplicate include" in f for f in dirty))
+        body = "#include <rva.h>\n\n#include <Abc.h>\n#include <Zed.h>\n\nint x;\n"
+        self.assertEqual(len(with_file(body)), 1)
+        self.assertIn("missing prelude", with_file(body)[0])
+        self.assertEqual(with_file("#include <StdAfx.h>\n\n" + body), [])
 
     def test_caller_callee_fires_above_the_floor_and_is_silent_at_it(self):
         from gruntz.verify import caller_callee as cc
