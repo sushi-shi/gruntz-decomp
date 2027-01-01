@@ -276,6 +276,12 @@ public:
         }
     }
 
+    void PlayVoiceAt(CGrunt* grunt, i32 cue, i32 x, i32 y) {
+        if (::PtInRect(World()->GetLevel()->GetMainPlane()->GetPlaneViewRect(), x, y)) {
+            GetVoiceMgr()->PlayVoice(grunt, cue, -1, 0, -1, -1);
+        }
+    }
+
     void StopAudio();
     void ResetPlayers();
     RVA(0x000928c0, 0x23)
@@ -547,6 +553,40 @@ public:
     RECT m_viewBounds;
     CPlayerSlot m_players[4];
 };
+
+inline void CGrunt::PlayVoiceInView(i32 tag) {
+    CGruntzMgr* reg = g_gameReg;
+    if (::PtInRect(
+            reg->World()->GetLevel()->m_mainPlane->GetPlaneViewRect(),
+            m_object->m_screenX,
+            m_object->m_screenY
+        )) {
+        reg->GetVoiceMgr()->PlayVoice(this, tag, -1, 0, -1, -1);
+    }
+}
+
+inline void CGrunt::PlayGruntVoiceInView(i32 cue) {
+    CGruntzMgr* reg = g_gameReg;
+    if (::PtInRect(
+            reg->World()->GetLevel()->m_mainPlane->GetPlaneViewRect(),
+            m_object->m_screenX,
+            m_object->m_screenY
+        )) {
+        reg->GetVoiceMgr()->PlayGruntVoice(this, cue, -1, -1, -1);
+    }
+}
+
+inline void BlockQuestzExitArea(CGrunt* grunt) {
+    if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+        grunt->m_blockedMask |= IDX(CELL_FLAG_EXIT_AREA);
+    }
+}
+
+inline void CGrunt::ResetToyMovement() {
+    ResetBlockedMask();
+    BlockQuestzExitArea(this);
+    m_passableMask = 0;
+}
 
 extern i32 g_roundStartTimeMs;
 

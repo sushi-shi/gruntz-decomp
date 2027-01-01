@@ -2173,13 +2173,6 @@ i32 CGrunt::MovingStruck() {
     return 0;
 }
 
-static inline void PlayVoiceAt(CGrunt* grunt, i32 tag, i32 x, i32 y) {
-    CGruntzMgr* reg = g_gameReg;
-    if (::PtInRect(reg->World()->GetLevel()->m_mainPlane->GetPlaneViewRect(), x, y)) {
-        reg->GetVoiceMgr()->PlayVoice(grunt, tag, -1, 0, -1, -1);
-    }
-}
-
 // @early-stop
 // The arm of the second wand voice stands at the end of the function in retail.
 RVA(0x00065630, 0x34b)
@@ -2226,7 +2219,7 @@ i32 CGrunt::SetUsingItem(i32 tileX, i32 tileY) {
             m_activeSpell = GetRandom(IDX(SPELL_FREEZE), spellCount);
         }
 
-        PlayVoiceAt(
+        g_gameReg->PlayVoiceAt(
             this,
             firstVoice + m_activeSpell - IDX(SPELL_FREEZE),
             m_object->m_screenX,

@@ -11,18 +11,6 @@
 #include <Gruntz/MapCellFlags.h>
 #include <RectMacros.h>
 
-inline void BlockQuestzExitArea(CGrunt* grunt) {
-    if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
-        grunt->m_blockedMask |= IDX(CELL_FLAG_EXIT_AREA);
-    }
-}
-
-inline void CGrunt::ResetToyMovement() {
-    ResetBlockedMask();
-    BlockQuestzExitArea(this);
-    m_passableMask = 0;
-}
-
 #define BEGIN_GUARD(grunt)                                                                         \
     {                                                                                              \
         (grunt)->m_arrivalRerollTiming.Clear();                                                    \
