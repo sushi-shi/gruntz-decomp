@@ -299,7 +299,7 @@ public:
     i32 ClearPlacedObjects();
     b32 ResetCursor();
 
-    b32 StartWarning(b32 active, i32 durationMs);
+    b32 SetDefeatCountdown(b32 active, i32 durationMs);
     inline void CancelDefeatCountdown();
     b32 CanQuickSave();
     b32 FinishSelectionDrag();

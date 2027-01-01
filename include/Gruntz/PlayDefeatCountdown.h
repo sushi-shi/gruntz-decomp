@@ -5,7 +5,7 @@
 #include <Gruntz/Play.h>
 
 inline void CPlay::CancelDefeatCountdown() {
-    StartWarning(false, 0xbb7);
+    SetDefeatCountdown(false, 0xbb7);
     m_statusBar->LockDestructButton(true);
 }
 

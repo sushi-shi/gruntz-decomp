@@ -463,14 +463,14 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                             m_destructWarningClock.Start(
                                 g_ButeMgr.GetDword("StatusBar", "DestructButtonWarningDelay", 50)
                             );
-                            playState->StartWarning(true, 2999);
+                            playState->SetDefeatCountdown(true, 2999);
                         } else {
                             m_destructWarningState = DESTRUCT_WARNING_INACTIVE;
                             m_destructButtonFrame = DESTRUCT_FRAME_IDLE;
                             if (m_destructButtonImage) {
                                 m_destructButtonImage->SetFrameIndex(IDX(DESTRUCT_FRAME_IDLE));
                             }
-                            playState->StartWarning(false, 2999);
+                            playState->SetDefeatCountdown(false, 2999);
                         }
                     }
                     return true;
@@ -4281,6 +4281,6 @@ void CGruntzStatusBar::StartDestructWarning(i32 countdownMs) {
     m_destructWarningState = DESTRUCT_WARNING_FORWARD;
     m_destructButtonFrame = DESTRUCT_FRAME_WARNING_FIRST;
     m_destructWarningClock.Start(g_ButeMgr.GetDword("StatusBar", "DestructButtonWarningDelay", 50));
-    play->StartWarning(true, countdownMs);
+    play->SetDefeatCountdown(true, countdownMs);
     LockDestructButton(false);
 }

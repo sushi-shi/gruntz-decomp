@@ -6069,7 +6069,7 @@ b32 CPlay::RemoveInputMessages() {
 }
 
 RVA(0x000d9240, 0x3c)
-b32 CPlay::StartWarning(b32 active, i32 durationMs) {
+b32 CPlay::SetDefeatCountdown(b32 active, i32 durationMs) {
     if (active != false) {
         m_defeatCountdownTimer.Start(durationMs);
     }

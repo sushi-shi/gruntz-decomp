@@ -70,7 +70,7 @@ void CUser::Reset() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001181d0, 0x70)
-i32 CUser::AddScore(i32 score, i32 timeMs, i32 gameType) {
+i32 CUser::UpdateBestScore(i32 score, i32 timeMs, i32 gameType) {
     if (score == 0) {
         return 0;
     }

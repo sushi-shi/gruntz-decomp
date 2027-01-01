@@ -354,7 +354,7 @@ b32 IsPlayerColorAvailable(ColorTint color) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000db2f0, 0x2b)
-b32 CPlayerSlot::DeactivateCompCon() {
+b32 CPlayerSlot::Deactivate() {
     if (!m_active) {
         return false;
     }

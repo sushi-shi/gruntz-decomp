@@ -36,7 +36,7 @@ public:
     i32 Init(const char* name, const char* location, unsigned long unused);
     i32 CopyBody(char* body);
     void Reset();
-    i32 AddScore(i32 score, i32 timeMs, i32 gameType);
+    i32 UpdateBestScore(i32 score, i32 timeMs, i32 gameType);
     i32 CopyIfLarger(CUserScore* src, i32 type);
     i32 Validate();
     i32 FormatGameInfoString();
