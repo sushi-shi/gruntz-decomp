@@ -5956,9 +5956,8 @@ i32 CPlay::Load(CArchiver* ar) {
 RVA(0x000d88f0, 0x44)
 void CPlay::StartCurseMidi() {
     if (m_savedMusicSequence == NULL) {
-        CGruntzMgr* gameManager = m_mgr;
-        m_savedMusicSequence = gameManager->GetMidiManager()->m_currentSequence;
-        gameManager->GetMidiManager()->PauseCurrent();
+        m_savedMusicSequence = m_mgr->GetMidiManager()->m_currentSequence;
+        m_mgr->GetMidiManager()->PauseCurrent();
     }
     if (g_gameReg->IsMusicEnabled() != false) {
         m_mgr->GetMidiManager()->PlaySequence("CURSE", false);
@@ -6012,7 +6011,7 @@ i32 CPlay::DoScreenShake(b32 active) {
     if (active != false) {
         m_monitorCurseActive = true;
         StartCurseMidi();
-        StartScreenShake(CURSE_DURATION_MS, 6, 6, 0, 0x2d);
+        StartScreenShake(CURSE_DURATION_MS, 6, 6, 0, 45);
     } else {
         m_monitorCurseActive = false;
         StopCurseMidi();
@@ -6037,43 +6036,39 @@ i32 CPlay::DoRandomColors(b32 active) {
 
 RVA(0x000d8c60, 0xea)
 i32 CPlay::ResetViewport() {
-    CGruntzMgr* w = m_mgr;
-    tagSIZE mode = w->GetModeSize();
-    i32 right = mode.cx;
-    StatusBarDock state = m_statusBar->GetDockState();
-    i32 bottom = mode.cy;
-    RECT r;
-    if (state == STATUSBAR_DOCK_LEFT) {
-        SetRect(&r, STATUSBAR_WIDTH_PX, 0, right - 1, bottom - 1);
-    } else if (state == STATUSBAR_DOCK_RIGHT) {
-        SetRect(&r, 0, 0, right - (STATUSBAR_WIDTH_PX + 1), bottom - 1);
+    SIZE
+    modeSize = m_mgr->GetModeSize();
+    RECT viewport;
+    if (m_statusBar->GetDockState() == STATUSBAR_DOCK_LEFT) {
+        SetRect(&viewport, STATUSBAR_WIDTH_PX, 0, modeSize.cx - 1, modeSize.cy - 1);
+    } else if (m_statusBar->GetDockState() == STATUSBAR_DOCK_RIGHT) {
+        SetRect(&viewport, 0, 0, modeSize.cx - STATUSBAR_WIDTH_PX - 1, modeSize.cy - 1);
     } else {
-        SetRect(&r, 0, 0, right - 1, bottom - 1);
+        SetRect(&viewport, 0, 0, modeSize.cx - 1, modeSize.cy - 1);
     }
     if (m_tinyViewportCurseActive) {
-        i32 halfW = (r.right - r.left) / 2;
-        i32 halfH = (r.bottom - r.top) / 2;
+        i32 halfWidth = (viewport.right - viewport.left) / 2;
+        i32 halfHeight = (viewport.bottom - viewport.top) / 2;
         SET_RECT_COMPONENTS(
-            r,
-            r.left + halfW - 0x60,
-            r.top + halfH - 0x60,
-            r.right + (0x60 - halfW),
-            r.bottom + (0x60 - halfH)
+            viewport,
+            viewport.left + halfWidth - TINY_VIEWPORT_SIZE_PX / 2,
+            viewport.top + halfHeight - TINY_VIEWPORT_SIZE_PX / 2,
+            viewport.right + (TINY_VIEWPORT_SIZE_PX / 2 - halfWidth),
+            viewport.bottom + (TINY_VIEWPORT_SIZE_PX / 2 - halfHeight)
         );
     }
     m_viewportResizeMode = VIEW_RESIZE_IDLE;
-    m_world->GetLevel()->UpdatePlaneViewports((&r));
+    m_world->GetLevel()->UpdatePlaneViewports(&viewport);
     m_mgr->RecomputeViewScale();
     return 1;
 }
 
 RVA(0x000d8d90, 0x1e)
 i32 CPlay::StepViewportResize() {
-    ViewportResizeMode mode = m_viewportResizeMode;
-    if (mode == VIEW_RESIZE_IDLE) {
+    if (m_viewportResizeMode == VIEW_RESIZE_IDLE) {
         return 0;
     }
-    if (mode == VIEW_RESIZE_SHRINK) {
+    if (m_viewportResizeMode == VIEW_RESIZE_SHRINK) {
         return ShrinkView(4);
     }
     return EnlargeView(4);
@@ -6081,18 +6076,16 @@ i32 CPlay::StepViewportResize() {
 
 RVA(0x000d8dc0, 0xce)
 i32 CPlay::ShrinkView(i32 step) {
-    CWap* world = m_world;
     b32 changed = false;
-    RECT resized = world->GetLevel()->GetViewportRect();
-
-    if (resized.right - resized.left > 0xc0) {
-        resized.left += step;
-        resized.right -= step;
+    RECT viewport = m_world->GetLevel()->GetViewportRect();
+    if (viewport.right - viewport.left > TINY_VIEWPORT_SIZE_PX) {
+        viewport.left += step;
+        viewport.right -= step;
         changed = true;
     }
-    if (resized.bottom - resized.top > 0xc0) {
-        resized.top += step;
-        resized.bottom -= step;
+    if (viewport.bottom - viewport.top > TINY_VIEWPORT_SIZE_PX) {
+        viewport.top += step;
+        viewport.bottom -= step;
         changed = true;
     }
     if (changed == false) {
@@ -6100,7 +6093,7 @@ i32 CPlay::ShrinkView(i32 step) {
         return 0;
     }
 
-    m_world->GetLevel()->UpdatePlaneViewports((&resized));
+    m_world->GetLevel()->UpdatePlaneViewports(&viewport);
     m_world->GetDisplayBuffers()->GetBackBuffer()->GetSurface()->Fill(0);
     m_statusBar->Redraw();
     m_mgr->RecomputeViewScale();
@@ -6111,47 +6104,41 @@ i32 CPlay::ShrinkView(i32 step) {
 RVA(0x000d8ed0, 0x128)
 i32 CPlay::EnlargeView(i32 step) {
     b32 changed = false;
-    CWap* world = m_world;
-    CGruntzMgr* manager = m_mgr;
-    CGruntzStatusBar* statusBar = m_statusBar;
-
-    RECT resized = world->GetLevel()->GetViewportRect();
-
+    RECT viewport = m_world->GetLevel()->GetViewportRect();
     SIZE
-    modeSize;
-    SET_SIZE_COMPONENTS(modeSize, manager->m_modeSize.cx, manager->m_modeSize.cy);
-
-    if (resized.right - resized.left
-        < (statusBar->GetDockState() == STATUSBAR_HIDDEN ? modeSize.cx
-                                                         : modeSize.cx - STATUSBAR_WIDTH_PX)) {
-        resized.left -= step;
-        resized.right += step;
-        if (resized.left < 0) {
-            resized.left = 0;
+    modeSize = m_mgr->GetModeSize();
+    i32 maxWidth = modeSize.cx;
+    if (m_statusBar->GetDockState() != STATUSBAR_HIDDEN) {
+        maxWidth -= STATUSBAR_WIDTH_PX;
+    }
+    if (viewport.right - viewport.left < maxWidth) {
+        viewport.left -= step;
+        viewport.right += step;
+        if (viewport.left < 0) {
+            viewport.left = 0;
         }
-        if (resized.right >= modeSize.cx) {
-            resized.right = modeSize.cx - 1;
+        if (viewport.right >= modeSize.cx) {
+            viewport.right = modeSize.cx - 1;
         }
         changed = true;
     }
-    if (resized.bottom - resized.top < modeSize.cy) {
-        resized.top -= step;
-        resized.bottom += step;
-        if (resized.top < 0) {
-            resized.top = 0;
+    if (viewport.bottom - viewport.top < modeSize.cy) {
+        viewport.top -= step;
+        viewport.bottom += step;
+        if (viewport.top < 0) {
+            viewport.top = 0;
         }
-        if (resized.bottom >= modeSize.cy) {
-            resized.bottom = modeSize.cy - 1;
+        if (viewport.bottom >= modeSize.cy) {
+            viewport.bottom = modeSize.cy - 1;
         }
         changed = true;
     }
-
     if (changed == false) {
         ResetViewport();
         return 0;
     }
 
-    m_world->GetLevel()->UpdatePlaneViewports((&resized));
+    m_world->GetLevel()->UpdatePlaneViewports(&viewport);
     m_world->GetDisplayBuffers()->GetBackBuffer()->GetSurface()->Fill(0);
     m_statusBar->Redraw();
     m_mgr->RecomputeViewScale();
@@ -6161,16 +6148,15 @@ i32 CPlay::EnlargeView(i32 step) {
 RVA(0x000d9050, 0xc7)
 i32 CPlay::DrawDarknessView() {
     CWap* world = m_world;
-    CVirtPage* backSurface = world->GetDisplayBuffers()->GetBackBuffer();
-    CObList& objects = *world->ChildGroup()->GetList();
+    CVirtPage* backBuffer = world->GetDisplayBuffers()->GetBackBuffer();
+    CObList* objects = world->ChildGroup()->GetList();
 
     RECT viewport = world->GetLevel()->GetViewportRect();
-    viewport.right = viewport.right + 1;
-    viewport.bottom = viewport.bottom + 1;
-    backSurface->GetSurface()->Restore(&viewport, 0);
+    viewport.right++;
+    viewport.bottom++;
+    backBuffer->GetSurface()->Restore(&viewport, 0);
 
-    POSITION pos = objects.GetHeadPosition();
-
+    POSITION pos = objects->GetHeadPosition();
     while (pos != NULL) {
         CDynamic* object = world->ChildGroup()->NextChild(pos);
         LogicRecordDispatchFn dispatch = object->GetLogicRecord()->GetDispatch();
@@ -6180,7 +6166,7 @@ i32 CPlay::DrawDarknessView() {
             || dispatch == GruntHealthSprite || dispatch == GruntSelectedSprite
             || dispatch == GruntPowerupSprite || dispatch == StatusBarSprite
             || dispatch == LightFx) {
-            object->Render(backSurface);
+            object->Render(backBuffer);
         }
     }
     return 1;
@@ -6188,22 +6174,21 @@ i32 CPlay::DrawDarknessView() {
 
 RVA(0x000d9160, 0xac)
 i32 CPlay::DiscardQueuedInput() {
-    m_mgr->GetGameWindow()->DiscardMessages(WM_CHAR, 0x40);
-    m_mgr->GetGameWindow()->DiscardMessages(WM_KEYDOWN, 0x40);
-    m_mgr->GetGameWindow()->DiscardMessages(WM_MOUSEMOVE, 0x40);
-    m_mgr->GetGameWindow()->DiscardMessages(WM_LBUTTONDOWN, 0x40);
-    m_mgr->GetGameWindow()->DiscardMessages(WM_LBUTTONUP, 0x40);
-    m_mgr->GetGameWindow()->DiscardMessages(WM_LBUTTONDBLCLK, 0x40);
-    m_mgr->GetGameWindow()->DiscardMessages(WM_RBUTTONDOWN, 0x40);
-    m_mgr->GetGameWindow()->DiscardMessages(WM_RBUTTONUP, 0x40);
-    m_mgr->GetGameWindow()->DiscardMessages(WM_RBUTTONDBLCLK, 0x40);
+    m_mgr->GetGameWindow()->DiscardMessages(WM_CHAR, 64);
+    m_mgr->GetGameWindow()->DiscardMessages(WM_KEYDOWN, 64);
+    m_mgr->GetGameWindow()->DiscardMessages(WM_MOUSEMOVE, 64);
+    m_mgr->GetGameWindow()->DiscardMessages(WM_LBUTTONDOWN, 64);
+    m_mgr->GetGameWindow()->DiscardMessages(WM_LBUTTONUP, 64);
+    m_mgr->GetGameWindow()->DiscardMessages(WM_LBUTTONDBLCLK, 64);
+    m_mgr->GetGameWindow()->DiscardMessages(WM_RBUTTONDOWN, 64);
+    m_mgr->GetGameWindow()->DiscardMessages(WM_RBUTTONUP, 64);
+    m_mgr->GetGameWindow()->DiscardMessages(WM_RBUTTONDBLCLK, 64);
     return 1;
 }
 
 RVA(0x000d9240, 0x3c)
 i32 CPlay::SetDefeatCountdown(b32 active, i32 durationMs) {
     if (active != false) {
-
         m_defeatCountdownTiming.Start(durationMs);
     }
     m_defeatCountdownActive = active;
