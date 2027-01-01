@@ -2230,7 +2230,6 @@ void CCompConAI::ClaimTilesAround(CGrunt* unit, POINT cell, b32 requireUnoccupie
     }
 }
 
-// @early-stop
 RVA(0x0002dfa0, 0x325)
 b32 CCompConAI::ResolveTileClaim(CGrunt* unit, Coord cell, b32 requireUnoccupied) {
     g_battlezClaimSearchActive = true;
@@ -2243,9 +2242,10 @@ b32 CCompConAI::ResolveTileClaim(CGrunt* unit, Coord cell, b32 requireUnoccupied
         bottom + 8
     );
     m_mapMgr->Clip(&box);
-    POINT start = {cell.m_x, cell.m_y};
-    ClaimTilesAround(unit, start, requireUnoccupied);
-    if (g_battlezClaimSearchActive == false) {
+    // Byte-evidenced: the tile goes over whole, without a copy of its halves.
+    ClaimTilesAround(unit, reinterpret_cast<POINT&>(cell), requireUnoccupied);
+    b32 searching = g_battlezClaimSearchActive;
+    if (searching == false) {
         cell = unit->DestinationPx();
         Coord entranceTile(cell.m_x >> TILE_SHIFT_PX, cell.m_y >> TILE_SHIFT_PX);
         b32 restoreEntrance =
