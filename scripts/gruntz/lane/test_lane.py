@@ -51,8 +51,7 @@ class Hook(Case):
 
     def setUp(self):
         super().setUp()
-        (self.main / ".githooks").mkdir()
-        shutil.copy2(REPO / ".githooks/pre-commit", self.main / ".githooks/pre-commit")
+        shutil.copytree(REPO / ".githooks", self.main / ".githooks")
         (self.main / "src").mkdir()
         for name in ("A", "B"):
             (self.main / f"src/{name}.cpp").write_text("int a;\n")
@@ -128,15 +127,74 @@ class Hook(Case):
                      path=self.root / "other", build=False)
         other = lane.new("other", ["src/B.cpp"], cut=False, ref="main",
                          path=self.root / "other", build=False)
-        with self.assertRaisesRegex(lane.LaneError, "lane mine owns"):
+        with self.assertRaisesRegex(lane.LaneError, "^REFUSED: lane mine owns src/A.cpp"):
             lane.allow(other, ["src/A.cpp"], "convenience")
         self.assertEqual(set(lane.lanes()), {"mine", "other"})
+        self.assertNotIn("src/A.cpp", lane.files_of(other))
 
     def test_an_unknown_file_and_a_bad_name_are_refused(self):
         with self.assertRaisesRegex(lane.LaneError, "not in main: src/C.cpp"):
             lane.new("third", ["src/C.cpp"], cut=False, ref="main", path=None, build=False)
         with self.assertRaisesRegex(lane.LaneError, "lane name"):
             lane.new("Third Lane", ["src/B.cpp"], cut=False, ref="main", path=None, build=False)
+
+    def rebase_with_a_conflict(self, *extra):
+        """A rebase stopped by a conflict, where `extra` is staged beside the
+        answer; what git said."""
+        for tree, text in ((self.main, "int ours;\n"), (self.tree, "int lane;\n")):
+            (tree / "src/A.cpp").write_text(text)
+            git(tree, "commit", "-q", "--no-verify", "-am", f"edit: {text.strip()}")
+        env = {**os.environ, "PATH": self.path_without_python(), "GIT_EDITOR": ":",
+               **{f"GIT_{who}_{what}": "t@t" for who in ("AUTHOR", "COMMITTER")
+                  for what in ("NAME", "EMAIL")}}
+        subprocess.run(["git", "rebase", "main"], cwd=self.tree, env=env, capture_output=True)
+        (self.tree / "src/A.cpp").write_text("int both;\n")
+        for path in extra:
+            (self.tree / path).write_text("changed\n")
+        git(self.tree, "add", "src/A.cpp", *extra)
+        done = subprocess.run(["git", "rebase", "--continue"], cwd=self.tree, env=env,
+                              capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        return done.stderr
+
+    def test_a_rebase_that_brings_a_foreign_file_in_warns(self):
+        text = self.rebase_with_a_conflict("src/B.cpp", "README.md")
+        self.assertRegex(text, r'post-rewrite: WARNING: \w+ "edit: int lane;" holds files '
+                               "lane mine does not own:")
+        self.assertRegex(text, r"(?m)^    src/B\.cpp$")
+        self.assertRegex(text, r"(?m)^    README\.md$")
+        self.assertEqual(lane.outside(self.tree, "main"), ["README.md", "src/B.cpp"])
+
+    def test_a_clean_rebase_says_nothing(self):
+        self.assertNotIn("post-rewrite", self.rebase_with_a_conflict())
+
+    def check(self, tree, staged=False):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            return lane.check(tree, "main", staged), out.getvalue()
+
+    def test_check_goes_through_the_commits(self):
+        (self.tree / "src/A.cpp").write_text("int b;\n")
+        git(self.tree, "commit", "-q", "-am", "own")
+        self.assertEqual(self.check(self.tree), (
+            0, "[lane] mine: 1 commit(s) since main, every file is in its list\n"))
+        for text in ("int d;\n", "int a;\n"):
+            (self.tree / "src/B.cpp").write_text(text)
+            (self.tree / "stray.txt").write_text(text)
+            git(self.tree, "add", "-A", "src", "stray.txt")
+            git(self.tree, "commit", "-q", "--no-verify", "-m", f"sneak {text[4]}")
+        rc, said = self.check(self.tree)
+        self.assertEqual(rc, 1)
+        self.assertRegex(said, r"commit \w+ sneak d\n")
+        self.assertRegex(said, r"commit \w+ sneak a\n")
+        self.assertIn("src/B.cpp: taken back by a later commit", said)
+        self.assertIn("stray.txt: another lane's", said)
+        self.assertIn("3 commit(s) since main, 1 file(s) outside its list", said)
+
+    def test_a_worktree_without_a_list_has_nothing_to_check(self):
+        for staged in (False, True):
+            self.assertEqual(self.check(self.main, staged),
+                             (0, "[lane] no file list: nothing to check\n"))
 
     def test_status_names_the_stray_commit(self):
         (self.tree / "src/B.cpp").write_text("int d;\n")

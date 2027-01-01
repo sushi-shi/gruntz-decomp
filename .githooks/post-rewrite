@@ -1,0 +1,38 @@
+#!/bin/sh
+# git runs no pre-commit hook for the commits a rebase makes, so a file that
+# was staged while a conflict was settled gets in unseen. Ask the same question
+# of every commit the rebase wrote, and say which one holds what. The commits
+# exist already: this warns, and `gruntz land` refuses.
+# See docs/tooling/worktrees.md.
+set -eu
+
+[ "${1:-}" = rebase ] || exit 0        # an amended commit went through pre-commit
+. "${0%/*}/lane-files.sh"
+
+lane=
+in_lane || true
+seen=
+found=
+while read -r _old new _rest; do
+    [ "$new" != "$seen" ] || continue  # several commits squashed into one
+    seen=$new
+    paths=$(git diff-tree --root --no-commit-id --name-only --no-renames -r "$new")
+    if [ -n "$lane" ]; then
+        what="lane $lane does not own"
+        bad=$(printf '%s\n' "$paths" | lane_strays)
+    else
+        what="no worktree may track"
+        bad=$(printf '%s\n' "$paths" | never_tracked)
+    fi
+    [ -n "$bad" ] || continue
+    found=1
+    echo "post-rewrite: WARNING: $(git log -1 --format='%h "%s"' "$new") holds files $what:" >&2
+    printf '%s\n' "$bad" | sed 's/^/    /' >&2
+done
+if [ -n "$found" ]; then
+    echo "post-rewrite: a rebase does not ask the pre-commit hook. Take them out of the commit" >&2
+    echo "post-rewrite: (git restore --source=main --staged --worktree FILE, then git commit" >&2
+    echo "post-rewrite: --amend or a fixup). \`gruntz lane check\` asks again; \`gruntz land\`" >&2
+    echo "post-rewrite: refuses the branch until then." >&2
+fi
+exit 0

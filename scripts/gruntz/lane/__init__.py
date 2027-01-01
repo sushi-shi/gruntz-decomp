@@ -23,8 +23,11 @@ same stem, or included by these files only. A file that is in the list of
 another lane's worktree is refused (and, as a header of a cut, left out).
 
 `allow` is for the one-line fix in a foreign file that the lane's change needs
-to compile. `check` names the files a lane touched without owning them, in its
-commits (`gruntz land` asks the same) or, with --staged, in the index.
+to compile. `check` names the files a lane touched without owning them, commit
+by commit (`gruntz land` asks the same of all of them together) or, with
+--staged, in the index. A worktree without a list has nothing to check. git runs
+no pre-commit hook for the commits of a rebase, so the post-rewrite hook asks
+there and warns.
 `status` lists the lanes: branch, base, commits, state, disk, files, verdicts.
 """
 
@@ -35,6 +38,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from typing import NamedTuple
 
 from gruntz import worktree
 from gruntz.core.paths import REPO
@@ -110,6 +114,23 @@ def outside(tree: Path, target: str) -> list[str]:
     changed = worktree.git(tree, "diff", "--name-only", "--no-renames",
                            f"{target}...HEAD").split()
     return strays(changed, files_of(tree), name)
+
+
+class Commit(NamedTuple):
+    title: str                 # abbreviated hash and subject
+    strays: list               # its files outside the lane's list
+
+
+def commits(tree: Path, target: str) -> list[Commit]:
+    """The lane's commits since `target`, oldest first."""
+    name, files = name_of(tree), files_of(tree)
+    text = worktree.git(tree, "log", "--reverse", "--no-merges", "--name-only",
+                        "--no-renames", "--format=%x00%h %s", f"{target}..HEAD")
+    out = []
+    for block in text.split("\0")[1:]:
+        title, _, paths = block.partition("\n")
+        out.append(Commit(title, strays(filter(None, paths.split("\n")), files, name)))
+    return out
 
 
 # --------------------------------------------------------------------------- #
@@ -206,22 +227,42 @@ def allow(tree: Path, files: list[str], reason: str) -> None:
     for other, place in lanes().items():
         taken = files_of(place) & set(files) if other != name else set()
         if taken:
-            raise LaneError(f"lane {other} owns {', '.join(sorted(taken))}: "
-                            "write a proposal instead")
+            raise LaneError(f"REFUSED: lane {other} owns {', '.join(sorted(taken))} "
+                            f"(its worktree: {place}); nothing was allowed. Write a "
+                            "proposal instead")
     with (tree / FOLDER / "allowed.txt").open("a") as stream:
         for file in files:
             stream.write(f"{file}\t{' '.join(reason.split())}\n")
 
 
-def check(tree: Path, target: str, staged: bool) -> list[str]:
+def check(tree: Path, target: str, staged: bool) -> int:
+    """Say what the lane holds beyond its list; 1 when it does."""
+    def say(text: str) -> None:
+        print(f"[lane] {text}", file=sys.stderr)
     name = name_of(tree)
     if name is None:
-        raise LaneError(f"{tree} is no lane (no {FOLDER}/name)")
+        print("[lane] no file list: nothing to check")
+        return 0
     if staged:
         paths = worktree.git(tree, "diff", "--cached", "--name-only",
-                             "--no-renames").split()
-        return strays(paths, files_of(tree), name)
-    return outside(tree, target)
+                             "--no-renames").split("\n")
+        found = strays(filter(None, paths), files_of(tree), name)
+        for path in found:
+            say(f"{path}: {advice(path)}")
+        if not found:
+            print(f"[lane] {name}: every staged file is in its list")
+        return 1 if found else 0
+    left, made = set(outside(tree, target)), commits(tree, target)
+    for commit in made:
+        if commit.strays:
+            say(f"{name}: commit {commit.title}")
+        for path in commit.strays:
+            say(f"    {path}: " + (advice(path) if path in left else
+                                   "taken back by a later commit"))
+    print(f"[lane] {name}: {len(made)} commit(s) since {target}, "
+          + (f"{len(left)} file(s) outside its list" if left else
+             "every file is in its list"))
+    return 1 if left else 0
 
 
 def verdict_rows(tree: Path, name: str) -> int:
@@ -293,10 +334,7 @@ def main(argv: list[str] | None = None) -> int:
         elif args.verb == "allow":
             allow(REPO, args.files, args.reason)
         elif args.verb == "check":
-            found = check(REPO, args.target, args.staged)
-            for path in found:
-                print(f"[lane] {path}: {advice(path)}", file=sys.stderr)
-            return 1 if found else 0
+            return check(REPO, args.target, args.staged)
         else:
             return status(args.target)
     except (LaneError, worktree.WorktreeError) as e:

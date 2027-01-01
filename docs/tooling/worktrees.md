@@ -110,7 +110,19 @@ The pre-commit hook lets a lane commit its own files and
 It also reads the lane's verdict file with `gruntz verify apply-verdicts
 --check`, so a verdict the list does not know is found by who wrote it. Git
 skips the hook for `--no-verify`; the landing looks at the commits again.
-`gruntz lane check` shows the same answer at any time.
+
+Git also skips it for the commits `git rebase --continue` writes, so a file
+staged while a conflict was settled gets in unseen. The post-rewrite hook asks
+the same question of every commit a rebase wrote and warns with the commit's
+name and the files. It cannot undo the commit; the landing refuses the branch.
+
+`gruntz lane check` answers at any time, commit by commit: the files outside
+the list, and which of them a later commit took back (exit 1 when one is left).
+`--staged` asks the index. In a worktree without a file list, such as one of
+`gruntz worktree new`, there is nothing to check and it exits 0.
+
+`gruntz lane allow` starts its answer with `REFUSED` and names the lane and its
+worktree when a live lane owns the file; the list is then unchanged (exit 1).
 
 ## Disk
 

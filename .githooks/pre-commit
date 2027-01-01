@@ -7,28 +7,21 @@
 #    files, so partial staging isn't preserved.
 # See docs/tooling/worktrees.md and docs/tooling/build-system.md.
 set -eu
+. "${0%/*}/lane-files.sh"
 
 staged=$(git diff --cached --name-only --no-renames)
 # Deleting a tracked build is how one gets rid of it.
 added=$(git diff --cached --name-only --no-renames --diff-filter=d)
 
-if printf '%s\n' "$added" | grep -qE '^(build|\.lane)(/|$)'; then
+if [ -n "$(printf '%s\n' "$added" | never_tracked)" ]; then
     echo "pre-commit: build and .lane are never tracked; a commit with \`build\` in it" >&2
     echo "pre-commit: deletes the build directory of every checkout that merges it." >&2
     echo "pre-commit:   git rm -r --cached --quiet build .lane" >&2
     exit 1
 fi
 
-if [ -f .lane/name ] && [ -f .lane/files.txt ]; then
-    lane=$(cat .lane/name)
-    pending="config/reviews/pending/$lane."
-    stray=$(printf '%s\n' "$staged" | while IFS= read -r path; do
-        [ -n "$path" ] || continue
-        case "$path" in "$pending"*) continue ;; esac
-        grep -qxF -e "$path" .lane/files.txt && continue
-        [ -f .lane/allowed.txt ] && cut -f1 .lane/allowed.txt | grep -qxF -e "$path" && continue
-        printf '%s\n' "$path"
-    done)
+if in_lane; then
+    stray=$(printf '%s\n' "$staged" | lane_strays)
     if [ -n "$stray" ]; then
         echo "pre-commit: lane $lane does not own these files:" >&2
         printf '%s\n' "$stray" | sed 's/^/    /' >&2
