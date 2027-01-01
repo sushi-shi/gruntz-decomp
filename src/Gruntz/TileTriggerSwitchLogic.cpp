@@ -572,7 +572,7 @@ b32 CTileTriggerSwitchLogic::AreMultiSwitchLinksActive() {
         }
     }
     if (found == false) {
-        g_gameReg->ReportError(IDX(TRIGERR_LINK_BROKEN), IDX(TRIGSITE_LINKSB_NO_OWNER));
+        g_gameReg->ReportError(IDX(TRIGERR_LINK_BROKEN), IDX(TRIGSITE_MULTI_NO_TRIGGER));
         return false;
     }
 
@@ -583,7 +583,7 @@ b32 CTileTriggerSwitchLogic::AreMultiSwitchLinksActive() {
         }
         CTileTriggerSwitchLogic* other = m_owner->FindSwitchLogic(key, TRIGID_MULTI_SWITCH_3);
         if (other == NULL) {
-            g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), IDX(TRIGSITE_LINKSB_KEY_MISS));
+            g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), IDX(TRIGSITE_MULTI_KEY_MISS));
             return false;
         }
         if (other->m_active == false) {
@@ -606,7 +606,7 @@ b32 CTileExclusiveTriggerSwitchLogic::SwitchDown() {
         CTileTriggerSwitchLogic* other =
             m_owner->FindSwitchLogic(m_linkedSwitchKeys[i], TRIGID_EXCLUSIVE_SWITCH_4);
         if (other == NULL) {
-            g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), IDX(TRIGSITE_BCAST_KEY_MISS));
+            g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), IDX(TRIGSITE_EXCLUSIVE_KEY_MISS));
             return false;
         }
         if (other->GetCellKey() != m_cellKey && other->m_active != false) {
@@ -622,7 +622,10 @@ b32 CTileExclusiveTriggerSwitchLogic::SwitchDown() {
                 }
             }
             if (found == false) {
-                g_gameReg->ReportError(IDX(TRIGERR_LINK_BROKEN), IDX(TRIGSITE_BCAST_NO_CLAIM));
+                g_gameReg->ReportError(
+                    IDX(TRIGERR_LINK_BROKEN),
+                    IDX(TRIGSITE_EXCLUSIVE_NO_TRIGGER)
+                );
                 return false;
             }
         }
@@ -900,7 +903,7 @@ b32 CTileTriggerSwitchLogic::AreCheckpointSwitchLinksActive() {
         }
     }
     if (found == false) {
-        g_gameReg->ReportError(IDX(TRIGERR_LINK_BROKEN), IDX(TRIGSITE_LINKS_NO_OWNER));
+        g_gameReg->ReportError(IDX(TRIGERR_LINK_BROKEN), IDX(TRIGSITE_CHECKPOINT_NO_TRIGGER));
         return false;
     }
 
@@ -911,7 +914,7 @@ b32 CTileTriggerSwitchLogic::AreCheckpointSwitchLinksActive() {
         }
         CTileTriggerSwitchLogic* other = m_owner->FindSwitchLogic(key, TRIGID_CHECKPOINT_SWITCH_8);
         if (other == NULL) {
-            g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), IDX(TRIGSITE_LINKS_KEY_MISS));
+            g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), IDX(TRIGSITE_CHECKPOINT_KEY_MISS));
             return false;
         }
         if (other->m_active == false) {

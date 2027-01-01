@@ -325,7 +325,10 @@ i32 CCheckpointTrigger::Unset() {
         CTileTriggerSwitchLogic* checkpointSwitch =
             play->GetTileTriggers()->FindSwitchLogic(key, TRIGID_CHECKPOINT_SWITCH_8);
         if (checkpointSwitch == NULL) {
-            g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), IDX(TRIGSITE_CHECKPOINT_KEY_MISS));
+            g_gameReg->ReportError(
+                IDX(TRIGERR_LOOKUP_MISS),
+                IDX(TRIGSITE_CHECKPOINTTRIGGER_KEY_MISS)
+            );
             return 0;
         }
         if (checkpointSwitch->m_active == false) {
@@ -375,7 +378,7 @@ i32 CCheckpointTrigger::Unset() {
     CTileTriggerSwitchLogic* pickedSwitch =
         play->GetTileTriggers()->FindSwitchLogic(m_switchKeys[pick], TRIGID_CHECKPOINT_SWITCH_8);
     if (pickedSwitch == NULL) {
-        g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), IDX(TRIGSITE_CHECKPOINT_KEY_MISS));
+        g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), IDX(TRIGSITE_CHECKPOINTTRIGGER_KEY_MISS));
         return 0;
     }
 
