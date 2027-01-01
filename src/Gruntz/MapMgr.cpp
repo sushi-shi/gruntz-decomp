@@ -200,9 +200,9 @@ b32 CMapMgr::FindPath(
     if (!InSearchBounds(goalX, goalY)) {
         return false;
     }
-    m_passableMask = passableMask;
-    m_diagonalMask = diagonalMask;
     m_blockedMask = blockedMask;
+    m_diagonalMask = diagonalMask;
+    m_passableMask = passableMask;
     i32 goalFlags = m_rows[goalY][goalX].m_flags;
     if ((blockedMask & goalFlags) != 0 && (passableMask & goalFlags) == 0) {
         return false;
@@ -340,9 +340,9 @@ b32 CMapMgr::ExpandNeighbor(PATHNODE* node, i32 dx, i32 dy, i32 cost, b32 diagon
             RemoveFromClosed(closed, true);
         }
         RemoveFromOpen(open);
-        open->m_fCost = gCost + open->m_hCost;
         open->m_parent = node;
         open->m_gCost = gCost;
+        open->m_fCost = gCost + open->m_hCost;
         PushOpen(open);
         return true;
     }
@@ -368,10 +368,9 @@ b32 CMapMgr::ExpandNeighbor(PATHNODE* node, i32 dx, i32 dy, i32 cost, b32 diagon
     added->m_col = col;
     added->m_row = row;
     added->m_gCost = gCost;
-    i32 hCost = (abs(m_goal.m_x - col) + abs(m_goal.m_y - row)) * PATH_COST_STRAIGHT;
+    added->m_hCost = (abs(m_goal.m_x - col) + abs(m_goal.m_y - row)) * PATH_COST_STRAIGHT;
+    added->m_fCost = added->m_gCost + added->m_hCost;
     added->m_parent = node;
-    added->m_hCost = hCost;
-    added->m_fCost = hCost + gCost;
     added->m_openNext = NULL;
     added->m_openPrev = NULL;
     added->m_cellLink = NULL;

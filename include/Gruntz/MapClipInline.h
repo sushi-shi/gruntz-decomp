@@ -23,12 +23,10 @@ inline void CMapMgr::Clip(const RECT* src) {
 }
 
 inline i32 CMapMgr::InSearchBounds(i32 x, i32 y) const {
-    x -= m_bounds.left;
-    if (static_cast<u32>(x) >= static_cast<u32>(m_gridW)) {
+    if (static_cast<u32>(x - m_bounds.left) >= static_cast<u32>(m_gridW)) {
         return 0;
     }
-    y -= m_bounds.top;
-    if (static_cast<u32>(y) >= static_cast<u32>(m_gridH)) {
+    if (static_cast<u32>(y - m_bounds.top) >= static_cast<u32>(m_gridH)) {
         return 0;
     }
     return 1;

@@ -41,11 +41,10 @@ inline PATHNODE* CPathList::Pop() {
     PATHNODE* node = m_freeList;
     PATHNODE* next = node->m_openNext;
     if (next == NULL) {
-        node = NULL;
-    } else {
-        m_freeList = next;
-        next->m_openPrev = NULL;
+        return NULL;
     }
+    m_freeList = next;
+    next->m_openPrev = NULL;
     return node;
 }
 
