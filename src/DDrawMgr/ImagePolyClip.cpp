@@ -650,9 +650,9 @@ b32 FillPolygon(ClipVtx* verts, i32 count, CDirectDrawSurface* surf, i16 color) 
     for (i32 i = count; i > 0; i--) {
         ClipVtx* top = prev;
         ClipVtx* bottom = cur;
-        if (static_cast<i32>(bottom->m_y) != static_cast<i32>(top->m_y)) {
+        if (static_cast<i32>(top->m_y) != static_cast<i32>(bottom->m_y)) {
             ClipVtx* table;
-            if (prev->m_y < cur->m_y) {
+            if (top->m_y < bottom->m_y) {
                 table = s_rightEdge;
             } else {
                 top = cur;
