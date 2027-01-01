@@ -3783,7 +3783,7 @@ b32 CPlay::ProcessGruntzCommand(
             if (playerIndex == currentPlayer) {
                 g_gameReg->GetGruntMgr()->DeselectAllGruntz();
             }
-            return true;
+            break;
         }
 
         case PLAYERCMD_MOVE: {
@@ -3798,21 +3798,19 @@ b32 CPlay::ProcessGruntzCommand(
                     targetYOrUnitIndex,
                     ARRIVAL_ACTION_NONE
                 )) {
-                if (playerIndex != g_curPlayer || grunt == NULL
-                    || grunt->IsEntranceCommitted() == false) {
-                    return false;
+                if (playerIndex == g_curPlayer && grunt != NULL
+                    && grunt->IsEntranceCommitted() != false) {
+                    g_gameReg->GetVoiceMgr()
+                        ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                 }
-                g_gameReg->GetVoiceMgr()
-                    ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                 return false;
             }
-            if (playerIndex != g_curPlayer || grunt == NULL
-                || grunt->IsEntranceCommitted() == false) {
-                return true;
+            if (playerIndex == g_curPlayer && grunt != NULL
+                && grunt->IsEntranceCommitted() != false) {
+                g_gameReg->GetVoiceMgr()
+                    ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_GOODCOMMAND, -1, false, -1, -1);
             }
-            g_gameReg->GetVoiceMgr()
-                ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_GOODCOMMAND, -1, false, -1, -1);
-            return true;
+            break;
         }
 
         case PLAYERCMD_GUARD_BEGIN: {
@@ -3823,7 +3821,7 @@ b32 CPlay::ProcessGruntzCommand(
                 }
                 grunt->m_guardCommandPending = false;
             }
-            return true;
+            break;
         }
 
         case PLAYERCMD_GUARD_END: {
@@ -3831,12 +3829,11 @@ b32 CPlay::ProcessGruntzCommand(
             if (grunt != NULL && grunt->IsGuarding() != false) {
                 END_GUARD(grunt);
             }
-            return true;
+            break;
         }
 
         case PLAYERCMD_USE_TOOL_AT_POINT: {
-            i32 player = playerIndex;
-            CGrunt* grunt = m_mgr->GetGruntMgr()->UnitAt(player, unitIndex);
+            CGrunt* grunt = m_mgr->GetGruntMgr()->UnitAt(playerIndex, unitIndex);
             if (grunt == NULL || grunt->IsEntranceCommitted() == false) {
                 return false;
             }
@@ -3862,109 +3859,98 @@ b32 CPlay::ProcessGruntzCommand(
             } else {
                 grunt->ClearGruntActionTarget();
             }
-            i32 result = m_mgr->GetGruntMgr()
-                             ->UseTool(player, unitIndex, targetXOrPlayerIndex, targetYOrUnitIndex);
+            i32 result =
+                m_mgr->GetGruntMgr()
+                    ->UseTool(playerIndex, unitIndex, targetXOrPlayerIndex, targetYOrUnitIndex);
             if (result == UNIT_ACTION_REFUSED) {
-                if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
-                    return false;
+                if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
+                    g_gameReg->GetVoiceMgr()
+                        ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                 }
-                g_gameReg->GetVoiceMgr()
-                    ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                 return false;
             }
             if (result == UNIT_ACTION_OUT_OF_RANGE) {
                 if (!m_mgr->GetGruntMgr()->MoveUnitTo(
-                        player,
+                        playerIndex,
                         unitIndex,
                         targetXOrPlayerIndex,
                         targetYOrUnitIndex,
                         ARRIVAL_ACTION_USE_TOOL
                     )) {
-                    if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
-                        return false;
+                    if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
+                        g_gameReg->GetVoiceMgr()
+                            ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                     }
-                    g_gameReg->GetVoiceMgr()
-                        ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                     return false;
                 }
-                if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
-                    return true;
+                if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
+                    g_gameReg->GetVoiceMgr()
+                        ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_GOODCOMMAND, -1, false, -1, -1);
                 }
+                break;
+            }
+            if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
                 g_gameReg->GetVoiceMgr()
                     ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_GOODCOMMAND, -1, false, -1, -1);
-                return true;
             }
-            if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
-                return true;
-            }
-            g_gameReg->GetVoiceMgr()
-                ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_GOODCOMMAND, -1, false, -1, -1);
-            return true;
+            break;
         }
 
         case PLAYERCMD_USE_TOOL_ON_GRUNT: {
-            i32 player = playerIndex;
-            CGrunt* grunt = m_mgr->GetGruntMgr()->UnitAt(player, unitIndex);
+            CGrunt* grunt = m_mgr->GetGruntMgr()->UnitAt(playerIndex, unitIndex);
             if (grunt == NULL || grunt->IsEntranceCommitted() == false) {
                 return false;
             }
             if (grunt->IsGuarding() != false) {
                 END_GUARD(grunt);
             }
-            i32 targetPlayerIndex = targetXOrPlayerIndex;
-            i32 targetUnitIndex = targetYOrUnitIndex;
-            CGrunt* target = m_mgr->GetGruntMgr()->UnitAt(targetPlayerIndex, targetUnitIndex);
+            CGrunt* target = m_mgr->GetGruntMgr()->UnitAt(targetXOrPlayerIndex, targetYOrUnitIndex);
             if (target == NULL || grunt->IsBusy() != false) {
                 grunt->ClearGruntActionTarget();
                 return false;
             }
             i32 targetX = target->GetSpriteObject()->m_screenX;
             i32 targetY = target->GetSpriteObject()->m_screenY;
-            grunt->SetGruntActionTarget(targetPlayerIndex, targetUnitIndex, targetX, targetY);
-            i32 result = m_mgr->GetGruntMgr()->UseTool(player, unitIndex, targetX, targetY);
+            grunt->SetGruntActionTarget(targetXOrPlayerIndex, targetYOrUnitIndex, targetX, targetY);
+            i32 result = m_mgr->GetGruntMgr()->UseTool(playerIndex, unitIndex, targetX, targetY);
             if (result == UNIT_ACTION_REFUSED) {
-                if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
-                    return false;
+                if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
+                    g_gameReg->GetVoiceMgr()
+                        ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                 }
-                g_gameReg->GetVoiceMgr()
-                    ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                 return false;
             }
             if (result == UNIT_ACTION_OUT_OF_RANGE) {
                 if (!m_mgr->GetGruntMgr()->MoveUnitTo(
-                        player,
+                        playerIndex,
                         unitIndex,
                         targetX,
                         targetY,
                         ARRIVAL_ACTION_USE_TOOL
                     )) {
-                    if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
-                        return false;
+                    if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
+                        g_gameReg->GetVoiceMgr()
+                            ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                     }
-                    g_gameReg->GetVoiceMgr()
-                        ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                     return false;
                 }
-                if (player != g_curPlayer || g_curPlayer == targetPlayerIndex
-                    || grunt->IsEntranceCommitted() == false) {
-                    return true;
+                if (playerIndex == g_curPlayer && g_curPlayer != targetXOrPlayerIndex
+                    && grunt->IsEntranceCommitted() != false) {
+                    g_gameReg->GetVoiceMgr()
+                        ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_ATTACKCOMMAND, -1, false, -1, -1);
                 }
+                break;
+            }
+            if (playerIndex == g_curPlayer && g_curPlayer != targetXOrPlayerIndex
+                && grunt->IsEntranceCommitted() != false) {
                 g_gameReg->GetVoiceMgr()
                     ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_ATTACKCOMMAND, -1, false, -1, -1);
-                return true;
             }
-            if (player != g_curPlayer || g_curPlayer == targetPlayerIndex
-                || grunt->IsEntranceCommitted() == false) {
-                return true;
-            }
-            g_gameReg->GetVoiceMgr()
-                ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_ATTACKCOMMAND, -1, false, -1, -1);
-            return true;
+            break;
         }
 
         case PLAYERCMD_USE_TOY_AT_POINT: {
-            i32 player = playerIndex;
-            CGrunt* grunt = m_mgr->GetGruntMgr()->UnitAt(player, unitIndex);
+            CGrunt* grunt = m_mgr->GetGruntMgr()->UnitAt(playerIndex, unitIndex);
             if (grunt == NULL || grunt->IsEntranceCommitted() == false
                 || grunt->IsBusy() != false) {
                 return false;
@@ -3991,49 +3977,45 @@ b32 CPlay::ProcessGruntzCommand(
             } else {
                 grunt->ClearGruntActionTarget();
             }
-            i32 result = m_mgr->GetGruntMgr()
-                             ->UseToy(player, unitIndex, targetXOrPlayerIndex, targetYOrUnitIndex);
+            i32 result =
+                m_mgr->GetGruntMgr()
+                    ->UseToy(playerIndex, unitIndex, targetXOrPlayerIndex, targetYOrUnitIndex);
             if (result == UNIT_ACTION_REFUSED) {
-                if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
-                    return false;
+                if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
+                    g_gameReg->GetVoiceMgr()
+                        ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                 }
-                g_gameReg->GetVoiceMgr()
-                    ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                 return false;
             }
             if (result == UNIT_ACTION_OUT_OF_RANGE) {
                 if (!m_mgr->GetGruntMgr()->MoveUnitTo(
-                        player,
+                        playerIndex,
                         unitIndex,
                         targetXOrPlayerIndex,
                         targetYOrUnitIndex,
                         ARRIVAL_ACTION_USE_TOY
                     )) {
-                    if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
-                        return false;
+                    if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
+                        g_gameReg->GetVoiceMgr()
+                            ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                     }
-                    g_gameReg->GetVoiceMgr()
-                        ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                     return false;
                 }
-                if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
-                    return true;
+                if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
+                    g_gameReg->GetVoiceMgr()
+                        ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_GOODCOMMAND, -1, false, -1, -1);
                 }
+                break;
+            }
+            if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
                 g_gameReg->GetVoiceMgr()
                     ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_GOODCOMMAND, -1, false, -1, -1);
-                return true;
             }
-            if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
-                return true;
-            }
-            g_gameReg->GetVoiceMgr()
-                ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_GOODCOMMAND, -1, false, -1, -1);
-            return true;
+            break;
         }
 
         case PLAYERCMD_USE_TOY_ON_GRUNT: {
-            i32 player = playerIndex;
-            CGrunt* grunt = m_mgr->GetGruntMgr()->UnitAt(player, unitIndex);
+            CGrunt* grunt = m_mgr->GetGruntMgr()->UnitAt(playerIndex, unitIndex);
             if (grunt == NULL || grunt->IsEntranceCommitted() == false
                 || grunt->IsBusy() != false) {
                 return false;
@@ -4041,55 +4023,49 @@ b32 CPlay::ProcessGruntzCommand(
             if (grunt->IsGuarding() != false) {
                 END_GUARD(grunt);
             }
-            i32 targetPlayerIndex = targetXOrPlayerIndex;
-            i32 targetUnitIndex = targetYOrUnitIndex;
-            CGrunt* target = m_mgr->GetGruntMgr()->UnitAt(targetPlayerIndex, targetUnitIndex);
+            CGrunt* target = m_mgr->GetGruntMgr()->UnitAt(targetXOrPlayerIndex, targetYOrUnitIndex);
             if (target == NULL || grunt->IsBusy() != false) {
                 grunt->ClearGruntActionTarget();
                 return false;
             }
             i32 targetX = target->GetSpriteObject()->m_screenX;
             i32 targetY = target->GetSpriteObject()->m_screenY;
-            grunt->SetGruntActionTarget(targetPlayerIndex, targetUnitIndex, targetX, targetY);
-            i32 result = m_mgr->GetGruntMgr()->UseToy(player, unitIndex, targetX, targetY);
+            grunt->SetGruntActionTarget(targetXOrPlayerIndex, targetYOrUnitIndex, targetX, targetY);
+            i32 result = m_mgr->GetGruntMgr()->UseToy(playerIndex, unitIndex, targetX, targetY);
             if (result == UNIT_ACTION_REFUSED) {
-                if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
-                    return false;
+                if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
+                    g_gameReg->GetVoiceMgr()
+                        ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                 }
-                g_gameReg->GetVoiceMgr()
-                    ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                 return false;
             }
             if (result == UNIT_ACTION_OUT_OF_RANGE) {
                 if (!m_mgr->GetGruntMgr()->MoveUnitTo(
-                        player,
+                        playerIndex,
                         unitIndex,
                         targetX,
                         targetY,
                         ARRIVAL_ACTION_USE_TOY
                     )) {
-                    if (player != g_curPlayer || grunt->IsEntranceCommitted() == false) {
-                        return false;
+                    if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
+                        g_gameReg->GetVoiceMgr()
+                            ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                     }
-                    g_gameReg->GetVoiceMgr()
-                        ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
                     return false;
                 }
-                if (player != g_curPlayer || g_curPlayer == targetPlayerIndex
-                    || grunt->IsEntranceCommitted() == false) {
-                    return true;
+                if (playerIndex == g_curPlayer && g_curPlayer != targetXOrPlayerIndex
+                    && grunt->IsEntranceCommitted() != false) {
+                    g_gameReg->GetVoiceMgr()
+                        ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_ATTACKCOMMAND, -1, false, -1, -1);
                 }
+                break;
+            }
+            if (playerIndex == g_curPlayer && g_curPlayer != targetXOrPlayerIndex
+                && grunt->IsEntranceCommitted() != false) {
                 g_gameReg->GetVoiceMgr()
                     ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_ATTACKCOMMAND, -1, false, -1, -1);
-                return true;
             }
-            if (player != g_curPlayer || g_curPlayer == targetPlayerIndex
-                || grunt->IsEntranceCommitted() == false) {
-                return true;
-            }
-            g_gameReg->GetVoiceMgr()
-                ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_ATTACKCOMMAND, -1, false, -1, -1);
-            return true;
+            break;
         }
 
         case PLAYERCMD_GIVE_TOOL: {
@@ -4102,15 +4078,13 @@ b32 CPlay::ProcessGruntzCommand(
                 END_GUARD(grunt);
             }
             b32 consumed = false;
-            b32 countStats = g_gameReg->GetGameMode() != GAMEMODE_QUESTZ;
-            b32 taken = m_mgr->GetGruntMgr()->GivePickup(
-                playerIndex,
-                unitIndex,
-                static_cast<PickupType>(pickupType),
-                false,
-                0,
-                countStats
-            );
+            b32 countStats = true;
+            if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+                countStats = false;
+            }
+            PickupType tool = static_cast<PickupType>(pickupType);
+            b32 taken = m_mgr->GetGruntMgr()
+                            ->GivePickup(playerIndex, unitIndex, tool, false, 0, countStats);
             if (taken) {
                 if (playerIndex == g_curPlayer) {
                     m_mgr->GetGruntMgr()->SelectGrunt(playerIndex, unitIndex, false, false);
@@ -4135,7 +4109,7 @@ b32 CPlay::ProcessGruntzCommand(
             if (grunt->IsGuarding() != false) {
                 END_GUARD(grunt);
             }
-            return true;
+            break;
         }
     }
 
