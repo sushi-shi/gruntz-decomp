@@ -17,10 +17,6 @@ thunk	advancedoptions	0x00b160	?SetDefaults@@YAXPAUHWND__@@@Z	-	-	$at$fogGLy0W	t
 thunk	advancedoptions	0x00b1b0	?LoadOptions@@YAXPAUHWND__@@PAVCRegMgr@@@Z	-	-	$at$gga9Zh7E	the original name
 thunk	advancedoptions	0x00b270	?SaveOptions@@YAXPAUHWND__@@PAVCRegMgr@@@Z	-	-	$at$6GGbVz6n	the original name
 thunk	ambientsoundmgr	0x00bcf0	?Resume@CAmbientSoundMgr@@QAEXXZ	-	-	$at$AXTLV25Y	the original name
-thunk	ambientsoundmgr	0x00bfb0	?StartPlayback@CAmbientSound@@QAEXXZ	-	-	$at$WshTvA1x	the original name
-thunk	ambientsoundmgr	0x00c200	?SetVolumeLevel@CAmbientSound@@QAEHHHH@Z	-	-	$at$D7FUUK9W	the original name
-thunk	ambientsoundmgr	0x00c2a0	?FadePlayback@CAmbientSound@@QAEXHHH@Z	-	-	$at$jMwvl9cs	the original name
-thunk	ambientsoundmgr	0x00cd70	?InitCycleTiming@CRandomAmbientSound@@QAEXHHHH@Z	-	-	$at$wBqwGja8	the original name
 thunk	serialobjectfactory	0x00d170	?SaveGame@@YAHPAVCGruntzMgr@@PAD@Z	-	-	$at$4rRjwE9M	the original name
 thunk	serialobjectfactory	0x00d210	?RestoreGameFromFile@@YAHPAVCGruntzMgr@@PAD@Z	-	-	$at$Q5AwvZcE	the original name
 thunk	serialobjectfactory	0x00d2a0	?GameSerializationCallback@@YAHPAVCWap@@PAVCArchiver@@W4SerialMode@@W4LogicTypeId@@PAX@Z	-	-	$at$trt0QC4u	the original name
@@ -68,14 +64,7 @@ thunk	cheatmgr	0x022c80	?RegisterCheats@CCheatMgr@@QAEXXZ	-	-	$at$sRtwul9A	the o
 thunk	cheatmgr	0x022e60	?LoadCheatConfig@CCheatMgr@@QAEXXZ	-	-	$at$sqSY0WaS	the original name
 thunk	cheatmgr	0x023090	?CheckCode@CCheatMgr@@QAEHVCString@@@Z	-	-	$at$ak0IxL4K	the original name
 thunk	commandmgr	0x023bc0	?RecycleQueuedCommands@CCommandMgr@@QAEXXZ	-	-	$at$kRTFRx2B	the original name
-thunk	commandmgr	0x023c00	?ClearCommands@CCommandMgr@@QAEXXZ	-	-	$at$AirgpLcT	the original name
-thunk	commandmgr	0x023c30	?EnqueueSingle@CCommandMgr@@QAEXHEEEGGEE@Z	-	-	$at$PgvxXK7v	the original name
-thunk	commandmgr	0x023ca0	?EnqueueMulti@CCommandMgr@@QAEXHEEPAEEGGE@Z	-	-	$at$epZWPyay	the original name
-thunk	commandmgr	0x023d90	?EnqueuePlaceGruntAtScreenPoint@CCommandMgr@@QAEXHEGGE@Z	-	-	$at$70ExAb0X	the original name
-thunk	commandmgr	0x023f90	?DecodePacket@CGruntzSingleCommand@@UAEHPADH@Z	-	-	$at$f0i5bn0z	the original name
-thunk	commandmgr	0x024000	?DecodePacket@CGruntzMultiCommand@@UAEHPADH@Z	-	-	$at$DnzvsVdz	the original name
-thunk	commandmgr	0x024050	?EncodePacket@CGruntzSingleCommand@@UAEHPADH@Z	-	-	$at$GlN2c19i	the original name
-thunk	commandmgr	0x0240d0	?EncodePacket@CGruntzMultiCommand@@UAEHPADH@Z	-	-	$at$CLcpDT2x	the original name
+thunk	commandmgr	0x023d90	?AddCommand@CCommandMgr@@QAEXHEGGE@Z	-	-	$at$zRBqYh2H	the original name of this one or of the one that fits beside it
 thunk	battlezmapconfig	0x025c20	?AddGruntz@CCompConAI@@QAEHXZ	-	-	$at$Q1IXg5iW	the original name of this one or of the one that fits beside it
 thunk	battlezmapconfig	0x026470	?TrySpawnGrunt@CCompConAI@@QAEHH@Z	-	-	$at$nHHoKqhb	the original name
 thunk	battlezmapconfig	0x029a50	?GetScreenPos@CUserLogic@@QAEXPAUCoord@@@Z	-	-	$at$NQ3Rgydx	the original name
@@ -614,7 +603,7 @@ thunk	state	0x0faec0	?ShadeAndPresentScreen@CState@@QAEXH@Z	-	-	$at$qywhQ5f3	the
 thunk	state	0x0faf50	?ShadeBackBuffer@CState@@QAEXH@Z	-	-	$at$33dvWK2o	the original name
 thunk	state	0x0fafa0	?SerializeHeader@CPlay@@QAEHPAVCArchiver@@W4SerialMode@@W4LogicTypeId@@H@Z	-	-	$at$hv03x489	the original name
 thunk	statichazard	0x0fc1a0	?UpdateActiveState@CStaticHazard@@QAEHXZ	-	-	$at$2mrVjV0G	the original name
-thunk	statsmgr	0x0fc9c0	?ResetWithLevelRecords@CStatsMgr@@QAEHPAUQuestLevelStats@@@Z	-	-	$at$L152FPd7	the original name
+thunk	statsmgr	0x0fc9c0	?Init@CStatsMgr@@QAEHPAUQuestLevelStats@@@Z	-	-	$at$3tH5qzhm	the original name
 thunk	statsmgr	0x0fcb50	?RecordFlagCapture@CStatsMgr@@QAEXHH@Z	-	-	$at$WKRtvp3j	the original name
 thunk	statsmgr	0x0fcb90	?ClearFlagCaptures@CStatsMgr@@QAEXXZ	-	-	$at$nbI0bc2J	the original name
 thunk	statsmgr	0x0fcbc0	?CountAllFlagCaptures@CStatsMgr@@QAEHH@Z	-	-	$at$O4gWF4bj	the original name
@@ -690,7 +679,7 @@ thunk	namerecord	0x118130	?CopyBody@CGameInfo@@QAEHPAD@Z	-	-	$at$DBkg9F2N	the or
 thunk	namerecord	0x1181a0	?ClearTime@CGameInfo@@QAEXXZ	-	-	$at$Q80LWMby	the original name
 thunk	namerecord	0x1181d0	?UpdateBestScore@CGameInfo@@QAEHHHH@Z	-	-	$at$70ExAb0y	the original name
 thunk	namerecord	0x118260	?CopyIfLarger@CGameInfo@@QAEHPAUCGameInfoTime@@H@Z	-	-	$at$qsqkHM3h	the original name
-thunk	gameinfostring	0x1182f0	?HasSupportedVersion@CGameInfo@@QAEHXZ	-	-	$at$c8EJno9f	the original name
+thunk	gameinfostring	0x1182f0	?HasSupportedVersion@CGameInfo@@QAEHXZ	-	-	$at$c8EJno9g	the original name
 thunk	gameinfostring	0x118310	?ValidateGameTime@@YAHPAUCGameInfoTime@@@Z	-	-	$at$f10r7ka0	the original name
 thunk	gameinfostring	0x118330	?BuildGameDate@@YAHPAUCGameInfoTime@@@Z	-	-	$at$nOp2yW7r	the original name
 thunk	gameinfostring	0x1183b0	?FormatGameInfoString@CGameInfo@@QAEHXZ	-	-	$at$R6AXlz2E	the original name
@@ -704,9 +693,8 @@ thunk	utils	0x119320	?ButeParseErrorSink@@YAXPBD@Z	-	-	$at$G0MX6q5n	the original
 thunk	gruntvoice	0x11a7e0	?BeginPlayback@CGruntVoice@@QAEHHPAUStreamVoice@@HH@Z	-	-	$at$chDBF0hI	the original name
 thunk	gruntvoice	0x11a870	?ResetPlayback@CGruntVoice@@QAEXXZ	-	-	$at$f0i5bn0g	the original name
 thunk	gruntspawnconfig	0x11b3b0	?PlayVoice@CVoiceMgr@@QAEHPAVCGrunt@@HHHHH@Z	-	-	$at$66q0Tv5k	the original name
-thunk	gruntspawnconfig	0x11b7c0	?PlayVoice@CVoiceMgr@@QAEHHHHHH@Z	-	-	$at$pZiqRR3Z	the original name
 thunk	gruntspawnconfig	0x11bba0	?ResolveGruntVoiceGroup@CVoiceMgr@@QAEHPAVCGrunt@@H@Z	-	-	$at$iFr7cn5Y	the original name
-thunk	gruntspawnconfig	0x11bec0	?SelectVoiceVariant@CVoiceMgr@@QAEPAVCRezItm@@H@Z	-	-	$at$88AzZD3C	the original name
+thunk	gruntspawnconfig	0x11bec0	?UnusedVoiceQuery@CVoiceMgr@@QAEHH@Z	-	-	$at$lZiLKubm	the original name
 thunk	gruntspawnconfig	0x11bee0	?SelectVoiceVariant@CVoiceMgr@@QAEPAVCRezItm@@HH@Z	-	-	$at$G6ynjvav	the original name
 thunk	gruntspawnconfig	0x11c1a0	?BuildVoiceGroups@CVoiceMgr@@QAEHXZ	-	-	$at$bYoA444S	the original name
 thunk	gruntspawnconfig	0x11c210	?BuildVoiceGroup@CVoiceMgr@@QAEPAVCSetList@@H@Z	-	-	$at$7YFeym0g	the original name
@@ -716,7 +704,6 @@ bss	*	0x229318	E	-	-	bucket 0x028	the original name
 bss	*	0x229328	N	-	-	bucket 0x030	the original name
 bss	*	0x2293b0	None	-	-	bucket 0x1a5	the original name
 bss	actionarea	0x229310	$S#1	-	-	bucket 0x014	the number of declarations in front of it
-bss	ambientsoundmgr	0x22990c	g_posSoundReq	-	-	bucket 0x2d4	the original name
 bss	serialobjectfactory	0x229930	g_saveBuf	-	-	bucket 0x014	the original name
 bss	serialobjectfactory	0x229ad0	g_serialCounter	-	-	bucket 0x31f	the original name
 bss	attract	0x229ba8	SW	-	-	room 0x71	the unused storage retail keeps behind it
@@ -981,11 +968,10 @@ order	dialogs	0x1f3ee0	.rdata$r:??_R2CObject@@8	.rdata$r:??_R4CObject@@6B@	.rdat
 order	gruntzmgr	0x1f4528	.rdata$r:??_R2CPlay@@8	.rdata$r:??_R4CPlay@@6B@	.rdata$r:??_R4CGruntzMapMgr@@6B@	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x1f45c8	.rdata$r:??_R1A@?0A@A@CPlay@@8	-	.rdata$r:??_R4CDemo@@6B@	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x1f45e8	.rdata$r:??_R1A@?0A@A@CMulti@@8	.rdata$r:??_R4CMulti@@6B@	.rdata$r:??_R1A@?0A@A@CPlay@@8	-	the declarations in front of it: the records follow a table walk
-order	gruntzmgr	0x1f4648	.rdata$r:??_R1A@?0A@A@CBootyState@@8	.rdata$r:??_R4CBootyState@@6B@	.rdata$r:??_R4CMulti@@6B@	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x1f4708	.rdata$r:??_R1A@?0A@A@CHelpState@@8	.rdata$r:??_R4CHelpState@@6B@	.rdata$r:??_R4CSplashState@@6B@	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x1f47a0	.rdata$r:??_R1A@?0A@A@CMenuState@@8	.rdata$r:??_R4CMenuState@@6B@	.rdata$r:??_R4CState@@6B@	-	the declarations in front of it: the records follow a table walk
-order	gruntzmgr	0x1f4860	.rdata$r:??_R1A@?0A@A@CAttract@@8	.rdata$r:??_R4CAttract@@6B@	.rdata$r:??_R4CCreditsState@@6B@	-	the declarations in front of it: the records follow a table walk
-order	gruntzmgr	0x1f48c0	.rdata$r:??_R1A@?0A@A@CState@@8	-	.rdata$r:??_R4CAttract@@6B@	-	the declarations in front of it: the records follow a table walk
+order	gruntzmgr	0x1f4800	.rdata$r:??_R1A@?0A@A@CCreditsState@@8	.rdata$r:??_R4CCreditsState@@6B@	.rdata$r:??_R4CMenuState@@6B@	-	the declarations in front of it: the records follow a table walk
+order	gruntzmgr	0x1f48e0	.rdata$r:??_R1A@?0A@A@CMultiBootyState@@8	.rdata$r:??_R4CMultiBootyState@@6B@	.rdata$r:??_R1A@?0A@A@CState@@8	-	the declarations in front of it: the records follow a table walk
 order	gruntzstatusbar	0x1f4c50	.rdata$r:??_R1A@?0A@A@CSBI_Image@@8	.rdata$r:??_R4CSBI_MenuItem@@6B@	-	-	the declarations in front of it: the records follow a table walk
 order	gruntzstatusbar	0x1f4cd8	.rdata$r:??_R1A@?0A@A@CStatusBarItem@@8	.rdata$r:??_R1A@?0A@A@CSBI_RectOnly@@8	.rdata$r:??_R4CSBI_MenuItem@@6B@	-	the declarations in front of it: the records follow a table walk
 order	gruntzstatusbar	0x1f4e38	.rdata$r:??_R2CSBI_ImageSetAni@@8	.rdata$r:??_R4CSBI_ImageSetAni@@6B@	.rdata$r:??_R4CSBI_ImageSet@@6B@	-	the declarations in front of it: the records follow a table walk
@@ -1044,11 +1030,10 @@ order	serialobjectfactory	0x20b490	.data:??_R0?AVCTileTriggerTransition@@@8	-	.d
 order	serialobjectfactory	0x20b4c0	.data:??_R0?AVCFortressFlag@@@8	-	.data:??_R0?AVCTileTriggerTransition@@@8	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x210998	.data:??_R0?AVCPlay@@@8	-	.data:??_R0?AVCDemo@@@8	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x2109b0	.data:??_R0?AVCMulti@@@8	-	.data:??_R0?AVCPlay@@@8	-	the declarations in front of it: the records follow a table walk
-order	gruntzmgr	0x2109d0	.data:??_R0?AVCBootyState@@@8	-	.data:??_R0?AVCMulti@@@8	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x210a10	.data:??_R0?AVCHelpState@@@8	-	.data:??_R0?AVCSplashState@@@8	-	the declarations in front of it: the records follow a table walk
 order	gruntzmgr	0x210a30	.data:??_R0?AVCMenuState@@@8	-	.data:??_R0?AVCHelpState@@@8	-	the declarations in front of it: the records follow a table walk
-order	gruntzmgr	0x210a78	.data:??_R0?AVCAttract@@@8	-	.data:??_R0?AVCCreditsState@@@8	-	the declarations in front of it: the records follow a table walk
-order	gruntzmgr	0x210a98	.data:??_R0?AVCState@@@8	-	.data:??_R0?AVCAttract@@@8	-	the declarations in front of it: the records follow a table walk
+order	gruntzmgr	0x210a50	.data:??_R0?AVCCreditsState@@@8	-	.data:??_R0?AVCMenuState@@@8	-	the declarations in front of it: the records follow a table walk
+order	gruntzmgr	0x210ab8	.data:??_R0?AVCMultiBootyState@@@8	-	.data:??_R0?AVCState@@@8	-	the declarations in front of it: the records follow a table walk
 order	play	0x212620	.data:??_C@_0GD@JPOJ@Input?$DN?$CFi?0?5Activate?$DN?$CFi?0?5Deact?$DN?$CFi?0@	.data:??_C@_08JJGA@Stage?5?$CFd?$AA@	.data:?g_warpX@@3HA	-	where the compiler first needs it
 order	gruntzstatusbar	0x214038	.data:??_R0?AVCSBI_Image@@@8	.data:??_R0?AVCSBI_MenuItem@@@8	.data:??_C@_0O@DJJE@GAME_DESTRUCT?$AA@	-	the declarations in front of it: the records follow a table walk
 order	gruntzstatusbar	0x214390	.data:??_R0?AVCSBI_GruntMachine@@@8	.data:??_R0?AVCSBI_WellGoo@@@8	.data:??_R0?AVCSBI_WarlordHead@@@8	-	the declarations in front of it: the records follow a table walk
