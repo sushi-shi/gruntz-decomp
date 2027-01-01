@@ -25,4 +25,27 @@ inline void CUserLogic::BuildLogicTypeTable(CDynamic* obj) {
     }
 }
 
+RVA(0x00008b50, 0x3)
+inline void CUserLogic::StepBehavior(char* animationActName) {}
+
+RVA(0x00008b70, 0x3)
+inline void CUserLogic::ProcessState(u32) {}
+
+RVA(0x00008b90, 0x40)
+inline void CUserLogic::FinalizeStep(char*) {
+    if (m_deferredCallback == NULL) {
+        return;
+    }
+    if (m_gatedCallback != NULL && m_logicRecord->EventCode() == m_gatedCallbackCode) {
+        (this->*m_gatedCallback)();
+        m_gatedCallback = NULL;
+    }
+    (this->*m_deferredCallback)();
+    m_deferredCallback = NULL;
+    m_gatedCallbackCode = IDX(ACT_NONE);
+}
+
+RVA(0x00008be0, 0x1)
+inline CWapX::~CWapX() {}
+
 #endif // GRUNTZ_LOGICTYPETABLEINLINE_H

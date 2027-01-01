@@ -183,12 +183,6 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "userlogic"
-source = "src/Gruntz/UserLogic.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
-
-[[unit]]
 unit = "mainmenubuilder"
 source = "src/Gruntz/MainMenuBuilder.cpp"
 flags = "cpp-rtti"

@@ -271,8 +271,7 @@ public:
         m_wwdObject = static_cast<CSprite*>(obj);
         m_ownerLogicRecord = obj->GetLogicRecord();
     }
-    RVA(0x00008be0, 0x1)
-    ~CWapX() {}
+    ~CWapX();
 
     i32 Archive(CArchiver* archive, i32 mode, u32 unusedTypeId, long object);
 
