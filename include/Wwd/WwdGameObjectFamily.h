@@ -48,11 +48,11 @@ public:
 
     virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object);
 
-    void Notify(CDynamic* p);
+    void NotifyHit(CDynamic* p);
     void NotifyAttack(CDynamic* target);
-    i32 NotifyCollision(CDynamic* other) {
-        m_hitOther = other;
-        LogicRecordDispatchFn dispatch = m_collisionLogic->GetDispatch();
+    i32 NotifyBump(CDynamic* other) {
+        m_bumpSource = other;
+        LogicRecordDispatchFn dispatch = m_bumpLogic->GetDispatch();
         return dispatch(this);
     }
 
@@ -131,7 +131,7 @@ public:
     i32 AttackBits(CDynamic* target) const {
         return static_cast<i32>(target->m_objectType) & IDX(m_attackTypeMask);
     }
-    i32 CollisionBits(CDynamic* target) const {
+    i32 BumpBits(CDynamic* target) const {
         return static_cast<i32>(target->m_objectType) & IDX(m_collMask);
     }
     RECT& ExtentAt(const i32& x, const i32& y, RECT& bounds) const {
@@ -147,7 +147,7 @@ public:
         return bounds;
     }
 
-    b32 ExtentsOverlapAt(const i32& x, const i32& y, CDynamic* b, RECT& bounds) const {
+    b32 MoveRectsOverlapAt(const i32& x, const i32& y, CDynamic* b, RECT& bounds) const {
         const RECT& aBounds = ExtentAt(x, y, bounds);
         i32 bLeft = b->m_screenX + b->m_extent.left;
         i32 bTop = b->m_extent.top + b->m_screenY;
@@ -184,7 +184,7 @@ public:
 
     i32 m_sortKey;
 
-    POSITION m_posCache;
+    POSITION m_listPos;
 
     CLogic* const& GetLogicRecord() const {
         return m_logicRecord;
@@ -195,14 +195,14 @@ public:
     CDynamic* m_hitSource;
     CLogic* m_attackLogic;
     CDynamic* m_attackTarget;
-    CLogic* m_collisionLogic;
-    CDynamic* m_hitOther;
+    CLogic* m_bumpLogic;
+    CDynamic* m_bumpSource;
 
     CDynamic* m_carrier;
 
     WwdRegion m_region;
 
-    WwdDirtyRect m_shadow;
+    WwdDirtyRect m_lastDirty;
 
     CString m_name;
 

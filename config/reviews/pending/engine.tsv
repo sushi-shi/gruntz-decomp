@@ -248,7 +248,7 @@ names	method:CDynamicMgr::GetHeadPosition	keep	MFC's word for it
 names	method:CDynamicMgr::GetList	keep	accessor of m_list
 names	method:CDynamicMgr::HeadChild	keep	ours: the first active object; nobody calls it
 names	method:CDynamicMgr::InsertSorted	keep	ours: by the sort key
-names	method:CDynamicMgr::InvalidateChildShadows	keep	ours: follows m_shadow
+names	method:CDynamicMgr::InvalidateChildShadows	rename:InvalidateLastDirtyRects	done: follows m_lastDirty
 names	method:CDynamicMgr::IsKindUnique	rename:IsIdUnique	done: compares m_id; no caller
 names	method:CDynamicMgr::IsReady	rename:Init	the override of CWapObj::IsReady, whose retail name is Init
 names	method:CDynamicMgr::LoadObjects	keep	ours: makes the objects of a save game
@@ -438,3 +438,11 @@ constants	call:c:@S@CSprite@F@SetImageOffset#I#I#:argument:2	keep	no offset
 constants	value:c:@S@CAniAdvanceCursor@FI@m_recordIndex	keep	the first record, and the second after a loop
 constants	value:c:@S@CSprite@F@GetFrameIndex#1/via:+[1]	arithmetic	the frame behind the first
 constants	value:c:@S@CSprite@F@GetFrameIndex#1/via:-[1]	arithmetic	the frame in front of the last
+names	method:CDynamic::Notify	rename:NotifyHit	done: applies hit damage or runs the hit logic; only CDynamicMgr calls it
+names	method:CDynamic::NotifyCollision	rename:NotifyBump	done: runs the bump logic; the game registers it as LogicBump
+names	field:CDynamic::m_hitOther	rename:m_bumpSource	done: set by NotifyBump, as m_hitSource is by NotifyHit
+names	field:CDynamic::m_collisionLogic	rename:m_bumpLogic	done: made by EnsureBumpLogic; the game registers it as LogicBump
+names	field:CDynamic::m_posCache	rename:m_listPos	done: the object's POSITION in its owner's list
+names	method:CDynamic::ExtentsOverlapAt	rename:MoveRectsOverlapAt	done: the editors' Move Rect of two objects
+names	method:CDynamic::CollisionBits	rename:BumpBits	done: pair of HitBits and AttackBits
+names	field:CDynamic::m_shadow	rename:m_lastDirty	done: the dirty rectangle of the frame before

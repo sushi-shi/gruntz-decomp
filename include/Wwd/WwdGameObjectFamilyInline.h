@@ -81,12 +81,12 @@ RVA(0x0015b390, 0x128)
 inline CDynamic::CDynamic(CWap* owner, i32 id, i32 objectFlags)
     : CRenderState(owner, id, objectFlags) {
     m_screenX = COORD_UNSET;
-    m_posCache = NULL;
+    m_listPos = NULL;
     m_logicRecord = new CLogic(owner, id, 0);
     m_carrier = NULL;
     m_hitLogic = NULL;
     m_attackLogic = NULL;
-    m_collisionLogic = NULL;
+    m_bumpLogic = NULL;
     m_objectId = g_wwdObjIdCounter++;
 }
 
@@ -109,16 +109,16 @@ inline void CDynamic::Unload() {
         delete m_attackLogic;
         m_attackLogic = NULL;
     }
-    if (m_collisionLogic) {
-        delete m_collisionLogic;
-        m_collisionLogic = NULL;
+    if (m_bumpLogic) {
+        delete m_bumpLogic;
+        m_bumpLogic = NULL;
     }
-    m_shadow.Reset();
+    m_lastDirty.Reset();
     CRenderState::Unload();
 }
 
 RVA(0x0015b650, 0x4d)
-inline void CDynamic::Notify(CDynamic* p) {
+inline void CDynamic::NotifyHit(CDynamic* p) {
     if (HasFlags(WWD_GAME_OBJECT_FLAG_AUTO_HIT_DAMAGE)) {
         SetHealth(GetHealth() - p->GetDamage());
         if (GetHealth() <= 0) {

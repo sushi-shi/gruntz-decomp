@@ -88,7 +88,7 @@ b32 CSprite::SetSoundCueByName(const char* name) {
 
 RVA(0x00150660, 0x49)
 void CSprite::BltDirty(CVirtPage* dst, CVirtPage* src) {
-    m_shadow = m_dirty;
+    m_lastDirty = m_dirty;
     if (m_dirty.m_armed != -1) {
         RECT* r = &m_dirty.m_rect;
         dst->GetSurface()->BltFast(r->left, r->top, src->GetSurface(), r, DDBLTFAST_WAIT);
@@ -98,10 +98,10 @@ void CSprite::BltDirty(CVirtPage* dst, CVirtPage* src) {
 
 RVA(0x001506b0, 0x1ec)
 void CSprite::BltDirtyEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) {
-    if (m_dirty.IsValid() && m_shadow.IsValid()) {
+    if (m_dirty.IsValid() && m_lastDirty.IsValid()) {
         RECT ir;
-        if (IntersectRect(&ir, &m_dirty.m_rect, &m_shadow.m_rect)) {
-            UnionRect(&ir, &m_dirty.m_rect, &m_shadow.m_rect);
+        if (IntersectRect(&ir, &m_dirty.m_rect, &m_lastDirty.m_rect)) {
+            UnionRect(&ir, &m_dirty.m_rect, &m_lastDirty.m_rect);
             CPoint pos;
             CSize size;
             pos = CPoint(ir.left, ir.top);
@@ -109,32 +109,32 @@ void CSprite::BltDirtyEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restore
             dst->BlitDirtyRect(src, pos, size);
         } else {
             dst->BlitDirtyRect(src, m_dirty.m_position, m_dirty.m_size);
-            dst->BlitDirtyRect(src, m_shadow.m_position, m_shadow.m_size);
+            dst->BlitDirtyRect(src, m_lastDirty.m_position, m_lastDirty.m_size);
         }
     } else if (m_dirty.IsValid()) {
         dst->BlitDirtyRect(src, m_dirty.m_position, m_dirty.m_size);
-    } else if (m_shadow.IsValid()) {
-        dst->BlitDirtyRect(src, m_shadow.m_position, m_shadow.m_size);
+    } else if (m_lastDirty.IsValid()) {
+        dst->BlitDirtyRect(src, m_lastDirty.m_position, m_lastDirty.m_size);
     }
 }
 
 RVA(0x001508a0, 0x117)
 void CSprite::BltDirtyRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* restoreSrc) {
-    if (m_dirty.IsValid() && m_shadow.IsValid()) {
+    if (m_dirty.IsValid() && m_lastDirty.IsValid()) {
         RECT ir;
-        if (IntersectRect(&ir, &m_dirty.m_rect, &m_shadow.m_rect)) {
-            UnionRect(&ir, &m_dirty.m_rect, &m_shadow.m_rect);
+        if (IntersectRect(&ir, &m_dirty.m_rect, &m_lastDirty.m_rect)) {
+            UnionRect(&ir, &m_dirty.m_rect, &m_lastDirty.m_rect);
             CPoint pos(ir.left, ir.top);
             CSize size(ir.right - ir.left + 1, ir.bottom - ir.top + 1);
             dst->BlitDirtyRect(src, pos, size);
         } else {
             dst->BlitDirtyRect(src, m_dirty.m_position, m_dirty.m_size);
-            dst->BlitDirtyRect(src, m_shadow.m_position, m_shadow.m_size);
+            dst->BlitDirtyRect(src, m_lastDirty.m_position, m_lastDirty.m_size);
         }
     } else if (m_dirty.IsValid()) {
         dst->BlitDirtyRect(src, m_dirty.m_position, m_dirty.m_size);
-    } else if (m_shadow.IsValid()) {
-        dst->BlitDirtyRect(src, m_shadow.m_position, m_shadow.m_size);
+    } else if (m_lastDirty.IsValid()) {
+        dst->BlitDirtyRect(src, m_lastDirty.m_position, m_lastDirty.m_size);
     }
 }
 
@@ -287,10 +287,10 @@ b32 CDynamic::Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) {
     }
     m_hitLogic = NULL;
     m_attackLogic = NULL;
-    m_collisionLogic = NULL;
+    m_bumpLogic = NULL;
     m_hitSource = NULL;
     m_attackTarget = NULL;
-    m_hitOther = NULL;
+    m_bumpSource = NULL;
     m_objectType = WWD_OBJECT_TYPE_NONE;
     m_hitTypeFlags = WWD_OBJECT_TYPE_NONE;
     m_attackTypeMask = WWD_OBJECT_TYPE_NONE;
@@ -359,16 +359,16 @@ b32 CDynamic::EnsureBumpLogic(CLogic* logicTemplate) {
     if (logicTemplate == NULL) {
         return false;
     }
-    if (m_collisionLogic != NULL) {
-        m_collisionLogic->Unload();
+    if (m_bumpLogic != NULL) {
+        m_bumpLogic->Unload();
     } else {
-        m_collisionLogic = new CLogic(m_world, m_id);
+        m_bumpLogic = new CLogic(m_world, m_id);
     }
-    if (m_collisionLogic == NULL) {
+    if (m_bumpLogic == NULL) {
         return false;
     }
 
-    return m_collisionLogic->Init(logicTemplate->GetDispatch(), 0);
+    return m_bumpLogic->Init(logicTemplate->GetDispatch(), 0);
 }
 
 RVA(0x00151110, 0x35)
@@ -441,7 +441,7 @@ b32 CDynamic::Serialize(CArchiver* ar) {
         return false;
     }
 
-    ar->Write(&m_shadow, sizeof(m_shadow));
+    ar->Write(&m_lastDirty, sizeof(m_lastDirty));
 
     char tmp[SERIAL_NAME_LEN];
     memset(tmp, 0, sizeof(tmp));
@@ -506,8 +506,8 @@ b32 CDynamic::Serialize(CArchiver* ar) {
     ar->Write(tmp, SERIAL_NAME_LEN);
 
     memset(tmp, 0, sizeof(tmp));
-    if (m_collisionLogic != NULL) {
-        strcpy(tmp, GetWorld()->GetLogicRegistry()->FindLogicTypeKey(m_collisionLogic));
+    if (m_bumpLogic != NULL) {
+        strcpy(tmp, GetWorld()->GetLogicRegistry()->FindLogicTypeKey(m_bumpLogic));
     }
     ar->Write(tmp, SERIAL_NAME_LEN);
     return true;
@@ -519,7 +519,7 @@ b32 CDynamic::Deserialize(CArchiver* ar) {
         return false;
     }
 
-    ar->Read(&m_shadow, sizeof(m_shadow));
+    ar->Read(&m_lastDirty, sizeof(m_lastDirty));
 
     char name[SERIAL_NAME_LEN];
     ar->Read(name, SERIAL_NAME_LEN);

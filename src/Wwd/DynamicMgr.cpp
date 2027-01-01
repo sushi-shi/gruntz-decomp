@@ -340,11 +340,11 @@ void CDynamicMgr::BltDirtyChildRegions(CVirtPage* dst, CVirtPage* src, CVirtPage
 }
 
 RVA(0x00159d90, 0x1c)
-void CDynamicMgr::InvalidateChildShadows() {
+void CDynamicMgr::InvalidateLastDirtyRects() {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
         CDynamic* obj = NextChild(pos);
-        obj->m_shadow.Invalidate();
+        obj->m_lastDirty.Invalidate();
     }
 }
 
@@ -356,7 +356,7 @@ void CDynamicMgr::RemoveAndDelete(CDynamic* obj) {
         delete obj;
         return;
     }
-    m_list.RemoveAt(obj->m_posCache);
+    m_list.RemoveAt(obj->m_listPos);
     m_registeredGameObjectsById.RemoveKey(WwdKey(obj));
     m_activeGameObjectsById.RemoveKey(WwdKey(obj));
     delete obj;
@@ -367,14 +367,14 @@ void CDynamicMgr::RemoveAndDelete(CDynamic* obj) {
 RVA(0x00159e10, 0x2e)
 void CDynamicMgr::ReinsertSorted(CDynamic* obj) {
     obj->ClearFlags(IDX(WWD_GAME_OBJECT_FLAG_SORT_PENDING));
-    m_list.RemoveAt(obj->m_posCache);
+    m_list.RemoveAt(obj->m_listPos);
     InsertSorted(obj, false);
 }
 
 RVA(0x00159e40, 0xaa)
 void CDynamicMgr::InsertSorted(CDynamic* obj, b32 addToMaps) {
     if (obj->HasFlags(WWD_GAME_OBJECT_FLAG_UNREGISTERED)) {
-        obj->m_posCache = NULL;
+        obj->m_listPos = NULL;
         return;
     }
     if (addToMaps) {
@@ -387,11 +387,11 @@ void CDynamicMgr::InsertSorted(CDynamic* obj, b32 addToMaps) {
         POSITION cur = pos;
         CDynamic* data = NextChild(pos);
         if (data->GetSortKey() > key && !data->HasFlags(WWD_GAME_OBJECT_FLAG_SORT_PENDING)) {
-            obj->m_posCache = m_list.InsertBefore(cur, obj);
+            obj->m_listPos = m_list.InsertBefore(cur, obj);
             return;
         }
     }
-    obj->m_posCache = m_list.AddTail(obj);
+    obj->m_listPos = m_list.AddTail(obj);
 }
 
 RVA(0x00159ef0, 0x5)
@@ -417,7 +417,7 @@ inline void CDynamicMgr::CollideObjects(CDynamic* first, CDynamic* second) {
                 second->NotifyAttack(first);
             }
             if (hit) {
-                first->Notify(second);
+                first->NotifyHit(second);
             }
         }
     }
@@ -430,7 +430,7 @@ inline void CDynamicMgr::CollideObjects(CDynamic* first, CDynamic* second) {
                 first->NotifyAttack(second);
             }
             if (hit) {
-                second->Notify(first);
+                second->NotifyHit(first);
             }
         }
     }

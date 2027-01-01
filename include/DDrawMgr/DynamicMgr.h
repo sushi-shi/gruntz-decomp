@@ -39,7 +39,7 @@ public:
 
     virtual void BltDirtyChildrenEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc);
     virtual void BltDirtyChildRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* restoreSrc);
-    virtual void InvalidateChildShadows();
+    virtual void InvalidateLastDirtyRects();
     virtual void DestroyChildren();
     virtual void CollideBroadcast();
 

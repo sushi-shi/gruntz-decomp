@@ -49,57 +49,57 @@ void CDotObject::Render(CVirtPage* dst) {
 RVA(0x001661d0, 0xc2)
 void CDotObject::BltDirty(CVirtPage* dst, CVirtPage* src) {
 
-    m_shadow = m_dirty;
-    if (m_shadow.IsValid()) {
-        u8 pixel = src->GetSurface()->GetPixel(m_shadow.m_position.x, m_shadow.m_position.y);
-        dst->GetSurface()->PutPixel(m_shadow.m_position.x, m_shadow.m_position.y, pixel);
+    m_lastDirty = m_dirty;
+    if (m_lastDirty.IsValid()) {
+        u8 pixel = src->GetSurface()->GetPixel(m_lastDirty.m_position.x, m_lastDirty.m_position.y);
+        dst->GetSurface()->PutPixel(m_lastDirty.m_position.x, m_lastDirty.m_position.y, pixel);
         m_dirty.Invalidate();
     }
 }
 
 RVA(0x001662a0, 0x1fa)
 void CDotObject::BltDirtyEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) {
-    if (m_dirty.IsValid() && m_shadow.IsValid()) {
-        i32 dx = abs(m_dirty.m_position.x - m_shadow.m_position.x) + 1;
-        i32 dy = abs(m_dirty.m_position.y - m_shadow.m_position.y) + 1;
+    if (m_dirty.IsValid() && m_lastDirty.IsValid()) {
+        i32 dx = abs(m_dirty.m_position.x - m_lastDirty.m_position.x) + 1;
+        i32 dy = abs(m_dirty.m_position.y - m_lastDirty.m_position.y) + 1;
         if (dx > 0x20 || dy > 0x20) {
             dst->BlitDirtyRect(src, m_dirty.m_position, m_dirty.m_size);
-            dst->BlitDirtyRect(src, m_shadow.m_position, m_shadow.m_size);
+            dst->BlitDirtyRect(src, m_lastDirty.m_position, m_lastDirty.m_size);
         } else {
-            i32 left = min(m_dirty.m_position.x, m_shadow.m_position.x);
-            i32 top = min(m_dirty.m_position.y, m_shadow.m_position.y);
+            i32 left = min(m_dirty.m_position.x, m_lastDirty.m_position.x);
+            i32 top = min(m_dirty.m_position.y, m_lastDirty.m_position.y);
             CPoint pos(left, top);
             CSize size(dx, dy);
             dst->BlitDirtyRect(src, pos, size);
         }
     } else if (m_dirty.IsValid()) {
         dst->BlitDirtyRect(src, m_dirty.m_position, m_dirty.m_size);
-    } else if (m_shadow.IsValid()) {
-        dst->BlitDirtyRect(src, m_shadow.m_position, m_shadow.m_size);
+    } else if (m_lastDirty.IsValid()) {
+        dst->BlitDirtyRect(src, m_lastDirty.m_position, m_lastDirty.m_size);
     }
 }
 
 RVA(0x001664a0, 0x133)
 void CDotObject::BltDirtyRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* restoreSrc) {
-    if (m_dirty.IsValid() && m_shadow.IsValid()) {
+    if (m_dirty.IsValid() && m_lastDirty.IsValid()) {
         const POINT& dirtyPos = m_dirty.m_position;
-        const POINT& shadowPos = m_shadow.m_position;
-        i32 dx = abs(m_dirty.m_position.x - m_shadow.m_position.x) + 1;
-        i32 dy = abs(m_dirty.m_position.y - m_shadow.m_position.y) + 1;
+        const POINT& shadowPos = m_lastDirty.m_position;
+        i32 dx = abs(m_dirty.m_position.x - m_lastDirty.m_position.x) + 1;
+        i32 dy = abs(m_dirty.m_position.y - m_lastDirty.m_position.y) + 1;
         if (dx > 0x20 || dy > 0x20) {
             dst->BlitDirtyRect(src, dirtyPos, m_dirty.m_size);
-            dst->BlitDirtyRect(src, shadowPos, m_shadow.m_size);
+            dst->BlitDirtyRect(src, shadowPos, m_lastDirty.m_size);
         } else {
-            i32 left = min(m_dirty.m_position.x, m_shadow.m_position.x);
-            i32 top = min(m_dirty.m_position.y, m_shadow.m_position.y);
+            i32 left = min(m_dirty.m_position.x, m_lastDirty.m_position.x);
+            i32 top = min(m_dirty.m_position.y, m_lastDirty.m_position.y);
             CPoint pos(left, top);
             CSize size(dx, dy);
             dst->BlitDirtyRect(src, pos, size);
         }
     } else if (m_dirty.IsValid()) {
         dst->BlitDirtyRect(src, m_dirty.m_position, m_dirty.m_size);
-    } else if (m_shadow.IsValid()) {
-        dst->BlitDirtyRect(src, m_shadow.m_position, m_shadow.m_size);
+    } else if (m_lastDirty.IsValid()) {
+        dst->BlitDirtyRect(src, m_lastDirty.m_position, m_lastDirty.m_size);
     }
 }
 
@@ -166,7 +166,7 @@ b32 CContainerObject::AddChild(CDynamic* child) {
     if (pos == NULL) {
         return false;
     }
-    child->m_posCache = pos;
+    child->m_listPos = pos;
     return true;
 }
 
@@ -189,7 +189,7 @@ b32 CContainerObject::RemoveChild(CDynamic* child) {
     if (child == NULL) {
         return false;
     }
-    POSITION pos = child->m_posCache;
+    POSITION pos = child->m_listPos;
     if (pos == NULL) {
         return false;
     }
