@@ -202,8 +202,8 @@ CGruntCreationPoint::CGruntCreationPoint(CDynamic* obj) : CUserLogic(obj), CWapX
 
     i32 idx;
     if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
-        if (g_gameReg->m_players[m_object->m_smarts].m_active != false) {
-            idx = IDX(g_gameReg->m_players[m_object->m_smarts].m_color);
+        if (g_gameReg->GetPlayer(m_object->GetSmarts()).IsActive() != false) {
+            idx = IDX(g_gameReg->GetPlayerColor(m_object->GetSmarts()));
         } else {
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             // Retail leaves the inactive-player shade index unassigned.

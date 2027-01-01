@@ -111,6 +111,11 @@ public:
         return m_players[playerIndex];
     }
 
+    ColorTint GetPlayerColor(i32 playerIndex) {
+        VERIFY(playerIndex >= 0 && playerIndex < PLAYER_SLOT_COUNT);
+        return m_players[playerIndex].GetColor();
+    }
+
     CGruntMgr* GetGruntMgr() {
         return m_gruntMgr;
     }
