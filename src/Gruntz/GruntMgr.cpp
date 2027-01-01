@@ -1066,30 +1066,12 @@ b32 CGruntMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
 
 RVA(0x0006da60, 0x27)
 void CGruntMgr::EnqueueGuardBegin(i32 playerIndex, i32 unitIndex) {
-    g_gameReg->GetCommandMgr()->EnqueueSingle(
-        true,
-        playerIndex,
-        unitIndex,
-        static_cast<char>(IDX(PLAYERCMD_GUARD_BEGIN)),
-        0,
-        0,
-        0,
-        0
-    );
+    g_gameReg->GetCommandMgr()->BeginGuard(playerIndex, unitIndex);
 }
 
 RVA(0x0006daa0, 0x27)
 void CGruntMgr::EnqueueGuardEnd(i32 playerIndex, i32 unitIndex) {
-    g_gameReg->GetCommandMgr()->EnqueueSingle(
-        true,
-        playerIndex,
-        unitIndex,
-        static_cast<char>(IDX(PLAYERCMD_GUARD_END)),
-        0,
-        0,
-        0,
-        0
-    );
+    g_gameReg->GetCommandMgr()->EndGuard(playerIndex, unitIndex);
 }
 
 RVA(0x0006dae0, 0x4f9)
@@ -3316,27 +3298,11 @@ void CGruntMgr::EnqueueSelectedMove(b32 isLocalCommand, i32 targetX, i32 targetY
         }
     }
     if (count == 1) {
-        g_gameReg->GetCommandMgr()->EnqueueSingle(
-            isLocalCommand,
-            playerIndex,
-            unitIndices[0],
-            static_cast<char>(IDX(PLAYERCMD_MOVE)),
-            static_cast<i16>(targetX),
-            static_cast<i16>(targetY),
-            0,
-            0
-        );
+        g_gameReg->GetCommandMgr()
+            ->Move(isLocalCommand, playerIndex, unitIndices[0], targetX, targetY);
     } else {
-        g_gameReg->GetCommandMgr()->EnqueueMulti(
-            isLocalCommand,
-            playerIndex,
-            count,
-            unitIndices,
-            static_cast<char>(IDX(PLAYERCMD_MOVE)),
-            static_cast<i16>(targetX),
-            static_cast<i16>(targetY),
-            0
-        );
+        g_gameReg->GetCommandMgr()
+            ->Move(isLocalCommand, playerIndex, count, unitIndices, targetX, targetY);
     }
 }
 
@@ -3365,51 +3331,19 @@ void CGruntMgr::EnqueueSelectedToolUse(
     }
     if (count == 1) {
         if (targetIsGrunt != false) {
-            g_gameReg->GetCommandMgr()->EnqueueSingle(
-                isLocalCommand,
-                playerIndex,
-                unitIndices[0],
-                static_cast<char>(IDX(PLAYERCMD_USE_TOOL_ON_GRUNT)),
-                static_cast<i16>(targetX),
-                static_cast<i16>(targetY),
-                0,
-                0
-            );
+            g_gameReg->GetCommandMgr()
+                ->UseToolOnGrunt(isLocalCommand, playerIndex, unitIndices[0], targetX, targetY);
         } else {
-            g_gameReg->GetCommandMgr()->EnqueueSingle(
-                isLocalCommand,
-                playerIndex,
-                unitIndices[0],
-                static_cast<char>(IDX(PLAYERCMD_USE_TOOL_AT_POINT)),
-                static_cast<i16>(targetX),
-                static_cast<i16>(targetY),
-                0,
-                0
-            );
+            g_gameReg->GetCommandMgr()
+                ->UseToolAtPoint(isLocalCommand, playerIndex, unitIndices[0], targetX, targetY);
         }
     } else {
         if (targetIsGrunt != false) {
-            g_gameReg->GetCommandMgr()->EnqueueMulti(
-                isLocalCommand,
-                playerIndex,
-                count,
-                unitIndices,
-                static_cast<char>(IDX(PLAYERCMD_USE_TOOL_ON_GRUNT)),
-                static_cast<i16>(targetX),
-                static_cast<i16>(targetY),
-                0
-            );
+            g_gameReg->GetCommandMgr()
+                ->UseToolOnGrunt(isLocalCommand, playerIndex, count, unitIndices, targetX, targetY);
         } else {
-            g_gameReg->GetCommandMgr()->EnqueueMulti(
-                isLocalCommand,
-                playerIndex,
-                count,
-                unitIndices,
-                static_cast<char>(IDX(PLAYERCMD_USE_TOOL_AT_POINT)),
-                static_cast<i16>(targetX),
-                static_cast<i16>(targetY),
-                0
-            );
+            g_gameReg->GetCommandMgr()
+                ->UseToolAtPoint(isLocalCommand, playerIndex, count, unitIndices, targetX, targetY);
         }
     }
 }
@@ -3827,29 +3761,17 @@ b32 CGruntMgr::HandleTargetSelection(
                 i32 hitUnitIndex = hit->GetUnitIndex();
                 i32 selectedUnitIndex = selectedGrunt->GetUnitIndex();
                 i32 selectedPlayerIndex = selectedGrunt->GetPlayerIndex();
-                g_gameReg->GetCommandMgr()->EnqueueSingle(
-                    true,
+                g_gameReg->GetCommandMgr()->UseToyOnGrunt(
                     selectedPlayerIndex,
                     selectedUnitIndex,
-                    static_cast<char>(IDX(PLAYERCMD_USE_TOY_ON_GRUNT)),
                     hitPlayerIndex,
-                    hitUnitIndex,
-                    0,
-                    0
+                    hitUnitIndex
                 );
             } else {
                 i32 selectedUnitIndex = selectedGrunt->GetUnitIndex();
                 i32 selectedPlayerIndex = selectedGrunt->GetPlayerIndex();
-                g_gameReg->GetCommandMgr()->EnqueueSingle(
-                    true,
-                    selectedPlayerIndex,
-                    selectedUnitIndex,
-                    static_cast<char>(IDX(PLAYERCMD_USE_TOY_AT_POINT)),
-                    targetX,
-                    targetY,
-                    0,
-                    0
-                );
+                g_gameReg->GetCommandMgr()
+                    ->UseToyAtPoint(selectedPlayerIndex, selectedUnitIndex, targetX, targetY);
             }
             if (showCursor == false) {
                 return true;
@@ -5601,27 +5523,9 @@ b32 CGruntMgr::StopSelectedGruntz() {
         } while (pos != NULL);
     }
     if (count == 1) {
-        g_gameReg->GetCommandMgr()->EnqueueSingle(
-            true,
-            playerIndex,
-            static_cast<char>(unitIndices[0]),
-            static_cast<char>(IDX(PLAYERCMD_STOP)),
-            0,
-            0,
-            0,
-            0
-        );
+        g_gameReg->GetCommandMgr()->Stop(playerIndex, unitIndices[0]);
     } else {
-        g_gameReg->GetCommandMgr()->EnqueueMulti(
-            true,
-            playerIndex,
-            count,
-            unitIndices,
-            static_cast<char>(IDX(PLAYERCMD_STOP)),
-            0,
-            0,
-            0
-        );
+        g_gameReg->GetCommandMgr()->Stop(playerIndex, count, unitIndices);
     }
     return true;
 }

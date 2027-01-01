@@ -6,6 +6,8 @@
 #include <Gruntz/GruntzCommand.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
+#include <Gruntz/PickupType.h>
+#include <Gruntz/PlayerCommandKind.h>
 #include <Ints.h>
 
 class CGruntzMgr;
@@ -24,47 +26,156 @@ public:
 
     void RecycleQueuedCommands();
 
-    void EnqueueSingle(
-        b32 isLocalCommand,
-        u8 playerIndex,
-        u8 unitIndex,
-        u8 commandKind,
-        u16 targetXOrPlayerIndex,
-        u16 targetYOrUnitIndex,
-        u8 pickupType,
-        u8 scheduleSlot
-    ) {
+    void PlaceGrunt(u8 playerIndex, u16 x, u16 y) {
+        AddCommand(true, playerIndex, 0, IDX(PLAYERCMD_PLACE_GRUNT), x, y, IDX(PICKUP_NONE), 0);
+    }
+    void GiveTool(u8 playerIndex, u8 unitIndex, u8 tool) {
+        AddCommand(true, playerIndex, unitIndex, IDX(PLAYERCMD_GIVE_TOOL), 0, 0, tool, 0);
+    }
+    void Move(b32 isLocalCommand, u8 playerIndex, u8 unitIndex, u16 x, u16 y) {
         AddCommand(
             isLocalCommand,
             playerIndex,
             unitIndex,
-            commandKind,
-            targetXOrPlayerIndex,
-            targetYOrUnitIndex,
-            pickupType,
-            scheduleSlot
+            IDX(PLAYERCMD_MOVE),
+            x,
+            y,
+            IDX(PICKUP_NONE),
+            0
         );
     }
-
-    void EnqueueMulti(
+    void Move(b32 isLocalCommand, u8 playerIndex, u8 unitCount, u8* unitIndices, u16 x, u16 y) {
+        AddCommand(
+            isLocalCommand,
+            playerIndex,
+            unitCount,
+            unitIndices,
+            IDX(PLAYERCMD_MOVE),
+            x,
+            y,
+            0
+        );
+    }
+    void UseToolAtPoint(b32 isLocalCommand, u8 playerIndex, u8 unitIndex, u16 x, u16 y) {
+        AddCommand(
+            isLocalCommand,
+            playerIndex,
+            unitIndex,
+            IDX(PLAYERCMD_USE_TOOL_AT_POINT),
+            x,
+            y,
+            IDX(PICKUP_NONE),
+            0
+        );
+    }
+    void UseToolAtPoint(
         b32 isLocalCommand,
         u8 playerIndex,
         u8 unitCount,
         u8* unitIndices,
-        u8 commandKind,
-        u16 targetXOrPlayerIndex,
-        u16 targetYOrUnitIndex,
-        u8 scheduleSlot
+        u16 x,
+        u16 y
     ) {
         AddCommand(
             isLocalCommand,
             playerIndex,
             unitCount,
             unitIndices,
-            commandKind,
-            targetXOrPlayerIndex,
-            targetYOrUnitIndex,
-            scheduleSlot
+            IDX(PLAYERCMD_USE_TOOL_AT_POINT),
+            x,
+            y,
+            0
+        );
+    }
+    void UseToolOnGrunt(
+        b32 isLocalCommand,
+        u8 playerIndex,
+        u8 unitIndex,
+        u16 targetPlayerIndex,
+        u16 targetUnitIndex
+    ) {
+        AddCommand(
+            isLocalCommand,
+            playerIndex,
+            unitIndex,
+            IDX(PLAYERCMD_USE_TOOL_ON_GRUNT),
+            targetPlayerIndex,
+            targetUnitIndex,
+            IDX(PICKUP_NONE),
+            0
+        );
+    }
+    void UseToolOnGrunt(
+        b32 isLocalCommand,
+        u8 playerIndex,
+        u8 unitCount,
+        u8* unitIndices,
+        u16 targetPlayerIndex,
+        u16 targetUnitIndex
+    ) {
+        AddCommand(
+            isLocalCommand,
+            playerIndex,
+            unitCount,
+            unitIndices,
+            IDX(PLAYERCMD_USE_TOOL_ON_GRUNT),
+            targetPlayerIndex,
+            targetUnitIndex,
+            0
+        );
+    }
+    void UseToyAtPoint(u8 playerIndex, u8 unitIndex, u16 x, u16 y) {
+        AddCommand(
+            true,
+            playerIndex,
+            unitIndex,
+            IDX(PLAYERCMD_USE_TOY_AT_POINT),
+            x,
+            y,
+            IDX(PICKUP_NONE),
+            0
+        );
+    }
+    void UseToyOnGrunt(u8 playerIndex, u8 unitIndex, u16 targetPlayerIndex, u16 targetUnitIndex) {
+        AddCommand(
+            true,
+            playerIndex,
+            unitIndex,
+            IDX(PLAYERCMD_USE_TOY_ON_GRUNT),
+            targetPlayerIndex,
+            targetUnitIndex,
+            IDX(PICKUP_NONE),
+            0
+        );
+    }
+    void Stop(u8 playerIndex, u8 unitIndex) {
+        AddCommand(true, playerIndex, unitIndex, IDX(PLAYERCMD_STOP), 0, 0, IDX(PICKUP_NONE), 0);
+    }
+    void Stop(u8 playerIndex, u8 unitCount, u8* unitIndices) {
+        AddCommand(true, playerIndex, unitCount, unitIndices, IDX(PLAYERCMD_STOP), 0, 0, 0);
+    }
+    void BeginGuard(u8 playerIndex, u8 unitIndex) {
+        AddCommand(
+            true,
+            playerIndex,
+            unitIndex,
+            IDX(PLAYERCMD_GUARD_BEGIN),
+            0,
+            0,
+            IDX(PICKUP_NONE),
+            0
+        );
+    }
+    void EndGuard(u8 playerIndex, u8 unitIndex) {
+        AddCommand(
+            true,
+            playerIndex,
+            unitIndex,
+            IDX(PLAYERCMD_GUARD_END),
+            0,
+            0,
+            IDX(PICKUP_NONE),
+            0
         );
     }
 
@@ -77,16 +188,6 @@ public:
     b32 Save(CArchiver* stream);
 
     b32 Load(CArchiver* stream);
-
-    void EnqueuePlaceGruntAtScreenPoint(
-        b32 isLocalCommand,
-        u8 playerIndex,
-        u16 screenX,
-        u16 screenY,
-        u8 scheduleSlot
-    ) {
-        AddCommand(isLocalCommand, playerIndex, screenX, screenY, scheduleSlot);
-    }
 
     RVA(0x00085bd0, 0x56)
     ~CCommandMgr() {

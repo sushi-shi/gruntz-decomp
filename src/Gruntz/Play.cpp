@@ -183,26 +183,6 @@ GZ_ENUM_CONST_BEGIN(EdgeScrollLayout)
     MAX_SCROLL_STEP_PX = 100
 GZ_ENUM_CONST_END(EdgeScrollLayout)
 
-static inline void
-EnqueuePlaceGrunt(CCommandMgr* commandMgr, u8 playerIndex, u16 targetX, u16 targetY) {
-    commandMgr
-        ->EnqueueSingle(true, playerIndex, 0, IDX(PLAYERCMD_PLACE_GRUNT), targetX, targetY, 0, 0);
-}
-
-static inline void
-EnqueueGiveTool(CCommandMgr* commandMgr, u8 playerIndex, u8 unitIndex, u8 pickupType) {
-    commandMgr->EnqueueSingle(
-        true,
-        playerIndex,
-        unitIndex,
-        IDX(PLAYERCMD_GIVE_TOOL),
-        0,
-        0,
-        pickupType,
-        0
-    );
-}
-
 DATA(0x00212610)
 i32 g_warpX = -1;
 DATA(0x00212614)
@@ -2019,8 +1999,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             if (!::PtInRect(&viewport, m_cursorX, m_cursorY)) {
                 return true;
             }
-            m_mgr->GetCommandMgr()
-                ->EnqueuePlaceGruntAtScreenPoint(true, g_curPlayer, m_cursorX, m_cursorY, 0);
+            m_mgr->GetCommandMgr()->AddCommand(true, g_curPlayer, m_cursorX, m_cursorY, 0);
             return true;
         }
 
@@ -2320,7 +2299,7 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
                     i32 startX;
                     i32 startY;
                     if (FindStartPointAt(worldX, worldY, &startX, &startY)) {
-                        EnqueuePlaceGrunt(m_mgr->GetCommandMgr(), g_curPlayer, startX, startY);
+                        m_mgr->GetCommandMgr()->PlaceGrunt(g_curPlayer, startX, startY);
                         placed = true;
                     }
                 }
@@ -2355,12 +2334,8 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
                             g_curPlayer
                         )
                         != NULL) {
-                        EnqueueGiveTool(
-                            m_mgr->GetCommandMgr(),
-                            playerIndex,
-                            unitIndex,
-                            m_selectedCursorId
-                        );
+                        m_mgr->GetCommandMgr()
+                            ->GiveTool(playerIndex, unitIndex, m_selectedCursorId);
                         m_playerCommandPending = true;
                         return true;
                     }
@@ -2380,12 +2355,8 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
                         &box
                     );
                     if (grunt != NULL && grunt->GetPlayerIndex() == g_curPlayer) {
-                        EnqueueGiveTool(
-                            m_mgr->GetCommandMgr(),
-                            playerIndex,
-                            unitIndex,
-                            m_selectedCursorId
-                        );
+                        m_mgr->GetCommandMgr()
+                            ->GiveTool(playerIndex, unitIndex, m_selectedCursorId);
                         return true;
                     }
                 }
@@ -2606,8 +2577,7 @@ b32 CPlay::OnLButtonDblClick(u16 keyFlags, i32 x, i32 y) {
                 if (!m_statusBar->ConsumeReadyGrunt()) {
                     return true;
                 }
-                EnqueuePlaceGrunt(
-                    m_mgr->GetCommandMgr(),
+                m_mgr->GetCommandMgr()->PlaceGrunt(
                     g_curPlayer,
                     (point.x & ~TILE_MASK_PX) + TILE_HALF_PX,
                     (point.y & ~TILE_MASK_PX) + TILE_HALF_PX
@@ -4244,7 +4214,7 @@ b32 CPlay::AddGruntz() {
             CPlayerSlot* player = &g_gameReg->GetPlayer(g_curPlayer);
             if (player != NULL && placedCount < player->GetMaxGruntz()) {
                 DECLARE_SNAPPED_SCREEN_PIXEL_PAIR(object, x, y)
-                EnqueuePlaceGrunt(m_mgr->GetCommandMgr(), object->GetSmarts(), x, y);
+                m_mgr->GetCommandMgr()->PlaceGrunt(object->GetSmarts(), x, y);
                 placedCount++;
             }
         }
@@ -4787,7 +4757,11 @@ b32 CPlay::AddObjects() {
                 validCount++;
                 object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             } else {
-                MODAL_REPORT_AT("Bad brickz at: x=%d, y=%d", object->GetScreenX(), object->GetScreenY());
+                MODAL_REPORT_AT(
+                    "Bad brickz at: x=%d, y=%d",
+                    object->GetScreenX(),
+                    object->GetScreenY()
+                );
                 return false;
             }
         } else if (dispatch == GruntPuddle) {
