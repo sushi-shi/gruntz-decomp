@@ -5,14 +5,16 @@ state only. What a count is: [the mechanism](../vc5/names-in-front.md); the
 command: [names in front](../tooling/names-in-front.md).
 
 Every function that is below 100 without a row of
-`config/exact/names-in-front.tsv`, tried with the next 512 counts of names in
-front of it and of names the back end made before it, with every further window of
-so many up to 65,000, with other keys for the names of headers, and with these
-together:
+`config/exact/names-in-front.tsv`, tried over the whole range of 65,536 values that a
+count can matter with: names in front of it, names the back end made before it,
+both together, and other keys for the names of headers
+([what a verdict covers](../tooling/names-in-front.md#the-command)):
 
 - **Exact with a count**: it has a row. Its source is right as far as its code
   can say; leave it alone. Scores here are those without the row, and *More than
-  ours* says how far the told counts are from those of our unit.
+  ours* says how far the nearest counts that make the function exact by itself
+  are from those of our unit. Functions that one number of names in front of
+  everything makes exact together have that number in common.
 - **Changes, never exact**: a count moves its code but none makes it retail's,
   so something else is wrong as well. Work from the best score: what still
   differs there is not the count. To see it, give `--try 'NAMES:MADE=FUNCTION'`
@@ -20,341 +22,368 @@ together:
   diagnose`, `semdiff`, `inline-trace` or `register-trace`.
 - **No count changes it**: the count is not its problem.
 
-217 functions in 73 units: 93 exact with a count, 60 change and are never exact, 64 do not change.
+*Names* and *Temporaries* say how many different pairs of its operands stand in
+an order that only hashes decide, with a name in them or with temporaries of
+the compiler alone. No count moves an order of temporaries. They are numbered as
+the function needs them, so if it is one of these that is wrong, another number
+of locals or expressions further up in the same function mends it: source work.
+With 0 and 0 no order of operands is open, and the difference is of another kind.
+
+**56 functions are below 100 with the table applied.** 35 of them change with a count and are never exact, 21 change with none. 1 of the 56 were exact before with the source that they have today (MAX 100); the other 55 are unproven.
+
+**The table has 87 rows and tells 48 numbers**: 87 of the 143 functions that are below 100 without it are exact with it.
+
+## By the best banked score
+
+**MAX below 100: 83.** 28 are exact with a count, so their source is proven: the build has the table, and a bank makes their MAX 100. 9 more score higher than their MAX with a count and are not exact. 46 do not.
+
+| Proven by a count | Function | MAX | With a count |
+| --- | --- | --- | --- |
+| battlezdefenderstep | `?StepDefenderUnit@CCompConAI@@QAEHPAVCGrunt@@@Z` | 99.29 | 100.00 |
+| butemgr | `?ScanTok@CButeMgr@@AAE_NXZ` | 99.66 | 100.00 |
+| chatmgr | `?DrawCenteredString@CChatMgr@@QAEHPAVCString@@PAUHDC__@@PAUtagRECT@@HHHHHHH@Z` | 94.61 | 100.00 |
+| cimage | `?BlitMirror@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 99.95 | 100.00 |
+| ddrawshadeblit | `?ConvertRow@CDDrawShadeBlit@@QAEXPAE0H@Z` | 93.07 | 100.00 |
+| ddrawshadeblit | `?ConvertRowDoubleMirrored@CDDrawShadeBlit@@QAEXPAE0HH@Z` | 97.59 | 100.00 |
+| dib | `?Fill@CDib@@QAEXE@Z` | 99.97 | 100.00 |
+| dib | `?Init@CDib@@QAEHPAUHDC__@@PAV1@PAVCDibPal@@@Z` | 99.73 | 100.00 |
+| dib | `?InitBmp@CDib@@QAEHPAEPAUHDC__@@K@Z` | 99.62 | 100.00 |
+| dynamicmgr | `?CollideBroadcast@CDynamicMgr@@UAEXXZ` | 99.93 | 100.00 |
+| dynamicmgr | `?ComputeChecksum@CDynamicMgr@@QAEHXZ` | 99.93 | 100.00 |
+| faderlight | `?RenderFrame@CFaderLight@@UAEXI@Z` | 99.08 | 100.00 |
+| fileimage | `?SaveBmp16@CDirectDrawSurface@@QAEHPADPAVCFileImagePal@@H@Z` | 99.94 | 100.00 |
+| fontrenderer | `?DrawGlyphRun@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@VCRect@@HHH@Z` | 94.42 | 100.00 |
+| fontrenderer | `?DrawWrapped@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@VCRect@@HHH@Z` | 99.45 | 100.00 |
+| gruntzmgr | `?Setup@CGruntzMgr@@UAEHPAVCGameWnd@@PAD@Z` | 99.75 | 100.00 |
+| hazardlogic | `?Stop@CSpotLight@@QAEHXZ` | 96.45 | 100.00 |
+| minimap | `?DrawRect@CMiniMap@@AAEXPAUtagRECT@@PAEG@Z` | 96.80 | 100.00 |
+| plane | `?Draw@CPlane@@QAEXPAVCVirtPage@@@Z` | 97.95 | 100.00 |
+| sbi_warlordhead | `?Draw@CSBI_WarlordHead@@UAEHXZ` | 99.84 | 100.00 |
+| shadetablecache | `?BlendTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HH@Z` | 99.26 | 100.00 |
+| shadetablecache | `?BrightRampTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HHHH@Z` | 87.53 | 100.00 |
+| shadetablecache | `?BrightenTable@CShadeTableCache@@QAEPAUCShadeTable@@M@Z` | 94.91 | 100.00 |
+| shadetablecache | `?Rgb444Table@CShadeTableCache@@QAEPAUCShadeTable@@XZ` | 83.52 | 100.00 |
+| worldmgr | `?IsOnFloor@CWorldMgr@@QAEHPAVCDynamic@@H@Z` | 99.99 | 100.00 |
+| worldmgr | `?IsOnGround@CWorldMgr@@QAEHPAVCDynamic@@H@Z` | 99.99 | 100.00 |
+| worldmgr | `?IsOnPlatform@CWorldMgr@@AAEHPAVCDynamic@@0HHH@Z` | 99.98 | 100.00 |
+| worldmgr | `?IsSolidAbove@CWorldMgr@@QAEHPAVCDynamic@@H@Z` | 99.98 | 100.00 |
+
+| More than MAX | Function | MAX | With a count |
+| --- | --- | --- | --- |
+| ddrawshadeblit | `?BlitShadedForward@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z` | 97.72 | 97.96 |
+| ddrawshadeblit | `?BlitShadedMirrored@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z` | 97.63 | 98.90 |
+| dirsurf | `?ShadeBlt@CDirectDrawSurface@@QAEHPAUtagRECT@@PAV1@0H@Z` | 86.34 | 98.67 |
+| grunt | `?SetFinalDestination@CGrunt@@QAEHUCoord@@HHHH@Z` | 92.75 | 99.98 |
+| gruntbehavior | `?PreprocessState@CGrunt@@UAEXPAD@Z` | 99.71 | 99.71 |
+| gruntmgr | `?OnMouseMove@CGruntMgr@@QAEHHH@Z` | 99.45 | 99.59 |
+| gruntzmgr | `?OnCommand@CGruntzMgr@@UAEHGIJ@Z` | 99.92 | 99.96 |
+| multimgr | `?CalcSyncCRC@CMultiMgr@@QAEKXZ` | 99.92 | 99.99 |
+| play | `?LoadScrollSpeedOptions@CPlay@@QAEHXZ` | 98.62 | 98.75 |
+
+**MAX 100 and not exact today: 60.** The table brings 59 back. 1 it does not:
+
+| Not a count | Function | MAX | Best with a count | Names | Temporaries |
+| --- | --- | --- | --- | --- | --- |
+| serialobjectfactory | `?GameSerializationCallback@@YAHPAVCWap@@PAVCArchiver@@W4SerialMode@@W4LogicTypeId@@PAX@Z` | 100.00 | 99.99 | 0 | 0 |
+
+## Names that are missing in front
+
+With so many names more in front of everything these functions are exact: 14 different numbers for the tree, chosen so that they are few. If names are missing in the headers of a unit, their number is one of those in the third column. That a number fits says little by itself, since a function with one open choice fits half of all numbers. It says more where few numbers fit.
+
+| Names more | Unit | All that fit this unit | Functions |
+| --- | --- | --- | --- |
+| 749 | battlezattackstep | 8 to 15, 24 to 31, 40 to 47, 56 to 63, 72 to 79, 88 to 95, 104 to 111, 120 to 127 and 120 runs more | `?PursueNearbyEnemy@CCompConAI@@QAEHPAVCGrunt@@@Z` |
+| 749 | chatmgr | 184 to 197, 202 to 205, 210 to 229, 234 to 237, 242 to 261, 266 to 269, 274 to 293, 298 to 301 and 28 runs more | `?DrawCursor@CChatMgr@@QAEHPAUHDC__@@PAUtagRECT@@@Z` `?DrawCenteredString@CChatMgr@@QAEHPAVCString@@PAUHDC__@@PAUtagRECT@@HHHHHHH@Z` |
+| 749 | compconai | 1, 3, 5, 7, 9, 11, 13, 15 and 1016 runs more | `?FindNearestEnemyInBox@CCompConAI@@QAEPAVCGrunt@@UCoord@@HH@Z` |
+| 749 | fadershape | 9 to 16, 25 to 32, 41 to 48, 73 to 80, 89 to 96, 105 to 112, 137 to 144, 153 to 160 and 92 runs more | `?RenderFrame@CFaderShape@@UAEXI@Z` |
+| 749 | fortresslogic | 24 to 279, 532 to 791, 1048 to 1303, 1556 to 1815 | `?Idle@CTeleporter@@QAEHXZ` |
+| 749 | gruntcombat | 65 to 320, 577 to 832, 1089 to 1344, 1601 to 1856 | `?HandleCombatContact@CGrunt@@QAEHHHHHH@Z` |
+| 749 | gruntindicatorlogic | 33 to 268, 545 to 780, 1057 to 1292, 1569 to 1804 | `?Idle@CGruntSelectedSprite@@QAEHXZ` `?Idle@CGruntPowerupSprite@@QAEHXZ` |
+| 749 | imageset | 4 to 7, 12 to 15, 20 to 23, 28 to 31, 36 to 39, 44 to 47, 52 to 55, 60 to 63 and 248 runs more | `?GetMemoryUsage@CImageSet@@QAEHH@Z` |
+| 749 | initlevel | 125 to 380, 637 to 892, 1149 to 1404, 1661 to 1916 | `?IsSameArea@CInitLevel@@QAEHH@Z` |
+| 749 | play | 361, 363, 365, 367, 369, 371, 373, 375 and 504 runs more | `?DrawCursor@CPlay@@IAEHPAVCVirtPage@@@Z` `?RandomizePlayerAssignments@CPlay@@QAEHXZ` |
+| 749 | projectile | 17 to 48, 81 to 112, 145 to 176, 209 to 240, 273 to 304, 337 to 368, 401 to 432, 465 to 496 and 24 runs more | `?Move@CProjectile@@UAEXXZ` |
+| 749 | sbi_menuitem | 4 to 6, 8 to 14, 20 to 22, 24 to 27, 36 to 38, 40 to 46, 52 to 54, 56 to 59 and 248 runs more | `?Draw@CSBI_MenuItem@@UAEHXZ` |
+| 749 | tiletriggerswitchlogic | 16 to 19, 22 to 47, 54 to 58, 80 to 83, 86 to 111, 118 to 122, 144 to 147, 150 to 175 and 88 runs more | `?Toggle@CTileTriggerLogic@@UAEHXZ` |
+| 749 | virtpage | 38 to 120, 166 to 249, 294 to 376, 422 to 504, 550 to 632, 678 to 761, 806 to 888, 934 to 1017 and 8 runs more | `?DrawCross@CVirtPage@@QAEXHH@Z` |
+| 749 | worldmgr | 196 to 378, 708 to 890, 1220 to 1402, 1732 to 1914 | `?CanLandOnPlatform@CWorldMgr@@AAEHPAVCDynamic@@0HHPAHH@Z` `?IsOnPlatform@CWorldMgr@@AAEHPAVCDynamic@@0HHH@Z` `?IsOnGround@CWorldMgr@@QAEHPAVCDynamic@@H@Z` `?IsOnFloor@CWorldMgr@@QAEHPAVCDynamic@@H@Z` `?IsSolidAbove@CWorldMgr@@QAEHPAVCDynamic@@H@Z` |
+| 749 | zbitsetfixup | 79 to 334, 591 to 846, 1103 to 1358, 1615 to 1870 | `?fixup@zBitSet@@AAEHI@Z` |
+| 313 | gruntmgr | 295 to 320, 807 to 832, 1319 to 1344, 1831 to 1856 | `?StepOnTile@CGruntMgr@@QAEHPAVCGrunt@@UCoord@@@Z` `?GetClosestEnemyGrunt@CGruntMgr@@QAEPAVCGrunt@@PAV2@@Z` `?DeselectAllGruntz@CGruntMgr@@QAEXXZ` `?UpdateCameraTracking@CGruntMgr@@QAEHXZ` `?CheckActionOptions@CGruntMgr@@QAEHHH@Z` `?CenterOnGruntz@CGruntMgr@@QAEHH@Z` `?ToggleToolTargeting@CGruntMgr@@QAEHXZ` `?ToggleToyTargeting@CGruntMgr@@QAEHXZ` |
+| 313 | menupage | 50 to 99, 178 to 227, 306 to 355, 434 to 483, 562 to 611, 690 to 739, 818 to 867, 946 to 995 and 8 runs more | `?Draw@CMenuPage@@QAEHPAVCVirtPage@@@Z` `?DrawMultiColumn@CMenuPage@@QAEHPAVCVirtPage@@@Z` |
+| 313 | minimap | 1, 3, 5, 7, 9, 11, 13, 15 and 444 runs more | `?DrawBorder@CMiniMap@@QAEXPAUtagRECT@@PAVCVirtPage@@G@Z` |
+| 313 | plane | 265 to 268, 281 to 284, 297 to 300, 313 to 316, 329 to 332, 345 to 348, 361 to 364, 377 to 380 and 28 runs more | `?Draw@CPlane@@QAEXPAVCVirtPage@@@Z` `?DeactivateDistantObjects@CPlane@@QAEHXZ` `?Save@CPlane@@QAEHPAVCArchiver@@@Z` |
+| 313 | savemgr | 151 to 393, 663 to 905, 1175 to 1417, 1687 to 1929 | `?Encode@CSaveMgr@@QAEHPAX@Z` `?Decode@CSaveMgr@@QAEHPAX@Z` |
+| 313 | sbi_warlordhead | 23 to 26, 87 to 90, 151 to 154, 183 to 186, 215 to 218, 279 to 282, 311 to 314, 343 to 346 and 36 runs more | `?Draw@CSBI_WarlordHead@@UAEHXZ` |
+| 1872 to 1875 | aniplayer | 2 to 3, 16 to 19, 34 to 35, 50 to 51, 66 to 67, 80 to 83, 98 to 99, 112 to 115 and 120 runs more | `?RenderCel@CAniPlayer@@QAEHXZ` |
+| 1872 to 1875 | battlezdefenderstep | 317 to 327, 329 to 372, 829 to 839, 841 to 884, 1341 to 1351, 1353 to 1396, 1853 to 1863, 1865 to 1908 | `?StepDefenderUnit@CCompConAI@@QAEHPAVCGrunt@@@Z` |
+| 1872 to 1875 | faderlight | 1835 to 1838, 1843 to 1846, 1851 to 1862, 1867 to 1878, 1883 to 1894, 1899 to 1902, 1907 to 1910, 1915 to 1926 and 10 runs more | `?RenderFrame@CFaderLight@@UAEXI@Z` |
+| 174 to 175 | ddrawshadeblit | 13 to 15, 21 to 23, 45 to 47, 53 to 55, 77 to 79, 85 to 87, 109 to 111, 117 to 119 and 56 runs more | `?ConvertRowDoubleMirrored@CDDrawShadeBlit@@QAEXPAE0HH@Z` |
+| 174 to 175 | dynamicmgr | 14 to 15, 22 to 23, 46 to 47, 54 to 55, 78 to 79, 86 to 87, 110 to 111, 118 to 119 and 120 runs more | `?CollideBroadcast@CDynamicMgr@@UAEXXZ` |
+| 174 to 175 | gruntbehavior | 150 to 159, 162 to 175, 178 to 191, 194 to 213, 278 to 287, 290 to 303, 306 to 319, 322 to 341 and 24 runs more | `?GruntInRadius@CGrunt@@QAEHHH@Z` `?SetEnter@CGrunt@@QAEHH@Z` |
+| 202 | dynamicmgr | 60 to 75, 188 to 203, 316 to 331, 444 to 459, 572 to 587, 700 to 715, 828 to 843, 956 to 971 and 8 runs more | `?ComputeChecksum@CDynamicMgr@@QAEHXZ` |
+| 202 | gruntzmgr | 10, 13, 19, 22 to 23, 34, 74, 77, 83 and 152 runs more | `?Setup@CGruntzMgr@@UAEHPAVCGameWnd@@PAD@Z` |
+| 202 | spriteref | 2, 7, 10, 15, 18, 23, 26, 31 and 476 runs more | `?Build@CGruntPalette@@QAEHPAVCShadeTableCache@@PAUCShadeTable@@W4ColorTint@@@Z` |
+| 220 | fileimage | 24 to 28, 88 to 92, 152 to 156, 216 to 220, 280 to 284, 344 to 348, 408 to 412, 472 to 476 and 24 runs more | `?SaveBmp16@CDirectDrawSurface@@QAEHPADPAVCFileImagePal@@H@Z` `?DecodePcx@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAXI@Z` |
+| 220 | gruntmgr | 8 to 10, 12 to 14, 16 to 18, 20 to 22, 24 to 26, 28 to 30, 32, 34 and 280 runs more | `?UseTool@CGruntMgr@@QAEHHHHH@Z` |
+| 220 | hazardlogic | 154, 156, 162, 164, 170, 172, 178, 180 and 120 runs more | `?Stop@CSpotLight@@QAEHXZ` `?Moving@CPathHazard@@UAEHXZ` |
+| 755 to 757 | fontrenderer | 727, 731 to 733, 735 to 737, 739 to 741, 743, 745, 747 to 749, 751 and 392 runs more | `?DrawGlyphRun@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@VCRect@@HHH@Z` `?DrawWrapped@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@VCRect@@HHH@Z` |
+| 755 to 757 | sbi_imagesetani | 5, 18 to 21, 37, 53, 69, 82 to 85, 101, 114 to 117 and 120 runs more | `?Draw@CSBI_ImageSetAni@@UAEHXZ` |
+| 755 to 757 | worldmgrmove | 4 to 6, 8, 10 to 11, 15 to 19, 36 to 38, 40, 42 to 43, 47 to 62 and 248 runs more | `?BroadPhase@CWorldMgr@@AAEHPAVCDynamic@@HH@Z` |
+| 2605 to 2606 | butemgr | 2092 to 2347, 2604 to 2859, 3116 to 3371, 3628 to 3883, 4140 to 4395, 4652 to 4907, 5164 to 5419, 5676 to 5931 and 4 runs more | `?ScanTok@CButeMgr@@AAE_NXZ` |
+| 2605 to 2606 | shadetablecache | 2461 to 2462, 2493 to 2494, 2509 to 2510, 2541 to 2542, 2557 to 2558, 2573 to 2574, 2589 to 2590, 2605 to 2606 and 294 runs more | `?BrightRampTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HHHH@Z` |
+| 1564 | cimage | 22 to 29, 38 to 45, 406 to 413, 422 to 429, 534 to 541, 550 to 557, 918 to 925, 934 to 941 and 8 runs more | `?BlitShadeInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` |
+| 1564 | minimap | 1564, 1580, 1596, 1612, 1628, 1644, 1676, 1692 and 6 runs more | `?Update@CMiniMap@@QAEHHH@Z` `?DrawRect@CMiniMap@@AAEXPAUtagRECT@@PAEG@Z` `?SetTileSet2Colors@CMiniMap@@AAEHXZ` `?SetTileSet5Colors@CMiniMap@@AAEHXZ` `?SetTileSet6Colors@CMiniMap@@AAEHXZ` `?SetTileSet7Colors@CMiniMap@@AAEHXZ` |
+| 254 | ddrawshadeblit | 254, 272 to 278, 286, 304 to 310, 382, 400 to 406, 414, 432 to 438 and 24 runs more | `?ConvertRow@CDDrawShadeBlit@@QAEXPAE0H@Z` |
+| 254 | dotobject | 126 to 127, 254 to 255, 382 to 383, 510 to 511, 638 to 639, 766 to 767, 894 to 895, 1022 to 1023 and 8 runs more | `?Render@CDotObject@@UAEXPAVCVirtPage@@@Z` |
+| 423 to 430 | dib | 265 to 270, 295 to 302, 327 to 328, 393 to 398, 423 to 430, 777 to 782, 807 to 814, 839 to 840 and 12 runs more | `?Init@CDib@@QAEHPAUHDC__@@PAV1@PAVCDibPal@@@Z` `?Fill@CDib@@QAEXE@Z` `?InitBmp@CDib@@QAEHPAEPAUHDC__@@K@Z` `?InitPcx@CDib@@QAEHPAEPAUHDC__@@K@Z` `?FillRect@CDib@@QAEXHHPAUtagRECT@@K@Z` |
+| 423 to 430 | tiletrigger | 108 to 237, 364 to 491, 620 to 749, 876 to 1003, 1132 to 1261, 1388 to 1515, 1644 to 1773, 1900 to 2027 | `?Unset@CCheckpointTrigger@@QAEHXZ` |
+| 421 | cimage | 421, 933, 1445, 1957 | `?RenderImage@CImage@@UAEXPAVCRenderState@@PAVCVirtPage@@@Z` `?BlitMirrorInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` `?BlitMirror@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` `?BlitInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` `?BlitShade@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` `?BlitShadeMirrorInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` `?BlitShadeMirror@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` |
+| 44 to 47 | sbi_imageset | 15, 31, 44 to 47, 63, 79, 95, 108 to 111, 127 and 106 runs more | `?Draw@CSBI_ImageSet@@UAEHXZ` |
+| 591 to 594 | shadetablecache | 482, 484, 564 to 565, 572 to 573, 578, 580 to 581, 588 to 589, 591 to 594 and 12 runs more | `?BlendTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HH@Z` `?Rgb444Table@CShadeTableCache@@QAEPAUCShadeTable@@XZ` `?BrightenTable@CShadeTableCache@@QAEPAUCShadeTable@@M@Z` |
 
 ## Exact with a count
 
-| Unit | Function | Without | More than ours |
-| --- | --- | --- | --- |
-| aniplayer | `?RenderCel@CAniPlayer@@QAEHXZ` | 77.15 | names +56 |
-| battlezattackstep | `?PursueNearbyEnemy@CCompConAI@@QAEHPAVCGrunt@@@Z` | 99.99 | names +11 |
-| butemgr | `?ScanTok@CButeMgr@@AAE_NXZ` | 99.66 | names +326 |
-| chatmgr | `?DrawCursor@CChatMgr@@QAEHPAUHDC__@@PAUtagRECT@@@Z` | 96.15 | names +342, headers 0 |
-| cimage | `?RenderImage@CImage@@UAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 99.91 | names +73 |
-| cimage | `?BlitMirrorInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 99.92 | names +20 |
-| cimage | `?BlitMirror@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 99.83 | names +339 |
-| cimage | `?BlitInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 99.88 | names +345 |
-| cimage | `?BlitShade@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 99.86 | names +341 |
-| cimage | `?BlitShadeMirrorInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 99.83 | names +22 |
-| cimage | `?BlitShadeMirror@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 99.93 | names +85 |
-| cimage | `?BlitShadeInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 99.89 | names +74 |
-| ddrawshadeblit | `?ConvertRowDoubleForward@CDDrawShadeBlit@@QAEXPAE0HH@Z` | 97.04 | names +155 |
-| ddrawshadeblit | `?ConvertRowDoubleMirrored@CDDrawShadeBlit@@QAEXPAE0HH@Z` | 97.59 | names +7 |
-| dib | `?Init@CDib@@QAEHPAUHDC__@@PAV1@PAVCDibPal@@@Z` | 99.73 | names +373 |
-| dib | `?Fill@CDib@@QAEXE@Z` | 99.97 | names +58 |
-| dib | `?InitBmp@CDib@@QAEHPAEPAUHDC__@@K@Z` | 99.62 | names +337 |
-| dirsurf | `?ShadeRect@CDirectDrawSurface@@QAEHHPAUtagRECT@@@Z` | 94.59 | names +145 |
-| dirsurf | `?Blit1624@CDirectDrawSurface@@QAEHPAEW4RasterRowOrder@@@Z` | 99.77 | names +27, headers 0 |
-| dotobject | `?Render@CDotObject@@UAEXPAVCVirtPage@@@Z` | 99.84 | made +94 |
-| dynamicmgr | `?CollideBroadcast@CDynamicMgr@@UAEXXZ` | 99.93 | names +6 |
-| dynamicmgr | `?ComputeChecksum@CDynamicMgr@@QAEHXZ` | 99.93 | names +91 |
-| fadershape | `?RenderFrame@CFaderShape@@UAEXI@Z` | 99.75 | names +21 |
-| fileimage | `?InitBmp@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAXHH@Z` | 99.91 | names +22 |
-| fileimage | `?DecodeBmp@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAXI@Z` | 99.83 | names +27 |
-| fileimage | `?InitPcx@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAXHH@Z` | 99.89 | names +5 |
-| fontrenderer | `?DrawWrapped@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@VCRect@@HHH@Z` | 99.45 | names +360 |
-| gruntbehavior | `?StartToyUseAnimation@CGrunt@@QAEHHH@Z` | 98.28 | names +361, made 0, headers 0 |
-| gruntbrickzstep | `?UpdateBrickz@CGrunt@@QAEHXZ` | 99.98 | names +43, made 0 |
-| gruntcombat | `?HandleCombatContact@CGrunt@@QAEHHHHHH@Z` | 97.55 | names +184 |
-| gruntdumbchaserstep | `?UpdateDumbChaser@CGrunt@@QAEHXZ` | 99.91 | names +156 |
-| gruntgauntletzstep | `?UpdateGauntletz@CGrunt@@QAEHXZ` | 99.11 | names +155, headers 0 |
-| grunthitandrunnerstep | `?StepHitAndRunnerBehavior@CGrunt@@QAEHXZ` | 99.94 | names +155, made 0 |
-| gruntindicatorlogic | `?Idle@CGruntSelectedSprite@@QAEHXZ` | 81.82 | made +357 |
-| gruntindicatorlogic | `?Idle@CGruntHealthSprite@@QAEHXZ` | 95.07 | names +224 |
-| gruntindicatorlogic | `?Idle@CGruntToySprite@@QAEHXZ` | 99.30 | made +317 |
-| gruntindicatorlogic | `?Idle@CGruntPowerupSprite@@QAEHXZ` | 89.82 | made +377 |
-| gruntmgr | `?PickGruntAtScreenPoint@CGruntMgr@@QAEPAVCGrunt@@HHPAH0H@Z` | 84.61 | names +1791, made 0 |
-| gruntmgr | `?StepOffTile@CGruntMgr@@QAEHPAVCGrunt@@UCoord@@@Z` | 94.74 | names +52 |
-| gruntmgr | `?CenterOnGruntz@CGruntMgr@@QAEHH@Z` | 99.87 | names 0, made +134 |
-| gruntscrollzstep | `?UpdateScrollz@CGrunt@@QAEHXZ` | 99.92 | names +160 |
-| gruntshovelzstep | `?UpdateShovelz@CGrunt@@QAEHXZ` | 99.98 | names +31, made 0 |
-| gruntsmartchaserstep | `?UpdateSmartChaser@CGrunt@@QAEHXZ` | 99.63 | names +124, made 0 |
-| gruntwandzstep | `?UpdateWandz@CGrunt@@QAEHXZ` | 99.91 | names +160 |
-| gruntzmgr | `?Setup@CGruntzMgr@@UAEHPAVCGameWnd@@PAD@Z` | 99.75 | names +19, headers 0 |
-| gruntzmgr | `?ScanObjectsInRect@CGruntzMgr@@QAEHHHPAUtagRECT@@HP6AHPAVCDynamic@@H@ZH@Z` | 91.95 | names +331 |
-| gruntzstatusbar | `?Update@CFlyingWarpStone@@QAEHK@Z` | 99.98 | names +7 |
-| hazardlogic | `?Stop@CSpotLight@@QAEHXZ` | 64.04 | names +4235 |
-| hazardlogic | `?Moving@CPathHazard@@UAEHXZ` | 99.99 | names +29, headers 0 |
-| imageset | `?GetMemoryUsage@CImageSet@@QAEHH@Z` | 99.96 | names +4 |
-| initlevel | `?IsSameArea@CInitLevel@@QAEHH@Z` | 58.50 | names +227 |
-| leveltimer | `?AddTime@CLevelTimer@@QAEXKK@Z` | 99.82 | names +11 |
-| mapmgr | `?DeleteClosed@CMapMgr@@IAEXXZ` | 99.92 | names +11 |
-| menupage | `?Draw@CMenuPage@@QAEHPAVCVirtPage@@@Z` | 99.98 | names +81 |
-| menupage | `?DrawMultiColumn@CMenuPage@@QAEHPAVCVirtPage@@@Z` | 99.98 | names +67 |
-| minimap | `?Update@CMiniMap@@QAEHHH@Z` | 97.86 | names +6, made 0 |
-| minimap | `?DrawBorderRaw@CMiniMap@@QAEXPAUtagRECT@@PADG@Z` | 88.89 | names +3584, made 0 |
-| minimap | `?DrawBorder@CMiniMap@@QAEXPAUtagRECT@@PAVCVirtPage@@G@Z` | 88.10 | names +230 |
-| minimap | `?SetTileSet1Colors@CMiniMap@@AAEHXZ` | 97.75 | headers -1 |
-| minimap | `?SetTileSet2Colors@CMiniMap@@AAEHXZ` | 96.80 | headers +2 |
-| minimap | `?SetTileSet3Colors@CMiniMap@@AAEHXZ` | 97.82 | headers -1 |
-| minimap | `?SetTileSet4Colors@CMiniMap@@AAEHXZ` | 96.06 | headers -1 |
-| minimap | `?SetTileSet5Colors@CMiniMap@@AAEHXZ` | 97.60 | headers +3 |
-| minimap | `?SetTileSet6Colors@CMiniMap@@AAEHXZ` | 97.84 | headers +3 |
-| minimap | `?SetTileSet7Colors@CMiniMap@@AAEHXZ` | 99.88 | headers +3 |
-| minimap | `?SetTileSet8Colors@CMiniMap@@AAEHXZ` | 99.48 | headers -1 |
-| plane | `?Load@CPlane@@QAEHPAVCArchiver@@@Z` | 99.98 | names +5 |
-| play | `?RandomizePlayerAssignments@CPlay@@QAEHXZ` | 99.85 | names +1 |
-| projectile | `?Move@CProjectile@@UAEXXZ` | 100.00 | names +25, headers 0 |
-| projectile | `?Move@CBoomerang@@UAEXXZ` | 99.95 | names +93 |
-| savemgr | `?Encode@CSaveMgr@@QAEHPAX@Z` | 83.71 | names +269 |
-| savemgr | `?Decode@CSaveMgr@@QAEHPAX@Z` | 83.76 | names +256 |
-| sbi_image | `?Draw@CSBI_Image@@UAEHXZ` | 74.04 | names +28 |
-| sbi_imageset | `?Draw@CSBI_ImageSet@@UAEHXZ` | 88.16 | names +36 |
-| sbi_imagesetani | `?Draw@CSBI_ImageSetAni@@UAEHXZ` | 99.87 | names +10 |
-| sbi_menuitem | `?Draw@CSBI_MenuItem@@UAEHXZ` | 92.04 | names +2 |
-| sbi_warlordhead | `?Draw@CSBI_WarlordHead@@UAEHXZ` | 96.42 | names +38 |
-| shadetablecache | `?BrightRampTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HHHH@Z` | 87.53 | names +2574 |
-| shadetablecache | `?BlendTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HH@Z` | 90.27 | names +417 |
-| shadetablecache | `?Rgb444Table@CShadeTableCache@@QAEPAUCShadeTable@@XZ` | 83.52 | names +75 |
-| shadetablecache | `?Palette16Table@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@@Z` | 99.75 | headers +3 |
-| tiletriggerswitchlogic | `?Toggle@CTileTriggerLogic@@UAEHXZ` | 99.63 | names +25 |
-| virtpage | `?DrawBox@CVirtPage@@QAEXPAUtagRECT@@H@Z` | 98.44 | names 0, made +294 |
-| virtpage | `?DrawCross@CVirtPage@@QAEXHH@Z` | 99.84 | names +185, made 0 |
-| worldmgr | `?ClimbUp@CWorldMgr@@AAEHPAVCDynamic@@HHH@Z` | 98.59 | names +289 |
-| worldmgr | `?CanLandOnPlatform@CWorldMgr@@AAEHPAVCDynamic@@0HHPAHH@Z` | 99.97 | names +212 |
-| worldmgr | `?IsOnPlatform@CWorldMgr@@AAEHPAVCDynamic@@0HHH@Z` | 99.98 | names +188 |
-| worldmgr | `?IsOnGround@CWorldMgr@@QAEHPAVCDynamic@@H@Z` | 99.99 | names +149 |
-| worldmgr | `?IsOnFloor@CWorldMgr@@QAEHPAVCDynamic@@H@Z` | 99.99 | names +144 |
-| worldmgr | `?IsSolidAbove@CWorldMgr@@QAEHPAVCDynamic@@H@Z` | 99.98 | names +139 |
-| worldmgr | `?GetTileAtFeet@CWorldMgr@@QAE?AW4TileCollisionKind@@PAVCDynamic@@H@Z` | 99.97 | names +337 |
-| worldmgr | `?GetTileAtHead@CWorldMgr@@QAE?AW4TileCollisionKind@@PAVCDynamic@@H@Z` | 99.97 | names +333 |
-| zbitsetfixup | `?fixup@zBitSet@@AAEHI@Z` | 95.21 | names +224 |
+| Unit | Function | Without | More than ours | Number |
+| --- | --- | --- | --- | --- |
+| aniplayer | `?RenderCel@CAniPlayer@@QAEHXZ` | 77.15 | all +17 | its own |
+| battlezattackstep | `?PursueNearbyEnemy@CCompConAI@@QAEHPAVCGrunt@@@Z` | 99.99 | all +11 | its own |
+| battlezdefenderstep | `?StepDefenderUnit@CCompConAI@@QAEHPAVCGrunt@@@Z` | 98.80 | all +350 | its own |
+| butemgr | `?ScanTok@CButeMgr@@AAE_NXZ` | 99.66 | all +2219 | its own |
+| chatmgr | `?DrawCenteredString@CChatMgr@@QAEHPAVCString@@PAUHDC__@@PAUtagRECT@@HHHHHHH@Z` | 94.61 | all +219 | of `?DrawCursor@CChatMgr@@QAEHPAUHDC__@@PAUtagRECT@@@Z` |
+| chatmgr | `?DrawCursor@CChatMgr@@QAEHPAUHDC__@@PAUtagRECT@@@Z` | 96.15 | all +189 | its own |
+| cimage | `?BlitInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 99.20 | all +304 | of `?RenderImage@CImage@@UAEXPAVCRenderState@@PAVCVirtPage@@@Z` |
+| cimage | `?BlitMirror@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 99.83 | all +298 | of `?RenderImage@CImage@@UAEXPAVCRenderState@@PAVCVirtPage@@@Z` |
+| cimage | `?BlitMirrorInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 99.87 | all +43 | of `?RenderImage@CImage@@UAEXPAVCRenderState@@PAVCVirtPage@@@Z` |
+| cimage | `?BlitShade@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 97.20 | all +300 | of `?RenderImage@CImage@@UAEXPAVCRenderState@@PAVCVirtPage@@@Z` |
+| cimage | `?BlitShadeInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 99.89 | all +33 | its own |
+| cimage | `?BlitShadeMirror@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 99.83 | all +44 | of `?RenderImage@CImage@@UAEXPAVCRenderState@@PAVCVirtPage@@@Z` |
+| cimage | `?BlitShadeMirrorInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 99.85 | all +45 | of `?RenderImage@CImage@@UAEXPAVCRenderState@@PAVCVirtPage@@@Z` |
+| cimage | `?RenderImage@CImage@@UAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 99.92 | all +32 | its own |
+| compconai | `?FindNearestEnemyInBox@CCompConAI@@QAEPAVCGrunt@@UCoord@@HH@Z` | 97.72 | all +1 | its own |
+| ddrawshadeblit | `?ConvertRow@CDDrawShadeBlit@@QAEXPAE0H@Z` | 93.05 | all +275 | its own |
+| ddrawshadeblit | `?ConvertRowDoubleMirrored@CDDrawShadeBlit@@QAEXPAE0HH@Z` | 97.59 | all +14 | its own |
+| dib | `?Fill@CDib@@QAEXE@Z` | 99.97 | all +40 | of `?Init@CDib@@QAEHPAUHDC__@@PAV1@PAVCDibPal@@@Z` |
+| dib | `?FillRect@CDib@@QAEXHHPAUtagRECT@@K@Z` | 66.44 | all +14 | of `?Init@CDib@@QAEHPAUHDC__@@PAV1@PAVCDibPal@@@Z` |
+| dib | `?Init@CDib@@QAEHPAUHDC__@@PAV1@PAVCDibPal@@@Z` | 99.73 | all +355 | its own |
+| dib | `?InitBmp@CDib@@QAEHPAEPAUHDC__@@K@Z` | 99.62 | all +319 | of `?Init@CDib@@QAEHPAUHDC__@@PAV1@PAVCDibPal@@@Z` |
+| dib | `?InitPcx@CDib@@QAEHPAEPAUHDC__@@K@Z` | 99.92 | all +10 | of `?Init@CDib@@QAEHPAUHDC__@@PAV1@PAVCDibPal@@@Z` |
+| dotobject | `?Render@CDotObject@@UAEXPAVCVirtPage@@@Z` | 99.84 | all +126 | its own |
+| dynamicmgr | `?CollideBroadcast@CDynamicMgr@@UAEXXZ` | 99.71 | all +14 | its own |
+| dynamicmgr | `?ComputeChecksum@CDynamicMgr@@QAEHXZ` | 99.85 | all +67 | its own |
+| faderlight | `?RenderFrame@CFaderLight@@UAEXI@Z` | 98.31 | all +1856 | its own |
+| fadershape | `?RenderFrame@CFaderShape@@UAEXI@Z` | 99.75 | all +12 | its own |
+| fileimage | `?DecodePcx@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAXI@Z` | 99.88 | all +11 | of `?SaveBmp16@CDirectDrawSurface@@QAEHPADPAVCFileImagePal@@H@Z` |
+| fileimage | `?SaveBmp16@CDirectDrawSurface@@QAEHPADPAVCFileImagePal@@H@Z` | 99.94 | all +24 | its own |
+| fontrenderer | `?DrawGlyphRun@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@VCRect@@HHH@Z` | 91.69 | all +103 | its own |
+| fontrenderer | `?DrawWrapped@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@VCRect@@HHH@Z` | 99.45 | all +360 | of `?DrawGlyphRun@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@VCRect@@HHH@Z` |
+| fortresslogic | `?Idle@CTeleporter@@QAEHXZ` | 98.91 | all +661 | its own |
+| gruntbehavior | `?GruntInRadius@CGrunt@@QAEHHH@Z` | 99.96 | all +83 | its own |
+| gruntbehavior | `?SetEnter@CGrunt@@QAEHH@Z` | 99.15 | all +276 | of `?GruntInRadius@CGrunt@@QAEHHH@Z` |
+| gruntcombat | `?HandleCombatContact@CGrunt@@QAEHHHHHH@Z` | 97.55 | all +192 | its own |
+| gruntindicatorlogic | `?Idle@CGruntPowerupSprite@@QAEHXZ` | 89.82 | all +168 | of `?Idle@CGruntSelectedSprite@@QAEHXZ` |
+| gruntindicatorlogic | `?Idle@CGruntSelectedSprite@@QAEHXZ` | 81.82 | all +148 | its own |
+| gruntmgr | `?CenterOnGruntz@CGruntMgr@@QAEHH@Z` | 94.73 | all +341 | of `?StepOnTile@CGruntMgr@@QAEHPAVCGrunt@@UCoord@@@Z` |
+| gruntmgr | `?CheckActionOptions@CGruntMgr@@QAEHHH@Z` | 95.75 | all +712 | of `?StepOnTile@CGruntMgr@@QAEHPAVCGrunt@@UCoord@@@Z` |
+| gruntmgr | `?DeselectAllGruntz@CGruntMgr@@QAEXXZ` | 99.39 | all +302 | of `?StepOnTile@CGruntMgr@@QAEHPAVCGrunt@@UCoord@@@Z` |
+| gruntmgr | `?GetClosestEnemyGrunt@CGruntMgr@@QAEPAVCGrunt@@PAV2@@Z` | 99.98 | all +78 | of `?StepOnTile@CGruntMgr@@QAEHPAVCGrunt@@UCoord@@@Z` |
+| gruntmgr | `?StepOnTile@CGruntMgr@@QAEHPAVCGrunt@@UCoord@@@Z` | 97.94 | all +64 | its own |
+| gruntmgr | `?ToggleToolTargeting@CGruntMgr@@QAEHXZ` | 91.40 | all +277 | of `?StepOnTile@CGruntMgr@@QAEHPAVCGrunt@@UCoord@@@Z` |
+| gruntmgr | `?ToggleToyTargeting@CGruntMgr@@QAEHXZ` | 99.73 | all +246 | of `?StepOnTile@CGruntMgr@@QAEHPAVCGrunt@@UCoord@@@Z` |
+| gruntmgr | `?UpdateCameraTracking@CGruntMgr@@QAEHXZ` | 99.14 | all +238 | of `?StepOnTile@CGruntMgr@@QAEHPAVCGrunt@@UCoord@@@Z` |
+| gruntmgr | `?UseTool@CGruntMgr@@QAEHHHHH@Z` | 98.76 | all +17 | its own |
+| gruntzmgr | `?Setup@CGruntzMgr@@UAEHPAVCGameWnd@@PAD@Z` | 99.75 | all +22 | its own |
+| hazardlogic | `?Moving@CPathHazard@@UAEHXZ` | 99.99 | all +46 | of `?Stop@CSpotLight@@QAEHXZ` |
+| hazardlogic | `?Stop@CSpotLight@@QAEHXZ` | 92.72 | all +156 | its own |
+| imageset | `?GetMemoryUsage@CImageSet@@QAEHH@Z` | 99.96 | all +5 | its own |
+| initlevel | `?IsSameArea@CInitLevel@@QAEHH@Z` | 58.50 | all +252 | its own |
+| menupage | `?Draw@CMenuPage@@QAEHPAVCVirtPage@@@Z` | 99.98 | all +81 | its own |
+| menupage | `?DrawMultiColumn@CMenuPage@@QAEHPAVCVirtPage@@@Z` | 99.98 | all +67 | of `?Draw@CMenuPage@@QAEHPAVCVirtPage@@@Z` |
+| minimap | `?DrawBorder@CMiniMap@@QAEXPAUtagRECT@@PAVCVirtPage@@G@Z` | 69.09 | all +1 | its own |
+| minimap | `?DrawRect@CMiniMap@@AAEXPAUtagRECT@@PAEG@Z` | 96.80 | all +1558 | of `?Update@CMiniMap@@QAEHHH@Z` |
+| minimap | `?SetTileSet2Colors@CMiniMap@@AAEHXZ` | 99.31 | all +11 | of `?Update@CMiniMap@@QAEHHH@Z` |
+| minimap | `?SetTileSet5Colors@CMiniMap@@AAEHXZ` | 99.97 | all +12 | of `?Update@CMiniMap@@QAEHHH@Z` |
+| minimap | `?SetTileSet6Colors@CMiniMap@@AAEHXZ` | 99.93 | all +12 | of `?Update@CMiniMap@@QAEHHH@Z` |
+| minimap | `?SetTileSet7Colors@CMiniMap@@AAEHXZ` | 99.97 | all +12 | of `?Update@CMiniMap@@QAEHHH@Z` |
+| minimap | `?Update@CMiniMap@@QAEHHH@Z` | 97.81 | all +24 | its own |
+| plane | `?DeactivateDistantObjects@CPlane@@QAEHXZ` | 99.93 | all +9 | of `?Draw@CPlane@@QAEXPAVCVirtPage@@@Z` |
+| plane | `?Draw@CPlane@@QAEXPAVCVirtPage@@@Z` | 97.95 | all +333 | its own |
+| plane | `?Save@CPlane@@QAEHPAVCArchiver@@@Z` | 99.98 | all +2 | of `?Draw@CPlane@@QAEXPAVCVirtPage@@@Z` |
+| play | `?DrawCursor@CPlay@@IAEHPAVCVirtPage@@@Z` | 99.98 | all +616 | its own |
+| play | `?RandomizePlayerAssignments@CPlay@@QAEHXZ` | 99.85 | all +1 | of `?DrawCursor@CPlay@@IAEHPAVCVirtPage@@@Z` |
+| projectile | `?Move@CProjectile@@UAEXXZ` | 100.00 | all +40 | its own |
+| savemgr | `?Decode@CSaveMgr@@QAEHPAX@Z` | 83.76 | all +273 | of `?Encode@CSaveMgr@@QAEHPAX@Z` |
+| savemgr | `?Encode@CSaveMgr@@QAEHPAX@Z` | 83.71 | all +286 | its own |
+| sbi_imageset | `?Draw@CSBI_ImageSet@@UAEHXZ` | 87.84 | all +5 | its own |
+| sbi_imagesetani | `?Draw@CSBI_ImageSetAni@@UAEHXZ` | 99.73 | all +19 | its own |
+| sbi_menuitem | `?Draw@CSBI_MenuItem@@UAEHXZ` | 74.07 | all +11 | its own |
+| sbi_warlordhead | `?Draw@CSBI_WarlordHead@@UAEHXZ` | 96.42 | all +24 | its own |
+| shadetablecache | `?BlendTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HH@Z` | 99.26 | all +544 | its own |
+| shadetablecache | `?BrightRampTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HHHH@Z` | 87.53 | all +2461 | its own |
+| shadetablecache | `?BrightenTable@CShadeTableCache@@QAEPAUCShadeTable@@M@Z` | 94.91 | all +16 | of `?BlendTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HH@Z` |
+| shadetablecache | `?Rgb444Table@CShadeTableCache@@QAEPAUCShadeTable@@XZ` | 83.52 | all +74 | of `?BlendTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HH@Z` |
+| spriteref | `?Build@CGruntPalette@@QAEHPAVCShadeTableCache@@PAUCShadeTable@@W4ColorTint@@@Z` | 96.47 | all +2 | its own |
+| tiletrigger | `?Unset@CCheckpointTrigger@@QAEHXZ` | 98.36 | all +180 | its own |
+| tiletriggerswitchlogic | `?Toggle@CTileTriggerLogic@@UAEHXZ` | 99.63 | all +34 | its own |
+| virtpage | `?DrawCross@CVirtPage@@QAEXHH@Z` | 99.84 | all +207 | its own |
+| worldmgr | `?CanLandOnPlatform@CWorldMgr@@AAEHPAVCDynamic@@0HHPAHH@Z` | 99.97 | all +331 | its own |
+| worldmgr | `?IsOnFloor@CWorldMgr@@QAEHPAVCDynamic@@H@Z` | 99.99 | all +263 | of `?CanLandOnPlatform@CWorldMgr@@AAEHPAVCDynamic@@0HHPAHH@Z` |
+| worldmgr | `?IsOnGround@CWorldMgr@@QAEHPAVCDynamic@@H@Z` | 99.99 | all +268 | of `?CanLandOnPlatform@CWorldMgr@@AAEHPAVCDynamic@@0HHPAHH@Z` |
+| worldmgr | `?IsOnPlatform@CWorldMgr@@AAEHPAVCDynamic@@0HHH@Z` | 99.98 | all +307 | of `?CanLandOnPlatform@CWorldMgr@@AAEHPAVCDynamic@@0HHPAHH@Z` |
+| worldmgr | `?IsSolidAbove@CWorldMgr@@QAEHPAVCDynamic@@H@Z` | 99.98 | all +258 | of `?CanLandOnPlatform@CWorldMgr@@AAEHPAVCDynamic@@0HHPAHH@Z` |
+| worldmgrmove | `?BroadPhase@CWorldMgr@@AAEHPAVCDynamic@@HH@Z` | 99.82 | all +54 | its own |
+| zbitsetfixup | `?fixup@zBitSet@@AAEHI@Z` | 95.21 | all +206 | its own |
 
 ## Changes, never exact
 
-| Unit | Function | Now | Best | With |
-| --- | --- | --- | --- | --- |
-| battlezdefenderstep | `?StepDefenderUnit@CCompConAI@@QAEHPAVCGrunt@@@Z` | 99.28 | 99.99 | 51465:53236 |
-| battlezspystep | `?UpdateSpyzGrunt@CCompConAI@@QAEHPAVCGrunt@@@Z` | 95.00 | 95.00 | as it is |
-| bootystate | `?Init@CMultiBootyState@@UAEHPAVCGruntzMgr@@HH@Z` | 99.02 | 99.10 | 62423:68400 |
-| chatmgr | `?DrawCenteredString@CChatMgr@@QAEHPAVCString@@PAUHDC__@@PAUtagRECT@@HHHHHHH@Z` | 93.64 | 97.82 | 60400:62266 |
-| compconai | `?UpdateAllGruntz@CCompConAI@@QAEHXZ` | 97.38 | 97.51 | 65520:66218 |
-| compconai | `?FindNearestEnemyInBox@CCompConAI@@QAEPAVCGrunt@@HHHH@Z` | 83.35 | 83.36 | 62815:69086 |
-| compconai | `?ResolveArrival@CCompConAI@@QAEHPAVCGrunt@@@Z` | 87.89 | 87.90 | 65573:69686 |
-| compconai | `?SendTeammateToSwitch@CCompConAI@@QAEHPAVCGrunt@@HHH@Z` | 93.82 | 93.82 | as it is |
-| ddrawshadeblit | `?EncodeRle16@CDDrawShadeBlit@@QAEPAEPBE@Z` | 97.82 | 97.82 | as it is |
-| ddrawshadeblit | `?BlitShadedForward@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z` | 93.86 | 95.62 | 39923:41534 |
-| ddrawshadeblit | `?BlitShadedMirrored@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z` | 94.65 | 95.70 | 39997:41823 |
-| ddrawshadeblit | `?ConvertRow@CDDrawShadeBlit@@QAEXPAE0H@Z` | 89.85 | 96.85 | 40157:41898 |
-| ddrawshadeblit | `?ConvertRowMirrored@CDDrawShadeBlit@@QAEXPAE0H@Z` | 89.29 | 90.73 | 40415:41934 |
-| dirsurf | `?FlipVertical@CDirectDrawSurface@@QAEXXZ` | 92.47 | 92.47 | as it is |
-| dirsurf | `?ShadeBlt@CDirectDrawSurface@@QAEHPAUtagRECT@@PAV1@0H@Z` | 86.34 | 98.67 | 39262:40660 |
-| faderflat | `?RenderFrame@CFaderFlat@@UAEXI@Z` | 99.27 | 99.27 | as it is |
-| faderlight | `?RenderFrame@CFaderLight@@UAEXI@Z` | 98.53 | 99.44 | 39496:40352 |
-| fileimage | `?SaveBmp16@CDirectDrawSurface@@QAEHPADPAVCFileImagePal@@H@Z` | 98.47 | 98.47 | as it is |
-| fontrenderer | `?DrawGlyphRun@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@VCRect@@HHH@Z` | 91.65 | 99.96 | 38399:39203 |
-| grunt | `?MoveTo@CGrunt@@QAEHUCoord@@HHHH@Z` | 92.75 | 99.96 | 64257:69366 |
-| grunt | `?StepGruntMovement@CGrunt@@QAEHXZ` | 81.93 | 81.93 | as it is |
-| grunt | `?Init@CGrunt@@QAEHPAVCGruntMgr@@HHHHHHHHHPAUtagRECT@@H@Z` | 97.23 | 97.23 | as it is |
-| grunt | `?StepToyMovement@CGrunt@@QAEHXZ` | 96.89 | 96.89 | as it is |
-| gruntbehavior | `?StepBehavior@CGrunt@@UAEXPAD@Z` | 95.65 | 95.65 | 63807:132713 |
-| gruntbehavior | `?FinalizeStep@CGrunt@@UAEXPAD@Z` | 98.55 | 98.55 | as it is |
-| gruntbehavior | `?Move@CGrunt@@UAEXXZ` | 97.63 | 99.96 | 64256:69476 |
-| gruntbehavior | `?SegmentCrossesRect@CGrunt@@QAEHPAUtagRECT@@PAUtagPOINT@@1@Z` | 92.20 | 97.34 | 64349:71770 |
-| gruntbehavior | `?SetUsingItem@CGrunt@@QAEHHH@Z` | 96.30 | 96.30 | as it is |
-| gruntbehavior | `?GruntInRadius@CGrunt@@QAEHHH@Z` | 99.55 | 99.59 | 65150:74298 |
-| gruntcombat | `?ApplyCombatHitEffects@CGrunt@@QAEHW4PickupType@@HHHHHH0@Z` | 96.89 | 96.89 | as it is |
-| gruntgooberzstep | `?UpdateGooberz@CGrunt@@QAEHXZ` | 99.65 | 99.65 | as it is |
-| gruntmgr | `?StepOnTile@CGruntMgr@@QAEHPAVCGrunt@@UCoord@@@Z` | 98.73 | 98.73 | as it is |
-| gruntmgr | `?UseTool@CGruntMgr@@QAEHHHHH@Z` | 99.53 | 99.53 | as it is |
-| gruntmgr | `?FindDetourStep@@YG?AVCDirection@@PAVCGrunt@@HHHHW4GruntDirection@@PAUCoord@@PAH@Z` | 99.60 | 99.60 | as it is |
-| gruntmgr | `?GruntUsingItem@CGruntMgr@@QAEHHHHHHH@Z` | 86.79 | 86.79 | as it is |
-| gruntmgr | `?OnMouseMove@CGruntMgr@@QAEHHH@Z` | 88.93 | 88.94 | 66564:73654 |
-| gruntmgr | `?OnAction@CGruntMgr@@QAEHHHHHHHH@Z` | 99.85 | 99.85 | as it is |
-| gruntmgr | `?ExplodeBomb@CGruntMgr@@QAEHHHHH@Z` | 99.90 | 99.90 | as it is |
-| gruntzmapmgr | `?Init@CGruntzMapMgr@@QAEHKK@Z` | 98.58 | 98.58 | as it is |
-| gruntzmgr | `?OnCommand@CGruntzMgr@@UAEHGIJ@Z` | 99.92 | 99.96 | 66905:72630 |
-| gruntzstatusbar | `?AddSelectedTabItems@CGruntzStatusBar@@QAEHXZ` | 98.08 | 98.08 | as it is |
-| hazardlogic | `?Idle@CRollingBall@@QAEHXZ` | 99.37 | 99.37 | as it is |
-| imagepolyclip | `?PolyIsConvexCW@@YAHPAUClipVtx@@H@Z` | 98.20 | 98.20 | as it is |
-| imagepolyclip | `?DrawTexturedPolygon@@YAHPAUClipVtx@@HPAVCDirectDrawSurface@@1HH@Z` | 99.16 | 99.16 | as it is |
-| mapmgr | `?FindPath@CMapMgr@@UAEHHHHHPAVCPtrList@@HHH@Z` | 98.13 | 98.18 | 60028:61890 |
-| mapmgr | `?ExpandNeighbor@CMapMgr@@IAEHPAUPATHNODE@@HHHH@Z` | 91.91 | 91.95 | 60063:61928 |
-| multi | `?ProcessMessage@CMulti@@QAEHKPAXK@Z` | 99.97 | 99.97 | as it is |
-| multimgr | `?CalcSyncCRC@CMultiMgr@@QAEKXZ` | 96.41 | 99.99 | 66329:65718 |
-| plane | `?Read@CPlane@@UAEHPBUWwdPlaneHeader@@PBDPAUtagRECT@@@Z` | 98.73 | 98.73 | as it is |
-| plane | `?Draw@CPlane@@QAEXPAVCVirtPage@@@Z` | 83.92 | 87.78 | 48882:50474 |
-| play | `?OnKeyDown@CPlay@@UAEHHJ@Z` | 98.38 | 98.38 | as it is |
-| play | `?OnLButtonDown@CPlay@@UAEHGHH@Z` | 94.36 | 95.29 | 66031:72056 |
-| play | `?UpdateDrag@CPlay@@UAEHHHH@Z` | 97.41 | 97.41 | as it is |
-| play | `?AddObjects@CPlay@@QAEHXZ` | 96.19 | 96.71 | 68943:73079 |
-| play | `?StartLevelPlay@CPlay@@QAEHXZ` | 98.77 | 98.77 | as it is |
-| projectile | `?Init@CProjectile@@UAEHHHHHHHH@Z` | 99.98 | 99.98 | as it is |
-| projectile | `?Init@CBoomerang@@UAEHHHHHHHH@Z` | 90.28 | 90.28 | as it is |
-| shadetablecache | `?BrightenTable@CShadeTableCache@@QAEPAUCShadeTable@@M@Z` | 90.01 | 90.01 | as it is |
-| worldmgr | `?InflateMainBlock@CWorldMgr@@QAEPAEPAUWwdHeader@@PAEI@Z` | 88.74 | 88.90 | 65696:51924 |
-| worldmgrmove | `?BroadPhase@CWorldMgr@@AAEHPAVCDynamic@@HH@Z` | 99.32 | 99.50 | 47237:48683 |
+| Unit | Function | Now | Best | With | Names | Temporaries |
+| --- | --- | --- | --- | --- | --- | --- |
+| battlezspystep | `?UpdateSpyzGrunt@CCompConAI@@QAEHPAVCGrunt@@@Z` | 97.44 | 99.91 | 66688:68401 | 21 | 0 |
+| compconai | `?ResolveArrival@CCompConAI@@QAEHPAVCGrunt@@@Z` | 94.65 | 94.65 | as it is | 36 | 2 |
+| compconai | `?TrySpawnGrunt@CCompConAI@@QAEHH@Z` | 99.11 | 99.11 | as it is | 17 | 6 |
+| compconai | `?UpdateAllGruntz@CCompConAI@@QAEHXZ` | 99.98 | 99.98 | as it is | 74 | 4 |
+| creditsstate | `?SetupTitle@CCreditsState@@QAEHXZ` | 99.90 | 99.90 | 67255:69482 | 4 | 0 |
+| ddrawshadeblit | `?BlitShadedForward@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z` | 97.72 | 97.96 | 39796:41513 | 277 | 123 |
+| ddrawshadeblit | `?BlitShadedMirrored@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z` | 97.63 | 98.90 | 39870:41823 | 274 | 12 |
+| ddrawshadeblit | `?BuildRle@CDDrawShadeBlit@@QAEHPAEHHHHPAUtagPALETTEENTRY@@@Z` | 98.58 | 98.58 | as it is | 18 | 0 |
+| ddrawshadeblit | `?EncodeRle16@CDDrawShadeBlit@@QAEPAEPBE@Z` | 97.82 | 97.82 | as it is | 24 | 0 |
+| dirsurf | `?ShadeBlt@CDirectDrawSurface@@QAEHPAUtagRECT@@PAV1@0H@Z` | 86.34 | 98.67 | 39262:40660 | 48 | 23 |
+| faderflat | `?RenderFrame@CFaderFlat@@UAEXI@Z` | 97.61 | 99.27 | 40684:41328 | 41 | 3 |
+| grunt | `?FindDetour@CGrunt@@QAEHXZ` | 92.68 | 92.68 | as it is | 39 | 1 |
+| grunt | `?SetCurrentDestination@CGrunt@@QAEHXZ` | 97.74 | 97.74 | as it is | 59 | 8 |
+| grunt | `?SetFinalDestination@CGrunt@@QAEHUCoord@@HHHH@Z` | 92.75 | 99.98 | 70394:75568;67200=??_C@_01PJM@D?$AA@ | 113 | 15 |
+| gruntbehavior | `?PreprocessState@CGrunt@@UAEXPAD@Z` | 99.70 | 99.71 | 69695:74384 | 85 | 9 |
+| gruntbehavior | `?SetUsingItem@CGrunt@@QAEHHH@Z` | 97.41 | 97.41 | as it is | 7 | 5 |
+| gruntcombat | `?OnStruck@CGrunt@@QAEHHHHHHHHH@Z` | 98.81 | 98.81 | as it is | 49 | 3 |
+| gruntgooberzstep | `?UpdateGooberz@CGrunt@@QAEHXZ` | 99.65 | 99.65 | as it is | 45 | 0 |
+| gruntmgr | `?FindDetourStep@@YG?AVCDirection@@PAVCGrunt@@HHHHW4GruntDirection@@PAUCoord@@PAH@Z` | 99.60 | 99.60 | as it is | 454 | 1 |
+| gruntmgr | `?OnAction@CGruntMgr@@QAEHHHHHHHH@Z` | 90.75 | 99.85 | 72230:79859 | 10 | 2 |
+| gruntmgr | `?OnMouseMove@CGruntMgr@@QAEHHH@Z` | 99.40 | 99.59 | 72134:79605 | 45 | 10 |
+| grunttimebombzstep | `?UpdateTimeBombz@CGrunt@@QAEHXZ` | 98.52 | 98.52 | as it is | 69 | 18 |
+| gruntzmapmgr | `?Init@CGruntzMapMgr@@QAEHKK@Z` | 99.62 | 99.62 | as it is | 60 | 13 |
+| gruntzmgr | `?OnCommand@CGruntzMgr@@UAEHGIJ@Z` | 99.91 | 99.96 | 72948:78803 | 113 | 3 |
+| gruntzstatusbar | `?AddSelectedTabItems@CGruntzStatusBar@@QAEHXZ` | 98.45 | 98.45 | as it is | 6 | 2 |
+| hazardlogic | `?Idle@CRollingBall@@QAEHXZ` | 99.37 | 99.37 | as it is | 45 | 1 |
+| imagepolyclip | `?DrawTexturedPolygon@@YAHPAUClipVtx@@HPAVCDirectDrawSurface@@1HH@Z` | 99.16 | 99.16 | as it is | 47 | 4 |
+| imagepolyclip | `?PolyIsConvexCW@@YAHPAUClipVtx@@H@Z` | 98.20 | 98.20 | as it is | 13 | 0 |
+| mapmgr | `?FindPath@CMapMgr@@UAEHHHHHPAVCPtrList@@HHH@Z` | 99.78 | 99.83 | 66068:67973 | 34 | 4 |
+| multimgr | `?CalcSyncCRC@CMultiMgr@@QAEKXZ` | 98.53 | 99.99 | 66329:65730 | 87 | 5 |
+| play | `?LoadScrollSpeedOptions@CPlay@@QAEHXZ` | 98.62 | 98.75 | 72936:79010 | 14 | 6 |
+| play | `?OnKeyDown@CPlay@@UAEHHJ@Z` | 99.13 | 99.13 | as it is | 28 | 4 |
+| projectile | `?Init@CBoomerang@@UAEHHHHHHHH@Z` | 90.28 | 90.28 | as it is | 16 | 3 |
+| projectile | `?Init@CProjectile@@UAEHHHHHHHH@Z` | 99.98 | 99.98 | as it is | 14 | 6 |
+| worldmgr | `?InflateMainBlock@CWorldMgr@@QAEPAEPAUWwdHeader@@PAEI@Z` | 93.90 | 93.90 | as it is | 9 | 0 |
 
 ## No count changes it
 
-| Unit | Function | Now |
-| --- | --- | --- |
-| aniadvancecursor | `?BindSprite@CAniAdvanceCursor@@QAEXPAVCSprite@@@Z` | 95.42 |
-| aniadvancecursor | `?Advance@CAniAdvanceCursor@@QAEHI@Z` | 98.96 |
-| aniadvancecursor | `?Deserialize@CAniAdvanceCursor@@QAEHPAVCArchiver@@@Z` | 95.77 |
-| battlezattackstep | `?AdvanceToEnemyBase@CCompConAI@@QAEHPAVCGrunt@@@Z` | 94.79 |
-| battlezgoostep | `?RouteToNearestGooPuddle@CCompConAI@@QAEHPAVCGrunt@@@Z` | 89.56 |
-| battlezswitchstep | `?RerouteSwitchSeeker@CCompConAI@@QAEHPAVCGrunt@@@Z` | 99.90 |
-| bootystate | `?UpdateWarp@CBootyState@@QAEHXZ` | 99.42 |
-| compconai | `??0CCompConAI@@QAE@XZ` | 96.03 |
-| compconai | `?Init@CCompConAI@@QAEHPAVCGruntzMgr@@HH@Z` | 98.65 |
-| compconai | `?TrySpawnGrunt@CCompConAI@@QAEHH@Z` | 99.11 |
-| compconai | `?ValidateUnitPath@CCompConAI@@QAEHPAVCGrunt@@@Z` | 92.88 |
-| compconai | `?RepathAroundBlockedTiles@CCompConAI@@QAEHPAVCGrunt@@@Z` | 99.98 |
-| compconai | `?HandleUnitContact@CCompConAI@@QAEHPAVCGrunt@@0@Z` | 99.33 |
-| compconai | `?ClaimTilesAround@CCompConAI@@QAEXPAVCGrunt@@HHH@Z` | 95.13 |
-| compconai | `?ResolveTileClaim@CCompConAI@@QAEHPAVCGrunt@@UCoord@@H@Z` | 97.10 |
-| compconai | `?RouteToNearbyEnemy@CCompConAI@@QAEHPAVCGrunt@@@Z` | 83.05 |
-| compconai | `?GiveRandomResource@CCompConAI@@QAEHPAVCGrunt@@@Z` | 98.51 |
-| compconai | `?RouteUnitTo@CCompConAI@@QAEHPAVCGrunt@@HHHHH@Z` | 94.88 |
-| compconai | `?AlertToIntruder@CCompConAI@@QAEHHHHH@Z` | 97.28 |
-| compconai | `?RouteToLinkedSwitch@CCompConAI@@QAEHPAVCGrunt@@HH@Z` | 92.97 |
-| creditsstate | `?UpdateCredits@CCreditsState@@AAEHXZ` | 97.54 |
-| creditsstate | `?SetupTitle@CCreditsState@@QAEHXZ` | 99.83 |
-| ddrawshadeblit | `?BuildRle@CDDrawShadeBlit@@QAEHPAEHHHHPAUtagPALETTEENTRY@@@Z` | 98.58 |
-| dynamicmgr | `?LoadObjects@CDynamicMgr@@QAEHPAVCArchiver@@II@Z` | 99.95 |
-| fortresslogic | `??0CGruntCreationPoint@@QAE@PAVCDynamic@@@Z` | 94.10 |
-| grunt | `?FindDetour@CGrunt@@QAEHXZ` | 88.20 |
-| gruntbehavior | `?SetIdle@CGrunt@@QAEHHHH@Z` | 98.29 |
-| gruntbehavior | `?SetMoving@CGrunt@@QAEHXZ` | 98.37 |
-| gruntbehavior | `?Enter@CGrunt@@QAEHXZ` | 94.32 |
-| gruntbehavior | `?SetWingz@CGrunt@@QAEHH@Z` | 99.50 |
-| gruntbehavior | `?FinishActiveAction@CGrunt@@QAEHXZ` | 98.04 |
-| gruntmgr | `?AddGrunt@CGruntMgr@@QAEHHHHHHHHHHHHHPAUtagRECT@@@Z` | 96.16 |
-| gruntmgr | `?UseToy@CGruntMgr@@QAEHHHHH@Z` | 99.69 |
-| gruntmgr | `?UnregisterUnit@CGruntMgr@@QAEXHHH@Z` | 99.80 |
-| gruntmgr | `?RessurectGruntzInRadius@CGruntMgr@@QAEHHHH@Z` | 91.97 |
-| gruntobjectguardstep | `?UpdateObjectGuard@CGrunt@@QAEHXZ` | 99.56 |
-| grunttimebombzstep | `?UpdateTimeBombz@CGrunt@@QAEHXZ` | 98.52 |
-| gruntzmgr | `?Exit@CGruntzMgr@@QAEXXZ` | 94.67 |
-| gruntzmgr | `?DoSpookyGruntz@CGruntzMgr@@QAEXXZ` | 99.25 |
-| gruntzmgr | `?GetLevelCRC@CGruntzMgr@@QAEKHHHHVCString@@@Z` | 97.86 |
-| gruntzstatusbar | `?Init@CGruntzStatusBar@@QAEHPAVCWap@@@Z` | 99.13 |
-| gruntzstatusbar | `?OnLButtonDown@CGruntzStatusBar@@QAEHGHH@Z` | 99.71 |
-| imagepolyclip | `?FillPolygon@@YAHPAUClipVtx@@HPAVCDirectDrawSurface@@F@Z` | 97.91 |
-| leveltimer | `?Update@CLevelTimer@@QAEHK@Z` | 99.98 |
-| multi | `?OnUpdate@CMulti@@UAEHXZ` | 99.26 |
-| multimgr | `?DisplayDebugInfo@CMultiMgr@@QAEXXZ` | 99.92 |
-| multiplayer | `?ProcessMsg@CMultiPlayer@@QAEHKPAEK@Z` | 88.08 |
-| multiplayer | `?SetNetFrameReady@CMultiPlayer@@QAEXH@Z` | 95.88 |
-| multistartdlg | `?UpdateMapControls@CMultiStartDlg@@QAEHXZ` | 99.72 |
-| multistartdlg | `?HandleTypeSelchange@CMultiStartDlg@@QAEXH@Z` | 97.19 |
-| objectdropper | `??0CObjectDropper@@QAE@PAVCDynamic@@@Z` | 99.95 |
-| objectdropper | `??0CDroppedObject@@QAE@PAVCDynamic@@@Z` | 99.99 |
-| plane | `?InitGeometry@CPlane@@UAEHHHHHHHPAUtagRECT@@PBD@Z` | 97.71 |
-| play | `?DisplayDebugInfo@CPlay@@QAEXXZ` | 100.00 |
-| play | `?DrawDebugStats@CPlay@@QAEXXZ` | 99.54 |
-| play | `?LoadScrollSpeedOptions@CPlay@@QAEHXZ` | 98.75 |
-| play | `?ProcessGruntzCommand@CPlay@@QAEHEEEGGEE@Z` | 88.38 |
-| play | `?OnStatusBarMove@CPlay@@QAEHHH@Z` | 99.64 |
-| play | `?LoadRequiredCharacterAssets@CPlay@@QAEHPAVCMulti@@PAH@Z` | 99.67 |
-| savemgr | `?SlotCheatsUsed@CSaveMgr@@QAEHPAUSaveSlot@@@Z` | 88.89 |
-| shadetablecache | `?TintTable@CShadeTableCache@@QAEPAUCShadeTable@@K@Z` | 96.36 |
-| soundmgr | `?ConfigurePrimaryFromFirstSound@CSoundMgr@@QAEHH@Z` | 0.00 |
-| worldmgr | `?LoadWwd@CWorldMgr@@UAEHPAUWwdHeader@@@Z` | 99.74 |
-| wwdgrid | `?Setup@CWwdGrid@@QAEHUtagRECT@@HH@Z` | 99.97 |
+| Unit | Function | Now | Names | Temporaries |
+| --- | --- | --- | --- | --- |
+| aniadvancecursor | `?Advance@CAniAdvanceCursor@@QAEHI@Z` | 98.96 | 41 | 2 |
+| battlezswitchstep | `?RerouteSwitchSeeker@CCompConAI@@QAEHPAVCGrunt@@@Z` | 99.90 | 12 | 0 |
+| bootystate | `?UpdateWarp@CBootyState@@QAEHXZ` | 99.42 | 5 | 2 |
+| compconai | `??0CCompConAI@@QAE@XZ` | 96.03 | 0 | 0 |
+| compconai | `?AlertToIntruder@CCompConAI@@QAEHHHHH@Z` | 97.28 | 30 | 3 |
+| compconai | `?Init@CCompConAI@@QAEHPAVCGruntzMgr@@HH@Z` | 98.58 | 3 | 1 |
+| compconai | `?RouteToNearbyEnemy@CCompConAI@@QAEHPAVCGrunt@@@Z` | 99.97 | 24 | 3 |
+| dynamicmgr | `?LoadObjects@CDynamicMgr@@QAEHPAVCArchiver@@II@Z` | 99.95 | 1 | 0 |
+| gruntbehavior | `?SetIdle@CGrunt@@QAEHHHH@Z` | 98.94 | 3 | 7 |
+| gruntmgr | `?GruntUsingItem@CGruntMgr@@QAEHHHHHHH@Z` | 99.99 | 75 | 19 |
+| gruntmgr | `?UnregisterUnit@CGruntMgr@@QAEXHHH@Z` | 99.80 | 2 | 1 |
+| gruntobjectguardstep | `?UpdateObjectGuard@CGrunt@@QAEHXZ` | 99.82 | 24 | 2 |
+| gruntzstatusbar | `?Init@CGruntzStatusBar@@QAEHPAVCWap@@@Z` | 99.13 | 0 | 0 |
+| gruntzstatusbar | `?OnLButtonDown@CGruntzStatusBar@@QAEHGHH@Z` | 99.71 | 8 | 0 |
+| multi | `?OnUpdate@CMulti@@UAEHXZ` | 99.39 | 15 | 1 |
+| multimgr | `?DisplayDebugInfo@CMultiMgr@@QAEXXZ` | 99.92 | 3 | 2 |
+| multistartdlg | `?UpdateMapControls@CMultiStartDlg@@QAEHXZ` | 99.86 | 2 | 0 |
+| play | `?ProcessGruntzCommand@CPlay@@QAEHEEEGGEE@Z` | 96.95 | 14 | 12 |
+| serialobjectfactory | `?GameSerializationCallback@@YAHPAVCWap@@PAVCArchiver@@W4SerialMode@@W4LogicTypeId@@PAX@Z` | 99.99 | 0 | 0 |
+| worldmgr | `?LoadWwd@CWorldMgr@@UAEHPAUWwdHeader@@@Z` | 99.74 | 9 | 0 |
+| wwdgrid | `?Setup@CWwdGrid@@QAEHUtagRECT@@HH@Z` | 99.97 | 4 | 3 |
 
 ## The lost scores
 
-The functions of `docs/todos/state-drops.tsv` and `docs/todos/syntactic-recovery.tsv`: 81 have their lost score again with a count, 100 have it without one, 11 with none.
+The functions of `docs/todos/state-drops.tsv` and `docs/todos/syntactic-recovery.tsv`: 74 have their lost score again with a count, 117 have it without one, 2 with none.
 
 | Unit | Function | With a count |
 | --- | --- | --- |
-| aniplayer | `?RenderCel@CAniPlayer@@QAEHXZ` | 100.00 with 60767 names in front and 62435 made |
-| battlezdefenderstep | `?StepDefenderUnit@CCompConAI@@QAEHPAVCGrunt@@@Z` | 99.99 with 51465 names in front and 53236 made |
-| bootystate | `?Init@CMultiBootyState@@UAEHPAVCGruntzMgr@@HH@Z` | 99.10 with 62423 names in front and 68400 made |
-| butemgr | `?ScanTok@CButeMgr@@AAE_NXZ` | 100.00 with 33147 names in front and 34570 made |
-| chatmgr | `?DrawCenteredString@CChatMgr@@QAEHPAVCString@@PAUHDC__@@PAUtagRECT@@HHHHHHH@Z` | 97.82 with 60400 names in front and 62266 made |
-| chatmgr | `?DrawCursor@CChatMgr@@QAEHPAUHDC__@@PAUtagRECT@@@Z` | 100.00 with 60584 names in front and 62104 made and ?g_inputCaretOffsetX@@3HA as 60132 |
-| cimage | `?BlitInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 100.00 with 42289 names in front and 43085 made |
-| cimage | `?BlitMirror@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 100.00 with 42250 names in front and 43053 made |
-| cimage | `?BlitMirrorInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 100.00 with 41898 names in front and 43023 made |
-| cimage | `?BlitShade@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 100.00 with 42318 names in front and 43114 made |
-| cimage | `?BlitShadeInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 100.00 with 42153 names in front and 43212 made |
-| cimage | `?BlitShadeMirror@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 100.00 with 42130 names in front and 43182 made |
-| cimage | `?BlitShadeMirrorInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 100.00 with 42033 names in front and 43144 made |
-| cimage | `?RenderImage@CImage@@UAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 100.00 with 41870 names in front and 42982 made |
-| ddrawshadeblit | `?BlitShadedForward@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z` | 95.62 with 39923 names in front and 41534 made |
-| ddrawshadeblit | `?BlitShadedMirrored@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z` | 95.70 with 39997 names in front and 41823 made |
-| dib | `?Fill@CDib@@QAEXE@Z` | 100.00 with 30302 names in front and 31272 made |
-| dib | `?Init@CDib@@QAEHPAUHDC__@@PAV1@PAVCDibPal@@@Z` | 100.00 with 30581 names in front and 31237 made |
-| dib | `?InitBmp@CDib@@QAEHPAEPAUHDC__@@K@Z` | 100.00 with 30591 names in front and 31284 made |
+| aniplayer | `?RenderCel@CAniPlayer@@QAEHXZ` | 100.00 with 17 names more in front of everything |
+| battlezdefenderstep | `?StepDefenderUnit@CCompConAI@@QAEHPAVCGrunt@@@Z` | 100.00 with 350 names more in front of everything |
+| butemgr | `?ScanTok@CButeMgr@@AAE_NXZ` | 100.00 with 2219 names more in front of everything |
+| chatmgr | `?DrawCenteredString@CChatMgr@@QAEHPAVCString@@PAUHDC__@@PAUtagRECT@@HHHHHHH@Z` | 100.00 with 219 names more in front of everything |
+| chatmgr | `?DrawCursor@CChatMgr@@QAEHPAUHDC__@@PAUtagRECT@@@Z` | 100.00 with 189 names more in front of everything |
+| cimage | `?BlitInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 100.00 with 304 names more in front of everything |
+| cimage | `?BlitMirror@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 100.00 with 298 names more in front of everything |
+| cimage | `?BlitMirrorInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 100.00 with 43 names more in front of everything |
+| cimage | `?BlitShade@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 100.00 with 300 names more in front of everything |
+| cimage | `?BlitShadeInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 100.00 with 33 names more in front of everything |
+| cimage | `?BlitShadeMirror@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 100.00 with 44 names more in front of everything |
+| cimage | `?BlitShadeMirrorInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 100.00 with 45 names more in front of everything |
+| cimage | `?RenderImage@CImage@@UAEXPAVCRenderState@@PAVCVirtPage@@@Z` | 100.00 with 32 names more in front of everything |
+| ddrawshadeblit | `?ConvertRow@CDDrawShadeBlit@@QAEXPAE0H@Z` | 100.00 with 275 names more in front of everything |
+| ddrawshadeblit | `?ConvertRowDoubleMirrored@CDDrawShadeBlit@@QAEXPAE0HH@Z` | 100.00 with 14 names more in front of everything |
+| dib | `?Fill@CDib@@QAEXE@Z` | 100.00 with 40 names more in front of everything |
+| dib | `?Init@CDib@@QAEHPAUHDC__@@PAV1@PAVCDibPal@@@Z` | 100.00 with 355 names more in front of everything |
+| dib | `?InitBmp@CDib@@QAEHPAEPAUHDC__@@K@Z` | 100.00 with 319 names more in front of everything |
 | dirsurf | `?ShadeBlt@CDirectDrawSurface@@QAEHPAUtagRECT@@PAV1@0H@Z` | 98.67 with 39262 names in front and 40660 made |
-| dirsurf | `?ShadeRect@CDirectDrawSurface@@QAEHHPAUtagRECT@@@Z` | 100.00 with 39407 names in front and 40687 made |
-| dotobject | `?Render@CDotObject@@UAEXPAVCVirtPage@@@Z` | 100.00 with 40390 names in front and 41329 made |
-| dynamicmgr | `?CollideBroadcast@CDynamicMgr@@UAEXXZ` | 100.00 with 48298 names in front and 50236 made |
-| dynamicmgr | `?ComputeChecksum@CDynamicMgr@@QAEHXZ` | 100.00 with 48607 names in front and 50722 made |
-| fileimage | `?DecodeBmp@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAXI@Z` | 100.00 with 38678 names in front and 39809 made |
-| fontrenderer | `?DrawGlyphRun@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@VCRect@@HHH@Z` | 99.96 with 38399 names in front and 39203 made |
-| fontrenderer | `?DrawWrapped@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@VCRect@@HHH@Z` | 100.00 with 38749 names in front and 39285 made |
-| grunt | `?MoveTo@CGrunt@@QAEHUCoord@@HHHH@Z` | 99.96 with 64257 names in front and 69366 made |
-| gruntbehavior | `?GruntInRadius@CGrunt@@QAEHHH@Z` | 99.59 with 65150 names in front and 74298 made |
-| gruntbehavior | `?Move@CGrunt@@UAEXXZ` | 99.96 with 64256 names in front and 69476 made |
-| gruntbehavior | `?SegmentCrossesRect@CGrunt@@QAEHPAUtagRECT@@PAUtagPOINT@@1@Z` | 97.34 with 64349 names in front and 71770 made |
-| gruntbehavior | `?StartToyUseAnimation@CGrunt@@QAEHHH@Z` | 100.00 with 64637 names in front and 71420 made |
-| gruntcombat | `?HandleCombatContact@CGrunt@@QAEHHHHHH@Z` | 100.00 with 62330 names in front and 64258 made |
-| gruntgauntletzstep | `?UpdateGauntletz@CGrunt@@QAEHXZ` | 100.00 with 61567 names in front and 63184 made |
-| gruntindicatorlogic | `?Idle@CGruntHealthSprite@@QAEHXZ` | 100.00 with 61567 names in front and 64044 made |
-| gruntindicatorlogic | `?Idle@CGruntPowerupSprite@@QAEHXZ` | 100.00 with 61465 names in front and 65143 made |
-| gruntindicatorlogic | `?Idle@CGruntSelectedSprite@@QAEHXZ` | 100.00 with 61284 names in front and 64120 made |
-| gruntindicatorlogic | `?Idle@CGruntToySprite@@QAEHXZ` | 100.00 with 61392 names in front and 64632 made |
-| gruntmgr | `?CenterOnGruntz@CGruntMgr@@QAEHH@Z` | 100.00 with 67220 names in front and 75098 made |
-| gruntmgr | `?StepOffTile@CGruntMgr@@QAEHPAVCGrunt@@UCoord@@@Z` | 100.00 with 64670 names in front and 70078 made |
-| gruntzmgr | `?Setup@CGruntzMgr@@UAEHPAVCGameWnd@@PAD@Z` | 100.00 with 66128 names in front and 71651 made and ??_C@_00A@?$AA@ as 46286, ??_C@_06HPPL@Gruntz?$AA@ as 65980, ?RestoreGameGraphics@@YAHXZ as 59846 |
-| gruntzstatusbar | `?Update@CFlyingWarpStone@@QAEHK@Z` | 100.00 with 65498 names in front and 71540 made |
-| hazardlogic | `?Moving@CPathHazard@@UAEHXZ` | 100.00 with 62095 names in front and 66228 made |
-| hazardlogic | `?Stop@CSpotLight@@QAEHXZ` | 100.00 with 66049 names in front and 65383 made |
-| imageset | `?GetMemoryUsage@CImageSet@@QAEHH@Z` | 100.00 with 40233 names in front and 41167 made |
-| initlevel | `?IsSameArea@CInitLevel@@QAEHH@Z` | 100.00 with 48510 names in front and 50141 made |
-| leveltimer | `?AddTime@CLevelTimer@@QAEXKK@Z` | 100.00 with 61804 names in front and 63916 made |
-| mapmgr | `?FindPath@CMapMgr@@UAEHHHHHPAVCPtrList@@HHH@Z` | 98.18 with 60028 names in front and 61890 made |
-| menupage | `?Draw@CMenuPage@@QAEHPAVCVirtPage@@@Z` | 100.00 with 42206 names in front and 43317 made |
-| minimap | `?DrawBorder@CMiniMap@@QAEXPAUtagRECT@@PAVCVirtPage@@G@Z` | 100.00 with 62346 names in front and 64316 made |
-| minimap | `?DrawBorderRaw@CMiniMap@@QAEXPAUtagRECT@@PADG@Z` | 100.00 with 65676 names in front and 64292 made |
-| minimap | `?SetTileSet1Colors@CMiniMap@@AAEHXZ` | 100.00 with 62168 names in front and 64336 made and ?g_dwLeftShiftG@@3HA as 47990, ?g_dwLeftShiftR@@3HA as 47989, ?g_dwRightShiftG@@3HA as 47993, ?g_dwRightShiftR@@3HA as 47992 |
-| minimap | `?SetTileSet3Colors@CMiniMap@@AAEHXZ` | 100.00 with 62222 names in front and 64660 made and ?g_dwLeftShiftG@@3HA as 47990, ?g_dwLeftShiftR@@3HA as 47989, ?g_dwRightShiftG@@3HA as 47993, ?g_dwRightShiftR@@3HA as 47992 |
-| minimap | `?SetTileSet4Colors@CMiniMap@@AAEHXZ` | 100.00 with 62245 names in front and 64821 made and ?g_dwLeftShiftG@@3HA as 47990, ?g_dwLeftShiftR@@3HA as 47989, ?g_dwRightShiftG@@3HA as 47993, ?g_dwRightShiftR@@3HA as 47992 |
-| minimap | `?SetTileSet5Colors@CMiniMap@@AAEHXZ` | 100.00 with 62267 names in front and 64981 made and ?g_dwLeftShiftG@@3HA as 47990, ?g_dwLeftShiftR@@3HA as 47989, ?g_dwRightShiftG@@3HA as 47993, ?g_dwRightShiftR@@3HA as 47992 |
-| minimap | `?SetTileSet6Colors@CMiniMap@@AAEHXZ` | 100.00 with 62290 names in front and 65142 made and ?g_dwLeftShiftG@@3HA as 47990, ?g_dwLeftShiftR@@3HA as 47989, ?g_dwRightShiftG@@3HA as 47993, ?g_dwRightShiftR@@3HA as 47992 |
-| minimap | `?SetTileSet7Colors@CMiniMap@@AAEHXZ` | 100.00 with 62313 names in front and 65313 made and ?g_dwLeftShiftG@@3HA as 47990, ?g_dwLeftShiftR@@3HA as 47989, ?g_dwRightShiftG@@3HA as 47993, ?g_dwRightShiftR@@3HA as 47992 |
-| minimap | `?SetTileSet8Colors@CMiniMap@@AAEHXZ` | 100.00 with 62339 names in front and 65489 made and ?g_dwLeftShiftG@@3HA as 47990, ?g_dwLeftShiftR@@3HA as 47989, ?g_dwRightShiftG@@3HA as 47993, ?g_dwRightShiftR@@3HA as 47992 |
-| minimap | `?Update@CMiniMap@@QAEHHH@Z` | 100.00 with 62036 names in front and 64162 made |
-| multimgr | `?CalcSyncCRC@CMultiMgr@@QAEKXZ` | 99.99 with 66329 names in front and 65718 made |
-| plane | `?Draw@CPlane@@QAEXPAVCVirtPage@@@Z` | 87.78 with 48882 names in front and 50474 made |
-| plane | `?Load@CPlane@@QAEHPAVCArchiver@@@Z` | 100.00 with 49208 names in front and 50867 made |
-| play | `?AddObjects@CPlay@@QAEHXZ` | 96.71 with 68943 names in front and 73079 made |
-| play | `?OnLButtonDown@CPlay@@UAEHGHH@Z` | 95.29 with 66031 names in front and 72056 made |
-| play | `?RandomizePlayerAssignments@CPlay@@QAEHXZ` | 100.00 with 67682 names in front and 74748 made |
-| projectile | `?Move@CBoomerang@@UAEXXZ` | 100.00 with 62078 names in front and 64945 made |
-| savemgr | `?Decode@CSaveMgr@@QAEHPAX@Z` | 100.00 with 61043 names in front and 62616 made |
-| savemgr | `?Encode@CSaveMgr@@QAEHPAX@Z` | 100.00 with 61043 names in front and 62613 made |
-| sbi_image | `?Draw@CSBI_Image@@UAEHXZ` | 100.00 with 60973 names in front and 62686 made |
-| sbi_imageset | `?Draw@CSBI_ImageSet@@UAEHXZ` | 100.00 with 60639 names in front and 62344 made |
-| sbi_imagesetani | `?Draw@CSBI_ImageSetAni@@UAEHXZ` | 100.00 with 60703 names in front and 62473 made |
-| sbi_menuitem | `?Draw@CSBI_MenuItem@@UAEHXZ` | 100.00 with 61005 names in front and 62780 made |
-| sbi_warlordhead | `?Draw@CSBI_WarlordHead@@UAEHXZ` | 100.00 with 61273 names in front and 63034 made |
-| shadetablecache | `?BlendTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HH@Z` | 100.00 with 30910 names in front and 32076 made |
-| shadetablecache | `?BrightRampTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HHHH@Z` | 100.00 with 32984 names in front and 32013 made |
-| shadetablecache | `?Rgb444Table@CShadeTableCache@@QAEPAUCShadeTable@@XZ` | 100.00 with 30664 names in front and 32161 made |
-| tiletriggerswitchlogic | `?Toggle@CTileTriggerLogic@@UAEHXZ` | 100.00 with 61486 names in front and 64318 made |
-| virtpage | `?DrawCross@CVirtPage@@QAEXHH@Z` | 100.00 with 40254 names in front and 40822 made |
-| worldmgr | `?IsOnGround@CWorldMgr@@QAEHPAVCDynamic@@H@Z` | 100.00 with 48767 names in front and 51623 made |
-| worldmgr | `?IsOnPlatform@CWorldMgr@@AAEHPAVCDynamic@@0HHH@Z` | 100.00 with 48766 names in front and 51600 made |
-| worldmgr | `?IsSolidAbove@CWorldMgr@@QAEHPAVCDynamic@@H@Z` | 100.00 with 48767 names in front and 51854 made |
+| dotobject | `?Render@CDotObject@@UAEXPAVCVirtPage@@@Z` | 100.00 with 126 names more in front of everything |
+| dynamicmgr | `?CollideBroadcast@CDynamicMgr@@UAEXXZ` | 100.00 with 14 names more in front of everything |
+| dynamicmgr | `?ComputeChecksum@CDynamicMgr@@QAEHXZ` | 100.00 with 67 names more in front of everything |
+| faderlight | `?RenderFrame@CFaderLight@@UAEXI@Z` | 100.00 with 1856 names more in front of everything |
+| fileimage | `?DecodePcx@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAXI@Z` | 100.00 with 11 names more in front of everything |
+| fontrenderer | `?DrawGlyphRun@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@VCRect@@HHH@Z` | 100.00 with 103 names more in front of everything |
+| fontrenderer | `?DrawWrapped@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@VCRect@@HHH@Z` | 100.00 with 360 names more in front of everything |
+| fortresslogic | `?Idle@CTeleporter@@QAEHXZ` | 100.00 with 661 names more in front of everything |
+| grunt | `?SetFinalDestination@CGrunt@@QAEHUCoord@@HHHH@Z` | 99.98 with 70394 names in front and 75568 made and ??_C@_01PJM@D?$AA@ as 67200 |
+| gruntbehavior | `?SetEnter@CGrunt@@QAEHH@Z` | 100.00 with 276 names more in front of everything |
+| gruntcombat | `?HandleCombatContact@CGrunt@@QAEHHHHHH@Z` | 100.00 with 192 names more in front of everything |
+| gruntindicatorlogic | `?Idle@CGruntPowerupSprite@@QAEHXZ` | 100.00 with 168 names more in front of everything |
+| gruntindicatorlogic | `?Idle@CGruntSelectedSprite@@QAEHXZ` | 100.00 with 148 names more in front of everything |
+| gruntmgr | `?CenterOnGruntz@CGruntMgr@@QAEHH@Z` | 100.00 with 341 names more in front of everything |
+| gruntmgr | `?CheckActionOptions@CGruntMgr@@QAEHHH@Z` | 100.00 with 712 names more in front of everything |
+| gruntmgr | `?DeselectAllGruntz@CGruntMgr@@QAEXXZ` | 100.00 with 302 names more in front of everything |
+| gruntmgr | `?OnAction@CGruntMgr@@QAEHHHHHHHH@Z` | 99.85 with 72230 names in front and 79859 made |
+| gruntmgr | `?StepOnTile@CGruntMgr@@QAEHPAVCGrunt@@UCoord@@@Z` | 100.00 with 64 names more in front of everything |
+| gruntmgr | `?ToggleToolTargeting@CGruntMgr@@QAEHXZ` | 100.00 with 277 names more in front of everything |
+| gruntmgr | `?ToggleToyTargeting@CGruntMgr@@QAEHXZ` | 100.00 with 246 names more in front of everything |
+| gruntmgr | `?UpdateCameraTracking@CGruntMgr@@QAEHXZ` | 100.00 with 238 names more in front of everything |
+| gruntmgr | `?UseTool@CGruntMgr@@QAEHHHHH@Z` | 100.00 with 17 names more in front of everything |
+| gruntzmgr | `?Setup@CGruntzMgr@@UAEHPAVCGameWnd@@PAD@Z` | 100.00 with 22 names more in front of everything |
+| hazardlogic | `?Moving@CPathHazard@@UAEHXZ` | 100.00 with 46 names more in front of everything |
+| imageset | `?GetMemoryUsage@CImageSet@@QAEHH@Z` | 100.00 with 5 names more in front of everything |
+| initlevel | `?IsSameArea@CInitLevel@@QAEHH@Z` | 100.00 with 252 names more in front of everything |
+| menupage | `?Draw@CMenuPage@@QAEHPAVCVirtPage@@@Z` | 100.00 with 81 names more in front of everything |
+| minimap | `?DrawBorder@CMiniMap@@QAEXPAUtagRECT@@PAVCVirtPage@@G@Z` | 100.00 with 1 names more in front of everything |
+| minimap | `?DrawRect@CMiniMap@@AAEXPAUtagRECT@@PAEG@Z` | 100.00 with 1558 names more in front of everything |
+| minimap | `?SetTileSet6Colors@CMiniMap@@AAEHXZ` | 100.00 with 12 names more in front of everything |
+| minimap | `?SetTileSet7Colors@CMiniMap@@AAEHXZ` | 100.00 with 12 names more in front of everything |
+| minimap | `?Update@CMiniMap@@QAEHHH@Z` | 100.00 with 24 names more in front of everything |
+| multimgr | `?CalcSyncCRC@CMultiMgr@@QAEKXZ` | 99.99 with 66329 names in front and 65730 made |
+| plane | `?DeactivateDistantObjects@CPlane@@QAEHXZ` | 100.00 with 9 names more in front of everything |
+| plane | `?Save@CPlane@@QAEHPAVCArchiver@@@Z` | 100.00 with 2 names more in front of everything |
+| play | `?DrawCursor@CPlay@@IAEHPAVCVirtPage@@@Z` | 100.00 with 616 names more in front of everything |
+| play | `?LoadScrollSpeedOptions@CPlay@@QAEHXZ` | 98.75 with 72936 names in front and 79010 made |
+| play | `?RandomizePlayerAssignments@CPlay@@QAEHXZ` | 100.00 with 1 names more in front of everything |
+| savemgr | `?Decode@CSaveMgr@@QAEHPAX@Z` | 100.00 with 273 names more in front of everything |
+| savemgr | `?Encode@CSaveMgr@@QAEHPAX@Z` | 100.00 with 286 names more in front of everything |
+| sbi_imageset | `?Draw@CSBI_ImageSet@@UAEHXZ` | 100.00 with 5 names more in front of everything |
+| sbi_imagesetani | `?Draw@CSBI_ImageSetAni@@UAEHXZ` | 100.00 with 19 names more in front of everything |
+| sbi_menuitem | `?Draw@CSBI_MenuItem@@UAEHXZ` | 100.00 with 11 names more in front of everything |
+| sbi_warlordhead | `?Draw@CSBI_WarlordHead@@UAEHXZ` | 100.00 with 24 names more in front of everything |
+| shadetablecache | `?BlendTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HH@Z` | 100.00 with 544 names more in front of everything |
+| shadetablecache | `?BrightRampTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HHHH@Z` | 100.00 with 2461 names more in front of everything |
+| shadetablecache | `?Rgb444Table@CShadeTableCache@@QAEPAUCShadeTable@@XZ` | 100.00 with 74 names more in front of everything |
+| spriteref | `?Build@CGruntPalette@@QAEHPAVCShadeTableCache@@PAUCShadeTable@@W4ColorTint@@@Z` | 100.00 with 2 names more in front of everything |
+| tiletrigger | `?Unset@CCheckpointTrigger@@QAEHXZ` | 100.00 with 180 names more in front of everything |
+| tiletriggerswitchlogic | `?Toggle@CTileTriggerLogic@@UAEHXZ` | 100.00 with 34 names more in front of everything |
+| virtpage | `?DrawCross@CVirtPage@@QAEXHH@Z` | 100.00 with 207 names more in front of everything |
+| worldmgr | `?IsOnGround@CWorldMgr@@QAEHPAVCDynamic@@H@Z` | 100.00 with 268 names more in front of everything |
+| worldmgr | `?IsOnPlatform@CWorldMgr@@AAEHPAVCDynamic@@0HHH@Z` | 100.00 with 307 names more in front of everything |
+| worldmgr | `?IsSolidAbove@CWorldMgr@@QAEHPAVCDynamic@@H@Z` | 100.00 with 258 names more in front of everything |
+| worldmgrmove | `?BroadPhase@CWorldMgr@@AAEHPAVCDynamic@@HH@Z` | 100.00 with 54 names more in front of everything |
 
 | Unit | Function | With none |
 | --- | --- | --- |
-| battlezgoostep | `?RouteToNearestGooPuddle@CCompConAI@@QAEHPAVCGrunt@@@Z` | lost 89.67, 89.56 now, the same with every count |
-| compconai | `?ResolveArrival@CCompConAI@@QAEHPAVCGrunt@@@Z` | lost 88.76, 87.89 now, at most 87.90 with a count |
-| compconai | `?RouteToNearbyEnemy@CCompConAI@@QAEHPAVCGrunt@@@Z` | lost 88.10, 83.05 now, the same with every count |
-| compconai | `?SendTeammateToSwitch@CCompConAI@@QAEHPAVCGrunt@@HHH@Z` | lost 95.16, 93.82 now, at most 93.82 with a count |
-| compconai | `?UpdateAllGruntz@CCompConAI@@QAEHXZ` | lost 97.67, 97.38 now, at most 97.51 with a count |
-| gruntbehavior | `?Enter@CGrunt@@QAEHXZ` | lost 97.81, 94.32 now, the same with every count |
-| gruntmgr | `?GruntUsingItem@CGruntMgr@@QAEHHHHHHH@Z` | lost 88.50, 86.79 now, at most 86.79 with a count |
-| gruntmgr | `?OnMouseMove@CGruntMgr@@QAEHHH@Z` | lost 91.40, 88.93 now, at most 88.94 with a count |
-| play | `?DrawDebugStats@CPlay@@QAEXXZ` | lost 100.00, 99.54 now, the same with every count |
-| shadetablecache | `?BrightenTable@CShadeTableCache@@QAEPAUCShadeTable@@M@Z` | lost 94.41, 90.01 now, at most 90.01 with a count |
-| worldmgrmove | `?BroadPhase@CWorldMgr@@AAEHPAVCDynamic@@HH@Z` | lost 100.00, 99.32 now, at most 99.50 with a count |
+| compconai | `?Init@CCompConAI@@QAEHPAVCGruntzMgr@@HH@Z` | lost 98.65, 98.58 now, the same with every count |
+| serialobjectfactory | `?GameSerializationCallback@@YAHPAVCWap@@PAVCArchiver@@W4SerialMode@@W4LogicTypeId@@PAX@Z` | lost 100.00, 99.99 now, the same with every count |
 
 | Unit | Function | Needs no count any more |
 | --- | --- | --- |
@@ -364,16 +393,23 @@ The functions of `docs/todos/state-drops.tsv` and `docs/todos/syntactic-recovery
 | battlezattackstep | `?AdvanceToEnemyBase@CCompConAI@@QAEHPAVCGrunt@@@Z` | back without a count |
 | battlezattackstep | `?PursueNearbyEnemy@CCompConAI@@QAEHPAVCGrunt@@@Z` | back without a count |
 | battlezbrickstep | `?UpdateBrickzGrunt@CCompConAI@@QAEHPAVCGrunt@@@Z` | back without a count |
+| battlezgoostep | `?UpdateGooberGrunt@CCompConAI@@QAEHPAVCGrunt@@@Z` | back without a count |
 | battlezspystep | `?UpdateSpyzGrunt@CCompConAI@@QAEHPAVCGrunt@@@Z` | back without a count |
 | bitarray | `?realloc@zBitSet@@AAEHI@Z` | back without a count |
+| bootystate | `?Init@CMultiBootyState@@UAEHPAVCGruntzMgr@@HH@Z` | back without a count |
 | bootystate | `?UpdateWarp@CBootyState@@QAEHXZ` | back without a count |
 | commandmgr | `?AddCommand@CCommandMgr@@QAEXHEGGE@Z` | back without a count |
 | compconai | `?HandleUnitContact@CCompConAI@@QAEHPAVCGrunt@@0@Z` | back without a count |
 | compconai | `?RepathAroundBlockedTiles@CCompConAI@@QAEHPAVCGrunt@@@Z` | back without a count |
+| compconai | `?ResolveArrival@CCompConAI@@QAEHPAVCGrunt@@@Z` | back without a count |
+| compconai | `?RouteToNearbyEnemy@CCompConAI@@QAEHPAVCGrunt@@@Z` | back without a count |
 | compconai | `?RouteToNearbyPickup@CCompConAI@@QAEHPAVCGrunt@@@Z` | back without a count |
-| ddrawshadeblit | `?ConvertRow@CDDrawShadeBlit@@QAEXPAE0H@Z` | back without a count |
-| ddrawshadeblit | `?ConvertRowDoubleMirrored@CDDrawShadeBlit@@QAEXPAE0HH@Z` | back without a count |
+| compconai | `?SendTeammateToSwitch@CCompConAI@@QAEHPAVCGrunt@@HUCoord@@@Z` | back without a count |
+| compconai | `?UpdateAllGruntz@CCompConAI@@QAEHXZ` | back without a count |
+| ddrawshadeblit | `?BlitShadedForward@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z` | back without a count |
+| ddrawshadeblit | `?BlitShadedMirrored@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z` | back without a count |
 | dirsurf | `?Blit816@CDirectDrawSurface@@QAEHPAEPAUtagPALETTEENTRY@@W4RasterRowOrder@@@Z` | back without a count |
+| dirsurf | `?ShadeRect@CDirectDrawSurface@@QAEHHPAUtagRECT@@@Z` | back without a count |
 | dynamic | `?Archive@CDynamic@@UAEHPAVCArchiver@@HIJ@Z` | back without a count |
 | dynamicmgr | `?CountSerializableObjects@CDynamicMgr@@QAEHXZ` | back without a count |
 | dynamicmgr | `?DispatchSerializationToObjects@CDynamicMgr@@QAEHPAVCArchiver@@W4SerialMode@@I@Z` | back without a count |
@@ -381,43 +417,43 @@ The functions of `docs/todos/state-drops.tsv` and `docs/todos/syntactic-recovery
 | dynamicmgr | `?SerializeObjects@CDynamicMgr@@QAEHPAVCArchiver@@I@Z` | back without a count |
 | dynamicmgr | `?WriteObjectSnapshots@CDynamicMgr@@QAEHPAVCArchiver@@I@Z` | back without a count |
 | faderflat | `?RenderFrame@CFaderFlat@@UAEXI@Z` | back without a count |
-| faderlight | `?RenderFrame@CFaderLight@@UAEXI@Z` | back without a count |
 | fadersine | `?GetFrameCount@CFaderSine@@UAEIXZ` | back without a count |
 | fecmgr | `?OpenArchive@CFecMgr@@QAEHPBD@Z` | back without a count |
-| fileimage | `?DecodePcx@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAXI@Z` | back without a count |
+| fileimage | `?DecodeBmp@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAXI@Z` | back without a count |
 | fileimage | `?SaveBmp16@CDirectDrawSurface@@QAEHPADPAVCFileImagePal@@H@Z` | back without a count |
 | fortresslogic | `??0CFortressFlag@@QAE@PAVCDynamic@@@Z` | back without a count |
-| fortresslogic | `?Idle@CTeleporter@@QAEHXZ` | back without a count |
 | grunt | `?GiveItem@CGrunt@@QAEHHHHH@Z` | back without a count |
 | grunt | `?Init@CGrunt@@QAEHPAVCGruntMgr@@HHHHHHHHHPAUtagRECT@@H@Z` | back without a count |
-| grunt | `?StepGruntMovement@CGrunt@@QAEHXZ` | back without a count |
-| grunt | `?StepToyMovement@CGrunt@@QAEHXZ` | back without a count |
+| grunt | `?SetCurrentDestination@CGrunt@@QAEHXZ` | back without a count |
+| grunt | `?SetRandomDestination@CGrunt@@QAEHXZ` | back without a count |
 | grunt | `?Teleport@CGrunt@@QAEHHHHH@Z` | back without a count |
-| gruntbehavior | `?FinalizeStep@CGrunt@@UAEXPAD@Z` | back without a count |
+| gruntbehavior | `?Enter@CGrunt@@QAEHXZ` | back without a count |
 | gruntbehavior | `?FinishActiveAction@CGrunt@@QAEHXZ` | back without a count |
+| gruntbehavior | `?GruntInRadius@CGrunt@@QAEHHH@Z` | back without a count |
+| gruntbehavior | `?Move@CGrunt@@UAEXXZ` | back without a count |
+| gruntbehavior | `?PostprocessState@CGrunt@@UAEXPAD@Z` | back without a count |
+| gruntbehavior | `?PreprocessState@CGrunt@@UAEXPAD@Z` | back without a count |
+| gruntbehavior | `?SegmentCrossesRect@CGrunt@@QAEHPAUtagRECT@@PAUtagPOINT@@1@Z` | back without a count |
 | gruntbehavior | `?SetAttack@CGrunt@@QAEHHH@Z` | back without a count |
-| gruntbehavior | `?SetEnter@CGrunt@@QAEHH@Z` | back without a count |
 | gruntbehavior | `?SetExit@CGrunt@@QAEHXZ` | back without a count |
 | gruntbehavior | `?SetFreeze@CGrunt@@QAEHXZ` | back without a count |
 | gruntbehavior | `?SetStruck@CGrunt@@QAEHHHHHHHHH@Z` | back without a count |
 | gruntbehavior | `?SetUsingItem@CGrunt@@QAEHHH@Z` | back without a count |
-| gruntbehavior | `?StepBehavior@CGrunt@@UAEXPAD@Z` | back without a count |
+| gruntbehavior | `?SetUsingToy@CGrunt@@QAEHHH@Z` | back without a count |
 | gruntbrickzstep | `?UpdateBrickz@CGrunt@@QAEHXZ` | back without a count |
-| gruntcombat | `?ApplyCombatHitEffects@CGrunt@@QAEHW4PickupType@@HHHHHH0@Z` | back without a count |
+| gruntcombat | `?OnStruck@CGrunt@@QAEHHHHHHHHH@Z` | back without a count |
 | gruntdumbchaserstep | `?UpdateDumbChaser@CGrunt@@QAEHXZ` | back without a count |
+| gruntgauntletzstep | `?UpdateGauntletz@CGrunt@@QAEHXZ` | back without a count |
 | gruntgooberzstep | `?UpdateGooberz@CGrunt@@QAEHXZ` | back without a count |
 | grunthitandrunnerstep | `?StepHitAndRunnerBehavior@CGrunt@@QAEHXZ` | back without a count |
-| gruntmgr | `?CheckActionOptions@CGruntMgr@@QAEHHH@Z` | back without a count |
-| gruntmgr | `?DeselectAllGruntz@CGruntMgr@@QAEXXZ` | back without a count |
+| gruntindicatorlogic | `?Idle@CGruntHealthSprite@@QAEHXZ` | back without a count |
+| gruntindicatorlogic | `?Idle@CGruntToySprite@@QAEHXZ` | back without a count |
 | gruntmgr | `?FindDetourStep@@YG?AVCDirection@@PAVCGrunt@@HHHHW4GruntDirection@@PAUCoord@@PAH@Z` | back without a count |
 | gruntmgr | `?GetClosestEnemyGrunt@CGruntMgr@@QAEPAVCGrunt@@PAV2@@Z` | back without a count |
-| gruntmgr | `?OnAction@CGruntMgr@@QAEHHHHHHHH@Z` | back without a count |
+| gruntmgr | `?GruntUsingItem@CGruntMgr@@QAEHHHHHHH@Z` | back without a count |
+| gruntmgr | `?OnMouseMove@CGruntMgr@@QAEHHH@Z` | back without a count |
 | gruntmgr | `?OpenActionOptionsMenu@CGruntMgr@@QAEHHHHH@Z` | back without a count |
-| gruntmgr | `?StepOnTile@CGruntMgr@@QAEHPAVCGrunt@@UCoord@@@Z` | back without a count |
-| gruntmgr | `?ToggleToolTargeting@CGruntMgr@@QAEHXZ` | back without a count |
-| gruntmgr | `?ToggleToyTargeting@CGruntMgr@@QAEHXZ` | back without a count |
-| gruntmgr | `?UpdateCameraTracking@CGruntMgr@@QAEHXZ` | back without a count |
-| gruntmgr | `?UseTool@CGruntMgr@@QAEHHHHH@Z` | back without a count |
+| gruntmgr | `?StepOffTile@CGruntMgr@@QAEHPAVCGrunt@@UCoord@@@Z` | back without a count |
 | gruntmgr | `?UseToy@CGruntMgr@@QAEHHHHH@Z` | back without a count |
 | gruntscrollzstep | `?UpdateScrollz@CGrunt@@QAEHXZ` | back without a count |
 | gruntshovelzstep | `?UpdateShovelz@CGrunt@@QAEHXZ` | back without a count |
@@ -429,32 +465,42 @@ The functions of `docs/todos/state-drops.tsv` and `docs/todos/syntactic-recovery
 | gruntzmgr | `?OnCommand@CGruntzMgr@@UAEHGIJ@Z` | back without a count |
 | gruntzstatusbar | `?Draw@CGruntzStatusBar@@QAEHXZ` | back without a count |
 | gruntzstatusbar | `?OnLButtonDown@CGruntzStatusBar@@QAEHGHH@Z` | back without a count |
+| gruntzstatusbar | `?Update@CFlyingWarpStone@@QAEHK@Z` | back without a count |
 | gruntzwnd | `?OnMessage@CGruntzWnd@@UAEHIIJ@Z` | back without a count |
 | hazardlogic | `?Idle@CRollingBall@@QAEHXZ` | back without a count |
 | hazardlogic | `?Idle@CSpotLight@@QAEHXZ` | back without a count |
+| hazardlogic | `?Stop@CSpotLight@@QAEHXZ` | back without a count |
 | imagepolyclip | `?PolyIsConvexCW@@YAHPAUClipVtx@@H@Z` | back without a count |
 | ingameicon | `?GiveToGrunt@CInGameIcon@@QAEHHH@Z` | back without a count |
 | ingameicon | `?Idle@CInGameIcon@@QAEHXZ` | back without a count |
+| leveltimer | `?AddTime@CLevelTimer@@QAEXKK@Z` | back without a count |
 | lightfx | `??0CLightFx@@QAE@PAVCDynamic@@@Z` | back without a count |
+| mapmgr | `?FindPath@CMapMgr@@UAEHHHHHPAVCPtrList@@HHH@Z` | back without a count |
+| minimap | `?SetTileSet1Colors@CMiniMap@@AAEHXZ` | back without a count |
+| minimap | `?SetTileSet3Colors@CMiniMap@@AAEHXZ` | back without a count |
+| minimap | `?SetTileSet4Colors@CMiniMap@@AAEHXZ` | back without a count |
+| minimap | `?SetTileSet5Colors@CMiniMap@@AAEHXZ` | back without a count |
+| minimap | `?SetTileSet8Colors@CMiniMap@@AAEHXZ` | back without a count |
 | objectdropper | `??0CDroppedObject@@QAE@PAVCDynamic@@@Z` | back without a count |
 | plane | `??1CPlane@@UAE@XZ` | back without a count |
 | plane | `?ActivateVisibleObjects@CPlane@@QAEHXZ` | back without a count |
-| plane | `?DeactivateDistantObjects@CPlane@@QAEHXZ` | back without a count |
-| plane | `?Save@CPlane@@QAEHPAVCArchiver@@@Z` | back without a count |
-| play | `?DrawCursor@CPlay@@IAEHPAVCVirtPage@@@Z` | back without a count |
+| plane | `?Draw@CPlane@@QAEXPAVCVirtPage@@@Z` | back without a count |
+| plane | `?Load@CPlane@@QAEHPAVCArchiver@@@Z` | back without a count |
+| play | `?AddObjects@CPlay@@QAEHXZ` | back without a count |
 | play | `?OnKeyDown@CPlay@@UAEHHJ@Z` | back without a count |
 | play | `?OnLButtonDblClick@CPlay@@UAEHGHH@Z` | back without a count |
+| play | `?OnLButtonDown@CPlay@@UAEHGHH@Z` | back without a count |
 | play | `?ProcessGruntzCommand@CPlay@@QAEHEEEGGEE@Z` | back without a count |
-| play | `?UpdateCursorSnap@CPlay@@QAEXXZ` | back without a count |
+| play | `?ShowCursorSnapSprite@CPlay@@QAEXXZ` | back without a count |
 | play | `?UpdateDrag@CPlay@@UAEHHHH@Z` | back without a count |
 | projectile | `??0CProjectile@@QAE@PAVCDynamic@@@Z` | back without a count |
 | projectile | `?Init@CProjectile@@UAEHHHHHHHH@Z` | back without a count |
+| projectile | `?Move@CBoomerang@@UAEXXZ` | back without a count |
 | sbi_gruntmachine | `?Draw@CSBI_GruntMachine@@UAEHXZ` | back without a count |
+| sbi_image | `?Draw@CSBI_Image@@UAEHXZ` | back without a count |
 | sbi_statztabgruntbar | `?UpdateIcons@CSBI_StatzTabGruntBar@@QAEHXZ` | back without a count |
-| serialobjectfactory | `?GameSerializationCallback@@YAHPAVCWap@@PAVCArchiver@@W4SerialMode@@W4LogicTypeId@@PAX@Z` | back without a count |
-| spriteref | `?Build@CGruntPalette@@QAEHPAVCShadeTableCache@@PAUCShadeTable@@W4ColorTint@@@Z` | back without a count |
-| startupprompt | `?StartUpPrompt@@YAHPAUHWND__@@@Z` | back without a count |
+| shadetablecache | `?BrightenTable@CShadeTableCache@@QAEPAUCShadeTable@@M@Z` | back without a count |
+| startupprompt | `?CD_VerifyGame@@YAHPAUHWND__@@@Z` | back without a count |
 | tiletrigger | `??0CCheckpointTrigger@@QAE@PAVCDynamic@@@Z` | back without a count |
-| tiletrigger | `?Unset@CCheckpointTrigger@@QAEHXZ` | back without a count |
 | visualandmarkerlogic | `??0CSingleFrameMessage@@QAE@PAVCDynamic@@@Z` | back without a count |
 | worldmgr | `?GetStride@CPixelTileImageSet@@UAEHXZ` | back without a count |

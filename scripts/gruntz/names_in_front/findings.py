@@ -117,9 +117,10 @@ def shared(found: dict[str, dict[str, search.Function]], rows: list[table.Row],
                           " ".join(f"`{name}`" for name in members)])
     return ["## Names that are missing in front", "",
             f"With so many names more in front of everything these functions are exact: {len(told)} "
-            "different numbers for the tree. If names are missing in the headers of a unit, their "
-            "number is likely one of those in the third column, and the likelier the more units it "
-            "fits.", *_table(["Names more", "Unit", "All that fit this unit", "Functions"], lines)
+            "different numbers for the tree, chosen so that they are few. If names are missing in the "
+            "headers of a unit, their number is one of those in the third column. That a number fits "
+            "says little by itself, since a function with one open choice fits half of all numbers. "
+            "It says more where few numbers fit.", *_table(["Names more", "Unit", "All that fit this unit", "Functions"], lines)
             ] if lines else []
 
 
