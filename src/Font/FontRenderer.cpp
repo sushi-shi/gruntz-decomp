@@ -96,10 +96,10 @@ void FontRenderer::DrawGlyphRun(
         return;
     }
 
-    if (x + clipRect.Width() > surface->GetWidth()) {
+    if (x - clipRect.left + clipRect.right > surface->GetWidth()) {
         clipRect.right += x + clipRect.Width() - surface->GetWidth();
     }
-    if (y + clipRect.Height() > surface->GetHeight()) {
+    if (y - clipRect.top + clipRect.bottom > surface->GetHeight()) {
         clipRect.bottom += y + clipRect.Height() - surface->GetHeight();
     }
 
