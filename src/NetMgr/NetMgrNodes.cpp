@@ -51,7 +51,7 @@ b32 CNetProviderNode::IsEngageProvider() {
 }
 
 RVA(0x001795a0, 0xdb)
-b32 CSession::Initialize(LPCDPSESSIONDESC2 sessionDesc) {
+b32 CSession::Init(LPCDPSESSIONDESC2 sessionDesc) {
     if (sessionDesc == NULL) {
         return false;
     }
@@ -71,14 +71,14 @@ b32 CSession::Initialize(LPCDPSESSIONDESC2 sessionDesc) {
 }
 
 RVA(0x00179680, 0x3a)
-void CSession::FreeSessionStrings() {
+void CSession::Term() {
     SAFE_DELETE_ARRAY(m_sessionDesc.lpszSessionNameA);
     SAFE_DELETE_ARRAY(m_sessionDesc.lpszPasswordA);
     m_sessionDesc.dwSize = 0;
 }
 
 RVA(0x001796c0, 0x3f)
-b32 CPlayer::Initialize(DPID playerId, const char* shortName, const char* longName, DWORD flags) {
+b32 CPlayer::Init(DPID playerId, const char* shortName, const char* longName, DWORD flags) {
     m_playerId = playerId;
     m_friendlyName = shortName;
     m_formalName = longName;

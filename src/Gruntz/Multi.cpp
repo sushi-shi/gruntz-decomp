@@ -309,7 +309,7 @@ b32 CMulti::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
 RVA_COMPGEN(0x000b5fd0, 0x1e, ??_GCNetMgr@@UAEPAXI@Z)
 RVA(0x000b6000, 0x6d)
 CNetMgr::~CNetMgr() {
-    Destroy();
+    Term();
 }
 
 RVA(0x000b6110, 0xc7)
@@ -716,11 +716,11 @@ b32 CMulti::SetupLobbyConnection() {
         m_isHost = false;
     }
 
-    if (!m_netMgr->Initialize(lobby, g_dplayAppGuid)) {
+    if (!m_netMgr->Init(lobby, g_dplayAppGuid)) {
         return false;
     }
-    m_netMgr->ClearSessionListings();
-    CSession* session = m_netMgr->AddSessionListing(connection->lpSessionDesc);
+    m_netMgr->ClearSessions();
+    CSession* session = m_netMgr->AddSession(connection->lpSessionDesc);
     if (session == NULL) {
         return false;
     }
@@ -758,7 +758,7 @@ b32 CMulti::SetupNetworkConnection() {
     if (!provider) {
         return false;
     }
-    if (!m_netMgr->InitializeFromProvider(provider, g_dplayAppGuid)) {
+    if (!m_netMgr->Init(provider, g_dplayAppGuid)) {
         return false;
     }
     if (g_hostServicesMode) {
@@ -833,7 +833,7 @@ BOOL CALLBACK Multi_ServiceDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam
         case WM_INITDIALOG: {
             HWND serviceList = GetDlgItem(hDlg, IDC_NET_LIST);
             g_netMgr->m_selectedProvider = NULL;
-            g_netMgr->PopulateProviderList(serviceList, 0);
+            g_netMgr->FillProviderList(serviceList, 0);
             if (g_serviceId == NET_SERVICE_NONE) {
                 ListBox_SetCurSel(serviceList, 0);
             } else if (ListBox_SetCurSel(serviceList, g_serviceId) == LB_ERR) {
@@ -881,7 +881,7 @@ BOOL CALLBACK Multi_ServiceDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam
                 if (service != LB_ERR) {
                     g_serviceId = service;
                 }
-                g_netMgr->ReadProviderSelection(GetDlgItem(hDlg, IDC_NET_LIST));
+                g_netMgr->SelectCurrentProvider(GetDlgItem(hDlg, IDC_NET_LIST));
                 EndDialog(hDlg, 1);
                 return TRUE;
             }
@@ -976,7 +976,7 @@ BOOL CALLBACK Multi_JoinDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
         case WM_TIMER: {
             KillTimer(hDlg, MULTI_JOIN_TIMER);
             i32 selection = ListBox_GetCurSel(g_sessionListHwnd);
-            i32 hr = g_netMgr->EnumerateSessions(0, 0);
+            i32 hr = g_netMgr->EnumSessions(0, 0);
             if (hr == DPERR_USERCANCEL) {
                 EndDialog(hDlg, 0);
                 return TRUE;
@@ -1176,7 +1176,7 @@ b32 CMulti::OnJoinConfirm(HWND hDlg) {
         return false;
     }
 
-    g_netMgr->ReadSessionSelection(GetDlgItem(hDlg, IDC_NET_LIST));
+    g_netMgr->SelectCurrentSession(GetDlgItem(hDlg, IDC_NET_LIST));
     CSession* session = m_netMgr->GetSelectedSession();
     if (session == NULL) {
         return false;
@@ -1442,7 +1442,7 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
         return ProcessSystemMessage(packet, packetSize);
     }
 
-    CPlayer* senderPlayer = m_netMgr->GetPlayerNodeData(senderId);
+    CPlayer* senderPlayer = m_netMgr->GetPlayer(senderId);
     if (IsGameStarted() || m_waitingForPlayers) {
         if (senderPlayer != NULL) {
             CMultiPlayer* slot = m_multiMgr->FindPlayerById(senderPlayer->GetPlayerId());
@@ -1789,7 +1789,7 @@ b32 CMulti::ProcessSystemMessage(void* message, unsigned long messageSize) {
 
 RVA(0x000ba3b0, 0x17f)
 b32 CMulti::RemovePlayer(unsigned long playerId) {
-    CPlayer* player = m_netMgr->GetPlayerNodeData(playerId);
+    CPlayer* player = m_netMgr->GetPlayer(playerId);
     if (player == m_localPlayer) {
         return false;
     }
@@ -1851,7 +1851,7 @@ b32 CMulti::HandlePlayerCreated(LPDPMSG_CREATEPLAYERORGROUP message) {
     if (message->dwPlayerType != DPPLAYERTYPE_PLAYER) {
         return false;
     }
-    CPlayer* player = m_netMgr->GetPlayerNodeData(message->dpId);
+    CPlayer* player = m_netMgr->GetPlayer(message->dpId);
     if (player == NULL) {
         player = m_netMgr->AddPlayer(
             message->dpId,
@@ -2296,7 +2296,7 @@ b32 CMulti::DropLobbyPlayer(i32 slotIndex) {
         return false;
     }
 
-    CPlayer* player = m_netMgr->GetPlayerNodeData(slot->GetNetworkPlayerId());
+    CPlayer* player = m_netMgr->GetPlayer(slot->GetNetworkPlayerId());
 
     if (player == NULL && slot->IsHumanControlled()) {
         return false;
@@ -2512,7 +2512,7 @@ b32 CMulti::CreateMultiMgr() {
     if (rec == NULL) {
         return false;
     }
-    m_netMgr->EnumerateSessionPlayers(rec, DPENUMPLAYERS_ALL);
+    m_netMgr->EnumPlayers(rec, DPENUMPLAYERS_ALL);
     if (!UpdateLocalPlayer()) {
         return false;
     }

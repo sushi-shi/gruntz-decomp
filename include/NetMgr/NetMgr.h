@@ -9,6 +9,8 @@
 #include <dplay.h>
 #include <string.h>
 
+struct IDirectPlayLobby;
+
 // What CNetMgr::FindProvider looks for.
 GZ_ENUM_CONST_BEGIN(NetProviderFindKind)
     NETPROVIDER_FIND_TCPIP = 1,
@@ -16,7 +18,7 @@ GZ_ENUM_CONST_BEGIN(NetProviderFindKind)
     NETPROVIDER_FIND_ENGAGE = 5
 GZ_ENUM_CONST_END(NetProviderFindKind)
 
-// What CNetMgr::PopulateProviderList leaves out of the list.
+// What CNetMgr::FillProviderList leaves out of the list.
 GZ_ENUM_CONST_BEGIN(NetProviderExcludeFlags)
     NETPROVIDER_EXCLUDE_TCPIP = 0x1,
     NETPROVIDER_EXCLUDE_IPX = 0x2
@@ -37,7 +39,7 @@ struct CNetProviderNode : public CObject {
         m_listPosition = NULL;
     }
     RVA(0x00179300, 0x20)
-    CString ProviderName() {
+    CString GetName() {
         return m_providerName;
     }
 
@@ -59,11 +61,11 @@ public:
     }
     RVA(0x001793b0, 0x46)
     virtual ~CSession() OVERRIDE {
-        FreeSessionStrings();
+        Term();
     }
 
-    b32 Initialize(LPCDPSESSIONDESC2 sessionDesc);
-    void FreeSessionStrings();
+    b32 Init(LPCDPSESSIONDESC2 sessionDesc);
+    void Term();
 
     RVA(0x000b76a0, 0x4)
     char* GetName() {
@@ -106,7 +108,7 @@ public:
         m_ownedBufferB = NULL;
     }
 
-    b32 Initialize(DPID playerId, const char* shortName, const char* longName, DWORD flags);
+    b32 Init(DPID playerId, const char* shortName, const char* longName, DWORD flags);
 
     const DPID& GetPlayerId() const {
         return m_playerId;
@@ -129,22 +131,22 @@ public:
     }
     virtual ~CNetMgr() OVERRIDE;
 
-    b32 InitializeFromProvider(CNetProviderNode* provider, GUID appGuid);
-    b32 Initialize(void* lobby, GUID appGuid);
-    void Destroy();
+    b32 Init(CNetProviderNode* provider, GUID appGuid);
+    b32 Init(IDirectPlayLobby* lobby, GUID appGuid);
+    void Term();
 
     HRESULT EnumServiceProviders(b32 listAll);
     CNetProviderNode* AddProvider(GUID* providerGuid, const char* providerName);
     void ClearProviders();
-    void PopulateProviderList(HWND hList, i32 excludedProviderKinds);
-    CNetProviderNode* ReadProviderSelection(HWND hList);
+    void FillProviderList(HWND hList, i32 excludedProviderKinds);
+    CNetProviderNode* SelectCurrentProvider(HWND hList);
     CNetProviderNode* FindProvider(i32 providerKind);
 
-    HRESULT EnumerateSessions(DWORD timeoutMs, DWORD flags);
-    CSession* AddSessionListing(LPCDPSESSIONDESC2 sessionDesc);
-    void ClearSessionListings();
-    void PopulateSessionList(HWND hList);
-    CSession* ReadSessionSelection(HWND hList);
+    HRESULT EnumSessions(DWORD timeoutMs, DWORD flags);
+    CSession* AddSession(LPCDPSESSIONDESC2 sessionDesc);
+    void ClearSessions();
+    void FillSessionList(HWND hList);
+    CSession* SelectCurrentSession(HWND hList);
     CSession*
     CreateSession(i32 maxPlayers, char* sessionName, i32 applicationData, const char* password);
     CPlayer* JoinSessionAndCreatePlayer(
@@ -153,18 +155,18 @@ public:
         const char* longName,
         HANDLE eventHandle
     );
-    b32 RemoveSessionListing(CSession* node);
+    b32 RemoveSession(CSession* node);
 
-    HRESULT EnumerateAllPlayers();
-    HRESULT EnumerateSessionPlayers(CSession* session, DWORD flags);
+    HRESULT EnumPlayers();
+    HRESULT EnumPlayers(CSession* session, DWORD flags);
     CPlayer* AddPlayer(DPID playerId, const char* shortName, const char* longName, DWORD flags);
     void ClearPlayers();
     CPlayer* CreatePlayer(const char* shortName, const char* longName, HANDLE eventHandle);
-    void PopulatePlayerList(HWND hList);
+    void FillPlayerList(HWND hList);
     b32 RemovePlayer(CPlayer* player);
     b32 RemovePlayerById(DPID playerId);
     CPlayer* FindPlayerById(DPID playerId);
-    CPlayer* GetPlayerNodeData(DPID playerId);
+    CPlayer* GetPlayer(DPID playerId);
 
     HRESULT
     Send(CPlayer* sender, CPlayer* recipient, DWORD flags, void* message, DWORD messageSize);
@@ -216,15 +218,14 @@ public:
         return NULL;
     }
     CSession* GetFirstSession() {
-        m_sessionCursor = m_sessionListings.GetHeadPosition();
-        return m_sessionCursor != NULL
-                   ? static_cast<CSession*>(m_sessionListings.GetNext(m_sessionCursor))
-                   : NULL;
+        m_sessionCursor = m_sessions.GetHeadPosition();
+        return m_sessionCursor != NULL ? static_cast<CSession*>(m_sessions.GetNext(m_sessionCursor))
+                                       : NULL;
     }
     CSession* GetNextSession() {
         if (m_sessionCursor != NULL) {
-            CSession* next = static_cast<CSession*>(m_sessionListings.GetAt(m_sessionCursor));
-            m_sessionListings.GetNext(m_sessionCursor);
+            CSession* next = static_cast<CSession*>(m_sessions.GetAt(m_sessionCursor));
+            m_sessions.GetNext(m_sessionCursor);
             return next;
         }
         return NULL;
@@ -266,7 +267,7 @@ public:
     IDirectPlay4A* m_directPlay;
 
     CObList m_providers;
-    CObList m_sessionListings;
+    CObList m_sessions;
     CObList m_players;
 
     CNetProviderNode* m_selectedProvider;

@@ -951,7 +951,7 @@ void CMultiStartDlg::OnUpdate() {
     if (session == NULL) {
         return;
     }
-    g_multi->m_netMgr->EnumerateSessionPlayers(session, DPENUMPLAYERS_ALL);
+    g_multi->m_netMgr->EnumPlayers(session, DPENUMPLAYERS_ALL);
     g_multi->UpdateLocalPlayer();
     if (g_netStatsTick == 0) {
         g_multi->SendDataToOthers(NETMSG_LATENCY_PROBE, timeGetTime(), 0);
