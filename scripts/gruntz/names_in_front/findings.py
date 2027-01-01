@@ -41,14 +41,27 @@ With 0 and 0 no order of operands is open, and the difference is of another kind
 """
 
 
-def units() -> dict[str, dict[str, search.Function]]:
-    """unit -> its functions, from every saved search that is of this tree."""
-    found = {}
-    for unit in sorted(verb.manifest_units()):
-        data = trial.saved(unit)
-        if data is not None and (functions := search.loaded(data, trial.key(unit))):
-            found[unit] = functions
-    return found
+def units(scores: dict[tuple[str, str], float], rows: list[table.Row]
+          ) -> tuple[dict[str, dict[str, search.Function]], list[tuple[str, str]]]:
+    """unit -> its functions that are below 100 or have a row, from the last
+    searches, and the functions that none was of. A search is about all values of
+    a count, so it holds as long as the unit's source is the same, whatever
+    changes in front of it."""
+    without = {(row.unit, row.function): row.without for row in rows}
+    found: dict[str, dict[str, search.Function]] = {}
+    unknown, saved = [], {}
+    for unit, name in sorted({key for key, pct in scores.items() if pct < table.EXACT} | without.keys()):
+        if unit not in saved:
+            data = trial.saved(unit)
+            saved[unit] = search.loaded(data, None) if data is not None \
+                and data.get("source") == trial.source(unit) else {}
+        function = saved[unit].get(name)
+        if function is None:
+            unknown.append((unit, name))
+            continue
+        function.now = without.get((unit, name), scores.get((unit, name)))
+        found.setdefault(unit, {})[name] = function
+    return found, unknown
 
 
 def _number(row: table.Row, told: dict) -> str:
@@ -80,28 +93,36 @@ def _table(head: list[str], rows: list[list[str]]) -> list[str]:
 SHOWN = 8
 
 
-def shared(found: dict[str, dict[str, search.Function]], rows: list[table.Row]) -> list[str]:
-    """The numbers that several functions have in common."""
-    lines = []
-    for leader in rows:
-        members = [row.function for row in rows
-                   if (row.unit, row.leader) == (leader.unit, leader.rva)]
-        functions = [found.get(leader.unit, {}).get(name) for name in members]
-        if leader.leader != leader.rva or len(members) < 2 or not all(functions):
-            continue
-        fit = set.intersection(*({move for first, last in function.uniform or []
-                                  for move in range(first, last + 1)} for function in functions))
-        runs = table.runs(fit - {0})
-        lines.append([leader.unit, str(len(members)),
-                      ", ".join(table.spelled_run(run) for run in runs[:SHOWN])
-                      + (f" and {len(runs) - SHOWN} runs more" if len(runs) > SHOWN else ""),
-                      " ".join(f"`{name}`" for name in members)])
-    return ["## One number for several functions", "",
-            "So many names more in front of everything make these functions of a unit exact "
-            f"together, of the numbers below {search.UNIFORM}. If names are missing in the headers of "
-            "the unit, their number is likely one of these. Runs often come again every "
-            f"{table.PERIOD}, so the first is no likelier than the others.",
-            *_table(["Unit", "Functions", "Names missing", "Which"], lines)] if lines else []
+def shared(found: dict[str, dict[str, search.Function]], rows: list[table.Row],
+           ours: verb.Own) -> list[str]:
+    """The numbers of missing names that the table tells, and for each unit the
+    others that would do as well."""
+    at, lines = {(row.unit, row.function): row for row in rows}, []
+    told = verb.alike(verb.missing(rows, ours))
+    for run, leaders in told:
+        for unit, leader in sorted(leaders):
+            members = [row.function for row in rows
+                       if (row.unit, row.leader) == (unit, at[unit, leader].rva)]
+            fit = None
+            for name in members:
+                function = found.get(unit, {}).get(name)
+                if function is None or (unit, name) not in ours:
+                    continue
+                # the search may be older than a change of what stands in front
+                since = function.count.names - ours[unit, name]
+                moves = {move + since for first, last in function.uniform or []
+                         for move in range(first, last + 1)}
+                fit = moves if fit is None else fit & moves
+            runs = table.runs(move for move in fit or () if move > 0)
+            lines.append([table.spelled_run(run), unit, ", ".join(map(table.spelled_run, runs[:SHOWN]))
+                          + (f" and {len(runs) - SHOWN} runs more" if len(runs) > SHOWN else ""),
+                          " ".join(f"`{name}`" for name in members)])
+    return ["## Names that are missing in front", "",
+            f"With so many names more in front of everything these functions are exact: {len(told)} "
+            "different numbers for the tree. If names are missing in the headers of a unit, their "
+            "number is likely one of those in the third column, and the likelier the more units it "
+            "fits.", *_table(["Names more", "Unit", "All that fit this unit", "Functions"], lines)
+            ] if lines else []
 
 
 def by_best(found: dict[str, dict[str, search.Function]], bank: dict[tuple[str, str], float],
@@ -135,12 +156,12 @@ def by_best(found: dict[str, dict[str, search.Function]], bank: dict[tuple[str, 
 
 def text(found: dict[str, dict[str, search.Function]], rows: list[table.Row],
          drops: dict[str, dict[str, float]], gone: list[str],
-         bank: dict[tuple[str, str], float] | None = None) -> str:
+         bank: dict[tuple[str, str], float] | None = None, ours: verb.Own | None = None) -> str:
     told = {(row.unit, row.function): row for row in rows}
     classes: dict[str, list[list[str]]] = {"exact": [], "change": [], "still": []}
     for unit, functions in found.items():
         for name, function in functions.items():
-            now, row = f"{function.without():.2f}", told.get((unit, name))
+            now, row = f"{function.score_now():.2f}", told.get((unit, name))
             if row:
                 classes["exact"].append([unit, f"`{name}`", now, moved(function),
                                          _number(row, told)])
@@ -163,7 +184,7 @@ def text(found: dict[str, dict[str, search.Function]], rows: list[table.Row],
              f"**The table has {len(rows)} rows and tells {table.numbers(rows)} numbers**: "
              f"{len(classes['exact'])} of the {total} functions that are below 100 without it are "
              "exact with it.", "",
-             *by_best(found, bank or {}, rows), *shared(found, rows), "## Exact with a count",
+             *by_best(found, bank or {}, rows), *shared(found, rows, ours or {}), "## Exact with a count",
              *_table(["Unit", "Function", "Without", "More than ours", "Number"],
                      classes["exact"]),
              "## Changes, never exact",
@@ -197,14 +218,16 @@ def banked() -> dict[tuple[str, str], float]:
             for key, rva in verb.addresses().items()}
 
 
-def write() -> int:
-    found = units()
-    open_ = {unit for (unit, _name), pct in verb.report_scores().items() if pct < table.EXACT}
+def write(jobs: int) -> int:
+    rows, scores = table.read(names_in_front.TABLE), verb.report_scores()
+    found, unknown = units(scores, rows)
     drops, gone = verb.dropped([])
-    rows = table.read(names_in_front.TABLE)
-    if missing := sorted((open_ | {row.unit for row in rows}) - found.keys()):
-        print(f"{verb.TAG} no search of today's source: {' '.join(missing)}; "
-              "run `gruntz names-in-front --write`")
-    (REPO / FILE).write_text(text(found, rows, drops, gone, banked()))
+    ours = verb.own_counts({row.unit for row in rows}, jobs)
+    for unit, name in unknown:
+        print(f"{verb.TAG} {unit}: no search of today's source: {name}")
+    if unknown:
+        print(f"{verb.TAG} run `gruntz names-in-front --write "
+              + " ".join(sorted({unit for unit, _name in unknown})) + "`")
+    (REPO / FILE).write_text(text(found, rows, drops, gone, banked(), ours))
     print(f"{verb.TAG} {FILE}: {len(found)} unit(s)")
     return 0

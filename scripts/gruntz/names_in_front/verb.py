@@ -99,8 +99,8 @@ def line(functions: dict[str, search.Function], rows: list[table.Row]) -> str:
 
 def rows_of(unit: str, functions: dict[str, search.Function], where: dict,
             before: dict[str, table.Row]) -> list[table.Row]:
-    """The unit's rows. A row that still makes its function exact stays as it
-    is: one that was written again each time would say nothing new."""
+    """A row for each function by itself. One that still makes its function exact
+    stays as it is: a new one would say nothing new."""
     made = []
     for name, function in functions.items():
         old = before.get(name)
@@ -109,8 +109,7 @@ def rows_of(unit: str, functions: dict[str, search.Function], where: dict,
             made.append(old._replace(without=function.without()))
         elif new := search.row(where[unit, name], unit, name, function):
             made.append(new)
-    return made if table.numbers(made) < 2 else search.grouped(
-        [search.row(row.rva, unit, row.function, functions[row.function]) for row in made], functions)
+    return made
 
 
 def fits(function: search.Function, count: Count) -> bool:
@@ -129,30 +128,129 @@ def progress(text: str) -> None:
 # the verbs
 # --------------------------------------------------------------------------- #
 def write(given: list[str], from_file: str | None, jobs: int) -> int:
-    from gruntz.graph import verbs
     units, where = manifest_units(), addresses()
     before = table.renewed(table.read(names_in_front.TABLE),
                            {rva: key for key, rva in where.items()})
     asked = asked_units([*given, *(listed(from_file) if from_file else [])]) or sorted(
         {unit for (unit, _name), pct in report_scores().items() if pct < table.EXACT}
         | {row.unit for row in before if row.unit in units})
-    kept = [row for row in before if row.unit not in asked and row.unit in units]
+    rows = [row for row in before if row.unit in units]
+    ours = own_counts({row.unit for row in rows if row.leader and row.unit not in asked}, jobs)
+    return searched(asked, rows, before, where, ours, jobs)
+
+
+def refresh(given: list[str], jobs: int) -> int:
+    """`write` for a tree in which only what stands in front of the functions
+    changed: a told count is an absolute number, so most rows still fit."""
+    from gruntz.verify import baseline
+    units, where, bank = manifest_units(), addresses(), baseline.load()
+    before = table.renewed(table.read(names_in_front.TABLE),
+                           {rva: key for key, rva in where.items()})
+    found, ours = all_checked([row for row in before if row.unit in units], jobs)
+    spare = {(unit, name) for unit, kind, name, _text in found if kind == SPARE}
+    kept = [row for row in before if row.unit in units and (row.unit, row.function) not in spare]
+    leaders = {(row.unit, row.rva) for row in kept}
+    told = {(row.unit, row.function) for row in kept}
+    fallen = [(unit, name) for (unit, name), pct in report_scores().items()
+              if pct < table.EXACT and (unit, name) not in told
+              and bank.get((unit, name), {}).get("best", 0.0) >= table.EXACT]
+    asked = sorted({*(asked_units(given) if given else []),
+                    *(unit for unit, kind, _name, _text in found if kind == WRONG),
+                    *(row.unit for row in kept if row.leader and (row.unit, row.leader) not in leaders),
+                    *(unit for unit, name in fallen if not never(unit, name))})
+    print(f"{TAG} {len(spare)} row(s) not needed any more; to search: {' '.join(asked) or 'nothing'}",
+          flush=True)
+    return searched(asked, kept, before, where, ours, jobs)
+
+
+def never(unit: str, name: str) -> bool:
+    """Whether the last search found no count for the function, and the unit's
+    source is still the one that it had. Such a verdict is about all values of
+    a count, so another number of names in front does not change it."""
+    from gruntz.names_in_front import trial
+    data = trial.saved(unit)
+    if data is None or data.get("source") != trial.source(unit):
+        return False
+    function = search.loaded(data, None).get(name)
+    return function is not None and function.headers is not None and not function.settled()
+
+
+Own = dict[tuple[str, str], int]        # (unit, function) -> the key of its first own name
+
+
+def _own_counts(unit: str) -> Own:
+    from gruntz.names_in_front import trial
+    with trial.front(unit) as front:
+        return {(unit, name): count.names for name, count in front.counts.items()}
+
+
+def own_counts(units: set[str], jobs: int) -> Own:
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(jobs) as pool:
+        return {key: names for found in pool.map(_own_counts, sorted(units))
+                for key, names in found.items()}
+
+
+def missing(rows: list[table.Row], ours: Own) -> dict[tuple[str, str], table.Run]:
+    """For each function that has a number for all its names: the run of names
+    missing in front of its unit that the number stands for."""
+    return {(row.unit, row.function): tuple(
+        number - ours[row.unit, row.function] for number in row.names_fit or (row.count.names,) * 2)
+            for row in rows if row.leader == row.rva and (row.unit, row.function) in ours}
+
+
+def alike(fits: dict[tuple[str, str], table.Run]) -> list[tuple[table.Run, list[tuple[str, str]]]]:
+    """The fewest numbers of missing names that stand for all: each as the run
+    that does for its functions."""
+    keys, found = list(fits), {}
+    for key, move in zip(keys, search.levelled(
+            [frozenset(range(first, last + 1)) for first, last in fits.values()], [])):
+        found.setdefault(move, []).append(key)
+    return [((max(fits[key][0] for key in members), min(fits[key][1] for key in members)), members)
+            for _move, members in sorted(found.items(), key=lambda item: -len(item[1]))]
+
+
+def say_missing(rows: list[table.Row], ours: Own) -> None:
+    for run, members in alike(missing(rows, ours)):
+        units = sorted({unit for unit, _name in members})
+        held = sum((row.unit, row.leader) in {(one.unit, one.rva) for one in rows
+                                              if (one.unit, one.function) in members} for row in rows)
+        print(f"{TAG} {table.spelled_run(run)} names more in front: {held} function(s) in "
+              f"{len(units)} unit(s): {' '.join(units)}")
+
+
+def searched(asked: list[str], rows: list[table.Row], before: list[table.Row], where: dict,
+             ours: Own, jobs: int) -> int:
+    """Search the units, write the table with their rows and those that `rows`
+    has of the others, and build what is told something else than `before`."""
+    from gruntz.graph import verbs
+    kept = [row for row in rows if row.unit not in asked]
     print(f"{TAG} {len(asked)} unit(s), {jobs} compiles at a time", flush=True)
-    made = []
+    made, groups, every = {}, {}, {}
     with search.Search(jobs, progress) as tries:
         for number, unit in enumerate(asked, 1):
             print(f"{TAG} {number}/{len(asked)} {unit}", flush=True)
             functions = tries.unit(unit)
-            rows = rows_of(unit, functions, where,
-                           {row.function: row for row in before if row.unit == unit})
-            made += rows
-            print(f"{TAG} {number}/{len(asked)} {unit}: {line(functions, rows)}", flush=True)
-    table.write(names_in_front.TABLE, [*kept, *made])
-    print(f"{TAG} {names_in_front.TABLE_REL}: {len(kept) + len(made)} function(s) in "
-          f"{len({row.unit for row in [*kept, *made]})} unit(s) by {table.numbers([*kept, *made])} "
-          f"numbers, {len(made)} of the functions in the units tried")
-    now, was = table.counts([*kept, *made]), table.counts(before)
-    changed = [unit for unit in asked if now.get(unit) != was.get(unit)]
+            made[unit] = rows_of(unit, functions, where,
+                                 {row.function: row for row in rows if row.unit == unit})
+            every[unit] = functions
+            groups[unit] = search.groups({row.function: functions[row.function] for row in made[unit]})
+            print(f"{TAG} {number}/{len(asked)} {unit}: {line(functions, made[unit])}", flush=True)
+    moves = iter(search.levelled([fitting for own in groups.values() for _names, fitting in own],
+                                 [row.count.names - ours[row.unit, row.function] for row in kept
+                                  if row.leader == row.rva and (row.unit, row.function) in ours]))
+    new = [row for unit in asked for row in search.grouped(
+        made[unit], every[unit], groups[unit], [next(moves) for _group in groups[unit]])]
+    ours = {**ours, **{(unit, name): function.count.names for unit in asked
+                       for name, function in every[unit].items()}}
+    table.write(names_in_front.TABLE, [*kept, *new])
+    print(f"{TAG} {names_in_front.TABLE_REL}: {len(kept) + len(new)} function(s) in "
+          f"{len({row.unit for row in [*kept, *new]})} unit(s) by {table.numbers([*kept, *new])} "
+          f"numbers, {len(new)} of the functions in the units tried")
+    say_missing([*kept, *new], ours)
+    now, was = table.counts([*kept, *new]), table.counts(before)
+    changed = sorted(unit for unit in {*now, *was} & manifest_units().keys()
+                     if now.get(unit) != was.get(unit))
     discard(now)
     if not changed:
         return 0
@@ -175,8 +273,14 @@ def discard(told: dict[str, table.Counts]) -> None:
             shutil.rmtree(folder, ignore_errors=True)
 
 
-def _checked(task: tuple[str, list[table.Row], dict]) -> list[str]:
-    """What is wrong with the rows of one unit."""
+#: What the check finds: a row that makes nothing exact, one that nothing needs,
+#: a row whose function is gone, another function that changed.
+WRONG, SPARE, GONE, MORE = "wrong", "spare", "gone", "more"
+Finding = tuple[str, str, str, str]             # unit, kind, function, what to say
+
+
+def _checked(task: tuple[str, list[table.Row], dict]) -> tuple[list[Finding], Own]:
+    """What is wrong with the rows of one unit, and its own counts."""
     from gruntz.names_in_front import objects, trial
     unit, rows, here = task
     told, lines_ = table.counts(rows)[unit], []
@@ -184,41 +288,49 @@ def _checked(task: tuple[str, list[table.Row], dict]) -> list[str]:
         (plain, _out), (data, _out) = trial.compiled(front, {}), trial.compiled(front, told)
         _codes, scores = trial.scored((front, told, []))
         _codes, without = trial.scored((front, {}, []))
+        ours = {(unit, name): count.names for name, count in front.counts.items()}
     for row in rows:
         name = row.function
         if name not in scores:
             today = here.get(row.rva)
-            lines_.append(f"{unit}: {name} is "
-                          + (f"{today[1]} of {today[0]} now" if today else "gone"))
+            lines_.append((unit, GONE, name, f"{name} is "
+                           + (f"{today[1]} of {today[0]} now" if today else "gone")))
         elif scores[name] < table.EXACT:
-            lines_.append(f"{unit}: {scores[name]:.2f} and not exact with {told_as(told[name])}: "
-                          f"{name}")
+            lines_.append((unit, WRONG, name, f"{scores[name]:.2f} and not exact with "
+                           f"{told_as(told[name])}: {name}"))
         elif without[name] >= table.EXACT:
-            lines_.append(f"{unit}: not needed, exact without the row: {name}")
+            lines_.append((unit, SPARE, name, f"not needed, exact without the row: {name}"))
     if others := [name for name in objects.differences(plain, data) if name not in told]:
-        lines_.append(f"{unit}: the rows change more than their functions: {' '.join(others)}")
-    return lines_
+        lines_.append((unit, MORE, "", "the rows change more than their functions: "
+                       + " ".join(others)))
+    return lines_, ours
+
+
+def all_checked(rows: list[table.Row], jobs: int) -> tuple[list[Finding], Own]:
+    from concurrent.futures import ProcessPoolExecutor
+    here = {rva: key for key, rva in addresses().items()}
+    by_unit: dict[str, list[table.Row]] = {}
+    for row in rows:
+        by_unit.setdefault(row.unit, []).append(row)
+    with ProcessPoolExecutor(jobs) as pool:
+        done = list(pool.map(_checked, [(unit, own, here) for unit, own in by_unit.items()]))
+    return ([one for found, _ours in done for one in found],
+            {key: names for _found, ours in done for key, names in ours.items()})
 
 
 def check(jobs: int) -> int:
     """Is every row right, and needed, and does no other function change?"""
-    from concurrent.futures import ProcessPoolExecutor
-    units = manifest_units()
-    here = {rva: key for key, rva in addresses().items()}
-    rows = table.read(names_in_front.TABLE)
-    by_unit: dict[str, list[table.Row]] = {}
-    for row in rows:
-        by_unit.setdefault(row.unit, []).append(row)
-    lines_ = [f"{unit}: there is no such unit any more" for unit in by_unit if unit not in units]
-    with ProcessPoolExecutor(jobs) as pool:
-        for found in pool.map(_checked, [(unit, own, here) for unit, own in by_unit.items()
-                                         if unit in units]):
-            lines_ += found
+    units, rows = manifest_units(), table.read(names_in_front.TABLE)
+    lines_ = [f"{unit}: there is no such unit any more"
+              for unit in sorted({row.unit for row in rows} - units.keys())]
+    found, ours = all_checked([row for row in rows if row.unit in units], jobs)
+    lines_ += [f"{unit}: {text}" for unit, _kind, _name, text in found]
     for text in lines_:
         print(f"{TAG} {text}")
     print(f"{TAG} {len(rows)} function(s) are told a count, by {table.numbers(rows)} numbers"
-          + ("; `gruntz names-in-front --write UNIT` makes the rows of a unit again" if lines_
+          + ("; `gruntz names-in-front --refresh` puts the rows right" if lines_
              else ", all of them right and needed" if rows else ""))
+    say_missing(rows, ours)
     return int(bool(lines_))
 
 
@@ -337,6 +449,10 @@ def main(argv: list[str] | None = None) -> int:
     does = parser.add_mutually_exclusive_group()
     does.add_argument("--write", action="store_true",
                       help=f"write {names_in_front.TABLE_REL}, then build the units whose counts changed")
+    does.add_argument("--refresh", action="store_true",
+                      help="after a change of headers: drop the rows that are not needed any more, "
+                           "and write those of the units that have a row which is not exact or a "
+                           "function that left exact (and of the named units)")
     does.add_argument("--state-drops", action="store_true",
                       help=f"which functions of {' and '.join(DROPS)} a count brings back to "
                            "their lost score (of the named units, or of all); writes nothing")
@@ -362,11 +478,13 @@ def main(argv: list[str] | None = None) -> int:
             return show_counts(args.unit, args.counts, args.jobs)
         if args.write:
             return write(args.unit, args.units_from, args.jobs)
+        if args.refresh:
+            return refresh(args.unit, args.jobs)
         if args.state_drops:
             return state_drops(args.unit, args.jobs)
         if args.findings:
             from gruntz.names_in_front import findings
-            return findings.write()
+            return findings.write(args.jobs)
         if args.prove:
             from gruntz.names_in_front import prove
             return prove.main(asked_units(args.unit), args.jobs)

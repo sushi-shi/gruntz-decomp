@@ -193,7 +193,8 @@ class Searching(unittest.TestCase):
 
     def test_what_is_saved_comes_back(self):
         function = tried(lambda names, made: "b" if names >= 256 else "a", exact="b")
-        with mock.patch.object(trial, "save") as save:
+        with mock.patch.object(trial, "save") as save, \
+                mock.patch.object(trial, "source", return_value="source"):
             search.Search._save("unit", "key", {"f": function})
         data = json.loads(json.dumps(save.call_args.args[1]))
         self.assertIsInstance(hash(search.loaded(data, "key")["f"].count), int)
@@ -247,40 +248,58 @@ class Groups(unittest.TestCase):
                                   90.0))
         return rows, functions
 
+    def grouped(self, rows, functions, used=()):
+        groups = search.groups(functions)
+        return search.grouped(rows, functions, groups, search.levelled(
+            [moves for _names, moves in groups], list(used)))
+
     def test_one_number_for_the_functions_that_it_makes_exact(self):
         rows, functions = self.unit(f=[(5, 20)], g=[(10, 15), (30, 90)], h=[(40, 50)],
                                     i=[(12, 40)])
-        f, g, h, i = search.grouped(rows, functions)
-        # 12 to 15 fits f, g and i; h keeps its own row
+        f, g, h, i = self.grouped(rows, functions)
+        # 12 to 15 fits f, g and i, and nothing fits more
         self.assertEqual((f.count, f.names_fit, f.leader), (Count(40013), (40012, 40015), 0x1000))
         self.assertEqual((g.count, g.leader, i.leader), (Count(), 0x1000, 0x1000))
-        self.assertEqual(h, rows[2])
+        self.assertEqual((h.count, h.names_fit, h.leader), (Count(40065), (40060, 40070), 0x1002))
         self.assertEqual(table.numbers([f, g, h, i]), 2)
         self.assertEqual({name: count.group for name, count in
-                          table.counts([f, g, h, i])["u"].items()}, {"f": 1, "g": 1, "h": 0, "i": 1})
+                          table.counts([f, g, h, i])["u"].items()}, {"f": 1, "g": 1, "h": 2, "i": 1})
+
+    def test_a_function_that_no_number_makes_exact_keeps_its_row(self):
+        rows, functions = self.unit(f=[(5, 20)], g=[(0, 0)], h=None)
+        self.assertEqual(self.grouped(rows, functions)[1:], rows[1:])
+
+    def test_the_units_share_a_number_where_one_fits(self):
+        fitting = [frozenset(range(5, 21)), frozenset(range(18, 40)), frozenset(range(300, 330)),
+                   frozenset({326})]
+        self.assertEqual(search.levelled(fitting, []), [19, 19, 326, 326])
+        self.assertEqual(search.levelled(fitting, [7]), [7, 28, 326, 326])
+        self.assertEqual(search.levelled([], [7]), [])
+
+    def test_the_numbers_of_names_that_are_missing(self):
+        rows, functions = self.unit(f=[(5, 20)], g=[(10, 15)], h=[(300, 330)])
+        rows = self.grouped(rows, functions)
+        ours = {("u", name): function.count.names for name, function in functions.items()}
+        self.assertEqual(verb.missing(rows, ours), {("u", "f"): (10, 15), ("u", "h"): (300, 330)})
+        self.assertEqual(verb.alike({("u", "f"): (10, 15), ("v", "k"): (12, 40), ("u", "h"): (300, 330)}),
+                         [((12, 15), [("u", "f"), ("v", "k")]), ((300, 330), [("u", "h")])])
 
     def test_the_findings_say_the_common_numbers(self):
         rows, functions = self.unit(f=[(5, 20), (517, 532)], g=[(10, 15), (500, 520)], h=[(40, 50)])
-        text = "\n".join(findings.shared({"u": functions}, search.grouped(rows, functions)))
-        self.assertIn("| u | 2 | 10 to 15, 517 to 520 | `f` `g` |", text)
-        self.assertEqual(findings.shared({"u": functions}, rows), [])
-
-    def test_functions_without_a_common_number_keep_their_rows(self):
-        rows, functions = self.unit(f=[(5, 20)], g=[(30, 90)], h=None)
-        self.assertEqual(search.grouped(rows, functions), rows)
-
-    def test_one_number_for_a_function_that_would_be_told_two(self):
-        rows, functions = self.unit(f=[(5, 20)], g=[(30, 90)], h=[(0, 0)])
-        rows = [row._replace(count=row.count._replace(made=7)) if row.function != "f" else row
-                for row in rows]
-        f, g, h = search.grouped(rows, functions)
-        self.assertEqual((f, h), (rows[0], rows[2]))        # h: none but our own count
-        self.assertEqual((g.count, g.names_fit, g.leader), (Count(40070), (40040, 40100), 0x1001))
-        self.assertEqual([table.numbers([row]) for row in (f, g, h)], [1, 1, 2])
+        ours = {("u", name): function.count.names for name, function in functions.items()}
+        rows = self.grouped(rows, functions)
+        text = "\n".join(findings.shared({"u": functions}, rows, ours))
+        self.assertIn("| 10 to 15 | u | 10 to 15, 517 to 520 | `f` `g` |", text)
+        self.assertIn("exact: 2 different numbers", text)
+        # two names came in front since the search
+        text = "\n".join(findings.shared({"u": functions}, rows, {
+            key: names + 2 for key, names in ours.items()}))
+        self.assertIn("| 8 to 13 | u | 8 to 13, 515 to 518 | `f` `g` |", text)
+        self.assertEqual(findings.shared({"u": functions}, [], ours), [])
 
     def test_a_group_in_the_table_and_on_the_command_line(self):
         rows, functions = self.unit(f=[(5, 20)], g=[(10, 15)])
-        rows = search.grouped(rows, functions)
+        rows = self.grouped(rows, functions)
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "table.tsv"
             table.write(path, rows)
@@ -291,7 +310,47 @@ class Groups(unittest.TestCase):
 
     def test_a_row_whose_leader_is_gone_tells_nothing(self):
         rows, functions = self.unit(f=[(5, 20)], g=[(10, 15)])
-        self.assertEqual(table.counts(search.grouped(rows, functions)[1:]), {"u": {"g": Count()}})
+        self.assertEqual(table.counts(self.grouped(rows, functions)[1:]), {"u": {"g": Count()}})
+
+
+class Refresh(unittest.TestCase):
+    def refreshed(self, rows, found, scores=(), bank=(), where=()):
+        """What a refresh asks for and keeps."""
+        with mock.patch.object(verb, "manifest_units", return_value=dict.fromkeys("abcdefg")), \
+                mock.patch.object(verb, "addresses", return_value=dict(where)), \
+                mock.patch.object(verb, "report_scores", return_value=dict(scores)), \
+                mock.patch("gruntz.verify.baseline.load", return_value=dict(bank)), \
+                mock.patch.object(table, "read", return_value=rows), \
+                mock.patch.object(verb, "all_checked", return_value=(found, {})), \
+                mock.patch.object(verb, "never", side_effect=lambda unit, _name: unit == "f"), \
+                mock.patch.object(verb, "searched", return_value=0) as searched, \
+                mock.patch("builtins.print"):
+            verb.refresh([], 1)
+        return searched.call_args.args[:2]
+
+    def row(self, rva, unit, name, leader=0):
+        return table.Row(rva, unit, name, Count(0 if leader not in (0, rva) else 40000),
+                         None, None, 90.0, leader)
+
+    def test_only_what_stopped_fitting_is_searched(self):
+        row = self.row
+        asked, kept = self.refreshed(
+            [row(1, "a", "spare"), row(2, "a", "fits"), row(3, "b", "first", 3),
+             row(4, "b", "second", 3), row(5, "c", "wrong"), row(6, "d", "fine")],
+            [("a", verb.SPARE, "spare", ""), ("b", verb.SPARE, "first", ""),
+             ("c", verb.WRONG, "wrong", "")],
+            {("e", "fell"): 99.0, ("f", "never"): 99.0, ("g", "open"): 99.0},
+            {("e", "fell"): {"best": 100.0}, ("f", "never"): {"best": 100.0},
+             ("g", "open"): {"best": 99.5}})
+        # b: the function that has the number of the group needs no row, the other does
+        self.assertEqual(asked, ["b", "c", "e"])
+        self.assertEqual([one.function for one in kept], ["fits", "second", "wrong", "fine"])
+
+    def test_a_renamed_function_keeps_its_row(self):
+        asked, kept = self.refreshed([self.row(1, "a", "old", 1), self.row(2, "a", "other", 1)], [],
+                                     where={("b", "new"): 1, ("a", "other"): 2})
+        self.assertEqual([(one.unit, one.function) for one in kept], [("b", "new"), ("a", "other")])
+        self.assertEqual(asked, ["a"])                      # the group is in two units now
 
 
 class Table(unittest.TestCase):
