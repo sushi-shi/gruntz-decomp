@@ -19,7 +19,7 @@ struct WwdTileImageRecord;
 
 static const i32 s_tileInvisible = -1;
 
-#include <Gruntz/ImageSets.h>
+#include <Gruntz/TileImageSet.h>
 #include <Wap32/CoordUnset.h>
 
 class CRezItm;
@@ -140,20 +140,7 @@ public:
         return image->GetCollisionAt(0, 0);
     }
 
-    RVA(0x00161270, 0xb2)
-    TileCollisionKind AxisProbe(i32 x, i32 y) {
-        CLAMP_PIXEL_TO_PLANE(x, y, m_mainPlane);
-        CLevelPlane* plane = m_mainPlane;
-        i32 tileX = x >> plane->m_shiftX;
-        i32 tileY = y >> plane->m_shiftY;
-        i32 subX = x - (tileX << plane->m_shiftX);
-        i32 subY = y - (tileY << plane->m_shiftY);
-        i32 tile = plane->GetTileHandle(tileX, tileY);
-        if (tile == WWD_TILE_FILLED || tile == s_tileInvisible) {
-            return TILEKIND_CLEAR;
-        }
-        return TileImageAt(tile)->GetCollisionAt(subX, subY);
-    }
+    TileCollisionKind AxisProbe(i32 x, i32 y);
 
     CTileImageSet* TileImageAt(i32 handle) const {
         return static_cast<CTileImageSet*>(
@@ -272,6 +259,21 @@ public:
 RVA(0x001611e0, 0x82)
 inline CGameLevel::~CGameLevel() {
     Unload();
+}
+
+RVA(0x00161270, 0xb2)
+inline TileCollisionKind CGameLevel::AxisProbe(i32 x, i32 y) {
+    CLAMP_PIXEL_TO_PLANE(x, y, m_mainPlane);
+    CLevelPlane* plane = m_mainPlane;
+    i32 tileX = x >> plane->m_shiftX;
+    i32 tileY = y >> plane->m_shiftY;
+    i32 subX = x - (tileX << plane->m_shiftX);
+    i32 subY = y - (tileY << plane->m_shiftY);
+    i32 tile = plane->GetTileHandle(tileX, tileY);
+    if (tile == WWD_TILE_FILLED || tile == s_tileInvisible) {
+        return TILEKIND_CLEAR;
+    }
+    return TileImageAt(tile)->GetCollisionAt(subX, subY);
 }
 
 #define RELEASE_LEVEL_CHILDREN                                                                     \

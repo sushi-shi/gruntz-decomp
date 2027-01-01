@@ -107,6 +107,14 @@ objects and names every archived unit that leaves retail's arrival order.
   Monolith shipped elsewhere (`CRegMgr` and `CRezMgr`, `CButeMgr` and
   `CDibMgr`), the plan splits it and uses those names. The split does not
   change the pull order.
+- **Order that decides nothing.** `gamelevel`'s object asks for the three tile
+  image sets in the order of their class records modulo 16 KB
+  ([type records and thunks](comdat-order.md#type-records-and-thunks-the-address-of-the-class-modulo-16-kb)),
+  so the order turns with any header in front of them. Retail has rect, uniform,
+  pixel, the Claw of 1998-01-06 pixel, rect, uniform and the one of 1997-07-13
+  uniform, pixel, rect: the three rotations of one class order, and three
+  objects. The replay names them while our headers put the 16 KB border
+  elsewhere.
 - **Toolchain libraries by position.** `kernel32` to `shell32` deliver before
   MFC and in the order of the IDE's default library line. `oldnames` stands
   between `ButeMgr` and the fader archive: its aliases for `chdir` and
