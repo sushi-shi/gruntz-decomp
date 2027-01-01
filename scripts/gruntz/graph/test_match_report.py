@@ -78,7 +78,7 @@ class Lines(unittest.TestCase):
 class Trials(unittest.TestCase):
     def test_functions_that_differ_or_fall_short_are_listed(self):
         tree = {"a": 100.0, "b": 97.0, "c": 100.0}
-        lines = trial_lines("u", [("A.cpp", {"a": 50.0, "b": 97.0, "c": 100.0})], tree,
+        lines = trial_lines("u", [("try", "A.cpp", {"a": 50.0, "b": 97.0, "c": 100.0})], tree,
                             {("u", "a"): row(100.0)}, {("u", "a"): 0x1000})
         self.assertIn("  try: A.cpp: 1 exact, 0 up, 1 down", lines)
         self.assertEqual(lines[-2:], [
@@ -86,12 +86,14 @@ class Trials(unittest.TestCase):
             "      97.00   97.00       -       -            b"])
 
     def test_two_sources_stand_side_by_side(self):
-        lines = trial_lines("u", [("A.cpp", {"a": 50.0}), ("B.cpp", {"a": 100.0})],
+        lines = trial_lines("u", [("try1", "A.cpp", {"a": 50.0}),
+                                  ("try3", "C.cpp", {"a": 100.0})],
                             {"a": 100.0}, {}, {})
-        self.assertEqual(lines[3].split()[:3], ["try1", "try2", "tree"])
+        self.assertEqual(lines[3].split()[:3], ["try1", "try3", "tree"])
 
     def test_nothing_to_list(self):
-        lines = trial_lines("u", [("A.cpp", {"a": 100.0})], {"a": 100.0}, {}, {})
+        lines = trial_lines("u", [("try", "A.cpp", {"a": 100.0})],
+                            {"a": 100.0}, {}, {})
         self.assertEqual(lines[-1], "  every function is exact in every column")
 
 

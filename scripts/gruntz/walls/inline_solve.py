@@ -6,6 +6,7 @@ inline wall needs.
                                          [--seconds S] [--json]
     gruntz walls inline-solve <rva|name> --what-if [--cb N] [--add I:K]...
                                          [--remove I]... [--cost TEXT:CB]...
+    gruntz walls inline-solve <rva|name> --try FILE... (with either form)
     gruntz walls inline-solve --check <unit>... | --check-all
 
 `gruntz walls inline-trace` records every decision cl 5.0's inline pass
@@ -47,6 +48,7 @@ import json
 import sys
 import time
 from collections import Counter
+from pathlib import Path
 
 from gruntz.walls.inline_model import (
     BUDGET_CAP, BUDGET_FLOOR, CANDIDACY_CB, RUNNING_CAP, SMALL_FREE, _tdiv,
@@ -606,16 +608,17 @@ def depth(model: Model, n: int) -> int:
 
 # -- retail's targets -----------------------------------------------------
 
-def call_counts(unit: str, symbol: str) -> tuple[Counter, Counter]:
+def call_counts(unit: str, symbol: str, pair=None) -> tuple[Counter, Counter]:
     """(ours, retail) call counts per callee of one function, from the
-    normalized pair `walls diagnose` reads."""
+    normalized pair `walls diagnose` reads, or from a trial's in `pair`."""
     from gruntz.delink.coffx import Obj
     from gruntz.walls.diagnose import (
         NORM, _call_targets, _find_function, _jump_table_bytes, _skeleton,
     )
-    base = NORM / "base" / f"{unit}.obj"
-    target = next((p for p in (NORM / "target" / f"{unit}.c.obj",
-                               NORM / "target" / f"{unit}.obj") if p.is_file()), None)
+    pair = pair or NORM
+    base = pair / "base" / f"{unit}.obj"
+    target = next((p for p in (pair / "target" / f"{unit}.c.obj",
+                               pair / "target" / f"{unit}.obj") if p.is_file()), None)
     if not base.is_file() or target is None:
         raise SystemExit(f"inline-solve: normalized pair missing for {unit} - run `gruntz build`")
     counts = []
@@ -741,7 +744,36 @@ def solve(token: str, args) -> int:
     located, why = _locate(token)
     if located is None:
         raise SystemExit(f"inline-solve: {why}")
-    report = inline_trace.load(located.unit, refresh=args.refresh)
+    if args.tries:
+        return try_sources(located, args)
+    return solve_traced(located, inline_trace.load(located.unit, refresh=args.refresh),
+                        args)
+
+
+def try_sources(located, args) -> int:
+    """Solve the function as alternative sources of its unit have it."""
+    from gruntz.graph import trial
+    from gruntz.tool import ToolError
+    from gruntz.walls import inline_trace
+    if trial.missing(args.tries, "inline-solve"):
+        return 2
+
+    def use(made):
+        report = inline_trace.trace_trial(made)
+        trial.normalize(made)
+        if not args.json:
+            print(f"== {made.given}")
+        try:
+            solve_traced(located, report, args, pair=made.work)
+        except SystemExit as error:
+            raise ToolError(str(error)) from None
+    _found, failed = trial.each(located.unit, args.tries, "inline-solve", use)
+    return 1 if failed else 0
+
+
+def solve_traced(located, report: dict, args, pair=None) -> int:
+    """Answer for one function of a traced unit. `pair` holds the normalized
+    objects of a trial; the build's otherwise."""
     root = _root(report, located.name)
     model = Model.build(root, unit_roots=report["roots"])
     render = Renderer(model)
@@ -762,7 +794,7 @@ def solve(token: str, args) -> int:
               + ("  (incomplete)" if out["incomplete"] else ""))
         return 0
     off = model.mismatches()
-    ours, retail = call_counts(located.unit, located.name)
+    ours, retail = call_counts(located.unit, located.name, pair)
     traced = set(model.sym)
     wanted = {s: retail[s] - ours[s] for s in traced if retail[s] != ours[s]}
     _expanded, replayed, _incomplete = model.run()
@@ -838,7 +870,16 @@ def main(argv=None) -> int:
     ap.add_argument("--remove", action="append", default=[], type=int, metavar="INDEX")
     ap.add_argument("--cost", action="append", default=[], metavar="TEXT:CB")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--try", dest="tries", metavar="FILE", type=Path,
+                    action="append", default=[],
+                    help="solve the function as FILE has it, compiled in place of "
+                         "the unit's source without touching the tree or the "
+                         "build. Repeat it for several files")
     args = ap.parse_args(argv)
+    if args.tries and (args.check or args.check_all or args.refresh):
+        ap.error("--try goes with a function, and is never cached")
+    if args.json and len(args.tries) > 1:
+        ap.error("--json answers for one --try")
     if args.check_all:
         from gruntz.graph.emit import load_units
         return check([u["unit"] for u in load_units()[1]])

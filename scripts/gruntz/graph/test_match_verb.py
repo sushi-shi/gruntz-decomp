@@ -49,6 +49,43 @@ class Record(unittest.TestCase):
                              ["0x001000\tu\t?F@@YAXXZ\t99.5000\t60.0000"])
 
 
+class Trials(unittest.TestCase):
+    """One bad source of several does not hide the others."""
+
+    def run_tries(self, names, broken=()):
+        from gruntz.graph import trial
+        from gruntz.tool import ToolError
+
+        @contextlib.contextmanager
+        def tried(_unit, path):
+            if path.name in broken:
+                raise ToolError("cl produced no object (rc=2): error C2059")
+            yield path
+        out, err = io.StringIO(), io.StringIO()
+        with tempfile.TemporaryDirectory() as directory:
+            files = [Path(directory) / name for name in names]
+            for path in files:
+                path.write_text("")
+            with mock.patch.object(trial, "tried", tried), \
+                    contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                found, failed = trial.each("u", files, "match", lambda made: made.name)
+        return [(number, used) for number, _path, used in found], failed, err.getvalue()
+
+    def test_a_source_that_does_not_compile_is_reported_and_passed_over(self):
+        found, failed, err = self.run_tries(["a", "b", "c"], broken=("b",))
+        self.assertEqual((found, failed), ([(1, "a"), (3, "c")], 1))
+        self.assertRegex(err, r"\[match\] .*/b: cl produced no object")
+        self.assertIn("C2059", err)
+
+    def test_a_missing_file_is_named_before_any_compile(self):
+        from gruntz.graph import trial
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            self.assertTrue(trial.missing([Path(__file__), Path("/no/such")], "match"))
+            self.assertFalse(trial.missing([Path(__file__)], "match"))
+        self.assertIn("no such file: /no/such", err.getvalue())
+
+
 class DeletedHeader(unittest.TestCase):
     MANIFEST = ("rule cl\n  command = PYTHONPATH=/r/scripts python3 -m x\n"
                 "build build/base/u.obj: cl src/U.cpp | include/Kept.h $\n"

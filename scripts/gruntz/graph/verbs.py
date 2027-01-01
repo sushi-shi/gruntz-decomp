@@ -395,39 +395,38 @@ def built_from_the_tree(unit: str) -> bool:
 
 def try_sources(unit: str, files: list[Path], *, every: bool) -> int:
     """`gruntz match UNIT --try FILE`: score alternative sources of the unit
-    beside the tree's last scores. Writes nothing outside build/try."""
+    beside the tree's last scores. Writes nothing outside build/try. A file
+    that does not compile leaves the others standing and makes the exit 1."""
     import time
 
     from gruntz.graph import match_report, trial
-    from gruntz.tool import ToolError
     from gruntz.verify import baseline, scores
     from gruntz.verify.classify import scored_rvas
 
     started = time.monotonic()
-    if missing := [str(path) for path in files if not path.is_file()]:
-        print(f"[match] no such file: {' '.join(missing)}", file=sys.stderr)
+    if trial.missing(files, "match"):
         return 2
     if not (REPO / graph.REPORT_JSON).is_file():
         print(f"[match] nothing to compare with yet: run `gruntz match {unit}` once",
               file=sys.stderr)
         return 2
-    found = []
-    for path in files:
-        try:
-            found.append((str(path), trial.try_source(unit, path)))
-        except ToolError as e:
-            print(f"[match] {path}: {e}", file=sys.stderr)
-            return 1
+    found, failed = trial.each(unit, files, "match", trial.score)
+    if not found:
+        return 1
     tree = {name: pct for (owner, name), pct in
             scores.functions(scores.load(REPO / graph.REPORT_JSON)).items() if owner == unit}
     print("\n".join(match_report.trial_lines(
-        unit, found, tree, baseline.load(), scored_rvas(()), every=every)))
+        unit, [(f"try{number}" if len(files) > 1 else "try", str(path), scored)
+               for number, path, scored in found],
+        tree, baseline.load(), scored_rvas(()), every=every)))
     if not built_from_the_tree(unit):
         print(f"[match] the tree column is the last build's; {unit} or a header of it "
               f"has been edited since (`gruntz match {unit}` refreshes it)")
     print(f"[match] tried {len(files)} source(s) of {unit} in "
-          f"{time.monotonic() - started:.1f}s; the tree and its scores are untouched")
-    return 0
+          f"{time.monotonic() - started:.1f}s"
+          + (f", {failed} did not compile" if failed else "")
+          + "; the tree and its scores are untouched")
+    return 1 if failed else 0
 
 
 #: Functions whose MAX an edit lowered while their CUR held: a later

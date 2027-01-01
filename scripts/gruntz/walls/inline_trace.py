@@ -2,6 +2,11 @@
 """gruntz.walls.inline_trace - record cl 5.0's /Ob inline decisions for a unit.
 
     gruntz walls inline-trace <unit> [--root TEXT] [--json]
+    gruntz walls inline-trace <unit> --try FILE [--root TEXT]
+
+`--try FILE` traces another source of the unit without touching the tree
+(gruntz.graph.trial) and, without `--root`, prints the roots that decide
+otherwise than the tree's.
 
 Compiles the unit with its manifest profile through a private copy of the
 pinned c2.exe (cl's `/B2` back-end override) whose stand-in mspdb50.dll
@@ -305,6 +310,52 @@ def load(unit: str, *, refresh: bool = False) -> dict:
     return trace_unit(unit)
 
 
+def trace_trial(made) -> dict:
+    """The trace of a source `gruntz.graph.trial` has just built. The traced
+    compile has to reproduce the trial's own object."""
+    from gruntz import names_in_front
+    from gruntz.graph import pch
+    from gruntz.tool import ToolError
+
+    unit = made.unit
+    flags = [*made.flags, *names_in_front.cl_flags(unit),
+             *pch.ensure(unit, names_in_front=names_in_front.told(unit))]
+    out = made.work / "trace" / f"{unit}.obj"
+    out.parent.mkdir()
+    text = compile_traced(made.source, flags, out)
+    if _comparable(out.read_bytes()) != _comparable(made.object.read_bytes()):
+        raise ToolError("the traced object differs from the untraced one")
+    return dict(parse(text), unit=unit)
+
+
+def verdict(site: dict) -> str:
+    """What C2 did with one site, and why."""
+    return ("expands" if site["expanded"] else
+            "context refusal, charged" if site["charged"] else
+            "context refusal" if site["admitted"] else
+            "args differ" if not site["args_match"] else
+            "depth" if site["depth"] > site["allow"] else
+            "budget" if not site["budget_allows"] else
+            "size cap" if site["running"] > 35000 else "refused")
+
+
+def deciding_otherwise(report: dict, other: dict) -> tuple[list[dict], int]:
+    """(the roots of `report` whose sites or decisions are not those of
+    `other`, how many more differ only in a cost)."""
+    def decisions(root):
+        return [(s["symbol"], s["depth"], verdict(s)) for s in root["sites"]]
+    theirs = {root["symbol"]: root for root in other["roots"]}
+    changed, costs = [], 0
+    for root in report["roots"]:
+        was = theirs.get(root["symbol"])
+        if was is None or decisions(was) != decisions(root):
+            changed.append(root)
+        elif (was["cb"], [s["cb"] for s in was["sites"]]) != \
+                (root["cb"], [s["cb"] for s in root["sites"]]):
+            costs += 1
+    return changed, costs
+
+
 def _print(report: dict, needle: str | None) -> None:
     for root in report["roots"]:
         if needle and needle not in root["symbol"]:
@@ -313,16 +364,37 @@ def _print(report: dict, needle: str | None) -> None:
             continue
         print(f"{root['symbol']}  cb={root['cb']} budget={root['initial_budget']}")
         for index, site in enumerate(root["sites"]):
-            verdict = ("expands" if site["expanded"] else
-                       "context refusal, charged" if site["charged"] else
-                       "context refusal" if site["admitted"] else
-                       "args differ" if not site["args_match"] else
-                       "depth" if site["depth"] > site["allow"] else
-                       "budget" if not site["budget_allows"] else
-                       "size cap" if site["running"] > 35000 else "refused")
             print(f"  #{index:<3} {'  ' * (site['depth'] - 1)}{site['symbol']}  "
                   f"cb={site['cb']} budget={site['budget']} remain={site['remaining']} "
-                  f"running={site['running']}  {verdict}")
+                  f"running={site['running']}  {verdict(site)}")
+
+
+def try_sources(unit: str, files: list[Path], needle: str | None) -> int:
+    """Trace alternative sources of `unit`, each against the tree's trace."""
+    from gruntz.graph import trial
+    from gruntz.manifest import by_unit
+    if unit not in by_unit():
+        raise SystemExit(f"inline-trace: no unit {unit!r} in config/units.toml")
+    if trial.missing(files, "inline-trace"):
+        return 2
+    tree = None
+    if not needle:
+        try:
+            tree = load(unit)
+        except SystemExit as error:
+            print(f"{error}\nevery root is listed: there is no trace of the tree "
+                  "to compare with", file=sys.stderr)
+    found, failed = trial.each(unit, files, "inline-trace", trace_trial)
+    for _number, path, report in found:
+        if tree is None:
+            print(f"== {path}")
+        else:
+            roots, costs = deciding_otherwise(report, tree)
+            print(f"== {path}: {len(roots)} root(s) decide otherwise than the "
+                  f"tree's, {costs} more differ in a cost only")
+            report = dict(report, roots=roots)
+        _print(report, needle)
+    return 1 if failed else 0
 
 
 def main(argv=None) -> int:
@@ -332,7 +404,17 @@ def main(argv=None) -> int:
     ap.add_argument("--root", help="only roots whose mangled name contains TEXT")
     ap.add_argument("--refresh", action="store_true", help="re-trace even when current")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--try", dest="tries", metavar="FILE", type=Path,
+                    action="append", default=[],
+                    help="trace FILE in place of the unit's source, without "
+                         "touching the tree or the build; without --root, print "
+                         "the roots that decide otherwise than the tree's. "
+                         "Repeat it for several files")
     args = ap.parse_args(argv)
+    if args.tries:
+        if args.json or args.refresh:
+            ap.error("--try prints text and is never cached")
+        return try_sources(args.unit, args.tries, args.root)
     report = load(args.unit, refresh=args.refresh)
     if args.json:
         roots = [r for r in report["roots"] if not args.root or args.root in r["symbol"]]

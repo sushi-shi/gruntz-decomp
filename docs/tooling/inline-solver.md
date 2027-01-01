@@ -12,10 +12,22 @@ gruntz walls inline-solve 0x101580                     # rva, mangled or Class::
 gruntz walls inline-solve 0x101580 --max-edits 3 --seconds 120
 gruntz walls inline-solve 0x101580 --what-if --cb 700 --add 12:2 --remove 7 \
     --cost '?GetAt@CPtrArray:60'
+gruntz walls inline-trace grunt --try build/scratch/Grunt.cpp   # roots that decide otherwise
+gruntz walls inline-solve 0x101580 --try build/scratch/Bar.cpp  # the function as FILE has it
 gruntz walls inline-reach 0x11bee0                     # force retail's decisions, score
 gruntz walls inline-solve --check gruntzstatusbar         # replay == trace, per root
 gruntz walls inline-solve --check-all
 ```
+
+`--try FILE` compiles FILE in place of the unit's source, as `gruntz match
+--try` does: in `build/try`, with the unit's flags and precompiled header, and
+without touching the tree or the build. Repeat it for several files. A file
+that does not compile is reported, the others are still answered, and the exit
+code is 1. `inline-trace --try` compares each file with the tree's trace and
+prints only the roots whose sites or decisions differ; with `--root TEXT` it
+prints those roots whatever they decide. A trial's trace is checked against
+the trial's own untraced object and is not cached. `inline-solve --try` takes
+retail's calls from the last build.
 
 ## The traced back end
 

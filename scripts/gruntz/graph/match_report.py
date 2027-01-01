@@ -157,18 +157,19 @@ def unit_lines(unit: str, rows: list[Function], *, told: list[str] = (),
     return lines
 
 
-def trial_lines(unit: str, trials: list[tuple[str, dict[str, float]]],
+def trial_lines(unit: str, trials: list[tuple[str, str, dict[str, float]]],
                 tree: dict[str, float], bank: dict, rvas: dict[Key, int], *,
                 every: bool = False) -> list[str]:
-    """Alternative sources against the tree's last scores: every function that
+    """Alternative sources, each (column head, file, scores), against the
+    tree's last scores: every function that
     is below 100 in some column or differs between two (all with `every`).
     The names are those of the build's labels: a function the trial renames or
     no longer emits scores 0."""
     lines = [f"{unit}: {len(tree)} function(s) in the tree, "
              f"{sum(pct >= EXACT for pct in tree.values())} exact"]
-    columns = [scores for _path, scores in trials]
-    heads = [f"try{n}" if len(trials) > 1 else "try" for n in range(1, len(trials) + 1)]
-    for head, (path, scores) in zip(heads, trials):
+    columns = [scores for _head, _path, scores in trials]
+    heads = [head for head, _path, _scores in trials]
+    for head, path, scores in trials:
         deltas = [scores.get(name, 0.0) - pct for name, pct in tree.items()]
         lines.append(f"  {head}: {path}: {sum(pct >= EXACT for pct in scores.values())} exact, "
                      f"{sum(d > EPS for d in deltas)} up, {sum(d < -EPS for d in deltas)} down")

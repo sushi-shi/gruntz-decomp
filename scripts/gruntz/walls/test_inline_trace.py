@@ -45,6 +45,22 @@ int readHidden() { return hidden + zeroed[readHidden() & 3]; }
 """
 
 
+class Trials(unittest.TestCase):
+    def test_roots_that_decide_otherwise_are_told_from_dearer_ones(self):
+        tree = inline_trace.parse(NESTED)
+        same = inline_trace.parse(NESTED)
+        self.assertEqual(inline_trace.deciding_otherwise(same, tree), ([], 0))
+        dearer = inline_trace.parse(NESTED.replace("cb=29", "cb=30"))
+        self.assertEqual(inline_trace.deciding_otherwise(dearer, tree), ([], 1))
+        other = inline_trace.parse(NESTED.replace("actual=2", "actual=1"))
+        changed, costs = inline_trace.deciding_otherwise(other, tree)
+        self.assertEqual([r["symbol"] for r in changed], ["?rootCharlie@@YAHH@Z"])
+        self.assertEqual(costs, 0)
+        new = {"roots": [*same["roots"], {"symbol": "?New@@YAXXZ", "cb": 1, "sites": []}]}
+        self.assertEqual([r["symbol"] for r in
+                          inline_trace.deciding_otherwise(new, tree)[0]], ["?New@@YAXXZ"])
+
+
 class Parse(unittest.TestCase):
     def test_nested_sites_keep_order_owner_and_gates(self):
         roots = inline_trace.parse(NESTED)["roots"]

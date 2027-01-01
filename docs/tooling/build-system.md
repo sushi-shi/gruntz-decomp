@@ -89,7 +89,10 @@ by retail address when the name is new.
 **A/B trials** need no edit of the tree: `--try FILE` compiles FILE as the
 unit's source into a scratch object, with the unit's flags, precompiled header
 and [told count](names-in-front.md), and prints its scores beside the tree's
-last ones. Repeat `--try` to compare several files. Quoted includes are found
+last ones. Repeat `--try` to compare several files: one that does not compile
+is reported, the others are still scored, and the exit code is 1. [`gruntz
+walls inline-trace` and `inline-solve`](inline-solver.md) take `--try` as
+well. Quoted includes are found
 beside FILE, then in the unit's own directory; headers are the tree's. A row
 marked `*` differs between the columns. Functions are scored under the names the
 build's labels give them, so one that FILE renames scores 0.
