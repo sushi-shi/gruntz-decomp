@@ -324,7 +324,7 @@ void CAmbientSound::SetMasterVolume(i32 masterVolume) {
         return;
     }
     m_masterVolume = masterVolume;
-    SetVolume(m_volumeLevel);
+    SetVolume(m_volumeLevel, 0, false);
 }
 
 // @dead-code
@@ -332,36 +332,15 @@ void CAmbientSound::SetMasterVolume(i32 masterVolume) {
 RVA(0x0000bfb0, 0xa9)
 void CAmbientSound::Restart() {
     i32 volumeLevel = m_volumeLevel;
-    if (m_sound == NULL || m_isPlaying != false) {
-        return;
-    }
-    if (g_gameReg->IsSoundEnabled() == false || g_gameReg->m_worldSounds->IsEnabled() == false) {
-        return;
-    }
-    m_sound->ApplyAndPlay(1, m_panPercent, 0, true);
-    SetVolume(volumeLevel);
-    m_volumeLevel = volumeLevel;
-    m_isPlaying = true;
+    SetPlaying(true, volumeLevel, 0);
 }
 
 RVA(0x0000c090, 0x118)
 void CAmbientSound::Update(i32 x, i32 y, b32 immediate) {
     if (m_primaryRegion.left == COORD_UNSET) {
-        if (m_isPlaying != false) {
-            return;
+        if (m_isPlaying == false) {
+            SetPlaying(m_volumeLevel, VOLUME_PCT_MAX, 0);
         }
-        i32 volumeLevel = m_volumeLevel;
-        if (m_sound == NULL || volumeLevel == 0) {
-            return;
-        }
-        if (g_gameReg->IsSoundEnabled() == false
-            || g_gameReg->m_worldSounds->IsEnabled() == false) {
-            return;
-        }
-        m_sound->ApplyAndPlay(1, m_panPercent, 0, true);
-        SetVolume(VOLUME_PCT_MAX, 0, false);
-        m_volumeLevel = VOLUME_PCT_MAX;
-        m_isPlaying = true;
         return;
     }
 
@@ -375,63 +354,12 @@ void CAmbientSound::Update(i32 x, i32 y, b32 immediate) {
             return;
         }
         if (immediate != false) {
-            if (m_sound != NULL) {
-                m_sound->ApplyAndPlay(1, m_panPercent, 0, true);
-                SetVolume(VOLUME_PCT_MAX, 0, false);
-                m_volumeLevel = VOLUME_PCT_MAX;
-                m_isPlaying = true;
-            }
+            SetPlaying(true, VOLUME_PCT_MAX, 0);
         } else {
             SetPlaying(true, VOLUME_PCT_MAX, AMBIENT_FADE_MS);
         }
     } else if (inRange == false) {
         SetPlaying(false, 0, AMBIENT_FADE_MS);
-    }
-}
-
-RVA(0x0000c200, 0x7e)
-void CAmbientSound::SetVolume(i32 volumeLevel, unsigned long rampMs, b32 stopAndRewind) {
-    m_volumeLevel = volumeLevel;
-    i32 volumePct = GetScaledVolume();
-    if (rampMs == 0) {
-        m_sound->SetVolumePercent(volumePct);
-    } else {
-        m_sound->RampVolumeTo(volumePct, rampMs, stopAndRewind);
-    }
-}
-
-RVA(0x0000c2a0, 0x19e)
-void CAmbientSound::SetPlaying(b32 playing, i32 volumeLevel, unsigned long rampMs) {
-    if (m_sound == NULL) {
-        return;
-    }
-    if (playing != false) {
-        if (m_isPlaying != false) {
-            return;
-        }
-        if (g_gameReg->IsSoundEnabled() == false
-            || g_gameReg->m_worldSounds->IsEnabled() == false) {
-            return;
-        }
-        if (rampMs == 0) {
-            m_sound->ApplyAndPlay(1, m_panPercent, 0, true);
-            SetVolume(volumeLevel);
-        } else {
-            m_sound->ApplyAndPlay(1, m_panPercent, 0, true);
-            RampVolume(volumeLevel, rampMs, false);
-        }
-        m_volumeLevel = volumeLevel;
-        m_isPlaying = true;
-    } else {
-        if (m_isPlaying == false) {
-            return;
-        }
-        if (rampMs == 0) {
-            m_sound->Stop();
-        } else {
-            RampVolume(0, rampMs, true);
-        }
-        m_isPlaying = false;
     }
 }
 
@@ -505,20 +433,13 @@ void CAmbientPosSound::Update(i32 x, i32 y, b32 immediate) {
         pan = -pan;
     }
 
-    SetVolume(vol);
+    SetVolume(vol, 0, false);
     m_panPercent = pan;
     m_sound->SetPanPercent(pan);
 
-    if (m_isPlaying != false || m_sound == NULL) {
-        return;
+    if (m_isPlaying == false) {
+        SetPlaying(true, vol, 0);
     }
-    if (g_gameReg->IsSoundEnabled() == false || g_gameReg->m_worldSounds->IsEnabled() == false) {
-        return;
-    }
-    m_sound->ApplyAndPlay(1, m_panPercent, 0, true);
-    SetVolume(vol);
-    m_volumeLevel = vol;
-    m_isPlaying = true;
 }
 
 RVA(0x0000c810, 0x18)
@@ -644,15 +565,15 @@ void CRandomAmbientSound::Update(i32 x, i32 y, b32 immediate) {
         inRange = true;
     }
     if (inRange == false) {
-        if (m_isPlaying != false && m_sound != NULL) {
-            SetVolume(0, AMBIENT_FADE_MS, true);
-            m_isPlaying = false;
+        if (m_isPlaying != false) {
+            SetPlaying(false, 0, AMBIENT_FADE_MS);
         }
         m_playPhase = false;
         return;
     }
 
     if (immediate != false && m_playPhase != false && m_isPlaying != false) {
+        SetPlaying(true, VOLUME_PCT_MAX, 0);
         return;
     }
 
