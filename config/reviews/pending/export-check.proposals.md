@@ -87,3 +87,22 @@ The export has none but license notices. 947 comments stand in the 30 files of
 `config/cleanliness/verbatim-sources.tsv`, and most are Monolith's: `rezmgr.h`
 documents its interface in them. Keeping them takes a rule that tells theirs from
 ours. Our 50 markers in those files can be told, our plain sentences cannot.
+
+## For docs/vc5/comdat-order.md
+
+"No path, macro or count moves this order" holds for a unit without a precompiled
+header. With one (`/Yu` and `/YX`) the number of lines in the `.cpp` does: the
+header's bodies are merged by their offset in another stream, and the offsets of
+the unit's own bodies grow with its line numbers. In the exported `WorldMgr.cpp`
+`CObject::operator delete` stands behind `CheckFooting`; ten blank lines on top of
+the file, or one more between its paragraphs, put it in front, as in ours. A macro
+in front, a typedef and 100 blank lines in a header changed nothing. Two uses:
+
+- An `order` row that names an inline function of the precompiled header can come
+  from the length of our file, comments included, and not from a declaration.
+- Retail's place for such a function bounds the number of lines the original file
+  had in front of the function beside it.
+
+The table of what a declaration costs lacks one row: a condition whose branch is
+skipped is not free. With the two `#ifdef __clang__` of `StdAfx.h` gone and the
+macro they define kept, `animgr` and `logiceventdispatch` have another order.
