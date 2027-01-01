@@ -139,14 +139,7 @@ b32 CGrunt::UpdateGauntletz() {
                     || !GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())) {
                     m_aiState = AISTATE_SEEK;
                 } else {
-                    MoveTo(
-                        target->m_tilePx.m_x,
-                        target->m_tilePx.m_y,
-                        0,
-                        GetBlockedMask(),
-                        0,
-                        IDX(CELL_FLAG_BREAKABLE)
-                    );
+                    MoveTo(target->m_tilePx, 0, GetBlockedMask(), 0, IDX(CELL_FLAG_BREAKABLE));
                     if (m_inCombat == false && m_stamina >= STAMINA_FULL
                         && IsPtInToolAA(
                             target->GetSpriteObject()->m_screenX,

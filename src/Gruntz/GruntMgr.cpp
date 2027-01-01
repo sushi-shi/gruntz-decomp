@@ -740,7 +740,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
                 return true;
             }
             g->SetBusy(true);
-            g->MoveTo(x, y - TILE_SIZE_PX, ARRIVAL_ACTION_NONE, -1, 1, 0);
+            g->MoveTo(Coord(x, y - TILE_SIZE_PX), ARRIVAL_ACTION_NONE, -1, 1, 0);
             return true;
 
         case TILEKIND_ARROW_RIGHT_A:
@@ -749,7 +749,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
                 return true;
             }
             g->SetBusy(true);
-            g->MoveTo(x + TILE_SIZE_PX, y, ARRIVAL_ACTION_NONE, -1, 1, 0);
+            g->MoveTo(Coord(x + TILE_SIZE_PX, y), ARRIVAL_ACTION_NONE, -1, 1, 0);
             return true;
 
         case TILEKIND_ARROW_DOWN_A:
@@ -758,7 +758,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
                 return true;
             }
             g->SetBusy(true);
-            g->MoveTo(x, y + TILE_SIZE_PX, ARRIVAL_ACTION_NONE, -1, 1, 0);
+            g->MoveTo(Coord(x, y + TILE_SIZE_PX), ARRIVAL_ACTION_NONE, -1, 1, 0);
             return true;
 
         case TILEKIND_ARROW_LEFT_A:
@@ -767,7 +767,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
                 return true;
             }
             g->SetBusy(true);
-            g->MoveTo(x - TILE_SIZE_PX, y, ARRIVAL_ACTION_NONE, -1, 1, 0);
+            g->MoveTo(Coord(x - TILE_SIZE_PX, y), ARRIVAL_ACTION_NONE, -1, 1, 0);
             return true;
 
         case TILEKIND_ARROW_CURRENT:
@@ -775,19 +775,19 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
                 g->SetBusy(true);
                 switch (g->m_facing.m_direction) {
                     case DIR_NORTH:
-                        g->MoveTo(x, y - TILE_SIZE_PX, ARRIVAL_ACTION_NONE, -1, 1, 0);
+                        g->MoveTo(Coord(x, y - TILE_SIZE_PX), ARRIVAL_ACTION_NONE, -1, 1, 0);
                         break;
                     case DIR_EAST:
-                        g->MoveTo(x + TILE_SIZE_PX, y, ARRIVAL_ACTION_NONE, -1, 1, 0);
+                        g->MoveTo(Coord(x + TILE_SIZE_PX, y), ARRIVAL_ACTION_NONE, -1, 1, 0);
                         break;
                     case DIR_SOUTH:
-                        g->MoveTo(x, y + TILE_SIZE_PX, ARRIVAL_ACTION_NONE, -1, 1, 0);
+                        g->MoveTo(Coord(x, y + TILE_SIZE_PX), ARRIVAL_ACTION_NONE, -1, 1, 0);
                         break;
                     case DIR_WEST:
-                        g->MoveTo(x - TILE_SIZE_PX, y, ARRIVAL_ACTION_NONE, -1, 1, 0);
+                        g->MoveTo(Coord(x - TILE_SIZE_PX, y), ARRIVAL_ACTION_NONE, -1, 1, 0);
                         break;
                     default:
-                        g->MoveTo(x, y, ARRIVAL_ACTION_NONE, -1, 1, 0);
+                        g->MoveTo(Coord(x, y), ARRIVAL_ACTION_NONE, -1, 1, 0);
                         break;
                 }
                 return true;
@@ -1371,7 +1371,7 @@ b32 CGruntMgr::MoveUnitTo(
     CANCEL_UNIT_TOOL_EFFECTS(grunt, playerIndex, unitIndex);
     grunt->m_coordRetryCount = 0;
     Coord target = TileCenterAt(worldX, worldY);
-    return grunt->MoveTo(target.m_x, target.m_y, arrivalAction, -1, 1, 0) != false;
+    return grunt->MoveTo(target, arrivalAction, -1, 1, 0) != false;
 }
 
 RVA(0x0006ea00, 0x125)

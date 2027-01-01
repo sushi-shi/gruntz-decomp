@@ -844,14 +844,7 @@ void CGrunt::Move() {
                             i32 y = (otherPxY & ~TILE_MASK_PX) + TILE_HALF_PX;
                             if (m_defenderPx.m_x != x || m_defenderPx.m_y != y) {
                                 m_defenderPx.Set(x, y);
-                                if (MoveTo(
-                                        m_defenderPx.m_x,
-                                        m_defenderPx.m_y,
-                                        ARRIVAL_ACTION_USE_TOOL,
-                                        -1,
-                                        true,
-                                        0
-                                    )
+                                if (MoveTo(m_defenderPx, ARRIVAL_ACTION_USE_TOOL, -1, true, 0)
                                     == 0) {
                                     m_arrivalAction = ARRIVAL_ACTION_NONE;
                                 }
@@ -895,14 +888,7 @@ void CGrunt::Move() {
                             i32 y = (otherPxY & ~TILE_MASK_PX) + TILE_HALF_PX;
                             if (m_defenderPx.m_x != x || m_defenderPx.m_y != y) {
                                 m_defenderPx.Set(x, y);
-                                if (MoveTo(
-                                        m_defenderPx.m_x,
-                                        m_defenderPx.m_y,
-                                        ARRIVAL_ACTION_USE_TOY,
-                                        -1,
-                                        true,
-                                        0
-                                    )
+                                if (MoveTo(m_defenderPx, ARRIVAL_ACTION_USE_TOY, -1, true, 0)
                                     == 0) {
                                     m_arrivalAction = ARRIVAL_ACTION_NONE;
                                 }
@@ -2178,7 +2164,7 @@ i32 CGrunt::Struck() {
         return 0;
     }
     if (m_neighborScanEnabled == false && m_tileMoveCommitted != false) {
-        MoveTo(m_previousTilePx.m_x, m_previousTilePx.m_y, ARRIVAL_ACTION_NONE, -1, true, 0);
+        MoveTo(m_previousTilePx, ARRIVAL_ACTION_NONE, -1, true, 0);
         return 0;
     }
     if (m_activePickupType == PICKUP_WARPSTONE) {
@@ -2213,7 +2199,7 @@ i32 CGrunt::MovingStruck() {
         return 0;
     }
     if (m_neighborScanEnabled == false && m_tileMoveCommitted != false) {
-        MoveTo(m_previousTilePx.m_x, m_previousTilePx.m_y, ARRIVAL_ACTION_NONE, -1, true, 0);
+        MoveTo(m_previousTilePx, ARRIVAL_ACTION_NONE, -1, true, 0);
         return 0;
     }
     SetAttackIdle();

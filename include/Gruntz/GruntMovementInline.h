@@ -56,7 +56,7 @@ inline void CGrunt::ResetToSeek() {
 
 inline void CGrunt::RepathToward(CGrunt* target) {
     if (static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
-        MoveTo(target->m_tilePx.m_x, target->m_tilePx.m_y, 0, m_blockedMask, 1, 0);
+        MoveTo(target->m_tilePx, 0, m_blockedMask, 1, 0);
         ResetDwell();
     }
 }

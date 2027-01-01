@@ -815,8 +815,7 @@ public:
     i32 StartToyUseAnimation(b32 walking, b32 commit);
 
     b32 MoveTo(
-        i32 pxX,
-        i32 pxY,
+        Coord targetPx,
         i32 arrivalAction,
         i32 blockedMask,
         b32 clearEndpointFlags,
