@@ -1831,20 +1831,19 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
     if ((dest.m_flags & IDX(CELL_FLAG_SPIKES)) && g->GetAiState() == AISTATE_RETURN
         && EQUIPPED_TOOL_TERNARY_GT(g) != PICKUP_GRAVITYBOOTZ) {
         if (ownFlags & IDX(CELL_FLAG_GAUNTLET_BRICK)) {
-            {
-                CRect box(
-                    g->GetScreenTile().m_x - 1,
-                    ScreenTile(g).m_y - 1,
-                    g->GetScreenTile().m_x + 2,
-                    g->GetScreenTile().m_y + 2
-                );
-                m_mapMgr->Clip(&box);
-            }
+            CRect scan(
+                g->GetScreenTile().m_x - 1,
+                ScreenTile(g).m_y - 1,
+                g->GetScreenTile().m_x + 2,
+                g->GetScreenTile().m_y + 2
+            );
+            m_mapMgr->Clip(&scan);
 
-            RECT scan = m_mapMgr->GetSearchBounds();
+            // Byte-evidenced: one rectangle, copied member by member.
+            static_cast<RECT&>(scan) = m_mapMgr->GetSearchBounds();
 
             if (g->MoveToTile(
-                    g->GetScreenTile().m_x - first.m_x,
+                    g->GetTileX() - first.m_x,
                     g->GetScreenTile().m_y - first.m_y,
                     0,
                     BATTLEZ_BLOCKED_TERRAIN | BRICKZ_CELL_OCCUPIED,
@@ -1852,8 +1851,8 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                     0
                 )
                 == 0) {
-                for (i32 scanRow = scan.top; scanRow < scan.bottom; scanRow++) {
-                    BrickzCell* rowCell = &m_mapMgr->CellAtUnchecked(scan.left, scanRow);
+                for (; scan.top < scan.bottom; scan.top++) {
+                    BrickzCell* rowCell = &m_mapMgr->CellAtUnchecked(scan.left, scan.top);
                     for (i32 scanCol = scan.left; scanCol < scan.right; scanCol++) {
                         CPtrList path(10);
                         if (!(rowCell->m_flags & BRICKZ_CELL_OCCUPIED)) {
@@ -1861,7 +1860,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                                     g->GetScreenTileX(),
                                     g->GetScreenTileY(),
                                     scanCol,
-                                    scanRow,
+                                    scan.top,
                                     &path,
                                     0,
                                     IDX(CELL_FLAG_SOLID | CELL_FLAG_DEATH | CELL_FLAG_WATER
@@ -2062,9 +2061,10 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
         }
     }
     {
-        Coord current = ScreenTile(g);
-        i32 row = GetRandom(2) + current.m_y - 1;
-        i32 col = GetRandom(2) + current.m_x - 1;
+        i32 row = ScreenTile(g).m_y;
+        i32 col = ScreenTile(g).m_x;
+        row = GetRandom(2) + row - 1;
+        col = GetRandom(2) + col - 1;
         if (!m_mapMgr->IsValidTile(Coord(col, row))) {
             return true;
         }
