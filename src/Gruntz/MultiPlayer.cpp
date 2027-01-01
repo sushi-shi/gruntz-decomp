@@ -87,7 +87,7 @@ CMultiPlayer::QueueRecord(GruntRec* record, u8 entryCount, char* cursor, i32 rem
         } else {
             continue;
         }
-        i32 consumed = command->DecodePacket(cursor, remaining);
+        i32 consumed = command->In(reinterpret_cast<u8*>(cursor), remaining);
         command->m_submitFlags = COMMAND_SUBMIT_SCHEDULED;
         remaining -= consumed;
         cursor += consumed;

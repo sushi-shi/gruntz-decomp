@@ -211,7 +211,7 @@ struct GruntRec {
     i32 m_checksum;
     unsigned char m_entryCount;
     i32 m_payloadLength;
-    char m_payload[NET_COMMAND_RECORD_PAYLOAD_BYTES];
+    u8 m_payload[NET_COMMAND_RECORD_PAYLOAD_BYTES];
 };
 
 class CGruntzCommand;

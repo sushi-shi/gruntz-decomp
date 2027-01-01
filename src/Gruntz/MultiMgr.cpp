@@ -300,7 +300,7 @@ i32 CMultiMgr::SendMessages() {
         record->m_payloadLength = 0;
         record->m_entryCount = 0;
         record->m_checksum = ComputeChecksum();
-        char* payload = record->m_payload;
+        u8* payload = record->m_payload;
         for (i32 commandTick = batchSequence * m_commandPeriod;
              commandTick < (batchSequence + 1) * m_commandPeriod;
              commandTick++) {
@@ -311,15 +311,14 @@ i32 CMultiMgr::SendMessages() {
 
                 RecordBytes<GruntRec> recordBytes;
                 recordBytes.m_rec = record;
-                payload +=
-                    command->EncodePacket(payload, recordBytes.m_chars - payload + sizeof(*record));
+                payload += command->Out(payload, recordBytes.m_bytes - payload + sizeof(*record));
             }
         }
         m_owner->WriteTag("[end]\n");
         RecordBytes<GruntRec> recordBytes;
         recordBytes.m_rec = record;
         record->m_payloadLength =
-            static_cast<i32>(payload - recordBytes.m_chars - offsetof(GruntRec, m_payload));
+            static_cast<i32>(payload - recordBytes.m_bytes - offsetof(GruntRec, m_payload));
         m_batchBuilt = true;
     }
     i32 sentCount = SendNormalMessages();

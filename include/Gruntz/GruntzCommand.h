@@ -32,8 +32,8 @@ public:
     GZ_ENUM_STORAGE(PlayerCommandKind, u8) m_commandKind;
     u8 m_scheduleSlot;
 
-    i16 m_targetXOrPlayerIndex;
-    i16 m_targetYOrUnitIndex;
+    u16 m_targetXOrPlayerIndex;
+    u16 m_targetYOrUnitIndex;
 
     GruntzCommandSubmitFlags m_submitFlags;
 
@@ -55,9 +55,9 @@ public:
 
     virtual u8 GetType() = 0;
 
-    virtual i32 DecodePacket(char* data, i32 length) = 0;
+    virtual unsigned long In(u8* data, unsigned long length) = 0;
 
-    virtual i32 EncodePacket(char* buffer, i32 capacity) = 0;
+    virtual unsigned long Out(u8* data, unsigned long capacity) = 0;
 
     virtual b32 Process(CPlay* play) = 0;
 
@@ -67,7 +67,7 @@ public:
 class CGruntzSingleCommand : public CGruntzCommand {
 public:
     u8 m_unitIndex;
-    GZ_ENUM_STORAGE(PickupType, i8) m_pickupType;
+    GZ_ENUM_STORAGE(PickupType, u8) m_pickupType;
 
     b32 Init(
         u8 playerIndex,
@@ -84,9 +84,8 @@ public:
     virtual b32 Load(CArchiver* s) OVERRIDE;
     virtual b32 Term() OVERRIDE;
     virtual u8 GetType() OVERRIDE;
-    virtual i32 DecodePacket(char* data, i32 length) OVERRIDE;
-
-    virtual i32 EncodePacket(char* buffer, i32 capacity) OVERRIDE;
+    virtual unsigned long In(u8* data, unsigned long length) OVERRIDE;
+    virtual unsigned long Out(u8* data, unsigned long capacity) OVERRIDE;
     virtual b32 Process(CPlay* play) OVERRIDE;
     virtual void Free() OVERRIDE;
     static CGruntzSingleCommand* GetFreeCommand();
@@ -114,9 +113,8 @@ public:
     virtual b32 Load(CArchiver* s) OVERRIDE;
     virtual b32 Term() OVERRIDE;
     virtual u8 GetType() OVERRIDE;
-    virtual i32 DecodePacket(char* data, i32 length) OVERRIDE;
-
-    virtual i32 EncodePacket(char* buffer, i32 capacity) OVERRIDE;
+    virtual unsigned long In(u8* data, unsigned long length) OVERRIDE;
+    virtual unsigned long Out(u8* data, unsigned long capacity) OVERRIDE;
     virtual b32 Process(CPlay* play) OVERRIDE;
     virtual void Free() OVERRIDE;
     static CGruntzMultiCommand* GetFreeCommand();

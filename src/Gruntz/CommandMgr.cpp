@@ -17,7 +17,6 @@
 #include <Gruntz/State.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Io/FileMem.h>
-#include <Utils/PackedReadWrite.h>
 #include <Wap32/TileGeometry.h>
 
 #include <string.h>
@@ -318,76 +317,67 @@ b32 CGruntzMultiCommand::Init(
 }
 
 RVA(0x00023f90, 0x48)
-i32 CGruntzSingleCommand::DecodePacket(char* data, i32) {
-    char* start = data;
-    ++data;
+unsigned long CGruntzSingleCommand::In(u8* data, unsigned long) {
+    u8* start = data;
+    data++;
     m_playerIndex = *data++;
-    m_commandKind = static_cast<u8>(*data++);
+    m_commandKind = *data++;
     m_scheduleSlot = *data++;
-    m_targetXOrPlayerIndex = PeekI16(data);
-    data += 2;
-    m_targetYOrUnitIndex = PeekI16(data);
-    data += 2;
+    u16* words = reinterpret_cast<u16*>(data);
+    m_targetXOrPlayerIndex = *words++;
+    m_targetYOrUnitIndex = *words++;
+    data = reinterpret_cast<u8*>(words);
     m_unitIndex = *data++;
-
     if (m_commandKind >= PLAYERCMD_WITH_ITEM_FIRST) {
-        m_pickupType = static_cast<PickupType>(*data++);
+        m_pickupType = *data++;
     }
     return data - start;
 }
 
 RVA(0x00024000, 0x3e)
-i32 CGruntzMultiCommand::DecodePacket(char* data, i32) {
-    char* start = data;
-    ++data;
+unsigned long CGruntzMultiCommand::In(u8* data, unsigned long) {
+    u8* start = data;
+    data++;
     m_playerIndex = *data++;
-    m_commandKind = static_cast<u8>(*data++);
+    m_commandKind = *data++;
     m_scheduleSlot = *data++;
-    m_targetXOrPlayerIndex = PeekI16(data);
-    data += 2;
-    m_targetYOrUnitIndex = PeekI16(data);
-    data += 2;
-    m_unitMask = static_cast<u16>(PeekI16(data));
-    data += 2;
-    return data - start;
+    u16* words = reinterpret_cast<u16*>(data);
+    m_targetXOrPlayerIndex = *words++;
+    m_targetYOrUnitIndex = *words++;
+    m_unitMask = *words++;
+    return reinterpret_cast<u8*>(words) - start;
 }
 
 RVA(0x00024050, 0x57)
-i32 CGruntzSingleCommand::EncodePacket(char* buffer, i32) {
-    char* start = buffer;
-    *buffer = static_cast<char>(GetType());
-    *++buffer = m_playerIndex;
-    *++buffer = static_cast<char>(IDX(m_commandKind));
-    *++buffer = m_scheduleSlot;
-    char* w = buffer + 1;
-    PokeI16(w, m_targetXOrPlayerIndex);
-    w += 2;
-    PokeI16(w, m_targetYOrUnitIndex);
-    w += 2;
-    *w = m_unitIndex;
-    w++;
+unsigned long CGruntzSingleCommand::Out(u8* data, unsigned long) {
+    u8* start = data;
+    *data++ = GetType();
+    *data++ = m_playerIndex;
+    *data++ = m_commandKind;
+    *data++ = m_scheduleSlot;
+    u16* words = reinterpret_cast<u16*>(data);
+    *words++ = m_targetXOrPlayerIndex;
+    *words++ = m_targetYOrUnitIndex;
+    data = reinterpret_cast<u8*>(words);
+    *data++ = m_unitIndex;
     if (m_commandKind >= PLAYERCMD_WITH_ITEM_FIRST) {
-        *w = static_cast<char>(IDX(m_pickupType));
-        w++;
+        *data++ = m_pickupType;
     }
-    return w - start;
+    return data - start;
 }
 
 RVA(0x000240d0, 0x4d)
-i32 CGruntzMultiCommand::EncodePacket(char* buffer, i32) {
-    char* start = buffer;
-    *buffer = static_cast<char>(GetType());
-    *++buffer = m_playerIndex;
-    *++buffer = static_cast<char>(IDX(m_commandKind));
-    *++buffer = m_scheduleSlot;
-    char* w = buffer + 1;
-    PokeI16(w, m_targetXOrPlayerIndex);
-    w += 2;
-    PokeI16(w, m_targetYOrUnitIndex);
-    w += 2;
-    PokeI16(w, static_cast<i16>(m_unitMask));
-    w += 2;
-    return w - start;
+unsigned long CGruntzMultiCommand::Out(u8* data, unsigned long) {
+    u8* start = data;
+    *data++ = GetType();
+    *data++ = m_playerIndex;
+    *data++ = m_commandKind;
+    *data++ = m_scheduleSlot;
+    u16* words = reinterpret_cast<u16*>(data);
+    *words++ = m_targetXOrPlayerIndex;
+    *words++ = m_targetYOrUnitIndex;
+    *words++ = m_unitMask;
+    return reinterpret_cast<u8*>(words) - start;
 }
 
 RVA(0x00024140, 0x35)
