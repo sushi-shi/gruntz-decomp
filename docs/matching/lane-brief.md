@@ -59,6 +59,43 @@ workers own other units and may be editing them right now.
   [data-layout.md](../vc5/data-layout.md).
 - A function that reads 0.00 shows its aligned-instruction count in `gruntz
   match`; compare candidates by that.
+- **Register order shows the inlines.** A value passed to an inline setter or
+  getter takes EAX and does not advance the scratch-register rotation; a value
+  stored or read directly takes the next register in turn. Rotated registers in
+  a run of stores show where setters were.
+- **A test the compiler removes still ends a block.** A getter or guard with a
+  NULL test that leaves no instruction explains retail code that recomputes an
+  index or moves a constant into another register behind it.
+- **Named locals against expressions.** Where two values have swapped
+  registers, replace a named local by its expression at each use, or the
+  reverse. Values the compiler shares or hoists itself lie in memory; named
+  locals stay in registers or on the FP stack, so retail's spills show which
+  locals never existed.
+- **Points.** A point built by its constructor adds call sites and gives `add
+  -32` where a subtraction gave `sub 32`. A helper that returns a named point
+  compiles differently from `return Coord(x, y)`.
+- **Parentheses in float expressions are kept as nodes.** They fix operand
+  order and stop `a + b*C` from becoming `a - b*(-C)`. An extra `fxch`, or a
+  negated constant that is not in retail's pool, is the sign.
+- **An inline wrapper has its own budget**: the caller's, divided by the sites
+  that remain. A missing wrapper or forwarder looks like a wrong cost of the
+  inner body.
+- **Inlines the file cannot see.** A helper in a header the file does not
+  include compiles as an outside call and never shows in `inline-trace`. Helper
+  calls the original did not have are surplus sites.
+- **`#include <new>`** declares `operator delete` as not throwing and removes an
+  exception-state store in front of a `delete`.
+- **Hand-fitted code hides calls.** Open-coded minimum and maximum against the
+  map edges, coordinates kept in separate integers, a tile computed by shifts:
+  written as the rectangle, point or accessor they are, retail's calls appear.
+- **The count of names in front** decides operand order in commutative
+  operations. Before a register or store-order residue is called bounded, scan
+  the counts (`gruntz names-in-front <unit>`); a function exact at some count
+  has the right source and gets a row in the table, not an edit. After a header
+  edit, compare a function at several counts before claiming the edit did
+  something. A function no count moves may lack a local or an accessor.
+- **Exception tables are not scored.** A function at 100 can still have wrong
+  ones; `gruntz link --matched` shows them.
 
 ## Tools
 
