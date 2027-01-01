@@ -1,0 +1,62 @@
+list	key	verdict	note
+names	method:CInputDevice::UpdateButtonEdge	keep	inline member in place of the macro; 34 calls in the three devices
+names	method:CAniAdvanceCursor::Restart	keep	inferred: first record again, without the time reset of RestartAnimation
+names	method:CAniAdvanceCursor::RestartAtSecond	keep	inferred from WWDLOOP_RESTART_AT_SECOND, its one case
+names	method:CAniAdvanceCursor::StartTiming	keep	inferred: duration, unit and scale of the record that begins
+names	method:CAniFrameRecord::PlayCue	keep	inferred; the inline budget of Advance needs the cue played by a member of the record
+names	method:CAniFrameRecord::PlayCueAt	keep	inferred; the positional form of PlayCue
+names	method:CCommandMgr::BeginGuard	keep	inferred: PLAYERCMD_GUARD_BEGIN through the protected AddCommand
+names	method:CCommandMgr::EndGuard	keep	inferred: PLAYERCMD_GUARD_END
+names	method:CCommandMgr::GiveTool	keep	inferred: PLAYERCMD_GIVE_TOOL; was EnqueueGiveTool of Play.cpp
+names	method:CCommandMgr::Move	keep	inferred: PLAYERCMD_MOVE, one unit or several
+names	method:CCommandMgr::PlaceGrunt	keep	inferred: PLAYERCMD_PLACE_GRUNT; was EnqueuePlaceGrunt of Play.cpp
+names	method:CCommandMgr::Stop	keep	inferred: PLAYERCMD_STOP, one unit or several
+names	method:CCommandMgr::UseToolAtPoint	keep	inferred: PLAYERCMD_USE_TOOL_AT_POINT, one unit or several
+names	method:CCommandMgr::UseToolOnGrunt	keep	inferred: PLAYERCMD_USE_TOOL_ON_GRUNT; a new member, not the old EnqueueMulti
+names	method:CCommandMgr::UseToyAtPoint	keep	inferred: PLAYERCMD_USE_TOY_AT_POINT
+names	method:CCommandMgr::UseToyOnGrunt	keep	inferred: PLAYERCMD_USE_TOY_ON_GRUNT
+names	method:CFaderSine::GetRandomNumber	keep	inferred owner: the static has its own storage here (0x2c27a8) and no zero test
+names	method:CAniFrameRecord::GetRandomNumber	keep	inferred owner: retail passes the record as this to 0x15cbe0, which has its own static
+names	method:CGameLevel::GetMainPlane	keep	accessor; its cost is part of retail's inline split in CTileTriggerLogic::Toggle
+names	method:CGrunt::PlayGruntVoiceInView	keep	inferred: a voice when the grunt is in view; replaces a macro
+names	method:CGrunt::PlayVoiceInView	keep	inferred: a voice when the grunt is in view; replaces a macro
+names	method:CGruntMgr::GivePickup	keep	inferred: FindGrunt and its GiveItem, at the cheats, Play and the icons
+names	file:GruntMgrPickupInline.h	keep	GivePickup needs CGrunt complete, which GruntMgr.h does not include
+names	function:HideSprite	keep	inferred; right in CGrunt::ClearWingz only, the macro HIDE_AND_CLEAR_GRUNT_SPRITE stays elsewhere
+names	method:CGruntVoice::GetPriority	keep	accessor of m_priority
+names	method:CGruntVoice::GetSourceObjectId	keep	accessor of m_sourceObjectId
+names	method:CGruntzMgr::HandleCheat	keep	inferred: the cheats behind the switch of OnCommand
+names	method:CGruntzMgr::IsEasyMode	keep	inferred: easy mode in a quest game, thirteen sites
+names	method:CGruntzMgr::PlaySoundAtTile	keep	inferred: the sound when the tile is in view, ten sites
+names	method:CGruntzMgr::PlaySoundInView	keep	inferred: the sound when the point is in view
+names	method:PlayerLatency::AddSample	keep	inferred: the ring of latency samples
+names	method:CInGameIcon::PlayPickupSound	keep	inferred: m_pickupSound played
+names	method:CMulti::IsGameStarted	keep	accessor of the started flag
+names	method:CMulti::IsHost	keep	accessor of the host flag
+names	macro:SELECTION_GROUP_KEY	keep	the nine digit keys of CPlay::OnKeyDown; a function costs the budget
+names	method:CRenderState::GetScreenX	keep	accessor; GameLevel and GameLevelMove are exact with the calls
+names	method:CRenderState::GetScreenY	keep	accessor; GameLevel and GameLevelMove are exact with the calls
+names	method:CRenderState::SetScreenX	keep	accessor; replaces three free helpers and a macro
+names	method:CRenderState::SetScreenY	keep	accessor; replaces three free helpers and a macro
+names	method:CSoundMgr::StopAllStreams	keep	inferred: the stream's StopAllStreams behind its test, fourteen sites
+names	method:CBrickzLogic::RevealToPlayer	keep	inferred: the brick shown to a spying player
+names	method:CWapX::GetSound	keep	inferred; CCheckpointTrigger::Unset is exact with the two levels
+names	method:CDynamic::GetSpeedX	keep	accessor beside SetSpeedX; the calls make retail's first GetTileHandle of AddObjects a call
+names	method:CDynamic::GetSpeedY	keep	accessor beside SetSpeedY
+names	method:CSprite::AdvanceFrame	keep	inferred from WWDSTEP_FORWARD_BY
+names	method:CSprite::GetFrameIndex	keep	accessor of m_frameIndex
+names	method:CSprite::MoveBy	keep	inferred from WWDPOS_MOVE_RELATIVE: the mirrored sprite moves the other way
+names	method:CSprite::NextFrame	keep	inferred from WWDSTEP_NEXT
+names	method:CSprite::PrevFrame	keep	inferred from WWDSTEP_PREV
+names	method:CSprite::RewindFrame	keep	inferred from WWDSTEP_BACK_BY
+names	method:CSprite::SetFrame	keep	inferred from WWDSTEP_SET
+names	method:CSprite::SetImageOffset	keep	inferred: m_imageOffsetX and m_imageOffsetY
+names	field:CTimer::m_interval	keep	g_scrollPace is a CTimer now; the field keeps its name
+names	method:CTimer::Stop	keep	inferred: clears the interval
+names	method:CGruntzMgr::GetRezMgr	keep	the class is CRezMgr, as GetMapMgr and GetCheatMgr; const as before
+names	macro:PLAY_TAB_SOUND	keep	a macro again: the status bar reads its members directly in retail
+names	method:CState::GetRezMgr	keep	an inline accessor, no address in retail; the form of GetMapMgr
+globals	GruntzMgr.h:CGruntzMgr::GetRandomNumber()::s_holdrand	ok	the one generator: 54 references are expansions of this member
+globals	AniRecordView.h:CAniFrameRecord::GetRandomNumber()::s_holdrand	ok	the engine's own copy, kept at 0x15cbe0
+globals	FaderSubtypes.h:CFaderSine::GetRandomNumber()::s_holdrand	ok	the sine fader's own copy
+globals	0x0024c26c	ok	only the declaration in front of it changed; the earlier note stands
