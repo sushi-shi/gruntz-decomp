@@ -94,6 +94,18 @@ workers own other units and may be editing them right now.
   has the right source and gets a row in the table, not an edit. After a header
   edit, compare a function at several counts before claiming the edit did
   something. A function no count moves may lack a local or an accessor.
+- **A tile passed by value** shows as half a point stored on the stack in
+  front of a call. The routing code takes a tile as one `Coord` (inline
+  by-value overloads of `MoveToTile`, `IsValidTile`, `RouteUnitTo`); where the
+  two halves lie in the places of used-up parameters they were two scalars.
+- **A value compared and then kept** was written twice, as the expression,
+  not once into a local.
+- **A score of 99.99 with no differing instruction** is a branch to another
+  place, often a real fault in our control flow; `gruntz walls diff` shows it.
+- **Two compiled versions.** A function `gruntz sibling find` marks `same-mix`
+  differs between builds only by the count: a source that gives another
+  build's version is right. Such a function can turn only thousands of names
+  further on, so a scan of a few hundred counts does not clear it.
 - **Exception tables are not scored.** A function at 100 can still have wrong
   ones; `gruntz link --matched` shows them.
 
