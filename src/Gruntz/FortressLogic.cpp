@@ -1519,7 +1519,6 @@ b32 CWarlord::SetIdle() {
     return true;
 }
 
-// @early-stop
 RVA(0x00045b60, 0x161)
 b32 CWarlord::SetBattleCry() {
     if (m_deathStarted != false) {
