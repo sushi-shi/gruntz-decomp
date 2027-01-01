@@ -167,7 +167,7 @@ gruntzstatusbar	125	122
 gruntzwnd	32	32
 hazardlogic	40	38
 helpstate	9	9
-imagepolyclip	8	5
+imagepolyclip	8	6
 imageset	16	15
 imagesetmgr	26	26
 infblock	5	5
@@ -1045,15 +1045,15 @@ ddrawshadeblit	?Blit@CDDrawShadeBlit@@QAEHPAUtagRECT@@PAVCDirectDrawSurface@@0HH
 ddrawshadeblit	?BlitAt@CDDrawShadeBlit@@QAEHPAVCDirectDrawSurface@@HHHH@Z	100.0000	100.0000	3	n1:c762e02a6995	0x149780	100.0000	
 ddrawshadeblit	?BlitCopyForward@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z	100.0000	100.0000	10	n1:6a7678bc2394	0x149950	100.0000	
 ddrawshadeblit	?BlitCopyMirrored@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z	100.0000	100.0000	10	n1:763d00adc869	0x149d00	100.0000	
-ddrawshadeblit	?BlitShadedForward@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z	93.8573	93.8573	13	n1:9199bd30e729	0x14a200	94.6774	
-ddrawshadeblit	?BlitShadedMirrored@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z	94.6455	94.6455	15	n1:a9064a91c6ec	0x14b770	95.0922	
+ddrawshadeblit	?BlitShadedForward@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z	97.5828	97.5828	13	n1:9199bd30e729	0x14a200	97.5828	
+ddrawshadeblit	?BlitShadedMirrored@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z	94.6455	94.2327	15	n1:a9064a91c6ec	0x14b770	95.0922	
 ddrawshadeblit	?Build@CDDrawShadeBlit@@QAEHPAUPidHeader@@HE@Z	100.0000	100.0000	6	n1:0a86c6e18b6c	0x1490d0	100.0000	
 ddrawshadeblit	?BuildFromSurface@CDDrawShadeBlit@@QAEHPAVCDirectDrawSurface@@HPAUtagPALETTEENTRY@@@Z	100.0000	100.0000	10	n1:9a8f1c96f714	0x148f50	100.0000	
 ddrawshadeblit	?BuildRle@CDDrawShadeBlit@@QAEHPAEHHHHPAUtagPALETTEENTRY@@@Z	98.5786	98.5786	10	n1:a5fd79d3946f	0x148d40	98.5786	
-ddrawshadeblit	?ConvertRow@CDDrawShadeBlit@@QAEXPAE0H@Z	94.3936	89.8475	9	n1:c411e7fa33df	0x14c9f0	94.3936	
-ddrawshadeblit	?ConvertRowDoubleForward@CDDrawShadeBlit@@QAEXPAE0HH@Z	97.0353	97.0353	9	n1:e44b69ea4250	0x14d5e0	97.0353	
-ddrawshadeblit	?ConvertRowDoubleMirrored@CDDrawShadeBlit@@QAEXPAE0HH@Z	98.1524	97.5884	7	n1:7d1291325a2d	0x14d950	98.1524	
-ddrawshadeblit	?ConvertRowMirrored@CDDrawShadeBlit@@QAEXPAE0H@Z	89.2932	89.2932	12	n1:ad125e37bafd	0x14cfc0	89.2932	
+ddrawshadeblit	?ConvertRow@CDDrawShadeBlit@@QAEXPAE0H@Z	93.0678	93.0678	10	n1:06d229b3c318	0x14c9f0	94.3936	
+ddrawshadeblit	?ConvertRowDoubleForward@CDDrawShadeBlit@@QAEXPAE0HH@Z	97.0353	97.0353	10	n1:249a0f6ce766	0x14d5e0	97.0353	
+ddrawshadeblit	?ConvertRowDoubleMirrored@CDDrawShadeBlit@@QAEXPAE0HH@Z	97.5884	97.5884	8	n1:d66f09423d90	0x14d950	98.1524	
+ddrawshadeblit	?ConvertRowMirrored@CDDrawShadeBlit@@QAEXPAE0H@Z	95.7464	95.7464	13	n1:f1c7ecfecb6d	0x14cfc0	95.7464	
 ddrawshadeblit	?Decompress@CDDrawShadeBlit@@QAEHPAE@Z	100.0000	100.0000	6	n1:62e5416cfd15	0x1494b0	100.0000	
 ddrawshadeblit	?EncodeRle16@CDDrawShadeBlit@@QAEPAEPBE@Z	97.8231	97.8231	7	n1:2b966d7fce55	0x1495d0	97.8231	
 ddrawshadeblit	?LoadFromFile@CDDrawShadeBlit@@QAEHVCString@@W4ColorDepth@@@Z	100.0000	100.0000	5	n1:b05d2eddb19e	0x148fc0	100.0000	
@@ -1578,7 +1578,7 @@ faderlight	?EndFade@CFaderLight@@UAEXXZ	100.0000	100.0000	3	n1:68bb889a8c33	0x18
 faderlight	?GetFrameCount@CFaderLight@@UAEIXZ	100.0000	100.0000	7	n1:7548788a3a68	0x1814f0	100.0000	
 faderlight	?Init@CFaderLight@@QAEHPAVCFaderInit@@@Z	100.0000	100.0000	12	n1:935d65729b01	0x1804a0	100.0000	
 faderlight	?RenderEdgeRow@CFaderLight@@QAEXHHHPAE00@Z	100.0000	100.0000	5	n1:50a5c6f3ddcc	0x180fb0	100.0000	
-faderlight	?RenderFrame@CFaderLight@@UAEXI@Z	99.4447	98.5255	15	n1:a176c8347a53	0x180640	99.4447	
+faderlight	?RenderFrame@CFaderLight@@UAEXI@Z	99.0807	99.0807	16	n1:71c68d9c6867	0x180640	99.4447	
 faderlight	?Term@CFaderLight@@QAEXXZ	100.0000	100.0000	4	n1:7bb9cf808c1c	0x180630	100.0000	
 fadermesh	??0CFaderMesh@@QAE@XZ	100.0000	100.0000	1	n1:0cea2683aa13	0x17e940	100.0000	
 fadermesh	??0FaderMeshTile@@QAE@XZ	100.0000	100.0000	1	cpp:n1:cedf160031e1	0x17f300	100.0000	
@@ -1676,7 +1676,7 @@ font	?SaveFont@Font@@QAEHVCString@@@Z	100.0000	100.0000	8	n1:7df71fa51e75	0x1799
 font	?SetGlyphSize@Font@@QAEXEVCSize@@@Z	100.0000	100.0000	5	n1:0890c213b467	0x179bb0	100.0000	
 fontrenderer	??0FontRenderer@@QAE@XZ	100.0000	100.0000	4	n1:fef9a37e1126	0x179be0	100.0000	
 fontrenderer	??1FontRenderer@@QAE@XZ	100.0000	100.0000	1	n1:0dd054961a92	0x179c00	100.0000	
-fontrenderer	?DrawGlyphRun@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@VCRect@@HHH@Z	91.6505	91.6505	24	n1:b878965c0e92	0x179e70	99.9583	
+fontrenderer	?DrawGlyphRun@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@VCRect@@HHH@Z	91.6921	91.6921	25	n1:05210705434c	0x179e70	99.9583	
 fontrenderer	?DrawLine@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@HHH@Z	100.0000	100.0000	6	n1:ce541d8dfa0f	0x179c30	100.0000	
 fontrenderer	?DrawLineClipped@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@VCRect@@HHH@Z	100.0000	100.0000	5	n1:783978eb62ca	0x179d10	100.0000	
 fontrenderer	?DrawWrapped@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@VCRect@@HHH@Z	99.4530	99.4530	8	n1:85b664e34fa0	0x17a460	100.0000	
@@ -2540,8 +2540,8 @@ helpstate	?OnRestore@CHelpState@@UAEHXZ	100.0000	100.0000	8	n1:a3e05fd24274	0x95
 helpstate	?OnUpdate@CHelpState@@UAEHXZ	100.0000	100.0000	22	n1:c7614a6b00b3	0x951f0	100.0000	
 helpstate	?Term@CHelpState@@UAEXXZ	100.0000	100.0000	1	n1:a201bc19d9f8	0x95120	100.0000	
 imagepolyclip	?ClipPolygonToRect@@YAHPAUClipVtx@@HHHHH@Z	100.0000	100.0000	5	n1:429c4a4d757e	0x1461b0	100.0000	
-imagepolyclip	?DrawTexturedPolygon@@YAHPAUClipVtx@@HPAVCDirectDrawSurface@@1HH@Z	99.1604	99.1604	17	n1:cb1e8742939d	0x146a20	99.1604	
-imagepolyclip	?FillPolygon@@YAHPAUClipVtx@@HPAVCDirectDrawSurface@@F@Z	97.9091	97.9091	12	n1:8b372584d0bc	0x146fe0	97.9091	
+imagepolyclip	?DrawTexturedPolygon@@YAHPAUClipVtx@@HPAVCDirectDrawSurface@@1HH@Z	99.1604	99.1604	18	n1:16bbd923e2a9	0x146a20	99.1604	
+imagepolyclip	?FillPolygon@@YAHPAUClipVtx@@HPAVCDirectDrawSurface@@F@Z	100.0000	100.0000	13	n1:81716b4f0ba3	0x146fe0	100.0000	
 imagepolyclip	?ImageRotateBlit@@YAXHHPAHPAVCDirectDrawSurface@@1MMHH@Z	100.0000	100.0000	6	n1:21e032b24a1c	0x145f60	100.0000	
 imagepolyclip	?IsPowerOf2@@YAHH@Z	100.0000	100.0000	2	n1:deb482161760	0x145e00	100.0000	
 imagepolyclip	?PolyIsConvexCW@@YAHPAUClipVtx@@H@Z	98.1982	98.1982	7	n1:8e5d93b80e5a	0x145e30	98.1982	
@@ -4691,7 +4691,7 @@ worldmgr	?UpdateActiveRegionSizes@CWorldMgr@@QAEXXZ	100.0000	100.0000	3	n1:3d26a
 worldmgr	?UpdatePlaneViewports@CWorldMgr@@QAEXPAUtagRECT@@@Z	100.0000	100.0000	4	n1:ef446b394c0b	0x15da80	100.0000	
 worldmgr	?ValidateAllPlanes@CWorldMgr@@QAEHPAD@Z	100.0000	100.0000	4	n1:ba0aa18f10e7	0x160ef0	100.0000	
 worldmgrmove	?ApplyMove@CWorldMgr@@AAEHPAVCDynamic@@HHH@Z	100.0000	100.0000	8	n1:c878cd0139c1	0x167130	100.0000	
-worldmgrmove	?BroadPhase@CWorldMgr@@AAEHPAVCDynamic@@HH@Z	99.5000	99.3209	14	n1:3f6424a85da3	0x167ea0	100.0000	
+worldmgrmove	?BroadPhase@CWorldMgr@@AAEHPAVCDynamic@@HH@Z	99.8209	99.8209	15	n1:2af2903d8efa	0x167ea0	100.0000	
 worldmgrmove	?MoveAxisAligned@CWorldMgr@@AAEHPAVCDynamic@@HHH@Z	100.0000	100.0000	3	n1:da8f0d207f51	0x1671c0	100.0000	
 worldmgrmove	?MoveStepXHi@CWorldMgr@@AAEHPAVCDynamic@@HHPAHH@Z	100.0000	100.0000	14	n1:8638437a4bb4	0x167260	100.0000	
 worldmgrmove	?MoveStepXLo@CWorldMgr@@AAEHPAVCDynamic@@HHPAHH@Z	100.0000	100.0000	14	n1:8638437a4bb4	0x167450	100.0000	

@@ -133,3 +133,6 @@ rva	unit	function	lost_max	cur	cause
 0x10a0f0	gruntzstatusbar	?Update@CFlyingWarpStone@@QAEHK@Z	100.0000	99.9841	the count: header order in GruntzMgr.h
 0x110c10	tiletriggerswitchlogic	?Toggle@CTileTriggerLogic@@UAEHXZ	100.0000	99.6297	the count: header order in GruntzMgr.h
 0x09c0e0	leveltimer	?AddTime@CLevelTimer@@QAEXKK@Z	100.0000	99.8200	count: same bytes as before this lane (99.82); the cast of the time left went with its type, which renews the source hash; exact with 6150, 6160 or 6556 to 6560 names in front
+0x14c9f0	ddrawshadeblit	?ConvertRow@CDDrawShadeBlit@@QAEXPAE0H@Z	94.3936	93.0678	edited: the three channels are locals as in the doubled rows; exact at 30 of the first 512 counts (145 to 151, 159, 177 to 183, 255, 273 to 279), at none before
+0x14d950	ddrawshadeblit	?ConvertRowDoubleMirrored@CDDrawShadeBlit@@QAEXPAE0HH@Z	98.1524	97.5884	edited: byte sizes as count * 2 like its three siblings; exact at the same counts as before (15, 24, 48, 366, 399 and more)
+0x180640	faderlight	?RenderFrame@CFaderLight@@UAEXI@Z	99.4447	99.0807	edited: the row has a value at its declaration; exact at 356 of the first 512 counts (4 to 15, 20 to 31 and more), at none before
