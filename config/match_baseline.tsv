@@ -293,7 +293,7 @@ zbitsetctdt	6	6
 zbitsetfixup	1	0
 zdvecctdt	3	3
 zdvecrealloc	1	1
-zutil	2	2
+zutil	3	3
 zvecctdt	3	3
 # [functions]	unit	function	best_pct	cur_pct	tries	src_hash	rva	hist_pct	state
 __cipp	?__caller_ip@@YAKXZ	100.0000	100.0000	2	n1:5a95886162e6	0x16e0f0	100.0000	
@@ -1897,7 +1897,7 @@ gruntbehavior	?MovingToy@CGrunt@@QAEHXZ	100.0000	100.0000	34	n1:7142892bd8ee	0x6
 gruntbehavior	?ProcessState@CGrunt@@UAEXI@Z	100.0000	100.0000	4	n1:affcedb00eef	0x5bcd0	100.0000	
 gruntbehavior	?PtInRect@@YAHPAUtagRECT@@HH@Z	100.0000	100.0000	7	n1:80f8980169f2	0x6b330	100.0000	
 gruntbehavior	?RecordAt@CAni@@QBEPAVCAniFrameRecord@@H@Z	100.0000	100.0000	5	n1:ab8960e655c8	0x6b270	100.0000	
-gruntbehavior	?RectSegProbe@CGrunt@@QAEHPAUtagRECT@@PAUtagPOINT@@1@Z	97.3366	92.2970	3	n1:1a55cf9ea937	0x62b70	97.3366	
+gruntbehavior	?RectSegProbe@CGrunt@@QAEHPAUtagRECT@@PAUtagPOINT@@1@Z	97.3366	97.2871	3	n1:1a55cf9ea937	0x62b70	97.3366	
 gruntbehavior	?SetAni@CWapX@@QAEXPAVCAni@@H@Z	100.0000	100.0000	9	n1:7c816361bf89	0x6b2e0	100.0000	
 gruntbehavior	?SetAttack@CGrunt@@QAEHHH@Z	98.2822	98.2822	27	n1:b45bb0003642	0x61940	98.2822	
 gruntbehavior	?SetAttackIdle@CGrunt@@QAEHXZ	100.0000	100.0000	12	n1:ff01e016418a	0x616e0	100.0000	
@@ -4737,6 +4737,7 @@ zdvecctdt	??_G_zdvec@@UAEPAXI@Z	100.0000	100.0000	1	cpp:n1:cdbdd2e02982	0x16dde0
 zdvecrealloc	?realloc@_zdvec@@IAEHHH@Z	100.0000	100.0000	11	n1:3f81a572216d	0x16da80	100.0000	
 zutil	_zcalloc	100.0000	100.0000	1	n1:6f66101562fa	0x188410	100.0000	
 zutil	_zcfree	100.0000	100.0000	1	n1:e241b566e824	0x188430	100.0000	
+zutil	_zlibVersion	100.0000	100.0000	1	cpp:n1:5ff893d48156	0x188400	100.0000	
 zvecctdt	??0_zvec@@IAE@IHHPAX@Z	100.0000	100.0000	6	n1:0d4e023a5941	0x16de30	100.0000	
 zvecctdt	??1_zvec@@MAE@XZ	100.0000	100.0000	2	n1:965ae8dd9e87	0x16df40	100.0000	
 zvecctdt	??_G_zvec@@MAEPAXI@Z	100.0000	100.0000	1	cpp:n1:0d4b5fc1f591	0x16df20	100.0000	

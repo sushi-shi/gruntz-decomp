@@ -2119,7 +2119,7 @@ enumerator:ColorTint::TINT_RED	enumerator	ColorTint::TINT_RED	include/Gruntz/Col
 enumerator:ColorTint::TINT_TURQ	enumerator	ColorTint::TINT_TURQ	include/Gruntz/ColorTint.h	6	ours				c77466084abe	pending	
 enumerator:ColorTint::TINT_WHITE	enumerator	ColorTint::TINT_WHITE	include/Gruntz/ColorTint.h	10	ours				c77466084abe	pending	
 enumerator:ColorTint::TINT_YELLOW	enumerator	ColorTint::TINT_YELLOW	include/Gruntz/ColorTint.h	6	ours				c77466084abe	pending	
-enumerator:TINT_COUNT	enumerator	TINT_COUNT	include/Gruntz/ColorTint.h	16	ours				c77466084abe	pending	
+enumerator:TINT_COUNT	enumerator	TINT_COUNT	include/Gruntz/ColorTint.h	17	ours				c77466084abe	pending	
 file:ColorTintRef.h	file	ColorTintRef.h	include/Gruntz/ColorTintRef.h	4	ours				5f83a899bb52	pending	
 function:TintColorRef	function	TintColorRef	include/Gruntz/ColorTintRef.h	10	ours			not judged: no retail address	06085fabfa14	pending	
 file:CommandMgr.h	file	CommandMgr.h	include/Gruntz/CommandMgr.h	10	ours				a5bafb3b0624	keep	inferred: named after its class, which the jump table names (was GruntzCmdMgr.h)
@@ -5779,6 +5779,7 @@ method:CMovingLogic::Move	method	CMovingLogic::Move	include/Gruntz/MovingLogic.h
 file:MovingLogicSerial.h	file	MovingLogicSerial.h	include/Gruntz/MovingLogicSerial.h	5	ours				f873c0ce0f46	pending	
 function:ReadCurve	function	ReadCurve	include/Gruntz/MovingLogicSerial.h	1	ours			not judged: library object	12fb54f57290	pending	
 function:WriteCurve	function	WriteCurve	include/Gruntz/MovingLogicSerial.h	1	ours			not judged: library object	12fb54f57290	pending	
+global:g_movingLogicEpsilon	global	g_movingLogicEpsilon	include/Gruntz/MovingLogicSerial.h	0	ours				fa30d767c1cb	pending	
 file:Multi.h	file	Multi.h	include/Gruntz/Multi.h	14	ours				bece5ab64d33	keep	the class is CMulti (RTTI)
 class:CMulti	class	CMulti	include/Gruntz/Multi.h	173	rtti	RTTI class CMulti		fits	3855338fdccc	auto:rtti	
 enumerator:IDC_NET_GAME_NAME	enumerator	IDC_NET_GAME_NAME	include/Gruntz/Multi.h	3	ours				79915c20b30e	keep	ours; a control of the two service dialogs and the join dialog; no ClassWizard name covers them
@@ -11402,7 +11403,7 @@ method:_zvec::get	method	_zvec::get	include/ZTools/ZVec.h	0	lineage	reassess-zve
 method:_zvec::high	method	_zvec::high	include/ZTools/ZVec.h	0	lineage	reassess-zvec-high-low		not judged: no retail address	c061979c5863	auto:lineage	
 method:_zvec::low	method	_zvec::low	include/ZTools/ZVec.h	0	ours			not judged: no retail address	fc3193d3f7f8	pending	
 file:rva.h	file	rva.h	include/rva.h	252	ours				200f902e2fda	pending	
-macro:DATA	macro	DATA	include/rva.h	471	ours				a653078ff8e7	pending	
+macro:DATA	macro	DATA	include/rva.h	472	ours				a653078ff8e7	pending	
 macro:DATA_COMPGEN	macro	DATA_COMPGEN	include/rva.h	7	ours				a653078ff8e7	pending	
 macro:DATA_MESSAGE_MAP	macro	DATA_MESSAGE_MAP	include/rva.h	6	ours				a653078ff8e7	pending	
 macro:OVERRIDE	macro	OVERRIDE	include/rva.h	721	ours				a653078ff8e7	pending	
