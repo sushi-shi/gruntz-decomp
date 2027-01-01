@@ -68,7 +68,7 @@ public:
     void ClaimTilesAround(CGrunt* unit, i32 col, i32 row, b32 requireUnoccupied);
     static void SetClaimTarget(i32 col, i32 row);
     b32 SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, i32 tileX, i32 tileY);
-    b32 RouteToLinkedSwitch(CGrunt* unit, i32 col, i32 row);
+    b32 RouteToLinkedSwitch(CGrunt* unit, Coord tile);
     CGrunt* PickRandomIdleUnit(i32 unused);
     b32 AcceptAlways(CGrunt* unit);
     b32 UpdateGauntletzGrunt(CGrunt* unit);

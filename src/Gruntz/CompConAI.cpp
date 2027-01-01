@@ -1165,7 +1165,7 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
                     return true;
                 }
             }
-            if (RouteToLinkedSwitch(unit, cx, cy) != false) {
+            if (RouteToLinkedSwitch(unit, Coord(cx, cy)) != false) {
                 goto returnOne;
             }
             i32 currentCellFlags = currentCell.m_flags;
@@ -1995,7 +1995,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
     }
 
     if (maskFlags & IDX(CELL_FLAG_PYRAMID_OR_BRIDGE)) {
-        if (RouteToLinkedSwitch(g, first.m_x, first.m_y) != false) {
+        if (RouteToLinkedSwitch(g, first) != false) {
             return true;
         }
         QueueForTool(g, PICKUP_TOOB);
@@ -3074,18 +3074,17 @@ i32 __stdcall BattlezMapConfigAcceptAlwaysSixArgs(i32, i32, i32, i32, i32, i32) 
 }
 
 RVA(0x00030b20, 0x328)
-b32 CCompConAI::RouteToLinkedSwitch(CGrunt* unit, i32 col, i32 row) {
+b32 CCompConAI::RouteToLinkedSwitch(CGrunt* unit, Coord tile) {
+    Coord best = tile;
     i32 bestDist = INT_MAX;
-    i32 bestX = col;
-    i32 bestY = row;
     Coord goal = ScreenTile(unit);
 
     CTileTriggerLogic* cell;
 
-    if (m_mapMgr->CellTypeAt(col, row) == TILEKIND_PYRAMID_LATCH_A) {
+    if (m_mapMgr->CellTypeAt(tile.m_x, tile.m_y) == TILEKIND_PYRAMID_LATCH_A) {
         cell = m_tileTriggers->m_latchedLeaf;
     } else {
-        cell = m_tileTriggers->FindLogic(CellKey(col, row), TRIGID_ANY);
+        cell = m_tileTriggers->FindLogic(CellKey(tile.m_x, tile.m_y), TRIGID_ANY);
     }
     if (cell != NULL) {
 
@@ -3097,9 +3096,8 @@ b32 CCompConAI::RouteToLinkedSwitch(CGrunt* unit, i32 col, i32 row) {
             }
             CTileTriggerSwitchLogic* rec = m_tileTriggers->FindSwitchLogic(node, TRIGID_ANY);
             if (rec != NULL) {
-                i32 cx = rec->GetTileX();
-                i32 cy = rec->GetTileY();
-                if (IsCoordOccupied(unit, cx, cy) != false) {
+                Coord switchTile = rec->GetTile();
+                if (IsCoordOccupied(unit, switchTile.m_x, switchTile.m_y) != false) {
                     return true;
                 }
             }
@@ -3112,16 +3110,13 @@ b32 CCompConAI::RouteToLinkedSwitch(CGrunt* unit, i32 col, i32 row) {
             }
             CTileTriggerSwitchLogic* rec = m_tileTriggers->FindSwitchLogic(node, TRIGID_ANY);
             if (rec != NULL) {
-                i32 cx = rec->GetTileX();
-                i32 cy = rec->GetTileY();
-                i32 dx = cx - goal.m_x;
-                i32 dy = cy - goal.m_y;
-                dx = abs(dx);
-                dy = abs(dy);
+                Coord switchTile = rec->GetTile();
+                i32 dx = abs(switchTile.m_x - goal.m_x);
+                i32 dy = abs(switchTile.m_y - goal.m_y);
                 i32 dist = SquaredDistance(dx, dy);
                 if (dist < bestDist) {
-                    bestX = cx;
-                    bestY = cy;
+                    best.m_x = switchTile.m_x;
+                    best.m_y = switchTile.m_y;
                     bestDist = dist;
                 }
             }
@@ -3130,7 +3125,7 @@ b32 CCompConAI::RouteToLinkedSwitch(CGrunt* unit, i32 col, i32 row) {
     if (bestDist == INT_MAX) {
         return false;
     }
-    if (IsCoordOccupied(unit, bestX, bestY) != false) {
+    if (IsCoordOccupied(unit, best.m_x, best.m_y) != false) {
         return false;
     }
     CPtrList list(10);
@@ -3147,8 +3142,8 @@ b32 CCompConAI::RouteToLinkedSwitch(CGrunt* unit, i32 col, i32 row) {
     if (m_mapMgr->FindPathWithEndpointOverrides(
             start.m_x,
             start.m_y,
-            bestX,
-            bestY,
+            best.m_x,
+            best.m_y,
             &list,
             1,
             BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_PYRAMID_OR_BRIDGE),
@@ -3162,17 +3157,17 @@ b32 CCompConAI::RouteToLinkedSwitch(CGrunt* unit, i32 col, i32 row) {
                 unit->RecycleCoords();
 
                 unit->AppendCoords(list);
-                Coord* tail = unit->GetTailCoord();
+                Coord destination = *unit->GetTailCoord();
                 unit->SetDestinationPx(
-                    (tail->m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
-                    (tail->m_y << TILE_SHIFT_PX) + TILE_HALF_PX
+                    (destination.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
+                    (destination.m_y << TILE_SHIFT_PX) + TILE_HALF_PX
                 );
                 unit->SetAiState(AISTATE_RETREAT);
                 return true;
             }
         }
     } else {
-        SendTeammateToSwitch(unit, true, bestX, bestY);
+        SendTeammateToSwitch(unit, true, best.m_x, best.m_y);
     }
     return false;
 }

@@ -3,6 +3,7 @@
 
 #include <rva.h>
 
+#include <Gruntz/CoordNode.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/TileTriggerLogic.h>
@@ -58,12 +59,16 @@ public:
     b32 Save(CArchiver* s);
     b32 Load(CArchiver* s);
 
+    Coord GetTile() const {
+        return m_tile;
+    }
+
     i32 GetTileX() const {
-        return m_tileX;
+        return m_tile.m_x;
     }
 
     i32 GetTileY() const {
-        return m_tileY;
+        return m_tile.m_y;
     }
 
     void SetOwner(CTriggerMgr* owner) {
@@ -84,8 +89,7 @@ public:
 
     TrigLogicId m_typeId;
 
-    i32 m_tileX;
-    i32 m_tileY;
+    Coord m_tile;
     i32 m_cellKey;
     b32 m_active;
     i32 m_damageParam;
