@@ -95,7 +95,6 @@ b32 CDDSurface::BlitSurf(
 RVA(0x0013e140, 0x1a0)
 b32 CDDSurface::Refresh(IDirectDrawSurface* surface) {
     m_ddSurface = surface;
-    i32 i;
     memset(&m_apiDesc, 0, sizeof(m_apiDesc));
     m_apiDesc.dwSize = sizeof(DDSURFACEDESC);
     HRESULT hr = m_ddSurface->GetSurfaceDesc(&m_apiDesc);
@@ -149,7 +148,7 @@ b32 CDDSurface::Refresh(IDirectDrawSurface* surface) {
     m_fullRect.right = m_apiDesc.dwWidth;
     m_fullRect.bottom = m_apiDesc.dwHeight;
     m_imageBytes = m_apiDesc.dwHeight * m_bytesPerRow;
-    m_dontOwn = m_dontOwn | 1;
+    m_dontOwn |= 1;
     return true;
 }
 
@@ -165,9 +164,7 @@ b32 CDDSurface::BlitIntoDesc(CDirectDrawMgr* manager) {
         return false;
     }
 
-    ComOutRef<IDirectDrawSurface> surfOut;
-    surfOut.m_asTyped = &m_ddSurface;
-    hr = m_ddSurfaceBack->QueryInterface(IID_IDirectDrawSurface3, surfOut.m_asVoid);
+    hr = m_ddSurfaceBack->QueryInterface(IID_IDirectDrawSurface3, PtrOut(&m_ddSurface));
     if (hr != DD_OK) {
         CDirectDrawMgr::ReportError(NULL, 0, hr);
         return false;
@@ -230,7 +227,6 @@ b32 CDDSurface::BlitIntoDesc(CDirectDrawMgr* manager) {
 
 RVA(0x0013e4d0, 0x7e)
 void CDDSurface::FreeSurfaces() {
-
     for (u32 i = 0; i < static_cast<u32>(m_elements.GetSize()); i++) {
         CDDSurface* e = static_cast<CDDSurface*>(m_elements[i]);
         delete e;
@@ -559,7 +555,6 @@ b32 CDDSurface::BlitDirect(u8* src, RasterRowOrder rowOrder) {
 
 RVA(0x0013edb0, 0x78)
 void CDDSurface::Clear(b32 white) {
-
     DDBLTFX fx;
     memset(&fx, 0, sizeof(fx));
     fx.dwSize = sizeof(fx);
@@ -642,12 +637,7 @@ i32 CDDSurface::BltFast(u32 x, u32 y, CDDSurface* src, RECT* srcRect, u32 trans)
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0013f020, 0x43f)
-b32 CDDSurface::ShadeBlt(
-    struct tagRECT* dstRect,
-    CDDSurface* src,
-    struct tagRECT* srcRect,
-    i32 shade
-) {
+b32 CDDSurface::ShadeBlt(RECT* dstRect, CDDSurface* src, RECT* srcRect, i32 shade) {
     RECT dr, sr;
     CopyRect(&dr, dstRect);
     CopyRect(&sr, srcRect);
@@ -681,7 +671,7 @@ b32 CDDSurface::ShadeBlt(
     i32 width = dr.right - dr.left;
     u16 red, green, blue;
     u16* scratch = new u16[width * 2];
-    i32 level = static_cast<u8>(shade) / 8;
+    i32 level = static_cast<u8>(shade) / (256 / BLEND_LEVEL_COUNT);
     u16* redTable = g_BlendRed[level][0];
     u16* greenTable = g_BlendGreen[level][0];
     u16* blueTable = g_BlendBlue[level][0];
@@ -756,6 +746,7 @@ b32 CDDSurface::ShadeRect(i32 pct, RECT* clip) {
     i32 rowStep = m_apiDesc.lPitch / 2 - (rc.right - rc.left);
     i32 height = rc.bottom - rc.top;
     i32 width = rc.right - rc.left;
+    u16 red, green, blue;
     u16* scratch = new u16[width * 2];
     u16* blueTable = g_BlendBlue[pct][0];
     u16* greenTable = g_BlendGreen[pct][0];
@@ -765,11 +756,10 @@ b32 CDDSurface::ShadeRect(i32 pct, RECT* clip) {
         for (i32 y = 0; y < height; y++) {
             memcpy(scratch, pixel, width * sizeof(u16));
             for (i32 x = 0; x < width; x++) {
-                *pixel = blueTable[(scratch[x] & RGB555_CHANNEL_MASK) << RGB555_CHANNEL_BITS]
-                         | greenTable
-                             [((scratch[x] >> PIXEL16_GREEN_UP) & RGB555_CHANNEL_MASK)
-                              << RGB555_CHANNEL_BITS]
-                         | redTable[(scratch[x] >> PIXEL16_GREEN_UP) & ~RGB555_CHANNEL_MASK];
+                red = redTable[BLEND555_RED_INDEX(0, scratch[x])];
+                green = greenTable[BLEND555_GREEN_INDEX(0, scratch[x])];
+                blue = blueTable[BLEND_BLUE_INDEX(0, scratch[x])];
+                *pixel = red | green | blue;
                 pixel++;
             }
             pixel += rowStep;
@@ -778,11 +768,10 @@ b32 CDDSurface::ShadeRect(i32 pct, RECT* clip) {
         for (i32 y = 0; y < height; y++) {
             memcpy(scratch, pixel, width * sizeof(u16));
             for (i32 x = 0; x < width; x++) {
-                *pixel = blueTable[(scratch[x] & RGB555_CHANNEL_MASK) << RGB555_CHANNEL_BITS]
-                         | greenTable
-                             [((scratch[x] >> RGB565_GREEN_TO_5_SHIFT) & RGB555_CHANNEL_MASK)
-                              << RGB555_CHANNEL_BITS]
-                         | redTable[(scratch[x] >> RGB565_GREEN_TO_5_SHIFT) & ~RGB555_CHANNEL_MASK];
+                red = redTable[BLEND565_RED_INDEX(0, scratch[x])];
+                green = greenTable[BLEND565_GREEN_INDEX(0, scratch[x])];
+                blue = blueTable[BLEND_BLUE_INDEX(0, scratch[x])];
+                *pixel = red | green | blue;
                 pixel++;
             }
             pixel += rowStep;
@@ -829,19 +818,19 @@ void BuildColorChannelTables() {
 }
 
 RVA(0x0013f910, 0x4a)
-b32 CDDSurface::SaveFile(char* buf, FileImageFormat type, CFileImagePal* pal, i32 flag) {
+b32 CDDSurface::SaveFile(char* path, FileImageFormat type, CFileImagePal* pal, b32 append) {
     if (!IsValid()) {
         return false;
     }
-    if (buf == NULL) {
+    if (path == NULL) {
         return false;
     }
-    if (*buf == '\0') {
+    if (*path == '\0') {
         return false;
     }
     switch (type) {
         case FMT_BMP:
-            return SaveDispatch(buf, pal, flag);
+            return SaveDispatch(path, pal, append);
         default:
             return false;
     }
@@ -1381,7 +1370,6 @@ b32 CDDSurface::RotateBlit(
     i32 mode,
     i32 colorkey
 ) {
-
     ImageRotateBlit(destX, destY, pivot, this, src, 0.0f, scale, mode, colorkey);
     return true;
 }
@@ -1432,7 +1420,6 @@ b32 CDDSurface::ScaleBlit(
     i32 mode,
     i32 colorkey
 ) {
-
     ImageRotateBlit(destX, destY, pivot, this, src, angle, 1.0f, mode, colorkey);
     return true;
 }
