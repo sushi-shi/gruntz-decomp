@@ -403,16 +403,20 @@ class FittingBounds(unittest.TestCase):
         self.assertTrue(any("ours" in row["bounds"] for row in ours))
 
     def test_a_proven_name_out_of_place_names_the_type_that_is_ours(self):
-        right = ["?Push@CGame1@@QAEHPAUReal@@@Z", "?Pop@CGame2@@QAEHH@Z"]
+        right = ["?Push@CGame1@@QAEHPAUReal@@@Z", "?Pop@CGame2@@QAEHH@Z",
+                 "?Add@CGame2@@QAEHH@Z", "?Add@CGame2@@QAEHJ@Z"]
         ours = {right[0]: "?Push@CGame1@@QAEHPAUInvented@@@Z",
-                right[1]: "?Pop@CGame2@@QAEXH@Z"}
+                right[1]: "?Pop@CGame2@@QAEXH@Z",
+                right[3]: "?Add@CGame2@@QAEXM@Z"}
         table = world(self.known + right, wrong=ours, bounds=order.FITTING)[0]
         rows = {"CGame1::Push": ("proven", "ours"), "CGame2::Pop": ("proven", "ours"),
+                "CGame2::Add": ("proven", "ours"),
                 "CGame1": ("proven", "ours"), "CGame2": ("auto:rtti", "rtti"),
                 "Invented": ("pending", "ours")}
         found = dict((t.name, reason) for t, reason in narrow.misplaced(table, rows))
         self.assertEqual(found[ours[right[0]]], "still a name of ours: Invented")
         self.assertIn("no type of ours", found[ours[right[1]]])
+        self.assertIn("shared with an overload", found[ours[right[3]]])
 
 
 class Tools(unittest.TestCase):

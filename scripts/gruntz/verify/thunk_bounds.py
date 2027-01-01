@@ -147,11 +147,16 @@ def is_proven(entry: tuple[str, str] | None) -> bool:
 
 def misplaced(table, rows: dict) -> list[tuple[object, str]]:
     """(function, likely reason) of the names reviewed as proven whose slot
-    refutes them: the slot tests the types of the signature too."""
+    refutes them: the slot tests the types of the signature too, and a review
+    row stands for every overload."""
     out = []
+    fitting = {known_as(t.name) for t in table.judged if table.fits(t, order.PROVEN)}
     for thunk in table.judged:
         if rows.get(known_as(thunk.name), ("",))[0] != "proven" or \
                 table.fits(thunk, order.PROVEN):
+            continue
+        if known_as(thunk.name) in fitting:
+            out.append((thunk, "the review row is shared with an overload that fits"))
             continue
         parts = order.split(thunk.name)
         names = [order.owner(thunk.name), *_TYPES.findall(parts.type)]
