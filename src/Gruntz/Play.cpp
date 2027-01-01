@@ -2276,11 +2276,7 @@ i32 CPlay::OnKeyUp(i32 vk, long lparam) {
 }
 
 RVA(0x000cdb10, 0x80c)
-i32 CPlay::OnLButtonDown(u16 eventArg, i32 x, i32 y) {
-    i32 xr;
-    i32 sx;
-    i32 sy;
-
+i32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
     if (m_inputBlocked != false) {
         return 1;
     }
@@ -2292,10 +2288,9 @@ i32 CPlay::OnLButtonDown(u16 eventArg, i32 x, i32 y) {
         return 1;
     }
     if (m_waitingForStart != false) {
-        if (StartLevelPlay()) {
-            goto ret1;
+        if (!StartLevelPlay()) {
+            m_mgr->ReportError(IDX(IDS_INITIALIZE_GAME), 0x457);
         }
-        m_mgr->ReportError(IDX(IDS_INITIALIZE_GAME), 0x457);
         return 1;
     }
     if (m_helpMessageActive != false) {
@@ -2303,50 +2298,48 @@ i32 CPlay::OnLButtonDown(u16 eventArg, i32 x, i32 y) {
         PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_FINISH_LEVEL), 0);
         return 1;
     }
-
     if (m_levelOverlayOpen != false
         || g_gameReg->GetTriggerMgr()->IsPlayerControlEnabled() == false) {
-        return m_statusBar->OnLButtonDown(eventArg, x, y);
+        return m_statusBar->OnLButtonDown(keyFlags, x, y);
     }
 
-    xr = x;
+    i32 worldX;
+    i32 worldY;
     if (m_mgr->GetFrameGate() == false) {
         if (m_minimap != NULL && m_statusBar->GetDockState() != STATUSBAR_HIDDEN
             && m_statusBar->GetActiveTab() != TAB_GAME) {
-            if (m_minimap->OnLButtonDown(eventArg, xr, y)) {
+            if (m_minimap->OnLButtonDown(keyFlags, x, y)) {
                 return 1;
             }
         }
-        CGameLevel* geom = m_mgr->World()->GetLevel();
-        CPoint worldPoint = geom->ViewportToWorld(CPoint(xr, y));
-        sx = worldPoint.x;
-        sy = worldPoint.y;
+        CPoint point = m_mgr->World()->GetLevel()->ViewportToWorld(CPoint(x, y));
+        worldX = point.x;
+        worldY = point.y;
 
         if (m_gruntPlacementActive != false && m_playerCommandPending == false) {
-            i32 placed = 0;
-            const RECT* gr = m_statusBar->GetBarRect();
-            if (::PtInRect(gr, xr, y)) {
-
-            } else {
-                LevelCoordRect viewport = geom->GetViewportRect();
-                if (::PtInRect(&viewport, xr, y)) {
-                    if (FindStartPointAt(sx, sy, &x, &y)) {
+            b32 placed = false;
+            if (!::PtInRect(m_statusBar->GetBarRect(), x, y)) {
+                LevelCoordRect viewport = m_mgr->World()->GetLevel()->GetViewportRect();
+                if (::PtInRect(&viewport, x, y)) {
+                    i32 startX;
+                    i32 startY;
+                    if (FindStartPointAt(worldX, worldY, &startX, &startY)) {
                         m_mgr->GetCommandMgr()->EnqueueSingle(
                             true,
-                            static_cast<char>(g_curPlayer),
+                            g_curPlayer,
                             0,
-                            static_cast<char>(IDX(PLAYERCMD_PLACE_GRUNT)),
-                            static_cast<i16>(x),
-                            static_cast<i16>(y),
+                            IDX(PLAYERCMD_PLACE_GRUNT),
+                            startX,
+                            startY,
                             0,
                             0
                         );
-                        placed = 1;
+                        placed = true;
                     }
                 }
             }
-            if (placed == 0) {
-                g_gameReg->VoiceMgr()->PlayVoice(NULL, 0x340, -1, 1, -1, -1);
+            if (!placed) {
+                g_gameReg->VoiceMgr()->PlayVoice(NULL, VOICE_CURSOR_BAD, -1, true, -1, -1);
             }
             m_gruntPlacementActive = false;
             m_statusBar->FinishGruntPlacement(placed);
@@ -2355,196 +2348,185 @@ i32 CPlay::OnLButtonDown(u16 eventArg, i32 x, i32 y) {
         }
 
         if (m_pickupPlacementActive != false && m_playerCommandPending == false) {
-            {
-                i32 player;
-                const RECT* gr = m_statusBar->GetBarRect();
-                if (::PtInRect(gr, xr, y)) {
-                    if (m_statusBar->TryDiscardSelectedResourceAt(xr, y, m_selectedCursorId)) {
-                        m_pickupPlacementActive = false;
-                        SelectCursor(0);
-                        return 1;
-                    }
-                    goto waypoint_cancel;
-                }
-                LevelCoordRect viewport = geom->GetViewportRect();
-                if (!::PtInRect(&viewport, xr, y)) {
-                    goto waypoint_cancel;
-                }
-
-                CGameLevel* ds = m_world->GetLevel();
-                CPoint worldPoint = ds->ViewportToWorld(CPoint(xr, y));
-                i32 wx = worldPoint.x;
-                i32 wy = worldPoint.y;
-                if (g_gameReg->GetTriggerMgr()
-                        ->PickGruntAtWorldPoint(wx, wy, &player, &y, g_curPlayer)
-                    != NULL) {
-                    m_mgr->GetCommandMgr()->EnqueueSingle(
-                        true,
-                        static_cast<char>(player),
-                        static_cast<char>(y),
-                        static_cast<char>(IDX(PLAYERCMD_GIVE_TOOL)),
-                        0,
-                        0,
-                        static_cast<char>(m_selectedCursorId),
-                        0
-                    );
-                    m_playerCommandPending = true;
+            if (::PtInRect(m_statusBar->GetBarRect(), x, y)) {
+                if (m_statusBar->TryDiscardSelectedResourceAt(x, y, m_selectedCursorId)) {
+                    m_pickupPlacementActive = false;
+                    SelectCursor(0);
                     return 1;
                 }
+            } else {
+                LevelCoordRect viewport = m_mgr->World()->GetLevel()->GetViewportRect();
+                if (::PtInRect(&viewport, x, y)) {
+                    CPoint target = m_world->GetLevel()->ViewportToWorld(CPoint(x, y));
+                    i32 playerIndex;
+                    i32 unitIndex;
+                    if (g_gameReg->GetTriggerMgr()->PickGruntAtWorldPoint(
+                            target.x,
+                            target.y,
+                            &playerIndex,
+                            &unitIndex,
+                            g_curPlayer
+                        )
+                        != NULL) {
+                        m_mgr->GetCommandMgr()->EnqueueSingle(
+                            true,
+                            playerIndex,
+                            unitIndex,
+                            IDX(PLAYERCMD_GIVE_TOOL),
+                            0,
+                            0,
+                            m_selectedCursorId,
+                            0
+                        );
+                        m_playerCommandPending = true;
+                        return 1;
+                    }
 
-                RECT box;
-                box.left = wx - 0xf;
-                box.top = wy - 0xf;
-                box.right = wx + 0xf;
-                box.bottom = wy + 0xf;
-
-                RECT span = {0, 0, 0, 0};
-                CGrunt* p =
-                    g_gameReg->GetTriggerMgr()->FindGruntInArea(wx, wy, &span, &player, &y, &box);
-                if (p == NULL || g_curPlayer != p->GetPlayerIndex()) {
-                    goto waypoint_cancel;
+                    RECT box;
+                    box.left = target.x - 15;
+                    box.top = target.y - 15;
+                    box.right = target.x + 15;
+                    box.bottom = target.y + 15;
+                    RECT tileExtents = {0, 0, 0, 0};
+                    CGrunt* grunt = g_gameReg->GetTriggerMgr()->FindGruntInArea(
+                        target.x,
+                        target.y,
+                        &tileExtents,
+                        &playerIndex,
+                        &unitIndex,
+                        &box
+                    );
+                    if (grunt != NULL && g_curPlayer == grunt->GetPlayerIndex()) {
+                        m_mgr->GetCommandMgr()->EnqueueSingle(
+                            true,
+                            playerIndex,
+                            unitIndex,
+                            IDX(PLAYERCMD_GIVE_TOOL),
+                            0,
+                            0,
+                            m_selectedCursorId,
+                            0
+                        );
+                        return 1;
+                    }
                 }
-                m_mgr->GetCommandMgr()->EnqueueSingle(
-                    true,
-                    static_cast<char>(player),
-                    static_cast<char>(y),
-                    static_cast<char>(IDX(PLAYERCMD_GIVE_TOOL)),
-                    0,
-                    0,
-                    static_cast<char>(m_selectedCursorId),
-                    0
-                );
-                return 1;
             }
-
-        waypoint_cancel:
             m_pickupPlacementActive = false;
             m_statusBar->FinishResourcePlacement(0, m_selectedCursorId);
             SelectCursor(0);
             return 1;
         }
     } else {
-        sx = y;
-        sy = y;
+        worldX = y;
+        worldY = y;
     }
 
-    {
-
-        if (m_statusBar == NULL) {
-            return 1;
-        }
-        if (m_statusBar->GetDockState() == STATUSBAR_HIDDEN) {
-            if (m_statusBar->HitTestCollapsedSprite(xr, y)) {
-                m_statusBarDragActive = true;
-
-                CDynamic* xAnchorSprite = m_statusBar->m_collapsedSprite;
-                i32 dx = 0;
-                if (xAnchorSprite != NULL) {
-                    dx = xAnchorSprite->m_screenX - xr;
-                }
-                m_statusBarDragOffsetX = dx;
-                CDynamic* yAnchorSprite = m_statusBar->m_collapsedSprite;
-                if (yAnchorSprite == NULL) {
-                    m_statusBarDragOffsetY = 0;
-                    return 1;
-                }
-                m_statusBarDragOffsetY = yAnchorSprite->m_screenY - y;
-                return 1;
-            }
-            goto drag_box;
-        }
-
-        const RECT* gr = m_statusBar->GetBarRect();
-        if (::PtInRect(gr, xr, y)) {
-            ResetCursor();
-            return m_statusBar->OnLButtonDown(eventArg, xr, y);
-        }
-        if (m_chatBox->HitTest(xr, y)) {
-            return 1;
-        }
-    }
-
-drag_box: {
-    if (m_mgr->GetFrameGate() != false) {
-        goto ret1;
-    }
-    LevelCoordRect wr = m_mgr->World()->GetLevel()->GetViewportRect();
-    if (!(x < wr.right && x >= wr.left && y < wr.bottom)) {
-        goto ret1;
-    }
-    if (y < wr.top) {
+    if (m_statusBar == NULL) {
         return 1;
     }
-
-    if (m_cursorTargetValid != false) {
-        i32 ex = (sx & ~TILE_MASK_PX) + TILE_HALF_PX;
-        i32 ey = (sy & ~TILE_MASK_PX) + TILE_HALF_PX;
-        i32 lv = m_cursorId - IDX(CURSOR_TOOL_HANDZ);
-        PickupType item = static_cast<PickupType>(lv);
-        if (item <= PICKUP_EQUIPPABLE_LAST) {
-            g_gameReg->GetTriggerMgr()
-                ->HandleTargetSelection(ex, ey, 0, 0, 0, TARGET_SELECTION_GRUNT, 1);
-        } else if (item >= PICKUP_TOYZ_FIRST && item <= PICKUP_TOYZ_LAST) {
-            g_gameReg->GetTriggerMgr()
-                ->HandleTargetSelection(ex, ey, 0, 0, 0, TARGET_SELECTION_TOY, 1);
+    if (m_statusBar->GetDockState() == STATUSBAR_HIDDEN) {
+        if (m_statusBar->HitTestCollapsedSprite(x, y)) {
+            m_statusBarDragActive = true;
+            m_statusBarDragOffsetX = m_statusBar->m_collapsedSprite == NULL
+                                         ? 0
+                                         : m_statusBar->m_collapsedSprite->m_screenX - x;
+            m_statusBarDragOffsetY = m_statusBar->m_collapsedSprite == NULL
+                                         ? 0
+                                         : m_statusBar->m_collapsedSprite->m_screenY - y;
+            return 1;
         }
-        g_gameReg->GetTriggerMgr()->m_targetingCursorId = 0;
+    } else {
+        if (::PtInRect(m_statusBar->GetBarRect(), x, y)) {
+            ResetCursor();
+            return m_statusBar->OnLButtonDown(keyFlags, x, y);
+        }
+        if (m_chatBox->HitTest(x, y)) {
+            return 1;
+        }
+    }
+
+    if (m_mgr->GetFrameGate() == false) {
+        LevelCoordRect viewport = m_mgr->World()->GetLevel()->GetViewportRect();
+        if (!::PtInRect(&viewport, x, y)) {
+            return 1;
+        }
+
+        if (m_cursorTargetValid != false) {
+            i32 tileX = (worldX & ~TILE_MASK_PX) + TILE_HALF_PX;
+            i32 tileY = (worldY & ~TILE_MASK_PX) + TILE_HALF_PX;
+            PickupType pickup = static_cast<PickupType>(m_cursorId - IDX(CURSOR_TOOL_FIRST));
+            if (pickup <= PICKUP_EQUIPPABLE_LAST) {
+                g_gameReg->GetTriggerMgr()->HandleTargetSelection(
+                    tileX,
+                    tileY,
+                    0,
+                    0,
+                    false,
+                    TARGET_SELECTION_GRUNT,
+                    true
+                );
+            } else if (pickup >= PICKUP_TOYZ_FIRST && pickup <= PICKUP_TOYZ_LAST) {
+                g_gameReg->GetTriggerMgr()
+                    ->HandleTargetSelection(tileX, tileY, 0, 0, false, TARGET_SELECTION_TOY, true);
+            }
+            g_gameReg->GetTriggerMgr()->m_targetingCursorId = 0;
+            SetCursor(0, false);
+            m_selectionAnchorX = x;
+            m_selectionAnchorY = y;
+            m_selectionRect.left = x;
+            m_selectionRect.top = y;
+            m_selectionRect.right = x;
+            m_selectionRect.bottom = y;
+            m_selectionDragActive = true;
+            return 1;
+        }
+        if (g_gameReg->GetTriggerMgr()->CheckActionOptions(worldX, worldY)) {
+            return 1;
+        }
+
+        if (m_cursorId >= IDX(CURSOR_TOOL_FIRST)) {
+            CGrunt* selected = g_gameReg->GetTriggerMgr()->SoleSelectedGrunt();
+            if (selected != NULL && selected->IsEntranceCommitted() != false) {
+                g_gameReg->VoiceMgr()
+                    ->PlayVoice(selected, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
+            }
+        }
         SetCursor(0, false);
-        m_selectionAnchorX = xr;
+        i32 tab = m_statusBar->HitTestSideTabs(x, y);
+        if (tab != -1) {
+            m_statusBar->SelectUnitAndCenterCamera(tab, 0);
+            return 1;
+        }
+
+        i32 playerIndex;
+        i32 unitIndex;
+        CGrunt* grunt =
+            m_mgr->GetTriggerMgr()
+                ->PickGruntAtScreenPoint(x, y, &playerIndex, &unitIndex, IDX(PLAYER_SLOT_ALL));
+        if (grunt != NULL) {
+            m_mgr->GetTriggerMgr()->SelectGrunt(
+                playerIndex,
+                unitIndex,
+                g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5),
+                false
+            );
+            if (playerIndex == g_curPlayer) {
+                if (!(g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5))) {
+                    grunt->PlaySelectionVoice(true);
+                }
+            } else {
+                grunt->PlaySelectionVoice(false);
+            }
+            return 1;
+        }
+        m_selectionAnchorX = x;
         m_selectionAnchorY = y;
-        m_selectionRect.left = xr;
+        m_selectionRect.left = x;
+        m_selectionRect.right = x;
         m_selectionRect.top = y;
-        m_selectionRect.right = xr;
         m_selectionRect.bottom = y;
         m_selectionDragActive = true;
-        return 1;
     }
-    if (g_gameReg->GetTriggerMgr()->CheckActionOptions(sx, sy)) {
-        return 1;
-    }
-
-    if (m_cursorId >= IDX(CURSOR_TOOL_HANDZ)) {
-        CGruntMgr* cg = g_gameReg->GetTriggerMgr();
-        CGrunt* slot = cg->SoleSelectedGrunt();
-        if (slot != NULL && slot->IsEntranceCommitted() != false) {
-            g_gameReg->VoiceMgr()->PlayVoice(slot, 0x324, -1, 0, -1, -1);
-        }
-    }
-    SetCursor(0, false);
-    i32 hit = m_statusBar->HitTestSideTabs(xr, y);
-    if (hit != -1) {
-        m_statusBar->SelectUnitAndCenterCamera(hit, 0);
-        return 1;
-    }
-
-    i32 player;
-    CGrunt* picked = static_cast<CGrunt*>(
-        m_mgr->GetTriggerMgr()->PickGruntAtScreenPoint(xr, y, &player, &x, PLAYER_SLOT_ALL)
-    );
-    if (picked != NULL) {
-        m_mgr->GetTriggerMgr()
-            ->SelectGrunt(player, x, g_gameplayInput->m_heldButtons & IDX(INPUT_BUTTON5), 0);
-        if (player == g_curPlayer) {
-            if (g_gameplayInput->m_heldButtons & IDX(INPUT_BUTTON5)) {
-                goto ret1;
-            }
-            picked->PlaySelectionVoice(true);
-            return 1;
-        }
-        picked->PlaySelectionVoice(false);
-        return 1;
-    }
-    m_selectionAnchorX = xr;
-    m_selectionAnchorY = y;
-    m_selectionRect.left = xr;
-    m_selectionRect.right = xr;
-    m_selectionRect.top = y;
-    m_selectionRect.bottom = y;
-    m_selectionDragActive = true;
-    goto ret1;
-}
-
-ret1:
     return 1;
 }
 
@@ -2564,8 +2546,9 @@ i32 CPlay::OnLButtonUp(u16 keyFlags, i32 x, i32 y) {
         m_selectionDragActive = false;
         m_statusBarDragActive = false;
         if (m_statusBar->GetDockState() != STATUSBAR_HIDDEN) {
-            LevelCoordRect vp = m_world->GetLevel()->GetViewportRect();
-            if (x < vp.left || x > vp.right || y < vp.top || y > vp.bottom) {
+            LevelCoordRect viewport = m_world->GetLevel()->GetViewportRect();
+            if (x < viewport.left || x > viewport.right || y < viewport.top
+                || y > viewport.bottom) {
                 return m_statusBar->OnLButtonUp(keyFlags, x, y);
             }
         }
@@ -2589,8 +2572,7 @@ i32 CPlay::OnLButtonDblClick(u16 keyFlags, i32 x, i32 y) {
 
     if (m_statusBar->GetDockState() == STATUSBAR_HIDDEN
         && m_statusBar->HitTestCollapsedSprite(x, y)) {
-        CSoundMgr* registry = m_mgr->World()->SoundRegistry();
-        registry->PlayCue("GAME_TABHIGHLIGHT1");
+        m_mgr->World()->SoundRegistry()->PlayCue("GAME_TABHIGHLIGHT1");
         m_statusBar->Restore();
         if (m_statusBar->GetDockState() == STATUSBAR_DOCK_LEFT) {
             m_chatBox->SetPos(CHATBOX_WITH_LEFT_STATUSBAR);
@@ -2600,74 +2582,68 @@ i32 CPlay::OnLButtonDblClick(u16 keyFlags, i32 x, i32 y) {
         return 1;
     }
 
-    i32 idx = m_statusBar->HitTestSideTabs(x, y);
-    if (idx != -1) {
-        m_statusBar->SelectUnitAndCenterCamera(idx, 1);
+    i32 tab = m_statusBar->HitTestSideTabs(x, y);
+    if (tab != -1) {
+        m_statusBar->SelectUnitAndCenterCamera(tab, 1);
         return 1;
     }
 
-    RECT rc = m_world->GetLevel()->GetViewportRect();
-    if (x < rc.left || x > rc.right || y < rc.top || y > rc.bottom) {
-        return m_statusBar->OnLButtonDblClick(keyFlags, x, y);
-    }
-
-    i32 playerIndex;
-    {
+    LevelCoordRect viewport = m_world->GetLevel()->GetViewportRect();
+    if (x >= viewport.left && x <= viewport.right && y >= viewport.top && y <= viewport.bottom) {
+        i32 playerIndex;
         i32 unitIndex;
         if (m_mgr->GetTriggerMgr()
-                ->PickGruntAtScreenPoint(x, y, &playerIndex, &unitIndex, PLAYER_SLOT_ALL)
+                ->PickGruntAtScreenPoint(x, y, &playerIndex, &unitIndex, IDX(PLAYER_SLOT_ALL))
             && g_curPlayer == playerIndex) {
             m_statusBar->ToggleSideTab(unitIndex);
             return 1;
         }
-    }
 
-    if (m_gruntPlacementActive != false) {
-        return 1;
-    }
-    CGameLevel* h;
-    i32 px;
-    i32 py;
-    i32 i;
-    playerIndex = g_curPlayer;
-    CPlayerSlot* cfg = &g_gameReg->GetPlayer(playerIndex);
-    if (cfg == NULL
-        || g_gameReg->GetTriggerMgr()->m_unitCountByPlayer[playerIndex] >= cfg->GetMaxGruntz()) {
-        return 0;
-    }
-
-    h = m_mgr->World()->GetLevel();
-    CPoint worldPoint = h->ViewportToWorld(CPoint(x, y));
-    px = worldPoint.x;
-    py = worldPoint.y;
-    for (i = 0; i < StartMarkerCount(); i++) {
-        Coord* e = StartMarkerAt(i);
-        if (e == NULL) {
-            continue;
-        }
-        RECT er;
-        SetRect(&er, e->m_x - 0x10, e->m_y - 0x10, e->m_x + 0x10, e->m_y + 0x10);
-        if (::PtInRect(&er, px, py)) {
-            if (!m_statusBar->ConsumeReadyGrunt()) {
-                return 1;
-            }
-            char ab = static_cast<char>(g_curPlayer);
-            px = (px & 0xffe0) + 0x10;
-            py = (py & 0xffe0) + 0x10;
-            m_mgr->GetCommandMgr()->EnqueueSingle(
-                true,
-                ab,
-                0,
-                static_cast<char>(IDX(PLAYERCMD_PLACE_GRUNT)),
-                px,
-                py,
-                0,
-                0
-            );
+        if (m_gruntPlacementActive != false) {
             return 1;
         }
+        playerIndex = g_curPlayer;
+        CPlayerSlot* player = &g_gameReg->GetPlayer(playerIndex);
+        if (player == NULL
+            || g_gameReg->GetTriggerMgr()->m_unitCountByPlayer[playerIndex]
+                   >= player->GetMaxGruntz()) {
+            return 0;
+        }
+
+        CPoint point = m_mgr->World()->GetLevel()->ViewportToWorld(CPoint(x, y));
+        for (i32 i = 0; i < StartMarkerCount(); i++) {
+            Coord* marker = StartMarkerAt(i);
+            if (marker == NULL) {
+                continue;
+            }
+            RECT markerRect;
+            SetRect(
+                &markerRect,
+                marker->m_x - TILE_HALF_PX,
+                marker->m_y - TILE_HALF_PX,
+                marker->m_x + TILE_HALF_PX,
+                marker->m_y + TILE_HALF_PX
+            );
+            if (::PtInRect(&markerRect, point.x, point.y)) {
+                if (!m_statusBar->ConsumeReadyGrunt()) {
+                    return 1;
+                }
+                m_mgr->GetCommandMgr()->EnqueueSingle(
+                    true,
+                    g_curPlayer,
+                    0,
+                    IDX(PLAYERCMD_PLACE_GRUNT),
+                    (point.x & ~TILE_MASK_PX) + TILE_HALF_PX,
+                    (point.y & ~TILE_MASK_PX) + TILE_HALF_PX,
+                    0,
+                    0
+                );
+                return 1;
+            }
+        }
+        return 1;
     }
-    return 1;
+    return m_statusBar->OnLButtonDblClick(keyFlags, x, y);
 }
 
 RVA(0x000ceab0, 0x17)
@@ -2688,10 +2664,9 @@ i32 CPlay::OnRButtonDown(u16 keyFlags, i32 x, i32 y) {
         return 1;
     }
     if (m_waitingForStart != false) {
-        if (StartLevelPlay()) {
-            return 1;
+        if (!StartLevelPlay()) {
+            m_mgr->ReportError(IDX(IDS_INITIALIZE_GAME), 0x458);
         }
-        m_mgr->ReportError(IDX(IDS_INITIALIZE_GAME), 0x458);
         return 1;
     }
     if (m_helpMessageActive != false) {
@@ -2705,44 +2680,47 @@ i32 CPlay::OnRButtonDown(u16 keyFlags, i32 x, i32 y) {
     if (g_gameReg->GetTriggerMgr()->IsPlayerControlEnabled() == false) {
         return 1;
     }
-    if (m_mgr->GetFrameGate() != false) {
-        return 1;
-    }
-    if (m_minimap != NULL && m_statusBar->GetDockState() != STATUSBAR_HIDDEN
-        && m_statusBar->GetActiveTab() != TAB_GAME && m_minimap->OnRButtonUp(keyFlags, x, y)) {
-        return 1;
-    }
 
-    if (::PtInRect(m_statusBar->GetBarRect(), x, y)) {
-        return 1;
-    }
-    i32 idx = m_statusBar->HitTestSideTabs(x, y);
-    if (idx != -1) {
-        m_statusBar->HideSideTab(idx);
-        CGruntMgr* w = m_mgr->GetTriggerMgr();
-        w->StopCameraTracking();
-        return 1;
-    }
-    if (m_mgr->GetTriggerMgr()->m_selectedUnitIds.IsEmpty()) {
-        return 1;
-    }
-    CGameLevel* ph = m_mgr->World()->GetLevel();
-    LevelCoordRect pr = ph->GetViewportRect();
-    if (::PtInRect(&pr, x, y)) {
-        CGameLevel* ds = m_world->GetLevel();
-        CLevelPlane* geom = ds->m_mainPlane;
-        i32 rawX = geom->GetPlaneViewRect()->left - ds->m_viewportRect.left + x;
-        i32 rawY = geom->GetPlaneViewRect()->top - ds->m_viewportRect.top + y;
-        i32 snapX = (rawX & ~TILE_MASK_PX) + TILE_HALF_PX;
-        i32 snapY = (rawY & ~TILE_MASK_PX) + TILE_HALF_PX;
-        m_tileClick.m_x = snapX;
-        m_tileClick.m_y = snapY;
-        CGruntMgr* w = m_mgr->GetTriggerMgr();
-        if (w->m_actionOptionsMenu != NULL && w->m_actionOptionsMenu->IsActive() != false) {
-            w->CloseActionOptionsMenu();
+    if (m_mgr->GetFrameGate() == false) {
+        if (m_minimap != NULL && m_statusBar->GetDockState() != STATUSBAR_HIDDEN
+            && m_statusBar->GetActiveTab() != TAB_GAME) {
+            if (m_minimap->OnRButtonUp(keyFlags, x, y)) {
+                return 1;
+            }
+        }
+        if (::PtInRect(m_statusBar->GetBarRect(), x, y)) {
             return 1;
         }
-        w->HandleTargetSelection(snapX, snapY, rawX, rawY, 1, TARGET_SELECTION_AUTO, 1);
+        i32 tab = m_statusBar->HitTestSideTabs(x, y);
+        if (tab != -1) {
+            m_statusBar->HideSideTab(tab);
+            m_mgr->GetTriggerMgr()->StopCameraTracking();
+            return 1;
+        }
+        if (m_mgr->GetTriggerMgr()->m_selectedUnitIds.IsEmpty()) {
+            return 1;
+        }
+        LevelCoordRect viewport = m_mgr->World()->GetLevel()->GetViewportRect();
+        if (::PtInRect(&viewport, x, y)) {
+            CPoint point = m_world->GetLevel()->ViewportToWorld(CPoint(x, y));
+            m_tileClick.m_x = (point.x & ~TILE_MASK_PX) + TILE_HALF_PX;
+            m_tileClick.m_y = (point.y & ~TILE_MASK_PX) + TILE_HALF_PX;
+            CGruntMgr* gruntMgr = m_mgr->GetTriggerMgr();
+            if (gruntMgr->m_actionOptionsMenu != NULL
+                && gruntMgr->m_actionOptionsMenu->IsActive() != false) {
+                gruntMgr->CloseActionOptionsMenu();
+                return 1;
+            }
+            gruntMgr->HandleTargetSelection(
+                m_tileClick.m_x,
+                m_tileClick.m_y,
+                point.x,
+                point.y,
+                true,
+                TARGET_SELECTION_AUTO,
+                true
+            );
+        }
     }
     return 1;
 }

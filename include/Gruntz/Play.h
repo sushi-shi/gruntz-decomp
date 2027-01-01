@@ -104,7 +104,7 @@ public:
     virtual i32 OnChar(i32 charCode, long keyData) OVERRIDE;
     virtual i32 OnKeyDown(i32 virtualKey, long keyData) OVERRIDE;
     virtual i32 OnKeyUp(i32 virtualKey, long keyData) OVERRIDE;
-    virtual i32 OnLButtonDown(u16 eventArg, i32 x, i32 y) OVERRIDE;
+    virtual i32 OnLButtonDown(u16 keyFlags, i32 x, i32 y) OVERRIDE;
     virtual i32 OnLButtonUp(u16 keyFlags, i32 x, i32 y) OVERRIDE;
     virtual i32 OnLButtonDblClick(u16 keyFlags, i32 x, i32 y) OVERRIDE;
     virtual i32 OnRButtonDown(u16 keyFlags, i32 x, i32 y) OVERRIDE;
