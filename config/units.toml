@@ -1328,8 +1328,18 @@ source = "src/ZTools/ptree/ptlook.cpp"
 flags = "cpp"
 
 [[unit]]
+unit = "zbitsetdt"
+source = "src/ZTools/ZBitSetDt.cpp"
+flags = "cpp"
+
+[[unit]]
 unit = "zbitsetctdt"
 source = "src/ZTools/ZBitSetCtDt.cpp"
+flags = "cpp"
+
+[[unit]]
+unit = "zbitsetct"
+source = "src/ZTools/ZBitSetCt.cpp"
 flags = "cpp"
 
 [[unit]]
@@ -1526,6 +1536,11 @@ unit = "customworlddialog"
 source = "src/Gruntz/CustomWorldDialog.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
+
+[[unit]]
+unit = "zbitsetadd"
+source = "src/ZTools/ZBitSetAdd.cpp"
+flags = "cpp"
 
 [[unit]]
 unit = "bitarray"

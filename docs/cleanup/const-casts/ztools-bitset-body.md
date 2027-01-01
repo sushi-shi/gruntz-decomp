@@ -22,12 +22,13 @@ records the source revision and blob under `hs-bitset-body`.
 
 ## Callers
 
-- The [constructors and assignment operator](../../../src/ZTools/ZBitSetCtDt.cpp)
-  write to the destination set. Assignment reads the source through
+- The [constructors](../../../src/ZTools/ZBitSetCt.cpp) and the
+  [assignment operator](../../../src/ZTools/ZBitSetCtDt.cpp) write to the
+  destination set. Assignment reads the source through
   `memcpy`'s const input.
 - [Bit lookup](../../../include/ZTools/BitSet.h) reads a word. Adding a bit
   writes to the receiving set, either inline or through `extend`.
-- [Set union](../../../src/ZTools/BitArray.cpp) reads the other set through
+- [Set union](../../../src/ZTools/ZBitSetAdd.cpp) reads the other set through
   a `const u32*` and updates the receiving set.
 
 Writing through this pointer into the inline storage of a const object
