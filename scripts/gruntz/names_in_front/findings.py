@@ -56,8 +56,8 @@ def text(found: dict[str, dict[str, search.Function]], rows: list[table.Row],
             elif function.changes():
                 best, point = function.best()
                 classes["change"].append([unit, f"`{name}`", now, f"{best:.2f}",
-                                          "{}:{}".format(*function.told(point)) if any(point)
-                                          else "as it is"])
+                                          table.told({"": search.counts_of(function)}).replace(
+                                              "=", "", 1) if any(point) else "as it is"])
             else:
                 classes["still"].append([unit, f"`{name}`", now])
     total = sum(map(len, classes.values()))

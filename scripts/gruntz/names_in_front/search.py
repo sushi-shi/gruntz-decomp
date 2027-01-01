@@ -10,19 +10,21 @@ looks at the low 16 bits of a key: the lowest against each other, the rest
 against the keys of other names (docs/vc5/names-in-front.md). So 512 counts in
 a row are a window, and there are 128.
 
-    1  each kind of count alone: every count of our window, and one of every other.
-       A function that none of them changes is done: the counts are not its
-       problem.
+    1  each of the two counts alone: every one of our window, and one of every
+       other. A function that none of them changes may still look at names in
+       front.
     2  nothing exact yet: the counts that gave other code inside the window in
-       each window that gave other code, then every code that one kind gives
-       with every code that another gives
-    3  an exact point: the whole windows around it, which shows the runs and
+       each window that gave other code, then every code that one count gives
+       with every code that the other gives
+    3  nothing exact yet: the same with the names in front, then all three
+    4  an exact point: the whole windows around it, which shows the runs and
        lets the told counts stand in their middle
+    5  where the function looks at names in front: which ones, one by one. Each
+       that matters is told its key
 
-The third kind is never told. Names of headers have no count of their own: they
-stand anywhere in front of the function, and a name that comes or goes moves
-those behind it. Where the function looks at one, step 4 says how far they
-can move until the row does not fit any more.
+Names of headers have no count of their own: they stand anywhere in front of
+the function, each at its distance. The search moves them all together, a row
+tells the keys of the few that matter.
 """
 
 from __future__ import annotations
@@ -42,13 +44,14 @@ NAMES, MADE, HEADERS = range(3)
 OURS: Point = (0, 0, 0)
 #: One count of every window but ours.
 FAR = [PERIOD * number for number in range(1, WINDOWS)]
+#: So far is the key of one name moved, to see whether it matters: to other
+#: values of each of its bits.
+MOVES = [sign * (1 << bit) for bit in range(13) for sign in (1, -1)]
 #: The most points of one part of step 2 for one function.
 PRODUCTS = 4000
 #: So many codes of one function are compared with retail: those that differ
 #: from it in the fewest bytes. Most functions have fewer; a few have hundreds.
 COMPARED = 48
-#: So many counts of each function one compile tries.
-COPIES = 64
 #: Seconds between two lines about one round.
 PAUSE = 20
 
@@ -67,8 +70,8 @@ def window(kind: int, number: int) -> range:
 
 
 def alone(kind: int) -> list[int]:
-    """Step 1."""
-    return [*window(kind, 0), *(FAR if kind != HEADERS else ())]
+    """One kind of count: our window, and one count of every other."""
+    return [*window(kind, 0), *FAR]
 
 
 @dataclass
@@ -77,6 +80,12 @@ class Function:
     points: dict[Point, str] = field(default_factory=dict)      # point -> digest
     scores: dict[str, float] = field(default_factory=dict)      # digest -> percent
     apart: dict[str, int] = field(default_factory=dict)         # digest -> bytes unlike retail's
+    #: The names in front that matter at `final`, with their keys; None until
+    #: step 5 has looked.
+    headers: tuple[tuple[str, int], ...] | None = None
+    sayable: bool = True        # whether these keys give the code of `final`
+    #: The move of the names in front that the functions of the unit agree on.
+    agreed: int = 0
 
     @property
     def kinds(self) -> tuple[int, ...]:
@@ -86,7 +95,7 @@ class Function:
 
     def told(self, point: Point) -> Count:
         return Count(self.count.names and self.count.names + point[NAMES],
-                     self.count.made + point[MADE], point[HEADERS])
+                     self.count.made + point[MADE], shift=point[HEADERS])
 
     def _missing(self, points: list[Point]) -> list[Point]:
         return [point for point in points if point not in self.points]
@@ -119,23 +128,29 @@ class Function:
                 if digest not in self.scores and digest in nearest}
 
     def start(self) -> Point | None:
-        """An exact point that can be told: with one kind of count changed if
-        that is enough, in our window if that is enough."""
+        """An exact point: with one count changed if that is enough, in our
+        window if that is enough, and with the names in front where they are if
+        that is enough."""
         for near in (True, False):
             for kind in self.kinds:
                 if fits := self.exact(kind, OURS, window(kind, 0) if near else None):
                     number = table.middle(table.longest(fits)) if near else fits[0]
                     return line(kind, OURS, [number])[0]
-        both = [point for point, digest in self.points.items()
-                if not point[HEADERS] and self.scores.get(digest, 0.0) >= EXACT]
-        return min(both, key=lambda point: (sum(point), point), default=None)
+        if self.agreed in self.exact(HEADERS, OURS):
+            return 0, 0, self.agreed
+        return min((point for point, digest in self.points.items()
+                    if self.scores.get(digest, 0.0) >= EXACT), default=None,
+                   key=lambda point: (point[HEADERS] != 0, sum(map(bool, point)),
+                                      sum(map(abs, point)), point))
 
     def settled(self) -> Point | None:
-        """The point to tell: from the start to the middle of the run of names
-        that fit there, then to the middle of the run of made ones that fit
-        with that. A count that is ours already stays."""
+        """The point to tell: from the start, for one kind of count after the
+        other, to the middle of the run that fits there. A count that is ours
+        already stays."""
         point = self.start()
-        for kind in (NAMES, MADE) if point else ():
+        if point == (0, 0, self.agreed):
+            return point
+        for kind in (HEADERS, NAMES, MADE) if point else ():
             if point[kind] and point in self.points:
                 fits = self.exact(kind, point, window(kind, point[kind]))
                 point = line(kind, point, [table.middle(table.around(point[kind], fits))])[0]
@@ -145,23 +160,21 @@ class Function:
         return self._missing([point for kind in self.kinds
                               for point in line(kind, OURS, alone(kind))])
 
-    def _windows(self) -> list[Point]:
+    def _windows(self, kinds) -> list[Point]:
         """Every code of our window, looked for in the windows that gave others."""
         found = []
-        for kind in self.kinds:
+        for kind in kinds:
             inside = [counts[0] for counts in self.codes(kind, OURS, window(kind, 0)).values()]
             others = [counts[0] for counts in self.codes(kind, OURS, {0, *FAR}).values()]
             found += line(kind, OURS, [far + near for far in others for near in inside][:PRODUCTS])
         return self._missing(found)
 
-    def _products(self) -> list[Point]:
-        """Every code of the one kind with every code of the other."""
-        if len(self.kinds) < 2:
-            return []
-        plain = self.points[OURS]
-        names, made = ([counts[0] for digest, counts in self.codes(kind).items()
-                        if digest != plain] for kind in (NAMES, MADE))
-        return self._missing([(n, m, 0) for n, m in itertools.product(names, made)][:PRODUCTS])
+    def _products(self, kinds) -> list[Point]:
+        """Every code of each kind with every code of the others."""
+        each = [sorted((counts[0] for counts in self.codes(kind).values()), key=abs)
+                if kind in kinds else [0] for kind in (NAMES, MADE, HEADERS)]
+        points = sorted(itertools.product(*each), key=lambda point: sum(map(bool, point)))
+        return self._missing(points[:PRODUCTS])
 
     def _around(self) -> list[Point]:
         """What is missing around the point to tell. A kind that changes
@@ -187,49 +200,70 @@ class Function:
             return []
         if self.start() is not None:
             return self._around()
-        return self._windows() or self._products()
+        return (self._windows(self.kinds) or self._products(self.kinds)
+                or self._missing(line(HEADERS, OURS, alone(HEADERS)))
+                or self._windows([HEADERS])
+                or self._products((*self.kinds, HEADERS)))
 
     def without(self) -> float:
         return self.scores[self.points[OURS]]
 
-    def _tellable(self) -> dict[Point, str]:
-        return {point: digest for point, digest in self.points.items() if not point[HEADERS]}
+    def final(self) -> Point:
+        """The point to tell, or the one with the best score."""
+        return self.settled() or self.best()[1]
 
     def changes(self) -> bool:
         """Whether any count gives other code than ours."""
-        return len(set(self._tellable().values())) > 1
+        return len(set(self.points.values())) > 1
 
     def best(self) -> tuple[float, Point]:
         """The best score, and the point nearest to ours that gives it."""
-        scores = {point: self.scores.get(digest, 0.0)
-                  for point, digest in self._tellable().items()}
+        scores = {point: self.scores.get(digest, 0.0) for point, digest in self.points.items()}
         most = max(scores.values())
         return most, min((point for point, score in scores.items() if score >= most - table.EPS),
-                         key=lambda point: (sum(point), point))
+                         key=lambda point: (point[HEADERS] != 0, sum(map(abs, point)), point))
+
+
+def agree(functions: dict[str, Function]) -> None:
+    """A name has one key in a unit. So the functions that are exact when the
+    names in front move get the same move, as far as one fits them all."""
+    fits = {name: set(f.exact(HEADERS, OURS, window(HEADERS, 0))) for name, f in functions.items()
+            if f.start() and f.start()[:HEADERS] == (0, 0)}
+    moves = sorted(set().union(*fits.values()), key=lambda move: (
+        -sum(move in found for found in fits.values()), abs(move), move))
+    for name, found in fits.items():
+        functions[name].agreed = next((move for move in moves if move in found), 0)
+
+
+def counts_of(function: Function) -> Count:
+    """What gives the function its best code: exact, or the best score."""
+    return function.told(function.final())._replace(headers=function.headers or (), shift=0)
 
 
 def row(rva: int, unit: str, name: str, function: Function) -> table.Row | None:
     """What the table says for the function; None when it needs no row or none
     helps."""
     point = function.settled()
-    if point is None or function.without() >= EXACT:
+    if point is None or function.without() >= EXACT or not function.sayable:
         return None
-    tell = function.told(point)
-    told, fits = [0, 0], [None, None, None]
-    for kind in (*function.kinds, HEADERS):
+    tell, told, fits = counts_of(function), [0, 0], [None, None]
+    for kind in function.kinds:
         if function.tells(kind, point):
+            told[kind] = tell[kind]
             ours = tell[kind] - point[kind]
             first, last = table.around(point[kind], function.exact(
                 kind, point, window(kind, point[kind])))
             fits[kind] = (ours + first, ours + last)
-            if kind != HEADERS:
-                told[kind] = tell[kind]
-    return table.Row(rva, unit, name, Count(*told), *fits, function.without())
+    return table.Row(rva, unit, name, Count(*told, tell.headers), *fits, function.without())
 
 
 # --------------------------------------------------------------------------- #
 # the run over a unit
 # --------------------------------------------------------------------------- #
+def replace_headers(count: Count, keys: dict[str, int]) -> Count:
+    return count._replace(headers=tuple(sorted(keys.items())), shift=0)
+
+
 class Search:
     """Units tried with other counts. What is found is saved as it comes in
     build/told/trial/<unit>.json: a search that is stopped goes on from there,
@@ -253,16 +287,53 @@ class Search:
         from gruntz.names_in_front import trial
         key = trial.key(unit)
         functions = loaded(trial.saved(unit), key)
-        if functions is not None and not self._next(functions, more):
+        if functions is not None and not self._next(functions, more) and not (
+                more is None and any(f.headers is None for f in functions.values())):
             return functions
         with trial.front(unit) as front:
             if functions is None:
                 functions = self._begin(front)
+            self._singles(front, functions)
             self._save(unit, key, functions)
             while points := self._next(functions, more):
                 self._try(front, functions, points)
                 self._save(unit, key, functions)
+            for name, function in functions.items():
+                if more is None and function.headers is None:
+                    function.headers, function.sayable = self._in_front(front, name, function)
+            self._save(unit, key, functions)
         return functions
+
+    def _in_front(self, front, name: str, function: Function) -> tuple[tuple, bool]:
+        """Step 5: the names in front that the function looks at and that matter
+        at its final point, with their keys there; whether telling these keys
+        gives the code that moving all names gave."""
+        from gruntz.names_in_front import trial
+        point = function.final()
+        if not point[HEADERS] and not (function.settled() and function.tells(HEADERS, point)):
+            return (), True
+        wanted, told = function.points[point], function.told(point)
+        _data, output = trial.compiled(front, {name: [told]}, search=True, ask=True)
+        keys = {front_: key + point[HEADERS]
+                for front_, key in trial.looked_at(output).get(name, {}).items()
+                if key + point[HEADERS] > max(MOVES)}
+
+        def codes(variants: list[dict[str, int]]) -> list[str]:
+            counts = [replace_headers(told, variant) for variant in variants]
+            size = front.copies[name]
+            tasks = [(front, {name: counts[at:at + size]}) for at in range(0, len(counts), size)]
+            return [digest for made in self._map(front, trial.digests, tasks)
+                    for digest, _apart in made[name]]
+        moved = [(front_, move) for front_ in keys for move in MOVES]
+        found = codes([{**keys, front_: keys[front_] + move} for front_, move in moved])
+        matter = {front_: keys[front_] for (front_, _move), code in zip(moved, found)
+                  if code != wanted}
+        for chosen in (matter, keys):
+            if codes([chosen]) == [wanted]:
+                return tuple(sorted(chosen.items())), True
+        self.tell(f"{front.unit}: {name} has its best code when every name in front moves by "
+                  f"{point[HEADERS]}, and not with the keys of those that it looks at")
+        return (), False
 
     def _begin(self, front) -> dict[str, Function]:
         from gruntz.names_in_front import trial
@@ -275,9 +346,23 @@ class Search:
                                {codes[name]: scores[name]})
                 for name in below if name in front.counts}
 
+    def _singles(self, front, functions: dict[str, Function]) -> None:
+        """A few functions are compiled differently the second time, whatever
+        they are told. They get a compile of their own for each count."""
+        from gruntz.names_in_front import trial
+        plain = {name: [f.count] * 3 for name, f in functions.items() if front.copies[name] > 2}
+        for name, codes in self.pool.submit(trial.digests, (front, plain)).result().items():
+            if len(set(codes)) > 1:
+                self._single(front, name)
+
+    def _single(self, front, name: str) -> None:
+        front.copies[name] = 1
+        self.tell(f"{front.unit}: one compile for each count of {name}")
+
     @staticmethod
     def _next(functions: dict[str, Function], more) -> dict[str, list[Point]]:
         """{function: points to try or to compare}."""
+        agree(functions)
         found = {}
         for name, function in functions.items():
             points = function.wanted() if more is None else \
@@ -289,13 +374,16 @@ class Search:
     def _try(self, front, functions: dict[str, Function],
              points: dict[str, list[Point]]) -> None:
         """What one function is told changes no other. So one compile tries
-        COPIES points of every function, and one comparison takes one known
-        point of each."""
+        many points of every function, and one comparison takes one known point
+        of each."""
         from gruntz.names_in_front import trial
         new = {name: wanted for name, wanted in points.items()
                if wanted[0] not in functions[name].points}
-        rounds = [{name: wanted[at:at + COPIES] for name, wanted in new.items() if wanted[at:]}
-                  for at in range(0, max(map(len, new.values()), default=0), COPIES)]
+        parts = {name: [wanted[at:at + front.copies[name]]
+                        for at in range(0, len(wanted), front.copies[name])]
+                 for name, wanted in new.items()}
+        rounds = [{name: part[at] for name, part in parts.items() if part[at:]}
+                  for at in range(max(map(len, parts.values()), default=0))]
         self._say(front, rounds, sum(map(len, new.values())), "counts tried", len(new))
         for told, codes in zip(rounds, self._map(front, trial.digests, [
                 (front, {name: [functions[name].told(point) for point in wanted]
@@ -315,9 +403,16 @@ class Search:
                  list(told)) for told in pairs])):
             for name, point in told.items():
                 function = functions[name]
-                if codes.get(name) != function.points[point]:
+                if codes.get(name) == function.points.get(point):
+                    function.scores[codes[name]] = scores.get(name, 0.0)
+                elif front.copies[name] > 1:
+                    # Not the code of the same count alone: all of it again.
+                    self._single(front, name)
+                    ours = function.points[OURS]
+                    functions[name] = Function(function.count, {OURS: ours},
+                                               {ours: function.scores[ours]})
+                elif point in function.points:
                     raise RuntimeError(f"{front.unit}: {name} is not the same twice with {point}")
-                function.scores[codes[name]] = scores.get(name, 0.0)
 
     def _say(self, front, rounds: list, number: int, what: str, functions: int) -> None:
         if rounds:
@@ -338,7 +433,8 @@ class Search:
     def _save(unit: str, key: str, functions: dict[str, Function]) -> None:
         from gruntz.names_in_front import trial
         trial.save(unit, {"key": key, "functions": {
-            name: {"count": list(f.count), "scores": f.scores, "apart": f.apart,
+            name: {"count": list(f.count), "scores": f.scores, "apart": f.apart, "headers": f.headers,
+                   "sayable": f.sayable,
                    "points": [[*point, digest] for point, digest in sorted(f.points.items())]}
             for name, f in functions.items()}})
 
@@ -348,5 +444,7 @@ def loaded(data: dict | None, key: str | None) -> dict[str, Function] | None:
     if data is None or key not in (None, data.get("key")):
         return None
     return {name: Function(Count(*f["count"]), {tuple(point): digest for *point, digest in f["points"]},
-                           dict(f["scores"]), dict(f["apart"]))
+                           dict(f["scores"]), dict(f["apart"]),
+                           None if f["headers"] is None else tuple(map(tuple, f["headers"])),
+                           f["sayable"])
             for name, f in data["functions"].items()}

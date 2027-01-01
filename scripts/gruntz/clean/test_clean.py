@@ -307,12 +307,12 @@ class LinkLine(unittest.TestCase):
         columns = 'rva\t' + body.splitlines()[0]
         bare = {**self.files, NAMES_IN_FRONT: f'{header}{columns}\n'.encode()}
         self.assertNotIn(shipped, generate(bare))
-        row = '0x001000\tgruntzmapmgr\t7\t3 to 11\t-\t-\t-\t99.5000\t?f@@YAXXZ\n'
+        row = '0x001000\tgruntzmapmgr\t7\t3 to 11\t-\t-\t5=?g@@3HA\t99.5000\t?f@@YAXXZ\n'
         output = generate({**bare, NAMES_IN_FRONT: bare[NAMES_IN_FRONT] + row.encode()})
         self.assertIn(b'def flag(counts', output[shipped])
         self.assertEqual({unit['name']: unit['names_in_front'] for unit in
                           json.loads(output['build.json'])['units'] if 'names_in_front' in unit},
-                         {'gruntzmapmgr': {'?f@@YAXXZ': [7, 0]}})
+                         {'gruntzmapmgr': {'?f@@YAXXZ': [7, 0, [['?g@@3HA', 5]]]}})
 
     def test_a_changed_rva_header_is_not_exported_over(self):
         for change in ({'include/rva.h': b'#include <Ints.h>\n'}, {'include/ProjectInts.h': b''}):

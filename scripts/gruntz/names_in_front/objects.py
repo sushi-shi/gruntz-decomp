@@ -89,6 +89,7 @@ class Copy(NamedTuple):
     """One copy of a function's code."""
     digest: str
     code: bytes                 # with nothing where a relocation stands
+    relocations: int
 
 
 def copies(data: bytes, wanted) -> dict[str, list[Copy]]:
@@ -120,7 +121,7 @@ def copies(data: bytes, wanted) -> dict[str, list[Copy]]:
             bare = bytearray(code)
             for site, *_what in relocations:
                 bare[site:site + 4] = bytes(len(bare[site:site + 4]))
-            found.setdefault(name, []).append(Copy(digest, bytes(bare)))
+            found.setdefault(name, []).append(Copy(digest, bytes(bare), len(relocations)))
     return found
 
 

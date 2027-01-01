@@ -68,7 +68,8 @@ def chosen(text: str) -> list[int]:
 def told_as(count: Count) -> str:
     return " and ".join(part for part in (
         f"{count.names} names in front" if count.names else "",
-        f"{count.made} made" if count.made else "") if part)
+        f"{count.made} made" if count.made else "",
+        ", ".join(f"{name} as {key}" for name, key in count.headers)) if part)
 
 
 def said(name: str, function: search.Function, row: table.Row | None) -> str:
@@ -80,10 +81,10 @@ def said(name: str, function: search.Function, row: table.Row | None) -> str:
         return f"{now:.2f} with every count: {name}"
     best, point = function.best()
     return (f"{now:.2f}, never exact, at most {best:.2f}"
-            + (f" with {told_as(function.told(point))}" if any(point) else " (as it is)")
+            + (f" with {told_as(search.counts_of(function))}" if any(point) else " (as it is)")
             + f": {name}"
-            + (f"\n        see it with --try '{table.told({name: function.told(point)})}'"
-               if any(point) else ""))
+            + (f"\n        see it with --try '{table.told({name: search.counts_of(function)})}'"
+               if any(point) and function.sayable else ""))
 
 
 def line(functions: dict[str, search.Function], rows: list[table.Row]) -> str:
@@ -111,8 +112,10 @@ def rows_of(unit: str, functions: dict[str, search.Function], where: dict,
 
 def fits(function: search.Function, count: Count) -> bool:
     """Whether a count was tried and made the function exact."""
-    point = tuple(told - own if told else 0 for told, own in zip(count[:2], function.count))
-    return function.scores.get(function.points.get((*point, 0)), 0.0) >= table.EXACT
+    point = (*(told - own if told else 0 for told, own in zip(count[:2], function.count)),
+             function.final()[search.HEADERS])
+    return (count.headers == function.headers and function.sayable
+            and function.scores.get(function.points.get(point), 0.0) >= table.EXACT)
 
 
 def progress(text: str) -> None:
@@ -191,20 +194,14 @@ def check(jobs: int) -> int:
                 lines_.append(f"{unit}: {name} is "
                               + (f"{today[1]} of {today[0]} now" if today else "gone"))
             elif scores[name] < table.EXACT:
-                lines_.append(f"{unit}: {scores[name]:.2f} and not exact with {told_as(row.count)}"
-                              + (", and it looks at a header's name, which may have moved"
-                                 if row.headers_fit else "") + f": {name}")
+                lines_.append(f"{unit}: {scores[name]:.2f} and not exact with {told_as(row.count)}: "
+                              f"{name}")
             elif without[name] >= table.EXACT:
                 lines_.append(f"{unit}: not needed, exact without the row: {name}")
         if others := [name for name in objects.differences(plain, data) if name not in told]:
             lines_.append(f"{unit}: the rows change more than their functions: {' '.join(others)}")
     for text in lines_:
         print(f"{TAG} {text}")
-    if loose := [row for row in rows if row.headers_fit]:
-        print(f"{TAG} {len(loose)} row(s) also hang on a header's name, and fit while it moves by "
-              "no more than")
-        for row in loose:
-            print(f"{TAG}     {table.spelled_run(row.headers_fit)}: {row.unit} {row.function}")
     print(f"{TAG} {len(rows)} function(s) are told a count"
           + ("; `gruntz names-in-front --write UNIT` makes the rows of a unit again" if lines_
              else ", all of them right and needed" if rows else ""))
@@ -226,8 +223,8 @@ def show(given: list[str], jobs: int) -> int:
                 print(f"        in our unit {told_as(count)}"
                       + (f"; exact with {table.spelled_run(row.names_fit)} names" if row and row.names_fit else "")
                       + (f"; exact with {table.spelled_run(row.made_fit)} made" if row and row.made_fit else "")
-                      + (f"; while the headers' names move by {table.spelled_run(row.headers_fit)}"
-                         if row and row.headers_fit else ""))
+                      + (f"; looks at {told_as(Count(headers=row.count.headers))}"
+                         if row and row.count.headers else ""))
     return 0
 
 
@@ -238,17 +235,17 @@ def show_counts(given: list[str], more: list[int], jobs: int) -> int:
     for unit in asked_units(given):
         with search.Search(jobs) as tries:
             known = tries.unit(unit, {})
-            functions = tries.unit(unit, {name: [point for kind in function.kinds
+            functions = tries.unit(unit, {name: [point for kind in (*function.kinds, search.HEADERS)
                                                  for point in search.line(kind, search.OURS, more)]
                                           for name, function in known.items()})
         print(f"{unit}: with so many more than in our unit\n    "
               + " ".join(f"{number:>7}" for number in more))
         for name, function in functions.items():
-            for kind in function.kinds:
+            for kind in (*function.kinds, search.HEADERS):
                 scores = [function.scores.get(function.points[point], float("nan"))
                           for point in search.line(kind, search.OURS, more)]
                 print("    " + " ".join(f"{score:7.2f}" for score in scores)
-                      + f"  {Count._fields[kind]:<5} {name}")
+                      + f"  {Count._fields[kind]:<7} {name}")
     return 0
 
 
@@ -287,13 +284,9 @@ def regained(function: search.Function | None, score: float) -> tuple[str, str]:
     A search leaves out a function that is exact without a row."""
     if function is None or function.without() >= score - ROUNDED:
         return "back", "back without a count"
-    nearest = [point for point, digest in function.points.items()
-               if not point[search.HEADERS] and function.scores.get(digest, 0.0) >= score - ROUNDED]
-    if nearest:
-        point = function.settled() if score >= table.EXACT - ROUNDED else None
-        point = point or min(nearest, key=lambda p: (sum(p), p))
-        return "told", f"{score:.2f} again with {told_as(function.told(point))}"
-    best, point = function.best()
+    best, _point = function.best()
+    if best >= score - ROUNDED and function.sayable:
+        return "told", f"{best:.2f} with {told_as(search.counts_of(function))}"
     return "no", (f"lost {score:.2f}, {function.without():.2f} now, "
                   + ("the same with every count" if not function.changes() else
                      f"at most {best:.2f} with a count"))

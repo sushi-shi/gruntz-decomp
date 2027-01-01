@@ -85,7 +85,7 @@ def compiler_flags(unit):
         return unit['flags']
     from gruntzbuild import names_in_front
     return [*unit['flags'], *names_in_front.flag(
-        {name: names_in_front.Count(*count) for name, count in unit['names_in_front'].items()})]
+        {name: names_in_front.counted(count) for name, count in unit['names_in_front'].items()})]
 
 
 def header_images(project, directory):

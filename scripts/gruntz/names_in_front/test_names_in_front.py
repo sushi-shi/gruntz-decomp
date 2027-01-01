@@ -33,6 +33,8 @@ def tried(code, count: Count = OURS, exact=(), score=99.0, headers=None) -> Func
         for digest in unscored:
             function.scores[digest] = 100.0 if digest in exact else score
         if not points and not unscored:
+            if function.headers is None:
+                function.headers = (("?g@@3HA", 7),) if function.final()[2] else ()
             return function
     raise AssertionError("the search does not end")
 
@@ -55,7 +57,7 @@ class Runs(unittest.TestCase):
 class Searching(unittest.TestCase):
     def test_a_function_that_no_count_changes_ends_with_the_first_step(self):
         function = tried(lambda names, made: "a")
-        self.assertEqual(len(function.points), 2 * (table.PERIOD + len(FAR)) - 1)
+        self.assertEqual(len(function.points), 3 * (table.PERIOD + len(FAR)) - 2)
         self.assertIsNone(function.settled())
         self.assertIsNone(search.row(1, "unit", "f", function))
         self.assertEqual(function.best(), (99.0, (0, 0, 0)))
@@ -67,13 +69,32 @@ class Searching(unittest.TestCase):
         self.assertEqual((row.names_fit, row.made_fit), ((40024, 40151), None))
         self.assertEqual(row.without, 99.0)
 
-    def test_how_far_a_header_s_name_may_move(self):
-        function = tried(lambda names, made: "b" if names >= 256 else "a", exact="b",
-                         headers=lambda shift: "" if -12 <= shift <= 37 else "!")
+    def test_a_name_in_front(self):
+        function = tried(lambda names, made: "", exact="b",
+                         headers=lambda shift: "b" if 5 <= shift <= 37 else "a")
         row = search.row(0x1000, "unit", "f", function)
-        self.assertEqual((row.count, row.headers_fit), (Count(40383, 0), (-12, 37)))
+        self.assertEqual(function.settled(), (0, 0, 21))
+        self.assertEqual((row.count, row.names_fit), (Count(0, 0, (("?g@@3HA", 7),)), None))
+
+    def test_functions_of_a_unit_agree_on_a_name_in_front(self):
+        def looks(*fits):
+            return tried(lambda names, made: "", exact="b",
+                         headers=lambda shift: "b" if shift in fits else "a")
+        functions = {"f": looks(-3, 1, 5), "g": looks(5, 9), "h": looks(5, 1), "i": looks(77)}
+        search.agree(functions)
+        self.assertEqual([f.settled()[2] for f in functions.values()], [5, 5, 5, 77])
+
+    def test_all_three(self):
+        function = tried(lambda names, made: ("n" if names >= 256 else "-") + (
+                             "m" if made >= 300 else "-"), exact=["nmh"],
+                         headers=lambda shift: "h" if shift >= 100 else "-")
+        self.assertEqual(search.row(1, "unit", "f", function).count,
+                         Count(40383, 50405, (("?g@@3HA", 7),)))
+
+    def test_keys_that_do_not_give_the_code_make_no_row(self):
         function = tried(lambda names, made: "b" if names >= 256 else "a", exact="b")
-        self.assertIsNone(search.row(0x1000, "unit", "f", function).headers_fit)
+        function.sayable = False
+        self.assertIsNone(search.row(0x1000, "unit", "f", function))
 
     def test_made_names(self):
         function = tried(lambda names, made: "b" if made >= 400 else "a", exact="b")
@@ -157,10 +178,9 @@ class Searching(unittest.TestCase):
         seen, search_ = [], search.Search(1)
         search_.pool = Pool()
         functions = {name: Function(OURS, {(0, 0, 0): "a"}) for name in "fg"}
-        with mock.patch.object(search, "COPIES", 2), mock.patch.object(
-                trial, "digests", lambda task: {name: [(str(count), 9) for count in counts]
+        with mock.patch.object(trial, "digests", lambda task: {name: [(str(count), 9) for count in counts]
                                                 for name, counts in task[1].items()}):
-            search_._try(mock.Mock(unit="unit"), functions,
+            search_._try(mock.Mock(unit="unit", copies={"f": 2, "g": 64}), functions,
                          {"f": [(1, 0, 0), (2, 0, 0), (3, 0, 0)], "g": [(0, 7, 0)]})
         self.assertEqual([task[1] for task in seen],
                          [{"f": [Count(40001, 50000), Count(40002, 50000)],
@@ -168,10 +188,27 @@ class Searching(unittest.TestCase):
         self.assertEqual(functions["g"].points[0, 7, 0], str(Count(40000, 50007)))
 
 
+    def test_a_function_that_the_second_compile_changes_gets_one_for_each_count(self):
+        class Pool:
+            def map(self, work, tasks):
+                return [work(task) for task in tasks]
+        search_ = search.Search(1)
+        search_.pool = Pool()
+        functions = {"f": Function(OURS, {(0, 0, 0): "a", (1, 0, 0): "wrong"}, {"a": 50.0})}
+        front = mock.Mock(unit="unit", copies={"f": 64})
+        with mock.patch.object(trial, "scored", lambda task: ({"f": "right"}, {"f": 60.0})):
+            search_._try(front, functions, {"f": [(1, 0, 0)]})
+            self.assertEqual(front.copies, {"f": 1})
+            self.assertEqual(functions["f"].points, {(0, 0, 0): "a"})
+            functions["f"].points[1, 0, 0] = "another"
+            with self.assertRaisesRegex(RuntimeError, "not the same twice"):
+                search_._try(front, functions, {"f": [(1, 0, 0)]})
+
+
 class Table(unittest.TestCase):
-    ROWS = [table.Row(0x2000, "zeta", "?f@@YAXXZ", Count(7, 0), (5, 9), None, None, 99.5),
-            table.Row(0x1000, "alpha", "?g@@YAXXZ", Count(200, 300), (100, 300), (300, 300),
-                      (-12, 37), 40.0)]
+    ROWS = [table.Row(0x2000, "zeta", "?f@@YAXXZ", Count(7, 0), (5, 9), None, 99.5),
+            table.Row(0x1000, "alpha", "?g@@YAXXZ", Count(200, 300, (("?g_x@@3HA", 9),)),
+                      (100, 300), (300, 300), 40.0)]
 
     def test_round_trip(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -181,7 +218,7 @@ class Table(unittest.TestCase):
             self.assertFalse(table.write(path, self.ROWS[::-1]))
             self.assertEqual(table.read(path), self.ROWS[::-1])
             self.assertEqual(table.counts(table.read(path)),
-                             {"alpha": {"?g@@YAXXZ": Count(200, 300)},
+                             {"alpha": {"?g@@YAXXZ": Count(200, 300, (("?g_x@@3HA", 9),))},
                               "zeta": {"?f@@YAXXZ": Count(7, 0)}})
             self.assertTrue(table.write(path, []))
             self.assertEqual(table.read(path), [])
@@ -190,7 +227,7 @@ class Table(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "table.tsv"
             table.write(path, [self.ROWS[0]._replace(count=Count(0, 0))])
-            with self.assertRaisesRegex(ValueError, "is nothing"):
+            with self.assertRaisesRegex(ValueError, "tells nothing"):
                 table.read(path)
             table.write(path, [self.ROWS[0]] * 2)
             with self.assertRaisesRegex(ValueError, "two rows"):
@@ -198,10 +235,10 @@ class Table(unittest.TestCase):
 
     def test_the_word_of_the_command_line(self):
         counts = table.counts(self.ROWS)["alpha"]
-        self.assertEqual(table.told(counts), "200:300=?g@@YAXXZ")
+        self.assertEqual(table.told(counts), "200:300=?g@@YAXXZ;9=?g_x@@3HA")
         self.assertEqual(table.parsed(table.told(counts)), counts)
         self.assertEqual(table.parsed(""), {})
-        for wrong in ("200=?f@@YAXXZ", "200:x=?f@@YAXXZ", "200:3"):
+        for wrong in ("200=?f@@YAXXZ", "200:x=?f@@YAXXZ", "200:3", "1:2=?f@@YAXXZ;?g@@3HA"):
             with self.assertRaises(ValueError):
                 table.parsed(wrong)
 
@@ -213,7 +250,7 @@ class Table(unittest.TestCase):
     def test_a_renamed_or_moved_function_keeps_its_row(self):
         new = table.renewed(self.ROWS, {0x2000: ("eta", "?h@@YAXXZ")})
         self.assertEqual([(row.unit, row.function, row.count) for row in new],
-                         [("eta", "?h@@YAXXZ", Count(7, 0)), ("alpha", "?g@@YAXXZ", Count(200, 300))])
+                         [("eta", "?h@@YAXXZ", Count(7, 0)), ("alpha", "?g@@YAXXZ", self.ROWS[1].count)])
 
 
 class Lines(unittest.TestCase):
@@ -229,7 +266,7 @@ class Lines(unittest.TestCase):
 
     def test_a_row_that_still_fits_stays_as_it_is(self):
         function = tried(lambda names, made: "b" if 24 <= names < 152 else "a", exact="b")
-        old = table.Row(0x1000, "unit", "f", Count(40030, 0), (40024, 40151), None, None, 98.0)
+        old = table.Row(0x1000, "unit", "f", Count(40030, 0), (40024, 40151), None, 98.0)
         where = {("unit", "f"): 0x1000}
         self.assertEqual(verb.rows_of("unit", {"f": function}, where, {"f": old}),
                          [old._replace(without=99.0)])
@@ -348,6 +385,11 @@ class Reading(unittest.TestCase):
     def test_the_log(self):
         found = trial.logged("A.cpp\r\n33000 41000 ?f@@YAXXZ\r\n4128768 41002 _$E3\r\n")
         self.assertEqual(found, {"?f@@YAXXZ": Count(33000, 41000), "_$E3": Count(0, 41002)})
+
+    def test_the_names_in_front_that_a_function_looks_at(self):
+        found = trial.looked_at("A.cpp\r\n33000 41000 ?f@@YAXXZ\r\nF ?g_x@@3HA 120\r\n"
+                                "F ?g_x@@3HA 120\r\nF _s_y 130\r\n33010 41002 _$E3\r\n")
+        self.assertEqual(found, {"?f@@YAXXZ": {"?g_x@@3HA": 120, "_s_y": 130}, "_$E3": {}})
 
     def test_private_names_lose_their_numbers(self):
         self.assertEqual(objects.masked("$L72240"), "$L")

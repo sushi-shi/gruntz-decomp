@@ -8,7 +8,8 @@
 The second compares with real names, which a count stands for. They come into
 a copy of the source below build/, never into the source: another number of them
 in front of each function, so each round gives every function of the unit another
-pair of counts. Then each function is told its counts alone, and no other may
+pair of counts. In a unit without a precompiled header one more round has them in
+front of everything, which moves the keys of the headers' names. Then each function is told its counts alone, and no other may
 change.
 """
 
@@ -29,6 +30,8 @@ NOBODY = "no function"
 #: names in front of one. In the second they begin with FAR more, so that the
 #: keys of a large unit pass 65,535.
 ROUNDS, NAMES, FAR = 4, 700, 12000
+#: The round with so many names in front of the first line.
+TOP, AT_TOP = "top", 777
 LABEL = re.compile(r"^RVA\(0x([0-9a-f]+)\b", re.I)
 
 
@@ -45,7 +48,7 @@ def with_names(text: str, numbers) -> str:
     return "\n".join(out)
 
 
-def _numbers(unit: str, number: int):
+def _numbers(unit: str, number):
     """The numbers of names of one round, the same in every run."""
     chance = random.Random(f"{unit} {number}")
     if number == 1:
@@ -54,23 +57,26 @@ def _numbers(unit: str, number: int):
         yield chance.randrange(1, NAMES)
 
 
-def _round(task: tuple[trial.Front, int]) -> tuple[dict[str, Count], dict[str, str], set[str]]:
-    """({function: its counts behind the real names}, {function: its code
-    there}, the functions to which our source gives another code when they are
-    told these counts)."""
+def _round(task: tuple) -> tuple[dict[str, Count], dict[str, str], set[str]]:
+    """Of the unit's front and one round: ({function: its counts behind the real
+    names}, {function: its code there}, the functions to which our source gives
+    another code when they are told these counts)."""
     from gruntz.manifest import by_unit
     front, number = task
     source = REPO / by_unit()[front.unit]["source"]
     copy = WORK / f"{front.unit}.{number}.cpp"
     copy.parent.mkdir(parents=True, exist_ok=True)
-    copy.write_text(with_names(source.read_text(encoding="latin-1"),
-                               _numbers(front.unit, number)), encoding="latin-1")
+    text = source.read_text(encoding="latin-1")
+    text = "".join(f"typedef int NameInFront{k};\n" for k in range(AT_TOP)) + text \
+        if number == TOP else with_names(text, _numbers(front.unit, number))
+    copy.write_text(text, encoding="latin-1")
     try:
         with trial.front(front.unit, copy) as named:
             real = objects.copies(trial.compiled(named, {})[0], named.counts)
     finally:
         copy.unlink(missing_ok=True)
-    counts = {name: count for name, count in named.counts.items()
+    moved = AT_TOP if number == TOP else 0
+    counts = {name: count._replace(shift=moved) for name, count in named.counts.items()
               if name in front.counts and name in real
               and count != front.counts[name]}
     told = objects.copies(trial.compiled(
@@ -91,6 +97,7 @@ def unit(name: str, pool: ProcessPoolExecutor) -> tuple[list[str], int, int, int
     """(what is not as it should be, functions, comparisons with real names, how
     many of those had other code than ours); prints the unit's line."""
     from gruntz.graph.trial import built
+    from gruntz.manifest import by_unit
     made, wrong = [], []
     for told in (None, {NOBODY: Count(1, 1)}):
         with built(name, WORK / name, told=told) as done:
@@ -103,7 +110,8 @@ def unit(name: str, pool: ProcessPoolExecutor) -> tuple[list[str], int, int, int
             wrong.append(f"{name}: the back end alone makes another function")
         ours = {function: copies[0].digest for function, copies in objects.copies(
             made[0], front.counts).items()}
-        rounds = list(pool.map(_round, [(front, number) for number in range(ROUNDS)]))
+        rounds = list(pool.map(_round, [(front, number) for number in [
+            *range(ROUNDS), *([] if "pch" in by_unit()[name] else [TOP])]]))
         for counts, _codes, others in rounds:
             wrong += [f"{name}: not as behind real names with {counts[function].names} in front "
                       f"and {counts[function].made} made: {function}"

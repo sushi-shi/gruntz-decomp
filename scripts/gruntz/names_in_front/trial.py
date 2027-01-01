@@ -26,6 +26,11 @@ from gruntz.names_in_front.compiler import Count
 FOLDER = BUILD / compiler.TOLD / "trial"
 
 
+#: So many copies of a function one back end makes, and at most so many
+#: relocations: an object counts those of a section in sixteen bits.
+COPIES, RELOCATIONS = 64, 60000
+
+
 class Front(NamedTuple):
     """What the front end made of a unit."""
     unit: str
@@ -33,6 +38,7 @@ class Front(NamedTuple):
     command: tuple[str, ...]            # the line of c2.exe
     counts: table.Counts                # every function's counts as they are
     retail: dict[str, bytes]            # the functions' code in retail
+    copies: dict[str, int]              # so many of one fit into its section
 
 
 def _streams(unit: str, folder: Path, source: Path | None) -> tuple[str, ...]:
@@ -67,9 +73,11 @@ def _streams(unit: str, folder: Path, source: Path | None) -> tuple[str, ...]:
     return tuple(line[1].split())
 
 
-def compiled(front: Front, counts: dict, search: bool = False) -> tuple[bytes, str]:
+def compiled(front: Front, counts: dict, search: bool = False,
+             ask: bool = False) -> tuple[bytes, str]:
     """(the unit's object with these counts told, what the back end printed).
-    With `search` a function has a list of counts and is compiled with each."""
+    With `search` a function has a list of counts and is compiled with each;
+    with `ask` the back end prints the names in front whose keys it reads."""
     from gruntz.core import slots
     from gruntz.graph.cc import coff_defect, stabilise
     from gruntz.tool import ToolError, cl
@@ -78,8 +86,9 @@ def compiled(front: Front, counts: dict, search: bool = False) -> tuple[bytes, s
     place = front.folder / f"{os.getpid():08d}"
     copy, out = place / compiler.BACK_END, place / f"{front.unit}.obj"
     compiler.place(copy.with_name(compiler.LIBRARY), era_tool(compiler.LIBRARY).read_bytes())
-    make = compiler.searching if search else compiler.back_end
-    compiler.place(copy, make(era_tool(compiler.BACK_END).read_bytes(), counts))
+    stock = era_tool(compiler.BACK_END).read_bytes()
+    compiler.place(copy, compiler.searching(stock, counts, ask) if search
+                   else compiler.back_end(stock, counts))
     out.unlink(missing_ok=True)
     line = list(front.command)
     line[0] = winepath(copy)
@@ -106,6 +115,19 @@ def logged(output: str) -> table.Counts:
     return found
 
 
+def looked_at(output: str) -> dict[str, dict[str, int]]:
+    """{function: {a name in front of it whose key it looks at: the key}}, from
+    what a copy that was asked printed: each function's line and then these."""
+    found: dict[str, dict[str, int]] = {}
+    keys: dict[str, int] = {}
+    for line in output.replace("\r", "").splitlines():
+        if line_ := re.fullmatch(r"\d+ \d+ (\S+)", line):
+            keys = found.setdefault(line_[1], {})
+        elif line_ := re.fullmatch(r"F (\S+) (\d+)", line):
+            keys[line_[1]] = int(line_[2])
+    return found
+
+
 @contextmanager
 def front(unit: str, source: Path | None = None):
     """The unit's streams, or those of a copy of its source, kept as long as the
@@ -119,13 +141,16 @@ def front(unit: str, source: Path | None = None):
     shutil.rmtree(folder, ignore_errors=True)
     folder.mkdir(parents=True)
     try:
-        made = Front(unit, folder, _streams(unit, folder, source), {}, {})
+        made = Front(unit, folder, _streams(unit, folder, source), {}, {}, {})
         boot()
-        counts = logged(compiled(made, {}, search=True)[1])
+        data, output = compiled(made, {}, search=True)
+        counts = logged(output)
         target = target_object(REPO / graph.TARGET_DIR, unit)
         retail = objects.copies(target.read_bytes(), counts) if target else {}
         yield made._replace(counts=counts, retail={
-            name: found[0].code for name, found in retail.items()})
+            name: found[0].code for name, found in retail.items()}, copies={
+            name: min(COPIES, RELOCATIONS // (found[0].relocations or 1))
+            for name, found in objects.copies(data, counts).items()})
     finally:
         shutil.rmtree(folder, ignore_errors=True)
 

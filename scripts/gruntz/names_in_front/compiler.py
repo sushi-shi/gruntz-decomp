@@ -10,17 +10,18 @@ The front end of Visual C++ 5.0 gives every declared name the next value of one
 counter, its key; the back end goes on counting for the names it makes itself.
 It puts the operands of a commutative operation in the order of a hash, and the
 hash of a name is made of its key (docs/vc5/names-in-front.md). So the code of a
-function follows from two counts that other code decides:
+function follows from counts that other code decides:
 
-    names   the counter where the front end meets the function's definition:
-            the key of its first parameter or local
-    made    the counter where the back end begins the function: the first key
-            for the parameters and locals of the bodies expanded in it
+    names    the counter where the front end meets the function's definition:
+             the key of its first parameter or local
+    made     the counter where the back end begins the function: the first key
+             for the parameters and locals of the bodies expanded in it
+    headers  for a name that is declared in front, such as a global: its key
 
 The told copy reads the keys of a function as if the counts were the told ones,
 while it compiles this one function: where it hashes them, and where it goes
 over names in the order of their keys. That is what declarations in front of
-the function's definition would do.
+the function's definition, or of the global's, would do.
 
 Eight places of c2.exe are patched, each with a jump into a section that the
 copy has more (`.told`). For a function that is not in the table they compute
@@ -55,12 +56,17 @@ TEMPORARY = 0x3F0000
 
 
 class Count(NamedTuple):
-    """What one function is told; 0 leaves a count as it is. `headers` is no
-    count but what the keys of the names declared in front of the function are
-    read higher by: a search asks with it whether the function looks at them."""
+    """What one function is told; 0 leaves a count as it is."""
     names: int = 0
     made: int = 0
-    headers: int = 0
+    headers: tuple[tuple[str, int], ...] = ()       # (a name in front, its key)
+    shift: int = 0              # only a search: every name in front so much higher
+
+
+def counted(data: list) -> Count:
+    """A Count from what JSON made of `(names, made, headers)`."""
+    names, made, headers = data
+    return Count(names, made, tuple((name, key) for name, key in headers))
 
 
 IMAGE_BASE = 0x400000
@@ -112,6 +118,8 @@ first:      00000000                            # the key of its first own name
 add_made:   00000000                            # what is added to a key: made,
 add_names:  00000000                            # own
 add_front:  00000000                            # or declared in front
+in_front:   00000000                            # the told keys of names in front
+symbol:     00000000                            # the name that is hashed
 is_told:    00000000                            # whether anything is added
 number:     00000000   group:     00000000      # where `walk` is
 begin:    60  8b0d =function  8b6918            # pushad; ecx = function; ebp = its name
@@ -121,10 +129,11 @@ next:     8b3b  85ff  74 >found                 # edi = [ebx]; the last row: all
 same:     8a06  3a07  75 >other                 # the same byte?
           46  47  84c0  75 >same                # up to the end of both names
           eb >found
-other:    83c310  eb >next
+other:    83c314  eb >next
 found:    AGAIN
           8b4304  a3 =told_names                # ebx = the function's row
           8b430c  a3 =add_front
+          8b4310  a3 =in_front
           8b5308  8915 =told_made
           85d2  74 >made_done                   # made: what is missing to the told count
           2b15 =counter
@@ -145,20 +154,30 @@ list_done: 41  81f9 00040000  72 >list
           81fa 00003f00  74 >own_done           # a function without a name of its own
           8bc1  2bc2
 own_done: a3 =add_names
-          0b05 =add_made  0b05 =add_front  a3 =is_told
+          0b05 =add_made  a3 =is_told
           LOG
 own_end:  61  8b0d =stream  e9 >>own_on
 key:      3d 00003f00  73 >key_done             # eax = a key: a temporary's stays
           3b05 =declared  73 >key_made
           3b05 =first  72 >key_front
           0305 =add_names  c3
-key_front: 0305 =add_front  c3                  # zero but in a search
+key_front: ASK
+          0305 =add_front                       # zero but in a search
+          833d =in_front 00  74 >key_done
+          60  8b1d =in_front  8b2d =symbol  8b6d18    # the told key of this name?
+front:    8b3b  85ff  74 >front_none
+          8bf5
+letter:   8a06  3a07  75 >front_other
+          46  47  84c0  75 >letter
+          8b4304  8944241c                      # it is what popad gives eax
+front_none: 61  c3
+front_other: 83c308  eb >front
 key_made: 0305 =add_made
 key_done: c3
-hash1:    8b4228  e8 >>key  8bf0  e9 >>hash1_on
-hash2:    8b4028  e8 >>key  8bf0  e9 >>hash2_on
-list1:    8b5828  eb >listed
-list2:    8b5a28
+hash1:    8915 =symbol  8b4228  e8 >>key  8bf0  e9 >>hash1_on
+hash2:    a3 =symbol  8b4028  e8 >>key  8bf0  e9 >>hash2_on
+list1:    a3 =symbol  8b5828  eb >listed
+list2:    8915 =symbol  8b5a28
 listed:   50  8bc3  e8 >>key  8bd8  58  e9 >>list1_on
 walk:     81f9 =global  74 >walk_natural
           833d =is_told 00  75 >walk_told
@@ -166,8 +185,9 @@ walk_natural: 56  8bf2  57  8bf9  e9 >>walk_on
 walk_told: 52  53  56  57                       # edi = the scope, esi = a name
           8bf9  8bf2  85d2  75 >follow
           33c0  a3 =number  a3 =group
-chain:    a1 =group  8b0c85 =add_made           # the list they really stand in:
-          f7d9  030d =number  81e1 ff030000     # ecx = (number - added) & 0x3ff
+chain:    a1 =group  33c9  83f802  74 >natural   # a body's own names stay
+          8b0c85 =add_made                      # the list they really stand in:
+natural:   f7d9  030d =number  81e1 ff030000     # ecx = (number - added) & 0x3ff
           8b748f04  eb >test
 follow:   8b36
 test:     85f6  74 >chain_done
@@ -197,6 +217,10 @@ link:     ad  8907  8bf8  4b  75 >link          # all names in the first
 linked:   61
 expand_natural: 83ec08  53  55  56  e9 >>expand_on
 """
+#: One that is asked for it also prints each name in front that is hashed, with
+#: its key: printf("F %s %d\n", ...).
+ASK = """60  8b0d =symbol  50  ff7118  68 =asked  ff15 =printf  83c40c  61"""
+ASKED = "asked: 46202573202564 0a00"
 #: A copy for a search prints each function's name and its two counts as they
 #: are: printf(format, first, counter, name).
 LOG = "ff7718  ff35 =counter  52  68 =format  ff15 =printf  83c410"
@@ -208,7 +232,7 @@ FORMAT = b"%d %d %s\n\0"
 AGAIN = """
           8b03  85c0  74 >used                  # eax = the row's name; none: no row
           c703 =empty
-          3b4310  75 >used
+          3b4314  75 >used
           8b0d =function  890d =again
 used:"""
 NEXT_FUNCTION = """
@@ -249,26 +273,43 @@ def assembled(code: str, base: int, known: dict[str, int]) -> tuple[bytes, dict[
     return bytes(out), labels
 
 
-def _section(base: int, counts: dict[str, list[Count]],
-             search: bool) -> tuple[bytes, dict[str, int]]:
+def _section(base: int, counts: dict[str, list[Count]], search: bool,
+             ask: bool = False) -> tuple[bytes, dict[str, int]]:
     """The `.told` section for the address `base`, and where its labels are."""
-    known = {**ADDRESSES, "global": GLOBAL_SCOPE, "most": NAMES, **{f"{name}_on": on for name, (_at, _old, on) in
-                             {**HOOKS, **SEARCH_HOOKS}.items()}}
-    code = CODE.replace("LOG", LOG if search else "").replace("AGAIN", AGAIN if search else "") \
-        + (NEXT_FUNCTION if search else "")
+    known = {**ADDRESSES, "global": GLOBAL_SCOPE, "most": NAMES, **{
+        f"{name}_on": on for name, (_at, _old, on) in {**HOOKS, **SEARCH_HOOKS}.items()}}
+    code = CODE
+    for mark, used, text in (("LOG", search, LOG), ("AGAIN", search, AGAIN), ("ASK", ask, ASK)):
+        code = code.replace(mark, text if used else "")
+    code += (NEXT_FUNCTION if search else "") + (ASKED if ask else "")
     size = len(assembled(code, base, {**known, "table": 0, "format": 0, "names": 0})[0])
-    known["table"] = base + size
-    text = known["table"] + 16 * (sum(map(len, counts.values())) + 1)
-    rows, strings = bytearray(), bytearray()
-    for name, told in sorted(counts.items()):
-        for count in told:
-            rows += struct.pack("<IIIi", text + len(strings), *count)
-        strings += name.encode("latin-1") + b"\0"
-    known["format"] = text + len(strings)
+
+    # Behind the code: the rows and a row of zeros, the lists of told keys, the
+    # names, room for the names of one body.
+    told = [(name, count) for name in sorted(counts) for count in counts[name]]
+    lists = list(dict.fromkeys(count.headers for _name, count in told if count.headers))
+    words = list(dict.fromkeys([*(name for name, _count in told),
+                                *(name for keys in lists for name, _key in keys)]))
+    known["table"] = at = base + size
+    at += 20 * (len(told) + 1)
+    list_at, text_at = {(): 0}, {}
+    for keys in lists:
+        list_at[keys] = at
+        at += 8 * len(keys) + 4
+    strings = bytearray()
+    for word in words:
+        text_at[word] = at + len(strings)
+        strings += word.encode("latin-1") + b"\0"
+    known["format"] = at + len(strings)
     strings += FORMAT if search else b""
-    known["names"] = text + len(strings) + -len(strings) % 4
+    strings += bytes(-len(strings) % 4)
+    known["names"] = at + len(strings)
     body, labels = assembled(code, base, known)
-    return body + rows + bytes(16) + strings + bytes(-len(strings) % 4), labels
+    rows = b"".join(struct.pack("<IIIiI", text_at[name], count.names, count.made, count.shift,
+                                list_at[count.headers]) for name, count in told)
+    keys_ = b"".join(b"".join(struct.pack("<II", text_at[name], key) for name, key in keys)
+                     + bytes(4) for keys in lists)
+    return body + rows + bytes(20) + keys_ + strings, labels
 
 
 def patch() -> bytes:
@@ -281,19 +322,22 @@ def back_end(stock: bytes, counts: dict[str, Count]) -> bytes:
     return _patched(stock, {name: [count] for name, count in counts.items()}, False)
 
 
-def searching(stock: bytes, counts: dict[str, list[Count]]) -> bytes:
+def searching(stock: bytes, counts: dict[str, list[Count]], ask: bool = False) -> bytes:
     """One that compiles each of these functions with each of its counts, one
-    copy behind the other, and prints the counts it finds."""
-    return _patched(stock, counts, True)
+    copy behind the other, and prints the counts it finds. With `ask` also the
+    names in front whose keys it reads."""
+    return _patched(stock, counts, True, ask)
 
 
-def _patched(stock: bytes, counts: dict[str, list[Count]], search: bool) -> bytes:
+def _patched(stock: bytes, counts: dict[str, list[Count]], search: bool,
+             ask: bool = False) -> bytes:
     if hashlib.sha256(stock).hexdigest() != SHA256:
         raise ValueError("this c2.exe is not the one of Visual C++ 5.0 SP3 "
                          "that gruntz.names_in_front.compiler knows")
     for name, told in counts.items():
         for count in told:
-            if not all(0 <= number < TEMPORARY for number in count[:2]):
+            if not all(0 <= number < TEMPORARY for number in (
+                    count.names, count.made, *(key for _name, key in count.headers))):
                 raise ValueError(f"{name}: {tuple(count)} are no counts of names")
     data = bytearray(stock)
     pe = struct.unpack_from("<I", data, 0x3C)[0]
@@ -305,7 +349,7 @@ def _patched(stock: bytes, counts: dict[str, list[Count]], search: bool) -> byte
         raise ValueError("c2.exe has no room for the header of another section")
 
     rva = struct.unpack_from("<I", data, pe + 24 + 56)[0]                  # SizeOfImage
-    body, labels = _section(IMAGE_BASE + rva, counts, search)
+    body, labels = _section(IMAGE_BASE + rva, counts, search, ask)
     for name, (place_, old, _on) in {**HOOKS, **(SEARCH_HOOKS if search else {})}.items():
         before = bytes.fromhex(old)
         at = next(pointer + place_ - IMAGE_BASE - start

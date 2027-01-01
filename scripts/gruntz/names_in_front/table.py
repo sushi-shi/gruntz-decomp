@@ -1,15 +1,15 @@
 """gruntz.names_in_front.table - the table and the choice of the counts. Pure.
 
-    rva       unit     names  names_fit       made  made_fit  headers_fit  without  function
-    0x162c50  plane    33488  33480 to 33495  -     -         -            99.9286  ?Activate...
+    rva       unit     names  names_fit       made  made_fit  headers        without  function
+    0x162c50  plane    33488  33480 to 33495  -     -         -              99.9286  ?Activate...
+    0x096800  minimap  -      -               -     -         47984=?g_x...  97.7811  ?SetTile...
 
-One row tells the compiler one function's two counts: `names`, the key it gives
-the function's first own name, and `made`, the first key the back end gives a
-name it makes for the function (gruntz.names_in_front.compiler). `-` leaves a
-count as it is. Both are whole numbers and no differences, so a row goes on
-fitting when names come or go outside the function. The exception has a
-`headers_fit`: the function also looks at the key of a name that is declared in
-front of it, and fits while that moves no farther.
+One row tells the compiler one function's counts: `names`, the key it gives the
+function's first own name, `made`, the first key the back end gives a name it
+makes for the function, and in `headers` the keys of names declared in front,
+where the function looks at them (gruntz.names_in_front.compiler). `-` leaves a
+count as it is. All are whole numbers and no differences, so a row goes on
+fitting when names come or go outside the function.
 """
 
 from __future__ import annotations
@@ -25,15 +25,14 @@ from gruntz.names_in_front.compiler import TEMPORARY, Count
 PERIOD = 512
 #: So many windows of them have every value of the sixteen bits of a hash.
 WINDOWS = 128
-COLUMNS = ["rva", "unit", "names", "names_fit", "made", "made_fit", "headers_fit", "without",
-           "function"]
+COLUMNS = ["rva", "unit", "names", "names_fit", "made", "made_fit", "headers", "without", "function"]
 BANNER = [
     "# GENERATED: `gruntz names-in-front --write` makes it again.",
     "# What the compiler is told for one function, so that its code is retail's:",
     "# names  so many names are counted in front of the function",
     "# made   so many when the back end begins it, its own names included",
     "# *_fit  the run of counts around it that do the same; - leaves the count as it is",
-    "# headers_fit  so far may a header's name that the function uses move; - none matters",
+    "# headers  the keys of names declared in front that the function looks at",
     "# without  the function's score without the row. docs/tooling/names-in-front.md",
 ]
 #: Scores are objdiff percentages; two that differ by less are the same.
@@ -52,7 +51,6 @@ class Row(NamedTuple):
     count: Count
     names_fit: Run | None
     made_fit: Run | None
-    headers_fit: Run | None
     without: float
 
 
@@ -112,17 +110,16 @@ def read(path: Path) -> list[Row]:
         raise ValueError(f"{path}: the columns are {header}, not {COLUMNS}")
     table, seen = [], set()
     for row in rows:
-        count = Count(*(0 if row[kind] == "-" else int(row[kind]) for kind in ("names", "made")))
-        if not any(count) or not all(0 <= number < TEMPORARY for number in count):
-            raise ValueError(f"{path}: {row['function']} is told {row['names']} names and "
-                             f"{row['made']} made, which is nothing")
+        names, made = (0 if row[kind] == "-" else int(row[kind]) for kind in ("names", "made"))
+        count = Count(names, made, parsed_keys(row["headers"]))
+        if not any(count) or not all(0 <= number < TEMPORARY for number in (names, made)):
+            raise ValueError(f"{path}: the row of {row['function']} tells nothing")
         key = row["unit"], row["function"]
         if key in seen:
             raise ValueError(f"{path}: {row['function']} of {row['unit']} has two rows")
         seen.add(key)
         table.append(Row(tsv.rint(row["rva"]), *key, count, parsed_run(row["names_fit"]),
-                         parsed_run(row["made_fit"]), parsed_run(row["headers_fit"]),
-                         float(row["without"])))
+                         parsed_run(row["made_fit"]), float(row["without"])))
     return table
 
 
@@ -133,7 +130,7 @@ def write(path: Path, rows: list[Row]) -> bool:
         {"rva": f"{row.rva:#08x}", "unit": row.unit, "function": row.function,
          "names": str(row.count.names or "-"), "made": str(row.count.made or "-"),
          "names_fit": spelled_run(row.names_fit), "made_fit": spelled_run(row.made_fit),
-         "headers_fit": spelled_run(row.headers_fit),
+         "headers": spelled_keys(row.count.headers),
          "without": f"{row.without:.4f}"}
         for row in sorted(rows, key=lambda row: (row.unit, row.rva, row.function))])
 
@@ -146,10 +143,21 @@ def counts(rows: list[Row]) -> dict[str, Counts]:
     return found
 
 
+def spelled_keys(headers: tuple[tuple[str, int], ...]) -> str:
+    return " ".join(f"{key}={name}" for name, key in headers) or "-"
+
+
+def parsed_keys(text: str) -> tuple[tuple[str, int], ...]:
+    return tuple((name, int(key)) for key, _, name in (
+        part.partition("=") for part in text.split() if part != "-"))
+
+
 def told(told_counts: Counts) -> str:
-    """A unit's counts as one word of a command line: `33488:0=?f@@YAXXZ,...`.
-    No decorated name holds a comma or an equals sign."""
-    return ",".join(f"{count.names}:{count.made}={name}"
+    """A unit's counts as one word of a command line: `33488:0=?f@@YAXXZ,...`,
+    with `;47984=?g_x@@3HA` behind a function for each told key. No decorated
+    name holds a comma, a semicolon or an equals sign."""
+    return ",".join(";".join([f"{count.names}:{count.made}={name}",
+                              *(f"{key}={front}" for front, key in count.headers)])
                     for name, count in sorted(told_counts.items()))
 
 
@@ -157,11 +165,13 @@ def parsed(text: str) -> Counts:
     """The counts `told` wrote."""
     found = {}
     for part in filter(None, text.split(",")):
-        numbers, _, name = part.partition("=")
+        own, *keys = part.split(";")
+        numbers, _, name = own.partition("=")
         names, _, made = numbers.partition(":")
-        if not name or not names.isdigit() or not made.isdigit():
-            raise ValueError(f"{part!r} is not NAMES:MADE=FUNCTION")
-        found[name] = Count(int(names), int(made))
+        if not name or not names.isdigit() or not made.isdigit() \
+                or not all(key.partition("=")[0].isdigit() and key.partition("=")[2] for key in keys):
+            raise ValueError(f"{part!r} is not NAMES:MADE=FUNCTION;KEY=NAME...")
+        found[name] = Count(int(names), int(made), parsed_keys(" ".join(keys)))
     return found
 
 
