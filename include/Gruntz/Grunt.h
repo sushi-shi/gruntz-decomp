@@ -81,46 +81,6 @@ GZ_ENUM_CONST_BEGIN(PassableFlagsPreset)
         IDX(CELL_FLAG_DEATH | CELL_FLAG_ARROW | CELL_FLAG_SPIKES) | 0x18000000
 GZ_ENUM_CONST_END(PassableFlagsPreset)
 
-struct CGruntDirectionData {
-    GZ_ENUM_BEGIN(NameSlot)
-        NAME_ATTACK = 0,
-        NAME_STRUCK = 1,
-        NAME_WALK = 2,
-        NAME_IDLE = 3,
-        NAME_ITEM = 4,
-        NAME_COUNT = 5
-    GZ_ENUM_END(NameSlot)
-
-    CString AT(m_names, NAME_COUNT);
-
-    CString& AttackName() {
-        return AT(m_names, NAME_ATTACK);
-    }
-    CString& StruckName() {
-        return AT(m_names, NAME_STRUCK);
-    }
-    CString& WalkName() {
-        return AT(m_names, NAME_WALK);
-    }
-    CString& IdleName() {
-        return AT(m_names, NAME_IDLE);
-    }
-    CString& ItemName() {
-        return AT(m_names, NAME_ITEM);
-    }
-
-    RECT m_rects[3];
-
-    struct Motion {
-        DoubleVector2 m_direction;
-        DoubleVector2 m_step;
-    } m_motion;
-
-    b32 Save(class CArchiver* ar);
-
-    b32 Load(class CArchiver* ar);
-};
-
 GZ_ENUM_BEGIN(GruntAttackPose)
     GRUNT_ATTACK1 = 0,
     GRUNT_ATTACK2 = 1
@@ -166,6 +126,47 @@ struct GruntOrder {
 
 class CGrunt : public CMovingLogic, public CWapX {
 public:
+    class CDirectionInfo {
+    public:
+        GZ_ENUM_BEGIN(NameSlot)
+            NAME_ATTACK = 0,
+            NAME_STRUCK = 1,
+            NAME_WALK = 2,
+            NAME_IDLE = 3,
+            NAME_ITEM = 4,
+            NAME_COUNT = 5
+        GZ_ENUM_END(NameSlot)
+
+        CString AT(m_names, NAME_COUNT);
+
+        CString& AttackName() {
+            return AT(m_names, NAME_ATTACK);
+        }
+        CString& StruckName() {
+            return AT(m_names, NAME_STRUCK);
+        }
+        CString& WalkName() {
+            return AT(m_names, NAME_WALK);
+        }
+        CString& IdleName() {
+            return AT(m_names, NAME_IDLE);
+        }
+        CString& ItemName() {
+            return AT(m_names, NAME_ITEM);
+        }
+
+        RECT m_rects[3];
+
+        struct Motion {
+            DoubleVector2 m_direction;
+            DoubleVector2 m_step;
+        } m_motion;
+
+        b32 Save(class CArchiver* ar);
+
+        b32 Load(class CArchiver* ar);
+    };
+
     static CActReg m_stateMap;
     static void BuildStateMap();
     void HideHealthSprite() {
@@ -761,11 +762,11 @@ public:
         return m_deathAnimStarted;
     }
 
-    CGruntDirectionData* DirectionData(CDirection direction) {
-        return &m_directionData[3 * direction.m_row + direction.m_column];
+    CDirectionInfo* DirectionInfo(CDirection direction) {
+        return &m_directionInfo[3 * direction.m_row + direction.m_column];
     }
-    CGruntDirectionData* FacingData() {
-        return DirectionData(m_facing);
+    CDirectionInfo* FacingInfo() {
+        return DirectionInfo(m_facing);
     }
     GruntOrder* HeadOrder() {
         return m_orders.GetCount() == 0 ? NULL : static_cast<GruntOrder*>(m_orders.GetHead());
@@ -847,7 +848,7 @@ public:
     b32 m_lowStaminaCued;
     b32 m_guardCommandPending;
 
-    CGruntDirectionData m_directionData[9];
+    CDirectionInfo m_directionInfo[9];
 
     CTimer m_toyTiming;
     CTimer m_idleDelayTiming;
@@ -983,12 +984,12 @@ public:
     );
     b32 SetCurrentDestination();
     void AdvanceAlongFacing() {
-        double dirX = FacingData()->m_motion.m_direction.m_x;
-        double dirY = FacingData()->m_motion.m_direction.m_y;
+        double dirX = FacingInfo()->m_motion.m_direction.m_x;
+        double dirY = FacingInfo()->m_motion.m_direction.m_y;
         m_movePosX = static_cast<double>(g_frameDelta) * dirX * m_moveSpeed + m_movePosX;
         m_movePosY = static_cast<double>(g_frameDelta) * dirY * m_moveSpeed + m_movePosY;
-        i32 x = static_cast<i32>(FacingData()->m_motion.m_step.m_x + m_movePosX);
-        i32 y = static_cast<i32>(FacingData()->m_motion.m_step.m_y + m_movePosY);
+        i32 x = static_cast<i32>(FacingInfo()->m_motion.m_step.m_x + m_movePosX);
+        i32 y = static_cast<i32>(FacingInfo()->m_motion.m_step.m_y + m_movePosY);
         if (dirX > 0.0) {
             CLAMP_UPPER_INPLACE(x, m_tilePx.x);
         } else if (dirX < 0.0 && x < m_tilePx.x) {

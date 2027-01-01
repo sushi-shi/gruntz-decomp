@@ -31,7 +31,7 @@ inline void ApplyGruntPalette(CGrunt* grunt, i32 colorIndex, b32 usingToy) {
             m_tileMoveCommitted = false;                                                           \
             SET_ANIMATION_ACT("D");                                                                \
             SetAni(m_poseWalk, false);                                                             \
-            SetImageSetByName(FacingData()->WalkName().GetBuffer(0));                              \
+            SetImageSetByName(FacingInfo()->WalkName().GetBuffer(0));                              \
         } else {                                                                                   \
             SetIdle(true, false, false);                                                           \
         }                                                                                          \

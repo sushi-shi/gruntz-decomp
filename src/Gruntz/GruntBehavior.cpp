@@ -167,32 +167,32 @@ void CGrunt::Create() {
     double diagonal = sqrt(2.0);
     double unit = 1.0 / diagonal;
 
-    VEC2_SET(DirectionData(N)->m_motion.m_direction, 0.0, -1.0);
-    VEC2_SET(DirectionData(N)->m_motion.m_step, 0.0, -0.5);
+    VEC2_SET(DirectionInfo(N)->m_motion.m_direction, 0.0, -1.0);
+    VEC2_SET(DirectionInfo(N)->m_motion.m_step, 0.0, -0.5);
 
-    VEC2_SET(DirectionData(NE)->m_motion.m_direction, unit, -1.0 / diagonal);
-    VEC2_SET(DirectionData(NE)->m_motion.m_step, 0.5, -0.5);
+    VEC2_SET(DirectionInfo(NE)->m_motion.m_direction, unit, -1.0 / diagonal);
+    VEC2_SET(DirectionInfo(NE)->m_motion.m_step, 0.5, -0.5);
 
-    VEC2_SET(DirectionData(E)->m_motion.m_direction, 1.0, 0.0);
-    VEC2_SET(DirectionData(E)->m_motion.m_step, 0.5, 0.0);
+    VEC2_SET(DirectionInfo(E)->m_motion.m_direction, 1.0, 0.0);
+    VEC2_SET(DirectionInfo(E)->m_motion.m_step, 0.5, 0.0);
 
-    VEC2_SET(DirectionData(SE)->m_motion.m_direction, unit, unit);
-    VEC2_SET(DirectionData(SE)->m_motion.m_step, 0.5, 0.5);
+    VEC2_SET(DirectionInfo(SE)->m_motion.m_direction, unit, unit);
+    VEC2_SET(DirectionInfo(SE)->m_motion.m_step, 0.5, 0.5);
 
-    VEC2_SET(DirectionData(S)->m_motion.m_direction, 0.0, 1.0);
-    VEC2_SET(DirectionData(S)->m_motion.m_step, 0.0, 0.5);
+    VEC2_SET(DirectionInfo(S)->m_motion.m_direction, 0.0, 1.0);
+    VEC2_SET(DirectionInfo(S)->m_motion.m_step, 0.0, 0.5);
 
-    VEC2_SET(DirectionData(SW)->m_motion.m_direction, -1.0 / diagonal, unit);
-    VEC2_SET(DirectionData(SW)->m_motion.m_step, -0.5, 0.5);
+    VEC2_SET(DirectionInfo(SW)->m_motion.m_direction, -1.0 / diagonal, unit);
+    VEC2_SET(DirectionInfo(SW)->m_motion.m_step, -0.5, 0.5);
 
-    VEC2_SET(DirectionData(W)->m_motion.m_direction, -1.0, 0.0);
-    VEC2_SET(DirectionData(W)->m_motion.m_step, -0.5, 0.0);
+    VEC2_SET(DirectionInfo(W)->m_motion.m_direction, -1.0, 0.0);
+    VEC2_SET(DirectionInfo(W)->m_motion.m_step, -0.5, 0.0);
 
-    VEC2_SET(DirectionData(NW)->m_motion.m_direction, -1.0 / diagonal, -1.0 / diagonal);
-    VEC2_SET(DirectionData(NW)->m_motion.m_step, -0.5, -0.5);
+    VEC2_SET(DirectionInfo(NW)->m_motion.m_direction, -1.0 / diagonal, -1.0 / diagonal);
+    VEC2_SET(DirectionInfo(NW)->m_motion.m_step, -0.5, -0.5);
 
-    VEC2_SET(DirectionData(None)->m_motion.m_direction, 0.0, 0.0);
-    VEC2_SET(DirectionData(None)->m_motion.m_step, 0.0, 0.0);
+    VEC2_SET(DirectionInfo(None)->m_motion.m_direction, 0.0, 0.0);
+    VEC2_SET(DirectionInfo(None)->m_motion.m_step, 0.0, 0.0);
 
     CSprite* sprite = m_object;
     i32 screenX = sprite->m_screenX;
@@ -713,12 +713,12 @@ void CGrunt::PostprocessState(char* name) {
         CDirection opposite = m_facing;
         opposite.m_row = OppositeGridIndex(opposite.m_row);
         opposite.m_column = OppositeGridIndex(opposite.m_column);
-        double dirX = DirectionData(opposite)->m_motion.m_direction.m_x;
-        double dirY = DirectionData(opposite)->m_motion.m_direction.m_y;
+        double dirX = DirectionInfo(opposite)->m_motion.m_direction.m_x;
+        double dirY = DirectionInfo(opposite)->m_motion.m_direction.m_y;
         m_movePosX = static_cast<double>(g_frameDelta) * dirX * m_moveSpeed + m_movePosX;
         m_movePosY = static_cast<double>(g_frameDelta) * dirY * m_moveSpeed + m_movePosY;
-        i32 x = static_cast<i32>((DirectionData(opposite)->m_motion.m_step.m_x + m_movePosX));
-        i32 y = static_cast<i32>((DirectionData(opposite)->m_motion.m_step.m_y + m_movePosY));
+        i32 x = static_cast<i32>((DirectionInfo(opposite)->m_motion.m_step.m_x + m_movePosX));
+        i32 y = static_cast<i32>((DirectionInfo(opposite)->m_motion.m_step.m_y + m_movePosY));
         if (dirX > 0.0) {
             if (x > m_tilePx.x) {
                 x = m_tilePx.x;
@@ -1249,7 +1249,7 @@ i32 CGrunt::SetAttackIdle() {
 
     DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
 
-    SetImageFrameByName(FacingData()->AttackName().GetBuffer(0), frame);
+    SetImageFrameByName(FacingInfo()->AttackName().GetBuffer(0), frame);
 
     SET_ANIMATION_ACT("E");
     return 0;
@@ -1334,7 +1334,7 @@ i32 CGrunt::SetAttack(i32 targetPlayerIndex, i32 targetUnitIndex) {
 
     DECLARE_FIRST_ANIMATION_FRAME(frame, desc, el)
 
-    SetImageFrameByName(FacingData()->AttackName().GetBuffer(0), frame);
+    SetImageFrameByName(FacingInfo()->AttackName().GetBuffer(0), frame);
     m_attackPose = IDX(pose);
     return 0;
 }
@@ -1347,7 +1347,7 @@ i32 CGrunt::StartRangedAttackAnimation() {
 
     DECLARE_FIRST_ANIMATION_FRAME(frame, desc, el)
 
-    SetImageFrameByName(FacingData()->AttackName().GetBuffer(0), frame);
+    SetImageFrameByName(FacingInfo()->AttackName().GetBuffer(0), frame);
     m_attackPose = IDX(GRUNT_ATTACK2);
     return 0;
 }
@@ -1563,7 +1563,7 @@ i32 CGrunt::SetUsingToy(b32 walking, b32 commit) {
         FinishCombat();
         SET_ANIMATION_ACT("L");
         SetAni(m_poseWalk, false);
-        SetImageSetByName(FacingData()->WalkName().GetBuffer(0));
+        SetImageSetByName(FacingInfo()->WalkName().GetBuffer(0));
 
         DWORD toyTimeMs = g_ButeMgr.GetDword(static_cast<const char*>(m_animSetName), "ToyTime");
         m_idleDelayTiming.Start(toyTimeMs >> 1);
@@ -1778,8 +1778,8 @@ i32 CGrunt::SetIdle(b32 refreshFrame, b32 chooseIdleVariant, b32 playVoiceCue) {
 
     {
         CString imageSetName =
-            AT(m_directionData[GRUNT_DIRECTION_GRID_WIDTH * cell.m_row + cell.m_column].m_names,
-               CGruntDirectionData::NAME_IDLE);
+            AT(m_directionInfo[GRUNT_DIRECTION_GRID_WIDTH * cell.m_row + cell.m_column].m_names,
+               CDirectionInfo::NAME_IDLE);
 
         APPLY_FIRST_ANIMATION_FRAME_SPRITE(imageSetName, animation, record)
     }
@@ -1855,7 +1855,7 @@ i32 CGrunt::SetMoving() {
     if (!(targetCellFlags & BRICKZ_CELL_OCCUPIED)) {
         SET_ANIMATION_ACT("D");
         SetAni(m_poseWalk, false);
-        SetImageSetByName(FacingData()->WalkName().GetBuffer(0));
+        SetImageSetByName(FacingInfo()->WalkName().GetBuffer(0));
         return 0;
     } else {
         i32 currentCellFlags =
@@ -1866,7 +1866,7 @@ i32 CGrunt::SetMoving() {
         m_busy = true;
         SET_ANIMATION_ACT("D");
         SetAni(m_poseWalk, false);
-        SetImageSetByName(FacingData()->WalkName().GetBuffer(0));
+        SetImageSetByName(FacingInfo()->WalkName().GetBuffer(0));
         return 0;
     }
 }
@@ -2105,7 +2105,7 @@ i32 CGrunt::SetStruck(
 
     DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
 
-    SetImageFrameByName(FacingData()->StruckName().GetBuffer(0), frame);
+    SetImageFrameByName(FacingInfo()->StruckName().GetBuffer(0), frame);
     PlayGruntVoiceInView(GRUNT_VOICE_STRUCK);
     return 0;
 }
@@ -2238,7 +2238,7 @@ i32 CGrunt::SetUsingItem(i32 tileX, i32 tileY) {
 
     SetAni(AT(m_poseItem, pose), false);
 
-    SetImageSetByName(FacingData()->ItemName().GetBuffer(0));
+    SetImageSetByName(FacingInfo()->ItemName().GetBuffer(0));
     return 0;
 }
 
@@ -2938,7 +2938,7 @@ i32 CGrunt::UsingBomb() {
 
         DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
 
-        SetImageFrameByName(FacingData()->ItemName().GetBuffer(0), frame);
+        SetImageFrameByName(FacingInfo()->ItemName().GetBuffer(0), frame);
     }
 
     if (m_bombRunStarting == false) {
@@ -2998,7 +2998,7 @@ i32 CGrunt::StartBombGruntRun() {
     m_bombRunStarting = true;
     PlayGruntVoiceInView(GRUNT_VOICE_ITEM);
     SetAni(AT(m_poseItem, GRUNT_ITEM1), false);
-    SetImageSetByName(FacingData()->ItemName().GetBuffer(0));
+    SetImageSetByName(FacingInfo()->ItemName().GetBuffer(0));
     return 0;
 }
 
@@ -3009,24 +3009,24 @@ b32 CGrunt::SetWingz(b32 enable) {
         m_wingzTiming.Start(static_cast<i32>((m_wingzTime * 100.0) - (-0.5)));
         ShowWingzTimeSprite();
 
-        m_directionData[0].IdleName() = "GRUNTZ_WINGZGRUNT_NORTHWEST_ITEM";
-        m_directionData[1].IdleName() = "GRUNTZ_WINGZGRUNT_NORTH_ITEM";
-        m_directionData[2].IdleName() = "GRUNTZ_WINGZGRUNT_NORTHEAST_ITEM";
-        m_directionData[3].IdleName() = "GRUNTZ_WINGZGRUNT_WEST_ITEM";
-        m_directionData[4].IdleName() = "GRUNTZ_WINGZGRUNT_NORTH_ITEM";
-        m_directionData[5].IdleName() = "GRUNTZ_WINGZGRUNT_EAST_ITEM";
-        m_directionData[6].IdleName() = "GRUNTZ_WINGZGRUNT_SOUTHWEST_ITEM";
-        m_directionData[7].IdleName() = "GRUNTZ_WINGZGRUNT_SOUTH_ITEM";
-        m_directionData[8].IdleName() = "GRUNTZ_WINGZGRUNT_SOUTHEAST_ITEM";
-        m_directionData[0].WalkName() = "GRUNTZ_WINGZGRUNT_NORTHWEST_ITEM";
-        m_directionData[1].WalkName() = "GRUNTZ_WINGZGRUNT_NORTH_ITEM";
-        m_directionData[2].WalkName() = "GRUNTZ_WINGZGRUNT_NORTHEAST_ITEM";
-        m_directionData[3].WalkName() = "GRUNTZ_WINGZGRUNT_WEST_ITEM";
-        m_directionData[4].WalkName() = "GRUNTZ_WINGZGRUNT_NORTH_ITEM";
-        m_directionData[5].WalkName() = "GRUNTZ_WINGZGRUNT_EAST_ITEM";
-        m_directionData[6].WalkName() = "GRUNTZ_WINGZGRUNT_SOUTHWEST_ITEM";
-        m_directionData[7].WalkName() = "GRUNTZ_WINGZGRUNT_SOUTH_ITEM";
-        m_directionData[8].WalkName() = "GRUNTZ_WINGZGRUNT_SOUTHEAST_ITEM";
+        m_directionInfo[0].IdleName() = "GRUNTZ_WINGZGRUNT_NORTHWEST_ITEM";
+        m_directionInfo[1].IdleName() = "GRUNTZ_WINGZGRUNT_NORTH_ITEM";
+        m_directionInfo[2].IdleName() = "GRUNTZ_WINGZGRUNT_NORTHEAST_ITEM";
+        m_directionInfo[3].IdleName() = "GRUNTZ_WINGZGRUNT_WEST_ITEM";
+        m_directionInfo[4].IdleName() = "GRUNTZ_WINGZGRUNT_NORTH_ITEM";
+        m_directionInfo[5].IdleName() = "GRUNTZ_WINGZGRUNT_EAST_ITEM";
+        m_directionInfo[6].IdleName() = "GRUNTZ_WINGZGRUNT_SOUTHWEST_ITEM";
+        m_directionInfo[7].IdleName() = "GRUNTZ_WINGZGRUNT_SOUTH_ITEM";
+        m_directionInfo[8].IdleName() = "GRUNTZ_WINGZGRUNT_SOUTHEAST_ITEM";
+        m_directionInfo[0].WalkName() = "GRUNTZ_WINGZGRUNT_NORTHWEST_ITEM";
+        m_directionInfo[1].WalkName() = "GRUNTZ_WINGZGRUNT_NORTH_ITEM";
+        m_directionInfo[2].WalkName() = "GRUNTZ_WINGZGRUNT_NORTHEAST_ITEM";
+        m_directionInfo[3].WalkName() = "GRUNTZ_WINGZGRUNT_WEST_ITEM";
+        m_directionInfo[4].WalkName() = "GRUNTZ_WINGZGRUNT_NORTH_ITEM";
+        m_directionInfo[5].WalkName() = "GRUNTZ_WINGZGRUNT_EAST_ITEM";
+        m_directionInfo[6].WalkName() = "GRUNTZ_WINGZGRUNT_SOUTHWEST_ITEM";
+        m_directionInfo[7].WalkName() = "GRUNTZ_WINGZGRUNT_SOUTH_ITEM";
+        m_directionInfo[8].WalkName() = "GRUNTZ_WINGZGRUNT_SOUTHEAST_ITEM";
 
         m_poseWalk = FindAnimation("GRUNTZ_WINGZGRUNT_ITEM");
         AT(m_poseIdle, GRUNT_IDLE1) = FindAnimation("GRUNTZ_WINGZGRUNT_ITEM");
@@ -3041,24 +3041,24 @@ b32 CGrunt::SetWingz(b32 enable) {
         m_wingzTiming.Stop();
         HideWingzTimeSprite();
 
-        m_directionData[0].WalkName() = "GRUNTZ_WINGZGRUNT_NORTHWEST_WALK";
-        m_directionData[1].WalkName() = "GRUNTZ_WINGZGRUNT_NORTH_WALK";
-        m_directionData[2].WalkName() = "GRUNTZ_WINGZGRUNT_NORTHEAST_WALK";
-        m_directionData[3].WalkName() = "GRUNTZ_WINGZGRUNT_WEST_WALK";
-        m_directionData[4].WalkName() = "GRUNTZ_WINGZGRUNT_NORTH_WALK";
-        m_directionData[5].WalkName() = "GRUNTZ_WINGZGRUNT_EAST_WALK";
-        m_directionData[6].WalkName() = "GRUNTZ_WINGZGRUNT_SOUTHWEST_WALK";
-        m_directionData[7].WalkName() = "GRUNTZ_WINGZGRUNT_SOUTH_WALK";
-        m_directionData[8].WalkName() = "GRUNTZ_WINGZGRUNT_SOUTHEAST_WALK";
-        m_directionData[0].IdleName() = "GRUNTZ_WINGZGRUNT_NORTHWEST_IDLE";
-        m_directionData[1].IdleName() = "GRUNTZ_WINGZGRUNT_NORTH_IDLE";
-        m_directionData[2].IdleName() = "GRUNTZ_WINGZGRUNT_NORTHEAST_IDLE";
-        m_directionData[3].IdleName() = "GRUNTZ_WINGZGRUNT_WEST_IDLE";
-        m_directionData[4].IdleName() = "GRUNTZ_WINGZGRUNT_NORTH_IDLE";
-        m_directionData[5].IdleName() = "GRUNTZ_WINGZGRUNT_EAST_IDLE";
-        m_directionData[6].IdleName() = "GRUNTZ_WINGZGRUNT_SOUTHWEST_IDLE";
-        m_directionData[7].IdleName() = "GRUNTZ_WINGZGRUNT_SOUTH_IDLE";
-        m_directionData[8].IdleName() = "GRUNTZ_WINGZGRUNT_SOUTHEAST_IDLE";
+        m_directionInfo[0].WalkName() = "GRUNTZ_WINGZGRUNT_NORTHWEST_WALK";
+        m_directionInfo[1].WalkName() = "GRUNTZ_WINGZGRUNT_NORTH_WALK";
+        m_directionInfo[2].WalkName() = "GRUNTZ_WINGZGRUNT_NORTHEAST_WALK";
+        m_directionInfo[3].WalkName() = "GRUNTZ_WINGZGRUNT_WEST_WALK";
+        m_directionInfo[4].WalkName() = "GRUNTZ_WINGZGRUNT_NORTH_WALK";
+        m_directionInfo[5].WalkName() = "GRUNTZ_WINGZGRUNT_EAST_WALK";
+        m_directionInfo[6].WalkName() = "GRUNTZ_WINGZGRUNT_SOUTHWEST_WALK";
+        m_directionInfo[7].WalkName() = "GRUNTZ_WINGZGRUNT_SOUTH_WALK";
+        m_directionInfo[8].WalkName() = "GRUNTZ_WINGZGRUNT_SOUTHEAST_WALK";
+        m_directionInfo[0].IdleName() = "GRUNTZ_WINGZGRUNT_NORTHWEST_IDLE";
+        m_directionInfo[1].IdleName() = "GRUNTZ_WINGZGRUNT_NORTH_IDLE";
+        m_directionInfo[2].IdleName() = "GRUNTZ_WINGZGRUNT_NORTHEAST_IDLE";
+        m_directionInfo[3].IdleName() = "GRUNTZ_WINGZGRUNT_WEST_IDLE";
+        m_directionInfo[4].IdleName() = "GRUNTZ_WINGZGRUNT_NORTH_IDLE";
+        m_directionInfo[5].IdleName() = "GRUNTZ_WINGZGRUNT_EAST_IDLE";
+        m_directionInfo[6].IdleName() = "GRUNTZ_WINGZGRUNT_SOUTHWEST_IDLE";
+        m_directionInfo[7].IdleName() = "GRUNTZ_WINGZGRUNT_SOUTH_IDLE";
+        m_directionInfo[8].IdleName() = "GRUNTZ_WINGZGRUNT_SOUTHEAST_IDLE";
 
         m_poseWalk = FindAnimation("GRUNTZ_WINGZGRUNT_WALK");
         AT(m_poseIdle, GRUNT_IDLE1) = FindAnimation("GRUNTZ_WINGZGRUNT_IDLE1");
@@ -3071,7 +3071,7 @@ b32 CGrunt::SetWingz(b32 enable) {
     if (IsAnimationAct("D")) {
         SetAni(m_poseWalk, false);
         DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
-        char* name = AT(FacingData()->m_names, CGruntDirectionData::NAME_WALK).GetBuffer(0);
+        char* name = AT(FacingInfo()->m_names, CDirectionInfo::NAME_WALK).GetBuffer(0);
         m_wwdObject->SetImageFrameByName(name, frame);
         return true;
     }
@@ -3079,7 +3079,7 @@ b32 CGrunt::SetWingz(b32 enable) {
     if (IsAnimationAct("A")) {
         SetAni(AT(m_poseIdle, GRUNT_IDLE1), false);
         DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
-        char* name = AT(FacingData()->m_names, CGruntDirectionData::NAME_IDLE).GetBuffer(0);
+        char* name = AT(FacingInfo()->m_names, CDirectionInfo::NAME_IDLE).GetBuffer(0);
         m_wwdObject->SetImageFrameByName(name, frame);
     }
     return true;

@@ -244,62 +244,62 @@ void CGrunt::SetAttributes() {
 RVA(0x00048470, 0x131b)
 void CGrunt::SetImages(b32 toyMode, b32 mobileToy) {
     if (toyMode == false) {
-        m_directionData[0].WalkName() = "GRUNTZ_" + m_animSetName + "_NORTHWEST_WALK";
-        m_directionData[1].WalkName() = "GRUNTZ_" + m_animSetName + "_NORTH_WALK";
-        m_directionData[2].WalkName() = "GRUNTZ_" + m_animSetName + "_NORTHEAST_WALK";
-        m_directionData[3].WalkName() = "GRUNTZ_" + m_animSetName + "_WEST_WALK";
-        m_directionData[4].WalkName() = "GRUNTZ_" + m_animSetName + "_NORTH_WALK";
-        m_directionData[5].WalkName() = "GRUNTZ_" + m_animSetName + "_EAST_WALK";
-        m_directionData[6].WalkName() = "GRUNTZ_" + m_animSetName + "_SOUTHWEST_WALK";
-        m_directionData[7].WalkName() = "GRUNTZ_" + m_animSetName + "_SOUTH_WALK";
-        m_directionData[8].WalkName() = "GRUNTZ_" + m_animSetName + "_SOUTHEAST_WALK";
-        m_directionData[0].StruckName() = "GRUNTZ_" + m_animSetName + "_NORTHWEST_STRUCK";
-        m_directionData[1].StruckName() = "GRUNTZ_" + m_animSetName + "_NORTH_STRUCK";
-        m_directionData[2].StruckName() = "GRUNTZ_" + m_animSetName + "_NORTHEAST_STRUCK";
-        m_directionData[3].StruckName() = "GRUNTZ_" + m_animSetName + "_WEST_STRUCK";
-        m_directionData[4].StruckName() = "GRUNTZ_" + m_animSetName + "_NORTH_STRUCK";
-        m_directionData[5].StruckName() = "GRUNTZ_" + m_animSetName + "_EAST_STRUCK";
-        m_directionData[6].StruckName() = "GRUNTZ_" + m_animSetName + "_SOUTHWEST_STRUCK";
-        m_directionData[7].StruckName() = "GRUNTZ_" + m_animSetName + "_SOUTH_STRUCK";
-        m_directionData[8].StruckName() = "GRUNTZ_" + m_animSetName + "_SOUTHEAST_STRUCK";
-        m_directionData[0].AttackName() = "GRUNTZ_" + m_animSetName + "_NORTHWEST_ATTACK";
-        m_directionData[1].AttackName() = "GRUNTZ_" + m_animSetName + "_NORTH_ATTACK";
-        m_directionData[2].AttackName() = "GRUNTZ_" + m_animSetName + "_NORTHEAST_ATTACK";
-        m_directionData[3].AttackName() = "GRUNTZ_" + m_animSetName + "_WEST_ATTACK";
-        m_directionData[4].AttackName() = "GRUNTZ_" + m_animSetName + "_NORTH_ATTACK";
-        m_directionData[5].AttackName() = "GRUNTZ_" + m_animSetName + "_EAST_ATTACK";
-        m_directionData[6].AttackName() = "GRUNTZ_" + m_animSetName + "_SOUTHWEST_ATTACK";
-        m_directionData[7].AttackName() = "GRUNTZ_" + m_animSetName + "_SOUTH_ATTACK";
-        m_directionData[8].AttackName() = "GRUNTZ_" + m_animSetName + "_SOUTHEAST_ATTACK";
-        m_directionData[0].IdleName() = "GRUNTZ_" + m_animSetName + "_NORTHWEST_IDLE";
-        m_directionData[1].IdleName() = "GRUNTZ_" + m_animSetName + "_NORTH_IDLE";
-        m_directionData[2].IdleName() = "GRUNTZ_" + m_animSetName + "_NORTHEAST_IDLE";
-        m_directionData[3].IdleName() = "GRUNTZ_" + m_animSetName + "_WEST_IDLE";
-        m_directionData[4].IdleName() = "GRUNTZ_" + m_animSetName + "_NORTH_IDLE";
-        m_directionData[5].IdleName() = "GRUNTZ_" + m_animSetName + "_EAST_IDLE";
-        m_directionData[6].IdleName() = "GRUNTZ_" + m_animSetName + "_SOUTHWEST_IDLE";
-        m_directionData[7].IdleName() = "GRUNTZ_" + m_animSetName + "_SOUTH_IDLE";
-        m_directionData[8].IdleName() = "GRUNTZ_" + m_animSetName + "_SOUTHEAST_IDLE";
-        m_directionData[0].ItemName() = "GRUNTZ_" + m_animSetName + "_NORTHWEST_ITEM";
-        m_directionData[1].ItemName() = "GRUNTZ_" + m_animSetName + "_NORTH_ITEM";
-        m_directionData[2].ItemName() = "GRUNTZ_" + m_animSetName + "_NORTHEAST_ITEM";
-        m_directionData[3].ItemName() = "GRUNTZ_" + m_animSetName + "_WEST_ITEM";
-        m_directionData[4].ItemName() = "GRUNTZ_" + m_animSetName + "_NORTH_ITEM";
-        m_directionData[5].ItemName() = "GRUNTZ_" + m_animSetName + "_EAST_ITEM";
-        m_directionData[6].ItemName() = "GRUNTZ_" + m_animSetName + "_SOUTHWEST_ITEM";
-        m_directionData[7].ItemName() = "GRUNTZ_" + m_animSetName + "_SOUTH_ITEM";
-        m_directionData[8].ItemName() = "GRUNTZ_" + m_animSetName + "_SOUTHEAST_ITEM";
+        m_directionInfo[0].WalkName() = "GRUNTZ_" + m_animSetName + "_NORTHWEST_WALK";
+        m_directionInfo[1].WalkName() = "GRUNTZ_" + m_animSetName + "_NORTH_WALK";
+        m_directionInfo[2].WalkName() = "GRUNTZ_" + m_animSetName + "_NORTHEAST_WALK";
+        m_directionInfo[3].WalkName() = "GRUNTZ_" + m_animSetName + "_WEST_WALK";
+        m_directionInfo[4].WalkName() = "GRUNTZ_" + m_animSetName + "_NORTH_WALK";
+        m_directionInfo[5].WalkName() = "GRUNTZ_" + m_animSetName + "_EAST_WALK";
+        m_directionInfo[6].WalkName() = "GRUNTZ_" + m_animSetName + "_SOUTHWEST_WALK";
+        m_directionInfo[7].WalkName() = "GRUNTZ_" + m_animSetName + "_SOUTH_WALK";
+        m_directionInfo[8].WalkName() = "GRUNTZ_" + m_animSetName + "_SOUTHEAST_WALK";
+        m_directionInfo[0].StruckName() = "GRUNTZ_" + m_animSetName + "_NORTHWEST_STRUCK";
+        m_directionInfo[1].StruckName() = "GRUNTZ_" + m_animSetName + "_NORTH_STRUCK";
+        m_directionInfo[2].StruckName() = "GRUNTZ_" + m_animSetName + "_NORTHEAST_STRUCK";
+        m_directionInfo[3].StruckName() = "GRUNTZ_" + m_animSetName + "_WEST_STRUCK";
+        m_directionInfo[4].StruckName() = "GRUNTZ_" + m_animSetName + "_NORTH_STRUCK";
+        m_directionInfo[5].StruckName() = "GRUNTZ_" + m_animSetName + "_EAST_STRUCK";
+        m_directionInfo[6].StruckName() = "GRUNTZ_" + m_animSetName + "_SOUTHWEST_STRUCK";
+        m_directionInfo[7].StruckName() = "GRUNTZ_" + m_animSetName + "_SOUTH_STRUCK";
+        m_directionInfo[8].StruckName() = "GRUNTZ_" + m_animSetName + "_SOUTHEAST_STRUCK";
+        m_directionInfo[0].AttackName() = "GRUNTZ_" + m_animSetName + "_NORTHWEST_ATTACK";
+        m_directionInfo[1].AttackName() = "GRUNTZ_" + m_animSetName + "_NORTH_ATTACK";
+        m_directionInfo[2].AttackName() = "GRUNTZ_" + m_animSetName + "_NORTHEAST_ATTACK";
+        m_directionInfo[3].AttackName() = "GRUNTZ_" + m_animSetName + "_WEST_ATTACK";
+        m_directionInfo[4].AttackName() = "GRUNTZ_" + m_animSetName + "_NORTH_ATTACK";
+        m_directionInfo[5].AttackName() = "GRUNTZ_" + m_animSetName + "_EAST_ATTACK";
+        m_directionInfo[6].AttackName() = "GRUNTZ_" + m_animSetName + "_SOUTHWEST_ATTACK";
+        m_directionInfo[7].AttackName() = "GRUNTZ_" + m_animSetName + "_SOUTH_ATTACK";
+        m_directionInfo[8].AttackName() = "GRUNTZ_" + m_animSetName + "_SOUTHEAST_ATTACK";
+        m_directionInfo[0].IdleName() = "GRUNTZ_" + m_animSetName + "_NORTHWEST_IDLE";
+        m_directionInfo[1].IdleName() = "GRUNTZ_" + m_animSetName + "_NORTH_IDLE";
+        m_directionInfo[2].IdleName() = "GRUNTZ_" + m_animSetName + "_NORTHEAST_IDLE";
+        m_directionInfo[3].IdleName() = "GRUNTZ_" + m_animSetName + "_WEST_IDLE";
+        m_directionInfo[4].IdleName() = "GRUNTZ_" + m_animSetName + "_NORTH_IDLE";
+        m_directionInfo[5].IdleName() = "GRUNTZ_" + m_animSetName + "_EAST_IDLE";
+        m_directionInfo[6].IdleName() = "GRUNTZ_" + m_animSetName + "_SOUTHWEST_IDLE";
+        m_directionInfo[7].IdleName() = "GRUNTZ_" + m_animSetName + "_SOUTH_IDLE";
+        m_directionInfo[8].IdleName() = "GRUNTZ_" + m_animSetName + "_SOUTHEAST_IDLE";
+        m_directionInfo[0].ItemName() = "GRUNTZ_" + m_animSetName + "_NORTHWEST_ITEM";
+        m_directionInfo[1].ItemName() = "GRUNTZ_" + m_animSetName + "_NORTH_ITEM";
+        m_directionInfo[2].ItemName() = "GRUNTZ_" + m_animSetName + "_NORTHEAST_ITEM";
+        m_directionInfo[3].ItemName() = "GRUNTZ_" + m_animSetName + "_WEST_ITEM";
+        m_directionInfo[4].ItemName() = "GRUNTZ_" + m_animSetName + "_NORTH_ITEM";
+        m_directionInfo[5].ItemName() = "GRUNTZ_" + m_animSetName + "_EAST_ITEM";
+        m_directionInfo[6].ItemName() = "GRUNTZ_" + m_animSetName + "_SOUTHWEST_ITEM";
+        m_directionInfo[7].ItemName() = "GRUNTZ_" + m_animSetName + "_SOUTH_ITEM";
+        m_directionInfo[8].ItemName() = "GRUNTZ_" + m_animSetName + "_SOUTHEAST_ITEM";
         m_deathFrameSetName = "GRUNTZ_" + m_animSetName + "_DEATH";
     } else if (mobileToy != false) {
-        m_directionData[0].WalkName() = "GRUNTZ_" + m_animSetName + "_NORTHWEST";
-        m_directionData[1].WalkName() = "GRUNTZ_" + m_animSetName + "_NORTH";
-        m_directionData[2].WalkName() = "GRUNTZ_" + m_animSetName + "_NORTHEAST";
-        m_directionData[3].WalkName() = "GRUNTZ_" + m_animSetName + "_WEST";
-        m_directionData[4].WalkName() = "GRUNTZ_" + m_animSetName + "_NORTH";
-        m_directionData[5].WalkName() = "GRUNTZ_" + m_animSetName + "_EAST";
-        m_directionData[6].WalkName() = "GRUNTZ_" + m_animSetName + "_SOUTHWEST";
-        m_directionData[7].WalkName() = "GRUNTZ_" + m_animSetName + "_SOUTH";
-        m_directionData[8].WalkName() = "GRUNTZ_" + m_animSetName + "_SOUTHEAST";
+        m_directionInfo[0].WalkName() = "GRUNTZ_" + m_animSetName + "_NORTHWEST";
+        m_directionInfo[1].WalkName() = "GRUNTZ_" + m_animSetName + "_NORTH";
+        m_directionInfo[2].WalkName() = "GRUNTZ_" + m_animSetName + "_NORTHEAST";
+        m_directionInfo[3].WalkName() = "GRUNTZ_" + m_animSetName + "_WEST";
+        m_directionInfo[4].WalkName() = "GRUNTZ_" + m_animSetName + "_NORTH";
+        m_directionInfo[5].WalkName() = "GRUNTZ_" + m_animSetName + "_EAST";
+        m_directionInfo[6].WalkName() = "GRUNTZ_" + m_animSetName + "_SOUTHWEST";
+        m_directionInfo[7].WalkName() = "GRUNTZ_" + m_animSetName + "_SOUTH";
+        m_directionInfo[8].WalkName() = "GRUNTZ_" + m_animSetName + "_SOUTHEAST";
         m_frameSetName = "GRUNTZ_" + m_animSetName + "_BREAK";
     } else {
         m_frameSetName = "GRUNTZ_" + m_animSetName;
@@ -479,14 +479,14 @@ void CGrunt::SetDirection(i32 unused, CDirection facing) {
         if (IsAnimationAct("A") || IsAnimationAct("K")) {
             SetAni(AT(m_poseIdle, GRUNT_IDLE1), false);
             DECLARE_FIRST_ANIMATION_FRAME(frame, animation, record)
-            SetImageFrameByName(DirectionData(facing)->IdleName().GetBuffer(0), frame);
+            SetImageFrameByName(DirectionInfo(facing)->IdleName().GetBuffer(0), frame);
         } else if (IsAnimationAct("E")) {
             SetAni(m_poseAttackIdle, false);
             DECLARE_FIRST_ANIMATION_FRAME(frame, animation, record)
             // Retail bug: the picture is taken for the old direction, since m_facing is set only
             // below. A grunt that turns in its attack stance keeps looking the old way; the other
-            // arms use DirectionData(facing).
-            SetImageFrameByName(FacingData()->AttackName().GetBuffer(0), frame);
+            // arms use DirectionInfo(facing).
+            SetImageFrameByName(FacingInfo()->AttackName().GetBuffer(0), frame);
         } else if (IsAnimationAct("I") || IsAnimationAct("M")) {
             m_facing = facing;
             SetAni(AT(m_poseIdle, GRUNT_IDLE2), false);
@@ -494,11 +494,11 @@ void CGrunt::SetDirection(i32 unused, CDirection facing) {
             return;
         } else {
             SetAni(m_poseWalk, false);
-            m_wwdObject->SetImageSetByName(DirectionData(facing)->WalkName().GetBuffer(0));
+            m_wwdObject->SetImageSetByName(DirectionInfo(facing)->WalkName().GetBuffer(0));
         }
     } else {
         SetAni(m_poseWalk, false);
-        m_wwdObject->SetImageSetByName(DirectionData(facing)->WalkName().GetBuffer(0));
+        m_wwdObject->SetImageSetByName(DirectionInfo(facing)->WalkName().GetBuffer(0));
     }
     m_facing = facing;
 }
@@ -2063,11 +2063,11 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
     if (toyMode == false) {
         if (GetAnimationActName() == "H") {
             DECLARE_FIRST_ANIMATION_FRAME(handle, el, first)
-            SetImageFrameByName(FacingData()->StruckName().GetBuffer(0), handle);
+            SetImageFrameByName(FacingInfo()->StruckName().GetBuffer(0), handle);
         } else {
             FinishCombat();
             if (GetAnimationActName() == "D") {
-                SetImageSetByName(FacingData()->WalkName().GetBuffer(0));
+                SetImageSetByName(FacingInfo()->WalkName().GetBuffer(0));
                 SetAni(m_poseWalk, false);
             } else {
                 SetIdle(true, false, false);
@@ -2119,7 +2119,7 @@ b32 CGrunt::SetToobWaterMode(b32 isWater) {
     FinishCombat();
 
     if (GetAnimationActName() == "D") {
-        SetImageSetByName(FacingData()->WalkName().GetBuffer(0));
+        SetImageSetByName(FacingInfo()->WalkName().GetBuffer(0));
         SetAni(m_poseWalk, false);
         return true;
     }
@@ -3002,7 +3002,7 @@ b32 CGrunt::Save(CArchiver* ar) {
     i32 row, column;
     for (row = 0; row < GRUNT_DIRECTION_GRID_WIDTH; row++) {
         for (column = 0; column < GRUNT_DIRECTION_GRID_WIDTH; column++) {
-            if (m_directionData[GRUNT_DIRECTION_GRID_WIDTH * row + column].Save(ar) == false) {
+            if (m_directionInfo[GRUNT_DIRECTION_GRID_WIDTH * row + column].Save(ar) == false) {
                 return false;
             }
         }
@@ -3175,7 +3175,7 @@ b32 CGrunt::Load(CArchiver* ar) {
 
     for (i32 row = 0; row < GRUNT_DIRECTION_GRID_WIDTH; row++) {
         for (i32 column = 0; column < GRUNT_DIRECTION_GRID_WIDTH; column++) {
-            if (m_directionData[GRUNT_DIRECTION_GRID_WIDTH * row + column].Load(ar) == false) {
+            if (m_directionInfo[GRUNT_DIRECTION_GRID_WIDTH * row + column].Load(ar) == false) {
                 return false;
             }
         }
@@ -3216,7 +3216,7 @@ b32 CGrunt::Load(CArchiver* ar) {
 }
 
 RVA(0x00056da0, 0xc7)
-b32 CGruntDirectionData::Save(CArchiver* ar) {
+b32 CGrunt::CDirectionInfo::Save(CArchiver* ar) {
     if (ar == NULL) {
         return false;
     }
@@ -3236,7 +3236,7 @@ b32 CGruntDirectionData::Save(CArchiver* ar) {
 }
 
 RVA(0x00056eb0, 0x94)
-b32 CGruntDirectionData::Load(CArchiver* ar) {
+b32 CGrunt::CDirectionInfo::Load(CArchiver* ar) {
     if (ar == NULL) {
         return false;
     }

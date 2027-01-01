@@ -322,8 +322,8 @@ b32 __cdecl GameSerializationCallback(
 }
 
 RVA_COMPGEN(0x0000f2c0, 0x1e, ??_GCGrunt@@UAEPAXI@Z)
-RVA_COMPGEN(0x0000f400, 0x1b, ??0CGruntDirectionData@@QAE@XZ)
-RVA_COMPGEN(0x0000f430, 0x10, ??1CGruntDirectionData@@QAE@XZ)
+RVA_COMPGEN(0x0000f400, 0x1b, ??0CDirectionInfo@CGrunt@@QAE@XZ)
+RVA_COMPGEN(0x0000f430, 0x10, ??1CDirectionInfo@CGrunt@@QAE@XZ)
 RVA_COMPGEN(0x0000f4e0, 0x1e, ??_GCAniCycle@@UAEPAXI@Z)
 RVA_COMPGEN(0x0000f510, 0x44, ??1CAniCycle@@UAE@XZ)
 RVA_COMPGEN(0x0000f610, 0x1e, ??_GCSingleFrameMessage@@UAEPAXI@Z)
