@@ -5,7 +5,6 @@
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <Gruntz/GameLevel.h>
-#include <Gruntz/GameLevelInline.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/WwdGrid.h>
 #include <RectMacros.h>

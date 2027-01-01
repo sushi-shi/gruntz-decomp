@@ -6,13 +6,13 @@
 #include <DDrawMgr/DynamicMgr.h>
 #include <Gruntz/BrickTileId.h>
 #include <Gruntz/Brickz.h>
-#include <Gruntz/GameRand.h>
 #include <Gruntz/BrickzNeighborMacros.h>
 #include <Gruntz/BridgeTileId.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/GameLevel.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameObjectLogicTypes.h>
+#include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDirStatics.h>

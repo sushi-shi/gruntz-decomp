@@ -5,9 +5,9 @@
 
 #include <Gruntz/GruntzCommand.h>
 #include <Gruntz/LogicTypeId.h>
-#include <Gruntz/SerialArchive.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/PlayerCommandKind.h>
+#include <Gruntz/SerialArchive.h>
 #include <Ints.h>
 
 class CGruntzMgr;

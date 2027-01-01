@@ -4,6 +4,7 @@
 #include <rva.h>
 
 #include <ButeMgr/ButeMgr.h>
+#include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/Logic.h>
 #include <Enums.h>
 #include <Gruntz/AniAdvanceCursor.h>

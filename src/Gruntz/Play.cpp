@@ -56,8 +56,8 @@
 #include <Gruntz/GruntDeathType.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMgr.h>
-#include <Gruntz/GruntMgrPickupInline.h>
 #include <Gruntz/GruntMgrCameraInline.h>
+#include <Gruntz/GruntMgrPickupInline.h>
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
