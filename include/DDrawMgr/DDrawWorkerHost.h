@@ -58,10 +58,19 @@ public:
     CLevelPlane(CWap* owner, i32 id, i32 flags);
     virtual ~CLevelPlane() OVERRIDE;
 
-    virtual i32 IsValid() OVERRIDE;
+    RVA(0x00163a90, 0x17)
+    virtual b32 IsValid() OVERRIDE {
+        if (m_tileHandles != NULL && m_tileRowOffsets != NULL) {
+            return true;
+        }
+        return false;
+    }
 
     virtual void Unload() OVERRIDE;
-    virtual unsigned long GetType() OVERRIDE;
+    RVA(0x00163ab0, 0x6)
+    virtual unsigned long GetType() OVERRIDE {
+        return CLASSID_LEVEL_PLANE;
+    }
 
     virtual i32 InitGeometry(
         i32 tileColumns,
@@ -77,7 +86,8 @@ public:
     virtual i32
     Read(const WwdPlaneHeader* planeData, const char* blockBase, LevelCoordRect* bounds);
 
-    virtual void UnusedPlaneHook(i32);
+    RVA(0x00163ac0, 0x3)
+    virtual void UnusedPlaneHook(i32) {}
 
     void SetImageSetByName(char index, const char* key);
 

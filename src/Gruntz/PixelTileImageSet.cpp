@@ -6,29 +6,6 @@
 
 #include <string.h>
 
-RVA(0x001614b0, 0x1c)
-void CPixelTileImageSet::FreePixels() {
-    if (m_pixels) {
-        delete[] m_pixels;
-    }
-    m_pixels = NULL;
-}
-
-RVA(0x001614d0, 0x6)
-i32 CPixelTileImageSet::GetKind() {
-    return TILE_IMAGESET_MASK;
-}
-
-RVA(0x00161570, 0x1d)
-TileCollisionKind CPixelTileImageSet::GetCollisionAt(i32 x, i32 y) {
-    return static_cast<TileCollisionKind>(m_pixels[(y << m_heightLog2) + x]);
-}
-
-RVA(0x00161590, 0xb)
-i32 CPixelTileImageSet::GetStride() {
-    return m_height * m_width + offsetof(WwdTileImageRecord, m_collisionData);
-}
-
 RVA(0x00166d70, 0x8d)
 i32 CPixelTileImageSet::Parse(WwdTileImageRecord* record) {
     READ_TILE_IMAGE_DIMENSIONS(record, cursor)
@@ -50,6 +27,36 @@ i32 CPixelTileImageSet::Parse(WwdTileImageRecord* record) {
     }
     memcpy(dst, cursor, m_byteSize);
     return 1;
+}
+
+RVA(0x00166e00, 0x60)
+i32 CPixelTileImageSet::ScanRunLeft(i32 x, i32 y, i32* outX, i32* outValue) {
+    i32 off = (y << m_heightLog2) + x;
+    i32 target = (m_pixels)[off];
+    while (x > 0) {
+        --x;
+        --off;
+        if ((m_pixels)[off] != target) {
+            *outX = x;
+            *outValue = (m_pixels)[off];
+            return 1;
+        }
+    }
+    return 0;
+}
+
+RVA(0x00166e60, 0x48)
+i32 CPixelTileImageSet::ScanRunLeftForValue(i32 x, i32 y, i32 value, i32* outX) {
+    i32 off = (y << m_heightLog2) + x;
+    while (x > 0) {
+        --x;
+        --off;
+        if (m_pixels[off] == value) {
+            *outX = x;
+            return 1;
+        }
+    }
+    return 0;
 }
 
 RVA(0x00166eb0, 0x6a)

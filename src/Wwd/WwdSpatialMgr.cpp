@@ -16,8 +16,6 @@
 #include <Wwd/WwdGridShell.h>
 #include <Wwd/WwdSpatialMgrInline.h>
 
-RVA_COMPGEN(0x00163a20, 0x1e, ??_GCWwdGridIter@@UAEPAXI@Z)
-
 RVA(0x00168060, 0x18)
 void CObjectActivationGrid::OnFound(WwdRegion* r) {
     CDynamic* obj = r->m_object;

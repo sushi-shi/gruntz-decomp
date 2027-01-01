@@ -45,10 +45,19 @@ class CWap;
 
 class CWapObj : public CObject {
 public:
-    virtual b32 IsValid();
+    RVA(0x00155700, 0x16)
+    virtual b32 IsValid() {
+        if (m_world != NULL && m_id != WAPOBJ_ID_NONE) {
+            return true;
+        }
+        return false;
+    }
     virtual b32 IsReady();
     virtual void Unload();
-    virtual unsigned long GetType();
+    RVA(0x00154a00, 0x3)
+    virtual unsigned long GetType() {
+        return CLASSID_NONE;
+    }
 
     i32 m_id;
     i32 m_flags;
@@ -93,6 +102,9 @@ public:
         return m_world;
     }
 };
+
+RVA(0x00155740, 0x1)
+inline void CWapObj::Unload() {}
 
 RVA(0x000d5da0, 0x6)
 inline b32 CWapObj::IsReady() {

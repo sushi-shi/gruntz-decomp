@@ -10,6 +10,7 @@
 #include <Wap32/WapObj.h>
 
 #include <stddef.h>
+#include <string.h>
 
 struct PidHeader;
 class CImage;
@@ -21,16 +22,25 @@ class CWap;
 // @identity-TODO: original class spelling is unavailable; runtime class is inherited.
 class CImageSet : public CWapObj {
 public:
-    CImageSet(CWap* owner, i32 id) : CWapObj(owner, id, 0, CWapObj::NO_SEED) {
+    CImageSet(CWap* owner, i32 id) : CWapObj(owner, id, 0) {
         m_minIndex = 99999;
         m_maxIndex = 0;
     }
     virtual ~CImageSet() OVERRIDE;
 
-    virtual i32 IsValid() OVERRIDE;
+    RVA(0x00155750, 0x16)
+    virtual b32 IsValid() OVERRIDE {
+        if (m_world != NULL && m_id != WAPOBJ_ID_NONE) {
+            return true;
+        }
+        return false;
+    }
 
     virtual void Unload() OVERRIDE;
-    virtual unsigned long GetType() OVERRIDE;
+    RVA(0x00155770, 0x6)
+    virtual unsigned long GetType() OVERRIDE {
+        return CLASSID_IMAGE_SET;
+    }
 
     virtual i32 SetKey(const char* key);
     virtual i32 BuildFramesFromArchive(CRezDir* tab);
@@ -87,6 +97,18 @@ public:
     i32 m_minIndex;
     i32 m_maxIndex;
 };
+
+RVA(0x001557a0, 0x68)
+inline CImageSet::~CImageSet() {
+    Unload();
+}
+
+RVA(0x00155810, 0x23)
+inline i32 CImageSet::SetKey(const char* src) {
+    strncpy(m_name, src, 0x3f);
+    m_name[0x3f] = 0;
+    return 1;
+}
 
 // Caller-shape fallbacks for sites where VC5 cannot preserve the GetAt expansion.
 #define IMAGE_SET_CONTAINS_FRAME(imageSet, index)                                                  \

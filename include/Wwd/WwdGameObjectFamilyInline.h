@@ -16,12 +16,6 @@
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/WwdGameObjectFamily.h>
 
-RVA(0x0015b270, 0x11)
-inline WwdDirtyRect::WwdDirtyRect() {
-    m_rect.left = COORD_UNSET;
-    m_armed = -1;
-}
-
 RVA(0x0015b2a0, 0xb)
 inline WwdGridNode::WwdGridNode() {
     m_bucket = NULL;

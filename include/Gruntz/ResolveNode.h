@@ -14,23 +14,14 @@
 class CWap;
 
 struct WwdDirtyRect {
-    WwdDirtyRect();
-
-    RVA(0x0015b290, 0x10)
-    ~WwdDirtyRect() {}
-
-    enum ENoSeed {
-        NO_SEED
-    };
-    WwdDirtyRect(ENoSeed) {}
-
-    enum EInlineSeed {
-        INLINE_SEED
-    };
-    WwdDirtyRect(EInlineSeed) {
+    RVA(0x0015b270, 0x11)
+    WwdDirtyRect() {
         m_rect.left = COORD_UNSET;
         m_armed = -1;
     }
+
+    RVA(0x0015b290, 0x10)
+    ~WwdDirtyRect() {}
 
     b32 IsValid() const {
         return m_armed != -1;
@@ -82,23 +73,27 @@ public:
         return m_shadeMode;
     }
     inline void ResetDrawFill();
-    virtual i32 IsValid() OVERRIDE;
-    RVA(0x00154a80, 0x13)
-    virtual void Unload() OVERRIDE {
-        m_screenX = COORD_UNSET;
-        m_dirty.Reset();
-    }
+    virtual void Unload() OVERRIDE;
 
     virtual i32 SetPosition(i32 x, i32 y);
 
-    CRenderState();
-
+    RVA(0x001549d0, 0x29)
+    CRenderState() {
+        m_screenX = COORD_UNSET;
+        m_clip.left = COORD_UNSET;
+        m_level = NULL;
+        m_stateFlags = SPRITE_STATE_NONE;
+    }
     CRenderState(CWap* owner, i32 id, i32 flags);
 
-    enum ENoSeed {
-        NO_SEED
-    };
-    CRenderState(ENoSeed) : m_dirty(WwdDirtyRect::NO_SEED) {}
+    RVA(0x00154a10, 0x16)
+    virtual b32 IsValid() OVERRIDE {
+        if (m_world != NULL && m_id != WAPOBJ_ID_NONE) {
+            return true;
+        }
+        return false;
+    }
+
     i32 Init(
         CWap* owner,
         i32 id,
@@ -108,10 +103,7 @@ public:
         i32 flags
     );
 
-    virtual ~CRenderState() OVERRIDE {
-        m_screenX = COORD_UNSET;
-        m_dirty.Reset();
-    }
+    virtual ~CRenderState() OVERRIDE;
 
     i32 m_imageOffsetX;
     i32 m_imageOffsetY;
@@ -150,5 +142,16 @@ public:
     node->m_hasShadeOverride = true;                                                               \
     node->m_shadeMode = mode;                                                                      \
     node->m_fillFraction = fraction
+
+RVA(0x00154a50, 0x23)
+inline CRenderState::~CRenderState() {
+    Unload();
+}
+
+RVA(0x00154a80, 0x13)
+inline void CRenderState::Unload() {
+    m_screenX = COORD_UNSET;
+    m_dirty.Reset();
+}
 
 #endif // GRUNTZ_GRUNTZ_RESOLVENODE_H

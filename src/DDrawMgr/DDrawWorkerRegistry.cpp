@@ -12,7 +12,7 @@
 #include <Image/CImage.h>
 #include <Image/ImageSet.h>
 #include <RezMgr/rezmgr.h>
-#include <Wap32/WapObj.h>
+#include <Wap32/WapObjInline.h>
 
 #include <ddraw.h>
 #include <new>
@@ -325,42 +325,5 @@ i32 CImageSetRegistry::FindFrameIdentity(CImage* frame, char* outName, i32* outI
     return 0;
 }
 
-RVA(0x00155700, 0x16)
-i32 CWapObj::IsValid() {
-    if (m_world != NULL && m_id != -1) {
-        return 1;
-    }
-    return 0;
-}
-
 RVA_COMPGEN(0x00155720, 0x1e, ??_GCWapObj@@UAEPAXI@Z)
-
-RVA(0x00155740, 0x1)
-void CWapObj::Unload() {}
-
-RVA(0x00155750, 0x16)
-i32 CImageSet::IsValid() {
-    if (m_world != NULL && m_id != -1) {
-        return 1;
-    }
-    return 0;
-}
-
-RVA(0x00155770, 0x6)
-unsigned long CImageSet::GetType() {
-    return CLASSID_IMAGE_SET;
-}
-
 RVA_COMPGEN(0x00155780, 0x1e, ??_GCImageSet@@UAEPAXI@Z)
-RVA(0x001557a0, 0x68)
-CImageSet::~CImageSet() {
-
-    Unload();
-}
-
-RVA(0x00155810, 0x23)
-i32 CImageSet::SetKey(const char* src) {
-    strncpy(m_name, src, 0x3f);
-    m_name[0x3f] = 0;
-    return 1;
-}

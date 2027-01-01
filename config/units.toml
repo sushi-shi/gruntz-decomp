@@ -411,6 +411,7 @@ pch = "gruntz"
 unit = "gamelevel"
 source = "src/Gruntz/GameLevel.cpp"
 flags = "cpp"
+pch = "auto"
 
 [[unit]]
 unit = "gamelevelmove"
@@ -421,19 +422,20 @@ flags = "cpp"
 unit = "levelplane"
 source = "src/DDrawMgr/LevelPlane.cpp"
 flags = "cpp"
+pch = "auto"
 
 [[unit]]
-unit = "imageset1"
+unit = "uniformtileimageset"
 source = "src/Gruntz/UniformTileImageSet.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
-unit = "imageset2"
+unit = "recttileimageset"
 source = "src/Gruntz/RectTileImageSet.cpp"
 flags = "cpp-rtti"
 
 [[unit]]
-unit = "imageset3g"
+unit = "pixeltileimageset"
 source = "src/Gruntz/PixelTileImageSet.cpp"
 flags = "cpp-rtti"
 
@@ -741,12 +743,6 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "cremusnode"
-source = "src/Image/ResolveNode.cpp"
-flags = "cpp"
-pch = "auto"
-
-[[unit]]
 unit = "gameobjectlogictypes"
 source = "src/Gruntz/GameObjectLogicTypes.cpp"
 flags = "cpp-rtti"
@@ -835,6 +831,7 @@ pch = "auto"
 unit = "ddrawworkerregistry"
 source = "src/DDrawMgr/DDrawWorkerRegistry.cpp"
 flags = "cpp"
+pch = "auto"
 
 [[unit]]
 unit = "multi"
@@ -1342,11 +1339,6 @@ source = "src/DDrawMgr/DDPageMgr.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "imageset3"
-source = "src/Image/PixelTileImageSet.cpp"
-flags = "cpp"
-
-[[unit]]
 unit = "multiplayer"
 source = "src/Gruntz/MultiPlayer.cpp"
 flags = "cpp-rtti"
@@ -1419,11 +1411,6 @@ unit = "namerecord"
 source = "src/Gruntz/NameRecord.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
-[[unit]]
-unit = "ddrawworkerhost"
-source = "src/DDrawMgr/DDrawWorkerHost.cpp"
-flags = "cpp"
-
 [[unit]]
 unit = "conmgr"
 source = "src/Gruntz/ConMgr.cpp"

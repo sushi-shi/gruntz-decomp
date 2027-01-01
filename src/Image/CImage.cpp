@@ -547,3 +547,5 @@ void CImage::BlitShadeFlipH(CRenderState* info, CVirtPage* dst) {
     m_owned->Blit(&d, dst->GetSurface(), &s, 0, 1);
     info->m_dirty.Set(d, w, h);
 }
+
+RVA_COMPGEN(0x00154a30, 0x1e, ??_GCRenderState@@UAEPAXI@Z)

@@ -13,6 +13,7 @@
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
+#include <DDrawMgr/LevelPlaneInline.h>
 #include <DDrawMgr/LogicMgr.h>
 #include <DDrawMgr/LogicMgrFindInline.h>
 #include <DDrawMgr/PixelShift.h>
@@ -1015,4 +1016,6 @@ i32 CLevelPlane::CanLoad(CArchiver* s) {
 }
 
 RVA_COMPGEN(0x00163a10, 0x7, ??1CWwdGridIter@@UAE@XZ)
+RVA_COMPGEN(0x00163a20, 0x1e, ??_GCWwdGridIter@@UAEPAXI@Z)
 RVA_COMPGEN(0x00163a40, 0x41, ??1CWwdSpatialMgr@@QAE@XZ)
+RVA_COMPGEN(0x00163ad0, 0x1e, ??_GCLevelPlane@@UAEPAXI@Z)
