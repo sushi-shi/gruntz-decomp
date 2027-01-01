@@ -194,7 +194,7 @@ public:
 
     POSITION m_listPos;
 
-    CLogic* const& GetLogicRecord() const {
+    CLogic* GetLogicRecord() const {
         return m_logicRecord;
     }
 
