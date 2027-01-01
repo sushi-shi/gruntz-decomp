@@ -12,66 +12,69 @@
 
 #include <stddef.h>
 
-typedef CGameMgr CGameMgrBase;
-
 DATA(0x00245580)
 i32 g_lastNow = 0;
 DATA(0x00245584)
 u32 g_frameDelta = 0;
-
 DATA(0x00245588)
 u32 g_frameTime = 0;
 DATA(0x0024558c)
 i32 g_frameTicks = 0;
 DATA(0x00245590)
 i32 g_period50CountdownMs = 0;
+DATA(0x00245594)
+i32 g_period100CountdownMs = 0;
 DATA(0x00245598)
 i32 g_period200CountdownMs = 0;
 DATA(0x0024559c)
 i32 g_period400CountdownMs = 0;
 DATA(0x002455a0)
 i32 g_period500CountdownMs = 0;
-DATA(0x00245594)
-i32 g_period100CountdownMs = 0;
 
 RVA(0x0008b740, 0x12d)
-i32 CGruntzMgr::PerFrameTick() {
+b32 CGruntzMgr::PerFrameTick() {
     if (m_curState == NULL) {
-        return 0;
+        return false;
     }
 
-    CGameMgrBase::PerFrameTick();
+    CGameMgr::PerFrameTick();
 
-    GameStateId r = m_curState->GetStateId();
-    if (r != GAMESTATE_MULTI) {
-        u32 dt = g_gameAppFrameDeltaMs;
+    if (m_curState->GetStateId() != GAMESTATE_MULTI) {
         g_lastNow = g_gameAppNowMs;
-        g_frameDelta = dt;
-        if (dt > 0x64) {
-            dt = 0x64;
-            g_frameDelta = 0x64;
+        g_frameDelta = g_gameAppFrameDeltaMs;
+        if (g_frameDelta > 100) {
+            g_frameDelta = 100;
         }
-        g_frameTime += dt;
+        g_frameTime += g_frameDelta;
 
-        u32 v;
-        v = (g_period50CountdownMs == 0) ? FRAME_CLOCK_PERIOD_50_MS : g_period50CountdownMs;
-        g_period50CountdownMs = CountdownRemaining(v, dt);
-        v = (g_period100CountdownMs == 0) ? FRAME_CLOCK_PERIOD_100_MS : g_period100CountdownMs;
-        g_period100CountdownMs = CountdownRemaining(v, dt);
-        v = (g_period200CountdownMs == 0) ? FRAME_CLOCK_PERIOD_200_MS : g_period200CountdownMs;
-        g_period200CountdownMs = CountdownRemaining(v, dt);
-        v = (g_period400CountdownMs == 0) ? FRAME_CLOCK_PERIOD_400_MS : g_period400CountdownMs;
-        g_period400CountdownMs = CountdownRemaining(v, dt);
-        v = (g_period500CountdownMs == 0) ? FRAME_CLOCK_PERIOD_500_MS : g_period500CountdownMs;
-        g_period500CountdownMs = CountdownRemaining(v, dt);
+        if (g_period50CountdownMs == 0) {
+            g_period50CountdownMs = FRAME_CLOCK_PERIOD_50_MS;
+        }
+        CountDown(g_period50CountdownMs, g_frameDelta);
+        if (g_period100CountdownMs == 0) {
+            g_period100CountdownMs = FRAME_CLOCK_PERIOD_100_MS;
+        }
+        CountDown(g_period100CountdownMs, g_frameDelta);
+        if (g_period200CountdownMs == 0) {
+            g_period200CountdownMs = FRAME_CLOCK_PERIOD_200_MS;
+        }
+        CountDown(g_period200CountdownMs, g_frameDelta);
+        if (g_period400CountdownMs == 0) {
+            g_period400CountdownMs = FRAME_CLOCK_PERIOD_400_MS;
+        }
+        CountDown(g_period400CountdownMs, g_frameDelta);
+        if (g_period500CountdownMs == 0) {
+            g_period500CountdownMs = FRAME_CLOCK_PERIOD_500_MS;
+        }
+        CountDown(g_period500CountdownMs, g_frameDelta);
 
         g_frameTicks++;
     }
 
-    if (m_renderSuspended != false) {
-        return 0;
+    if (m_renderSuspended) {
+        return false;
     }
 
     m_curState->Render();
-    return 1;
+    return true;
 }

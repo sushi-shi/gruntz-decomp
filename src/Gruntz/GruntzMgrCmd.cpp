@@ -345,8 +345,9 @@ b32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
                         break;
                     case CHEAT_WAWA:
                         if (m_world->SoundRegistry()->IsSilent() == false) {
-                            SoundCue* cue =
-                                static_cast<SoundCue*>(m_world->SoundRegistry()->Lookup("GAME_WAWA"));
+                            SoundCue* cue = static_cast<SoundCue*>(
+                                m_world->SoundRegistry()->Lookup("GAME_WAWA")
+                            );
                             if (cue) {
                                 cue->PlayIfElapsed(VOLUME_PCT_MAX, 0, 0, false);
                             }
