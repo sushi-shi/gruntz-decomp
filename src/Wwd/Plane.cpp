@@ -336,25 +336,37 @@ void CPlane::Draw(CVirtPage* ctx) {
     i32 rightW = m_planeViewRect.right - (colR << m_shiftX) + 1;
     i32 rowB = m_planeViewRect.bottom >> m_shiftY;
     i32 botH = m_planeViewRect.bottom - (rowB << m_shiftY) + 1;
-    RECT topSrc = CRect(0, m_tileHeightPx - topH, m_tileWidthPx, m_tileHeightPx);
-    RECT leftSrc = CRect(m_tileWidthPx - leftW, 0, m_tileWidthPx, m_tileHeightPx);
-    RECT rightSrc = {0, 0, rightW, m_tileHeightPx};
+    RECT leftSrc;
+    leftSrc.top = 0;
+    leftSrc.right = m_tileWidthPx;
+    leftSrc.bottom = m_tileHeightPx;
+    leftSrc.left = m_tileWidthPx - leftW;
+    RECT rightSrc;
+    rightSrc.left = 0;
+    rightSrc.top = 0;
+    rightSrc.bottom = m_tileHeightPx;
+    rightSrc.right = rightW;
     RECT corner;
     RECT dr;
     CDirectDrawSurface* surf = ctx->GetSurface();
     i32 nCols = colR - colL - 1;
     i32 nRows = rowB - rowT - 1;
 
-    i32 x, y, col, row, i;
-    i32 rowBase;
+    i32 x, y;
+    i32 rowBase, col, row, i;
 
-    rowBase = m_tileRowOffsets[rowT];
     y = m_viewportRect.top;
+    RECT topSrc;
+    topSrc.left = 0;
+    topSrc.right = m_tileWidthPx;
+    topSrc.bottom = m_tileHeightPx;
+    topSrc.top = m_tileHeightPx - topH;
+    rowBase = m_tileRowOffsets[rowT];
     x = m_viewportRect.left;
-    corner.left = m_tileWidthPx - leftW;
-    corner.top = m_tileHeightPx - topH;
     corner.right = m_tileWidthPx;
     corner.bottom = m_tileHeightPx;
+    corner.left = m_tileWidthPx - leftW;
+    corner.top = m_tileHeightPx - topH;
     DRAW_CELL(m_tileHandles[rowBase + colL], x, y, &corner);
     x += leftW;
     col = colL + 1;
@@ -369,9 +381,9 @@ void CPlane::Draw(CVirtPage* ctx) {
         }
     }
     corner.left = 0;
-    corner.top = m_tileHeightPx - topH;
-    corner.right = rightW;
     corner.bottom = m_tileHeightPx;
+    corner.right = rightW;
+    corner.top = m_tileHeightPx - topH;
     DRAW_CELL(m_tileHandles[rowBase + col], x, y, &corner);
 
     y += topH;
@@ -402,12 +414,16 @@ void CPlane::Draw(CVirtPage* ctx) {
         }
     }
 
-    RECT botSrc = {0, 0, m_tileWidthPx, botH};
-    x = m_viewportRect.left;
+    RECT botSrc;
+    botSrc.left = 0;
+    botSrc.right = m_tileWidthPx;
+    botSrc.top = 0;
+    botSrc.bottom = botH;
     rowBase = m_tileRowOffsets[row];
+    x = m_viewportRect.left;
+    corner.right = m_tileWidthPx;
     corner.left = m_tileWidthPx - leftW;
     corner.top = 0;
-    corner.right = m_tileWidthPx;
     corner.bottom = botH;
     DRAW_CELL(m_tileHandles[rowBase + colL], x, y, &corner);
     x += leftW;
