@@ -596,9 +596,11 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
             g_gameReg->GetStatsMgr()->RecordSecretFound();
             m_world->GetSoundMgr()->PlaySound("GAME_SECRETSWITCH");
             if (g != NULL) {
-                i32 cueX = g->GetSpriteObject()->m_screenX;
-                i32 cueY = g->GetSpriteObject()->m_screenY;
-                if (::PtInRect(g_gameReg->GetViewBounds(), cueX, cueY)) {
+                if (::PtInRect(
+                        g_gameReg->GetViewBounds(),
+                        g->GetSpriteObject()->m_screenX,
+                        g->GetSpriteObject()->m_screenY
+                    )) {
                     g_gameReg->GetVoiceMgr()->PlayVoice(g, 0x3f2, -1, 0, -1, -1);
                 }
             } else if (::PtInRect(g_gameReg->GetViewBounds(), px.m_x, px.m_y)) {
@@ -663,31 +665,30 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                 );
                 return false;
             }
-            sw->SetDown();
-            if (static_cast<CTileMultiTriggerSwitchLogic*>(sw)->IsEverySwitchDown() == false) {
-                return true;
-            }
             found = false;
-            stop = false;
-            pos = play->GetTileTriggers()->GetIdleHeadPosition();
-            while (pos != NULL && stop == false) {
-                CTileTriggerLogic* el = play->GetTileTriggers()->GetNextIdleLogic(pos);
-                if (el->HasLinkKey(sw->GetCellKey()) != false) {
-                    if (el->Toggle() == false) {
-                        stop = true;
+            sw->SetDown();
+            if (static_cast<CTileMultiTriggerSwitchLogic*>(sw)->IsEverySwitchDown() != false) {
+                stop = false;
+                pos = play->GetTileTriggers()->GetIdleHeadPosition();
+                while (pos != NULL && stop == false) {
+                    CTileTriggerLogic* el = play->GetTileTriggers()->GetNextIdleLogic(pos);
+                    if (el->HasLinkKey(sw->GetCellKey()) != false) {
+                        if (el->Toggle() == false) {
+                            stop = true;
+                        }
+                        found = true;
                     }
-                    found = true;
                 }
-            }
-            if (found == false) {
-                REPORT_TILE_TRIGGER_ERROR(
-                    "No trigger logic found for switch at: x=%d, y=%d",
-                    px.m_x,
-                    px.m_y,
-                    TRIGERR_LINK_BROKEN,
-                    TRIGSITE_WIRE_MULTI_TRIGGER
-                );
-                return false;
+                if (found == false) {
+                    REPORT_TILE_TRIGGER_ERROR(
+                        "No trigger logic found for switch at: x=%d, y=%d",
+                        px.m_x,
+                        px.m_y,
+                        TRIGERR_LINK_BROKEN,
+                        TRIGSITE_WIRE_MULTI_TRIGGER
+                    );
+                    return false;
+                }
             }
             return true;
 
@@ -706,30 +707,29 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                 );
                 return false;
             }
-            if (sw->SetDown() == false) {
-                return true;
-            }
             found = false;
-            stop = false;
-            pos = play->GetTileTriggers()->GetIdleHeadPosition();
-            while (pos != NULL && stop == false) {
-                CTileTriggerLogic* el = play->GetTileTriggers()->GetNextIdleLogic(pos);
-                if (el->HasLinkKey(sw->GetCellKey()) != false) {
-                    if (el->Toggle() == false) {
-                        stop = true;
+            if (sw->SetDown() != false) {
+                stop = false;
+                pos = play->GetTileTriggers()->GetIdleHeadPosition();
+                while (pos != NULL && stop == false) {
+                    CTileTriggerLogic* el = play->GetTileTriggers()->GetNextIdleLogic(pos);
+                    if (el->HasLinkKey(sw->GetCellKey()) != false) {
+                        if (el->Toggle() == false) {
+                            stop = true;
+                        }
+                        found = true;
                     }
-                    found = true;
                 }
-            }
-            if (found == false) {
-                REPORT_TILE_TRIGGER_ERROR(
-                    "No trigger logic found for switch at: x=%d, y=%d",
-                    px.m_x,
-                    px.m_y,
-                    TRIGERR_LINK_BROKEN,
-                    TRIGSITE_WIRE_EXCLUSIVE_TRIGGER
-                );
-                return false;
+                if (found == false) {
+                    REPORT_TILE_TRIGGER_ERROR(
+                        "No trigger logic found for switch at: x=%d, y=%d",
+                        px.m_x,
+                        px.m_y,
+                        TRIGERR_LINK_BROKEN,
+                        TRIGSITE_WIRE_EXCLUSIVE_TRIGGER
+                    );
+                    return false;
+                }
             }
             return true;
 
@@ -885,21 +885,13 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                     || sw->m_requiredPickupType == IDX(g->GetCarriedToyType())) {
                     sw->SetDown();
                 } else {
-                    i32 gx = g->GetSpriteObject()->m_screenX;
-                    i32 gy = g->GetSpriteObject()->m_screenY;
-                    if (::PtInRect(
-                            g_gameReg->World()->GetLevel()->m_mainPlane->GetPlaneViewRect(),
-                            gx,
-                            gy
-                        )) {
-                        g_gameReg->GetVoiceMgr()->PlayVoice(g, 0x335, -1, 0, -1, -1);
-                    }
+                    g->PlayVoiceInView(0x335);
                 }
             }
+            found = false;
             if (static_cast<CCheckpointTriggerSwitchLogic*>(sw)->IsEverySwitchDown() == false) {
                 return false;
             }
-            found = false;
             stop = false;
             pos = play->GetTileTriggers()->GetIdleHeadPosition();
             while (pos != NULL && stop == false) {
