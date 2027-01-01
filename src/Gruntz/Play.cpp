@@ -583,9 +583,9 @@ b32 CPlay::OnUpdate() {
             } else {
                 CString text;
                 text.Format("%d", secondsLeft);
-                CRect box(g_gameReg->World()->m_level->GetViewportRect());
+                CRect box(g_gameReg->m_world->m_level->GetViewportRect());
                 DrawTextToBackSurface(
-                    g_gameReg->World(),
+                    g_gameReg->m_world,
                     &text,
                     &box,
                     130,
@@ -943,7 +943,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
             if (item == NULL) {
                 return false;
             }
-            WwdHeader* header = reinterpret_cast<WwdHeader*>(item->Load());
+            WwdHeader* header = static_cast<WwdHeader*>(static_cast<void*>(item->Load()));
             if (header == NULL) {
                 return false;
             }
@@ -962,7 +962,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
             if (item == NULL) {
                 return false;
             }
-            WwdHeader* header = reinterpret_cast<WwdHeader*>(item->Load());
+            WwdHeader* header = static_cast<WwdHeader*>(static_cast<void*>(item->Load()));
             if (header == NULL) {
                 return false;
             }
