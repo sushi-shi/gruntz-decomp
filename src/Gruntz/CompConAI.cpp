@@ -1293,7 +1293,7 @@ b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
         }
         i32 x = coord->m_x;
         i32 y = coord->m_y;
-        if ((m_tileGrid->CellFlagsAtUnchecked(x, y) & IDX(CELL_FLAG_SOLID)) != 0
+        if ((m_tileGrid->CellFlagsAtUnchecked(x, y) & IDX(CELL_FLAG_SOLID))
             && (x != tail.m_x || y != tail.m_y)) {
             continue;
         }

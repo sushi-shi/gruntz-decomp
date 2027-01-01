@@ -90,9 +90,8 @@ inline Coord ScreenTile(CDynamic* object) {
 }
 
 inline Coord ScreenTile(CGrunt* unit) {
-    Coord out;
     CDynamic* object = unit->GetSpriteObject();
-    out.Set(object->m_screenX, object->m_screenY);
+    Coord out(object->m_screenX, object->m_screenY);
     ScreenTile(&out);
     return out;
 }

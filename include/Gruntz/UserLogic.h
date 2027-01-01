@@ -6,8 +6,8 @@
 #include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/Logic.h>
 #include <Enums.h>
-#include <Gruntz/AniMgr.h>
 #include <Gruntz/AniAdvanceCursor.h>
+#include <Gruntz/AniMgr.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>

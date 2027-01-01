@@ -5,11 +5,7 @@
 #include <RectMacros.h>
 
 static inline Coord ScreenPosition(CDynamic* object) {
-    Coord out;
-    i32 y = object->m_screenY;
-    i32 x = object->m_screenX;
-    out.Set(x, y);
-    return out;
+    return Coord(object->m_screenX, object->m_screenY);
 }
 
 static inline RECT AttackTileNeighborhood(CGrunt* grunt) {

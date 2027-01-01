@@ -172,8 +172,11 @@ b32 CCompConAI::TrackAssignedEnemy(CGrunt* unit) {
     }
     CGrunt* target = FindAssignedEnemy(m_triggerMgr, unit);
     if (target != NULL) {
-        CDynamic* sprite = target->GetSpriteObject();
-        if (unit->IsPtInToolAA(sprite->m_screenX, sprite->m_screenY) != 0) {
+        if (unit->IsPtInToolAA(
+                target->GetSpriteObject()->m_screenX,
+                target->GetSpriteObject()->m_screenY
+            )
+            != 0) {
             unit->RecycleCoords();
             unit->SetArrivalCell(Coord(-1, -1));
             HandleUnitContact(unit, target);

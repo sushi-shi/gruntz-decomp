@@ -15,13 +15,11 @@ inline void CGrunt::RecycleCoords() {
         return;
     }
     POSITION n = CoordHead();
-    if (n != NULL) {
-        do {
-            Coord* coord = static_cast<Coord*>(m_coordList.GetNext(n));
-            if (coord != NULL) {
-                g_coordPool.Push(coord);
-            }
-        } while (n != NULL);
+    while (n != NULL) {
+        Coord* coord = static_cast<Coord*>(m_coordList.GetNext(n));
+        if (coord != NULL) {
+            g_coordPool.Push(coord);
+        }
     }
     m_coordList.RemoveAll();
 }
