@@ -7,13 +7,13 @@ class Font {
 public:
     Font();
     ~Font();
-    i32 AllocateMemory(i32 glyphCount);
+    b32 AllocateMemory(i32 glyphCount);
     void FreeMemory();
-    i32 LoadFont(CString szFileName);
-    i32 SaveFont(CString szFileName);
+    b32 LoadFont(CString szFileName);
+    b32 SaveFont(CString szFileName);
 
-    u8** GetGlyphBitmap(u8 character);
-    CSize& GetGlyphSize(CSize& sizeOut, u8 character);
+    u8*& GetGlyphBitmap(u8 character);
+    CSize GetGlyphSize(u8 character);
     void SetGlyphSize(u8 character, CSize glyphSize);
     i32 GetMaxHeight();
 
@@ -36,21 +36,21 @@ public:
     FontRenderer();
     ~FontRenderer();
     void SetFont(Font* font);
-    void SetColor(i32 color);
+    void SetColor(COLORREF color);
 
     CSize MeasureText(CString text);
 
     void
-    DrawGlyphRun(CString text, CDDSurface* surface, CRect clipRect, i32 x, i32 y, i32 blendGlyphs);
+    DrawGlyphRun(CString text, CDDSurface* surface, CRect clipRect, i32 x, i32 y, b32 blendGlyphs);
 
-    void DrawLine(CString text, CDDSurface* surface, i32 x, i32 y, i32 blendGlyphs);
+    void DrawLine(CString text, CDDSurface* surface, i32 x, i32 y, b32 blendGlyphs);
     void DrawLineClipped(
         CString text,
         CDDSurface* surface,
         CRect clipRect,
         i32 x,
         i32 y,
-        i32 blendGlyphs
+        b32 blendGlyphs
     );
 
     CSize MeasureWrapped(CString remainingText, CRect bounds);
@@ -59,8 +59,8 @@ public:
         CString remainingText,
         CDDSurface* surface,
         CRect bounds,
-        i32 blendGlyphs,
-        i32 centerText,
+        b32 blendGlyphs,
+        b32 centerText,
         i32 lineSpacing
     );
 
@@ -69,10 +69,8 @@ public:
     Font* m_font;
     COLORREF m_color;
 
-    i32 m_shadowEnabled;
-    i32 m_highlightEnabled;
+    b32 m_shadowEnabled;
+    b32 m_highlightEnabled;
 };
-
-#define SET_FONT_GLYPH_SIZE(character, glyphSize) m_glyphSizes[character] = glyphSize
 
 #endif // SRC_FONT_FONT_H

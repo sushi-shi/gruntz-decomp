@@ -87,6 +87,44 @@ names	method:FecEntry::Scramble	todo	deleted: our own accessors; the plain membe
 names	struct:FecArchiveHeader	keep	the two records of the file
 names	struct:FecEntry	keep	the two records of the file
 names	file:DDrawPolyFill.h	todo	deleted: it only included RasterVtx.h
+names	file:Font.h	keep	the font file and its renderer: the whole of one archive between NetMgr.lib and the FEC archive (config/link_archives.tsv, anon26)
+names	class:Font	keep	our name: a library class without RTTI or a jump. LithTech's later LithFont shares nothing with it
+names	class:FontRenderer	keep	our name: a library class without RTTI or a jump; draws and measures with the font it is given
+names	field:Font::m_glyphBitmaps	keep	fits every reader and writer
+names	field:Font::m_glyphCount	keep	fits every reader and writer
+names	field:Font::m_glyphSizes	keep	fits every reader and writer
+names	field:Font::m_maxHeight	keep	fits every reader and writer
+names	field:Font::m_storageAllocated	keep	fits every reader and writer
+names	field:FontRenderer::m_color	keep	fits every reader and writer
+names	field:FontRenderer::m_font	keep	fits every reader and writer
+names	field:FontRenderer::m_highlightEnabled	keep	fits every reader and writer
+names	field:FontRenderer::m_shadowEnabled	keep	fits every reader and writer
+names	global:g_largeFont	keep	Tools.cpp loads large.fnt, medium.fnt, small.fnt and tiny.fnt into them; the .bss order refutes all four spellings and 40,000 others
+names	global:g_mediumFont	keep	Tools.cpp loads large.fnt, medium.fnt, small.fnt and tiny.fnt into them; the .bss order refutes all four spellings and 40,000 others
+names	global:g_smallFont	keep	Tools.cpp loads large.fnt, medium.fnt, small.fnt and tiny.fnt into them; the .bss order refutes all four spellings and 40,000 others
+names	global:g_tinyFont	keep	Tools.cpp loads large.fnt, medium.fnt, small.fnt and tiny.fnt into them; the .bss order refutes all four spellings and 40,000 others
+names	macro:SET_FONT_GLYPH_SIZE	todo	deleted: two plain assignments, same bytes
+names	method:Font::AllocateMemory	keep	says what it does; library object without a jump, no name in any build
+names	method:Font::FreeMemory	keep	says what it does; library object without a jump, no name in any build
+names	method:Font::GetGlyphBitmap	keep	says what it does; library object without a jump, no name in any build
+names	method:Font::GetGlyphSize	keep	says what it does; library object without a jump, no name in any build
+names	method:Font::GetMaxHeight	keep	says what it does; library object without a jump, no name in any build
+names	method:Font::LoadFont	keep	says what it does; library object without a jump, no name in any build
+names	method:Font::SaveFont	keep	says what it does; library object without a jump, no name in any build
+names	method:Font::SetGlyphSize	keep	says what it does; library object without a jump, no name in any build
+names	method:FontRenderer::DrawGlyphRun	keep	says what it does; library object without a jump, no name in any build
+names	method:FontRenderer::DrawLine	keep	says what it does; library object without a jump, no name in any build
+names	method:FontRenderer::DrawLineClipped	keep	says what it does; library object without a jump, no name in any build
+names	method:FontRenderer::DrawWrapped	keep	says what it does; library object without a jump, no name in any build
+names	method:FontRenderer::LayoutWrapped	keep	says what it does; library object without a jump, no name in any build
+names	method:FontRenderer::MeasureText	keep	says what it does; library object without a jump, no name in any build
+names	method:FontRenderer::MeasureWrapped	keep	says what it does; library object without a jump, no name in any build
+names	method:FontRenderer::SetColor	keep	says what it does; library object without a jump, no name in any build
+names	method:FontRenderer::SetFont	keep	says what it does; library object without a jump, no name in any build
+names	file:FontBlendInline.h	keep	the two blend helpers of DrawGlyphRun
+names	function:BlendChannel	keep	weight one channel, one pixel by the coverage of a glyph byte
+names	function:BlendPixel16	keep	weight one channel, one pixel by the coverage of a glyph byte
+names	function:RunRightEdge	todo	deleted: x + clipRect.Width() gives the same bytes
 names	file:CImage.h	keep	named for its class, which RTTI proves
 names	field:CImage::m_anchorX	keep	half the size: the centre, which the position names
 names	field:CImage::m_anchorY	keep	half the size: the centre, which the position names
@@ -204,6 +242,7 @@ names	macro:bf_N@Blowfish.cpp	proven	surviving blowfish.cpp, word for word
 names	union:aword@Blowfish.cpp	proven	surviving blowfish.cpp, word for word
 names	file:CryptMgr.cpp	proven	lineage src-libs-cryptmgr-cryptmgr-cpp; NOLF's debug library names C:\proj\NOLF\lt2\lithshared\cryptmgr\CryptMgr.cpp
 names	file:FecCrypt.cpp	todo	rename FecMgr: CFecMgr fits retail's jump table, and a .FEC file is the movie container (Gruntz.FEC, GruntzLo.FEC), not an encrypted level (proposals)
+names	file:Font.cpp	keep	the font file and its renderer: the whole of one archive between NetMgr.lib and the FEC archive (config/link_archives.tsv, anon26)
 names	file:CImage.cpp	keep	named for its class, which RTTI proves
 names	function:SurfaceColorKey@CImage.cpp	keep	the key of a keyed image or -1; three callers, expanded in all of them
 names	file:FileImage.cpp	keep	the file formats of CDDSurface: one object of DDrawMgr.lib between DDRAWMGR.CPP and DIRPAL.CPP; no path or string names it
@@ -219,6 +258,9 @@ names	file:BitArrayStream.cpp	todo	move to src/ZTools: one object of the zTools 
 names	file:DebugTiming.cpp	todo	move to src/Wap32: the object arrives inside the span of the archive that holds GameWnd and GameApp (config/link_archives.tsv, anon07); the file name is ours (proposals)
 names	function:DebugTrace@DebugTiming.cpp	keep	formats and passes the text to OutputDebugString; no caller in retail, no name in any build, library object without a jump
 constants	unparsed:BlowfishPi.h	keep	the digits of pi of Blowfish's initial tables; they stand in blowfish.cpp now
+constants	return:c:FontBlendInline.h@F@BlendChannel#c#I#c#/via:CXX_STATIC_CAST_EXPR/+[0]//[0]/*[1]/-[0]	arithmetic	8-bit weights: cover and 255 - cover over 256
+constants	return:c:FontBlendInline.h@F@BlendChannel#c#I#c#/via:CXX_STATIC_CAST_EXPR/+[0]//[1]	arithmetic	8-bit weights: cover and 255 - cover over 256
+constants	return:c:FontBlendInline.h@F@BlendChannel#c#I#c#/via:CXX_STATIC_CAST_EXPR/+[1]//[1]	arithmetic	8-bit weights: cover and 255 - cover over 256
 constants	value:c:@S@CImage@FI@m_height	count/size	an empty image
 constants	value:c:@S@CImage@FI@m_width	count/size	an empty image
 constants	unparsed:FileImageParse.h	keep	return 0 of a function that returns b32, and a null test written NULL
@@ -284,6 +326,53 @@ constants	value:c:@S@FecArchiveHeader@FI@m_versionMinor	keep	a new archive: vers
 constants	value:c:FecCrypt.cpp@S@CFecMgr@F@AddFile#*1C#*I#*v#@enc/via:+[1]	arithmetic	terminator
 constants	value:c:FecCrypt.cpp@S@CFecMgr@F@AddFile#*1C#*I#*v#@slash/via:UNARY_OPERATOR	keep	CString::ReverseFind: not found
 constants	value:c:FecCrypt.cpp@S@CFecMgr@F@Lookup#i#@idx	keep	files are counted from 1
+constants	call:c:@S@CPoint@F@CPoint#I#I#:argument:1	keep	origin, and an empty size
+constants	call:c:@S@CPoint@F@CPoint#I#I#:argument:2	keep	origin, and an empty size
+constants	call:c:@S@CSize@F@CSize#I#I#:argument:1	keep	origin, and an empty size
+constants	call:c:@S@CSize@F@CSize#I#I#:argument:1/via:+[1]	arithmetic	one more than the last pixel
+constants	call:c:@S@CSize@F@CSize#I#I#:argument:2	keep	origin, and an empty size
+constants	call:c:@S@CSize@F@CSize#I#I#:argument:2/via:+[1]	arithmetic	one more than the last pixel
+constants	call:c:@S@CString@F@CString#C#I#:argument:2	count/size	a string of one character
+constants	call:c:@S@CString@F@GetAt#I#1:argument:1	keep	the first character
+constants	call:c:@S@CString@F@Left#I#1:argument:1/via:+[1]	arithmetic	lengths of a word with and without its separator
+constants	call:c:@S@CString@F@Right#I#1:argument:1/via:-[1]	arithmetic	lengths of a word with and without its separator
+constants	call:c:@S@CString@F@operator[]#I#1:argument:2	keep	the first character
+constants	call:c:@S@FontRenderer@F@DrawLine#$@S@CString#*$@S@CDDSurface#I#I#I#:argument:3/via:-[0]/+[1]//[1]	arithmetic	half, to centre the line
+constants	call:c:@S@FontRenderer@F@DrawLine#$@S@CString#*$@S@CDDSurface#I#I#I#:argument:3/via:-[1]//[1]	arithmetic	half, to centre the line
+constants	call:c:@S@FontRenderer@F@SetColor#I#:argument:1/via:CSTYLE_CAST_EXPR/|[0]/|[0]/CSTYLE_CAST_EXPR	sdk:RGB	black and white
+constants	call:c:@S@FontRenderer@F@SetColor#I#:argument:1/via:CSTYLE_CAST_EXPR/|[0]/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	sdk:RGB	black and white
+constants	call:c:@S@FontRenderer@F@SetColor#I#:argument:1/via:CSTYLE_CAST_EXPR/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	sdk:RGB	black and white
+constants	nodest:Font.cpp:DrawGlyphRun(CString, CDDSurface *, CRect, i32, i32, i32):trivial-function-literal	keep	a glyph byte of 0 is not drawn
+constants	operand(<):c:Font.cpp@S@Font@F@AllocateMemory#I#@glyphCount	keep	a font needs at least one glyph
+constants	return:c:@S@Font@F@AllocateMemory#I#	keep	boolean, b32 true/false now
+constants	return:c:@S@Font@F@LoadFont#$@S@CString#	keep	boolean, b32 true/false now
+constants	return:c:@S@Font@F@SaveFont#$@S@CString#	keep	boolean, b32 true/false now
+constants	value:c:@S@Font@FI@m_glyphCount	count/size	an empty font
+constants	value:c:@S@Font@FI@m_maxHeight	count/size	an empty font
+constants	value:c:@S@FontRenderer@FI@m_color/via:CSTYLE_CAST_EXPR/|[0]/|[0]/CSTYLE_CAST_EXPR	sdk:RGB	white
+constants	value:c:@S@FontRenderer@FI@m_color/via:CSTYLE_CAST_EXPR/|[0]/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	sdk:RGB	white
+constants	value:c:@S@FontRenderer@FI@m_color/via:CSTYLE_CAST_EXPR/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	sdk:RGB	white
+constants	value:c:@S@FontRenderer@FI@m_highlightEnabled	keep	boolean, b32 false now
+constants	value:c:@S@FontRenderer@FI@m_shadowEnabled	keep	boolean, b32 false now
+constants	value:c:@S@tagRECT@FI@top/via:-[0]/+[1]//[1]	arithmetic	half, to centre the text
+constants	value:c:@S@tagRECT@FI@top/via:-[1]//[1]	arithmetic	half, to centre the text
+constants	value:c:@S@tagSIZE@FI@cx	count/size	an empty size
+constants	value:c:@S@tagSIZE@FI@cy	count/size	an empty size
+constants	value:c:Font.cpp@S@Font@F@AllocateMemory#I#@glyphSize	count/size	an empty size
+constants	value:c:Font.cpp@S@Font@F@LoadFont#$@S@CString#@ar	keep	gone: the default buffer size of CArchive
+constants	value:c:Font.cpp@S@Font@F@SaveFont#$@S@CString#@ar	keep	gone: the default buffer size of CArchive
+constants	value:c:Font.cpp@S@FontRenderer@F@DrawGlyphRun#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@characterIndex/via:-[1]	arithmetic	halves, the last character, and a glyph byte of 0
+constants	value:c:Font.cpp@S@FontRenderer@F@DrawGlyphRun#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@coverage	arithmetic	halves, the last character, and a glyph byte of 0
+constants	value:c:Font.cpp@S@FontRenderer@F@DrawGlyphRun#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@destination/via:+[0]/+[1]//[1]	arithmetic	halves, the last character, and a glyph byte of 0
+constants	value:c:Font.cpp@S@FontRenderer@F@DrawLineClipped#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@x/via:+=	arithmetic	the shadow lies two pixels to the right
+constants	value:c:Font.cpp@S@FontRenderer@F@DrawLineClipped#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@x/via:-=	arithmetic	the shadow lies two pixels to the right
+constants	value:c:Font.cpp@S@FontRenderer@F@DrawWrapped#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@hasNewline	keep	boolean, b32 true/false now
+constants	value:c:Font.cpp@S@FontRenderer@F@DrawWrapped#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@newlineAfterWord	keep	boolean, b32 true/false now
+constants	value:c:Font.cpp@S@FontRenderer@F@DrawWrapped#$@S@CString#*$@S@CDDSurface#$@S@CRect#I#I#I#@x/via:-[0]/+[1]//[1]	arithmetic	halves, the last character, and a glyph byte of 0
+constants	value:c:Font.cpp@S@FontRenderer@F@LayoutWrapped#$@S@CString#$@S@CRect#*I#@hasNewline	keep	boolean, b32 true/false now
+constants	value:c:Font.cpp@S@FontRenderer@F@LayoutWrapped#$@S@CString#$@S@CRect#*I#@newlineAfterWord	keep	boolean, b32 true/false now
+constants	value:c:Font.cpp@S@FontRenderer@F@MeasureWrapped#$@S@CString#$@S@CRect#@hasNewline	keep	boolean, b32 true/false now
+constants	value:c:Font.cpp@S@FontRenderer@F@MeasureWrapped#$@S@CString#$@S@CRect#@newlineAfterWord	keep	boolean, b32 true/false now
 constants	call:c:@S@CRenderState@F@Init#*$@S@CWap#I#I#I#I#I#:argument:2	keep	no object id
 constants	call:c:@S@CRenderState@F@Init#*$@S@CWap#I#I#I#I#I#:argument:6	keep	no object flags: screen space
 constants	initializer:c:@g_bltFx	keep	zero-initialised

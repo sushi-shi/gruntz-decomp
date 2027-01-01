@@ -28,12 +28,12 @@ Font::~Font() {
 }
 
 RVA(0x00179720, 0x87)
-i32 Font::AllocateMemory(i32 glyphCount) {
+b32 Font::AllocateMemory(i32 glyphCount) {
     FreeMemory();
 
     m_glyphCount = glyphCount;
     if (glyphCount < 1) {
-        return 0;
+        return false;
     }
 
     m_glyphBitmaps = new u8*[m_glyphCount];
@@ -41,14 +41,12 @@ i32 Font::AllocateMemory(i32 glyphCount) {
 
     for (i32 i = 0; i < m_glyphCount; i++) {
         m_glyphBitmaps[i] = NULL;
-
-        CSize glyphSize(0, 0);
-        SET_FONT_GLYPH_SIZE(i, glyphSize);
+        m_glyphSizes[i] = CSize(0, 0);
     }
 
     m_maxHeight = 0;
     m_storageAllocated = true;
-    return 1;
+    return true;
 }
 
 RVA(0x001797b0, 0x71)
@@ -69,15 +67,15 @@ void Font::FreeMemory() {
 }
 
 RVA(0x00179830, 0x1b1)
-i32 Font::LoadFont(CString szFileName) {
+b32 Font::LoadFont(CString szFileName) {
     FreeMemory();
 
     CFile file;
-    if (!file.Open(szFileName, CFile::modeRead, NULL)) {
-        return 0;
+    if (!file.Open(szFileName, CFile::modeRead)) {
+        return false;
     }
 
-    CArchive ar(&file, CArchive::load, 0x1000, NULL);
+    CArchive ar(&file, CArchive::load);
 
     ar >> m_glyphCount;
     AllocateMemory(m_glyphCount);
@@ -97,19 +95,19 @@ i32 Font::LoadFont(CString szFileName) {
     }
     m_maxHeight = maxHeight;
 
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001799f0, 0x16d)
-i32 Font::SaveFont(CString szFileName) {
+b32 Font::SaveFont(CString szFileName) {
     CFile file;
-    if (!file.Open(szFileName, CFile::modeCreate | CFile::modeWrite, NULL)) {
-        return 0;
+    if (!file.Open(szFileName, CFile::modeCreate | CFile::modeWrite)) {
+        return false;
     }
 
-    CArchive ar(&file, CArchive::store, 0x1000, NULL);
+    CArchive ar(&file, CArchive::store);
 
     ar << m_glyphCount;
 
@@ -122,25 +120,24 @@ i32 Font::SaveFont(CString szFileName) {
     ar.Close();
     file.Close();
 
-    return 1;
+    return true;
 }
 
 RVA(0x00179b60, 0x12)
-u8** Font::GetGlyphBitmap(u8 character) {
-    return &m_glyphBitmaps[character];
+u8*& Font::GetGlyphBitmap(u8 character) {
+    return m_glyphBitmaps[character];
 }
 
 RVA(0x00179b80, 0x22)
-CSize& Font::GetGlyphSize(CSize& sizeOut, u8 character) {
-    sizeOut = m_glyphSizes[character];
-    return sizeOut;
+CSize Font::GetGlyphSize(u8 character) {
+    return m_glyphSizes[character];
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00179bb0, 0x1e)
 void Font::SetGlyphSize(u8 character, CSize glyphSize) {
-    SET_FONT_GLYPH_SIZE(character, glyphSize);
+    m_glyphSizes[character] = glyphSize;
 }
 
 RVA(0x00179bd0, 0x4)
@@ -152,8 +149,8 @@ RVA(0x00179be0, 0x14)
 FontRenderer::FontRenderer() {
     m_font = NULL;
     m_color = RGB(255, 255, 255);
-    m_highlightEnabled = 0;
-    m_shadowEnabled = 0;
+    m_highlightEnabled = false;
+    m_shadowEnabled = false;
 }
 
 RVA(0x00179c00, 0x1)
@@ -165,12 +162,12 @@ void FontRenderer::SetFont(Font* font) {
 }
 
 RVA(0x00179c20, 0xa)
-void FontRenderer::SetColor(i32 color) {
+void FontRenderer::SetColor(COLORREF color) {
     m_color = color;
 }
 
 RVA(0x00179c30, 0xdb)
-void FontRenderer::DrawLine(CString text, CDDSurface* surface, i32 x, i32 y, i32 blendGlyphs) {
+void FontRenderer::DrawLine(CString text, CDDSurface* surface, i32 x, i32 y, b32 blendGlyphs) {
     CSize textExtent = MeasureText(text);
     if (m_font == NULL) {
         return;
@@ -189,9 +186,9 @@ void FontRenderer::DrawLineClipped(
     CRect clipRect,
     i32 x,
     i32 y,
-    i32 blendGlyphs
+    b32 blendGlyphs
 ) {
-    i32 savedColor = m_color;
+    COLORREF savedColor = m_color;
     if (m_highlightEnabled) {
         SetColor(RGB(255, 255, 255));
         DrawGlyphRun(text, surface, clipRect, x, y, blendGlyphs);
@@ -215,7 +212,7 @@ void FontRenderer::DrawGlyphRun(
     CRect clipRect,
     i32 x,
     i32 y,
-    i32 blendGlyphs
+    b32 blendGlyphs
 ) {
     if (m_font == NULL) {
         return;
@@ -233,19 +230,16 @@ void FontRenderer::DrawGlyphRun(
         return;
     }
 
-    if (RunRightEdge(clipRect, x) > surface->GetWidth()) {
-        clipRect.right = clipRect.right + clipRect.Width() + x - surface->GetWidth();
+    if (x + clipRect.Width() > surface->GetWidth()) {
+        clipRect.right += x + clipRect.Width() - surface->GetWidth();
     }
     if (y + clipRect.Height() > surface->GetHeight()) {
-        clipRect.bottom = clipRect.bottom + clipRect.Height() + y - surface->GetHeight();
+        clipRect.bottom += y + clipRect.Height() - surface->GetHeight();
     }
 
     CSize measuredExtent = MeasureText(text);
-    {
-        CRect textBounds(CPoint(0, 0), measuredExtent);
-        if (!clipRect.IntersectRect(&clipRect, &textBounds)) {
-            return;
-        }
+    if (!clipRect.IntersectRect(&clipRect, &CRect(CPoint(0, 0), measuredExtent))) {
+        return;
     }
     CLAMP_UPPER_INPLACE(clipRect.right, measuredExtent.cx);
     CLAMP_UPPER_INPLACE(clipRect.bottom, measuredExtent.cy);
@@ -261,12 +255,7 @@ void FontRenderer::DrawGlyphRun(
     i32 red = GetRValue(m_color);
     i32 green = GetGValue(m_color);
     i32 blue = GetBValue(m_color);
-    u16 packedColor =
-        (static_cast<u8>((static_cast<u8>(red) >> static_cast<u8>(g_dwRightShiftR)))
-         << g_dwLeftShiftR)
-        | (static_cast<u8>((static_cast<u8>(green) >> static_cast<u8>(g_dwRightShiftG)))
-           << g_dwLeftShiftG)
-        | (static_cast<u8>(blue) >> static_cast<u8>(g_dwRightShiftB));
+    u16 packedColor = PackPalEntry16(red, green, blue);
 
     i32 rightClipPixels = 0;
     i32 firstGlyphColumn = 0;
@@ -275,9 +264,8 @@ void FontRenderer::DrawGlyphRun(
         i32 previousWidth = 0;
         firstCharacterIndex = 0;
         while (cumulativeWidth < clipRect.left) {
-            CSize glyphExtent;
             previousWidth = cumulativeWidth;
-            cumulativeWidth += m_font->GetGlyphSize(glyphExtent, text[firstCharacterIndex]).cx;
+            cumulativeWidth += m_font->GetGlyphSize(text[firstCharacterIndex]).cx;
             firstCharacterIndex++;
         }
         --firstCharacterIndex;
@@ -290,15 +278,10 @@ void FontRenderer::DrawGlyphRun(
     cumulativeWidth = 0;
 
     if (clipRect.right != measuredExtent.cx) {
-        i32 scanIndex = 0;
         endCharacterIndex = 0;
-        if (clipRect.right >= 0) {
-            do {
-                CSize glyphExtent;
-                cumulativeWidth += m_font->GetGlyphSize(glyphExtent, text[scanIndex]).cx;
-                scanIndex++;
-            } while (cumulativeWidth <= clipRect.right);
-            endCharacterIndex = scanIndex;
+        while (cumulativeWidth <= clipRect.right) {
+            cumulativeWidth += m_font->GetGlyphSize(text[endCharacterIndex]).cx;
+            endCharacterIndex++;
         }
         rightClipPixels = cumulativeWidth - clipRect.right;
     } else {
@@ -307,8 +290,7 @@ void FontRenderer::DrawGlyphRun(
 
     for (i32 characterIndex = firstCharacterIndex; characterIndex < endCharacterIndex;
          characterIndex++) {
-        CSize glyphExtent;
-        measuredExtent = m_font->GetGlyphSize(glyphExtent, text[characterIndex]);
+        measuredExtent = m_font->GetGlyphSize(text[characterIndex]);
         i32 row;
         i32 col;
         i32 clippedGlyphWidth;
@@ -317,7 +299,7 @@ void FontRenderer::DrawGlyphRun(
         } else {
             clippedGlyphWidth = measuredExtent.cx;
         }
-        u8* glyphBitmap = m_font->GetGlyphBitmap(text[characterIndex])[0];
+        u8* glyphBitmap = m_font->GetGlyphBitmap(text[characterIndex]);
         if (blendGlyphs) {
             for (row = clipRect.top; row < clipRect.bottom; row++) {
                 u16* destination = pixels + ((row - clipRect.top + drawPosition.y) * pitchBytes) / 2
@@ -325,11 +307,12 @@ void FontRenderer::DrawGlyphRun(
                 for (col = firstGlyphColumn; col < clippedGlyphWidth; col++) {
                     u8 coverage = glyphBitmap[row * measuredExtent.cx + col];
 
-                    if (coverage == 0) {
-                    } else if (coverage != UCHAR_MAX) {
-                        *destination = BlendPixel16(*destination, coverage, red, green, blue);
-                    } else {
-                        *destination = packedColor;
+                    if (coverage != 0) {
+                        if (coverage != UCHAR_MAX) {
+                            *destination = BlendPixel16(*destination, coverage, red, green, blue);
+                        } else {
+                            *destination = packedColor;
+                        }
                     }
                     destination++;
                 }
@@ -358,8 +341,8 @@ void FontRenderer::DrawWrapped(
     CString remainingText,
     CDDSurface* surface,
     CRect bounds,
-    i32 blendGlyphs,
-    i32 centerText,
+    b32 blendGlyphs,
+    b32 centerText,
     i32 lineSpacing
 ) {
     i32 lineAdvance = m_font->GetMaxHeight() + lineSpacing;
@@ -378,10 +361,10 @@ void FontRenderer::DrawWrapped(
             break;
         }
 
-        i32 hasNewline = 0;
+        b32 hasNewline = false;
         for (i32 characterIndex = 0; characterIndex < textLength; characterIndex++) {
             if (remainingText[characterIndex] == '\n') {
-                hasNewline = 1;
+                hasNewline = true;
                 break;
             }
         }
@@ -409,7 +392,7 @@ void FontRenderer::DrawWrapped(
             line = "";
         } else {
             i32 wordLength = 0;
-            i32 newlineAfterWord = 0;
+            b32 newlineAfterWord = false;
 
             while (wordLength < remainingText.GetLength()) {
                 u8 character = remainingText[wordLength];
@@ -419,7 +402,7 @@ void FontRenderer::DrawWrapped(
                 wordLength++;
             }
             if (wordLength < remainingText.GetLength() && remainingText[wordLength] == '\n') {
-                newlineAfterWord = 1;
+                newlineAfterWord = true;
             }
             CString word;
             if (newlineAfterWord) {
@@ -523,22 +506,15 @@ void FontRenderer::DrawWrapped(
 
 RVA(0x0017ac50, 0xbd)
 CSize FontRenderer::MeasureText(CString text) {
-    CSize textExtent;
-
-    CSize glyphExtent;
-    glyphExtent.cy = 0;
-    i32 characterIndex = 0;
-    i32 textWidth = 0;
+    CSize extent(0, 0);
     if (m_font == NULL) {
         return CSize(0, 0);
     }
-    for (; characterIndex < text.GetLength(); characterIndex++) {
-        u8 character = text[characterIndex];
-
-        textWidth += m_font->GetGlyphSize(glyphExtent, character).cx;
+    for (i32 i = 0; i < text.GetLength(); i++) {
+        extent.cx += m_font->GetGlyphSize(text[i]).cx;
     }
-    textExtent = CSize(textWidth, m_font->GetMaxHeight());
-    return textExtent;
+    extent.cy = m_font->GetMaxHeight();
+    return extent;
 }
 
 // @early-stop
@@ -556,10 +532,10 @@ CSize FontRenderer::MeasureWrapped(CString remainingText, CRect bounds) {
             break;
         }
 
-        i32 hasNewline = 0;
+        b32 hasNewline = false;
         for (i32 characterIndex = 0; characterIndex < textLength; characterIndex++) {
             if (remainingText[characterIndex] == '\n') {
-                hasNewline = 1;
+                hasNewline = true;
                 break;
             }
         }
@@ -576,7 +552,7 @@ CSize FontRenderer::MeasureWrapped(CString remainingText, CRect bounds) {
             }
         } else {
             i32 wordLength = 0;
-            i32 newlineAfterWord = 0;
+            b32 newlineAfterWord = false;
 
             while (wordLength < remainingText.GetLength()) {
                 u8 character = remainingText[wordLength];
@@ -586,7 +562,7 @@ CSize FontRenderer::MeasureWrapped(CString remainingText, CRect bounds) {
                 wordLength++;
             }
             if (wordLength < remainingText.GetLength() && remainingText[wordLength] == '\n') {
-                newlineAfterWord = 1;
+                newlineAfterWord = true;
             }
             CString word = remainingText.Left(wordLength + 1);
 
@@ -656,10 +632,10 @@ CSize FontRenderer::LayoutWrapped(CString remainingText, CRect bounds, i32* outC
             break;
         }
 
-        i32 hasNewline = 0;
+        b32 hasNewline = false;
         for (i32 characterIndex = 0; characterIndex < textLength; characterIndex++) {
             if (remainingText[characterIndex] == '\n') {
-                hasNewline = 1;
+                hasNewline = true;
                 break;
             }
         }
@@ -675,7 +651,7 @@ CSize FontRenderer::LayoutWrapped(CString remainingText, CRect bounds, i32* outC
             line = "";
         } else {
             i32 wordLength = 0;
-            i32 newlineAfterWord = 0;
+            b32 newlineAfterWord = false;
 
             while (wordLength < remainingText.GetLength()) {
                 u8 character = remainingText[wordLength];
@@ -685,7 +661,7 @@ CSize FontRenderer::LayoutWrapped(CString remainingText, CRect bounds, i32* outC
                 wordLength++;
             }
             if (wordLength < remainingText.GetLength() && remainingText[wordLength] == '\n') {
-                newlineAfterWord = 1;
+                newlineAfterWord = true;
             }
             CString word = remainingText.Left(wordLength + 1);
 
