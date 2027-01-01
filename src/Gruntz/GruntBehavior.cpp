@@ -707,19 +707,13 @@ inline void CGrunt::AdvanceAlongFacing() {
 static inline i32 OppositeGridIndex(i32 index) {
     switch (index) {
         case GRUNT_DIRECTION_GRID_LOW:
-            index = GRUNT_DIRECTION_GRID_HIGH;
-            break;
+            return GRUNT_DIRECTION_GRID_HIGH;
         case GRUNT_DIRECTION_GRID_HIGH:
-            index = GRUNT_DIRECTION_GRID_LOW;
-            break;
+            return GRUNT_DIRECTION_GRID_LOW;
         default:
-            break;
+            return index;
     }
-    return index;
 }
-
-// @early-stop
-// The first arm takes one scratch register more in front of the opposite direction.
 RVA(0x0005ecd0, 0x4f3)
 void CGrunt::FinalizeStep(char* name) {
     CMovingLogic::FinalizeStep(name);
