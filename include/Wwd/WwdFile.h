@@ -14,8 +14,6 @@ GZ_ENUM_FORWARD_SPLIT(WwdPlaneFlags, u32);
 class CImageSet;
 
 typedef u8 Bytef;
-typedef u32 uLong;
-typedef u32 uLongf;
 
 GZ_ENUM_CONST_BEGIN(WwdFormatConstants)
     WWD_PLANE_HEADER_SIZE = 0xa0
@@ -146,8 +144,6 @@ struct WwdTileDescTable {
 };
 
 class CArchiver;
-
-extern "C" i32 uncompress(Bytef* dest, uLongf* destLen, const Bytef* source, uLong sourceLen);
 
 class WwdFile {
 public:

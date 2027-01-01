@@ -22,7 +22,6 @@
 #include <Wap32/CoordUnset.h>
 #include <Wap32/Object.h>
 #include <Wap32/TileGeometry.h>
-#include <Wap32/WapCompress.h>
 #include <Wwd/MoveFlags.h>
 #include <Wwd/MoveMode.h>
 #include <Wwd/WwdFile.h>
@@ -30,6 +29,7 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include <zlib.h>
 
 RVA(0x0015ccd0, 0x118)
 CGameLevel::CGameLevel(CWap* owner, i32 id, i32 flags)
@@ -1559,7 +1559,7 @@ i32 __stdcall WwdFile_CompressMainBlock(
         return 0;
     }
     unsigned long outLen = destCap;
-    return WapCompress(dest, &outLen, src, srcLen) == 0 ? static_cast<i32>(outLen) : 0;
+    return compress(dest, &outLen, src, srcLen) == 0 ? static_cast<i32>(outLen) : 0;
 }
 
 // @dead-code

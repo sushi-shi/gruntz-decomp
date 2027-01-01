@@ -96,6 +96,11 @@ source = "vendor/zlib-1.0.4/uncompr.c"
 flags = "c"
 
 [[unit]]
+unit = "compress"
+source = "vendor/zlib-1.0.4/compress.c"
+flags = "c"
+
+[[unit]]
 unit = "gamewnd"
 source = "src/Wap32/GameWnd.cpp"
 flags = "cpp"
@@ -672,10 +677,23 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "dircellmethods"
-source = "src/Gruntz/DirCellMethods.cpp"
+unit = "direction"
+source = "src/Gruntz/Direction.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
+
+[[unit]]
+unit = "edit_attribs"
+source = "src/Gruntz/Edit_Attribs.cpp"
+flags = "cpp-rtti"
+pch = "gruntz"
+
+[[unit]]
+unit = "edit_rects"
+source = "src/Gruntz/Edit_Rects.cpp"
+flags = "cpp-rtti"
+pch = "gruntz"
+
 [[unit]]
 unit = "font"
 source = "src/Font/Font.cpp"
@@ -697,12 +715,6 @@ pch = "gruntz"
 [[unit]]
 unit = "battlezunitstep"
 source = "src/Gruntz/BattlezUnitStep.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
-
-[[unit]]
-unit = "battlezspecialanim"
-source = "src/Gruntz/BattlezSpecialAnim.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -1417,10 +1429,6 @@ source = "src/Gruntz/ConMgr.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
-[[unit]]
-unit = "wapcompress"
-source = "src/Wap32/WapCompress.cpp"
-flags = "cpp"
 [[unit]]
 unit = "customworlddialog"
 source = "src/Gruntz/CustomWorldDialog.cpp"

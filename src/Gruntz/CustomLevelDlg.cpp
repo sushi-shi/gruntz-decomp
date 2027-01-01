@@ -32,6 +32,11 @@ RVA_DYNINIT(0x00017fb0, 0x17, NW)
 RVA_DYNINIT(0x00017fe0, 0x5, None)
 RVA_DYNINIT(0x00018000, 0x1a, None)
 
+RVA(0x00018030, 0x56)
+CBattlezDlgCustom::CBattlezDlgCustom(CWnd* pParent) : CDialog(IDD, pParent) {}
+
+RVA_COMPGEN(0x000180b0, 0x1e, ??_GCBattlezDlgCustom@@UAEPAXI@Z)
+
 RVA(0x000180e0, 0x23f)
 void CBattlezDlgCustom::DoDataExchange(CDataExchange* pDX) {
     CListBox* list = static_cast<CListBox*>(GetDlgItem(IDC_CUSTOM_MAP_LIST));

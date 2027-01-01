@@ -5,6 +5,7 @@
 # so their claims carry the exact size, like RVA(rva, size) does for game code).
 rva	name	unit	size
 0x185320	_uncompress	uncompr	0x8d
+0x1853b0	_compress	compress	0xa6
 0x185a10	_inflateReset	inflate	0x44
 0x185a60	_inflateEnd	inflate	0x4d
 0x185ab0	_inflateInit2_	inflate	0x10e

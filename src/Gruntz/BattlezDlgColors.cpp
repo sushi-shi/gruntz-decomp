@@ -99,7 +99,3 @@ RVA(0x00017d40, 0x8)
 void CBattlezDlgColors::OnOkCommand() {
     OnOK();
 }
-
-RVA(0x00018030, 0x56)
-CBattlezDlgCustom::CBattlezDlgCustom(CWnd* pParent) : CDialog(195, pParent) {}
-RVA_COMPGEN(0x000180b0, 0x1e, ??_GCBattlezDlgCustom@@UAEPAXI@Z)

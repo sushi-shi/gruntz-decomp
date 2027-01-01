@@ -185,3 +185,47 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
     }
     return true;
 }
+
+RVA(0x00034460, 0x3fc)
+b32 CCompConAI::CanIssueAiOrders(CGrunt* unit) {
+    if (unit == NULL) {
+        return false;
+    }
+    if (!IsGruntAtSavedScreenPos(unit)) {
+        return false;
+    }
+    if (unit->IsEntranceCommitted() == false) {
+        return false;
+    }
+    if (unit->IsDeathAnimationStarted() != false) {
+        return false;
+    }
+    if (unit->IsBusy() != false) {
+        return false;
+    }
+    if (unit->IsInCombat() != false) {
+        return false;
+    }
+
+    if (unit->IsAnimationAct("I")) {
+        return false;
+    }
+    if (unit->IsAnimationAct("G")) {
+        return false;
+    }
+    if (unit->IsAnimationAct("L")) {
+        return false;
+    }
+    if (unit->IsAnimationAct("P")) {
+        return false;
+    }
+    if (unit->IsAnimationAct("J")) {
+        return false;
+    }
+    if (unit->IsAnimationAct("C")) {
+        return false;
+    }
+    return !unit->IsAnimationAct("R");
+}
+
+RVA_COMPGEN(0x00034960, 0x24, ?handle_inl@zErrHandling@@QBEXPBDH@Z)
