@@ -84,3 +84,4 @@ Filled from `gruntz names-in-front` on the lane's final source:
   `Init` does not change with the count; it waits for the accessor above.
 - `faderflat`: no count turns `RenderFrame` exact (99.27 now and with half of
   the counts).
+- `faderlight`: no count turns `RenderFrame` exact (99.44 now, 98.53 to 99.44).
