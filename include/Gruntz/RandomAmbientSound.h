@@ -15,16 +15,16 @@ class CRandomAmbientSound : public CAmbientSound {
 public:
     virtual void Update(i32 x, i32 y, b32 immediate) OVERRIDE;
 
-    void InitCycleTiming(
-        i32 playDurationMin,
-        i32 playDurationMax,
-        i32 silenceDurationMin,
-        i32 silenceDurationMax
+    void SetTimes(
+        unsigned long playDurationMin,
+        unsigned long playDurationMax,
+        unsigned long silenceDurationMin,
+        unsigned long silenceDurationMax
     );
 
-    CRange<i32> m_playDuration;
-    CRange<i32> m_silenceDuration;
-    i32 m_countdownMs;
+    CRange<unsigned long> m_playDuration;
+    CRange<unsigned long> m_silenceDuration;
+    unsigned long m_countdownMs;
     b32 m_playPhase;
 };
 

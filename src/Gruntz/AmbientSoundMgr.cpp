@@ -27,29 +27,44 @@
 #include <math.h>
 #include <new>
 
+GZ_ENUM_CONST_BEGIN(AmbientSoundConstants)
+    AMBIENT_FADE_MS = 1000,
+    AMBIENT_AUDIBLE_RANGE_PX = 640
+GZ_ENUM_CONST_END(AmbientSoundConstants)
+
+GZ_ENUM_CONST_BEGIN(AmbientSoundLogicState)
+    AMBIENT_SOUND_UNPLACED = 0,
+    AMBIENT_SOUND_PLACED = 5
+GZ_ENUM_CONST_END(AmbientSoundLogicState)
+
+GZ_ENUM_CONST_BEGIN(AmbientSoundKind)
+    AMBIENT_SOUND_KIND_GLOBAL = 1,
+    AMBIENT_SOUND_KIND_POSITIONED = 2
+GZ_ENUM_CONST_END(AmbientSoundKind)
+
 DATA(0x0022990c)
-i32 g_posSoundReq;
+static i32 s_ambientSoundKind;
 
 RVA(0x0000b5e0, 0x29)
-i32 CAmbientSoundMgr::Init(CSoundMgr* cueRegistry, i32 masterVolume) {
-    if (cueRegistry == NULL) {
-        return 0;
+b32 CAmbientSoundMgr::Init(CSoundMgr* soundMgr, i32 masterVolume) {
+    if (soundMgr == NULL) {
+        return false;
     }
-    m_cueRegistry = cueRegistry;
+    m_soundMgr = soundMgr;
     m_masterVolume = masterVolume;
     m_enabled = true;
     m_listenerX = 0;
     m_listenerY = 0;
-    return 1;
+    return true;
 }
 
 RVA(0x0000b620, 0x26)
 void CAmbientSoundMgr::Term() {
-    if (m_cueRegistry != NULL && m_cueRegistry->GetSoundStream() != NULL) {
-        m_cueRegistry->GetSoundStream()->ClearVolumeRamps();
+    if (m_soundMgr != NULL && m_soundMgr->GetSoundStream() != NULL) {
+        m_soundMgr->GetSoundStream()->ClearVolumeRamps();
     }
     RemoveAll();
-    m_cueRegistry = NULL;
+    m_soundMgr = NULL;
 }
 
 RVA(0x0000b660, 0x2b)
@@ -78,7 +93,7 @@ CAmbientSound* CAmbientSoundMgr::Add(
     if (obj == NULL) {
         return NULL;
     }
-    if (obj->Init(m_cueRegistry, key, volumeLevel, m_masterVolume, region, volumeScale) == 0) {
+    if (obj->Init(m_soundMgr, key, volumeLevel, m_masterVolume, region, volumeScale) == false) {
         delete obj;
         return NULL;
     }
@@ -102,7 +117,7 @@ CAmbientSound* CAmbientSoundMgr::Add(
     if (obj == NULL) {
         return NULL;
     }
-    if (obj->Init(sound, volumeLevel, m_masterVolume, region, volumeScale) == 0) {
+    if (obj->Init(sound, volumeLevel, m_masterVolume, region, volumeScale) == false) {
         delete obj;
         return NULL;
     }
@@ -124,7 +139,7 @@ CAmbientPosSound* CAmbientSoundMgr::AddPos(
     if (obj == NULL) {
         return NULL;
     }
-    if (obj->Init(m_cueRegistry, key, volumeLevel, m_masterVolume, position, volumeScale) == 0) {
+    if (obj->Init(m_soundMgr, key, volumeLevel, m_masterVolume, position, volumeScale) == false) {
         delete obj;
         return NULL;
     }
@@ -148,7 +163,7 @@ CAmbientPosSound* CAmbientSoundMgr::AddPos(
     if (obj == NULL) {
         return NULL;
     }
-    if (obj->Init(sound, volumeLevel, m_masterVolume, position, volumeScale) == 0) {
+    if (obj->Init(sound, volumeLevel, m_masterVolume, position, volumeScale) == false) {
         delete obj;
         return NULL;
     }
@@ -170,21 +185,21 @@ CRandomAmbientSound* CAmbientSoundMgr::AddRandom(
     unsigned long silenceDurationMax,
     unsigned long unused
 ) {
-    if (static_cast<u32>(playDurationMax) < static_cast<u32>(playDurationMin)) {
+    if (playDurationMax < playDurationMin) {
         return NULL;
     }
-    if (static_cast<u32>(silenceDurationMax) < static_cast<u32>(silenceDurationMin)) {
+    if (silenceDurationMax < silenceDurationMin) {
         return NULL;
     }
     CRandomAmbientSound* obj = new CRandomAmbientSound;
     if (obj == NULL) {
         return NULL;
     }
-    if (obj->Init(m_cueRegistry, key, volumeLevel, m_masterVolume, region, volumeScale) == 0) {
+    if (obj->Init(m_soundMgr, key, volumeLevel, m_masterVolume, region, volumeScale) == false) {
         delete obj;
         return NULL;
     }
-    obj->InitCycleTiming(playDurationMin, playDurationMax, silenceDurationMin, silenceDurationMax);
+    obj->SetTimes(playDurationMin, playDurationMax, silenceDurationMin, silenceDurationMax);
     obj->m_listNode = m_list.AddTail(obj);
     return obj;
 }
@@ -208,11 +223,11 @@ CRandomAmbientSound* CAmbientSoundMgr::AddRandom(
     if (obj == NULL) {
         return NULL;
     }
-    if (obj->Init(sound, volumeLevel, m_masterVolume, region, volumeScale) == 0) {
+    if (obj->Init(sound, volumeLevel, m_masterVolume, region, volumeScale) == false) {
         delete obj;
         return NULL;
     }
-    obj->InitCycleTiming(playDurationMin, playDurationMax, silenceDurationMin, silenceDurationMax);
+    obj->SetTimes(playDurationMin, playDurationMax, silenceDurationMin, silenceDurationMax);
     obj->m_listNode = m_list.AddTail(obj);
     return obj;
 }
@@ -220,8 +235,8 @@ CRandomAmbientSound* CAmbientSoundMgr::AddRandom(
 RVA(0x0000bc30, 0x3a)
 void CAmbientSoundMgr::SetMasterVolume(i32 masterVolume) {
     m_masterVolume = masterVolume;
-    if (m_cueRegistry->GetSoundStream() != NULL) {
-        m_cueRegistry->GetSoundStream()->ClearVolumeRamps();
+    if (m_soundMgr->GetSoundStream() != NULL) {
+        m_soundMgr->GetSoundStream()->ClearVolumeRamps();
     }
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
@@ -234,15 +249,14 @@ void CAmbientSoundMgr::SetMasterVolume(i32 masterVolume) {
 
 RVA(0x0000bc80, 0x44)
 void CAmbientSoundMgr::StopAll() {
-    if (m_cueRegistry != NULL && m_cueRegistry->GetSoundStream() != NULL) {
-        m_cueRegistry->GetSoundStream()->ClearVolumeRamps();
+    if (m_soundMgr != NULL && m_soundMgr->GetSoundStream() != NULL) {
+        m_soundMgr->GetSoundStream()->ClearVolumeRamps();
     }
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
         CAmbientSound* sound = static_cast<CAmbientSound*>(m_list.GetNext(pos));
-        if (sound != NULL && sound->m_sound != NULL) {
-            sound->m_sound->Stop();
-            sound->m_isPlaying = false;
+        if (sound != NULL) {
+            sound->Stop();
         }
     }
 }
@@ -258,7 +272,7 @@ void CAmbientSoundMgr::Resume() {
         }
     }
 
-    m_cueRegistry->TickVolumeRamps();
+    m_soundMgr->TickVolumeRamps();
 }
 
 RVA(0x0000bd60, 0x4b)
@@ -273,27 +287,27 @@ void CAmbientSoundMgr::SetPosition(i32 x, i32 y) {
         }
     }
 
-    m_cueRegistry->TickVolumeRamps();
+    m_soundMgr->TickVolumeRamps();
 }
 
 RVA(0x0000bdd0, 0x53)
-i32 CAmbientSound::Init(
-    CSoundMgr* cueRegistry,
+b32 CAmbientSound::Init(
+    CSoundMgr* soundMgr,
     const char* key,
     i32 volumeLevel,
     i32 masterVolume,
     RECT* region,
     i32 volumeScale
 ) {
-    CSound* cue = cueRegistry->FindCue(key);
+    CSound* cue = soundMgr->FindCue(key);
     if (cue == NULL) {
-        return 0;
+        return false;
     }
     return Init(cue->GetSound(), volumeLevel, masterVolume, region, volumeScale);
 }
 
 RVA(0x0000be50, 0x8f)
-i32 CAmbientSound::Init(
+b32 CAmbientSound::Init(
     CDirectSoundBuffer* sound,
     i32 volumeLevel,
     i32 masterVolume,
@@ -301,7 +315,7 @@ i32 CAmbientSound::Init(
     i32 volumeScale
 ) {
     if (sound == NULL) {
-        return 0;
+        return false;
     }
     m_sound = sound;
     m_volumeLevel = volumeLevel;
@@ -309,18 +323,17 @@ i32 CAmbientSound::Init(
     m_volumeScale = volumeScale;
     m_panPercent = 0;
     m_isPlaying = false;
-    RECT* p = &m_primaryRegion;
     if (region != NULL) {
-        *p = *region;
+        m_primaryRegion = *region;
     } else {
-        p->left = COORD_UNSET;
+        m_primaryRegion.left = COORD_UNSET;
     }
-    if (p->left == 0 && m_primaryRegion.top == 0 && m_primaryRegion.right == 0
+    if (m_primaryRegion.left == 0 && m_primaryRegion.top == 0 && m_primaryRegion.right == 0
         && m_primaryRegion.bottom == 0) {
-        p->left = COORD_UNSET;
+        m_primaryRegion.left = COORD_UNSET;
     }
     m_secondaryRegion.left = COORD_UNSET;
-    return 1;
+    return true;
 }
 
 RVA(0x0000bf10, 0x72)
@@ -328,183 +341,136 @@ void CAmbientSound::SetMasterVolume(i32 masterVolume) {
     if (m_masterVolume == masterVolume) {
         return;
     }
-    i32 mult = m_volumeLevel;
     m_masterVolume = masterVolume;
-    i32 v = ScaleVolume(mult);
-    m_sound->SetVolumePercent(v);
+    SetVolume(m_volumeLevel);
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0000bfb0, 0xa9)
-void CAmbientSound::StartPlayback() {
-    CDirectSoundBuffer* sound = m_sound;
-    i32 pos = m_volumeLevel;
-    if (sound == NULL) {
+void CAmbientSound::Restart() {
+    i32 volumeLevel = m_volumeLevel;
+    if (m_sound == NULL || m_isPlaying != false) {
         return;
     }
-    if (m_isPlaying != false) {
-        return;
-    }
-    if (g_gameReg->IsSoundEnabled() == false) {
-        return;
-    }
-    if (g_gameReg->m_worldSounds->m_enabled == false) {
+    if (g_gameReg->IsSoundEnabled() == false || g_gameReg->m_worldSounds->IsEnabled() == false) {
         return;
     }
     m_sound->ApplyAndPlay(1, m_panPercent, 0, true);
-    m_volumeLevel = pos;
-    i32 v = ScaleVolume(pos);
-    m_sound->SetVolumePercent(v);
-    m_volumeLevel = pos;
+    SetVolume(volumeLevel);
+    m_volumeLevel = volumeLevel;
     m_isPlaying = true;
 }
 
 RVA(0x0000c090, 0x118)
 void CAmbientSound::Update(i32 x, i32 y, b32 immediate) {
-    i32 inRange;
     if (m_primaryRegion.left == COORD_UNSET) {
-
         if (m_isPlaying != false) {
             return;
         }
-        CDirectSoundBuffer* sound = m_sound;
-        i32 lvl = m_volumeLevel;
-        if (sound == NULL) {
+        i32 volumeLevel = m_volumeLevel;
+        if (m_sound == NULL || volumeLevel == 0) {
             return;
         }
-        if (lvl == 0) {
+        if (g_gameReg->IsSoundEnabled() == false
+            || g_gameReg->m_worldSounds->IsEnabled() == false) {
             return;
         }
-        if (g_gameReg->IsSoundEnabled() == false) {
-            return;
-        }
-        if (g_gameReg->m_worldSounds->m_enabled == false) {
-            return;
-        }
-        sound->ApplyAndPlay(1, m_panPercent, 0, true);
-        SetVolumeLevel(0x64, 0, false);
-        m_volumeLevel = 0x64;
+        m_sound->ApplyAndPlay(1, m_panPercent, 0, true);
+        SetVolume(VOLUME_PCT_MAX, 0, false);
+        m_volumeLevel = VOLUME_PCT_MAX;
         m_isPlaying = true;
         return;
     }
 
-    if (x > m_primaryRegion.left && x < m_primaryRegion.right && y > m_primaryRegion.top
-        && y < m_primaryRegion.bottom) {
-        inRange = 1;
-    } else if (m_secondaryRegion.left != COORD_UNSET && x > m_secondaryRegion.left
-               && x < m_secondaryRegion.right && y > m_secondaryRegion.top
-               && y < m_secondaryRegion.bottom) {
-        inRange = 1;
-    } else {
-        inRange = 0;
-    }
-
+    b32 inRange = IsInRegion(x, y);
     if (m_isPlaying == false) {
-
-        if (inRange == 0) {
+        if (inRange == false) {
             return;
         }
-        if (g_gameReg->IsSoundEnabled() == false) {
-            return;
-        }
-        if (g_gameReg->m_worldSounds->m_enabled == false) {
+        if (g_gameReg->IsSoundEnabled() == false
+            || g_gameReg->m_worldSounds->IsEnabled() == false) {
             return;
         }
         if (immediate != false) {
-            if (m_sound == NULL) {
-                return;
+            if (m_sound != NULL) {
+                m_sound->ApplyAndPlay(1, m_panPercent, 0, true);
+                SetVolume(VOLUME_PCT_MAX, 0, false);
+                m_volumeLevel = VOLUME_PCT_MAX;
+                m_isPlaying = true;
             }
-            m_sound->ApplyAndPlay(1, m_panPercent, 0, true);
-            SetVolumeLevel(0x64, 0, false);
-            m_volumeLevel = 0x64;
-            m_isPlaying = true;
         } else {
-            FadePlayback(true, 0x64, 0x3e8);
+            SetPlaying(true, VOLUME_PCT_MAX, AMBIENT_FADE_MS);
         }
-    } else {
-
-        if (inRange != 0) {
-            return;
-        }
-        FadePlayback(false, 0, 0x3e8);
+    } else if (inRange == false) {
+        SetPlaying(false, 0, AMBIENT_FADE_MS);
     }
 }
 
 RVA(0x0000c200, 0x7e)
-i32 CAmbientSound::SetVolumeLevel(i32 volumeLevel, i32 rampMs, b32 stopAndRewind) {
+void CAmbientSound::SetVolume(i32 volumeLevel, unsigned long rampMs, b32 stopAndRewind) {
     m_volumeLevel = volumeLevel;
-    i32 v = ScaleVolume(volumeLevel);
+    i32 volumePct = GetScaledVolume();
     if (rampMs == 0) {
-        return m_sound->SetVolumePercent(v);
+        m_sound->SetVolumePercent(volumePct);
+    } else {
+        m_sound->RampVolumeTo(volumePct, rampMs, stopAndRewind);
     }
-    return m_sound->RampVolumeTo(v, rampMs, stopAndRewind);
 }
 
 RVA(0x0000c2a0, 0x19e)
-void CAmbientSound::FadePlayback(b32 startPlaying, i32 volumeLevel, i32 rampMs) {
+void CAmbientSound::SetPlaying(b32 playing, i32 volumeLevel, unsigned long rampMs) {
     if (m_sound == NULL) {
         return;
     }
-    if (startPlaying != false) {
-
+    if (playing != false) {
         if (m_isPlaying != false) {
             return;
         }
-        if (g_gameReg->IsSoundEnabled() == false) {
-            return;
-        }
-        if (g_gameReg->m_worldSounds->m_enabled == false) {
+        if (g_gameReg->IsSoundEnabled() == false
+            || g_gameReg->m_worldSounds->IsEnabled() == false) {
             return;
         }
         if (rampMs == 0) {
             m_sound->ApplyAndPlay(1, m_panPercent, 0, true);
-            m_volumeLevel = volumeLevel;
-            i32 v = ScaleVolume(volumeLevel);
-            m_sound->SetVolumePercent(v);
+            SetVolume(volumeLevel);
         } else {
             m_sound->ApplyAndPlay(1, m_panPercent, 0, true);
-            m_volumeLevel = volumeLevel;
-            i32 v = ScaleVolume(volumeLevel);
-            m_sound->RampVolumeTo(v, rampMs, false);
+            RampVolume(volumeLevel, rampMs, false);
         }
         m_volumeLevel = volumeLevel;
         m_isPlaying = true;
-        return;
-    }
-
-    if (m_isPlaying == false) {
-        return;
-    }
-    if (rampMs == 0) {
-        m_sound->Stop();
+    } else {
+        if (m_isPlaying == false) {
+            return;
+        }
+        if (rampMs == 0) {
+            m_sound->Stop();
+        } else {
+            RampVolume(0, rampMs, true);
+        }
         m_isPlaying = false;
-        return;
     }
-    m_volumeLevel = 0;
-    i32 v = ScaleVolume(m_volumeLevel);
-    m_sound->RampVolumeTo(v, rampMs, true);
-    m_isPlaying = false;
 }
 
 RVA(0x0000c4b0, 0x53)
-i32 CAmbientPosSound::Init(
-    CSoundMgr* cueRegistry,
+b32 CAmbientPosSound::Init(
+    CSoundMgr* soundMgr,
     const char* key,
     i32 volumeLevel,
     i32 masterVolume,
     POINT* position,
     i32 volumeScale
 ) {
-    CSound* cue = cueRegistry->FindCue(key);
+    CSound* cue = soundMgr->FindCue(key);
     if (cue == NULL) {
-        return 0;
+        return false;
     }
     return Init(cue->GetSound(), volumeLevel, masterVolume, position, volumeScale);
 }
 
 RVA(0x0000c530, 0x51)
-i32 CAmbientPosSound::Init(
+b32 CAmbientPosSound::Init(
     CDirectSoundBuffer* sound,
     i32 volumeLevel,
     i32 masterVolume,
@@ -512,10 +478,10 @@ i32 CAmbientPosSound::Init(
     i32 volumeScale
 ) {
     if (sound == NULL) {
-        return 0;
+        return false;
     }
     if (position == NULL) {
-        return 0;
+        return false;
     }
     m_sound = sound;
     m_volumeLevel = volumeLevel;
@@ -524,7 +490,7 @@ i32 CAmbientPosSound::Init(
     m_volumeScale = volumeScale;
     m_isPlaying = false;
     m_position = *position;
-    return 1;
+    return true;
 }
 
 RVA(0x0000c5b0, 0x1df)
@@ -532,7 +498,7 @@ void CAmbientPosSound::Update(i32 x, i32 y, b32 immediate) {
     i32 dx = abs(m_position.x - x);
     i32 dy = abs(m_position.y - y);
     i32 dist2 = SQR(dx) + SQR(dy);
-    if (dx > 0x280 || dy > 0x280) {
+    if (dx > AMBIENT_AUDIBLE_RANGE_PX || dy > AMBIENT_AUDIBLE_RANGE_PX) {
         if (m_sound != NULL && m_isPlaying != false) {
             m_sound->Stop();
             m_isPlaying = false;
@@ -541,15 +507,15 @@ void CAmbientPosSound::Update(i32 x, i32 y, b32 immediate) {
     }
 
     i32 dist = static_cast<i32>(sqrt(static_cast<double>(dist2)));
-    i32 vol = 0x64 - dist / 12;
-    if (vol > 0x64) {
-        vol = 0x64;
+    i32 vol = VOLUME_PCT_MAX - dist / 12;
+    if (vol > VOLUME_PCT_MAX) {
+        vol = VOLUME_PCT_MAX;
     } else if (vol < 0) {
         vol = 0;
     }
     i32 pan = dx / 4;
-    if (pan > 0x64) {
-        pan = 0x64;
+    if (pan > 100) {
+        pan = 100;
     } else if (pan < 0) {
         pan = 0;
     }
@@ -557,39 +523,25 @@ void CAmbientPosSound::Update(i32 x, i32 y, b32 immediate) {
         pan = -pan;
     }
 
-    {
-        m_volumeLevel = vol;
-        i32 v = ScaleVolume(vol);
-        m_sound->SetVolumePercent(v);
-    }
+    SetVolume(vol);
     m_panPercent = pan;
     m_sound->SetPanPercent(pan);
 
-    if (m_isPlaying != false) {
+    if (m_isPlaying != false || m_sound == NULL) {
         return;
     }
-    if (m_sound == NULL) {
-        return;
-    }
-    if (g_gameReg->IsSoundEnabled() == false) {
-        return;
-    }
-    if (g_gameReg->m_worldSounds->m_enabled == false) {
+    if (g_gameReg->IsSoundEnabled() == false || g_gameReg->m_worldSounds->IsEnabled() == false) {
         return;
     }
     m_sound->ApplyAndPlay(1, m_panPercent, 0, true);
-    {
-        m_volumeLevel = vol;
-        i32 v = ScaleVolume(vol);
-        m_sound->SetVolumePercent(v);
-    }
+    SetVolume(vol);
     m_volumeLevel = vol;
     m_isPlaying = true;
 }
 
 RVA(0x0000c810, 0x18)
 i32 GlobalAmbientSound(CDynamic* obj) {
-    g_posSoundReq = 1;
+    s_ambientSoundKind = AMBIENT_SOUND_KIND_GLOBAL;
     return AmbientSound(obj);
 }
 
@@ -597,7 +549,7 @@ RVA(0x0000c840, 0x13d)
 i32 AmbientSound(CDynamic* obj) {
     CLogic* record = obj->GetLogicRecord();
     CSprite* sprite = static_cast<CSprite*>(obj);
-    if (record->m_eventCode == 0) {
+    if (record->m_eventCode == AMBIENT_SOUND_UNPLACED) {
         obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
         obj->Hide();
         if (record->GetDispatch() == GlobalAmbientSound) {
@@ -605,20 +557,20 @@ i32 AmbientSound(CDynamic* obj) {
         } else {
             obj->ClearFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
         }
-        CSound* layer = sprite->m_soundCue;
-        if (layer && g_gameReg) {
-            RECT rc;
-            CopyRect(&rc, &obj->m_area);
+        CSound* cue = sprite->m_soundCue;
+        if (cue != NULL && g_gameReg != NULL) {
+            RECT region;
+            CopyRect(&region, &obj->m_area);
             if (record->m_minX > 0 || record->m_maxX > 0) {
-                SetRect(&rc, record->m_minX, record->m_minY, record->m_maxX, record->m_maxY);
+                SetRect(&region, record->m_minX, record->m_minY, record->m_maxX, record->m_maxY);
             }
-            if (g_gameReg->m_worldSounds) {
+            if (g_gameReg->m_worldSounds != NULL) {
                 CAmbientSound* placed;
                 if (obj->m_extent.top > 0) {
                     placed = g_gameReg->m_worldSounds->AddRandom(
-                        layer->GetSound(),
-                        0x64,
-                        &rc,
+                        cue->GetSound(),
+                        VOLUME_PCT_MAX,
+                        &region,
                         obj->GetDamage(),
                         obj->m_extent.left,
                         obj->m_extent.top,
@@ -627,85 +579,91 @@ i32 AmbientSound(CDynamic* obj) {
                         0
                     );
                 } else {
-                    placed = g_gameReg->m_worldSounds
-                                 ->Add(layer->GetSound(), 0x64, &rc, obj->GetDamage(), 0);
+                    placed =
+                        g_gameReg->m_worldSounds
+                            ->Add(cue->GetSound(), VOLUME_PCT_MAX, &region, obj->GetDamage(), 0);
                 }
-                if (placed && obj->m_switchRect.top > 0) {
+                if (placed != NULL && obj->m_switchRect.top > 0) {
                     placed->m_secondaryRegion = obj->m_switchRect;
                 }
             }
         }
         obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
-        record->SetEventCode(5);
+        record->SetEventCode(AMBIENT_SOUND_PLACED);
     }
     return 1;
 }
 
 RVA(0x0000c9d0, 0x18)
 i32 AmbientPosSound(CDynamic* obj) {
-    g_posSoundReq = 2;
+    s_ambientSoundKind = AMBIENT_SOUND_KIND_POSITIONED;
     return SpotAmbientSound(obj);
+}
+
+inline void CAmbientSoundMgr::Remove(CAmbientSound* sound) {
+    sound->Stop();
+    if (sound->m_listNode != NULL) {
+        m_list.RemoveAt(sound->m_listNode);
+        delete sound;
+    }
 }
 
 RVA(0x0000ca00, 0xf0)
 i32 SpotAmbientSound(CDynamic* obj) {
     CLogic* record = obj->GetLogicRecord();
     CSprite* sprite = static_cast<CSprite*>(obj);
-    i32 state = record->m_eventCode;
-    if (state != 0) {
-        if (state != AMBIENT_SOUND_ACTIVE) {
-            return 1;
-        }
-        CAmbientPosSound* sound = record->m_positionedSound;
-        if (sound == NULL) {
-            return 1;
-        }
-
-        CAmbientSoundMgr* set = g_gameReg->m_worldSounds;
-        if (sound->m_sound != NULL) {
-            sound->m_sound->Stop();
-            sound->m_isPlaying = false;
-        }
-        if (sound->m_listNode != NULL) {
-            set->m_list.RemoveAt(sound->m_listNode);
-            delete sound;
-        }
-        record->m_positionedSound = NULL;
-        record->SetEventCode(0);
-        return 1;
-    }
-
-    obj->Hide();
-    obj->m_flags =
-        (obj->m_flags & ~IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE))
-        | IDX(WWD_GAME_OBJECT_FLAG_NO_HIT | WWD_GAME_OBJECT_FLAG_DISPATCH_LEAVE_ACTIVE_REGION);
-    record->m_positionedSound = NULL;
-    CSound* layer = sprite->m_soundCue;
-    if (layer != NULL && g_gameReg != NULL) {
-
-        CAmbientSoundMgr* set = g_gameReg->m_worldSounds;
-        if (set != NULL) {
-            POINT pt;
-            pt.x = obj->m_screenX;
-            pt.y = obj->m_screenY;
-
-            CAmbientPosSound* v = set->AddPos(layer->GetSound(), 0x64, &pt, obj->GetDamage(), 0);
-            if (v != NULL) {
-                record->m_positionedSound = v;
+    switch (record->m_eventCode) {
+        case AMBIENT_SOUND_UNPLACED: {
+            obj->Hide();
+            obj->AddFlags(
+                IDX(WWD_GAME_OBJECT_FLAG_NO_HIT | WWD_GAME_OBJECT_FLAG_DISPATCH_LEAVE_ACTIVE_REGION)
+            );
+            obj->ClearFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
+            record->m_positionedSound = NULL;
+            CSound* cue = sprite->m_soundCue;
+            if (cue != NULL && g_gameReg != NULL) {
+                CAmbientSoundMgr* worldSounds = g_gameReg->m_worldSounds;
+                if (worldSounds != NULL) {
+                    POINT position;
+                    position.x = obj->m_screenX;
+                    position.y = obj->m_screenY;
+                    CAmbientPosSound* placed = worldSounds->AddPos(
+                        cue->GetSound(),
+                        VOLUME_PCT_MAX,
+                        &position,
+                        obj->GetDamage(),
+                        0
+                    );
+                    if (placed != NULL) {
+                        record->m_positionedSound = placed;
+                    }
+                }
             }
+            record->SetEventCode(AMBIENT_SOUND_PLACED);
+            break;
+        }
+        case ACT_LEAVE_ACTIVE_REGION: {
+            CAmbientPosSound* sound = record->m_positionedSound;
+            if (sound != NULL) {
+                g_gameReg->m_worldSounds->Remove(sound);
+                record->m_positionedSound = NULL;
+                record->SetEventCode(AMBIENT_SOUND_UNPLACED);
+            }
+            break;
         }
     }
-    record->SetEventCode(5);
     return 1;
 }
 
-// @early-stop
 RVA(0x0000cb30, 0x168)
 void CRandomAmbientSound::Update(i32 x, i32 y, b32 immediate) {
-
-    if (IsListenerInRange(x, y) == false) {
+    b32 inRange = false;
+    if (m_primaryRegion.left == COORD_UNSET || IsInRegion(x, y)) {
+        inRange = true;
+    }
+    if (inRange == false) {
         if (m_isPlaying != false && m_sound != NULL) {
-            SetVolumeLevel(0, 0x3e8, true);
+            SetVolume(0, AMBIENT_FADE_MS, true);
             m_isPlaying = false;
         }
         m_playPhase = false;
@@ -723,15 +681,20 @@ void CRandomAmbientSound::Update(i32 x, i32 y, b32 immediate) {
 
     m_playPhase ^= 1;
     if (m_playPhase != false) {
-        i32 r = RandRange(g_gameReg, m_playDuration.GetMin(), m_playDuration.GetMax());
-        m_countdownMs = r;
-        i32 half = Min(0x3e8, static_cast<i32>(static_cast<u32>(r) >> 1));
-        FadePlayback(true, 0x64, half);
+        m_countdownMs = RandRange(g_gameReg, m_playDuration.GetMin(), m_playDuration.GetMax());
+        i32 fadeMs = m_countdownMs / 2;
+        if (fadeMs > AMBIENT_FADE_MS) {
+            fadeMs = AMBIENT_FADE_MS;
+        }
+        SetPlaying(true, VOLUME_PCT_MAX, fadeMs);
     } else {
-        i32 r = RandRange(g_gameReg, m_silenceDuration.GetMin(), m_silenceDuration.GetMax());
-        m_countdownMs = r;
-        i32 half = Min(0x3e8, static_cast<i32>(static_cast<u32>(r) >> 1));
-        FadePlayback(false, 0x64, half);
+        m_countdownMs =
+            RandRange(g_gameReg, m_silenceDuration.GetMin(), m_silenceDuration.GetMax());
+        i32 fadeMs = m_countdownMs / 2;
+        if (fadeMs > AMBIENT_FADE_MS) {
+            fadeMs = AMBIENT_FADE_MS;
+        }
+        SetPlaying(false, VOLUME_PCT_MAX, fadeMs);
     }
 }
 
@@ -742,15 +705,14 @@ i32 CGruntzMgr::GetRandomNumber() {
 }
 
 RVA(0x0000cd70, 0xe5)
-void CRandomAmbientSound::InitCycleTiming(
-    i32 playDurationMin,
-    i32 playDurationMax,
-    i32 silenceDurationMin,
-    i32 silenceDurationMax
+void CRandomAmbientSound::SetTimes(
+    unsigned long playDurationMin,
+    unsigned long playDurationMax,
+    unsigned long silenceDurationMin,
+    unsigned long silenceDurationMax
 ) {
     m_playDuration.Set(playDurationMin, playDurationMax);
     m_silenceDuration.Set(silenceDurationMin, silenceDurationMax);
-    i32 countdown = RandRange(playDurationMin, playDurationMax);
+    m_countdownMs = RandRange(playDurationMin, playDurationMax);
     m_playPhase = true;
-    m_countdownMs = countdown;
 }

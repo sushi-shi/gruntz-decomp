@@ -3,14 +3,8 @@
 
 #include <rva.h>
 
-#include <Enums.h>
-
-GZ_ENUM_CONST_BEGIN(AmbientSoundActState)
-    AMBIENT_SOUND_ACTIVE = 0x1e
-GZ_ENUM_CONST_END(AmbientSoundActState)
-
 #include <Dsndmgr/DirectSoundBuffer.h>
-#include <Enums.h>
+#include <Dsndmgr/VolumeScale.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/UserLogic.h>
@@ -24,7 +18,7 @@ class CAmbientSound : public CUserBase {
 public:
     CAmbientSound() {
         m_sound = NULL;
-        m_volumeLevel = 0x64;
+        m_volumeLevel = VOLUME_PCT_MAX;
         m_isPlaying = false;
         m_listNode = NULL;
     }
@@ -34,55 +28,67 @@ public:
         m_listNode = NULL;
     }
 
-    i32 ScaleVolume(i32 volumeLevel) {
+    i32 GetScaledVolume() const {
         i32 scale = m_masterVolume;
         if (scale > 5) {
-            scale -= 0xf;
+            scale -= 15;
         }
-        i32 volume = (scale * volumeLevel) / 100;
+        i32 volume = (scale * m_volumeLevel) / 100;
         if (m_volumeScale > 0) {
             volume = (volume * m_volumeScale) / 100;
         }
-        return LTCLAMP(volume, 0, 0x64);
+        return LTCLAMP(volume, 0, VOLUME_PCT_MAX);
     }
 
-    b32 IsListenerInRange(i32 x, i32 y) const {
-        i32 firstBoxLeft = m_primaryRegion.left;
-        b32 inBox = false;
-        if (firstBoxLeft == COORD_UNSET) {
-            inBox = true;
-        } else if (x > firstBoxLeft && x < m_primaryRegion.right && y > m_primaryRegion.top
-                   && y < m_primaryRegion.bottom) {
-            inBox = true;
-        } else {
-            i32 secondBoxLeft = m_secondaryRegion.left;
-            if (secondBoxLeft != COORD_UNSET && x > secondBoxLeft && x < m_secondaryRegion.right
-                && y > m_secondaryRegion.top && y < m_secondaryRegion.bottom) {
-                inBox = true;
-            }
+    b32 IsInRegion(i32 x, i32 y) const {
+        if (x > m_primaryRegion.left && x < m_primaryRegion.right && y > m_primaryRegion.top
+            && y < m_primaryRegion.bottom) {
+            return true;
         }
-        return inBox;
+        if (m_secondaryRegion.left != COORD_UNSET && x > m_secondaryRegion.left
+            && x < m_secondaryRegion.right && y > m_secondaryRegion.top
+            && y < m_secondaryRegion.bottom) {
+            return true;
+        }
+        return false;
     }
 
-    i32 SetVolumeLevel(i32 volumeLevel, i32 rampMs, b32 stopAndRewind);
+    void Stop() {
+        if (m_sound != NULL) {
+            m_sound->Stop();
+            m_isPlaying = false;
+        }
+    }
+
+    void SetVolume(i32 volumeLevel) {
+        m_volumeLevel = volumeLevel;
+        m_sound->SetVolumePercent(GetScaledVolume());
+    }
+
+    void RampVolume(i32 volumeLevel, unsigned long rampMs, b32 stopAndRewind) {
+        m_volumeLevel = volumeLevel;
+        m_sound->RampVolumeTo(GetScaledVolume(), rampMs, stopAndRewind);
+    }
+
+    void SetVolume(i32 volumeLevel, unsigned long rampMs, b32 stopAndRewind);
 
     virtual void Update(i32 x, i32 y, b32 immediate);
 
-    void FadePlayback(b32 startPlaying, i32 volumeLevel, i32 rampMs);
+    void SetPlaying(b32 playing, i32 volumeLevel, unsigned long rampMs);
 
-    void StartPlayback();
+    void Restart();
 
     void SetMasterVolume(i32 masterVolume);
 
-    i32 Init(
-        CSoundMgr* cueRegistry,
+    b32 Init(
+        CSoundMgr* soundMgr,
         const char* key,
         i32 volumeLevel,
         i32 masterVolume,
         RECT* region,
         i32 volumeScale
     );
-    i32 Init(
+    b32 Init(
         CDirectSoundBuffer* sound,
         i32 volumeLevel,
         i32 masterVolume,
@@ -105,15 +111,15 @@ class CAmbientPosSound : public CAmbientSound {
 public:
     virtual void Update(i32 x, i32 y, b32 immediate) OVERRIDE;
 
-    i32 Init(
-        CSoundMgr* cueRegistry,
+    b32 Init(
+        CSoundMgr* soundMgr,
         const char* key,
         i32 volumeLevel,
         i32 masterVolume,
         POINT* position,
         i32 volumeScale
     );
-    i32 Init(
+    b32 Init(
         CDirectSoundBuffer* sound,
         i32 volumeLevel,
         i32 masterVolume,
