@@ -48,21 +48,18 @@ goes through it.
 
 ## External symbols
 
-Retail's table held 12,330 to 12,378 external names; ours holds 87 to 135
-more (`gruntz verify thunk-order --externals`). The library members are the
-same and every function of the command-line objects has its jump, so the
-surplus is data, or functions of the archived objects.
+Retail's table held 12,330 to 12,378 external names, and ours is inside that
+range (`gruntz verify thunk-order --externals`). The joint check of the names in
+[jump-table-names-families.md](cleanup-proposals/jump-table-names-families.md)
+narrows it to 12,373 to 12,378, which would be some 20 more than we have.
 
-- While we have more, our table has more buckets than retail's and a few
-  proven names stand in another slot (`why` `retail's number of external
-  symbols` in the exact link's table).
-- 105 globals have external linkage although no header declares them and only
-  their own file uses them (`linkage` `extern`, `declared` `0` in
-  `config/reviews/globals.tsv`; `cheatmgr`, `config_audio`,
-  `customworlddialog` and the error-text buffers of the
-  libraries have the most). `static` on them alone would close the gap. The
-  image does not say which of them were static; the `.bss` order does not
-  change with it.
+- So nothing asks for more statics. Over a hundred globals have external linkage
+  although only their own file uses them (`linkage` `extern`, `declared` `0` in
+  `config/reviews/globals.tsv`); made static together they would leave the range.
+- If names are missing, the first place to look is a file whose variables we
+  hold as statics although either linkage compiles alike, such as the 24 of
+  `SF.cpp`. The image does not say which, and the `.bss` order does not change
+  with the linkage.
 
 ## Source: what the objects ask the libraries for
 

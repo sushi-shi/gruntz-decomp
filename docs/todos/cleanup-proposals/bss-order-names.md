@@ -124,7 +124,6 @@ decides nothing about the code, but the source is wrong:
 | `dsnderr`, `dinmgr2error` | `= FALSE` on the four flags: with `ddrawmgrerror` and `netmgrerror` four units have log, message box, beep, debugger in the order of the setter's parameters |
 | `netmgrerror` | `= ""` on `g_szCode` and `g_szMsg`, which stand behind the flags |
 | `imagepolyclip` | no initialiser on the scalars in front of `g_rasterEdgeL`, unless the four vertex arrays have one |
-| `ehctdt` | `= 0` on `zErrHandler::ndh`: it stands behind `dl` against the order of the two names |
 
 ## Not found
 

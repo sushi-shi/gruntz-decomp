@@ -160,7 +160,7 @@ The `room` rows of the unused storage are of two kinds.
   and 1,161 in `multimgr`, 1,088 in `multiplayer`, 68 behind
   `g_staticSampleBytes`, and the single words behind `g_cfgWord`,
   `g_disableAudio`, `g_connectMulti`, `g_backView`, `g_sfDevice`, `g_pApp`,
-  `s_minScrollSpeed` and `zMinErr::ef`. The word-sized ones can be a variable of
+  and `s_minScrollSpeed`. The word-sized ones can be a variable of
   eight bytes that only its first half is read of. No row shows a length of ours
   that is wrong: nothing of ours is longer than retail's, and no array with a
   known element size gets a whole number of elements.
@@ -174,11 +174,8 @@ new here, all leads:
 | ours | fits | window | chance | tries |
 | :-- | :-- | :-- | --: | --: |
 | `g_battlezWandUseChanceDenominator` | `g_nWandUseChance` (985) | 915..1023 | 11% | 11 in that style |
-| `g_battlezClaimTargetCol`, `...Row` | `g_nClaimTileCol` (741), `g_nClaimTileRow` (1016); `g_nTileCol` (641), `g_nTileRow` (902) | 424..1023, rising, in front of the wand's | 17% | 15 |
+| `g_battlezClaimTarget`, one `CPoint` | `g_ptClaimTile` (658), `g_ptClaimTarget` (450), `g_ptTarget` (534) | 424..1023, in front of the wand's | 59% | 8 |
 | `g_battlezClaimSearchActive` | `g_bSearching` (270), `g_bClaimActive` (137) | 87..385 | 29% | 15 |
 | `g_curPlayer` | `s_nCurPlayer` (149); `g_nCurPlayer` does not fit | 87..385 | 29% | 2 |
 | `g_screenShakeEndTime` | `s_nScreenShakeEnd` (641), `s_dwScreenShakeEndTime` (631) | 424..661 | 23% | 12 |
 | `g_serialCounter` | `s_nSyncCount` (810), `s_nSerialCounter` (851) | 575..1023 | 44% | 11 |
-
-`g_nClaimTileRow` (1016) and `g_nWandUseChance` (985) exclude each other:
-the wand's variable stands behind the row's.
