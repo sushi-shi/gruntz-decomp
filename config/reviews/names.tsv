@@ -114,8 +114,8 @@ field:TranType::A	field	TranType::A	include/ButeMgr/TranType.h	2	ours				9ba1c98
 field:TranType::ActionType	field	TranType::ActionType	include/ButeMgr/TranType.h	1	ours				9ba1c9811af7	pending	
 field:TranType::B	field	TranType::B	include/ButeMgr/TranType.h	1	ours				9ba1c9811af7	pending	
 struct:TranType	struct	TranType	include/ButeMgr/TranType.h	1	lineage	bute-scanner-source-layer		not judged: no destructor or default constructor has a jump	a5ee181f5fc7	auto:lineage	
-file:ComOutRef.h	file	ComOutRef.h	include/ComOutRef.h	7	ours				0797d24802be	pending	
-class:ComOutRef	class	ComOutRef	include/ComOutRef.h	7	ours			not judged: no destructor or default constructor has a jump	d135f3c28a53	pending	
+file:ComOutRef.h	file	ComOutRef.h	include/ComOutRef.h	8	ours				0797d24802be	pending	
+class:ComOutRef	class	ComOutRef	include/ComOutRef.h	6	ours			not judged: no destructor or default constructor has a jump	d135f3c28a53	pending	
 field:ComOutRef::m_asTyped	field	ComOutRef::m_asTyped	include/ComOutRef.h	0	ours				3100a0f18750	pending	
 field:ComOutRef::m_asVoid	field	ComOutRef::m_asVoid	include/ComOutRef.h	0	ours				3100a0f18750	pending	
 function:PtrOut	function	PtrOut	include/ComOutRef.h	0	ours			not judged: no retail address	dd2765b553ce	pending	
@@ -1420,378 +1420,375 @@ method:CDibPal::SetPos	method	CDibPal::SetPos	include/DibMgr/DibPal.h	4	lineage	
 method:CDibPal::Term	method	CDibPal::Term	include/DibMgr/DibPal.h	1	lineage	src-libs-dibmgr-dibpal-h		not judged: library object	9db88e9a41b3	auto:lineage	
 struct:DIB_LOGPAL256_struct	struct	DIB_LOGPAL256_struct	include/DibMgr/DibPal.h	0	lineage	src-libs-dibmgr-dibpal-h		not judged: no destructor or default constructor has a jump	575cb99303da	auto:lineage	
 typedef:DIB_LOGPAL256	typedef	DIB_LOGPAL256	include/DibMgr/DibPal.h	2	lineage	src-libs-dibmgr-dibpal-h			c3d1914ee633	auto:lineage	
-file:DinInputConstants.h	file	DinInputConstants.h	include/DinMgr2/DinInputConstants.h	3	ours				b9d3ab7b54f8	pending	
-enumerator:DINPUT_STATE_PRESSED	enumerator	DINPUT_STATE_PRESSED	include/DinMgr2/DinInputConstants.h	30	ours				6fbc77bb9e21	pending	
-enumerator:JOYSTICK_AXIS_MAX	enumerator	JOYSTICK_AXIS_MAX	include/DinMgr2/DinInputConstants.h	1	ours				6fbc77bb9e21	pending	
-enumerator:JOYSTICK_AXIS_MIN	enumerator	JOYSTICK_AXIS_MIN	include/DinMgr2/DinInputConstants.h	1	ours				6fbc77bb9e21	pending	
-enumerator:JOYSTICK_DEADZONE_50_PERCENT	enumerator	JOYSTICK_DEADZONE_50_PERCENT	include/DinMgr2/DinInputConstants.h	2	ours				6fbc77bb9e21	pending	
-enumerator:KEYBOARD_STATE_BUFFER_SIZE	enumerator	KEYBOARD_STATE_BUFFER_SIZE	include/DinMgr2/DinInputConstants.h	2	ours				6fbc77bb9e21	pending	
+file:DinInputConstants.h	file	DinInputConstants.h	include/DinMgr2/DinInputConstants.h	3	ours				b9d3ab7b54f8	keep	named for what it holds
+enumerator:DINPUT_STATE_PRESSED	enumerator	DINPUT_STATE_PRESSED	include/DinMgr2/DinInputConstants.h	30	ours				6fbc77bb9e21	keep	fits every use
+enumerator:JOYSTICK_AXIS_MAX	enumerator	JOYSTICK_AXIS_MAX	include/DinMgr2/DinInputConstants.h	1	ours				6fbc77bb9e21	keep	fits every use
+enumerator:JOYSTICK_AXIS_MIN	enumerator	JOYSTICK_AXIS_MIN	include/DinMgr2/DinInputConstants.h	1	ours				6fbc77bb9e21	keep	fits every use
+enumerator:JOYSTICK_DEADZONE_50_PERCENT	enumerator	JOYSTICK_DEADZONE_50_PERCENT	include/DinMgr2/DinInputConstants.h	2	ours				6fbc77bb9e21	keep	fits every use
+enumerator:KEYBOARD_STATE_BUFFER_SIZE	enumerator	KEYBOARD_STATE_BUFFER_SIZE	include/DinMgr2/DinInputConstants.h	2	ours				6fbc77bb9e21	keep	fits every use
 file:DirectInputMgr.h	file	DirectInputMgr.h	include/DinMgr2/DirectInputMgr.h	21	ours				abb37e0d8720	keep	inferred: named after its class, which the jump table names (was DirectInputMgr2.h)
 class:CDirectInputMgr	class	CDirectInputMgr	include/DinMgr2/DirectInputMgr.h	35	ours			fits	10d5111522f6	keep	inferred: jump table, the destructor fits and CControlMgr::Init(CDirectInputMgr*, int) does
-class:CGameDevice	class	CGameDevice	include/DinMgr2/DirectInputMgr.h	43	ours			not judged: no destructor or default constructor has a jump	10d5111522f6	pending	
-class:CInputDevice	class	CInputDevice	include/DinMgr2/DirectInputMgr.h	19	ours			not judged: no destructor or default constructor has a jump	10d5111522f6	pending	
-class:CJoystickDevice	class	CJoystickDevice	include/DinMgr2/DirectInputMgr.h	19	ours			not judged: no destructor or default constructor has a jump	10d5111522f6	pending	
-class:CKeyboardBindings	class	CKeyboardBindings	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: no destructor or default constructor has a jump	10d5111522f6	pending	
-class:CKeyboardDevice	class	CKeyboardDevice	include/DinMgr2/DirectInputMgr.h	13	ours			not judged: no destructor or default constructor has a jump	10d5111522f6	pending	
-class:CMouseDevice	class	CMouseDevice	include/DinMgr2/DirectInputMgr.h	12	ours			not judged: no destructor or default constructor has a jump	10d5111522f6	pending	
-enum:InputBindingSlot	enum	InputBindingSlot	include/DinMgr2/DirectInputMgr.h	1	ours				34bc4a5fac45	pending	
-enumerator:DIN_CREATE_ASYNC_KEYBOARD	enumerator	DIN_CREATE_ASYNC_KEYBOARD	include/DinMgr2/DirectInputMgr.h	5	ours				9e52310969a3	pending	
-enumerator:DIN_CREATE_NO_JOYSTICKS	enumerator	DIN_CREATE_NO_JOYSTICKS	include/DinMgr2/DirectInputMgr.h	2	ours				9e52310969a3	pending	
-enumerator:DIN_CREATE_NO_KEYBOARD	enumerator	DIN_CREATE_NO_KEYBOARD	include/DinMgr2/DirectInputMgr.h	1	ours				9e52310969a3	pending	
-enumerator:DIN_CREATE_NO_MOUSE	enumerator	DIN_CREATE_NO_MOUSE	include/DinMgr2/DirectInputMgr.h	2	ours				9e52310969a3	pending	
-enumerator:INPUT_BINDING_COUNT	enumerator	INPUT_BINDING_COUNT	include/DinMgr2/DirectInputMgr.h	2	ours				9e52310969a3	pending	
-enumerator:INPUT_BUTTON0	enumerator	INPUT_BUTTON0	include/DinMgr2/DirectInputMgr.h	16	ours				9e52310969a3	pending	
-enumerator:INPUT_BUTTON1	enumerator	INPUT_BUTTON1	include/DinMgr2/DirectInputMgr.h	12	ours				9e52310969a3	pending	
-enumerator:INPUT_BUTTON2	enumerator	INPUT_BUTTON2	include/DinMgr2/DirectInputMgr.h	11	ours				9e52310969a3	pending	
-enumerator:INPUT_BUTTON3	enumerator	INPUT_BUTTON3	include/DinMgr2/DirectInputMgr.h	11	ours				9e52310969a3	pending	
-enumerator:INPUT_BUTTON4	enumerator	INPUT_BUTTON4	include/DinMgr2/DirectInputMgr.h	9	ours				9e52310969a3	pending	
-enumerator:INPUT_BUTTON5	enumerator	INPUT_BUTTON5	include/DinMgr2/DirectInputMgr.h	20	ours				9e52310969a3	pending	
-enumerator:INPUT_BUTTON6	enumerator	INPUT_BUTTON6	include/DinMgr2/DirectInputMgr.h	9	ours				9e52310969a3	pending	
-enumerator:INPUT_BUTTON7	enumerator	INPUT_BUTTON7	include/DinMgr2/DirectInputMgr.h	5	ours				9e52310969a3	pending	
-enumerator:INPUT_BUTTON8	enumerator	INPUT_BUTTON8	include/DinMgr2/DirectInputMgr.h	5	ours				9e52310969a3	pending	
-enumerator:INPUT_BUTTON9	enumerator	INPUT_BUTTON9	include/DinMgr2/DirectInputMgr.h	2	ours				9e52310969a3	pending	
-enumerator:INPUT_BUTTON_MASK	enumerator	INPUT_BUTTON_MASK	include/DinMgr2/DirectInputMgr.h	2	ours				9e52310969a3	pending	
-enumerator:INPUT_DOWN	enumerator	INPUT_DOWN	include/DinMgr2/DirectInputMgr.h	15	ours				9e52310969a3	pending	
-enumerator:INPUT_LEFT	enumerator	INPUT_LEFT	include/DinMgr2/DirectInputMgr.h	15	ours				9e52310969a3	pending	
-enumerator:INPUT_RIGHT	enumerator	INPUT_RIGHT	include/DinMgr2/DirectInputMgr.h	15	ours				9e52310969a3	pending	
-enumerator:INPUT_UP	enumerator	INPUT_UP	include/DinMgr2/DirectInputMgr.h	15	ours				9e52310969a3	pending	
-enumerator:InputBindingSlot::INPUT_BINDING_BUTTON0	enumerator	InputBindingSlot::INPUT_BINDING_BUTTON0	include/DinMgr2/DirectInputMgr.h	6	ours				9e52310969a3	pending	
-enumerator:InputBindingSlot::INPUT_BINDING_BUTTON1	enumerator	InputBindingSlot::INPUT_BINDING_BUTTON1	include/DinMgr2/DirectInputMgr.h	6	ours				9e52310969a3	pending	
-enumerator:InputBindingSlot::INPUT_BINDING_BUTTON2	enumerator	InputBindingSlot::INPUT_BINDING_BUTTON2	include/DinMgr2/DirectInputMgr.h	6	ours				9e52310969a3	pending	
-enumerator:InputBindingSlot::INPUT_BINDING_BUTTON3	enumerator	InputBindingSlot::INPUT_BINDING_BUTTON3	include/DinMgr2/DirectInputMgr.h	5	ours				9e52310969a3	pending	
-enumerator:InputBindingSlot::INPUT_BINDING_BUTTON4	enumerator	InputBindingSlot::INPUT_BINDING_BUTTON4	include/DinMgr2/DirectInputMgr.h	3	ours				9e52310969a3	pending	
-enumerator:InputBindingSlot::INPUT_BINDING_BUTTON5	enumerator	InputBindingSlot::INPUT_BINDING_BUTTON5	include/DinMgr2/DirectInputMgr.h	3	ours				9e52310969a3	pending	
-enumerator:InputBindingSlot::INPUT_BINDING_BUTTON6	enumerator	InputBindingSlot::INPUT_BINDING_BUTTON6	include/DinMgr2/DirectInputMgr.h	2	ours				9e52310969a3	pending	
-enumerator:InputBindingSlot::INPUT_BINDING_BUTTON7	enumerator	InputBindingSlot::INPUT_BINDING_BUTTON7	include/DinMgr2/DirectInputMgr.h	2	ours				9e52310969a3	pending	
-enumerator:InputBindingSlot::INPUT_BINDING_BUTTON8	enumerator	InputBindingSlot::INPUT_BINDING_BUTTON8	include/DinMgr2/DirectInputMgr.h	1	ours				9e52310969a3	pending	
-enumerator:InputBindingSlot::INPUT_BINDING_DOWN	enumerator	InputBindingSlot::INPUT_BINDING_DOWN	include/DinMgr2/DirectInputMgr.h	3	ours				9e52310969a3	pending	
-enumerator:InputBindingSlot::INPUT_BINDING_LEFT	enumerator	InputBindingSlot::INPUT_BINDING_LEFT	include/DinMgr2/DirectInputMgr.h	3	ours				9e52310969a3	pending	
-enumerator:InputBindingSlot::INPUT_BINDING_RIGHT	enumerator	InputBindingSlot::INPUT_BINDING_RIGHT	include/DinMgr2/DirectInputMgr.h	3	ours				9e52310969a3	pending	
-enumerator:InputBindingSlot::INPUT_BINDING_UP	enumerator	InputBindingSlot::INPUT_BINDING_UP	include/DinMgr2/DirectInputMgr.h	3	ours				9e52310969a3	pending	
-field:CDirectInputMgr::m_deviceGroups	field	CDirectInputMgr::m_deviceGroups	include/DinMgr2/DirectInputMgr.h	4	ours				5153eff9bb9b	pending	
-field:CDirectInputMgr::m_directInput	field	CDirectInputMgr::m_directInput	include/DinMgr2/DirectInputMgr.h	11	ours				5153eff9bb9b	pending	
-field:CDirectInputMgr::m_flags	field	CDirectInputMgr::m_flags	include/DinMgr2/DirectInputMgr.h	4	ours				5153eff9bb9b	pending	
-field:CDirectInputMgr::m_hinst	field	CDirectInputMgr::m_hinst	include/DinMgr2/DirectInputMgr.h	2	ours				5153eff9bb9b	pending	
-field:CDirectInputMgr::m_joysticks	field	CDirectInputMgr::m_joysticks	include/DinMgr2/DirectInputMgr.h	10	ours				5153eff9bb9b	pending	
-field:CDirectInputMgr::m_keyboard	field	CDirectInputMgr::m_keyboard	include/DinMgr2/DirectInputMgr.h	11	ours				5153eff9bb9b	pending	
-field:CDirectInputMgr::m_mouse	field	CDirectInputMgr::m_mouse	include/DinMgr2/DirectInputMgr.h	11	ours				5153eff9bb9b	pending	
-field:CDirectInputMgr::m_owner	field	CDirectInputMgr::m_owner	include/DinMgr2/DirectInputMgr.h	5	ours				5153eff9bb9b	pending	
-field:CInputDevice::m_buttonLatch	field	CInputDevice::m_buttonLatch	include/DinMgr2/DirectInputMgr.h	60	ours				5153eff9bb9b	pending	
-field:CInputDevice::m_caps	field	CInputDevice::m_caps	include/DinMgr2/DirectInputMgr.h	3	ours				5153eff9bb9b	pending	
-field:CInputDevice::m_device	field	CInputDevice::m_device	include/DinMgr2/DirectInputMgr.h	7	ours				5153eff9bb9b	pending	
-field:CInputDevice::m_device2	field	CInputDevice::m_device2	include/DinMgr2/DirectInputMgr.h	21	ours				5153eff9bb9b	pending	
-field:CInputDevice::m_deviceInfo	field	CInputDevice::m_deviceInfo	include/DinMgr2/DirectInputMgr.h	4	ours				5153eff9bb9b	pending	
-field:CInputDevice::m_heldButtons	field	CInputDevice::m_heldButtons	include/DinMgr2/DirectInputMgr.h	43	ours				5153eff9bb9b	pending	
-field:CInputDevice::m_hwnd	field	CInputDevice::m_hwnd	include/DinMgr2/DirectInputMgr.h	4	ours				5153eff9bb9b	pending	
-field:CInputDevice::m_padc	field	CInputDevice::m_padc	include/DinMgr2/DirectInputMgr.h	0	ours				5153eff9bb9b	pending	
-field:CInputDevice::m_pressedButtons	field	CInputDevice::m_pressedButtons	include/DinMgr2/DirectInputMgr.h	93	ours				5153eff9bb9b	pending	
-field:CInputDevice::m_prop	field	CInputDevice::m_prop	include/DinMgr2/DirectInputMgr.h	3	ours				5153eff9bb9b	pending	
-field:CInputDevice::m_stateBuffer	field	CInputDevice::m_stateBuffer	include/DinMgr2/DirectInputMgr.h	20	ours				5153eff9bb9b	pending	
-field:CInputDevice::m_stateBufferSize	field	CInputDevice::m_stateBufferSize	include/DinMgr2/DirectInputMgr.h	7	ours				5153eff9bb9b	pending	
-field:CJoystickDevice::m_createFlags	field	CJoystickDevice::m_createFlags	include/DinMgr2/DirectInputMgr.h	2	ours				5153eff9bb9b	pending	
-field:CKeyboardBindings::m_keys	field	CKeyboardBindings::m_keys	include/DinMgr2/DirectInputMgr.h	3	ours				5153eff9bb9b	pending	
-field:CKeyboardDevice::m_createFlags	field	CKeyboardDevice::m_createFlags	include/DinMgr2/DirectInputMgr.h	6	ours				5153eff9bb9b	pending	
-field:CKeyboardDevice::m_keyBindings	field	CKeyboardDevice::m_keyBindings	include/DinMgr2/DirectInputMgr.h	39	ours				5153eff9bb9b	pending	
-field:CMouseDevice::m_createFlags	field	CMouseDevice::m_createFlags	include/DinMgr2/DirectInputMgr.h	2	ours				5153eff9bb9b	pending	
-field:CMouseDevice::m_pad2b8	field	CMouseDevice::m_pad2b8	include/DinMgr2/DirectInputMgr.h	0	ours		address-name		18bbcd42dd80	pending	
-field:DinJoystickEnumFn::m_body	field	DinJoystickEnumFn::m_body	include/DinMgr2/DirectInputMgr.h	1	ours				5153eff9bb9b	pending	
-field:DinJoystickEnumFn::m_sdk	field	DinJoystickEnumFn::m_sdk	include/DinMgr2/DirectInputMgr.h	1	ours				5153eff9bb9b	pending	
-function:DinEnumJoystickCallback	function	DinEnumJoystickCallback	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	035a1ae2cbc7	pending	
-macro:DIRECTINPUT_VERSION	macro	DIRECTINPUT_VERSION	include/DinMgr2/DirectInputMgr.h	1	ours				08225a011f4c	pending	
-macro:UPDATE_BUTTON_EDGE	macro	UPDATE_BUTTON_EDGE	include/DinMgr2/DirectInputMgr.h	22	ours				08225a011f4c	pending	
-method:CDirectInputMgr::Create	method	CDirectInputMgr::Create	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	pending	
-method:CDirectInputMgr::CreateDeviceGroup	method	CDirectInputMgr::CreateDeviceGroup	include/DinMgr2/DirectInputMgr.h	5	ours			not judged: library object	faf071dc7c83	pending	
-method:CDirectInputMgr::EnumerateJoysticks	method	CDirectInputMgr::EnumerateJoysticks	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	pending	
-method:CDirectInputMgr::FreeDeviceGroups	method	CDirectInputMgr::FreeDeviceGroups	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	pending	
-method:CDirectInputMgr::GetErrorString	method	CDirectInputMgr::GetErrorString	include/DinMgr2/DirectInputMgr.h	14	ours			not judged: library object	faf071dc7c83	pending	
-method:CDirectInputMgr::GetJoystick	method	CDirectInputMgr::GetJoystick	include/DinMgr2/DirectInputMgr.h	11	ours			not judged: no retail address	faf071dc7c83	pending	
-method:CDirectInputMgr::GetKeyboard	method	CDirectInputMgr::GetKeyboard	include/DinMgr2/DirectInputMgr.h	5	ours			not judged: no retail address	faf071dc7c83	pending	
-method:CDirectInputMgr::GetMouse	method	CDirectInputMgr::GetMouse	include/DinMgr2/DirectInputMgr.h	2	ours			not judged: no retail address	faf071dc7c83	pending	
-method:CDirectInputMgr::InitializeKeyboard	method	CDirectInputMgr::InitializeKeyboard	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	pending	
-method:CDirectInputMgr::InitializeMouse	method	CDirectInputMgr::InitializeMouse	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	pending	
-method:CDirectInputMgr::PollAll	method	CDirectInputMgr::PollAll	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	pending	
-method:CDirectInputMgr::PollJoysticks	method	CDirectInputMgr::PollJoysticks	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	pending	
-method:CDirectInputMgr::ReadAll	method	CDirectInputMgr::ReadAll	include/DinMgr2/DirectInputMgr.h	4	ours			not judged: library object	faf071dc7c83	pending	
-method:CDirectInputMgr::ResetJoystickStates	method	CDirectInputMgr::ResetJoystickStates	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	pending	
-method:CDirectInputMgr::Shutdown	method	CDirectInputMgr::Shutdown	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	pending	
-method:CGameDevice::Create	method	CGameDevice::Create	include/DinMgr2/DirectInputMgr.h	3	ours			not judged: library object	faf071dc7c83	pending	
-method:CGameDevice::Poll	method	CGameDevice::Poll	include/DinMgr2/DirectInputMgr.h	6	ours			not judged: library object	faf071dc7c83	pending	
-method:CGameDevice::ReleaseDevices	method	CGameDevice::ReleaseDevices	include/DinMgr2/DirectInputMgr.h	4	ours			not judged: library object	faf071dc7c83	pending	
-method:CGameDevice::ResetState	method	CGameDevice::ResetState	include/DinMgr2/DirectInputMgr.h	5	ours			not judged: library object	faf071dc7c83	pending	
-method:CInputDevice::Acquire	method	CInputDevice::Acquire	include/DinMgr2/DirectInputMgr.h	2	ours			not judged: library object	faf071dc7c83	pending	
-method:CInputDevice::Create	method	CInputDevice::Create	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	pending	
-method:CInputDevice::Escape	method	CInputDevice::Escape	include/DinMgr2/DirectInputMgr.h	0	ours			not judged: library object	faf071dc7c83	pending	
-method:CInputDevice::GetCapabilities	method	CInputDevice::GetCapabilities	include/DinMgr2/DirectInputMgr.h	0	ours			not judged: library object	faf071dc7c83	pending	
-method:CInputDevice::GetDeviceInfo	method	CInputDevice::GetDeviceInfo	include/DinMgr2/DirectInputMgr.h	0	ours			not judged: library object	faf071dc7c83	pending	
-method:CInputDevice::GetHeldButtons	method	CInputDevice::GetHeldButtons	include/DinMgr2/DirectInputMgr.h	4	ours			not judged: no retail address	faf071dc7c83	pending	
-method:CInputDevice::GetPressedButtons	method	CInputDevice::GetPressedButtons	include/DinMgr2/DirectInputMgr.h	10	ours			not judged: no retail address	faf071dc7c83	pending	
-method:CInputDevice::GetProperty	method	CInputDevice::GetProperty	include/DinMgr2/DirectInputMgr.h	0	ours			not judged: library object	faf071dc7c83	pending	
-method:CInputDevice::IsValid	method	CInputDevice::IsValid	include/DinMgr2/DirectInputMgr.h	0	ours			not judged: library object	faf071dc7c83	pending	
-method:CInputDevice::PollDevice	method	CInputDevice::PollDevice	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	pending	
-method:CInputDevice::ReadState	method	CInputDevice::ReadState	include/DinMgr2/DirectInputMgr.h	3	ours			not judged: library object	faf071dc7c83	pending	
-method:CInputDevice::ReleaseDevices	method	CInputDevice::ReleaseDevices	include/DinMgr2/DirectInputMgr.h	2	ours			not judged: library object	faf071dc7c83	pending	
-method:CInputDevice::SetCooperativeLevel	method	CInputDevice::SetCooperativeLevel	include/DinMgr2/DirectInputMgr.h	3	string	word in: Create function called without DirectDraw object method SetCooperativeLevel bein		not judged: library object	8cd3915f4710	pending	
-method:CInputDevice::SetDataFormat	method	CInputDevice::SetDataFormat	include/DinMgr2/DirectInputMgr.h	3	ours			not judged: library object	faf071dc7c83	pending	
-method:CInputDevice::SetProperty	method	CInputDevice::SetProperty	include/DinMgr2/DirectInputMgr.h	3	ours			not judged: library object	faf071dc7c83	pending	
-method:CInputDevice::SetPropertyDword	method	CInputDevice::SetPropertyDword	include/DinMgr2/DirectInputMgr.h	2	ours			not judged: library object	faf071dc7c83	pending	
-method:CInputDevice::Unacquire	method	CInputDevice::Unacquire	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	pending	
-method:CJoystickDevice::ConfigureAxes	method	CJoystickDevice::ConfigureAxes	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	pending	
-method:CJoystickDevice::CreateDevice	method	CJoystickDevice::CreateDevice	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	pending	
-method:CJoystickDevice::Poll	method	CJoystickDevice::Poll	include/DinMgr2/DirectInputMgr.h	0	ours			not judged: library object	faf071dc7c83	pending	
-method:CJoystickDevice::ReleaseDevices	method	CJoystickDevice::ReleaseDevices	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	pending	
-method:CKeyboardBindings::Clear	method	CKeyboardBindings::Clear	include/DinMgr2/DirectInputMgr.h	2	ours			not judged: no retail address	faf071dc7c83	pending	
-method:CKeyboardDevice::ConfigureDefaultBindings	method	CKeyboardDevice::ConfigureDefaultBindings	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	pending	
-method:CKeyboardDevice::CreateDevice	method	CKeyboardDevice::CreateDevice	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	pending	
-method:CKeyboardDevice::Poll	method	CKeyboardDevice::Poll	include/DinMgr2/DirectInputMgr.h	2	ours			not judged: library object	faf071dc7c83	pending	
-method:CKeyboardDevice::ReleaseDevices	method	CKeyboardDevice::ReleaseDevices	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	pending	
-method:CKeyboardDevice::SetKeyBinding	method	CKeyboardDevice::SetKeyBinding	include/DinMgr2/DirectInputMgr.h	10	ours			not judged: no retail address	faf071dc7c83	pending	
-method:CMouseDevice::CreateDevice	method	CMouseDevice::CreateDevice	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	pending	
-method:CMouseDevice::IsReady	method	CMouseDevice::IsReady	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	pending	
-method:CMouseDevice::Poll	method	CMouseDevice::Poll	include/DinMgr2/DirectInputMgr.h	2	ours			not judged: library object	faf071dc7c83	pending	
-method:CMouseDevice::ReleaseDevices	method	CMouseDevice::ReleaseDevices	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	pending	
-typedef:DirectInputCreateFlags	typedef	DirectInputCreateFlags	include/DinMgr2/DirectInputMgr.h	7	ours				c0e85c29a9a3	pending	
-typedef:InputButtonFlags	typedef	InputButtonFlags	include/DinMgr2/DirectInputMgr.h	0	ours				c0e85c29a9a3	pending	
-union:DinJoystickEnumFn	union	DinJoystickEnumFn	include/DinMgr2/DirectInputMgr.h	1	ours				24ddf7f2b5b0	pending	
-file:DinMgr2/InputDeviceGroup.h	file	InputDeviceGroup.h	include/DinMgr2/InputDeviceGroup.h	21	ours				1bbb1cf40d09	pending	
-class:CInputDeviceGroup	class	CInputDeviceGroup	include/DinMgr2/InputDeviceGroup.h	25	ours			not judged: no destructor or default constructor has a jump	5c3fd7ab0a86	pending	
-field:CInputDeviceGroup::m_count	field	CInputDeviceGroup::m_count	include/DinMgr2/InputDeviceGroup.h	14	ours				9895fa44d9fe	pending	
-field:CInputDeviceGroup::m_items	field	CInputDeviceGroup::m_items	include/DinMgr2/InputDeviceGroup.h	12	ours				9895fa44d9fe	pending	
-field:CInputDeviceGroup::m_reserved00	field	CInputDeviceGroup::m_reserved00	include/DinMgr2/InputDeviceGroup.h	2	ours		address-name		24d2c4d08876	pending	
-method:CInputDeviceGroup::Add	method	CInputDeviceGroup::Add	include/DinMgr2/InputDeviceGroup.h	1	ours			not judged: library object	cc33cc768fd1	pending	
-method:CInputDeviceGroup::Clear	method	CInputDeviceGroup::Clear	include/DinMgr2/InputDeviceGroup.h	2	ours			not judged: library object	cc33cc768fd1	pending	
-method:CInputDeviceGroup::FillFrom	method	CInputDeviceGroup::FillFrom	include/DinMgr2/InputDeviceGroup.h	1	ours			not judged: library object	cc33cc768fd1	pending	
-method:CInputDeviceGroup::GetAt	method	CInputDeviceGroup::GetAt	include/DinMgr2/InputDeviceGroup.h	5	ours			not judged: no retail address	cc33cc768fd1	pending	
-method:CInputDeviceGroup::GetCount	method	CInputDeviceGroup::GetCount	include/DinMgr2/InputDeviceGroup.h	7	ours			not judged: no retail address	cc33cc768fd1	pending	
-method:CInputDeviceGroup::GetData	method	CInputDeviceGroup::GetData	include/DinMgr2/InputDeviceGroup.h	1	ours		accessor:m_items	not judged: no retail address	bd1fd951797f	pending	
-file:InputMgrPtr.h	file	InputMgrPtr.h	include/DinMgr2/InputMgrPtr.h	5	ours				ba607059c84e	pending	
-global:g_inputMgr	global	g_inputMgr	include/DinMgr2/InputMgrPtr.h	17	ours				0edff8a80b56	pending	
-file:DSndErr.h	file	DSndErr.h	include/Dsndmgr/DSndErr.h	3	ours				6f63c57f3303	pending	
-function:ConfigureSoundErrorReporting	function	ConfigureSoundErrorReporting	include/Dsndmgr/DSndErr.h	0	ours			not judged: library object	6e74700c1577	pending	
-function:ReportSoundError	function	ReportSoundError	include/Dsndmgr/DSndErr.h	35	ours			not judged: library object	6e74700c1577	pending	
-global:g_dsoundDebugLog	global	g_dsoundDebugLog	include/Dsndmgr/DSndErr.h	3	ours				ba831db2b0b4	pending	
-global:g_dsoundErrorBeeps	global	g_dsoundErrorBeeps	include/Dsndmgr/DSndErr.h	2	ours				ba831db2b0b4	pending	
-global:g_dsoundErrorDialogs	global	g_dsoundErrorDialogs	include/Dsndmgr/DSndErr.h	3	ours				ba831db2b0b4	pending	
-global:g_dsoundFormatErrors	global	g_dsoundFormatErrors	include/Dsndmgr/DSndErr.h	2	ours				ba831db2b0b4	pending	
+class:CGameDevice	class	CGameDevice	include/DinMgr2/DirectInputMgr.h	43	ours			not judged: no destructor or default constructor has a jump	10d5111522f6	proven	Get Medieval holds its RTTI
+class:CInputDevice	class	CInputDevice	include/DinMgr2/DirectInputMgr.h	19	ours			not judged: no destructor or default constructor has a jump	10d5111522f6	proven	Get Medieval holds its RTTI
+class:CJoystickDevice	class	CJoystickDevice	include/DinMgr2/DirectInputMgr.h	18	ours			not judged: no destructor or default constructor has a jump	10d5111522f6	keep	named for what it is; no build names it
+class:CKeyboardBindings	class	CKeyboardBindings	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: no destructor or default constructor has a jump	10d5111522f6	keep	named for what it is; no build names it
+class:CKeyboardDevice	class	CKeyboardDevice	include/DinMgr2/DirectInputMgr.h	12	ours			not judged: no destructor or default constructor has a jump	10d5111522f6	proven	Get Medieval holds its RTTI
+class:CMouseDevice	class	CMouseDevice	include/DinMgr2/DirectInputMgr.h	11	ours			not judged: no destructor or default constructor has a jump	10d5111522f6	keep	named for what it is; no build names it
+enum:InputBindingSlot	enum	InputBindingSlot	include/DinMgr2/DirectInputMgr.h	1	ours				34bc4a5fac45	keep	read with every reader and writer in the library; the name fits
+enumerator:DIN_CREATE_ASYNC_KEYBOARD	enumerator	DIN_CREATE_ASYNC_KEYBOARD	include/DinMgr2/DirectInputMgr.h	5	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:DIN_CREATE_NO_JOYSTICKS	enumerator	DIN_CREATE_NO_JOYSTICKS	include/DinMgr2/DirectInputMgr.h	2	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:DIN_CREATE_NO_KEYBOARD	enumerator	DIN_CREATE_NO_KEYBOARD	include/DinMgr2/DirectInputMgr.h	1	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:DIN_CREATE_NO_MOUSE	enumerator	DIN_CREATE_NO_MOUSE	include/DinMgr2/DirectInputMgr.h	2	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:INPUT_BINDING_COUNT	enumerator	INPUT_BINDING_COUNT	include/DinMgr2/DirectInputMgr.h	2	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:INPUT_BUTTON0	enumerator	INPUT_BUTTON0	include/DinMgr2/DirectInputMgr.h	12	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:INPUT_BUTTON1	enumerator	INPUT_BUTTON1	include/DinMgr2/DirectInputMgr.h	8	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:INPUT_BUTTON2	enumerator	INPUT_BUTTON2	include/DinMgr2/DirectInputMgr.h	7	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:INPUT_BUTTON3	enumerator	INPUT_BUTTON3	include/DinMgr2/DirectInputMgr.h	7	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:INPUT_BUTTON4	enumerator	INPUT_BUTTON4	include/DinMgr2/DirectInputMgr.h	5	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:INPUT_BUTTON5	enumerator	INPUT_BUTTON5	include/DinMgr2/DirectInputMgr.h	16	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:INPUT_BUTTON6	enumerator	INPUT_BUTTON6	include/DinMgr2/DirectInputMgr.h	5	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:INPUT_BUTTON7	enumerator	INPUT_BUTTON7	include/DinMgr2/DirectInputMgr.h	5	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:INPUT_BUTTON8	enumerator	INPUT_BUTTON8	include/DinMgr2/DirectInputMgr.h	5	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:INPUT_BUTTON9	enumerator	INPUT_BUTTON9	include/DinMgr2/DirectInputMgr.h	2	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:INPUT_BUTTON_MASK	enumerator	INPUT_BUTTON_MASK	include/DinMgr2/DirectInputMgr.h	2	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:INPUT_DOWN	enumerator	INPUT_DOWN	include/DinMgr2/DirectInputMgr.h	11	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:INPUT_LEFT	enumerator	INPUT_LEFT	include/DinMgr2/DirectInputMgr.h	11	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:INPUT_RIGHT	enumerator	INPUT_RIGHT	include/DinMgr2/DirectInputMgr.h	11	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:INPUT_UP	enumerator	INPUT_UP	include/DinMgr2/DirectInputMgr.h	11	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:InputBindingSlot::INPUT_BINDING_BUTTON0	enumerator	InputBindingSlot::INPUT_BINDING_BUTTON0	include/DinMgr2/DirectInputMgr.h	6	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:InputBindingSlot::INPUT_BINDING_BUTTON1	enumerator	InputBindingSlot::INPUT_BINDING_BUTTON1	include/DinMgr2/DirectInputMgr.h	6	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:InputBindingSlot::INPUT_BINDING_BUTTON2	enumerator	InputBindingSlot::INPUT_BINDING_BUTTON2	include/DinMgr2/DirectInputMgr.h	6	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:InputBindingSlot::INPUT_BINDING_BUTTON3	enumerator	InputBindingSlot::INPUT_BINDING_BUTTON3	include/DinMgr2/DirectInputMgr.h	5	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:InputBindingSlot::INPUT_BINDING_BUTTON4	enumerator	InputBindingSlot::INPUT_BINDING_BUTTON4	include/DinMgr2/DirectInputMgr.h	3	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:InputBindingSlot::INPUT_BINDING_BUTTON5	enumerator	InputBindingSlot::INPUT_BINDING_BUTTON5	include/DinMgr2/DirectInputMgr.h	3	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:InputBindingSlot::INPUT_BINDING_BUTTON6	enumerator	InputBindingSlot::INPUT_BINDING_BUTTON6	include/DinMgr2/DirectInputMgr.h	2	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:InputBindingSlot::INPUT_BINDING_BUTTON7	enumerator	InputBindingSlot::INPUT_BINDING_BUTTON7	include/DinMgr2/DirectInputMgr.h	2	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:InputBindingSlot::INPUT_BINDING_BUTTON8	enumerator	InputBindingSlot::INPUT_BINDING_BUTTON8	include/DinMgr2/DirectInputMgr.h	1	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:InputBindingSlot::INPUT_BINDING_DOWN	enumerator	InputBindingSlot::INPUT_BINDING_DOWN	include/DinMgr2/DirectInputMgr.h	3	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:InputBindingSlot::INPUT_BINDING_LEFT	enumerator	InputBindingSlot::INPUT_BINDING_LEFT	include/DinMgr2/DirectInputMgr.h	3	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:InputBindingSlot::INPUT_BINDING_RIGHT	enumerator	InputBindingSlot::INPUT_BINDING_RIGHT	include/DinMgr2/DirectInputMgr.h	3	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+enumerator:InputBindingSlot::INPUT_BINDING_UP	enumerator	InputBindingSlot::INPUT_BINDING_UP	include/DinMgr2/DirectInputMgr.h	3	ours				9e52310969a3	keep	read with every reader and writer in the library; the name fits
+field:CDirectInputMgr::m_deviceGroups	field	CDirectInputMgr::m_deviceGroups	include/DinMgr2/DirectInputMgr.h	4	ours				5153eff9bb9b	keep	read with every reader and writer in the library; the name fits
+field:CDirectInputMgr::m_directInput	field	CDirectInputMgr::m_directInput	include/DinMgr2/DirectInputMgr.h	12	ours				5153eff9bb9b	keep	read with every reader and writer in the library; the name fits
+field:CDirectInputMgr::m_flags	field	CDirectInputMgr::m_flags	include/DinMgr2/DirectInputMgr.h	4	ours				5153eff9bb9b	keep	read with every reader and writer in the library; the name fits
+field:CDirectInputMgr::m_hinst	field	CDirectInputMgr::m_hinst	include/DinMgr2/DirectInputMgr.h	2	ours				5153eff9bb9b	keep	read with every reader and writer in the library; the name fits
+field:CDirectInputMgr::m_joysticks	field	CDirectInputMgr::m_joysticks	include/DinMgr2/DirectInputMgr.h	10	ours				5153eff9bb9b	keep	read with every reader and writer in the library; the name fits
+field:CDirectInputMgr::m_keyboard	field	CDirectInputMgr::m_keyboard	include/DinMgr2/DirectInputMgr.h	11	ours				5153eff9bb9b	keep	read with every reader and writer in the library; the name fits
+field:CDirectInputMgr::m_mouse	field	CDirectInputMgr::m_mouse	include/DinMgr2/DirectInputMgr.h	11	ours				5153eff9bb9b	keep	read with every reader and writer in the library; the name fits
+field:CDirectInputMgr::m_owner	field	CDirectInputMgr::m_owner	include/DinMgr2/DirectInputMgr.h	5	ours				5153eff9bb9b	keep	read with every reader and writer in the library; the name fits
+field:CInputDevice::m_buttonLatch	field	CInputDevice::m_buttonLatch	include/DinMgr2/DirectInputMgr.h	38	ours				5153eff9bb9b	keep	read with every reader and writer in the library; the name fits
+field:CInputDevice::m_caps	field	CInputDevice::m_caps	include/DinMgr2/DirectInputMgr.h	3	ours				5153eff9bb9b	keep	read with every reader and writer in the library; the name fits
+field:CInputDevice::m_device	field	CInputDevice::m_device	include/DinMgr2/DirectInputMgr.h	7	ours				5153eff9bb9b	keep	read with every reader and writer in the library; the name fits
+field:CInputDevice::m_device2	field	CInputDevice::m_device2	include/DinMgr2/DirectInputMgr.h	21	ours				5153eff9bb9b	keep	read with every reader and writer in the library; the name fits
+field:CInputDevice::m_deviceInfo	field	CInputDevice::m_deviceInfo	include/DinMgr2/DirectInputMgr.h	6	ours				5153eff9bb9b	keep	read with every reader and writer in the library; the name fits
+field:CInputDevice::m_heldButtons	field	CInputDevice::m_heldButtons	include/DinMgr2/DirectInputMgr.h	43	ours				5153eff9bb9b	keep	read with every reader and writer in the library; the name fits
+field:CInputDevice::m_hwnd	field	CInputDevice::m_hwnd	include/DinMgr2/DirectInputMgr.h	4	ours				5153eff9bb9b	keep	read with every reader and writer in the library; the name fits
+field:CInputDevice::m_padc	field	CInputDevice::m_padc	include/DinMgr2/DirectInputMgr.h	0	ours				5153eff9bb9b	todo	unread storage in this game
+field:CInputDevice::m_pressedButtons	field	CInputDevice::m_pressedButtons	include/DinMgr2/DirectInputMgr.h	93	ours				5153eff9bb9b	keep	read with every reader and writer in the library; the name fits
+field:CInputDevice::m_prop	field	CInputDevice::m_prop	include/DinMgr2/DirectInputMgr.h	3	ours				5153eff9bb9b	keep	read with every reader and writer in the library; the name fits
+field:CInputDevice::m_stateBuffer	field	CInputDevice::m_stateBuffer	include/DinMgr2/DirectInputMgr.h	20	ours				5153eff9bb9b	keep	read with every reader and writer in the library; the name fits
+field:CInputDevice::m_stateBufferSize	field	CInputDevice::m_stateBufferSize	include/DinMgr2/DirectInputMgr.h	7	ours				5153eff9bb9b	keep	read with every reader and writer in the library; the name fits
+field:CJoystickDevice::m_createFlags	field	CJoystickDevice::m_createFlags	include/DinMgr2/DirectInputMgr.h	2	ours				5153eff9bb9b	keep	read with every reader and writer in the library; the name fits
+field:CKeyboardBindings::m_keys	field	CKeyboardBindings::m_keys	include/DinMgr2/DirectInputMgr.h	3	ours				5153eff9bb9b	keep	read with every reader and writer in the library; the name fits
+field:CKeyboardDevice::m_createFlags	field	CKeyboardDevice::m_createFlags	include/DinMgr2/DirectInputMgr.h	6	ours				5153eff9bb9b	keep	read with every reader and writer in the library; the name fits
+field:CKeyboardDevice::m_keyBindings	field	CKeyboardDevice::m_keyBindings	include/DinMgr2/DirectInputMgr.h	39	ours				5153eff9bb9b	keep	read with every reader and writer in the library; the name fits
+field:CMouseDevice::m_createFlags	field	CMouseDevice::m_createFlags	include/DinMgr2/DirectInputMgr.h	2	ours				5153eff9bb9b	keep	read with every reader and writer in the library; the name fits
+field:CMouseDevice::m_pad2b8	field	CMouseDevice::m_pad2b8	include/DinMgr2/DirectInputMgr.h	0	ours		address-name		18bbcd42dd80	todo	unread storage in this game
+field:DinJoystickEnumFn::m_body	field	DinJoystickEnumFn::m_body	include/DinMgr2/DirectInputMgr.h	0	ours				5153eff9bb9b	todo	unused now: the callback has the type EnumDevices wants; take it out with the header
+field:DinJoystickEnumFn::m_sdk	field	DinJoystickEnumFn::m_sdk	include/DinMgr2/DirectInputMgr.h	0	ours				5153eff9bb9b	todo	unused now: the callback has the type EnumDevices wants; take it out with the header
+function:DinEnumJoystickCallback	function	DinEnumJoystickCallback	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	035a1ae2cbc7	keep	read with every reader and writer in the library; the name fits
+macro:DIRECTINPUT_VERSION	macro	DIRECTINPUT_VERSION	include/DinMgr2/DirectInputMgr.h	1	ours				08225a011f4c	keep	read with every reader and writer in the library; the name fits
+macro:UPDATE_BUTTON_EDGE	macro	UPDATE_BUTTON_EDGE	include/DinMgr2/DirectInputMgr.h	33	ours				08225a011f4c	rename:UpdateButtonEdge	not applied; an inline member, see the proposals: with it the keyboard's Poll needs no block of its own
+method:CDirectInputMgr::Create	method	CDirectInputMgr::Create	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CDirectInputMgr::CreateDeviceGroup	method	CDirectInputMgr::CreateDeviceGroup	include/DinMgr2/DirectInputMgr.h	5	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CDirectInputMgr::EnumerateJoysticks	method	CDirectInputMgr::EnumerateJoysticks	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CDirectInputMgr::FreeDeviceGroups	method	CDirectInputMgr::FreeDeviceGroups	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CDirectInputMgr::GetJoystick	method	CDirectInputMgr::GetJoystick	include/DinMgr2/DirectInputMgr.h	11	ours			not judged: no retail address	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CDirectInputMgr::GetKeyboard	method	CDirectInputMgr::GetKeyboard	include/DinMgr2/DirectInputMgr.h	5	ours			not judged: no retail address	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CDirectInputMgr::GetMouse	method	CDirectInputMgr::GetMouse	include/DinMgr2/DirectInputMgr.h	2	ours			not judged: no retail address	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CDirectInputMgr::InitializeKeyboard	method	CDirectInputMgr::InitializeKeyboard	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CDirectInputMgr::InitializeMouse	method	CDirectInputMgr::InitializeMouse	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CDirectInputMgr::PollAll	method	CDirectInputMgr::PollAll	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CDirectInputMgr::PollJoysticks	method	CDirectInputMgr::PollJoysticks	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CDirectInputMgr::ReadAll	method	CDirectInputMgr::ReadAll	include/DinMgr2/DirectInputMgr.h	4	ours			not judged: library object	faf071dc7c83	rename:PollKeyboardAndMouse	not applied, GruntzMgr.cpp and Play.cpp call it; it polls the two and clears the joysticks
+method:CDirectInputMgr::ReportError	method	CDirectInputMgr::ReportError	include/DinMgr2/DirectInputMgr.h	14	ours			not judged: library object	faf071dc7c83	keep	renamed from CDirectInputMgr::GetErrorString. done; it returns nothing and reports, as CDirectDrawMgr::ReportError and CNetMgr::ReportError do
+method:CDirectInputMgr::ResetJoystickStates	method	CDirectInputMgr::ResetJoystickStates	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CDirectInputMgr::Shutdown	method	CDirectInputMgr::Shutdown	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CGameDevice::Create	method	CGameDevice::Create	include/DinMgr2/DirectInputMgr.h	3	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CGameDevice::Poll	method	CGameDevice::Poll	include/DinMgr2/DirectInputMgr.h	6	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CGameDevice::ReleaseDevices	method	CGameDevice::ReleaseDevices	include/DinMgr2/DirectInputMgr.h	4	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CGameDevice::ResetState	method	CGameDevice::ResetState	include/DinMgr2/DirectInputMgr.h	5	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CInputDevice::Acquire	method	CInputDevice::Acquire	include/DinMgr2/DirectInputMgr.h	2	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CInputDevice::Create	method	CInputDevice::Create	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CInputDevice::Escape	method	CInputDevice::Escape	include/DinMgr2/DirectInputMgr.h	0	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CInputDevice::GetCapabilities	method	CInputDevice::GetCapabilities	include/DinMgr2/DirectInputMgr.h	0	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CInputDevice::GetDeviceInfo	method	CInputDevice::GetDeviceInfo	include/DinMgr2/DirectInputMgr.h	0	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CInputDevice::GetHeldButtons	method	CInputDevice::GetHeldButtons	include/DinMgr2/DirectInputMgr.h	4	ours			not judged: no retail address	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CInputDevice::GetPressedButtons	method	CInputDevice::GetPressedButtons	include/DinMgr2/DirectInputMgr.h	10	ours			not judged: no retail address	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CInputDevice::GetProperty	method	CInputDevice::GetProperty	include/DinMgr2/DirectInputMgr.h	0	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CInputDevice::IsValid	method	CInputDevice::IsValid	include/DinMgr2/DirectInputMgr.h	0	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CInputDevice::PollDevice	method	CInputDevice::PollDevice	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CInputDevice::ReadState	method	CInputDevice::ReadState	include/DinMgr2/DirectInputMgr.h	3	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CInputDevice::ReleaseDevices	method	CInputDevice::ReleaseDevices	include/DinMgr2/DirectInputMgr.h	2	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CInputDevice::SetCooperativeLevel	method	CInputDevice::SetCooperativeLevel	include/DinMgr2/DirectInputMgr.h	3	string	word in: Create function called without DirectDraw object method SetCooperativeLevel bein		not judged: library object	8cd3915f4710	keep	read with every reader and writer in the library; the name fits
+method:CInputDevice::SetDataFormat	method	CInputDevice::SetDataFormat	include/DinMgr2/DirectInputMgr.h	3	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CInputDevice::SetProperty	method	CInputDevice::SetProperty	include/DinMgr2/DirectInputMgr.h	3	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CInputDevice::SetPropertyDword	method	CInputDevice::SetPropertyDword	include/DinMgr2/DirectInputMgr.h	2	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CInputDevice::Unacquire	method	CInputDevice::Unacquire	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CJoystickDevice::ConfigureAxes	method	CJoystickDevice::ConfigureAxes	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CJoystickDevice::CreateDevice	method	CJoystickDevice::CreateDevice	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CJoystickDevice::Poll	method	CJoystickDevice::Poll	include/DinMgr2/DirectInputMgr.h	0	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CJoystickDevice::ReleaseDevices	method	CJoystickDevice::ReleaseDevices	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CKeyboardBindings::Clear	method	CKeyboardBindings::Clear	include/DinMgr2/DirectInputMgr.h	2	ours			not judged: no retail address	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CKeyboardDevice::ConfigureDefaultBindings	method	CKeyboardDevice::ConfigureDefaultBindings	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CKeyboardDevice::CreateDevice	method	CKeyboardDevice::CreateDevice	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CKeyboardDevice::Poll	method	CKeyboardDevice::Poll	include/DinMgr2/DirectInputMgr.h	2	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CKeyboardDevice::ReleaseDevices	method	CKeyboardDevice::ReleaseDevices	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CKeyboardDevice::SetKeyBinding	method	CKeyboardDevice::SetKeyBinding	include/DinMgr2/DirectInputMgr.h	10	ours			not judged: no retail address	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CMouseDevice::CreateDevice	method	CMouseDevice::CreateDevice	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CMouseDevice::IsReady	method	CMouseDevice::IsReady	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CMouseDevice::Poll	method	CMouseDevice::Poll	include/DinMgr2/DirectInputMgr.h	2	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+method:CMouseDevice::ReleaseDevices	method	CMouseDevice::ReleaseDevices	include/DinMgr2/DirectInputMgr.h	1	ours			not judged: library object	faf071dc7c83	keep	read with every reader and writer in the library; the name fits
+typedef:DirectInputCreateFlags	typedef	DirectInputCreateFlags	include/DinMgr2/DirectInputMgr.h	7	ours				c0e85c29a9a3	keep	read with every reader and writer in the library; the name fits
+typedef:InputButtonFlags	typedef	InputButtonFlags	include/DinMgr2/DirectInputMgr.h	0	ours				c0e85c29a9a3	keep	read with every reader and writer in the library; the name fits
+union:DinJoystickEnumFn	union	DinJoystickEnumFn	include/DinMgr2/DirectInputMgr.h	0	ours				24ddf7f2b5b0	todo	unused now: the callback has the type EnumDevices wants; take it out with the header
+file:DinMgr2/InputDeviceGroup.h	file	InputDeviceGroup.h	include/DinMgr2/InputDeviceGroup.h	21	ours				1bbb1cf40d09	keep	named for what it holds
+class:CInputDeviceGroup	class	CInputDeviceGroup	include/DinMgr2/InputDeviceGroup.h	25	ours			not judged: no destructor or default constructor has a jump	5c3fd7ab0a86	keep	read with every reader and writer; the name fits
+enumerator:INPUT_GROUP_MAX_DEVICES	enumerator	INPUT_GROUP_MAX_DEVICES	include/DinMgr2/InputDeviceGroup.h	5	ours				c36e5f59c982	keep	the length of CInputDeviceGroup::m_items
+field:CInputDeviceGroup::m_count	field	CInputDeviceGroup::m_count	include/DinMgr2/InputDeviceGroup.h	14	ours				9895fa44d9fe	keep	read with every reader and writer; the name fits
+field:CInputDeviceGroup::m_items	field	CInputDeviceGroup::m_items	include/DinMgr2/InputDeviceGroup.h	12	ours				9895fa44d9fe	keep	read with every reader and writer; the name fits
+field:CInputDeviceGroup::m_reserved00	field	CInputDeviceGroup::m_reserved00	include/DinMgr2/InputDeviceGroup.h	2	ours		address-name		24d2c4d08876	todo	cleared by the constructor and FillFrom, read by nothing in the three games
+method:CInputDeviceGroup::Add	method	CInputDeviceGroup::Add	include/DinMgr2/InputDeviceGroup.h	1	ours			not judged: library object	cc33cc768fd1	keep	read with every reader and writer; the name fits
+method:CInputDeviceGroup::Clear	method	CInputDeviceGroup::Clear	include/DinMgr2/InputDeviceGroup.h	2	ours			not judged: library object	cc33cc768fd1	keep	read with every reader and writer; the name fits
+method:CInputDeviceGroup::FillFrom	method	CInputDeviceGroup::FillFrom	include/DinMgr2/InputDeviceGroup.h	1	ours			not judged: library object	cc33cc768fd1	keep	read with every reader and writer; the name fits
+method:CInputDeviceGroup::GetAt	method	CInputDeviceGroup::GetAt	include/DinMgr2/InputDeviceGroup.h	5	ours			not judged: no retail address	cc33cc768fd1	keep	read with every reader and writer; the name fits
+method:CInputDeviceGroup::GetCount	method	CInputDeviceGroup::GetCount	include/DinMgr2/InputDeviceGroup.h	7	ours			not judged: no retail address	cc33cc768fd1	keep	read with every reader and writer; the name fits
+method:CInputDeviceGroup::GetData	method	CInputDeviceGroup::GetData	include/DinMgr2/InputDeviceGroup.h	1	ours		accessor:m_items	not judged: no retail address	bd1fd951797f	keep	hands out the array of devices; ControlMgr.cpp walks it
+file:InputMgrPtr.h	file	InputMgrPtr.h	include/DinMgr2/InputMgrPtr.h	5	ours				ba607059c84e	keep	read with every reader and writer in the library; the name fits
+global:g_inputMgr	global	g_inputMgr	include/DinMgr2/InputMgrPtr.h	17	ours				0edff8a80b56	keep	read with every reader and writer in the library; the name fits
+file:DSndErr.h	file	DSndErr.h	include/Dsndmgr/DSndErr.h	3	ours				6f63c57f3303	keep	named for what it holds
+function:ReportSoundError	function	ReportSoundError	include/Dsndmgr/DSndErr.h	35	ours			not judged: library object	6e74700c1577	keep	fits: every caller reports a DirectSound result with it
+function:SetDSoundReportModes	function	SetDSoundReportModes	include/Dsndmgr/DSndErr.h	0	ours			not judged: library object	6e74700c1577	keep	renamed from ConfigureSoundErrorReporting. done; the setters of the three sister reporters are named so
 file:DirectSoundBuffer.h	file	DirectSoundBuffer.h	include/Dsndmgr/DirectSoundBuffer.h	33	ours				9739807461a2	keep	inferred: named after its class, which the jump table names (was SoundBuffer.h)
 class:CDirectSoundBuffer	class	CDirectSoundBuffer	include/Dsndmgr/DirectSoundBuffer.h	100	ours			not judged: no destructor or default constructor has a jump	af7a07169dab	proven	jump table: Init of the two ambient sounds, Add, AddPos, AddRandom
-class:SoundBufferInstance	class	SoundBufferInstance	include/Dsndmgr/DirectSoundBuffer.h	7	ours			not judged: no destructor or default constructor has a jump	af7a07169dab	pending	
-class:SoundSample	class	SoundSample	include/Dsndmgr/DirectSoundBuffer.h	29	ours			not judged: no destructor or default constructor has a jump	af7a07169dab	pending	
-field:CDirectSoundBuffer::m_baseFrequency	field	CDirectSoundBuffer::m_baseFrequency	include/Dsndmgr/DirectSoundBuffer.h	7	ours				f79dcc3afd60	pending	
-field:CDirectSoundBuffer::m_baseSampleRate	field	CDirectSoundBuffer::m_baseSampleRate	include/Dsndmgr/DirectSoundBuffer.h	5	ours				f79dcc3afd60	pending	
-field:CDirectSoundBuffer::m_caps	field	CDirectSoundBuffer::m_caps	include/Dsndmgr/DirectSoundBuffer.h	8	ours				f79dcc3afd60	pending	
-field:CDirectSoundBuffer::m_durationMs	field	CDirectSoundBuffer::m_durationMs	include/Dsndmgr/DirectSoundBuffer.h	3	ours				f79dcc3afd60	pending	
-field:CDirectSoundBuffer::m_dwPlayFlags	field	CDirectSoundBuffer::m_dwPlayFlags	include/Dsndmgr/DirectSoundBuffer.h	6	ours				f79dcc3afd60	pending	
-field:CDirectSoundBuffer::m_frequency	field	CDirectSoundBuffer::m_frequency	include/Dsndmgr/DirectSoundBuffer.h	3	ours				f79dcc3afd60	pending	
-field:CDirectSoundBuffer::m_instanceNode	field	CDirectSoundBuffer::m_instanceNode	include/Dsndmgr/DirectSoundBuffer.h	7	ours				f79dcc3afd60	pending	
-field:CDirectSoundBuffer::m_owner	field	CDirectSoundBuffer::m_owner	include/Dsndmgr/DirectSoundBuffer.h	43	ours				f79dcc3afd60	pending	
-field:CDirectSoundBuffer::m_pDSBuffer	field	CDirectSoundBuffer::m_pDSBuffer	include/Dsndmgr/DirectSoundBuffer.h	33	ours				f79dcc3afd60	pending	
-field:CDirectSoundBuffer::m_pan	field	CDirectSoundBuffer::m_pan	include/Dsndmgr/DirectSoundBuffer.h	3	ours				f79dcc3afd60	pending	
-field:CDirectSoundBuffer::m_reacquireArg	field	CDirectSoundBuffer::m_reacquireArg	include/Dsndmgr/DirectSoundBuffer.h	4	ours				f79dcc3afd60	pending	
-field:CDirectSoundBuffer::m_reacquireCb	field	CDirectSoundBuffer::m_reacquireCb	include/Dsndmgr/DirectSoundBuffer.h	5	ours				f79dcc3afd60	pending	
-field:CDirectSoundBuffer::m_restoreSource	field	CDirectSoundBuffer::m_restoreSource	include/Dsndmgr/DirectSoundBuffer.h	4	ours				f79dcc3afd60	pending	
-field:CDirectSoundBuffer::m_reusable	field	CDirectSoundBuffer::m_reusable	include/Dsndmgr/DirectSoundBuffer.h	4	ours				f79dcc3afd60	pending	
-field:CDirectSoundBuffer::m_sampleCount	field	CDirectSoundBuffer::m_sampleCount	include/Dsndmgr/DirectSoundBuffer.h	5	ours				f79dcc3afd60	pending	
-field:CDirectSoundBuffer::m_sampleRate	field	CDirectSoundBuffer::m_sampleRate	include/Dsndmgr/DirectSoundBuffer.h	5	ours				f79dcc3afd60	pending	
-field:CDirectSoundBuffer::m_volume	field	CDirectSoundBuffer::m_volume	include/Dsndmgr/DirectSoundBuffer.h	3	ours				f79dcc3afd60	pending	
-field:SoundBufferNode::m_buffer	field	SoundBufferNode::m_buffer	include/Dsndmgr/DirectSoundBuffer.h	6	ours				f79dcc3afd60	pending	
-field:SoundSample::m_instances	field	SoundSample::m_instances	include/Dsndmgr/DirectSoundBuffer.h	9	ours				f79dcc3afd60	pending	
-function:ConvertVolumeToPercent	function	ConvertVolumeToPercent	include/Dsndmgr/DirectSoundBuffer.h	3	ours			not judged: library object	f9826f433f78	pending	
-function:ParseWaveChunks	function	ParseWaveChunks	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: library object	f9826f433f78	pending	
-method:CDirectSoundBuffer::ApplyAndPlay	method	CDirectSoundBuffer::ApplyAndPlay	include/Dsndmgr/DirectSoundBuffer.h	15	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::GetBaseFrequency	method	CDirectSoundBuffer::GetBaseFrequency	include/Dsndmgr/DirectSoundBuffer.h	0	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::GetBaseSampleRate	method	CDirectSoundBuffer::GetBaseSampleRate	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	pending	
-method:CDirectSoundBuffer::GetCurrentPosition	method	CDirectSoundBuffer::GetCurrentPosition	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::GetDurationMs	method	CDirectSoundBuffer::GetDurationMs	include/Dsndmgr/DirectSoundBuffer.h	4	ours			not judged: no retail address	23234b88ad0c	pending	
-method:CDirectSoundBuffer::GetFormat	method	CDirectSoundBuffer::GetFormat	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::GetFrequency	method	CDirectSoundBuffer::GetFrequency	include/Dsndmgr/DirectSoundBuffer.h	0	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::GetPan	method	CDirectSoundBuffer::GetPan	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::GetPanPercent	method	CDirectSoundBuffer::GetPanPercent	include/Dsndmgr/DirectSoundBuffer.h	0	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::GetReacquireArg	method	CDirectSoundBuffer::GetReacquireArg	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	pending	
-method:CDirectSoundBuffer::GetReacquireCallback	method	CDirectSoundBuffer::GetReacquireCallback	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	pending	
-method:CDirectSoundBuffer::GetSampleCount	method	CDirectSoundBuffer::GetSampleCount	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	pending	
-method:CDirectSoundBuffer::GetSampleRate	method	CDirectSoundBuffer::GetSampleRate	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	pending	
-method:CDirectSoundBuffer::GetVolume	method	CDirectSoundBuffer::GetVolume	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::GetVolumePercent	method	CDirectSoundBuffer::GetVolumePercent	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::IsAvailable	method	CDirectSoundBuffer::IsAvailable	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	pending	
-method:CDirectSoundBuffer::IsBufferLost	method	CDirectSoundBuffer::IsBufferLost	include/Dsndmgr/DirectSoundBuffer.h	3	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::IsInHardware	method	CDirectSoundBuffer::IsInHardware	include/Dsndmgr/DirectSoundBuffer.h	0	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::IsLoopingEnabled	method	CDirectSoundBuffer::IsLoopingEnabled	include/Dsndmgr/DirectSoundBuffer.h	0	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::IsPlaying	method	CDirectSoundBuffer::IsPlaying	include/Dsndmgr/DirectSoundBuffer.h	5	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::LoadFromFile	method	CDirectSoundBuffer::LoadFromFile	include/Dsndmgr/DirectSoundBuffer.h	0	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::Lock	method	CDirectSoundBuffer::Lock	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::LockConvert	method	CDirectSoundBuffer::LockConvert	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::Play	method	CDirectSoundBuffer::Play	include/Dsndmgr/DirectSoundBuffer.h	4	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::RampVolumeTo	method	CDirectSoundBuffer::RampVolumeTo	include/Dsndmgr/DirectSoundBuffer.h	6	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::ReacquireBuffer	method	CDirectSoundBuffer::ReacquireBuffer	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::Restore	method	CDirectSoundBuffer::Restore	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::SetBaseSampleRate	method	CDirectSoundBuffer::SetBaseSampleRate	include/Dsndmgr/DirectSoundBuffer.h	3	ours			not judged: no retail address	23234b88ad0c	pending	
-method:CDirectSoundBuffer::SetCurrentPosition	method	CDirectSoundBuffer::SetCurrentPosition	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::SetFrequency	method	CDirectSoundBuffer::SetFrequency	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::SetFrequencyOffsetPercent	method	CDirectSoundBuffer::SetFrequencyOffsetPercent	include/Dsndmgr/DirectSoundBuffer.h	3	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::SetLooping	method	CDirectSoundBuffer::SetLooping	include/Dsndmgr/DirectSoundBuffer.h	3	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::SetPan	method	CDirectSoundBuffer::SetPan	include/Dsndmgr/DirectSoundBuffer.h	3	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::SetPanPercent	method	CDirectSoundBuffer::SetPanPercent	include/Dsndmgr/DirectSoundBuffer.h	4	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::SetReacquireArg	method	CDirectSoundBuffer::SetReacquireArg	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	pending	
-method:CDirectSoundBuffer::SetReacquireCallback	method	CDirectSoundBuffer::SetReacquireCallback	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	pending	
-method:CDirectSoundBuffer::SetReusable	method	CDirectSoundBuffer::SetReusable	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: no retail address	23234b88ad0c	pending	
-method:CDirectSoundBuffer::SetSampleCount	method	CDirectSoundBuffer::SetSampleCount	include/Dsndmgr/DirectSoundBuffer.h	3	ours			not judged: no retail address	23234b88ad0c	pending	
-method:CDirectSoundBuffer::SetSampleRate	method	CDirectSoundBuffer::SetSampleRate	include/Dsndmgr/DirectSoundBuffer.h	4	ours			not judged: no retail address	23234b88ad0c	pending	
-method:CDirectSoundBuffer::SetVolume	method	CDirectSoundBuffer::SetVolume	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::SetVolumePercent	method	CDirectSoundBuffer::SetVolumePercent	include/Dsndmgr/DirectSoundBuffer.h	20	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::Stop	method	CDirectSoundBuffer::Stop	include/Dsndmgr/DirectSoundBuffer.h	17	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::Unlock	method	CDirectSoundBuffer::Unlock	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: library object	23234b88ad0c	pending	
-method:CDirectSoundBuffer::UpdateDuration	method	CDirectSoundBuffer::UpdateDuration	include/Dsndmgr/DirectSoundBuffer.h	4	ours			not judged: library object	23234b88ad0c	pending	
-method:SoundBufferNode::Next	method	SoundBufferNode::Next	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: no retail address	23234b88ad0c	pending	
-method:SoundSample::AcquireAndPlay	method	SoundSample::AcquireAndPlay	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: library object	23234b88ad0c	pending	
-method:SoundSample::AcquireInstance	method	SoundSample::AcquireInstance	include/Dsndmgr/DirectSoundBuffer.h	8	ours			not judged: library object	23234b88ad0c	pending	
-method:SoundSample::CreateInstance	method	SoundSample::CreateInstance	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	pending	
-method:SoundSample::DestroyInstance	method	SoundSample::DestroyInstance	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	pending	
-method:SoundSample::Play	method	SoundSample::Play	include/Dsndmgr/DirectSoundBuffer.h	0	ours			not judged: library object	23234b88ad0c	pending	
-method:SoundSample::StopAllInstances	method	SoundSample::StopAllInstances	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	pending	
-struct:SoundBufferNode	struct	SoundBufferNode	include/Dsndmgr/DirectSoundBuffer.h	7	ours			not judged: no destructor or default constructor has a jump	5b930b3b05c9	pending	
-typedef:SoundReacquireCallback	typedef	SoundReacquireCallback	include/Dsndmgr/DirectSoundBuffer.h	3	ours				a57e4d7e12f4	pending	
-file:RiffWave.h	file	RiffWave.h	include/Dsndmgr/RiffWave.h	23	ours				9e4d102b8ac8	pending	
-field:RiffChunkHeader::m_data	field	RiffChunkHeader::m_data	include/Dsndmgr/RiffWave.h	0	ours				a7e8dfbbfb2c	pending	
-field:RiffChunkHeader::m_id	field	RiffChunkHeader::m_id	include/Dsndmgr/RiffWave.h	0	ours				a7e8dfbbfb2c	pending	
-field:RiffChunkHeader::m_size	field	RiffChunkHeader::m_size	include/Dsndmgr/RiffWave.h	0	ours				a7e8dfbbfb2c	pending	
-field:RiffWaveHeader::m_chunks	field	RiffWaveHeader::m_chunks	include/Dsndmgr/RiffWave.h	0	ours				a7e8dfbbfb2c	pending	
-field:RiffWaveHeader::m_riffSize	field	RiffWaveHeader::m_riffSize	include/Dsndmgr/RiffWave.h	0	ours				a7e8dfbbfb2c	pending	
-field:RiffWaveHeader::m_riffTag	field	RiffWaveHeader::m_riffTag	include/Dsndmgr/RiffWave.h	0	ours				a7e8dfbbfb2c	pending	
-field:RiffWaveHeader::m_waveTag	field	RiffWaveHeader::m_waveTag	include/Dsndmgr/RiffWave.h	0	ours				a7e8dfbbfb2c	pending	
-struct:RiffChunkHeader	struct	RiffChunkHeader	include/Dsndmgr/RiffWave.h	0	ours			not judged: no destructor or default constructor has a jump	97d7a45f7d67	pending	
-struct:RiffWaveHeader	struct	RiffWaveHeader	include/Dsndmgr/RiffWave.h	16	ours			not judged: no destructor or default constructor has a jump	97d7a45f7d67	pending	
+class:SoundBufferInstance	class	SoundBufferInstance	include/Dsndmgr/DirectSoundBuffer.h	7	ours			not judged: no destructor or default constructor has a jump	af7a07169dab	keep	named for what it is; no build or source names it
+class:SoundSample	class	SoundSample	include/Dsndmgr/DirectSoundBuffer.h	29	ours			not judged: no destructor or default constructor has a jump	af7a07169dab	keep	named for what it is; no build or source names it
+field:CDirectSoundBuffer::m_baseFrequency	field	CDirectSoundBuffer::m_baseFrequency	include/Dsndmgr/DirectSoundBuffer.h	7	ours				f79dcc3afd60	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundBuffer::m_baseSampleRate	field	CDirectSoundBuffer::m_baseSampleRate	include/Dsndmgr/DirectSoundBuffer.h	5	ours				f79dcc3afd60	rename:m_baseBytesPerSecond	not applied; CreateBuffer sets it from nAvgBytesPerSec
+field:CDirectSoundBuffer::m_caps	field	CDirectSoundBuffer::m_caps	include/Dsndmgr/DirectSoundBuffer.h	8	ours				f79dcc3afd60	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundBuffer::m_durationMs	field	CDirectSoundBuffer::m_durationMs	include/Dsndmgr/DirectSoundBuffer.h	3	ours				f79dcc3afd60	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundBuffer::m_dwPlayFlags	field	CDirectSoundBuffer::m_dwPlayFlags	include/Dsndmgr/DirectSoundBuffer.h	6	ours				f79dcc3afd60	proven	member of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
+field:CDirectSoundBuffer::m_frequency	field	CDirectSoundBuffer::m_frequency	include/Dsndmgr/DirectSoundBuffer.h	3	ours				f79dcc3afd60	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundBuffer::m_instanceNode	field	CDirectSoundBuffer::m_instanceNode	include/Dsndmgr/DirectSoundBuffer.h	7	ours				f79dcc3afd60	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundBuffer::m_owner	field	CDirectSoundBuffer::m_owner	include/Dsndmgr/DirectSoundBuffer.h	43	ours				f79dcc3afd60	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundBuffer::m_pDSBuffer	field	CDirectSoundBuffer::m_pDSBuffer	include/Dsndmgr/DirectSoundBuffer.h	33	ours				f79dcc3afd60	proven	member of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
+field:CDirectSoundBuffer::m_pan	field	CDirectSoundBuffer::m_pan	include/Dsndmgr/DirectSoundBuffer.h	3	ours				f79dcc3afd60	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundBuffer::m_reacquireArg	field	CDirectSoundBuffer::m_reacquireArg	include/Dsndmgr/DirectSoundBuffer.h	4	ours				f79dcc3afd60	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundBuffer::m_reacquireCb	field	CDirectSoundBuffer::m_reacquireCb	include/Dsndmgr/DirectSoundBuffer.h	5	ours				f79dcc3afd60	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundBuffer::m_restoreSource	field	CDirectSoundBuffer::m_restoreSource	include/Dsndmgr/DirectSoundBuffer.h	4	ours				f79dcc3afd60	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundBuffer::m_reusable	field	CDirectSoundBuffer::m_reusable	include/Dsndmgr/DirectSoundBuffer.h	4	ours				f79dcc3afd60	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundBuffer::m_sampleCount	field	CDirectSoundBuffer::m_sampleCount	include/Dsndmgr/DirectSoundBuffer.h	5	ours				f79dcc3afd60	rename:m_bufferBytes	not applied; CreateBuffer sets it from the size of the buffer
+field:CDirectSoundBuffer::m_sampleRate	field	CDirectSoundBuffer::m_sampleRate	include/Dsndmgr/DirectSoundBuffer.h	5	ours				f79dcc3afd60	rename:m_bytesPerSecond	not applied; CreateBuffer sets it from nAvgBytesPerSec
+field:CDirectSoundBuffer::m_volume	field	CDirectSoundBuffer::m_volume	include/Dsndmgr/DirectSoundBuffer.h	3	ours				f79dcc3afd60	keep	read with every reader and writer in the library; the name fits
+field:SoundBufferNode::m_buffer	field	SoundBufferNode::m_buffer	include/Dsndmgr/DirectSoundBuffer.h	6	ours				f79dcc3afd60	keep	read with every reader and writer in the library; the name fits
+field:SoundSample::m_instances	field	SoundSample::m_instances	include/Dsndmgr/DirectSoundBuffer.h	9	ours				f79dcc3afd60	keep	fits; its type is a list class of its own, see the proposals
+function:ConvertVolumeToPercent	function	ConvertVolumeToPercent	include/Dsndmgr/DirectSoundBuffer.h	3	ours			not judged: library object	f9826f433f78	keep	read with every reader and writer in the library; the name fits
+function:ParseWaveChunks	function	ParseWaveChunks	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: library object	f9826f433f78	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::ApplyAndPlay	method	CDirectSoundBuffer::ApplyAndPlay	include/Dsndmgr/DirectSoundBuffer.h	15	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::GetBaseFrequency	method	CDirectSoundBuffer::GetBaseFrequency	include/Dsndmgr/DirectSoundBuffer.h	0	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::GetBaseSampleRate	method	CDirectSoundBuffer::GetBaseSampleRate	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	rename:GetBaseBytesPerSecond	not applied; with its member
+method:CDirectSoundBuffer::GetCurrentPosition	method	CDirectSoundBuffer::GetCurrentPosition	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	proven	function of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
+method:CDirectSoundBuffer::GetDurationMs	method	CDirectSoundBuffer::GetDurationMs	include/Dsndmgr/DirectSoundBuffer.h	4	ours			not judged: no retail address	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::GetFormat	method	CDirectSoundBuffer::GetFormat	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::GetFrequency	method	CDirectSoundBuffer::GetFrequency	include/Dsndmgr/DirectSoundBuffer.h	0	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::GetPan	method	CDirectSoundBuffer::GetPan	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::GetPanPercent	method	CDirectSoundBuffer::GetPanPercent	include/Dsndmgr/DirectSoundBuffer.h	0	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::GetReacquireArg	method	CDirectSoundBuffer::GetReacquireArg	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::GetReacquireCallback	method	CDirectSoundBuffer::GetReacquireCallback	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::GetSampleCount	method	CDirectSoundBuffer::GetSampleCount	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	rename:GetBufferBytes	not applied; with its member
+method:CDirectSoundBuffer::GetSampleRate	method	CDirectSoundBuffer::GetSampleRate	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	rename:GetBytesPerSecond	not applied; with its member
+method:CDirectSoundBuffer::GetVolume	method	CDirectSoundBuffer::GetVolume	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::GetVolumePercent	method	CDirectSoundBuffer::GetVolumePercent	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::IsAvailable	method	CDirectSoundBuffer::IsAvailable	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::IsBufferLost	method	CDirectSoundBuffer::IsBufferLost	include/Dsndmgr/DirectSoundBuffer.h	3	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::IsInHardware	method	CDirectSoundBuffer::IsInHardware	include/Dsndmgr/DirectSoundBuffer.h	0	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::IsLoopingEnabled	method	CDirectSoundBuffer::IsLoopingEnabled	include/Dsndmgr/DirectSoundBuffer.h	0	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::IsPlaying	method	CDirectSoundBuffer::IsPlaying	include/Dsndmgr/DirectSoundBuffer.h	5	ours			not judged: library object	23234b88ad0c	proven	function of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
+method:CDirectSoundBuffer::LoadFromFile	method	CDirectSoundBuffer::LoadFromFile	include/Dsndmgr/DirectSoundBuffer.h	0	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::LoadFromMemory	method	CDirectSoundBuffer::LoadFromMemory	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: library object	23234b88ad0c	keep	renamed from CDirectSoundBuffer::LockConvert. done; the twin of LoadFromFile: it locks the buffer, fills it from memory and unlocks it
+method:CDirectSoundBuffer::Lock	method	CDirectSoundBuffer::Lock	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	proven	function of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
+method:CDirectSoundBuffer::Play	method	CDirectSoundBuffer::Play	include/Dsndmgr/DirectSoundBuffer.h	4	ours			not judged: library object	23234b88ad0c	proven	function of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
+method:CDirectSoundBuffer::RampVolumeTo	method	CDirectSoundBuffer::RampVolumeTo	include/Dsndmgr/DirectSoundBuffer.h	6	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::ReacquireBuffer	method	CDirectSoundBuffer::ReacquireBuffer	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::Restore	method	CDirectSoundBuffer::Restore	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::SetBaseSampleRate	method	CDirectSoundBuffer::SetBaseSampleRate	include/Dsndmgr/DirectSoundBuffer.h	3	ours			not judged: no retail address	23234b88ad0c	rename:SetBaseBytesPerSecond	not applied; with its member
+method:CDirectSoundBuffer::SetCurrentPosition	method	CDirectSoundBuffer::SetCurrentPosition	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	proven	function of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
+method:CDirectSoundBuffer::SetFrequency	method	CDirectSoundBuffer::SetFrequency	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::SetFrequencyOffsetPercent	method	CDirectSoundBuffer::SetFrequencyOffsetPercent	include/Dsndmgr/DirectSoundBuffer.h	3	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::SetLooping	method	CDirectSoundBuffer::SetLooping	include/Dsndmgr/DirectSoundBuffer.h	3	ours			not judged: library object	23234b88ad0c	proven	function of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
+method:CDirectSoundBuffer::SetPan	method	CDirectSoundBuffer::SetPan	include/Dsndmgr/DirectSoundBuffer.h	3	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::SetPanPercent	method	CDirectSoundBuffer::SetPanPercent	include/Dsndmgr/DirectSoundBuffer.h	4	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::SetReacquireArg	method	CDirectSoundBuffer::SetReacquireArg	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::SetReacquireCallback	method	CDirectSoundBuffer::SetReacquireCallback	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::SetReusable	method	CDirectSoundBuffer::SetReusable	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: no retail address	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::SetSampleCount	method	CDirectSoundBuffer::SetSampleCount	include/Dsndmgr/DirectSoundBuffer.h	3	ours			not judged: no retail address	23234b88ad0c	rename:SetBufferBytes	not applied; with its member
+method:CDirectSoundBuffer::SetSampleRate	method	CDirectSoundBuffer::SetSampleRate	include/Dsndmgr/DirectSoundBuffer.h	4	ours			not judged: no retail address	23234b88ad0c	rename:SetBytesPerSecond	not applied; with its member
+method:CDirectSoundBuffer::SetVolume	method	CDirectSoundBuffer::SetVolume	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::SetVolumePercent	method	CDirectSoundBuffer::SetVolumePercent	include/Dsndmgr/DirectSoundBuffer.h	20	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundBuffer::Stop	method	CDirectSoundBuffer::Stop	include/Dsndmgr/DirectSoundBuffer.h	17	ours			not judged: library object	23234b88ad0c	proven	function of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
+method:CDirectSoundBuffer::Unlock	method	CDirectSoundBuffer::Unlock	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: library object	23234b88ad0c	proven	function of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
+method:CDirectSoundBuffer::UpdateDuration	method	CDirectSoundBuffer::UpdateDuration	include/Dsndmgr/DirectSoundBuffer.h	4	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:SoundBufferNode::Next	method	SoundBufferNode::Next	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: no retail address	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:SoundSample::AcquireAndPlay	method	SoundSample::AcquireAndPlay	include/Dsndmgr/DirectSoundBuffer.h	2	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:SoundSample::AcquireInstance	method	SoundSample::AcquireInstance	include/Dsndmgr/DirectSoundBuffer.h	8	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:SoundSample::CreateInstance	method	SoundSample::CreateInstance	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:SoundSample::DestroyInstance	method	SoundSample::DestroyInstance	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:SoundSample::Play	method	SoundSample::Play	include/Dsndmgr/DirectSoundBuffer.h	0	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+method:SoundSample::StopAllInstances	method	SoundSample::StopAllInstances	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: library object	23234b88ad0c	keep	read with every reader and writer in the library; the name fits
+struct:SoundBufferNode	struct	SoundBufferNode	include/Dsndmgr/DirectSoundBuffer.h	7	ours			not judged: no destructor or default constructor has a jump	5b930b3b05c9	keep	named for what it is; no build or source names it
+typedef:SoundReacquireCallback	typedef	SoundReacquireCallback	include/Dsndmgr/DirectSoundBuffer.h	3	ours				a57e4d7e12f4	keep	named for what it is; no build or source names it
+file:RiffWave.h	file	RiffWave.h	include/Dsndmgr/RiffWave.h	23	ours				9e4d102b8ac8	keep	named for what it is; no build or source names it
+field:RiffChunkHeader::m_data	field	RiffChunkHeader::m_data	include/Dsndmgr/RiffWave.h	0	ours				a7e8dfbbfb2c	keep	read with every reader and writer in the library; the name fits
+field:RiffChunkHeader::m_id	field	RiffChunkHeader::m_id	include/Dsndmgr/RiffWave.h	0	ours				a7e8dfbbfb2c	keep	read with every reader and writer in the library; the name fits
+field:RiffChunkHeader::m_size	field	RiffChunkHeader::m_size	include/Dsndmgr/RiffWave.h	0	ours				a7e8dfbbfb2c	keep	read with every reader and writer in the library; the name fits
+field:RiffWaveHeader::m_chunks	field	RiffWaveHeader::m_chunks	include/Dsndmgr/RiffWave.h	0	ours				a7e8dfbbfb2c	keep	read with every reader and writer in the library; the name fits
+field:RiffWaveHeader::m_riffSize	field	RiffWaveHeader::m_riffSize	include/Dsndmgr/RiffWave.h	0	ours				a7e8dfbbfb2c	keep	read with every reader and writer in the library; the name fits
+field:RiffWaveHeader::m_riffTag	field	RiffWaveHeader::m_riffTag	include/Dsndmgr/RiffWave.h	0	ours				a7e8dfbbfb2c	keep	read with every reader and writer in the library; the name fits
+field:RiffWaveHeader::m_waveTag	field	RiffWaveHeader::m_waveTag	include/Dsndmgr/RiffWave.h	0	ours				a7e8dfbbfb2c	keep	read with every reader and writer in the library; the name fits
+struct:RiffChunkHeader	struct	RiffChunkHeader	include/Dsndmgr/RiffWave.h	0	ours			not judged: no destructor or default constructor has a jump	97d7a45f7d67	keep	named for what it is; no build or source names it
+struct:RiffWaveHeader	struct	RiffWaveHeader	include/Dsndmgr/RiffWave.h	13	ours			not judged: no destructor or default constructor has a jump	97d7a45f7d67	keep	named for what it is; no build or source names it
 file:SfManager.h	file	SfManager.h	include/Dsndmgr/SfManager.h	1	ours				bab8cbf0855c	pending	
-file:SoundDevice.h	file	SoundDevice.h	include/Dsndmgr/SoundDevice.h	22	ours				f4bfefe53ee2	pending	
-class:CDirectSoundMgr	class	CDirectSoundMgr	include/Dsndmgr/SoundDevice.h	44	asset-key	"DirectSoundMgr"		not judged: no destructor or default constructor has a jump	068b4cdc867b	pending	
-field:CDirectSoundMgr::m_bufferFlags	field	CDirectSoundMgr::m_bufferFlags	include/Dsndmgr/SoundDevice.h	3	ours				6ca70194f283	pending	
-field:CDirectSoundMgr::m_cooperativeLevel	field	CDirectSoundMgr::m_cooperativeLevel	include/Dsndmgr/SoundDevice.h	4	ours				6ca70194f283	pending	
-field:CDirectSoundMgr::m_device	field	CDirectSoundMgr::m_device	include/Dsndmgr/SoundDevice.h	11	ours				6ca70194f283	pending	
-field:CDirectSoundMgr::m_force8Bit	field	CDirectSoundMgr::m_force8Bit	include/Dsndmgr/SoundDevice.h	3	ours				6ca70194f283	pending	
-field:CDirectSoundMgr::m_initialized	field	CDirectSoundMgr::m_initialized	include/Dsndmgr/SoundDevice.h	8	ours				6ca70194f283	pending	
-field:CDirectSoundMgr::m_lastRampTickMs	field	CDirectSoundMgr::m_lastRampTickMs	include/Dsndmgr/SoundDevice.h	3	ours				6ca70194f283	pending	
-field:CDirectSoundMgr::m_primaryBuffer	field	CDirectSoundMgr::m_primaryBuffer	include/Dsndmgr/SoundDevice.h	8	ours				6ca70194f283	pending	
-field:CDirectSoundMgr::m_reacquireProc	field	CDirectSoundMgr::m_reacquireProc	include/Dsndmgr/SoundDevice.h	3	ours				6ca70194f283	pending	
-field:CDirectSoundMgr::m_reserved	field	CDirectSoundMgr::m_reserved	include/Dsndmgr/SoundDevice.h	0	ours				6ca70194f283	pending	
-field:CDirectSoundMgr::m_samples	field	CDirectSoundMgr::m_samples	include/Dsndmgr/SoundDevice.h	5	ours				6ca70194f283	pending	
-field:CDirectSoundMgr::m_volumeRamps	field	CDirectSoundMgr::m_volumeRamps	include/Dsndmgr/SoundDevice.h	8	ours				6ca70194f283	pending	
-method:CDirectSoundMgr::BuildVolumeTable	method	CDirectSoundMgr::BuildVolumeTable	include/Dsndmgr/SoundDevice.h	1	ours			not judged: library object	38d58ddbd6a6	pending	
-method:CDirectSoundMgr::ClearVolumeRamps	method	CDirectSoundMgr::ClearVolumeRamps	include/Dsndmgr/SoundDevice.h	3	ours			not judged: library object	38d58ddbd6a6	pending	
-method:CDirectSoundMgr::Compact	method	CDirectSoundMgr::Compact	include/Dsndmgr/SoundDevice.h	0	ours			not judged: library object	38d58ddbd6a6	pending	
-method:CDirectSoundMgr::CreateBuffer	method	CDirectSoundMgr::CreateBuffer	include/Dsndmgr/SoundDevice.h	2	ours			not judged: library object	38d58ddbd6a6	pending	
-method:CDirectSoundMgr::CreatePrimaryBuffer	method	CDirectSoundMgr::CreatePrimaryBuffer	include/Dsndmgr/SoundDevice.h	3	ours			not judged: library object	38d58ddbd6a6	pending	
-method:CDirectSoundMgr::DestroyBuffer	method	CDirectSoundMgr::DestroyBuffer	include/Dsndmgr/SoundDevice.h	4	ours			not judged: library object	38d58ddbd6a6	pending	
-method:CDirectSoundMgr::GetDirectSound	method	CDirectSoundMgr::GetDirectSound	include/Dsndmgr/SoundDevice.h	1	ours		accessor:m_device	not judged: no retail address	8312fd33da06	pending	
-method:CDirectSoundMgr::GetPrimary	method	CDirectSoundMgr::GetPrimary	include/Dsndmgr/SoundDevice.h	0	ours			not judged: library object	38d58ddbd6a6	pending	
-method:CDirectSoundMgr::Initialize	method	CDirectSoundMgr::Initialize	include/Dsndmgr/SoundDevice.h	1	ours			not judged: library object	38d58ddbd6a6	pending	
-method:CDirectSoundMgr::IsInitialized	method	CDirectSoundMgr::IsInitialized	include/Dsndmgr/SoundDevice.h	57	ours			not judged: no retail address	38d58ddbd6a6	pending	
-method:CDirectSoundMgr::LoadSample	method	CDirectSoundMgr::LoadSample	include/Dsndmgr/SoundDevice.h	4	ours			not judged: library object	38d58ddbd6a6	pending	
-method:CDirectSoundMgr::LoadSampleFile	method	CDirectSoundMgr::LoadSampleFile	include/Dsndmgr/SoundDevice.h	1	ours			not judged: library object	38d58ddbd6a6	pending	
-method:CDirectSoundMgr::LoadSampleResource	method	CDirectSoundMgr::LoadSampleResource	include/Dsndmgr/SoundDevice.h	0	ours			not judged: library object	38d58ddbd6a6	pending	
-method:CDirectSoundMgr::ReacquireViaCallback	method	CDirectSoundMgr::ReacquireViaCallback	include/Dsndmgr/SoundDevice.h	1	ours			not judged: library object	38d58ddbd6a6	pending	
-method:CDirectSoundMgr::ReloadFile	method	CDirectSoundMgr::ReloadFile	include/Dsndmgr/SoundDevice.h	0	ours			not judged: library object	38d58ddbd6a6	pending	
-method:CDirectSoundMgr::ReloadResource	method	CDirectSoundMgr::ReloadResource	include/Dsndmgr/SoundDevice.h	0	ours			not judged: library object	38d58ddbd6a6	pending	
-method:CDirectSoundMgr::ReloadRiff	method	CDirectSoundMgr::ReloadRiff	include/Dsndmgr/SoundDevice.h	2	ours			not judged: library object	38d58ddbd6a6	pending	
-method:CDirectSoundMgr::ReturnFalse	method	CDirectSoundMgr::ReturnFalse	include/Dsndmgr/SoundDevice.h	0	ours			not judged: library object	38d58ddbd6a6	pending	
-method:CDirectSoundMgr::SetCooperativeLevel	method	CDirectSoundMgr::SetCooperativeLevel	include/Dsndmgr/SoundDevice.h	0	string	word in: Create function called without DirectDraw object method SetCooperativeLevel bein		not judged: library object	1cd058f48f13	pending	
-method:CDirectSoundMgr::SetPrimaryFormat	method	CDirectSoundMgr::SetPrimaryFormat	include/Dsndmgr/SoundDevice.h	1	ours			not judged: library object	38d58ddbd6a6	pending	
-method:CDirectSoundMgr::Shutdown	method	CDirectSoundMgr::Shutdown	include/Dsndmgr/SoundDevice.h	2	ours			not judged: library object	38d58ddbd6a6	pending	
-method:CDirectSoundMgr::StartPrimaryBuffer	method	CDirectSoundMgr::StartPrimaryBuffer	include/Dsndmgr/SoundDevice.h	1	ours			not judged: library object	38d58ddbd6a6	pending	
-method:CDirectSoundMgr::StopAllBuffers	method	CDirectSoundMgr::StopAllBuffers	include/Dsndmgr/SoundDevice.h	1	ours			not judged: library object	38d58ddbd6a6	pending	
-method:CDirectSoundMgr::TickVolumeRamps	method	CDirectSoundMgr::TickVolumeRamps	include/Dsndmgr/SoundDevice.h	7	ours			not judged: library object	38d58ddbd6a6	pending	
-method:CDirectSoundMgr::ValidateRestore	method	CDirectSoundMgr::ValidateRestore	include/Dsndmgr/SoundDevice.h	1	ours			not judged: library object	38d58ddbd6a6	pending	
-method:CDirectSoundMgr::VolumeToAttenuation	method	CDirectSoundMgr::VolumeToAttenuation	include/Dsndmgr/SoundDevice.h	1	ours			not judged: library object	38d58ddbd6a6	pending	
-file:SoundStream.h	file	SoundStream.h	include/Dsndmgr/SoundStream.h	18	ours				5ce106b86efa	pending	
-class:SoundStream	class	SoundStream	include/Dsndmgr/SoundStream.h	30	ours			not judged: no destructor or default constructor has a jump	66690d2ea66d	pending	
-field:SoundStream::m_voices	field	SoundStream::m_voices	include/Dsndmgr/SoundStream.h	6	ours				b794f918efb3	pending	
-method:SoundStream::CreateStreamVoice	method	SoundStream::CreateStreamVoice	include/Dsndmgr/SoundStream.h	1	ours			not judged: library object	0df6bc0a2712	pending	
-method:SoundStream::DestroyVoice	method	SoundStream::DestroyVoice	include/Dsndmgr/SoundStream.h	5	ours			not judged: library object	0df6bc0a2712	pending	
-method:SoundStream::InitializeDevice	method	SoundStream::InitializeDevice	include/Dsndmgr/SoundStream.h	2	ours			not judged: library object	0df6bc0a2712	pending	
-method:SoundStream::OpenStream	method	SoundStream::OpenStream	include/Dsndmgr/SoundStream.h	4	ours			not judged: library object	0df6bc0a2712	pending	
-method:SoundStream::ParseWave	method	SoundStream::ParseWave	include/Dsndmgr/SoundStream.h	2	ours			not judged: library object	0df6bc0a2712	pending	
-method:SoundStream::PlayStream	method	SoundStream::PlayStream	include/Dsndmgr/SoundStream.h	0	ours			not judged: library object	0df6bc0a2712	pending	
-method:SoundStream::ShutdownStreams	method	SoundStream::ShutdownStreams	include/Dsndmgr/SoundStream.h	1	ours			not judged: library object	0df6bc0a2712	pending	
-method:SoundStream::StopAllStreams	method	SoundStream::StopAllStreams	include/Dsndmgr/SoundStream.h	17	ours			not judged: library object	0df6bc0a2712	pending	
-method:SoundStream::TickStreams	method	SoundStream::TickStreams	include/Dsndmgr/SoundStream.h	6	ours			not judged: library object	0df6bc0a2712	pending	
-file:SoundTask.h	file	SoundTask.h	include/Dsndmgr/SoundTask.h	22	ours				9dcb70685f51	pending	
-enumerator:SOUND_TASK_TAG_ALL	enumerator	SOUND_TASK_TAG_ALL	include/Dsndmgr/SoundTask.h	3	ours				96569e60453b	pending	
-enumerator:SOUND_TASK_TAG_VOLUME_RAMP	enumerator	SOUND_TASK_TAG_VOLUME_RAMP	include/Dsndmgr/SoundTask.h	2	ours				96569e60453b	pending	
-field:SoundTask::m_buffer	field	SoundTask::m_buffer	include/Dsndmgr/SoundTask.h	2	ours				ce0a8d3343fa	pending	
-field:SoundTask::m_stopAndRewind	field	SoundTask::m_stopAndRewind	include/Dsndmgr/SoundTask.h	2	ours				ce0a8d3343fa	pending	
-field:SoundTask::m_tag	field	SoundTask::m_tag	include/Dsndmgr/SoundTask.h	2	ours				ce0a8d3343fa	pending	
-method:SoundTask::GetBuffer	method	SoundTask::GetBuffer	include/Dsndmgr/SoundTask.h	7	ours			not judged: no retail address	3d80383ab9aa	pending	
-method:SoundTask::GetStopAndRewind	method	SoundTask::GetStopAndRewind	include/Dsndmgr/SoundTask.h	2	ours			not judged: no retail address	3d80383ab9aa	pending	
-method:SoundTask::GetTag	method	SoundTask::GetTag	include/Dsndmgr/SoundTask.h	1	ours			not judged: no retail address	3d80383ab9aa	pending	
-method:SoundTask::Next	method	SoundTask::Next	include/Dsndmgr/SoundTask.h	3	ours			not judged: no retail address	3d80383ab9aa	pending	
-method:SoundTask::Stop	method	SoundTask::Stop	include/Dsndmgr/SoundTask.h	1	ours			not judged: no retail address	3d80383ab9aa	pending	
-method:SoundTask::Tick	method	SoundTask::Tick	include/Dsndmgr/SoundTask.h	1	ours			not judged: no retail address	3d80383ab9aa	pending	
-method:SoundTaskList::RemoveMatching	method	SoundTaskList::RemoveMatching	include/Dsndmgr/SoundTask.h	3	ours			not judged: library object	3d80383ab9aa	pending	
-struct:SoundTask	struct	SoundTask	include/Dsndmgr/SoundTask.h	11	ours			not judged: no destructor or default constructor has a jump	7c68c347aa60	pending	
-struct:SoundTaskList	struct	SoundTaskList	include/Dsndmgr/SoundTask.h	2	ours			not judged: no destructor or default constructor has a jump	7c68c347aa60	pending	
-file:SoundVolumeRamp.h	file	SoundVolumeRamp.h	include/Dsndmgr/SoundVolumeRamp.h	1	ours				948eec94a5bd	pending	
-field:SoundVolumeRamp::m_initialVolumePct	field	SoundVolumeRamp::m_initialVolumePct	include/Dsndmgr/SoundVolumeRamp.h	3	ours				52499fcb2fad	pending	
-field:SoundVolumeRamp::m_rampDurationMs	field	SoundVolumeRamp::m_rampDurationMs	include/Dsndmgr/SoundVolumeRamp.h	4	ours				52499fcb2fad	pending	
-field:SoundVolumeRamp::m_rampStartTime	field	SoundVolumeRamp::m_rampStartTime	include/Dsndmgr/SoundVolumeRamp.h	3	ours				52499fcb2fad	pending	
-field:SoundVolumeRamp::m_targetVolumePct	field	SoundVolumeRamp::m_targetVolumePct	include/Dsndmgr/SoundVolumeRamp.h	3	ours				52499fcb2fad	pending	
-method:SoundVolumeRamp::Stop	method	SoundVolumeRamp::Stop	include/Dsndmgr/SoundVolumeRamp.h	0	ours			not judged: library object	f32133114e01	pending	
-method:SoundVolumeRamp::Tick	method	SoundVolumeRamp::Tick	include/Dsndmgr/SoundVolumeRamp.h	0	ours			not judged: library object	f32133114e01	pending	
-struct:SoundVolumeRamp	struct	SoundVolumeRamp	include/Dsndmgr/SoundVolumeRamp.h	5	ours			not judged: no destructor or default constructor has a jump	d517ea1b624d	pending	
-file:StreamFeeder.h	file	StreamFeeder.h	include/Dsndmgr/StreamFeeder.h	20	ours				d52a99c6571b	pending	
-class:CDirectSoundMgrStream	class	CDirectSoundMgrStream	include/Dsndmgr/StreamFeeder.h	12	ours			not judged: no destructor or default constructor has a jump	1b561ac5450e	pending	
-field:CDirectSoundMgrStream::m_buffer	field	CDirectSoundMgrStream::m_buffer	include/Dsndmgr/StreamFeeder.h	16	ours				799d7abf4340	pending	
-field:CDirectSoundMgrStream::m_bufferBytes	field	CDirectSoundMgrStream::m_bufferBytes	include/Dsndmgr/StreamFeeder.h	7	ours				799d7abf4340	pending	
-field:CDirectSoundMgrStream::m_initialized	field	CDirectSoundMgrStream::m_initialized	include/Dsndmgr/StreamFeeder.h	5	ours				799d7abf4340	pending	
-field:CDirectSoundMgrStream::m_lastTickMs	field	CDirectSoundMgrStream::m_lastTickMs	include/Dsndmgr/StreamFeeder.h	5	ours				799d7abf4340	pending	
-field:CDirectSoundMgrStream::m_owner	field	CDirectSoundMgrStream::m_owner	include/Dsndmgr/StreamFeeder.h	3	ours				799d7abf4340	pending	
-field:CDirectSoundMgrStream::m_playing	field	CDirectSoundMgrStream::m_playing	include/Dsndmgr/StreamFeeder.h	8	ours				799d7abf4340	pending	
-field:CDirectSoundMgrStream::m_refillThresholdBytes	field	CDirectSoundMgrStream::m_refillThresholdBytes	include/Dsndmgr/StreamFeeder.h	2	ours				799d7abf4340	pending	
-field:CDirectSoundMgrStream::m_silenceByte	field	CDirectSoundMgrStream::m_silenceByte	include/Dsndmgr/StreamFeeder.h	4	ours				799d7abf4340	pending	
-field:CDirectSoundMgrStream::m_silenceBytes	field	CDirectSoundMgrStream::m_silenceBytes	include/Dsndmgr/StreamFeeder.h	5	ours				799d7abf4340	pending	
-field:CDirectSoundMgrStream::m_writeCursor	field	CDirectSoundMgrStream::m_writeCursor	include/Dsndmgr/StreamFeeder.h	12	ours				799d7abf4340	pending	
-method:CDirectSoundMgrStream::Feed	method	CDirectSoundMgrStream::Feed	include/Dsndmgr/StreamFeeder.h	1	ours			not judged: no retail address	45afa74841c7	pending	
-method:CDirectSoundMgrStream::FillBuffer	method	CDirectSoundMgrStream::FillBuffer	include/Dsndmgr/StreamFeeder.h	2	ours			not judged: library object	45afa74841c7	pending	
-method:CDirectSoundMgrStream::Init	method	CDirectSoundMgrStream::Init	include/Dsndmgr/StreamFeeder.h	1	ours			not judged: library object	45afa74841c7	pending	
-method:CDirectSoundMgrStream::OnReset	method	CDirectSoundMgrStream::OnReset	include/Dsndmgr/StreamFeeder.h	1	ours			not judged: library object	45afa74841c7	pending	
-method:CDirectSoundMgrStream::Pause	method	CDirectSoundMgrStream::Pause	include/Dsndmgr/StreamFeeder.h	7	ours			not judged: library object	45afa74841c7	pending	
-method:CDirectSoundMgrStream::PrimeBuffer	method	CDirectSoundMgrStream::PrimeBuffer	include/Dsndmgr/StreamFeeder.h	3	ours			not judged: library object	45afa74841c7	pending	
-method:CDirectSoundMgrStream::ResetSource	method	CDirectSoundMgrStream::ResetSource	include/Dsndmgr/StreamFeeder.h	1	ours			not judged: library object	45afa74841c7	pending	
-method:CDirectSoundMgrStream::Resume	method	CDirectSoundMgrStream::Resume	include/Dsndmgr/StreamFeeder.h	2	ours			not judged: library object	45afa74841c7	pending	
-method:CDirectSoundMgrStream::Term	method	CDirectSoundMgrStream::Term	include/Dsndmgr/StreamFeeder.h	5	ours			not judged: library object	45afa74841c7	pending	
-method:CDirectSoundMgrStream::Tick	method	CDirectSoundMgrStream::Tick	include/Dsndmgr/StreamFeeder.h	1	ours			not judged: library object	45afa74841c7	pending	
-file:StreamVoice.h	file	StreamVoice.h	include/Dsndmgr/StreamVoice.h	19	ours				ab0054c18366	pending	
-field:StreamVoice::m_destroyWhenIdle	field	StreamVoice::m_destroyWhenIdle	include/Dsndmgr/StreamVoice.h	2	ours				cb65e7d53e2e	pending	
-field:StreamVoice::m_feeder	field	StreamVoice::m_feeder	include/Dsndmgr/StreamVoice.h	16	ours				cb65e7d53e2e	pending	
-field:StreamVoice::m_reprimeWhenIdle	field	StreamVoice::m_reprimeWhenIdle	include/Dsndmgr/StreamVoice.h	2	ours				cb65e7d53e2e	pending	
-field:StreamVoice::m_wasPlaying	field	StreamVoice::m_wasPlaying	include/Dsndmgr/StreamVoice.h	3	ours				cb65e7d53e2e	pending	
-field:StreamVoiceFeeder::m_looping	field	StreamVoiceFeeder::m_looping	include/Dsndmgr/StreamVoice.h	4	ours				cb65e7d53e2e	pending	
-field:StreamVoiceFeeder::m_source	field	StreamVoiceFeeder::m_source	include/Dsndmgr/StreamVoice.h	6	ours				cb65e7d53e2e	pending	
-field:StreamVoiceFeeder::m_sourceOffset	field	StreamVoiceFeeder::m_sourceOffset	include/Dsndmgr/StreamVoice.h	17	ours				cb65e7d53e2e	pending	
-field:StreamVoiceFeeder::m_windowEnd	field	StreamVoiceFeeder::m_windowEnd	include/Dsndmgr/StreamVoice.h	10	ours				cb65e7d53e2e	pending	
-field:StreamVoiceFeeder::m_windowLength	field	StreamVoiceFeeder::m_windowLength	include/Dsndmgr/StreamVoice.h	4	ours				cb65e7d53e2e	pending	
-field:StreamVoiceFeeder::m_windowStart	field	StreamVoiceFeeder::m_windowStart	include/Dsndmgr/StreamVoice.h	10	ours				cb65e7d53e2e	pending	
-method:StreamVoice::Configure	method	StreamVoice::Configure	include/Dsndmgr/StreamVoice.h	1	ours			not judged: library object	718966857f1b	pending	
-method:StreamVoice::GetDurationMs	method	StreamVoice::GetDurationMs	include/Dsndmgr/StreamVoice.h	1	ours			not judged: library object	718966857f1b	pending	
-method:StreamVoice::PlaySource	method	StreamVoice::PlaySource	include/Dsndmgr/StreamVoice.h	3	ours			not judged: no retail address	718966857f1b	pending	
-method:StreamVoice::SetSource	method	StreamVoice::SetSource	include/Dsndmgr/StreamVoice.h	1	ours			not judged: library object	718966857f1b	pending	
-method:StreamVoiceFeeder::ConfigureWindow	method	StreamVoiceFeeder::ConfigureWindow	include/Dsndmgr/StreamVoice.h	1	ours			not judged: no retail address	718966857f1b	pending	
-method:StreamVoiceFeeder::Feed	method	StreamVoiceFeeder::Feed	include/Dsndmgr/StreamVoice.h	0	ours			not judged: library object	718966857f1b	pending	
-method:StreamVoiceFeeder::OnReset	method	StreamVoiceFeeder::OnReset	include/Dsndmgr/StreamVoice.h	0	ours			not judged: library object	718966857f1b	pending	
-method:StreamVoiceFeeder::ResetSource	method	StreamVoiceFeeder::ResetSource	include/Dsndmgr/StreamVoice.h	0	ours			not judged: library object	718966857f1b	pending	
-method:StreamVoiceFeeder::SeedWindow	method	StreamVoiceFeeder::SeedWindow	include/Dsndmgr/StreamVoice.h	1	ours			not judged: library object	718966857f1b	pending	
-struct:StreamVoice	struct	StreamVoice	include/Dsndmgr/StreamVoice.h	28	ours			not judged: no destructor or default constructor has a jump	9f1e9d4a36a2	pending	
-struct:StreamVoiceFeeder	struct	StreamVoiceFeeder	include/Dsndmgr/StreamVoice.h	6	ours			not judged: no destructor or default constructor has a jump	9f1e9d4a36a2	pending	
-file:VolumeScale.h	file	VolumeScale.h	include/Dsndmgr/VolumeScale.h	11	ours				d30b31e8523f	pending	
-enumerator:MIDI_VOLUME_MAX	enumerator	MIDI_VOLUME_MAX	include/Dsndmgr/VolumeScale.h	4	ours				f1ed770c0f8d	pending	
-enumerator:VOLUME_PCT_MAX	enumerator	VOLUME_PCT_MAX	include/Dsndmgr/VolumeScale.h	39	ours				f1ed770c0f8d	pending	
-function:MidiVolumeToPercent	function	MidiVolumeToPercent	include/Dsndmgr/VolumeScale.h	1	ours			not judged: no retail address	0850474946ae	pending	
-function:PercentToMidiVolume	function	PercentToMidiVolume	include/Dsndmgr/VolumeScale.h	2	ours			not judged: no retail address	0850474946ae	pending	
+file:SoundDevice.h	file	SoundDevice.h	include/Dsndmgr/SoundDevice.h	22	ours				f4bfefe53ee2	keep	named for what it is; no build or source names it
+class:CDirectSoundMgr	class	CDirectSoundMgr	include/Dsndmgr/SoundDevice.h	44	asset-key	"DirectSoundMgr"		not judged: no destructor or default constructor has a jump	068b4cdc867b	keep	named for what it is; no build or source names it
+field:CDirectSoundMgr::m_bufferFlags	field	CDirectSoundMgr::m_bufferFlags	include/Dsndmgr/SoundDevice.h	3	ours				6ca70194f283	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundMgr::m_cooperativeLevel	field	CDirectSoundMgr::m_cooperativeLevel	include/Dsndmgr/SoundDevice.h	4	ours				6ca70194f283	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundMgr::m_device	field	CDirectSoundMgr::m_device	include/Dsndmgr/SoundDevice.h	11	ours				6ca70194f283	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundMgr::m_force8Bit	field	CDirectSoundMgr::m_force8Bit	include/Dsndmgr/SoundDevice.h	3	ours				6ca70194f283	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundMgr::m_initialized	field	CDirectSoundMgr::m_initialized	include/Dsndmgr/SoundDevice.h	8	ours				6ca70194f283	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundMgr::m_lastRampTickMs	field	CDirectSoundMgr::m_lastRampTickMs	include/Dsndmgr/SoundDevice.h	3	ours				6ca70194f283	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundMgr::m_primaryBuffer	field	CDirectSoundMgr::m_primaryBuffer	include/Dsndmgr/SoundDevice.h	8	ours				6ca70194f283	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundMgr::m_reacquireProc	field	CDirectSoundMgr::m_reacquireProc	include/Dsndmgr/SoundDevice.h	3	ours				6ca70194f283	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundMgr::m_reserved	field	CDirectSoundMgr::m_reserved	include/Dsndmgr/SoundDevice.h	0	ours				6ca70194f283	rename:m_dscaps	not applied; 0x60 bytes after the device are sizeof(DSCAPS), and the DirectX 8 system has a DSCAPS m_dscaps; inferred
+field:CDirectSoundMgr::m_samples	field	CDirectSoundMgr::m_samples	include/Dsndmgr/SoundDevice.h	5	ours				6ca70194f283	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundMgr::m_volumeRamps	field	CDirectSoundMgr::m_volumeRamps	include/Dsndmgr/SoundDevice.h	8	ours				6ca70194f283	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgr::BuildVolumeTable	method	CDirectSoundMgr::BuildVolumeTable	include/Dsndmgr/SoundDevice.h	1	ours			not judged: library object	38d58ddbd6a6	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgr::ClearVolumeRamps	method	CDirectSoundMgr::ClearVolumeRamps	include/Dsndmgr/SoundDevice.h	3	ours			not judged: library object	38d58ddbd6a6	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgr::Compact	method	CDirectSoundMgr::Compact	include/Dsndmgr/SoundDevice.h	0	ours			not judged: library object	38d58ddbd6a6	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgr::CreateBuffer	method	CDirectSoundMgr::CreateBuffer	include/Dsndmgr/SoundDevice.h	2	ours			not judged: library object	38d58ddbd6a6	proven	function of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
+method:CDirectSoundMgr::CreatePrimaryBuffer	method	CDirectSoundMgr::CreatePrimaryBuffer	include/Dsndmgr/SoundDevice.h	3	ours			not judged: library object	38d58ddbd6a6	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgr::DestroyBuffer	method	CDirectSoundMgr::DestroyBuffer	include/Dsndmgr/SoundDevice.h	4	ours			not judged: library object	38d58ddbd6a6	proven	function of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
+method:CDirectSoundMgr::GetDirectSound	method	CDirectSoundMgr::GetDirectSound	include/Dsndmgr/SoundDevice.h	1	ours		accessor:m_device	not judged: no retail address	8312fd33da06	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgr::GetPrimary	method	CDirectSoundMgr::GetPrimary	include/Dsndmgr/SoundDevice.h	0	ours			not judged: library object	38d58ddbd6a6	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgr::Init	method	CDirectSoundMgr::Init	include/Dsndmgr/SoundDevice.h	1	ours			not judged: library object	38d58ddbd6a6	keep	renamed from CDirectSoundMgr::Initialize. done; inferred: the library's stream has Init and Term (Shogo quotes both), and so has the DirectX 8 system that took its functions over
+method:CDirectSoundMgr::IsInitialized	method	CDirectSoundMgr::IsInitialized	include/Dsndmgr/SoundDevice.h	57	ours			not judged: no retail address	38d58ddbd6a6	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgr::LoadSample	method	CDirectSoundMgr::LoadSample	include/Dsndmgr/SoundDevice.h	4	ours			not judged: library object	38d58ddbd6a6	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgr::LoadSampleFile	method	CDirectSoundMgr::LoadSampleFile	include/Dsndmgr/SoundDevice.h	1	ours			not judged: library object	38d58ddbd6a6	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgr::LoadSampleResource	method	CDirectSoundMgr::LoadSampleResource	include/Dsndmgr/SoundDevice.h	0	ours			not judged: library object	38d58ddbd6a6	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgr::ReacquireViaCallback	method	CDirectSoundMgr::ReacquireViaCallback	include/Dsndmgr/SoundDevice.h	1	ours			not judged: library object	38d58ddbd6a6	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgr::ReloadFile	method	CDirectSoundMgr::ReloadFile	include/Dsndmgr/SoundDevice.h	0	ours			not judged: library object	38d58ddbd6a6	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgr::ReloadResource	method	CDirectSoundMgr::ReloadResource	include/Dsndmgr/SoundDevice.h	0	ours			not judged: library object	38d58ddbd6a6	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgr::ReloadRiff	method	CDirectSoundMgr::ReloadRiff	include/Dsndmgr/SoundDevice.h	2	ours			not judged: library object	38d58ddbd6a6	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgr::RestoreBuffer	method	CDirectSoundMgr::RestoreBuffer	include/Dsndmgr/SoundDevice.h	1	ours			not judged: library object	38d58ddbd6a6	keep	renamed from CDirectSoundMgr::ValidateRestore. done; the twin of CreateBuffer with the same checks, it restores a lost buffer
+method:CDirectSoundMgr::ReturnFalse	method	CDirectSoundMgr::ReturnFalse	include/Dsndmgr/SoundDevice.h	0	ours			not judged: library object	38d58ddbd6a6	todo	returns FALSE on both paths and nothing calls it; the debug build has the same body
+method:CDirectSoundMgr::SetCooperativeLevel	method	CDirectSoundMgr::SetCooperativeLevel	include/Dsndmgr/SoundDevice.h	0	string	word in: Create function called without DirectDraw object method SetCooperativeLevel bein		not judged: library object	1cd058f48f13	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgr::SetPrimaryFormat	method	CDirectSoundMgr::SetPrimaryFormat	include/Dsndmgr/SoundDevice.h	1	ours			not judged: library object	38d58ddbd6a6	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgr::StartPrimaryBuffer	method	CDirectSoundMgr::StartPrimaryBuffer	include/Dsndmgr/SoundDevice.h	1	ours			not judged: library object	38d58ddbd6a6	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgr::StopAllBuffers	method	CDirectSoundMgr::StopAllBuffers	include/Dsndmgr/SoundDevice.h	1	ours			not judged: library object	38d58ddbd6a6	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgr::Term	method	CDirectSoundMgr::Term	include/Dsndmgr/SoundDevice.h	2	ours			not judged: library object	38d58ddbd6a6	keep	renamed from CDirectSoundMgr::Shutdown. done; inferred, with Init
+method:CDirectSoundMgr::TickVolumeRamps	method	CDirectSoundMgr::TickVolumeRamps	include/Dsndmgr/SoundDevice.h	7	ours			not judged: library object	38d58ddbd6a6	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgr::VolumeToAttenuation	method	CDirectSoundMgr::VolumeToAttenuation	include/Dsndmgr/SoundDevice.h	1	ours			not judged: library object	38d58ddbd6a6	keep	read with every reader and writer in the library; the name fits
+file:SoundStream.h	file	SoundStream.h	include/Dsndmgr/SoundStream.h	18	ours				5ce106b86efa	keep	named for what it is; no build or source names it
+class:SoundStream	class	SoundStream	include/Dsndmgr/SoundStream.h	30	ours			not judged: no destructor or default constructor has a jump	66690d2ea66d	keep	named for what it is; no build or source names it
+field:SoundStream::m_voices	field	SoundStream::m_voices	include/Dsndmgr/SoundStream.h	6	ours				b794f918efb3	keep	read with every reader and writer in the library; the name fits
+method:SoundStream::CreateStreamVoice	method	SoundStream::CreateStreamVoice	include/Dsndmgr/SoundStream.h	1	ours			not judged: library object	0df6bc0a2712	keep	read with every reader and writer in the library; the name fits
+method:SoundStream::DestroyVoice	method	SoundStream::DestroyVoice	include/Dsndmgr/SoundStream.h	5	ours			not judged: library object	0df6bc0a2712	keep	read with every reader and writer in the library; the name fits
+method:SoundStream::InitializeDevice	method	SoundStream::InitializeDevice	include/Dsndmgr/SoundStream.h	2	ours			not judged: library object	0df6bc0a2712	rename:Init	not applied, DDrawSurfaceMgr.cpp calls it; inferred, with CDirectSoundMgr::Init, which it wraps
+method:SoundStream::OpenStream	method	SoundStream::OpenStream	include/Dsndmgr/SoundStream.h	4	ours			not judged: library object	0df6bc0a2712	keep	read with every reader and writer in the library; the name fits
+method:SoundStream::ParseWave	method	SoundStream::ParseWave	include/Dsndmgr/SoundStream.h	2	ours			not judged: library object	0df6bc0a2712	keep	read with every reader and writer in the library; the name fits
+method:SoundStream::PlayStream	method	SoundStream::PlayStream	include/Dsndmgr/SoundStream.h	0	ours			not judged: library object	0df6bc0a2712	keep	read with every reader and writer in the library; the name fits
+method:SoundStream::ShutdownStreams	method	SoundStream::ShutdownStreams	include/Dsndmgr/SoundStream.h	1	ours			not judged: library object	0df6bc0a2712	rename:Term	not applied, DDrawSurfaceMgr.cpp calls it; inferred, with CDirectSoundMgr::Term, which it ends with
+method:SoundStream::StopAllStreams	method	SoundStream::StopAllStreams	include/Dsndmgr/SoundStream.h	17	ours			not judged: library object	0df6bc0a2712	keep	read with every reader and writer in the library; the name fits
+method:SoundStream::TickStreams	method	SoundStream::TickStreams	include/Dsndmgr/SoundStream.h	6	ours			not judged: library object	0df6bc0a2712	keep	read with every reader and writer in the library; the name fits
+file:SoundTask.h	file	SoundTask.h	include/Dsndmgr/SoundTask.h	22	ours				9dcb70685f51	keep	named for what it is; no build or source names it
+enumerator:SOUND_TASK_TAG_ALL	enumerator	SOUND_TASK_TAG_ALL	include/Dsndmgr/SoundTask.h	3	ours				96569e60453b	keep	read with every reader and writer in the library; the name fits
+enumerator:SOUND_TASK_TAG_VOLUME_RAMP	enumerator	SOUND_TASK_TAG_VOLUME_RAMP	include/Dsndmgr/SoundTask.h	2	ours				96569e60453b	keep	read with every reader and writer in the library; the name fits
+field:SoundTask::m_buffer	field	SoundTask::m_buffer	include/Dsndmgr/SoundTask.h	2	ours				ce0a8d3343fa	keep	read with every reader and writer in the library; the name fits
+field:SoundTask::m_stopAndRewind	field	SoundTask::m_stopAndRewind	include/Dsndmgr/SoundTask.h	2	ours				ce0a8d3343fa	keep	read with every reader and writer in the library; the name fits
+field:SoundTask::m_tag	field	SoundTask::m_tag	include/Dsndmgr/SoundTask.h	2	ours				ce0a8d3343fa	keep	read with every reader and writer in the library; the name fits
+method:SoundTask::GetBuffer	method	SoundTask::GetBuffer	include/Dsndmgr/SoundTask.h	7	ours			not judged: no retail address	3d80383ab9aa	keep	read with every reader and writer in the library; the name fits
+method:SoundTask::GetStopAndRewind	method	SoundTask::GetStopAndRewind	include/Dsndmgr/SoundTask.h	2	ours			not judged: no retail address	3d80383ab9aa	keep	read with every reader and writer in the library; the name fits
+method:SoundTask::GetTag	method	SoundTask::GetTag	include/Dsndmgr/SoundTask.h	1	ours			not judged: no retail address	3d80383ab9aa	keep	read with every reader and writer in the library; the name fits
+method:SoundTask::Next	method	SoundTask::Next	include/Dsndmgr/SoundTask.h	3	ours			not judged: no retail address	3d80383ab9aa	keep	read with every reader and writer in the library; the name fits
+method:SoundTask::Stop	method	SoundTask::Stop	include/Dsndmgr/SoundTask.h	1	ours			not judged: no retail address	3d80383ab9aa	keep	read with every reader and writer in the library; the name fits
+method:SoundTask::Tick	method	SoundTask::Tick	include/Dsndmgr/SoundTask.h	1	ours			not judged: no retail address	3d80383ab9aa	keep	read with every reader and writer in the library; the name fits
+method:SoundTaskList::RemoveMatching	method	SoundTaskList::RemoveMatching	include/Dsndmgr/SoundTask.h	3	ours			not judged: library object	3d80383ab9aa	keep	read with every reader and writer in the library; the name fits
+struct:SoundTask	struct	SoundTask	include/Dsndmgr/SoundTask.h	11	ours			not judged: no destructor or default constructor has a jump	7c68c347aa60	keep	named for what it is; no build or source names it
+struct:SoundTaskList	struct	SoundTaskList	include/Dsndmgr/SoundTask.h	2	ours			not judged: no destructor or default constructor has a jump	7c68c347aa60	keep	named for what it is; no build or source names it
+file:SoundVolumeRamp.h	file	SoundVolumeRamp.h	include/Dsndmgr/SoundVolumeRamp.h	1	ours				948eec94a5bd	keep	named for what it holds
+field:SoundVolumeRamp::m_initialVolumePct	field	SoundVolumeRamp::m_initialVolumePct	include/Dsndmgr/SoundVolumeRamp.h	3	ours				52499fcb2fad	keep	fits the constructor, Tick and Stop
+field:SoundVolumeRamp::m_rampDurationMs	field	SoundVolumeRamp::m_rampDurationMs	include/Dsndmgr/SoundVolumeRamp.h	4	ours				52499fcb2fad	keep	fits the constructor, Tick and Stop
+field:SoundVolumeRamp::m_rampStartTime	field	SoundVolumeRamp::m_rampStartTime	include/Dsndmgr/SoundVolumeRamp.h	3	ours				52499fcb2fad	keep	fits the constructor, Tick and Stop
+field:SoundVolumeRamp::m_targetVolumePct	field	SoundVolumeRamp::m_targetVolumePct	include/Dsndmgr/SoundVolumeRamp.h	3	ours				52499fcb2fad	keep	fits the constructor, Tick and Stop
+method:SoundVolumeRamp::Stop	method	SoundVolumeRamp::Stop	include/Dsndmgr/SoundVolumeRamp.h	0	ours			not judged: library object	f32133114e01	keep	the one task of the manager: it moves a buffer's volume to a target over a time
+method:SoundVolumeRamp::Tick	method	SoundVolumeRamp::Tick	include/Dsndmgr/SoundVolumeRamp.h	0	ours			not judged: library object	f32133114e01	keep	the one task of the manager: it moves a buffer's volume to a target over a time
+struct:SoundVolumeRamp	struct	SoundVolumeRamp	include/Dsndmgr/SoundVolumeRamp.h	5	ours			not judged: no destructor or default constructor has a jump	d517ea1b624d	keep	the one task of the manager: it moves a buffer's volume to a target over a time
+file:StreamFeeder.h	file	StreamFeeder.h	include/Dsndmgr/StreamFeeder.h	20	ours				d52a99c6571b	keep	named for what it is; no build or source names it
+class:CDirectSoundMgrStream	class	CDirectSoundMgrStream	include/Dsndmgr/StreamFeeder.h	12	ours			not judged: no destructor or default constructor has a jump	1b561ac5450e	keep	named for what it is; no build or source names it
+field:CDirectSoundMgrStream::m_buffer	field	CDirectSoundMgrStream::m_buffer	include/Dsndmgr/StreamFeeder.h	16	ours				799d7abf4340	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundMgrStream::m_bufferBytes	field	CDirectSoundMgrStream::m_bufferBytes	include/Dsndmgr/StreamFeeder.h	7	ours				799d7abf4340	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundMgrStream::m_initialized	field	CDirectSoundMgrStream::m_initialized	include/Dsndmgr/StreamFeeder.h	5	ours				799d7abf4340	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundMgrStream::m_lastTickMs	field	CDirectSoundMgrStream::m_lastTickMs	include/Dsndmgr/StreamFeeder.h	5	ours				799d7abf4340	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundMgrStream::m_owner	field	CDirectSoundMgrStream::m_owner	include/Dsndmgr/StreamFeeder.h	3	ours				799d7abf4340	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundMgrStream::m_playing	field	CDirectSoundMgrStream::m_playing	include/Dsndmgr/StreamFeeder.h	8	ours				799d7abf4340	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundMgrStream::m_refillThresholdBytes	field	CDirectSoundMgrStream::m_refillThresholdBytes	include/Dsndmgr/StreamFeeder.h	2	ours				799d7abf4340	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundMgrStream::m_silenceByte	field	CDirectSoundMgrStream::m_silenceByte	include/Dsndmgr/StreamFeeder.h	4	ours				799d7abf4340	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundMgrStream::m_silenceBytes	field	CDirectSoundMgrStream::m_silenceBytes	include/Dsndmgr/StreamFeeder.h	5	ours				799d7abf4340	keep	read with every reader and writer in the library; the name fits
+field:CDirectSoundMgrStream::m_writeCursor	field	CDirectSoundMgrStream::m_writeCursor	include/Dsndmgr/StreamFeeder.h	12	ours				799d7abf4340	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgrStream::Feed	method	CDirectSoundMgrStream::Feed	include/Dsndmgr/StreamFeeder.h	1	ours			not judged: no retail address	45afa74841c7	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgrStream::FillBuffer	method	CDirectSoundMgrStream::FillBuffer	include/Dsndmgr/StreamFeeder.h	2	ours			not judged: library object	45afa74841c7	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgrStream::Init	method	CDirectSoundMgrStream::Init	include/Dsndmgr/StreamFeeder.h	1	ours			not judged: library object	45afa74841c7	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgrStream::OnReset	method	CDirectSoundMgrStream::OnReset	include/Dsndmgr/StreamFeeder.h	1	ours			not judged: library object	45afa74841c7	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgrStream::Pause	method	CDirectSoundMgrStream::Pause	include/Dsndmgr/StreamFeeder.h	7	ours			not judged: library object	45afa74841c7	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgrStream::PrimeBuffer	method	CDirectSoundMgrStream::PrimeBuffer	include/Dsndmgr/StreamFeeder.h	3	ours			not judged: library object	45afa74841c7	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgrStream::ResetSource	method	CDirectSoundMgrStream::ResetSource	include/Dsndmgr/StreamFeeder.h	1	ours			not judged: library object	45afa74841c7	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgrStream::Resume	method	CDirectSoundMgrStream::Resume	include/Dsndmgr/StreamFeeder.h	2	ours			not judged: library object	45afa74841c7	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgrStream::Term	method	CDirectSoundMgrStream::Term	include/Dsndmgr/StreamFeeder.h	5	ours			not judged: library object	45afa74841c7	keep	read with every reader and writer in the library; the name fits
+method:CDirectSoundMgrStream::Tick	method	CDirectSoundMgrStream::Tick	include/Dsndmgr/StreamFeeder.h	1	ours			not judged: library object	45afa74841c7	keep	read with every reader and writer in the library; the name fits
+file:StreamVoice.h	file	StreamVoice.h	include/Dsndmgr/StreamVoice.h	19	ours				ab0054c18366	keep	named for what it is; no build or source names it
+field:StreamVoice::m_destroyWhenIdle	field	StreamVoice::m_destroyWhenIdle	include/Dsndmgr/StreamVoice.h	2	ours				cb65e7d53e2e	keep	read with every reader and writer in the library; the name fits
+field:StreamVoice::m_feeder	field	StreamVoice::m_feeder	include/Dsndmgr/StreamVoice.h	16	ours				cb65e7d53e2e	keep	read with every reader and writer in the library; the name fits
+field:StreamVoice::m_reprimeWhenIdle	field	StreamVoice::m_reprimeWhenIdle	include/Dsndmgr/StreamVoice.h	2	ours				cb65e7d53e2e	keep	read with every reader and writer in the library; the name fits
+field:StreamVoice::m_wasPlaying	field	StreamVoice::m_wasPlaying	include/Dsndmgr/StreamVoice.h	3	ours				cb65e7d53e2e	keep	read with every reader and writer in the library; the name fits
+field:StreamVoiceFeeder::m_looping	field	StreamVoiceFeeder::m_looping	include/Dsndmgr/StreamVoice.h	4	ours				cb65e7d53e2e	keep	read with every reader and writer in the library; the name fits
+field:StreamVoiceFeeder::m_source	field	StreamVoiceFeeder::m_source	include/Dsndmgr/StreamVoice.h	6	ours				cb65e7d53e2e	keep	read with every reader and writer in the library; the name fits
+field:StreamVoiceFeeder::m_sourceOffset	field	StreamVoiceFeeder::m_sourceOffset	include/Dsndmgr/StreamVoice.h	17	ours				cb65e7d53e2e	keep	read with every reader and writer in the library; the name fits
+field:StreamVoiceFeeder::m_windowEnd	field	StreamVoiceFeeder::m_windowEnd	include/Dsndmgr/StreamVoice.h	10	ours				cb65e7d53e2e	keep	read with every reader and writer in the library; the name fits
+field:StreamVoiceFeeder::m_windowLength	field	StreamVoiceFeeder::m_windowLength	include/Dsndmgr/StreamVoice.h	4	ours				cb65e7d53e2e	keep	read with every reader and writer in the library; the name fits
+field:StreamVoiceFeeder::m_windowStart	field	StreamVoiceFeeder::m_windowStart	include/Dsndmgr/StreamVoice.h	10	ours				cb65e7d53e2e	keep	read with every reader and writer in the library; the name fits
+method:StreamVoice::Configure	method	StreamVoice::Configure	include/Dsndmgr/StreamVoice.h	1	ours			not judged: library object	718966857f1b	keep	read with every reader and writer in the library; the name fits
+method:StreamVoice::GetDurationMs	method	StreamVoice::GetDurationMs	include/Dsndmgr/StreamVoice.h	1	ours			not judged: library object	718966857f1b	keep	read with every reader and writer in the library; the name fits
+method:StreamVoice::PlaySource	method	StreamVoice::PlaySource	include/Dsndmgr/StreamVoice.h	3	ours			not judged: no retail address	718966857f1b	keep	read with every reader and writer in the library; the name fits
+method:StreamVoice::SetSource	method	StreamVoice::SetSource	include/Dsndmgr/StreamVoice.h	1	ours			not judged: library object	718966857f1b	keep	read with every reader and writer in the library; the name fits
+method:StreamVoiceFeeder::ConfigureWindow	method	StreamVoiceFeeder::ConfigureWindow	include/Dsndmgr/StreamVoice.h	1	ours			not judged: no retail address	718966857f1b	keep	read with every reader and writer in the library; the name fits
+method:StreamVoiceFeeder::Feed	method	StreamVoiceFeeder::Feed	include/Dsndmgr/StreamVoice.h	0	ours			not judged: library object	718966857f1b	keep	read with every reader and writer in the library; the name fits
+method:StreamVoiceFeeder::OnReset	method	StreamVoiceFeeder::OnReset	include/Dsndmgr/StreamVoice.h	0	ours			not judged: library object	718966857f1b	keep	read with every reader and writer in the library; the name fits
+method:StreamVoiceFeeder::ResetSource	method	StreamVoiceFeeder::ResetSource	include/Dsndmgr/StreamVoice.h	0	ours			not judged: library object	718966857f1b	keep	read with every reader and writer in the library; the name fits
+method:StreamVoiceFeeder::SeedWindow	method	StreamVoiceFeeder::SeedWindow	include/Dsndmgr/StreamVoice.h	1	ours			not judged: library object	718966857f1b	keep	read with every reader and writer in the library; the name fits
+struct:StreamVoice	struct	StreamVoice	include/Dsndmgr/StreamVoice.h	28	ours			not judged: no destructor or default constructor has a jump	9f1e9d4a36a2	keep	named for what it is; no build or source names it
+struct:StreamVoiceFeeder	struct	StreamVoiceFeeder	include/Dsndmgr/StreamVoice.h	6	ours			not judged: no destructor or default constructor has a jump	9f1e9d4a36a2	keep	named for what it is; no build or source names it
+file:VolumeScale.h	file	VolumeScale.h	include/Dsndmgr/VolumeScale.h	11	ours				d30b31e8523f	keep	named for what it is; no build or source names it
+enumerator:MIDI_VOLUME_MAX	enumerator	MIDI_VOLUME_MAX	include/Dsndmgr/VolumeScale.h	4	ours				f1ed770c0f8d	keep	read with every reader and writer in the library; the name fits
+enumerator:VOLUME_PCT_MAX	enumerator	VOLUME_PCT_MAX	include/Dsndmgr/VolumeScale.h	39	ours				f1ed770c0f8d	keep	read with every reader and writer in the library; the name fits
+function:MidiVolumeToPercent	function	MidiVolumeToPercent	include/Dsndmgr/VolumeScale.h	1	ours			not judged: no retail address	0850474946ae	keep	read with every reader and writer in the library; the name fits
+function:PercentToMidiVolume	function	PercentToMidiVolume	include/Dsndmgr/VolumeScale.h	2	ours			not judged: no retail address	0850474946ae	keep	read with every reader and writer in the library; the name fits
 file:Enums.h	file	Enums.h	include/Enums.h	229	ours				d60079d85bab	pending	
 macro:AT	macro	AT	include/Enums.h	84	ours				b6a495f506f5	pending	
 macro:BIT	macro	BIT	include/Enums.h	0	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_BEGIN	macro	GZ_ENUM_BEGIN	include/Enums.h	114	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_BEGIN_SPLIT	macro	GZ_ENUM_BEGIN_SPLIT	include/Enums.h	8	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_BITFIELD	macro	GZ_ENUM_BITFIELD	include/Enums.h	0	ours				b6a495f506f5	pending	
-macro:GZ_ENUM_CONST_BEGIN	macro	GZ_ENUM_CONST_BEGIN	include/Enums.h	149	ours				b6a495f506f5	pending	
-macro:GZ_ENUM_CONST_END	macro	GZ_ENUM_CONST_END	include/Enums.h	149	ours				b6a495f506f5	pending	
+macro:GZ_ENUM_CONST_BEGIN	macro	GZ_ENUM_CONST_BEGIN	include/Enums.h	151	ours				b6a495f506f5	pending	
+macro:GZ_ENUM_CONST_END	macro	GZ_ENUM_CONST_END	include/Enums.h	151	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_END	macro	GZ_ENUM_END	include/Enums.h	114	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_END_SPLIT	macro	GZ_ENUM_END_SPLIT	include/Enums.h	8	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_FLAGS_BEGIN	macro	GZ_ENUM_FLAGS_BEGIN	include/Enums.h	28	ours				b6a495f506f5	pending	
@@ -1805,8 +1802,8 @@ macro:GZ_ENUM_STEPPED	macro	GZ_ENUM_STEPPED	include/Enums.h	2	ours				b6a495f506
 macro:GZ_ENUM_STORAGE	macro	GZ_ENUM_STORAGE	include/Enums.h	34	ours				b6a495f506f5	pending	
 macro:GZ_STRICT_ENUMS	macro	GZ_STRICT_ENUMS	include/Enums.h	3	ours				b6a495f506f5	pending	
 macro:HAS	macro	HAS	include/Enums.h	136	ours				b6a495f506f5	pending	
-macro:IDX	macro	IDX	include/Enums.h	1911	ours				b6a495f506f5	pending	
-file:Font.h	file	Font.h	include/Font/Font.h	3	ours				f082d3d92718	pending	
+macro:IDX	macro	IDX	include/Enums.h	1856	ours				b6a495f506f5	pending	
+file:Font.h	file	Font.h	include/Font/Font.h	2	ours				f082d3d92718	pending	
 class:Font	class	Font	include/Font/Font.h	21	asset-key	"Font"		not judged: no destructor or default constructor has a jump	c8554ea0a006	pending	
 class:FontRenderer	class	FontRenderer	include/Font/Font.h	13	ours			not judged: no destructor or default constructor has a jump	0e879ccbb4b8	pending	
 field:Font::m_glyphBitmaps	field	Font::m_glyphBitmaps	include/Font/Font.h	12	ours				752748834fa3	pending	
@@ -5741,20 +5738,19 @@ class:CInputConfig	class	CInputConfig	include/Gruntz/InputConfig.h	1	ours			not 
 field:CInputConfig::m_deviceId	field	CInputConfig::m_deviceId	include/Gruntz/InputConfig.h	1	ours				c991eda9a5e6	pending	
 field:CInputConfig::m_pad00	field	CInputConfig::m_pad00	include/Gruntz/InputConfig.h	0	ours		address-name		a3b8722dc9aa	pending	
 method:CInputConfig::GetInputDeviceName	method	CInputConfig::GetInputDeviceName	include/Gruntz/InputConfig.h	0	ours			out	fb8a5bb82dbd	pending	
-file:Gruntz/InputDeviceGroup.h	file	InputDeviceGroup.h	include/Gruntz/InputDeviceGroup.h	12	ours				1bbb1cf40d09	pending	
-global:g_joystickDevices	global	g_joystickDevices	include/Gruntz/InputDeviceGroup.h	22	ours				d3404ffd948a	pending	
-file:InputDeviceSel.h	file	InputDeviceSel.h	include/Gruntz/InputDeviceSel.h	3	ours				d743396c13c7	pending	
-enum:InputDeviceSel	enum	InputDeviceSel	include/Gruntz/InputDeviceSel.h	7	ours				cf265ef9b74c	pending	
-enumerator:InputDeviceSel::INPUTDEV_JOYSTICK1	enumerator	InputDeviceSel::INPUTDEV_JOYSTICK1	include/Gruntz/InputDeviceSel.h	2	ours				21faa84c5e12	pending	
-enumerator:InputDeviceSel::INPUTDEV_JOYSTICK2	enumerator	InputDeviceSel::INPUTDEV_JOYSTICK2	include/Gruntz/InputDeviceSel.h	2	ours				21faa84c5e12	pending	
-enumerator:InputDeviceSel::INPUTDEV_JOYSTICK3	enumerator	InputDeviceSel::INPUTDEV_JOYSTICK3	include/Gruntz/InputDeviceSel.h	2	ours				21faa84c5e12	pending	
-enumerator:InputDeviceSel::INPUTDEV_JOYSTICK4	enumerator	InputDeviceSel::INPUTDEV_JOYSTICK4	include/Gruntz/InputDeviceSel.h	2	ours				21faa84c5e12	pending	
-enumerator:InputDeviceSel::INPUTDEV_KEYBOARD	enumerator	InputDeviceSel::INPUTDEV_KEYBOARD	include/Gruntz/InputDeviceSel.h	2	ours				21faa84c5e12	pending	
-enumerator:InputDeviceSel::INPUTDEV_KEYBOARD_JOYSTICK1	enumerator	InputDeviceSel::INPUTDEV_KEYBOARD_JOYSTICK1	include/Gruntz/InputDeviceSel.h	2	ours				21faa84c5e12	pending	
-enumerator:InputDeviceSel::INPUTDEV_KEYBOARD_JOYSTICK1_MOUSE	enumerator	InputDeviceSel::INPUTDEV_KEYBOARD_JOYSTICK1_MOUSE	include/Gruntz/InputDeviceSel.h	1	ours				21faa84c5e12	pending	
-enumerator:InputDeviceSel::INPUTDEV_KEYBOARD_MOUSE	enumerator	InputDeviceSel::INPUTDEV_KEYBOARD_MOUSE	include/Gruntz/InputDeviceSel.h	1	ours				21faa84c5e12	pending	
-enumerator:InputDeviceSel::INPUTDEV_NONE	enumerator	InputDeviceSel::INPUTDEV_NONE	include/Gruntz/InputDeviceSel.h	2	ours				21faa84c5e12	pending	
-enumerator:InputDeviceSel::INPUTDEV_SELECTABLE_END	enumerator	InputDeviceSel::INPUTDEV_SELECTABLE_END	include/Gruntz/InputDeviceSel.h	0	ours				21faa84c5e12	pending	
+file:Gruntz/InputDeviceGroup.h	file	InputDeviceGroup.h	include/Gruntz/InputDeviceGroup.h	12	ours				1bbb1cf40d09	keep	named for what it holds
+global:g_joystickDevices	global	g_joystickDevices	include/Gruntz/InputDeviceGroup.h	22	ours				d3404ffd948a	keep	read with every reader and writer; the name fits
+file:InputDeviceSel.h	file	InputDeviceSel.h	include/Gruntz/InputDeviceSel.h	3	ours				d743396c13c7	keep	named for what it holds
+enum:InputDeviceSel	enum	InputDeviceSel	include/Gruntz/InputDeviceSel.h	7	ours				cf265ef9b74c	keep	fits every use
+enumerator:InputDeviceSel::INPUTDEV_JOYSTICK1	enumerator	InputDeviceSel::INPUTDEV_JOYSTICK1	include/Gruntz/InputDeviceSel.h	2	ours				21faa84c5e12	keep	fits every use
+enumerator:InputDeviceSel::INPUTDEV_JOYSTICK2	enumerator	InputDeviceSel::INPUTDEV_JOYSTICK2	include/Gruntz/InputDeviceSel.h	2	ours				21faa84c5e12	keep	fits every use
+enumerator:InputDeviceSel::INPUTDEV_JOYSTICK3	enumerator	InputDeviceSel::INPUTDEV_JOYSTICK3	include/Gruntz/InputDeviceSel.h	2	ours				21faa84c5e12	keep	fits every use
+enumerator:InputDeviceSel::INPUTDEV_JOYSTICK4	enumerator	InputDeviceSel::INPUTDEV_JOYSTICK4	include/Gruntz/InputDeviceSel.h	2	ours				21faa84c5e12	keep	fits every use
+enumerator:InputDeviceSel::INPUTDEV_KEYBOARD	enumerator	InputDeviceSel::INPUTDEV_KEYBOARD	include/Gruntz/InputDeviceSel.h	2	ours				21faa84c5e12	keep	fits every use
+enumerator:InputDeviceSel::INPUTDEV_KEYBOARD_JOYSTICK1	enumerator	InputDeviceSel::INPUTDEV_KEYBOARD_JOYSTICK1	include/Gruntz/InputDeviceSel.h	2	ours				21faa84c5e12	keep	fits every use
+enumerator:InputDeviceSel::INPUTDEV_KEYBOARD_JOYSTICK1_MOUSE	enumerator	InputDeviceSel::INPUTDEV_KEYBOARD_JOYSTICK1_MOUSE	include/Gruntz/InputDeviceSel.h	1	ours				21faa84c5e12	keep	fits every use
+enumerator:InputDeviceSel::INPUTDEV_KEYBOARD_MOUSE	enumerator	InputDeviceSel::INPUTDEV_KEYBOARD_MOUSE	include/Gruntz/InputDeviceSel.h	1	ours				21faa84c5e12	keep	fits every use
+enumerator:InputDeviceSel::INPUTDEV_NONE	enumerator	InputDeviceSel::INPUTDEV_NONE	include/Gruntz/InputDeviceSel.h	2	ours				21faa84c5e12	keep	fits every use
 file:KitchenSlime.h	file	KitchenSlime.h	include/Gruntz/KitchenSlime.h	4	ours				a963ee1be7f8	keep	named for its class, which RTTI proves
 class:CKitchenSlime	class	CKitchenSlime	include/Gruntz/KitchenSlime.h	12	rtti	RTTI class CKitchenSlime		fits	4263dcc073da	auto:rtti	
 enumerator:KITCHENSLIME_CLOCKWISE	enumerator	KITCHENSLIME_CLOCKWISE	include/Gruntz/KitchenSlime.h	0	ours				208eb38404d0	pending	
@@ -9587,15 +9583,15 @@ global:g_warpUStep	global	g_warpUStep	include/Image/WarpTextureBlit.h	6	ours				
 global:g_warpV	global	g_warpV	include/Image/WarpTextureBlit.h	12	ours				d8aebb2726a1	pending	
 global:g_warpVStep	global	g_warpVStep	include/Image/WarpTextureBlit.h	9	ours				d8aebb2726a1	pending	
 file:Ints.h	file	Ints.h	include/Ints.h	238	ours				147c9098506d	pending	
-typedef:b32	typedef	b32	include/Ints.h	2908	ours				384d2ce2574b	pending	
-typedef:i16	typedef	i16	include/Ints.h	53	ours				384d2ce2574b	pending	
-typedef:i32	typedef	i32	include/Ints.h	11893	ours				384d2ce2574b	pending	
+typedef:b32	typedef	b32	include/Ints.h	2972	ours				384d2ce2574b	pending	
+typedef:i16	typedef	i16	include/Ints.h	55	ours				384d2ce2574b	pending	
+typedef:i32	typedef	i32	include/Ints.h	11661	ours				384d2ce2574b	pending	
 typedef:i64	typedef	i64	include/Ints.h	14	ours				384d2ce2574b	pending	
 typedef:i8	typedef	i8	include/Ints.h	3	ours				384d2ce2574b	pending	
 typedef:u16	typedef	u16	include/Ints.h	581	ours				384d2ce2574b	pending	
-typedef:u32	typedef	u32	include/Ints.h	1375	ours				384d2ce2574b	pending	
+typedef:u32	typedef	u32	include/Ints.h	1359	ours				384d2ce2574b	pending	
 typedef:u64	typedef	u64	include/Ints.h	0	ours				384d2ce2574b	pending	
-typedef:u8	typedef	u8	include/Ints.h	870	ours				384d2ce2574b	pending	
+typedef:u8	typedef	u8	include/Ints.h	864	ours				384d2ce2574b	pending	
 file:FileMem.h	file	FileMem.h	include/Io/FileMem.h	90	ours				96f42def7bbf	pending	
 class:CArchiver	class	CArchiver	include/Io/FileMem.h	333	ours			not judged: no destructor or default constructor has a jump	00744439eeba	proven	jump table: 125 slots, every Archive, Save and Load
 class:CFileMem	class	CFileMem	include/Io/FileMem.h	9	ours			not judged: no destructor or default constructor has a jump	00744439eeba	pending	
@@ -9828,80 +9824,79 @@ method:CVirtBaseListItem::Prev	method	CVirtBaseListItem::Prev	include/Lith/virtl
 method:CVirtBaseListItem::VirtualFoo	method	CVirtBaseListItem::VirtualFoo	include/Lith/virtlist.h	0	lineage	avp2-lith-virtlist-h		not judged: no retail address	9cc11f3ecb96	auto:lineage	
 file:MakeRect.h	file	MakeRect.h	include/MakeRect.h	27	ours				53ff30612859	pending	
 function:MakeRect	function	MakeRect	include/MakeRect.h	0	ours			not judged: no retail address	19a2f3ef0b6a	pending	
-file:Midi.h	file	Midi.h	include/MidiMgr/Midi.h	106	ours				fcd7561a4676	pending	
-class:MidiSequence	class	MidiSequence	include/MidiMgr/Midi.h	40	ours			not judged: no destructor or default constructor has a jump	d7d284c60014	pending	
-field:MidiSequence::m_looping	field	MidiSequence::m_looping	include/MidiMgr/Midi.h	7	ours				1c0734bd1196	pending	
-field:MidiSequence::m_name	field	MidiSequence::m_name	include/MidiMgr/Midi.h	4	ours				1c0734bd1196	pending	
-field:MidiSequence::m_ownedData	field	MidiSequence::m_ownedData	include/MidiMgr/Midi.h	11	ours				1c0734bd1196	pending	
-field:MidiSequence::m_ownerWindow	field	MidiSequence::m_ownerWindow	include/MidiMgr/Midi.h	3	ours				1c0734bd1196	pending	
-field:MidiSequence::m_pauseDepth	field	MidiSequence::m_pauseDepth	include/MidiMgr/Midi.h	10	ours				1c0734bd1196	pending	
-field:MidiSequence::m_sequenceHandle	field	MidiSequence::m_sequenceHandle	include/MidiMgr/Midi.h	20	ours				1c0734bd1196	pending	
-field:MidiSequence::m_tempoPct	field	MidiSequence::m_tempoPct	include/MidiMgr/Midi.h	3	ours				1c0734bd1196	pending	
-field:MidiSequence::m_volumePct	field	MidiSequence::m_volumePct	include/MidiMgr/Midi.h	3	ours				1c0734bd1196	pending	
-function:SetMidiResourceModule	function	SetMidiResourceModule	include/MidiMgr/Midi.h	1	ours			not judged: no retail address	73dbf47a7352	pending	
-global:g_ailMidiDriver	global	g_ailMidiDriver	include/MidiMgr/Midi.h	10	ours				e78a1d4b6e0e	pending	
-global:g_midiResourceModule	global	g_midiResourceModule	include/MidiMgr/Midi.h	4	ours				e78a1d4b6e0e	pending	
-method:MidiSequence::End	method	MidiSequence::End	include/MidiMgr/Midi.h	7	ours			not judged: library object	9b17ea553976	pending	
-method:MidiSequence::GetName	method	MidiSequence::GetName	include/MidiMgr/Midi.h	1	ours			not judged: no retail address	9b17ea553976	pending	
-method:MidiSequence::IsLoaded	method	MidiSequence::IsLoaded	include/MidiMgr/Midi.h	9	ours			not judged: library object	9b17ea553976	pending	
-method:MidiSequence::IsMidiSequence	method	MidiSequence::IsMidiSequence	include/MidiMgr/Midi.h	0	ours			not judged: library object	9b17ea553976	pending	
-method:MidiSequence::IsPlaying	method	MidiSequence::IsPlaying	include/MidiMgr/Midi.h	8	ours			not judged: library object	9b17ea553976	pending	
-method:MidiSequence::LoadBuffer	method	MidiSequence::LoadBuffer	include/MidiMgr/Midi.h	3	ours			not judged: library object	9b17ea553976	pending	
-method:MidiSequence::LoadFile	method	MidiSequence::LoadFile	include/MidiMgr/Midi.h	1	ours			not judged: library object	9b17ea553976	pending	
-method:MidiSequence::LoadResource	method	MidiSequence::LoadResource	include/MidiMgr/Midi.h	1	ours			not judged: library object	9b17ea553976	pending	
-method:MidiSequence::Pause	method	MidiSequence::Pause	include/MidiMgr/Midi.h	2	ours			not judged: library object	9b17ea553976	pending	
-method:MidiSequence::Play	method	MidiSequence::Play	include/MidiMgr/Midi.h	5	ours			not judged: library object	9b17ea553976	pending	
-method:MidiSequence::RestartIfIdle	method	MidiSequence::RestartIfIdle	include/MidiMgr/Midi.h	1	ours			not judged: library object	9b17ea553976	pending	
-method:MidiSequence::Resume	method	MidiSequence::Resume	include/MidiMgr/Midi.h	2	ours			not judged: library object	9b17ea553976	pending	
-method:MidiSequence::SetLooping	method	MidiSequence::SetLooping	include/MidiMgr/Midi.h	1	ours			not judged: library object	9b17ea553976	pending	
-method:MidiSequence::SetTempoPercent	method	MidiSequence::SetTempoPercent	include/MidiMgr/Midi.h	0	ours			not judged: library object	9b17ea553976	pending	
-method:MidiSequence::SetVolumePercent	method	MidiSequence::SetVolumePercent	include/MidiMgr/Midi.h	1	ours			not judged: library object	9b17ea553976	pending	
-method:MidiSequence::Unload	method	MidiSequence::Unload	include/MidiMgr/Midi.h	1	ours			not judged: library object	9b17ea553976	pending	
-typedef:HSEQUENCE	typedef	HSEQUENCE	include/MidiMgr/Midi.h	1	ours				5a5c93222e03	pending	
-typedef:MidiDriverHandle	typedef	MidiDriverHandle	include/MidiMgr/Midi.h	1	ours				5a5c93222e03	pending	
-file:MidiMgr.h	file	MidiMgr.h	include/MidiMgr/MidiMgr.h	105	ours				6fbe7577521c	pending	
+file:Midi.h	file	Midi.h	include/MidiMgr/Midi.h	106	ours				fcd7561a4676	proven	the Gruntz launcher's debug build quotes C:\Proj\midimgr\Midi.cpp and MidiMgr.cpp
+class:MidiSequence	class	MidiSequence	include/MidiMgr/Midi.h	40	ours			not judged: no destructor or default constructor has a jump	d7d284c60014	rename:CMidi	cross-file: CreditsState.cpp, GruntzMgr.cpp, Play.h. Inferred: Midi.cpp holds the class as Dib.cpp holds CDib and MidiMgr.cpp CMidiMgr
+field:MidiSequence::m_looping	field	MidiSequence::m_looping	include/MidiMgr/Midi.h	7	ours				1c0734bd1196	keep	read with every reader and writer in the library; the name fits
+field:MidiSequence::m_name	field	MidiSequence::m_name	include/MidiMgr/Midi.h	4	ours				1c0734bd1196	keep	read with every reader and writer in the library; the name fits
+field:MidiSequence::m_ownedData	field	MidiSequence::m_ownedData	include/MidiMgr/Midi.h	11	ours				1c0734bd1196	keep	read with every reader and writer in the library; the name fits
+field:MidiSequence::m_ownerWindow	field	MidiSequence::m_ownerWindow	include/MidiMgr/Midi.h	3	ours				1c0734bd1196	keep	read with every reader and writer in the library; the name fits
+field:MidiSequence::m_pauseDepth	field	MidiSequence::m_pauseDepth	include/MidiMgr/Midi.h	10	ours				1c0734bd1196	keep	read with every reader and writer in the library; the name fits
+field:MidiSequence::m_sequenceHandle	field	MidiSequence::m_sequenceHandle	include/MidiMgr/Midi.h	20	ours				1c0734bd1196	keep	read with every reader and writer in the library; the name fits
+field:MidiSequence::m_tempoPct	field	MidiSequence::m_tempoPct	include/MidiMgr/Midi.h	3	ours				1c0734bd1196	keep	read with every reader and writer in the library; the name fits
+field:MidiSequence::m_volumePct	field	MidiSequence::m_volumePct	include/MidiMgr/Midi.h	3	ours				1c0734bd1196	keep	read with every reader and writer in the library; the name fits
+function:SetMidiResourceModule	function	SetMidiResourceModule	include/MidiMgr/Midi.h	1	ours			not judged: no retail address	73dbf47a7352	keep	read with every reader and writer in the library; the name fits
+global:g_ailMidiDriver	global	g_ailMidiDriver	include/MidiMgr/Midi.h	10	ours				e78a1d4b6e0e	keep	read with every reader and writer in the library; the name fits
+global:g_midiResourceModule	global	g_midiResourceModule	include/MidiMgr/Midi.h	4	ours				e78a1d4b6e0e	keep	read with every reader and writer in the library; the name fits
+method:MidiSequence::End	method	MidiSequence::End	include/MidiMgr/Midi.h	7	ours			not judged: library object	9b17ea553976	keep	read with every reader and writer in the library; the name fits
+method:MidiSequence::GetName	method	MidiSequence::GetName	include/MidiMgr/Midi.h	1	ours			not judged: no retail address	9b17ea553976	keep	read with every reader and writer in the library; the name fits
+method:MidiSequence::Init	method	MidiSequence::Init	include/MidiMgr/Midi.h	4	ours			not judged: library object	9b17ea553976	pending	
+method:MidiSequence::InitRes	method	MidiSequence::InitRes	include/MidiMgr/Midi.h	1	ours			not judged: library object	9b17ea553976	keep	renamed from MidiSequence::LoadResource. done; inferred: CDib's file Init calls InitRes the same way
+method:MidiSequence::IsMidiSequence	method	MidiSequence::IsMidiSequence	include/MidiMgr/Midi.h	0	ours			not judged: library object	9b17ea553976	keep	read with every reader and writer in the library; the name fits
+method:MidiSequence::IsPlaying	method	MidiSequence::IsPlaying	include/MidiMgr/Midi.h	8	ours			not judged: library object	9b17ea553976	keep	read with every reader and writer in the library; the name fits
+method:MidiSequence::IsValid	method	MidiSequence::IsValid	include/MidiMgr/Midi.h	9	ours			not judged: library object	9b17ea553976	keep	renamed from MidiSequence::IsLoaded. done; inferred: the debug build asserts it at the head of each method as CDib and CDibMgr assert IsValid()
+method:MidiSequence::Pause	method	MidiSequence::Pause	include/MidiMgr/Midi.h	2	ours			not judged: library object	9b17ea553976	keep	read with every reader and writer in the library; the name fits
+method:MidiSequence::Play	method	MidiSequence::Play	include/MidiMgr/Midi.h	5	ours			not judged: library object	9b17ea553976	keep	read with every reader and writer in the library; the name fits
+method:MidiSequence::RestartIfIdle	method	MidiSequence::RestartIfIdle	include/MidiMgr/Midi.h	1	ours			not judged: library object	9b17ea553976	keep	read with every reader and writer in the library; the name fits
+method:MidiSequence::Resume	method	MidiSequence::Resume	include/MidiMgr/Midi.h	2	ours			not judged: library object	9b17ea553976	keep	read with every reader and writer in the library; the name fits
+method:MidiSequence::SetLooping	method	MidiSequence::SetLooping	include/MidiMgr/Midi.h	1	ours			not judged: library object	9b17ea553976	keep	read with every reader and writer in the library; the name fits
+method:MidiSequence::SetTempoPercent	method	MidiSequence::SetTempoPercent	include/MidiMgr/Midi.h	0	ours			not judged: library object	9b17ea553976	keep	read with every reader and writer in the library; the name fits
+method:MidiSequence::SetVolumePercent	method	MidiSequence::SetVolumePercent	include/MidiMgr/Midi.h	1	ours			not judged: library object	9b17ea553976	keep	read with every reader and writer in the library; the name fits
+method:MidiSequence::Term	method	MidiSequence::Term	include/MidiMgr/Midi.h	1	ours			not judged: library object	9b17ea553976	keep	renamed from MidiSequence::Unload. done; inferred: CDib and CDibMgr end with Term, called from their destructors
+typedef:HMDIDRIVER	typedef	HMDIDRIVER	include/MidiMgr/Midi.h	1	ours				5a5c93222e03	keep	renamed from MidiDriverHandle. done; the SDK's name in mss.h
+typedef:HSEQUENCE	typedef	HSEQUENCE	include/MidiMgr/Midi.h	1	ours				5a5c93222e03	proven	the SDK's name in mss.h
+file:MidiMgr.h	file	MidiMgr.h	include/MidiMgr/MidiMgr.h	105	ours				6fbe7577521c	proven	the Gruntz launcher's debug build quotes C:\Proj\midimgr\Midi.cpp and MidiMgr.cpp
 class:CMidiMgr	class	CMidiMgr	include/MidiMgr/MidiMgr.h	23	ours			fits	cfb6df407819	keep	inferred: jump table, the destructor fits, and the pattern of every other manager
-field:CMidiMgr::m_currentSequence	field	CMidiMgr::m_currentSequence	include/MidiMgr/MidiMgr.h	41	ours				9182d1cb968b	pending	
-field:CMidiMgr::m_instanceHandle	field	CMidiMgr::m_instanceHandle	include/MidiMgr/MidiMgr.h	1	ours				9182d1cb968b	pending	
-field:CMidiMgr::m_midiAvailable	field	CMidiMgr::m_midiAvailable	include/MidiMgr/MidiMgr.h	10	ours				9182d1cb968b	pending	
-field:CMidiMgr::m_ownerWindow	field	CMidiMgr::m_ownerWindow	include/MidiMgr/MidiMgr.h	8	ours				9182d1cb968b	pending	
-field:CMidiMgr::m_sequences	field	CMidiMgr::m_sequences	include/MidiMgr/MidiMgr.h	5	ours				9182d1cb968b	pending	
-method:CMidiMgr::ClearSequences	method	CMidiMgr::ClearSequences	include/MidiMgr/MidiMgr.h	8	ours			not judged: library object	c0270edbe649	pending	
-method:CMidiMgr::EndAndClearCurrent	method	CMidiMgr::EndAndClearCurrent	include/MidiMgr/MidiMgr.h	3	ours			not judged: library object	c0270edbe649	pending	
-method:CMidiMgr::EndCurrent	method	CMidiMgr::EndCurrent	include/MidiMgr/MidiMgr.h	3	ours			not judged: library object	c0270edbe649	pending	
-method:CMidiMgr::FindSequence	method	CMidiMgr::FindSequence	include/MidiMgr/MidiMgr.h	7	ours			not judged: library object	c0270edbe649	pending	
-method:CMidiMgr::GetMasterVolume	method	CMidiMgr::GetMasterVolume	include/MidiMgr/MidiMgr.h	3	ours			not judged: library object	c0270edbe649	pending	
-method:CMidiMgr::HandleMciNotify	method	CMidiMgr::HandleMciNotify	include/MidiMgr/MidiMgr.h	1	ours			not judged: library object	c0270edbe649	pending	
-method:CMidiMgr::Initialize	method	CMidiMgr::Initialize	include/MidiMgr/MidiMgr.h	1	ours			not judged: library object	c0270edbe649	pending	
-method:CMidiMgr::IsCurrentPlaying	method	CMidiMgr::IsCurrentPlaying	include/MidiMgr/MidiMgr.h	5	ours			not judged: no retail address	c0270edbe649	pending	
-method:CMidiMgr::IsInitialized	method	CMidiMgr::IsInitialized	include/MidiMgr/MidiMgr.h	1	ours			not judged: no retail address	c0270edbe649	pending	
-method:CMidiMgr::LoadAndPlayBuffer	method	CMidiMgr::LoadAndPlayBuffer	include/MidiMgr/MidiMgr.h	0	ours			not judged: library object	c0270edbe649	pending	
-method:CMidiMgr::LoadAndPlayFile	method	CMidiMgr::LoadAndPlayFile	include/MidiMgr/MidiMgr.h	0	ours			not judged: library object	c0270edbe649	pending	
-method:CMidiMgr::LoadBuffer	method	CMidiMgr::LoadBuffer	include/MidiMgr/MidiMgr.h	10	ours			not judged: library object	c0270edbe649	pending	
-method:CMidiMgr::LoadFile	method	CMidiMgr::LoadFile	include/MidiMgr/MidiMgr.h	1	ours			not judged: library object	c0270edbe649	pending	
-method:CMidiMgr::PauseCurrent	method	CMidiMgr::PauseCurrent	include/MidiMgr/MidiMgr.h	6	ours			not judged: library object	c0270edbe649	pending	
-method:CMidiMgr::PlaySequence	method	CMidiMgr::PlaySequence	include/MidiMgr/MidiMgr.h	9	ours			not judged: library object	c0270edbe649	pending	
-method:CMidiMgr::RegisterSequence	method	CMidiMgr::RegisterSequence	include/MidiMgr/MidiMgr.h	2	ours			not judged: library object	c0270edbe649	pending	
-method:CMidiMgr::RestartCurrent	method	CMidiMgr::RestartCurrent	include/MidiMgr/MidiMgr.h	4	ours			not judged: library object	c0270edbe649	pending	
-method:CMidiMgr::RestartCurrentIfIdle	method	CMidiMgr::RestartCurrentIfIdle	include/MidiMgr/MidiMgr.h	0	ours			not judged: library object	c0270edbe649	pending	
-method:CMidiMgr::ResumeCurrent	method	CMidiMgr::ResumeCurrent	include/MidiMgr/MidiMgr.h	4	ours			not judged: library object	c0270edbe649	pending	
-method:CMidiMgr::SelectSequence	method	CMidiMgr::SelectSequence	include/MidiMgr/MidiMgr.h	2	ours			not judged: no retail address	c0270edbe649	pending	
-method:CMidiMgr::SetCurrentLooping	method	CMidiMgr::SetCurrentLooping	include/MidiMgr/MidiMgr.h	2	ours			not judged: no retail address	c0270edbe649	pending	
-method:CMidiMgr::SetCurrentVolumePercent	method	CMidiMgr::SetCurrentVolumePercent	include/MidiMgr/MidiMgr.h	2	ours			not judged: no retail address	c0270edbe649	pending	
-method:CMidiMgr::SetEnabled	method	CMidiMgr::SetEnabled	include/MidiMgr/MidiMgr.h	4	ours		accessor:m_midiAvailable	not judged: no retail address	7654b2420968	pending	
-method:CMidiMgr::SetMasterVolume	method	CMidiMgr::SetMasterVolume	include/MidiMgr/MidiMgr.h	4	ours			not judged: library object	c0270edbe649	pending	
-method:CMidiMgr::Shutdown	method	CMidiMgr::Shutdown	include/MidiMgr/MidiMgr.h	1	ours			not judged: library object	c0270edbe649	pending	
-file:MsgParam.h	file	MsgParam.h	include/MsgParam.h	8	ours				0116f3df596d	pending	
+field:CMidiMgr::m_currentSequence	field	CMidiMgr::m_currentSequence	include/MidiMgr/MidiMgr.h	41	ours				9182d1cb968b	keep	read with every reader and writer in the library; the name fits
+field:CMidiMgr::m_instanceHandle	field	CMidiMgr::m_instanceHandle	include/MidiMgr/MidiMgr.h	1	ours				9182d1cb968b	keep	read with every reader and writer in the library; the name fits
+field:CMidiMgr::m_midiAvailable	field	CMidiMgr::m_midiAvailable	include/MidiMgr/MidiMgr.h	13	ours				9182d1cb968b	keep	read with every reader and writer in the library; the name fits
+field:CMidiMgr::m_ownerWindow	field	CMidiMgr::m_ownerWindow	include/MidiMgr/MidiMgr.h	8	ours				9182d1cb968b	keep	read with every reader and writer in the library; the name fits
+field:CMidiMgr::m_sequences	field	CMidiMgr::m_sequences	include/MidiMgr/MidiMgr.h	5	ours				9182d1cb968b	keep	read with every reader and writer in the library; the name fits
+method:CMidiMgr::ClearSequences	method	CMidiMgr::ClearSequences	include/MidiMgr/MidiMgr.h	8	ours			not judged: library object	c0270edbe649	keep	read with every reader and writer in the library; the name fits
+method:CMidiMgr::EndAndClearCurrent	method	CMidiMgr::EndAndClearCurrent	include/MidiMgr/MidiMgr.h	3	ours			not judged: library object	c0270edbe649	keep	read with every reader and writer in the library; the name fits
+method:CMidiMgr::EndCurrent	method	CMidiMgr::EndCurrent	include/MidiMgr/MidiMgr.h	3	ours			not judged: library object	c0270edbe649	keep	read with every reader and writer in the library; the name fits
+method:CMidiMgr::FindSequence	method	CMidiMgr::FindSequence	include/MidiMgr/MidiMgr.h	7	ours			not judged: library object	c0270edbe649	keep	read with every reader and writer in the library; the name fits
+method:CMidiMgr::GetMasterVolume	method	CMidiMgr::GetMasterVolume	include/MidiMgr/MidiMgr.h	3	ours			not judged: library object	c0270edbe649	keep	read with every reader and writer in the library; the name fits
+method:CMidiMgr::HandleMciNotify	method	CMidiMgr::HandleMciNotify	include/MidiMgr/MidiMgr.h	1	ours			not judged: library object	c0270edbe649	keep	read with every reader and writer in the library; the name fits
+method:CMidiMgr::Initialize	method	CMidiMgr::Initialize	include/MidiMgr/MidiMgr.h	1	ours			not judged: library object	c0270edbe649	rename:Init	cross-file: GruntzMgr.cpp calls it; inferred, with IsValid
+method:CMidiMgr::IsCurrentPlaying	method	CMidiMgr::IsCurrentPlaying	include/MidiMgr/MidiMgr.h	5	ours			not judged: no retail address	c0270edbe649	keep	read with every reader and writer in the library; the name fits
+method:CMidiMgr::IsValid	method	CMidiMgr::IsValid	include/MidiMgr/MidiMgr.h	1	ours			not judged: no retail address	c0270edbe649	keep	renamed from CMidiMgr::IsInitialized. done; inferred: the debug Init asserts !IsValid(), the instance and the window, the three lines of CDibMgr::Init
+method:CMidiMgr::LoadAndPlayBuffer	method	CMidiMgr::LoadAndPlayBuffer	include/MidiMgr/MidiMgr.h	0	ours			not judged: library object	c0270edbe649	keep	read with every reader and writer in the library; the name fits
+method:CMidiMgr::LoadAndPlayFile	method	CMidiMgr::LoadAndPlayFile	include/MidiMgr/MidiMgr.h	0	ours			not judged: library object	c0270edbe649	keep	read with every reader and writer in the library; the name fits
+method:CMidiMgr::LoadBuffer	method	CMidiMgr::LoadBuffer	include/MidiMgr/MidiMgr.h	10	ours			not judged: library object	c0270edbe649	keep	read with every reader and writer in the library; the name fits
+method:CMidiMgr::LoadFile	method	CMidiMgr::LoadFile	include/MidiMgr/MidiMgr.h	1	ours			not judged: library object	c0270edbe649	keep	read with every reader and writer in the library; the name fits
+method:CMidiMgr::PauseCurrent	method	CMidiMgr::PauseCurrent	include/MidiMgr/MidiMgr.h	6	ours			not judged: library object	c0270edbe649	keep	read with every reader and writer in the library; the name fits
+method:CMidiMgr::PlaySequence	method	CMidiMgr::PlaySequence	include/MidiMgr/MidiMgr.h	9	ours			not judged: library object	c0270edbe649	keep	read with every reader and writer in the library; the name fits
+method:CMidiMgr::RegisterSequence	method	CMidiMgr::RegisterSequence	include/MidiMgr/MidiMgr.h	2	ours			not judged: library object	c0270edbe649	keep	read with every reader and writer in the library; the name fits
+method:CMidiMgr::RestartCurrent	method	CMidiMgr::RestartCurrent	include/MidiMgr/MidiMgr.h	4	ours			not judged: library object	c0270edbe649	keep	read with every reader and writer in the library; the name fits
+method:CMidiMgr::RestartCurrentIfIdle	method	CMidiMgr::RestartCurrentIfIdle	include/MidiMgr/MidiMgr.h	0	ours			not judged: library object	c0270edbe649	keep	read with every reader and writer in the library; the name fits
+method:CMidiMgr::ResumeCurrent	method	CMidiMgr::ResumeCurrent	include/MidiMgr/MidiMgr.h	4	ours			not judged: library object	c0270edbe649	keep	read with every reader and writer in the library; the name fits
+method:CMidiMgr::SelectSequence	method	CMidiMgr::SelectSequence	include/MidiMgr/MidiMgr.h	2	ours			not judged: no retail address	c0270edbe649	keep	read with every reader and writer in the library; the name fits
+method:CMidiMgr::SetCurrentLooping	method	CMidiMgr::SetCurrentLooping	include/MidiMgr/MidiMgr.h	2	ours			not judged: no retail address	c0270edbe649	keep	read with every reader and writer in the library; the name fits
+method:CMidiMgr::SetCurrentVolumePercent	method	CMidiMgr::SetCurrentVolumePercent	include/MidiMgr/MidiMgr.h	2	ours			not judged: no retail address	c0270edbe649	keep	read with every reader and writer in the library; the name fits
+method:CMidiMgr::SetEnabled	method	CMidiMgr::SetEnabled	include/MidiMgr/MidiMgr.h	1	ours		accessor:m_midiAvailable	not judged: no retail address	7654b2420968	keep	GruntzMgr.cpp turns music off with it; the member says whether MIDI can be used
+method:CMidiMgr::SetMasterVolume	method	CMidiMgr::SetMasterVolume	include/MidiMgr/MidiMgr.h	4	ours			not judged: library object	c0270edbe649	keep	read with every reader and writer in the library; the name fits
+method:CMidiMgr::Shutdown	method	CMidiMgr::Shutdown	include/MidiMgr/MidiMgr.h	1	ours			not judged: library object	c0270edbe649	rename:Term	not applied, to go with Init; only the destructor in MidiMgr.h calls it; inferred
+file:MsgParam.h	file	MsgParam.h	include/MsgParam.h	7	ours				0116f3df596d	pending	
 field:MsgParam::m_hwnd	field	MsgParam::m_hwnd	include/MsgParam.h	2	ours				4155abc7da07	pending	
 field:MsgParam::m_icon	field	MsgParam::m_icon	include/MsgParam.h	1	ours				4155abc7da07	pending	
 field:MsgParam::m_intProc	field	MsgParam::m_intProc	include/MsgParam.h	0	ours				4155abc7da07	pending	
 field:MsgParam::m_long	field	MsgParam::m_long	include/MsgParam.h	0	ours				4155abc7da07	pending	
-field:MsgParam::m_lparam	field	MsgParam::m_lparam	include/MsgParam.h	14	ours				4155abc7da07	pending	
-field:MsgParam::m_player	field	MsgParam::m_player	include/MsgParam.h	1	ours				4155abc7da07	pending	
+field:MsgParam::m_lparam	field	MsgParam::m_lparam	include/MsgParam.h	10	ours				4155abc7da07	pending	
+field:MsgParam::m_player	field	MsgParam::m_player	include/MsgParam.h	0	ours				4155abc7da07	pending	
 field:MsgParam::m_provider	field	MsgParam::m_provider	include/MsgParam.h	0	ours				4155abc7da07	pending	
-field:MsgParam::m_sessionListing	field	MsgParam::m_sessionListing	include/MsgParam.h	2	ours				4155abc7da07	pending	
+field:MsgParam::m_sessionListing	field	MsgParam::m_sessionListing	include/MsgParam.h	1	ours				4155abc7da07	pending	
 field:MsgParam::m_slot	field	MsgParam::m_slot	include/MsgParam.h	0	ours				4155abc7da07	pending	
-field:MsgParam::m_str	field	MsgParam::m_str	include/MsgParam.h	8	ours				4155abc7da07	pending	
+field:MsgParam::m_str	field	MsgParam::m_str	include/MsgParam.h	6	ours				4155abc7da07	pending	
 field:MsgParam::m_wndproc	field	MsgParam::m_wndproc	include/MsgParam.h	0	ours				4155abc7da07	pending	
 field:MsgParam::m_wparam	field	MsgParam::m_wparam	include/MsgParam.h	0	ours				4155abc7da07	pending	
 field:RegBuf::m_bytes	field	RegBuf::m_bytes	include/MsgParam.h	3	ours				4155abc7da07	pending	
@@ -9909,10 +9904,9 @@ field:RegBuf::m_chars	field	RegBuf::m_chars	include/MsgParam.h	1	ours				4155abc
 field:RegBuf::m_dword	field	RegBuf::m_dword	include/MsgParam.h	2	ours				4155abc7da07	pending	
 field:RegBufC::m_bytes	field	RegBufC::m_bytes	include/MsgParam.h	1	ours				4155abc7da07	pending	
 field:RegBufC::m_chars	field	RegBufC::m_chars	include/MsgParam.h	1	ours				4155abc7da07	pending	
-union:MsgParam	union	MsgParam	include/MsgParam.h	11	ours				4d4f254c8c80	pending	
+union:MsgParam	union	MsgParam	include/MsgParam.h	7	ours				4d4f254c8c80	pending	
 union:RegBuf	union	RegBuf	include/MsgParam.h	3	ours				4d4f254c8c80	pending	
 union:RegBufC	union	RegBufC	include/MsgParam.h	1	ours				4d4f254c8c80	pending	
-file:DPlaySessionFlags.h	file	DPlaySessionFlags.h	include/NetMgr/DPlaySessionFlags.h	1	ours				f27a6a972939	pending	
 file:NetConnectionType.h	file	NetConnectionType.h	include/NetMgr/NetConnectionType.h	4	ours				d061f62d2d50	pending	
 enum:NetConnectionType	enum	NetConnectionType	include/NetMgr/NetConnectionType.h	3	ours				1d91cc9d4f3c	pending	
 enumerator:NetConnectionType::NETCONN_COUNT	enumerator	NetConnectionType::NETCONN_COUNT	include/NetMgr/NetConnectionType.h	0	ours				9554a3b44802	pending	
@@ -9922,12 +9916,12 @@ enumerator:NetConnectionType::NETCONN_MODEM	enumerator	NetConnectionType::NETCON
 enumerator:NetConnectionType::NETCONN_NONE	enumerator	NetConnectionType::NETCONN_NONE	include/NetMgr/NetConnectionType.h	2	ours				9554a3b44802	pending	
 enumerator:NetConnectionType::NETCONN_SERIAL	enumerator	NetConnectionType::NETCONN_SERIAL	include/NetMgr/NetConnectionType.h	2	ours				9554a3b44802	pending	
 enumerator:NetConnectionType::NETCONN_TCPIP	enumerator	NetConnectionType::NETCONN_TCPIP	include/NetMgr/NetConnectionType.h	3	ours				9554a3b44802	pending	
-file:NetGuids.h	file	NetGuids.h	include/NetMgr/NetGuids.h	2	ours				028a49c324af	pending	
-global:g_directPlayIpxProviderGuid	global	g_directPlayIpxProviderGuid	include/NetMgr/NetGuids.h	1	ours				b360acddbe2d	pending	
-global:g_directPlayModemProviderGuid	global	g_directPlayModemProviderGuid	include/NetMgr/NetGuids.h	1	ours				b360acddbe2d	pending	
-global:g_directPlaySerialProviderGuid	global	g_directPlaySerialProviderGuid	include/NetMgr/NetGuids.h	1	ours				b360acddbe2d	pending	
-global:g_directPlayTcpIpProviderGuid	global	g_directPlayTcpIpProviderGuid	include/NetMgr/NetGuids.h	1	ours				b360acddbe2d	pending	
-global:g_unclassifiedProviderGuid	global	g_unclassifiedProviderGuid	include/NetMgr/NetGuids.h	1	ours				b360acddbe2d	pending	
+file:NetGuids.h	file	NetGuids.h	include/NetMgr/NetGuids.h	2	ours				028a49c324af	keep	named for what it holds
+global:g_directPlayEngageProviderGuid	global	g_directPlayEngageProviderGuid	include/NetMgr/NetGuids.h	1	ours				b360acddbe2d	keep	renamed from g_unclassifiedProviderGuid. done; Claw 1.3 names the provider: "Unable to access the Engage service provider" after FindProvider(5)
+global:g_directPlayIpxProviderGuid	global	g_directPlayIpxProviderGuid	include/NetMgr/NetGuids.h	1	ours				b360acddbe2d	keep	the service provider it holds: same bytes as the SDK's DPSPGUID
+global:g_directPlayModemProviderGuid	global	g_directPlayModemProviderGuid	include/NetMgr/NetGuids.h	1	ours				b360acddbe2d	keep	the service provider it holds: same bytes as the SDK's DPSPGUID
+global:g_directPlaySerialProviderGuid	global	g_directPlaySerialProviderGuid	include/NetMgr/NetGuids.h	1	ours				b360acddbe2d	keep	the service provider it holds: same bytes as the SDK's DPSPGUID
+global:g_directPlayTcpIpProviderGuid	global	g_directPlayTcpIpProviderGuid	include/NetMgr/NetGuids.h	1	ours				b360acddbe2d	keep	the service provider it holds: same bytes as the SDK's DPSPGUID
 file:NetMgr.h	file	NetMgr.h	include/NetMgr/NetMgr.h	18	string	netmgr.h			2ff91518908f	auto:string	
 class:CMultiMgr	class	CMultiMgr	include/NetMgr/NetMgr.h	33	ours			fits	1f2bd8e205f3	proven	jump table: destructor, Init(CGruntzMgr*, CMulti*, CNetMgr*), Term, Reset, AddPlayer
 class:CMultiPlayer	class	CMultiPlayer	include/NetMgr/NetMgr.h	61	asset-key	"Multiplayer"		fits	ee53e834eb27	proven	jump table: constructor, destructor, GetName, Term, Init(CMulti*, CPlayerSlot*, int), Reset, Clear
@@ -10068,7 +10062,7 @@ global:g_localVersion	global	g_localVersion	include/NetMgr/NetMgr.h	4	ours				f3
 global:g_playerRosterChanged	global	g_playerRosterChanged	include/NetMgr/NetMgr.h	9	ours				f3032241b177	pending	
 global:g_playersInOptionsCount	global	g_playersInOptionsCount	include/NetMgr/NetMgr.h	5	ours				f3032241b177	pending	
 global:g_remoteVersion	global	g_remoteVersion	include/NetMgr/NetMgr.h	2	ours				f3032241b177	pending	
-global:g_validateProviders	global	g_validateProviders	include/NetMgr/NetMgr.h	2	ours				f3032241b177	pending	
+global:g_validateProviders	global	g_validateProviders	include/NetMgr/NetMgr.h	0	ours				f3032241b177	pending	
 macro:NETMGR_H_FILE	macro	NETMGR_H_FILE	include/NetMgr/NetMgr.h	1	ours				26badf9474d6	pending	
 method:CMultiMgr::AddPlayer	method	CMultiMgr::AddPlayer	include/NetMgr/NetMgr.h	1	ours			fits	82f994bc5a7f	proven	jump table: 1 slot, with the class CMultiPlayer (was CreateSlot)
 method:CMultiMgr::AdvanceFrame	method	CMultiMgr::AdvanceFrame	include/NetMgr/NetMgr.h	1	ours			fits	82f994bc5a7f	proven	jump table: a lead of the second list that fits the narrower slot (was AdvanceTick)
@@ -10152,7 +10146,7 @@ method:CNetMgr::GetFirstSession	method	CNetMgr::GetFirstSession	include/NetMgr/N
 method:CNetMgr::GetMaxPlayers	method	CNetMgr::GetMaxPlayers	include/NetMgr/NetMgr.h	0	ours			not judged: library object	82f994bc5a7f	pending	
 method:CNetMgr::GetMessageCount	method	CNetMgr::GetMessageCount	include/NetMgr/NetMgr.h	2	ours			not judged: no retail address	82f994bc5a7f	pending	
 method:CNetMgr::GetNextPlayer	method	CNetMgr::GetNextPlayer	include/NetMgr/NetMgr.h	1	ours			not judged: no retail address	82f994bc5a7f	pending	
-method:CNetMgr::GetNextProvider	method	CNetMgr::GetNextProvider	include/NetMgr/NetMgr.h	3	ours			not judged: no retail address	82f994bc5a7f	pending	
+method:CNetMgr::GetNextProvider	method	CNetMgr::GetNextProvider	include/NetMgr/NetMgr.h	4	ours			not judged: no retail address	82f994bc5a7f	pending	
 method:CNetMgr::GetNextSession	method	CNetMgr::GetNextSession	include/NetMgr/NetMgr.h	2	ours			not judged: no retail address	82f994bc5a7f	pending	
 method:CNetMgr::GetPlayerCaps	method	CNetMgr::GetPlayerCaps	include/NetMgr/NetMgr.h	0	ours			not judged: library object	82f994bc5a7f	pending	
 method:CNetMgr::GetPlayerNodeData	method	CNetMgr::GetPlayerNodeData	include/NetMgr/NetMgr.h	5	ours			not judged: library object	82f994bc5a7f	pending	
@@ -10193,11 +10187,9 @@ struct:CNetValuePacket	struct	CNetValuePacket	include/NetMgr/NetMgr.h	10	ours			
 struct:CNetVersionPacket	struct	CNetVersionPacket	include/NetMgr/NetMgr.h	4	ours			not judged: no destructor or default constructor has a jump	826a9783e841	pending	
 struct:GruntRec	struct	GruntRec	include/NetMgr/NetMgr.h	40	ours			not judged: no destructor or default constructor has a jump	826a9783e841	pending	
 union:CNetWireMsg	union	CNetWireMsg	include/NetMgr/NetMgr.h	8	ours				ecdf1d201889	pending	
-file:NetMgrReportError.h	file	NetMgrReportError.h	include/NetMgr/NetMgrReportError.h	2	ours				b04bc5920aea	pending	
-function:SetError	function	SetError	include/NetMgr/NetMgrReportError.h	37	ours			not judged: no retail address	b2ccf3c395e3	pending	
-global:g_code	global	g_code	include/NetMgr/NetMgrReportError.h	7	ours				e5a0b70cbfc9	pending	
-global:g_szCode	global	g_szCode	include/NetMgr/NetMgrReportError.h	7	ours				e5a0b70cbfc9	pending	
-global:g_szMsg	global	g_szMsg	include/NetMgr/NetMgrReportError.h	6	ours				e5a0b70cbfc9	pending	
+file:NetMgrReportError.h	file	NetMgrReportError.h	include/NetMgr/NetMgrReportError.h	2	ours				b04bc5920aea	keep	named for what it holds
+global:g_code	global	g_code	include/NetMgr/NetMgrReportError.h	7	ours				e5a0b70cbfc9	rename:g_netErrorCode	cross-file: Multi.cpp reads it; the code of the last error the network manager reported
+global:g_szCode	global	g_szCode	include/NetMgr/NetMgrReportError.h	43	ours				e5a0b70cbfc9	rename:g_szNetErrorName	cross-file: Multi.cpp reads it; the constant's name of the last error the network manager reported
 file:NetMsgId.h	file	NetMsgId.h	include/NetMgr/NetMsgId.h	18	ours				afc4377c81da	pending	
 enum:NetMsgId	enum	NetMsgId	include/NetMgr/NetMsgId.h	15	ours				f4c2c5c25dfb	pending	
 enumerator:NET_PACKET_APPLICATION	enumerator	NET_PACKET_APPLICATION	include/NetMgr/NetMsgId.h	20	ours				81f434a9db3f	pending	
@@ -10256,21 +10248,23 @@ file:NetPacketLayout.h	file	NetPacketLayout.h	include/NetMgr/NetPacketLayout.h	1
 enumerator:NET_COMMAND_RECORD_PAYLOAD_BYTES	enumerator	NET_COMMAND_RECORD_PAYLOAD_BYTES	include/NetMgr/NetPacketLayout.h	1	ours				b4ea99f33d4f	pending	
 enumerator:NET_COMMAND_WIRE_BUFFER_BYTES	enumerator	NET_COMMAND_WIRE_BUFFER_BYTES	include/NetMgr/NetPacketLayout.h	4	ours				b4ea99f33d4f	pending	
 enumerator:NET_RECEIVE_BUFFER_BYTES	enumerator	NET_RECEIVE_BUFFER_BYTES	include/NetMgr/NetPacketLayout.h	2	ours				b4ea99f33d4f	pending	
-file:NetProviderFindKind.h	file	NetProviderFindKind.h	include/NetMgr/NetProviderFindKind.h	1	ours				3474d5b3366a	pending	
-enumerator:NETPROVIDER_FIND_GENERIC	enumerator	NETPROVIDER_FIND_GENERIC	include/NetMgr/NetProviderFindKind.h	1	ours				d483e85884e2	pending	
-enumerator:NETPROVIDER_FIND_IPX	enumerator	NETPROVIDER_FIND_IPX	include/NetMgr/NetProviderFindKind.h	1	ours				d483e85884e2	pending	
-enumerator:NETPROVIDER_FIND_TCPIP	enumerator	NETPROVIDER_FIND_TCPIP	include/NetMgr/NetProviderFindKind.h	1	ours				d483e85884e2	pending	
-file:NetProviderNode.h	file	NetProviderNode.h	include/NetMgr/NetProviderNode.h	18	ours				483caca1ca24	pending	
-field:CNetProviderNode::m_listPosition	field	CNetProviderNode::m_listPosition	include/NetMgr/NetProviderNode.h	3	ours				e3264337585d	pending	
-field:CNetProviderNode::m_providerGuid	field	CNetProviderNode::m_providerGuid	include/NetMgr/NetProviderNode.h	14	ours				e3264337585d	pending	
-field:CNetProviderNode::m_providerName	field	CNetProviderNode::m_providerName	include/NetMgr/NetProviderNode.h	2	ours				e3264337585d	pending	
-method:CNetProviderNode::IsIpxProvider	method	CNetProviderNode::IsIpxProvider	include/NetMgr/NetProviderNode.h	4	ours			not judged: library object	b0abb3a46ab7	pending	
-method:CNetProviderNode::IsModemProvider	method	CNetProviderNode::IsModemProvider	include/NetMgr/NetProviderNode.h	2	ours			not judged: library object	b0abb3a46ab7	pending	
-method:CNetProviderNode::IsSerialProvider	method	CNetProviderNode::IsSerialProvider	include/NetMgr/NetProviderNode.h	2	ours			not judged: library object	b0abb3a46ab7	pending	
-method:CNetProviderNode::IsTcpIpProvider	method	CNetProviderNode::IsTcpIpProvider	include/NetMgr/NetProviderNode.h	6	ours			not judged: library object	b0abb3a46ab7	pending	
-method:CNetProviderNode::MatchesUnclassifiedProvider	method	CNetProviderNode::MatchesUnclassifiedProvider	include/NetMgr/NetProviderNode.h	1	ours			not judged: library object	b0abb3a46ab7	pending	
-method:CNetProviderNode::ProviderName	method	CNetProviderNode::ProviderName	include/NetMgr/NetProviderNode.h	1	ours			not judged: library object	b0abb3a46ab7	pending	
-struct:CNetProviderNode	struct	CNetProviderNode	include/NetMgr/NetProviderNode.h	33	ours			not judged: no destructor or default constructor has a jump	76ea65973331	pending	
+file:NetProviderFindKind.h	file	NetProviderFindKind.h	include/NetMgr/NetProviderFindKind.h	1	ours				3474d5b3366a	keep	named for what it holds
+enumerator:NETPROVIDER_EXCLUDE_IPX	enumerator	NETPROVIDER_EXCLUDE_IPX	include/NetMgr/NetProviderFindKind.h	1	ours				d483e85884e2	keep	PopulateProviderList leaves this kind out
+enumerator:NETPROVIDER_EXCLUDE_TCPIP	enumerator	NETPROVIDER_EXCLUDE_TCPIP	include/NetMgr/NetProviderFindKind.h	1	ours				d483e85884e2	keep	PopulateProviderList leaves this kind out
+enumerator:NETPROVIDER_FIND_ENGAGE	enumerator	NETPROVIDER_FIND_ENGAGE	include/NetMgr/NetProviderFindKind.h	1	ours				d483e85884e2	keep	renamed from NETPROVIDER_FIND_GENERIC. done; Claw 1.3 passes 5 for the Engage provider
+enumerator:NETPROVIDER_FIND_IPX	enumerator	NETPROVIDER_FIND_IPX	include/NetMgr/NetProviderFindKind.h	1	ours				d483e85884e2	keep	FindProvider tests this kind of provider for it
+enumerator:NETPROVIDER_FIND_TCPIP	enumerator	NETPROVIDER_FIND_TCPIP	include/NetMgr/NetProviderFindKind.h	1	ours				d483e85884e2	keep	FindProvider tests this kind of provider for it
+file:NetProviderNode.h	file	NetProviderNode.h	include/NetMgr/NetProviderNode.h	18	ours				483caca1ca24	keep	read with every reader and writer in the library; the name fits
+field:CNetProviderNode::m_listPosition	field	CNetProviderNode::m_listPosition	include/NetMgr/NetProviderNode.h	3	ours				e3264337585d	keep	read with every reader and writer in the library; the name fits
+field:CNetProviderNode::m_providerGuid	field	CNetProviderNode::m_providerGuid	include/NetMgr/NetProviderNode.h	14	ours				e3264337585d	keep	read with every reader and writer in the library; the name fits
+field:CNetProviderNode::m_providerName	field	CNetProviderNode::m_providerName	include/NetMgr/NetProviderNode.h	2	ours				e3264337585d	keep	read with every reader and writer in the library; the name fits
+method:CNetProviderNode::IsEngageProvider	method	CNetProviderNode::IsEngageProvider	include/NetMgr/NetProviderNode.h	1	ours			not judged: library object	b0abb3a46ab7	keep	renamed from CNetProviderNode::MatchesUnclassifiedProvider. done; Claw 1.3 names the provider: "Unable to access the Engage service provider" after FindProvider(5)
+method:CNetProviderNode::IsIpxProvider	method	CNetProviderNode::IsIpxProvider	include/NetMgr/NetProviderNode.h	4	ours			not judged: library object	b0abb3a46ab7	keep	read with every reader and writer in the library; the name fits
+method:CNetProviderNode::IsModemProvider	method	CNetProviderNode::IsModemProvider	include/NetMgr/NetProviderNode.h	2	ours			not judged: library object	b0abb3a46ab7	keep	read with every reader and writer in the library; the name fits
+method:CNetProviderNode::IsSerialProvider	method	CNetProviderNode::IsSerialProvider	include/NetMgr/NetProviderNode.h	2	ours			not judged: library object	b0abb3a46ab7	keep	read with every reader and writer in the library; the name fits
+method:CNetProviderNode::IsTcpIpProvider	method	CNetProviderNode::IsTcpIpProvider	include/NetMgr/NetProviderNode.h	6	ours			not judged: library object	b0abb3a46ab7	keep	read with every reader and writer in the library; the name fits
+method:CNetProviderNode::ProviderName	method	CNetProviderNode::ProviderName	include/NetMgr/NetProviderNode.h	1	ours			not judged: library object	b0abb3a46ab7	rename:GetName	not applied; the accessor of m_providerName, and CSession has GetName; inferred
+struct:CNetProviderNode	struct	CNetProviderNode	include/NetMgr/NetProviderNode.h	33	ours			not judged: no destructor or default constructor has a jump	76ea65973331	keep	read with every reader and writer in the library; the name fits
 file:NetSlotState.h	file	NetSlotState.h	include/NetMgr/NetSlotState.h	18	ours				738624576b6b	pending	
 enum:NetSlotState	enum	NetSlotState	include/NetMgr/NetSlotState.h	4	ours				c25a57022cae	pending	
 enumerator:NetSlotState::NETSLOT_ACTIVE	enumerator	NetSlotState::NETSLOT_ACTIVE	include/NetMgr/NetSlotState.h	23	ours				e126746c1ac9	pending	
@@ -10279,17 +10273,17 @@ enumerator:NetSlotState::NETSLOT_EMPTY	enumerator	NetSlotState::NETSLOT_EMPTY	in
 enumerator:NetSlotState::NETSLOT_INACTIVE	enumerator	NetSlotState::NETSLOT_INACTIVE	include/NetMgr/NetSlotState.h	2	ours				e126746c1ac9	pending	
 enumerator:NetSlotState::NETSLOT_LOCAL	enumerator	NetSlotState::NETSLOT_LOCAL	include/NetMgr/NetSlotState.h	1	ours				e126746c1ac9	pending	
 enumerator:NetSlotState::NETSLOT_REMOTE	enumerator	NetSlotState::NETSLOT_REMOTE	include/NetMgr/NetSlotState.h	2	ours				e126746c1ac9	pending	
-file:Pix16.h	file	Pix16.h	include/Pix16.h	21	ours				a4aad1df807c	pending	
-class:RecordBytes	class	RecordBytes	include/Pix16.h	29	ours			not judged: no destructor or default constructor has a jump	11e30891699b	pending	
+file:Pix16.h	file	Pix16.h	include/Pix16.h	20	ours				a4aad1df807c	pending	
+class:RecordBytes	class	RecordBytes	include/Pix16.h	25	ours			not judged: no destructor or default constructor has a jump	11e30891699b	pending	
 field:Pix16CPtr::m_bytes	field	Pix16CPtr::m_bytes	include/Pix16.h	1	ours				1302d61b02f5	pending	
 field:Pix16CPtr::m_chars	field	Pix16CPtr::m_chars	include/Pix16.h	2	ours				1302d61b02f5	pending	
 field:Pix16CPtr::m_dwords	field	Pix16CPtr::m_dwords	include/Pix16.h	0	ours				1302d61b02f5	pending	
 field:Pix16CPtr::m_swords	field	Pix16CPtr::m_swords	include/Pix16.h	2	ours				1302d61b02f5	pending	
 field:Pix16CPtr::m_words	field	Pix16CPtr::m_words	include/Pix16.h	1	ours				1302d61b02f5	pending	
-field:Pix16Ptr::m_bytes	field	Pix16Ptr::m_bytes	include/Pix16.h	8	ours				1302d61b02f5	pending	
+field:Pix16Ptr::m_bytes	field	Pix16Ptr::m_bytes	include/Pix16.h	6	ours				1302d61b02f5	pending	
 field:Pix16Ptr::m_chars	field	Pix16Ptr::m_chars	include/Pix16.h	1	ours				1302d61b02f5	pending	
 field:Pix16Ptr::m_dwords	field	Pix16Ptr::m_dwords	include/Pix16.h	0	ours				1302d61b02f5	pending	
-field:Pix16Ptr::m_swords	field	Pix16Ptr::m_swords	include/Pix16.h	3	ours				1302d61b02f5	pending	
+field:Pix16Ptr::m_swords	field	Pix16Ptr::m_swords	include/Pix16.h	1	ours				1302d61b02f5	pending	
 field:Pix16Ptr::m_words	field	Pix16Ptr::m_words	include/Pix16.h	6	ours				1302d61b02f5	pending	
 field:RecordBytes::m_bytes	field	RecordBytes::m_bytes	include/Pix16.h	0	ours				1302d61b02f5	pending	
 field:RecordBytes::m_chars	field	RecordBytes::m_chars	include/Pix16.h	0	ours				1302d61b02f5	pending	
@@ -10301,7 +10295,7 @@ function:Row16	function	Row16	include/Pix16.h	6	ours			not judged: no retail add
 function:Span16	function	Span16	include/Pix16.h	4	ours			not judged: no retail address	55263c26be4b	pending	
 function:Store16	function	Store16	include/Pix16.h	0	ours			not judged: no retail address	55263c26be4b	pending	
 union:Pix16CPtr	union	Pix16CPtr	include/Pix16.h	3	ours				7dc074794c15	pending	
-union:Pix16Ptr	union	Pix16Ptr	include/Pix16.h	9	ours				7dc074794c15	pending	
+union:Pix16Ptr	union	Pix16Ptr	include/Pix16.h	7	ours				7dc074794c15	pending	
 file:RectMacros.h	file	RectMacros.h	include/RectMacros.h	118	ours				9c98c40f2cac	pending	
 macro:OFFSET_RECT_COMPONENTS	macro	OFFSET_RECT_COMPONENTS	include/RectMacros.h	4	ours				9baa92d67f36	pending	
 macro:OFFSET_RECT_X_EDGES	macro	OFFSET_RECT_X_EDGES	include/RectMacros.h	4	ours				9baa92d67f36	pending	
@@ -11639,27 +11633,33 @@ macro:RGB_TO_16@Dib.cpp	macro	RGB_TO_16	src/DibMgr/Dib.cpp	1	lineage	src-libs-di
 file:DibMgr.cpp	file	DibMgr.cpp	src/DibMgr/DibMgr.cpp	1	lineage	src-libs-dibmgr-dibmgr-cpp			56c0ae55a4eb	auto:lineage	
 file:DibPal.cpp	file	DibPal.cpp	src/DibMgr/DibPal.cpp	1	lineage	src-libs-dibmgr-dibpal-cpp			bcb96edcf279	auto:lineage	
 file:DinMgr2.cpp	file	DinMgr2.cpp	src/DinMgr2/DinMgr2.cpp	1	string	DinMgr2.cpp			1ccce2c03013	auto:string	
-macro:DINMGR2_FILE@DinMgr2.cpp	macro	DINMGR2_FILE	src/DinMgr2/DinMgr2.cpp	2	ours				7f576506b4e2	pending	
-file:DinMgr2ReportError.cpp	file	DinMgr2ReportError.cpp	src/DinMgr2/DinMgr2ReportError.cpp	1	ours				e4beae9411bf	pending	
-function:SetDInputReportModes@DinMgr2ReportError.cpp	function	SetDInputReportModes	src/DinMgr2/DinMgr2ReportError.cpp	0	ours			not judged: library object	2d58c622b646	pending	
-global:g_dinputBeepEnabled@DinMgr2ReportError.cpp	global	g_dinputBeepEnabled	src/DinMgr2/DinMgr2ReportError.cpp	2	ours				3192aa9d6996	pending	
-global:g_dinputLogEnabled@DinMgr2ReportError.cpp	global	g_dinputLogEnabled	src/DinMgr2/DinMgr2ReportError.cpp	3	ours				3192aa9d6996	pending	
-global:g_dinputMsgBoxEnabled@DinMgr2ReportError.cpp	global	g_dinputMsgBoxEnabled	src/DinMgr2/DinMgr2ReportError.cpp	3	ours				3192aa9d6996	pending	
-global:g_dinputThirdEnabled@DinMgr2ReportError.cpp	global	g_dinputThirdEnabled	src/DinMgr2/DinMgr2ReportError.cpp	2	ours				3192aa9d6996	pending	
-file:GameDevice.cpp	file	GameDevice.cpp	src/DinMgr2/GameDevice.cpp	1	ours				e2e942fa52a0	pending	
+macro:DINMGR2_FILE@DinMgr2.cpp	macro	DINMGR2_FILE	src/DinMgr2/DinMgr2.cpp	2	ours				7f576506b4e2	proven	retail quotes the path
+file:DinMgr2ReportError.cpp	file	DinMgr2ReportError.cpp	src/DinMgr2/DinMgr2ReportError.cpp	1	ours				e4beae9411bf	keep	our name for a retail object; no string quotes one
+function:SetDInputReportModes@DinMgr2ReportError.cpp	function	SetDInputReportModes	src/DinMgr2/DinMgr2ReportError.cpp	0	ours			not judged: library object	2d58c622b646	keep	the setters of the three sister reporters are named so
+global:s_beepEnabled@DinMgr2ReportError.cpp	global	s_beepEnabled	src/DinMgr2/DinMgr2ReportError.cpp	2	ours				3192aa9d6996	keep	one of the four modes of the reporter; same order in the four libraries
+global:s_logEnabled@DinMgr2ReportError.cpp	global	s_logEnabled	src/DinMgr2/DinMgr2ReportError.cpp	3	ours				3192aa9d6996	keep	one of the four modes of the reporter; same order in the four libraries
+global:s_msgBoxEnabled@DinMgr2ReportError.cpp	global	s_msgBoxEnabled	src/DinMgr2/DinMgr2ReportError.cpp	3	ours				3192aa9d6996	keep	one of the four modes of the reporter; same order in the four libraries
+global:s_traceEnabled@DinMgr2ReportError.cpp	global	s_traceEnabled	src/DinMgr2/DinMgr2ReportError.cpp	2	ours				3192aa9d6996	keep	one of the four modes of the reporter; same order in the four libraries
+file:GameDevice.cpp	file	GameDevice.cpp	src/DinMgr2/GameDevice.cpp	1	ours				e2e942fa52a0	keep	our name for a retail object; no string quotes one
 file:InputDevice.cpp	file	InputDevice.cpp	src/DinMgr2/InputDevice.cpp	1	string	InputDevice.cpp			6bef8b982a41	auto:string	
-macro:INPUTDEVICE_FILE@InputDevice.cpp	macro	INPUTDEVICE_FILE	src/DinMgr2/InputDevice.cpp	12	ours				eb07f504218c	pending	
-file:InputDeviceGroup.cpp	file	InputDeviceGroup.cpp	src/DinMgr2/InputDeviceGroup.cpp	1	ours				c060fc096709	pending	
-file:JoystickDevice.cpp	file	JoystickDevice.cpp	src/DinMgr2/JoystickDevice.cpp	1	ours				96599e87248c	pending	
-file:KeyboardDevice.cpp	file	KeyboardDevice.cpp	src/DinMgr2/KeyboardDevice.cpp	1	ours				8a2fcd2b76c4	pending	
-file:MouseDevice.cpp	file	MouseDevice.cpp	src/DinMgr2/MouseDevice.cpp	1	ours				5d4704545f94	pending	
-file:DSMStrm.cpp	file	DSMStrm.cpp	src/Dsndmgr/DSMStrm.cpp	1	ours				81612a65d2dc	pending	
-file:DSndErr.cpp	file	DSndErr.cpp	src/Dsndmgr/DSndErr.cpp	1	ours				06491d093c98	pending	
+macro:INPUTDEVICE_FILE@InputDevice.cpp	macro	INPUTDEVICE_FILE	src/DinMgr2/InputDevice.cpp	12	ours				eb07f504218c	proven	retail quotes the path
+file:InputDeviceGroup.cpp	file	InputDeviceGroup.cpp	src/DinMgr2/InputDeviceGroup.cpp	1	ours				c060fc096709	keep	our name for a retail object; no string quotes one
+file:JoystickDevice.cpp	file	JoystickDevice.cpp	src/DinMgr2/JoystickDevice.cpp	1	ours				96599e87248c	keep	our name for a retail object; no string quotes one
+file:KeyboardDevice.cpp	file	KeyboardDevice.cpp	src/DinMgr2/KeyboardDevice.cpp	1	ours				8a2fcd2b76c4	keep	our name for a retail object; no string quotes one
+file:MouseDevice.cpp	file	MouseDevice.cpp	src/DinMgr2/MouseDevice.cpp	1	ours				5d4704545f94	keep	our name for a retail object; no string quotes one
+file:DSMStrm.cpp	file	DSMStrm.cpp	src/Dsndmgr/DSMStrm.cpp	1	ours				81612a65d2dc	proven	softsound.dll of the May 1998 dev pack quotes C:\proj\DSndMgr\DSMStrm.cpp
+global:STREAM_TICK_INTERVAL_MS@DSMStrm.cpp	global	STREAM_TICK_INTERVAL_MS	src/Dsndmgr/DSMStrm.cpp	1	ours				4bef18eb96e6	keep	Tick does nothing sooner after the last one
+file:DSndErr.cpp	file	DSndErr.cpp	src/Dsndmgr/DSndErr.cpp	1	ours				06491d093c98	proven	softsound.dll of the May 1998 dev pack quotes C:\proj\DSndMgr\dsnderr.cpp
+global:s_beepEnabled@DSndErr.cpp	global	s_beepEnabled	src/Dsndmgr/DSndErr.cpp	2	ours				75cadd51f87c	keep	one of the four modes of the reporter; same order in the four libraries
+global:s_logEnabled@DSndErr.cpp	global	s_logEnabled	src/Dsndmgr/DSndErr.cpp	3	ours				75cadd51f87c	keep	one of the four modes of the reporter; same order in the four libraries
+global:s_msgBoxEnabled@DSndErr.cpp	global	s_msgBoxEnabled	src/Dsndmgr/DSndErr.cpp	3	ours				75cadd51f87c	keep	one of the four modes of the reporter; same order in the four libraries
+global:s_traceEnabled@DSndErr.cpp	global	s_traceEnabled	src/Dsndmgr/DSndErr.cpp	2	ours				75cadd51f87c	keep	one of the four modes of the reporter; same order in the four libraries
 file:DSndMgSR.cpp	file	DSndMgSR.cpp	src/Dsndmgr/DSndMgSR.cpp	1	string	DSndMgSR.cpp			413772dc6f29	auto:string	
-macro:DSNDMGSR_FILE@DSndMgSR.cpp	macro	DSNDMGSR_FILE	src/Dsndmgr/DSndMgSR.cpp	1	ours				43dd69273734	pending	
+macro:DSNDMGSR_FILE@DSndMgSR.cpp	macro	DSNDMGSR_FILE	src/Dsndmgr/DSndMgSR.cpp	1	ours				43dd69273734	proven	retail quotes the path
 file:DSndMgr.cpp	file	DSndMgr.cpp	src/Dsndmgr/DSndMgr.cpp	1	string	DSNDMGR.CPP			a568b6bee78d	auto:string	
-global:g_volumeTable@DSndMgr.cpp	global	g_volumeTable	src/Dsndmgr/DSndMgr.cpp	4	ours				032aae714132	pending	
-macro:DSNDMGR_FILE@DSndMgr.cpp	macro	DSNDMGR_FILE	src/Dsndmgr/DSndMgr.cpp	34	ours				38b5b33d347c	pending	
+global:SOUND_LOAD_8BIT@DSndMgr.cpp	global	SOUND_LOAD_8BIT	src/Dsndmgr/DSndMgr.cpp	4	ours				032aae714132	keep	the option converts 16-bit samples
+global:s_volumeTable@DSndMgr.cpp	global	s_volumeTable	src/Dsndmgr/DSndMgr.cpp	4	ours				032aae714132	keep	renamed from g_volumeTable. done: file static
+macro:DSNDMGR_FILE@DSndMgr.cpp	macro	DSNDMGR_FILE	src/Dsndmgr/DSndMgr.cpp	34	ours				38b5b33d347c	proven	retail quotes the path
 file:Font.cpp	file	Font.cpp	src/Font/Font.cpp	1	ours				504aa8a66b5b	pending	
 file:ActionArea.cpp	file	ActionArea.cpp	src/Gruntz/ActionArea.cpp	1	ours				784d0d73bb4c	keep	named for its one class (RTTI)
 enumerator:ACTION_AREA_LIGHT_MIN@ActionArea.cpp	enumerator	ACTION_AREA_LIGHT_MIN	src/Gruntz/ActionArea.cpp	2	ours				1d2f532b8450	keep	new key; darkest light level of the pulse
@@ -12185,19 +12185,23 @@ macro:BUFSIZE@dprintf.cpp	macro	BUFSIZE	src/Lith/dprintf.cpp	6	lineage	src-libs-
 macro:CPL@dprintf.cpp	macro	CPL	src/Lith/dprintf.cpp	6	lineage	src-libs-lith-dprintf-cpp			bd6211ac03a3	auto:lineage	
 macro:LPP@dprintf.cpp	macro	LPP	src/Lith/dprintf.cpp	5	lineage	src-libs-lith-dprintf-cpp			bd6211ac03a3	auto:lineage	
 file:virtlist.cpp	file	virtlist.cpp	src/Lith/virtlist.cpp	1	lineage	src-libs-lith-virtlist-cpp			fa46a00c3423	auto:lineage	
-file:Midi.cpp	file	Midi.cpp	src/MidiMgr/Midi.cpp	1	ours				5b81b91500ed	pending	
-global:g_midiSequenceCounter@Midi.cpp	global	g_midiSequenceCounter	src/MidiMgr/Midi.cpp	2	ours				73a64950b094	pending	
-file:MidiMgr.cpp	file	MidiMgr.cpp	src/MidiMgr/MidiMgr.cpp	1	ours				e5751799acdf	pending	
+file:Midi.cpp	file	Midi.cpp	src/MidiMgr/Midi.cpp	1	ours				5b81b91500ed	proven	the Gruntz launcher's debug build quotes C:\Proj\midimgr\Midi.cpp and MidiMgr.cpp
+global:MIDI_LOOP_FOREVER@Midi.cpp	global	MIDI_LOOP_FOREVER	src/MidiMgr/Midi.cpp	2	ours				73a64950b094	keep	the loop count Miles takes for it
+global:MIDI_PLAY_ONCE@Midi.cpp	global	MIDI_PLAY_ONCE	src/MidiMgr/Midi.cpp	1	ours				73a64950b094	keep	the loop count Miles takes for it
+global:s_sequenceCounter@Midi.cpp	global	s_sequenceCounter	src/MidiMgr/Midi.cpp	2	ours				73a64950b094	keep	renamed from g_midiSequenceCounter. read with every reader and writer in the library; the name fits
+file:MidiMgr.cpp	file	MidiMgr.cpp	src/MidiMgr/MidiMgr.cpp	1	ours				e5751799acdf	proven	the Gruntz launcher's debug build quotes C:\Proj\midimgr\Midi.cpp and MidiMgr.cpp
 file:NetMgr.cpp	file	NetMgr.cpp	src/NetMgr/NetMgr.cpp	1	string	NetMgr.cpp			18c766dc2c0f	auto:string	
-function:PlayerIdOf@NetMgr.cpp	function	PlayerIdOf	src/NetMgr/NetMgr.cpp	5	ours			not judged: no retail address	15d048650131	pending	
-macro:NETMGR_FILE@NetMgr.cpp	macro	NETMGR_FILE	src/NetMgr/NetMgr.cpp	21	ours				f9d6b4199e53	pending	
-file:NetMgrNodes.cpp	file	NetMgrNodes.cpp	src/NetMgr/NetMgrNodes.cpp	1	ours				66d070a0e248	pending	
-file:NetMgrReportError.cpp	file	NetMgrReportError.cpp	src/NetMgr/NetMgrReportError.cpp	1	ours				5a7179c8ac75	pending	
-global:g_beepEnabled@NetMgrReportError.cpp	global	g_beepEnabled	src/NetMgr/NetMgrReportError.cpp	2	ours				8971df00ed82	pending	
-global:g_debugOutputEnabled@NetMgrReportError.cpp	global	g_debugOutputEnabled	src/NetMgr/NetMgrReportError.cpp	2	ours				8971df00ed82	pending	
-global:g_hr@NetMgrReportError.cpp	global	g_hr	src/NetMgr/NetMgrReportError.cpp	1	ours				8971df00ed82	pending	
-global:g_logEnabled@NetMgrReportError.cpp	global	g_logEnabled	src/NetMgr/NetMgrReportError.cpp	3	ours				8971df00ed82	pending	
-global:g_msgBoxEnabled@NetMgrReportError.cpp	global	g_msgBoxEnabled	src/NetMgr/NetMgrReportError.cpp	3	ours				8971df00ed82	pending	
+function:PlayerIdOf@NetMgr.cpp	function	PlayerIdOf	src/NetMgr/NetMgr.cpp	5	ours			not judged: no retail address	15d048650131	keep	the id of a player that may be NULL; five calls
+global:s_listAllProviders@NetMgr.cpp	global	s_listAllProviders	src/NetMgr/NetMgr.cpp	2	ours				0de987e040cc	keep	the callback adds every provider without trying it
+macro:NETMGR_FILE@NetMgr.cpp	macro	NETMGR_FILE	src/NetMgr/NetMgr.cpp	21	ours				f9d6b4199e53	proven	retail quotes the path
+file:NetMgrNodes.cpp	file	NetMgrNodes.cpp	src/NetMgr/NetMgrNodes.cpp	1	ours				66d070a0e248	keep	our name for a retail object; no string quotes one
+file:NetMgrReportError.cpp	file	NetMgrReportError.cpp	src/NetMgr/NetMgrReportError.cpp	1	ours				5a7179c8ac75	keep	our name for a retail object; no string quotes one
+global:s_beepEnabled@NetMgrReportError.cpp	global	s_beepEnabled	src/NetMgr/NetMgrReportError.cpp	2	ours				8971df00ed82	keep	one of the four modes of the reporter; same order in the four libraries
+global:s_hr@NetMgrReportError.cpp	global	s_hr	src/NetMgr/NetMgrReportError.cpp	1	ours				8971df00ed82	keep	renamed from g_hr. done: file static
+global:s_logEnabled@NetMgrReportError.cpp	global	s_logEnabled	src/NetMgr/NetMgrReportError.cpp	3	ours				8971df00ed82	keep	one of the four modes of the reporter; same order in the four libraries
+global:s_msgBoxEnabled@NetMgrReportError.cpp	global	s_msgBoxEnabled	src/NetMgr/NetMgrReportError.cpp	3	ours				8971df00ed82	keep	one of the four modes of the reporter; same order in the four libraries
+global:s_szMsg@NetMgrReportError.cpp	global	s_szMsg	src/NetMgr/NetMgrReportError.cpp	42	ours				8971df00ed82	keep	renamed from g_szMsg. done: file static of NetMgrReportError.cpp
+global:s_traceEnabled@NetMgrReportError.cpp	global	s_traceEnabled	src/NetMgr/NetMgrReportError.cpp	2	ours				8971df00ed82	keep	one of the four modes of the reporter; same order in the four libraries
 file:RegMgr.cpp	file	RegMgr.cpp	src/RegMgr/RegMgr.cpp	1	ours				724d5b9c079c	pending	
 file:rezfile.cpp	file	rezfile.cpp	src/RezMgr/rezfile.cpp	1	lineage	src-libs-rezmgr-rezfile-cpp			db0ecf35674f	auto:lineage	
 file:rezhash.cpp	file	rezhash.cpp	src/RezMgr/rezhash.cpp	1	lineage	src-libs-rezmgr-rezhash-cpp			a020022e2dd5	auto:lineage	

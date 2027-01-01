@@ -179,8 +179,7 @@ value:c:@S@CJoystickDevice@FI@m_createFlags	value	value CJoystickDevice::m_creat
 value:c:@S@CKeyboardDevice@FI@m_createFlags	value	value CKeyboardDevice::m_createFlags	i32	0	1	include/DinMgr2/DirectInputMgr.h	1		0	4fa2355bcc28	pending	
 value:c:@S@CMouseDevice@FI@m_createFlags	value	value CMouseDevice::m_createFlags	i32	0	1	include/DinMgr2/DirectInputMgr.h	1		0	915218c290ef	pending	
 value:c:DirectInputMgr.h@S@CKeyboardBindings@F@Clear#@i	value	value Clear::i	i32	0	1	include/DinMgr2/DirectInputMgr.h	1		0	521b8b51f973	auto:loop-counter	
-extent:c:@S@CInputDeviceGroup@FI@m_items	extent	extent CInputDeviceGroup::m_items	CGameDevice *[32]	32	1	include/DinMgr2/InputDeviceGroup.h	1		0	82474e624abf	pending	
-nodest:InputDeviceGroup.h:CInputDeviceGroup():trivial-function-literal	nodest	CInputDeviceGroup(): trivial-function-literal		0	2	include/DinMgr2/InputDeviceGroup.h	1		0	b6890877fdeb	pending	
+nodest:InputDeviceGroup.h:CInputDeviceGroup():trivial-function-literal	nodest	CInputDeviceGroup(): trivial-function-literal		0	2	include/DinMgr2/InputDeviceGroup.h	1		0	b6890877fdeb	count/size	an empty group
 extent:c:@S@RiffChunkHeader@FI@m_data	extent	extent RiffChunkHeader::m_data	u8[1]	1	1	include/Dsndmgr/RiffWave.h	1		0	76b0e6338031	pending	
 extent:c:@S@RiffWaveHeader@FI@m_chunks	extent	extent RiffWaveHeader::m_chunks	u8[1]	1	1	include/Dsndmgr/RiffWave.h	1		0	de6e8dbe9e6c	pending	
 preprocessor:RiffWave.h	preprocessor	include/Dsndmgr/RiffWave.h		1	1	include/Dsndmgr/RiffWave.h	1		0	3f36633a31aa	pending	
@@ -606,14 +605,11 @@ unparsed:basehash.h	unparsed	include/Lith/basehash.h		0	1	include/Lith/basehash.
 preprocessor:dprintfinternals.h	preprocessor	include/Lith/dprintfinternals.h		16	1	include/Lith/dprintfinternals.h	1		0	b36c41e5d2c8	pending	
 preprocessor:lithtypes.h	preprocessor	include/Lith/lithtypes.h		0,1	3	include/Lith/lithtypes.h	1		0	f27ecf0b6135	pending	
 unparsed:virtlist.h	unparsed	include/Lith/virtlist.h		0	2	include/Lith/virtlist.h	1		0	628f802647ad	pending	
-extent:c:@S@MidiSequence@FI@m_name	extent	extent MidiSequence::m_name	char[64]	64	1	include/MidiMgr/Midi.h	1		0	99817778f1b6	pending	
+extent:c:@S@MidiSequence@FI@m_name	extent	extent MidiSequence::m_name	char[64]	64	1	include/MidiMgr/Midi.h	1		0	99817778f1b6	count/size	text buffer
 index:c:@S@MidiSequence@FI@m_name	index	index MidiSequence::m_name		0	1	include/MidiMgr/Midi.h	1		0	93409581a396	auto:index-zero	
-nodest:Midi.h:MidiSequence():trivial-function-literal	nodest	MidiSequence(): trivial-function-literal		0	1	include/MidiMgr/Midi.h	1		0	80be8417b00f	pending	
-return:c:@S@MidiSequence@F@IsMidiSequence#	return	return MidiSequence::IsMidiSequence()	i32	1	1	include/MidiMgr/Midi.h	1		0	95b408043ab3	pending	
-value:c:@S@MidiSequence@FI@m_tempoPct	value	value MidiSequence::m_tempoPct	i32	100	2	include/MidiMgr/Midi.h	2		0	b226e52cabb1	pending	
-value:c:@S@MidiSequence@FI@m_volumePct	value	value MidiSequence::m_volumePct	i32	100	1	include/MidiMgr/Midi.h	1	VOLUME_PCT_MAX=100	1	c7fe269fb8eb	pending	
-return:c:@S@CMidiMgr@F@IsCurrentPlaying#/via:CONDITIONAL_OPERATOR	return	return CMidiMgr::IsCurrentPlaying() via CONDITIONAL_OPERATOR	i32	0	1	include/MidiMgr/MidiMgr.h	1		0	e104472807e8	pending	
-preprocessor:DPlaySessionFlags.h	preprocessor	include/NetMgr/DPlaySessionFlags.h		4,64,8192,32768	4	include/NetMgr/DPlaySessionFlags.h	1		0	50889134fb3f	pending	
+nodest:Midi.h:MidiSequence():trivial-function-literal	nodest	MidiSequence(): trivial-function-literal		0	1	include/MidiMgr/Midi.h	1		0	80be8417b00f	keep	the terminating NUL: no name
+value:c:@S@MidiSequence@FI@m_tempoPct	value	value MidiSequence::m_tempoPct	i32	100	2	include/MidiMgr/Midi.h	2		0	b226e52cabb1	keep	100 per cent, as recorded; the header does not include VolumeScale.h
+value:c:@S@MidiSequence@FI@m_volumePct	value	value MidiSequence::m_volumePct	i32	100	1	include/MidiMgr/Midi.h	1	VOLUME_PCT_MAX=100	1	c7fe269fb8eb	keep	silence, full volume or the centre: both ends of the scale are special cases
 extent:c:@S@CMultiMgr@FI@m_commandByTick	extent	extent CMultiMgr::m_commandByTick	CGruntzCommand *[128]	128	1	include/NetMgr/NetMgr.h	1		0	2c56a9de901d	pending	
 extent:c:@S@CMultiMgr@FI@m_commandRecords	extent	extent CMultiMgr::m_commandRecords	GruntRec[128]	128	1	include/NetMgr/NetMgr.h	1		0	3696e3f72b9d	pending	
 extent:c:@S@CNetChatPacket@FI@m_text/via:-[1]/*[0]	extent	extent CNetChatPacket::m_text via -[1]/*[0]	char[1012]	3	1	include/NetMgr/NetMgr.h	1		0	7aa895d498e6	auto:sizeof-arithmetic	
@@ -1829,271 +1825,127 @@ value:c:DibPal.cpp@S@CDibPal@F@InitPcx#*1C#l#@j	value	value InitPcx::j	int	0	1	s
 value:c:DibPal.cpp@S@CDibPal@F@InitPcx#*c#l#l#@i	value	value InitPcx::i	int	0	1	src/DibMgr/DibPal.cpp	1		0	bcd1c1c94259	auto:loop-counter	
 value:c:DibPal.cpp@S@CDibPal@F@InitPcx#*c#l#l#@j	value	value InitPcx::j	int	0	1	src/DibMgr/DibPal.cpp	1		0	214f78bb74ab	auto:local-zero-init	
 value:c:DibPal.cpp@S@CDibPal@F@MakeIdentity#@i/via:/[1]	value	value MakeIdentity::i via /[1]	int	2	1	src/DibMgr/DibPal.cpp	1		0	c9d9e54b9c98	pending	
-call:c:@S@CDirectInputMgr@F@CreateDeviceGroup#**$@S@CGameDevice#I#I#:argument:2	call	call CDirectInputMgr::CreateDeviceGroup(CGameDevice **, i32, i32):argument:2	i32	6	1	src/DinMgr2/DinMgr2.cpp	1		0	687dca041d31	pending	
-extent:c:DinMgr2.cpp@S@CDirectInputMgr@F@CreateDeviceGroup#*$@S@CGameDevice#S0_#S0_#S0_#S0_#S0_#I#@buf	extent	extent CreateDeviceGroup::buf	CGameDevice *[6]	6	1	src/DinMgr2/DinMgr2.cpp	1		0	1d94f82a52bf	pending	
-index:c:DinMgr2.cpp@S@CDirectInputMgr@F@CreateDeviceGroup#*$@S@CGameDevice#S0_#S0_#S0_#S0_#S0_#I#@buf	index	index CreateDeviceGroup::buf		0,1,2,3,4,5	6	src/DinMgr2/DinMgr2.cpp	1		0	1823c09c8915	pending	
-return:c:@S@CDirectInputMgr@F@Create#*$@S@HWND__#*$@S@HINSTANCE__#i#	return	return CDirectInputMgr::Create(HWND, HINSTANCE, u32)	i32	0,1	7	src/DinMgr2/DinMgr2.cpp	1		0	672b22d9120e	pending	
-return:c:@S@CDirectInputMgr@F@EnumerateJoysticks#i#	return	return CDirectInputMgr::EnumerateJoysticks(u32)	i32	0,1	3	src/DinMgr2/DinMgr2.cpp	1		0	6216e659502e	pending	
-return:c:@S@CDirectInputMgr@F@InitializeKeyboard#i#	return	return CDirectInputMgr::InitializeKeyboard(u32)	i32	0,1	3	src/DinMgr2/DinMgr2.cpp	1		0	aaab4f8f61d5	pending	
-return:c:@S@CDirectInputMgr@F@InitializeMouse#i#	return	return CDirectInputMgr::InitializeMouse(u32)	i32	0,1	3	src/DinMgr2/DinMgr2.cpp	1		0	d3f764fc1212	pending	
-return:c:@S@CGameDevice@F@ResetState#	return	return CGameDevice::ResetState()	i32	1	1	src/DinMgr2/DinMgr2.cpp	1		0	5003f1d15224	pending	
-value:c:@S@CDirectInputMgr@F@EnumerateJoysticks#i#	value	value CDirectInputMgr::EnumerateJoysticks(u32)	i32	0	1	src/DinMgr2/DinMgr2.cpp	1		0	d024d629dfc3	auto:zero-count-compare	
-value:c:@S@CDirectInputMgr@F@InitializeKeyboard#i#	value	value CDirectInputMgr::InitializeKeyboard(u32)	i32	0	1	src/DinMgr2/DinMgr2.cpp	1		0	fceac40b40b3	pending	
-value:c:@S@CDirectInputMgr@F@InitializeMouse#i#	value	value CDirectInputMgr::InitializeMouse(u32)	i32	0	1	src/DinMgr2/DinMgr2.cpp	1		0	17bb89235e62	pending	
-value:c:@S@CDirectInputMgr@F@PollJoysticks#	value	value CDirectInputMgr::PollJoysticks()	i32	0	1	src/DinMgr2/DinMgr2.cpp	1		0	904ec306a366	pending	
-value:c:@S@CDirectInputMgr@F@ResetJoystickStates#	value	value CDirectInputMgr::ResetJoystickStates()	i32	0	1	src/DinMgr2/DinMgr2.cpp	1		0	3c9263b3db7e	pending	
-value:c:@S@CGameDevice@F@Poll#	value	value CGameDevice::Poll()	i32	0	1	src/DinMgr2/DinMgr2.cpp	1		0	a00cf8f34031	pending	
-value:c:@S@CGameDevice@F@ResetState#	value	value CGameDevice::ResetState()	i32	0	1	src/DinMgr2/DinMgr2.cpp	1		0	6b2da2729ab9	pending	
-value:c:@S@CInputDeviceGroup@F@FillFrom#**$@S@CGameDevice#I#I#	value	value CInputDeviceGroup::FillFrom(CGameDevice **, i32, i32)	i32	0	1	src/DinMgr2/DinMgr2.cpp	1		0	b338e91f8775	pending	
-value:c:@S@CJoystickDevice@F@CreateDevice#*$@S@IDirectInputA#*1$@S@_GUID#*$@S@HWND__#i#	value	value CJoystickDevice::CreateDevice(IDirectInputA *, const GUID *, HWND, u32)	i32	0	1	src/DinMgr2/DinMgr2.cpp	1		0	2b90949bd24c	pending	
-value:c:@S@CKeyboardDevice@F@CreateDevice#*$@S@IDirectInputA#*1$@S@_GUID#*$@S@HWND__#i#	value	value CKeyboardDevice::CreateDevice(IDirectInputA *, const GUID *, HWND, u32)	i32	0	1	src/DinMgr2/DinMgr2.cpp	1		0	38548f112105	pending	
-value:c:@S@CKeyboardDevice@F@Poll#	value	value CKeyboardDevice::Poll()	i32	0	2	src/DinMgr2/DinMgr2.cpp	1		0	19d98610c753	pending	
-value:c:@S@CMouseDevice@F@CreateDevice#*$@S@IDirectInputA#*1$@S@_GUID#*$@S@HWND__#i#	value	value CMouseDevice::CreateDevice(IDirectInputA *, const GUID *, HWND, u32)	i32	0	1	src/DinMgr2/DinMgr2.cpp	1		0	f4db74866efd	pending	
-value:c:@S@CMouseDevice@F@Poll#	value	value CMouseDevice::Poll()	i32	0	2	src/DinMgr2/DinMgr2.cpp	1		0	7c83d536130b	pending	
-value:c:DinMgr2.cpp@S@CDirectInputMgr@F@Create#*$@S@HWND__#*$@S@HINSTANCE__#i#@hr	value	value Create::hr	i32	0	1	src/DinMgr2/DinMgr2.cpp	1		0	d4aa08bc54b3	pending	
-value:c:DinMgr2.cpp@S@CDirectInputMgr@F@EnumerateJoysticks#i#@hr	value	value EnumerateJoysticks::hr	i32	0	1	src/DinMgr2/DinMgr2.cpp	1		0	74961fd22f15	pending	
+index:c:DinMgr2.cpp@S@CDirectInputMgr@F@CreateDeviceGroup#*$@S@CGameDevice#S0_#S0_#S0_#S0_#S0_#I#@devices	index	index CreateDeviceGroup::devices		0	1	src/DinMgr2/DinMgr2.cpp	1		0	0bab9ae75725	auto:index-zero	renamed from index CreateDeviceGroup::buf. reopened (was count/size; changed: sites) the six devices of the overload; the array is initialised as one now and its length is sizeof
+value:c:@S@CGameDevice@F@Poll#	value	value CGameDevice::Poll()	i32	0	1	src/DinMgr2/DinMgr2.cpp	1		0	a00cf8f34031	keep	b32 result, tested with ! now
+value:c:@S@CGameDevice@F@ResetState#	value	value CGameDevice::ResetState()	i32	0	1	src/DinMgr2/DinMgr2.cpp	1		0	6b2da2729ab9	keep	b32 result, tested with ! now
+value:c:@S@CKeyboardDevice@F@Poll#	value	value CKeyboardDevice::Poll()	i32	0	2	src/DinMgr2/DinMgr2.cpp	1		0	19d98610c753	keep	b32 result, tested with ! now
+value:c:@S@CMouseDevice@F@Poll#	value	value CMouseDevice::Poll()	i32	0	2	src/DinMgr2/DinMgr2.cpp	1		0	7c83d536130b	keep	b32 result, tested with ! now
 value:c:DinMgr2.cpp@S@CDirectInputMgr@F@PollJoysticks#@i	value	value PollJoysticks::i	i32	0	1	src/DinMgr2/DinMgr2.cpp	1		0	ce6679a20d3d	auto:loop-counter	
 value:c:DinMgr2.cpp@S@CDirectInputMgr@F@ResetJoystickStates#@i	value	value ResetJoystickStates::i	i32	0	1	src/DinMgr2/DinMgr2.cpp	1		0	a6830821f2b0	auto:loop-counter	
 value:c:DinMgr2.cpp@S@CDirectInputMgr@F@Shutdown#@i	value	value Shutdown::i	i32	0	1	src/DinMgr2/DinMgr2.cpp	1		0	b83b2a078179	auto:loop-counter	
-call:c:@F@MessageBoxA:argument:1/via:CXX_STATIC_CAST_EXPR	call	call MessageBoxA(HWND, LPCSTR, LPCSTR, UINT):argument:1 via CXX_STATIC_CAST_EXPR	HWND	0	2	src/DinMgr2/DinMgr2ReportError.cpp	2		0	351c9d3f7aba	named	NULL
-extent:c:DinMgr2ReportError.cpp@S@CDirectInputMgr@F@GetErrorString#*C#I#I#S@szCode	extent	extent GetErrorString::szCode	char[64]	64	1	src/DinMgr2/DinMgr2ReportError.cpp	1		0	0832599d22ad	pending	
-extent:c:DinMgr2ReportError.cpp@S@CDirectInputMgr@F@GetErrorString#*C#I#I#S@szLine	extent	extent GetErrorString::szLine	char[512]	512	1	src/DinMgr2/DinMgr2ReportError.cpp	1		0	52e7ae48b53b	pending	
-extent:c:DinMgr2ReportError.cpp@S@CDirectInputMgr@F@GetErrorString#*C#I#I#S@szMsg	extent	extent GetErrorString::szMsg	char[256]	256	1	src/DinMgr2/DinMgr2ReportError.cpp	1		0	c49c1e755793	pending	
-operand(<=):c:DinMgr2ReportError.cpp@S@CDirectInputMgr@F@GetErrorString#*C#I#I#S@line	operand(<=)	operand(<=) GetErrorString::line	i32	0	2	src/DinMgr2/DinMgr2ReportError.cpp	1		0	fb18a6418db6	auto:sign-test	
-return:c:@S@CGameDevice@F@Create#*$@S@IDirectInputA#*1$@S@_GUID#*$@S@HWND__#	return	return CGameDevice::Create(IDirectInputA *, const GUID *, HWND)	i32	0,1	4	src/DinMgr2/GameDevice.cpp	1		0	e5377050271b	pending	
-value:c:@S@CInputDevice@F@Create#*$@S@IDirectInputA#*1$@S@_GUID#*$@S@HWND__#	value	value CInputDevice::Create(IDirectInputA *, const GUID *, HWND)	i32	0	1	src/DinMgr2/GameDevice.cpp	1		0	14b78c5e2454	pending	
-call:c:@S@CDirectInputMgr@F@GetErrorString#*C#I#I#S:argument:2	call	call CDirectInputMgr::GetErrorString(char *, i32, i32):argument:2	i32	50,62,132,166,199,232,251,264,296,328,378,440,+1	14	src/DinMgr2/InputDevice.cpp	2		0	30cd679d900f	pending	
-return:c:@S@CInputDevice@F@Acquire#	return	return CInputDevice::Acquire()	i32	0,1	2	src/DinMgr2/InputDevice.cpp	1		0	7c6e79ed7a15	pending	
-return:c:@S@CInputDevice@F@Create#*$@S@IDirectInputA#*1$@S@_GUID#*$@S@HWND__#	return	return CInputDevice::Create(IDirectInputA *, const GUID *, HWND)	i32	0	5	src/DinMgr2/InputDevice.cpp	1		0	2ab987f604e3	pending	
-return:c:@S@CInputDevice@F@Escape#*$@S@DIEFFESCAPE#	return	return CInputDevice::Escape(LPDIEFFESCAPE)	i32	0,1	3	src/DinMgr2/InputDevice.cpp	1		0	8cbb65404a0a	pending	
-return:c:@S@CInputDevice@F@PollDevice#	return	return CInputDevice::PollDevice()	i32	0,1	2	src/DinMgr2/InputDevice.cpp	1		0	d9adcfc6c884	pending	
-return:c:@S@CInputDevice@F@SetCooperativeLevel#i#	return	return CInputDevice::SetCooperativeLevel(u32)	i32	0,1	2	src/DinMgr2/InputDevice.cpp	1		0	6a02347a78ee	pending	
-return:c:@S@CInputDevice@F@SetDataFormat#*1$@S@_DIDATAFORMAT#	return	return CInputDevice::SetDataFormat(LPCDIDATAFORMAT)	i32	0,1	3	src/DinMgr2/InputDevice.cpp	1		0	673e55f36982	pending	
-return:c:@S@CInputDevice@F@SetProperty#&1$@S@_GUID#*1$@S@DIPROPHEADER#	return	return CInputDevice::SetProperty(const GUID &, LPCDIPROPHEADER)	i32	0,1	3	src/DinMgr2/InputDevice.cpp	1		0	c4603161a697	pending	
-value:c:@S@CInputDevice@F@Acquire#	value	value CInputDevice::Acquire()	i32	0	2	src/DinMgr2/InputDevice.cpp	1		0	4e1d9facca82	pending	
-value:c:@S@DIDEVCAPS@FI@dwSize	value	value DIDEVCAPS::dwSize	DWORD	580	1	src/DinMgr2/InputDevice.cpp	1		0	421a9530a9d1	pending	
-value:c:@S@DIPROPHEADER@FI@dwSize	value	value DIPROPHEADER::dwSize	DWORD	580	1	src/DinMgr2/InputDevice.cpp	1		0	3a7fae66c375	pending	
-value:c:InputDevice.cpp@S@CInputDevice@F@Acquire#@hr	value	value Acquire::hr	i32	0	1	src/DinMgr2/InputDevice.cpp	1		0	9ac748c64656	pending	
-value:c:InputDevice.cpp@S@CInputDevice@F@Create#*$@S@IDirectInputA#*1$@S@_GUID#*$@S@HWND__#@hr	value	value Create::hr	i32	0	2	src/DinMgr2/InputDevice.cpp	1		0	e402e3809f2f	pending	
-value:c:InputDevice.cpp@S@CInputDevice@F@Escape#*$@S@DIEFFESCAPE#@hr	value	value Escape::hr	i32	0	1	src/DinMgr2/InputDevice.cpp	1		0	766fb04add5e	pending	
-value:c:InputDevice.cpp@S@CInputDevice@F@GetCapabilities#@hr	value	value GetCapabilities::hr	i32	0	1	src/DinMgr2/InputDevice.cpp	1		0	d51770c2846b	pending	
-value:c:InputDevice.cpp@S@CInputDevice@F@GetDeviceInfo#@hr	value	value GetDeviceInfo::hr	i32	0	1	src/DinMgr2/InputDevice.cpp	1		0	cf6ff99bad6a	pending	
-value:c:InputDevice.cpp@S@CInputDevice@F@GetProperty#&1$@S@_GUID#@hr	value	value GetProperty::hr	i32	0	1	src/DinMgr2/InputDevice.cpp	1		0	4919e5782e8e	pending	
-value:c:InputDevice.cpp@S@CInputDevice@F@PollDevice#@hr	value	value PollDevice::hr	i32	0	3	src/DinMgr2/InputDevice.cpp	1		0	a4a411ca711d	pending	
-value:c:InputDevice.cpp@S@CInputDevice@F@ReadState#@hr	value	value ReadState::hr	i32	0	1	src/DinMgr2/InputDevice.cpp	1		0	d0e8f024af8d	pending	
-value:c:InputDevice.cpp@S@CInputDevice@F@SetCooperativeLevel#i#@hr	value	value SetCooperativeLevel::hr	i32	0	1	src/DinMgr2/InputDevice.cpp	1		0	95e3f1301635	pending	
-value:c:InputDevice.cpp@S@CInputDevice@F@SetDataFormat#*1$@S@_DIDATAFORMAT#@hr	value	value SetDataFormat::hr	i32	0	1	src/DinMgr2/InputDevice.cpp	1		0	32c9cff89171	pending	
-value:c:InputDevice.cpp@S@CInputDevice@F@SetProperty#&1$@S@_GUID#*1$@S@DIPROPHEADER#@hr	value	value SetProperty::hr	i32	0	1	src/DinMgr2/InputDevice.cpp	1		0	4febdcd6921e	pending	
-value:c:InputDevice.cpp@S@CInputDevice@F@Unacquire#@hr	value	value Unacquire::hr	i32	0	1	src/DinMgr2/InputDevice.cpp	1		0	8250d402e1fa	pending	
-operand(<):c:InputDeviceGroup.cpp@S@CInputDeviceGroup@F@Clear#@j	operand(<)	operand(<) Clear::j	i32	32	1	src/DinMgr2/InputDeviceGroup.cpp	1		0	1edaa7c77801	pending	
-operand(<):c:InputDeviceGroup.cpp@S@CInputDeviceGroup@F@FillFrom#**$@S@CGameDevice#I#I#@j	operand(<)	operand(<) FillFrom::j	i32	32	1	src/DinMgr2/InputDeviceGroup.cpp	1		0	0aa083d648ed	pending	
-operand(>=):c:@S@CInputDeviceGroup@FI@m_count	operand(>=)	operand(>=) CInputDeviceGroup::m_count	i32	32	1	src/DinMgr2/InputDeviceGroup.cpp	1		0	b9402c67d6d9	pending	
-operand(>=):c:InputDeviceGroup.cpp@S@CInputDeviceGroup@F@FillFrom#**$@S@CGameDevice#I#I#@n	operand(>=)	operand(>=) FillFrom::n	i32	32	1	src/DinMgr2/InputDeviceGroup.cpp	1		0	ce9b1ad29214	pending	
-return:c:@S@CInputDeviceGroup@F@Add#*$@S@CGameDevice#	return	return CInputDeviceGroup::Add(CGameDevice *)	i32	0,1	2	src/DinMgr2/InputDeviceGroup.cpp	1		0	bc16ad1e6033	pending	
-return:c:@S@CInputDeviceGroup@F@FillFrom#**$@S@CGameDevice#I#I#	return	return CInputDeviceGroup::FillFrom(CGameDevice **, i32, i32)	i32	0,1	4	src/DinMgr2/InputDeviceGroup.cpp	1		0	13ddf4013f64	pending	
-value:c:@S@CInputDeviceGroup@FI@m_count	value	value CInputDeviceGroup::m_count	i32	0	2	src/DinMgr2/InputDeviceGroup.cpp	1		0	62317a04a526	pending	
-value:c:@S@CInputDeviceGroup@FI@m_reserved00	value	value CInputDeviceGroup::m_reserved00	i32	0	1	src/DinMgr2/InputDeviceGroup.cpp	1		0	c2968aa7c4d2	pending	
+extent:c:DinMgr2ReportError.cpp@S@CDirectInputMgr@F@ReportError#*C#I#L#S@szCode	extent	extent ReportError::szCode	char[64]	64	1	src/DinMgr2/DinMgr2ReportError.cpp	1		0	451e879e9c6e	count/size	renamed from extent GetErrorString::szCode. text buffer
+extent:c:DinMgr2ReportError.cpp@S@CDirectInputMgr@F@ReportError#*C#I#L#S@szLine	extent	extent ReportError::szLine	char[512]	512	1	src/DinMgr2/DinMgr2ReportError.cpp	1		0	1751d562c5f9	count/size	renamed from extent GetErrorString::szLine. text buffer
+extent:c:DinMgr2ReportError.cpp@S@CDirectInputMgr@F@ReportError#*C#I#L#S@szMsg	extent	extent ReportError::szMsg	char[256]	256	1	src/DinMgr2/DinMgr2ReportError.cpp	1		0	e05953f08cd3	count/size	renamed from extent GetErrorString::szMsg. text buffer
+operand(>):c:DinMgr2ReportError.cpp@S@CDirectInputMgr@F@ReportError#*C#I#L#S@line	operand(>)	operand(>) ReportError::line	i32	0	2	src/DinMgr2/DinMgr2ReportError.cpp	1		0	2f7240997092	auto:sign-test	
+call:c:@S@CDirectInputMgr@F@ReportError#*C#I#L#S:argument:2	call	call CDirectInputMgr::ReportError(char *, i32, HRESULT):argument:2	i32	50,62,132,166,199,232,251,264,296,328,378,440,+1	14	src/DinMgr2/InputDevice.cpp	2		0	bf50157f6f2b	keep	renamed from call CDirectInputMgr::GetErrorString(char *, i32, i32):argument:2. the __LINE__ of the original statement
+value:c:@S@CInputDeviceGroup@FI@m_count	value	value CInputDeviceGroup::m_count	i32	0	2	src/DinMgr2/InputDeviceGroup.cpp	1		0	62317a04a526	count/size	an empty group
+value:c:@S@CInputDeviceGroup@FI@m_reserved00	value	value CInputDeviceGroup::m_reserved00	i32	0	1	src/DinMgr2/InputDeviceGroup.cpp	1		0	c2968aa7c4d2	count/size	an empty group
 value:c:InputDeviceGroup.cpp@S@CInputDeviceGroup@F@Clear#@j	value	value Clear::j	i32	0	1	src/DinMgr2/InputDeviceGroup.cpp	1		0	4cb6aa97e909	auto:loop-counter	
 value:c:InputDeviceGroup.cpp@S@CInputDeviceGroup@F@FillFrom#**$@S@CGameDevice#I#I#@i	value	value FillFrom::i	i32	0	1	src/DinMgr2/InputDeviceGroup.cpp	1		0	bdab33f26918	auto:loop-counter	
 value:c:InputDeviceGroup.cpp@S@CInputDeviceGroup@F@FillFrom#**$@S@CGameDevice#I#I#@j	value	value FillFrom::j	i32	0	1	src/DinMgr2/InputDeviceGroup.cpp	1		0	f3065881a26f	auto:loop-counter	
-index:c:@S@DIJOYSTATE2@FI@rgbButtons	index	index DIJOYSTATE2::rgbButtons		0,1,2,3,4,5,6,7,8,9	10	src/DinMgr2/JoystickDevice.cpp	1		0	4149cb5277ec	pending	
+index:c:@S@DIJOYSTATE2@FI@rgbButtons	index	index DIJOYSTATE2::rgbButtons		0,1,2,3,4,5,6,7,8,9	10	src/DinMgr2/JoystickDevice.cpp	1		0	4149cb5277ec	count/size	the button's number, beside INPUT_BUTTON<n>
 operand(<):c:@S@DIJOYSTATE2@FI@lX	operand(<)	operand(<) DIJOYSTATE2::lX	LONG	0	1	src/DinMgr2/JoystickDevice.cpp	1		0	8bd915b35dd4	auto:sign-test	
 operand(<):c:@S@DIJOYSTATE2@FI@lY	operand(<)	operand(<) DIJOYSTATE2::lY	LONG	0	1	src/DinMgr2/JoystickDevice.cpp	1		0	4de69e1bd63f	auto:sign-test	
 operand(>):c:@S@DIJOYSTATE2@FI@lX	operand(>)	operand(>) DIJOYSTATE2::lX	LONG	0	1	src/DinMgr2/JoystickDevice.cpp	1		0	02f5eec61305	auto:sign-test	
 operand(>):c:@S@DIJOYSTATE2@FI@lY	operand(>)	operand(>) DIJOYSTATE2::lY	LONG	0	1	src/DinMgr2/JoystickDevice.cpp	1		0	217c94162db2	auto:sign-test	
-return:c:@S@CJoystickDevice@F@ConfigureAxes#	return	return CJoystickDevice::ConfigureAxes()	i32	0	4	src/DinMgr2/JoystickDevice.cpp	1		0	cdd9637496ca	pending	
-return:c:@S@CJoystickDevice@F@CreateDevice#*$@S@IDirectInputA#*1$@S@_GUID#*$@S@HWND__#i#	return	return CJoystickDevice::CreateDevice(IDirectInputA *, const GUID *, HWND, u32)	i32	0	6	src/DinMgr2/JoystickDevice.cpp	1		0	a7e60f6cd514	pending	
-return:c:@S@CJoystickDevice@F@Poll#	return	return CJoystickDevice::Poll()	i32	0,1	4	src/DinMgr2/JoystickDevice.cpp	1		0	e134b6f27078	pending	
-value:c:@S@CGameDevice@F@Create#*$@S@IDirectInputA#*1$@S@_GUID#*$@S@HWND__#	value	value CGameDevice::Create(IDirectInputA *, const GUID *, HWND)	i32	0	3	src/DinMgr2/JoystickDevice.cpp	3		0	6b779baee49e	pending	
-value:c:@S@CInputDevice@F@PollDevice#	value	value CInputDevice::PollDevice()	i32	0	1	src/DinMgr2/JoystickDevice.cpp	1		0	1d7782329e7e	pending	
-value:c:@S@CInputDevice@F@SetCooperativeLevel#i#	value	value CInputDevice::SetCooperativeLevel(u32)	i32	0	3	src/DinMgr2/JoystickDevice.cpp	3		0	9ea51e429ca5	pending	
-value:c:@S@CInputDevice@F@SetDataFormat#*1$@S@_DIDATAFORMAT#	value	value CInputDevice::SetDataFormat(LPCDIDATAFORMAT)	i32	0	3	src/DinMgr2/JoystickDevice.cpp	3		0	1a48f410217b	pending	
-value:c:@S@CInputDevice@F@SetProperty#&1$@S@_GUID#*1$@S@DIPROPHEADER#	value	value CInputDevice::SetProperty(const GUID &, LPCDIPROPHEADER)	i32	0	2	src/DinMgr2/JoystickDevice.cpp	1		0	af33d84b3cda	pending	
-value:c:@S@CInputDevice@F@SetPropertyDword#&1$@S@_GUID#i#i#i#	value	value CInputDevice::SetPropertyDword(const GUID &, u32, u32, u32)	i32	0	2	src/DinMgr2/JoystickDevice.cpp	1		0	446c01d48a39	pending	
-value:c:@S@CInputDevice@FI@m_stateBufferSize	value	value CInputDevice::m_stateBufferSize	u32	0	3	src/DinMgr2/JoystickDevice.cpp	3		1	d1c680190491	pending	
-value:c:@S@CJoystickDevice@F@ConfigureAxes#	value	value CJoystickDevice::ConfigureAxes()	i32	0	1	src/DinMgr2/JoystickDevice.cpp	1		0	f368ede4d1e1	pending	
-return:c:@S@CKeyboardDevice@F@CreateDevice#*$@S@IDirectInputA#*1$@S@_GUID#*$@S@HWND__#i#	return	return CKeyboardDevice::CreateDevice(IDirectInputA *, const GUID *, HWND, u32)	i32	0,1	7	src/DinMgr2/KeyboardDevice.cpp	1		0	b34ba0bb9b0e	pending	
-return:c:@S@CKeyboardDevice@F@Poll#	return	return CKeyboardDevice::Poll()	i32	0,1	2	src/DinMgr2/KeyboardDevice.cpp	1		0	4407de44c352	pending	
-index:c:@S@_DIMOUSESTATE@FI@rgbButtons	index	index _DIMOUSESTATE::rgbButtons		0,1,2,3	4	src/DinMgr2/MouseDevice.cpp	1		0	186ea3dceca6	pending	
+value:c:@S@CInputDevice@F@SetPropertyDword#&1$@S@_GUID#i#i#i#	value	value CInputDevice::SetPropertyDword(const GUID &, u32, u32, u32)	i32	0	2	src/DinMgr2/JoystickDevice.cpp	1		0	446c01d48a39	keep	b32 result, tested with ! now
+value:c:@S@CInputDevice@FI@m_stateBufferSize	value	value CInputDevice::m_stateBufferSize	u32	0	3	src/DinMgr2/JoystickDevice.cpp	3		1	d1c680190491	count/size	bytes
+index:c:@S@_DIMOUSESTATE@FI@rgbButtons	index	index _DIMOUSESTATE::rgbButtons		0,1,2,3	4	src/DinMgr2/MouseDevice.cpp	1		0	186ea3dceca6	count/size	the button's number, beside INPUT_BUTTON<n>
 operand(<):c:@S@_DIMOUSESTATE@FI@lX	operand(<)	operand(<) _DIMOUSESTATE::lX	LONG	0	1	src/DinMgr2/MouseDevice.cpp	1		0	b1274c34ce90	auto:sign-test	
 operand(<):c:@S@_DIMOUSESTATE@FI@lY	operand(<)	operand(<) _DIMOUSESTATE::lY	LONG	0	1	src/DinMgr2/MouseDevice.cpp	1		0	7b83a947bfd5	auto:sign-test	
 operand(>):c:@S@_DIMOUSESTATE@FI@lX	operand(>)	operand(>) _DIMOUSESTATE::lX	LONG	0	1	src/DinMgr2/MouseDevice.cpp	1		0	cfb538f396af	auto:sign-test	
 operand(>):c:@S@_DIMOUSESTATE@FI@lY	operand(>)	operand(>) _DIMOUSESTATE::lY	LONG	0	1	src/DinMgr2/MouseDevice.cpp	1		0	2713c5e85288	auto:sign-test	
-return:c:@S@CMouseDevice@F@CreateDevice#*$@S@IDirectInputA#*1$@S@_GUID#*$@S@HWND__#i#	return	return CMouseDevice::CreateDevice(IDirectInputA *, const GUID *, HWND, u32)	i32	0	6	src/DinMgr2/MouseDevice.cpp	1		0	02e35cf9d4ce	pending	
-return:c:@S@CMouseDevice@F@Poll#	return	return CMouseDevice::Poll()	i32	0,1	3	src/DinMgr2/MouseDevice.cpp	1		0	3a304019b56c	pending	
-value:c:@S@CMouseDevice@F@IsReady#	value	value CMouseDevice::IsReady()	i32	0	1	src/DinMgr2/MouseDevice.cpp	1		0	00615438bacc	pending	
-call:c:@S@CDirectSoundBuffer@F@Lock#i#i#**c#*l#S0_#S2_#i#:argument:7	call	call CDirectSoundBuffer::Lock(u32, u32, u8 **, unsigned long *, u8 **, unsigned long *, u32):argument:7	u32	0	1	src/Dsndmgr/DSMStrm.cpp	1		0	b1aa6ea74545	pending	
-call:c:@S@CDirectSoundBuffer@F@SetCurrentPosition#i#:argument:1	call	call CDirectSoundBuffer::SetCurrentPosition(u32):argument:1	u32	0	1	src/Dsndmgr/DSMStrm.cpp	1		0	91a53e2ff61e	pending	
-call:c:@S@CDirectSoundMgrStream@F@Term#I#:argument:1	call	call CDirectSoundMgrStream::Term(i32):argument:1	i32	0,1	5	src/Dsndmgr/DSMStrm.cpp	2		0	94c559ab9b58	pending	
-nodest:DSMStrm.cpp:Tick(i32):arithmetic	nodest	Tick(i32): arithmetic		100	1	src/Dsndmgr/DSMStrm.cpp	1		0	534c2cf274be	pending	
-operand(>):c:@S@tWAVEFORMATEX@FI@wBitsPerSample	operand(>)	operand(>) tWAVEFORMATEX::wBitsPerSample	WORD	8	1	src/Dsndmgr/DSMStrm.cpp	1		0	8b58c712a3f8	pending	
-return:c:@S@CDirectSoundMgrStream@F@FillBuffer#i#i#	return	return CDirectSoundMgrStream::FillBuffer(u32, u32)	i32	0,1	3	src/Dsndmgr/DSMStrm.cpp	1		0	8db4a55a07cb	pending	
-return:c:@S@CDirectSoundMgrStream@F@Init#*$@S@CDirectSoundMgr#*$@S@tWAVEFORMATEX#i#i#*$@S@CDirectSoundBuffer#I#	return	return CDirectSoundMgrStream::Init(CDirectSoundMgr *, WAVEFORMATEX *, u32, u32, CDirectSoundBuffer *, i32)	i32	0,1	4	src/Dsndmgr/DSMStrm.cpp	1		0	3e5f205e4e00	pending	
-return:c:@S@CDirectSoundMgrStream@F@Pause#	return	return CDirectSoundMgrStream::Pause()	i32	1	1	src/Dsndmgr/DSMStrm.cpp	1		0	5ac17e03deb1	pending	
-return:c:@S@CDirectSoundMgrStream@F@PrimeBuffer#I#	return	return CDirectSoundMgrStream::PrimeBuffer(i32)	i32	0,1	3	src/Dsndmgr/DSMStrm.cpp	1		0	5d0f54514fe9	pending	
-return:c:@S@CDirectSoundMgrStream@F@ResetSource#	return	return CDirectSoundMgrStream::ResetSource()	i32	1	1	src/Dsndmgr/DSMStrm.cpp	1		0	48f13f393aaa	pending	
-return:c:@S@CDirectSoundMgrStream@F@Resume#	return	return CDirectSoundMgrStream::Resume()	i32	1	1	src/Dsndmgr/DSMStrm.cpp	1		0	d02664a8b7ff	pending	
-return:c:@S@CDirectSoundMgrStream@F@Tick#I#	return	return CDirectSoundMgrStream::Tick(i32)	i32	0,1	6	src/Dsndmgr/DSMStrm.cpp	1		0	880023f62171	pending	
-value:c:@S@CDirectSoundBuffer@F@Lock#i#i#**c#*l#S0_#S2_#i#	value	value CDirectSoundBuffer::Lock(u32, u32, u8 **, unsigned long *, u8 **, unsigned long *, u32)	i32	0	1	src/Dsndmgr/DSMStrm.cpp	1		0	50d7f6daf36f	pending	
-value:c:@S@CDirectSoundMgrStream@F@Feed#*c#i#*i#S0_#i#S1_#	value	value CDirectSoundMgrStream::Feed(u8 *, u32, u32 *, u8 *, u32, u32 *)	i32	0	1	src/Dsndmgr/DSMStrm.cpp	1		0	62b5c9d3514d	pending	
-value:c:@S@CDirectSoundMgrStream@F@PrimeBuffer#I#	value	value CDirectSoundMgrStream::PrimeBuffer(i32)	i32	0	1	src/Dsndmgr/DSMStrm.cpp	1		0	d7ea242611b0	pending	
-value:c:@S@CDirectSoundMgrStream@F@ResetSource#	value	value CDirectSoundMgrStream::ResetSource()	i32	0	1	src/Dsndmgr/DSMStrm.cpp	1		0	2e1c4eb9d8ce	pending	
-value:c:@S@CDirectSoundMgrStream@FI@m_lastTickMs	value	value CDirectSoundMgrStream::m_lastTickMs	u32	0	1	src/Dsndmgr/DSMStrm.cpp	1		0	1a01d8de029f	pending	
-value:c:@S@CDirectSoundMgrStream@FI@m_silenceByte	value	value CDirectSoundMgrStream::m_silenceByte	u8	0,128	2	src/Dsndmgr/DSMStrm.cpp	1		0	0c02d2f7a521	pending	
-value:c:@S@CDirectSoundMgrStream@FI@m_silenceBytes	value	value CDirectSoundMgrStream::m_silenceBytes	u32	0	2	src/Dsndmgr/DSMStrm.cpp	1		0	10e3594f3924	pending	
-value:c:@S@CDirectSoundMgrStream@FI@m_writeCursor	value	value CDirectSoundMgrStream::m_writeCursor	u32	0	3	src/Dsndmgr/DSMStrm.cpp	1		0	eec44ec592a8	pending	
+call:c:@S@CDirectSoundBuffer@F@Lock#l#l#**v#*l#S0_#S2_#l#:argument:7	call	call CDirectSoundBuffer::Lock(DWORD, DWORD, void **, DWORD *, void **, DWORD *, DWORD):argument:7	DWORD	0	1	src/Dsndmgr/DSMStrm.cpp	1		0	1ad335eea8ac	keep	renamed from call CDirectSoundBuffer::Lock(u32, u32, u8 **, unsigned long *, u8 **, unsigned long *, u32):argument:7. SDK: no lock flags
+call:c:@S@CDirectSoundBuffer@F@SetCurrentPosition#l#:argument:1	call	call CDirectSoundBuffer::SetCurrentPosition(DWORD):argument:1	DWORD	0	1	src/Dsndmgr/DSMStrm.cpp	1		0	e21df85dfffa	keep	renamed from call CDirectSoundBuffer::SetCurrentPosition(u32):argument:1. the start of the buffer
+operand(>):c:@S@tWAVEFORMATEX@FI@wBitsPerSample	operand(>)	operand(>) tWAVEFORMATEX::wBitsPerSample	WORD	8	1	src/Dsndmgr/DSMStrm.cpp	1		0	8b58c712a3f8	arithmetic	bits of a sample: silence is 0x80 up to 8 and 0 above
+unparsed:DSMStrm.cpp	unparsed	src/Dsndmgr/DSMStrm.cpp		0	2	src/Dsndmgr/DSMStrm.cpp	1		0	b8d1a60c3708	keep	the bounds inside ASSERT, which the release build drops
+value:c:@S@CDirectSoundMgrStream@FI@m_lastTickMs	value	value CDirectSoundMgrStream::m_lastTickMs	u32	0	1	src/Dsndmgr/DSMStrm.cpp	1		0	1a01d8de029f	count/size	a time or a number of bytes
+value:c:@S@CDirectSoundMgrStream@FI@m_silenceByte	value	value CDirectSoundMgrStream::m_silenceByte	u8	0,128	2	src/Dsndmgr/DSMStrm.cpp	1		0	0c02d2f7a521	keep	silence: 0x80 in unsigned 8-bit samples, 0 in signed 16-bit ones
+value:c:@S@CDirectSoundMgrStream@FI@m_silenceBytes	value	value CDirectSoundMgrStream::m_silenceBytes	u32	0	2	src/Dsndmgr/DSMStrm.cpp	1		0	10e3594f3924	count/size	a time or a number of bytes
+value:c:@S@CDirectSoundMgrStream@FI@m_writeCursor	value	value CDirectSoundMgrStream::m_writeCursor	u32	0	3	src/Dsndmgr/DSMStrm.cpp	1		0	eec44ec592a8	count/size	a time or a number of bytes
 value:c:DSMStrm.cpp@S@CDirectSoundMgrStream@F@FillBuffer#i#i#@audioBytes2	value	value FillBuffer::audioBytes2	DWORD	0	1	src/Dsndmgr/DSMStrm.cpp	1		0	69ffda6cb572	auto:zero-count-compare	
 value:c:DSMStrm.cpp@S@CDirectSoundMgrStream@F@FillBuffer#i#i#@filled1	value	value FillBuffer::filled1	u32	0	2	src/Dsndmgr/DSMStrm.cpp	1		0	84f1263e65c2	auto:local-zero-init	
 value:c:DSMStrm.cpp@S@CDirectSoundMgrStream@F@FillBuffer#i#i#@filled2	value	value FillBuffer::filled2	u32	0	2	src/Dsndmgr/DSMStrm.cpp	1		0	8c2db72ae82a	auto:local-zero-init	
-value:c:DSMStrm.cpp@S@CDirectSoundMgrStream@F@Pause#@result	value	value Pause::result	i32	0	1	src/Dsndmgr/DSMStrm.cpp	1		0	350a7f219b77	pending	
-value:c:DSMStrm.cpp@S@CDirectSoundMgrStream@F@PrimeBuffer#I#@timestampMs/via:UNARY_OPERATOR	value	value PrimeBuffer::timestampMs via UNARY_OPERATOR	i32	-1	1	src/Dsndmgr/DSMStrm.cpp	1		0	0879317bb59e	pending	
-value:c:DSMStrm.cpp@S@CDirectSoundMgrStream@F@Resume#@result	value	value Resume::result	i32	0	1	src/Dsndmgr/DSMStrm.cpp	1		0	0e7f5b64e18d	pending	
-value:c:DSMStrm.cpp@S@CDirectSoundMgrStream@F@Tick#I#@timestampMs/via:UNARY_OPERATOR	value	value Tick::timestampMs via UNARY_OPERATOR	i32	-1	1	src/Dsndmgr/DSMStrm.cpp	1		0	50cd8a749196	pending	
-extent:c:DSndErr.cpp@F@ReportSoundError#*C#I#I#@szCode	extent	extent ReportSoundError::szCode	char[64]	64	1	src/Dsndmgr/DSndErr.cpp	1		0	87748cd663d0	pending	
-extent:c:DSndErr.cpp@F@ReportSoundError#*C#I#I#@szLine	extent	extent ReportSoundError::szLine	char[512]	512	1	src/Dsndmgr/DSndErr.cpp	1		0	4d753babf07d	pending	
-extent:c:DSndErr.cpp@F@ReportSoundError#*C#I#I#@szMsg	extent	extent ReportSoundError::szMsg	char[256]	256	1	src/Dsndmgr/DSndErr.cpp	1		0	171c78be869a	pending	
-operand(<=):c:DSndErr.cpp@F@ReportSoundError#*C#I#I#@line	operand(<=)	operand(<=) ReportSoundError::line	i32	0	2	src/Dsndmgr/DSndErr.cpp	1		0	7140416138da	auto:sign-test	
-call:c:@S@CDirectSoundMgr@F@Initialize#*$@S@HWND__#i#i#:argument:3	call	call CDirectSoundMgr::Initialize(HWND, u32, u32):argument:3	u32	0	1	src/Dsndmgr/DSndMgSR.cpp	1		0	642860cbded6	pending	
-call:c:@S@CDirectSoundMgrStream@F@Init#*$@S@CDirectSoundMgr#*$@S@tWAVEFORMATEX#i#i#*$@S@CDirectSoundBuffer#I#:argument:6/via:UNARY_OPERATOR	call	call CDirectSoundMgrStream::Init(CDirectSoundMgr *, WAVEFORMATEX *, u32, u32, CDirectSoundBuffer *, i32):argument:6 via UNARY_OPERATOR	i32	-1	1	src/Dsndmgr/DSndMgSR.cpp	1		0	1d81b1fbf7fe	pending	
-call:c:@S@CDirectSoundMgrStream@F@PrimeBuffer#I#:argument:1/via:UNARY_OPERATOR	call	call CDirectSoundMgrStream::PrimeBuffer(i32):argument:1 via UNARY_OPERATOR	i32	-1	2	src/Dsndmgr/DSndMgSR.cpp	1		0	0973b1839cf4	pending	
-call:c:@S@CRezItm@F@Read#*v#l#l#:argument:3/via:UNARY_OPERATOR	call	call CRezItm::Read(void *, DWORD, DWORD):argument:3 via UNARY_OPERATOR	DWORD	-1	6	src/Dsndmgr/DSndMgSR.cpp	1		0	ee0cf8fbdcd0	pending	
-call:c:@S@CRezItm@F@Seek#l#:argument:1	call	call CRezItm::Seek(DWORD):argument:1	DWORD	0	1	src/Dsndmgr/DSndMgSR.cpp	1		0	d531eb1738dc	pending	
-call:c:@S@CRezItm@F@Seek#l#:argument:1/via:+[1]	call	call CRezItm::Seek(DWORD):argument:1 via +[1]	DWORD	1	1	src/Dsndmgr/DSndMgSR.cpp	1		0	98f0e61d1d9b	pending	
-nodest:DSndMgSR.cpp:ParseWave(CRezItm *, WAVEFORMATEX *, u32 *, u32 *):trivial-function-literal	nodest	ParseWave(CRezItm *, WAVEFORMATEX *, u32 *, u32 *): trivial-function-literal		1	1	src/Dsndmgr/DSndMgSR.cpp	1		0	8b7187cb7bf5	pending	
-operand(&):c:@S@CRezItm@F@GetSeekPos#	operand(&)	operand(&) CRezItm::GetSeekPos()	DWORD	1	1	src/Dsndmgr/DSndMgSR.cpp	1		0	294a2d76216b	pending	
+value:c:DSMStrm.cpp@S@CDirectSoundMgrStream@F@PrimeBuffer#i#@timestampMs/via:UNARY_OPERATOR	value	value PrimeBuffer::timestampMs via UNARY_OPERATOR	u32	-1	1	src/Dsndmgr/DSMStrm.cpp	1		0	0114abef30d6	keep	renamed from value:c:DSMStrm.cpp@S@CDirectSoundMgrStream@F@PrimeBuffer#I#@timestampMs/via:UNARY_OPERATOR. BOOL result, tested with ! now
+value:c:DSMStrm.cpp@S@CDirectSoundMgrStream@F@Tick#i#@timestampMs/via:UNARY_OPERATOR	value	value Tick::timestampMs via UNARY_OPERATOR	u32	-1	1	src/Dsndmgr/DSMStrm.cpp	1		0	abfe6ac92081	keep	renamed from value:c:DSMStrm.cpp@S@CDirectSoundMgrStream@F@Tick#I#@timestampMs/via:UNARY_OPERATOR. BOOL result, tested with ! now
+value:c:DSMStrm.cpp@STREAM_TICK_INTERVAL_MS	value	value STREAM_TICK_INTERVAL_MS	u32	100	1	src/Dsndmgr/DSMStrm.cpp	1		0	acae902370c7	auto:named-definition	
+extent:c:DSndErr.cpp@F@ReportSoundError#*C#I#L#@szCode	extent	extent ReportSoundError::szCode	char[64]	64	1	src/Dsndmgr/DSndErr.cpp	1		0	4ea4c7995260	count/size	renamed from extent:c:DSndErr.cpp@F@ReportSoundError#*C#I#I#@szCode. text buffer
+extent:c:DSndErr.cpp@F@ReportSoundError#*C#I#L#@szLine	extent	extent ReportSoundError::szLine	char[512]	512	1	src/Dsndmgr/DSndErr.cpp	1		0	45f137b0c13e	count/size	renamed from extent:c:DSndErr.cpp@F@ReportSoundError#*C#I#I#@szLine. text buffer
+extent:c:DSndErr.cpp@F@ReportSoundError#*C#I#L#@szMsg	extent	extent ReportSoundError::szMsg	char[256]	256	1	src/Dsndmgr/DSndErr.cpp	1		0	e8286cdd66bc	count/size	renamed from extent:c:DSndErr.cpp@F@ReportSoundError#*C#I#I#@szMsg. text buffer
+operand(>):c:DSndErr.cpp@F@ReportSoundError#*C#I#L#@line	operand(>)	operand(>) ReportSoundError::line	i32	0	2	src/Dsndmgr/DSndErr.cpp	1		0	95e0481de566	auto:sign-test	
+call:c:@S@CDirectSoundMgr@F@Init#*$@S@HWND__#i#i#:argument:3	call	call CDirectSoundMgr::Init(HWND, u32, u32):argument:3	u32	0	1	src/Dsndmgr/DSndMgSR.cpp	1		0	58c85e797dc2	keep	renamed from call CDirectSoundMgr::Initialize(HWND, u32, u32):argument:3. no extra flags for the primary buffer
+call:c:@S@CDirectSoundMgrStream@F@Init#*$@S@CDirectSoundMgr#*$@S@tWAVEFORMATEX#i#i#*$@S@CDirectSoundBuffer#i#:argument:6/via:UNARY_OPERATOR	call	call CDirectSoundMgrStream::Init(CDirectSoundMgr *, WAVEFORMATEX *, u32, u32, CDirectSoundBuffer *, u32):argument:6 via UNARY_OPERATOR	u32	-1	1	src/Dsndmgr/DSndMgSR.cpp	1		0	277c596e58ab	keep	renamed from call CDirectSoundMgrStream::Init(CDirectSoundMgr *, WAVEFORMATEX *, u32, u32, CDirectSoundBuffer *, i32):argument:6 via UNARY_OPERATOR. -1 asks for timeGetTime(); the debug build passes and tests it the same way
+call:c:@S@CDirectSoundMgrStream@F@PrimeBuffer#i#:argument:1/via:UNARY_OPERATOR	call	call CDirectSoundMgrStream::PrimeBuffer(u32):argument:1 via UNARY_OPERATOR	u32	-1	2	src/Dsndmgr/DSndMgSR.cpp	1		0	f73fae47b11e	keep	renamed from call CDirectSoundMgrStream::PrimeBuffer(i32):argument:1 via UNARY_OPERATOR. -1 asks for timeGetTime(); the debug build passes and tests it the same way
+call:c:@S@CRezItm@F@Seek#l#:argument:1	call	call CRezItm::Seek(DWORD):argument:1	DWORD	0	1	src/Dsndmgr/DSndMgSR.cpp	1		0	d531eb1738dc	keep	the start of the file
+call:c:@S@CRezItm@F@Seek#l#:argument:1/via:+[1]	call	call CRezItm::Seek(DWORD):argument:1 via +[1]	DWORD	1	1	src/Dsndmgr/DSndMgSR.cpp	1		0	98f0e61d1d9b	arithmetic	RIFF chunks are padded to an even length
+nodest:DSndMgSR.cpp:ParseWave(CRezItm *, WAVEFORMATEX *, u32 *, u32 *):trivial-function-literal	nodest	ParseWave(CRezItm *, WAVEFORMATEX *, u32 *, u32 *): trivial-function-literal		1	1	src/Dsndmgr/DSndMgSR.cpp	1		0	8b7187cb7bf5	arithmetic	the odd byte of a RIFF chunk
+operand(&):c:@S@CRezItm@F@GetSeekPos#	operand(&)	operand(&) CRezItm::GetSeekPos()	DWORD	1	1	src/Dsndmgr/DSndMgSR.cpp	1		0	294a2d76216b	arithmetic	RIFF chunks are padded to an even length
 operand(>):c:DSndMgSR.cpp@S@StreamVoiceFeeder@F@Feed#*c#i#*i#S0_#i#S1_#@bytes1	operand(>)	operand(>) Feed::bytes1	u32	0	1	src/Dsndmgr/DSndMgSR.cpp	1		0	319d00a27dc5	auto:sign-test	
 operand(>):c:DSndMgSR.cpp@S@StreamVoiceFeeder@F@Feed#*c#i#*i#S0_#i#S1_#@bytes2	operand(>)	operand(>) Feed::bytes2	u32	0	1	src/Dsndmgr/DSndMgSR.cpp	1		0	4b83c1c79c58	auto:sign-test	
-return:c:@S@SoundStream@F@ParseWave#*$@S@CRezItm#*$@S@tWAVEFORMATEX#*i#S4_#	return	return SoundStream::ParseWave(CRezItm *, WAVEFORMATEX *, u32 *, u32 *)	i32	0,1	4	src/Dsndmgr/DSndMgSR.cpp	1		0	485e84f7b0ae	pending	
-return:c:@S@SoundStream@F@TickStreams#I#	return	return SoundStream::TickStreams(i32)	i32	1	1	src/Dsndmgr/DSndMgSR.cpp	1		0	3ad7ef2fdc77	pending	
-return:c:@S@StreamVoice@F@Configure#I#I#I#I#	return	return StreamVoice::Configure(i32, i32, i32, b32)	i32	0	1	src/Dsndmgr/DSndMgSR.cpp	1		0	65d1f2cc6fcd	pending	
-return:c:@S@StreamVoice@F@SetSource#*$@S@CRezItm#	return	return StreamVoice::SetSource(CRezItm *)	i32	0,1	3	src/Dsndmgr/DSndMgSR.cpp	1		0	d26fbd12f650	pending	
-return:c:@S@StreamVoiceFeeder@F@Feed#*c#i#*i#S0_#i#S1_#	return	return StreamVoiceFeeder::Feed(u8 *, u32, u32 *, u8 *, u32, u32 *)	i32	1	1	src/Dsndmgr/DSndMgSR.cpp	1		0	b4b615aa5ee8	pending	
-return:c:@S@StreamVoiceFeeder@F@ResetSource#	return	return StreamVoiceFeeder::ResetSource()	i32	1	1	src/Dsndmgr/DSndMgSR.cpp	1		0	f0723fa9bb5f	pending	
-return:c:@S@StreamVoiceFeeder@F@SeedWindow#*$@S@CRezItm#i#i#	return	return StreamVoiceFeeder::SeedWindow(CRezItm *, u32, u32)	i32	0,1	2	src/Dsndmgr/DSndMgSR.cpp	1		0	ccf3a9e4602a	pending	
-value:c:@S@CDirectSoundBuffer@F@SetFrequencyOffsetPercent#I#	value	value CDirectSoundBuffer::SetFrequencyOffsetPercent(i32)	i32	0	2	src/Dsndmgr/DSndMgSR.cpp	2		0	2b37b518ad97	pending	
-value:c:@S@CDirectSoundBuffer@F@SetPanPercent#I#	value	value CDirectSoundBuffer::SetPanPercent(i32)	i32	0	2	src/Dsndmgr/DSndMgSR.cpp	2		0	67b03e788520	pending	
-value:c:@S@CDirectSoundBuffer@F@SetVolumePercent#I#	value	value CDirectSoundBuffer::SetVolumePercent(i32)	i32	0	2	src/Dsndmgr/DSndMgSR.cpp	2		0	84f8a872b5e4	pending	
-value:c:@S@CDirectSoundMgrStream@F@Init#*$@S@CDirectSoundMgr#*$@S@tWAVEFORMATEX#i#i#*$@S@CDirectSoundBuffer#I#	value	value CDirectSoundMgrStream::Init(CDirectSoundMgr *, WAVEFORMATEX *, u32, u32, CDirectSoundBuffer *, i32)	i32	0	1	src/Dsndmgr/DSndMgSR.cpp	1		0	8d50865c0f58	pending	
-value:c:@S@CDirectSoundMgrStream@F@Resume#	value	value CDirectSoundMgrStream::Resume()	i32	0	2	src/Dsndmgr/DSndMgSR.cpp	1		0	53f7df9986a5	pending	
-value:c:@S@SoundStream@F@ParseWave#*$@S@CRezItm#*$@S@tWAVEFORMATEX#*i#S4_#	value	value SoundStream::ParseWave(CRezItm *, WAVEFORMATEX *, u32 *, u32 *)	i32	0	2	src/Dsndmgr/DSndMgSR.cpp	1		0	4a0be447ac3a	pending	
-value:c:@S@tWAVEFORMATEX@FI@cbSize	value	value tWAVEFORMATEX::cbSize	WORD	0	2	src/Dsndmgr/DSndMgSR.cpp	2		0	2123aaf5b864	pending	
+value:c:@S@tWAVEFORMATEX@FI@cbSize	value	value tWAVEFORMATEX::cbSize	WORD	0	2	src/Dsndmgr/DSndMgSR.cpp	2		0	2123aaf5b864	count/size	no extra format bytes
 value:c:DSndMgSR.cpp@S@SoundStream@F@CreateStreamVoice#*$@S@tWAVEFORMATEX#i#I#I#I#@bufferBytes	value	value CreateStreamVoice::bufferBytes	u32	0	1	src/Dsndmgr/DSndMgSR.cpp	1		0	b2fce23d1ab5	auto:zero-count-compare	
-value:c:DSndMgSR.cpp@S@SoundStream@F@ParseWave#*$@S@CRezItm#*$@S@tWAVEFORMATEX#*i#S4_#@foundData	value	value ParseWave::foundData	i32	0,1	2	src/Dsndmgr/DSndMgSR.cpp	1		0	ec03a48de30e	pending	
-value:c:DSndMgSR.cpp@S@SoundStream@F@ParseWave#*$@S@CRezItm#*$@S@tWAVEFORMATEX#*i#S4_#@foundFormat	value	value ParseWave::foundFormat	i32	0,1	2	src/Dsndmgr/DSndMgSR.cpp	1		0	d258630c8124	pending	
-value:c:DSndMgSR.cpp@S@SoundStream@F@PlayStream#*$@S@CRezItm#I#I#I#@voice	value	value PlayStream::voice	StreamVoice *	0,1	2	src/Dsndmgr/DSndMgSR.cpp	1	NULL=0	1	a39fa2833509	pending	
-value:c:DSndMgSR.cpp@S@SoundStream@F@TickStreams#I#@timestampMs/via:UNARY_OPERATOR	value	value TickStreams::timestampMs via UNARY_OPERATOR	i32	-1	1	src/Dsndmgr/DSndMgSR.cpp	1		0	45f2de2a1e7c	pending	
-call:c:@F@ReportSoundError#*C#I#I#:argument:2	call	call ReportSoundError(char *, i32, i32):argument:2	i32	88,96,104,123,153,158,172,187,204,232,246,270,+23	35	src/Dsndmgr/DSndMgr.cpp	2		0	3397b5d62340	pending	
-call:c:@F@fread:argument:3	call	call fread(void *, size_t, size_t, FILE *):argument:3	size_t	1	4	src/Dsndmgr/DSndMgr.cpp	1		0	86c7af55f3b3	pending	
-call:c:@S@CDirectSoundBuffer@F@SetSampleRate#i#:argument:1/via:+[0]//[1]	call	call CDirectSoundBuffer::SetSampleRate(u32):argument:1 via +[0]//[1]	u32	100	1	src/Dsndmgr/DSndMgr.cpp	1		0	af96abc34db8	pending	
-call:c:@S@IDirectSoundBuffer@F@Lock#l#l#**v#*l#S0_#S2_#l#:argument:1	call	call IDirectSoundBuffer::Lock(DWORD, DWORD, LPVOID *, LPDWORD, LPVOID *, LPDWORD, DWORD):argument:1	DWORD	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	3999d1c9fc46	pending	
-call:c:@S@IDirectSoundBuffer@F@Play#l#l#l#:argument:1	call	call IDirectSoundBuffer::Play(DWORD, DWORD, DWORD):argument:1	DWORD	0	3	src/Dsndmgr/DSndMgr.cpp	1		0	50c33f8d3518	pending	
-call:c:@S@IDirectSoundBuffer@F@Play#l#l#l#:argument:2	call	call IDirectSoundBuffer::Play(DWORD, DWORD, DWORD):argument:2	DWORD	0	3	src/Dsndmgr/DSndMgr.cpp	1		0	a91ad2f994ca	pending	
-call:c:@S@IDirectSoundBuffer@F@SetCurrentPosition#l#:argument:1	call	call IDirectSoundBuffer::SetCurrentPosition(DWORD):argument:1	DWORD	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	6f86c5b8a9ec	pending	
-call:c:@S@SoundVolumeRamp@F@SoundVolumeRamp#I#I#I#*$@S@CDirectSoundBuffer#I#I#:argument:6/via:UNARY_OPERATOR	call	call SoundVolumeRamp::SoundVolumeRamp(i32, i32, i32, CDirectSoundBuffer *, b32, i32):argument:6 via UNARY_OPERATOR	i32	-1	1	src/Dsndmgr/DSndMgr.cpp	1		0	b3d296e7cdb2	pending	
-extent:c:@g_volumeTable/via:+[1]	extent	extent g_volumeTable via +[1]	i32[101]	1	1	src/Dsndmgr/DSndMgr.cpp	1		0	bb37fd248b01	pending	
-nodest:DSndMgr.cpp:LoadSample(RiffWaveHeader *, u32, u32):trivial-function-literal	nodest	LoadSample(RiffWaveHeader *, u32, u32): trivial-function-literal		1	4	src/Dsndmgr/DSndMgr.cpp	1		0	a3561000bf72	pending	
-nodest:DSndMgr.cpp:LockConvert(u8 *, u32, b32):arithmetic	nodest	LockConvert(u8 *, u32, b32): arithmetic		32768	2	src/Dsndmgr/DSndMgr.cpp	1		0	f137a61e02fa	pending	
-nodest:DSndMgr.cpp:LockConvert(u8 *, u32, b32):bitwise-or-packing	nodest	LockConvert(u8 *, u32, b32): bitwise-or-packing		8	2	src/Dsndmgr/DSndMgr.cpp	1		0	db4ac1255091	pending	
-nodest:DSndMgr.cpp:ReloadRiff(CDirectSoundBuffer *, RiffWaveHeader *, u32):trivial-function-literal	nodest	ReloadRiff(CDirectSoundBuffer *, RiffWaveHeader *, u32): trivial-function-literal		1	4	src/Dsndmgr/DSndMgr.cpp	1		0	dd8f7bd74eb2	pending	
-operand(&):c:DSndMgr.cpp@S@CDirectSoundMgr@F@LoadSample#*$@S@RiffWaveHeader#i#i#@loadOptions	operand(&)	operand(&) LoadSample::loadOptions	u32	1	1	src/Dsndmgr/DSndMgr.cpp	1		0	569819c67ac6	pending	
-operand(&):c:DSndMgr.cpp@S@CDirectSoundMgr@F@ReloadRiff#*$@S@CDirectSoundBuffer#*$@S@RiffWaveHeader#i#@loadOptions	operand(&)	operand(&) ReloadRiff::loadOptions	u32	1	1	src/Dsndmgr/DSndMgr.cpp	1		0	c4725e8d7861	pending	
+value:c:DSndMgSR.cpp@S@SoundStream@F@TickStreams#I#@timestampMs/via:UNARY_OPERATOR	value	value TickStreams::timestampMs via UNARY_OPERATOR	i32	-1	1	src/Dsndmgr/DSndMgSR.cpp	1		0	45f2de2a1e7c	keep	BOOL result, tested with ! now
+call:c:@F@ReportSoundError#*C#I#L#:argument:2	call	call ReportSoundError(char *, i32, HRESULT):argument:2	i32	88,96,104,123,153,158,172,187,204,232,246,270,+23	35	src/Dsndmgr/DSndMgr.cpp	2		0	d5034073e21b	keep	renamed from call ReportSoundError(char *, i32, i32):argument:2. the __LINE__ of the original statement
+call:c:@F@fread:argument:3	call	call fread(void *, size_t, size_t, FILE *):argument:3	size_t	1	4	src/Dsndmgr/DSndMgr.cpp	1		0	86c7af55f3b3	count/size	one record of the whole size
+call:c:@S@CDirectSoundBuffer@F@SetSampleRate#i#:argument:1/via:+[0]//[1]	call	call CDirectSoundBuffer::SetSampleRate(u32):argument:1 via +[0]//[1]	u32	100	1	src/Dsndmgr/DSndMgr.cpp	1		0	af96abc34db8	arithmetic	a percentage
+call:c:@S@IDirectSoundBuffer@F@Lock#l#l#**v#*l#S0_#S2_#l#:argument:1	call	call IDirectSoundBuffer::Lock(DWORD, DWORD, LPVOID *, LPDWORD, LPVOID *, LPDWORD, DWORD):argument:1	DWORD	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	3999d1c9fc46	keep	the start of the buffer
+call:c:@S@IDirectSoundBuffer@F@Play#l#l#l#:argument:1	call	call IDirectSoundBuffer::Play(DWORD, DWORD, DWORD):argument:1	DWORD	0	3	src/Dsndmgr/DSndMgr.cpp	1		0	50c33f8d3518	keep	SDK: reserved, zero
+call:c:@S@IDirectSoundBuffer@F@Play#l#l#l#:argument:2	call	call IDirectSoundBuffer::Play(DWORD, DWORD, DWORD):argument:2	DWORD	0	3	src/Dsndmgr/DSndMgr.cpp	1		0	a91ad2f994ca	keep	SDK: reserved, zero
+call:c:@S@IDirectSoundBuffer@F@SetCurrentPosition#l#:argument:1	call	call IDirectSoundBuffer::SetCurrentPosition(DWORD):argument:1	DWORD	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	6f86c5b8a9ec	keep	the start of the buffer
+call:c:@S@SoundVolumeRamp@F@SoundVolumeRamp#I#I#i#*$@S@CDirectSoundBuffer#I#i#:argument:6/via:UNARY_OPERATOR	call	call SoundVolumeRamp::SoundVolumeRamp(i32, i32, u32, CDirectSoundBuffer *, BOOL, u32):argument:6 via UNARY_OPERATOR	u32	-1	1	src/Dsndmgr/DSndMgr.cpp	1		0	47ce8059e08e	keep	renamed from call SoundVolumeRamp::SoundVolumeRamp(i32, i32, i32, CDirectSoundBuffer *, b32, i32):argument:6 via UNARY_OPERATOR. -1 asks for timeGetTime(); the debug build passes and tests it the same way
+extent:c:DSndMgr.cpp@s_volumeTable/via:+[1]	extent	extent s_volumeTable via +[1]	i32[101]	1	1	src/Dsndmgr/DSndMgr.cpp	1		0	9790a769feaa	count/size	0 to 100 per cent
+nodest:DSndMgr.cpp:LoadFromMemory(u8 *, u32, BOOL):arithmetic	nodest	LoadFromMemory(u8 *, u32, BOOL): arithmetic		32768	2	src/Dsndmgr/DSndMgr.cpp	1		0	e8b1b2f4ec44	arithmetic	renamed from LockConvert(u8 *, u32, b32): arithmetic. a signed 16-bit sample to an unsigned 8-bit one
+nodest:DSndMgr.cpp:LoadFromMemory(u8 *, u32, BOOL):bitwise-or-packing	nodest	LoadFromMemory(u8 *, u32, BOOL): bitwise-or-packing		8	2	src/Dsndmgr/DSndMgr.cpp	1		0	3590df8d5729	arithmetic	renamed from LockConvert(u8 *, u32, b32): bitwise-or-packing. a signed 16-bit sample to an unsigned 8-bit one
+nodest:DSndMgr.cpp:LoadSample(RiffWaveHeader *, u32, u32):trivial-function-literal	nodest	LoadSample(RiffWaveHeader *, u32, u32): trivial-function-literal		1	3	src/Dsndmgr/DSndMgr.cpp	1		0	b04a72b986c0	named	SOUND_LOAD_8BIT; the shifts halve the sizes of a 16-bit sample
+nodest:DSndMgr.cpp:ReloadRiff(CDirectSoundBuffer *, RiffWaveHeader *, u32):trivial-function-literal	nodest	ReloadRiff(CDirectSoundBuffer *, RiffWaveHeader *, u32): trivial-function-literal		1	3	src/Dsndmgr/DSndMgr.cpp	1		0	1fc1dd718206	named	SOUND_LOAD_8BIT; the shifts halve the sizes of a 16-bit sample
 operand(<):c:DSndMgr.cpp@F@ConvertVolumeToPercent#I#@attenuation	operand(<)	operand(<) ConvertVolumeToPercent::attenuation	i32	0	2	src/Dsndmgr/DSndMgr.cpp	1		0	461bd13e03c0	auto:sign-test	
 operand(>):c:DSndMgr.cpp@S@CDirectSoundBuffer@F@GetPanPercent#@pan	operand(>)	operand(>) GetPanPercent::pan	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	8859dfc53794	auto:sign-test	
 operand(>):c:DSndMgr.cpp@S@CDirectSoundBuffer@F@LoadFromFile#*$@S@_iobuf#i#I#@audioBytes1	operand(>)	operand(>) LoadFromFile::audioBytes1	DWORD	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	774adb751855	auto:sign-test	
 operand(>):c:DSndMgr.cpp@S@CDirectSoundBuffer@F@LoadFromFile#*$@S@_iobuf#i#I#@audioBytes2	operand(>)	operand(>) LoadFromFile::audioBytes2	DWORD	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	cd718ac6a6ec	auto:sign-test	
-operand(>):c:DSndMgr.cpp@S@CDirectSoundBuffer@F@LockConvert#*c#i#I#@audioBytes1	operand(>)	operand(>) LockConvert::audioBytes1	DWORD	0	2	src/Dsndmgr/DSndMgr.cpp	1		0	3719f2f07e68	auto:sign-test	
-operand(>):c:DSndMgr.cpp@S@CDirectSoundBuffer@F@LockConvert#*c#i#I#@audioBytes2	operand(>)	operand(>) LockConvert::audioBytes2	DWORD	0	2	src/Dsndmgr/DSndMgr.cpp	1		0	627828f7029b	auto:sign-test	
+operand(>):c:DSndMgr.cpp@S@CDirectSoundBuffer@F@LoadFromMemory#*c#i#I#@audioBytes1	operand(>)	operand(>) LoadFromMemory::audioBytes1	DWORD	0	2	src/Dsndmgr/DSndMgr.cpp	1		0	d9eb1b11fa91	auto:sign-test	
+operand(>):c:DSndMgr.cpp@S@CDirectSoundBuffer@F@LoadFromMemory#*c#i#I#@audioBytes2	operand(>)	operand(>) LoadFromMemory::audioBytes2	DWORD	0	2	src/Dsndmgr/DSndMgr.cpp	1		0	ad08fecbd199	auto:sign-test	
 operand(>=):c:DSndMgr.cpp@S@CDirectSoundBuffer@F@SetPanPercent#I#@panPct	operand(>=)	operand(>=) SetPanPercent::panPct	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	33aa4411ac32	auto:sign-test	
-return:c:@F@ParseWaveChunks#*$@S@RiffWaveHeader#**$@S@tWAVEFORMATEX#**c#*i#	return	return ParseWaveChunks(RiffWaveHeader *, WAVEFORMATEX **, u8 **, u32 *)	i32	0,1	5	src/Dsndmgr/DSndMgr.cpp	1		0	19f66431c899	pending	
-return:c:@S@CDirectSoundBuffer@F@ApplyAndPlay#I#I#I#I#	return	return CDirectSoundBuffer::ApplyAndPlay(i32, i32, i32, b32)	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	6ad9de23065b	pending	
-return:c:@S@CDirectSoundBuffer@F@GetBaseFrequency#	return	return CDirectSoundBuffer::GetBaseFrequency()	u32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	64f4c7ee7d79	pending	
-return:c:@S@CDirectSoundBuffer@F@GetCurrentPosition#*l#S0_#	return	return CDirectSoundBuffer::GetCurrentPosition(DWORD *, DWORD *)	i32	0,1	3	src/Dsndmgr/DSndMgr.cpp	1		0	e92f8cc19007	pending	
-return:c:@S@CDirectSoundBuffer@F@GetFormat#*$@S@tWAVEFORMATEX#i#*l#	return	return CDirectSoundBuffer::GetFormat(WAVEFORMATEX *, u32, DWORD *)	i32	0,1	3	src/Dsndmgr/DSndMgr.cpp	1		0	cf78fcf2b211	pending	
-return:c:@S@CDirectSoundBuffer@F@GetFrequency#	return	return CDirectSoundBuffer::GetFrequency()	u32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	5cc437bf2d5b	pending	
-return:c:@S@CDirectSoundBuffer@F@GetPan#	return	return CDirectSoundBuffer::GetPan()	i32	0	2	src/Dsndmgr/DSndMgr.cpp	1		0	11ac22bc3b31	pending	
-return:c:@S@CDirectSoundBuffer@F@GetPanPercent#	return	return CDirectSoundBuffer::GetPanPercent()	i32	0	2	src/Dsndmgr/DSndMgr.cpp	1		0	04db24c21a75	pending	
-return:c:@S@CDirectSoundBuffer@F@GetVolume#	return	return CDirectSoundBuffer::GetVolume()	i32	0	2	src/Dsndmgr/DSndMgr.cpp	1		0	ede5fdb2cc57	pending	
-return:c:@S@CDirectSoundBuffer@F@GetVolumePercent#	return	return CDirectSoundBuffer::GetVolumePercent()	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	8966a0d83941	pending	
-return:c:@S@CDirectSoundBuffer@F@IsBufferLost#	return	return CDirectSoundBuffer::IsBufferLost()	i32	0,1	4	src/Dsndmgr/DSndMgr.cpp	1		0	4b2faaca8dd3	pending	
-return:c:@S@CDirectSoundBuffer@F@IsInHardware#	return	return CDirectSoundBuffer::IsInHardware()	i32	0,1	4	src/Dsndmgr/DSndMgr.cpp	1		0	d411a1b2843c	pending	
-return:c:@S@CDirectSoundBuffer@F@IsLoopingEnabled#	return	return CDirectSoundBuffer::IsLoopingEnabled()	i32	0,1	3	src/Dsndmgr/DSndMgr.cpp	1		0	5c4db40042ad	pending	
-return:c:@S@CDirectSoundBuffer@F@IsPlaying#	return	return CDirectSoundBuffer::IsPlaying()	i32	0,1	4	src/Dsndmgr/DSndMgr.cpp	1		0	f9f267d3d6c1	pending	
-return:c:@S@CDirectSoundBuffer@F@LoadFromFile#*$@S@_iobuf#i#I#	return	return CDirectSoundBuffer::LoadFromFile(FILE *, u32, i32)	i32	0,1	7	src/Dsndmgr/DSndMgr.cpp	1		0	4ecdc5adc117	pending	
-return:c:@S@CDirectSoundBuffer@F@Lock#i#i#**c#*l#S0_#S2_#i#	return	return CDirectSoundBuffer::Lock(u32, u32, u8 **, DWORD *, u8 **, DWORD *, u32)	i32	0,1	6	src/Dsndmgr/DSndMgr.cpp	1		0	4857c3fd6883	pending	
-return:c:@S@CDirectSoundBuffer@F@LockConvert#*c#i#I#	return	return CDirectSoundBuffer::LockConvert(u8 *, u32, b32)	i32	0,1	4	src/Dsndmgr/DSndMgr.cpp	1		0	bdf600feb849	pending	
-return:c:@S@CDirectSoundBuffer@F@Play#	return	return CDirectSoundBuffer::Play()	i32	0,1	6	src/Dsndmgr/DSndMgr.cpp	1		0	8760ecd2b46b	pending	
-return:c:@S@CDirectSoundBuffer@F@RampVolumeTo#I#I#I#	return	return CDirectSoundBuffer::RampVolumeTo(i32, i32, b32)	i32	0,1	4	src/Dsndmgr/DSndMgr.cpp	1		0	8a956f19fa40	pending	
-return:c:@S@CDirectSoundBuffer@F@ReacquireBuffer#	return	return CDirectSoundBuffer::ReacquireBuffer()	i32	0,1	2	src/Dsndmgr/DSndMgr.cpp	1		0	b5b751adbe5a	pending	
-return:c:@S@CDirectSoundBuffer@F@Restore#	return	return CDirectSoundBuffer::Restore()	i32	0,1	2	src/Dsndmgr/DSndMgr.cpp	1		0	4ace13e1f057	pending	
-return:c:@S@CDirectSoundBuffer@F@SetCurrentPosition#i#	return	return CDirectSoundBuffer::SetCurrentPosition(u32)	i32	0,1	3	src/Dsndmgr/DSndMgr.cpp	1		0	df71cb50e064	pending	
-return:c:@S@CDirectSoundBuffer@F@SetFrequency#i#	return	return CDirectSoundBuffer::SetFrequency(u32)	i32	0,1	4	src/Dsndmgr/DSndMgr.cpp	1		0	d52d706913c6	pending	
-return:c:@S@CDirectSoundBuffer@F@SetFrequencyOffsetPercent#I#	return	return CDirectSoundBuffer::SetFrequencyOffsetPercent(i32)	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	7d51c22f9cc4	pending	
-return:c:@S@CDirectSoundBuffer@F@SetPan#I#	return	return CDirectSoundBuffer::SetPan(i32)	i32	0,1	4	src/Dsndmgr/DSndMgr.cpp	1		0	311893bcb891	pending	
-return:c:@S@CDirectSoundBuffer@F@SetPanPercent#I#	return	return CDirectSoundBuffer::SetPanPercent(i32)	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	12d01433b98f	pending	
-return:c:@S@CDirectSoundBuffer@F@SetVolume#I#	return	return CDirectSoundBuffer::SetVolume(i32)	i32	0,1	4	src/Dsndmgr/DSndMgr.cpp	1		0	2857233865a3	pending	
-return:c:@S@CDirectSoundBuffer@F@SetVolumePercent#I#	return	return CDirectSoundBuffer::SetVolumePercent(i32)	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	b903ed1ea139	pending	
-return:c:@S@CDirectSoundBuffer@F@Stop#	return	return CDirectSoundBuffer::Stop()	i32	0,1	3	src/Dsndmgr/DSndMgr.cpp	1		0	4be21b5970f5	pending	
-return:c:@S@CDirectSoundBuffer@F@Unlock#*c#i#S0_#i#	return	return CDirectSoundBuffer::Unlock(u8 *, u32, u8 *, u32)	i32	0,1	3	src/Dsndmgr/DSndMgr.cpp	1		0	70e5e8000e64	pending	
-return:c:@S@CDirectSoundMgr@F@ClearVolumeRamps#	return	return CDirectSoundMgr::ClearVolumeRamps()	i32	0,1	3	src/Dsndmgr/DSndMgr.cpp	1		0	191dc87f4315	pending	
-return:c:@S@CDirectSoundMgr@F@Compact#	return	return CDirectSoundMgr::Compact()	i32	0,1	3	src/Dsndmgr/DSndMgr.cpp	1		0	aee93d029725	pending	
-return:c:@S@CDirectSoundMgr@F@CreatePrimaryBuffer#	return	return CDirectSoundMgr::CreatePrimaryBuffer()	i32	0,1	5	src/Dsndmgr/DSndMgr.cpp	1		0	880eae3c8bba	pending	
-return:c:@S@CDirectSoundMgr@F@Initialize#*$@S@HWND__#i#i#	return	return CDirectSoundMgr::Initialize(HWND, u32, u32)	i32	0,1	3	src/Dsndmgr/DSndMgr.cpp	1		0	bd2a7763c48d	pending	
-return:c:@S@CDirectSoundMgr@F@ReacquireViaCallback#	return	return CDirectSoundMgr::ReacquireViaCallback()	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	7a59ca0c9cbe	pending	
-return:c:@S@CDirectSoundMgr@F@ReloadFile#*$@S@CDirectSoundBuffer#*C#i#	return	return CDirectSoundMgr::ReloadFile(CDirectSoundBuffer *, char *, u32)	i32	0,1	4	src/Dsndmgr/DSndMgr.cpp	1		0	d0c39cf2b775	pending	
-return:c:@S@CDirectSoundMgr@F@ReloadResource#*$@S@CDirectSoundBuffer#*1C#i#	return	return CDirectSoundMgr::ReloadResource(CDirectSoundBuffer *, const char *, u32)	i32	0,1	5	src/Dsndmgr/DSndMgr.cpp	1		0	8da239f33218	pending	
-return:c:@S@CDirectSoundMgr@F@ReloadRiff#*$@S@CDirectSoundBuffer#*$@S@RiffWaveHeader#i#	return	return CDirectSoundMgr::ReloadRiff(CDirectSoundBuffer *, RiffWaveHeader *, u32)	i32	0,1	7	src/Dsndmgr/DSndMgr.cpp	1		0	258803677812	pending	
-return:c:@S@CDirectSoundMgr@F@ReturnFalse#	return	return CDirectSoundMgr::ReturnFalse()	i32	0	2	src/Dsndmgr/DSndMgr.cpp	1		0	06a7c43fc13b	pending	
-return:c:@S@CDirectSoundMgr@F@SetCooperativeLevel#*$@S@HWND__#i#	return	return CDirectSoundMgr::SetCooperativeLevel(HWND, u32)	i32	0,1	3	src/Dsndmgr/DSndMgr.cpp	1		0	ca5029892f10	pending	
-return:c:@S@CDirectSoundMgr@F@SetPrimaryFormat#*$@S@tWAVEFORMATEX#	return	return CDirectSoundMgr::SetPrimaryFormat(WAVEFORMATEX *)	i32	0,1	4	src/Dsndmgr/DSndMgr.cpp	1		0	1d8650db1a46	pending	
-return:c:@S@CDirectSoundMgr@F@StartPrimaryBuffer#	return	return CDirectSoundMgr::StartPrimaryBuffer()	i32	0,1	4	src/Dsndmgr/DSndMgr.cpp	1		0	36052a2adcea	pending	
-return:c:@S@CDirectSoundMgr@F@TickVolumeRamps#I#	return	return CDirectSoundMgr::TickVolumeRamps(i32)	i32	0,1	4	src/Dsndmgr/DSndMgr.cpp	1		0	c47d1ad87025	pending	
-return:c:@S@CDirectSoundMgr@F@ValidateRestore#*$@S@CDirectSoundBuffer#*$@S@tWAVEFORMATEX#i#	return	return CDirectSoundMgr::ValidateRestore(CDirectSoundBuffer *, WAVEFORMATEX *, u32)	i32	0,1	6	src/Dsndmgr/DSndMgr.cpp	1		0	36fa734b29b5	pending	
-return:c:@S@SoundSample@F@AcquireAndPlay#I#I#I#I#	return	return SoundSample::AcquireAndPlay(i32, i32, i32, b32)	i32	0	2	src/Dsndmgr/DSndMgr.cpp	1		0	0ef07a5032c9	pending	
-return:c:@S@SoundSample@F@Play#	return	return SoundSample::Play()	i32	0	2	src/Dsndmgr/DSndMgr.cpp	1		0	0b758387ebb9	pending	
-return:c:@S@SoundVolumeRamp@F@Stop#	return	return SoundVolumeRamp::Stop()	i32	1	2	src/Dsndmgr/DSndMgr.cpp	1		0	8b0c63f5c0c5	pending	
-return:c:@S@SoundVolumeRamp@F@Tick#I#	return	return SoundVolumeRamp::Tick(i32)	i32	0,1	2	src/Dsndmgr/DSndMgr.cpp	1		0	2dfb1f8c1a62	pending	
-value:c:@F@ParseWaveChunks#*$@S@RiffWaveHeader#**$@S@tWAVEFORMATEX#**c#*i#	value	value ParseWaveChunks(RiffWaveHeader *, WAVEFORMATEX **, u8 **, u32 *)	i32	0	2	src/Dsndmgr/DSndMgr.cpp	1		0	89b7b5e78669	pending	
-value:c:@F@fread	value	value fread(void *, size_t, size_t, FILE *)	size_t	1	4	src/Dsndmgr/DSndMgr.cpp	1		0	fc1a9f0f5e47	pending	
-value:c:@S@CDirectSoundBuffer@F@IsBufferLost#	value	value CDirectSoundBuffer::IsBufferLost()	i32	0	3	src/Dsndmgr/DSndMgr.cpp	1		0	68af436555d1	pending	
-value:c:@S@CDirectSoundBuffer@F@LockConvert#*c#i#I#	value	value CDirectSoundBuffer::LockConvert(u8 *, u32, b32)	i32	0	2	src/Dsndmgr/DSndMgr.cpp	1		0	e8c0cd9c9127	pending	
-value:c:@S@CDirectSoundBuffer@F@Play#	value	value CDirectSoundBuffer::Play()	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	efccfc091a50	pending	
-value:c:@S@CDirectSoundBuffer@FI@m_baseSampleRate	value	value CDirectSoundBuffer::m_baseSampleRate	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	c88764b5741f	pending	
-value:c:@S@CDirectSoundBuffer@FI@m_caps	value	value CDirectSoundBuffer::m_caps	u32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	9d8ea3149d15	pending	
-value:c:@S@CDirectSoundBuffer@FI@m_durationMs	value	value CDirectSoundBuffer::m_durationMs	u32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	c3a771eb5922	pending	
-value:c:@S@CDirectSoundBuffer@FI@m_dwPlayFlags	value	value CDirectSoundBuffer::m_dwPlayFlags	u32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	45a3519fb1c7	pending	
-value:c:@S@CDirectSoundBuffer@FI@m_reacquireArg	value	value CDirectSoundBuffer::m_reacquireArg	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	a4071afcc1fb	pending	
-value:c:@S@CDirectSoundBuffer@FI@m_reacquireCb	value	value CDirectSoundBuffer::m_reacquireCb	SoundReacquireCallback	0	1	src/Dsndmgr/DSndMgr.cpp	1	NULL=0	1	a44d84f93574	pending	
-value:c:@S@CDirectSoundBuffer@FI@m_sampleRate	value	value CDirectSoundBuffer::m_sampleRate	u32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	f9fd55f00a87	pending	
-value:c:@S@CDirectSoundMgr@F@CreatePrimaryBuffer#	value	value CDirectSoundMgr::CreatePrimaryBuffer()	i32	0	3	src/Dsndmgr/DSndMgr.cpp	1		0	ebd34cb443c9	pending	
-value:c:@S@CDirectSoundMgr@F@ValidateRestore#*$@S@CDirectSoundBuffer#*$@S@tWAVEFORMATEX#i#	value	value CDirectSoundMgr::ValidateRestore(CDirectSoundBuffer *, WAVEFORMATEX *, u32)	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	e7a2410413a2	pending	
-value:c:@S@CDirectSoundMgr@FI@m_bufferFlags	value	value CDirectSoundMgr::m_bufferFlags	u32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	82aa37f80c56	pending	
-value:c:@S@CDirectSoundMgr@FI@m_cooperativeLevel	value	value CDirectSoundMgr::m_cooperativeLevel	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		1	dce4784578c5	pending	
-value:c:@S@CDirectSoundMgr@FI@m_lastRampTickMs	value	value CDirectSoundMgr::m_lastRampTickMs	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	e01f5035f58f	pending	
-value:c:@S@IDirectSoundBuffer@F@GetCaps#*$@S@_DSBCAPS#	value	value IDirectSoundBuffer::GetCaps(LPDSBCAPS)	HRESULT	0	1	src/Dsndmgr/DSndMgr.cpp	1	DS_OK=0	1	b4777d43f6c9	pending	
-value:c:@S@SoundTask@F@Tick#I#	value	value SoundTask::Tick(i32)	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	6ac4fc04e9d6	pending	
-value:c:@S@tWAVEFORMATEX@FI@wBitsPerSample	value	value tWAVEFORMATEX::wBitsPerSample	WORD	8	2	src/Dsndmgr/DSndMgr.cpp	1		0	cb8fb8e1610b	pending	
+return:c:@S@CDirectSoundBuffer@F@GetBaseFrequency#	return	return CDirectSoundBuffer::GetBaseFrequency()	u32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	64f4c7ee7d79	keep	no value: the manager is not initialised or the call failed; 0 is also the centre and the full volume
+return:c:@S@CDirectSoundBuffer@F@GetFrequency#	return	return CDirectSoundBuffer::GetFrequency()	u32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	5cc437bf2d5b	keep	no value: the manager is not initialised or the call failed; 0 is also the centre and the full volume
+return:c:@S@CDirectSoundBuffer@F@GetPan#	return	return CDirectSoundBuffer::GetPan()	i32	0	2	src/Dsndmgr/DSndMgr.cpp	1		0	11ac22bc3b31	keep	no value: the manager is not initialised or the call failed; 0 is also the centre and the full volume
+return:c:@S@CDirectSoundBuffer@F@GetPanPercent#	return	return CDirectSoundBuffer::GetPanPercent()	i32	0	2	src/Dsndmgr/DSndMgr.cpp	1		0	04db24c21a75	keep	no value: the manager is not initialised or the call failed; 0 is also the centre and the full volume
+return:c:@S@CDirectSoundBuffer@F@GetVolume#	return	return CDirectSoundBuffer::GetVolume()	i32	0	2	src/Dsndmgr/DSndMgr.cpp	1		0	ede5fdb2cc57	keep	no value: the manager is not initialised or the call failed; 0 is also the centre and the full volume
+return:c:@S@CDirectSoundBuffer@F@GetVolumePercent#	return	return CDirectSoundBuffer::GetVolumePercent()	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	8966a0d83941	keep	no value: the manager is not initialised or the call failed; 0 is also the centre and the full volume
+unparsed:DSndMgr.cpp	unparsed	src/Dsndmgr/DSndMgr.cpp		0	8	src/Dsndmgr/DSndMgr.cpp	1		0	a585aeefdf55	keep	the bounds inside ASSERT, which the release build drops
+value:c:@F@fclose	value	value fclose(FILE *)	int	0	3	src/Dsndmgr/DSndMgr.cpp	2		0	92d03c3d8979	pending	
+value:c:@F@fread	value	value fread(void *, size_t, size_t, FILE *)	size_t	1	4	src/Dsndmgr/DSndMgr.cpp	1		0	fc1a9f0f5e47	count/size	one record of the whole size
+value:c:@S@CDirectSoundBuffer@FI@m_baseSampleRate	value	value CDirectSoundBuffer::m_baseSampleRate	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	c88764b5741f	count/size	nothing set yet
+value:c:@S@CDirectSoundBuffer@FI@m_caps	value	value CDirectSoundBuffer::m_caps	u32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	9d8ea3149d15	keep	capabilities unknown: none of the control flags
+value:c:@S@CDirectSoundBuffer@FI@m_durationMs	value	value CDirectSoundBuffer::m_durationMs	u32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	c3a771eb5922	count/size	nothing set yet
+value:c:@S@CDirectSoundBuffer@FI@m_dwPlayFlags	value	value CDirectSoundBuffer::m_dwPlayFlags	u32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	45a3519fb1c7	keep	SDK: no play flags
+value:c:@S@CDirectSoundBuffer@FI@m_reacquireArg	value	value CDirectSoundBuffer::m_reacquireArg	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	a4071afcc1fb	count/size	nothing set yet
+value:c:@S@CDirectSoundBuffer@FI@m_reacquireCb	value	value CDirectSoundBuffer::m_reacquireCb	SoundReacquireCallback	0	1	src/Dsndmgr/DSndMgr.cpp	1	NULL=0	1	a44d84f93574	keep	NULL
+value:c:@S@CDirectSoundBuffer@FI@m_sampleRate	value	value CDirectSoundBuffer::m_sampleRate	u32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	f9fd55f00a87	count/size	nothing set yet
+value:c:@S@CDirectSoundMgr@FI@m_bufferFlags	value	value CDirectSoundMgr::m_bufferFlags	u32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	82aa37f80c56	keep	not initialised: no flags, and none of the DSSCL levels
+value:c:@S@CDirectSoundMgr@FI@m_cooperativeLevel	value	value CDirectSoundMgr::m_cooperativeLevel	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		1	dce4784578c5	keep	not initialised: no flags, and none of the DSSCL levels
+value:c:@S@CDirectSoundMgr@FI@m_lastRampTickMs	value	value CDirectSoundMgr::m_lastRampTickMs	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	e01f5035f58f	keep	no tick yet
+value:c:@S@tWAVEFORMATEX@FI@wBitsPerSample	value	value tWAVEFORMATEX::wBitsPerSample	WORD	8	2	src/Dsndmgr/DSndMgr.cpp	1		0	cb8fb8e1610b	arithmetic	bits of a sample
 value:c:@S@tWAVEFORMATEX@FI@wBitsPerSample/via:*[1]	value	value tWAVEFORMATEX::wBitsPerSample via *[1]	WORD	8	2	src/Dsndmgr/DSndMgr.cpp	1		0	321453280e57	auto:sizeof-arithmetic	
-value:c:@U@RecordBytes>#$@S@RiffWaveHeader@FI@m_bytes/via:+=	value	value RecordBytes::m_bytes via +=	u8 *	4	5	src/Dsndmgr/DSndMgr.cpp	1		0	600a86ec8bd7	pending	
-value:c:@U@RecordBytes>#$@S@RiffWaveHeader@FI@m_bytes/via:+=/&[0]/+[1]	value	value RecordBytes::m_bytes via +=/&[0]/+[1]	u8 *	1	1	src/Dsndmgr/DSndMgr.cpp	1		0	8f11f0341442	pending	
-value:c:@U@RecordBytes>#$@S@RiffWaveHeader@FI@m_bytes/via:+=/&[1]/UNARY_OPERATOR	value	value RecordBytes::m_bytes via +=/&[1]/UNARY_OPERATOR	u8 *	1	1	src/Dsndmgr/DSndMgr.cpp	1		0	c5e488e13007	pending	
-value:c:DSndMgr.cpp@F@ConvertVolumeToPercent#I#@attenuation	value	value ConvertVolumeToPercent::attenuation	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	5bbd45c6804c	pending	
-value:c:DSndMgr.cpp@F@ConvertVolumeToPercent#I#@decibels/via:CXX_STATIC_CAST_EXPR//[1]	value	value ConvertVolumeToPercent::decibels via CXX_STATIC_CAST_EXPR//[1]	double	100	2	src/Dsndmgr/DSndMgr.cpp	1		0	a77f9951b3c5	pending	
-value:c:DSndMgr.cpp@F@ParseWaveChunks#*$@S@RiffWaveHeader#**$@S@tWAVEFORMATEX#**c#*i#@end/via:-[1]	value	value ParseWaveChunks::end via -[1]	u8 *	4	1	src/Dsndmgr/DSndMgr.cpp	1		0	c9b095276c65	pending	
-value:c:DSndMgr.cpp@S@CDirectSoundBuffer@F@GetPanPercent#@pan	value	value GetPanPercent::pan	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	f7352101659a	pending	
-value:c:DSndMgr.cpp@S@CDirectSoundBuffer@F@LoadFromFile#*$@S@_iobuf#i#I#@hResult	value	value LoadFromFile::hResult	HRESULT	0	1	src/Dsndmgr/DSndMgr.cpp	1	DS_OK=0	2	ef520056463f	pending	
-value:c:DSndMgr.cpp@S@CDirectSoundBuffer@F@LoadFromFile#*$@S@_iobuf#i#I#@offset/via:UNARY_OPERATOR	value	value LoadFromFile::offset via UNARY_OPERATOR	i32	-1	1	src/Dsndmgr/DSndMgr.cpp	1		0	e7b680ae23ad	pending	
-value:c:DSndMgr.cpp@S@CDirectSoundBuffer@F@RampVolumeTo#I#I#I#@durationMs	value	value RampVolumeTo::durationMs	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	2586479ec0c5	pending	
-value:c:DSndMgr.cpp@S@CDirectSoundBuffer@F@SetFrequencyOffsetPercent#I#@frequency/via:+[0]//[1]	value	value SetFrequencyOffsetPercent::frequency via +[0]//[1]	i32	100	1	src/Dsndmgr/DSndMgr.cpp	1		0	feaf10c4a654	pending	
-value:c:DSndMgr.cpp@S@CDirectSoundBuffer@F@SetFrequencyOffsetPercent#I#@frequency/via:+[1]	value	value SetFrequencyOffsetPercent::frequency via +[1]	i32	1	1	src/Dsndmgr/DSndMgr.cpp	1		0	71c815f083a3	pending	
-value:c:DSndMgr.cpp@S@CDirectSoundBuffer@F@SetFrequencyOffsetPercent#I#@frequency/via:-[1]	value	value SetFrequencyOffsetPercent::frequency via -[1]	i32	1	1	src/Dsndmgr/DSndMgr.cpp	1		0	2e9535aa3ce7	pending	
+value:c:DSndMgr.cpp@F@ConvertVolumeToPercent#I#@attenuation	value	value ConvertVolumeToPercent::attenuation	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	5bbd45c6804c	keep	silence, full volume or the centre: both ends of the scale are special cases
+value:c:DSndMgr.cpp@F@ConvertVolumeToPercent#I#@decibels/via:/[1]	value	value ConvertVolumeToPercent::decibels via /[1]	double	100	2	src/Dsndmgr/DSndMgr.cpp	1		0	4990d8fa8a2e	arithmetic	hundredths of a decibel
+value:c:DSndMgr.cpp@F@ParseWaveChunks#*v#**$@S@tWAVEFORMATEX#**c#*i#@pdw/via:+[1]/&[0]/+[1]	value	value ParseWaveChunks::pdw via +[1]/&[0]/+[1]	DWORD *	1	1	src/Dsndmgr/DSndMgr.cpp	1		0	7f78a1ad74c9	arithmetic	RIFF chunks are padded to an even length
+value:c:DSndMgr.cpp@F@ParseWaveChunks#*v#**$@S@tWAVEFORMATEX#**c#*i#@pdw/via:+[1]/&[1]/UNARY_OPERATOR	value	value ParseWaveChunks::pdw via +[1]/&[1]/UNARY_OPERATOR	DWORD *	1	1	src/Dsndmgr/DSndMgr.cpp	1		0	db620e924cdc	arithmetic	RIFF chunks are padded to an even length
+value:c:DSndMgr.cpp@S@CDirectSoundBuffer@F@GetPanPercent#@pan	value	value GetPanPercent::pan	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	f7352101659a	keep	BOOL result, tested with ! now
+value:c:DSndMgr.cpp@S@CDirectSoundBuffer@F@LoadFromFile#*$@S@_iobuf#i#I#@hResult	value	value LoadFromFile::hResult	HRESULT	0	1	src/Dsndmgr/DSndMgr.cpp	1	DS_OK=0	2	ef520056463f	keep	BOOL result, tested with ! now
+value:c:DSndMgr.cpp@S@CDirectSoundBuffer@F@LoadFromFile#*$@S@_iobuf#i#I#@offset/via:UNARY_OPERATOR	value	value LoadFromFile::offset via UNARY_OPERATOR	i32	-1	1	src/Dsndmgr/DSndMgr.cpp	1		0	e7b680ae23ad	keep	BOOL result, tested with ! now
+value:c:DSndMgr.cpp@S@CDirectSoundBuffer@F@RampVolumeTo#I#I#I#@durationMs	value	value RampVolumeTo::durationMs	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	2586479ec0c5	keep	BOOL result, tested with ! now
+value:c:DSndMgr.cpp@S@CDirectSoundBuffer@F@SetFrequencyOffsetPercent#I#@frequency/via:+[0]//[1]	value	value SetFrequencyOffsetPercent::frequency via +[0]//[1]	u32	100	1	src/Dsndmgr/DSndMgr.cpp	1		0	feaf10c4a654	keep	BOOL result, tested with ! now
+value:c:DSndMgr.cpp@S@CDirectSoundBuffer@F@SetFrequencyOffsetPercent#I#@frequency/via:+[1]	value	value SetFrequencyOffsetPercent::frequency via +[1]	u32	1	1	src/Dsndmgr/DSndMgr.cpp	1		0	71c815f083a3	keep	BOOL result, tested with ! now
+value:c:DSndMgr.cpp@S@CDirectSoundBuffer@F@SetFrequencyOffsetPercent#I#@frequency/via:-[1]	value	value SetFrequencyOffsetPercent::frequency via -[1]	u32	1	1	src/Dsndmgr/DSndMgr.cpp	1		0	2e9535aa3ce7	keep	BOOL result, tested with ! now
 value:c:DSndMgr.cpp@S@CDirectSoundMgr@F@BuildVolumeTable#S@i	value	value BuildVolumeTable::i	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	6279def3e8f4	auto:loop-counter	
-value:c:DSndMgr.cpp@S@CDirectSoundMgr@F@CreateBuffer#*$@S@tWAVEFORMATEX#i#i#@bytes	value	value CreateBuffer::bytes	u32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	3b185c90ee72	auto:zero-count-compare	
+value:c:DSndMgr.cpp@S@CDirectSoundMgr@F@CreateBuffer#*$@S@tWAVEFORMATEX#l#l#@dwBufferSize	value	value CreateBuffer::dwBufferSize	DWORD	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	18d92084745e	auto:zero-count-compare	
 value:c:DSndMgr.cpp@S@CDirectSoundMgr@F@LoadSample#*$@S@RiffWaveHeader#i#i#@dataBytes	value	value LoadSample::dataBytes	u32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	c7ff6ef68a1e	auto:local-zero-init	
 value:c:DSndMgr.cpp@S@CDirectSoundMgr@F@ReloadRiff#*$@S@CDirectSoundBuffer#*$@S@RiffWaveHeader#i#@dataBytes	value	value ReloadRiff::dataBytes	u32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	fcc0f31386c5	auto:local-zero-init	
-value:c:DSndMgr.cpp@S@CDirectSoundMgr@F@TickVolumeRamps#I#@timestampMs/via:UNARY_OPERATOR	value	value TickVolumeRamps::timestampMs via UNARY_OPERATOR	i32	-1	1	src/Dsndmgr/DSndMgr.cpp	1		0	0a9fa5f32607	pending	
-value:c:DSndMgr.cpp@S@CDirectSoundMgr@F@ValidateRestore#*$@S@CDirectSoundBuffer#*$@S@tWAVEFORMATEX#i#@formatBytes	value	value ValidateRestore::formatBytes	u32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	436fe56f2800	auto:zero-count-compare	
-value:c:DSndMgr.cpp@S@CDirectSoundMgr@F@VolumeToAttenuation#I#S@volumePct	value	value VolumeToAttenuation::volumePct	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		1	ccafe73f7538	pending	
-value:c:DSndMgr.cpp@S@SoundVolumeRamp@F@SoundVolumeRamp#I#I#I#*$@S@CDirectSoundBuffer#I#I#@startTime/via:UNARY_OPERATOR	value	value SoundVolumeRamp::startTime via UNARY_OPERATOR	i32	-1	1	src/Dsndmgr/DSndMgr.cpp	1		0	9b11084e0da7	pending	
+value:c:DSndMgr.cpp@S@CDirectSoundMgr@F@RestoreBuffer#*$@S@CDirectSoundBuffer#*$@S@tWAVEFORMATEX#i#@formatBytes	value	value RestoreBuffer::formatBytes	u32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	f0691345b757	auto:zero-count-compare	
+value:c:DSndMgr.cpp@S@CDirectSoundMgr@F@TickVolumeRamps#I#@timestampMs/via:UNARY_OPERATOR	value	value TickVolumeRamps::timestampMs via UNARY_OPERATOR	i32	-1	1	src/Dsndmgr/DSndMgr.cpp	1		0	0a9fa5f32607	keep	BOOL result, tested with ! now
+value:c:DSndMgr.cpp@S@CDirectSoundMgr@F@VolumeToAttenuation#I#S@volumePct	value	value VolumeToAttenuation::volumePct	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		1	ccafe73f7538	keep	BOOL result, tested with ! now
+value:c:DSndMgr.cpp@S@SoundVolumeRamp@F@SoundVolumeRamp#I#I#i#*$@S@CDirectSoundBuffer#I#i#@startTime/via:UNARY_OPERATOR	value	value SoundVolumeRamp::startTime via UNARY_OPERATOR	u32	-1	1	src/Dsndmgr/DSndMgr.cpp	1		0	9d784c36d28d	keep	renamed from value:c:DSndMgr.cpp@S@SoundVolumeRamp@F@SoundVolumeRamp#I#I#I#*$@S@CDirectSoundBuffer#I#I#@startTime/via:UNARY_OPERATOR. -1 asks for timeGetTime(); the debug build passes and tests it the same way
+value:c:DSndMgr.cpp@SOUND_LOAD_8BIT	value	value SOUND_LOAD_8BIT	u32	1	1	src/Dsndmgr/DSndMgr.cpp	1		0	d5599a6482dd	auto:named-definition	
 call:c:@S@CPoint@F@CPoint#I#I#:argument:1	call	call CPoint::CPoint(int, int):argument:1	int	0	1	src/Font/Font.cpp	1		1	29a09367e5cf	pending	
 call:c:@S@CPoint@F@CPoint#I#I#:argument:2	call	call CPoint::CPoint(int, int):argument:2	int	0	1	src/Font/Font.cpp	1		1	433f2c300bba	pending	
 call:c:@S@CSize@F@CSize#I#I#:argument:1	call	call CSize::CSize(int, int):argument:1	int	0	1	src/Font/Font.cpp	1		0	0214ea911a51	pending	
@@ -2793,7 +2645,7 @@ call:c:@S@CRgn@F@CreateRectRgn#I#I#I#I#:argument:1	call	call CRgn::CreateRectRgn
 call:c:@S@CRgn@F@CreateRectRgn#I#I#I#I#:argument:2	call	call CRgn::CreateRectRgn(int, int, int, int):argument:2	int	0	1	src/Gruntz/CreditsState.cpp	1		0	5eb30d2a9102	keep	the text column, 50 to 590 of 640 pixels, written in decimal
 call:c:@S@CRgn@F@CreateRectRgn#I#I#I#I#:argument:3	call	call CRgn::CreateRectRgn(int, int, int, int):argument:3	int	590	1	src/Gruntz/CreditsState.cpp	1		0	c150072d5578	keep	the text column, 50 to 590 of 640 pixels, written in decimal
 call:c:@S@CSmackMgr@F@Advance#*$@S@IDirectDrawSurface#I#:argument:2/via:UNARY_OPERATOR	call	call CSmackMgr::Advance(IDirectDrawSurface *, i32):argument:2 via UNARY_OPERATOR	i32	-1	1	src/Gruntz/CreditsState.cpp	1		0	e9bcdb6112f9	keep	-1 asks for every frame; name it with CSmackMgr
-call:c:@S@MidiSequence@F@Resume#I#:argument:1	call	call MidiSequence::Resume(i32):argument:1	i32	0	1	src/Gruntz/CreditsState.cpp	1		0	0fd5cb32754f	keep	the parameter belongs to MidiSequence
+call:c:@S@MidiSequence@F@Resume#I#:argument:1	call	call MidiSequence::Resume(b32):argument:1	b32	0	1	src/Gruntz/CreditsState.cpp	1		0	0fd5cb32754f	keep	the parameter belongs to MidiSequence
 extent:c:CreditsState.cpp@S@CCreditsState@F@InitAttractTitle#@attractPath	extent	extent InitAttractTitle::attractPath	char[32]	32	1	src/Gruntz/CreditsState.cpp	1		0	01e803f47a4a	count/size	a local text buffer
 extent:c:CreditsState.cpp@S@CCreditsState@F@InitAttractTitle#@titleName	extent	extent InitAttractTitle::titleName	char[32]	32	1	src/Gruntz/CreditsState.cpp	1		0	fcc2a157f498	count/size	a local text buffer, now written in decimal
 initializer:c:CreditsState.cpp@S@CCreditsState@F@DrawScrollingCredits#@screenRect	initializer	initializer DrawScrollingCredits::screenRect	RECT	0	2	src/Gruntz/CreditsState.cpp	1		2	4bcc994d48b8	keep	origin of the screen rectangle
@@ -5961,112 +5813,48 @@ value:c:@dprintfcurrentChar	value	value dprintfcurrentChar	unsigned int	0	4	src/
 value:c:dprintf.cpp@F@dprintfmonoclrscr#@i	value	value dprintfmonoclrscr::i	int	0	1	src/Lith/dprintf.cpp	1		0	420ba0d10c0a	auto:loop-counter	
 value:c:dprintf.cpp@F@dprintfmonoincline#@i/via:*[1]/-[1]	value	value dprintfmonoincline::i via *[1]/-[1]	int	1	1	src/Lith/dprintf.cpp	1		0	fe3caa030144	auto:loop-counter	
 value:c:dprintf.cpp@S@dprintfExcludeRegions@F@In#i#@Loop	value	value In::Loop	unsigned int	0	1	src/Lith/dprintf.cpp	1		0	dfe686261253	auto:loop-counter	
-call:c:@F@AIL_init_sequence:argument:3	call	call AIL_init_sequence(HSEQUENCE, void *, long):argument:3	long	0	1	src/MidiMgr/Midi.cpp	1		0	ca65c2018482	pending	
-call:c:@F@AIL_set_sequence_loop_count:argument:2	call	call AIL_set_sequence_loop_count(HSEQUENCE, long):argument:2	long	0,1	3	src/MidiMgr/Midi.cpp	1		0	f90440553760	pending	
-operand(<):c:Midi.cpp@S@MidiSequence@F@LoadBuffer#*1v#i#*1C#@dataBytes	operand(<)	operand(<) LoadBuffer::dataBytes	u32	4	1	src/MidiMgr/Midi.cpp	1		0	c2aaa148ea96	pending	
-operand(<):c:Midi.cpp@S@MidiSequence@F@LoadFile#*1C#S0_#@length	operand(<)	operand(<) LoadFile::length	u32	4	1	src/MidiMgr/Midi.cpp	1		0	3af0b9769a9c	pending	
+call:c:@F@AIL_init_sequence:argument:3	call	call AIL_init_sequence(HSEQUENCE, void *, long):argument:3	long	0	1	src/MidiMgr/Midi.cpp	1		0	ca65c2018482	keep	SDK: the first sequence of the file
+operand(<):c:Midi.cpp@S@MidiSequence@F@Init#*1C#S0_#@length	operand(<)	operand(<) Init::length	u32	4	1	src/MidiMgr/Midi.cpp	1		0	e18dc6627ba1	count/size	renamed from operand(<) LoadFile::length. too short for the four-byte tag a MIDI or XMIDI file begins with
+operand(<):c:Midi.cpp@S@MidiSequence@F@Init#*1v#i#*1C#@dataBytes	operand(<)	operand(<) Init::dataBytes	u32	4	1	src/MidiMgr/Midi.cpp	1		0	5a797818f6e0	count/size	renamed from operand(<) LoadBuffer::dataBytes. too short for the four-byte tag a MIDI or XMIDI file begins with
 operand(<=):c:@S@MidiSequence@FI@m_pauseDepth	operand(<=)	operand(<=) MidiSequence::m_pauseDepth	i32	0	1	src/MidiMgr/Midi.cpp	1		0	7ec1325d4aad	auto:sign-test	
 operand(>):c:@S@MidiSequence@FI@m_pauseDepth	operand(>)	operand(>) MidiSequence::m_pauseDepth	i32	0	1	src/MidiMgr/Midi.cpp	1		0	61e17cf40db2	auto:sign-test	
-return:c:@S@MidiSequence@F@End#	return	return MidiSequence::End()	i32	0,1	2	src/MidiMgr/Midi.cpp	1		0	d6157f86029f	pending	
-return:c:@S@MidiSequence@F@IsPlaying#	return	return MidiSequence::IsPlaying()	i32	0,1	3	src/MidiMgr/Midi.cpp	1		0	507cb0c4e98c	pending	
-return:c:@S@MidiSequence@F@LoadBuffer#*1v#i#*1C#	return	return MidiSequence::LoadBuffer(const void *, u32, const char *)	i32	0,1	7	src/MidiMgr/Midi.cpp	1		0	67fcebf9285f	pending	
-return:c:@S@MidiSequence@F@LoadFile#*1C#S0_#	return	return MidiSequence::LoadFile(const char *, const char *)	i32	0	4	src/MidiMgr/Midi.cpp	1		0	75ec7430ce4b	pending	
-return:c:@S@MidiSequence@F@LoadResource#*1C#S0_#	return	return MidiSequence::LoadResource(const char *, const char *)	i32	0	3	src/MidiMgr/Midi.cpp	1		0	37d95c13ede1	pending	
-return:c:@S@MidiSequence@F@Pause#	return	return MidiSequence::Pause()	i32	0,1	3	src/MidiMgr/Midi.cpp	1		0	0764996eb593	pending	
-return:c:@S@MidiSequence@F@Play#*$@S@HWND__#I#	return	return MidiSequence::Play(HWND, b32)	i32	0,1	2	src/MidiMgr/Midi.cpp	1		0	c1582d45778a	pending	
-return:c:@S@MidiSequence@F@RestartIfIdle#	return	return MidiSequence::RestartIfIdle()	i32	0,1	3	src/MidiMgr/Midi.cpp	1		0	2533d1b23242	pending	
-return:c:@S@MidiSequence@F@Resume#I#	return	return MidiSequence::Resume(i32)	i32	0,1	3	src/MidiMgr/Midi.cpp	1		0	891f6c07f2eb	pending	
-return:c:@S@MidiSequence@F@SetLooping#I#	return	return MidiSequence::SetLooping(b32)	i32	0,1	2	src/MidiMgr/Midi.cpp	1		0	e11ef3fbb684	pending	
-return:c:@S@MidiSequence@F@SetTempoPercent#I#I#	return	return MidiSequence::SetTempoPercent(i32, i32)	i32	0,1	2	src/MidiMgr/Midi.cpp	1		0	476ed976e1f9	pending	
-return:c:@S@MidiSequence@F@SetVolumePercent#I#I#	return	return MidiSequence::SetVolumePercent(i32, i32)	i32	0,1	2	src/MidiMgr/Midi.cpp	1		0	e5dd39ed09b0	pending	
-value:c:@F@AIL_init_sequence	value	value AIL_init_sequence(HSEQUENCE, void *, long)	long	0	1	src/MidiMgr/Midi.cpp	1		0	0a25d93c1589	pending	
-value:c:@S@MidiSequence@F@IsLoaded#	value	value MidiSequence::IsLoaded()	i32	0	8	src/MidiMgr/Midi.cpp	1		0	cf0a5a2f7d8d	pending	
-value:c:@S@MidiSequence@F@IsPlaying#	value	value MidiSequence::IsPlaying()	i32	0	2	src/MidiMgr/Midi.cpp	1		0	d0a3ab5f1c4e	named	tested as a boolean
-value:c:@S@MidiSequence@FI@m_pauseDepth	value	value MidiSequence::m_pauseDepth	i32	0	6	src/MidiMgr/Midi.cpp	2		0	be1cd3894382	pending	
-value:c:@g_midiSequenceCounter	value	value g_midiSequenceCounter	i32	0	1	src/MidiMgr/Midi.cpp	1		0	206838f20b9f	pending	
-value:c:Midi.cpp@S@MidiSequence@F@Resume#I#@resumeAll	value	value Resume::resumeAll	i32	0	1	src/MidiMgr/Midi.cpp	1		0	699c5e102959	pending	
-nodest:MidiMgr.cpp:FindSequence(const char *):trivial-function-literal	nodest	FindSequence(const char *): trivial-function-literal		0	1	src/MidiMgr/MidiMgr.cpp	1		0	0c4eea301a39	pending	
-return:c:@S@CMidiMgr@F@EndCurrent#	return	return CMidiMgr::EndCurrent()	i32	0	1	src/MidiMgr/MidiMgr.cpp	1		0	4324b036c526	pending	
-return:c:@S@CMidiMgr@F@Initialize#*$@S@HINSTANCE__#*$@S@HWND__#I#	return	return CMidiMgr::Initialize(HINSTANCE, HWND, b32)	i32	1	1	src/MidiMgr/MidiMgr.cpp	1		0	3c1619156242	pending	
-return:c:@S@CMidiMgr@F@LoadAndPlayBuffer#*1v#i#I#*1C#	return	return CMidiMgr::LoadAndPlayBuffer(const void *, u32, b32, const char *)	i32	0,1	4	src/MidiMgr/MidiMgr.cpp	1		0	a4b15ad65558	pending	
-return:c:@S@CMidiMgr@F@LoadAndPlayFile#*1C#I#S0_#	return	return CMidiMgr::LoadAndPlayFile(const char *, b32, const char *)	i32	0,1	4	src/MidiMgr/MidiMgr.cpp	1		0	3e4c22416edb	pending	
-return:c:@S@CMidiMgr@F@PauseCurrent#	return	return CMidiMgr::PauseCurrent()	i32	0	1	src/MidiMgr/MidiMgr.cpp	1		0	b18516183b9b	pending	
-return:c:@S@CMidiMgr@F@PlaySequence#*1C#I#	return	return CMidiMgr::PlaySequence(const char *, b32)	i32	0,1	4	src/MidiMgr/MidiMgr.cpp	1		0	86351ebdc053	pending	
-return:c:@S@CMidiMgr@F@RestartCurrent#I#	return	return CMidiMgr::RestartCurrent(b32)	i32	0	1	src/MidiMgr/MidiMgr.cpp	1		0	51332b9c9b84	pending	
-return:c:@S@CMidiMgr@F@RestartCurrentIfIdle#	return	return CMidiMgr::RestartCurrentIfIdle()	i32	0	1	src/MidiMgr/MidiMgr.cpp	1		0	68b16049cbfc	pending	
-return:c:@S@CMidiMgr@F@ResumeCurrent#I#	return	return CMidiMgr::ResumeCurrent(i32)	i32	0	1	src/MidiMgr/MidiMgr.cpp	1		0	25c0e69504d6	pending	
-return:c:@S@CMidiMgr@F@SetMasterVolume#I#	return	return CMidiMgr::SetMasterVolume(i32)	i32	0,1	2	src/MidiMgr/MidiMgr.cpp	1		0	42731bc9b149	pending	
-value:c:@F@AIL_midiOutOpen	value	value AIL_midiOutOpen(HMDIDRIVER *, LPHMIDIOUT *, long)	long	0	1	src/MidiMgr/MidiMgr.cpp	1		0	79883508ad56	pending	
-value:c:@S@MidiSequence@F@LoadBuffer#*1v#i#*1C#	value	value MidiSequence::LoadBuffer(const void *, u32, const char *)	i32	0	1	src/MidiMgr/MidiMgr.cpp	1		0	1391a2182ff4	pending	
-value:c:@S@MidiSequence@F@LoadFile#*1C#S0_#	value	value MidiSequence::LoadFile(const char *, const char *)	i32	0	1	src/MidiMgr/MidiMgr.cpp	1		0	6ae09b40a5fb	pending	
-value:c:@S@MidiSequence@F@Play#*$@S@HWND__#I#	value	value MidiSequence::Play(HWND, b32)	i32	0	3	src/MidiMgr/MidiMgr.cpp	1		0	4b5031059252	pending	
-value:c:MidiMgr.cpp@S@CMidiMgr@F@ClearSequences#@pos/via:CXX_STATIC_CAST_EXPR	value	value ClearSequences::pos via CXX_STATIC_CAST_EXPR	POSITION	0	2	src/MidiMgr/MidiMgr.cpp	1		0	3991bd14fdb3	pending	
-call:c:@S@CNetMgr@F@AddPlayer#l#*1C#S0_#l#:argument:4	call	call CNetMgr::AddPlayer(DPID, const char *, const char *, DWORD):argument:4	DWORD	0	1	src/NetMgr/NetMgr.cpp	1	NULL=0	1	dbcd46f9ef1d	pending	
-call:c:@S@CNetMgr@F@ReportError#*1C#I#L#*$@S@HWND__#S:argument:2	call	call CNetMgr::ReportError(const char *, i32, HRESULT, HWND):argument:2	i32	65,80,120,129,218,254,321,457,670,689,732,778,+13	25	src/NetMgr/NetMgr.cpp	3		0	5a1e83c0da79	pending	
-call:c:@S@IDirectPlay4@F@CreatePlayer#*l#*$@SA@DPNAME#*v#S3_#l#l#:argument:5	call	call IDirectPlay4::CreatePlayer(LPDPID, LPDPNAME, HANDLE, LPVOID, DWORD, DWORD):argument:5	DWORD	0	1	src/NetMgr/NetMgr.cpp	1		0	11ca8e22a2d2	pending	
-call:c:@S@IDirectPlay4@F@CreatePlayer#*l#*$@SA@DPNAME#*v#S3_#l#l#:argument:6	call	call IDirectPlay4::CreatePlayer(LPDPID, LPDPNAME, HANDLE, LPVOID, DWORD, DWORD):argument:6	DWORD	0	1	src/NetMgr/NetMgr.cpp	1		0	ec3e0efc5d67	pending	
-call:c:@S@IDirectPlay4@F@SetPlayerData#l#*v#l#l#:argument:3	call	call IDirectPlay4::SetPlayerData(DPID, LPVOID, DWORD, DWORD):argument:3	DWORD	4	1	src/NetMgr/NetMgr.cpp	1		0	ea45ed9cb326	pending	
-call:c:@S@IDirectPlayLobby@F@Connect#l#**$@S@IDirectPlay2#*$@S@IUnknown#:argument:1	call	call IDirectPlayLobby::Connect(DWORD, LPDIRECTPLAY2 *, IUnknown *):argument:1	DWORD	0	1	src/NetMgr/NetMgr.cpp	1		0	3af58b2bff0d	pending	
-initializer:c:@g_directPlayIpxProviderGuid	initializer	initializer g_directPlayIpxProviderGuid	GUID	0,104,134,169,170,205,227,4559,40236,1750844416	11	src/NetMgr/NetMgr.cpp	1		0	611036d12314	pending	
-initializer:c:@g_directPlayModemProviderGuid	initializer	initializer g_directPlayModemProviderGuid	GUID	0,5,66,78,94,156,160,201,4559,52072,1156228960	11	src/NetMgr/NetMgr.cpp	1		0	6456a9427e65	pending	
-initializer:c:@g_directPlaySerialProviderGuid	initializer	initializer g_directPlaySerialProviderGuid	GUID	0,5,66,78,94,156,160,201,4559,35033,253585504	11	src/NetMgr/NetMgr.cpp	1		0	ece4c1820c62	pending	
-initializer:c:@g_directPlayTcpIpProviderGuid	initializer	initializer g_directPlayTcpIpProviderGuid	GUID	0,12,78,83,128,130,150,199,4559,34167,921263840	11	src/NetMgr/NetMgr.cpp	1		0	e0583fdb5f0d	pending	
-initializer:c:@g_unclassifiedProviderGuid	initializer	initializer g_unclassifiedProviderGuid	GUID	0,64,88,96,114,144,151,195,2685,4561,3525555200	11	src/NetMgr/NetMgr.cpp	1		0	4cce116bdd55	pending	
-nodest:NetMgr.cpp:CreateSession(i32, char *, i32, const char *):trivial-function-literal	nodest	CreateSession(i32, char *, i32, const char *): trivial-function-literal		0	1	src/NetMgr/NetMgr.cpp	1		0	13c57e8328b2	pending	
-nodest:NetMgr.cpp:NetEnumSessionCallback(LPCDPSESSIONDESC2, LPDWORD, DWORD, LPVOID):trivial-function-literal	nodest	NetEnumSessionCallback(LPCDPSESSIONDESC2, LPDWORD, DWORD, LPVOID): trivial-function-literal		0	1	src/NetMgr/NetMgr.cpp	1		0	3ac9e827e4b9	pending	
-operand(&):c:NetMgr.cpp@S@CNetMgr@F@PopulateProviderList#*$@S@HWND__#I#@excludedProviderKinds	operand(&)	operand(&) PopulateProviderList::excludedProviderKinds	i32	1,2	2	src/NetMgr/NetMgr.cpp	1		0	0ae820274875	pending	
+value:c:@F@AIL_init_sequence	value	value AIL_init_sequence(HSEQUENCE, void *, long)	long	0	1	src/MidiMgr/Midi.cpp	1		0	0a25d93c1589	keep	SDK: 0 is failure here
+value:c:@S@MidiSequence@FI@m_pauseDepth	value	value MidiSequence::m_pauseDepth	i32	0	6	src/MidiMgr/Midi.cpp	2		0	be1cd3894382	count/size	pauses not yet resumed
+value:c:Midi.cpp@MIDI_LOOP_FOREVER	value	value MIDI_LOOP_FOREVER	i32	0	1	src/MidiMgr/Midi.cpp	1		0	3d7d650af4ef	auto:named-definition	
+value:c:Midi.cpp@MIDI_PLAY_ONCE	value	value MIDI_PLAY_ONCE	i32	1	1	src/MidiMgr/Midi.cpp	1		0	7b16ed2f2016	auto:named-definition	
+value:c:Midi.cpp@s_sequenceCounter	value	value s_sequenceCounter	i32	0	1	src/MidiMgr/Midi.cpp	1		0	12dcfb5d40a5	count/size	a counter
+nodest:MidiMgr.cpp:FindSequence(const char *):trivial-function-literal	nodest	FindSequence(const char *): trivial-function-literal		0	1	src/MidiMgr/MidiMgr.cpp	1		0	0c4eea301a39	keep	the terminating NUL: no name
+call:c:@S@CNetMgr@F@AddPlayer#l#*1C#S0_#l#:argument:4	call	call CNetMgr::AddPlayer(DPID, const char *, const char *, DWORD):argument:4	DWORD	0	1	src/NetMgr/NetMgr.cpp	1	NULL=0	1	dbcd46f9ef1d	keep	DPNAME flags: none are defined
+call:c:@S@CNetMgr@F@GetCaps#*$@SA@DPCAPS#l#:argument:2	call	call CNetMgr::GetCaps(LPDPCAPS, DWORD):argument:2	DWORD	0	1	src/NetMgr/NetMgr.cpp	1		0	05ce7ef26a7d	keep	SDK: no flags, the capabilities of the unguaranteed transport
+call:c:@S@CNetMgr@F@ReportError#*1C#I#L#*$@S@HWND__#S:argument:2	call	call CNetMgr::ReportError(const char *, i32, HRESULT, HWND):argument:2	i32	65,80,120,129,218,254,321,457,670,689,732,778,+13	25	src/NetMgr/NetMgr.cpp	3		0	5a1e83c0da79	keep	the __LINE__ of the original statement
+initializer:c:@g_directPlayEngageProviderGuid	initializer	initializer g_directPlayEngageProviderGuid	GUID	0,64,88,96,114,144,151,195,2685,4561,3525555200	11	src/NetMgr/NetMgr.cpp	1		0	919ef9937777	keep	renamed from initializer g_unclassifiedProviderGuid. GUID bytes
+initializer:c:@g_directPlayIpxProviderGuid	initializer	initializer g_directPlayIpxProviderGuid	GUID	0,104,134,169,170,205,227,4559,40236,1750844416	11	src/NetMgr/NetMgr.cpp	1		0	611036d12314	keep	GUID bytes
+initializer:c:@g_directPlayModemProviderGuid	initializer	initializer g_directPlayModemProviderGuid	GUID	0,5,66,78,94,156,160,201,4559,52072,1156228960	11	src/NetMgr/NetMgr.cpp	1		0	6456a9427e65	keep	GUID bytes
+initializer:c:@g_directPlaySerialProviderGuid	initializer	initializer g_directPlaySerialProviderGuid	GUID	0,5,66,78,94,156,160,201,4559,35033,253585504	11	src/NetMgr/NetMgr.cpp	1		0	ece4c1820c62	keep	GUID bytes
+initializer:c:@g_directPlayTcpIpProviderGuid	initializer	initializer g_directPlayTcpIpProviderGuid	GUID	0,12,78,83,128,130,150,199,4559,34167,921263840	11	src/NetMgr/NetMgr.cpp	1		0	e0583fdb5f0d	keep	GUID bytes
+nodest:NetMgr.cpp:CreateSession(i32, char *, i32, const char *):trivial-function-literal	nodest	CreateSession(i32, char *, i32, const char *): trivial-function-literal		0	1	src/NetMgr/NetMgr.cpp	1		0	13c57e8328b2	keep	the terminating NUL; TRUE or FALSE of an SDK callback
+nodest:NetMgr.cpp:NetEnumSessionCallback(LPCDPSESSIONDESC2, LPDWORD, DWORD, LPVOID):trivial-function-literal	nodest	NetEnumSessionCallback(LPCDPSESSIONDESC2, LPDWORD, DWORD, LPVOID): trivial-function-literal		0	1	src/NetMgr/NetMgr.cpp	1		0	3ac9e827e4b9	keep	the terminating NUL; TRUE or FALSE of an SDK callback
 operand(<):c:NetMgr.cpp@S@CNetMgr@F@ReadProviderSelection#*$@S@HWND__#@selection	operand(<)	operand(<) ReadProviderSelection::selection	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	667c1ea73dae	auto:sign-test	
 operand(<):c:NetMgr.cpp@S@CNetMgr@F@ReadSessionSelection#*$@S@HWND__#@selection	operand(<)	operand(<) ReadSessionSelection::selection	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	91cec3557c62	auto:sign-test	
-return:c:@S@CNetMgr@F@EnumServiceProviders#I#	return	return CNetMgr::EnumServiceProviders(b32)	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	eeaa3cb2b66d	pending	
-return:c:@S@CNetMgr@F@EnumerateAllPlayers#	return	return CNetMgr::EnumerateAllPlayers()	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	3f91804d2d24	pending	
-return:c:@S@CNetMgr@F@EnumerateSessionPlayers#*$@S@CSession#l#	return	return CNetMgr::EnumerateSessionPlayers(CSession *, DWORD)	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	723ec9889ec6	pending	
-return:c:@S@CNetMgr@F@EnumerateSessions#l#l#	return	return CNetMgr::EnumerateSessions(DWORD, DWORD)	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	f38b9056cf5a	pending	
-return:c:@S@CNetMgr@F@GetCaps#*$@SA@DPCAPS#l#	return	return CNetMgr::GetCaps(LPDPCAPS, DWORD)	i32	0,1	3	src/NetMgr/NetMgr.cpp	1		0	22fb1f7bc627	pending	
-return:c:@S@CNetMgr@F@GetConnectionLatency#l#/via:CONDITIONAL_OPERATOR	return	return CNetMgr::GetConnectionLatency(DWORD) via CONDITIONAL_OPERATOR	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	a02838a442d3	pending	
-return:c:@S@CNetMgr@F@GetMaxPlayers#/via:CONDITIONAL_OPERATOR	return	return CNetMgr::GetMaxPlayers() via CONDITIONAL_OPERATOR	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	ea5511ba0c6d	pending	
-return:c:@S@CNetMgr@F@GetPlayerCaps#*$@S@CPlayer#*$@SA@DPCAPS#l#	return	return CNetMgr::GetPlayerCaps(CPlayer *, LPDPCAPS, DWORD)	i32	0,1	5	src/NetMgr/NetMgr.cpp	1		0	bfcb52129ffe	pending	
-return:c:@S@CNetMgr@F@Initialize#*v#$@S@_GUID#	return	return CNetMgr::Initialize(void *, GUID)	i32	0,1	3	src/NetMgr/NetMgr.cpp	1		0	b644a18be276	pending	
-return:c:@S@CNetMgr@F@InitializeFromProvider#*$@S@CNetProviderNode#$@S@_GUID#	return	return CNetMgr::InitializeFromProvider(CNetProviderNode *, GUID)	i32	0,1	4	src/NetMgr/NetMgr.cpp	1		0	80e1def8196f	pending	
-return:c:@S@CNetMgr@F@ReadProviderSelection#*$@S@HWND__#	return	return CNetMgr::ReadProviderSelection(HWND)	i32	0	6	src/NetMgr/NetMgr.cpp	1		0	717c0c6f3b83	pending	
-return:c:@S@CNetMgr@F@ReadSessionSelection#*$@S@HWND__#	return	return CNetMgr::ReadSessionSelection(HWND)	i32	0	6	src/NetMgr/NetMgr.cpp	1		0	38873c539a2c	pending	
-return:c:@S@CNetMgr@F@RemovePlayer#*$@S@CPlayer#	return	return CNetMgr::RemovePlayer(CPlayer *)	i32	0,1	2	src/NetMgr/NetMgr.cpp	1		0	eda2796f1403	pending	
-return:c:@S@CNetMgr@F@RemovePlayerById#l#	return	return CNetMgr::RemovePlayerById(DPID)	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	d15cebb0a196	pending	
-return:c:@S@CNetMgr@F@RemoveSessionListing#*$@S@CSession#	return	return CNetMgr::RemoveSessionListing(CSession *)	i32	0,1	2	src/NetMgr/NetMgr.cpp	1		0	aade08b49e49	pending	
-return:c:NetMgr.cpp@F@PlayerIdOf#*$@S@CPlayer#/via:CONDITIONAL_OPERATOR	return	return PlayerIdOf(CPlayer *) via CONDITIONAL_OPERATOR	DPID	0	1	src/NetMgr/NetMgr.cpp	1		0	2b4f630c3d5f	pending	
-value:c:@S@CPlayer@F@Initialize#l#*1C#S0_#l#	value	value CPlayer::Initialize(DPID, const char *, const char *, DWORD)	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	2666de79bcd7	pending	
-value:c:@S@CSession@F@Initialize#*1$@SA@DPSESSIONDESC2#	value	value CSession::Initialize(LPCDPSESSIONDESC2)	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	a701418bf913	pending	
-value:c:NetMgr.cpp@F@NetEnumProviderCallback#*$@S@_GUID#*C#l#l#*v#@hr	value	value NetEnumProviderCallback::hr	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	c0162762d04b	pending	
-value:c:NetMgr.cpp@S@CNetMgr@F@AddPlayer#l#*1C#S0_#l#@hr	value	value AddPlayer::hr	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	f39478455082	pending	
-value:c:NetMgr.cpp@S@CNetMgr@F@CreatePlayer#*1C#S0_#*v#@hr	value	value CreatePlayer::hr	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	83355b22f4d0	pending	
-value:c:NetMgr.cpp@S@CNetMgr@F@CreateSession#I#*C#I#*1C#@descriptionSize	value	value CreateSession::descriptionSize	DWORD	0	2	src/NetMgr/NetMgr.cpp	1		0	19b6f92e3150	pending	
-value:c:NetMgr.cpp@S@CNetMgr@F@CreateSession#I#*C#I#*1C#@hr	value	value CreateSession::hr	i32	0	2	src/NetMgr/NetMgr.cpp	1		0	660b11cca76c	pending	
-value:c:NetMgr.cpp@S@CNetMgr@F@EnumServiceProviders#I#@hr	value	value EnumServiceProviders::hr	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	f2624b8de17c	pending	
-value:c:NetMgr.cpp@S@CNetMgr@F@EnumerateAllPlayers#@hr	value	value EnumerateAllPlayers::hr	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	5974940ae756	pending	
-value:c:NetMgr.cpp@S@CNetMgr@F@EnumerateSessionPlayers#*$@S@CSession#l#@hr	value	value EnumerateSessionPlayers::hr	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	242de940354b	pending	
-value:c:NetMgr.cpp@S@CNetMgr@F@GetMaxPlayers#@ok	value	value GetMaxPlayers::ok	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	f95c976b02dc	pending	
-value:c:NetMgr.cpp@S@CNetMgr@F@GetPlayerNodeData#l#@dataSize	value	value GetPlayerNodeData::dataSize	DWORD	4	1	src/NetMgr/NetMgr.cpp	1		0	bd092129f807	pending	
-value:c:NetMgr.cpp@S@CNetMgr@F@Initialize#*v#$@S@_GUID#@hr	value	value Initialize::hr	i32	0	2	src/NetMgr/NetMgr.cpp	1		0	f87bccc6a5d2	pending	
-value:c:NetMgr.cpp@S@CNetMgr@F@InitializeFromProvider#*$@S@CNetProviderNode#$@S@_GUID#@hr	value	value InitializeFromProvider::hr	i32	0	2	src/NetMgr/NetMgr.cpp	1		0	8008889a72c0	pending	
-value:c:NetMgr.cpp@S@CNetMgr@F@JoinSessionAndCreatePlayer#*$@S@CSession#*1C#S2_#*v#@hr	value	value JoinSessionAndCreatePlayer::hr	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	5d65f68bb84e	pending	
-value:c:NetMgr.cpp@S@CNetMgr@F@ReadProviderSelection#*$@S@HWND__#@itemData	value	value ReadProviderSelection::itemData	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	b46b7d0806cc	pending	
-value:c:NetMgr.cpp@S@CNetMgr@F@ReadSessionSelection#*$@S@HWND__#@itemData	value	value ReadSessionSelection::itemData	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	56057d731ea2	pending	
-return:c:@S@CNetProviderNode@F@IsIpxProvider#	return	return CNetProviderNode::IsIpxProvider()	i32	0	1	src/NetMgr/NetMgrNodes.cpp	1		0	d49274be1f98	pending	
-return:c:@S@CNetProviderNode@F@IsModemProvider#	return	return CNetProviderNode::IsModemProvider()	i32	0	1	src/NetMgr/NetMgrNodes.cpp	1		0	de76de71848c	pending	
-return:c:@S@CNetProviderNode@F@IsSerialProvider#	return	return CNetProviderNode::IsSerialProvider()	i32	0	1	src/NetMgr/NetMgrNodes.cpp	1		0	868664cb9214	pending	
-return:c:@S@CNetProviderNode@F@IsTcpIpProvider#	return	return CNetProviderNode::IsTcpIpProvider()	i32	0	1	src/NetMgr/NetMgrNodes.cpp	1		0	88e19d24e499	pending	
-return:c:@S@CNetProviderNode@F@MatchesUnclassifiedProvider#	return	return CNetProviderNode::MatchesUnclassifiedProvider()	i32	0	1	src/NetMgr/NetMgrNodes.cpp	1		0	81e4d474495b	pending	
-return:c:@S@CPlayer@F@Initialize#l#*1C#S0_#l#	return	return CPlayer::Initialize(DPID, const char *, const char *, DWORD)	i32	1	1	src/NetMgr/NetMgrNodes.cpp	1		0	1e60daac0064	pending	
-return:c:@S@CSession@F@Initialize#*1$@SA@DPSESSIONDESC2#	return	return CSession::Initialize(LPCDPSESSIONDESC2)	i32	0,1	2	src/NetMgr/NetMgrNodes.cpp	1		0	e0f3a1652a45	pending	
-value:c:@S@CPlayer@FI@m_reserved1c	value	value CPlayer::m_reserved1c	i32	0	1	src/NetMgr/NetMgrNodes.cpp	1		0	c3cdb0fc6051	pending	
-value:c:@SA@DPSESSIONDESC2@FI@dwSize	value	value DPSESSIONDESC2::dwSize	DWORD	0	1	src/NetMgr/NetMgrNodes.cpp	1		0	572de5918f6e	pending	
-value:c:@SA@DPSESSIONDESC2@Ua@FI@lpszPasswordA/via:+[1]	value	value (anonymous union at build/clangd/inc-lower/dx/dplay.h)::lpszPasswordA via +[1]	LPSTR	8	1	src/NetMgr/NetMgrNodes.cpp	1		0	7da936321c81	pending	
-value:c:@SA@DPSESSIONDESC2@Ua@FI@lpszSessionNameA/via:+[1]	value	value (anonymous union at build/clangd/inc-lower/dx/dplay.h)::lpszSessionNameA via +[1]	LPSTR	8	1	src/NetMgr/NetMgrNodes.cpp	1		0	cccc7c958f7b	pending	
-extent:c:@g_szCode	extent	extent g_szCode	char[64]	64	1	src/NetMgr/NetMgrReportError.cpp	1		0	0a4d77124677	pending	
-extent:c:@g_szMsg	extent	extent g_szMsg	char[256]	256	1	src/NetMgr/NetMgrReportError.cpp	1		0	c2e652711527	pending	
-extent:c:NetMgrReportError.cpp@S@CNetMgr@F@ReportError#*1C#I#L#*$@S@HWND__#S@szLine	extent	extent ReportError::szLine	char[512]	512	1	src/NetMgr/NetMgrReportError.cpp	1		0	d36d74f69d39	pending	
-operand(<=):c:NetMgrReportError.cpp@S@CNetMgr@F@ReportError#*1C#I#L#*$@S@HWND__#S@line	operand(<=)	operand(<=) ReportError::line	i32	0	2	src/NetMgr/NetMgrReportError.cpp	1		0	dbe6a246b78b	auto:sign-test	
-value:c:@g_code	value	value g_code	i32	0	1	src/NetMgr/NetMgrReportError.cpp	1		0	8fc7279abdd1	pending	
-value:c:@g_hr	value	value g_hr	HRESULT	0	1	src/NetMgr/NetMgrReportError.cpp	1		0	1453fb31ccb6	pending	
+return:c:@S@CNetMgr@F@GetConnectionLatency#l#/via:CONDITIONAL_OPERATOR	return	return CNetMgr::GetConnectionLatency(DWORD) via CONDITIONAL_OPERATOR	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	a02838a442d3	keep	no latency known: the capabilities could not be read
+return:c:@S@CNetMgr@F@GetMaxPlayers#/via:CONDITIONAL_OPERATOR	return	return CNetMgr::GetMaxPlayers() via CONDITIONAL_OPERATOR	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	ea5511ba0c6d	count/size	a number of players
+return:c:@S@CNetMgr@F@ReadProviderSelection#*$@S@HWND__#	return	return CNetMgr::ReadProviderSelection(HWND)	i32	0	6	src/NetMgr/NetMgr.cpp	1		0	717c0c6f3b83	keep	no selection; the function returns the node as an integer, see the proposals
+return:c:@S@CNetMgr@F@ReadSessionSelection#*$@S@HWND__#	return	return CNetMgr::ReadSessionSelection(HWND)	i32	0	6	src/NetMgr/NetMgr.cpp	1		0	38873c539a2c	keep	no selection; the function returns the node as an integer, see the proposals
+return:c:NetMgr.cpp@F@PlayerIdOf#*$@S@CPlayer#/via:CONDITIONAL_OPERATOR	return	return PlayerIdOf(CPlayer *) via CONDITIONAL_OPERATOR	DPID	0	1	src/NetMgr/NetMgr.cpp	1		0	2b4f630c3d5f	keep	DirectPlay's id for no player: DPID_SYSMSG and DPID_ALLPLAYERS are both 0, neither is meant
+value:c:NetMgr.cpp@S@CNetMgr@F@CreatePlayer#*1C#S0_#*v#@hr	value	value CreatePlayer::hr	HRESULT	0	2	src/NetMgr/NetMgr.cpp	1	NULL=0	1	757ba9641ef5	sdk:DP_OK	compared with DP_OK
+value:c:NetMgr.cpp@S@CNetMgr@F@CreateSession#I#*C#I#*1C#@descriptionSize	value	value CreateSession::descriptionSize	DWORD	0	2	src/NetMgr/NetMgr.cpp	1		0	19b6f92e3150	count/size	bytes
+value:c:NetMgr.cpp@S@CNetMgr@F@Initialize#*v#$@S@_GUID#@hr	value	value Initialize::hr	HRESULT	0	1	src/NetMgr/NetMgr.cpp	1	NULL=0	1	a17b562d3149	sdk:DP_OK	compared with DP_OK
+value:c:NetMgr.cpp@S@CNetMgr@F@ReadProviderSelection#*$@S@HWND__#@itemData	value	value ReadProviderSelection::itemData	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	b46b7d0806cc	keep	an empty item; the other value is LB_ERR
+value:c:NetMgr.cpp@S@CNetMgr@F@ReadSessionSelection#*$@S@HWND__#@itemData	value	value ReadSessionSelection::itemData	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	56057d731ea2	keep	an empty item; the other value is LB_ERR
+value:c:@S@CPlayer@FI@m_reserved1c	value	value CPlayer::m_reserved1c	i32	0	1	src/NetMgr/NetMgrNodes.cpp	1		0	c3cdb0fc6051	keep	cleared and never read
+value:c:@SA@DPSESSIONDESC2@FI@dwSize	value	value DPSESSIONDESC2::dwSize	DWORD	0	1	src/NetMgr/NetMgrNodes.cpp	1		0	572de5918f6e	count/size	bytes; 0 marks the freed description
+value:c:@SA@DPSESSIONDESC2@Ua@FI@lpszPasswordA/via:+[1]	value	value (anonymous union at build/clangd/inc-lower/dx/dplay.h)::lpszPasswordA via +[1]	LPSTR	8	1	src/NetMgr/NetMgrNodes.cpp	1		0	7da936321c81	count/size	slack behind the copied string
+value:c:@SA@DPSESSIONDESC2@Ua@FI@lpszSessionNameA/via:+[1]	value	value (anonymous union at build/clangd/inc-lower/dx/dplay.h)::lpszSessionNameA via +[1]	LPSTR	8	1	src/NetMgr/NetMgrNodes.cpp	1		0	cccc7c958f7b	count/size	slack behind the copied string
+extent:c:@g_szCode	extent	extent g_szCode	char[64]	64	1	src/NetMgr/NetMgrReportError.cpp	1		0	0a4d77124677	count/size	text buffer
+extent:c:NetMgrReportError.cpp@S@CNetMgr@F@ReportError#*1C#I#L#*$@S@HWND__#S@szLine	extent	extent ReportError::szLine	char[512]	512	1	src/NetMgr/NetMgrReportError.cpp	1		0	d36d74f69d39	count/size	text buffer
+extent:c:NetMgrReportError.cpp@s_szMsg	extent	extent s_szMsg	char[256]	256	1	src/NetMgr/NetMgrReportError.cpp	1		0	ad625e857390	count/size	text buffer
+operand(>):c:NetMgrReportError.cpp@S@CNetMgr@F@ReportError#*1C#I#L#*$@S@HWND__#S@line	operand(>)	operand(>) ReportError::line	i32	0	2	src/NetMgr/NetMgrReportError.cpp	1		0	05596637f81e	auto:sign-test	
+value:c:@g_code	value	value g_code	i32	0	1	src/NetMgr/NetMgrReportError.cpp	1		0	8fc7279abdd1	keep	no error yet
 call:c:@F@RegCreateKeyExA:argument:3	call	call RegCreateKeyExA(HKEY, LPCSTR, DWORD, LPSTR, DWORD, REGSAM, LPSECURITY_ATTRIBUTES, PHKEY, LPDWORD):argument:3	DWORD	0	1	src/RegMgr/RegMgr.cpp	1		0	8242c59be902	pending	
 call:c:@F@RegQueryValueExA:argument:3	call	call RegQueryValueExA(HKEY, LPCSTR, LPDWORD, LPDWORD, LPBYTE, LPDWORD):argument:3	LPDWORD	0	3	src/RegMgr/RegMgr.cpp	1		0	57188d4b5fec	auto:proven-replacement	
 call:c:@F@RegSetValueExA:argument:3	call	call RegSetValueExA(HKEY, LPCSTR, DWORD, DWORD, const BYTE *, DWORD):argument:3	DWORD	0	3	src/RegMgr/RegMgr.cpp	1		0	b10b688bde8f	pending	
@@ -6091,7 +5879,6 @@ return:c:@S@CRezFileDirectoryEmulation@F@Write#l#l#l#*v#	return	return CRezFileD
 return:c:@S@CRezFileSingleFile@F@Read#l#l#l#*v#	return	return CRezFileSingleFile::Read(DWORD, DWORD, DWORD, void *)	DWORD	0	3	src/RezMgr/rezfile.cpp	1		0	5381f283b450	pending	
 return:c:@S@CRezFileSingleFile@F@Write#l#l#l#*v#	return	return CRezFileSingleFile::Write(DWORD, DWORD, DWORD, void *)	DWORD	0	3	src/RezMgr/rezfile.cpp	1		0	775317a1075e	pending	
 unparsed:rezfile.cpp	unparsed	src/RezMgr/rezfile.cpp		0	1	src/RezMgr/rezfile.cpp	1		0	0778eedf3159	pending	
-value:c:@F@fclose	value	value fclose(FILE *)	int	0	1	src/RezMgr/rezfile.cpp	1		0	04a8f16a38a6	pending	
 value:c:@F@fflush	value	value fflush(FILE *)	int	0	1	src/RezMgr/rezfile.cpp	1		0	2dddc1cfacc6	pending	
 value:c:@F@fseek	value	value fseek(FILE *, long, int)	int	0	5	src/RezMgr/rezfile.cpp	2		0	ee9aa35951a0	pending	
 value:c:@F@ftell/via:UNARY_OPERATOR	value	value ftell(FILE *) via UNARY_OPERATOR	long	-1	1	src/RezMgr/rezfile.cpp	1		0	742a7da90631	pending	
