@@ -14,15 +14,15 @@ public:
     CCreditsState() {
         m_flashColor = 0;
         m_flashTimer = 0;
-        m_fadeCountdown = 0;
-        m_fxEnabled = false;
-        m_scrollReseedTimer = 0;
-        m_scrollAccum = 0;
-        m_scrollStep = 0;
+        m_danceTextTimer = 0;
+        m_cheatEnabled = false;
+        m_scrollTime = 0;
+        m_scrollOffset = 0;
+        m_scrollSpeed = 0;
         m_scrollRect.SetRect(0, 0, 0x280, 0x1e0);
         m_drawRect.SetRect(0, 0, 0x280, 0x1e0);
         m_reserved20c = 1;
-        m_videoHandle = NULL;
+        m_smackMgr = NULL;
         m_videoPlaying = false;
         m_musicStarted = false;
     }
@@ -63,20 +63,20 @@ public:
     b32 m_musicStarted;
     i32 m_flashColor;
     i32 m_flashTimer;
-    i32 m_fadeCountdown;
-    b32 m_fxEnabled;
+    i32 m_danceTextTimer;
+    b32 m_cheatEnabled;
 
     CRect m_scrollRect;
     CRect m_drawRect;
     CRgn m_clipRegion;
-    CString m_caption;
-    i32 m_scrollReseedTimer;
+    CString m_creditsText;
+    i32 m_scrollTime;
 
-    double m_scrollAccum;
-    double m_scrollStep;
+    double m_scrollOffset;
+    double m_scrollSpeed;
     b32 m_videoPlaying;
     i32 m_reserved20c; // 1 in init, 2 in credits; never read
-    CSmackMgr* m_videoHandle;
+    CSmackMgr* m_smackMgr;
 
     i32 InitAttractTitle();
 

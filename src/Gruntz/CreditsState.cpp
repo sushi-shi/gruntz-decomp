@@ -62,8 +62,8 @@ b32 CCreditsState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousSta
 
     m_flashColor = 0;
     m_flashTimer = 0;
-    m_fadeCountdown = 0;
-    m_fxEnabled = false;
+    m_danceTextTimer = 0;
+    m_cheatEnabled = false;
     m_stateResources = m_resourceArchive->GetDirFromPath("STATEZ_CREDITZ");
     if (!m_stateResources) {
         return false;
@@ -122,9 +122,9 @@ void CCreditsState::Term() {
         m_world->GetAniMgr()->RemoveWithPrefix("CREDITZ", "_");
     }
 
-    if (m_videoHandle) {
-        delete m_videoHandle;
-        m_videoHandle = NULL;
+    if (m_smackMgr) {
+        delete m_smackMgr;
+        m_smackMgr = NULL;
     }
     CState::Term();
 }
@@ -202,7 +202,7 @@ b32 CCreditsState::OnUpdate() {
         m_musicStarted = true;
     }
 
-    if (m_fxEnabled) {
+    if (m_cheatEnabled) {
         CMidi* monolithSequence = GetGameManager()->GetMidiMgr()->FindSequence("MONOLITH");
         if (monolithSequence && !monolithSequence->IsPlaying()) {
             ToggleCheat();
@@ -316,22 +316,22 @@ b32 CCreditsState::UpdateCredits() {
 
     CDirectDrawSurface* surface = m_world->GetPageMgr()->GetBackPage()->GetSurface();
 
-    CountDown(m_scrollReseedTimer, g_frameDelta);
-    if (m_fxEnabled != false) {
+    CountDown(m_scrollTime, g_frameDelta);
+    if (m_cheatEnabled != false) {
         CountDown(m_flashTimer, g_frameDelta);
-        CountDown(m_fadeCountdown, g_frameDelta);
+        CountDown(m_danceTextTimer, g_frameDelta);
     }
 
-    double step = g_frameDelta * m_scrollStep * 0.001;
-    m_scrollAccum += step;
+    double step = g_frameDelta * m_scrollSpeed * 0.001;
+    m_scrollOffset += step;
     m_drawRect = m_scrollRect;
-    i32 scrolled = static_cast<i32>(m_scrollAccum);
+    i32 scrolled = static_cast<i32>(m_scrollOffset);
     m_drawRect.top -= scrolled;
     m_drawRect.bottom -= scrolled;
     if (m_drawRect.bottom < 0) {
-        m_scrollAccum = 0.0;
+        m_scrollOffset = 0.0;
         m_drawRect = m_scrollRect;
-        m_scrollReseedTimer = static_cast<i32>(s_screenHeight / s_scrollPixelsPerMs);
+        m_scrollTime = static_cast<i32>(s_screenHeight / s_scrollPixelsPerMs);
     }
 
     HDC hdc = NULL;
@@ -342,9 +342,9 @@ b32 CCreditsState::UpdateCredits() {
             SelectClipRgn(hdc, m_clipRegion);
         }
         COLORREF oldColor = SetTextColor(hdc, GetCurrentColor());
-        DrawTextA(hdc, m_caption, -1, &m_drawRect, DT_WORDBREAK | DT_EXPANDTABS);
+        DrawTextA(hdc, m_creditsText, -1, &m_drawRect, DT_WORDBREAK | DT_EXPANDTABS);
         SetTextColor(hdc, oldColor);
-        if (m_fxEnabled != false && m_fadeCountdown != 0) {
+        if (m_cheatEnabled != false && m_danceTextTimer != 0) {
             CString danceText("Now is the time at Monolith when we dance");
             RECT screenRect = {0, 0, SCREEN_W_PX, SCREEN_H_PX};
             COLORREF creditsColor = SetTextColor(hdc, RGB(255, 255, 255));
@@ -382,7 +382,7 @@ b32 CCreditsState::SetupTitle() {
         }
         memcpy(text, data, length);
         text[length] = '\0';
-        m_caption = text;
+        m_creditsText = text;
         creditsText->UnLoad();
         delete[] text;
     }
@@ -391,15 +391,19 @@ b32 CCreditsState::SetupTitle() {
     HDC hdc = NULL;
     surface->GetDirectDrawSurface()->GetDC(&hdc);
     if (hdc) {
-        i32 textHeight =
-            DrawTextA(hdc, m_caption, -1, &m_drawRect, DT_WORDBREAK | DT_EXPANDTABS | DT_CALCRECT);
+        i32 textHeight = DrawTextA(
+            hdc,
+            m_creditsText,
+            -1,
+            &m_drawRect,
+            DT_WORDBREAK | DT_EXPANDTABS | DT_CALCRECT
+        );
         m_scrollRect.SetRect(50, SCREEN_H_PX, 590, textHeight + SCREEN_H_PX);
         surface->GetDirectDrawSurface()->ReleaseDC(hdc);
     }
-    m_scrollAccum = 0.0;
-    m_scrollReseedTimer = static_cast<i32>(s_screenHeight / s_scrollPixelsPerMs);
-    m_scrollStep =
-        (s_screenHeight * 1000.0) / static_cast<double>(static_cast<u32>(m_scrollReseedTimer));
+    m_scrollOffset = 0.0;
+    m_scrollTime = static_cast<i32>(s_screenHeight / s_scrollPixelsPerMs);
+    m_scrollSpeed = (s_screenHeight * 1000.0) / static_cast<double>(static_cast<u32>(m_scrollTime));
     return true;
 }
 
@@ -415,12 +419,12 @@ b32 CCreditsState::UpdateMovie() {
         return true;
     }
     b32 finished = false;
-    if (m_videoHandle) {
+    if (m_smackMgr) {
         CPageMgr* buffers = m_world->GetPageMgr();
         CVirtPage* overlay = buffers->GetOverlayPage();
         CVirtPage* back = buffers->GetBackPage();
-        if (!m_videoHandle->PlayFrame(overlay->GetSurface()->GetDirectDrawSurface(), -1)) {
-            m_videoHandle->CloseSmacker();
+        if (!m_smackMgr->PlayFrame(overlay->GetSurface()->GetDirectDrawSurface(), -1)) {
+            m_smackMgr->CloseSmacker();
             finished = FinishState();
         }
         if (overlay && back) {
@@ -433,7 +437,7 @@ b32 CCreditsState::UpdateMovie() {
 RVA(0x00039d00, 0x8c)
 unsigned long CCreditsState::GetCurrentColor() {
     i32 color = RGB(255, 255, 255);
-    if (m_fxEnabled) {
+    if (m_cheatEnabled) {
         if (m_flashTimer == 0) {
             i32 r = GetRandom(255);
             i32 g = GetRandom(255);
@@ -450,10 +454,10 @@ unsigned long CCreditsState::GetCurrentColor() {
 
 RVA(0x00039dc0, 0x10b)
 void CCreditsState::ToggleCheat() {
-    m_fxEnabled = !m_fxEnabled;
-    if (m_fxEnabled) {
+    m_cheatEnabled = !m_cheatEnabled;
+    if (m_cheatEnabled) {
         m_flashTimer = 0;
-        m_fadeCountdown = 3000;
+        m_danceTextTimer = 3000;
         CMidi* creditsSequence = m_mgr->GetMidiMgr()->FindSequence("CREDITZ");
         if (creditsSequence != NULL && creditsSequence->IsPlaying()) {
             creditsSequence->Pause();
@@ -464,7 +468,7 @@ void CCreditsState::ToggleCheat() {
             g_gameReg->GetMidiMgr()->RestartCurrent(false);
         }
     } else {
-        m_fadeCountdown = 0;
+        m_danceTextTimer = 0;
         CMidi* currentSequence = m_mgr->GetMidiMgr()->m_currentSequence;
         CMidi* monolithSequence = g_gameReg->GetMidiMgr()->FindSequence("MONOLITH");
         if (currentSequence == monolithSequence && monolithSequence != NULL
