@@ -73,11 +73,12 @@ b32 PolyIsConvexCW(ClipVtx* verts, i32 count) {
         float y1 = v1->m_y;
         float x2 = v2->m_x;
         float y2 = v2->m_y;
-        float dx1 = x1 - x0;
-        float dy1 = y1 - y0;
-        float dx2 = x2 - x0;
-        float dy2 = y2 - y0;
-        float cross = dx1 * dy2 - dy1 * dx2;
+        float dx2, dy2, dx1, dy1;
+        dx1 = x1 - x0;
+        dy1 = y1 - y0;
+        dx2 = x2 - x0;
+        dy2 = y2 - y0;
+        float cross = (-dy1) * dx2 + dx1 * dy2;
         if (cross != 0.0f) {
             if (cross > 0.0f) {
                 sign = POLYGON_WINDING_COUNTERCLOCKWISE;
@@ -140,8 +141,8 @@ void ImageRotateBlit(
 
     ClipVtx mtx[4];
     for (i32 k = 0; k < 4; k++) {
-        mtx[k].m_x = static_cast<float>(prod[k].m_x * cs + prod[k].m_y * sn + destX);
-        mtx[k].m_y = static_cast<float>(prod[k].m_y * cs - prod[k].m_x * sn + destY);
+        mtx[k].m_x = ((prod[k].m_x * cs) + (prod[k].m_y * sn)) + destX;
+        mtx[k].m_y = ((prod[k].m_y * cs) - (prod[k].m_x * sn)) + destY;
     }
 
     mtx[0].m_u = static_cast<float>(sq[0]);
@@ -275,7 +276,6 @@ b32 ClipPolygonToRect(
     return true;
 }
 
-// @early-stop
 RVA(0x00146550, 0x4ca)
 b32 RotateRasterize(
     ClipVtx* verts,
@@ -319,13 +319,13 @@ b32 RotateRasterize(
             out->m_x = leftBound;
             out->m_y =
                 prev->m_y
-                + ((cur->m_y - prev->m_y) / (cur->m_x - prev->m_x)) * (leftBound - prev->m_x);
+                + (((cur->m_y - prev->m_y) / (cur->m_x - prev->m_x)) * (leftBound - prev->m_x));
             out->m_u =
                 prev->m_u
-                + ((cur->m_u - prev->m_u) / (cur->m_x - prev->m_x)) * (leftBound - prev->m_x);
+                + (((cur->m_u - prev->m_u) / (cur->m_x - prev->m_x)) * (leftBound - prev->m_x));
             out->m_v =
                 prev->m_v
-                + ((cur->m_v - prev->m_v) / (cur->m_x - prev->m_x)) * (leftBound - prev->m_x);
+                + (((cur->m_v - prev->m_v) / (cur->m_x - prev->m_x)) * (leftBound - prev->m_x));
             out++;
         }
         prev = cur;
@@ -348,13 +348,13 @@ b32 RotateRasterize(
             out->m_x = rightBound;
             out->m_y =
                 prev->m_y
-                + ((cur->m_y - prev->m_y) / (cur->m_x - prev->m_x)) * (rightBound - prev->m_x);
+                + (((cur->m_y - prev->m_y) / (cur->m_x - prev->m_x)) * (rightBound - prev->m_x));
             out->m_u =
                 prev->m_u
-                + ((cur->m_u - prev->m_u) / (cur->m_x - prev->m_x)) * (rightBound - prev->m_x);
+                + (((cur->m_u - prev->m_u) / (cur->m_x - prev->m_x)) * (rightBound - prev->m_x));
             out->m_v =
                 prev->m_v
-                + ((cur->m_v - prev->m_v) / (cur->m_x - prev->m_x)) * (rightBound - prev->m_x);
+                + (((cur->m_v - prev->m_v) / (cur->m_x - prev->m_x)) * (rightBound - prev->m_x));
             out++;
         }
         prev = cur;
@@ -375,12 +375,15 @@ b32 RotateRasterize(
         if ((prev->m_y >= topBound && cur->m_y < topBound)
             || (prev->m_y < topBound && cur->m_y >= topBound)) {
             out->m_y = topBound;
-            out->m_x = prev->m_x
-                       + ((cur->m_x - prev->m_x) / (cur->m_y - prev->m_y)) * (topBound - prev->m_y);
-            out->m_u = prev->m_u
-                       + ((cur->m_u - prev->m_u) / (cur->m_y - prev->m_y)) * (topBound - prev->m_y);
-            out->m_v = prev->m_v
-                       + ((cur->m_v - prev->m_v) / (cur->m_y - prev->m_y)) * (topBound - prev->m_y);
+            out->m_x =
+                prev->m_x
+                + (((cur->m_x - prev->m_x) / (cur->m_y - prev->m_y)) * (topBound - prev->m_y));
+            out->m_u =
+                prev->m_u
+                + (((cur->m_u - prev->m_u) / (cur->m_y - prev->m_y)) * (topBound - prev->m_y));
+            out->m_v =
+                prev->m_v
+                + (((cur->m_v - prev->m_v) / (cur->m_y - prev->m_y)) * (topBound - prev->m_y));
             out++;
         }
         prev = cur;
@@ -403,13 +406,13 @@ b32 RotateRasterize(
             out->m_y = bottomBound;
             out->m_x =
                 prev->m_x
-                + ((cur->m_x - prev->m_x) / (cur->m_y - prev->m_y)) * (bottomBound - prev->m_y);
+                + (((cur->m_x - prev->m_x) / (cur->m_y - prev->m_y)) * (bottomBound - prev->m_y));
             out->m_u =
                 prev->m_u
-                + ((cur->m_u - prev->m_u) / (cur->m_y - prev->m_y)) * (bottomBound - prev->m_y);
+                + (((cur->m_u - prev->m_u) / (cur->m_y - prev->m_y)) * (bottomBound - prev->m_y));
             out->m_v =
                 prev->m_v
-                + ((cur->m_v - prev->m_v) / (cur->m_y - prev->m_y)) * (bottomBound - prev->m_y);
+                + (((cur->m_v - prev->m_v) / (cur->m_y - prev->m_y)) * (bottomBound - prev->m_y));
             out++;
         }
         prev = cur;
