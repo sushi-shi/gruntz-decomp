@@ -18,22 +18,19 @@ extern const u32 g_defaultMaxStep;
 
 class CMovingLogic : public CUserLogic {
 public:
+    RVA(0x00013940, 0x1e1)
+    CMovingLogic() {}
+    CMovingLogic(CDynamic* owner);
+
     virtual i32 Archive(CArchiver*, i32, u32, long) OVERRIDE;
     RVA(0x00013bb0, 0x4)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_NONE;
     }
 
-    RVA(0x00013c70, 0x47)
-    virtual void PostprocessState(char* name) OVERRIDE {
-        CUserLogic::PostprocessState(name);
-        Move();
-    }
+    virtual ~CMovingLogic() OVERRIDE {}
 
-public:
-    RVA(0x00013940, 0x1e1)
-    CMovingLogic() {}
-    CMovingLogic(CDynamic* owner);
+    virtual void PostprocessState(char* name) OVERRIDE;
 
     virtual void Move();
 
@@ -46,6 +43,12 @@ public:
     GZ_ENUM_STORAGE(MoveResultFlags, i32) m_collisionFlags;
     GZ_ENUM_STORAGE(MoveRequestFlags, i32) m_moveFlags;
 };
+
+RVA(0x00013c70, 0x47)
+inline void CMovingLogic::PostprocessState(char* name) {
+    CUserLogic::PostprocessState(name);
+    Move();
+}
 
 inline CMovingLogic::CMovingLogic(CDynamic* owner) : CUserLogic(owner) {
     i32 minX = m_logicRecord->m_minX;
