@@ -163,11 +163,6 @@ const double s_slopePosTwo = 2.0;
 DATA(0x001e9768)
 const double s_slopeNegTwo = -2.0;
 
-i32 g_movingSeed;
-
-DATA(0x002455b0)
-b32 g_traitorMode;
-
 RVA(0x00047a10, 0x770)
 CGrunt::CGrunt(CDynamic* owner) : CMovingLogic(owner, CMovingLogic::GRUNT_SCALE), CWapX(owner) {
     m_facing = S;

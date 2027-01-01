@@ -75,8 +75,7 @@
 55	brickzload	0x000810f0	0x00081b70	cmdline	Gruntz	1	thunk(1),xcu:649	pool-region
 56	brickz	0x00081e10	0x000823cc	cmdline	Gruntz	3	thunk(3)
 57	gruntzmapmgr	0x00082430	0x00082673	cmdline	Gruntz	2	thunk(2)
-60	gruntzmgr	0x000826a0	0x00093ce7	cmdline	Gruntz	66	thunk(66),xcu:660
-61	levelrezpath	0x00093d40	0x000941b3	cmdline	Gruntz	1	thunk(1)
+60	gruntzmgr	0x000826a0	0x00094357	cmdline	Gruntz	69	thunk(69),xcu:660
 62	gruntzwnd	0x00094640	0x00094d65	cmdline	Gruntz	27	thunk(27),xcu:685
 63	helpstate	0x00095090	0x00095464	cmdline	Gruntz	9	thunk(9),xcu:696
 64	ingameicon	0x00095750	0x00099b46	cmdline	Gruntz	22	thunk(22),xcu:707

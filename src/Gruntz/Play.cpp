@@ -204,9 +204,6 @@ char* g_difficultyNames[] = {"Easy", "Normal", "Hard"};
 DATA(0x0024c3f0)
 b32 g_playerColorAvailable[TINT_COUNT];
 
-DATA(0x002455f0)
-b32 g_levelBias100 = false;
-
 DATA(0x0024c020)
 char g_customLevelText[0x200];
 

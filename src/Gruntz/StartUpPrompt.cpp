@@ -17,9 +17,6 @@ typedef enum StartUpStringId {
     IDS_RUN_IN_SPAWN_MODE = 0x8021,
 } StartUpStringId;
 
-DATA(0x002455ec)
-b32 g_cdPromptResult = false;
-
 RVA(0x0001f9b0, 0x2d2)
 b32 StartUpPrompt(HWND hWnd) {
     if (IsGruntzCDInAnyDrive()) {

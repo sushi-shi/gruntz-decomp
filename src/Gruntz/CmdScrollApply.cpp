@@ -124,11 +124,6 @@ void StartScreenShake(
     g_screenShakeMinDelayMs = minDelayMs;
     g_screenShakeMaxDelayMs = maxDelayMs;
 }
-DATA(0x002452a4)
-i32 g_screenShakeAmplitudeX;
-
-DATA(0x002452cc)
-i32 g_screenShakeAmplitudeY;
 
 DATA(0x0024c27c)
 CLevelPlane* g_backView;

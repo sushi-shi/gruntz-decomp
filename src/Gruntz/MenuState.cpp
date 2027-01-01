@@ -54,9 +54,6 @@
 #include <stdio.h>
 #include <string.h>
 
-DATA(0x00245574)
-CInputDeviceGroup* g_joystickDevices = NULL;
-
 RVA(0x0008ce60, 0x55)
 CMenuState::~CMenuState() {
     Term();

@@ -81,12 +81,6 @@
 #include <string.h>
 #include <windowsx.h>
 
-DATA(0x00245550)
-i32 g_cfgWord;
-
-DATA(0x002455fc)
-i32 g_battlezTurnPlayerIndex = 0;
-
 GZ_ENUM_CONST_BEGIN(NetSentinels)
     NET_SERVICE_NONE = 999,
     NET_PLAYER_ID_NONE = -999,

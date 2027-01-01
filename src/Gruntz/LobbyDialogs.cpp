@@ -20,12 +20,6 @@
 #include <stdio.h>
 #include <string.h>
 
-namespace NetLobby {
-
-    DATA(0x0024557c)
-    HWND g_curDlg;
-} // namespace NetLobby
-
 DATA(0x002496ac)
 CMulti* g_currentMulti;
 

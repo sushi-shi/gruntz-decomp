@@ -67,6 +67,7 @@
 #include <Gruntz/HelpState.h>
 #include <Gruntz/InputDeviceGroup.h>
 #include <Gruntz/InputDeviceSel.h>
+#include <Gruntz/LevelArea.h>
 #include <Gruntz/LevelCollisionInline.h>
 #include <Gruntz/LightMgr.h>
 #include <Gruntz/LoadGameMenu.h>
@@ -170,10 +171,17 @@ RVA_DYNINIT(0x00082b60, 0xa, g_buteMgr)
 DATA(0x002453d8)
 CButeMgr g_buteMgr;
 
+DATA(0x002452a4)
+i32 g_screenShakeAmplitudeX;
+DATA(0x002452cc)
+i32 g_screenShakeAmplitudeY;
 DATA(0x00245508)
 i32 g_screenShakeMinDelayMs;
 DATA(0x0024550c)
 i32 g_screenShakeMaxDelayMs;
+
+DATA(0x00245510)
+FILE* g_logFile;
 
 RVA_DYNINIT(0x00082b80, 0xa, g_sDebug1)
 RVA_DYNINIT(0x00082ba0, 0xa, g_sDebug1)
@@ -232,9 +240,9 @@ DATA(0x00245520)
 CString g_sDebug8;
 
 DATA(0x00245534)
-i32 g_attractStateCount = 0;
+i32 g_attractStateCount;
 DATA(0x0024553c)
-GruntDeathType g_nHazardDeath = DEATH_DROP;
+GruntDeathType g_nHazardDeath;
 
 RVA_DYNINIT(0x00082f80, 0xa, g_coordPool)
 RVA_DYNINIT(0x00082fa0, 0x17, g_coordPool)
@@ -242,6 +250,9 @@ RVA_DYNINIT(0x00082fd0, 0xe, g_coordPool)
 RVA_DYNINIT(0x00082ff0, 0x2f, g_coordPool)
 DATA(0x00245540)
 FreeNodePool<Coord> g_coordPool;
+
+DATA(0x00245550)
+i32 g_cfgWord;
 
 DATA(0x002452d8)
 char g_msgScratch[256];
@@ -271,29 +282,22 @@ i32 g_debugGruntMoveBottom;
 DATA(0x00245568)
 i32 g_nGAIType;
 
-DATA(0x002455e8)
-b32 g_monolithOverlayVisible;
-
 DATA(0x0024556c)
 CGruntzMgr* g_gameReg = NULL;
 
-DATA(0x002455a4)
-u32 g_gruntDestruction;
-DATA(0x002455a8)
-u32 g_gruntCreation;
-DATA(0x002455ac)
-u32 g_gooPuddlez;
-DATA(0x002455f8)
-u32 g_explosionz;
-DATA(0x00245600)
-u32 g_resolutionChanged;
-DATA(0x002455f4)
-DebugDisplayFlags g_debugDisplayFlags;
-
 DATA(0x00245570)
 CDirectInputMgr* g_inputMgr = NULL;
+DATA(0x00245574)
+CInputDeviceGroup* g_joystickDevices = NULL;
 DATA(0x00245578)
 CControlMgr* g_gameplayInput = NULL;
+
+namespace NetLobby {
+
+    DATA(0x0024557c)
+    HWND g_curDlg = NULL;
+} // namespace NetLobby
+
 DATA(0x00245580)
 i32 g_lastNow = 0;
 DATA(0x00245584)
@@ -312,6 +316,15 @@ DATA(0x0024559c)
 i32 g_period400CountdownMs = 0;
 DATA(0x002455a0)
 i32 g_period500CountdownMs = 0;
+
+DATA(0x002455a4)
+u32 g_gruntDestruction = 0;
+DATA(0x002455a8)
+u32 g_gruntCreation = 0;
+DATA(0x002455ac)
+u32 g_gooPuddlez = 0;
+DATA(0x002455b0)
+b32 g_traitorMode = false;
 
 DATA(0x0020fa70)
 i32 g_localVersion = 1;
@@ -423,6 +436,20 @@ DATA(0x002455e0)
 b32 g_enableTrueColor = false;
 DATA(0x002455e4)
 b32 g_enableEmulation = false;
+DATA(0x002455e8)
+b32 g_monolithOverlayVisible = false;
+DATA(0x002455ec)
+b32 g_cdPromptResult = false;
+DATA(0x002455f0)
+b32 g_levelBias100 = false;
+DATA(0x002455f4)
+DebugDisplayFlags g_debugDisplayFlags = DEBUG_DISPLAY_NONE;
+DATA(0x002455f8)
+u32 g_explosionz = 0;
+DATA(0x002455fc)
+i32 g_battlezTurnPlayerIndex = 0;
+DATA(0x00245600)
+u32 g_resolutionChanged = 0;
 
 RVA(0x00083360, 0xb2)
 CGruntzMgr::~CGruntzMgr() {
@@ -4825,6 +4852,116 @@ i32 CGruntzMgr::IsCustomBattlezLevel(CString path) {
         }
     }
     return 0;
+}
+
+// @early-stop
+RVA(0x00093d40, 0x473)
+unsigned long CGruntzMgr::GetLevelCRC(
+    b32 useDirectLevelReference,
+    b32 isBattlez,
+    b32 isCustom,
+    i32 levelId,
+    CString levelName
+) {
+    if (isCustom != false) {
+        WwdHeader buf;
+        CFile file;
+        CString path;
+        if (useDirectLevelReference == false && isBattlez == false) {
+            path = "custom\\" + levelName;
+        } else {
+            path = levelName;
+        }
+        if (file.Open(path, CFile::modeRead, NULL)) {
+            if (file.GetLength() < sizeof(buf)) {
+                file.Close();
+            } else {
+                file.Read(&buf, sizeof(buf));
+                file.Close();
+                return buf.m_checksum;
+            }
+        }
+        return 0;
+    }
+
+    if (useDirectLevelReference == false) {
+        if (isBattlez != false) {
+            WwdHeader buf;
+            CRezDir* node = m_resourceArchive->GetDirFromPath("GAME_BATTLEZ");
+            if (node == NULL) {
+                return 0;
+            }
+            CRezItm* sub = node->GetRez(levelName, REZ_TAG_WWD);
+            if (sub == NULL) {
+                return 0;
+            }
+            u8* parsed = sub->Load();
+            if (parsed == NULL) {
+                return 0;
+            }
+            memcpy(&buf, parsed, sizeof(buf));
+            sub->UnLoad();
+            return buf.m_checksum;
+        } else {
+            WwdHeader buf;
+            CRezDir* node = m_resourceArchive->GetDirFromPath("GAME_MULTI");
+            if (node == NULL) {
+                return 0;
+            }
+            CRezItm* sub = node->GetRez(levelName, REZ_TAG_WWD);
+            if (sub == NULL) {
+                return 0;
+            }
+            u8* parsed = sub->Load();
+            if (parsed == NULL) {
+                return 0;
+            }
+            memcpy(&buf, parsed, sizeof(buf));
+            sub->UnLoad();
+            return buf.m_checksum;
+        }
+    } else {
+        WwdHeader buf;
+        char scratch[32];
+        sprintf(scratch, "AREA%i_WORLDZ", IDX(LevelAreaForLevel(levelId)));
+        CRezDir* node = m_resourceArchive->GetDirFromPath(scratch);
+        if (node == NULL) {
+            return 0;
+        }
+        if (levelId > 0x24) {
+            sprintf(scratch, "TRAINING%i", levelId % 0x24);
+        } else {
+            sprintf(scratch, "LEVEL%i", levelId);
+        }
+        CRezItm* sub = node->GetRez(scratch, REZ_TAG_WWD);
+        if (sub == NULL) {
+            return 0;
+        }
+        u8* parsed = sub->Load();
+        if (parsed == NULL) {
+            return 0;
+        }
+        memcpy(&buf, parsed, sizeof(buf));
+        sub->UnLoad();
+        return buf.m_checksum;
+    }
+}
+
+// @dead-code
+// Zero-ref: retail has no caller or address-taking reference.
+RVA(0x000942e0, 0x18)
+void BeginLog() {
+    g_logFile = fopen("c:\\foo.log", "wb");
+}
+
+// @dead-code
+// Zero-ref: retail has no caller or address-taking reference.
+RVA(0x00094310, 0x1d)
+void EndLog() {
+    if (g_logFile != NULL) {
+        fclose(g_logFile);
+        g_logFile = NULL;
+    }
 }
 
 RVA_COMPGEN(0x00094340, 0x17, ??0?$CArray@PAUPLAYLISTINFOSTRUCT@@PAU1@@@QAE@XZ)

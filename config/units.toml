@@ -236,13 +236,6 @@ source = "src/Gruntz/TerrainTileLoader.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
-
-[[unit]]
-unit = "levelrezpath"
-source = "src/Gruntz/LevelRezPath.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
-
 [[unit]]
 unit = "brickzload"
 source = "src/Gruntz/BrickzLoad.cpp"
