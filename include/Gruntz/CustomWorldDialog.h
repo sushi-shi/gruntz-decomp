@@ -14,10 +14,10 @@ GZ_ENUM_CONST_BEGIN(CustomWorldCtrlId)
     IDC_CUSTOM_WORLD_INFO = 0x42a
 GZ_ENUM_CONST_END(CustomWorldCtrlId)
 
-b32 LoadCustomWorldInfo(HWND hDlg);
-b32 FillLevelInfoDialog(HWND hDlg);
-b32 LoadCustomWorldSelection(HWND hDlg);
-b32 FillCustomLevelList(HWND hDlg);
+b32 InitDialog(HWND hDlg);
+b32 InitInfo(HWND hDlg);
+b32 ReadDialog(HWND hDlg);
+b32 DoInfoDialog(HWND hDlg);
 
 BOOL CALLBACK Custom_WorldDlg(HWND, UINT, WPARAM, LPARAM);
 BOOL CALLBACK Custom_WorldInfoDlg(HWND, UINT, WPARAM, LPARAM);

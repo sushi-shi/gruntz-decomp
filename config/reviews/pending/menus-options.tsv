@@ -5,8 +5,19 @@ constants	call:c:@F@ConfigureDialogScrollBar#*$@S@HWND__#I#I#I#:argument:4	keep	
 constants	call:c:@F@GetDlgItem:argument:2	enum:ConfigAudioDlgId	done: every id has its enumerator
 constants	call:c:@F@IsDlgButtonChecked:argument:2	enum:ConfigAudioDlgId	done here as in CheckDlgButton
 constants	call:c:@F@LoadVideoResolutionConfig#*$@S@HWND__#I#$@E@Resolution#:argument:2	enum:ConfigAudioDlgId	done: IDC_RESOLUTION
+constants	extent:c:CustomWorldDialog.cpp@F@Custom_WorldInfoDlg#*$@S@HWND__#i#i#L#@baseLevel	count/size	room for a printed number
+constants	extent:c:CustomWorldDialog.cpp@F@FillCustomLevelList#*$@S@HWND__#@levelName	count/size	a path buffer of 256 characters
+constants	extent:c:CustomWorldDialog.cpp@F@FillLevelInfoDialog#*$@S@HWND__#@baseLevel	count/size	room for a printed number
+constants	extent:c:CustomWorldDialog.cpp@F@LoadCustomWorldInfo#*$@S@HWND__#@directory	count/size	a path buffer of 256 characters
+constants	extent:c:CustomWorldDialog.cpp@F@LoadCustomWorldInfo#*$@S@HWND__#@levelName	count/size	a path buffer of 256 characters
+constants	extent:c:CustomWorldDialog.cpp@F@LoadCustomWorldSelection#*$@S@HWND__#@directory	count/size	a path buffer of 256 characters
+constants	extent:c:CustomWorldDialog.cpp@F@LoadCustomWorldSelection#*$@S@HWND__#@levelName	count/size	a path buffer of 256 characters
+constants	extent:c:CustomWorldDialog.cpp@S@WwdFile@F@ValidateMainBlock#$@S@CString#S@levelName	count/size	a path buffer of 256 characters
 constants	extent:c:VideoConfig.cpp@F@LoadVideoResolutionConfig#*$@S@HWND__#I#$@E@Resolution#@szCaption	count/size	room for the caption; one array now, in UpdateResCaption
 constants	extent:c:VideoConfig.cpp@F@SaveVideoResolutionConfig#*$@S@HWND__#S0_#I#I#@szCaption	count/size	room for the caption; one array now, in UpdateResCaption
+constants	index:c:CustomWorldDialog.cpp@F@FillCustomLevelList#*$@S@HWND__#@levelName/via:-[1]	count/size	the length of the extension .WWD
+constants	operand(<):c:CustomWorldDialog.cpp@S@WwdFile@F@GetMapBaseName#$@S@CString#S@length	count/size	4 is the length of the extension .WWD, 5 the shortest name with one, 1 a name without it
+constants	operand(<=):c:CustomWorldDialog.cpp@S@WwdFile@F@GetMapBaseName#$@S@CString#S@pathLength	count/size	4 is the length of the extension .WWD, 5 the shortest name with one, 1 a name without it
 constants	operand(<=):c:VideoConfig.cpp@F@ReadMenuOptionsDialog#*$@S@HWND__#@mv	keep	a percentage is at most 100
 constants	operand(<=):c:VideoConfig.cpp@F@ReadMenuOptionsDialog#*$@S@HWND__#@pv	keep	a percentage is at most 100
 constants	operand(<=):c:VideoConfig.cpp@F@ReadMenuOptionsDialog#*$@S@HWND__#@qv	keep	a percentage is at most 100
@@ -45,6 +56,12 @@ names	enumerator:AdvancedOptionsDlgId::IDC_DISABLE_MOVIE@AdvancedOptions.cpp	kee
 names	enumerator:AdvancedOptionsDlgId::IDC_DISABLE_MUSIC@AdvancedOptions.cpp	keep	named for the label of the control in Gruntz.rc (CONFIG_ADVANCED); the enum is AdvancedDlgId now
 names	enumerator:AdvancedOptionsDlgId::IDC_DISABLE_SOUND@AdvancedOptions.cpp	keep	named for the label of the control in Gruntz.rc (CONFIG_ADVANCED); the enum is AdvancedDlgId now
 names	enumerator:AdvancedOptionsDlgId::IDC_DISABLE_VIDEO@AdvancedOptions.cpp	keep	named for the label of the control in Gruntz.rc (CONFIG_ADVANCED); the enum is AdvancedDlgId now
+names	enumerator:IDC_CUSTOM_WORLD_AUTHOR	keep	our name for the control of Gruntz.rc; Get Medieval's CUSTOM_WORLD has the same ids, and 1020, 1032 and 1036 serve other dialogs there, so the original names are general ones
+names	enumerator:IDC_CUSTOM_WORLD_BASE_LEVEL	keep	our name for the control of Gruntz.rc; Get Medieval's CUSTOM_WORLD has the same ids, and 1020, 1032 and 1036 serve other dialogs there, so the original names are general ones
+names	enumerator:IDC_CUSTOM_WORLD_CREATION	keep	our name for the control of Gruntz.rc; Get Medieval's CUSTOM_WORLD has the same ids, and 1020, 1032 and 1036 serve other dialogs there, so the original names are general ones
+names	enumerator:IDC_CUSTOM_WORLD_INFO	keep	our name for the control of Gruntz.rc; Get Medieval's CUSTOM_WORLD has the same ids, and 1020, 1032 and 1036 serve other dialogs there, so the original names are general ones
+names	enumerator:IDC_CUSTOM_WORLD_LIST	keep	our name for the control of Gruntz.rc; Get Medieval's CUSTOM_WORLD has the same ids, and 1020, 1032 and 1036 serve other dialogs there, so the original names are general ones
+names	enumerator:IDC_CUSTOM_WORLD_NAME	keep	our name for the control of Gruntz.rc; Get Medieval's CUSTOM_WORLD has the same ids, and 1020, 1032 and 1036 serve other dialogs there, so the original names are general ones
 names	enumerator:VideoConfigDlgId::IDC_RESCAPTION@VideoConfig.cpp	rename:ConfigAudioDlgId::IDC_RESCAPTION	done: the enum has nine more ids now, each named for its label in Gruntz.rc
 names	file:AdvancedOptions.cpp	keep	our name; the original file name is not known
 names	file:AdvancedOptions.h	keep	our name; the original file name is not known
@@ -54,8 +71,12 @@ names	file:Wnd.h	todo	delete: done. It declared nothing and had one include
 names	function:ApplyGameOptions	rename:Audio_RestoreSettings	done: proven with the family of Audio_FillDialog; IDCANCEL calls it to put the Org values back
 names	function:ConfigureDialogScrollBar	rename:InitScrollBar	done: proven with SetScrollBarPos
 names	function:DialogInit	rename:Display_FillDialog	done: proven, the same verbs as Audio_FillDialog and Audio_ReadDialog fit both slots of VideoOptions.cpp
+names	function:FillCustomLevelList	rename:InitDialog	done: proven with InitDialog of AdvancedOptions.cpp; both it and ReadDialog fit their slots here (0.10% each)
+names	function:FillLevelInfoDialog	rename:InitInfo	done: inferred. One slot (0.17%), the only one of 1,300 verb and noun pairs that fits, and the sister of InitDialog; it fills the info fields of the selected level
 names	function:GameOptionsDlgProc	rename:Config_AudioDlg	done: proven. Get Medieval has the dialog resource CONFIG_AUDIO with the same sound and music controls, and a procedure is named after its resource (Config_DisplayDlg beside it); fits the jump table in a window of 7 buckets
 names	function:GetDialogScrollPosition	rename:GetScrollBarPos	done: proven with SetScrollBarPos
+names	function:LoadCustomWorldInfo	rename:DoInfoDialog	done: ours, after the recovered Do...Dialog of CGruntzMgr (out of place): it runs the dialog CUSTOM_WORLDINFO. Not found in 17,000 names on its slot
+names	function:LoadCustomWorldSelection	rename:ReadDialog	done: proven with InitDialog; it reads the selected level out of the list
 names	function:LoadGameOptionsToDialog	rename:Audio_FillDialog	done: proven. Fourteen names of this unit and two of VideoOptions.cpp fit together behind the dialog's short name: <Dialog>_FillDialog, _ReadDialog, _RestoreSettings, _Update<X>Controls
 names	function:LoadOptions	rename:InitDialog	done: proven. InitDialog, ReadDialog and ResetDialog(HWND...) fit three slots here (0.12, 0.17, 0.07%), two slots of CustomWorldDialog.cpp and, behind a dialog's name, four more of the save, load, audio and display dialogs
 names	function:LoadVideoResolutionConfig	rename:InitSlider	done: proven with SetScrollBarPos; the last parameter is the int position, no enum
@@ -72,6 +93,10 @@ names	function:SaveVideoResolutionConfig	rename:UpdateSlider	done: proven with S
 names	function:ScrollDialog	rename:UpdateScrollBar	done: proven with SetScrollBarPos
 names	function:SetDefaults	rename:ResetDialog	done: proven with InitDialog; the button Defaults calls it
 names	function:SetDialogScrollPosition@VideoConfig.cpp	rename:SetScrollBarPos	done: proven, six names of one pattern fit their six slots (Set/GetScrollBarPos, Init/UpdateScrollBar, Init/UpdateSlider); the control id is a UINT
+names	global:g_customLevelPath@CustomWorldDialog.cpp	keep	the full path of the level the list has selected; fits the .bss order
+names	global:g_customWorldGameWorld@CustomWorldDialog.cpp	keep	the world the dialogs validate a level with
+names	global:g_infoLevelName@CustomWorldDialog.cpp	keep	the level the info dialog shows; fits the .bss order
+names	global:g_mapNameBuf@CustomWorldDialog.cpp	keep	the buffer GetMapBaseName cuts the name in
 names	global:g_optHwndEasy@VideoConfig.cpp	rename:g_hwndEasyMode	done: control 1109, Easy Mode
 names	global:g_optHwndMidiVolume@VideoConfig.cpp	rename:g_hwndMusicVolume	done: control 1138
 names	global:g_optHwndMusic@VideoConfig.cpp	rename:g_hwndSound	done: control 1133 is the switch in the group box Sound Effectz
@@ -80,6 +105,7 @@ names	global:g_optHwndSoundVolume@VideoConfig.cpp	rename:g_hwndSoundVolume	done:
 names	global:g_optHwndSpeech@VideoConfig.cpp	rename:g_hwndMusic	done: control 1137 is the switch in the group box Music
 names	global:g_optHwndVoice@VideoConfig.cpp	rename:g_hwndVoice	done: control 1141, group box Voicez
 names	global:g_optHwndVoiceVolume@VideoConfig.cpp	rename:g_hwndVoiceVolume	done: control 1142
+names	global:g_selectedLevelName@CustomWorldDialog.cpp	keep	the level the dialog hands back; fits the .bss order
 names	global:g_unusedMusicEnabledSnapshot	rename:s_nOrgMidiPlaying	done: inferred. The stem Org of its nine neighbours and the .bss order (bucket 0x5d in 0x57 to 0x69); nothing reads it
 names	global:g_videoResolutionMode@VideoConfig.cpp	rename:g_resolution	done: the Resolution the dialog chose; GetResolution and the slider speak of the resolution
 names	global:s_registryHelper@AdvancedOptions.cpp	keep	the settings of the machine, opened for this dialog only; fits the .bss order

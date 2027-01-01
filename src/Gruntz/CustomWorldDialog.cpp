@@ -82,7 +82,7 @@ BOOL CALLBACK Custom_WorldDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)
         case WM_INITDIALOG:
             g_customLevelList = GetDlgItem(hDlg, IDC_CUSTOM_WORLD_LIST);
             if (g_customLevelList) {
-                FillCustomLevelList(hDlg);
+                InitDialog(hDlg);
             }
             return true;
         case WM_COMMAND:
@@ -91,17 +91,17 @@ BOOL CALLBACK Custom_WorldDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)
                 return true;
             }
             if (wParam == IDC_CUSTOM_WORLD_INFO) {
-                LoadCustomWorldInfo(hDlg);
+                DoInfoDialog(hDlg);
                 return true;
             }
             if (wParam == IDOK) {
-                LoadCustomWorldSelection(hDlg);
+                ReadDialog(hDlg);
                 EndDialog(hDlg, 1);
                 return true;
             }
             if (g_customLevelList != NULL && reinterpret_cast<HWND>(lParam) == g_customLevelList) {
                 if (HIWORD(wParam) == LBN_SELCHANGE) {
-                    FillLevelInfoDialog(hDlg);
+                    InitInfo(hDlg);
                     return true;
                 }
                 if (HIWORD(wParam) == LBN_DBLCLK) {
@@ -115,7 +115,7 @@ BOOL CALLBACK Custom_WorldDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)
 }
 
 RVA(0x0003af90, 0x194)
-b32 FillCustomLevelList(HWND hDlg) {
+b32 InitDialog(HWND hDlg) {
     HWND hList = GetDlgItem(hDlg, IDC_CUSTOM_WORLD_LIST);
     if (!hList) {
         return false;
@@ -148,22 +148,25 @@ b32 FillCustomLevelList(HWND hDlg) {
     return true;
 }
 
+static inline i32 LevelNumber(const char* levelName) {
+    while (*levelName && (*levelName < '0' || *levelName > '9')) {
+        levelName++;
+    }
+    return atoi(levelName);
+}
+
 RVA(0x0003b1a0, 0x118)
-b32 FillLevelInfoDialog(HWND hDlg) {
+b32 InitInfo(HWND hDlg) {
     if (!GetDlgItem(hDlg, IDC_CUSTOM_WORLD_LIST)) {
         return false;
     }
-    if (!LoadCustomWorldSelection(hDlg)) {
+    if (!ReadDialog(hDlg)) {
         return false;
     }
-    char baseLevel[0x20];
+    char baseLevel[32];
     WwdHeader info;
     if (g_gameReg->World()->GetLevel()->IsValidWwd(g_customLevelPath, &info)) {
-        char* p = info.m_levelName;
-        while (*p && (*p < '0' || *p > '9')) {
-            p++;
-        }
-        sprintf(baseLevel, "%i", atoi(p));
+        sprintf(baseLevel, "%i", LevelNumber(info.m_levelName));
         SetDlgItemTextA(hDlg, IDC_CUSTOM_WORLD_NAME, g_selectedLevelName);
         SetDlgItemTextA(hDlg, IDC_CUSTOM_WORLD_AUTHOR, info.m_author);
         SetDlgItemTextA(hDlg, IDC_CUSTOM_WORLD_BASE_LEVEL, baseLevel);
@@ -178,7 +181,7 @@ b32 FillLevelInfoDialog(HWND hDlg) {
 }
 
 RVA(0x0003b310, 0x10d)
-b32 LoadCustomWorldSelection(HWND hDlg) {
+b32 ReadDialog(HWND hDlg) {
     char levelName[256];
     char directory[256];
     HWND hList = GetDlgItem(hDlg, IDC_CUSTOM_WORLD_LIST);
@@ -192,7 +195,7 @@ b32 LoadCustomWorldSelection(HWND hDlg) {
     if (ListBox_GetText(hList, sel, levelName) == LB_ERR) {
         return false;
     }
-    if (!_getcwd(directory, 0xfe)) {
+    if (!_getcwd(directory, 254)) {
         return false;
     }
     g_customLevelPath = directory;
@@ -209,7 +212,7 @@ b32 LoadCustomWorldSelection(HWND hDlg) {
 
 RVA(0x0003b470, 0x13a)
 i32 WwdFile::ValidateMainBlock(CString name) {
-    char levelName[0x100];
+    char levelName[256];
 
     if (name.IsEmpty()) {
         return -1;
@@ -224,11 +227,7 @@ i32 WwdFile::ValidateMainBlock(CString name) {
         return -1;
     }
 
-    char* p = levelName;
-    while (*p && (*p < '0' || *p > '9')) {
-        p++;
-    }
-    return atoi(p);
+    return LevelNumber(levelName);
 }
 
 RVA(0x0003b600, 0x15f)
@@ -236,17 +235,13 @@ BOOL CALLBACK Custom_WorldInfoDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPa
     switch (msg) {
         case WM_INITDIALOG: {
             WwdHeader info;
-            char baseLevel[0x20];
+            char baseLevel[32];
             b32 bad = true;
             if (g_customWorldGameWorld != NULL && FileExists(g_customLevelPath)
                 && g_customWorldGameWorld->GetLevel()->IsValidWwd(g_customLevelPath, &info)) {
                 SetDlgItemTextA(hDlg, IDC_CUSTOM_WORLD_NAME, g_infoLevelName);
                 SetDlgItemTextA(hDlg, IDC_CUSTOM_WORLD_AUTHOR, info.m_author);
-                char* p = info.m_levelName;
-                while (*p && (*p < '0' || *p > '9')) {
-                    p++;
-                }
-                sprintf(baseLevel, "%i", atoi(p));
+                sprintf(baseLevel, "%i", LevelNumber(info.m_levelName));
                 SetDlgItemTextA(hDlg, IDC_CUSTOM_WORLD_BASE_LEVEL, baseLevel);
                 SetDlgItemTextA(hDlg, IDC_CUSTOM_WORLD_CREATION, info.m_created);
                 bad = false;
@@ -270,9 +265,9 @@ BOOL CALLBACK Custom_WorldInfoDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPa
 }
 
 RVA(0x0003b7c0, 0x12c)
-b32 LoadCustomWorldInfo(HWND hDlg) {
-    char levelName[0x100];
-    char directory[0x100];
+b32 DoInfoDialog(HWND hDlg) {
+    char levelName[256];
+    char directory[256];
 
     HWND hList = GetDlgItem(hDlg, IDC_CUSTOM_WORLD_LIST);
     if (!hList) {
@@ -286,7 +281,7 @@ b32 LoadCustomWorldInfo(HWND hDlg) {
         return false;
     }
     g_infoLevelName = levelName;
-    if (!_getcwd(directory, 0xfe)) {
+    if (!_getcwd(directory, 254)) {
         return false;
     }
     g_customLevelPath = directory;
