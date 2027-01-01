@@ -12,49 +12,49 @@
 #include <string.h>
 
 RVA(0x001794b0, 0x21)
-i32 CNetProviderNode::IsIpxProvider() {
-    if (!m_providerGuid) {
-        return 0;
+b32 CNetProviderNode::IsIpxProvider() {
+    if (m_providerGuid == NULL) {
+        return false;
     }
     return IsEqualGUID(*m_providerGuid, g_directPlayIpxProviderGuid);
 }
 
 RVA(0x001794e0, 0x21)
-i32 CNetProviderNode::IsTcpIpProvider() {
-    if (!m_providerGuid) {
-        return 0;
+b32 CNetProviderNode::IsTcpIpProvider() {
+    if (m_providerGuid == NULL) {
+        return false;
     }
     return IsEqualGUID(*m_providerGuid, g_directPlayTcpIpProviderGuid);
 }
 
 RVA(0x00179510, 0x21)
-i32 CNetProviderNode::IsModemProvider() {
-    if (!m_providerGuid) {
-        return 0;
+b32 CNetProviderNode::IsModemProvider() {
+    if (m_providerGuid == NULL) {
+        return false;
     }
     return IsEqualGUID(*m_providerGuid, g_directPlayModemProviderGuid);
 }
 
 RVA(0x00179540, 0x21)
-i32 CNetProviderNode::IsSerialProvider() {
-    if (!m_providerGuid) {
-        return 0;
+b32 CNetProviderNode::IsSerialProvider() {
+    if (m_providerGuid == NULL) {
+        return false;
     }
     return IsEqualGUID(*m_providerGuid, g_directPlaySerialProviderGuid);
 }
 
 RVA(0x00179570, 0x21)
-i32 CNetProviderNode::MatchesUnclassifiedProvider() {
-    if (!m_providerGuid) {
-        return 0;
+b32 CNetProviderNode::IsEngageProvider() {
+    if (m_providerGuid == NULL) {
+        return false;
     }
-    return IsEqualGUID(*m_providerGuid, g_unclassifiedProviderGuid);
+    return IsEqualGUID(*m_providerGuid, g_directPlayEngageProviderGuid);
 }
 
 RVA(0x001795a0, 0xdb)
-i32 CSession::Initialize(LPCDPSESSIONDESC2 sessionDesc) {
-    if (!sessionDesc) {
-        return 0;
+b32 CSession::Initialize(LPCDPSESSIONDESC2 sessionDesc) {
+    if (sessionDesc == NULL) {
+        return false;
     }
     memcpy(&m_sessionDesc, sessionDesc, sizeof(*sessionDesc));
     m_sessionDesc.dwSize = sizeof(m_sessionDesc);
@@ -68,7 +68,7 @@ i32 CSession::Initialize(LPCDPSESSIONDESC2 sessionDesc) {
         m_sessionDesc.lpszPasswordA = new char[strlen(sessionDesc->lpszPasswordA) + 8];
         strcpy(m_sessionDesc.lpszPasswordA, sessionDesc->lpszPasswordA);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00179680, 0x3a)
@@ -79,7 +79,7 @@ void CSession::FreeSessionStrings() {
 }
 
 RVA(0x001796c0, 0x3f)
-i32 CPlayer::Initialize(DPID playerId, const char* shortName, const char* longName, DWORD flags) {
+b32 CPlayer::Initialize(DPID playerId, const char* shortName, const char* longName, DWORD flags) {
     m_playerId = playerId;
     m_friendlyName = shortName;
     m_formalName = longName;
@@ -87,5 +87,5 @@ i32 CPlayer::Initialize(DPID playerId, const char* shortName, const char* longNa
     m_ownedBufferA = NULL;
     m_reserved1c = 0;
     m_ownedBufferB = NULL;
-    return 1;
+    return true;
 }

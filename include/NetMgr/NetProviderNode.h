@@ -22,7 +22,7 @@ struct CNetProviderNode : public CObject {
     i32 IsTcpIpProvider();
     i32 IsModemProvider();
     i32 IsSerialProvider();
-    i32 MatchesUnclassifiedProvider();
+    i32 IsEngageProvider();
 };
 
 #endif // NET_NETPROVIDERNODE_H

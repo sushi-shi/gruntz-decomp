@@ -11,10 +11,6 @@
 #include <NetMgr/NetMgr.h>
 
 #include <ComOutRef.h>
-#include <Enums.h>
-#include <Font/Font.h>
-#include <MsgParam.h>
-#include <NetMgr/DPlaySessionFlags.h>
 #include <NetMgr/NetGuids.h>
 #include <NetMgr/NetProviderFindKind.h>
 #include <NetMgr/NetProviderNode.h>
@@ -30,109 +26,72 @@
 #define NETMGR_FILE "C:\\Proj\\NetMgr\\NetMgr.cpp"
 
 DATA(0x002bf840)
-b32 g_validateProviders = false;
+// Set by EnumServiceProviders for the callback, which gets only the manager.
+static b32 s_listAllProviders = false;
 
-// clang-format off
 DATA(0x00224d58)
-GUID g_directPlayIpxProviderGuid = {
-    0x685bc400, 0x9d2c, 0x11cf, {0xa9, 0xcd, 0x00, 0xaa, 0x00, 0x68, 0x86, 0xe3}};
+GUID g_directPlayIpxProviderGuid =
+    {0x685bc400, 0x9d2c, 0x11cf, {0xa9, 0xcd, 0x00, 0xaa, 0x00, 0x68, 0x86, 0xe3}};
 DATA(0x00224d68)
-GUID g_directPlayTcpIpProviderGuid = {
-    0x36e95ee0, 0x8577, 0x11cf, {0x96, 0x0c, 0x00, 0x80, 0xc7, 0x53, 0x4e, 0x82}};
+GUID g_directPlayTcpIpProviderGuid =
+    {0x36e95ee0, 0x8577, 0x11cf, {0x96, 0x0c, 0x00, 0x80, 0xc7, 0x53, 0x4e, 0x82}};
 DATA(0x00224d78)
-GUID g_directPlayModemProviderGuid = {
-    0x44eaa760, 0xcb68, 0x11cf, {0x9c, 0x4e, 0x00, 0xa0, 0xc9, 0x05, 0x42, 0x5e}};
+GUID g_directPlayModemProviderGuid =
+    {0x44eaa760, 0xcb68, 0x11cf, {0x9c, 0x4e, 0x00, 0xa0, 0xc9, 0x05, 0x42, 0x5e}};
 DATA(0x00224d88)
-GUID g_directPlaySerialProviderGuid = {
-    0x0f1d6860, 0x88d9, 0x11cf, {0x9c, 0x4e, 0x00, 0xa0, 0xc9, 0x05, 0x42, 0x5e}};
+GUID g_directPlaySerialProviderGuid =
+    {0x0f1d6860, 0x88d9, 0x11cf, {0x9c, 0x4e, 0x00, 0xa0, 0xc9, 0x05, 0x42, 0x5e}};
 DATA(0x00224d98)
-GUID g_unclassifiedProviderGuid = {
-    0xd223b400, 0x0a7d, 0x11d1, {0x90, 0xc3, 0x00, 0x60, 0x97, 0x72, 0x58, 0x40}};
-
-
-
-
-
-
-
-
-
-
+GUID g_directPlayEngageProviderGuid =
+    {0xd223b400, 0x0a7d, 0x11d1, {0x90, 0xc3, 0x00, 0x60, 0x97, 0x72, 0x58, 0x40}};
 
 RVA(0x001780b0, 0xbb)
-i32 CNetMgr::InitializeFromProvider(CNetProviderNode* provider, GUID appGuid) {
+b32 CNetMgr::InitializeFromProvider(CNetProviderNode* provider, GUID appGuid) {
     GUID* guid = provider->m_providerGuid;
     if (guid == NULL) {
-        return 0;
+        return false;
     }
-    i32 hr = DirectPlayCreate(guid, &m_directPlayBase, NULL);
-    if (hr != 0 || m_directPlayBase == NULL) {
+    HRESULT hr = DirectPlayCreate(guid, &m_directPlayBase, NULL);
+    if (hr != DP_OK || m_directPlayBase == NULL) {
         ReportError(NETMGR_FILE, 65, hr, NULL);
-        return 0;
+        return false;
     }
-
-
-
 
     hr = m_directPlayBase->QueryInterface(IID_IDirectPlay4A, PtrOut(&m_directPlay));
-    if (hr != 0) {
+    if (hr != DP_OK) {
         ReportError(NETMGR_FILE, 80, hr, NULL);
         Destroy();
-        return 0;
+        return false;
     }
 
     m_providerCursor = NULL;
     m_sessionCursor = NULL;
     m_playerCursor = NULL;
 
-
     m_appGuid = appGuid;
     m_selectedProvider = provider;
     m_selectedSession = NULL;
     m_selectedPlayer = NULL;
-    return 1;
+    return true;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 RVA(0x00178170, 0xba)
-i32 CNetMgr::Initialize(void* lobbyIface, GUID appGuid) {
+b32 CNetMgr::Initialize(void* lobbyIface, GUID appGuid) {
     IDirectPlayLobby* lobby = static_cast<IDirectPlayLobby*>(lobbyIface);
 
-
-
     IDirectPlay2* opened = NULL;
-    i32 hr = lobby->Connect(0, &opened, NULL);
-    if (hr != 0) {
+    HRESULT hr = lobby->Connect(0, &opened, NULL);
+    if (hr != DP_OK) {
         ReportError(NETMGR_FILE, 120, hr, NULL);
         Destroy();
-        return 0;
+        return false;
     }
     hr = opened->QueryInterface(IID_IDirectPlay4A, PtrOut(&m_directPlay));
-    if (hr != 0) {
+    if (hr != DP_OK) {
         ReportError(NETMGR_FILE, 129, hr, NULL);
         Destroy();
-        return 0;
+        return false;
     }
-
-
-
-
-
 
     m_providerCursor = NULL;
     m_sessionCursor = NULL;
@@ -141,7 +100,7 @@ i32 CNetMgr::Initialize(void* lobbyIface, GUID appGuid) {
     m_selectedProvider = NULL;
     m_selectedSession = NULL;
     m_selectedPlayer = NULL;
-    return 1;
+    return true;
 }
 
 RVA(0x00178230, 0x49)
@@ -152,27 +111,24 @@ void CNetMgr::Destroy() {
 
     SAFE_RELEASE(m_directPlayBase);
 
-
-
     if (m_directPlay != NULL) {
         m_directPlay->Close();
-        IDirectPlay4A* again = m_directPlay;
-        again->Release();
+        m_directPlay->Release();
         m_directPlay = NULL;
     }
 }
 
 RVA(0x00178280, 0x43)
-i32 CNetMgr::EnumServiceProviders(b32 validateProviders) {
+i32 CNetMgr::EnumServiceProviders(b32 listAll) {
     ClearProviders();
 
-    g_validateProviders = validateProviders;
-    i32 hr = DirectPlayEnumerate(&NetEnumProviderCallback, this);
-    if (hr != 0) {
+    s_listAllProviders = listAll;
+    HRESULT hr = DirectPlayEnumerate(&NetEnumProviderCallback, this);
+    if (hr != DP_OK) {
         ReportError(NETMGR_FILE, 218, hr, NULL);
         return hr;
     }
-    return 0;
+    return DP_OK;
 }
 
 RVA(0x001782d0, 0x86)
@@ -185,25 +141,24 @@ static BOOL __stdcall NetEnumProviderCallback(
 ) {
     CNetMgr* manager = static_cast<CNetMgr*>(context);
     if (manager == NULL) {
-        return false;
+        return FALSE;
     }
 
-    if (g_validateProviders == false) {
+    if (!s_listAllProviders) {
         LPDIRECTPLAY dp = NULL;
-        i32 hr = DirectPlayCreate(providerGuid, &dp, NULL);
-        if (hr != 0) {
+        HRESULT hr = DirectPlayCreate(providerGuid, &dp, NULL);
+        if (hr != DP_OK) {
             CNetMgr::ReportError(NETMGR_FILE, 254, hr, NULL);
-            return true;
+            return TRUE;
         }
         if (dp == NULL) {
-            return true;
+            return TRUE;
         }
         dp->Release();
     }
 
     return manager->AddProvider(providerGuid, providerName) != NULL;
 }
-
 
 RVA(0x00178360, 0xc8)
 CNetProviderNode* CNetMgr::AddProvider(GUID* providerGuid, const char* providerName) {
@@ -216,7 +171,7 @@ CNetProviderNode* CNetMgr::AddProvider(GUID* providerGuid, const char* providerN
 
     node->m_providerGuid = providerGuid;
     node->m_providerName = providerName;
-    node->m_listPosition = m_providers.AddTail(static_cast<CObject*>(node));
+    node->m_listPosition = m_providers.AddTail(node);
     return node;
 }
 
@@ -224,8 +179,6 @@ RVA(0x00178430, 0x3a)
 void CNetMgr::ClearProviders() {
     POSITION pos = m_providers.GetHeadPosition();
     while (pos != NULL) {
-
-
         delete static_cast<CNetProviderNode*>(m_providers.GetNext(pos));
     }
     m_providers.RemoveAll();
@@ -233,16 +186,6 @@ void CNetMgr::ClearProviders() {
     m_selectedProvider = NULL;
 }
 
-
-
-
-
-
-
-
-
-
-// @early-stop
 RVA(0x00178470, 0x11e)
 void CNetMgr::PopulateProviderList(HWND hList, i32 excludedProviderKinds) {
     if (hList == NULL) {
@@ -253,16 +196,19 @@ void CNetMgr::PopulateProviderList(HWND hList, i32 excludedProviderKinds) {
 
     CNetProviderNode* provider = GetFirstProvider();
     while (provider != NULL) {
-        if (((excludedProviderKinds & 1) && provider->IsTcpIpProvider())
-            || ((excludedProviderKinds & 2) && provider->IsIpxProvider())) {
+        if ((excludedProviderKinds & NETPROVIDER_EXCLUDE_TCPIP) && provider->IsTcpIpProvider()) {
             provider = GetNextProvider();
-        } else {
-            i32 idx = ListBox_AddString(hList, static_cast<LPCTSTR>(provider->ProviderName()));
-            if (idx != LB_ERR) {
-                ListBox_SetItemData(hList, idx, reinterpret_cast<LPARAM>(provider));
-            }
-            provider = GetNextProvider();
+            continue;
         }
+        if ((excludedProviderKinds & NETPROVIDER_EXCLUDE_IPX) && provider->IsIpxProvider()) {
+            provider = GetNextProvider();
+            continue;
+        }
+        i32 itemIndex = ListBox_AddString(hList, provider->ProviderName());
+        if (itemIndex != LB_ERR) {
+            ListBox_SetItemData(hList, itemIndex, provider);
+        }
+        provider = GetNextProvider();
     }
 }
 
@@ -278,7 +224,7 @@ i32 CNetMgr::ReadProviderSelection(HWND hList) {
     if (selection < 0) {
         return 0;
     }
-    if (selection >= static_cast<i32>(m_providers.GetCount())) {
+    if (selection >= m_providers.GetCount()) {
         return 0;
     }
     i32 itemData = static_cast<i32>(ListBox_GetItemData(hList, selection));
@@ -289,20 +235,10 @@ i32 CNetMgr::ReadProviderSelection(HWND hList) {
         return 0;
     }
 
-
-
     // API-forced: the list box keeps the node pointer as its item data.
     m_selectedProvider = reinterpret_cast<CNetProviderNode*>(itemData);
     return itemData;
 }
-
-
-
-
-
-
-
-
 
 RVA(0x00178610, 0x8c)
 i32 CNetMgr::EnumerateSessions(DWORD timeoutMs, DWORD flags) {
@@ -313,18 +249,16 @@ i32 CNetMgr::EnumerateSessions(DWORD timeoutMs, DWORD flags) {
     desc.dwSize = sizeof(desc);
     desc.guidApplication = m_appGuid;
 
-    IDirectPlay4A* directPlay = m_directPlay;
-    i32 hr = directPlay->EnumSessions(&desc, timeoutMs, &NetEnumSessionCallback, this, flags);
-    if (hr) {
+    HRESULT hr = m_directPlay->EnumSessions(&desc, timeoutMs, &NetEnumSessionCallback, this, flags);
+    if (hr != DP_OK) {
         ReportError(NETMGR_FILE, 457, hr, NULL);
         return hr;
     }
-    return 0;
+    return DP_OK;
 }
 
 RVA(0x001786a0, 0x2a)
-BOOL __stdcall
-NetEnumSessionCallback(
+BOOL __stdcall NetEnumSessionCallback(
     LPCDPSESSIONDESC2 sessionDesc,
     LPDWORD timeoutMs,
     DWORD flags,
@@ -333,19 +267,11 @@ NetEnumSessionCallback(
     CNetMgr* manager = static_cast<CNetMgr*>(context);
     if (manager != NULL && (flags & DPESC_TIMEDOUT) == 0 && sessionDesc != NULL) {
         manager->AddSessionListing(sessionDesc);
-        return true;
+        return TRUE;
     }
-    return false;
+    return FALSE;
 }
 
-
-
-
-
-
-
-
-// @early-stop
 RVA(0x001786d0, 0x77)
 CSession* CNetMgr::AddSessionListing(LPCDPSESSIONDESC2 sessionDesc) {
     if (sessionDesc == NULL) {
@@ -354,12 +280,12 @@ CSession* CNetMgr::AddSessionListing(LPCDPSESSIONDESC2 sessionDesc) {
 
     CSession* node = new CSession();
 
-    if (node->Initialize(sessionDesc) == 0) {
+    if (!node->Initialize(sessionDesc)) {
         delete node;
         return NULL;
     }
 
-    POSITION pos = m_sessionListings.AddTail(static_cast<CObject*>(node));
+    POSITION pos = m_sessionListings.AddTail(node);
     node->m_listPosition = pos;
     return node;
 }
@@ -368,20 +294,12 @@ RVA(0x00178750, 0x3d)
 void CNetMgr::ClearSessionListings() {
     POSITION pos = m_sessionListings.GetHeadPosition();
     while (pos != NULL) {
-
         delete static_cast<CSession*>(m_sessionListings.GetNext(pos));
     }
     m_sessionListings.RemoveAll();
     m_sessionCursor = NULL;
     m_selectedSession = NULL;
 }
-
-
-
-
-
-
-
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
@@ -396,18 +314,10 @@ void CNetMgr::PopulateSessionList(HWND hList) {
     CSession* listing = GetFirstSession();
 
     while (listing != NULL) {
-        MsgParam name;
-        i32 itemIndex = ListBox_AddString(
-            hList,
-            (name.m_str = listing->m_sessionDesc.lpszSessionNameA, name.m_lparam)
-        );
+        i32 itemIndex = ListBox_AddString(hList, listing->m_sessionDesc.lpszSessionNameA);
         if (itemIndex != LB_ERR) {
-            MsgParam cookie;
-            cookie.m_sessionListing = listing;
-            ListBox_SetItemData(hList, itemIndex, cookie.m_lparam);
+            ListBox_SetItemData(hList, itemIndex, listing);
         }
-
-
 
         listing = GetNextSession();
     }
@@ -425,7 +335,7 @@ i32 CNetMgr::ReadSessionSelection(HWND hList) {
     if (selection < 0) {
         return 0;
     }
-    if (selection >= static_cast<i32>(m_sessionListings.GetCount())) {
+    if (selection >= m_sessionListings.GetCount()) {
         return 0;
     }
     i32 itemData = static_cast<i32>(ListBox_GetItemData(hList, selection));
@@ -441,48 +351,34 @@ i32 CNetMgr::ReadSessionSelection(HWND hList) {
     return itemData;
 }
 
-
-
-
-
-
-
-
-
-
-
-
 RVA(0x001788a0, 0x13c)
-CSession*
-CNetMgr::CreateSession(
+CSession* CNetMgr::CreateSession(
     i32 maxPlayers,
     char* sessionName,
     i32 applicationData,
     const char* password
 ) {
-    DPSESSIONDESC2 buf;
-    memset(&buf, 0, sizeof(buf));
-    buf.dwSize = sizeof(buf);
-    buf.dwFlags = DPSESSION_MIGRATEHOST | DPSESSION_KEEPALIVE
-                    | DPSESSION_OPTIMIZELATENCY | DPSESSION_DIRECTPLAYPROTOCOL;
-    buf.guidApplication = m_appGuid;
-    buf.dwMaxPlayers = maxPlayers;
-    buf.lpszSessionNameA = sessionName;
-    buf.dwUser1 = applicationData;
+    DPSESSIONDESC2 desc;
+    memset(&desc, 0, sizeof(desc));
+    desc.dwSize = sizeof(desc);
+    desc.dwFlags = DPSESSION_MIGRATEHOST | DPSESSION_KEEPALIVE | DPSESSION_OPTIMIZELATENCY
+                   | DPSESSION_DIRECTPLAYPROTOCOL;
+    desc.guidApplication = m_appGuid;
+    desc.dwMaxPlayers = maxPlayers;
+    desc.lpszSessionNameA = sessionName;
+    desc.dwUser1 = applicationData;
     if (password != NULL && *password != 0) {
-        buf.lpszPasswordA = const_cast<char*>(password);
+        desc.lpszPasswordA = const_cast<char*>(password);
     }
 
-    IDirectPlay4A* directPlay = m_directPlay;
-    i32 hr = directPlay->Open(&buf, DPOPEN_CREATE);
-    if (hr != 0) {
+    HRESULT hr = m_directPlay->Open(&desc, DPOPEN_CREATE);
+    if (hr != DP_OK) {
         ReportError(NETMGR_FILE, 670, hr, NULL);
         return NULL;
     }
 
     DWORD descriptionSize = 0;
-    directPlay = m_directPlay;
-    directPlay->GetSessionDesc(NULL, &descriptionSize);
+    m_directPlay->GetSessionDesc(NULL, &descriptionSize);
     if (descriptionSize == 0) {
         return NULL;
     }
@@ -490,24 +386,21 @@ CNetMgr::CreateSession(
     if (descriptionBytes == NULL) {
         return NULL;
     }
-    directPlay = m_directPlay;
-    hr = directPlay->GetSessionDesc(descriptionBytes, &descriptionSize);
-    if (hr != 0) {
+    hr = m_directPlay->GetSessionDesc(descriptionBytes, &descriptionSize);
+    if (hr != DP_OK) {
         delete[] descriptionBytes;
         ReportError(NETMGR_FILE, 689, hr, NULL);
         return NULL;
     }
     // byte-forced: the session description is variable length - the record and
     // then the strings it points into - so bytes are the allocation unit.
-    CSession* listing =
-        AddSessionListing(reinterpret_cast<LPDPSESSIONDESC2>(descriptionBytes));
+    CSession* listing = AddSessionListing(reinterpret_cast<LPDPSESSIONDESC2>(descriptionBytes));
     delete[] descriptionBytes;
     return listing;
 }
 
 RVA(0x001789e0, 0x59)
-CPlayer*
-CNetMgr::JoinSessionAndCreatePlayer(
+CPlayer* CNetMgr::JoinSessionAndCreatePlayer(
     CSession* session,
     const char* shortName,
     const char* longName,
@@ -517,9 +410,8 @@ CNetMgr::JoinSessionAndCreatePlayer(
         return NULL;
     }
 
-    IDirectPlay4A* directPlay = m_directPlay;
-    i32 hr = directPlay->Open(&session->m_sessionDesc, DPOPEN_JOIN);
-    if (hr != 0) {
+    HRESULT hr = m_directPlay->Open(&session->m_sessionDesc, DPOPEN_JOIN);
+    if (hr != DP_OK) {
         ReportError(NETMGR_FILE, 732, hr, NULL);
         return NULL;
     }
@@ -532,35 +424,26 @@ RVA(0x00178a40, 0x3e)
 i32 CNetMgr::EnumerateAllPlayers() {
     ClearPlayers();
 
-    IDirectPlay4A* directPlay = m_directPlay;
-    i32 hr = directPlay->EnumPlayers(NULL, &NetEnumPlayerCallback, this, DPENUMPLAYERS_ALL);
-    if (hr != 0) {
+    HRESULT hr = m_directPlay->EnumPlayers(NULL, &NetEnumPlayerCallback, this, DPENUMPLAYERS_ALL);
+    if (hr != DP_OK) {
         ReportError(NETMGR_FILE, 778, hr, NULL);
         return hr;
     }
-    return 0;
+    return DP_OK;
 }
-
-
-
-
-
 
 RVA(0x00178a80, 0x73)
 i32 CNetMgr::EnumerateSessionPlayers(CSession* session, DWORD flags) {
     ClearPlayers();
 
-
-
     GUID sessionGuid = session->m_sessionDesc.guidInstance;
 
-    IDirectPlay4A* directPlay = m_directPlay;
-    i32 hr = directPlay->EnumPlayers(&sessionGuid, &NetEnumPlayerCallback, this, flags);
-    if (hr != 0) {
+    HRESULT hr = m_directPlay->EnumPlayers(&sessionGuid, &NetEnumPlayerCallback, this, flags);
+    if (hr != DP_OK) {
         ReportError(NETMGR_FILE, 807, hr, NULL);
         return hr;
     }
-    return 0;
+    return DP_OK;
 }
 
 RVA(0x00178b00, 0x30)
@@ -573,58 +456,42 @@ BOOL __stdcall NetEnumPlayerCallback(
 ) {
     CNetMgr* manager = static_cast<CNetMgr*>(context);
     if (manager == NULL) {
-        return false;
+        return FALSE;
     }
     manager->AddPlayer(playerId, name->lpszShortNameA, name->lpszLongNameA, flags);
-    return true;
+    return TRUE;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 RVA(0x00178b30, 0x140)
 CPlayer*
 CNetMgr::AddPlayer(DPID playerId, const char* shortName, const char* longName, DWORD flags) {
     CPlayer* node = new CPlayer();
 
-    if (node->Initialize(playerId, shortName, longName, flags) == 0) {
+    if (!node->Initialize(playerId, shortName, longName, flags)) {
         delete node;
         return NULL;
     }
 
-    i32 hr = m_directPlay->SetPlayerData(node->GetPlayerId(), &node, 4, DPSET_LOCAL);
-    if (hr != 0) {
+    HRESULT hr = m_directPlay->SetPlayerData(node->GetPlayerId(), &node, sizeof(node), DPSET_LOCAL);
+    if (hr != DP_OK) {
         ReportError(NETMGR_FILE, 876, hr, NULL);
-    } else {
-        __POSITION* pos =
-            static_cast<__POSITION*>(m_players.AddTail(static_cast<CObject*>(node)));
-        if (pos == NULL) {
-            delete node;
-            return NULL;
-        }
-        node->m_listPosition = pos;
-        return node;
+        delete node;
+        return NULL;
     }
-    delete node;
-    return NULL;
+
+    POSITION pos = m_players.AddTail(node);
+    if (pos == NULL) {
+        delete node;
+        return NULL;
+    }
+    node->m_listPosition = pos;
+    return node;
 }
 
 RVA(0x00178c70, 0x3d)
 void CNetMgr::ClearPlayers() {
     POSITION pos = m_players.GetHeadPosition();
     while (pos != NULL) {
-
         delete static_cast<CPlayer*>(m_players.GetNext(pos));
     }
     m_players.RemoveAll();
@@ -632,20 +499,8 @@ void CNetMgr::ClearPlayers() {
     m_selectedPlayer = NULL;
 }
 
-
-
-
-
-
-
-
-
-
-
-
 RVA(0x00178cb0, 0x8b)
-CPlayer*
-CNetMgr::CreatePlayer(const char* shortName, const char* longName, HANDLE eventHandle) {
+CPlayer* CNetMgr::CreatePlayer(const char* shortName, const char* longName, HANDLE eventHandle) {
     DPID playerId;
     DPNAME name;
     memset(&name, 0, sizeof(name));
@@ -654,28 +509,13 @@ CNetMgr::CreatePlayer(const char* shortName, const char* longName, HANDLE eventH
     name.lpszShortNameA = const_cast<char*>(shortName);
     name.lpszLongNameA = const_cast<char*>(longName);
 
-    IDirectPlay4A* directPlay = m_directPlay;
-    i32 hr = directPlay->CreatePlayer(&playerId, &name, eventHandle, NULL, 0, 0);
-    if (hr != 0) {
+    HRESULT hr = m_directPlay->CreatePlayer(&playerId, &name, eventHandle, NULL, 0, 0);
+    if (hr != DP_OK) {
         ReportError(NETMGR_FILE, 955, hr, NULL);
         return NULL;
     }
     return AddPlayer(playerId, shortName, longName, 0);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
@@ -690,46 +530,38 @@ void CNetMgr::PopulatePlayerList(HWND hList) {
     CPlayer* player = GetFirstPlayer();
 
     while (player != NULL) {
-        MsgParam name;
-        i32 itemIndex = ListBox_AddString(
-            hList,
-            (name.m_str = static_cast<const char*>(player->GetFriendlyName()), name.m_lparam)
-        );
+        i32 itemIndex = ListBox_AddString(hList, player->GetFriendlyName());
         if (itemIndex != LB_ERR) {
-            MsgParam cookie;
-            cookie.m_player = player;
-            ListBox_SetItemData(hList, itemIndex, cookie.m_lparam);
+            ListBox_SetItemData(hList, itemIndex, player);
         }
-
-
 
         player = GetNextPlayer();
     }
 }
 
 RVA(0x00178e20, 0x33)
-i32 CNetMgr::RemovePlayer(CPlayer* player) {
+b32 CNetMgr::RemovePlayer(CPlayer* player) {
     if (player == NULL) {
-        return 0;
+        return false;
     }
 
-    __POSITION* pos = player->m_listPosition;
+    POSITION pos = player->m_listPosition;
     delete player;
     if (pos != NULL) {
         m_players.RemoveAt(pos);
     }
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00178e60, 0x23)
-i32 CNetMgr::RemovePlayerById(DPID playerId) {
+b32 CNetMgr::RemovePlayerById(DPID playerId) {
     CPlayer* player = GetPlayerNodeData(playerId);
     if (player != NULL) {
         return RemovePlayer(player);
     }
-    return 0;
+    return false;
 }
 
 RVA(0x00178e90, 0x20)
@@ -747,9 +579,9 @@ CPlayer* CNetMgr::FindPlayerById(DPID playerId) {
 RVA(0x00178eb0, 0x3f)
 CPlayer* CNetMgr::GetPlayerNodeData(DPID playerId) {
     CPlayer* player = NULL;
-    DWORD dataSize = 4;
-    i32 hr = m_directPlay->GetPlayerData(playerId, &player, &dataSize, DPGET_LOCAL);
-    return hr ? NULL : player;
+    DWORD dataSize = sizeof(player);
+    HRESULT hr = m_directPlay->GetPlayerData(playerId, &player, &dataSize, DPGET_LOCAL);
+    return hr != DP_OK ? NULL : player;
 }
 
 static inline DPID PlayerIdOf(CPlayer* player) {
@@ -766,8 +598,8 @@ i32 CNetMgr::Send(
 ) {
     DPID senderId = PlayerIdOf(sender);
     DPID recipientId = PlayerIdOf(recipient);
-    i32 hr = m_directPlay->Send(senderId, recipientId, flags, message, messageSize);
-    if (hr) {
+    HRESULT hr = m_directPlay->Send(senderId, recipientId, flags, message, messageSize);
+    if (hr != DP_OK) {
         ReportError(NETMGR_FILE, 1133, hr, NULL);
     }
     return hr;
@@ -787,7 +619,7 @@ i32 CNetMgr::SendEx(
     LPVOID context,
     LPDWORD messageId
 ) {
-    i32 hr = m_directPlay->SendEx(
+    HRESULT hr = m_directPlay->SendEx(
         senderId,
         recipientId,
         flags,
@@ -798,7 +630,7 @@ i32 CNetMgr::SendEx(
         context,
         messageId
     );
-    if (hr && hr != DPERR_PENDING) {
+    if (hr != DP_OK && hr != DPERR_PENDING) {
         ReportError(NETMGR_FILE, 1153, hr, NULL);
     }
     return hr;
@@ -812,8 +644,8 @@ i32 CNetMgr::SendById(
     void* message,
     DWORD messageSize
 ) {
-    i32 hr = m_directPlay->Send(senderId, recipientId, flags, message, messageSize);
-    if (hr) {
+    HRESULT hr = m_directPlay->Send(senderId, recipientId, flags, message, messageSize);
+    if (hr != DP_OK) {
         ReportError(NETMGR_FILE, 1170, hr, NULL);
     }
     return hr;
@@ -831,23 +663,18 @@ i32 CNetMgr::Receive(
 ) {
     DPID senderId = PlayerIdOf(sender);
     DPID recipientId = PlayerIdOf(recipient);
-    i32 hr = m_directPlay->Receive(&senderId, &recipientId, flags, message, messageSize);
-    if (hr) {
+    HRESULT hr = m_directPlay->Receive(&senderId, &recipientId, flags, message, messageSize);
+    if (hr != DP_OK) {
         ReportError(NETMGR_FILE, 1207, hr, NULL);
     }
     return hr;
 }
 
 RVA(0x00179090, 0x4c)
-i32 CNetMgr::BroadcastFrom(
-    CPlayer* sender,
-    DWORD flags,
-    void* message,
-    DWORD messageSize
-) {
+i32 CNetMgr::BroadcastFrom(CPlayer* sender, DWORD flags, void* message, DWORD messageSize) {
     DPID senderId = PlayerIdOf(sender);
-    i32 hr = m_directPlay->Send(senderId, DPID_ALLPLAYERS, flags, message, messageSize);
-    if (hr) {
+    HRESULT hr = m_directPlay->Send(senderId, DPID_ALLPLAYERS, flags, message, messageSize);
+    if (hr != DP_OK) {
         ReportError(NETMGR_FILE, 1242, hr, NULL);
     }
     return hr;
@@ -856,61 +683,60 @@ i32 CNetMgr::BroadcastFrom(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001790e0, 0x4f)
-i32 CNetMgr::RemoveSessionListing(CSession* node) {
+b32 CNetMgr::RemoveSessionListing(CSession* node) {
     if (node == NULL) {
-        return 0;
+        return false;
     }
     if (m_selectedSession == node) {
         m_selectedSession = NULL;
     }
     m_directPlay->Close();
-    __POSITION* pos = node->m_listPosition;
+    POSITION pos = node->m_listPosition;
     delete node;
     if (pos != NULL) {
         m_sessionListings.RemoveAt(pos);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00179130, 0x5d)
-i32 CNetMgr::GetCaps(LPDPCAPS caps, DWORD flags) {
+b32 CNetMgr::GetCaps(LPDPCAPS caps, DWORD flags) {
     if (caps == NULL) {
-        return 0;
+        return false;
     }
 
     memset(caps, 0, sizeof(*caps));
     caps->dwSize = sizeof(*caps);
-    i32 hr = m_directPlay->GetCaps(caps, flags);
-    if (hr) {
+    HRESULT hr = m_directPlay->GetCaps(caps, flags);
+    if (hr != DP_OK) {
         ReportError(NETMGR_FILE, 1322, hr, NULL);
-        return 0;
+        return false;
     }
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00179190, 0x84)
-i32 CNetMgr::GetPlayerCaps(CPlayer* player, LPDPCAPS caps, DWORD flags) {
+b32 CNetMgr::GetPlayerCaps(CPlayer* player, LPDPCAPS caps, DWORD flags) {
     if (!player) {
-        return 0;
+        return false;
     }
     if (!player->GetPlayerId()) {
-        return 0;
+        return false;
     }
     if (!caps) {
-        return 0;
+        return false;
     }
     memset(caps, 0, sizeof(*caps));
     caps->dwSize = sizeof(*caps);
-    IDirectPlay4A* directPlay = m_directPlay;
     DPID playerId = player->GetPlayerId();
-    i32 hr = directPlay->GetPlayerCaps(playerId, caps, flags);
-    if (hr) {
+    HRESULT hr = m_directPlay->GetPlayerCaps(playerId, caps, flags);
+    if (hr != DP_OK) {
         ReportError(NETMGR_FILE, 1363, hr, NULL);
-        return 0;
+        return false;
     }
-    return 1;
+    return true;
 }
 
 // @dead-code
@@ -918,28 +744,16 @@ i32 CNetMgr::GetPlayerCaps(CPlayer* player, LPDPCAPS caps, DWORD flags) {
 RVA(0x00179220, 0x1d)
 i32 CNetMgr::GetMaxPlayers() {
     DPCAPS caps;
-    i32 ok = GetCaps(&caps, 0);
-    return ok ? caps.dwMaxPlayers : 0;
+    return GetCaps(&caps, 0) ? caps.dwMaxPlayers : 0;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00179240, 0x22)
 i32 CNetMgr::GetConnectionLatency(DWORD flags) {
-
-
-
-
-
-
-
     DPCAPS caps;
-    i32 ok = GetCaps(&caps, flags);
-    return ok ? caps.dwLatency : 0;
+    return GetCaps(&caps, flags) ? caps.dwLatency : 0;
 }
-
-
-
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
@@ -958,8 +772,8 @@ CNetProviderNode* CNetMgr::FindProvider(i32 providerKind) {
                     return provider;
                 }
                 break;
-            case NETPROVIDER_FIND_GENERIC:
-                if (provider->MatchesUnclassifiedProvider()) {
+            case NETPROVIDER_FIND_ENGAGE:
+                if (provider->IsEngageProvider()) {
                     return provider;
                 }
                 break;
@@ -969,16 +783,6 @@ CNetProviderNode* CNetMgr::FindProvider(i32 providerKind) {
     }
     return NULL;
 }
-
-
-
-
-
-
-
-
-
-
 
 RVA(0x00179300, 0x20)
 CString CNetProviderNode::ProviderName() {

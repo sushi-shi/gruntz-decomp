@@ -1,0 +1,104 @@
+list	key	verdict	note
+globals	0x00224d58	ok	the library's own copy of the SDK provider GUID; written once in NetMgr.cpp, read by NetMgrNodes.cpp through NetGuids.h
+globals	0x00224d68	ok	the library's own copy of the SDK provider GUID; written once in NetMgr.cpp, read by NetMgrNodes.cpp through NetGuids.h
+globals	0x00224d78	ok	the library's own copy of the SDK provider GUID; written once in NetMgr.cpp, read by NetMgrNodes.cpp through NetGuids.h
+globals	0x00224d88	ok	the library's own copy of the SDK provider GUID; written once in NetMgr.cpp, read by NetMgrNodes.cpp through NetGuids.h
+globals	0x00224d98	rename	done: g_directPlayEngageProviderGuid. Claw 1.3 calls FindProvider(5), which tests this GUID, and on failure reports "Unable to access the Engage service provider"
+globals	0x002bf840	relink	done: file static s_listAllProviders in NetMgr.cpp, its only user; the callback tests the providers when it is false, so the old name said the opposite
+globals	0x002bf6e8	relink	done: file static, its only readers are the two functions of this object
+globals	0x002bf6ec	relink	done: file static, its only readers are the two functions of this object
+globals	0x002bf6f0	relink	done: file static, its only readers are the two functions of this object
+globals	0x002bf6f4	relink	done: file static, its only readers are the two functions of this object
+globals	0x002bf6f8	relink	done: file static, its only readers are the two functions of this object
+globals	0x002bf6fc	ok	read by Multi.cpp; proposed name in devices.proposals.md
+globals	0x002bf700	ok	initialised to "": with that retail's order of the unit fits, 8 of 8
+globals	0x002bf740	relink	done: file static s_szMsg, initialised to ""; the external name g_szMsg is free again
+names	file:DPlaySessionFlags.h	todo	gone: the SDK's dplay.h defines all four flags
+names	file:NetGuids.h	keep	named for what it holds
+names	global:g_directPlayIpxProviderGuid	keep	the service provider it holds: same bytes as the SDK's DPSPGUID
+names	global:g_directPlayModemProviderGuid	keep	the service provider it holds: same bytes as the SDK's DPSPGUID
+names	global:g_directPlaySerialProviderGuid	keep	the service provider it holds: same bytes as the SDK's DPSPGUID
+names	global:g_directPlayTcpIpProviderGuid	keep	the service provider it holds: same bytes as the SDK's DPSPGUID
+names	global:g_unclassifiedProviderGuid	rename:g_directPlayEngageProviderGuid	done; Claw 1.3 names the provider: "Unable to access the Engage service provider" after FindProvider(5)
+names	file:NetMgrReportError.h	keep	named for what it holds
+names	function:SetError	keep	gone: the three sister reporters write the two strcpy calls out, and so does the debug build of DSndErr.cpp
+names	global:g_code	rename:g_netErrorCode	cross-file: Multi.cpp reads it; the code of the last error the network manager reported
+names	global:g_szCode	rename:g_szNetErrorName	cross-file: Multi.cpp reads it; the constant's name of the last error the network manager reported
+names	global:g_szMsg	rename:s_szMsg	done: file static of NetMgrReportError.cpp
+names	file:NetProviderFindKind.h	keep	named for what it holds
+names	enumerator:NETPROVIDER_FIND_GENERIC	rename:NETPROVIDER_FIND_ENGAGE	done; Claw 1.3 passes 5 for the Engage provider
+names	enumerator:NETPROVIDER_FIND_IPX	keep	FindProvider tests this kind of provider for it
+names	enumerator:NETPROVIDER_FIND_TCPIP	keep	FindProvider tests this kind of provider for it
+names	function:PlayerIdOf@NetMgr.cpp	keep	the id of a player that may be NULL; five calls
+names	macro:NETMGR_FILE@NetMgr.cpp	proven	retail quotes the path
+names	file:NetMgrNodes.cpp	keep	our name for a retail object; no string quotes one
+names	file:NetMgrReportError.cpp	keep	our name for a retail object; no string quotes one
+names	global:g_beepEnabled@NetMgrReportError.cpp	rename:s_beepEnabled	done: file static
+names	global:g_debugOutputEnabled@NetMgrReportError.cpp	rename:s_traceEnabled	done: file static
+names	global:g_hr@NetMgrReportError.cpp	rename:s_hr	done: file static
+names	global:g_logEnabled@NetMgrReportError.cpp	rename:s_logEnabled	done: file static
+names	global:g_msgBoxEnabled@NetMgrReportError.cpp	rename:s_msgBoxEnabled	done: file static
+constants	preprocessor:DPlaySessionFlags.h	keep	gone with the file: the SDK's dplay.h defines the flags
+constants	call:c:@S@CNetMgr@F@AddPlayer#l#*1C#S0_#l#:argument:4	keep	DPNAME flags: none are defined
+constants	call:c:@S@CNetMgr@F@ReportError#*1C#I#L#*$@S@HWND__#S:argument:2	keep	the __LINE__ of the original statement
+constants	call:c:@S@IDirectPlay4@F@CreatePlayer#*l#*$@SA@DPNAME#*v#S3_#l#l#:argument:5	keep	SDK: the size of no player data, and no flags
+constants	call:c:@S@IDirectPlay4@F@CreatePlayer#*l#*$@SA@DPNAME#*v#S3_#l#l#:argument:6	keep	SDK: the size of no player data, and no flags
+constants	call:c:@S@IDirectPlay4@F@SetPlayerData#l#*v#l#l#:argument:3	count/size	sizeof of the pointer stored as the player's local data
+constants	call:c:@S@IDirectPlayLobby@F@Connect#l#**$@S@IDirectPlay2#*$@S@IUnknown#:argument:1	keep	SDK: dwFlags, no flags
+constants	initializer:c:@g_directPlayIpxProviderGuid	keep	GUID bytes
+constants	initializer:c:@g_directPlayModemProviderGuid	keep	GUID bytes
+constants	initializer:c:@g_directPlaySerialProviderGuid	keep	GUID bytes
+constants	initializer:c:@g_directPlayTcpIpProviderGuid	keep	GUID bytes
+constants	initializer:c:@g_unclassifiedProviderGuid	keep	GUID bytes
+constants	nodest:NetMgr.cpp:CreateSession(i32, char *, i32, const char *):trivial-function-literal	keep	the terminating NUL; TRUE or FALSE of an SDK callback
+constants	nodest:NetMgr.cpp:NetEnumSessionCallback(LPCDPSESSIONDESC2, LPDWORD, DWORD, LPVOID):trivial-function-literal	keep	the terminating NUL; TRUE or FALSE of an SDK callback
+constants	operand(&):c:NetMgr.cpp@S@CNetMgr@F@PopulateProviderList#*$@S@HWND__#I#@excludedProviderKinds	named	NetProviderExcludeFlags in NetProviderFindKind.h
+constants	return:c:@S@CNetMgr@F@EnumServiceProviders#I#	sdk:DP_OK	returns the HRESULT of the DirectPlay call
+constants	return:c:@S@CNetMgr@F@EnumerateAllPlayers#	sdk:DP_OK	returns the HRESULT of the DirectPlay call
+constants	return:c:@S@CNetMgr@F@EnumerateSessionPlayers#*$@S@CSession#l#	sdk:DP_OK	returns the HRESULT of the DirectPlay call
+constants	return:c:@S@CNetMgr@F@EnumerateSessions#l#l#	sdk:DP_OK	returns the HRESULT of the DirectPlay call
+constants	return:c:@S@CNetMgr@F@GetCaps#*$@SA@DPCAPS#l#	keep	b32: false and true
+constants	return:c:@S@CNetMgr@F@GetConnectionLatency#l#/via:CONDITIONAL_OPERATOR	keep	no latency known: the capabilities could not be read
+constants	return:c:@S@CNetMgr@F@GetMaxPlayers#/via:CONDITIONAL_OPERATOR	count/size	a number of players
+constants	return:c:@S@CNetMgr@F@GetPlayerCaps#*$@S@CPlayer#*$@SA@DPCAPS#l#	keep	b32: false and true
+constants	return:c:@S@CNetMgr@F@Initialize#*v#$@S@_GUID#	keep	b32: false and true
+constants	return:c:@S@CNetMgr@F@InitializeFromProvider#*$@S@CNetProviderNode#$@S@_GUID#	keep	b32: false and true
+constants	return:c:@S@CNetMgr@F@ReadProviderSelection#*$@S@HWND__#	keep	no selection; the function returns the node as an integer, see the proposals
+constants	return:c:@S@CNetMgr@F@ReadSessionSelection#*$@S@HWND__#	keep	no selection; the function returns the node as an integer, see the proposals
+constants	return:c:@S@CNetMgr@F@RemovePlayer#*$@S@CPlayer#	keep	b32: false and true
+constants	return:c:@S@CNetMgr@F@RemovePlayerById#l#	keep	b32: false and true
+constants	return:c:@S@CNetMgr@F@RemoveSessionListing#*$@S@CSession#	keep	b32: false and true
+constants	return:c:NetMgr.cpp@F@PlayerIdOf#*$@S@CPlayer#/via:CONDITIONAL_OPERATOR	keep	DirectPlay's id for no player: DPID_SYSMSG and DPID_ALLPLAYERS are both 0, neither is meant
+constants	value:c:@S@CPlayer@F@Initialize#l#*1C#S0_#l#	keep	b32 result, tested with !
+constants	value:c:@S@CSession@F@Initialize#*1$@SA@DPSESSIONDESC2#	keep	b32 result, tested with !
+constants	value:c:NetMgr.cpp@F@NetEnumProviderCallback#*$@S@_GUID#*C#l#l#*v#@hr	sdk:DP_OK	compared with DP_OK
+constants	value:c:NetMgr.cpp@S@CNetMgr@F@AddPlayer#l#*1C#S0_#l#@hr	sdk:DP_OK	compared with DP_OK
+constants	value:c:NetMgr.cpp@S@CNetMgr@F@CreatePlayer#*1C#S0_#*v#@hr	sdk:DP_OK	compared with DP_OK
+constants	value:c:NetMgr.cpp@S@CNetMgr@F@CreateSession#I#*C#I#*1C#@descriptionSize	count/size	bytes
+constants	value:c:NetMgr.cpp@S@CNetMgr@F@CreateSession#I#*C#I#*1C#@hr	sdk:DP_OK	compared with DP_OK
+constants	value:c:NetMgr.cpp@S@CNetMgr@F@EnumServiceProviders#I#@hr	sdk:DP_OK	compared with DP_OK
+constants	value:c:NetMgr.cpp@S@CNetMgr@F@EnumerateAllPlayers#@hr	sdk:DP_OK	compared with DP_OK
+constants	value:c:NetMgr.cpp@S@CNetMgr@F@EnumerateSessionPlayers#*$@S@CSession#l#@hr	sdk:DP_OK	compared with DP_OK
+constants	value:c:NetMgr.cpp@S@CNetMgr@F@GetMaxPlayers#@ok	keep	gone: the result of GetCaps is tested directly
+constants	value:c:NetMgr.cpp@S@CNetMgr@F@GetPlayerNodeData#l#@dataSize	count/size	sizeof of the pointer stored as the player's local data
+constants	value:c:NetMgr.cpp@S@CNetMgr@F@Initialize#*v#$@S@_GUID#@hr	sdk:DP_OK	compared with DP_OK
+constants	value:c:NetMgr.cpp@S@CNetMgr@F@InitializeFromProvider#*$@S@CNetProviderNode#$@S@_GUID#@hr	sdk:DP_OK	compared with DP_OK
+constants	value:c:NetMgr.cpp@S@CNetMgr@F@JoinSessionAndCreatePlayer#*$@S@CSession#*1C#S2_#*v#@hr	sdk:DP_OK	compared with DP_OK
+constants	value:c:NetMgr.cpp@S@CNetMgr@F@ReadProviderSelection#*$@S@HWND__#@itemData	keep	an empty item; the other value is LB_ERR
+constants	value:c:NetMgr.cpp@S@CNetMgr@F@ReadSessionSelection#*$@S@HWND__#@itemData	keep	an empty item; the other value is LB_ERR
+constants	return:c:@S@CNetProviderNode@F@IsIpxProvider#	keep	b32: false and true
+constants	return:c:@S@CNetProviderNode@F@IsModemProvider#	keep	b32: false and true
+constants	return:c:@S@CNetProviderNode@F@IsSerialProvider#	keep	b32: false and true
+constants	return:c:@S@CNetProviderNode@F@IsTcpIpProvider#	keep	b32: false and true
+constants	return:c:@S@CNetProviderNode@F@MatchesUnclassifiedProvider#	keep	b32: false and true
+constants	return:c:@S@CPlayer@F@Initialize#l#*1C#S0_#l#	keep	b32: false and true
+constants	return:c:@S@CSession@F@Initialize#*1$@SA@DPSESSIONDESC2#	keep	b32: false and true
+constants	value:c:@S@CPlayer@FI@m_reserved1c	keep	cleared and never read
+constants	value:c:@SA@DPSESSIONDESC2@FI@dwSize	count/size	bytes; 0 marks the freed description
+constants	value:c:@SA@DPSESSIONDESC2@Ua@FI@lpszPasswordA/via:+[1]	count/size	slack behind the copied string
+constants	value:c:@SA@DPSESSIONDESC2@Ua@FI@lpszSessionNameA/via:+[1]	count/size	slack behind the copied string
+constants	extent:c:@g_szCode	count/size	text buffer
+constants	extent:c:@g_szMsg	count/size	text buffer
+constants	extent:c:NetMgrReportError.cpp@S@CNetMgr@F@ReportError#*1C#I#L#*$@S@HWND__#S@szLine	count/size	text buffer
+constants	value:c:@g_code	keep	no error yet
+constants	value:c:@g_hr	sdk:DP_OK	no error yet
