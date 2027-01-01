@@ -2071,8 +2071,6 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                 arrowLeftOffset = 0x7d;
                 arrowRightOffset = 0x95;
             }
-            i32 arrowLeft = barLeft + arrowLeftOffset;
-            i32 arrowRight = barLeft + arrowRightOffset;
             for (i32 i = 0; i < TM_UNITS_PER_PLAYER; i++) {
                 sampleArrow = new CSBI_StatzTabArrow;
                 if (!sampleArrow->Init(
@@ -2081,9 +2079,9 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                         IDX(SBICMD_STAT_TOGGLE_FIRST) + i,
                         TAB_STATZ,
                         CRect(
-                            arrowLeft,
+                            barLeft + arrowLeftOffset,
                             barTop + 0xc8 + i * 0x12,
-                            arrowRight,
+                            barLeft + arrowRightOffset,
                             barTop + 0xd9 + i * 0x12
                         ),
                         "GAME_STATUSBAR_TABZ_STATZTAB_ARROW",
@@ -2168,48 +2166,48 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                     0
                 );
                 AddTabItem(TAB_GAME, imageItem);
-                if (g_gameReg->GetGruntMgr()->HasWarpStone(WARPSTONE_FRAGMENT_SECOND)) {
-                    NEW_STATUS_BAR_ITEM(
-                        imageItem,
-                        CSBI_ImageSet,
-                        world,
-                        SBICMD_WARPSTONE_FRAGMENT2,
-                        TAB_GAME,
-                        CRect(barLeft + 0x4c, barTop + 0xf, barLeft + 0x87, barTop + 0x3e),
-                        "GAME_STATUSBAR_TABZ_GAMETAB_WARPSTONE",
-                        3,
-                        0
-                    );
-                    AddTabItem(TAB_GAME, imageItem);
-                    if (g_gameReg->GetGruntMgr()->HasWarpStone(WARPSTONE_FRAGMENT_THIRD)) {
-                        NEW_STATUS_BAR_ITEM(
-                            imageItem,
-                            CSBI_ImageSet,
-                            world,
-                            SBICMD_WARPSTONE_FRAGMENT3,
-                            TAB_GAME,
-                            CRect(barLeft + 0x1b, barTop + 0x3b, barLeft + 0x52, barTop + 0x71),
-                            "GAME_STATUSBAR_TABZ_GAMETAB_WARPSTONE",
-                            4,
-                            0
-                        );
-                        AddTabItem(TAB_GAME, imageItem);
-                        if (g_gameReg->GetGruntMgr()->HasWarpStone(WARPSTONE_FRAGMENT_FOURTH)) {
-                            NEW_STATUS_BAR_ITEM(
-                                imageItem,
-                                CSBI_ImageSet,
-                                world,
-                                SBICMD_WARPSTONE_FRAGMENT4,
-                                TAB_GAME,
-                                CRect(barLeft + 0x4a, barTop + 0x35, barLeft + 0x89, barTop + 0x74),
-                                "GAME_STATUSBAR_TABZ_GAMETAB_WARPSTONE",
-                                5,
-                                0
-                            );
-                            AddTabItem(TAB_GAME, imageItem);
-                        }
-                    }
-                }
+            }
+            if (g_gameReg->GetGruntMgr()->HasWarpStone(WARPSTONE_FRAGMENT_SECOND)) {
+                NEW_STATUS_BAR_ITEM(
+                    imageItem,
+                    CSBI_ImageSet,
+                    world,
+                    SBICMD_WARPSTONE_FRAGMENT2,
+                    TAB_GAME,
+                    CRect(barLeft + 0x4c, barTop + 0xf, barLeft + 0x87, barTop + 0x3e),
+                    "GAME_STATUSBAR_TABZ_GAMETAB_WARPSTONE",
+                    3,
+                    0
+                );
+                AddTabItem(TAB_GAME, imageItem);
+            }
+            if (g_gameReg->GetGruntMgr()->HasWarpStone(WARPSTONE_FRAGMENT_THIRD)) {
+                NEW_STATUS_BAR_ITEM(
+                    imageItem,
+                    CSBI_ImageSet,
+                    world,
+                    SBICMD_WARPSTONE_FRAGMENT3,
+                    TAB_GAME,
+                    CRect(barLeft + 0x1b, barTop + 0x3b, barLeft + 0x52, barTop + 0x71),
+                    "GAME_STATUSBAR_TABZ_GAMETAB_WARPSTONE",
+                    4,
+                    0
+                );
+                AddTabItem(TAB_GAME, imageItem);
+            }
+            if (g_gameReg->GetGruntMgr()->HasWarpStone(WARPSTONE_FRAGMENT_FOURTH)) {
+                NEW_STATUS_BAR_ITEM(
+                    imageItem,
+                    CSBI_ImageSet,
+                    world,
+                    SBICMD_WARPSTONE_FRAGMENT4,
+                    TAB_GAME,
+                    CRect(barLeft + 0x4a, barTop + 0x35, barLeft + 0x89, barTop + 0x74),
+                    "GAME_STATUSBAR_TABZ_GAMETAB_WARPSTONE",
+                    5,
+                    0
+                );
+                AddTabItem(TAB_GAME, imageItem);
             }
             AddGameTabItems();
             return true;
