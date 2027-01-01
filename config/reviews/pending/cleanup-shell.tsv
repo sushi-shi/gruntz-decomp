@@ -1,0 +1,490 @@
+list	key	verdict	note
+globals	0x001e9608	relink	done: only GruntzCmdMgr.cpp uses it, so the header's extern is gone and the const array has internal linkage; config/retail/reloc_referents.tsv names it _g_unitIndexBitTable$S
+globals	0x0022b25c	ok	one definition, used only here; nothing decides between static and extern
+globals	0x0022b5d0	retype	done: class static CGruntzSingleCommand::s_freeList instead of a member of a pool template; the name is ours (the .bss place is not reproduced, but the direction statics around it have unproven names too)
+globals	0x0022b640	retype	done: class static CGruntzMultiCommand::s_freeList instead of a member of a pool template; the name is ours
+globals	0x00244ea0	ok	done: no initializer; retail has it between the direction statics, where cl puts only uninitialised globals, and the bucket of its name fits the window 0x198..0x29a
+globals	0x00245580	move	to GruntzMgr.cpp with the unit: retail's block 0x245580..0x2455a3 lies inside gruntzmgr's .bss (0x2451a4..0x245603)
+globals	0x00245584	move	to GruntzMgr.cpp with the unit, as g_lastNow; the definitions stand in retail's address order now
+globals	0x00245588	move	to GruntzMgr.cpp with the unit, as g_lastNow; the definitions stand in retail's address order now
+globals	0x0024558c	move	to GruntzMgr.cpp with the unit, as g_lastNow; the definitions stand in retail's address order now
+globals	0x00245590	move	to GruntzMgr.cpp with the unit, as g_lastNow; the definitions stand in retail's address order now
+globals	0x00245594	move	to GruntzMgr.cpp with the unit, as g_lastNow; the definitions stand in retail's address order now
+globals	0x00245598	move	to GruntzMgr.cpp with the unit, as g_lastNow; the definitions stand in retail's address order now
+globals	0x0024559c	move	to GruntzMgr.cpp with the unit, as g_lastNow; the definitions stand in retail's address order now
+globals	0x002455a0	move	to GruntzMgr.cpp with the unit, as g_lastNow; the definitions stand in retail's address order now
+globals	0x002455ec	move	to GruntzMgr.cpp, between g_monolithOverlayVisible (0x2455e8) and g_levelBias100 (0x2455f0), inside its zero-initialised block; rename g_spawnMode: it is set when the player answers yes to "Run in Spawn Mode?"
+globals	0x00251600	ok	first of WinMain's start-up globals, 0x251600..0x25161b
+globals	0x00251608	ok	done: moved to WinMain.cpp behind g_pApp; the six fit retail's .bss order as one block
+globals	0x0025160c	ok	done: moved to WinMain.cpp
+globals	0x00251610	ok	done: moved to WinMain.cpp
+globals	0x00251614	ok	done: moved from GameAssetNamespaces.cpp to WinMain.cpp, whose sscanf fills it behind the three version numbers
+globals	0x00251618	ok	done: moved from StartUpPrompt.cpp to WinMain.cpp, which alone writes it; it is hInstance, so g_hInstance reads better (AdvancedOptions.cpp uses it)
+names	class:CGruntzCmdMgr	rename:CCommandMgr	retail's jump table (gruntz verify thunk-order): Init(CGruntzMgr*), Term() and the destructor fit as members of CCommandMgr (3 of 3, 0.3, 0.3 and 0.8 percent), none as members of CGruntzCmdMgr; the only fit among 530000 class names
+names	enum:GruntzAppResId@GruntzApp.cpp	keep	control ids of the file's dialogs
+names	enum:GruntzCommandId	keep	an int constant domain, not a parameter type: OnCommand takes unsigned int (retail's jump table (gruntz verify thunk-order))
+names	enum:GruntzCommandRecordKind	keep	tested and set by the command manager and the network code
+names	enum:GruntzHotKey@WinMain.cpp	rename:VK_HOME	done: removed with its one member
+names	enumerator:COMMAND_SUBMIT_IMMEDIATE	keep	tested and set by the command manager and the network code
+names	enumerator:COMMAND_SUBMIT_PENDING_SLOT	keep	tested and set by the command manager and the network code
+names	enumerator:COMMAND_SUBMIT_SCHEDULED	keep	tested and set by the command manager and the network code
+names	enumerator:GruntzAppResId::IDC_ERROR_TEXT@GruntzApp.cpp	keep	the text control of the ERROR and MESSAGE dialogs
+names	enumerator:GruntzCommandId::CHEAT_ABILITY_FREEZE	rename:CHEAT_SPELL_FREEZE	casts SPELL_FREEZE
+names	enumerator:GruntzCommandId::CHEAT_ABILITY_HEAL	rename:CHEAT_SPELL_HEALTH	casts SPELL_HEALTH
+names	enumerator:GruntzCommandId::CHEAT_ABILITY_PARTY	rename:CHEAT_SPELL_RANDOM_TOYZ	casts SPELL_RANDOM_TOYZ
+names	enumerator:GruntzCommandId::CHEAT_ABILITY_ROLL	rename:CHEAT_SPELL_ROLLING_BALLZ	casts SPELL_ROLLING_BALLZ
+names	enumerator:GruntzCommandId::CHEAT_ABILITY_TELEPORT	rename:CHEAT_SPELL_TELEPORT	casts SPELL_TELEPORT
+names	enumerator:GruntzCommandId::CHEAT_ABILITY_ZOMBIE	rename:CHEAT_SPELL_RESURRECTION	casts SPELL_RESURRECTION
+names	enumerator:GruntzCommandId::CHEAT_BRICK_ASSIMILATE	rename:CHEAT_POWERUP_CONVERSION	gives PICKUP_CONVERSION
+names	enumerator:GruntzCommandId::CHEAT_BRICK_DEATH	rename:CHEAT_POWERUP_DEATHTOUCH	gives PICKUP_DEATHTOUCH
+names	enumerator:GruntzCommandId::CHEAT_BRICK_GO_AWAY	rename:CHEAT_POWERUP_GHOST	gives PICKUP_GHOST
+names	enumerator:GruntzCommandId::CHEAT_BRICK_HURT	rename:CHEAT_POWERUP_REACTIVEARMOR	gives PICKUP_REACTIVEARMOR
+names	enumerator:GruntzCommandId::CHEAT_BRICK_NO_RUNNING	rename:CHEAT_POWERUP_SUPERSPEED	gives PICKUP_SUPERSPEED
+names	enumerator:GruntzCommandId::CHEAT_BRICK_SUPER_GRUNT	rename:CHEAT_POWERUP_INVULNERABILITY	gives PICKUP_INVULNERABILITY
+names	enumerator:GruntzCommandId::CHEAT_BRICK_SWALLOW	rename:CHEAT_POWERUP_ROIDZ	gives PICKUP_ROIDZ
+names	enumerator:GruntzCommandId::CHEAT_BRICK_TEXT_ALT_DISPLAY	rename:CHEAT_TIMING_ALTERNATE_DISPLAY	toggles DEBUG_DISPLAY_TIMING_ALTERNATE
+names	enumerator:GruntzCommandId::CHEAT_BRICK_TEXT_DISPLAY	rename:CHEAT_TIMING_DISPLAY	toggles DEBUG_DISPLAY_TIMING; no brick and no text of its own
+names	enumerator:GruntzCommandId::CHEAT_CHEATELSON	keep	named for its message; opens every quest level and the final movie
+names	enumerator:GruntzCommandId::CHEAT_CLEAR_CHEATS	keep	named for its message, which the handler shows
+names	enumerator:GruntzCommandId::CHEAT_COLOR_GRUNTZ	keep	named for its message, which the handler shows
+names	enumerator:GruntzCommandId::CHEAT_DEBUG_FLAG20	rename:CHEAT_NO_INFO	its code is MPNOINFO; toggles DEBUG_DISPLAY_SUPPRESS
+names	enumerator:GruntzCommandId::CHEAT_DEBUG_FLAG400	rename:CHEAT_BUILD_INFO	its code is MPBUILD; toggles DEBUG_DISPLAY_BUILD_INFO
+names	enumerator:GruntzCommandId::CHEAT_ELAPSED_TIME_DISPLAY	proven	its message; code MPSTOPWATCH
+names	enumerator:GruntzCommandId::CHEAT_EXPLOSIONZ	keep	named for its message, which the handler shows
+names	enumerator:GruntzCommandId::CHEAT_FILL_GOO	keep	named for its message, which the handler shows
+names	enumerator:GruntzCommandId::CHEAT_FRAME_RATE_DISPLAY	proven	its message; code MPFPS
+names	enumerator:GruntzCommandId::CHEAT_GIVE_BABY_WALKER	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_BEACH_BALL	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_BOMB	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_BOMB_BRICK	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_BOOMERANG	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_BRICK_LAYER	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_CLUB	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_GAUNTLET	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_GAUNTLET_BREAKER_BRICK	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_GLOVE	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_GOOBER	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_GO_KART	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_GRAVITY_BOOT	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_GUN_HAT	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_INDESTRUCTIBLE_BRICK	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_JACK_IN_THE_BOX	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_JUMP_ROPE	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_MAGIC_WAND	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_MONSTER_WHEEL	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_POGO_STICK	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_ROCK	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_SCROLL	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_SHIELD	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_SHOVEL	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_SPONGE_GUN	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_SPRING	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_SPY_GEAR	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_SQUEAK_TOY	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_SWORD	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_TELEPORT_BRICK	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_TIME_BOMB	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_TOOB	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_WARPSTONE	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_WELDERS_KIT	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_WING	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GIVE_YO_YO	keep	makes that item the cursor; its message names it
+names	enumerator:GruntzCommandId::CHEAT_GOO_PUDDLEZ	keep	named for its message, which the handler shows
+names	enumerator:GruntzCommandId::CHEAT_GRUNT_CREATION	keep	named for its message, which the handler shows
+names	enumerator:GruntzCommandId::CHEAT_GRUNT_DESTRUCTION	keep	named for its message, which the handler shows
+names	enumerator:GruntzCommandId::CHEAT_KEVIN_LAMBERT	rename:CHEAT_HOLOGRAM	its code is MPHOLOGRAM; same arm as the Lambert codes
+names	enumerator:GruntzCommandId::CHEAT_KEVIN_LAMBERT_ALT	rename:CHEAT_KEVIN_LAMBERT	its codes are MPLAMBERT, MPLAMBERTIAN and MPCHOP, and the cheat file's default
+names	enumerator:GruntzCommandId::CHEAT_KEVIN_LAMBERT_ALT2	keep	same arm; only the cheat file can send it
+names	enumerator:GruntzCommandId::CHEAT_KILL_TIMER	keep	named for its message, which the handler shows
+names	enumerator:GruntzCommandId::CHEAT_MONOLITH	proven	its codes are MPLITH, MPLOGO, MPMONOLITH and MONOLITH
+names	enumerator:GruntzCommandId::CHEAT_NO_OP	rename:CHEAT_DEVHEADS	its code is MPDEVHEADS; the handler only returns true
+names	enumerator:GruntzCommandId::CHEAT_NUKE	keep	named for its message, which the handler shows
+names	enumerator:GruntzCommandId::CHEAT_OBJECT_COUNT_DISPLAY	proven	its message; code MPOBJECTS
+names	enumerator:GruntzCommandId::CHEAT_PROGRAMMING_GOD	keep	its codes are MPGOBLE and MPSCORPIO; named for its message
+names	enumerator:GruntzCommandId::CHEAT_PSYCHE	proven	runs the PSYCHE dialog
+names	enumerator:GruntzCommandId::CHEAT_REGION_DARK	rename:CHEAT_CURSE_DARKNESS	calls SetDarknessCurse
+names	enumerator:GruntzCommandId::CHEAT_REGION_MONITOR	rename:CHEAT_CURSE_MONITOR	calls SetMonitorCurse
+names	enumerator:GruntzCommandId::CHEAT_REGION_WINDOW	rename:CHEAT_CURSE_TINY_VIEWPORT	calls SetTinyViewportCurse
+names	enumerator:GruntzCommandId::CHEAT_TRAITOR_MODE	proven	its message
+names	enumerator:GruntzCommandId::CHEAT_WARP_GRUNTZ_IN_SPACE	keep	named for its message, which the handler shows
+names	enumerator:GruntzCommandId::CHEAT_WARP_HONEY_SHRUNK	keep	named for its message, which the handler shows
+names	enumerator:GruntzCommandId::CHEAT_WARP_MINIATURE_MASTERZ	keep	named for its message, which the handler shows
+names	enumerator:GruntzCommandId::CHEAT_WARP_ROLLERZ	keep	named for its message, which the handler shows
+names	enumerator:GruntzCommandId::CHEAT_WARP_SWEETZ	keep	named for its message, which the handler shows
+names	enumerator:GruntzCommandId::CHEAT_WARP_TROPICZ	keep	named for its message, which the handler shows
+names	enumerator:GruntzCommandId::CHEAT_WAWA	proven	its code is MPWAWAWAWAWAWA; plays GAME_WAWA
+names	enumerator:GruntzCommandId::CHEAT_WILD_WACKY	proven	its code is MPWILDWACKY; no handler in the executable
+names	enumerator:GruntzCommandId::CHEAT_WORLD_POSITION_DISPLAY	proven	its message; code MPPOS
+names	enumerator:GruntzCommandId::CMD_ATTRACT	proven	States, "Attract", label of the leftover menu of Claw and Get Medieval
+names	enumerator:GruntzCommandId::CMD_CAPTURE_WORLD	rename:CMD_CUSTOM_LEVEL	confirmed: menu item CUSTOMLEVELZ, Ctrl+L; "External...", label of the leftover menu of Claw and Get Medieval, and DoExternalLevel in the jump table, so CMD_EXTERNAL_LEVEL is the original word
+names	enumerator:GruntzCommandId::CMD_CONFIG_SETTINGS	rename:CMD_OPTIONS	confirmed: menu item OPTIONZ and the status bar; runs the CONFIG_SETTINGS dialog
+names	enumerator:GruntzCommandId::CMD_CONTINUE_AT_MAX_LEVEL	rename:CMD_QUICK_START	confirmed: menu item QUICKSTART sends it; starts at the highest level reached
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL1	rename:CMD_WARP_LEVEL1	loads level 1; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL10	rename:CMD_WARP_LEVEL10	loads level 10; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL101	rename:CMD_WARP_SECRET_LEVEL1	loads level 101, the secret level of level 1
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL102	rename:CMD_WARP_SECRET_LEVEL2	loads level 102, the secret level of level 2
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL103	rename:CMD_WARP_SECRET_LEVEL3	loads level 103, the secret level of level 3
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL104	rename:CMD_WARP_SECRET_LEVEL4	loads level 104, the secret level of level 4
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL105	rename:CMD_WARP_SECRET_LEVEL5	loads level 105, the secret level of level 5
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL106	rename:CMD_WARP_SECRET_LEVEL6	loads level 106, the secret level of level 6
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL107	rename:CMD_WARP_SECRET_LEVEL7	loads level 107, the secret level of level 7
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL108	rename:CMD_WARP_SECRET_LEVEL8	loads level 108, the secret level of level 8
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL109	rename:CMD_WARP_SECRET_LEVEL9	loads level 109, the secret level of level 9
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL11	rename:CMD_WARP_LEVEL11	loads level 11; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL110	rename:CMD_WARP_SECRET_LEVEL10	loads level 110, the secret level of level 10
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL111	rename:CMD_WARP_SECRET_LEVEL11	loads level 111, the secret level of level 11
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL112	rename:CMD_WARP_SECRET_LEVEL12	loads level 112, the secret level of level 12
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL113	rename:CMD_WARP_SECRET_LEVEL13	loads level 113, the secret level of level 13
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL114	rename:CMD_WARP_SECRET_LEVEL14	loads level 114, the secret level of level 14
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL115	rename:CMD_WARP_SECRET_LEVEL15	loads level 115, the secret level of level 15
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL116	rename:CMD_WARP_SECRET_LEVEL16	loads level 116, the secret level of level 16
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL117	rename:CMD_WARP_SECRET_LEVEL17	loads level 117, the secret level of level 17
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL118	rename:CMD_WARP_SECRET_LEVEL18	loads level 118, the secret level of level 18
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL119	rename:CMD_WARP_SECRET_LEVEL19	loads level 119, the secret level of level 19
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL12	rename:CMD_WARP_LEVEL12	loads level 12; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL120	rename:CMD_WARP_SECRET_LEVEL20	loads level 120, the secret level of level 20
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL121	rename:CMD_WARP_SECRET_LEVEL21	loads level 121, the secret level of level 21
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL122	rename:CMD_WARP_SECRET_LEVEL22	loads level 122, the secret level of level 22
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL123	rename:CMD_WARP_SECRET_LEVEL23	loads level 123, the secret level of level 23
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL124	rename:CMD_WARP_SECRET_LEVEL24	loads level 124, the secret level of level 24
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL125	rename:CMD_WARP_SECRET_LEVEL25	loads level 125, the secret level of level 25
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL126	rename:CMD_WARP_SECRET_LEVEL26	loads level 126, the secret level of level 26
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL127	rename:CMD_WARP_SECRET_LEVEL27	loads level 127, the secret level of level 27
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL128	rename:CMD_WARP_SECRET_LEVEL28	loads level 128, the secret level of level 28
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL129	rename:CMD_WARP_SECRET_LEVEL29	loads level 129, the secret level of level 29
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL13	rename:CMD_WARP_LEVEL13	loads level 13; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL130	rename:CMD_WARP_SECRET_LEVEL30	loads level 130, the secret level of level 30
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL131	rename:CMD_WARP_SECRET_LEVEL31	loads level 131, the secret level of level 31
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL132	rename:CMD_WARP_SECRET_LEVEL32	loads level 132, the secret level of level 32
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL14	rename:CMD_WARP_LEVEL14	loads level 14; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL15	rename:CMD_WARP_LEVEL15	loads level 15; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL16	rename:CMD_WARP_LEVEL16	loads level 16; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL17	rename:CMD_WARP_LEVEL17	loads level 17; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL18	rename:CMD_WARP_LEVEL18	loads level 18; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL19	rename:CMD_WARP_LEVEL19	loads level 19; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL2	rename:CMD_WARP_LEVEL2	loads level 2; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL20	rename:CMD_WARP_LEVEL20	loads level 20; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL21	rename:CMD_WARP_LEVEL21	loads level 21; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL22	rename:CMD_WARP_LEVEL22	loads level 22; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL23	rename:CMD_WARP_LEVEL23	loads level 23; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL24	rename:CMD_WARP_LEVEL24	loads level 24; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL25	rename:CMD_WARP_LEVEL25	loads level 25; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL26	rename:CMD_WARP_LEVEL26	loads level 26; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL27	rename:CMD_WARP_LEVEL27	loads level 27; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL28	rename:CMD_WARP_LEVEL28	loads level 28; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL29	rename:CMD_WARP_LEVEL29	loads level 29; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL3	rename:CMD_WARP_LEVEL3	loads level 3; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL30	rename:CMD_WARP_LEVEL30	loads level 30; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL31	rename:CMD_WARP_LEVEL31	loads level 31; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL32	rename:CMD_WARP_LEVEL32	loads level 32; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL37	rename:CMD_WARP_TRAINING1	loads level 37, training stage 1
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL38	rename:CMD_WARP_TRAINING2	loads level 38, training stage 2
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL39	rename:CMD_WARP_TRAINING3	loads level 39, training stage 3
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL4	rename:CMD_WARP_LEVEL4	loads level 4; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL40	rename:CMD_WARP_TRAINING4	loads level 40, training stage 4
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL5	rename:CMD_WARP_LEVEL5	loads level 5; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL6	rename:CMD_WARP_LEVEL6	loads level 6; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL7	rename:CMD_WARP_LEVEL7	loads level 7; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL8	rename:CMD_WARP_LEVEL8	loads level 8; no debug code around it
+names	enumerator:GruntzCommandId::CMD_DEBUG_WARP_LEVEL9	rename:CMD_WARP_LEVEL9	loads level 9; no debug code around it
+names	enumerator:GruntzCommandId::CMD_EXIT_TO_ATTRACT	rename:CMD_NEXT_LEVEL	"Next Level", label of the leftover menu of Claw and Get Medieval; the handler asks the state's CompleteLevel, OnNextLevel in the jump table, and leaves for the attract state only if that fails
+names	enumerator:GruntzCommandId::CMD_FINISH_LEVEL	rename:CMD_PAUSE_FOR_MESSAGE	toggles the pause and leaves the music playing; CPlay sends it when a help message opens and when it is clicked away; finishes nothing
+names	enumerator:GruntzCommandId::CMD_LOAD_GAME_DIALOG	rename:CMD_LOAD_GAME	"Load...", label of the leftover menu of Claw and Get Medieval; F3, menu item LOADGAME, the status bar
+names	enumerator:GruntzCommandId::CMD_LOAD_SAVED_GAME	proven	Play, "Saved", label of the leftover menu of Claw and Get Medieval
+names	enumerator:GruntzCommandId::CMD_LOAD_WORLD	rename:CMD_LOAD_LEVEL	lParam is a level number: the STAGE items send it, and a grunt that warps out sends level + 100; a world is the custom file, which the handler clears
+names	enumerator:GruntzCommandId::CMD_LOBBY_RESET	rename:CMD_LOBBY_LAUNCH	a second WinMain started with LOBBYLAUNCH posts it to the running game, which then forgets its probe and posts 0x8025
+names	enumerator:GruntzCommandId::CMD_MAIN_MENU	proven	States, "Menu", label of the leftover menu of Claw and Get Medieval
+names	enumerator:GruntzCommandId::CMD_MULTI_HOST	keep	menu item HOST
+names	enumerator:GruntzCommandId::CMD_MULTI_JOIN	keep	menu item JOIN
+names	enumerator:GruntzCommandId::CMD_MULTI_LOAD_LEVEL	keep	CMulti posts it with the chosen level
+names	enumerator:GruntzCommandId::CMD_NEW_GAME	proven	"New", label of the leftover menu of Claw and Get Medieval
+names	enumerator:GruntzCommandId::CMD_NEW_GAME_ALT	rename:CMD_PLAY_SINGLE	Play, "Single", label of the leftover menu of Claw and Get Medieval; the handler is NEW_GAME's
+names	enumerator:GruntzCommandId::CMD_NEXT_LEVEL	rename:CMD_SKIP_TO_NEXT_LEVEL	loads the next level without finishing this one; Next Level is 0x800e; nothing sends it
+names	enumerator:GruntzCommandId::CMD_NEXT_RESOLUTION	rename:CMD_INCREASE_VIDEO	"Increase Video", label of the leftover menu of Claw and Get Medieval; IncVideoResolution in the jump table
+names	enumerator:GruntzCommandId::CMD_NEXT_STATE	rename:CMD_PREVIOUS_STATE	confirmed: States, "Previous", label of the leftover menu of Claw and Get Medieval; the function behind it is SetPrevGameState in the jump table
+names	enumerator:GruntzCommandId::CMD_NO_OP80_8	todo	the handler returns true and nothing sends it
+names	enumerator:GruntzCommandId::CMD_OPEN_BATTLEZ_SETUP	keep	menu item BATTLEZ; runs the setup dialog and falls into the default arm
+names	enumerator:GruntzCommandId::CMD_PAUSE_TOGGLE	rename:CMD_PAUSE	"Pause", label of the leftover menu of Claw and Get Medieval; the Pause key and the status bar
+names	enumerator:GruntzCommandId::CMD_PRESENT_WORLD	keep	CPlay::DrawWorldPresent; nothing sends it
+names	enumerator:GruntzCommandId::CMD_PREVIOUS_RESOLUTION	rename:CMD_DECREASE_VIDEO	"Decrease Video", label of the leftover menu of Claw and Get Medieval; DecVideoResolution in the jump table
+names	enumerator:GruntzCommandId::CMD_PREV_LEVEL	proven	"Prev Level", label of the leftover menu of Claw and Get Medieval; outside a level it falls into RETURN_TO_MENU
+names	enumerator:GruntzCommandId::CMD_QUICK_LOAD	proven	"Quick Load", label of the leftover menu of Claw and Get Medieval; F8
+names	enumerator:GruntzCommandId::CMD_QUICK_SAVE	proven	"Quick Save", label of the leftover menu of Claw and Get Medieval; F5
+names	enumerator:GruntzCommandId::CMD_QUICK_SAVE_PROMPT	rename:CMD_SAVE_GAME	"Save...", label of the leftover menu of Claw and Get Medieval; F2; it opens the save dialog, not a quick save
+names	enumerator:GruntzCommandId::CMD_QUIT	proven	"Exit", label of the leftover menu of Claw and Get Medieval; menu item QUIT
+names	enumerator:GruntzCommandId::CMD_RELOAD_LEVEL	proven	"Reload Level" Ctrl+Alt+R, label of the leftover menu of Claw and Get Medieval and our accelerator
+names	enumerator:GruntzCommandId::CMD_RESTART_GAME	rename:CMD_PLAY_FINAL_MOVIE	confirmed: plays MOVIE_ENTRY_ENDING; menu item FINAL
+names	enumerator:GruntzCommandId::CMD_RESTART_LEVEL	rename:CMD_PLAY_LOGO_MOVIE	confirmed: plays MOVIE_ENTRY_LOGO; menu item LOGO
+names	enumerator:GruntzCommandId::CMD_RESTART_WORLD	rename:CMD_PLAY_INTRO_MOVIE	confirmed: plays MOVIE_ENTRY_INTRO; menu item INTRO
+names	enumerator:GruntzCommandId::CMD_RESTART_WORLD_NO_CURSOR	rename:CMD_PLAY_INTRO_MOVIE_KEEP_CURSOR	confirmed: the intro movie, cursor left alone; nothing sends it
+names	enumerator:GruntzCommandId::CMD_RETURN_TO_ATTRACT	keep	to the attract state and from there to the menu; nothing sends it
+names	enumerator:GruntzCommandId::CMD_RETURN_TO_MENU	keep	marks the state as returning to the menu and goes there
+names	enumerator:GruntzCommandId::CMD_SCREENSHOT	rename:CMD_DUMP_SCREEN	"Dump Screen", label of the leftover menu of Claw and Get Medieval; F12
+names	enumerator:GruntzCommandId::CMD_SET_QUEST_AREA	keep	the AREA items send it with the area, BACK with 0; no handler in the executable
+names	enumerator:GruntzCommandId::CMD_SHOW_BOOTY	rename:CMD_BOOTY_OVER_CURRENT	goes to GAMESTATE_BOOTY_OVER_CURRENT, for which TransitionState makes no state; nothing sends it
+names	enumerator:GruntzCommandId::CMD_SHOW_BOOTY_STATE	rename:CMD_HELP	confirmed: "Help Screen" F1, label of the leftover menu of Claw and Get Medieval; menu item HELP; goes to GAMESTATE_HELP
+names	enumerator:GruntzCommandId::CMD_SHOW_CREDITS	rename:CMD_CREDITS_OVER_CURRENT	goes to GAMESTATE_CREDITS_OVER_CURRENT, for which TransitionState makes no state; nothing sends it; the credits are 0x8021
+names	enumerator:GruntzCommandId::CMD_SHOW_HELP	rename:CMD_CREDITS	confirmed: States, "Credits", label of the leftover menu of Claw and Get Medieval; goes to GAMESTATE_CREDITS; menu item CREDITZ and the last booty screen
+names	enumerator:GruntzCommandId::CMD_SHOW_STATE0	rename:CMD_SPLASH	confirmed: goes to GAMESTATE_SPLASH
+names	enumerator:GruntzCommandId::CMD_SHOW_STATE07	rename:CMD_DEMO	confirmed: States, "Demo", label of the leftover menu of Claw and Get Medieval; goes to GAMESTATE_DEMO
+names	enumerator:GruntzCommandId::CMD_STANDARD_RESOLUTION	rename:CMD_DEFAULT_VIDEO	"Default Video", label of the leftover menu of Claw and Get Medieval
+names	enumerator:GruntzCommandId::CMD_START_BATTLEZ_GAME	keep	OpenBattlezSetup posts it when its dialog is accepted
+names	enumerator:GruntzCommandId::CMD_TOGGLE_MUSIC	proven	"Toggle Music", label of the leftover menu of Claw and Get Medieval
+names	enumerator:GruntzCommandId::CMD_TOGGLE_SOUND	proven	"Toggle Sound", label of the leftover menu of Claw and Get Medieval
+names	enumerator:GruntzCommandId::CMD_WARP_LEVEL1	rename:CMD_FIRST_LEVEL	"First Level", label of the leftover menu of Claw and Get Medieval
+names	enumerator:GruntzCommandId::CMD_WEB_SITE	rename:CMD_BROWSE_WEB	"Browse Web", label of the leftover menu of Claw and Get Medieval; the function behind it is BrowseWeb in the jump table
+names	enumerator:GruntzCommandRecordKind::COMMAND_RECORD_INVALID	keep	tested and set by the command manager and the network code
+names	enumerator:GruntzCommandRecordKind::COMMAND_RECORD_MULTI	keep	tested and set by the command manager and the network code
+names	enumerator:GruntzCommandRecordKind::COMMAND_RECORD_SINGLE	keep	tested and set by the command manager and the network code
+names	enumerator:GruntzHotKey::VK_DOLLAR@WinMain.cpp	rename:VK_HOME	done: 0x24 is the Home key, the SDK name; the enum is gone
+names	field:CGruntzCmdMgr::m_manager	keep	the CGruntzMgr given to Init
+names	field:CGruntzCmdMgr::m_pendingLocalCommands	keep	local commands CMulti::Render takes one a tick and gives a slot
+names	field:CGruntzCmdMgr::m_queuedCommands	keep	every command until it is processed
+names	field:CGruntzCommand::m_commandKind	keep	fits every reader and writer
+names	field:CGruntzCommand::m_pickupType	rename:CGruntzSingleCommand::m_pickupType	done: as m_unitIndex
+names	field:CGruntzCommand::m_playerIndex	keep	fits every reader and writer
+names	field:CGruntzCommand::m_scheduleSlot	keep	fits every reader and writer
+names	field:CGruntzCommand::m_submitFlags	keep	fits every reader and writer
+names	field:CGruntzCommand::m_targetXOrPlayerIndex	keep	fits every reader and writer
+names	field:CGruntzCommand::m_targetYOrUnitIndex	keep	fits every reader and writer
+names	field:CGruntzCommand::m_unitIndex	rename:CGruntzSingleCommand::m_unitIndex	done: the union is gone, each class has its own operands, as its Init shows
+names	field:CGruntzCommand::m_unitMask	rename:CGruntzMultiCommand::m_unitMask	done: as m_unitIndex
+names	file:GruntzApp.cpp	keep	the class it defines
+names	file:GruntzApp.h	keep	the class it declares
+names	file:GruntzCmdMgr.cpp	rename:CommandMgr.cpp	with the class, CCommandMgr
+names	file:GruntzCmdMgr.h	rename:CommandMgr.h	with the class, CCommandMgr
+names	file:GruntzCommand.h	keep	the three command classes
+names	file:GruntzCommandId.h	keep	the WM_COMMAND ids
+names	file:GruntzCommandMacros.h	keep	the macros of the command dispatcher; goes with it into GruntzMgr.cpp
+names	file:GruntzMgrCmd.cpp	rename:GruntzMgr.cpp	part of GruntzMgr.cpp: HandleCommand (0x862f0) stands inside that object (0x826a0..0x93ce7); see the proposals
+names	file:GruntzMgrCmd.h	todo	declares two functions of other files: RestoreGameFromFile (SerialObjectFactory.cpp) and SaveFrontBufferShot (SaveFrontBufferShot.cpp); move them to those headers and delete it
+names	file:GruntzMgrTick.cpp	rename:GruntzMgr.cpp	part of GruntzMgr.cpp: PerFrameTick (0x8b740) and its globals stand inside that object's .text and .bss
+names	file:GruntzWnd.cpp	keep	the class it defines
+names	file:GruntzWnd.h	keep	the class it declares
+names	file:StartUpPrompt.cpp	keep	its one function
+names	file:StartUpPrompt.h	keep	its one function
+names	file:WinAPICdRom.cpp	keep	the search for the game's CD-ROM drive; no evidence for the original name
+names	file:WinAPICdRom.h	keep	as the source file
+names	file:WinMain.cpp	keep	WinMain and the start-up globals
+names	file:WinMain.h	keep	declares the start-up globals
+names	function:CheckCdRomRegistry@WinAPICdRom.cpp	todo	not the original (retail's jump table (gruntz verify thunk-order)); it returns the drive letter of any CD-ROM drive, registry first; no name found
+names	function:IsGruntzCDInAnyDrive	todo	says what it does; not the original (retail's jump table (gruntz verify thunk-order)), no name found
+names	function:RestoreGameFromFile	keep	defined in SerialObjectFactory.cpp; declare it in that file's header
+names	function:SaveFrontBufferShot	keep	defined in SaveFrontBufferShot.cpp; declare it in that file's header
+names	function:StartUpPrompt	todo	says what it does; not the original (retail's jump table (gruntz verify thunk-order)), no name found
+names	function:WinMain	proven	the SDK's entry point; the second prototype in GruntzApp.h is gone
+names	global:CPtrListPool::s_freeList@GruntzCmdMgr.cpp	keep	done: a class static of each command class now, same identifier
+names	global:g_appResHandle	rename:g_hInstance	WinMain stores its hInstance in it; AdvancedOptions.cpp and StartUpPrompt.cpp load strings and an icon with it
+names	global:g_cdDriveLetter@WinAPICdRom.cpp	keep	the drive found once
+names	global:g_cdPromptResult	rename:g_spawnMode	set by "Run in Spawn Mode?" (string 0x8021); the menu disables single player, hosting and the movies with it
+names	global:g_errorText@GruntzApp.cpp	keep	text of the ERROR and MESSAGE dialogs; its hash fits retail's .bss window
+names	global:g_pApp@WinMain.cpp	keep	the application
+names	global:g_unitIndexBitTable	keep	one bit for each unit index; internal to GruntzCmdMgr.cpp now
+names	macro:BRICKABILITY	rename:CAST_SPELL	done: the selected grunt casts a spell
+names	macro:BRICKPICKUP	rename:GIVE_POWERUP	done: the selected grunt takes a powerup
+names	macro:ITEMCHEAT	rename:GIVE_ITEM	done: the item becomes the cursor
+names	macro:PLAYCUE	rename:PLAY_CUE	done: words apart
+names	macro:PLAYCUE_MAP	rename:PLAY_CUE	done: removed; the sites call SoundCueRegistry::PlayCue
+names	macro:RESTART	rename:PLAY_MOVIE	done: plays a movie over the menu
+names	macro:RESTART2	rename:PLAY_MOVIE_KEEP_CURSOR	done: the same without the cursor loops
+names	macro:WARP	rename:WARP_TO_LEVEL	done
+names	method:CGruntzApp::CloseResources	rename:Term	retail's jump table (gruntz verify thunk-order): fits (0.2 percent); the pair of Init in every class of the family; virtual of CGameApp
+names	method:CGruntzApp::ErrorDialogProc	todo	not the original (retail's jump table (gruntz verify thunk-order)), no name found; it serves the MESSAGE dialog too
+names	method:CGruntzApp::HandleCommand	rename:OnCommand	docs/todos/cleanup-proposals/jump-table-names.md: int OnCommand(unsigned short, unsigned int, long), 4 of 4
+names	method:CGruntzApp::Init	todo	the name agrees with the other Init/Term pairs, the signature does not fit; one of the seven types is wrong
+names	method:CGruntzApp::InitializeGameManager	rename:OnCreateGameManager	retail's jump table (gruntz verify thunk-order): fits (0.5 percent), with its twin; virtual of CGameApp
+names	method:CGruntzApp::InitializeGameWindow	rename:OnCreateGameWindow	retail's jump table (gruntz verify thunk-order): fits (0.8 percent), with its twin; virtual of CGameApp
+names	method:CGruntzApp::ShowError	rename:DisplayError	retail's jump table (gruntz verify thunk-order): fits (0.9 percent), with DisplayMessage; virtual of CGameApp
+names	method:CGruntzApp::ShowMessage	rename:DisplayMessage	retail's jump table (gruntz verify thunk-order): fits (0.2 percent) with (const char*, HWND); GruntzMgr.cpp calls it
+names	method:CGruntzCmdMgr::CanLoadCommands	todo	the load half of Serialize: checks the stream and the world; not the original (retail's jump table (gruntz verify thunk-order)); the class of the stream is unproven, so no name can be tested
+names	method:CGruntzCmdMgr::CanSaveCommands	todo	the save half of Serialize, as CanLoadCommands
+names	method:CGruntzCmdMgr::ClearCommands	todo	empties both lists and the two free lists; not the original (retail's jump table (gruntz verify thunk-order)), no name found
+names	method:CGruntzCmdMgr::EnqueueCommand	rename:AddCommand	retail's jump table (gruntz verify thunk-order): CCommandMgr::AddCommand(int, CGruntzCommand*) fits (0.6 percent); four overloads share the name
+names	method:CGruntzCmdMgr::EnqueueMulti	rename:AddCommand	retail's jump table (gruntz verify thunk-order): fits as protected AddCommand(int, BYTE, BYTE, BYTE*, BYTE, WORD, WORD, BYTE) (0.9 percent)
+names	method:CGruntzCmdMgr::EnqueuePlaceGruntAtScreenPoint	rename:AddCommand	retail's jump table (gruntz verify thunk-order): fits as AddCommand(int, BYTE, WORD, WORD, BYTE) (1.3 percent)
+names	method:CGruntzCmdMgr::EnqueueSingle	rename:AddCommand	retail's jump table (gruntz verify thunk-order): fits as protected AddCommand(int, BYTE, BYTE, BYTE, WORD, WORD, BYTE, BYTE) (0.3 percent), the types Init has; protected, so the callers went through inline members (see the proposals)
+names	method:CGruntzCmdMgr::ExecuteScheduledCommands	todo	not the original (retail's jump table (gruntz verify thunk-order)); ProcessAllCommands and ProcessList fit as int (int), nothing decides
+names	method:CGruntzCmdMgr::RecycleQueuedCommands	todo	frees every queued command; not the original (retail's jump table (gruntz verify thunk-order)), no name found
+names	method:CGruntzCmdMgr::RemoveScheduledCommand	rename:RemoveCommand	retail's jump table (gruntz verify thunk-order): fits as RemoveCommand(BYTE, BYTE) (0.4 percent); the byte parameters are in and make CMulti::ResetPlayerCommands exact
+names	method:CGruntzCmdMgr::Serialize	keep	the name of the whole family of serializers; the stream's class and the enums keep the slot untested
+names	method:CGruntzCmdMgr::SetManager	rename:Init	retail's jump table (gruntz verify thunk-order): CCommandMgr::Init(CGruntzMgr*) fits (0.3 percent)
+names	method:CGruntzCmdMgr::Shutdown	rename:Term	retail's jump table (gruntz verify thunk-order): CCommandMgr::Term() fits (0.3 percent)
+names	method:CGruntzCommand::DecodePacket	rename:In	lead, not proof: DWORD In(BYTE*, DWORD) and DWORD Out(BYTE*, DWORD) fit both classes each, the only pair of opposites with one signature among 60000 pairs; NetCmdSlot.cpp calls it
+names	method:CGruntzCommand::EncodePacket	rename:Out	lead, as DecodePacket; NetSessionMgr.cpp calls it
+names	method:CGruntzCommand::Execute	rename:Process	done: int Process(CPlay*), retail's jump table (gruntz verify thunk-order), 2 of 2, the only sensible name of 180000; the parameter is a CPlay, which the bodies cast to
+names	method:CGruntzCommand::GetRecordKind	rename:GetType	done: unsigned char GetType(), retail's jump table (gruntz verify thunk-order), 2 of 2; the states' GetType is the same word
+names	method:CGruntzCommand::InitializeCommon	rename:Init	done: virtual int Init(BYTE, BYTE, BYTE, WORD, WORD), retail's jump table (gruntz verify thunk-order); the three Init fit with the same types and with no other
+names	method:CGruntzCommand::InitializeMulti	rename:CGruntzMultiCommand::Init	done: a member of CGruntzMultiCommand with a count and a BYTE*
+names	method:CGruntzCommand::InitializeSingle	rename:CGruntzSingleCommand::Init	done: a member of CGruntzSingleCommand with two bytes more; it fits no slot as a member of the base
+names	method:CGruntzCommand::Load	todo	not the original (retail's jump table (gruntz verify thunk-order)); the class of the stream is unproven, so no name can be tested
+names	method:CGruntzCommand::Recycle	rename:Free	done; docs/todos/cleanup-proposals/jump-table-names.md, 2 of 2
+names	method:CGruntzCommand::Save	todo	not the original (retail's jump table (gruntz verify thunk-order)); the class of the stream is unproven, so no name can be tested
+names	method:CGruntzCommand::Serialize	todo	not the original (retail's jump table (gruntz verify thunk-order)); the class of the stream is unproven, so no name can be tested
+names	method:CGruntzCommand::UnusedCommandQuery	rename:Term	done; docs/todos/cleanup-proposals/jump-table-names.md, 3 of 3
+names	method:CGruntzMultiCommand::Allocate	rename:GetFreeCommand	retail's jump table (gruntz verify thunk-order): 2 of 2 as a static member returning its own class, the only sensible name of 180000; NetCmdSlot.cpp calls it
+names	method:CGruntzMultiCommand::DecodePacket	rename:In	lead, not proof: DWORD In(BYTE*, DWORD) and DWORD Out(BYTE*, DWORD) fit both classes each, the only pair of opposites with one signature among 60000 pairs; NetCmdSlot.cpp calls it
+names	method:CGruntzMultiCommand::EncodePacket	rename:Out	lead, as DecodePacket; NetSessionMgr.cpp calls it
+names	method:CGruntzMultiCommand::Execute	rename:Process	done: int Process(CPlay*), retail's jump table (gruntz verify thunk-order), 2 of 2, the only sensible name of 180000; the parameter is a CPlay, which the bodies cast to
+names	method:CGruntzMultiCommand::GetRecordKind	rename:GetType	done: unsigned char GetType(), retail's jump table (gruntz verify thunk-order), 2 of 2; the states' GetType is the same word
+names	method:CGruntzMultiCommand::Load	todo	not the original (retail's jump table (gruntz verify thunk-order)); the class of the stream is unproven, so no name can be tested
+names	method:CGruntzMultiCommand::Recycle	rename:Free	done; docs/todos/cleanup-proposals/jump-table-names.md, 2 of 2
+names	method:CGruntzMultiCommand::ReleasePool	rename:FreeAll	done: static void FreeAll(), retail's jump table (gruntz verify thunk-order), 2 of 2, the pair of Free
+names	method:CGruntzMultiCommand::Save	todo	not the original (retail's jump table (gruntz verify thunk-order)); the class of the stream is unproven, so no name can be tested
+names	method:CGruntzMultiCommand::Serialize	todo	not the original (retail's jump table (gruntz verify thunk-order)); the class of the stream is unproven, so no name can be tested
+names	method:CGruntzMultiCommand::UnusedCommandQuery	rename:Term	done; docs/todos/cleanup-proposals/jump-table-names.md, 3 of 3
+names	method:CGruntzSingleCommand::Allocate	rename:GetFreeCommand	retail's jump table (gruntz verify thunk-order): 2 of 2 as a static member returning its own class, the only sensible name of 180000; NetCmdSlot.cpp calls it
+names	method:CGruntzSingleCommand::DecodePacket	rename:In	lead, not proof: DWORD In(BYTE*, DWORD) and DWORD Out(BYTE*, DWORD) fit both classes each, the only pair of opposites with one signature among 60000 pairs; NetCmdSlot.cpp calls it
+names	method:CGruntzSingleCommand::EncodePacket	rename:Out	lead, as DecodePacket; NetSessionMgr.cpp calls it
+names	method:CGruntzSingleCommand::Execute	rename:Process	done: int Process(CPlay*), retail's jump table (gruntz verify thunk-order), 2 of 2, the only sensible name of 180000; the parameter is a CPlay, which the bodies cast to
+names	method:CGruntzSingleCommand::GetRecordKind	rename:GetType	done: unsigned char GetType(), retail's jump table (gruntz verify thunk-order), 2 of 2; the states' GetType is the same word
+names	method:CGruntzSingleCommand::Load	todo	not the original (retail's jump table (gruntz verify thunk-order)); the class of the stream is unproven, so no name can be tested
+names	method:CGruntzSingleCommand::Recycle	rename:Free	done; docs/todos/cleanup-proposals/jump-table-names.md, 2 of 2
+names	method:CGruntzSingleCommand::ReleasePool	rename:FreeAll	done: static void FreeAll(), retail's jump table (gruntz verify thunk-order), 2 of 2, the pair of Free
+names	method:CGruntzSingleCommand::Save	todo	not the original (retail's jump table (gruntz verify thunk-order)); the class of the stream is unproven, so no name can be tested
+names	method:CGruntzSingleCommand::Serialize	todo	not the original (retail's jump table (gruntz verify thunk-order)); the class of the stream is unproven, so no name can be tested
+names	method:CGruntzSingleCommand::UnusedCommandQuery	rename:Term	done; docs/todos/cleanup-proposals/jump-table-names.md, 3 of 3
+names	method:CGruntzWnd::CreateAndShow	rename:Init	retail's jump table (gruntz verify thunk-order): fits (0.15 percent) with (CREATESTRUCT*, CGameApp*); CGameWnd::CreateAndShow behind it
+names	method:CGruntzWnd::Destroy	rename:Term	retail's jump table (gruntz verify thunk-order): fits (0.1 percent); CGameWnd::Destroy behind it
+names	method:CGruntzWnd::GameMgr	keep	the owner's manager with its own type
+names	method:CGruntzWnd::HandleWindowCommand	rename:OnCommand	docs/todos/cleanup-proposals/jump-table-names.md: int OnCommand(unsigned short, unsigned int, long), 2 of 2
+names	method:CGruntzWnd::OnActivateApp	proven	retail's jump table (gruntz verify thunk-order): fits with our signature
+names	method:CGruntzWnd::OnChar	proven	retail's jump table (gruntz verify thunk-order): fits with our signature
+names	method:CGruntzWnd::OnClose	proven	retail's jump table (gruntz verify thunk-order): fits with our signature
+names	method:CGruntzWnd::OnKeyDown	proven	retail's jump table (gruntz verify thunk-order): fits with our signature
+names	method:CGruntzWnd::OnKeyUp	proven	retail's jump table (gruntz verify thunk-order): fits with our signature
+names	method:CGruntzWnd::OnLButtonDblClk	rename:OnLButtonDblClick	docs/todos/cleanup-proposals/jump-table-names.md: (unsigned short, int, int)
+names	method:CGruntzWnd::OnLButtonDown	proven	docs/todos/cleanup-proposals/jump-table-names.md: the name is right, the first parameter is unsigned short
+names	method:CGruntzWnd::OnLButtonUp	proven	docs/todos/cleanup-proposals/jump-table-names.md: the name is right, the first parameter is unsigned short
+names	method:CGruntzWnd::OnMouseMove	proven	docs/todos/cleanup-proposals/jump-table-names.md: the name is right, the first parameter is unsigned short
+names	method:CGruntzWnd::OnPaint	proven	retail's jump table (gruntz verify thunk-order): fits with our signature
+names	method:CGruntzWnd::OnRButtonDblClk	rename:OnRButtonDblClick	docs/todos/cleanup-proposals/jump-table-names.md: (unsigned short, int, int)
+names	method:CGruntzWnd::OnRButtonDown	proven	docs/todos/cleanup-proposals/jump-table-names.md: the name is right, the first parameter is unsigned short
+names	method:CGruntzWnd::OnRButtonUp	proven	docs/todos/cleanup-proposals/jump-table-names.md: the name is right, the first parameter is unsigned short
+names	method:CGruntzWnd::PreDispatchMessage	rename:OnMessage	docs/todos/cleanup-proposals/jump-table-names.md, same types, 2 of 2
+names	typedef:CGameMgrBase@GruntzMgrTick.cpp	rename:CGameMgr	done: removed, the base is called by its name
+names	typedef:GruntzAppResId@GruntzApp.cpp	keep	as the enum
+names	typedef:GruntzCommandSubmitFlags	keep	tested and set by the command manager and the network code
+names	typedef:GruntzHotKey@WinMain.cpp	rename:VK_HOME	done: removed
+constants	call:c:@F@GetCurrentDirectoryA:argument:1	count/size	buffer size less the terminator
+constants	call:c:@F@GetFileVersionInfoA:argument:2	keep	the SDK's ignored handle
+constants	call:c:@F@GetModuleFileNameA:argument:3	count/size	done: decimal, a little below the buffer's 256
+constants	call:c:@F@LoadStringA:argument:2	named	done: IDS_GAME_TITLE and IDS_RUN_IN_SPAWN_MODE (StartUpPrompt.cpp), to join the other string ids
+constants	call:c:@F@LoadStringA:argument:4	count/size	done: decimal; each limit stands a little below its buffer's size (62 of 64, 124 of 128, 250 of 256)
+constants	call:c:@F@SaveFrontBufferShot#*$@S@CRegMgr#*$@S@CGruntzMgr#I#I#*C#I#:argument:6	keep	no save flag; the callee's parameter has no named values
+constants	call:c:@S@CGrunt@F@CastSpell#I#:argument:1	enum:SpellId	done: the CAST_SPELL sites pass SPELL_ names
+constants	call:c:@S@CGruntzApp@F@Init#*$@S@HINSTANCE__#*C#S2_#S2_#I#I#I#:argument:5	enum:GameWindowFlags	done: GAME_WINDOW_FLAGS_NONE
+constants	call:c:@S@CGruntzCmdMgr@F@EnqueueSingle#I#C#C#C#S#S#C#C#:argument:4	enum:PlayerCommandKind	done: PLAYERCMD_PLACE_GRUNT
+constants	call:c:@S@CGruntzMgr@F@LoadLevel#I#I#I#:argument:1	keep	level numbers, decimal now; the QUESTLEVEL_ names say area and stage, the commands count
+constants	call:c:@S@CGruntzMgr@F@LoadLevel#I#I#I#:argument:3	keep	the callee does not use it
+constants	call:c:@S@CGruntzMgr@F@ReportError#i#L#:argument:2	keep	done here: decimal, as the error dialog prints it; running numbers of the report sites in source order
+constants	call:c:@S@CGruntzMgr@F@TransitionState#$@E@GameStateId#I#I#I#:argument:2	keep	the level the new state starts with
+constants	call:c:@S@CGruntzMgr@F@TransitionState#$@E@GameStateId#I#I#I#:argument:4	keep	the callee does not use it
+constants	call:c:@S@CPlay@F@ExecuteCommand#c#C#C#S#S#C#c#:argument:6	enum:PickupType	done here: PICKUP_NONE
+constants	call:c:@S@CPlay@F@SelectCursor#I#:argument:1	enum:PickupType	done here: the GIVE_ITEM sites pass PICKUP_ names; cursors 1 to 38 are the pickups
+constants	call:c:@S@CStatusBarMgr@F@StartDestructWarning#I#:argument:1	keep	done: decimal; 4999 ms
+constants	call:c:@S@CTriggerMgr@F@SetRandomGruntColors#I#I#:argument:1/via:UNARY_OPERATOR	keep	no player is skipped; the parameter has no named sentinel
+constants	call:c:@S@CTriggerMgr@F@StartPlayerDefeatSequence#I#:argument:1	enum:PlayerSlot	done: PLAYER_SLOT_ALL
+constants	call:c:@S@SoundCue@F@PlayIfElapsed#I#I#I#I#:argument:1	named	done: VOLUME_PCT_MAX
+constants	extent:c:@g_errorText	count/size	text buffer
+constants	extent:c:GruntzApp.cpp@S@CGruntzApp@F@ShowError#@detail	count/size	text buffer
+constants	extent:c:GruntzCmdMgr.cpp@S@CGruntzCmdMgr@F@ExecuteScheduledCommands#I#@commandsByPlayer	named	done: PLAYER_SLOT_COUNT
+constants	extent:c:GruntzMgrCmd.cpp@S@CGruntzMgr@F@HandleCommand#I#$@E@GruntzCommandId#I#@sequenceName	count/size	text buffer
+constants	extent:c:StartUpPrompt.cpp@F@StartUpPrompt#*$@S@HWND__#@szCaption	count/size	done: 64, as the other LoadString buffers; the limit 62 stands
+constants	extent:c:StartUpPrompt.cpp@F@StartUpPrompt#*$@S@HWND__#@szText	count/size	text buffer
+constants	extent:c:WinAPICdRom.cpp@F@CheckCdRomRegistry#@drivePath	count/size	text buffer
+constants	extent:c:WinAPICdRom.cpp@F@CheckCdRomRegistry#@sDir	count/size	text buffer
+constants	extent:c:WinAPICdRom.cpp@F@CheckCdRomRegistry#@sDrive	count/size	text buffer
+constants	extent:c:WinAPICdRom.cpp@F@GetGruntzDriveLetter#@drivePath	count/size	text buffer
+constants	extent:c:WinAPICdRom.cpp@F@GetGruntzDriveLetter#@drivePathScan	count/size	text buffer
+constants	extent:c:WinAPICdRom.cpp@F@GetGruntzDriveLetter#@exePath	count/size	text buffer
+constants	extent:c:WinAPICdRom.cpp@F@GetGruntzDriveLetter#@value	count/size	text buffer
+constants	extent:c:WinMain.cpp@F@WinMain@szModulePath	count/size	done: 256 with the limit 254
+constants	index:c:GruntzCmdMgr.cpp@S@CGruntzCmdMgr@F@ExecuteScheduledCommands#I#@commandsByPlayer	arithmetic	the four elements set one by one
+constants	index:c:GruntzCmdMgr.cpp@S@CGruntzCmdMgr@F@ExecuteScheduledCommands#I#@commandsByPlayer/via:%[1]	named	done: PLAYER_SLOT_COUNT
+constants	index:c:WinAPICdRom.cpp@F@CheckCdRomRegistry#@sDir	arithmetic	cuts the directory to its root, X:\
+constants	initializer:c:@g_errorText	keep	done: no initializer
+constants	initializer:c:@g_unitIndexBitTable	arithmetic	one bit for each index
+constants	nodest:GruntzApp.cpp:ShowError():trivial-function-literal	keep	done: '\0'
+constants	nodest:GruntzCmdMgr.cpp:DecodePacket(char *, i32):comparison-or-bound	named	done: PLAYERCMD_WITH_ITEM_FIRST
+constants	nodest:GruntzCmdMgr.cpp:EncodePacket(char *, i32):comparison-or-bound	named	done: PLAYERCMD_WITH_ITEM_FIRST
+constants	nodest:WinAPICdRom.cpp:CheckCdRomRegistry():comparison-or-bound	keep	the surviving launcher source has the same plain 20
+constants	nodest:WinAPICdRom.cpp:GetGruntzDriveLetter():comparison-or-bound	keep	the surviving launcher source has the same plain 20
+constants	nodest:WinAPICdRom.cpp:GetGruntzDriveLetter():trivial-function-literal	keep	'\0' empties the string
+constants	nodest:WinMain.cpp:WinMain(HINSTANCE, HINSTANCE, LPSTR, i32):bitwise-or-packing	named	done: ASYNC_KEYSTATE_DOWN
+constants	operand(&):c:@S@CGruntzCommand@F@GetRecordKind#	keep	done: gone, GetType returns a byte
+constants	operand(&):c:GruntzWnd.cpp@S@CGruntzWnd@F@PreDispatchMessage#i#i#L#@wParam	keep	the mask the SDK documents for WM_SYSCOMMAND; it has no name
+constants	operand(<):c:GruntzCmdMgr.cpp@S@CGruntzCmdMgr@F@ExecuteScheduledCommands#I#@i	count/size	done: PLAYER_SLOT_COUNT, 16 mask bits or 26 letters
+constants	operand(<):c:GruntzCmdMgr.cpp@S@CGruntzMultiCommand@F@Execute#*$@S@CState#@i	count/size	done: PLAYER_SLOT_COUNT, 16 mask bits or 26 letters
+constants	operand(<):c:WinAPICdRom.cpp@F@CheckCdRomRegistry#@i	count/size	done: PLAYER_SLOT_COUNT, 16 mask bits or 26 letters
+constants	operand(>):c:GruntzCmdMgr.cpp@S@CGruntzCommand@F@InitializeMulti#C#C#C#S#S#c#*c#@unitCount	count/size	bits of the unit mask
+constants	operand(>):c:GruntzMgrTick.cpp@S@CGruntzMgr@F@PerFrameTick#@dt	keep	a tick counts at most 100 ms; the local is gone
+constants	return:c:@F@GetGruntzDriveLetter#	keep	no drive
+constants	return:c:@F@StartUpPrompt#*$@S@HWND__#	keep	done: b32 true and false
+constants	return:c:@F@WinMain	keep	exit code
+constants	return:c:@S@CGruntzApp@F@HandleCommand#I#$@E@GruntzCommandId#I#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzCmdMgr@F@CanLoadCommands#*$@S@CFileMemBase#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzCmdMgr@F@CanSaveCommands#*$@S@CFileMemBase#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzCmdMgr@F@ExecuteScheduledCommands#I#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzCmdMgr@F@Serialize#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#I#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzCmdMgr@F@SetManager#*$@S@CGruntzMgr#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzCommand@F@InitializeCommon#C#C#C#S#S#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzCommand@F@InitializeMulti#C#C#C#S#S#c#*c#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzCommand@F@InitializeSingle#C#C#C#S#S#C#C#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzCommand@F@UnusedCommandQuery#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzMgr@F@HandleCommand#I#$@E@GruntzCommandId#I#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzMgr@F@PerFrameTick#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzMultiCommand@F@Execute#*$@S@CState#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzMultiCommand@F@Load#*$@S@CFileMemBase#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzMultiCommand@F@Save#*$@S@CFileMemBase#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzMultiCommand@F@Serialize#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#I#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzMultiCommand@F@UnusedCommandQuery#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzSingleCommand@F@Execute#*$@S@CState#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzSingleCommand@F@Load#*$@S@CFileMemBase#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzSingleCommand@F@Save#*$@S@CFileMemBase#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzSingleCommand@F@Serialize#*$@S@CFileMemBase#$@E@SerialMode#$@E@LogicTypeId#I#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzSingleCommand@F@UnusedCommandQuery#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzWnd@F@HandleWindowCommand#I#I#I#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzWnd@F@OnChar#i#L#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzWnd@F@OnKeyDown#i#L#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzWnd@F@OnKeyUp#i#L#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzWnd@F@OnLButtonDblClk#i#I#I#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzWnd@F@OnLButtonDown#i#I#I#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzWnd@F@OnLButtonUp#i#I#I#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzWnd@F@OnMouseMove#i#I#I#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzWnd@F@OnPaint#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzWnd@F@OnRButtonDblClk#i#I#I#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzWnd@F@OnRButtonDown#i#I#I#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzWnd@F@OnRButtonUp#i#I#I#	keep	done: b32 true and false
+constants	return:c:@S@CGruntzWnd@F@PreDispatchMessage#i#i#L#	keep	done: b32 true and false
+constants	unparsed:GruntzCommandMacros.h	keep	done: true, false and NULL; the rest are PlayIfElapsed's pan, frequency and pickup arguments
+constants	value:c:@F@StartUpPrompt#*$@S@HWND__#	keep	done: a b32 result
+constants	value:c:@S@CGameMgr@FI@m_musicEnabled/via:^=	keep	toggles a flag
+constants	value:c:@S@CGameMgr@FI@m_soundEnabled/via:^=	keep	toggles a flag
+constants	value:c:@S@CGruntzApp@F@Init#*$@S@HINSTANCE__#*C#S2_#S2_#I#I#I#	keep	done: a b32 result
+constants	value:c:@S@CGruntzCommand@Ua@FI@m_unitMask	keep	empty mask
+constants	value:c:@S@CPtrListPool>#$@S@CGruntzMultiCommand@s_freeList	count/size	block size of the list
+constants	value:c:@S@CPtrListPool>#$@S@CGruntzSingleCommand@s_freeList	count/size	block size of the list
+constants	value:c:@g_cdDriveLetter	keep	no letter yet
+constants	value:c:@g_explosionz/via:^=	keep	toggles a flag
+constants	value:c:@g_frameTicks	keep	starts at zero; zero also means the period has run out
+constants	value:c:@g_gooPuddlez/via:^=	keep	toggles a flag
+constants	value:c:@g_gruntCreation/via:^=	keep	toggles a flag
+constants	value:c:@g_gruntDestruction/via:^=	keep	toggles a flag
+constants	value:c:@g_period100CountdownMs	keep	starts at zero; zero also means the period has run out
+constants	value:c:@g_period200CountdownMs	keep	starts at zero; zero also means the period has run out
+constants	value:c:@g_period400CountdownMs	keep	starts at zero; zero also means the period has run out
+constants	value:c:@g_period500CountdownMs	keep	starts at zero; zero also means the period has run out
+constants	value:c:@g_period50CountdownMs	keep	starts at zero; zero also means the period has run out
+constants	value:c:@g_traitorMode/via:^=	keep	toggles a flag
+constants	value:c:GruntzApp.cpp@S@CGruntzApp@F@ShowError#@id	keep	no error code given
+constants	value:c:GruntzCmdMgr.cpp@S@CGruntzMultiCommand@F@DecodePacket#*C#I#@data/via:+=	arithmetic	over a two-byte field
+constants	value:c:GruntzCmdMgr.cpp@S@CGruntzMultiCommand@F@EncodePacket#*C#I#@w/via:+=	arithmetic	over a two-byte field
+constants	value:c:GruntzCmdMgr.cpp@S@CGruntzSingleCommand@F@DecodePacket#*C#I#@data/via:+=	arithmetic	over a two-byte field
+constants	value:c:GruntzCmdMgr.cpp@S@CGruntzSingleCommand@F@EncodePacket#*C#I#@w/via:+=	arithmetic	over a two-byte field
+constants	value:c:GruntzMgrTick.cpp@S@CGruntzMgr@F@PerFrameTick#@dt	keep	a tick counts at most 100 ms; the local is gone
+constants	value:c:WinAPICdRom.cpp@F@CheckCdRomRegistry#@bufsize	count/size	a little below the buffer's 32
+constants	value:c:WinAPICdRom.cpp@F@CheckCdRomRegistry#@cdDrive	keep	no drive
+constants	value:c:WinAPICdRom.cpp@F@GetGruntzDriveLetter#@valueSize	count/size	a little below the buffer's 32
+constants	value:c:WinAPICdRom.cpp@F@IsGruntzCDInAnyDrive#@letter	keep	no drive
+constants	value:c:WinMain.cpp@F@WinMain@bAdvanced	keep	done: b32
+constants	value:c:WinMain.cpp@F@WinMain@nDlgResult	keep	EndDialog(hWnd, 0) is Cancel; the test needs the local, which retail compares with a register
