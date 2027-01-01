@@ -1,8 +1,10 @@
 # Typed map outputs and integer object IDs
 
-This page accounts for eight original cast expressions: **three output-reference casts removed**, **two output-reference casts retained**, and **three integer-key casts retained**. The distinction matters: an opaque key is never dereferenced; an output reference actually writes a pointer object through another pointer type.
+Nine expressions remain: **seven output references** and **two integer keys**. The distinction matters: an opaque key is never dereferenced; an output reference actually writes a pointer object through another pointer type.
 
-## Five output-reference sites: three fixed, two outstanding
+## Seven output-reference sites
+
+[ImageSetMgr.cpp](../../../src/Wap/ImageSetMgr.cpp) has two forms of its own for the map of the image sets, a `CMapStringToOb`: `MapLookup` and `MapGetNext` with `reinterpret_cast<CObject*&>(out)` on a `CImageSet*&`. `CImageSet` derives from `CObject`, so the value is right when the two pointers are equal, which the single inheritance gives; what is said below of the slot holds for them too.
 
 The original [MapTyped.h](../../../include/Utils/MapTyped.h) expressions were:
 
@@ -44,13 +46,12 @@ The actual VC5 SDK `msvc/include/AFXCOLL.H` declares `CMapPtrToPtr::Lookup(void*
 
 VC5 `AFXTEMPL.H:1621–1649` implements `CTypedPtrMap` using reference casts too. A [commit-pinned bundled MFC implementation in WinSCP](https://github.com/mirror/winscp/blob/22fdfe5692ce9cf209807026d63a9d2be2279a72/libs/mfc/include/afxtempl.h#L1678-L1709) independently shows this same vendor-wrapper pattern. This is a source mirror of the implementation, not an original Gruntz source witness. It explains the historical idiom; vendor usage does not resolve standard aliasing safety. Using `CTypedPtrMap` alone would hide, rather than remove, that boundary. No external code is quoted here.
 
-## Three retained integer keys, separately enumerated
+## Two retained integer keys
 
 1. [MapTyped.h](../../../include/Utils/MapTyped.h), `MapLookupById`: `reinterpret_cast<void*>(id)`, from an `i32` ID to opaque map key.
 2. [DynamicMgrLookupInline.h](../../../include/Wwd/DynamicMgrLookupInline.h), `WwdKey`: `reinterpret_cast<void*>(o->GetObjectId())`, from the object's `i32` identity to the same key domain.
-3. [Dynamic.cpp](../../../src/Wap/Dynamic.cpp), post-load serialization: `reinterpret_cast<void*>(node)`, where `i32 node = m_carrierId`.
 
-The misleading local name `node` in item 3 is **not a node pointer**. Presave writes the carrier's `GetObjectId()` to `m_carrierId`; postload looks it up and assigns the returned `CDynamic*` to `m_carrier`. [GetDynamicMgr](../../../include/DDrawMgr/DynamicMgr.h) owns `CMapPtrToPtr m_objectsById`; [registration macros](../../../include/Wwd/DynamicMgrMacros.h) and [DynamicMgr.cpp](../../../src/Wwd/DynamicMgr.cpp) insert/remove using `WwdKey`. Registration, lookup and removal therefore share the integer-ID encoding. The pointer-shaped key is not the object's actual allocation address and must never be dereferenced.
+[Dynamic.cpp](../../../src/Wap/Dynamic.cpp) looks the carrier of an object up through `MapLookupById` and has no cast of its own. Presave writes the carrier's `GetObjectId()` to `m_carrierId`; postload looks it up and assigns the returned `CDynamic*` to `m_carrier`. [GetDynamicMgr](../../../include/DDrawMgr/DynamicMgr.h) owns `CMapPtrToPtr m_objectsById`; [registration macros](../../../include/Wwd/DynamicMgrMacros.h) and [DynamicMgr.cpp](../../../src/Wwd/DynamicMgr.cpp) insert/remove using `WwdKey`. Registration, lookup and removal therefore share the integer-ID encoding. The pointer-shaped key is not the object's actual allocation address and must never be dereferenced.
 
 These conversions depend on VC5's 32-bit integer/pointer representation and MFC's opaque-key behavior. They do not create a pointee or impose pointee alignment. Do not assume an arbitrary platform has the same integer/pointer mapping, null encoding, or key hash. The new output temporary is independent of that retained target-specific key representation.
 

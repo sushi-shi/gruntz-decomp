@@ -1,6 +1,6 @@
 # Integer payloads and array cursors
 
-This page accounts for **seven starting expressions**. Five expressions remain: three integer/pointer payload conversions and two cheat-row cursor conversions. The two flag-cursor conversions were removed by using the actual array endpoint.
+Nine expressions remain: two action IDs in pointer-valued slots and seven payloads of the `Archive` family. The four cursor conversions of `BootyState.cpp` are gone; that file has no `reinterpret_cast` any more.
 
 ## Action IDs in pointer-valued slots: two retained sites
 
@@ -11,7 +11,7 @@ This page accounts for **seven starting expressions**. Five expressions remain: 
 | `ActFindId` | `reinterpret_cast<i32>(g_buteTree.lookup(key))` | `i32*` slot value → `i32` ID |
 | `ActInsertId` | `reinterpret_cast<i32*>(id)` | `i32` ID → non-owning `i32*` slot value |
 
-`i32` is `int` in [Ints.h](../../../include/Ints.h). [zSymTab<T>](../../../include/ZTools/PTree.h) exposes `T* lookup(const char*)` and `T* add(const char*, T*)`; it does not offer an integer-valued specialization. [The global instance](../../../src/Bute/ButeGlobals.cpp#L28) is `zSymTab<i32>` constructed with `zPtrColl::PASSIVE`.
+`i32` is `int` in [Ints.h](../../../include/Ints.h). [zSymTab<T>](../../../include/ZTools/PTree.h) exposes `T* lookup(const char*)` and `T* add(const char*, T*)`; it does not offer an integer-valued specialization. [The global instance](../../../src/Logic/LogicEventDispatch.cpp) is `zSymTab<i32>` constructed with `zPtrColl::PASSIVE`.
 
 [ACT_NAME_ID](../../../include/Gruntz/ActNameRegistry.h#L14) queries an action name, treats zero as absence, and stores the allocated action ID. The associated action-handler array and string collection use that same ID. The returned pointer representation is never used here as the address of an integer object. There is therefore no alignment or pointee-lifetime requirement at these two expressions; dereferencing such a value, or enabling ownership-based teardown, would violate the contract.
 
@@ -19,28 +19,28 @@ The conversions rely on VC5's 32-bit integer/pointer representation. They are im
 
 [0335a53651](https://github.com/sushi-shi/gruntz-decomp/commit/0335a5365115a8ab7d43891a42363109537dbf9f) introduced these centralized expressions while recovering `zSymTab<i32>` and replacing the old Bute-tree facade. Its relevant reason was actual template/container ownership, not making integer IDs into real allocated integers. The [surviving Monolith zSymTab source at a pinned commit](https://github.com/osgcc/no-one-lives-forever/blob/dfbe22fb4cc01bf7e5f54a79174fa8f108dd2f54/LT2/lithshared/incs/ztools.h) establishes the typed-pointer container API. It does not independently establish this particular Gruntz table's integer-ID policy; registration and consumption supply that evidence.
 
-## Serialization forwarding: one retained, unresolved type boundary
+## The payload of `Archive`: seven retained sites
 
-[GameSerializationCallback](../../../src/Gruntz/SerialObjectFactory.cpp#L104) takes `void* payload`, then forwards non-creation modes through:
+Retail's jump table gives every function of the family one signature,
+`int Archive(CArchiver*, int, unsigned int, long)`
+([how](../../vc5/thunk-order.md)): the payload is a `long`, whatever it holds.
+The engine puts the address of an object in it, so the callers convert one way
+and the readers the other:
 
-```cpp
-return g_gameReg->SerializeGameState(archive, mode, typeId, reinterpret_cast<i32>(payload))
-       != 0;
-```
+| Site | Expression | Direction |
+| --- | --- | --- |
+| `GameSerializationCallback`, [SerialObjectFactory.cpp](../../../src/Gruntz/SerialObjectFactory.cpp) | `reinterpret_cast<long>(payload)` | the `void*` of the world's callback into the `long` of `CGruntzMgr::Archive` |
+| three loops of [DynamicMgr.cpp](../../../src/Wwd/DynamicMgr.cpp) | `reinterpret_cast<long>(object)`, twice, `reinterpret_cast<long>(obj)` | each object is handed its own address |
+| `CUserLogic`, [LogicEventDispatch.cpp](../../../src/Logic/LogicEventDispatch.cpp); `CWapX`, [WapSerializationInline.h](../../../include/Gruntz/WapSerializationInline.h); [FortressLogic.cpp](../../../src/Gruntz/FortressLogic.cpp) | `reinterpret_cast<CDynamic*>(object)`, twice, `reinterpret_cast<CDynamic*>(obj)` | on loading the logic takes the object back |
 
-[WorldSerializationCallback](../../../include/Wap/Wap.h#L50) is a `__cdecl` callback with a final `void*` parameter. The destination [CGruntzMgr::SerializeGameState](../../../include/Gruntz/GruntzMgr.h#L275) instead takes final `i32`; its [body](../../../src/Gruntz/GruntzMgr.cpp#L3632) forwards that word to players, triggers, play state, commands, tile grid, scroll state and statistics.
+The object is alive for the whole call. The world's callback passes `NULL` in
+the save phases and the address of its own snapshot header in the load phases.
+A pointer of more than 32 bits
+does not fit a Win32 `long`.
 
-The world owns the callback protocol. [SaveSnapshot](../../../src/Wap/Wap.cpp#L245) supplies null in save phases. [LoadSnapshot](../../../src/Wap/Wap.cpp#L284) supplies the address of its live local snapshot header during load phases. Object-creation phases supply a result-pointer slot and return from the factory arm before reaching this integer forwarding expression. Thus the callback payload is demonstrably not always an integer ID.
+## Booty cursor conversions: four removed
 
-At this expression there is no dereference, alignment change or expired object: a live pointer is encoded into an equal-width integer on the Win32 target. Its numeric representation is implementation-defined and would truncate on a typical 64-bit build retaining `i32`. The integer value carries neither ownership nor lifetime extension. More importantly, **the integer callee parameter is an internal reconstruction choice, not an SDK requirement**. Any operational comment describing the callback itself as integer-valued is too strong. The retained expression is presently required by the reconstructed downstream signatures; a coherent `void*` migration would require tracing the full forwarding family and its callers, not changing this cast alone.
-
-[0545c46c09](https://github.com/sushi-shi/gruntz-decomp/commit/0545c46c099dbb8860c0802d3a83516fa7b88c7c) corrected the callback's fifth word to a pointer. [d6cd75bfcb](https://github.com/sushi-shi/gruntz-decomp/commit/d6cd75bfcb9aee09f99185a8de2b9e123e2dcf12) reconstructed the full body, including forwarding through an `AddrWord` union. [3b09d668f2](https://github.com/sushi-shi/gruntz-decomp/commit/3b09d668f2f3f65c69c40ad95f8e9afc5cdc30f0) removed that union and exposed the current pointer-to-integer conversion. The last change exposed an existing protocol mismatch; it did not prove the integer parameter authentic.
-
-A concrete [Microsoft WordPad callback example](https://github.com/microsoft/VCSamples/blob/9e1d4475555b76a17a3568369867f1d7b6cc6126/VC2010Samples/MFC/ole/wordpad/wordpad.cpp#L279-L305) passes a live local's address through `LPARAM` to `EnumWindows`, then decodes it in the callback. This demonstrates a real integer message slot with explicit callback lifetime. It is an analogue only: unlike Windows' fixed `LPARAM` API, Gruntz's serializer signatures are under reconstruction and may be correctable.
-
-## Booty cursor conversions: two retained, two removed
-
-[BootyState.cpp](../../../src/Gruntz/BootyState.cpp) contains the cheat-row expressions below; the flag-position expressions have been removed:
+[BootyState.cpp](../../../src/Gruntz/BootyState.cpp) had the four expressions below. The flag positions are compared with the end of their own array, and the cheat rows no longer with an address of integer type. What follows is the review of the old form:
 
 | Starting site | Original expression | Source → destination |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ A concrete [Microsoft WordPad callback example](https://github.com/microsoft/VCS
 
 ### Cheat rows
 
-[BootyCheatMessage](../../../include/Gruntz/BootyMessages.h#L9) has a 32-byte encoded-code member and a 128-byte description member; the actual owner is a 25-element record array. The current end expression adds a full 160-byte record size to the final description member. That goes beyond the member array's one-past position. Earlier in the same loop, `p - 0x20` reaches a sibling member and `p += 0xa0` crosses between different description arrays. Casting the resulting address to an integer cannot make the preceding out-of-bounds pointer arithmetic valid. This is a real source-model defect even when its x86 instructions matched retail.
+`BootyCheatMessage` has a 32-byte encoded-code member and a 128-byte description member; the actual owner is a 25-element record array. The current end expression adds a full 160-byte record size to the final description member. That goes beyond the member array's one-past position. Earlier in the same loop, `p - 0x20` reaches a sibling member and `p += 0xa0` crosses between different description arrays. Casting the resulting address to an integer cannot make the preceding out-of-bounds pointer arithmetic valid. This is a real source-model defect even when its x86 instructions matched retail.
 
 A repair would use a `BootyCheatMessage*` row iterator, copy into its two actual members, and stop at `g_bootyCheatMessages + 25`. Those are valid record-array operations, but this rewrite is not in the current source because it changed the matched byte shape. The current signed-address comparison forces the integer casts; neither the SDK nor the record model requires that comparison. Oversized resource strings remain a separate risk in the unbounded string copies.
 

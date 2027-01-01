@@ -8,12 +8,12 @@
 
 ```cpp
 DATA(0x001ea3d8)
-const i32 g_menuSparkleHi = 5000;
+static const i32 s_maxSparkleDelayMs = 5000;
 
-arc->Read(const_cast<i32*>(&g_menuSparkleHi), sizeof(g_menuSparkleHi));
+ar->Read(const_cast<i32*>(&s_maxSparkleDelayMs), sizeof(s_maxSparkleDelayMs));
 ```
 
-The load occurs after the [lower-bound read](menu-sparkle-low.md), within `SERIAL_LOAD`. Its declaration in [MenuSparkleSerial.h](../../../include/Gruntz/MenuSparkleSerial.h) is also const. [Ints.h](../../../include/Ints.h) makes `i32` an `int`, four bytes under the target ABI. This is not merely an overqualified pointer to a mutable underlying object.
+The load occurs after the [lower-bound read](menu-sparkle-low.md), within `SERIAL_LOAD`. Its definition is also const. [Ints.h](../../../include/Ints.h) makes `i32` an `int`, four bytes under the target ABI. This is not merely an overqualified pointer to a mutable underlying object.
 
 [CArchiver](../../../include/Io/FileMem.h) declares:
 

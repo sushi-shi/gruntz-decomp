@@ -4,7 +4,7 @@ The starting census contained **two expressions** in this family. One was remove
 
 ## The mistaken model
 
-The previous [SoundFont initialization](../../../src/Gruntz/SoundFont.cpp#L37) used:
+The previous [SoundFont initialization](../../../src/Gruntz/SF.cpp#L37) used:
 
 ```cpp
 (reinterpret_cast<SfGetLoadedBankPathname2>(g_sfDevice->SF_GetLoadedBankPathname))(
@@ -25,7 +25,7 @@ reinterpret_cast<SfManagerFactory*>(GetProcAddress(g_sfDll, "SFManager"))
 
 ## Evidence and correction
 
-[SF_Init](../../../src/Gruntz/SoundFont.cpp#L78) requests interface `0x00010000`. The existing [Creative header](../../../vendor/sfman-1.01/SFMAN.H) defines that as `ID_SFMANL100API`, distinct from `ID_SFMANL101API` (`0x00010001`), but omitted the 1.0 table declaration.
+[SF_Init](../../../src/Gruntz/SF.cpp#L78) requests interface `0x00010000`. The existing [Creative header](../../../vendor/sfman-1.01/SFMAN.H) defines that as `ID_SFMANL100API`, distinct from `ID_SFMANL101API` (`0x00010001`), but omitted the 1.0 table declaration.
 
 The [pinned Creative/E-mu header preserved by kX](https://github.com/kxproject/kx-audio-driver/blob/19d1e856533e475b702121c42fd9463855808947/h/sfman/SFMAN.H#L438-L481) supplies the missing table: 1.0 has no pathname-query slot. Its callback at offset `0x34` is `SF_ClearLoadedBank`, taking exactly the two supplied arguments. The [matching implementation](https://github.com/kxproject/kx-audio-driver/blob/19d1e856533e475b702121c42fd9463855808947/kxsfman/sfman32.cpp#L505-L551) independently constructs that 1.0 table, selects it for the requested ID, and exports the manager as data. This is direct API-family evidence, not an analogy or proof that the kX DLL itself shipped with Gruntz.
 
@@ -41,8 +41,8 @@ Retail's two pushes, `call [ecx+0x34]`, and caller cleanup now describe a correc
 
 | Site | Exact expression | Source → destination and contract |
 | --- | --- | --- |
-| [Load exported manager](../../../src/Gruntz/SoundFont.cpp#L87) | `reinterpret_cast<SFMANAGER*>(GetProcAddress(g_sfDll, "SFManager"))` | SDK `FARPROC` return → pointer to the real exported data object |
-| [Write returned interface](../../../src/Gruntz/SoundFont.cpp#L95) | `reinterpret_cast<PDWORD>(&g_sfDevice)` | `SFMANL100API**` → SDK `DWORD*` output view of the global pointer slot |
+| [Load exported manager](../../../src/Gruntz/SF.cpp#L87) | `reinterpret_cast<SFMANAGER*>(GetProcAddress(g_sfDll, "SFManager"))` | SDK `FARPROC` return → pointer to the real exported data object |
+| [Write returned interface](../../../src/Gruntz/SF.cpp#L95) | `reinterpret_cast<PDWORD>(&g_sfDevice)` | `SFMANL100API**` → SDK `DWORD*` output view of the global pointer slot |
 
 The actual VC5 `SFMANAGER::SF_QueryInterface` declaration returns `LRESULT` and takes `(INTERFACEID, PDWORD)`. The code calls that correctly typed member with `ID_SFMANL100API`, exposing the global `g_sfDevice` pointer slot through `PDWORD`. The SDK writes the returned table address directly to that global before the caller checks the result. The earlier repair used a real local `DWORD`, checked success, then decoded and assigned its value. That removed the alias but changed the output storage and assignment order. The direct-global form is retained to recover retail's call/storage shape; it is not a claim that the alias is safe ISO C++. The newer kX witness uses a pointer-sized integer output for newer targets; the historical SDK still specifies a 32-bit `DWORD`.
 

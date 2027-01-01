@@ -1,8 +1,10 @@
 # Save-slot byte transforms
 
-## Every site
+**Both sites are gone.** `CSaveMgr::Encode` and `Decode` take a `void*` now, and the byte view is made inside them by a value conversion. This page keeps the contract of the transform.
 
-Both casts convert a pointer to a live `SaveSlot` into `u8*`. [Ints.h](../../../include/Ints.h#L5) defines `u8` as **unsigned char**, not an unrelated integer alias.
+## The two former sites
+
+Both casts converted a pointer to a live `SaveSlot` into `u8*`. [Ints.h](../../../include/Ints.h#L5) defines `u8` as **unsigned char**, not an unrelated integer alias.
 
 | Site | Current snippet | Object and lifetime |
 | --- | --- | --- |

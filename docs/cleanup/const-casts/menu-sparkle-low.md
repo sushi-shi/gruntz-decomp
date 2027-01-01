@@ -8,12 +8,12 @@
 
 ```cpp
 DATA(0x001ea3d4)
-const i32 g_menuSparkleLo = 1000;
+static const i32 s_minSparkleDelayMs = 1000;
 
-arc->Read(const_cast<i32*>(&g_menuSparkleLo), sizeof(g_menuSparkleLo));
+ar->Read(const_cast<i32*>(&s_minSparkleDelayMs), sizeof(s_minSparkleDelayMs));
 ```
 
-[MenuSparkleSerial.h](../../../include/Gruntz/MenuSparkleSerial.h) also declares it `extern const i32`. Thus this is not a writable object merely viewed through a const pointer. [Ints.h](../../../include/Ints.h) defines `i32` as `int`, which is four bytes in the target VC5 ABI. The cast changes `const i32*` to `i32*`; ordinary conversion then supplies `void*`.
+No header declares it. This is not a writable object merely viewed through a const pointer. [Ints.h](../../../include/Ints.h) defines `i32` as `int`, which is four bytes in the target VC5 ABI. The cast changes `const i32*` to `i32*`; ordinary conversion then supplies `void*`.
 
 The actual interface in [FileMem.h](../../../include/Io/FileMem.h) is:
 

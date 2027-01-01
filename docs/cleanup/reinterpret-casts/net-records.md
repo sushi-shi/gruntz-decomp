@@ -1,14 +1,13 @@
 # Network item data and session records
 
-These four expressions cross Win32 or DirectPlay boundaries. They do not reinterpret one engine class as another. The contracts below are specific to the 32-bit target; matching pointer widths alone would not prove ownership, object lifetime, or alias safety.
+Three expressions remain; the fourth, the `LPARAM` of a provider, went when the SDK's `ListBox_SetItemData` macro took the pointer. They cross Win32 or DirectPlay boundaries. They do not reinterpret one engine class as another. The contracts below are specific to the 32-bit target; matching pointer widths alone would not prove ownership, object lifetime, or alias safety.
 
 ## Every site
 
 | Site | Current expression | Actual conversion | Storage owner |
 | --- | --- | --- | --- |
-| [PopulateProviderList](../../../src/NetMgr/NetMgr.cpp#L256) | `reinterpret_cast<LPARAM>(provider)` | `CNetService*` → SDK `LPARAM` (`LONG` on this target) | A node allocated by `AddProvider`, owned by `m_providers`; the list box holds a non-owning cookie. |
 | [ReadProviderSelection](../../../src/NetMgr/NetMgr.cpp#L289) | `reinterpret_cast<CNetService*>(itemData)` | `i32` → `CNetService*` | Recovers that cookie after `ListBox_GetItemData`; no new object is constructed. |
-| [ReadSessionSelection](../../../src/NetMgr/NetMgr.cpp#L434) | `reinterpret_cast<CNetSessionListNode*>(itemData)` | `i32` → `CNetSessionListNode*` | Recovers a node owned by `m_sessionListings`. |
+| [ReadSessionSelection](../../../src/NetMgr/NetMgr.cpp#L434) | `reinterpret_cast<CSession*>(itemData)` | `i32` → `CSession*` | Recovers a node owned by `m_sessionListings`. |
 | [CreateSession](../../../src/NetMgr/NetMgr.cpp#L497) | `reinterpret_cast<LPDPSESSIONDESC2>(descriptionBytes)` | `u8*` (`unsigned char*`) → SDK `DPSESSIONDESC2*` | Temporary `new u8[descriptionSize]` buffer, filled by DirectPlay; copied before `delete[]`. |
 
 ## List-box cookies
@@ -40,4 +39,4 @@ The underlying byte-buffer path first appeared in [f2343d423](https://github.com
 
 [Wine's pinned DirectPlay client tests](https://github.com/wine-mirror/wine/blob/455e3509b98a6919fd4ad1def4803e08c41c03b2/dlls/dplayx/tests/dplayx.c#L4580-L4639) allocate output storage, exercise insufficient-size cases, and read descriptor fields/string pointers after successful calls. This supports the SDK output-buffer interpretation; it does not prove every Windows provider behaves correctly or give Gruntz portable C++ lifetime semantics.
 
-**Disposition:** retain all four casts. A typed aligned storage adapter or copy into a live descriptor could make the last boundary more explicit, but must preserve the trailing-string lifetime and actual SDK output contract. Extra validation would be a separate behavior change requiring retail/source evidence. No SDK structure or COM signature should be rewritten to hide these conversions.
+**Disposition:** retain the three casts. A typed aligned storage adapter or copy into a live descriptor could make the last boundary more explicit, but must preserve the trailing-string lifetime and actual SDK output contract. Extra validation would be a separate behavior change requiring retail/source evidence. No SDK structure or COM signature should be rewritten to hide these conversions.

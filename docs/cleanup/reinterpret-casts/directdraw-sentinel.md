@@ -1,7 +1,7 @@
-# DirectDraw's emulation-only sentinel
+# DirectDraw's emulation-only sentinel and its factory
 
-The single site in
-[`CFrontPage::SetGeometry`](../../../src/Wwd/FrontPage.cpp)
+The first of four sites stands in
+[`CFrontPage::Init`](../../../src/Wwd/FrontPage.cpp)
 is:
 
 ```cpp
@@ -47,3 +47,14 @@ Retain it. Neither a real GUID object nor null expresses this API option.
 A future generic pointer-validation or copying wrapper must recognize the
 sentinel instead of dereferencing it. Do not change the SDK declaration to
 an integer merely to hide this documented boundary.
+
+## The other three sites, in `DDRAWMGR.cpp`
+
+- `reinterpret_cast<LPVOID*>(&m_device)`: `QueryInterface` writes the
+  `IDirectDraw2*` through a `void**`. This is the spelling COM prescribes for an
+  interface pointer; the object behind it is the one the IID names.
+- `reinterpret_cast<LPVOID>(factory)` and
+  `reinterpret_cast<DirectDrawFactoryFn>(context)`: `CDirectDrawMgr::Init` gives
+  `DirectDrawEnumerate` a function pointer as its context, and the callback
+  `CreateDirectDrawVia` takes it back. Code and data pointers have one size and
+  one address space on Win32; the value is called only as the type it had.

@@ -1,8 +1,11 @@
 # Shade-row byte buffers viewed as 16-bit pixels
 
-All sixteen expressions are in
-[DDrawShadeBlit.cpp](../../../src/ShadeBlit/DDrawShadeBlit.cpp). Each row below
-identifies one retained cast, including repeated expressions in different arms.
+Twenty-eight expressions of this kind are in
+[DDrawShadeBlit.cpp](../../../src/ShadeBlit/DDrawShadeBlit.cpp). The table names the
+sixteen of the first review; the [inventory](README.md#every-remaining-expression)
+has them all. The others are the same three forms in the arms that were written
+out since: `dst`, `src`, and the scratch row from its head or from its last pixel,
+which is spelled `&g_scratch[(count - 1) * sizeof(u16)]` now.
 The current implementation uses typed word pointers to traverse byte buffers.
 
 | Function and arm | Local | Expression |

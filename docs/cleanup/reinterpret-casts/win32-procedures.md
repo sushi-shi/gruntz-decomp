@@ -1,6 +1,6 @@
 # Win32 window procedures and dynamically loaded Toolhelp functions
 
-This page accounts for **ten retained expressions**: four in `MultiStartDlg.cpp` and six in `Utils.cpp`. They cross real Windows API boundaries. Equal pointer widths alone would not justify an arbitrary callback cast; each target signature and calling convention must agree with the actual exported function or window message.
+This page accounts for **seventeen retained expressions**: four in `MultiStartDlg.cpp`, three in `BattlezDlg.cpp`, six in `Utils.cpp` and four window or icon handles in the option dialogs. They cross real Windows API boundaries. Equal pointer widths alone would not justify an arbitrary callback cast; each target signature and calling convention must agree with the actual exported function or window message.
 
 ## Window subclassing: three sites
 
@@ -19,6 +19,12 @@ The text cast is valid only under the `WM_SETTEXT` payload contract: its integer
 Microsoft's [commit-pinned edit-control subclassing example](https://github.com/MicrosoftDocs/win32/blob/e103fa4e8810bd8d42c4777e17081e24dbe62dbd/desktop-src/winmsg/using-window-procedures.md#subclassing-a-window) uses the same Windows integer/procedure boundary and delegates through `CallWindowProc`. This is an API example, not original Gruntz source. The [WM_SETTEXT contract](https://learn.microsoft.com/en-us/windows/win32/winmsg/wm-settext) identifies the text pointer carried by `lParam`.
 
 The fourth expression, `reinterpret_cast<LPARAM>(buffer)` in [AddChatMessage](../../../src/Gruntz/MultiStartDlg.cpp#L613), is the sending side of the same contract: `EM_REPLACESEL` takes a pointer to NUL-terminated text in its `LPARAM` and reads it before `SendMessage` returns, while the local buffer is alive.
+
+[BattlezDlg.cpp](../../../src/Gruntz/BattlezDlg.cpp) holds the same three subclassing expressions once more, for the edit control of its own map box: `BattlezMapComboEditProc` is installed, the previous procedure is kept in a global of that file, and the `WM_SETTEXT` text is read from `lParam`.
+
+### Handles in message parameters: four sites
+
+`reinterpret_cast<HWND>(lParam)` in [Config_Audio.cpp](../../../src/Gruntz/Config_Audio.cpp) (`WM_HSCROLL` and `WM_COMMAND`) and [CustomWorldDialog.cpp](../../../src/Gruntz/CustomWorldDialog.cpp) (`WM_COMMAND`): Windows passes the window of the control there, and the code compares it with the handles it keeps. `reinterpret_cast<LPARAM>(hIcon)` in [AdvancedOptions.cpp](../../../src/Gruntz/AdvancedOptions.cpp): `WM_SETICON` takes the icon that way. A handle is a pointer to an opaque structure, and the program never follows it.
 
 ### Origin and possible removal
 
