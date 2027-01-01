@@ -2813,9 +2813,7 @@ b32 CGrunt::UpdatePickupAnimation() {
         return ApplyPickupAndClearPending(mode);
     }
     if (mode >= PICKUP_BRICKZ_FIRST) {
-        m_brickPickupType = mode;
-        m_pendingPickupType = PICKUP_INVALID;
-        return true;
+        return ApplyPendingBrick();
     }
     if (mode >= PICKUP_TOYZ_FIRST) {
         return SetCarriedToy(mode);

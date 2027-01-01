@@ -53,6 +53,15 @@ inline void CGrunt::ClearWingz() {
         }                                                                                          \
     } while (0)
 
+inline b32 CGrunt::ApplyPendingBrick() {
+    if (m_pendingPickupType < PICKUP_BRICKZ_FIRST) {
+        return false;
+    }
+    m_brickPickupType = m_pendingPickupType;
+    m_pendingPickupType = PICKUP_INVALID;
+    return true;
+}
+
 inline void CGrunt::ApplyPendingPickup() {
     PickupType mode = m_pendingPickupType;
     if (mode >= PICKUP_POWERUPZ_FIRST) {
@@ -62,8 +71,7 @@ inline void CGrunt::ApplyPendingPickup() {
         return;
     }
     if (mode >= PICKUP_BRICKZ_FIRST) {
-        m_brickPickupType = mode;
-        m_pendingPickupType = PICKUP_INVALID;
+        ApplyPendingBrick();
         return;
     }
     if (mode >= PICKUP_TOYZ_FIRST) {

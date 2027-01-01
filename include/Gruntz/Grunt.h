@@ -827,6 +827,7 @@ public:
     b32 FinishActiveAction();
 
     void ApplyPendingPickup();
+    inline b32 ApplyPendingBrick();
 
     i32 SetMoving();
 
