@@ -43,11 +43,13 @@ b32 StartUpPrompt(HWND hWnd) {
             if (!LoadStringA(g_hInstance, IDS_GAME_TITLE, szCaption, 62)) {
                 strcpy(szCaption, "Gruntz");
             }
-            if (MessageBoxA(hWnd, szText, szCaption, MB_OKCANCEL | MB_ICONEXCLAMATION) != IDOK) {
+            i32 result = MessageBoxA(hWnd, szText, szCaption, MB_OKCANCEL | MB_ICONEXCLAMATION);
+            if (result != IDOK) {
                 break;
             }
-            CWaitCursor wait;
-            if (CD_ExistGame()) {
+            CWaitCursor cursor;
+            b32 bFound = CD_ExistGame();
+            if (bFound) {
                 return true;
             }
             Sleep(1000);
