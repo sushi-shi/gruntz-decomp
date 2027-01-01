@@ -5,6 +5,7 @@
 #include <DDrawMgr/DDrawWorkerHost.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/GameLevel.h>
+#include <Gruntz/GameLevelInline.h>
 #include <Gruntz/ImageSets.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>

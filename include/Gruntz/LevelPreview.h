@@ -3,4 +3,10 @@
 
 #include <rva.h>
 
+#include <Enums.h>
+
+GZ_ENUM_CONST_BEGIN(PreviewTiming)
+    PREVIEW_DISPLAY_MS = 60000
+GZ_ENUM_CONST_END(PreviewTiming)
+
 #endif // GRUNTZ_GRUNTZ_LEVELPREVIEW_H

@@ -3,6 +3,7 @@
 
 #include <rva.h>
 
+#include <Enums.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
@@ -16,6 +17,15 @@ class CWap;
 struct tagRECT;
 
 class CArchiver;
+
+GZ_ENUM_CONST_BEGIN(PathCost)
+    PATH_COST_STRAIGHT = 2,
+    PATH_COST_DIAGONAL = 3
+GZ_ENUM_CONST_END(PathCost)
+
+GZ_ENUM_CONST_BEGIN(PathNodeCount)
+    PATH_NODES_PER_CELL = 5
+GZ_ENUM_CONST_END(PathNodeCount)
 
 class CPathList {
 public:

@@ -25,6 +25,12 @@ static inline void SetScreenY(CDynamic* object, i32 y) {
     object->m_screenY = y;
 }
 
+RVA(0x000d53a0, 0x19)
+inline i32 CLevelPlane::GetTileHandle(i32 tileX, i32 tileY) {
+    i32 index = m_tileRowOffsets[tileY] + tileX;
+    return m_tileHandles[index];
+}
+
 RVA(0x00161270, 0xb2)
 inline TileCollisionKind CGameLevel::AxisProbe(i32 x, i32 y) {
     CLAMP_PIXEL_TO_PLANE(x, y, m_mainPlane);

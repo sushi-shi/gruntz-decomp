@@ -33,10 +33,6 @@
 #include <ddraw.h>
 #include <stdio.h>
 
-GZ_ENUM_CONST_BEGIN(PreviewTiming)
-    PREVIEW_DISPLAY_MS = 60000
-GZ_ENUM_CONST_END(PreviewTiming)
-
 DATA(0x0024c69c)
 b32 g_previewCancelQuits;
 

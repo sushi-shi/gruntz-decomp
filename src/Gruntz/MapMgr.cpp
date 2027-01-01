@@ -17,15 +17,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-GZ_ENUM_CONST_BEGIN(PathCost)
-    PATH_COST_STRAIGHT = 2,
-    PATH_COST_DIAGONAL = 3
-GZ_ENUM_CONST_END(PathCost)
-
-GZ_ENUM_CONST_BEGIN(PathNodeCount)
-    PATH_NODES_PER_CELL = 5
-GZ_ENUM_CONST_END(PathNodeCount)
-
 RVA(0x0009e700, 0xd)
 CPathList::CPathList() {
     m_storage = NULL;

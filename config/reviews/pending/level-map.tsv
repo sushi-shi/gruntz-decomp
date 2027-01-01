@@ -19,8 +19,9 @@ names	global:g_areaMgr	rename:g_initLevel	renamed: the one CInitLevel of the gam
 names	global:g_pAreaMgr	rename:g_pInitLevel	pointer to the one CInitLevel; Play.cpp is its only user
 names	method:CInitLevel::Reset	rename:Clear	jump table: void CInitLevel::Clear() fits 0x9a0b0 as a private member (one bucket, 0.02%), the only short verb of 60 that does; its one outside caller, the function InitLevel, is a friend; renamed
 names	method:CInitLevel::Clear	keep	jump table: fits 0x9a0b0 as a private member (one bucket, 0.02%), the only short verb of 60 that does
-names	enumerator:OBJECT_KEY_PREFIX_LENGTH@InitLevel.cpp	keep	length of "OBJECTZ_"
+names	enumerator:OBJECT_KEY_PREFIX_LENGTH	keep	length of "OBJECTZ_"
 names	function:InitLevel	proven	jump table: fits 0x99d10; named as a friend in InitLevel.h now, which the list takes for its owner
+names	function:IsObjectKey@InitLevel.cpp	keep	the prefix test the three loaders share
 names	file:GameLevel.h	keep	named for its class, as Monolith names its files
 names	file:GameLevel.cpp	keep	named for its class, as Monolith names its files
 names	file:GameLevelInline.h	keep	the inline helpers of the level code that need the object classes
@@ -192,9 +193,9 @@ names	field:CMapMgr::m_rows	keep	pointer to the first cell of each row
 names	field:CMapMgr::m_start	keep	the cell the search starts from
 names	field:CMapMgr::m_stepCb	rename:m_doneCallback	renamed: called once, when a search ends
 names	field:CMapMgr::m_width	keep	cells per row
-names	enumerator:PATH_COST_STRAIGHT@MapMgr.cpp	keep	cost of a step along an axis, and the weight of the estimate
-names	enumerator:PATH_COST_DIAGONAL@MapMgr.cpp	keep	cost of a diagonal step
-names	enumerator:PATH_NODES_PER_CELL@MapMgr.cpp	keep	both pools hold five records for each cell
+names	enumerator:PATH_COST_STRAIGHT	keep	cost of a step along an axis, and the weight of the estimate
+names	enumerator:PATH_COST_DIAGONAL	keep	cost of a diagonal step
+names	enumerator:PATH_NODES_PER_CELL	keep	both pools hold five records for each cell
 names	method:CClosedList::Allocate	rename:Init	jump table: CClosedList::Init(unsigned long) fits 0x9e860, as CPathList::Init(unsigned long) fits 0x9e740 (0.25% each); renamed
 names	method:CPathList::Allocate	rename:Init	jump table: CPathList::Init(unsigned long) fits 0x9e740, as CClosedList::Init(unsigned long) fits 0x9e860 (0.25% each); renamed
 names	method:CClosedList::Init	proven	jump table: CClosedList::Init(unsigned long) fits 0x9e860, as CPathList::Init(unsigned long) fits 0x9e740 (0.25% each)
@@ -271,10 +272,10 @@ names	method:CMiniMap::DrawBorderRaw	keep	our name; one lead only, private void 
 names	method:CMiniMap::GetTileColor	keep	colour of a tile or black for an id outside the table
 names	method:CMiniMap::Init	proven	jump table: int CMiniMap::Init(CGruntzMgr*,unsigned long) fits 0xa32c0, where a signed second parameter does not; retyped
 names	method:CMiniMap::ScreenPointToCell	keep	our name; the jump table refuses it with int*, POINT*, CPoint* and Coord* and gives no single name back
-names	file:LevelPreview.h	keep	an empty header; remove it with its include (see the proposals)
+names	file:LevelPreview.h	keep	holds the one constant of the preview state; the class stands in PreviewState.h
 names	file:LevelPreview.cpp	keep	the preview state, one of the files whose states RTTI names; the class is CPreviewState
 names	global:g_previewCancelQuits@LevelPreview.cpp	keep	fits the .bss order of its unit; read by Cancel only and never written
-names	enumerator:PREVIEW_DISPLAY_MS@LevelPreview.cpp	keep	how long a preview screen stays
+names	enumerator:PREVIEW_DISPLAY_MS	keep	how long a preview screen stays
 constants	extent:c:@S@CGameLevel@FI@m_defaultActiveGridCellSize	count/size	a width and a height; a SIZE once the outside users follow
 constants	extent:c:@S@CGameLevel@FI@m_largeActiveGridCellSize	count/size	a width and a height; a SIZE once the outside users follow
 constants	extent:c:@S@CGameLevel@FI@m_levelName	count/size	64 characters, as the name field of the WWD header

@@ -65,9 +65,15 @@ measured. The two macros go with the last user.
   `CDynamic` needs four inline members, then `ScreenX`, `ScreenY`,
   `SetScreenX` and `SetScreenY` of `GameLevelInline.h` and the status bar's
   `SetSpriteScreenX` and `SetSpriteScreenY` go.
-- `CLevelPlane::GetTileHandle` is inline in `GameLevel.h` because its class
-  header `DDrawMgr/DDrawWorkerHost.h` is another lane's; move it and `SetCell`
-  there. Retail keeps the body in the play state's object.
+- `CLevelPlane::GetTileHandle` is an inline body in `GameLevelInline.h`, which
+  only the level code includes: `CheckFooting` is exact with the call and 92.3
+  without it. It belongs in the class header `DDrawMgr/DDrawWorkerHost.h`
+  together with the other inlines of the tile trigger lane ("One set of
+  inlines for the tile of a cell"); alone it takes `CTileTriggerLogic::Toggle`
+  from 100 to 97.9 (88.2 when the two `Direct` lookups of
+  `LevelCollisionInline.h` call it), because the budget runs out at another
+  place. Retail keeps the body in the play state's object, ours in the
+  level's.
 - `ImageSets.h`: `CTileImageSet` belongs before `CGameLevel` and the three
   derived classes behind it; that gives retail's order of bodies in
   `GameLevel.cpp`. `gruntz walls emission --unit gamelevel` shows two backward
@@ -82,8 +88,8 @@ measured. The two macros go with the last user.
 - `InitLevel(int)` is declared in `Play.h`; it belongs in `InitLevel.h`, which
   names it as a friend already. `SpawnList.h` and `SpawnListInline.h` hold
   `CSetList` and `CSetInfo`: `SetList.h`.
-- `LevelPreview.h` is empty: remove it with its include. The class stands
-  in `PreviewState.h`.
+- `LevelPreview.h` holds one constant: its class stands in `PreviewState.h`,
+  and one of the two headers is enough.
 - `RecycleCells` of `CGruntzMapMgr`, the two functions of `PlayInline.h` and
   the loops in `BattlezMapConfig.cpp` (288, 1695, 1710) give the coordinates
   of a `CPtrArray` back to the pool: one `RecycleCoordArray(CPtrArray&)`

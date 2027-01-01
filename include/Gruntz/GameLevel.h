@@ -276,12 +276,6 @@ public:
     WwdHeader m_header;
 };
 
-RVA(0x000d53a0, 0x19)
-inline i32 CLevelPlane::GetTileHandle(i32 tileX, i32 tileY) {
-    i32 index = m_tileRowOffsets[tileY] + tileX;
-    return m_tileHandles[index];
-}
-
 RVA(0x001611e0, 0x82)
 inline CGameLevel::~CGameLevel() {
     Unload();

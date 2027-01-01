@@ -20,10 +20,6 @@
 #include <stdio.h>
 #include <string.h>
 
-GZ_ENUM_CONST_BEGIN(ObjectKeyPrefix)
-    OBJECT_KEY_PREFIX_LENGTH = sizeof("OBJECTZ_") - 1
-GZ_ENUM_CONST_END(ObjectKeyPrefix)
-
 static inline b32 IsObjectKey(LPCTSTR key) {
     return strncmp(key, "OBJECTZ_", OBJECT_KEY_PREFIX_LENGTH) == 0;
 }

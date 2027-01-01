@@ -3,11 +3,16 @@
 
 #include <rva.h>
 
+#include <Enums.h>
 #include <Gruntz/SpawnList.h>
 #include <Ints.h>
 
 class CWap;
 class CRezDir;
+
+GZ_ENUM_CONST_BEGIN(ObjectKeyPrefix)
+    OBJECT_KEY_PREFIX_LENGTH = sizeof("OBJECTZ_") - 1
+GZ_ENUM_CONST_END(ObjectKeyPrefix)
 
 class CInitLevel {
 public:
