@@ -461,7 +461,7 @@ b32 DrawTexturedPolygon(
         ClipVtx* bot = cur;
         if (static_cast<i32>(top->m_y) != static_cast<i32>(bot->m_y)) {
             ClipVtx* table;
-            if (prev->m_y < cur->m_y) {
+            if (top->m_y < bot->m_y) {
                 table = s_rightEdge;
             } else {
                 top = cur;
@@ -640,7 +640,6 @@ b32 DrawTexturedPolygon(
     return true;
 }
 
-// @early-stop
 RVA(0x00146fe0, 0x1e2)
 b32 FillPolygon(ClipVtx* verts, i32 count, CDirectDrawSurface* surf, i16 color) {
     i32 minY = RASTER_ROW_COUNT + 1;
