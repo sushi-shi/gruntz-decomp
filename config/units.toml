@@ -1,18 +1,20 @@
 # units.toml - the per-translation-unit build manifest (single source of truth).
 #
 # PURE DATA - no prose. Per-unit rationale (why a TU exists / was split / absorbed
-# another) lives in https://github.com/sushi-shi/gruntz-decomp/blob/b27b05deb249e4cacbb29f55f17b469ecfe56f26/docs/tu-partition-brief.md; the compile-flag evidence lives in
-# docs/vc5/linker-flags.md. This file is machine-edited in bulk, so comments here both
-# rot and get eaten by sweeps.
+# another) lives in https://github.com/sushi-shi/gruntz-decomp/blob/b27b05deb249e4cacbb29f55f17b469ecfe56f26/docs/tu-partition-brief.md; what shows the settings of each of
+# retail's projects is in docs/vc5/project-settings.md. This file is machine-edited in
+# bulk, so comments here both rot and get eaten by sweeps.
 #
 # [build]  global toolchain config, passed through to the objdiff scratch block.
 # [flags]  named profiles; every [[unit]] picks one by name. A profile is the FULL
 #          flag set - there are no per-unit bolt-ons (configure.py rejects `extra`).
+#          A setting belongs to a project, so the units of one project share it.
 #            c         vendor C (zlib): /O2 /MT. /GX and /GR are meaningless in C.
-#            cpp       the game's C++ project setting: /O2 /MT /GX.
-#            cpp-rtti  cpp + /GR - the Gruntz project (retail's vtables carry a
-#                      Complete Object Locator at [-4]; the engine libs' do not).
-# [[unit]] unit (stem; must match symbol_names.csv's unit column), source, flags.
+#            cpp       the static libraries: /O2 /MT /GX.
+#            cpp-ob2   cpp + /Ob2 - the world framework's libraries.
+#            cpp-noeh  /O2 /MT - the logic library, built without /GX.
+#            cpp-rtti  cpp + /GR - the Gruntz project.
+# [[unit]] unit (stem; must match symbol_names.csv's unit column), source, flags, pch.
 #
 # Add a TU: add an [[unit]] block, re-run `python3 configure.py`, then `ninja`.
 
@@ -23,18 +25,16 @@ platform = "win32"
 [flags]
 c        = ["/nologo", "/c", "/O2", "/MT"]
 cpp      = ["/nologo", "/c", "/O2", "/MT", "/GX"]
-# Retail's gamelevel unit holds an uncalled body of each small function that its
-# callers expand (ClimbUp, FindFloor, IsTouchingClimb, Save, Load, ...): cl 5.0
-# expands functions not marked inline, and still emits them, only under /Ob2.
+# Retail keeps an uncalled body of each small function that its callers expand: cl 5.0
+# expands functions not marked inline, and still emits them, only under /Ob2. One unit
+# of these libraries, soundmgr, stands at `cpp` until it is split into retail's two
+# objects (docs/vc5/project-settings.md).
 cpp-ob2  = ["/nologo", "/c", "/O2", "/Ob2", "/MT", "/GX"]
-cpp-rtti = ["/nologo", "/c", "/O2", "/MT", "/GX", "/GR"]
-# Retail's movinglogic unit has ZERO EH frames while every sibling has them:
-# it was compiled with RTTI but without /GX (proven by insn_count --eh).
-cpp-rtti-noeh = ["/nologo", "/c", "/O2", "/MT", "/GR"]
-# The logic registry's two zTools container globals: retail's `$E` dynamic-init helpers carry the ctor and
-# dtor bodies INLINE, which MSVC 5 only does without /GX (proven by probe - see
-# https://github.com/sushi-shi/gruntz-decomp/blob/b27b05deb249e4cacbb29f55f17b469ecfe56f26/docs/patterns/gx-blocks-ctor-inlining-into-e-helper.md).
+# Retail's two objects have no EH frame where every other library has one, and the
+# `$E` helpers of the registry's containers hold the constructors expanded, which
+# cl 5.0 does only without /GX.
 cpp-noeh = ["/nologo", "/c", "/O2", "/MT"]
+cpp-rtti = ["/nologo", "/c", "/O2", "/MT", "/GX", "/GR"]
 
 # A project's precompiled header: `header` as the sources spell it, `source`
 # the file that only includes it. A unit with `pch` starts from it (/Yu);
@@ -385,7 +385,7 @@ pch = "gruntz"
 [[unit]]
 unit = "movinglogic"
 source = "src/Gruntz/MovingLogic.cpp"
-flags = "cpp-rtti-noeh"
+flags = "cpp-noeh"
 
 [[unit]]
 unit = "dialogs"
@@ -430,17 +430,17 @@ pch = "auto"
 [[unit]]
 unit = "uniformtileimageset"
 source = "src/Gruntz/UniformTileImageSet.cpp"
-flags = "cpp-rtti"
+flags = "cpp"
 
 [[unit]]
 unit = "recttileimageset"
 source = "src/Gruntz/RectTileImageSet.cpp"
-flags = "cpp-rtti"
+flags = "cpp"
 
 [[unit]]
 unit = "pixeltileimageset"
 source = "src/Gruntz/PixelTileImageSet.cpp"
-flags = "cpp-rtti"
+flags = "cpp"
 
 [[unit]]
 unit = "filestream"
@@ -468,7 +468,7 @@ flags = "cpp"
 [[unit]]
 unit = "cimage"
 source = "src/Image/CImage.cpp"
-flags = "cpp-rtti"
+flags = "cpp"
 pch = "auto"
 
 [[unit]]
@@ -1045,7 +1045,7 @@ pch = "gruntz"
 [[unit]]
 unit = "menutree"
 source = "src/Gruntz/MenuTree.cpp"
-flags = "cpp-rtti"
+flags = "cpp"
 pch = "auto"
 
 
@@ -1142,7 +1142,7 @@ pch = "gruntz"
 [[unit]]
 unit = "scattersamples"
 source = "src/Gruntz/ScatterSamples.cpp"
-flags = "cpp-rtti"
+flags = "cpp"
 
 [[unit]]
 unit = "fader"
