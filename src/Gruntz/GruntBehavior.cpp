@@ -1678,7 +1678,6 @@ i32 CGrunt::Bump() {
 
 RVA(0x00062b70, 0x205)
 b32 CGrunt::SegmentCrossesRect(RECT* rect, POINT* start, POINT* end) {
-
     if ((start->y < rect->top) != (end->y < rect->top)) {
         float t = static_cast<float>(rect->top - start->y) / static_cast<float>(end->y - start->y);
         float crossX = static_cast<float>(start->x) + t * static_cast<float>(end->x - start->x);

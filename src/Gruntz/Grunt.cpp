@@ -583,8 +583,8 @@ b32 CGrunt::MoveToTile(
 }
 
 // @early-stop
-// One address takes its row as the index where retail takes it as the base, and
-// two reloads behind the first loop stand in the other order.
+// With its count one address takes its row as the index where retail takes it as the
+// base: the number of a temporary is 64 too low.
 RVA(0x0004b370, 0xb30)
 b32 CGrunt::MoveTo(
     Coord targetPx,
@@ -594,8 +594,7 @@ b32 CGrunt::MoveTo(
     i32 extraPassableMask
 ) {
     m_pendingTrigger = false;
-    if (GetAnimationActName() != "D" || targetPx.m_x != m_destinationPx.m_x
-        || targetPx.m_y != m_destinationPx.m_y) {
+    if (GetAnimationActName() != "D" || targetPx != m_destinationPx) {
         RecycleCoords();
 
         Coord start = ScreenTile(TilePx());
