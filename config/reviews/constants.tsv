@@ -11,67 +11,38 @@ value:c:@U@aword@S@blowfishinternals.h@1070@FI@byte0	value	value (unnamed struct
 value:c:@U@aword@S@blowfishinternals.h@1070@FI@byte1	value	value (unnamed struct at include/CryptMgr/blowfishinternals.h)::byte1	unsigned int	8	1	include/CryptMgr/blowfishinternals.h	1		0	d35f08868eef	keep	surviving blowfish.cpp, word for word
 value:c:@U@aword@S@blowfishinternals.h@1070@FI@byte2	value	value (unnamed struct at include/CryptMgr/blowfishinternals.h)::byte2	unsigned int	8	1	include/CryptMgr/blowfishinternals.h	1		0	1d3aafa722e0	keep	surviving blowfish.cpp, word for word
 value:c:@U@aword@S@blowfishinternals.h@1070@FI@byte3	value	value (unnamed struct at include/CryptMgr/blowfishinternals.h)::byte3	unsigned int	8	1	include/CryptMgr/blowfishinternals.h	1		0	b36d8c6bfb1f	keep	surviving blowfish.cpp, word for word
-extent:c:@S@PidHeader@FI@m_pixels	extent	extent PidHeader::m_pixels	u8[1]	1	1	include/DDrawMgr/DDSurface.h	1		0	dfd7334d0dda	pending	
-extent:c:@g_lut16	extent	extent g_lut16	u16[256]	256	2	include/DDrawMgr/DDSurface.h	2		0	e9f7b5d8abe4	pending	
-return:c:@S@CDDSurface@F@GetPixel#I#I#	return	return CDDSurface::GetPixel(i32, i32)	u8	0	1	include/DDrawMgr/DDSurface.h	1		0	44b926b428ab	pending	
-value:c:@S@CDDSurface@FI@m_dontOwn	value	value CDDSurface::m_dontOwn	i32	0	1	include/DDrawMgr/DDSurface.h	1		0	6d3c04b5fe2c	pending	
+extent:c:@S@PidHeader@FI@m_pixels	extent	extent PidHeader::m_pixels	u8[1]	1	1	include/DDrawMgr/DDSurface.h	1		0	dfd7334d0dda	count/size	the first of the pixel bytes behind the header
+extent:c:@g_lut16	extent	extent g_lut16	u16[256]	256	2	include/DDrawMgr/DDSurface.h	2		0	e9f7b5d8abe4	count/size	one pixel per palette entry; PALETTE_ENTRY_COUNT where the definition stands
+return:c:@S@CDDSurface@F@GetPixel#I#I#	return	return CDDSurface::GetPixel(i32, i32)	u8	0	1	include/DDrawMgr/DDSurface.h	1		0	44b926b428ab	keep	colour 0 when the surface cannot be locked
+value:c:@S@CDDSurface@FI@m_dontOwn	value	value CDDSurface::m_dontOwn	i32	0	1	include/DDrawMgr/DDSurface.h	1		0	6d3c04b5fe2c	keep	no flag set; the only bit is 1, do not release
 return:c:@F@SurfaceCaps#*$@S@CDDSurface#l#	return	return SurfaceCaps(CDDSurface *, DWORD)	DWORD	0	1	include/DDrawMgr/DDSurfaceCaps.h	1		0	204e6af6d48c	pending	
-value:c:@S@IDirectDrawSurface@F@GetCaps#*$@S@_DDSCAPS#	value	value IDirectDrawSurface::GetCaps(LPDDSCAPS)	HRESULT	0	2	include/DDrawMgr/DDSurfaceCaps.h	2		0	bcf97543e617	pending	
+value:c:@S@IDirectDrawSurface@F@GetCaps#*$@S@_DDSCAPS#	value	value IDirectDrawSurface::GetCaps(LPDDSCAPS)	HRESULT	0	1	include/DDrawMgr/DDSurfaceCaps.h	1		0	866a14c29b53	pending	
 nodest:DDrawPaletteResource.h:CDDrawPaletteResource(i32, class CWap *):call-argument	nodest	CDDrawPaletteResource(i32, class CWap *): call-argument		0	1	include/DDrawMgr/DDrawPaletteResource.h	1		0	a021720f2f6b	pending	
 nodest:DDrawPlacedWorker.h:CTransientDrawItem(CWap *):call-argument	nodest	CTransientDrawItem(CWap *): call-argument		0	2	include/DDrawMgr/DDrawPlacedWorker.h	1		0	52c8e110eade	pending	
-operand(<=):c:@S@CRenderSurface@FI@m_width	operand(<=)	operand(<=) CRenderSurface::m_width	i32	0	1	include/DDrawMgr/DDrawSubMgrPages.h	1		0	6190bda33328	auto:sign-test	
-operand(<=):c:DDrawSubMgrPages.h@S@CRenderSurface@F@SetGeom#I#I#$@E@ColorDepth#@h	operand(<=)	operand(<=) SetGeom::h	i32	0	1	include/DDrawMgr/DDrawSubMgrPages.h	1		0	59fac0a04641	auto:sign-test	
-operand(<=):c:DDrawSubMgrPages.h@S@CRenderSurface@F@SetGeom#I#I#$@E@ColorDepth#@w	operand(<=)	operand(<=) SetGeom::w	i32	0	1	include/DDrawMgr/DDrawSubMgrPages.h	1		0	0332bda6c7e6	auto:sign-test	
-operand(<=):c:DDrawSubMgrPages.h@S@CRenderSurface@F@SetGeometry#I#I#$@E@ColorDepth#@h	operand(<=)	operand(<=) SetGeometry::h	i32	0	1	include/DDrawMgr/DDrawSubMgrPages.h	1		0	2764a0a00c14	auto:sign-test	
-operand(<=):c:DDrawSubMgrPages.h@S@CRenderSurface@F@SetGeometry#I#I#$@E@ColorDepth#@w	operand(<=)	operand(<=) SetGeometry::w	i32	0	1	include/DDrawMgr/DDrawSubMgrPages.h	1		0	e74914a756cf	auto:sign-test	
-operand(>):c:@S@CRenderSurface@FI@m_width	operand(>)	operand(>) CRenderSurface::m_width	i32	0	2	include/DDrawMgr/DDrawSubMgrPages.h	2		0	daf9db511a7b	auto:sign-test	
-return:c:@S@CDDrawFrontSurface@F@IsValid#	return	return CDDrawFrontSurface::IsValid()	i32	0,1	2	include/DDrawMgr/DDrawSubMgrPages.h	1		0	8f403f974856	pending	
-return:c:@S@CRenderSurface@F@IsValid#	return	return CRenderSurface::IsValid()	i32	0,1	3	include/DDrawMgr/DDrawSubMgrPages.h	1		0	254449846243	pending	
-return:c:@S@CRenderSurface@F@SetGeom#I#I#$@E@ColorDepth#	return	return CRenderSurface::SetGeom(i32, i32, ColorDepth)	i32	0,1	3	include/DDrawMgr/DDrawSubMgrPages.h	1		0	b82cf6b79eca	pending	
-return:c:@S@CRenderSurface@F@SetGeometry#I#I#$@E@ColorDepth#	return	return CRenderSurface::SetGeometry(i32, i32, ColorDepth)	i32	0,1	2	include/DDrawMgr/DDrawSubMgrPages.h	1		0	3e28d6152d8b	pending	
-value:c:@S@CRenderSurface@FI@m_width	value	value CRenderSurface::m_width	i32	0	3	include/DDrawMgr/DDrawSubMgrPages.h	2		0	0fad1ccc0495	pending	
-call:c:@S@CDDSurface@F@BltFast#i#i#*$@S@CDDSurface#*$@S@tagRECT#i#:argument:1	call	call CDDSurface::BltFast(u32, u32, CDDSurface *, RECT *, u32):argument:1	u32	0	1	include/DDrawMgr/DDrawSubMgrPagesInline.h	1		0	2fbdd4061bc8	pending	
-call:c:@S@CDDSurface@F@BltFast#i#i#*$@S@CDDSurface#*$@S@tagRECT#i#:argument:2	call	call CDDSurface::BltFast(u32, u32, CDDSurface *, RECT *, u32):argument:2	u32	0	1	include/DDrawMgr/DDrawSubMgrPagesInline.h	1		0	bbf58cc4bbc7	pending	
-extent:c:@S@CSnapshotHeader@FI@m_name/via:-[0]	extent	extent CSnapshotHeader::m_name via -[0]	char[256]	272	1	include/DDrawMgr/DDrawSurfaceMgr.h	1		0	75d8a4e0569e	pending	
-extent:c:@S@CSnapshotHeader@FI@m_name/via:-[1]	extent	extent CSnapshotHeader::m_name via -[1]	char[256]	16	1	include/DDrawMgr/DDrawSurfaceMgr.h	1		0	cad80c8b33e0	pending	
-extent:c:@S@CSnapshotHeader@FI@m_reserved118/via:-[0]	extent	extent CSnapshotHeader::m_reserved118 via -[0]	char[8]	288	1	include/DDrawMgr/DDrawSurfaceMgr.h	1		0	3589b24f4b5b	pending	
-extent:c:@S@CSnapshotHeader@FI@m_reserved118/via:-[1]	extent	extent CSnapshotHeader::m_reserved118 via -[1]	char[8]	280	1	include/DDrawMgr/DDrawSurfaceMgr.h	1		0	fd2dc2c08b96	pending	
-preprocessor:DDrawSurfaceMgr.h	preprocessor	include/DDrawMgr/DDrawSurfaceMgr.h		1	1	include/DDrawMgr/DDrawSurfaceMgr.h	1		0	668de4aca385	pending	
-value:c:@S@CWap@F@SerializationCallback#	value	value CWap::SerializationCallback()	WorldSerializationCallback	0	2	include/DDrawMgr/DDrawSurfaceMgr.h	2	NULL=0	1	cf5f4999a55d	pending	
-nodest:DDrawSurfaceMgrInline.h:CAniMgr(CWap *):call-argument	nodest	CAniMgr(CWap *): call-argument		0	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	f024a3722307	pending	
-nodest:DDrawSurfaceMgrInline.h:CDDrawPaletteRegistry(CWap *):call-argument	nodest	CDDrawPaletteRegistry(CWap *): call-argument		0	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	b8e91db34a99	pending	
-nodest:DDrawSurfaceMgrInline.h:CDisplayBuffers(CWap *):call-argument	nodest	CDisplayBuffers(CWap *): call-argument		0	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	42b3af0e9c6c	pending	
-nodest:DDrawSurfaceMgrInline.h:CDynamicMgr(CWap *):call-argument	nodest	CDynamicMgr(CWap *): call-argument		0	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	23fb8ce83887	pending	
-nodest:DDrawSurfaceMgrInline.h:CImageSetRegistry(CWap *):call-argument	nodest	CImageSetRegistry(CWap *): call-argument		0	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	75f4f37b00bb	pending	
-nodest:DDrawSurfaceMgrInline.h:CLogicMgr(CWap *):call-argument	nodest	CLogicMgr(CWap *): call-argument		0	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	e7e1437087da	pending	
-nodest:DDrawSurfaceMgrInline.h:CSoundMgr(CWap *):call-argument	nodest	CSoundMgr(CWap *): call-argument		0	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	bbe61e485da1	pending	
-nodest:DDrawSurfaceMgrInline.h:CTransientDrawList(CWap *):call-argument	nodest	CTransientDrawList(CWap *): call-argument		0	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	e0f1b86dd259	pending	
-operand(&):c:DDrawSurfaceMgrInline.h@S@CTransientDrawList@F@AddImage#I#I#*$@S@CImage#I#@addHead	operand(&)	operand(&) AddImage::addHead	i32	1	1	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	93e262aa6c04	pending	
-operand(&):c:DDrawSurfaceMgrInline.h@S@CTransientDrawList@F@AddImage#I#I#*$@S@CImageSet#I#I#@addHead	operand(&)	operand(&) AddImage::addHead	i32	1	1	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	9bd22886da92	pending	
-operand(&):c:DDrawSurfaceMgrInline.h@S@CTransientDrawList@F@AddImage#I#I#*1C#I#I#@addHead	operand(&)	operand(&) AddImage::addHead	i32	1	1	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	49e0e1235567	pending	
-return:c:@S@CAniMgr@F@IsValid#	return	return CAniMgr::IsValid()	i32	0,1	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	99b9b2857afe	pending	
-return:c:@S@CDDrawPaletteRegistry@F@IsReady#	return	return CDDrawPaletteRegistry::IsReady()	i32	1	1	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	fa79be32a286	pending	
-return:c:@S@CDDrawPaletteRegistry@F@IsValid#	return	return CDDrawPaletteRegistry::IsValid()	i32	0,1	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	d00705c50e36	pending	
-return:c:@S@CDisplayBuffers@F@IsValid#	return	return CDisplayBuffers::IsValid()	i32	0,1	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	21110e7b80aa	pending	
-return:c:@S@CDynamicMgr@F@IsReady#	return	return CDynamicMgr::IsReady()	i32	1	1	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	44c3e0251d08	pending	
-return:c:@S@CDynamicMgr@F@IsValid#	return	return CDynamicMgr::IsValid()	i32	0,1	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	d6f47491654f	pending	
-return:c:@S@CImageSetRegistry@F@IsValid#	return	return CImageSetRegistry::IsValid()	i32	0,1	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	2f64f8365c76	pending	
-return:c:@S@CImageSetRegistry@F@LoadImageSetsFromDirectory#*$@S@CRezMgr#*1C#	return	return CImageSetRegistry::LoadImageSetsFromDirectory(CRezMgr *, const char *)	i32	0	1	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	dce764ee6f29	pending	
-return:c:@S@CLogicMgr@F@IsReady#	return	return CLogicMgr::IsReady()	i32	1	1	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	73098d2fd2a7	pending	
-return:c:@S@CLogicMgr@F@IsValid#	return	return CLogicMgr::IsValid()	i32	0,1	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	586e165d7a41	pending	
-return:c:@S@CSoundMgr@F@IsValid#	return	return CSoundMgr::IsValid()	i32	0,1	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	29617c73d2f9	pending	
-return:c:@S@CTransientDrawItem@F@IsValid#	return	return CTransientDrawItem::IsValid()	i32	0,1	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	e55de0439872	pending	
-return:c:@S@CTransientDrawList@F@IsReady#	return	return CTransientDrawList::IsReady()	i32	1	1	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	2b0a94a3de1d	pending	
-return:c:@S@CTransientDrawList@F@IsValid#	return	return CTransientDrawList::IsValid()	i32	0,1	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	ca9771b7102d	pending	
-value:c:@S@CSoundMgr@FI@m_defaultReplayDelayMs	value	value CSoundMgr::m_defaultReplayDelayMs	i32	0	1	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	650908eb90cf	pending	
-value:c:@S@CTransientImage@F@PlaceImage#I#I#*$@S@CImage#	value	value CTransientImage::PlaceImage(i32, i32, CImage *)	i32	0	1	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	7332ba793583	pending	
-value:c:@S@CTransientImage@F@PlaceImage#I#I#*$@S@CImageSet#I#	value	value CTransientImage::PlaceImage(i32, i32, CImageSet *, i32)	i32	0	1	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	38f116dcddf0	pending	
-value:c:@S@CTransientImage@F@PlaceImage#I#I#*1C#I#	value	value CTransientImage::PlaceImage(i32, i32, const char *, i32)	i32	0	1	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	77686e2e955a	pending	
-value:c:@S@CTransientPixel@F@PlacePixel#I#I#I#	value	value CTransientPixel::PlacePixel(i32, i32, i32)	i32	0	1	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	2eb0f83159ef	pending	
-value:c:@S@CTransientPixel@FI@m_pixelValue	value	value CTransientPixel::m_pixelValue	char	0	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	2b9ab4301d1f	pending	
-value:c:@S@CWapObj@FI@m_id/via:UNARY_OPERATOR	value	value CWapObj::m_id via UNARY_OPERATOR	i32	-1	6	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	a06600fb0960	pending	
-return:c:@S@CVirtPage@F@IsValid#	return	return CVirtPage::IsValid()	i32	0,1	2	include/DDrawMgr/DDrawSurfacePair.h	1		0	fb21510e3312	pending	
-unparsed:DDrawSurfacePair.h	unparsed	include/DDrawMgr/DDrawSurfacePair.h		0	2	include/DDrawMgr/DDrawSurfacePair.h	1		0	9f9f61445e53	pending	
+operand(<=):c:DDrawSubMgrPages.h@S@CRenderSurface@F@Init#I#I#$@E@ColorDepth#@h	operand(<=)	operand(<=) Init::h	i32	0	1	include/DDrawMgr/DDrawSubMgrPages.h	1		0	0df61367512f	auto:sign-test	
+operand(<=):c:DDrawSubMgrPages.h@S@CRenderSurface@F@Init#I#I#$@E@ColorDepth#@w	operand(<=)	operand(<=) Init::w	i32	0	1	include/DDrawMgr/DDrawSubMgrPages.h	1		0	6fa655e77e19	auto:sign-test	
+operand(<=):c:DDrawSubMgrPages.h@S@CRenderSurface@F@Resize#I#I#$@E@ColorDepth#@h	operand(<=)	operand(<=) Resize::h	i32	0	1	include/DDrawMgr/DDrawSubMgrPages.h	1		0	4aeaba434b1b	auto:sign-test	
+operand(<=):c:DDrawSubMgrPages.h@S@CRenderSurface@F@Resize#I#I#$@E@ColorDepth#@w	operand(<=)	operand(<=) Resize::w	i32	0	1	include/DDrawMgr/DDrawSubMgrPages.h	1		0	da85f68d3881	auto:sign-test	
+operand(>):c:@S@CRenderSurface@FI@m_width	operand(>)	operand(>) CRenderSurface::m_width	i32	0	1	include/DDrawMgr/DDrawSubMgrPages.h	1		0	d8c11680c589	auto:sign-test	
+value:c:@S@CRenderSurface@FI@m_width	value	value CRenderSurface::m_width	i32	0	3	include/DDrawMgr/DDrawSubMgrPages.h	2		0	0fad1ccc0495	keep	no size: the page is not valid
+extent:c:@S@CSnapshotHeader@FI@m_name	extent	extent CSnapshotHeader::m_name	char[256]	256	1	include/DDrawMgr/DDrawSurfaceMgr.h	1		0	459bdbe04a90	count/size	the name field of the file header
+extent:c:@S@CSnapshotHeader@FI@m_reserved	extent	extent CSnapshotHeader::m_reserved	char[8]	8	1	include/DDrawMgr/DDrawSurfaceMgr.h	1		0	8714e5a02de6	count/size	the unread tail of the file header
+nodest:DDrawSurfaceMgrInline.h:CAniMgr(CWap *):call-argument	nodest	CAniMgr(CWap *): call-argument		0	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	f024a3722307	keep	id 0, no flag
+nodest:DDrawSurfaceMgrInline.h:CDDrawPaletteRegistry(CWap *):call-argument	nodest	CDDrawPaletteRegistry(CWap *): call-argument		0	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	b8e91db34a99	keep	id 0, no flag
+nodest:DDrawSurfaceMgrInline.h:CDisplayBuffers(CWap *):call-argument	nodest	CDisplayBuffers(CWap *): call-argument		0	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	42b3af0e9c6c	keep	id 0, no flag
+nodest:DDrawSurfaceMgrInline.h:CDynamicMgr(CWap *):call-argument	nodest	CDynamicMgr(CWap *): call-argument		0	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	23fb8ce83887	keep	id 0, no flag
+nodest:DDrawSurfaceMgrInline.h:CImageSetRegistry(CWap *):call-argument	nodest	CImageSetRegistry(CWap *): call-argument		0	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	75f4f37b00bb	keep	id 0, no flag
+nodest:DDrawSurfaceMgrInline.h:CLogicMgr(CWap *):call-argument	nodest	CLogicMgr(CWap *): call-argument		0	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	e7e1437087da	keep	id 0, no flag
+nodest:DDrawSurfaceMgrInline.h:CSoundMgr(CWap *):call-argument	nodest	CSoundMgr(CWap *): call-argument		0	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	bbe61e485da1	keep	id 0, no flag
+nodest:DDrawSurfaceMgrInline.h:CTransientDrawList(CWap *):call-argument	nodest	CTransientDrawList(CWap *): call-argument		0	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	e0f1b86dd259	keep	id 0, no flag
+operand(&):c:DDrawSurfaceMgrInline.h@S@CTransientDrawList@F@AddImage#I#I#*$@S@CImage#I#@addHead	operand(&)	operand(&) AddImage::addHead	i32	1	1	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	93e262aa6c04	keep	bit 0 of the last argument puts the item at the head; callers pass 0 or 1
+operand(&):c:DDrawSurfaceMgrInline.h@S@CTransientDrawList@F@AddImage#I#I#*$@S@CImageSet#I#I#@addHead	operand(&)	operand(&) AddImage::addHead	i32	1	1	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	9bd22886da92	keep	bit 0 of the last argument puts the item at the head; callers pass 0 or 1
+operand(&):c:DDrawSurfaceMgrInline.h@S@CTransientDrawList@F@AddImage#I#I#*1C#I#I#@addHead	operand(&)	operand(&) AddImage::addHead	i32	1	1	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	49e0e1235567	keep	bit 0 of the last argument puts the item at the head; callers pass 0 or 1
+value:c:@S@CSoundMgr@FI@m_defaultReplayDelayMs	value	value CSoundMgr::m_defaultReplayDelayMs	i32	0	1	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	650908eb90cf	keep	no delay
+value:c:@S@CTransientDrawItem@FI@m_renderPassesRemaining	value	value CTransientDrawItem::m_renderPassesRemaining	i32	2	1	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	f088e912759e	count/size	one pass for each buffer of the flip
+value:c:@S@CTransientPixel@FI@m_pixelValue	value	value CTransientPixel::m_pixelValue	char	0	2	include/DDrawMgr/DDrawSurfaceMgrInline.h	1		0	2b9ab4301d1f	keep	cleared
+call:c:@S@CDDSurface@F@BltFast#i#i#*$@S@CDDSurface#*$@S@tagRECT#i#:argument:1	call	call CDDSurface::BltFast(u32, u32, CDDSurface *, RECT *, u32):argument:1	u32	0	1	include/DDrawMgr/DDrawSurfacePair.h	1		0	2fbdd4061bc8	keep	the top left corner
+call:c:@S@CDDSurface@F@BltFast#i#i#*$@S@CDDSurface#*$@S@tagRECT#i#:argument:2	call	call CDDSurface::BltFast(u32, u32, CDDSurface *, RECT *, u32):argument:2	u32	0	1	include/DDrawMgr/DDrawSurfacePair.h	1		0	bbf58cc4bbc7	keep	the top left corner
 call:c:@F@strncpy:argument:3	call	call strncpy(char *, const char *, size_t):argument:3	size_t	63	1	include/DDrawMgr/DDrawWorker.h	1		0	f955397a1bc5	pending	
 extent:c:@S@CImageSet@FI@m_name	extent	extent CImageSet::m_name	char[64]	64	1	include/DDrawMgr/DDrawWorker.h	1		0	78805764eab6	pending	
 index:c:@S@CImageSet@FI@m_name	index	index CImageSet::m_name		63	1	include/DDrawMgr/DDrawWorker.h	1		0	b6cbade5af3c	pending	
@@ -106,7 +77,6 @@ return:c:PaletteColorInline.h@F@WeightedPaletteChannel#c#c#I#I#I#/via:CXX_STATIC
 value:c:PaletteColorInline.h@F@FindNearestColor#*$@S@tagPALETTEENTRY#c#c#c#@best	value	value FindNearestColor::best	i32	0	1	include/DDrawMgr/PaletteColorInline.h	1		0	f5f16eb18233	auto:local-zero-init	
 value:c:PaletteColorInline.h@F@FindNearestColor#*$@S@tagPALETTEENTRY#c#c#c#@dist	value	value FindNearestColor::dist	i32	0	1	include/DDrawMgr/PaletteColorInline.h	1		0	d250a530ee5c	pending	
 value:c:PaletteColorInline.h@F@FindNearestColor#*$@S@tagPALETTEENTRY#c#c#c#@i	value	value FindNearestColor::i	i32	1	1	include/DDrawMgr/PaletteColorInline.h	1		0	bf2fe4d5bf77	auto:loop-counter	
-unparsed:ResolveNodeMacros.h	unparsed	include/DDrawMgr/ResolveNodeMacros.h		2	1	include/DDrawMgr/ResolveNodeMacros.h	1		0	ebcf48105dd7	pending	
 value:c:ShadeTableCache.h@S@CShadeTable@F@LoadFromFile#$@S@CString#I#@key	value	value LoadFromFile::key	i32	0	1	include/DDrawMgr/ShadeTableCache.h	1		0	85e8399a2009	keep	no key: every caller of the game leaves it out, and the Claw build has none
 value:c:ShadeTableCache.h@S@CShadeTable@F@LoadFromMem#*c#i#I#@key	value	value LoadFromMem::key	i32	0	1	include/DDrawMgr/ShadeTableCache.h	1		0	3fe2cb08db85	keep	no key: every caller of the game leaves it out, and the Claw build has none
 value:c:ShadeTableCache.h@S@CShadeTable@F@Set#i#I#@key	value	value Set::key	i32	0	1	include/DDrawMgr/ShadeTableCache.h	1		0	f58dd462e6e1	keep	no key: every caller of the game leaves it out, and the Claw build has none
@@ -218,10 +188,8 @@ operand(>):c:AmbientSound.h@S@CAmbientSound@F@GetScaledVolume#1@scale	operand(>)
 value:c:AmbientSound.h@S@CAmbientSound@F@GetScaledVolume#1@scale/via:-=	value	value GetScaledVolume::scale via -=	i32	15	1	include/Gruntz/AmbientSound.h	1		0	62dcc7d25c0e	arithmetic	part of the computation
 value:c:AmbientSound.h@S@CAmbientSound@F@GetScaledVolume#1@volume/via:/[1]	value	value GetScaledVolume::volume via /[1]	i32	100	2	include/Gruntz/AmbientSound.h	1		0	813ea343acd2	arithmetic	part of the computation
 nodest:AmbientSoundMgr.h:CAmbientSoundMgr():call-argument	nodest	CAmbientSoundMgr(): call-argument		10	1	include/Gruntz/AmbientSoundMgr.h	1		0	9fde7680e326	count/size	block size of a CPtrList, MFC's default
-extent:c:@S@CAniSource@FI@m_data	extent	extent CAniSource::m_data	char[1]	1	1	include/Gruntz/AniElement.h	1		0	71bb78842e2d	pending	
 extent:c:@S@CAniSource@FI@m_pad00	extent	extent CAniSource::m_pad00	char[8]	8	1	include/Gruntz/AniElement.h	1		0	aacaada4e9f4	pending	
 extent:c:@S@CAniSource@FI@m_pad14	extent	extent CAniSource::m_pad14	char[12]	12	1	include/Gruntz/AniElement.h	1		0	f68128b3712b	pending	
-unparsed:AniElement.h	unparsed	include/Gruntz/AniElement.h		0	1	include/Gruntz/AniElement.h	1		0	bc64ec80fd53	pending	
 value:c:@S@CAni@FI@m_flags	value	value CAni::m_flags	i32	0	1	include/Gruntz/AniElement.h	1		0	29954b05e1e9	pending	
 operand(>=):c:AniElementInline.h@S@CAni@F@GetAt#I#1@i	operand(>=)	operand(>=) GetAt::i	i32	0	1	include/Gruntz/AniElementInline.h	1		0	a6e38724dca3	auto:sign-test	
 value:c:@S@CAniFrameRecord@FI@m_cueCount	value	value CAniFrameRecord::m_cueCount	i32	0	4	include/Gruntz/AniRecordView.h	2		0	c1e16f0b57d6	pending	
@@ -574,9 +542,9 @@ value:c:@S@CArchiver@FI@m_option	value	value CArchiver::m_option	i32	0	3	include
 value:c:@S@CFileMem@FI@m_length	value	value CFileMem::m_length	i32	0	2	include/Io/FileMem.h	2		0	8c40146781d1	pending	
 extent:c:@g_saveBuf	extent	extent g_saveBuf	i32[36]	36	2	include/Io/GameSave.h	2		0	185902d4b088	pending	
 extent:c:@S@CSmackMgr@FI@m_palEntries	extent	extent CSmackMgr::m_palEntries	PALETTEENTRY[256]	256	1	include/Io/SmackMgr.h	1		0	7ef22036dec8	pending	
-call:c:@F@SmackToBuffer:argument:2	call	call SmackToBuffer(Smack *, unsigned long, unsigned long, unsigned long, unsigned long, const void *, unsigned long):argument:2	unsigned long	0	1	include/Io/SmackMgrInline.h	1		0	746509f12ba2	pending	
-call:c:@F@SmackToBuffer:argument:3	call	call SmackToBuffer(Smack *, unsigned long, unsigned long, unsigned long, unsigned long, const void *, unsigned long):argument:3	unsigned long	0	1	include/Io/SmackMgrInline.h	1		0	2f7f8301a9f7	pending	
-value:c:SmackMgrInline.h@S@CSmackMgr@F@DecodeFrame#@hr	value	value DecodeFrame::hr	i32	0	1	include/Io/SmackMgrInline.h	1		0	58d46bf6e056	pending	
+call:c:@F@SmackToBuffer:argument:2	call	call SmackToBuffer(Smack *, unsigned long, unsigned long, unsigned long, unsigned long, const void *, unsigned long):argument:2	unsigned long	0	1	include/Io/SmackMgrInline.h	1		0	746509f12ba2	keep	left and top of the buffer
+call:c:@F@SmackToBuffer:argument:3	call	call SmackToBuffer(Smack *, unsigned long, unsigned long, unsigned long, unsigned long, const void *, unsigned long):argument:3	unsigned long	0	1	include/Io/SmackMgrInline.h	1		0	2f7f8301a9f7	keep	left and top of the buffer
+value:c:@S@_DDBLTFX@Ua@FI@dwFillColor	value	value (anonymous union at build/clangd/inc-lower/dx/ddraw.h)::dwFillColor	DWORD	0	1	include/Io/SmackMgrInline.h	1		0	6944a75c4363	keep	black
 unparsed:basehash.h	unparsed	include/Lith/basehash.h		0	1	include/Lith/basehash.h	1		0	7f7bf28cfa37	pending	
 preprocessor:dprintfinternals.h	preprocessor	include/Lith/dprintfinternals.h		16	1	include/Lith/dprintfinternals.h	1		0	b36c41e5d2c8	pending	
 preprocessor:lithtypes.h	preprocessor	include/Lith/lithtypes.h		0,1	3	include/Lith/lithtypes.h	1		0	f27ecf0b6135	pending	
@@ -825,96 +793,61 @@ value:c:@g_aniParsedCueListBytes	value	value g_aniParsedCueListBytes	i32	0	2	src
 value:c:@g_aniParsedCueListBytes/via:+[1]	value	value g_aniParsedCueListBytes via +[1]	i32	1	1	src/DDrawMgr/AniRecord.cpp	1		0	b180733f975c	pending	
 value:c:AniRecord.cpp@S@CAniFrameRecord@F@ResolveSoundCues#*$@S@CSoundMgr#*1C#@cueNameLength	value	value ResolveSoundCues::cueNameLength	i32	0	2	src/DDrawMgr/AniRecord.cpp	1		0	274fe6caa409	auto:local-zero-init	
 value:c:AniRecord.cpp@S@CAniFrameRecord@F@ResolveSoundCues#*$@S@CSoundMgr#*1C#@i	value	value ResolveSoundCues::i	i32	0	1	src/DDrawMgr/AniRecord.cpp	1		0	a1b46683544f	auto:loop-counter	
-call:c:@F@GetSystemPaletteEntries:argument:2	call	call GetSystemPaletteEntries(HDC, UINT, UINT, LPPALETTEENTRY):argument:2	UINT	0	3	src/DDrawMgr/DDPageMgr.cpp	3		0	57bd0665e6db	pending	
-call:c:@F@SmackGoto:argument:2	call	call SmackGoto(Smack *, unsigned long):argument:2	unsigned long	1	2	src/DDrawMgr/DDPageMgr.cpp	1		0	6400d6a0deba	pending	
-call:c:@F@SmackSoundOnOff:argument:2	call	call SmackSoundOnOff(Smack *, unsigned long):argument:2	unsigned long	0,1	4	src/DDrawMgr/DDPageMgr.cpp	1		0	8ad19c0af5cc	pending	
-call:c:@F@SmackToBufferRect:argument:2	call	call SmackToBufferRect(Smack *, unsigned long):argument:2	unsigned long	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	d10d64acb770	pending	
-call:c:@S@CArray>#*$@S@PLAYLISTINFOSTRUCT#S0_@F@RemoveAt#I#I#:argument:1/via:-[1]	call	call CArray::RemoveAt(int, int):argument:1 via -[1]	int	1	1	src/DDrawMgr/DDPageMgr.cpp	1		0	6b3f5027ac21	pending	
-call:c:@S@CArray>#*$@S@PLAYLISTINFOSTRUCT#S0_@F@operator[]#I#:argument:2/via:-[1]	call	call CArray::operator[](int):argument:2 via -[1]		1	1	src/DDrawMgr/DDPageMgr.cpp	1		0	03abcc3f1970	pending	
-call:c:@S@CSmackMgr@F@BlitRegion#I#I#I#I#:argument:1	call	call CSmackMgr::BlitRegion(i32, i32, i32, i32):argument:1	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	5e538eaad3fc	pending	
-call:c:@S@CSmackMgr@F@BlitRegion#I#I#I#I#:argument:2	call	call CSmackMgr::BlitRegion(i32, i32, i32, i32):argument:2	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	4691e72e1b0f	pending	
-call:c:@S@CSmackMgr@F@RemoveAt#I#:argument:1	call	call CSmackMgr::RemoveAt(i32):argument:1	i32	1	1	src/DDrawMgr/DDPageMgr.cpp	1		0	5df4de469edb	pending	
-call:c:@S@CWnd@F@CreateEx#l#*1C#S0_#l#I#I#I#I#*$@S@HWND__#*$@S@HMENU__#*v#:argument:5	call	call CWnd::CreateEx(DWORD, LPCTSTR, LPCTSTR, DWORD, int, int, int, int, HWND, HMENU, LPVOID):argument:5	int	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	52265077b569	pending	
-call:c:@S@CWnd@F@CreateEx#l#*1C#S0_#l#I#I#I#I#*$@S@HWND__#*$@S@HMENU__#*v#:argument:6	call	call CWnd::CreateEx(DWORD, LPCTSTR, LPCTSTR, DWORD, int, int, int, int, HWND, HMENU, LPVOID):argument:6	int	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	0b60996d405b	pending	
-call:c:@S@IDirectDraw2@F@SetDisplayMode#l#l#l#l#l#:argument:4	call	call IDirectDraw2::SetDisplayMode(DWORD, DWORD, DWORD, DWORD, DWORD):argument:4	DWORD	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	1c164c56a5d3	pending	
-call:c:@S@IDirectDraw2@F@SetDisplayMode#l#l#l#l#l#:argument:5	call	call IDirectDraw2::SetDisplayMode(DWORD, DWORD, DWORD, DWORD, DWORD):argument:5	DWORD	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	c579247edad7	pending	
-call:c:@S@IDirectDrawPalette@F@SetEntries#l#l#l#*$@S@tagPALETTEENTRY#:argument:2	call	call IDirectDrawPalette::SetEntries(DWORD, DWORD, DWORD, LPPALETTEENTRY):argument:2	DWORD	0	3	src/DDrawMgr/DDPageMgr.cpp	2		0	5a7039baca92	pending	
-index:c:@S@CSmackMgr@FI@m_palEntries	index	index CSmackMgr::m_palEntries		0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	784a0e7d0427	auto:index-zero	
-index:c:DDPageMgr.cpp@S@CSmackMgr@F@UploadPalette#@p	index	index UploadPalette::p		0,1	2	src/DDrawMgr/DDPageMgr.cpp	1		0	8f75bc5c4a40	pending	
-index:c:DDPageMgr.cpp@S@CSmackMgr@F@UploadPalette#@p/via:UNARY_OPERATOR	index	index UploadPalette::p via UNARY_OPERATOR		-1	1	src/DDrawMgr/DDPageMgr.cpp	1		0	639006702c4b	pending	
-nodest:DDPageMgr.cpp:Configure(MovieLayout, MovieOpenFlags, POINT *, RECT *):trivial-function-literal	nodest	Configure(MovieLayout, MovieOpenFlags, POINT *, RECT *): trivial-function-literal		0	2	src/DDrawMgr/DDPageMgr.cpp	1		0	452d1db3fc5e	pending	
-nodest:DDPageMgr.cpp:SelectSmackBufferFormat16():trivial-function-literal	nodest	SelectSmackBufferFormat16(): trivial-function-literal		1	6	src/DDrawMgr/DDPageMgr.cpp	1		0	cbc25d6e774e	pending	
-operand(&):c:DDPageMgr.cpp@S@CSmackMgr@F@SelectSmackBufferFormat16#@m	operand(&)	operand(&) SelectSmackBufferFormat16::m	u32	1	3	src/DDrawMgr/DDPageMgr.cpp	1		0	91584ecb6daa	pending	
-operand(<):c:DDPageMgr.cpp@S@CSmackMgr@F@Advance#*$@S@IDirectDrawSurface#I#@loops/via:UNARY_OPERATOR	operand(<)	operand(<) Advance::loops via UNARY_OPERATOR	i32	-1	1	src/DDrawMgr/DDPageMgr.cpp	1		0	4363502dd2ea	pending	
-operand(<):c:DDPageMgr.cpp@S@CSmackMgr@F@PlayList#I#@loops/via:UNARY_OPERATOR	operand(<)	operand(<) PlayList::loops via UNARY_OPERATOR	i32	-1	1	src/DDrawMgr/DDPageMgr.cpp	1		0	fd042c6126f7	pending	
-operand(<):c:DDPageMgr.cpp@S@CSmackMgr@F@Pump#I#I#@count/via:UNARY_OPERATOR	operand(<)	operand(<) Pump::count via UNARY_OPERATOR	i32	-1	1	src/DDrawMgr/DDPageMgr.cpp	1		0	e9fcd763bee9	pending	
-operand(<):c:DDPageMgr.cpp@S@CSmackMgr@F@SelectSmackBufferFormat16#@i	operand(<)	operand(<) SelectSmackBufferFormat16::i	i32	32	3	src/DDrawMgr/DDPageMgr.cpp	1		0	60ef1884a33b	pending	
-return:c:@S@CSmackMgr@F@AddToPlaylist#*1C#I#$@E@MovieLayout#I#*$@S@tagPOINT#*$@S@tagRECT#I#I#	return	return CSmackMgr::AddToPlaylist(const char *, i32, MovieLayout, MovieOpenFlags, POINT *, RECT *, MoviePumpFlags, i32)	i32	0,1	3	src/DDrawMgr/DDPageMgr.cpp	1		0	150fd557d0f5	pending	
-return:c:@S@CSmackMgr@F@Advance#*$@S@IDirectDrawSurface#I#	return	return CSmackMgr::Advance(IDirectDrawSurface *, i32)	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	6dfd02f25ae0	pending	
-return:c:@S@CSmackMgr@F@CheckGrid#	return	return CSmackMgr::CheckGrid()	i32	0,1	3	src/DDrawMgr/DDPageMgr.cpp	1		0	1eeb15f71721	pending	
-return:c:@S@CSmackMgr@F@CloseSmacker#	return	return CSmackMgr::CloseSmacker()	i32	0,1	3	src/DDrawMgr/DDPageMgr.cpp	1		0	2dde786410f1	pending	
-return:c:@S@CSmackMgr@F@Configure#$@E@MovieLayout#I#*$@S@tagPOINT#*$@S@tagRECT#	return	return CSmackMgr::Configure(MovieLayout, MovieOpenFlags, POINT *, RECT *)	i32	0,1	15	src/DDrawMgr/DDPageMgr.cpp	1		0	95b173e8d307	pending	
-return:c:@S@CSmackMgr@F@CreateVideoWindow#*$@S@DDModeInfo#i#	return	return CSmackMgr::CreateVideoWindow(DDModeInfo *, u32)	int	0	2	src/DDrawMgr/DDPageMgr.cpp	1		0	b3577d35ffe8	pending	
-return:c:@S@CSmackMgr@F@Frame#	return	return CSmackMgr::Frame()	i32	0,1	2	src/DDrawMgr/DDPageMgr.cpp	1		0	703a8aae3d74	pending	
-return:c:@S@CSmackMgr@F@FreeAll#	return	return CSmackMgr::FreeAll()	i32	0,1	3	src/DDrawMgr/DDPageMgr.cpp	1		0	dcef35d4b006	pending	
-return:c:@S@CSmackMgr@F@Init#*$@S@HWND__#*$@S@DDModeInfo#i#	return	return CSmackMgr::Init(HWND, DDModeInfo *, u32)	i32	0,1	12	src/DDrawMgr/DDPageMgr.cpp	1		0	1d72ac34818f	pending	
-return:c:@S@CSmackMgr@F@InitMode#*$@S@HWND__#*$@S@IDirectDraw2#*$@S@IDirectDrawSurface#$@S@_DDSURFACEDESC#*$@S@IDirectSound#	return	return CSmackMgr::InitMode(HWND, IDirectDraw2 *, IDirectDrawSurface *, DDSURFACEDESC, IDirectSound *)	i32	0,1	5	src/DDrawMgr/DDPageMgr.cpp	1		0	7a1d93aa3415	pending	
-return:c:@S@CSmackMgr@F@Open#*1C#I#$@E@MovieLayout#I#*$@S@tagPOINT#*$@S@tagRECT#	return	return CSmackMgr::Open(const char *, i32, MovieLayout, MovieOpenFlags, POINT *, RECT *)	i32	0,1	6	src/DDrawMgr/DDPageMgr.cpp	1		0	c59146a103df	pending	
-return:c:@S@CSmackMgr@F@OpenHi#I#$@E@MovieLayout#I#*$@S@tagPOINT#*$@S@tagRECT#	return	return CSmackMgr::OpenHi(i32, MovieLayout, MovieOpenFlags, POINT *, RECT *)	i32	0	2	src/DDrawMgr/DDPageMgr.cpp	1		0	16bf813ed2f2	pending	
-return:c:@S@CSmackMgr@F@OpenLo#*1C#$@E@MovieLayout#I#*$@S@tagPOINT#*$@S@tagRECT#	return	return CSmackMgr::OpenLo(const char *, MovieLayout, MovieOpenFlags, POINT *, RECT *)	i32	0	2	src/DDrawMgr/DDPageMgr.cpp	1		0	5c91526dab7d	pending	
-return:c:@S@CSmackMgr@F@RemoveAt#I#	return	return CSmackMgr::RemoveAt(i32)	i32	0,1	3	src/DDrawMgr/DDPageMgr.cpp	1		0	c8d8b4521822	pending	
-return:c:@S@CSmackMgr@F@SelectSmackBufferFormat16#	return	return CSmackMgr::SelectSmackBufferFormat16()	i32	0,1	4	src/DDrawMgr/DDPageMgr.cpp	1		0	4fc8046c0d2f	pending	
-value:c:@F@DirectDrawCreate	value	value DirectDrawCreate(GUID *, LPDIRECTDRAW *, IUnknown *)	HRESULT	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	baa54ce30df2	pending	
-value:c:@F@SmackToBufferRect	value	value SmackToBufferRect(Smack *, unsigned long)	unsigned long	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	4423254394c9	pending	
-value:c:@F@SmackWait	value	value SmackWait(Smack *)	unsigned long	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	ed17fd65793e	pending	
-value:c:@S@CSmackMgr@F@Open#*1C#I#$@E@MovieLayout#I#*$@S@tagPOINT#*$@S@tagRECT#	value	value CSmackMgr::Open(const char *, i32, MovieLayout, MovieOpenFlags, POINT *, RECT *)	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	fc36a994eb38	pending	
-value:c:@S@CSmackMgr@F@OpenLo#*1C#$@E@MovieLayout#I#*$@S@tagPOINT#*$@S@tagRECT#	value	value CSmackMgr::OpenLo(const char *, MovieLayout, MovieOpenFlags, POINT *, RECT *)	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	7167c7c032c9	pending	
-value:c:@S@CSmackMgr@F@SelectSmackBufferFormat16#	value	value CSmackMgr::SelectSmackBufferFormat16()	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	02f909ed7608	pending	
-value:c:@S@CSmackMgr@FI@m_loopCount	value	value CSmackMgr::m_loopCount	i32	0,1	4	src/DDrawMgr/DDPageMgr.cpp	1		0	316e34625c2b	pending	
-value:c:@S@CSmackMgr@FI@m_originX	value	value CSmackMgr::m_originX	i32	0	3	src/DDrawMgr/DDPageMgr.cpp	2		0	b7eb59f2f67f	pending	
-value:c:@S@CSmackMgr@FI@m_originX/via:>>[1]	value	value CSmackMgr::m_originX via >>[1]	i32	1	3	src/DDrawMgr/DDPageMgr.cpp	1		0	ad4533d51771	pending	
-value:c:@S@CSmackMgr@FI@m_originY	value	value CSmackMgr::m_originY	i32	0	3	src/DDrawMgr/DDPageMgr.cpp	2		0	7ae1e19c501b	pending	
-value:c:@S@CSmackMgr@FI@m_originY/via:>>[1]	value	value CSmackMgr::m_originY via >>[1]	i32	1	3	src/DDrawMgr/DDPageMgr.cpp	1		0	bb6290a1b077	pending	
-value:c:@S@CSmackMgr@FI@m_smackBufMode	value	value CSmackMgr::m_smackBufMode	u32	0	3	src/DDrawMgr/DDPageMgr.cpp	2		2	842072050435	pending	
-value:c:@S@CSmackMgr@FI@m_tilesAcross	value	value CSmackMgr::m_tilesAcross	i32	0,1	5	src/DDrawMgr/DDPageMgr.cpp	2		0	892fe548cf57	pending	
-value:c:@S@CSmackMgr@FI@m_tilesDown	value	value CSmackMgr::m_tilesDown	i32	0,1	6	src/DDrawMgr/DDPageMgr.cpp	2		0	8f9e50342598	pending	
-value:c:@S@IDirectDraw2@F@CreatePalette#l#*$@S@tagPALETTEENTRY#**$@S@IDirectDrawPalette#*$@S@IUnknown#	value	value IDirectDraw2::CreatePalette(DWORD, LPPALETTEENTRY, LPDIRECTDRAWPALETTE *, IUnknown *)	HRESULT	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	92aa3f149227	pending	
-value:c:@S@IDirectDraw2@F@CreateSurface#*$@S@_DDSURFACEDESC#**$@S@IDirectDrawSurface#*$@S@IUnknown#	value	value IDirectDraw2::CreateSurface(LPDDSURFACEDESC, LPDIRECTDRAWSURFACE *, IUnknown *)	HRESULT	0	2	src/DDrawMgr/DDPageMgr.cpp	1		0	34391df0bd6a	pending	
-value:c:@S@IDirectDraw2@F@GetDisplayMode#*$@S@_DDSURFACEDESC#	value	value IDirectDraw2::GetDisplayMode(LPDDSURFACEDESC)	HRESULT	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	d903d7a26146	pending	
-value:c:@S@IDirectDraw2@F@SetCooperativeLevel#*$@S@HWND__#l#	value	value IDirectDraw2::SetCooperativeLevel(HWND, DWORD)	HRESULT	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	fface18516b0	pending	
-value:c:@S@IDirectDraw2@F@SetDisplayMode#l#l#l#l#l#	value	value IDirectDraw2::SetDisplayMode(DWORD, DWORD, DWORD, DWORD, DWORD)	HRESULT	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	bcecc1b87620	pending	
-value:c:@S@IDirectDraw@F@QueryInterface#&1$@S@_GUID#**v#	value	value IDirectDraw::QueryInterface(const IID &, LPVOID *)	HRESULT	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	90c0e4c7aa6f	pending	
-value:c:@S@IDirectDrawSurface@F@QueryInterface#&1$@S@_GUID#**v#	value	value IDirectDrawSurface::QueryInterface(const IID &, LPVOID *)	HRESULT	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	8b7f31f8f73f	pending	
-value:c:@S@IDirectDrawSurface@F@Restore#	value	value IDirectDrawSurface::Restore()	HRESULT	0	5	src/DDrawMgr/DDPageMgr.cpp	3		0	d2fb7ee3e808	pending	
-value:c:@S@PLAYLISTINFOSTRUCT@FI@m_openArg	value	value PLAYLISTINFOSTRUCT::m_openArg	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	8d4274930653	pending	
-value:c:@S@PLAYLISTINFOSTRUCT@FI@m_src/via:+[1]	value	value PLAYLISTINFOSTRUCT::m_src via +[1]	char *	1	1	src/DDrawMgr/DDPageMgr.cpp	1		0	5f6967d2a0c3	pending	
-value:c:@S@SmackTag@FI@FrameNum/via:-[1]	value	value SmackTag::FrameNum via -[1]	unsigned long	1	1	src/DDrawMgr/DDPageMgr.cpp	1		0	66e3909462e6	pending	
-value:c:@S@_DDBLTFX@Ua@FI@dwFillColor	value	value (anonymous union at build/clangd/inc-lower/dx/ddraw.h)::dwFillColor	DWORD	0	2	src/DDrawMgr/DDPageMgr.cpp	1		0	005a140178de	pending	
-value:c:@S@tagPALETTEENTRY@FI@peBlue	value	value tagPALETTEENTRY::peBlue	BYTE	0	4	src/DDrawMgr/DDPageMgr.cpp	3		0	e3a0850dd3d1	pending	
-value:c:@S@tagPALETTEENTRY@FI@peGreen	value	value tagPALETTEENTRY::peGreen	BYTE	0	4	src/DDrawMgr/DDPageMgr.cpp	3		0	79f4d8daf34c	pending	
-value:c:@S@tagPALETTEENTRY@FI@peRed	value	value tagPALETTEENTRY::peRed	BYTE	0	4	src/DDrawMgr/DDPageMgr.cpp	3		0	15330f68cba4	pending	
-value:c:DDPageMgr.cpp@S@CSmackMgr@F@Advance#*$@S@IDirectDrawSurface#I#@loops	value	value Advance::loops	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	2428e500ad1f	pending	
-value:c:DDPageMgr.cpp@S@CSmackMgr@F@Advance#*$@S@IDirectDrawSurface#I#@loops/via:UNARY_OPERATOR	value	value Advance::loops via UNARY_OPERATOR	i32	-1	1	src/DDrawMgr/DDPageMgr.cpp	1		0	a92d1b3b1343	pending	
-value:c:DDPageMgr.cpp@S@CSmackMgr@F@Advance#*$@S@IDirectDrawSurface#I#@result	value	value Advance::result	i32	0,1	4	src/DDrawMgr/DDPageMgr.cpp	1		0	ed479696e530	pending	
-value:c:DDPageMgr.cpp@S@CSmackMgr@F@BlitRegion#I#I#I#I#@hr	value	value BlitRegion::hr	i32	0	2	src/DDrawMgr/DDPageMgr.cpp	1		0	df29995e7ccc	pending	
+call:c:@F@GetSystemPaletteEntries:argument:2	call	call GetSystemPaletteEntries(HDC, UINT, UINT, LPPALETTEENTRY):argument:2	UINT	0	3	src/DDrawMgr/DDPageMgr.cpp	3		0	57bd0665e6db	keep	the first entry
+call:c:@F@SmackGoto:argument:2	call	call SmackGoto(Smack *, unsigned long):argument:2	unsigned long	1	2	src/DDrawMgr/DDPageMgr.cpp	1		0	6400d6a0deba	keep	Smacker counts frames from 1
+call:c:@F@SmackSoundOnOff:argument:2	call	call SmackSoundOnOff(Smack *, unsigned long):argument:2	unsigned long	0,1	4	src/DDrawMgr/DDPageMgr.cpp	1		0	8ad19c0af5cc	keep	Smacker's off and on
+call:c:@F@SmackToBufferRect:argument:2	call	call SmackToBufferRect(Smack *, unsigned long):argument:2	unsigned long	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	d10d64acb770	keep	no option: the next changed rectangle
+call:c:@S@CArray>#*$@S@PLAYLISTINFOSTRUCT#S0_@F@RemoveAt#I#I#:argument:1/via:-[1]	call	call CArray::RemoveAt(int, int):argument:1 via -[1]	int	1	1	src/DDrawMgr/DDPageMgr.cpp	1		0	6b3f5027ac21	arithmetic	the playlist is counted from 1
+call:c:@S@CArray>#*$@S@PLAYLISTINFOSTRUCT#S0_@F@operator[]#I#:argument:2/via:-[1]	call	call CArray::operator[](int):argument:2 via -[1]		1	1	src/DDrawMgr/DDPageMgr.cpp	1		0	03abcc3f1970	arithmetic	the playlist is counted from 1
+call:c:@S@CSmackMgr@F@BlitRegion#I#I#I#I#:argument:1	call	call CSmackMgr::BlitRegion(i32, i32, i32, i32):argument:1	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	5e538eaad3fc	keep	the top left corner
+call:c:@S@CSmackMgr@F@BlitRegion#I#I#I#I#:argument:2	call	call CSmackMgr::BlitRegion(i32, i32, i32, i32):argument:2	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	4691e72e1b0f	keep	the top left corner
+call:c:@S@CSmackMgr@F@RemoveAt#I#:argument:1	call	call CSmackMgr::RemoveAt(i32):argument:1	i32	1	1	src/DDrawMgr/DDPageMgr.cpp	1		0	5df4de469edb	keep	the first record, counted from 1
+call:c:@S@CWnd@F@CreateEx#l#*1C#S0_#l#I#I#I#I#*$@S@HWND__#*$@S@HMENU__#*v#:argument:5	call	call CWnd::CreateEx(DWORD, LPCTSTR, LPCTSTR, DWORD, int, int, int, int, HWND, HMENU, LPVOID):argument:5	int	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	52265077b569	keep	the top left corner
+call:c:@S@CWnd@F@CreateEx#l#*1C#S0_#l#I#I#I#I#*$@S@HWND__#*$@S@HMENU__#*v#:argument:6	call	call CWnd::CreateEx(DWORD, LPCTSTR, LPCTSTR, DWORD, int, int, int, int, HWND, HMENU, LPVOID):argument:6	int	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	0b60996d405b	keep	the top left corner
+call:c:@S@IDirectDraw2@F@SetDisplayMode#l#l#l#l#l#:argument:4	call	call IDirectDraw2::SetDisplayMode(DWORD, DWORD, DWORD, DWORD, DWORD):argument:4	DWORD	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	1c164c56a5d3	keep	default refresh rate, no flag
+call:c:@S@IDirectDraw2@F@SetDisplayMode#l#l#l#l#l#:argument:5	call	call IDirectDraw2::SetDisplayMode(DWORD, DWORD, DWORD, DWORD, DWORD):argument:5	DWORD	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	c579247edad7	keep	default refresh rate, no flag
+call:c:@S@IDirectDrawPalette@F@SetEntries#l#l#l#*$@S@tagPALETTEENTRY#:argument:2	call	call IDirectDrawPalette::SetEntries(DWORD, DWORD, DWORD, LPPALETTEENTRY):argument:2	DWORD	0	3	src/DDrawMgr/DDPageMgr.cpp	2		0	5a7039baca92	keep	no flag; the first entry
+nodest:DDPageMgr.cpp:Configure(MovieLayout, MovieOpenFlags, POINT *, RECT *):trivial-function-literal	nodest	Configure(MovieLayout, MovieOpenFlags, POINT *, RECT *): trivial-function-literal		0	2	src/DDrawMgr/DDPageMgr.cpp	1		0	452d1db3fc5e	keep	the top left corner of the screen
+nodest:DDPageMgr.cpp:SelectSmackBufferFormat16():trivial-function-literal	nodest	SelectSmackBufferFormat16(): trivial-function-literal		1	6	src/DDrawMgr/DDPageMgr.cpp	1		0	cbc25d6e774e	arithmetic	the lowest bit of a mask
+operand(&):c:DDPageMgr.cpp@S@CSmackMgr@F@SelectSmackBufferFormat16#@m	operand(&)	operand(&) SelectSmackBufferFormat16::m	u32	1	3	src/DDrawMgr/DDPageMgr.cpp	1		0	91584ecb6daa	arithmetic	the lowest bit of a mask
+operand(<):c:DDPageMgr.cpp@S@CSmackMgr@F@Advance#*$@S@IDirectDrawSurface#I#@loops/via:UNARY_OPERATOR	operand(<)	operand(<) Advance::loops via UNARY_OPERATOR	i32	-1	1	src/DDrawMgr/DDPageMgr.cpp	1		0	4363502dd2ea	keep	-1 plays for ever; a name belongs in SmackMgr.h, where the callers see it
+operand(<):c:DDPageMgr.cpp@S@CSmackMgr@F@PlayList#I#@loops/via:UNARY_OPERATOR	operand(<)	operand(<) PlayList::loops via UNARY_OPERATOR	i32	-1	1	src/DDrawMgr/DDPageMgr.cpp	1		0	fd042c6126f7	keep	-1 plays for ever; see Advance
+operand(<):c:DDPageMgr.cpp@S@CSmackMgr@F@Pump#I#I#@count/via:UNARY_OPERATOR	operand(<)	operand(<) Pump::count via UNARY_OPERATOR	i32	-1	1	src/DDrawMgr/DDPageMgr.cpp	1		0	e9fcd763bee9	keep	-1 plays for ever; see Advance
+operand(<):c:DDPageMgr.cpp@S@CSmackMgr@F@SelectSmackBufferFormat16#@i	operand(<)	operand(<) SelectSmackBufferFormat16::i	i32	32	3	src/DDrawMgr/DDPageMgr.cpp	1		0	60ef1884a33b	count/size	the bits of a DWORD
+value:c:@F@SmackToBufferRect	value	value SmackToBufferRect(Smack *, unsigned long)	unsigned long	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	4423254394c9	keep	0: no changed rectangle left
+value:c:@F@SmackWait	value	value SmackWait(Smack *)	unsigned long	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	ed17fd65793e	keep	0: the frame is due
+value:c:@S@CSmackMgr@FI@m_loopCount	value	value CSmackMgr::m_loopCount	i32	0,1	5	src/DDrawMgr/DDPageMgr.cpp	1		0	316e34625c2b	count/size	passes played
+value:c:@S@CSmackMgr@FI@m_originX	value	value CSmackMgr::m_originX	i32	0	3	src/DDrawMgr/DDPageMgr.cpp	2		0	b7eb59f2f67f	keep	the corner of the screen
+value:c:@S@CSmackMgr@FI@m_originX/via:>>[1]	value	value CSmackMgr::m_originX via >>[1]	i32	1	3	src/DDrawMgr/DDPageMgr.cpp	1		0	ad4533d51771	arithmetic	half of the margin
+value:c:@S@CSmackMgr@FI@m_originY	value	value CSmackMgr::m_originY	i32	0	3	src/DDrawMgr/DDPageMgr.cpp	2		0	7ae1e19c501b	keep	the corner of the screen
+value:c:@S@CSmackMgr@FI@m_originY/via:>>[1]	value	value CSmackMgr::m_originY via >>[1]	i32	1	3	src/DDrawMgr/DDPageMgr.cpp	1		0	bb6290a1b077	arithmetic	half of the margin
+value:c:@S@CSmackMgr@FI@m_smackBufMode	value	value CSmackMgr::m_smackBufMode	u32	0	3	src/DDrawMgr/DDPageMgr.cpp	2		2	842072050435	keep	SmackToBuffer for 8 bits: no SMACKBUFFER flag
+value:c:@S@CSmackMgr@FI@m_tilesAcross	value	value CSmackMgr::m_tilesAcross	i32	0,1	5	src/DDrawMgr/DDPageMgr.cpp	2		0	892fe548cf57	keep	a zoom factor: 1 is the size of the film
+value:c:@S@CSmackMgr@FI@m_tilesDown	value	value CSmackMgr::m_tilesDown	i32	0,1	6	src/DDrawMgr/DDPageMgr.cpp	2		0	8f9e50342598	keep	a zoom factor: 1 is the size of the film
+value:c:@S@PLAYLISTINFOSTRUCT@FI@m_openArg	value	value PLAYLISTINFOSTRUCT::m_openArg	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	8d4274930653	keep	0: a plain file, no archive entry
+value:c:@S@PLAYLISTINFOSTRUCT@FI@m_src/via:+[1]	value	value PLAYLISTINFOSTRUCT::m_src via +[1]	char *	1	1	src/DDrawMgr/DDPageMgr.cpp	1		0	5f6967d2a0c3	count/size	the terminating NUL
+value:c:@S@SmackTag@FI@FrameNum/via:-[1]	value	value SmackTag::FrameNum via -[1]	unsigned long	1	1	src/DDrawMgr/DDPageMgr.cpp	1		0	66e3909462e6	arithmetic	the last frame
+value:c:@S@tagPALETTEENTRY@FI@peBlue	value	value tagPALETTEENTRY::peBlue	BYTE	0	4	src/DDrawMgr/DDPageMgr.cpp	3		0	e3a0850dd3d1	keep	black
+value:c:@S@tagPALETTEENTRY@FI@peGreen	value	value tagPALETTEENTRY::peGreen	BYTE	0	4	src/DDrawMgr/DDPageMgr.cpp	3		0	79f4d8daf34c	keep	black
+value:c:@S@tagPALETTEENTRY@FI@peRed	value	value tagPALETTEENTRY::peRed	BYTE	0	4	src/DDrawMgr/DDPageMgr.cpp	3		0	15330f68cba4	keep	black
+value:c:DDPageMgr.cpp@S@CSmackMgr@F@Advance#*$@S@IDirectDrawSurface#I#@loops	value	value Advance::loops	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	2428e500ad1f	keep	no loop asked for
+value:c:DDPageMgr.cpp@S@CSmackMgr@F@Advance#*$@S@IDirectDrawSurface#I#@loops/via:UNARY_OPERATOR	value	value Advance::loops via UNARY_OPERATOR	i32	-1	1	src/DDrawMgr/DDPageMgr.cpp	1		0	a92d1b3b1343	keep	-1 plays for ever; see Advance
 value:c:DDPageMgr.cpp@S@CSmackMgr@F@FreeAll#@i	value	value FreeAll::i	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	080930e2b95b	auto:loop-counter	
-value:c:DDPageMgr.cpp@S@CSmackMgr@F@Init#*$@S@HWND__#*$@S@DDModeInfo#i#@hr	value	value Init::hr	HRESULT	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	42932b142884	pending	
+value:c:DDPageMgr.cpp@S@CSmackMgr@F@Open#*1C#I#$@E@MovieLayout#I#*$@S@tagPOINT#*$@S@tagRECT#@handle	value	value Open::handle	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	d592d9140fa8	keep	no such entry
 value:c:DDPageMgr.cpp@S@CSmackMgr@F@OpenHi#I#$@E@MovieLayout#I#*$@S@tagPOINT#*$@S@tagRECT#@smackOpenFlags	value	value OpenHi::smackOpenFlags	u32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		1	e5cac7b7c977	auto:local-zero-init	
 value:c:DDPageMgr.cpp@S@CSmackMgr@F@OpenLo#*1C#$@E@MovieLayout#I#*$@S@tagPOINT#*$@S@tagRECT#@smackOpenFlags	value	value OpenLo::smackOpenFlags	u32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		1	d7d99a3068ca	auto:local-zero-init	
-value:c:DDPageMgr.cpp@S@CSmackMgr@F@PlayList#I#@hr	value	value PlayList::hr	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	7a0803c5fdc2	pending	
 value:c:DDPageMgr.cpp@S@CSmackMgr@F@PlayList#I#@i	value	value PlayList::i	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	7f8acc3bb259	auto:loop-counter	
-value:c:DDPageMgr.cpp@S@CSmackMgr@F@PlayList#I#@iter	value	value PlayList::iter	i32	1	1	src/DDrawMgr/DDPageMgr.cpp	1		0	6abd4ea73c20	pending	
-value:c:DDPageMgr.cpp@S@CSmackMgr@F@PlayList#I#@loops	value	value PlayList::loops	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	6e4c7194ecc4	pending	
+value:c:DDPageMgr.cpp@S@CSmackMgr@F@PlayList#I#@iter	value	value PlayList::iter	i32	1	1	src/DDrawMgr/DDPageMgr.cpp	1		0	6abd4ea73c20	count/size	the first pass
+value:c:DDPageMgr.cpp@S@CSmackMgr@F@PlayList#I#@loops	value	value PlayList::loops	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	6e4c7194ecc4	keep	no loop asked for
 value:c:DDPageMgr.cpp@S@CSmackMgr@F@Pump#I#I#@count	value	value Pump::count	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	fcf3be95d205	auto:zero-count-compare	
-value:c:DDPageMgr.cpp@S@CSmackMgr@F@Pump#I#I#@count/via:UNARY_OPERATOR	value	value Pump::count via UNARY_OPERATOR	i32	-1	1	src/DDrawMgr/DDPageMgr.cpp	1		0	ad437aa7d573	pending	
+value:c:DDPageMgr.cpp@S@CSmackMgr@F@Pump#I#I#@count/via:UNARY_OPERATOR	value	value Pump::count via UNARY_OPERATOR	i32	-1	1	src/DDrawMgr/DDPageMgr.cpp	1		0	ad437aa7d573	keep	-1 plays for ever; see Advance
 value:c:DDPageMgr.cpp@S@CSmackMgr@F@ResetPalette#@i	value	value ResetPalette::i	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	7825f11f23ca	auto:loop-counter	
 value:c:DDPageMgr.cpp@S@CSmackMgr@F@SelectSmackBufferFormat16#@b	value	value SelectSmackBufferFormat16::b	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		1	001c9030a406	auto:local-zero-init	
 value:c:DDPageMgr.cpp@S@CSmackMgr@F@SelectSmackBufferFormat16#@g	value	value SelectSmackBufferFormat16::g	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		2	fab0ffdcf81d	auto:local-zero-init	
 value:c:DDPageMgr.cpp@S@CSmackMgr@F@SelectSmackBufferFormat16#@i	value	value SelectSmackBufferFormat16::i	i32	0	3	src/DDrawMgr/DDPageMgr.cpp	1		0	c209478f3d41	auto:loop-counter	
 value:c:DDPageMgr.cpp@S@CSmackMgr@F@SelectSmackBufferFormat16#@r	value	value SelectSmackBufferFormat16::r	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		1	4ab7ec4cf394	auto:local-zero-init	
 value:c:DDPageMgr.cpp@S@CSmackMgr@F@Snapshot#*$@S@HWND__#@i	value	value Snapshot::i	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	b3750f6f3b73	auto:loop-counter	
-value:c:DDPageMgr.cpp@S@CSmackMgr@F@UploadPalette#@n	value	value UploadPalette::n	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		1	8a3536bd3767	pending	
-value:c:DDPageMgr.cpp@S@CSmackMgr@F@UploadPalette#@p/via:+=	value	value UploadPalette::p via +=	u8 *	4	1	src/DDrawMgr/DDPageMgr.cpp	1		0	88251ce267f7	pending	
+value:c:DDPageMgr.cpp@S@CSmackMgr@F@UploadPalette#@i	value	value UploadPalette::i	i32	0	1	src/DDrawMgr/DDPageMgr.cpp	1		0	e4b091ad9d56	auto:loop-counter	
 call:c:@S@CDirectDrawMgr@F@ConfigureSurface#I#I#$@E@ColorDepth#I#I#:argument:4	call	call CDirectDrawMgr::ConfigureSurface(i32, i32, ColorDepth, i32, i32):argument:4	i32	0	2	src/DDrawMgr/DDRAWMGR.cpp	2		0	d444581f7515	keep	the start, count or unused argument of the call
 call:c:@S@CDirectDrawMgr@F@ConfigureSurface#I#I#$@E@ColorDepth#I#I#:argument:5	call	call CDirectDrawMgr::ConfigureSurface(i32, i32, ColorDepth, i32, i32):argument:5	i32	0	2	src/DDrawMgr/DDRAWMGR.cpp	2		0	ea44553898ee	keep	the start, count or unused argument of the call
 extent:c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@LoadNumberedSurfaces#**$@S@CDDSurface#I#I#*C#S3_#I#I#@buf	extent	extent LoadNumberedSurfaces::buf	char[32]	32	1	src/DDrawMgr/DDRAWMGR.cpp	1		0	c9bfc14297fb	count/size	a local buffer or table
@@ -957,7 +890,7 @@ value:c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@SetDisplayPaletteDirect#*$@S@tagPALETTEE
 value:c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@SetDisplayPaletteFrom#*$@S@CDDPalette#I#@i	value	value SetDisplayPaletteFrom::i	i32	0	1	src/DDrawMgr/DDRAWMGR.cpp	1		0	584323a78ca0	auto:loop-counter	
 nodest:DDSurfaceKinds.cpp:InstallColorFormat():trivial-function-literal	nodest	InstallColorFormat(): trivial-function-literal		1	6	src/DDrawMgr/DDSurfaceKinds.cpp	1		0	e1f9c0d0f852	arithmetic	one bit of the channel mask
 operand(&):c:DDSurfaceKinds.cpp@S@CDDrawPrimarySurface@F@InstallColorFormat#@mask	operand(&)	operand(&) InstallColorFormat::mask	u32	1	3	src/DDrawMgr/DDSurfaceKinds.cpp	1		0	d365dc66557e	arithmetic	pixel, row or channel arithmetic
-operand(<):c:DDSurfaceKinds.cpp@S@CDDrawPrimarySurface@F@InstallColorFormat#@bit	operand(<)	operand(<) InstallColorFormat::bit	i32	32	3	src/DDrawMgr/DDSurfaceKinds.cpp	1		0	27a2ef48e429	pending	
+operand(<):c:DDSurfaceKinds.cpp@S@CDDrawPrimarySurface@F@InstallColorFormat#@bit	operand(<)	operand(<) InstallColorFormat::bit	i32	32	3	src/DDrawMgr/DDSurfaceKinds.cpp	1		0	27a2ef48e429	count/size	the bits of a DWORD
 value:c:@S@CDDSurface@F@CreateFromDesc#*$@S@CDirectDrawMgr#*1$@S@_DDSURFACEDESC#	value	value CDDSurface::CreateFromDesc(CDirectDrawMgr *, const DDSURFACEDESC *)	i32	0	3	src/DDrawMgr/DDSurfaceKinds.cpp	1		0	bfce3ce421e7	named	a b32 result, now tested with !
 value:c:@S@_DDCOLORKEY@FI@dwColorSpaceHighValue	value	value _DDCOLORKEY::dwColorSpaceHighValue	DWORD	1	1	src/DDrawMgr/DDSurfaceKinds.cpp	1		0	dc116b576cf8	arithmetic	counter start or pixel step
 value:c:@S@_DDCOLORKEY@FI@dwColorSpaceLowValue	value	value _DDCOLORKEY::dwColorSpaceLowValue	DWORD	1	1	src/DDrawMgr/DDSurfaceKinds.cpp	1		0	d7339ab3f9e0	arithmetic	counter start or pixel step
@@ -1056,131 +989,67 @@ value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@EncodeRle16#*1c#@pos/via:+=/+[1]	
 value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@EncodeRle16#*1c#@row	value	value EncodeRle16::row	i32	0	2	src/DDrawMgr/DDrawShadeBlit.cpp	1		0	465af8a5cacd	auto:local-zero-init	
 value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@EncodeRle16#*1c#@x	value	value EncodeRle16::x	i32	0	4	src/DDrawMgr/DDrawShadeBlit.cpp	1		0	b686c8604e88	auto:local-zero-init	
 value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@WritePidFile#$@S@CString#$@S@PidWriteHeader#@i	value	value WritePidFile::i	i32	0	1	src/DDrawMgr/DDrawShadeBlit.cpp	1		0	b452905708d7	auto:loop-counter	
-call:c:@S@CDDrawFrontSurface@F@CDDrawFrontSurface#*$@S@CWap#I#I#:argument:2	call	call CDDrawFrontSurface::CDDrawFrontSurface(CWap *, i32, i32):argument:2	i32	0	1	src/DDrawMgr/DDrawSubMgrPages.cpp	1		0	55ffb13c0faa	pending	
-call:c:@S@CDDrawFrontSurface@F@CDDrawFrontSurface#*$@S@CWap#I#I#:argument:3	call	call CDDrawFrontSurface::CDDrawFrontSurface(CWap *, i32, i32):argument:3	i32	0	1	src/DDrawMgr/DDrawSubMgrPages.cpp	1		0	180f85f6e8d8	pending	
-call:c:@S@CVirtPage@F@CVirtPage#*$@S@CWap#I#I#:argument:3	call	call CVirtPage::CVirtPage(CWap *, i32, i32):argument:3	i32	0	2	src/DDrawMgr/DDrawSubMgrPages.cpp	1		0	c8a341936b4f	pending	
-call:c:@S@CVirtPage@F@Create#I#I#$@E@ColorDepth#I#:argument:4	call	call CVirtPage::Create(i32, i32, ColorDepth, i32):argument:4	i32	0	2	src/DDrawMgr/DDrawSubMgrPages.cpp	1		0	36924d614771	pending	
-return:c:@S@CDisplayBuffers@F@CopyBackToOverlay#	return	return CDisplayBuffers::CopyBackToOverlay()	i32	0,1	4	src/DDrawMgr/DDrawSubMgrPages.cpp	1		0	a6eb57c936f7	pending	
-return:c:@S@CDisplayBuffers@F@CopyFrontToOverlay#	return	return CDisplayBuffers::CopyFrontToOverlay()	i32	0	1	src/DDrawMgr/DDrawSubMgrPages.cpp	1		0	938c1d92af89	pending	
-return:c:@S@CDisplayBuffers@F@CopyOverlayToBack#	return	return CDisplayBuffers::CopyOverlayToBack()	i32	0,1	4	src/DDrawMgr/DDrawSubMgrPages.cpp	1		0	6c6599901d83	pending	
-return:c:@S@CDisplayBuffers@F@CreateChildren#I#I#$@E@ColorDepth#I#	return	return CDisplayBuffers::CreateChildren(i32, i32, ColorDepth, i32)	i32	0,1	4	src/DDrawMgr/DDrawSubMgrPages.cpp	1		0	ebcb0fb893ec	pending	
-return:c:@S@CDisplayBuffers@F@CreateOverlay#I#I#	return	return CDisplayBuffers::CreateOverlay(i32, i32)	i32	0,1	3	src/DDrawMgr/DDrawSubMgrPages.cpp	1		0	7bfa1da99eb6	pending	
-return:c:@S@CDisplayBuffers@F@HasOverlay#	return	return CDisplayBuffers::HasOverlay()	i32	0	1	src/DDrawMgr/DDrawSubMgrPages.cpp	1		0	77a66f3071e7	pending	
-return:c:@S@CDisplayBuffers@F@LoadPageImage#*$@S@CRezItm#$@E@DDrawPageKind#	return	return CDisplayBuffers::LoadPageImage(CRezItm *, DDrawPageKind)	i32	0	2	src/DDrawMgr/DDrawSubMgrPages.cpp	1		0	366c3046b86a	pending	
-return:c:@S@CDisplayBuffers@F@ResizePages#I#I#$@E@ColorDepth#	return	return CDisplayBuffers::ResizePages(i32, i32, ColorDepth)	i32	0,1	4	src/DDrawMgr/DDrawSubMgrPages.cpp	1		0	6b56c88a44cf	pending	
-return:c:@S@CDisplayBuffers@F@ResolvePageImage#*C#$@E@DDrawPageKind#	return	return CDisplayBuffers::ResolvePageImage(char *, DDrawPageKind)	i32	0	2	src/DDrawMgr/DDrawSubMgrPages.cpp	1		0	7c30acf06763	pending	
-return:c:@S@CDisplayBuffers@F@RestoreLostSurfaces#	return	return CDisplayBuffers::RestoreLostSurfaces()	i32	0,1	3	src/DDrawMgr/DDrawSubMgrPages.cpp	1		0	76dd1b03afb3	pending	
-value:c:@S@CVirtPage@F@IsValid#	value	value CVirtPage::IsValid()	i32	0	1	src/DDrawMgr/DDrawSubMgrPages.cpp	1		0	1a5890d56083	pending	
-value:c:DDrawSubMgrPages.cpp@F@CopyFrontSurface#*$@S@CDDrawFrontSurface#*$@S@CVirtPage#@result	value	value CopyFrontSurface::result	i32	0	1	src/DDrawMgr/DDrawSubMgrPages.cpp	1		0	fe580109296b	pending	
-call:c:@S@CArchiver@F@SetName#*1C#I#I#:argument:2	call	call CArchiver::SetName(const char *, i32, i32):argument:2	i32	0,1	3	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	17a0ee7870b4	pending	
-call:c:@S@CArchiver@F@SetName#*1C#I#I#:argument:3	call	call CArchiver::SetName(const char *, i32, i32):argument:3	i32	0	3	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	c5d454e22338	pending	
-call:c:@S@CGameLevel@F@Archive#*$@S@CArchiver#I#i#L#:argument:4	call	call CGameLevel::Archive(CArchiver *, i32, u32, long):argument:4	long	0	6	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	315c55877fa7	pending	
-call:c:@S@CGameLevel@F@CGameLevel#*$@S@CWap#I#I#:argument:2	call	call CGameLevel::CGameLevel(CWap *, i32, i32):argument:2	i32	0	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	2ef2a011bca6	pending	
-call:c:@S@CGameLevel@F@CGameLevel#*$@S@CWap#I#I#:argument:3	call	call CGameLevel::CGameLevel(CWap *, i32, i32):argument:3	i32	0	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	a9123ccbe612	pending	
-call:c:@S@CWapObj@F@AddFlags#I#:argument:1	call	call CWapObj::AddFlags(i32):argument:1	i32	4	3	src/DDrawMgr/DDrawSurfaceMgr.cpp	3		9	efd006471d8f	pending	reopened (was enum:WwdFlags; changed: values) bit 4 of the level flags makes DispatchMove call ApplyMove directly; the enum has no member for it, see proposals
-operand(>):c:DDrawSurfaceMgr.cpp@F@LoadRecordFile#*1C#*$@S@CSnapshotHeader#*v#i#I#@len	operand(>)	operand(>) LoadRecordFile::len	u32	0	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	443137528626	auto:sign-test	
-return:c:@F@LoadRecordFile#*1C#*$@S@CSnapshotHeader#*v#i#I#	return	return LoadRecordFile(const char *, CSnapshotHeader *, void *, u32, i32)	i32	0,1	4	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	b4ff93a24261	pending	
-return:c:@S@CWap@F@DispatchSerializationCallback#*$@S@CArchiver#$@E@SerialMode#$@E@LogicTypeId#*v#	return	return CWap::DispatchSerializationCallback(CArchiver *, SerialMode, LogicTypeId, void *)	i32	0	2	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	752fab339130	pending	
-return:c:@S@CWap@F@EnsureSoundInitialized#	return	return CWap::EnsureSoundInitialized()	i32	1	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	a792fb3ac1fc	pending	
-return:c:@S@CWap@F@Init#*$@S@HWND__#I#I#$@E@ColorDepth#I#	return	return CWap::Init(HWND, i32, i32, ColorDepth, i32)	i32	0,1	11	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	1e35c0e5870e	pending	
-return:c:@S@CWap@F@LoadSnapshot#*FI(#*$@S@CWap#*$@S@CArchiver#$@E@SerialMode#$@E@LogicTypeId#*v)#*C#S7_#	return	return CWap::LoadSnapshot(WorldSerializationCallback, char *, LogicTypeId)	i32	0,1	15	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	027d2627defb	pending	
-return:c:@S@CWap@F@SaveSnapshot#*FI(#*$@S@CWap#*$@S@CArchiver#$@E@SerialMode#$@E@LogicTypeId#*v)#*C#S9_#S7_#	return	return CWap::SaveSnapshot(WorldSerializationCallback, char *, char *, LogicTypeId)	i32	0,1	15	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	13442bc1dbe2	pending	
-return:c:@S@CWap@F@SetDimensions#I#I#$@E@ColorDepth#	return	return CWap::SetDimensions(i32, i32, ColorDepth)	i32	0,1	3	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	6dccef20eb57	pending	
-value:c:@S@CArchiver@F@SetName#*1C#I#I#	value	value CArchiver::SetName(const char *, i32, i32)	i32	0	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	263d2b88f890	pending	
-value:c:@S@CDisplayBuffers@F@IsValid#	value	value CDisplayBuffers::IsValid()	i32	0	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	8bee32577e93	pending	
-value:c:@S@CFileMem@F@Open#	value	value CFileMem::Open()	i32	0	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	e6fe0c8c5a8f	pending	
-value:c:@S@CGameLevel@F@SetViewportSizeAndUpdatePlanes#I#I#	value	value CGameLevel::SetViewportSizeAndUpdatePlanes(i32, i32)	b32	0	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	87f4687a8002	auto:proven-replacement	
-value:c:@S@CSnapshotHeader@FI@m_version	value	value CSnapshotHeader::m_version	i32	1	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	82d95d6e9d8e	pending	
-value:c:@S@CWap@FI@m_flags	value	value CWap::m_flags	i32	0	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	18482f0e1f73	pending	
-value:c:@g_engineFrameDelta	value	value g_engineFrameDelta	u32	0	3	src/DDrawMgr/DDrawSurfaceMgr.cpp	3		1	3f9be59a9552	pending	
-value:c:@g_engineTimeMs	value	value g_engineTimeMs	u32	0	2	src/DDrawMgr/DDrawSurfaceMgr.cpp	2		0	459ae889d3ec	pending	
-call:c:@S@CDDSurface@F@MakeImageKey#*$@S@CDirectDrawMgr#*C#i#:argument:3	call	call CDDSurface::MakeImageKey(class CDirectDrawMgr *, char *, u32):argument:3	u32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	4e63d2c0364b	pending	
-call:c:@S@CDirectDrawMgr@F@CreateKeyedSurface#I#I#$@E@ColorDepth#I#I#:argument:4	call	call CDirectDrawMgr::CreateKeyedSurface(i32, i32, ColorDepth, i32, i32):argument:4	i32	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	9774baea33d1	pending	
-call:c:@S@CDirectDrawMgr@F@CreateKeyedSurface#I#I#$@E@ColorDepth#I#I#:argument:5/via:UNARY_OPERATOR	call	call CDirectDrawMgr::CreateKeyedSurface(i32, i32, ColorDepth, i32, i32):argument:5 via UNARY_OPERATOR	i32	-1	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	9e534f41881e	pending	
-call:c:@S@CDirectDrawMgr@F@CreateOffscreenSurface#I#I#$@E@ColorDepth#I#I#:argument:4	call	call CDirectDrawMgr::CreateOffscreenSurface(i32, i32, ColorDepth, i32, i32):argument:4	i32	0	8	src/DDrawMgr/DDrawSurfacePair.cpp	5		0	6ab6678e5b7a	pending	
-call:c:@S@CDirectDrawMgr@F@CreateOffscreenSurface#I#I#$@E@ColorDepth#I#I#:argument:5/via:UNARY_OPERATOR	call	call CDirectDrawMgr::CreateOffscreenSurface(i32, i32, ColorDepth, i32, i32):argument:5 via UNARY_OPERATOR	i32	-1	8	src/DDrawMgr/DDrawSurfacePair.cpp	5		0	87049d6bb7cd	pending	
-extent:c:DDrawSurfacePair.cpp@S@CDDrawPaletteRegistry@F@LoadPaletteFromSource#*$@S@CRezItm#*1C#I#@buf	extent	extent LoadPaletteFromSource::buf	char[80]	80	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	d58daa400123	pending	
-extent:c:DDrawSurfacePair.cpp@S@CDDrawPaletteRegistry@F@LoadPaletteFromTrailingData#*$@S@CRezItm#*1C#I#@buf	extent	extent LoadPaletteFromTrailingData::buf	char[80]	80	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	3cbb58ecaad0	pending	
-extent:c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawCount#*$@S@tagRECT#I#@buf	extent	extent DrawCount::buf	char[32]	32	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	1f77e2475d3f	pending	
-index:c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawBox#*$@S@tagRECT#I#@base/via:+[1]	index	index DrawBox::base via +[1]		1	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	6047b053c3c7	pending	
-nodest:DDrawSurfacePair.cpp:Build(CSoundMgr *, CAniSource *, i32):trivial-function-literal	nodest	Build(CSoundMgr *, CAniSource *, i32): trivial-function-literal		0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	3c093b16abdf	pending	
-nodest:DDrawSurfacePair.cpp:DrawCross(i32, i32):arithmetic	nodest	DrawCross(i32, i32): arithmetic		4	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	1311a5a87fca	pending	
-nodest:DDrawSurfacePair.cpp:DrawCross(i32, i32):trivial-function-literal	nodest	DrawCross(i32, i32): trivial-function-literal		0	4	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	f43569ddcea6	pending	
-nodest:DDrawSurfacePair.cpp:DrawCross(i32, i32):unresolved	nodest	DrawCross(i32, i32): unresolved		255	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	36d31091cf1a	pending	
+call:c:@S@CDDrawFrontSurface@F@CDDrawFrontSurface#*$@S@CWap#I#I#:argument:3	call	call CDDrawFrontSurface::CDDrawFrontSurface(CWap *, i32, i32):argument:3	i32	0	1	src/DDrawMgr/DDrawSubMgrPages.cpp	1		0	180f85f6e8d8	keep	no flag
+call:c:@S@CVirtPage@F@CVirtPage#*$@S@CWap#I#I#:argument:3	call	call CVirtPage::CVirtPage(CWap *, i32, i32):argument:3	i32	0	2	src/DDrawMgr/DDrawSubMgrPages.cpp	1		0	c8a341936b4f	keep	no flag
+call:c:@S@CVirtPage@F@Init#I#I#$@E@ColorDepth#I#:argument:4	call	call CVirtPage::Init(i32, i32, ColorDepth, i32):argument:4	i32	0	2	src/DDrawMgr/DDrawSubMgrPages.cpp	1		0	fb4783166ae5	keep	no RenderBufferFlags: a surface in video memory
+call:c:@S@CArchiver@F@SetName#*1C#I#I#:argument:2	call	call CArchiver::SetName(const char *, i32, i32):argument:2	i32	0,1	3	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	17a0ee7870b4	keep	0 writes, 1 reads (WantRead, WantCreate); proposal: an enum in FileMem.h
+call:c:@S@CArchiver@F@SetName#*1C#I#I#:argument:3	call	call CArchiver::SetName(const char *, i32, i32):argument:3	i32	0	3	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	c5d454e22338	keep	an option nothing reads
+call:c:@S@CGameLevel@F@Archive#*$@S@CArchiver#I#i#L#:argument:4	call	call CGameLevel::Archive(CArchiver *, i32, u32, long):argument:4	long	0	6	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	315c55877fa7	keep	no payload
+call:c:@S@CGameLevel@F@CGameLevel#*$@S@CWap#I#I#:argument:2	call	call CGameLevel::CGameLevel(CWap *, i32, i32):argument:2	i32	0	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	2ef2a011bca6	keep	id 0, no flag
+call:c:@S@CGameLevel@F@CGameLevel#*$@S@CWap#I#I#:argument:3	call	call CGameLevel::CGameLevel(CWap *, i32, i32):argument:3	i32	0	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	a9123ccbe612	keep	id 0, no flag
+call:c:@S@CWapObj@F@AddFlags#I#:argument:1	call	call CWapObj::AddFlags(i32):argument:1	i32	4	3	src/DDrawMgr/DDrawSurfaceMgr.cpp	3		9	efd006471d8f	keep	bit 4 of the level's flags, direct object movement; the name belongs in WwdFlags (GameLevel.h), which GameLevel.cpp tests
+operand(>):c:DDrawSurfaceMgr.cpp@S@CWap@F@LoadSnapshotHeader#*1C#*$@S@CSnapshotHeader#*v#i#I#@dataSize	operand(>)	operand(>) LoadSnapshotHeader::dataSize	u32	0	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	e0c4c9c871d6	auto:sign-test	
+value:c:@S@CSnapshotHeader@FI@m_version	value	value CSnapshotHeader::m_version	i32	1	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	82d95d6e9d8e	keep	the version of the file; LoadSnapshot does not look at it
+value:c:@S@CWap@FI@m_flags	value	value CWap::m_flags	DDrawSurfaceMgrFlags	0	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	18482f0e1f73	keep	no flag
+value:c:@g_engineFrameDelta	value	value g_engineFrameDelta	u32	0	3	src/DDrawMgr/DDrawSurfaceMgr.cpp	3		1	3f9be59a9552	keep	the clock starts at 0
+value:c:@g_engineTimeMs	value	value g_engineTimeMs	u32	0	2	src/DDrawMgr/DDrawSurfaceMgr.cpp	2		0	459ae889d3ec	keep	the clock starts at 0
+call:c:@S@CDDSurface@F@MakeImageKey#*$@S@CDirectDrawMgr#*C#i#:argument:3	call	call CDDSurface::MakeImageKey(class CDirectDrawMgr *, char *, u32):argument:3	u32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	4e63d2c0364b	keep	colour key 0, as Resolve is called
+call:c:@S@CDirectDrawMgr@F@CreateKeyedSurface#I#I#$@E@ColorDepth#I#I#:argument:4	call	call CDirectDrawMgr::CreateKeyedSurface(i32, i32, ColorDepth, i32, i32):argument:4	i32	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	9774baea33d1	keep	no more caps; -1 is no colour key, for which a name belongs in DDSurface.h
+call:c:@S@CDirectDrawMgr@F@CreateKeyedSurface#I#I#$@E@ColorDepth#I#I#:argument:5/via:UNARY_OPERATOR	call	call CDirectDrawMgr::CreateKeyedSurface(i32, i32, ColorDepth, i32, i32):argument:5 via UNARY_OPERATOR	i32	-1	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	9e534f41881e	keep	no more caps; -1 is no colour key, for which a name belongs in DDSurface.h
+call:c:@S@CDirectDrawMgr@F@CreateOffscreenSurface#I#I#$@E@ColorDepth#I#I#:argument:4	call	call CDirectDrawMgr::CreateOffscreenSurface(i32, i32, ColorDepth, i32, i32):argument:4	i32	0	8	src/DDrawMgr/DDrawSurfacePair.cpp	5		0	6ab6678e5b7a	keep	no more caps; -1 is no colour key, for which a name belongs in DDSurface.h
+call:c:@S@CDirectDrawMgr@F@CreateOffscreenSurface#I#I#$@E@ColorDepth#I#I#:argument:5/via:UNARY_OPERATOR	call	call CDirectDrawMgr::CreateOffscreenSurface(i32, i32, ColorDepth, i32, i32):argument:5 via UNARY_OPERATOR	i32	-1	8	src/DDrawMgr/DDrawSurfacePair.cpp	5		0	87049d6bb7cd	keep	no more caps; -1 is no colour key, for which a name belongs in DDSurface.h
+extent:c:DDrawSurfacePair.cpp@S@CDDrawPaletteRegistry@F@LoadPaletteFromSource#*$@S@CRezItm#*1C#I#@name	extent	extent LoadPaletteFromSource::name	char[80]	80	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	9376a73c328d	count/size	text buffer
+extent:c:DDrawSurfacePair.cpp@S@CDDrawPaletteRegistry@F@LoadPaletteFromTrailingData#*$@S@CRezItm#*1C#I#@name	extent	extent LoadPaletteFromTrailingData::name	char[80]	80	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	3d7a43c58909	count/size	text buffer
+extent:c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawCount#*$@S@tagRECT#I#@text	extent	extent DrawCount::text	char[32]	32	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	8f8290fa8e3e	count/size	text buffer
+index:c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawBox#*$@S@tagRECT#I#@bits/via:+[1]	index	index DrawBox::bits via +[1]		1	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	cfab7dc5da90	arithmetic	the second byte of a 16-bit pixel
+nodest:DDrawSurfacePair.cpp:DrawCross(i32, i32):arithmetic	nodest	DrawCross(i32, i32): arithmetic		4	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	1311a5a87fca	keep	the three pixels of an arm and one more
+nodest:DDrawSurfacePair.cpp:DrawCross(i32, i32):trivial-function-literal	nodest	DrawCross(i32, i32): trivial-function-literal		0	4	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	f43569ddcea6	keep	black, across
+nodest:DDrawSurfacePair.cpp:DrawCross(i32, i32):unresolved	nodest	DrawCross(i32, i32): unresolved		255	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	36d31091cf1a	keep	white, up and down
 operand(<):c:@S@tagRECT@FI@bottom	operand(<)	operand(<) tagRECT::bottom	LONG	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	2		0	adb6ac8d717b	auto:sign-test	
 operand(<):c:@S@tagRECT@FI@right	operand(<)	operand(<) tagRECT::right	LONG	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	ca2f09545c84	auto:sign-test	
-operand(<):c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawCross#I#I#@i	operand(<)	operand(<) DrawCross::i	i32	3	3	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	2ee557bac12d	pending	
+operand(<):c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawBox#*$@S@tagRECT#I#@i/via:*[1]	operand(<)	operand(<) DrawBox::i via *[1]	i32	2	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	f2259b482725	arithmetic	two bytes a pixel
+operand(<):c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawCross#I#I#@i	operand(<)	operand(<) DrawCross::i	i32	3	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	2ee557bac12d	count/size	the pixels of an arm
 operand(<=):c:@S@CTransientDrawItem@FI@m_renderPassesRemaining	operand(<=)	operand(<=) CTransientDrawItem::m_renderPassesRemaining	i32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	6de0f57d3f23	auto:sign-test	
-operand(<=):c:DDrawSurfacePair.cpp@S@CDDrawFrontSurface@F@SetGeometry#I#I#$@E@ColorDepth#@w	operand(<=)	operand(<=) SetGeometry::w	i32	320	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	e1db163e4cd1	pending	
-operand(<=):c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawCross#I#I#@i	operand(<=)	operand(<=) DrawCross::i	i32	3	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	dcb0a5119c54	pending	
+operand(<=):c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawCross#I#I#@i	operand(<=)	operand(<=) DrawCross::i	i32	3	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	6ee305b8d7b6	count/size	the pixels of an arm
 operand(>):c:@S@CLogic@FI@m_payloadSize	operand(>)	operand(>) CLogic::m_payloadSize	u32	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	d1cf532bebbe	auto:sign-test	
-operand(>):c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawBox#*$@S@tagRECT#I#@n	operand(>)	operand(>) DrawBox::n	i32	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	e7052e70d28e	auto:sign-test	
-operand(>):c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawBox#*$@S@tagRECT#I#@w	operand(>)	operand(>) DrawBox::w	i32	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	4b7f6195c827	auto:sign-test	
-operand(>=):c:@S@CRenderSurface@FI@m_height/via:+[1]	operand(>=)	operand(>=) CRenderSurface::m_height via +[1]	i32	4	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	5f7ae98f6d9d	pending	
-operand(>=):c:@S@CRenderSurface@FI@m_width/via:+[1]	operand(>=)	operand(>=) CRenderSurface::m_width via +[1]	i32	4	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	02538becb8a9	pending	
-return:c:@S@CAni@F@Build#*$@S@CSoundMgr#*$@S@CAniSource#I#	return	return CAni::Build(CSoundMgr *, CAniSource *, i32)	i32	0,1	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	aabde123d290	pending	
-return:c:@S@CAni@F@LoadFile#*$@S@CSoundMgr#*1C#I#	return	return CAni::LoadFile(CSoundMgr *, const char *, i32)	i32	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	8d8d7eb9a7ed	pending	
-return:c:@S@CAni@F@LoadResource#*$@S@CSoundMgr#*$@S@CRezItm#I#	return	return CAni::LoadResource(CSoundMgr *, CRezItm *, i32)	i32	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	2afc3f88e802	pending	
-return:c:@S@CArchiver@F@SetName#*1C#I#I#	return	return CArchiver::SetName(const char *, i32, i32)	i32	1	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	fa59f5e9a556	pending	
-return:c:@S@CDDrawFrontSurface@F@SetGeom#I#I#$@E@ColorDepth#	return	return CDDrawFrontSurface::SetGeom(i32, i32, ColorDepth)	i32	0,1	5	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	b955337de219	pending	
-return:c:@S@CDDrawFrontSurface@F@SetGeometry#I#I#$@E@ColorDepth#	return	return CDDrawFrontSurface::SetGeometry(i32, i32, ColorDepth)	i32	0,1	9	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	71586997b61d	pending	
-return:c:@S@CDDrawPaletteRegistry@F@RemovePalette#*$@S@CObject#	return	return CDDrawPaletteRegistry::RemovePalette(CObject *)	i32	0,1	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	110be5a135a0	pending	
-return:c:@S@CDDrawPaletteRegistry@F@RemovePaletteByName#*1C#	return	return CDDrawPaletteRegistry::RemovePaletteByName(const char *)	i32	0,1	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	9e845b83ad32	pending	
-return:c:@S@CFileMem@F@Open#	return	return CFileMem::Open()	i32	0,1	5	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	8ff8263569bd	pending	
-return:c:@S@CFileMem@F@Read#*v#I#	return	return CFileMem::Read(void *, i32)	i32	0,1	4	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	9fdbe9d5389a	pending	
-return:c:@S@CFileMem@F@Ready#	return	return CFileMem::Ready()	i32	1	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	064a047c98a4	pending	
-return:c:@S@CFileMem@F@Write#*1v#I#	return	return CFileMem::Write(const void *, i32)	i32	0,1	3	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	cd8f66eee559	pending	
-return:c:@S@CLogic@F@Archive#*$@S@CArchiver#I#i#L#	return	return CLogic::Archive(CArchiver *, i32, u32, long)	i32	0,1	5	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	29f668e6e413	pending	
-return:c:@S@CLogic@F@CacheTargetId#*v#	return	return CLogic::CacheTargetId(void *)	i32	0,1	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	faf021001e38	pending	
-return:c:@S@CLogic@F@Load#*$@S@CArchiver#	return	return CLogic::Load(CArchiver *)	i32	0,1	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	0050de104556	pending	
-return:c:@S@CLogic@F@ResolveTarget#*v#	return	return CLogic::ResolveTarget(void *)	i32	0,1	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	99b02d5df16b	pending	
-return:c:@S@CLogic@F@Save#*$@S@CArchiver#	return	return CLogic::Save(CArchiver *)	i32	0,1	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	fe125d3583bd	pending	
-return:c:@S@CRenderState@F@Init#*$@S@CWap#I#I#I#I#I#	return	return CRenderState::Init(CWap *, i32, i32, i32, i32, i32)	i32	1	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	f9a9d93ceba9	pending	
-return:c:@S@CRenderState@F@SetPosition#I#I#	return	return CRenderState::SetPosition(i32, i32)	i32	1	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	79ad2d64fdc1	pending	
-return:c:@S@CRenderSurface@F@RestoreIfLost#	return	return CRenderSurface::RestoreIfLost()	i32	0,1	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	4699d28a8393	pending	
-return:c:@S@CVirtPage@F@Create#I#I#$@E@ColorDepth#I#	return	return CVirtPage::Create(i32, i32, ColorDepth, i32)	i32	0,1	4	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	7d36f1d85c12	pending	
-return:c:@S@CVirtPage@F@InitFromSurface#*$@S@CDDSurface#	return	return CVirtPage::InitFromSurface(CDDSurface *)	i32	0,1	3	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	3a866fb9a923	pending	
-return:c:@S@CVirtPage@F@RestoreIfLost#	return	return CVirtPage::RestoreIfLost()	i32	1	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	0e2edc68b06f	pending	
-return:c:@S@CVirtPage@F@SetGeom#I#I#$@E@ColorDepth#	return	return CVirtPage::SetGeom(i32, i32, ColorDepth)	i32	0,1	4	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	f2ae37d4a5a0	pending	
-value:c:@S@CAni@FI@m_durationMs	value	value CAni::m_durationMs	i32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	c7b7857a653b	pending	
-value:c:@S@CAni@FI@m_name/via:+[1]	value	value CAni::m_name via +[1]	char *	2	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	2b52874443fd	pending	
-value:c:@S@CAniFrameRecord@F@Parse#*$@S@CSoundMgr#*1S#	value	value CAniFrameRecord::Parse(CSoundMgr *, const i16 *)	i32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	a397197eef89	pending	
+operand(>=):c:@S@CRenderSurface@FI@m_height/via:+[1]	operand(>=)	operand(>=) CRenderSurface::m_height via +[1]	i32	4	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	5f7ae98f6d9d	keep	the three pixels of an arm and one more
+operand(>=):c:@S@CRenderSurface@FI@m_width/via:+[1]	operand(>=)	operand(>=) CRenderSurface::m_width via +[1]	i32	4	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	02538becb8a9	keep	the three pixels of an arm and one more
+value:c:@S@CAni@FI@m_durationMs	value	value CAni::m_durationMs	i32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	c7b7857a653b	keep	the sum starts at 0
+value:c:@S@CAni@FI@m_name/via:+[1]	value	value CAni::m_name via +[1]	char *	2	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	2b52874443fd	count/size	room for the NUL, two bytes as retail allots
 value:c:@S@CAniSource@FI@m_nameLengthBytes	value	value CAniSource::m_nameLengthBytes	u32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	760a1a7cab6d	auto:zero-count-compare	
-value:c:@S@CDDrawPaletteResource@F@CreatePaletteFromRgb#*c#I#	value	value CDDrawPaletteResource::CreatePaletteFromRgb(u8 *, i32)	i32	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	b028b8972e8f	pending	
-value:c:@S@CDDrawPaletteResource@F@CreatePaletteFromTrailingData#*v#I#I#	value	value CDDrawPaletteResource::CreatePaletteFromTrailingData(void *, i32, i32)	i32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	e1f0d53745e9	pending	
-value:c:@S@CDDrawPaletteResource@F@LoadPaletteFromFile#*C#I#	value	value CDDrawPaletteResource::LoadPaletteFromFile(char *, i32)	i32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	2b24f4d075c3	pending	
-value:c:@S@CFile@F@Read#*v#i#	value	value CFile::Read(void *, UINT)	UINT	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		1	a90ea7c6e507	pending	
-value:c:@S@CFileMem@FI@m_offset	value	value CFileMem::m_offset	i32	0	3	src/DDrawMgr/DDrawSurfacePair.cpp	2		0	ba2ddb7ab859	pending	
-value:c:@S@CLogic@F@Init#*FI(#*$@S@CDynamic)#I#	value	value CLogic::Init(LogicRecordDispatchFn, i32)	i32	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	2		0	4239402f581f	pending	
-value:c:@S@CLogic@F@Load#*$@S@CArchiver#	value	value CLogic::Load(CArchiver *)	i32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	90118533425f	pending	
-value:c:@S@CLogic@F@Save#*$@S@CArchiver#	value	value CLogic::Save(CArchiver *)	i32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	d151e7d86389	pending	
-value:c:@S@CLogic@FI@m_targetId	value	value CLogic::m_targetId	i32	0	4	src/DDrawMgr/DDrawSurfacePair.cpp	3		0	dea8c131c2a0	pending	
-value:c:@S@CRenderState@FI@m_flashCountdown	value	value CRenderState::m_flashCountdown	i32	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	2		0	94370cdcee94	pending	
-value:c:@S@CRenderState@FI@m_flashInterval	value	value CRenderState::m_flashInterval	i32	50,125	2	src/DDrawMgr/DDrawSurfacePair.cpp	2		0	0f58f4b38e9b	pending	
-value:c:@S@CRenderState@FI@m_imageOffsetX	value	value CRenderState::m_imageOffsetX	i32	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	2		0	81fc5f50a9e6	pending	
-value:c:@S@CRenderState@FI@m_imageOffsetY	value	value CRenderState::m_imageOffsetY	i32	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	2		0	498fa341a00e	pending	
-value:c:@S@CUserLogic@F@Archive#*$@S@CArchiver#I#i#L#	value	value CUserLogic::Archive(CArchiver *, i32, u32, long)	i32	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	2		0	b48d9cd445f0	pending	
-value:c:@S@CWapObj@FI@m_id	value	value CWapObj::m_id	i32	99	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		2	572215a5ad3e	pending	
-value:c:@S@IDirectDrawSurface@F@IsLost#	value	value IDirectDrawSurface::IsLost()	HRESULT	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	1	DD_OK=0	1	783565aa7bc2	pending	
-value:c:DDrawSurfacePair.cpp@S@CAni@F@Build#*$@S@CSoundMgr#*$@S@CAniSource#I#@cursor/via:+=/+[1]	value	value Build::cursor via +=/+[1]	char *	20	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	7e5a8c913967	pending	
-value:c:DDrawSurfacePair.cpp@S@CAni@F@Build#*$@S@CSoundMgr#*$@S@CAniSource#I#@nameIndex	value	value Build::nameIndex	u32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	e8a9e21e99ad	auto:loop-counter	
-value:c:DDrawSurfacePair.cpp@S@CAni@F@Build#*$@S@CSoundMgr#*$@S@CAniSource#I#@recordIndex	value	value Build::recordIndex	i32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	57f454234516	auto:loop-counter	
-value:c:DDrawSurfacePair.cpp@S@CAni@F@LoadFile#*$@S@CSoundMgr#*1C#I#@loaded	value	value LoadFile::loaded	i32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	d200676c13cf	pending	
-value:c:DDrawSurfacePair.cpp@S@CAni@F@LoadResource#*$@S@CSoundMgr#*$@S@CRezItm#I#@loaded	value	value LoadResource::loaded	i32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	68e7afaa343d	pending	
-value:c:DDrawSurfacePair.cpp@S@CDDrawFrontSurface@F@SetGeom#I#I#$@E@ColorDepth#@amode	value	value SetGeom::amode	i32	1,2	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	d4871cd0636f	pending	
-value:c:DDrawSurfacePair.cpp@S@CDDrawFrontSurface@F@SetGeometry#I#I#$@E@ColorDepth#@amode	value	value SetGeometry::amode	i32	1,2	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	62b9d67e77fa	pending	
-value:c:DDrawSurfacePair.cpp@S@CDDrawFrontSurface@F@SetGeometry#I#I#$@E@ColorDepth#@hr	value	value SetGeometry::hr	i32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	2eede2f976e1	pending	
-value:c:DDrawSurfacePair.cpp@S@CFileMem@F@Read#*v#I#@n	value	value Read::n	i32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	0b3d5e530423	pending	
-value:c:DDrawSurfacePair.cpp@S@CFileMem@F@Write#*1v#I#@n	value	value Write::n	i32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	6f2213ee961f	pending	
-value:c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawBox#*$@S@tagRECT#I#@h/via:+[1]	value	value DrawBox::h via +[1]	i32	1	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	fd049fb659ab	pending	
-value:c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawBox#*$@S@tagRECT#I#@n/via:*[0]	value	value DrawBox::n via *[0]	i32	2	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	27bfa4746b1e	pending	
-value:c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawBox#*$@S@tagRECT#I#@w/via:+[1]	value	value DrawBox::w via +[1]	i32	1	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	ab98a6a4e915	pending	
-value:c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawBox#*$@S@tagRECT#I#@y	value	value DrawBox::y	i32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	b72ad9e7f96c	auto:loop-counter	
+value:c:@S@CFile@F@Read#*v#i#	value	value CFile::Read(void *, UINT)	UINT	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		1	a90ea7c6e507	keep	nothing read
+value:c:@S@CFileMem@FI@m_offset	value	value CFileMem::m_offset	i32	0	3	src/DDrawMgr/DDrawSurfacePair.cpp	2		0	ba2ddb7ab859	keep	the start of the file
+value:c:@S@CLogic@FI@m_targetId	value	value CLogic::m_targetId	i32	0	4	src/DDrawMgr/DDrawSurfacePair.cpp	3		0	dea8c131c2a0	keep	no target
+value:c:@S@CRenderState@FI@m_flashCountdown	value	value CRenderState::m_flashCountdown	i32	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	2		0	94370cdcee94	keep	flash at once
+value:c:@S@CRenderState@FI@m_imageOffsetX	value	value CRenderState::m_imageOffsetX	i32	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	2		0	81fc5f50a9e6	keep	no offset
+value:c:@S@CRenderState@FI@m_imageOffsetY	value	value CRenderState::m_imageOffsetY	i32	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	2		0	498fa341a00e	keep	no offset
+value:c:DDrawSurfacePair.cpp@ANI_FRAME_RECORD_BYTES/via:*[0]	value	value ANI_FRAME_RECORD_BYTES via *[0]	i32	10	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	3f29c91b395b	auto:sizeof-arithmetic	
+value:c:DDrawSurfacePair.cpp@DEFAULT_FLASH_INTERVAL_MS	value	value DEFAULT_FLASH_INTERVAL_MS	i32	50	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	e95f0f018012	auto:named-definition	
+value:c:DDrawSurfacePair.cpp@MODEX_MAX_WIDTH	value	value MODEX_MAX_WIDTH	i32	320	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	530c455d13e9	auto:named-definition	
+value:c:DDrawSurfacePair.cpp@S@CAni@F@Build#*$@S@CSoundMgr#*c#I#@i	value	value Build::i	u32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	d3849d1617a5	auto:loop-counter	
+value:c:DDrawSurfacePair.cpp@S@CAni@F@Build#*$@S@CSoundMgr#*c#I#@recordIndex	value	value Build::recordIndex	i32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	8faa110ece72	auto:loop-counter	
+value:c:DDrawSurfacePair.cpp@S@CAni@F@DeleteAll#@i	value	value DeleteAll::i	i32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	cc6dc881f575	auto:loop-counter	
+value:c:DDrawSurfacePair.cpp@S@CAni@F@LoadFile#*$@S@CSoundMgr#*1C#I#@loaded	value	value LoadFile::loaded	b32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	d200676c13cf	keep	b32
+value:c:DDrawSurfacePair.cpp@S@CAni@F@LoadResource#*$@S@CSoundMgr#*$@S@CRezItm#I#@loaded	value	value LoadResource::loaded	b32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	68e7afaa343d	keep	b32
+value:c:DDrawSurfacePair.cpp@S@CDDrawFrontSurface@F@Init#I#I#$@E@ColorDepth#@backBufferCount	value	value Init::backBufferCount	i32	1,2	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	c70821197704	count/size	back buffers
+value:c:DDrawSurfacePair.cpp@S@CDDrawFrontSurface@F@Resize#I#I#$@E@ColorDepth#@backBufferCount	value	value Resize::backBufferCount	i32	1,2	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	60a139a5a0e5	count/size	back buffers
+value:c:DDrawSurfacePair.cpp@S@CFileMem@F@Read#*v#I#@n	value	value Read::n	i32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	0b3d5e530423	keep	no bytes asked for
+value:c:DDrawSurfacePair.cpp@S@CFileMem@F@Write#*1v#I#@n	value	value Write::n	i32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	6f2213ee961f	keep	no bytes given
+value:c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawBox#*$@S@tagRECT#I#@i	value	value DrawBox::i	i32	0	5	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	75abe0352b58	auto:loop-counter	
+value:c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawBox#*$@S@tagRECT#I#@n/via:+[1]	value	value DrawBox::n via +[1]	i32	1	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	1058f0325265	arithmetic	both ends count
 value:c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawCross#I#I#@i	value	value DrawCross::i	i32	0,1	4	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	8e09d9ae1f70	auto:loop-counter	
-value:c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawCross#I#I#@p/via:-[1]	value	value DrawCross::p via -[1]	char *	1	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	38671d946518	auto:pointer-arithmetic	
-value:c:DDrawSurfacePair.cpp@S@CVirtPage@F@LoadImageA#*$@S@CRezItm#@r	value	value LoadImageA::r	i32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	8230fa04f7ea	pending	
-value:c:DDrawSurfacePair.cpp@S@CVirtPage@F@RestoreIfLost#@hr	value	value RestoreIfLost::hr	i32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	53a061bc64a3	pending	
-value:c:DDrawSurfacePair.cpp@S@CVirtPage@F@SetGeom#I#I#$@E@ColorDepth#@sysmem	value	value SetGeom::sysmem	i32	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	0bef03e661cf	pending	
+value:c:DDrawSurfacePair.cpp@S@CVirtPage@F@LoadImageA#*$@S@CRezItm#@loaded	value	value LoadImageA::loaded	b32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	b1bd923ac87c	keep	b32
+value:c:DDrawSurfacePair.cpp@S@CVirtPage@F@Resize#I#I#$@E@ColorDepth#@systemMemory	value	value Resize::systemMemory	DWORD	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	0511e3136299	keep	the caps bit is not set
 index:c:DDrawWorkerRegistry.cpp@S@CImageSetRegistry@F@LoadImageSetsFromTree#*$@S@CRezDir#*1C#S2_#@buf	index	index LoadImageSetsFromTree::buf		0	1	src/DDrawMgr/DDrawWorkerRegistry.cpp	1		0	4f7afbd2d4e9	auto:index-zero	
 nodest:DDrawWorkerRegistry.cpp:GetMemoryUsageByPrefix(const char *, b32):trivial-function-literal	nodest	GetMemoryUsageByPrefix(const char *, b32): trivial-function-literal		0	1	src/DDrawMgr/DDrawWorkerRegistry.cpp	1		0	00afedca2ed8	keep	renamed from GetMemoryUsageByPrefix(const char *, i32): trivial-function-literal. end of the string
 nodest:DDrawWorkerRegistry.cpp:LoadImageSetsFromTree(CRezDir *, const char *, const char *):trivial-function-literal	nodest	LoadImageSetsFromTree(CRezDir *, const char *, const char *): trivial-function-literal		0	3	src/DDrawMgr/DDrawWorkerRegistry.cpp	1		0	64a9e59672df	keep	end of the string
@@ -1236,23 +1105,26 @@ call:c:@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#:argume
 call:c:@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#:argument:7/via:UNARY_OPERATOR	call	call RotateRasterize(ClipVtx *, i32, CDDSurface *, CDDSurface *, b32, i32, i32, i32, i32, i32):argument:7 via UNARY_OPERATOR	i32	-1	1	src/DDrawMgr/DIRSURF.cpp	1		0	2d5fec487894	named	RASTER_CLIP_NONE in ImagePolyClip.cpp; DIRSURF.cpp still passes -1 (proposals)
 call:c:@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#:argument:8/via:UNARY_OPERATOR	call	call RotateRasterize(ClipVtx *, i32, CDDSurface *, CDDSurface *, b32, i32, i32, i32, i32, i32):argument:8 via UNARY_OPERATOR	i32	-1	1	src/DDrawMgr/DIRSURF.cpp	1		0	e7af5ae5672b	named	RASTER_CLIP_NONE in ImagePolyClip.cpp; DIRSURF.cpp still passes -1 (proposals)
 call:c:@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#:argument:9/via:UNARY_OPERATOR	call	call RotateRasterize(ClipVtx *, i32, CDDSurface *, CDDSurface *, b32, i32, i32, i32, i32, i32):argument:9 via UNARY_OPERATOR	i32	-1	1	src/DDrawMgr/DIRSURF.cpp	1		0	d628f3c2c6c5	named	RASTER_CLIP_NONE in ImagePolyClip.cpp; DIRSURF.cpp still passes -1 (proposals)
-call:c:@S@CDDSurface@F@Scale#I#:argument:1/via:-[1]	call	call CDDSurface::Scale(i32):argument:1 via -[1]	i32	1	1	src/DDrawMgr/DIRSURF.cpp	1		0	858fe8b0933b	pending	
+call:c:@S@CDDSurface@F@Scale#I#:argument:1/via:-[1]	call	call CDDSurface::Scale(i32):argument:1 via -[1]	i32	1	1	src/DDrawMgr/DIRSURF.cpp	1		0	858fe8b0933b	arithmetic	the last row
 call:c:@S@CDirectDrawMgr@F@ReportError#*C#I#L#S:argument:2	call	call CDirectDrawMgr::ReportError(char *, i32, HRESULT):argument:2	i32	0,75,126,136,173,194,213,235,244,288,309,466,+26	41	src/DDrawMgr/DIRSURF.cpp	6		0	f846961fb150	keep	renamed from call CDirectDrawMgr::ReportError(char *, i32, i32):argument:2. the original source line numbers
 extent:c:DIRSURF.cpp@S@CDDSurface@F@DumpSurfaceInfo#I#@buf	extent	extent DumpSurfaceInfo::buf	char[32]	32	1	src/DDrawMgr/DIRSURF.cpp	1		0	1b76be0425b7	count/size	a local buffer or table
 extent:c:DIRSURF.cpp@S@CDDSurface@F@StretchBlit#*$@S@CDDSurface#*$@S@tagRECT#S2_#I#I#@v	extent	extent StretchBlit::v	ClipVtx[4]	4	1	src/DDrawMgr/DIRSURF.cpp	1		0	307863296369	count/size	a local buffer or table
+index:c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@redTable/via:+[0]/>>[0]	index	index ShadeRect::redTable via +[0]/>>[0]		0	2	src/DDrawMgr/DIRSURF.cpp	1		0	2d275f983431	auto:index-zero	
 index:c:DIRSURF.cpp@S@CDDSurface@F@StretchBlit#*$@S@CDDSurface#*$@S@tagRECT#S2_#I#I#@v	index	index StretchBlit::v		0,1,2,3	16	src/DDrawMgr/DIRSURF.cpp	1		0	b3a33e126004	arithmetic	pixel, row or channel arithmetic
 nodest:DIRSURF.cpp:BlitDirect(u8 *, RasterRowOrder):trivial-function-literal	nodest	BlitDirect(u8 *, RasterRowOrder): trivial-function-literal		0	2	src/DDrawMgr/DIRSURF.cpp	1		0	9272288af206	keep	loop start or empty test
 nodest:DIRSURF.cpp:BuildColorChannelTables():trivial-function-literal	nodest	BuildColorChannelTables(): trivial-function-literal		1	1	src/DDrawMgr/DIRSURF.cpp	1		0	9be14a8c8077	keep	loop start or empty test
 nodest:DIRSURF.cpp:FillPalette(u32):trivial-function-literal	nodest	FillPalette(u32): trivial-function-literal		-1	1	src/DDrawMgr/DIRSURF.cpp	1		0	cf723d217d47	keep	-1: no colour key; proposal: name it in DDSurface.h
 nodest:DIRSURF.cpp:FreeSurfaces():trivial-function-literal	nodest	FreeSurfaces(): trivial-function-literal		0	2	src/DDrawMgr/DIRSURF.cpp	1		0	c07e320315a7	keep	loop start or empty test
+operand(&):c:@Ea@PIXEL8_BYTES_PER_PIXEL@RGB555_CHANNEL_MASK	operand(&)	operand(&) (unnamed enum at include/DDrawMgr/PixelShift.h)::RGB555_CHANNEL_MASK	(unnamed enum at include/DDrawMgr/PixelShift.h)	0	2	src/DDrawMgr/DIRSURF.cpp	1		0	570d4d7b2438	keep	source colour 0, black, in the shared index macros
+operand(&):c:@Ea@PIXEL8_BYTES_PER_PIXEL@RGB555_CHANNEL_MASK/via:>>[0]	operand(&)	operand(&) (unnamed enum at include/DDrawMgr/PixelShift.h)::RGB555_CHANNEL_MASK via >>[0]	(unnamed enum at include/DDrawMgr/PixelShift.h)	0	2	src/DDrawMgr/DIRSURF.cpp	1		0	6fe44d82da86	keep	source colour 0, black, in the shared index macros
 operand(&):c:@S@CDDSurface@FI@m_dontOwn	operand(&)	operand(&) CDDSurface::m_dontOwn	i32	1	2	src/DDrawMgr/DIRSURF.cpp	1		0	f928ce7d1513	keep	bit 0 of the ownership word
 operand(<):c:@S@tagRECT@FI@left	operand(<)	operand(<) tagRECT::left	LONG	0	11	src/DDrawMgr/DIRSURF.cpp	8		0	ecdca2364116	auto:sign-test	
 operand(<):c:@S@tagRECT@FI@top	operand(<)	operand(<) tagRECT::top	LONG	0	10	src/DDrawMgr/DIRSURF.cpp	7		0	dcbe2047aa9a	auto:sign-test	
-operand(<):c:DIRSURF.cpp@S@CDDSurface@F@FlipVertical#@y/via:/[1]	operand(<)	operand(<) FlipVertical::y via /[1]	i32	2	1	src/DDrawMgr/DIRSURF.cpp	1		0	9720f9bb4364	pending	
-operand(<=):c:@S@CDDSurface@F@GetHeight#	operand(<=)	operand(<=) CDDSurface::GetHeight()	i32	1	1	src/DDrawMgr/DIRSURF.cpp	1		0	029a662a4941	pending	
+operand(<):c:DIRSURF.cpp@S@CDDSurface@F@FlipVertical#@y/via:/[1]	operand(<)	operand(<) FlipVertical::y via /[1]	i32	2	1	src/DDrawMgr/DIRSURF.cpp	1		0	9720f9bb4364	arithmetic	half of the rows
+operand(<=):c:@S@CDDSurface@F@GetHeight#	operand(<=)	operand(<=) CDDSurface::GetHeight()	i32	1	1	src/DDrawMgr/DIRSURF.cpp	1		0	029a662a4941	keep	one row needs no flip
 operand(>):c:@S@tagRECT@FI@bottom	operand(>)	operand(>) tagRECT::bottom	LONG	0	2	src/DDrawMgr/DIRSURF.cpp	2		0	55cbf1c2e04b	auto:sign-test	
 operand(>):c:@S@tagRECT@FI@right	operand(>)	operand(>) tagRECT::right	LONG	0	2	src/DDrawMgr/DIRSURF.cpp	2		0	caa3405e9e79	auto:sign-test	
-operand(>):c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@pct	operand(>)	operand(>) ShadeRect::pct	i32	100	1	src/DDrawMgr/DIRSURF.cpp	1		0	d3bb4de29025	pending	
+operand(>):c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@pct	operand(>)	operand(>) ShadeRect::pct	i32	100	1	src/DDrawMgr/DIRSURF.cpp	1		0	d3bb4de29025	keep	per cent
 operand(>=):c:DIRSURF.cpp@S@CDDSurface@F@Blit1624#*c#$@E@RasterRowOrder#@row	operand(>=)	operand(>=) Blit1624::row	i32	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	35ad923019f1	auto:sign-test	
 operand(>=):c:DIRSURF.cpp@S@CDDSurface@F@Blit168#*c#*$@S@tagPALETTEENTRY#$@E@RasterRowOrder#@row	operand(>=)	operand(>=) Blit168::row	i32	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	1ab6f46554ee	auto:sign-test	
 operand(>=):c:DIRSURF.cpp@S@CDDSurface@F@Blit2416#*c#$@E@RasterRowOrder#@row	operand(>=)	operand(>=) Blit2416::row	i32	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	91bdcd58cd83	auto:sign-test	
@@ -1261,8 +1133,8 @@ operand(>=):c:DIRSURF.cpp@S@CDDSurface@F@Blit816#*c#*$@S@tagPALETTEENTRY#$@E@Ras
 operand(>=):c:DIRSURF.cpp@S@CDDSurface@F@Blit824#*c#*$@S@tagPALETTEENTRY#$@E@RasterRowOrder#@row	operand(>=)	operand(>=) Blit824::row	i32	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	69a6d0e547f7	auto:sign-test	
 operand(>=):c:DIRSURF.cpp@S@CDDSurface@F@BlitDirect#*c#$@E@RasterRowOrder#@row	operand(>=)	operand(>=) BlitDirect::row	i32	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	cba5cb8e63bc	auto:sign-test	
 operand(>=):c:DIRSURF.cpp@S@CDDSurface@F@GetElementAt#I#@i	operand(>=)	operand(>=) GetElementAt::i	i32	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	fba4578c1d4b	auto:sign-test	
-operand(|):c:@S@CDDSurface@FI@m_dontOwn	operand(|)	operand(|) CDDSurface::m_dontOwn	i32	1	1	src/DDrawMgr/DIRSURF.cpp	1		0	adf02a3133e6	keep	bit 0 of the ownership word
 return:c:@S@CDDSurface@F@GetColorKey#/via:UNARY_OPERATOR	return	return CDDSurface::GetColorKey() via UNARY_OPERATOR	i32	-1	1	src/DDrawMgr/DIRSURF.cpp	1		0	b8a828881f22	keep	no index or no colour key
+value:c:@S@CDDSurface@FI@m_dontOwn/via:|=	value	value CDDSurface::m_dontOwn via |=	i32	1	1	src/DDrawMgr/DIRSURF.cpp	1		0	1968f4c285d9	keep	bit 1 of the flags word: borrowed, do not release; proposal: an enumerator in DDSurface.h
 value:c:DIRSURF.cpp@F@BuildColorChannelTables#@dst	value	value BuildColorChannelTables::dst	i32	0	2	src/DDrawMgr/DIRSURF.cpp	1		0	d33eec283610	auto:loop-counter	
 value:c:DIRSURF.cpp@F@BuildColorChannelTables#@level	value	value BuildColorChannelTables::level	i32	0	2	src/DDrawMgr/DIRSURF.cpp	1		0	7b5f77727b1a	auto:loop-counter	
 value:c:DIRSURF.cpp@F@BuildColorChannelTables#@src	value	value BuildColorChannelTables::src	i32	0	2	src/DDrawMgr/DIRSURF.cpp	1		0	b4ecb7d9dae3	auto:loop-counter	
@@ -1296,30 +1168,30 @@ value:c:DIRSURF.cpp@S@CDDSurface@F@DecodeRun8#*c#@hold	value	value DecodeRun8::h
 value:c:DIRSURF.cpp@S@CDDSurface@F@DecodeRun8#*c#@y	value	value DecodeRun8::y	i32	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	c666bdb49e45	auto:loop-counter	
 value:c:DIRSURF.cpp@S@CDDSurface@F@DumpSurfaceInfo#I#@colorKey/via:UNARY_OPERATOR	value	value DumpSurfaceInfo::colorKey via UNARY_OPERATOR	i32	-1	1	src/DDrawMgr/DIRSURF.cpp	1		0	669d7b4f346f	keep	-1: no colour key; proposal: name it in DDSurface.h
 value:c:DIRSURF.cpp@S@CDDSurface@F@DumpSurfaceInfo#I#@zbuf	value	value DumpSurfaceInfo::zbuf	u32	0	2	src/DDrawMgr/DIRSURF.cpp	1		0	8490ebe112bc	keep	cleared word
-value:c:DIRSURF.cpp@S@CDDSurface@F@FlipVertical#@bottom/via:-[1]	value	value FlipVertical::bottom via -[1]	i32	1	1	src/DDrawMgr/DIRSURF.cpp	1		0	49273d2316f8	pending	
+value:c:DIRSURF.cpp@S@CDDSurface@F@FlipVertical#@bottom/via:-[1]	value	value FlipVertical::bottom via -[1]	i32	1	1	src/DDrawMgr/DIRSURF.cpp	1		0	49273d2316f8	arithmetic	the last row
 value:c:DIRSURF.cpp@S@CDDSurface@F@FlipVertical#@x	value	value FlipVertical::x	i32	0	3	src/DDrawMgr/DIRSURF.cpp	1		0	6d357869c6fc	auto:loop-counter	
 value:c:DIRSURF.cpp@S@CDDSurface@F@FlipVertical#@y	value	value FlipVertical::y	i32	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	7f3e2b9f1848	auto:loop-counter	
 value:c:DIRSURF.cpp@S@CDDSurface@F@FreeSurfaces#@i	value	value FreeSurfaces::i	u32	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	aa6d7a7fb5ab	auto:loop-counter	
 value:c:DIRSURF.cpp@S@CDDSurface@F@ReloadImageCache#@i	value	value ReloadImageCache::i	u32	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	efd2ed84548f	auto:loop-counter	
 value:c:DIRSURF.cpp@S@CDDSurface@F@ReloadImageCache#@j	value	value ReloadImageCache::j	u32	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	ef7ca7e75d77	auto:loop-counter	
 value:c:DIRSURF.cpp@S@CDDSurface@F@Resolve#*$@S@CDirectDrawMgr#*v#$@E@FileImageFormat#i#i#@dataSize	value	value Resolve::dataSize	u32	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	1cf19835e854	auto:zero-count-compare	
-value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@blueTable	value	value ShadeBlt::blueTable	u16 *	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	ac2151fd783b	pending	
-value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@dstPix/via:+=/+[0]/*[1]//[1]	value	value ShadeBlt::dstPix via +=/+[0]/*[1]//[1]	u16 *	2	1	src/DDrawMgr/DIRSURF.cpp	1		0	c6c0d2046a64	pending	
-value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@dstStep/via:-[0]//[1]	value	value ShadeBlt::dstStep via -[0]//[1]	i32	2	1	src/DDrawMgr/DIRSURF.cpp	1		0	07c0c396f417	pending	
-value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@greenTable	value	value ShadeBlt::greenTable	u16 *	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	22edc4a31141	pending	
-value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@level/via:/[1]	value	value ShadeBlt::level via /[1]	i32	8	1	src/DDrawMgr/DIRSURF.cpp	1		0	32de4dcda476	pending	
-value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@redTable	value	value ShadeBlt::redTable	u16 *	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	bbf6a5a3c136	pending	
-value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@scratch/via:*[1]	value	value ShadeBlt::scratch via *[1]	u16 *	2	1	src/DDrawMgr/DIRSURF.cpp	1		0	9fe4fc33520a	pending	
-value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@srcPix/via:+=/+[0]/*[1]//[1]	value	value ShadeBlt::srcPix via +=/+[0]/*[1]//[1]	u16 *	2	1	src/DDrawMgr/DIRSURF.cpp	1		0	00b720190534	pending	
-value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@srcStep/via:-[0]//[1]	value	value ShadeBlt::srcStep via -[0]//[1]	i32	2	1	src/DDrawMgr/DIRSURF.cpp	1		0	eb481d6a20e5	pending	
+value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@blueTable	value	value ShadeBlt::blueTable	u16 *	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	ac2151fd783b	keep	the first row of the level: the index holds both colours
+value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@dstPix/via:+=/+[0]/*[1]//[1]	value	value ShadeBlt::dstPix via +=/+[0]/*[1]//[1]	u16 *	2	1	src/DDrawMgr/DIRSURF.cpp	1		0	c6c0d2046a64	arithmetic	bytes to 16-bit pixels
+value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@dstStep/via:-[0]//[1]	value	value ShadeBlt::dstStep via -[0]//[1]	i32	2	1	src/DDrawMgr/DIRSURF.cpp	1		0	07c0c396f417	arithmetic	bytes to 16-bit pixels
+value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@greenTable	value	value ShadeBlt::greenTable	u16 *	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	22edc4a31141	keep	see blueTable
+value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@level/via:/[1]//[0]	value	value ShadeBlt::level via /[1]//[0]	i32	256	1	src/DDrawMgr/DIRSURF.cpp	1		0	6ad45ed3e35a	arithmetic	256 shades over BLEND_LEVEL_COUNT levels
+value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@redTable	value	value ShadeBlt::redTable	u16 *	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	bbf6a5a3c136	keep	see blueTable
+value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@scratch/via:*[1]	value	value ShadeBlt::scratch via *[1]	u16 *	2	1	src/DDrawMgr/DIRSURF.cpp	1		0	9fe4fc33520a	arithmetic	bytes to 16-bit pixels
+value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@srcPix/via:+=/+[0]/*[1]//[1]	value	value ShadeBlt::srcPix via +=/+[0]/*[1]//[1]	u16 *	2	1	src/DDrawMgr/DIRSURF.cpp	1		0	00b720190534	arithmetic	bytes to 16-bit pixels
+value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@srcStep/via:-[0]//[1]	value	value ShadeBlt::srcStep via -[0]//[1]	i32	2	1	src/DDrawMgr/DIRSURF.cpp	1		0	eb481d6a20e5	arithmetic	bytes to 16-bit pixels
 value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@x	value	value ShadeBlt::x	i32	0	2	src/DDrawMgr/DIRSURF.cpp	1		0	ba2c8f3d3fad	auto:loop-counter	
 value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@y	value	value ShadeBlt::y	i32	0	2	src/DDrawMgr/DIRSURF.cpp	1		0	e22f41a0f09d	auto:loop-counter	
-value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@blueTable	value	value ShadeRect::blueTable	u16 *	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	21504f75af25	pending	
-value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@greenTable	value	value ShadeRect::greenTable	u16 *	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	ba8ef869380b	pending	
-value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@pct/via:/[1]	value	value ShadeRect::pct via /[1]	i32	100	1	src/DDrawMgr/DIRSURF.cpp	1		0	68e34d471d4f	pending	
-value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@pixel/via:+=/+[0]/*[1]//[1]	value	value ShadeRect::pixel via +=/+[0]/*[1]//[1]	u16 *	2	1	src/DDrawMgr/DIRSURF.cpp	1		0	ec3e518728b2	pending	
-value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@redTable	value	value ShadeRect::redTable	u16 *	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	90f9d41aadde	pending	
-value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@rowStep/via:-[0]//[1]	value	value ShadeRect::rowStep via -[0]//[1]	i32	2	1	src/DDrawMgr/DIRSURF.cpp	1		0	4f0fedf5a449	pending	
+value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@blueTable	value	value ShadeRect::blueTable	u16 *	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	21504f75af25	keep	see ShadeBlt
+value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@greenTable	value	value ShadeRect::greenTable	u16 *	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	ba8ef869380b	keep	see ShadeBlt
+value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@pct/via:/[1]	value	value ShadeRect::pct via /[1]	i32	100	1	src/DDrawMgr/DIRSURF.cpp	1		0	68e34d471d4f	arithmetic	per cent
+value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@pixel/via:+=/+[0]/*[1]//[1]	value	value ShadeRect::pixel via +=/+[0]/*[1]//[1]	u16 *	2	1	src/DDrawMgr/DIRSURF.cpp	1		0	ec3e518728b2	arithmetic	bytes to 16-bit pixels
+value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@redTable	value	value ShadeRect::redTable	u16 *	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	90f9d41aadde	keep	see ShadeBlt
+value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@rowStep/via:-[0]//[1]	value	value ShadeRect::rowStep via -[0]//[1]	i32	2	1	src/DDrawMgr/DIRSURF.cpp	1		0	4f0fedf5a449	arithmetic	bytes to 16-bit pixels
 value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@scratch/via:*[1]	value	value ShadeRect::scratch via *[1]	u16 *	2	1	src/DDrawMgr/DIRSURF.cpp	1		0	a1ea6ba270ad	arithmetic	pixel, row or channel arithmetic
 value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@x	value	value ShadeRect::x	i32	0	2	src/DDrawMgr/DIRSURF.cpp	1		0	39df606a83cc	auto:loop-counter	
 value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@y	value	value ShadeRect::y	i32	0	2	src/DDrawMgr/DIRSURF.cpp	1		0	7604890ced26	auto:loop-counter	
@@ -2705,9 +2577,9 @@ call:c:@F@CreateFontA:argument:4	call	call CreateFontA(int, int, int, int, int, 
 call:c:@F@CreateFontA:argument:6	call	call CreateFontA(int, int, int, int, int, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, LPCSTR):argument:6	DWORD	0	6	src/Gruntz/FontConfig.cpp	1		0	e0d15655e608	keep	no escapement, no italic, underline or strikeout
 call:c:@F@CreateFontA:argument:7	call	call CreateFontA(int, int, int, int, int, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, LPCSTR):argument:7	DWORD	0	6	src/Gruntz/FontConfig.cpp	1		0	6cad29eaea30	keep	no escapement, no italic, underline or strikeout
 call:c:@F@CreateFontA:argument:8	call	call CreateFontA(int, int, int, int, int, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, LPCSTR):argument:8	DWORD	0	6	src/Gruntz/FontConfig.cpp	1		0	99a39ffbbc19	keep	no escapement, no italic, underline or strikeout
-call:c:@F@SetTextColor:argument:2/via:CSTYLE_CAST_EXPR/|[0]/|[0]/CSTYLE_CAST_EXPR	call	call SetTextColor(HDC, COLORREF):argument:2 via CSTYLE_CAST_EXPR/|[0]/|[0]/CSTYLE_CAST_EXPR	COLORREF	0,255	10	src/Gruntz/FontConfig.cpp	4		0	ebf3b10e0a45	pending	reopened (was keep; changed: sites) colour component
-call:c:@F@SetTextColor:argument:2/via:CSTYLE_CAST_EXPR/|[0]/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	call	call SetTextColor(HDC, COLORREF):argument:2 via CSTYLE_CAST_EXPR/|[0]/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	COLORREF	0,255	10	src/Gruntz/FontConfig.cpp	4		0	dac4725f141d	pending	reopened (was keep; changed: sites) colour component
-call:c:@F@SetTextColor:argument:2/via:CSTYLE_CAST_EXPR/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	call	call SetTextColor(HDC, COLORREF):argument:2 via CSTYLE_CAST_EXPR/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	COLORREF	0,255	10	src/Gruntz/FontConfig.cpp	4		0	0229afeca4a8	pending	reopened (was keep; changed: sites) colour component
+call:c:@F@SetTextColor:argument:2/via:CSTYLE_CAST_EXPR/|[0]/|[0]/CSTYLE_CAST_EXPR	call	call SetTextColor(HDC, COLORREF):argument:2 via CSTYLE_CAST_EXPR/|[0]/|[0]/CSTYLE_CAST_EXPR	COLORREF	0,255	9	src/Gruntz/FontConfig.cpp	4		0	ebf3b10e0a45	pending	reopened (was keep; changed: sites) colour component
+call:c:@F@SetTextColor:argument:2/via:CSTYLE_CAST_EXPR/|[0]/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	call	call SetTextColor(HDC, COLORREF):argument:2 via CSTYLE_CAST_EXPR/|[0]/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	COLORREF	0,255	9	src/Gruntz/FontConfig.cpp	4		0	dac4725f141d	pending	reopened (was keep; changed: sites) colour component
+call:c:@F@SetTextColor:argument:2/via:CSTYLE_CAST_EXPR/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	call	call SetTextColor(HDC, COLORREF):argument:2 via CSTYLE_CAST_EXPR/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	COLORREF	0,255	9	src/Gruntz/FontConfig.cpp	4		0	0229afeca4a8	pending	reopened (was keep; changed: sites) colour component
 call:c:@S@CDC@F@LineTo#I#I#:argument:2/via:+[1]	call	call CDC::LineTo(int, int):argument:2 via +[1]	int	12	1	src/Gruntz/FontConfig.cpp	1		0	375c032d1228	keep	the height of the message font
 call:c:@S@CString@F@GetBufferSetLength#I#:argument:1/via:-[1]	call	call CString::GetBufferSetLength(int):argument:1 via -[1]	int	1	1	src/Gruntz/FontConfig.cpp	1		0	680807cfebbe	arithmetic	drops the last character
 operand(<=):c:FontConfig.cpp@S@CChatMgr@F@DrawMessages#I#*$@S@HDC__#*$@S@tagRECT#i#@maxMessages	operand(<=)	operand(<=) DrawMessages::maxMessages	i32	0	1	src/Gruntz/FontConfig.cpp	1		0	b778f2156aca	auto:sign-test	
@@ -2819,7 +2691,7 @@ nodest:GameLevel.cpp:GetTileSpan(i32, i32, i32 *, i32 *):trivial-function-litera
 nodest:GameLevel.cpp:IsOnPlatform(CDynamic *, CDynamic *, i32, i32, i32):trivial-function-literal	nodest	IsOnPlatform(CDynamic *, CDynamic *, i32, i32, i32): trivial-function-literal		0	1	src/Gruntz/GameLevel.cpp	1		0	37f283c1d5ec	keep	test of a bit mask
 nodest:GameLevel.cpp:SetSpatialDefaults():unresolved	nodest	SetSpatialDefaults(): unresolved		125,250,500,1000	6	src/Gruntz/GameLevel.cpp	1		0	9412facf207f	keep	the cell sizes of the three object grids, width and height
 nodest:GameLevel.cpp:TryLandOnPlatform(CDynamic *, i32, i32, i32 *, i32):trivial-function-literal	nodest	TryLandOnPlatform(CDynamic *, i32, i32, i32 *, i32): trivial-function-literal		0	1	src/Gruntz/GameLevel.cpp	1		0	24f7bdd3443a	keep	test of a bit mask
-operand(&):c:@S@CWapObj@FI@m_flags	operand(&)	operand(&) CWapObj::m_flags	i32	4	1	src/Gruntz/GameLevel.cpp	1	WWD_PLANE_FLAG_X_WRAPPING=4	17	cb6981365367	keep	bit 4 of the level flags picks ApplyMove; WwdFlags has no name for it yet (see the proposals)
+operand(&):c:@S@CWapObj@FI@m_flags	operand(&)	operand(&) CWapObj::m_flags	i32	4	1	src/Gruntz/GameLevel.cpp	1	WWD_PLANE_FLAG_X_WRAPPING=4	19	cb6981365367	keep	bit 4 of the level flags picks ApplyMove; WwdFlags has no name for it yet (see the proposals)
 operand(<):c:@S@CGameLevel@F@ReadImageSets#*1$@S@WwdTileDescTable#*C#	operand(<)	operand(<) CGameLevel::ReadImageSets(const WwdTileDescTable *, char *)	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	8d9d1d3b5448	auto:sign-test	
 operand(<=):c:GameLevel.cpp@S@CGameLevel@F@SetViewportSizeAndUpdatePlanes#I#I#@h	operand(<=)	operand(<=) SetViewportSizeAndUpdatePlanes::h	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	4996b1492da1	auto:sign-test	
 operand(<=):c:GameLevel.cpp@S@CGameLevel@F@SetViewportSizeAndUpdatePlanes#I#I#@w	operand(<=)	operand(<=) SetViewportSizeAndUpdatePlanes::w	i32	0	1	src/Gruntz/GameLevel.cpp	1		0	cc97613f344e	auto:sign-test	
@@ -3089,6 +2961,7 @@ value:c:@S@CGrunt@FI@m_health	value	value CGrunt::m_health	i32	0	1	src/Gruntz/Gr
 value:c:@S@CGrunt@FI@m_stamina	value	value CGrunt::m_stamina	i32	0	2	src/Gruntz/GruntBehavior.cpp	1		1	5c71cb4f22d4	keep	percent; 0 is empty
 value:c:@S@CGrunt@FI@m_toyTime	value	value CGrunt::m_toyTime	i32	0,100	4	src/Gruntz/GruntBehavior.cpp	2		0	37599f18d9e1	keep	percent; 0 is empty
 value:c:@S@CProjectile@F@Init#I#I#I#I#I#I#I#	value	value CProjectile::Init(i32, i32, i32, i32, i32, i32, i32)	b32	0	2	src/Gruntz/GruntBehavior.cpp	1		0	23906bf262f3	keep	test of a 0/1 result; becomes != false when the function returns b32
+value:c:@S@CRenderState@FI@m_flashInterval	value	value CRenderState::m_flashInterval	i32	125	1	src/Gruntz/GruntBehavior.cpp	1		0	c1356a0cab4d	named	DEFAULT_FLASH_INTERVAL_MS here; 125 is GruntBehavior.cpp's
 value:c:@S@CTimer@F@Remaining#1	value	value CTimer::Remaining()	u32	0	3	src/Gruntz/GruntBehavior.cpp	1		0	4fadbaf2cabc	auto:zero-count-compare	
 value:c:GruntBehavior.cpp@S@CGrunt@F@Attack#@downtime	value	value Attack::downtime	u32	0	1	src/Gruntz/GruntBehavior.cpp	1		0	e3e3b11678ff	auto:local-zero-init	
 value:c:GruntBehavior.cpp@S@CGrunt@F@Attack#@sprite	value	value Attack::sprite	CSprite *	0	4	src/Gruntz/GruntBehavior.cpp	1		1	f817f15b3dc3	keep	null arguments of CreateSprite
@@ -3444,7 +3317,7 @@ call:c:@S@CChatMgr@F@AddMessage#*1C#I#I#:argument:3	call	call CChatMgr::AddMessa
 call:c:@S@CChatMgr@F@Init#l#l#:argument:1	call	call CChatMgr::Init(unsigned long, unsigned long):argument:1	unsigned long	5000	1	src/Gruntz/GruntzMgr.cpp	1		0	45a2de3f7d1a	keep	renamed from call CChatMgr::Initialize(i32, i32):argument:1. decimal now: how long a chat line stays, alone and among others, in ms
 call:c:@S@CChatMgr@F@Init#l#l#:argument:2	call	call CChatMgr::Init(unsigned long, unsigned long):argument:2	unsigned long	3000	1	src/Gruntz/GruntzMgr.cpp	1		0	336f20c5a6b3	keep	renamed from call CChatMgr::Initialize(i32, i32):argument:2. decimal now: how long a chat line stays, alone and among others, in ms
 call:c:@S@CDirectInputMgr@F@GetJoystick#I#:argument:1	call	call CDirectInputMgr::GetJoystick(i32):argument:1	i32	0,1,2,3	4	src/Gruntz/GruntzMgr.cpp	1		0	f4ef22432a6f	keep	the joystick's index
-call:c:@S@CDisplayBuffers@F@CreateOverlay#I#I#:argument:2	call	call CDisplayBuffers::CreateOverlay(i32, i32):argument:2	i32	196608	1	src/Gruntz/GruntzMgr.cpp	1		0	ee6de4bb51a6	pending	reopened (was enum:RenderBufferFlags; changed: sites) RENDER_BUFFER_SYSTEM_MEMORY | RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW; done in CreditsState.cpp and HelpState.cpp, still 0x30000 in GruntzMgr.cpp, MenuState.cpp and Play.cpp
+call:c:@S@CDisplayBuffers@F@CreateOverlay#I#I#:argument:2	call	call CDisplayBuffers::CreateOverlay(b32, i32):argument:2	i32	196608	1	src/Gruntz/GruntzMgr.cpp	1		0	ee6de4bb51a6	pending	reopened (was enum:RenderBufferFlags; changed: sites) RENDER_BUFFER_SYSTEM_MEMORY | RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW; done in CreditsState.cpp and HelpState.cpp, still 0x30000 in GruntzMgr.cpp, MenuState.cpp and Play.cpp
 call:c:@S@CGruntMgr@F@DoRandomColors#I#I#:argument:1/via:UNARY_OPERATOR	call	call CGruntMgr::DoRandomColors(i32, b32):argument:1 via UNARY_OPERATOR	i32	-1	2	src/Gruntz/GruntzMgr.cpp	2		0	4e91c71474fd	keep	no player is skipped; the parameter has no named sentinel
 call:c:@S@CGruntzMgr@F@ReportError#i#L#:argument:2	call	call CGruntzMgr::ReportError(WPARAM, LPARAM):argument:2	LPARAM	1000,1001,1023,1024,1025,1026,1028,1030,1033,1034,1035,1036,+94	153	src/Gruntz/GruntzMgr.cpp	13		37	f58480718ebc	pending	reopened (was keep; changed: values) done here: decimal, as the error dialog prints it; running numbers of the report sites in source order
 call:c:@S@CGruntzMgr@F@SetGameLevel#I#I#I#:argument:1	call	call CGruntzMgr::SetGameLevel(i32, b32, i32):argument:1	i32	1,2,3,4,5,6,7,8,9,10,11,12,+56	71	src/Gruntz/GruntzMgr.cpp	1		0	1a2ccdcf36e1	keep	renamed from call CGruntzMgr::LoadLevel(i32, b32, i32):argument:1. level numbers, decimal now; the QUESTLEVEL_ names say area and stage, the commands count
@@ -3629,7 +3502,7 @@ value:c:GruntzPlayer.cpp@s_noNetworkPlayer/via:UNARY_OPERATOR	value	value s_noNe
 call:c:@F@SetRect:argument:2/via:UNARY_OPERATOR	call	call SetRect(LPRECT, int, int, int, int):argument:2 via UNARY_OPERATOR	int	-1	1	src/Gruntz/GruntzStatusBar.cpp	1		0	1e5280078949	keep	an empty bar rectangle, all four edges -1
 call:c:@F@SetRect:argument:4/via:UNARY_OPERATOR	call	call SetRect(LPRECT, int, int, int, int):argument:4 via UNARY_OPERATOR	int	-1	1	src/Gruntz/GruntzStatusBar.cpp	1		0	6b7e3c9040e0	keep	an empty bar rectangle, all four edges -1
 call:c:@F@SetRect:argument:5/via:UNARY_OPERATOR	call	call SetRect(LPRECT, int, int, int, int):argument:5 via UNARY_OPERATOR	int	-1	1	src/Gruntz/GruntzStatusBar.cpp	1		0	6346228418ec	keep	an empty bar rectangle, all four edges -1
-call:c:@F@memset:argument:2	call	call memset(void *, int, size_t):argument:2	int	0,1	158	src/Gruntz/GruntzStatusBar.cpp	54		0	4d553d435040	keep	zero fill
+call:c:@F@memset:argument:2	call	call memset(void *, int, size_t):argument:2	int	0,1	156	src/Gruntz/GruntzStatusBar.cpp	55		0	4d553d435040	keep	zero fill
 call:c:@S@CButeMgr@F@GetDword#*1C#S0_#l#:argument:3	call	call CButeMgr::GetDword(const char *, const char *, DWORD):argument:3	DWORD	1,8,25,50,100,125,200,500,600,1000,1500,2000,+6	99	src/Gruntz/GruntzStatusBar.cpp	12		0	7459bf951a13	keep	defaults of the attributes file, decimal: milliseconds, pixels a step, percentages
 call:c:@S@CButeMgr@F@GetInt#*1C#S0_#I#:argument:3	call	call CButeMgr::GetInt(const char *, const char *, int):argument:3	int	0,1,2,3,4,8,14,16,24,25,28,42,+6	57	src/Gruntz/GruntzStatusBar.cpp	14	LMCT_RED=1	4	0b23ad2c5d10	pending	reopened (was keep; changed: values) defaults of the attributes file, decimal: milliseconds, pixels a step, percentages
 call:c:@S@CDDSurface@F@Restore#*$@S@tagRECT#I#:argument:2	call	call CDDSurface::Restore(RECT *, i32):argument:2	i32	0	2	src/Gruntz/GruntzStatusBar.cpp	2		0	7a3aa98334c3	keep	flags word of the blit, 0 for none; the parameter is i32 in DDSurface.h
@@ -4184,6 +4057,7 @@ value:c:MiniMap.cpp@S@CMiniMap@F@Update#I#I#@x	value	value Update::x	u32	0	1	src
 value:c:MiniMap.cpp@S@CMiniMap@F@Update#I#I#@y	value	value Update::y	u32	0	1	src/Gruntz/MiniMap.cpp	1		0	08717af229ec	auto:loop-counter	
 extent:c:MovingLogic.cpp@S@CMovingLogic@F@Archive#*$@S@CArchiver#I#i#L#@buf	extent	extent Archive::buf	char[256]	256	1	src/Gruntz/MovingLogic.cpp	1		0	dbb473b3507d	pending	
 return:c:@S@CMovingLogic@F@Archive#*$@S@CArchiver#I#i#L#	return	return CMovingLogic::Archive(CArchiver *, i32, u32, long)	i32	0	1	src/Gruntz/MovingLogic.cpp	1		0	7accf3310de6	pending	
+value:c:@S@CUserLogic@F@Archive#*$@S@CArchiver#I#i#L#	value	value CUserLogic::Archive(CArchiver *, i32, u32, long)	i32	0	1	src/Gruntz/MovingLogic.cpp	1		0	b7dcb01a0f48	keep	b32 result; tested with ! here
 value:c:@g_defaultMaxStep	value	value g_defaultMaxStep	u32	24	1	src/Gruntz/MovingLogic.cpp	1		0	98ee1cbbe002	auto:named-definition	
 value:c:MovingLogic.cpp@S@CMovingLogic@F@Archive#*$@S@CArchiver#I#i#L#@accum	value	value Archive::accum	ostrstream	256	1	src/Gruntz/MovingLogic.cpp	1		0	2e1cbb3a32bd	pending	
 call:c:@F@ActiveWait#i#:argument:1	call	call ActiveWait(u32):argument:1	u32	2,100,250	4	src/Gruntz/Multi.cpp	3		0	3b1ba1c6fde0	keep	ms, each used once
@@ -4529,7 +4403,7 @@ call:c:@S@CCommandMgr@F@ProcessAllCommands#I#:argument:1	call	call CCommandMgr::
 call:c:@S@CDDSurface@F@DecodeThunk#I#I#I#I#I#S#$@S@tagRECT#:argument:5	call	call CDDSurface::DecodeThunk(i32, i32, i32, i32, i32, i16, RECT):argument:5	i32	3	1	src/Gruntz/Play.cpp	1		0	1fecacc6a32b	keep	half the width of the path line in pixels
 call:c:@S@CDDSurface@F@Fill#i#:argument:1	call	call CDDSurface::Fill(u32):argument:1	u32	0,255	16	src/Gruntz/Play.cpp	7		0	9696ab96d81f	keep	palette index or fill byte of the surface
 call:c:@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#:argument:1	call	call CDDSurface::ShadeRect(i32, RECT *):argument:1	i32	50	2	src/Gruntz/Play.cpp	1		0	d9c1247cf423	keep	percent
-call:c:@S@CDisplayBuffers@F@CreateOverlay#I#I#:argument:1	call	call CDisplayBuffers::CreateOverlay(i32, i32):argument:1	i32	0	1	src/Gruntz/Play.cpp	1		0	fab7729d1109	keep	flags: none
+call:c:@S@CDisplayBuffers@F@CreateOverlay#I#I#:argument:1	call	call CDisplayBuffers::CreateOverlay(b32, i32):argument:1	b32	0	1	src/Gruntz/Play.cpp	1		0	fab7729d1109	keep	flags: none
 call:c:@S@CGameWnd@F@DiscardMessages#i#I#:argument:2	call	call CGameWnd::DiscardMessages(u32, i32):argument:2	i32	64	13	src/Gruntz/Play.cpp	4		0	a2e23742d372	count/size	the most messages to take out at once
 call:c:@S@CGruntMgr@F@AddGruntPuddle#I#I#I#I#I#I#:argument:3	call	call CGruntMgr::AddGruntPuddle(i32, i32, i32, i32, b32, i32):argument:3	i32	0	1	src/Gruntz/Play.cpp	1		0	0ecaec557046	keep	the puddle key places one for player 0 in colour 0
 call:c:@S@CGruntMgr@F@AddGruntPuddle#I#I#I#I#I#I#:argument:4	call	call CGruntMgr::AddGruntPuddle(i32, i32, i32, i32, b32, i32):argument:4	i32	0	1	src/Gruntz/Play.cpp	1		0	f15a2a5f86fe	keep	the puddle key places one for player 0 in colour 0
@@ -5714,7 +5588,7 @@ return:c:@S@CDynamicMgr@F@WriteObjectSnapshots#*$@S@CArchiver#$@E@LogicTypeId#	r
 value:c:@F@SurfaceCaps#*$@S@CDDSurface#l#	value	value SurfaceCaps(CDDSurface *, DWORD)	DWORD	0	2	src/Wwd/DynamicMgr.cpp	1		0	7f96d88ce5dd	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
 value:c:@S@CDynamicMgr@F@AttachSprite#*$@S@CWwdGameObject#I#I#I#*1C#I#	value	value CDynamicMgr::AttachSprite(CWwdGameObject *, i32, i32, i32, const char *, i32)	i32	0	1	src/Wwd/DynamicMgr.cpp	1		0	16749a9b6ae0	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
 value:c:@S@CSprite@F@Archive#*$@S@CArchiver#I#i#L#	value	value CSprite::Archive(CArchiver *, i32, u32, long)	b32	0	2	src/Wwd/DynamicMgr.cpp	1		0	e66e5aa7b318	keep	renamed from value CSprite::SerializeDispatch(CArchiver *, SerialMode, LogicTypeId, CDynamic *). result of the call compared with 0 at its call sites in this file; boolean result, left as written
-value:c:@S@CWap@F@DispatchSerializationCallback#*$@S@CArchiver#$@E@SerialMode#$@E@LogicTypeId#*v#	value	value CWap::DispatchSerializationCallback(CArchiver *, SerialMode, LogicTypeId, void *)	i32	0	2	src/Wwd/DynamicMgr.cpp	1		0	e9ba261ea40e	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
+value:c:@S@CWap@F@DispatchSerializationCallback#*$@S@CArchiver#$@E@SerialMode#$@E@LogicTypeId#*v#	value	value CWap::DispatchSerializationCallback(CArchiver *, SerialMode, LogicTypeId, void *)	b32	0	2	src/Wwd/DynamicMgr.cpp	1		0	e9ba261ea40e	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
 value:c:@S@CWwdDeferredObject@F@SetupDeferred#I#*$@S@CLogic#	value	value CWwdDeferredObject::SetupDeferred(i32, CLogic *)	b32	0	1	src/Wwd/DynamicMgr.cpp	1		0	dd69b85652ce	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
 value:c:@S@CWwdDotObject@F@SetupDot#I#I#I#*$@S@CLogic#I#	value	value CWwdDotObject::SetupDot(i32, i32, i32, CLogic *, i32)	b32	0	1	src/Wwd/DynamicMgr.cpp	1		0	a1fb264e5117	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
 value:c:@S@CWwdGameObject@F@Setup#I#I#I#*$@S@CLogic#	value	value CWwdGameObject::Setup(i32, i32, i32, CLogic *)	b32	0	1	src/Wwd/DynamicMgr.cpp	1		0	cb7d4d353b7e	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
@@ -5784,6 +5658,7 @@ value:c:@S@CImage@F@LoadDispatch#*v#$@E@FileImageFormat#i#I#	value	value CImage:
 value:c:@S@CImage@F@Reload#*$@S@CRezItm#I#	value	value CImage::Reload(CRezItm *, b32)	b32	0	1	src/Wwd/WwdGameObject.cpp	1		0	5b802117012c	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
 value:c:@S@CImageSet@F@ReloadFrame#*$@S@CRezItm#I#I#	value	value CImageSet::ReloadFrame(CRezItm *, i32, i32)	i32	0	1	src/Wwd/WwdGameObject.cpp	1		0	c42ecbf2cf76	keep	result of the call compared with 0 at its call sites in this file; boolean result, left as written
 value:c:@S@CLogic@F@Archive#*$@S@CArchiver#I#i#L#	value	value CLogic::Archive(CArchiver *, i32, u32, long)	i32	0	1	src/Wwd/WwdGameObject.cpp	1		0	8db26637199f	keep	renamed from value CLogic::SerializeDispatch(CArchiver *, SerialMode, LogicTypeId, CDynamic *). result of the call compared with 0 at its call sites in this file; boolean result, left as written
+value:c:@S@CLogic@F@Init#*FI(#*$@S@CDynamic)#I#	value	value CLogic::Init(LogicRecordDispatchFn, i32)	i32	0	1	src/Wwd/WwdGameObject.cpp	1		0	926a2e68857a	keep	b32 result; tested with ! here
 value:c:@S@CLogic@FI@m_maxX	value	value CLogic::m_maxX	i32	0	1	src/Wwd/WwdGameObject.cpp	1		0	834715748537	keep	zero initial value in CLogic::Init
 value:c:@S@CLogic@FI@m_maxY	value	value CLogic::m_maxY	i32	0	1	src/Wwd/WwdGameObject.cpp	1		0	f198286edbfe	keep	zero initial value in CLogic::Init
 value:c:@S@CLogic@FI@m_minX	value	value CLogic::m_minX	i32	0	1	src/Wwd/WwdGameObject.cpp	1		0	2c1fc4cce8a2	keep	zero initial value in CLogic::Init

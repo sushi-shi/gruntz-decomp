@@ -115,7 +115,7 @@ field:TranType::ActionType	field	TranType::ActionType	include/ButeMgr/TranType.h
 field:TranType::B	field	TranType::B	include/ButeMgr/TranType.h	1	ours				9ba1c9811af7	pending	
 struct:TranType	struct	TranType	include/ButeMgr/TranType.h	1	lineage	bute-scanner-source-layer		not judged: no destructor or default constructor has a jump	a5ee181f5fc7	auto:lineage	
 file:ComOutRef.h	file	ComOutRef.h	include/ComOutRef.h	7	ours				0797d24802be	pending	
-class:ComOutRef	class	ComOutRef	include/ComOutRef.h	5	ours			not judged: no destructor or default constructor has a jump	d135f3c28a53	pending	
+class:ComOutRef	class	ComOutRef	include/ComOutRef.h	1	ours			not judged: no destructor or default constructor has a jump	d135f3c28a53	pending	
 field:ComOutRef::m_asTyped	field	ComOutRef::m_asTyped	include/ComOutRef.h	0	ours				3100a0f18750	pending	
 field:ComOutRef::m_asVoid	field	ComOutRef::m_asVoid	include/ComOutRef.h	0	ours				3100a0f18750	pending	
 function:PtrOut	function	PtrOut	include/ComOutRef.h	0	ours			not judged: no retail address	dd2765b553ce	pending	
@@ -199,16 +199,16 @@ file:AniRecord.h	file	AniRecord.h	include/DDrawMgr/AniRecord.h	15	ours				93b2d6
 global:g_aniParsedCueListBytes	global	g_aniParsedCueListBytes	include/DDrawMgr/AniRecord.h	3	ours				f19f3267d372	pending	
 file:BlendTable.h	file	BlendTable.h	include/DDrawMgr/BlendTable.h	2	ours				9f82b13c93f4	pending	
 enumerator:BLEND_CHANNEL_VALUE_COUNT	enumerator	BLEND_CHANNEL_VALUE_COUNT	include/DDrawMgr/BlendTable.h	16	ours				c05075a6216b	pending	
-enumerator:BLEND_LEVEL_COUNT	enumerator	BLEND_LEVEL_COUNT	include/DDrawMgr/BlendTable.h	15	ours				c05075a6216b	pending	
+enumerator:BLEND_LEVEL_COUNT	enumerator	BLEND_LEVEL_COUNT	include/DDrawMgr/BlendTable.h	16	ours				c05075a6216b	pending	
 enumerator:BLEND_LEVEL_SHIFT	enumerator	BLEND_LEVEL_SHIFT	include/DDrawMgr/BlendTable.h	1	ours				c05075a6216b	pending	
 global:g_BlendBlue	global	g_BlendBlue	include/DDrawMgr/BlendTable.h	5	ours				01030df98a7b	pending	
 global:g_BlendGreen	global	g_BlendGreen	include/DDrawMgr/BlendTable.h	5	ours				01030df98a7b	pending	
 global:g_BlendRed	global	g_BlendRed	include/DDrawMgr/BlendTable.h	5	ours				01030df98a7b	pending	
-macro:BLEND555_GREEN_INDEX	macro	BLEND555_GREEN_INDEX	include/DDrawMgr/BlendTable.h	7	ours				8487da0f11b5	pending	
-macro:BLEND555_RED_INDEX	macro	BLEND555_RED_INDEX	include/DDrawMgr/BlendTable.h	7	ours				8487da0f11b5	pending	
-macro:BLEND565_GREEN_INDEX	macro	BLEND565_GREEN_INDEX	include/DDrawMgr/BlendTable.h	7	ours				8487da0f11b5	pending	
-macro:BLEND565_RED_INDEX	macro	BLEND565_RED_INDEX	include/DDrawMgr/BlendTable.h	7	ours				8487da0f11b5	pending	
-macro:BLEND_BLUE_INDEX	macro	BLEND_BLUE_INDEX	include/DDrawMgr/BlendTable.h	14	ours				8487da0f11b5	pending	
+macro:BLEND555_GREEN_INDEX	macro	BLEND555_GREEN_INDEX	include/DDrawMgr/BlendTable.h	8	ours				8487da0f11b5	pending	
+macro:BLEND555_RED_INDEX	macro	BLEND555_RED_INDEX	include/DDrawMgr/BlendTable.h	8	ours				8487da0f11b5	pending	
+macro:BLEND565_GREEN_INDEX	macro	BLEND565_GREEN_INDEX	include/DDrawMgr/BlendTable.h	8	ours				8487da0f11b5	pending	
+macro:BLEND565_RED_INDEX	macro	BLEND565_RED_INDEX	include/DDrawMgr/BlendTable.h	8	ours				8487da0f11b5	pending	
+macro:BLEND_BLUE_INDEX	macro	BLEND_BLUE_INDEX	include/DDrawMgr/BlendTable.h	16	ours				8487da0f11b5	pending	
 file:ColorDepth.h	file	ColorDepth.h	include/DDrawMgr/ColorDepth.h	175	ours				3e32a7c9f70c	pending	
 enum:ColorDepth	enum	ColorDepth	include/DDrawMgr/ColorDepth.h	86	ours				786f43a481d7	pending	
 enumerator:ColorDepth::BPP_MONO_1	enumerator	ColorDepth::BPP_MONO_1	include/DDrawMgr/ColorDepth.h	2	ours				e0d1e9502c30	pending	
@@ -218,7 +218,7 @@ enumerator:ColorDepth::BPP_PALETTED_8	enumerator	ColorDepth::BPP_PALETTED_8	incl
 enumerator:ColorDepth::BPP_RGB_16	enumerator	ColorDepth::BPP_RGB_16	include/DDrawMgr/ColorDepth.h	37	ours				e0d1e9502c30	pending	
 enumerator:ColorDepth::BPP_RGB_24	enumerator	ColorDepth::BPP_RGB_24	include/DDrawMgr/ColorDepth.h	21	ours				e0d1e9502c30	pending	
 enumerator:ColorDepth::BPP_RGB_32	enumerator	ColorDepth::BPP_RGB_32	include/DDrawMgr/ColorDepth.h	7	ours				e0d1e9502c30	pending	
-enumerator:ColorDepth::BPP_UNSET	enumerator	ColorDepth::BPP_UNSET	include/DDrawMgr/ColorDepth.h	21	ours				e0d1e9502c30	pending	
+enumerator:ColorDepth::BPP_UNSET	enumerator	ColorDepth::BPP_UNSET	include/DDrawMgr/ColorDepth.h	16	ours				e0d1e9502c30	pending	
 file:ColorHsv.h	file	ColorHsv.h	include/DDrawMgr/ColorHsv.h	1	ours				e0d05262df6b	keep	names what the unit holds; no string quotes a file name
 field:ColorHSV::m_h	field	ColorHSV::m_h	include/DDrawMgr/ColorHsv.h	6	ours				29d5d8102673	keep	read with every reader and writer in the lane; the name fits
 field:ColorHSV::m_s	field	ColorHSV::m_s	include/DDrawMgr/ColorHsv.h	2	ours				29d5d8102673	keep	read with every reader and writer in the lane; the name fits
@@ -227,153 +227,152 @@ function:RgbToHsv	function	RgbToHsv	include/DDrawMgr/ColorHsv.h	2	ours			not jud
 struct:ColorHSV	struct	ColorHSV	include/DDrawMgr/ColorHsv.h	4	ours			not judged: no destructor or default constructor has a jump	3c19aacc9d6c	keep	read with every reader and writer in the lane; the name fits
 file:ColorHsvMacros.h	file	ColorHsvMacros.h	include/DDrawMgr/ColorHsvMacros.h	1	ours				0cf89e6e07d0	keep	names what the unit holds; no string quotes a file name
 macro:INTERPOLATE	macro	INTERPOLATE	include/DDrawMgr/ColorHsvMacros.h	9	ours				0e0ffc1dcbc5	keep	does what its name says at every use
-file:DDScreen.h	file	DDScreen.h	include/DDrawMgr/DDScreen.h	1	ours				30d93409229d	pending	
-file:DDSurface.h	file	DDSurface.h	include/DDrawMgr/DDSurface.h	174	ours				67bf5bb4bc4e	pending	
-class:CDDSurface	class	CDDSurface	include/DDrawMgr/DDSurface.h	306	ours			not judged: no destructor or default constructor has a jump	1347b34c01e1	pending	
-enum:DDSurfacePoolKind	enum	DDSurfacePoolKind	include/DDrawMgr/DDSurface.h	10	ours				517d196385ae	pending	
-enum:FileImageFormat	enum	FileImageFormat	include/DDrawMgr/DDSurface.h	21	ours				517d196385ae	pending	
-enumerator:DDSurfacePoolKind::POOLKIND_FILEIMAGE	enumerator	DDSurfacePoolKind::POOLKIND_FILEIMAGE	include/DDrawMgr/DDSurface.h	1	ours				65f4d7fa0b1f	pending	
-enumerator:DDSurfacePoolKind::POOLKIND_MODE	enumerator	DDSurfacePoolKind::POOLKIND_MODE	include/DDrawMgr/DDSurface.h	1	ours				65f4d7fa0b1f	pending	
-enumerator:DDSurfacePoolKind::POOLKIND_OVERLAY	enumerator	DDSurfacePoolKind::POOLKIND_OVERLAY	include/DDrawMgr/DDSurface.h	1	ours				65f4d7fa0b1f	pending	
-enumerator:DDSurfacePoolKind::POOLKIND_PLAIN	enumerator	DDSurfacePoolKind::POOLKIND_PLAIN	include/DDrawMgr/DDSurface.h	1	ours				65f4d7fa0b1f	pending	
-enumerator:DDSurfacePoolKind::POOLKIND_ZBUFFER	enumerator	DDSurfacePoolKind::POOLKIND_ZBUFFER	include/DDrawMgr/DDSurface.h	1	ours				65f4d7fa0b1f	pending	
-enumerator:FileImageFormat::FMT_BMP	enumerator	FileImageFormat::FMT_BMP	include/DDrawMgr/DDSurface.h	8	ours				65f4d7fa0b1f	pending	
-enumerator:FileImageFormat::FMT_PCX	enumerator	FileImageFormat::FMT_PCX	include/DDrawMgr/DDSurface.h	6	ours				65f4d7fa0b1f	pending	
-enumerator:FileImageFormat::FMT_PID	enumerator	FileImageFormat::FMT_PID	include/DDrawMgr/DDSurface.h	10	ours				65f4d7fa0b1f	pending	
-enumerator:FileImageFormat::FMT_RID	enumerator	FileImageFormat::FMT_RID	include/DDrawMgr/DDSurface.h	6	ours				65f4d7fa0b1f	pending	
-enumerator:PID_EMBEDDED_PALETTE	enumerator	PID_EMBEDDED_PALETTE	include/DDrawMgr/DDSurface.h	6	ours				65f4d7fa0b1f	pending	
-enumerator:PID_FILL_IS_WORD	enumerator	PID_FILL_IS_WORD	include/DDrawMgr/DDSurface.h	2	ours				65f4d7fa0b1f	pending	
-enumerator:PID_GRAMMAR_SKIPRUN	enumerator	PID_GRAMMAR_SKIPRUN	include/DDrawMgr/DDSurface.h	2	ours				65f4d7fa0b1f	pending	
-enumerator:PID_SRC_8BPP	enumerator	PID_SRC_8BPP	include/DDrawMgr/DDSurface.h	1	ours				65f4d7fa0b1f	pending	
-enumerator:PID_SRC_8BPP_SHADE	enumerator	PID_SRC_8BPP_SHADE	include/DDrawMgr/DDSurface.h	2	ours				65f4d7fa0b1f	pending	
-enumerator:PID_SYSTEM_MEMORY	enumerator	PID_SYSTEM_MEMORY	include/DDrawMgr/DDSurface.h	2	ours				65f4d7fa0b1f	pending	
-enumerator:PID_TRANSPARENCY	enumerator	PID_TRANSPARENCY	include/DDrawMgr/DDSurface.h	3	ours				65f4d7fa0b1f	pending	
-enumerator:PID_VIDEO_MEMORY	enumerator	PID_VIDEO_MEMORY	include/DDrawMgr/DDSurface.h	1	ours				65f4d7fa0b1f	pending	
-field:CDDSurface::m_apiDesc	field	CDDSurface::m_apiDesc	include/DDrawMgr/DDSurface.h	136	ours				5f8bb4b2280f	pending	
-field:CDDSurface::m_bitDepth	field	CDDSurface::m_bitDepth	include/DDrawMgr/DDSurface.h	10	ours				5f8bb4b2280f	pending	
-field:CDDSurface::m_bytesPerPixel	field	CDDSurface::m_bytesPerPixel	include/DDrawMgr/DDSurface.h	35	ours				5f8bb4b2280f	pending	
-field:CDDSurface::m_bytesPerRow	field	CDDSurface::m_bytesPerRow	include/DDrawMgr/DDSurface.h	16	ours				5f8bb4b2280f	pending	
-field:CDDSurface::m_ddSurface	field	CDDSurface::m_ddSurface	include/DDrawMgr/DDSurface.h	33	ours				5f8bb4b2280f	pending	
-field:CDDSurface::m_ddSurfaceBack	field	CDDSurface::m_ddSurfaceBack	include/DDrawMgr/DDSurface.h	6	ours				5f8bb4b2280f	pending	
-field:CDDSurface::m_dontOwn	field	CDDSurface::m_dontOwn	include/DDrawMgr/DDSurface.h	5	ours				5f8bb4b2280f	pending	
-field:CDDSurface::m_elements	field	CDDSurface::m_elements	include/DDrawMgr/DDSurface.h	8	ours				5f8bb4b2280f	pending	
-field:CDDSurface::m_fullRect	field	CDDSurface::m_fullRect	include/DDrawMgr/DDSurface.h	12	ours				5f8bb4b2280f	pending	
-field:CDDSurface::m_hasColorKey	field	CDDSurface::m_hasColorKey	include/DDrawMgr/DDSurface.h	5	ours				5f8bb4b2280f	pending	
-field:CDDSurface::m_imageBytes	field	CDDSurface::m_imageBytes	include/DDrawMgr/DDSurface.h	2	ours				5f8bb4b2280f	pending	
-field:CDDSurface::m_pixelsPerRow	field	CDDSurface::m_pixelsPerRow	include/DDrawMgr/DDSurface.h	2	ours				5f8bb4b2280f	pending	
-field:CDDSurface::m_pos	field	CDDSurface::m_pos	include/DDrawMgr/DDSurface.h	3	ours				5f8bb4b2280f	pending	
-field:CDDSurface::m_restoreCallback	field	CDDSurface::m_restoreCallback	include/DDrawMgr/DDSurface.h	4	ours				5f8bb4b2280f	pending	
-field:PidHeader::m_fill	field	PidHeader::m_fill	include/DDrawMgr/DDSurface.h	1	ours				5f8bb4b2280f	pending	
-field:PidHeader::m_flags	field	PidHeader::m_flags	include/DDrawMgr/DDSurface.h	6	ours				5f8bb4b2280f	pending	
-field:PidHeader::m_formatTag	field	PidHeader::m_formatTag	include/DDrawMgr/DDSurface.h	0	ours				5f8bb4b2280f	pending	
-field:PidHeader::m_height	field	PidHeader::m_height	include/DDrawMgr/DDSurface.h	1	ours				5f8bb4b2280f	pending	
-field:PidHeader::m_offsetX	field	PidHeader::m_offsetX	include/DDrawMgr/DDSurface.h	3	ours				5f8bb4b2280f	pending	
-field:PidHeader::m_offsetY	field	PidHeader::m_offsetY	include/DDrawMgr/DDSurface.h	3	ours				5f8bb4b2280f	pending	
-field:PidHeader::m_pixels	field	PidHeader::m_pixels	include/DDrawMgr/DDSurface.h	4	ours				5f8bb4b2280f	pending	
-field:PidHeader::m_reserved1c	field	PidHeader::m_reserved1c	include/DDrawMgr/DDSurface.h	0	ours		address-name		01c61faeb16c	pending	
-field:PidHeader::m_width	field	PidHeader::m_width	include/DDrawMgr/DDSurface.h	1	ours				5f8bb4b2280f	pending	
-function:EnumSurfacesCallback	function	EnumSurfacesCallback	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	46f5f18ac334	pending	
-global:g_imageCache	global	g_imageCache	include/DDrawMgr/DDSurface.h	6	ours				bb61e78862ed	pending	
-global:g_lut16	global	g_lut16	include/DDrawMgr/DDSurface.h	3	ours				bb61e78862ed	pending	
-method:CDDSurface::Blit	method	CDDSurface::Blit	include/DDrawMgr/DDSurface.h	6	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::Blit1624	method	CDDSurface::Blit1624	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::Blit168	method	CDDSurface::Blit168	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::Blit2416	method	CDDSurface::Blit2416	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::Blit248	method	CDDSurface::Blit248	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::Blit816	method	CDDSurface::Blit816	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::Blit824	method	CDDSurface::Blit824	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::BlitDirect	method	CDDSurface::BlitDirect	include/DDrawMgr/DDSurface.h	4	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::BlitIntoDesc	method	CDDSurface::BlitIntoDesc	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::BlitSurf	method	CDDSurface::BlitSurf	include/DDrawMgr/DDSurface.h	4	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::Blt	method	CDDSurface::Blt	include/DDrawMgr/DDSurface.h	5	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::BltEx	method	CDDSurface::BltEx	include/DDrawMgr/DDSurface.h	21	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::BltFast	method	CDDSurface::BltFast	include/DDrawMgr/DDSurface.h	20	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::Clear	method	CDDSurface::Clear	include/DDrawMgr/DDSurface.h	3	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::CreateFromBmpData	method	CDDSurface::CreateFromBmpData	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::CreateFromBmpFile	method	CDDSurface::CreateFromBmpFile	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::CreateFromDesc	method	CDDSurface::CreateFromDesc	include/DDrawMgr/DDSurface.h	9	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::CreateFromPcxData	method	CDDSurface::CreateFromPcxData	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::CreateFromPcxFile	method	CDDSurface::CreateFromPcxFile	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::DecodeBmp	method	CDDSurface::DecodeBmp	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::DecodeByteRun1Plane	method	CDDSurface::DecodeByteRun1Plane	include/DDrawMgr/DDSurface.h	4	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::DecodeByteRun3Planes	method	CDDSurface::DecodeByteRun3Planes	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::DecodePcx	method	CDDSurface::DecodePcx	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::DecodePcxData	method	CDDSurface::DecodePcxData	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::DecodePcxEx	method	CDDSurface::DecodePcxEx	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::DecodePid	method	CDDSurface::DecodePid	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::DecodeRun24	method	CDDSurface::DecodeRun24	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::DecodeRun8	method	CDDSurface::DecodeRun8	include/DDrawMgr/DDSurface.h	4	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::DecodeThunk	method	CDDSurface::DecodeThunk	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::DumpSurfaceInfo	method	CDDSurface::DumpSurfaceInfo	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::Fill	method	CDDSurface::Fill	include/DDrawMgr/DDSurface.h	19	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::FillPalette	method	CDDSurface::FillPalette	include/DDrawMgr/DDSurface.h	5	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::Flip	method	CDDSurface::Flip	include/DDrawMgr/DDSurface.h	22	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::FlipVertical	method	CDDSurface::FlipVertical	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::FreeSurfaces	method	CDDSurface::FreeSurfaces	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::GetBitDepth	method	CDDSurface::GetBitDepth	include/DDrawMgr/DDSurface.h	7	ours			not judged: no retail address	d9f0ac47f317	pending	
-method:CDDSurface::GetColorKey	method	CDDSurface::GetColorKey	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::GetDescription	method	CDDSurface::GetDescription	include/DDrawMgr/DDSurface.h	2	ours		accessor:m_apiDesc	not judged: no retail address	898427ce70c5	pending	
-method:CDDSurface::GetDirectDrawSurface	method	CDDSurface::GetDirectDrawSurface	include/DDrawMgr/DDSurface.h	47	ours			not judged: no retail address	d9f0ac47f317	pending	
-method:CDDSurface::GetElementAt	method	CDDSurface::GetElementAt	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::GetHeight	method	CDDSurface::GetHeight	include/DDrawMgr/DDSurface.h	73	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::GetPixel	method	CDDSurface::GetPixel	include/DDrawMgr/DDSurface.h	2	ours			not judged: no retail address	d9f0ac47f317	pending	
-method:CDDSurface::GetPoolKind	method	CDDSurface::GetPoolKind	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::GetWidth	method	CDDSurface::GetWidth	include/DDrawMgr/DDSurface.h	78	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::IsValid	method	CDDSurface::IsValid	include/DDrawMgr/DDSurface.h	6	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::Load	method	CDDSurface::Load	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::LoadBmp	method	CDDSurface::LoadBmp	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::LoadPcx	method	CDDSurface::LoadPcx	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::LoadPid	method	CDDSurface::LoadPid	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::Lock	method	CDDSurface::Lock	include/DDrawMgr/DDSurface.h	43	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::MakeImageKey	method	CDDSurface::MakeImageKey	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::PixelOffset	method	CDDSurface::PixelOffset	include/DDrawMgr/DDSurface.h	39	ours			not judged: no retail address	d9f0ac47f317	pending	
-method:CDDSurface::PutPixel	method	CDDSurface::PutPixel	include/DDrawMgr/DDSurface.h	4	ours			not judged: no retail address	d9f0ac47f317	pending	
-method:CDDSurface::Refresh	method	CDDSurface::Refresh	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::ReloadImageCache	method	CDDSurface::ReloadImageCache	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::Resolve	method	CDDSurface::Resolve	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::Restore	method	CDDSurface::Restore	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::RestoreLost	method	CDDSurface::RestoreLost	include/DDrawMgr/DDSurface.h	5	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::RotateBlit	method	CDDSurface::RotateBlit	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::RotateScaleBlit	method	CDDSurface::RotateScaleBlit	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::SaveBmp	method	CDDSurface::SaveBmp	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::SaveDispatch	method	CDDSurface::SaveDispatch	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::SaveFile	method	CDDSurface::SaveFile	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::SaveRle16	method	CDDSurface::SaveRle16	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::SaveTga	method	CDDSurface::SaveTga	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::Scale	method	CDDSurface::Scale	include/DDrawMgr/DDSurface.h	10	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::ScaleBlit	method	CDDSurface::ScaleBlit	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::SetColorKey	method	CDDSurface::SetColorKey	include/DDrawMgr/DDSurface.h	4	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::SetColorKeyRange	method	CDDSurface::SetColorKeyRange	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::SetColorKeyVal	method	CDDSurface::SetColorKeyVal	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::SetDestColorKey	method	CDDSurface::SetDestColorKey	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::SetPalette	method	CDDSurface::SetPalette	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::ShadeBlt	method	CDDSurface::ShadeBlt	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::ShadeRect	method	CDDSurface::ShadeRect	include/DDrawMgr/DDSurface.h	8	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::StretchBlit	method	CDDSurface::StretchBlit	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::Tile	method	CDDSurface::Tile	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::Unlock	method	CDDSurface::Unlock	include/DDrawMgr/DDSurface.h	53	ours			not judged: library object	d9f0ac47f317	pending	
-method:CDDSurface::WaitFlip	method	CDDSurface::WaitFlip	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	pending	
-struct:PidHeader	struct	PidHeader	include/DDrawMgr/DDSurface.h	19	ours			not judged: no destructor or default constructor has a jump	52d21280fa83	pending	
-typedef:PidFlags	typedef	PidFlags	include/DDrawMgr/DDSurface.h	6	ours				d52ceda446fd	pending	
-file:DDSurfaceCaps.h	file	DDSurfaceCaps.h	include/DDrawMgr/DDSurfaceCaps.h	2	ours				e6bf347849ed	pending	
-function:SurfaceCaps	function	SurfaceCaps	include/DDrawMgr/DDSurfaceCaps.h	3	ours			not judged: no retail address	d18d8a64d893	pending	
-file:DDrawPaletteRegistry.h	file	DDrawPaletteRegistry.h	include/DDrawMgr/DDrawPaletteRegistry.h	5	ours				6f6fdbcf748c	pending	
-class:CDDrawPaletteRegistry	class	CDDrawPaletteRegistry	include/DDrawMgr/DDrawPaletteRegistry.h	15	ours			not judged: no destructor or default constructor has a jump	b4d12f35b7a1	pending	
-field:CDDrawPaletteRegistry::m_activePalette	field	CDDrawPaletteRegistry::m_activePalette	include/DDrawMgr/DDrawPaletteRegistry.h	8	ours				75770b5735f2	pending	
-field:CDDrawPaletteRegistry::m_palettesByName	field	CDDrawPaletteRegistry::m_palettesByName	include/DDrawMgr/DDrawPaletteRegistry.h	21	ours				75770b5735f2	pending	
-field:CDDrawPaletteRegistry::m_reservedMap2	field	CDDrawPaletteRegistry::m_reservedMap2	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours				75770b5735f2	pending	
-field:CDDrawPaletteRegistry::m_reservedMap3	field	CDDrawPaletteRegistry::m_reservedMap3	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours				75770b5735f2	pending	
-method:CDDrawPaletteRegistry::ClearPalettes	method	CDDrawPaletteRegistry::ClearPalettes	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours			not judged: library object	df6d5438117b	pending	
-method:CDDrawPaletteRegistry::CreatePaletteFromRgb	method	CDDrawPaletteRegistry::CreatePaletteFromRgb	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours			not judged: library object	df6d5438117b	pending	
+file:DDSurface.h	file	DDSurface.h	include/DDrawMgr/DDSurface.h	174	ours				67bf5bb4bc4e	todo	holds the surface class of DIRSURF.cpp; the library's own header was ddrawmgr.h (report path), so the class probably stood there
+class:CDDSurface	class	CDDSurface	include/DDrawMgr/DDSurface.h	301	ours			not judged: no destructor or default constructor has a jump	1347b34c01e1	rename:CDirectDrawSurface	inferred: the manager is CDirectDrawMgr (string), the files are DIRSURF and DIRPAL, and the sister library names the same wrapper CDirectSoundBuffer under CDirectSoundMgr (jump table); CDirSurf was tried against the two game functions that take it, nothing decides
+enum:DDSurfacePoolKind	enum	DDSurfacePoolKind	include/DDrawMgr/DDSurface.h	10	ours				517d196385ae	todo	GetPoolKind tells the subclass apart and nothing in the three games calls it; not a pool
+enum:FileImageFormat	enum	FileImageFormat	include/DDrawMgr/DDSurface.h	21	ours				517d196385ae	keep	the file types the loaders tell apart; the surviving Dib.h lists the same four in the same order as DIB_DT_BMP to DIB_DT_PID, one number higher
+enumerator:DDSurfacePoolKind::POOLKIND_FILEIMAGE	enumerator	DDSurfacePoolKind::POOLKIND_FILEIMAGE	include/DDrawMgr/DDSurface.h	1	ours				65f4d7fa0b1f	keep	the subclass that returns it
+enumerator:DDSurfacePoolKind::POOLKIND_MODE	enumerator	DDSurfacePoolKind::POOLKIND_MODE	include/DDrawMgr/DDSurface.h	1	ours				65f4d7fa0b1f	rename:POOLKIND_PRIMARY	CDDrawPrimarySurface returns it
+enumerator:DDSurfacePoolKind::POOLKIND_OVERLAY	enumerator	DDSurfacePoolKind::POOLKIND_OVERLAY	include/DDrawMgr/DDSurface.h	1	ours				65f4d7fa0b1f	keep	the subclass that returns it
+enumerator:DDSurfacePoolKind::POOLKIND_PLAIN	enumerator	DDSurfacePoolKind::POOLKIND_PLAIN	include/DDrawMgr/DDSurface.h	1	ours				65f4d7fa0b1f	keep	the subclass that returns it
+enumerator:DDSurfacePoolKind::POOLKIND_ZBUFFER	enumerator	DDSurfacePoolKind::POOLKIND_ZBUFFER	include/DDrawMgr/DDSurface.h	1	ours				65f4d7fa0b1f	keep	the subclass that returns it
+enumerator:FileImageFormat::FMT_BMP	enumerator	FileImageFormat::FMT_BMP	include/DDrawMgr/DDSurface.h	8	ours				65f4d7fa0b1f	keep	the file types the loaders tell apart; the surviving Dib.h lists the same four in the same order as DIB_DT_BMP to DIB_DT_PID, one number higher
+enumerator:FileImageFormat::FMT_PCX	enumerator	FileImageFormat::FMT_PCX	include/DDrawMgr/DDSurface.h	6	ours				65f4d7fa0b1f	keep	the file types the loaders tell apart; the surviving Dib.h lists the same four in the same order as DIB_DT_BMP to DIB_DT_PID, one number higher
+enumerator:FileImageFormat::FMT_PID	enumerator	FileImageFormat::FMT_PID	include/DDrawMgr/DDSurface.h	10	ours				65f4d7fa0b1f	keep	the file types the loaders tell apart; the surviving Dib.h lists the same four in the same order as DIB_DT_BMP to DIB_DT_PID, one number higher
+enumerator:FileImageFormat::FMT_RID	enumerator	FileImageFormat::FMT_RID	include/DDrawMgr/DDSurface.h	6	ours				65f4d7fa0b1f	keep	the file types the loaders tell apart; the surviving Dib.h lists the same four in the same order as DIB_DT_BMP to DIB_DT_PID, one number higher
+enumerator:PID_EMBEDDED_PALETTE	enumerator	PID_EMBEDDED_PALETTE	include/DDrawMgr/DDSurface.h	6	ours				65f4d7fa0b1f	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
+enumerator:PID_FILL_IS_WORD	enumerator	PID_FILL_IS_WORD	include/DDrawMgr/DDSurface.h	2	ours				65f4d7fa0b1f	rename:IDF_KEYINDEX	the surviving Dib.h: #define IDF_KEYINDEX 0x00000100; the key index is the low word of user1
+enumerator:PID_GRAMMAR_SKIPRUN	enumerator	PID_GRAMMAR_SKIPRUN	include/DDrawMgr/DDSurface.h	2	ours				65f4d7fa0b1f	rename:IDF_RLECOMPRESSED	the surviving Dib.h: #define IDF_RLECOMPRESSED 0x00000020, tested by CDib::InitPid
+enumerator:PID_SRC_8BPP	enumerator	PID_SRC_8BPP	include/DDrawMgr/DDSurface.h	1	ours				65f4d7fa0b1f	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
+enumerator:PID_SRC_8BPP_SHADE	enumerator	PID_SRC_8BPP_SHADE	include/DDrawMgr/DDSurface.h	2	ours				65f4d7fa0b1f	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
+enumerator:PID_SYSTEM_MEMORY	enumerator	PID_SYSTEM_MEMORY	include/DDrawMgr/DDSurface.h	2	ours				65f4d7fa0b1f	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
+enumerator:PID_TRANSPARENCY	enumerator	PID_TRANSPARENCY	include/DDrawMgr/DDSurface.h	3	ours				65f4d7fa0b1f	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
+enumerator:PID_VIDEO_MEMORY	enumerator	PID_VIDEO_MEMORY	include/DDrawMgr/DDSurface.h	1	ours				65f4d7fa0b1f	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
+field:CDDSurface::m_apiDesc	field	CDDSurface::m_apiDesc	include/DDrawMgr/DDSurface.h	127	ours				5f8bb4b2280f	rename:m_ddsd	inferred: the DDSURFACEDESC of the surface, ddsd in every DirectX sample of the time
+field:CDDSurface::m_bitDepth	field	CDDSurface::m_bitDepth	include/DDrawMgr/DDSurface.h	10	ours				5f8bb4b2280f	keep	read with its writers in DIRSURF.cpp; the name fits
+field:CDDSurface::m_bytesPerPixel	field	CDDSurface::m_bytesPerPixel	include/DDrawMgr/DDSurface.h	26	ours				5f8bb4b2280f	keep	read with its writers in DIRSURF.cpp; the name fits
+field:CDDSurface::m_bytesPerRow	field	CDDSurface::m_bytesPerRow	include/DDrawMgr/DDSurface.h	16	ours				5f8bb4b2280f	keep	read with its writers in DIRSURF.cpp; the name fits
+field:CDDSurface::m_ddSurface	field	CDDSurface::m_ddSurface	include/DDrawMgr/DDSurface.h	34	ours				5f8bb4b2280f	keep	read with its writers in DIRSURF.cpp; the name fits
+field:CDDSurface::m_ddSurfaceBack	field	CDDSurface::m_ddSurfaceBack	include/DDrawMgr/DDSurface.h	6	ours				5f8bb4b2280f	rename:m_ddSurface1	not a back buffer: CreateSurface returns the first interface here and m_ddSurface is the IDirectDrawSurface3 queried from it
+field:CDDSurface::m_dontOwn	field	CDDSurface::m_dontOwn	include/DDrawMgr/DDSurface.h	4	ours				5f8bb4b2280f	rename:m_flags	a flags word: Refresh sets bit 1 with |=, FreeSurfaces tests the bit and then does not release
+field:CDDSurface::m_elements	field	CDDSurface::m_elements	include/DDrawMgr/DDSurface.h	8	ours				5f8bb4b2280f	rename:m_attachedSurfaces	filled by EnumAttachedSurfaces only
+field:CDDSurface::m_fullRect	field	CDDSurface::m_fullRect	include/DDrawMgr/DDSurface.h	12	ours				5f8bb4b2280f	keep	read with its writers in DIRSURF.cpp; the name fits
+field:CDDSurface::m_hasColorKey	field	CDDSurface::m_hasColorKey	include/DDrawMgr/DDSurface.h	5	ours				5f8bb4b2280f	keep	read with its writers in DIRSURF.cpp; the name fits
+field:CDDSurface::m_imageBytes	field	CDDSurface::m_imageBytes	include/DDrawMgr/DDSurface.h	2	ours				5f8bb4b2280f	keep	read with its writers in DIRSURF.cpp; the name fits
+field:CDDSurface::m_pixelsPerRow	field	CDDSurface::m_pixelsPerRow	include/DDrawMgr/DDSurface.h	2	ours				5f8bb4b2280f	keep	read with its writers in DIRSURF.cpp; the name fits
+field:CDDSurface::m_pos	field	CDDSurface::m_pos	include/DDrawMgr/DDSurface.h	3	ours				5f8bb4b2280f	keep	read with its writers in DIRSURF.cpp; the name fits
+field:CDDSurface::m_restoreCallback	field	CDDSurface::m_restoreCallback	include/DDrawMgr/DDSurface.h	4	ours				5f8bb4b2280f	keep	read with its writers in DIRSURF.cpp; the name fits
+field:PidHeader::m_fill	field	PidHeader::m_fill	include/DDrawMgr/DDSurface.h	1	ours				5f8bb4b2280f	rename:m_user1	user1 of CDib::InitPid, the key index with IDF_KEYINDEX
+field:PidHeader::m_flags	field	PidHeader::m_flags	include/DDrawMgr/DDSurface.h	6	ours				5f8bb4b2280f	keep	the words in front of the pixels; fits CDib::InitPid too
+field:PidHeader::m_formatTag	field	PidHeader::m_formatTag	include/DDrawMgr/DDSurface.h	0	ours				5f8bb4b2280f	rename:m_id	the surviving CDib::InitPid reads the words id, flags, width, height, x, y, user1, user2
+field:PidHeader::m_height	field	PidHeader::m_height	include/DDrawMgr/DDSurface.h	1	ours				5f8bb4b2280f	keep	the words in front of the pixels; fits CDib::InitPid too
+field:PidHeader::m_offsetX	field	PidHeader::m_offsetX	include/DDrawMgr/DDSurface.h	3	ours				5f8bb4b2280f	keep	the words in front of the pixels; fits CDib::InitPid too
+field:PidHeader::m_offsetY	field	PidHeader::m_offsetY	include/DDrawMgr/DDSurface.h	3	ours				5f8bb4b2280f	keep	the words in front of the pixels; fits CDib::InitPid too
+field:PidHeader::m_pixels	field	PidHeader::m_pixels	include/DDrawMgr/DDSurface.h	4	ours				5f8bb4b2280f	keep	the words in front of the pixels; fits CDib::InitPid too
+field:PidHeader::m_reserved1c	field	PidHeader::m_reserved1c	include/DDrawMgr/DDSurface.h	0	ours		address-name		01c61faeb16c	rename:m_user2	user2 of CDib::InitPid, as PidWriteHeader has it
+field:PidHeader::m_width	field	PidHeader::m_width	include/DDrawMgr/DDSurface.h	1	ours				5f8bb4b2280f	keep	the words in front of the pixels; fits CDib::InitPid too
+function:EnumSurfacesCallback	function	EnumSurfacesCallback	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	46f5f18ac334	rename:EnumAttachedSurfacesCallback	the callback of IDirectDrawSurface::EnumAttachedSurfaces
+global:g_imageCache	global	g_imageCache	include/DDrawMgr/DDSurface.h	6	ours				bb61e78862ed	rename:g_enumSurfaceArray	collects what the attached-surface callback wraps; fits retail's .bss order (inferred)
+global:g_lut16	global	g_lut16	include/DDrawMgr/DDSurface.h	3	ours				bb61e78862ed	rename:g_pal16	the palette as 16-bit pixels in Blit168; fits retail's .bss order (inferred)
+method:CDDSurface::Blit	method	CDDSurface::Blit	include/DDrawMgr/DDSurface.h	6	ours			not judged: library object	d9f0ac47f317	keep	Blit<destination depth><source depth>; Blit picks one of them, BlitDirect copies equal depths
+method:CDDSurface::Blit1624	method	CDDSurface::Blit1624	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	keep	Blit<destination depth><source depth>; Blit picks one of them, BlitDirect copies equal depths
+method:CDDSurface::Blit168	method	CDDSurface::Blit168	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	keep	Blit<destination depth><source depth>; Blit picks one of them, BlitDirect copies equal depths
+method:CDDSurface::Blit2416	method	CDDSurface::Blit2416	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	keep	Blit<destination depth><source depth>; Blit picks one of them, BlitDirect copies equal depths
+method:CDDSurface::Blit248	method	CDDSurface::Blit248	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	keep	Blit<destination depth><source depth>; Blit picks one of them, BlitDirect copies equal depths
+method:CDDSurface::Blit816	method	CDDSurface::Blit816	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	keep	Blit<destination depth><source depth>; Blit picks one of them, BlitDirect copies equal depths
+method:CDDSurface::Blit824	method	CDDSurface::Blit824	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	keep	Blit<destination depth><source depth>; Blit picks one of them, BlitDirect copies equal depths
+method:CDDSurface::BlitDirect	method	CDDSurface::BlitDirect	include/DDrawMgr/DDSurface.h	4	ours			not judged: library object	d9f0ac47f317	keep	Blit<destination depth><source depth>; Blit picks one of them, BlitDirect copies equal depths
+method:CDDSurface::BlitIntoDesc	method	CDDSurface::BlitIntoDesc	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	rename:CreateSurface	calls IDirectDraw2::CreateSurface with the stored description and reads the format back; draws nothing
+method:CDDSurface::BlitSurf	method	CDDSurface::BlitSurf	include/DDrawMgr/DDSurface.h	4	ours			not judged: library object	d9f0ac47f317	rename:Init	creates a surface from size, depth and caps; draws nothing. Inferred from dibmgr, the surviving sister library: CDib has Init overloads for a size, for bytes and for a file
+method:CDDSurface::Blt	method	CDDSurface::Blt	include/DDrawMgr/DDSurface.h	5	ours			not judged: library object	d9f0ac47f317	keep	wraps the IDirectDrawSurface call of the name; the result is an HRESULT where it returns one
+method:CDDSurface::BltEx	method	CDDSurface::BltEx	include/DDrawMgr/DDSurface.h	21	ours			not judged: library object	d9f0ac47f317	keep	wraps the IDirectDrawSurface call of the name; the result is an HRESULT where it returns one
+method:CDDSurface::BltFast	method	CDDSurface::BltFast	include/DDrawMgr/DDSurface.h	15	ours			not judged: library object	d9f0ac47f317	keep	wraps the IDirectDrawSurface call of the name; the result is an HRESULT where it returns one
+method:CDDSurface::Clear	method	CDDSurface::Clear	include/DDrawMgr/DDSurface.h	3	ours			not judged: library object	d9f0ac47f317	keep	read in DIRSURF.cpp with its callers; the name fits
+method:CDDSurface::CreateFromBmpData	method	CDDSurface::CreateFromBmpData	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	rename:InitBmp	creates the surface from it; inferred from dibmgr, whose CDib::InitBmp, InitPcx, InitPid and InitRes take the bytes or the file name and are chosen by the same tests in the same order
+method:CDDSurface::CreateFromBmpFile	method	CDDSurface::CreateFromBmpFile	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	rename:InitBmp	creates the surface from it; inferred from dibmgr, whose CDib::InitBmp, InitPcx, InitPid and InitRes take the bytes or the file name and are chosen by the same tests in the same order
+method:CDDSurface::CreateFromDesc	method	CDDSurface::CreateFromDesc	include/DDrawMgr/DDSurface.h	9	ours			not judged: library object	d9f0ac47f317	rename:Init	the overload that takes a DDSURFACEDESC; inferred, as BlitSurf
+method:CDDSurface::CreateFromPcxData	method	CDDSurface::CreateFromPcxData	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	rename:InitPcx	creates the surface from it; inferred from dibmgr, whose CDib::InitBmp, InitPcx, InitPid and InitRes take the bytes or the file name and are chosen by the same tests in the same order
+method:CDDSurface::CreateFromPcxFile	method	CDDSurface::CreateFromPcxFile	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	rename:InitPcx	creates the surface from it; inferred from dibmgr, whose CDib::InitBmp, InitPcx, InitPid and InitRes take the bytes or the file name and are chosen by the same tests in the same order
+method:CDDSurface::DecodeBmp	method	CDDSurface::DecodeBmp	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	keep	load into the existing surface; Resolve and MakeImageKey choose among them by file type
+method:CDDSurface::DecodeByteRun1Plane	method	CDDSurface::DecodeByteRun1Plane	include/DDrawMgr/DDSurface.h	4	ours			not judged: library object	d9f0ac47f317	keep	the PCX decoders into memory
+method:CDDSurface::DecodeByteRun3Planes	method	CDDSurface::DecodeByteRun3Planes	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	keep	the PCX decoders into memory
+method:CDDSurface::DecodePcx	method	CDDSurface::DecodePcx	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	keep	load into the existing surface; Resolve and MakeImageKey choose among them by file type
+method:CDDSurface::DecodePcxData	method	CDDSurface::DecodePcxData	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	rename:InitPid	takes a PidHeader and creates the surface, no PCX; ResolveEx calls it for FMT_PID. Inferred from dibmgr, CDib::InitPid
+method:CDDSurface::DecodePcxEx	method	CDDSurface::DecodePcxEx	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	rename:InitPid	LoadByExt calls it for .PID; the overload with the file name. Inferred from dibmgr, CDib::InitPid
+method:CDDSurface::DecodePid	method	CDDSurface::DecodePid	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	keep	load into the existing surface; Resolve and MakeImageKey choose among them by file type
+method:CDDSurface::DecodeRun24	method	CDDSurface::DecodeRun24	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	keep	read in DIRSURF.cpp with its callers; the name fits
+method:CDDSurface::DecodeRun8	method	CDDSurface::DecodeRun8	include/DDrawMgr/DDSurface.h	4	ours			not judged: library object	d9f0ac47f317	keep	read in DIRSURF.cpp with its callers; the name fits
+method:CDDSurface::DecodeThunk	method	CDDSurface::DecodeThunk	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	rename:DrawWall	draws a thick line as the quad of ProjectWallQuad
+method:CDDSurface::DumpSurfaceInfo	method	CDDSurface::DumpSurfaceInfo	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	keep	read in DIRSURF.cpp with its callers; the name fits
+method:CDDSurface::Fill	method	CDDSurface::Fill	include/DDrawMgr/DDSurface.h	19	ours			not judged: library object	d9f0ac47f317	keep	read in DIRSURF.cpp with its callers; the name fits
+method:CDDSurface::FillPalette	method	CDDSurface::FillPalette	include/DDrawMgr/DDSurface.h	5	ours			not judged: library object	d9f0ac47f317	rename:SetSrcColorKey	sets DDCKEY_SRCBLT and m_hasColorKey; no palette in it
+method:CDDSurface::Flip	method	CDDSurface::Flip	include/DDrawMgr/DDSurface.h	22	ours			not judged: library object	d9f0ac47f317	keep	wraps the IDirectDrawSurface call of the name; the result is an HRESULT where it returns one
+method:CDDSurface::FlipVertical	method	CDDSurface::FlipVertical	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	keep	read in DIRSURF.cpp with its callers; the name fits
+method:CDDSurface::FreeSurfaces	method	CDDSurface::FreeSurfaces	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	rename:Term	releases everything; the destructor calls it, as ~CDib calls Term
+method:CDDSurface::GetBitDepth	method	CDDSurface::GetBitDepth	include/DDrawMgr/DDSurface.h	7	ours			not judged: no retail address	d9f0ac47f317	keep	read in DIRSURF.cpp with its callers; the name fits
+method:CDDSurface::GetColorKey	method	CDDSurface::GetColorKey	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	keep	wraps the IDirectDrawSurface call of the name; the result is an HRESULT where it returns one
+method:CDDSurface::GetDescription	method	CDDSurface::GetDescription	include/DDrawMgr/DDSurface.h	2	ours		accessor:m_apiDesc	not judged: no retail address	898427ce70c5	rename:GetDesc	returns the DDSURFACEDESC; keep if the field keeps its name
+method:CDDSurface::GetDirectDrawSurface	method	CDDSurface::GetDirectDrawSurface	include/DDrawMgr/DDSurface.h	41	ours			not judged: no retail address	d9f0ac47f317	keep	read in DIRSURF.cpp with its callers; the name fits
+method:CDDSurface::GetElementAt	method	CDDSurface::GetElementAt	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	rename:GetAttachedSurface	element of the attached surfaces
+method:CDDSurface::GetHeight	method	CDDSurface::GetHeight	include/DDrawMgr/DDSurface.h	73	ours			not judged: library object	d9f0ac47f317	keep	read in DIRSURF.cpp with its callers; the name fits
+method:CDDSurface::GetPixel	method	CDDSurface::GetPixel	include/DDrawMgr/DDSurface.h	2	ours			not judged: no retail address	d9f0ac47f317	keep	read in DIRSURF.cpp with its callers; the name fits
+method:CDDSurface::GetPoolKind	method	CDDSurface::GetPoolKind	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	todo	see the enum: says which subclass it is, no caller
+method:CDDSurface::GetWidth	method	CDDSurface::GetWidth	include/DDrawMgr/DDSurface.h	78	ours			not judged: library object	d9f0ac47f317	keep	read in DIRSURF.cpp with its callers; the name fits
+method:CDDSurface::IsValid	method	CDDSurface::IsValid	include/DDrawMgr/DDSurface.h	6	ours			not judged: library object	d9f0ac47f317	keep	read in DIRSURF.cpp with its callers; the name fits
+method:CDDSurface::Load	method	CDDSurface::Load	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	rename:InitRes	FindResource RT_BITMAP, called when the name has no known extension, as CDib::Init calls InitRes
+method:CDDSurface::LoadBmp	method	CDDSurface::LoadBmp	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	keep	load into the existing surface; Resolve and MakeImageKey choose among them by file type
+method:CDDSurface::LoadPcx	method	CDDSurface::LoadPcx	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	keep	load into the existing surface; Resolve and MakeImageKey choose among them by file type
+method:CDDSurface::LoadPid	method	CDDSurface::LoadPid	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	keep	load into the existing surface; Resolve and MakeImageKey choose among them by file type
+method:CDDSurface::Lock	method	CDDSurface::Lock	include/DDrawMgr/DDSurface.h	43	ours			not judged: library object	d9f0ac47f317	keep	wraps the IDirectDrawSurface call of the name; the result is an HRESULT where it returns one
+method:CDDSurface::MakeImageKey	method	CDDSurface::MakeImageKey	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	rename:LoadFromFile	loads a .BMP, .PCX or .PID file into the existing surface; makes no key
+method:CDDSurface::PixelOffset	method	CDDSurface::PixelOffset	include/DDrawMgr/DDSurface.h	48	ours			not judged: no retail address	d9f0ac47f317	keep	read in DIRSURF.cpp with its callers; the name fits
+method:CDDSurface::PutPixel	method	CDDSurface::PutPixel	include/DDrawMgr/DDSurface.h	4	ours			not judged: no retail address	d9f0ac47f317	keep	read in DIRSURF.cpp with its callers; the name fits
+method:CDDSurface::Refresh	method	CDDSurface::Refresh	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	rename:Init	the overload that wraps an existing IDirectDrawSurface and marks it not to be released; inferred, as BlitSurf
+method:CDDSurface::ReloadImageCache	method	CDDSurface::ReloadImageCache	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	rename:EnumAttachedSurfaces	enumerates the attached surfaces again
+method:CDDSurface::Resolve	method	CDDSurface::Resolve	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	rename:LoadFromMemory	decodes a PID, PCX or BMP image in memory into the existing surface
+method:CDDSurface::Restore	method	CDDSurface::Restore	include/DDrawMgr/DDSurface.h	2	ours			not judged: library object	d9f0ac47f317	rename:FillRect	fills a rectangle with a colour; Restore is free for the inline that calls IDirectDrawSurface::Restore
+method:CDDSurface::RestoreLost	method	CDDSurface::RestoreLost	include/DDrawMgr/DDSurface.h	5	ours			not judged: library object	d9f0ac47f317	rename:RestoreSurface	asks the restore callback, or the global handler, to restore the lost surface
+method:CDDSurface::RotateBlit	method	CDDSurface::RotateBlit	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	rename:ScaleBlit	passes angle 0 and the scale: the two names are swapped
+method:CDDSurface::RotateScaleBlit	method	CDDSurface::RotateScaleBlit	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	keep	passes both
+method:CDDSurface::SaveBmp	method	CDDSurface::SaveBmp	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	rename:SaveBmp8	the 8-bit branch of SaveDispatch
+method:CDDSurface::SaveDispatch	method	CDDSurface::SaveDispatch	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	rename:SaveBmp	every branch writes a BMP: it chooses by the depth of the surface
+method:CDDSurface::SaveFile	method	CDDSurface::SaveFile	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	keep	read in DIRSURF.cpp with its callers; the name fits
+method:CDDSurface::SaveRle16	method	CDDSurface::SaveRle16	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	rename:SaveBmp16	writes a 24-bit BI_RGB bitmap of a 16-bit surface; no RLE
+method:CDDSurface::SaveTga	method	CDDSurface::SaveTga	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	rename:SaveBmp24	writes BM and a BITMAPINFOHEADER; no TGA
+method:CDDSurface::Scale	method	CDDSurface::Scale	include/DDrawMgr/DDSurface.h	10	ours			not judged: library object	d9f0ac47f317	rename:GetRowOffset	lPitch * n: the offset of row n
+method:CDDSurface::ScaleBlit	method	CDDSurface::ScaleBlit	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	rename:RotateBlit	passes the angle and scale 1: the two names are swapped
+method:CDDSurface::SetColorKey	method	CDDSurface::SetColorKey	include/DDrawMgr/DDSurface.h	4	ours			not judged: library object	d9f0ac47f317	keep	wraps the IDirectDrawSurface call of the name; the result is an HRESULT where it returns one
+method:CDDSurface::SetColorKeyRange	method	CDDSurface::SetColorKeyRange	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	keep	read in DIRSURF.cpp with its callers; the name fits
+method:CDDSurface::SetColorKeyVal	method	CDDSurface::SetColorKeyVal	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	keep	read in DIRSURF.cpp with its callers; the name fits
+method:CDDSurface::SetDestColorKey	method	CDDSurface::SetDestColorKey	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	keep	read in DIRSURF.cpp with its callers; the name fits
+method:CDDSurface::SetPalette	method	CDDSurface::SetPalette	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	keep	wraps the IDirectDrawSurface call of the name; the result is an HRESULT where it returns one
+method:CDDSurface::ShadeBlt	method	CDDSurface::ShadeBlt	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	keep	read in DIRSURF.cpp with its callers; the name fits
+method:CDDSurface::ShadeRect	method	CDDSurface::ShadeRect	include/DDrawMgr/DDSurface.h	8	ours			not judged: library object	d9f0ac47f317	keep	read in DIRSURF.cpp with its callers; the name fits
+method:CDDSurface::StretchBlit	method	CDDSurface::StretchBlit	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	keep	read in DIRSURF.cpp with its callers; the name fits
+method:CDDSurface::Tile	method	CDDSurface::Tile	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	keep	read in DIRSURF.cpp with its callers; the name fits
+method:CDDSurface::Unlock	method	CDDSurface::Unlock	include/DDrawMgr/DDSurface.h	53	ours			not judged: library object	d9f0ac47f317	keep	wraps the IDirectDrawSurface call of the name; the result is an HRESULT where it returns one
+method:CDDSurface::WaitFlip	method	CDDSurface::WaitFlip	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	rename:WaitForFlip	spins on GetFlipStatus
+struct:PidHeader	struct	PidHeader	include/DDrawMgr/DDSurface.h	19	ours			not judged: no destructor or default constructor has a jump	52d21280fa83	keep	the words in front of the pixels; fits CDib::InitPid too
+typedef:PidFlags	typedef	PidFlags	include/DDrawMgr/DDSurface.h	6	ours				d52ceda446fd	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
+file:DDSurfaceCaps.h	file	DDSurfaceCaps.h	include/DDrawMgr/DDSurfaceCaps.h	3	ours				e6bf347849ed	pending	
+function:SurfaceCaps	function	SurfaceCaps	include/DDrawMgr/DDSurfaceCaps.h	4	ours			not judged: no retail address	d18d8a64d893	pending	
+file:DDrawPaletteRegistry.h	file	DDrawPaletteRegistry.h	include/DDrawMgr/DDrawPaletteRegistry.h	5	ours				6f6fdbcf748c	keep	named for the class it holds
+class:CDDrawPaletteRegistry	class	CDDrawPaletteRegistry	include/DDrawMgr/DDrawPaletteRegistry.h	15	ours			not judged: no destructor or default constructor has a jump	b4d12f35b7a1	todo	one of CWap's managers, which are C<X>Mgr with Get<X>; library object, its own name is not recoverable
+field:CDDrawPaletteRegistry::m_activePalette	field	CDDrawPaletteRegistry::m_activePalette	include/DDrawMgr/DDrawPaletteRegistry.h	8	ours				75770b5735f2	keep	fits every use
+field:CDDrawPaletteRegistry::m_palettesByName	field	CDDrawPaletteRegistry::m_palettesByName	include/DDrawMgr/DDrawPaletteRegistry.h	21	ours				75770b5735f2	keep	fits every use
+field:CDDrawPaletteRegistry::m_reservedMap2	field	CDDrawPaletteRegistry::m_reservedMap2	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours				75770b5735f2	todo	built and destroyed, used by nothing
+field:CDDrawPaletteRegistry::m_reservedMap3	field	CDDrawPaletteRegistry::m_reservedMap3	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours				75770b5735f2	todo	built and destroyed, used by nothing
+method:CDDrawPaletteRegistry::ClearPalettes	method	CDDrawPaletteRegistry::ClearPalettes	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours			not judged: library object	df6d5438117b	keep	read in DDrawSurfacePair.cpp; the name fits
+method:CDDrawPaletteRegistry::CreatePaletteFromRgb	method	CDDrawPaletteRegistry::CreatePaletteFromRgb	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours			not judged: library object	df6d5438117b	keep	read in DDrawSurfacePair.cpp; the name fits
 method:CDDrawPaletteRegistry::GetType	method	CDDrawPaletteRegistry::GetType	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours			not judged: library object	df6d5438117b	proven	jump table: CImage::GetType with IsValid; the overrides of one virtual
-method:CDDrawPaletteRegistry::IsReady	method	CDDrawPaletteRegistry::IsReady	include/DDrawMgr/DDrawPaletteRegistry.h	1	ours			not judged: library object	df6d5438117b	pending	
+method:CDDrawPaletteRegistry::IsReady	method	CDDrawPaletteRegistry::IsReady	include/DDrawMgr/DDrawPaletteRegistry.h	1	ours			not judged: library object	df6d5438117b	keep	read in DDrawSurfacePair.cpp; the name fits
 method:CDDrawPaletteRegistry::IsValid	method	CDDrawPaletteRegistry::IsValid	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours			not judged: library object	df6d5438117b	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
-method:CDDrawPaletteRegistry::LoadPaletteFromFile	method	CDDrawPaletteRegistry::LoadPaletteFromFile	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours			not judged: library object	df6d5438117b	pending	
-method:CDDrawPaletteRegistry::LoadPaletteFromSource	method	CDDrawPaletteRegistry::LoadPaletteFromSource	include/DDrawMgr/DDrawPaletteRegistry.h	1	ours			not judged: library object	df6d5438117b	pending	
-method:CDDrawPaletteRegistry::LoadPaletteFromTrailingData	method	CDDrawPaletteRegistry::LoadPaletteFromTrailingData	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours			not judged: library object	df6d5438117b	pending	
-method:CDDrawPaletteRegistry::RemovePalette	method	CDDrawPaletteRegistry::RemovePalette	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours			not judged: library object	df6d5438117b	pending	
-method:CDDrawPaletteRegistry::RemovePaletteByName	method	CDDrawPaletteRegistry::RemovePaletteByName	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours			not judged: library object	df6d5438117b	pending	
-method:CDDrawPaletteRegistry::Unload	method	CDDrawPaletteRegistry::Unload	include/DDrawMgr/DDrawPaletteRegistry.h	1	ours			not judged: library object	df6d5438117b	pending	
+method:CDDrawPaletteRegistry::LoadPaletteFromFile	method	CDDrawPaletteRegistry::LoadPaletteFromFile	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours			not judged: library object	df6d5438117b	keep	read in DDrawSurfacePair.cpp; the name fits
+method:CDDrawPaletteRegistry::LoadPaletteFromSource	method	CDDrawPaletteRegistry::LoadPaletteFromSource	include/DDrawMgr/DDrawPaletteRegistry.h	1	ours			not judged: library object	df6d5438117b	rename:LoadPalette	takes a CRezItm
+method:CDDrawPaletteRegistry::LoadPaletteFromTrailingData	method	CDDrawPaletteRegistry::LoadPaletteFromTrailingData	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours			not judged: library object	df6d5438117b	keep	read in DDrawSurfacePair.cpp; the name fits
+method:CDDrawPaletteRegistry::RemovePalette	method	CDDrawPaletteRegistry::RemovePalette	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours			not judged: library object	df6d5438117b	keep	read in DDrawSurfacePair.cpp; the name fits
+method:CDDrawPaletteRegistry::RemovePaletteByName	method	CDDrawPaletteRegistry::RemovePaletteByName	include/DDrawMgr/DDrawPaletteRegistry.h	0	ours			not judged: library object	df6d5438117b	keep	read in DDrawSurfacePair.cpp; the name fits
+method:CDDrawPaletteRegistry::Unload	method	CDDrawPaletteRegistry::Unload	include/DDrawMgr/DDrawPaletteRegistry.h	1	ours			not judged: library object	df6d5438117b	keep	read in DDrawSurfacePair.cpp; the name fits
 file:DDrawPaletteResource.h	file	DDrawPaletteResource.h	include/DDrawMgr/DDrawPaletteResource.h	6	ours				3542f576eaee	pending	
 field:CDDrawPaletteResource::m_palette	field	CDDrawPaletteResource::m_palette	include/DDrawMgr/DDrawPaletteResource.h	11	ours				81bfdd99e5c6	pending	
 method:CDDrawPaletteResource::ApplyToFrontSurface	method	CDDrawPaletteResource::ApplyToFrontSurface	include/DDrawMgr/DDrawPaletteResource.h	0	ours			not judged: library object	9eea6be7d25e	pending	
@@ -386,13 +385,13 @@ method:CDDrawPaletteResource::LoadPaletteFromFile	method	CDDrawPaletteResource::
 method:CDDrawPaletteResource::Unload	method	CDDrawPaletteResource::Unload	include/DDrawMgr/DDrawPaletteResource.h	1	ours			not judged: library object	9eea6be7d25e	pending	
 struct:CDDrawPaletteResource	struct	CDDrawPaletteResource	include/DDrawMgr/DDrawPaletteResource.h	33	ours			not judged: no destructor or default constructor has a jump	294fc64ff0c5	pending	
 file:DDrawPlacedWorker.h	file	DDrawPlacedWorker.h	include/DDrawMgr/DDrawPlacedWorker.h	10	ours				0536c2a7d9be	pending	
-class:CTransientDrawItem	class	CTransientDrawItem	include/DDrawMgr/DDrawPlacedWorker.h	12	ours			not judged: no destructor or default constructor has a jump	e5e5e164b964	pending	
-field:CTransientDrawItem::m_renderPassesRemaining	field	CTransientDrawItem::m_renderPassesRemaining	include/DDrawMgr/DDrawPlacedWorker.h	7	ours				25911b23e012	pending	
-field:CTransientImage::m_image	field	CTransientImage::m_image	include/DDrawMgr/DDrawPlacedWorker.h	8	ours				25911b23e012	pending	
+class:CTransientDrawItem	class	CTransientDrawItem	include/DDrawMgr/DDrawPlacedWorker.h	14	ours			not judged: no destructor or default constructor has a jump	e5e5e164b964	pending	
+field:CTransientDrawItem::m_renderPassesRemaining	field	CTransientDrawItem::m_renderPassesRemaining	include/DDrawMgr/DDrawPlacedWorker.h	3	ours				25911b23e012	pending	
+field:CTransientImage::m_image	field	CTransientImage::m_image	include/DDrawMgr/DDrawPlacedWorker.h	9	ours				25911b23e012	pending	
 field:CTransientPixel::m_pixelValue	field	CTransientPixel::m_pixelValue	include/DDrawMgr/DDrawPlacedWorker.h	5	ours				25911b23e012	pending	
 method:CTransientDrawItem::IsValid	method	CTransientDrawItem::IsValid	include/DDrawMgr/DDrawPlacedWorker.h	0	ours			not judged: library object	7a329786651d	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
 method:CTransientDrawItem::Render	method	CTransientDrawItem::Render	include/DDrawMgr/DDrawPlacedWorker.h	1	ours			not judged: no retail address	7a329786651d	pending	
-method:CTransientDrawItem::SetPosition	method	CTransientDrawItem::SetPosition	include/DDrawMgr/DDrawPlacedWorker.h	0	ours			not judged: library object	7a329786651d	pending	
+method:CTransientDrawItem::SetPosition	method	CTransientDrawItem::SetPosition	include/DDrawMgr/DDrawPlacedWorker.h	4	ours			not judged: library object	7a329786651d	pending	
 method:CTransientImage::GetType	method	CTransientImage::GetType	include/DDrawMgr/DDrawPlacedWorker.h	0	ours			not judged: library object	7a329786651d	pending	
 method:CTransientImage::IsValid	method	CTransientImage::IsValid	include/DDrawMgr/DDrawPlacedWorker.h	0	ours			not judged: library object	7a329786651d	pending	
 method:CTransientImage::PlaceImage	method	CTransientImage::PlaceImage	include/DDrawMgr/DDrawPlacedWorker.h	3	ours			not judged: library object	7a329786651d	pending	
@@ -461,148 +460,148 @@ method:CDDrawShadeBlit::Teardown	method	CDDrawShadeBlit::Teardown	include/DDrawM
 method:CDDrawShadeBlit::WritePidFile	method	CDDrawShadeBlit::WritePidFile	include/DDrawMgr/DDrawShadeBlit.h	1	ours			not judged: library object	c6c21d9c9a3e	keep	read with every reader and writer in the lane; the name fits
 struct:PidWriteHeader	struct	PidWriteHeader	include/DDrawMgr/DDrawShadeBlit.h	4	ours			not judged: no destructor or default constructor has a jump	7ae4e7f923fe	keep	read with every reader and writer in the lane; the name fits
 typedef:ShadeRect	typedef	ShadeRect	include/DDrawMgr/DDrawShadeBlit.h	0	ours				d942319f42a4	rename:RECT	proposal: an alias of tagRECT that only CImage.cpp still uses; drop it there and here
-file:DDrawSubMgrPages.h	file	DDrawSubMgrPages.h	include/DDrawMgr/DDrawSubMgrPages.h	47	ours				64b6f1268ece	pending	
-class:CDDrawFrontSurface	class	CDDrawFrontSurface	include/DDrawMgr/DDrawSubMgrPages.h	14	ours			not judged: no destructor or default constructor has a jump	976ad345e945	pending	
-class:CDisplayBuffers	class	CDisplayBuffers	include/DDrawMgr/DDrawSubMgrPages.h	33	ours			not judged: no destructor or default constructor has a jump	976ad345e945	pending	
-class:CRenderSurface	class	CRenderSurface	include/DDrawMgr/DDrawSubMgrPages.h	28	ours			not judged: no destructor or default constructor has a jump	976ad345e945	pending	
-enum:DDrawPageKind	enum	DDrawPageKind	include/DDrawMgr/DDrawSubMgrPages.h	7	ours				9123f14ad501	pending	
-enumerator:DDrawPageKind::DDRAW_PAGE_BACK	enumerator	DDrawPageKind::DDRAW_PAGE_BACK	include/DDrawMgr/DDrawSubMgrPages.h	9	ours				a664223f16b7	pending	
-enumerator:DDrawPageKind::DDRAW_PAGE_OVERLAY	enumerator	DDrawPageKind::DDRAW_PAGE_OVERLAY	include/DDrawMgr/DDrawSubMgrPages.h	5	ours				a664223f16b7	pending	
-field:CDisplayBuffers::m_backBuffer	field	CDisplayBuffers::m_backBuffer	include/DDrawMgr/DDrawSubMgrPages.h	21	ours				e7f34df1cd4b	pending	
-field:CDisplayBuffers::m_frontSurface	field	CDisplayBuffers::m_frontSurface	include/DDrawMgr/DDrawSubMgrPages.h	20	ours				e7f34df1cd4b	pending	
-field:CDisplayBuffers::m_overlayBuffer	field	CDisplayBuffers::m_overlayBuffer	include/DDrawMgr/DDrawSubMgrPages.h	28	ours				e7f34df1cd4b	pending	
-field:CRenderSurface::m_bpp	field	CRenderSurface::m_bpp	include/DDrawMgr/DDrawSubMgrPages.h	12	ours				e7f34df1cd4b	pending	
-field:CRenderSurface::m_height	field	CRenderSurface::m_height	include/DDrawMgr/DDrawSubMgrPages.h	10	ours				e7f34df1cd4b	pending	
-field:CRenderSurface::m_srcRect	field	CRenderSurface::m_srcRect	include/DDrawMgr/DDrawSubMgrPages.h	14	ours				e7f34df1cd4b	pending	
-field:CRenderSurface::m_surface	field	CRenderSurface::m_surface	include/DDrawMgr/DDrawSubMgrPages.h	60	ours				e7f34df1cd4b	pending	
-field:CRenderSurface::m_width	field	CRenderSurface::m_width	include/DDrawMgr/DDrawSubMgrPages.h	16	ours				e7f34df1cd4b	pending	
+file:DDrawSubMgrPages.h	file	DDrawSubMgrPages.h	include/DDrawMgr/DDrawSubMgrPages.h	47	ours				64b6f1268ece	rename:PageMgr.h	holds the pages and their manager; follows the class
+class:CDDrawFrontSurface	class	CDDrawFrontSurface	include/DDrawMgr/DDrawSubMgrPages.h	13	ours			not judged: no destructor or default constructor has a jump	976ad345e945	rename:CFrontPage	inferred: the third page, beside CVirtPage under CPage; its own name is in no RTTI
+class:CDisplayBuffers	class	CDisplayBuffers	include/DDrawMgr/DDrawSubMgrPages.h	32	ours			not judged: no destructor or default constructor has a jump	976ad345e945	rename:CPageMgr	inferred: holds the three pages, made by CWap beside CDynamicMgr, CLogicMgr, CAniMgr and CSoundMgr; library object, no jump
+class:CRenderSurface	class	CRenderSurface	include/DDrawMgr/DDrawSubMgrPages.h	29	ours			not judged: no destructor or default constructor has a jump	976ad345e945	rename:CPage	proven: Claw's RTTI gives CVirtPage the bases CPage, CWapObj, CObject, and slot 9 of its vtable (1998-01-06, 0x51c114) is this class's first Init, byte for byte
+enum:DDrawPageKind	enum	DDrawPageKind	include/DDrawMgr/DDrawSubMgrPages.h	5	ours				9123f14ad501	keep	the id a page is made with and tests
+enumerator:DDrawPageKind::DDRAW_PAGE_BACK	enumerator	DDrawPageKind::DDRAW_PAGE_BACK	include/DDrawMgr/DDrawSubMgrPages.h	9	ours				a664223f16b7	keep	the id a page is made with and tests
+enumerator:DDrawPageKind::DDRAW_PAGE_FOREIGN_SURFACE	enumerator	DDrawPageKind::DDRAW_PAGE_FOREIGN_SURFACE	include/DDrawMgr/DDrawSubMgrPages.h	1	ours				a664223f16b7	keep	the id a page is made with and tests
+enumerator:DDrawPageKind::DDRAW_PAGE_FRONT	enumerator	DDrawPageKind::DDRAW_PAGE_FRONT	include/DDrawMgr/DDrawSubMgrPages.h	1	ours				a664223f16b7	keep	the id a page is made with and tests
+enumerator:DDrawPageKind::DDRAW_PAGE_OVERLAY	enumerator	DDrawPageKind::DDRAW_PAGE_OVERLAY	include/DDrawMgr/DDrawSubMgrPages.h	5	ours				a664223f16b7	keep	the id a page is made with and tests
+field:CDisplayBuffers::m_backBuffer	field	CDisplayBuffers::m_backBuffer	include/DDrawMgr/DDrawSubMgrPages.h	23	ours				e7f34df1cd4b	rename:m_backPage	a CVirtPage; with GetBackBuffer
+field:CDisplayBuffers::m_frontSurface	field	CDisplayBuffers::m_frontSurface	include/DDrawMgr/DDrawSubMgrPages.h	20	ours				e7f34df1cd4b	rename:m_frontPage	a CDDrawFrontSurface, a page; with GetFrontSurface
+field:CDisplayBuffers::m_overlayBuffer	field	CDisplayBuffers::m_overlayBuffer	include/DDrawMgr/DDrawSubMgrPages.h	26	ours				e7f34df1cd4b	rename:m_overlayPage	a CVirtPage; with GetOverlayBuffer
+field:CRenderSurface::m_bpp	field	CRenderSurface::m_bpp	include/DDrawMgr/DDrawSubMgrPages.h	12	ours				e7f34df1cd4b	keep	read with every reader and writer in the lane; the name fits
+field:CRenderSurface::m_height	field	CRenderSurface::m_height	include/DDrawMgr/DDrawSubMgrPages.h	10	ours				e7f34df1cd4b	keep	read with every reader and writer in the lane; the name fits
+field:CRenderSurface::m_srcRect	field	CRenderSurface::m_srcRect	include/DDrawMgr/DDrawSubMgrPages.h	9	ours				e7f34df1cd4b	keep	read with every reader and writer in the lane; the name fits
+field:CRenderSurface::m_surface	field	CRenderSurface::m_surface	include/DDrawMgr/DDrawSubMgrPages.h	58	ours				e7f34df1cd4b	keep	read with every reader and writer in the lane; the name fits
+field:CRenderSurface::m_width	field	CRenderSurface::m_width	include/DDrawMgr/DDrawSubMgrPages.h	14	ours				e7f34df1cd4b	keep	read with every reader and writer in the lane; the name fits
 method:CDDrawFrontSurface::GetType	method	CDDrawFrontSurface::GetType	include/DDrawMgr/DDrawSubMgrPages.h	0	ours			not judged: library object	1de658061dda	proven	jump table: CImage::GetType with IsValid; the overrides of one virtual
+method:CDDrawFrontSurface::Init	method	CDDrawFrontSurface::Init	include/DDrawMgr/DDrawSubMgrPages.h	1	ours			not judged: library object	1de658061dda	keep	was SetGeometry and Create: the front page creates the device and its surface with it, CVirtPage adds two overloads; Init is what every recovered class of the team calls it (inferred)
 method:CDDrawFrontSurface::IsValid	method	CDDrawFrontSurface::IsValid	include/DDrawMgr/DDrawSubMgrPages.h	0	ours			not judged: library object	1de658061dda	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
-method:CDDrawFrontSurface::SetGeom	method	CDDrawFrontSurface::SetGeom	include/DDrawMgr/DDrawSubMgrPages.h	1	ours			not judged: library object	1de658061dda	pending	
-method:CDDrawFrontSurface::SetGeometry	method	CDDrawFrontSurface::SetGeometry	include/DDrawMgr/DDrawSubMgrPages.h	1	ours			not judged: library object	1de658061dda	pending	
-method:CDDrawFrontSurface::Unload	method	CDDrawFrontSurface::Unload	include/DDrawMgr/DDrawSubMgrPages.h	1	ours			not judged: library object	1de658061dda	pending	
-method:CDisplayBuffers::BltDirtyChildrenEx	method	CDisplayBuffers::BltDirtyChildrenEx	include/DDrawMgr/DDrawSubMgrPages.h	0	ours			not judged: library object	1de658061dda	pending	
-method:CDisplayBuffers::ClearAllPages	method	CDisplayBuffers::ClearAllPages	include/DDrawMgr/DDrawSubMgrPages.h	2	ours			not judged: library object	1de658061dda	pending	
-method:CDisplayBuffers::CopyBackToOverlay	method	CDisplayBuffers::CopyBackToOverlay	include/DDrawMgr/DDrawSubMgrPages.h	7	ours			not judged: library object	1de658061dda	pending	
-method:CDisplayBuffers::CopyFrontToBackBuffers	method	CDisplayBuffers::CopyFrontToBackBuffers	include/DDrawMgr/DDrawSubMgrPages.h	3	ours			not judged: library object	1de658061dda	pending	
-method:CDisplayBuffers::CopyFrontToOverlay	method	CDisplayBuffers::CopyFrontToOverlay	include/DDrawMgr/DDrawSubMgrPages.h	3	ours			not judged: library object	1de658061dda	pending	
-method:CDisplayBuffers::CopyFrontToSurface	method	CDisplayBuffers::CopyFrontToSurface	include/DDrawMgr/DDrawSubMgrPages.h	6	ours			not judged: library object	1de658061dda	pending	
-method:CDisplayBuffers::CopyOverlayToBack	method	CDisplayBuffers::CopyOverlayToBack	include/DDrawMgr/DDrawSubMgrPages.h	9	ours			not judged: library object	1de658061dda	pending	
-method:CDisplayBuffers::CreateChildren	method	CDisplayBuffers::CreateChildren	include/DDrawMgr/DDrawSubMgrPages.h	1	ours			not judged: library object	1de658061dda	pending	
-method:CDisplayBuffers::CreateOverlay	method	CDisplayBuffers::CreateOverlay	include/DDrawMgr/DDrawSubMgrPages.h	5	ours			not judged: library object	1de658061dda	pending	
-method:CDisplayBuffers::FlipAndNotify	method	CDisplayBuffers::FlipAndNotify	include/DDrawMgr/DDrawSubMgrPages.h	0	ours			not judged: library object	1de658061dda	pending	
-method:CDisplayBuffers::GetBackBuffer	method	CDisplayBuffers::GetBackBuffer	include/DDrawMgr/DDrawSubMgrPages.h	74	ours			not judged: no retail address	1de658061dda	pending	
-method:CDisplayBuffers::GetFrontSurface	method	CDisplayBuffers::GetFrontSurface	include/DDrawMgr/DDrawSubMgrPages.h	51	ours			not judged: no retail address	1de658061dda	pending	
-method:CDisplayBuffers::GetOverlayBuffer	method	CDisplayBuffers::GetOverlayBuffer	include/DDrawMgr/DDrawSubMgrPages.h	14	ours			not judged: no retail address	1de658061dda	pending	
+method:CDDrawFrontSurface::Resize	method	CDDrawFrontSurface::Resize	include/DDrawMgr/DDrawSubMgrPages.h	1	ours			not judged: library object	1de658061dda	keep	was SetGeom: makes the surfaces again for another size or depth
+method:CDDrawFrontSurface::RestoreIfLost	method	CDDrawFrontSurface::RestoreIfLost	include/DDrawMgr/DDrawSubMgrPages.h	1	ours			not judged: library object	1de658061dda	keep	fits; the CVirtPage form of the blit is an empty body in retail, called ten times
+method:CDDrawFrontSurface::Unload	method	CDDrawFrontSurface::Unload	include/DDrawMgr/DDrawSubMgrPages.h	1	ours			not judged: library object	1de658061dda	keep	overrides of CWapObj's virtual
+method:CDisplayBuffers::BltDirtyChildrenEx	method	CDisplayBuffers::BltDirtyChildrenEx	include/DDrawMgr/DDrawSubMgrPages.h	0	ours			not judged: library object	1de658061dda	keep	does what it says; read with every caller
+method:CDisplayBuffers::ClearAllPages	method	CDisplayBuffers::ClearAllPages	include/DDrawMgr/DDrawSubMgrPages.h	2	ours			not judged: library object	1de658061dda	keep	does what it says; read with every caller
+method:CDisplayBuffers::CopyBackToOverlay	method	CDisplayBuffers::CopyBackToOverlay	include/DDrawMgr/DDrawSubMgrPages.h	7	ours			not judged: library object	1de658061dda	keep	does what it says; read with every caller
+method:CDisplayBuffers::CopyFrontToBackBuffers	method	CDisplayBuffers::CopyFrontToBackBuffers	include/DDrawMgr/DDrawSubMgrPages.h	3	ours			not judged: library object	1de658061dda	keep	does what it says; read with every caller
+method:CDisplayBuffers::CopyFrontToOverlay	method	CDisplayBuffers::CopyFrontToOverlay	include/DDrawMgr/DDrawSubMgrPages.h	3	ours			not judged: library object	1de658061dda	keep	does what it says; read with every caller
+method:CDisplayBuffers::CopyFrontToSurface	method	CDisplayBuffers::CopyFrontToSurface	include/DDrawMgr/DDrawSubMgrPages.h	9	ours			not judged: library object	1de658061dda	keep	does what it says; read with every caller
+method:CDisplayBuffers::CopyOverlayToBack	method	CDisplayBuffers::CopyOverlayToBack	include/DDrawMgr/DDrawSubMgrPages.h	9	ours			not judged: library object	1de658061dda	keep	does what it says; read with every caller
+method:CDisplayBuffers::CreateOverlay	method	CDisplayBuffers::CreateOverlay	include/DDrawMgr/DDrawSubMgrPages.h	5	ours			not judged: library object	1de658061dda	keep	does what it says; read with every caller
+method:CDisplayBuffers::FlipAndBltDirtyChildren	method	CDisplayBuffers::FlipAndBltDirtyChildren	include/DDrawMgr/DDrawSubMgrPages.h	0	ours			not judged: library object	1de658061dda	keep	does what it says; read with every caller
+method:CDisplayBuffers::GetBackBuffer	method	CDisplayBuffers::GetBackBuffer	include/DDrawMgr/DDrawSubMgrPages.h	74	ours			not judged: no retail address	1de658061dda	rename:GetBackPage	returns the page
+method:CDisplayBuffers::GetFrontSurface	method	CDisplayBuffers::GetFrontSurface	include/DDrawMgr/DDrawSubMgrPages.h	51	ours			not judged: no retail address	1de658061dda	rename:GetFrontPage	returns the page; the surface is its GetSurface()
+method:CDisplayBuffers::GetOverlayBuffer	method	CDisplayBuffers::GetOverlayBuffer	include/DDrawMgr/DDrawSubMgrPages.h	13	ours			not judged: no retail address	1de658061dda	rename:GetOverlayPage	returns the page
 method:CDisplayBuffers::GetType	method	CDisplayBuffers::GetType	include/DDrawMgr/DDrawSubMgrPages.h	0	ours			not judged: library object	1de658061dda	proven	jump table: CImage::GetType with IsValid; the overrides of one virtual
-method:CDisplayBuffers::HasOverlay	method	CDisplayBuffers::HasOverlay	include/DDrawMgr/DDrawSubMgrPages.h	6	ours			not judged: library object	1de658061dda	pending	
+method:CDisplayBuffers::HasOverlay	method	CDisplayBuffers::HasOverlay	include/DDrawMgr/DDrawSubMgrPages.h	8	ours			not judged: library object	1de658061dda	keep	does what it says; read with every caller
+method:CDisplayBuffers::Init	method	CDisplayBuffers::Init	include/DDrawMgr/DDrawSubMgrPages.h	1	ours			not judged: library object	1de658061dda	keep	does what it says; read with every caller
 method:CDisplayBuffers::IsValid	method	CDisplayBuffers::IsValid	include/DDrawMgr/DDrawSubMgrPages.h	1	ours			not judged: library object	1de658061dda	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
-method:CDisplayBuffers::LoadPageImage	method	CDisplayBuffers::LoadPageImage	include/DDrawMgr/DDrawSubMgrPages.h	3	ours			not judged: library object	1de658061dda	pending	
-method:CDisplayBuffers::ResizePages	method	CDisplayBuffers::ResizePages	include/DDrawMgr/DDrawSubMgrPages.h	1	ours			not judged: library object	1de658061dda	pending	
-method:CDisplayBuffers::ResolvePageImage	method	CDisplayBuffers::ResolvePageImage	include/DDrawMgr/DDrawSubMgrPages.h	0	ours			not judged: library object	1de658061dda	pending	
-method:CDisplayBuffers::RestoreLostSurfaces	method	CDisplayBuffers::RestoreLostSurfaces	include/DDrawMgr/DDrawSubMgrPages.h	6	ours			not judged: library object	1de658061dda	pending	
-method:CDisplayBuffers::Unload	method	CDisplayBuffers::Unload	include/DDrawMgr/DDrawSubMgrPages.h	1	ours			not judged: library object	1de658061dda	pending	
-method:CDisplayBuffers::UnloadOverlay	method	CDisplayBuffers::UnloadOverlay	include/DDrawMgr/DDrawSubMgrPages.h	0	ours			not judged: library object	1de658061dda	pending	
-method:CRenderSurface::BlitDirtyRect	method	CRenderSurface::BlitDirtyRect	include/DDrawMgr/DDrawSubMgrPages.h	10	ours			not judged: no retail address	1de658061dda	pending	
-method:CRenderSurface::GetHeight	method	CRenderSurface::GetHeight	include/DDrawMgr/DDrawSubMgrPages.h	15	ours			not judged: no retail address	1de658061dda	pending	
-method:CRenderSurface::GetSurface	method	CRenderSurface::GetSurface	include/DDrawMgr/DDrawSubMgrPages.h	119	ours			not judged: no retail address	1de658061dda	pending	
+method:CDisplayBuffers::LoadPageImage	method	CDisplayBuffers::LoadPageImage	include/DDrawMgr/DDrawSubMgrPages.h	3	ours			not judged: library object	1de658061dda	keep	does what it says; read with every caller
+method:CDisplayBuffers::LoadPageImageFile	method	CDisplayBuffers::LoadPageImageFile	include/DDrawMgr/DDrawSubMgrPages.h	0	ours			not judged: library object	1de658061dda	keep	does what it says; read with every caller
+method:CDisplayBuffers::ResizePages	method	CDisplayBuffers::ResizePages	include/DDrawMgr/DDrawSubMgrPages.h	1	ours			not judged: library object	1de658061dda	keep	does what it says; read with every caller
+method:CDisplayBuffers::RestoreLostSurfaces	method	CDisplayBuffers::RestoreLostSurfaces	include/DDrawMgr/DDrawSubMgrPages.h	6	ours			not judged: library object	1de658061dda	keep	does what it says; read with every caller
+method:CDisplayBuffers::Unload	method	CDisplayBuffers::Unload	include/DDrawMgr/DDrawSubMgrPages.h	1	ours			not judged: library object	1de658061dda	keep	overrides of CWapObj's virtual
+method:CDisplayBuffers::UnloadOverlay	method	CDisplayBuffers::UnloadOverlay	include/DDrawMgr/DDrawSubMgrPages.h	0	ours			not judged: library object	1de658061dda	keep	does what it says; read with every caller
+method:CRenderSurface::BlitDirtyRect	method	CRenderSurface::BlitDirtyRect	include/DDrawMgr/DDrawSubMgrPages.h	10	ours			not judged: no retail address	1de658061dda	keep	fits; the CVirtPage form of the blit is an empty body in retail, called ten times
+method:CRenderSurface::GetHeight	method	CRenderSurface::GetHeight	include/DDrawMgr/DDrawSubMgrPages.h	15	ours			not judged: no retail address	1de658061dda	keep	read with every reader and writer in the lane; the name fits
+method:CRenderSurface::GetSurface	method	CRenderSurface::GetSurface	include/DDrawMgr/DDrawSubMgrPages.h	114	ours			not judged: no retail address	1de658061dda	keep	read with every reader and writer in the lane; the name fits
 method:CRenderSurface::GetType	method	CRenderSurface::GetType	include/DDrawMgr/DDrawSubMgrPages.h	0	ours			not judged: library object	1de658061dda	proven	jump table: CImage::GetType with IsValid; the overrides of one virtual
-method:CRenderSurface::GetWidth	method	CRenderSurface::GetWidth	include/DDrawMgr/DDrawSubMgrPages.h	17	ours			not judged: no retail address	1de658061dda	pending	
-method:CRenderSurface::IsValid	method	CRenderSurface::IsValid	include/DDrawMgr/DDrawSubMgrPages.h	0	ours			not judged: library object	1de658061dda	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
-method:CRenderSurface::RestoreIfLost	method	CRenderSurface::RestoreIfLost	include/DDrawMgr/DDrawSubMgrPages.h	1	ours			not judged: library object	1de658061dda	pending	
-method:CRenderSurface::SetGeom	method	CRenderSurface::SetGeom	include/DDrawMgr/DDrawSubMgrPages.h	2	ours			not judged: library object	1de658061dda	pending	
-method:CRenderSurface::SetGeometry	method	CRenderSurface::SetGeometry	include/DDrawMgr/DDrawSubMgrPages.h	2	ours			not judged: library object	1de658061dda	pending	
-method:CRenderSurface::Unload	method	CRenderSurface::Unload	include/DDrawMgr/DDrawSubMgrPages.h	2	ours			not judged: library object	1de658061dda	pending	
-file:DDrawSubMgrPagesInline.h	file	DDrawSubMgrPagesInline.h	include/DDrawMgr/DDrawSubMgrPagesInline.h	2	ours				d4017813e9b9	pending	
-function:FlipFrontAndRestoreOverlay	function	FlipFrontAndRestoreOverlay	include/DDrawMgr/DDrawSubMgrPagesInline.h	3	ours			not judged: no retail address	bfacd245cfc0	pending	
-file:DDrawSurfaceMgr.h	file	DDrawSurfaceMgr.h	include/DDrawMgr/DDrawSurfaceMgr.h	156	ours				10499d79304a	pending	
+method:CRenderSurface::GetWidth	method	CRenderSurface::GetWidth	include/DDrawMgr/DDrawSubMgrPages.h	17	ours			not judged: no retail address	1de658061dda	keep	read with every reader and writer in the lane; the name fits
+method:CRenderSurface::Init	method	CRenderSurface::Init	include/DDrawMgr/DDrawSubMgrPages.h	2	ours			not judged: library object	1de658061dda	keep	was SetGeometry and Create: the front page creates the device and its surface with it, CVirtPage adds two overloads; Init is what every recovered class of the team calls it (inferred)
+method:CRenderSurface::IsValid	method	CRenderSurface::IsValid	include/DDrawMgr/DDrawSubMgrPages.h	2	ours			not judged: library object	1de658061dda	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
+method:CRenderSurface::Resize	method	CRenderSurface::Resize	include/DDrawMgr/DDrawSubMgrPages.h	2	ours			not judged: library object	1de658061dda	keep	was SetGeom: makes the surfaces again for another size or depth
+method:CRenderSurface::Unload	method	CRenderSurface::Unload	include/DDrawMgr/DDrawSubMgrPages.h	2	ours			not judged: library object	1de658061dda	keep	overrides of CWapObj's virtual
+file:DDrawSubMgrPagesInline.h	file	DDrawSubMgrPagesInline.h	include/DDrawMgr/DDrawSubMgrPagesInline.h	2	ours				d4017813e9b9	rename:PageMgrInline.h	follows DDrawSubMgrPages.h
+function:FlipFrontAndRestoreOverlay	function	FlipFrontAndRestoreOverlay	include/DDrawMgr/DDrawSubMgrPagesInline.h	3	ours			not judged: no retail address	bfacd245cfc0	rename:FlipPages	proposal: an inline member of CDisplayBuffers; the overlay is copied to the back buffer, not restored
+file:DDrawSurfaceMgr.h	file	DDrawSurfaceMgr.h	include/DDrawMgr/DDrawSurfaceMgr.h	156	ours				10499d79304a	rename:Wap.h	holds CWap
 class:CWap	class	CWap	include/DDrawMgr/DDrawSurfaceMgr.h	195	ours			not judged: no destructor or default constructor has a jump	df2efcca98cc	proven	jump table: 17 slots, Init of the status bar items, of CGruntzStatusBar and of CGruntMgr, the four LoadObject... of CInitLevel
-enumerator:SURFACEMGR_CONSUME_ANIMATION_EVENTS	enumerator	SURFACEMGR_CONSUME_ANIMATION_EVENTS	include/DDrawMgr/DDrawSurfaceMgr.h	3	ours				88a50507f0c0	pending	
-enumerator:SURFACEMGR_DIRECT_OBJECT_MOVEMENT	enumerator	SURFACEMGR_DIRECT_OBJECT_MOVEMENT	include/DDrawMgr/DDrawSurfaceMgr.h	3	ours				88a50507f0c0	pending	
-enumerator:SURFACEMGR_DISABLE_SOUND	enumerator	SURFACEMGR_DISABLE_SOUND	include/DDrawMgr/DDrawSurfaceMgr.h	3	ours				88a50507f0c0	pending	
-enumerator:SURFACEMGR_EMULATION_ONLY	enumerator	SURFACEMGR_EMULATION_ONLY	include/DDrawMgr/DDrawSurfaceMgr.h	2	ours				88a50507f0c0	pending	
-enumerator:SURFACEMGR_REQUIRE_SOUND	enumerator	SURFACEMGR_REQUIRE_SOUND	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours				88a50507f0c0	pending	
-enumerator:SURFACEMGR_SINGLE_FRAME_IMAGE_SETS	enumerator	SURFACEMGR_SINGLE_FRAME_IMAGE_SETS	include/DDrawMgr/DDrawSurfaceMgr.h	2	ours				88a50507f0c0	pending	
-enumerator:SURFACEMGR_SKIP_OVERLAY	enumerator	SURFACEMGR_SKIP_OVERLAY	include/DDrawMgr/DDrawSurfaceMgr.h	5	ours				88a50507f0c0	pending	
-enumerator:SURFACEMGR_SOUND_PRIORITY	enumerator	SURFACEMGR_SOUND_PRIORITY	include/DDrawMgr/DDrawSurfaceMgr.h	3	ours				88a50507f0c0	pending	
-enumerator:SURFACEMGR_TRIPLE_BUFFER	enumerator	SURFACEMGR_TRIPLE_BUFFER	include/DDrawMgr/DDrawSurfaceMgr.h	4	ours				88a50507f0c0	pending	
-field:CSnapshotHeader::m_childCount	field	CSnapshotHeader::m_childCount	include/DDrawMgr/DDrawSurfaceMgr.h	3	ours				345965b40bea	pending	
-field:CSnapshotHeader::m_day	field	CSnapshotHeader::m_day	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours				345965b40bea	pending	
-field:CSnapshotHeader::m_month	field	CSnapshotHeader::m_month	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours				345965b40bea	pending	
-field:CSnapshotHeader::m_name	field	CSnapshotHeader::m_name	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours				345965b40bea	pending	
-field:CSnapshotHeader::m_objIdCounter	field	CSnapshotHeader::m_objIdCounter	include/DDrawMgr/DDrawSurfaceMgr.h	2	ours				345965b40bea	pending	
-field:CSnapshotHeader::m_reserved118	field	CSnapshotHeader::m_reserved118	include/DDrawMgr/DDrawSurfaceMgr.h	0	ours		address-name		2ee050825c7e	pending	
-field:CSnapshotHeader::m_version	field	CSnapshotHeader::m_version	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours				345965b40bea	pending	
-field:CSnapshotHeader::m_year	field	CSnapshotHeader::m_year	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours				345965b40bea	pending	
-field:CWap::m_animRegistry	field	CWap::m_animRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	12	ours				345965b40bea	pending	
-field:CWap::m_childGroup	field	CWap::m_childGroup	include/DDrawMgr/DDrawSurfaceMgr.h	17	ours				345965b40bea	pending	
-field:CWap::m_deviceManager	field	CWap::m_deviceManager	include/DDrawMgr/DDrawSurfaceMgr.h	4	ours				345965b40bea	pending	
-field:CWap::m_displayBuffers	field	CWap::m_displayBuffers	include/DDrawMgr/DDrawSurfaceMgr.h	9	ours				345965b40bea	pending	
-field:CWap::m_flags	field	CWap::m_flags	include/DDrawMgr/DDrawSurfaceMgr.h	10	ours				345965b40bea	pending	
-field:CWap::m_hWnd	field	CWap::m_hWnd	include/DDrawMgr/DDrawSurfaceMgr.h	4	ours				345965b40bea	pending	
-field:CWap::m_imageRegistry	field	CWap::m_imageRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	7	ours				345965b40bea	pending	
-field:CWap::m_lastError	field	CWap::m_lastError	include/DDrawMgr/DDrawSurfaceMgr.h	4	ours				345965b40bea	pending	
-field:CWap::m_level	field	CWap::m_level	include/DDrawMgr/DDrawSurfaceMgr.h	108	ours				345965b40bea	pending	
-field:CWap::m_logicRegistry	field	CWap::m_logicRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	6	ours				345965b40bea	pending	
-field:CWap::m_paletteRegistry	field	CWap::m_paletteRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	8	ours				345965b40bea	pending	
-field:CWap::m_serializationCallback	field	CWap::m_serializationCallback	include/DDrawMgr/DDrawSurfaceMgr.h	2	ours				345965b40bea	pending	
-field:CWap::m_soundRegistry	field	CWap::m_soundRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	8	ours				345965b40bea	pending	
-field:CWap::m_soundStream	field	CWap::m_soundStream	include/DDrawMgr/DDrawSurfaceMgr.h	16	ours				345965b40bea	pending	
-field:CWap::m_transientDrawList	field	CWap::m_transientDrawList	include/DDrawMgr/DDrawSurfaceMgr.h	11	ours				345965b40bea	pending	
-function:SetSurfaceRestoreHandler	function	SetSurfaceRestoreHandler	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours			not judged: library object	7d631572c250	pending	
-method:CWap::ChildGroup	method	CWap::ChildGroup	include/DDrawMgr/DDrawSurfaceMgr.h	182	ours			not judged: no retail address	cf0a8494f607	pending	
-method:CWap::Cleanup	method	CWap::Cleanup	include/DDrawMgr/DDrawSurfaceMgr.h	2	ours			not judged: library object	cf0a8494f607	pending	
-method:CWap::DispatchSerializationCallback	method	CWap::DispatchSerializationCallback	include/DDrawMgr/DDrawSurfaceMgr.h	2	ours			not judged: library object	cf0a8494f607	pending	
-method:CWap::EnsureSoundInitialized	method	CWap::EnsureSoundInitialized	include/DDrawMgr/DDrawSurfaceMgr.h	0	ours			not judged: library object	cf0a8494f607	pending	
-method:CWap::FindFrame	method	CWap::FindFrame	include/DDrawMgr/DDrawSurfaceMgr.h	37	ours			not judged: no retail address	cf0a8494f607	pending	
-method:CWap::FindImageSet	method	CWap::FindImageSet	include/DDrawMgr/DDrawSurfaceMgr.h	48	ours			not judged: no retail address	cf0a8494f607	pending	
-method:CWap::GetAnimationRegistry	method	CWap::GetAnimationRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	220	ours			not judged: no retail address	cf0a8494f607	pending	
-method:CWap::GetDeviceManager	method	CWap::GetDeviceManager	include/DDrawMgr/DDrawSurfaceMgr.h	48	ours			not judged: no retail address	cf0a8494f607	pending	
-method:CWap::GetDisplayBuffers	method	CWap::GetDisplayBuffers	include/DDrawMgr/DDrawSurfaceMgr.h	181	ours			not judged: no retail address	cf0a8494f607	pending	
-method:CWap::GetImageRegistry	method	CWap::GetImageRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	85	ours			not judged: no retail address	cf0a8494f607	pending	
-method:CWap::GetLevel	method	CWap::GetLevel	include/DDrawMgr/DDrawSurfaceMgr.h	206	ours			not judged: no retail address	cf0a8494f607	pending	
-method:CWap::GetLogicRegistry	method	CWap::GetLogicRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	100	ours			not judged: no retail address	cf0a8494f607	pending	
-method:CWap::GetSoundStream	method	CWap::GetSoundStream	include/DDrawMgr/DDrawSurfaceMgr.h	20	ours			not judged: no retail address	cf0a8494f607	pending	
-method:CWap::Init	method	CWap::Init	include/DDrawMgr/DDrawSurfaceMgr.h	2	ours			not judged: library object	cf0a8494f607	pending	renamed from CCommandMgr::SetManager. retail's jump table (gruntz verify thunk-order): CCommandMgr::Init(CGruntzMgr*) fits (0.3 percent)
-method:CWap::InvokeSerializationCallback	method	CWap::InvokeSerializationCallback	include/DDrawMgr/DDrawSurfaceMgr.h	8	ours			not judged: no retail address	cf0a8494f607	pending	
-method:CWap::IsReady	method	CWap::IsReady	include/DDrawMgr/DDrawSurfaceMgr.h	0	ours			not judged: library object	cf0a8494f607	pending	
-method:CWap::LoadSnapshot	method	CWap::LoadSnapshot	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours			not judged: library object	cf0a8494f607	pending	
-method:CWap::SaveSnapshot	method	CWap::SaveSnapshot	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours			not judged: library object	cf0a8494f607	pending	
-method:CWap::SerializationCallback	method	CWap::SerializationCallback	include/DDrawMgr/DDrawSurfaceMgr.h	4	ours			not judged: no retail address	cf0a8494f607	pending	
-method:CWap::SetDimensions	method	CWap::SetDimensions	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours			not judged: library object	cf0a8494f607	pending	
-method:CWap::SetInitError	method	CWap::SetInitError	include/DDrawMgr/DDrawSurfaceMgr.h	25	ours			not judged: no retail address	cf0a8494f607	pending	
-method:CWap::SetRestoreHandler	method	CWap::SetRestoreHandler	include/DDrawMgr/DDrawSurfaceMgr.h	3	ours			not judged: library object	cf0a8494f607	pending	
-method:CWap::SetSerializationCallback	method	CWap::SetSerializationCallback	include/DDrawMgr/DDrawSurfaceMgr.h	4	ours			not judged: no retail address	cf0a8494f607	pending	
-method:CWap::ShutdownSound	method	CWap::ShutdownSound	include/DDrawMgr/DDrawSurfaceMgr.h	0	ours			not judged: library object	cf0a8494f607	pending	
-method:CWap::SoundRegistry	method	CWap::SoundRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	337	ours			not judged: no retail address	cf0a8494f607	pending	
-struct:CSnapshotHeader	struct	CSnapshotHeader	include/DDrawMgr/DDrawSurfaceMgr.h	4	ours			not judged: no destructor or default constructor has a jump	0eaddd15e1ed	pending	
-typedef:DDrawSurfaceMgrFlags	typedef	DDrawSurfaceMgrFlags	include/DDrawMgr/DDrawSurfaceMgr.h	11	ours				c611e7cd2658	pending	
-typedef:SurfaceRestoreFn	typedef	SurfaceRestoreFn	include/DDrawMgr/DDrawSurfaceMgr.h	5	ours				c611e7cd2658	pending	
-typedef:WorldSerializationCallback	typedef	WorldSerializationCallback	include/DDrawMgr/DDrawSurfaceMgr.h	7	ours				c611e7cd2658	pending	
+enumerator:SURFACEMGR_CONSUME_ANIMATION_EVENTS	enumerator	SURFACEMGR_CONSUME_ANIMATION_EVENTS	include/DDrawMgr/DDrawSurfaceMgr.h	3	ours				88a50507f0c0	rename:WAP_CONSUME_ANIMATION_EVENTS	the flags of CWap::Init; follows the class
+enumerator:SURFACEMGR_DIRECT_OBJECT_MOVEMENT	enumerator	SURFACEMGR_DIRECT_OBJECT_MOVEMENT	include/DDrawMgr/DDrawSurfaceMgr.h	3	ours				88a50507f0c0	rename:WAP_DIRECT_OBJECT_MOVEMENT	the flags of CWap::Init; follows the class
+enumerator:SURFACEMGR_DISABLE_SOUND	enumerator	SURFACEMGR_DISABLE_SOUND	include/DDrawMgr/DDrawSurfaceMgr.h	3	ours				88a50507f0c0	rename:WAP_DISABLE_SOUND	the flags of CWap::Init; follows the class
+enumerator:SURFACEMGR_EMULATION_ONLY	enumerator	SURFACEMGR_EMULATION_ONLY	include/DDrawMgr/DDrawSurfaceMgr.h	2	ours				88a50507f0c0	rename:WAP_EMULATION_ONLY	the flags of CWap::Init; follows the class
+enumerator:SURFACEMGR_REQUIRE_SOUND	enumerator	SURFACEMGR_REQUIRE_SOUND	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours				88a50507f0c0	rename:WAP_REQUIRE_SOUND	the flags of CWap::Init; follows the class
+enumerator:SURFACEMGR_SINGLE_FRAME_IMAGE_SETS	enumerator	SURFACEMGR_SINGLE_FRAME_IMAGE_SETS	include/DDrawMgr/DDrawSurfaceMgr.h	2	ours				88a50507f0c0	rename:WAP_SINGLE_FRAME_IMAGE_SETS	the flags of CWap::Init; follows the class
+enumerator:SURFACEMGR_SKIP_OVERLAY	enumerator	SURFACEMGR_SKIP_OVERLAY	include/DDrawMgr/DDrawSurfaceMgr.h	5	ours				88a50507f0c0	rename:WAP_SKIP_OVERLAY	the flags of CWap::Init; follows the class
+enumerator:SURFACEMGR_SOUND_PRIORITY	enumerator	SURFACEMGR_SOUND_PRIORITY	include/DDrawMgr/DDrawSurfaceMgr.h	3	ours				88a50507f0c0	rename:WAP_SOUND_PRIORITY	the flags of CWap::Init; follows the class
+enumerator:SURFACEMGR_TRIPLE_BUFFER	enumerator	SURFACEMGR_TRIPLE_BUFFER	include/DDrawMgr/DDrawSurfaceMgr.h	4	ours				88a50507f0c0	rename:WAP_TRIPLE_BUFFER	the flags of CWap::Init; follows the class
+field:CSnapshotHeader::m_childCount	field	CSnapshotHeader::m_childCount	include/DDrawMgr/DDrawSurfaceMgr.h	3	ours				345965b40bea	keep	written by SaveSnapshot and read by LoadSnapshot as named
+field:CSnapshotHeader::m_day	field	CSnapshotHeader::m_day	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours				345965b40bea	keep	written by SaveSnapshot and read by LoadSnapshot as named
+field:CSnapshotHeader::m_month	field	CSnapshotHeader::m_month	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours				345965b40bea	keep	written by SaveSnapshot and read by LoadSnapshot as named
+field:CSnapshotHeader::m_name	field	CSnapshotHeader::m_name	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours				345965b40bea	keep	written by SaveSnapshot and read by LoadSnapshot as named
+field:CSnapshotHeader::m_objIdCounter	field	CSnapshotHeader::m_objIdCounter	include/DDrawMgr/DDrawSurfaceMgr.h	2	ours				345965b40bea	keep	written by SaveSnapshot and read by LoadSnapshot as named
+field:CSnapshotHeader::m_reserved	field	CSnapshotHeader::m_reserved	include/DDrawMgr/DDrawSurfaceMgr.h	0	ours				345965b40bea	todo	zeroed and written; no reader
+field:CSnapshotHeader::m_version	field	CSnapshotHeader::m_version	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours				345965b40bea	keep	written by SaveSnapshot and read by LoadSnapshot as named
+field:CSnapshotHeader::m_year	field	CSnapshotHeader::m_year	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours				345965b40bea	keep	written by SaveSnapshot and read by LoadSnapshot as named
+field:CWap::m_animRegistry	field	CWap::m_animRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	12	ours				345965b40bea	rename:m_aniMgr	a CAniMgr
+field:CWap::m_childGroup	field	CWap::m_childGroup	include/DDrawMgr/DDrawSurfaceMgr.h	8	ours				345965b40bea	rename:m_dynamicMgr	a CDynamicMgr
+field:CWap::m_deviceManager	field	CWap::m_deviceManager	include/DDrawMgr/DDrawSurfaceMgr.h	4	ours				345965b40bea	rename:m_directDrawMgr	a CDirectDrawMgr
+field:CWap::m_displayBuffers	field	CWap::m_displayBuffers	include/DDrawMgr/DDrawSurfaceMgr.h	10	ours				345965b40bea	rename:m_pageMgr	follows the class
+field:CWap::m_flags	field	CWap::m_flags	include/DDrawMgr/DDrawSurfaceMgr.h	10	ours				345965b40bea	keep	fits its type and its readers
+field:CWap::m_hWnd	field	CWap::m_hWnd	include/DDrawMgr/DDrawSurfaceMgr.h	4	ours				345965b40bea	keep	fits its type and its readers
+field:CWap::m_imageRegistry	field	CWap::m_imageRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	7	ours				345965b40bea	keep	fits its type and its readers
+field:CWap::m_lastError	field	CWap::m_lastError	include/DDrawMgr/DDrawSurfaceMgr.h	4	ours				345965b40bea	keep	fits its type and its readers
+field:CWap::m_level	field	CWap::m_level	include/DDrawMgr/DDrawSurfaceMgr.h	108	ours				345965b40bea	keep	fits its type and its readers
+field:CWap::m_logicRegistry	field	CWap::m_logicRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	6	ours				345965b40bea	rename:m_logicMgr	a CLogicMgr
+field:CWap::m_paletteRegistry	field	CWap::m_paletteRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	8	ours				345965b40bea	keep	fits its type and its readers
+field:CWap::m_serializationCallback	field	CWap::m_serializationCallback	include/DDrawMgr/DDrawSurfaceMgr.h	3	ours				345965b40bea	keep	fits its type and its readers
+field:CWap::m_soundRegistry	field	CWap::m_soundRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	8	ours				345965b40bea	rename:m_soundMgr	a CSoundMgr
+field:CWap::m_soundStream	field	CWap::m_soundStream	include/DDrawMgr/DDrawSurfaceMgr.h	16	ours				345965b40bea	keep	fits its type and its readers
+field:CWap::m_transientDrawList	field	CWap::m_transientDrawList	include/DDrawMgr/DDrawSurfaceMgr.h	11	ours				345965b40bea	keep	fits its type and its readers
+function:SetSurfaceRestoreHandler	function	SetSurfaceRestoreHandler	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours			not judged: library object	7d631572c250	keep	fits
+method:CWap::ChildGroup	method	CWap::ChildGroup	include/DDrawMgr/DDrawSurfaceMgr.h	190	ours			not judged: no retail address	cf0a8494f607	rename:GetDynamicMgr	returns the CDynamicMgr
+method:CWap::Cleanup	method	CWap::Cleanup	include/DDrawMgr/DDrawSurfaceMgr.h	2	ours			not judged: library object	cf0a8494f607	rename:Term	inferred: the virtual behind Init that undoes it; the managers have Init and Term. One call outside the lane, GruntzMgr.cpp
+method:CWap::DispatchSerializationCallback	method	CWap::DispatchSerializationCallback	include/DDrawMgr/DDrawSurfaceMgr.h	10	ours			not judged: library object	cf0a8494f607	keep	read with every caller; the name fits
+method:CWap::EnsureSoundInitialized	method	CWap::EnsureSoundInitialized	include/DDrawMgr/DDrawSurfaceMgr.h	0	ours			not judged: library object	cf0a8494f607	keep	read with every caller; the name fits
+method:CWap::FindFrame	method	CWap::FindFrame	include/DDrawMgr/DDrawSurfaceMgr.h	38	ours			not judged: no retail address	cf0a8494f607	keep	read with every caller; the name fits
+method:CWap::FindImageSet	method	CWap::FindImageSet	include/DDrawMgr/DDrawSurfaceMgr.h	47	ours			not judged: no retail address	cf0a8494f607	keep	read with every caller; the name fits
+method:CWap::GetAnimationRegistry	method	CWap::GetAnimationRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	220	ours			not judged: no retail address	cf0a8494f607	rename:GetAniMgr	returns the CAniMgr
+method:CWap::GetDeviceManager	method	CWap::GetDeviceManager	include/DDrawMgr/DDrawSurfaceMgr.h	48	ours			not judged: no retail address	cf0a8494f607	rename:GetDirectDrawMgr	returns the CDirectDrawMgr
+method:CWap::GetDisplayBuffers	method	CWap::GetDisplayBuffers	include/DDrawMgr/DDrawSurfaceMgr.h	181	ours			not judged: no retail address	cf0a8494f607	rename:GetPageMgr	follows the class
+method:CWap::GetImageRegistry	method	CWap::GetImageRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	85	ours			not judged: no retail address	cf0a8494f607	keep	read with every caller; the name fits
+method:CWap::GetLevel	method	CWap::GetLevel	include/DDrawMgr/DDrawSurfaceMgr.h	206	ours			not judged: no retail address	cf0a8494f607	keep	read with every caller; the name fits
+method:CWap::GetLogicRegistry	method	CWap::GetLogicRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	100	ours			not judged: no retail address	cf0a8494f607	rename:GetLogicMgr	returns the CLogicMgr
+method:CWap::GetSoundStream	method	CWap::GetSoundStream	include/DDrawMgr/DDrawSurfaceMgr.h	20	ours			not judged: no retail address	cf0a8494f607	keep	read with every caller; the name fits
+method:CWap::Init	method	CWap::Init	include/DDrawMgr/DDrawSurfaceMgr.h	2	ours			not judged: library object	cf0a8494f607	keep	read with every caller; the name fits
+method:CWap::IsValid	method	CWap::IsValid	include/DDrawMgr/DDrawSurfaceMgr.h	0	ours			not judged: library object	cf0a8494f607	keep	read with every caller; the name fits
+method:CWap::LoadSnapshot	method	CWap::LoadSnapshot	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours			not judged: library object	cf0a8494f607	keep	read with every caller; the name fits
+method:CWap::LoadSnapshotHeader	method	CWap::LoadSnapshotHeader	include/DDrawMgr/DDrawSurfaceMgr.h	0	ours			not judged: library object	cf0a8494f607	keep	read with every caller; the name fits
+method:CWap::SaveSnapshot	method	CWap::SaveSnapshot	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours			not judged: library object	cf0a8494f607	keep	read with every caller; the name fits
+method:CWap::SetDimensions	method	CWap::SetDimensions	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours			not judged: library object	cf0a8494f607	keep	read with every caller; the name fits
+method:CWap::SetInitError	method	CWap::SetInitError	include/DDrawMgr/DDrawSurfaceMgr.h	25	ours			not judged: no retail address	cf0a8494f607	keep	read with every caller; the name fits
+method:CWap::SetRestoreHandler	method	CWap::SetRestoreHandler	include/DDrawMgr/DDrawSurfaceMgr.h	3	ours			not judged: library object	cf0a8494f607	keep	read with every caller; the name fits
+method:CWap::SetSerializationCallback	method	CWap::SetSerializationCallback	include/DDrawMgr/DDrawSurfaceMgr.h	4	ours			not judged: no retail address	cf0a8494f607	keep	read with every caller; the name fits
+method:CWap::ShutdownSound	method	CWap::ShutdownSound	include/DDrawMgr/DDrawSurfaceMgr.h	0	ours			not judged: library object	cf0a8494f607	keep	read with every caller; the name fits
+method:CWap::SoundRegistry	method	CWap::SoundRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	337	ours			not judged: no retail address	cf0a8494f607	rename:GetSoundMgr	returns the CSoundMgr
+struct:CSnapshotHeader	struct	CSnapshotHeader	include/DDrawMgr/DDrawSurfaceMgr.h	5	ours			not judged: no destructor or default constructor has a jump	0eaddd15e1ed	keep	written by SaveSnapshot and read by LoadSnapshot as named
+typedef:DDrawSurfaceMgrFlags	typedef	DDrawSurfaceMgrFlags	include/DDrawMgr/DDrawSurfaceMgr.h	2	ours				c611e7cd2658	rename:WapFlags	the flags of CWap::Init; follows the class
+typedef:SurfaceRestoreFn	typedef	SurfaceRestoreFn	include/DDrawMgr/DDrawSurfaceMgr.h	5	ours				c611e7cd2658	keep	fits
+typedef:WorldSerializationCallback	typedef	WorldSerializationCallback	include/DDrawMgr/DDrawSurfaceMgr.h	6	ours				c611e7cd2658	keep	fits
 file:DDrawSurfaceMgrInline.h	file	DDrawSurfaceMgrInline.h	include/DDrawMgr/DDrawSurfaceMgrInline.h	1	ours				4a58634e1dbe	keep	inline members of the classes CWap owns
-file:DDrawSurfacePair.h	file	DDrawSurfacePair.h	include/DDrawMgr/DDrawSurfacePair.h	34	ours				24313a8326be	pending	
-class:CVirtPage	class	CVirtPage	include/DDrawMgr/DDrawSurfacePair.h	216	ours			not judged: no destructor or default constructor has a jump	0ef834acede4	keep	inferred: jump table, Draw of CLevelTimer, CMiniMap and CGruntzChatBox, protected CPlay::DrawCursor(CVirtPage*); Claw's RTTI names a CVirtPage
-enumerator:RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW	enumerator	RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW	include/DDrawMgr/DDrawSurfacePair.h	6	ours				5c3599d8b64d	pending	
-enumerator:RENDER_BUFFER_SYSTEM_MEMORY	enumerator	RENDER_BUFFER_SYSTEM_MEMORY	include/DDrawMgr/DDrawSurfacePair.h	5	ours				5c3599d8b64d	pending	
-field:CVirtPage::m_ownsSurface	field	CVirtPage::m_ownsSurface	include/DDrawMgr/DDrawSurfacePair.h	4	ours				19e2cca45b54	pending	
-macro:COPY_RENDER_BUFFER	macro	COPY_RENDER_BUFFER	include/DDrawMgr/DDrawSurfacePair.h	5	ours				dbbe4755b140	pending	
-method:CVirtPage::BlitDirtyRect	method	CVirtPage::BlitDirtyRect	include/DDrawMgr/DDrawSurfacePair.h	10	ours			not judged: library object	8a5dc62c5fb7	pending	
-method:CVirtPage::CopyFrom	method	CVirtPage::CopyFrom	include/DDrawMgr/DDrawSurfacePair.h	1	ours			out	8a5dc62c5fb7	pending	
-method:CVirtPage::Create	method	CVirtPage::Create	include/DDrawMgr/DDrawSurfacePair.h	3	ours			not judged: library object	8a5dc62c5fb7	pending	
-method:CVirtPage::DrawBox	method	CVirtPage::DrawBox	include/DDrawMgr/DDrawSurfacePair.h	3	ours			not judged: library object	8a5dc62c5fb7	pending	
-method:CVirtPage::DrawCount	method	CVirtPage::DrawCount	include/DDrawMgr/DDrawSurfacePair.h	1	ours			not judged: library object	8a5dc62c5fb7	pending	
-method:CVirtPage::DrawCross	method	CVirtPage::DrawCross	include/DDrawMgr/DDrawSurfacePair.h	1	ours			not judged: library object	8a5dc62c5fb7	pending	
-method:CVirtPage::DrawLabel	method	CVirtPage::DrawLabel	include/DDrawMgr/DDrawSurfacePair.h	4	ours			not judged: library object	8a5dc62c5fb7	pending	
+file:DDrawSurfacePair.h	file	DDrawSurfacePair.h	include/DDrawMgr/DDrawSurfacePair.h	34	ours				24313a8326be	rename:VirtPage.h	holds CVirtPage
+class:CVirtPage	class	CVirtPage	include/DDrawMgr/DDrawSurfacePair.h	211	ours			not judged: no destructor or default constructor has a jump	0ef834acede4	keep	inferred: jump table, Draw of CLevelTimer, CMiniMap and CGruntzChatBox, protected CPlay::DrawCursor(CVirtPage*); Claw's RTTI names a CVirtPage
+enumerator:RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW	enumerator	RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW	include/DDrawMgr/DDrawSurfacePair.h	6	ours				5c3599d8b64d	keep	the flags of CVirtPage::Init
+enumerator:RENDER_BUFFER_SYSTEM_MEMORY	enumerator	RENDER_BUFFER_SYSTEM_MEMORY	include/DDrawMgr/DDrawSurfacePair.h	5	ours				5c3599d8b64d	keep	the flags of CVirtPage::Init
+field:CVirtPage::m_ownsSurface	field	CVirtPage::m_ownsSurface	include/DDrawMgr/DDrawSurfacePair.h	4	ours				19e2cca45b54	keep	Unload releases the surface only with it
+function:CopyPage	function	CopyPage	include/DDrawMgr/DDrawSurfacePair.h	6	ours			not judged: no retail address	5635b6f4c11d	keep	the body of CVirtPage::Copy until that is the inline member it was
+method:CVirtPage::BlitDirtyRect	method	CVirtPage::BlitDirtyRect	include/DDrawMgr/DDrawSurfacePair.h	10	ours			not judged: library object	8a5dc62c5fb7	keep	fits; the CVirtPage form of the blit is an empty body in retail, called ten times
+method:CVirtPage::Copy	method	CVirtPage::Copy	include/DDrawMgr/DDrawSurfacePair.h	1	ours			fits	8a5dc62c5fb7	keep	read with every caller; the name fits
+method:CVirtPage::DrawBox	method	CVirtPage::DrawBox	include/DDrawMgr/DDrawSurfacePair.h	3	ours			not judged: library object	8a5dc62c5fb7	keep	read with every caller; the name fits
+method:CVirtPage::DrawCount	method	CVirtPage::DrawCount	include/DDrawMgr/DDrawSurfacePair.h	1	ours			not judged: library object	8a5dc62c5fb7	keep	read with every caller; the name fits
+method:CVirtPage::DrawCross	method	CVirtPage::DrawCross	include/DDrawMgr/DDrawSurfacePair.h	1	ours			not judged: library object	8a5dc62c5fb7	keep	read with every caller; the name fits
+method:CVirtPage::DrawLabel	method	CVirtPage::DrawLabel	include/DDrawMgr/DDrawSurfacePair.h	5	ours			not judged: library object	8a5dc62c5fb7	keep	read with every caller; the name fits
 method:CVirtPage::GetType	method	CVirtPage::GetType	include/DDrawMgr/DDrawSurfacePair.h	0	ours			not judged: library object	8a5dc62c5fb7	proven	jump table: CImage::GetType with IsValid; the overrides of one virtual
-method:CVirtPage::InitFromSurface	method	CVirtPage::InitFromSurface	include/DDrawMgr/DDrawSurfacePair.h	0	ours			not judged: library object	8a5dc62c5fb7	pending	
-method:CVirtPage::IsValid	method	CVirtPage::IsValid	include/DDrawMgr/DDrawSurfacePair.h	5	ours			not judged: library object	8a5dc62c5fb7	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
-method:CVirtPage::ResolveImageName	method	CVirtPage::ResolveImageName	include/DDrawMgr/DDrawSurfacePair.h	1	ours			not judged: library object	8a5dc62c5fb7	pending	
-method:CVirtPage::RestoreIfLost	method	CVirtPage::RestoreIfLost	include/DDrawMgr/DDrawSurfacePair.h	1	ours			not judged: library object	8a5dc62c5fb7	pending	
-method:CVirtPage::SetGeom	method	CVirtPage::SetGeom	include/DDrawMgr/DDrawSurfacePair.h	2	ours			not judged: library object	8a5dc62c5fb7	pending	
-method:CVirtPage::Unload	method	CVirtPage::Unload	include/DDrawMgr/DDrawSurfacePair.h	2	ours			not judged: library object	8a5dc62c5fb7	pending	
-typedef:RenderBufferFlags	typedef	RenderBufferFlags	include/DDrawMgr/DDrawSurfacePair.h	3	ours				b22c365270f9	pending	
+method:CVirtPage::Init	method	CVirtPage::Init	include/DDrawMgr/DDrawSurfacePair.h	3	ours			not judged: library object	8a5dc62c5fb7	keep	was SetGeometry and Create: the front page creates the device and its surface with it, CVirtPage adds two overloads; Init is what every recovered class of the team calls it (inferred)
+method:CVirtPage::IsValid	method	CVirtPage::IsValid	include/DDrawMgr/DDrawSurfacePair.h	4	ours			not judged: library object	8a5dc62c5fb7	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
+method:CVirtPage::LoadImageFile	method	CVirtPage::LoadImageFile	include/DDrawMgr/DDrawSurfacePair.h	1	ours			not judged: library object	8a5dc62c5fb7	keep	read with every caller; the name fits
+method:CVirtPage::Resize	method	CVirtPage::Resize	include/DDrawMgr/DDrawSurfacePair.h	2	ours			not judged: library object	8a5dc62c5fb7	keep	was SetGeom: makes the surfaces again for another size or depth
+method:CVirtPage::RestoreIfLost	method	CVirtPage::RestoreIfLost	include/DDrawMgr/DDrawSurfacePair.h	1	ours			not judged: library object	8a5dc62c5fb7	keep	fits; the CVirtPage form of the blit is an empty body in retail, called ten times
+method:CVirtPage::Unload	method	CVirtPage::Unload	include/DDrawMgr/DDrawSurfacePair.h	2	ours			not judged: library object	8a5dc62c5fb7	keep	overrides of CWapObj's virtual
+typedef:RenderBufferFlags	typedef	RenderBufferFlags	include/DDrawMgr/DDrawSurfacePair.h	0	ours				b22c365270f9	keep	the flags of CVirtPage::Init
 file:DDrawWorker.h	file	DDrawWorker.h	include/DDrawMgr/DDrawWorker.h	155	ours				f7069926c3df	pending	
-class:CImageSet	class	CImageSet	include/DDrawMgr/DDrawWorker.h	145	ours			not judged: no destructor or default constructor has a jump	2781835557a0	pending	
+class:CImageSet	class	CImageSet	include/DDrawMgr/DDrawWorker.h	144	ours			not judged: no destructor or default constructor has a jump	2781835557a0	pending	
 field:CImageSet::m_frames	field	CImageSet::m_frames	include/DDrawMgr/DDrawWorker.h	41	ours				f75870348fa9	pending	
 field:CImageSet::m_maxIndex	field	CImageSet::m_maxIndex	include/DDrawMgr/DDrawWorker.h	13	ours				f75870348fa9	pending	
 field:CImageSet::m_minIndex	field	CImageSet::m_minIndex	include/DDrawMgr/DDrawWorker.h	15	ours				f75870348fa9	pending	
@@ -615,7 +614,7 @@ method:CImageSet::BuildFramesFromArchive	method	CImageSet::BuildFramesFromArchiv
 method:CImageSet::CreateBlankFrame	method	CImageSet::CreateBlankFrame	include/DDrawMgr/DDrawWorker.h	2	ours			not judged: library object	90fed78deb50	pending	
 method:CImageSet::CreateDescriptorFrame	method	CImageSet::CreateDescriptorFrame	include/DDrawMgr/DDrawWorker.h	2	ours			not judged: library object	90fed78deb50	pending	
 method:CImageSet::FindFrame	method	CImageSet::FindFrame	include/DDrawMgr/DDrawWorker.h	1	ours			not judged: library object	90fed78deb50	pending	
-method:CImageSet::GetAt	method	CImageSet::GetAt	include/DDrawMgr/DDrawWorker.h	81	ours			not judged: no retail address	90fed78deb50	pending	
+method:CImageSet::GetAt	method	CImageSet::GetAt	include/DDrawMgr/DDrawWorker.h	80	ours			not judged: no retail address	90fed78deb50	pending	
 method:CImageSet::GetFirstFrameLightLevel	method	CImageSet::GetFirstFrameLightLevel	include/DDrawMgr/DDrawWorker.h	0	ours			not judged: library object	90fed78deb50	pending	
 method:CImageSet::GetFirstFrameShadeMode	method	CImageSet::GetFirstFrameShadeMode	include/DDrawMgr/DDrawWorker.h	0	ours			not judged: library object	90fed78deb50	pending	
 method:CImageSet::GetFrame	method	CImageSet::GetFrame	include/DDrawMgr/DDrawWorker.h	8	ours			not judged: library object	90fed78deb50	pending	
@@ -635,7 +634,6 @@ method:CImageSet::SetAllShadeModes	method	CImageSet::SetAllShadeModes	include/DD
 method:CImageSet::SetAllShadeTables	method	CImageSet::SetAllShadeTables	include/DDrawMgr/DDrawWorker.h	5	ours			not judged: library object	90fed78deb50	pending	
 method:CImageSet::SetKey	method	CImageSet::SetKey	include/DDrawMgr/DDrawWorker.h	5	ours			not judged: library object	90fed78deb50	pending	
 method:CImageSet::Unload	method	CImageSet::Unload	include/DDrawMgr/DDrawWorker.h	1	ours			not judged: library object	90fed78deb50	pending	
-file:DDrawWorkerCtx.h	file	DDrawWorkerCtx.h	include/DDrawMgr/DDrawWorkerCtx.h	1	ours				c0380914abb3	pending	
 file:DDrawWorkerHost.h	file	DDrawWorkerHost.h	include/DDrawMgr/DDrawWorkerHost.h	116	ours				a38bdfd1b58e	pending	
 class:CLevelPlane	class	CLevelPlane	include/DDrawMgr/DDrawWorkerHost.h	122	ours			not judged: no destructor or default constructor has a jump	ece66e7c0350	rename:CPlane	jump table: void CPlane::SetValue(int,int,unsigned long) fits 0x77dc0 and unsigned long CPlane::GetValue(int,int) fits 0xd53a0 (0.2% and 0.3%); POINT CPlane::Align(int,int) fits 0x311e0; likely, not proven: no constructor to test
 field:CLevelPlane::m_fillFx	field	CLevelPlane::m_fillFx	include/DDrawMgr/DDrawWorkerHost.h	15	ours				5a370ee01aca	pending	
@@ -722,10 +720,10 @@ file:DDrawWorkerHostDrawMacros.h	file	DDrawWorkerHostDrawMacros.h	include/DDrawM
 macro:DRAW_CELL	macro	DRAW_CELL	include/DDrawMgr/DDrawWorkerHostDrawMacros.h	9	ours				7523e5a9ba72	pending	
 file:DDrawWorkerList.h	file	DDrawWorkerList.h	include/DDrawMgr/DDrawWorkerList.h	10	ours				34d674be358d	pending	
 class:CTransientDrawList	class	CTransientDrawList	include/DDrawMgr/DDrawWorkerList.h	15	ours			not judged: no destructor or default constructor has a jump	3a5d49f801f5	pending	
-field:CTransientDrawList::m_items	field	CTransientDrawList::m_items	include/DDrawMgr/DDrawWorkerList.h	16	ours				710be7eaa20f	pending	
+field:CTransientDrawList::m_items	field	CTransientDrawList::m_items	include/DDrawMgr/DDrawWorkerList.h	13	ours				710be7eaa20f	pending	
 method:CTransientDrawList::AddImage	method	CTransientDrawList::AddImage	include/DDrawMgr/DDrawWorkerList.h	1	ours			not judged: library object	e10fbed0bfdb	pending	
 method:CTransientDrawList::AddPixel	method	CTransientDrawList::AddPixel	include/DDrawMgr/DDrawWorkerList.h	0	ours			not judged: library object	e10fbed0bfdb	pending	
-method:CTransientDrawList::Clear	method	CTransientDrawList::Clear	include/DDrawMgr/DDrawWorkerList.h	3	ours			not judged: library object	e10fbed0bfdb	pending	
+method:CTransientDrawList::Clear	method	CTransientDrawList::Clear	include/DDrawMgr/DDrawWorkerList.h	4	ours			not judged: library object	e10fbed0bfdb	pending	
 method:CTransientDrawList::GetType	method	CTransientDrawList::GetType	include/DDrawMgr/DDrawWorkerList.h	0	ours			not judged: library object	e10fbed0bfdb	proven	jump table: CImage::GetType with IsValid; the overrides of one virtual
 method:CTransientDrawList::IsReady	method	CTransientDrawList::IsReady	include/DDrawMgr/DDrawWorkerList.h	1	ours			not judged: library object	e10fbed0bfdb	pending	
 method:CTransientDrawList::IsValid	method	CTransientDrawList::IsValid	include/DDrawMgr/DDrawWorkerList.h	0	ours			not judged: library object	e10fbed0bfdb	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
@@ -821,7 +819,7 @@ file:DynamicMgr.h	file	DynamicMgr.h	include/DDrawMgr/DynamicMgr.h	149	ours				5d
 class:CDynamicMgr	class	CDynamicMgr	include/DDrawMgr/DynamicMgr.h	90	ours			not judged: no destructor or default constructor has a jump	b0b3f682799a	keep	inferred: jump table, CSprite* GetNextSprite(); the four engine registries are C<X>Mgr with Get<X>
 field:CDynamicMgr::m_activeGameObjectsById	field	CDynamicMgr::m_activeGameObjectsById	include/DDrawMgr/DynamicMgr.h	8	ours				cc304e2d7f4e	pending	
 field:CDynamicMgr::m_list	field	CDynamicMgr::m_list	include/DDrawMgr/DynamicMgr.h	44	ours				cc304e2d7f4e	pending	
-field:CDynamicMgr::m_registeredGameObjectsById	field	CDynamicMgr::m_registeredGameObjectsById	include/DDrawMgr/DynamicMgr.h	42	ours				cc304e2d7f4e	pending	
+field:CDynamicMgr::m_registeredGameObjectsById	field	CDynamicMgr::m_registeredGameObjectsById	include/DDrawMgr/DynamicMgr.h	41	ours				cc304e2d7f4e	pending	
 field:CDynamicMgr::m_spriteScanCursor	field	CDynamicMgr::m_spriteScanCursor	include/DDrawMgr/DynamicMgr.h	4	ours				cc304e2d7f4e	pending	
 field:CDynamicMgr::m_walkCursor	field	CDynamicMgr::m_walkCursor	include/DDrawMgr/DynamicMgr.h	6	ours				cc304e2d7f4e	pending	
 method:CDynamicMgr::AddObject	method	CDynamicMgr::AddObject	include/DDrawMgr/DynamicMgr.h	0	ours			not judged: library object	8f21f7bdceb1	pending	
@@ -912,7 +910,7 @@ field:CLogic::m_pad134	field	CLogic::m_pad134	include/DDrawMgr/Logic.h	4	ours		a
 field:CLogic::m_pad3c	field	CLogic::m_pad3c	include/DDrawMgr/Logic.h	4	ours		address-name		e71b6faab9f4	pending	
 field:CLogic::m_pad54	field	CLogic::m_pad54	include/DDrawMgr/Logic.h	4	ours		address-name		e71b6faab9f4	pending	
 field:CLogic::m_padc0	field	CLogic::m_padc0	include/DDrawMgr/Logic.h	4	ours		address-name		e71b6faab9f4	pending	
-field:CLogic::m_payload	field	CLogic::m_payload	include/DDrawMgr/Logic.h	12	ours				8b3ad8933a1d	pending	
+field:CLogic::m_payload	field	CLogic::m_payload	include/DDrawMgr/Logic.h	13	ours				8b3ad8933a1d	pending	
 field:CLogic::m_payloadSize	field	CLogic::m_payloadSize	include/DDrawMgr/Logic.h	13	ours				8b3ad8933a1d	pending	
 field:CLogic::m_positionedSound	field	CLogic::m_positionedSound	include/DDrawMgr/Logic.h	5	ours				8b3ad8933a1d	pending	
 field:CLogic::m_reserved120	field	CLogic::m_reserved120	include/DDrawMgr/Logic.h	4	ours		address-name		e71b6faab9f4	pending	
@@ -953,8 +951,8 @@ field:CLogic::m_scrollTargetX	field	CLogic::m_scrollTargetX	include/DDrawMgr/Log
 field:CLogic::m_scrollTargetY	field	CLogic::m_scrollTargetY	include/DDrawMgr/Logic.h	8	ours				8b3ad8933a1d	pending	
 field:CLogic::m_sparkleDelay	field	CLogic::m_sparkleDelay	include/DDrawMgr/Logic.h	9	ours				8b3ad8933a1d	pending	
 field:CLogic::m_speed	field	CLogic::m_speed	include/DDrawMgr/Logic.h	6	ours				8b3ad8933a1d	pending	
-field:CLogic::m_target	field	CLogic::m_target	include/DDrawMgr/Logic.h	10	ours				8b3ad8933a1d	pending	
-field:CLogic::m_targetId	field	CLogic::m_targetId	include/DDrawMgr/Logic.h	14	ours				8b3ad8933a1d	pending	
+field:CLogic::m_target	field	CLogic::m_target	include/DDrawMgr/Logic.h	7	ours				8b3ad8933a1d	pending	
+field:CLogic::m_targetId	field	CLogic::m_targetId	include/DDrawMgr/Logic.h	10	ours				8b3ad8933a1d	pending	
 field:CLogic::m_timeDelay	field	CLogic::m_timeDelay	include/DDrawMgr/Logic.h	11	ours				8b3ad8933a1d	pending	
 field:CLogic::m_tweakX	field	CLogic::m_tweakX	include/DDrawMgr/Logic.h	5	ours				8b3ad8933a1d	pending	
 field:CLogic::m_tweakY	field	CLogic::m_tweakY	include/DDrawMgr/Logic.h	5	ours				8b3ad8933a1d	pending	
@@ -972,7 +970,7 @@ field:CLogic::m_userRect1	field	CLogic::m_userRect1	include/DDrawMgr/Logic.h	6	o
 field:CLogic::m_userRect2	field	CLogic::m_userRect2	include/DDrawMgr/Logic.h	6	ours				8b3ad8933a1d	pending	
 field:CLogic::m_width	field	CLogic::m_width	include/DDrawMgr/Logic.h	5	ours				8b3ad8933a1d	pending	
 method:CLogic::Archive	method	CLogic::Archive	include/DDrawMgr/Logic.h	1	ours			not judged: library object	4830e6aea145	keep	inferred: jump table: the family Archive, whose overrides share one signature; this class has no jump of its own (was SerializeDispatch)
-method:CLogic::CacheTargetId	method	CLogic::CacheTargetId	include/DDrawMgr/Logic.h	0	ours			not judged: library object	4830e6aea145	pending	
+method:CLogic::CacheTargetId	method	CLogic::CacheTargetId	include/DDrawMgr/Logic.h	1	ours			not judged: library object	4830e6aea145	pending	
 method:CLogic::Consume	method	CLogic::Consume	include/DDrawMgr/Logic.h	1	ours			not judged: library object	4830e6aea145	pending	
 method:CLogic::Dispatch	method	CLogic::Dispatch	include/DDrawMgr/Logic.h	39	ours			not judged: no retail address	4830e6aea145	pending	
 method:CLogic::EventCode	method	CLogic::EventCode	include/DDrawMgr/Logic.h	9	ours			not judged: no retail address	4830e6aea145	pending	
@@ -986,7 +984,7 @@ method:CLogic::IsValid	method	CLogic::IsValid	include/DDrawMgr/Logic.h	0	ours			
 method:CLogic::Load	method	CLogic::Load	include/DDrawMgr/Logic.h	1	ours			not judged: library object	4830e6aea145	pending	
 method:CLogic::LogicEvent	method	CLogic::LogicEvent	include/DDrawMgr/Logic.h	69	ours			not judged: no retail address	4830e6aea145	pending	
 method:CLogic::ResetLogicFields	method	CLogic::ResetLogicFields	include/DDrawMgr/Logic.h	1	ours			not judged: no retail address	4830e6aea145	pending	
-method:CLogic::ResolveTarget	method	CLogic::ResolveTarget	include/DDrawMgr/Logic.h	0	ours			not judged: library object	4830e6aea145	pending	
+method:CLogic::ResolveTarget	method	CLogic::ResolveTarget	include/DDrawMgr/Logic.h	1	ours			not judged: library object	4830e6aea145	pending	
 method:CLogic::Save	method	CLogic::Save	include/DDrawMgr/Logic.h	1	ours			not judged: library object	4830e6aea145	pending	
 method:CLogic::SetEventCode	method	CLogic::SetEventCode	include/DDrawMgr/Logic.h	10	ours			not judged: no retail address	4830e6aea145	pending	
 method:CLogic::SetLogicEvent	method	CLogic::SetLogicEvent	include/DDrawMgr/Logic.h	73	ours			not judged: no retail address	4830e6aea145	pending	
@@ -1044,13 +1042,13 @@ enumerator:RGB555_CHANNEL_MASK	enumerator	RGB555_CHANNEL_MASK	include/DDrawMgr/P
 enumerator:RGB555_GREEN_DOWN	enumerator	RGB555_GREEN_DOWN	include/DDrawMgr/PixelShift.h	5	ours				4714f0ac3664	keep	fits every use
 enumerator:RGB555_GREEN_TO_4_SHIFT	enumerator	RGB555_GREEN_TO_4_SHIFT	include/DDrawMgr/PixelShift.h	1	ours				4714f0ac3664	keep	fits every use
 enumerator:RGB555_RED_TO_4_SHIFT	enumerator	RGB555_RED_TO_4_SHIFT	include/DDrawMgr/PixelShift.h	1	ours				4714f0ac3664	keep	fits every use
-enumerator:RGB555_RED_UP	enumerator	RGB555_RED_UP	include/DDrawMgr/PixelShift.h	13	ours				4714f0ac3664	keep	fits every use
+enumerator:RGB555_RED_UP	enumerator	RGB555_RED_UP	include/DDrawMgr/PixelShift.h	14	ours				4714f0ac3664	keep	fits every use
 enumerator:RGB565_GREEN_BITS	enumerator	RGB565_GREEN_BITS	include/DDrawMgr/PixelShift.h	1	ours				4714f0ac3664	keep	fits every use
 enumerator:RGB565_GREEN_DOWN	enumerator	RGB565_GREEN_DOWN	include/DDrawMgr/PixelShift.h	2	ours				4714f0ac3664	keep	fits every use
 enumerator:RGB565_GREEN_TO_4_SHIFT	enumerator	RGB565_GREEN_TO_4_SHIFT	include/DDrawMgr/PixelShift.h	1	ours				4714f0ac3664	keep	fits every use
 enumerator:RGB565_GREEN_TO_5_SHIFT	enumerator	RGB565_GREEN_TO_5_SHIFT	include/DDrawMgr/PixelShift.h	16	ours				4714f0ac3664	keep	fits every use
 enumerator:RGB565_RED_TO_4_SHIFT	enumerator	RGB565_RED_TO_4_SHIFT	include/DDrawMgr/PixelShift.h	1	ours				4714f0ac3664	keep	fits every use
-enumerator:RGB565_RED_UP	enumerator	RGB565_RED_UP	include/DDrawMgr/PixelShift.h	9	ours				4714f0ac3664	keep	fits every use
+enumerator:RGB565_RED_UP	enumerator	RGB565_RED_UP	include/DDrawMgr/PixelShift.h	10	ours				4714f0ac3664	keep	fits every use
 function:PackPalEntry16	function	PackPalEntry16	include/DDrawMgr/PixelShift.h	8	ours			not judged: no retail address	1de3919472da	keep	read with every reader and writer in the lane; the name fits
 function:PackPixel16	function	PackPixel16	include/DDrawMgr/PixelShift.h	2	ours			not judged: no retail address	1de3919472da	keep	read with every reader and writer in the lane; the name fits
 function:PackRgb16	function	PackRgb16	include/DDrawMgr/PixelShift.h	175	ours			not judged: no retail address	1de3919472da	keep	read with every reader and writer in the lane; the name fits
@@ -1065,8 +1063,6 @@ file:RasterRowOrder.h	file	RasterRowOrder.h	include/DDrawMgr/RasterRowOrder.h	17
 enum:RasterRowOrder	enum	RasterRowOrder	include/DDrawMgr/RasterRowOrder.h	16	ours				ce5ece110e4f	pending	
 enumerator:RasterRowOrder::RASTER_ROWS_BOTTOM_UP	enumerator	RasterRowOrder::RASTER_ROWS_BOTTOM_UP	include/DDrawMgr/RasterRowOrder.h	12	ours				612b302ade22	pending	
 enumerator:RasterRowOrder::RASTER_ROWS_TOP_DOWN	enumerator	RasterRowOrder::RASTER_ROWS_TOP_DOWN	include/DDrawMgr/RasterRowOrder.h	4	ours				612b302ade22	pending	
-file:ResolveNodeMacros.h	file	ResolveNodeMacros.h	include/DDrawMgr/ResolveNodeMacros.h	1	ours				2310494e58eb	pending	
-macro:SET_POSITION_AND_RESET_RENDER_PASSES	macro	SET_POSITION_AND_RESET_RENDER_PASSES	include/DDrawMgr/ResolveNodeMacros.h	5	ours				3023c6d85b9c	pending	
 file:ShadeMode.h	file	ShadeMode.h	include/DDrawMgr/ShadeMode.h	167	ours				bb1210ae6001	keep	holds the one enum
 enum:ShadeMode	enum	ShadeMode	include/DDrawMgr/ShadeMode.h	21	ours				772fbb335ec4	keep	the type of CDDrawShadeBlit::m_drawType; every arm of the four row converters read
 enumerator:ShadeMode::SHADE_ALPHA_16	enumerator	ShadeMode::SHADE_ALPHA_16	include/DDrawMgr/ShadeMode.h	9	ours				9adf9fa50808	keep	16-bit source over 16-bit destination through the blend tables
@@ -1128,7 +1124,7 @@ file:WallProject.h	file	WallProject.h	include/DDrawMgr/WallProject.h	2	ours				d
 function:ProjectWallQuad	function	ProjectWallQuad	include/DDrawMgr/WallProject.h	1	ours			not judged: library object	417940b22317	keep	read with every reader and writer in the lane; the name fits
 file:WorkerLookup.h	file	WorkerLookup.h	include/DDrawMgr/WorkerLookup.h	25	ours				95f3049a86d0	pending	
 file:WorldInitError.h	file	WorldInitError.h	include/DDrawMgr/WorldInitError.h	167	ours				3b920f849602	pending	
-enum:DDrawDeviceError	enum	DDrawDeviceError	include/DDrawMgr/WorldInitError.h	3	ours				a82ebad5076c	pending	
+enum:DDrawDeviceError	enum	DDrawDeviceError	include/DDrawMgr/WorldInitError.h	2	ours				a82ebad5076c	pending	
 enum:WorldInitError	enum	WorldInitError	include/DDrawMgr/WorldInitError.h	1	ours				a82ebad5076c	pending	
 enum:WorldInitReportTag	enum	WorldInitReportTag	include/DDrawMgr/WorldInitError.h	2	ours				a82ebad5076c	pending	
 enumerator:DDrawDeviceError::DDRAWERR_CAPABILITIES	enumerator	DDrawDeviceError::DDRAWERR_CAPABILITIES	include/DDrawMgr/WorldInitError.h	1	ours				76c436c7e9b1	pending	
@@ -1169,7 +1165,7 @@ file:ddrawmgr.h	file	ddrawmgr.h	include/DDrawMgr/ddrawmgr.h	33	string	ddrawmgr.h
 class:CDDrawOverlaySurface	class	CDDrawOverlaySurface	include/DDrawMgr/ddrawmgr.h	7	ours			not judged: no destructor or default constructor has a jump	f144836efdb6	keep	read with every reader and writer in the lane; the name fits
 class:CDDrawPrimarySurface	class	CDDrawPrimarySurface	include/DDrawMgr/ddrawmgr.h	10	ours			not judged: no destructor or default constructor has a jump	f144836efdb6	keep	read with every reader and writer in the lane; the name fits
 class:CDDrawZBufferSurface	class	CDDrawZBufferSurface	include/DDrawMgr/ddrawmgr.h	7	ours			not judged: no destructor or default constructor has a jump	f144836efdb6	keep	read with every reader and writer in the lane; the name fits
-class:CDirectDrawMgr	class	CDirectDrawMgr	include/DDrawMgr/ddrawmgr.h	156	string	word in: CDirectDrawMgr::GetGDISurface() - Cannot get the GDI surface!		not judged: no destructor or default constructor has a jump	086cae0b564d	proven	quoted by the error report strings of the executable
+class:CDirectDrawMgr	class	CDirectDrawMgr	include/DDrawMgr/ddrawmgr.h	155	string	word in: CDirectDrawMgr::GetGDISurface() - Cannot get the GDI surface!		not judged: no destructor or default constructor has a jump	086cae0b564d	proven	quoted by the error report strings of the executable
 field:CDirectDrawMgr::m_bankSwitchedCaps	field	CDirectDrawMgr::m_bankSwitchedCaps	include/DDrawMgr/ddrawmgr.h	3	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
 field:CDirectDrawMgr::m_caps	field	CDirectDrawMgr::m_caps	include/DDrawMgr/ddrawmgr.h	0	ours				3b690e71628b	todo	no function of retail reads or writes it; only the third DDCAPS between m_helCaps and m_surfaces is proven by the layout
 field:CDirectDrawMgr::m_device	field	CDirectDrawMgr::m_device	include/DDrawMgr/ddrawmgr.h	23	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
@@ -1179,7 +1175,7 @@ field:CDirectDrawMgr::m_displayModes	field	CDirectDrawMgr::m_displayModes	includ
 field:CDirectDrawMgr::m_driverCaps	field	CDirectDrawMgr::m_driverCaps	include/DDrawMgr/ddrawmgr.h	6	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
 field:CDirectDrawMgr::m_hasPalette	field	CDirectDrawMgr::m_hasPalette	include/DDrawMgr/ddrawmgr.h	12	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
 field:CDirectDrawMgr::m_helCaps	field	CDirectDrawMgr::m_helCaps	include/DDrawMgr/ddrawmgr.h	5	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
-field:CDirectDrawMgr::m_lastError	field	CDirectDrawMgr::m_lastError	include/DDrawMgr/ddrawmgr.h	4	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
+field:CDirectDrawMgr::m_lastError	field	CDirectDrawMgr::m_lastError	include/DDrawMgr/ddrawmgr.h	5	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
 field:CDirectDrawMgr::m_palette	field	CDirectDrawMgr::m_palette	include/DDrawMgr/ddrawmgr.h	5	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
 field:CDirectDrawMgr::m_paletteTag	field	CDirectDrawMgr::m_paletteTag	include/DDrawMgr/ddrawmgr.h	5	ours				3b690e71628b	keep	stored next to the palette from the caller's last argument; no reader names it
 field:CDirectDrawMgr::m_palettes	field	CDirectDrawMgr::m_palettes	include/DDrawMgr/ddrawmgr.h	6	ours				3b690e71628b	keep	read with every reader and writer in the lane; the name fits
@@ -1797,7 +1793,7 @@ macro:GZ_ENUM_STEPPED	macro	GZ_ENUM_STEPPED	include/Enums.h	2	ours				b6a495f506
 macro:GZ_ENUM_STORAGE	macro	GZ_ENUM_STORAGE	include/Enums.h	33	ours				b6a495f506f5	pending	
 macro:GZ_STRICT_ENUMS	macro	GZ_STRICT_ENUMS	include/Enums.h	3	ours				b6a495f506f5	pending	
 macro:HAS	macro	HAS	include/Enums.h	136	ours				b6a495f506f5	pending	
-macro:IDX	macro	IDX	include/Enums.h	1875	ours				b6a495f506f5	pending	
+macro:IDX	macro	IDX	include/Enums.h	1877	ours				b6a495f506f5	pending	
 file:Font.h	file	Font.h	include/Font/Font.h	2	ours				f082d3d92718	keep	the font file and its renderer: the whole of one archive between NetMgr.lib and the FEC archive (config/link_archives.tsv, anon26)
 class:Font	class	Font	include/Font/Font.h	21	asset-key	"Font"		not judged: no destructor or default constructor has a jump	c8554ea0a006	keep	our name: a library class without RTTI or a jump. LithTech's later LithFont shares nothing with it
 class:FontRenderer	class	FontRenderer	include/Font/Font.h	13	ours			not judged: no destructor or default constructor has a jump	0e879ccbb4b8	keep	our name: a library class without RTTI or a jump; draws and measures with the font it is given
@@ -2019,24 +2015,22 @@ class:CAni	class	CAni	include/Gruntz/AniElement.h	254	ours			not judged: no dest
 field:CAni::m_durationMs	field	CAni::m_durationMs	include/Gruntz/AniElement.h	3	ours				ab70bdece2b3	pending	
 field:CAni::m_durationScale	field	CAni::m_durationScale	include/Gruntz/AniElement.h	2	ours				ab70bdece2b3	pending	
 field:CAni::m_flags	field	CAni::m_flags	include/Gruntz/AniElement.h	4	ours				ab70bdece2b3	pending	
-field:CAni::m_name	field	CAni::m_name	include/Gruntz/AniElement.h	7	ours				ab70bdece2b3	pending	
-field:CAni::m_records	field	CAni::m_records	include/Gruntz/AniElement.h	7	ours				ab70bdece2b3	pending	
-field:CAniSource::m_data	field	CAniSource::m_data	include/Gruntz/AniElement.h	1	ours				ab70bdece2b3	pending	
-field:CAniSource::m_flags	field	CAniSource::m_flags	include/Gruntz/AniElement.h	1	ours				ab70bdece2b3	pending	
-field:CAniSource::m_nameLengthBytes	field	CAniSource::m_nameLengthBytes	include/Gruntz/AniElement.h	3	ours				ab70bdece2b3	pending	
+field:CAni::m_name	field	CAni::m_name	include/Gruntz/AniElement.h	8	ours				ab70bdece2b3	pending	
+field:CAni::m_records	field	CAni::m_records	include/Gruntz/AniElement.h	8	ours				ab70bdece2b3	pending	
+field:CAniSource::m_flags	field	CAniSource::m_flags	include/Gruntz/AniElement.h	1	ours				ab70bdece2b3	keep	read in DDrawSurfacePair.cpp; the name fits
+field:CAniSource::m_nameLengthBytes	field	CAniSource::m_nameLengthBytes	include/Gruntz/AniElement.h	3	ours				ab70bdece2b3	keep	read in DDrawSurfacePair.cpp; the name fits
 field:CAniSource::m_pad00	field	CAniSource::m_pad00	include/Gruntz/AniElement.h	0	ours		address-name		c54398613d39	pending	
 field:CAniSource::m_pad14	field	CAniSource::m_pad14	include/Gruntz/AniElement.h	0	ours		address-name		c54398613d39	pending	
-field:CAniSource::m_recordCount	field	CAniSource::m_recordCount	include/Gruntz/AniElement.h	1	ours				ab70bdece2b3	pending	
-macro:DELETE_ANIMATION_SEQUENCE_CONTENTS	macro	DELETE_ANIMATION_SEQUENCE_CONTENTS	include/Gruntz/AniElement.h	2	ours				6c67f8ea767e	pending	
+field:CAniSource::m_recordCount	field	CAniSource::m_recordCount	include/Gruntz/AniElement.h	1	ours				ab70bdece2b3	keep	read in DDrawSurfacePair.cpp; the name fits
 method:CAni::AtChecked	method	CAni::AtChecked	include/Gruntz/AniElement.h	7	ours			out	3990438fc8af	todo	move: cross-file: retained copy of an inline member of AniElement.h; WwdFactoryObject.cpp calls it too
-method:CAni::Build	method	CAni::Build	include/Gruntz/AniElement.h	2	ours			not judged: library object	3990438fc8af	pending	
-method:CAni::DeleteAll	method	CAni::DeleteAll	include/Gruntz/AniElement.h	1	ours			not judged: library object	3990438fc8af	pending	
+method:CAni::Build	method	CAni::Build	include/Gruntz/AniElement.h	2	ours			not judged: library object	3990438fc8af	keep	read in DDrawSurfacePair.cpp; the name fits
+method:CAni::DeleteAll	method	CAni::DeleteAll	include/Gruntz/AniElement.h	2	ours			not judged: library object	3990438fc8af	keep	read in DDrawSurfacePair.cpp; the name fits
 method:CAni::GetAt	method	CAni::GetAt	include/Gruntz/AniElement.h	4	ours			not judged: no retail address	3990438fc8af	pending	
 method:CAni::GetDurationMs	method	CAni::GetDurationMs	include/Gruntz/AniElement.h	3	ours			not judged: no retail address	3990438fc8af	pending	
-method:CAni::LoadFile	method	CAni::LoadFile	include/Gruntz/AniElement.h	1	ours			not judged: library object	3990438fc8af	pending	
-method:CAni::LoadResource	method	CAni::LoadResource	include/Gruntz/AniElement.h	1	ours			not judged: library object	3990438fc8af	pending	
+method:CAni::LoadFile	method	CAni::LoadFile	include/Gruntz/AniElement.h	1	ours			not judged: library object	3990438fc8af	keep	read in DDrawSurfacePair.cpp; the name fits
+method:CAni::LoadResource	method	CAni::LoadResource	include/Gruntz/AniElement.h	1	ours			not judged: library object	3990438fc8af	keep	read in DDrawSurfacePair.cpp; the name fits
 method:CAni::RecordAt	method	CAni::RecordAt	include/Gruntz/AniElement.h	44	ours			not judged: no retail address	3990438fc8af	pending	
-struct:CAniSource	struct	CAniSource	include/Gruntz/AniElement.h	4	ours			not judged: no destructor or default constructor has a jump	6cf68523e575	pending	
+struct:CAniSource	struct	CAniSource	include/Gruntz/AniElement.h	3	ours			not judged: no destructor or default constructor has a jump	6cf68523e575	keep	read in DDrawSurfacePair.cpp; the name fits
 file:AniElementInline.h	file	AniElementInline.h	include/Gruntz/AniElementInline.h	13	ours				c2539ec3616f	pending	
 file:AniMgr.h	file	AniMgr.h	include/Gruntz/AniMgr.h	19	ours				b435e3680431	keep	inferred: named after its class, which the jump table names (was AnimationRegistry.h)
 class:CAniMgr	class	CAniMgr	include/Gruntz/AniMgr.h	19	ours			not judged: no destructor or default constructor has a jump	1351a2948e1a	keep	inferred: jump table, CAni* GetAni(const char*); the four engine registries are C<X>Mgr with Get<X>
@@ -5854,7 +5848,7 @@ file:LogicFnTable.h	file	LogicFnTable.h	include/Gruntz/LogicFnTable.h	13	ours			
 file:LogicRecordHandler.h	file	LogicRecordHandler.h	include/Gruntz/LogicRecordHandler.h	20	ours				0e5847eacdcc	pending	
 macro:LOGIC_RECORD_DISPATCH	macro	LOGIC_RECORD_DISPATCH	include/Gruntz/LogicRecordHandler.h	68	ours				fef1634cc87a	pending	
 file:LogicTypeId.h	file	LogicTypeId.h	include/Gruntz/LogicTypeId.h	160	ours				930d18c621d5	pending	
-enum:LogicTypeId	enum	LogicTypeId	include/Gruntz/LogicTypeId.h	43	ours				b4699a68630f	pending	
+enum:LogicTypeId	enum	LogicTypeId	include/Gruntz/LogicTypeId.h	42	ours				b4699a68630f	pending	
 enumerator:LogicTypeId::LOGIC_ACTIONAREA	enumerator	LogicTypeId::LOGIC_ACTIONAREA	include/Gruntz/LogicTypeId.h	2	ours				d059ff12b7cb	pending	
 enumerator:LogicTypeId::LOGIC_ANICYCLE	enumerator	LogicTypeId::LOGIC_ANICYCLE	include/Gruntz/LogicTypeId.h	2	ours				d059ff12b7cb	pending	
 enumerator:LogicTypeId::LOGIC_BEHINDCANDY	enumerator	LogicTypeId::LOGIC_BEHINDCANDY	include/Gruntz/LogicTypeId.h	2	ours				d059ff12b7cb	pending	
@@ -7381,7 +7375,7 @@ enumerator:Resolution::RES_640X480	enumerator	Resolution::RES_640X480	include/Gr
 enumerator:Resolution::RES_800X600	enumerator	Resolution::RES_800X600	include/Gruntz/Resolution.h	5	ours				2bfd83696798	pending	
 enumerator:Resolution::RES_UNSET	enumerator	Resolution::RES_UNSET	include/Gruntz/Resolution.h	1	ours				2bfd83696798	pending	
 file:ResolveNode.h	file	ResolveNode.h	include/Gruntz/ResolveNode.h	151	ours				442e19f48048	pending	
-class:CRenderState	class	CRenderState	include/Gruntz/ResolveNode.h	39	ours			not judged: no destructor or default constructor has a jump	5ba4822ff2fd	pending	
+class:CRenderState	class	CRenderState	include/Gruntz/ResolveNode.h	35	ours			not judged: no destructor or default constructor has a jump	5ba4822ff2fd	pending	
 field:CRenderState::m_clip	field	CRenderState::m_clip	include/Gruntz/ResolveNode.h	58	ours				1dd087af7042	pending	
 field:CRenderState::m_dirty	field	CRenderState::m_dirty	include/Gruntz/ResolveNode.h	75	ours				1dd087af7042	pending	
 field:CRenderState::m_fillFraction	field	CRenderState::m_fillFraction	include/Gruntz/ResolveNode.h	14	ours				1dd087af7042	pending	
@@ -7412,7 +7406,7 @@ method:CRenderState::IsValid	method	CRenderState::IsValid	include/Gruntz/Resolve
 method:CRenderState::ResetDrawFill	method	CRenderState::ResetDrawFill	include/Gruntz/ResolveNode.h	2	ours			not judged: no retail address	5e0881e5ff0f	pending	
 method:CRenderState::SetDrawFill	method	CRenderState::SetDrawFill	include/Gruntz/ResolveNode.h	52	ours			not judged: no retail address	5e0881e5ff0f	pending	
 method:CRenderState::SetDrawFillReversed	method	CRenderState::SetDrawFillReversed	include/Gruntz/ResolveNode.h	2	ours			not judged: no retail address	5e0881e5ff0f	pending	
-method:CRenderState::SetPosition	method	CRenderState::SetPosition	include/Gruntz/ResolveNode.h	7	ours			not judged: library object	5e0881e5ff0f	pending	
+method:CRenderState::SetPosition	method	CRenderState::SetPosition	include/Gruntz/ResolveNode.h	3	ours			not judged: library object	5e0881e5ff0f	pending	
 method:CRenderState::Show	method	CRenderState::Show	include/Gruntz/ResolveNode.h	38	ours			not judged: no retail address	5e0881e5ff0f	pending	
 method:CRenderState::StopFlashing	method	CRenderState::StopFlashing	include/Gruntz/ResolveNode.h	4	ours			not judged: no retail address	5e0881e5ff0f	pending	
 method:CRenderState::Unload	method	CRenderState::Unload	include/Gruntz/ResolveNode.h	5	ours			not judged: library object	5e0881e5ff0f	pending	
@@ -7818,7 +7812,7 @@ method:CSecretTeleporterTrigger::GetUserClassType	method	CSecretTeleporterTrigge
 method:CSecretTeleporterTrigger::Idle	method	CSecretTeleporterTrigger::Idle	include/Gruntz/SecretTeleporterTrigger.h	1	ours			fits	d80960b41ac4	pending	
 method:CSecretTeleporterTrigger::ProcessState	method	CSecretTeleporterTrigger::ProcessState	include/Gruntz/SecretTeleporterTrigger.h	0	ours			fits	d80960b41ac4	proven	jump table: 52 of 52 logics (was FireActivation)
 file:SerialArchive.h	file	SerialArchive.h	include/Gruntz/SerialArchive.h	161	ours				0636da84f360	pending	
-enum:SerialMode	enum	SerialMode	include/Gruntz/SerialArchive.h	34	ours				103d3f2aab04	pending	
+enum:SerialMode	enum	SerialMode	include/Gruntz/SerialArchive.h	33	ours				103d3f2aab04	pending	
 enumerator:SERIAL_NAME_LEN	enumerator	SERIAL_NAME_LEN	include/Gruntz/SerialArchive.h	205	ours				f781174f84af	pending	
 enumerator:SerialMode::SERIAL_CREATE	enumerator	SerialMode::SERIAL_CREATE	include/Gruntz/SerialArchive.h	2	ours				f781174f84af	pending	
 enumerator:SerialMode::SERIAL_CREATE_BY_SERIAL_ID	enumerator	SerialMode::SERIAL_CREATE_BY_SERIAL_ID	include/Gruntz/SerialArchive.h	2	ours				f781174f84af	pending	
@@ -9419,7 +9413,7 @@ enumerator:BYTE_RUN_LENGTH_MASK	enumerator	BYTE_RUN_LENGTH_MASK	include/Image/By
 enumerator:BYTE_RUN_MARKER	enumerator	BYTE_RUN_MARKER	include/Image/ByteRunEncoding.h	8	ours				6398c0ba4832	pending	
 macro:DECODE_BYTE_RUN_LINE	macro	DECODE_BYTE_RUN_LINE	include/Image/ByteRunEncoding.h	8	ours				b61bf484bee5	pending	
 file:CImage.h	file	CImage.h	include/Image/CImage.h	155	ours				421c744cf600	keep	named for its class, which RTTI proves
-class:CImage	class	CImage	include/Image/CImage.h	206	rtti	RTTI class CImage		fits	4346059bdc2e	auto:rtti	
+class:CImage	class	CImage	include/Image/CImage.h	204	rtti	RTTI class CImage		fits	4346059bdc2e	auto:rtti	
 field:CImage::m_anchorX	field	CImage::m_anchorX	include/Image/CImage.h	13	ours				eb3ee97e6927	keep	half the size: the centre, which the position names
 field:CImage::m_anchorY	field	CImage::m_anchorY	include/Image/CImage.h	13	ours				eb3ee97e6927	keep	half the size: the centre, which the position names
 field:CImage::m_bltFastFlags	field	CImage::m_bltFastFlags	include/Image/CImage.h	13	ours				eb3ee97e6927	keep	fits every reader and writer
@@ -9509,8 +9503,8 @@ method:CFileImageSurface::ResolveEx	method	CFileImageSurface::ResolveEx	include/
 file:ImageClipMacros.h	file	ImageClipMacros.h	include/Image/ImageClipMacros.h	1	ours				f030a3ea05f7	keep	the two macros of the eight blits of CImage
 macro:DECLARE_CLIPPED_IMAGE_RECT	macro	DECLARE_CLIPPED_IMAGE_RECT	include/Image/ImageClipMacros.h	7	ours				d2c5b313e3d2	keep	the same text in eight blits; a macro, because it declares the locals that the rest of the function uses. No other build keeps a helper for it
 macro:DECLARE_IMAGE_DEST_EXTENTS	macro	DECLARE_IMAGE_DEST_EXTENTS	include/Image/ImageClipMacros.h	8	ours				d2c5b313e3d2	keep	the same text in eight blits; a macro, because it declares the locals that the rest of the function uses. No other build keeps a helper for it
-file:ImageRotate.h	file	ImageRotate.h	include/Image/ImageRotate.h	1	ours				88dd1a6559e1	pending	
-function:ImageRotateBlit	function	ImageRotateBlit	include/Image/ImageRotate.h	3	ours			not judged: library object	2cda4f0b4b06	pending	
+file:ImageRotate.h	file	ImageRotate.h	include/Image/ImageRotate.h	1	ours				88dd1a6559e1	keep	fits: blits a source turned and scaled around a pivot
+function:ImageRotateBlit	function	ImageRotateBlit	include/Image/ImageRotate.h	3	ours			not judged: library object	2cda4f0b4b06	keep	fits: blits a source turned and scaled around a pivot
 file:ImageSet.h	file	ImageSet.h	include/Image/ImageSet.h	34	ours				53f3018fec17	pending	
 file:PcxFormat.h	file	PcxFormat.h	include/Image/PcxFormat.h	3	ours				7ba4949f77a9	pending	
 enum:PcxBitsPerPlane	enum	PcxBitsPerPlane	include/Image/PcxFormat.h	0	ours				4d1858fa5a0b	pending	
@@ -9542,17 +9536,17 @@ function:FillPolygon	function	FillPolygon	include/Image/RasterVtx.h	1	ours			not
 function:RotateRasterize	function	RotateRasterize	include/Image/RasterVtx.h	2	ours			not judged: library object	b7184d8200f0	pending	
 struct:ClipVtx	struct	ClipVtx	include/Image/RasterVtx.h	41	ours			not judged: no destructor or default constructor has a jump	3b16a4205eb7	pending	
 file:Ints.h	file	Ints.h	include/Ints.h	236	ours				147c9098506d	pending	
-typedef:b32	typedef	b32	include/Ints.h	3509	ours				384d2ce2574b	pending	
-typedef:i16	typedef	i16	include/Ints.h	41	ours				384d2ce2574b	pending	
-typedef:i32	typedef	i32	include/Ints.h	10814	ours				384d2ce2574b	pending	
+typedef:b32	typedef	b32	include/Ints.h	3635	ours				384d2ce2574b	pending	
+typedef:i16	typedef	i16	include/Ints.h	42	ours				384d2ce2574b	pending	
+typedef:i32	typedef	i32	include/Ints.h	10668	ours				384d2ce2574b	pending	
 typedef:i64	typedef	i64	include/Ints.h	14	ours				384d2ce2574b	pending	
 typedef:i8	typedef	i8	include/Ints.h	7	ours				384d2ce2574b	pending	
-typedef:u16	typedef	u16	include/Ints.h	567	ours				384d2ce2574b	pending	
-typedef:u32	typedef	u32	include/Ints.h	1336	ours				384d2ce2574b	pending	
+typedef:u16	typedef	u16	include/Ints.h	568	ours				384d2ce2574b	pending	
+typedef:u32	typedef	u32	include/Ints.h	1337	ours				384d2ce2574b	pending	
 typedef:u64	typedef	u64	include/Ints.h	0	ours				384d2ce2574b	pending	
 typedef:u8	typedef	u8	include/Ints.h	862	ours				384d2ce2574b	pending	
 file:FileMem.h	file	FileMem.h	include/Io/FileMem.h	90	ours				96f42def7bbf	pending	
-class:CArchiver	class	CArchiver	include/Io/FileMem.h	333	ours			not judged: no destructor or default constructor has a jump	00744439eeba	proven	jump table: 125 slots, every Archive, Save and Load
+class:CArchiver	class	CArchiver	include/Io/FileMem.h	332	ours			not judged: no destructor or default constructor has a jump	00744439eeba	proven	jump table: 125 slots, every Archive, Save and Load
 class:CFileMem	class	CFileMem	include/Io/FileMem.h	9	ours			not judged: no destructor or default constructor has a jump	00744439eeba	pending	
 field:CArchiver::m_mode	field	CArchiver::m_mode	include/Io/FileMem.h	6	ours				fd70de9ee484	pending	
 field:CArchiver::m_name	field	CArchiver::m_name	include/Io/FileMem.h	8	ours				fd70de9ee484	pending	
@@ -9584,94 +9578,95 @@ file:GameSave.h	file	GameSave.h	include/Io/GameSave.h	4	ours				1912f3946802	pen
 function:SaveGame	function	SaveGame	include/Io/GameSave.h	1	ours			out	60a22eca1a32	keep	saves the game to a path; called by CSaveMgr. No pair of names with RestoreGameFromFile fits both slots
 global:g_saveBuf	global	g_saveBuf	include/Io/GameSave.h	9	ours				b41cf815935d	rename:g_saveGameInfo	cross-file (GameSave.h): see the globals row
 file:SmackMgr.h	file	SmackMgr.h	include/Io/SmackMgr.h	3	ours				8194b7a76b3a	keep	inferred: named after its class, which the jump table names (was MoviePlayer.h)
-class:CSmackMgr	class	CSmackMgr	include/Io/SmackMgr.h	27	ours			fits	f9721b09088e	keep	inferred: jump table, the destructor fits, and the pattern of every other manager
-enum:MovieLayout	enum	MovieLayout	include/Io/SmackMgr.h	12	ours				45cd9f90958d	pending	
-enum:MoviePlaybackResult	enum	MoviePlaybackResult	include/Io/SmackMgr.h	5	ours				45cd9f90958d	pending	
-enumerator:MOVIE_OPEN_DEFAULT	enumerator	MOVIE_OPEN_DEFAULT	include/Io/SmackMgr.h	1	ours				ffc10d534a1c	pending	
-enumerator:MOVIE_OPEN_INTERLACED	enumerator	MOVIE_OPEN_INTERLACED	include/Io/SmackMgr.h	3	ours				ffc10d534a1c	pending	
-enumerator:MOVIE_OPEN_USE_ORIGIN	enumerator	MOVIE_OPEN_USE_ORIGIN	include/Io/SmackMgr.h	3	ours				ffc10d534a1c	pending	
-enumerator:MOVIE_PUMP_SKIP_ON_KEY	enumerator	MOVIE_PUMP_SKIP_ON_KEY	include/Io/SmackMgr.h	2	ours				ffc10d534a1c	pending	
-enumerator:MOVIE_PUMP_SKIP_ON_MOUSE	enumerator	MOVIE_PUMP_SKIP_ON_MOUSE	include/Io/SmackMgr.h	1	ours				ffc10d534a1c	pending	
-enumerator:MovieLayout::MOVIE_DEST_RECT	enumerator	MovieLayout::MOVIE_DEST_RECT	include/Io/SmackMgr.h	3	ours				ffc10d534a1c	pending	
-enumerator:MovieLayout::MOVIE_SINGLE	enumerator	MovieLayout::MOVIE_SINGLE	include/Io/SmackMgr.h	1	ours				ffc10d534a1c	pending	
-enumerator:MovieLayout::MOVIE_TILE	enumerator	MovieLayout::MOVIE_TILE	include/Io/SmackMgr.h	3	ours				ffc10d534a1c	pending	
-enumerator:MovieLayout::MOVIE_TILE_OR_STRETCH	enumerator	MovieLayout::MOVIE_TILE_OR_STRETCH	include/Io/SmackMgr.h	1	ours				ffc10d534a1c	pending	
-enumerator:MoviePlaybackResult::MOVIE_RESULT_ERROR	enumerator	MoviePlaybackResult::MOVIE_RESULT_ERROR	include/Io/SmackMgr.h	5	ours				ffc10d534a1c	pending	
-enumerator:MoviePlaybackResult::MOVIE_RESULT_FINISHED	enumerator	MoviePlaybackResult::MOVIE_RESULT_FINISHED	include/Io/SmackMgr.h	3	ours				ffc10d534a1c	pending	
-enumerator:MoviePlaybackResult::MOVIE_RESULT_KEY_SKIP	enumerator	MoviePlaybackResult::MOVIE_RESULT_KEY_SKIP	include/Io/SmackMgr.h	1	ours				ffc10d534a1c	pending	
-enumerator:MoviePlaybackResult::MOVIE_RESULT_MOUSE_SKIP	enumerator	MoviePlaybackResult::MOVIE_RESULT_MOUSE_SKIP	include/Io/SmackMgr.h	1	ours				ffc10d534a1c	pending	
-field:CSmackMgr::m_blitMode	field	CSmackMgr::m_blitMode	include/Io/SmackMgr.h	5	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_borrowedDisplayResources	field	CSmackMgr::m_borrowedDisplayResources	include/Io/SmackMgr.h	4	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_bpp	field	CSmackMgr::m_bpp	include/Io/SmackMgr.h	7	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_decodeStore	field	CSmackMgr::m_decodeStore	include/Io/SmackMgr.h	7	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_destRect	field	CSmackMgr::m_destRect	include/Io/SmackMgr.h	11	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_directDraw	field	CSmackMgr::m_directDraw	include/Io/SmackMgr.h	4	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_directDraw2	field	CSmackMgr::m_directDraw2	include/Io/SmackMgr.h	14	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_directSound	field	CSmackMgr::m_directSound	include/Io/SmackMgr.h	4	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_forceSingleRow	field	CSmackMgr::m_forceSingleRow	include/Io/SmackMgr.h	2	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_frameDecoded	field	CSmackMgr::m_frameDecoded	include/Io/SmackMgr.h	3	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_initialized	field	CSmackMgr::m_initialized	include/Io/SmackMgr.h	15	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_interlaced	field	CSmackMgr::m_interlaced	include/Io/SmackMgr.h	4	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_loopCount	field	CSmackMgr::m_loopCount	include/Io/SmackMgr.h	7	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_originX	field	CSmackMgr::m_originX	include/Io/SmackMgr.h	10	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_originY	field	CSmackMgr::m_originY	include/Io/SmackMgr.h	10	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_palEntries	field	CSmackMgr::m_palEntries	include/Io/SmackMgr.h	13	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_palette	field	CSmackMgr::m_palette	include/Io/SmackMgr.h	11	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_playlist	field	CSmackMgr::m_playlist	include/Io/SmackMgr.h	9	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_primary	field	CSmackMgr::m_primary	include/Io/SmackMgr.h	23	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_primaryDesc	field	CSmackMgr::m_primaryDesc	include/Io/SmackMgr.h	6	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_primaryRaw	field	CSmackMgr::m_primaryRaw	include/Io/SmackMgr.h	4	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_screenHeight	field	CSmackMgr::m_screenHeight	include/Io/SmackMgr.h	12	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_screenWidth	field	CSmackMgr::m_screenWidth	include/Io/SmackMgr.h	12	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_smackBufMode	field	CSmackMgr::m_smackBufMode	include/Io/SmackMgr.h	6	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_smackHandle	field	CSmackMgr::m_smackHandle	include/Io/SmackMgr.h	45	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_srcDesc	field	CSmackMgr::m_srcDesc	include/Io/SmackMgr.h	14	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_srcSurf	field	CSmackMgr::m_srcSurf	include/Io/SmackMgr.h	18	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_srcSurfRaw	field	CSmackMgr::m_srcSurfRaw	include/Io/SmackMgr.h	8	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_streamOpen	field	CSmackMgr::m_streamOpen	include/Io/SmackMgr.h	6	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_tilesAcross	field	CSmackMgr::m_tilesAcross	include/Io/SmackMgr.h	10	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_tilesDown	field	CSmackMgr::m_tilesDown	include/Io/SmackMgr.h	11	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_videoWnd	field	CSmackMgr::m_videoWnd	include/Io/SmackMgr.h	10	ours				fc1c73c19299	pending	
-field:CSmackMgr::m_window	field	CSmackMgr::m_window	include/Io/SmackMgr.h	4	ours				fc1c73c19299	pending	
-field:PLAYLISTINFOSTRUCT::m_blitMode	field	PLAYLISTINFOSTRUCT::m_blitMode	include/Io/SmackMgr.h	3	ours				fc1c73c19299	pending	
-field:PLAYLISTINFOSTRUCT::m_count	field	PLAYLISTINFOSTRUCT::m_count	include/Io/SmackMgr.h	2	ours				fc1c73c19299	pending	
-field:PLAYLISTINFOSTRUCT::m_openArg	field	PLAYLISTINFOSTRUCT::m_openArg	include/Io/SmackMgr.h	3	ours				fc1c73c19299	pending	
-field:PLAYLISTINFOSTRUCT::m_openFlags	field	PLAYLISTINFOSTRUCT::m_openFlags	include/Io/SmackMgr.h	3	ours				fc1c73c19299	pending	
-field:PLAYLISTINFOSTRUCT::m_origin	field	PLAYLISTINFOSTRUCT::m_origin	include/Io/SmackMgr.h	6	ours				fc1c73c19299	pending	
-field:PLAYLISTINFOSTRUCT::m_pumpFlags	field	PLAYLISTINFOSTRUCT::m_pumpFlags	include/Io/SmackMgr.h	2	ours				fc1c73c19299	pending	
-field:PLAYLISTINFOSTRUCT::m_rect	field	PLAYLISTINFOSTRUCT::m_rect	include/Io/SmackMgr.h	6	ours				fc1c73c19299	pending	
-field:PLAYLISTINFOSTRUCT::m_src	field	PLAYLISTINFOSTRUCT::m_src	include/Io/SmackMgr.h	6	ours				fc1c73c19299	pending	
-field:SmackSource::m_handle	field	SmackSource::m_handle	include/Io/SmackMgr.h	1	ours				fc1c73c19299	pending	
-field:SmackSource::m_path	field	SmackSource::m_path	include/Io/SmackMgr.h	1	ours				fc1c73c19299	pending	
-method:CSmackMgr::AddToPlaylist	method	CSmackMgr::AddToPlaylist	include/Io/SmackMgr.h	0	ours			not judged: library object	5008d57e36f2	pending	
-method:CSmackMgr::Advance	method	CSmackMgr::Advance	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	pending	
-method:CSmackMgr::BlitRegion	method	CSmackMgr::BlitRegion	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	pending	
-method:CSmackMgr::CheckGrid	method	CSmackMgr::CheckGrid	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	pending	
-method:CSmackMgr::CloseSmacker	method	CSmackMgr::CloseSmacker	include/Io/SmackMgr.h	6	ours			not judged: library object	5008d57e36f2	pending	
-method:CSmackMgr::Configure	method	CSmackMgr::Configure	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	pending	
-method:CSmackMgr::CreateVideoWindow	method	CSmackMgr::CreateVideoWindow	include/Io/SmackMgr.h	0	ours			not judged: library object	5008d57e36f2	pending	
-method:CSmackMgr::DecodeFrame	method	CSmackMgr::DecodeFrame	include/Io/SmackMgr.h	1	ours			not judged: no retail address	5008d57e36f2	pending	
-method:CSmackMgr::Frame	method	CSmackMgr::Frame	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	pending	
-method:CSmackMgr::FreeAll	method	CSmackMgr::FreeAll	include/Io/SmackMgr.h	3	ours			not judged: library object	5008d57e36f2	pending	
-method:CSmackMgr::HandleError	method	CSmackMgr::HandleError	include/Io/SmackMgr.h	10	ours			not judged: library object	5008d57e36f2	pending	
-method:CSmackMgr::Init	method	CSmackMgr::Init	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	pending	renamed from CCommandMgr::SetManager. retail's jump table (gruntz verify thunk-order): CCommandMgr::Init(CGruntzMgr*) fits (0.3 percent)
-method:CSmackMgr::InitMode	method	CSmackMgr::InitMode	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	pending	
-method:CSmackMgr::Open	method	CSmackMgr::Open	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	pending	
-method:CSmackMgr::OpenHi	method	CSmackMgr::OpenHi	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	pending	
-method:CSmackMgr::OpenLo	method	CSmackMgr::OpenLo	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	pending	
-method:CSmackMgr::PlayList	method	CSmackMgr::PlayList	include/Io/SmackMgr.h	0	ours			not judged: library object	5008d57e36f2	pending	
-method:CSmackMgr::Pump	method	CSmackMgr::Pump	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	pending	
-method:CSmackMgr::RemoveAt	method	CSmackMgr::RemoveAt	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	pending	
-method:CSmackMgr::ResetPalette	method	CSmackMgr::ResetPalette	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	pending	
-method:CSmackMgr::SelectSmackBufferFormat16	method	CSmackMgr::SelectSmackBufferFormat16	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	pending	
-method:CSmackMgr::Snapshot	method	CSmackMgr::Snapshot	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	pending	
-method:CSmackMgr::Teardown	method	CSmackMgr::Teardown	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	pending	
-method:CSmackMgr::UploadPalette	method	CSmackMgr::UploadPalette	include/Io/SmackMgr.h	3	ours			not judged: library object	5008d57e36f2	pending	
-struct:PLAYLISTINFOSTRUCT	struct	PLAYLISTINFOSTRUCT	include/Io/SmackMgr.h	7	ours			not judged: no destructor or default constructor has a jump	8864a988b691	pending	
-typedef:CMoviePlaylist	typedef	CMoviePlaylist	include/Io/SmackMgr.h	1	ours				a57ff0352be2	pending	
-typedef:MovieOpenFlags	typedef	MovieOpenFlags	include/Io/SmackMgr.h	12	ours				a57ff0352be2	pending	
-typedef:MoviePumpFlags	typedef	MoviePumpFlags	include/Io/SmackMgr.h	5	ours				a57ff0352be2	pending	
-union:SmackSource	union	SmackSource	include/Io/SmackMgr.h	1	ours				9993cdbff768	pending	
+class:CSmackMgr	class	CSmackMgr	include/Io/SmackMgr.h	28	ours			fits	f9721b09088e	keep	inferred: jump table, the destructor fits, and the pattern of every other manager
+enum:MovieLayout	enum	MovieLayout	include/Io/SmackMgr.h	12	ours				45cd9f90958d	keep	fits Configure
+enum:MoviePlaybackResult	enum	MoviePlaybackResult	include/Io/SmackMgr.h	5	ours				45cd9f90958d	keep	what Pump returns for each way out
+enumerator:MOVIE_OPEN_DEFAULT	enumerator	MOVIE_OPEN_DEFAULT	include/Io/SmackMgr.h	1	ours				ffc10d534a1c	keep	fits every test
+enumerator:MOVIE_OPEN_INTERLACED	enumerator	MOVIE_OPEN_INTERLACED	include/Io/SmackMgr.h	3	ours				ffc10d534a1c	keep	fits every test
+enumerator:MOVIE_OPEN_USE_ORIGIN	enumerator	MOVIE_OPEN_USE_ORIGIN	include/Io/SmackMgr.h	3	ours				ffc10d534a1c	keep	fits every test
+enumerator:MOVIE_PUMP_SKIP_ON_KEY	enumerator	MOVIE_PUMP_SKIP_ON_KEY	include/Io/SmackMgr.h	2	ours				ffc10d534a1c	keep	fits every test
+enumerator:MOVIE_PUMP_SKIP_ON_MOUSE	enumerator	MOVIE_PUMP_SKIP_ON_MOUSE	include/Io/SmackMgr.h	1	ours				ffc10d534a1c	keep	fits every test
+enumerator:MovieLayout::MOVIE_DEST_RECT	enumerator	MovieLayout::MOVIE_DEST_RECT	include/Io/SmackMgr.h	3	ours				ffc10d534a1c	keep	fits Configure
+enumerator:MovieLayout::MOVIE_SINGLE	enumerator	MovieLayout::MOVIE_SINGLE	include/Io/SmackMgr.h	1	ours				ffc10d534a1c	keep	fits Configure
+enumerator:MovieLayout::MOVIE_TILE	enumerator	MovieLayout::MOVIE_TILE	include/Io/SmackMgr.h	3	ours				ffc10d534a1c	rename:MOVIE_ZOOM	Configure scales by the whole number of times the film fits the screen, and BlitRegion multiplies the rectangle by it; one picture, no tiles
+enumerator:MovieLayout::MOVIE_TILE_OR_STRETCH	enumerator	MovieLayout::MOVIE_TILE_OR_STRETCH	include/Io/SmackMgr.h	1	ours				ffc10d534a1c	rename:MOVIE_FULL_SCREEN	a whole-number zoom where the screen divides, else one stretched blit to the whole screen
+enumerator:MoviePlaybackResult::MOVIE_RESULT_ERROR	enumerator	MoviePlaybackResult::MOVIE_RESULT_ERROR	include/Io/SmackMgr.h	5	ours				ffc10d534a1c	keep	what Pump returns for each way out
+enumerator:MoviePlaybackResult::MOVIE_RESULT_FINISHED	enumerator	MoviePlaybackResult::MOVIE_RESULT_FINISHED	include/Io/SmackMgr.h	3	ours				ffc10d534a1c	keep	what Pump returns for each way out
+enumerator:MoviePlaybackResult::MOVIE_RESULT_KEY_SKIP	enumerator	MoviePlaybackResult::MOVIE_RESULT_KEY_SKIP	include/Io/SmackMgr.h	1	ours				ffc10d534a1c	keep	what Pump returns for each way out
+enumerator:MoviePlaybackResult::MOVIE_RESULT_MOUSE_SKIP	enumerator	MoviePlaybackResult::MOVIE_RESULT_MOUSE_SKIP	include/Io/SmackMgr.h	1	ours				ffc10d534a1c	keep	what Pump returns for each way out
+field:CSmackMgr::m_blitMode	field	CSmackMgr::m_blitMode	include/Io/SmackMgr.h	5	ours				fc1c73c19299	rename:m_layout	holds the MovieLayout
+field:CSmackMgr::m_borrowedDisplayResources	field	CSmackMgr::m_borrowedDisplayResources	include/Io/SmackMgr.h	4	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_bpp	field	CSmackMgr::m_bpp	include/Io/SmackMgr.h	7	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_decodeStore	field	CSmackMgr::m_decodeStore	include/Io/SmackMgr.h	7	ours				fc1c73c19299	rename:m_fecMgr	a CFecMgr
+field:CSmackMgr::m_destRect	field	CSmackMgr::m_destRect	include/Io/SmackMgr.h	12	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_directDraw	field	CSmackMgr::m_directDraw	include/Io/SmackMgr.h	4	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_directDraw2	field	CSmackMgr::m_directDraw2	include/Io/SmackMgr.h	14	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_directSound	field	CSmackMgr::m_directSound	include/Io/SmackMgr.h	4	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_forceSingleRow	field	CSmackMgr::m_forceSingleRow	include/Io/SmackMgr.h	1	ours				fc1c73c19299	rename:m_interlaced	the same word under two names in a union: set when the film is opened interlaced, and then the rows are not doubled
+field:CSmackMgr::m_frameDecoded	field	CSmackMgr::m_frameDecoded	include/Io/SmackMgr.h	3	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_initialized	field	CSmackMgr::m_initialized	include/Io/SmackMgr.h	15	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_interlaced	field	CSmackMgr::m_interlaced	include/Io/SmackMgr.h	5	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_loopCount	field	CSmackMgr::m_loopCount	include/Io/SmackMgr.h	7	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_originX	field	CSmackMgr::m_originX	include/Io/SmackMgr.h	10	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_originY	field	CSmackMgr::m_originY	include/Io/SmackMgr.h	10	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_palEntries	field	CSmackMgr::m_palEntries	include/Io/SmackMgr.h	15	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_palette	field	CSmackMgr::m_palette	include/Io/SmackMgr.h	11	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_playlist	field	CSmackMgr::m_playlist	include/Io/SmackMgr.h	10	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_primary	field	CSmackMgr::m_primary	include/Io/SmackMgr.h	21	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_primaryDesc	field	CSmackMgr::m_primaryDesc	include/Io/SmackMgr.h	6	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_primaryRaw	field	CSmackMgr::m_primaryRaw	include/Io/SmackMgr.h	4	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_screenHeight	field	CSmackMgr::m_screenHeight	include/Io/SmackMgr.h	12	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_screenWidth	field	CSmackMgr::m_screenWidth	include/Io/SmackMgr.h	12	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_smackBufMode	field	CSmackMgr::m_smackBufMode	include/Io/SmackMgr.h	6	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_smackHandle	field	CSmackMgr::m_smackHandle	include/Io/SmackMgr.h	45	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_srcDesc	field	CSmackMgr::m_srcDesc	include/Io/SmackMgr.h	14	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_srcSurf	field	CSmackMgr::m_srcSurf	include/Io/SmackMgr.h	18	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_srcSurfRaw	field	CSmackMgr::m_srcSurfRaw	include/Io/SmackMgr.h	8	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_streamOpen	field	CSmackMgr::m_streamOpen	include/Io/SmackMgr.h	6	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_tilesAcross	field	CSmackMgr::m_tilesAcross	include/Io/SmackMgr.h	10	ours				fc1c73c19299	rename:m_scaleX	x * it + origin is the destination: a zoom factor
+field:CSmackMgr::m_tilesDown	field	CSmackMgr::m_tilesDown	include/Io/SmackMgr.h	11	ours				fc1c73c19299	rename:m_scaleY	y * it + origin is the destination: a zoom factor
+field:CSmackMgr::m_videoWnd	field	CSmackMgr::m_videoWnd	include/Io/SmackMgr.h	10	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_window	field	CSmackMgr::m_window	include/Io/SmackMgr.h	4	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:PLAYLISTINFOSTRUCT::m_blitMode	field	PLAYLISTINFOSTRUCT::m_blitMode	include/Io/SmackMgr.h	3	ours				fc1c73c19299	rename:m_layout	holds the MovieLayout
+field:PLAYLISTINFOSTRUCT::m_count	field	PLAYLISTINFOSTRUCT::m_count	include/Io/SmackMgr.h	2	ours				fc1c73c19299	keep	the arguments of AddToPlaylist, which PlayList hands on
+field:PLAYLISTINFOSTRUCT::m_openArg	field	PLAYLISTINFOSTRUCT::m_openArg	include/Io/SmackMgr.h	3	ours				fc1c73c19299	rename:m_entryId	0 for a plain file, else the entry that Open takes out of the archive
+field:PLAYLISTINFOSTRUCT::m_openFlags	field	PLAYLISTINFOSTRUCT::m_openFlags	include/Io/SmackMgr.h	3	ours				fc1c73c19299	keep	the arguments of AddToPlaylist, which PlayList hands on
+field:PLAYLISTINFOSTRUCT::m_origin	field	PLAYLISTINFOSTRUCT::m_origin	include/Io/SmackMgr.h	6	ours				fc1c73c19299	keep	the arguments of AddToPlaylist, which PlayList hands on
+field:PLAYLISTINFOSTRUCT::m_pumpFlags	field	PLAYLISTINFOSTRUCT::m_pumpFlags	include/Io/SmackMgr.h	2	ours				fc1c73c19299	keep	the arguments of AddToPlaylist, which PlayList hands on
+field:PLAYLISTINFOSTRUCT::m_rect	field	PLAYLISTINFOSTRUCT::m_rect	include/Io/SmackMgr.h	6	ours				fc1c73c19299	keep	the arguments of AddToPlaylist, which PlayList hands on
+field:PLAYLISTINFOSTRUCT::m_src	field	PLAYLISTINFOSTRUCT::m_src	include/Io/SmackMgr.h	6	ours				fc1c73c19299	keep	the arguments of AddToPlaylist, which PlayList hands on
+field:SmackSource::m_handle	field	SmackSource::m_handle	include/Io/SmackMgr.h	1	ours				fc1c73c19299	keep	SmackOpen takes a file handle in its name argument with SMACKFILEHANDLE
+field:SmackSource::m_path	field	SmackSource::m_path	include/Io/SmackMgr.h	1	ours				fc1c73c19299	keep	SmackOpen takes a file handle in its name argument with SMACKFILEHANDLE
+method:CSmackMgr::AddToPlaylist	method	CSmackMgr::AddToPlaylist	include/Io/SmackMgr.h	0	ours			not judged: library object	5008d57e36f2	keep	read in DDPageMgr.cpp; the name fits
+method:CSmackMgr::Advance	method	CSmackMgr::Advance	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	rename:PlayFrame	plays the next frame into a surface the caller gives
+method:CSmackMgr::BlitRegion	method	CSmackMgr::BlitRegion	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	rename:BlitRect	blits one rectangle of the film, x, y, w, h
+method:CSmackMgr::CheckGrid	method	CSmackMgr::CheckGrid	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	rename:CreateSourceSurface	creates the off-screen surface the film is decoded into
+method:CSmackMgr::ClearPrimary	method	CSmackMgr::ClearPrimary	include/Io/SmackMgr.h	2	ours			not judged: no retail address	5008d57e36f2	keep	the inline that HandleError and PlayList expand
+method:CSmackMgr::CloseSmacker	method	CSmackMgr::CloseSmacker	include/Io/SmackMgr.h	6	ours			not judged: library object	5008d57e36f2	keep	read in DDPageMgr.cpp; the name fits
+method:CSmackMgr::Configure	method	CSmackMgr::Configure	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	keep	read in DDPageMgr.cpp; the name fits
+method:CSmackMgr::CreateVideoWindow	method	CSmackMgr::CreateVideoWindow	include/Io/SmackMgr.h	0	ours			not judged: library object	5008d57e36f2	keep	read in DDPageMgr.cpp; the name fits
+method:CSmackMgr::DecodeFrame	method	CSmackMgr::DecodeFrame	include/Io/SmackMgr.h	1	ours			not judged: no retail address	5008d57e36f2	keep	read in DDPageMgr.cpp; the name fits
+method:CSmackMgr::Frame	method	CSmackMgr::Frame	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	rename:NextFrame	decodes, blits and steps; false on the last frame
+method:CSmackMgr::FreeAll	method	CSmackMgr::FreeAll	include/Io/SmackMgr.h	3	ours			not judged: library object	5008d57e36f2	rename:ClearPlaylist	removes every record
+method:CSmackMgr::HandleError	method	CSmackMgr::HandleError	include/Io/SmackMgr.h	10	ours			not judged: library object	5008d57e36f2	rename:ReleaseDisplay	releases the surfaces, blackens the screen and, if they are its own, the DirectDraw objects; Teardown calls it with no error
+method:CSmackMgr::Init	method	CSmackMgr::Init	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	keep	read in DDPageMgr.cpp; the name fits
+method:CSmackMgr::InitMode	method	CSmackMgr::InitMode	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	rename:Init	the same set-up with the caller's DirectDraw objects; an overload (inferred)
+method:CSmackMgr::Open	method	CSmackMgr::Open	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	keep	read in DDPageMgr.cpp; the name fits
+method:CSmackMgr::OpenHi	method	CSmackMgr::OpenHi	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	rename:Open	plays from an open file handle
+method:CSmackMgr::OpenLo	method	CSmackMgr::OpenLo	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	rename:Open	plays a file; with OpenHi and Open three ways to open a film, probably overloads (inferred)
+method:CSmackMgr::PlayList	method	CSmackMgr::PlayList	include/Io/SmackMgr.h	0	ours			not judged: library object	5008d57e36f2	keep	read in DDPageMgr.cpp; the name fits
+method:CSmackMgr::Pump	method	CSmackMgr::Pump	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	rename:Play	plays the film and its loops, with its own message loop
+method:CSmackMgr::RemoveAt	method	CSmackMgr::RemoveAt	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	rename:RemoveFromPlaylist	removes the n-th record, counted from 1
+method:CSmackMgr::ResetPalette	method	CSmackMgr::ResetPalette	include/Io/SmackMgr.h	1	ours			not judged: library object	5008d57e36f2	keep	read in DDPageMgr.cpp; the name fits
+method:CSmackMgr::SelectSmackBufferFormat16	method	CSmackMgr::SelectSmackBufferFormat16	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	keep	read in DDPageMgr.cpp; the name fits
+method:CSmackMgr::Snapshot	method	CSmackMgr::Snapshot	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	rename:InitPalette	fills the palette entries: black, PC_NOCOLLAPSE
+method:CSmackMgr::Teardown	method	CSmackMgr::Teardown	include/Io/SmackMgr.h	2	ours			not judged: library object	5008d57e36f2	rename:Term	closes the film, empties the list and gives the display back; the managers have Init and Term
+method:CSmackMgr::UploadPalette	method	CSmackMgr::UploadPalette	include/Io/SmackMgr.h	3	ours			not judged: library object	5008d57e36f2	keep	read in DDPageMgr.cpp; the name fits
+struct:PLAYLISTINFOSTRUCT	struct	PLAYLISTINFOSTRUCT	include/Io/SmackMgr.h	6	ours			not judged: no destructor or default constructor has a jump	8864a988b691	proven	RTTI: CArray<PLAYLISTINFOSTRUCT*, PLAYLISTINFOSTRUCT*> in Claw, Get Medieval and Gruntz
+typedef:CMoviePlaylist	typedef	CMoviePlaylist	include/Io/SmackMgr.h	1	ours				a57ff0352be2	keep	our short name of that CArray
+typedef:MovieOpenFlags	typedef	MovieOpenFlags	include/Io/SmackMgr.h	12	ours				a57ff0352be2	keep	fits every test
+typedef:MoviePumpFlags	typedef	MoviePumpFlags	include/Io/SmackMgr.h	5	ours				a57ff0352be2	keep	fits every test
+union:SmackSource	union	SmackSource	include/Io/SmackMgr.h	1	ours				9993cdbff768	keep	SmackOpen takes a file handle in its name argument with SMACKFILEHANDLE
 file:SmackMgrInline.h	file	SmackMgrInline.h	include/Io/SmackMgrInline.h	1	ours				317b8ced6e4b	keep	inferred: named after its class, which the jump table names (was MoviePlayerInline.h)
 file:BDefs.h	file	BDefs.h	include/Lith/BDefs.h	154	ours				f70edb6d4dfd	pending	
 macro:LTCLAMP	macro	LTCLAMP	include/Lith/BDefs.h	1	ours				d98233e542cf	pending	
@@ -10233,11 +10228,11 @@ enumerator:NetSlotState::NETSLOT_INACTIVE	enumerator	NetSlotState::NETSLOT_INACT
 enumerator:NetSlotState::NETSLOT_LOCAL	enumerator	NetSlotState::NETSLOT_LOCAL	include/NetMgr/NetSlotState.h	1	ours				e126746c1ac9	pending	
 enumerator:NetSlotState::NETSLOT_REMOTE	enumerator	NetSlotState::NETSLOT_REMOTE	include/NetMgr/NetSlotState.h	2	ours				e126746c1ac9	pending	
 file:Pix16.h	file	Pix16.h	include/Pix16.h	19	ours				a4aad1df807c	pending	
-class:RecordBytes	class	RecordBytes	include/Pix16.h	12	ours			not judged: no destructor or default constructor has a jump	11e30891699b	pending	
+class:RecordBytes	class	RecordBytes	include/Pix16.h	10	ours			not judged: no destructor or default constructor has a jump	11e30891699b	pending	
 field:Pix16CPtr::m_bytes	field	Pix16CPtr::m_bytes	include/Pix16.h	1	ours				1302d61b02f5	pending	
-field:Pix16CPtr::m_chars	field	Pix16CPtr::m_chars	include/Pix16.h	2	ours				1302d61b02f5	pending	
+field:Pix16CPtr::m_chars	field	Pix16CPtr::m_chars	include/Pix16.h	1	ours				1302d61b02f5	pending	
 field:Pix16CPtr::m_dwords	field	Pix16CPtr::m_dwords	include/Pix16.h	0	ours				1302d61b02f5	pending	
-field:Pix16CPtr::m_swords	field	Pix16CPtr::m_swords	include/Pix16.h	2	ours				1302d61b02f5	pending	
+field:Pix16CPtr::m_swords	field	Pix16CPtr::m_swords	include/Pix16.h	1	ours				1302d61b02f5	pending	
 field:Pix16CPtr::m_words	field	Pix16CPtr::m_words	include/Pix16.h	1	ours				1302d61b02f5	pending	
 field:Pix16Ptr::m_bytes	field	Pix16Ptr::m_bytes	include/Pix16.h	6	ours				1302d61b02f5	pending	
 field:Pix16Ptr::m_chars	field	Pix16Ptr::m_chars	include/Pix16.h	1	ours				1302d61b02f5	pending	
@@ -10251,16 +10246,16 @@ field:RecordBytes::m_rec	field	RecordBytes::m_rec	include/Pix16.h	0	ours				1302
 function:Load16	function	Load16	include/Pix16.h	0	ours			not judged: no retail address	55263c26be4b	pending	
 function:Pix16	function	Pix16	include/Pix16.h	9	ours			not judged: no retail address	55263c26be4b	pending	
 function:Row16	function	Row16	include/Pix16.h	7	ours			not judged: no retail address	55263c26be4b	pending	
-function:Span16	function	Span16	include/Pix16.h	4	ours			not judged: no retail address	55263c26be4b	pending	
+function:Span16	function	Span16	include/Pix16.h	5	ours			not judged: no retail address	55263c26be4b	pending	
 function:Store16	function	Store16	include/Pix16.h	0	ours			not judged: no retail address	55263c26be4b	pending	
-union:Pix16CPtr	union	Pix16CPtr	include/Pix16.h	3	ours				7dc074794c15	pending	
+union:Pix16CPtr	union	Pix16CPtr	include/Pix16.h	2	ours				7dc074794c15	pending	
 union:Pix16Ptr	union	Pix16Ptr	include/Pix16.h	7	ours				7dc074794c15	pending	
 file:RectMacros.h	file	RectMacros.h	include/RectMacros.h	119	ours				9c98c40f2cac	pending	
 macro:OFFSET_RECT_COMPONENTS	macro	OFFSET_RECT_COMPONENTS	include/RectMacros.h	4	ours				9baa92d67f36	pending	
 macro:OFFSET_RECT_X_EDGES	macro	OFFSET_RECT_X_EDGES	include/RectMacros.h	6	ours				9baa92d67f36	pending	
 macro:OFFSET_RECT_Y_EDGES	macro	OFFSET_RECT_Y_EDGES	include/RectMacros.h	7	ours				9baa92d67f36	pending	
 macro:SET_POINT_COMPONENTS	macro	SET_POINT_COMPONENTS	include/RectMacros.h	12	ours				9baa92d67f36	pending	
-macro:SET_RECT_COMPONENTS	macro	SET_RECT_COMPONENTS	include/RectMacros.h	47	ours				9baa92d67f36	pending	
+macro:SET_RECT_COMPONENTS	macro	SET_RECT_COMPONENTS	include/RectMacros.h	46	ours				9baa92d67f36	pending	
 macro:SET_RECT_XY_EXTENTS	macro	SET_RECT_XY_EXTENTS	include/RectMacros.h	9	ours				9baa92d67f36	pending	
 macro:SET_SIZE_COMPONENTS	macro	SET_SIZE_COMPONENTS	include/RectMacros.h	9	ours				9baa92d67f36	pending	
 file:RegMgr.h	file	RegMgr.h	include/RegMgr/RegMgr.h	140	ours				e4259ecafbb5	pending	
@@ -10820,7 +10815,7 @@ method:CGameWnd::OnSysKeyDown	method	CGameWnd::OnSysKeyDown	include/Wap32/Wap32.
 struct:GameInfo	struct	GameInfo	include/Wap32/Wap32.h	6	asset-key	"GAME_INFO"		not judged: no destructor or default constructor has a jump	085f355ef980	keep	our name; no native witness, fits its uses
 typedef:GameWindowFlags	typedef	GameWindowFlags	include/Wap32/Wap32.h	2	ours				0ef704292d6f	keep	our name; no native witness, fits its uses
 file:WapObj.h	file	WapObj.h	include/Wap32/WapObj.h	157	ours				6a7160739bfe	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
-class:CWapObj	class	CWapObj	include/Wap32/WapObj.h	44	rtti	RTTI class CWapObj		fits	21d1ffd3ee16	auto:rtti	
+class:CWapObj	class	CWapObj	include/Wap32/WapObj.h	52	rtti	RTTI class CWapObj		fits	21d1ffd3ee16	auto:rtti	
 enum:CWapObj::ENoSeed	enum	CWapObj::ENoSeed	include/Wap32/WapObj.h	1	ours				8f97d7168512	todo	constructor tag: selects a CWapObj constructor that stores id, flags and owner inline; exists to steer inlining across the wwdobjmgr/wwdfactoryobject split; the class has one such constructor in the original
 enum:LoadableClassId	enum	LoadableClassId	include/Wap32/WapObj.h	4	ours				8f97d7168512	keep	our name; no native witness, fits its uses
 enumerator:CWapObj::ENoSeed::NO_SEED	enumerator	CWapObj::ENoSeed::NO_SEED	include/Wap32/WapObj.h	4	ours				760145fca968	todo	see enum CWapObj::ENoSeed
@@ -10847,16 +10842,16 @@ enumerator:LoadableClassId::CLASSID_WWD_CONTAINER_OBJECT	enumerator	LoadableClas
 enumerator:LoadableClassId::CLASSID_WWD_DEFERRED_OBJECT	enumerator	LoadableClassId::CLASSID_WWD_DEFERRED_OBJECT	include/Wap32/WapObj.h	2	ours				760145fca968	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:LoadableClassId::CLASSID_WWD_DOT_OBJECT	enumerator	LoadableClassId::CLASSID_WWD_DOT_OBJECT	include/Wap32/WapObj.h	1	ours				760145fca968	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:LoadableClassId::CLASSID_WWD_SPRITE_OBJECT	enumerator	LoadableClassId::CLASSID_WWD_SPRITE_OBJECT	include/Wap32/WapObj.h	10	ours				760145fca968	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
-enumerator:WAPOBJ_ID_NONE	enumerator	WAPOBJ_ID_NONE	include/Wap32/WapObj.h	12	ours				760145fca968	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+enumerator:WAPOBJ_ID_NONE	enumerator	WAPOBJ_ID_NONE	include/Wap32/WapObj.h	8	ours				760145fca968	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 field:CWapObj::m_flags	field	CWapObj::m_flags	include/Wap32/WapObj.h	163	ours				cd06b7cd9799	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
-field:CWapObj::m_id	field	CWapObj::m_id	include/Wap32/WapObj.h	66	ours				cd06b7cd9799	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
-field:CWapObj::m_world	field	CWapObj::m_world	include/Wap32/WapObj.h	43	ours				cd06b7cd9799	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+field:CWapObj::m_id	field	CWapObj::m_id	include/Wap32/WapObj.h	56	ours				cd06b7cd9799	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
+field:CWapObj::m_world	field	CWapObj::m_world	include/Wap32/WapObj.h	32	ours				cd06b7cd9799	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 method:CWapObj::AddFlags	method	CWapObj::AddFlags	include/Wap32/WapObj.h	59	ours			not judged: no retail address	b4bd5383eb34	keep	our name; fits its body; callers in other lanes not re-read
 method:CWapObj::ClearFlags	method	CWapObj::ClearFlags	include/Wap32/WapObj.h	8	ours			not judged: no retail address	b4bd5383eb34	keep	our name; fits its body; callers in other lanes not re-read
 method:CWapObj::GetType	method	CWapObj::GetType	include/Wap32/WapObj.h	5	ours			not judged: library object	b4bd5383eb34	proven	jump table: CImage::GetType with IsValid; the overrides of one virtual
 method:CWapObj::GetWorld	method	CWapObj::GetWorld	include/Wap32/WapObj.h	299	ours			not judged: no retail address	b4bd5383eb34	keep	our name; fits its body; callers in other lanes not re-read
 method:CWapObj::IsReady	method	CWapObj::IsReady	include/Wap32/WapObj.h	0	ours			out	b4bd5383eb34	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
-method:CWapObj::IsValid	method	CWapObj::IsValid	include/Wap32/WapObj.h	0	ours			not judged: library object	b4bd5383eb34	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
+method:CWapObj::IsValid	method	CWapObj::IsValid	include/Wap32/WapObj.h	8	ours			not judged: library object	b4bd5383eb34	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
 method:CWapObj::Unload	method	CWapObj::Unload	include/Wap32/WapObj.h	0	ours			not judged: library object	b4bd5383eb34	keep	our name; no caller in the tree (virtual slot or dead code), name read against its body
 file:WapObjInline.h	file	WapObjInline.h	include/Wap32/WapObjInline.h	7	ours				f3c9d879b9f6	keep	inline members of CWapObj
 file:LogicRecordEvent.h	file	LogicRecordEvent.h	include/Wwd/LogicRecordEvent.h	149	ours				56c932f176c9	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
@@ -11131,7 +11126,7 @@ method:CDynamic::GetFaceDirection	method	CDynamic::GetFaceDirection	include/Wwd/
 method:CDynamic::GetHealth	method	CDynamic::GetHealth	include/Wwd/WwdGameObjectFamily.h	13	ours			not judged: no retail address	f427c5c1642a	keep	our name; fits its body; callers in other lanes not re-read
 method:CDynamic::GetLogicRecord	method	CDynamic::GetLogicRecord	include/Wwd/WwdGameObjectFamily.h	234	ours			not judged: no retail address	f427c5c1642a	keep	our name; fits its body; callers in other lanes not re-read
 method:CDynamic::GetMoveMode	method	CDynamic::GetMoveMode	include/Wwd/WwdGameObjectFamily.h	15	ours			not judged: no retail address	f427c5c1642a	keep	our name; fits its body; callers in other lanes not re-read
-method:CDynamic::GetObjectId	method	CDynamic::GetObjectId	include/Wwd/WwdGameObjectFamily.h	48	ours			not judged: no retail address	f427c5c1642a	keep	our name; fits its body; callers in other lanes not re-read
+method:CDynamic::GetObjectId	method	CDynamic::GetObjectId	include/Wwd/WwdGameObjectFamily.h	47	ours			not judged: no retail address	f427c5c1642a	keep	our name; fits its body; callers in other lanes not re-read
 method:CDynamic::GetPoints	method	CDynamic::GetPoints	include/Wwd/WwdGameObjectFamily.h	38	ours			not judged: no retail address	f427c5c1642a	keep	our name; fits its body; callers in other lanes not re-read
 method:CDynamic::GetPowerup	method	CDynamic::GetPowerup	include/Wwd/WwdGameObjectFamily.h	16	ours			not judged: no retail address	f427c5c1642a	keep	our name; fits its body; callers in other lanes not re-read
 method:CDynamic::GetScore	method	CDynamic::GetScore	include/Wwd/WwdGameObjectFamily.h	16	ours			not judged: no retail address	f427c5c1642a	keep	our name; fits its body; callers in other lanes not re-read
@@ -11263,7 +11258,7 @@ global:g_wwdObjIdCounter	global	g_wwdObjIdCounter	include/Wwd/WwdObjMgr.h	8	ours
 file:WwdObjMgrInline.h	file	WwdObjMgrInline.h	include/Wwd/WwdObjMgrInline.h	5	ours				550fca7213c4	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
 function:DrawObjectDebugRect	function	DrawObjectDebugRect	include/Wwd/WwdObjMgrInline.h	3	ours			not judged: no retail address	b7629103aa09	keep	our name; no native witness, fits its uses
 function:LookupActiveObject	function	LookupActiveObject	include/Wwd/WwdObjMgrInline.h	1	ours			not judged: no retail address	b7629103aa09	keep	our name; no native witness, fits its uses
-function:LookupObjectById	function	LookupObjectById	include/Wwd/WwdObjMgrInline.h	6	ours			not judged: no retail address	b7629103aa09	keep	our name; no native witness, fits its uses
+function:LookupObjectById	function	LookupObjectById	include/Wwd/WwdObjMgrInline.h	5	ours			not judged: no retail address	b7629103aa09	keep	our name; no native witness, fits its uses
 function:WwdKey	function	WwdKey	include/Wwd/WwdObjMgrInline.h	14	ours			not judged: no retail address	b7629103aa09	keep	object id as the CMapPtrToPtr key
 file:WwdObjMgrMacros.h	file	WwdObjMgrMacros.h	include/Wwd/WwdObjMgrMacros.h	1	ours				95bebf7f8fd8	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
 macro:PLACE_OBJECT_RECT	macro	PLACE_OBJECT_RECT	include/Wwd/WwdObjMgrMacros.h	2	ours				8605cc0125ce	keep	our name; no native witness, fits its uses
@@ -11536,7 +11531,7 @@ file:CryptMgr.cpp	file	CryptMgr.cpp	src/CryptMgr/CryptMgr.cpp	1	lineage	src-libs
 file:FecCrypt.cpp	file	FecCrypt.cpp	src/Crypto/FecCrypt.cpp	1	ours				36b347f35ebf	todo	rename FecMgr: CFecMgr fits retail's jump table, and a .FEC file is the movie container (Gruntz.FEC, GruntzLo.FEC), not an encrypted level (proposals)
 file:AniMgr.cpp	file	AniMgr.cpp	src/DDrawMgr/AniMgr.cpp	1	ours				a81d563d8668	keep	inferred: named after its class, which the jump table names (was AnimationRegistry.cpp)
 file:AniRecord.cpp	file	AniRecord.cpp	src/DDrawMgr/AniRecord.cpp	1	ours				6683e56f3877	pending	
-file:DDPageMgr.cpp	file	DDPageMgr.cpp	src/DDrawMgr/DDPageMgr.cpp	1	ours				f272436a66f6	pending	
+file:DDPageMgr.cpp	file	DDPageMgr.cpp	src/DDrawMgr/DDPageMgr.cpp	1	ours				f272436a66f6	rename:SmackMgr.cpp	holds CSmackMgr only; its headers are SmackMgr.h and SmackMgrInline.h
 file:DDRAWMGR.cpp	file	DDRAWMGR.cpp	src/DDrawMgr/DDRAWMGR.cpp	1	string	DDRAWMGR.CPP			c82664fe0669	auto:string	
 global:g_directDraw@DDRAWMGR.cpp	global	g_directDraw	src/DDrawMgr/DDRAWMGR.cpp	3	ours				09ba79abda1d	keep	read with every reader and writer in the lane; the name fits
 global:g_driverGuid@DDRAWMGR.cpp	global	g_driverGuid	src/DDrawMgr/DDRAWMGR.cpp	3	ours				09ba79abda1d	keep	the GUID of the driver whose callback made the DirectDraw object; Init passes it to CreateDevice, CreateDirectDrawVia sets it
@@ -11561,12 +11556,14 @@ global:s_palette16ShadeTable@DDrawShadeBlit.cpp	global	s_palette16ShadeTable	src
 global:s_rgb444ShadeTable@DDrawShadeBlit.cpp	global	s_rgb444ShadeTable	src/DDrawMgr/DDrawShadeBlit.cpp	5	ours				3fd3164acfa8	keep	renamed from g_greyShadeTable. done: it maps a 16-bit pixel to a 4-4-4 colour index, nothing grey; file static
 global:s_srcByLevelShadeTable@DDrawShadeBlit.cpp	global	s_srcByLevelShadeTable	src/DDrawMgr/DDrawShadeBlit.cpp	2	ours				3fd3164acfa8	keep	renamed from g_srcByLevelShadeTable. done: file static
 macro:SHADE_RUN@DDrawShadeBlit.cpp	macro	SHADE_RUN	src/DDrawMgr/DDrawShadeBlit.cpp	10	ours				417aae6bca42	keep	new: one run of a shaded blit, ten identical blocks before
-file:DDrawSubMgrPages.cpp	file	DDrawSubMgrPages.cpp	src/DDrawMgr/DDrawSubMgrPages.cpp	1	ours				7bbac49e343a	pending	
-function:CopyFrontSurface@DDrawSubMgrPages.cpp	function	CopyFrontSurface	src/DDrawMgr/DDrawSubMgrPages.cpp	4	ours			not judged: no retail address	5235cde6a121	pending	
-function:IsOverlayLoaded@DDrawSubMgrPages.cpp	function	IsOverlayLoaded	src/DDrawMgr/DDrawSubMgrPages.cpp	2	ours			not judged: no retail address	5235cde6a121	pending	
-file:DDrawSurfaceMgr.cpp	file	DDrawSurfaceMgr.cpp	src/DDrawMgr/DDrawSurfaceMgr.cpp	1	ours				9915f91dd7ff	pending	
-function:LoadRecordFile@DDrawSurfaceMgr.cpp	function	LoadRecordFile	src/DDrawMgr/DDrawSurfaceMgr.cpp	0	ours			not judged: library object	8834f30fc618	pending	
-file:DDrawSurfacePair.cpp	file	DDrawSurfacePair.cpp	src/DDrawMgr/DDrawSurfacePair.cpp	1	ours				98d7ce36dc3c	pending	
+file:DDrawSubMgrPages.cpp	file	DDrawSubMgrPages.cpp	src/DDrawMgr/DDrawSubMgrPages.cpp	1	ours				7bbac49e343a	rename:PageMgr.cpp	holds CDisplayBuffers only; follows the class
+file:DDrawSurfaceMgr.cpp	file	DDrawSurfaceMgr.cpp	src/DDrawMgr/DDrawSurfaceMgr.cpp	1	ours				9915f91dd7ff	rename:Wap.cpp	holds CWap
+file:DDrawSurfacePair.cpp	file	DDrawSurfacePair.cpp	src/DDrawMgr/DDrawSurfacePair.cpp	1	ours				98d7ce36dc3c	todo	holds the members of ten classes, see the proposals; no pair of surfaces in it
+function:IsSurfaceLost@DDrawSurfacePair.cpp	function	IsSurfaceLost	src/DDrawMgr/DDrawSurfacePair.cpp	2	ours			not judged: no retail address	c4cefd7fcb09	keep	an inline member IsLost of the surface class; file static until DDSurface.h has it
+function:RestoreSurface@DDrawSurfacePair.cpp	function	RestoreSurface	src/DDrawMgr/DDrawSurfacePair.cpp	3	ours			not judged: no retail address	c4cefd7fcb09	keep	an inline member Restore of the surface class; file static until DDSurface.h has it
+global:ANI_FRAME_RECORD_BYTES@DDrawSurfacePair.cpp	global	ANI_FRAME_RECORD_BYTES	src/DDrawMgr/DDrawSurfacePair.cpp	1	ours				df65553580ed	keep	named constant of this lane
+global:DEFAULT_FLASH_INTERVAL_MS@DDrawSurfacePair.cpp	global	DEFAULT_FLASH_INTERVAL_MS	src/DDrawMgr/DDrawSurfacePair.cpp	1	ours				df65553580ed	keep	named constant of this lane
+global:MODEX_MAX_WIDTH@DDrawSurfacePair.cpp	global	MODEX_MAX_WIDTH	src/DDrawMgr/DDrawSurfacePair.cpp	1	ours				df65553580ed	keep	named constant of this lane
 file:DDrawWorkerRegistry.cpp	file	DDrawWorkerRegistry.cpp	src/DDrawMgr/DDrawWorkerRegistry.cpp	1	ours				46e98e921d45	rename:ImageSetRegistry.cpp	proposal with the .h
 function:MapGetNext@DDrawWorkerRegistry.cpp	function	MapGetNext	src/DDrawMgr/DDrawWorkerRegistry.cpp	5	ours			not judged: no retail address	09b7b5d4f54f	keep	new: as MapLookup
 function:MapLookup@DDrawWorkerRegistry.cpp	function	MapLookup	src/DDrawMgr/DDrawWorkerRegistry.cpp	6	ours			not judged: no retail address	09b7b5d4f54f	keep	new: the CMapStringToOb form of the two helpers of Utils/MapTyped.h; proposal to move it there

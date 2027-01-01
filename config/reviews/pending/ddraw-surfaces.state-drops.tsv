@@ -1,4 +1,0 @@
-rva	unit	function	lost_max	cur	cause
-0x13f020	dirsurf	?ShadeBlt@CDDSurface@@QAEHPAUtagRECT@@PAV1@0H@Z	86.6081	86.3354	edited: RECT* for struct tagRECT*, and 8 written as 256 / BLEND_LEVEL_COUNT; same bytes as before the edit, which was at 86.3354 on main
-0x164180	ddrawsurfacepair	?DrawCross@CVirtPage@@QAEXHH@Z	100.0000	99.8356	edited: PixelOffset for the product written out; the two factors load in the other order, which both spellings do by turns with the headers in front (100 before the rebase); the text before the edit was at 99.8356
-0x13f460	dirsurf	?ShadeRect@CDDSurface@@QAEHHPAUtagRECT@@@Z	97.5636	94.5864	compiler state: exact in the form it has now (the form of ShadeBlt, with black as the source) with the headers of main before the image lane landed, and in the lane before its first rebase; with those of today cl ORs the three channels in another order. The form on main gives 96.81 in the same place
