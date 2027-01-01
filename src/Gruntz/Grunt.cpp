@@ -2664,8 +2664,8 @@ b32 CGrunt::StepBombRun() {
             break;
     }
 
-    Coord cell = ScreenTile(next);
-    i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(cell.m_x, cell.m_y);
+    i32 flags =
+        g_gameReg->GetMapMgr()->CellFlagsAt(next.m_x >> TILE_SHIFT_PX, next.m_y >> TILE_SHIFT_PX);
     if ((flags & (BRICKZ_CELL_OCCUPIED | BRICKZ_BLOCKED_MASK)) || (flags & IDX(CELL_FLAG_ARROW))) {
         return false;
     }
@@ -2675,7 +2675,12 @@ b32 CGrunt::StepBombRun() {
     m_previousTilePx = m_tilePx;
     Coord oldCell = ScreenTile(TilePx());
     g_gameReg->GetMapMgr()->ReleaseCellOccupancy(oldCell.m_x, oldCell.m_y);
-    g_gameReg->GetMapMgr()->AcquireCellOccupancy(cell.m_x, cell.m_y, m_playerIndex, m_unitIndex);
+    g_gameReg->GetMapMgr()->AcquireCellOccupancy(
+        next.m_x >> TILE_SHIFT_PX,
+        next.m_y >> TILE_SHIFT_PX,
+        m_playerIndex,
+        m_unitIndex
+    );
 
     m_tilePx = next;
     CalcSpeed(1.0);
