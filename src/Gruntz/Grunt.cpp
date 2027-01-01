@@ -22,6 +22,7 @@
 #include <Gruntz/BattlezMapConfig.h>
 #include <Gruntz/BattlezTask.h>
 #include <Gruntz/Brickz.h>
+#include <Gruntz/ColorTint.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/CurPlayer.h>
 #include <Gruntz/EnemyAiType.h>
@@ -109,6 +110,7 @@
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceMgr.h>
+#include <Gruntz/WapSerializationInline.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <Lith/BDefs.h>
@@ -1408,9 +1410,9 @@ b32 CGrunt::Init(
     if (m_colorIndex < PICKUP_NONE || m_colorIndex >= PICKUP_MOVEICON_END) {
         m_colorIndex = PICKUP_NONE;
     }
-    CShadeTable* shade = g_gameReg->GruntPalettes()->GetShadeTable(IDX(m_colorIndex), 0);
+    CShadeTable* shade = g_gameReg->GruntPalettes()->GetShadeTable(IDX(m_colorIndex), false);
     if (shade == NULL) {
-        shade = g_gameReg->GruntPalettes()->GetShadeTable(1, 0);
+        shade = g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), false);
     }
     m_object->SetDrawFill(SHADE_PAL_16, shade);
     if (entranceMode != GRUNT_ENTRANCE_NONE) {
@@ -1492,8 +1494,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
     if (pickupType != PICKUP_WINGZ) {
         ClearWingz();
     }
-    fresh = false;
-    defer = false;
+    b32 toyMode = false;
+    b32 mobileToy = false;
     if (m_activePickupType < PICKUP_EQUIPPABLE_END) {
         m_savedToolType = m_activePickupType;
     }
@@ -1581,7 +1583,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_toolConfigured = true;
             if (m_aiType == AI_BATTLEZ_PATH) {
                 if (m_battlezTask != BZTASK_ADVANCE) {
-                    this->RecycleCoords();
+                    RecycleCoords();
                     while (HeadOrder() != NULL) {
                         DeleteHeadOrder();
                     }
@@ -1766,8 +1768,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             if (GetAnimationActName() == "D") {
                 ConsiderArrival(false);
             }
-            fresh = true;
-            defer = true;
+            toyMode = true;
+            mobileToy = true;
             break;
         }
         case PICKUP_BEACHBALL: {
@@ -1776,7 +1778,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             if (GetAnimationActName() == "D") {
                 ConsiderArrival(false);
             }
-            fresh = true;
+            toyMode = true;
             break;
         }
         case PICKUP_BIGWHEEL: {
@@ -1785,8 +1787,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             if (GetAnimationActName() == "D") {
                 ConsiderArrival(false);
             }
-            fresh = true;
-            defer = true;
+            toyMode = true;
+            mobileToy = true;
             break;
         }
         case PICKUP_GOKART: {
@@ -1795,8 +1797,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             if (GetAnimationActName() == "D") {
                 ConsiderArrival(false);
             }
-            fresh = true;
-            defer = true;
+            toyMode = true;
+            mobileToy = true;
             break;
         }
         case PICKUP_JACKINTHEBOX: {
@@ -1805,7 +1807,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             if (GetAnimationActName() == "D") {
                 ConsiderArrival(false);
             }
-            fresh = true;
+            toyMode = true;
             break;
         }
         case PICKUP_JUMPROPE: {
@@ -1814,7 +1816,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             if (GetAnimationActName() == "D") {
                 ConsiderArrival(false);
             }
-            fresh = true;
+            toyMode = true;
             break;
         }
         case PICKUP_POGOSTICK: {
@@ -1823,8 +1825,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             if (GetAnimationActName() == "D") {
                 ConsiderArrival(false);
             }
-            fresh = true;
-            defer = true;
+            toyMode = true;
+            mobileToy = true;
             break;
         }
         case PICKUP_SCROLL: {
@@ -1836,7 +1838,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             if (GetAnimationActName() == "D") {
                 ConsiderArrival(false);
             }
-            fresh = true;
+            toyMode = true;
             break;
         }
         case PICKUP_SQUEAKTOY: {
@@ -1845,7 +1847,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             if (GetAnimationActName() == "D") {
                 ConsiderArrival(false);
             }
-            fresh = true;
+            toyMode = true;
             break;
         }
         case PICKUP_YOYO: {
@@ -1854,7 +1856,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             if (GetAnimationActName() == "D") {
                 ConsiderArrival(false);
             }
-            fresh = true;
+            toyMode = true;
             break;
         }
         case PICKUP_HEALTH1: {
@@ -2058,9 +2060,9 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
     }
     m_activePickupType = static_cast<PickupType>(pickupType);
     ReadConfigFromButeMgr();
-    SetImages(fresh, defer);
-    SetAnis(fresh, defer);
-    if (fresh == false) {
+    SetImages(toyMode, mobileToy);
+    SetAnis(toyMode, mobileToy);
+    if (toyMode == false) {
         if (GetAnimationActName() == "H") {
             DECLARE_FIRST_ANIMATION_FRAME(handle, el, first)
             SetImageFrameByName(FacingData()->StruckName().GetBuffer(0), handle);
@@ -2090,7 +2092,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             }
         }
     } else {
-        UpdateArrival(defer, true);
+        UpdateArrival(mobileToy, true);
     }
     if (m_selected != false) {
         if (m_playerIndex == g_curPlayer) {
@@ -2124,11 +2126,7 @@ b32 CGrunt::SetToobWaterMode(b32 isWater) {
     }
 
     if (GetAnimationActName() == "D") {
-        GruntDirectionCell cell = m_facing;
-        i32 col = cell.m_column + cell.m_row * 2;
-        i32 base = cell.m_row + col;
-        char* buf = m_directionData[base].WalkName().GetBuffer(0);
-        SetImageSetByName(buf);
+        SetImageSetByName(FacingData()->WalkName().GetBuffer(0));
         SwitchAnimation(m_poseWalk);
         return true;
     }
@@ -2893,109 +2891,53 @@ i32 CGrunt::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
 
 RVA(0x00053f90, 0x11d0)
 b32 CGrunt::Save(CArchiver* ar) {
-    if (!ar) {
+    if (ar == NULL) {
         return false;
     }
 
     CWap* world = m_ownerLogicRecord->GetWorld();
-    if (!world) {
+    if (world == NULL) {
         return false;
     }
     i32 count;
-    char nameBuffer[SERIAL_NAME_LEN];
+    char name[SERIAL_NAME_LEN];
+    SERIAL_WRITE_OBJECT_REF(ar, m_selectedSprite);
+    SERIAL_WRITE_OBJECT_REF(ar, m_toySprite);
+    SERIAL_WRITE_OBJECT_REF(ar, m_healthSprite);
+    SERIAL_WRITE_OBJECT_REF(ar, m_staminaSprite);
+    SERIAL_WRITE_OBJECT_REF(ar, m_toyTimeSprite);
+    SERIAL_WRITE_OBJECT_REF(ar, m_wingzTimeSprite);
+    SERIAL_WRITE_OBJECT_REF(ar, m_powerupSprite);
     g_serialCounter++;
-    {
-        i32 spriteObjectId = 0;
-        CSprite* sprite = m_selectedSprite;
-        if (sprite) {
-            spriteObjectId = sprite->GetObjectId();
-        }
-        ar->Write(&spriteObjectId, sizeof(spriteObjectId));
-    }
+    memset(name, 0, SERIAL_NAME_LEN);
+    strcpy(name, static_cast<const char*>(m_animSetName));
+    ar->Write(name, SERIAL_NAME_LEN);
     g_serialCounter++;
-    {
-        i32 spriteObjectId = 0;
-        CSprite* sprite = m_toySprite;
-        if (sprite) {
-            spriteObjectId = sprite->GetObjectId();
-        }
-        ar->Write(&spriteObjectId, sizeof(spriteObjectId));
-    }
+    memset(name, 0, SERIAL_NAME_LEN);
+    strcpy(name, m_frameSetName);
+    ar->Write(name, SERIAL_NAME_LEN);
     g_serialCounter++;
-    {
-        i32 spriteObjectId = 0;
-        CSprite* sprite = m_healthSprite;
-        if (sprite) {
-            spriteObjectId = sprite->GetObjectId();
-        }
-        ar->Write(&spriteObjectId, sizeof(spriteObjectId));
-    }
-    g_serialCounter++;
-    {
-        i32 spriteObjectId = 0;
-        CSprite* sprite = m_staminaSprite;
-        if (sprite) {
-            spriteObjectId = sprite->GetObjectId();
-        }
-        ar->Write(&spriteObjectId, sizeof(spriteObjectId));
-    }
-    g_serialCounter++;
-    {
-        i32 spriteObjectId = 0;
-        CSprite* sprite = m_toyTimeSprite;
-        if (sprite) {
-            spriteObjectId = sprite->GetObjectId();
-        }
-        ar->Write(&spriteObjectId, sizeof(spriteObjectId));
-    }
-    g_serialCounter++;
-    {
-        i32 spriteObjectId = 0;
-        CSprite* sprite = m_wingzTimeSprite;
-        if (sprite) {
-            spriteObjectId = sprite->GetObjectId();
-        }
-        ar->Write(&spriteObjectId, sizeof(spriteObjectId));
-    }
-    g_serialCounter++;
-    {
-        i32 spriteObjectId = 0;
-        CSprite* sprite = m_powerupSprite;
-        if (sprite) {
-            spriteObjectId = sprite->GetObjectId();
-        }
-        ar->Write(&spriteObjectId, sizeof(spriteObjectId));
-    }
-    g_serialCounter++;
-    memset(nameBuffer, 0, SERIAL_NAME_LEN);
-    strcpy(nameBuffer, static_cast<const char*>(m_animSetName));
-    ar->Write(nameBuffer, SERIAL_NAME_LEN);
-    g_serialCounter++;
-    memset(nameBuffer, 0, SERIAL_NAME_LEN);
-    strcpy(nameBuffer, m_frameSetName);
-    ar->Write(nameBuffer, SERIAL_NAME_LEN);
-    g_serialCounter++;
-    memset(nameBuffer, 0, SERIAL_NAME_LEN);
-    strcpy(nameBuffer, m_deathFrameSetName);
-    ar->Write(nameBuffer, SERIAL_NAME_LEN);
-    SERIAL_WRITE_ANIMATION(ar, world, nameBuffer, m_poseWalk);
-    SERIAL_WRITE_ANIMATION(ar, world, nameBuffer, AT(m_poseAttack, GRUNT_ATTACK1));
-    SERIAL_WRITE_ANIMATION(ar, world, nameBuffer, AT(m_poseAttack, GRUNT_ATTACK2));
-    SERIAL_WRITE_ANIMATION(ar, world, nameBuffer, m_poseAttackIdle);
-    SERIAL_WRITE_ANIMATION(ar, world, nameBuffer, AT(m_poseStruck, GRUNT_STRUCK1));
-    SERIAL_WRITE_ANIMATION(ar, world, nameBuffer, AT(m_poseStruck, GRUNT_STRUCK2));
-    SERIAL_WRITE_ANIMATION(ar, world, nameBuffer, AT(m_poseIdle, GRUNT_IDLE1));
-    SERIAL_WRITE_ANIMATION(ar, world, nameBuffer, AT(m_poseIdle, GRUNT_IDLE2));
-    SERIAL_WRITE_ANIMATION(ar, world, nameBuffer, AT(m_poseIdle, GRUNT_IDLE3));
-    SERIAL_WRITE_ANIMATION(ar, world, nameBuffer, AT(m_poseIdle, GRUNT_IDLE4));
-    SERIAL_WRITE_ANIMATION(ar, world, nameBuffer, AT(m_poseIdle, GRUNT_IDLE5));
-    SERIAL_WRITE_ANIMATION(ar, world, nameBuffer, m_poseDeath);
-    SERIAL_WRITE_ANIMATION(ar, world, nameBuffer, AT(m_poseToy, GRUNT_TOY1));
-    SERIAL_WRITE_ANIMATION(ar, world, nameBuffer, AT(m_poseToy, GRUNT_TOY2));
-    SERIAL_WRITE_ANIMATION(ar, world, nameBuffer, AT(m_poseToy, GRUNT_TOY_BREAK));
-    SERIAL_WRITE_ANIMATION(ar, world, nameBuffer, AT(m_poseItem, GRUNT_ITEM1));
-    SERIAL_WRITE_ANIMATION(ar, world, nameBuffer, AT(m_poseItem, GRUNT_ITEM2));
-    SERIAL_WRITE_ANIMATION(ar, world, nameBuffer, m_pickupAnimation);
+    memset(name, 0, SERIAL_NAME_LEN);
+    strcpy(name, m_deathFrameSetName);
+    ar->Write(name, SERIAL_NAME_LEN);
+    SERIAL_WRITE_ANIMATION(ar, world, name, m_poseWalk);
+    SERIAL_WRITE_ANIMATION(ar, world, name, AT(m_poseAttack, GRUNT_ATTACK1));
+    SERIAL_WRITE_ANIMATION(ar, world, name, AT(m_poseAttack, GRUNT_ATTACK2));
+    SERIAL_WRITE_ANIMATION(ar, world, name, m_poseAttackIdle);
+    SERIAL_WRITE_ANIMATION(ar, world, name, AT(m_poseStruck, GRUNT_STRUCK1));
+    SERIAL_WRITE_ANIMATION(ar, world, name, AT(m_poseStruck, GRUNT_STRUCK2));
+    SERIAL_WRITE_ANIMATION(ar, world, name, AT(m_poseIdle, GRUNT_IDLE1));
+    SERIAL_WRITE_ANIMATION(ar, world, name, AT(m_poseIdle, GRUNT_IDLE2));
+    SERIAL_WRITE_ANIMATION(ar, world, name, AT(m_poseIdle, GRUNT_IDLE3));
+    SERIAL_WRITE_ANIMATION(ar, world, name, AT(m_poseIdle, GRUNT_IDLE4));
+    SERIAL_WRITE_ANIMATION(ar, world, name, AT(m_poseIdle, GRUNT_IDLE5));
+    SERIAL_WRITE_ANIMATION(ar, world, name, m_poseDeath);
+    SERIAL_WRITE_ANIMATION(ar, world, name, AT(m_poseToy, GRUNT_TOY1));
+    SERIAL_WRITE_ANIMATION(ar, world, name, AT(m_poseToy, GRUNT_TOY2));
+    SERIAL_WRITE_ANIMATION(ar, world, name, AT(m_poseToy, GRUNT_TOY_BREAK));
+    SERIAL_WRITE_ANIMATION(ar, world, name, AT(m_poseItem, GRUNT_ITEM1));
+    SERIAL_WRITE_ANIMATION(ar, world, name, AT(m_poseItem, GRUNT_ITEM2));
+    SERIAL_WRITE_ANIMATION(ar, world, name, m_pickupAnimation);
     ar->Write(&m_reserved18c, sizeof(m_reserved18c));
     ar->Write(&m_toyVariantThreshold, sizeof(m_toyVariantThreshold));
     ar->Write(&m_brickPickupType, sizeof(m_brickPickupType));
@@ -3097,32 +3039,27 @@ b32 CGrunt::Save(CArchiver* ar) {
     ar->Write(&m_battlezTargetPlayerIndex, sizeof(m_battlezTargetPlayerIndex));
     ar->Write(&m_arrivalTargetPx, sizeof(m_arrivalTargetPx));
 
-    {
-        i32 row, col;
-        for (row = 0; row < 3; row++) {
-            for (col = 0; col < 3; col++) {
-                if (m_directionData[3 * row + col].Save(ar) == false) {
-                    return false;
-                }
+    i32 row, column;
+    for (row = 0; row < GRUNT_DIRECTION_GRID_WIDTH; row++) {
+        for (column = 0; column < GRUNT_DIRECTION_GRID_WIDTH; column++) {
+            if (m_directionData[GRUNT_DIRECTION_GRID_WIDTH * row + column].Save(ar) == false) {
+                return false;
             }
         }
     }
 
-    {
-        count = CoordCount();
-        ar->Write(&count, sizeof(count));
-        POSITION cpos = m_coordList.GetHeadPosition();
-        while (cpos != NULL) {
-            ar->Write(GetNextCoord(cpos), sizeof(Coord));
-        }
+    count = CoordCount();
+    ar->Write(&count, sizeof(count));
+    POSITION position = m_coordList.GetHeadPosition();
+    while (position != NULL) {
+        ar->Write(GetNextCoord(position), sizeof(Coord));
     }
-    {
-        count = m_orders.GetCount();
-        ar->Write(&count, sizeof(count));
-        POSITION pos = m_orders.GetHeadPosition();
-        while (pos != NULL) {
-            ar->Write(m_orders.GetNext(pos), sizeof(GruntOrder));
-        }
+
+    count = m_orders.GetCount();
+    ar->Write(&count, sizeof(count));
+    position = m_orders.GetHeadPosition();
+    while (position != NULL) {
+        ar->Write(m_orders.GetNext(position), sizeof(GruntOrder));
     }
     return true;
 }
@@ -3132,8 +3069,8 @@ b32 CGrunt::Load(CArchiver* ar) {
     if (ar == NULL) {
         return false;
     }
-    CWap* dir = g_gameReg->World();
-    if (dir == NULL) {
+    CWap* world = g_gameReg->World();
+    if (world == NULL) {
         return false;
     }
 
@@ -3144,36 +3081,36 @@ b32 CGrunt::Load(CArchiver* ar) {
     m_selectionClickCount = 0;
     m_selectionClickResetTimer.Clear();
 
-    SERIALREF(m_selectedSprite);
-    SERIALREF(m_toySprite);
-    SERIALREF(m_healthSprite);
-    SERIALREF(m_staminaSprite);
-    SERIALREF(m_toyTimeSprite);
-    SERIALREF(m_wingzTimeSprite);
-    SERIALREF(m_powerupSprite);
+    SERIAL_READ_OBJECT_REF(ar, world, m_selectedSprite);
+    SERIAL_READ_OBJECT_REF(ar, world, m_toySprite);
+    SERIAL_READ_OBJECT_REF(ar, world, m_healthSprite);
+    SERIAL_READ_OBJECT_REF(ar, world, m_staminaSprite);
+    SERIAL_READ_OBJECT_REF(ar, world, m_toyTimeSprite);
+    SERIAL_READ_OBJECT_REF(ar, world, m_wingzTimeSprite);
+    SERIAL_READ_OBJECT_REF(ar, world, m_powerupSprite);
 
     READCSTR(m_animSetName);
     READCSTR(m_frameSetName);
     READCSTR(m_deathFrameSetName);
 
-    SERIAL_READ_ANIMATION(ar, dir, buf, m_poseWalk);
-    SERIAL_READ_ANIMATION(ar, dir, buf, AT(m_poseAttack, GRUNT_ATTACK1));
-    SERIAL_READ_ANIMATION(ar, dir, buf, AT(m_poseAttack, GRUNT_ATTACK2));
-    SERIAL_READ_ANIMATION(ar, dir, buf, m_poseAttackIdle);
-    SERIAL_READ_ANIMATION(ar, dir, buf, AT(m_poseStruck, GRUNT_STRUCK1));
-    SERIAL_READ_ANIMATION(ar, dir, buf, AT(m_poseStruck, GRUNT_STRUCK2));
-    SERIAL_READ_ANIMATION(ar, dir, buf, AT(m_poseIdle, GRUNT_IDLE1));
-    SERIAL_READ_ANIMATION(ar, dir, buf, AT(m_poseIdle, GRUNT_IDLE2));
-    SERIAL_READ_ANIMATION(ar, dir, buf, AT(m_poseIdle, GRUNT_IDLE3));
-    SERIAL_READ_ANIMATION(ar, dir, buf, AT(m_poseIdle, GRUNT_IDLE4));
-    SERIAL_READ_ANIMATION(ar, dir, buf, AT(m_poseIdle, GRUNT_IDLE5));
-    SERIAL_READ_ANIMATION(ar, dir, buf, m_poseDeath);
-    SERIAL_READ_ANIMATION(ar, dir, buf, AT(m_poseToy, GRUNT_TOY1));
-    SERIAL_READ_ANIMATION(ar, dir, buf, AT(m_poseToy, GRUNT_TOY2));
-    SERIAL_READ_ANIMATION(ar, dir, buf, AT(m_poseToy, GRUNT_TOY_BREAK));
-    SERIAL_READ_ANIMATION(ar, dir, buf, AT(m_poseItem, GRUNT_ITEM1));
-    SERIAL_READ_ANIMATION(ar, dir, buf, AT(m_poseItem, GRUNT_ITEM2));
-    SERIAL_READ_ANIMATION(ar, dir, buf, m_pickupAnimation);
+    SERIAL_READ_ANIMATION(ar, world, buf, m_poseWalk);
+    SERIAL_READ_ANIMATION(ar, world, buf, AT(m_poseAttack, GRUNT_ATTACK1));
+    SERIAL_READ_ANIMATION(ar, world, buf, AT(m_poseAttack, GRUNT_ATTACK2));
+    SERIAL_READ_ANIMATION(ar, world, buf, m_poseAttackIdle);
+    SERIAL_READ_ANIMATION(ar, world, buf, AT(m_poseStruck, GRUNT_STRUCK1));
+    SERIAL_READ_ANIMATION(ar, world, buf, AT(m_poseStruck, GRUNT_STRUCK2));
+    SERIAL_READ_ANIMATION(ar, world, buf, AT(m_poseIdle, GRUNT_IDLE1));
+    SERIAL_READ_ANIMATION(ar, world, buf, AT(m_poseIdle, GRUNT_IDLE2));
+    SERIAL_READ_ANIMATION(ar, world, buf, AT(m_poseIdle, GRUNT_IDLE3));
+    SERIAL_READ_ANIMATION(ar, world, buf, AT(m_poseIdle, GRUNT_IDLE4));
+    SERIAL_READ_ANIMATION(ar, world, buf, AT(m_poseIdle, GRUNT_IDLE5));
+    SERIAL_READ_ANIMATION(ar, world, buf, m_poseDeath);
+    SERIAL_READ_ANIMATION(ar, world, buf, AT(m_poseToy, GRUNT_TOY1));
+    SERIAL_READ_ANIMATION(ar, world, buf, AT(m_poseToy, GRUNT_TOY2));
+    SERIAL_READ_ANIMATION(ar, world, buf, AT(m_poseToy, GRUNT_TOY_BREAK));
+    SERIAL_READ_ANIMATION(ar, world, buf, AT(m_poseItem, GRUNT_ITEM1));
+    SERIAL_READ_ANIMATION(ar, world, buf, AT(m_poseItem, GRUNT_ITEM2));
+    SERIAL_READ_ANIMATION(ar, world, buf, m_pickupAnimation);
 
     ar->Read(&m_reserved18c, sizeof(m_reserved18c));
     ar->Read(&m_toyVariantThreshold, sizeof(m_toyVariantThreshold));
@@ -3276,24 +3213,22 @@ b32 CGrunt::Load(CArchiver* ar) {
     ar->Read(&m_battlezTargetPlayerIndex, sizeof(m_battlezTargetPlayerIndex));
     ar->Read(&m_arrivalTargetPx, sizeof(m_arrivalTargetPx));
 
-    CGruntDirectionData* row = m_directionData;
-    for (i32 gi = 0; gi < 3; ++gi, row += 3) {
-        CGruntDirectionData* cell = row;
-        for (i32 gj = 0; gj < 3; ++gj, ++cell) {
-            if (cell->Load(ar) == false) {
+    for (i32 row = 0; row < GRUNT_DIRECTION_GRID_WIDTH; row++) {
+        for (i32 column = 0; column < GRUNT_DIRECTION_GRID_WIDTH; column++) {
+            if (m_directionData[GRUNT_DIRECTION_GRID_WIDTH * row + column].Load(ar) == false) {
                 return false;
             }
         }
     }
 
-    this->RecycleCoords();
+    RecycleCoords();
 
     i32 count;
     ar->Read(&count, sizeof(count));
-    for (i32 a = 0; a < count; ++a) {
-        Coord* item = g_coordPool.Pop();
-        ar->Read(item, sizeof(Coord));
-        AddTailCoord(item);
+    for (i32 i = 0; i < count; i++) {
+        Coord* coord = g_coordPool.Pop();
+        ar->Read(coord, sizeof(Coord));
+        AddTailCoord(coord);
     }
 
     while (HeadOrder() != NULL) {
@@ -3301,21 +3236,21 @@ b32 CGrunt::Load(CArchiver* ar) {
     }
 
     ar->Read(&count, sizeof(count));
-    for (i32 b = 0; b < count; ++b) {
+    for (i32 j = 0; j < count; j++) {
         GruntOrder* order = new GruntOrder;
         ar->Read(order, sizeof(GruntOrder));
         m_orders.AddTail(order);
     }
 
-    b32 flag = (m_activePickupType >= PICKUP_TOYZ_FIRST);
-    CShadeTable* r = g_gameReg->GruntPalettes()->GetShadeTable(IDX(m_colorIndex), flag);
-    CSprite* cb = m_object;
-    cb->SetDrawFill(SHADE_PAL_16, r);
+    b32 usingToy = m_activePickupType >= PICKUP_TOYZ_FIRST;
+    CShadeTable* table = g_gameReg->GruntPalettes()->GetShadeTable(IDX(m_colorIndex), usingToy);
+    CSprite* object = m_object;
+    object->SetDrawFill(SHADE_PAL_16, table);
 
     if (m_powerupType == GRUNT_GHOST) {
-        CSprite* cb2 = m_object;
-        i32 v = g_buteMgr.GetInt("Powerupz", "GruntGhostTransparencyOn", 224);
-        SET_DRAW_FILL_FRACTION(cb2, SHADE_PAL_ALPHA_16, v);
+        CSprite* ghost = m_object;
+        i32 alpha = g_buteMgr.GetInt("Powerupz", "GruntGhostTransparencyOn", 224);
+        SET_DRAW_FILL_FRACTION(ghost, SHADE_PAL_ALPHA_16, alpha);
     }
     return true;
 }
@@ -3326,12 +3261,11 @@ b32 CGruntDirectionData::Save(CArchiver* ar) {
         return false;
     }
 
-    char buf[SERIAL_NAME_LEN];
-    i32 i;
-    for (i = 0; i < 5; i++) {
-        memset(buf, 0, sizeof(buf));
-        strcpy(buf, m_names[i]);
-        ar->Write(buf, sizeof(buf));
+    char name[SERIAL_NAME_LEN];
+    for (i32 i = 0; i < NAME_COUNT; i++) {
+        memset(name, 0, sizeof(name));
+        strcpy(name, m_names[i]);
+        ar->Write(name, sizeof(name));
     }
 
     ar->Write(&m_rects[0], sizeof(m_rects[0]));
@@ -3347,11 +3281,10 @@ b32 CGruntDirectionData::Load(CArchiver* ar) {
         return false;
     }
 
-    char buf[SERIAL_NAME_LEN];
-    i32 i;
-    for (i = 0; i < 5; i++) {
-        ar->Read(buf, sizeof(buf));
-        m_names[i] = buf;
+    char name[SERIAL_NAME_LEN];
+    for (i32 i = 0; i < NAME_COUNT; i++) {
+        ar->Read(name, sizeof(name));
+        m_names[i] = name;
     }
 
     ar->Read(&m_rects[0], sizeof(m_rects[0]));
