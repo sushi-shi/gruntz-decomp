@@ -1524,7 +1524,7 @@ i32 CPlay::OnRestore() {
     m_statusBar->Draw();
     m_stepCountdown = 2;
     m_world->GetDisplayBuffers()->CopyBackToOverlay();
-    FadeSineToBuffer(0x50, 0x3e8, 0, true);
+    FadeSineToBuffer(80, 1000, 0, true);
     return 1;
 }
 
@@ -5522,7 +5522,7 @@ i32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAs
 
 RVA(0x000d6fa0, 0x1fa)
 i32 CPlay::EnterMode(GameStateId mode) {
-    (g_gameReg)->RestoreVideoResolution();
+    g_gameReg->RestoreVideoResolution();
     m_statusBar->Redraw();
     m_statusBar->Update(0);
     m_mgr->RefreshGameClock();
@@ -5539,8 +5539,11 @@ i32 CPlay::EnterMode(GameStateId mode) {
         m_statusBar->Redraw();
         m_statusBar->Draw();
         if (mode == GAMESTATE_HELP) {
-            if (m_world->GetDisplayBuffers()->HasOverlay() == 0
-                && m_world->GetDisplayBuffers()->CreateOverlay(0, 0x30000) == 0) {
+            if (!m_world->GetDisplayBuffers()->HasOverlay()
+                && !m_world->GetDisplayBuffers()->CreateOverlay(
+                    0,
+                    IDX(RENDER_BUFFER_SYSTEM_MEMORY | RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW)
+                )) {
                 return 0;
             }
         } else {
@@ -5549,15 +5552,15 @@ i32 CPlay::EnterMode(GameStateId mode) {
     }
 
     m_world->GetDisplayBuffers()->CopyBackToOverlay();
-    FadeSineToBuffer(0x50, 0x3e8, 0, true);
+    FadeSineToBuffer(80, 1000, 0, true);
 
-    CGameLevel* lvl = m_world->m_level;
-    if (lvl->m_mainPlane != NULL) {
-        lvl->m_mainPlane->DeactivateDistantObjects();
+    CGameLevel* level = m_world->m_level;
+    if (level->m_mainPlane != NULL) {
+        level->m_mainPlane->DeactivateDistantObjects();
     }
     m_mgr->RefreshGameClock();
-    m_cursorSavedSurfaceValid[0] = 0;
-    m_cursorSavedSurfaceValid[1] = 0;
+    m_cursorSavedSurfaceValid[0] = false;
+    m_cursorSavedSurfaceValid[1] = false;
     m_cursorBufferIndex = 0;
     if (m_mgr->m_soundEnabled != false && mode != GAMESTATE_HELP) {
         m_mgr->m_worldSounds->Resume();
@@ -5576,7 +5579,7 @@ i32 CPlay::ShowHelpMessage(i32 messageId) {
     if (m_helpMessageActive) {
         return 0;
     }
-    if (!m_messageText.LoadStringA(messageId)) {
+    if (!m_messageText.LoadString(messageId)) {
         return 0;
     }
     m_lastMessageId = messageId;
@@ -5592,63 +5595,70 @@ i32 CPlay::ShowHelpMessage(i32 messageId) {
 
 RVA(0x000d72c0, 0x128)
 i32 CPlay::UpdateProgressBar(b32 final) {
-    CVirtPage* view = m_world->GetDisplayBuffers()->GetBackBuffer();
-    if (view == NULL) {
+    if (m_world->GetDisplayBuffers()->GetBackBuffer() == NULL) {
         return 0;
     }
     if (m_loadingBarStep == 1) {
+        LayerBlitFrame(m_world, m_loadingBarStart, SCREEN_HALF_W_PX, LOADING_BAR_Y_PX, true, false);
         LayerBlitFrame(
             m_world,
-            static_cast<CImage*>(m_loadingBarStart),
-            SCREEN_HALF_W_PX,
-            0x1a6,
+            m_loadingBarFill,
+            LOADING_BAR_LEFT_PX,
+            LOADING_BAR_Y_PX,
             true,
             false
         );
-        LayerBlitFrame(m_world, static_cast<CImage*>(m_loadingBarFill), 0xe0, 0x1a6, true, false);
     }
 
-    i32 counter = m_loadingBarStep;
-    i32 col = static_cast<i32>((static_cast<float>(counter) * 3.7857143878936768f));
-    if (counter < 0x37 && final != true) {
+    i32 step = m_loadingBarStep;
+    i32 offset = static_cast<i32>(step * ((LOADING_BAR_RIGHT_PX - LOADING_BAR_LEFT_PX) / 56.0f));
+    if (step < LOADING_BAR_STEPS && final != true) {
         LayerBlitFrame(
             m_world,
-            static_cast<CImage*>(m_loadingBarFill),
-            col + 0xe0,
-            0x1a6,
+            m_loadingBarFill,
+            LOADING_BAR_LEFT_PX + offset,
+            LOADING_BAR_Y_PX,
             true,
             false
         );
     } else {
-        if (counter < 0x37) {
-            for (i32 i = counter; 0x37 > i; i++) {
-                i32 x = 0xe0 - static_cast<i32>((static_cast<float>(i) * -3.7857143878936768f));
+        if (step < LOADING_BAR_STEPS) {
+            for (i32 i = step; LOADING_BAR_STEPS > i; i++) {
                 LayerBlitFrame(
                     m_world,
-                    static_cast<CImage*>(m_loadingBarFill),
-                    x,
-                    0x1a6,
+                    m_loadingBarFill,
+                    LOADING_BAR_LEFT_PX
+                        - static_cast<i32>(
+                            i * ((LOADING_BAR_LEFT_PX - LOADING_BAR_RIGHT_PX) / 56.0f)
+                        ),
+                    LOADING_BAR_Y_PX,
                     true,
                     false
                 );
             }
         }
-        LayerBlitFrame(m_world, static_cast<CImage*>(m_loadingBarEnd), 0x1b4, 0x1a6, true, false);
+        LayerBlitFrame(
+            m_world,
+            m_loadingBarEnd,
+            LOADING_BAR_RIGHT_PX,
+            LOADING_BAR_Y_PX,
+            true,
+            false
+        );
     }
-    m_loadingBarStep = m_loadingBarStep + 1;
+    m_loadingBarStep++;
     return 1;
 }
 
 RVA(0x000d7440, 0xad)
 i32 CPlay::InitProgressBar() {
-    CImageSet* spr = m_world->FindImageSet("GAME_LOADINGBAR");
-    if (!spr) {
+    CImageSet* loadingBar = m_world->FindImageSet("GAME_LOADINGBAR");
+    if (!loadingBar) {
         return 0;
     }
-
-    m_loadingBarStart = spr->GetAt(1);
-    m_loadingBarFill = spr->GetAt(2);
-    m_loadingBarEnd = spr->GetAt(3);
+    m_loadingBarStart = loadingBar->GetAt(1);
+    m_loadingBarFill = loadingBar->GetAt(2);
+    m_loadingBarEnd = loadingBar->GetAt(3);
     m_loadingBarStep = 1;
     return 1;
 }
@@ -5679,19 +5689,17 @@ i32 CPlay::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
             break;
         case SERIAL_POSTLOAD: {
             if (m_cursorUsesPlayerTint) {
-                CGruntzMgr* gameManager = m_mgr;
-                i32 playerIndex = g_curPlayer;
-                CShadeTable* shadeTable = gameManager->GruntPalettes()->GetShadeTable(
-                    IDX(gameManager->GetPlayer(playerIndex).GetColor()),
+                CShadeTable* shadeTable = m_mgr->GruntPalettes()->GetShadeTable(
+                    IDX(m_mgr->GetPlayer(g_curPlayer).GetColor()),
                     0
                 );
                 if (shadeTable == NULL) {
-                    shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(1, 0);
+                    shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
                 }
                 m_cursorSprite->SetAllShadeModes(SHADE_PAL_16);
                 m_cursorSprite->SetAllShadeTables(shadeTable);
             }
-            char sequenceName[0x40];
+            char sequenceName[64];
             wsprintfA(sequenceName, "AMBIENT%d", GetMidi());
             if (g_gameReg->IsMusicEnabled()) {
                 m_mgr->GetMidiManager()->PlaySequence(sequenceName, true);
