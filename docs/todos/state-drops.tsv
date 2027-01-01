@@ -137,3 +137,4 @@ rva	unit	function	lost_max	cur	cause
 0x14d950	ddrawshadeblit	?ConvertRowDoubleMirrored@CDDrawShadeBlit@@QAEXPAE0HH@Z	98.1524	97.5884	edited: byte sizes as count * 2 like its three siblings; exact at the same counts as before (15, 24, 48, 366, 399 and more)
 0x180640	faderlight	?RenderFrame@CFaderLight@@UAEXI@Z	99.4447	99.0807	edited: the row has a value at its declaration; exact at 356 of the first 512 counts (4 to 15, 20 to 31 and more), at none before
 0x06c130	gruntmgr	?StepOnTile@CGruntMgr@@QAEHPAVCGrunt@@UCoord@@@Z	98.7330	97.9412	the count: exact with 64, 96, 192, 320, 448, 480, 500, 508 or 6600 names more in front, as it was on the tree before c3 landed
+0x025020	compconai	?Init@CCompConAI@@QAEHPAVCGruntzMgr@@HH@Z	98.6517	98.5817	CTimer::Clear() in place of two writes: the four stores stand in the order of retail (78, 80, 7c, 84), and the comparison aligns fewer of them while zero has EBX

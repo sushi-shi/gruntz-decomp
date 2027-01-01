@@ -1,2 +1,0 @@
-rva	unit	function	lost_max	cur	cause
-0x025020	compconai	?Init@CCompConAI@@QAEHPAVCGruntzMgr@@HH@Z	98.6517	98.5817	CTimer::Clear() in place of two writes: the four stores stand in the order of retail (78, 80, 7c, 84), and the comparison aligns fewer of them while zero has EBX
