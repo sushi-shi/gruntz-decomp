@@ -1,0 +1,2 @@
+rva	unit	function	lost_max	cur	cause
+0x13f020	dirsurf	?ShadeBlt@CDDSurface@@QAEHPAUtagRECT@@PAV1@0H@Z	86.6081	86.3354	compiler state: the IDirectDrawSurface3 query of BlitIntoDesc, in front of it, goes through the inline PtrOut; with that ShadeRect is exact. Its own statements are the same, 8 is written 256 / BLEND_LEVEL_COUNT

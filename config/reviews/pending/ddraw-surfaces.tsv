@@ -1,0 +1,691 @@
+list	key	verdict	note
+globals	0x00263ca0	ok	fits with its two siblings: the blue channel of a blend at a level, [level][destination][source]; shared with ShadeTableCache.cpp through BlendTable.h
+globals	0x00273ca0	ok	fits with its two siblings: the red channel; shared through BlendTable.h
+globals	0x00283ca0	rename	g_pal16: the palette as 16-bit pixels in Blit168; fits retail's .bss order; declared in DDSurface.h, used by DIRSURF.cpp only
+names	file:DDSurface.h	todo	holds the surface class of DIRSURF.cpp; the library's own header was ddrawmgr.h (report path), so the class probably stood there
+names	class:CDDSurface	rename:CDirectDrawSurface	inferred: the manager is CDirectDrawMgr (string), the files are DIRSURF and DIRPAL, and the sister library names the same wrapper CDirectSoundBuffer under CDirectSoundMgr (jump table); CDirSurf was tried against the two game functions that take it, nothing decides
+names	enum:DDSurfacePoolKind	todo	GetPoolKind tells the subclass apart and nothing in the three games calls it; not a pool
+names	enumerator:DDSurfacePoolKind::POOLKIND_PLAIN	keep	the subclass that returns it
+names	enumerator:DDSurfacePoolKind::POOLKIND_FILEIMAGE	keep	the subclass that returns it
+names	enumerator:DDSurfacePoolKind::POOLKIND_OVERLAY	keep	the subclass that returns it
+names	enumerator:DDSurfacePoolKind::POOLKIND_ZBUFFER	keep	the subclass that returns it
+names	enumerator:DDSurfacePoolKind::POOLKIND_MODE	rename:POOLKIND_PRIMARY	CDDrawPrimarySurface returns it
+names	enum:FileImageFormat	keep	the file types the loaders tell apart by extension and by resource tag
+names	enumerator:FileImageFormat::FMT_BMP	keep	the file types the loaders tell apart by extension and by resource tag
+names	enumerator:FileImageFormat::FMT_PCX	keep	the file types the loaders tell apart by extension and by resource tag
+names	enumerator:FileImageFormat::FMT_PID	keep	the file types the loaders tell apart by extension and by resource tag
+names	enumerator:FileImageFormat::FMT_RID	keep	the file types the loaders tell apart by extension and by resource tag
+names	typedef:PidFlags	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
+names	enumerator:PID_EMBEDDED_PALETTE	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
+names	enumerator:PID_FILL_IS_WORD	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
+names	enumerator:PID_GRAMMAR_SKIPRUN	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
+names	enumerator:PID_SRC_8BPP	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
+names	enumerator:PID_SRC_8BPP_SHADE	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
+names	enumerator:PID_SYSTEM_MEMORY	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
+names	enumerator:PID_TRANSPARENCY	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
+names	enumerator:PID_VIDEO_MEMORY	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
+names	struct:PidHeader	keep	the eight words in front of the pixels; fits its readers
+names	field:PidHeader::m_fill	keep	the eight words in front of the pixels; fits its readers
+names	field:PidHeader::m_flags	keep	the eight words in front of the pixels; fits its readers
+names	field:PidHeader::m_formatTag	keep	the eight words in front of the pixels; fits its readers
+names	field:PidHeader::m_height	keep	the eight words in front of the pixels; fits its readers
+names	field:PidHeader::m_offsetX	keep	the eight words in front of the pixels; fits its readers
+names	field:PidHeader::m_offsetY	keep	the eight words in front of the pixels; fits its readers
+names	field:PidHeader::m_pixels	keep	the eight words in front of the pixels; fits its readers
+names	field:PidHeader::m_width	keep	the eight words in front of the pixels; fits its readers
+names	field:PidHeader::m_reserved1c	todo	the writer stores 0 and no reader looks at it; by its offset the name is m_reserved
+names	field:CDDSurface::m_bitDepth	keep	read with its writers in DIRSURF.cpp; the name fits
+names	field:CDDSurface::m_bytesPerPixel	keep	read with its writers in DIRSURF.cpp; the name fits
+names	field:CDDSurface::m_bytesPerRow	keep	read with its writers in DIRSURF.cpp; the name fits
+names	field:CDDSurface::m_ddSurface	keep	read with its writers in DIRSURF.cpp; the name fits
+names	field:CDDSurface::m_fullRect	keep	read with its writers in DIRSURF.cpp; the name fits
+names	field:CDDSurface::m_hasColorKey	keep	read with its writers in DIRSURF.cpp; the name fits
+names	field:CDDSurface::m_imageBytes	keep	read with its writers in DIRSURF.cpp; the name fits
+names	field:CDDSurface::m_pixelsPerRow	keep	read with its writers in DIRSURF.cpp; the name fits
+names	field:CDDSurface::m_pos	keep	read with its writers in DIRSURF.cpp; the name fits
+names	field:CDDSurface::m_restoreCallback	keep	read with its writers in DIRSURF.cpp; the name fits
+names	field:CDDSurface::m_apiDesc	rename:m_ddsd	inferred: the DDSURFACEDESC of the surface, ddsd in every DirectX sample of the time
+names	field:CDDSurface::m_ddSurfaceBack	rename:m_ddSurface1	not a back buffer: CreateSurface returns the first interface here and m_ddSurface is the IDirectDrawSurface3 queried from it
+names	field:CDDSurface::m_dontOwn	rename:m_flags	a flags word: Refresh sets bit 1 with |=, FreeSurfaces tests the bit and then does not release
+names	field:CDDSurface::m_elements	rename:m_attachedSurfaces	filled by EnumAttachedSurfaces only
+names	function:EnumSurfacesCallback	rename:EnumAttachedSurfacesCallback	the callback of IDirectDrawSurface::EnumAttachedSurfaces
+names	global:g_imageCache	rename:g_enumSurfaceArray	collects what the attached-surface callback wraps; fits retail's .bss order (inferred)
+names	global:g_lut16	rename:g_pal16	the palette as 16-bit pixels in Blit168; fits retail's .bss order (inferred)
+names	method:CDDSurface::Blit	keep	Blit<destination depth><source depth>; Blit picks one of them, BlitDirect copies equal depths
+names	method:CDDSurface::Blit1624	keep	Blit<destination depth><source depth>; Blit picks one of them, BlitDirect copies equal depths
+names	method:CDDSurface::Blit168	keep	Blit<destination depth><source depth>; Blit picks one of them, BlitDirect copies equal depths
+names	method:CDDSurface::Blit2416	keep	Blit<destination depth><source depth>; Blit picks one of them, BlitDirect copies equal depths
+names	method:CDDSurface::Blit248	keep	Blit<destination depth><source depth>; Blit picks one of them, BlitDirect copies equal depths
+names	method:CDDSurface::Blit816	keep	Blit<destination depth><source depth>; Blit picks one of them, BlitDirect copies equal depths
+names	method:CDDSurface::Blit824	keep	Blit<destination depth><source depth>; Blit picks one of them, BlitDirect copies equal depths
+names	method:CDDSurface::BlitDirect	keep	Blit<destination depth><source depth>; Blit picks one of them, BlitDirect copies equal depths
+names	method:CDDSurface::BlitIntoDesc	rename:CreateSurface	calls IDirectDraw2::CreateSurface with the stored description and reads the format back; draws nothing
+names	method:CDDSurface::BlitSurf	rename:Create	creates a surface from size, depth and caps; draws nothing. With CreateFromDesc and Refresh it stands where cl puts overloads
+names	method:CDDSurface::CreateFromDesc	rename:Create	the form that takes a DDSURFACEDESC; an overload by the order of the vtable (inferred)
+names	method:CDDSurface::Refresh	rename:Create	wraps an existing IDirectDrawSurface and marks it not to be released; an overload by the order of the vtable (inferred)
+names	method:CDDSurface::Blt	keep	wraps the IDirectDrawSurface call of the name; the result is an HRESULT where it returns one
+names	method:CDDSurface::BltEx	keep	wraps the IDirectDrawSurface call of the name; the result is an HRESULT where it returns one
+names	method:CDDSurface::BltFast	keep	wraps the IDirectDrawSurface call of the name; the result is an HRESULT where it returns one
+names	method:CDDSurface::Flip	keep	wraps the IDirectDrawSurface call of the name; the result is an HRESULT where it returns one
+names	method:CDDSurface::SetColorKey	keep	wraps the IDirectDrawSurface call of the name; the result is an HRESULT where it returns one
+names	method:CDDSurface::SetPalette	keep	wraps the IDirectDrawSurface call of the name; the result is an HRESULT where it returns one
+names	method:CDDSurface::Lock	keep	wraps the IDirectDrawSurface call of the name; the result is an HRESULT where it returns one
+names	method:CDDSurface::Unlock	keep	wraps the IDirectDrawSurface call of the name; the result is an HRESULT where it returns one
+names	method:CDDSurface::GetColorKey	keep	wraps the IDirectDrawSurface call of the name; the result is an HRESULT where it returns one
+names	method:CDDSurface::Clear	keep	read in DIRSURF.cpp with its callers; the name fits
+names	method:CDDSurface::Fill	keep	read in DIRSURF.cpp with its callers; the name fits
+names	method:CDDSurface::FlipVertical	keep	read in DIRSURF.cpp with its callers; the name fits
+names	method:CDDSurface::FreeSurfaces	keep	read in DIRSURF.cpp with its callers; the name fits
+names	method:CDDSurface::GetBitDepth	keep	read in DIRSURF.cpp with its callers; the name fits
+names	method:CDDSurface::GetDirectDrawSurface	keep	read in DIRSURF.cpp with its callers; the name fits
+names	method:CDDSurface::GetHeight	keep	read in DIRSURF.cpp with its callers; the name fits
+names	method:CDDSurface::GetWidth	keep	read in DIRSURF.cpp with its callers; the name fits
+names	method:CDDSurface::GetPixel	keep	read in DIRSURF.cpp with its callers; the name fits
+names	method:CDDSurface::PutPixel	keep	read in DIRSURF.cpp with its callers; the name fits
+names	method:CDDSurface::IsValid	keep	read in DIRSURF.cpp with its callers; the name fits
+names	method:CDDSurface::PixelOffset	keep	read in DIRSURF.cpp with its callers; the name fits
+names	method:CDDSurface::ShadeBlt	keep	read in DIRSURF.cpp with its callers; the name fits
+names	method:CDDSurface::ShadeRect	keep	read in DIRSURF.cpp with its callers; the name fits
+names	method:CDDSurface::StretchBlit	keep	read in DIRSURF.cpp with its callers; the name fits
+names	method:CDDSurface::Tile	keep	read in DIRSURF.cpp with its callers; the name fits
+names	method:CDDSurface::DumpSurfaceInfo	keep	read in DIRSURF.cpp with its callers; the name fits
+names	method:CDDSurface::DecodeRun8	keep	read in DIRSURF.cpp with its callers; the name fits
+names	method:CDDSurface::DecodeRun24	keep	read in DIRSURF.cpp with its callers; the name fits
+names	method:CDDSurface::SetDestColorKey	keep	read in DIRSURF.cpp with its callers; the name fits
+names	method:CDDSurface::SetColorKeyRange	keep	read in DIRSURF.cpp with its callers; the name fits
+names	method:CDDSurface::SetColorKeyVal	keep	read in DIRSURF.cpp with its callers; the name fits
+names	method:CDDSurface::SaveFile	keep	read in DIRSURF.cpp with its callers; the name fits
+names	method:CDDSurface::Restore	rename:FillRect	fills a rectangle with a colour; Restore is free for the inline that calls IDirectDrawSurface::Restore
+names	method:CDDSurface::FillPalette	rename:SetSrcColorKey	sets DDCKEY_SRCBLT and m_hasColorKey; no palette in it
+names	method:CDDSurface::Resolve	rename:LoadFromMemory	decodes a PID, PCX or BMP image in memory into the existing surface
+names	method:CDDSurface::MakeImageKey	rename:LoadFromFile	loads a .BMP, .PCX or .PID file into the existing surface; makes no key
+names	method:CDDSurface::GetElementAt	rename:GetAttachedSurface	element of the attached surfaces
+names	method:CDDSurface::ReloadImageCache	rename:EnumAttachedSurfaces	enumerates the attached surfaces again
+names	method:CDDSurface::WaitFlip	rename:WaitForFlip	spins on GetFlipStatus
+names	method:CDDSurface::GetPoolKind	todo	see the enum: says which subclass it is, no caller
+names	method:CDDSurface::RestoreLost	rename:RestoreSurface	asks the restore callback, or the global handler, to restore the lost surface
+names	method:CDDSurface::Scale	rename:GetRowOffset	lPitch * n: the offset of row n
+names	method:CDDSurface::GetDescription	rename:GetDesc	returns the DDSURFACEDESC; keep if the field keeps its name
+names	method:CDDSurface::DecodeThunk	rename:DrawWall	draws a thick line as the quad of ProjectWallQuad
+names	method:CDDSurface::RotateBlit	rename:ScaleBlit	passes angle 0 and the scale: the two names are swapped
+names	method:CDDSurface::ScaleBlit	rename:RotateBlit	passes the angle and scale 1: the two names are swapped
+names	method:CDDSurface::RotateScaleBlit	keep	passes both
+names	method:CDDSurface::CreateFromBmpData	keep	CDirectDrawMgr and CFileImageSurface choose it by the file type of the name
+names	method:CDDSurface::CreateFromBmpFile	keep	CDirectDrawMgr and CFileImageSurface choose it by the file type of the name
+names	method:CDDSurface::CreateFromPcxData	keep	CDirectDrawMgr and CFileImageSurface choose it by the file type of the name
+names	method:CDDSurface::CreateFromPcxFile	keep	CDirectDrawMgr and CFileImageSurface choose it by the file type of the name
+names	method:CDDSurface::DecodeBmp	keep	CDirectDrawMgr and CFileImageSurface choose it by the file type of the name
+names	method:CDDSurface::DecodePcx	keep	CDirectDrawMgr and CFileImageSurface choose it by the file type of the name
+names	method:CDDSurface::DecodePid	keep	CDirectDrawMgr and CFileImageSurface choose it by the file type of the name
+names	method:CDDSurface::LoadBmp	keep	CDirectDrawMgr and CFileImageSurface choose it by the file type of the name
+names	method:CDDSurface::LoadPcx	keep	CDirectDrawMgr and CFileImageSurface choose it by the file type of the name
+names	method:CDDSurface::LoadPid	keep	CDirectDrawMgr and CFileImageSurface choose it by the file type of the name
+names	method:CDDSurface::DecodePcxData	rename:CreateFromPidData	takes a PidHeader and creates the surface; ResolveEx calls it for FMT_PID beside CreateFromPcxData and CreateFromBmpData
+names	method:CDDSurface::DecodePcxEx	rename:CreateFromPidFile	LoadByExt calls it for .PID beside CreateFromPcxFile and CreateFromBmpFile
+names	method:CDDSurface::Load	rename:CreateFromResource	FindResource RT_BITMAP; LoadByExt calls it when the name has no known extension
+names	method:CDDSurface::DecodeByteRun1Plane	keep	the PCX decoders into memory
+names	method:CDDSurface::DecodeByteRun3Planes	keep	the PCX decoders into memory
+names	method:CDDSurface::SaveDispatch	rename:SaveBmp	every branch writes a BMP: it chooses by the depth of the surface
+names	method:CDDSurface::SaveBmp	rename:SaveBmp8	the 8-bit branch of SaveDispatch
+names	method:CDDSurface::SaveRle16	rename:SaveBmp16	writes a 24-bit BI_RGB bitmap of a 16-bit surface; no RLE
+names	method:CDDSurface::SaveTga	rename:SaveBmp24	writes BM and a BITMAPINFOHEADER; no TGA
+names	file:DDrawSubMgrPages.h	rename:PageMgr.h	holds the pages and their manager; follows the class
+names	file:DDrawSubMgrPages.cpp	rename:PageMgr.cpp	holds CDisplayBuffers only; follows the class
+names	file:DDrawSubMgrPagesInline.h	rename:PageMgrInline.h	follows DDrawSubMgrPages.h
+names	class:CRenderSurface	rename:CPage	proven: Claw's RTTI gives CVirtPage the bases CPage, CWapObj, CObject, and slot 9 of its vtable (1998-01-06, 0x51c114) is this class's Create, byte for byte
+names	class:CDDrawFrontSurface	rename:CFrontPage	inferred: the third page, beside CVirtPage under CPage; its own name is in no RTTI
+names	class:CDisplayBuffers	rename:CPageMgr	inferred: holds the three pages, made by CWap beside CDynamicMgr, CLogicMgr, CAniMgr and CSoundMgr; library object, no jump
+names	enum:DDrawPageKind	keep	the id a page is made with and tests
+names	enumerator:DDrawPageKind::DDRAW_PAGE_BACK	keep	the id a page is made with and tests
+names	enumerator:DDrawPageKind::DDRAW_PAGE_OVERLAY	keep	the id a page is made with and tests
+names	enumerator:DDrawPageKind::DDRAW_PAGE_FRONT	keep	the id a page is made with and tests
+names	enumerator:DDrawPageKind::DDRAW_PAGE_FOREIGN_SURFACE	keep	the id a page is made with and tests
+names	field:CDisplayBuffers::m_frontSurface	rename:m_frontPage	a CDDrawFrontSurface, a page; with GetFrontSurface
+names	field:CDisplayBuffers::m_backBuffer	rename:m_backPage	a CVirtPage; with GetBackBuffer
+names	field:CDisplayBuffers::m_overlayBuffer	rename:m_overlayPage	a CVirtPage; with GetOverlayBuffer
+names	method:CDisplayBuffers::GetFrontSurface	rename:GetFrontPage	returns the page; the surface is its GetSurface()
+names	method:CDisplayBuffers::GetBackBuffer	rename:GetBackPage	returns the page
+names	method:CDisplayBuffers::GetOverlayBuffer	rename:GetOverlayPage	returns the page
+names	field:CRenderSurface::m_bpp	keep	read with every reader and writer in the lane; the name fits
+names	field:CRenderSurface::m_height	keep	read with every reader and writer in the lane; the name fits
+names	field:CRenderSurface::m_srcRect	keep	read with every reader and writer in the lane; the name fits
+names	field:CRenderSurface::m_surface	keep	read with every reader and writer in the lane; the name fits
+names	field:CRenderSurface::m_width	keep	read with every reader and writer in the lane; the name fits
+names	method:CRenderSurface::GetHeight	keep	read with every reader and writer in the lane; the name fits
+names	method:CRenderSurface::GetSurface	keep	read with every reader and writer in the lane; the name fits
+names	method:CRenderSurface::GetWidth	keep	read with every reader and writer in the lane; the name fits
+names	method:CRenderSurface::Create	keep	was SetGeometry: the first page creates the device and its surface with it, CVirtPage adds two overloads
+names	method:CDDrawFrontSurface::Create	keep	was SetGeometry: the first page creates the device and its surface with it, CVirtPage adds two overloads
+names	method:CRenderSurface::Resize	keep	was SetGeom: makes the surfaces again for another size or depth
+names	method:CDDrawFrontSurface::Resize	keep	was SetGeom: makes the surfaces again for another size or depth
+names	method:CVirtPage::Resize	keep	was SetGeom: makes the surfaces again for another size or depth
+names	method:CRenderSurface::SetGeometry	rename:Create	done
+names	method:CDDrawFrontSurface::SetGeometry	rename:Create	done
+names	method:CRenderSurface::SetGeom	rename:Resize	done
+names	method:CDDrawFrontSurface::SetGeom	rename:Resize	done
+names	method:CVirtPage::SetGeom	rename:Resize	done
+names	method:CRenderSurface::Unload	keep	overrides of CWapObj's virtual
+names	method:CDDrawFrontSurface::Unload	keep	overrides of CWapObj's virtual
+names	method:CVirtPage::Unload	keep	overrides of CWapObj's virtual
+names	method:CDisplayBuffers::Unload	keep	overrides of CWapObj's virtual
+names	method:CRenderSurface::RestoreIfLost	rename:CDDrawFrontSurface::RestoreIfLost	done: it stands among the functions of CDDrawFrontSurface in retail and only that page calls it; CVirtPage has its own
+names	method:CDDrawFrontSurface::RestoreIfLost	keep	fits; the CVirtPage form of the blit is an empty body in retail, called ten times
+names	method:CVirtPage::RestoreIfLost	keep	fits; the CVirtPage form of the blit is an empty body in retail, called ten times
+names	method:CRenderSurface::BlitDirtyRect	keep	fits; the CVirtPage form of the blit is an empty body in retail, called ten times
+names	method:CVirtPage::BlitDirtyRect	keep	fits; the CVirtPage form of the blit is an empty body in retail, called ten times
+names	method:CDisplayBuffers::BltDirtyChildrenEx	keep	does what it says; read with every caller
+names	method:CDisplayBuffers::ClearAllPages	keep	does what it says; read with every caller
+names	method:CDisplayBuffers::CopyBackToOverlay	keep	does what it says; read with every caller
+names	method:CDisplayBuffers::CopyFrontToBackBuffers	keep	does what it says; read with every caller
+names	method:CDisplayBuffers::CopyFrontToOverlay	keep	does what it says; read with every caller
+names	method:CDisplayBuffers::CopyFrontToSurface	keep	does what it says; read with every caller
+names	method:CDisplayBuffers::CopyOverlayToBack	keep	does what it says; read with every caller
+names	method:CDisplayBuffers::CreateOverlay	keep	does what it says; read with every caller
+names	method:CDisplayBuffers::HasOverlay	keep	does what it says; read with every caller
+names	method:CDisplayBuffers::LoadPageImage	keep	does what it says; read with every caller
+names	method:CDisplayBuffers::ResizePages	keep	does what it says; read with every caller
+names	method:CDisplayBuffers::RestoreLostSurfaces	keep	does what it says; read with every caller
+names	method:CDisplayBuffers::UnloadOverlay	keep	does what it says; read with every caller
+names	method:CDisplayBuffers::LoadPageImageFile	keep	does what it says; read with every caller
+names	method:CDisplayBuffers::FlipAndBltDirtyChildren	keep	does what it says; read with every caller
+names	method:CDisplayBuffers::Init	keep	does what it says; read with every caller
+names	method:CDisplayBuffers::CreateChildren	rename:Init	done: the managers' Init; creates the three pages
+names	method:CDisplayBuffers::FlipAndNotify	rename:FlipAndBltDirtyChildren	done: notifies nobody
+names	method:CDisplayBuffers::ResolvePageImage	rename:LoadPageImageFile	done: loads an image file
+names	function:FlipFrontAndRestoreOverlay	rename:FlipPages	proposal: an inline member of CDisplayBuffers; the overlay is copied to the back buffer, not restored
+names	file:DDrawSurfaceMgr.h	rename:Wap.h	holds CWap
+names	file:DDrawSurfaceMgr.cpp	rename:Wap.cpp	holds CWap
+names	enumerator:SURFACEMGR_CONSUME_ANIMATION_EVENTS	rename:WAP_CONSUME_ANIMATION_EVENTS	the flags of CWap::Init; follows the class
+names	enumerator:SURFACEMGR_DIRECT_OBJECT_MOVEMENT	rename:WAP_DIRECT_OBJECT_MOVEMENT	the flags of CWap::Init; follows the class
+names	enumerator:SURFACEMGR_DISABLE_SOUND	rename:WAP_DISABLE_SOUND	the flags of CWap::Init; follows the class
+names	enumerator:SURFACEMGR_EMULATION_ONLY	rename:WAP_EMULATION_ONLY	the flags of CWap::Init; follows the class
+names	enumerator:SURFACEMGR_REQUIRE_SOUND	rename:WAP_REQUIRE_SOUND	the flags of CWap::Init; follows the class
+names	enumerator:SURFACEMGR_SINGLE_FRAME_IMAGE_SETS	rename:WAP_SINGLE_FRAME_IMAGE_SETS	the flags of CWap::Init; follows the class
+names	enumerator:SURFACEMGR_SKIP_OVERLAY	rename:WAP_SKIP_OVERLAY	the flags of CWap::Init; follows the class
+names	enumerator:SURFACEMGR_SOUND_PRIORITY	rename:WAP_SOUND_PRIORITY	the flags of CWap::Init; follows the class
+names	enumerator:SURFACEMGR_TRIPLE_BUFFER	rename:WAP_TRIPLE_BUFFER	the flags of CWap::Init; follows the class
+names	typedef:DDrawSurfaceMgrFlags	rename:WapFlags	the flags of CWap::Init; follows the class
+names	struct:CSnapshotHeader	keep	written by SaveSnapshot and read by LoadSnapshot as named
+names	field:CSnapshotHeader::m_childCount	keep	written by SaveSnapshot and read by LoadSnapshot as named
+names	field:CSnapshotHeader::m_day	keep	written by SaveSnapshot and read by LoadSnapshot as named
+names	field:CSnapshotHeader::m_month	keep	written by SaveSnapshot and read by LoadSnapshot as named
+names	field:CSnapshotHeader::m_name	keep	written by SaveSnapshot and read by LoadSnapshot as named
+names	field:CSnapshotHeader::m_objIdCounter	keep	written by SaveSnapshot and read by LoadSnapshot as named
+names	field:CSnapshotHeader::m_version	keep	written by SaveSnapshot and read by LoadSnapshot as named
+names	field:CSnapshotHeader::m_year	keep	written by SaveSnapshot and read by LoadSnapshot as named
+names	field:CSnapshotHeader::m_reserved	todo	zeroed and written; no reader
+names	field:CSnapshotHeader::m_reserved118	rename:m_reserved	done
+names	field:CWap::m_displayBuffers	rename:m_pageMgr	follows the class
+names	field:CWap::m_childGroup	rename:m_dynamicMgr	a CDynamicMgr
+names	field:CWap::m_logicRegistry	rename:m_logicMgr	a CLogicMgr
+names	field:CWap::m_animRegistry	rename:m_aniMgr	a CAniMgr
+names	field:CWap::m_soundRegistry	rename:m_soundMgr	a CSoundMgr
+names	field:CWap::m_deviceManager	rename:m_directDrawMgr	a CDirectDrawMgr
+names	field:CWap::m_flags	keep	fits its type and its readers
+names	field:CWap::m_hWnd	keep	fits its type and its readers
+names	field:CWap::m_imageRegistry	keep	fits its type and its readers
+names	field:CWap::m_lastError	keep	fits its type and its readers
+names	field:CWap::m_level	keep	fits its type and its readers
+names	field:CWap::m_paletteRegistry	keep	fits its type and its readers
+names	field:CWap::m_serializationCallback	keep	fits its type and its readers
+names	field:CWap::m_soundStream	keep	fits its type and its readers
+names	field:CWap::m_transientDrawList	keep	fits its type and its readers
+names	method:CWap::GetDisplayBuffers	rename:GetPageMgr	follows the class
+names	method:CWap::ChildGroup	rename:GetDynamicMgr	returns the CDynamicMgr
+names	method:CWap::GetLogicRegistry	rename:GetLogicMgr	returns the CLogicMgr
+names	method:CWap::GetAnimationRegistry	rename:GetAniMgr	returns the CAniMgr
+names	method:CWap::SoundRegistry	rename:GetSoundMgr	returns the CSoundMgr
+names	method:CWap::GetDeviceManager	rename:GetDirectDrawMgr	returns the CDirectDrawMgr
+names	method:CWap::Cleanup	rename:Term	inferred: the virtual behind Init that undoes it; the managers have Init and Term. One call outside the lane, GruntzMgr.cpp
+names	method:CWap::DispatchSerializationCallback	keep	read with every caller; the name fits
+names	method:CWap::EnsureSoundInitialized	keep	read with every caller; the name fits
+names	method:CWap::FindFrame	keep	read with every caller; the name fits
+names	method:CWap::FindImageSet	keep	read with every caller; the name fits
+names	method:CWap::GetImageRegistry	keep	read with every caller; the name fits
+names	method:CWap::GetLevel	keep	read with every caller; the name fits
+names	method:CWap::GetSoundStream	keep	read with every caller; the name fits
+names	method:CWap::Init	keep	read with every caller; the name fits
+names	method:CWap::LoadSnapshot	keep	read with every caller; the name fits
+names	method:CWap::SaveSnapshot	keep	read with every caller; the name fits
+names	method:CWap::SetDimensions	keep	read with every caller; the name fits
+names	method:CWap::SetInitError	keep	read with every caller; the name fits
+names	method:CWap::SetRestoreHandler	keep	read with every caller; the name fits
+names	method:CWap::SetSerializationCallback	keep	read with every caller; the name fits
+names	method:CWap::ShutdownSound	keep	read with every caller; the name fits
+names	method:CWap::IsValid	keep	read with every caller; the name fits
+names	method:CWap::LoadSnapshotHeader	keep	read with every caller; the name fits
+names	method:CWap::IsReady	rename:IsValid	done: tests that the managers and the pages are there, as CWapObj::IsValid does; the first virtual in both, no caller
+names	method:CWap::InvokeSerializationCallback	keep	gone: the calls are DispatchSerializationCallback, which /Ob2 expands
+names	method:CWap::SerializationCallback	keep	gone: the calls are DispatchSerializationCallback, which /Ob2 expands
+names	function:SetSurfaceRestoreHandler	keep	fits
+names	typedef:SurfaceRestoreFn	keep	fits
+names	typedef:WorldSerializationCallback	keep	fits
+names	file:DDrawSurfacePair.h	rename:VirtPage.h	holds CVirtPage
+names	file:DDrawSurfacePair.cpp	todo	holds the members of ten classes, see the proposals; no pair of surfaces in it
+names	enumerator:RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW	keep	the flags of CVirtPage::Create
+names	enumerator:RENDER_BUFFER_SYSTEM_MEMORY	keep	the flags of CVirtPage::Create
+names	typedef:RenderBufferFlags	keep	the flags of CVirtPage::Create
+names	field:CVirtPage::m_ownsSurface	keep	Unload releases the surface only with it
+names	method:CVirtPage::Create	keep	read with every caller; the name fits
+names	method:CVirtPage::DrawBox	keep	read with every caller; the name fits
+names	method:CVirtPage::DrawCount	keep	read with every caller; the name fits
+names	method:CVirtPage::DrawCross	keep	read with every caller; the name fits
+names	method:CVirtPage::DrawLabel	keep	read with every caller; the name fits
+names	method:CVirtPage::LoadImageFile	keep	read with every caller; the name fits
+names	method:CVirtPage::Copy	keep	read with every caller; the name fits
+names	method:CVirtPage::CopyFrom	rename:Copy	done: fits retail's jump table (0.5 percent)
+names	method:CVirtPage::InitFromSurface	rename:Create	done: an overload; retail's vtable holds the two in cl's order for overloads, the reverse of the definitions
+names	method:CVirtPage::ResolveImageName	rename:LoadImageFile	done: loads an image file
+names	macro:COPY_RENDER_BUFFER	rename:CopyPage	done: an inline function; really the inline member CVirtPage::Copy, see the proposals
+names	function:CopyPage	keep	the body of CVirtPage::Copy until that is the inline member it was
+names	file:DDScreen.h	keep	gone: the file declared nothing of its own
+names	file:DDrawWorkerCtx.h	keep	gone: the file declared nothing of its own
+names	file:ResolveNodeMacros.h	keep	gone: the file declared nothing of its own
+names	macro:SET_POSITION_AND_RESET_RENDER_PASSES	keep	gone: it was the body of CTransientDrawItem::SetPosition, which the four functions call
+names	file:ImageRotate.h	keep	fits: blits a source turned and scaled around a pivot
+names	function:ImageRotateBlit	keep	fits: blits a source turned and scaled around a pivot
+names	file:DDPageMgr.cpp	rename:SmackMgr.cpp	holds CSmackMgr only; its headers are SmackMgr.h and SmackMgrInline.h
+names	function:CopyFrontSurface@DDrawSubMgrPages.cpp	keep	gone: it was CopyFrontToSurface, expanded under /Ob2
+names	function:IsOverlayLoaded@DDrawSubMgrPages.cpp	keep	gone: it was HasOverlay, expanded under /Ob2
+names	function:LoadRecordFile@DDrawSurfaceMgr.cpp	rename:CWap::LoadSnapshotHeader	done: a member; thiscall and stdcall give the same bytes where this is unused, and it stands among CWap's functions
+names	function:IsSurfaceLost@DDrawSurfacePair.cpp	keep	an inline member IsLost of the surface class; file static until DDSurface.h has it
+names	function:RestoreSurface@DDrawSurfacePair.cpp	keep	an inline member Restore of the surface class; file static until DDSurface.h has it
+names	global:ANI_FRAME_RECORD_BYTES@DDrawSurfacePair.cpp	keep	named constant of this lane
+names	global:DEFAULT_FLASH_INTERVAL_MS@DDrawSurfacePair.cpp	keep	named constant of this lane
+names	global:MODEX_MAX_WIDTH@DDrawSurfacePair.cpp	keep	named constant of this lane
+names	method:CSmackMgr::ClearPrimary	keep	the inline that HandleError and PlayList expand
+names	enumerator:MovieLayout::MOVIE_TILE	rename:MOVIE_ZOOM	Configure scales by the whole number of times the film fits the screen, and BlitRegion multiplies the rectangle by it; one picture, no tiles
+names	enumerator:MovieLayout::MOVIE_TILE_OR_STRETCH	rename:MOVIE_FULL_SCREEN	a whole-number zoom where the screen divides, else one stretched blit to the whole screen
+names	enum:MovieLayout	keep	fits Configure
+names	enumerator:MovieLayout::MOVIE_DEST_RECT	keep	fits Configure
+names	enumerator:MovieLayout::MOVIE_SINGLE	keep	fits Configure
+names	enum:MoviePlaybackResult	keep	what Pump returns for each way out
+names	enumerator:MoviePlaybackResult::MOVIE_RESULT_ERROR	keep	what Pump returns for each way out
+names	enumerator:MoviePlaybackResult::MOVIE_RESULT_FINISHED	keep	what Pump returns for each way out
+names	enumerator:MoviePlaybackResult::MOVIE_RESULT_KEY_SKIP	keep	what Pump returns for each way out
+names	enumerator:MoviePlaybackResult::MOVIE_RESULT_MOUSE_SKIP	keep	what Pump returns for each way out
+names	typedef:MovieOpenFlags	keep	fits every test
+names	enumerator:MOVIE_OPEN_DEFAULT	keep	fits every test
+names	enumerator:MOVIE_OPEN_INTERLACED	keep	fits every test
+names	enumerator:MOVIE_OPEN_USE_ORIGIN	keep	fits every test
+names	typedef:MoviePumpFlags	keep	fits every test
+names	enumerator:MOVIE_PUMP_SKIP_ON_KEY	keep	fits every test
+names	enumerator:MOVIE_PUMP_SKIP_ON_MOUSE	keep	fits every test
+names	field:CSmackMgr::m_tilesAcross	rename:m_scaleX	x * it + origin is the destination: a zoom factor
+names	field:CSmackMgr::m_tilesDown	rename:m_scaleY	y * it + origin is the destination: a zoom factor
+names	field:CSmackMgr::m_forceSingleRow	rename:m_interlaced	the same word under two names in a union: set when the film is opened interlaced, and then the rows are not doubled
+names	field:CSmackMgr::m_decodeStore	rename:m_fecMgr	a CFecMgr
+names	field:CSmackMgr::m_blitMode	rename:m_layout	holds the MovieLayout
+names	field:CSmackMgr::m_borrowedDisplayResources	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_bpp	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_destRect	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_directDraw	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_directDraw2	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_directSound	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_frameDecoded	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_initialized	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_interlaced	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_loopCount	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_originX	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_originY	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_palEntries	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_palette	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_playlist	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_primary	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_primaryDesc	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_primaryRaw	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_screenHeight	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_screenWidth	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_smackBufMode	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_smackHandle	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_srcDesc	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_srcSurf	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_srcSurfRaw	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_streamOpen	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_videoWnd	keep	read with every reader and writer; the name fits
+names	field:CSmackMgr::m_window	keep	read with every reader and writer; the name fits
+names	field:PLAYLISTINFOSTRUCT::m_blitMode	rename:m_layout	holds the MovieLayout
+names	field:PLAYLISTINFOSTRUCT::m_openArg	rename:m_entryId	0 for a plain file, else the entry that Open takes out of the archive
+names	field:PLAYLISTINFOSTRUCT::m_count	keep	the arguments of AddToPlaylist, which PlayList hands on
+names	field:PLAYLISTINFOSTRUCT::m_openFlags	keep	the arguments of AddToPlaylist, which PlayList hands on
+names	field:PLAYLISTINFOSTRUCT::m_origin	keep	the arguments of AddToPlaylist, which PlayList hands on
+names	field:PLAYLISTINFOSTRUCT::m_pumpFlags	keep	the arguments of AddToPlaylist, which PlayList hands on
+names	field:PLAYLISTINFOSTRUCT::m_rect	keep	the arguments of AddToPlaylist, which PlayList hands on
+names	field:PLAYLISTINFOSTRUCT::m_src	keep	the arguments of AddToPlaylist, which PlayList hands on
+names	struct:PLAYLISTINFOSTRUCT	proven	RTTI: CArray<PLAYLISTINFOSTRUCT*, PLAYLISTINFOSTRUCT*> in Claw, Get Medieval and Gruntz
+names	typedef:CMoviePlaylist	keep	our short name of that CArray
+names	union:SmackSource	keep	SmackOpen takes a file handle in its name argument with SMACKFILEHANDLE
+names	field:SmackSource::m_handle	keep	SmackOpen takes a file handle in its name argument with SMACKFILEHANDLE
+names	field:SmackSource::m_path	keep	SmackOpen takes a file handle in its name argument with SMACKFILEHANDLE
+names	method:CSmackMgr::OpenLo	rename:Open	plays a file; with OpenHi and Open three ways to open a film, probably overloads (inferred)
+names	method:CSmackMgr::OpenHi	rename:Open	plays from an open file handle
+names	method:CSmackMgr::InitMode	rename:Init	the same set-up with the caller's DirectDraw objects; an overload (inferred)
+names	method:CSmackMgr::Teardown	rename:Term	closes the film, empties the list and gives the display back; the managers have Init and Term
+names	method:CSmackMgr::HandleError	rename:ReleaseDisplay	releases the surfaces, blackens the screen and, if they are its own, the DirectDraw objects; Teardown calls it with no error
+names	method:CSmackMgr::Snapshot	rename:InitPalette	fills the palette entries: black, PC_NOCOLLAPSE
+names	method:CSmackMgr::CheckGrid	rename:CreateSourceSurface	creates the off-screen surface the film is decoded into
+names	method:CSmackMgr::BlitRegion	rename:BlitRect	blits one rectangle of the film, x, y, w, h
+names	method:CSmackMgr::Pump	rename:Play	plays the film and its loops, with its own message loop
+names	method:CSmackMgr::Advance	rename:PlayFrame	plays the next frame into a surface the caller gives
+names	method:CSmackMgr::Frame	rename:NextFrame	decodes, blits and steps; false on the last frame
+names	method:CSmackMgr::RemoveAt	rename:RemoveFromPlaylist	removes the n-th record, counted from 1
+names	method:CSmackMgr::FreeAll	rename:ClearPlaylist	removes every record
+names	method:CSmackMgr::AddToPlaylist	keep	read in DDPageMgr.cpp; the name fits
+names	method:CSmackMgr::CloseSmacker	keep	read in DDPageMgr.cpp; the name fits
+names	method:CSmackMgr::Configure	keep	read in DDPageMgr.cpp; the name fits
+names	method:CSmackMgr::CreateVideoWindow	keep	read in DDPageMgr.cpp; the name fits
+names	method:CSmackMgr::DecodeFrame	keep	read in DDPageMgr.cpp; the name fits
+names	method:CSmackMgr::Init	keep	read in DDPageMgr.cpp; the name fits
+names	method:CSmackMgr::Open	keep	read in DDPageMgr.cpp; the name fits
+names	method:CSmackMgr::PlayList	keep	read in DDPageMgr.cpp; the name fits
+names	method:CSmackMgr::ResetPalette	keep	read in DDPageMgr.cpp; the name fits
+names	method:CSmackMgr::SelectSmackBufferFormat16	keep	read in DDPageMgr.cpp; the name fits
+names	method:CSmackMgr::UploadPalette	keep	read in DDPageMgr.cpp; the name fits
+names	class:CDDrawPaletteRegistry	todo	one of CWap's managers, which are C<X>Mgr with Get<X>; library object, its own name is not recoverable
+names	file:DDrawPaletteRegistry.h	keep	named for the class it holds
+names	field:CDDrawPaletteRegistry::m_activePalette	keep	fits every use
+names	field:CDDrawPaletteRegistry::m_palettesByName	keep	fits every use
+names	field:CDDrawPaletteRegistry::m_reservedMap2	todo	built and destroyed, used by nothing
+names	field:CDDrawPaletteRegistry::m_reservedMap3	todo	built and destroyed, used by nothing
+names	method:CDDrawPaletteRegistry::LoadPaletteFromSource	rename:LoadPalette	takes a CRezItm
+names	method:CDDrawPaletteRegistry::ClearPalettes	keep	read in DDrawSurfacePair.cpp; the name fits
+names	method:CDDrawPaletteRegistry::CreatePaletteFromRgb	keep	read in DDrawSurfacePair.cpp; the name fits
+names	method:CDDrawPaletteRegistry::IsReady	keep	read in DDrawSurfacePair.cpp; the name fits
+names	method:CDDrawPaletteRegistry::LoadPaletteFromFile	keep	read in DDrawSurfacePair.cpp; the name fits
+names	method:CDDrawPaletteRegistry::LoadPaletteFromTrailingData	keep	read in DDrawSurfacePair.cpp; the name fits
+names	method:CDDrawPaletteRegistry::RemovePalette	keep	read in DDrawSurfacePair.cpp; the name fits
+names	method:CDDrawPaletteRegistry::RemovePaletteByName	keep	read in DDrawSurfacePair.cpp; the name fits
+names	method:CDDrawPaletteRegistry::Unload	keep	read in DDrawSurfacePair.cpp; the name fits
+names	macro:DELETE_ANIMATION_SEQUENCE_CONTENTS	keep	gone: it was CAni::DeleteAll, which Build calls and /Ob2 expands
+names	field:CAniSource::m_data	keep	gone: CAniSource is the header in front of the data
+names	method:CAni::Build	keep	read in DDrawSurfacePair.cpp; the name fits
+names	method:CAni::DeleteAll	keep	read in DDrawSurfacePair.cpp; the name fits
+names	method:CAni::LoadFile	keep	read in DDrawSurfacePair.cpp; the name fits
+names	method:CAni::LoadResource	keep	read in DDrawSurfacePair.cpp; the name fits
+names	struct:CAniSource	keep	read in DDrawSurfacePair.cpp; the name fits
+names	field:CAniSource::m_flags	keep	read in DDrawSurfacePair.cpp; the name fits
+names	field:CAniSource::m_nameLengthBytes	keep	read in DDrawSurfacePair.cpp; the name fits
+names	field:CAniSource::m_recordCount	keep	read in DDrawSurfacePair.cpp; the name fits
+constants	extent:c:@S@PidHeader@FI@m_pixels	count/size	the first of the pixel bytes behind the header
+constants	extent:c:@g_lut16	count/size	one pixel per palette entry; PALETTE_ENTRY_COUNT where the definition stands
+constants	return:c:@S@CDDSurface@F@GetPixel#I#I#	keep	colour 0 when the surface cannot be locked
+constants	value:c:@S@CDDSurface@FI@m_dontOwn	keep	no flag set; the only bit is 1, do not release
+constants	return:c:@S@CDDrawFrontSurface@F@IsValid#	keep	b32: false and true
+constants	return:c:@S@CRenderSurface@F@IsValid#	keep	b32: false and true
+constants	return:c:@S@CRenderSurface@F@SetGeom#I#I#$@E@ColorDepth#	keep	b32: false and true
+constants	return:c:@S@CRenderSurface@F@SetGeometry#I#I#$@E@ColorDepth#	keep	b32: false and true
+constants	value:c:@S@CRenderSurface@FI@m_width	keep	no size: the page is not valid
+constants	call:c:@S@CDDSurface@F@BltFast#i#i#*$@S@CDDSurface#*$@S@tagRECT#i#:argument:1	keep	the top left corner
+constants	call:c:@S@CDDSurface@F@BltFast#i#i#*$@S@CDDSurface#*$@S@tagRECT#i#:argument:2	keep	the top left corner
+constants	extent:c:@S@CSnapshotHeader@FI@m_name/via:-[0]	count/size	written as 256 and 8 now
+constants	extent:c:@S@CSnapshotHeader@FI@m_name/via:-[1]	count/size	written as 256 and 8 now
+constants	extent:c:@S@CSnapshotHeader@FI@m_reserved118/via:-[0]	count/size	written as 256 and 8 now
+constants	extent:c:@S@CSnapshotHeader@FI@m_reserved118/via:-[1]	count/size	written as 256 and 8 now
+constants	preprocessor:DDrawSurfaceMgr.h	keep	gone with the #pragma pack or the macro
+constants	value:c:@S@CWap@F@SerializationCallback#	keep	gone with the statement
+constants	nodest:DDrawSurfaceMgrInline.h:CAniMgr(CWap *):call-argument	keep	id 0, no flag
+constants	nodest:DDrawSurfaceMgrInline.h:CDDrawPaletteRegistry(CWap *):call-argument	keep	id 0, no flag
+constants	nodest:DDrawSurfaceMgrInline.h:CDisplayBuffers(CWap *):call-argument	keep	id 0, no flag
+constants	nodest:DDrawSurfaceMgrInline.h:CDynamicMgr(CWap *):call-argument	keep	id 0, no flag
+constants	nodest:DDrawSurfaceMgrInline.h:CImageSetRegistry(CWap *):call-argument	keep	id 0, no flag
+constants	nodest:DDrawSurfaceMgrInline.h:CLogicMgr(CWap *):call-argument	keep	id 0, no flag
+constants	nodest:DDrawSurfaceMgrInline.h:CSoundMgr(CWap *):call-argument	keep	id 0, no flag
+constants	nodest:DDrawSurfaceMgrInline.h:CTransientDrawList(CWap *):call-argument	keep	id 0, no flag
+constants	operand(&):c:DDrawSurfaceMgrInline.h@S@CTransientDrawList@F@AddImage#I#I#*$@S@CImage#I#@addHead	keep	bit 0 of the last argument puts the item at the head; callers pass 0 or 1
+constants	operand(&):c:DDrawSurfaceMgrInline.h@S@CTransientDrawList@F@AddImage#I#I#*$@S@CImageSet#I#I#@addHead	keep	bit 0 of the last argument puts the item at the head; callers pass 0 or 1
+constants	operand(&):c:DDrawSurfaceMgrInline.h@S@CTransientDrawList@F@AddImage#I#I#*1C#I#I#@addHead	keep	bit 0 of the last argument puts the item at the head; callers pass 0 or 1
+constants	return:c:@S@CAniMgr@F@IsValid#	keep	b32: false and true
+constants	return:c:@S@CDDrawPaletteRegistry@F@IsReady#	keep	b32: false and true
+constants	return:c:@S@CDDrawPaletteRegistry@F@IsValid#	keep	b32: false and true
+constants	return:c:@S@CDisplayBuffers@F@IsValid#	keep	b32: false and true
+constants	return:c:@S@CDynamicMgr@F@IsReady#	keep	b32: false and true
+constants	return:c:@S@CDynamicMgr@F@IsValid#	keep	b32: false and true
+constants	return:c:@S@CImageSetRegistry@F@IsValid#	keep	b32: false and true
+constants	return:c:@S@CImageSetRegistry@F@LoadImageSetsFromDirectory#*$@S@CRezMgr#*1C#	keep	b32: false and true
+constants	return:c:@S@CLogicMgr@F@IsReady#	keep	b32: false and true
+constants	return:c:@S@CLogicMgr@F@IsValid#	keep	b32: false and true
+constants	return:c:@S@CSoundMgr@F@IsValid#	keep	b32: false and true
+constants	return:c:@S@CTransientDrawItem@F@IsValid#	keep	b32: false and true
+constants	return:c:@S@CTransientDrawList@F@IsReady#	keep	b32: false and true
+constants	return:c:@S@CTransientDrawList@F@IsValid#	keep	b32: false and true
+constants	value:c:@S@CSoundMgr@FI@m_defaultReplayDelayMs	keep	no delay
+constants	value:c:@S@CTransientImage@F@PlaceImage#I#I#*$@S@CImage#	keep	b32 result or flag, tested plainly now
+constants	value:c:@S@CTransientImage@F@PlaceImage#I#I#*$@S@CImageSet#I#	keep	b32 result or flag, tested plainly now
+constants	value:c:@S@CTransientImage@F@PlaceImage#I#I#*1C#I#	keep	b32 result or flag, tested plainly now
+constants	value:c:@S@CTransientPixel@F@PlacePixel#I#I#I#	keep	b32 result or flag, tested plainly now
+constants	value:c:@S@CTransientPixel@FI@m_pixelValue	keep	cleared
+constants	value:c:@S@CWapObj@FI@m_id/via:UNARY_OPERATOR	keep	WAPOBJ_ID_NONE is used where the lane wrote it; the destructor in WapObj.h sets it by name
+constants	return:c:@S@CVirtPage@F@IsValid#	keep	b32: false and true
+constants	unparsed:DDrawSurfacePair.h	keep	gone with the #pragma pack or the macro
+constants	unparsed:ResolveNodeMacros.h	keep	gone
+constants	call:c:@F@SmackToBuffer:argument:2	keep	left and top of the buffer
+constants	call:c:@F@SmackToBuffer:argument:3	keep	left and top of the buffer
+constants	value:c:SmackMgrInline.h@S@CSmackMgr@F@DecodeFrame#@hr	sdk:DD_OK	compared with DD_OK now
+constants	call:c:@F@GetSystemPaletteEntries:argument:2	keep	the first entry
+constants	call:c:@F@SmackGoto:argument:2	keep	Smacker counts frames from 1
+constants	call:c:@F@SmackSoundOnOff:argument:2	keep	Smacker's off and on
+constants	call:c:@F@SmackToBufferRect:argument:2	keep	no option: the next changed rectangle
+constants	call:c:@S@CArray>#*$@S@PLAYLISTINFOSTRUCT#S0_@F@RemoveAt#I#I#:argument:1/via:-[1]	arithmetic	the playlist is counted from 1
+constants	call:c:@S@CArray>#*$@S@PLAYLISTINFOSTRUCT#S0_@F@operator[]#I#:argument:2/via:-[1]	arithmetic	the playlist is counted from 1
+constants	call:c:@S@CSmackMgr@F@BlitRegion#I#I#I#I#:argument:1	keep	the top left corner
+constants	call:c:@S@CSmackMgr@F@BlitRegion#I#I#I#I#:argument:2	keep	the top left corner
+constants	call:c:@S@CSmackMgr@F@RemoveAt#I#:argument:1	keep	the first record, counted from 1
+constants	call:c:@S@CWnd@F@CreateEx#l#*1C#S0_#l#I#I#I#I#*$@S@HWND__#*$@S@HMENU__#*v#:argument:5	keep	the top left corner
+constants	call:c:@S@CWnd@F@CreateEx#l#*1C#S0_#l#I#I#I#I#*$@S@HWND__#*$@S@HMENU__#*v#:argument:6	keep	the top left corner
+constants	call:c:@S@IDirectDraw2@F@SetDisplayMode#l#l#l#l#l#:argument:4	keep	default refresh rate, no flag
+constants	call:c:@S@IDirectDraw2@F@SetDisplayMode#l#l#l#l#l#:argument:5	keep	default refresh rate, no flag
+constants	call:c:@S@IDirectDrawPalette@F@SetEntries#l#l#l#*$@S@tagPALETTEENTRY#:argument:2	keep	no flag; the first entry
+constants	index:c:DDPageMgr.cpp@S@CSmackMgr@F@UploadPalette#@p	keep	gone with the statement
+constants	index:c:DDPageMgr.cpp@S@CSmackMgr@F@UploadPalette#@p/via:UNARY_OPERATOR	keep	gone with the statement
+constants	nodest:DDPageMgr.cpp:Configure(MovieLayout, MovieOpenFlags, POINT *, RECT *):trivial-function-literal	keep	the top left corner of the screen
+constants	nodest:DDPageMgr.cpp:SelectSmackBufferFormat16():trivial-function-literal	arithmetic	the lowest bit of a mask
+constants	operand(&):c:DDPageMgr.cpp@S@CSmackMgr@F@SelectSmackBufferFormat16#@m	arithmetic	the lowest bit of a mask
+constants	operand(<):c:DDPageMgr.cpp@S@CSmackMgr@F@Advance#*$@S@IDirectDrawSurface#I#@loops/via:UNARY_OPERATOR	keep	-1 plays for ever; a name belongs in SmackMgr.h, where the callers see it
+constants	operand(<):c:DDPageMgr.cpp@S@CSmackMgr@F@PlayList#I#@loops/via:UNARY_OPERATOR	keep	-1 plays for ever; see Advance
+constants	operand(<):c:DDPageMgr.cpp@S@CSmackMgr@F@Pump#I#I#@count/via:UNARY_OPERATOR	keep	-1 plays for ever; see Advance
+constants	operand(<):c:DDPageMgr.cpp@S@CSmackMgr@F@SelectSmackBufferFormat16#@i	count/size	the bits of a DWORD
+constants	return:c:@S@CSmackMgr@F@AddToPlaylist#*1C#I#$@E@MovieLayout#I#*$@S@tagPOINT#*$@S@tagRECT#I#I#	keep	b32: false and true
+constants	return:c:@S@CSmackMgr@F@Advance#*$@S@IDirectDrawSurface#I#	keep	b32: false and true
+constants	return:c:@S@CSmackMgr@F@CheckGrid#	keep	b32: false and true
+constants	return:c:@S@CSmackMgr@F@CloseSmacker#	keep	b32: false and true
+constants	return:c:@S@CSmackMgr@F@Configure#$@E@MovieLayout#I#*$@S@tagPOINT#*$@S@tagRECT#	keep	b32: false and true
+constants	return:c:@S@CSmackMgr@F@CreateVideoWindow#*$@S@DDModeInfo#i#	keep	b32: false and true
+constants	return:c:@S@CSmackMgr@F@Frame#	keep	b32: false and true
+constants	return:c:@S@CSmackMgr@F@FreeAll#	keep	b32: false and true
+constants	return:c:@S@CSmackMgr@F@Init#*$@S@HWND__#*$@S@DDModeInfo#i#	keep	b32: false and true
+constants	return:c:@S@CSmackMgr@F@InitMode#*$@S@HWND__#*$@S@IDirectDraw2#*$@S@IDirectDrawSurface#$@S@_DDSURFACEDESC#*$@S@IDirectSound#	keep	b32: false and true
+constants	return:c:@S@CSmackMgr@F@Open#*1C#I#$@E@MovieLayout#I#*$@S@tagPOINT#*$@S@tagRECT#	keep	b32: false and true
+constants	return:c:@S@CSmackMgr@F@OpenHi#I#$@E@MovieLayout#I#*$@S@tagPOINT#*$@S@tagRECT#	keep	b32: false and true
+constants	return:c:@S@CSmackMgr@F@OpenLo#*1C#$@E@MovieLayout#I#*$@S@tagPOINT#*$@S@tagRECT#	keep	b32: false and true
+constants	return:c:@S@CSmackMgr@F@RemoveAt#I#	keep	b32: false and true
+constants	return:c:@S@CSmackMgr@F@SelectSmackBufferFormat16#	keep	b32: false and true
+constants	value:c:@F@DirectDrawCreate	sdk:DD_OK	compared with DD_OK now
+constants	value:c:@F@SmackToBufferRect	keep	0: no changed rectangle left
+constants	value:c:@F@SmackWait	keep	0: the frame is due
+constants	value:c:@S@CSmackMgr@F@Open#*1C#I#$@E@MovieLayout#I#*$@S@tagPOINT#*$@S@tagRECT#	keep	b32 result or flag, tested plainly now
+constants	value:c:@S@CSmackMgr@F@OpenLo#*1C#$@E@MovieLayout#I#*$@S@tagPOINT#*$@S@tagRECT#	keep	b32 result or flag, tested plainly now
+constants	value:c:@S@CSmackMgr@F@SelectSmackBufferFormat16#	keep	b32 result or flag, tested plainly now
+constants	value:c:@S@CSmackMgr@FI@m_loopCount	count/size	passes played
+constants	value:c:@S@CSmackMgr@FI@m_originX	keep	the corner of the screen
+constants	value:c:@S@CSmackMgr@FI@m_originX/via:>>[1]	arithmetic	half of the margin
+constants	value:c:@S@CSmackMgr@FI@m_originY	keep	the corner of the screen
+constants	value:c:@S@CSmackMgr@FI@m_originY/via:>>[1]	arithmetic	half of the margin
+constants	value:c:@S@CSmackMgr@FI@m_smackBufMode	keep	SmackToBuffer for 8 bits: no SMACKBUFFER flag
+constants	value:c:@S@CSmackMgr@FI@m_tilesAcross	keep	a zoom factor: 1 is the size of the film
+constants	value:c:@S@CSmackMgr@FI@m_tilesDown	keep	a zoom factor: 1 is the size of the film
+constants	value:c:@S@IDirectDraw2@F@CreatePalette#l#*$@S@tagPALETTEENTRY#**$@S@IDirectDrawPalette#*$@S@IUnknown#	sdk:DD_OK	compared with DD_OK now
+constants	value:c:@S@IDirectDraw2@F@CreateSurface#*$@S@_DDSURFACEDESC#**$@S@IDirectDrawSurface#*$@S@IUnknown#	sdk:DD_OK	compared with DD_OK now
+constants	value:c:@S@IDirectDraw2@F@GetDisplayMode#*$@S@_DDSURFACEDESC#	sdk:DD_OK	compared with DD_OK now
+constants	value:c:@S@IDirectDraw2@F@SetCooperativeLevel#*$@S@HWND__#l#	sdk:DD_OK	compared with DD_OK now
+constants	value:c:@S@IDirectDraw2@F@SetDisplayMode#l#l#l#l#l#	sdk:DD_OK	compared with DD_OK now
+constants	value:c:@S@IDirectDraw@F@QueryInterface#&1$@S@_GUID#**v#	sdk:DD_OK	compared with DD_OK now
+constants	value:c:@S@IDirectDrawSurface@F@QueryInterface#&1$@S@_GUID#**v#	sdk:DD_OK	compared with DD_OK now
+constants	value:c:@S@IDirectDrawSurface@F@Restore#	sdk:DD_OK	compared with DD_OK now
+constants	value:c:@S@PLAYLISTINFOSTRUCT@FI@m_openArg	keep	0: a plain file, no archive entry
+constants	value:c:@S@PLAYLISTINFOSTRUCT@FI@m_src/via:+[1]	count/size	the terminating NUL
+constants	value:c:@S@SmackTag@FI@FrameNum/via:-[1]	arithmetic	the last frame
+constants	value:c:@S@_DDBLTFX@Ua@FI@dwFillColor	keep	black
+constants	value:c:@S@tagPALETTEENTRY@FI@peBlue	keep	black
+constants	value:c:@S@tagPALETTEENTRY@FI@peGreen	keep	black
+constants	value:c:@S@tagPALETTEENTRY@FI@peRed	keep	black
+constants	value:c:DDPageMgr.cpp@S@CSmackMgr@F@Advance#*$@S@IDirectDrawSurface#I#@loops	keep	no loop asked for
+constants	value:c:DDPageMgr.cpp@S@CSmackMgr@F@Advance#*$@S@IDirectDrawSurface#I#@loops/via:UNARY_OPERATOR	keep	-1 plays for ever; see Advance
+constants	value:c:DDPageMgr.cpp@S@CSmackMgr@F@Advance#*$@S@IDirectDrawSurface#I#@result	keep	b32 result or flag, tested plainly now
+constants	value:c:DDPageMgr.cpp@S@CSmackMgr@F@BlitRegion#I#I#I#I#@hr	sdk:DD_OK	compared with DD_OK now
+constants	value:c:DDPageMgr.cpp@S@CSmackMgr@F@Init#*$@S@HWND__#*$@S@DDModeInfo#i#@hr	sdk:DD_OK	compared with DD_OK now
+constants	value:c:DDPageMgr.cpp@S@CSmackMgr@F@PlayList#I#@hr	sdk:DD_OK	compared with DD_OK now
+constants	value:c:DDPageMgr.cpp@S@CSmackMgr@F@PlayList#I#@iter	count/size	the first pass
+constants	value:c:DDPageMgr.cpp@S@CSmackMgr@F@PlayList#I#@loops	keep	no loop asked for
+constants	value:c:DDPageMgr.cpp@S@CSmackMgr@F@Pump#I#I#@count/via:UNARY_OPERATOR	keep	-1 plays for ever; see Advance
+constants	value:c:DDPageMgr.cpp@S@CSmackMgr@F@UploadPalette#@n	keep	gone with the statement
+constants	value:c:DDPageMgr.cpp@S@CSmackMgr@F@UploadPalette#@p/via:+=	keep	gone with the statement
+constants	operand(<):c:DDSurfaceKinds.cpp@S@CDDrawPrimarySurface@F@InstallColorFormat#@bit	count/size	the bits of a DWORD
+constants	call:c:@S@CDDrawFrontSurface@F@CDDrawFrontSurface#*$@S@CWap#I#I#:argument:2	named	DDRAW_PAGE_FRONT
+constants	call:c:@S@CDDrawFrontSurface@F@CDDrawFrontSurface#*$@S@CWap#I#I#:argument:3	keep	no flag
+constants	call:c:@S@CVirtPage@F@CVirtPage#*$@S@CWap#I#I#:argument:3	keep	no flag
+constants	call:c:@S@CVirtPage@F@Create#I#I#$@E@ColorDepth#I#:argument:4	keep	no RenderBufferFlags: a surface in video memory
+constants	return:c:@S@CDisplayBuffers@F@CopyBackToOverlay#	keep	b32: false and true
+constants	return:c:@S@CDisplayBuffers@F@CopyFrontToOverlay#	keep	b32: false and true
+constants	return:c:@S@CDisplayBuffers@F@CopyOverlayToBack#	keep	b32: false and true
+constants	return:c:@S@CDisplayBuffers@F@CreateChildren#I#I#$@E@ColorDepth#I#	keep	b32: false and true
+constants	return:c:@S@CDisplayBuffers@F@CreateOverlay#I#I#	keep	b32: false and true
+constants	return:c:@S@CDisplayBuffers@F@HasOverlay#	keep	b32: false and true
+constants	return:c:@S@CDisplayBuffers@F@LoadPageImage#*$@S@CRezItm#$@E@DDrawPageKind#	keep	b32: false and true
+constants	return:c:@S@CDisplayBuffers@F@ResizePages#I#I#$@E@ColorDepth#	keep	b32: false and true
+constants	return:c:@S@CDisplayBuffers@F@ResolvePageImage#*C#$@E@DDrawPageKind#	keep	b32: false and true
+constants	return:c:@S@CDisplayBuffers@F@RestoreLostSurfaces#	keep	b32: false and true
+constants	value:c:@S@CVirtPage@F@IsValid#	keep	b32 result or flag, tested plainly now
+constants	value:c:DDrawSubMgrPages.cpp@F@CopyFrontSurface#*$@S@CDDrawFrontSurface#*$@S@CVirtPage#@result	sdk:DD_OK	compared with DD_OK now
+constants	call:c:@S@CArchiver@F@SetName#*1C#I#I#:argument:2	keep	0 writes, 1 reads (WantRead, WantCreate); proposal: an enum in FileMem.h
+constants	call:c:@S@CArchiver@F@SetName#*1C#I#I#:argument:3	keep	an option nothing reads
+constants	call:c:@S@CGameLevel@F@Archive#*$@S@CArchiver#I#i#L#:argument:4	keep	no payload
+constants	call:c:@S@CGameLevel@F@CGameLevel#*$@S@CWap#I#I#:argument:2	keep	id 0, no flag
+constants	call:c:@S@CGameLevel@F@CGameLevel#*$@S@CWap#I#I#:argument:3	keep	id 0, no flag
+constants	call:c:@S@CWapObj@F@AddFlags#I#:argument:1	keep	bit 4 of the level's flags, direct object movement; the name belongs in WwdFlags (GameLevel.h), which GameLevel.cpp tests
+constants	return:c:@F@LoadRecordFile#*1C#*$@S@CSnapshotHeader#*v#i#I#	keep	b32: false and true
+constants	return:c:@S@CWap@F@DispatchSerializationCallback#*$@S@CArchiver#$@E@SerialMode#$@E@LogicTypeId#*v#	keep	b32: false and true
+constants	return:c:@S@CWap@F@EnsureSoundInitialized#	keep	b32: false and true
+constants	return:c:@S@CWap@F@Init#*$@S@HWND__#I#I#$@E@ColorDepth#I#	keep	b32: false and true
+constants	return:c:@S@CWap@F@LoadSnapshot#*FI(#*$@S@CWap#*$@S@CArchiver#$@E@SerialMode#$@E@LogicTypeId#*v)#*C#S7_#	keep	b32: false and true
+constants	return:c:@S@CWap@F@SaveSnapshot#*FI(#*$@S@CWap#*$@S@CArchiver#$@E@SerialMode#$@E@LogicTypeId#*v)#*C#S9_#S7_#	keep	b32: false and true
+constants	return:c:@S@CWap@F@SetDimensions#I#I#$@E@ColorDepth#	keep	b32: false and true
+constants	value:c:@S@CArchiver@F@SetName#*1C#I#I#	keep	b32 result or flag, tested plainly now
+constants	value:c:@S@CDisplayBuffers@F@IsValid#	keep	b32 result or flag, tested plainly now
+constants	value:c:@S@CFileMem@F@Open#	keep	b32 result or flag, tested plainly now
+constants	value:c:@S@CSnapshotHeader@FI@m_version	keep	the version of the file; LoadSnapshot does not look at it
+constants	value:c:@S@CWap@FI@m_flags	keep	no flag
+constants	value:c:@g_engineFrameDelta	keep	the clock starts at 0
+constants	value:c:@g_engineTimeMs	keep	the clock starts at 0
+constants	call:c:@S@CDDSurface@F@MakeImageKey#*$@S@CDirectDrawMgr#*C#i#:argument:3	keep	colour key 0, as Resolve is called
+constants	call:c:@S@CDirectDrawMgr@F@CreateKeyedSurface#I#I#$@E@ColorDepth#I#I#:argument:4	keep	no more caps; -1 is no colour key, for which a name belongs in DDSurface.h
+constants	call:c:@S@CDirectDrawMgr@F@CreateKeyedSurface#I#I#$@E@ColorDepth#I#I#:argument:5/via:UNARY_OPERATOR	keep	no more caps; -1 is no colour key, for which a name belongs in DDSurface.h
+constants	call:c:@S@CDirectDrawMgr@F@CreateOffscreenSurface#I#I#$@E@ColorDepth#I#I#:argument:4	keep	no more caps; -1 is no colour key, for which a name belongs in DDSurface.h
+constants	call:c:@S@CDirectDrawMgr@F@CreateOffscreenSurface#I#I#$@E@ColorDepth#I#I#:argument:5/via:UNARY_OPERATOR	keep	no more caps; -1 is no colour key, for which a name belongs in DDSurface.h
+constants	extent:c:DDrawSurfacePair.cpp@S@CDDrawPaletteRegistry@F@LoadPaletteFromSource#*$@S@CRezItm#*1C#I#@buf	count/size	text buffer, called name or text now
+constants	extent:c:DDrawSurfacePair.cpp@S@CDDrawPaletteRegistry@F@LoadPaletteFromTrailingData#*$@S@CRezItm#*1C#I#@buf	count/size	text buffer, called name or text now
+constants	extent:c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawCount#*$@S@tagRECT#I#@buf	count/size	text buffer, called name or text now
+constants	index:c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawBox#*$@S@tagRECT#I#@base/via:+[1]	keep	gone with the statement
+constants	nodest:DDrawSurfacePair.cpp:Build(CSoundMgr *, CAniSource *, i32):trivial-function-literal	keep	gone with the statement
+constants	nodest:DDrawSurfacePair.cpp:DrawCross(i32, i32):arithmetic	keep	the three pixels of an arm and one more
+constants	nodest:DDrawSurfacePair.cpp:DrawCross(i32, i32):trivial-function-literal	keep	black, across
+constants	nodest:DDrawSurfacePair.cpp:DrawCross(i32, i32):unresolved	keep	white, up and down
+constants	operand(<):c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawCross#I#I#@i	count/size	the pixels of an arm
+constants	operand(<=):c:DDrawSurfacePair.cpp@S@CDDrawFrontSurface@F@SetGeometry#I#I#$@E@ColorDepth#@w	named	MODEX_MAX_WIDTH
+constants	operand(<=):c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawCross#I#I#@i	count/size	the pixels of an arm
+constants	operand(>=):c:@S@CRenderSurface@FI@m_height/via:+[1]	keep	the three pixels of an arm and one more
+constants	operand(>=):c:@S@CRenderSurface@FI@m_width/via:+[1]	keep	the three pixels of an arm and one more
+constants	return:c:@S@CAni@F@Build#*$@S@CSoundMgr#*$@S@CAniSource#I#	keep	b32: false and true
+constants	return:c:@S@CAni@F@LoadFile#*$@S@CSoundMgr#*1C#I#	keep	b32: false and true
+constants	return:c:@S@CAni@F@LoadResource#*$@S@CSoundMgr#*$@S@CRezItm#I#	keep	b32: false and true
+constants	return:c:@S@CArchiver@F@SetName#*1C#I#I#	keep	b32: false and true
+constants	return:c:@S@CDDrawFrontSurface@F@SetGeom#I#I#$@E@ColorDepth#	keep	b32: false and true
+constants	return:c:@S@CDDrawFrontSurface@F@SetGeometry#I#I#$@E@ColorDepth#	keep	b32: false and true
+constants	return:c:@S@CDDrawPaletteRegistry@F@RemovePalette#*$@S@CObject#	keep	b32: false and true
+constants	return:c:@S@CDDrawPaletteRegistry@F@RemovePaletteByName#*1C#	keep	b32: false and true
+constants	return:c:@S@CFileMem@F@Open#	keep	b32: false and true
+constants	return:c:@S@CFileMem@F@Read#*v#I#	keep	b32: false and true
+constants	return:c:@S@CFileMem@F@Ready#	keep	b32: false and true
+constants	return:c:@S@CFileMem@F@Write#*1v#I#	keep	b32: false and true
+constants	return:c:@S@CLogic@F@Archive#*$@S@CArchiver#I#i#L#	keep	b32: false and true
+constants	return:c:@S@CLogic@F@CacheTargetId#*v#	keep	b32: false and true
+constants	return:c:@S@CLogic@F@Load#*$@S@CArchiver#	keep	b32: false and true
+constants	return:c:@S@CLogic@F@ResolveTarget#*v#	keep	b32: false and true
+constants	return:c:@S@CLogic@F@Save#*$@S@CArchiver#	keep	b32: false and true
+constants	return:c:@S@CRenderState@F@Init#*$@S@CWap#I#I#I#I#I#	keep	b32: false and true
+constants	return:c:@S@CRenderState@F@SetPosition#I#I#	keep	b32: false and true
+constants	return:c:@S@CRenderSurface@F@RestoreIfLost#	keep	b32: false and true
+constants	return:c:@S@CVirtPage@F@Create#I#I#$@E@ColorDepth#I#	keep	b32: false and true
+constants	return:c:@S@CVirtPage@F@InitFromSurface#*$@S@CDDSurface#	keep	b32: false and true
+constants	return:c:@S@CVirtPage@F@RestoreIfLost#	keep	b32: false and true
+constants	return:c:@S@CVirtPage@F@SetGeom#I#I#$@E@ColorDepth#	keep	b32: false and true
+constants	value:c:@S@CAni@FI@m_durationMs	keep	the sum starts at 0
+constants	value:c:@S@CAni@FI@m_name/via:+[1]	count/size	room for the NUL, two bytes as retail allots
+constants	value:c:@S@CAniFrameRecord@F@Parse#*$@S@CSoundMgr#*1S#	keep	b32 result or flag, tested plainly now
+constants	value:c:@S@CDDrawPaletteResource@F@CreatePaletteFromRgb#*c#I#	keep	b32 result or flag, tested plainly now
+constants	value:c:@S@CDDrawPaletteResource@F@CreatePaletteFromTrailingData#*v#I#I#	keep	b32 result or flag, tested plainly now
+constants	value:c:@S@CDDrawPaletteResource@F@LoadPaletteFromFile#*C#I#	keep	b32 result or flag, tested plainly now
+constants	value:c:@S@CFile@F@Read#*v#i#	keep	nothing read
+constants	value:c:@S@CFileMem@FI@m_offset	keep	the start of the file
+constants	value:c:@S@CLogic@F@Init#*FI(#*$@S@CDynamic)#I#	keep	b32 result; tested with ! here
+constants	value:c:@S@CLogic@F@Load#*$@S@CArchiver#	keep	b32 result or flag, tested plainly now
+constants	value:c:@S@CLogic@F@Save#*$@S@CArchiver#	keep	b32 result or flag, tested plainly now
+constants	value:c:@S@CLogic@FI@m_targetId	keep	no target
+constants	value:c:@S@CRenderState@FI@m_flashCountdown	keep	flash at once
+constants	value:c:@S@CRenderState@FI@m_flashInterval	named	DEFAULT_FLASH_INTERVAL_MS here; 125 is GruntBehavior.cpp's
+constants	value:c:@S@CRenderState@FI@m_imageOffsetX	keep	no offset
+constants	value:c:@S@CRenderState@FI@m_imageOffsetY	keep	no offset
+constants	value:c:@S@CUserLogic@F@Archive#*$@S@CArchiver#I#i#L#	keep	b32 result; tested with ! here
+constants	value:c:@S@CWapObj@FI@m_id	named	DDRAW_PAGE_FOREIGN_SURFACE
+constants	value:c:@S@IDirectDrawSurface@F@IsLost#	sdk:DD_OK	compared with DD_OK now
+constants	value:c:DDrawSurfacePair.cpp@S@CAni@F@Build#*$@S@CSoundMgr#*$@S@CAniSource#I#@cursor/via:+=/+[1]	named	ANI_FRAME_RECORD_BYTES
+constants	value:c:DDrawSurfacePair.cpp@S@CAni@F@LoadFile#*$@S@CSoundMgr#*1C#I#@loaded	keep	b32
+constants	value:c:DDrawSurfacePair.cpp@S@CAni@F@LoadResource#*$@S@CSoundMgr#*$@S@CRezItm#I#@loaded	keep	b32
+constants	value:c:DDrawSurfacePair.cpp@S@CDDrawFrontSurface@F@SetGeom#I#I#$@E@ColorDepth#@amode	keep	gone with the statement
+constants	value:c:DDrawSurfacePair.cpp@S@CDDrawFrontSurface@F@SetGeometry#I#I#$@E@ColorDepth#@amode	keep	gone with the statement
+constants	value:c:DDrawSurfacePair.cpp@S@CDDrawFrontSurface@F@SetGeometry#I#I#$@E@ColorDepth#@hr	sdk:DD_OK	compared with DD_OK now
+constants	value:c:DDrawSurfacePair.cpp@S@CFileMem@F@Read#*v#I#@n	keep	no bytes asked for
+constants	value:c:DDrawSurfacePair.cpp@S@CFileMem@F@Write#*1v#I#@n	keep	no bytes given
+constants	value:c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawBox#*$@S@tagRECT#I#@h/via:+[1]	keep	gone with the statement
+constants	value:c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawBox#*$@S@tagRECT#I#@n/via:*[0]	keep	gone with the statement
+constants	value:c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawBox#*$@S@tagRECT#I#@w/via:+[1]	keep	gone with the statement
+constants	value:c:DDrawSurfacePair.cpp@S@CVirtPage@F@LoadImageA#*$@S@CRezItm#@r	keep	b32 result or flag, tested plainly now
+constants	value:c:DDrawSurfacePair.cpp@S@CVirtPage@F@RestoreIfLost#@hr	sdk:DD_OK	compared with DD_OK now
+constants	value:c:DDrawSurfacePair.cpp@S@CVirtPage@F@SetGeom#I#I#$@E@ColorDepth#@sysmem	keep	the caps bit is not set
+constants	call:c:@S@CDDSurface@F@Scale#I#:argument:1/via:-[1]	arithmetic	the last row
+constants	operand(<):c:DIRSURF.cpp@S@CDDSurface@F@FlipVertical#@y/via:/[1]	arithmetic	half of the rows
+constants	operand(<=):c:@S@CDDSurface@F@GetHeight#	keep	one row needs no flip
+constants	operand(>):c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@pct	keep	per cent
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@FlipVertical#@bottom/via:-[1]	arithmetic	the last row
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@blueTable	keep	the first row of the level: the index holds both colours
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@dstPix/via:+=/+[0]/*[1]//[1]	arithmetic	bytes to 16-bit pixels
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@dstStep/via:-[0]//[1]	arithmetic	bytes to 16-bit pixels
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@greenTable	keep	see blueTable
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@level/via:/[1]	arithmetic	written as 256 shades over BLEND_LEVEL_COUNT now
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@redTable	keep	see blueTable
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@scratch/via:*[1]	arithmetic	bytes to 16-bit pixels
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@srcPix/via:+=/+[0]/*[1]//[1]	arithmetic	bytes to 16-bit pixels
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@srcStep/via:-[0]//[1]	arithmetic	bytes to 16-bit pixels
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@blueTable	keep	see ShadeBlt
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@greenTable	keep	see ShadeBlt
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@pct/via:/[1]	arithmetic	per cent
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@pixel/via:+=/+[0]/*[1]//[1]	arithmetic	bytes to 16-bit pixels
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@redTable	keep	see ShadeBlt
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@rowStep/via:-[0]//[1]	arithmetic	bytes to 16-bit pixels
+constants	extent:c:@S@CSnapshotHeader@FI@m_name	count/size	the name field of the file header
+constants	extent:c:@S@CSnapshotHeader@FI@m_reserved	count/size	the unread tail of the file header
+constants	value:c:@S@CTransientDrawItem@FI@m_renderPassesRemaining	count/size	one pass for each buffer of the flip
+constants	value:c:DDPageMgr.cpp@S@CSmackMgr@F@Open#*1C#I#$@E@MovieLayout#I#*$@S@tagPOINT#*$@S@tagRECT#@handle	keep	no such entry
+constants	extent:c:DDrawSurfacePair.cpp@S@CDDrawPaletteRegistry@F@LoadPaletteFromSource#*$@S@CRezItm#*1C#I#@name	count/size	text buffer
+constants	extent:c:DDrawSurfacePair.cpp@S@CDDrawPaletteRegistry@F@LoadPaletteFromTrailingData#*$@S@CRezItm#*1C#I#@name	count/size	text buffer
+constants	extent:c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawCount#*$@S@tagRECT#I#@text	count/size	text buffer
+constants	index:c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawBox#*$@S@tagRECT#I#@bits/via:+[1]	arithmetic	the second byte of a 16-bit pixel
+constants	operand(<):c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawBox#*$@S@tagRECT#I#@i/via:*[1]	arithmetic	two bytes a pixel
+constants	value:c:DDrawSurfacePair.cpp@S@CDDrawFrontSurface@F@Create#I#I#$@E@ColorDepth#@backBufferCount	count/size	back buffers
+constants	value:c:DDrawSurfacePair.cpp@S@CDDrawFrontSurface@F@Resize#I#I#$@E@ColorDepth#@backBufferCount	count/size	back buffers
+constants	value:c:DDrawSurfacePair.cpp@S@CVirtPage@F@DrawBox#*$@S@tagRECT#I#@n/via:+[1]	arithmetic	both ends count
+constants	value:c:DDrawSurfacePair.cpp@S@CVirtPage@F@LoadImageA#*$@S@CRezItm#@loaded	keep	b32
+constants	value:c:DDrawSurfacePair.cpp@S@CVirtPage@F@Resize#I#I#$@E@ColorDepth#@systemMemory	keep	the caps bit is not set
+constants	operand(&):c:@Ea@PIXEL8_BYTES_PER_PIXEL@RGB555_CHANNEL_MASK	keep	source colour 0, black, in the shared index macros
+constants	operand(&):c:@Ea@PIXEL8_BYTES_PER_PIXEL@RGB555_CHANNEL_MASK/via:>>[0]	keep	source colour 0, black, in the shared index macros
+constants	value:c:@S@CDDSurface@FI@m_dontOwn/via:|=	keep	bit 1 of the flags word: borrowed, do not release; proposal: an enumerator in DDSurface.h
+constants	value:c:DIRSURF.cpp@S@CDDSurface@F@ShadeBlt#*$@S@tagRECT#*$@S@CDDSurface#S0_#I#@level/via:/[1]//[0]	arithmetic	256 shades over BLEND_LEVEL_COUNT levels

@@ -97,7 +97,6 @@ public:
         return m_surface;
     }
 
-    b32 RestoreIfLost();
     void BlitDirtyRect(CVirtPage* other, const POINT& pos, const SIZE& size);
 
     virtual ~CRenderSurface() OVERRIDE;
@@ -172,6 +171,8 @@ public:
 
     virtual b32 Create(i32 w, i32 h, ColorDepth bpp) OVERRIDE;
     virtual b32 Resize(i32 w, i32 h, ColorDepth bpp) OVERRIDE;
+
+    b32 RestoreIfLost();
 };
 
 RVA(0x001591b0, 0x19)

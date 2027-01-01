@@ -49,17 +49,4 @@ public:
     i32 m_durationMs;
 };
 
-#define DELETE_ANIMATION_SEQUENCE_CONTENTS(index)                                                  \
-    for (index = 0; index < m_records.GetSize(); index++) {                                        \
-        CObject* item = m_records.GetAt(index);                                                    \
-        if (item != NULL) {                                                                        \
-            delete (static_cast<CAniFrameRecord*>(item));                                          \
-        }                                                                                          \
-    }                                                                                              \
-    if (m_name != NULL) {                                                                          \
-        delete[] m_name;                                                                           \
-        m_name = NULL;                                                                             \
-    }                                                                                              \
-    m_records.RemoveAll()
-
 #endif // GRUNTZ_CANIELEMENT_H

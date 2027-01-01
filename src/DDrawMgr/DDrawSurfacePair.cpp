@@ -404,7 +404,7 @@ RVA(0x00164650, 0x3)
 void CVirtPage::BlitDirtyRect(CVirtPage* other, const POINT& pos, const SIZE& size) {}
 
 RVA(0x00164660, 0x46)
-b32 CRenderSurface::RestoreIfLost() {
+b32 CDDrawFrontSurface::RestoreIfLost() {
     if (m_surface != NULL) {
         if (IsSurfaceLost(m_surface)) {
             if (RestoreSurface(m_surface) != DD_OK) {
