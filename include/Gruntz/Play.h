@@ -96,7 +96,9 @@ public:
     void DisplayDebugInfo();
 
     CPlay();
-    virtual ~CPlay() OVERRIDE;
+    virtual ~CPlay() OVERRIDE {
+        CPlay::Term();
+    }
 
     RVA(0x0008c910, 0x6)
     virtual i32 GetType() OVERRIDE {
@@ -122,12 +124,6 @@ public:
     virtual b32 OnRButtonDown(u16 keyFlags, i32 x, i32 y) OVERRIDE;
     virtual b32 OnRButtonUp(u16 keyFlags, i32 x, i32 y) OVERRIDE;
     virtual b32 OnRButtonDblClick(u16 keyFlags, i32 x, i32 y) OVERRIDE;
-    RVA(0x0008c970, 0x1c)
-    virtual b32 OnMouseMove(u16 keyFlags, i32 cursorX, i32 cursorY) OVERRIDE {
-        m_cursorX = cursorX;
-        m_cursorY = cursorY;
-        return true;
-    }
     virtual b32 OnNextLevel() OVERRIDE;
     virtual b32 Pause() OVERRIDE;
     virtual b32 UnPause() OVERRIDE;
@@ -139,6 +135,12 @@ public:
     RVA(0x0008c950, 0x3)
     virtual i32 GetGameFrameNumber() {
         return 0;
+    }
+    RVA(0x0008c970, 0x1c)
+    virtual b32 OnMouseMove(u16 keyFlags, i32 cursorX, i32 cursorY) OVERRIDE {
+        m_cursorX = cursorX;
+        m_cursorY = cursorY;
+        return true;
     }
 
     virtual i32 CountObjectsByCategory(WwdObjectType category);
@@ -492,10 +494,6 @@ CString GetDifficultyName(i32 diffIdx, b32 upper);
 i32 LayerBlitFrame(CWap* surfaceMgr, CImage* src, i32 x, i32 y, b32 useFront, b32 useColorKey);
 i32 InitLevel(i32 levelIndex);
 void ActiveWait(u32 ms);
-
-inline CPlay::~CPlay() {
-    CPlay::Term();
-}
 
 inline CPlay::CPlay() {
     m_returnToMenuOnComplete = false;

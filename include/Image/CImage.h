@@ -38,10 +38,16 @@ public:
 
     virtual ~CImage() OVERRIDE;
 
-    virtual b32 IsValid() OVERRIDE;
+    RVA(0x000d5dc0, 0xb)
+    virtual b32 IsValid() OVERRIDE {
+        return m_width > 0;
+    }
 
     virtual void Term() OVERRIDE;
-    virtual unsigned long GetType() OVERRIDE;
+    RVA(0x000d5de0, 0x6)
+    virtual unsigned long GetType() OVERRIDE {
+        return CLASSID_IMAGE;
+    }
 
     virtual b32 CreateBlankSurface(i32 width, i32 height, b32 keyed);
     virtual b32 LoadDispatch(void* data, FileImageFormat format, u32 size, b32 keyed);
@@ -50,8 +56,13 @@ public:
     virtual b32 Reload(CRezItm* src, b32 keyed);
     virtual void RenderImage(CRenderState* info, CVirtPage* dst);
     virtual void FlipVertical(void* unused);
-    virtual void FlipHorizontal(void* unused);
-    virtual void FlipBoth(void* unused);
+    RVA(0x000d5e00, 0x3)
+    virtual void FlipHorizontal(void*) {}
+    RVA(0x000d5e20, 0x1b)
+    virtual void FlipBoth(void* unused) {
+        FlipVertical(unused);
+        FlipHorizontal(unused);
+    }
 
     b32 BuildShadeBlitter(PidHeader* desc, u32 size);
     b32 CopyFrom(CImage* other);
@@ -101,25 +112,6 @@ public:
 
 inline CImage::~CImage() {
     Term();
-}
-
-RVA(0x000d5dc0, 0xb)
-inline b32 CImage::IsValid() {
-    return m_width > 0;
-}
-
-RVA(0x000d5de0, 0x6)
-inline unsigned long CImage::GetType() {
-    return CLASSID_IMAGE;
-}
-
-RVA(0x000d5e00, 0x3)
-inline void CImage::FlipHorizontal(void*) {}
-
-RVA(0x000d5e20, 0x1b)
-inline void CImage::FlipBoth(void* unused) {
-    FlipVertical(unused);
-    FlipHorizontal(unused);
 }
 
 struct _DDBLTFX;

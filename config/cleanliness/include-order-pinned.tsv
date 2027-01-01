@@ -7,3 +7,4 @@
 src/Gruntz/SerialObjectFactory.cpp	retail 0x00f2a0-0x0135a0 and the vtables at 0x1e7154-0x1e885c: the inline members of the logic classes GameSerializationCallback creates stand in class-definition order
 src/Gruntz/GruntzMgr.cpp	retail 0x8c470-0x8d66b: the inline members of the states SetGameState creates stand in class-definition order: CState, CPlay, CAttract, CMenuState, CHelpState, CSplashState, CDemo, CMulti, CBootyState, CMultiBootyState, CCreditsState
 include/Gruntz/GruntzMgr.h	retail 0x85b50-0x860af: the destructors Term needs stand in class-definition order: CSaveMgr, CCommandMgr, CGruntMgr, CGruntzMapMgr, CVoiceMgr, CCheatMgr, CAmbientSoundMgr, CChatMgr, CDirectInputMgr, CMidiMgr; and 0x8c3d0 (CRgn) says that CState is defined behind them
+src/Gruntz/Play.cpp	retail 0xc8640-0xc8980: ~CTriggerMgr stands in front of the inline constructors of the status bar's records and of ~CGruntzStatusBar
