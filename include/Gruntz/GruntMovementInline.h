@@ -31,8 +31,7 @@ inline void CGrunt::UnregisterFromBoard(i32 exitedLevel) {
 }
 
 inline void CGrunt::SetAttackTargetIdentity(i32 playerIndex, i32 unitIndex) {
-    m_attackTarget.m_playerIndex = playerIndex;
-    m_attackTarget.m_unitIndex = unitIndex;
+    m_attackTarget = Coord(playerIndex, unitIndex);
 }
 
 inline CGrunt* FindAssignedEnemy(CGruntMgr* mgr, CGrunt* unit) {

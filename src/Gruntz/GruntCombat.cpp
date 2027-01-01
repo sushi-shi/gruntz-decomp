@@ -737,11 +737,11 @@ b32 CGrunt::BeginAttack(i32 targetPxX, i32 targetPxY) {
 
 RVA(0x0005b6f0, 0xb5)
 CGrunt* CGrunt::TryAttackRememberedTarget(b32 requireTargetAtTile) {
-    if (m_attackTarget.m_playerIndex == -1 || m_attackTarget.m_unitIndex == -1) {
+    if (m_attackTarget.m_x == -1 || m_attackTarget.m_y == -1) {
         return NULL;
     }
 
-    CGrunt* target = m_triggerMgr->UnitAt(m_attackTarget.m_playerIndex, m_attackTarget.m_unitIndex);
+    CGrunt* target = m_triggerMgr->UnitAt(m_attackTarget.m_x, m_attackTarget.m_y);
     if (target != NULL && target->IsEntranceCommitted() != false) {
         if (requireTargetAtTile != false && !IsGruntAtSavedScreenPos(target)) {
             return NULL;
@@ -751,8 +751,8 @@ CGrunt* CGrunt::TryAttackRememberedTarget(b32 requireTargetAtTile) {
                 target->GetSpriteObject()->m_screenY
             )) {
             AttackGrunt(
-                m_attackTarget.m_playerIndex,
-                m_attackTarget.m_unitIndex,
+                m_attackTarget.m_x,
+                m_attackTarget.m_y,
                 target->GetSpriteObject()->m_screenX,
                 target->GetSpriteObject()->m_screenY
             );

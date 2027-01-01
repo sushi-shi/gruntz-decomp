@@ -179,8 +179,8 @@ CGrunt::CGrunt(CDynamic* owner) : CMovingLogic(owner), CWapX(owner) {
     m_wwdObject->m_attackTypeMask = WWD_OBJECT_TYPE_GENERIC;
     m_playerIndex = -1;
     m_unitIndex = -1;
-    m_attackTarget.m_playerIndex = -1;
-    m_attackTarget.m_unitIndex = -1;
+    m_attackTarget.m_x = -1;
+    m_attackTarget.m_y = -1;
     m_warpstoneAnchorIndex = 0;
     m_activePickupType = PICKUP_NONE;
     m_carriedToyType = PICKUP_NONE;

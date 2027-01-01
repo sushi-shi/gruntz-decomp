@@ -489,7 +489,7 @@ public:
     PickupType m_colorIndex;
     i32 m_savedColorIndex;
     b32 m_entranceCommitted;
-    GruntIdentity m_attackTarget;
+    Coord m_attackTarget;
     Coord m_attackTargetPx;
     i32 m_reserved210;
     i32 m_struckPose;

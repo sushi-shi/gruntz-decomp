@@ -1308,16 +1308,15 @@ i32 CGrunt::AttackIdle() {
     if (m_stamina >= STAMINA_FULL) {
         if (m_attackQueued != false) {
             m_attackQueued = false;
-            CGrunt* target =
-                m_triggerMgr->UnitAt(m_attackTarget.m_playerIndex, m_attackTarget.m_unitIndex);
+            CGrunt* target = m_triggerMgr->UnitAt(m_attackTarget.m_x, m_attackTarget.m_y);
             if (target != NULL && target->IsEntranceCommitted() != false) {
                 if (IsPtInToolAA(
                         target->GetSpriteObject()->m_screenX,
                         target->GetSpriteObject()->m_screenY
                     )) {
                     AttackGrunt(
-                        m_attackTarget.m_playerIndex,
-                        m_attackTarget.m_unitIndex,
+                        m_attackTarget.m_x,
+                        m_attackTarget.m_y,
                         target->GetSpriteObject()->m_screenX,
                         target->GetSpriteObject()->m_screenY
                     );
@@ -1478,8 +1477,7 @@ i32 CGrunt::Attack() {
             }
             default: {
 
-                CGrunt* target =
-                    m_triggerMgr->UnitAt(m_attackTarget.m_playerIndex, m_attackTarget.m_unitIndex);
+                CGrunt* target = m_triggerMgr->UnitAt(m_attackTarget.m_x, m_attackTarget.m_y);
                 if (target != NULL) {
                     target->SetStruck(
                         m_activePickupType,
@@ -1497,7 +1495,7 @@ i32 CGrunt::Attack() {
                             m_playerIndex,
                             m_unitIndex,
                             DEATH_EXPLODE,
-                            m_attackTarget.m_playerIndex
+                            m_attackTarget.m_x
                         );
                         return 0;
                     }
