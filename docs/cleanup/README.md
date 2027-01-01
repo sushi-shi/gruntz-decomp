@@ -64,11 +64,18 @@ gruntz verify globals --gate           # exit 1 when the list is out of step
 - regenerates every mechanical column;
 - adds a row for each new item, with verdict `pending` or `auto:<reason>`;
 - drops a row whose item is gone, and prints it when it carried a verdict;
+- gives a renamed item's row its new key with the verdict and the note, and
+  puts `renamed from <old>.` in front of the note
+  ([renames](#renames-keep-the-review));
 - reopens a reviewed row whose fingerprint changed: the verdict returns to the
   tool's verdict and the note becomes
   `reopened (was <verdict>; changed: <columns>) <old note>`;
 - rewrites a `pending` or `auto:` verdict whenever the tool's own verdict for
   the row changes. A reviewer's verdict is never replaced without reopening.
+
+The report prints the first eight keys of each kind and writes every new,
+vanished, renamed, reopened and undecided one to
+`build/gen/reviews/<list>-changes.tsv`.
 
 `--gate` fails on a missing row, a vanished row, a reviewed row whose
 fingerprint changed, a stale mechanical row, a changed machine verdict, and a
@@ -80,6 +87,40 @@ file is fingerprinted by its basename, so moving a directory reopens nothing
 and moving an item to another file reopens it. Columns outside the fingerprint
 (use counts, evidence text, candidate names) are refreshed without reopening.
 
+### Renames keep the review
+
+All three lists key their rows by name; the keys of the bare-number list hold
+the names of files, classes, functions, parameter types and locals. A rename
+makes one key vanish and another appear, and the tool has to know that they
+are one item:
+
+```sh
+gruntz verify names --extend-ledger                        # renames from the source diff
+gruntz verify names --extend-ledger --renames-since main   # ... against another revision
+gruntz verify names --extend-ledger --rename CFoo::m_a=CFoo::m_b --rename A.cpp=B.cpp
+gruntz verify constants --extend-ledger --renames FILE     # lines `old<TAB>new`, keys or names
+```
+
+- **Without an option** it reads `git diff -B -M` of `src/` and `include/`
+  against the last commit that wrote the list, uncommitted changes included:
+  renamed files with their units, and identifiers that replace another one in the same place of
+  a changed line. Give `git mv` a file you rename, or git does not see the pair.
+- **The verdicts help**: a vanished row with `rename:<new>` names its new row.
+- **A pair is made only when the new key has just appeared** and no other key
+  fits as well, so a word renamed in one class and not in another does no harm,
+  and a name that one class gives up and another takes is followed.
+  An `undecided` line names the keys it could not choose between; say which
+  with `--rename` or `--renames`.
+- In the bare-number list a function whose **parameter types** changed keeps
+  the rows of its locals and arguments when the match is unique.
+
+What changed only by the same renames (the owner's file, a type in a decorated
+name, the definition text) reopens nothing. Any other changed fact reopens the
+renamed row as it would the old one. A carried-out `rename:<new>` of the names
+list becomes `keep`, or `auto:<provenance>` when the new name is proven; a
+`rename` of the globals list whose note names the new name becomes `ok`. A row
+that got another name than its verdict asked for reopens.
+
 The lists parse every translation unit through
 `build/clangd/compile_commands.json`. A database written for another checkout
 lends only its flags; the unit list comes from `config/units.toml`, and the
@@ -89,7 +130,7 @@ tool prints each file the two disagree on. The parse is cached under
 ## Globals
 
 `key` is the retail address of a `DATA()`-pinned datum, otherwise
-`<file>:<qualified name>`. Renaming a pinned global keeps its row.
+`<file>:<qualified name>`. A pinned global keeps its key under a new name.
 
 | column | meaning |
 | :-- | :-- |
@@ -161,8 +202,7 @@ forward.
 
 Fingerprint: `kind`, the owner's basename, `provenance`, `flags`; a changed
 `thunk` does not reopen a row. Verdicts:
-`proven`, `keep`, `rename:<new>`, `todo`. When a `rename:<new>` row vanishes
-and `<new>` appears, the new row's note says which rename made it.
+`proven`, `keep`, `rename:<new>`, `todo`.
 
 ### Retail tests function names and signatures
 

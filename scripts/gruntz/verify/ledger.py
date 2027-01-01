@@ -14,6 +14,11 @@ verdict goes back to the machine verdict and the note records the old one.
 A machine verdict is `pending` or `auto:<reason>`; the tool rewrites those
 freely, a reviewer's verdict only by reopening.
 
+A renamed item keeps its review: `gruntz.verify.ledger_renames` says which new
+row is which vanished one, and the new row takes the verdict and the note, with
+"renamed from <old>" in front. A fact that changed only by the same renames
+reopens nothing.
+
     merge(spec, committed, current)   the list as it should be now
     check(spec, committed, current)   why the committed list is out of step
 """
@@ -28,7 +33,7 @@ from pathlib import Path
 from typing import Callable
 
 from gruntz.core import tsv
-from gruntz.core.paths import REPO
+from gruntz.core.paths import BUILD, REPO
 
 PENDING = "pending"
 AUTO = "auto:"
@@ -39,6 +44,7 @@ FINGERPRINT, VERDICT, NOTE = "fingerprint", "verdict", "note"
 #: what a current row carries beside its columns
 MACHINE = "_verdict"       # the tool's own verdict: pending or auto:<reason>
 HIDDEN = "_hidden"         # fingerprint material that is not a column
+SPELLED = "_spelled"       # the text HIDDEN is made of, where the row has it
 
 
 @dataclass(frozen=True)
@@ -56,6 +62,15 @@ class Spec:
     file_columns: tuple[str, ...] = ()
     #: fingerprint a column by a coarser value than the one it shows
     coarse: dict = field(default_factory=dict)
+    #: the column a person knows the item by, and whether it names one item
+    label: str = ""
+    label_identifies: bool = False
+    #: a key without what a signature change moves, to find the row again
+    skeleton: Callable[[str], str] | None = None
+    #: a row's SPELLED text -> its HIDDEN material
+    hidden_of: Callable[[str], str] = str
+    #: (old row, renamed row) -> the verdict a carried-out rename leaves, or None
+    settle: Callable[[dict, dict], str | None] = lambda old, new: None
 
     @property
     def columns(self) -> tuple[str, ...]:
@@ -99,7 +114,7 @@ def _mechanical(spec: Spec, new: dict, old: dict | None) -> dict:
     for column in spec.carried:
         if row[column] == UNMEASURED and old is not None and old.get(column):
             row[column] = old[column]
-    row[HIDDEN] = new.get(HIDDEN, "")
+    row.update({name: new[name] for name in (HIDDEN, SPELLED) if name in new})
     return row
 
 
@@ -119,24 +134,58 @@ class Merge:
     reopened: list[tuple[str, str, str]] = field(default_factory=list)
     vanished: list[dict] = field(default_factory=list)
     reclassified: list[tuple[str, str, str]] = field(default_factory=list)
+    #: (old key, new key, the verdict the new row has)
+    carried: list[tuple[str, str, str]] = field(default_factory=list)
+    #: (old key, the new keys it could be)
+    undecided: list[tuple[str, list[str]]] = field(default_factory=list)
 
     @property
     def in_step(self) -> bool:
         return not (self.added or self.reopened or self.vanished
-                    or self.reclassified)
+                    or self.reclassified or self.carried)
 
 
-def merge(spec: Spec, committed: list[dict], current: list[dict]) -> Merge:
-    """The list as the current tree wants it, reviewer columns preserved."""
+def _only_renamed(spec: Spec, old: dict, row: dict, renames) -> bool:
+    """Whether `row` has the facts `old` was reviewed with, but for names: the
+    committed digest is that of today's facts spelled as they were."""
+    facts = {}
+    for column in spec.fingerprinted:
+        coarse = spec.coarse.get(column, lambda value: value)
+        was, now = old.get(column, ""), row.get(column, "")
+        same = column == spec.key or renames.leads(str(coarse(was)), str(coarse(now)))
+        facts[column] = was if same else now
+    texts = [row.get(HIDDEN, "")]
+    if SPELLED in row:
+        texts += [spec.hidden_of(text) for text in renames.earlier(row[SPELLED])]
+    return any(fingerprint(spec, {**facts, HIDDEN: hidden}) == old.get(FINGERPRINT)
+               for hidden in texts)
+
+
+def _another_rename(verdict: str, called: str, now: str) -> bool:
+    """A row that should be renamed has got a name its verdict did not ask for."""
+    from gruntz.verify.ledger_renames import own_name
+    return verdict_head(verdict) == "rename" and own_name(called) != own_name(now)
+
+
+def merge(spec: Spec, committed: list[dict], current: list[dict],
+          renames=None) -> Merge:
+    """The list as the current tree wants it, reviewer columns preserved.
+    `renames` (ledger_renames.Renames) lets a renamed row keep them too."""
     old_rows = {row[spec.key]: row for row in committed}
     result = Merge([])
     seen = set()
+    renamed = {}
+    if renames is not None:
+        from gruntz.verify import ledger_renames
+        fresh = {clean(row[spec.key]): row for row in current}
+        renamed, result.undecided = ledger_renames.pair(spec, old_rows, fresh, renames)
     for new in current:
         key = clean(new[spec.key])
         if key in seen:
             raise ValueError(f"{spec.name}: duplicate row key {key!r}")
         seen.add(key)
-        old = old_rows.pop(key, None)
+        before = renamed.get(key)          # the vanished row this one was
+        old = old_rows.pop(before[spec.key] if before else key, None)
         row = _mechanical(spec, new, old)
         digest = fingerprint(spec, row)
         machine = new.get(MACHINE, PENDING)
@@ -145,17 +194,30 @@ def merge(spec: Spec, committed: list[dict], current: list[dict]) -> Merge:
             result.added.append(key)
         else:
             verdict, note = old.get(VERDICT, PENDING), old.get(NOTE, "")
+            called, now = old.get(spec.label, ""), row.get(spec.label, "")
+            own = before or (renames is not None and spec.label_identifies
+                             and called != now)
             if is_machine(verdict):
                 if verdict != machine:
                     result.reclassified.append((key, verdict, machine))
                 verdict = machine
-            elif old.get(FINGERPRINT, "") != digest:
-                what = _changed(spec, old, row)
+            elif own and (settled := spec.settle(old, {**row, MACHINE: machine})):
+                verdict = settled
+            elif old.get(FINGERPRINT, "") != digest and not (
+                    renames is not None and _only_renamed(spec, old, row, renames)
+                    and not (own and _another_rename(verdict, called, now))):
+                what = _changed(spec, {**old, spec.key: key}, row)
                 result.reopened.append((key, verdict, what))
                 head = f"reopened (was {verdict}; changed: {what})"
                 note = f"{head} {note}".strip()
                 verdict = machine
+            if own:
+                result.carried.append((old[spec.key], key, verdict))
+                if note or not is_machine(verdict):
+                    was = called if called != now else old[spec.key]
+                    note = f"renamed from {was}. {note}".strip()
         row.pop(HIDDEN, None)
+        row.pop(SPELLED, None)
         row[FINGERPRINT], row[VERDICT], row[NOTE] = digest, verdict, clean(note)
         result.rows.append(row)
     result.vanished = list(old_rows.values())
@@ -286,6 +348,8 @@ def add_arguments(parser, noun: str) -> None:
     parser.add_argument("--stats", action="store_true",
                         help="print verdict and check totals of the committed list "
                              "(no scan)")
+    from gruntz.verify import ledger_renames
+    ledger_renames.add_arguments(parser)
 
 
 def print_todo(spec: Spec, rows: list[dict], *, unit: str = "", files=(),
@@ -300,25 +364,63 @@ def print_todo(spec: Spec, rows: list[dict], *, unit: str = "", files=(),
     return 0
 
 
+#: So many keys of each kind are printed; the changes file has all of them.
+SHOWN = 8
+CHANGES = BUILD / "gen/reviews"
+
+
+def write_changes(spec: Spec, merged: Merge, path: Path) -> None:
+    """Every row a merge adds, drops, renames or reopens, one per line."""
+    notes = {row[spec.key]: row[NOTE] for row in merged.rows}
+    verdicts = {row[spec.key]: row[VERDICT] for row in merged.rows}
+    rows = [["new", key, "", verdicts[key], notes[key]] for key in merged.added]
+    rows += [["vanished", row[spec.key], "", row.get(VERDICT, ""), row.get(NOTE, "")]
+             for row in merged.vanished]
+    rows += [["renamed", key, before, verdict, notes[key]]
+             for before, key, verdict in merged.carried]
+    rows += [["reopened", key, "", verdict, notes[key]]
+             for key, verdict, _what in merged.reopened]
+    rows += [["undecided", before, " or ".join(keys), "", ""]
+             for before, keys in merged.undecided]
+    rows += [["machine verdict", key, was, now, notes[key]]
+             for key, was, now in merged.reclassified]
+    tsv.write(path, [f"# gruntz verify {spec.name}: how the tree differs from "
+                     f"{_relative(spec.path)}.",
+                     "# before: the old key of a renamed row, the possible keys of an "
+                     "undecided one, the old machine verdict."],
+              ["change", "key", "before", "verdict", "note"], rows)
+
+
 def report(spec: Spec, committed: list[dict], current: list[dict], *,
            extend: bool, gate: bool, flags: Callable | None = None,
-           report_path: Path | None = None) -> int:
-    """Shared tail of the scanning modes: report, --extend-ledger, --gate."""
-    merged = merge(spec, committed, current)
+           report_path: Path | None = None, renames=None) -> int:
+    """Shared tail of the scanning modes: report, --extend-ledger, --gate. The
+    gate judges the committed list as it is, so it takes no renames."""
+    merged = merge(spec, committed, current, None if gate else renames)
     tag = f"[{spec.name}]"
     if report_path is not None:
         tsv.write(report_path, list(spec.banner), list(spec.columns), merged.rows)
     for line in stats_lines(spec, merged.rows, flags):
         print(line)
     print(f"{tag} against {_relative(spec.path)}: {len(merged.added)} new, "
-          f"{len(merged.vanished)} vanished, {len(merged.reopened)} to reopen, "
+          f"{len(merged.vanished)} vanished, {len(merged.carried)} renamed, "
+          f"{len(merged.reopened)} to reopen, "
           f"{len(merged.reclassified)} machine verdict(s) changed")
-    for key in merged.added[:8]:
+    for key in merged.added[:SHOWN]:
         print(f"   new       {key}")
-    for row in merged.vanished[:8]:
+    for row in merged.vanished[:SHOWN]:
         print(f"   vanished  {row[spec.key]}  (verdict {row.get(VERDICT, '')})")
-    for key, verdict, what in merged.reopened[:8]:
+    for before, key, verdict in merged.carried[:SHOWN]:
+        print(f"   renamed   {before} -> {key}  (verdict {verdict})")
+    for key, verdict, what in merged.reopened[:SHOWN]:
         print(f"   reopen    {key}  (was {verdict}; changed: {what})")
+    for before, keys in merged.undecided[:SHOWN]:
+        print(f"   undecided {before}: {' or '.join(keys)}; say which with --renames")
+    if not gate and not merged.in_step:
+        changes = CHANGES / f"{spec.name}-changes.tsv"
+        write_changes(spec, merged, changes)
+        print(f"{tag} all of them, not only the first {SHOWN} of a kind: "
+              f"{_relative(changes)}")
     if extend:
         changed = save(spec, merged.rows)
         reviewed = [row for row in merged.vanished

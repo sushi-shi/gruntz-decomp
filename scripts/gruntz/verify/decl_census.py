@@ -63,6 +63,11 @@ def is_header(path: str) -> bool:
     return path.endswith(HEADER_SUFFIXES)
 
 
+#: A definition's text is kept as it is up to this length; the digest stands for
+#: a longer one (a table of numbers).
+TEXT_LIMIT = 4096
+
+
 def text_digest(text: str) -> str:
     return hashlib.sha1(text.encode("utf-8", "replace")).hexdigest()[:12]
 
@@ -318,7 +323,10 @@ def _scan_tu(payload):
                 facts["owner"] = qualified(parent).rsplit(parent.spelling, 1)[0] \
                     + parent.displayname
         if definition:
-            facts["text"] = text_digest(source_text(node))
+            text = source_text(node)
+            facts["text"] = text_digest(text)
+            if len(text) <= TEXT_LIMIT:
+                facts["spelled"] = text
             literal = string_value(node)
             if literal is not None:
                 facts["string"] = literal

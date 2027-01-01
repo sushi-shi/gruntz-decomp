@@ -1042,6 +1042,8 @@ def main(argv=None) -> int:
                              "(path or basename)")
     parser.add_argument("--stats", action="store_true",
                         help="print verdict totals of the review list (no scan)")
+    from gruntz.verify import ledger_renames
+    ledger_renames.add_arguments(parser)
     args = parser.parse_args(argv)
     if args.ledger or args.extend_ledger or args.todo or args.stats:
         from gruntz.verify import constants_ledger
@@ -1049,7 +1051,7 @@ def main(argv=None) -> int:
             return constants_ledger.print_stats()
         if args.todo:
             return constants_ledger.print_todo(unit=args.unit, file=args.file)
-        return constants_ledger.run(jobs=max(1, args.jobs),
+        return constants_ledger.run(args, jobs=max(1, args.jobs),
                                     extend=args.extend_ledger, gate=args.gate,
                                     sites_report=not args.no_report)
 

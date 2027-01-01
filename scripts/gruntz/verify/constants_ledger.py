@@ -47,7 +47,7 @@ from pathlib import Path
 
 from gruntz.core import tsv
 from gruntz.core.paths import BUILD, CONFIG, REPO
-from gruntz.verify import census, ledger
+from gruntz.verify import census, ledger, ledger_renames
 
 LEDGER = CONFIG / "reviews/constants.tsv"
 REPORT = BUILD / "gen/reviews/constants.tsv"
@@ -64,6 +64,17 @@ def bucket(count) -> str:
         return str(count)
     low = 1 << (count.bit_length() - 1)
     return f"{low}-{2 * low - 1}"
+
+
+#: A function of a USR up to its name, the encoded parameters, and the local or
+#: the argument behind them.
+_SIGNATURE = re.compile(r"(@F@[^@#/:]+)#.*#(?:\d+|S)?(?=$|[@/:])")
+
+
+def skeleton(key: str) -> str:
+    """A key without the parameter types of its function: it is what stays when
+    a signature changes."""
+    return _SIGNATURE.sub(r"\1#", key)
 
 
 SPEC = ledger.Spec(
@@ -85,6 +96,8 @@ SPEC = ledger.Spec(
     hidden_label="values",
     file_columns=("owner",),
     coarse={"sites": bucket},
+    label="destination",
+    skeleton=skeleton,
 )
 
 _USR_OFFSET = re.compile(r"(c:[^@#/:]+\.\w+)@\d+@")
@@ -300,9 +313,11 @@ def print_todo(*, unit: str, file: str) -> int:
               "candidates", "note"))
 
 
-def run(*, jobs: int, extend: bool, gate: bool, sites_report: bool = True) -> int:
+def run(args, *, jobs: int, extend: bool, gate: bool, sites_report: bool = True) -> int:
+    """`args` holds the rename arguments of ledger_renames."""
     try:
         committed = ledger.load(SPEC)
+        renames = ledger_renames.from_arguments(SPEC.path, args)
         sites, named, enums, errors = collect(jobs=jobs)
     except (FileNotFoundError, RuntimeError, ValueError) as exc:
         print(f"[constants] FATAL: {exc}")
@@ -318,4 +333,5 @@ def run(*, jobs: int, extend: bool, gate: bool, sites_report: bool = True) -> in
         print(f"[constants] sites: {SITES.relative_to(REPO)}", file=sys.stderr)
     return ledger.report(SPEC, committed, rows, extend=extend, gate=gate,
                          flags=flag_lines,
-                         report_path=None if extend else REPORT)
+                         report_path=None if extend else REPORT,
+                         renames=renames)

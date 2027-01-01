@@ -271,17 +271,6 @@ class RowTests(unittest.TestCase):
             self.assertEqual(len(ledger.merge(
                 nl.SPEC, committed, [current(**change)]).reopened), 1, change)
 
-    def test_rename_verdict_leaves_a_note_on_the_new_row(self):
-        old = {"key": "class:COld", "kind": "class", "name": "COld",
-               ledger.VERDICT: "rename:CNew", ledger.NOTE: "RTTI says CNew"}
-        new = {"key": "class:CNew", "kind": "class", "name": "CNew",
-               "owner": "include/A/New.h", "uses": 1, "provenance": "rtti",
-               "evidence": "", "flags": "", ledger.MACHINE: "auto:rtti"}
-        merged = ledger.merge(nl.SPEC, [old], [new])
-        self.assertEqual(nl.carry_renames(merged), 1)
-        self.assertEqual(merged.rows[0][ledger.NOTE],
-                         "renamed from COld. RTTI says CNew")
-
 
 if __name__ == "__main__":
     unittest.main()

@@ -55,8 +55,9 @@ from pathlib import Path
 from typing import NamedTuple
 
 from gruntz.core.paths import BUILD, CONFIG, REPO, retail_exe
-from gruntz.verify import ledger
+from gruntz.verify import ledger, ledger_renames
 from gruntz.verify.decl_census import Census, cached_census, is_header
+from gruntz.verify.ledger_renames import own_name
 from gruntz.verify.srcscan import blank_comments
 
 LEDGER = CONFIG / "reviews/names.tsv"
@@ -72,6 +73,20 @@ PROVENANCES = ("rtti", "string", "lineage", "sdk", "library", "editor",
 WORD = "word in: "
 MEMBER_KINDS = ("method", "field", "enumerator", "global")
 RECORD_KINDS = ("class", "struct", "union")
+
+def settle(old: dict, row: dict) -> str | None:
+    """The verdict of a row whose `rename:<new>` has been carried out: `keep`,
+    the name is the reviewer's choice. None when the row got another name, or
+    when the tool has something new to say about this one."""
+    head, _, new = old.get(ledger.VERDICT, "").partition(":")
+    if head != "rename" or own_name(row["name"]) != own_name(new):
+        return None
+    if row[ledger.MACHINE] != ledger.PENDING:
+        return row[ledger.MACHINE]         # the new name is a proven one
+    more = set(filter(None, row["flags"].split(","))) \
+        - set(filter(None, old.get("flags", "").split(",")))
+    return None if more else "keep"
+
 
 SPEC = ledger.Spec(
     name="names",
@@ -94,6 +109,9 @@ SPEC = ledger.Spec(
     hidden_label="identity",
     file_columns=("owner",),
     coarse={"owner": lambda value: Path(value).name},
+    label="name",
+    label_identifies=True,
+    settle=settle,
 )
 
 
@@ -574,26 +592,6 @@ def build_rows(census: Census, oracles: Oracles, files: list[str]) -> list[dict]
     return rows
 
 
-def carry_renames(merged: ledger.Merge) -> int:
-    """Note on a new row that a reviewed `rename:<new>` produced it."""
-    by_name = defaultdict(list)
-    added = set(merged.added)
-    for row in merged.rows:
-        if row["key"] in added:
-            by_name[row["kind"], row["name"].rsplit("::", 1)[-1]].append(row)
-    carried = 0
-    for old in merged.vanished:
-        verdict = old.get(ledger.VERDICT, "")
-        if not verdict.startswith("rename:"):
-            continue
-        for row in by_name.get((old["kind"], verdict[len("rename:"):]), ()):
-            if not row[ledger.NOTE]:
-                row[ledger.NOTE] = ledger.clean(
-                    f"renamed from {old['name']}. {old.get(ledger.NOTE, '')}")
-                carried += 1
-    return carried
-
-
 def flag_lines(rows: list[dict]) -> list[str]:
     lines = ["  provenance: " + ", ".join(
         f"{name} {count}" for name, count in
@@ -638,6 +636,7 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     try:
         committed = ledger.load(SPEC)
+        renames = ledger_renames.from_arguments(SPEC.path, args)
     except ValueError as exc:
         print(f"[names] FATAL: {exc}")
         return 2
@@ -665,18 +664,10 @@ def main(argv=None) -> int:
             print(f"   {error}")
         print(f"[names] FATAL: {len(census.errors)} census error(s)")
         return 2
-    if args.extend_ledger:
-        merged = ledger.merge(SPEC, committed, rows)
-        if carry_renames(merged):
-            notes = {row["key"]: row[ledger.NOTE] for row in merged.rows
-                     if row[ledger.NOTE]}
-            added = set(merged.added)
-            for row in rows:
-                if row["key"] in added and row["key"] in notes:
-                    row[ledger.NOTE] = notes[row["key"]]
     return ledger.report(SPEC, committed, rows, extend=args.extend_ledger,
                          gate=args.gate, flags=flag_lines,
-                         report_path=None if args.extend_ledger else REPORT)
+                         report_path=None if args.extend_ledger else REPORT,
+                         renames=renames)
 
 
 if __name__ == "__main__":

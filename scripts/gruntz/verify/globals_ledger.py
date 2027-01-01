@@ -41,13 +41,22 @@ from pathlib import Path
 from typing import NamedTuple
 
 from gruntz.core.paths import BUILD, CONFIG
-from gruntz.verify import ledger
-from gruntz.verify.decl_census import Census, Decl, cached_census, is_header
+from gruntz.verify import ledger, ledger_renames
+from gruntz.verify.decl_census import (Census, Decl, cached_census, is_header,
+                                       text_digest)
 
 LEDGER = CONFIG / "reviews/globals.tsv"
 REPORT = BUILD / "gen/reviews/globals.tsv"
 LINK_SYMBOLS = BUILD / "link-segments/symbols.tsv"
 NO_ADDRESS = "-"
+
+#: Between the definition texts of one row.
+TEXTS = "\x1e"
+
+
+def text_digests(texts) -> str:
+    return ";".join(text_digest(text) for text in texts)
+
 
 SPEC = ledger.Spec(
     name="globals",
@@ -73,7 +82,19 @@ SPEC = ledger.Spec(
     file_columns=("file", "headers"),
     coarse={"file": lambda value: ledger_basenames(value),
             "headers": lambda value: ledger_basenames(value)},
+    label="name",
+    label_identifies=True,
+    hidden_of=lambda text: text_digests(text.split(TEXTS)),
+    settle=lambda old, row: settle(old, row),
 )
+
+
+def settle(old: dict, row: dict) -> str | None:
+    """`ok` for a row that has got the name its `rename` verdict's note asks
+    for; None for any other."""
+    wanted = re.findall(r"\w+", old.get(ledger.NOTE, ""))
+    return "ok" if old.get(ledger.VERDICT) == "rename" \
+        and ledger_renames.own_name(row["name"]) in wanted else None
 
 
 def ledger_basenames(value: str) -> str:
@@ -378,6 +399,9 @@ def build_rows(census: Census, retail: Retail, units: dict) -> list[dict]:
             ledger.MACHINE: ledger.PENDING,
             ledger.HIDDEN: ";".join(site.fact("text") for site in definitions),
         })
+        if definitions and all(site.fact("spelled") for site in definitions):
+            rows[-1][ledger.SPELLED] = TEXTS.join(
+                site.fact("spelled") for site in definitions)
     bad = _out_of_order(ordering)
     for row in rows:
         if row["key"] in bad and row["order"] == "ok":
@@ -446,6 +470,7 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     try:
         committed = ledger.load(SPEC)
+        renames = ledger_renames.from_arguments(SPEC.path, args)
     except ValueError as exc:
         print(f"[globals] FATAL: {exc}")
         return 2
@@ -468,7 +493,8 @@ def main(argv=None) -> int:
         return 2
     return ledger.report(SPEC, committed, rows, extend=args.extend_ledger,
                          gate=args.gate, flags=flag_lines,
-                         report_path=None if args.extend_ledger else REPORT)
+                         report_path=None if args.extend_ledger else REPORT,
+                         renames=renames)
 
 
 if __name__ == "__main__":
