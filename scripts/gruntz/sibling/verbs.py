@@ -35,10 +35,10 @@ def _reference() -> Program:
 def _configured(args):
     """(builds, {key: path}); problems are printed, never raised."""
     try:
-        builds = cfg.load()
+        builds, search = cfg.load(), cfg.roots(args.root)
     except cfg.ConfigError as e:
         raise Unavailable(str(e)) from e
-    found, problems = cfg.find(builds, cfg.roots(args.root),
+    found, problems = cfg.find(builds, search,
                                rescan=getattr(args, "rescan", False))
     _err(*problems)
     return builds, found

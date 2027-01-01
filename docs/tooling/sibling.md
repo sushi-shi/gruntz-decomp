@@ -17,12 +17,19 @@ retail's shows which of the two it resembles.
 
 The programs are not in the repository. `config/siblings.toml` lists each
 build by sha256, with a key, family (`gruntz`, `claw`, `medieval`), link date,
-file name and size. The files are searched under a root you name:
+file name and size. The files are searched under a root you name once:
 
 ```sh
-export GRUNTZ_SIBLINGS=/path/to/monolith-binaries   # several roots: a:b
-gruntz sibling status                               # or --root DIR per call
+gruntz sibling --set-root /path/to/monolith-binaries   # repeat it for several
+gruntz sibling status
 ```
+
+`--set-root` writes `sibling_roots` into `gruntz/local.toml` of the
+repository's git directory. That file is shared by every worktree and never
+tracked; no tracked file holds a path of a machine. `$GRUNTZ_SIBLINGS`
+(several roots: `a:b`) goes before it, and `--root DIR` before both. `gruntz
+sibling root` prints the root in use, for a shell: `ls "$(gruntz sibling
+root)/github"`.
 
 `status` lists every configured build as found or missing. A root is walked
 once; every file whose size equals a configured size is hashed, and the result
@@ -38,6 +45,7 @@ always retail (`build/exe/GRUNTZ.EXE`) and is not listed.
 
 | verb | answers |
 | :-- | :-- |
+| `gruntz sibling root` | the root(s) in use |
 | `gruntz sibling status [--rescan]` | which configured builds were found |
 | `gruntz sibling find <rva\|mangled-name>` | one retail function across every build |
 | `gruntz sibling census [--unmatched] [--tsv PATH]` | every labelled function (or only MAX < 100) across every build, and the counts per build |

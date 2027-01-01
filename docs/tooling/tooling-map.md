@@ -306,6 +306,7 @@ two; see [source export](clean-source.md).
 
 | verb | module | what it does |
 | :-- | :-- | :-- |
+| `gruntz sibling --set-root DIR` | `gruntz.core.local` | record this machine's folder of other builds in `.git/gruntz/local.toml`, for every worktree ([sibling builds](sibling.md)) |
 | `gruntz sema rva\|disasm\|dump\|xref\|strings\|vtable\|class\|map\|match` | `gruntz.sema.*` | the retail-image navigator; assembly only, never a decompile |
 | `gruntz lsp refs\|hover\|rename\|index` | `gruntz.lsp.*` | clangd-backed, USR-exact source navigation and bulk member rename |
 | `gruntz sibling status\|find\|census\|diff\|check` | `gruntz.sibling.*` | retail's functions against the other builds we hold (demos, 1.01, Europe, Poland, Claw, Get Medieval): where a function is unchanged, where a Gruntz build holds another version and how it differs, and which builds contain our compiled bytes ([sibling builds](sibling.md)) |

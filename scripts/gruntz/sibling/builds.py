@@ -1,8 +1,10 @@
 """gruntz.sibling.builds - the configured builds and where their files are.
 
 `config/siblings.toml` names each build by sha256; no path is stored in the
-repo. The files are looked up under the roots given by `--root` or the
-`GRUNTZ_SIBLINGS` environment variable (several roots separated like PATH).
+repo. The files are looked up under the roots given by `--root`, by the
+`GRUNTZ_SIBLINGS` environment variable (several roots separated like PATH), or
+by this machine's settings file (gruntz.core.local), which `gruntz sibling
+--set-root DIR` writes once for every worktree.
 A root is walked once: every file whose size equals a configured build's is
 hashed and the result kept in build/sibling/index.json. `--rescan` walks
 again; without it a file added to a root later is not seen.
@@ -17,11 +19,13 @@ import tomllib
 from pathlib import Path
 from typing import NamedTuple
 
+from gruntz.core import local
 from gruntz.core.paths import BUILD, CONFIG
 
 CONFIG_FILE = CONFIG / "siblings.toml"
 INDEX = BUILD / "sibling/index.json"
 ENV = "GRUNTZ_SIBLINGS"
+SETTING = "sibling_roots"
 FAMILIES = ("gruntz", "claw", "medieval")
 
 
@@ -63,9 +67,27 @@ def load(path: Path = CONFIG_FILE) -> list[Build]:
 
 
 def roots(option: list[str] | None = None) -> list[Path]:
-    """The roots to search: `--root` values, else $GRUNTZ_SIBLINGS."""
+    """The roots to search: `--root` values, else $GRUNTZ_SIBLINGS, else the
+    recorded ones."""
     raw = option or [p for p in os.environ.get(ENV, "").split(os.pathsep) if p]
+    if not raw:
+        try:
+            raw = local.load().get(SETTING, [])
+        except ValueError as error:
+            raise ConfigError(str(error)) from None
     return [Path(p).expanduser() for p in raw]
+
+
+def set_roots(folders: list[str]) -> Path:
+    """Record the roots for every worktree; the file they went into."""
+    paths = [Path(folder).expanduser().resolve() for folder in folders]
+    for folder in paths:
+        if not folder.is_dir():
+            raise ConfigError(f"{folder} is not a directory")
+    try:
+        return local.save(SETTING, [str(folder) for folder in paths])
+    except ValueError as error:
+        raise ConfigError(str(error)) from None
 
 
 def _sha256(path: Path) -> str:
@@ -117,7 +139,8 @@ def find(builds: list[Build], search: list[Path],
     """
     problems: list[str] = []
     if not search:
-        return {}, [f"no sibling root: set ${ENV} or pass --root DIR"]
+        return {}, ["no sibling root: run `gruntz sibling --set-root DIR` once "
+                    f"(or set ${ENV}, or pass --root DIR)"]
     try:
         index = json.loads(INDEX.read_text())
     except (OSError, ValueError):

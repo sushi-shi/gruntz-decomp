@@ -1,10 +1,13 @@
 from __future__ import annotations
 
+import os
 import struct
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
+from gruntz.core import local
 from gruntz.sibling import builds
 from gruntz.sibling.image import ImageError, Program
 from gruntz.sibling.objects import object_functions
@@ -226,13 +229,35 @@ class BuildsTests(unittest.TestCase):
 
     def test_missing_root_is_a_message(self):
         loaded = builds.load(self.config)
-        self.assertEqual(builds.find(loaded, []),
-                         ({}, ["no sibling root: set $GRUNTZ_SIBLINGS or pass "
-                               "--root DIR"]))
+        found, problems = builds.find(loaded, [])
+        self.assertEqual(found, {})
+        self.assertIn("gruntz sibling --set-root DIR", problems[0])
         found, problems = builds.find(loaded, [self.dir / "nowhere"])
         self.assertEqual(found, {})
         self.assertEqual(len(problems), 1)
         self.assertIn("is not a directory", problems[0])
+
+    def test_a_recorded_root_is_the_last_resort(self):
+        setting = self.dir / "shared/local.toml"
+        with mock.patch.object(local, "path", lambda: setting), \
+                mock.patch.dict(os.environ):
+            os.environ.pop(builds.ENV, None)
+            self.assertEqual(builds.roots(), [])
+            setting.parent.mkdir()
+            setting.write_text('other = "kept"\n')
+            self.assertEqual(builds.set_roots([str(self.root)]), setting)
+            self.assertEqual(local.load(), {"other": "kept",
+                                            "sibling_roots": [str(self.root.resolve())]})
+            self.assertEqual(builds.roots(), [self.root.resolve()])
+            os.environ[builds.ENV] = f"/a{os.pathsep}/b"
+            self.assertEqual(builds.roots(), [Path("/a"), Path("/b")])
+            self.assertEqual(builds.roots(["/c"]), [Path("/c")])
+            with self.assertRaises(builds.ConfigError):
+                builds.set_roots([str(self.dir / "nowhere")])
+            del os.environ[builds.ENV]
+            setting.write_text("not toml")
+            with self.assertRaises(builds.ConfigError):
+                builds.roots()
 
     def test_index_is_reused_until_rescan_or_a_file_changes(self):
         loaded = builds.load(self.config)

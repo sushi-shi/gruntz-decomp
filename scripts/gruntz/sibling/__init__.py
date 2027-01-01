@@ -1,5 +1,11 @@
 """gruntz.sibling - compare retail's functions with the other builds we hold.
 
+    gruntz sibling --set-root DIR
+        Record where the build files are, once for every worktree.
+
+    gruntz sibling root
+        Print the recorded folder(s), for a script.
+
     gruntz sibling status [--rescan]
         Which builds of config/siblings.toml were found under the root.
 
@@ -18,8 +24,8 @@
     gruntz sibling check <unit> [--function NAME]
         Which builds contain the bytes OUR object for that unit compiles to.
 
-The build files live outside the repo: pass --root DIR or set
-$GRUNTZ_SIBLINGS. They are read as data and never executed. Usage and limits:
+The build files live outside the repo: --root DIR, $GRUNTZ_SIBLINGS or the
+recorded folder, in this order. They are read as data and never executed. Usage and limits:
 docs/tooling/sibling.md.
 
 rc: 0 answered, 1 answered with a difference (a build is missing, a function
@@ -27,6 +33,8 @@ differs), 2 a prerequisite is missing.
 """
 
 from __future__ import annotations
+
+import sys
 
 
 def main(argv=None) -> int:
@@ -38,7 +46,8 @@ def main(argv=None) -> int:
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--root", action="append",
                         help="folder holding the build files (repeatable; "
-                             "default: $GRUNTZ_SIBLINGS)")
+                             "default: $GRUNTZ_SIBLINGS, else the folder "
+                             "--set-root recorded)")
     common.add_argument("--rescan", action="store_true",
                         help="walk the root again instead of using the index")
     tabled = argparse.ArgumentParser(add_help=False)
@@ -46,7 +55,12 @@ def main(argv=None) -> int:
                         help="builds compared in parallel (default 8)")
     tabled.add_argument("--refresh", action="store_true",
                         help="recompute the cached tables")
-    sub = ap.add_subparsers(dest="verb", required=True)
+    ap.add_argument("--set-root", action="append", metavar="DIR",
+                    help="record the folder that holds the build files in the "
+                         "repository's git directory, for every worktree "
+                         "(repeatable)")
+    sub = ap.add_subparsers(dest="verb")
+    sub.add_parser("root", parents=[common], help="print the folder(s) in use")
 
     sub.add_parser("status", parents=[common],
                    help="which configured builds were found")
@@ -81,6 +95,23 @@ def main(argv=None) -> int:
                    help="fewest fixed bytes worth searching (default 24)")
 
     args = ap.parse_args(argv)
+    if args.set_root or args.verb in (None, "root"):
+        if args.verb is None and not args.set_root:
+            ap.error("name a verb, or --set-root DIR")
+        from gruntz.sibling import builds
+        try:
+            if args.set_root:
+                print(f"[sibling] recorded in {builds.set_roots(args.set_root)}")
+            if args.verb == "root":
+                found = builds.roots(args.root)
+                print("\n".join(map(str, found)) or builds.find([], [])[1][0],
+                      file=sys.stdout if found else sys.stderr)
+                return 0 if found else 2
+        except builds.ConfigError as error:
+            print(f"[sibling] {error}", file=sys.stderr)
+            return 2
+        if args.verb is None:
+            return 0
     if args.verb == "check" and args.min_bytes is None:
         from gruntz.sibling.mask import MIN_COMPARE
         args.min_bytes = MIN_COMPARE
