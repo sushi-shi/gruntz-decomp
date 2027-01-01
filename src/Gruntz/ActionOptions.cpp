@@ -172,7 +172,6 @@ i32 CActionOptions::Refresh() {
     return 1;
 }
 
-// @early-stop
 RVA(0x000094c0, 0x131)
 i32 CActionOptions::Draw() {
     if (!m_active) {
@@ -183,7 +182,8 @@ i32 CActionOptions::Draw() {
     LONG sy = m_screenY;
     level->WorldToViewport(&sx, &sy);
 
-    CVirtPage* ctx = g_gameReg->World()->GetPageMgr()->GetBackPage();
+    CGruntzMgr* game = g_gameReg;
+    CVirtPage* ctx = game->World()->GetPageMgr()->GetBackPage();
     LevelCoordRect r = g_gameReg->World()->GetLevel()->GetViewportRect();
     m_frame->RenderFrameClipped(ctx, sx, sy, &r, 0);
 
