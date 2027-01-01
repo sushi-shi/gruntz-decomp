@@ -159,6 +159,12 @@ public:
         return GetAnimationActName() != name;
     }
 
+    void ClearCallbacks() {
+        m_deferredCallback = NULL;
+        m_gatedCallback = NULL;
+        m_gatedCallbackCode = IDX(ACT_NONE);
+    }
+
     typedef i32 (CUserLogic::*ActCallback)();
     ActCallback m_deferredCallback;
     ActCallback m_gatedCallback;
@@ -277,9 +283,7 @@ typedef i32 (CUserLogic::*CActHandler)();
     m_object->AddLogicHit("LogicHit");                                                             \
     m_object->AddLogicAttack("LogicAttack");                                                       \
     m_object->AddLogicBump("LogicBump");                                                           \
-    m_deferredCallback = 0;                                                                        \
-    m_gatedCallback = 0;                                                                           \
-    m_gatedCallbackCode = IDX(ACT_NONE);                                                           \
+    ClearCallbacks();                                                                              \
     m_reserved2c = 2;
 
 RVA(0x00058cd0, 0x195)

@@ -84,9 +84,7 @@ i32 CUserLogic::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             m_logicObject = dynamic;
             m_object = static_cast<CSprite*>(dynamic);
             m_logicRecord = dynamic->GetLogicRecord();
-            m_deferredCallback = NULL;
-            m_gatedCallback = NULL;
-            m_gatedCallbackCode = IDX(ACT_NONE);
+            ClearCallbacks();
 
             break;
         }

@@ -40,11 +40,6 @@ public:
 
     i32 SetIdle();
 
-    void SetShade(i32 shadeTableIndex, b32 deleteWhenComplete) {
-        m_shadeTableIndex = shadeTableIndex;
-        m_deleteWhenComplete = deleteWhenComplete;
-    }
-
     i32 m_shadeTableIndex;
     b32 m_deleteWhenComplete;
 };
