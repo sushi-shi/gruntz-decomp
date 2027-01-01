@@ -10,6 +10,7 @@
 #include <Wap/ImageSet.h>
 #include <Wap32/WapObj.h>
 #include <Wwd/WwdPlaneFlags.h>
+#include <Wwd/WwdSpatialMgr.h>
 
 #include <ddraw.h>
 
