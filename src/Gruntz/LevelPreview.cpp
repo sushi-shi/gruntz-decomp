@@ -14,6 +14,7 @@
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntDirStatics.h>
+#include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/PreviewState.h>
 #include <Gruntz/RezSync.h>
@@ -32,35 +33,36 @@
 #include <ddraw.h>
 #include <stdio.h>
 
+GZ_ENUM_CONST_BEGIN(PreviewTiming)
+    PREVIEW_DISPLAY_MS = 60000
+GZ_ENUM_CONST_END(PreviewTiming)
+
 DATA(0x0024c69c)
-b32 g_previewCancelQuits = false;
+b32 g_previewCancelQuits;
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000de030, 0xc2)
-
-i32 CPreviewState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
-
-    if (CState::Init(gameManager, levelIndex, previousStateId) == 0) {
-        return 0;
+b32 CPreviewState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
+    if (!CState::Init(gameManager, levelIndex, previousStateId)) {
+        return false;
     }
     while (ShowCursor(false) >= 0) {
     }
     m_stateResources = m_resourceArchive->GetDirFromPath("STATEZ_PREVIEW");
     if (m_stateResources == NULL) {
-        return 0;
+        return false;
     }
-    if (g_disableAudio == false && g_disableSound == false) {
+    if (!g_disableAudio && !g_disableSound) {
         CRezDir* soundResources = StateResources()->GetDir("SOUNDZ");
         if (soundResources != NULL) {
-            m_world->SoundRegistry()
-                ->LoadFromTree(static_cast<CRezDir*>(soundResources), "PREVIEW", "_");
+            m_world->SoundRegistry()->LoadFromTree(soundResources, "PREVIEW", "_");
         }
     }
     m_currentPreviewName = "PREVIEW0";
     m_nextPreviewIndex = 0;
-    m_mgr->GetGameWindow()->DiscardMessages(WM_KEYDOWN, 0x40);
-    return 1;
+    m_mgr->GetGameWindow()->DiscardMessages(WM_KEYDOWN, 64);
+    return true;
 }
 
 // @dead-code
@@ -78,109 +80,106 @@ void CPreviewState::Term() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000de190, 0x35)
-i32 CPreviewState::OnEnter(i32 unused) {
+b32 CPreviewState::OnEnter(i32 unused) {
     while (ShowCursor(false) >= 0) {
     }
     ShowNextPreviewScreen();
-    m_previewCountdownMs = 60000;
-    return 1;
+    m_previewCountdownMs = PREVIEW_DISPLAY_MS;
+    return true;
 }
 
-// @identity-TODO: owner, ABI, and true result are proven; the command identity is not.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000de1e0, 0x8)
-i32 CPreviewState::OnExit(i32 unused) {
-    return 1;
+b32 CPreviewState::OnExit(i32 unused) {
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000de200, 0x85)
-i32 CPreviewState::OnUpdate() {
+b32 CPreviewState::OnUpdate() {
     IDirectDrawSurface* frontSurface =
         m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->GetDirectDrawSurface();
-    if (frontSurface == NULL || frontSurface->IsLost() != 0) {
-        if (OnRestore() == 0) {
-            m_mgr->ReportError(IDX(IDS_RESTORE_GAME), 0xfa0);
-            return 0;
+    if (frontSurface == NULL || frontSurface->IsLost() != DD_OK) {
+        if (!OnRestore()) {
+            m_mgr->ReportError(IDX(IDS_RESTORE_GAME), 4000);
+            return false;
         }
     }
     m_world->SoundRegistry()->TickVolumeRamps();
     if (static_cast<u32>(g_gameAppFrameDeltaMs) >= m_previewCountdownMs) {
         m_previewCountdownMs = 0;
     } else {
-        m_previewCountdownMs = m_previewCountdownMs - g_gameAppFrameDeltaMs;
+        m_previewCountdownMs -= g_gameAppFrameDeltaMs;
     }
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000de2c0, 0x5c)
-i32 CPreviewState::OnRestore() {
-    if (m_world->GetDisplayBuffers()->RestoreLostSurfaces() == 0) {
-        return 0;
+b32 CPreviewState::OnRestore() {
+    if (!m_world->GetDisplayBuffers()->RestoreLostSurfaces()) {
+        return false;
     }
     while (ShowCursor(false) >= 0) {
     }
-    i32 result = LoadScreen(static_cast<const char*>(m_currentPreviewName), 0, 0, 0, 0, true);
-    FadeSineToBuffer(0x50, 0x3e8, 0, true);
-    return result;
+    b32 presented = LoadScreen(m_currentPreviewName, 0, 0, 0, 0, true);
+    FadeSineToBuffer(80, 1000, 0, true);
+    return presented;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000de340, 0x56)
-i32 CPreviewState::OnRebuild() {
-    if (IsValid() == 0) {
-        return 0;
+b32 CPreviewState::OnRebuild() {
+    if (!IsValid()) {
+        return false;
     }
     while (ShowCursor(false) >= 0) {
     }
-    i32 result = LoadScreen(static_cast<const char*>(m_currentPreviewName), 0, 0, 0, 0, true);
-    FadeSineToBuffer(0x50, 0x3e8, 0, true);
-    return result;
+    b32 presented = LoadScreen(m_currentPreviewName, 0, 0, 0, 0, true);
+    FadeSineToBuffer(80, 1000, 0, true);
+    return presented;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000de3c0, 0x2d)
-i32 CPreviewState::OnKeyDown(i32 virtualKey, long unused) {
+b32 CPreviewState::OnKeyDown(i32 virtualKey, long unused) {
     if (virtualKey == VK_ESCAPE) {
         Cancel();
     }
     if (virtualKey == VK_SPACE || virtualKey == VK_RETURN) {
         ShowNextPreviewScreen();
     }
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000de400, 0xd)
-i32 CPreviewState::OnLButtonDown(u16, i32, i32) {
+b32 CPreviewState::OnLButtonDown(u16, i32, i32) {
     ShowNextPreviewScreen();
-    return 1;
+    return true;
 }
 
 RVA(0x000de420, 0x115)
 void CPreviewState::ShowNextPreviewScreen() {
     char resourceKey[64];
-    i32 previewIndex = m_nextPreviewIndex;
-    m_nextPreviewIndex = previewIndex + 1;
-    sprintf(resourceKey, "PREVIEW%i", previewIndex);
+    sprintf(resourceKey, "PREVIEW%i", m_nextPreviewIndex++);
     m_currentPreviewName = resourceKey;
     sprintf(resourceKey, "\\SCREENZ\\%s", static_cast<const char*>(m_currentPreviewName));
     StateResources()->GetRezFromPath(resourceKey, IMGTAG_XCP);
     b32 failed = false;
-    if (LoadScreen(static_cast<const char*>(m_currentPreviewName), 0, 0, 0, 0, true) == 0) {
+    if (!LoadScreen(m_currentPreviewName, 0, 0, 0, 0, true)) {
         failed = true;
     } else {
         PlayRegistryCueIfElapsed(m_world->SoundRegistry(), "GAME_TELEPORTEROPEN");
-        FadeSineToBuffer(0x50, 0x3e8, 0, true);
+        FadeSineToBuffer(80, 1000, 0, true);
     }
-    m_previewCountdownMs = 60000;
+    m_previewCountdownMs = PREVIEW_DISPLAY_MS;
     if (failed) {
         Cancel();
     }
@@ -192,5 +191,5 @@ void CPreviewState::Cancel() {
         m_mgr->DelayedQuit();
         return;
     }
-    PostMessageA(static_cast<HWND>((m_mgr->GetGameWindow()->GetHwnd())), WM_COMMAND, 0x8027, 0);
+    PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_ATTRACT), 0);
 }

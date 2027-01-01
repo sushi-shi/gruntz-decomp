@@ -1,6 +1,7 @@
 list	key	verdict	note
 globals	0x0021139c	rename	g_pInitLevel: pointer to the one CInitLevel, defined in front of it and read by Play.cpp only
 globals	0x002459b0	ok	renamed g_initLevel; the one CInitLevel, used by InitLevel.cpp only through the function InitLevel and the pointer
+globals	0x0024c69c	ok	fits the .bss order; retail reads it in Cancel only and never writes it, so its linkage shows nowhere; defined without an initializer like its neighbours
 names	file:GruntzMapMgr.h	keep	named for its class
 names	file:GruntzMapMgr.cpp	keep	named for its class
 names	field:CGruntzMapMgr::m_arr	rename:m_exitCells	only MarkExitArea of BrickzLoad.cpp fills it, with the cells around an exit, and empties it again; BrickzLoad.cpp uses it
@@ -246,3 +247,8 @@ names	method:CMapMgr::TileIdAt	keep	tile id kept in a cell
 names	method:CMapMgr::UpdateDiagonals	keep	marks the cells where water may be crossed; body in Brickz.cpp
 names	method:CMapMgr::Load	proven	jump table: fits
 names	method:CMapMgr::Save	proven	jump table: fits
+names	file:LevelPreview.h	keep	an empty header; remove it with its include (see the proposals)
+names	file:LevelPreview.cpp	keep	the preview state, one of the files whose states RTTI names; the class is CPreviewState
+names	global:g_previewCancelQuits@LevelPreview.cpp	keep	fits the .bss order of its unit; read by Cancel only and never written
+names	enum:PreviewTiming	keep	how long a preview screen stays
+names	enumerator:PREVIEW_DISPLAY_MS	keep	how long a preview screen stays
