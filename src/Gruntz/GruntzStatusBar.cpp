@@ -1356,6 +1356,7 @@ b32 CGruntzStatusBar::AddGameTabItems() {
             break;
         }
         default: {
+            CSBI_MenuItem* gateButton;
             if (m_gameplayControlsDisabled != false && g_gameReg->IsPaused() != false) {
                 CSBI_MenuItem* resumeButton;
                 NEW_STATUS_BAR_ITEM(
@@ -1370,7 +1371,7 @@ b32 CGruntzStatusBar::AddGameTabItems() {
                     0
                 );
                 AddTabItem(TAB_GAME, resumeButton);
-                m_gameResumePauseButton = resumeButton;
+                gateButton = resumeButton;
             } else {
                 CSBI_MenuItem* pauseButton;
                 NEW_STATUS_BAR_ITEM(
@@ -1385,8 +1386,9 @@ b32 CGruntzStatusBar::AddGameTabItems() {
                     0
                 );
                 AddTabItem(TAB_GAME, pauseButton);
-                m_gameResumePauseButton = pauseButton;
+                gateButton = pauseButton;
             }
+            m_gameResumePauseButton = gateButton;
 
             CSBI_MenuItem* loadButton;
             NEW_STATUS_BAR_ITEM(
@@ -1402,7 +1404,7 @@ b32 CGruntzStatusBar::AddGameTabItems() {
             );
             AddTabItem(TAB_GAME, loadButton);
             m_gameLoadButton = loadButton;
-            if (g_gameReg->GetGameMode() == GAMEMODE_MULTIPLAYER) {
+            if (g_gameReg->m_gameMode == GAMEMODE_MULTIPLAYER) {
                 loadButton->SetEnabled(false);
             }
 
@@ -1420,7 +1422,7 @@ b32 CGruntzStatusBar::AddGameTabItems() {
             );
             AddTabItem(TAB_GAME, saveButton);
             m_gameSaveButton = saveButton;
-            if (g_gameReg->GetGameMode() == GAMEMODE_MULTIPLAYER) {
+            if (g_gameReg->m_gameMode == GAMEMODE_MULTIPLAYER) {
                 saveButton->SetEnabled(false);
             }
 
@@ -1453,7 +1455,7 @@ b32 CGruntzStatusBar::AddGameTabItems() {
             );
             AddTabItem(TAB_GAME, helpButton);
             m_gameHelpButton = helpButton;
-            if (g_gameReg->GetGameMode() == GAMEMODE_MULTIPLAYER) {
+            if (g_gameReg->m_gameMode == GAMEMODE_MULTIPLAYER) {
                 helpButton->SetEnabled(false);
             }
 
@@ -1486,7 +1488,7 @@ b32 CGruntzStatusBar::AddGameTabItems() {
             );
             AddTabItem(TAB_GAME, destructButtonImage);
             m_destructButtonImage = destructButtonImage;
-            if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
+            if (g_gameReg->m_gameMode != GAMEMODE_QUESTZ) {
                 destructButtonImage->SetEnabled(false);
                 m_destructButtonFrame = DESTRUCT_FRAME_DISABLED;
                 m_destructWarningState = DESTRUCT_WARNING_INACTIVE;
