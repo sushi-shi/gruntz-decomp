@@ -34,15 +34,15 @@
 
 #include <string.h>
 
-// @early-stop
 RVA(0x0015c290, 0x2f)
-void CAniAdvanceCursor::BindSprite(CSprite* sprite) {
+b32 CAniAdvanceCursor::BindSprite(CSprite* sprite) {
     m_sprite = sprite;
     m_finished = true;
     m_animation = NULL;
     m_durationScale = 1.0f;
     m_consumeEvents = sprite->GetWorld()->m_flags & WAP_CONSUME_ANIMATION_EVENTS;
     m_useElapsedTime = true;
+    return true;
 }
 
 RVA(0x0015c2c0, 0xc)

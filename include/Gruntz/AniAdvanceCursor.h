@@ -27,7 +27,7 @@ public:
 
     virtual void Term() OVERRIDE;
 
-    void BindSprite(CSprite* sprite);
+    b32 BindSprite(CSprite* sprite);
     CAni* GetAnimation() const {
         return m_animation;
     }
