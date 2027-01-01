@@ -238,8 +238,8 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
                     return true;
                 }
                 goal = unit->DefenderPosition();
-                i32 currentDx = abs(baseTile.m_x - unit->GetScreenTile().m_x);
-                i32 currentDy = abs(baseTile.m_y - unit->GetScreenTile().m_y);
+                i32 currentDx = abs(baseTile.m_x - unit->GetTileX());
+                i32 currentDy = abs(baseTile.m_y - unit->GetTileY());
                 i32 currentDistanceSquared = SquaredDistance(currentDx, currentDy);
                 i32 goalDx = abs(baseTile.m_x - goal.m_x);
                 i32 goalDy = abs(baseTile.m_y - goal.m_y);

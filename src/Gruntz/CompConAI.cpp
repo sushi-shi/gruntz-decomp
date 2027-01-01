@@ -1060,8 +1060,7 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
         Coord* pathHead = unit->GetHeadCoord();
         i32 cx = pathHead->m_x;
         i32 cy = pathHead->m_y;
-        Coord current;
-        unit->GetScreenTile(&current);
+        Coord current = unit->GetScreenTile();
         pathHeadCell = m_tileGrid->CellAt(cx, cy);
         PickupType prim = EQUIPPED_TOOL_TERNARY_LE(unit);
 
@@ -1276,10 +1275,8 @@ b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
         if (coord == NULL) {
             continue;
         }
-        i32 x = coord->m_x;
-        i32 y = coord->m_y;
-        if ((m_tileGrid->CellFlagsAtUnchecked(x, y) & IDX(CELL_FLAG_SOLID))
-            && (x != tail.m_x || y != tail.m_y)) {
+        if ((m_tileGrid->CellFlagsAtUnchecked(coord->m_x, coord->m_y) & IDX(CELL_FLAG_SOLID))
+            && (coord->m_x != tail.m_x || coord->m_y != tail.m_y)) {
             continue;
         }
         CPtrList list(10);
@@ -1309,8 +1306,9 @@ b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
             RECYCLE_HEAD_COORD(list)
             if (!list.IsEmpty()) {
                 while (node != NULL) {
-                    Coord* remaining = static_cast<Coord*>(coordList->GetNext(node));
-                    list.AddTail(g_coordPool.PopCopy(*remaining));
+                    list.AddTail(
+                        g_coordPool.PopCopy(*static_cast<Coord*>(coordList->GetNext(node)))
+                    );
                 }
 
                 unit->RecycleCoords();

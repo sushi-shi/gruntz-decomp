@@ -117,6 +117,18 @@ public:
         ScreenTile(out);
     }
 
+    i32 GetTileX() {
+        Coord pos;
+        GetScreenPos(&pos);
+        return pos.m_x >> TILE_SHIFT_PX;
+    }
+
+    i32 GetTileY() {
+        Coord pos;
+        GetScreenPos(&pos);
+        return pos.m_y >> TILE_SHIFT_PX;
+    }
+
     RVA(0x00031c70, 0x1d)
     Coord GetScreenTile() {
         Coord tile;
