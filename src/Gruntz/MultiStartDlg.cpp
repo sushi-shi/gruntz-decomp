@@ -123,9 +123,9 @@ b32 CMultiStartDlg::UpdateMapControls() {
             return false;
         }
         i32 localSlot = GetLocalSlot();
-        b32 canEditMap = !m_gameManager->GetPlayer(localSlot).m_ready;
-        mapList->EnableWindow(canEditMap);
-        customButton->EnableWindow(canEditMap);
+        b32 ready = m_gameManager->GetPlayer(localSlot).m_ready;
+        mapList->EnableWindow(!ready);
+        customButton->EnableWindow(!ready);
         helpButton->EnableWindow(false);
         return true;
     }
@@ -526,7 +526,6 @@ void CMultiStartDlg::OnSelChangeType4() {
     BroadcastPlayerSlotChanges();
 }
 
-// @early-stop
 RVA(0x000c2ab0, 0x161)
 void CMultiStartDlg::HandleTypeSelchange(i32 slot) {
     CComboBox* typeControl = GetTypeComboBox(slot);
@@ -547,13 +546,11 @@ void CMultiStartDlg::HandleTypeSelchange(i32 slot) {
         colourControl->EnableWindow(false);
     } else {
         if (typeControl->GetCurSel() != IDX(PLAYER_TYPE_HUMAN)) {
-            if (player->IsHumanControlled()) {
-                if (player->IsActive()) {
-                    g_multi->DropLobbyPlayer(player->GetPlayerIndex());
-                }
+            if (player->m_humanControlled && player->m_active) {
+                g_multi->DropLobbyPlayer(player->GetPlayerIndex());
                 player->m_color = FindAvailablePlayerColor();
                 SetPlayerColorAvailable(player->GetColor(), false);
-            } else if (!player->IsActive()) {
+            } else if (!player->m_active) {
                 player->m_color = FindAvailablePlayerColor();
                 SetPlayerColorAvailable(player->GetColor(), false);
             }
