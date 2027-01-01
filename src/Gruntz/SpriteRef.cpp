@@ -212,21 +212,21 @@ i32 CGruntPalette::Build(CShadeTableCache* cache, CShadeTable* shade, ColorTint 
         default:
             return 0;
     }
-    m_teamColor1 = static_cast<u16>(
+    m_primaryTeamColor = static_cast<u16>(
         ((static_cast<u8>((static_cast<u8>(r1) >> static_cast<u8>(g_dwRightShiftR)))
           << g_dwLeftShiftR)
          | (static_cast<u8>((static_cast<u8>(g1) >> static_cast<u8>(g_dwRightShiftG)))
             << g_dwLeftShiftG)
          | static_cast<u8>((static_cast<u8>(b1) >> static_cast<u8>(g_dwRightShiftB))))
     );
-    m_teamColor2 = static_cast<u16>(
+    m_secondaryTeamColor = static_cast<u16>(
         ((static_cast<u8>((static_cast<u8>(g2) >> static_cast<u8>(g_dwRightShiftG)))
           << g_dwLeftShiftG)
          | (static_cast<u8>((static_cast<u8>(r2) >> static_cast<u8>(g_dwRightShiftR)))
             << g_dwLeftShiftR)
          | static_cast<u8>((static_cast<u8>(b2) >> static_cast<u8>(g_dwRightShiftB))))
     );
-    m_teamColor3 = static_cast<u16>(
+    m_tertiaryTeamColor = static_cast<u16>(
         ((static_cast<u8>((static_cast<u8>(r3) >> static_cast<u8>(g_dwRightShiftR)))
           << g_dwLeftShiftR)
          | (static_cast<u8>((static_cast<u8>(g3) >> static_cast<u8>(g_dwRightShiftG)))

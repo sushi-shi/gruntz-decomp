@@ -22,7 +22,7 @@ i32 CGruntPaletteTable::Init(CShadeTableCache* cache, CWap* holder) {
         return 0;
     }
     m_shadeCache = cache;
-    m_spriteMgrHolder = holder;
+    m_world = holder;
     m_built = false;
     return 1;
 }
@@ -31,7 +31,7 @@ RVA(0x000e2290, 0x2a)
 void CGruntPaletteTable::Reset() {
     Clear();
     m_shadeCache = NULL;
-    m_spriteMgrHolder = NULL;
+    m_world = NULL;
     m_built = false;
     for (i32 i = 0; i < 0x11; i++) {
         m_toolPalettes[i] = NULL;
@@ -278,10 +278,8 @@ i32 CGruntPaletteTable::BuildToolToyColorTable(CRezMgr* src) {
 
 RVA(0x000e2890, 0xb6)
 CGruntPalette* CGruntPaletteTable::Add(char* szName, ColorTint kind) {
-    CDDrawPaletteResource* rec = MapFind<CDDrawPaletteResource>(
-        m_spriteMgrHolder->m_paletteRegistry->m_palettesByName,
-        szName
-    );
+    CDDrawPaletteResource* rec =
+        MapFind<CDDrawPaletteResource>(m_world->m_paletteRegistry->m_palettesByName, szName);
     if (!rec) {
         return NULL;
     }
@@ -336,10 +334,7 @@ i32 CGruntPaletteTable::LoadGruntzPalette(CRezMgr* src, const char* name) {
         return 0;
     }
 
-    if (MapFind<CDDrawPaletteResource>(
-            m_spriteMgrHolder->m_paletteRegistry->m_palettesByName,
-            name
-        )) {
+    if (MapFind<CDDrawPaletteResource>(m_world->m_paletteRegistry->m_palettesByName, name)) {
         return 1;
     }
 
@@ -349,5 +344,5 @@ i32 CGruntPaletteTable::LoadGruntzPalette(CRezMgr* src, const char* name) {
     if (!pal) {
         return 0;
     }
-    return m_spriteMgrHolder->m_paletteRegistry->LoadPalette(pal, NULL, 0) != NULL;
+    return m_world->m_paletteRegistry->LoadPalette(pal, NULL, 0) != NULL;
 }

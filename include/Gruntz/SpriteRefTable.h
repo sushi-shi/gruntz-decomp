@@ -19,24 +19,24 @@ public:
     void GetTeamColor(SpriteTeamColorVariant variant, u16& color) const {
         switch (variant) {
             case SPRITE_TEAM_COLOR_PRIMARY:
-                color = m_teamColor1;
+                color = m_primaryTeamColor;
                 break;
             case SPRITE_TEAM_COLOR_SECONDARY:
-                color = m_teamColor2;
+                color = m_secondaryTeamColor;
                 break;
             case SPRITE_TEAM_COLOR_TERTIARY:
-                color = m_teamColor3;
+                color = m_tertiaryTeamColor;
                 break;
             default:
-                color = m_teamColor1;
+                color = m_primaryTeamColor;
                 break;
         }
     }
     CShadeTableCache* m_cache;
     CShadeTable* m_shadeTable;
-    u16 m_teamColor1;
-    u16 m_teamColor3;
-    u16 m_teamColor2;
+    u16 m_primaryTeamColor;
+    u16 m_tertiaryTeamColor;
+    u16 m_secondaryTeamColor;
 };
 
 inline CGruntPalette::CGruntPalette() {
@@ -84,7 +84,7 @@ public:
     i32 BuildToolToyColorTable(CRezMgr* src);
 
     CShadeTableCache* m_shadeCache;
-    CWap* m_spriteMgrHolder;
+    CWap* m_world;
     CGruntPalette* m_toolPalettes[TINT_COUNT];
     CGruntPalette* m_toyPalettes[TINT_COUNT];
     b32 m_built;
@@ -92,7 +92,7 @@ public:
 
 inline CGruntPaletteTable::CGruntPaletteTable() {
     m_shadeCache = NULL;
-    m_spriteMgrHolder = NULL;
+    m_world = NULL;
     m_built = false;
     for (i32 i = 0; i < TINT_COUNT; ++i) {
         m_toolPalettes[i] = NULL;
