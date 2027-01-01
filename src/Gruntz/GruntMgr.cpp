@@ -1261,9 +1261,8 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
     if (grunt == NULL || grunt->IsEntranceCommitted() == false || grunt->IsBusy() != false) {
         return UNIT_ACTION_REFUSED;
     }
-    Coord argTile = ScreenTile(Coord(worldX, worldY));
-    i32 argTileX = argTile.m_x;
-    i32 argTileY = argTile.m_y;
+    i32 argTileX = worldX >> TILE_SHIFT_PX;
+    i32 argTileY = worldY >> TILE_SHIFT_PX;
     i32 cellTileX = grunt->TilePx().m_x >> TILE_SHIFT_PX;
     i32 cellTileY = grunt->TilePx().m_y >> TILE_SHIFT_PX;
     if (!IsGruntAtSavedScreenPos(grunt)) {
@@ -1288,7 +1287,7 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
     hit = PickGruntAtWorldPoint(worldX, worldY, &hitPlayerIndex, &hitUnitIndex, PLAYER_SLOT_ALL);
     if (hit == NULL) {
         CGruntzMapMgr* grid = g_gameReg->GetMapMgr();
-        i32 flags = grid->CellFlagsAt(argTileX, argTileY);
+        i32 flags = grid->CellFlagsAt(worldX >> TILE_SHIFT_PX, worldY >> TILE_SHIFT_PX);
         if ((flags & (BRICKZ_BLOCKED_MASK | IDX(CELL_FLAG_OBJECT))) != 0
             || (flags & IDX(CELL_FLAG_DEATH | CELL_FLAG_ARROW)) != 0) {
             return UNIT_ACTION_REFUSED;
