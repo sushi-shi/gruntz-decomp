@@ -439,6 +439,7 @@ b32 CDirectDrawSurface::SaveBmp24(const char* path, CFileImagePal* pal, b32 appe
     file.Write(&bmi, sizeof(bmi));
 
     for (i32 y = GetHeight() - 1; y >= 0; y--) {
+        // Retail bug: a whole row is written once for each of its pixels; once would do.
         for (i32 x = 0; x < GetWidth(); x++) {
             file.Write(&bytes[GetRowOffset(y)], GetWidth() * 3);
         }

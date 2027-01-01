@@ -666,6 +666,8 @@ b32 CDirectDrawSurface::ShadeBlt(RECT* dstRect, CDirectDrawSurface* src, RECT* s
     if (dr.left < 0 || dr.top < 0 || dr.right > GetWidth() || dr.bottom > GetHeight()) {
         return false;
     }
+    // Retail bug: the source rectangle is held against its own size and not the source surface's,
+    // so every one that does not begin at 0 is refused.
     if (sr.left < 0 || sr.top < 0 || sr.right > srcW || sr.bottom > srcH) {
         return false;
     }
