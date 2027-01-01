@@ -164,8 +164,8 @@ void FontRenderer::DrawGlyphRun(
     for (i32 characterIndex = firstCharacterIndex; characterIndex < endCharacterIndex;
          characterIndex++) {
         measuredExtent = m_font->GetGlyphSize(text[characterIndex]);
-        i32 row;
-        i32 col;
+        i32 row = 0;
+        i32 col = 0;
         i32 clippedGlyphWidth;
         if (characterIndex == endCharacterIndex - 1) {
             clippedGlyphWidth = measuredExtent.cx - rightClipPixels;
