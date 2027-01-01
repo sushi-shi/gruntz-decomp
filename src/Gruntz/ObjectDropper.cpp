@@ -252,7 +252,6 @@ b32 CObjectDropper::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     return true;
 }
 
-// @early-stop
 RVA(0x000c68b0, 0x1f5)
 CDroppedObject::CDroppedObject(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");

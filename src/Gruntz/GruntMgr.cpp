@@ -1092,7 +1092,6 @@ void CGruntMgr::ClearPlayerDefender(i32 playerIndex, i32 unitIndex) {
     g_gameReg->GetCommandMgr()->EndGuard(playerIndex, unitIndex);
 }
 
-// @early-stop
 RVA(0x0006dae0, 0x4f9)
 i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
     i32 hitPlayerIndex;
@@ -1251,7 +1250,6 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
         }                                                                                          \
     }
 
-// @early-stop
 RVA(0x0006e120, 0x552)
 i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
     Coord destination;
@@ -4044,7 +4042,6 @@ void CGruntMgr::ResetActionCursor() {
     m_targetingCursorId = 0;
 }
 
-// @early-stop
 RVA(0x0007be60, 0x21e)
 b32 CGruntMgr::RessurectGruntzInRadius(i32 centerX, i32 centerY, i32 radiusTiles) {
     i32 centerTileX = centerX >> TILE_SHIFT_PX;
