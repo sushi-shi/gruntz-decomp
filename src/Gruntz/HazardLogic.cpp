@@ -232,7 +232,7 @@ i32 CRollingBall::Idle() {
             i32 targetTileX = m_target.m_x >> TILE_SHIFT_PX;
             CLAMP_TILE_TO_PLANE(targetTileX, targetTileY, level->m_mainPlane);
             CPlane* plane = level->m_mainPlane;
-            i32 tileHandle = plane->GetTileHandle(targetTileX, targetTileY);
+            i32 tileHandle = plane->GetValue(targetTileX, targetTileY);
             TileCollisionKind collision = level->CollisionAtHandle(tileHandle, 0, 0);
 
             switch (collision) {

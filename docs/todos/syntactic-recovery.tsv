@@ -67,7 +67,7 @@ rva	unit	function	lost_max	cur
 0x07e9f0	gruntindicatorlogic	?Idle@CGruntSelectedSprite@@QAEHXZ	100.0000	81.8182
 0x07f960	gruntindicatorlogic	?Idle@CGruntToySprite@@QAEHXZ	100.0000	99.3000
 0x0f42f0	gruntscantarget	?UpdateSmartChaser@CGrunt@@QAEHXZ	95.8975	95.7170
-0x032ce0	grunttilescan	?ScanRegion@CCompConAI@@QAEHPAVCGrunt@@@Z	81.9104	80.2577
+0x032ce0	grunttilescan	?UpdateBrickzGrunt@CCompConAI@@QAEHPAVCGrunt@@@Z	81.9104	80.2577
 0x119b50	gruntvoice	??0CVoiceTrigger@@QAE@PAVCDynamic@@@Z	98.3167	92.5083
 0x0ed9f0	gruntwanderstep	?StepHitAndRunnerBehavior@CGrunt@@QAEHXZ	91.6176	91.5551
 0x023d90	commandmgr	?EnqueuePlaceGruntAtScreenPoint@CCommandMgr@@QAEXHHHHH@Z	100.0000	83.7895
@@ -105,7 +105,7 @@ rva	unit	function	lost_max	cur
 0x0ea6c0	sbi_statztabgruntbar	?UpdateIcons@CSBI_StatzTabGruntBar@@QAEHXZ	91.3681	91.2857
 0x0eb880	sbi_warlordhead	?Draw@CSBI_WarlordHead@@UAEHXZ	100.0000	96.5811
 0x14eef0	shadetablecache	?GreyTable@CShadeTableCache@@QAEPAUCShadeTable@@XZ	97.5379	81.0985
-0x09c0e0	spriteloaders	?AddTime@CLevelTimer@@QAEXHH@Z	100.0000	99.8214
+0x09c0e0	spriteloaders	?AddTime@CLevelTimer@@QAEXKK@Z	100.0000	99.8214
 0x0e2df0	spriteref	?Build@CGruntPalette@@QAEHPAVCShadeTableCache@@PAUCShadeTable@@W4ColorTint@@@Z	100.0000	83.1877
 0x01f9b0	startupprompt	?StartUpPrompt@@YAHPAUHWND__@@@Z	100.0000	95.9158
 0x0fe910	gruntzstatusbar	?OnLButtonDown@CGruntzStatusBar@@QAEHGHH@Z	99.7111	97.6338

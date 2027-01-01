@@ -663,9 +663,9 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
         return false;
     }
     if (!g_disableAudio && !g_disableSoundFonts) {
-        if (SFManager_SelectBestDevice()) {
-            if (!BuildSoundFontPath(GetGruntzDriveLetter())) {
-                CloseSoundFontDevice();
+        if (SF_Init()) {
+            if (!SF_Load(GetGruntzDriveLetter())) {
+                SF_Term();
             }
         }
     }
@@ -965,7 +965,7 @@ void CGruntzMgr::Term() {
     SAFE_DELETE(m_shadeCache)
     SAFE_DELETE(m_saveGame)
     SAFE_DELETE(m_lightFxMgr)
-    CloseSoundFontDevice();
+    SF_Term();
     SAFE_RELEASE(m_lobby)
     if (m_connSettings) {
         RecordBytes<DPLCONNECTION> settings;
@@ -1864,7 +1864,7 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
         }
         case CMD_STANDARD_RESOLUTION:
             if (IsInPlayState()) {
-                EnsureStandardVideoMode(false);
+                DefVideoResolution(false);
             }
             return true;
         case CMD_NEXT_RESOLUTION:
@@ -2331,7 +2331,7 @@ i32 CDirectDrawMgr::GetCapsChecked() {
 }
 
 RVA(0x0008ddd0, 0x7e)
-b32 CGruntzMgr::EnsureStandardVideoMode(b32 save) {
+b32 CGruntzMgr::DefVideoResolution(b32 save) {
     if (IS_DEF_VIDEO_RESOLUTION) {
         if (save) {
             m_savedModeSize = m_modeSize;
@@ -2350,7 +2350,7 @@ b32 CGruntzMgr::RestoreVideoResolution() {
 
     if ((m_modeSize.cx == m_savedModeSize.cx && m_modeSize.cy == m_savedModeSize.cy)
         || SetVideoResolution(m_savedModeSize.cx, m_savedModeSize.cy, true)
-        || EnsureStandardVideoMode(true)) {
+        || DefVideoResolution(true)) {
         return true;
     }
     ReportError(IDX(IDS_SET_VIDEO_MODE), 1118);
@@ -2483,16 +2483,14 @@ b32 CGruntzMgr::DecVideoResolution() {
 }
 
 RVA(0x0008e3a0, 0x94)
-RECT* CGruntzMgr::GetViewRect(RECT* out) {
-    RECT local;
-    SetRect(&local, 0, 0, SCREEN_W_PX - 1, SCREEN_H_PX - 1);
+RECT CGruntzMgr::GetViewRect() {
+    RECT view;
+    SetRect(&view, 0, 0, SCREEN_W_PX - 1, SCREEN_H_PX - 1);
     if (!m_world) {
-        *out = local;
-        return out;
+        return view;
     }
-    local = World()->GetLevel()->GetViewportRect();
-    *out = local;
-    return out;
+    view = World()->GetLevel()->GetViewportRect();
+    return view;
 }
 
 // @dead-code
@@ -3177,7 +3175,7 @@ b32 CGruntzMgr::PlayMovie(i32 entryId) {
     if (entryId < IDX(MOVIE_ENTRY_FIRST) || entryId > IDX(MOVIE_ENTRY_LAST)) {
         return false;
     }
-    if (!FileExists(m_strMoviePath)) {
+    if (!ExistFile(m_strMoviePath)) {
         return false;
     }
 
@@ -3274,7 +3272,7 @@ CString CGruntzMgr::GetDvdMoviePath(i32 movieId) {
 
     if (GetCurrentDirectoryA(GRUNTZ_PATH_BUFFER_MAX_CHARS, szDir)) {
         path.Format("%s\\%s", szDir, static_cast<LPCTSTR>(name));
-        if (!FileExists(path)) {
+        if (!ExistFile(path)) {
             path.Empty();
         }
     }
@@ -3286,7 +3284,7 @@ CString CGruntzMgr::GetDvdMoviePath(i32 movieId) {
         }
     }
 
-    if (!FileExists(path)) {
+    if (!ExistFile(path)) {
         path.Empty();
         return path;
     }
@@ -3298,7 +3296,7 @@ CString CGruntzMgr::GetDvdMoviePath(i32 movieId) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000901d0, 0x16)
 b32 CGruntzMgr::IsMoviePathValid() {
-    return FileExists(m_strMoviePath) != false;
+    return ExistFile(m_strMoviePath) != false;
 }
 
 RVA(0x00090200, 0x8)
@@ -3436,7 +3434,7 @@ b32 __stdcall GetPortalPath(char* path) {
         strcat(portalPath, "\\");
     }
     strcat(portalPath, "portal.exe");
-    if (!FileExists(portalPath)) {
+    if (!ExistFile(portalPath)) {
         return false;
     }
     if (path != NULL) {
@@ -3543,7 +3541,7 @@ void CGruntzMgr::ClearStateStack() {
 
 RVA(0x00090aa0, 0x10)
 b32 CGruntzMgr::CanPlayMovies() {
-    return FileExists(m_strMoviePath);
+    return ExistFile(m_strMoviePath);
 }
 
 RVA(0x00090ac0, 0x1cc)
@@ -3639,7 +3637,7 @@ b32 CGruntzMgr::ToggleMonolithOverlay() {
             for (i32 j = 0; j < newPlane->GetTileColumns(); j++) {
                 i32 tile = covered ? frameIndex : s_tileInvisible;
                 covered ^= 1;
-                newPlane->SetCell(j, i, tile);
+                newPlane->SetValue(j, i, tile);
             }
             covered ^= 1;
         }
@@ -3828,7 +3826,7 @@ void CGruntzMgr::OnMusicFadeStep(i32 value) {}
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000915d0, 0x3f)
-void CGruntzMgr::FadeOutMusic(i32 durationMs) {
+void CGruntzMgr::FadeOutMusic(unsigned long durationMs) {
     if (m_midi == NULL) {
         return;
     }
@@ -3844,7 +3842,7 @@ void CGruntzMgr::FadeOutMusic(i32 durationMs) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00091620, 0x3f)
-void CGruntzMgr::FadeInMusic(i32 durationMs) {
+void CGruntzMgr::FadeInMusic(unsigned long durationMs) {
     if (m_midi == NULL) {
         return;
     }
@@ -3871,10 +3869,10 @@ b32 CGruntzMgr::MakeRezPath() {
     CString rez("Gruntz.REZ");
     m_rezOnCd = false;
     m_strRezPath.Format("%s\\%s", cwd, static_cast<LPCTSTR>(rez));
-    if (!FileExists(m_strRezPath)) {
+    if (!ExistFile(m_strRezPath)) {
         if (drive) {
             m_strRezPath.Format("%c:\\DATA\\%s", drive, static_cast<LPCTSTR>(rez));
-            if (FileExists(m_strRezPath)) {
+            if (ExistFile(m_strRezPath)) {
                 m_rezOnCd = true;
             } else {
                 rezFound = false;
@@ -3891,18 +3889,18 @@ b32 CGruntzMgr::MakeRezPath() {
 
     m_moviezOnCd = false;
     m_strMoviePath.Format("%s\\%s", cwd, static_cast<LPCTSTR>(fecHi));
-    if (!m_runsFromCd && !FileExists(m_strMoviePath)) {
+    if (!m_runsFromCd && !ExistFile(m_strMoviePath)) {
         movieFound = false;
         if (!g_enableHqMovie) {
             m_strMoviePath.Format("%s\\%s", cwd, static_cast<LPCTSTR>(fecLo));
-            if (FileExists(m_strMoviePath)) {
+            if (ExistFile(m_strMoviePath)) {
                 movieFound = true;
             }
         }
     }
     if (!movieFound && drive) {
         m_strMoviePath.Format("%c:\\MOVIEZ\\%s", drive, static_cast<LPCTSTR>(fec));
-        if (FileExists(m_strMoviePath)) {
+        if (ExistFile(m_strMoviePath)) {
             m_moviezOnCd = true;
         }
     }
@@ -4612,7 +4610,7 @@ b32 CGruntzMgr::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (!m_tileGrid->Archive(ar, mode, typeId, payload)) {
         return false;
     }
-    if (!SerializeScrollState(
+    if (!ScreenPos_Archive(
             ar,
             static_cast<SerialMode>(mode),
             static_cast<LogicTypeId>(typeId),

@@ -147,7 +147,7 @@ CMapMgr::~CMapMgr() {
 
 // @early-stop
 RVA(0x0009ea60, 0x168)
-b32 CMapMgr::AllocGrid(unsigned long width, unsigned long height, void (*callback)()) {
+b32 CMapMgr::Init(unsigned long width, unsigned long height, void (*callback)()) {
     i32 count = height * width;
     m_width = width;
     m_height = height;

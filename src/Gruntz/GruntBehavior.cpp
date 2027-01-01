@@ -530,7 +530,7 @@ void CGrunt::StepBehavior(char*) {
                                 UpdateToolThief();
                                 break;
                             case AI_TOYER:
-                                StepToyerBehavior();
+                                UpdateToyThief();
                                 break;
                             case AI_MAGICWANDGRUNT:
                                 UpdateWandz();
@@ -1869,7 +1869,7 @@ i32 CGrunt::Idle() {
                 if (m_guarding == false && m_guardCommandPending == false
                     && mode == GAMEMODE_MULTIPLAYER && g_curPlayer == m_playerIndex
                     && m_selected == false) {
-                    m_triggerMgr->EnqueueGuardBegin(m_playerIndex, m_unitIndex);
+                    m_triggerMgr->SetPlayerDefender(m_playerIndex, m_unitIndex);
                     m_guardCommandPending = true;
                 } else if (mode != GAMEMODE_MULTIPLAYER && g_curPlayer == m_playerIndex
                            && m_selected == false && m_guarding != true) {

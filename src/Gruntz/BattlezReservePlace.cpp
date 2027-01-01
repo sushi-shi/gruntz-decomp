@@ -54,7 +54,7 @@
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00035550, 0x52)
-b32 CCompConAI::ForcePlaceFromReserve(CGrunt* unit) {
+b32 CCompConAI::UpdateShovelzGrunt(CGrunt* unit) {
     if (!unit->CoordsEmpty()) {
         return true;
     }

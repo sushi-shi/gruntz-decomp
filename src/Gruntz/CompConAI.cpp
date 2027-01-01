@@ -486,9 +486,7 @@ b32 CCompConAI::TrySpawnGrunt(b32 allowReserved) {
     return true;
 
 candidateFound:
-    Coord screen;
-    m_game->World()->GetLevel()->m_mainPlane->SnapToTileCenter(
-        &screen,
+    POINT screen = m_game->World()->GetLevel()->m_mainPlane->Align(
         cand->m_x << TILE_SHIFT_PX,
         cand->m_y << TILE_SHIFT_PX
     );
@@ -496,8 +494,8 @@ candidateFound:
     if (allowReserved != false) {
         cell = m_game->GetGruntMgr()->AddGrunt(
             m_playerIndex,
-            screen.m_x,
-            screen.m_y,
+            screen.x,
+            screen.y,
             100000,
             GRUNT_ENTRANCE_DROP,
             g_defaultGruntColorIndex,
@@ -512,8 +510,8 @@ candidateFound:
     } else {
         cell = m_game->GetGruntMgr()->AddGrunt(
             m_playerIndex,
-            screen.m_x,
-            screen.m_y,
+            screen.x,
+            screen.y,
             100000,
             GRUNT_ENTRANCE_NONE,
             g_defaultGruntColorIndex,
@@ -926,16 +924,16 @@ b32 CCompConAI::UpdateAllGruntz() {
                     RouteToNearestGooPuddle(unit);
                     break;
                 case BZTASK_CHECK_QUEUED_SPAWN:
-                    CheckQueuedSpawnTile(unit);
+                    UpdateGauntletzGrunt(unit);
                     break;
                 case BZTASK_CARRY_SPY:
-                    SendSpyToEnemyBase(unit);
+                    UpdateSpyzGrunt(unit);
                     break;
                 case BZTASK_SEEK_SWITCH:
                     RerouteSwitchSeeker(unit);
                     break;
                 case BZTASK_CARRY_BRICK:
-                    ScanRegion(unit);
+                    UpdateBrickzGrunt(unit);
                     break;
                 default:
                     break;
@@ -3271,16 +3269,17 @@ template void FreeNodePool<Coord>::Push(void* p);
 RVA_COMPGEN(0x000311b0, 0x14, ?Push@?$FreeNodePool@UCoord@@@@QAEXPAX@Z)
 
 RVA(0x000311e0, 0x4c)
-void CPlane::SnapToTileCenter(Coord* out, i32 x, i32 y) {
-    Coord result;
+POINT CPlane::Align(i32 x, i32 y) {
+    POINT result;
     i32 sx = m_shiftX;
     i32 sy = m_shiftY;
-    result.Set(x >> sx, y >> sy);
-    result.m_x <<= sx;
-    result.m_y <<= sy;
-    result.m_x += m_tileWidthPx / 2;
-    result.m_y += m_tileHeightPx / 2;
-    *out = result;
+    result.x = x >> sx;
+    result.y = y >> sy;
+    result.x <<= sx;
+    result.y <<= sy;
+    result.x += m_tileWidthPx / 2;
+    result.y += m_tileHeightPx / 2;
+    return result;
 }
 
 RVA_COMPGEN(0x000312a0, 0x74, ?get@_zdvec@@IAEPAXH@Z)

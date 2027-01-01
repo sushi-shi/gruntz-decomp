@@ -53,8 +53,7 @@ inline b32 CWapX::Archive(CArchiver* archive, i32 mode, u32 unusedTypeId, long o
             if (strlen(name) == 0) {
                 m_previousAnimation = NULL;
             } else {
-                m_previousAnimation =
-                    m_ownerLogicRecord->GetWorld()->m_animRegistry->FindAnimation(name);
+                m_previousAnimation = m_ownerLogicRecord->GetWorld()->m_animRegistry->GetAni(name);
             }
             break;
         }

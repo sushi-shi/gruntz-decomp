@@ -110,9 +110,10 @@ b32 CPlane::Read(const WwdPlaneHeader* pd, const char* blockBase, LevelCoordRect
     m_scrollScaleX = static_cast<float>(m_movementXPercent) * 0.01f;
     m_scrollScaleY = static_cast<float>(m_movementYPercent) * 0.01f;
 
-    m_tileHandles = new i32[m_tileRows * m_tileColumns];
+    m_tileHandles = new unsigned long[m_tileRows * m_tileColumns];
     // Byte-forced view of packed WWD storage.
-    const i32* cell = reinterpret_cast<const i32*>(blockBase + pd->m_tilesOffset);
+    const unsigned long* cell =
+        reinterpret_cast<const unsigned long*>(blockBase + pd->m_tilesOffset);
     for (u32 t = 0; t < static_cast<u32>(m_tileRows * m_tileColumns); t++) {
         m_tileHandles[t] = *cell;
         cell++;
@@ -177,7 +178,7 @@ b32 CPlane::InitGeometry(
     SetViewportRect(viewportRect);
     m_scrollScaleX = static_cast<float>(m_movementXPercent) * 0.01f;
     m_scrollScaleY = static_cast<float>(m_movementYPercent) * 0.01f;
-    m_tileHandles = new i32[m_tileColumns * m_tileRows];
+    m_tileHandles = new unsigned long[m_tileColumns * m_tileRows];
     m_tileRowOffsets = new i32[m_tileRows];
     for (i32 i = 0; i < m_tileRows; i++) {
         m_tileRowOffsets[i] = i * m_tileColumns;
@@ -603,7 +604,7 @@ i32 CPlane::ReadObjectRecord(const PlaneObjectRecord* record) {
         return bytesRead;
     }
 
-    CLogic* logicTemplate = GetWorld()->GetLogicRegistry()->FindTemplate(logicTypeName);
+    CLogic* logicTemplate = GetWorld()->GetLogicRegistry()->GetLogic(logicTypeName);
     if (logicTemplate == NULL) {
         i32 bytesRead = strCursor - record->m_strings + offsetof(PlaneObjectRecord, m_strings);
         delete obj;
@@ -818,7 +819,7 @@ b32 CPlane::ValidateTiles(char* errOut) {
     b32 result = true;
     for (i32 row = 0; row < m_tileRows; row++) {
         for (i32 col = 0; col < m_tileColumns; col++) {
-            i32 handle = GetTileHandle(col, row);
+            i32 handle = GetValue(col, row);
             if (handle == s_tileInvisible || static_cast<u32>(handle) == WWD_TILE_FILLED) {
                 continue;
             }

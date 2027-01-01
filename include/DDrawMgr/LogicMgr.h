@@ -23,7 +23,7 @@ public:
 
     virtual CLogic* RegisterLogicType(LogicRecordDispatchFn dispatch, const char* key, i32 flags);
 
-    CLogic* FindTemplate(const char* key);
+    CLogic* GetLogic(const char* key);
 
     CString FindLogicTypeKey(CLogic* record);
 

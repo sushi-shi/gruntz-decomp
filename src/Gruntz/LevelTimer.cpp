@@ -195,7 +195,7 @@ i32 CLevelTimer::Draw(CVirtPage* target, b32 forceVisible) {
 }
 
 RVA(0x0009c090, 0x37)
-void CLevelTimer::SetTime(i32 minutes, i32 seconds) {
+void CLevelTimer::SetTime(unsigned long minutes, unsigned long seconds) {
     u32 clampedMinutes = static_cast<u32>(minutes);
     clampedMinutes = min(0x63, clampedMinutes);
     u32 clampedSeconds = static_cast<u32>(seconds);
@@ -204,7 +204,7 @@ void CLevelTimer::SetTime(i32 minutes, i32 seconds) {
 }
 
 RVA(0x0009c0e0, 0xa3)
-void CLevelTimer::AddTime(i32 minutes, i32 seconds) {
+void CLevelTimer::AddTime(unsigned long minutes, unsigned long seconds) {
     if (!m_running) {
         return;
     }

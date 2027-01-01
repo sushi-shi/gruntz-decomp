@@ -120,8 +120,8 @@ public:
 
     void SetSpatialDefaults();
     void MainPlaneNotify();
-    i32 ActivateVisibleObjectsOnMainPlane();
-    i32 DeactivateDistantObjectsOnMainPlane();
+    i32 ActivateObjects();
+    i32 DeactivateObjects();
 
     CPlane* const& GetMainPlane() const {
         return m_mainPlane;
@@ -130,7 +130,7 @@ public:
     RVA(0x00082600, 0x73)
     TileCollisionKind LookupTile(i32 x, i32 y) {
         CLAMP_TILE_TO_PLANE(x, y, GetMainPlane());
-        i32 tile = GetMainPlane()->GetTileHandle(x, y);
+        i32 tile = GetMainPlane()->GetValue(x, y);
         if (tile == WWD_TILE_FILLED || tile == s_tileInvisible) {
             return TILEKIND_CLEAR;
         }
@@ -266,7 +266,7 @@ inline TileCollisionKind CWorldMgr::AxisProbe(i32 x, i32 y) {
     i32 tileY = y >> plane->m_shiftY;
     i32 subX = x - (tileX << plane->m_shiftX);
     i32 subY = y - (tileY << plane->m_shiftY);
-    i32 tile = plane->GetTileHandle(tileX, tileY);
+    i32 tile = plane->GetValue(tileX, tileY);
     if (tile == WWD_TILE_FILLED || tile == s_tileInvisible) {
         return TILEKIND_CLEAR;
     }

@@ -40,9 +40,9 @@ public:
     virtual b32 OnSize(WPARAM type, i32 cx, i32 cy);
     virtual b32 OnPaint();
     virtual b32 OnChar(WPARAM charCode, LPARAM keyData);
-    virtual b32 OnKeyDown(WPARAM virtualKey, LPARAM keyData);
+    virtual b32 OnKeyDown(i32 virtualKey, long keyData);
     RVA(0x00094c80, 0x5)
-    virtual b32 OnKeyUp(WPARAM virtualKey, LPARAM keyData) {
+    virtual b32 OnKeyUp(i32 virtualKey, long keyData) {
         return false;
     }
     virtual b32 OnSysKeyDown(WPARAM wParam, LPARAM lParam);

@@ -44,7 +44,7 @@ void CHelpState::Term() {
 
 RVA(0x00095140, 0x6e)
 b32 CHelpState::OnEnter(i32 previousState) {
-    m_mgr->EnsureStandardVideoMode(false);
+    m_mgr->DefVideoResolution(false);
 
     if (!m_world->GetDisplayBuffers()->HasOverlay()
         && !m_world->GetDisplayBuffers()->CreateOverlay(

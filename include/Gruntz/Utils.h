@@ -9,7 +9,7 @@ void SetActiveAndFocus(HWND hWnd);
 void SetTopmostStyle(HWND hWnd);
 void ClearTopmostStyle(HWND hWnd);
 
-b32 FileExists(const char* path);
+b32 ExistFile(const char* path);
 
 int CheckHeap(BOOL bWalkIfErr);
 void OutputHeapReturnValue(int val);

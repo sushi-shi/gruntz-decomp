@@ -185,7 +185,7 @@ public:
         i32 pickupFaceDirection
     );
 
-    b32 BreakRock();
+    b32 Destroy();
 
     b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
     b32 Save(CArchiver* s);
@@ -200,7 +200,7 @@ class CCoveredPowerupLogic : public CTileTriggerLogic {
 public:
     CCoveredPowerupLogic();
 
-    b32 UncoverPickup(TileCollisionKind tileKind);
+    b32 Destroy(i32 tileKind);
 
     PickupType GetPickupType() const {
         return static_cast<PickupType>(m_dutyOnSpan);

@@ -1171,7 +1171,7 @@ b32 CWorldMgr::GetTileSpan(i32 x, i32 y, i32* left, i32* right) {
     i32 tileX = x >> plane->m_shiftX;
     i32 tileY = y >> plane->m_shiftY;
     i32 tileLeft = tileX << plane->m_shiftX;
-    i32 tile = plane->GetTileHandle(tileX, tileY);
+    i32 tile = plane->GetValue(tileX, tileY);
     if (tile == WWD_TILE_FILLED || tile == s_tileInvisible) {
         return false;
     }

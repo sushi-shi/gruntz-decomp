@@ -1,0 +1,2 @@
+rva	unit	function	lost_max	cur	cause
+0x0cf770	play	?DrawDebugStats@CPlay@@QAEXXZ	100.0000	99.5356	GetViewRect returns its rectangle by value (retail signature, jump table); retail keeps the temporary in the slot of the text buffer, ours beside it

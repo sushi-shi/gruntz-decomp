@@ -149,7 +149,7 @@ public:
     i32 GetKillz(i32 playerIndex);
     b32 IsLevelPerfect(i32 unused);
     b32 IsGamePerfect();
-    float CurrentAreaCoinRatio();
+    float GetAreaCoinPercentage();
     b32 GotAllWarpLetters();
     i32 GetToyzArea();
     i32 GetPossibleToyzArea();

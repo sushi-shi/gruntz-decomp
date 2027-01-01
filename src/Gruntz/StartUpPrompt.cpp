@@ -36,7 +36,7 @@ b32 StartUpPrompt(HWND hWnd) {
     char szText[128];
     char szCaption[64];
 
-    if (!FileExists(strPath)) {
+    if (!ExistFile(strPath)) {
         g_cdPromptResult = false;
         for (;;) {
             strcpy(szText, "Please insert the game CD-ROM into the drive.");

@@ -658,7 +658,7 @@ void CMulti::DrawGameFrame() {
         backBuffer->DrawBox(&m_selectionRect, 0xff);
     }
     m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
-    UpdateMgrScroll(g_gameReg, m_statusBar, m_tinyViewportCurseActive);
+    ScreenPos_Update(g_gameReg, m_statusBar, m_tinyViewportCurseActive);
     if (m_world->m_level->m_mainPlane != NULL) {
         m_world->m_level->m_mainPlane->DeactivateDistantObjects();
     }

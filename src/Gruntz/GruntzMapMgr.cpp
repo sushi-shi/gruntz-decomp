@@ -37,13 +37,13 @@
 #include <stdlib.h>
 
 RVA(0x000810f0, 0xa80)
-i32 CGruntzMapMgr::BuildCellAttributes(i32 width, i32 height) {
+i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
     m_attrMgr = g_gameReg->m_world;
     CPlane* grid = m_attrMgr->m_level->m_mainPlane;
     if (grid == NULL) {
         return 0;
     }
-    AllocGrid(width, height, NULL);
+    CMapMgr::Init(width, height, NULL);
     m_reserved90 = 0;
 
     i32 totalWeight = g_buteMgr.GetInt("Brickz", "Brown");
@@ -59,7 +59,7 @@ i32 CGruntzMapMgr::BuildCellAttributes(i32 width, i32 height) {
     BrickzCell* cell = m_cellPool;
     for (u32 tileY = 0; tileY < m_height; tileY++) {
         for (u32 tileX = 0; tileX < m_width; tileX++, cell++) {
-            i32 tileId = grid->GetTileHandle(tileX, tileY);
+            i32 tileId = grid->GetValue(tileX, tileY);
             if (tileId != -1) {
                 tileId &= 0xffff;
             }
@@ -71,10 +71,10 @@ i32 CGruntzMapMgr::BuildCellAttributes(i32 width, i32 height) {
             if (g_gameReg->IsEasyMode()) {
                 BridgeTileId bridgeTile = static_cast<BridgeTileId>(tileId);
                 if (bridgeTile == BRIDGETILE_WATER_UP_ALT) {
-                    grid->SetCell(tileX, tileY, IDX(BRIDGETILE_WATER_UP));
+                    grid->SetValue(tileX, tileY, IDX(BRIDGETILE_WATER_UP));
                     tileId = IDX(BRIDGETILE_WATER_UP);
                 } else if (bridgeTile == BRIDGETILE_DEATH_UP_ALT) {
-                    grid->SetCell(tileX, tileY, IDX(BRIDGETILE_DEATH_UP));
+                    grid->SetValue(tileX, tileY, IDX(BRIDGETILE_DEATH_UP));
                     tileId = IDX(BRIDGETILE_DEATH_UP);
                 }
             }
@@ -197,7 +197,7 @@ i32 CGruntzMapMgr::BuildCellAttributes(i32 width, i32 height) {
                     default:
                         break;
                 }
-                grid->SetCell(tileX, tileY, tileId);
+                grid->SetValue(tileX, tileY, tileId);
             }
 
             ComputeCellFlags(tileX, tileY, tileId);

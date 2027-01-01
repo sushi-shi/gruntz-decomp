@@ -276,7 +276,7 @@ b32 CBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousState
         s_cheatInfoLoaded = true;
     }
 
-    m_mgr->EnsureStandardVideoMode(false);
+    m_mgr->DefVideoResolution(false);
 
     m_stateResources = m_resourceArchive->GetDirFromPath("STATEZ_BOOTY");
     if (m_stateResources == NULL) {
@@ -426,7 +426,7 @@ b32 CBootyState::ShowSecretz() {
         return true;
     } else {
         i32 coinPercent =
-            static_cast<i32>(g_gameReg->GetStatsMgr()->CurrentAreaCoinRatio() * 100.0f);
+            static_cast<i32>(g_gameReg->GetStatsMgr()->GetAreaCoinPercentage() * 100.0f);
         i32 area = (g_gameReg->GetStatsMgr()->GetLevelNumber() - 1) / QUESTLEVEL_PER_AREA;
         i32 cheatCount =
             (coinPercent >= 100) ? BOOTY_CHEATS_PER_AREA : ((coinPercent >= 50) ? 2 : 1);
@@ -1737,7 +1737,7 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
     if (!CState::Init(gameManager, levelIndex, previousStateId)) {
         return false;
     }
-    m_mgr->EnsureStandardVideoMode(false);
+    m_mgr->DefVideoResolution(false);
     m_stateResources = m_resourceArchive->GetDirFromPath("STATEZ_BOOTY");
     if (m_stateResources == NULL) {
         return false;

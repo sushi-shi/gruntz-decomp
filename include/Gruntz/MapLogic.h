@@ -5,6 +5,6 @@
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>
 
-i32 SerializeScrollState(CArchiver* ar, SerialMode mode, LogicTypeId, i32);
+i32 ScreenPos_Archive(CArchiver* ar, i32 mode, u32, long);
 
 #endif // GRUNTZ_MAPLOGIC_H

@@ -19,7 +19,7 @@ public:
     virtual void Term() OVERRIDE;
     virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) OVERRIDE;
 
-    b32 BuildCellAttributes(i32 width, i32 height);
+    b32 Init(unsigned long width, unsigned long height);
 
     inline i32 TileIdAt(u32 x, u32 y) const;
     inline i32 OccupantAt(u32 x, u32 y) const;
@@ -30,7 +30,7 @@ public:
     inline void RecycleCells();
 
     CPtrArray m_arr;
-    // @identity-TODO: BuildCellAttributes zeroes this word and Archive
+    // @identity-TODO: Init zeroes this word and Archive
     // streams it; cell lookup and occupancy operations never consume it.
     i32 m_reserved90;
 };

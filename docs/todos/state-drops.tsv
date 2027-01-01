@@ -94,7 +94,7 @@ rva	unit	function	lost_max	cur	cause
 0x163780	plane	?Save@CPlane@@QAEHPAVCArchiver@@@Z	100.0000	99.9833	compiler state: with its old statements in the present file it has the same 99.98; old statements in the two functions in front make it exact and lower Load
 0x0267c0	compconai	?UpdateAllGruntz@CCompConAI@@QAEHXZ	97.6693	97.3437	inline budget: one Push too many called; the point has constructors now
 0x033520	battlezdefenderstep	?StepDefenderUnit@CCompConAI@@QAEHPAVCGrunt@@@Z	99.9948	99.2848	inline budget; the point has constructors now
-0x0358a0	battlezspystep	?SendSpyToEnemyBase@CCompConAI@@QAEHPAVCGrunt@@@Z	95.0000	88.6212	inline budget 2 short inside the first RecycleCoords: the point has constructors now, which count as calls
+0x0358a0	battlezspystep	?UpdateSpyzGrunt@CCompConAI@@QAEHPAVCGrunt@@@Z	95.0000	88.6212	inline budget 2 short inside the first RecycleCoords: the point has constructors now, which count as calls
 0x062110	gruntbehavior	?UpdateArrival@CGrunt@@QAEHHH@Z	99.9775	98.2545	compiler state: register choice and the order of four loads, every call agrees
 0x06dae0	gruntmgr	?UseTool@CGruntMgr@@QAEHHHHH@Z	90.2044	87.4484	every call agrees; the point has constructors now, which moves the coordinate temporaries
 0x06e120	gruntmgr	?UseToy@CGruntMgr@@QAEHHHHH@Z	96.8207	94.9633	every call agrees; the point has constructors now, which moves the coordinate temporaries

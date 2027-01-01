@@ -10,17 +10,17 @@
 
 RVA(0x00008a40, 0xc8)
 inline void CUserLogic::BuildLogicTypeTable(CDynamic* obj) {
-    if (!obj->GetWorld()->GetLogicRegistry()->FindTemplate("LogicHit")) {
+    if (!obj->GetWorld()->GetLogicRegistry()->GetLogic("LogicHit")) {
         obj->GetWorld()->GetLogicRegistry()->RegisterLogicType(LogicHit, "LogicHit", 2);
     }
-    if (!obj->GetWorld()->GetLogicRegistry()->FindTemplate("LogicAttack")) {
+    if (!obj->GetWorld()->GetLogicRegistry()->GetLogic("LogicAttack")) {
         obj->GetWorld()->GetLogicRegistry()->RegisterLogicType(
             DispatchLogicAttack,
             "LogicAttack",
             2
         );
     }
-    if (!obj->GetWorld()->GetLogicRegistry()->FindTemplate("LogicBump")) {
+    if (!obj->GetWorld()->GetLogicRegistry()->GetLogic("LogicBump")) {
         obj->GetWorld()->GetLogicRegistry()->RegisterLogicType(LogicBump, "LogicBump", 2);
     }
 }

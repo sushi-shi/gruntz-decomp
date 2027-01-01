@@ -211,7 +211,7 @@ b32 CStatsMgr::IsLevelPerfect(i32 unused) {
 }
 
 RVA(0x000fce00, 0x56)
-float CStatsMgr::CurrentAreaCoinRatio() {
+float CStatsMgr::GetAreaCoinPercentage() {
     float availableCoins = 0.0f;
     float collectedCoins = 0.0f;
     i32 areaFirstIndex = AreaFirstIndex(m_levelNumber);

@@ -67,7 +67,7 @@
         g_serialCounter++;                                                                         \
         (ar)->Read(name, SERIAL_NAME_LEN);                                                         \
         if (strlen(name) != 0) {                                                                   \
-            (field) = (mgr)->GetAnimationRegistry()->FindAnimation(name);                          \
+            (field) = (mgr)->GetAnimationRegistry()->GetAni(name);                                 \
         } else {                                                                                   \
             (field) = NULL;                                                                        \
         }                                                                                          \

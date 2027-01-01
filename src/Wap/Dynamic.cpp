@@ -101,7 +101,7 @@ b32 CDynamic::EnsureHitLogic(CLogic* logicTemplate) {
 
 RVA(0x00150f50, 0x35)
 void CDynamic::AddLogicHit(char* key) {
-    EnsureHitLogic(GetWorld()->GetLogicRegistry()->FindTemplate(key));
+    EnsureHitLogic(GetWorld()->GetLogicRegistry()->GetLogic(key));
 }
 
 RVA(0x00150f90, 0x98)
@@ -123,7 +123,7 @@ b32 CDynamic::EnsureAttackLogic(CLogic* logicTemplate) {
 
 RVA(0x00151030, 0x35)
 void CDynamic::AddLogicAttack(char* key) {
-    EnsureAttackLogic(GetWorld()->GetLogicRegistry()->FindTemplate(key));
+    EnsureAttackLogic(GetWorld()->GetLogicRegistry()->GetLogic(key));
 }
 
 RVA(0x00151070, 0x98)
@@ -145,7 +145,7 @@ b32 CDynamic::EnsureBumpLogic(CLogic* logicTemplate) {
 
 RVA(0x00151110, 0x35)
 void CDynamic::AddLogicBump(char* key) {
-    EnsureBumpLogic(GetWorld()->GetLogicRegistry()->FindTemplate(key));
+    EnsureBumpLogic(GetWorld()->GetLogicRegistry()->GetLogic(key));
 }
 
 // @early-stop
@@ -344,21 +344,21 @@ b32 CDynamic::Deserialize(CArchiver* ar) {
 
     ar->Read(name, SERIAL_NAME_LEN);
     if (strlen(name) != 0) {
-        if (!EnsureHitLogic(GetWorld()->GetLogicRegistry()->FindTemplate(name))) {
+        if (!EnsureHitLogic(GetWorld()->GetLogicRegistry()->GetLogic(name))) {
             return false;
         }
     }
 
     ar->Read(name, SERIAL_NAME_LEN);
     if (strlen(name) != 0) {
-        if (!EnsureAttackLogic(GetWorld()->GetLogicRegistry()->FindTemplate(name))) {
+        if (!EnsureAttackLogic(GetWorld()->GetLogicRegistry()->GetLogic(name))) {
             return false;
         }
     }
 
     ar->Read(name, SERIAL_NAME_LEN);
     if (strlen(name) != 0) {
-        if (!EnsureBumpLogic(GetWorld()->GetLogicRegistry()->FindTemplate(name))) {
+        if (!EnsureBumpLogic(GetWorld()->GetLogicRegistry()->GetLogic(name))) {
             return false;
         }
     }

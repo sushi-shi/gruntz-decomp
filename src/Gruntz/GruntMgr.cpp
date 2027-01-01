@@ -658,7 +658,7 @@ b32 CGruntMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
                 return false;
             }
             sw->SetDown();
-            if (sw->AreMultiSwitchLinksActive() == false) {
+            if (static_cast<CTileMultiTriggerSwitchLogic*>(sw)->IsEverySwitchDown() == false) {
                 return true;
             }
             found = false;
@@ -866,7 +866,7 @@ b32 CGruntMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
                     }
                 }
             }
-            if (sw->AreCheckpointSwitchLinksActive() == false) {
+            if (static_cast<CCheckpointTriggerSwitchLogic*>(sw)->IsEverySwitchDown() == false) {
                 return false;
             }
             found = false;
@@ -983,10 +983,11 @@ b32 CGruntMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
             return true;
         }
         case TILEKIND_MULTI_SWITCH_UP: {
-            CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->FindSwitchLogic(
-                CellKey(sx >> TILE_SHIFT_PX, sy >> TILE_SHIFT_PX),
-                TRIGID_MULTI_SWITCH_3
-            );
+            CTileMultiTriggerSwitchLogic* obj =
+                static_cast<CTileMultiTriggerSwitchLogic*>(play->GetTileTriggers()->FindSwitchLogic(
+                    CellKey(sx >> TILE_SHIFT_PX, sy >> TILE_SHIFT_PX),
+                    TRIGID_MULTI_SWITCH_3
+                ));
             if (obj == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
                     "No switch logic found for switch at: x=%d, y=%d",
@@ -998,7 +999,7 @@ b32 CGruntMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
                 return false;
             }
             b32 found = false;
-            if (obj->AreMultiSwitchLinksActive() != false) {
+            if (obj->IsEverySwitchDown() != false) {
                 POSITION pos = play->GetTileTriggers()->GetIdleHeadPosition();
                 b32 stop = false;
                 while (pos != NULL) {
@@ -1038,9 +1039,11 @@ b32 CGruntMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
             if (g->GetPlayerIndex() != g_curPlayer) {
                 return false;
             }
-            CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->FindSwitchLogic(
-                CellKey(sx >> TILE_SHIFT_PX, sy >> TILE_SHIFT_PX),
-                TRIGID_CHECKPOINT_SWITCH_8
+            CCheckpointTriggerSwitchLogic* obj = static_cast<CCheckpointTriggerSwitchLogic*>(
+                play->GetTileTriggers()->FindSwitchLogic(
+                    CellKey(sx >> TILE_SHIFT_PX, sy >> TILE_SHIFT_PX),
+                    TRIGID_CHECKPOINT_SWITCH_8
+                )
             );
             if (obj == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
@@ -1052,7 +1055,7 @@ b32 CGruntMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
                 );
                 return false;
             }
-            if (obj->AreCheckpointSwitchLinksActive() != false) {
+            if (obj->IsEverySwitchDown() != false) {
                 return false;
             }
             obj->SetUp();
@@ -1063,12 +1066,12 @@ b32 CGruntMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
 }
 
 RVA(0x0006da60, 0x27)
-void CGruntMgr::EnqueueGuardBegin(i32 playerIndex, i32 unitIndex) {
+void CGruntMgr::SetPlayerDefender(i32 playerIndex, i32 unitIndex) {
     g_gameReg->GetCommandMgr()->BeginGuard(playerIndex, unitIndex);
 }
 
 RVA(0x0006daa0, 0x27)
-void CGruntMgr::EnqueueGuardEnd(i32 playerIndex, i32 unitIndex) {
+void CGruntMgr::ClearPlayerDefender(i32 playerIndex, i32 unitIndex) {
     g_gameReg->GetCommandMgr()->EndGuard(playerIndex, unitIndex);
 }
 
@@ -2007,16 +2010,16 @@ i32 CGruntMgr::GruntUsingItem(
                         TRIGID_COVERED_POWERUP_26
                     ));
                 if (found != NULL) {
-                    found->UncoverPickup(TILEKIND_COVERED_POWERUP);
+                    found->Destroy(TILEKIND_COVERED_POWERUP);
                     state->GetTileTriggers()->RemoveTrigger(found);
                     return 1;
                 }
-                i32 uncovered = m_world->m_level->m_mainPlane->GetTileHandle(tileX, tileY) + 1;
+                i32 uncovered = m_world->m_level->m_mainPlane->GetValue(tileX, tileY) + 1;
                 g_gameReg->ChangeTile(tileX, tileY, uncovered);
                 return 1;
             }
             if (cellType == TILEKIND_REVEALED_POWERUP) {
-                i32 recovered = m_world->m_level->m_mainPlane->GetTileHandle(tileX, tileY) - 1;
+                i32 recovered = m_world->m_level->m_mainPlane->GetValue(tileX, tileY) - 1;
                 g_gameReg->ChangeTile(tileX, tileY, recovered);
                 return 1;
             }
@@ -2057,7 +2060,7 @@ i32 CGruntMgr::GruntUsingItem(
                         TRIGID_COVERED_POWERUP_26
                     ));
                 if (found != NULL) {
-                    found->UncoverPickup(cellType);
+                    found->Destroy(cellType);
                     state->GetTileTriggers()->RemoveTrigger(found);
                 } else if (cellType == TILEKIND_GAUNTLET_ROCK_A) {
                     g_gameReg->ChangeTile(tileX, tileY, 0x5a);
@@ -2076,14 +2079,14 @@ i32 CGruntMgr::GruntUsingItem(
                     );
                     return 0;
                 }
-                rock->BreakRock();
+                rock->Destroy();
                 state->GetTileTriggers()->RemoveTrigger(rock);
                 return 1;
             } else if (cellType == TILEKIND_GAUNTLET_BRICK_A
                        || cellType == TILEKIND_GAUNTLET_BRICK_B
                        || cellType == TILEKIND_GAUNTLET_BRICK_C) {
                 CBrickzLogic* event = state->GetTileTriggers()->FindBrickStackAt(tileX, tileY);
-                if (event->BreakTopBrick(unit) != 0) {
+                if (event->Destroy(unit) != 0) {
                     state->GetTileTriggers()->RemoveBrickz(event);
                 }
                 return 1;
@@ -3896,7 +3899,7 @@ b32 CGruntMgr::ApplyExplosion(i32 centerX, i32 centerY, i32 radiusTiles, i32 kil
                         );
                         return false;
                     }
-                    gr->BreakRock();
+                    gr->Destroy();
                     play->GetTileTriggers()->RemoveTrigger(gr);
                     continue;
                 }
@@ -3905,7 +3908,7 @@ b32 CGruntMgr::ApplyExplosion(i32 centerX, i32 centerY, i32 radiusTiles, i32 kil
                     continue;
                 }
                 CBrickzLogic* o = play->GetTileTriggers()->FindBrickStackAt(tx, ty);
-                if (o->BreakTopBrick(NULL)) {
+                if (o->Destroy(NULL)) {
                     play->GetTileTriggers()->RemoveBrickz(o);
                 }
                 continue;
@@ -3915,7 +3918,7 @@ b32 CGruntMgr::ApplyExplosion(i32 centerX, i32 centerY, i32 radiusTiles, i32 kil
                 play->GetTileTriggers()->FindLogic(CellKey(tx, ty), TRIGID_COVERED_POWERUP_26)
             );
             if (lo != NULL) {
-                lo->UncoverPickup(type);
+                lo->Destroy(type);
                 play->GetTileTriggers()->RemoveTrigger(lo);
             } else {
                 if (type == TILEKIND_GAUNTLET_ROCK_A) {

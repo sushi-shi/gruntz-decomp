@@ -75,7 +75,7 @@ public:
 
     b32 SetTile(i32 brickTile);
 
-    b32 BreakTopBrick(CGrunt* grunt);
+    b32 Destroy(CGrunt* grunt);
 
     b32 AddBrick(i32 brick, i32 playerSlot);
 

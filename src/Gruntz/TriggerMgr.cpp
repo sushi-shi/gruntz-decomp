@@ -106,26 +106,26 @@ CTileTriggerSwitchLogic* CTriggerMgr::AddTriggerSwitch(
         return NULL;
     }
 
-    RECT local[6];
-    local[0] = extent;
-    local[1] = area;
-    local[2] = switchRect;
-    local[3] = clip;
-    local[4] = switchRectA;
-    local[5] = switchRectB;
+    i32 linkedSwitchKeys[TILE_TRIGGER_SWITCH_MAX];
+    memcpy(&linkedSwitchKeys[0], &extent, sizeof(extent));
+    memcpy(&linkedSwitchKeys[4], &area, sizeof(area));
+    memcpy(&linkedSwitchKeys[8], &switchRect, sizeof(switchRect));
+    memcpy(&linkedSwitchKeys[12], &clip, sizeof(clip));
+    memcpy(&linkedSwitchKeys[16], &switchRectA, sizeof(switchRectA));
+    memcpy(&linkedSwitchKeys[20], &switchRectB, sizeof(switchRectB));
 
-    if (obj->BuildSmall(
+    if (obj->Init(
             this,
-            static_cast<TrigLogicId>(logicType),
+            logicType,
             tileX,
             tileY,
             cellKey,
-            local,
+            linkedSwitchKeys,
             active,
             damageParam,
             requiredPickupType
         )
-        == TRIGID_ANY) {
+        == false) {
 
         delete obj;
         return NULL;

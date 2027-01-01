@@ -59,7 +59,7 @@ CSprite* CContainerObject::CreateNamed(
     const char* name,
     int objectFlags
 ) {
-    CLogic* logicTemplate = GetWorld()->GetLogicRegistry()->FindTemplate(name);
+    CLogic* logicTemplate = GetWorld()->GetLogicRegistry()->GetLogic(name);
     if (logicTemplate == NULL) {
         return NULL;
     }

@@ -848,7 +848,7 @@ public:
 
     b32 GruntInRadius(i32 playerIndex, i32 unitIndex);
 
-    b32 StepToyerBehavior();
+    b32 UpdateToyThief();
 
     i32 MovingDeath();
 

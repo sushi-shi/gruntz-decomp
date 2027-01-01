@@ -45,7 +45,7 @@ b32 CSplashState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStat
         return false;
     }
     SetCursor(NULL);
-    m_mgr->EnsureStandardVideoMode(false);
+    m_mgr->DefVideoResolution(false);
 
     m_stateResources = m_resourceArchive->GetDirFromPath("STATEZ_SPLASH");
     if (!m_stateResources) {

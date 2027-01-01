@@ -92,7 +92,7 @@ public:
     void SetImageSetByName(char index, const char* key);
 
     RVA(0x00077dc0, 0x1d)
-    void SetCell(i32 tileX, i32 tileY, i32 tileHandle) {
+    void SetValue(i32 tileX, i32 tileY, unsigned long tileHandle) {
         i32 index = m_tileRowOffsets[tileY] + tileX;
         m_tileHandles[index] = tileHandle;
     }
@@ -133,9 +133,9 @@ public:
 
     void WorldToViewport(LONG* px, LONG* py);
 
-    void SnapToTileCenter(struct Coord* out, i32 x, i32 y);
+    POINT Align(i32 x, i32 y);
     RVA(0x000d53a0, 0x19)
-    i32 GetTileHandle(i32 tileX, i32 tileY) {
+    unsigned long GetValue(i32 tileX, i32 tileY) {
         i32 index = m_tileRowOffsets[tileY] + tileX;
         return m_tileHandles[index];
     }
@@ -149,7 +149,7 @@ public:
     float m_scrollCenterY;
     float m_scrollScaleX;
     float m_scrollScaleY;
-    i32* m_tileHandles;
+    unsigned long* m_tileHandles;
     i32* m_tileRowOffsets;
     i32 m_tileColumns;
     i32 m_tileRows;

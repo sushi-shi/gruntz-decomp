@@ -19,8 +19,8 @@ public:
     void Term();
     i32 Update(unsigned long elapsedMs);
     i32 Draw(CVirtPage* target, b32 forceVisible);
-    void SetTime(i32 minutes, i32 seconds);
-    void AddTime(i32 minutes, i32 seconds);
+    void SetTime(unsigned long minutes, unsigned long seconds);
+    void AddTime(unsigned long minutes, unsigned long seconds);
     i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
     i32 Save(CArchiver* ar);
     i32 Load(CArchiver* ar);

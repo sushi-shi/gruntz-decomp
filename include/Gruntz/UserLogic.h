@@ -314,7 +314,7 @@ public:
     }
 
     CAni* FindAnimation(const char* key) const {
-        return m_wwdObject->GetWorld()->GetAnimationRegistry()->FindAnimation(key);
+        return m_wwdObject->GetWorld()->GetAnimationRegistry()->GetAni(key);
     }
 
     CSound* GetSound(const char* key) const {

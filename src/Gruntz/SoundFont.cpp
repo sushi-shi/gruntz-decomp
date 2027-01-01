@@ -75,7 +75,7 @@ DATA(0x0024e0c0)
 static u8 g_sfDeviceRatings[SF_MAX_DEVICES] = {0};
 
 RVA(0x000f8970, 0x3b4)
-i32 SFManager_SelectBestDevice() {
+i32 SF_Init() {
     g_sfDll = LoadLibraryA("SFMAN32.DLL");
     if (g_sfDll == NULL) {
         return 0;
@@ -179,9 +179,9 @@ i32 SFManager_SelectBestDevice() {
 }
 
 RVA(0x000f8e20, 0x56)
-void CloseSoundFontDevice() {
+void SF_Term() {
     if (g_sfReady != false && g_sfDevice != NULL && g_sfDeviceCount != 0) {
-        SfDeviceInitKeys();
+        SF_Clear();
         g_sfDevice->SF_Close(g_sfDeviceId);
         FreeLibrary(g_sfDll);
         g_sfDll = NULL;
@@ -192,12 +192,12 @@ void CloseSoundFontDevice() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000f8ea0, 0x6)
-i32 SoundFontDeviceReady() {
+i32 SF_Exist() {
     return g_sfReady;
 }
 
 RVA(0x000f8ec0, 0x50)
-i32 SfDeviceInitKeys() {
+i32 SF_Clear() {
     if (g_sfReady == false) {
         return 0;
     }
@@ -212,7 +212,7 @@ i32 SfDeviceInitKeys() {
 }
 
 RVA(0x000f8f30, 0x160)
-i32 BuildSoundFontPath(char drive) {
+i32 SF_Load(char drive) {
     if (g_sfReady == false) {
         return 0;
     }
@@ -226,7 +226,7 @@ i32 BuildSoundFontPath(char drive) {
     sprintf(g_sfLocal, "%s\\Gruntz.SF2", g_sfDir);
     sprintf(g_sfMusic4, "%c:\\MUSIC\\Gruntz4.SF2", drive);
     sprintf(g_sfMusic, "%c:\\MUSIC\\Gruntz.SF2", drive);
-    SfDeviceInitKeys();
+    SF_Clear();
 
     g_sfMidiLocation.m_BankIndex = 1;
     g_sfMidiLocation.m_PresetIndex = 0;
@@ -238,7 +238,7 @@ i32 BuildSoundFontPath(char drive) {
         hiVer = 1;
     }
     g_sfBufferObject.m_Buffer = hiVer ? g_sfLocal4 : g_sfLocal;
-    if (SfFileExists(g_sfBufferObject.m_Buffer)) {
+    if (SF_ExistFile(g_sfBufferObject.m_Buffer)) {
         res = g_sfDevice->SF_LoadBank(g_sfDeviceId, &g_sfMidiLocation, &g_sfBufferObject);
     }
     if (res != 0) {
@@ -249,7 +249,7 @@ i32 BuildSoundFontPath(char drive) {
 }
 
 RVA(0x000f90f0, 0x45)
-b32 SfFileExists(const char* szPath) {
+b32 SF_ExistFile(const char* szPath) {
     OFSTRUCT of;
 
     if (!szPath) {

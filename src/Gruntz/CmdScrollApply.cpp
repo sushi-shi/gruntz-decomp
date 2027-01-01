@@ -27,13 +27,13 @@ DATA(0x0024cfb0)
 CTimer g_scrollPace;
 
 RVA(0x000ebd30, 0x21)
-void Cmd_ResetScroll() {
+void ScreenPos_Reset() {
     g_screenShakeEndTime = 0;
     g_screenShakeDelayRemainingMs = 0;
     g_scrollPace.Clear();
 }
 RVA(0x000ebd70, 0x366)
-void UpdateMgrScroll(CGruntzMgr* pm, class CGruntzStatusBar* bar, b32 snapFlag) {
+void ScreenPos_Update(CGruntzMgr* pm, class CGruntzStatusBar* bar, b32 snapFlag) {
     CPlane* v = pm->World()->GetLevel()->m_mainPlane;
     i32 scrollX = v->GetScrollPixelX();
     i32 scrollY = v->GetScrollPixelY();
@@ -107,8 +107,8 @@ void UpdateMgrScroll(CGruntzMgr* pm, class CGruntzStatusBar* bar, b32 snapFlag) 
 }
 
 RVA(0x000ec1c0, 0x43)
-void StartScreenShake(
-    i32 durationMs,
+void ScreenPos_Shake(
+    unsigned long durationMs,
     i32 amplitudeX,
     i32 amplitudeY,
     i32 minDelayMs,

@@ -164,11 +164,7 @@ RVA(0x000ab310, 0x18d)
 CSingleFrameMessage::CSingleFrameMessage(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     m_object->SetImageFrameByName("GAME_MESSAGEZ", m_wwdObject->m_id);
-    CRect bounds;
-    {
-        RECT frame;
-        bounds = *g_gameReg->GetViewRect(&frame);
-    }
+    CRect bounds = g_gameReg->GetViewRect();
     CSize half;
     half.cy = bounds.Height() / 2;
     half.cx = bounds.Width() / 2;

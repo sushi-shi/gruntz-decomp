@@ -332,7 +332,7 @@ b32 CWap::LoadSnapshot(WorldSerializationCallback callback, char* path, LogicTyp
     }
 
     archive.Ready();
-    GetLevel()->DeactivateDistantObjectsOnMainPlane();
+    GetLevel()->DeactivateObjects();
     return true;
 }
 

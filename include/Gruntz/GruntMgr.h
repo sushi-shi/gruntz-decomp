@@ -216,8 +216,8 @@ public:
 
     b32 OnMouseMove(i32 x, i32 y);
 
-    void EnqueueGuardBegin(i32 playerIndex, i32 unitIndex);
-    void EnqueueGuardEnd(i32 playerIndex, i32 unitIndex);
+    void SetPlayerDefender(i32 playerIndex, i32 unitIndex);
+    void ClearPlayerDefender(i32 playerIndex, i32 unitIndex);
 
     b32 HandleTargetSelection(
         i32 targetX,

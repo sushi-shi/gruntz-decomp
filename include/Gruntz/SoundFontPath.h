@@ -12,7 +12,7 @@ GZ_ENUM_CONST_BEGIN(SoundFontDeviceRating)
     SF_DEVICE_RATING_UNUSABLE = 0x40
 GZ_ENUM_CONST_END(SoundFontDeviceRating)
 
-i32 SfDeviceInitKeys();
-b32 SfFileExists(const char* szPath);
+i32 SF_Clear();
+b32 SF_ExistFile(const char* szPath);
 
 #endif // GRUNTZ_GRUNTZ_SOUNDFONTPATH_H

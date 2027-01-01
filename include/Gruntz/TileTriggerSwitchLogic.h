@@ -14,38 +14,37 @@ class CTriggerMgr;
 
 class CTileTriggerSwitchLogic {
 public:
-    virtual b32 Setup(
-        CTriggerMgr* owner,
-        TrigLogicId typeId,
-        i32 tileX,
-        i32 tileY,
-        i32 cellKey,
-        b32 active,
-        i32 damageParam,
-        i32 requiredPickupType
-    );
-
     RVA(0x00110460, 0x64)
-    virtual b32 BuildSmall(
+    virtual b32 Init(
         CTriggerMgr* owner,
-        TrigLogicId typeId,
+        i32 typeId,
         i32 tileX,
         i32 tileY,
         i32 cellKey,
-        const RECT* rect,
+        i32 linkedSwitchKeys[],
         b32 active,
-        i32 damageParam,
+        unsigned long damageParam,
         i32 requiredPickupType
     ) {
         if (m_initialized != false) {
             return false;
         }
-        if (typeId == TRIGID_EXCLUSIVE_SWITCH_4 && rect[0].left == 0) {
+        if (typeId == TRIGID_EXCLUSIVE_SWITCH_4 && linkedSwitchKeys[0] == 0) {
             return false;
         }
-        memcpy(m_linkedSwitchKeys, rect, sizeof(m_linkedSwitchKeys));
-        return Setup(owner, typeId, tileX, tileY, cellKey, active, damageParam, requiredPickupType);
+        memcpy(m_linkedSwitchKeys, linkedSwitchKeys, sizeof(m_linkedSwitchKeys));
+        return Init(owner, typeId, tileX, tileY, cellKey, active, damageParam, requiredPickupType);
     }
+    virtual b32 Init(
+        CTriggerMgr* owner,
+        i32 typeId,
+        i32 tileX,
+        i32 tileY,
+        i32 cellKey,
+        b32 active,
+        unsigned long damageParam,
+        i32 requiredPickupType
+    );
     virtual b32 SetDown();
     virtual b32 SetUp();
 
@@ -54,9 +53,6 @@ public:
     ~CTileTriggerSwitchLogic() {
         m_initialized = false;
     }
-
-    b32 AreMultiSwitchLinksActive();
-    b32 AreCheckpointSwitchLinksActive();
 
     b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
     b32 Save(CArchiver* s);
@@ -106,6 +102,8 @@ public:
 class CTileMultiTriggerSwitchLogic : public CTileTriggerSwitchLogic {
 public:
     CTileMultiTriggerSwitchLogic();
+
+    b32 IsEverySwitchDown();
 };
 
 class CTileExclusiveTriggerSwitchLogic : public CTileTriggerSwitchLogic {
@@ -139,15 +137,17 @@ public:
 
     CCheckpointTriggerSwitchLogic();
 
-    virtual b32 BuildSmall(
+    b32 IsEverySwitchDown();
+
+    virtual b32 Init(
         CTriggerMgr* owner,
-        TrigLogicId typeId,
+        i32 typeId,
         i32 tileX,
         i32 tileY,
         i32 cellKey,
-        const RECT* rect,
+        i32 linkedSwitchKeys[],
         b32 active,
-        i32 damageParam,
+        unsigned long damageParam,
         i32 requiredPickupType
     ) OVERRIDE;
 };

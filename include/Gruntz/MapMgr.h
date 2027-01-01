@@ -92,7 +92,7 @@ public:
     void Clip(const tagRECT* r);
     inline b32 InSearchBounds(i32 x, i32 y) const;
     void ComputeCellFlags(i32 x, i32 y, i32 tileId);
-    b32 AllocGrid(unsigned long width, unsigned long height, void (*callback)());
+    b32 Init(unsigned long width, unsigned long height, void (*callback)());
     b32 FindPathWithEndpointOverrides(
         i32 startX,
         i32 startY,

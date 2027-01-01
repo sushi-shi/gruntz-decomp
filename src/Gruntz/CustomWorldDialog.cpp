@@ -202,7 +202,7 @@ b32 ReadDialog(HWND hDlg) {
     g_customLevelPath += "\\Custom\\";
     g_customLevelPath += levelName;
     g_customLevelPath += ".WWD";
-    if (!FileExists(g_customLevelPath)) {
+    if (!ExistFile(g_customLevelPath)) {
         g_customLevelPath.Empty();
         return false;
     }
@@ -237,7 +237,7 @@ BOOL CALLBACK Custom_WorldInfoDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPa
             WwdHeader info;
             char baseLevel[32];
             b32 bad = true;
-            if (g_customWorldGameWorld != NULL && FileExists(g_customLevelPath)
+            if (g_customWorldGameWorld != NULL && ExistFile(g_customLevelPath)
                 && g_customWorldGameWorld->GetLevel()->IsValidWwd(g_customLevelPath, &info)) {
                 SetDlgItemTextA(hDlg, IDC_CUSTOM_WORLD_NAME, g_infoLevelName);
                 SetDlgItemTextA(hDlg, IDC_CUSTOM_WORLD_AUTHOR, info.m_author);
@@ -288,7 +288,7 @@ b32 DoInfoDialog(HWND hDlg) {
     g_customLevelPath += "\\Custom\\";
     g_customLevelPath += levelName;
     g_customLevelPath += ".WWD";
-    if (!FileExists(g_customLevelPath)) {
+    if (!ExistFile(g_customLevelPath)) {
         g_customLevelPath.Empty();
         return false;
     }

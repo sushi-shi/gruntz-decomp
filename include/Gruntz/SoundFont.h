@@ -3,9 +3,9 @@
 
 #include <Ints.h>
 
-i32 SFManager_SelectBestDevice();
-void CloseSoundFontDevice();
-i32 SoundFontDeviceReady();
-i32 BuildSoundFontPath(char drive);
+i32 SF_Init();
+void SF_Term();
+i32 SF_Exist();
+i32 SF_Load(char drive);
 
 #endif // GRUNTZ_GRUNTZ_SOUNDFONT_H

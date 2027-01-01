@@ -47,7 +47,7 @@ void ClearTopmostStyle(HWND hWnd) {
 }
 
 RVA(0x001189c0, 0x45)
-b32 FileExists(const char* szPath) {
+b32 ExistFile(const char* szPath) {
     OFSTRUCT of;
 
     if (!szPath) {

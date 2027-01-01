@@ -39,7 +39,7 @@
 #include <string.h>
 
 RVA(0x000f7d90, 0x171)
-b32 CGrunt::StepToyerBehavior() {
+b32 CGrunt::UpdateToyThief() {
     m_defenderPx = m_lastTilePx;
     if (m_carriedToyType == PICKUP_NONE) {
         m_aiType = AI_POSTGUARD;

@@ -82,7 +82,7 @@ b32 CMenuState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateI
     if (!CState::Init(gameManager, levelIndex, previousStateId)) {
         return false;
     }
-    m_mgr->EnsureStandardVideoMode(false);
+    m_mgr->DefVideoResolution(false);
     m_stateResources = GetRezMgr()->GetDirFromPath("STATEZ_MENU");
     if (m_stateResources == NULL) {
         return false;

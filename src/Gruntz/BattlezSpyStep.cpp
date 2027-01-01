@@ -41,7 +41,7 @@ static inline b32 NearAttackWaypoint(CGrunt* unit, CCompConAI* opponent) {
 }
 
 RVA(0x000358a0, 0x2d6)
-b32 CCompConAI::SendSpyToEnemyBase(CGrunt* unit) {
+b32 CCompConAI::UpdateSpyzGrunt(CGrunt* unit) {
     i32 targetPlayer = unit->ArrivalCell().m_x;
     CPlayerSlot* player = NULL;
     CCompConAI* opponent = NULL;

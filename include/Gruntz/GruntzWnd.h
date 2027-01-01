@@ -20,8 +20,8 @@ public:
     virtual b32 OnClose() OVERRIDE;
     virtual b32 OnPaint() OVERRIDE;
     virtual b32 OnChar(WPARAM charCode, LPARAM keyData) OVERRIDE;
-    virtual b32 OnKeyDown(WPARAM virtualKey, LPARAM keyData) OVERRIDE;
-    virtual b32 OnKeyUp(WPARAM virtualKey, LPARAM keyData) OVERRIDE;
+    virtual b32 OnKeyDown(i32 virtualKey, long keyData) OVERRIDE;
+    virtual b32 OnKeyUp(i32 virtualKey, long keyData) OVERRIDE;
     virtual b32 OnActivateApp(WPARAM wParam, LPARAM lParam) OVERRIDE;
     virtual b32 OnLButtonDown(u16 keyFlags, i32 x, i32 y) OVERRIDE;
     virtual b32 OnRButtonDown(u16 keyFlags, i32 x, i32 y) OVERRIDE;

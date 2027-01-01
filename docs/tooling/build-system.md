@@ -64,13 +64,13 @@ one. It prints for each one:
 soundfont: 4/5 at MAX 100, 1 below 100 now, 1 moved in this run
   below 100 now:
         now     max    peak  rva       function
-      50.00  100.00  100.00  0x0f8ea0  ?SoundFontDeviceReady@@YAHXZ
+      50.00  100.00  100.00  0x0f8ea0  ?SF_Exist@@YAHXZ
   moved in this run:
      before     now  rva       function
-     100.00   50.00  0x0f8ea0  ?SoundFontDeviceReady@@YAHXZ
+     100.00   50.00  0x0f8ea0  ?SF_Exist@@YAHXZ
   MAX changes:
         max     now  rva       function  [kind]
-     100.00   50.00  0x0f8ea0  ?SoundFontDeviceReady@@YAHXZ  [drop]
+     100.00   50.00  0x0f8ea0  ?SF_Exist@@YAHXZ  [drop]
 ```
 
 - **below 100 now**: where the unit stands: the score of this compile, the

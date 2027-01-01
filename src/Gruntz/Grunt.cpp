@@ -519,7 +519,7 @@ b32 CGrunt::Select() {
     }
 
     if (m_guarding != false && g_gameReg->GetGameMode() == GAMEMODE_MULTIPLAYER) {
-        m_triggerMgr->EnqueueGuardEnd(m_playerIndex, m_unitIndex);
+        m_triggerMgr->ClearPlayerDefender(m_playerIndex, m_unitIndex);
     } else if (m_guarding != false) {
         END_GUARD(this);
     }

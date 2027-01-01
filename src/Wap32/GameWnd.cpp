@@ -82,17 +82,12 @@ LRESULT CALLBACK CGameApp::GameWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, L
             }
             break;
         case WM_MOVE:
-            if (g_activeGameWnd
-                    ->OnMove(LOWORD(lParam), HIWORD(lParam))) {
+            if (g_activeGameWnd->OnMove(LOWORD(lParam), HIWORD(lParam))) {
                 return 0;
             }
             break;
         case WM_SIZE:
-            if (g_activeGameWnd->OnSize(
-                    wParam,
-                    LOWORD(lParam),
-                    HIWORD(lParam)
-                )) {
+            if (g_activeGameWnd->OnSize(wParam, LOWORD(lParam), HIWORD(lParam))) {
                 return 0;
             }
             break;
@@ -142,65 +137,37 @@ LRESULT CALLBACK CGameApp::GameWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, L
             }
             break;
         case WM_LBUTTONDOWN:
-            if (g_activeGameWnd->OnLButtonDown(
-                    wParam,
-                    LOWORD(lParam),
-                    HIWORD(lParam)
-                )) {
+            if (g_activeGameWnd->OnLButtonDown(wParam, LOWORD(lParam), HIWORD(lParam))) {
                 return 0;
             }
             break;
         case WM_LBUTTONUP:
-            if (g_activeGameWnd->OnLButtonUp(
-                    wParam,
-                    LOWORD(lParam),
-                    HIWORD(lParam)
-                )) {
+            if (g_activeGameWnd->OnLButtonUp(wParam, LOWORD(lParam), HIWORD(lParam))) {
                 return 0;
             }
             break;
         case WM_RBUTTONDOWN:
-            if (g_activeGameWnd->OnRButtonDown(
-                    wParam,
-                    LOWORD(lParam),
-                    HIWORD(lParam)
-                )) {
+            if (g_activeGameWnd->OnRButtonDown(wParam, LOWORD(lParam), HIWORD(lParam))) {
                 return 0;
             }
             break;
         case WM_RBUTTONUP:
-            if (g_activeGameWnd->OnRButtonUp(
-                    wParam,
-                    LOWORD(lParam),
-                    HIWORD(lParam)
-                )) {
+            if (g_activeGameWnd->OnRButtonUp(wParam, LOWORD(lParam), HIWORD(lParam))) {
                 return 0;
             }
             break;
         case WM_MOUSEMOVE:
-            if (g_activeGameWnd->OnMouseMove(
-                    wParam,
-                    LOWORD(lParam),
-                    HIWORD(lParam)
-                )) {
+            if (g_activeGameWnd->OnMouseMove(wParam, LOWORD(lParam), HIWORD(lParam))) {
                 return 0;
             }
             break;
         case WM_LBUTTONDBLCLK:
-            if (g_activeGameWnd->OnLButtonDblClick(
-                    wParam,
-                    LOWORD(lParam),
-                    HIWORD(lParam)
-                )) {
+            if (g_activeGameWnd->OnLButtonDblClick(wParam, LOWORD(lParam), HIWORD(lParam))) {
                 return 0;
             }
             break;
         case WM_RBUTTONDBLCLK:
-            if (g_activeGameWnd->OnRButtonDblClick(
-                    wParam,
-                    LOWORD(lParam),
-                    HIWORD(lParam)
-                )) {
+            if (g_activeGameWnd->OnRButtonDblClick(wParam, LOWORD(lParam), HIWORD(lParam))) {
                 return 0;
             }
             break;
@@ -249,7 +216,7 @@ b32 CGameWnd::OnChar(WPARAM, LPARAM) {
 }
 
 RVA(0x0013d450, 0x5)
-b32 CGameWnd::OnKeyDown(WPARAM, LPARAM) {
+b32 CGameWnd::OnKeyDown(i32, long) {
     return false;
 }
 

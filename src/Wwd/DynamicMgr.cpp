@@ -108,7 +108,7 @@ CDotObject* CDynamicMgr::CreateNamedDotObject(
         x,
         y,
         sortKey,
-        GetWorld()->GetLogicRegistry()->FindTemplate(name),
+        GetWorld()->GetLogicRegistry()->GetLogic(name),
         dotColor,
         objectFlags
     );
@@ -137,7 +137,7 @@ CDynamicMgr::CreateNamedDeferredObject(int id, int sortKey, const char* name, in
     return CreateDeferredObject(
         id,
         sortKey,
-        GetWorld()->GetLogicRegistry()->FindTemplate(name),
+        GetWorld()->GetLogicRegistry()->GetLogic(name),
         objectFlags
     );
 }
@@ -166,7 +166,7 @@ CSprite* CDynamicMgr::CreateSpriteObject(
 RVA(0x001597b0, 0x57)
 CSprite*
 CDynamicMgr::CreateSprite(i32 id, i32 x, i32 y, i32 sortKey, const char* name, i32 objectFlags) {
-    CLogic* logicTemplate = GetWorld()->GetLogicRegistry()->FindTemplate(name);
+    CLogic* logicTemplate = GetWorld()->GetLogicRegistry()->GetLogic(name);
     if (!logicTemplate) {
         return NULL;
     }
@@ -197,7 +197,7 @@ b32 CDynamicMgr::AddNamedSprite(
     if (obj == NULL) {
         return false;
     }
-    CLogic* logicTemplate = GetWorld()->GetLogicRegistry()->FindTemplate(name);
+    CLogic* logicTemplate = GetWorld()->GetLogicRegistry()->GetLogic(name);
     if (logicTemplate == NULL) {
         return false;
     }
@@ -246,7 +246,7 @@ CContainerObject* CDynamicMgr::CreateNamedContainerObject(
     const char* name,
     int objectFlags
 ) {
-    CLogic* logicTemplate = GetWorld()->GetLogicRegistry()->FindTemplate(name);
+    CLogic* logicTemplate = GetWorld()->GetLogicRegistry()->GetLogic(name);
     if (logicTemplate == NULL) {
         return NULL;
     }
@@ -719,7 +719,7 @@ CDynamic* CDynamicMgr::FindByLogicRecord(i32 id, CLogic* logicRecord) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015a8c0, 0x7d)
 CDynamic* CDynamicMgr::Find(i32 id, const char* key) {
-    CLogic* logicTemplate = GetWorld()->GetLogicRegistry()->FindTemplate(key);
+    CLogic* logicTemplate = GetWorld()->GetLogicRegistry()->GetLogic(key);
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
         CDynamic* obj = NextChild(pos);

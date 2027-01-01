@@ -6,7 +6,7 @@
 #include <DDrawMgr/LogicMgr.h>
 
 RVA(0x0009cab0, 0x23)
-inline CLogic* CLogicMgr::FindTemplate(const char* key) {
+inline CLogic* CLogicMgr::GetLogic(const char* key) {
     CObject* found = NULL;
     ASSERT(key != NULL);
     m_templatesByName.Lookup(key, found);

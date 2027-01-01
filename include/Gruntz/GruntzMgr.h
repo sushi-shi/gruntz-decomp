@@ -135,7 +135,7 @@ public:
     void RefreshGameClock();
     void OnActivateApp(b32 active, unsigned long unused);
     b32 IsPlayState();
-    b32 EnsureStandardVideoMode(b32 save);
+    b32 DefVideoResolution(b32 save);
     b32 SetVideoResolution(i32 width, i32 height, b32 save);
 
     b32 IncVideoResolution();
@@ -199,8 +199,8 @@ public:
 
     b32 SetAssetRoot(char* path);
 
-    void FadeOutMusic(i32 durationMs);
-    void FadeInMusic(i32 durationMs);
+    void FadeOutMusic(unsigned long durationMs);
+    void FadeInMusic(unsigned long durationMs);
 
     b32 DoSetSkillDialog();
 
@@ -281,7 +281,7 @@ public:
     RVA(0x00111ec0, 0x37)
     void ChangeTile(i32 x, i32 y, i32 tileHandle) {
         CPlane* plane = World()->GetLevel()->GetMainPlane();
-        plane->SetCell(x, y, tileHandle);
+        plane->SetValue(x, y, tileHandle);
         GetMapMgr()->ComputeCellFlags(x, y, tileHandle);
     }
     b32 SetGameLevel(i32 level, b32 forceTransition, i32 unused);
@@ -310,7 +310,7 @@ public:
     b32 Save(CArchiver* ar);
     b32 Load(CArchiver* ar);
 
-    RECT* GetViewRect(RECT* out);
+    RECT GetViewRect();
 
     unsigned long GetLevelCRC(
         b32 useDirectLevelReference,

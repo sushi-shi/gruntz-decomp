@@ -89,7 +89,7 @@ b32 CGruntzWnd::OnChar(WPARAM charCode, LPARAM keyData) {
 }
 
 RVA(0x000948e0, 0x21)
-b32 CGruntzWnd::OnKeyDown(WPARAM virtualKey, LPARAM keyData) {
+b32 CGruntzWnd::OnKeyDown(i32 virtualKey, long keyData) {
     CGruntzMgr* mgr = GameMgr();
     if (!mgr) {
         return false;
@@ -98,7 +98,7 @@ b32 CGruntzWnd::OnKeyDown(WPARAM virtualKey, LPARAM keyData) {
 }
 
 RVA(0x00094920, 0x21)
-b32 CGruntzWnd::OnKeyUp(WPARAM virtualKey, LPARAM keyData) {
+b32 CGruntzWnd::OnKeyUp(i32 virtualKey, long keyData) {
     CGruntzMgr* mgr = GameMgr();
     if (!mgr) {
         return false;

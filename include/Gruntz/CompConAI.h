@@ -43,7 +43,7 @@ public:
     b32 TryResurrectGruntAt(i32 tileX, i32 tileY);
     b32 RouteToNearestGooPuddle(CGrunt* unit);
     b32 HasAvailableGooPuddleAt(i32 tileX, i32 tileY);
-    b32 ForcePlaceFromReserve(CGrunt* unit);
+    b32 UpdateShovelzGrunt(CGrunt* unit);
     Coord PickAttackWaypoint(CGrunt* unit, i32 targetPlayerIndex);
 
     b32 RouteUnitTo(
@@ -71,8 +71,8 @@ public:
     b32 RouteToLinkedSwitch(CGrunt* unit, i32 col, i32 row);
     CGrunt* PickRandomIdleUnit(i32 unused);
     b32 AcceptAlways(CGrunt* unit);
-    b32 CheckQueuedSpawnTile(CGrunt* unit);
-    b32 SendSpyToEnemyBase(CGrunt* unit);
+    b32 UpdateGauntletzGrunt(CGrunt* unit);
+    b32 UpdateSpyzGrunt(CGrunt* unit);
     b32 UpdateAllGruntz();
     b32 RepathAroundBlockedTiles(CGrunt* unit);
     CGrunt* FindNearestEnemyInBox(i32 cx, i32 cy, i32 halfW, i32 halfH);
@@ -92,7 +92,7 @@ public:
     b32 PursueNearbyEnemy(CGrunt* unit);
     b32 StepDefenderUnit(CGrunt* grunt);
 
-    b32 ScanRegion(CGrunt* g);
+    b32 UpdateBrickzGrunt(CGrunt* g);
 
     b32 RerouteSwitchSeeker(CGrunt* grunt);
 

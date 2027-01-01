@@ -19,7 +19,7 @@ public:
     virtual void Unload() OVERRIDE;
 
     RVA(0x0006b2a0, 0x23)
-    CAni* FindAnimation(const char* key) {
+    CAni* GetAni(const char* key) {
         void* value = NULL;
         m_animations.Lookup(key, value);
         CAni* animation = static_cast<CAni*>(value);
