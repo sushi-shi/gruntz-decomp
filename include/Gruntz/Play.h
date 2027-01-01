@@ -187,13 +187,13 @@ public:
 
     void DrawMessageText(
         i32 messageId,
-        i32 fontSel,
-        i32 toFrontPage,
-        i32 r,
-        i32 g,
-        i32 b,
-        i32 flag,
-        RECT* rectSrc
+        i32 fontSelection,
+        b32 toFrontPage,
+        i32 red,
+        i32 green,
+        i32 blue,
+        b32 centerText,
+        RECT* bounds
     );
 
     i32 ShowHelpMessage(i32 messageId);
@@ -263,12 +263,12 @@ public:
 
     i32 ExecuteCommand(
         u8 playerIndex,
-        char unitIndex,
-        GZ_ENUM_STORAGE(PlayerCommandKind, char) commandKind,
-        i16 targetXOrPlayerIndex,
-        i16 targetYOrUnitIndex,
-        char pickupType,
-        u8 scheduleSlot
+        u8 unitIndex,
+        u8 commandKind,
+        u16 targetXOrPlayerIndex,
+        u16 targetYOrUnitIndex,
+        u8 pickupType,
+        u8 unusedScheduleSlot
     );
     i32 Flip();
 
