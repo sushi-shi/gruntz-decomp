@@ -47,7 +47,9 @@ other, and each is compared with retail as `gruntz match` does:
 4. while none is exact, the names in front: their keys, all moved together by -256
    to 255 and into the other windows, alone and with the two counts;
 5. around an exact place, the whole window of each kind. The told count is the
-   middle of its run.
+   middle of its run;
+6. in a unit with several functions to tell, the next 8,192 numbers of names in
+   front of everything, for the numbers that make some of them exact together.
 
 **What "no count" means.** A function that the findings call never exact, or
 changed by no count, went through steps 1 to 4. So for each of the two counts
@@ -86,7 +88,8 @@ brings it back to its lost score, whether it is back without one, or the best
 score that any count gives. A row whose function was renamed or moved is found
 by its address in the bank. It writes nothing.
 
-`--findings` sorts every function below 100 into those that are exact with a
+`--findings` sorts every function below 100 by its best banked score (is it
+proven by a count, or brought back by one), and into those that are exact with a
 count, those that change and are never exact, and those that no count changes,
 in [names-in-front-findings.md](../todos/names-in-front-findings.md).
 
@@ -98,7 +101,7 @@ in [names-in-front-findings.md](../todos/names-in-front-findings.md).
 | `names` | so many names are counted in front of the function: the key of its first own name, a parameter or a local |
 | `made` | so many when the back end begins it: the first key of a name that the back end makes for it |
 | `names_fit`, `made_fit` | the run of counts around the told one that do the same |
-| `headers` | `KEY=NAME`: the keys of names declared in front, where the function looks at them |
+| `headers` | `KEY=NAME`: the keys of names declared in front, where the function looks at them; or the address of the function whose number this one has as well |
 | `without` | the function's score without the row |
 
 `-` leaves a count as it is. A row tells only what the function needs:
@@ -119,6 +122,22 @@ All of them are whole numbers and not differences to ours. So a row goes on
 fitting when a header gets a name or the function in front gets a local, and an
 edit of one function leaves the rows of the others alone. What moves a row is the
 function's own text.
+
+**One number for several functions.** Names that are missing in front of a unit
+move the keys of everything behind them by as much. So where the same move
+makes several functions of a unit exact, the table tells it once: the function
+that is compiled first has it as its `names`, and the rows of the others have
+its address in `headers`. All keys of these functions, of own, made and header
+names, then count as much higher as that number is above our own. Functions of
+the unit that are not in the group are compiled as the plain compiler compiles
+them. The search looks for the move that fits the most functions, then for the
+next; a function that is left over keeps a row of its own. A number that
+explains several functions is a hint about the original's headers, a number for
+one is not. The check says by how many numbers the functions are told.
+
+A group is less steady than a row of its own: when a function in front of a
+member gets or loses names, that member moves against the first one. Then the
+check names it, and `--write UNIT` finds the numbers again.
 
 **Names of headers.** Some functions compare the key of a name that is declared in
 front of them, such as a global, with that of another or with one of their own.
