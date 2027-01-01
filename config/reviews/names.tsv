@@ -1789,12 +1789,12 @@ function:PercentToMidiVolume	function	PercentToMidiVolume	include/Dsndmgr/Volume
 file:Enums.h	file	Enums.h	include/Enums.h	250	ours				d60079d85bab	pending	
 macro:AT	macro	AT	include/Enums.h	84	ours				b6a495f506f5	pending	
 macro:BIT	macro	BIT	include/Enums.h	0	ours				b6a495f506f5	pending	
-macro:GZ_ENUM_BEGIN	macro	GZ_ENUM_BEGIN	include/Enums.h	117	ours				b6a495f506f5	pending	
+macro:GZ_ENUM_BEGIN	macro	GZ_ENUM_BEGIN	include/Enums.h	116	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_BEGIN_SPLIT	macro	GZ_ENUM_BEGIN_SPLIT	include/Enums.h	8	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_BITFIELD	macro	GZ_ENUM_BITFIELD	include/Enums.h	0	ours				b6a495f506f5	pending	
-macro:GZ_ENUM_CONST_BEGIN	macro	GZ_ENUM_CONST_BEGIN	include/Enums.h	115	ours				b6a495f506f5	pending	
-macro:GZ_ENUM_CONST_END	macro	GZ_ENUM_CONST_END	include/Enums.h	115	ours				b6a495f506f5	pending	
-macro:GZ_ENUM_END	macro	GZ_ENUM_END	include/Enums.h	117	ours				b6a495f506f5	pending	
+macro:GZ_ENUM_CONST_BEGIN	macro	GZ_ENUM_CONST_BEGIN	include/Enums.h	118	ours				b6a495f506f5	pending	
+macro:GZ_ENUM_CONST_END	macro	GZ_ENUM_CONST_END	include/Enums.h	118	ours				b6a495f506f5	pending	
+macro:GZ_ENUM_END	macro	GZ_ENUM_END	include/Enums.h	116	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_END_SPLIT	macro	GZ_ENUM_END_SPLIT	include/Enums.h	8	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_FLAGS_BEGIN	macro	GZ_ENUM_FLAGS_BEGIN	include/Enums.h	28	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_FLAGS_END	macro	GZ_ENUM_FLAGS_END	include/Enums.h	28	ours				b6a495f506f5	pending	
@@ -1807,7 +1807,7 @@ macro:GZ_ENUM_STEPPED	macro	GZ_ENUM_STEPPED	include/Enums.h	2	ours				b6a495f506
 macro:GZ_ENUM_STORAGE	macro	GZ_ENUM_STORAGE	include/Enums.h	35	ours				b6a495f506f5	pending	
 macro:GZ_STRICT_ENUMS	macro	GZ_STRICT_ENUMS	include/Enums.h	3	ours				b6a495f506f5	pending	
 macro:HAS	macro	HAS	include/Enums.h	141	ours				b6a495f506f5	pending	
-macro:IDX	macro	IDX	include/Enums.h	1678	ours				b6a495f506f5	pending	
+macro:IDX	macro	IDX	include/Enums.h	1662	ours				b6a495f506f5	pending	
 file:Font.h	file	Font.h	include/Font/Font.h	4	ours				f082d3d92718	pending	
 class:Font	class	Font	include/Font/Font.h	21	asset-key	"Font"		not judged: no destructor or default constructor has a jump	c8554ea0a006	pending	
 class:FontRenderer	class	FontRenderer	include/Font/Font.h	13	ours			not judged: no destructor or default constructor has a jump	0e879ccbb4b8	pending	
@@ -2572,27 +2572,28 @@ enumerator:CardinalDir::CARDINAL_WEST	enumerator	CardinalDir::CARDINAL_WEST	incl
 file:ChainForward.h	file	ChainForward.h	include/Gruntz/ChainForward.h	3	ours				5362df9ba4da	rename:SaveBufferShot.h	nothing is chained or forwarded: it saves the back and the overlay buffer through SaveScreenshot; probably one file with SaveFrontBufferShot.cpp and SaveScreenshot.cpp, see proposals
 function:SaveBackBufferShot	function	SaveBackBufferShot	include/Gruntz/ChainForward.h	0	ours			out	a4b2fafd88c4	keep	ours; saves CDDrawSubMgrPages::GetBackBuffer; no caller in retail
 function:SaveOverlayBufferShot	function	SaveOverlayBufferShot	include/Gruntz/ChainForward.h	1	ours			out	a4b2fafd88c4	keep	ours; saves the overlay buffer, called by CSaveGame::Save after CopyFrontToOverlay
-file:ChatBoxOwner.h	file	ChatBoxOwner.h	include/Gruntz/ChatBoxOwner.h	7	ours				9c4a654696a3	pending	
-class:CChatBox	class	CChatBox	include/Gruntz/ChatBoxOwner.h	16	ours			not judged: no destructor or default constructor has a jump	765cd02ca0f8	pending	
-enum:ChatBoxLayout	enum	ChatBoxLayout	include/Gruntz/ChatBoxOwner.h	3	ours				dd1a31ff9dbf	pending	
-enumerator:ChatBoxLayout::CHATBOX_WITH_HIDDEN_STATUSBAR	enumerator	ChatBoxLayout::CHATBOX_WITH_HIDDEN_STATUSBAR	include/Gruntz/ChatBoxOwner.h	5	ours				82843d63ca4f	pending	
-enumerator:ChatBoxLayout::CHATBOX_WITH_LEFT_STATUSBAR	enumerator	ChatBoxLayout::CHATBOX_WITH_LEFT_STATUSBAR	include/Gruntz/ChatBoxOwner.h	4	ours				82843d63ca4f	pending	
-enumerator:ChatBoxLayout::CHATBOX_WITH_RIGHT_STATUSBAR	enumerator	ChatBoxLayout::CHATBOX_WITH_RIGHT_STATUSBAR	include/Gruntz/ChatBoxOwner.h	7	ours				82843d63ca4f	pending	
-field:CChatBox::m_attached	field	CChatBox::m_attached	include/Gruntz/ChatBoxOwner.h	3	ours				1859e9af0af9	pending	
-field:CChatBox::m_gameText	field	CChatBox::m_gameText	include/Gruntz/ChatBoxOwner.h	13	ours				1859e9af0af9	pending	
-field:CChatBox::m_inputActive	field	CChatBox::m_inputActive	include/Gruntz/ChatBoxOwner.h	6	ours				1859e9af0af9	pending	
-field:CChatBox::m_layout	field	CChatBox::m_layout	include/Gruntz/ChatBoxOwner.h	5	ours				1859e9af0af9	pending	
-field:CChatBox::m_originX	field	CChatBox::m_originX	include/Gruntz/ChatBoxOwner.h	11	ours				1859e9af0af9	pending	
-field:CChatBox::m_originY	field	CChatBox::m_originY	include/Gruntz/ChatBoxOwner.h	9	ours				1859e9af0af9	pending	
-field:CChatBox::m_world	field	CChatBox::m_world	include/Gruntz/ChatBoxOwner.h	3	ours				1859e9af0af9	pending	
-method:CChatBox::Attach	method	CChatBox::Attach	include/Gruntz/ChatBoxOwner.h	2	ours			out	2e7b21637a63	pending	
-method:CChatBox::Configure	method	CChatBox::Configure	include/Gruntz/ChatBoxOwner.h	9	ours			out	2e7b21637a63	pending	
-method:CChatBox::Deactivate	method	CChatBox::Deactivate	include/Gruntz/ChatBoxOwner.h	3	ours			out	2e7b21637a63	pending	
-method:CChatBox::Draw	method	CChatBox::Draw	include/Gruntz/ChatBoxOwner.h	2	ours			out	2e7b21637a63	pending	
-method:CChatBox::HandleTextInputKey	method	CChatBox::HandleTextInputKey	include/Gruntz/ChatBoxOwner.h	2	ours			out	2e7b21637a63	pending	
-method:CChatBox::HitTest	method	CChatBox::HitTest	include/Gruntz/ChatBoxOwner.h	2	string	word in: Input=%i, Activate=%i, Deact=%i, Update=%i, HitTest=%i, Draw=%i, Fixed=%i, Statu		out	390f1e6bdde6	pending	
-method:CChatBox::IsInputActive	method	CChatBox::IsInputActive	include/Gruntz/ChatBoxOwner.h	5	ours			not judged: no retail address	2e7b21637a63	pending	
-method:CChatBox::SetInputActive	method	CChatBox::SetInputActive	include/Gruntz/ChatBoxOwner.h	4	ours			not judged: no retail address	2e7b21637a63	pending	
+file:ChatBoxOwner.h	file	ChatBoxOwner.h	include/Gruntz/ChatBoxOwner.h	7	ours				9c4a654696a3	rename:ChatBox.h	with its source file
+class:CChatBox	class	CChatBox	include/Gruntz/ChatBoxOwner.h	16	ours			not judged: no destructor or default constructor has a jump	765cd02ca0f8	keep	ours; its picture is GAME_CHATBOX; no name of it fits retail's jump table and a word list found none
+enum:ChatBoxLayout	enum	ChatBoxLayout	include/Gruntz/ChatBoxOwner.h	3	ours				dd1a31ff9dbf	keep	where the status bar stands beside the box
+enumerator:ChatBoxLayout::CHATBOX_WITH_HIDDEN_STATUSBAR	enumerator	ChatBoxLayout::CHATBOX_WITH_HIDDEN_STATUSBAR	include/Gruntz/ChatBoxOwner.h	5	ours				82843d63ca4f	keep	set by CPlay as it places the status bar; the three values of one layout
+enumerator:ChatBoxLayout::CHATBOX_WITH_LEFT_STATUSBAR	enumerator	ChatBoxLayout::CHATBOX_WITH_LEFT_STATUSBAR	include/Gruntz/ChatBoxOwner.h	4	ours				82843d63ca4f	keep	set by CPlay as it places the status bar; the three values of one layout
+enumerator:ChatBoxLayout::CHATBOX_WITH_RIGHT_STATUSBAR	enumerator	ChatBoxLayout::CHATBOX_WITH_RIGHT_STATUSBAR	include/Gruntz/ChatBoxOwner.h	7	ours				82843d63ca4f	keep	set by CPlay as it places the status bar; the three values of one layout
+field:CChatBox::m_attached	field	CChatBox::m_attached	include/Gruntz/ChatBoxOwner.h	3	ours				1859e9af0af9	keep	set by Attach, cleared by Deactivate, read nowhere
+field:CChatBox::m_gameText	field	CChatBox::m_gameText	include/Gruntz/ChatBoxOwner.h	13	ours				1859e9af0af9	keep	the CGameText whose input line the box edits and draws
+field:CChatBox::m_inputActive	field	CChatBox::m_inputActive	include/Gruntz/ChatBoxOwner.h	6	ours				1859e9af0af9	keep	the box is open and takes keys
+field:CChatBox::m_layout	field	CChatBox::m_layout	include/Gruntz/ChatBoxOwner.h	5	ours				1859e9af0af9	keep	the ChatBoxLayout Configure was given
+field:CChatBox::m_originX	field	CChatBox::m_originX	include/Gruntz/ChatBoxOwner.h	11	ours				1859e9af0af9	keep	screen x of the box
+field:CChatBox::m_originY	field	CChatBox::m_originY	include/Gruntz/ChatBoxOwner.h	9	ours				1859e9af0af9	keep	screen y of the box
+field:CChatBox::m_world	field	CChatBox::m_world	include/Gruntz/ChatBoxOwner.h	3	ours				1859e9af0af9	keep	the CGameWorld whose image sets hold GAME_CHATBOX
+method:CChatBox::Attach	method	CChatBox::Attach	include/Gruntz/ChatBoxOwner.h	2	ours			out	2e7b21637a63	keep	takes the world and the chat log; the name does not fit its slot of retail's jump table
+method:CChatBox::Configure	method	CChatBox::Configure	include/Gruntz/ChatBoxOwner.h	9	ours			out	2e7b21637a63	rename:SetLayout	it only takes a ChatBoxLayout and places the box; used by Play.cpp and Multi.cpp, see proposals
+method:CChatBox::Deactivate	method	CChatBox::Deactivate	include/Gruntz/ChatBoxOwner.h	3	ours			out	2e7b21637a63	keep	always called before delete: the body of an inline destructor, see proposals
+method:CChatBox::Draw	method	CChatBox::Draw	include/Gruntz/ChatBoxOwner.h	2	ours			out	2e7b21637a63	keep	draws GAME_CHATBOX and the input line
+method:CChatBox::HandleTextInputKey	method	CChatBox::HandleTextInputKey	include/Gruntz/ChatBoxOwner.h	2	ours			out	2e7b21637a63	keep	hands a key to the input line, and a finished line to the players or the cheat manager
+method:CChatBox::HitTest	method	CChatBox::HitTest	include/Gruntz/ChatBoxOwner.h	2	string	word in: Input=%i, Activate=%i, Deact=%i, Update=%i, HitTest=%i, Draw=%i, Fixed=%i, Statu		out	390f1e6bdde6	keep	whether a point lies on the open box
+method:CChatBox::IsInputActive	method	CChatBox::IsInputActive	include/Gruntz/ChatBoxOwner.h	5	ours			not judged: no retail address	2e7b21637a63	keep	returns m_inputActive
+method:CChatBox::SetInputActive	method	CChatBox::SetInputActive	include/Gruntz/ChatBoxOwner.h	4	ours			not judged: no retail address	2e7b21637a63	keep	sets m_inputActive
+method:CChatBox::UnusedQuery	method	CChatBox::UnusedQuery	include/Gruntz/ChatBoxOwner.h	0	ours			out	2e7b21637a63	pending	
 file:CheatMgr.h	file	CheatMgr.h	include/Gruntz/CheatMgr.h	9	ours				46c7f6fe41dc	pending	
 class:CCheatMgr	class	CCheatMgr	include/Gruntz/CheatMgr.h	10	ours			fits	9240703ad5ee	pending	
 field:CCheatMgr::m_cheatsUsed	field	CCheatMgr::m_cheatsUsed	include/Gruntz/CheatMgr.h	6	ours				bdd8fa81a21a	pending	
@@ -2604,6 +2605,7 @@ field:CCheatMgr::m_pendingCodeLength	field	CCheatMgr::m_pendingCodeLength	includ
 field:CheatEntry::m_commandId	field	CheatEntry::m_commandId	include/Gruntz/CheatMgr.h	3	ours				bdd8fa81a21a	pending	
 field:CheatEntry::m_nonCheat	field	CheatEntry::m_nonCheat	include/Gruntz/CheatMgr.h	2	ours				bdd8fa81a21a	pending	
 method:CCheatMgr::AddCheat	method	CCheatMgr::AddCheat	include/Gruntz/CheatMgr.h	23	ours			out	98ab93cdb7a4	pending	
+method:CCheatMgr::AddNonCheat	method	CCheatMgr::AddNonCheat	include/Gruntz/CheatMgr.h	1	ours			not judged: no retail address	98ab93cdb7a4	pending	
 method:CCheatMgr::CheckCode	method	CCheatMgr::CheckCode	include/Gruntz/CheatMgr.h	1	ours			out	98ab93cdb7a4	pending	
 method:CCheatMgr::Empty	method	CCheatMgr::Empty	include/Gruntz/CheatMgr.h	1	ours			out	98ab93cdb7a4	pending	
 method:CCheatMgr::FindCheat	method	CCheatMgr::FindCheat	include/Gruntz/CheatMgr.h	2	ours			not judged: no retail address	98ab93cdb7a4	pending	
@@ -2642,7 +2644,7 @@ method:ClockInterval::Start	method	ClockInterval::Start	include/Gruntz/ClockInte
 struct:ClockInterval	struct	ClockInterval	include/Gruntz/ClockInterval.h	65	ours			not judged: no destructor or default constructor has a jump	3caab7f3c17e	pending	
 file:CmdPool.h	file	CmdPool.h	include/Gruntz/CmdPool.h	2	ours				198a06bc69c3	pending	
 file:ColorTint.h	file	ColorTint.h	include/Gruntz/ColorTint.h	127	ours				113ded1d03ab	pending	
-enum:ColorTint	enum	ColorTint	include/Gruntz/ColorTint.h	52	editor	level-editor-labels.md			60827f9564d5	auto:editor	
+enum:ColorTint	enum	ColorTint	include/Gruntz/ColorTint.h	46	editor	level-editor-labels.md			60827f9564d5	auto:editor	
 enumerator:ColorTint::TINT_BLACK	enumerator	ColorTint::TINT_BLACK	include/Gruntz/ColorTint.h	6	ours				c77466084abe	pending	
 enumerator:ColorTint::TINT_BLUE	enumerator	ColorTint::TINT_BLUE	include/Gruntz/ColorTint.h	7	ours				c77466084abe	pending	
 enumerator:ColorTint::TINT_CYAN	enumerator	ColorTint::TINT_CYAN	include/Gruntz/ColorTint.h	7	ours				c77466084abe	pending	
@@ -2748,13 +2750,13 @@ enumerator:CBattlezDlg::IDD	enumerator	CBattlezDlg::IDD	include/Gruntz/Dialogs.h
 enumerator:CBattlezDlgColors::IDD	enumerator	CBattlezDlgColors::IDD	include/Gruntz/Dialogs.h	0	ours				59c1cf728467	pending	
 enumerator:CBattlezDlgCustom::IDD	enumerator	CBattlezDlgCustom::IDD	include/Gruntz/Dialogs.h	0	ours				59c1cf728467	pending	
 enumerator:CCheckpointDlg::IDD	enumerator	CCheckpointDlg::IDD	include/Gruntz/Dialogs.h	1	ours				59c1cf728467	pending	
-enumerator:CMultiHelpDlg::IDD	enumerator	CMultiHelpDlg::IDD	include/Gruntz/Dialogs.h	0	ours				59c1cf728467	pending	
-enumerator:CMultiStartDlg::IDD	enumerator	CMultiStartDlg::IDD	include/Gruntz/Dialogs.h	0	ours				59c1cf728467	pending	
+enumerator:CMultiHelpDlg::IDD	enumerator	CMultiHelpDlg::IDD	include/Gruntz/Dialogs.h	1	ours				59c1cf728467	pending	
+enumerator:CMultiStartDlg::IDD	enumerator	CMultiStartDlg::IDD	include/Gruntz/Dialogs.h	1	ours				59c1cf728467	pending	
 enumerator:CTRL_COLOR_LIST	enumerator	CTRL_COLOR_LIST	include/Gruntz/Dialogs.h	5	ours				59c1cf728467	rename:IDC_COLOR_LIST	cross-file (BattlezDlgColors.cpp): MFC's prefix for a control id; see proposals
-enumerator:CTRL_PLAYER_COLOR0	enumerator	CTRL_PLAYER_COLOR0	include/Gruntz/Dialogs.h	9	ours				59c1cf728467	rename:IDC_PLAYER_COLOR0	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
-enumerator:CTRL_PLAYER_COLOR1	enumerator	CTRL_PLAYER_COLOR1	include/Gruntz/Dialogs.h	9	ours				59c1cf728467	rename:IDC_PLAYER_COLOR1	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
-enumerator:CTRL_PLAYER_COLOR2	enumerator	CTRL_PLAYER_COLOR2	include/Gruntz/Dialogs.h	9	ours				59c1cf728467	rename:IDC_PLAYER_COLOR2	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
-enumerator:CTRL_PLAYER_COLOR3	enumerator	CTRL_PLAYER_COLOR3	include/Gruntz/Dialogs.h	9	ours				59c1cf728467	rename:IDC_PLAYER_COLOR3	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
+enumerator:CTRL_PLAYER_COLOR0	enumerator	CTRL_PLAYER_COLOR0	include/Gruntz/Dialogs.h	9	ours				59c1cf728467	rename:IDC_COLOR1	ClassWizard names a handler after its control, and retail's jump table proves the handlers; used by Dialogs.cpp too, see proposals
+enumerator:CTRL_PLAYER_COLOR1	enumerator	CTRL_PLAYER_COLOR1	include/Gruntz/Dialogs.h	9	ours				59c1cf728467	rename:IDC_COLOR2	ClassWizard names a handler after its control, and retail's jump table proves the handlers; used by Dialogs.cpp too, see proposals
+enumerator:CTRL_PLAYER_COLOR2	enumerator	CTRL_PLAYER_COLOR2	include/Gruntz/Dialogs.h	9	ours				59c1cf728467	rename:IDC_COLOR3	ClassWizard names a handler after its control, and retail's jump table proves the handlers; used by Dialogs.cpp too, see proposals
+enumerator:CTRL_PLAYER_COLOR3	enumerator	CTRL_PLAYER_COLOR3	include/Gruntz/Dialogs.h	9	ours				59c1cf728467	rename:IDC_COLOR4	ClassWizard names a handler after its control, and retail's jump table proves the handlers; used by Dialogs.cpp too, see proposals
 enumerator:CTRL_PLAYER_LATENCY_UNIT0	enumerator	CTRL_PLAYER_LATENCY_UNIT0	include/Gruntz/Dialogs.h	1	ours				59c1cf728467	rename:IDC_PLAYER_LATENCY_UNIT0	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
 enumerator:CTRL_PLAYER_LATENCY_UNIT1	enumerator	CTRL_PLAYER_LATENCY_UNIT1	include/Gruntz/Dialogs.h	1	ours				59c1cf728467	rename:IDC_PLAYER_LATENCY_UNIT1	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
 enumerator:CTRL_PLAYER_LATENCY_UNIT2	enumerator	CTRL_PLAYER_LATENCY_UNIT2	include/Gruntz/Dialogs.h	1	ours				59c1cf728467	rename:IDC_PLAYER_LATENCY_UNIT2	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
@@ -2763,25 +2765,25 @@ enumerator:CTRL_PLAYER_LATENCY_VALUE0	enumerator	CTRL_PLAYER_LATENCY_VALUE0	incl
 enumerator:CTRL_PLAYER_LATENCY_VALUE1	enumerator	CTRL_PLAYER_LATENCY_VALUE1	include/Gruntz/Dialogs.h	1	ours				59c1cf728467	rename:IDC_PLAYER_LATENCY_VALUE1	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
 enumerator:CTRL_PLAYER_LATENCY_VALUE2	enumerator	CTRL_PLAYER_LATENCY_VALUE2	include/Gruntz/Dialogs.h	1	ours				59c1cf728467	rename:IDC_PLAYER_LATENCY_VALUE2	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
 enumerator:CTRL_PLAYER_LATENCY_VALUE3	enumerator	CTRL_PLAYER_LATENCY_VALUE3	include/Gruntz/Dialogs.h	1	ours				59c1cf728467	rename:IDC_PLAYER_LATENCY_VALUE3	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
-enumerator:CTRL_PLAYER_MAX_GRUNTZ0	enumerator	CTRL_PLAYER_MAX_GRUNTZ0	include/Gruntz/Dialogs.h	4	ours				59c1cf728467	rename:IDC_PLAYER_MAX_GRUNTZ0	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
-enumerator:CTRL_PLAYER_MAX_GRUNTZ1	enumerator	CTRL_PLAYER_MAX_GRUNTZ1	include/Gruntz/Dialogs.h	4	ours				59c1cf728467	rename:IDC_PLAYER_MAX_GRUNTZ1	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
-enumerator:CTRL_PLAYER_MAX_GRUNTZ2	enumerator	CTRL_PLAYER_MAX_GRUNTZ2	include/Gruntz/Dialogs.h	4	ours				59c1cf728467	rename:IDC_PLAYER_MAX_GRUNTZ2	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
-enumerator:CTRL_PLAYER_MAX_GRUNTZ3	enumerator	CTRL_PLAYER_MAX_GRUNTZ3	include/Gruntz/Dialogs.h	4	ours				59c1cf728467	rename:IDC_PLAYER_MAX_GRUNTZ3	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
-enumerator:CTRL_PLAYER_NAME0	enumerator	CTRL_PLAYER_NAME0	include/Gruntz/Dialogs.h	5	ours				59c1cf728467	rename:IDC_PLAYER_NAME0	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
-enumerator:CTRL_PLAYER_NAME1	enumerator	CTRL_PLAYER_NAME1	include/Gruntz/Dialogs.h	5	ours				59c1cf728467	rename:IDC_PLAYER_NAME1	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
-enumerator:CTRL_PLAYER_NAME2	enumerator	CTRL_PLAYER_NAME2	include/Gruntz/Dialogs.h	5	ours				59c1cf728467	rename:IDC_PLAYER_NAME2	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
-enumerator:CTRL_PLAYER_NAME3	enumerator	CTRL_PLAYER_NAME3	include/Gruntz/Dialogs.h	5	ours				59c1cf728467	rename:IDC_PLAYER_NAME3	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
-enumerator:CTRL_PLAYER_READY0	enumerator	CTRL_PLAYER_READY0	include/Gruntz/Dialogs.h	2	ours				59c1cf728467	rename:IDC_PLAYER_READY0	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
-enumerator:CTRL_PLAYER_READY1	enumerator	CTRL_PLAYER_READY1	include/Gruntz/Dialogs.h	2	ours				59c1cf728467	rename:IDC_PLAYER_READY1	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
-enumerator:CTRL_PLAYER_READY2	enumerator	CTRL_PLAYER_READY2	include/Gruntz/Dialogs.h	2	ours				59c1cf728467	rename:IDC_PLAYER_READY2	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
-enumerator:CTRL_PLAYER_READY3	enumerator	CTRL_PLAYER_READY3	include/Gruntz/Dialogs.h	2	ours				59c1cf728467	rename:IDC_PLAYER_READY3	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
-enumerator:CTRL_PLAYER_TYPE0	enumerator	CTRL_PLAYER_TYPE0	include/Gruntz/Dialogs.h	4	ours				59c1cf728467	rename:IDC_PLAYER_TYPE0	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
-enumerator:CTRL_PLAYER_TYPE1	enumerator	CTRL_PLAYER_TYPE1	include/Gruntz/Dialogs.h	4	ours				59c1cf728467	rename:IDC_PLAYER_TYPE1	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
-enumerator:CTRL_PLAYER_TYPE2	enumerator	CTRL_PLAYER_TYPE2	include/Gruntz/Dialogs.h	4	ours				59c1cf728467	rename:IDC_PLAYER_TYPE2	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
-enumerator:CTRL_PLAYER_TYPE3	enumerator	CTRL_PLAYER_TYPE3	include/Gruntz/Dialogs.h	4	ours				59c1cf728467	rename:IDC_PLAYER_TYPE3	cross-file (MultiStartDlg.cpp, BattlezDlgColors.cpp): MFC's prefix for a control id, as IDC_MULTI_* and IDC_NET_*; see proposals
+enumerator:CTRL_PLAYER_MAX_GRUNTZ0	enumerator	CTRL_PLAYER_MAX_GRUNTZ0	include/Gruntz/Dialogs.h	4	ours				59c1cf728467	rename:IDC_MAXGRUNTZ1	ClassWizard names a handler after its control, and retail's jump table proves the handlers; used by Dialogs.cpp too, see proposals
+enumerator:CTRL_PLAYER_MAX_GRUNTZ1	enumerator	CTRL_PLAYER_MAX_GRUNTZ1	include/Gruntz/Dialogs.h	4	ours				59c1cf728467	rename:IDC_MAXGRUNTZ2	ClassWizard names a handler after its control, and retail's jump table proves the handlers; used by Dialogs.cpp too, see proposals
+enumerator:CTRL_PLAYER_MAX_GRUNTZ2	enumerator	CTRL_PLAYER_MAX_GRUNTZ2	include/Gruntz/Dialogs.h	4	ours				59c1cf728467	rename:IDC_MAXGRUNTZ3	ClassWizard names a handler after its control, and retail's jump table proves the handlers; used by Dialogs.cpp too, see proposals
+enumerator:CTRL_PLAYER_MAX_GRUNTZ3	enumerator	CTRL_PLAYER_MAX_GRUNTZ3	include/Gruntz/Dialogs.h	4	ours				59c1cf728467	rename:IDC_MAXGRUNTZ4	ClassWizard names a handler after its control, and retail's jump table proves the handlers; used by Dialogs.cpp too, see proposals
+enumerator:CTRL_PLAYER_NAME0	enumerator	CTRL_PLAYER_NAME0	include/Gruntz/Dialogs.h	5	ours				59c1cf728467	rename:IDC_NAME1	ClassWizard names a handler after its control, and retail's jump table proves the handlers; used by Dialogs.cpp too, see proposals
+enumerator:CTRL_PLAYER_NAME1	enumerator	CTRL_PLAYER_NAME1	include/Gruntz/Dialogs.h	5	ours				59c1cf728467	rename:IDC_NAME2	ClassWizard names a handler after its control, and retail's jump table proves the handlers; used by Dialogs.cpp too, see proposals
+enumerator:CTRL_PLAYER_NAME2	enumerator	CTRL_PLAYER_NAME2	include/Gruntz/Dialogs.h	5	ours				59c1cf728467	rename:IDC_NAME3	ClassWizard names a handler after its control, and retail's jump table proves the handlers; used by Dialogs.cpp too, see proposals
+enumerator:CTRL_PLAYER_NAME3	enumerator	CTRL_PLAYER_NAME3	include/Gruntz/Dialogs.h	5	ours				59c1cf728467	rename:IDC_NAME4	ClassWizard names a handler after its control, and retail's jump table proves the handlers; used by Dialogs.cpp too, see proposals
+enumerator:CTRL_PLAYER_READY0	enumerator	CTRL_PLAYER_READY0	include/Gruntz/Dialogs.h	2	ours				59c1cf728467	rename:IDC_READY1	ClassWizard names a handler after its control, and retail's jump table proves the handlers; used by Dialogs.cpp too, see proposals
+enumerator:CTRL_PLAYER_READY1	enumerator	CTRL_PLAYER_READY1	include/Gruntz/Dialogs.h	2	ours				59c1cf728467	rename:IDC_READY2	ClassWizard names a handler after its control, and retail's jump table proves the handlers; used by Dialogs.cpp too, see proposals
+enumerator:CTRL_PLAYER_READY2	enumerator	CTRL_PLAYER_READY2	include/Gruntz/Dialogs.h	2	ours				59c1cf728467	rename:IDC_READY3	ClassWizard names a handler after its control, and retail's jump table proves the handlers; used by Dialogs.cpp too, see proposals
+enumerator:CTRL_PLAYER_READY3	enumerator	CTRL_PLAYER_READY3	include/Gruntz/Dialogs.h	2	ours				59c1cf728467	rename:IDC_READY4	ClassWizard names a handler after its control, and retail's jump table proves the handlers; used by Dialogs.cpp too, see proposals
+enumerator:CTRL_PLAYER_TYPE0	enumerator	CTRL_PLAYER_TYPE0	include/Gruntz/Dialogs.h	4	ours				59c1cf728467	rename:IDC_TYPE1	ClassWizard names a handler after its control, and retail's jump table proves the handlers; used by Dialogs.cpp too, see proposals
+enumerator:CTRL_PLAYER_TYPE1	enumerator	CTRL_PLAYER_TYPE1	include/Gruntz/Dialogs.h	4	ours				59c1cf728467	rename:IDC_TYPE2	ClassWizard names a handler after its control, and retail's jump table proves the handlers; used by Dialogs.cpp too, see proposals
+enumerator:CTRL_PLAYER_TYPE2	enumerator	CTRL_PLAYER_TYPE2	include/Gruntz/Dialogs.h	4	ours				59c1cf728467	rename:IDC_TYPE3	ClassWizard names a handler after its control, and retail's jump table proves the handlers; used by Dialogs.cpp too, see proposals
+enumerator:CTRL_PLAYER_TYPE3	enumerator	CTRL_PLAYER_TYPE3	include/Gruntz/Dialogs.h	4	ours				59c1cf728467	rename:IDC_TYPE4	ClassWizard names a handler after its control, and retail's jump table proves the handlers; used by Dialogs.cpp too, see proposals
 enumerator:IDC_CHECKPOINT_DO_NOT_ASK	enumerator	IDC_CHECKPOINT_DO_NOT_ASK	include/Gruntz/Dialogs.h	3	ours				59c1cf728467	pending	
 enumerator:IDC_CUSTOM_MAP_LIST	enumerator	IDC_CUSTOM_MAP_LIST	include/Gruntz/Dialogs.h	3	ours				59c1cf728467	pending	
-enumerator:MULTI_START_WATCHDOG_TIMER	enumerator	MULTI_START_WATCHDOG_TIMER	include/Gruntz/Dialogs.h	2	ours				59c1cf728467	keep	the one timer of CMultiStartDlg; its KillTimer(1) calls should use it, see proposals
+enumerator:MULTI_START_UPDATE_TIMER	enumerator	MULTI_START_UPDATE_TIMER	include/Gruntz/Dialogs.h	7	ours				59c1cf728467	pending	
 field:CBattlezDlg::m_gameManager	field	CBattlezDlg::m_gameManager	include/Gruntz/Dialogs.h	29	ours				a8b7d0ba6121	keep	the CGruntzMgr the dialog was made with
 field:CBattlezDlg::m_pad60	field	CBattlezDlg::m_pad60	include/Gruntz/Dialogs.h	0	ours		address-name		50931b8c42c0	todo	eight bytes nothing in the image touches; marked @identity-TODO
 field:CBattlezDlg::m_usesCustomMap	field	CBattlezDlg::m_usesCustomMap	include/Gruntz/Dialogs.h	7	ours				a8b7d0ba6121	pending	
@@ -2791,12 +2793,12 @@ field:CBattlezDlgColors::m_networked	field	CBattlezDlgColors::m_networked	includ
 field:CBattlezDlgColors::m_pickedColor	field	CBattlezDlgColors::m_pickedColor	include/Gruntz/Dialogs.h	11	ours				a8b7d0ba6121	keep	the color OK returns
 field:CBattlezDlgColors::m_slotIndex	field	CBattlezDlgColors::m_slotIndex	include/Gruntz/Dialogs.h	1	ours				a8b7d0ba6121	keep	the player slot the color is for
 field:CBattlezDlgCustom::m_customName	field	CBattlezDlgCustom::m_customName	include/Gruntz/Dialogs.h	9	ours				a8b7d0ba6121	keep	file name of the chosen custom map
-field:CMultiStartDlg::m_gameManager	field	CMultiStartDlg::m_gameManager	include/Gruntz/Dialogs.h	30	ours				a8b7d0ba6121	keep	the CGruntzMgr the dialog was made with
-field:CMultiStartDlg::m_latencyOptions	field	CMultiStartDlg::m_latencyOptions	include/Gruntz/Dialogs.h	10	ours				a8b7d0ba6121	keep	the CLatencyList that fills the latency box
-field:CMultiStartDlg::m_pad64	field	CMultiStartDlg::m_pad64	include/Gruntz/Dialogs.h	0	ours		address-name		50931b8c42c0	todo	eight bytes nothing in the image touches, at the place of CBattlezDlg's; marked @identity-TODO
-field:CMultiStartDlg::m_reserved74	field	CMultiStartDlg::m_reserved74	include/Gruntz/Dialogs.h	1	ours		address-name		50931b8c42c0	todo	a CStringList only constructed and destroyed; marked @identity-TODO
-field:CMultiStartDlg::m_usesCustomMap	field	CMultiStartDlg::m_usesCustomMap	include/Gruntz/Dialogs.h	7	ours				a8b7d0ba6121	keep	registry value CustomMultiMap
-field:CMultiStartDlg::m_worldName	field	CMultiStartDlg::m_worldName	include/Gruntz/Dialogs.h	2	ours				a8b7d0ba6121	keep	registry value LastMultiMap
+field:CMultiStartDlg::m_gameManager	field	CMultiStartDlg::m_gameManager	include/Gruntz/Dialogs.h	30	ours				a8b7d0ba6121	keep	the CGruntzMgr the dialog was given
+field:CMultiStartDlg::m_latencyList	field	CMultiStartDlg::m_latencyList	include/Gruntz/Dialogs.h	11	ours				a8b7d0ba6121	pending	
+field:CMultiStartDlg::m_mapName	field	CMultiStartDlg::m_mapName	include/Gruntz/Dialogs.h	2	ours				a8b7d0ba6121	pending	
+field:CMultiStartDlg::m_pad64	field	CMultiStartDlg::m_pad64	include/Gruntz/Dialogs.h	0	ours		address-name		50931b8c42c0	todo	no function reads or writes the eight bytes
+field:CMultiStartDlg::m_reserved74	field	CMultiStartDlg::m_reserved74	include/Gruntz/Dialogs.h	0	ours		address-name		50931b8c42c0	todo	a CStringList that is only constructed and destroyed
+field:CMultiStartDlg::m_usesCustomMap	field	CMultiStartDlg::m_usesCustomMap	include/Gruntz/Dialogs.h	7	ours				a8b7d0ba6121	keep	the map box names a custom level; saved as CustomMultiMap
 method:CBattlezDlg::DoDataExchange	method	CBattlezDlg::DoDataExchange	include/Gruntz/Dialogs.h	0	sdk	a method of an SDK base class		out	73efa1badf9e	auto:sdk	
 method:CBattlezDlg::GetMaxGruntzControl	method	CBattlezDlg::GetMaxGruntzControl	include/Gruntz/Dialogs.h	9	ours			out	ad309d486eeb	keep	the slot's max-gruntz box
 method:CBattlezDlg::GetMaxGruntzSelection	method	CBattlezDlg::GetMaxGruntzSelection	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	the count the slot's box shows
@@ -2849,64 +2851,64 @@ method:CBattlezDlgCustom::DoDataExchange	method	CBattlezDlgCustom::DoDataExchang
 method:CBattlezDlgCustom::OnDblclkCustomMapList	method	CBattlezDlgCustom::OnDblclkCustomMapList	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	pending	
 method:CCheckpointDlg::DoDataExchange	method	CCheckpointDlg::DoDataExchange	include/Gruntz/Dialogs.h	0	sdk	a method of an SDK base class		out	73efa1badf9e	auto:sdk	
 method:CCheckpointDlg::OnToggleCheckpointPrompts	method	CCheckpointDlg::OnToggleCheckpointPrompts	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	BN_CLICKED of "Do not ask me again"
-method:CMultiHelpDlg::DoDataExchange	method	CMultiHelpDlg::DoDataExchange	include/Gruntz/Dialogs.h	0	sdk	a method of an SDK base class		out	73efa1badf9e	auto:sdk	
-method:CMultiStartDlg::AppendChatLine	method	CMultiStartDlg::AppendChatLine	include/Gruntz/Dialogs.h	2	ours			out	ad309d486eeb	keep	adds a line to the chat log
-method:CMultiStartDlg::ApplyPlayerTypeSelection	method	CMultiStartDlg::ApplyPlayerTypeSelection	include/Gruntz/Dialogs.h	6	ours			out	ad309d486eeb	keep	makes the player what the slot's type box says
-method:CMultiStartDlg::BroadcastPlayerSlotChanges	method	CMultiStartDlg::BroadcastPlayerSlotChanges	include/Gruntz/Dialogs.h	12	ours			out	ad309d486eeb	keep	sends the player table, or this player's update, to the others
-method:CMultiStartDlg::BuildLatencyOptions	method	CMultiStartDlg::BuildLatencyOptions	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	fills the latency box for the provider
-method:CMultiStartDlg::CommitLatencySelection	method	CMultiStartDlg::CommitLatencySelection	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	CBN_SELCHANGE of the latency box
-method:CMultiStartDlg::CommitReadySelection	method	CMultiStartDlg::CommitReadySelection	include/Gruntz/Dialogs.h	4	ours			out	ad309d486eeb	keep	takes over a slot's ready check box
-method:CMultiStartDlg::CommitWorldSelection	method	CMultiStartDlg::CommitWorldSelection	include/Gruntz/Dialogs.h	3	ours			out	ad309d486eeb	keep	CBN_SELCHANGE of the map box
+method:CMultiHelpDlg::DoDataExchange	method	CMultiHelpDlg::DoDataExchange	include/Gruntz/Dialogs.h	0	sdk	a method of an SDK base class		fits	73efa1badf9e	auto:sdk	
+method:CMultiStartDlg::AddChatMessage	method	CMultiStartDlg::AddChatMessage	include/Gruntz/Dialogs.h	2	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::BroadcastPlayerSlotChanges	method	CMultiStartDlg::BroadcastPlayerSlotChanges	include/Gruntz/Dialogs.h	12	ours			out	ad309d486eeb	todo	does not fit retail's jump table and no name was found; CBattlezDlg::OnPlayerOptionsChanged stands at the same place in its handlers
+method:CMultiStartDlg::ChangeColor	method	CMultiStartDlg::ChangeColor	include/Gruntz/Dialogs.h	4	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::CommitReadySelection	method	CMultiStartDlg::CommitReadySelection	include/Gruntz/Dialogs.h	4	ours			out	ad309d486eeb	todo	does not fit retail's jump table and no name was found; Handle... as HandleNameChange is likely
 method:CMultiStartDlg::DestroyWindow	method	CMultiStartDlg::DestroyWindow	include/Gruntz/Dialogs.h	0	sdk	a method of an SDK base class		fits	73efa1badf9e	auto:sdk	
-method:CMultiStartDlg::DoDataExchange	method	CMultiStartDlg::DoDataExchange	include/Gruntz/Dialogs.h	0	sdk	a method of an SDK base class		out	73efa1badf9e	auto:sdk	
-method:CMultiStartDlg::EchoLatencySettings	method	CMultiStartDlg::EchoLatencySettings	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	writes the delays to the chat log
-method:CMultiStartDlg::EnableChatControls	method	CMultiStartDlg::EnableChatControls	include/Gruntz/Dialogs.h	3	ours			out	ad309d486eeb	keep	enables Cancel, Send, the message edit and the chat log
-method:CMultiStartDlg::GetLocalPlayerSlotIndex	method	CMultiStartDlg::GetLocalPlayerSlotIndex	include/Gruntz/Dialogs.h	5	ours			out	ad309d486eeb	keep	slot of the local network player, -1 without one
-method:CMultiStartDlg::GetMaxGruntzControl	method	CMultiStartDlg::GetMaxGruntzControl	include/Gruntz/Dialogs.h	8	ours			out	ad309d486eeb	keep	the slot's max-gruntz box
-method:CMultiStartDlg::GetMaxGruntzSelection	method	CMultiStartDlg::GetMaxGruntzSelection	include/Gruntz/Dialogs.h	0	ours			out	ad309d486eeb	keep	the count the slot's box shows; dead
-method:CMultiStartDlg::GetPlayerColorControl	method	CMultiStartDlg::GetPlayerColorControl	include/Gruntz/Dialogs.h	6	ours			out	ad309d486eeb	keep	the slot's color button
-method:CMultiStartDlg::GetPlayerNameControl	method	CMultiStartDlg::GetPlayerNameControl	include/Gruntz/Dialogs.h	8	ours			out	ad309d486eeb	keep	the slot's name edit
-method:CMultiStartDlg::GetPlayerTypeControl	method	CMultiStartDlg::GetPlayerTypeControl	include/Gruntz/Dialogs.h	12	ours			out	ad309d486eeb	keep	the slot's player-type box
-method:CMultiStartDlg::GetPlayerTypeSelection	method	CMultiStartDlg::GetPlayerTypeSelection	include/Gruntz/Dialogs.h	0	ours			out	ad309d486eeb	keep	selected entry of the slot's type box; dead
-method:CMultiStartDlg::GetReadyControl	method	CMultiStartDlg::GetReadyControl	include/Gruntz/Dialogs.h	3	ours			out	ad309d486eeb	keep	the slot's ready check box
-method:CMultiStartDlg::HandlePlayerNameChange	method	CMultiStartDlg::HandlePlayerNameChange	include/Gruntz/Dialogs.h	4	ours			out	ad309d486eeb	keep	the four EN_CHANGE handlers call it
-method:CMultiStartDlg::InitializeWorldCombo	method	CMultiStartDlg::InitializeWorldCombo	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	fills the map box from GAME_MULTI
-method:CMultiStartDlg::OnChatSend	method	CMultiStartDlg::OnChatSend	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	BN_CLICKED of Send
-method:CMultiStartDlg::OnCustomWorld	method	CMultiStartDlg::OnCustomWorld	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	BN_CLICKED of the Custom button
-method:CMultiStartDlg::OnDrawItem	method	CMultiStartDlg::OnDrawItem	include/Gruntz/Dialogs.h	1	sdk	a method of an SDK base class		out	73efa1badf9e	auto:sdk	
-method:CMultiStartDlg::OnInitDialog	method	CMultiStartDlg::OnInitDialog	include/Gruntz/Dialogs.h	0	sdk	a method of an SDK base class		out	73efa1badf9e	auto:sdk	
-method:CMultiStartDlg::OnMaxGruntzSelection0	method	CMultiStartDlg::OnMaxGruntzSelection0	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	CBN_SELCHANGE of the slot's max-gruntz box
-method:CMultiStartDlg::OnMaxGruntzSelection1	method	CMultiStartDlg::OnMaxGruntzSelection1	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	CBN_SELCHANGE of the slot's max-gruntz box
-method:CMultiStartDlg::OnMaxGruntzSelection2	method	CMultiStartDlg::OnMaxGruntzSelection2	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	CBN_SELCHANGE of the slot's max-gruntz box
-method:CMultiStartDlg::OnMaxGruntzSelection3	method	CMultiStartDlg::OnMaxGruntzSelection3	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	CBN_SELCHANGE of the slot's max-gruntz box
-method:CMultiStartDlg::OnMeasureItem	method	CMultiStartDlg::OnMeasureItem	include/Gruntz/Dialogs.h	1	sdk	a method of an SDK base class		out	73efa1badf9e	auto:sdk	
-method:CMultiStartDlg::OnOK	method	CMultiStartDlg::OnOK	include/Gruntz/Dialogs.h	0	sdk	a method of an SDK base class		out	73efa1badf9e	auto:sdk	
-method:CMultiStartDlg::OnPlayerColor0	method	CMultiStartDlg::OnPlayerColor0	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	BN_CLICKED of the slot's color button
-method:CMultiStartDlg::OnPlayerColor1	method	CMultiStartDlg::OnPlayerColor1	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	BN_CLICKED of the slot's color button
-method:CMultiStartDlg::OnPlayerColor2	method	CMultiStartDlg::OnPlayerColor2	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	BN_CLICKED of the slot's color button
-method:CMultiStartDlg::OnPlayerColor3	method	CMultiStartDlg::OnPlayerColor3	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	BN_CLICKED of the slot's color button
-method:CMultiStartDlg::OnPlayerNameChange0	method	CMultiStartDlg::OnPlayerNameChange0	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	EN_CHANGE of the slot's name edit
-method:CMultiStartDlg::OnPlayerNameChange1	method	CMultiStartDlg::OnPlayerNameChange1	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	EN_CHANGE of the slot's name edit
-method:CMultiStartDlg::OnPlayerNameChange2	method	CMultiStartDlg::OnPlayerNameChange2	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	EN_CHANGE of the slot's name edit
-method:CMultiStartDlg::OnPlayerNameChange3	method	CMultiStartDlg::OnPlayerNameChange3	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	EN_CHANGE of the slot's name edit
-method:CMultiStartDlg::OnPlayerTypeSelection0	method	CMultiStartDlg::OnPlayerTypeSelection0	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	CBN_SELCHANGE of the slot's player-type box
-method:CMultiStartDlg::OnPlayerTypeSelection1	method	CMultiStartDlg::OnPlayerTypeSelection1	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	keep	CBN_SELCHANGE of the slot's player-type box
-method:CMultiStartDlg::OnPlayerTypeSelection2	method	CMultiStartDlg::OnPlayerTypeSelection2	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	CBN_SELCHANGE of the slot's player-type box
-method:CMultiStartDlg::OnPlayerTypeSelection3	method	CMultiStartDlg::OnPlayerTypeSelection3	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	CBN_SELCHANGE of the slot's player-type box
-method:CMultiStartDlg::OnReadyToggle0	method	CMultiStartDlg::OnReadyToggle0	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	BN_CLICKED of the slot's ready box
-method:CMultiStartDlg::OnReadyToggle1	method	CMultiStartDlg::OnReadyToggle1	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	BN_CLICKED of the slot's ready box
-method:CMultiStartDlg::OnReadyToggle2	method	CMultiStartDlg::OnReadyToggle2	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	BN_CLICKED of the slot's ready box
-method:CMultiStartDlg::OnReadyToggle3	method	CMultiStartDlg::OnReadyToggle3	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	BN_CLICKED of the slot's ready box
-method:CMultiStartDlg::OnTimer	method	CMultiStartDlg::OnTimer	include/Gruntz/Dialogs.h	1	sdk	a method of an SDK base class		out	73efa1badf9e	auto:sdk	
-method:CMultiStartDlg::PaintPlayerColorControls	method	CMultiStartDlg::PaintPlayerColorControls	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	fills the four color buttons
-method:CMultiStartDlg::RefreshLatencyControl	method	CMultiStartDlg::RefreshLatencyControl	include/Gruntz/Dialogs.h	4	ours			out	ad309d486eeb	keep	shows the current delays in the latency box
-method:CMultiStartDlg::RefreshPlayerControls	method	CMultiStartDlg::RefreshPlayerControls	include/Gruntz/Dialogs.h	4	ours			out	ad309d486eeb	keep	shows the players in the slot controls
-method:CMultiStartDlg::RefreshWorldControls	method	CMultiStartDlg::RefreshWorldControls	include/Gruntz/Dialogs.h	4	ours			out	ad309d486eeb	keep	shows the current map in the map controls
-method:CMultiStartDlg::SetMaxGruntzSelection	method	CMultiStartDlg::SetMaxGruntzSelection	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	sets the slot's max-gruntz box
-method:CMultiStartDlg::SetPlayerColor	method	CMultiStartDlg::SetPlayerColor	include/Gruntz/Dialogs.h	4	ours			out	ad309d486eeb	keep	sets the player's color if it is free
-method:CMultiStartDlg::SetPlayerName	method	CMultiStartDlg::SetPlayerName	include/Gruntz/Dialogs.h	0	ours			out	ad309d486eeb	keep	sets the slot's name edit; dead
-method:CMultiStartDlg::SetPlayerTypeSelection	method	CMultiStartDlg::SetPlayerTypeSelection	include/Gruntz/Dialogs.h	0	ours			out	ad309d486eeb	keep	sets the slot's player-type box; dead
-method:CMultiStartDlg::Watchdog	method	CMultiStartDlg::Watchdog	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	the timer's work: polls the session, shows latencies, ends the dialog when the session is gone
+method:CMultiStartDlg::DoDataExchange	method	CMultiStartDlg::DoDataExchange	include/Gruntz/Dialogs.h	0	sdk	a method of an SDK base class		fits	73efa1badf9e	auto:sdk	
+method:CMultiStartDlg::EnableChatControls	method	CMultiStartDlg::EnableChatControls	include/Gruntz/Dialogs.h	3	ours			out	ad309d486eeb	todo	does not fit retail's jump table and no name was found
+method:CMultiStartDlg::GetColourButton	method	CMultiStartDlg::GetColourButton	include/Gruntz/Dialogs.h	6	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::GetLocalSlot	method	CMultiStartDlg::GetLocalSlot	include/Gruntz/Dialogs.h	5	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::GetMaxGruntz	method	CMultiStartDlg::GetMaxGruntz	include/Gruntz/Dialogs.h	0	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::GetMaxGruntzComboBox	method	CMultiStartDlg::GetMaxGruntzComboBox	include/Gruntz/Dialogs.h	8	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::GetNameEditCtrl	method	CMultiStartDlg::GetNameEditCtrl	include/Gruntz/Dialogs.h	8	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::GetReadyCheck	method	CMultiStartDlg::GetReadyCheck	include/Gruntz/Dialogs.h	3	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::GetType	method	CMultiStartDlg::GetType	include/Gruntz/Dialogs.h	0	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::GetTypeComboBox	method	CMultiStartDlg::GetTypeComboBox	include/Gruntz/Dialogs.h	12	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::HandleNameChange	method	CMultiStartDlg::HandleNameChange	include/Gruntz/Dialogs.h	4	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::HandleTypeSelchange	method	CMultiStartDlg::HandleTypeSelchange	include/Gruntz/Dialogs.h	6	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::InitMapControls	method	CMultiStartDlg::InitMapControls	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::InitNetControls	method	CMultiStartDlg::InitNetControls	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::OnChangeName1	method	CMultiStartDlg::OnChangeName1	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::OnChangeName2	method	CMultiStartDlg::OnChangeName2	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::OnChangeName3	method	CMultiStartDlg::OnChangeName3	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::OnChangeName4	method	CMultiStartDlg::OnChangeName4	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::OnColor1	method	CMultiStartDlg::OnColor1	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::OnColor2	method	CMultiStartDlg::OnColor2	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::OnColor3	method	CMultiStartDlg::OnColor3	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::OnColor4	method	CMultiStartDlg::OnColor4	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::OnDrawItem	method	CMultiStartDlg::OnDrawItem	include/Gruntz/Dialogs.h	1	sdk	a method of an SDK base class		fits	73efa1badf9e	auto:sdk	
+method:CMultiStartDlg::OnInitDialog	method	CMultiStartDlg::OnInitDialog	include/Gruntz/Dialogs.h	0	sdk	a method of an SDK base class		fits	73efa1badf9e	auto:sdk	
+method:CMultiStartDlg::OnLoadCustom	method	CMultiStartDlg::OnLoadCustom	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::OnMeasureItem	method	CMultiStartDlg::OnMeasureItem	include/Gruntz/Dialogs.h	1	sdk	a method of an SDK base class		fits	73efa1badf9e	auto:sdk	
+method:CMultiStartDlg::OnMultihelp	method	CMultiStartDlg::OnMultihelp	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::OnOK	method	CMultiStartDlg::OnOK	include/Gruntz/Dialogs.h	0	sdk	a method of an SDK base class		fits	73efa1badf9e	auto:sdk	
+method:CMultiStartDlg::OnReady1	method	CMultiStartDlg::OnReady1	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::OnReady2	method	CMultiStartDlg::OnReady2	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::OnReady3	method	CMultiStartDlg::OnReady3	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::OnReady4	method	CMultiStartDlg::OnReady4	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::OnSelChangeType1	method	CMultiStartDlg::OnSelChangeType1	include/Gruntz/Dialogs.h	1	ours		ordinal-name	fits	3378df353462	pending	
+method:CMultiStartDlg::OnSelChangeType2	method	CMultiStartDlg::OnSelChangeType2	include/Gruntz/Dialogs.h	1	ours		ordinal-name	fits	3378df353462	pending	
+method:CMultiStartDlg::OnSelChangeType3	method	CMultiStartDlg::OnSelChangeType3	include/Gruntz/Dialogs.h	1	ours		ordinal-name	fits	3378df353462	pending	
+method:CMultiStartDlg::OnSelChangeType4	method	CMultiStartDlg::OnSelChangeType4	include/Gruntz/Dialogs.h	1	ours		ordinal-name	fits	3378df353462	pending	
+method:CMultiStartDlg::OnSelchangeMaplist	method	CMultiStartDlg::OnSelchangeMaplist	include/Gruntz/Dialogs.h	3	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::OnSelchangeMaxgruntz1	method	CMultiStartDlg::OnSelchangeMaxgruntz1	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::OnSelchangeMaxgruntz2	method	CMultiStartDlg::OnSelchangeMaxgruntz2	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::OnSelchangeMaxgruntz3	method	CMultiStartDlg::OnSelchangeMaxgruntz3	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::OnSelchangeMaxgruntz4	method	CMultiStartDlg::OnSelchangeMaxgruntz4	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::OnSelchangeNetlist	method	CMultiStartDlg::OnSelchangeNetlist	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::OnSend	method	CMultiStartDlg::OnSend	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::OnTimer	method	CMultiStartDlg::OnTimer	include/Gruntz/Dialogs.h	1	sdk	a method of an SDK base class		fits	73efa1badf9e	auto:sdk	
+method:CMultiStartDlg::OnUpdate	method	CMultiStartDlg::OnUpdate	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::SetMaxGruntz	method	CMultiStartDlg::SetMaxGruntz	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::SetName	method	CMultiStartDlg::SetName	include/Gruntz/Dialogs.h	0	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::SetType	method	CMultiStartDlg::SetType	include/Gruntz/Dialogs.h	0	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::UpdateButtonColours	method	CMultiStartDlg::UpdateButtonColours	include/Gruntz/Dialogs.h	1	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::UpdateMapControls	method	CMultiStartDlg::UpdateMapControls	include/Gruntz/Dialogs.h	4	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::UpdateNetControls	method	CMultiStartDlg::UpdateNetControls	include/Gruntz/Dialogs.h	4	ours			fits	ad309d486eeb	pending	
+method:CMultiStartDlg::UpdatePlayers	method	CMultiStartDlg::UpdatePlayers	include/Gruntz/Dialogs.h	4	ours			fits	ad309d486eeb	pending	
 file:DirectionClassify.h	file	DirectionClassify.h	include/Gruntz/DirectionClassify.h	1	ours				e530e658a1f9	pending	
 field:MotionEntity::m_gridX	field	MotionEntity::m_gridX	include/Gruntz/DirectionClassify.h	1	ours				dda3e23e01d1	pending	
 field:MotionEntity::m_gridY	field	MotionEntity::m_gridY	include/Gruntz/DirectionClassify.h	1	ours				dda3e23e01d1	pending	
@@ -3373,7 +3375,7 @@ field:CGameInfo::m_body	field	CGameInfo::m_body	include/Gruntz/GameInfo.h	19	our
 field:CGameInfo::m_reserved00	field	CGameInfo::m_reserved00	include/Gruntz/GameInfo.h	0	ours		address-name		f9114cb8a664	pending	
 field:CGameInfoBody::m_headerWord	field	CGameInfoBody::m_headerWord	include/Gruntz/GameInfo.h	0	ours				6d7c36eb7f40	pending	
 field:CGameInfoBody::m_location	field	CGameInfoBody::m_location	include/Gruntz/GameInfo.h	2	ours				6d7c36eb7f40	pending	
-field:CGameInfoBody::m_name	field	CGameInfoBody::m_name	include/Gruntz/GameInfo.h	2	ours				6d7c36eb7f40	pending	
+field:CGameInfoBody::m_name	field	CGameInfoBody::m_name	include/Gruntz/GameInfo.h	3	ours				6d7c36eb7f40	pending	
 field:CGameInfoBody::m_pad08	field	CGameInfoBody::m_pad08	include/Gruntz/GameInfo.h	0	ours		address-name		f9114cb8a664	pending	
 field:CGameInfoBody::m_time	field	CGameInfoBody::m_time	include/Gruntz/GameInfo.h	5	ours				6d7c36eb7f40	pending	
 field:CGameInfoBody::m_type	field	CGameInfoBody::m_type	include/Gruntz/GameInfo.h	3	ours				6d7c36eb7f40	pending	
@@ -3393,7 +3395,7 @@ method:CGameInfo::FormatGameInfoString	method	CGameInfo::FormatGameInfoString	in
 method:CGameInfo::HasSupportedVersion	method	CGameInfo::HasSupportedVersion	include/Gruntz/GameInfo.h	2	ours			out	d624ca536941	pending	
 method:CGameInfo::SetNames	method	CGameInfo::SetNames	include/Gruntz/GameInfo.h	0	ours			out	d624ca536941	pending	
 method:CGameInfo::UpdateBestScore	method	CGameInfo::UpdateBestScore	include/Gruntz/GameInfo.h	0	ours			out	d624ca536941	pending	
-struct:CGameInfoBody	struct	CGameInfoBody	include/Gruntz/GameInfo.h	1	ours			not judged: no destructor or default constructor has a jump	244ac93d5040	pending	
+struct:CGameInfoBody	struct	CGameInfoBody	include/Gruntz/GameInfo.h	2	ours			not judged: no destructor or default constructor has a jump	244ac93d5040	pending	
 struct:CGameInfoTime	struct	CGameInfoTime	include/Gruntz/GameInfo.h	10	ours			not judged: no destructor or default constructor has a jump	244ac93d5040	pending	
 file:GameInfoString.h	file	GameInfoString.h	include/Gruntz/GameInfoString.h	1	ours				320b998bbaa0	pending	
 function:ValidateGameTime	function	ValidateGameTime	include/Gruntz/GameInfoString.h	1	ours			out	2f521aab77f7	pending	
@@ -4753,7 +4755,7 @@ enumerator:GruntzCommandId::CHEAT_GOO_PUDDLEZ	enumerator	GruntzCommandId::CHEAT_
 enumerator:GruntzCommandId::CHEAT_GRUNT_CREATION	enumerator	GruntzCommandId::CHEAT_GRUNT_CREATION	include/Gruntz/GruntzCommandId.h	1	ours				8c50d2cc37b9	pending	
 enumerator:GruntzCommandId::CHEAT_GRUNT_DESTRUCTION	enumerator	GruntzCommandId::CHEAT_GRUNT_DESTRUCTION	include/Gruntz/GruntzCommandId.h	1	ours				8c50d2cc37b9	pending	
 enumerator:GruntzCommandId::CHEAT_KEVIN_LAMBERT	enumerator	GruntzCommandId::CHEAT_KEVIN_LAMBERT	include/Gruntz/GruntzCommandId.h	2	ours				8c50d2cc37b9	pending	
-enumerator:GruntzCommandId::CHEAT_KEVIN_LAMBERT_ALT	enumerator	GruntzCommandId::CHEAT_KEVIN_LAMBERT_ALT	include/Gruntz/GruntzCommandId.h	4	ours				8c50d2cc37b9	pending	
+enumerator:GruntzCommandId::CHEAT_KEVIN_LAMBERT_ALT	enumerator	GruntzCommandId::CHEAT_KEVIN_LAMBERT_ALT	include/Gruntz/GruntzCommandId.h	6	ours				8c50d2cc37b9	pending	
 enumerator:GruntzCommandId::CHEAT_KEVIN_LAMBERT_ALT2	enumerator	GruntzCommandId::CHEAT_KEVIN_LAMBERT_ALT2	include/Gruntz/GruntzCommandId.h	1	ours				8c50d2cc37b9	pending	
 enumerator:GruntzCommandId::CHEAT_KILL_TIMER	enumerator	GruntzCommandId::CHEAT_KILL_TIMER	include/Gruntz/GruntzCommandId.h	1	ours				8c50d2cc37b9	pending	
 enumerator:GruntzCommandId::CHEAT_MONOLITH	enumerator	GruntzCommandId::CHEAT_MONOLITH	include/Gruntz/GruntzCommandId.h	5	ours				8c50d2cc37b9	pending	
@@ -4964,7 +4966,7 @@ field:CGruntzMgr::m_lobbyProbed	field	CGruntzMgr::m_lobbyProbed	include/Gruntz/G
 field:CGruntzMgr::m_lobbyResult	field	CGruntzMgr::m_lobbyResult	include/Gruntz/GruntzMgr.h	6	ours				53f2bbf27f55	pending	
 field:CGruntzMgr::m_midi	field	CGruntzMgr::m_midi	include/Gruntz/GruntzMgr.h	36	ours				53f2bbf27f55	pending	
 field:CGruntzMgr::m_modalBusy	field	CGruntzMgr::m_modalBusy	include/Gruntz/GruntzMgr.h	17	ours				53f2bbf27f55	pending	
-field:CGruntzMgr::m_modeSize	field	CGruntzMgr::m_modeSize	include/Gruntz/GruntzMgr.h	35	ours				53f2bbf27f55	pending	
+field:CGruntzMgr::m_modeSize	field	CGruntzMgr::m_modeSize	include/Gruntz/GruntzMgr.h	33	ours				53f2bbf27f55	pending	
 field:CGruntzMgr::m_numMovies	field	CGruntzMgr::m_numMovies	include/Gruntz/GruntzMgr.h	5	ours				53f2bbf27f55	pending	
 field:CGruntzMgr::m_numRuns	field	CGruntzMgr::m_numRuns	include/Gruntz/GruntzMgr.h	13	ours				53f2bbf27f55	pending	
 field:CGruntzMgr::m_players	field	CGruntzMgr::m_players	include/Gruntz/GruntzMgr.h	30	ours				53f2bbf27f55	pending	
@@ -5059,7 +5061,7 @@ method:CGruntzMgr::GetGameStats	method	CGruntzMgr::GetGameStats	include/Gruntz/G
 method:CGruntzMgr::GetGruntzDriveLetter	method	CGruntzMgr::GetGruntzDriveLetter	include/Gruntz/GruntzMgr.h	4	ours			out	ea12605d6fc3	pending	
 method:CGruntzMgr::GetLightFxMgr	method	CGruntzMgr::GetLightFxMgr	include/Gruntz/GruntzMgr.h	20	ours			not judged: no retail address	ea12605d6fc3	pending	
 method:CGruntzMgr::GetMidiManager	method	CGruntzMgr::GetMidiManager	include/Gruntz/GruntzMgr.h	48	ours			not judged: no retail address	ea12605d6fc3	pending	
-method:CGruntzMgr::GetModeSize	method	CGruntzMgr::GetModeSize	include/Gruntz/GruntzMgr.h	20	ours			not judged: no retail address	ea12605d6fc3	pending	
+method:CGruntzMgr::GetModeSize	method	CGruntzMgr::GetModeSize	include/Gruntz/GruntzMgr.h	22	ours			not judged: no retail address	ea12605d6fc3	pending	
 method:CGruntzMgr::GetPlayer	method	CGruntzMgr::GetPlayer	include/Gruntz/GruntzMgr.h	147	ours			not judged: no retail address	ea12605d6fc3	pending	
 method:CGruntzMgr::GetRect	method	CGruntzMgr::GetRect	include/Gruntz/GruntzMgr.h	2	ours			out	ea12605d6fc3	pending	
 method:CGruntzMgr::GetRezPath	method	CGruntzMgr::GetRezPath	include/Gruntz/GruntzMgr.h	2	ours			out	ea12605d6fc3	pending	
@@ -5215,7 +5217,7 @@ method:GruntzPlayer::Clear	method	GruntzPlayer::Clear	include/Gruntz/GruntzPlaye
 method:GruntzPlayer::ClearRoundState	method	GruntzPlayer::ClearRoundState	include/Gruntz/GruntzPlayer.h	0	ours			out	0d49b3f78fa2	pending	
 method:GruntzPlayer::Deactivate	method	GruntzPlayer::Deactivate	include/Gruntz/GruntzPlayer.h	0	ours			out	0d49b3f78fa2	pending	
 method:GruntzPlayer::GetBattlezAiController	method	GruntzPlayer::GetBattlezAiController	include/Gruntz/GruntzPlayer.h	26	ours			not judged: no retail address	0d49b3f78fa2	pending	
-method:GruntzPlayer::GetColor	method	GruntzPlayer::GetColor	include/Gruntz/GruntzPlayer.h	45	ours			not judged: no retail address	0d49b3f78fa2	pending	
+method:GruntzPlayer::GetColor	method	GruntzPlayer::GetColor	include/Gruntz/GruntzPlayer.h	47	ours			not judged: no retail address	0d49b3f78fa2	pending	
 method:GruntzPlayer::GetDefaultName	method	GruntzPlayer::GetDefaultName	include/Gruntz/GruntzPlayer.h	1	ours			out	0d49b3f78fa2	pending	
 method:GruntzPlayer::GetDifficulty	method	GruntzPlayer::GetDifficulty	include/Gruntz/GruntzPlayer.h	8	ours			not judged: no retail address	0d49b3f78fa2	pending	
 method:GruntzPlayer::GetFocusX	method	GruntzPlayer::GetFocusX	include/Gruntz/GruntzPlayer.h	3	ours			not judged: no retail address	0d49b3f78fa2	pending	
@@ -5446,19 +5448,6 @@ method:CInputState::SelectDevices	method	CInputState::SelectDevices	include/Grun
 method:CInputState::SetDirectionBits	method	CInputState::SetDirectionBits	include/Gruntz/InputState.h	0	ours			out	771a13b416c5	pending	
 method:CInputState::Update	method	CInputState::Update	include/Gruntz/InputState.h	2	ours			out	771a13b416c5	pending	
 typedef:InputDirectionBits	typedef	InputDirectionBits	include/Gruntz/InputState.h	0	ours				94e6bc8c9b22	pending	
-file:KeyedList.h	file	KeyedList.h	include/Gruntz/KeyedList.h	4	ours				5c095fed932e	pending	
-class:CKeyedList	class	CKeyedList	include/Gruntz/KeyedList.h	5	ours			out	e75fdc0ff3c4	pending	
-field:CKeyedList::m_list	field	CKeyedList::m_list	include/Gruntz/KeyedList.h	9	ours				c5a84cb58bf8	pending	
-field:CKeyedList::m_mode	field	CKeyedList::m_mode	include/Gruntz/KeyedList.h	3	ours				c5a84cb58bf8	pending	
-field:CKeyedNode::m_commandDelay	field	CKeyedNode::m_commandDelay	include/Gruntz/KeyedList.h	4	ours				c5a84cb58bf8	pending	
-field:CKeyedNode::m_key	field	CKeyedNode::m_key	include/Gruntz/KeyedList.h	4	ours				c5a84cb58bf8	pending	
-field:CKeyedNode::m_resendInterval	field	CKeyedNode::m_resendInterval	include/Gruntz/KeyedList.h	4	ours				c5a84cb58bf8	pending	
-method:CKeyedList::AddNode	method	CKeyedList::AddNode	include/Gruntz/KeyedList.h	40	ours			out	0ad7fc80c4e6	pending	
-method:CKeyedList::Clear	method	CKeyedList::Clear	include/Gruntz/KeyedList.h	1	ours			out	0ad7fc80c4e6	pending	
-method:CKeyedNode::GetCommandDelay	method	CKeyedNode::GetCommandDelay	include/Gruntz/KeyedList.h	1	ours			not judged: no retail address	0ad7fc80c4e6	pending	
-method:CKeyedNode::GetName	method	CKeyedNode::GetName	include/Gruntz/KeyedList.h	1	ours			out	0ad7fc80c4e6	pending	
-method:CKeyedNode::GetResendInterval	method	CKeyedNode::GetResendInterval	include/Gruntz/KeyedList.h	1	ours			not judged: no retail address	0ad7fc80c4e6	pending	
-struct:CKeyedNode	struct	CKeyedNode	include/Gruntz/KeyedList.h	10	ours			out	ff824ae6e988	pending	
 file:KitchenSlime.h	file	KitchenSlime.h	include/Gruntz/KitchenSlime.h	4	ours				a963ee1be7f8	keep	named for its class, which RTTI proves
 class:CKitchenSlime	class	CKitchenSlime	include/Gruntz/KitchenSlime.h	12	rtti	RTTI class CKitchenSlime		fits	4263dcc073da	auto:rtti	
 enumerator:KITCHENSLIME_CLOCKWISE	enumerator	KITCHENSLIME_CLOCKWISE	include/Gruntz/KitchenSlime.h	0	ours				208eb38404d0	pending	
@@ -5476,17 +5465,28 @@ method:CKitchenSlime::RegisterType	method	CKitchenSlime::RegisterType	include/Gr
 method:CKitchenSlime::SerializeDispatch	method	CKitchenSlime::SerializeDispatch	include/Gruntz/KitchenSlime.h	0	ours			out	999cdb310762	keep	override; the name belongs to CUserBase
 method:CKitchenSlime::StartNextTile	method	CKitchenSlime::StartNextTile	include/Gruntz/KitchenSlime.h	2	ours			out	999cdb310762	pending	
 method:CKitchenSlime::Tick	method	CKitchenSlime::Tick	include/Gruntz/KitchenSlime.h	1	ours			out	999cdb310762	keep	the one act of the slime
-file:LatencyList.h	file	LatencyList.h	include/Gruntz/LatencyList.h	3	ours				fb1d922383ff	pending	
-class:CLatencyList	class	CLatencyList	include/Gruntz/LatencyList.h	11	ours			not judged: no destructor or default constructor has a jump	d78243e20aeb	pending	
-method:CLatencyList::Dispatch	method	CLatencyList::Dispatch	include/Gruntz/LatencyList.h	1	ours			out	e9ade30aacf3	pending	
-method:CLatencyList::FillCombo	method	CLatencyList::FillCombo	include/Gruntz/LatencyList.h	1	ours			out	e9ade30aacf3	pending	
-method:CLatencyList::GetSelItemData	method	CLatencyList::GetSelItemData	include/Gruntz/LatencyList.h	1	ours			out	e9ade30aacf3	pending	
-method:CLatencyList::PopulateGenericOptions	method	CLatencyList::PopulateGenericOptions	include/Gruntz/LatencyList.h	1	ours			out	e9ade30aacf3	pending	
-method:CLatencyList::PopulateIpxOptions	method	CLatencyList::PopulateIpxOptions	include/Gruntz/LatencyList.h	1	ours			out	e9ade30aacf3	pending	
-method:CLatencyList::PopulateModemOptions	method	CLatencyList::PopulateModemOptions	include/Gruntz/LatencyList.h	1	ours			out	e9ade30aacf3	pending	
-method:CLatencyList::PopulateSerialOptions	method	CLatencyList::PopulateSerialOptions	include/Gruntz/LatencyList.h	1	ours			out	e9ade30aacf3	pending	
-method:CLatencyList::PopulateTcpIpOptions	method	CLatencyList::PopulateTcpIpOptions	include/Gruntz/LatencyList.h	1	ours			out	e9ade30aacf3	pending	
-method:CLatencyList::SelectItem	method	CLatencyList::SelectItem	include/Gruntz/LatencyList.h	3	ours			out	e9ade30aacf3	pending	
+file:LatencyList.h	file	LatencyList.h	include/Gruntz/LatencyList.h	4	ours				fb1d922383ff	keep	declares CLatencyList and its node
+class:CLatencyList	class	CLatencyList	include/Gruntz/LatencyList.h	13	ours			out	d78243e20aeb	keep	ours; fills and reads the latency box of the start dialog; a word list found no name that fits
+field:CLatencyList::m_connectionType	field	CLatencyList::m_connectionType	include/Gruntz/LatencyList.h	3	ours				6346a968f9ff	pending	
+field:CLatencyList::m_list	field	CLatencyList::m_list	include/Gruntz/LatencyList.h	8	ours				6346a968f9ff	pending	
+field:CLatencyNode::m_cmdDelay	field	CLatencyNode::m_cmdDelay	include/Gruntz/LatencyList.h	4	ours				6346a968f9ff	pending	
+field:CLatencyNode::m_name	field	CLatencyNode::m_name	include/Gruntz/LatencyList.h	4	ours				6346a968f9ff	pending	
+field:CLatencyNode::m_resendDelay	field	CLatencyNode::m_resendDelay	include/Gruntz/LatencyList.h	4	ours				6346a968f9ff	pending	
+method:CLatencyList::AddNode	method	CLatencyList::AddNode	include/Gruntz/LatencyList.h	40	ours			out	e9ade30aacf3	pending	
+method:CLatencyList::Clear	method	CLatencyList::Clear	include/Gruntz/LatencyList.h	1	ours			out	e9ade30aacf3	pending	
+method:CLatencyList::FillCombo	method	CLatencyList::FillCombo	include/Gruntz/LatencyList.h	1	ours			out	e9ade30aacf3	keep	writes the nodes into a combo box, returns their count
+method:CLatencyList::GetSelItemData	method	CLatencyList::GetSelItemData	include/Gruntz/LatencyList.h	1	ours			out	e9ade30aacf3	keep	the two delays of the selected line
+method:CLatencyList::PopulateGenericOptions	method	CLatencyList::PopulateGenericOptions	include/Gruntz/LatencyList.h	1	ours			out	e9ade30aacf3	keep	the latency lines for any other service
+method:CLatencyList::PopulateIpxOptions	method	CLatencyList::PopulateIpxOptions	include/Gruntz/LatencyList.h	1	ours			out	e9ade30aacf3	keep	the latency lines for IPX
+method:CLatencyList::PopulateModemOptions	method	CLatencyList::PopulateModemOptions	include/Gruntz/LatencyList.h	1	ours			out	e9ade30aacf3	keep	the latency lines for a modem
+method:CLatencyList::PopulateOptions	method	CLatencyList::PopulateOptions	include/Gruntz/LatencyList.h	1	ours			out	e9ade30aacf3	pending	
+method:CLatencyList::PopulateSerialOptions	method	CLatencyList::PopulateSerialOptions	include/Gruntz/LatencyList.h	1	ours			out	e9ade30aacf3	keep	the latency lines for a serial cable
+method:CLatencyList::PopulateTcpIpOptions	method	CLatencyList::PopulateTcpIpOptions	include/Gruntz/LatencyList.h	1	ours			out	e9ade30aacf3	keep	the latency lines for TCP/IP
+method:CLatencyList::SelectItem	method	CLatencyList::SelectItem	include/Gruntz/LatencyList.h	3	ours			out	e9ade30aacf3	keep	selects the line with the two delays
+method:CLatencyNode::GetCmdDelay	method	CLatencyNode::GetCmdDelay	include/Gruntz/LatencyList.h	1	ours			not judged: no retail address	e9ade30aacf3	pending	
+method:CLatencyNode::GetName	method	CLatencyNode::GetName	include/Gruntz/LatencyList.h	1	ours			out	e9ade30aacf3	pending	
+method:CLatencyNode::GetResendDelay	method	CLatencyNode::GetResendDelay	include/Gruntz/LatencyList.h	1	ours			not judged: no retail address	e9ade30aacf3	pending	
+struct:CLatencyNode	struct	CLatencyNode	include/Gruntz/LatencyList.h	8	ours			out	d01ba6b8d02e	pending	
 file:LevelArea.h	file	LevelArea.h	include/Gruntz/LevelArea.h	121	ours				b9bc4560b067	pending	
 enum:LevelArea	enum	LevelArea	include/Gruntz/LevelArea.h	10	ours				854d7091e8a4	pending	
 enumerator:LevelArea::AREA_COUNT	enumerator	LevelArea::AREA_COUNT	include/Gruntz/LevelArea.h	0	ours				2eff637ee345	pending	
@@ -5550,26 +5550,31 @@ function:FillLoadDialog	function	FillLoadDialog	include/Gruntz/LoadGameMenu.h	2	
 function:GruntzLoadGameDlgProc	function	GruntzLoadGameDlgProc	include/Gruntz/LoadGameMenu.h	1	ours			out	fc96b4a2be2d	rename:LoadGameDialogProc	as SaveGameDialogProc and DeleteSaveDialogProc; GruntzMgr.cpp names it too, so proposed
 function:LabelLoadSlot	function	LabelLoadSlot	include/Gruntz/LoadGameMenu.h	10	ours			out	fc96b4a2be2d	pending	
 function:LoadGameCommand	function	LoadGameCommand	include/Gruntz/LoadGameMenu.h	1	ours			out	fc96b4a2be2d	keep	the load dialog's WM_COMMAND handler: info, delete and load buttons
-file:LobbyDialogs.h	file	LobbyDialogs.h	include/Gruntz/LobbyDialogs.h	3	ours				0b5b307e7934	pending	
-function:NetLobby::HostWaitDlgProc	function	NetLobby::HostWaitDlgProc	include/Gruntz/LobbyDialogs.h	1	ours			out	731b71e8d1f4	pending	
-function:NetLobby::InitializeDropInDialog	function	NetLobby::InitializeDropInDialog	include/Gruntz/LobbyDialogs.h	1	ours			out	731b71e8d1f4	pending	
-function:NetLobby::InitializeDropWaitDialog	function	NetLobby::InitializeDropWaitDialog	include/Gruntz/LobbyDialogs.h	1	ours			out	731b71e8d1f4	pending	
-function:NetLobby::InitializeHostWaitDialog	function	NetLobby::InitializeHostWaitDialog	include/Gruntz/LobbyDialogs.h	1	ours			out	731b71e8d1f4	pending	
-function:NetLobby::InitializeJoinWaitDialog	function	NetLobby::InitializeJoinWaitDialog	include/Gruntz/LobbyDialogs.h	1	ours			out	731b71e8d1f4	pending	
-function:NetLobby::InitializeLobbyDialog	function	NetLobby::InitializeLobbyDialog	include/Gruntz/LobbyDialogs.h	1	ours			out	731b71e8d1f4	pending	
-function:NetLobby::InitializeSessionWaitDialog	function	NetLobby::InitializeSessionWaitDialog	include/Gruntz/LobbyDialogs.h	1	ours			out	731b71e8d1f4	pending	
-function:NetLobby::JoinWaitDlgProc	function	NetLobby::JoinWaitDlgProc	include/Gruntz/LobbyDialogs.h	1	ours			out	731b71e8d1f4	pending	
-function:NetLobby::NetChatSubmit	function	NetLobby::NetChatSubmit	include/Gruntz/LobbyDialogs.h	6	ours			out	731b71e8d1f4	pending	
-function:NetLobby::NetDlgSessionStop	function	NetLobby::NetDlgSessionStop	include/Gruntz/LobbyDialogs.h	6	ours			out	731b71e8d1f4	pending	
-function:NetLobby::NetGameDlgProc	function	NetLobby::NetGameDlgProc	include/Gruntz/LobbyDialogs.h	1	ours			out	731b71e8d1f4	pending	
-function:NetLobby::SessionWaitDlgProc	function	NetLobby::SessionWaitDlgProc	include/Gruntz/LobbyDialogs.h	1	ours			out	731b71e8d1f4	pending	
-function:NetLobby::UpdateDropInDialog	function	NetLobby::UpdateDropInDialog	include/Gruntz/LobbyDialogs.h	2	ours			out	731b71e8d1f4	pending	
-function:NetLobby::UpdateDropWaitDialog	function	NetLobby::UpdateDropWaitDialog	include/Gruntz/LobbyDialogs.h	2	ours			out	731b71e8d1f4	pending	
-function:NetLobby::UpdateHostWaitDialog	function	NetLobby::UpdateHostWaitDialog	include/Gruntz/LobbyDialogs.h	2	ours			out	731b71e8d1f4	pending	
-function:NetLobby::UpdateJoinWaitDialog	function	NetLobby::UpdateJoinWaitDialog	include/Gruntz/LobbyDialogs.h	2	ours			out	731b71e8d1f4	pending	
-function:NetLobby::UpdateLobbyDialog	function	NetLobby::UpdateLobbyDialog	include/Gruntz/LobbyDialogs.h	2	ours			out	731b71e8d1f4	pending	
-function:NetLobby::UpdateSessionWaitDialog	function	NetLobby::UpdateSessionWaitDialog	include/Gruntz/LobbyDialogs.h	2	ours			out	731b71e8d1f4	pending	
-namespace:NetLobby	namespace	NetLobby	include/Gruntz/LobbyDialogs.h	19	ours				fc1438544460	pending	
+file:LobbyDialogs.h	file	LobbyDialogs.h	include/Gruntz/LobbyDialogs.h	3	ours				0b5b307e7934	rename:MultiDialogs.h	with its source file
+enumerator:IDC_NETCHAT_INPUT	enumerator	IDC_NETCHAT_INPUT	include/Gruntz/LobbyDialogs.h	1	ours				7dfe0cf79df0	pending	
+enumerator:IDC_NETCHAT_LOG	enumerator	IDC_NETCHAT_LOG	include/Gruntz/LobbyDialogs.h	7	ours				7dfe0cf79df0	pending	
+enumerator:IDC_NET_TITLE	enumerator	IDC_NET_TITLE	include/Gruntz/LobbyDialogs.h	2	ours				7dfe0cf79df0	pending	
+enumerator:NET_DIALOG_TIMER	enumerator	NET_DIALOG_TIMER	include/Gruntz/LobbyDialogs.h	22	ours				7dfe0cf79df0	pending	
+function:Multi_Dlg_OnSend	function	Multi_Dlg_OnSend	include/Gruntz/LobbyDialogs.h	6	ours			fits	731b71e8d1f4	pending	
+function:Multi_Dlg_OnTimer	function	Multi_Dlg_OnTimer	include/Gruntz/LobbyDialogs.h	6	ours			fits	731b71e8d1f4	pending	
+function:Multi_DropInDlg	function	Multi_DropInDlg	include/Gruntz/LobbyDialogs.h	0	ours			fits	731b71e8d1f4	pending	
+function:Multi_DropInDlg_Init	function	Multi_DropInDlg_Init	include/Gruntz/LobbyDialogs.h	1	ours			fits	731b71e8d1f4	pending	
+function:Multi_DropInDlg_UpdateButtons	function	Multi_DropInDlg_UpdateButtons	include/Gruntz/LobbyDialogs.h	2	ours			fits	731b71e8d1f4	pending	
+function:Multi_DropPlayerDlg	function	Multi_DropPlayerDlg	include/Gruntz/LobbyDialogs.h	1	ours			fits	731b71e8d1f4	pending	
+function:Multi_DropPlayerDlg_Init	function	Multi_DropPlayerDlg_Init	include/Gruntz/LobbyDialogs.h	1	ours			fits	731b71e8d1f4	pending	
+function:Multi_DropPlayerDlg_UpdateButtons	function	Multi_DropPlayerDlg_UpdateButtons	include/Gruntz/LobbyDialogs.h	2	ours			fits	731b71e8d1f4	pending	
+function:Multi_MenuDlg	function	Multi_MenuDlg	include/Gruntz/LobbyDialogs.h	0	ours			fits	731b71e8d1f4	pending	
+function:Multi_MenuDlg_Init	function	Multi_MenuDlg_Init	include/Gruntz/LobbyDialogs.h	1	ours			fits	731b71e8d1f4	pending	
+function:Multi_MenuDlg_UpdateButtons	function	Multi_MenuDlg_UpdateButtons	include/Gruntz/LobbyDialogs.h	2	ours			fits	731b71e8d1f4	pending	
+function:Multi_OptionzDlg	function	Multi_OptionzDlg	include/Gruntz/LobbyDialogs.h	1	ours			fits	731b71e8d1f4	pending	
+function:Multi_OptionzDlg_Init	function	Multi_OptionzDlg_Init	include/Gruntz/LobbyDialogs.h	1	ours			fits	731b71e8d1f4	pending	
+function:Multi_OptionzDlg_UpdateButtons	function	Multi_OptionzDlg_UpdateButtons	include/Gruntz/LobbyDialogs.h	2	ours			fits	731b71e8d1f4	pending	
+function:Multi_PauseDlg	function	Multi_PauseDlg	include/Gruntz/LobbyDialogs.h	1	ours			fits	731b71e8d1f4	pending	
+function:Multi_PauseDlg_Init	function	Multi_PauseDlg_Init	include/Gruntz/LobbyDialogs.h	1	ours			fits	731b71e8d1f4	pending	
+function:Multi_PauseDlg_UpdateButtons	function	Multi_PauseDlg_UpdateButtons	include/Gruntz/LobbyDialogs.h	2	ours			fits	731b71e8d1f4	pending	
+function:Multi_SyncDlg	function	Multi_SyncDlg	include/Gruntz/LobbyDialogs.h	1	ours			fits	731b71e8d1f4	pending	
+function:Multi_SyncDlg_Init	function	Multi_SyncDlg_Init	include/Gruntz/LobbyDialogs.h	1	ours			fits	731b71e8d1f4	pending	
+function:Multi_SyncDlg_UpdateButtons	function	Multi_SyncDlg_UpdateButtons	include/Gruntz/LobbyDialogs.h	2	ours			fits	731b71e8d1f4	pending	
 file:LogicEventDispatch.h	file	LogicEventDispatch.h	include/Gruntz/LogicEventDispatch.h	26	ours				7e480214bafe	pending	
 function:DispatchLogicEvent	function	DispatchLogicEvent	include/Gruntz/LogicEventDispatch.h	68	ours			not judged: library object	b712011f1265	pending	
 file:LogicFnTable.h	file	LogicFnTable.h	include/Gruntz/LogicFnTable.h	12	ours				753828e9ef83	pending	
@@ -6121,10 +6126,10 @@ file:Multi.h	file	Multi.h	include/Gruntz/Multi.h	16	ours				bece5ab64d33	pending
 class:CMulti	class	CMulti	include/Gruntz/Multi.h	179	rtti	RTTI class CMulti		fits	3855338fdccc	auto:rtti	
 field:CMulti::m_accumTime	field	CMulti::m_accumTime	include/Gruntz/Multi.h	9	ours				3f8ea474b3a3	pending	
 field:CMulti::m_allPlayersReady	field	CMulti::m_allPlayersReady	include/Gruntz/Multi.h	13	ours				3f8ea474b3a3	pending	
-field:CMulti::m_autoCommandDelay	field	CMulti::m_autoCommandDelay	include/Gruntz/Multi.h	9	ours				3f8ea474b3a3	pending	
+field:CMulti::m_autoCommandDelay	field	CMulti::m_autoCommandDelay	include/Gruntz/Multi.h	9	ours				3f8ea474b3a3	rename:m_dynCmdDelay	registry value _DynCmdDelay; see proposals
 field:CMulti::m_builtInLevelName	field	CMulti::m_builtInLevelName	include/Gruntz/Multi.h	6	ours				3f8ea474b3a3	pending	
 field:CMulti::m_colorSelectionRejected	field	CMulti::m_colorSelectionRejected	include/Gruntz/Multi.h	4	ours				3f8ea474b3a3	pending	
-field:CMulti::m_commandDelay	field	CMulti::m_commandDelay	include/Gruntz/Multi.h	26	ours				3f8ea474b3a3	pending	
+field:CMulti::m_commandDelay	field	CMulti::m_commandDelay	include/Gruntz/Multi.h	26	ours				3f8ea474b3a3	rename:m_cmdDelay	registry value _CmdDelay, session parameter CMDDELAY, and GetCmdDelay fits retail's jump table; see proposals
 field:CMulti::m_customLevelName	field	CMulti::m_customLevelName	include/Gruntz/Multi.h	6	ours				3f8ea474b3a3	pending	
 field:CMulti::m_customLevelVerificationPending	field	CMulti::m_customLevelVerificationPending	include/Gruntz/Multi.h	10	ours				3f8ea474b3a3	pending	
 field:CMulti::m_frameDeltaMs	field	CMulti::m_frameDeltaMs	include/Gruntz/Multi.h	8	ours				3f8ea474b3a3	pending	
@@ -6136,7 +6141,7 @@ field:CMulti::m_gameStarted	field	CMulti::m_gameStarted	include/Gruntz/Multi.h	2
 field:CMulti::m_isHost	field	CMulti::m_isHost	include/Gruntz/Multi.h	62	ours				3f8ea474b3a3	pending	
 field:CMulti::m_lastFrameSyncTime	field	CMulti::m_lastFrameSyncTime	include/Gruntz/Multi.h	6	ours				3f8ea474b3a3	pending	
 field:CMulti::m_lastFrameTimeMs	field	CMulti::m_lastFrameTimeMs	include/Gruntz/Multi.h	5	ours				3f8ea474b3a3	pending	
-field:CMulti::m_lastSenderId	field	CMulti::m_lastSenderId	include/Gruntz/Multi.h	2	ours				3f8ea474b3a3	pending	
+field:CMulti::m_lastSenderId	field	CMulti::m_lastSenderId	include/Gruntz/Multi.h	2	ours				3f8ea474b3a3	rename:m_waitDialogReply	it holds the value of NETMSG_WAIT_DIALOG_REPLY, a button id the dialogs end with, never a sender; see proposals
 field:CMulti::m_levelChecksumReceived	field	CMulti::m_levelChecksumReceived	include/Gruntz/Multi.h	3	ours				3f8ea474b3a3	pending	
 field:CMulti::m_levelChecksums	field	CMulti::m_levelChecksums	include/Gruntz/Multi.h	3	ours				3f8ea474b3a3	pending	
 field:CMulti::m_levelChecksumsMatch	field	CMulti::m_levelChecksumsMatch	include/Gruntz/Multi.h	8	ours				3f8ea474b3a3	pending	
@@ -6155,7 +6160,7 @@ field:CMulti::m_processedCommandTick	field	CMulti::m_processedCommandTick	includ
 field:CMulti::m_providerConfigPrefix	field	CMulti::m_providerConfigPrefix	include/Gruntz/Multi.h	15	ours				3f8ea474b3a3	pending	
 field:CMulti::m_readyPlayerIds	field	CMulti::m_readyPlayerIds	include/Gruntz/Multi.h	7	ours				3f8ea474b3a3	pending	
 field:CMulti::m_removedByHost	field	CMulti::m_removedByHost	include/Gruntz/Multi.h	5	ours				3f8ea474b3a3	pending	
-field:CMulti::m_resendInterval	field	CMulti::m_resendInterval	include/Gruntz/Multi.h	21	ours				3f8ea474b3a3	pending	
+field:CMulti::m_resendInterval	field	CMulti::m_resendInterval	include/Gruntz/Multi.h	21	ours				3f8ea474b3a3	rename:m_resendDelay	"Using CmdDelay of %d and ResendDelay of %d.", and GetResendDelay fits retail's jump table; see proposals
 field:CMulti::m_reserved5d0	field	CMulti::m_reserved5d0	include/Gruntz/Multi.h	2	ours		address-name		fed3767a4a75	pending	
 field:CMulti::m_reserved5e8	field	CMulti::m_reserved5e8	include/Gruntz/Multi.h	3	ours		address-name		fed3767a4a75	pending	
 field:CMulti::m_reserved5ec	field	CMulti::m_reserved5ec	include/Gruntz/Multi.h	3	ours		address-name		fed3767a4a75	pending	
@@ -6170,16 +6175,16 @@ field:CMulti::m_versionMismatch	field	CMulti::m_versionMismatch	include/Gruntz/M
 field:CMulti::m_waitDialogReplyReceived	field	CMulti::m_waitDialogReplyReceived	include/Gruntz/Multi.h	7	ours				3f8ea474b3a3	pending	
 field:CMulti::m_waitingForPlayers	field	CMulti::m_waitingForPlayers	include/Gruntz/Multi.h	8	ours				3f8ea474b3a3	pending	
 function:FillSessionList	function	FillSessionList	include/Gruntz/Multi.h	1	ours			out	e57b8fcb9ef2	pending	
-function:MultiJoinDlgProc	function	MultiJoinDlgProc	include/Gruntz/Multi.h	1	ours			out	e57b8fcb9ef2	pending	
+function:MultiJoinDlgProc	function	MultiJoinDlgProc	include/Gruntz/Multi.h	1	ours			out	e57b8fcb9ef2	rename:Multi_JoinDlg	retail's jump table, one slot, in the pattern of the six dialogs of LobbyDialogs.cpp; runs MULTI_JOIN; see proposals
 function:MultiJoinHandler	function	MultiJoinHandler	include/Gruntz/Multi.h	0	ours			not judged: no retail address	e57b8fcb9ef2	pending	
-function:NetSetupDlgProc	function	NetSetupDlgProc	include/Gruntz/Multi.h	2	ours			out	e57b8fcb9ef2	pending	
+function:NetSetupDlgProc	function	NetSetupDlgProc	include/Gruntz/Multi.h	2	ours			out	e57b8fcb9ef2	rename:Multi_ServiceDlg	retail's jump table, one slot, in the pattern of the six dialogs of LobbyDialogs.cpp; see proposals
 function:RefreshSessionSelection	function	RefreshSessionSelection	include/Gruntz/Multi.h	1	ours			out	e57b8fcb9ef2	pending	
 global:g_ackThrottleDeadline	global	g_ackThrottleDeadline	include/Gruntz/Multi.h	2	ours				f791362420d2	pending	
 global:g_battlezTurnPlayerIndex	global	g_battlezTurnPlayerIndex	include/Gruntz/Multi.h	5	ours				f791362420d2	pending	
 global:g_connectRptMgr	global	g_connectRptMgr	include/Gruntz/Multi.h	10	ours				f791362420d2	pending	
 global:g_gameKey	global	g_gameKey	include/Gruntz/Multi.h	1	ours				f791362420d2	pending	
 global:g_hostServicesMode	global	g_hostServicesMode	include/Gruntz/Multi.h	5	ours				f791362420d2	pending	
-global:g_multiState	global	g_multiState	include/Gruntz/Multi.h	104	ours				f791362420d2	pending	
+global:g_multiState	global	g_multiState	include/Gruntz/Multi.h	104	ours				f791362420d2	rename:g_multi	see the row of 0x0024bd5c and the proposals
 global:g_netMessageEditHwnd	global	g_netMessageEditHwnd	include/Gruntz/Multi.h	16	ours				f791362420d2	pending	
 global:g_netMgr	global	g_netMgr	include/Gruntz/Multi.h	13	ours				f791362420d2	pending	
 global:g_serviceId	global	g_serviceId	include/Gruntz/Multi.h	7	ours				f791362420d2	pending	
@@ -6219,10 +6224,10 @@ method:CMulti::EnterState	method	CMulti::EnterState	include/Gruntz/Multi.h	0	our
 method:CMulti::ExchangeLevelChecksums	method	CMulti::ExchangeLevelChecksums	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	pending	
 method:CMulti::FrameSyncWait	method	CMulti::FrameSyncWait	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
 method:CMulti::GameName	method	CMulti::GameName	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	pending	
-method:CMulti::GetCommandDelay	method	CMulti::GetCommandDelay	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
+method:CMulti::GetCommandDelay	method	CMulti::GetCommandDelay	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	rename:GetCmdDelay	retail's jump table fits it; inline in Multi.h, see proposals
 method:CMulti::GetMaxAckLatency	method	CMulti::GetMaxAckLatency	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	pending	
 method:CMulti::GetNetworkCommandTick	method	CMulti::GetNetworkCommandTick	include/Gruntz/Multi.h	0	ours			out	58c2787434ec	pending	
-method:CMulti::GetResendDelay	method	CMulti::GetResendDelay	include/Gruntz/Multi.h	1	ours			fits	58c2787434ec	pending	
+method:CMulti::GetResendDelay	method	CMulti::GetResendDelay	include/Gruntz/Multi.h	1	ours			fits	58c2787434ec	proven	retail's jump table fits it, a slot of 0.2%, and the program prints ResendDelay; inline in Multi.h, see proposals
 method:CMulti::GetStateId	method	CMulti::GetStateId	include/Gruntz/Multi.h	0	ours			out	58c2787434ec	pending	
 method:CMulti::HandlePlayerCreated	method	CMulti::HandlePlayerCreated	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	pending	
 method:CMulti::HandleSystemMessage	method	CMulti::HandleSystemMessage	include/Gruntz/Multi.h	3	ours			out	58c2787434ec	pending	
@@ -6287,23 +6292,21 @@ method:CMulti::VerifyCustomLevel	method	CMulti::VerifyCustomLevel	include/Gruntz
 method:CMulti::WaitForGameConfig	method	CMulti::WaitForGameConfig	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
 method:CMulti::WaitForOtherPlayers	method	CMulti::WaitForOtherPlayers	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	pending	
 method:CMulti::WriteTag	method	CMulti::WriteTag	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
-file:MultiStartDlg.h	file	MultiStartDlg.h	include/Gruntz/MultiStartDlg.h	2	ours				5dbbb1eaf43f	pending	
-enum:MultiplayerPlayerKind	enum	MultiplayerPlayerKind	include/Gruntz/MultiStartDlg.h	1	ours				910cffc00378	pending	
-enumerator:MultiplayerPlayerKind::MULTI_PLAYER_COMPUTER_DIFFICULT	enumerator	MultiplayerPlayerKind::MULTI_PLAYER_COMPUTER_DIFFICULT	include/Gruntz/MultiStartDlg.h	0	ours				4b8657dc3928	pending	
-enumerator:MultiplayerPlayerKind::MULTI_PLAYER_COMPUTER_EASY	enumerator	MultiplayerPlayerKind::MULTI_PLAYER_COMPUTER_EASY	include/Gruntz/MultiStartDlg.h	3	ours				4b8657dc3928	pending	
-enumerator:MultiplayerPlayerKind::MULTI_PLAYER_COMPUTER_NORMAL	enumerator	MultiplayerPlayerKind::MULTI_PLAYER_COMPUTER_NORMAL	include/Gruntz/MultiStartDlg.h	3	ours				4b8657dc3928	pending	
-enumerator:MultiplayerPlayerKind::MULTI_PLAYER_HUMAN	enumerator	MultiplayerPlayerKind::MULTI_PLAYER_HUMAN	include/Gruntz/MultiStartDlg.h	1	ours				4b8657dc3928	pending	
-enumerator:MultiplayerPlayerKind::MULTI_PLAYER_SLOT_CLOSED	enumerator	MultiplayerPlayerKind::MULTI_PLAYER_SLOT_CLOSED	include/Gruntz/MultiStartDlg.h	4	ours				4b8657dc3928	pending	
-global:g_typeDesc2	global	g_typeDesc2	include/Gruntz/MultiStartDlg.h	0	ours				abdb2dd98cc1	pending	
-file:MultiStartDlgCtrlId.h	file	MultiStartDlgCtrlId.h	include/Gruntz/MultiStartDlgCtrlId.h	2	ours				09e47199d237	pending	
-enum:MultiStartDlgCtrlId	enum	MultiStartDlgCtrlId	include/Gruntz/MultiStartDlgCtrlId.h	0	ours				afae78673040	pending	
-enumerator:MultiStartDlgCtrlId::IDC_MULTI_CHAT_INPUT	enumerator	MultiStartDlgCtrlId::IDC_MULTI_CHAT_INPUT	include/Gruntz/MultiStartDlgCtrlId.h	3	ours				455cd9053bbc	pending	
-enumerator:MultiStartDlgCtrlId::IDC_MULTI_CHAT_LOG	enumerator	MultiStartDlgCtrlId::IDC_MULTI_CHAT_LOG	include/Gruntz/MultiStartDlgCtrlId.h	3	ours				455cd9053bbc	pending	
-enumerator:MultiStartDlgCtrlId::IDC_MULTI_CUSTOM_WORLD	enumerator	MultiStartDlgCtrlId::IDC_MULTI_CUSTOM_WORLD	include/Gruntz/MultiStartDlgCtrlId.h	5	ours				455cd9053bbc	pending	
-enumerator:MultiStartDlgCtrlId::IDC_MULTI_ECHO_LATENCY	enumerator	MultiStartDlgCtrlId::IDC_MULTI_ECHO_LATENCY	include/Gruntz/MultiStartDlgCtrlId.h	3	ours				455cd9053bbc	pending	
-enumerator:MultiStartDlgCtrlId::IDC_MULTI_GAME_NAME	enumerator	MultiStartDlgCtrlId::IDC_MULTI_GAME_NAME	include/Gruntz/MultiStartDlgCtrlId.h	2	ours				455cd9053bbc	pending	
-enumerator:MultiStartDlgCtrlId::IDC_MULTI_LATENCY	enumerator	MultiStartDlgCtrlId::IDC_MULTI_LATENCY	include/Gruntz/MultiStartDlgCtrlId.h	7	ours				455cd9053bbc	pending	
-enumerator:MultiStartDlgCtrlId::IDC_MULTI_WORLD	enumerator	MultiStartDlgCtrlId::IDC_MULTI_WORLD	include/Gruntz/MultiStartDlgCtrlId.h	23	ours				455cd9053bbc	pending	
+file:MultiStartDlg.h	file	MultiStartDlg.h	include/Gruntz/MultiStartDlg.h	2	ours				5dbbb1eaf43f	keep	to be empty once PlayerType moves to Dialogs.h
+enum:MultiplayerPlayerKind	enum	MultiplayerPlayerKind	include/Gruntz/MultiStartDlg.h	0	ours				910cffc00378	rename:PlayerType	what the type box of both dialogs lists (IDC_TYPE1 to 4, SetType, GetType in retail); moves to Dialogs.h, see proposals
+enumerator:MultiplayerPlayerKind::MULTI_PLAYER_COMPUTER_DIFFICULT	enumerator	MultiplayerPlayerKind::MULTI_PLAYER_COMPUTER_DIFFICULT	include/Gruntz/MultiStartDlg.h	0	ours				4b8657dc3928	rename:PLAYER_TYPE_COMPUTER_DIFFICULT	with its enum; Dialogs.cpp uses it too, see proposals
+enumerator:MultiplayerPlayerKind::MULTI_PLAYER_COMPUTER_EASY	enumerator	MultiplayerPlayerKind::MULTI_PLAYER_COMPUTER_EASY	include/Gruntz/MultiStartDlg.h	5	ours				4b8657dc3928	rename:PLAYER_TYPE_COMPUTER_EASY	with its enum; Dialogs.cpp uses it too, see proposals
+enumerator:MultiplayerPlayerKind::MULTI_PLAYER_COMPUTER_NORMAL	enumerator	MultiplayerPlayerKind::MULTI_PLAYER_COMPUTER_NORMAL	include/Gruntz/MultiStartDlg.h	3	ours				4b8657dc3928	rename:PLAYER_TYPE_COMPUTER_NORMAL	with its enum; Dialogs.cpp uses it too, see proposals
+enumerator:MultiplayerPlayerKind::MULTI_PLAYER_HUMAN	enumerator	MultiplayerPlayerKind::MULTI_PLAYER_HUMAN	include/Gruntz/MultiStartDlg.h	2	ours				4b8657dc3928	rename:PLAYER_TYPE_HUMAN	with its enum; Dialogs.cpp uses it too, see proposals
+enumerator:MultiplayerPlayerKind::MULTI_PLAYER_SLOT_CLOSED	enumerator	MultiplayerPlayerKind::MULTI_PLAYER_SLOT_CLOSED	include/Gruntz/MultiStartDlg.h	6	ours				4b8657dc3928	rename:PLAYER_TYPE_NONE	with its enum; Dialogs.cpp uses it too, see proposals
+file:MultiStartDlgCtrlId.h	file	MultiStartDlgCtrlId.h	include/Gruntz/MultiStartDlgCtrlId.h	2	ours				09e47199d237	keep	the control ids of dialog 197
+enumerator:IDC_MULTI_CHAT_INPUT	enumerator	IDC_MULTI_CHAT_INPUT	include/Gruntz/MultiStartDlgCtrlId.h	3	ours				455cd9053bbc	pending	
+enumerator:IDC_MULTI_CHAT_LOG	enumerator	IDC_MULTI_CHAT_LOG	include/Gruntz/MultiStartDlgCtrlId.h	3	ours				455cd9053bbc	pending	
+enumerator:IDC_MULTI_CUSTOM_WORLD	enumerator	IDC_MULTI_CUSTOM_WORLD	include/Gruntz/MultiStartDlgCtrlId.h	5	ours				455cd9053bbc	pending	
+enumerator:IDC_MULTI_ECHO_LATENCY	enumerator	IDC_MULTI_ECHO_LATENCY	include/Gruntz/MultiStartDlgCtrlId.h	3	ours				455cd9053bbc	pending	
+enumerator:IDC_MULTI_GAME_NAME	enumerator	IDC_MULTI_GAME_NAME	include/Gruntz/MultiStartDlgCtrlId.h	2	ours				455cd9053bbc	pending	
+enumerator:IDC_MULTI_LATENCY	enumerator	IDC_MULTI_LATENCY	include/Gruntz/MultiStartDlgCtrlId.h	7	ours				455cd9053bbc	pending	
+enumerator:IDC_MULTI_WORLD	enumerator	IDC_MULTI_WORLD	include/Gruntz/MultiStartDlgCtrlId.h	23	ours				455cd9053bbc	pending	
 file:NetCmdSlot.h	file	NetCmdSlot.h	include/Gruntz/NetCmdSlot.h	2	ours				8ab6cd108633	pending	
 field:NetCmdSendMsg::m_checksum	field	NetCmdSendMsg::m_checksum	include/Gruntz/NetCmdSlot.h	1	ours				2cb30aff7030	pending	
 field:NetCmdSendMsg::m_entryCount	field	NetCmdSendMsg::m_entryCount	include/Gruntz/NetCmdSlot.h	1	ours				2cb30aff7030	pending	
@@ -6328,15 +6331,16 @@ function:ResetNetCmdSlotCommandWindow	function	ResetNetCmdSlotCommandWindow	incl
 file:NetLobby.h	file	NetLobby.h	include/Gruntz/NetLobby.h	13	ours				f1e02ea87384	pending	
 global:NetLobby::g_curDlg	global	NetLobby::g_curDlg	include/Gruntz/NetLobby.h	27	ours				c82a2cc6b061	pending	
 global:NetLobby::g_sessionFlag	global	NetLobby::g_sessionFlag	include/Gruntz/NetLobby.h	2	ours				c82a2cc6b061	pending	
+namespace:NetLobby	namespace	NetLobby	include/Gruntz/NetLobby.h	30	ours				fe0db67499cf	keep	gone from this header: retail's jump table has all twenty functions at global scope; g_curDlg and g_sessionFlag in NetLobby.h follow, see proposals
 file:NetLobbyCtrlId.h	file	NetLobbyCtrlId.h	include/Gruntz/NetLobbyCtrlId.h	4	ours				4e61c17691d2	pending	
 enum:NetLobbyCtrlId	enum	NetLobbyCtrlId	include/Gruntz/NetLobbyCtrlId.h	6	ours				385b87093f43	pending	
-enumerator:NetLobbyCtrlId::IDC_NETCHAT_SEND	enumerator	NetLobbyCtrlId::IDC_NETCHAT_SEND	include/Gruntz/NetLobbyCtrlId.h	7	ours				7a4e34ad73b0	pending	
+enumerator:NetLobbyCtrlId::IDC_NETCHAT_SEND	enumerator	NetLobbyCtrlId::IDC_NETCHAT_SEND	include/Gruntz/NetLobbyCtrlId.h	8	ours				7a4e34ad73b0	pending	
 enumerator:NetLobbyCtrlId::IDC_NET_ABORT	enumerator	NetLobbyCtrlId::IDC_NET_ABORT	include/Gruntz/NetLobbyCtrlId.h	8	ours				7a4e34ad73b0	pending	
 enumerator:NetLobbyCtrlId::IDC_NET_CONTINUE	enumerator	NetLobbyCtrlId::IDC_NET_CONTINUE	include/Gruntz/NetLobbyCtrlId.h	8	ours				7a4e34ad73b0	pending	
 enumerator:NetLobbyCtrlId::IDC_NET_DROPIN_ACCEPT	enumerator	NetLobbyCtrlId::IDC_NET_DROPIN_ACCEPT	include/Gruntz/NetLobbyCtrlId.h	3	ours				7a4e34ad73b0	pending	
 enumerator:NetLobbyCtrlId::IDC_NET_DROPIN_REJECT	enumerator	NetLobbyCtrlId::IDC_NET_DROPIN_REJECT	include/Gruntz/NetLobbyCtrlId.h	3	ours				7a4e34ad73b0	pending	
 enumerator:NetLobbyCtrlId::IDC_NET_DROP_PLAYER	enumerator	NetLobbyCtrlId::IDC_NET_DROP_PLAYER	include/Gruntz/NetLobbyCtrlId.h	2	ours				7a4e34ad73b0	pending	
-enumerator:NetLobbyCtrlId::IDC_NET_LOBBY_LAUNCH	enumerator	NetLobbyCtrlId::IDC_NET_LOBBY_LAUNCH	include/Gruntz/NetLobbyCtrlId.h	1	ours				7a4e34ad73b0	pending	
+enumerator:NetLobbyCtrlId::IDC_NET_LOBBY_LAUNCH	enumerator	NetLobbyCtrlId::IDC_NET_LOBBY_LAUNCH	include/Gruntz/NetLobbyCtrlId.h	1	ours				7a4e34ad73b0	rename:IDC_NET_MENU	the Menu button of the dialog Get Medieval calls MULTI_MENU; see proposals
 enumerator:NetLobbyCtrlId::IDC_NET_RESTART	enumerator	NetLobbyCtrlId::IDC_NET_RESTART	include/Gruntz/NetLobbyCtrlId.h	5	ours				7a4e34ad73b0	pending	
 enumerator:NetLobbyCtrlId::IDC_NET_RESUME	enumerator	NetLobbyCtrlId::IDC_NET_RESUME	include/Gruntz/NetLobbyCtrlId.h	7	ours				7a4e34ad73b0	pending	
 file:NetPackets.h	file	NetPackets.h	include/Gruntz/NetPackets.h	1	ours				520d5ed6cbdf	pending	
@@ -6898,7 +6902,7 @@ enumerator:PlayerCommandKind::PLAYERCMD_USE_TOY_AT_POINT	enumerator	PlayerComman
 enumerator:PlayerCommandKind::PLAYERCMD_USE_TOY_ON_GRUNT	enumerator	PlayerCommandKind::PLAYERCMD_USE_TOY_ON_GRUNT	include/Gruntz/PlayerCommandKind.h	2	ours				cde66fb42ced	pending	
 file:PlayerSlot.h	file	PlayerSlot.h	include/Gruntz/PlayerSlot.h	76	ours				785851270abd	pending	
 enum:PlayerSlot	enum	PlayerSlot	include/Gruntz/PlayerSlot.h	15	editor	level-editor-labels.md			12180a910044	auto:editor	
-enumerator:PLAYER_SLOT_COUNT	enumerator	PLAYER_SLOT_COUNT	include/Gruntz/PlayerSlot.h	84	ours				c73ddb583a60	pending	
+enumerator:PLAYER_SLOT_COUNT	enumerator	PLAYER_SLOT_COUNT	include/Gruntz/PlayerSlot.h	88	ours				c73ddb583a60	pending	
 enumerator:PlayerSlot::PLAYER_SLOT_0	enumerator	PlayerSlot::PLAYER_SLOT_0	include/Gruntz/PlayerSlot.h	12	ours				c73ddb583a60	pending	
 enumerator:PlayerSlot::PLAYER_SLOT_1	enumerator	PlayerSlot::PLAYER_SLOT_1	include/Gruntz/PlayerSlot.h	12	ours				c73ddb583a60	pending	
 enumerator:PlayerSlot::PLAYER_SLOT_2	enumerator	PlayerSlot::PLAYER_SLOT_2	include/Gruntz/PlayerSlot.h	12	ours				c73ddb583a60	pending	
@@ -9541,9 +9545,9 @@ global:g_warpUStep	global	g_warpUStep	include/Image/WarpTextureBlit.h	6	ours				
 global:g_warpV	global	g_warpV	include/Image/WarpTextureBlit.h	12	ours				d8aebb2726a1	pending	
 global:g_warpVStep	global	g_warpVStep	include/Image/WarpTextureBlit.h	9	ours				d8aebb2726a1	pending	
 file:Ints.h	file	Ints.h	include/Ints.h	260	ours				147c9098506d	pending	
-typedef:b32	typedef	b32	include/Ints.h	1893	ours				384d2ce2574b	pending	
+typedef:b32	typedef	b32	include/Ints.h	1934	ours				384d2ce2574b	pending	
 typedef:i16	typedef	i16	include/Ints.h	94	ours				384d2ce2574b	pending	
-typedef:i32	typedef	i32	include/Ints.h	13264	ours				384d2ce2574b	pending	
+typedef:i32	typedef	i32	include/Ints.h	13215	ours				384d2ce2574b	pending	
 typedef:i64	typedef	i64	include/Ints.h	24	ours				384d2ce2574b	pending	
 typedef:i8	typedef	i8	include/Ints.h	3	ours				384d2ce2574b	pending	
 typedef:u16	typedef	u16	include/Ints.h	448	ours				384d2ce2574b	pending	
@@ -9845,17 +9849,17 @@ method:MidiManager::SetCurrentVolumePercent	method	MidiManager::SetCurrentVolume
 method:MidiManager::SetEnabled	method	MidiManager::SetEnabled	include/MidiMgr/MidiMgr.h	4	ours		accessor:m_midiAvailable	not judged: no retail address	7654b2420968	pending	
 method:MidiManager::SetMasterVolume	method	MidiManager::SetMasterVolume	include/MidiMgr/MidiMgr.h	4	ours			not judged: library object	c0270edbe649	pending	
 method:MidiManager::Shutdown	method	MidiManager::Shutdown	include/MidiMgr/MidiMgr.h	1	ours			not judged: library object	c0270edbe649	pending	
-file:MsgParam.h	file	MsgParam.h	include/MsgParam.h	9	ours				0116f3df596d	pending	
+file:MsgParam.h	file	MsgParam.h	include/MsgParam.h	8	ours				0116f3df596d	pending	
 field:MsgParam::m_hwnd	field	MsgParam::m_hwnd	include/MsgParam.h	2	ours				4155abc7da07	pending	
 field:MsgParam::m_icon	field	MsgParam::m_icon	include/MsgParam.h	1	ours				4155abc7da07	pending	
 field:MsgParam::m_intProc	field	MsgParam::m_intProc	include/MsgParam.h	0	ours				4155abc7da07	pending	
 field:MsgParam::m_long	field	MsgParam::m_long	include/MsgParam.h	0	ours				4155abc7da07	pending	
-field:MsgParam::m_lparam	field	MsgParam::m_lparam	include/MsgParam.h	15	ours				4155abc7da07	pending	
+field:MsgParam::m_lparam	field	MsgParam::m_lparam	include/MsgParam.h	14	ours				4155abc7da07	pending	
 field:MsgParam::m_player	field	MsgParam::m_player	include/MsgParam.h	1	ours				4155abc7da07	pending	
 field:MsgParam::m_provider	field	MsgParam::m_provider	include/MsgParam.h	0	ours				4155abc7da07	pending	
 field:MsgParam::m_sessionListing	field	MsgParam::m_sessionListing	include/MsgParam.h	2	ours				4155abc7da07	pending	
 field:MsgParam::m_slot	field	MsgParam::m_slot	include/MsgParam.h	0	ours				4155abc7da07	pending	
-field:MsgParam::m_str	field	MsgParam::m_str	include/MsgParam.h	9	ours				4155abc7da07	pending	
+field:MsgParam::m_str	field	MsgParam::m_str	include/MsgParam.h	8	ours				4155abc7da07	pending	
 field:MsgParam::m_wndproc	field	MsgParam::m_wndproc	include/MsgParam.h	0	ours				4155abc7da07	pending	
 field:MsgParam::m_wparam	field	MsgParam::m_wparam	include/MsgParam.h	0	ours				4155abc7da07	pending	
 field:RegBuf::m_bytes	field	RegBuf::m_bytes	include/MsgParam.h	3	ours				4155abc7da07	pending	
@@ -9863,18 +9867,19 @@ field:RegBuf::m_chars	field	RegBuf::m_chars	include/MsgParam.h	1	ours				4155abc
 field:RegBuf::m_dword	field	RegBuf::m_dword	include/MsgParam.h	2	ours				4155abc7da07	pending	
 field:RegBufC::m_bytes	field	RegBufC::m_bytes	include/MsgParam.h	1	ours				4155abc7da07	pending	
 field:RegBufC::m_chars	field	RegBufC::m_chars	include/MsgParam.h	1	ours				4155abc7da07	pending	
-union:MsgParam	union	MsgParam	include/MsgParam.h	12	ours				4d4f254c8c80	pending	
+union:MsgParam	union	MsgParam	include/MsgParam.h	11	ours				4d4f254c8c80	pending	
 union:RegBuf	union	RegBuf	include/MsgParam.h	3	ours				4d4f254c8c80	pending	
 union:RegBufC	union	RegBufC	include/MsgParam.h	1	ours				4d4f254c8c80	pending	
 file:DPlaySessionFlags.h	file	DPlaySessionFlags.h	include/NetMgr/DPlaySessionFlags.h	1	ours				f27a6a972939	pending	
-file:NetConnectionType.h	file	NetConnectionType.h	include/NetMgr/NetConnectionType.h	1	ours				d061f62d2d50	pending	
-enum:NetConnectionType	enum	NetConnectionType	include/NetMgr/NetConnectionType.h	2	ours				1d91cc9d4f3c	pending	
+file:NetConnectionType.h	file	NetConnectionType.h	include/NetMgr/NetConnectionType.h	4	ours				d061f62d2d50	pending	
+enum:NetConnectionType	enum	NetConnectionType	include/NetMgr/NetConnectionType.h	4	ours				1d91cc9d4f3c	pending	
 enumerator:NetConnectionType::NETCONN_COUNT	enumerator	NetConnectionType::NETCONN_COUNT	include/NetMgr/NetConnectionType.h	0	ours				9554a3b44802	pending	
-enumerator:NetConnectionType::NETCONN_GENERIC	enumerator	NetConnectionType::NETCONN_GENERIC	include/NetMgr/NetConnectionType.h	1	ours				9554a3b44802	pending	
-enumerator:NetConnectionType::NETCONN_IPX	enumerator	NetConnectionType::NETCONN_IPX	include/NetMgr/NetConnectionType.h	1	ours				9554a3b44802	pending	
-enumerator:NetConnectionType::NETCONN_MODEM	enumerator	NetConnectionType::NETCONN_MODEM	include/NetMgr/NetConnectionType.h	1	ours				9554a3b44802	pending	
-enumerator:NetConnectionType::NETCONN_SERIAL	enumerator	NetConnectionType::NETCONN_SERIAL	include/NetMgr/NetConnectionType.h	1	ours				9554a3b44802	pending	
-enumerator:NetConnectionType::NETCONN_TCPIP	enumerator	NetConnectionType::NETCONN_TCPIP	include/NetMgr/NetConnectionType.h	1	ours				9554a3b44802	pending	
+enumerator:NetConnectionType::NETCONN_GENERIC	enumerator	NetConnectionType::NETCONN_GENERIC	include/NetMgr/NetConnectionType.h	2	ours				9554a3b44802	pending	
+enumerator:NetConnectionType::NETCONN_IPX	enumerator	NetConnectionType::NETCONN_IPX	include/NetMgr/NetConnectionType.h	2	ours				9554a3b44802	pending	
+enumerator:NetConnectionType::NETCONN_MODEM	enumerator	NetConnectionType::NETCONN_MODEM	include/NetMgr/NetConnectionType.h	2	ours				9554a3b44802	pending	
+enumerator:NetConnectionType::NETCONN_NONE	enumerator	NetConnectionType::NETCONN_NONE	include/NetMgr/NetConnectionType.h	2	ours				9554a3b44802	pending	
+enumerator:NetConnectionType::NETCONN_SERIAL	enumerator	NetConnectionType::NETCONN_SERIAL	include/NetMgr/NetConnectionType.h	2	ours				9554a3b44802	pending	
+enumerator:NetConnectionType::NETCONN_TCPIP	enumerator	NetConnectionType::NETCONN_TCPIP	include/NetMgr/NetConnectionType.h	3	ours				9554a3b44802	pending	
 file:NetGuids.h	file	NetGuids.h	include/NetMgr/NetGuids.h	2	ours				028a49c324af	pending	
 global:g_directPlayIpxProviderGuid	global	g_directPlayIpxProviderGuid	include/NetMgr/NetGuids.h	1	ours				b360acddbe2d	pending	
 global:g_directPlayModemProviderGuid	global	g_directPlayModemProviderGuid	include/NetMgr/NetGuids.h	1	ours				b360acddbe2d	pending	
@@ -11503,7 +11508,7 @@ method:_zvec::get	method	_zvec::get	include/ZTools/ZVec.h	0	lineage	reassess-zve
 method:_zvec::high	method	_zvec::high	include/ZTools/ZVec.h	0	lineage	reassess-zvec-high-low		not judged: no retail address	c061979c5863	auto:lineage	
 method:_zvec::low	method	_zvec::low	include/ZTools/ZVec.h	0	ours			not judged: no retail address	fc3193d3f7f8	pending	
 file:rva.h	file	rva.h	include/rva.h	263	ours				200f902e2fda	pending	
-macro:DATA	macro	DATA	include/rva.h	505	ours				a653078ff8e7	pending	
+macro:DATA	macro	DATA	include/rva.h	504	ours				a653078ff8e7	pending	
 macro:DATA_COMPGEN	macro	DATA_COMPGEN	include/rva.h	0	ours				a653078ff8e7	pending	
 macro:DATA_MESSAGE_MAP	macro	DATA_MESSAGE_MAP	include/rva.h	6	ours				a653078ff8e7	pending	
 macro:OVERRIDE	macro	OVERRIDE	include/rva.h	711	ours				a653078ff8e7	pending	
@@ -11691,8 +11696,7 @@ file:BrickzLoad.cpp	file	BrickzLoad.cpp	src/Gruntz/BrickzLoad.cpp	1	ours				4f74
 function:MarkExitArea@BrickzLoad.cpp	function	MarkExitArea	src/Gruntz/BrickzLoad.cpp	1	ours			not judged: no retail address	f33435c4fa5a	pending	
 file:BzKindDispatch.cpp	file	BzKindDispatch.cpp	src/Gruntz/BzKindDispatch.cpp	1	ours				c9d9c21a7adf	rename:LatencyListDispatch.cpp	proposal (units.toml, config tables): its own retail object holding CLatencyList::Dispatch, a switch on NetConnectionType; nothing of Battlez or a "kind"
 file:ChainForward.cpp	file	ChainForward.cpp	src/Gruntz/ChainForward.cpp	1	ours				358809eab1be	rename:SaveBufferShot.cpp	nothing is chained or forwarded: it saves the back and the overlay buffer through SaveScreenshot; probably one file with SaveFrontBufferShot.cpp and SaveScreenshot.cpp, see proposals
-file:ChatBoxOwner.cpp	file	ChatBoxOwner.cpp	src/Gruntz/ChatBoxOwner.cpp	1	ours				4175dbb6b531	pending	
-function:ChatBoxOwnerReturnTrue@ChatBoxOwner.cpp	function	ChatBoxOwnerReturnTrue	src/Gruntz/ChatBoxOwner.cpp	0	ours			out	16201aca0fa2	pending	
+file:ChatBoxOwner.cpp	file	ChatBoxOwner.cpp	src/Gruntz/ChatBoxOwner.cpp	1	ours				4175dbb6b531	rename:ChatBox.cpp	holds CChatBox and nothing it owns; see proposals
 file:CheatMgr.cpp	file	CheatMgr.cpp	src/Gruntz/CheatMgr.cpp	1	ours				8bbc9e0ef1eb	pending	
 global:g_cheatBuild@CheatMgr.cpp	global	g_cheatBuild	src/Gruntz/CheatMgr.cpp	1	ours				b9b8c7239cfd	pending	
 global:g_cheatChop@CheatMgr.cpp	global	g_cheatChop	src/Gruntz/CheatMgr.cpp	1	ours				b9b8c7239cfd	pending	
@@ -11874,8 +11878,8 @@ global:CActRegPool::s_table@InGameIcon.cpp	global	CActRegPool::s_table	src/Grunt
 file:InputDeviceConfig.cpp	file	InputDeviceConfig.cpp	src/Gruntz/InputDeviceConfig.cpp	1	ours				5a0e27bd279b	pending	
 function:PopulateInputDeviceCombo@InputDeviceConfig.cpp	function	PopulateInputDeviceCombo	src/Gruntz/InputDeviceConfig.cpp	0	ours			out	346029d43fc8	pending	
 file:InputState.cpp	file	InputState.cpp	src/Gruntz/InputState.cpp	1	ours				863c41ce7dd7	pending	
-file:KeyedList.cpp	file	KeyedList.cpp	src/Gruntz/KeyedList.cpp	1	ours				05843f032e3f	pending	
-file:LatencyList.cpp	file	LatencyList.cpp	src/Gruntz/LatencyList.cpp	1	ours				f06a6dbf1580	pending	
+file:KeyedList.cpp	file	KeyedList.cpp	src/Gruntz/KeyedList.cpp	1	ours				05843f032e3f	rename:LatencyList.cpp	the middle of CLatencyList, one object with BzKindDispatch.cpp and LatencyList.cpp; see proposals
+file:LatencyList.cpp	file	LatencyList.cpp	src/Gruntz/LatencyList.cpp	1	ours				f06a6dbf1580	keep	holds CLatencyList; it is one object with KeyedList.cpp and BzKindDispatch.cpp; see proposals
 file:LevelPreview.cpp	file	LevelPreview.cpp	src/Gruntz/LevelPreview.cpp	1	ours				194166c0457d	pending	
 global:g_previewCancelQuits@LevelPreview.cpp	global	g_previewCancelQuits	src/Gruntz/LevelPreview.cpp	1	ours				0e2dd39c26ad	pending	
 file:LevelRezPath.cpp	file	LevelRezPath.cpp	src/Gruntz/LevelRezPath.cpp	1	ours				a98911d27b92	pending	
@@ -11887,11 +11891,9 @@ global:CActRegPool::s_table@LightFx.cpp	global	CActRegPool::s_table	src/Gruntz/L
 file:LightFxMgr.cpp	file	LightFxMgr.cpp	src/Gruntz/LightFxMgr.cpp	1	ours				2189a5debebb	pending	
 file:LoadGameMenu.cpp	file	LoadGameMenu.cpp	src/Gruntz/LoadGameMenu.cpp	1	ours				4a5a752568c6	rename:LoadGameDialog.cpp	holds the GAME_LOAD dialog procedure and its helpers, the twin of SaveGameDialogs.cpp; no menu in it
 global:s_loadDlgSaveGame@LoadGameMenu.cpp	global	s_loadDlgSaveGame	src/Gruntz/LoadGameMenu.cpp	3	ours				4db72751323f	pending	
-file:LobbyDialogs.cpp	file	LobbyDialogs.cpp	src/Gruntz/LobbyDialogs.cpp	1	ours				b1486a7b339c	pending	
-function:NetLobby::DropInDlgProc@LobbyDialogs.cpp	function	NetLobby::DropInDlgProc	src/Gruntz/LobbyDialogs.cpp	0	ours			out	685303236253	pending	
-function:NetLobby::LobbyDlgProc@LobbyDialogs.cpp	function	NetLobby::LobbyDlgProc	src/Gruntz/LobbyDialogs.cpp	0	ours			out	685303236253	pending	
-global:NetLobby::g_curMulti@LobbyDialogs.cpp	global	NetLobby::g_curMulti	src/Gruntz/LobbyDialogs.cpp	50	ours				e2934f40fba7	pending	
-global:NetLobby::g_dropInPlayerName@LobbyDialogs.cpp	global	NetLobby::g_dropInPlayerName	src/Gruntz/LobbyDialogs.cpp	2	ours				e2934f40fba7	pending	
+file:LobbyDialogs.cpp	file	LobbyDialogs.cpp	src/Gruntz/LobbyDialogs.cpp	1	ours				b1486a7b339c	rename:MultiDialogs.cpp	six dialogs of the running game, none of a lobby; every function is Multi_...Dlg; see proposals
+global:g_currentMulti@LobbyDialogs.cpp	global	g_currentMulti	src/Gruntz/LobbyDialogs.cpp	50	ours				e2934f40fba7	pending	
+global:g_dropInPlayerName@LobbyDialogs.cpp	global	g_dropInPlayerName	src/Gruntz/LobbyDialogs.cpp	2	ours				e2934f40fba7	pending	
 file:LogicEventDispatch.cpp	file	LogicEventDispatch.cpp	src/Gruntz/LogicEventDispatch.cpp	1	ours				5fb3f3d9fc35	pending	
 file:MainMenuBuilder.cpp	file	MainMenuBuilder.cpp	src/Gruntz/MainMenuBuilder.cpp	1	ours				b22bcb5a36e0	pending	
 global:g_menuTextRect@MainMenuBuilder.cpp	global	g_menuTextRect	src/Gruntz/MainMenuBuilder.cpp	0	ours				e3d8ed45a883	rename:s_versionRect	the unused second copy of the header static g_versionRect; see proposals
@@ -11913,16 +11915,15 @@ global:g_dropDialogOpen@Multi.cpp	global	g_dropDialogOpen	src/Gruntz/Multi.cpp	3
 global:g_frameSkipToggle@Multi.cpp	global	g_frameSkipToggle	src/Gruntz/Multi.cpp	2	ours				0c1babe87b31	pending	
 global:g_optionsDialogOpen@Multi.cpp	global	g_optionsDialogOpen	src/Gruntz/Multi.cpp	3	ours				0c1babe87b31	pending	
 global:g_pauseDialogOpen@Multi.cpp	global	g_pauseDialogOpen	src/Gruntz/Multi.cpp	3	ours				0c1babe87b31	pending	
-file:MultiHelpDlg.cpp	file	MultiHelpDlg.cpp	src/Gruntz/MultiHelpDlg.cpp	1	ours				212ad4541874	pending	
-file:MultiStartDlg.cpp	file	MultiStartDlg.cpp	src/Gruntz/MultiStartDlg.cpp	1	ours				643c23254401	pending	
-function:MultiMapComboEditProc@MultiStartDlg.cpp	function	MultiMapComboEditProc	src/Gruntz/MultiStartDlg.cpp	1	ours			not judged: internal linkage, or not emitted by its own object	2576ae423c1e	pending	
-global:g_defaultPlayerNames@MultiStartDlg.cpp	global	g_defaultPlayerNames	src/Gruntz/MultiStartDlg.cpp	1	ours				e9f7929497be	pending	
+file:MultiHelpDlg.cpp	file	MultiHelpDlg.cpp	src/Gruntz/MultiHelpDlg.cpp	1	ours				212ad4541874	keep	holds CMultiHelpDlg (RTTI)
+file:MultiStartDlg.cpp	file	MultiStartDlg.cpp	src/Gruntz/MultiStartDlg.cpp	1	ours				643c23254401	keep	holds CMultiStartDlg (RTTI); ClassWizard names the file after the class
+function:MultiMapComboEditProc@MultiStartDlg.cpp	function	MultiMapComboEditProc	src/Gruntz/MultiStartDlg.cpp	1	ours			not judged: internal linkage, or not emitted by its own object	2576ae423c1e	keep	static: retail reaches it without a jump; window procedure of the map box edit control
+global:g_computerNames@MultiStartDlg.cpp	global	g_computerNames	src/Gruntz/MultiStartDlg.cpp	1	ours				e9f7929497be	pending	
 global:g_latencyDisplayTick@MultiStartDlg.cpp	global	g_latencyDisplayTick	src/Gruntz/MultiStartDlg.cpp	3	ours				e9f7929497be	pending	
 global:g_netStatsTick@MultiStartDlg.cpp	global	g_netStatsTick	src/Gruntz/MultiStartDlg.cpp	4	ours				e9f7929497be	pending	
-global:g_savedMultiWndProc@MultiStartDlg.cpp	global	g_savedMultiWndProc	src/Gruntz/MultiStartDlg.cpp	2	ours				e9f7929497be	pending	
-global:g_usingCmdDelay@MultiStartDlg.cpp	global	g_usingCmdDelay	src/Gruntz/MultiStartDlg.cpp	1	ours				e9f7929497be	pending	
-global:g_watchdogBusy@MultiStartDlg.cpp	global	g_watchdogBusy	src/Gruntz/MultiStartDlg.cpp	7	ours				e9f7929497be	pending	
-file:NameRecord.cpp	file	NameRecord.cpp	src/Gruntz/NameRecord.cpp	1	ours				5f1e563293ab	pending	
+global:g_savedMultiMapEditProc@MultiStartDlg.cpp	global	g_savedMultiMapEditProc	src/Gruntz/MultiStartDlg.cpp	2	ours				e9f7929497be	pending	
+global:g_updateBusy@MultiStartDlg.cpp	global	g_updateBusy	src/Gruntz/MultiStartDlg.cpp	7	ours				e9f7929497be	pending	
+file:NameRecord.cpp	file	NameRecord.cpp	src/Gruntz/NameRecord.cpp	1	ours				5f1e563293ab	rename:GameInfo.cpp	holds the first five members of CGameInfo; GameInfoString.cpp holds the rest; see proposals
 file:NetCmdSlot.cpp	file	NetCmdSlot.cpp	src/Gruntz/NetCmdSlot.cpp	1	ours				a68567420e33	pending	
 function:SequenceSetToString@NetCmdSlot.cpp	function	SequenceSetToString	src/Gruntz/NetCmdSlot.cpp	0	ours			out	6011f783c44f	pending	
 global:g_sequenceListBuffer@NetCmdSlot.cpp	global	g_sequenceListBuffer	src/Gruntz/NetCmdSlot.cpp	3	ours				e13c89901565	pending	
