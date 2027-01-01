@@ -16,12 +16,12 @@
 struct CShadeTable;
 
 RVA(0x0009dad0, 0x14a)
-i32 CLightMgr::Init(CGruntzMgr* gameMgr, unsigned long owner) {
+i32 CLightMgr::Init(CGruntzMgr* gameMgr, unsigned long flags) {
     if (!gameMgr) {
         return 0;
     }
     m_gameMgr = gameMgr;
-    m_owner = owner;
+    m_flags = flags;
     m_world = gameMgr->World();
     m_cache = gameMgr->m_shadeCache;
 

@@ -24,7 +24,7 @@ public:
     CLightMgr();
     ~CLightMgr();
 
-    i32 Init(class CGruntzMgr* gameMgr, unsigned long owner);
+    i32 Init(class CGruntzMgr* gameMgr, unsigned long flags);
 
     void Term();
 
@@ -34,8 +34,7 @@ public:
         return m_tables[tableIndex];
     }
 
-    // @identity-TODO: a number (the second parameter of Init is an unsigned long); callers pass 0.
-    unsigned long m_owner;
+    unsigned long m_flags;
     class CGruntzMgr* m_gameMgr;
     CWap* m_world;
 
