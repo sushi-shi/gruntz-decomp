@@ -2,6 +2,8 @@
 
     gruntz walls diagnose <rva|mangled|CClass::Member> [--asm] [--source]
 
+    --asm     Print the first 60 lines of both sides. `gruntz walls diff`
+              aligns the whole function.
     --source  Show the first difference with candidate VC5 /Z7 lines.
               With --asm, show the full annotated pair.
 
@@ -295,6 +297,8 @@ def diagnose(token: str, show_asm: bool = False, *, show_source: bool = False) -
         print("\n".join("  " + ln for ln in basm.splitlines()[:60]))
         print("  --- target ---")
         print("\n".join("  " + ln for ln in tasm.splitlines()[:60]))
+        print(f"  the first 60 lines of each side; `gruntz walls diff 0x{b.rva:06x}` "
+              f"aligns the whole function")
     return 0
 
 

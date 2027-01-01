@@ -94,6 +94,7 @@ certification (trading one cross-jump for another) raised it.
 | `gruntz walls abstractions` | `gruntz.walls.abstractions` | source-aware semantic routing for every sub-100 row: identity/object/call/textual/algorithm/expression |
 | `gruntz walls diagnose <fn>` | `gruntz.walls.diagnose` | classify one wall: referent → inline/call-set → cfg → regalloc |
 | `gruntz walls diagnose <fn> --source` | `gruntz.walls.source` | first differing byte or relocation beside verified candidate source lines. Add `--asm` for the whole pair |
+| `gruntz walls diff <fn> [-C N] [--summary]` | `gruntz.walls.wholediff` | the whole function, ours and retail's aligned, every differing instruction marked with its class, and the count of each class ([below](#the-whole-function)) |
 | `gruntz walls switchmap <fn>` | `gruntz.walls.switchmap` | switch jump tables: cases whose arm mapping differs from retail (`--all`: every sub-100 row) |
 | `gruntz walls inline-model` | `gruntz.walls.inline_model` | the cl 5.0 inline-budget model (`--gap`, `--measure-cb`) |
 | `gruntz walls register-trace <unit> --root <name>` | `gruntz.walls.register_trace` | observe VC5 scratch requests and add `--colors` or `--blocks` for global allocation in the same verified compile |
@@ -128,6 +129,38 @@ header function uses its own `.file` when it names a project dependency.
 `[entry]` marks the opening line before the first statement record. Optimized
 instructions can move across statements. These locations describe our C++
 and cannot establish the spelling or line numbers of the original source.
+
+### The whole function
+
+`gruntz walls diff <fn>` lists every instruction of both sides, aligned, from
+the same normalized pair. A row that agrees shows `=` for retail; a row that
+differs starts with its class:
+
+```
+?ConsiderArrival@CGrunt@@QAEXH@Z  0x052f40  [grunt]
+  ours 30 instructions, retail 30, 23 the same; register 5, order 2
+  ours                                               | retail
+    12  mov edi,DWORD PTR [esi+0x180]                |   12  =
+O [ours 1b]                                          |   18  mov eax,DWORD PTR [ecx+0x5c]
+R   18  mov eax,DWORD PTR [ecx+0x60]                 |   1b  mov ecx,DWORD PTR [ecx+0x60]
+```
+
+| mark | class |
+| :-- | :-- |
+| `R` | the same instruction in other registers |
+| `S` | the same instruction on another stack slot |
+| `O` | the same instruction at another place; the row names the offset on the other side |
+| `V` | another immediate, displacement or operand width |
+| `C` | a call of another function |
+| `G` | another global, string or vtable |
+| `B` | a branch on another condition or to another place of the function |
+| `<` `>` | an instruction only ours, or only retail's |
+
+Branches are compared by where they lead, so a longer instruction above them
+is no difference. `-C 3` shows the differences with three rows around each,
+`--summary` only the counts. The pair is that of the last `gruntz match` of the
+unit. The marks say what differs, not why: many `R` rows usually follow from
+one `O`, `V`, `<` or `>` above them, so read from the top.
 
 When calls, branches and operands agree but scratch registers differ, run
 `gruntz walls register-trace <unit> --root <name>`. The filter matches a

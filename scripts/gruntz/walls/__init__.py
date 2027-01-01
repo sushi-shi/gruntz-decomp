@@ -8,6 +8,9 @@
                                   referent -> inline/call-set -> cfg -> regalloc
                                   --source adds verified VC5 candidate lines at
                                   the first difference, --asm expands the pair
+    gruntz walls diff <fn>        the WHOLE function, ours and retail's aligned,
+                                  each differing instruction marked with its
+                                  class (register, order, operand, call, ...)
     gruntz walls inline-model     the cl 5.0 inline-budget model. `--gap <rva>`
                                   names the call-set delta and reports the base
                                   obj's candidacy evidence. A defined COMDAT
@@ -95,6 +98,7 @@ _SUBS = {"inventory": "gruntz.walls.inventory",
          "aggdecl": "gruntz.walls.aggdecl",
          "valuetemp": "gruntz.walls.valuetemp",
          "global-refs": "gruntz.walls.global_refs",
+         "diff": "gruntz.walls.wholediff",
          "semdiff": "gruntz.walls.semdiff",
          "semsweep": "gruntz.walls.semdiff",
          "emission": "gruntz.walls.emission",
