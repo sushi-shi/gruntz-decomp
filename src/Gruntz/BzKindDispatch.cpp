@@ -3,7 +3,6 @@
 #include <rva.h>
 
 #include <Gruntz/ConMgr.h>
-#include <NetMgr/NetConnectionType.h>
 
 RVA(0x00037910, 0x70)
 b32 CConMgr::Init(i32 connectionType) {
@@ -29,7 +28,7 @@ b32 CConMgr::Init(i32 connectionType) {
                 break;
             }
             return false;
-        case NETCONN_GENERIC:
+        case NETCONN_OTHER:
             if (AddOtherCons()) {
                 break;
             }

@@ -11,10 +11,10 @@
 #include <Gruntz/GruntzCommand.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/Multi.h>
+#include <Gruntz/MultiMgr.h>
+#include <Gruntz/NetPackets.h>
 #include <Gruntz/PickupType.h>
 #include <Ints.h>
-#include <NetMgr/NetMgr.h>
-#include <NetMgr/NetSlotState.h>
 #include <Pix16.h>
 #include <RezMgr/rezmgr.h>
 #include <Utils/PackedReadWrite.h>
@@ -73,12 +73,11 @@ void CMultiPlayer::Reset() {
     ClearCommandWindow();
 }
 
-inline void
-CMultiPlayer::QueueRecord(GruntRec* record, u8 entryCount, char* cursor, i32 remaining) {
+inline void CMultiPlayer::QueueRecord(GruntRec* record, u8 entryCount, u8* cursor, i32 remaining) {
     AddRecord(record);
 
     for (i32 i = entryCount & 0xff; i > 0; i--) {
-        u8 commandKind = static_cast<u8>(*cursor);
+        u8 commandKind = *cursor;
         CGruntzCommand* command;
         if (commandKind & IDX(COMMAND_RECORD_SINGLE)) {
             command = CGruntzSingleCommand::GetFreeCommand();
@@ -87,8 +86,7 @@ CMultiPlayer::QueueRecord(GruntRec* record, u8 entryCount, char* cursor, i32 rem
         } else {
             continue;
         }
-        // one seam: the receive buffer is char
-        i32 consumed = command->In(reinterpret_cast<u8*>(cursor), remaining);
+        i32 consumed = command->In(cursor, remaining);
         command->m_submitFlags = COMMAND_SUBMIT_SCHEDULED;
         remaining -= consumed;
         cursor += consumed;
@@ -97,13 +95,13 @@ CMultiPlayer::QueueRecord(GruntRec* record, u8 entryCount, char* cursor, i32 rem
 }
 
 RVA(0x000c0c70, 0x20f)
-b32 CMultiPlayer::ProcessPacket(i32 playerId, char* packet, i32 packetSize) {
+b32 CMultiPlayer::ProcessPacket(i32 playerId, u8* packet, i32 packetSize) {
     if (packet == NULL) {
         return false;
     }
-    u8 flags = static_cast<u8>(*packet);
+    u8 flags = *packet;
     b32 isDrainPacket = (flags & NET_COMMAND_DROP) != 0;
-    char* cursor = packet + 1;
+    u8* cursor = packet + 1;
     if (m_state != NETSLOT_ACTIVE) {
         return true;
     }

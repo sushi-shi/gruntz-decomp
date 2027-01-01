@@ -12,9 +12,9 @@
 #include <Gruntz/Multi.h>
 #include <Gruntz/NetLobby.h>
 #include <Gruntz/NetLobbyCtrlId.h>
+#include <Gruntz/NetMsgId.h>
 #include <Gruntz/Utils.h>
 #include <Ints.h>
-#include <NetMgr/NetMgr.h>
 #include <Wap32/Wap32.h>
 
 #include <stdio.h>

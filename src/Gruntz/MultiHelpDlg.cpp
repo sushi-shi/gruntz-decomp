@@ -12,7 +12,6 @@
 #include <Gruntz/NetLobby.h>
 #include <Gruntz/NetLobbyCtrlId.h>
 #include <Ints.h>
-#include <NetMgr/NetMgr.h>
 #include <Wap32/Wap32.h>
 
 #include <stdio.h>

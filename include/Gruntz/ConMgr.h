@@ -3,8 +3,17 @@
 
 #include <rva.h>
 
+#include <Enums.h>
 #include <Ints.h>
-#include <NetMgr/NetConnectionType.h>
+
+GZ_ENUM_BEGIN(NetConnectionType)
+    NETCONN_NONE = 0,
+    NETCONN_IPX = 1,
+    NETCONN_TCPIP = 2,
+    NETCONN_MODEM = 3,
+    NETCONN_SERIAL = 4,
+    NETCONN_OTHER = 5
+GZ_ENUM_END(NetConnectionType)
 
 class CConInfo {
 public:

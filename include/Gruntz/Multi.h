@@ -8,10 +8,9 @@
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/GlyphStringDraw.h>
 #include <Gruntz/MapMgr.h>
+#include <Gruntz/MultiMgr.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/PlayerSlot.h>
-#include <NetMgr/NetMgr.h>
-#include <NetMgr/NetMsgId.h>
 
 #include <dplay.h>
 
@@ -21,11 +20,11 @@ class CPlayer;
 class CPlayerSlot;
 class CSession;
 struct CNetGameSettingsPacket;
+struct CNetMsg;
 struct CNetPlayerRegistrationPacket;
 struct CNetPlayerTablePacket;
 struct CNetPlayerUpdatePacket;
 struct CNetProviderNode;
-struct CNetValuePacket;
 struct CNetVersionPacket;
 
 GZ_ENUM_CONST_BEGIN(NetSentinels)
@@ -181,12 +180,12 @@ public:
     b32 HandleSystemMessage(LPDPMSG_GENERIC message, i32 unusedMessageSize);
 
     b32 SendToOthers(unsigned long messageId, unsigned long flags);
-    b32 SendDataToOthers(CNetValuePacket* packet, unsigned long flags);
+    b32 SendDataToOthers(CNetMsg* packet, unsigned long flags);
     b32 SendDataToOthers(unsigned long messageId, unsigned long value, unsigned long flags);
     b32 SendDataToOthers(void* packet, unsigned long packetSize, unsigned long flags);
     b32 SendToPlayer(CPlayer* recipient, unsigned long messageId, unsigned long flags);
     b32 SendToPlayer(unsigned long recipientId, unsigned long messageId, unsigned long flags);
-    b32 SendDataToPlayer(CPlayer* recipient, CNetValuePacket* packet, unsigned long flags);
+    b32 SendDataToPlayer(CPlayer* recipient, CNetMsg* packet, unsigned long flags);
     b32 SendDataToPlayer(
         CPlayer* recipient,
         unsigned long messageId,
@@ -328,8 +327,11 @@ void FillSessionList(HWND hList, CNetMgr* manager);
 void Multi_UpdateSelection(HWND hDlg, HWND hList);
 
 extern i32 g_battlezTurnPlayerIndex;
+extern i32 g_dropPlayerId;
 extern CString g_dropPlayerName;
 extern HWND g_netMessageEditHwnd;
 extern b32 g_hostServicesMode;
+extern b32 g_playerRosterChanged;
+extern i32 g_playersInOptionsCount;
 
 #endif // GRUNTZ_GRUNTZ_CMULTI_H

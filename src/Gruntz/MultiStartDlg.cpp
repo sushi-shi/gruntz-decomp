@@ -20,9 +20,9 @@
 #include <Gruntz/Multi.h>
 #include <Gruntz/MultiStartDlgCtrlId.h>
 #include <Gruntz/NetLobbyCtrlId.h>
+#include <Gruntz/NetMsgId.h>
 #include <Ints.h>
 #include <NetMgr/NetMgr.h>
-#include <NetMgr/NetProviderNode.h>
 #include <RegMgr/RegMgr.h>
 #include <RezMgr/rezmgr.h>
 
@@ -166,7 +166,7 @@ RVA(0x000c1e60, 0x115)
 b32 CMultiStartDlg::InitNetControls() {
     m_latencyList = new CConMgr;
     CMulti* multi = g_multi;
-    NetConnectionType connectionType = NETCONN_GENERIC;
+    NetConnectionType connectionType = NETCONN_OTHER;
     CNetProviderNode* provider = multi->m_netMgr->m_selectedProvider;
     if (multi->m_lobbyLaunch) {
         connectionType = NETCONN_TCPIP;

@@ -42,8 +42,11 @@
 #include <Gruntz/GruntzStatusBar.h>
 #include <Gruntz/LobbyDialogs.h>
 #include <Gruntz/MiniMap.h>
+#include <Gruntz/MultiMgr.h>
+#include <Gruntz/MultiPlayer.h>
 #include <Gruntz/NetLobby.h>
 #include <Gruntz/NetLobbyCtrlId.h>
+#include <Gruntz/NetMsgId.h>
 #include <Gruntz/NetPackets.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/PlayInline.h>
@@ -63,9 +66,6 @@
 #include <MsgParam.h>
 #include <NetMgr/NetMgr.h>
 #include <NetMgr/NetMgrReportError.h>
-#include <NetMgr/NetMsgId.h>
-#include <NetMgr/NetProviderNode.h>
-#include <NetMgr/NetSlotState.h>
 #include <RegMgr/RegMgr.h>
 #include <RezMgr/rezmgr.h>
 #include <SafeDelete.h>
@@ -1281,7 +1281,7 @@ b32 CMulti::ArePlayersReady(CSession* session, CPlayer* localPlayer) {
 }
 
 RVA(0x000b91f0, 0x31)
-b32 CMulti::SendDataToOthers(CNetValuePacket* packet, unsigned long flags) {
+b32 CMulti::SendDataToOthers(CNetMsg* packet, unsigned long flags) {
     packet->m_flags |= NET_PACKET_APPLICATION;
     i32 hr = m_netMgr->BroadcastFrom(m_localPlayer, flags, packet, sizeof(*packet));
     return hr == DP_OK;
@@ -1289,7 +1289,7 @@ b32 CMulti::SendDataToOthers(CNetValuePacket* packet, unsigned long flags) {
 
 RVA(0x000b9240, 0x38)
 b32 CMulti::SendToOthers(unsigned long messageId, unsigned long flags) {
-    CNetValuePacket pkt;
+    CNetMsg pkt;
     pkt.m_flags |= NET_PACKET_APPLICATION;
     pkt.m_messageId = static_cast<NetMsgId>(messageId);
     pkt.m_value = m_localPlayer->GetPlayerId();
@@ -1298,7 +1298,7 @@ b32 CMulti::SendToOthers(unsigned long messageId, unsigned long flags) {
 
 RVA(0x000b9290, 0x32)
 b32 CMulti::SendDataToOthers(unsigned long messageId, unsigned long value, unsigned long flags) {
-    CNetValuePacket pkt;
+    CNetMsg pkt;
     pkt.m_flags |= NET_PACKET_APPLICATION;
     pkt.m_messageId = static_cast<NetMsgId>(messageId);
     pkt.m_value = value;
@@ -1315,7 +1315,7 @@ b32 CMulti::SendDataToOthers(void* packet, unsigned long packetSize, unsigned lo
 }
 
 RVA(0x000b9330, 0x41)
-b32 CMulti::SendDataToPlayer(CPlayer* recipient, CNetValuePacket* packet, unsigned long flags) {
+b32 CMulti::SendDataToPlayer(CPlayer* recipient, CNetMsg* packet, unsigned long flags) {
     if (recipient == NULL) {
         return false;
     }
@@ -1329,7 +1329,7 @@ b32 CMulti::SendToPlayer(CPlayer* recipient, unsigned long messageId, unsigned l
     if (recipient == NULL) {
         return false;
     }
-    CNetValuePacket pkt;
+    CNetMsg pkt;
     pkt.m_flags |= NET_PACKET_APPLICATION;
     pkt.m_messageId = static_cast<NetMsgId>(messageId);
     pkt.m_value = m_localPlayer->GetPlayerId();
@@ -1338,7 +1338,7 @@ b32 CMulti::SendToPlayer(CPlayer* recipient, unsigned long messageId, unsigned l
 
 RVA(0x000b9410, 0x51)
 b32 CMulti::SendToPlayer(unsigned long recipientId, unsigned long messageId, unsigned long flags) {
-    CNetValuePacket pkt;
+    CNetMsg pkt;
     pkt.m_flags |= NET_PACKET_APPLICATION;
     pkt.m_messageId = static_cast<NetMsgId>(messageId);
     pkt.m_value = m_localPlayer->GetPlayerId();
@@ -1359,7 +1359,7 @@ b32 CMulti::SendDataToPlayer(
     if (recipient == NULL) {
         return false;
     }
-    CNetValuePacket pkt;
+    CNetMsg pkt;
     pkt.m_flags |= NET_PACKET_APPLICATION;
     pkt.m_messageId = static_cast<NetMsgId>(messageId);
     pkt.m_value = value;
@@ -1390,7 +1390,7 @@ b32 CMulti::SendDataToPlayer(
     unsigned long value,
     unsigned long flags
 ) {
-    CNetValuePacket pkt;
+    CNetMsg pkt;
     pkt.m_flags |= NET_PACKET_APPLICATION;
     pkt.m_messageId = static_cast<NetMsgId>(messageId);
     pkt.m_value = value;
@@ -1432,7 +1432,7 @@ i32 CMulti::ReceiveMessages() {
 RVA(0x000b9750, 0x810)
 b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long packetSize) {
     CNetWireMsg wire;
-    wire.m_bytes = static_cast<char*>(packet);
+    wire.m_bytes = static_cast<u8*>(packet);
     CNetMsg* msg = wire.m_msg;
     if (msg == NULL) {
         return false;

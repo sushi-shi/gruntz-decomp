@@ -12,8 +12,6 @@
 
 #include <ComOutRef.h>
 #include <NetMgr/NetGuids.h>
-#include <NetMgr/NetProviderFindKind.h>
-#include <NetMgr/NetProviderNode.h>
 #include <SafeDelete.h>
 
 #include <dplay.h>
@@ -28,6 +26,22 @@
 DATA(0x002bf840)
 // Set by EnumServiceProviders for the callback, which gets only the manager.
 static b32 s_listAllProviders = false;
+
+static BOOL __stdcall NetEnumProviderCallback(
+    LPGUID providerGuid,
+    LPSTR providerName,
+    DWORD majorVersion,
+    DWORD minorVersion,
+    LPVOID context
+);
+static BOOL __stdcall NetEnumSessionCallback(
+    LPCDPSESSIONDESC2 sessionDesc,
+    LPDWORD timeoutMs,
+    DWORD flags,
+    LPVOID context
+);
+static BOOL __stdcall
+NetEnumPlayerCallback(DPID playerId, DWORD playerType, LPCDPNAME name, DWORD flags, LPVOID context);
 
 DATA(0x00224d58)
 GUID g_directPlayIpxProviderGuid =
@@ -119,7 +133,7 @@ void CNetMgr::Destroy() {
 }
 
 RVA(0x00178280, 0x43)
-i32 CNetMgr::EnumServiceProviders(b32 listAll) {
+HRESULT CNetMgr::EnumServiceProviders(b32 listAll) {
     ClearProviders();
 
     s_listAllProviders = listAll;
@@ -213,35 +227,35 @@ void CNetMgr::PopulateProviderList(HWND hList, i32 excludedProviderKinds) {
 }
 
 RVA(0x00178590, 0x78)
-i32 CNetMgr::ReadProviderSelection(HWND hList) {
+CNetProviderNode* CNetMgr::ReadProviderSelection(HWND hList) {
     if (hList == NULL) {
-        return 0;
+        return NULL;
     }
     i32 selection = ListBox_GetCurSel(hList);
     if (selection == LB_ERR) {
-        return 0;
+        return NULL;
     }
     if (selection < 0) {
-        return 0;
+        return NULL;
     }
     if (selection >= m_providers.GetCount()) {
-        return 0;
+        return NULL;
     }
     i32 itemData = static_cast<i32>(ListBox_GetItemData(hList, selection));
     if (itemData == LB_ERR) {
-        return 0;
+        return NULL;
     }
     if (itemData == 0) {
-        return 0;
+        return NULL;
     }
 
     // API-forced: the list box keeps the node pointer as its item data.
     m_selectedProvider = reinterpret_cast<CNetProviderNode*>(itemData);
-    return itemData;
+    return m_selectedProvider;
 }
 
 RVA(0x00178610, 0x8c)
-i32 CNetMgr::EnumerateSessions(DWORD timeoutMs, DWORD flags) {
+HRESULT CNetMgr::EnumerateSessions(DWORD timeoutMs, DWORD flags) {
     ClearSessionListings();
 
     DPSESSIONDESC2 desc;
@@ -258,7 +272,7 @@ i32 CNetMgr::EnumerateSessions(DWORD timeoutMs, DWORD flags) {
 }
 
 RVA(0x001786a0, 0x2a)
-BOOL __stdcall NetEnumSessionCallback(
+static BOOL __stdcall NetEnumSessionCallback(
     LPCDPSESSIONDESC2 sessionDesc,
     LPDWORD timeoutMs,
     DWORD flags,
@@ -324,31 +338,31 @@ void CNetMgr::PopulateSessionList(HWND hList) {
 }
 
 RVA(0x00178820, 0x78)
-i32 CNetMgr::ReadSessionSelection(HWND hList) {
+CSession* CNetMgr::ReadSessionSelection(HWND hList) {
     if (hList == NULL) {
-        return 0;
+        return NULL;
     }
     i32 selection = ListBox_GetCurSel(hList);
     if (selection == LB_ERR) {
-        return 0;
+        return NULL;
     }
     if (selection < 0) {
-        return 0;
+        return NULL;
     }
     if (selection >= m_sessionListings.GetCount()) {
-        return 0;
+        return NULL;
     }
     i32 itemData = static_cast<i32>(ListBox_GetItemData(hList, selection));
     if (itemData == LB_ERR) {
-        return 0;
+        return NULL;
     }
     if (itemData == 0) {
-        return 0;
+        return NULL;
     }
 
     // API-forced: the list box keeps the node pointer as its item data.
     m_selectedSession = reinterpret_cast<CSession*>(itemData);
-    return itemData;
+    return m_selectedSession;
 }
 
 RVA(0x001788a0, 0x13c)
@@ -421,7 +435,7 @@ CPlayer* CNetMgr::JoinSessionAndCreatePlayer(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00178a40, 0x3e)
-i32 CNetMgr::EnumerateAllPlayers() {
+HRESULT CNetMgr::EnumerateAllPlayers() {
     ClearPlayers();
 
     HRESULT hr = m_directPlay->EnumPlayers(NULL, &NetEnumPlayerCallback, this, DPENUMPLAYERS_ALL);
@@ -433,7 +447,7 @@ i32 CNetMgr::EnumerateAllPlayers() {
 }
 
 RVA(0x00178a80, 0x73)
-i32 CNetMgr::EnumerateSessionPlayers(CSession* session, DWORD flags) {
+HRESULT CNetMgr::EnumerateSessionPlayers(CSession* session, DWORD flags) {
     ClearPlayers();
 
     GUID sessionGuid = session->m_sessionDesc.guidInstance;
@@ -447,7 +461,7 @@ i32 CNetMgr::EnumerateSessionPlayers(CSession* session, DWORD flags) {
 }
 
 RVA(0x00178b00, 0x30)
-BOOL __stdcall NetEnumPlayerCallback(
+static BOOL __stdcall NetEnumPlayerCallback(
     DPID playerId,
     DWORD playerType,
     LPCDPNAME name,
@@ -589,13 +603,8 @@ static inline DPID PlayerIdOf(CPlayer* player) {
 }
 
 RVA(0x00178ef0, 0x5c)
-i32 CNetMgr::Send(
-    CPlayer* sender,
-    CPlayer* recipient,
-    DWORD flags,
-    void* message,
-    DWORD messageSize
-) {
+HRESULT
+CNetMgr::Send(CPlayer* sender, CPlayer* recipient, DWORD flags, void* message, DWORD messageSize) {
     DPID senderId = PlayerIdOf(sender);
     DPID recipientId = PlayerIdOf(recipient);
     HRESULT hr = m_directPlay->Send(senderId, recipientId, flags, message, messageSize);
@@ -608,7 +617,7 @@ i32 CNetMgr::Send(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00178f50, 0x63)
-i32 CNetMgr::SendEx(
+HRESULT CNetMgr::SendEx(
     DPID senderId,
     DPID recipientId,
     DWORD flags,
@@ -637,13 +646,8 @@ i32 CNetMgr::SendEx(
 }
 
 RVA(0x00178fc0, 0x44)
-i32 CNetMgr::SendById(
-    DPID senderId,
-    DPID recipientId,
-    DWORD flags,
-    void* message,
-    DWORD messageSize
-) {
+HRESULT
+CNetMgr::SendById(DPID senderId, DPID recipientId, DWORD flags, void* message, DWORD messageSize) {
     HRESULT hr = m_directPlay->Send(senderId, recipientId, flags, message, messageSize);
     if (hr != DP_OK) {
         ReportError(NETMGR_FILE, 1170, hr, NULL);
@@ -654,7 +658,7 @@ i32 CNetMgr::SendById(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00179010, 0x78)
-i32 CNetMgr::Receive(
+HRESULT CNetMgr::Receive(
     CPlayer* sender,
     CPlayer* recipient,
     DWORD flags,
@@ -671,7 +675,7 @@ i32 CNetMgr::Receive(
 }
 
 RVA(0x00179090, 0x4c)
-i32 CNetMgr::BroadcastFrom(CPlayer* sender, DWORD flags, void* message, DWORD messageSize) {
+HRESULT CNetMgr::BroadcastFrom(CPlayer* sender, DWORD flags, void* message, DWORD messageSize) {
     DPID senderId = PlayerIdOf(sender);
     HRESULT hr = m_directPlay->Send(senderId, DPID_ALLPLAYERS, flags, message, messageSize);
     if (hr != DP_OK) {

@@ -2,6 +2,8 @@
 
 #include <rva.h>
 
+#include <Gruntz/MultiMgr.h>
+
 #include <Gruntz/CommandMgr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
@@ -11,11 +13,11 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/Multi.h>
 #include <Gruntz/MultiPlayer.h>
+#include <Gruntz/NetPackets.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/ScanGridMacros.h>
 #include <Ints.h>
 #include <NetMgr/NetMgr.h>
-#include <NetMgr/NetSlotState.h>
 #include <Pix16.h>
 #include <RezMgr/rezmgr.h>
 #include <Utils/PtrListPool.h>
@@ -26,7 +28,7 @@
 #include <string.h>
 
 DATA(0x00249858)
-char g_gameRecvBuf[NET_RECEIVE_BUFFER_BYTES];
+u8 g_gameRecvBuf[NET_RECEIVE_BUFFER_BYTES];
 DATA(0x0024a058)
 NetNormalMsg g_sendNormalMsg;
 DATA(0x0024a8a8)

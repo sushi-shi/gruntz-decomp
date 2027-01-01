@@ -5,7 +5,7 @@
 
 #include <string.h>
 
-static inline i32 PeekI32(const char* p) {
+static inline i32 PeekI32(const u8* p) {
     i32 value;
     memcpy(&value, p, sizeof(value));
     return value;

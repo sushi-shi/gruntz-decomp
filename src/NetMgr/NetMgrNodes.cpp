@@ -4,7 +4,6 @@
 
 #include <NetMgr/NetGuids.h>
 #include <NetMgr/NetMgr.h>
-#include <NetMgr/NetProviderNode.h>
 #include <SafeDelete.h>
 
 #include <dplay.h>
