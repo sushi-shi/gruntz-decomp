@@ -75,7 +75,15 @@ public:
     CGruntzMgr();
     virtual ~CGruntzMgr() OVERRIDE;
     virtual b32 Setup(CGameWnd*, char*) OVERRIDE;
-    virtual b32 IsValid() OVERRIDE;
+    RVA(0x00083300, 0x17)
+    virtual b32 IsValid() OVERRIDE {
+        if (m_world) {
+            if (m_curState) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     virtual void Term() OVERRIDE;
     void FinalizeLevelAndShowResults();

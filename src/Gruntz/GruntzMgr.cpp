@@ -401,16 +401,6 @@ CGruntzMgr::CGruntzMgr() {
     m_computerPlayerCount = PLAYER_SLOT_COUNT - 1;
 }
 
-RVA(0x00083300, 0x17)
-b32 CGruntzMgr::IsValid() {
-    if (m_world) {
-        if (m_curState) {
-            return true;
-        }
-    }
-    return false;
-}
-
 RVA_COMPGEN(0x00083330, 0x1e, ??_GCGruntzMgr@@UAEPAXI@Z)
 
 GZ_ENUM_CONST_BEGIN(GruntzGameTiming)
