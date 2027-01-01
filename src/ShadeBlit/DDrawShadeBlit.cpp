@@ -214,12 +214,15 @@ b32 CDDrawShadeBlit::Build(PidHeader* src, i32 size, GZ_ENUM_PARAM(ColorDepth, u
         }
     }
 
-    m_width = src->m_width;
-    m_height = src->m_height;
+    i32 width = src->m_width;
+    i32 height = src->m_height;
+    m_height = height;
+    m_width = width;
     if (m_rleData != NULL) {
         delete[] m_rleData;
     }
-    m_rleData = new u8[m_rleLen];
+    u32 dataSize = m_rleLen;
+    m_rleData = new u8[dataSize];
 
     memcpy(m_rleData, src->m_pixels, m_rleLen);
 
