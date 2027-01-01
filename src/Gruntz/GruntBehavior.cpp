@@ -1865,8 +1865,6 @@ i32 CGrunt::Idle() {
     return 0;
 }
 
-// @early-stop
-// The width of the map is loaded once for both look-ups, retail loads it twice.
 RVA(0x000637a0, 0x2f8)
 i32 CGrunt::SetMoving() {
     if (IsAnimationAct("D") || IsAnimationAct("L")) {
@@ -1886,15 +1884,15 @@ i32 CGrunt::SetMoving() {
     }
 
     Coord* targetCoord = GetHeadCoord();
-    CMapMgr* tileGrid = g_gameReg->GetMapMgr();
-    i32 targetCellFlags = tileGrid->CellFlagsAt(targetCoord->m_x, targetCoord->m_y);
+    i32 targetCellFlags = g_gameReg->GetMapMgr()->CellFlagsAt(targetCoord->m_x, targetCoord->m_y);
     if (!(targetCellFlags & BRICKZ_CELL_OCCUPIED)) {
         SET_ANIMATION_ACT("D");
         SetAni(m_poseWalk, false);
         SetImageSetByName(FacingData()->WalkName().GetBuffer(0));
         return 0;
     } else {
-        i32 currentCellFlags = tileGrid->CellFlagsAt(ScreenTile(this).m_x, ScreenTile(this).m_y);
+        i32 currentCellFlags =
+            g_gameReg->GetMapMgr()->CellFlagsAt(GetScreenTileX(), GetScreenTileY());
         if (!(currentCellFlags & IDX(CELL_FLAG_ARROW))) {
             return 0;
         }
