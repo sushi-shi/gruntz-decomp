@@ -16,7 +16,7 @@
 #define SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, point)                        \
     i32 spanX = abs(object->m_extent.right - object->m_extent.left);                               \
     i32 spanY = abs(object->m_extent.bottom - object->m_extent.top);                               \
-    Coord point = {object->m_extent.left, object->m_extent.top};                                   \
+    Coord point(object->m_extent.left, object->m_extent.top);                                      \
     if (spanX != 0) {                                                                              \
         point.m_x += rand() % spanX;                                                               \
     }                                                                                              \

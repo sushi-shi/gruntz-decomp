@@ -69,10 +69,9 @@ public:
     double m_unitY;
     double m_roundBiasX;
     double m_roundBiasY;
-    Coord m_waypoints[PATHHAZARD_WAYPOINT_COUNT];
+    POINT m_waypoints[PATHHAZARD_WAYPOINT_COUNT];
     i32 m_waypointIndex;
-    i32 m_targetX;
-    i32 m_targetY;
+    Coord m_target;
     i32 m_waypointCount;
 
     CTimer m_waypointPauseTimer;

@@ -214,8 +214,7 @@ i32 CGruntzMapMgr::BuildCellAttributes(i32 width, i32 height) {
             for (i32 xo = -1; xo < 2; xo++) {
                 i32 cx = tileX + xo;
                 for (i32 yo = -1; yo < 2; yo++) {
-                    Coord cell;
-                    m_arr.Add(g_coordPool.PopCopy(*cell.Set(cx, tileY + yo)));
+                    m_arr.Add(g_coordPool.PopCopy(Coord(cx, tileY + yo)));
                 }
             }
 

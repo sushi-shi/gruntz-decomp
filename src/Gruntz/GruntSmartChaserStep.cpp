@@ -150,7 +150,7 @@ b32 CGrunt::UpdateSmartChaser() {
                                 0
                             )) {
                             SetEntrancePos(1, 1);
-                            Coord targetId = {enemy->GetPlayerIndex(), enemy->GetUnitIndex()};
+                            Coord targetId(enemy->GetPlayerIndex(), enemy->GetUnitIndex());
                             m_arrivalCell = targetId;
                             m_aiState = AISTATE_CHASE;
                             PlayVoiceInView(VOICE_ENEMYDETECT);

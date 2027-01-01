@@ -43,12 +43,12 @@
 RVA(0x000f0db0, 0x48)
 b32 CellTargetable(i32 tileX, i32 tileY) {
     CGruntMgr* manager = g_gameReg->GetGruntMgr();
-    Coord tile = {tileX, tileY};
+    Coord tile(tileX, tileY);
     POSITION pos = manager->GetPuddleHeadPosition();
     while (pos != NULL) {
         CGruntPuddle* puddle = manager->GetNextPuddle(pos);
         if (puddle->IsPending() == false) {
-            Coord puddleTile = {puddle->GetTileX(), puddle->GetTileY()};
+            Coord puddleTile(puddle->GetTileX(), puddle->GetTileY());
             if (puddleTile == tile) {
                 return true;
             }
@@ -145,7 +145,7 @@ b32 CGrunt::UpdateGooberz() {
         grid->Clip(&search);
 
         i32 best = INT_MAX;
-        Coord bestTile = {0, 0};
+        Coord bestTile(0, 0);
 
         POSITION pos = m_triggerMgr->GetPuddleHeadPosition();
         while (pos != NULL) {

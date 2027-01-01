@@ -600,8 +600,7 @@ b32 CGrunt::MoveTo(
         RecycleCoords();
 
         Coord start = ScreenTile(LastTilePx());
-        Coord goal;
-        goal.Set(pxX, pxY);
+        Coord goal(pxX, pxY);
         ScreenTile(&goal);
         if (blockedMask == -1) {
             blockedMask = m_arrivalFlags;
@@ -921,8 +920,7 @@ b32 CGrunt::StepGruntMovement() {
     Coord current = ScreenTile(this);
     GruntDirectionCell direction;
     direction = MovementDirection(current, step);
-    Coord target;
-    target.Set(
+    Coord target(
         (step.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
         (step.m_y << TILE_SHIFT_PX) + TILE_HALF_PX
     );
@@ -1025,8 +1023,7 @@ b32 CGrunt::StepGruntMovement() {
                 return false;
             }
         } else {
-            Coord beyond;
-            beyond.Set(target.m_x * 2 - m_lastTilePx.m_x, target.m_y * 2 - m_lastTilePx.m_y);
+            Coord beyond(target.m_x * 2 - m_lastTilePx.m_x, target.m_y * 2 - m_lastTilePx.m_y);
             i32 beyondX = beyond.m_x >> TILE_SHIFT_PX;
             i32 beyondY = beyond.m_y >> TILE_SHIFT_PX;
             if (g_gameReg->GetMapMgr()->CellFlagsAt(beyondX, beyondY)
@@ -1425,14 +1422,12 @@ b32 CGrunt::Init(
                 m_defenderPx = m_lastTilePx;
                 m_aiType = AI_POSTGUARD;
             } else {
-                Coord defender;
-                defender.Set(
+                Coord defender(
                     (defenderQueuePosition << TILE_SHIFT_PX) + TILE_HALF_PX,
                     (defenderPickupType << TILE_SHIFT_PX) + TILE_HALF_PX
                 );
                 m_defenderPx = defender;
-                Coord approach;
-                approach.Set(defender.m_x, defender.m_y - TILE_SIZE_PX);
+                Coord approach(defender.m_x, defender.m_y - TILE_SIZE_PX);
                 MoveTo(approach.m_x, approach.m_y, ARRIVAL_ACTION_NONE, -1, 1, 0);
             }
             break;
@@ -2276,8 +2271,7 @@ b32 CGrunt::SnapBack(b32 clearArrivalState) {
     }
 
     if (!CoordsEmpty()) {
-        Coord tile;
-        tile.Set(m_lastTilePx.m_x >> TILE_SHIFT_PX, m_lastTilePx.m_y >> TILE_SHIFT_PX);
+        Coord tile(m_lastTilePx.m_x >> TILE_SHIFT_PX, m_lastTilePx.m_y >> TILE_SHIFT_PX);
         AddHeadCoord(g_coordPool.PopCopy(tile));
     }
 
@@ -2719,8 +2713,7 @@ b32 CGrunt::SetGruntActionTarget(
     i32 targetPxX,
     i32 targetPxY
 ) {
-    Coord identity;
-    identity.Set(targetPlayerIndex, targetUnitIndex);
+    Coord identity(targetPlayerIndex, targetUnitIndex);
     m_arrivalCell = identity;
     m_actionTargetsGrunt = true;
     m_defenderPx.Set(

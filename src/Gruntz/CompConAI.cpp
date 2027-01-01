@@ -656,8 +656,7 @@ b32 CCompConAI::UpdateAllGruntz() {
                 i32 flags = m_tileGrid->CellFlagsAt(unit->ScanCell().m_x, unit->ScanCell().m_y);
                 if (!(flags & IDX(CELL_FLAG_SWITCH))) {
                     unit->SetBattlezTask(BZTASK_ADVANCE);
-                    Coord none;
-                    unit->SetArrivalCell(*none.Set(-1, -1));
+                    unit->SetArrivalCell(Coord(-1, -1));
                     unit->RecycleCoords();
                     unit->SetRoutePassableMask(0);
                     unit->SetAiState(AISTATE_SEEK);
@@ -666,8 +665,7 @@ b32 CCompConAI::UpdateAllGruntz() {
             if (unit->GetEquippedToolType() != PICKUP_SPY
                 && unit->GetBattlezTask() == BZTASK_CARRY_SPY) {
                 unit->SetBattlezTask(BZTASK_ADVANCE);
-                Coord none;
-                unit->SetArrivalCell(*none.Set(-1, -1));
+                unit->SetArrivalCell(Coord(-1, -1));
                 unit->RecycleCoords();
                 unit->SetRoutePassableMask(0);
                 unit->SetAiState(AISTATE_SEEK);
@@ -677,8 +675,7 @@ b32 CCompConAI::UpdateAllGruntz() {
                 BattlezTask battleTask = unit->GetBattlezTask();
                 if (battleTask != BZTASK_CARRY_GOOBER && battleTask != BZTASK_ASSIGNED_TARGET) {
                     unit->RecycleCoords();
-                    Coord none;
-                    unit->SetArrivalCell(*none.Set(-1, -1));
+                    unit->SetArrivalCell(Coord(-1, -1));
                     unit->SetBattlezTask(BZTASK_CARRY_GOOBER);
                 }
             }
@@ -686,8 +683,7 @@ b32 CCompConAI::UpdateAllGruntz() {
             if (unit->GetEquippedToolType() != PICKUP_GOOBER
                 && unit->GetBattlezTask() == BZTASK_CARRY_GOOBER) {
                 unit->SetBattlezTask(BZTASK_ADVANCE);
-                Coord none;
-                unit->SetArrivalCell(*none.Set(-1, -1));
+                unit->SetArrivalCell(Coord(-1, -1));
                 unit->RecycleCoords();
                 unit->SetRoutePassableMask(0);
                 unit->SetAiState(AISTATE_SEEK);
@@ -3008,7 +3004,7 @@ b32 CCompConAI::ClaimCellFromRow(i32 intruderPlayer, i32 intruderUnit, i32, i32)
             return false;
         }
     }
-    Coord target = {intruderPlayer, intruderUnit};
+    Coord target(intruderPlayer, intruderUnit);
     for (i32 i = 0; i < TM_UNITS_PER_PLAYER; i++) {
         CGrunt* unit = m_triggerMgr->UnitAt(m_playerIndex, i);
         if (unit == NULL) {

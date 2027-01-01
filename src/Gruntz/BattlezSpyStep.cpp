@@ -17,7 +17,7 @@
 
 static inline void ClearBattlezRoute(CGrunt* unit) {
     unit->RecycleCoords();
-    Coord none = {-1, -1};
+    Coord none(-1, -1);
     unit->SetArrivalCell(none);
 }
 
@@ -75,7 +75,7 @@ b32 CCompConAI::SendSpyToEnemyBase(CGrunt* unit) {
                         0,
                         BATTLEZ_ROUTE_OTHER_TOOLS_TRIGGER
                     )) {
-                    Coord assignment = {index, 0};
+                    Coord assignment(index, 0);
                     unit->SetArrivalCell(assignment);
                     AcceptAlways(unit);
                 }
@@ -103,7 +103,7 @@ b32 CCompConAI::SendSpyToEnemyBase(CGrunt* unit) {
         return true;
     }
     if (player == NULL || opponent == NULL) {
-        Coord none = {-1, -1};
+        Coord none(-1, -1);
         unit->SetArrivalCell(none);
         return true;
     }
@@ -117,7 +117,7 @@ b32 CCompConAI::SendSpyToEnemyBase(CGrunt* unit) {
     if (!NearAttackWaypoint(unit, opponent)) {
         return true;
     }
-    Coord reached = {unit->m_arrivalCell.m_x, 1};
+    Coord reached(unit->m_arrivalCell.m_x, 1);
     unit->SetArrivalCell(reached);
     unit->RecycleCoords();
     return true;

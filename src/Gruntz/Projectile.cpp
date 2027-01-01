@@ -547,9 +547,7 @@ void CProjectile::ScanTargets(b32 returned) {
                     return;
                 }
             }
-
-            Coord identity;
-            m_hitList.AddTail(g_coordPool.PopCopy(*identity.Set(hitPlayerIndex, hitUnitIndex)));
+            m_hitList.AddTail(g_coordPool.PopCopy(Coord(hitPlayerIndex, hitUnitIndex)));
             grunt->SetStruck(
                 m_weaponType,
                 GRUNT_STRUCK2,
@@ -727,8 +725,7 @@ CTimeBomb::CTimeBomb(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         m_phaseTimer.Start(g_buteMgr.GetDword("Projectile", "TimeBombSlowTime", 4000));
         m_fastPhase = false;
     }
-    Coord tileCoord;
-    tileCoord.Set(m_object->m_screenX, m_object->m_screenY);
+    Coord tileCoord(m_object->m_screenX, m_object->m_screenY);
     ScreenTile(&tileCoord);
     CMapMgr* tileGrid = g_gameReg->GetMapMgr();
     if (tileCoord.m_x < tileGrid->GetWidth() && tileCoord.m_y < tileGrid->GetHeight()) {

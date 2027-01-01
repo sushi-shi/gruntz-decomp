@@ -128,7 +128,7 @@ b32 CGrunt::UpdateBrickz() {
             }
 
             i32 best = INT_MAX;
-            Coord bestTile = {-1, -1};
+            Coord bestTile(-1, -1);
             grid->Clip(&search);
             for (i32 row = search.top; row < search.bottom; row++) {
                 BrickzCell* cell = &grid->m_rows[row][search.left];

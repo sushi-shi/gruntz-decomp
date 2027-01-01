@@ -177,7 +177,7 @@ public:
 
     b32 AddCameraSprite();
     void SetCameraTarget(i32 playerIndex, i32 unitIndex) {
-        Coord target = {playerIndex, unitIndex};
+        Coord target(playerIndex, unitIndex);
         m_cameraTargetIdentity = target;
         m_cameraTrackingActive = true;
         AddCameraSprite();

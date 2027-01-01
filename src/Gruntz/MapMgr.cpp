@@ -254,8 +254,7 @@ b32 CMapMgr::FindPath(
         if (node->m_col == m_goal.m_x && node->m_row == m_goal.m_y) {
             BrickzNode* p = node;
             while (p != NULL) {
-                Coord position;
-                Coord* slot = g_coordPool.PopCopy(*position.Set(p->m_col, p->m_row));
+                Coord* slot = g_coordPool.PopCopy(Coord(p->m_col, p->m_row));
 
                 outPath->AddHead(slot);
                 p = p->m_parent;

@@ -142,10 +142,10 @@ b32 CGrunt::UpdateToolThief() {
                             seekable = false;
                         }
                         if (seekable) {
-                            Coord candidateTile = {
+                            Coord candidateTile(
                                 candidate->GetScreenTileX(),
                                 candidate->GetScreenTileY()
-                            };
+                            );
                             i32 dx = candidateTile.m_x - GetScreenTileX();
                             i32 dy = candidateTile.m_y - GetScreenTileY();
                             i32 distance = abs(SQR(dx)) + abs(SQR(dy));

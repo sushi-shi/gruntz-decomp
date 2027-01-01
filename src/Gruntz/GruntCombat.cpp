@@ -606,9 +606,8 @@ b32 CGrunt::ApplyCombatHitEffects(
     newGrid->AcquireCellOccupancy(newTileX, newTileY, m_playerIndex, m_unitIndex);
 
     if (!CoordsEmpty()) {
-        Coord currentTile;
         m_coordList.AddHead(g_coordPool.PopCopy(
-            *currentTile.Set(m_lastTilePx.m_x >> TILE_SHIFT_PX, m_lastTilePx.m_y >> TILE_SHIFT_PX)
+            Coord(m_lastTilePx.m_x >> TILE_SHIFT_PX, m_lastTilePx.m_y >> TILE_SHIFT_PX)
         ));
     }
 

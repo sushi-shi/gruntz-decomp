@@ -26,13 +26,11 @@
 #include <string.h>
 
 static inline void SetAssignedEnemy(CGrunt* unit, CGrunt* target) {
-    Coord id;
-    unit->SetArrivalCell(*id.Set(target->GetPlayerIndex(), target->GetUnitIndex()));
+    unit->SetArrivalCell(Coord(target->GetPlayerIndex(), target->GetUnitIndex()));
 }
 
 static inline void ClearAssignedEnemy(CGrunt* unit) {
-    Coord none;
-    unit->SetArrivalCell(*none.Set(-1, -1));
+    unit->SetArrivalCell(Coord(-1, -1));
     unit->SetAiState(AISTATE_SEEK);
 }
 
@@ -90,8 +88,7 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
             CDynamic* targetSprite = target->GetSpriteObject();
             if (defender->IsPtInToolAA(targetSprite->m_screenX, targetSprite->m_screenY)) {
                 defender->RecycleCoords();
-                Coord none;
-                defender->SetArrivalCell(*none.Set(-1, -1));
+                defender->SetArrivalCell(Coord(-1, -1));
                 if (defender != NULL && defender->IsAtSavedScreenPos()
                     && defender->IsEntranceCommitted() != false
                     && defender->IsDeathAnimationStarted() == false && defender->IsBusy() == false
@@ -123,8 +120,7 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                         );
                     }
                     defender->ResetDwell();
-                    Coord none;
-                    defender->SetArrivalCell(*none.Set(-1, -1));
+                    defender->SetArrivalCell(Coord(-1, -1));
                     defender->SetAiState(AISTATE_SEEK);
                     defender->RecycleCoords();
                 } else {

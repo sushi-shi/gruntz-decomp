@@ -40,8 +40,7 @@ inline CGrunt* FindAssignedEnemy(CGruntMgr* mgr, CGrunt* unit) {
 }
 
 inline void CGrunt::SetAiAttackTarget(CGrunt* target) {
-    Coord targetId;
-    SetArrivalCell(*targetId.Set(target->GetPlayerIndex(), target->GetUnitIndex()));
+    SetArrivalCell(Coord(target->GetPlayerIndex(), target->GetUnitIndex()));
     SetAiState(AISTATE_ATTACK);
     ResetDwell();
 }
@@ -60,11 +59,10 @@ inline void CGrunt::RepathToward(CGrunt* target) {
 
 #define RESUME_GRUNT_BATTLEZ_ADVANCE(grunt)                                                        \
     do {                                                                                           \
-        Coord cell, position;                                                                      \
-        (grunt)->SetArrivalCell(*cell.Set(-1, -1));                                                \
+        (grunt)->SetArrivalCell(Coord(-1, -1));                                                    \
         (grunt)->SetAiState(AISTATE_SEEK);                                                         \
         (grunt)->SetBattlezTask(BZTASK_ADVANCE);                                                   \
-        (grunt)->SetDefenderPosition(*position.Set(-1, -1));                                       \
+        (grunt)->SetDefenderPosition(Coord(-1, -1));                                               \
         (grunt)->RecycleCoords();                                                                  \
     } while (0)
 
@@ -86,8 +84,7 @@ inline Coord ScreenTile(Coord pos) {
 }
 
 inline Coord ScreenTile(CDynamic* object) {
-    Coord out;
-    out.Set(object->m_screenX, object->m_screenY);
+    Coord out(object->m_screenX, object->m_screenY);
     ScreenTile(&out);
     return out;
 }

@@ -100,7 +100,7 @@ b32 CGrunt::UpdateGauntletz() {
                             IDX(CELL_FLAG_BREAKABLE)
                         )) {
                         SetEntrancePos(1, 1);
-                        Coord targetId = {enemy->GetPlayerIndex(), enemy->GetUnitIndex()};
+                        Coord targetId(enemy->GetPlayerIndex(), enemy->GetUnitIndex());
                         m_arrivalCell = targetId;
                         m_aiState = AISTATE_CHASE;
                         PlayVoiceInView(VOICE_ENEMYDETECT);

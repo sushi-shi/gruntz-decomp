@@ -70,7 +70,7 @@ b32 CGrunt::UpdateScrollz() {
                     enemy->GetScreenTile(&targetTile);
                     if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetArrivalFlags(), 1, 0)) {
                         SetEntrancePos(1, 1);
-                        Coord targetId = {enemy->GetPlayerIndex(), enemy->GetUnitIndex()};
+                        Coord targetId(enemy->GetPlayerIndex(), enemy->GetUnitIndex());
                         m_arrivalCell = targetId;
                         m_aiState = AISTATE_CHASE;
                         PlayVoiceInView(VOICE_ENEMYDETECT);

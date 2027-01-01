@@ -8,14 +8,12 @@
 #include <Wap32/TileGeometry.h>
 
 inline Coord ScreenPos(const CDynamic* object) {
-    Coord pos;
-    pos.Set(object->m_screenX, object->m_screenY);
+    Coord pos(object->m_screenX, object->m_screenY);
     return pos;
 }
 
 inline Coord FrameSize(const CImage* frame) {
-    Coord size;
-    size.Set(frame->GetWidth(), frame->GetHeight());
+    Coord size(frame->GetWidth(), frame->GetHeight());
     return size;
 }
 

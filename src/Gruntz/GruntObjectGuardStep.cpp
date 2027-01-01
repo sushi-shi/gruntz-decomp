@@ -186,7 +186,7 @@ b32 CGrunt::UpdateObjectGuard() {
                     m_aiState = AISTATE_ATTACK;
                 }
                 if (GruntInRadius(nearest->GetPlayerIndex(), nearest->GetUnitIndex())) {
-                    Coord targetId = {nearest->GetPlayerIndex(), nearest->GetUnitIndex()};
+                    Coord targetId(nearest->GetPlayerIndex(), nearest->GetUnitIndex());
                     m_arrivalCell = targetId;
                     m_aiState = AISTATE_CHASE;
                     PlayVoiceInView(VOICE_ENEMYDETECT);

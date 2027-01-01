@@ -853,8 +853,8 @@ b32 CPlay::SetLevel(i32 level, i32) {
     }
 
     for (i32 anchor = 0; anchor < 4; anchor++) {
-        m_anchors[anchor].m_x = -1;
-        m_anchors[anchor].m_y = -1;
+        m_anchors[anchor].x = -1;
+        m_anchors[anchor].y = -1;
     }
 
     g_engineTimeMs = g_lastNow;

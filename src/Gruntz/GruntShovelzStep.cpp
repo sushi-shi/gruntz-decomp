@@ -117,7 +117,7 @@ b32 CGrunt::UpdateShovelz() {
             }
 
             i32 best = INT_MAX;
-            Coord bestTile = {-1, -1};
+            Coord bestTile(-1, -1);
             grid->Clip(&search);
             for (i32 row = search.top; row < search.bottom; row++) {
                 BrickzCell* cell = &grid->CellAtUnchecked(search.left, row);

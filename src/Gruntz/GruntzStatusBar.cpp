@@ -3307,7 +3307,7 @@ b32 CGruntzStatusBar::SetNextItem() {
 
 RVA(0x00108410, 0x8e)
 b32 CGruntzStatusBar::QueuePickupReward(i32 pickup, i32 score) {
-    Coord reward = {pickup, score};
+    Coord reward(pickup, score);
     Coord* queuedReward = g_coordPool.PopCopy(reward);
     i32 rewardCount = m_rewardQueue.GetSize();
     for (i32 rewardIndex = 0; rewardIndex < rewardCount; rewardIndex++) {

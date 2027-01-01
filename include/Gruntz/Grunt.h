@@ -656,7 +656,7 @@ public:
     CAni* m_poseItem[2];
 
     CAni* m_pickupAnimation;
-    Coord m_reserved3dc;
+    i32 m_reserved3dc[2];
     Coord m_toolTargetTile;
     i32 m_health;
     i32 m_stamina;

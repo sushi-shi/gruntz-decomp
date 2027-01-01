@@ -373,8 +373,7 @@ public:
 
     CPtrArray m_startMarkers;
 
-    typedef Coord Anchor;
-    Coord m_anchors[4];
+    POINT m_anchors[4];
 
     CPtrArray m_placedObjectCells[4];
     CLevelTimer* m_levelTimer;
