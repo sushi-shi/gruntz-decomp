@@ -44,7 +44,7 @@ all read).
 | `gruntz verify check` | `gruntz.verify.verbs` | the same computation as a GATE; `--tier fast\|normal\|full\|link` runs the gate tiers |
 | `gruntz verify bank` | `gruntz.verify.verbs` | MANUAL: update `config/match_baseline.tsv` + the README score block |
 | `gruntz verify readme` | `gruntz.verify.verbs` | re-render the README score block alone, from the current report + ledger; no build edge or gate writes it |
-| `gruntz verify fingerprints` | `gruntz.verify.fingerprints` | refresh the per-function source-fingerprint cache |
+| `gruntz verify fingerprints` | `gruntz.verify.fingerprints` | refresh the per-function source-fingerprint cache ([what counts as an edit](../matching/match-status.md#what-counts-as-an-edit)); `--migrate [--dry-run]` writes the ledgers' hashes by today's rule |
 | `gruntz verify selftest` | `gruntz.verify.selftest` | the NEGATIVE controls: feed every gate a known violation, assert it fails |
 | `gruntz verify compiler-artifacts` | `gruntz.verify.compiler_artifacts` | reject explicit allocation/deallocation calls, forced-emission helpers, and unreviewed raw-storage or low-level lifetime seams; `--base-only` prints derived unpaired COFF definitions |
 | `gruntz verify constants` | `gruntz.verify.constants` | AST literal census with a lexical coverage backstop for macros, inactive code and unused headers; writes site and destination-group reports. `--gate` checks proven pointer/bool/enum replacements, not completion of the semantic review. See [constant review](../cleanup/constant-review.md). |

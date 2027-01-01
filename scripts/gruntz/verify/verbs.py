@@ -21,7 +21,8 @@ from gruntz.verify import classify as cl
 from gruntz.verify import readme as rm
 from gruntz.verify import scores
 from gruntz.verify.baseline import EPS
-from gruntz.verify.fingerprints import fingerprinter, is_fallback, real_edit
+from gruntz.verify.fingerprints import (SAME, compare, fingerprinter,
+                                        is_fallback, real_edit)
 
 # Every repository path that can change compilation, delinking, or the
 # measurement itself. A score snapshot may be committed beside STAGED source
@@ -79,7 +80,7 @@ def load_state(report=None):
     cur = scores.functions(doc)
     base_funcs = bl.load()
     fp, _cpp_of, stale = fingerprinter()
-    rvas = cl.model_rvas()
+    rvas = cl.scored_rvas(cur)
     return doc, cur, base_funcs, fp, stale, rvas
 
 
@@ -366,7 +367,8 @@ def bank_rows(cur, base_funcs, fp, rvas):
             # (TU composition moved, not the source); a CHANGED src_hash
             # resets best to cur (the old peak belonged to source that no
             # longer exists - the new source has not earned it).
-            keep_fp = cur_fp if not is_fallback(cur_fp) else prev["fp"]
+            keep_fp = prev["fp"] if is_fallback(cur_fp) \
+                and compare(prev["fp"], cur_fp) != SAME else cur_fp
             edited = real_edit(prev["fp"], cur_fp)
             best = pct if edited else max(prev["best"], pct)
             new_funcs[key] = {

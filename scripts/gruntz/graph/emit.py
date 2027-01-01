@@ -128,7 +128,7 @@ LINK_MODS = _mods("graph/link.py", "graph/archives.py", "graph/implib.py",
 #: The link line: retail's arrival order and the libraries it was pulled from.
 LINK_TABLES = ["config/retail/link_order.tsv", "config/link_archives.tsv"]
 VERIFY_MODS = _mods("verify/", "model.py", "core/tsv.py", "core/paths.py",
-                    "core/msvc_names.py", "walls/pairscan.py")
+                    "core/msvc_names.py", "core/cxx.py", "walls/pairscan.py")
 #: committed inputs of the default-tier verify gates (fast+normal): the MAX
 #: ledger and every gate's own baseline/allowlist. Named so a bless re-runs
 #: the check edge.
@@ -604,7 +604,11 @@ def emit(out: Path | None = None) -> tuple[int, int]:
                description="verify fingerprints", restat=True)
         w.build(FINGERPRINTS, "verify_fp",
                 inputs=[u["source"] for u in units],
-                implicit=[graph.BINDINGS, MANIFEST, COMPDB, *VERIFY_MODS])
+                implicit=[graph.BINDINGS, MANIFEST, COMPDB,
+                          "config/match_baseline.tsv", *VERIFY_MODS,
+                          # an inline function's text is in a header
+                          *sorted({h for headers in headers_by_unit.values()
+                                   for h in headers})])
         # The fast+normal tiers, opt-in via the `verify` target: gates run
         # when preparing a merge, never in the matching loop. The full/link
         # tiers stay behind `gruntz verify check --tier full`.

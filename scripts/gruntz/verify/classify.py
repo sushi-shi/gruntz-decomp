@@ -26,7 +26,7 @@ Bucket doctrine:
 from __future__ import annotations
 
 from gruntz.verify.baseline import EPS, below_best
-from gruntz.verify.fingerprints import is_fallback, real_edit
+from gruntz.verify.fingerprints import SAME, compare, real_edit
 
 
 def model_rvas() -> dict[tuple[str, str], int]:
@@ -37,6 +37,54 @@ def model_rvas() -> dict[tuple[str, str], int]:
         if b.name and b.unit:
             out.setdefault((b.unit, b.name), b.rva)
     return out
+
+
+#: Names the comparison makes for helpers cl only numbers (`$E142`). They hold a
+#: hash of the helper's content, decorated names of its relocations included.
+PRIVATE = "$anon_"
+
+
+def scored_rvas(scored) -> dict[tuple[str, str], int]:
+    """`model_rvas`, and the address of each private helper in `scored`, an
+    iterable of (unit, name). The Model has none for them, and a rename of
+    something a helper refers to gives it another name."""
+    rvas = model_rvas()
+    wanted: dict[str, set[str]] = {}
+    for unit, name in scored:
+        if name.startswith(PRIVATE) and (unit, name) not in rvas:
+            wanted.setdefault(unit, set()).add(name)
+    for unit, names in wanted.items():
+        rvas.update(((unit, name), rva)
+                    for name, rva in _private_rvas(unit, names, rvas).items())
+    return rvas
+
+
+def _private_rvas(unit: str, names: set[str], rvas: dict) -> dict[str, int]:
+    """Read each helper's address where a function of the unit refers to it:
+    the delinked object has a DIR32 relocation there, and retail the address."""
+    from gruntz.core import pe
+    from gruntz.delink.coffx import Obj
+    from gruntz.walls import pairscan
+    target = pairscan.NORM / "target" / f"{unit}.c.obj"
+    if not target.is_file():
+        return {}
+    try:
+        retail = pe.image()
+    except (OSError, RuntimeError):
+        return {}
+    obj, found = Obj(target), {}
+    for owner, (section, lo, hi) in pairscan.functions(obj).items():
+        home = rvas.get((unit, owner))
+        if home is None:
+            continue
+        for site, name, kind, addend in pairscan.fn_relocs(obj, section, lo, hi):
+            if kind != pairscan.DIR32 or name not in names:
+                continue
+            field = retail.read(home + site - lo, 4)
+            if field:
+                found.setdefault(name, set()).add(
+                    int.from_bytes(field, "little") - retail.image_base - addend)
+    return {name: places.pop() for name, places in found.items() if len(places) == 1}
 
 
 def index_by_rva(rows: dict[tuple[str, str], dict]) -> dict[int, tuple[str, str]]:
@@ -108,10 +156,7 @@ def classify(cur: dict, base_funcs: dict, fp, rvas: dict):
         if old_key is not None:          # informational; the gating is below
             yield ("MOVED" if old_key[0] != unit else "RENAMED",
                    unit, fn, pct, prev["best"])
-        cur_fp = fp(*key)
-        edited = real_edit(prev["fp"], cur_fp) or (
-            (is_fallback(prev["fp"]) or is_fallback(cur_fp))
-            and prev["fp"] != cur_fp)
+        edited = compare(prev["fp"], fp(*key)) != SAME
         if below_best(pct, prev["best"]):
             if not edited:
                 kind = "DIP"

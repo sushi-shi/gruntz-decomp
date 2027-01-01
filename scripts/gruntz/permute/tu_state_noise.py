@@ -1054,7 +1054,8 @@ def record_target_max(
     stored_hash = fields[5].decode("utf-8")
     if current_hash is None:
         raise BaselineUpdateError(f"current normalized source hash is missing for {unit}::{symbol}")
-    if current_hash != stored_hash:
+    from gruntz.verify.fingerprints import SAME, compare
+    if compare(stored_hash, current_hash) != SAME:
         raise BaselineUpdateError(
             f"source hash mismatch for {unit}::{symbol}: baseline {stored_hash}, current {current_hash}"
         )

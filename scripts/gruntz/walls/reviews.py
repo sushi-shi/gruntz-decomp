@@ -64,7 +64,7 @@ def render(rows: dict[int, dict[str, str]]) -> str:
 def current() -> dict[int, dict[str, str]]:
     """Reviews whose recorded fingerprint matches the current source body."""
     from gruntz.model import resolve
-    from gruntz.verify.fingerprints import fingerprinter
+    from gruntz.verify.fingerprints import SAME, compare, fingerprinter
 
     fingerprint, _cpp_of, _stale = fingerprinter()
     fingerprints = {
@@ -74,16 +74,17 @@ def current() -> dict[int, dict[str, str]]:
     }
     return {
         rva: row for rva, row in load().items()
-        if fingerprints.get(rva) == row["src_hash"]
+        if rva in fingerprints and compare(row["src_hash"], fingerprints[rva]) == SAME
     }
 
 
 def exact_is_banked(rva: int, src_hash: str) -> bool:
     """Whether this exact source fingerprint has a 100% MAX bank."""
+    from gruntz.verify.fingerprints import SAME, compare
     from gruntz.walls.inventory import baseline_rows
 
     bank = baseline_rows().get(rva)
-    return bool(bank and bank[0] == 100.0 and bank[2] == src_hash)
+    return bool(bank and bank[0] == 100.0 and compare(bank[2], src_hash) == SAME)
 
 
 def main(argv=None) -> int:

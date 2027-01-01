@@ -359,13 +359,13 @@ def print_unit_functions(units: list[str], after: dict, previous, *,
     from gruntz import names_in_front
     from gruntz.graph import match_report
     from gruntz.verify import baseline
-    from gruntz.verify.classify import model_rvas
+    from gruntz.verify.classify import scored_rvas
     from gruntz.verify.fingerprints import fingerprinter, regenerate
     told = names_in_front.lines(units, after)
     with redirect_stdout(StringIO()):
         regenerate()
     fp, _cpp_of, _stale = fingerprinter()
-    bank, rvas = baseline.load(), model_rvas()
+    bank, rvas = baseline.load(), scored_rvas(after)
     resets = []
     for unit in units:
         rows = match_report.functions(unit, after, previous, bank, rvas, fp)
@@ -401,7 +401,7 @@ def try_sources(unit: str, files: list[Path], *, every: bool) -> int:
     from gruntz.graph import match_report, trial
     from gruntz.tool import ToolError
     from gruntz.verify import baseline, scores
-    from gruntz.verify.classify import model_rvas
+    from gruntz.verify.classify import scored_rvas
 
     started = time.monotonic()
     if missing := [str(path) for path in files if not path.is_file()]:
@@ -421,7 +421,7 @@ def try_sources(unit: str, files: list[Path], *, every: bool) -> int:
     tree = {name: pct for (owner, name), pct in
             scores.functions(scores.load(REPO / graph.REPORT_JSON)).items() if owner == unit}
     print("\n".join(match_report.trial_lines(
-        unit, found, tree, baseline.load(), model_rvas(), every=every)))
+        unit, found, tree, baseline.load(), scored_rvas(()), every=every)))
     if not built_from_the_tree(unit):
         print(f"[match] the tree column is the last build's; {unit} or a header of it "
               f"has been edited since (`gruntz match {unit}` refreshes it)")

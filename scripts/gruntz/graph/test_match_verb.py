@@ -22,7 +22,7 @@ class Record(unittest.TestCase):
                 mock.patch.object(verbs, "REPO", table.parent), \
                 mock.patch("gruntz.names_in_front.lines", lambda *_a: {}), \
                 mock.patch("gruntz.verify.baseline.load", lambda: bank), \
-                mock.patch("gruntz.verify.classify.model_rvas", lambda: {self.KEY: 0x1000}), \
+                mock.patch("gruntz.verify.classify.scored_rvas", lambda _scored: {self.KEY: 0x1000}), \
                 mock.patch("gruntz.verify.fingerprints.regenerate", lambda: 0), \
                 mock.patch("gruntz.verify.fingerprints.fingerprinter",
                            lambda: (lambda *_key: "new", None, set())), \

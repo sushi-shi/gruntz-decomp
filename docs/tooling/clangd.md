@@ -25,7 +25,7 @@ Four consumers read it, and two of them are inside the build:
 | consumer | what it needs the DB for |
 | :-- | :-- |
 | `gruntz.tool.clang` | the per-TU extraction flags behind `gruntz labels` — a unit with no entry silently falls back to bare MS flags, which is why generation always ends with a coverage check **through the consumer's own parser** |
-| `gruntz.verify.fingerprints` | the per-function source extents the MAX ledger hashes |
+| `gruntz.verify.fingerprints` | the source extents of functions without an `RVA()` label (the vendored C), which the MAX ledger hashes |
 | `gruntz.lsp` (`refs`/`hover`/`rename`) | the USR-exact source navigation and bulk member renamer |
 | clangd itself | any editor's go-to-def / completion / hover / diagnostics, via the committed `.clangd` |
 
