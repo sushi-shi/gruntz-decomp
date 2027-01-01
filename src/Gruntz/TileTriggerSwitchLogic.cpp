@@ -35,6 +35,7 @@
 #include <Gruntz/TileTriggerContainer.h>
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/TileTriggerTransition.h>
+#include <Gruntz/ToggleTileId.h>
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/UserLogic.h>
 #include <Io/FileMem.h>
@@ -49,36 +50,14 @@
 RVA(0x00110430, 0x1c)
 CTileTriggerSwitchLogic::CTileTriggerSwitchLogic() {
 
-    for (i32 i = 0; i < 24; i++) {
+    for (i32 i = 0; i < TILE_TRIGGER_SWITCH_MAX; i++) {
         m_linkedSwitchKeys[i] = 0;
     }
     m_initialized = false;
 }
 
-RVA(0x00110460, 0x64)
-i32 CTileTriggerSwitchLogic::BuildSmall(
-    CTileTriggerContainer* owner,
-    TrigLogicId typeId,
-    i32 tileX,
-    i32 tileY,
-    i32 cellKey,
-    const RECT* rect,
-    b32 active,
-    i32 damageParam,
-    i32 requiredPickupType
-) {
-    if (m_initialized != false) {
-        return 0;
-    }
-    if (typeId == TRIGID_EXCLUSIVE_SWITCH_4 && rect[0].left == 0) {
-        return 0;
-    }
-    memcpy(m_linkedSwitchKeys, rect, sizeof(m_linkedSwitchKeys));
-    return Setup(owner, typeId, tileX, tileY, cellKey, active, damageParam, requiredPickupType);
-}
-
 RVA(0x001104f0, 0x56)
-i32 CTileTriggerSwitchLogic::Setup(
+b32 CTileTriggerSwitchLogic::Setup(
     CTileTriggerContainer* owner,
     TrigLogicId typeId,
     i32 tileX,
@@ -89,7 +68,7 @@ i32 CTileTriggerSwitchLogic::Setup(
     i32 requiredPickupType
 ) {
     if (m_initialized) {
-        return 0;
+        return false;
     }
     m_typeId = typeId;
     m_tileX = tileX;
@@ -101,11 +80,11 @@ i32 CTileTriggerSwitchLogic::Setup(
     m_reserved1c = 0;
     m_active = active;
     m_initialized = true;
-    return 1;
+    return true;
 }
 
 RVA(0x00110570, 0xfb)
-i32 CTileTriggerSwitchLogic::SwitchDown() {
+b32 CTileTriggerSwitchLogic::SwitchDown() {
     CLevelPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
     i32 tile = plane->m_tileHandles[plane->m_tileRowOffsets[m_tileY] + m_tileX] + 1;
     SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, tile);
@@ -116,11 +95,11 @@ i32 CTileTriggerSwitchLogic::SwitchDown() {
         PlayRegistryCueIfElapsed(reg->World()->SoundRegistry(), "GAME_SWITCHDOWN");
     }
     m_active = true;
-    return 1;
+    return true;
 }
 
 RVA(0x001106b0, 0xf4)
-i32 CTileTriggerSwitchLogic::SwitchUp() {
+b32 CTileTriggerSwitchLogic::SwitchUp() {
     CLevelPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
     i32 tile = plane->m_tileHandles[plane->m_tileRowOffsets[m_tileY] + m_tileX] - 1;
     SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, tile);
@@ -131,39 +110,36 @@ i32 CTileTriggerSwitchLogic::SwitchUp() {
         PlayRegistryCueIfElapsed(reg->World()->SoundRegistry(), "GAME_SWITCHUP");
     }
     m_active = false;
-    return 1;
+    return true;
 }
 
 RVA(0x001107f0, 0x1c)
 CTileTriggerLogic::CTileTriggerLogic() {
 
-    for (i32 i = 0; i < 24; i++) {
+    for (i32 i = 0; i < TILE_TRIGGER_SWITCH_MAX; i++) {
         m_linkKeys[i] = 0;
     }
     m_initialized = false;
 }
 
 RVA(0x00110820, 0x23)
-i32 CTileTriggerLogic::HasLinkKey(i32 key) {
-    for (i32 i = 0; i < 24; i++) {
+b32 CTileTriggerLogic::HasLinkKey(i32 key) {
+    for (i32 i = 0; i < TILE_TRIGGER_SWITCH_MAX; i++) {
         if (m_linkKeys[i] == key) {
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
 RVA(0x00110860, 0x2e6)
 void CTileTriggerLogic::PlayMovementSound(TileCollisionKind type) {
-    i32 px, py;
-    CGruntzMgr* gameMgr;
-    SoundCueRegistry* registry;
     switch (type) {
         case TILEKIND_ARROW_UP_B:
         case TILEKIND_ARROW_DOWN_B:
         case TILEKIND_ARROW_LEFT_B:
         case TILEKIND_ARROW_RIGHT_B:
-            goto done;
+            return;
         case TILEKIND_CHECKPOINTPYRAMID_DOWN:
         case TILEKIND_CHECKPOINTPYRAMID_UP:
         case TILEKIND_WHITEPYRAMID_DOWN:
@@ -177,92 +153,84 @@ void CTileTriggerLogic::PlayMovementSound(TileCollisionKind type) {
         case TILEKIND_REDPYRAMID_DOWN:
         case TILEKIND_REDPYRAMID_UP:
         case TILEKIND_PURPLEPYRAMID_DOWN:
-        case TILEKIND_PURPLEPYRAMID_UP:
-            py = (m_tileY << TILE_SHIFT_PX) + TILE_HALF_PX;
-            px = (m_tileX << TILE_SHIFT_PX) + TILE_HALF_PX;
-            gameMgr = g_gameReg;
-            if (::PtInRect(gameMgr->GetViewBounds(), px, py)) {
-                registry = gameMgr->World()->SoundRegistry();
-                if (registry->IsSilent() == false) {
+        case TILEKIND_PURPLEPYRAMID_UP: {
+            DECLARE_TILE_CENTER_PIXEL_PAIR_Y_FIRST(y, x, m_tileY, m_tileX)
+            if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
+                SoundCueRegistry* registry = g_gameReg->World()->SoundRegistry();
+                if (!registry->IsSilent()) {
                     SoundCue* cue = static_cast<SoundCue*>(registry->Lookup("GAME_PYRAMIDMOVE"));
-                    if (cue) {
+                    if (cue != NULL) {
                         cue->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
                     }
                 }
             }
             return;
+        }
         case TILEKIND_WATERBRIDGE_DOWN:
-        case TILEKIND_WATERBRIDGE_UP:
-            py = (m_tileY << TILE_SHIFT_PX) + TILE_HALF_PX;
-            px = (m_tileX << TILE_SHIFT_PX) + TILE_HALF_PX;
-            gameMgr = g_gameReg;
-            if (::PtInRect(gameMgr->GetViewBounds(), px, py)) {
-                registry = gameMgr->World()->SoundRegistry();
-                if (registry->IsSilent() == false) {
+        case TILEKIND_WATERBRIDGE_UP: {
+            DECLARE_TILE_CENTER_PIXEL_PAIR_Y_FIRST(y, x, m_tileY, m_tileX)
+            if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
+                SoundCueRegistry* registry = g_gameReg->World()->SoundRegistry();
+                if (!registry->IsSilent()) {
                     SoundCue* cue =
                         static_cast<SoundCue*>(registry->Lookup("LEVEL_WATERBRIDGEMOVE"));
-                    if (cue) {
+                    if (cue != NULL) {
                         cue->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
                     }
                 }
             }
             return;
+        }
         case TILEKIND_TOGGLEWATERBRIDGE_DOWN:
-        case TILEKIND_TOGGLEWATERBRIDGE_UP:
-            py = (m_tileY << TILE_SHIFT_PX) + TILE_HALF_PX;
-            px = (m_tileX << TILE_SHIFT_PX) + TILE_HALF_PX;
-            gameMgr = g_gameReg;
-            if (::PtInRect(gameMgr->GetViewBounds(), px, py)) {
-                gameMgr->World()->SoundRegistry()->PlayCueIfElapsed("LEVEL_WATERBRIDGEMOVE");
+        case TILEKIND_TOGGLEWATERBRIDGE_UP: {
+            DECLARE_TILE_CENTER_PIXEL_PAIR_Y_FIRST(y, x, m_tileY, m_tileX)
+            if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
+                g_gameReg->World()->SoundRegistry()->PlayCueIfElapsed("LEVEL_WATERBRIDGEMOVE");
             }
             return;
+        }
         case TILEKIND_DEATHBRIDGE_DOWN:
-        case TILEKIND_DEATHBRIDGE_UP:
-            py = (m_tileY << TILE_SHIFT_PX) + TILE_HALF_PX;
-            px = (m_tileX << TILE_SHIFT_PX) + TILE_HALF_PX;
-            gameMgr = g_gameReg;
-            if (::PtInRect(gameMgr->GetViewBounds(), px, py)) {
-                gameMgr->World()->SoundRegistry()->PlayCueIfElapsed("LEVEL_DEATHBRIDGEMOVE");
+        case TILEKIND_DEATHBRIDGE_UP: {
+            DECLARE_TILE_CENTER_PIXEL_PAIR_Y_FIRST(y, x, m_tileY, m_tileX)
+            if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
+                g_gameReg->World()->SoundRegistry()->PlayCueIfElapsed("LEVEL_DEATHBRIDGEMOVE");
             }
             return;
+        }
         case TILEKIND_TOGGLEDEATHBRIDGE_DOWN:
-        case TILEKIND_TOGGLEDEATHBRIDGE_UP:
-            py = (m_tileY << TILE_SHIFT_PX) + TILE_HALF_PX;
-            px = (m_tileX << TILE_SHIFT_PX) + TILE_HALF_PX;
-            gameMgr = g_gameReg;
-            if (::PtInRect(gameMgr->GetViewBounds(), px, py)) {
-                gameMgr->World()->SoundRegistry()->PlayCueIfElapsed("LEVEL_DEATHBRIDGEMOVE");
+        case TILEKIND_TOGGLEDEATHBRIDGE_UP: {
+            DECLARE_TILE_CENTER_PIXEL_PAIR_Y_FIRST(y, x, m_tileY, m_tileX)
+            if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
+                g_gameReg->World()->SoundRegistry()->PlayCueIfElapsed("LEVEL_DEATHBRIDGEMOVE");
             }
             return;
+        }
         case TILEKIND_CRUMBLEWATERBRIDGE:
-        case TILEKIND_CRUMBLEDEATHBRIDGE:
-            py = (m_tileY << TILE_SHIFT_PX) + TILE_HALF_PX;
-            px = (m_tileX << TILE_SHIFT_PX) + TILE_HALF_PX;
-            gameMgr = g_gameReg;
-            if (::PtInRect(gameMgr->GetViewBounds(), px, py)) {
-                gameMgr->World()->SoundRegistry()->PlayCueIfElapsed("LEVEL_CRUMBLE");
+        case TILEKIND_CRUMBLEDEATHBRIDGE: {
+            DECLARE_TILE_CENTER_PIXEL_PAIR_Y_FIRST(y, x, m_tileY, m_tileX)
+            if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
+                g_gameReg->World()->SoundRegistry()->PlayCueIfElapsed("LEVEL_CRUMBLE");
             }
             return;
+        }
     }
-done:
-    return;
 }
 
 RVA(0x00110c10, 0xeee)
-i32 CTileTriggerLogic::Tick() {
+b32 CTileTriggerLogic::Tick() {
     CGameWorld* world = g_gameReg->World();
     CTileTriggerTransition* trans = NULL;
 
-    TileCollisionKind srcId = LookupTileOriginCollisionDirect(world->GetLevel(), m_tileX, m_tileY);
+    TileCollisionKind kind = LookupTileOriginCollisionDirect(world->GetLevel(), m_tileX, m_tileY);
 
     {
         CPoint pt(
             (m_tileX << TILE_SHIFT_PX) + TILE_HALF_PX,
             (m_tileY << TILE_SHIFT_PX) + TILE_HALF_PX
         );
-        if (PtInRect(g_gameReg->GetViewBounds(), pt) && srcId != TILEKIND_REDPYRAMID_UP
-            && srcId != TILEKIND_REDPYRAMID_DOWN) {
-            CGameObject* trig = world->ChildGroup()->CreateSprite(
+        if (PtInRect(g_gameReg->GetViewBounds(), pt) && kind != TILEKIND_REDPYRAMID_UP
+            && kind != TILEKIND_REDPYRAMID_DOWN) {
+            CGameObject* object = world->ChildGroup()->CreateSprite(
                 0,
                 pt.x,
                 pt.y,
@@ -270,27 +238,24 @@ i32 CTileTriggerLogic::Tick() {
                 "TileTriggerTransition",
                 WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
             );
-            if (trig == NULL) {
-                return 0;
+            if (object == NULL) {
+                return false;
             }
-            trig->GetLogicRecord()->Dispatch(trig);
-            trans = static_cast<CTileTriggerTransition*>(trig->GetLogicRecord()->UserLogic());
+            object->GetLogicRecord()->Dispatch(object);
+            trans = static_cast<CTileTriggerTransition*>(object->GetLogicRecord()->UserLogic());
         }
     }
 
-    CString key;
+    CString imageSet;
     CString anim;
 
-    switch (srcId) {
+    switch (kind) {
         case TILEKIND_ARROW_UP_B: {
             if (trans != NULL) {
                 trans->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 trans = NULL;
             }
-            i32 ty = m_tileY;
-            i32 tx = m_tileX;
-            CGruntzMgr* reg = g_gameReg;
-            SetMainPlaneTile(reg, tx, ty, 0xca);
+            SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, IDX(ARROWTILE_TOGGLE_DOWN));
             break;
         }
         case TILEKIND_ARROW_DOWN_B: {
@@ -298,10 +263,7 @@ i32 CTileTriggerLogic::Tick() {
                 trans->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 trans = NULL;
             }
-            i32 ty = m_tileY;
-            i32 tx = m_tileX;
-            CGruntzMgr* reg = g_gameReg;
-            SetMainPlaneTile(reg, tx, ty, 0xc9);
+            SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, IDX(ARROWTILE_TOGGLE_UP));
             break;
         }
         case TILEKIND_ARROW_LEFT_B: {
@@ -309,10 +271,7 @@ i32 CTileTriggerLogic::Tick() {
                 trans->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 trans = NULL;
             }
-            i32 ty = m_tileY;
-            i32 tx = m_tileX;
-            CGruntzMgr* reg = g_gameReg;
-            SetMainPlaneTile(reg, tx, ty, 0xcc);
+            SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, IDX(ARROWTILE_TOGGLE_RIGHT));
             break;
         }
         case TILEKIND_ARROW_RIGHT_B: {
@@ -320,37 +279,33 @@ i32 CTileTriggerLogic::Tick() {
                 trans->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 trans = NULL;
             }
-            i32 ty = m_tileY;
-            i32 tx = m_tileX;
-            CGruntzMgr* reg = g_gameReg;
-            SetMainPlaneTile(reg, tx, ty, 0xcb);
+            SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, IDX(ARROWTILE_TOGGLE_LEFT));
             break;
         }
 
         case TILEKIND_REDPYRAMID_DOWN:
         case TILEKIND_REDPYRAMID_UP: {
             for (i32 gx = 0; gx < world->GetLevel()->m_mainPlane->GetTileColumns(); gx++) {
-                i32 pxX = (gx << TILE_SHIFT_PX) + TILE_HALF_PX;
                 for (i32 gy = 0; gy < world->GetLevel()->m_mainPlane->GetTileRows(); gy++) {
-                    i32 pxY = (gy << TILE_SHIFT_PX) + TILE_HALF_PX;
-                    i32 hit = 0;
+                    b32 toggled = false;
                     if (LookupTileOriginCollisionDirect(world->GetLevel(), gx, gy)
                         == TILEKIND_REDPYRAMID_UP) {
-                        CGruntzMgr* reg = g_gameReg;
-                        SetMainPlaneTile(reg, gx, gy, 0xfd);
+                        SetMainPlaneTile(g_gameReg, gx, gy, IDX(PYRAMIDTILE_RED_UP));
                         anim = "GAME_PYRAMIDUP";
-                        hit = 1;
+                        toggled = true;
                     } else if (LookupTileOriginCollisionDirect(world->GetLevel(), gx, gy)
                                == TILEKIND_REDPYRAMID_DOWN) {
-                        CGruntzMgr* reg = g_gameReg;
-                        SetMainPlaneTile(reg, gx, gy, 0xfe);
+                        SetMainPlaneTile(g_gameReg, gx, gy, IDX(PYRAMIDTILE_RED_DOWN));
                         anim = "GAME_PYRAMIDDOWN";
-                        hit = 1;
+                        toggled = true;
                     }
-                    if (hit != 0) {
-                        CPoint pt(pxX, pxY);
+                    if (toggled != false) {
+                        CPoint pt(
+                            (gx << TILE_SHIFT_PX) + TILE_HALF_PX,
+                            (gy << TILE_SHIFT_PX) + TILE_HALF_PX
+                        );
                         if (PtInRect(g_gameReg->GetViewBounds(), pt)) {
-                            CGameObject* o = world->ChildGroup()->CreateSprite(
+                            CGameObject* object = world->ChildGroup()->CreateSprite(
                                 0,
                                 pt.x,
                                 pt.y,
@@ -358,86 +313,82 @@ i32 CTileTriggerLogic::Tick() {
                                 "TileTriggerTransition",
                                 WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
                             );
-                            if (o == NULL) {
-                                return 0;
+                            if (object == NULL) {
+                                return false;
                             }
-                            o->GetLogicRecord()->Dispatch(o);
-                            CTileTriggerTransition* lg = static_cast<CTileTriggerTransition*>(
-                                o->GetLogicRecord()->UserLogic()
-                            );
-                            if (lg->Init(
-                                    "GAME_REDPYRAMIDZ",
-                                    static_cast<const char*>(anim)
-                                )
-                                == 0) {
-                                lg->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+                            object->GetLogicRecord()->Dispatch(object);
+                            CTileTriggerTransition* transition =
+                                static_cast<CTileTriggerTransition*>(
+                                    object->GetLogicRecord()->UserLogic()
+                                );
+                            if (!transition->Init("GAME_REDPYRAMIDZ", anim)) {
+                                transition->SetObjectFlags(
+                                    IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE)
+                                );
                             }
                         }
                     }
                 }
             }
-            PlayMovementSound(srcId);
-            return 0;
+            PlayMovementSound(kind);
+            return false;
         }
 
         default:
-            return 0;
+            return false;
 
         case TILEKIND_GREENPYRAMID_DOWN:
         case TILEKIND_GREENPYRAMID_UP: {
-            key = "GAME_GREENPYRAMIDZ";
-            if (srcId == TILEKIND_GREENPYRAMID_UP) {
+            imageSet = "GAME_GREENPYRAMIDZ";
+            if (kind == TILEKIND_GREENPYRAMID_UP) {
                 anim = "GAME_PYRAMIDUP";
             } else {
                 anim = "GAME_PYRAMIDDOWN";
             }
-            TileCollisionKind now =
-                LookupTileOriginCollisionDirect(world->GetLevel(), m_tileX, m_tileY);
-            if (now == TILEKIND_GREENPYRAMID_UP) {
-                SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, 0xfb);
+            if (LookupTileOriginCollisionDirect(world->GetLevel(), m_tileX, m_tileY)
+                == TILEKIND_GREENPYRAMID_UP) {
+                SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, IDX(PYRAMIDTILE_GREEN_UP));
             } else {
-                SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, 0xfc);
+                SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, IDX(PYRAMIDTILE_GREEN_DOWN));
             }
             break;
         }
         case TILEKIND_PURPLEPYRAMID_DOWN:
         case TILEKIND_PURPLEPYRAMID_UP: {
-            key = "GAME_PURPLEPYRAMIDZ";
-            if (srcId == TILEKIND_PURPLEPYRAMID_UP) {
+            imageSet = "GAME_PURPLEPYRAMIDZ";
+            if (kind == TILEKIND_PURPLEPYRAMID_UP) {
                 anim = "GAME_PYRAMIDUP";
             } else {
                 anim = "GAME_PYRAMIDDOWN";
             }
-            TileCollisionKind now =
-                LookupTileOriginCollisionDirect(world->GetLevel(), m_tileX, m_tileY);
-            if (now == TILEKIND_PURPLEPYRAMID_UP) {
-                SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, 0xff);
+            if (LookupTileOriginCollisionDirect(world->GetLevel(), m_tileX, m_tileY)
+                == TILEKIND_PURPLEPYRAMID_UP) {
+                SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, IDX(PYRAMIDTILE_PURPLE_UP));
             } else {
-                SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, 0x100);
+                SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, IDX(PYRAMIDTILE_PURPLE_DOWN));
             }
             break;
         }
         case TILEKIND_ORANGEPYRAMID_DOWN:
         case TILEKIND_ORANGEPYRAMID_UP: {
-            key = "GAME_ORANGEPYRAMIDZ";
-            if (srcId == TILEKIND_ORANGEPYRAMID_UP) {
+            imageSet = "GAME_ORANGEPYRAMIDZ";
+            if (kind == TILEKIND_ORANGEPYRAMID_UP) {
                 anim = "GAME_PYRAMIDUP";
             } else {
                 anim = "GAME_PYRAMIDDOWN";
             }
-            TileCollisionKind now =
-                LookupTileOriginCollisionDirect(world->GetLevel(), m_tileX, m_tileY);
-            if (now == TILEKIND_ORANGEPYRAMID_UP) {
-                SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, 0xf7);
+            if (LookupTileOriginCollisionDirect(world->GetLevel(), m_tileX, m_tileY)
+                == TILEKIND_ORANGEPYRAMID_UP) {
+                SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, IDX(PYRAMIDTILE_ORANGE_UP));
             } else {
-                SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, 0xf8);
+                SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, IDX(PYRAMIDTILE_ORANGE_DOWN));
             }
             break;
         }
         case TILEKIND_BLACKPYRAMID_DOWN:
         case TILEKIND_BLACKPYRAMID_UP: {
-            key = "GAME_BLACKPYRAMIDZ";
-            if (srcId == TILEKIND_BLACKPYRAMID_UP) {
+            imageSet = "GAME_BLACKPYRAMIDZ";
+            if (kind == TILEKIND_BLACKPYRAMID_UP) {
                 anim = "GAME_PYRAMIDUP";
             } else {
                 anim = "GAME_PYRAMIDDOWN";
@@ -448,18 +399,18 @@ i32 CTileTriggerLogic::Tick() {
             i32 tx = m_tileX;
             CGruntzMgr* reg = g_gameReg;
             if (now == TILEKIND_BLACKPYRAMID_UP) {
-                reg->m_world->GetLevel()->m_mainPlane->SetCell(tx, ty, 0xf9);
-                reg->GetTileGrid()->ComputeCellFlags(tx, ty, 0xf9);
+                reg->m_world->GetLevel()->m_mainPlane->SetCell(tx, ty, IDX(PYRAMIDTILE_BLACK_UP));
+                reg->GetTileGrid()->ComputeCellFlags(tx, ty, IDX(PYRAMIDTILE_BLACK_UP));
             } else {
-                reg->m_world->GetLevel()->m_mainPlane->SetCell(tx, ty, 0xfa);
-                reg->GetTileGrid()->ComputeCellFlags(tx, ty, 0xfa);
+                reg->m_world->GetLevel()->m_mainPlane->SetCell(tx, ty, IDX(PYRAMIDTILE_BLACK_DOWN));
+                reg->GetTileGrid()->ComputeCellFlags(tx, ty, IDX(PYRAMIDTILE_BLACK_DOWN));
             }
             break;
         }
         case TILEKIND_WHITEPYRAMID_DOWN:
         case TILEKIND_WHITEPYRAMID_UP: {
-            key = "GAME_WHITEPYRAMIDZ";
-            if (srcId == TILEKIND_WHITEPYRAMID_UP) {
+            imageSet = "GAME_WHITEPYRAMIDZ";
+            if (kind == TILEKIND_WHITEPYRAMID_UP) {
                 anim = "GAME_PYRAMIDUP";
             } else {
                 anim = "GAME_PYRAMIDDOWN";
@@ -469,18 +420,18 @@ i32 CTileTriggerLogic::Tick() {
             i32 tx = m_tileX;
             CGruntzMgr* reg = g_gameReg;
             if (now == TILEKIND_WHITEPYRAMID_UP) {
-                reg->m_world->GetLevel()->m_mainPlane->SetCell(tx, ty, 0xf5);
-                reg->GetTileGrid()->ComputeCellFlags(tx, ty, 0xf5);
+                reg->m_world->GetLevel()->m_mainPlane->SetCell(tx, ty, IDX(PYRAMIDTILE_WHITE_UP));
+                reg->GetTileGrid()->ComputeCellFlags(tx, ty, IDX(PYRAMIDTILE_WHITE_UP));
             } else {
-                reg->m_world->GetLevel()->m_mainPlane->SetCell(tx, ty, 0xf6);
-                reg->GetTileGrid()->ComputeCellFlags(tx, ty, 0xf6);
+                reg->m_world->GetLevel()->m_mainPlane->SetCell(tx, ty, IDX(PYRAMIDTILE_WHITE_DOWN));
+                reg->GetTileGrid()->ComputeCellFlags(tx, ty, IDX(PYRAMIDTILE_WHITE_DOWN));
             }
             break;
         }
         case TILEKIND_CHECKPOINTPYRAMID_DOWN:
         case TILEKIND_CHECKPOINTPYRAMID_UP: {
-            key = "GAME_CHECKPOINTPYRAMIDZ";
-            if (srcId == TILEKIND_CHECKPOINTPYRAMID_UP) {
+            imageSet = "GAME_CHECKPOINTPYRAMIDZ";
+            if (kind == TILEKIND_CHECKPOINTPYRAMID_UP) {
                 anim = "GAME_PYRAMIDUP";
             } else {
                 anim = "GAME_PYRAMIDDOWN";
@@ -490,18 +441,20 @@ i32 CTileTriggerLogic::Tick() {
             i32 tx = m_tileX;
             CGruntzMgr* reg = g_gameReg;
             if (now == TILEKIND_CHECKPOINTPYRAMID_UP) {
-                reg->m_world->GetLevel()->m_mainPlane->SetCell(tx, ty, 0xd5);
-                reg->GetTileGrid()->ComputeCellFlags(tx, ty, 0xd5);
+                reg->m_world->GetLevel()
+                    ->m_mainPlane->SetCell(tx, ty, IDX(PYRAMIDTILE_CHECKPOINT_UP));
+                reg->GetTileGrid()->ComputeCellFlags(tx, ty, IDX(PYRAMIDTILE_CHECKPOINT_UP));
             } else {
-                reg->m_world->GetLevel()->m_mainPlane->SetCell(tx, ty, 0xd6);
-                reg->GetTileGrid()->ComputeCellFlags(tx, ty, 0xd6);
+                reg->m_world->GetLevel()
+                    ->m_mainPlane->SetCell(tx, ty, IDX(PYRAMIDTILE_CHECKPOINT_DOWN));
+                reg->GetTileGrid()->ComputeCellFlags(tx, ty, IDX(PYRAMIDTILE_CHECKPOINT_DOWN));
             }
             break;
         }
         case TILEKIND_WATERBRIDGE_DOWN:
         case TILEKIND_WATERBRIDGE_UP: {
-            key = "LEVEL_WATERBRIDGE";
-            if (srcId == TILEKIND_WATERBRIDGE_UP) {
+            imageSet = "LEVEL_WATERBRIDGE";
+            if (kind == TILEKIND_WATERBRIDGE_UP) {
                 anim = "LEVEL_BRIDGEUP";
             } else {
                 anim = "LEVEL_BRIDGEDOWN";
@@ -521,8 +474,8 @@ i32 CTileTriggerLogic::Tick() {
         }
         case TILEKIND_DEATHBRIDGE_DOWN:
         case TILEKIND_DEATHBRIDGE_UP: {
-            key = "LEVEL_DEATHBRIDGE";
-            if (srcId == TILEKIND_DEATHBRIDGE_UP) {
+            imageSet = "LEVEL_DEATHBRIDGE";
+            if (kind == TILEKIND_DEATHBRIDGE_UP) {
                 anim = "LEVEL_BRIDGEUP";
             } else {
                 anim = "LEVEL_BRIDGEDOWN";
@@ -543,8 +496,8 @@ i32 CTileTriggerLogic::Tick() {
 
         case TILEKIND_TOGGLEWATERBRIDGE_DOWN:
         case TILEKIND_TOGGLEWATERBRIDGE_UP: {
-            key = "LEVEL_TOGGLEWATERBRIDGE";
-            if (srcId == TILEKIND_TOGGLEWATERBRIDGE_UP) {
+            imageSet = "LEVEL_TOGGLEWATERBRIDGE";
+            if (kind == TILEKIND_TOGGLEWATERBRIDGE_UP) {
                 anim = "LEVEL_BRIDGEUP";
             } else {
                 anim = "LEVEL_BRIDGEDOWN";
@@ -558,8 +511,8 @@ i32 CTileTriggerLogic::Tick() {
         }
         case TILEKIND_TOGGLEDEATHBRIDGE_DOWN:
         case TILEKIND_TOGGLEDEATHBRIDGE_UP: {
-            key = "LEVEL_TOGGLEDEATHBRIDGE";
-            if (srcId == TILEKIND_TOGGLEDEATHBRIDGE_UP) {
+            imageSet = "LEVEL_TOGGLEDEATHBRIDGE";
+            if (kind == TILEKIND_TOGGLEDEATHBRIDGE_UP) {
                 anim = "LEVEL_BRIDGEUP";
             } else {
                 anim = "LEVEL_BRIDGEDOWN";
@@ -573,13 +526,13 @@ i32 CTileTriggerLogic::Tick() {
         }
 
         case TILEKIND_CRUMBLEWATERBRIDGE: {
-            key = "LEVEL_CRUMBLEWATERBRIDGE";
+            imageSet = "LEVEL_CRUMBLEWATERBRIDGE";
             anim = "LEVEL_CRUMBLEBRIDGE";
             g_gameReg->SetTileHandle(m_tileX, m_tileY, m_tileToken);
             break;
         }
         case TILEKIND_CRUMBLEDEATHBRIDGE: {
-            key = "LEVEL_CRUMBLEDEATHBRIDGE";
+            imageSet = "LEVEL_CRUMBLEDEATHBRIDGE";
             anim = "LEVEL_CRUMBLEBRIDGE";
             g_gameReg->SetTileHandle(m_tileX, m_tileY, m_tileToken);
             break;
@@ -587,16 +540,12 @@ i32 CTileTriggerLogic::Tick() {
     }
 
     if (trans != NULL) {
-        if (trans->Init(
-                static_cast<const char*>(key),
-                static_cast<const char*>(anim)
-            )
-            == 0) {
+        if (!trans->Init(imageSet, anim)) {
             trans->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         }
     }
-    PlayMovementSound(srcId);
-    return 1;
+    PlayMovementSound(kind);
+    return true;
 }
 
 RVA(0x00111ec0, 0x37)
@@ -608,81 +557,73 @@ RVA(0x00111f10, 0x12)
 CTileMultiTriggerSwitchLogic::CTileMultiTriggerSwitchLogic() {}
 
 RVA(0x00111f40, 0xc4)
-i32 CTileTriggerSwitchLogic::AreMultiSwitchLinksActive() {
+b32 CTileTriggerSwitchLogic::AreMultiSwitchLinksActive() {
     if (m_active == false) {
-        return 0;
+        return false;
     }
 
-    POSITION pos = m_owner->GetIdleHeadPosition();
     b32 found = false;
-
-    CTileTriggerLogic* child;
-    while (pos != NULL) {
-        if (found != false) {
-            break;
-        }
-        child = m_owner->GetNextIdleLogic(pos);
-        if (child != NULL && child->HasLinkKey(m_cellKey) != 0) {
+    CTileTriggerLogic* trigger;
+    POSITION pos = m_owner->GetIdleHeadPosition();
+    while (pos != NULL && found == false) {
+        trigger = m_owner->GetNextIdleLogic(pos);
+        if (trigger != NULL && trigger->HasLinkKey(m_cellKey)) {
             found = true;
         }
     }
     if (found == false) {
         g_gameReg->ReportError(IDX(TRIGERR_LINK_BROKEN), IDX(TRIGSITE_LINKSB_NO_OWNER));
-        return 0;
+        return false;
     }
 
-    for (i32 i = 0; i < 24; i++) {
-        i32 key = child->GetLinkKeys()[i];
+    for (i32 i = 0; i < TILE_TRIGGER_SWITCH_MAX; i++) {
+        i32 key = trigger->GetLinkKeys()[i];
         if (key == 0) {
-            return 1;
+            return true;
         }
-        CTileTriggerSwitchLogic* c = m_owner->FindSwitchLogic(key, TRIGID_MULTI_SWITCH_3);
-        if (c == NULL) {
+        CTileTriggerSwitchLogic* other = m_owner->FindSwitchLogic(key, TRIGID_MULTI_SWITCH_3);
+        if (other == NULL) {
             g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), IDX(TRIGSITE_LINKSB_KEY_MISS));
-            return 0;
+            return false;
         }
-        if (c->m_active == false) {
-            return 0;
+        if (other->m_active == false) {
+            return false;
         }
     }
-    return 0;
+    return false;
 }
 
 RVA(0x00112050, 0x12)
 CTileExclusiveTriggerSwitchLogic::CTileExclusiveTriggerSwitchLogic() {}
 
 RVA(0x00112080, 0x138)
-i32 CTileExclusiveTriggerSwitchLogic::SwitchDown() {
-
+b32 CTileExclusiveTriggerSwitchLogic::SwitchDown() {
     b32 done = false;
-    i32 counter = 0;
+    i32 toggledCount = 0;
     CTileTriggerSwitchLogic::SwitchDown();
     i32 i = 0;
-    while (done == false) {
-        if (i >= 0x18) {
-            return 1;
-        }
-        CTileTriggerSwitchLogic* node =
+    while (done == false && i < TILE_TRIGGER_SWITCH_MAX) {
+        CTileTriggerSwitchLogic* other =
             m_owner->FindSwitchLogic(m_linkedSwitchKeys[i], TRIGID_EXCLUSIVE_SWITCH_4);
-        if (node == NULL) {
+        if (other == NULL) {
             g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), IDX(TRIGSITE_BCAST_KEY_MISS));
-            return 0;
+            return false;
         }
-        if (node->GetCellKey() != m_cellKey && node->m_active != false) {
-            node->SwitchUp();
-            b32 any = false;
+        if (other->GetCellKey() != m_cellKey && other->m_active != false) {
+            other->SwitchUp();
+            b32 found = false;
             POSITION pos = m_owner->GetIdleHeadPosition();
             while (pos != NULL) {
-                CTileTriggerLogic* o = m_owner->GetNextIdleLogic(pos);
-                if (o != NULL && o->HasLinkKey(node->GetCellKey())) {
-                    o->Tick();
-                    counter++;
-                    any = true;
+                CTileTriggerLogic* trigger = m_owner->GetNextIdleLogic(pos);
+                if (trigger != NULL && trigger->HasLinkKey(other->GetCellKey())) {
+                    trigger->Tick();
+                    toggledCount++;
+                    found = true;
                 }
             }
-            if (any == false) {
+            if (found == false) {
                 g_gameReg->ReportError(IDX(TRIGERR_LINK_BROKEN), IDX(TRIGSITE_BCAST_NO_CLAIM));
-                return 0;
+                return false;
             }
         }
         i++;
@@ -690,7 +631,7 @@ i32 CTileExclusiveTriggerSwitchLogic::SwitchDown() {
             done = true;
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00112210, 0x12)
@@ -703,71 +644,55 @@ RVA(0x00112270, 0x12)
 CTileTimeTriggerLogic::CTileTimeTriggerLogic() {}
 
 RVA(0x001122a0, 0x241)
-i32 CGiantRockLogic::BreakRock() {
+b32 CGiantRockLogic::BreakRock() {
+    CGameWorld* world = g_gameReg->World();
 
-    CGameWorld* gameMgr = g_gameReg->World();
-
-    i32 inRect = 0;
-    POINT pt;
-    SET_POINT_COMPONENTS(
-        pt,
-        (m_tileX << TILE_SHIFT_PX) + TILE_HALF_PX,
-        (m_tileY << TILE_SHIFT_PX) + TILE_HALF_PX
-    );
+    b32 visible = false;
+    CPoint pt((m_tileX << TILE_SHIFT_PX) + TILE_HALF_PX, (m_tileY << TILE_SHIFT_PX) + TILE_HALF_PX);
     if (PtInRect(g_gameReg->GetViewBounds(), pt)) {
-        inRect = 1;
+        visible = true;
     }
 
-    for (i32 j = 0; j <= 2; j++) {
-        for (i32 i = 0; i <= 2; i++) {
-            i32 value = m_replacementTiles[j * 3 + i];
-            i32 py = j + m_tileY - 1;
-            i32 px = i + m_tileX - 1;
-            CGruntzMgr* reg = g_gameReg;
-            SetMainPlaneTile(reg, px, py, value);
-            i32 sx = ((i + m_tileX) << TILE_SHIFT_PX) - 0x10;
-            i32 sy = ((j + m_tileY) << TILE_SHIFT_PX) - 0x10;
-            if (inRect) {
-                CreateParticlez(
-                    gameMgr->ChildGroup(),
-                    sx,
-                    sy,
-                    "LEVEL_ROCKBREAK",
-                    "LEVEL_ROCKBREAK"
-                );
+    for (i32 row = 0; row <= 2; row++) {
+        for (i32 col = 0; col <= 2; col++) {
+            i32 tile = m_replacementTiles[row * 3 + col];
+            SetMainPlaneTile(g_gameReg, col + m_tileX - 1, row + m_tileY - 1, tile);
+            i32 x = ((col + m_tileX) << TILE_SHIFT_PX) - TILE_HALF_PX;
+            i32 y = ((row + m_tileY) << TILE_SHIFT_PX) - TILE_HALF_PX;
+            if (visible) {
+                CreateParticlez(world->ChildGroup(), x, y, "LEVEL_ROCKBREAK", "LEVEL_ROCKBREAK");
             }
         }
     }
 
-    DECLARE_TILE_CENTER_PIXEL_PAIR(cx, cy, m_tileX, m_tileY)
+    DECLARE_TILE_CENTER_PIXEL_PAIR(x, y, m_tileX, m_tileY)
     g_gameReg->GetTriggerMgr()
-        ->SpawnPickup(m_pickupType, cx, cy, static_cast<i32>(m_dutyOffSpan), 1, 0);
+        ->SpawnPickup(m_pickupType, x, y, static_cast<i32>(m_dutyOffSpan), 1, 0);
 
     if (m_textId != 0) {
-        CGameObject* txt = g_gameReg->World()->ChildGroup()->CreateSprite(
+        CGameObject* text = g_gameReg->World()->ChildGroup()->CreateSprite(
             0,
-            cx,
-            cy,
+            x,
+            y,
             SORTKEY_INGAME_INFO,
             "InGameText",
             WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
         );
-        if (txt == NULL) {
-            return 0;
+        if (text == NULL) {
+            return false;
         }
-        txt->SetSmarts(m_textId);
+        text->SetSmarts(m_textId);
     }
 
-    DECLARE_TILE_CENTER_PIXEL_PAIR_Y_FIRST(by, bx, m_tileY, m_tileX)
-    if (!::PtInRect(g_gameReg->GetViewBounds(), bx, by)) {
-        return 0;
+    DECLARE_TILE_CENTER_PIXEL_PAIR_Y_FIRST(cueY, cueX, m_tileY, m_tileX)
+    if (::PtInRect(g_gameReg->GetViewBounds(), cueX, cueY)) {
+        PlayRegistryCueIfElapsed(g_gameReg->World()->SoundRegistry(), "LEVEL_ROCKBREAK");
     }
-    PlayRegistryCueIfElapsed(g_gameReg->World()->SoundRegistry(), "LEVEL_ROCKBREAK");
-    return 0;
+    return false;
 }
 
 RVA(0x00112590, 0x166)
-i32 CCoveredPowerupLogic::UncoverPickup(TileCollisionKind tileKind) {
+b32 CCoveredPowerupLogic::UncoverPickup(TileCollisionKind tileKind) {
     if (m_tileToken != 0) {
         SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, m_tileToken);
     } else {
@@ -779,11 +704,11 @@ i32 CCoveredPowerupLogic::UncoverPickup(TileCollisionKind tileKind) {
                 break;
             }
             case TILEKIND_GAUNTLET_ROCK_B: {
-                SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, 0x5b);
+                SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, IDX(ROCKTILE_B_BROKEN));
                 break;
             }
             case TILEKIND_GAUNTLET_ROCK_A: {
-                SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, 0x5a);
+                SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, IDX(ROCKTILE_A_BROKEN));
                 break;
             }
             default:
@@ -803,11 +728,11 @@ i32 CCoveredPowerupLogic::UncoverPickup(TileCollisionKind tileKind) {
             WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
         );
         if (rec == NULL) {
-            return 0;
+            return false;
         }
         rec->SetSmarts(GetTextId());
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00112760, 0x12)
@@ -823,90 +748,78 @@ RVA(0x001127f0, 0x12)
 CCheckpointTriggerSwitchLogic::CCheckpointTriggerSwitchLogic() {}
 
 RVA(0x00112820, 0xc)
-i32 CTileSecretTriggerSwitchLogic::SwitchDown() {
-    return CTileTriggerSwitchLogic::SwitchDown() != 0;
+b32 CTileSecretTriggerSwitchLogic::SwitchDown() {
+    return CTileTriggerSwitchLogic::SwitchDown() != false;
 }
 
 RVA(0x00112840, 0xc)
-i32 CTileTimeTriggerSwitchLogic::SwitchDown() {
-    return CTileTriggerSwitchLogic::SwitchDown() != 0;
+b32 CTileTimeTriggerSwitchLogic::SwitchDown() {
+    return CTileTriggerSwitchLogic::SwitchDown() != false;
 }
 
 RVA(0x00112860, 0xc)
-i32 CTileTimeTriggerSwitchLogic::SwitchUp() {
-    return CTileTriggerSwitchLogic::SwitchUp() != 0;
+b32 CTileTimeTriggerSwitchLogic::SwitchUp() {
+    return CTileTriggerSwitchLogic::SwitchUp() != false;
 }
 
 RVA(0x00112880, 0x12)
-void CTileTriggerLogic::StartTimedSequence() {
+b32 CTileTriggerLogic::StartTimedSequence() {
     m_startClock = g_frameTime;
-    m_owner->ActivateTimedLogic(this);
+    return m_owner->ActivateTimedLogic(this);
 }
 
 RVA(0x001128b0, 0x88)
-i32 CTileSecretTriggerLogic::Tick() {
+b32 CTileSecretTriggerLogic::Tick() {
     i32 oldTile = m_tileToken;
     if (oldTile == 0) {
-        g_gameReg->ReportError(IDX(IDS_DEFAULT_ERROR), 0x451);
-        return 0;
+        g_gameReg->ReportError(IDX(IDS_DEFAULT_ERROR), IDX(TRIGSITE_SECRET_NO_TILE));
+        return false;
     }
     CLevelPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
     i32 tile = plane->m_tileHandles[plane->m_tileRowOffsets[m_tileY] + m_tileX];
     SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, oldTile);
     m_tileToken = tile;
-    return 1;
+    return true;
 }
 
 RVA(0x00112970, 0xad)
 i32 CTileTriggerLogic::UpdateTimedSequence(i32 unusedFrameDelta) {
     u32 elapsed = g_frameTime - m_startClock;
-    if (elapsed <= m_leadInSpan) {
-        goto ret1;
-    }
-    elapsed -= m_leadInSpan;
-    {
+    if (elapsed > m_leadInSpan) {
+        elapsed -= m_leadInSpan;
         if (elapsed > m_dutyOnSpan + m_dutyOffSpan) {
             if (m_typeTag == TRIGID_TILE_TRIGGER_24) {
                 Tick();
-                return 0;
+                return TIMED_SEQUENCE_DONE;
             }
             if (m_typeTag != TRIGID_TIME_TRIGGER_23) {
-
                 if (m_dutyOn == true) {
                     Tick();
                 }
-                return -1;
+                return TIMED_SEQUENCE_IDLE;
             }
         }
-        u32 rem = elapsed % (m_dutyOnSpan + m_dutyOffSpan);
-        if (rem < m_dutyOnSpan) {
-            if (m_dutyOn != false) {
-                goto ret1;
+        if (elapsed % (m_dutyOnSpan + m_dutyOffSpan) < m_dutyOnSpan) {
+            if (m_dutyOn == false) {
+                Tick();
+                m_dutyOn = true;
+                if (m_typeTag == TRIGID_TILE_TRIGGER_24) {
+                    return TIMED_SEQUENCE_DONE;
+                }
             }
+        } else if (m_dutyOn == true) {
             Tick();
-            m_dutyOn = true;
-            if (m_typeTag != TRIGID_TILE_TRIGGER_24) {
-                goto ret1;
+            m_dutyOn = false;
+            if (m_typeTag != TRIGID_TIME_TRIGGER_23) {
+                return TIMED_SEQUENCE_IDLE;
             }
-            return 0;
-        }
-        if (m_dutyOn != true) {
-            goto ret1;
-        }
-        Tick();
-        m_dutyOn = false;
-
-        if (m_typeTag != TRIGID_TIME_TRIGGER_23) {
-            return -1;
         }
     }
-ret1:
-    return 1;
+    return TIMED_SEQUENCE_RUNNING;
 }
 
 RVA(0x00112a50, 0xdd)
-
-i32 CCheckpointTriggerSwitchLogic::BuildSmall(
+b32 CCheckpointTriggerSwitchLogic::BuildSmall(
     CTileTriggerContainer* owner,
     TrigLogicId typeId,
     i32 tileX,
@@ -917,20 +830,22 @@ i32 CCheckpointTriggerSwitchLogic::BuildSmall(
     i32 damageParam,
     i32 requiredPickupType
 ) {
-    b32 ok;
-    if (m_initialized != false) {
-        ok = false;
-    } else if (typeId == TRIGID_EXCLUSIVE_SWITCH_4 && rect[0].left == 0) {
-        ok = false;
-    } else {
-        memcpy(m_linkedSwitchKeys, rect, sizeof(m_linkedSwitchKeys));
-        ok = Setup(owner, typeId, tileX, tileY, cellKey, active, damageParam, requiredPickupType);
-    }
-    if (ok == false) {
-        return 0;
+    if (CTileTriggerSwitchLogic::BuildSmall(
+            owner,
+            typeId,
+            tileX,
+            tileY,
+            cellKey,
+            rect,
+            active,
+            damageParam,
+            requiredPickupType
+        )
+        == false) {
+        return false;
     }
     DECLARE_TILE_CENTER_PIXEL_PAIR(px, py, tileX, tileY)
-    if (requiredPickupType != 0) {
+    if (requiredPickupType != IDX(PICKUP_NONE)) {
         CWwdSpriteObject* spr = g_gameReg->World()->ChildGroup()->CreateSprite(
             0,
             px,
@@ -939,75 +854,71 @@ i32 CCheckpointTriggerSwitchLogic::BuildSmall(
             "BehindCandy",
             WWD_GAME_OBJECT_FLAGS_WORLD_SPACE_NO_HIT
         );
-        if (!spr) {
-            return 0;
+        if (spr == NULL) {
+            return false;
         }
         spr->GetLogicRecord()->Dispatch(spr);
         spr->SetImageFrameByName("GAME_STATUSBAR_TABZ_STATZTAB_SMALLICONZ", requiredPickupType);
         if (spr->GetFrameImage() == NULL) {
-            return 0;
+            return false;
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00112b70, 0x5a)
-i32 CCheckpointTriggerSwitchLogic::SwitchDown() {
+b32 CCheckpointTriggerSwitchLogic::SwitchDown() {
     CLevelPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
     i32 tile = plane->m_tileHandles[plane->m_tileRowOffsets[m_tileY] + m_tileX] + 1;
     SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, tile);
     m_active = true;
-    return 1;
+    return true;
 }
 
 RVA(0x00112bf0, 0x5e)
-i32 CCheckpointTriggerSwitchLogic::SwitchUp() {
+b32 CCheckpointTriggerSwitchLogic::SwitchUp() {
     CLevelPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
     i32 tile = plane->m_tileHandles[plane->m_tileRowOffsets[m_tileY] + m_tileX] - 1;
     SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, tile);
     m_active = false;
-    return 1;
+    return true;
 }
 
 RVA(0x00112c70, 0xc4)
-i32 CTileTriggerSwitchLogic::AreCheckpointSwitchLinksActive() {
+b32 CTileTriggerSwitchLogic::AreCheckpointSwitchLinksActive() {
     if (m_active == false) {
-        return 0;
+        return false;
     }
 
-    POSITION pos = m_owner->GetIdleHeadPosition();
     b32 found = false;
-
-    CTileTriggerLogic* child;
-    while (pos != NULL) {
-        if (found != false) {
-            break;
-        }
-        child = m_owner->GetNextIdleLogic(pos);
-        if (child != NULL && child->HasLinkKey(m_cellKey) != 0) {
+    CTileTriggerLogic* trigger;
+    POSITION pos = m_owner->GetIdleHeadPosition();
+    while (pos != NULL && found == false) {
+        trigger = m_owner->GetNextIdleLogic(pos);
+        if (trigger != NULL && trigger->HasLinkKey(m_cellKey)) {
             found = true;
         }
     }
     if (found == false) {
         g_gameReg->ReportError(IDX(TRIGERR_LINK_BROKEN), IDX(TRIGSITE_LINKS_NO_OWNER));
-        return 0;
+        return false;
     }
 
-    for (i32 i = 0; i < 24; i++) {
-        i32 key = child->GetLinkKeys()[i];
+    for (i32 i = 0; i < TILE_TRIGGER_SWITCH_MAX; i++) {
+        i32 key = trigger->GetLinkKeys()[i];
         if (key == 0) {
-            return 1;
+            return true;
         }
-        CTileTriggerSwitchLogic* c = m_owner->FindSwitchLogic(key, TRIGID_CHECKPOINT_SWITCH_8);
-        if (c == NULL) {
+        CTileTriggerSwitchLogic* other = m_owner->FindSwitchLogic(key, TRIGID_CHECKPOINT_SWITCH_8);
+        if (other == NULL) {
             g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), IDX(TRIGSITE_LINKS_KEY_MISS));
-            return 0;
+            return false;
         }
-        if (c->m_active == false) {
-            return 0;
+        if (other->m_active == false) {
+            return false;
         }
     }
-    return 0;
+    return false;
 }
 
 RVA(0x00112d80, 0xa)
@@ -1016,17 +927,16 @@ CBrickStack::CBrickStack() {
 }
 
 RVA(0x00112da0, 0x100)
-i32 CBrickStack::SetBrickTile(BrickTileId code) {
-    m_brickTile = code;
-    if (IsRevealedToPlayer(g_curPlayer) == 0
-        && static_cast<u32>(IDX(code) - IDX(BRICKTILE_BROWN_1)) <= 0x1a) {
-        switch (code) {
+b32 CBrickStack::SetBrickTile(BrickTileId brickTile) {
+    m_brickTile = brickTile;
+    if (!IsRevealedToPlayer(g_curPlayer)) {
+        switch (brickTile) {
             case BRICKTILE_BROWN_1:
             case BRICKTILE_RED_1:
             case BRICKTILE_BLUE_1:
             case BRICKTILE_GOLD_1:
             case BRICKTILE_BLACK_1:
-                code = BRICKTILE_BROWN_1;
+                brickTile = BRICKTILE_BROWN_1;
                 break;
             case BRICKTILE_BROWN_2:
             case BRICKTILE_RED_2_LOW:
@@ -1037,7 +947,7 @@ i32 CBrickStack::SetBrickTile(BrickTileId code) {
             case BRICKTILE_GOLD_2_TOP:
             case BRICKTILE_BLACK_2_LOW:
             case BRICKTILE_BLACK_2_TOP:
-                code = BRICKTILE_BROWN_2;
+                brickTile = BRICKTILE_BROWN_2;
                 break;
             case BRICKTILE_BROWN_3:
             case BRICKTILE_RED_3_LOW:
@@ -1052,131 +962,130 @@ i32 CBrickStack::SetBrickTile(BrickTileId code) {
             case BRICKTILE_BLACK_3_LOW:
             case BRICKTILE_BLACK_3_MID:
             case BRICKTILE_BLACK_3_TOP:
-                code = BRICKTILE_BROWN_3;
+                brickTile = BRICKTILE_BROWN_3;
                 break;
         }
     }
 
     CLevelPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
-    if (plane->m_tileHandles[plane->m_tileRowOffsets[m_tileY] + m_tileX] == IDX(code)) {
-        return 0;
+    if (plane->m_tileHandles[plane->m_tileRowOffsets[m_tileY] + m_tileX] == IDX(brickTile)) {
+        return false;
     }
-    SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, IDX(code));
-    return 1;
+    SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, IDX(brickTile));
+    return true;
 }
 
 RVA(0x00112ee0, 0x42b)
-i32 CBrickStack::BreakTopBrick(CGrunt* grunt) {
-    BrickTileId newCode = m_brickTile;
-    i32 effect = 0;
+b32 CBrickStack::BreakTopBrick(CGrunt* grunt) {
+    BrickTileId newTile = m_brickTile;
+    BrickTileId brokenBrick = static_cast<BrickTileId>(0);
     switch (m_brickTile) {
         case BRICKTILE_RED_1:
-            effect = IDX(BRICKTILE_RED_1);
-            newCode = BRICKTILE_CLEARED;
+            brokenBrick = BRICKTILE_RED_1;
+            newTile = BRICKTILE_CLEARED;
             break;
         case BRICKTILE_BLUE_1:
-            effect = IDX(BRICKTILE_BLUE_1);
-            newCode = BRICKTILE_CLEARED;
+            brokenBrick = BRICKTILE_BLUE_1;
+            newTile = BRICKTILE_CLEARED;
             break;
         case BRICKTILE_GOLD_1:
-            effect = IDX(BRICKTILE_GOLD_1);
+            brokenBrick = BRICKTILE_GOLD_1;
             if (grunt != NULL) {
                 break;
             }
-            newCode = BRICKTILE_CLEARED;
+            newTile = BRICKTILE_CLEARED;
             break;
         case BRICKTILE_BLACK_1:
-            effect = IDX(BRICKTILE_BLACK_1);
+            brokenBrick = BRICKTILE_BLACK_1;
             // fall through
         case BRICKTILE_BROWN_1:
-            newCode = BRICKTILE_CLEARED;
+            newTile = BRICKTILE_CLEARED;
             break;
         case BRICKTILE_RED_2_TOP:
-            effect = IDX(BRICKTILE_RED_1);
-            newCode = BRICKTILE_BROWN_1;
+            brokenBrick = BRICKTILE_RED_1;
+            newTile = BRICKTILE_BROWN_1;
             break;
         case BRICKTILE_BLUE_2_TOP:
-            effect = IDX(BRICKTILE_BLUE_1);
-            newCode = BRICKTILE_BROWN_1;
+            brokenBrick = BRICKTILE_BLUE_1;
+            newTile = BRICKTILE_BROWN_1;
             break;
         case BRICKTILE_GOLD_2_TOP:
-            effect = IDX(BRICKTILE_GOLD_1);
+            brokenBrick = BRICKTILE_GOLD_1;
             if (grunt != NULL) {
                 break;
             }
-            newCode = BRICKTILE_BROWN_1;
+            newTile = BRICKTILE_BROWN_1;
             break;
         case BRICKTILE_BLACK_2_TOP:
-            effect = IDX(BRICKTILE_BLACK_1);
+            brokenBrick = BRICKTILE_BLACK_1;
             // fall through
         case BRICKTILE_BROWN_2:
-            newCode = BRICKTILE_BROWN_1;
+            newTile = BRICKTILE_BROWN_1;
             break;
         case BRICKTILE_RED_2_LOW:
-            newCode = BRICKTILE_RED_1;
+            newTile = BRICKTILE_RED_1;
             break;
         case BRICKTILE_BLUE_2_LOW:
-            newCode = BRICKTILE_BLUE_1;
+            newTile = BRICKTILE_BLUE_1;
             break;
         case BRICKTILE_GOLD_2_LOW:
-            newCode = BRICKTILE_GOLD_1;
+            newTile = BRICKTILE_GOLD_1;
             break;
         case BRICKTILE_BLACK_2_LOW:
-            newCode = BRICKTILE_BLACK_1;
+            newTile = BRICKTILE_BLACK_1;
             break;
         case BRICKTILE_RED_3_TOP:
-            effect = IDX(BRICKTILE_RED_1);
-            newCode = BRICKTILE_BROWN_2;
+            brokenBrick = BRICKTILE_RED_1;
+            newTile = BRICKTILE_BROWN_2;
             break;
         case BRICKTILE_BLUE_3_TOP:
-            effect = IDX(BRICKTILE_BLUE_1);
-            newCode = BRICKTILE_BROWN_2;
+            brokenBrick = BRICKTILE_BLUE_1;
+            newTile = BRICKTILE_BROWN_2;
             break;
         case BRICKTILE_GOLD_3_TOP:
-            effect = IDX(BRICKTILE_GOLD_1);
+            brokenBrick = BRICKTILE_GOLD_1;
             if (grunt != NULL) {
                 break;
             }
-            newCode = BRICKTILE_BROWN_2;
+            newTile = BRICKTILE_BROWN_2;
             break;
         case BRICKTILE_BLACK_3_TOP:
-            effect = IDX(BRICKTILE_BLACK_1);
+            brokenBrick = BRICKTILE_BLACK_1;
             // fall through
         case BRICKTILE_BROWN_3:
-            newCode = BRICKTILE_BROWN_2;
+            newTile = BRICKTILE_BROWN_2;
             break;
         case BRICKTILE_RED_3_LOW:
-            newCode = BRICKTILE_RED_2_LOW;
+            newTile = BRICKTILE_RED_2_LOW;
             break;
         case BRICKTILE_RED_3_MID:
-            newCode = BRICKTILE_RED_2_TOP;
+            newTile = BRICKTILE_RED_2_TOP;
             break;
         case BRICKTILE_BLUE_3_LOW:
-            newCode = BRICKTILE_BLUE_2_LOW;
+            newTile = BRICKTILE_BLUE_2_LOW;
             break;
         case BRICKTILE_BLUE_3_MID:
-            newCode = BRICKTILE_BLUE_2_TOP;
+            newTile = BRICKTILE_BLUE_2_TOP;
             break;
         case BRICKTILE_GOLD_3_LOW:
-            newCode = BRICKTILE_GOLD_2_LOW;
+            newTile = BRICKTILE_GOLD_2_LOW;
             break;
         case BRICKTILE_GOLD_3_MID:
-            newCode = BRICKTILE_GOLD_2_TOP;
+            newTile = BRICKTILE_GOLD_2_TOP;
             break;
         case BRICKTILE_BLACK_3_LOW:
-            newCode = BRICKTILE_BLACK_2_LOW;
+            newTile = BRICKTILE_BLACK_2_LOW;
             break;
         case BRICKTILE_BLACK_3_MID:
-            newCode = BRICKTILE_BLACK_2_TOP;
+            newTile = BRICKTILE_BLACK_2_TOP;
             break;
     }
 
-    BrickTileId brickEffect = static_cast<BrickTileId>(effect);
-    if (effect != 0 && grunt != NULL) {
-        if (brickEffect == BRICKTILE_RED_1) {
+    if (IDX(brokenBrick) != 0 && grunt != NULL) {
+        if (brokenBrick == BRICKTILE_RED_1) {
             grunt->ApplyPickup(PICKUP_NONE, 1, 0, 0);
             grunt->SetBusy(false);
-        } else if (brickEffect == BRICKTILE_BLUE_1) {
+        } else if (brokenBrick == BRICKTILE_BLUE_1) {
             g_gameReg->GetTriggerMgr()->ApplyGruntAreaEffect(
                 (m_tileX << TILE_SHIFT_PX) + TILE_HALF_PX,
                 (m_tileY << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -1184,30 +1093,29 @@ i32 CBrickStack::BreakTopBrick(CGrunt* grunt) {
                 GRUNT_AREA_EFFECT_TELEPORT,
                 -1
             );
-        } else if (brickEffect == BRICKTILE_GOLD_1) {
+        } else if (brokenBrick == BRICKTILE_GOLD_1) {
             CGruntzMgr* reg = g_gameReg;
             DECLARE_TILE_CENTER_PIXEL_PAIR(px, py, m_tileX, m_tileY)
             if (::PtInRect(reg->GetViewBounds(), px, py)
                 && reg->World()->SoundRegistry()->IsSilent() == false) {
-                SoundCue* snd = static_cast<SoundCue*>(
+                SoundCue* cue = static_cast<SoundCue*>(
                     reg->World()->SoundRegistry()->Lookup("GRUNTZ_NORMALGRUNT_IMPACTMM3")
                 );
-                if (snd != NULL) {
-                    snd->PlayIfElapsed(static_cast<i32>(g_soundVolumePercent), 0, 0, false);
+                if (cue != NULL) {
+                    cue->PlayIfElapsed(g_soundVolumePercent, 0, 0, false);
                 }
             }
             i32 slot = grunt->GetPlayerIndex();
             if (slot == IDX(PLAYER_SLOT_ALL)) {
-                i32* flags = m_revealedToPlayer;
-                for (i32 player = 0; player < 4; player++) {
-                    flags[player] = 1;
+                for (i32 player = 0; player < PLAYER_SLOT_COUNT; player++) {
+                    m_revealedToPlayer[player] = true;
                 }
             } else {
-                m_revealedToPlayer[slot] = 1;
+                m_revealedToPlayer[slot] = true;
             }
             SetBrickTile(m_brickTile);
-            return 0;
-        } else if (brickEffect == BRICKTILE_BLACK_1) {
+            return false;
+        } else if (brokenBrick == BRICKTILE_BLACK_1) {
             g_gameReg->GetTriggerMgr()->SpawnExplosion(
                 (m_tileX << TILE_SHIFT_PX) + TILE_HALF_PX,
                 (m_tileY << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -1230,7 +1138,7 @@ i32 CBrickStack::BreakTopBrick(CGrunt* grunt) {
         if (spr != NULL) {
             spr->SetAnimationByName("GAME_BRICKBREAK", 0);
 
-            switch (brickEffect) {
+            switch (brokenBrick) {
                 case BRICKTILE_RED_1:
                     spr->SetImageSetByName("GAME_REDBRICKBREAK");
                     break;
@@ -1253,15 +1161,15 @@ i32 CBrickStack::BreakTopBrick(CGrunt* grunt) {
         }
     }
 
-    if (newCode != m_brickTile) {
-        SetBrickTile(newCode);
+    if (newTile != m_brickTile) {
+        SetBrickTile(newTile);
     }
-    return newCode == BRICKTILE_CLEARED;
+    return newTile == BRICKTILE_CLEARED;
 }
 
 RVA(0x00113420, 0x358)
-i32 CBrickStack::AddTopBrick(PickupType toolId, PlayerSlot playerSlot) {
-    if (toolId == PICKUP_BROWNBRICK) {
+b32 CBrickStack::AddTopBrick(PickupType brick, PlayerSlot playerSlot) {
+    if (brick == PICKUP_BROWNBRICK) {
         switch (m_brickTile) {
             case BRICKTILE_BROWN_1:
                 m_brickTile = BRICKTILE_BROWN_2;
@@ -1306,9 +1214,9 @@ i32 CBrickStack::AddTopBrick(PickupType toolId, PlayerSlot playerSlot) {
                 m_brickTile = BRICKTILE_BLACK_3_MID;
                 break;
             default:
-                return 0;
+                return false;
         }
-    } else if (toolId == PICKUP_REDBRICK) {
+    } else if (brick == PICKUP_REDBRICK) {
         switch (m_brickTile) {
             case BRICKTILE_BROWN_1:
             case BRICKTILE_RED_1:
@@ -1329,9 +1237,9 @@ i32 CBrickStack::AddTopBrick(PickupType toolId, PlayerSlot playerSlot) {
                 m_brickTile = BRICKTILE_RED_3_TOP;
                 break;
             default:
-                return 0;
+                return false;
         }
-    } else if (toolId == PICKUP_BLUEBRICK) {
+    } else if (brick == PICKUP_BLUEBRICK) {
         switch (m_brickTile) {
             case BRICKTILE_BROWN_1:
             case BRICKTILE_RED_1:
@@ -1352,9 +1260,9 @@ i32 CBrickStack::AddTopBrick(PickupType toolId, PlayerSlot playerSlot) {
                 m_brickTile = BRICKTILE_BLUE_3_TOP;
                 break;
             default:
-                return 0;
+                return false;
         }
-    } else if (toolId == PICKUP_BLACKBRICK) {
+    } else if (brick == PICKUP_BLACKBRICK) {
         switch (m_brickTile) {
             case BRICKTILE_BROWN_1:
             case BRICKTILE_RED_1:
@@ -1375,9 +1283,9 @@ i32 CBrickStack::AddTopBrick(PickupType toolId, PlayerSlot playerSlot) {
                 m_brickTile = BRICKTILE_BLACK_3_TOP;
                 break;
             default:
-                return 0;
+                return false;
         }
-    } else if (toolId == PICKUP_GOLDBRICK) {
+    } else if (brick == PICKUP_GOLDBRICK) {
         switch (m_brickTile) {
             case BRICKTILE_BROWN_1:
             case BRICKTILE_RED_1:
@@ -1398,55 +1306,54 @@ i32 CBrickStack::AddTopBrick(PickupType toolId, PlayerSlot playerSlot) {
                 m_brickTile = BRICKTILE_GOLD_3_TOP;
                 break;
             default:
-                return 0;
+                return false;
         }
     }
 
-    i32* flags = m_revealedToPlayer;
-    memset(flags, 0, sizeof(m_revealedToPlayer));
+    memset(m_revealedToPlayer, 0, sizeof(m_revealedToPlayer));
     if (playerSlot == PLAYER_SLOT_ALL) {
-        for (i32 player = 0; player < 4; player++) {
-            flags[player] = 1;
+        for (i32 player = 0; player < PLAYER_SLOT_COUNT; player++) {
+            m_revealedToPlayer[player] = true;
         }
     } else {
-        m_revealedToPlayer[IDX(playerSlot)] = 1;
+        m_revealedToPlayer[IDX(playerSlot)] = true;
     }
     SetBrickTile(m_brickTile);
-    return 1;
+    return true;
 }
 
 RVA(0x00113860, 0x3b)
-i32 CTileTriggerSwitchLogic::SerializeDispatch(
+b32 CTileTriggerSwitchLogic::SerializeDispatch(
     CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
     i32 payload
 ) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
     switch (mode) {
         case SERIAL_SAVE:
             if (!SaveState(ar)) {
-                return 0;
+                return false;
             }
             break;
         case SERIAL_LOAD:
             if (!LoadState(ar)) {
-                return 0;
+                return false;
             }
             break;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x001138b0, 0xb4)
-i32 CTileTriggerSwitchLogic::SaveState(CFileMemBase* ar) {
+b32 CTileTriggerSwitchLogic::SaveState(CFileMemBase* ar) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
     if (g_gameReg->World() == NULL) {
-        return 0;
+        return false;
     }
     ar->Write(&m_tileX, sizeof(m_tileX));
     ar->Write(&m_tileY, sizeof(m_tileY));
@@ -1456,22 +1363,19 @@ i32 CTileTriggerSwitchLogic::SaveState(CFileMemBase* ar) {
     ar->Write(&m_reserved1c, sizeof(m_reserved1c));
     ar->Write(&m_initialized, sizeof(m_initialized));
     ar->Write(&m_requiredPickupType, sizeof(m_requiredPickupType));
-    i32* p = m_linkedSwitchKeys;
-    i32 n = 24;
-    do {
-        ar->Write(p, sizeof(*p));
-        p++;
-    } while (--n);
-    return 1;
+    for (i32 i = 0; i < TILE_TRIGGER_SWITCH_MAX; i++) {
+        ar->Write(&m_linkedSwitchKeys[i], sizeof(m_linkedSwitchKeys[i]));
+    }
+    return true;
 }
 
 RVA(0x001139a0, 0xb4)
-i32 CTileTriggerSwitchLogic::LoadState(CFileMemBase* s) {
+b32 CTileTriggerSwitchLogic::LoadState(CFileMemBase* s) {
     if (s == NULL) {
-        return 0;
+        return false;
     }
     if (g_gameReg->World() == NULL) {
-        return 0;
+        return false;
     }
     s->Read(&m_tileX, sizeof(m_tileX));
     s->Read(&m_tileY, sizeof(m_tileY));
@@ -1481,46 +1385,44 @@ i32 CTileTriggerSwitchLogic::LoadState(CFileMemBase* s) {
     s->Read(&m_reserved1c, sizeof(m_reserved1c));
     s->Read(&m_initialized, sizeof(m_initialized));
     s->Read(&m_requiredPickupType, sizeof(m_requiredPickupType));
-    i32* p = m_linkedSwitchKeys;
-    for (i32 i = 0; i < 24; i++) {
-        s->Read(p, sizeof(*p));
-        p++;
+    for (i32 i = 0; i < TILE_TRIGGER_SWITCH_MAX; i++) {
+        s->Read(&m_linkedSwitchKeys[i], sizeof(m_linkedSwitchKeys[i]));
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00113a90, 0x3b)
-i32 CTileTriggerLogic::SerializeDispatch(
+b32 CTileTriggerLogic::SerializeDispatch(
     CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
     i32 payload
 ) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
     switch (mode) {
         case SERIAL_SAVE:
-            if (Serialize(ar) == 0) {
-                return 0;
+            if (!Serialize(ar)) {
+                return false;
             }
             break;
         case SERIAL_LOAD:
-            if (Deserialize(ar) == 0) {
-                return 0;
+            if (!Deserialize(ar)) {
+                return false;
             }
             break;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00113ae0, 0xe8)
-i32 CTileTriggerLogic::Serialize(CFileMemBase* s) {
+b32 CTileTriggerLogic::Serialize(CFileMemBase* s) {
     if (s == NULL) {
-        return 0;
+        return false;
     }
     if (g_gameReg->World() == NULL) {
-        return 0;
+        return false;
     }
     s->Write(&m_tileX, sizeof(m_tileX));
     s->Write(&m_tileY, sizeof(m_tileY));
@@ -1534,21 +1436,19 @@ i32 CTileTriggerLogic::Serialize(CFileMemBase* s) {
     s->Write(&m_tileToken, sizeof(m_tileToken));
     s->Write(&m_dutyOn, sizeof(m_dutyOn));
     s->Write(&m_startClock, sizeof(m_startClock));
-    i32* p = m_linkKeys;
-    for (i32 i = 0; i < 24; i++) {
-        s->Write(p, sizeof(*p));
-        p++;
+    for (i32 i = 0; i < TILE_TRIGGER_SWITCH_MAX; i++) {
+        s->Write(&m_linkKeys[i], sizeof(m_linkKeys[i]));
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00113c10, 0xe8)
-i32 CTileTriggerLogic::Deserialize(CFileMemBase* s) {
+b32 CTileTriggerLogic::Deserialize(CFileMemBase* s) {
     if (s == NULL) {
-        return 0;
+        return false;
     }
     if (g_gameReg->World() == NULL) {
-        return 0;
+        return false;
     }
     s->Read(&m_tileX, sizeof(m_tileX));
     s->Read(&m_tileY, sizeof(m_tileY));
@@ -1562,49 +1462,47 @@ i32 CTileTriggerLogic::Deserialize(CFileMemBase* s) {
     s->Read(&m_tileToken, sizeof(m_tileToken));
     s->Read(&m_dutyOn, sizeof(m_dutyOn));
     s->Read(&m_startClock, sizeof(m_startClock));
-    i32* p = m_linkKeys;
-    for (i32 i = 0; i < 24; i++) {
-        s->Read(p, sizeof(*p));
-        p++;
+    for (i32 i = 0; i < TILE_TRIGGER_SWITCH_MAX; i++) {
+        s->Read(&m_linkKeys[i], sizeof(m_linkKeys[i]));
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00113d40, 0x6f)
-i32 CGiantRockLogic::SerializeDispatch(
+b32 CGiantRockLogic::SerializeDispatch(
     CFileMemBase* ar,
     SerialMode mode,
     LogicTypeId typeId,
     i32 payload
 ) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
-    if (CTileTriggerLogic::SerializeDispatch(ar, mode, typeId, payload) == 0) {
-        return 0;
+    if (!CTileTriggerLogic::SerializeDispatch(ar, mode, typeId, payload)) {
+        return false;
     }
     switch (mode) {
         case SERIAL_SAVE:
-            if (SaveRockFields(ar) == 0) {
-                return 0;
+            if (!SaveRockFields(ar)) {
+                return false;
             }
             break;
         case SERIAL_LOAD:
-            if (LoadRockFields(ar) == 0) {
-                return 0;
+            if (!LoadRockFields(ar)) {
+                return false;
             }
             break;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00113dd0, 0x7b)
-i32 CGiantRockLogic::SaveRockFields(CFileMemBase* s) {
+b32 CGiantRockLogic::SaveRockFields(CFileMemBase* s) {
     if (s == NULL) {
-        return 0;
+        return false;
     }
     if (g_gameReg->World() == NULL) {
-        return 0;
+        return false;
     }
     s->Write(&m_pickupType, sizeof(m_pickupType));
     s->Write(&m_textId, sizeof(m_textId));
@@ -1614,16 +1512,16 @@ i32 CGiantRockLogic::SaveRockFields(CFileMemBase* s) {
             s->Write(&m_replacementTiles[r * 3 + c], sizeof(m_replacementTiles[r * 3 + c]));
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00113e70, 0x7b)
-i32 CGiantRockLogic::LoadRockFields(CFileMemBase* s) {
+b32 CGiantRockLogic::LoadRockFields(CFileMemBase* s) {
     if (s == NULL) {
-        return 0;
+        return false;
     }
     if (g_gameReg->World() == NULL) {
-        return 0;
+        return false;
     }
     s->Read(&m_pickupType, sizeof(m_pickupType));
     s->Read(&m_textId, sizeof(m_textId));
@@ -1633,36 +1531,36 @@ i32 CGiantRockLogic::LoadRockFields(CFileMemBase* s) {
             s->Read(&m_replacementTiles[r * 3 + c], sizeof(m_replacementTiles[r * 3 + c]));
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00113f10, 0x3b)
-i32 CBrickStack::Serialize(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload) {
+b32 CBrickStack::Serialize(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
     switch (mode) {
         case SERIAL_SAVE:
-            if (SerializeFields(ar) == 0) {
-                return 0;
+            if (!SerializeFields(ar)) {
+                return false;
             }
             break;
         case SERIAL_LOAD:
-            if (DeserializeFields(ar) == 0) {
-                return 0;
+            if (!DeserializeFields(ar)) {
+                return false;
             }
             break;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00113f60, 0xa2)
-i32 CBrickStack::SerializeFields(CFileMemBase* ar) {
+b32 CBrickStack::SerializeFields(CFileMemBase* ar) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
     if (g_gameReg->World() == NULL) {
-        return 0;
+        return false;
     }
     ar->Write(&m_brickTile, sizeof(m_brickTile));
     ar->Write(&m_tileX, sizeof(m_tileX));
@@ -1673,16 +1571,16 @@ i32 CBrickStack::SerializeFields(CFileMemBase* ar) {
     ar->Write(&m_revealedToPlayer[1], sizeof(m_revealedToPlayer[1]));
     ar->Write(&m_revealedToPlayer[2], sizeof(m_revealedToPlayer[2]));
     ar->Write(&m_revealedToPlayer[3], sizeof(m_revealedToPlayer[3]));
-    return 1;
+    return true;
 }
 
 RVA(0x00114040, 0xa2)
-i32 CBrickStack::DeserializeFields(CFileMemBase* ar) {
+b32 CBrickStack::DeserializeFields(CFileMemBase* ar) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
     if (g_gameReg->World() == NULL) {
-        return 0;
+        return false;
     }
     ar->Read(&m_brickTile, sizeof(m_brickTile));
     ar->Read(&m_tileX, sizeof(m_tileX));
@@ -1693,29 +1591,10 @@ i32 CBrickStack::DeserializeFields(CFileMemBase* ar) {
     ar->Read(&m_revealedToPlayer[1], sizeof(m_revealedToPlayer[1]));
     ar->Read(&m_revealedToPlayer[2], sizeof(m_revealedToPlayer[2]));
     ar->Read(&m_revealedToPlayer[3], sizeof(m_revealedToPlayer[3]));
-    return 1;
+    return true;
 }
 
 RVA(0x00114120, 0x70)
 i32 SoundCueRegistry::PlayCueIfElapsed(const char* key) {
-    if (m_silentMode != false) {
-        return 0;
-    }
-    SoundCue* found = FindCue(key);
-    if (found == NULL) {
-        return 0;
-    }
-    b32 soundEnabled = g_soundEnabled;
-    i32 volumePercent = g_soundVolumePercent;
-    if (soundEnabled == false) {
-        return 0;
-    }
-    SoundCue* cue = found;
-
-    if (g_engineTimeMs - static_cast<u32>(cue->m_lastPlayTimeMs)
-        >= static_cast<u32>(cue->m_replayDelayMs)) {
-        cue->m_lastPlayTimeMs = g_engineTimeMs;
-        return cue->GetSound()->AcquireAndPlay(volumePercent, 0, 0, false);
-    }
-    return 0;
+    return PlayRegistryCueIfElapsed(this, key);
 }

@@ -379,10 +379,8 @@ i32 CCheckpointTrigger::Unset() {
         return 0;
     }
 
-    i32 occupant = g_gameReg->GetTileGrid()->OccupantAt(
-        pickedSwitch->GetTileX(),
-        pickedSwitch->GetTileY()
-    );
+    i32 occupant =
+        g_gameReg->GetTileGrid()->OccupantAt(pickedSwitch->GetTileX(), pickedSwitch->GetTileY());
     if (occupant == -1) {
         return 0;
     }
@@ -457,7 +455,11 @@ void CTileTriggerTransition::FireActivation(i32 id) {
 
 RVA(0x0010fe70, 0x18d)
 void CTileTriggerTransition::RegisterActs() {
-    REGISTER_ACT(CActRegPool<CTileTriggerTransition>::s_table, "A", &CTileTriggerTransition::UpdateTransitionAnimation);
+    REGISTER_ACT(
+        CActRegPool<CTileTriggerTransition>::s_table,
+        "A",
+        &CTileTriggerTransition::UpdateTransitionAnimation
+    );
 }
 
 RVA(0x00110070, 0x71)

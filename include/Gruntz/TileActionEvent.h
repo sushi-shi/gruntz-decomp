@@ -21,18 +21,18 @@ public:
         m_initialized = false;
     }
 
-    i32 Build(
+    b32 Build(
         CTileTriggerContainer* owner,
-        BrickTileId code,
+        BrickTileId brickTile,
         i32 tileX,
         i32 tileY,
         i32 cellKey,
         const RECT& revealedToPlayer
     ) {
         if (m_initialized != false) {
-            return 0;
+            return false;
         }
-        m_brickTile = code;
+        m_brickTile = brickTile;
         m_tileX = tileX;
         m_tileY = tileY;
         m_cellKey = cellKey;
@@ -42,11 +42,11 @@ public:
         m_revealedToPlayer[1] = revealedToPlayer.top;
         m_revealedToPlayer[2] = revealedToPlayer.right;
         m_revealedToPlayer[3] = revealedToPlayer.bottom;
-        SetBrickTile(code);
-        return 1;
+        SetBrickTile(brickTile);
+        return true;
     }
 
-    i32 IsRevealedToPlayer(i32 playerIndex) const {
+    b32 IsRevealedToPlayer(i32 playerIndex) const {
         return m_revealedToPlayer[playerIndex];
     }
 
@@ -54,36 +54,36 @@ public:
         return m_brickTile;
     }
 
-    i32 IsClaimCandidate(i32 playerIndex) const {
+    b32 IsClaimCandidate(i32 playerIndex) const {
         BrickTileId id = GetBrickTile();
-        i32 occ = IsRevealedToPlayer(playerIndex);
-        i32 special = 0;
-        if (occ == 0) {
-            special = 1;
+        b32 revealed = IsRevealedToPlayer(playerIndex);
+        b32 candidate = false;
+        if (revealed == false) {
+            candidate = true;
         }
-        if (occ != 0) {
+        if (revealed != false) {
             if (id == BRICKTILE_RED_1 || id == BRICKTILE_RED_2_TOP || id == BRICKTILE_RED_3_TOP
                 || id == BRICKTILE_BLACK_1 || id == BRICKTILE_BLACK_2_TOP
                 || id == BRICKTILE_BLACK_3_TOP || id == BRICKTILE_BLUE_1
                 || id == BRICKTILE_BLUE_2_TOP || id == BRICKTILE_BLUE_3_TOP
                 || id == BRICKTILE_BROWN_1 || id == BRICKTILE_BROWN_2 || id == BRICKTILE_BROWN_3) {
-                special = 1;
+                candidate = true;
             }
         }
-        return special;
+        return candidate;
     }
 
-    i32 SetBrickTile(BrickTileId code);
+    b32 SetBrickTile(BrickTileId brickTile);
 
-    i32 BreakTopBrick(CGrunt* grunt);
+    b32 BreakTopBrick(CGrunt* grunt);
 
-    i32 AddTopBrick(PickupType toolId, PlayerSlot playerSlot);
+    b32 AddTopBrick(PickupType brick, PlayerSlot playerSlot);
 
-    i32 Serialize(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    b32 Serialize(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
 
-    i32 DeserializeFields(CFileMemBase* ar);
+    b32 DeserializeFields(CFileMemBase* ar);
 
-    i32 SerializeFields(CFileMemBase* ar);
+    b32 SerializeFields(CFileMemBase* ar);
 
     BrickTileId m_brickTile;
     i32 m_tileX;
@@ -92,7 +92,7 @@ public:
     b32 m_initialized;
 
     CTileTriggerContainer* m_owner;
-    i32 m_revealedToPlayer[4];
+    b32 m_revealedToPlayer[PLAYER_SLOT_COUNT];
 };
 
 #endif // GRUNTZ_TILEACTIONEVENT_H

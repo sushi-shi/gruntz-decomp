@@ -7,7 +7,7 @@
 
 #include <string.h>
 
-__inline i32 CTileTriggerLogic::Build(
+__inline b32 CTileTriggerLogic::Build(
     CTileTriggerContainer* owner,
     TrigLogicId typeTag,
     i32 tileX,
@@ -20,7 +20,7 @@ __inline i32 CTileTriggerLogic::Build(
     i32 dutyOffSpan
 ) {
     if (m_initialized != false) {
-        return 0;
+        return false;
     }
     memcpy(m_linkKeys, rects, sizeof(m_linkKeys));
     return Setup(
@@ -36,7 +36,7 @@ __inline i32 CTileTriggerLogic::Build(
     );
 }
 
-__inline i32 CTileTriggerLogic::Setup(
+__inline b32 CTileTriggerLogic::Setup(
     CTileTriggerContainer* owner,
     TrigLogicId typeTag,
     i32 tileX,
@@ -48,7 +48,7 @@ __inline i32 CTileTriggerLogic::Setup(
     i32 dutyOffSpan
 ) {
     if (m_initialized != false) {
-        return 0;
+        return false;
     }
     m_tileY = tileY;
     m_tileX = tileX;
@@ -66,10 +66,10 @@ __inline i32 CTileTriggerLogic::Setup(
         m_dutyOffSpan = dutyOnSpan;
     }
     m_startClock = g_frameTime;
-    return 1;
+    return true;
 }
 
-__inline i32 CGiantRockLogic::Build(
+__inline b32 CGiantRockLogic::Build(
     CTileTriggerContainer* owner,
     i32 tileX,
     i32 tileY,
@@ -80,7 +80,7 @@ __inline i32 CGiantRockLogic::Build(
     i32 pickupFaceDirection
 ) {
     if (m_initialized != false) {
-        return 0;
+        return false;
     }
     memcpy(m_replacementTiles, replacementTiles, sizeof(m_replacementTiles));
     m_pickupType = pickupType;
@@ -99,7 +99,7 @@ __inline i32 CGiantRockLogic::Build(
     m_dutyOffSpan = 0;
     m_startClock = g_frameTime;
     m_dutyOffSpan = pickupFaceDirection;
-    return 1;
+    return true;
 }
 
 #endif // GRUNTZ_GRUNTZ_TILETRIGGERLOGICINLINE_H

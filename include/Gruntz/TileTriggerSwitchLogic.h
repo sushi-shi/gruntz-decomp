@@ -8,12 +8,13 @@
 #include <Gruntz/TileTriggerLogic.h>
 #include <Ints.h>
 
-class CTileTriggerLogic;
+#include <string.h>
+
 class CTileTriggerContainer;
 
 class CTileTriggerSwitchLogic {
 public:
-    virtual i32 Setup(
+    virtual b32 Setup(
         CTileTriggerContainer* owner,
         TrigLogicId typeId,
         i32 tileX,
@@ -24,7 +25,8 @@ public:
         i32 requiredPickupType
     );
 
-    virtual i32 BuildSmall(
+    RVA(0x00110460, 0x64)
+    virtual b32 BuildSmall(
         CTileTriggerContainer* owner,
         TrigLogicId typeId,
         i32 tileX,
@@ -34,9 +36,18 @@ public:
         b32 active,
         i32 damageParam,
         i32 requiredPickupType
-    );
-    virtual i32 SwitchDown();
-    virtual i32 SwitchUp();
+    ) {
+        if (m_initialized != false) {
+            return false;
+        }
+        if (typeId == TRIGID_EXCLUSIVE_SWITCH_4 && rect[0].left == 0) {
+            return false;
+        }
+        memcpy(m_linkedSwitchKeys, rect, sizeof(m_linkedSwitchKeys));
+        return Setup(owner, typeId, tileX, tileY, cellKey, active, damageParam, requiredPickupType);
+    }
+    virtual b32 SwitchDown();
+    virtual b32 SwitchUp();
 
     CTileTriggerSwitchLogic();
 
@@ -44,13 +55,12 @@ public:
         m_initialized = false;
     }
 
-    i32 AreMultiSwitchLinksActive();
-    i32 AreCheckpointSwitchLinksActive();
+    b32 AreMultiSwitchLinksActive();
+    b32 AreCheckpointSwitchLinksActive();
 
-    i32 SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
-    i32 SaveState(CFileMemBase* s);
-
-    i32 LoadState(CFileMemBase* s);
+    b32 SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    b32 SaveState(CFileMemBase* s);
+    b32 LoadState(CFileMemBase* s);
 
     i32 GetTileX() const {
         return m_tileX;
@@ -90,7 +100,7 @@ public:
 
     CTileTriggerContainer* m_owner;
     i32 m_requiredPickupType;
-    i32 m_linkedSwitchKeys[24];
+    i32 m_linkedSwitchKeys[TILE_TRIGGER_SWITCH_MAX];
 };
 
 class CTileMultiTriggerSwitchLogic : public CTileTriggerSwitchLogic {
@@ -99,36 +109,35 @@ public:
 };
 
 class CTileExclusiveTriggerSwitchLogic : public CTileTriggerSwitchLogic {
-
-    virtual i32 SwitchDown() OVERRIDE;
+    virtual b32 SwitchDown() OVERRIDE;
 
 public:
     CTileExclusiveTriggerSwitchLogic();
 };
 
 class CTileSecretTriggerSwitchLogic : public CTileTriggerSwitchLogic {
-    virtual i32 SwitchDown() OVERRIDE;
+    virtual b32 SwitchDown() OVERRIDE;
 
 public:
     CTileSecretTriggerSwitchLogic();
 };
 
 class CTileTimeTriggerSwitchLogic : public CTileTriggerSwitchLogic {
-    virtual i32 SwitchDown() OVERRIDE;
-    virtual i32 SwitchUp() OVERRIDE;
+    virtual b32 SwitchDown() OVERRIDE;
+    virtual b32 SwitchUp() OVERRIDE;
 
 public:
     CTileTimeTriggerSwitchLogic();
 };
 
 class CCheckpointTriggerSwitchLogic : public CTileTriggerSwitchLogic {
-    virtual i32 SwitchDown() OVERRIDE;
-    virtual i32 SwitchUp() OVERRIDE;
+    virtual b32 SwitchDown() OVERRIDE;
+    virtual b32 SwitchUp() OVERRIDE;
 
 public:
     CCheckpointTriggerSwitchLogic();
 
-    virtual i32 BuildSmall(
+    virtual b32 BuildSmall(
         CTileTriggerContainer* owner,
         TrigLogicId typeId,
         i32 tileX,

@@ -70,6 +70,16 @@ GZ_ENUM_BEGIN(TrigErrSite)
     TRIGSITE_LINKS_KEY_MISS = 0x453
 GZ_ENUM_END(TrigErrSite)
 
+GZ_ENUM_CONST_BEGIN(TileTriggerLimits)
+    TILE_TRIGGER_SWITCH_MAX = 24
+GZ_ENUM_CONST_END(TileTriggerLimits)
+
+GZ_ENUM_CONST_BEGIN(TimedSequenceState)
+    TIMED_SEQUENCE_IDLE = -1,
+    TIMED_SEQUENCE_DONE = 0,
+    TIMED_SEQUENCE_RUNNING = 1
+GZ_ENUM_CONST_END(TimedSequenceState)
+
 class CTileTriggerLogic {
 public:
     CTileTriggerLogic();
@@ -77,17 +87,17 @@ public:
         m_initialized = false;
     }
 
-    virtual i32 Tick();
+    virtual b32 Tick();
 
-    void StartTimedSequence();
+    b32 StartTimedSequence();
 
     i32 UpdateTimedSequence(i32 unusedFrameDelta);
 
-    i32 HasLinkKey(i32 key);
+    b32 HasLinkKey(i32 key);
 
     void PlayMovementSound(TileCollisionKind type);
 
-    i32 Build(
+    b32 Build(
         CTileTriggerContainer* owner,
         TrigLogicId typeTag,
         i32 tileX,
@@ -100,7 +110,7 @@ public:
         i32 dutyOffSpan
     );
 
-    i32 Setup(
+    b32 Setup(
         CTileTriggerContainer* owner,
         TrigLogicId typeTag,
         i32 tileX,
@@ -112,9 +122,9 @@ public:
         i32 dutyOffSpan
     );
 
-    i32 SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
-    i32 Serialize(CFileMemBase* s);
-    i32 Deserialize(CFileMemBase* s);
+    b32 SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    b32 Serialize(CFileMemBase* s);
+    b32 Deserialize(CFileMemBase* s);
 
     const i32* GetLinkKeys() const {
         return m_linkKeys;
@@ -157,14 +167,14 @@ public:
     u32 m_dutyOffSpan;
     i32 m_tileToken;
     b32 m_dutyOn;
-    i32 m_linkKeys[24];
+    i32 m_linkKeys[TILE_TRIGGER_SWITCH_MAX];
 };
 
 class CGiantRockLogic : public CTileTriggerLogic {
 public:
     CGiantRockLogic();
 
-    i32 Build(
+    b32 Build(
         CTileTriggerContainer* owner,
         i32 tileX,
         i32 tileY,
@@ -175,11 +185,11 @@ public:
         i32 pickupFaceDirection
     );
 
-    i32 BreakRock();
+    b32 BreakRock();
 
-    i32 SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
-    i32 SaveRockFields(CFileMemBase* s);
-    i32 LoadRockFields(CFileMemBase* s);
+    b32 SerializeDispatch(CFileMemBase* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    b32 SaveRockFields(CFileMemBase* s);
+    b32 LoadRockFields(CFileMemBase* s);
 
     i32 m_replacementTiles[9];
     PickupType m_pickupType;
@@ -190,7 +200,7 @@ class CCoveredPowerupLogic : public CTileTriggerLogic {
 public:
     CCoveredPowerupLogic();
 
-    i32 UncoverPickup(TileCollisionKind tileKind);
+    b32 UncoverPickup(TileCollisionKind tileKind);
 
     PickupType GetPickupType() const {
         return static_cast<PickupType>(m_dutyOnSpan);
@@ -211,7 +221,7 @@ public:
 };
 
 class CTileSecretTriggerLogic : public CTileTriggerLogic {
-    virtual i32 Tick() OVERRIDE;
+    virtual b32 Tick() OVERRIDE;
 
 public:
     CTileSecretTriggerLogic();
