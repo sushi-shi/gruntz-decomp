@@ -85,10 +85,12 @@ LithTech sources (revision `845119c` of the 2003 engine, and the AVP2, NOLF,
 Shogo and Blood II game trees) are presumptively authentic where a Gruntz
 function has the same body. Adoption decisions live only in
 [the lineage ledger](../../config/lithtech_lineage.tsv) (`gruntz lineage`).
-The game trees are unpacked under `github/` of the evidence archive (`shogo`,
-`blood2`, `avp2`, `no-one-lives-forever`, `no-one-lives-forever-2`,
-`contract-jack`, `fear`, `lithtools`); the 2003 engine tree is in
-`monolith-sources.tar` beside the archive.
+All surviving source text is in `monolith-sources.tar.zst`, beside the
+evidence archive; the archive's `github/` folder holds only compiled files
+(libraries and tools shipped with the source releases). The tarball has no
+`DinMgr`, `MidiMgr` or `DSndMgr` file, and its `netmgr` is a later, unrelated
+packet router; `s_dx8.cpp` is the one descendant of the DirectSound stream
+code.
 
 The launcher's line numbers show that the surviving `libs/dibmgr` is the 1998
 code almost line for line. The working method for a library with surviving

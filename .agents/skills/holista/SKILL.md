@@ -78,9 +78,10 @@ A helper needs evidence, not taste:
 - **Existing helpers:** check the owning class and its headers first; the
   helper may already exist unused, or exist for a sibling field.
 - **Surviving source:** check `config/lithtech_lineage.tsv` and the source
-  trees under `$GRUNTZ_SIBLINGS/github/` (`shogo`, `blood2`, `avp2`,
-  `no-one-lives-forever`; `docs/oracles/README.md`, "Surviving source") for
-  the class or family; use the original name and signature when it survives.
+  archive `monolith-sources.tar.zst` beside the evidence archive
+  (`docs/oracles/README.md`, "Surviving source"; list it with
+  `tar --zstd -tf`, extract single files) for the class or family; use the
+  original name and signature when it survives.
 - **Other builds:** a debug build calls every helper, and a sibling game or
   another Gruntz build may keep the helper out of line
   ([sibling-evidence](../sibling-evidence/SKILL.md)). An optimized build that
