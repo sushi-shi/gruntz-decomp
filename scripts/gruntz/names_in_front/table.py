@@ -1,9 +1,10 @@
 """gruntz.names_in_front.table - the table and the choice of the counts. Pure.
 
-    rva       unit     names  names_fit       made  made_fit  headers        without  function
-    0x162c50  plane    33488  33480 to 33495  -     -         -              99.9286  ?Activate...
-    0x096800  minimap  -      -               -     -         47984=?g_x...  97.7811  ?SetTile...
-    0x162b10  plane    -      -               -     -         0x162c50       99.9312  ?Another...
+    rva       unit     names  names_fit       made  made_fit  headers        together  without  function
+    0x162c50  plane    33488  33480 to 33495  -     -         -              -         99.9286  ?Activate...
+    0x096800  minimap  -      -               -     -         47984=?g_x...  -         97.7811  ?SetTile...
+    0x143cf0  fileima  35012  35010 to 35044  -     -         -              0x143cf0  99.9312  ?Load...
+    0x143f20  fileima  -      -               -     -         -              0x143cf0  99.1204  ?Save...
 
 One row tells the compiler one function's counts: `names`, the key it gives the
 function's first own name, `made`, the first key the back end gives a name it
@@ -12,9 +13,9 @@ where the function looks at them (gruntz.names_in_front.compiler). `-` leaves a
 count as it is. All are whole numbers and no differences, so a row goes on
 fitting when names come or go outside the function.
 
-One number can do for several functions of a unit: where as many names more in
-front of everything make them exact together. The first of them has it as its
-`names`, and the rows of the others say in `headers` the address of that one.
+One number can do for all counts of a function, and for several functions of a
+unit: where so many names more in front of everything make them exact. The first
+of them has it as its `names`, and all say in `together` the address of that one.
 """
 
 from __future__ import annotations
@@ -30,15 +31,17 @@ from gruntz.names_in_front.compiler import TEMPORARY, Count
 PERIOD = 512
 #: So many windows of them have every value of the sixteen bits of a hash.
 WINDOWS = 128
-COLUMNS = ["rva", "unit", "names", "names_fit", "made", "made_fit", "headers", "without", "function"]
+COLUMNS = ["rva", "unit", "names", "names_fit", "made", "made_fit", "headers", "together",
+           "without", "function"]
 BANNER = [
     "# GENERATED: `gruntz names-in-front --write` makes it again.",
     "# What the compiler is told for one function, so that its code is retail's:",
     "# names  so many names are counted in front of the function",
     "# made   so many when the back end begins it, its own names included",
     "# *_fit  the run of counts around it that do the same; - leaves the count as it is",
-    "# headers  the keys of names declared in front that the function looks at; or the address",
-    "# of the function whose number this one has as well: all its names count as much more",
+    "# headers  the keys of names declared in front that the function looks at",
+    "# together  the address of the function whose `names` tells everything for this one:",
+    "# all names of both, own, made and in front, count by as much more as it is above ours",
     "# without  the function's score without the row. docs/tooling/names-in-front.md",
 ]
 #: Scores are objdiff percentages; two that differ by less are the same.
@@ -58,7 +61,7 @@ class Row(NamedTuple):
     names_fit: Run | None
     made_fit: Run | None
     without: float
-    leader: int = 0             # the address of the row that has this one's number
+    leader: int = 0             # the row whose number moves all names of this one: it or another
 
 
 def runs(numbers) -> list[Run]:
@@ -118,8 +121,8 @@ def read(path: Path) -> list[Row]:
     table, seen = [], set()
     for row in rows:
         names, made = (0 if row[kind] == "-" else int(row[kind]) for kind in ("names", "made"))
-        leader = tsv.rint(row["headers"]) if row["headers"].startswith("0x") else 0
-        count = Count(names, made, () if leader else parsed_keys(row["headers"]))
+        leader = 0 if row["together"] == "-" else tsv.rint(row["together"])
+        count = Count(names, made, parsed_keys(row["headers"]))
         if not (any(count) or leader) or not all(0 <= number < TEMPORARY for number in (names, made)):
             raise ValueError(f"{path}: the row of {row['function']} tells nothing")
         key = row["unit"], row["function"]
@@ -138,7 +141,8 @@ def write(path: Path, rows: list[Row]) -> bool:
         {"rva": f"{row.rva:#08x}", "unit": row.unit, "function": row.function,
          "names": str(row.count.names or "-"), "made": str(row.count.made or "-"),
          "names_fit": spelled_run(row.names_fit), "made_fit": spelled_run(row.made_fit),
-         "headers": f"{row.leader:#08x}" if row.leader else spelled_keys(row.count.headers),
+         "headers": spelled_keys(row.count.headers),
+         "together": f"{row.leader:#08x}" if row.leader else "-",
          "without": f"{row.without:.4f}"}
         for row in sorted(rows, key=lambda row: (row.unit, row.rva, row.function))])
 
@@ -148,17 +152,17 @@ def counts(rows: list[Row]) -> dict[str, Counts]:
     found: dict[str, Counts] = {}
     for row in rows:
         # Without its leader in the unit a row tells nothing, and the check says so.
-        mine = [other for other in rows if other.unit == row.unit]
-        leaders = sorted({other.leader for other in mine} & {
-            other.rva for other in mine if not other.leader})
-        group = leaders.index(row.leader or row.rva) + 1 if (row.leader or row.rva) in leaders else 0
+        leaders = sorted(other.rva for other in rows
+                         if other.unit == row.unit and other.leader == other.rva)
+        group = leaders.index(row.leader) + 1 if row.leader in leaders else 0
         found.setdefault(row.unit, {})[row.function] = row.count._replace(group=group)
     return found
 
 
 def numbers(rows: list[Row]) -> int:
-    """How many numbers the table tells: a function that has another's tells none."""
-    return sum(not row.leader for row in rows)
+    """How many numbers the table tells."""
+    return sum(bool(row.count.names) + bool(row.count.made) + len(row.count.headers)
+               for row in rows)
 
 
 def spelled_keys(headers: tuple[tuple[str, int], ...]) -> str:

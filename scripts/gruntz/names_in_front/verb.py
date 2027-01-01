@@ -104,11 +104,12 @@ def rows_of(unit: str, functions: dict[str, search.Function], where: dict,
     made = []
     for name, function in functions.items():
         old = before.get(name)
-        if old and function.without() < table.EXACT and fits(function, old.count):
+        if old and not old.leader and function.without() < table.EXACT \
+                and fits(function, old.count):
             made.append(old._replace(without=function.without()))
         elif new := search.row(where[unit, name], unit, name, function):
             made.append(new)
-    return made if len(made) < 2 else search.grouped(
+    return made if table.numbers(made) < 2 else search.grouped(
         [search.row(row.rva, unit, row.function, functions[row.function]) for row in made], functions)
 
 

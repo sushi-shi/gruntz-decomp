@@ -252,7 +252,7 @@ class Groups(unittest.TestCase):
                                     i=[(12, 40)])
         f, g, h, i = search.grouped(rows, functions)
         # 12 to 15 fits f, g and i; h keeps its own row
-        self.assertEqual((f.count, f.names_fit, f.leader), (Count(40013), (40012, 40015), 0))
+        self.assertEqual((f.count, f.names_fit, f.leader), (Count(40013), (40012, 40015), 0x1000))
         self.assertEqual((g.count, g.leader, i.leader), (Count(), 0x1000, 0x1000))
         self.assertEqual(h, rows[2])
         self.assertEqual(table.numbers([f, g, h, i]), 2)
@@ -262,6 +262,15 @@ class Groups(unittest.TestCase):
     def test_functions_without_a_common_number_keep_their_rows(self):
         rows, functions = self.unit(f=[(5, 20)], g=[(30, 90)], h=None)
         self.assertEqual(search.grouped(rows, functions), rows)
+
+    def test_one_number_for_a_function_that_would_be_told_two(self):
+        rows, functions = self.unit(f=[(5, 20)], g=[(30, 90)], h=[(0, 0)])
+        rows = [row._replace(count=row.count._replace(made=7)) if row.function != "f" else row
+                for row in rows]
+        f, g, h = search.grouped(rows, functions)
+        self.assertEqual((f, h), (rows[0], rows[2]))        # h: none but our own count
+        self.assertEqual((g.count, g.names_fit, g.leader), (Count(40070), (40040, 40100), 0x1001))
+        self.assertEqual([table.numbers([row]) for row in (f, g, h)], [1, 1, 2])
 
     def test_a_group_in_the_table_and_on_the_command_line(self):
         rows, functions = self.unit(f=[(5, 20)], g=[(10, 15)])
@@ -334,9 +343,9 @@ class Lines(unittest.TestCase):
             self.assertEqual(names_in_front.lines(["zeta"], scores), {
                 "zeta": [f"1 function(s) exact only by {names_in_front.TABLE_REL}: ?f@@YAXXZ"]})
             said = names_in_front.summary(scores)
-            self.assertEqual(names_in_front.told_exact(scores), (1, 2))
+            self.assertEqual(names_in_front.told_exact(scores), (1, 4))
         self.assertEqual(said[0], "[names-in-front] 1 function(s) of 2 unit(s) are exact only by "
-                                  f"the 2 number(s) of {names_in_front.TABLE_REL}")
+                                  f"the 4 number(s) of {names_in_front.TABLE_REL}")
         self.assertIn("has a row and is not exact: ?g@@YAXXZ", said[1])
 
     def test_a_row_that_still_fits_stays_as_it_is(self):

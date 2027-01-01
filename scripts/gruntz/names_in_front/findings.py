@@ -53,7 +53,7 @@ def units() -> dict[str, dict[str, search.Function]]:
 
 def _number(row: table.Row, told: dict) -> str:
     """Whose number a row has: its own, or that of its group."""
-    if not row.leader:
+    if row.leader in (0, row.rva):
         return "its own"
     return next((f"of `{other.function}`" for other in told.values()
                  if (other.unit, other.rva) == (row.unit, row.leader)), "gone")

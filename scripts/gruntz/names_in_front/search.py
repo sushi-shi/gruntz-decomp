@@ -23,10 +23,11 @@ a row are a window, and there are 128.
        lets the told counts stand in their middle
     6  where the function looks at names in front: which ones, one by one. Each
        that matters is told its key
-    7  several functions of a unit are exact: the next UNIFORM numbers of names in
+    7  the functions of a unit are told several numbers: the next UNIFORM numbers of names in
        front of everything. Where one number makes some of them exact together
        it is told once for them (`grouped`), because that is what missing names
-       would do, and one number is fewer than several
+       would do, and one number is fewer than several. So it is for a single
+       function that would be told several
 
 Names of headers have no count of their own: they stand anywhere in front of
 the function, each at its distance. The search moves them all together, a row
@@ -304,15 +305,15 @@ def row(rva: int, unit: str, name: str, function: Function) -> table.Row | None:
 
 def grouped(rows: list[table.Row], functions: dict[str, Function]) -> list[table.Row]:
     """The rows of a unit with as few numbers as will do. Again and again the
-    move that makes the most of the functions exact, as long as it does so for
-    two; a function that is left over keeps the row it has."""
+    move that makes the most of the functions exact. A function that no other
+    shares one with keeps its row, unless that tells more than one number."""
     def compiled(name: str) -> Count:
         """What orders the functions as the back end compiles them."""
         return functions[name].count.made, functions[name].count.names
     left = {row.function: row for row in rows if functions[row.function].uniform
             and functions[row.function].count.names}
     done = {row.function: row for row in rows}
-    while len(left) > 1:
+    while left:
         fits = [0] * UNIFORM
         for name in left:
             for first, last in functions[name].uniform:
@@ -320,15 +321,18 @@ def grouped(rows: list[table.Row], functions: dict[str, Function]) -> list[table
                     fits[move] += 1
         most = max(fits[1:])
         if most < 2:
-            break
+            left = {name: row for name, row in left.items() if table.numbers([row]) > 1
+                    and any(last for _first, last in functions[name].uniform)}
+            if not left:
+                break
         def together(move: int) -> tuple[str, ...]:
             return tuple(name for name in left if any(
                 first <= move <= last for first, last in functions[name].uniform))
         # of the runs of moves that fit the same functions the longest
         best: dict[tuple[str, ...], list[int]] = {}
-        for first, last in table.runs(move for move in range(1, UNIFORM) if fits[move] == most):
-            for move in range(first, last + 1):
-                best.setdefault(together(move), []).append(move)
+        for move in range(1, UNIFORM):
+            if fits[move] == most and (fitting := together(move)):
+                best.setdefault(fitting, []).append(move)
         members, moves = max(best.items(), key=lambda item: (
             table.longest(item[1])[1] - table.longest(item[1])[0], -item[1][0]))
         run = table.longest(moves)
@@ -339,17 +343,19 @@ def grouped(rows: list[table.Row], functions: dict[str, Function]) -> list[table
             done[name] = row._replace(
                 count=Count(ours + table.middle(run)) if name == leader else Count(),
                 names_fit=(ours + run[0], ours + run[1]) if name == leader else None,
-                made_fit=None, leader=0 if name == leader else done[leader].rva)
+                made_fit=None, leader=done[leader].rva)
     return [done[row.function] for row in rows]
 
 
 # --------------------------------------------------------------------------- #
 # the run over a unit
 # --------------------------------------------------------------------------- #
-def exact_ones(functions: dict[str, Function]) -> list[str]:
-    """The functions that a row makes exact."""
-    return [name for name, f in functions.items()
-            if f.sayable and f.settled() and f.without() < EXACT]
+def to_group(functions: dict[str, Function]) -> list[str]:
+    """The functions for which one number of names in front of everything is
+    worth looking for: those with a row, if together they tell several."""
+    rows = [made for name, function in functions.items()
+            if (made := row(0, "", name, function))]
+    return [made.function for made in rows] if table.numbers(rows) > 1 else []
 
 
 def ends(counts: dict[str, Count], name: str) -> tuple[int, int]:
@@ -390,8 +396,8 @@ class Search:
                 and not self._next(functions, more) and not (
                 more is None and (any(f.headers is None or not (f.settled() or f.orders)
                                       for f in functions.values())
-                                  or len(several := exact_ones(functions)) > 1 and any(
-                                      functions[name].uniform is None for name in several))):
+                                  or any(functions[name].uniform is None
+                                         for name in to_group(functions)))):
             return functions
         with trial.front(unit) as front:
             if functions is None:
@@ -410,8 +416,8 @@ class Search:
                          if more is None and f.orders is None and not f.settled()}:
                 for name, found in trial.orders(front, open_).items():
                     functions[name].orders = found
-            if more is None and len(several := exact_ones(functions)) > 1:
-                self._uniform(front, {name: functions[name] for name in several
+            if more is None:
+                self._uniform(front, {name: functions[name] for name in to_group(functions)
                                       if functions[name].uniform is None})
             self._save(unit, key, functions)
         return functions
