@@ -2,8 +2,8 @@
 #define GRUNTZ_GRUNTZ_GRUNTNEIGHBORHOODINLINE_H
 
 #include <Gruntz/GruntMovementInline.h>
-#include <RectMacros.h>
 #include <Gruntz/ObjectCoordInline.h>
+#include <RectMacros.h>
 
 static inline Coord ScreenPosition(CDynamic* object) {
     return Coord(object->m_screenX, object->m_screenY);
