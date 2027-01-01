@@ -208,7 +208,6 @@ CTileTriggerLogic* CTriggerMgr::AddTrigger(i32 tileType, i32 logicType, CDynamic
     );
 }
 
-// @early-stop
 RVA(0x00116610, 0x350)
 CTileTriggerLogic* CTriggerMgr::AddTrigger(
     i32 tileType,

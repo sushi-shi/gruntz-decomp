@@ -50,17 +50,17 @@ __inline b32 CTileTriggerLogic::Setup(
     if (m_initialized != false) {
         return false;
     }
-    m_tileY = tileY;
-    m_tileX = tileX;
-    m_owner = owner;
     m_typeTag = typeTag;
+    m_tileX = tileX;
+    m_tileY = tileY;
     m_cellKey = cellKey;
+    m_owner = owner;
     m_initialized = true;
-    m_tileToken = tileToken;
     m_startClock = g_frameTime;
-    m_leadInSpan = leadInSpan;
     m_dutyOn = false;
     m_dutyOnSpan = dutyOnSpan;
+    m_tileToken = tileToken;
+    m_leadInSpan = leadInSpan;
     m_dutyOffSpan = dutyOffSpan;
     if (typeTag != TRIGID_COVERED_POWERUP_26 && m_dutyOffSpan == 0) {
         m_dutyOffSpan = dutyOnSpan;
