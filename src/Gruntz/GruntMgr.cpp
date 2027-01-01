@@ -2103,8 +2103,8 @@ i32 CGruntMgr::GruntUsingItem(
                 return 1;
             }
             i32 gaugePoints = 25;
-            i32 removed = 0;
             POSITION pos = GetPuddleHeadPosition();
+            i32 removed = 0;
             while (removed == 0 && pos != NULL) {
                 POSITION current = pos;
                 CGruntPuddle* puddle = GetNextPuddle(pos);
@@ -2128,7 +2128,8 @@ i32 CGruntMgr::GruntUsingItem(
                     return 1;
                 }
                 static_cast<CPlay*>(g_gameReg->GetCurrentState())
-                    ->m_statusBar->AddWellGoo(gaugePoints);
+                    ->GetStatusBar()
+                    ->AddWellGoo(gaugePoints);
                 return 1;
             }
             return 1;
@@ -2139,12 +2140,10 @@ i32 CGruntMgr::GruntUsingItem(
                 return 1;
             }
             for (i32 ring = 0; ring < 2; ring++) {
-                i32 span = ring * 2 + 1;
-                i32 left = tileX - ring - 1;
-                i32 firstRow = tileY - ring;
-                for (i32 col = 0; col < span + 2; col++) {
-                    i32 x = left + col;
-                    i32 y = firstRow - 1;
+                i32 dx = -ring - 1;
+                for (i32 col = 0; col < ring * 2 + 3; col++) {
+                    i32 x = tileX + dx;
+                    i32 y = tileY - ring - 1;
                     if (state->GetTileTriggers()->RevealTileContents(x, y, playerIndex) != 0
                         && playerIndex == g_curPlayer) {
                         CreateLightFx(
@@ -2215,6 +2214,7 @@ i32 CGruntMgr::GruntUsingItem(
                         );
                     }
 
+                    dx++;
                     objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
                         CDynamic* mapped = LookupObjectById(
@@ -2257,9 +2257,10 @@ i32 CGruntMgr::GruntUsingItem(
                     }
                 }
 
-                for (i32 row = 0; row < span; row++) {
-                    i32 y = firstRow + row;
-                    i32 x = left;
+                i32 dy = -ring;
+                for (i32 row = 0; row < ring * 2 + 1; row++) {
+                    i32 x = tileX - ring - 1;
+                    i32 y = tileY + dy;
                     if (state->GetTileTriggers()->RevealTileContents(x, y, playerIndex) != 0
                         && playerIndex == g_curPlayer) {
                         CreateLightFx(
@@ -2330,6 +2331,7 @@ i32 CGruntMgr::GruntUsingItem(
                         );
                     }
 
+                    dy++;
                     objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
                         CDynamic* mapped = LookupObjectById(
@@ -2430,13 +2432,12 @@ i32 CGruntMgr::GruntUsingItem(
             if (cue != ANIM_EVENT_TOOL_APPLIES) {
                 return 1;
             }
-            Coord water;
-            unit->GetScreenPos(&water);
-            if (::PtInRect(g_gameReg->GetViewBounds(), water.m_x, water.m_y)) {
+            CSprite* sprite = unit->GetSpriteObject();
+            if (::PtInRect(g_gameReg->GetViewBounds(), sprite->m_screenX, sprite->m_screenY)) {
                 CSprite* splash = m_world->GetDynamicMgr()->CreateSprite(
                     0,
-                    water.m_x,
-                    water.m_y,
+                    sprite->m_screenX,
+                    sprite->m_screenY,
                     SORTKEY_ACTOR_BEHIND,
                     "Particlez",
                     WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
