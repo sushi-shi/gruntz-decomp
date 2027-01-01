@@ -161,6 +161,8 @@ def compile_all(project, build, jobs, given=None):
     shared = shared_fingerprint(project)
     images = header_images(project, headers)
     units, compiled = project['units'], 0
+    for unit in units:
+        compiler_flags(unit)    # makes its front end, before two threads want the same one
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         for done in [pool.submit(precompile, image, shared) for image in images.values()]:
             done.result()
