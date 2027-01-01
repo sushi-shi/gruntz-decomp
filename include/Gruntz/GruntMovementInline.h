@@ -32,9 +32,10 @@ inline CGrunt* FindAssignedEnemy(CGruntMgr* mgr, CGrunt* unit) {
 
 #define BACK_OFF_FROM_ARRIVAL_CELL()                                                               \
     do {                                                                                           \
-        i32 gx = GetCurLocation().x - m_arrivalCell.x + GetCurLocation().x;                        \
-        i32 gy = GetCurLocation().y - m_arrivalCell.y + GetCurLocation().y;                        \
-        MoveToTile(gx, gy, 0, m_blockedMask, 1, 0);                                                \
+        CPoint tile;                                                                               \
+        tile.x = GetCurLocation().x - m_arrivalCell.x + GetCurLocation().x;                        \
+        tile.y = GetCurLocation().y - m_arrivalCell.y + GetCurLocation().y;                        \
+        MoveToTile(tile, 0, m_blockedMask, 1, 0);                                                  \
     } while (0)
 
 inline CPoint ScreenTile(CPoint pos) {
