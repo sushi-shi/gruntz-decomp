@@ -494,8 +494,7 @@ void CGrunt::SetFacing(i32 unused, GruntDirectionCell facing) {
         if (!(GetAnimationActName() == "A" || GetAnimationActName() == "K")) {
             if (GetAnimationActName() == "E") {
                 SwitchAnimation(m_poseAttackIdle);
-                CAni* animation = m_wwdObject->m_animationCursor.m_animation;
-                i32 frame = static_cast<CAniFrameRecord*>(animation->GetAt(0))->m_frameParameter;
+                DECLARE_FIRST_ANIMATION_FRAME(frame, animation, record)
                 SetImageFrameByName(FacingData()->AttackName().GetBuffer(0), frame);
             } else if (GetAnimationActName() == "I" || GetAnimationActName() == "M") {
                 m_facing = facing;
@@ -508,8 +507,7 @@ void CGrunt::SetFacing(i32 unused, GruntDirectionCell facing) {
             }
         } else {
             SwitchAnimationAndMaybeAdvance(AT(m_poseIdle, GRUNT_IDLE1), 0);
-            CAni* animation = m_wwdObject->m_animationCursor.m_animation;
-            i32 frame = static_cast<CAniFrameRecord*>(animation->GetAt(0))->m_frameParameter;
+            DECLARE_FIRST_ANIMATION_FRAME(frame, animation, record)
             SetImageFrameByName(DirectionData(facing)->IdleName().GetBuffer(0), frame);
         }
     } else {

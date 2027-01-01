@@ -16,7 +16,7 @@ inline void CAniAdvanceCursor::AdvanceToNextRecord() {
     m_currentRecord = record;
     if (record == NULL) {
         m_recordIndex = 0;
-        m_currentRecord = static_cast<CAniFrameRecord*>(animation->AtChecked(0));
+        m_currentRecord = animation->RecordAt(0);
     }
     if (m_currentRecord != NULL) {
         m_currentEventCode = m_pendingEventCode;

@@ -98,6 +98,105 @@ void CAniAdvanceCursor::RestartAnimation(i32 resetElapsedTime) {
     }
 }
 
+inline void CAniAdvanceCursor::Restart() {
+    if (m_animation != NULL) {
+        m_recordIndex = 0;
+        m_currentRecord = m_animation->RecordAt(0);
+        m_finished = false;
+        m_durationScale = 1.0f;
+        m_currentEventCode = m_pendingEventCode = m_currentRecord->m_eventCode;
+    }
+}
+
+inline void CAniAdvanceCursor::RestartAtSecond() {
+    m_recordIndex = 1;
+    m_currentRecord = m_animation->RecordAt(1);
+    if (m_currentRecord == NULL) {
+        m_recordIndex = 0;
+        m_currentRecord = m_animation->RecordAt(0);
+    }
+    if (m_currentRecord != NULL) {
+        m_finished = false;
+        m_recordDurationRemaining = 0;
+        m_currentEventCode = m_pendingEventCode;
+        m_pendingEventCode = m_currentRecord->m_eventCode;
+    }
+}
+
+inline void CAniAdvanceCursor::StartTiming() {
+    CAniFrameRecord* timingRecord = m_currentRecord;
+    i32 recordDuration = timingRecord->m_duration;
+    m_recordDurationRemaining = recordDuration;
+    m_useElapsedTime = static_cast<u8>(!HAS(timingRecord->m_flags, ANI_RECORD_FLAG_FRAME_COUNT));
+
+    if (m_durationScaleBits != ANI_DURATION_SCALE_ONE_BITS) {
+        m_recordDurationRemaining = static_cast<i32>(
+            (static_cast<double>(static_cast<u32>(recordDuration)) * m_durationScale)
+        );
+    }
+}
+
+inline void CAniAdvanceCursor::StepPosition() {
+    m_boundObject->m_imageOffsetX = 0;
+    m_boundObject->m_imageOffsetY = 0;
+    switch (m_currentRecord->m_positionMode) {
+        case WWDPOS_PLOT_OFFSET: {
+            CAniFrameRecord* record = m_currentRecord;
+            CSprite* sprite = m_boundObject;
+            sprite->m_imageOffsetX = record->m_positionParameterX;
+            sprite->m_imageOffsetY = record->m_positionParameterY;
+            break;
+        }
+        case WWDPOS_MOVE_RELATIVE: {
+            CAniFrameRecord* record = m_currentRecord;
+            CSprite* sprite = m_boundObject;
+            i32 x = sprite->m_screenX;
+            i32 dy = record->m_positionParameterY;
+            i32 dx = record->m_positionParameterX;
+            if (HAS(sprite->m_stateFlags, SPRITE_STATE_MIRROR)) {
+                sprite->m_screenX = x - dx;
+            } else {
+                sprite->m_screenX = x + dx;
+            }
+            sprite->m_screenY = sprite->m_screenY + dy;
+            break;
+        }
+        case WWDPOS_MOVE_ABSOLUTE:
+            m_boundObject->SetScreenX(m_currentRecord->m_positionParameterX);
+            m_boundObject->SetScreenY(m_currentRecord->m_positionParameterY);
+            break;
+        default:
+            break;
+    }
+}
+
+inline void CAniAdvanceCursor::PlayCue() {
+    CSprite* sprite = m_boundObject;
+    b32 shouldPlayCue = true;
+    if (HAS(static_cast<WwdGameObjectFlags>(sprite->m_flags),
+            WWD_GAME_OBJECT_FLAG_CULL_SOUND_WHEN_NOT_DRAWN)
+        || HAS(m_currentRecord->m_flags, ANI_RECORD_FLAG_CULL_CUE_WHEN_NOT_DRAWN)) {
+        if (!sprite->m_dirty.IsValid()) {
+            shouldPlayCue = false;
+        }
+    }
+    if (shouldPlayCue) {
+        CAniFrameRecord* cueRecord = m_currentRecord;
+        if (HAS(cueRecord->m_flags, ANI_RECORD_FLAG_POSITIONAL_CUE)) {
+            i32 sourceX = sprite->m_screenX;
+            CSound* soundCue = cueRecord->PickCue();
+            if (soundCue != NULL) {
+                soundCue->PlaySpatialized(sourceX, 0, 0, 0);
+            }
+        } else {
+            CSound* soundCue = cueRecord->PickCue();
+            if (soundCue != NULL) {
+                soundCue->Play(g_soundVolumePercent, 0, 0, false);
+            }
+        }
+    }
+}
+
 RVA(0x0015c360, 0x59c)
 i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
     if (m_animation == NULL) {
@@ -122,220 +221,55 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
     }
 
     if (m_finished == false) {
-        CSprite* boundSprite = m_boundObject;
         CAniFrameRecord* stepRecord = m_currentRecord;
-
         switch (stepRecord->m_stepMode) {
-            case WWDSTEP_NEXT: {
-                CSprite* sprite = m_boundObject;
-                CImageSet* imageSet = sprite->GetImageSet();
-                if (imageSet == NULL) {
-                    break;
-                }
-                sprite->m_frameIndex = sprite->m_frameIndex + 1;
-                sprite->m_frameImage = imageSet->GetFrame(sprite->m_frameIndex);
-                if (sprite->GetFrameImage() == NULL) {
-                    i32 firstFrameIndex = sprite->GetImageSet()->GetMinIndex();
-                    sprite->m_frameIndex = firstFrameIndex;
-                    sprite->m_frameImage = sprite->GetImageSet()->GetFrame(firstFrameIndex);
-                }
+            case WWDSTEP_NEXT:
+                m_boundObject->NextFrame();
                 break;
-            }
-            case WWDSTEP_PREV: {
-                CSprite* sprite = m_boundObject;
-                CImageSet* imageSet = sprite->GetImageSet();
-                if (imageSet == NULL) {
-                    break;
-                }
-                i32 frameIndex = sprite->m_frameIndex;
-                if (frameIndex == imageSet->GetMinIndex()) {
-                    sprite->m_frameIndex = imageSet->GetMaxIndex();
-                } else {
-                    sprite->m_frameIndex = frameIndex - 1;
-                }
-                sprite->m_frameImage = imageSet->GetFrame(sprite->m_frameIndex);
+            case WWDSTEP_PREV:
+                m_boundObject->PrevFrame();
                 break;
-            }
-            case WWDSTEP_SET: {
-                CSprite* sprite = m_boundObject;
-                i32 frameIndex = stepRecord->GetFrameParameter();
-                CImageSet* imageSet = sprite->GetImageSet();
-                if (imageSet == NULL) {
-                    break;
-                }
-                sprite->m_frameImage = imageSet->GetFrame(frameIndex);
-                sprite->m_frameIndex = frameIndex;
+            case WWDSTEP_SET:
+                m_boundObject->SetFrame(stepRecord->GetFrameParameter());
                 break;
-            }
-            case WWDSTEP_FIRST: {
-                CSprite* sprite = m_boundObject;
-                CImageSet* imageSet = sprite->GetImageSet();
-                if (imageSet == NULL) {
-                    break;
-                }
-                i32 firstFrameIndex = imageSet->GetMinIndex();
-                sprite->m_frameIndex = firstFrameIndex;
-                sprite->m_frameImage = imageSet->GetFrame(firstFrameIndex);
+            case WWDSTEP_FIRST:
+                m_boundObject->ClampToFirstFrame();
                 break;
-            }
-            case WWDSTEP_LAST: {
-                CSprite* sprite = m_boundObject;
-                CImageSet* imageSet = sprite->GetImageSet();
-                if (imageSet == NULL) {
-                    break;
-                }
-                i32 lastFrameIndex = imageSet->GetMaxIndex();
-                sprite->m_frameIndex = lastFrameIndex;
-                sprite->m_frameImage = imageSet->GetFrame(lastFrameIndex);
+            case WWDSTEP_LAST:
+                m_boundObject->ClampToLastFrame();
                 break;
-            }
-            case WWDSTEP_FORWARD_BY: {
-                CSprite* sprite = m_boundObject;
-                i32 frameOffset = stepRecord->GetFrameParameter();
-                CImageSet* imageSet = sprite->GetImageSet();
-                if (imageSet == NULL) {
-                    break;
-                }
-                sprite->m_frameIndex = sprite->m_frameIndex + frameOffset;
-                sprite->m_frameImage = imageSet->GetFrame(sprite->m_frameIndex);
-                if (sprite->GetFrameImage() == NULL) {
-                    sprite->ClampToLastFrame();
-                }
+            case WWDSTEP_FORWARD_BY:
+                m_boundObject->AdvanceFrame(stepRecord->GetFrameParameter());
                 break;
-            }
-            case WWDSTEP_BACK_BY: {
-                CSprite* sprite = m_boundObject;
-                i32 frameOffset = stepRecord->GetFrameParameter();
-                CImageSet* imageSet = sprite->GetImageSet();
-                if (imageSet == NULL) {
-                    break;
-                }
-                sprite->m_frameIndex = sprite->m_frameIndex - frameOffset;
-                sprite->m_frameImage = imageSet->GetFrame(sprite->m_frameIndex);
-                if (sprite->GetFrameImage() == NULL) {
-                    sprite->ClampToFirstFrame();
-                }
-                break;
-            }
-            default:
-                break;
-        }
-
-        boundSprite = m_boundObject;
-        boundSprite->m_imageOffsetX = 0;
-        boundSprite->m_imageOffsetY = 0;
-        switch (m_currentRecord->m_positionMode) {
-            case WWDPOS_PLOT_OFFSET: {
-                CAniFrameRecord* positionRecord = m_currentRecord;
-                CSprite* sprite = m_boundObject;
-                sprite->m_imageOffsetX = positionRecord->m_positionParameterX;
-                sprite->m_imageOffsetY = positionRecord->m_positionParameterY;
-                break;
-            }
-            case WWDPOS_MOVE_RELATIVE: {
-                CAniFrameRecord* positionRecord = m_currentRecord;
-                CSprite* sprite = m_boundObject;
-                i32 x = sprite->m_screenX;
-                i32 dy = positionRecord->m_positionParameterY;
-                i32 dx = positionRecord->m_positionParameterX;
-                if (HAS(sprite->m_stateFlags, SPRITE_STATE_MIRROR)) {
-                    sprite->m_screenX = x - dx;
-                } else {
-                    sprite->m_screenX = x + dx;
-                }
-                sprite->m_screenY = sprite->m_screenY + dy;
-                break;
-            }
-            case WWDPOS_MOVE_ABSOLUTE:
-                m_boundObject->SetScreenX(m_currentRecord->m_positionParameterX);
-                m_boundObject->SetScreenY(m_currentRecord->m_positionParameterY);
+            case WWDSTEP_BACK_BY:
+                m_boundObject->RewindFrame(stepRecord->GetFrameParameter());
                 break;
             default:
                 break;
         }
 
-        CSprite* sprite = m_boundObject;
-        b32 shouldPlayCue = true;
-        if (HAS(static_cast<WwdGameObjectFlags>(sprite->m_flags),
-                WWD_GAME_OBJECT_FLAG_CULL_SOUND_WHEN_NOT_DRAWN)
-            || HAS(m_currentRecord->m_flags, ANI_RECORD_FLAG_CULL_CUE_WHEN_NOT_DRAWN)) {
-            if (!sprite->m_dirty.IsValid()) {
-                shouldPlayCue = false;
-            }
-        }
-        if (shouldPlayCue) {
-            CAniFrameRecord* cueRecord = m_currentRecord;
-            if (HAS(cueRecord->m_flags, ANI_RECORD_FLAG_POSITIONAL_CUE)) {
-                i32 sourceX = sprite->m_screenX;
-                CSound* soundCue = cueRecord->PickCue();
-                if (soundCue != NULL) {
-                    soundCue->PlaySpatialized(sourceX, 0, 0, 0);
-                }
-            } else {
-                CSound* soundCue = cueRecord->PickCue();
-                if (soundCue != NULL) {
-                    soundCue->Play(g_soundVolumePercent, 0, 0, false);
-                }
-            }
-        }
+        StepPosition();
+        PlayCue();
 
+        StartTiming();
         CAniFrameRecord* timingRecord = m_currentRecord;
-        i32 recordDuration = timingRecord->m_duration;
-        m_recordDurationRemaining = recordDuration;
-        m_useElapsedTime =
-            static_cast<u8>(!HAS(timingRecord->m_flags, ANI_RECORD_FLAG_FRAME_COUNT));
-
-        if (m_durationScaleBits != ANI_DURATION_SCALE_ONE_BITS) {
-            m_recordDurationRemaining = static_cast<i32>(
-                (static_cast<double>(static_cast<u32>(recordDuration)) * m_durationScale)
-            );
-        }
-
         i32 loopModeWord = IDX(timingRecord->m_loopMode);
         switch (static_cast<WwdAnimLoopMode>(loopModeWord & 0xffff)) {
             case WWDLOOP_FINISH:
                 m_finished = true;
                 break;
             case WWDLOOP_RESET_ANIMATION: {
-                if (m_animation != NULL) {
-                    m_recordIndex = 0;
-                    m_currentRecord = static_cast<CAniFrameRecord*>(m_animation->AtChecked(0));
-                    m_finished = false;
-                    m_durationScale = 1.0f;
-                    m_currentEventCode = m_pendingEventCode = m_currentRecord->m_eventCode;
-                }
+                Restart();
                 break;
             }
             case WWDLOOP_RESTART_AT_SECOND: {
-                m_recordIndex = 1;
-                m_currentRecord = static_cast<CAniFrameRecord*>(m_animation->AtChecked(1));
-                if (m_currentRecord == NULL) {
-                    m_recordIndex = 0;
-                    m_currentRecord = static_cast<CAniFrameRecord*>(m_animation->AtChecked(0));
-                }
-                if (m_currentRecord != NULL) {
-                    m_finished = false;
-                    m_recordDurationRemaining = 0;
-                    m_currentEventCode = m_pendingEventCode;
-                    m_pendingEventCode = m_currentRecord->m_eventCode;
-                }
+                RestartAtSecond();
                 break;
             }
             case WWDLOOP_AT_PARAM: {
                 if (m_currentRecord->m_frameParameter == m_boundObject->m_frameIndex) {
                     if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
-                        m_recordIndex = m_recordIndex + 1;
-                        m_currentRecord =
-                            static_cast<CAniFrameRecord*>(m_animation->AtChecked(m_recordIndex));
-                        if (m_currentRecord == NULL) {
-                            m_recordIndex = 0;
-                            m_currentRecord =
-                                static_cast<CAniFrameRecord*>(m_animation->AtChecked(0));
-                        }
-                        if (m_currentRecord != NULL) {
-                            m_currentEventCode = m_pendingEventCode;
-                            m_pendingEventCode = m_currentRecord->m_eventCode;
-                        }
+                        AdvanceToNextRecord();
                     }
                 }
                 break;
@@ -380,18 +314,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
                 CImageSet* imageSet = loopSprite->GetImageSet();
                 if (loopSprite->m_frameIndex == imageSet->GetMaxIndex() - 1) {
                     if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
-                        CAni* animation = m_animation;
-                        m_recordIndex = m_recordIndex + 1;
-                        CAniFrameRecord* nextRecord = animation->RecordAt(m_recordIndex);
-                        m_currentRecord = nextRecord;
-                        if (nextRecord == NULL) {
-                            m_recordIndex = 0;
-                            m_currentRecord = animation->RecordAt(0);
-                        }
-                        if (m_currentRecord != NULL) {
-                            m_currentEventCode = m_pendingEventCode;
-                            m_pendingEventCode = m_currentRecord->m_eventCode;
-                        }
+                        AdvanceToNextRecord();
                     }
                 }
                 break;
@@ -519,31 +442,4 @@ i32 CAniAdvanceCursor::Deserialize(CArchiver* archive) {
 RVA(0x0015cbd0, 0xe)
 i32 CAniAdvanceCursor::CanDeserialize(CArchiver* archive) {
     return archive != NULL;
-}
-
-RVA(0x0015cc30, 0x1e)
-CImage* CImageSet::GetFrame(i32 n) {
-    return GetAt(n);
-}
-
-RVA(0x0015cc50, 0x38)
-void CSprite::ClampToFirstFrame() {
-    CImageSet* seq = m_imageSet;
-    if (seq != NULL) {
-        i32 n = seq->GetMinIndex();
-        m_frameIndex = n;
-        CImage* layer = seq->GetAt(n);
-        m_frameImage = layer;
-    }
-}
-
-RVA(0x0015cc90, 0x38)
-void CSprite::ClampToLastFrame() {
-    CImageSet* seq = m_imageSet;
-    if (seq != NULL) {
-        i32 n = seq->GetMaxIndex();
-        m_frameIndex = n;
-        CImage* layer = seq->GetAt(n);
-        m_frameImage = layer;
-    }
 }

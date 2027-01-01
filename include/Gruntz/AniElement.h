@@ -24,13 +24,11 @@ struct CAniSource {
 // @identity-TODO: the original class spelling is not established.
 class CAni : public CObject {
 public:
-    inline CObject* GetAt(i32 i) const;
     CAni() {
         m_flags = 0;
         m_name = NULL;
     }
     virtual ~CAni() OVERRIDE;
-    CObject* AtChecked(i32 i) const;
     inline CAniFrameRecord* RecordAt(i32 index) const;
     i32 Build(CSoundMgr* soundRegistry, u8* data, i32 flags);
     i32 LoadResource(CSoundMgr* soundRegistry, CRezItm* entry, i32 flags);

@@ -75,6 +75,7 @@ public:
         return m_maxIndex;
     }
 
+    RVA(0x0015cc30, 0x1e)
     CImage* GetAt(i32 index) {
         if (index < m_minIndex || index > m_maxIndex) {
             return NULL;
@@ -82,8 +83,6 @@ public:
 
         return static_cast<CImage*>(m_frames.GetAt(index));
     }
-
-    CImage* GetFrame(i32 n);
 
     CWap* Owner() const {
         return GetWorld();

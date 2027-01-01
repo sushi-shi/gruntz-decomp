@@ -2088,10 +2088,7 @@ i32 CGrunt::SetExit() {
     }
 
     CWapX::SetAni(exitAnimation, false);
-    i32 frame = static_cast<CAniFrameRecord*>(
-                    m_wwdObject->GetAnimationCursor().GetAnimation()->AtChecked(0)
-    )
-                    ->GetFrameParameter();
+    i32 frame = m_wwdObject->GetAnimationCursor().GetAnimation()->RecordAt(0)->GetFrameParameter();
     SetImageFrameByName("GRUNTZ_EXITZ", frame);
     return 0;
 }
@@ -3547,11 +3544,6 @@ RVA(0x0006b260, 0x5)
 i32 CGrunt::Attack2() {
 
     return Attack();
-}
-
-RVA(0x0006b270, 0x1b)
-CObject* CAni::AtChecked(i32 i) const {
-    return GetAt(i);
 }
 
 RVA(0x0006b2a0, 0x23)

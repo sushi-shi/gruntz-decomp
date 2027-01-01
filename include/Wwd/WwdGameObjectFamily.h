@@ -301,8 +301,63 @@ public:
     void SetAni(CAni* animation, b32 advanceImmediately);
     b32 IntersectsViewport();
 
-    void ClampToFirstFrame();
-    void ClampToLastFrame();
+    RVA(0x0015cc50, 0x38)
+    void ClampToFirstFrame() {
+        if (m_imageSet != NULL) {
+            m_frameIndex = m_imageSet->GetMinIndex();
+            m_frameImage = m_imageSet->GetAt(m_frameIndex);
+        }
+    }
+    RVA(0x0015cc90, 0x38)
+    void ClampToLastFrame() {
+        if (m_imageSet != NULL) {
+            m_frameIndex = m_imageSet->GetMaxIndex();
+            m_frameImage = m_imageSet->GetAt(m_frameIndex);
+        }
+    }
+    void NextFrame() {
+        if (m_imageSet != NULL) {
+            m_frameIndex++;
+            m_frameImage = m_imageSet->GetAt(m_frameIndex);
+            if (m_frameImage == NULL) {
+                ClampToFirstFrame();
+            }
+        }
+    }
+    void PrevFrame() {
+        if (m_imageSet != NULL) {
+            if (m_frameIndex == m_imageSet->GetMinIndex()) {
+                m_frameIndex = m_imageSet->GetMaxIndex();
+            } else {
+                m_frameIndex--;
+            }
+            m_frameImage = m_imageSet->GetAt(m_frameIndex);
+        }
+    }
+    void SetFrame(i32 frame) {
+        if (m_imageSet != NULL) {
+            m_frameImage = m_imageSet->GetAt(frame);
+            m_frameIndex = frame;
+        }
+    }
+    void AdvanceFrame(i32 count) {
+        if (m_imageSet != NULL) {
+            m_frameIndex += count;
+            m_frameImage = m_imageSet->GetAt(m_frameIndex);
+            if (m_frameImage == NULL) {
+                ClampToLastFrame();
+            }
+        }
+    }
+    void RewindFrame(i32 count) {
+        if (m_imageSet != NULL) {
+            m_frameIndex -= count;
+            m_frameImage = m_imageSet->GetAt(m_frameIndex);
+            if (m_frameImage == NULL) {
+                ClampToFirstFrame();
+            }
+        }
+    }
     b32 ReadSpriteState(CArchiver* stream);
     b32 WriteSpriteState(CArchiver* stream);
 

@@ -6,15 +6,12 @@
 
 #include <stddef.h>
 
-inline CObject* CAni::GetAt(i32 i) const {
-    if (i >= 0 && i < m_records.GetSize()) {
-        return m_records.GetAt(i);
+RVA(0x0006b270, 0x1b)
+inline CAniFrameRecord* CAni::RecordAt(i32 index) const {
+    if (index >= 0 && index < m_records.GetSize()) {
+        return static_cast<CAniFrameRecord*>(m_records.GetAt(index));
     }
     return NULL;
-}
-
-inline CAniFrameRecord* CAni::RecordAt(i32 index) const {
-    return static_cast<CAniFrameRecord*>(GetAt(index));
 }
 
 #endif // GRUNTZ_ANIELEMENTINLINE_H
