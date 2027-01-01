@@ -131,9 +131,10 @@ statement is retail's. This list holds the rest.
 - `STEP_AXIS` (MotionMacros.h): the highest speed is held only in the positive direction. Nobody sets
   `m_maxVelocity`, so it stays at its huge first value and this is never seen.
 - `CellKey` (TriggerMgr.h): `tileX * 0x100 + tileY` gives two tiles the same key in a level of more
-  than 256 rows. Retail bug, or meant: no level of the game is that high.
+  than 256 rows. Retail bug, or meant as the limit of a level.
 
 ## 3. Statements of exact functions that look like a fault of ours
+
 No statement of a function at 100 looks wrong because of us: instructions, constants and targets
 are retail's. What looks wrong are names:
 
@@ -143,5 +144,5 @@ are retail's. What looks wrong are names:
   in `CDroppedObject::Dropping` therefore says "hole".
 
 Two remarks that stood in the source before this pass are in functions below 100:
-`CCompConAI::UpdateAllGruntz` and `CPlay::LoadScrollSpeedOptions`. Both statements are
-retail's by their bytes, so the remarks were left.
+`CCompConAI::UpdateAllGruntz` and `CPlay::LoadScrollSpeedOptions`. They were left as they stood,
+and their statements were not checked against the bytes again.
