@@ -1,2 +1,0 @@
-rva	unit	function	lost_max	cur	cause
-0x0fe6b0	gruntzstatusbar	?Draw@CGruntzStatusBar@@QAEHXZ	100.0000	99.7895	compiler state: two loads of the CDisplayBuffers locals swap with the image anchors; the text before this lane scores the same 99.79 in this place
