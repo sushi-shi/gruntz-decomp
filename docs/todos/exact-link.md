@@ -158,11 +158,9 @@ an MFC application with `/Yu"stdafx.h"`, both with
     defined behind the constructor.
 - Functions kept from another object than the unit whose retail band holds
   them:
-  * `gruntzmgr` from `multi` (`CMulti`'s destructor, `0x08d270`, with its two
-    exception parts) and `play` from `gruntzmgr`
-    (`CPlay::OnSharedAssetDirectoriesResolved`, `0x0d0030`): the first is
-    inline in its class, the second defined in `Play.cpp`.
-  * `actionarea` from `ingameicon` (`CWapX::Archive`, `0x008c00`) and from
+  * `play` from `gruntzmgr` (`CPlay::OnSharedAssetDirectoriesResolved`,
+    `0x0d0030`).
+  * `actionarea` from `grunt` (`CWapX::Archive`, `0x008c00`) and from
     `battlezmapconfig` (cl's vector constructor iterator, `0x007c20`).
 - `.bss`: storage retail keeps that no retail instruction reads or writes, so
   no global can be given to it. `gruntz exact marks --source` lists it with

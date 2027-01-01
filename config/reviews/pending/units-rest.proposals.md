@@ -4,10 +4,10 @@ What this lane found and did not do, and why.
 
 ## Functions and globals still in another object than retail's
 
-- `CMulti::~CMulti` (`0x08d270`, with its two exception parts) and
-  `CPlay::OnSharedAssetDirectoriesResolved` (`0x0d0030`): files of other lanes.
+- `CPlay::OnSharedAssetDirectoriesResolved` (`0x0d0030`): retail's copy is
+  `play`'s, ours `gruntzmgr`'s. Files of other lanes.
 - `CWapX::Archive` (`0x008c00`): retail keeps the copy of `actionarea`, ours is
-  the one of `ingameicon`, because `ActionArea.cpp` does not include
+  the one of `grunt`, because `ActionArea.cpp` does not include
   `WapSerializationInline.h`. In the precompiled header it would close the
   object the way retail has it, behind `~CWapX`. Not tried: it moves the
   compiler state of every game unit.
