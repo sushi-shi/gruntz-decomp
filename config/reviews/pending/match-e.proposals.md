@@ -17,21 +17,6 @@ Scores were measured in a trial and then reverted unless a line says otherwise.
   behind it. Most constructors of this lane were closed by reading this way.
 - This belongs on a page of `docs/vc5/patterns/`.
 
-## `GameSerializationCallback`: lane B's change, measured again here
-
-Lane B applies it; nothing of it is in this lane. As headers on
-`serialobjectfactory`, on top of this lane's `CUserLogic`:
-
-- four points of `CGrunt` as `POINT` and the three pairs of `CPathHazard` as
-  `DoubleVector2` give 100.00;
-- three points, without `m_pendingTriggerPx`, stay at 99.99: the two writes in
-  `GruntMgr.cpp` are needed;
-- the vectors alone change no call; the points alone lose the kept
-  `CVoiceTrigger()`.
-- With the vectors in `HazardLogic.cpp` (46 uses) the functions of `CPathHazard`,
-  `CRainCloud` and `CUFO` keep their bytes, but `CPathHazard::Moving` is then an
-  edited function that compiler state moves between 100 and 99.99.
-
 ## `AddSelectedTabItems` lacks two inline calls in one place
 
 The constructors of the status bar items are right: `AddAllItems`,
@@ -63,7 +48,7 @@ This replaces the paragraph "The constructor of `CStatusBarItem` costs ..." of
 - `CImageSetMgr::FindImageSet`: the registry's own look-up. `CWap::FindImageSet`
   calls it. Sites that write `m_world->FindImageSet` and are off by a rotation
   there may be `GetImageRegistry()->FindImageSet`.
-- `CPlayerSlot::SetFocus(x, y)` and `CPlay::SetAnchor(index, x, y)`: retail loads
+- `CPlayerSlot::SetFocus(x, y)` and `CPlay::SetWarpStonePosition(index, x, y)`: retail loads
   y before x, as for the arguments of a call.
 - `SetPlayerOf(object, player)` in `FortressLogic.cpp`: `CExitTrigger` needs a
   removed test of the new sprite between the load of the player and its store.
@@ -78,6 +63,10 @@ This replaces the paragraph "The constructor of `CStatusBarItem` costs ..." of
 - `CWarlord` numbers the warlords from 1 in its constructor: `owner + 1` is kept
   from in front of the colour look-up to the switch. `WarlordOwner` may have
   started at 1.
+
+- `PackRgb16` returns the expression with a cast on every term, as `PackPalEntry16`
+  below it does. With a local for the result it costs 45 and orders the terms
+  otherwise. `CGruntzMgr::ConfigureSurfaceColorKey` is exact again with it (90.83).
 
 ## What still differs, by function
 
@@ -120,7 +109,7 @@ Changes with the count and is exact at none, so something is wrong in the source
 Does not change with any count tried: `CGruntCreationPoint`, `SetBattleCry`,
 `CRollingBall::Idle`, `CBoomerang::Init`, `CProjectile::Init`, `CInGameIcon`,
 `CSingleFrameMessage`, `CActionOptions::Draw`, `CGruntzStatusBar::Init`,
-`OnLButtonDown`, `AddSelectedTabItems`, `GameSerializationCallback`.
+`OnLButtonDown`, `AddSelectedTabItems`.
 
 The scan is also a way to find the source: at count 68 four palettes of the small
 map were exact together and `SetTileSet1Colors`, `3` and `5` at none of 512. Read
