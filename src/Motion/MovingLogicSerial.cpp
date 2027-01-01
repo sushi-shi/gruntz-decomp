@@ -15,6 +15,9 @@ const double g_movingLogicEpsilon = 0.1;
 
 RVA(0x0016cdd0, 0x22f)
 ostream& WriteCurve(ostream& accum, const CMotionMgr& c) {
+    // Retail bug: the numbers are written as text with nothing between them, so they run together
+    // and ReadCurve finds other ones. A moving object is given a wrong speed and place when a game
+    // is loaded.
     accum << c.m_time;
     accum << c.m_deltaTime;
     accum << c.m_acceleration.m_x;
