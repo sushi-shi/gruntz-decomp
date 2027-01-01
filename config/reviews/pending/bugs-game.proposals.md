@@ -28,6 +28,16 @@ statement is retail's. This list holds the rest.
   `GAMESTATE_CREDITS_OVER_CURRENT`, which `SetGameState` never creates;
   `OnActivateApp` asks for `GAMESTATE_CREDITS`. So music turned on or off in the
   credits changes nothing until they end.
+- `CGrunt::SetIdle` (GruntBehavior.cpp): `if (focused && idle > 90)`. `idle` is 1 or 2, so the
+  first voice of an idle grunt is never heard. The bytes prove that this is the original: the
+  result of the roll before it is thrown away and the register of `idle` is compared with 90. It
+  evidently should be the roll. Mark it `Retail bug:` when the function matches.
+- `CGrunt::PreprocessState` (GruntBehavior.cpp): `m_shimmerTiming` is stopped and never started, so
+  an invulnerable grunt changes its colour in every frame. The ghost and the invulnerability end
+  without removing `m_powerupSprite`, so the sign of an earlier powerup stays above the grunt.
+  `GetRandom(5) + row - 3` gives -3 to 2, which is not even around the middle.
+- `CGrunt::OnStruck` (GruntCombat.cpp): the easy mode rounds with `halfDamage + halfDamage % 5`,
+  which is no rounding to five (8 gives 11). A kill by reactive armour is credited to -1, nobody.
 
 ## 2. Doubtful cases, not marked
 
@@ -57,6 +67,11 @@ statement is retail's. This list holds the rest.
   `ExistProcess` hands out, are never closed.
 - `CGruntzMgr::Save`, `Load`: `m_loadingSaveGame` goes through the file, so it is false
   from the first lines of a load on. Nothing asks for it that late.
+- `CGrunt::MovingToy` (GruntBehavior.cpp): once `m_idleDelayTiming` has run out, the voice of a grunt
+  on a toy is asked for in every frame. Retail bug, or meant: `PlayGruntVoice` may hold it back.
+- `CGrunt::GiveItem` (Grunt.cpp): the conversion always runs for its own time and ignores the
+  duration the level gives, as the other powerups do not. Retail bug, or meant.
+- `CGrunt::SetIdle` and `SetAnis`: the idle poses 4 and 5 are loaded and never chosen.
 
 ## 3. Statements of exact functions that look like a fault of ours
 

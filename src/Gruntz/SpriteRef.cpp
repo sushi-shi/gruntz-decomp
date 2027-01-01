@@ -200,6 +200,8 @@ i32 CGruntPalette::Build(CShadeTableCache* cache, CShadeTable* shade, ColorTint 
             r2 = 0x40;
             g2 = 0x40;
             b2 = 0x40;
+            // Retail bug: the middle shade of black is as dark as the lowest one. In every other
+            // colour it lies halfway to the bright one, which would be 0x30 here.
             r1 = 0x20;
             g1 = 0x20;
             b1 = 0x20;

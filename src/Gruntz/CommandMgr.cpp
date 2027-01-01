@@ -191,6 +191,8 @@ void CCommandMgr::AddCommand(
     u8 scheduleSlot
 ) {
     CGruntzMultiCommand* command = CGruntzMultiCommand::GetFreeCommand();
+    // Retail bug: the result is ignored. Init refuses more units than it has bits for, and the
+    // command then goes out with what its last use left in it.
     command->Init(
         playerIndex,
         commandKind,

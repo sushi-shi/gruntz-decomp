@@ -491,6 +491,9 @@ void CGrunt::SetDirection(i32 unused, CDirection facing) {
         } else if (IsAnimationAct("E")) {
             SetAni(m_poseAttackIdle, false);
             DECLARE_FIRST_ANIMATION_FRAME(frame, animation, record)
+            // Retail bug: the picture is taken for the old direction, since m_facing is set only
+            // below. A grunt that turns in its attack stance keeps looking the old way; the other
+            // arms use DirectionData(facing).
             SetImageFrameByName(FacingData()->AttackName().GetBuffer(0), frame);
         } else if (IsAnimationAct("I") || IsAnimationAct("M")) {
             m_facing = facing;
@@ -1258,6 +1261,8 @@ b32 CGrunt::ShowWingzTimeSprite() {
 
 RVA(0x0004d650, 0xa1)
 b32 CGrunt::CreatePowerupSprite(i32 powerupId) {
+    // Retail bug: a powerup taken while another one lasts gets no sign of its own, and the old
+    // sign stays above the grunt. The old sprite should be removed first.
     if (m_powerupSprite) {
         return false;
     }
@@ -1914,6 +1919,9 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             StartLoopingPowerupSound("GAME_GHOSTLOOP");
             return true;
         }
+        // Retail bug: this powerup and the three below do not end a ghost that is still running.
+        // Only the end of the ghost itself makes the grunt solid again, so a ghost that takes
+        // another powerup stays transparent.
         case PICKUP_INVULNERABILITY: {
             m_powerupType = GRUNT_INVULNERABLE;
             if (m_powerupDuration == 0) {
@@ -1976,6 +1984,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
                 }
                 sb->Redraw();
             }
+            // Retail bug: this runs the machine of the player at this computer, whoever picked the
+            // megaphone up. It should run only when m_playerIndex is the local player.
             play->m_statusBar->StartGruntMachine();
             return true;
         }
@@ -3511,6 +3521,8 @@ void CGrunt::SetColor(i32 colorIndex) {
         m_activePickupType >= PICKUP_TOYZ_FIRST
     );
     CSprite* object = m_object;
+    // Retail bug: this also makes a ghost solid while its powerup still runs. Load puts the
+    // transparency back after the same call; here it is forgotten.
     object->SetDrawFill(SHADE_PAL_16, table);
 }
 
@@ -3600,6 +3612,8 @@ void CGrunt::StartLoopingPowerupSound(const char* key) {
     if (sound != NULL) {
         return;
     }
+    // Retail bug: nothing asks whether the sound is switched off, as the twin for the toys does.
+    // The loop of a powerup is heard even then.
     CSound* cue = g_gameReg->World()->GetSoundMgr()->GetSound(key);
     if (cue == NULL) {
         return;

@@ -704,6 +704,8 @@ void CGrunt::PostprocessState(char* name) {
         if (m_powerupType == GRUNT_NORMAL) {
             StopLoopingPowerupSound();
         } else {
+            // Retail bug: the loop stops when the grunt leaves the view and nothing starts it
+            // again when the grunt comes back. Only taking a powerup starts it.
             if (!::PtInRect(g_gameReg->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
                 StopLoopingPowerupSound();
             }
@@ -1589,6 +1591,8 @@ i32 CGrunt::SetUsingToy(b32 walking, b32 commit) {
     if (toy1ExcessMs == 0 && toy2ExcessMs == 0) {
         i32 roll = GetRandom(1, 100);
         toyPose = (roll >= m_toyVariantThreshold) ? IDX(GRUNT_TOY2) : IDX(GRUNT_TOY1);
+        // Retail bug: these two arms are exchanged. Each one takes the animation that lasts longer
+        // than the time left instead of the one that fits.
     } else if (toy1ExcessMs != 0 && toy2ExcessMs == 0) {
         toyPose = IDX(GRUNT_TOY1);
     } else if (toy2ExcessMs != 0 && toy1ExcessMs == 0) {
@@ -1876,6 +1880,9 @@ i32 CGrunt::Moving() {
     if (elapsed <= 10000) {
         return 0;
     }
+    // Retail bug: the time grows by the length of a frame, so it is a whole number of seconds only
+    // by chance. The voices of a walking grunt are hardly ever heard; the test was meant to pass
+    // once a second.
     if (elapsed % MILLIS_PER_SECOND != 0) {
         return 0;
     }
@@ -2941,6 +2948,8 @@ i32 CGrunt::UsingBomb() {
                 false
             )
             != NULL) {
+            // Retail bug: the kill is credited to nobody, although the explosion below names the
+            // player of this grunt.
             m_gruntMgr->RemoveGrunt(playerIndex, unitIndex, DEATH_EXPLODE, -1);
             m_gruntMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
         } else {
