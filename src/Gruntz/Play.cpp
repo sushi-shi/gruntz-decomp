@@ -3751,7 +3751,7 @@ void CPlay::DrawSaveMessage(i32 messageId) {
 
     RECT textRect;
     RECT viewport = m_world->GetLevel()->GetViewportRect();
-    GET_TEXT_BOUNDS(textRect, viewport);
+    GetTextBounds(&textRect, &viewport);
     DrawTextToFrontSurface(m_world, &text, &textRect, 120, true, 255, 255, 0, true);
     m_stepCountdown = 2;
 }
@@ -3777,10 +3777,10 @@ void CPlay::DrawMessageText(
     }
 
     if (bounds != NULL) {
-        GET_TEXT_BOUNDS(textRect, *bounds);
+        GetTextBounds(&textRect, bounds);
     } else {
         RECT viewport = m_world->GetLevel()->GetViewportRect();
-        GET_TEXT_BOUNDS(textRect, viewport);
+        GetTextBounds(&textRect, &viewport);
     }
 
     if (toFrontPage != false) {

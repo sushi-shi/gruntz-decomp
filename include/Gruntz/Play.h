@@ -101,7 +101,7 @@ public:
     }
     virtual b32 OnUpdate() OVERRIDE;
 
-    virtual b32 Init(CGruntzMgr*, i32, i32) OVERRIDE;
+    virtual b32 Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
 
     virtual void Term() OVERRIDE;
 
