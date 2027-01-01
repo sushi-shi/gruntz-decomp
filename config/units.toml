@@ -620,16 +620,19 @@ pch = "gruntz"
 unit = "netmgr"
 source = "src/NetMgr/NetMgr.cpp"
 flags = "cpp"
+pch = "auto"
 
 [[unit]]
 unit = "netmgrnodes"
 source = "src/NetMgr/NetMgrNodes.cpp"
 flags = "cpp"
+pch = "auto"
 
 [[unit]]
 unit = "netmgrerror"
 source = "src/NetMgr/NetMgrReportError.cpp"
 flags = "cpp"
+pch = "auto"
 
 [[unit]]
 unit = "winmain"
@@ -935,6 +938,7 @@ pch = "auto"
 unit = "ddsurfacekinds"
 source = "src/DDrawMgr/DDSurfaceKinds.cpp"
 flags = "cpp"
+pch = "auto"
 
 [[unit]]
 unit = "ddrawmgr"
@@ -970,41 +974,49 @@ pch = "auto"
 unit = "dinmgr2"
 source = "src/DinMgr2/DinMgr2.cpp"
 flags = "cpp"
+pch = "auto"
 
 [[unit]]
 unit = "dinmgr2error"
 source = "src/DinMgr2/DinMgr2ReportError.cpp"
 flags = "cpp"
+pch = "auto"
 
 [[unit]]
 unit = "keyboarddevice"
 source = "src/DinMgr2/KeyboardDevice.cpp"
 flags = "cpp"
+pch = "auto"
 
 [[unit]]
 unit = "gamedevice"
 source = "src/DinMgr2/GameDevice.cpp"
 flags = "cpp"
+pch = "auto"
 
 [[unit]]
 unit = "mousedevice"
 source = "src/DinMgr2/MouseDevice.cpp"
 flags = "cpp"
+pch = "auto"
 
 [[unit]]
 unit = "joystickdevice"
 source = "src/DinMgr2/JoystickDevice.cpp"
 flags = "cpp"
+pch = "auto"
 
 [[unit]]
 unit = "inputdevicegroup"
 source = "src/DinMgr2/InputDeviceGroup.cpp"
 flags = "cpp"
+pch = "auto"
 
 [[unit]]
 unit = "inputdevice"
 source = "src/DinMgr2/InputDevice.cpp"
 flags = "cpp"
+pch = "auto"
 
 [[unit]]
 unit = "dsndmgr"
