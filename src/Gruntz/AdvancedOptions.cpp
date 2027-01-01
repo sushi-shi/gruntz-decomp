@@ -78,6 +78,7 @@ void ResetDialog(HWND hWnd) {
     CheckDlgButton(hWnd, IDC_DISABLE_VIDEO, BST_UNCHECKED);
     CheckDlgButton(hWnd, IDC_DISABLE_AUDIO, BST_UNCHECKED);
     CheckDlgButton(hWnd, IDC_DISABLE_SOUND, BST_UNCHECKED);
+    // Retail bug: IDC_DISABLE_MOVIE is left out, so the default settings keep that box as it is.
     CheckDlgButton(hWnd, IDC_DISABLE_MUSIC, BST_UNCHECKED);
 }
 

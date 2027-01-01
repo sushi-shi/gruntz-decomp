@@ -21,6 +21,13 @@ statement is retail's. This list holds the rest.
   heard only after the projectile has left the view once.
 - `CGrunt::UpdateTimeBombz`: `m_enemyDetectVoicePending = false` with no enemy near, as in
   the marked steps of the other computer gruntz.
+- `CGruntzMgr::OnCommand` (CMD_LOAD_SAVED_GAME): the arm of a custom Questz level does not
+  clear `m_isBuiltInBattlezLevel`. Loaded out of a built-in Battlez game, which
+  keeps the play state, `CPlay::SetLevel` looks for the custom file among the
+  Battlez maps and fails. (CMD_TOGGLE_MUSIC): it asks for
+  `GAMESTATE_CREDITS_OVER_CURRENT`, which `SetGameState` never creates;
+  `OnActivateApp` asks for `GAMESTATE_CREDITS`. So music turned on or off in the
+  credits changes nothing until they end.
 
 ## 2. Doubtful cases, not marked
 
@@ -46,6 +53,10 @@ statement is retail's. This list holds the rest.
   Retail bug, or meant: the glitter marks the place.
 - `CGrunt::UpdateToolThief`: when the victim is gone, `m_arrivalCell.x = 0` names the
   first grunt; the same case below sets -1. The next pass mends it.
+- `CGruntzMgr::BrowseWeb`, `LaunchApp`: the handles of the new process, and the one
+  `ExistProcess` hands out, are never closed.
+- `CGruntzMgr::Save`, `Load`: `m_loadingSaveGame` goes through the file, so it is false
+  from the first lines of a load on. Nothing asks for it that late.
 
 ## 3. Statements of exact functions that look like a fault of ours
 

@@ -69,6 +69,8 @@ BOOL CALLBACK SaveMgr_InfoDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)
     switch (msg) {
         case WM_PAINT: {
             HWND imageControl = GetDlgItem(hDlg, IDC_INFO_IMAGE);
+            // Retail bug: without a picture nothing is painted and the window stays marked for
+            // painting, so Windows sends this message again without end.
             if (g_pDibMgr == NULL || g_previewImage == NULL || imageControl == NULL) {
                 return true;
             }

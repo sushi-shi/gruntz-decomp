@@ -437,6 +437,8 @@ void CMapMgr::AddToClosed(PATHNODE* node) {
         slot->m_cellNext = NULL;
         slot->m_searchNode = node;
     } else {
+        // Retail bug: slot gets no m_searchNode and old no way back to it. No cell is ever closed
+        // twice, so nothing reaches this.
         slot->m_cellPrev = old;
         slot->m_cellNext = (*head)->m_cellNext;
         *head = slot;

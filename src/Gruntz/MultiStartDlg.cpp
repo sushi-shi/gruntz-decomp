@@ -946,6 +946,8 @@ void CMultiStartDlg::OnUpdate() {
     g_updateBusy = true;
     CSession* session = g_multi->m_netMgr->GetSelectedSession();
     if (session == NULL) {
+        // Retail bug: g_updateBusy stays set on this way out, and neither this window nor the next
+        // one is ever brought up to date again.
         return;
     }
     g_multi->m_netMgr->EnumPlayers(session, DPENUMPLAYERS_ALL);
@@ -1013,6 +1015,8 @@ void CMultiStartDlg::OnUpdate() {
     }
     if (g_multi->m_sessionTerminated) {
         KillTimer(MULTI_START_UPDATE_TIMER);
+        // Retail bug: the window stays open behind this message although its timer has stopped.
+        // The other endings below close it.
         g_multi->DisplayError("The game session has been terminated.", 0);
         g_updateBusy = false;
         return;
@@ -1089,7 +1093,8 @@ void CMultiStartDlg::OnOK() {
     if (!g_multi->m_isHost) {
         return;
     }
-    // The original tests the addresses of the two functions, not their results.
+    // Retail bug: the addresses of the two functions are tested and not their results, so a game
+    // without delays is never held back.
     if (&CMulti::GetCmdDelay == NULL) {
         return;
     }

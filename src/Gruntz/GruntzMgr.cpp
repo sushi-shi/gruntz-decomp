@@ -501,6 +501,8 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
     b32 ambientEnabled = m_settings->Get("Ambient", m_isAmbientEnabled);
     b32 interlaced = m_settings->Get("Interlaced", m_isInterlaced);
     b32 highDetail = m_settings->Get("High Detail", m_isHighDetail);
+    // Retail bug: this reads the value of the line above. Term stores the setting as "Effects",
+    // and nobody reads it, so the choice is lost at every start.
     b32 effectsEnabled = m_settings->Get("High Detail", m_isEffectsEnabled);
     m_isEasyMode = m_settings->Get("Easy Mode", m_isEasyMode);
     Resolution resolution =
@@ -555,6 +557,7 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
         if (strstr(buf, "NOLOGO")) {
             noLogo = true;
         }
+        // Retail bug: the answer is thrown away, so this word on the command line does nothing.
         strstr(buf, "NOMOVIES");
         if (strstr(buf, "LOAD:")) {
             strcpy(cpy, buf);
@@ -576,6 +579,8 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
                         }
                     }
                 }
+                // Retail bug: nothing reads the name afterwards, so LOAD: does nothing, and a long
+                // one runs over the end of the buffer.
                 strcpy(levelName, tok);
             }
         }
@@ -761,6 +766,7 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
     if (!m_gruntPalettes->Init(m_shadeCache, m_world)) {
         SAFE_DELETE(m_gruntPalettes);
 
+        // Retail bug: the setup goes on without the palettes. Every other failure here ends it.
         ReportError(IDX(IDS_INITIALIZE_GAME), 1046);
     }
 
@@ -1931,6 +1937,8 @@ b32 RestoreGameGraphics() {
     if (!g_graphicsRestoreEnabled) {
         return false;
     }
+    // Retail bug: this is set back only at the end. After one restore that failed or came too
+    // early the game never restores its graphics again.
     g_graphicsRestoreEnabled = false;
     if (g_gameReg == NULL) {
         return false;
@@ -2130,6 +2138,8 @@ b32 CGruntzMgr::SetNextGameLevel() {
     if (next > IDX(QUESTLEVEL_TRAINING_LAST)) {
         next = IDX(QUESTLEVEL_FIRST);
     }
+    // Retail bug: the numbers between the last quest and the first training level are not skipped
+    // but refused with an error, here and in SetPreviousGameLevel.
     if (next <= IDX(QUESTLEVEL_CAMPAIGN_LAST) || next >= IDX(QUESTLEVEL_TRAINING_FIRST)) {
         state->OnExit(state->GetType());
         if (static_cast<CPlay*>(state)->SetLevel(next, 1)) {
@@ -3516,6 +3526,7 @@ b32 CGruntzMgr::CanPlayMovies() {
 RVA(0x00090ac0, 0x1cc)
 void CGruntzMgr::ReportWorldStatus(WorldInitReportTag tag) {
     if (m_world == NULL) {
+        // Retail bug: there is no return after this report, and m_world is read all the same.
         ReportError(IDX(IDS_INITIALIZE_GAME), IDX(tag));
     }
     GZ_ENUM_STORAGE(WorldInitError, u32) status = World()->m_lastError;
@@ -4084,6 +4095,7 @@ i32 CGruntzMgr::ScanObjectsInRadius(
         if (HAS(obj->m_objectType, mask)) {
             i32 adx = abs(obj->m_screenX - x);
             i32 ady = abs(obj->m_screenY - y);
+            // Retail bug: ady is added to itself and not squared.
             if (SQR(adx) + ady + ady < r2) {
                 count++;
                 if (!cb(obj, user)) {
@@ -4243,6 +4255,8 @@ b32 CGruntzMgr::DoQuickLoad() {
             return true;
         }
         PostMessageA(m_gameWnd->GetHwnd(), WM_COMMAND, IDX(CMD_LOAD_SAVED_GAME), 0);
+        // Retail bug: the game is loaded only when the message posted above arrives, so this is
+        // shown before it and also when it fails.
         GetChatMgr()->AddString("Game Quickloaded successfully.", GAME_TEXT_FLAGS_NONE, 17);
         return true;
     }
@@ -4648,6 +4662,9 @@ b32 CGruntzMgr::Load(CArchiver* ar) {
     m_strWorldFile = buf;
 
     ar->Read(&m_loadingSaveGame, sizeof(m_loadingSaveGame));
+    // Retail bug: the volume of the saved game is not handed on to the sounds as
+    // SetMasterSoundVolume does, so only the looping ones, which ask for m_soundVolume, play with
+    // it.
     ar->Read(&m_soundVolume, sizeof(m_soundVolume));
     ar->Read(&m_isBuiltInBattlezLevel, sizeof(m_isBuiltInBattlezLevel));
     ar->Read(&m_isBuiltInMultiplayerLevel, sizeof(m_isBuiltInMultiplayerLevel));

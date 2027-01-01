@@ -189,6 +189,9 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
             typeControl->EnableWindow(true);
             maxGruntzControl->EnableWindow(true);
             if (GetType(i) == IDX(PLAYER_TYPE_NONE)) {
+                // Retail bug: "Human" is the first entry of the player's own list and counts as
+                // none here. The two fields below leave the player out, and the name does not, so
+                // it cannot be changed.
                 nameControl->EnableWindow(false);
                 if (i != 0) {
                     colorControl->EnableWindow(false);
