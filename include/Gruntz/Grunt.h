@@ -906,6 +906,22 @@ public:
         b32 clearEndpointFlags,
         i32 extraPassableMask
     );
+    b32 MoveToTile(
+        Coord tile,
+        i32 arrivalAction,
+        i32 blockedMask,
+        b32 clearEndpointFlags,
+        i32 extraPassableMask
+    ) {
+        return MoveToTile(
+            tile.m_x,
+            tile.m_y,
+            arrivalAction,
+            blockedMask,
+            clearEndpointFlags,
+            extraPassableMask
+        );
+    }
     inline i32 GetSquaredTileDistance(CGrunt* other);
 
     b32 SetCarriedToy(PickupType toyType);

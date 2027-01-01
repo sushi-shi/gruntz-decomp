@@ -55,6 +55,16 @@ public:
         i32 clearEndpointFlags
     );
 
+    b32 RouteUnitTo(
+        CGrunt* unit,
+        Coord goal,
+        i32 blockedMask,
+        i32 passableMask,
+        i32 clearEndpointFlags
+    ) {
+        return RouteUnitTo(unit, goal.m_x, goal.m_y, blockedMask, passableMask, clearEndpointFlags);
+    }
+
     b32 RouteUnitToGoal(CGrunt* unit, Coord goal, i32 blockedMask, i32 passableMask);
     b32 TrySpawnGrunt(b32 allowReserved);
     b32 CanIssueAiOrders(CGrunt* unit);
@@ -78,7 +88,6 @@ public:
     CGrunt* FindNearestEnemyInBox(Coord center, i32 halfW, i32 halfH);
     CGrunt* FindNearbyEnemy(CGrunt* unit);
     i32 ChooseOpponent() const;
-    bool IsEnemyInRect(const CRect& rect);
     b32 HandleUnitContact(CGrunt* actor, CGrunt* other);
     b32 RouteToNearbyPickup(CGrunt* unit);
 

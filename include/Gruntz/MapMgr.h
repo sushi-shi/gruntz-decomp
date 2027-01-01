@@ -84,6 +84,9 @@ public:
     b32 IsValidTile(i32 x, i32 y) const {
         return static_cast<u32>(x) < GetWidth() && static_cast<u32>(y) < GetHeight();
     }
+    b32 IsValidTile(Coord tile) const {
+        return static_cast<u32>(tile.m_x) < m_width && static_cast<u32>(tile.m_y) < m_height;
+    }
     u32 GetHeight() const {
         return m_height;
     }

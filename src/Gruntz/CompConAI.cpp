@@ -566,23 +566,6 @@ static inline void DelayOrdersAfterEscape(CGrunt* unit) {
     unit->m_arrivalRerollTiming.Start(8000);
 }
 
-inline bool CCompConAI::IsEnemyInRect(const CRect& rect) {
-    for (i32 player = 0; player < PLAYER_SLOT_COUNT; ++player) {
-        if (player != m_playerIndex) {
-            for (i32 i = 0; i < TM_UNITS_PER_PLAYER; ++i) {
-                CGrunt* enemy = m_gruntMgr->UnitAt(player, i);
-                if (enemy != NULL) {
-                    CPoint tile(enemy->GetScreenTileX(), enemy->GetScreenTileY());
-                    if (rect.PtInRect(tile)) {
-                        return true;
-                    }
-                }
-            }
-        }
-    }
-    return false;
-}
-
 // @early-stop
 RVA(0x000267c0, 0x2850)
 b32 CCompConAI::UpdateAllGruntz() {
@@ -594,7 +577,10 @@ b32 CCompConAI::UpdateAllGruntz() {
         }
         if (unit != NULL && !unit->CoordsEmpty()) {
             Coord tile = *unit->GetHeadCoord();
-            i32 flags = m_mapMgr->CellFlagsAt(tile.m_x, tile.m_y);
+            i32 flags = 0;
+            if (m_mapMgr->IsValidTile(tile)) {
+                flags = m_mapMgr->CellFlagsAtUnchecked(tile.m_x, tile.m_y);
+            }
         }
         if (unit != NULL && !unit->IsArrivalRerollPending()) {
             RouteToNearbyPickup(unit);
@@ -700,11 +686,9 @@ b32 CCompConAI::UpdateAllGruntz() {
                              probeX < unit->GetScreenTile().m_x + 3;
                              probeX++) {
                             Coord top(probeX, unit->GetScreenTile().m_y - 2);
-                            if (static_cast<u32>(top.m_x) < m_mapMgr->GetWidth()
-                                && static_cast<u32>(top.m_y) < m_mapMgr->GetHeight()
+                            if (m_mapMgr->IsValidTile(top)
                                 && unit->MoveToTile(
-                                       top.m_x,
-                                       top.m_y,
+                                       top,
                                        0,
                                        BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_PYRAMID_OR_BRIDGE)
                                            | BRICKZ_CELL_OCCUPIED,
@@ -716,11 +700,9 @@ b32 CCompConAI::UpdateAllGruntz() {
                                 return true;
                             }
                             Coord bottom(probeX, unit->GetScreenTile().m_y + 2);
-                            if (static_cast<u32>(bottom.m_x) < m_mapMgr->GetWidth()
-                                && static_cast<u32>(bottom.m_y) < m_mapMgr->GetHeight()
+                            if (m_mapMgr->IsValidTile(bottom)
                                 && unit->MoveToTile(
-                                       bottom.m_x,
-                                       bottom.m_y,
+                                       bottom,
                                        0,
                                        BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_PYRAMID_OR_BRIDGE)
                                            | BRICKZ_CELL_OCCUPIED,
@@ -735,12 +717,10 @@ b32 CCompConAI::UpdateAllGruntz() {
                         for (i32 probeY = unit->GetScreenTile().m_y - 2;
                              probeY < unit->GetScreenTile().m_y + 3;
                              probeY++) {
-                            i32 left = unit->GetScreenTile().m_x - 2;
-                            if (static_cast<u32>(left) < m_mapMgr->GetWidth()
-                                && static_cast<u32>(probeY) < m_mapMgr->GetHeight()
+                            Coord left(unit->GetScreenTile().m_x - 2, probeY);
+                            if (m_mapMgr->IsValidTile(left)
                                 && unit->MoveToTile(
                                        left,
-                                       probeY,
                                        0,
                                        BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_PYRAMID_OR_BRIDGE)
                                            | BRICKZ_CELL_OCCUPIED,
@@ -752,12 +732,10 @@ b32 CCompConAI::UpdateAllGruntz() {
                                 return true;
                             }
                             // The right-side bounds check still passes the left column to MoveToTile.
-                            if (static_cast<u32>(unit->GetScreenTile().m_x + 2)
-                                    < m_mapMgr->GetWidth()
-                                && static_cast<u32>(probeY) < m_mapMgr->GetHeight()
+                            Coord right(unit->GetScreenTile().m_x + 2, probeY);
+                            if (m_mapMgr->IsValidTile(right)
                                 && unit->MoveToTile(
                                        left,
-                                       probeY,
                                        0,
                                        BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_PYRAMID_OR_BRIDGE)
                                            | BRICKZ_CELL_OCCUPIED,
@@ -847,13 +825,9 @@ b32 CCompConAI::UpdateAllGruntz() {
             && rand() % g_battlezWandUseChanceDenominator == 0) {
             i32 radius = g_buteMgr.GetInt("Spellz", "SpellRadius", 8);
             CDynamic* sprite = unit->GetSpriteObject();
-            Coord upperLeft;
-            upperLeft.m_x = sprite->m_screenX;
-            upperLeft.m_y = sprite->m_screenY;
+            Coord upperLeft(sprite->m_screenX, sprite->m_screenY);
+            Coord lowerRight(sprite->m_screenX, sprite->m_screenY);
             ScreenTile(&upperLeft);
-            Coord lowerRight;
-            lowerRight.m_x = sprite->m_screenX;
-            lowerRight.m_y = sprite->m_screenY;
             ScreenTile(&lowerRight);
             CRect spell(
                 upperLeft.m_x - radius,
@@ -861,14 +835,25 @@ b32 CCompConAI::UpdateAllGruntz() {
                 lowerRight.m_x + radius,
                 lowerRight.m_y + radius
             );
-            if (IsEnemyInRect(spell)) {
-                m_gruntMgr->UseTool(
-                    unit->GetPlayerIndex(),
-                    unit->GetUnitIndex(),
-                    unit->TilePx().m_x,
-                    unit->TilePx().m_y
-                );
-                return true;
+            for (i32 player = 0; player < PLAYER_SLOT_COUNT; ++player) {
+                if (player != m_playerIndex) {
+                    for (i32 j = 0; j < TM_UNITS_PER_PLAYER; ++j) {
+                        CGrunt* enemy = m_gruntMgr->UnitAt(player, j);
+                        if (enemy != NULL) {
+                            Coord tile = ScreenTile(enemy);
+                            CPoint wpt(tile.m_x, tile.m_y);
+                            if (spell.PtInRect(wpt)) {
+                                m_gruntMgr->UseTool(
+                                    unit->GetPlayerIndex(),
+                                    unit->GetUnitIndex(),
+                                    unit->TilePx().m_x,
+                                    unit->TilePx().m_y
+                                );
+                                return true;
+                            }
+                        }
+                    }
+                }
             }
         }
 
@@ -2389,11 +2374,9 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
             if (unit->ResolveEquippedToolType(tool) == PICKUP_SPRING) {
                 flags = BATTLEZ_ROUTE_SPRING_TRAVERSAL;
             }
-            Coord bc = best->GetScreenTile();
             if (RouteUnitTo(
                     unit,
-                    bc.m_x,
-                    bc.m_y,
+                    best->GetScreenTile(),
                     BATTLEZ_BLOCKED_TERRAIN
                         | IDX(
                             CELL_FLAG_SWITCH | CELL_FLAG_PYRAMID_OR_BRIDGE | CELL_FLAG_SPIKES
