@@ -104,25 +104,25 @@ def scan_ledger():
     return forced, openv
 
 
-def self_recursion() -> list[str]:
+def self_recursion(files=None) -> list[str]:
     """Accessors whose only statement calls themselves - always the bug."""
     out = []
-    for root in ROOTS:
-        for path in sorted((REPO / root).rglob("*")):
-            if path.suffix not in (".cpp", ".h"):
+    if files is None:
+        files = [path for root in ROOTS for path in sorted((REPO / root).rglob("*"))
+                 if path.suffix in (".cpp", ".h")]
+    for path in files:
+        text = path.read_text(errors="replace")
+        for m in _SELF.finditer(text):
+            name = m.group("name")
+            if name in ("if", "for", "while", "switch", "return", "sizeof"):
                 continue
-            text = path.read_text(errors="replace")
-            for m in _SELF.finditer(text):
-                name = m.group("name")
-                if name in ("if", "for", "while", "switch", "return", "sizeof"):
-                    continue
-                if _arity(m.group("params")) != _arity(m.group("args")):
-                    continue
-                line = text.count("\n", 0, m.start()) + 1
-                body = " ".join(text[m.start():m.end() + 60].split())
-                out.append(f"{path.relative_to(REPO)}:{line}: '{name}' returns "
-                           f"a call to itself - a seam sweep rewrote the "
-                           f"seam's own body\n    {body[:110]}")
+            if _arity(m.group("params")) != _arity(m.group("args")):
+                continue
+            line = text.count("\n", 0, m.start()) + 1
+            body = " ".join(text[m.start():m.end() + 60].split())
+            out.append(f"{path.relative_to(REPO)}:{line}: '{name}' returns "
+                       f"a call to itself - a seam sweep rewrote the "
+                       f"seam's own body\n    {body[:110]}")
     return out
 
 

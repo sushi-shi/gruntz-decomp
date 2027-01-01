@@ -109,6 +109,19 @@ def _counter_findings(label: str, actual: Counter, allowed: Counter) -> list[str
     return out
 
 
+def file_findings(files) -> list[str]:
+    """`source_findings` of some files, held to the exceptions that name them."""
+    sites = {rel(path) for path in files}
+
+    def mine(allowed: Counter) -> Counter:
+        return Counter({key: count for key, count in allowed.items() if key[0] in sites})
+    return source_findings(files, placement_allow=mine(PLACEMENT_ALLOW),
+                           dtor_allow=mine(DTOR_CALL_ALLOW),
+                           low_level_allow=mine(LOW_LEVEL_ALLOW),
+                           allocation_definition_allow=mine(ALLOCATION_DEFINITION_ALLOW),
+                           allocation_call_allow=mine(ALLOCATION_CALL_ALLOW))
+
+
 def source_findings(files=None, *, placement_allow=PLACEMENT_ALLOW,
                     dtor_allow=DTOR_CALL_ALLOW,
                     low_level_allow=LOW_LEVEL_ALLOW,

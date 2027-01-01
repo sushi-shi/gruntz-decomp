@@ -142,9 +142,9 @@ def compgen_order(path: Path):
     return out
 
 
-def violations() -> list[str]:
+def violations(files=None) -> list[str]:
     out = []
-    for path in source_files():
+    for path in source_files() if files is None else files:
         r = path.relative_to(REPO)
         for line, why, text in scan(path):
             out.append(f"{r}:{line}: {why}\n    {text}")

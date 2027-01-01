@@ -19,8 +19,8 @@ from gruntz.verify.srcscan import blank_comments, rel, source_files
 BANNED = [(label, rx) for label, rx, _ in METRICS if label in BANNED_LABELS]
 
 
-def scan():
-    for path in source_files():
+def scan(files=None):
+    for path in source_files() if files is None else files:
         text = blank_comments(path.read_text(errors="ignore"))
         for label, rx in BANNED:
             for m in rx.finditer(text):

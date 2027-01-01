@@ -80,6 +80,20 @@ soundfont: 4/5 at MAX 100, 1 below 100 now, 1 moved in this run
   takes its new score as MAX: `up`, `drop`, `edited` (still below 100), or
   `reset` when its score held and only the new source hash lowers MAX.
 
+- **fast gates**: what the gates of the fast tier say about the unit's own
+  files: its source, the headers of the same stem, and each header it includes
+  that differs from where the branch left `main`. It costs half a second and
+  never fails the run; `gruntz build verify` does.
+
+| gate | asked of the unit's files | left to `gruntz build verify` |
+| :-- | :-- | :-- |
+| `board` | a ratcheted count (`.cpp`-local enums and views, C-style and unexplained casts, magic case labels, placeholder names, prototypes and externs in a `.cpp`, ...) that is higher than in the same file on `main` | the tree's totals against their floors; externs two headers declare |
+| `vtable-bans`, `label-style` | everything | |
+| `casts` | functions that only call themselves | the total of unexplained casts |
+| `compiler-artifacts` | the source rules | functions only our objects define |
+| `enum-domains` | everything, with the whole tree's domains | |
+| `include-order` | duplicates, the prelude, the order | the layers of the library headers |
+
 No run writes a tracked file. `--record` adds the `reset` functions to
 `docs/todos/syntactic-recovery.tsv` ([todo ledgers](../todos/README.md)): give
 it once, on the source that is going to be committed.

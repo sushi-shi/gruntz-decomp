@@ -53,18 +53,22 @@ def domain_blocks(text: str):
         yield m.group(2), m.group(1), m.group(3), m.group("body")
 
 
-def audit():
+def audit(only=None):
+    """(fatal findings, warnings, {domain: storage}) of the tree, or of the
+    files `only`: the domains are then still those of the whole tree."""
     fatal: list[str] = []
     warn: list[str] = []
     declared: dict[str, str | None] = {}
     decl_site: dict[str, str] = {}
 
-    files = list(source_files())
-    texts = {}
-    for f in files:
-        texts[f] = blank_comments(f.read_text(errors="replace"))
+    files = declaring = list(source_files())
+    texts = {f: f.read_text(errors="replace") for f in files}
+    if only is not None:
+        files = [f for f in files if f in only]
+        declaring = [f for f in declaring if f in only or "GZ_ENUM_" in texts[f]]
+    texts = {f: blank_comments(texts[f]) for f in declaring}
 
-    for f in files:
+    for f in declaring:
         r = str(f.relative_to(REPO))
         t = texts[f]
         for m in DECL.finditer(t):
@@ -112,6 +116,12 @@ def audit():
                          f"build sees a real domain")
 
     enumerators: dict[str, str] = {}
+    for f in declaring:
+        for dom, kind, _st, body in domain_blocks(texts[f]):
+            if kind == "CONST_BEGIN":
+                continue
+            for m in ENUMERATOR.finditer(body):
+                enumerators.setdefault(m.group(1), dom)
     for f in files:
         r = str(f.relative_to(REPO))
         t = texts[f]
@@ -120,11 +130,6 @@ def audit():
                 if em.group(2) is None and em.group(1).isupper():
                     warn.append(f"{r}: {name}::{em.group(1)} has no explicit "
                                 f"value")
-        for dom, kind, _st, body in domain_blocks(t):
-            if kind == "CONST_BEGIN":
-                continue
-            for m in ENUMERATOR.finditer(body):
-                enumerators.setdefault(m.group(1), dom)
         for dom, _kind, _st, body in domain_blocks(t):
             for em in re.finditer(r"^[ \t]*([A-Za-z_]\w*)[ \t]*=", body, re.M):
                 name = em.group(1)

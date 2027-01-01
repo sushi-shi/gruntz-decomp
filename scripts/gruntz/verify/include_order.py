@@ -287,12 +287,12 @@ def layering_violations(include_root: Path | None = None) -> list[str]:
     return sorted(set(out))
 
 
-def audit(fix=False, fix_dupes=False, fix_prelude=False):
-    """(dupes, preludes, unordered, manual, changed)."""
+def audit(fix=False, fix_dupes=False, fix_prelude=False, files=None):
+    """(dupes, preludes, unordered, manual, changed) of `files`, or of all."""
     dupes, preludes, unordered, manual = {}, {}, [], {}
     changed = 0
     pinned = pinned_orders()
-    for path in repo_files():
+    for path in repo_files() if files is None else files:
         rel = path.relative_to(REPO).as_posix()
         if path.name == PRELUDE:
             continue

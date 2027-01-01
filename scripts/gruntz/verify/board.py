@@ -375,10 +375,6 @@ _RATCHET = _VIEW_METRICS | _SEMANTIC_LABEL_SET | {
 _NEEDS_RAW = {"unexplained casts"}
 
 
-def _is_scaffolding(path) -> bool:
-    return path.name.endswith("Views.h")
-
-
 def semantic_count() -> list[tuple[str, int]]:
     """The build/AST-derived metrics - full-tier work.
 
@@ -403,6 +399,35 @@ def semantic_count() -> list[tuple[str, int]]:
     return [(lbl, values[lbl]) for lbl in _SEMANTIC_LABELS if lbl in values]
 
 
+def file_counts(rel: str, raw: str, verbatim: set[str]) -> dict[str, int]:
+    """What one file (its repo-relative path and text) adds to each metric."""
+    out = {}
+    suffix = rel[rel.rfind("."):]
+    code = _strip(raw)
+    for label, matcher, cpp_only in METRICS:
+        if cpp_only and suffix not in _CPP:
+            continue
+        if rel.endswith("Views.h") and label in _VIEW_METRICS:
+            continue
+        if rel in verbatim and label in _STYLE_METRICS:
+            continue
+        text = raw if label in _NEEDS_RAW else code
+        out[label] = matcher(text) if callable(matcher) else len(matcher.findall(text))
+    return out
+
+
+def rises(files: dict[str, tuple[str, str]]) -> list[str]:
+    """{path: (text before, text now)} -> the ratcheted metrics a file has more
+    of than it had. The gate itself holds the tree's total to its floor."""
+    floors, verbatim, out = load_baseline(), verbatim_sources(), []
+    for rel, (before, now) in sorted(files.items()):
+        was, is_ = (file_counts(rel, text, verbatim) for text in (before, now))
+        out += [f"{rel}: {label} {was[label]} -> {count} (the tree's total may not pass "
+                f"{floors.get(label, 'its floor')})" for label, count in is_.items()
+                if label in _RATCHET and count > was[label]]
+    return out
+
+
 def count(*, include_semantic: bool = False) -> list[tuple[str, int]]:
     totals = {label: 0 for label, _, _ in METRICS}
     verbatim = verbatim_sources()
@@ -413,24 +438,13 @@ def count(*, include_semantic: bool = False) -> list[tuple[str, int]]:
         for path in base.rglob("*"):
             if path.suffix not in EXTS or not path.is_file():
                 continue
-            is_cpp = path.suffix in _CPP
-            scaffold = _is_scaffolding(path)
-            original = path.relative_to(REPO).as_posix() in verbatim
             try:
                 raw = path.read_text(errors="ignore")
-                code = _strip(raw)
             except OSError:
                 continue
-            for label, matcher, cpp_only in METRICS:
-                if cpp_only and not is_cpp:
-                    continue
-                if scaffold and label in _VIEW_METRICS:
-                    continue
-                if original and label in _STYLE_METRICS:
-                    continue
-                text = raw if label in _NEEDS_RAW else code
-                totals[label] += matcher(text) if callable(matcher) \
-                    else len(matcher.findall(text))
+            for label, found in file_counts(path.relative_to(REPO).as_posix(), raw,
+                                            verbatim).items():
+                totals[label] += found
     rows = [(label, totals[label]) for label, _, _ in METRICS]
     vh = 0
     for root in ROOTS:

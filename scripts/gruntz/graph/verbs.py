@@ -358,6 +358,7 @@ def match_units(units: list[str], *, jobs: int | None, verbose: bool,
 
     after = scores.functions(scores.load(report_path))
     print_unit_functions(units, after, previous, every=every, record=record)
+    print_unit_gates(units)
     print(f"\n[match] {', '.join(units)} in {time.monotonic() - started:.1f}s"
           + (" (labels changed: delinked)" if relabelled else ""))
     return 0
@@ -400,6 +401,17 @@ def print_unit_functions(units: list[str], after: dict, previous, *,
     elif resets:
         print(f"\n[match] {len(resets)} reset(s); `--record` adds them to "
               f"{RECOVERY_TODO.relative_to(REPO)}")
+
+
+def print_unit_gates(units: list[str]) -> None:
+    """What the per-file gates of the fast tier say about the units' own files.
+    Never fails a run: the gates are for a merge."""
+    from gruntz.verify import unit_gates
+    print()
+    for unit in units if len(units) <= LISTED_UNITS else ():
+        found = unit_gates.lines(unit)
+        print("\n".join([f"{unit}: {found[0].strip()}", *found[1:]]) if found else "",
+              end="\n" if found else "")
 
 
 def built_from_the_tree(unit: str) -> bool:
