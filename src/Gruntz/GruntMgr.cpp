@@ -2595,8 +2595,8 @@ b32 CGruntMgr::DeselectGrunt(i32 playerIndex, i32 unitIndex, b32 removeFromGroup
             CActionOptions* menu = m_actionOptionsMenu;
             if (menu != NULL) {
                 Coord selectedIdentity = *p;
-                if (menu->GetPlayerIndex() == selectedIdentity.m_x
-                    && menu->GetUnitIndex() == selectedIdentity.m_y) {
+                Coord menuIdentity(menu->GetPlayerIndex(), menu->GetUnitIndex());
+                if (menuIdentity == selectedIdentity) {
                     CloseActionOptionsMenu();
                 }
             }
