@@ -66,8 +66,8 @@
   `DDrawShadeBlit.h`.** `CImage::Unload` writes `Teardown()` and a `delete`
   through a local; with the destructor it is `delete m_shadeBlitter;
   m_shadeBlitter = NULL;`, which is exact (76.25 without the destructor). It is
-  the only place that deletes one. Measured, then reverted: the header is the
-  ddraw-core lane's.
+  the only place that deletes one. Measured, then reverted: the header was the
+  ddraw-core lane's, which has landed since.
 - **Inline members of `CDDSurface` for the DirectDraw surface's own calls.**
   `CImage::Reload` is exact only when `Restore()` of the surface is an expanded
   call (99.40 for eight other spellings); the lane wrote it as the file-local
@@ -98,7 +98,8 @@
   pixel, any other value leaves out the pixels of `colorkey`.
 - **The last two constants of `ProjectWallQuad` are literals.** In
   `config/retail/data.tsv` give the rows `0x1efb10`, `0x1efb14`, `0x1efb20` and
-  `0x1efb24` the kind `fppool` (the file is the menus-options lane's), then
+  `0x1efb24` the kind `fppool` (`gruntz lane allow` refuses the file while the
+  worktree of the landed menus-options lane still lists it), then
   delete `s_half` and `s_negativePi` and write `width * DATA_COMPGEN(0x001efb20,
   0.5f)` and `- DATA_COMPGEN(0x001efb24, -3.1415927f)`, which is `+ pi`: VC5
   pools the addend negated. Built that way in this lane:
