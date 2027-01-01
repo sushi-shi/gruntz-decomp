@@ -52,11 +52,6 @@ static const double s_scrollPixelsPerMs = 0.025;
 DATA(0x001e96f8)
 static const double s_screenHeight = 480.0;
 
-DATA(0x001e9700)
-static const double s_msToSeconds = 0.001;
-DATA(0x001e9708)
-static const double s_msPerSecond = 1000.0;
-
 RVA(0x00038d20, 0x176)
 b32 CCreditsState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     if (!CState::Init(gameManager, levelIndex, previousStateId)) {
@@ -313,7 +308,6 @@ b32 CCreditsState::InitAttractTitle() {
     return true;
 }
 
-// @early-stop
 RVA(0x000396f0, 0x2b8)
 b32 CCreditsState::UpdateCredits() {
     if (m_world == NULL) {
@@ -328,8 +322,8 @@ b32 CCreditsState::UpdateCredits() {
         CountDown(m_fadeCountdown, g_frameDelta);
     }
 
-    double step = static_cast<double>(g_frameDelta) * m_scrollStep;
-    m_scrollAccum += step * s_msToSeconds;
+    double step = g_frameDelta * m_scrollStep * 0.001;
+    m_scrollAccum += step;
     m_drawRect = m_scrollRect;
     i32 scrolled = static_cast<i32>(m_scrollAccum);
     m_drawRect.top -= scrolled;
@@ -404,8 +398,8 @@ b32 CCreditsState::SetupTitle() {
     }
     m_scrollAccum = 0.0;
     m_scrollReseedTimer = static_cast<i32>(s_screenHeight / s_scrollPixelsPerMs);
-    m_scrollStep = (s_screenHeight * s_msPerSecond)
-                   / static_cast<double>(static_cast<unsigned>(m_scrollReseedTimer));
+    m_scrollStep =
+        (s_screenHeight * 1000.0) / static_cast<double>(static_cast<u32>(m_scrollReseedTimer));
     return true;
 }
 
