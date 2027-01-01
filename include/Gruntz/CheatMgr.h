@@ -3,28 +3,34 @@
 
 #include <rva.h>
 
+#include <Enums.h>
 #include <Ints.h>
 #include <Utils/MapTyped.h>
 
+GZ_ENUM_CONST_BEGIN(CheatEntryFlags)
+    CHEAT_ENTRY_NO_FLAGS = 0,
+    CHEAT_ENTRY_NON_CHEAT = 0x1
+GZ_ENUM_CONST_END(CheatEntryFlags)
+
 struct CheatEntry {
     i32 m_commandId;
-    i32 m_nonCheat;
+    i32 m_flags;
 };
 
 class CCheatMgr {
 public:
     CCheatMgr() {
         m_commandWindow = NULL;
-        m_flag = false;
+        m_pendingCode[0] = 0;
         m_pendingCodeLength = 0;
         m_cheatsUsed = false;
     }
 
-    BOOL Init(HWND commandWindow);
-    void Empty();
-    BOOL AddCheat(const char* code, i32 cmdId, i32 nonCheat);
-    BOOL AddNonCheat(const char* code, i32 cmdId) {
-        return AddCheat(code, cmdId, true);
+    b32 Init(HWND commandWindow);
+    void Term();
+    b32 AddCheat(const char* code, i32 commandId, i32 flags);
+    b32 AddNonCheat(const char* code, i32 commandId) {
+        return AddCheat(code, commandId, CHEAT_ENTRY_NON_CHEAT);
     }
     CheatEntry* FindCheat(const char* code) {
         CheatEntry* entry = NULL;
@@ -39,18 +45,15 @@ public:
 
     void RegisterCheats();
     void LoadCheatConfig();
-    BOOL CheckCode(CString code);
+    b32 CheckCode(CString code);
     RVA(0x00085e60, 0x4a)
     ~CCheatMgr() {
-        Empty();
+        Term();
     }
 
     HWND m_commandWindow;
     CMapStringToPtr m_entries;
-    // @identity-TODO: only cleared by initialization, reset, and accepted-code handling;
-    // no reader establishes the role of this byte.
-    u8 m_flag;
-    char m_pendingCode[0x120 - 0x21];
+    char m_pendingCode[256];
     i32 m_pendingCodeLength;
     b32 m_cheatsUsed;
 };

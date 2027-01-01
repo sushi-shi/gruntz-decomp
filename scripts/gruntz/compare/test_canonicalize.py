@@ -112,3 +112,9 @@ class OldnamesAliasControls(unittest.TestCase):
 
     def test_other_names_are_untouched(self):
         self.assertEqual(self.targets(calls("_strlen")), ["_strlen"])
+
+    def test_a_code_page_letter_in_a_string_name_becomes_utf8(self):
+        raw = "??_C@_05NDMJ@\x8a?$9N\x83?$9N?$:A?$AA@"
+        both = [self.targets(calls(name))[0]
+                for name in (raw, raw.encode("utf-8").decode("latin1"))]
+        self.assertEqual(both, [raw.encode("utf-8").decode("latin1")] * 2)

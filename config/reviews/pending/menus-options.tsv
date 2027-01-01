@@ -5,8 +5,31 @@ constants	call:c:@F@ConfigureDialogScrollBar#*$@S@HWND__#I#I#I#:argument:4	keep	
 constants	call:c:@F@GetDlgItem:argument:2	enum:ConfigAudioDlgId	done: every id has its enumerator
 constants	call:c:@F@IsDlgButtonChecked:argument:2	enum:ConfigAudioDlgId	done here as in CheckDlgButton
 constants	call:c:@F@LoadVideoResolutionConfig#*$@S@HWND__#I#$@E@Resolution#:argument:2	enum:ConfigAudioDlgId	done: IDC_RESOLUTION
+constants	call:c:@S@CCheatMgr@F@AddCheat#*1C#I#I#:argument:3	enum:CheatEntryFlags	done: CHEAT_ENTRY_NON_CHEAT, CHEAT_ENTRY_NO_FLAGS; the 0 in ChatBoxOwner.cpp: proposal
+constants	call:c:@S@CString@F@SetAt#I#C#:argument:2/via:CXX_STATIC_CAST_EXPR/+[1]	named	done: s_codeOffset
+constants	extent:c:@S@CCheatMgr@FI@m_pendingCode/via:-[0]	count/size	done: char[256]
+constants	extent:c:@S@CCheatMgr@FI@m_pendingCode/via:-[1]	count/size	done: char[256]
 constants	extent:c:@S@SaveSlot@FI@m_name	count/size	32 characters and the terminator
 constants	extent:c:@S@SaveSlot@FI@m_savePath	count/size	room for the path of Slot<n>.sav
+constants	extent:c:@g_cheatBuild	count/size	done: the array is a string literal now
+constants	extent:c:@g_cheatChop	count/size	done: the array is a string literal now
+constants	extent:c:@g_cheatDevHeads	count/size	done: the array is a string literal now
+constants	extent:c:@g_cheatFps	count/size	done: the array is a string literal now
+constants	extent:c:@g_cheatGoble	count/size	done: the array is a string literal now
+constants	extent:c:@g_cheatHologram	count/size	done: the array is a string literal now
+constants	extent:c:@g_cheatLambert	count/size	done: the array is a string literal now
+constants	extent:c:@g_cheatLambertian	count/size	done: the array is a string literal now
+constants	extent:c:@g_cheatLith	count/size	done: the array is a string literal now
+constants	extent:c:@g_cheatLogo	count/size	done: the array is a string literal now
+constants	extent:c:@g_cheatMonolith	count/size	done: the array is a string literal now
+constants	extent:c:@g_cheatMonolithBare	count/size	done: the array is a string literal now
+constants	extent:c:@g_cheatNoInfo	count/size	done: the array is a string literal now
+constants	extent:c:@g_cheatObjects	count/size	done: the array is a string literal now
+constants	extent:c:@g_cheatPos	count/size	done: the array is a string literal now
+constants	extent:c:@g_cheatScorpio	count/size	done: the array is a string literal now
+constants	extent:c:@g_cheatStopwatch	count/size	done: the array is a string literal now
+constants	extent:c:@g_cheatWaWa	count/size	done: the array is a string literal now
+constants	extent:c:@g_cheatWildWacky	count/size	done: the array is a string literal now
 constants	extent:c:CustomWorldDialog.cpp@F@Custom_WorldInfoDlg#*$@S@HWND__#i#i#L#@baseLevel	count/size	room for a printed number
 constants	extent:c:CustomWorldDialog.cpp@F@FillCustomLevelList#*$@S@HWND__#@levelName	count/size	a path buffer of 256 characters
 constants	extent:c:CustomWorldDialog.cpp@F@FillLevelInfoDialog#*$@S@HWND__#@baseLevel	count/size	room for a printed number
@@ -20,8 +43,10 @@ constants	extent:c:SaveGameDialogs.cpp@F@SaveGameCommand#*$@S@HWND__#I#*$@S@CSav
 constants	extent:c:VideoConfig.cpp@F@LoadVideoResolutionConfig#*$@S@HWND__#I#$@E@Resolution#@szCaption	count/size	room for the caption; one array now, in UpdateResCaption
 constants	extent:c:VideoConfig.cpp@F@SaveVideoResolutionConfig#*$@S@HWND__#S0_#I#I#@szCaption	count/size	room for the caption; one array now, in UpdateResCaption
 constants	index:c:CustomWorldDialog.cpp@F@FillCustomLevelList#*$@S@HWND__#@levelName/via:-[1]	count/size	the length of the extension .WWD
+constants	nodest:CheatMgr.cpp:CheckCode(CString):trivial-function-literal	keep	empties the pending code
 constants	nodest:SaveGameDialogs.cpp:FillGameInfoDialog(HWND, CSaveMgr *, SaveSlot *):trivial-function-literal	keep	ends the title at the extension
 constants	nodest:SaveMgr.cpp:Encode():trivial-function-literal	keep	the three header words nothing reads
+constants	operand(&):c:@S@CheatEntry@FI@m_nonCheat	enum:CheatEntryFlags	done
 constants	operand(<):c:CustomWorldDialog.cpp@S@WwdFile@F@GetMapBaseName#$@S@CString#S@length	count/size	4 is the length of the extension .WWD, 5 the shortest name with one, 1 a name without it
 constants	operand(<=):c:CustomWorldDialog.cpp@S@WwdFile@F@GetMapBaseName#$@S@CString#S@pathLength	count/size	4 is the length of the extension .WWD, 5 the shortest name with one, 1 a name without it
 constants	operand(<=):c:VideoConfig.cpp@F@ReadMenuOptionsDialog#*$@S@HWND__#@mv	keep	a percentage is at most 100
@@ -33,6 +58,7 @@ constants	return:c:@F@GetDialogScrollPosition#*$@S@HWND__#I#	keep	position 0 whe
 constants	return:c:@S@CSaveMgr@F@ComputeLevelChecksum#*$@S@SaveSlot#	keep	no slot adds nothing to the sum
 constants	return:c:@S@CSaveMgr@F@Decode#*v#	keep	no slot adds nothing to the sum
 constants	return:c:@S@CSaveMgr@F@Encode#*v#	keep	no slot adds nothing to the sum
+constants	value:c:@S@CCheatMgr@FI@m_pendingCodeLength	keep	no characters
 constants	value:c:@S@tagSCROLLINFO@FI@nMin	keep	the lowest position
 constants	value:c:@S@tagSCROLLINFO@FI@nPage	named	done: s_scrollPage, which the page up and page down arms of UpdateScrollBar use too
 constants	value:c:@g_focusedSlotCommand/via:UNARY_OPERATOR	keep	-1: no name field has had the focus
@@ -40,6 +66,10 @@ constants	value:c:@s_nOrgMusicVolume	keep	the initializer is gone, see the globa
 constants	value:c:@s_nOrgScrollSpeed	keep	the initializer is gone, see the globals list
 constants	value:c:@s_nOrgSoundVolume	keep	the initializer is gone, see the globals list
 constants	value:c:@s_nOrgVoiceVolume	keep	the initializer is gone, see the globals list
+constants	value:c:CheatMgr.cpp@S@CCheatMgr@F@Empty#@pos/via:CXX_STATIC_CAST_EXPR	keep	done: compared with NULL
+constants	value:c:CheatMgr.cpp@S@CCheatMgr@F@LoadCheatConfig#@expMonth	keep	0: the code has no date
+constants	value:c:CheatMgr.cpp@S@CCheatMgr@F@LoadCheatConfig#@expYear	keep	0: the code has no date
+constants	value:c:CheatMgr.cpp@S@CCheatMgr@F@LoadCheatConfig#@value	enum:GruntzCommandId	done: CHEAT_KEVIN_LAMBERT_ALT
 constants	value:c:LoadGameMenu.cpp@F@LoadGameCommand#*$@S@HWND__#I#*$@S@CSaveMgr#@del	keep	the slot number of the button, 0 to 9
 constants	value:c:LoadGameMenu.cpp@F@LoadGameCommand#*$@S@HWND__#I#*$@S@CSaveMgr#@del/via:UNARY_OPERATOR	keep	-1: the command is no button of this kind
 constants	value:c:LoadGameMenu.cpp@F@LoadGameCommand#*$@S@HWND__#I#*$@S@CSaveMgr#@info	keep	the slot number of the button, 0 to 9
@@ -65,6 +95,25 @@ constants	value:c:VideoConfig.cpp@F@ReadMenuOptionsDialog#*$@S@HWND__#@resIndex	
 constants	value:c:VideoConfig.cpp@F@ReadMenuOptionsDialog#*$@S@HWND__#@sv	enum:ConfigAudioDlgId	done: the value was the control id in the initializer
 constants	value:c:VideoConfig.cpp@F@ScrollDialog#*$@S@HWND__#S0_#I#I#@pos/via:+=	named	done: s_scrollPage
 constants	value:c:VideoConfig.cpp@F@ScrollDialog#*$@S@HWND__#S0_#I#I#@pos/via:-=	named	done: s_scrollPage
+globals	0x0020c838	not-a-global	done: nineteen arrays were the string literals RegisterCheats passes, in front of the literals of LoadCheatConfig and in the order cl gives them; objdiff could not read their ??_C@ names until the comparison copies spelled them in UTF-8
+globals	0x0020c84c	not-a-global	done: nineteen arrays were the string literals RegisterCheats passes, in front of the literals of LoadCheatConfig and in the order cl gives them; objdiff could not read their ??_C@ names until the comparison copies spelled them in UTF-8
+globals	0x0020c85c	not-a-global	done: nineteen arrays were the string literals RegisterCheats passes, in front of the literals of LoadCheatConfig and in the order cl gives them; objdiff could not read their ??_C@ names until the comparison copies spelled them in UTF-8
+globals	0x0020c868	not-a-global	done: nineteen arrays were the string literals RegisterCheats passes, in front of the literals of LoadCheatConfig and in the order cl gives them; objdiff could not read their ??_C@ names until the comparison copies spelled them in UTF-8
+globals	0x0020c878	not-a-global	done: nineteen arrays were the string literals RegisterCheats passes, in front of the literals of LoadCheatConfig and in the order cl gives them; objdiff could not read their ??_C@ names until the comparison copies spelled them in UTF-8
+globals	0x0020c884	not-a-global	done: nineteen arrays were the string literals RegisterCheats passes, in front of the literals of LoadCheatConfig and in the order cl gives them; objdiff could not read their ??_C@ names until the comparison copies spelled them in UTF-8
+globals	0x0020c894	not-a-global	done: nineteen arrays were the string literals RegisterCheats passes, in front of the literals of LoadCheatConfig and in the order cl gives them; objdiff could not read their ??_C@ names until the comparison copies spelled them in UTF-8
+globals	0x0020c89c	not-a-global	done: nineteen arrays were the string literals RegisterCheats passes, in front of the literals of LoadCheatConfig and in the order cl gives them; objdiff could not read their ??_C@ names until the comparison copies spelled them in UTF-8
+globals	0x0020c8a4	not-a-global	done: nineteen arrays were the string literals RegisterCheats passes, in front of the literals of LoadCheatConfig and in the order cl gives them; objdiff could not read their ??_C@ names until the comparison copies spelled them in UTF-8
+globals	0x0020c8ac	not-a-global	done: nineteen arrays were the string literals RegisterCheats passes, in front of the literals of LoadCheatConfig and in the order cl gives them; objdiff could not read their ??_C@ names until the comparison copies spelled them in UTF-8
+globals	0x0020c8b8	not-a-global	done: nineteen arrays were the string literals RegisterCheats passes, in front of the literals of LoadCheatConfig and in the order cl gives them; objdiff could not read their ??_C@ names until the comparison copies spelled them in UTF-8
+globals	0x0020c8c4	not-a-global	done: nineteen arrays were the string literals RegisterCheats passes, in front of the literals of LoadCheatConfig and in the order cl gives them; objdiff could not read their ??_C@ names until the comparison copies spelled them in UTF-8
+globals	0x0020c8d4	not-a-global	done: nineteen arrays were the string literals RegisterCheats passes, in front of the literals of LoadCheatConfig and in the order cl gives them; objdiff could not read their ??_C@ names until the comparison copies spelled them in UTF-8
+globals	0x0020c8e0	not-a-global	done: nineteen arrays were the string literals RegisterCheats passes, in front of the literals of LoadCheatConfig and in the order cl gives them; objdiff could not read their ??_C@ names until the comparison copies spelled them in UTF-8
+globals	0x0020c8f0	not-a-global	done: nineteen arrays were the string literals RegisterCheats passes, in front of the literals of LoadCheatConfig and in the order cl gives them; objdiff could not read their ??_C@ names until the comparison copies spelled them in UTF-8
+globals	0x0020c900	not-a-global	done: nineteen arrays were the string literals RegisterCheats passes, in front of the literals of LoadCheatConfig and in the order cl gives them; objdiff could not read their ??_C@ names until the comparison copies spelled them in UTF-8
+globals	0x0020c90c	not-a-global	done: nineteen arrays were the string literals RegisterCheats passes, in front of the literals of LoadCheatConfig and in the order cl gives them; objdiff could not read their ??_C@ names until the comparison copies spelled them in UTF-8
+globals	0x0020c918	not-a-global	done: nineteen arrays were the string literals RegisterCheats passes, in front of the literals of LoadCheatConfig and in the order cl gives them; objdiff could not read their ??_C@ names until the comparison copies spelled them in UTF-8
+globals	0x0020c920	not-a-global	done: nineteen arrays were the string literals RegisterCheats passes, in front of the literals of LoadCheatConfig and in the order cl gives them; objdiff could not read their ??_C@ names until the comparison copies spelled them in UTF-8
 globals	0x0020ccc4	rename	to g_resolution; done; only this unit uses it, defined in address order
 globals	0x002295d8	ok	only this file uses it; its four dynamic initializer helpers stand in front of the first function; fits the .bss order
 globals	0x0022bd64	rename	to s_nOrgMidiPlaying; done without the zero initializer, in hash order with the nine Org globals. External linkage is proven for them: as statics Audio_RestoreSettings compiles in another order (86%)
@@ -77,6 +126,7 @@ globals	0x0022bdec	rename	done: named for the control of Gruntz.rc it holds (g_h
 globals	0x0022bdf0	rename	done: named for the control of Gruntz.rc it holds (g_hwndSound, g_hwndVoice, g_hwndMusic, g_hwndEasyMode, g_hwndResolution, g_hwndMusicVolume, g_hwndSoundVolume, g_hwndVoiceVolume); the eight zero-initialized globals keep their definition order
 globals	0x0022bdf4	rename	done: named for the control of Gruntz.rc it holds (g_hwndSound, g_hwndVoice, g_hwndMusic, g_hwndEasyMode, g_hwndResolution, g_hwndMusicVolume, g_hwndSoundVolume, g_hwndVoiceVolume); the eight zero-initialized globals keep their definition order
 globals	0x0024c814	rename	to g_pDibMgr; done; fits the .bss order; external linkage is proven: a static makes "delete" test ecx where retail tests esi
+names	class:CCheatMgr	proven	jump table: Init(HWND), Term and the destructor fit
 names	enum:AdvancedOptionsDlgId@AdvancedOptions.cpp	rename:AdvancedDlgId	done: after the procedure Mgr_AdvancedDlg
 names	enum:VideoConfigDlgId@VideoConfig.cpp	rename:ConfigAudioDlgId	done: the control ids of the dialog
 names	enumerator:AdvancedOptionsDlgId::IDC_DEFAULTS@AdvancedOptions.cpp	keep	named for the label of the control in Gruntz.rc (CONFIG_ADVANCED); the enum is AdvancedDlgId now
@@ -139,11 +189,21 @@ names	enumerator:IDS_SAVING_GAME	keep	the message the overlay shows while the ga
 names	enumerator:SAVE_HEADER_CHECKSUM	keep	four words in front of the progress record; the third is the checksum
 names	enumerator:SAVE_HEADER_COUNT	keep	four words in front of the progress record; the third is the checksum
 names	enumerator:VideoConfigDlgId::IDC_RESCAPTION@VideoConfig.cpp	rename:ConfigAudioDlgId::IDC_RESCAPTION	done: the enum has nine more ids now, each named for its label in Gruntz.rc
+names	field:CCheatMgr::m_cheatsUsed	keep	says what the member holds
+names	field:CCheatMgr::m_commandWindow	keep	says what the member holds
+names	field:CCheatMgr::m_entries	keep	says what the member holds
+names	field:CCheatMgr::m_flag	rename:CCheatMgr::m_pendingCode	done: it was the first character of the 256 byte text m_pendingCode, which init, term and an accepted code empty
+names	field:CCheatMgr::m_pendingCode	keep	says what the member holds
+names	field:CCheatMgr::m_pendingCodeLength	keep	says what the member holds
+names	field:CheatEntry::m_commandId	keep	a code's command and its flag; the key NonCheat of the attributes file names the flag
+names	field:CheatEntry::m_nonCheat	rename:CheatEntry::m_flags	done: CheckCode tests its bit 0, CHEAT_ENTRY_NON_CHEAT
 names	field:SaveGameProgress::m_campaignCompleteMagic	keep	0x42a once the campaign is won
 names	field:SaveGameProgress::m_completedLevel	keep	the last campaign level won
 names	field:SaveSlot::m_levelChecksum	keep	what GetLevelCRC gave for the level when the game was saved
 names	file:AdvancedOptions.cpp	keep	our name; the original file name is not known
 names	file:AdvancedOptions.h	keep	our name; the original file name is not known
+names	file:CheatMgr.cpp	keep	our name, after its class
+names	file:CheatMgr.h	keep	our name, after its class
 names	file:SaveSlotCtrlId.h	keep	our name; the control ids of the save and load dialogs, which two units share. Retail had them in resource.h, whose symbols are lost
 names	file:VideoConfig.cpp	keep	our name; the original file name is not known
 names	file:VideoConfig.h	keep	our name; the file of Config_AudioDlg, whose original file name begins like the others of its band and is not known
@@ -181,6 +241,25 @@ names	function:ScrollDialog	rename:UpdateScrollBar	done: proven with SetScrollBa
 names	function:SetDefaults	rename:ResetDialog	done: proven with InitDialog; the button Defaults calls it
 names	function:SetDialogScrollPosition@VideoConfig.cpp	rename:SetScrollBarPos	done: proven, six names of one pattern fit their six slots (Set/GetScrollBarPos, Init/UpdateScrollBar, Init/UpdateSlider); the control id is a UINT
 names	function:TempFileExists	rename:SlotFileExists	done: true if the slot is used and its save file opens
+names	global:g_cheatBuild@CheatMgr.cpp	todo	delete: done; a string literal at its one use
+names	global:g_cheatChop@CheatMgr.cpp	todo	delete: done; a string literal at its one use
+names	global:g_cheatDevHeads@CheatMgr.cpp	todo	delete: done; a string literal at its one use
+names	global:g_cheatFps@CheatMgr.cpp	todo	delete: done; a string literal at its one use
+names	global:g_cheatGoble@CheatMgr.cpp	todo	delete: done; a string literal at its one use
+names	global:g_cheatHologram@CheatMgr.cpp	todo	delete: done; a string literal at its one use
+names	global:g_cheatLambert@CheatMgr.cpp	todo	delete: done; a string literal at its one use
+names	global:g_cheatLambertian@CheatMgr.cpp	todo	delete: done; a string literal at its one use
+names	global:g_cheatLith@CheatMgr.cpp	todo	delete: done; a string literal at its one use
+names	global:g_cheatLogo@CheatMgr.cpp	todo	delete: done; a string literal at its one use
+names	global:g_cheatMonolith@CheatMgr.cpp	todo	delete: done; a string literal at its one use
+names	global:g_cheatMonolithBare@CheatMgr.cpp	todo	delete: done; a string literal at its one use
+names	global:g_cheatNoInfo@CheatMgr.cpp	todo	delete: done; a string literal at its one use
+names	global:g_cheatObjects@CheatMgr.cpp	todo	delete: done; a string literal at its one use
+names	global:g_cheatPos@CheatMgr.cpp	todo	delete: done; a string literal at its one use
+names	global:g_cheatScorpio@CheatMgr.cpp	todo	delete: done; a string literal at its one use
+names	global:g_cheatStopwatch@CheatMgr.cpp	todo	delete: done; a string literal at its one use
+names	global:g_cheatWaWa@CheatMgr.cpp	todo	delete: done; a string literal at its one use
+names	global:g_cheatWildWacky@CheatMgr.cpp	todo	delete: done; a string literal at its one use
 names	global:g_customLevelPath@CustomWorldDialog.cpp	keep	the full path of the level the list has selected; fits the .bss order
 names	global:g_customWorldGameWorld@CustomWorldDialog.cpp	keep	the world the dialogs validate a level with
 names	global:g_focusedSlotCommand@SaveGameDialogs.cpp	keep	the save button of the name field that has the focus; Return presses it
@@ -205,6 +284,14 @@ names	global:s_campaignCompleteMagic@SaveMgr.cpp	keep	the value that marks a won
 names	global:s_loadDlgSaveGame@LoadGameMenu.cpp	keep	the save manager the load dialog works on
 names	global:s_previewBmpBytes@SaveGameDialogs.cpp	keep	the size of the picture at the end of a save file
 names	global:s_registryHelper@AdvancedOptions.cpp	keep	the settings of the machine, opened for this dialog only; fits the .bss order
+names	method:CCheatMgr::AddCheat	keep	ours. SetCheat(const char*, unsigned int, unsigned long) fits the slot, a lead (one slot)
+names	method:CCheatMgr::AddNonCheat	keep	ours: an inline, no address in retail
+names	method:CCheatMgr::CheckCode	keep	ours. TryCheat(CString) fits the slot, a lead (one slot)
+names	method:CCheatMgr::Empty	rename:CCheatMgr::Term	done: proven, the function every manager has; fits its slot
+names	method:CCheatMgr::FindCheat	keep	ours: an inline, no address in retail
+names	method:CCheatMgr::HasUsedCheats	keep	ours: an inline, no address in retail
+names	method:CCheatMgr::LoadCheatConfig	keep	ours: adds the codes of the attributes file whose date has not passed; 5,000 names do not fit
+names	method:CCheatMgr::RegisterCheats	keep	ours. SetDefaultCheats fits the slot, a lead (one slot)
 names	method:CSaveMgr::CheckMagic	rename:CSaveMgr::IsCampaignComplete	done: true once the last campaign level is won; unlocks the final movie
 names	method:CSaveMgr::ComputeLevelChecksum	keep	the checksum of the slot's level; no name fits while SaveSlot's is unknown
 names	method:CSaveMgr::CopySlotAt	keep	CopySlot by index; dead code
@@ -212,5 +299,6 @@ names	method:CSaveMgr::CurrentLevel	rename:CSaveMgr::GetCompletedLevel	done: rea
 names	method:CSaveMgr::DeleteSlot	keep	removes the save file and empties the slot; no name fits while SaveSlot's is unknown
 names	method:CSaveMgr::SetMagic	rename:CSaveMgr::SetCampaignComplete	done: the pair of IsCampaignComplete. The lead SetGamePerfect needs private access, and CGruntzMgr calls the function
 names	method:CSaveMgr::TempFileExistsAt	rename:CSaveMgr::SlotFileExistsAt	done with SlotFileExists
+names	struct:CheatEntry	keep	a code's command and its flag; the key NonCheat of the attributes file names the flag
 names	typedef:AdvancedOptionsDlgId@AdvancedOptions.cpp	rename:AdvancedDlgId	done: after the procedure Mgr_AdvancedDlg
 names	typedef:VideoConfigDlgId@VideoConfig.cpp	rename:ConfigAudioDlgId	done: the control ids of the dialog

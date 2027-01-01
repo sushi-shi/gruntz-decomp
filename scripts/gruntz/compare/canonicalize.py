@@ -1706,6 +1706,15 @@ def canonicalize_coff(payload: bytes) -> CanonicalizedObject:
                 symbol.section, symbol.value, 0, 0, 0, "-",
                 "source-file-anonymous-namespace", ""))
 
+    # cl writes the letters of its code page into a `??_C@` name as they are.
+    # objdiff reads UTF-8, which is what the delinker writes.
+    for symbol in coff.symbols.values():
+        raw = renames.get(symbol.index, symbol.name).encode("latin-1")
+        try:
+            raw.decode("utf-8")
+        except UnicodeDecodeError:
+            renames[symbol.index] = raw.decode("latin-1").encode("utf-8").decode("latin-1")
+
     normalized = _rewrite_names(coff, renames)
     normalized, jump_table_rewrites = _rewrite_jump_table_relocations(
         coff, normalized)
