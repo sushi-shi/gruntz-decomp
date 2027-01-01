@@ -2205,7 +2205,7 @@ void CMulti::ShowMultiplayerPauseDialog() {
     m_waitDialogReplyReceived = false;
     g_pauseDialogOpen = true;
     NetLobbyCtrlId result =
-        static_cast<NetLobbyCtrlId>(RunErrorDialog("MULTI_PAUSE", NetLobby::HostWaitDlgProc, 0));
+        static_cast<NetLobbyCtrlId>(RunErrorDialog("MULTI_PAUSE", Multi_PauseDlg, 0));
     g_pauseDialogOpen = false;
     g_netMessageEditHwnd = NULL;
 
@@ -2223,7 +2223,7 @@ void CMulti::ShowMultiplayerOptionsDialog() {
 
     m_waitDialogReplyReceived = false;
     g_optionsDialogOpen = true;
-    RunErrorDialog("MULTI_OPTIONZ", NetLobby::JoinWaitDlgProc, 0);
+    RunErrorDialog("MULTI_OPTIONZ", Multi_OptionzDlg, 0);
     g_optionsDialogOpen = false;
     g_netMessageEditHwnd = NULL;
 }
@@ -2236,9 +2236,8 @@ void CMulti::OnOutOfSync() {
 
     m_outOfSync = true;
     m_waitDialogReplyReceived = false;
-    NetLobbyCtrlId result = static_cast<NetLobbyCtrlId>(
-        RunErrorDialog("MULTI_OUTOFSYNC", NetLobby::SessionWaitDlgProc, 0)
-    );
+    NetLobbyCtrlId result =
+        static_cast<NetLobbyCtrlId>(RunErrorDialog("MULTI_OUTOFSYNC", Multi_SyncDlg, 0));
     g_netMessageEditHwnd = NULL;
 
     switch (result) {
@@ -2804,9 +2803,8 @@ void CMulti::ShowDropPlayerDialog() {
 
     m_waitDialogReplyReceived = false;
     g_dropDialogOpen = true;
-    NetLobbyCtrlId result = static_cast<NetLobbyCtrlId>(
-        RunErrorDialog("MULTI_DROPPLAYER", NetLobby::NetGameDlgProc, 0)
-    );
+    NetLobbyCtrlId result =
+        static_cast<NetLobbyCtrlId>(RunErrorDialog("MULTI_DROPPLAYER", Multi_DropPlayerDlg, 0));
     g_dropDialogOpen = false;
     g_netMessageEditHwnd = NULL;
 

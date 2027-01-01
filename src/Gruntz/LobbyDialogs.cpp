@@ -20,447 +20,435 @@
 #include <stdio.h>
 #include <string.h>
 
-namespace NetLobby {
+DATA(0x0024557c)
+HWND NetLobby::g_curDlg;
 
-    DATA(0x0024557c)
-    HWND g_curDlg;
+DATA(0x002496ac)
+CMulti* g_currentMulti;
 
-    DATA(0x002496ac)
-    CMulti* g_curMulti;
+RVA_DYNINIT(0x000bd7d0, 0xa, g_dropInPlayerName)
+RVA_DYNINIT(0x000bd7f0, 0xa, g_dropInPlayerName)
+RVA_DYNINIT(0x000bd810, 0xe, g_dropInPlayerName)
+RVA_DYNINIT(0x000bd830, 0xa, g_dropInPlayerName)
+DATA(0x00249618)
+CString g_dropInPlayerName;
 
-    RVA_DYNINIT(0x000bd7d0, 0xa, g_dropInPlayerName)
-    RVA_DYNINIT(0x000bd7f0, 0xa, g_dropInPlayerName)
-    RVA_DYNINIT(0x000bd810, 0xe, g_dropInPlayerName)
-    RVA_DYNINIT(0x000bd830, 0xa, g_dropInPlayerName)
-    DATA(0x00249618)
-    CString g_dropInPlayerName;
-
-    RVA(0x000bd850, 0x141)
-    BOOL CALLBACK HostWaitDlgProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
-        g_curDlg = hWnd;
-        if (BlockScreenSaver(hWnd, msg, wParam, lParam)) {
+RVA(0x000bd850, 0x141)
+BOOL CALLBACK Multi_PauseDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+    NetLobby::g_curDlg = hDlg;
+    if (BlockScreenSaver(hDlg, msg, wParam, lParam)) {
+        return true;
+    }
+    switch (msg) {
+        case WM_INITDIALOG:
+            NetLobby::g_curDlg = hDlg;
+            g_currentMulti = static_cast<CMulti*>(g_gameReg->GetCurrentState());
+            Multi_PauseDlg_Init(hDlg, g_currentMulti);
+            GetAsyncKeyState(VK_PAUSE);
             return true;
-        }
-        switch (msg) {
-            case WM_INITDIALOG:
-                g_curDlg = hWnd;
-                g_curMulti = static_cast<CMulti*>(g_gameReg->GetCurrentState());
-                InitializeHostWaitDialog(hWnd, g_curMulti);
-                GetAsyncKeyState(VK_PAUSE);
-                return true;
-            case WM_COMMAND:
-                if (wParam == IDX(IDC_NET_RESUME) || wParam == IDCANCEL) {
-                    KillTimer(hWnd, 1);
-                    g_curMulti->BroadcastValueMessage(
-                        NETMSG_WAIT_DIALOG_REPLY,
-                        IDX(IDC_NET_RESUME),
-                        DPSEND_GUARANTEED
-                    );
-                    EndDialog(hWnd, IDX(IDC_NET_RESUME));
-                    return true;
-                }
-                if (wParam == IDX(IDC_NETCHAT_SEND)) {
-                    NetChatSubmit(hWnd, g_curMulti);
-                    return true;
-                }
-                break;
-            case WM_TIMER:
-                if (GetAsyncKeyState(VK_PAUSE) & 0x80000001) {
-                    PostMessageA(hWnd, WM_COMMAND, IDX(IDC_NET_RESUME), 0);
-                    return true;
-                }
-                NetDlgSessionStop(hWnd, g_curMulti);
-                UpdateHostWaitDialog(hWnd, g_curMulti);
-                return true;
-        }
-        return false;
-    }
-
-    RVA(0x000bda00, 0x3e)
-    void InitializeHostWaitDialog(HWND hWnd, CMulti* ctx) {
-        if (hWnd && ctx) {
-            UpdateHostWaitDialog(hWnd, ctx);
-            SetTimer(hWnd, 1, 0x1f4, NULL);
-            g_netMessageEditHwnd = GetDlgItem(hWnd, 0x4b6);
-        }
-    }
-
-    RVA(0x000bda50, 0x1)
-    void UpdateHostWaitDialog(HWND, CMulti*) {}
-
-    RVA(0x000bda70, 0xda)
-    BOOL CALLBACK JoinWaitDlgProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
-        g_curDlg = hWnd;
-        if (BlockScreenSaver(hWnd, msg, wParam, lParam)) {
-            return true;
-        }
-        switch (msg) {
-            case WM_INITDIALOG:
-                g_curDlg = hWnd;
-                g_curMulti = static_cast<CMulti*>(g_gameReg->GetCurrentState());
-                InitializeJoinWaitDialog(hWnd, g_curMulti);
-                return true;
-            case WM_COMMAND:
-                if (wParam == IDX(IDC_NETCHAT_SEND)) {
-                    NetChatSubmit(hWnd, g_curMulti);
-                    return true;
-                }
-                break;
-            case WM_TIMER:
-                NetDlgSessionStop(hWnd, g_curMulti);
-                UpdateJoinWaitDialog(hWnd, g_curMulti);
-                if (g_playersInOptionsCount) {
-                    return true;
-                }
-                KillTimer(hWnd, 1);
-                EndDialog(hWnd, IDX(IDC_NET_RESUME));
-                return true;
-        }
-        return false;
-    }
-
-    RVA(0x000bdb90, 0x3e)
-    void InitializeJoinWaitDialog(HWND hWnd, CMulti* ctx) {
-        if (hWnd && ctx) {
-            UpdateJoinWaitDialog(hWnd, ctx);
-            SetTimer(hWnd, 1, 0x1f4, NULL);
-            g_netMessageEditHwnd = GetDlgItem(hWnd, 0x4b6);
-        }
-    }
-
-    RVA(0x000bdbe0, 0x1)
-    void UpdateJoinWaitDialog(HWND, CMulti*) {}
-
-    // @dead-code
-    // Zero-ref: retail has no caller or address-taking reference.
-    RVA(0x000bdc00, 0x10c)
-    BOOL CALLBACK LobbyDlgProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
-        g_curDlg = hWnd;
-        if (BlockScreenSaver(hWnd, msg, wParam, lParam)) {
-            return true;
-        }
-        switch (msg) {
-            case WM_INITDIALOG:
-                g_curDlg = hWnd;
-                g_curMulti = static_cast<CMulti*>(g_gameReg->GetCurrentState());
-                InitializeLobbyDialog(hWnd, g_curMulti);
-                return true;
-            case WM_COMMAND:
-                if (wParam == IDX(IDC_NET_LOBBY_LAUNCH)) {
-                    KillTimer(hWnd, 1);
-                    EndDialog(hWnd, wParam);
-                    return true;
-                }
-                if (wParam == IDX(IDC_NET_ABORT)) {
-                    KillTimer(hWnd, 1);
-                    EndDialog(hWnd, wParam);
-                    return true;
-                }
-                if (wParam == IDX(IDC_NETCHAT_SEND)) {
-                    NetChatSubmit(hWnd, g_curMulti);
-                    return true;
-                }
-                break;
-            case WM_TIMER:
-                NetDlgSessionStop(hWnd, g_curMulti);
-                UpdateLobbyDialog(hWnd, g_curMulti);
-                return true;
-        }
-        return false;
-    }
-
-    RVA(0x000bdd60, 0x3e)
-    void InitializeLobbyDialog(HWND hWnd, CMulti* ctx) {
-        if (hWnd && ctx) {
-            UpdateLobbyDialog(hWnd, ctx);
-            SetTimer(hWnd, 1, 0x1f4, NULL);
-            g_netMessageEditHwnd = GetDlgItem(hWnd, 0x4b6);
-        }
-    }
-
-    RVA(0x000bddb0, 0x1)
-    void UpdateLobbyDialog(HWND, CMulti*) {}
-
-    RVA(0x000bddd0, 0x193)
-    BOOL CALLBACK SessionWaitDlgProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
-        g_curDlg = hWnd;
-        if (BlockScreenSaver(hWnd, msg, wParam, lParam)) {
-            return true;
-        }
-        switch (msg) {
-            case WM_INITDIALOG:
-                g_curDlg = hWnd;
-                g_curMulti = static_cast<CMulti*>(g_gameReg->GetCurrentState());
-                InitializeSessionWaitDialog(hWnd, g_curMulti);
-                return true;
-            case WM_COMMAND:
-                if (wParam == IDX(IDC_NET_RESTART)) {
-                    KillTimer(hWnd, 1);
-                    if (g_curMulti->m_isHost) {
-                        g_curMulti->BroadcastValueMessage(
-                            NETMSG_WAIT_DIALOG_REPLY,
-                            wParam,
-                            DPSEND_GUARANTEED
-                        );
-                    }
-                    EndDialog(hWnd, IDX(IDC_NET_RESTART));
-                    return true;
-                }
-                if (wParam == IDX(IDC_NET_CONTINUE)) {
-                    KillTimer(hWnd, 1);
-                    if (g_curMulti->m_isHost) {
-                        g_curMulti->BroadcastValueMessage(
-                            NETMSG_WAIT_DIALOG_REPLY,
-                            wParam,
-                            DPSEND_GUARANTEED
-                        );
-                    }
-                    EndDialog(hWnd, IDX(IDC_NET_CONTINUE));
-                    return true;
-                }
-                if (wParam == IDX(IDC_NET_ABORT)) {
-                    KillTimer(hWnd, 1);
-                    if (g_curMulti->m_isHost) {
-                        g_curMulti->BroadcastValueMessage(
-                            NETMSG_WAIT_DIALOG_REPLY,
-                            wParam,
-                            DPSEND_GUARANTEED
-                        );
-                    }
-                    EndDialog(hWnd, IDX(IDC_NET_ABORT));
-                    return true;
-                }
-                if (wParam == IDX(IDC_NETCHAT_SEND)) {
-                    NetChatSubmit(hWnd, g_curMulti);
-                    return true;
-                }
-                break;
-            case WM_TIMER:
-                NetDlgSessionStop(hWnd, g_curMulti);
-                UpdateSessionWaitDialog(hWnd, g_curMulti);
-                return true;
-        }
-        return false;
-    }
-
-    RVA(0x000bdfe0, 0x3e)
-    void InitializeSessionWaitDialog(HWND hWnd, CMulti* ctx) {
-        if (hWnd && ctx) {
-            UpdateSessionWaitDialog(hWnd, ctx);
-            SetTimer(hWnd, 1, 0x2ee, NULL);
-            g_netMessageEditHwnd = GetDlgItem(hWnd, 0x4b6);
-        }
-    }
-
-    RVA(0x000be030, 0x49)
-    void UpdateSessionWaitDialog(HWND hWnd, CMulti* ctx) {
-        if (hWnd && ctx) {
-            EnableWindow(GetDlgItem(hWnd, IDX(IDC_NET_RESTART)), ctx->m_isHost);
-            EnableWindow(GetDlgItem(hWnd, IDX(IDC_NET_CONTINUE)), ctx->m_isHost);
-        }
-    }
-
-    RVA(0x000be0a0, 0x1c7)
-    BOOL CALLBACK NetGameDlgProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
-        g_curDlg = hWnd;
-        if (BlockScreenSaver(hWnd, msg, wParam, lParam)) {
-            return true;
-        }
-        switch (msg) {
-            case WM_INITDIALOG:
-                g_curDlg = hWnd;
-                g_curMulti = static_cast<CMulti*>(g_gameReg->GetCurrentState());
-                InitializeDropWaitDialog(hWnd, g_curMulti);
-                return true;
-            case WM_COMMAND:
-                if (wParam == IDX(IDC_NET_DROP_PLAYER)) {
-                    KillTimer(hWnd, 1);
-                    g_curMulti->BroadcastValueMessage(
-                        NETMSG_WAIT_DIALOG_REPLY,
-                        wParam,
-                        DPSEND_GUARANTEED
-                    );
-                    EndDialog(hWnd, wParam);
-                    return true;
-                }
-                if (wParam == IDX(IDC_NET_CONTINUE)) {
-                    KillTimer(hWnd, 1);
-                    g_curMulti->BroadcastValueMessage(
-                        NETMSG_WAIT_DIALOG_REPLY,
-                        wParam,
-                        DPSEND_GUARANTEED
-                    );
-                    EndDialog(hWnd, wParam);
-                    return true;
-                }
-                if (wParam == IDX(IDC_NET_ABORT)) {
-                    KillTimer(hWnd, 1);
-                    g_curMulti->BroadcastValueMessage(
-                        NETMSG_WAIT_DIALOG_REPLY,
-                        wParam,
-                        DPSEND_GUARANTEED
-                    );
-                    EndDialog(hWnd, wParam);
-                    return true;
-                }
-                if (wParam == IDX(IDC_NETCHAT_SEND)) {
-                    NetChatSubmit(hWnd, g_curMulti);
-                    return true;
-                }
-                break;
-            case WM_TIMER:
-                if (g_curMulti->m_pollAbort) {
-                    KillTimer(hWnd, 1);
-                    EndDialog(hWnd, IDX(IDC_NET_CONTINUE));
-                    return true;
-                }
-                NetDlgSessionStop(hWnd, g_curMulti);
-                UpdateDropWaitDialog(hWnd, g_curMulti);
-                if (g_curMulti->Session()->AllActiveLatenciesWithin(0x2710)) {
-                    PostMessageA(hWnd, WM_COMMAND, IDX(IDC_NET_CONTINUE), 0);
-                }
-                return true;
-        }
-        return false;
-    }
-
-    RVA(0x000be2f0, 0xb9)
-    void InitializeDropWaitDialog(HWND hWnd, CMulti* ctx) {
-        if (hWnd && ctx) {
-            CString banner;
-            if (!g_sessionName.IsEmpty()) {
-                banner.Format(
-                    "Not Receiving Data From Client: %s",
-                    static_cast<LPCTSTR>(g_sessionName)
+        case WM_COMMAND:
+            if (wParam == IDX(IDC_NET_RESUME) || wParam == IDCANCEL) {
+                KillTimer(hDlg, NET_DIALOG_TIMER);
+                g_currentMulti->BroadcastValueMessage(
+                    NETMSG_WAIT_DIALOG_REPLY,
+                    IDX(IDC_NET_RESUME),
+                    DPSEND_GUARANTEED
                 );
-                SetDlgItemTextA(hWnd, 0x44b, static_cast<LPCTSTR>(banner));
+                EndDialog(hDlg, IDX(IDC_NET_RESUME));
+                return true;
             }
-            UpdateDropWaitDialog(hWnd, ctx);
-            SetTimer(hWnd, 1, 0x2ee, NULL);
-            g_netMessageEditHwnd = GetDlgItem(hWnd, 0x4b6);
-        }
-    }
-
-    RVA(0x000be3e0, 0x1)
-    void UpdateDropWaitDialog(HWND, CMulti*) {}
-
-    RVA(0x000be400, 0x6c)
-    void NetChatSubmit(HWND hWnd, CMulti* gate) {
-        char buf[0x68];
-        if (hWnd && gate) {
-            HWND edit = GetDlgItem(hWnd, 0x4b7);
-            if (edit) {
-                if (GetWindowTextA(edit, buf, 0x64) > 0) {
-                    g_curMulti->BroadcastChatLine(buf, 1, 1, GetDlgItem(hWnd, 0x4b6));
-                    SetWindowTextA(edit, "");
-                }
+            if (wParam == IDX(IDC_NETCHAT_SEND)) {
+                Multi_Dlg_OnSend(hDlg, g_currentMulti);
+                return true;
             }
-        }
-    }
-
-    RVA(0x000be490, 0x84)
-    void NetDlgSessionStop(HWND hWnd, CMulti* session) {
-        if (hWnd && session) {
-            g_sessionFlag = 0;
-            session->PollSession();
-            if (session->m_waitDialogReplyReceived) {
-                KillTimer(hWnd, 1);
-                EndDialog(hWnd, session->m_lastSenderId);
-            } else if (g_curMulti->m_sessionTerminated) {
-                KillTimer(hWnd, 1);
-                session->ShowNetworkMessage("The game session has been terminated", 0);
-                EndDialog(hWnd, IDX(IDC_NET_ABORT));
-            } else {
-                g_sessionFlag = 0;
+            break;
+        case WM_TIMER:
+            if (GetAsyncKeyState(VK_PAUSE) & 0x80000001) {
+                PostMessageA(hDlg, WM_COMMAND, IDX(IDC_NET_RESUME), 0);
+                return true;
             }
-        }
-    }
-
-    // @dead-code
-    // Zero-ref: retail has no caller or address-taking reference.
-    RVA(0x000be550, 0x193)
-    BOOL CALLBACK DropInDlgProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
-        g_curDlg = hWnd;
-        if (BlockScreenSaver(hWnd, msg, wParam, lParam)) {
+            Multi_Dlg_OnTimer(hDlg, g_currentMulti);
+            Multi_PauseDlg_UpdateButtons(hDlg, g_currentMulti);
             return true;
-        }
-        switch (msg) {
-            case WM_INITDIALOG:
-                g_curDlg = hWnd;
-                g_curMulti = static_cast<CMulti*>(g_gameReg->GetCurrentState());
-                InitializeDropInDialog(hWnd, g_curMulti);
-                return true;
-            case WM_COMMAND:
-                if (wParam == IDX(IDC_NET_DROPIN_ACCEPT)) {
-                    KillTimer(hWnd, 1);
-                    if (g_curMulti->m_isHost) {
-                        g_curMulti->BroadcastValueMessage(
-                            NETMSG_WAIT_DIALOG_REPLY,
-                            wParam,
-                            DPSEND_GUARANTEED
-                        );
-                    }
-                    EndDialog(hWnd, IDX(IDC_NET_DROPIN_ACCEPT));
-                    return true;
-                }
-                if (wParam == IDX(IDC_NET_DROPIN_REJECT)) {
-                    KillTimer(hWnd, 1);
-                    if (g_curMulti->m_isHost) {
-                        g_curMulti->BroadcastValueMessage(
-                            NETMSG_WAIT_DIALOG_REPLY,
-                            wParam,
-                            DPSEND_GUARANTEED
-                        );
-                    }
-                    EndDialog(hWnd, IDX(IDC_NET_DROPIN_REJECT));
-                    return true;
-                }
-                if (wParam == IDX(IDC_NET_ABORT)) {
-                    KillTimer(hWnd, 1);
-                    if (g_curMulti->m_isHost) {
-                        g_curMulti->BroadcastValueMessage(
-                            NETMSG_WAIT_DIALOG_REPLY,
-                            wParam,
-                            DPSEND_GUARANTEED
-                        );
-                    }
-                    EndDialog(hWnd, IDX(IDC_NET_ABORT));
-                    return true;
-                }
-                if (wParam == IDX(IDC_NETCHAT_SEND)) {
-                    NetChatSubmit(hWnd, g_curMulti);
-                    return true;
-                }
-                break;
-            case WM_TIMER:
-                NetDlgSessionStop(hWnd, g_curMulti);
-                UpdateDropInDialog(hWnd, g_curMulti);
-                return true;
-        }
-        return false;
     }
+    return false;
+}
 
-    RVA(0x000be760, 0x82)
-    void InitializeDropInDialog(HWND hWnd, CMulti* ctx) {
-        if (hWnd && ctx) {
-            char buf[0x80];
+RVA(0x000bda00, 0x3e)
+void Multi_PauseDlg_Init(HWND hDlg, CMulti* multi) {
+    if (hDlg && multi) {
+        Multi_PauseDlg_UpdateButtons(hDlg, multi);
+        SetTimer(hDlg, NET_DIALOG_TIMER, 500, NULL);
+        g_netMessageEditHwnd = GetDlgItem(hDlg, IDC_NETCHAT_LOG);
+    }
+}
 
-            const char* pn = g_dropInPlayerName;
-            if (g_dropInPlayerName.GetLength()) {
-                sprintf(buf, "New Player Drop-In Request: %s", pn);
-                SetDlgItemTextA(hWnd, 0x44b, buf);
+RVA(0x000bda50, 0x1)
+void Multi_PauseDlg_UpdateButtons(HWND, CMulti*) {}
+
+RVA(0x000bda70, 0xda)
+BOOL CALLBACK Multi_OptionzDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+    NetLobby::g_curDlg = hDlg;
+    if (BlockScreenSaver(hDlg, msg, wParam, lParam)) {
+        return true;
+    }
+    switch (msg) {
+        case WM_INITDIALOG:
+            NetLobby::g_curDlg = hDlg;
+            g_currentMulti = static_cast<CMulti*>(g_gameReg->GetCurrentState());
+            Multi_OptionzDlg_Init(hDlg, g_currentMulti);
+            return true;
+        case WM_COMMAND:
+            if (wParam == IDX(IDC_NETCHAT_SEND)) {
+                Multi_Dlg_OnSend(hDlg, g_currentMulti);
+                return true;
             }
-            UpdateDropInDialog(hWnd, ctx);
-            SetTimer(hWnd, 1, 0x2ee, NULL);
-            g_netMessageEditHwnd = GetDlgItem(hWnd, 0x4b6);
-        }
+            break;
+        case WM_TIMER:
+            Multi_Dlg_OnTimer(hDlg, g_currentMulti);
+            Multi_OptionzDlg_UpdateButtons(hDlg, g_currentMulti);
+            if (g_playersInOptionsCount) {
+                return true;
+            }
+            KillTimer(hDlg, NET_DIALOG_TIMER);
+            EndDialog(hDlg, IDX(IDC_NET_RESUME));
+            return true;
     }
+    return false;
+}
 
-    RVA(0x000be820, 0x49)
-    void UpdateDropInDialog(HWND hWnd, CMulti* ctx) {
-        if (hWnd && ctx) {
-            EnableWindow(GetDlgItem(hWnd, IDX(IDC_NET_DROPIN_ACCEPT)), ctx->m_isHost);
-            EnableWindow(GetDlgItem(hWnd, IDX(IDC_NET_DROPIN_REJECT)), ctx->m_isHost);
+RVA(0x000bdb90, 0x3e)
+void Multi_OptionzDlg_Init(HWND hDlg, CMulti* multi) {
+    if (hDlg && multi) {
+        Multi_OptionzDlg_UpdateButtons(hDlg, multi);
+        SetTimer(hDlg, NET_DIALOG_TIMER, 500, NULL);
+        g_netMessageEditHwnd = GetDlgItem(hDlg, IDC_NETCHAT_LOG);
+    }
+}
+
+RVA(0x000bdbe0, 0x1)
+void Multi_OptionzDlg_UpdateButtons(HWND, CMulti*) {}
+
+// @dead-code
+// Zero-ref: retail has no caller or address-taking reference.
+RVA(0x000bdc00, 0x10c)
+BOOL CALLBACK Multi_MenuDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+    NetLobby::g_curDlg = hDlg;
+    if (BlockScreenSaver(hDlg, msg, wParam, lParam)) {
+        return true;
+    }
+    switch (msg) {
+        case WM_INITDIALOG:
+            NetLobby::g_curDlg = hDlg;
+            g_currentMulti = static_cast<CMulti*>(g_gameReg->GetCurrentState());
+            Multi_MenuDlg_Init(hDlg, g_currentMulti);
+            return true;
+        case WM_COMMAND:
+            if (wParam == IDX(IDC_NET_LOBBY_LAUNCH)) {
+                KillTimer(hDlg, NET_DIALOG_TIMER);
+                EndDialog(hDlg, wParam);
+                return true;
+            }
+            if (wParam == IDX(IDC_NET_ABORT)) {
+                KillTimer(hDlg, NET_DIALOG_TIMER);
+                EndDialog(hDlg, wParam);
+                return true;
+            }
+            if (wParam == IDX(IDC_NETCHAT_SEND)) {
+                Multi_Dlg_OnSend(hDlg, g_currentMulti);
+                return true;
+            }
+            break;
+        case WM_TIMER:
+            Multi_Dlg_OnTimer(hDlg, g_currentMulti);
+            Multi_MenuDlg_UpdateButtons(hDlg, g_currentMulti);
+            return true;
+    }
+    return false;
+}
+
+RVA(0x000bdd60, 0x3e)
+void Multi_MenuDlg_Init(HWND hDlg, CMulti* multi) {
+    if (hDlg && multi) {
+        Multi_MenuDlg_UpdateButtons(hDlg, multi);
+        SetTimer(hDlg, NET_DIALOG_TIMER, 500, NULL);
+        g_netMessageEditHwnd = GetDlgItem(hDlg, IDC_NETCHAT_LOG);
+    }
+}
+
+RVA(0x000bddb0, 0x1)
+void Multi_MenuDlg_UpdateButtons(HWND, CMulti*) {}
+
+RVA(0x000bddd0, 0x193)
+BOOL CALLBACK Multi_SyncDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+    NetLobby::g_curDlg = hDlg;
+    if (BlockScreenSaver(hDlg, msg, wParam, lParam)) {
+        return true;
+    }
+    switch (msg) {
+        case WM_INITDIALOG:
+            NetLobby::g_curDlg = hDlg;
+            g_currentMulti = static_cast<CMulti*>(g_gameReg->GetCurrentState());
+            Multi_SyncDlg_Init(hDlg, g_currentMulti);
+            return true;
+        case WM_COMMAND:
+            if (wParam == IDX(IDC_NET_RESTART)) {
+                KillTimer(hDlg, NET_DIALOG_TIMER);
+                if (g_currentMulti->m_isHost) {
+                    g_currentMulti->BroadcastValueMessage(
+                        NETMSG_WAIT_DIALOG_REPLY,
+                        wParam,
+                        DPSEND_GUARANTEED
+                    );
+                }
+                EndDialog(hDlg, IDX(IDC_NET_RESTART));
+                return true;
+            }
+            if (wParam == IDX(IDC_NET_CONTINUE)) {
+                KillTimer(hDlg, NET_DIALOG_TIMER);
+                if (g_currentMulti->m_isHost) {
+                    g_currentMulti->BroadcastValueMessage(
+                        NETMSG_WAIT_DIALOG_REPLY,
+                        wParam,
+                        DPSEND_GUARANTEED
+                    );
+                }
+                EndDialog(hDlg, IDX(IDC_NET_CONTINUE));
+                return true;
+            }
+            if (wParam == IDX(IDC_NET_ABORT)) {
+                KillTimer(hDlg, NET_DIALOG_TIMER);
+                if (g_currentMulti->m_isHost) {
+                    g_currentMulti->BroadcastValueMessage(
+                        NETMSG_WAIT_DIALOG_REPLY,
+                        wParam,
+                        DPSEND_GUARANTEED
+                    );
+                }
+                EndDialog(hDlg, IDX(IDC_NET_ABORT));
+                return true;
+            }
+            if (wParam == IDX(IDC_NETCHAT_SEND)) {
+                Multi_Dlg_OnSend(hDlg, g_currentMulti);
+                return true;
+            }
+            break;
+        case WM_TIMER:
+            Multi_Dlg_OnTimer(hDlg, g_currentMulti);
+            Multi_SyncDlg_UpdateButtons(hDlg, g_currentMulti);
+            return true;
+    }
+    return false;
+}
+
+RVA(0x000bdfe0, 0x3e)
+void Multi_SyncDlg_Init(HWND hDlg, CMulti* multi) {
+    if (hDlg && multi) {
+        Multi_SyncDlg_UpdateButtons(hDlg, multi);
+        SetTimer(hDlg, NET_DIALOG_TIMER, 750, NULL);
+        g_netMessageEditHwnd = GetDlgItem(hDlg, IDC_NETCHAT_LOG);
+    }
+}
+
+RVA(0x000be030, 0x49)
+void Multi_SyncDlg_UpdateButtons(HWND hDlg, CMulti* multi) {
+    if (hDlg && multi) {
+        EnableWindow(GetDlgItem(hDlg, IDX(IDC_NET_RESTART)), multi->m_isHost);
+        EnableWindow(GetDlgItem(hDlg, IDX(IDC_NET_CONTINUE)), multi->m_isHost);
+    }
+}
+
+RVA(0x000be0a0, 0x1c7)
+BOOL CALLBACK Multi_DropPlayerDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+    NetLobby::g_curDlg = hDlg;
+    if (BlockScreenSaver(hDlg, msg, wParam, lParam)) {
+        return true;
+    }
+    switch (msg) {
+        case WM_INITDIALOG:
+            NetLobby::g_curDlg = hDlg;
+            g_currentMulti = static_cast<CMulti*>(g_gameReg->GetCurrentState());
+            Multi_DropPlayerDlg_Init(hDlg, g_currentMulti);
+            return true;
+        case WM_COMMAND:
+            if (wParam == IDX(IDC_NET_DROP_PLAYER)) {
+                KillTimer(hDlg, NET_DIALOG_TIMER);
+                g_currentMulti
+                    ->BroadcastValueMessage(NETMSG_WAIT_DIALOG_REPLY, wParam, DPSEND_GUARANTEED);
+                EndDialog(hDlg, wParam);
+                return true;
+            }
+            if (wParam == IDX(IDC_NET_CONTINUE)) {
+                KillTimer(hDlg, NET_DIALOG_TIMER);
+                g_currentMulti
+                    ->BroadcastValueMessage(NETMSG_WAIT_DIALOG_REPLY, wParam, DPSEND_GUARANTEED);
+                EndDialog(hDlg, wParam);
+                return true;
+            }
+            if (wParam == IDX(IDC_NET_ABORT)) {
+                KillTimer(hDlg, NET_DIALOG_TIMER);
+                g_currentMulti
+                    ->BroadcastValueMessage(NETMSG_WAIT_DIALOG_REPLY, wParam, DPSEND_GUARANTEED);
+                EndDialog(hDlg, wParam);
+                return true;
+            }
+            if (wParam == IDX(IDC_NETCHAT_SEND)) {
+                Multi_Dlg_OnSend(hDlg, g_currentMulti);
+                return true;
+            }
+            break;
+        case WM_TIMER:
+            if (g_currentMulti->m_pollAbort) {
+                KillTimer(hDlg, NET_DIALOG_TIMER);
+                EndDialog(hDlg, IDX(IDC_NET_CONTINUE));
+                return true;
+            }
+            Multi_Dlg_OnTimer(hDlg, g_currentMulti);
+            Multi_DropPlayerDlg_UpdateButtons(hDlg, g_currentMulti);
+            if (g_currentMulti->Session()->AllActiveLatenciesWithin(10000)) {
+                PostMessageA(hDlg, WM_COMMAND, IDX(IDC_NET_CONTINUE), 0);
+            }
+            return true;
+    }
+    return false;
+}
+
+RVA(0x000be2f0, 0xb9)
+void Multi_DropPlayerDlg_Init(HWND hDlg, CMulti* multi) {
+    if (hDlg && multi) {
+        CString title;
+        if (!g_sessionName.IsEmpty()) {
+            title.Format("Not Receiving Data From Client: %s", static_cast<LPCTSTR>(g_sessionName));
+            SetDlgItemTextA(hDlg, IDC_NET_TITLE, title);
+        }
+        Multi_DropPlayerDlg_UpdateButtons(hDlg, multi);
+        SetTimer(hDlg, NET_DIALOG_TIMER, 750, NULL);
+        g_netMessageEditHwnd = GetDlgItem(hDlg, IDC_NETCHAT_LOG);
+    }
+}
+
+RVA(0x000be3e0, 0x1)
+void Multi_DropPlayerDlg_UpdateButtons(HWND, CMulti*) {}
+
+RVA(0x000be400, 0x6c)
+void Multi_Dlg_OnSend(HWND hDlg, CMulti* multi) {
+    char text[101];
+    if (hDlg && multi) {
+        HWND edit = GetDlgItem(hDlg, IDC_NETCHAT_INPUT);
+        if (edit) {
+            if (GetWindowTextA(edit, text, 100) > 0) {
+                g_currentMulti
+                    ->BroadcastChatLine(text, true, true, GetDlgItem(hDlg, IDC_NETCHAT_LOG));
+                SetWindowTextA(edit, "");
+            }
         }
     }
-} // namespace NetLobby
+}
+
+RVA(0x000be490, 0x84)
+void Multi_Dlg_OnTimer(HWND hDlg, CMulti* multi) {
+    if (hDlg && multi) {
+        NetLobby::g_sessionFlag = 0;
+        multi->PollSession();
+        if (multi->m_waitDialogReplyReceived) {
+            KillTimer(hDlg, NET_DIALOG_TIMER);
+            EndDialog(hDlg, multi->m_lastSenderId);
+        } else if (g_currentMulti->m_sessionTerminated) {
+            KillTimer(hDlg, NET_DIALOG_TIMER);
+            multi->ShowNetworkMessage("The game session has been terminated", 0);
+            EndDialog(hDlg, IDX(IDC_NET_ABORT));
+        } else {
+            NetLobby::g_sessionFlag = 0;
+        }
+    }
+}
+
+// @dead-code
+// Zero-ref: retail has no caller or address-taking reference.
+RVA(0x000be550, 0x193)
+BOOL CALLBACK Multi_DropInDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
+    NetLobby::g_curDlg = hDlg;
+    if (BlockScreenSaver(hDlg, msg, wParam, lParam)) {
+        return true;
+    }
+    switch (msg) {
+        case WM_INITDIALOG:
+            NetLobby::g_curDlg = hDlg;
+            g_currentMulti = static_cast<CMulti*>(g_gameReg->GetCurrentState());
+            Multi_DropInDlg_Init(hDlg, g_currentMulti);
+            return true;
+        case WM_COMMAND:
+            if (wParam == IDX(IDC_NET_DROPIN_ACCEPT)) {
+                KillTimer(hDlg, NET_DIALOG_TIMER);
+                if (g_currentMulti->m_isHost) {
+                    g_currentMulti->BroadcastValueMessage(
+                        NETMSG_WAIT_DIALOG_REPLY,
+                        wParam,
+                        DPSEND_GUARANTEED
+                    );
+                }
+                EndDialog(hDlg, IDX(IDC_NET_DROPIN_ACCEPT));
+                return true;
+            }
+            if (wParam == IDX(IDC_NET_DROPIN_REJECT)) {
+                KillTimer(hDlg, NET_DIALOG_TIMER);
+                if (g_currentMulti->m_isHost) {
+                    g_currentMulti->BroadcastValueMessage(
+                        NETMSG_WAIT_DIALOG_REPLY,
+                        wParam,
+                        DPSEND_GUARANTEED
+                    );
+                }
+                EndDialog(hDlg, IDX(IDC_NET_DROPIN_REJECT));
+                return true;
+            }
+            if (wParam == IDX(IDC_NET_ABORT)) {
+                KillTimer(hDlg, NET_DIALOG_TIMER);
+                if (g_currentMulti->m_isHost) {
+                    g_currentMulti->BroadcastValueMessage(
+                        NETMSG_WAIT_DIALOG_REPLY,
+                        wParam,
+                        DPSEND_GUARANTEED
+                    );
+                }
+                EndDialog(hDlg, IDX(IDC_NET_ABORT));
+                return true;
+            }
+            if (wParam == IDX(IDC_NETCHAT_SEND)) {
+                Multi_Dlg_OnSend(hDlg, g_currentMulti);
+                return true;
+            }
+            break;
+        case WM_TIMER:
+            Multi_Dlg_OnTimer(hDlg, g_currentMulti);
+            Multi_DropInDlg_UpdateButtons(hDlg, g_currentMulti);
+            return true;
+    }
+    return false;
+}
+
+RVA(0x000be760, 0x82)
+void Multi_DropInDlg_Init(HWND hDlg, CMulti* multi) {
+    if (hDlg && multi) {
+        char title[128];
+        if (!g_dropInPlayerName.IsEmpty()) {
+            sprintf(
+                title,
+                "New Player Drop-In Request: %s",
+                static_cast<LPCTSTR>(g_dropInPlayerName)
+            );
+            SetDlgItemTextA(hDlg, IDC_NET_TITLE, title);
+        }
+        Multi_DropInDlg_UpdateButtons(hDlg, multi);
+        SetTimer(hDlg, NET_DIALOG_TIMER, 750, NULL);
+        g_netMessageEditHwnd = GetDlgItem(hDlg, IDC_NETCHAT_LOG);
+    }
+}
+
+RVA(0x000be820, 0x49)
+void Multi_DropInDlg_UpdateButtons(HWND hDlg, CMulti* multi) {
+    if (hDlg && multi) {
+        EnableWindow(GetDlgItem(hDlg, IDX(IDC_NET_DROPIN_ACCEPT)), multi->m_isHost);
+        EnableWindow(GetDlgItem(hDlg, IDX(IDC_NET_DROPIN_REJECT)), multi->m_isHost);
+    }
+}
