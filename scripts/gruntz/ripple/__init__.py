@@ -2,6 +2,7 @@
 
     gruntz ripple [status] [--fetch] [--json]
     gruntz ripple export [--fetch] [--scratch DIR] [--push --yes-push]
+    gruntz ripple export --fresh [--fetch] [--scratch DIR]
     gruntz ripple merge ROLE [--fetch] [--scratch DIR] [--push --yes-push]
 
 config/branches.toml names four roles and the branch that does each today:
@@ -11,8 +12,13 @@ config/branches.toml names four roles and the branch that does each today:
 * export (decomp -> source): `gruntz clean` generates the source project from
   the decomp commit; its output becomes one more commit of the source branch,
   recording the decomp commit in `.gruntz-source-export` and as
-  `Decomp-Commit:`. A fresh clone of that commit has to pass the edge's checks,
-  or the branch is put back.
+  `Decomp-Commit:`. A fresh clone of that commit has to pass the edge's checks
+  before the branch moves to it.
+* export --fresh: the first export onto a branch this tool did not make. The
+  generated commit has no parent; once it passed, the branch moves to it and
+  the old tip stays under refs/backup/. config/branches.toml has to declare it
+  (`first_export = "fresh"`), and a branch whose history holds an export is
+  never started again.
 * merge (source -> engine -> new-world): the role's branch merges its
   upstream's tip in a checkout under the scratch directory and runs its checks.
 
@@ -32,7 +38,7 @@ import argparse
 import datetime
 import json
 import os
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 import shutil
 import subprocess
@@ -42,6 +48,7 @@ import tomllib
 
 CONFIG = "config/branches.toml"
 KINDS = ("export", "merge")
+FIRST_EXPORTS = ("fresh", "append")
 MARKER = ".gruntz-source-export"
 GENERATOR = "gruntz clean"
 TRAILER = "Decomp-Commit"
@@ -64,7 +71,8 @@ class Check:
     name: str
     run: tuple[str, ...] = ()
     output: str | None = None
-    generated: bool = False
+    generated: bool = False     # the checkout is the exporter's output
+    candidate: bool = False     # the build is what `gruntz link` makes
 
 
 @dataclass(frozen=True)
@@ -78,6 +86,7 @@ class Role:
     edge: str | None = None
     checks: tuple[Check, ...] = ()
     today: str | None = None
+    first_export: str | None = None     # how an export treats a branch it did not make
 
 
 @dataclass(frozen=True)
@@ -130,15 +139,16 @@ class Graph:
 def _checks(key: str, kind: str | None, entries) -> tuple[Check, ...]:
     checks = []
     for entry in entries:
-        name = entry.get("name")
-        run, generated = tuple(entry.get("run", ())), bool(entry.get("generated", False))
-        if not name or bool(run) == generated:
-            raise RippleError(f"{CONFIG}: a check of {key} needs a `name` and either `run` or "
-                              "`generated = true`")
-        if generated and (kind != "export" or "output" in entry):
-            raise RippleError(f"{CONFIG}: check {name!r}: `generated` belongs to the export "
-                              "edge and has no `output`")
-        checks.append(Check(name, run, entry.get("output"), generated))
+        name, run = entry.get("name"), tuple(entry.get("run", ()))
+        generated, candidate = (bool(entry.get(what, False)) for what in ("generated",
+                                                                          "candidate"))
+        if not name or [bool(run), generated, candidate].count(True) != 1:
+            raise RippleError(f"{CONFIG}: a check of {key} needs a `name` and one of `run`, "
+                              "`generated = true` and `candidate = true`")
+        if (generated or candidate) and (kind != "export" or "output" in entry):
+            raise RippleError(f"{CONFIG}: check {name!r}: `generated` and `candidate` belong to "
+                              "the export edge and have no `output`")
+        checks.append(Check(name, run, entry.get("output"), generated, candidate))
     return tuple(checks)
 
 
@@ -162,9 +172,14 @@ def load(text: str) -> Graph:
                               f"{', '.join(KINDS)}")
         if upstream is None and "check" in entry:
             raise RippleError(f"{CONFIG}: role {key} has checks but no edge")
+        first = entry.get("first_export")
+        if first is not None and (kind != "export" or first not in FIRST_EXPORTS):
+            raise RippleError(f"{CONFIG}: role {key}: `first_export` belongs to an export edge "
+                              f"and is one of {', '.join(FIRST_EXPORTS)}")
         roles[key] = Role(key, entry["branch"], entry.get("remote_branch"), planned,
                           entry.get("owns", ""), upstream, kind,
-                          _checks(key, kind, entry.get("check", [])), entry.get("today"))
+                          _checks(key, kind, entry.get("check", [])), entry.get("today"),
+                          first)
     for role in roles.values():
         if role.upstream is not None and role.upstream not in roles:
             raise RippleError(f"{CONFIG}: role {role.key} names an unknown upstream "
@@ -195,8 +210,8 @@ class Git:
         self.root = Path(root)
 
     def run(self, *argv: str, cwd: Path | None = None, check: bool = True,
-            env: dict | None = None) -> subprocess.CompletedProcess:
-        done = subprocess.run(("git", *argv), cwd=cwd or self.root, text=True,
+            env: dict | None = None, stdin: str = "") -> subprocess.CompletedProcess:
+        done = subprocess.run(("git", *argv), cwd=cwd or self.root, text=True, input=stdin,
                               capture_output=True,
                               env=None if env is None else {**os.environ, **env})
         if check and done.returncode:
@@ -277,6 +292,7 @@ class Tip:
     ahead: int = 0               # local commits the remote lacks
     behind: int = 0              # remote commits the local lacks
     today: str | None = None     # the commit of the role's `today` branch
+    snapshot: str | None = None  # the hand-made source commit a planned role's work is on
 
     @property
     def commit(self) -> str | None:
@@ -287,10 +303,14 @@ class Tip:
 
     def relation(self) -> str:
         role, name = self.role, self.remote_name
+        descent = (f"descends from the pre-export source snapshot {short(self.snapshot)}; "
+                   "rebasing it onto the generated history is an owner decision"
+                   if self.snapshot else "")
         if self.local is None and self.remote is None:
             text = "does not exist" if role.planned else "MISSING: neither local nor " + name
             if role.today:
-                text += (f" (today: {role.today} {short(self.today)})" if self.today
+                text += (f" (today: {role.today} {short(self.today)}"
+                         + (f", which {descent})" if descent else ")") if self.today
                          else f" (today: {role.today}, which does not exist here)")
             return f"planned; {text}" if role.planned else text
         if self.local is None:
@@ -307,6 +327,8 @@ class Tip:
             text = f"local and {name} diverged ({self.ahead} ahead, {self.behind} behind)"
         if self.remote is not None and role.remote_branch is None:
             text += f"; {CONFIG} lists no remote_branch for it"
+        if descent:
+            text += f"; {descent}"
         return f"planned; {text}" if role.planned else text
 
 
@@ -347,13 +369,30 @@ def recorded_commit(git: Git, commit: str) -> str | None:
     return data.get("commit") or None
 
 
+def holds_export(git: Git, commit: str) -> bool:
+    """Is there an export anywhere in the history of `commit`?"""
+    return bool(git.out("log", "-1", "--full-history", "--format=%H", commit, "--", MARKER))
+
+
+#: What becomes of a branch no export is in the history of, by `first_export`.
+FIRST = {
+    "fresh": "its first export starts a new history (`gruntz ripple export --fresh`)",
+    "append": "its first export goes on top of it (`gruntz ripple export`)",
+    None: f"{CONFIG} does not say how its first export goes (`first_export`)",
+}
+
+
 def export_status(git: Git, edge: Edge, up: str, down: str) -> EdgeStatus:
     recorded = recorded_commit(git, down)
     data = {"source": down, "records": recorded, "decomp": up}
     name = f"{edge.down.key} {short(down)}"
     if recorded is None:
-        return EdgeStatus(edge, "behind", f"{name} has no {MARKER} marker, so it records no "
-                                          f"{edge.up.key} commit", data)
+        data["generated"] = holds_export(git, down)
+        return EdgeStatus(edge, "behind", (
+            f"{name} has no {MARKER}, but its history has: a commit was made by hand"
+            if data["generated"] else
+            f"{name} is not an export (no {MARKER} in its history); "
+            f"{FIRST[edge.down.first_export]}"), data)
     if recorded == up:
         return EdgeStatus(edge, "level", f"{name} records {edge.up.key} {short(up)}, the tip",
                           data)
@@ -384,8 +423,35 @@ def merge_status(git: Git, edge: Edge, up: str, down: str) -> EdgeStatus:
 STATUS = {"export": export_status, "merge": merge_status}
 
 
+def pre_export_tips(git: Git, graph: Graph, role: Role) -> list[str]:
+    """What the branch of the export edge held before its first export: the
+    backups `export --fresh` left, and the branch itself while no export is in
+    its history."""
+    kept = git.out("for-each-ref", "--format=%(objectname)",
+                   f"{backup_ref(role)}*").splitlines()
+    now = (git.commit(local_ref(role)), git.commit(remote_ref(graph, role)))
+    return list(dict.fromkeys([*kept, *(c for c in now if c and not holds_export(git, c))]))
+
+
+def snapshot_under(git: Git, graph: Graph, commit: str | None) -> str | None:
+    """The pre-export source commit `commit` was developed from, if it was and
+    does not have the generated history as well."""
+    roles = [edge.down for edge in graph.edges if edge.kind == "export"]
+    if commit is None or not roles:
+        return None
+    source = git.commit(local_ref(roles[0])) or git.commit(remote_ref(graph, roles[0]))
+    if source and holds_export(git, source) and git.merge_base(source, commit):
+        return None
+    bases = (git.merge_base(tip_, commit) for tip_ in pre_export_tips(git, graph, roles[0]))
+    return next((base for base in bases if base), None)
+
+
 def collect(git: Git, graph: Graph) -> tuple[list, list]:
     tips = {key: tip(git, graph, role) for key, role in graph.roles.items()}
+    for key, found in tips.items():
+        if found.role.planned:
+            tips[key] = replace(found, snapshot=snapshot_under(git, graph,
+                                                               found.commit or found.today))
     edges = []
     for edge in graph.edges:
         up, down = tips[edge.up.key].commit, tips[edge.down.key].commit
@@ -431,7 +497,8 @@ def status(git: Git, graph: Graph, *, fetch_first: bool, as_json: bool, out=prin
             "roles": [{"role": t.role.key, "branch": t.role.branch,
                        "remote_branch": t.role.remote_branch, "planned": t.role.planned,
                        "owns": t.role.owns, "local": t.local, "remote": t.remote,
-                       "ahead": t.ahead, "behind": t.behind, "relation": t.relation()}
+                       "ahead": t.ahead, "behind": t.behind, "snapshot": t.snapshot,
+                       "relation": t.relation()}
                       for t in tips],
             "edges": [{"from": s.edge.up.key, "to": s.edge.down.key, "kind": s.edge.kind,
                        "state": s.state, "summary": s.summary, **s.data} for s in edges],
@@ -446,9 +513,12 @@ def status(git: Git, graph: Graph, *, fetch_first: bool, as_json: bool, out=prin
 
 @dataclass(frozen=True)
 class Generated:
-    """One run of the exporter: its directory and the files it wrote."""
+    """One run of the exporter: its directory, the files it wrote, and the
+    checkout and commit it read."""
     tree: Path
     files: frozenset
+    root: Path | None = None
+    commit: str | None = None
 
 
 @dataclass(frozen=True)
@@ -480,21 +550,47 @@ def check_generated(git: Git, tree: Path, generated: Generated) -> str:
     return ""
 
 
-def run_check(check: Check, tree: Path, log, generated: Generated | None = None) -> CheckResult:
-    """Run one check in `tree` as a fresh shell would, streaming its output."""
-    if check.generated:
-        if generated is None:
-            return CheckResult(check, "failed", "no exporter output to compare with")
-        problem = check_generated(Git(tree), tree, generated)
-        return CheckResult(check, "failed" if problem else "passed",
-                           problem or f"{len(generated.files)} files")
-    log(f"$ {' '.join(check.run)}  (in {tree})")
-    with subprocess.Popen(check.run, cwd=tree, env=check_environment(), text=True,
-                          errors="replace", stdout=subprocess.PIPE,
-                          stderr=subprocess.STDOUT) as process:
+def stream(argv, cwd: Path, env: dict, log) -> int:
+    log(f"$ {' '.join(argv)}  (in {cwd})")
+    with subprocess.Popen(argv, cwd=cwd, env=env, text=True, errors="replace",
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as process:
         for line in process.stdout:
             log.raw(line)
-        rc = process.wait()
+        return process.wait()
+
+
+def check_candidate(tree: Path, generated: Generated, log) -> tuple[str, str]:
+    """(problem, report) of the built clone against what `gruntz link` makes of
+    the exported commit in its own checkout."""
+    from gruntz.clean import candidate
+    git = Git(generated.root)
+
+    def moved() -> bool:
+        return git.commit("HEAD") != generated.commit or git.dirty()
+
+    problem = report = ""
+    if not moved():
+        problem, report = candidate.check(
+            tree, generated.root, lambda argv, cwd, env: stream(argv, cwd, env, log),
+            check_environment())
+    if moved():
+        return (f"{generated.root} is no longer a clean checkout of {short(generated.commit)}, "
+                "so its `gruntz link` says nothing about this export"), ""
+    return problem, report
+
+
+def run_check(check: Check, tree: Path, log, generated: Generated | None = None) -> CheckResult:
+    """Run one check in `tree` as a fresh shell would, streaming its output."""
+    if check.generated or check.candidate:
+        if generated is None:
+            return CheckResult(check, "failed", "no exporter output to compare with")
+        if check.candidate:
+            problem, fine = check_candidate(tree, generated, log)
+        else:
+            problem, fine = (check_generated(Git(tree), tree, generated),
+                             f"{len(generated.files)} files")
+        return CheckResult(check, "failed" if problem else "passed", problem or fine)
+    rc = stream(check.run, tree, check_environment(), log)
     if rc:
         return CheckResult(check, "failed", f"exited {rc}")
     if check.output and not (tree / check.output).is_file():
@@ -614,7 +710,7 @@ def generate_tree(root: Path, commit: str, out: Path) -> Generated:
         clean.write_output(root, out, files, commit)
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
         raise RippleError(f"gruntz clean: {error}") from error
-    return Generated(out, frozenset(files) | {clean.MARKER})
+    return Generated(out, frozenset(files) | {clean.MARKER}, root, commit)
 
 
 def commit_generated(git: Git, generated: Generated, parent: str | None, message: str) -> str:
@@ -638,43 +734,83 @@ def commit_generated(git: Git, generated: Generated, parent: str | None, message
     return git.out("commit-tree", tree, *(("-p", parent) if parent else ()), "-m", message)
 
 
-def catch_up(git: Git, graph: Graph, role: Role, log) -> str | None:
-    """The local branch of `role`, first moved to the remote's when it is missing
-    or behind, so a generated commit always lands on the published ones."""
+def backup_ref(role: Role) -> str:
+    """Where `--fresh` keeps the branch's old tip; a date follows."""
+    return f"refs/backup/{role.branch}-before-fresh-"
+
+
+def refuse_checked_out(git: Git, role: Role) -> None:
     holder = git.checked_out(role.branch)
     if holder is not None:
         raise RippleError(f"{role.branch} is checked out at {holder}; it only takes generated "
                           "commits, so switch that checkout to another branch first")
+
+
+def export_parent(git: Git, graph: Graph, role: Role, fresh: bool) -> str | None:
+    """The commit the export goes on top of, None for one without a parent: the
+    newer of the local and the published branch, so it always lands on the
+    published commits. Refuses what would build on a branch that is not an
+    export, or start one again that is."""
+    refuse_checked_out(git, role)
     local = git.commit(local_ref(role))
     remote = git.commit(remote_ref(graph, role)) if role.remote_branch else None
-    if remote is None or local == remote or (local and git.is_ancestor(remote, local)):
-        return local
-    if local and not git.is_ancestor(local, remote):
+    if fresh:
+        if role.first_export != "fresh":
+            raise RippleError(f"refusing --fresh: {CONFIG} does not declare it for {role.key} "
+                              '(`first_export = "fresh"`). How a branch begins is the owner\'s '
+                              "decision")
+        for name, commit in ((f"local {role.branch}", local),
+                             (f"{graph.remote}'s {role.remote_branch}", remote)):
+            if commit and holds_export(git, commit):
+                raise RippleError(f"refusing --fresh: {name} {short(commit)} holds an export, "
+                                  "and a generated history is never started again. "
+                                  "`gruntz ripple export` adds to it")
+        return None
+    parent = local if remote is None or local and git.is_ancestor(remote, local) else remote
+    if parent == remote and local and not git.is_ancestor(local, remote):
         raise RippleError(f"local {role.branch} {short(local)} and {graph.remote}'s "
                           f"{short(remote)} diverged; the export would not be a fast-forward")
-    git.run("update-ref", local_ref(role), remote, local or "")
-    log(f"local {role.branch} is {graph.remote}'s {short(remote)} (was {short(local)})")
-    return remote
+    if parent and role.first_export != "append" and not holds_export(git, parent):
+        raise RippleError(f"refusing to build on {role.branch} {short(parent)}: it is not an "
+                          f"export (no {MARKER} in its history); {FIRST[role.first_export]}")
+    return parent
 
 
-def put_back(git: Git, role: Role, original: str | None, log) -> None:
-    now = git.commit(local_ref(role))
-    if now == original:
-        return
-    if original:
-        git.run("update-ref", local_ref(role), original, now or "")
-    else:
-        git.run("update-ref", "-d", local_ref(role), now)
-    log(f"put {role.branch} back at {short(original)}"
-        + ("" if original else " (it did not exist)"))
+def check_out_ref(git: Git, ref: str, branch: str, path: Path) -> Path:
+    """`path`, a new repository with the one commit at `ref` checked out."""
+    git.run("init", "-q", "-b", branch, str(path))
+    git.run("fetch", "-q", "--depth", "1", f"file://{git.git_dir(common=True)}", ref, cwd=path)
+    git.run("reset", "-q", "--hard", "FETCH_HEAD", cwd=path)
+    return path
 
 
-def export(root: Path, graph: Graph, *, push: bool = False, yes_push: bool = False,
-           fetch_first: bool = False, scratch: Path | None = None, log,
+def move_branch(git: Git, role: Role, old: str | None, new: str, *, keep_old: bool) -> str | None:
+    """Move the role's local branch from `old` to `new`, and with `keep_old`
+    leave a backup ref at `old`: both or neither. Returns the backup's name."""
+    refuse_checked_out(git, role)
+    backup, commands = None, []
+    if keep_old and old:
+        day = f"{backup_ref(role)}{datetime.date.today():%Y%m%d}"
+        backup, count = day, 1
+        while git.commit(backup):
+            count += 1
+            backup = f"{day}-{count}"
+        commands.append(f"create {backup} {old}")
+    commands.append(f"update {local_ref(role)} {new} {old or '0' * len(new)}")
+    git.run("update-ref", "-m", "gruntz ripple export", "--stdin",
+            stdin="\n".join(["start", *commands, "commit"]) + "\n")
+    return backup
+
+
+def export(root: Path, graph: Graph, *, fresh: bool = False, push: bool = False,
+           yes_push: bool = False, fetch_first: bool = False, scratch: Path | None = None, log,
            generate=generate_tree, runner=run_check) -> int:
     edge = graph.export_edge()
     up, down = edge.up, edge.down
     git = Git(root)
+    if fresh and (push or yes_push):
+        raise RippleError(f"--fresh never pushes: a new history cannot fast-forward a published "
+                          f"{down.branch}, and putting it on {graph.remote} is the owner's step")
     require_push_allowed(graph, down, push, yes_push)
     current = git.current_branch()
     if current != up.branch:
@@ -689,37 +825,39 @@ def export(root: Path, graph: Graph, *, push: bool = False, yes_push: bool = Fal
     if push:
         require_published(git, graph, up, head)
     original = git.commit(local_ref(down))
-    before = catch_up(git, graph, down, log)
+    parent = export_parent(git, graph, down, fresh)
     run_dir = _fresh(scratch or root / SCRATCH, "export")
     log_file = run_dir.with_name(run_dir.name + ".log")
     log.to(log_file)
+    trial = f"refs/ripple/{run_dir.name}"
     try:
         log(f"generating {run_dir / 'tree'} from {up.key} {short(head)} (gruntz clean)")
         generated = generate(root, head, run_dir / "tree")
-        after = commit_generated(git, generated, before, (
+        made = commit_generated(git, generated, parent, (
             f"source: export of {up.key} {short(head)}\n\n"
             f"Generated by `gruntz ripple export` from {up.branch}. Do not edit this branch "
             f"by hand.\n\n{TRAILER}: {head}"))
-        git.run("update-ref", local_ref(down), after, before or "")
-        if recorded_commit(git, after) != head:
-            raise RippleError(f"{down.branch} {short(after)} does not record {short(head)}")
-        log(f"{down.branch} is {short(after)}"
-            + (" (unchanged)" if after == before else
-               f" (on top of {short(before)})" if before else " (a new branch without parents)"))
-        clone = run_dir / "clone"
-        git.run("clone", "-q", "--depth", "1", "--single-branch", "--branch", down.branch,
-                f"file://{git.git_dir(common=True)}", str(clone))
-        passed = run_checks(edge, clone, log, runner, generated)
-    except BaseException:
-        put_back(git, down, original, log)
-        raise
-    if not passed:
-        put_back(git, down, original, log)
-        log(f"FAILED: the export of {up.key} {short(head)} did not pass its checks; the "
-            f"rejected commit {short(after)} is checked out in {clone}, log {log_file}")
-        return 1
+        if recorded_commit(git, made) != head:
+            raise RippleError(f"the generated commit {short(made)} does not record {short(head)}")
+        git.run("update-ref", trial, made)
+        log(f"{trial} is {short(made)}"
+            + (", what the branch holds already" if made == parent else
+               f", on top of {short(parent)}" if parent else ", a commit without parents")
+            + f"; {down.branch} stays at {short(original)} until it passed")
+        clone = check_out_ref(git, trial, down.branch, run_dir / "clone")
+        if not run_checks(edge, clone, log, runner, generated):
+            log(f"FAILED: the export of {up.key} {short(head)} did not pass its checks; "
+                f"{down.branch} is unchanged at {short(original)}. The rejected commit "
+                f"{short(made)} is checked out in {clone}, log {log_file}")
+            return 1
+        backup = move_branch(git, down, original, made, keep_old=fresh)
+    finally:
+        git.run("update-ref", "-d", trial, check=False)
     shutil.rmtree(run_dir)
-    log(f"{down.branch} {short(after)} passed its checks (export of {up.key} {short(head)})")
+    log(f"{down.branch} {short(made)} passed its checks (export of {up.key} {short(head)})")
+    if backup:
+        log(f"{down.branch} was {original}, kept as {backup}")
+        log(f"{down.branch} is  {made}, a new history")
     if push:
         push_fast_forward(git, graph, down, log)
     else:
@@ -883,6 +1021,10 @@ def main(argv=None, root: Path | None = None) -> int:
         p = sub.add_parser(name, help=text)
         if name == "merge":
             p.add_argument("role", help="engine to merge source, new-world to merge engine")
+        else:
+            p.add_argument("--fresh", action="store_true",
+                           help="the first export onto a branch this tool did not make: start a "
+                                "new history and keep the old tip under refs/backup/")
         p.add_argument("--fetch", action="store_true", help="fetch the edge's branches first")
         p.add_argument("--scratch", type=Path, metavar="DIR",
                        help=f"work here instead of {SCRATCH}/")
@@ -902,7 +1044,7 @@ def main(argv=None, root: Path | None = None) -> int:
         options = dict(push=args.push, yes_push=args.yes_push, fetch_first=args.fetch,
                        scratch=args.scratch.absolute() if args.scratch else None, log=log)
         if args.command == "export":
-            return export(root, graph, **options)
+            return export(root, graph, fresh=args.fresh, **options)
         return merge(root, graph, args.role, **options)
     except RippleError as exc:
         print(f"[ripple] ERROR: {exc}", file=sys.stderr)

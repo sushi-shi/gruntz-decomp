@@ -11,9 +11,16 @@
 # `edge` says how a role takes the work of its `upstream`:
 #   export  generated from the upstream by `gruntz clean`, one commit per export
 #   merge   a Git merge of the upstream's tip
+# `first_export` says what the first export does with a branch no export made:
+#   fresh   starts a new history (`gruntz ripple export --fresh`); the old tip
+#           stays under refs/backup/
+#   append  goes on top of it
+# Without the key such a branch is refused.
 # A check runs in a fresh checkout of the result. `run` is a command and
-# `output` a file it has to leave there. `generated = true` compares the
-# checkout with the exporter's file list instead.
+# `output` a file it has to leave there. On the export edge two checks need no
+# command: `generated = true` compares the checkout with the exporter's file
+# list, `candidate = true` the built checkout's objects and link with those of
+# `gruntz link` on the exported commit.
 
 remote = "origin"
 
@@ -24,11 +31,12 @@ owns = "The reconstruction that matches retail GRUNTZ.EXE: labelled source, evid
 
 [role.source]
 branch = "source"
-# No `remote_branch` yet, so nothing can push this role. The owner decided
-# (2026-12-31) that the first export starts a fresh orphan history instead
-# of building on the hand-made snapshot at origin/source.
+# No `remote_branch` yet, so nothing can push this role. The branch of this
+# name on the remote is a hand-made snapshot, which the port branches descend
+# from; no export builds on it.
 upstream = "decomp"
 edge = "export"
+first_export = "fresh"
 owns = "The generated C++ project without labels or matching tools. Never edited by hand."
 
 [[role.source.check]]
@@ -39,6 +47,10 @@ generated = true
 name = "compiles and links GRUNTZ.EXE"
 run = ["nix", "develop", "path:.", "-c", "python3", "build.py"]
 output = "build/GRUNTZ.EXE"
+
+[[role.source.check]]
+name = "the objects and the link are gruntz link's"
+candidate = true
 
 [role.engine]
 branch = "engine"
