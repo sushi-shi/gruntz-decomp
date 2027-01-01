@@ -158,3 +158,6 @@ lane's tree and taken out again.
   `EngStr_RenderText` (the surface class as argument; 322 class names) and the
   two groups of three in `Tools.cpp` that do the same for the front, the back
   and the overlay page (some 10^12 names). No sensible name came out of either.
+- `ShadeRect` was exact twice in this lane, before each of its two rebases, and
+  is at 94.59 with today's headers: only the order in which the three channels
+  are ORed differs. It is a candidate for a names-in-front row.
