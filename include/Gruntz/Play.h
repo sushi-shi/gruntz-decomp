@@ -142,8 +142,7 @@ public:
 
     virtual i32 DrawStateMessage();
 
-    RVA(0x000d0030, 0x1)
-    virtual void OnSharedAssetDirectoriesResolved() {}
+    virtual void OnSharedAssetDirectoriesResolved();
 
     virtual void DrawChatMessages(HDC dc);
 

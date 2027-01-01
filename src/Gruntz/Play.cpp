@@ -3139,17 +3139,19 @@ i32 CPlay::DrawStateMessage() {
 
 RVA(0x000cffe0, 0x3c)
 i32 CPlay::SetRezDirs() {
-    CPlay* self = this;
-    if (!self->m_resourceArchive) {
+    if (!m_resourceArchive) {
         return 0;
     }
-    self->m_gruntResources = self->m_resourceArchive->GetDirFromPath("GRUNTZ");
-    if (!self->m_gruntResources) {
+    m_gruntResources = m_resourceArchive->GetDirFromPath("GRUNTZ");
+    if (!m_gruntResources) {
         return 0;
     }
-    self->m_gameResources = self->m_resourceArchive->GetDirFromPath("GAME");
-    return self->m_gameResources != NULL;
+    m_gameResources = m_resourceArchive->GetDirFromPath("GAME");
+    return m_gameResources != NULL;
 }
+
+RVA(0x000d0030, 0x1)
+void CPlay::OnSharedAssetDirectoriesResolved() {}
 
 RVA(0x000d0050, 0x3a)
 i32 CPlay::CountObjectsByCategory(WwdObjectType category) {
