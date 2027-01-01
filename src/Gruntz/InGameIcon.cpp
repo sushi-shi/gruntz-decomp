@@ -170,29 +170,25 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BAS
             m_object->SetSmarts(IDX(PICKUP_WARPSTONE));
             m_object->SetHealth(IDX(WARPSTONE_FRAGMENT_FIRST));
             CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-            play->m_anchors[0].m_x = m_object->m_screenX;
-            play->m_anchors[0].m_y = m_object->m_screenY;
+            play->m_anchors[0] = ScreenPos(m_object);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ2") == 0) {
             m_object->SetSmarts(IDX(PICKUP_WARPSTONE));
             m_object->SetHealth(IDX(WARPSTONE_FRAGMENT_SECOND));
             CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-            play->m_anchors[1].m_x = m_object->m_screenX;
-            play->m_anchors[1].m_y = m_object->m_screenY;
+            play->m_anchors[1] = ScreenPos(m_object);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ3") == 0) {
             m_object->SetSmarts(IDX(PICKUP_WARPSTONE));
             m_object->SetHealth(IDX(WARPSTONE_FRAGMENT_THIRD));
             CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-            play->m_anchors[2].m_x = m_object->m_screenX;
-            play->m_anchors[2].m_y = m_object->m_screenY;
+            play->m_anchors[2] = ScreenPos(m_object);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ4") == 0) {
             m_object->SetSmarts(IDX(PICKUP_WARPSTONE));
             m_object->SetHealth(IDX(WARPSTONE_FRAGMENT_FOURTH));
             CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-            play->m_anchors[3].m_x = m_object->m_screenX;
-            play->m_anchors[3].m_y = m_object->m_screenY;
+            play->m_anchors[3] = ScreenPos(m_object);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WELDERZ") == 0) {
             m_object->SetSmarts(IDX(PICKUP_WELDER));
