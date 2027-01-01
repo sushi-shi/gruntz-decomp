@@ -11,6 +11,7 @@
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/Logic.h>
 #include <DDrawMgr/LogicMgr.h>
+#include <DDrawMgr/LogicMgrFindInline.h>
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/AniAdvanceCursor.h>
@@ -45,23 +46,21 @@ u32 g_engineTimeMs = 0;
 
 RVA(0x001591e0, 0x5)
 void CDynamicMgr::Unload() {
-    this->DestroyChildren();
+    DestroyChildren();
 }
 
 RVA(0x001591f0, 0x54)
 void CDynamicMgr::DestroyChildren() {
-    CGameLevel* p = GetWorld()->GetLevel();
-    if (p != NULL) {
-
-        CLevelPlane* q = static_cast<CLevelPlane*>(p->m_mainPlane);
-        if (q != NULL) {
-            q->Prune();
+    CGameLevel* level = GetWorld()->GetLevel();
+    if (level != NULL) {
+        CLevelPlane* plane = level->m_mainPlane;
+        if (plane != NULL) {
+            plane->Prune();
         }
     }
-    POSITION n = m_list.GetHeadPosition();
-    while (n != NULL) {
-        CDynamic* cur_obj = NextChild(n);
-        CDynamic* obj = cur_obj;
+    POSITION pos = m_list.GetHeadPosition();
+    while (pos != NULL) {
+        CDynamic* obj = NextChild(pos);
         if (obj != NULL) {
             delete obj;
         }
@@ -72,7 +71,7 @@ void CDynamicMgr::DestroyChildren() {
 }
 
 RVA(0x00159250, 0x185)
-CWwdDotObject* CDynamicMgr::CreateDotObject(
+CDotObject* CDynamicMgr::CreateDotObject(
     int id,
     int x,
     int y,
@@ -81,17 +80,13 @@ CWwdDotObject* CDynamicMgr::CreateDotObject(
     int dotColor,
     int objectFlags
 ) {
-    CWwdDotObject* result = new CWwdDotObject(GetWorld(), id, objectFlags);
-    if (result->SetupDot(x, y, sortKey, logicTemplate, dotColor) == 0) {
-        if (result != NULL) {
-            delete result;
-        }
+    CDotObject* result = new CDotObject(GetWorld(), id, objectFlags);
+    if (!result->SetupDot(x, y, sortKey, logicTemplate, dotColor)) {
+        delete result;
         return NULL;
     }
-    InsertSorted(result, 1);
-    if (HAS(static_cast<WwdGameObjectFlags>(objectFlags),
-            WWD_GAME_OBJECT_FLAG_DISPATCH_ON_CREATE)) {
-
+    InsertSorted(result, true);
+    if (objectFlags & IDX(WWD_GAME_OBJECT_FLAG_DISPATCH_ON_CREATE)) {
         result->GetLogicRecord()->Dispatch(result);
     }
     return result;
@@ -100,7 +95,7 @@ CWwdDotObject* CDynamicMgr::CreateDotObject(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001593e0, 0x53)
-CWwdDotObject* CDynamicMgr::CreateNamedDotObject(
+CDotObject* CDynamicMgr::CreateNamedDotObject(
     int id,
     int x,
     int y,
@@ -114,25 +109,22 @@ CWwdDotObject* CDynamicMgr::CreateNamedDotObject(
         x,
         y,
         sortKey,
-        MapFind<CLogic>(GetWorld()->GetLogicRegistry()->m_templatesByName, name),
+        GetWorld()->GetLogicRegistry()->FindTemplate(name),
         dotColor,
         objectFlags
     );
 }
 
 RVA(0x00159440, 0x170)
-CWwdDeferredObject*
+CDeferredObject*
 CDynamicMgr::CreateDeferredObject(int id, int sortKey, CLogic* logicTemplate, int objectFlags) {
-    CWwdDeferredObject* result = new CWwdDeferredObject(GetWorld(), id, objectFlags);
-    if (result->SetupDeferred(sortKey, logicTemplate) == 0) {
-        if (result != NULL) {
-            delete result;
-        }
+    CDeferredObject* result = new CDeferredObject(GetWorld(), id, objectFlags);
+    if (!result->SetupDeferred(sortKey, logicTemplate)) {
+        delete result;
         return NULL;
     }
-    InsertSorted(result, 1);
-    if (HAS(static_cast<WwdGameObjectFlags>(objectFlags),
-            WWD_GAME_OBJECT_FLAG_DISPATCH_ON_CREATE)) {
+    InsertSorted(result, true);
+    if (objectFlags & IDX(WWD_GAME_OBJECT_FLAG_DISPATCH_ON_CREATE)) {
         result->GetLogicRecord()->Dispatch(result);
     }
     return result;
@@ -141,12 +133,12 @@ CDynamicMgr::CreateDeferredObject(int id, int sortKey, CLogic* logicTemplate, in
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001595b0, 0x44)
-CWwdDeferredObject*
+CDeferredObject*
 CDynamicMgr::CreateNamedDeferredObject(int id, int sortKey, const char* name, int objectFlags) {
     return CreateDeferredObject(
         id,
         sortKey,
-        MapFind<CLogic>(GetWorld()->GetLogicRegistry()->m_templatesByName, name),
+        GetWorld()->GetLogicRegistry()->FindTemplate(name),
         objectFlags
     );
 }
@@ -161,15 +153,12 @@ CSprite* CDynamicMgr::CreateSpriteObject(
     i32 objectFlags
 ) {
     CSprite* result = new CSprite(GetWorld(), id, objectFlags);
-    if (result->Setup(x, y, sortKey, logicTemplate) == 0) {
-        if (result != NULL) {
-            delete result;
-        }
+    if (!result->Setup(x, y, sortKey, logicTemplate)) {
+        delete result;
         return NULL;
     }
-    InsertSorted(result, 1);
-    if (HAS(static_cast<WwdGameObjectFlags>(objectFlags),
-            WWD_GAME_OBJECT_FLAG_DISPATCH_ON_CREATE)) {
+    InsertSorted(result, true);
+    if (objectFlags & IDX(WWD_GAME_OBJECT_FLAG_DISPATCH_ON_CREATE)) {
         result->GetLogicRecord()->Dispatch(result);
     }
     return result;
@@ -178,8 +167,7 @@ CSprite* CDynamicMgr::CreateSpriteObject(
 RVA(0x001597b0, 0x57)
 CSprite*
 CDynamicMgr::CreateSprite(i32 id, i32 x, i32 y, i32 sortKey, const char* name, i32 objectFlags) {
-    CLogic* logicTemplate =
-        MapFind<CLogic>(GetWorld()->GetLogicRegistry()->m_templatesByName, name);
+    CLogic* logicTemplate = GetWorld()->GetLogicRegistry()->FindTemplate(name);
     if (!logicTemplate) {
         return NULL;
     }
@@ -190,47 +178,45 @@ CDynamicMgr::CreateSprite(i32 id, i32 x, i32 y, i32 sortKey, const char* name, i
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00159810, 0x1b)
-i32 CDynamicMgr::AddObject(CDynamic* obj) {
+b32 CDynamicMgr::AddObject(CDynamic* obj) {
     if (obj == NULL) {
-        return 0;
+        return false;
     }
-    InsertSorted(obj, 1);
-    return 1;
+    InsertSorted(obj, true);
+    return true;
 }
 
 RVA(0x00159830, 0x92)
-i32 CDynamicMgr::AttachSprite(
-    CWwdGameObject* obj,
+b32 CDynamicMgr::AddNamedSprite(
+    CSprite* obj,
     i32 x,
     i32 y,
     i32 sortKey,
     const char* name,
     i32 objectFlags
 ) {
-    if (!obj) {
-        return 0;
+    if (obj == NULL) {
+        return false;
     }
-    CLogic* logicTemplate =
-        MapFind<CLogic>(GetWorld()->GetLogicRegistry()->m_templatesByName, name);
-    if (!logicTemplate) {
-        return 0;
+    CLogic* logicTemplate = GetWorld()->GetLogicRegistry()->FindTemplate(name);
+    if (logicTemplate == NULL) {
+        return false;
     }
     obj->m_flags = objectFlags;
-    if (!obj->Setup(x, y, sortKey, logicTemplate)) {
-        return 0;
+    if (obj->Setup(x, y, sortKey, logicTemplate) == false) {
+        return false;
     }
 
-    this->InsertSorted(obj, 1);
-    if (HAS(static_cast<WwdGameObjectFlags>(objectFlags),
-            WWD_GAME_OBJECT_FLAG_DISPATCH_ON_CREATE)) {
-
-        obj->GetLogicRecord()->Dispatch(static_cast<CDynamic*>(obj));
+    InsertSorted(obj, true);
+    if (objectFlags & IDX(WWD_GAME_OBJECT_FLAG_DISPATCH_ON_CREATE)) {
+        CLogic* record = obj->GetLogicRecord();
+        record->Dispatch(obj);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x001598d0, 0x13d)
-CWwdGameObject* CDynamicMgr::CreateContainerObject(
+CContainerObject* CDynamicMgr::CreateContainerObject(
     int id,
     int x,
     int y,
@@ -238,16 +224,13 @@ CWwdGameObject* CDynamicMgr::CreateContainerObject(
     CLogic* logicTemplate,
     int objectFlags
 ) {
-    CWwdGameObject* result = new CWwdGameObject(GetWorld(), id, objectFlags);
-    if (result->Setup(x, y, sortKey, logicTemplate) == 0) {
-        if (result != NULL) {
-            delete result;
-        }
+    CContainerObject* result = new CContainerObject(GetWorld(), id, objectFlags);
+    if (!result->Setup(x, y, sortKey, logicTemplate)) {
+        delete result;
         return NULL;
     }
-    InsertSorted(result, 1);
-    if (HAS(static_cast<WwdGameObjectFlags>(objectFlags),
-            WWD_GAME_OBJECT_FLAG_DISPATCH_ON_CREATE)) {
+    InsertSorted(result, true);
+    if (objectFlags & IDX(WWD_GAME_OBJECT_FLAG_DISPATCH_ON_CREATE)) {
         result->GetLogicRecord()->Dispatch(result);
     }
     return result;
@@ -256,7 +239,7 @@ CWwdGameObject* CDynamicMgr::CreateContainerObject(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00159a10, 0x57)
-CWwdGameObject* CDynamicMgr::CreateNamedContainerObject(
+CContainerObject* CDynamicMgr::CreateNamedContainerObject(
     int id,
     int x,
     int y,
@@ -264,8 +247,7 @@ CWwdGameObject* CDynamicMgr::CreateNamedContainerObject(
     const char* name,
     int objectFlags
 ) {
-    CLogic* logicTemplate =
-        MapFind<CLogic>(GetWorld()->GetLogicRegistry()->m_templatesByName, name);
+    CLogic* logicTemplate = GetWorld()->GetLogicRegistry()->FindTemplate(name);
     if (logicTemplate == NULL) {
         return NULL;
     }
@@ -273,7 +255,7 @@ CWwdGameObject* CDynamicMgr::CreateNamedContainerObject(
 }
 
 RVA(0x00159a70, 0x200)
-void CDynamicMgr::UpdateObjects(i32 advanceClock) {
+void CDynamicMgr::UpdateObjects(b32 advanceClock) {
     RVA_DYNINIT(0x00159c80, 0xa, s_killQueue)
     DATA(0x002bf3a8)
     static CObArray s_killQueue;
@@ -283,7 +265,7 @@ void CDynamicMgr::UpdateObjects(i32 advanceClock) {
     s_killQueue.RemoveAll();
     s_sortQueue.RemoveAll();
 
-    if (advanceClock != 0) {
+    if (advanceClock) {
         u32 now = timeGetTime();
         u32 delta = now - g_engineTimeMs;
         g_engineFrameDelta = delta;
@@ -292,98 +274,85 @@ void CDynamicMgr::UpdateObjects(i32 advanceClock) {
 
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
+        CDynamic* obj = NextChild(pos);
         CLogic* record = obj->GetLogicRecord();
         record->Update(obj, g_engineFrameDelta);
         if (obj->HasFlags(WWD_GAME_OBJECT_FLAG_PENDING_DELETE)) {
-            s_killQueue.Add(static_cast<CObject*>(obj));
+            s_killQueue.Add(obj);
         } else if (obj->HasFlags(WWD_GAME_OBJECT_FLAG_SORT_PENDING)) {
-            s_sortQueue.Add(static_cast<CObject*>(obj));
+            s_sortQueue.Add(obj);
         }
     }
 
     i32 i;
     for (i = 0; i < s_killQueue.GetSize(); i++) {
-        CWwdGameObject* obj = static_cast<CWwdGameObject*>(s_killQueue.GetAt(i));
+        CDynamic* obj = static_cast<CDynamic*>(s_killQueue.GetAt(i));
         if (obj->HasFlags(WWD_GAME_OBJECT_FLAG_DISPATCH_OBJECT_REMOVED)) {
             CLogic* record = obj->GetLogicRecord();
             record->SetLogicEvent(ACT_OBJECT_REMOVED);
-            record->Dispatch(static_cast<CDynamic*>(obj));
+            record->Dispatch(obj);
         }
-        if (obj->HasFlags(WWD_GAME_OBJECT_FLAG_UNREGISTERED)) {
-            if (obj != NULL) {
-                delete obj;
-            }
-        } else {
-            m_list.RemoveAt(obj->m_posCache);
-            m_registeredGameObjectsById.RemoveKey(WwdKey(obj));
-            m_activeGameObjectsById.RemoveKey(WwdKey(obj));
-            if (obj != NULL) {
-                delete obj;
-            }
-        }
+        RemoveAndDelete(obj);
     }
 
     for (i = 0; i < s_sortQueue.GetSize(); i++) {
-        CWwdGameObject* obj = static_cast<CWwdGameObject*>(s_sortQueue.GetAt(i));
-        obj->ClearFlags(IDX(WWD_GAME_OBJECT_FLAG_SORT_PENDING));
-        m_list.RemoveAt(obj->m_posCache);
-        InsertSorted(obj, 0);
+        CDynamic* obj = static_cast<CDynamic*>(s_sortQueue.GetAt(i));
+        ReinsertSorted(obj);
     }
 }
 
 RVA(0x00159c90, 0x23)
 void CDynamicMgr::RenderChildren(CVirtPage* target) {
-    POSITION n = m_list.GetHeadPosition();
-    while (n != NULL) {
-        CDynamic* cur_obj = NextChild(n);
-        cur_obj->Render(target);
+    POSITION pos = m_list.GetHeadPosition();
+    while (pos != NULL) {
+        CDynamic* obj = NextChild(pos);
+        obj->Render(target);
     }
 }
 
 RVA(0x00159cc0, 0x2a)
 void CDynamicMgr::BltDirtyChildren(CVirtPage* dst, CVirtPage* src) {
-    POSITION n = m_list.GetHeadPosition();
-    while (n != NULL) {
-        CDynamic* cur_obj = NextChild(n);
-        cur_obj->BltDirty(dst, src);
+    POSITION pos = m_list.GetHeadPosition();
+    while (pos != NULL) {
+        CDynamic* obj = NextChild(pos);
+        obj->BltDirty(dst, src);
     }
 }
 
 RVA(0x00159cf0, 0x42)
 void CDynamicMgr::BltDirtyChildrenEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) {
-    POSITION n = m_list.GetHeadPosition();
-    while (n != NULL) {
-        CDynamic* cur_obj = NextChild(n);
-        cur_obj->BltDirtyEx(dst, src, restoreSrc);
+    POSITION pos = m_list.GetHeadPosition();
+    while (pos != NULL) {
+        CDynamic* obj = NextChild(pos);
+        obj->BltDirtyEx(dst, src, restoreSrc);
     }
     BltDirtyChildren(src, restoreSrc);
 }
 
 RVA(0x00159d40, 0x42)
 void CDynamicMgr::BltDirtyChildRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* restoreSrc) {
-    POSITION n = m_list.GetHeadPosition();
-    while (n != NULL) {
-        CDynamic* cur_obj = NextChild(n);
-        cur_obj->BltDirtyRegions(dst, src, restoreSrc);
+    POSITION pos = m_list.GetHeadPosition();
+    while (pos != NULL) {
+        CDynamic* obj = NextChild(pos);
+        obj->BltDirtyRegions(dst, src, restoreSrc);
     }
     BltDirtyChildren(src, restoreSrc);
 }
 
 RVA(0x00159d90, 0x1c)
 void CDynamicMgr::InvalidateChildShadows() {
-    POSITION n = m_list.GetHeadPosition();
-    while (n != NULL) {
-        CDynamic* cur_obj = NextChild(n);
-        cur_obj->m_shadow.Invalidate();
+    POSITION pos = m_list.GetHeadPosition();
+    while (pos != NULL) {
+        CDynamic* obj = NextChild(pos);
+        obj->m_shadow.Invalidate();
     }
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00159db0, 0x5e)
-void CDynamicMgr::RemoveAndDelete(CWwdGameObject* obj) {
-    if (HAS(static_cast<WwdGameObjectFlags>(obj->m_flags), WWD_GAME_OBJECT_FLAG_UNREGISTERED)) {
+void CDynamicMgr::RemoveAndDelete(CDynamic* obj) {
+    if (obj->HasFlags(WWD_GAME_OBJECT_FLAG_UNREGISTERED)) {
         delete obj;
         return;
     }
@@ -396,19 +365,19 @@ void CDynamicMgr::RemoveAndDelete(CWwdGameObject* obj) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00159e10, 0x2e)
-void CDynamicMgr::ReinsertUnflagged(CWwdGameObject* obj) {
+void CDynamicMgr::ReinsertSorted(CDynamic* obj) {
     obj->ClearFlags(IDX(WWD_GAME_OBJECT_FLAG_SORT_PENDING));
     m_list.RemoveAt(obj->m_posCache);
-    InsertSorted(obj, 0);
+    InsertSorted(obj, false);
 }
 
 RVA(0x00159e40, 0xaa)
-void CDynamicMgr::InsertSorted(CDynamic* obj, i32 addToMaps) {
-    if (HAS(static_cast<WwdGameObjectFlags>(obj->m_flags), WWD_GAME_OBJECT_FLAG_UNREGISTERED)) {
+void CDynamicMgr::InsertSorted(CDynamic* obj, b32 addToMaps) {
+    if (obj->HasFlags(WWD_GAME_OBJECT_FLAG_UNREGISTERED)) {
         obj->m_posCache = NULL;
         return;
     }
-    if (addToMaps != 0) {
+    if (addToMaps) {
         m_activeGameObjectsById[WwdKey(obj)] = obj;
         REGISTER_CHILD_OBJECT_ID(obj);
     }
@@ -416,17 +385,13 @@ void CDynamicMgr::InsertSorted(CDynamic* obj, i32 addToMaps) {
     i32 key = obj->GetSortKey();
     while (pos != NULL) {
         POSITION cur = pos;
-        CWwdGameObject* data = static_cast<CWwdGameObject*>(NextChild(pos));
-        if (data->GetSortKey() > key
-            && !HAS(
-                static_cast<WwdGameObjectFlags>(data->m_flags),
-                WWD_GAME_OBJECT_FLAG_SORT_PENDING
-            )) {
-            obj->m_posCache = (m_list.InsertBefore(cur, static_cast<CObject*>(obj)));
+        CDynamic* data = NextChild(pos);
+        if (data->GetSortKey() > key && !data->HasFlags(WWD_GAME_OBJECT_FLAG_SORT_PENDING)) {
+            obj->m_posCache = m_list.InsertBefore(cur, obj);
             return;
         }
     }
-    obj->m_posCache = m_list.AddTail(static_cast<CObject*>(obj));
+    obj->m_posCache = m_list.AddTail(obj);
 }
 
 RVA(0x00159ef0, 0x5)
@@ -487,12 +452,12 @@ void CDynamicMgr::CollideBroadcast() {
 }
 
 RVA(0x0015a130, 0xdc)
-inline i32 CDynamicMgr::BoxesOverlap(CDynamic* areaObj, CDynamic* switchObj) {
+inline b32 CDynamicMgr::BoxesOverlap(CDynamic* areaObj, CDynamic* switchObj) {
     if (!switchObj->HasAttackBounds()) {
-        return 0;
+        return false;
     }
     if (!areaObj->HasHitBounds()) {
-        return 0;
+        return false;
     }
 
     RECT ra, rb;
@@ -511,7 +476,7 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
         CLevelPlane* view = GetWorld()->GetLevel()->m_mainPlane;
         CVirtPage* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
         while (pos != NULL) {
-            CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
+            CDynamic* obj = NextChild(pos);
             if (obj->HasHitBounds()) {
                 DrawObjectDebugRect(obj, obj->m_area, view, drawHost);
             }
@@ -522,7 +487,7 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
         CLevelPlane* view = GetWorld()->GetLevel()->m_mainPlane;
         CVirtPage* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
         while (pos != NULL) {
-            CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
+            CDynamic* obj = NextChild(pos);
             if (obj->HasAttackBounds()) {
                 DrawObjectDebugRect(obj, obj->m_switchRect, view, drawHost);
             }
@@ -533,7 +498,7 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
         CLevelPlane* view = GetWorld()->GetLevel()->m_mainPlane;
         CVirtPage* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
         while (pos != NULL) {
-            CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
+            CDynamic* obj = NextChild(pos);
             if (obj->HasMovementBounds()) {
                 DrawObjectDebugRect(obj, obj->m_extent, view, drawHost);
             }
@@ -544,7 +509,7 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
         CLevelPlane* view = GetWorld()->GetLevel()->m_mainPlane;
         CVirtPage* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
         while (pos != NULL) {
-            CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
+            CDynamic* obj = NextChild(pos);
             i32 x = obj->m_screenX;
             if (x != COORD_UNSET) {
 
@@ -586,14 +551,14 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
         CVirtPage* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
         CLevelPlane* view = GetWorld()->GetLevel()->m_mainPlane;
         while (pos != NULL) {
-            CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
+            CDynamic* obj = NextChild(pos);
             if (obj->m_screenX == COORD_UNSET) {
                 continue;
             }
             if (obj->GetType() != CLASSID_WWD_SPRITE_OBJECT) {
                 continue;
             }
-            CImage* fr = obj->GetFrameImage();
+            CImage* fr = static_cast<CSprite*>(obj)->GetFrameImage();
             if (fr == NULL) {
                 continue;
             }
@@ -623,7 +588,7 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015a650, 0x12c)
-void CDynamicMgr::DrawObjectCounts() {
+void CDynamicMgr::DrawObjectSortKeys() {
     i32 w, h;
     if (!(m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_SORT_KEY))) {
         return;
@@ -632,7 +597,7 @@ void CDynamicMgr::DrawObjectCounts() {
     CLevelPlane* view = GetWorld()->GetLevel()->m_mainPlane;
     CVirtPage* drawHost = GetWorld()->GetDisplayBuffers()->GetBackBuffer();
     while (pos != NULL) {
-        CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
+        CDynamic* obj = NextChild(pos);
         i32 oy = obj->m_screenY;
         i32 ox = obj->m_screenX;
         RECT box;
@@ -678,26 +643,19 @@ void CDynamicMgr::DrawObjectCounts() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015a780, 0x70)
-i32 CDynamicMgr::CheckSortOrder() {
-    POSITION node = m_list.GetHeadPosition();
-    CWwdGameObject* anchor = static_cast<CWwdGameObject*>(NextChild(node));
+b32 CDynamicMgr::CheckSortOrder() {
+    POSITION pos = m_list.GetHeadPosition();
+    CDynamic* anchor = NextChild(pos);
     if (anchor != NULL) {
-        while (node != NULL && anchor != NULL
-               && HAS(
-                   static_cast<WwdGameObjectFlags>(anchor->m_flags),
-                   WWD_GAME_OBJECT_FLAG_SORT_PENDING
-               )) {
-            anchor = static_cast<CWwdGameObject*>(NextChild(node));
+        while (pos != NULL && anchor != NULL
+               && anchor->HasFlags(WWD_GAME_OBJECT_FLAG_SORT_PENDING)) {
+            anchor = NextChild(pos);
         }
         if (anchor != NULL) {
             i32 key = anchor->GetSortKey();
-            while (node != NULL) {
-                CDynamic* cur_obj = NextChild(node);
-                CWwdGameObject* obj = static_cast<CWwdGameObject*>(cur_obj);
-                if (!HAS(
-                        static_cast<WwdGameObjectFlags>(obj->m_flags),
-                        WWD_GAME_OBJECT_FLAG_SORT_PENDING
-                    )) {
+            while (pos != NULL) {
+                CDynamic* obj = NextChild(pos);
+                if (!obj->HasFlags(WWD_GAME_OBJECT_FLAG_SORT_PENDING)) {
                     i32 curKey = obj->GetSortKey();
                     if (key > curKey) {
                         anchor->GetType();
@@ -710,17 +668,16 @@ i32 CDynamicMgr::CheckSortOrder() {
             }
         }
     }
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015a7f0, 0x20)
-CWwdGameObject* CDynamicMgr::FindById(i32 id) {
-    POSITION node = m_list.GetHeadPosition();
-    while (node != NULL) {
-        CDynamic* cur_obj = NextChild(node);
-        CWwdGameObject* obj = static_cast<CWwdGameObject*>(cur_obj);
+CDynamic* CDynamicMgr::FindById(i32 id) {
+    POSITION pos = m_list.GetHeadPosition();
+    while (pos != NULL) {
+        CDynamic* obj = NextChild(pos);
         if (obj->m_id == id) {
             return obj;
         }
@@ -731,11 +688,10 @@ CWwdGameObject* CDynamicMgr::FindById(i32 id) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015a810, 0x42)
-CWwdGameObject* CDynamicMgr::FindSpriteById(i32 id) {
-    POSITION node = m_list.GetHeadPosition();
-    while (node != NULL) {
-        CDynamic* cur_obj = NextChild(node);
-        CWwdGameObject* obj = static_cast<CWwdGameObject*>(cur_obj);
+CDynamic* CDynamicMgr::FindSpriteById(i32 id) {
+    POSITION pos = m_list.GetHeadPosition();
+    while (pos != NULL) {
+        CDynamic* obj = NextChild(pos);
         if (obj->GetType() == CLASSID_WWD_SPRITE_OBJECT && obj->m_id == id) {
             return obj;
         }
@@ -746,12 +702,11 @@ CWwdGameObject* CDynamicMgr::FindSpriteById(i32 id) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015a860, 0x57)
-CWwdGameObject* CDynamicMgr::FindByLogicRecord(i32 id, CLogic* logicRecord) {
+CDynamic* CDynamicMgr::FindByLogicRecord(i32 id, CLogic* logicRecord) {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
+        CDynamic* obj = NextChild(pos);
         if (obj->GetType() == CLASSID_WWD_SPRITE_OBJECT && obj->m_id == id) {
-
             CLogic* record = obj->GetLogicRecord();
             if (record->GetDispatch() == logicRecord->GetDispatch()) {
                 return obj;
@@ -765,12 +720,11 @@ CWwdGameObject* CDynamicMgr::FindByLogicRecord(i32 id, CLogic* logicRecord) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015a8c0, 0x7d)
 CDynamic* CDynamicMgr::Find(i32 id, const char* key) {
-    CLogic* logicTemplate = MapFind<CLogic>(GetWorld()->GetLogicRegistry()->m_templatesByName, key);
+    CLogic* logicTemplate = GetWorld()->GetLogicRegistry()->FindTemplate(key);
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
         CDynamic* obj = NextChild(pos);
-        LoadableClassId tag = static_cast<LoadableClassId>(obj->GetType());
-        if (tag == CLASSID_WWD_SPRITE_OBJECT && obj->m_id == id
+        if (obj->GetType() == CLASSID_WWD_SPRITE_OBJECT && obj->m_id == id
             && obj->GetLogicRecord()->GetDispatch() == logicTemplate->GetDispatch()) {
             return obj;
         }
@@ -781,16 +735,13 @@ CDynamic* CDynamicMgr::Find(i32 id, const char* key) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015a940, 0x52)
-CWwdGameObject* CDynamicMgr::FindByIdAndCollisionCategory(
-    i32 id,
-    GZ_ENUM_PARAM(WwdObjectType, u32) collisionCategory
-) {
+CDynamic* CDynamicMgr::FindByIdAndObjectType(i32 id, GZ_ENUM_PARAM(WwdObjectType, u32) objectType) {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
-        CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
+        CDynamic* obj = NextChild(pos);
 
         if (obj->GetType() == CLASSID_WWD_SPRITE_OBJECT && obj->m_id == id
-            && obj->m_objectType == collisionCategory) {
+            && obj->m_objectType == objectType) {
             return obj;
         }
     }
@@ -800,11 +751,10 @@ CWwdGameObject* CDynamicMgr::FindByIdAndCollisionCategory(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015a9a0, 0x23)
-CWwdGameObject* CDynamicMgr::FindByObjectId(i32 objectId) {
-    POSITION node = m_list.GetHeadPosition();
-    while (node != NULL) {
-        CDynamic* cur_obj = NextChild(node);
-        CWwdGameObject* obj = static_cast<CWwdGameObject*>(cur_obj);
+CDynamic* CDynamicMgr::FindByObjectId(i32 objectId) {
+    POSITION pos = m_list.GetHeadPosition();
+    while (pos != NULL) {
+        CDynamic* obj = NextChild(pos);
         if (obj->GetObjectId() == objectId) {
             return obj;
         }
@@ -815,11 +765,10 @@ CWwdGameObject* CDynamicMgr::FindByObjectId(i32 objectId) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015a9d0, 0x45)
-CWwdGameObject* CDynamicMgr::FindSpriteByObjectId(i32 objectId) {
-    POSITION node = m_list.GetHeadPosition();
-    while (node != NULL) {
-        CDynamic* cur_obj = NextChild(node);
-        CWwdGameObject* obj = static_cast<CWwdGameObject*>(cur_obj);
+CDynamic* CDynamicMgr::FindSpriteByObjectId(i32 objectId) {
+    POSITION pos = m_list.GetHeadPosition();
+    while (pos != NULL) {
+        CDynamic* obj = NextChild(pos);
         if (obj->GetType() == CLASSID_WWD_SPRITE_OBJECT && obj->GetObjectId() == objectId) {
             return obj;
         }
@@ -830,32 +779,30 @@ CWwdGameObject* CDynamicMgr::FindSpriteByObjectId(i32 objectId) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015aa20, 0x3c)
-i32 CDynamicMgr::IsKindUnique(i32 kind) {
-    CWwdGameObject* found = NULL;
-    POSITION node = m_list.GetHeadPosition();
-    while (node != NULL) {
-        CDynamic* cur_obj = NextChild(node);
-        CWwdGameObject* obj = static_cast<CWwdGameObject*>(cur_obj);
-        if (obj->m_id == kind) {
+b32 CDynamicMgr::IsIdUnique(i32 id) {
+    CDynamic* found = NULL;
+    POSITION pos = m_list.GetHeadPosition();
+    while (pos != NULL) {
+        CDynamic* obj = NextChild(pos);
+        if (obj->m_id == id) {
             if (found != NULL) {
-                return 0;
+                return false;
             }
             found = obj;
         }
     }
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015aa60, 0x23)
-i32 CDynamicMgr::CountByKind(i32 kind) {
+i32 CDynamicMgr::CountById(i32 id) {
     i32 count = 0;
-    POSITION node = m_list.GetHeadPosition();
-    while (node != NULL) {
-        CDynamic* cur_obj = NextChild(node);
-        CWwdGameObject* obj = static_cast<CWwdGameObject*>(cur_obj);
-        if (obj->m_id == kind) {
+    POSITION pos = m_list.GetHeadPosition();
+    while (pos != NULL) {
+        CDynamic* obj = NextChild(pos);
+        if (obj->m_id == id) {
             ++count;
         }
     }
@@ -867,11 +814,9 @@ void CDynamicMgr::PruneList() {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
         POSITION cur = pos;
-        CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
+        CDynamic* obj = NextChild(pos);
         if (obj != NULL && !(obj->m_flags & IDX(WWD_GAME_OBJECT_FLAG_PRESERVE_ON_PRUNE))) {
-            m_list.RemoveAt(cur);
-            m_activeGameObjectsById.RemoveKey(WwdKey(obj));
-            m_registeredGameObjectsById.RemoveKey(WwdKey(obj));
+            UnregisterObjectAt(cur, obj);
             delete obj;
         }
     }
@@ -881,13 +826,12 @@ void CDynamicMgr::PruneList() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015aaf0, 0x35)
-i32 CDynamicMgr::SumWeighted() {
+i32 CDynamicMgr::ComputeChecksum() {
     i32 i = 0;
     i32 sum = 0;
-    POSITION node = m_list.GetHeadPosition();
-    while (node != NULL) {
-        CDynamic* cur_obj = NextChild(node);
-        CWwdGameObject* obj = static_cast<CWwdGameObject*>(cur_obj);
+    POSITION pos = m_list.GetHeadPosition();
+    while (pos != NULL) {
+        CDynamic* obj = NextChild(pos);
         sum += i * (obj->m_screenX + obj->GetSortKey() + obj->m_screenY + obj->m_id);
         ++i;
     }
@@ -916,13 +860,9 @@ i32 CDynamicMgr::CountSerializableObjects() {
     POSITION pos = m_registeredGameObjectsById.GetStartPosition();
     while (pos != NULL) {
         void* key = NULL;
-        CWwdGameObject* object = NULL;
+        CDynamic* object = NULL;
         MapGetNext(m_registeredGameObjectsById, pos, key, object);
-        if (object != NULL
-            && !HAS(
-                static_cast<WwdGameObjectFlags>(object->m_flags),
-                WWD_GAME_OBJECT_FLAG_SKIP_SERIALIZATION
-            )) {
+        if (object != NULL && !object->HasFlags(WWD_GAME_OBJECT_FLAG_SKIP_SERIALIZATION)) {
             ++objectCount;
         }
     }
@@ -930,152 +870,115 @@ i32 CDynamicMgr::CountSerializableObjects() {
 }
 
 RVA(0x0015ac20, 0x81)
-i32 CDynamicMgr::DispatchSerializationToObjects(
-    CArchiver* ar,
-    SerialMode mode,
-    LogicTypeId typeId
-) {
+b32 CDynamicMgr::DispatchSerializationToObjects(CArchiver* ar, SerialMode mode, u32 flags) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
     POSITION pos = m_registeredGameObjectsById.GetStartPosition();
     while (pos != NULL) {
         void* key = NULL;
-        CWwdGameObject* val = NULL;
-        MapGetNext(m_registeredGameObjectsById, pos, key, val);
-        if (val != NULL
-            && !HAS(
-                static_cast<WwdGameObjectFlags>(val->m_flags),
-                WWD_GAME_OBJECT_FLAG_SKIP_SERIALIZATION
-            )) {
-            val->Archive(
+        CDynamic* object = NULL;
+        MapGetNext(m_registeredGameObjectsById, pos, key, object);
+        if (object != NULL && !object->HasFlags(WWD_GAME_OBJECT_FLAG_SKIP_SERIALIZATION)) {
+            object->Archive(
                 ar,
                 mode,
-                typeId,
-                reinterpret_cast<long>(val)
+                flags,
+                reinterpret_cast<long>(object)
             ); // proven: the payload of Archive is a long
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x0015acb0, 0x76)
-i32 CDynamicMgr::WriteObjectSnapshots(CArchiver* ar, LogicTypeId typeId) {
+b32 CDynamicMgr::WriteObjectSnapshots(CArchiver* ar, u32 flags) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
     POSITION pos = m_registeredGameObjectsById.GetStartPosition();
     while (pos != NULL) {
         void* key = NULL;
-        CWwdGameObject* val = NULL;
-        MapGetNext(m_registeredGameObjectsById, pos, key, val);
-        if (val != NULL
-            && !HAS(
-                static_cast<WwdGameObjectFlags>(val->m_flags),
-                WWD_GAME_OBJECT_FLAG_SKIP_SERIALIZATION
-            )) {
+        CDynamic* object = NULL;
+        MapGetNext(m_registeredGameObjectsById, pos, key, object);
+        if (object != NULL && !object->HasFlags(WWD_GAME_OBJECT_FLAG_SKIP_SERIALIZATION)) {
 
-            val->WriteSnapshot(ar, typeId);
+            object->WriteSnapshot(ar, flags);
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x0015ad30, 0x2ec)
-i32 CDynamicMgr::LoadObjects(class CArchiver* reader, u32 count, LogicTypeId unused) {
+b32 CDynamicMgr::LoadObjects(CArchiver* ar, u32 count, u32 flags) {
     i32 savedCounter = 0;
-    if (reader == NULL) {
-        return 0;
+    CUserLogic* userLogic = NULL;
+    if (ar == NULL) {
+        return false;
     }
     for (u32 i = 0; i < count; i++) {
         WwdSnapshot desc;
-        CUserLogic* child;
-        reader->Read(&desc, sizeof(desc));
+        ar->Read(&desc, sizeof(desc));
 
-        CDynamic* createdObj = NULL;
+        CDynamic* object = NULL;
         if (LookupObjectById(m_registeredGameObjectsById, desc.m_objectId) != NULL) {
-            return 0;
+            return false;
         }
 
         savedCounter = g_wwdObjIdCounter;
         g_wwdObjIdCounter = desc.m_objectId;
 
         switch (desc.m_classId) {
-            case CLASSID_WWD_DEFERRED_OBJECT: {
-                i32 sortKey = desc.m_sortKey;
-                i32 id = desc.m_id;
-                createdObj = CreateDeferredObject(
-                    id,
-                    sortKey,
-                    MapFind<CLogic>(
-                        GetWorld()->GetLogicRegistry()->m_templatesByName,
-                        desc.m_logicTypeName
-                    ),
+            case CLASSID_WWD_DEFERRED_OBJECT:
+                object =
+                    CreateNamedDeferredObject(desc.m_id, desc.m_sortKey, desc.m_logicTypeName, 0);
+                break;
+            case CLASSID_WWD_SPRITE_OBJECT:
+                object = CreateSprite(
+                    desc.m_id,
+                    desc.m_screenX,
+                    desc.m_screenY,
+                    desc.m_sortKey,
+                    desc.m_logicTypeName,
                     0
                 );
                 break;
-            }
-            case CLASSID_WWD_SPRITE_OBJECT: {
-                i32 sortKey = desc.m_sortKey;
-                i32 y = desc.m_screenY;
-                i32 x = desc.m_screenX;
-                i32 id = desc.m_id;
-                CLogic* logicTemplate = MapFind<CLogic>(
-                    GetWorld()->GetLogicRegistry()->m_templatesByName,
-                    desc.m_logicTypeName
+            case CLASSID_WWD_CONTAINER_OBJECT:
+                object = CreateNamedContainerObject(
+                    desc.m_id,
+                    desc.m_screenX,
+                    desc.m_screenY,
+                    desc.m_sortKey,
+                    desc.m_logicTypeName,
+                    0
                 );
-                if (logicTemplate == NULL) {
-                    createdObj = NULL;
-                } else {
-                    createdObj = CreateSpriteObject(id, x, y, sortKey, logicTemplate, 0);
-                }
                 break;
-            }
-            case CLASSID_WWD_CONTAINER_OBJECT: {
-                i32 sortKey = desc.m_sortKey;
-                i32 y = desc.m_screenY;
-                i32 x = desc.m_screenX;
-                i32 id = desc.m_id;
-                CLogic* logicTemplate = MapFind<CLogic>(
-                    GetWorld()->GetLogicRegistry()->m_templatesByName,
-                    desc.m_logicTypeName
-                );
-                if (logicTemplate == NULL) {
-                    createdObj = NULL;
-                } else {
-                    createdObj = CreateContainerObject(id, x, y, sortKey, logicTemplate, 0);
-                }
-                break;
-            }
             case CLASSID_CALLBACKOBJ: {
-
-                CWwdGameObject* rec = NULL;
-                if (GetWorld()->DispatchSerializationCallback(
-                        reader,
+                CSprite* sprite = NULL;
+                if (!GetWorld()->DispatchSerializationCallback(
+                        ar,
                         SERIAL_CREATE_BY_SERIAL_ID,
                         static_cast<LogicTypeId>(desc.m_serialTypeId),
-                        static_cast<void*>(&rec)
-                    )
-                    == 0) {
-                    return 0;
+                        static_cast<void*>(&sprite)
+                    )) {
+                    return false;
                 }
-                if (rec == NULL) {
-                    return 0;
+                if (sprite == NULL) {
+                    return false;
                 }
-                rec->m_id = desc.m_id;
+                sprite->m_id = desc.m_id;
 
-                if (AttachSprite(
-                        rec,
+                if (!AddNamedSprite(
+                        sprite,
                         desc.m_screenX,
                         desc.m_screenY,
                         desc.m_sortKey,
                         desc.m_logicTypeName,
                         0
-                    )
-                    == 0) {
-                    return 0;
+                    )) {
+                    return false;
                 }
-                createdObj = rec;
+                object = sprite;
                 break;
             }
             default:
@@ -1083,87 +986,81 @@ i32 CDynamicMgr::LoadObjects(class CArchiver* reader, u32 count, LogicTypeId unu
         }
 
         g_wwdObjIdCounter = savedCounter;
-        if (createdObj == NULL) {
-            return 0;
+        if (object == NULL) {
+            return false;
         }
-        if (createdObj->GetLogicRecord() == NULL) {
-            return 0;
+        if (object->GetLogicRecord() == NULL) {
+            return false;
         }
         if (desc.m_logicTypeId != LOGIC_UNSET) {
-
-            child = NULL;
-            if (GetWorld()->DispatchSerializationCallback(
-                    reader,
+            userLogic = NULL;
+            if (!GetWorld()->DispatchSerializationCallback(
+                    ar,
                     SERIAL_CREATE,
                     desc.m_logicTypeId,
-                    static_cast<void*>(&child)
-                )
-                == 0) {
-                return 0;
+                    static_cast<void*>(&userLogic)
+                )) {
+                return false;
             }
-            if (child == NULL) {
-                return 0;
+            if (userLogic == NULL) {
+                return false;
             }
 
-            createdObj->GetLogicRecord()->m_userLogic = child;
+            object->GetLogicRecord()->m_userLogic = userLogic;
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x0015b020, 0xc0)
-i32 CDynamicMgr::SerializeObjects(CArchiver* ar, LogicTypeId typeId) {
+b32 CDynamicMgr::SerializeObjects(CArchiver* ar, u32 flags) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
     POSITION pos = m_registeredGameObjectsById.GetStartPosition();
     while (pos != NULL) {
         void* key = NULL;
-        CWwdGameObject* val = NULL;
-        MapGetNext(m_registeredGameObjectsById, pos, key, val);
-        if (val != NULL
-            && !HAS(
-                static_cast<WwdGameObjectFlags>(val->m_flags),
-                WWD_GAME_OBJECT_FLAG_SKIP_SERIALIZATION
-            )) {
-            i32 objectId = val->GetObjectId();
+        CDynamic* object = NULL;
+        MapGetNext(m_registeredGameObjectsById, pos, key, object);
+        if (object != NULL && !object->HasFlags(WWD_GAME_OBJECT_FLAG_SKIP_SERIALIZATION)) {
+            i32 objectId = object->GetObjectId();
             ar->Write(&objectId, sizeof(objectId));
-            if (val->Archive(ar, SERIAL_SAVE, typeId, reinterpret_cast<long>(val))
+            if (object->Archive(ar, SERIAL_SAVE, flags, reinterpret_cast<long>(object))
                 == 0) { // proven: a long payload
-                return 0;
+                return false;
             }
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x0015b0e0, 0xec)
-i32 CDynamicMgr::DeserializeObjects(CArchiver* ar, u32 count, LogicTypeId typeId) {
+b32 CDynamicMgr::DeserializeObjects(CArchiver* ar, u32 count, u32 flags) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
     for (u32 i = 0; i < count; i++) {
         i32 objectId = 0;
         ar->Read(&objectId, sizeof(objectId));
         if (objectId == 0) {
-            return 0;
+            return false;
         }
-        CWwdGameObject* obj = LookupObjectById(m_registeredGameObjectsById, objectId);
+        CDynamic* obj = LookupObjectById(m_registeredGameObjectsById, objectId);
         if (obj == NULL) {
-            return 0;
+            return false;
         }
         if (obj->GetLogicRecord() == NULL) {
-            return 0;
+            return false;
         }
-        if ((typeId & 1) != LOGIC_UNSET) {
+        if (flags & 1) {
             TRACE("%s\n", static_cast<LPCTSTR>(CString(obj->m_name)));
         }
-        if (obj->Archive(ar, SERIAL_LOAD, typeId, reinterpret_cast<long>(obj))
+        if (obj->Archive(ar, SERIAL_LOAD, flags, reinterpret_cast<long>(obj))
             == 0) { // proven: a long payload
-            return 0;
+            return false;
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x0015b1d0, 0x9b)
@@ -1172,15 +1069,12 @@ i32 CDynamicMgr::PruneOrphans() {
     POSITION pos = m_registeredGameObjectsById.GetStartPosition();
     while (pos != NULL) {
         void* key = NULL;
-        CWwdGameObject* val = NULL;
-        MapGetNext(m_registeredGameObjectsById, pos, key, val);
-        if (val != NULL) {
-
-            if (LookupActiveObject(m_activeGameObjectsById, WwdKey(val)) == NULL) {
-                m_registeredGameObjectsById.RemoveKey(WwdKey(val));
-                if (val != NULL) {
-                    delete val;
-                }
+        CDynamic* object = NULL;
+        MapGetNext(m_registeredGameObjectsById, pos, key, object);
+        if (object != NULL) {
+            if (LookupActiveObject(m_activeGameObjectsById, WwdKey(object)) == NULL) {
+                m_registeredGameObjectsById.RemoveKey(WwdKey(object));
+                delete object;
                 ++n;
             }
         }
@@ -1192,6 +1086,6 @@ RVA_COMPGEN(0x0015b4c0, 0x1e, ??_GCDynamic@@UAEPAXI@Z)
 RVA_COMPGEN(0x0015b4e0, 0x10, ??1WwdRegion@@QAE@XZ)
 RVA_COMPGEN(0x0015b6b0, 0x1e, ??_GCAniAdvanceCursor@@UAEPAXI@Z)
 RVA_COMPGEN(0x0015b770, 0x1e, ??_GCSprite@@UAEPAXI@Z)
-RVA_COMPGEN(0x0015bab0, 0x1e, ??_GCWwdDeferredObject@@UAEPAXI@Z)
-RVA_COMPGEN(0x0015bcf0, 0x1e, ??_GCWwdGameObject@@UAEPAXI@Z)
-RVA_COMPGEN(0x0015c050, 0x1e, ??_GCWwdDotObject@@UAEPAXI@Z)
+RVA_COMPGEN(0x0015bab0, 0x1e, ??_GCDeferredObject@@UAEPAXI@Z)
+RVA_COMPGEN(0x0015bcf0, 0x1e, ??_GCContainerObject@@UAEPAXI@Z)
+RVA_COMPGEN(0x0015c050, 0x1e, ??_GCDotObject@@UAEPAXI@Z)

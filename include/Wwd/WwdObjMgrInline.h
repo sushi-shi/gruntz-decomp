@@ -13,12 +13,8 @@ inline void* WwdKey(CDynamic* o) {
     return reinterpret_cast<void*>(o->GetObjectId());
 }
 
-static inline void DrawObjectDebugRect(
-    CWwdGameObject* obj,
-    const RECT& objectRect,
-    CLevelPlane* view,
-    CVirtPage* drawHost
-) {
+static inline void
+DrawObjectDebugRect(CDynamic* obj, const RECT& objectRect, CLevelPlane* view, CVirtPage* drawHost) {
     i32 ox = obj->m_screenX;
     RECT rc;
     rc.left = objectRect.left + ox;
@@ -31,16 +27,16 @@ static inline void DrawObjectDebugRect(
     drawHost->DrawBox(&rc, 0xff);
 }
 
-static inline CWwdGameObject* LookupObjectById(CMapPtrToPtr& byId, i32 id) {
-    CWwdGameObject* found = NULL;
+static inline CDynamic* LookupObjectById(CMapPtrToPtr& byId, i32 id) {
+    CDynamic* found = NULL;
     if (MapLookupById(byId, id, found) == false) {
         found = NULL;
     }
     return found;
 }
 
-inline CWwdGameObject* LookupActiveObject(CMapPtrToPtr& map, void* key) {
-    CWwdGameObject* found = NULL;
+inline CDynamic* LookupActiveObject(CMapPtrToPtr& map, void* key) {
+    CDynamic* found = NULL;
     if (MapLookup(map, key, found) == false) {
         found = NULL;
     }

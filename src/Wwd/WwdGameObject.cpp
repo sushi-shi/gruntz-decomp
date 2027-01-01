@@ -14,6 +14,7 @@
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/Logic.h>
 #include <DDrawMgr/LogicMgr.h>
+#include <DDrawMgr/LogicMgrFindInline.h>
 #include <DDrawMgr/WorkerLookup.h>
 #include <Enums.h>
 #include <Globals.h>
@@ -41,7 +42,7 @@
 #include <Wap32/WapObj.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/WwdGameObjectFamily.h>
-#include <Wwd/WwdGameObjectInline.h>
+#include <Wwd/WwdObjMgrInline.h>
 
 #include <ddraw.h>
 #include <stdlib.h>
@@ -52,20 +53,14 @@ i32 g_wwdObjIdCounter = 1;
 
 RVA(0x001504d0, 0x6c)
 void CSprite::SetImageFrameByName(const char* name, i32 frame) {
-    CImageSet* spr = GetWorld()->FindImageSet(name);
-    m_imageSet = spr;
+    m_imageSet = GetWorld()->FindImageSet(name);
     SetImageFrame(frame);
 }
 
 RVA(0x00150540, 0x65)
 void CSprite::SetImageSetByName(const char* name) {
-    CImageSet* spr = GetWorld()->FindImageSet(name);
-    m_imageSet = spr;
-    if (spr) {
-        i32 n = spr->GetMinIndex();
-        m_frameIndex = n;
-        m_frameImage = spr->GetAt(n);
-    }
+    m_imageSet = GetWorld()->FindImageSet(name);
+    ClampToFirstFrame();
 }
 
 RVA(0x001505b0, 0x5e)
@@ -93,7 +88,6 @@ b32 CSprite::SetSoundCueByName(const char* name) {
 
 RVA(0x00150660, 0x49)
 void CSprite::BltDirty(CVirtPage* dst, CVirtPage* src) {
-
     m_shadow = m_dirty;
     if (m_dirty.m_armed != -1) {
         RECT* r = &m_dirty.m_rect;
@@ -155,8 +149,7 @@ b32 CSprite::IntersectsViewport() {
     i32 right = m_screenX + m_frameImage->GetAnchorX();
     i32 top = m_screenY - m_frameImage->GetAnchorY();
     i32 bottom = m_screenY + m_frameImage->GetAnchorY();
-    if (HAS(static_cast<WwdGameObjectFlags>(m_flags), WWD_GAME_OBJECT_FLAG_WORLD_SPACE)) {
-
+    if (HasFlags(WWD_GAME_OBJECT_FLAG_WORLD_SPACE)) {
         RECT* r = GetWorld()->GetLevel()->m_mainPlane->GetPlaneViewRect();
         if (right < r->left) {
             return false;
@@ -169,7 +162,6 @@ b32 CSprite::IntersectsViewport() {
         }
         return top <= r->bottom;
     } else {
-
         CDDrawFrontSurface* g = GetWorld()->GetDisplayBuffers()->GetFrontSurface();
 
         i32 gw = g->GetWidth();
@@ -192,17 +184,17 @@ b32 CSprite::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     if (ar == NULL) {
         return false;
     }
-    if (m_animationCursor.Archive(ar, mode, typeId, object) == 0) {
+    if (!m_animationCursor.Archive(ar, mode, typeId, object)) {
         return false;
     }
     switch (mode) {
         case SERIAL_SAVE:
-            if (WriteSpriteState(ar) == 0) {
+            if (!WriteSpriteState(ar)) {
                 return false;
             }
             break;
         case SERIAL_LOAD:
-            if (ReadSpriteState(ar) == 0) {
+            if (!ReadSpriteState(ar)) {
                 return false;
             }
             break;
@@ -211,8 +203,7 @@ b32 CSprite::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
 }
 
 RVA(0x00150b00, 0x12b)
-b32 CSprite::WriteSpriteState(CArchiver* stream) {
-    CArchiver* ar = stream;
+b32 CSprite::WriteSpriteState(CArchiver* ar) {
     if (ar == NULL) {
         return false;
     }
@@ -232,16 +223,13 @@ b32 CSprite::WriteSpriteState(CArchiver* stream) {
     ar->Write(tmp, SERIAL_NAME_LEN);
 
     memset(tmp, 0, SERIAL_NAME_LEN);
-    {
-        strcpy(tmp, GetWorld()->SoundRegistry()->FindCueKey(m_soundCue));
-    }
+    strcpy(tmp, GetWorld()->SoundRegistry()->FindCueKey(m_soundCue));
     ar->Write(tmp, SERIAL_NAME_LEN);
     return true;
 }
 
 RVA(0x00150c30, 0x130)
-b32 CSprite::ReadSpriteState(CArchiver* stream) {
-    CArchiver* ar = stream;
+b32 CSprite::ReadSpriteState(CArchiver* ar) {
     if (ar == NULL) {
         return false;
     }
@@ -254,23 +242,16 @@ b32 CSprite::ReadSpriteState(CArchiver* stream) {
     char name[0x100];
     ar->Read(name, SERIAL_NAME_LEN);
     if (strlen(name) != 0) {
-
-        CImageSet* imageSet = GetWorld()->FindImageSet(name);
-        m_imageSet = imageSet;
-        if (imageSet != NULL && hasFrameImage == true) {
-            i32 idx = m_frameIndex;
-            CImage* frame = imageSet->GetAt(idx);
-            m_frameImage = frame;
+        m_imageSet = GetWorld()->FindImageSet(name);
+        if (m_imageSet != NULL && hasFrameImage == true) {
+            m_frameImage = m_imageSet->GetAt(m_frameIndex);
         }
     }
 
     m_soundCue = NULL;
     ar->Read(name, SERIAL_NAME_LEN);
     if (strlen(name) != 0) {
-
-        CWap* mgr = GetWorld();
-        CSound* found = mgr->SoundRegistry()->GetSound(name);
-        m_soundCue = found;
+        m_soundCue = GetWorld()->SoundRegistry()->GetSound(name);
     }
     return true;
 }
@@ -301,7 +282,7 @@ b32 CDynamic::Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) {
     m_reservede0 = 0;
     m_reserved180 = 0;
 
-    if (record->Init(logicTemplate->GetDispatch(), logicTemplate->m_flags) == 0) {
+    if (!record->Init(logicTemplate->GetDispatch(), logicTemplate->m_flags)) {
         return false;
     }
     m_hitLogic = NULL;
@@ -320,13 +301,11 @@ b32 CDynamic::Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) {
     m_region.m_object = this;
     m_region.m_position.x = m_screenX;
     m_region.m_position.y = m_screenY;
-    LogicRecordFlags logicFlags = static_cast<LogicRecordFlags>(m_logicRecord->m_flags);
+    LogicRecordFlags logicFlags = static_cast<LogicRecordFlags>(GetLogicRecord()->m_flags);
     if (HAS(logicFlags, LOGIC_RECORD_FLAG_LARGE_ACTIVE_REGION)) {
-        m_flags |= IDX(WWD_GAME_OBJECT_FLAG_LARGE_ACTIVE_REGION);
-        return true;
-    }
-    if (HAS(logicFlags, LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION)) {
-        m_flags |= IDX(WWD_GAME_OBJECT_FLAG_SMALL_ACTIVE_REGION);
+        AddFlags(IDX(WWD_GAME_OBJECT_FLAG_LARGE_ACTIVE_REGION));
+    } else if (HAS(logicFlags, LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION)) {
+        AddFlags(IDX(WWD_GAME_OBJECT_FLAG_SMALL_ACTIVE_REGION));
     }
     return true;
 }
@@ -350,7 +329,7 @@ b32 CDynamic::EnsureHitLogic(CLogic* logicTemplate) {
 
 RVA(0x00150f50, 0x35)
 void CDynamic::AddLogicHit(char* key) {
-    EnsureHitLogic(MapFind<CLogic>(GetWorld()->GetLogicRegistry()->m_templatesByName, key));
+    EnsureHitLogic(GetWorld()->GetLogicRegistry()->FindTemplate(key));
 }
 
 RVA(0x00150f90, 0x98)
@@ -372,7 +351,7 @@ b32 CDynamic::EnsureAttackLogic(CLogic* logicTemplate) {
 
 RVA(0x00151030, 0x35)
 void CDynamic::AddLogicAttack(char* key) {
-    EnsureAttackLogic(MapFind<CLogic>(GetWorld()->GetLogicRegistry()->m_templatesByName, key));
+    EnsureAttackLogic(GetWorld()->GetLogicRegistry()->FindTemplate(key));
 }
 
 RVA(0x00151070, 0x98)
@@ -394,7 +373,7 @@ b32 CDynamic::EnsureBumpLogic(CLogic* logicTemplate) {
 
 RVA(0x00151110, 0x35)
 void CDynamic::AddLogicBump(char* key) {
-    EnsureBumpLogic(MapFind<CLogic>(GetWorld()->GetLogicRegistry()->m_templatesByName, key));
+    EnsureBumpLogic(GetWorld()->GetLogicRegistry()->FindTemplate(key));
 }
 
 // @early-stop
@@ -406,47 +385,34 @@ b32 CDynamic::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
 
     switch (mode) {
         case SERIAL_PRESAVE:
-            m_carrierId = 0;
-            if (m_carrier != NULL) {
-                m_carrierId = m_carrier->GetObjectId();
+            if (!PrepareSave(ar)) {
+                return false;
             }
-            if (!NotifyLogicForEventCode(this, ACT_PREPARE_SAVE)) {
+            if (!NotifyForEventCode(ACT_PREPARE_SAVE)) {
                 return false;
             }
             break;
         case SERIAL_SAVE:
-            if (Serialize(ar) == 0) {
+            if (!Serialize(ar)) {
                 return false;
             }
-            if (!NotifyLogicForEventCode(this, ACT_AFTER_SAVE)) {
+            if (!NotifyForEventCode(ACT_AFTER_SAVE)) {
                 return false;
             }
             break;
         case SERIAL_LOAD:
-            if (Deserialize(ar) == 0) {
+            if (!Deserialize(ar)) {
                 return false;
             }
-            if (!NotifyLogicForEventCode(this, ACT_AFTER_LOAD)) {
+            if (!NotifyForEventCode(ACT_AFTER_LOAD)) {
                 return false;
             }
             break;
         case SERIAL_POSTLOAD: {
-            i32 node = m_carrierId;
-            if (node != 0) {
-                CWwdGameObject* found = NULL;
-                if (MapLookup(
-                        GetWorld()->ChildGroup()->m_registeredGameObjectsById,
-                        reinterpret_cast<void*>(node), // API-forced: id-keyed map
-                        found
-                    )
-                    == false) {
-                    found = NULL;
-                }
-                m_carrier = found;
-            } else {
-                m_carrier = NULL;
+            if (!ResolveCarrier(ar)) {
+                return false;
             }
-            if (!NotifyLogicForEventCode(this, ACT_AFTER_LOAD_REFERENCES)) {
+            if (!NotifyForEventCode(ACT_AFTER_LOAD_REFERENCES)) {
                 return false;
             }
             break;
@@ -470,8 +436,7 @@ b32 CDynamic::PrepareSave(CArchiver* ar) {
 }
 
 RVA(0x00151320, 0x454)
-b32 CDynamic::Serialize(CArchiver* arParam) {
-    CArchiver* ar = arParam;
+b32 CDynamic::Serialize(CArchiver* ar) {
     if (ar == NULL) {
         return false;
     }
@@ -549,8 +514,7 @@ b32 CDynamic::Serialize(CArchiver* arParam) {
 }
 
 RVA(0x00151780, 0x40d)
-b32 CDynamic::Deserialize(CArchiver* arParam) {
-    CArchiver* ar = arParam;
+b32 CDynamic::Deserialize(CArchiver* ar) {
     if (ar == NULL) {
         return false;
     }
@@ -608,27 +572,21 @@ b32 CDynamic::Deserialize(CArchiver* arParam) {
 
     ar->Read(name, SERIAL_NAME_LEN);
     if (strlen(name) != 0) {
-        CObject* found = NULL;
-        GetWorld()->GetLogicRegistry()->m_templatesByName.Lookup(name, found);
-        if (this->EnsureHitLogic(static_cast<CLogic*>(found)) == 0) {
+        if (!EnsureHitLogic(GetWorld()->GetLogicRegistry()->FindTemplate(name))) {
             return false;
         }
     }
 
     ar->Read(name, SERIAL_NAME_LEN);
     if (strlen(name) != 0) {
-        CObject* found = NULL;
-        GetWorld()->GetLogicRegistry()->m_templatesByName.Lookup(name, found);
-        if (this->EnsureAttackLogic(static_cast<CLogic*>(found)) == 0) {
+        if (!EnsureAttackLogic(GetWorld()->GetLogicRegistry()->FindTemplate(name))) {
             return false;
         }
     }
 
     ar->Read(name, SERIAL_NAME_LEN);
     if (strlen(name) != 0) {
-        CObject* found = NULL;
-        GetWorld()->GetLogicRegistry()->m_templatesByName.Lookup(name, found);
-        if (this->EnsureBumpLogic(static_cast<CLogic*>(found)) == 0) {
+        if (!EnsureBumpLogic(GetWorld()->GetLogicRegistry()->FindTemplate(name))) {
             return false;
         }
     }
@@ -638,49 +596,38 @@ b32 CDynamic::Deserialize(CArchiver* arParam) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00151b90, 0x70)
-b32 CDynamic::ResolveCarrier(b32 gate) {
-    if (gate == false) {
+b32 CDynamic::ResolveCarrier(CArchiver* ar) {
+    if (ar == NULL) {
         return false;
     }
-    CWwdGameObject* found;
     if (m_carrierId != 0) {
-        if (LookupLinkedObject(
-                GetWorld()->ChildGroup()->m_registeredGameObjectsById,
-                m_carrierId,
-                found
-            )
-            == false) {
-            found = NULL;
-        }
-        m_carrier = found;
-        return true;
+        m_carrier =
+            LookupObjectById(GetWorld()->ChildGroup()->m_registeredGameObjectsById, m_carrierId);
+    } else {
+        m_carrier = NULL;
     }
-    m_carrier = NULL;
     return true;
 }
 
 RVA(0x00151c00, 0x118)
-b32 CDynamic::WriteSnapshot(CArchiver* dst, LogicTypeId unused) {
-    CArchiver* ar = dst;
+b32 CDynamic::WriteSnapshot(CArchiver* ar, u32 flags) {
     if (ar == NULL) {
         return false;
     }
-    CLogic* record = m_logicRecord;
-    if (record == NULL) {
+    if (GetLogicRecord() == NULL) {
         return false;
     }
-    if (record->m_eventCode == 0) {
-        record->Dispatch(this);
+    if (GetLogicRecord()->EventCode() == 0) {
+        GetLogicRecord()->Dispatch(this);
     }
 
     i32 serialTypeId = 0;
 
-    if (this->GetType() == CLASSID_CALLBACKOBJ) {
-        serialTypeId = static_cast<CWwdGameObjectSerial*>(this)->GetSerialTypeId();
+    if (GetType() == CLASSID_CALLBACKOBJ) {
+        serialTypeId = static_cast<CCallbackObject*>(this)->GetSerialTypeId();
     }
 
-    record = m_logicRecord;
-    CUserLogic* logic = record->UserLogic();
+    CUserLogic* logic = GetLogicRecord()->UserLogic();
     LogicTypeId logicTypeId = LOGIC_UNSET;
     if (logic != NULL) {
         logicTypeId = static_cast<LogicTypeId>(logic->GetUserClassType());
@@ -688,7 +635,7 @@ b32 CDynamic::WriteSnapshot(CArchiver* dst, LogicTypeId unused) {
 
     WwdSnapshot snapshot;
     snapshot.m_id = m_id;
-    snapshot.m_classId = static_cast<LoadableClassId>(this->GetType());
+    snapshot.m_classId = static_cast<LoadableClassId>(GetType());
     snapshot.m_objectId = m_objectId;
     snapshot.m_screenX = m_screenX;
     snapshot.m_screenY = m_screenY;
@@ -696,12 +643,10 @@ b32 CDynamic::WriteSnapshot(CArchiver* dst, LogicTypeId unused) {
     snapshot.m_serialTypeId = serialTypeId;
     snapshot.m_logicTypeId = logicTypeId;
 
-    {
-        strcpy(
-            snapshot.m_logicTypeName,
-            GetWorld()->GetLogicRegistry()->FindLogicTypeKey(m_logicRecord)
-        );
-    }
+    strcpy(
+        snapshot.m_logicTypeName,
+        GetWorld()->GetLogicRegistry()->FindLogicTypeKey(m_logicRecord)
+    );
     ar->Write(&snapshot, sizeof(snapshot));
     return true;
 }
@@ -710,11 +655,21 @@ b32 CDynamic::WriteSnapshot(CArchiver* dst, LogicTypeId unused) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00151d20, 0x3a)
 b32 CDynamic::NotifyForEventCode(i32 eventCode) {
-    return NotifyLogicForEventCode(this, eventCode);
+    CLogic* record = GetLogicRecord();
+    if (record == NULL) {
+        return false;
+    }
+    i32 savedEventCode = record->EventCode();
+    record->SetEventCode(eventCode);
+    GetLogicRecord()->Dispatch(this);
+    if (GetLogicRecord()->EventCode() == eventCode) {
+        GetLogicRecord()->SetEventCode(savedEventCode);
+    }
+    return true;
 }
 
 RVA(0x00151d60, 0xb)
-i32 CLogic::IsValid() {
+b32 CLogic::IsValid() {
     return m_dispatch != NULL;
 }
 
@@ -738,9 +693,9 @@ CLogic::~CLogic() {
 }
 
 RVA(0x00151e20, 0x46)
-i32 CLogic::Init(LogicRecordDispatchFn dispatch, i32 flags) {
+b32 CLogic::Init(LogicRecordDispatchFn dispatch, i32 flags) {
     if (dispatch == NULL) {
-        return 0;
+        return false;
     }
     m_dispatch = dispatch;
     m_flags = flags;
@@ -755,7 +710,7 @@ i32 CLogic::Init(LogicRecordDispatchFn dispatch, i32 flags) {
     m_positionedSound = NULL;
     m_reserved16c = 0;
     m_userFlags = 0;
-    return 1;
+    return true;
 }
 
 RVA(0x00151e70, 0x3b)
@@ -797,7 +752,7 @@ CImage* CImageSet::InsertFrame(CRezItm* src, i32 n, i32 mode) {
         }
         return NULL;
     }
-    ADD_FRAME_AT(static_cast<CObject*>(worker), n)
+    AddFrameAt(worker, n);
     return worker;
 }
 
@@ -816,7 +771,7 @@ CImage* CImageSet::LoadFrame(char* path, i32 index, i32 keyed) {
         return NULL;
     }
 
-    ADD_FRAME_AT(static_cast<CObject*>(nf), index)
+    AddFrameAt(nf, index);
     return nf;
 }
 
@@ -836,7 +791,7 @@ CImageSet::CreateDescriptorFrame(PidHeader* desc, FileImageFormat mode, i32 inde
         return NULL;
     }
 
-    ADD_FRAME_AT(static_cast<CObject*>(nf), index)
+    AddFrameAt(nf, index);
     return nf;
 }
 
@@ -855,14 +810,22 @@ CImage* CImageSet::CreateBlankFrame(i32 width, i32 height, i32 index, i32 keyed)
         return NULL;
     }
 
-    ADD_FRAME_AT(static_cast<CObject*>(nf), index)
+    AddFrameAt(nf, index);
     return nf;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001521c0, 0x2b)
-void CImageSet::AddFrameAt(CObject* elem, i32 index){ADD_FRAME_AT(elem, index)}
+void CImageSet::AddFrameAt(CObject* elem, i32 index) {
+    m_frames.SetAtGrow(index, elem);
+    if (index < m_minIndex) {
+        m_minIndex = index;
+    }
+    if (index > m_maxIndex) {
+        m_maxIndex = index;
+    }
+}
 
 RVA(0x001521f0, 0xbc)
 i32 CImageSet::BuildFramesFromArchive(CRezDir* tab) {

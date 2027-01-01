@@ -14,30 +14,26 @@
 #include <Wwd/WwdObjectType.h>
 
 class CLogic;
-
-class CDynamic;
-
 class CDynamic;
 class CSprite;
-class CWwdGameObject;
-class CWwdDotObject;
-class CWwdDeferredObject;
+class CContainerObject;
+class CDotObject;
+class CDeferredObject;
 class CRenderSurface;
+class CVirtPage;
 
 class CDynamicMgr : public CWapObj {
 public:
-    inline CDynamic* NextChild();
-    inline CDynamic* FirstChild();
     CDynamicMgr(CWap* owner);
 
     virtual ~CDynamicMgr() OVERRIDE;
-    virtual i32 IsValid() OVERRIDE;
-    virtual i32 IsReady() OVERRIDE;
+    virtual b32 IsValid() OVERRIDE;
+    virtual b32 IsReady() OVERRIDE;
     virtual void Unload() OVERRIDE;
     virtual unsigned long GetType() OVERRIDE;
 
-    virtual void UpdateObjects(i32 advanceClock);
-    virtual void RenderChildren(class CVirtPage* target);
+    virtual void UpdateObjects(b32 advanceClock);
+    virtual void RenderChildren(CVirtPage* target);
 
     virtual void BltDirtyChildren(CVirtPage* dst, CVirtPage* src);
 
@@ -47,7 +43,7 @@ public:
     virtual void DestroyChildren();
     virtual void CollideBroadcast();
 
-    CWwdDotObject* CreateDotObject(
+    CDotObject* CreateDotObject(
         int id,
         int x,
         int y,
@@ -56,11 +52,11 @@ public:
         int dotColor,
         int objectFlags
     );
-    CWwdDeferredObject*
+    CDeferredObject*
     CreateDeferredObject(int id, int sortKey, CLogic* logicTemplate, int objectFlags);
     CSprite*
     CreateSpriteObject(int id, int x, int y, int sortKey, CLogic* logicTemplate, int objectFlags);
-    CWwdGameObject* CreateContainerObject(
+    CContainerObject* CreateContainerObject(
         int id,
         int x,
         int y,
@@ -69,7 +65,7 @@ public:
         int objectFlags
     );
 
-    CWwdDotObject* CreateNamedDotObject(
+    CDotObject* CreateNamedDotObject(
         int id,
         int x,
         int y,
@@ -78,9 +74,9 @@ public:
         int dotColor,
         int objectFlags
     );
-    CWwdDeferredObject*
+    CDeferredObject*
     CreateNamedDeferredObject(int id, int sortKey, const char* name, int objectFlags);
-    CWwdGameObject* CreateNamedContainerObject(
+    CContainerObject* CreateNamedContainerObject(
         int id,
         int x,
         int y,
@@ -91,11 +87,10 @@ public:
 
     CSprite* CreateSprite(i32 id, i32 x, i32 y, i32 sortKey, const char* name, i32 objectFlags);
 
-    i32 AddObject(CDynamic* obj);
-    i32
-    AttachSprite(CWwdGameObject* obj, i32 x, i32 y, i32 sortKey, const char* name, i32 objectFlags);
+    b32 AddObject(CDynamic* obj);
+    b32 AddNamedSprite(CSprite* obj, i32 x, i32 y, i32 sortKey, const char* name, i32 objectFlags);
 
-    i32 LoadObjects(class CArchiver* reader, u32 count, LogicTypeId unused);
+    b32 LoadObjects(CArchiver* ar, u32 count, u32 flags);
 
     void UnregisterObjectAt(POSITION pos, CDynamic* obj);
     void DeactivateObjectAt(POSITION pos, CDynamic* obj);
@@ -103,31 +98,30 @@ public:
     void PruneList();
     i32 CountSerializableObjects();
 
-    i32 DispatchSerializationToObjects(CArchiver* ar, SerialMode mode, LogicTypeId typeId);
-    i32 WriteObjectSnapshots(CArchiver* ar, LogicTypeId typeId);
-    i32 SerializeObjects(class CArchiver* ar, LogicTypeId typeId);
-    i32 DeserializeObjects(class CArchiver* ar, u32 count, LogicTypeId typeId);
+    b32 DispatchSerializationToObjects(CArchiver* ar, SerialMode mode, u32 flags);
+    b32 WriteObjectSnapshots(CArchiver* ar, u32 flags);
+    b32 SerializeObjects(CArchiver* ar, u32 flags);
+    b32 DeserializeObjects(CArchiver* ar, u32 count, u32 flags);
     i32 PruneOrphans();
-    void RemoveAndDelete(CWwdGameObject* obj);
-    void ReinsertUnflagged(CWwdGameObject* obj);
+    void RemoveAndDelete(CDynamic* obj);
+    void ReinsertSorted(CDynamic* obj);
     void InsertSorted(CDynamic* obj, b32 addToMaps);
-    i32 CheckSortOrder();
-    CWwdGameObject* FindById(i32 id);
-    CWwdGameObject* FindSpriteById(i32 id);
-    CWwdGameObject* FindByLogicRecord(i32 id, CLogic* logicRecord);
-    CWwdGameObject*
-    FindByIdAndCollisionCategory(i32 id, GZ_ENUM_PARAM(WwdObjectType, u32) collisionCategory);
+    b32 CheckSortOrder();
+    CDynamic* FindById(i32 id);
+    CDynamic* FindSpriteById(i32 id);
+    CDynamic* FindByLogicRecord(i32 id, CLogic* logicRecord);
+    CDynamic* FindByIdAndObjectType(i32 id, GZ_ENUM_PARAM(WwdObjectType, u32) objectType);
 
     CDynamic* Find(i32 id, const char* key);
     BOOL LookupRegisteredObject(i32 objectId, CDynamic*& object) {
         return MapLookupById(m_registeredGameObjectsById, objectId, object);
     }
 
-    CWwdGameObject* FindByObjectId(i32 objectId);
-    CWwdGameObject* FindSpriteByObjectId(i32 objectId);
-    i32 IsKindUnique(i32 kind);
-    i32 CountByKind(i32 kind);
-    i32 SumWeighted();
+    CDynamic* FindByObjectId(i32 objectId);
+    CDynamic* FindSpriteByObjectId(i32 objectId);
+    b32 IsIdUnique(i32 id);
+    i32 CountById(i32 id);
+    i32 ComputeChecksum();
 
     CObList m_list;
 
@@ -143,6 +137,8 @@ public:
         return m_list.GetHeadPosition();
     }
 
+    inline CDynamic* FirstChild();
+    inline CDynamic* NextChild();
     CDynamic* NextChild(POSITION& pos);
     CDynamic* HeadChild() const;
     CMapPtrToPtr m_activeGameObjectsById;
@@ -153,12 +149,12 @@ public:
     POSITION m_spriteScanCursor;
 
     void DrawObjectDebugGeometry();
-    void DrawObjectCounts();
+    void DrawObjectSortKeys();
 
     void ClearChildren();
 
-    i32 RectsOverlap(RECT* a, RECT* b);
-    i32 BoxesOverlap(CDynamic* areaObj, CDynamic* switchObj);
+    b32 RectsOverlap(RECT* a, RECT* b);
+    b32 BoxesOverlap(CDynamic* areaObj, CDynamic* switchObj);
     void CollideObjects(CDynamic* first, CDynamic* second);
 
     inline CDynamic* NextSpriteChild();

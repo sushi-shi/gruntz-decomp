@@ -190,11 +190,11 @@ rva	size	name	kind	note
 0x1eff30	0x3c	??_7CVirtPage@@6B@	primary	
 0x1eff70	0x2c	??_7CDDrawFrontSurface@@6B@	primary	front surface
 0x1effa0	0x2c	??_7CRenderSurface@@6B@	primary	
-0x1effd0	0x4c	??_7CWwdDotObject@@6B@	primary	dot object
+0x1effd0	0x4c	??_7CDotObject@@6B@	primary	dot object
 0x1f0020	0x40	??_7CDynamic@@6B@	primary	
-0x1f0060	0x44	??_7CWwdDeferredObject@@6B@	primary	deferred object
+0x1f0060	0x44	??_7CDeferredObject@@6B@	primary	deferred object
 0x1f00a8	0x40	??_7CSprite@@6B@	primary	sprite object
-0x1f00e8	0x40	??_7CWwdGameObject@@6B@	primary	
+0x1f00e8	0x40	??_7CContainerObject@@6B@	primary	
 0x1f0128	0x24	??_7CAniAdvanceCursor@@6B@	primary	
 0x1f0150	0x48	??_7CGameLevel@@6B@	primary	
 0x1f0198	0x48	??_7CUniformTileImageSet@@6B@	primary	uniform tile image set

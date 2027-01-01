@@ -203,3 +203,108 @@ constants	index:c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@Init#*$@S@CDynamicMgr#*$@
 constants	index:c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@Init#*$@S@CDynamicMgr#*$@S@tagRECT#*I#S4_#S4_#S4_#S4_#S4_#@largeRegionSize	named	a SIZE now
 constants	index:c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@Init#*$@S@CDynamicMgr#*$@S@tagRECT#*I#S4_#S4_#S4_#S4_#S4_#@smallGridCellSize	named	a SIZE now
 constants	index:c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@Init#*$@S@CDynamicMgr#*$@S@tagRECT#*I#S4_#S4_#S4_#S4_#S4_#@smallRegionSize	named	a SIZE now
+names	field:CDynamicMgr::m_activeGameObjectsById	rename:m_activeObjectsById	holds CDynamic objects; cross-file
+names	field:CDynamicMgr::m_list	keep	ours: the active objects in the order of their sort keys
+names	field:CDynamicMgr::m_registeredGameObjectsById	rename:m_objectsById	every object of the level, the parked ones too; cross-file
+names	field:CDynamicMgr::m_spriteScanCursor	keep	ours: where GetNextSprite goes on
+names	field:CDynamicMgr::m_walkCursor	keep	ours: where NextChild goes on
+names	method:CDynamicMgr::AddObject	keep	ours: enters an object that exists; no caller
+names	method:CDynamicMgr::AttachSprite	rename:AddNamedSprite	done: sets a given sprite up with the logic of that name and enters it; LoadObjects only
+names	method:CDynamicMgr::BltDirtyChildRegions	keep	ours: BltDirtyRegions of every object
+names	method:CDynamicMgr::BltDirtyChildren	keep	ours: BltDirty of every object
+names	method:CDynamicMgr::BltDirtyChildrenEx	keep	ours: BltDirtyEx of every object
+names	method:CDynamicMgr::BoxesOverlap	keep	ours: the hit rectangle of one object against the attack rectangle of the other
+names	method:CDynamicMgr::CheckSortOrder	keep	ours: walks the list and compares the sort keys; what it did with a wrong one was compiled out, two GetType calls are left
+names	method:CDynamicMgr::ClearChildren	keep	ours: DestroyChildren from outside
+names	method:CDynamicMgr::CollideBroadcast	keep	ours: every pair of active objects
+names	method:CDynamicMgr::CollideObjects	keep	ours: one pair; an inline of CollideBroadcast, without a body in retail
+names	method:CDynamicMgr::CountByKind	rename:CountById	done: compares m_id, the editor's ID; no caller
+names	method:CDynamicMgr::CountSerializableObjects	keep	ours: the objects a save game holds
+names	method:CDynamicMgr::CreateContainerObject	keep	ours: makes a CContainerObject
+names	method:CDynamicMgr::CreateDeferredObject	keep	ours: makes a CDeferredObject
+names	method:CDynamicMgr::CreateDotObject	keep	ours: makes a CDotObject
+names	method:CDynamicMgr::CreateNamedContainerObject	keep	ours: the same by the name of the logic; LoadObjects calls it and retail expands it there
+names	method:CDynamicMgr::CreateNamedDeferredObject	keep	ours: the same by the name of the logic; LoadObjects calls it and retail expands it there
+names	method:CDynamicMgr::CreateNamedDotObject	keep	ours: the same by the name of the logic; no caller
+names	method:CDynamicMgr::CreateSprite	keep	ours: by the name of the logic; LoadObjects calls it too and retail expands it there
+names	method:CDynamicMgr::CreateSpriteObject	keep	ours: by the logic itself
+names	method:CDynamicMgr::DeactivateObjectAt	keep	ours: out of the list and the map of active objects, still registered
+names	method:CDynamicMgr::DeserializeObjects	keep	ours: reads the state of each object
+names	method:CDynamicMgr::DestroyChildren	keep	ours: deletes every object, the parked ones first
+names	method:CDynamicMgr::DispatchSerializationToObjects	keep	ours: one Archive mode for every object
+names	method:CDynamicMgr::DrawObjectCounts	rename:DrawObjectSortKeys	done: writes the sort key at each object; no caller
+names	method:CDynamicMgr::DrawObjectDebugGeometry	keep	ours: the three rectangles, the position and where the surface lies; no caller
+names	method:CDynamicMgr::Find	keep	ours: a sprite by id and name of the logic; no caller
+names	method:CDynamicMgr::FindById	keep	ours; returns a CDynamic now; no caller
+names	method:CDynamicMgr::FindByIdAndCollisionCategory	rename:FindByIdAndObjectType	done: compares m_objectType, the editor's Object Type; no caller
+names	method:CDynamicMgr::FindByLogicRecord	keep	ours: a sprite by id and logic; no caller
+names	method:CDynamicMgr::FindByObjectId	keep	ours; no caller
+names	method:CDynamicMgr::FindSpriteById	keep	ours; no caller
+names	method:CDynamicMgr::FindSpriteByObjectId	keep	ours; no caller
+names	method:CDynamicMgr::FirstChild	rename:GetFirstObject	goes with GetNextSprite; cross-file
+names	method:CDynamicMgr::FirstSpriteChild	rename:GetFirstSprite	counterpart of GetNextSprite; cross-file (BattlezMapConfig.cpp)
+names	method:CDynamicMgr::GetCount	keep	ours: active objects
+names	method:CDynamicMgr::GetHeadPosition	keep	MFC's word for it
+names	method:CDynamicMgr::GetList	keep	accessor of m_list
+names	method:CDynamicMgr::HeadChild	keep	ours: the first active object; nobody calls it
+names	method:CDynamicMgr::InsertSorted	keep	ours: by the sort key
+names	method:CDynamicMgr::InvalidateChildShadows	keep	ours: follows m_shadow
+names	method:CDynamicMgr::IsKindUnique	rename:IsIdUnique	done: compares m_id; no caller
+names	method:CDynamicMgr::IsReady	rename:Init	the override of CWapObj::IsReady, whose retail name is Init
+names	method:CDynamicMgr::LoadObjects	keep	ours: makes the objects of a save game
+names	method:CDynamicMgr::LookupRegisteredObject	keep	ours: an object by its object id
+names	method:CDynamicMgr::NextChild	rename:GetNextObject	goes with GetNextSprite; cross-file
+names	method:CDynamicMgr::NextSpriteChild	rename:GetNextSprite	jump table: ?GetNextSprite@CDynamicMgr@@QAEPAVCSprite@@XZ fits 0x31250 at 0.05%, the first name tried; it returns a CSprite*, and with CSprite proven the name says what the function does; likely. cross-file (BattlezMapConfig.cpp)
+names	method:CDynamicMgr::PruneList	keep	ours: deletes the active objects that do not ask to stay
+names	method:CDynamicMgr::PruneOrphans	keep	ours: deletes the registered objects that are not active
+names	method:CDynamicMgr::RectsOverlap	keep	ours: an inline member, its copy is kept at 0x15bfb0
+names	method:CDynamicMgr::RegisterObjectId	keep	ours: enters an object that waits in a grid
+names	method:CDynamicMgr::ReinsertUnflagged	rename:ReinsertSorted	done: takes an object out and puts it in by its new key; UpdateObjects calls it and retail expands it there
+names	method:CDynamicMgr::RemoveAndDelete	keep	ours: UpdateObjects calls it and retail expands it there
+names	method:CDynamicMgr::RenderChildren	keep	ours: Render of every object
+names	method:CDynamicMgr::SerializeObjects	keep	ours: writes the state of each object
+names	method:CDynamicMgr::SumWeighted	rename:ComputeChecksum	done: position in the list times position, key and id of each object, summed: the form of the save game's and the network's checksums; no caller
+names	method:CDynamicMgr::Unload	rename:Term	the override of CWapObj::Unload (inferred: Term)
+names	method:CDynamicMgr::UnregisterObjectAt	keep	ours: out of the list and both maps; PruneList calls it and retail expands it there
+names	method:CDynamicMgr::UpdateObjects	keep	ours: the clock, every object's logic, then the objects to delete and to sort again
+names	method:CDynamicMgr::WriteObjectSnapshots	keep	ours: what LoadObjects needs to make each object
+names	enumerator:DDRAW_CHILD_GROUP_FLAG_DEBUG_ATTACK_RECT	rename:DYNAMIC_MGR_FLAG_DEBUG_ATTACK_RECT	flags of CDynamicMgr (jump table); cross-file (Play.cpp)
+names	enumerator:DDRAW_CHILD_GROUP_FLAG_DEBUG_HIT_RECT	rename:DYNAMIC_MGR_FLAG_DEBUG_HIT_RECT	flags of CDynamicMgr; cross-file (Play.cpp)
+names	enumerator:DDRAW_CHILD_GROUP_FLAG_DEBUG_MOVE_RECT	rename:DYNAMIC_MGR_FLAG_DEBUG_MOVE_RECT	flags of CDynamicMgr; cross-file (Play.cpp)
+names	enumerator:DDRAW_CHILD_GROUP_FLAG_DEBUG_ORIGIN	rename:DYNAMIC_MGR_FLAG_DEBUG_ORIGIN	flags of CDynamicMgr; cross-file (Play.cpp)
+names	enumerator:DDRAW_CHILD_GROUP_FLAG_DEBUG_SORT_KEY	rename:DYNAMIC_MGR_FLAG_DEBUG_SORT_KEY	flags of CDynamicMgr; cross-file (Play.cpp)
+names	enumerator:DDRAW_CHILD_GROUP_FLAG_DEBUG_SURFACE_MEMORY	rename:DYNAMIC_MGR_FLAG_DEBUG_SURFACE_MEMORY	flags of CDynamicMgr; goes with its five neighbours
+names	typedef:DDrawChildGroupFlags	rename:DynamicMgrFlags	the header is named so already; goes with the enumerators
+names	class:CWwdGameObject	rename:CContainerObject	done: the class with the child list, CLASSID_WWD_CONTAINER_OBJECT, made by CreateContainerObject. The list's objects are typed CDynamic now, which the jump table proves for every game function that takes one. Ours: no RTTI, no string
+names	file:DrawSubWorkerInline.h	todo	holds CRenderSurface::BlitDirtyRect alone, an inline member of the class in DDrawSurfacePair.h: it belongs there
+names	file:WwdGameObject.h	todo	declares the record of a saved object and CCallbackObject, not CDynamic: a name such as ObjectSnapshot.h says so (proposal)
+names	class:CWwdGameObjectSerial	rename:CCallbackObject	done: an object the game makes through the callback (CLASSID_CALLBACKOBJ), with its own type id behind CSprite's last virtual; no class of Gruntz is one
+names	method:CWwdGameObjectSerial::GetSerialTypeId	keep	ours, now CCallbackObject::GetSerialTypeId: slot 16, asked for by CDynamic::WriteSnapshot
+names	struct:WwdSnapshot	keep	ours: what a save game holds to make an object again
+names	field:WwdSnapshot::m_classId	keep	ours: GetType() of the object
+names	field:WwdSnapshot::m_id	keep	the editor's ID
+names	field:WwdSnapshot::m_logicTypeId	keep	ours: GetUserClassType() of its logic
+names	field:WwdSnapshot::m_logicTypeName	keep	ours: the registered name of its logic
+names	field:WwdSnapshot::m_objectId	keep	ours: the number each object gets when it is made
+names	field:WwdSnapshot::m_screenX	keep	follows CRenderState::m_screenX
+names	field:WwdSnapshot::m_screenY	keep	follows CRenderState::m_screenY
+names	field:WwdSnapshot::m_serialTypeId	keep	ours: for a CCallbackObject
+names	field:WwdSnapshot::m_sortKey	keep	follows CDynamic::m_sortKey
+names	method:CDynamic::Deserialize	keep	ours; the family's Load(CArchiver*) is the likely name, no jump tests it
+names	method:CDynamic::HasFlags	keep	ours: tests m_flags
+names	method:CDynamic::HitBits	keep	ours: the attacker's type against the editor's Hit Type Flags
+names	method:CDynamic::NotifyAttack	keep	ours: runs the attack logic
+names	method:CDynamic::ResolveCarrier	keep	ours: Archive calls it after loading and retail expands it there; its parameter is the archive
+names	method:CWwdGameObject::DispatchChildLogic	keep	ours, now CContainerObject::DispatchChildLogic: runs every child's logic; no caller
+names	class:CWwdDotObject	rename:CDotObject	done: with CDynamic and CSprite proven the prefix is not the engine's; ours
+names	class:CWwdDeferredObject	rename:CDeferredObject	done: with CDynamic and CSprite proven the prefix is not the engine's; ours
+names	macro:CLEAR_WWD_GAME_OBJECT_CHILDREN	keep	gone: Setup calls Clear, which retail expands there
+names	function:LookupLinkedObject	keep	gone: ResolveCarrier uses LookupObjectById
+names	file:WwdGameObjectInline.h	keep	gone: its two functions were CDynamic::NotifyForEventCode and LookupObjectById
+names	function:NotifyLogicForEventCode	keep	gone: it is the body of CDynamic::NotifyForEventCode, which retail keeps and expands in Archive
+constants	extent:c:@S@WwdSnapshot@FI@m_logicTypeName	count/size	a name of SERIAL_NAME_LEN characters
+constants	nodest:WwdGameObjectFamilyInline.h:CWwdGameObject(CWap *, i32, i32):call-argument	count/size	block size of the child list, CObList's default written out
+constants	return:c:@S@CDynamicMgr@F@RectsOverlap#*$@S@tagRECT#S0_#	named	b32 with false
+constants	value:c:@S@CLogic@FI@m_frameDelay	count/size	updates left to wait
+constants	value:c:@S@WwdGridNode@FI@m_reserved08	keep	the only value it gets
+constants	value:c:@S@CLogic@FI@m_payloadSize	count/size	bytes of the payload

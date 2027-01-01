@@ -74,10 +74,7 @@ inline b32 CDynamic::IsValid() {
     if (m_logicRecord == NULL) {
         return false;
     }
-    if (m_world != NULL && m_id != WAPOBJ_ID_NONE) {
-        return true;
-    }
-    return false;
+    return CRenderState::IsValid();
 }
 
 RVA(0x0015b390, 0x128)
@@ -90,8 +87,7 @@ inline CDynamic::CDynamic(CWap* owner, i32 id, i32 objectFlags)
     m_hitLogic = NULL;
     m_attackLogic = NULL;
     m_collisionLogic = NULL;
-    m_objectId = g_wwdObjIdCounter;
-    g_wwdObjIdCounter = g_wwdObjIdCounter + 1;
+    m_objectId = g_wwdObjIdCounter++;
 }
 
 RVA(0x0015b4f0, 0xde)
@@ -206,140 +202,124 @@ inline void CSprite::Render(CVirtPage* pair) {
 }
 
 RVA(0x0015ba40, 0x1d)
-inline b32 CWwdDeferredObject::IsValid() {
-    if (m_logicRecord == NULL) {
-        return false;
-    }
-    if (m_world != NULL && m_id != WAPOBJ_ID_NONE) {
-        return true;
-    }
-    return false;
+inline b32 CDeferredObject::IsValid() {
+    return CDynamic::IsValid();
 }
 
 RVA(0x0015ba60, 0x6)
-inline unsigned long CWwdDeferredObject::GetType() {
+inline unsigned long CDeferredObject::GetType() {
     return CLASSID_WWD_DEFERRED_OBJECT;
 }
 
 RVA(0x0015ba70, 0x3)
-inline void CWwdDeferredObject::Render(CVirtPage*) {}
+inline void CDeferredObject::Render(CVirtPage*) {}
 
 RVA(0x0015ba80, 0x3)
-inline void CWwdDeferredObject::BltDirty(CVirtPage*, CVirtPage*) {}
+inline void CDeferredObject::BltDirty(CVirtPage*, CVirtPage*) {}
 
 RVA(0x0015ba90, 0x3)
-inline void CWwdDeferredObject::BltDirtyEx(CRenderSurface*, CVirtPage*, CVirtPage*) {}
+inline void CDeferredObject::BltDirtyEx(CRenderSurface*, CVirtPage*, CVirtPage*) {}
 
 RVA(0x0015baa0, 0x3)
-inline void CWwdDeferredObject::BltDirtyRegions(CVirtPage*, CVirtPage*, CVirtPage*) {}
+inline void CDeferredObject::BltDirtyRegions(CVirtPage*, CVirtPage*, CVirtPage*) {}
 
-inline CWwdDeferredObject::CWwdDeferredObject(CWap* owner, i32 id, i32 objectFlags)
+inline CDeferredObject::CDeferredObject(CWap* owner, i32 id, i32 objectFlags)
     : CDynamic(owner, id, objectFlags) {}
 
 RVA(0x0015bad0, 0x153)
-inline CWwdDeferredObject::~CWwdDeferredObject() {
+inline CDeferredObject::~CDeferredObject() {
     Unload();
 }
 
 RVA(0x0015bc30, 0x16)
-inline b32 CWwdDeferredObject::SetupDeferred(i32 sortKey, CLogic* logicTemplate) {
+inline b32 CDeferredObject::SetupDeferred(i32 sortKey, CLogic* logicTemplate) {
     return CDynamic::Setup(0, 0, sortKey, logicTemplate);
 }
 
 RVA(0x0015bc50, 0x7c)
-inline void CWwdDeferredObject::Unload() {
+inline void CDeferredObject::Unload() {
     CDynamic::Unload();
 }
 
 RVA(0x0015bcd0, 0xb)
-inline b32 CWwdGameObject::IsValid() {
+inline b32 CContainerObject::IsValid() {
     return m_logicRecord != NULL;
 }
 
 RVA(0x0015bce0, 0x6)
-inline unsigned long CWwdGameObject::GetType() {
+inline unsigned long CContainerObject::GetType() {
     return CLASSID_WWD_CONTAINER_OBJECT;
 }
 
-inline CWwdGameObject::CWwdGameObject(CWap* owner, i32 id, i32 objectFlags)
+inline CContainerObject::CContainerObject(CWap* owner, i32 id, i32 objectFlags)
     : CSprite(owner, id, objectFlags), m_children(0xa) {
     m_reserved1f8 = 0;
 }
 
 RVA(0x0015bd10, 0x1ef)
-inline CWwdGameObject::~CWwdGameObject() {
+inline CContainerObject::~CContainerObject() {
     Unload();
 }
 
 RVA(0x0015bf00, 0xa1)
-inline void CWwdGameObject::Unload() {
+inline void CContainerObject::Unload() {
     Clear();
     m_reserved1f8 = 0;
-    m_reserved18c = -1;
-    m_frameIndex = -1;
-    m_frameImage = NULL;
-    m_imageSet = NULL;
-    CDynamic::Unload();
+    CSprite::Unload();
 }
 
 RVA(0x0015bfb0, 0x4a)
-inline i32 CDynamicMgr::RectsOverlap(RECT* a, RECT* b) {
+inline b32 CDynamicMgr::RectsOverlap(RECT* a, RECT* b) {
     if (a->left > b->right) {
-        return 0;
+        return false;
     }
     if (a->right < b->left) {
-        return 0;
+        return false;
     }
     if (a->top > b->bottom) {
-        return 0;
+        return false;
     }
     return a->bottom >= b->top;
 }
 
 RVA(0x0015c000, 0x1d)
-inline b32 CWwdDotObject::IsValid() {
-    if (m_logicRecord == NULL) {
-        return false;
-    }
-    if (m_world != NULL && m_id != WAPOBJ_ID_NONE) {
-        return true;
-    }
-    return false;
+inline b32 CDotObject::IsValid() {
+    return CDynamic::IsValid();
 }
 
 RVA(0x0015c020, 0x6)
-inline unsigned long CWwdDotObject::GetType() {
+inline unsigned long CDotObject::GetType() {
     return CLASSID_WWD_DOT_OBJECT;
 }
 
 RVA(0x0015c030, 0x7)
-inline u8 CWwdDotObject::GetDotColor() {
+inline u8 CDotObject::GetDotColor() {
     return m_dotColor;
 }
 
 RVA(0x0015c040, 0xd)
-inline void CWwdDotObject::SetDotColor(u8 dotColor) {
+inline void CDotObject::SetDotColor(u8 dotColor) {
     m_dotColor = dotColor;
 }
 
-inline CWwdDotObject::CWwdDotObject(CWap* owner, i32 id, i32 objectFlags)
+inline CDotObject::CDotObject(CWap* owner, i32 id, i32 objectFlags)
     : CDynamic(owner, id, objectFlags) {
     m_dotColor = 0;
 }
 
 RVA(0x0015c070, 0x159)
-inline CWwdDotObject::~CWwdDotObject() {
+inline CDotObject::~CDotObject() {
     Unload();
 }
 
 RVA(0x0015c1d0, 0x26)
-inline b32 CWwdDotObject::SetupDot(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate, i32 dotColor) {
+inline b32 CDotObject::SetupDot(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate, i32 dotColor) {
     m_dotColor = static_cast<u8>(dotColor);
     return CDynamic::Setup(x, y, sortKey, logicTemplate);
 }
 
 RVA(0x0015c200, 0x82)
-inline void CWwdDotObject::Unload() {
+inline void CDotObject::Unload() {
     m_dotColor = 0;
     CDynamic::Unload();
 }

@@ -23,7 +23,7 @@ GZ_ENUM_FORWARD(MoveMode);
 
 class CVirtPage;
 class CRenderSurface;
-class CWwdGameObject;
+class CContainerObject;
 class CImageSet;
 
 class CImage;
@@ -159,9 +159,9 @@ public:
 
     b32 PrepareSave(CArchiver* ar);
     b32 Serialize(CArchiver* ar);
-    b32 WriteSnapshot(CArchiver* dst, LogicTypeId unused);
+    b32 WriteSnapshot(CArchiver* ar, u32 flags);
     b32 Deserialize(CArchiver* ar);
-    b32 ResolveCarrier(b32 gate);
+    b32 ResolveCarrier(CArchiver* ar);
 
     b32 EnsureHitLogic(CLogic* logicTemplate);
     b32 EnsureAttackLogic(CLogic* logicTemplate);
@@ -391,10 +391,10 @@ public:
     CAniAdvanceCursor m_animationCursor;
 };
 
-class CWwdGameObject : public CSprite {
+class CContainerObject : public CSprite {
 public:
-    CWwdGameObject(CWap* owner, i32 id, i32 objectFlags);
-    virtual ~CWwdGameObject() OVERRIDE;
+    CContainerObject(CWap* owner, i32 id, i32 objectFlags);
+    virtual ~CContainerObject() OVERRIDE;
     virtual b32 IsValid() OVERRIDE;
     virtual void Unload() OVERRIDE;
     virtual unsigned long GetType() OVERRIDE;
@@ -410,20 +410,19 @@ public:
     b32 RemoveChild(CDynamic* child);
     i32 DispatchChildLogic();
 
-    CWwdGameObject*
+    CSprite*
     CreateObject(int id, int x, int y, int sortKey, CLogic* logicTemplate, int objectFlags);
-    CWwdGameObject*
-    CreateNamed(int id, int x, int y, int sortKey, const char* name, int objectFlags);
+    CSprite* CreateNamed(int id, int x, int y, int sortKey, const char* name, int objectFlags);
 
     CObList m_children;
 
     i32 m_reserved1f8; // zeroed in ctor/Unload only
 };
 
-class CWwdDeferredObject : public CDynamic {
+class CDeferredObject : public CDynamic {
 public:
-    CWwdDeferredObject(CWap* owner, i32 id, i32 objectFlags);
-    virtual ~CWwdDeferredObject() OVERRIDE;
+    CDeferredObject(CWap* owner, i32 id, i32 objectFlags);
+    virtual ~CDeferredObject() OVERRIDE;
     virtual b32 IsValid() OVERRIDE;
     virtual void Unload() OVERRIDE;
     virtual unsigned long GetType() OVERRIDE;
@@ -435,10 +434,10 @@ public:
     virtual b32 SetupDeferred(i32 sortKey, CLogic* logicTemplate);
 };
 
-class CWwdDotObject : public CDynamic {
+class CDotObject : public CDynamic {
 public:
-    CWwdDotObject(CWap* owner, i32 id, i32 objectFlags);
-    virtual ~CWwdDotObject() OVERRIDE;
+    CDotObject(CWap* owner, i32 id, i32 objectFlags);
+    virtual ~CDotObject() OVERRIDE;
     virtual b32 IsValid() OVERRIDE;
     virtual void Unload() OVERRIDE;
     virtual unsigned long GetType() OVERRIDE;
@@ -460,15 +459,5 @@ inline CDynamic* CDynamicMgr::NextChild(POSITION& pos) {
 inline CDynamic* CDynamicMgr::HeadChild() const {
     return static_cast<CDynamic*>(m_list.GetHead());
 }
-
-#define CLEAR_WWD_GAME_OBJECT_CHILDREN                                                             \
-    POSITION pos = m_children.GetHeadPosition();                                                   \
-    while (pos != NULL) {                                                                          \
-        CObject* child = m_children.GetNext(pos);                                                  \
-        if (child != NULL) {                                                                       \
-            delete child;                                                                          \
-        }                                                                                          \
-    }                                                                                              \
-    m_children.RemoveAll()
 
 #endif // GRUNTZ_WWD_WWDGAMEOBJECTFAMILY_H

@@ -9,10 +9,10 @@
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/Logic.h>
 #include <DDrawMgr/LogicMgr.h>
+#include <DDrawMgr/LogicMgrFindInline.h>
 #include <Enums.h>
 #include <Gruntz/WwdGameObject.h>
 #include <Ints.h>
-#include <Utils/MapTyped.h>
 #include <Wap32/CoordUnset.h>
 #include <Wwd/WwdGameObjectFamily.h>
 #include <Wwd/WwdGameObjectFamilyInline.h>
@@ -23,7 +23,7 @@
 #include <string.h>
 
 RVA(0x001660f0, 0xd1)
-void CWwdDotObject::Render(CVirtPage* dst) {
+void CDotObject::Render(CVirtPage* dst) {
     if (m_clip.left == COORD_UNSET) {
         if (m_screenX < 0 || m_screenY < 0 || m_screenX >= dst->GetWidth()
             || m_screenY >= dst->GetHeight()) {
@@ -47,7 +47,7 @@ void CWwdDotObject::Render(CVirtPage* dst) {
 }
 
 RVA(0x001661d0, 0xc2)
-void CWwdDotObject::BltDirty(CVirtPage* dst, CVirtPage* src) {
+void CDotObject::BltDirty(CVirtPage* dst, CVirtPage* src) {
 
     m_shadow = m_dirty;
     if (m_shadow.IsValid()) {
@@ -58,7 +58,7 @@ void CWwdDotObject::BltDirty(CVirtPage* dst, CVirtPage* src) {
 }
 
 RVA(0x001662a0, 0x1fa)
-void CWwdDotObject::BltDirtyEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) {
+void CDotObject::BltDirtyEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) {
     if (m_dirty.IsValid() && m_shadow.IsValid()) {
         i32 dx = abs(m_dirty.m_position.x - m_shadow.m_position.x) + 1;
         i32 dy = abs(m_dirty.m_position.y - m_shadow.m_position.y) + 1;
@@ -80,7 +80,7 @@ void CWwdDotObject::BltDirtyEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* r
 }
 
 RVA(0x001664a0, 0x133)
-void CWwdDotObject::BltDirtyRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* restoreSrc) {
+void CDotObject::BltDirtyRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* restoreSrc) {
     if (m_dirty.IsValid() && m_shadow.IsValid()) {
         const POINT& dirtyPos = m_dirty.m_position;
         const POINT& shadowPos = m_shadow.m_position;
@@ -104,14 +104,14 @@ void CWwdDotObject::BltDirtyRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* r
 }
 
 RVA(0x001665e0, 0x55)
-b32 CWwdGameObject::Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) {
-    CLEAR_WWD_GAME_OBJECT_CHILDREN;
-    return CDynamic::Setup(x, y, sortKey, logicTemplate) != 0;
+b32 CContainerObject::Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) {
+    Clear();
+    return CDynamic::Setup(x, y, sortKey, logicTemplate) != false;
 }
 
 // @early-stop
 RVA(0x00166640, 0x13b)
-CWwdGameObject* CWwdGameObject::CreateObject(
+CSprite* CContainerObject::CreateObject(
     int id,
     int x,
     int y,
@@ -123,29 +123,32 @@ CWwdGameObject* CWwdGameObject::CreateObject(
     if (result == NULL) {
         return NULL;
     }
-    if (result->Setup(x, y, sortKey, logicTemplate) == 0) {
+    if (!result->Setup(x, y, sortKey, logicTemplate)) {
         delete result;
         return NULL;
     }
-    POSITION node = m_children.AddTail(static_cast<CObject*>(result));
-    if (node == NULL) {
+    if (!AddChild(result)) {
         delete result;
         return NULL;
     }
-    result->m_posCache = node;
     if (result->HasFlags(WWD_GAME_OBJECT_FLAG_DISPATCH_ON_CREATE)) {
         result->GetLogicRecord()->Dispatch(result);
     }
-    return static_cast<CWwdGameObject*>(result);
+    return result;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00166780, 0x57)
-CWwdGameObject*
-CWwdGameObject::CreateNamed(int id, int x, int y, int sortKey, const char* name, int objectFlags) {
-    CLogic* logicTemplate =
-        MapFind<CLogic>(GetWorld()->GetLogicRegistry()->m_templatesByName, name);
+CSprite* CContainerObject::CreateNamed(
+    int id,
+    int x,
+    int y,
+    int sortKey,
+    const char* name,
+    int objectFlags
+) {
+    CLogic* logicTemplate = GetWorld()->GetLogicRegistry()->FindTemplate(name);
     if (logicTemplate == NULL) {
         return NULL;
     }
@@ -155,11 +158,11 @@ CWwdGameObject::CreateNamed(int id, int x, int y, int sortKey, const char* name,
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001667e0, 0x2f)
-b32 CWwdGameObject::AddChild(CDynamic* child) {
+b32 CContainerObject::AddChild(CDynamic* child) {
     if (child == NULL) {
         return false;
     }
-    POSITION pos = m_children.AddTail(static_cast<CObject*>(child));
+    POSITION pos = m_children.AddTail(child);
     if (pos == NULL) {
         return false;
     }
@@ -168,14 +171,21 @@ b32 CWwdGameObject::AddChild(CDynamic* child) {
 }
 
 RVA(0x00166810, 0x32)
-void CWwdGameObject::Clear() {
-    CLEAR_WWD_GAME_OBJECT_CHILDREN;
+void CContainerObject::Clear() {
+    POSITION pos = m_children.GetHeadPosition();
+    while (pos != NULL) {
+        CObject* child = m_children.GetNext(pos);
+        if (child != NULL) {
+            delete child;
+        }
+    }
+    m_children.RemoveAll();
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00166850, 0x29)
-b32 CWwdGameObject::RemoveChild(CDynamic* child) {
+b32 CContainerObject::RemoveChild(CDynamic* child) {
     if (child == NULL) {
         return false;
     }
@@ -190,7 +200,7 @@ b32 CWwdGameObject::RemoveChild(CDynamic* child) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00166880, 0x29)
-i32 CWwdGameObject::DispatchChildLogic() {
+i32 CContainerObject::DispatchChildLogic() {
     i32 count = 0;
     POSITION pos = m_children.GetHeadPosition();
     while (pos != NULL) {
@@ -202,28 +212,31 @@ i32 CWwdGameObject::DispatchChildLogic() {
 }
 
 RVA(0x001668b0, 0x26)
-void CWwdGameObject::Render(CVirtPage* ctx) {
+void CContainerObject::Render(CVirtPage* ctx) {
     POSITION pos = m_children.GetHeadPosition();
     while (pos != NULL) {
         static_cast<CDynamic*>(m_children.GetNext(pos))->Render(ctx);
     }
 }
+
 RVA(0x001668e0, 0x2d)
-void CWwdGameObject::BltDirty(CVirtPage* dst, CVirtPage* src) {
+void CContainerObject::BltDirty(CVirtPage* dst, CVirtPage* src) {
     POSITION pos = m_children.GetHeadPosition();
     while (pos != NULL) {
         static_cast<CDynamic*>(m_children.GetNext(pos))->BltDirty(dst, src);
     }
 }
+
 RVA(0x00166910, 0x34)
-void CWwdGameObject::BltDirtyEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) {
+void CContainerObject::BltDirtyEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) {
     POSITION pos = m_children.GetHeadPosition();
     while (pos != NULL) {
         static_cast<CDynamic*>(m_children.GetNext(pos))->BltDirtyEx(dst, src, restoreSrc);
     }
 }
+
 RVA(0x00166950, 0x34)
-void CWwdGameObject::BltDirtyRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* restoreSrc) {
+void CContainerObject::BltDirtyRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* restoreSrc) {
     POSITION pos = m_children.GetHeadPosition();
     while (pos != NULL) {
         static_cast<CDynamic*>(m_children.GetNext(pos))->BltDirtyRegions(dst, src, restoreSrc);

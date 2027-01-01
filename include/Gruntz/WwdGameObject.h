@@ -35,7 +35,7 @@ class CSound;
 // The live callback-object snapshot branch proves slot 16, but the concrete owner
 // remains absent from RTTI, allocation sites, and the factory, whose mode-10 arm
 // returns failure without constructing an object.
-class CWwdGameObjectSerial : public CDynamic {
+class CCallbackObject : public CSprite {
 public:
     virtual i32 GetSerialTypeId();
 };
