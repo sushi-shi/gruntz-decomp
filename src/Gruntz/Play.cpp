@@ -105,6 +105,7 @@
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/Utils.h>
 #include <Gruntz/View.h>
+#include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/Warlord.h>
 #include <Gruntz/WwdGameReg.h>
@@ -204,91 +205,89 @@ char g_customLevelText[0x200];
 // @early-stop
 RVA(0x000c7ec0, 0x5f5)
 i32 CPlay::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
-    {
-        if (gameManager == NULL) {
-            return 0;
-        }
-        CPlayerSlot* sub = gameManager->m_players;
-        if (sub == NULL) {
-            return 0;
-        }
-        ResetAssetLoadState(sub);
-
-        if (!CState::Init(gameManager, levelIndex, previousStateId)) {
-            return 0;
-        }
-
-        CGruntzChatBox* ctl = new CGruntzChatBox;
-        m_chatBox = ctl;
-        if (m_chatBox->Init(m_world, m_mgr->ChatLog()) == 0) {
-            CGruntzChatBox* dead = m_chatBox;
-            if (dead == NULL) {
-                return 0;
-            }
-            dead->Term();
-            delete dead;
-            m_chatBox = NULL;
-            return 0;
-        }
-        m_chatBox->SetInputActive(false);
-        m_chatBox->SetPos(CHATBOX_WITH_RIGHT_STATUSBAR);
-
-        m_statusBar = new CGruntzStatusBar;
-        if (m_statusBar->Init(m_world) == 0) {
-            if (m_statusBar == NULL) {
-                return 0;
-            }
-            delete m_statusBar;
-            m_statusBar = NULL;
-            return 0;
-        }
-
-        CTriggerMgr* tileTriggers = new CTriggerMgr;
-        m_tileTriggers = tileTriggers;
-        if (m_tileTriggers->Init() == 0) {
-            if (m_tileTriggers == NULL) {
-                return 0;
-            }
-            delete m_tileTriggers;
-            m_tileTriggers = NULL;
-            return 0;
-        }
-
-        CLevelTimer* levelTimer = new CLevelTimer;
-        m_levelTimer = levelTimer;
-        if (levelTimer == NULL) {
-            return 0;
-        }
-
-        while (ShowCursor(false) >= 0) {
-        }
-        SetInitialFramePending(true);
-        SetReturningToMenu(false);
-        SetCompletedFinalLevel(false);
-        ClearSaveSlot();
-        gameManager->ClearCheats();
-        SetSavedGameTimeMs(0);
-        m_rngSeed = timeGetTime();
-        m_minimap = NULL;
-        if (m_mgr->IsLoadingSaveGame() == false) {
-            m_mgr->SetSaveSlot(NULL);
-        }
-        if (!SetRezDirs()) {
-            return 0;
-        }
-        OnSharedAssetDirectoriesResolved();
-        if (!SetLevel(levelIndex, 1)) {
-            return 0;
-        }
-        if (!SetCursor(0, false)) {
-            return 0;
-        }
-        CSprite* peer = m_cursorSnapSprite;
-        if (peer) {
-            peer->Hide();
-        }
-        return 1;
+    if (gameManager == NULL) {
+        return 0;
     }
+    CPlayerSlot* player = gameManager->m_players;
+    if (player == NULL) {
+        return 0;
+    }
+    player->m_active = true;
+    player->SetHumanControlled(true);
+    m_tinyViewportCurseActive = false;
+    m_darknessCurseActive = false;
+    m_monitorCurseActive = false;
+    m_randomColorsCurseActive = false;
+    m_viewportResizeMode = VIEW_RESIZE_IDLE;
+    m_inputBlocked = true;
+    m_cameraBookmarkIndex = -1;
+    m_defeatCountdownActive = false;
+    m_scrollEdgeActive = 0;
+    m_scrollEdgeLock = 0;
+    m_levelTimer = NULL;
+
+    if (!CState::Init(gameManager, levelIndex, previousStateId)) {
+        return 0;
+    }
+
+    m_chatBox = new CGruntzChatBox;
+    if (!m_chatBox->Init(m_world, m_mgr->ChatLog())) {
+        CGruntzChatBox* chatBox = m_chatBox;
+        if (chatBox) {
+            chatBox->Term();
+            delete chatBox;
+            m_chatBox = NULL;
+        }
+        return 0;
+    }
+    m_chatBox->SetInputActive(false);
+    m_chatBox->SetPos(CHATBOX_WITH_RIGHT_STATUSBAR);
+
+    m_statusBar = new CGruntzStatusBar;
+    if (!m_statusBar->Init(m_world)) {
+        SAFE_DELETE(m_statusBar)
+        return 0;
+    }
+
+    m_tileTriggers = new CTriggerMgr;
+    if (!m_tileTriggers->Init()) {
+        SAFE_DELETE(m_tileTriggers)
+        return 0;
+    }
+
+    m_levelTimer = new CLevelTimer;
+    if (m_levelTimer == NULL) {
+        return 0;
+    }
+
+    while (ShowCursor(FALSE) >= 0) {
+    }
+    SetInitialFramePending(true);
+    SetReturningToMenu(false);
+    SetCompletedFinalLevel(false);
+    ClearSaveSlot();
+    gameManager->ClearCheats();
+    SetSavedGameTimeMs(0);
+    m_rngSeed = timeGetTime();
+    m_minimap = NULL;
+    if (!m_mgr->IsLoadingSaveGame()) {
+        m_mgr->SetSaveSlot(NULL);
+    }
+    if (!SetRezDirs()) {
+        return 0;
+    }
+    OnSharedAssetDirectoriesResolved();
+    if (!SetLevel(levelIndex, 1)) {
+        return 0;
+    }
+    if (!SetCursor(CURSOR_POINTER, false)) {
+        return 0;
+    }
+    CSprite* snapSprite = m_cursorSnapSprite;
+    if (snapSprite) {
+        snapSprite->Hide();
+    }
+    return 1;
 }
 
 RVA(0x000c8700, 0x1f4)
@@ -307,31 +306,29 @@ void CPlay::Term() {
         m_mgr->m_strWorldFile.Empty();
     }
     m_saveSlot.m_flags = SAVESLOT_EMPTY;
-    i32 t = 0;
-    do {
-        g_gameReg->GetPlayer(t).m_active = false;
-        t++;
-    } while (t < 4);
+    for (i32 playerIndex = 0; playerIndex < PLAYER_SLOT_COUNT; playerIndex++) {
+        g_gameReg->GetPlayer(playerIndex).m_active = false;
+    }
     if (m_mgr && m_mgr->ChatLog()) {
         m_mgr->ChatLog()->RemoveAll();
     }
     SAFE_DELETE(m_statusBar)
-    CGruntzChatBox* hit = m_chatBox;
-    if (hit) {
-        hit->Term();
-        delete hit;
+    CGruntzChatBox* chatBox = m_chatBox;
+    if (chatBox) {
+        chatBox->Term();
+        delete chatBox;
         m_chatBox = NULL;
     }
     SAFE_DELETE(m_tileTriggers)
     FreeLevelTimer();
     FreeStartMarkers();
-    for (i32 k = 0; k < 4; k++) {
-        FreePlacedObjectCells(k);
+    for (i32 group = 0; group < PLAYER_SLOT_COUNT; group++) {
+        FreePlacedObjectCells(group);
     }
     for (i = 0; i < CameraBookmarkCount(); i++) {
-        Coord* node = CameraBookmarkAt(i);
-        if (node != NULL) {
-            g_coordPool.Push(node);
+        Coord* bookmark = CameraBookmarkAt(i);
+        if (bookmark != NULL) {
+            g_coordPool.Push(bookmark);
         }
     }
     m_cameraBookmarkIndex = -1;
@@ -345,9 +342,7 @@ i32 CPlay::OnEnter(i32 previousState) {
     GetCursorPos(&pt);
     m_cursorX = pt.x;
     m_cursorY = pt.y;
-    if (ShowCursor(false) >= 0) {
-        do {
-        } while (ShowCursor(false) >= 0);
+    while (ShowCursor(false) >= 0) {
     }
     if (previousState == GAMESTATE_HELP) {
         g_frameTime = m_savedGameTimeMs;
@@ -360,9 +355,7 @@ i32 CPlay::OnEnter(i32 previousState) {
             return 0;
         }
     }
-    if (ShowCursor(false) >= 0) {
-        do {
-        } while (ShowCursor(false) >= 0);
+    while (ShowCursor(false) >= 0) {
     }
     m_statusBarDragActive = false;
     m_dragInProgress = false;
@@ -374,8 +367,8 @@ i32 CPlay::OnEnter(i32 previousState) {
         if (previousState != GAMESTATE_HELP) {
             m_mgr->m_worldSounds->Resume();
         }
-        (static_cast<CGruntMgr*>(m_mgr->GetTriggerMgr()))->DestroyAllAnims();
-        (static_cast<CVoiceMgr*>(m_mgr->VoiceMgr()))->StopAll();
+        m_mgr->GetTriggerMgr()->DestroyAllAnims();
+        m_mgr->VoiceMgr()->StopAll();
     }
     return 1;
 }
@@ -383,22 +376,23 @@ i32 CPlay::OnEnter(i32 previousState) {
 RVA(0x000c8b80, 0x11b)
 i32 CPlay::OnExit(i32 nextState) {
     m_mgr->VoiceMgr()->StopAll();
-    m_savedGameTimeMs = static_cast<i32>(g_frameTime);
+    m_savedGameTimeMs = g_frameTime;
     if (m_returningToMenu) {
         PrepareReturnToMenu();
     }
     if (nextState != GAMESTATE_HELP) {
-        RECT r;
+        RECT textRect;
         m_world->GetDisplayBuffers()->GetOverlayBuffer()->GetSurface()->Fill(0);
-        CString s;
-        s.LoadString(IDS_PLEASE_WAIT);
-        tagSIZE mode = m_mgr->GetModeSize();
-        r.right = mode.cx;
-        r.bottom = mode.cy;
-        r.left = 0;
-        r.top = 0;
-        DrawTextToOverlaySurface(m_world, &s, &r, 0x78, 1, 0xff, 0xff, 0, 1);
-        FadeSineToBuffer(0x50, 0x3e8, 0, true);
+        CString text;
+        text.LoadString(IDS_PLEASE_WAIT);
+        SIZE
+        modeSize = m_mgr->GetModeSize();
+        textRect.right = modeSize.cx;
+        textRect.bottom = modeSize.cy;
+        textRect.left = 0;
+        textRect.top = 0;
+        DrawTextToOverlaySurface(m_world, &text, &textRect, 120, true, 255, 255, 0, true);
+        FadeSineToBuffer(80, 1000, 0, true);
         if (m_mgr && m_mgr->GetTriggerMgr()) {
             m_mgr->GetTriggerMgr()->RemoveAllGruntz(PLAYER_SLOT_ALL);
         }
@@ -408,7 +402,6 @@ i32 CPlay::OnExit(i32 nextState) {
 
 RVA(0x000c8cf0, 0xc14)
 i32 CPlay::OnUpdate() {
-
     m_drewThisFrame = false;
     HandleDragMove(0, m_cursorX, m_cursorY);
 
@@ -417,7 +410,6 @@ i32 CPlay::OnUpdate() {
     }
 
     if (m_waitingForStart != false) {
-
         RestoreCursorSaveUnder();
         LoadScrollSpeedOptions();
         m_world->m_level->ActivateVisibleObjectsOnMainPlane();
@@ -431,34 +423,32 @@ i32 CPlay::OnUpdate() {
             m_world->m_level->m_mainPlane->GetScrollPixelX(),
             m_world->m_level->m_mainPlane->GetScrollPixelY()
         );
-        SoundStream* stream = m_world->GetSoundStream();
-        if (stream != NULL) {
-            u32 t = timeGetTime();
-            stream->TickVolumeRamps(t);
-            stream->TickStreams(t);
+        SoundStream* soundStream = m_world->GetSoundStream();
+        if (soundStream != NULL) {
+            u32 now = timeGetTime();
+            soundStream->TickVolumeRamps(now);
+            soundStream->TickStreams(now);
         }
         m_tileTriggers->Update(g_frameDelta);
         m_statusBar->Draw();
 
-        {
-            if (m_messageBlinkTimer.Expired()) {
-                m_messageBlinkVisible = (m_messageBlinkVisible == false);
-                m_messageBlinkTimer.Start(MESSAGE_BLINK_INTERVAL_MS);
-            }
-            if (m_messageBlinkVisible != false) {
-                DrawMessageText(0x8128, 0x78, 0, 0xff, 0xff, 0, 1, NULL);
-            }
+        if (m_messageBlinkTimer.Expired()) {
+            m_messageBlinkVisible = (m_messageBlinkVisible == false);
+            m_messageBlinkTimer.Start(MESSAGE_BLINK_INTERVAL_MS);
+        }
+        if (m_messageBlinkVisible != false) {
+            DrawMessageText(IDS_CONTINUE_PROMPT, 120, false, 255, 255, 0, true, NULL);
         }
 
-        CVirtPage* back = static_cast<CVirtPage*>(m_world->GetDisplayBuffers()->GetBackBuffer());
-        if (back == NULL) {
+        CVirtPage* backBuffer = m_world->GetDisplayBuffers()->GetBackBuffer();
+        if (backBuffer == NULL) {
             return 0;
         }
 
-        m_levelTimer->Update(static_cast<i32>(g_frameDelta));
-        m_levelTimer->Draw(back, true);
-        AdvanceCursorAnimation(static_cast<i32>(g_frameDelta));
-        SaveUnderAndDrawCursor(back);
+        m_levelTimer->Update(g_frameDelta);
+        m_levelTimer->Draw(backBuffer, true);
+        AdvanceCursorAnimation(g_frameDelta);
+        SaveUnderAndDrawCursor(backBuffer);
         m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
         UpdateMgrScroll(g_gameReg, m_statusBar, m_tinyViewportCurseActive);
         m_world->m_level->DeactivateDistantObjectsOnMainPlane();
@@ -467,12 +457,12 @@ i32 CPlay::OnUpdate() {
 
     if (m_mgr->GetFrameGate() == false
         && (g_gameReg->GetGameMode() == GAMEMODE_MULTIPLAYER || m_levelOverlayOpen == false)) {
-        m_levelTimer->Update(static_cast<i32>(g_frameDelta));
+        m_levelTimer->Update(g_frameDelta);
         m_mgr->GetCommandMgr()->ProcessAllCommands(0);
 
         if (m_cursorId == IDX(CURSOR_FLAILINGGRUNT)) {
             if (m_carriedGruntVoiceTimer.Expired()) {
-                g_gameReg->VoiceMgr()->PlayVoice(NULL, 0x33e, -1, 1, -1, -1);
+                g_gameReg->VoiceMgr()->PlayVoice(NULL, VOICE_CURSOR_SCARED, -1, true, -1, -1);
                 m_carriedGruntVoiceTimer.Start(CARRIED_GRUNT_VOICE_INTERVAL_MS);
             }
         }
@@ -496,26 +486,21 @@ i32 CPlay::OnUpdate() {
 
         StepScroll();
 
-        {
-            u32 dt = g_frameDelta;
-            if (dt > 0x12 && dt < 0xc8) {
-                UpdateWorldFixedSteps();
-            } else {
-                UpdateWorldFrame();
-            }
+        if (g_frameDelta > FIXED_SUBSTEP_MS && g_frameDelta < MAX_SUBSTEPPED_FRAME_MS) {
+            UpdateWorldFixedSteps();
+        } else {
+            UpdateWorldFrame();
         }
 
         m_mgr->m_worldSounds->SetPosition(
             m_world->m_level->m_mainPlane->GetScrollPixelX(),
             m_world->m_level->m_mainPlane->GetScrollPixelY()
         );
-        {
-            SoundStream* stream = m_world->GetSoundStream();
-            if (stream != NULL) {
-                u32 t = timeGetTime();
-                stream->TickVolumeRamps(t);
-                stream->TickStreams(t);
-            }
+        SoundStream* soundStream = m_world->GetSoundStream();
+        if (soundStream != NULL) {
+            u32 now = timeGetTime();
+            soundStream->TickVolumeRamps(now);
+            soundStream->TickStreams(now);
         }
         DrawWorldView();
         m_tileTriggers->Update(g_frameDelta);
@@ -524,95 +509,99 @@ i32 CPlay::OnUpdate() {
 
         if (m_minimap != NULL && m_statusBar->GetDockState() != STATUSBAR_HIDDEN
             && m_statusBar->GetActiveTab() != TAB_GAME) {
-            RECT rc;
+            RECT minimapRect;
             if (m_statusBar->GetDockState() == STATUSBAR_DOCK_LEFT) {
-                SetRect(&rc, 20, 5, 140, 125);
+                SetRect(&minimapRect, 20, 5, 140, 125);
             } else {
                 SetRect(
-                    &rc,
+                    &minimapRect,
                     g_gameReg->GetModeSize().cx - 140,
                     5,
                     g_gameReg->GetModeSize().cx - 20,
                     125
                 );
             }
-            m_minimap->Update(static_cast<i32>(g_frameDelta), false);
-            m_minimap->Draw(m_world->GetDisplayBuffers()->GetBackBuffer(), &rc);
+            m_minimap->Update(g_frameDelta, false);
+            m_minimap->Draw(m_world->GetDisplayBuffers()->GetBackBuffer(), &minimapRect);
         }
 
-        m_mgr->ChatLog()->Update(static_cast<i32>(g_frameDelta));
-        CVirtPage* view = static_cast<CVirtPage*>(m_world->GetDisplayBuffers()->GetBackBuffer());
-        if (view == NULL) {
+        m_mgr->ChatLog()->Update(g_frameDelta);
+        CVirtPage* backBuffer = m_world->GetDisplayBuffers()->GetBackBuffer();
+        if (backBuffer == NULL) {
             return 0;
         }
 
         if (m_defeatCountdownActive != false) {
-            u32 leftMs = m_defeatCountdownTiming.Remaining();
-            i32 secsLeft = static_cast<i32>(leftMs / MILLIS_PER_SECOND) + 1;
+            i32 secondsLeft = m_defeatCountdownTiming.Remaining() / MILLIS_PER_SECOND + 1;
             if (m_defeatCountdownTiming.Expired()) {
-
                 if (m_statusBar->m_destructButtonLocked != false) {
-                    g_gameReg->m_triggerMgr->StartPlayerDefeatSequence(5);
+                    g_gameReg->m_triggerMgr->StartPlayerDefeatSequence(IDX(PLAYER_SLOT_ALL));
                 } else {
-                    i32 row = g_curPlayer;
-                    g_gameReg->m_triggerMgr->StartPlayerDefeatSequence(row);
+                    g_gameReg->m_triggerMgr->StartPlayerDefeatSequence(g_curPlayer);
                 }
 
                 m_levelTimer->Stop();
-                m_statusBar->LockDestructButton(0);
+                m_statusBar->LockDestructButton(false);
                 m_defeatCountdownActive = false;
 
-                if (g_gameReg->m_players[0].m_warlordObjectId != 0) {
-                    CDynamic* out = NULL;
-                    CDynamic* object = NULL;
+                i32 warlordId = g_gameReg->m_players[0].m_warlordObjectId;
+                if (warlordId != 0) {
+                    CDynamic* found = NULL;
+                    CDynamic* warlord = NULL;
                     if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(
-                            g_gameReg->m_players[0].m_warlordObjectId,
-                            out
+                            warlordId,
+                            found
                         )) {
-                        object = out;
+                        warlord = found;
                     }
-                    if (object != NULL && object->m_logicRecord->m_userLogic != NULL) {
-                        static_cast<CWarlord*>(object->m_logicRecord->m_userLogic)->SetDeath();
+                    if (warlord != NULL && warlord->m_logicRecord->m_userLogic != NULL) {
+                        static_cast<CWarlord*>(warlord->m_logicRecord->m_userLogic)->SetDeath();
                     }
                 }
             } else {
-
-                CString tmp;
-                tmp.Format("%d", secsLeft);
+                CString text;
+                text.Format("%d", secondsLeft);
                 CRect box(g_gameReg->World()->m_level->GetViewportRect());
-                DrawTextToBackSurface(g_gameReg->World(), &tmp, &box, 0x82, 1, 0xff, 0xff, 0, 1);
+                DrawTextToBackSurface(
+                    g_gameReg->World(),
+                    &text,
+                    &box,
+                    130,
+                    true,
+                    255,
+                    255,
+                    0,
+                    true
+                );
             }
         }
 
-        m_levelTimer->Draw(view, false);
-        m_chatBox->Draw(view);
+        m_levelTimer->Draw(backBuffer, false);
+        m_chatBox->Draw(backBuffer);
         DrawDebugStats();
         m_mgr->m_triggerMgr->DrawActionOptions();
 
         if (m_levelTimeExpired != false && m_statusBar->m_levelOverlayActive == false
             && m_statusBar->m_quitConfirmationActive == false) {
-
             if (m_messageBlinkTimer.Expired()) {
                 m_messageBlinkVisible = (m_messageBlinkVisible == false);
                 m_messageBlinkTimer.Start(MESSAGE_BLINK_INTERVAL_MS);
             }
             if (m_messageBlinkVisible != false) {
-                DrawMessageText(0x8129, 0x78, 0, 0xff, 0xff, 0, 1, NULL);
+                DrawMessageText(IDS_TIMES_UP, 120, false, 255, 255, 0, true, NULL);
             }
         }
 
-        AdvanceCursorAnimation(static_cast<i32>(g_frameDelta));
-        SaveUnderAndDrawCursor(view);
+        AdvanceCursorAnimation(g_frameDelta);
+        SaveUnderAndDrawCursor(backBuffer);
         if (m_selectionDragActive != false) {
-            view->DrawBox(&m_selectionRect, 0xff);
+            backBuffer->DrawBox(&m_selectionRect, 255);
         }
         m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
         UpdateMgrScroll(g_gameReg, m_statusBar, m_tinyViewportCurseActive);
-        {
-            CGameLevel* lvl = m_world->m_level;
-            if (lvl->m_mainPlane != NULL) {
-                lvl->m_mainPlane->DeactivateDistantObjects();
-            }
+        CGameLevel* level = m_world->m_level;
+        if (level->m_mainPlane != NULL) {
+            level->m_mainPlane->DeactivateDistantObjects();
         }
 
         if (m_tinyViewportCurseActive != false) {
@@ -639,118 +628,97 @@ i32 CPlay::OnUpdate() {
     }
 
     RestoreCursorSaveUnder();
-    CVirtPage* back = m_world->GetDisplayBuffers()->GetBackBuffer();
-    if (back == NULL) {
+    CVirtPage* backBuffer = m_world->GetDisplayBuffers()->GetBackBuffer();
+    if (backBuffer == NULL) {
         return 0;
     }
-    {
-        SoundStream* stream = m_world->GetSoundStream();
-        if (stream != NULL) {
-            u32 t = timeGetTime();
-            stream->TickVolumeRamps(t);
-            stream->TickStreams(t);
-        }
-        if (m_helpMessageActive != false) {
-
-            if (m_stepCountdown > 0) {
-                m_stepCountdown = m_stepCountdown - 1;
-                DrawVisibleWorld();
-                m_statusBar->Draw();
-                back->GetSurface()->ShadeRect(0x32, NULL);
-                DrawMessageText(m_lastMessageId, 0x78, 0, 0xff, 0xff, 0, 1, NULL);
-                m_levelTimer->Draw(back, true);
-            }
-            UpdateAmbientMusic();
-        } else {
-
+    SoundStream* soundStream = m_world->GetSoundStream();
+    if (soundStream != NULL) {
+        u32 now = timeGetTime();
+        soundStream->TickVolumeRamps(now);
+        soundStream->TickStreams(now);
+    }
+    if (m_helpMessageActive != false) {
+        if (m_stepCountdown > 0) {
+            m_stepCountdown--;
             DrawVisibleWorld();
             m_statusBar->Draw();
-            if (m_statusBar->m_levelOverlayActive == false
-                && m_statusBar->m_quitConfirmationActive == false) {
-                DrawMessageText(0x812c, 0x78, 0, 0xff, 0xff, 0, 1, NULL);
-            }
-            m_levelTimer->Draw(back, true);
+            backBuffer->GetSurface()->ShadeRect(50, NULL);
+            DrawMessageText(m_lastMessageId, 120, false, 255, 255, 0, true, NULL);
+            m_levelTimer->Draw(backBuffer, true);
         }
-        AdvanceCursorAnimation(static_cast<i32>(g_frameDelta));
-        SaveUnderAndDrawCursor(back);
-        m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
+        UpdateAmbientMusic();
+    } else {
+        DrawVisibleWorld();
+        m_statusBar->Draw();
+        if (m_statusBar->m_levelOverlayActive == false
+            && m_statusBar->m_quitConfirmationActive == false) {
+            DrawMessageText(IDS_GAME_PAUSED, 120, false, 255, 255, 0, true, NULL);
+        }
+        m_levelTimer->Draw(backBuffer, true);
     }
+    AdvanceCursorAnimation(g_frameDelta);
+    SaveUnderAndDrawCursor(backBuffer);
+    m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
     return 1;
 }
 
 RVA(0x000c9c20, 0x79)
 void CPlay::UpdateWorldFrame() {
     UpdateGameplayInput();
-    {
-
-        CGameLevel* lvl = m_world->GetLevel();
-        if (lvl->m_mainPlane != NULL) {
-            lvl->m_mainPlane->ActivateVisibleObjects();
-        }
+    CGameLevel* level = m_world->GetLevel();
+    if (level->m_mainPlane != NULL) {
+        level->m_mainPlane->ActivateVisibleObjects();
     }
     g_engineTimeMs = g_lastNow;
     g_engineFrameDelta = g_frameDelta;
     m_world->ChildGroup()->UpdateObjects(0);
-    m_mgr->GetTriggerMgr()->Update(static_cast<i32>(g_frameDelta));
+    m_mgr->GetTriggerMgr()->Update(g_frameDelta);
     if (g_gameReg->GetGameMode() == GAMEMODE_BATTLEZ) {
-
-        (g_gameReg)->UpdateBattlez();
+        g_gameReg->UpdateBattlez();
     }
-    m_statusBar->Update(static_cast<i32>(g_frameDelta));
+    m_statusBar->Update(g_frameDelta);
 }
 
 // @early-stop
 RVA(0x000c9cc0, 0x12e)
 i32 CPlay::UpdateWorldFixedSteps() {
-    i32 delta = static_cast<i32>(g_frameDelta);
-    i32 steps = static_cast<i32>((static_cast<u32>(delta) / FIXED_SUBSTEP_MS));
+    u32 savedNow = g_lastNow;
+    u32 savedDelta = g_frameDelta;
+    u32 savedTime = g_frameTime;
 
-    i32 now;
-    i32 accum;
-    now = static_cast<i32>(g_lastNow);
-    accum = static_cast<i32>(g_frameTime);
-
-    u32 rem = static_cast<u32>(delta - steps * FIXED_SUBSTEP_MS);
-    i32 saveNow = now;
-    i32 saveDelta = delta;
-    i32 saveAccum = accum;
-    if (rem > 0) {
-        steps = steps + 1;
+    i32 steps = savedDelta / FIXED_SUBSTEP_MS;
+    u32 remainder = savedDelta - steps * FIXED_SUBSTEP_MS;
+    if (remainder > 0) {
+        steps++;
     }
-    now -= delta;
-    accum -= delta;
-    i32 i = 0;
-    if (steps > 0) {
-        i32 last = steps - 1;
-        do {
-            i32 dt = (i == last && rem > 0) ? static_cast<i32>(rem) : FIXED_SUBSTEP_MS;
-            accum += dt;
-            now += dt;
-            m_mgr->SetTimes(now, dt, accum);
-            if (i > 0 && i < last) {
 
-                CGameLevel* lvl = m_world->GetLevel();
-                if (lvl->m_mainPlane != NULL) {
-                    lvl->m_mainPlane->DeactivateDistantObjects();
-                }
+    u32 now = savedNow - savedDelta;
+    u32 time = savedTime - savedDelta;
+    for (i32 i = 0; i < steps; i++) {
+        u32 delta = (i == steps - 1 && remainder > 0) ? remainder : FIXED_SUBSTEP_MS;
+        now += delta;
+        time += delta;
+        m_mgr->SetTimes(now, delta, time);
+        if (i > 0 && i < steps - 1) {
+            CGameLevel* level = m_world->GetLevel();
+            if (level->m_mainPlane != NULL) {
+                level->m_mainPlane->DeactivateDistantObjects();
             }
-            UpdateGameplayInput();
-            {
-                CGameLevel* lvl = m_world->GetLevel();
-                if (lvl->m_mainPlane != NULL) {
-                    lvl->m_mainPlane->ActivateVisibleObjects();
-                }
-            }
-            m_world->ChildGroup()->UpdateObjects(0);
-            m_mgr->GetTriggerMgr()->Update(static_cast<i32>(g_frameDelta));
-            if (g_gameReg->GetGameMode() == GAMEMODE_BATTLEZ) {
-                (g_gameReg)->UpdateBattlez();
-            }
-            m_statusBar->Update(static_cast<i32>(g_frameDelta));
-            i++;
-        } while (i < steps);
+        }
+        UpdateGameplayInput();
+        CGameLevel* level = m_world->GetLevel();
+        if (level->m_mainPlane != NULL) {
+            level->m_mainPlane->ActivateVisibleObjects();
+        }
+        m_world->ChildGroup()->UpdateObjects(0);
+        m_mgr->GetTriggerMgr()->Update(g_frameDelta);
+        if (g_gameReg->GetGameMode() == GAMEMODE_BATTLEZ) {
+            g_gameReg->UpdateBattlez();
+        }
+        m_statusBar->Update(g_frameDelta);
     }
-    m_mgr->SetTimes(saveNow, saveDelta, saveAccum);
+    m_mgr->SetTimes(savedNow, savedDelta, savedTime);
     return steps;
 }
 
@@ -762,54 +730,49 @@ i32 CPlay::ProfileInputFrame() {
         m_world->m_level->m_mainPlane->GetScrollPixelX(),
         m_world->m_level->m_mainPlane->GetScrollPixelY()
     );
-    DWORD(WINAPI * tg)(void) = timeGetTime;
-
-    i32 activateMs = static_cast<i32>(tg());
+    u32 inputMs = timeGetTime();
     UpdateGameplayInput();
-    activateMs = static_cast<i32>(tg() - static_cast<u32>(activateMs));
+    inputMs = timeGetTime() - inputMs;
 
-    i32 deactMs = static_cast<i32>(tg());
-    {
-
-        CGameLevel* lvl = m_world->m_level;
-        if (lvl->m_mainPlane != NULL) {
-            lvl->m_mainPlane->ActivateVisibleObjects();
-        }
+    u32 activateMs = timeGetTime();
+    CGameLevel* level = m_world->m_level;
+    if (level->m_mainPlane != NULL) {
+        level->m_mainPlane->ActivateVisibleObjects();
     }
-    deactMs = static_cast<i32>(tg() - static_cast<u32>(deactMs));
+    activateMs = timeGetTime() - activateMs;
 
-    i32 updateMs = static_cast<i32>(tg());
+    u32 updateMs = timeGetTime();
     m_world->ChildGroup()->UpdateObjects(1);
-    m_mgr->GetTriggerMgr()->Update(static_cast<i32>(g_frameDelta));
-    m_statusBar->Update(static_cast<i32>(g_frameDelta));
-    updateMs = static_cast<i32>(tg() - static_cast<u32>(updateMs));
+    m_mgr->GetTriggerMgr()->Update(g_frameDelta);
+    m_statusBar->Update(g_frameDelta);
+    updateMs = timeGetTime() - updateMs;
 
-    i32 hitTestMs = static_cast<i32>(tg());
-    hitTestMs = static_cast<i32>(tg() - static_cast<u32>(hitTestMs));
+    u32 hitTestMs = timeGetTime();
+    hitTestMs = timeGetTime() - hitTestMs;
 
-    i32 drawMs = static_cast<i32>(tg());
+    u32 drawMs = timeGetTime();
     m_world->m_level->VisitVisible(
         m_world->GetDisplayBuffers()->GetBackBuffer(),
         m_world->ChildGroup()
     );
-    drawMs = static_cast<i32>(tg() - static_cast<u32>(drawMs));
+    drawMs = timeGetTime() - drawMs;
 
-    i32 fixedMs = static_cast<i32>(tg());
+    u32 fixedMs = timeGetTime();
     m_world->m_transientDrawList->RenderAndPrune(
         m_world->GetDisplayBuffers()->GetBackBuffer(),
         m_world->GetDisplayBuffers()->GetOverlayBuffer()
     );
-    fixedMs = static_cast<i32>(tg() - static_cast<u32>(fixedMs));
+    fixedMs = timeGetTime() - fixedMs;
 
-    i32 statusBarMs = static_cast<i32>(tg());
+    u32 statusBarMs = timeGetTime();
     m_statusBar->Draw();
-    statusBarMs = static_cast<i32>(tg() - static_cast<u32>(statusBarMs));
+    statusBarMs = timeGetTime() - statusBarMs;
 
     g_sDebug1.Format(
         "Input=%i, Activate=%i, Deact=%i, Update=%i, HitTest=%i, Draw=%i, Fixed=%i, "
         "StatusBar=%i, Flip=%i  ",
+        inputMs,
         activateMs,
-        deactMs,
         g_deactivateProfileMs,
         updateMs,
         hitTestMs,
@@ -820,17 +783,15 @@ i32 CPlay::ProfileInputFrame() {
     );
 
     DrawDebugStats();
-    g_flipProfileMs = static_cast<i32>(tg());
+    g_flipProfileMs = timeGetTime();
     m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
-    g_flipProfileMs = static_cast<i32>((tg() - static_cast<u32>(g_flipProfileMs)));
-    g_deactivateProfileMs = static_cast<i32>(tg());
-    {
-        CGameLevel* lvl = m_world->m_level;
-        if (lvl->m_mainPlane != NULL) {
-            lvl->m_mainPlane->DeactivateDistantObjects();
-        }
+    g_flipProfileMs = timeGetTime() - g_flipProfileMs;
+    g_deactivateProfileMs = timeGetTime();
+    level = m_world->m_level;
+    if (level->m_mainPlane != NULL) {
+        level->m_mainPlane->DeactivateDistantObjects();
     }
-    g_deactivateProfileMs = static_cast<i32>((tg() - static_cast<u32>(g_deactivateProfileMs)));
+    g_deactivateProfileMs = timeGetTime() - g_deactivateProfileMs;
     UpdateMgrScroll(g_gameReg, m_statusBar, m_tinyViewportCurseActive);
     return 1;
 }
@@ -839,36 +800,34 @@ i32 CPlay::ProfileInputFrame() {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000ca0a0, 0x101)
 i32 CPlay::ProfileDeltaFrame() {
-    DWORD(WINAPI * tg)(void) = timeGetTime;
-    i32 updates = 0;
-    u32 t0 = tg();
-    u32 d = g_frameDelta;
-    if (d > 0x12 && d < 0xc8) {
-        updates = UpdateWorldFixedSteps();
+    i32 updateCount = 0;
+    u32 updateMs = timeGetTime();
+    if (g_frameDelta > FIXED_SUBSTEP_MS && g_frameDelta < MAX_SUBSTEPPED_FRAME_MS) {
+        updateCount = UpdateWorldFixedSteps();
     } else {
         UpdateWorldFrame();
     }
-    i32 renderMs = static_cast<i32>((tg() - t0));
+    updateMs = timeGetTime() - updateMs;
     m_mgr->m_worldSounds->SetPosition(
         m_world->m_level->m_mainPlane->GetScrollPixelX(),
         m_world->m_level->m_mainPlane->GetScrollPixelY()
     );
-    u32 t2 = tg();
+    u32 drawMs = timeGetTime();
     DrawVisibleWorld();
-    i32 presentMs = static_cast<i32>((tg() - t2));
+    drawMs = timeGetTime() - drawMs;
     g_sDebug1.Format(
         "Delta=%i, Update=%i, Draw=%i, NumUpdates=%i    ",
-        static_cast<i32>(g_frameDelta),
-        renderMs,
-        presentMs,
-        updates
+        g_frameDelta,
+        updateMs,
+        drawMs,
+        updateCount
     );
     DrawDebugStats();
     m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
 
-    CGameLevel* lvl = m_world->m_level;
-    if (lvl->m_mainPlane != NULL) {
-        lvl->m_mainPlane->DeactivateDistantObjects();
+    CGameLevel* level = m_world->m_level;
+    if (level->m_mainPlane != NULL) {
+        level->m_mainPlane->DeactivateDistantObjects();
     }
     return 1;
 }
@@ -1599,12 +1558,12 @@ i32 CPlay::OnRebuild() {
     if (IsValid() == 0) {
         return 0;
     }
-    i32 savedW = m_mgr->m_savedModeSize.cx;
-    i32 liveW = m_mgr->m_modeSize.cx;
-    i32 savedH = m_mgr->m_savedModeSize.cy;
-    i32 liveH = m_mgr->m_modeSize.cy;
-    if (savedW != liveW || savedH != liveH) {
-        if (m_mgr->SetVideoResolution(savedW, savedH, true) == 0) {
+    SIZE
+    savedModeSize = m_mgr->m_savedModeSize;
+    SIZE
+    modeSize = m_mgr->GetModeSize();
+    if (savedModeSize.cx != modeSize.cx || savedModeSize.cy != modeSize.cy) {
+        if (!m_mgr->SetVideoResolution(savedModeSize.cx, savedModeSize.cy, true)) {
             return 0;
         }
     }
