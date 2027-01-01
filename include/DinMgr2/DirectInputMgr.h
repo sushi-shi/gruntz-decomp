@@ -211,7 +211,13 @@ public:
     virtual i32 Poll() {
         return 0;
     }
-    virtual i32 ResetState();
+    RVA(0x001332c0, 0x1e)
+    virtual b32 ResetState() {
+        m_buttonLatch = -1;
+        m_pressedButtons = 0;
+        m_heldButtons = 0;
+        return true;
+    }
 };
 
 class CKeyboardBindings {
@@ -234,7 +240,10 @@ public:
 class CKeyboardDevice : public CGameDevice {
 public:
     CKeyboardDevice();
-    virtual ~CKeyboardDevice() OVERRIDE;
+    RVA(0x00133300, 0x6a)
+    virtual ~CKeyboardDevice() OVERRIDE {
+        ReleaseDevices();
+    }
     virtual void ReleaseDevices() OVERRIDE;
 
     i32 CreateDevice(IDirectInputA* di, const GUID* guid, HWND owner, u32 flags);
@@ -248,10 +257,28 @@ public:
     i32 m_createFlags;
 };
 
+class CJoystickDevice : public CGameDevice {
+public:
+    CJoystickDevice();
+    RVA(0x00133460, 0x6a)
+    virtual ~CJoystickDevice() OVERRIDE {
+        ReleaseDevices();
+    }
+    virtual void ReleaseDevices() OVERRIDE;
+    virtual i32 Poll() OVERRIDE;
+    i32 CreateDevice(IDirectInputA* di, const GUID* guid, HWND owner, u32 flags);
+    i32 ConfigureAxes();
+
+    i32 m_createFlags;
+};
+
 class CMouseDevice : public CGameDevice {
 public:
     CMouseDevice();
-    virtual ~CMouseDevice() OVERRIDE;
+    RVA(0x001334f0, 0x6a)
+    virtual ~CMouseDevice() OVERRIDE {
+        ReleaseDevices();
+    }
     virtual void ReleaseDevices() OVERRIDE;
     virtual i32 Poll() OVERRIDE;
 
@@ -262,18 +289,6 @@ public:
     // @identity-TODO: retained for the mouse allocation size. CreateDevice allocates
     // DIMOUSESTATE through m_stateBuffer; Poll does not use this tail as mouse state.
     char m_pad2b8[0x2c8 - 0x2b8];
-};
-
-class CJoystickDevice : public CGameDevice {
-public:
-    CJoystickDevice();
-    virtual ~CJoystickDevice() OVERRIDE;
-    virtual void ReleaseDevices() OVERRIDE;
-    virtual i32 Poll() OVERRIDE;
-    i32 CreateDevice(IDirectInputA* di, const GUID* guid, HWND owner, u32 flags);
-    i32 ConfigureAxes();
-
-    i32 m_createFlags;
 };
 
 i32 __stdcall DinEnumJoystickCallback(LPCDIDEVICEINSTANCEA instance, void* ref);

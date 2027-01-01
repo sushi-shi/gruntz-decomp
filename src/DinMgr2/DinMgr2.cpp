@@ -235,35 +235,13 @@ CInputDeviceGroup* CDirectInputMgr::CreateDeviceGroup(
     return CreateDeviceGroup(devices, sizeof(devices) / sizeof(devices[0]), unused);
 }
 
-RVA(0x001332c0, 0x1e)
-b32 CGameDevice::ResetState() {
-    m_buttonLatch = -1;
-    m_pressedButtons = 0;
-    m_heldButtons = 0;
-    return true;
-}
-
 RVA_COMPGEN(0x001332e0, 0x1e, ??_GCKeyboardDevice@@UAEPAXI@Z)
-
-RVA(0x00133300, 0x6a)
-CKeyboardDevice::~CKeyboardDevice() {
-    ReleaseDevices();
-}
 
 RVA_COMPGEN(0x00133370, 0xb, ??1CInputDevice@@UAE@XZ)
 RVA_COMPGEN(0x00133380, 0x24, ??_GCInputDevice@@UAEPAXI@Z)
 
 RVA_COMPGEN(0x001333b0, 0x55, ??1CGameDevice@@UAE@XZ)
 RVA_COMPGEN(0x00133420, 0x1e, ??_GCGameDevice@@UAEPAXI@Z)
+
 RVA_COMPGEN(0x00133440, 0x1e, ??_GCJoystickDevice@@UAEPAXI@Z)
-
-RVA(0x00133460, 0x6a)
-CJoystickDevice::~CJoystickDevice() {
-    ReleaseDevices();
-}
 RVA_COMPGEN(0x001334d0, 0x1e, ??_GCMouseDevice@@UAEPAXI@Z)
-
-RVA(0x001334f0, 0x6a)
-CMouseDevice::~CMouseDevice() {
-    ReleaseDevices();
-}
