@@ -906,7 +906,7 @@ void CDynamicMgr::DeactivateObjectAt(POSITION pos, CDynamic* obj) {
 }
 
 RVA(0x0015aba0, 0x1a)
-void CDynamicMgr::RegisterObjectId(CWwdGameObject* obj) {
+void CDynamicMgr::RegisterObjectId(CDynamic* obj) {
     REGISTER_CHILD_OBJECT_ID(obj);
 }
 

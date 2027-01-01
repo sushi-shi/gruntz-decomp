@@ -18,13 +18,13 @@ public:
     }
     virtual void OnFound(WwdRegion* r) = 0;
 
-    i32 Setup(RECT rect, i32 cellW, i32 cellH);
-    i32 Setup(RECT rect);
+    b32 Setup(RECT rect, i32 cellW, i32 cellH);
+    b32 Setup(RECT rect);
 
     void FreeBuckets();
-    i32 Add(WwdRegion* r);
+    b32 Add(WwdRegion* r);
     void Remove(WwdRegion* r);
-    i32 Query(WwdRect q, i32 doRemove);
+    i32 Query(RECT q, b32 doRemove);
     i32 Clear();
 
     b32 m_allocated;
@@ -37,7 +37,7 @@ public:
     i32 m_width;
     i32 m_height;
 
-    WwdRect m_bounds;
+    RECT m_bounds;
     i32 m_cellWidth;
     i32 m_cellHeight;
     BucketHead* m_buckets;

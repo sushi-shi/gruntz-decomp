@@ -10,7 +10,7 @@
 RVA(0x00163af0, 0xcd)
 inline CLevelPlane::~CLevelPlane() {
     if (m_spatialMgr != NULL) {
-        m_spatialMgr->PruneCount();
+        m_spatialMgr->Clear();
     }
     if (m_spatialMgr != NULL) {
         delete m_spatialMgr;

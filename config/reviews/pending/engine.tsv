@@ -138,3 +138,68 @@ constants	value:c:SoundMgr.cpp@S@CSound@F@PlaySpatialized#I#I#I#I#@fullPanOffset
 constants	value:c:SoundMgr.cpp@S@CSound@F@PlaySpatialized#I#I#I#I#@maxPanOffsetPx/via:<<[1]	arithmetic	four screen widths, written as a product now
 constants	value:c:SoundMgr.cpp@S@CSoundMgr@F@ConfigurePrimaryFromCue#*$@S@CSound#I#@startPrimary	named	tested as a boolean
 constants	value:c:SoundMgr.cpp@S@CSoundMgr@F@LoadFromTree#*$@S@CRezDir#*1C#S2_#@cueKey	count/size	buffer for one key
+names	file:WwdGrid.h	keep	ours: declares CWwdGrid
+names	class:CWwdGrid	keep	ours: no RTTI in any build and no string; the class is byte-identical in Claw and Get Medieval, so "Wwd" is not proven either
+names	field:CWwdGrid::m_allocated	keep	ours: Setup has made the buckets
+names	field:CWwdGrid::m_bounds	keep	ours: a RECT now, copied whole from the parameter of Setup
+names	field:CWwdGrid::m_buckets	keep	ours: one list for each cell
+names	field:CWwdGrid::m_cellCount	keep	ours: rows by columns
+names	field:CWwdGrid::m_cellHeight	keep	ours: a power of two
+names	field:CWwdGrid::m_cellHeightShift	keep	ours: its logarithm
+names	field:CWwdGrid::m_cellWidth	keep	ours: a power of two
+names	field:CWwdGrid::m_cellWidthShift	keep	ours: its logarithm
+names	field:CWwdGrid::m_cols	keep	ours: cells in a row
+names	field:CWwdGrid::m_count	keep	ours: regions in the grid
+names	field:CWwdGrid::m_height	keep	ours: of the bounds
+names	field:CWwdGrid::m_rows	keep	ours: cells in a column
+names	field:CWwdGrid::m_width	keep	ours: of the bounds
+names	method:CWwdGrid::Add	keep	ours: puts a region into the list of its cell
+names	method:CWwdGrid::Clear	keep	ours: empties every list and returns how many regions stood in them
+names	method:CWwdGrid::FreeBuckets	keep	ours: deletes the lists
+names	method:CWwdGrid::OnFound	keep	ours: the pure virtual Query calls for each region it finds
+names	method:CWwdGrid::Query	keep	ours: every region inside a rectangle, taken out on request
+names	method:CWwdGrid::Remove	keep	ours: takes a region out of its list
+names	method:CWwdGrid::Setup	keep	ours: bounds and cell size
+names	file:WwdGridIter.h	keep	ours: declares the regions and CWwdGridIter
+names	class:CWwdGridIter	keep	ours: walks the regions inside a rectangle; no native witness
+names	field:CWwdGridIter::m_bucketIndex	keep	ours: the list it stands in
+names	field:CWwdGridIter::m_column	keep	ours: its column
+names	field:CWwdGridIter::m_cur	keep	ours: the region last returned
+names	field:CWwdGridIter::m_firstColumn	keep	ours: of the rectangle in cells
+names	field:CWwdGridIter::m_firstRow	keep	ours: of the rectangle in cells
+names	field:CWwdGridIter::m_grid	keep	ours: the grid walked
+names	field:CWwdGridIter::m_lastColumn	keep	ours: of the rectangle in cells
+names	field:CWwdGridIter::m_lastRow	keep	ours: of the rectangle in cells
+names	field:CWwdGridIter::m_next	keep	ours: the region behind m_cur, read before m_cur is given out
+names	field:CWwdGridIter::m_rect	keep	ours: a RECT now
+names	field:CWwdGridIter::m_remove	keep	ours: take each region out as it is returned
+names	field:CWwdGridIter::m_row	keep	ours: its row
+names	field:CWwdGridIter::m_rowStartBucketIndex	keep	ours: the first list of its row
+names	field:WwdGridNode::m_bucket	keep	ours: the list it stands in, NULL outside
+names	field:WwdGridNode::m_position	keep	ours: the point its cell is chosen by
+names	field:WwdGridNode::m_reserved08	todo	set to 0 by the constructor and read by nobody in Gruntz
+names	field:WwdRect::m_maxX	keep	gone: the type was RECT
+names	field:WwdRect::m_maxY	keep	gone: the type was RECT
+names	field:WwdRect::m_minX	keep	gone: the type was RECT
+names	field:WwdRect::m_minY	keep	gone: the type was RECT
+names	field:WwdRegion::m_object	keep	ours: the object that waits in the grid
+names	macro:WWD_RECT_CLAMP_COMPONENTS	rename:RECT_CLAMP_COMPONENTS	works on two RECTs; an inline function in its place breaks Query (100 to 71) and CWwdGridIter::Init (95 to 66)
+names	macro:WWD_RECT_RETURN_IF_DISJOINT	rename:RECT_RETURN_IF_DISJOINT	works on two RECTs; an inline function in its place breaks Query (100 to 71) and CWwdGridIter::Init (95 to 66)
+names	method:CWwdGridIter::GetNext	keep	ours: as the iterators of MFC and LithTech say it
+names	method:CWwdGridIter::Init	keep	ours: a rectangle of a grid
+names	method:CWwdGridIter::Start	keep	ours: the whole grid
+names	method:WwdRect::Contains	rename:WwdGridNode::IsInside	the same test as a member of the node
+names	method:WwdRect::Init	keep	gone: the type was RECT
+names	struct:WwdGridNode	keep	ours: the part of a region the lists and the cells use; its constructor is kept apart from the region's in retail (0x15b2a0, 0x15b2b0)
+names	struct:WwdRect	keep	gone: a RECT, passed by value beside the RECT of Setup; CWwdGrid::Query is exact since
+names	struct:WwdRegion	keep	ours: the entry of an object in the grids
+names	typedef:BucketHead	keep	ours: the list of one cell
+names	method:CWwdSpatialMgr::PruneCount	rename:Clear	done: empties the three grids
+names	method:CWwdSpatialMgr::DeactivateRegionObject	rename:DeactivateIfOutside	done: the test against the region's rectangle belongs to it, retail has the whole three times and no body
+constants	unparsed:WwdGrid.h	keep	= 0 of a pure virtual
+constants	index:c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@Init#*$@S@CDynamicMgr#*$@S@tagRECT#*I#S4_#S4_#S4_#S4_#S4_#@defaultGridCellSize	named	a SIZE now
+constants	index:c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@Init#*$@S@CDynamicMgr#*$@S@tagRECT#*I#S4_#S4_#S4_#S4_#S4_#@defaultRegionSize	named	a SIZE now
+constants	index:c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@Init#*$@S@CDynamicMgr#*$@S@tagRECT#*I#S4_#S4_#S4_#S4_#S4_#@largeGridCellSize	named	a SIZE now
+constants	index:c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@Init#*$@S@CDynamicMgr#*$@S@tagRECT#*I#S4_#S4_#S4_#S4_#S4_#@largeRegionSize	named	a SIZE now
+constants	index:c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@Init#*$@S@CDynamicMgr#*$@S@tagRECT#*I#S4_#S4_#S4_#S4_#S4_#@smallGridCellSize	named	a SIZE now
+constants	index:c:WwdSpatialMgr.cpp@S@CWwdSpatialMgr@F@Init#*$@S@CDynamicMgr#*$@S@tagRECT#*I#S4_#S4_#S4_#S4_#S4_#@smallRegionSize	named	a SIZE now

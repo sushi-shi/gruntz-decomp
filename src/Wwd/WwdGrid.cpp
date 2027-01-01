@@ -11,9 +11,9 @@
 
 // @early-stop
 RVA(0x001915c0, 0x15d)
-i32 CWwdGrid::Setup(RECT rect, i32 cellW, i32 cellH) {
+b32 CWwdGrid::Setup(RECT rect, i32 cellW, i32 cellH) {
     m_count = 0;
-    memcpy(&m_bounds, &rect, sizeof(m_bounds));
+    m_bounds = rect;
     if (rect.right < rect.left) {
         i32 t = rect.left;
         rect.left = rect.right;
@@ -26,27 +26,26 @@ i32 CWwdGrid::Setup(RECT rect, i32 cellW, i32 cellH) {
     }
     m_width = rect.right - rect.left;
     m_height = rect.bottom - rect.top;
-    m_cellWidthShift = static_cast<i32>((log(static_cast<double>(cellW)) / log(2.0)));
-    m_cellHeightShift = static_cast<i32>((log(static_cast<double>(cellH)) / log(2.0)));
-    m_cellWidth = static_cast<i32>(pow(2.0, static_cast<double>(m_cellWidthShift)));
-    m_cellHeight = static_cast<i32>(pow(2.0, static_cast<double>(m_cellHeightShift)));
+    m_cellWidthShift = static_cast<i32>(log(cellW) / log(2.0));
+    m_cellHeightShift = static_cast<i32>(log(cellH) / log(2.0));
+    m_cellWidth = static_cast<i32>(pow(2.0, m_cellWidthShift));
+    m_cellHeight = static_cast<i32>(pow(2.0, m_cellHeightShift));
     m_cols = m_width / m_cellWidth + 1;
     m_rows = m_height / m_cellHeight + 1;
     m_cellCount = m_rows * m_cols;
-    BucketHead* arr = new BucketHead[m_cellCount];
-    m_buckets = arr;
-    if (arr == NULL) {
-        return 0;
+    m_buckets = new BucketHead[m_cellCount];
+    if (m_buckets == NULL) {
+        return false;
     }
     m_allocated = true;
-    return 1;
+    return true;
 }
 RVA_COMPGEN(0x00191720, 0x50, ??_E?$CLTList@UWwdRegion@@@@QAEPAXI@Z)
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00191770, 0x8d)
-i32 CWwdGrid::Setup(RECT rect) {
+b32 CWwdGrid::Setup(RECT rect) {
     i32 cellW;
     if (rect.right > rect.left) {
         cellW = (rect.right - rect.left) / 10;
@@ -72,14 +71,14 @@ void CWwdGrid::FreeBuckets() {
 }
 
 RVA(0x00191840, 0x48)
-i32 CWwdGrid::Add(WwdRegion* r) {
-    i32 row = (r->m_position.y - m_bounds.m_minY) >> m_cellHeightShift;
-    i32 column = (r->m_position.x - m_bounds.m_minX) >> m_cellWidthShift;
+b32 CWwdGrid::Add(WwdRegion* r) {
+    i32 row = (r->m_position.y - m_bounds.top) >> m_cellHeightShift;
+    i32 column = (r->m_position.x - m_bounds.left) >> m_cellWidthShift;
     BucketHead* bucket = m_buckets + (row * m_cols + column);
     r->m_bucket = bucket;
     bucket->InsertFirst(r);
     ++m_count;
-    return 1;
+    return true;
 }
 
 RVA(0x00191890, 0x24)
@@ -91,24 +90,23 @@ void CWwdGrid::Remove(WwdRegion* r) {
 
 // @early-stop
 RVA(0x001918c0, 0x1a2)
-
-i32 CWwdGrid::Query(WwdRect q, i32 doRemove) {
+i32 CWwdGrid::Query(RECT q, b32 doRemove) {
     i32 fired = 0;
-    WWD_RECT_RETURN_IF_DISJOINT(q, m_bounds, 0)
-    WWD_RECT_CLAMP_COMPONENTS(q, m_bounds)
-    WwdRect cell;
-    cell.m_minY = (q.m_minY - m_bounds.m_minY) >> m_cellHeightShift;
-    cell.m_minX = (q.m_minX - m_bounds.m_minX) >> m_cellWidthShift;
-    cell.m_maxY = (q.m_maxY - m_bounds.m_minY) >> m_cellHeightShift;
-    cell.m_maxX = (q.m_maxX - m_bounds.m_minX) >> m_cellWidthShift;
-    i32 base = cell.m_minY * m_cols + cell.m_minX;
-    for (i32 y = cell.m_minY; y <= cell.m_maxY; y++) {
+    RECT_RETURN_IF_DISJOINT(q, m_bounds, 0)
+    RECT_CLAMP_COMPONENTS(q, m_bounds)
+    RECT cell;
+    cell.top = (q.top - m_bounds.top) >> m_cellHeightShift;
+    cell.left = (q.left - m_bounds.left) >> m_cellWidthShift;
+    cell.bottom = (q.bottom - m_bounds.top) >> m_cellHeightShift;
+    cell.right = (q.right - m_bounds.left) >> m_cellWidthShift;
+    i32 base = cell.top * m_cols + cell.left;
+    for (i32 y = cell.top; y <= cell.bottom; y++) {
         i32 idx = base;
-        for (i32 x = cell.m_minX; x <= cell.m_maxX; x++) {
+        for (i32 x = cell.left; x <= cell.right; x++) {
             WwdRegion* r = static_cast<WwdRegion*>(m_buckets[idx].GetFirst());
             while (r) {
                 WwdRegion* next = static_cast<WwdRegion*>(r->Next());
-                if (q.Contains(r)) {
+                if (r->IsInside(q)) {
                     if (doRemove) {
                         m_buckets[idx].Delete(r);
                         r->m_bucket = NULL;
@@ -143,24 +141,22 @@ i32 CWwdGrid::Clear() {
 }
 
 RVA(0x00191ad0, 0x34)
-WwdRegion* CWwdGridIter::Start(CWwdGrid* grid, i32 remove) {
-
-    WwdRect full = grid->m_bounds;
-    return Init(grid, full, remove);
+WwdRegion* CWwdGridIter::Start(CWwdGrid* grid, b32 remove) {
+    return Init(grid, grid->m_bounds, remove);
 }
 
 // @early-stop
 RVA(0x00191b10, 0x111)
-WwdRegion* CWwdGridIter::Init(CWwdGrid* grid, WwdRect rect, i32 remove) {
+WwdRegion* CWwdGridIter::Init(CWwdGrid* grid, RECT rect, b32 remove) {
     m_grid = grid;
     m_rect = rect;
     m_remove = remove;
-    WWD_RECT_RETURN_IF_DISJOINT(m_rect, grid->m_bounds, NULL)
-    WWD_RECT_CLAMP_COMPONENTS(m_rect, grid->m_bounds)
-    m_firstRow = (m_rect.m_minY - grid->m_bounds.m_minY) >> grid->m_cellHeightShift;
-    m_firstColumn = (m_rect.m_minX - grid->m_bounds.m_minX) >> grid->m_cellWidthShift;
-    m_lastRow = (m_rect.m_maxY - grid->m_bounds.m_minY) >> grid->m_cellHeightShift;
-    m_lastColumn = (m_rect.m_maxX - grid->m_bounds.m_minX) >> grid->m_cellWidthShift;
+    RECT_RETURN_IF_DISJOINT(m_rect, grid->m_bounds, NULL)
+    RECT_CLAMP_COMPONENTS(m_rect, grid->m_bounds)
+    m_firstRow = (m_rect.top - grid->m_bounds.top) >> grid->m_cellHeightShift;
+    m_firstColumn = (m_rect.left - grid->m_bounds.left) >> grid->m_cellWidthShift;
+    m_lastRow = (m_rect.bottom - grid->m_bounds.top) >> grid->m_cellHeightShift;
+    m_lastColumn = (m_rect.right - grid->m_bounds.left) >> grid->m_cellWidthShift;
     i32 base = m_firstRow * grid->m_cols + m_firstColumn;
     m_row = m_firstRow;
     m_column = m_firstColumn;
@@ -191,7 +187,7 @@ WwdRegion* CWwdGridIter::GetNext() {
         }
         while (m_cur != NULL) {
             m_next = static_cast<WwdRegion*>(m_cur->Next());
-            if (!m_rect.Contains(m_cur)) {
+            if (!m_cur->IsInside(m_rect)) {
                 // Unreachable era bug: a rejected region repeats without advancing m_cur.
                 continue;
             }

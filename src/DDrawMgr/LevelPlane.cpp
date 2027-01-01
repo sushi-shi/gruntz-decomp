@@ -208,7 +208,7 @@ i32 CLevelPlane::InitGeometry(
 RVA(0x00161bf0, 0x5e)
 void CLevelPlane::Unload() {
     if (m_spatialMgr != NULL) {
-        m_spatialMgr->PruneCount();
+        m_spatialMgr->Clear();
     }
     CWwdSpatialMgr* g = m_spatialMgr;
     delete g;
@@ -468,7 +468,7 @@ i32 CLevelPlane::Prune() {
     if (m_spatialMgr == NULL) {
         return 0;
     }
-    return m_spatialMgr->PruneCount();
+    return m_spatialMgr->Clear();
 }
 
 // @early-stop
@@ -496,42 +496,36 @@ i32 CLevelPlane::LoadObjectRecords(const char* recordCursor, i32 objectCount) {
         return 0;
     }
 
-    i32 defaultCellSize[2] = {
+    SIZE
+    defaultCellSize = {
         level->m_defaultActiveGridCellSize[0],
         level->m_defaultActiveGridCellSize[1]
     };
-    i32 largeCellSize[2] = {
-        level->m_largeActiveGridCellSize[0],
-        level->m_largeActiveGridCellSize[1]
-    };
-    i32 smallCellSize[2] = {
-        level->m_smallActiveGridCellSize[0],
-        level->m_smallActiveGridCellSize[1]
-    };
-    i32 defaultRegionSize[2] = {
+    SIZE
+    largeCellSize = {level->m_largeActiveGridCellSize[0], level->m_largeActiveGridCellSize[1]};
+    SIZE
+    smallCellSize = {level->m_smallActiveGridCellSize[0], level->m_smallActiveGridCellSize[1]};
+    SIZE
+    defaultRegionSize = {
         level->m_defaultActiveRegionSize.m_w,
         level->m_defaultActiveRegionSize.m_h
     };
-    i32 largeRegionSize[2] = {
-        level->m_largeActiveRegionSize.m_w,
-        level->m_largeActiveRegionSize.m_h
-    };
-    i32 smallRegionSize[2] = {
-        level->m_smallActiveRegionSize.m_w,
-        level->m_smallActiveRegionSize.m_h
-    };
+    SIZE
+    largeRegionSize = {level->m_largeActiveRegionSize.m_w, level->m_largeActiveRegionSize.m_h};
+    SIZE
+    smallRegionSize = {level->m_smallActiveRegionSize.m_w, level->m_smallActiveRegionSize.m_h};
 
     CWwdSpatialMgr* newSpatialMgr = new CWwdSpatialMgr;
     m_spatialMgr = newSpatialMgr;
     if (newSpatialMgr->Init(
             activeGroup,
             &planeBounds,
-            defaultCellSize,
-            largeCellSize,
-            smallCellSize,
-            defaultRegionSize,
-            largeRegionSize,
-            smallRegionSize
+            &defaultCellSize,
+            &largeCellSize,
+            &smallCellSize,
+            &defaultRegionSize,
+            &largeRegionSize,
+            &smallRegionSize
         )
         == 0) {
         delete m_spatialMgr;
@@ -718,7 +712,7 @@ i32 CLevelPlane::ReadObjectRecord(const PlaneObjectRecord* record) {
         obj->m_strideY = static_cast<i32>(h);
     }
 
-    m_spatialMgr->ParkObject(static_cast<CWwdGameObject*>(obj));
+    m_spatialMgr->ParkObject(obj);
 
     return static_cast<i32>((strCursor - record->m_strings)) + 0x11c;
 }
@@ -801,34 +795,31 @@ void CLevelPlane::UpdateActiveRegionSizes() {
         return;
     }
 
-    i32 defaultWidth = level->m_defaultActiveRegionSize.m_w;
-    i32 defaultHeight = level->m_defaultActiveRegionSize.m_h;
-
-    LevelDims largeSize;
-    largeSize.m_w = level->m_largeActiveRegionSize.m_w;
-    largeSize.m_h = level->m_largeActiveRegionSize.m_h;
-    LevelDims smallSize;
-    smallSize.m_w = level->m_smallActiveRegionSize.m_w;
-    smallSize.m_h = level->m_smallActiveRegionSize.m_h;
-
-    CWwdSpatialMgr* spatialMgr = m_spatialMgr;
-    SET_RECT_COMPONENTS(spatialMgr->m_defaultRegionRect, 0, 0, defaultWidth - 1, defaultHeight - 1);
-    spatialMgr->m_defaultRegionHalfWidth = defaultWidth / 2;
-    spatialMgr->m_defaultRegionHalfHeight = defaultHeight / 2;
-
-    spatialMgr = m_spatialMgr;
-    SET_RECT_COMPONENTS(spatialMgr->m_largeRegionRect, 0, 0, largeSize.m_w - 1, largeSize.m_h - 1);
-    spatialMgr->m_largeRegionHalfWidth = largeSize.m_w / 2;
-    spatialMgr->m_largeRegionHalfHeight = largeSize.m_h / 2;
-
-    spatialMgr = m_spatialMgr;
-    SET_RECT_COMPONENTS(spatialMgr->m_smallRegionRect, 0, 0, smallSize.m_w - 1, smallSize.m_h - 1);
-    spatialMgr->m_smallRegionHalfWidth = smallSize.m_w / 2;
-    spatialMgr->m_smallRegionHalfHeight = smallSize.m_h / 2;
-
-    spatialMgr = m_spatialMgr;
-    spatialMgr->m_activeCenter.m_x = -22222;
-    spatialMgr->m_activeCenter.m_y = -22222;
+    SIZE
+    defaultSize;
+    SIZE
+    largeSize;
+    SIZE
+    smallSize;
+    SET_SIZE_COMPONENTS(
+        defaultSize,
+        level->m_defaultActiveRegionSize.m_w,
+        level->m_defaultActiveRegionSize.m_h
+    );
+    SET_SIZE_COMPONENTS(
+        largeSize,
+        level->m_largeActiveRegionSize.m_w,
+        level->m_largeActiveRegionSize.m_h
+    );
+    SET_SIZE_COMPONENTS(
+        smallSize,
+        level->m_smallActiveRegionSize.m_w,
+        level->m_smallActiveRegionSize.m_h
+    );
+    m_spatialMgr->SetDefaultRegionSize(defaultSize);
+    m_spatialMgr->SetLargeRegionSize(largeSize);
+    m_spatialMgr->SetSmallRegionSize(smallSize);
+    m_spatialMgr->ForgetActiveCenter();
 }
 
 // @early-stop

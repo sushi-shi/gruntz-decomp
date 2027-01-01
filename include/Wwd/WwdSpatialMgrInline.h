@@ -8,13 +8,19 @@
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/WwdSpatialMgr.h>
 
-inline i32 CWwdSpatialMgr::DeactivateRegionObject(
+inline i32 CWwdSpatialMgr::DeactivateIfOutside(
     CWwdGrid* grid,
+    const RECT& bounds,
+    i32 x,
+    i32 y,
     POSITION pos,
-    CWwdGameObject* obj,
+    CDynamic* obj,
     WwdRegion* region,
     WwdGameObjectFlags flags
 ) {
+    if (x >= bounds.left && y >= bounds.top && x <= bounds.right && y <= bounds.bottom) {
+        return 0;
+    }
     if (HAS(flags, WWD_GAME_OBJECT_FLAG_DELETE_ON_DEACTIVATE)) {
         if (HAS(flags, WWD_GAME_OBJECT_FLAG_DISPATCH_OBJECT_REMOVED)) {
             CLogic* record = obj->GetLogicRecord();

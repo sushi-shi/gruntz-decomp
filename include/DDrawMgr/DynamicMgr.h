@@ -99,7 +99,7 @@ public:
 
     void UnregisterObjectAt(POSITION pos, CDynamic* obj);
     void DeactivateObjectAt(POSITION pos, CDynamic* obj);
-    void RegisterObjectId(CWwdGameObject* obj);
+    void RegisterObjectId(CDynamic* obj);
     void PruneList();
     i32 CountSerializableObjects();
 
@@ -110,7 +110,7 @@ public:
     i32 PruneOrphans();
     void RemoveAndDelete(CWwdGameObject* obj);
     void ReinsertUnflagged(CWwdGameObject* obj);
-    void InsertSorted(CDynamic* obj, i32 addToMaps);
+    void InsertSorted(CDynamic* obj, b32 addToMaps);
     i32 CheckSortOrder();
     CWwdGameObject* FindById(i32 id);
     CWwdGameObject* FindSpriteById(i32 id);

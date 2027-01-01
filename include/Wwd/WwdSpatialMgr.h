@@ -3,14 +3,24 @@
 
 #include <rva.h>
 
+#include <Enums.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/WwdGridIter.h>
 #include <Ints.h>
+#include <RectMacros.h>
 #include <Wwd/WwdGameObjectFlags.h>
 
 class CDynamicMgr;
 class CWwdGrid;
-class CWwdGameObject;
+
+GZ_ENUM_CONST_BEGIN(ActiveCenter)
+    ACTIVE_CENTER_UNSET = -22222
+GZ_ENUM_CONST_END(ActiveCenter)
+
+GZ_ENUM_CONST_BEGIN(OutsideLevelMargin)
+    OUTSIDE_LEVEL_MARGIN_X = 320,
+    OUTSIDE_LEVEL_MARGIN_Y = 220
+GZ_ENUM_CONST_END(OutsideLevelMargin)
 
 struct CWwdSpatialMgr {
     CDynamicMgr* m_activeGroup;
@@ -35,30 +45,52 @@ struct CWwdSpatialMgr {
     b32 Init(
         CDynamicMgr* owner,
         RECT* levelBounds,
-        i32* defaultGridCellSize,
-        i32* largeGridCellSize,
-        i32* smallGridCellSize,
-        i32* defaultRegionSize,
-        i32* largeRegionSize,
-        i32* smallRegionSize
+        SIZE* defaultGridCellSize,
+        SIZE* largeGridCellSize,
+        SIZE* smallGridCellSize,
+        SIZE* defaultRegionSize,
+        SIZE* largeRegionSize,
+        SIZE* smallRegionSize
     );
     void FreeGrids();
     void SetActiveCenter(i32 x, i32 y) {
         m_activeCenter.Set(x, y);
     }
+    void ForgetActiveCenter() {
+        m_activeCenter.m_x = ACTIVE_CENTER_UNSET;
+        m_activeCenter.m_y = ACTIVE_CENTER_UNSET;
+    }
+    void SetDefaultRegionSize(const SIZE& size) {
+        SET_RECT_COMPONENTS(m_defaultRegionRect, 0, 0, size.cx - 1, size.cy - 1);
+        m_defaultRegionHalfWidth = size.cx / 2;
+        m_defaultRegionHalfHeight = size.cy / 2;
+    }
+    void SetLargeRegionSize(const SIZE& size) {
+        SET_RECT_COMPONENTS(m_largeRegionRect, 0, 0, size.cx - 1, size.cy - 1);
+        m_largeRegionHalfWidth = size.cx / 2;
+        m_largeRegionHalfHeight = size.cy / 2;
+    }
+    void SetSmallRegionSize(const SIZE& size) {
+        SET_RECT_COMPONENTS(m_smallRegionRect, 0, 0, size.cx - 1, size.cy - 1);
+        m_smallRegionHalfWidth = size.cx / 2;
+        m_smallRegionHalfHeight = size.cy / 2;
+    }
     i32 ActivateAt(i32 centerX, i32 centerY);
     i32 ActivateKeepActiveObjects();
     i32 ActivateKeepActiveFromGrid(CWwdGrid* grid);
-    i32 DeactivateRegionObject(
+    i32 DeactivateIfOutside(
         CWwdGrid* grid,
+        const RECT& bounds,
+        i32 x,
+        i32 y,
         POSITION pos,
-        CWwdGameObject* obj,
+        CDynamic* obj,
         WwdRegion* region,
         WwdGameObjectFlags flags
     );
     i32 DeactivateOutside(i32 centerX, i32 centerY);
-    i32 PruneCount();
-    void ParkObject(CWwdGameObject* obj);
+    i32 Clear();
+    void ParkObject(CDynamic* obj);
     i32 ActivateAllObjects();
     i32 ActivateObjectsFromGrid(CWwdGrid* grid);
     i32 ForEach(void(__cdecl* cb)(CDynamic*));

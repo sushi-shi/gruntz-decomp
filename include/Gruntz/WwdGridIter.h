@@ -14,25 +14,14 @@ struct WwdRegion;
 typedef CLTList<WwdRegion> BucketHead;
 struct WwdGridNode;
 
-struct WwdRect {
-    void Init(i32 minX, i32 minY, i32 maxX, i32 maxY) {
-        m_minX = minX;
-        m_minY = minY;
-        m_maxX = maxX;
-        m_maxY = maxY;
-    }
-
-    i32 Contains(const WwdGridNode* point) const;
-
-    i32 m_minX;
-    i32 m_minY;
-    i32 m_maxX;
-    i32 m_maxY;
-};
-
 struct WwdGridNode : CBaseListItem {
     WwdGridNode();
     ~WwdGridNode() {}
+
+    b32 IsInside(const RECT& rect) const {
+        return m_position.x >= rect.left && m_position.y >= rect.top && m_position.x <= rect.right
+               && m_position.y <= rect.bottom;
+    }
 
     // @identity-TODO: node construction and region seeding zero this word;
     // grid traversal only consumes the bucket and coordinate members.
@@ -40,11 +29,6 @@ struct WwdGridNode : CBaseListItem {
     BucketHead* m_bucket;
     CPoint m_position;
 };
-
-inline i32 WwdRect::Contains(const WwdGridNode* point) const {
-    return point->m_position.x >= m_minX && point->m_position.y >= m_minY
-           && point->m_position.x <= m_maxX && point->m_position.y <= m_maxY;
-}
 
 struct WwdRegion : WwdGridNode {
     WwdRegion();
@@ -55,14 +39,14 @@ struct WwdRegion : WwdGridNode {
 class CWwdGridIter : public CObject {
 public:
     CWwdGridIter();
-    WwdRegion* Start(CWwdGrid* grid, i32 remove);
-    WwdRegion* Init(CWwdGrid* grid, WwdRect rect, i32 remove);
+    WwdRegion* Start(CWwdGrid* grid, b32 remove);
+    WwdRegion* Init(CWwdGrid* grid, RECT rect, b32 remove);
     WwdRegion* GetNext();
 
     CWwdGrid* m_grid;
     WwdRegion* m_cur;
     WwdRegion* m_next;
-    WwdRect m_rect;
+    RECT m_rect;
     i32 m_firstColumn;
     i32 m_firstRow;
     i32 m_lastColumn;
@@ -71,7 +55,7 @@ public:
     i32 m_column;
     i32 m_row;
     i32 m_rowStartBucketIndex;
-    i32 m_remove;
+    b32 m_remove;
 };
 
 inline CWwdGridIter::CWwdGridIter() {
@@ -79,30 +63,30 @@ inline CWwdGridIter::CWwdGridIter() {
     m_cur = NULL;
 }
 
-#define WWD_RECT_CLAMP_COMPONENTS(rect, bounds)                                                    \
-    if ((rect).m_minX < (bounds).m_minX) {                                                         \
-        (rect).m_minX = (bounds).m_minX;                                                           \
+#define RECT_CLAMP_COMPONENTS(rect, bounds)                                                        \
+    if ((rect).left < (bounds).left) {                                                             \
+        (rect).left = (bounds).left;                                                               \
     }                                                                                              \
-    if ((rect).m_maxX > (bounds).m_maxX) {                                                         \
-        (rect).m_maxX = (bounds).m_maxX;                                                           \
+    if ((rect).right > (bounds).right) {                                                           \
+        (rect).right = (bounds).right;                                                             \
     }                                                                                              \
-    if ((rect).m_minY < (bounds).m_minY) {                                                         \
-        (rect).m_minY = (bounds).m_minY;                                                           \
+    if ((rect).top < (bounds).top) {                                                               \
+        (rect).top = (bounds).top;                                                                 \
     }                                                                                              \
-    if ((rect).m_maxY > (bounds).m_maxY) {                                                         \
-        (rect).m_maxY = (bounds).m_maxY;                                                           \
+    if ((rect).bottom > (bounds).bottom) {                                                         \
+        (rect).bottom = (bounds).bottom;                                                           \
     }
-#define WWD_RECT_RETURN_IF_DISJOINT(rect, bounds, result)                                          \
-    if ((rect).m_minX > (bounds).m_maxX) {                                                         \
+#define RECT_RETURN_IF_DISJOINT(rect, bounds, result)                                              \
+    if ((rect).left > (bounds).right) {                                                            \
         return result;                                                                             \
     }                                                                                              \
-    if ((rect).m_maxX < (bounds).m_minX) {                                                         \
+    if ((rect).right < (bounds).left) {                                                            \
         return result;                                                                             \
     }                                                                                              \
-    if ((rect).m_minY > (bounds).m_maxY) {                                                         \
+    if ((rect).top > (bounds).bottom) {                                                            \
         return result;                                                                             \
     }                                                                                              \
-    if ((rect).m_maxY < (bounds).m_minY) {                                                         \
+    if ((rect).bottom < (bounds).top) {                                                            \
         return result;                                                                             \
     }
 
