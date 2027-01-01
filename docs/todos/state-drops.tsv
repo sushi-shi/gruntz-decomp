@@ -21,10 +21,10 @@ rva	unit	function	lost_max	cur	cause
 0x07cf40	gruntmgr	?CenterOnGruntz@CGruntMgr@@QAEHH@Z	100.0000	94.7345	b32 result, accessors and renamed locals; it already compiled at 94.7345 before the lane; same operand order in UnitAt
 0x0788d0	gruntmgr	?UpdateCameraTracking@CGruntMgr@@QAEHXZ	100.0000	99.1379	b32 result only; it already compiled at 99.1379 before the lane; same operand order in UnitAt
 0x078a50	gruntmgr	?OnMouseMove@CGruntMgr@@QAEHHH@Z	91.2161	86.8616	not compiler state: the reach test gets the world position, as retail passes it; the old source passed viewport coordinates
-0x0e82a0	sbi_menuitem	?Draw@CSBI_MenuItem@@UAEHXZ	100.0000	92.0357	CSBI_MenuItem::SetupImage in front became exact (92.17 to 100) through the base Setup call, and SerialRefMacros.h replaced SerialWorkerRefMacros.h; the body is CSBI_Image::Render word for word, which is exact in its unit, and its old spelling scores the same here; operand order of the two additions
+0x0e82a0	sbi_menuitem	?Draw@CSBI_MenuItem@@UAEHXZ	100.0000	92.0357	the count: header order in GruntzMgr.h
 0x0e7b00	sbi_imagesetani	?Draw@CSBI_ImageSetAni@@UAEHXZ	100.0000	99.8667	it compiled at 99.7333 before the lane; the draw call is now written as in the other five Render bodies with the same code as the old spelling; operand order of one addition
-0x0eb880	sbi_warlordhead	?Draw@CSBI_WarlordHead@@UAEHXZ	100.0000	99.8378	the shade helpers and the frame names in front of it (CImageShade.h, WarlordHeadState.h); operand order of one addition
-0x067b00	gruntbehavior	?GruntInRadius@CGrunt@@QAEHHH@Z	90.9592	90.9388	locals renamed; the score moves between the two values with the unit's compiler state
+0x0eb880	sbi_warlordhead	?Draw@CSBI_WarlordHead@@UAEHXZ	96.5811	96.4189	the count: header order in GruntzMgr.h
+0x067b00	gruntbehavior	?GruntInRadius@CGrunt@@QAEHHH@Z	99.5918	99.5510	the count: header order in GruntzMgr.h
 0x0f0130	gruntarrivalupdate	?UpdateGauntletz@CGrunt@@QAEHXZ	99.9736	99.1091	the names of VoiceGroupId.h in front (VOICE_ENEMYDETECT for 870): the new source is 100.0000 without that include, and with it when the compiler is told 157 to 191 names more (counts 0 to 191 tried)
 0x14e540	shadetablecache	?HsvShiftTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HHHH@Z	99.5413	88.8303	the eight float globals of the unit became the pooled literals retail holds; the previous text compiled to 87.90 at the same state, so the new text is closer; what is left is mostly which register holds zero and the new table
 0x14f080	shadetablecache	?BrightenTable@CShadeTableCache@@QAEPAUCShadeTable@@M@Z	94.4066	90.0110	not compiler state: the same change to pooled literals, proved by the pool order; the compiler now computes the level factor once per level where retail computes it per pixel
@@ -87,7 +87,7 @@ rva	unit	function	lost_max	cur	cause
 0x0e08b0	projectile	?Move@CBoomerang@@UAEXXZ	100.0000	99.9535	compiler state, no statement of its own at fault: the position setters are members now; it goes between 99.95 and 100 with the headers in front
 0x09cf00	lightfx	??0CLightFx@@QAE@PAVCDynamic@@@Z	94.8673	0.0000	nothing new: the comparison gives 0 for it before this lane as well (cur 0.0000 in the bank); the base constructor in front lost its tag
 0x05ecd0	gruntbehavior	?FinalizeStep@CGrunt@@UAEXPAD@Z	98.5455	93.2948	compiler state, no statement of its own at fault: it stood at 93.29 before; the position setters are members now
-0x0c0590	multimgr	?CalcSyncCRC@CMultiMgr@@QAEKXZ	96.4730	96.4122	compiler state, no statement of its own at fault: it compiled to 96.41 before this lane too; only its name and result type changed, which starts its best score anew
+0x0c0590	multimgr	?CalcSyncCRC@CMultiMgr@@QAEKXZ	96.4122	96.4054	the count: header order in GruntzMgr.h
 0x15a210	dynamicmgr	?DrawObjectDebugGeometry@CDynamicMgr@@QAEXXZ	97.8145	95.5362	compiler state: with its old statements (CSprite* and the casts) in the present file it has the same 95.54
 0x15aaf0	dynamicmgr	?ComputeChecksum@CDynamicMgr@@QAEHXZ	100.0000	99.9259	compiler state: renamed (was SumWeighted), its list object is a CDynamic; with the old statements in the present file it has the same 99.93
 0x163370	plane	?DeactivateDistantObjects@CPlane@@QAEHXZ	100.0000	99.9286	compiler state: with its old statements alone it has the same 99.93; one local more in ActivateVisibleObjects, in front of it, makes it exact
@@ -95,7 +95,7 @@ rva	unit	function	lost_max	cur	cause
 0x0267c0	compconai	?UpdateAllGruntz@CCompConAI@@QAEHXZ	97.6693	97.3437	inline budget: one Push too many called; the point has constructors now
 0x033520	battlezdefenderstep	?StepDefenderUnit@CCompConAI@@QAEHPAVCGrunt@@@Z	99.9948	99.2848	inline budget; the point has constructors now
 0x0358a0	battlezspystep	?UpdateSpyzGrunt@CCompConAI@@QAEHPAVCGrunt@@@Z	95.0000	88.6212	inline budget 2 short inside the first RecycleCoords: the point has constructors now, which count as calls
-0x062110	gruntbehavior	?StartToyUseAnimation@CGrunt@@QAEHHH@Z	99.9775	98.2800	the count: the edited source is exact when the unit is told 2 to 7, 16, 32, 64, 128 or 256 names more, and 98.28 with 0 or 1 (13 counts tried); 98.25 was what the banked source gave after the last renames
+0x062110	gruntbehavior	?StartToyUseAnimation@CGrunt@@QAEHHH@Z	100.0000	98.2770	the count: header order in GruntzMgr.h
 0x06dae0	gruntmgr	?UseTool@CGruntMgr@@QAEHHHHH@Z	90.2044	87.4484	every call agrees; the point has constructors now, which moves the coordinate temporaries
 0x06e120	gruntmgr	?UseToy@CGruntMgr@@QAEHHHHH@Z	96.8207	94.9633	every call agrees; the point has constructors now, which moves the coordinate temporaries
 0x06f2f0	gruntmgr	?FindDetourStep@@YG?AVCDirection@@PAVCGrunt@@HHHHW4GruntDirection@@PAUCoord@@PAH@Z	99.5973	99.2849	one step macro and constructor temporaries give retail frame and its 75 constructor calls; one CellFlagsAt is a call too many
@@ -109,7 +109,7 @@ rva	unit	function	lost_max	cur	cause
 0x02e3a0	compconai	?RouteToNearbyEnemy@CCompConAI@@QAEHPAVCGrunt@@@Z	88.1000	83.0500	inline budget: GetScreenPos is inline now and all ten of its calls and the first Clip agree with retail; about 850 units too many are left in front of the last two Clip, in the block of the blocked voice; it compiled at 84.32 before the lane
 0x02c690	compconai	?ResolveArrival@CCompConAI@@QAEHPAVCGrunt@@@Z	88.7600	87.8900	its tiles stand in the arguments now; it compiled at 86.04 before the lane, the best score was compiler state
 0x02edb0	compconai	?SendTeammateToSwitch@CCompConAI@@QAEHPAVCGrunt@@HHH@Z	95.1600	93.8200	inline budget: GetScreenPos is inline now and is expanded for the candidate, where retail calls it; about 1000 units too many in front of it
-0x05f310	gruntbehavior	?Move@CGrunt@@UAEXXZ	98.0032	97.6015	the count: m_arrivalTargetPx and its neighbours are POINT, the score is the one it had before the edit; 98.00 and 97.60 alternate with the names in front
+0x05f310	gruntbehavior	?Move@CGrunt@@UAEXXZ	99.9570	97.6337	the count: header order in GruntzMgr.h
 0x159f00	dynamicmgr	?CollideBroadcast@CDynamicMgr@@UAEXXZ	99.9286	99.8571	edited: the second object of a pair is a local of its loop; exact at 8 of the first 64 counts, where the old text was 99.93 at every count
 0x14e540	shadetablecache	?BrightRampTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HHHH@Z	88.8303	87.5300	edited: three integer channels and each product in parentheses, so that no constant is negated, as in retail's pool; 99.54 at counts 14, 15, 46, 47, 62, 63
 0x0b1ee0	hazardlogic	?Stop@CSpotLight@@QAEHXZ	91.8427	64.0449	the rotation is right now: 100 with 8237 names more in front, where Idle is exact too; the table of counts ends at 511
@@ -118,3 +118,17 @@ rva	unit	function	lost_max	cur	cause
 0x0f0130	gruntgauntletzstep	?UpdateGauntletz@CGrunt@@QAEHXZ	100.0000	99.1091	edited: MoveTo takes a point; the count: exact with 256, 320, 384 and 448
 0x04d800	grunt	?Init@CGrunt@@QAEHPAVCGruntMgr@@HHHHHHHHHPAUtagRECT@@H@Z	97.2281	97.1228	edited: MoveTo takes a point; the count: 97.23 with 1 to 3 and with 6150
 0x067f80	gruntbehavior	?Enter@CGrunt@@QAEHXZ	97.8114	94.3202	edited: StepOnTile takes a point; it stood at 94.32 before this lane and has 97.81 with none of the 38 counts up to 480 nor with 6144 to 6160: not explained
+0x01d440	bootystate	?Init@CMultiBootyState@@UAEHPAVCGruntzMgr@@HH@Z	99.0990	99.0177	the count: header order in GruntzMgr.h
+0x021f20	chatmgr	?DrawCursor@CChatMgr@@QAEHPAUHDC__@@PAUtagRECT@@@Z	100.0000	96.1518	the count: ChatMgr.cpp reads GruntzMgr.h
+0x022810	chatmgr	?DrawCenteredString@CChatMgr@@QAEHPAVCString@@PAUHDC__@@PAUtagRECT@@HHHHHHH@Z	96.5885	93.6406	the count: ChatMgr.cpp reads GruntzMgr.h
+0x04b370	grunt	?MoveTo@CGrunt@@QAEHUCoord@@HHHH@Z	99.3428	92.7527	the count: header order in GruntzMgr.h
+0x062b70	gruntbehavior	?SegmentCrossesRect@CGrunt@@QAEHPAUtagRECT@@PAUtagPOINT@@1@Z	97.3366	92.1980	the count: header order in GruntzMgr.h
+0x07f180	gruntindicatorlogic	?Idle@CGruntHealthSprite@@QAEHXZ	100.0000	95.0725	the count: header order in GruntzMgr.h
+0x0a3460	minimap	?Update@CMiniMap@@QAEHHH@Z	99.9496	97.8571	the count: header order in GruntzMgr.h
+0x0e5410	savemgr	?Encode@CSaveMgr@@QAEHPAX@Z	100.0000	83.7083	the count: header order in GruntzMgr.h
+0x0e5460	savemgr	?Decode@CSaveMgr@@QAEHPAX@Z	100.0000	83.7600	the count: header order in GruntzMgr.h
+0x0e5c10	aniplayer	?RenderCel@CAniPlayer@@QAEHXZ	100.0000	77.1515	the count: header order in GruntzMgr.h
+0x0e6dd0	sbi_image	?Draw@CSBI_Image@@UAEHXZ	74.0714	74.0357	the count: header order in GruntzMgr.h
+0x0e7440	sbi_imageset	?Draw@CSBI_ImageSet@@UAEHXZ	100.0000	88.1579	the count: header order in GruntzMgr.h
+0x10a0f0	gruntzstatusbar	?Update@CFlyingWarpStone@@QAEHK@Z	100.0000	99.9841	the count: header order in GruntzMgr.h
+0x110c10	tiletriggerswitchlogic	?Toggle@CTileTriggerLogic@@UAEHXZ	100.0000	99.6297	the count: header order in GruntzMgr.h

@@ -1052,7 +1052,7 @@ enumerator:JOYSTICK_AXIS_MAX	enumerator	JOYSTICK_AXIS_MAX	include/DinMgr2/DinInp
 enumerator:JOYSTICK_AXIS_MIN	enumerator	JOYSTICK_AXIS_MIN	include/DinMgr2/DinInputConstants.h	1	ours				6fbc77bb9e21	keep	fits every use
 enumerator:JOYSTICK_DEADZONE_50_PERCENT	enumerator	JOYSTICK_DEADZONE_50_PERCENT	include/DinMgr2/DinInputConstants.h	2	ours				6fbc77bb9e21	keep	fits every use
 enumerator:KEYBOARD_STATE_BUFFER_SIZE	enumerator	KEYBOARD_STATE_BUFFER_SIZE	include/DinMgr2/DinInputConstants.h	2	ours				6fbc77bb9e21	keep	fits every use
-file:DirectInputMgr.h	file	DirectInputMgr.h	include/DinMgr2/DirectInputMgr.h	21	ours				abb37e0d8720	keep	inferred: named after its class, which the jump table names (was DirectInputMgr2.h)
+file:DirectInputMgr.h	file	DirectInputMgr.h	include/DinMgr2/DirectInputMgr.h	114	ours				abb37e0d8720	keep	inferred: named after its class, which the jump table names (was DirectInputMgr2.h)
 class:CDirectInputMgr	class	CDirectInputMgr	include/DinMgr2/DirectInputMgr.h	35	ours			fits	10d5111522f6	keep	inferred: jump table, the destructor fits and CControlMgr::Init(CDirectInputMgr*, int) does
 class:CGameDevice	class	CGameDevice	include/DinMgr2/DirectInputMgr.h	41	ours			not judged: no destructor or default constructor has a jump	10d5111522f6	proven	Get Medieval holds its RTTI
 class:CInputDevice	class	CInputDevice	include/DinMgr2/DirectInputMgr.h	19	ours			not judged: no destructor or default constructor has a jump	10d5111522f6	proven	Get Medieval holds its RTTI
@@ -1178,7 +1178,7 @@ method:CMouseDevice::ReleaseDevices	method	CMouseDevice::ReleaseDevices	include/
 typedef:DirectInputCreateFlags	typedef	DirectInputCreateFlags	include/DinMgr2/DirectInputMgr.h	7	ours				c0e85c29a9a3	keep	read with every reader and writer in the library; the name fits
 typedef:InputButtonFlags	typedef	InputButtonFlags	include/DinMgr2/DirectInputMgr.h	0	ours				c0e85c29a9a3	keep	read with every reader and writer in the library; the name fits
 union:DinJoystickEnumFn	union	DinJoystickEnumFn	include/DinMgr2/DirectInputMgr.h	0	ours				24ddf7f2b5b0	todo	unused now: the callback has the type EnumDevices wants; take it out with the header
-file:DinMgr2/InputDeviceGroup.h	file	InputDeviceGroup.h	include/DinMgr2/InputDeviceGroup.h	21	ours				1bbb1cf40d09	keep	named for what it holds
+file:DinMgr2/InputDeviceGroup.h	file	InputDeviceGroup.h	include/DinMgr2/InputDeviceGroup.h	114	ours				1bbb1cf40d09	keep	named for what it holds
 class:CInputDeviceGroup	class	CInputDeviceGroup	include/DinMgr2/InputDeviceGroup.h	24	ours			not judged: no destructor or default constructor has a jump	5c3fd7ab0a86	keep	read with every reader and writer; the name fits
 enumerator:INPUT_GROUP_MAX_DEVICES	enumerator	INPUT_GROUP_MAX_DEVICES	include/DinMgr2/InputDeviceGroup.h	5	ours				c36e5f59c982	keep	the length of CInputDeviceGroup::m_items
 field:CInputDeviceGroup::m_count	field	CInputDeviceGroup::m_count	include/DinMgr2/InputDeviceGroup.h	14	ours				9895fa44d9fe	keep	read with every reader and writer; the name fits
@@ -1402,7 +1402,7 @@ method:StreamVoiceFeeder::ResetSource	method	StreamVoiceFeeder::ResetSource	incl
 method:StreamVoiceFeeder::SeedWindow	method	StreamVoiceFeeder::SeedWindow	include/Dsndmgr/StreamVoice.h	1	ours			not judged: library object	718966857f1b	keep	read with every reader and writer in the library; the name fits
 struct:StreamVoice	struct	StreamVoice	include/Dsndmgr/StreamVoice.h	28	ours			not judged: no destructor or default constructor has a jump	9f1e9d4a36a2	keep	named for what it is; no build or source names it
 struct:StreamVoiceFeeder	struct	StreamVoiceFeeder	include/Dsndmgr/StreamVoice.h	6	ours			not judged: no destructor or default constructor has a jump	9f1e9d4a36a2	keep	named for what it is; no build or source names it
-file:VolumeScale.h	file	VolumeScale.h	include/Dsndmgr/VolumeScale.h	12	ours				d30b31e8523f	keep	named for what it is; no build or source names it
+file:VolumeScale.h	file	VolumeScale.h	include/Dsndmgr/VolumeScale.h	109	ours				d30b31e8523f	keep	named for what it is; no build or source names it
 enumerator:MIDI_VOLUME_MAX	enumerator	MIDI_VOLUME_MAX	include/Dsndmgr/VolumeScale.h	4	ours				f1ed770c0f8d	keep	read with every reader and writer in the library; the name fits
 enumerator:VOLUME_PCT_MAX	enumerator	VOLUME_PCT_MAX	include/Dsndmgr/VolumeScale.h	38	ours				f1ed770c0f8d	keep	read with every reader and writer in the library; the name fits
 function:MidiVolumeToPercent	function	MidiVolumeToPercent	include/Dsndmgr/VolumeScale.h	1	ours			not judged: no retail address	0850474946ae	keep	read with every reader and writer in the library; the name fits
@@ -1577,7 +1577,7 @@ method:CAmbientSound::SetPlaying	method	CAmbientSound::SetPlaying	include/Gruntz
 method:CAmbientSound::SetVolume	method	CAmbientSound::SetVolume	include/Gruntz/AmbientSound.h	5	ours			fits	b25678c48416	keep	inferred: void (int, unsigned long, int) fits the jump table (0.10%); the one-argument inline is ours
 method:CAmbientSound::Stop	method	CAmbientSound::Stop	include/Gruntz/AmbientSound.h	2	ours			not judged: no retail address	b25678c48416	keep	inferred inline: StopAll and Remove
 method:CAmbientSound::Update	method	CAmbientSound::Update	include/Gruntz/AmbientSound.h	2	ours			fits	b25678c48416	proven	jump table: void Update(int, int, int) fits all three classes
-file:AmbientSoundMgr.h	file	AmbientSoundMgr.h	include/Gruntz/AmbientSoundMgr.h	6	ours				1b10050aac53	keep	inferred: named after its class, which the jump table names (was WorldSoundSet.h)
+file:AmbientSoundMgr.h	file	AmbientSoundMgr.h	include/Gruntz/AmbientSoundMgr.h	104	ours				1b10050aac53	keep	inferred: named after its class, which the jump table names (was WorldSoundSet.h)
 class:CAmbientSoundMgr	class	CAmbientSoundMgr	include/Gruntz/AmbientSoundMgr.h	22	ours			fits	4ff24afd1e88	proven	jump table: destructor, Init, Term and 10 members
 enumerator:AMBIENT_AUDIBLE_RANGE_PX	enumerator	AMBIENT_AUDIBLE_RANGE_PX	include/Gruntz/AmbientSoundMgr.h	2	ours				4450fd7f1269	keep	beyond it on either axis CAmbientPosSound::Update stops the sound
 enumerator:AMBIENT_FADE_MS	enumerator	AMBIENT_FADE_MS	include/Gruntz/AmbientSoundMgr.h	7	ours				4450fd7f1269	keep	every fade of an ambient sound takes it, the random ones at most
@@ -1715,7 +1715,7 @@ enumerator:BattleStatRow::BATTLEROW_KILLZ	enumerator	BattleStatRow::BATTLEROW_KI
 enumerator:BattleStatRow::BATTLEROW_POWERUPZ	enumerator	BattleStatRow::BATTLEROW_POWERUPZ	include/Gruntz/BattleStatRow.h	1	ours				0e58297a780f	keep	the label retail draws in that row
 enumerator:BattleStatRow::BATTLEROW_TOOLZ	enumerator	BattleStatRow::BATTLEROW_TOOLZ	include/Gruntz/BattleStatRow.h	1	ours				0e58297a780f	keep	the label retail draws in that row
 enumerator:BattleStatRow::BATTLEROW_TOYZ	enumerator	BattleStatRow::BATTLEROW_TOYZ	include/Gruntz/BattleStatRow.h	1	ours				0e58297a780f	keep	the label retail draws in that row
-file:BattlezDifficulty.h	file	BattlezDifficulty.h	include/Gruntz/BattlezDifficulty.h	106	ours				07ceb84bd5b4	keep	holds the BattlezDifficulty enum
+file:BattlezDifficulty.h	file	BattlezDifficulty.h	include/Gruntz/BattlezDifficulty.h	107	ours				07ceb84bd5b4	keep	holds the BattlezDifficulty enum
 enum:BattlezDifficulty	enum	BattlezDifficulty	include/Gruntz/BattlezDifficulty.h	13	ours				2e2fd40d2f33	keep	ours; the three values index the EasyDifficulty, NormalDifficulty and HardDifficulty attributes
 enumerator:BattlezDifficulty::BZDIFF_EASY	enumerator	BattlezDifficulty::BZDIFF_EASY	include/Gruntz/BattlezDifficulty.h	10	ours				e531bc1a2f4c	keep	reads the EasyDifficulty attribute
 enumerator:BattlezDifficulty::BZDIFF_HARD	enumerator	BattlezDifficulty::BZDIFF_HARD	include/Gruntz/BattlezDifficulty.h	2	ours				e531bc1a2f4c	keep	reads the HardDifficulty attribute
@@ -1940,7 +1940,7 @@ enumerator:BrickTileId::BRICKTILE_RED_2_TOP	enumerator	BrickTileId::BRICKTILE_RE
 enumerator:BrickTileId::BRICKTILE_RED_3_LOW	enumerator	BrickTileId::BRICKTILE_RED_3_LOW	include/Gruntz/BrickTileId.h	5	ours				cf149783debf	pending	
 enumerator:BrickTileId::BRICKTILE_RED_3_MID	enumerator	BrickTileId::BRICKTILE_RED_3_MID	include/Gruntz/BrickTileId.h	5	ours				cf149783debf	pending	
 enumerator:BrickTileId::BRICKTILE_RED_3_TOP	enumerator	BrickTileId::BRICKTILE_RED_3_TOP	include/Gruntz/BrickTileId.h	6	ours				cf149783debf	pending	
-file:Brickz.h	file	Brickz.h	include/Gruntz/Brickz.h	106	ours				b3a2ddaed8f0	pending	
+file:Brickz.h	file	Brickz.h	include/Gruntz/Brickz.h	107	ours				b3a2ddaed8f0	pending	
 enumerator:BRICKZ_BLOCKED_MASK	enumerator	BRICKZ_BLOCKED_MASK	include/Gruntz/Brickz.h	27	ours				ba13d5016a9e	pending	
 enumerator:BRICKZ_CELL_OCCUPIED	enumerator	BRICKZ_CELL_OCCUPIED	include/Gruntz/Brickz.h	52	ours				ba13d5016a9e	pending	
 enumerator:BRICKZ_CELL_ROUTE_MASKB	enumerator	BRICKZ_CELL_ROUTE_MASKB	include/Gruntz/Brickz.h	79	ours				ba13d5016a9e	pending	
@@ -1993,7 +1993,7 @@ method:CBrickzLogic::Load	method	CBrickzLogic::Load	include/Gruntz/BrickzLogic.h
 method:CBrickzLogic::RevealToPlayer	method	CBrickzLogic::RevealToPlayer	include/Gruntz/BrickzLogic.h	1	ours			not judged: no retail address	94a0ea3d0e8a	keep	inferred: the brick shown to a spying player
 method:CBrickzLogic::Save	method	CBrickzLogic::Save	include/Gruntz/BrickzLogic.h	1	ours			fits	94a0ea3d0e8a	proven	jump table: the family Save, fits its slot (was SerializeFields)
 method:CBrickzLogic::SetTile	method	CBrickzLogic::SetTile	include/Gruntz/BrickzLogic.h	5	ours			fits	94a0ea3d0e8a	proven	jump table: found independently in the tile-trigger lane (was SetBrickTile)
-file:BrickzNeighborMacros.h	file	BrickzNeighborMacros.h	include/Gruntz/BrickzNeighborMacros.h	106	ours				668608b5b6a2	pending	
+file:BrickzNeighborMacros.h	file	BrickzNeighborMacros.h	include/Gruntz/BrickzNeighborMacros.h	107	ours				668608b5b6a2	pending	
 macro:BRICKZ_NEIGHBORS_OPEN	macro	BRICKZ_NEIGHBORS_OPEN	include/Gruntz/BrickzNeighborMacros.h	8	ours				e4afec891f4d	pending	
 macro:DECLARE_BRICKZ_NEIGHBORS	macro	DECLARE_BRICKZ_NEIGHBORS	include/Gruntz/BrickzNeighborMacros.h	1	ours				e4afec891f4d	pending	
 file:BridgeTileId.h	file	BridgeTileId.h	include/Gruntz/BridgeTileId.h	2	ours				739a8ee6414b	pending	
@@ -2047,7 +2047,7 @@ method:CGruntzChatBox::SetInputActive	method	CGruntzChatBox::SetInputActive	incl
 method:CGruntzChatBox::SetPos	method	CGruntzChatBox::SetPos	include/Gruntz/ChatBox.h	9	ours			fits	cdfd39e229cd	proven	jump table: with `CGruntzStatusBar::SetPos` (was Configure)
 method:CGruntzChatBox::Term	method	CGruntzChatBox::Term	include/Gruntz/ChatBox.h	1	ours			fits	cdfd39e229cd	proven	jump table: 3 slots of `CGruntzChatBox` (was Deactivate)
 method:CGruntzChatBox::Update	method	CGruntzChatBox::Update	include/Gruntz/ChatBox.h	0	ours			fits	cdfd39e229cd	proven	jump table: common to the managers (was UnusedQuery)
-file:ChatMgr.h	file	ChatMgr.h	include/Gruntz/ChatMgr.h	12	ours				2ed577487ea0	keep	renamed from FontConfig.h. done: ChatMgr.h, after the class
+file:ChatMgr.h	file	ChatMgr.h	include/Gruntz/ChatMgr.h	104	ours				2ed577487ea0	keep	renamed from FontConfig.h. done: ChatMgr.h, after the class
 class:CChatMgr	class	CChatMgr	include/Gruntz/ChatMgr.h	19	ours			fits	e8777fb741ba	proven	jump table: destructor, Init(unsigned long, unsigned long), Term, Update, RemoveAll, OnChar(int, long)
 enumerator:GAME_TEXT_CLEAR_EXISTING	enumerator	GAME_TEXT_CLEAR_EXISTING	include/Gruntz/ChatMgr.h	1	ours				0b698f8c3868	keep	says what the flag does to the message
 enumerator:GAME_TEXT_COLORED	enumerator	GAME_TEXT_COLORED	include/Gruntz/ChatMgr.h	3	ours				0b698f8c3868	keep	says what the flag does to the message
@@ -2083,7 +2083,7 @@ method:CChatMgr::Term	method	CChatMgr::Term	include/Gruntz/ChatMgr.h	1	ours			fi
 method:CChatMgr::Update	method	CChatMgr::Update	include/Gruntz/ChatMgr.h	2	ours			fits	026a9760ee46	proven	jump table: common to the managers (was AdvanceMessageTimer)
 struct:GameTextMessage	struct	GameTextMessage	include/Gruntz/ChatMgr.h	14	ours			out	9014d579043c	keep	ours: one line of the message list; the destructor refutes the name as the original
 typedef:GameTextFlags	typedef	GameTextFlags	include/Gruntz/ChatMgr.h	1	ours				f601f51fd806	keep	the flags of AddMessage
-file:CheatMgr.h	file	CheatMgr.h	include/Gruntz/CheatMgr.h	8	ours				46c7f6fe41dc	keep	our name, after its class
+file:CheatMgr.h	file	CheatMgr.h	include/Gruntz/CheatMgr.h	105	ours				46c7f6fe41dc	keep	our name, after its class
 class:CCheatMgr	class	CCheatMgr	include/Gruntz/CheatMgr.h	9	ours			fits	9240703ad5ee	proven	jump table: Init(HWND), Term and the destructor fit
 enumerator:CHEAT_ENTRY_NON_CHEAT	enumerator	CHEAT_ENTRY_NON_CHEAT	include/Gruntz/CheatMgr.h	2	ours				6688dd151d55	pending	
 enumerator:CHEAT_ENTRY_NO_FLAGS	enumerator	CHEAT_ENTRY_NO_FLAGS	include/Gruntz/CheatMgr.h	1	ours				6688dd151d55	pending	
@@ -2138,7 +2138,7 @@ enumerator:ColorTint::TINT_YELLOW	enumerator	ColorTint::TINT_YELLOW	include/Grun
 enumerator:TINT_COUNT	enumerator	TINT_COUNT	include/Gruntz/ColorTint.h	17	ours				c77466084abe	pending	
 file:ColorTintRef.h	file	ColorTintRef.h	include/Gruntz/ColorTintRef.h	4	ours				5f83a899bb52	pending	
 function:TintColorRef	function	TintColorRef	include/Gruntz/ColorTintRef.h	10	ours			not judged: no retail address	06085fabfa14	pending	
-file:CommandMgr.h	file	CommandMgr.h	include/Gruntz/CommandMgr.h	10	ours				a5bafb3b0624	keep	inferred: named after its class, which the jump table names (was GruntzCmdMgr.h)
+file:CommandMgr.h	file	CommandMgr.h	include/Gruntz/CommandMgr.h	104	ours				a5bafb3b0624	keep	inferred: named after its class, which the jump table names (was GruntzCmdMgr.h)
 class:CCommandMgr	class	CCommandMgr	include/Gruntz/CommandMgr.h	18	ours			fits	8d2102872531	proven	jump table: destructor, Init(CGruntzMgr*), Term, Archive, Save, Load, AddCommand
 field:CCommandMgr::m_manager	field	CCommandMgr::m_manager	include/Gruntz/CommandMgr.h	8	ours				aee53b38e1c4	keep	the CGruntzMgr given to Init
 field:CCommandMgr::m_pendingLocalCommands	field	CCommandMgr::m_pendingLocalCommands	include/Gruntz/CommandMgr.h	6	ours				aee53b38e1c4	keep	local commands CMulti::Render takes one a tick and gives a slot
@@ -2163,7 +2163,7 @@ method:CCommandMgr::UseToolAtPoint	method	CCommandMgr::UseToolAtPoint	include/Gr
 method:CCommandMgr::UseToolOnGrunt	method	CCommandMgr::UseToolOnGrunt	include/Gruntz/CommandMgr.h	2	ours			not judged: no retail address	d50ca9a63d40	keep	inferred: PLAYERCMD_USE_TOOL_ON_GRUNT; a new member, not the old EnqueueMulti
 method:CCommandMgr::UseToyAtPoint	method	CCommandMgr::UseToyAtPoint	include/Gruntz/CommandMgr.h	1	ours			not judged: no retail address	d50ca9a63d40	keep	inferred: PLAYERCMD_USE_TOY_AT_POINT
 method:CCommandMgr::UseToyOnGrunt	method	CCommandMgr::UseToyOnGrunt	include/Gruntz/CommandMgr.h	1	ours			not judged: no retail address	d50ca9a63d40	keep	inferred: PLAYERCMD_USE_TOY_ON_GRUNT
-file:CompConAI.h	file	CompConAI.h	include/Gruntz/CompConAI.h	106	ours				734751724e2d	keep	named for its class, CCompConAI, as CompConAI.cpp is
+file:CompConAI.h	file	CompConAI.h	include/Gruntz/CompConAI.h	107	ours				734751724e2d	keep	named for its class, CCompConAI, as CompConAI.cpp is
 class:CCompConAI	class	CCompConAI	include/Gruntz/CompConAI.h	61	ours			fits	797e3d042d5d	proven	jump table: constructor, destructor, Init(CGruntzMgr*, int, int), Term, Archive, Save, Load, Update, AddGruntz (was CBattlezAiController)
 field:CCompConAI::m_active	field	CCompConAI::m_active	include/Gruntz/CompConAI.h	9	ours				ed3f0d3b965c	keep	renamed from CBattlezAiController::m_active. ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
 field:CCompConAI::m_advanceRouteDelay	field	CCompConAI::m_advanceRouteDelay	include/Gruntz/CompConAI.h	7	ours				ed3f0d3b965c	pending	
@@ -2418,7 +2418,7 @@ field:Coord::m_y	field	Coord::m_y	include/Gruntz/CoordNode.h	930	ours				61112ba
 macro:UNSET_COORD	macro	UNSET_COORD	include/Gruntz/CoordNode.h	12	ours				0e02dd1c1bb7	pending	
 method:Coord::Set	method	Coord::Set	include/Gruntz/CoordNode.h	24	ours			not judged: no retail address	e60d84fa2e47	todo	CPoint has no Set: each use is a constructor or two assignments; the kept copy 0x75a10 is the constructor, not this
 struct:Coord	struct	Coord	include/Gruntz/CoordNode.h	669	ours			not judged: no destructor or default constructor has a jump	a43d56ba8832	rename:CPoint	MFC's CPoint: the kept constructor at 0x75a10 returns this and ??0CPoint@@QAE@HH@Z fits its slot (0.57%), Coord::Coord, Coord::Set, CCoord, GruntCoord do not; functions return it by value; branch lane/inline-recovery-cpoint has the replacement
-file:CoordPool.h	file	CoordPool.h	include/Gruntz/CoordPool.h	107	ours				10192b22cc40	pending	
+file:CoordPool.h	file	CoordPool.h	include/Gruntz/CoordPool.h	108	ours				10192b22cc40	pending	
 function:RecycleCoordList	function	RecycleCoordList	include/Gruntz/CoordPool.h	5	ours			not judged: no retail address	99da60d081fc	pending	
 global:g_coordPool	global	g_coordPool	include/Gruntz/CoordPool.h	75	ours				bb1b54786936	pending	
 typedef:CoordPoolNode	typedef	CoordPoolNode	include/Gruntz/CoordPool.h	0	ours				1765a5de061e	pending	
@@ -2456,7 +2456,7 @@ method:CCreditsState::SetupTitle	method	CCreditsState::SetupTitle	include/Gruntz
 method:CCreditsState::Term	method	CCreditsState::Term	include/Gruntz/CreditsState.h	1	ours			fits	f82e5bdf9f8f	pending	reopened (was proven; changed: owner) jump table: 11 of 11 states (was ReleaseResources)
 method:CCreditsState::UpdateCredits	method	CCreditsState::UpdateCredits	include/Gruntz/CreditsState.h	1	ours			fits	f82e5bdf9f8f	keep	inferred: fits its narrow slot in the jump table (0.15%); a pair, both private; the state is CCreditsState (was DrawScrollingCredits)
 method:CCreditsState::UpdateMovie	method	CCreditsState::UpdateMovie	include/Gruntz/CreditsState.h	1	ours			fits	f82e5bdf9f8f	keep	inferred: fits its narrow slot in the jump table (0.07%); a pair, both private; beside the proven PlayMovie of CGruntzMgr (was StepVideo)
-file:CurPlayer.h	file	CurPlayer.h	include/Gruntz/CurPlayer.h	64	ours				a3a9acc709a3	pending	
+file:CurPlayer.h	file	CurPlayer.h	include/Gruntz/CurPlayer.h	110	ours				a3a9acc709a3	pending	
 global:g_curPlayer	global	g_curPlayer	include/Gruntz/CurPlayer.h	140	ours				25ba65b8d0b8	pending	
 file:CursorSnapSprite.h	file	CursorSnapSprite.h	include/Gruntz/CursorSnapSprite.h	4	ours				18982bb6861a	keep	named for CCursorSnapSprite (RTTI)
 class:CCursorSnapSprite	class	CCursorSnapSprite	include/Gruntz/CursorSnapSprite.h	10	rtti	RTTI class CCursorSnapSprite		fits	7cd44319d07d	auto:rtti	
@@ -2482,7 +2482,7 @@ function:Custom_WorldDlg	function	Custom_WorldDlg	include/Gruntz/CustomWorldDial
 function:Custom_WorldInfoDlg	function	Custom_WorldInfoDlg	include/Gruntz/CustomWorldDialog.h	1	ours			fits	8a5e20782aed	proven	jump table: named after the dialog resource, 12 of 12 (was CustomWorldInfoDlgProc)
 function:DoInfoDialog	function	DoInfoDialog	include/Gruntz/CustomWorldDialog.h	1	ours			out	8a5e20782aed	keep	renamed from LoadCustomWorldInfo. done: ours, after the recovered Do...Dialog of CGruntzMgr (out of place): it runs the dialog CUSTOM_WORLDINFO. Not found in 17,000 names on its slot
 function:InitInfo	function	InitInfo	include/Gruntz/CustomWorldDialog.h	1	ours			fits	8a5e20782aed	keep	renamed from FillLevelInfoDialog. done: inferred. One slot (0.17%), the only one of 1,300 verb and noun pairs that fits, and the sister of InitDialog; it fills the info fields of the selected level
-file:DebugDisplayFlags.h	file	DebugDisplayFlags.h	include/Gruntz/DebugDisplayFlags.h	103	ours				0e4ba566d583	keep	holds the flags of that name
+file:DebugDisplayFlags.h	file	DebugDisplayFlags.h	include/Gruntz/DebugDisplayFlags.h	104	ours				0e4ba566d583	keep	holds the flags of that name
 enumerator:DEBUG_DISPLAY_BUILD_INFO	enumerator	DEBUG_DISPLAY_BUILD_INFO	include/Gruntz/DebugDisplayFlags.h	1	ours				395bdc95987b	keep	the text the play state draws for the flag, or the cheat message that toggles it
 enumerator:DEBUG_DISPLAY_ELAPSED_TIME	enumerator	DEBUG_DISPLAY_ELAPSED_TIME	include/Gruntz/DebugDisplayFlags.h	4	ours				395bdc95987b	keep	the text the play state draws for the flag, or the cheat message that toggles it
 enumerator:DEBUG_DISPLAY_FRAME_RATE	enumerator	DEBUG_DISPLAY_FRAME_RATE	include/Gruntz/DebugDisplayFlags.h	3	ours				395bdc95987b	keep	the text the play state draws for the flag, or the cheat message that toggles it
@@ -3047,7 +3047,7 @@ enum:FallingItemState	enum	FallingItemState	include/Gruntz/FallingItemState.h	1	
 enumerator:FallingItemState::FALLING_ITEM_DESCENDING	enumerator	FallingItemState::FALLING_ITEM_DESCENDING	include/Gruntz/FallingItemState.h	2	ours				95f2fbcfcc7b	keep	renamed from SbiFallingItemState::FALLING_ITEM_DESCENDING. fits every use
 enumerator:FallingItemState::FALLING_ITEM_GRINDING	enumerator	FallingItemState::FALLING_ITEM_GRINDING	include/Gruntz/FallingItemState.h	3	ours				95f2fbcfcc7b	keep	renamed from SbiFallingItemState::FALLING_ITEM_GRINDING. fits every use
 enumerator:FallingItemState::FALLING_ITEM_INACTIVE	enumerator	FallingItemState::FALLING_ITEM_INACTIVE	include/Gruntz/FallingItemState.h	3	ours				95f2fbcfcc7b	keep	renamed from SbiFallingItemState::FALLING_ITEM_INACTIVE. fits every use
-file:FinishLevelReason.h	file	FinishLevelReason.h	include/Gruntz/FinishLevelReason.h	51	ours				29b0afd60770	pending	
+file:FinishLevelReason.h	file	FinishLevelReason.h	include/Gruntz/FinishLevelReason.h	106	ours				29b0afd60770	pending	
 enum:FinishLevelReason	enum	FinishLevelReason	include/Gruntz/FinishLevelReason.h	5	ours				4d0a2d419053	pending	
 enum:FinishLevelState	enum	FinishLevelState	include/Gruntz/FinishLevelReason.h	2	ours				4d0a2d419053	pending	
 enumerator:FinishLevelReason::FINISH_REASON_BATTLEZ_DEFEAT	enumerator	FinishLevelReason::FINISH_REASON_BATTLEZ_DEFEAT	include/Gruntz/FinishLevelReason.h	3	ours				14b019af9666	pending	
@@ -3153,7 +3153,7 @@ method:CGameInfo::SetNames	method	CGameInfo::SetNames	include/Gruntz/GameInfo.h	
 method:CGameInfo::UpdateBestScore	method	CGameInfo::UpdateBestScore	include/Gruntz/GameInfo.h	0	ours			out	d624ca536941	pending	
 struct:CGameInfoBody	struct	CGameInfoBody	include/Gruntz/GameInfo.h	2	ours			not judged: no destructor or default constructor has a jump	244ac93d5040	pending	
 struct:CGameInfoTime	struct	CGameInfoTime	include/Gruntz/GameInfo.h	10	ours			not judged: no destructor or default constructor has a jump	244ac93d5040	pending	
-file:GameModeId.h	file	GameModeId.h	include/Gruntz/GameModeId.h	103	ours				bdcf13a2839f	pending	
+file:GameModeId.h	file	GameModeId.h	include/Gruntz/GameModeId.h	104	ours				bdcf13a2839f	pending	
 enum:GameModeId	enum	GameModeId	include/Gruntz/GameModeId.h	6	ours				e7d3419d0f4e	pending	
 enumerator:GameModeId::GAMEMODE_BATTLEZ	enumerator	GameModeId::GAMEMODE_BATTLEZ	include/Gruntz/GameModeId.h	14	ours				f429b0ed586d	pending	
 enumerator:GameModeId::GAMEMODE_MULTIPLAYER	enumerator	GameModeId::GAMEMODE_MULTIPLAYER	include/Gruntz/GameModeId.h	21	ours				f429b0ed586d	pending	
@@ -3238,10 +3238,10 @@ function:WayPoint	function	WayPoint	include/Gruntz/GameObjectLogicTypes.h	3	stri
 function:Wormhole	function	Wormhole	include/Gruntz/GameObjectLogicTypes.h	1	asset-key	"Wormhole"		fits	0b904977c9af	proven	jump table: 74 of 74 dispatchers carry the registered name (was DispatchWormholeLogic)
 file:GameRand.h	file	GameRand.h	include/Gruntz/GameRand.h	62	ours				d71ca430d443	pending	
 function:GetRandom	function	GetRandom	include/Gruntz/GameRand.h	68	lineage	blood2-getrandom-range		not judged: no retail address	f27476c90f26	auto:lineage	
-file:GameRegMfcPtr.h	file	GameRegMfcPtr.h	include/Gruntz/GameRegMfcPtr.h	105	ours				f94e6b9d1fc4	pending	
+file:GameRegMfcPtr.h	file	GameRegMfcPtr.h	include/Gruntz/GameRegMfcPtr.h	106	ours				f94e6b9d1fc4	pending	
 global:g_gameReg	global	g_gameReg	include/Gruntz/GameRegMfcPtr.h	1709	ours				45fb5aaaf0f6	pending	
-file:GameRegistry.h	file	GameRegistry.h	include/Gruntz/GameRegistry.h	112	ours				8fdb4a6bbbd3	pending	
-file:GameStateId.h	file	GameStateId.h	include/Gruntz/GameStateId.h	104	ours				2b7ef18a047b	pending	
+file:GameRegistry.h	file	GameRegistry.h	include/Gruntz/GameRegistry.h	113	ours				8fdb4a6bbbd3	pending	
+file:GameStateId.h	file	GameStateId.h	include/Gruntz/GameStateId.h	105	ours				2b7ef18a047b	pending	
 enum:GameStateId	enum	GameStateId	include/Gruntz/GameStateId.h	25	ours				95a036421ef5	pending	
 enumerator:GameStateId::GAMESTATE_ATTRACT	enumerator	GameStateId::GAMESTATE_ATTRACT	include/Gruntz/GameStateId.h	15	ours				d1c0ec30a22f	pending	
 enumerator:GameStateId::GAMESTATE_BASE	enumerator	GameStateId::GAMESTATE_BASE	include/Gruntz/GameStateId.h	1	ours				d1c0ec30a22f	pending	
@@ -3747,7 +3747,7 @@ enumerator:GruntAiState::AISTATE_COOLDOWN	enumerator	GruntAiState::AISTATE_COOLD
 enumerator:GruntAiState::AISTATE_RETREAT	enumerator	GruntAiState::AISTATE_RETREAT	include/Gruntz/GruntAiState.h	12	ours				5a30857600f9	pending	
 enumerator:GruntAiState::AISTATE_RETURN	enumerator	GruntAiState::AISTATE_RETURN	include/Gruntz/GruntAiState.h	22	ours				5a30857600f9	pending	
 enumerator:GruntAiState::AISTATE_SEEK	enumerator	GruntAiState::AISTATE_SEEK	include/Gruntz/GruntAiState.h	65	ours				5a30857600f9	pending	
-file:GruntAreaEffectKind.h	file	GruntAreaEffectKind.h	include/Gruntz/GruntAreaEffectKind.h	51	ours				4efec7abf1ef	pending	
+file:GruntAreaEffectKind.h	file	GruntAreaEffectKind.h	include/Gruntz/GruntAreaEffectKind.h	106	ours				4efec7abf1ef	pending	
 enum:GruntAreaEffectKind	enum	GruntAreaEffectKind	include/Gruntz/GruntAreaEffectKind.h	2	ours				b43d55814dd1	pending	
 enumerator:GruntAreaEffectKind::GRUNT_AREA_EFFECT_DROP	enumerator	GruntAreaEffectKind::GRUNT_AREA_EFFECT_DROP	include/Gruntz/GruntAreaEffectKind.h	1	ours				84d0bb0d336f	pending	
 enumerator:GruntAreaEffectKind::GRUNT_AREA_EFFECT_EXPLODE	enumerator	GruntAreaEffectKind::GRUNT_AREA_EFFECT_EXPLODE	include/Gruntz/GruntAreaEffectKind.h	2	ours				84d0bb0d336f	pending	
@@ -3774,7 +3774,7 @@ method:CGruntCreationPoint::BuildStateMap	method	CGruntCreationPoint::BuildState
 method:CGruntCreationPoint::GetUserClassType	method	CGruntCreationPoint::GetUserClassType	include/Gruntz/GruntCreationPoint.h	0	ours			fits	a58fdd0ee252	proven	jump table: 70 of 70 (was GetTypeTag)
 method:CGruntCreationPoint::Idle	method	CGruntCreationPoint::Idle	include/Gruntz/GruntCreationPoint.h	1	ours			fits	a58fdd0ee252	proven	jump table: state "A", as the third list says (was AdvanceAnim)
 method:CGruntCreationPoint::ProcessState	method	CGruntCreationPoint::ProcessState	include/Gruntz/GruntCreationPoint.h	0	ours			fits	a58fdd0ee252	proven	jump table: 52 of 52 logics (was FireActivation)
-file:GruntDeathType.h	file	GruntDeathType.h	include/Gruntz/GruntDeathType.h	74	ours				878ae622211a	pending	
+file:GruntDeathType.h	file	GruntDeathType.h	include/Gruntz/GruntDeathType.h	110	ours				878ae622211a	pending	
 enum:GruntDeathType	enum	GruntDeathType	include/Gruntz/GruntDeathType.h	8	ours				847890c0f884	pending	
 enumerator:GruntDeathType::DEATH_BURN	enumerator	GruntDeathType::DEATH_BURN	include/Gruntz/GruntDeathType.h	5	ours				dd8f8cad9427	pending	
 enumerator:GruntDeathType::DEATH_DRAIN	enumerator	GruntDeathType::DEATH_DRAIN	include/Gruntz/GruntDeathType.h	3	ours				dd8f8cad9427	pending	
@@ -3829,7 +3829,7 @@ file:GruntDirectionInline.h	file	GruntDirectionInline.h	include/Gruntz/GruntDire
 function:MovementDirection	function	MovementDirection	include/Gruntz/GruntDirectionInline.h	2	ours			not judged: no retail address	0b9e0d58a807	keep	says what it returns
 file:GruntEntranceArrival.h	file	GruntEntranceArrival.h	include/Gruntz/GruntEntranceArrival.h	2	ours				dbf4b645f270	pending	
 function:GruntScratchTeardown	function	GruntScratchTeardown	include/Gruntz/GruntEntranceArrival.h	0	ours			not judged: no retail address	ee6a0e08ec17	pending	reopened (was todo; changed: owner) declared in Grunt.h, GruntEntranceMove.h and GruntEntranceArrival.h, defined and called nowhere: delete the declaration and the two headers that hold nothing else
-file:GruntEntranceMode.h	file	GruntEntranceMode.h	include/Gruntz/GruntEntranceMode.h	62	ours				354608c7d38c	pending	
+file:GruntEntranceMode.h	file	GruntEntranceMode.h	include/Gruntz/GruntEntranceMode.h	110	ours				354608c7d38c	pending	
 enum:GruntEntranceMode	enum	GruntEntranceMode	include/Gruntz/GruntEntranceMode.h	1	ours				3e64c817f9f3	pending	
 enumerator:GruntEntranceMode::GRUNT_ENTRANCE_DROP	enumerator	GruntEntranceMode::GRUNT_ENTRANCE_DROP	include/Gruntz/GruntEntranceMode.h	4	ours				683319e5a318	pending	
 enumerator:GruntEntranceMode::GRUNT_ENTRANCE_NONE	enumerator	GruntEntranceMode::GRUNT_ENTRANCE_NONE	include/Gruntz/GruntEntranceMode.h	6	ours				683319e5a318	pending	
@@ -3881,7 +3881,7 @@ enumerator:RIGHT_MACHINE_RUNNING_FIRST	enumerator	RIGHT_MACHINE_RUNNING_FIRST	in
 enumerator:RIGHT_MACHINE_RUNNING_LAST	enumerator	RIGHT_MACHINE_RUNNING_LAST	include/Gruntz/GruntMachineState.h	1	ours				098306212242	pending	
 enumerator:RIGHT_MACHINE_SPEWING_FIRST	enumerator	RIGHT_MACHINE_SPEWING_FIRST	include/Gruntz/GruntMachineState.h	1	ours				098306212242	pending	
 enumerator:RIGHT_MACHINE_SPEWING_LAST	enumerator	RIGHT_MACHINE_SPEWING_LAST	include/Gruntz/GruntMachineState.h	1	ours				098306212242	pending	
-file:GruntMgr.h	file	GruntMgr.h	include/Gruntz/GruntMgr.h	51	ours				daf1b93feb03	keep	inferred: named after its class, which the jump table names (was TriggerMgr.h)
+file:GruntMgr.h	file	GruntMgr.h	include/Gruntz/GruntMgr.h	106	ours				daf1b93feb03	keep	inferred: named after its class, which the jump table names (was TriggerMgr.h)
 class:CGruntMgr	class	CGruntMgr	include/Gruntz/GruntMgr.h	94	ours			fits	cf5ec0618ca8	proven	jump table: destructor, Init(CWap*), Term, Archive, Save, Load, 25 members, CGrunt::Init(CGruntMgr*, ...)
 enumerator:SELECTION_GROUP_COUNT	enumerator	SELECTION_GROUP_COUNT	include/Gruntz/GruntMgr.h	6	ours				f3301fef9f19	pending	
 enumerator:SELECTION_GROUP_MARKER_MULTIPLE	enumerator	SELECTION_GROUP_MARKER_MULTIPLE	include/Gruntz/GruntMgr.h	1	ours				f3301fef9f19	pending	
@@ -4178,7 +4178,7 @@ method:CGruntzApp::OnCreateGameManager	method	CGruntzApp::OnCreateGameManager	in
 method:CGruntzApp::OnCreateGameWindow	method	CGruntzApp::OnCreateGameWindow	include/Gruntz/GruntzApp.h	0	ours			fits	eb030e15e2f0	proven	jump table: 2 of 2, one each (was InitializeGameWindow)
 method:CGruntzApp::ShowError	method	CGruntzApp::ShowError	include/Gruntz/GruntzApp.h	0	ours			out	eb030e15e2f0	todo	DisplayError fits the wide slot only and misses the slot of CGameApp; int ShowError() fits CGameApp and not this class: no name of 3,200 fits both
 method:CGruntzApp::Term	method	CGruntzApp::Term	include/Gruntz/GruntzApp.h	1	ours			fits	eb030e15e2f0	proven	jump table: 2 of 2 with CGruntzWnd::Term (was CloseResources)
-file:GruntzCommand.h	file	GruntzCommand.h	include/Gruntz/GruntzCommand.h	10	ours				f8ec217570bb	keep	the three command classes
+file:GruntzCommand.h	file	GruntzCommand.h	include/Gruntz/GruntzCommand.h	104	ours				f8ec217570bb	keep	the three command classes
 class:CGruntzCommand	class	CGruntzCommand	include/Gruntz/GruntzCommand.h	29	rtti	RTTI class CGruntzCommand		fits	5b6c595f0fc9	auto:rtti	
 class:CGruntzMultiCommand	class	CGruntzMultiCommand	include/Gruntz/GruntzCommand.h	21	rtti	RTTI class CGruntzMultiCommand		fits	5b6c595f0fc9	auto:rtti	
 class:CGruntzSingleCommand	class	CGruntzSingleCommand	include/Gruntz/GruntzCommand.h	21	rtti	RTTI class CGruntzSingleCommand		fits	5b6c595f0fc9	auto:rtti	
@@ -4474,7 +4474,7 @@ enumerator:IDC_POSITION_Y	enumerator	IDC_POSITION_Y	include/Gruntz/GruntzDebugDi
 enumerator:IDC_SETSKILL_SKILL	enumerator	IDC_SETSKILL_SKILL	include/Gruntz/GruntzDebugDialog.h	2	ours				549cea210234	pending	
 enumerator:WARP_UNSET	enumerator	WARP_UNSET	include/Gruntz/GruntzDebugDialog.h	6	ours				549cea210234	pending	
 function:Debug_GruntTypeDlg	function	Debug_GruntTypeDlg	include/Gruntz/GruntzDebugDialog.h	1	ours			fits	51a9d53981da	proven	jump table: named after the dialog resource, 12 of 12 (was DebugGruntTypeDialogProc)
-file:GruntzMapMgr.h	file	GruntzMapMgr.h	include/Gruntz/GruntzMapMgr.h	103	ours				875445d2d820	keep	named for its class
+file:GruntzMapMgr.h	file	GruntzMapMgr.h	include/Gruntz/GruntzMapMgr.h	104	ours				875445d2d820	keep	named for its class
 class:CGruntzMapMgr	class	CGruntzMapMgr	include/Gruntz/GruntzMapMgr.h	27	rtti	RTTI class CGruntzMapMgr		fits	21d440cf12dc	auto:rtti	
 field:CGruntzMapMgr::m_exitCells	field	CGruntzMapMgr::m_exitCells	include/Gruntz/GruntzMapMgr.h	11	ours				42cdf75f5cc4	keep	renamed from CGruntzMapMgr::m_arr. only MarkExitArea of BrickzLoad.cpp fills it, with the cells around an exit, and empties it again; BrickzLoad.cpp uses it
 field:CGruntzMapMgr::m_unusedSaved	field	CGruntzMapMgr::m_unusedSaved	include/Gruntz/GruntzMapMgr.h	5	ours				42cdf75f5cc4	keep	renamed from CGruntzMapMgr::m_reserved90. zeroed by BuildCellAttributes, saved and loaded, never read; BrickzLoad.cpp uses it
@@ -4487,7 +4487,7 @@ method:CGruntzMapMgr::RecycleCells	method	CGruntzMapMgr::RecycleCells	include/Gr
 method:CGruntzMapMgr::ReleaseCellOccupancy	method	CGruntzMapMgr::ReleaseCellOccupancy	include/Gruntz/GruntzMapMgr.h	9	ours			not judged: no retail address	6bcbcf7bc36a	keep	our name; body in MapCellInline.h
 method:CGruntzMapMgr::Term	method	CGruntzMapMgr::Term	include/Gruntz/GruntzMapMgr.h	3	ours			fits	6bcbcf7bc36a	proven	jump table: 11 of 11, the family Term (was Reset)
 method:CGruntzMapMgr::TileIdAt	method	CGruntzMapMgr::TileIdAt	include/Gruntz/GruntzMapMgr.h	4	ours			not judged: no retail address	6bcbcf7bc36a	keep	tile id of a cell; body in MapCellInline.h
-file:GruntzMgr.h	file	GruntzMgr.h	include/Gruntz/GruntzMgr.h	103	ours				213553d1227b	keep	the class CGruntzMgr
+file:GruntzMgr.h	file	GruntzMgr.h	include/Gruntz/GruntzMgr.h	104	ours				213553d1227b	keep	the class CGruntzMgr
 class:CGruntzMgr	class	CGruntzMgr	include/Gruntz/GruntzMgr.h	249	rtti	RTTI class CGruntzMgr		fits	c07a61f84caf	auto:rtti	
 field:CGruntzMgr::m_ambientSoundMgr	field	CGruntzMgr::m_ambientSoundMgr	include/Gruntz/GruntzMgr.h	37	ours				53f2bbf27f55	keep	renamed from CGruntzMgr::m_worldSounds. proposal: a CAmbientSoundMgr
 field:CGruntzMgr::m_chatMgr	field	CGruntzMgr::m_chatMgr	include/Gruntz/GruntzMgr.h	5	ours				53f2bbf27f55	keep	renamed from CGruntzMgr::m_chatLog. proposal, in the inline body of ChatLog(): a CChatMgr
@@ -5192,7 +5192,7 @@ method:CKitchenSlime::GetUserClassType	method	CKitchenSlime::GetUserClassType	in
 method:CKitchenSlime::Idle	method	CKitchenSlime::Idle	include/Gruntz/KitchenSlime.h	1	ours			fits	999cdb310762	proven	jump table: state "A", as the third list says (was Tick)
 method:CKitchenSlime::ProcessState	method	CKitchenSlime::ProcessState	include/Gruntz/KitchenSlime.h	0	ours			fits	999cdb310762	proven	jump table: 52 of 52 logics (was FireActivation)
 method:CKitchenSlime::StartNextTile	method	CKitchenSlime::StartNextTile	include/Gruntz/KitchenSlime.h	2	ours			out	999cdb310762	pending	
-file:LevelArea.h	file	LevelArea.h	include/Gruntz/LevelArea.h	105	ours				b9bc4560b067	pending	
+file:LevelArea.h	file	LevelArea.h	include/Gruntz/LevelArea.h	106	ours				b9bc4560b067	pending	
 enum:LevelArea	enum	LevelArea	include/Gruntz/LevelArea.h	7	ours				854d7091e8a4	pending	
 enumerator:LevelArea::AREA_COUNT	enumerator	LevelArea::AREA_COUNT	include/Gruntz/LevelArea.h	0	ours				2eff637ee345	pending	
 enumerator:LevelArea::AREA_GRUNTZICLEZ	enumerator	LevelArea::AREA_GRUNTZICLEZ	include/Gruntz/LevelArea.h	4	ours				2eff637ee345	pending	
@@ -5357,7 +5357,7 @@ file:LogicTypeTableInline.h	file	LogicTypeTableInline.h	include/Gruntz/LogicType
 file:MainMenuBuilder.h	file	MainMenuBuilder.h	include/Gruntz/MainMenuBuilder.h	2	ours				7fe12ce4280d	keep	our name; the original file name is not known
 function:BuildMainMenu	function	BuildMainMenu	include/Gruntz/MainMenuBuilder.h	1	ours			out	7b22db3bc35f	keep	renamed from BuildMainMenuTree. done: inferred. BuildMainMenu(CMenuPageMgr*, int) fits the slot; the name of CMenuTree is not found, so it stays out of place
 global:s_rcVersion	global	s_rcVersion	include/Gruntz/MainMenuBuilder.h	1	ours				9451f5e1fe96	keep	renamed from g_versionRect. done: header static of MainMenuBuilder.h with its two copies; fits the .bss order of both units (59 in 0 to 69)
-file:MapCellFlags.h	file	MapCellFlags.h	include/Gruntz/MapCellFlags.h	106	ours				f8ced5a864ce	pending	
+file:MapCellFlags.h	file	MapCellFlags.h	include/Gruntz/MapCellFlags.h	107	ours				f8ced5a864ce	pending	
 enumerator:CELL_FLAG_ARROW	enumerator	CELL_FLAG_ARROW	include/Gruntz/MapCellFlags.h	34	ours				01c93881d1f0	pending	
 enumerator:CELL_FLAG_BREAKABLE	enumerator	CELL_FLAG_BREAKABLE	include/Gruntz/MapCellFlags.h	19	ours				01c93881d1f0	pending	
 enumerator:CELL_FLAG_CLAIM_VISITED	enumerator	CELL_FLAG_CLAIM_VISITED	include/Gruntz/MapCellFlags.h	3	ours				01c93881d1f0	pending	
@@ -5382,7 +5382,7 @@ typedef:MapCellFlags	typedef	MapCellFlags	include/Gruntz/MapCellFlags.h	1	ours		
 file:MapCellInline.h	file	MapCellInline.h	include/Gruntz/MapCellInline.h	10	ours				6b54085a6708	pending	
 function:TBombGridClear	function	TBombGridClear	include/Gruntz/MapCellInline.h	2	ours			not judged: no retail address	4c6cae421330	pending	
 file:MapClipInline.h	file	MapClipInline.h	include/Gruntz/MapClipInline.h	25	ours				ccc2080830ad	pending	
-file:MapMgr.h	file	MapMgr.h	include/Gruntz/MapMgr.h	112	ours				58903e1dde78	keep	named for its class
+file:MapMgr.h	file	MapMgr.h	include/Gruntz/MapMgr.h	113	ours				58903e1dde78	keep	named for its class
 class:CClosedList	class	CClosedList	include/Gruntz/MapMgr.h	7	ours			fits	5d36dd38a0ea	proven	jump table: constructor, destructor, Init(unsigned long), Term
 class:CMapMgr	class	CMapMgr	include/Gruntz/MapMgr.h	70	rtti	RTTI class CMapMgr		fits	0aaa8456a619	auto:rtti	
 class:CPathList	class	CPathList	include/Gruntz/MapMgr.h	7	ours			fits	5d36dd38a0ea	proven	jump table: constructor, destructor, Init(unsigned long), Term
@@ -6387,7 +6387,7 @@ method:CPathHazard::Pause	method	CPathHazard::Pause	include/Gruntz/PathHazard.h	
 method:CPathHazard::ProcessState	method	CPathHazard::ProcessState	include/Gruntz/PathHazard.h	0	ours			fits	f3542029c191	proven	jump table: 52 of 52 logics (was FireActivation)
 method:CPathHazard::StartWaypointMovement	method	CPathHazard::StartWaypointMovement	include/Gruntz/PathHazard.h	3	ours			out	f3542029c191	keep	sets target, direction and speed from the current waypoint
 method:CPathHazard::UpdateFlash	method	CPathHazard::UpdateFlash	include/Gruntz/PathHazard.h	2	ours			not judged: no retail address	f3542029c191	pending	
-file:PickupType.h	file	PickupType.h	include/Gruntz/PickupType.h	109	ours				91cf8eeb7889	pending	
+file:PickupType.h	file	PickupType.h	include/Gruntz/PickupType.h	110	ours				91cf8eeb7889	pending	
 enum:PickupType	enum	PickupType	include/Gruntz/PickupType.h	174	ours				6e310f54722a	pending	
 enumerator:PickupType::GRUNT_BABYWALKER	enumerator	PickupType::GRUNT_BABYWALKER	include/Gruntz/PickupType.h	1	ours				a97daf280bc3	pending	
 enumerator:PickupType::GRUNT_BEACHBALL	enumerator	PickupType::GRUNT_BEACHBALL	include/Gruntz/PickupType.h	1	ours				a97daf280bc3	pending	
@@ -6836,7 +6836,7 @@ enumerator:IDS_TRAINING_STAGE2	enumerator	IDS_TRAINING_STAGE2	include/Gruntz/Pla
 enumerator:IDS_TRAINING_STAGE3	enumerator	IDS_TRAINING_STAGE3	include/Gruntz/PlayStringId.h	1	ours				3baeae70827d	pending	
 enumerator:IDS_TRAINING_STAGE4	enumerator	IDS_TRAINING_STAGE4	include/Gruntz/PlayStringId.h	1	ours				3baeae70827d	pending	
 enumerator:IDS_TRAINING_WORLD_NAME	enumerator	IDS_TRAINING_WORLD_NAME	include/Gruntz/PlayStringId.h	2	ours				3baeae70827d	pending	
-file:PlayerCommandKind.h	file	PlayerCommandKind.h	include/Gruntz/PlayerCommandKind.h	36	ours				d6cd0ec73f09	pending	
+file:PlayerCommandKind.h	file	PlayerCommandKind.h	include/Gruntz/PlayerCommandKind.h	104	ours				d6cd0ec73f09	pending	
 enum:PlayerCommandKind	enum	PlayerCommandKind	include/Gruntz/PlayerCommandKind.h	0	ours				e70fb7cb984e	pending	
 enumerator:PlayerCommandKind::PLAYERCMD_GIVE_TOOL	enumerator	PlayerCommandKind::PLAYERCMD_GIVE_TOOL	include/Gruntz/PlayerCommandKind.h	3	ours				cde66fb42ced	pending	
 enumerator:PlayerCommandKind::PLAYERCMD_GUARD_BEGIN	enumerator	PlayerCommandKind::PLAYERCMD_GUARD_BEGIN	include/Gruntz/PlayerCommandKind.h	2	ours				cde66fb42ced	pending	
@@ -6849,7 +6849,7 @@ enumerator:PlayerCommandKind::PLAYERCMD_USE_TOOL_ON_GRUNT	enumerator	PlayerComma
 enumerator:PlayerCommandKind::PLAYERCMD_USE_TOY_AT_POINT	enumerator	PlayerCommandKind::PLAYERCMD_USE_TOY_AT_POINT	include/Gruntz/PlayerCommandKind.h	2	ours				cde66fb42ced	pending	
 enumerator:PlayerCommandKind::PLAYERCMD_USE_TOY_ON_GRUNT	enumerator	PlayerCommandKind::PLAYERCMD_USE_TOY_ON_GRUNT	include/Gruntz/PlayerCommandKind.h	2	ours				cde66fb42ced	pending	
 enumerator:PlayerCommandKind::PLAYERCMD_WITH_ITEM_FIRST	enumerator	PlayerCommandKind::PLAYERCMD_WITH_ITEM_FIRST	include/Gruntz/PlayerCommandKind.h	2	ours				cde66fb42ced	pending	
-file:PlayerSlot.h	file	PlayerSlot.h	include/Gruntz/PlayerSlot.h	105	ours				785851270abd	keep	holds CPlayerSlot and the enum of the slots
+file:PlayerSlot.h	file	PlayerSlot.h	include/Gruntz/PlayerSlot.h	106	ours				785851270abd	keep	holds CPlayerSlot and the enum of the slots
 class:CPlayerSlot	class	CPlayerSlot	include/Gruntz/PlayerSlot.h	95	ours			fits	953f3844ea6c	proven	jump table: constructor, destructor, GetName, Term, Init(int), Archive
 enum:PlayerSlot	enum	PlayerSlot	include/Gruntz/PlayerSlot.h	13	editor	level-editor-labels.md			12180a910044	auto:editor	
 enumerator:PLAYER_SLOT_COUNT	enumerator	PLAYER_SLOT_COUNT	include/Gruntz/PlayerSlot.h	204	ours				c73ddb583a60	pending	
@@ -6970,7 +6970,7 @@ method:CProjectile::ProcessState	method	CProjectile::ProcessState	include/Gruntz
 method:CProjectile::ScanTargets	method	CProjectile::ScanTargets	include/Gruntz/Projectile.h	4	ours			out	59e0f1dfef62	keep	looks for a grunt under the projectile and hits it; 15,000 names with three accesses give nothing that makes sense
 method:CProjectile::StartSoundLoop	method	CProjectile::StartSoundLoop	include/Gruntz/Projectile.h	2	ours			fits	59e0f1dfef62	keep	jump table: fits its slot (0.12%), one slot and some 2,800 tries, so inferred: starts the looped sound that StopSound ends
 method:CProjectile::StopSound	method	CProjectile::StopSound	include/Gruntz/Projectile.h	3	ours			not judged: no retail address	59e0f1dfef62	keep	new key; the two statements stood three times, inline in Projectile.cpp
-file:QuestLevel.h	file	QuestLevel.h	include/Gruntz/QuestLevel.h	104	ours				0cf7d1de93fb	pending	
+file:QuestLevel.h	file	QuestLevel.h	include/Gruntz/QuestLevel.h	105	ours				0cf7d1de93fb	pending	
 enum:QuestLevel	enum	QuestLevel	include/Gruntz/QuestLevel.h	11	ours				81a7ceddc721	pending	
 enumerator:QUESTLEVEL_PER_AREA	enumerator	QUESTLEVEL_PER_AREA	include/Gruntz/QuestLevel.h	28	ours				5b2f53b8385f	pending	
 enumerator:QuestLevel::QUESTLEVEL_AREA1_STAGE1	enumerator	QuestLevel::QUESTLEVEL_AREA1_STAGE1	include/Gruntz/QuestLevel.h	6	ours				5b2f53b8385f	pending	
@@ -7055,7 +7055,7 @@ enumerator:QuestLevel::QUESTLEVEL_TRAINING_STAGE1	enumerator	QuestLevel::QUESTLE
 enumerator:QuestLevel::QUESTLEVEL_TRAINING_STAGE2	enumerator	QuestLevel::QUESTLEVEL_TRAINING_STAGE2	include/Gruntz/QuestLevel.h	4	ours				5b2f53b8385f	pending	
 enumerator:QuestLevel::QUESTLEVEL_TRAINING_STAGE3	enumerator	QuestLevel::QUESTLEVEL_TRAINING_STAGE3	include/Gruntz/QuestLevel.h	4	ours				5b2f53b8385f	pending	
 enumerator:QuestLevel::QUESTLEVEL_TRAINING_STAGE4	enumerator	QuestLevel::QUESTLEVEL_TRAINING_STAGE4	include/Gruntz/QuestLevel.h	4	ours				5b2f53b8385f	pending	
-file:QuestLevelStats.h	file	QuestLevelStats.h	include/Gruntz/QuestLevelStats.h	103	ours				cbc4a72ff2ca	pending	
+file:QuestLevelStats.h	file	QuestLevelStats.h	include/Gruntz/QuestLevelStats.h	104	ours				cbc4a72ff2ca	pending	
 field:QuestLevelStats::m_coinsAvailable	field	QuestLevelStats::m_coinsAvailable	include/Gruntz/QuestLevelStats.h	4	ours				54a54857c700	pending	
 field:QuestLevelStats::m_coinsCollected	field	QuestLevelStats::m_coinsCollected	include/Gruntz/QuestLevelStats.h	4	ours				54a54857c700	pending	
 field:QuestLevelStats::m_completed	field	QuestLevelStats::m_completed	include/Gruntz/QuestLevelStats.h	3	ours				54a54857c700	pending	
@@ -7229,7 +7229,7 @@ function:SF_ExistFile	function	SF_ExistFile	include/Gruntz/SF.h	1	ours			fits	88
 function:SF_Init	function	SF_Init	include/Gruntz/SF.h	1	ours			fits	88e2565c0d9a	proven	jump table, narrow slot 0.17%: all six functions of the file share `SF_` (was SFManager_SelectBestDevice)
 function:SF_Load	function	SF_Load	include/Gruntz/SF.h	1	ours			fits	88e2565c0d9a	proven	jump table, narrow slot 0.10%: all six functions of the file share `SF_` (was BuildSoundFontPath)
 function:SF_Term	function	SF_Term	include/Gruntz/SF.h	2	ours			fits	88e2565c0d9a	proven	jump table, narrow slot 0.10%: all six functions of the file share `SF_` (was CloseSoundFontDevice)
-file:SaveMgr.h	file	SaveMgr.h	include/Gruntz/SaveMgr.h	103	ours				ee6b82a7a0b4	keep	inferred: named after its class, which the jump table names (was SaveGame.h)
+file:SaveMgr.h	file	SaveMgr.h	include/Gruntz/SaveMgr.h	104	ours				ee6b82a7a0b4	keep	inferred: named after its class, which the jump table names (was SaveGame.h)
 class:CSaveMgr	class	CSaveMgr	include/Gruntz/SaveMgr.h	42	ours			fits	e680055b57ee	proven	jump table: destructor, Init(const char*), Term, Save(char*, int), and private Load, Encode, Decode
 enumerator:IDS_QUICKSAVING_GAME	enumerator	IDS_QUICKSAVING_GAME	include/Gruntz/SaveMgr.h	1	ours				1e41a2cb5f48	keep	the message the overlay shows while the game is written
 enumerator:IDS_SAVING_GAME	enumerator	IDS_SAVING_GAME	include/Gruntz/SaveMgr.h	4	ours				1e41a2cb5f48	keep	the message the overlay shows while the game is written
@@ -7495,7 +7495,7 @@ macro:SERIAL_READ_IMAGE_SET	macro	SERIAL_READ_IMAGE_SET	include/Gruntz/SerialWor
 macro:SERIAL_WRITE_ANIMATION	macro	SERIAL_WRITE_ANIMATION	include/Gruntz/SerialWorkerRefMacros.h	30	ours				f4222c301a8c	pending	
 macro:SERIAL_WRITE_FRAME	macro	SERIAL_WRITE_FRAME	include/Gruntz/SerialWorkerRefMacros.h	5	ours				f4222c301a8c	pending	
 macro:SERIAL_WRITE_IMAGE_SET	macro	SERIAL_WRITE_IMAGE_SET	include/Gruntz/SerialWorkerRefMacros.h	1	ours				f4222c301a8c	pending	
-file:SetList.h	file	SetList.h	include/Gruntz/SetList.h	34	ours				753db274c165	keep	renamed from SpawnList.h. done: SetList.h, after CSetList
+file:SetList.h	file	SetList.h	include/Gruntz/SetList.h	105	ours				753db274c165	keep	renamed from SpawnList.h. done: SetList.h, after CSetList
 class:CSetInfo	class	CSetInfo	include/Gruntz/SetList.h	28	ours			fits	d8b49e3974e9	proven	jump table: constructor (CString, unsigned long), destructor, and the members of both classes (was CResourceNameEntry)
 class:CSetList	class	CSetList	include/Gruntz/SetList.h	19	ours			fits	d8b49e3974e9	proven	jump table: destructor, RemoveAll, and three members that hold SetInfo in their names (was CResourceNameList)
 field:CSetInfo::m_data	field	CSetInfo::m_data	include/Gruntz/SetList.h	1	ours				c344f2da55e8	pending	
@@ -7679,7 +7679,7 @@ method:CSpotLight::Idle	method	CSpotLight::Idle	include/Gruntz/SpotLight.h	1	our
 method:CSpotLight::ProcessState	method	CSpotLight::ProcessState	include/Gruntz/SpotLight.h	0	ours			fits	ad3c21086b63	proven	jump table: 52 of 52 logics (was FireActivation)
 method:CSpotLight::Stop	method	CSpotLight::Stop	include/Gruntz/SpotLight.h	1	ours			fits	ad3c21086b63	keep	inferred: fits its narrow slot in the jump table (0.02%); its second state; the attributes file has SpotLightHazardStopTime (was UpdateHolding)
 file:Sprite.h	file	Sprite.h	include/Gruntz/Sprite.h	51	ours				01e66fbc0882	pending	
-file:SpriteRefTable.h	file	SpriteRefTable.h	include/Gruntz/SpriteRefTable.h	110	ours				18b2006554f2	pending	
+file:SpriteRefTable.h	file	SpriteRefTable.h	include/Gruntz/SpriteRefTable.h	111	ours				18b2006554f2	pending	
 class:CGruntPalette	class	CGruntPalette	include/Gruntz/SpriteRefTable.h	18	ours			not judged: no destructor or default constructor has a jump	0b790c189102	pending	
 class:CGruntPaletteTable	class	CGruntPaletteTable	include/Gruntz/SpriteRefTable.h	15	ours			not judged: no destructor or default constructor has a jump	0b790c189102	pending	
 field:CGruntPalette::m_cache	field	CGruntPalette::m_cache	include/Gruntz/SpriteRefTable.h	4	ours				6eed03e586c8	pending	
@@ -7714,7 +7714,7 @@ enumerator:SPRITE_STATE_MIRROR	enumerator	SPRITE_STATE_MIRROR	include/Gruntz/Spr
 enumerator:SPRITE_STATE_NONE	enumerator	SPRITE_STATE_NONE	include/Gruntz/SpriteStateFlags.h	3	ours				0ff5ee13f3ce	pending	
 enumerator:SPRITE_STATE_NO_DRAW	enumerator	SPRITE_STATE_NO_DRAW	include/Gruntz/SpriteStateFlags.h	5	editor	level-editor-labels.md			6bb554593e5c	auto:editor	
 typedef:SpriteStateFlags	typedef	SpriteStateFlags	include/Gruntz/SpriteStateFlags.h	5	ours				a642ad4a5483	pending	
-file:SpriteTeamColorVariant.h	file	SpriteTeamColorVariant.h	include/Gruntz/SpriteTeamColorVariant.h	110	ours				8747a2c7ab64	pending	
+file:SpriteTeamColorVariant.h	file	SpriteTeamColorVariant.h	include/Gruntz/SpriteTeamColorVariant.h	111	ours				8747a2c7ab64	pending	
 enum:SpriteTeamColorVariant	enum	SpriteTeamColorVariant	include/Gruntz/SpriteTeamColorVariant.h	3	ours				b326e932e057	pending	
 enumerator:SpriteTeamColorVariant::SPRITE_TEAM_COLOR_PRIMARY	enumerator	SpriteTeamColorVariant::SPRITE_TEAM_COLOR_PRIMARY	include/Gruntz/SpriteTeamColorVariant.h	2	ours				7bad4dcd2ef4	pending	
 enumerator:SpriteTeamColorVariant::SPRITE_TEAM_COLOR_SECONDARY	enumerator	SpriteTeamColorVariant::SPRITE_TEAM_COLOR_SECONDARY	include/Gruntz/SpriteTeamColorVariant.h	3	ours				7bad4dcd2ef4	pending	
@@ -7726,7 +7726,7 @@ enumerator:STAMINA_HALF	enumerator	STAMINA_HALF	include/Gruntz/StaminaPct.h	1	ou
 file:StartUpPrompt.h	file	StartUpPrompt.h	include/Gruntz/StartUpPrompt.h	6	ours				78c9cb6fe95b	keep	its one function
 function:StartUpPrompt	function	StartUpPrompt	include/Gruntz/StartUpPrompt.h	1	ours			out	f88e36200789	todo	says what it does; not the original (retail's jump table (gruntz verify thunk-order)), no name found
 global:g_spawnMode	global	g_spawnMode	include/Gruntz/StartUpPrompt.h	11	ours				75ebc8184ba9	keep	renamed from g_cdPromptResult. set by "Run in Spawn Mode?" (string 0x8021); the menu disables single player, hosting and the movies with it
-file:State.h	file	State.h	include/Gruntz/State.h	104	ours				bfea89f77edb	keep	after its class; the link order puts the unit where State stands
+file:State.h	file	State.h	include/Gruntz/State.h	105	ours				bfea89f77edb	keep	after its class; the link order puts the unit where State stands
 class:CState	class	CState	include/Gruntz/State.h	90	rtti	RTTI class CState		fits	5ed3afaf9107	auto:rtti	
 enumerator:CURSOR_SAVE_SIZE	enumerator	CURSOR_SAVE_SIZE	include/Gruntz/State.h	6	ours				ff8c91c5ef9d	pending	
 field:CState::m_cursorBufferIndex	field	CState::m_cursorBufferIndex	include/Gruntz/State.h	10	ours				af2086da2056	keep	says what the member holds
@@ -8048,8 +8048,8 @@ enumerator:StatusSampleMode::STATUS_SAMPLE_TOOL	enumerator	StatusSampleMode::STA
 enumerator:StatusSampleMode::STATUS_SAMPLE_TOY	enumerator	StatusSampleMode::STATUS_SAMPLE_TOY	include/Gruntz/StatusSampleMode.h	1	ours				e5e3f9a3ac45	pending	
 enumerator:StatusSampleMode::STATUS_SAMPLE_UNINITIALIZED	enumerator	StatusSampleMode::STATUS_SAMPLE_UNINITIALIZED	include/Gruntz/StatusSampleMode.h	1	ours				e5e3f9a3ac45	pending	
 file:Gruntz/StdAfx.h	file	StdAfx.h	include/Gruntz/StdAfx.h	128	ours				3f466a8ccecd	pending	
-file:String.h	file	String.h	include/Gruntz/String.h	111	ours				c5fb25db4a4e	pending	
-file:TargetSelectionKind.h	file	TargetSelectionKind.h	include/Gruntz/TargetSelectionKind.h	51	ours				262a41de9e6e	pending	
+file:String.h	file	String.h	include/Gruntz/String.h	112	ours				c5fb25db4a4e	pending	
+file:TargetSelectionKind.h	file	TargetSelectionKind.h	include/Gruntz/TargetSelectionKind.h	106	ours				262a41de9e6e	pending	
 enum:TargetSelectionKind	enum	TargetSelectionKind	include/Gruntz/TargetSelectionKind.h	2	ours				71de3b3e98db	pending	
 enumerator:TargetSelectionKind::TARGET_SELECTION_AUTO	enumerator	TargetSelectionKind::TARGET_SELECTION_AUTO	include/Gruntz/TargetSelectionKind.h	3	ours				cb323c37a6e3	pending	
 enumerator:TargetSelectionKind::TARGET_SELECTION_GRUNT	enumerator	TargetSelectionKind::TARGET_SELECTION_GRUNT	include/Gruntz/TargetSelectionKind.h	6	ours				cb323c37a6e3	pending	
@@ -8075,7 +8075,7 @@ method:CTeleporter::SetColor	method	CTeleporter::SetColor	include/Gruntz/Telepor
 method:CTeleporter::SetOpen	method	CTeleporter::SetOpen	include/Gruntz/Teleporter.h	2	ours			fits	a629fac319da	pending	
 file:TextBounds.h	file	TextBounds.h	include/Gruntz/TextBounds.h	1	ours				5139f6e518c2	keep	named for what it holds
 function:GetTextBounds	function	GetTextBounds	include/Gruntz/TextBounds.h	3	ours			not judged: no retail address	2f59ff37fa6a	keep	renamed from GET_TEXT_BOUNDS. done; an inline function gives the same bytes
-file:TileCollisionKind.h	file	TileCollisionKind.h	include/Gruntz/TileCollisionKind.h	126	ours				669cb8376069	pending	
+file:TileCollisionKind.h	file	TileCollisionKind.h	include/Gruntz/TileCollisionKind.h	127	ours				669cb8376069	pending	
 enum:TileCollisionKind	enum	TileCollisionKind	include/Gruntz/TileCollisionKind.h	52	ours				9b6db4b246bc	pending	
 enumerator:TileCollisionKind::TILEKIND_AI_PATH_BLOCKER	enumerator	TileCollisionKind::TILEKIND_AI_PATH_BLOCKER	include/Gruntz/TileCollisionKind.h	2	ours				2ed4e398de7b	pending	
 enumerator:TileCollisionKind::TILEKIND_ARROW_CURRENT	enumerator	TileCollisionKind::TILEKIND_ARROW_CURRENT	include/Gruntz/TileCollisionKind.h	3	ours				2ed4e398de7b	pending	
@@ -8152,7 +8152,7 @@ file:TileCoordMacros.h	file	TileCoordMacros.h	include/Gruntz/TileCoordMacros.h	5
 macro:DECLARE_TILE_CENTER_PIXEL_PAIR	macro	DECLARE_TILE_CENTER_PIXEL_PAIR	include/Gruntz/TileCoordMacros.h	6	ours				5bfa16c224f5	keep	says what it expands to
 macro:DECLARE_TILE_CENTER_PIXEL_PAIR_Y_FIRST	macro	DECLARE_TILE_CENTER_PIXEL_PAIR_Y_FIRST	include/Gruntz/TileCoordMacros.h	0	ours				5bfa16c224f5	keep	one user stores y first in retail
 macro:SET_TILE_CENTER_PIXEL_PAIR	macro	SET_TILE_CENTER_PIXEL_PAIR	include/Gruntz/TileCoordMacros.h	4	ours				5bfa16c224f5	keep	says what it expands to
-file:TileImageSet.h	file	TileImageSet.h	include/Gruntz/TileImageSet.h	120	ours				08718484d44e	keep	CTileImageSet, the base that CGameLevel's inline members use; the derived classes stand behind CGameLevel
+file:TileImageSet.h	file	TileImageSet.h	include/Gruntz/TileImageSet.h	121	ours				08718484d44e	keep	CTileImageSet, the base that CGameLevel's inline members use; the derived classes stand behind CGameLevel
 class:CTileImageSet	class	CTileImageSet	include/Gruntz/TileImageSet.h	14	ours			not judged: no destructor or default constructor has a jump	38594b9750f2	pending	
 enumerator:TILE_IMAGESET_DOUBLE	enumerator	TILE_IMAGESET_DOUBLE	include/Gruntz/TileImageSet.h	2	editor	level-editor-labels.md			c3e61d45bfa5	auto:editor	
 enumerator:TILE_IMAGESET_MASK	enumerator	TILE_IMAGESET_MASK	include/Gruntz/TileImageSet.h	2	editor	level-editor-labels.md			c3e61d45bfa5	auto:editor	
@@ -8183,7 +8183,7 @@ method:CGiantRock::GetUserClassType	method	CGiantRock::GetUserClassType	include/
 method:CTileSecretTrigger::GetUserClassType	method	CTileSecretTrigger::GetUserClassType	include/Gruntz/TileTrigger.h	0	ours			fits	df318fdc19ab	proven	jump table: 70 of 70 (was GetTypeTag)
 file:TileTriggerErrorMacros.h	file	TileTriggerErrorMacros.h	include/Gruntz/TileTriggerErrorMacros.h	1	ours				98b0c2e9da57	keep	names what the file holds
 macro:REPORT_TILE_TRIGGER_ERROR	macro	REPORT_TILE_TRIGGER_ERROR	include/Gruntz/TileTriggerErrorMacros.h	20	ours				298ee099f081	keep	names what it expands to
-file:TileTriggerLogic.h	file	TileTriggerLogic.h	include/Gruntz/TileTriggerLogic.h	103	ours				5eacbfa6114e	keep	CTileTriggerLogic and its derived logics
+file:TileTriggerLogic.h	file	TileTriggerLogic.h	include/Gruntz/TileTriggerLogic.h	104	ours				5eacbfa6114e	keep	CTileTriggerLogic and its derived logics
 class:CCoveredPowerupLogic	class	CCoveredPowerupLogic	include/Gruntz/TileTriggerLogic.h	10	rtti	RTTI class CCoveredPowerupLogic		fits	a03a4fa584d8	auto:rtti	
 class:CGiantRockLogic	class	CGiantRockLogic	include/Gruntz/TileTriggerLogic.h	21	rtti	RTTI class CGiantRockLogic		fits	a03a4fa584d8	auto:rtti	
 class:CTileSecretTriggerLogic	class	CTileSecretTriggerLogic	include/Gruntz/TileTriggerLogic.h	4	rtti	RTTI class CTileSecretTriggerLogic		fits	a03a4fa584d8	auto:rtti	
@@ -8353,7 +8353,7 @@ method:CTimeBomb::BuildStateMap	method	CTimeBomb::BuildStateMap	include/Gruntz/T
 method:CTimeBomb::GetUserClassType	method	CTimeBomb::GetUserClassType	include/Gruntz/TimeBomb.h	0	ours			fits	1793e27b09a5	proven	jump table: 70 of 70 (was GetTypeTag)
 method:CTimeBomb::Idle	method	CTimeBomb::Idle	include/Gruntz/TimeBomb.h	1	ours			fits	1793e27b09a5	proven	jump table: state "A", as the third list says (was UpdateCountdown)
 method:CTimeBomb::ProcessState	method	CTimeBomb::ProcessState	include/Gruntz/TimeBomb.h	0	ours			fits	1793e27b09a5	proven	jump table: 52 of 52 logics (was FireActivation)
-file:Timer.h	file	Timer.h	include/Gruntz/Timer.h	109	ours				5527a97ebf9c	keep	Timer.h holds CTimer (was ClockInterval.h); CLevelTimer stands in LevelTimer.h
+file:Timer.h	file	Timer.h	include/Gruntz/Timer.h	110	ours				5527a97ebf9c	keep	Timer.h holds CTimer (was ClockInterval.h); CLevelTimer stands in LevelTimer.h
 class:CTimer	class	CTimer	include/Gruntz/Timer.h	60	ours			not judged: no destructor or default constructor has a jump	96dd5cf9476b	keep	inferred: jump table, one Archive slot (likely)
 field:CTimer::m_interval	field	CTimer::m_interval	include/Gruntz/Timer.h	19	ours				5951b7b3c29b	keep	g_scrollPace is a CTimer now; the field keeps its name
 field:CTimer::m_intervalHi	field	CTimer::m_intervalHi	include/Gruntz/Timer.h	4	ours				5951b7b3c29b	pending	
@@ -8420,7 +8420,7 @@ method:CToyPeek::Idle	method	CToyPeek::Idle	include/Gruntz/ToyPeek.h	1	ours			fi
 method:CToyPeek::ProcessState	method	CToyPeek::ProcessState	include/Gruntz/ToyPeek.h	0	ours			fits	90d7992a156c	proven	jump table: 52 of 52 logics (was FireActivation)
 file:TraitorMode.h	file	TraitorMode.h	include/Gruntz/TraitorMode.h	23	ours				b092b45ea2ed	keep	declares g_traitorMode
 global:g_traitorMode	global	g_traitorMode	include/Gruntz/TraitorMode.h	12	ours				75965b96beab	proven	the cheat toggle shows "Traitor Mode" for it (GruntzMgrCmd.cpp)
-file:TriggerGridDimensions.h	file	TriggerGridDimensions.h	include/Gruntz/TriggerGridDimensions.h	56	ours				1bd73bd91522	pending	
+file:TriggerGridDimensions.h	file	TriggerGridDimensions.h	include/Gruntz/TriggerGridDimensions.h	108	ours				1bd73bd91522	pending	
 enumerator:TM_UNITS_PER_PLAYER	enumerator	TM_UNITS_PER_PLAYER	include/Gruntz/TriggerGridDimensions.h	77	ours				ddb609283211	pending	
 file:TriggerMgr.h	file	TriggerMgr.h	include/Gruntz/TriggerMgr.h	12	ours				c7ca242e56c3	keep	inferred: named after its class, which the jump table names (was TileTriggerContainer.h)
 class:CTriggerMgr	class	CTriggerMgr	include/Gruntz/TriggerMgr.h	49	ours			fits	ea6c830f951d	proven	jump table: destructor, Init, Term, Update, Archive, Save, Load, RemoveAll and 8 members
@@ -8763,7 +8763,7 @@ enumerator:VOICE_WARLORDZSINGLEPLAYER_IDLE3	enumerator	VOICE_WARLORDZSINGLEPLAYE
 enumerator:VOICE_WARLORDZSINGLEPLAYER_IDLE4	enumerator	VOICE_WARLORDZSINGLEPLAYER_IDLE4	include/Gruntz/VoiceGroupId.h	0	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
 enumerator:VOICE_WARLORDZSINGLEPLAYER_JOY	enumerator	VOICE_WARLORDZSINGLEPLAYER_JOY	include/Gruntz/VoiceGroupId.h	1	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
 enumerator:VOICE_WARLORDZSINGLEPLAYER_PANIC	enumerator	VOICE_WARLORDZSINGLEPLAYER_PANIC	include/Gruntz/VoiceGroupId.h	2	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
-file:VoiceMgr.h	file	VoiceMgr.h	include/Gruntz/VoiceMgr.h	33	ours				3d25676c23f3	keep	inferred: named after its class, which the jump table names (was VoiceManager.h)
+file:VoiceMgr.h	file	VoiceMgr.h	include/Gruntz/VoiceMgr.h	104	ours				3d25676c23f3	keep	inferred: named after its class, which the jump table names (was VoiceManager.h)
 class:CVoiceMgr	class	CVoiceMgr	include/Gruntz/VoiceMgr.h	22	ours			fits	256defc07d6f	proven	jump table: destructor, Init(CGruntzMgr*), Term, Reset and five more
 enumerator:VOICES_BABYWALKER	enumerator	VOICES_BABYWALKER	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
 enumerator:VOICES_BEACHBALL	enumerator	VOICES_BEACHBALL	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
@@ -8895,7 +8895,7 @@ enumerator:WarpLetter::WARPLETTER_A	enumerator	WarpLetter::WARPLETTER_A	include/
 enumerator:WarpLetter::WARPLETTER_P	enumerator	WarpLetter::WARPLETTER_P	include/Gruntz/WarpLetter.h	1	ours				a1fb1d47ace1	keep	the letter itself
 enumerator:WarpLetter::WARPLETTER_R	enumerator	WarpLetter::WARPLETTER_R	include/Gruntz/WarpLetter.h	1	ours				a1fb1d47ace1	keep	the letter itself
 enumerator:WarpLetter::WARPLETTER_W	enumerator	WarpLetter::WARPLETTER_W	include/Gruntz/WarpLetter.h	1	ours				a1fb1d47ace1	keep	the letter itself
-file:WarpStoneFragment.h	file	WarpStoneFragment.h	include/Gruntz/WarpStoneFragment.h	55	ours				e4447fdc713a	pending	
+file:WarpStoneFragment.h	file	WarpStoneFragment.h	include/Gruntz/WarpStoneFragment.h	107	ours				e4447fdc713a	pending	
 enum:WarpStoneFragment	enum	WarpStoneFragment	include/Gruntz/WarpStoneFragment.h	7	ours				e5e701fd18e6	pending	
 enumerator:WarpStoneFragment::WARPSTONE_FRAGMENT_FIRST	enumerator	WarpStoneFragment::WARPSTONE_FRAGMENT_FIRST	include/Gruntz/WarpStoneFragment.h	2	ours				927c62ecd0d0	pending	
 enumerator:WarpStoneFragment::WARPSTONE_FRAGMENT_FOURTH	enumerator	WarpStoneFragment::WARPSTONE_FRAGMENT_FOURTH	include/Gruntz/WarpStoneFragment.h	3	ours				927c62ecd0d0	pending	
@@ -8921,7 +8921,7 @@ global:g_hInstance	global	g_hInstance	include/Gruntz/WinMain.h	6	ours				ae81f08
 global:g_versionMajor	global	g_versionMajor	include/Gruntz/WinMain.h	3	ours				ae81f083c213	pending	
 global:g_versionMid	global	g_versionMid	include/Gruntz/WinMain.h	3	ours				ae81f083c213	pending	
 global:g_versionMinor	global	g_versionMinor	include/Gruntz/WinMain.h	3	ours				ae81f083c213	pending	
-file:WorldMgr.h	file	WorldMgr.h	include/Gruntz/WorldMgr.h	117	ours				9e9e4564c84f	keep	named for its class, as Monolith names its files
+file:WorldMgr.h	file	WorldMgr.h	include/Gruntz/WorldMgr.h	118	ours				9e9e4564c84f	keep	named for its class, as Monolith names its files
 class:CWorldMgr	class	CWorldMgr	include/Gruntz/WorldMgr.h	125	ours			not judged: no destructor or default constructor has a jump	b069a76ecba3	proven	jump table: ActivateObjects (0.10%) and DeactivateObjects (0.05%), a pair in plain words, fit their narrow slots with this class
 enumerator:LEVEL_EXTENDED_PLANE_COUNT	enumerator	LEVEL_EXTENDED_PLANE_COUNT	include/Gruntz/WorldMgr.h	1	ours				92c352f7f369	keep	fewer than four planes means no extended planes to read
 field:CWorldMgr::m_checksum	field	CWorldMgr::m_checksum	include/Gruntz/WorldMgr.h	2	ours				6585a813fa13	keep	renamed from CGameLevel::m_checksum. the checksum word of the loaded WWD header
@@ -9512,7 +9512,7 @@ method:CVirtBaseListItem::Prev	method	CVirtBaseListItem::Prev	include/Lith/virtl
 method:CVirtBaseListItem::VirtualFoo	method	CVirtBaseListItem::VirtualFoo	include/Lith/virtlist.h	0	lineage	avp2-lith-virtlist-h		not judged: no retail address	9cc11f3ecb96	auto:lineage	
 file:MakeRect.h	file	MakeRect.h	include/MakeRect.h	27	ours				53ff30612859	pending	
 function:MakeRect	function	MakeRect	include/MakeRect.h	0	ours			not judged: no retail address	19a2f3ef0b6a	pending	
-file:Midi.h	file	Midi.h	include/MidiMgr/Midi.h	105	ours				fcd7561a4676	proven	the Gruntz launcher's debug build quotes C:\Proj\midimgr\Midi.cpp and MidiMgr.cpp
+file:Midi.h	file	Midi.h	include/MidiMgr/Midi.h	106	ours				fcd7561a4676	proven	the Gruntz launcher's debug build quotes C:\Proj\midimgr\Midi.cpp and MidiMgr.cpp
 class:CMidi	class	CMidi	include/MidiMgr/Midi.h	40	asset-key	"MIDI"		not judged: no destructor or default constructor has a jump	9dc41f01aceb	keep	renamed from MidiSequence. cross-file: CreditsState.cpp, GruntzMgr.cpp, Play.h. Inferred: Midi.cpp holds the class as Dib.cpp holds CDib and MidiMgr.cpp CMidiMgr
 field:CMidi::m_looping	field	CMidi::m_looping	include/MidiMgr/Midi.h	7	ours				1c0734bd1196	keep	renamed from MidiSequence::m_looping. read with every reader and writer in the library; the name fits
 field:CMidi::m_name	field	CMidi::m_name	include/MidiMgr/Midi.h	4	ours				1c0734bd1196	keep	renamed from MidiSequence::m_name. read with every reader and writer in the library; the name fits
@@ -9542,7 +9542,7 @@ method:CMidi::SetVolumePercent	method	CMidi::SetVolumePercent	include/MidiMgr/Mi
 method:CMidi::Term	method	CMidi::Term	include/MidiMgr/Midi.h	1	ours			not judged: library object	9b17ea553976	keep	renamed from MidiSequence::Term. renamed from MidiSequence::Unload. done; inferred: CDib and CDibMgr end with Term, called from their destructors
 typedef:HMDIDRIVER	typedef	HMDIDRIVER	include/MidiMgr/Midi.h	1	ours				5a5c93222e03	keep	renamed from MidiDriverHandle. done; the SDK's name in mss.h
 typedef:HSEQUENCE	typedef	HSEQUENCE	include/MidiMgr/Midi.h	1	ours				5a5c93222e03	proven	the SDK's name in mss.h
-file:MidiMgr.h	file	MidiMgr.h	include/MidiMgr/MidiMgr.h	104	ours				6fbe7577521c	proven	the Gruntz launcher's debug build quotes C:\Proj\midimgr\Midi.cpp and MidiMgr.cpp
+file:MidiMgr.h	file	MidiMgr.h	include/MidiMgr/MidiMgr.h	105	ours				6fbe7577521c	proven	the Gruntz launcher's debug build quotes C:\Proj\midimgr\Midi.cpp and MidiMgr.cpp
 class:CMidiMgr	class	CMidiMgr	include/MidiMgr/MidiMgr.h	23	ours			fits	cfb6df407819	keep	inferred: jump table, the destructor fits, and the pattern of every other manager
 field:CMidiMgr::m_currentSequence	field	CMidiMgr::m_currentSequence	include/MidiMgr/MidiMgr.h	41	ours				9182d1cb968b	keep	read with every reader and writer in the library; the name fits
 field:CMidiMgr::m_instanceHandle	field	CMidiMgr::m_instanceHandle	include/MidiMgr/MidiMgr.h	1	ours				9182d1cb968b	keep	read with every reader and writer in the library; the name fits
@@ -10118,7 +10118,7 @@ enumerator:BITARRAY_BIT_MASK	enumerator	BITARRAY_BIT_MASK	include/Utils/BitArray
 enumerator:BITARRAY_WORD_SHIFT	enumerator	BITARRAY_WORD_SHIFT	include/Utils/BitArrayWord.h	11	ours				5615948e6c1e	todo	delete: the surviving ztools.h writes n >> 5 (proposals)
 enumerator:UPB	enumerator	UPB	include/Utils/BitArrayWord.h	11	ours				5615948e6c1e	keep	renamed from BITARRAY_WORD_BITS. surviving ztools.h: const int UB = 8*sizeof(unsigned), UPB = 8*sizeof(unsigned *). Cross-file: BitSet.h and src/ZTools use it (proposals)
 file:DebugTiming.h	file	DebugTiming.h	include/Utils/DebugTiming.h	2	ours				fb95e7c31c77	keep	one declaration, for WinMain, Multi, Play and State
-file:FreeNodePool.h	file	FreeNodePool.h	include/Utils/FreeNodePool.h	107	ours				a2acc8b7d788	pending	
+file:FreeNodePool.h	file	FreeNodePool.h	include/Utils/FreeNodePool.h	108	ours				a2acc8b7d788	pending	
 class:FreeNodePool	class	FreeNodePool	include/Utils/FreeNodePool.h	6	ours			not judged: no destructor or default constructor has a jump	3abda2740bf6	pending	
 field:FreeNodePool::Node::m_next	field	FreeNodePool::Node::m_next	include/Utils/FreeNodePool.h	0	ours				468c99c6d8e4	pending	
 field:FreeNodePool::Node::m_value	field	FreeNodePool::Node::m_value	include/Utils/FreeNodePool.h	0	ours				468c99c6d8e4	pending	
@@ -10694,7 +10694,7 @@ method:CAniFrameRecord::PlayCueAt	method	CAniFrameRecord::PlayCueAt	include/Wwd/
 method:CAniFrameRecord::ResolveSoundCues	method	CAniFrameRecord::ResolveSoundCues	include/Wwd/AniFrameRecord.h	1	ours			not judged: library object	1a61c959201b	keep	ours: looks the named cues up in the sound manager
 typedef:AniRecordFlags	typedef	AniRecordFlags	include/Wwd/AniFrameRecord.h	0	ours				6fa80f2175c3	keep	ours: flag word of a record
 file:AniInline.h	file	AniInline.h	include/Wwd/AniInline.h	13	ours				f82a7dde5844	keep	renamed from AniElementInline.h. done: AniInline.h
-file:AnimationEventCode.h	file	AnimationEventCode.h	include/Wwd/AnimationEventCode.h	52	ours				8ae118c9f088	keep	renamed from WwdAniDrawValue.h. done: AnimationEventCode.h
+file:AnimationEventCode.h	file	AnimationEventCode.h	include/Wwd/AnimationEventCode.h	106	ours				8ae118c9f088	keep	renamed from WwdAniDrawValue.h. done: AnimationEventCode.h
 enum:AnimationEventCode	enum	AnimationEventCode	include/Wwd/AnimationEventCode.h	4	ours				6539251616d3	keep	our name; no native witness, fits its uses
 enumerator:AnimationEventCode::ANIM_EVENT_EFFECT_FRAME	enumerator	AnimationEventCode::ANIM_EVENT_EFFECT_FRAME	include/Wwd/AnimationEventCode.h	5	ours				5e2d336cccaa	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:AnimationEventCode::ANIM_EVENT_KEY_FRAME	enumerator	AnimationEventCode::ANIM_EVENT_KEY_FRAME	include/Wwd/AnimationEventCode.h	6	ours				5e2d336cccaa	keep	renamed from AnimationEventCode::ANIM_EVENT_COMPLETE. cross-file: the demo's .INA files set 1 on the last frame of idle, walk and toy loops, but in the middle of every DEATH and ENTRANCEZ animation
@@ -10807,7 +10807,7 @@ method:CPageMgr::Term	method	CPageMgr::Term	include/Wwd/PageMgr.h	1	ours			not j
 method:CPageMgr::UnloadOverlay	method	CPageMgr::UnloadOverlay	include/Wwd/PageMgr.h	0	ours			not judged: library object	d9da2b2c3b68	keep	renamed from CDisplayBuffers::UnloadOverlay. does what it says; read with every caller
 file:PageMgrInline.h	file	PageMgrInline.h	include/Wwd/PageMgrInline.h	2	ours				68d0345fcf89	pending	
 function:FlipFrontAndRestoreOverlay	function	FlipFrontAndRestoreOverlay	include/Wwd/PageMgrInline.h	3	ours			not judged: no retail address	6922b48d7fa6	pending	reopened (was rename:FlipPages; changed: owner) proposal: an inline member of CDisplayBuffers; the overlay is copied to the back buffer, not restored
-file:Plane.h	file	Plane.h	include/Wwd/Plane.h	119	ours				9457efe25933	keep	named for its class, as Monolith names its files
+file:Plane.h	file	Plane.h	include/Wwd/Plane.h	120	ours				9457efe25933	keep	named for its class, as Monolith names its files
 class:CPlane	class	CPlane	include/Wwd/Plane.h	101	ours			not judged: no destructor or default constructor has a jump	d06b69883855	proven	jump table: SetValue (0.10%), GetValue (0.10%) and Align (0.02%) fit their narrow slots with this class, plain names all three; the level editors say Plane
 field:CPlane::m_fillFx	field	CPlane::m_fillFx	include/Wwd/Plane.h	15	ours				81bd1575a655	pending	
 field:CPlane::m_imageSets	field	CPlane::m_imageSets	include/Wwd/Plane.h	4	ours				81bd1575a655	pending	
@@ -11019,7 +11019,7 @@ enumerator:WwdAnimStepMode::WWDSTEP_LAST	enumerator	WwdAnimStepMode::WWDSTEP_LAS
 enumerator:WwdAnimStepMode::WWDSTEP_NEXT	enumerator	WwdAnimStepMode::WWDSTEP_NEXT	include/Wwd/WwdAnimStepMode.h	1	ours				d9cc89ebd842	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:WwdAnimStepMode::WWDSTEP_PREV	enumerator	WwdAnimStepMode::WWDSTEP_PREV	include/Wwd/WwdAnimStepMode.h	1	ours				d9cc89ebd842	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:WwdAnimStepMode::WWDSTEP_SET	enumerator	WwdAnimStepMode::WWDSTEP_SET	include/Wwd/WwdAnimStepMode.h	1	ours				d9cc89ebd842	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
-file:WwdFile.h	file	WwdFile.h	include/Wwd/WwdFile.h	117	ours				df0e9c3834a9	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+file:WwdFile.h	file	WwdFile.h	include/Wwd/WwdFile.h	118	ours				df0e9c3834a9	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
 class:WwdFile	class	WwdFile	include/Wwd/WwdFile.h	4	ours			not judged: no destructor or default constructor has a jump	6c8a0120e575	todo	two static functions grouped as a class; defined outside the lane
 enumerator:WWD_PLANE_HEADER_SIZE	enumerator	WWD_PLANE_HEADER_SIZE	include/Wwd/WwdFile.h	1	ours				8e19a0e9f35d	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 field:PlaneObjectRecord::m_addFlags	field	PlaneObjectRecord::m_addFlags	include/Wwd/WwdFile.h	0	ours				a9cadab16f97	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
@@ -11127,7 +11127,7 @@ struct:WwdHeader	struct	WwdHeader	include/Wwd/WwdFile.h	26	ours			not judged: no
 struct:WwdPlaneHeader	struct	WwdPlaneHeader	include/Wwd/WwdFile.h	6	ours			not judged: no destructor or default constructor has a jump	0c9325b1e340	keep	our name; no native witness, fits its uses
 struct:WwdTileDescTable	struct	WwdTileDescTable	include/Wwd/WwdFile.h	4	ours			not judged: no destructor or default constructor has a jump	0c9325b1e340	keep	our name; no native witness, fits its uses
 typedef:Bytef	typedef	Bytef	include/Wwd/WwdFile.h	4	ours				816d720f1d10	todo	hand-rolled zlib type (u8); include <zlib.h> instead; note zlib uLong is unsigned long, ours is u32 (cross-file: GameLevel.h uses Bytef)
-file:WwdFlags.h	file	WwdFlags.h	include/Wwd/WwdFlags.h	117	ours				cfc8ac139a42	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+file:WwdFlags.h	file	WwdFlags.h	include/Wwd/WwdFlags.h	118	ours				cfc8ac139a42	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
 enumerator:WWD_FLAG_COMPRESS	enumerator	WWD_FLAG_COMPRESS	include/Wwd/WwdFlags.h	2	editor	level-editor-labels.md			f0a3c40193c6	auto:editor	
 enumerator:WWD_FLAG_USE_Z_COORDS	enumerator	WWD_FLAG_USE_Z_COORDS	include/Wwd/WwdFlags.h	1	editor	level-editor-labels.md			f0a3c40193c6	auto:editor	
 typedef:WwdFlags	typedef	WwdFlags	include/Wwd/WwdFlags.h	0	ours				e824745f3c37	keep	our name; no native witness, fits its uses
@@ -11176,7 +11176,7 @@ enumerator:WWD_OBJECT_TYPE_SHOT	enumerator	WWD_OBJECT_TYPE_SHOT	include/Wwd/WwdO
 enumerator:WWD_OBJECT_TYPE_SPECIAL	enumerator	WWD_OBJECT_TYPE_SPECIAL	include/Wwd/WwdObjectType.h	3	editor	level-editor-labels.md			e25dbaacce70	auto:editor	
 enumerator:WWD_OBJECT_TYPE_USER_1	enumerator	WWD_OBJECT_TYPE_USER_1	include/Wwd/WwdObjectType.h	2	editor	level-editor-labels.md			e25dbaacce70	auto:editor	
 typedef:WwdObjectType	typedef	WwdObjectType	include/Wwd/WwdObjectType.h	13	ours				fa168092bfb2	keep	our name; no native witness, fits its uses
-file:WwdPlaneFlags.h	file	WwdPlaneFlags.h	include/Wwd/WwdPlaneFlags.h	119	ours				0c79e753a233	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
+file:WwdPlaneFlags.h	file	WwdPlaneFlags.h	include/Wwd/WwdPlaneFlags.h	120	ours				0c79e753a233	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
 enumerator:WWD_PLANE_FLAG_AUTO_TILE_SIZE	enumerator	WWD_PLANE_FLAG_AUTO_TILE_SIZE	include/Wwd/WwdPlaneFlags.h	1	editor	level-editor-labels.md			c5fd12e3579e	auto:editor	
 enumerator:WWD_PLANE_FLAG_MAIN_PLANE	enumerator	WWD_PLANE_FLAG_MAIN_PLANE	include/Wwd/WwdPlaneFlags.h	8	editor	level-editor-labels.md			c5fd12e3579e	auto:editor	
 enumerator:WWD_PLANE_FLAG_NO_DRAW	enumerator	WWD_PLANE_FLAG_NO_DRAW	include/Wwd/WwdPlaneFlags.h	7	editor	level-editor-labels.md			c5fd12e3579e	auto:editor	
@@ -11226,7 +11226,7 @@ method:CWwdSpatialMgr::SetLargeRegionSize	method	CWwdSpatialMgr::SetLargeRegionS
 method:CWwdSpatialMgr::SetSmallRegionSize	method	CWwdSpatialMgr::SetSmallRegionSize	include/Wwd/WwdSpatialMgr.h	2	ours			not judged: no retail address	1623de110203	pending	
 struct:CWwdSpatialMgr	struct	CWwdSpatialMgr	include/Wwd/WwdSpatialMgr.h	20	ours			not judged: no destructor or default constructor has a jump	af5f675dd8ee	keep	our name; no native witness, fits its uses
 file:WwdSpatialMgrInline.h	file	WwdSpatialMgrInline.h	include/Wwd/WwdSpatialMgrInline.h	1	ours				ac4760697eaa	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
-file:WwdTileHandle.h	file	WwdTileHandle.h	include/Wwd/WwdTileHandle.h	117	ours				c8402e6b8633	keep	the special values of a tile handle
+file:WwdTileHandle.h	file	WwdTileHandle.h	include/Wwd/WwdTileHandle.h	118	ours				c8402e6b8633	keep	the special values of a tile handle
 enumerator:WWD_TILE_FILLED	enumerator	WWD_TILE_FILLED	include/Wwd/WwdTileHandle.h	14	editor	level-editor-labels.md			bb7ed7aad885	auto:editor	
 enumerator:WWD_TILE_IMAGE_SET_INDEX_MASK	enumerator	WWD_TILE_IMAGE_SET_INDEX_MASK	include/Wwd/WwdTileHandle.h	13	ours				8243c0639f75	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 file:BitSet.h	file	BitSet.h	include/ZTools/BitSet.h	142	ours				9b130c2e0d5b	pending	
