@@ -136,8 +136,6 @@
 #include <stdio.h>
 #include <string.h>
 
-class CImage;
-
 GZ_ENUM_BEGIN(ToolCursorId)
     CURSOR_POINTER = 0,
     CURSOR_CHIP_FIRST = 1,
@@ -226,9 +224,8 @@ DATA(0x00212fc0)
 char* g_difficultyNames[] = {"Easy", "Normal", "Hard"};
 
 DATA(0x0024c020)
-char g_customLevelText[0x200];
+char g_customLevelText[512];
 
-// @early-stop
 RVA(0x000c7ec0, 0x5f5)
 i32 CPlay::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     if (gameManager == NULL) {
@@ -706,7 +703,6 @@ void CPlay::UpdateWorldFrame() {
     m_statusBar->Update(g_frameDelta);
 }
 
-// @early-stop
 RVA(0x000c9cc0, 0x12e)
 i32 CPlay::UpdateWorldFixedSteps() {
     u32 savedNow = g_lastNow;
@@ -1528,7 +1524,6 @@ i32 CPlay::OnRestore() {
     return 1;
 }
 
-// @early-stop
 RVA(0x000cba10, 0xb0)
 i32 CPlay::OnRebuild() {
     if (IsValid() == 0) {
@@ -2149,7 +2144,7 @@ i32 CPlay::OnKeyDown(i32 vk, long lparam) {
     if (m_gruntPlacementActive != false) {
         m_gruntPlacementActive = false;
         m_statusBar->FinishGruntPlacement(false);
-        SelectCursor(0);
+        SelectCursor(IDX(CURSOR_POINTER));
         if (vk == VK_INSERT) {
             return 1;
         }
@@ -2165,11 +2160,11 @@ i32 CPlay::OnKeyDown(i32 vk, long lparam) {
         m_pickupPlacementActive = false;
         if (vk == VK_DELETE || vk == VK_DECIMAL) {
             m_statusBar->ShredItem(pickup);
-            SelectCursor(0);
+            SelectCursor(IDX(CURSOR_POINTER));
             return 1;
         }
         m_statusBar->FinishResourcePlacement(0, pickup);
-        SelectCursor(0);
+        SelectCursor(IDX(CURSOR_POINTER));
         if (column == 0) {
             if (row == RESOURCE_ROW_TOP) {
                 if (vk == VK_NUMLOCK) {
@@ -2228,7 +2223,7 @@ i32 CPlay::OnKeyDown(i32 vk, long lparam) {
     }
 
     g_gameReg->GetTriggerMgr()->m_targetingCursorId = 0;
-    SetCursor(0, false);
+    SetCursor(IDX(CURSOR_POINTER), false);
     if (m_statusBar->m_gameplayControlsDisabled != false) {
         return 1;
     }
@@ -2360,7 +2355,7 @@ i32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
             }
             m_gruntPlacementActive = false;
             m_statusBar->FinishGruntPlacement(placed);
-            SelectCursor(0);
+            SelectCursor(IDX(CURSOR_POINTER));
             return 1;
         }
 
@@ -2368,7 +2363,7 @@ i32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
             if (::PtInRect(m_statusBar->GetBarRect(), x, y)) {
                 if (m_statusBar->TryDiscardSelectedResourceAt(x, y, m_selectedCursorId)) {
                     m_pickupPlacementActive = false;
-                    SelectCursor(0);
+                    SelectCursor(IDX(CURSOR_POINTER));
                     return 1;
                 }
             } else {
@@ -2422,7 +2417,7 @@ i32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
             }
             m_pickupPlacementActive = false;
             m_statusBar->FinishResourcePlacement(0, m_selectedCursorId);
-            SelectCursor(0);
+            SelectCursor(IDX(CURSOR_POINTER));
             return 1;
         }
     } else {
@@ -2479,7 +2474,7 @@ i32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
                     ->HandleTargetSelection(tileX, tileY, 0, 0, false, TARGET_SELECTION_TOY, true);
             }
             g_gameReg->GetTriggerMgr()->m_targetingCursorId = 0;
-            SetCursor(0, false);
+            SetCursor(IDX(CURSOR_POINTER), false);
             m_selectionAnchorX = x;
             m_selectionAnchorY = y;
             m_selectionRect.left = x;
@@ -2500,7 +2495,7 @@ i32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
                     ->PlayVoice(selected, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
             }
         }
-        SetCursor(0, false);
+        SetCursor(IDX(CURSOR_POINTER), false);
         i32 tab = m_statusBar->HitTestSideTabs(x, y);
         if (tab != -1) {
             m_statusBar->SelectUnitAndCenterCamera(tab, 0);
@@ -2565,7 +2560,6 @@ i32 CPlay::OnLButtonUp(u16 keyFlags, i32 x, i32 y) {
     return 1;
 }
 
-// @early-stop
 RVA(0x000ce660, 0x362)
 i32 CPlay::OnLButtonDblClick(u16 keyFlags, i32 x, i32 y) {
     if (m_inputBlocked != false || m_statusBar == NULL) {
@@ -3150,7 +3144,6 @@ void CPlay::DrawChatMessages(HDC dc) {
     m_mgr->ChatLog()->DrawMessages(8, dc, &viewport, DT_WORDBREAK);
 }
 
-// @early-stop
 RVA(0x000d0120, 0x65c)
 i32 CPlay::SetCursor(i32 cursorId, b32 targetValid) {
     if (m_cursorId == cursorId && targetValid == m_cursorTargetValid) {
@@ -4201,7 +4194,7 @@ i32 CPlay::ExecuteCommand(
             if (playerIndex == g_curPlayer) {
                 m_pickupPlacementActive = false;
                 m_statusBar->FinishResourcePlacement(consumed, m_selectedCursorId);
-                SelectCursor(0);
+                SelectCursor(IDX(CURSOR_POINTER));
             }
             return taken;
         }
@@ -4284,7 +4277,7 @@ b32 CPlay::AddGruntz() {
     return true;
 }
 
-// @early-stop: Register and stack lifetimes remain after call, CFG, and EH closure.
+// @early-stop
 RVA(0x000d2dd0, 0x1e40)
 i32 CPlay::ValidateLevelTiles() {
     i32 guardPointCounts[PLAYER_SLOT_COUNT];
@@ -4886,7 +4879,6 @@ i32 CLevelPlane::GetTileHandle(i32 tileX, i32 tileY) {
     return m_tileHandles[m_tileRowOffsets[tileY] + tileX];
 }
 
-// @early-stop
 RVA(0x000d53d0, 0x466)
 i32 CPlay::BuildRockAndCoveredPowerupLogics() {
     CObList* objects = m_world->ChildGroup()->GetList();
@@ -6100,7 +6092,6 @@ i32 CPlay::ShrinkView(i32 step) {
     return 1;
 }
 
-// @early-stop
 RVA(0x000d8ed0, 0x128)
 i32 CPlay::EnlargeView(i32 step) {
     b32 changed = false;
@@ -6544,20 +6535,20 @@ i32 CPlay::ResetCursor() {
     if (m_gruntPlacementActive != false) {
         m_gruntPlacementActive = false;
         m_statusBar->FinishGruntPlacement(false);
-        SelectCursor(0);
+        SelectCursor(IDX(CURSOR_POINTER));
         changed = true;
     }
     if (m_pickupPlacementActive != false) {
         m_pickupPlacementActive = false;
         m_statusBar->FinishResourcePlacement(0, m_selectedCursorId);
-        SelectCursor(0);
+        SelectCursor(IDX(CURSOR_POINTER));
         changed = true;
     }
     if (g_gameReg->GetTriggerMgr()->IsTargeting() != false) {
         changed = true;
     }
     g_gameReg->GetTriggerMgr()->m_targetingCursorId = 0;
-    SetCursor(0, false);
+    SetCursor(IDX(CURSOR_POINTER), false);
     return changed;
 }
 
