@@ -1259,7 +1259,6 @@ b32 CWorldMgr::ReadWwdHeaderName(const char* path, char* name) {
     return true;
 }
 
-// @early-stop
 RVA(0x00160790, 0xd2)
 Bytef* CWorldMgr::InflateMainBlock(WwdHeader* src, Bytef* dest, u32 destLen) {
     if (src == NULL) {
@@ -1281,16 +1280,21 @@ Bytef* CWorldMgr::InflateMainBlock(WwdHeader* src, Bytef* dest, u32 destLen) {
         return NULL;
     }
 
-    Bytef* body = static_cast<Bytef*>(memcpy(dest, src, src->m_headerSize));
-    body += src->m_headerSize;
+    Bytef* result = dest;
+    memcpy(dest, src, src->m_headerSize);
+    dest += src->m_headerSize;
+    destLen -= src->m_headerSize;
+    if (destLen < src->m_mainBlockLength) {
+        TRACE("the buffer is too small for the main block\n");
+    }
 
     // Byte-forced view of packed WWD storage.
     const Bytef* compressed = reinterpret_cast<const Bytef*>(src) + src->m_headerSize;
-    uLongf outLen = destLen - src->m_headerSize;
-    if (uncompress(body, &outLen, compressed, src->m_mainBlockLength) != Z_OK) {
+    uLongf outLen = destLen;
+    if (uncompress(dest, &outLen, compressed, src->m_mainBlockLength) != Z_OK) {
         return NULL;
     }
-    return outLen == src->m_mainBlockLength ? dest : NULL;
+    return outLen == src->m_mainBlockLength ? result : NULL;
 }
 
 // @dead-code
