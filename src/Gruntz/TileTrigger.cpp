@@ -168,7 +168,15 @@ i32 CTileTriggerSwitch::Idle() {
     return 0;
 }
 
-// @early-stop
+// The compiler removes the NULL test, but it still ends a basic block: retail shows the block
+// in both constructors that use this.
+static inline CSprite* PlacedObject(CSprite* object) {
+    if (object == NULL) {
+        return NULL;
+    }
+    return object;
+}
+
 RVA(0x0010e220, 0x17d)
 CTileTrigger::CTileTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");
@@ -176,11 +184,11 @@ CTileTrigger::CTileTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
     Hide();
 
-    i32 tileX = ScreenPos(m_object).m_x >> TILE_SHIFT_PX;
-    i32 tileY = ScreenPos(m_object).m_y >> TILE_SHIFT_PX;
-    m_object->SetSpeedX(tileX);
-    m_object->SetSpeedY(tileY);
-    m_object->m_id = CellKey(tileX, tileY);
+    i32 tileX = ScreenPos(PlacedObject(m_object)).m_x >> TILE_SHIFT_PX;
+    i32 tileY = ScreenPos(PlacedObject(m_object)).m_y >> TILE_SHIFT_PX;
+    PlacedObject(m_object)->SetSpeedX(tileX);
+    PlacedObject(m_object)->SetSpeedY(tileY);
+    PlacedObject(m_object)->m_id = CellKey(tileX, tileY);
 }
 
 RVA_DYNINIT(0x0010e400, 0xa, CTileTrigger::m_stateMap)
@@ -200,7 +208,6 @@ void CTileTrigger::BuildStateMap() {
     REGISTER_ACT(CTileTrigger::m_stateMap, "A", &CTileTrigger::Idle);
 }
 
-// @early-stop
 RVA(0x0010e800, 0x17d)
 CBrickz::CBrickz(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");
@@ -208,11 +215,11 @@ CBrickz::CBrickz(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
     Hide();
 
-    i32 tileX = ScreenPos(m_object).m_x >> TILE_SHIFT_PX;
-    i32 tileY = ScreenPos(m_object).m_y >> TILE_SHIFT_PX;
-    m_object->SetSpeedX(tileX);
-    m_object->SetSpeedY(tileY);
-    m_object->m_id = CellKey(tileX, tileY);
+    i32 tileX = ScreenPos(PlacedObject(m_object)).m_x >> TILE_SHIFT_PX;
+    i32 tileY = ScreenPos(PlacedObject(m_object)).m_y >> TILE_SHIFT_PX;
+    PlacedObject(m_object)->SetSpeedX(tileX);
+    PlacedObject(m_object)->SetSpeedY(tileY);
+    PlacedObject(m_object)->m_id = CellKey(tileX, tileY);
 }
 
 RVA_DYNINIT(0x0010e9e0, 0xa, CBrickz::m_stateMap)

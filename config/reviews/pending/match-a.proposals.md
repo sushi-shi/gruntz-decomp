@@ -117,3 +117,16 @@ The patch, to be formatted after it is applied:
 ```
 
 With them `CDynamicMgr::LookupRegisteredObject` has no user left and goes.
+
+## Inferred: the object getter of `CTileTrigger` and `CBrickz`
+
+`PlacedObject` in `TileTrigger.cpp` returns the sprite it is given behind a NULL
+test that cl 5.0 removes. What is proven is the basic block that test ends:
+without it both constructors stay at 93.73, with other registers for the three
+flag updates and the key added in front of the object load; with it both are
+exact. A folded constant condition, a guard on the key and a `do { } while (0)`
+were tried and leave no such block. The name, the file and the signature are
+ours. It is not `CUserLogic::GetSpriteObject`: with the same guard in that
+accessor `CGruntMgr::Save`, `CGrunt::Idle`, `CGrunt::MovingToy`,
+`CCompConAI::TrackAssignedEnemy`, `CExitTrigger::Archive` and
+`CGruntVoice::Play` are no longer exact.
