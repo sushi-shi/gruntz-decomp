@@ -359,7 +359,6 @@ CShadeTable* CShadeTableCache::Rgb444Table() {
     return t;
 }
 
-// @early-stop
 RVA(0x0014f080, 0x283)
 CShadeTable* CShadeTableCache::BrightenTable(float scale) {
     CShadeTable* t = new CShadeTable;
@@ -373,21 +372,31 @@ CShadeTable* CShadeTableCache::BrightenTable(float scale) {
 
     m_arr.Add(t);
     u16* out = t->Lut16();
+    i32 b = 0;
+    i32 g = 0;
+    i32 r = 0;
 
-    for (i32 v = 0; v < PALETTE_ENTRY_COUNT; v += PIXEL_NIBBLE_VALUE_COUNT) {
-        i32 r = PIXEL_NIBBLE_MIDPOINT;
+    for (i32 v = 0; v < PIXEL_NIBBLE_VALUE_COUNT; v++) {
+        r = PIXEL_NIBBLE_MIDPOINT;
         for (i32 nr = 0; nr < PIXEL_NIBBLE_VALUE_COUNT; nr++) {
-            i32 g = PIXEL_NIBBLE_MIDPOINT;
+            g = PIXEL_NIBBLE_MIDPOINT;
             for (i32 ng = 0; ng < PIXEL_NIBBLE_VALUE_COUNT; ng++) {
-                i32 b = PIXEL_NIBBLE_MIDPOINT;
+                b = PIXEL_NIBBLE_MIDPOINT;
                 for (i32 nb = 0; nb < PIXEL_NIBBLE_VALUE_COUNT; nb++) {
-                    float f = static_cast<float>(v);
-                    u8 rc = static_cast<u8>(min(r, PIXEL_BYTE_MASK));
-                    u8 gc = static_cast<u8>(min(g, PIXEL_BYTE_MASK));
-                    u8 bc = static_cast<u8>(min(b, PIXEL_BYTE_MASK));
-                    f *= scale;
-                    f /= 255.0f;
-                    f += 1.0f;
+                    i32 level = v * PIXEL_NIBBLE_VALUE_COUNT;
+                    u8 rc = static_cast<u8>(r);
+                    if (r >= PIXEL_BYTE_MASK) {
+                        rc = PIXEL_BYTE_MASK;
+                    }
+                    u8 gc = static_cast<u8>(g);
+                    if (g >= PIXEL_BYTE_MASK) {
+                        gc = PIXEL_BYTE_MASK;
+                    }
+                    u8 bc = static_cast<u8>(b);
+                    if (b >= PIXEL_BYTE_MASK) {
+                        bc = PIXEL_BYTE_MASK;
+                    }
+                    float f = ((level * scale) / 255.0f) + 1.0f;
                     u8 rn = static_cast<u8>(min(static_cast<float>(rc) * f, 255.0f));
                     u8 gn = static_cast<u8>(min(static_cast<float>(gc) * f, 255.0f));
                     u8 bn = static_cast<u8>(min(static_cast<float>(bc) * f, 255.0f));
