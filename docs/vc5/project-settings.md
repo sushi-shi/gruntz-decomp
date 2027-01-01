@@ -97,7 +97,7 @@ that the units' header classes were in one; that it was `/YX` and not a shared
 | lith (`BaseList` and a part of `Menu`) | `baselist`; `basehash`, `dprintf`, `virtlist` | `cpp` | 1 P | P | - | P |
 | RegMgr | `regmgr` | `cpp` | 1 P | - | - | - |
 | RezMgr | `rezmgr`, `rezhash`, `rezfile` | `cpp` | 1 P | P | - | P |
-| the application framework (`Wap32`) | `gamewnd`, `gameapp`, `debugtiming` | `cpp` | 1 P | - | - | P |
+| the application framework (`Wap32`) | `gamewnd`, `gameapp`, `gamemgr`, `debugtiming` | `cpp` | 1 P | - | - | P |
 | DDrawMgr | `dirsurf`, `ddrawmgrreporterror`, `ddrawmgr`, `fileimage`, `imagepolyclip`, `dirpal`; `ddsurfacekinds` | `cpp` | 1 P | P | `/YX` P | P |
 | the shade blitter (`ShadeBlit`) | `ddrawshadeblit` | `cpp` | - | - | - | P |
 | the shade tables (`ShadeTable`) | `shadetablecache`, `shadetable` | `cpp` | 1 P | - | - | P |
@@ -132,8 +132,8 @@ and both with the one setting no other project has. Their files stand in
 
 | | span | units | contents |
 | :-- | :-- | :-- | :-- |
-| `Wap` | 0x1504d0 to 0x1588f0 | `wwdgameobject`, `animgr`, `cimage`, `imagesetmgr`, `wap`, `soundmgr`; inferred: `wwdgrid` | `CSprite`, `CDynamic`, `CImageSet`; `CAniMgr`; `CImage`; `CImageSetMgr`; `CWap`; `CSoundMgr`, `CSound`; `CWwdGrid` |
-| `Wwd` | 0x1588f0 to 0x169000 | `pagemgr`, `dynamicmgr`, `aniadvancecursor`, `gamelevel`, `levelplane`, `transientdrawlist`, `virtpage`, `ddrawfrontsurface`, `renderstate`, `logic`, `logicmgr`, `ani`, `ddrawpaletteregistry`, `filemem`, `transientitems`, `wwdgameobjectrender`, `recttileimageset`, `uniformtileimageset`, `pixeltileimageset`, `gamelevelmove`, `wwdspatialmgr`, `anirecord` | `CPageMgr`; `CDynamicMgr`; `CAniAdvanceCursor`; `CGameLevel`; `CLevelPlane`; the draw list, the pages, `CRenderState`, `CLogic`, `CLogicMgr`, `CAni`, the palettes, `CFileMem`, the transient items; `CWwdGameObject`; the tile image sets; `CWwdSpatialMgr`; `CAniFrameRecord` |
+| `Wap` | 0x1504d0 to 0x1588f0 | `sprite`, `dynamic`, `imageset`, `animgr`, `cimage`, `imagesetmgr`, `wap`, `soundmgr`, `sound`; inferred: `wwdgrid` | `CSprite`, `CDynamic`, `CImageSet`; `CAniMgr`; `CImage`; `CImageSetMgr`; `CWap`; `CSoundMgr`, `CSound`; `CWwdGrid` |
+| `Wwd` | 0x1588f0 to 0x169000 | `pagemgr`, `dynamicmgr`, `aniadvancecursor`, `gamelevel`, `levelplane`, `transientdrawlist`, `virtpage`, `ddrawfrontsurface`, `renderstate`, `logic`, `logicmgr`, `ani`, `ddrawpaletteregistry`, `filemem`, `transientitems`, `dotobject`, `containerobject`, `recttileimageset`, `uniformtileimageset`, `pixeltileimageset`, `gamelevelmove`, `wwdspatialmgr`, `aniframerecord`, `ddrawpaletteresource` | `CPageMgr`; `CDynamicMgr`; `CAniAdvanceCursor`; `CGameLevel`; `CLevelPlane`; the draw list, the pages, `CRenderState`, `CLogic`, `CLogicMgr`, `CAni`, the palettes, `CFileMem`, the transient items; `CDotObject`, `CContainerObject`; the tile image sets; `CWwdSpatialMgr`; `CAniFrameRecord`, `CDDrawPaletteResource` |
 
 The boundary is behind `CSound`: only `CSoundMgr` asks for it, so it
 comes last in its library, and retail has the pages behind it. `wwdgrid` arrives
@@ -152,7 +152,7 @@ Both have witnesses for `/Ob2`, a body that nothing in its own object calls:
 | | `CGameLevel::FindFloor` (0x15f090) | `ClimbUp` |
 | | `CLevelPlane::SetTileSizeFromImageSet` (0x161fa0) | `Read` |
 | | `CLogic::CacheTargetId` (0x164920) | `Archive` |
-| | `CWwdGameObject::Clear` (0x166810) | `Setup` |
+| | `CContainerObject::Clear` (0x166810) | `Setup` |
 | | `CGameLevel::ResolveRightX` (0x167a20) and its three sisters | the four `MoveStep` functions |
 
 For each of them the source with a call compiles to retail's bytes under `/Ob2`
@@ -238,23 +238,13 @@ both, and not `/Ox`, which holds neither.
 
 ## Open
 
-- **`SoundMgr.cpp` stands at `cpp`.** It is two objects: retail has the inline
-  members of `CSound` (0x158650 to 0x1586db) behind the last function of
-  `CSoundMgr`, and the plain functions of `CSound` behind them. In two files
-  the calls of `CSound::Unload`, `LoadFromFile` and `LoadFromSource` cannot
-  expand and `/Ob2` gives retail's bytes. One function is left,
-  `ConfigurePrimaryFromFirstCue`: it calls `ConfigurePrimaryFromCue`, which costs
-  152 as we spell it and has to cost 175.
-- **`CDynamicMgr::LoadObjects`** compiles lower under `/Ob2` and was not exact
-  before. It calls `AttachSprite`, whose cost is 169 with our `MapFind` and 175
-  with the plain `Lookup`, which keeps the call.
+- **`CSoundMgr::ConfigurePrimaryFromFirstCue`** calls
+  `ConfigurePrimaryFromCue` in retail and holds it expanded in ours: the callee
+  costs 144 as we spell it and has to cost 175. The accessor of the stream and
+  tests against `false` make it 156, the results in a local 159.
 - **The shade blitter** has no function that decides `/Ob`, and
   neither have CryptMgr, the logic library and `movinglogicserial`. A small plain
   function that retail calls, or an uncalled body, in a file still missing from
   these projects would.
 - **lith** arrives in two archives, `baselist` beside the MIDI manager and the
   other three among the menus and zlib. Its settings agree.
-- **Files that are several objects** hide settings: only the last plain
-  function of an object is followed by its inline bodies. The units
-  `wwdgameobject`, `ddrawsurfacepair` and `anirecord` have such a group in the
-  middle.

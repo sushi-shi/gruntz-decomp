@@ -80,7 +80,7 @@ other references and so in another order. Two functions side by side in retail
 that lie far apart or the other way round in one of these games stand in two
 objects; functions that keep their distance in every build give no such
 boundary. `CImageSet::Unload` follows the members of `CLogic` in retail and
-stands behind `CAniMgr` in Claw, so `WwdGameObject.cpp` ended in front of it:
+stands behind `CAniMgr` in Claw, so `Dynamic.cpp` ends in front of it:
 
 ```sh
 gruntz sibling find 0x151e20     # CLogic::Init      Claw 1997-07-13: 0xc8160
@@ -88,7 +88,11 @@ gruntz sibling find 0x151eb0     # CImageSet::Unload                  0xce2d0
 ```
 
 Read it from functions found once, of more than a few dozen bytes. An inline
-member proves nothing: another object may have kept the copy.
+member proves nothing: another object may have kept the copy. What stands in
+front tells the start of an object as well: `CWwdSpatialMgr::Init` has the small
+`OnFound` of its grid in front of it everywhere, and in front of that the level's
+moves in retail, the palette registry in the Claw of 1997-07-13 and the page in
+the one of 1998-01-06. So `WwdSpatialMgr.cpp` begins with `OnFound`.
 
 The second test is the replay of the library search (`python3 -m
 gruntz.graph.archives`): cut at the right places, each object is pulled by a
