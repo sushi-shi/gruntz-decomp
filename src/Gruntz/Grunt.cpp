@@ -1893,7 +1893,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
                 m_powerupDuration = g_buteMgr.GetDword("Powerupz", "DeathTouchTime", 20000);
             }
             m_powerupTiming.Start(m_powerupDuration);
-            m_shimmerTiming.m_interval = 0;
+            m_shimmerTiming.Stop();
             StopPowerupLoopSound();
             EnsurePowerupLoopSound("GAME_DEATHTOUCHLOOP");
             break;
@@ -1907,7 +1907,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
                 m_powerupDuration = g_buteMgr.GetDword("Powerupz", "GhostTime", 20000);
             }
             m_powerupTiming.Start(m_powerupDuration);
-            m_shimmerTiming.m_interval = 0;
+            m_shimmerTiming.Stop();
             StopPowerupLoopSound();
             EnsurePowerupLoopSound("GAME_GHOSTLOOP");
             return true;
@@ -1918,7 +1918,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
                 m_powerupDuration = g_buteMgr.GetDword("Powerupz", "InvulnerabilityTime", 20000);
             }
             m_powerupTiming.Start(m_powerupDuration);
-            m_shimmerTiming.m_interval = 0;
+            m_shimmerTiming.Stop();
             StopPowerupLoopSound();
             EnsurePowerupLoopSound("GAME_INVULNERABILITYLOOP");
             return true;
@@ -1930,7 +1930,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
                 m_powerupDuration = g_buteMgr.GetDword("Powerupz", "ReactiveArmorTime", 20000);
             }
             m_powerupTiming.Start(m_powerupDuration);
-            m_shimmerTiming.m_interval = 0;
+            m_shimmerTiming.Stop();
             StopPowerupLoopSound();
             EnsurePowerupLoopSound("GAME_REACTIVEARMORLOOP");
             return true;
@@ -1942,7 +1942,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
                 m_powerupDuration = g_buteMgr.GetDword("Powerupz", "RoidzTime", 20000);
             }
             m_powerupTiming.Start(m_powerupDuration);
-            m_shimmerTiming.m_interval = 0;
+            m_shimmerTiming.Stop();
             StopPowerupLoopSound();
             EnsurePowerupLoopSound("GAME_ROIDZLOOP");
             return true;
@@ -1954,7 +1954,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
                 m_powerupDuration = g_buteMgr.GetDword("Powerupz", "SuperSpeedTime", 20000);
             }
             m_powerupTiming.Start(m_powerupDuration);
-            m_shimmerTiming.m_interval = 0;
+            m_shimmerTiming.Stop();
             ReadConfigFromButeMgr();
             SetImages(false, false);
             SetAnis(false, false);

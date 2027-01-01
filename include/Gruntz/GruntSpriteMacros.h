@@ -13,6 +13,13 @@
         sprite = NULL;                                                                             \
     }
 
+inline void HideSprite(CSprite*& sprite) {
+    if (sprite) {
+        sprite->m_flags |= IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE);
+        sprite = NULL;
+    }
+}
+
 #define LOAD_POSE(dst, sfx)                                                                        \
     ((dst) = MapFind<CAni>(                                                                        \
          m_wwdObject->GetWorld()->GetAnimationRegistry()->m_animations,                            \

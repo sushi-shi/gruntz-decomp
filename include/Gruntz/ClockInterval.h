@@ -43,6 +43,10 @@ public:
         m_start = g_frameTime;
     }
 
+    void Stop() {
+        m_interval = 0;
+    }
+
     b32 Expired() const {
         return static_cast<i64>(g_frameTime) - m_start >= m_interval;
     }

@@ -35,8 +35,8 @@ inline void ApplyGruntPalette(CGrunt* grunt, i32 colorIndex, b32 usingToy) {
 
 inline void CGrunt::ClearWingz() {
     m_wingzEnabled = false;
-    m_wingzTiming.m_interval = 0;
-    HIDE_AND_CLEAR_GRUNT_SPRITE(m_wingzTimeSprite)
+    m_wingzTiming.Stop();
+    HideSprite(m_wingzTimeSprite);
 }
 
 inline void CGrunt::RestorePreviousAppearance() {

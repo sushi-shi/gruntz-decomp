@@ -267,7 +267,7 @@ b32 CCompConAI::Init(CGruntzMgr* mgr, i32 playerIndex, i32 difficulty) {
     m_wingzPct = m_welderzPct + g_buteMgr.GetInt("Battlez", "Wingz");
 
     m_blockedVoiceTiming.m_start = 0;
-    m_blockedVoiceTiming.m_interval = 0;
+    m_blockedVoiceTiming.Stop();
     return true;
 }
 

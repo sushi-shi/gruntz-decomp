@@ -278,7 +278,7 @@ void CGrunt::StepBehavior(char*) {
             m_spawnProtectionActive = false;
             CSprite* sprite = m_object;
             SET_DRAW_FILL_MODE(sprite, SHADE_PAL_16);
-            m_entranceTiming.m_interval = 0;
+            m_entranceTiming.Stop();
         } else if (m_flashTiming.Expired()) {
             CSprite* sprite = m_object;
             if (sprite->GetShadeMode() == SHADE_PAL_ALPHA_16) {
@@ -2993,7 +2993,7 @@ i32 CGrunt::SetEnter(i32 mode) {
             }                                                                                      \
             m_spawnProtectionActive = true;                                                        \
             m_entranceTiming.Start(g_buteMgr.GetDword("Grunt", "EntranceSafeTime", 5000));         \
-            m_flashTiming.m_interval = 0;                                                          \
+            m_flashTiming.Stop();                                                                  \
         } else if (m_triggerMgr->IsGruntSelected(m_playerIndex, m_unitIndex)) {                    \
             Select();                                                                              \
         }                                                                                          \
