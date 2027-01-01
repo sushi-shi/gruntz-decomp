@@ -247,17 +247,11 @@ void CMiniMap::DrawBorderRaw(RECT* rect, char* pixels, u16 color) {
     i32 rightOffset = m_surface->PixelOffset(rect->right, rect->top);
     i32 rowStride = m_surface->GetDesc().lPitch;
 
-    if (height > 0) {
-        char* leftPixel = pixels + leftOffset;
-        char* rightPixel = pixels + rightOffset;
-        i32 rowsRemaining = height;
-        while (rowsRemaining != 0) {
-            *Pix16(leftPixel) = color;
-            leftPixel += rowStride;
-            *Pix16(rightPixel) = color;
-            rightPixel += rowStride;
-            rowsRemaining--;
-        }
+    for (i32 y = 0; y < height; y++) {
+        *Pix16(pixels + leftOffset) = color;
+        *Pix16(pixels + rightOffset) = color;
+        leftOffset += rowStride;
+        rightOffset += rowStride;
     }
 }
 
