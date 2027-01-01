@@ -340,13 +340,16 @@ b32 CSoundMgr::ConfigurePrimaryFromSound(CSound* cue, b32 startPrimary) {
 
     WAVEFORMATEX fmt;
     if (!cue->GetSound()->GetFormat(&fmt, sizeof(fmt), NULL)) {
+        TRACE("could not get the format of the sound\n");
         return false;
     }
     if (!m_soundStream->SetPrimaryFormat(&fmt)) {
+        TRACE("could not set the format of the primary buffer\n");
         return false;
     }
     if (startPrimary) {
         if (!m_soundStream->StartPrimaryBuffer()) {
+            TRACE("could not start the primary buffer\n");
             return false;
         }
     }
