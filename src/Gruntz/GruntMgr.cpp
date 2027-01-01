@@ -493,7 +493,6 @@ b32 CGruntMgr::SelectGrunt(i32 playerIndex, i32 unitIndex, b32 extendSelection, 
     return grunt->Select();
 }
 
-// @early-stop
 RVA(0x0006c130, 0xe38)
 b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
 
@@ -779,7 +778,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                             1,
                             0
                         );
-                        break;
+                        return true;
                     case DIR_EAST:
                         g->MoveTo(
                             Coord(px.m_x + TILE_SIZE_PX, px.m_y),
@@ -788,7 +787,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                             1,
                             0
                         );
-                        break;
+                        return true;
                     case DIR_SOUTH:
                         g->MoveTo(
                             Coord(px.m_x, px.m_y + TILE_SIZE_PX),
@@ -797,7 +796,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                             1,
                             0
                         );
-                        break;
+                        return true;
                     case DIR_WEST:
                         g->MoveTo(
                             Coord(px.m_x - TILE_SIZE_PX, px.m_y),
@@ -806,12 +805,11 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
                             1,
                             0
                         );
-                        break;
+                        return true;
                     default:
                         g->MoveTo(Coord(px.m_x, px.m_y), ARRIVAL_ACTION_NONE, -1, 1, 0);
-                        break;
+                        return true;
                 }
-                return true;
             }
 
         case TILEKIND_CRUMBLEWATERBRIDGE: {
@@ -878,8 +876,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, Coord px) {
             if (sw->m_requiredPickupType == 0) {
                 sw->SetDown();
             } else {
-                PickupType gruntKind = g->GetEquippedToolType();
-                if (IDX(gruntKind) == sw->m_requiredPickupType
+                if (sw->m_requiredPickupType == IDX(EQUIPPED_TOOL_TERNARY_LE(g))
                     || sw->m_requiredPickupType == IDX(g->GetCarriedToyType())) {
                     sw->SetDown();
                 } else {
