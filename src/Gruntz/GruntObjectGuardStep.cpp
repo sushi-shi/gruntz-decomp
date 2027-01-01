@@ -86,7 +86,7 @@ b32 CGrunt::UpdateObjectGuard() {
                 break;
             }
             if (m_inCombat == false && TilePx() == DestinationPx()) {
-                Coord guarded = ScreenTile(m_defenderPx);
+                Coord guarded(m_defenderPx.m_x >> TILE_SHIFT_PX, m_defenderPx.m_y >> TILE_SHIFT_PX);
                 Coord tile = ScreenTile(m_tilePx);
                 if (tile.m_x < guarded.m_x && tile.m_y < guarded.m_y) {
                     Coord next = m_tilePx;
