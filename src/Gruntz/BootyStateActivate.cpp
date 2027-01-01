@@ -372,9 +372,7 @@ b32 CBootyState::ShowSecretz() {
 
         CString code(s_cheatInfo[BOOTY_CHEAT_GAME_PERFECT].m_encodedCode);
         CString description(s_cheatInfo[BOOTY_CHEAT_GAME_PERFECT].m_description);
-        for (i32 i = 0; i < code.GetLength(); i++) {
-            code.SetAt(i, static_cast<char>(code[i] - CHEAT_CODE_SHIFT));
-        }
+        DecodeCheatCode(&code);
         DrawTextToOverlaySurface(
             m_world,
             &code,
@@ -455,9 +453,7 @@ b32 CBootyState::ShowSecretz() {
             i32 index = area * BOOTY_CHEATS_PER_AREA + cheat;
             CString code(s_cheatInfo[index].m_encodedCode);
             CString description(s_cheatInfo[index].m_description);
-            for (i32 i = 0; i < code.GetLength(); i++) {
-                code.SetAt(i, static_cast<char>(code[i] - CHEAT_CODE_SHIFT));
-            }
+            DecodeCheatCode(&code);
             DrawTextToOverlaySurface(
                 m_world,
                 &code,
@@ -1163,20 +1159,7 @@ b32 CBootyState::UpdateWarp() {
                         );
                     } else {
                         CString letter;
-                        switch (static_cast<WarpLetter>(i)) {
-                            case WARPLETTER_W:
-                                letter = "W";
-                                break;
-                            case WARPLETTER_A:
-                                letter = "A";
-                                break;
-                            case WARPLETTER_R:
-                                letter = "R";
-                                break;
-                            case WARPLETTER_P:
-                                letter = "P";
-                                break;
-                        }
+                        GetWarpLetterName(&letter, i);
 
                         m_letterRevealSprites[i]->SetImageSetByName("GRUNTZ_PICKUPS");
                         m_letterRevealSprites[i]->SetAnimationByName(
@@ -1232,20 +1215,7 @@ b32 CBootyState::UpdateWarp() {
     if (!m_letterRevealStarted
         && GetScreenY(m_letterRevealSprites[m_warpLetterIndex]) <= WARPLETTER_Y) {
         CString letter;
-        switch (static_cast<WarpLetter>(m_warpLetterIndex)) {
-            case WARPLETTER_W:
-                letter = "W";
-                break;
-            case WARPLETTER_A:
-                letter = "A";
-                break;
-            case WARPLETTER_R:
-                letter = "R";
-                break;
-            case WARPLETTER_P:
-                letter = "P";
-                break;
-        }
+        GetWarpLetterName(&letter, m_warpLetterIndex);
 
         CShadeTable* shadeTable =
             g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_ORANGE), false);
@@ -1679,20 +1649,7 @@ b32 CBootyState::HandleContinueInput() {
                         );
                     } else {
                         CString letter;
-                        switch (static_cast<WarpLetter>(i)) {
-                            case WARPLETTER_W:
-                                letter = "W";
-                                break;
-                            case WARPLETTER_A:
-                                letter = "A";
-                                break;
-                            case WARPLETTER_R:
-                                letter = "R";
-                                break;
-                            case WARPLETTER_P:
-                                letter = "P";
-                                break;
-                        }
+                        GetWarpLetterName(&letter, i);
                         m_letterRevealSprites[i]->SetImageSetByName("GRUNTZ_PICKUPS");
                         m_letterRevealSprites[i]->SetAnimationByName(
                             "GRUNTZ_PICKUPS_" + letter,

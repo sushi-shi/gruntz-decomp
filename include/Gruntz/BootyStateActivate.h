@@ -11,6 +11,8 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/SoundInline.h>
 #include <Gruntz/SoundMgr.h>
+#include <Gruntz/String.h>
+#include <Gruntz/WarpLetter.h>
 #include <Ints.h>
 #include <Wwd/WwdGameObjectFlags.h>
 
@@ -73,6 +75,29 @@ inline void PlayCueAtVolume(CSoundMgr* registry, const char* key, i32 volumePerc
         if (cue != NULL) {
             PlaySoundCueIfElapsed(cue, volumePercent, 0, 0, looping);
         }
+    }
+}
+
+inline void DecodeCheatCode(CString* code) {
+    for (i32 i = 0; i < code->GetLength(); i++) {
+        code->SetAt(i, static_cast<char>((*code)[i] - CHEAT_CODE_SHIFT));
+    }
+}
+
+inline void GetWarpLetterName(CString* letter, i32 index) {
+    switch (static_cast<WarpLetter>(index)) {
+        case WARPLETTER_W:
+            *letter = "W";
+            break;
+        case WARPLETTER_A:
+            *letter = "A";
+            break;
+        case WARPLETTER_R:
+            *letter = "R";
+            break;
+        case WARPLETTER_P:
+            *letter = "P";
+            break;
     }
 }
 
