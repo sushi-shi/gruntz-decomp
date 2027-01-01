@@ -33,7 +33,7 @@ RVA_DYNINIT(0x00141ca0, 0xa, g_modeArray)
 DATA(0x00283ec8)
 CPtrArray g_modeArray;
 DATA(0x00283edc)
-i32 (*g_restoreHandler)() = NULL;
+SurfaceRestoreFn g_restoreHandler = NULL;
 DATA(0x00283ee0)
 HINSTANCE g_resModule = NULL;
 DATA(0x00283ee4)

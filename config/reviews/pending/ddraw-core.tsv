@@ -52,6 +52,10 @@ globals	0x00283eb8	rename	to s_logEnabled; done; a file static, only this unit r
 globals	0x00283ebc	rename	to s_msgBoxEnabled; done; a file static, only this unit refers to it
 globals	0x00283ec0	rename	to s_beepEnabled; done; a file static, only this unit refers to it
 globals	0x00283ec4	rename	to s_traceEnabled; done; a file static, only this unit refers to it
+globals	0x00283ec8	ok	external linkage is proven: as a file static, DdEnumModesCallback and EnumerateDisplayModes compile differently (66.11 and 96.11)
+globals	0x00283edc	ok	only DDRAWMGR.cpp uses it and its extern is gone from the header; left external because its neighbour g_modeArray is proven external and the bytes do not tell
+globals	0x00283ee4	ok	only DDRAWMGR.cpp uses it; as g_restoreHandler
+globals	0x00283ee8	ok	only DDRAWMGR.cpp uses it; as g_restoreHandler
 globals	0x002bed08	ok	only this unit refers to it and its extern is gone from the header; it stays g_scratch and external because six rows of config/retail/reloc_referents.tsv, another lane's file, spell ?g_scratch@@3PAEA
 globals	0x002bf208	rename	to s_dstBySrcShadeTable; done; a file static, only this unit refers to it, its extern is gone from the header
 globals	0x002bf20c	rename	to s_dstByLevelShadeTable; done; a file static, only this unit refers to it, its extern is gone from the header
@@ -158,6 +162,8 @@ names	method:CDDrawShadeBlit::ConvertRowFlip	rename:ConvertRowMirrored	done: Bli
 names	method:CDDrawShadeBlit::CopyRow	keep	one opaque run, left to right; the pair of CopyRowMirrored
 names	method:CDDrawShadeBlit::CopyRowFlip	rename:CopyRowMirrored	done: BlitCopyMirrored calls it; flip means upside down in this class
 names	method:CDDrawShadeBlit::Teardown	rename:~CDDrawShadeBlit	proposal: it is the destructor. CImage::Unload calls it and then operator delete under one null test, which is what delete m_owned compiles to (measured); CImage.cpp is on another lane
+names	method:CDirectDrawMgr::Create24BitPrimarySurface	rename:CreateFlippingPrimarySurface	proposal: it asks for DDSCAPS_COMPLEX, DDSCAPS_FLIP and a back buffer count, and for no depth; DDrawSurfacePair.cpp calls it
+names	method:CDirectDrawMgr::GetCapsChecked	rename:UpdateCaps	proposal, inferred: protected HRESULT UpdateCaps() fits the slot of this inline of ddrawmgr.h and no public form does; its two calls in a row with dropped results are two public inlines around it
 names	method:CImageSetRegistry::ClearImageSets	keep	deletes every set
 names	method:CImageSetRegistry::CreateBlankFrameByKey	keep	CreateBlankFrame of the named set, which it makes when missing
 names	method:CImageSetRegistry::CreateBlankFrameForImageSet	keep	CreateBlankFrame of the given set

@@ -102,7 +102,6 @@ HRESULT WINAPI DdEnumModesCallback(DDSURFACEDESC* mode, LPVOID context);
 #include <ddraw.h>
 #include <stdio.h>
 
-extern i32 (*g_restoreHandler)();
 class CDirectDrawMgr;
 
 extern CDirectDrawMgr* g_directDrawMgr;
