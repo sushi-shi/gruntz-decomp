@@ -311,7 +311,7 @@ def pair(spec, old_rows: dict[str, dict], fresh: dict[str, dict], renames: Renam
         free = {key: weight for key, weight in found.items() if key in added}
         if not free and spec.skeleton is not None and not moving:
             own = spec.skeleton(old[spec.key])
-            if claims[own] == 1:
+            if claims.get(own, 0) == 1:
                 free = {key: weight for text, weight in renames.later(own).items()
                         for key in same.get(text, ())}
         if free:
