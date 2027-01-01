@@ -995,6 +995,7 @@ void CCompConAI::RerouteIdleUnit(
     );
 }
 
+// @early-stop
 RVA(0x00029b40, 0x813)
 b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
     CPtrList* coordList = &unit->m_coordList;

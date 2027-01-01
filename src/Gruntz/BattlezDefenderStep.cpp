@@ -29,7 +29,6 @@ static inline void SetAssignedEnemy(CGrunt* unit, CGrunt* target) {
     unit->SetArrivalCell(Coord(target->GetPlayerIndex(), target->GetUnitIndex()));
 }
 
-// @early-stop
 RVA(0x00033520, 0xbc3)
 b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
     GruntAiState state = defender->GetAiState();
