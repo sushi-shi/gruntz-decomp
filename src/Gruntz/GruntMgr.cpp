@@ -896,11 +896,11 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, CPoint px) {
                 );
                 return false;
             }
-            if (sw->m_requiredPickupType == 0) {
+            if (sw->GetRequiredPickupType() == 0) {
                 sw->SetDown();
             } else {
-                if (sw->m_requiredPickupType == IDX(ACTIVE_OR_SAVED_TOOL(g))
-                    || sw->m_requiredPickupType == IDX(g->GetCarriedToyType())) {
+                if (sw->GetRequiredPickupType() == IDX(ACTIVE_OR_SAVED_TOOL(g))
+                    || sw->GetRequiredPickupType() == IDX(g->GetCarriedToyType())) {
                     sw->SetDown();
                 } else {
                     g->PlayVoiceInView(0x335);
@@ -3782,7 +3782,7 @@ RVA(0x0007b1b0, 0x12b)
 b32 CGruntMgr::CheckActionOptions(i32 x, i32 y) {
     CActionOptions* menu = m_actionOptionsMenu;
     m_targetingCursorId = 0;
-    if (menu == NULL || menu->m_active == false) {
+    if (menu == NULL || menu->IsActive() == false) {
         return false;
     }
     CGrunt* grunt = SoleSelectedGrunt();
@@ -4534,7 +4534,7 @@ b32 CGruntMgr::AddInGameIcon(
     pickup->SetSmarts(0);
     pickup->SetPowerup(0);
     pickup->SetHealth(0);
-    pickup->m_direction = 0;
+    pickup->SetDirection(0);
     pickup->m_faceDirection = faceDirection;
     return true;
 }

@@ -84,6 +84,46 @@ public:
         return m_userLogic;
     }
 
+    i32 GetMinX() const {
+        return m_minX;
+    }
+    i32 GetMinY() const {
+        return m_minY;
+    }
+    i32 GetMaxX() const {
+        return m_maxX;
+    }
+    i32 GetMaxY() const {
+        return m_maxY;
+    }
+    i32 GetScrollTargetX() const {
+        return m_scrollTargetX;
+    }
+    void SetScrollTargetX(i32 scrollTargetX) {
+        m_scrollTargetX = scrollTargetX;
+    }
+    i32 GetScrollTargetY() const {
+        return m_scrollTargetY;
+    }
+    void SetScrollTargetY(i32 scrollTargetY) {
+        m_scrollTargetY = scrollTargetY;
+    }
+    CAmbientPosSound* GetPositionedSound() const {
+        return m_positionedSound;
+    }
+    void SetPositionedSound(CAmbientPosSound* positionedSound) {
+        m_positionedSound = positionedSound;
+    }
+    i32 GetSparkleDelay() const {
+        return m_sparkleDelay;
+    }
+    void SetSparkleDelay(i32 sparkleDelay) {
+        m_sparkleDelay = sparkleDelay;
+    }
+    void SetTimeDelay(u32 timeDelay) {
+        m_timeDelay = timeDelay;
+    }
+
     i32 GetSpeed() const {
         return m_speed;
     }

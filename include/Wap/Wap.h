@@ -83,6 +83,13 @@ public:
         return m_directDrawMgr;
     }
 
+    CTransientDrawList* GetTransientDrawList() const {
+        return m_transientDrawList;
+    }
+    CDDrawPaletteRegistry* GetPaletteRegistry() const {
+        return m_paletteRegistry;
+    }
+
     SoundStream* GetSoundStream() {
         return m_soundStream;
     }

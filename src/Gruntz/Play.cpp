@@ -520,8 +520,8 @@ b32 CPlay::OnUpdate() {
                         g_pGruntzMgr->World()->GetDynamicMgr()->m_objectsById,
                         warlordId
                     );
-                    if (warlord != NULL && warlord->m_logicRecord->m_userLogic != NULL) {
-                        static_cast<CWarlord*>(warlord->m_logicRecord->m_userLogic)->SetDeath();
+                    if (warlord != NULL && warlord->m_logicRecord->UserLogic() != NULL) {
+                        static_cast<CWarlord*>(warlord->m_logicRecord->UserLogic())->SetDeath();
                     }
                 }
             } else {
@@ -719,7 +719,7 @@ b32 CPlay::ProfileInputFrame() {
     drawMs = timeGetTime() - drawMs;
 
     u32 fixedMs = timeGetTime();
-    m_world->m_transientDrawList->RenderAndPrune(
+    m_world->GetTransientDrawList()->RenderAndPrune(
         m_world->GetPageMgr()->GetBackPage(),
         m_world->GetPageMgr()->GetOverlayPage()
     );
@@ -1356,7 +1356,7 @@ void CPlay::ClearLevelState() {
     triggerManager->SetLevelWarpStoneCollected(false);
     m_mgr->GetGruntMgr()->m_puddles.RemoveAll();
     m_mgr->GetGruntMgr()->SetLocalWarlord(NULL);
-    (static_cast<CTransientDrawList*>(m_world->m_transientDrawList))->Clear();
+    (static_cast<CTransientDrawList*>(m_world->GetTransientDrawList()))->Clear();
     FreeStartMarkers();
     for (k = 0; k < 4; k++) {
         FreePlacedObjectCells(k);
@@ -1399,7 +1399,7 @@ void CPlay::TermLevelResources() {
         m_world->GetDynamicMgr()->ClearChildren();
     }
     if (m_world) {
-        m_world->m_transientDrawList->Clear();
+        m_world->GetTransientDrawList()->Clear();
     }
 }
 
@@ -2709,7 +2709,7 @@ void CPlay::DisplayDebugInfo() {
     char fpsText[64];
     line[0] = 0;
 
-    sprintf(fpsText, "Fps = %i ", m_mgr->m_fps);
+    sprintf(fpsText, "Fps = %i ", m_mgr->GetFps());
     strcat(line, fpsText);
 
     CDynamicMgr* objects = m_world->GetDynamicMgr();
@@ -2760,7 +2760,7 @@ void CPlay::DisplayDebugInfo() {
     }
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_FRAME_RATE_LIMIT)) {
         char text[32];
-        sprintf(text, " FpsLimit = %i ", m_mgr->m_targetFps);
+        sprintf(text, " FpsLimit = %i ", m_mgr->GetTargetFps());
         strcat(line, text);
     }
 
@@ -2830,7 +2830,7 @@ void CPlay::DrawDebugStats() {
 
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_FRAME_RATE)) {
         char text[32];
-        sprintf(text, "Fps = %i ", m_mgr->m_fps);
+        sprintf(text, "Fps = %i ", m_mgr->GetFps());
         strcat(line, text);
     }
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_OBJECT_COUNT)) {
@@ -4098,9 +4098,9 @@ b32 CPlay::AddGruntz() {
                 object->GetPowerup(),
                 object->GetDamage(),
                 object->GetPoints(),
-                object->m_direction,
-                logicRecord->m_minX,
-                logicRecord->m_maxX,
+                object->GetDirection(),
+                logicRecord->GetMinX(),
+                logicRecord->GetMaxX(),
                 &object->m_moveRect
             );
             if (unitIndex == -1) {
@@ -4863,9 +4863,9 @@ b32 CPlay::AddEnemyGruntz() {
                 object->GetPowerup(),
                 object->GetDamage(),
                 object->GetPoints(),
-                object->m_direction,
-                object->GetLogicRecord()->m_minX,
-                object->GetLogicRecord()->m_maxX,
+                object->GetDirection(),
+                object->GetLogicRecord()->GetMinX(),
+                object->GetLogicRecord()->GetMaxX(),
                 &object->m_moveRect
             )
             == -1) {
@@ -5807,7 +5807,7 @@ b32 CPlay::Load(CArchiver* ar) {
 RVA(0x000d88f0, 0x44)
 void CPlay::StartCurseMidi() {
     if (m_savedMusicSequence == NULL) {
-        m_savedMusicSequence = m_mgr->GetMidiMgr()->m_currentSequence;
+        m_savedMusicSequence = m_mgr->GetMidiMgr()->GetCurrentSequence();
         m_mgr->GetMidiMgr()->PauseCurrent();
     }
     if (g_pGruntzMgr->IsMusicEnabled() != false) {
@@ -6076,7 +6076,7 @@ b32 CPlay::RandomizePlayerAssignments() {
         if (object == NULL) {
             continue;
         }
-        LogicDispatchFn dispatch = object->GetLogicRecord()->m_dispatch;
+        LogicDispatchFn dispatch = object->GetLogicRecord()->GetDispatch();
         // Retail bug: the gruntz that stand on the map and the warp stone pads name a player, too,
         // and are left out. After the shuffle they belong to another player than the fortress
         // beside them.

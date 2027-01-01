@@ -82,7 +82,7 @@ b32 CHelpState::OnUpdate() {
     for (i32 i = 0; i < n; i++) {
         if (g_joystickDevices->GetAt(i)->GetPressedButtons() & IDX(INPUT_BUTTON_MASK)) {
             PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_PREVIOUS_STATE), 0);
-            m_mgr->m_owner->SetRunning(false);
+            m_mgr->GetGameApp()->SetRunning(false);
             return true;
         }
     }

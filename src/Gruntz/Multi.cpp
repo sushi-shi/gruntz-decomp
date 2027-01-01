@@ -794,7 +794,7 @@ CNetService* CMulti::SelectNetworkService() {
             }
         }
     }
-    return m_netMgr->m_selectedProvider;
+    return m_netMgr->GetSelectedProvider();
 }
 
 RVA(0x000b7b10, 0x27c)
@@ -883,8 +883,8 @@ void CMulti::DisplayError(const char* message, i32 code) {
 RVA(0x000b7ec0, 0x7d)
 void CMulti::DisplayError(u32 stringId, i32 code) {
     char message[298];
-    if (m_mgr && m_mgr->m_owner->m_hInstance) {
-        if (!LoadStringA(m_mgr->m_owner->m_hInstance, stringId, message, 250)) {
+    if (m_mgr && m_mgr->GetGameApp()->GetInstance()) {
+        if (!LoadStringA(m_mgr->GetGameApp()->GetInstance(), stringId, message, 250)) {
             strcpy(message, "Error.");
         }
         DisplayError(message, code);
@@ -939,7 +939,7 @@ BOOL CALLBACK Multi_JoinDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
                 if (!g_connectMulti->OnJoinConfirm(hDlg)) {
                     MessageBeep(MB_OK);
                     i32 refreshMs = 2000;
-                    CNetService* provider = g_netMgr->m_selectedProvider;
+                    CNetService* provider = g_netMgr->GetSelectedProvider();
                     if (provider && provider->IsTcpIpProvider()) {
                         refreshMs = 5000;
                     }
@@ -973,7 +973,7 @@ BOOL CALLBACK Multi_JoinDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
             }
             Multi_UpdateSelection(hDlg, g_sessionListHwnd);
             i32 refreshMs = 2000;
-            CNetService* provider = g_netMgr->m_selectedProvider;
+            CNetService* provider = g_netMgr->GetSelectedProvider();
             if (provider && provider->IsTcpIpProvider()) {
                 refreshMs = 5000;
             }
@@ -987,7 +987,7 @@ BOOL CALLBACK Multi_JoinDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
 RVA(0x000b82e0, 0x230)
 b32 CMulti::HostSession() {
     m_gameClosed = false;
-    CNetService* provider = m_netMgr->m_selectedProvider;
+    CNetService* provider = m_netMgr->GetSelectedProvider();
     if (provider == NULL) {
         return false;
     }

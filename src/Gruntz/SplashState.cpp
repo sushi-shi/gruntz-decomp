@@ -104,7 +104,7 @@ b32 CSplashState::OnUpdate() {
         return true;
     }
     PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_MAIN_MENU), 0);
-    m_mgr->m_owner->SetRunning(false);
+    m_mgr->GetGameApp()->SetRunning(false);
     return true;
 }
 

@@ -544,7 +544,7 @@ CSpotLight::CSpotLight(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         m_orbitAngularVelocity =
             3.1415927 / static_cast<double>(static_cast<u32>(m_object->GetDamage()));
     }
-    if (m_object->m_direction == SPOTLIGHT_CLOCKWISE) {
+    if (m_object->GetDirection() == SPOTLIGHT_CLOCKWISE) {
         m_orbitAngularVelocity *= -1.0;
     }
     if (m_object->GetPoints() == 1) {
@@ -927,7 +927,7 @@ b32 CKitchenSlime::SetNextDestination() {
                 return false;
             }
 
-            if (m_object->m_direction == KITCHENSLIME_COUNTERCLOCKWISE) {
+            if (m_object->GetDirection() == KITCHENSLIME_COUNTERCLOCKWISE) {
                 m_object->SetSmarts(m_object->GetSmarts() - 1);
                 if (m_object->GetSmarts() <= 0) {
                     m_object->SetSmarts(IDX(CARDINAL_LAST));
@@ -1285,7 +1285,7 @@ CUFO::CUFO(CDynamic* obj) : CPathHazard(obj) {
             light->SetImageSetByName("LEVEL_SPOTLIGHT");
             CLogic* record = light->GetLogicRecord();
             light->SetScore(SPOTLIGHT_OF_UFO);
-            light->m_direction = SPOTLIGHT_COUNTERCLOCKWISE;
+            light->SetDirection(SPOTLIGHT_COUNTERCLOCKWISE);
             light->SetSmarts(2);
             light->SetPowerup(0);
             light->SetPoints(i);

@@ -585,10 +585,10 @@ b32 CGruntzMgr::Init(CGameWnd* pGameWnd, const char* szCmdLine) {
         m_unusedLobbyFlag = 0;
     }
 
-    theApp.m_hInstance = m_owner->m_hInstance;
+    theApp.m_hInstance = m_owner->GetInstance();
     char dpBuf[256];
     strcpy(dpBuf, szCmdLine);
-    AfxWinInit(m_owner->m_hInstance, NULL, dpBuf, SW_SHOWNORMAL);
+    AfxWinInit(m_owner->GetInstance(), NULL, dpBuf, SW_SHOWNORMAL);
     m_strWorldFile.Empty();
 
     m_world = new CWap;
@@ -656,7 +656,7 @@ b32 CGruntzMgr::Init(CGameWnd* pGameWnd, const char* szCmdLine) {
     }
 
     m_midi = new CMidiMgr;
-    if (!m_midi->Init(m_owner->m_hInstance, m_gameWnd->m_hwnd, false)) {
+    if (!m_midi->Init(m_owner->GetInstance(), m_gameWnd->m_hwnd, false)) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 1036);
         return false;
     }
@@ -681,7 +681,7 @@ b32 CGruntzMgr::Init(CGameWnd* pGameWnd, const char* szCmdLine) {
     g_inputMgr = new CDirectInputMgr;
     if (!g_inputMgr->Create(
             m_gameWnd->m_hwnd,
-            m_owner->m_hInstance,
+            m_owner->GetInstance(),
             IDX(DIN_CREATE_ASYNC_KEYBOARD | DIN_CREATE_NO_MOUSE | DIN_CREATE_NO_JOYSTICKS)
         )) {
         SAFE_DELETE(g_inputMgr);
@@ -895,7 +895,7 @@ void CGruntzMgr::Term() {
             m_settings->Set("Music Volume", m_midi->GetMasterVolume());
         }
         if (m_voiceMgr) {
-            m_settings->Set("Voice Volume", GetVoiceMgr()->m_voiceVolume);
+            m_settings->Set("Voice Volume", GetVoiceMgr()->GetVolume());
         }
         if (m_world && World()->GetSoundMgr()) {
             m_settings->Set("Sound Volume", g_soundVolumePercent);
@@ -1342,7 +1342,7 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
             return true;
         case CHEAT_CLEAR_CHEATS:
             World()->GetSoundMgr()->PlaySound("GAME_MAJORCHEAT");
-            m_cheatMgr->m_cheatsUsed = false;
+            m_cheatMgr->SetCheatsUsed(false);
             AddChatText("Cheatz cleared");
             return true;
         case CHEAT_WARP_TROPICZ:
@@ -3784,7 +3784,7 @@ b32 CGruntzMgr::OnPaint() {
     if (app == NULL) {
         return false;
     }
-    if (!app->m_appActive) {
+    if (!app->IsAppActive()) {
         return false;
     }
     if (m_modalBusy) {
@@ -4191,13 +4191,13 @@ void CGruntzMgr::SetMusic(b32 enabled) {
         return;
     }
     if (enabled) {
-        CMidi* sequence = midi->m_currentSequence;
+        CMidi* sequence = midi->GetCurrentSequence();
         if (sequence == NULL) {
             return;
         }
         if (sequence->m_looping) {
             midi->RestartCurrent(true);
-        } else if (midi->m_currentSequence != NULL) {
+        } else if (midi->GetCurrentSequence() != NULL) {
             midi->ResumeCurrent(true);
         }
         return;

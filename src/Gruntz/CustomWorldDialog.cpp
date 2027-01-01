@@ -60,7 +60,7 @@ CString Custom_GetWorldFile(HWND parent, CString* outSource) {
     g_customWorldGameWorld = g_pGruntzMgr->World();
     g_customWorldParent = parent;
 
-    g_customWorldInst = g_pGruntzMgr->m_owner->m_hInstance;
+    g_customWorldInst = g_pGruntzMgr->GetGameApp()->GetInstance();
     b32 accepted = g_pGruntzMgr->DoDialog("CUSTOM_WORLD", Custom_WorldDlg, false);
     if (!accepted) {
         g_customLevelPath.Empty();

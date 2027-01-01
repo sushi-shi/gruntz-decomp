@@ -286,7 +286,7 @@ public:
     inline void DrawMiniMap();
     void DrawVisibleWorld() {
         m_world->m_level->Draw(m_world->GetPageMgr()->GetBackPage(), m_world->GetDynamicMgr());
-        m_world->m_transientDrawList->RenderAndPrune(
+        m_world->GetTransientDrawList()->RenderAndPrune(
             m_world->GetPageMgr()->GetBackPage(),
             m_world->GetPageMgr()->GetOverlayPage()
         );

@@ -102,14 +102,14 @@ i32 DemoMover(CDynamic* owner) {
         case DEMO_MOVER_SCROLL_TO_TARGET: {
             i32 cameraX = record->GetWorld()->GetLevel()->m_mainPlane->GetScrollPixelX();
             i32 cameraY = record->GetWorld()->GetLevel()->m_mainPlane->GetScrollPixelY();
-            if (cameraX < record->m_scrollTargetX) {
+            if (cameraX < record->GetScrollTargetX()) {
                 cameraX++;
-            } else if (cameraX > record->m_scrollTargetX) {
+            } else if (cameraX > record->GetScrollTargetX()) {
                 cameraX--;
             }
-            if (cameraY < record->m_scrollTargetY) {
+            if (cameraY < record->GetScrollTargetY()) {
                 cameraY++;
-            } else if (cameraY > record->m_scrollTargetY) {
+            } else if (cameraY > record->GetScrollTargetY()) {
                 cameraY--;
             }
 
@@ -126,16 +126,18 @@ i32 DemoMover(CDynamic* owner) {
                 }
             }
 
-            if (record->m_scrollTargetX == cameraX && record->m_scrollTargetY == cameraY) {
+            if (record->GetScrollTargetX() == cameraX && record->GetScrollTargetY() == cameraY) {
                 record->SetState(IDX(DEMO_MOVER_CHOOSE_TARGET));
             }
             return 1;
         }
         case DEMO_MOVER_CHOOSE_TARGET: {
-            record->m_scrollTargetX =
-                GetRandom(record->GetWorld()->GetLevel()->m_mainPlane->GetPlanePixelWidth());
-            record->m_scrollTargetY =
-                GetRandom(record->GetWorld()->GetLevel()->m_mainPlane->GetPlanePixelHeight());
+            record->SetScrollTargetX(
+                GetRandom(record->GetWorld()->GetLevel()->m_mainPlane->GetPlanePixelWidth())
+            );
+            record->SetScrollTargetY(
+                GetRandom(record->GetWorld()->GetLevel()->m_mainPlane->GetPlanePixelHeight())
+            );
             record->SetState(IDX(DEMO_MOVER_SCROLL_TO_TARGET));
             break;
         }

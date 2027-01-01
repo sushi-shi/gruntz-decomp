@@ -71,6 +71,13 @@ public:
     void SetHitTypeFlags(WwdObjectType flags) {
         m_hitTypeFlags = flags;
     }
+    i32 GetDirection() const {
+        return m_direction;
+    }
+    void SetDirection(i32 direction) {
+        m_direction = direction;
+    }
+
     i32 GetFaceDirection() const {
         return m_faceDirection;
     }
@@ -292,6 +299,10 @@ public:
 
     CImageSet* GetImageSet() const {
         return m_imageSet;
+    }
+
+    CSound* GetSoundCue() const {
+        return m_soundCue;
     }
 
     i32 GetFrameIndex() const {

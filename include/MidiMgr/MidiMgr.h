@@ -26,6 +26,13 @@ public:
     void SetEnabled(b32 enabled) {
         m_midiAvailable = enabled;
     }
+    b32 IsEnabled() const {
+        return m_midiAvailable;
+    }
+    CMidi* GetCurrentSequence() const {
+        return m_currentSequence;
+    }
+
     b32 IsValid() const {
         return m_ownerWindow != NULL;
     }

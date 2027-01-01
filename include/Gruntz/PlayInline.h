@@ -53,7 +53,7 @@ inline void CPlay::UpdateAmbientMusic() {
         if (m_introMusicTimer.Expired()) {
             char sequenceName[64];
             wsprintfA(sequenceName, "AMBIENT%d", GetMidi());
-            if (g_pGruntzMgr->m_musicEnabled != false) {
+            if (g_pGruntzMgr->IsMusicEnabled() != false) {
                 m_mgr->GetMidiMgr()->PlaySequence(sequenceName, true);
             } else {
                 m_mgr->GetMidiMgr()->SelectSequence(sequenceName);

@@ -202,7 +202,7 @@ BOOL CALLBACK Config_AudioDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)
                 EnableWindow(g_hwndVoice, false);
                 EnableWindow(g_hwndVoiceVolume, false);
             }
-            if (g_disableMusic || !g_pGruntzMgr->GetMidiMgr()->m_midiAvailable) {
+            if (g_disableMusic || !g_pGruntzMgr->GetMidiMgr()->IsEnabled()) {
                 EnableWindow(g_hwndMusic, false);
                 EnableWindow(g_hwndMusicVolume, false);
             }
@@ -266,7 +266,7 @@ void Audio_ReadDialog(HWND hDlg) {
                 g_pGruntzMgr->SetMasterVoiceVolume(volume);
             }
         }
-        if (!g_disableAudio && !g_disableMusic && g_pGruntzMgr->GetMidiMgr()->m_midiAvailable) {
+        if (!g_disableAudio && !g_disableMusic && g_pGruntzMgr->GetMidiMgr()->IsEnabled()) {
             g_pGruntzMgr->SetMusic(IsDlgButtonChecked(hDlg, IDC_MUSIC));
             i32 volume = GetScrollBarPos(hDlg, IDC_MUSIC_VOLUME);
             if (volume >= 0 && volume <= 100) {
@@ -294,7 +294,7 @@ void Audio_RestoreSettings() {
             g_pGruntzMgr->SetVoiceEnabled(s_bOrgVoice);
             g_pGruntzMgr->SetMasterVoiceVolume(s_nOrgVoiceVolume);
         }
-        if (!g_disableAudio && !g_disableMusic && g_pGruntzMgr->GetMidiMgr()->m_midiAvailable) {
+        if (!g_disableAudio && !g_disableMusic && g_pGruntzMgr->GetMidiMgr()->IsEnabled()) {
             g_pGruntzMgr->SetMusic(s_bOrgMusic);
             g_pGruntzMgr->GetMidiMgr()->SetMasterVolume(s_nOrgMusicVolume);
         }

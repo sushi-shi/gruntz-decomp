@@ -82,6 +82,10 @@ public:
         memset(m_streamVoices, 0, sizeof(m_streamVoices));
     }
 
+    i32 GetVolume() const {
+        return m_voiceVolume;
+    }
+
     void SetVolume(i32 volume) {
         m_voiceVolume = volume;
     }

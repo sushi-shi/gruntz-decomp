@@ -183,7 +183,7 @@ i32 DrawGlyphString(CWap* ctx, i32 x, i32 y, const char* str, CImageSet* font, i
         i32 c = static_cast<signed char>(str[i]);
         CImage* glyph = font->GetAt(c);
         if (glyph) {
-            ctx->m_transientDrawList->AddImage(x, y, glyph, 0);
+            ctx->GetTransientDrawList()->AddImage(x, y, glyph, 0);
         }
         x += advance;
     }

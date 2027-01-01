@@ -453,7 +453,7 @@ RVA(0x0000c840, 0x13d)
 i32 AmbientSound(CDynamic* obj) {
     CLogic* record = obj->GetLogicRecord();
     CSprite* sprite = static_cast<CSprite*>(obj);
-    if (record->m_state == AMBIENT_SOUND_UNPLACED) {
+    if (record->EventCode() == AMBIENT_SOUND_UNPLACED) {
         obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
         obj->Hide();
         if (record->GetDispatch() == GlobalAmbientSound) {
@@ -461,12 +461,18 @@ i32 AmbientSound(CDynamic* obj) {
         } else {
             obj->ClearFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
         }
-        CSound* cue = sprite->m_soundCue;
+        CSound* cue = sprite->GetSoundCue();
         if (cue != NULL && g_pGruntzMgr != NULL) {
             RECT region;
             CopyRect(&region, &obj->m_hitRect);
-            if (record->m_minX > 0 || record->m_maxX > 0) {
-                SetRect(&region, record->m_minX, record->m_minY, record->m_maxX, record->m_maxY);
+            if (record->GetMinX() > 0 || record->GetMaxX() > 0) {
+                SetRect(
+                    &region,
+                    record->GetMinX(),
+                    record->GetMinY(),
+                    record->GetMaxX(),
+                    record->GetMaxY()
+                );
             }
             if (g_pGruntzMgr->GetAmbientSoundMgr() != NULL) {
                 CAmbientSound* placed;
@@ -516,15 +522,15 @@ RVA(0x0000ca00, 0xf0)
 i32 SpotAmbientSound(CDynamic* obj) {
     CLogic* record = obj->GetLogicRecord();
     CSprite* sprite = static_cast<CSprite*>(obj);
-    switch (record->m_state) {
+    switch (record->EventCode()) {
         case AMBIENT_SOUND_UNPLACED: {
             obj->Hide();
             obj->AddFlags(
                 IDX(WWD_GAME_OBJECT_FLAG_NO_HIT | WWD_GAME_OBJECT_FLAG_DISPATCH_LEAVE_ACTIVE_REGION)
             );
             obj->ClearFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
-            record->m_positionedSound = NULL;
-            CSound* cue = sprite->m_soundCue;
+            record->SetPositionedSound(NULL);
+            CSound* cue = sprite->GetSoundCue();
             if (cue != NULL && g_pGruntzMgr != NULL) {
                 CAmbientSoundMgr* worldSounds = g_pGruntzMgr->GetAmbientSoundMgr();
                 if (worldSounds != NULL) {
@@ -539,7 +545,7 @@ i32 SpotAmbientSound(CDynamic* obj) {
                         0
                     );
                     if (placed != NULL) {
-                        record->m_positionedSound = placed;
+                        record->SetPositionedSound(placed);
                     }
                 }
             }
@@ -547,10 +553,10 @@ i32 SpotAmbientSound(CDynamic* obj) {
             break;
         }
         case ACT_LEAVE_ACTIVE_REGION: {
-            CAmbientPosSound* sound = record->m_positionedSound;
+            CAmbientPosSound* sound = record->GetPositionedSound();
             if (sound != NULL) {
                 g_pGruntzMgr->GetAmbientSoundMgr()->Remove(sound);
-                record->m_positionedSound = NULL;
+                record->SetPositionedSound(NULL);
                 record->SetState(AMBIENT_SOUND_UNPLACED);
             }
             break;

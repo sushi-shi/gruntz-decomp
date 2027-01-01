@@ -177,7 +177,7 @@ b32 CCreditsState::OnUpdate() {
                     0
                 );
             }
-            GetGameManager()->m_owner->SetRunning(false);
+            GetGameManager()->GetGameApp()->SetRunning(false);
             break;
         }
     }
@@ -461,7 +461,7 @@ void CCreditsState::ToggleCheat() {
         }
     } else {
         m_danceTextTimer = 0;
-        CMidi* currentSequence = m_mgr->GetMidiMgr()->m_currentSequence;
+        CMidi* currentSequence = m_mgr->GetMidiMgr()->GetCurrentSequence();
         CMidi* monolithSequence = g_pGruntzMgr->GetMidiMgr()->FindSequence("MONOLITH");
         if (currentSequence == monolithSequence && monolithSequence != NULL
             && monolithSequence->IsPlaying()) {

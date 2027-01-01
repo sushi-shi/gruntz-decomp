@@ -123,6 +123,16 @@ public:
     void ResetFpsSampleWindow(b32 reset);
     void ResetFrameTiming();
 
+    CGameApp* GetGameApp() const {
+        return m_owner;
+    }
+    i32 GetFps() const {
+        return m_fps;
+    }
+    i32 GetTargetFps() const {
+        return m_targetFps;
+    }
+
     const b32& IsSoundEnabled() const {
         return m_soundEnabled;
     }
@@ -235,6 +245,13 @@ public:
     virtual void InitializeDefaultCreateStruct();
 
     static LRESULT CALLBACK GameWindowProc(HWND, UINT, WPARAM, LPARAM);
+
+    HINSTANCE GetInstance() const {
+        return m_hInstance;
+    }
+    b32 IsAppActive() const {
+        return m_appActive;
+    }
 
     void SetRunning(b32 running) {
         m_running = running;

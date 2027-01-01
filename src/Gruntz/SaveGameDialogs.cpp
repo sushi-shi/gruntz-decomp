@@ -103,7 +103,7 @@ BOOL CALLBACK SaveMgr_InfoDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)
                 return true;
             }
             g_pDibMgr = new CDibMgr;
-            if (!g_pDibMgr->Init(g_pGruntzMgr->m_owner->m_hInstance, hDlg, 0)) {
+            if (!g_pDibMgr->Init(g_pGruntzMgr->GetGameApp()->GetInstance(), hDlg, 0)) {
                 break;
             }
             Info_InitDialog(hDlg, g_pGruntzMgr->GetSaveMgr(), g_dialogSaveSlot);

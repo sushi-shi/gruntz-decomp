@@ -174,6 +174,13 @@ public:
         return m_replacementTile;
     }
 
+    i32 GetCellKey() const {
+        return m_cellKey;
+    }
+    TrigLogicId GetLogicType() const {
+        return m_typeId;
+    }
+
     i32 GetTileX() const {
         return m_tileX;
     }

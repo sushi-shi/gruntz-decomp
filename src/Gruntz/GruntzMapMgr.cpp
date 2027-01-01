@@ -210,7 +210,7 @@ i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
     for (CDynamic* obj = childGroup->GetFirstObject(); obj != NULL;
          obj = g_pGruntzMgr->World()->m_dynamicMgr->GetNextObject()) {
 
-        if (obj->m_logicRecord->m_dispatch == &ExitTrigger) {
+        if (obj->m_logicRecord->GetDispatch() == &ExitTrigger) {
             i32 tileX = obj->m_screenX / TILE_SIZE_PX;
             i32 tileY = obj->m_screenY / TILE_SIZE_PX;
             for (i32 xo = -1; xo < 2; xo++) {

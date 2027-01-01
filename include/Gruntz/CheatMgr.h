@@ -39,6 +39,10 @@ public:
         }
         return entry;
     }
+    void SetCheatsUsed(b32 cheatsUsed) {
+        m_cheatsUsed = cheatsUsed;
+    }
+
     b32 HasUsedCheats() const {
         return m_cheatsUsed;
     }

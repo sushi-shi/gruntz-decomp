@@ -413,11 +413,11 @@ CTriggerMgr::GetTriggerFromID(i32 cellKey, GZ_ENUM_PARAM(TrigLogicId, i32) logic
     POSITION pos = m_idleLogics.GetHeadPosition();
     while (pos != NULL) {
         CTileTriggerLogic* elem = static_cast<CTileTriggerLogic*>(m_idleLogics.GetNext(pos));
-        if (elem->m_cellKey == cellKey) {
+        if (elem->GetCellKey() == cellKey) {
             if (logicType == TRIGID_ANY) {
                 return elem;
             }
-            if (elem->m_typeId == logicType) {
+            if (elem->GetLogicType() == logicType) {
                 return elem;
             }
         }
@@ -425,11 +425,11 @@ CTriggerMgr::GetTriggerFromID(i32 cellKey, GZ_ENUM_PARAM(TrigLogicId, i32) logic
     pos = m_timedLogics.GetHeadPosition();
     while (pos != NULL) {
         CTileTriggerLogic* elem = static_cast<CTileTriggerLogic*>(m_timedLogics.GetNext(pos));
-        if (elem->m_cellKey == cellKey) {
+        if (elem->GetCellKey() == cellKey) {
             if (logicType == TRIGID_ANY) {
                 return elem;
             }
-            if (elem->m_typeId == logicType) {
+            if (elem->GetLogicType() == logicType) {
                 return elem;
             }
         }
@@ -506,7 +506,7 @@ CBrickzLogic* CTriggerMgr::GetBrickzFromID(i32 cellKey) {
     POSITION pos = m_brickStacks.GetHeadPosition();
     while (pos != NULL) {
         CBrickzLogic* data = static_cast<CBrickzLogic*>(m_brickStacks.GetNext(pos));
-        if (data->m_cellKey == cellKey) {
+        if (data->GetCellKey() == cellKey) {
             return data;
         }
     }
@@ -651,7 +651,7 @@ i32 CTriggerMgr::Archive(CArchiver* archive, i32 mode, u32 typeId, long payload)
                 if (event->Archive(archive, SERIAL_LOAD, typeId, payload) == 0) {
                     return 0;
                 }
-                event->m_owner = this;
+                event->SetOwner(this);
                 m_brickStacks.AddTail(event);
             }
             if (Load(archive) == 0) {
@@ -738,7 +738,7 @@ i32 CTriggerMgr::SerializeTriggerLogic(
     if (logic == NULL) {
         return 0;
     }
-    TrigLogicId tag = logic->m_typeId;
+    TrigLogicId tag = logic->GetLogicType();
     archive->Write(&tag, sizeof(tag));
 
     switch (tag) {

@@ -151,7 +151,7 @@ void CMenuState::Term() {
     m_world->GetSoundMgr()->RemoveWithPrefix("MENU", "_");
     if (m_world) {
         m_world->GetSoundMgr()->StopAllStreams();
-        m_world->m_transientDrawList->Clear();
+        m_world->GetTransientDrawList()->Clear();
     }
 
     if (m_menuTree) {

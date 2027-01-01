@@ -52,25 +52,25 @@ inline void CMovingLogic::PostprocessState(char* name) {
 }
 
 inline CMovingLogic::CMovingLogic(CDynamic* owner) : CUserLogic(owner) {
-    i32 minX = m_logicRecord->m_minX;
+    i32 minX = m_logicRecord->GetMinX();
     if (minX == 0) {
         Motion()->m_minBounds.m_x = g_movingLogicMin;
     } else {
         Motion()->m_minBounds.m_x = static_cast<double>(minX);
     }
-    i32 minY = m_logicRecord->m_minY;
+    i32 minY = m_logicRecord->GetMinY();
     if (minY == 0) {
         Motion()->m_minBounds.m_y = g_movingLogicMin;
     } else {
         Motion()->m_minBounds.m_y = static_cast<double>(minY);
     }
-    i32 maxX = m_logicRecord->m_maxX;
+    i32 maxX = m_logicRecord->GetMaxX();
     if (maxX == 0) {
         Motion()->m_maxBounds.m_x = g_movingLogicMax;
     } else {
         Motion()->m_maxBounds.m_x = static_cast<double>(maxX);
     }
-    i32 maxY = m_logicRecord->m_maxY;
+    i32 maxY = m_logicRecord->GetMaxY();
     if (maxY == 0) {
         Motion()->m_maxBounds.m_y = g_movingLogicMax;
     } else {

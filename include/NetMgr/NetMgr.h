@@ -198,6 +198,10 @@ public:
     static void ReportError(const char* file, i32 line, HRESULT hr, HWND hWnd);
     static void SetReportMode(b32 log, b32 msgBox, b32 beep, b32 trace);
 
+    CNetService* GetSelectedProvider() const {
+        return m_selectedProvider;
+    }
+
     CSession* GetSelectedSession() const {
         return m_selectedSession;
     }

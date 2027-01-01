@@ -50,6 +50,13 @@ public:
         return m_revealedToPlayer[playerIndex];
     }
 
+    i32 GetCellKey() const {
+        return m_cellKey;
+    }
+    void SetOwner(CTriggerMgr* owner) {
+        m_owner = owner;
+    }
+
     BrickTileId GetBrickTile() const {
         return m_brickTile;
     }

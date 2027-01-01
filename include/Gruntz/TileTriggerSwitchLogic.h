@@ -75,6 +75,10 @@ public:
         m_owner = owner;
     }
 
+    i32 GetRequiredPickupType() const {
+        return m_requiredPickupType;
+    }
+
     i32 GetCellKey() const {
         return m_cellKey;
     }

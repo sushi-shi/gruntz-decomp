@@ -165,7 +165,7 @@ b32 CMultiStartDlg::InitNetControls() {
     m_latencyList = new CConMgr;
     CMulti* multi = g_multi;
     NetConnectionType connectionType = NETCONN_OTHER;
-    CNetService* provider = multi->GetNetMgr()->m_selectedProvider;
+    CNetService* provider = multi->GetNetMgr()->GetSelectedProvider();
     if (multi->IsLobbyLaunch()) {
         connectionType = NETCONN_TCPIP;
     } else if (provider) {
