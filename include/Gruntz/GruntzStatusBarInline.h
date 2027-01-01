@@ -17,9 +17,9 @@
 static __inline void HiCueFind() {
     CSoundMgr* registry = g_gameReg->World()->SoundRegistry();
     if (registry->IsSilent() == false) {
-        CObject* obj = registry->GetSound("GAME_TABHIGHLIGHT1");
-        if (obj) {
-            static_cast<CSound*>(obj)->Play(g_soundVolumePercent, 0, 0, false);
+        CSound* cue = registry->GetSound("GAME_TABHIGHLIGHT1");
+        if (cue != NULL) {
+            cue->Play(g_soundVolumePercent, 0, 0, false);
         }
     }
 }
