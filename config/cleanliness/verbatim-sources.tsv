@@ -33,3 +33,4 @@ src/CryptMgr/CryptMgr.cpp	src-libs-cryptmgr-cryptmgr-cpp
 include/CryptMgr/Blowfish.h	src-libs-cryptmgr-blowfish-h
 include/CryptMgr/CryptMgr.h	src-libs-cryptmgr-cryptmgr-h
 include/CryptMgr/blowfishinternals.h	src-libs-cryptmgr-blowfish-cpp
+include/RegMgr/StdAfx.h	src-libs-regmgr32-stdafx-h
