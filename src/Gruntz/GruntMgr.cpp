@@ -3806,7 +3806,6 @@ b32 CGruntMgr::MakeExplosion(i32 x, i32 y, i32 killerPlayerIndex, i32 animationV
     return spr != NULL;
 }
 
-// @early-stop
 RVA(0x0007b440, 0x3f0)
 b32 CGruntMgr::ExplodeBomb(i32 centerX, i32 centerY, i32 radiusTiles, i32 killerPlayerIndex) {
     ApplyGruntAreaEffect(
@@ -3821,10 +3820,8 @@ b32 CGruntMgr::ExplodeBomb(i32 centerX, i32 centerY, i32 radiusTiles, i32 killer
     i32 tileCx = centerX >> TILE_SHIFT_PX;
     i32 tileCy = centerY >> TILE_SHIFT_PX;
     for (i32 tx = tileCx - radiusTiles; tx <= tileCx + radiusTiles; tx++) {
-        i32 pxX = (tx << TILE_SHIFT_PX) + TILE_HALF_PX;
         for (i32 ty = tileCy - radiusTiles; ty <= tileCy + radiusTiles; ty++) {
-            i32 pxY = (ty << TILE_SHIFT_PX) + TILE_HALF_PX;
-            if (pxX < TILE_HALF_PX || pxY < TILE_HALF_PX) {
+            if (TileCenterPixel(tx) < TILE_HALF_PX || TileCenterPixel(ty) < TILE_HALF_PX) {
                 continue;
             }
             if (tx >= m_world->GetLevel()->m_mainPlane->GetPlanePixelWidth()
@@ -3875,14 +3872,14 @@ b32 CGruntMgr::ExplodeBomb(i32 centerX, i32 centerY, i32 radiusTiles, i32 killer
                 }
             }
 
-            CPoint pt(pxX, pxY);
+            CPoint pt(TileCenterPixel(tx), TileCenterPixel(ty));
             if (!PtInRect(g_gameReg->GetViewBounds(), pt)) {
                 continue;
             }
             CSprite* spr = m_world->GetDynamicMgr()->CreateSprite(
                 0,
-                pxX,
-                pxY,
+                TileCenterPixel(tx),
+                TileCenterPixel(ty),
                 SORTKEY_ACTOR_BEHIND,
                 "Particlez",
                 WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
