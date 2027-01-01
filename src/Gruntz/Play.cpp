@@ -1685,8 +1685,8 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             }
             player = &g_gameReg->GetPlayer(next);
             while (next != current) {
-                if (player->HasJoinedRound() == false
-                    || (player->HasDropped() == false && player->IsEliminated() == false)) {
+                if (player->HasJoinedRound() != false && player->HasDropped() == false
+                    && player->IsEliminated() == false) {
                     break;
                 }
                 next--;
@@ -1702,8 +1702,8 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             }
             player = &g_gameReg->GetPlayer(next);
             while (next != current) {
-                if (player->HasJoinedRound() == false
-                    || (player->HasDropped() == false && player->IsEliminated() == false)) {
+                if (player->HasJoinedRound() != false && player->HasDropped() == false
+                    && player->IsEliminated() == false) {
                     break;
                 }
                 next++;
