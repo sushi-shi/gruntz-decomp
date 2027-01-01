@@ -135,6 +135,8 @@ b32 CGameApp::Init(
         strcpy(gi.m_szGameIdentifier, szGameIdentifier);
     }
     if (szCmdLine) {
+        // Retail bug: m_szCmdLine holds 128 characters and the length is not tested, so a long
+        // command line runs over the rest of the block.
         strcpy(gi.m_szCmdLine, szCmdLine);
     }
 
@@ -167,6 +169,8 @@ b32 CGameApp::RunMessageLoop() {
                     return true;
                 }
                 if (m_hAccel && msg.hwnd == hwnd) {
+                    // Retail bug: the answer is not asked for, so a key that was an accelerator
+                    // goes on to the window as well and works twice.
                     TranslateAcceleratorA(hwnd, m_hAccel, &msg);
                 }
                 TranslateMessage(&msg);
