@@ -167,7 +167,6 @@ void CRollingBall::BuildStateMap() {
     CRollingBall::m_stateMap[id] = static_cast<CActHandler>(&CRollingBall::Idle);
 }
 
-// @early-stop
 RVA(0x000b0140, 0xba8)
 i32 CRollingBall::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
@@ -269,20 +268,12 @@ i32 CRollingBall::Idle() {
                         m_isEnding = true;
                         return 0;
                     }
-                    DWORD timePerTile =
-                        g_ButeMgr.GetDword("Hazardz", "RollingBallTimePerTile", 1000);
-                    m_speed = 16.0 / static_cast<double>(timePerTile);
+                    m_speed = 16.0
+                              / static_cast<double>(
+                                  g_ButeMgr.GetDword("Hazardz", "RollingBallTimePerTile", 1000)
+                              );
 
-                    CMapMgr* grid = g_gameReg->GetMapMgr();
-                    i32 ballTileY = GetTileY();
-                    i32 ballTileX = GetTileX();
-                    i32 tileId;
-                    if (static_cast<u32>(ballTileX) < grid->m_width
-                        && static_cast<u32>(ballTileY) < grid->m_height) {
-                        tileId = grid->m_rows[ballTileY][ballTileX].m_tileId;
-                    } else {
-                        tileId = 0;
-                    }
+                    i32 tileId = g_gameReg->GetMapMgr()->TileIdAt(GetTileX(), GetTileY());
                     switch (static_cast<MovingDeathTileSetAId>(tileId)) {
                         case MOVING_DEATH_A_S_1:
                         case MOVING_DEATH_A_S_2:
