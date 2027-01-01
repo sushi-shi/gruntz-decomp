@@ -3561,9 +3561,8 @@ b32 CGruntMgr::Save(CArchiver* ar) {
             CGrunt* grunt = UnitAt(playerIndex, unitIndex);
             i32 id = 0;
             if (grunt != NULL) {
-                CDynamic* found = NULL;
                 id = grunt->GetSpriteObject()->GetObjectId();
-                world->ChildGroup()->LookupRegisteredObject(id, found);
+                world->ChildGroup()->FindRegisteredObject(id);
             }
             ar->Write(&id, sizeof(id));
         }
@@ -3615,8 +3614,7 @@ b32 CGruntMgr::Save(CArchiver* ar) {
             return false;
         }
         objId = obj->GetSpriteObject()->GetObjectId();
-        CDynamic* found = NULL;
-        world->ChildGroup()->LookupRegisteredObject(objId, found);
+        world->ChildGroup()->FindRegisteredObject(objId);
         ar->Write(&objId, sizeof(objId));
     }
     hasOv = m_actionOptionsMenu != NULL;
