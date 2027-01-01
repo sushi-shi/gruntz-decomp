@@ -2109,7 +2109,7 @@ i32 CGruntMgr::GruntUsingItem(
                         puddle->SwitchAnimationByName("GRUNTZ_GRUNTPUDDLE_GRUNTPUDDLE2", 0);
                         return 1;
                     }
-                    gaugePoints = puddle->m_gaugePoints;
+                    gaugePoints = puddle->GetGaugePoints();
                     puddle->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                     RemovePuddleAt(current);
                     removed = 1;
@@ -2397,8 +2397,7 @@ i32 CGruntMgr::GruntUsingItem(
                 }
                 unit->SetBrickPickupType(PICKUP_BROWNBRICK);
                 unit->SetPendingPickupType(PICKUP_INVALID);
-                unit->m_pendingTriggerPx.x = px;
-                unit->m_pendingTriggerPx.y = py;
+                unit->m_pendingTriggerPx = CPoint(px, py);
                 unit->m_pendingTrigger = true;
                 return 1;
             }
@@ -2412,8 +2411,7 @@ i32 CGruntMgr::GruntUsingItem(
                 unit->SetBrickPickupType(PICKUP_BROWNBRICK);
                 unit->SetPendingPickupType(PICKUP_INVALID);
                 if (cellType == TILEKIND_GAUNTLET_BRICK_A) {
-                    unit->m_pendingTriggerPx.x = px;
-                    unit->m_pendingTriggerPx.y = py;
+                    unit->m_pendingTriggerPx = CPoint(px, py);
                     unit->m_pendingTrigger = true;
                 }
                 return 1;

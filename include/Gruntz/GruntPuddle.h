@@ -40,6 +40,9 @@ public:
     b32 IsPending() const {
         return m_pending;
     }
+    i32 GetGaugePoints() const {
+        return m_gaugePoints;
+    }
 
     i32 Wait();
     b32 Init(i32 playerIndex, i32 colorIndex, b32 animatePlacement, i32 gaugePoints);
