@@ -1265,11 +1265,11 @@ i32 CPlay::SetLevel(i32 level, i32) {
     m_world->ChildGroup()->UpdateObjects(0);
 
     if (!isMultiplayer) {
-        i32 timerX = TIMER_ORIGIN_X_STATUSBAR_RIGHT_PX;
+        i32 timerX = SCREEN_W_PX - STATUSBAR_WIDTH_PX - TIMER_MARGIN_RIGHT_PX;
         if (m_statusBar->GetDockState() != STATUSBAR_DOCK_RIGHT) {
-            timerX = TIMER_ORIGIN_X_PX;
+            timerX = SCREEN_W_PX - TIMER_MARGIN_RIGHT_PX;
         }
-        if (!m_levelTimer->Init(timerX, TIMER_ORIGIN_Y_PX)) {
+        if (!m_levelTimer->Init(timerX, SCREEN_H_PX - TIMER_MARGIN_BOTTOM_PX)) {
             FreeLevelTimer();
             return 0;
         }
@@ -4893,7 +4893,7 @@ i32 CPlay::BuildRockAndCoveredPowerupLogics() {
     if (objects == NULL) {
         return 0;
     }
-    i32 buf[9];
+    i32 replacementTiles[9];
     POSITION pos = objects->GetHeadPosition();
     while (pos != NULL) {
         CDynamic* object = m_world->ChildGroup()->NextChild(pos);
@@ -4914,20 +4914,20 @@ i32 CPlay::BuildRockAndCoveredPowerupLogics() {
         }
         LogicRecordDispatchFn dispatch = object->GetLogicRecord()->GetDispatch();
         if (dispatch == GiantRock) {
-            buf[0] = object->m_extent.left;
-            buf[1] = object->m_extent.top;
-            buf[2] = object->m_extent.right;
-            buf[3] = object->m_area.left;
-            buf[4] = object->m_area.top;
-            buf[5] = object->m_area.right;
-            buf[6] = object->m_switchRect.left;
-            buf[7] = object->m_switchRect.top;
-            buf[8] = object->m_switchRect.right;
+            replacementTiles[0] = object->m_extent.left;
+            replacementTiles[1] = object->m_extent.top;
+            replacementTiles[2] = object->m_extent.right;
+            replacementTiles[3] = object->m_area.left;
+            replacementTiles[4] = object->m_area.top;
+            replacementTiles[5] = object->m_area.right;
+            replacementTiles[6] = object->m_switchRect.left;
+            replacementTiles[7] = object->m_switchRect.top;
+            replacementTiles[8] = object->m_switchRect.right;
             if (m_tileTriggers->AddGiantRockLogic(
                     object->m_speedX,
                     object->m_speedY,
                     object->m_id,
-                    buf,
+                    replacementTiles,
                     object->GetPowerup(),
                     object->GetPoints(),
                     object->GetFaceDirection()
@@ -4941,9 +4941,9 @@ i32 CPlay::BuildRockAndCoveredPowerupLogics() {
             }
             object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         } else if (dispatch == CoveredPowerup) {
-            CGameLevel* ds = m_world->GetLevel();
+            CGameLevel* level = m_world->GetLevel();
             TileCollisionKind tile;
-            PROBE_TILE(ds, object->m_screenX, object->m_screenY, tile);
+            PROBE_TILE(level, object->m_screenX, object->m_screenY, tile);
             if (m_tileTriggers->AddTrigger(
                     tile,
                     TRIGID_COVERED_POWERUP_26,
@@ -4980,48 +4980,45 @@ i32 CPlay::BuildRockAndCoveredPowerupLogics() {
 
 RVA(0x000d5960, 0x160)
 i32 CPlay::AddLevelGruntz() {
-    CObList* chain = m_world->ChildGroup()->GetList();
-    if (chain == NULL) {
+    CObList* objects = m_world->ChildGroup()->GetList();
+    if (objects == NULL) {
         return 0;
     }
-    POSITION pos = chain->GetHeadPosition();
+    POSITION pos = objects->GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* g = m_world->ChildGroup()->NextChild(pos);
-        if (g == NULL) {
+        CDynamic* object = m_world->ChildGroup()->NextChild(pos);
+        if (object == NULL) {
             continue;
         }
-        if (g->GetLogicRecord()->GetDispatch() != GruntStartingPoint) {
+        if (object->GetLogicRecord()->GetDispatch() != GruntStartingPoint) {
             continue;
         }
-        if (g->GetSmarts() == g_curPlayer) {
+        if (object->GetSmarts() == g_curPlayer) {
             continue;
         }
-        i32 x = ((g->m_screenX & ~TILE_MASK_PX) + TILE_HALF_PX);
-        i32 y = ((g->m_screenY & ~TILE_MASK_PX) + TILE_HALF_PX);
-
+        DECLARE_SNAPPED_SCREEN_PIXEL_PAIR(object, x, y)
         if (m_mgr->GetTriggerMgr()->AddGrunt(
-                g->GetSmarts(),
+                object->GetSmarts(),
                 x,
                 y,
-                0x186a0,
-                GRUNT_ENTRANCE_NONE,
-                g->GetScore(),
-                g->GetPowerup(),
-                g->GetDamage(),
-                g->GetPoints(),
-                g->m_direction,
-                g->GetLogicRecord()->m_minX,
-                g->GetLogicRecord()->m_maxX,
-                &g->m_extent
+                100000,
+                IDX(GRUNT_ENTRANCE_NONE),
+                object->GetScore(),
+                object->GetPowerup(),
+                object->GetDamage(),
+                object->GetPoints(),
+                object->m_direction,
+                object->GetLogicRecord()->m_minX,
+                object->GetLogicRecord()->m_maxX,
+                &object->m_extent
             )
             == -1) {
-            CString msg;
-            msg.Format("Could not add Grunt: Player=%d, x=%d, y=%d", g->GetSmarts(), x, y);
-
-            (g_gameReg)->DisplayMessage(msg);
+            CString message;
+            message.Format("Could not add Grunt: Player=%d, x=%d, y=%d", object->GetSmarts(), x, y);
+            g_gameReg->DisplayMessage(message);
             return 0;
         }
-        g->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
+        object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
     }
     return 1;
 }
@@ -5029,42 +5026,39 @@ i32 CPlay::AddLevelGruntz() {
 // @early-stop
 RVA(0x000d5b20, 0xbb)
 i32 CPlay::OnStatusBarDockChanged(StatusBarDock dock, StatusBarDock) {
-    CGruntzMgr* gameManager = m_mgr;
-    i32 timerX = gameManager->m_modeSize.cx;
-    i32 timerY = gameManager->m_modeSize.cy;
-    CLevelTimer* timer;
+    i32 timerX = m_mgr->m_modeSize.cx;
+    i32 timerY = m_mgr->m_modeSize.cy;
     if (dock == STATUSBAR_DOCK_LEFT) {
         m_chatBox->SetPos(CHATBOX_WITH_LEFT_STATUSBAR);
-        timer = m_levelTimer;
+        CLevelTimer* timer = m_levelTimer;
         if (timer != NULL) {
-            timerX -= 0x37;
-            timerY -= 0x16;
+            timerX -= TIMER_MARGIN_RIGHT_PX;
+            timerY -= TIMER_MARGIN_BOTTOM_PX;
             timer->m_baseX = timerX;
             timer->m_baseY = timerY;
         }
     } else if (dock == STATUSBAR_DOCK_RIGHT) {
         m_chatBox->SetPos(CHATBOX_WITH_RIGHT_STATUSBAR);
-        timer = m_levelTimer;
+        CLevelTimer* timer = m_levelTimer;
         if (timer != NULL) {
-            timerX -= 0xd7;
-            timerY -= 0x16;
+            timerX -= STATUSBAR_WIDTH_PX + TIMER_MARGIN_RIGHT_PX;
+            timerY -= TIMER_MARGIN_BOTTOM_PX;
             timer->m_baseX = timerX;
             timer->m_baseY = timerY;
         }
     } else {
         m_chatBox->SetPos(CHATBOX_WITH_HIDDEN_STATUSBAR);
-        timer = m_levelTimer;
+        CLevelTimer* timer = m_levelTimer;
         if (timer != NULL) {
-            timerX -= 0x37;
-            timerY -= 0x16;
+            timerX -= TIMER_MARGIN_RIGHT_PX;
+            timerY -= TIMER_MARGIN_BOTTOM_PX;
             timer->m_baseX = timerX;
             timer->m_baseY = timerY;
         }
     }
 
     if (m_mgr->GetTriggerMgr()->m_cameraSprite != NULL) {
-        CGruntMgr* triggerManager = m_mgr->GetTriggerMgr();
-        triggerManager->ClearCameraSprite();
+        m_mgr->GetTriggerMgr()->ClearCameraSprite();
         m_mgr->GetTriggerMgr()->AddCameraSprite();
     }
     return 1;
@@ -5074,22 +5068,22 @@ i32 CPlay::OnStatusBarDockChanged(StatusBarDock dock, StatusBarDock) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000d5c10, 0x10d)
 i32 CState::DrawScreenTextImage(const char* name) {
-    char buf[0x40];
-    sprintf(buf, "\\SCREENZ\\%sTEXT", name);
-    CRezItm* src = StateResources()->GetRezFromPath(buf, IMGTAG_DIP);
-    if (src == NULL) {
+    char path[64];
+    sprintf(path, "\\SCREENZ\\%sTEXT", name);
+    CRezItm* item = StateResources()->GetRezFromPath(path, IMGTAG_DIP);
+    if (item == NULL) {
         return 0;
     }
     CWap* world = m_world;
-    CVirtPage* page = world->GetDisplayBuffers()->GetBackBuffer();
-    if (page == NULL) {
+    CVirtPage* backBuffer = world->GetDisplayBuffers()->GetBackBuffer();
+    if (backBuffer == NULL) {
         return 0;
     }
-    CImage img(0, world);
-    if (img.Resolve(src, 1) == 0) {
+    CImage image(0, world);
+    if (!image.Resolve(item, 1)) {
         return 0;
     }
-    img.RenderFrame(page, 0x140, 0x158, 0);
+    image.RenderFrame(backBuffer, SCREEN_HALF_W_PX, 344, 0);
     return 1;
 }
 
@@ -5101,37 +5095,34 @@ RVA_COMPGEN(0x000d5e80, 0x5b, ??1CImage@@UAE@XZ)
 
 RVA(0x000d5f00, 0x69)
 i32 CPlay::SetCameraPosition(i32 worldX, i32 worldY) {
-    CGruntzMgr* gameManager = m_mgr;
-    CGruntMgr* triggerManager = gameManager->GetTriggerMgr();
-    triggerManager->StopCameraTracking();
-    CLevelPlane* mainPlane = m_mgr->World()->GetLevel()->m_mainPlane;
-    mainPlane->SetScrollPosition(worldX, worldY);
+    m_mgr->GetTriggerMgr()->StopCameraTracking();
+    m_mgr->World()->GetLevel()->m_mainPlane->SetScrollPosition(worldX, worldY);
     return 1;
 }
 
 RVA(0x000d5f90, 0xd7)
 i32 CPlay::FindStartPointAt(i32 x, i32 y, i32* outX, i32* outY) {
-
-    i32 id = g_curPlayer;
-    CPlayerSlot* slot = &g_gameReg->GetPlayer(id);
-
-    if (slot != NULL
-        && g_gameReg->GetTriggerMgr()->m_unitCountByPlayer[id] < slot->GetMaxGruntz()) {
-        i32 i = 0;
-        if (i < StartMarkerCount()) {
-            do {
-                Coord* m = StartMarkerAt(i);
-                if (m != NULL) {
-                    RECT rc;
-                    SetRect(&rc, m->m_x - 0x20, m->m_y - 0x20, m->m_x + 0x20, m->m_y + 0x20);
-                    if (::PtInRect(&rc, x, y)) {
-                        *outX = m->m_x;
-                        *outY = m->m_y;
-                        return 1;
-                    }
+    i32 playerIndex = g_curPlayer;
+    CPlayerSlot* player = &g_gameReg->GetPlayer(playerIndex);
+    if (player != NULL
+        && g_gameReg->GetTriggerMgr()->m_unitCountByPlayer[playerIndex] < player->GetMaxGruntz()) {
+        for (i32 i = 0; i < StartMarkerCount(); i++) {
+            Coord* marker = StartMarkerAt(i);
+            if (marker != NULL) {
+                RECT markerRect;
+                SetRect(
+                    &markerRect,
+                    marker->m_x - TILE_SIZE_PX,
+                    marker->m_y - TILE_SIZE_PX,
+                    marker->m_x + TILE_SIZE_PX,
+                    marker->m_y + TILE_SIZE_PX
+                );
+                if (::PtInRect(&markerRect, x, y)) {
+                    *outX = marker->m_x;
+                    *outY = marker->m_y;
+                    return 1;
                 }
-                i++;
-            } while (i < StartMarkerCount());
+            }
         }
     }
     return 0;
@@ -5139,7 +5130,7 @@ i32 CPlay::FindStartPointAt(i32 x, i32 y, i32* outX, i32* outY) {
 
 RVA(0x000d60b0, 0x2cd)
 i32 CPlay::StartLevelPlay() {
-    char sequenceName[0x40];
+    char sequenceName[64];
     if (m_mgr->IsMusicEnabled() != false && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
         m_introMusicTimer.Start(INTRO_MUSIC_DURATION_MS);
         wsprintfA(sequenceName, "INTRO%d", GetMidi());
@@ -5151,39 +5142,31 @@ i32 CPlay::StartLevelPlay() {
         wsprintfA(sequenceName, "AMBIENT%d", GetMidi());
         m_mgr->GetMidiManager()->SelectSequence(sequenceName);
         m_mgr->GetMidiManager()->SetCurrentLooping(true);
-        CGruntzMgr* gameManager = g_gameReg;
-        if (gameManager->IsMusicEnabled() != false
-            && gameManager->GetGameMode() == GAMEMODE_BATTLEZ) {
+        if (g_gameReg->IsMusicEnabled() != false && g_gameReg->GetGameMode() == GAMEMODE_BATTLEZ) {
             m_mgr->GetMidiManager()->PlaySequence(sequenceName, true);
         }
         m_introMusicTimer.Clear();
         m_introMusicComplete = true;
     }
     if (m_mgr->GetGameMode() == GAMEMODE_QUESTZ) {
-        CGruntzMgr* reg = g_gameReg;
-
-        if (reg->m_strWorldFile.IsEmpty()) {
+        if (g_gameReg->m_strWorldFile.IsEmpty()) {
             m_mgr->GetGameStats()->UpdateLevelStats(m_levelIndex, true);
-            reg = g_gameReg;
-
-            if (reg->GetCheatMgr()->HasUsedCheats() == false) {
-                i32 id = m_levelIndex;
-                if (id > 0x24 || id == 1) {
-                    reg->GetSaveGame()->UpdateLastLevel(static_cast<QuestLevel>(id));
-                    reg = g_gameReg;
+            if (g_gameReg->GetCheatMgr()->HasUsedCheats() == false) {
+                if (m_levelIndex > IDX(QUESTLEVEL_LAST) || m_levelIndex == IDX(QUESTLEVEL_FIRST)) {
+                    g_gameReg->GetSaveGame()->UpdateLastLevel(CurrentQuestLevel());
                 }
             }
-            reg->GetSaveGame()->Save(NULL, 0x81a6);
+            g_gameReg->GetSaveGame()->Save(NULL, IDS_SAVING_GAME);
         }
-        CGameLevel* g = m_mgr->World()->GetLevel();
-        SetCameraPosition(g->m_header.m_startX, g->m_header.m_startY);
+        CGameLevel* level = m_mgr->World()->GetLevel();
+        SetCameraPosition(level->m_header.m_startX, level->m_header.m_startY);
     } else {
-        CPlayerSlot* slot = &g_gameReg->GetPlayer(g_curPlayer);
-        if (slot != NULL) {
-            SetCameraPosition(slot->GetFocusX(), slot->GetFocusY());
+        CPlayerSlot* player = &g_gameReg->GetPlayer(g_curPlayer);
+        if (player != NULL) {
+            SetCameraPosition(player->GetFocusX(), player->GetFocusY());
         } else {
-            CGameLevel* g = m_mgr->World()->GetLevel();
-            SetCameraPosition(g->m_header.m_startX, g->m_header.m_startY);
+            CGameLevel* level = m_mgr->World()->GetLevel();
+            SetCameraPosition(level->m_header.m_startX, level->m_header.m_startY);
         }
     }
     if (m_cursorSnapSprite != NULL) {
@@ -5193,24 +5176,23 @@ i32 CPlay::StartLevelPlay() {
     if (!AddGruntz()) {
         return 0;
     }
-    for (i32 i = 0; i < 4; i++) {
+    for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         g_gameReg->GetPlayer(i).GetBattlezAiController()->AddGruntz();
     }
     m_levelTimeExpired = false;
-    CLevelTimer* fm = m_levelTimer;
-    if (fm != NULL) {
-        fm->Start();
+    if (m_levelTimer != NULL) {
+        m_levelTimer->Start();
     }
-    CGruntMgr* tl = m_mgr->GetTriggerMgr();
-    tl->m_countdownActive = true;
-    tl->m_finishState = FINISH_STATE_ACTIVE;
-    tl->m_targetingCursorId = 0;
-    tl->m_gooTimer.Clear();
-    tl->m_resourceTimer.Clear();
-    tl->m_finishReason = FINISH_REASON_NONE;
-    tl->m_rollingballWanted = false;
-    tl->m_teleportWanted = false;
-    tl->m_playerControlEnabled = true;
+    CGruntMgr* gruntMgr = m_mgr->GetTriggerMgr();
+    gruntMgr->m_countdownActive = true;
+    gruntMgr->m_finishState = FINISH_STATE_ACTIVE;
+    gruntMgr->m_targetingCursorId = 0;
+    gruntMgr->m_gooTimer.Clear();
+    gruntMgr->m_resourceTimer.Clear();
+    gruntMgr->m_finishReason = FINISH_REASON_NONE;
+    gruntMgr->m_rollingballWanted = false;
+    gruntMgr->m_teleportWanted = false;
+    gruntMgr->m_playerControlEnabled = true;
     return 1;
 }
 
@@ -5224,24 +5206,24 @@ i32 CPlay::OpenLevelOverlay(b32 showQuitConfirmation) {
     m_statusBarDragActive = false;
     ResetCursor();
     if (showQuitConfirmation == false) {
-        CGruntzStatusBar* g = m_statusBar;
-        if (g->GetDockState() == STATUSBAR_HIDDEN) {
-            g->Restore();
+        CGruntzStatusBar* statusBar = m_statusBar;
+        if (statusBar->GetDockState() == STATUSBAR_HIDDEN) {
+            statusBar->Restore();
         }
-        if (g->GetActiveTab() != TAB_GAME) {
-            g->SetMenuItemState(SBICMD_TAB_GAME, MENUITEM_SELECTED);
+        if (statusBar->GetActiveTab() != TAB_GAME) {
+            statusBar->SetMenuItemState(SBICMD_TAB_GAME, MENUITEM_SELECTED);
         }
-        g->SetGameTabContent(GAME_TAB_MISSION_STATUS, true);
-        g->Redraw();
+        statusBar->SetGameTabContent(GAME_TAB_MISSION_STATUS, true);
+        statusBar->Redraw();
     }
     m_statusBar->BuildGameTabResumeButton(true);
-    CGruntzStatusBar* g = m_statusBar;
-    g->m_levelOverlayActive = true;
-    g->m_quitConfirmationActive = showQuitConfirmation;
-    g->RemoveAllItems(false);
-    g->TryActivate();
-    g->m_layoutLocked = true;
-    g->Redraw();
+    CGruntzStatusBar* statusBar = m_statusBar;
+    statusBar->m_levelOverlayActive = true;
+    statusBar->m_quitConfirmationActive = showQuitConfirmation;
+    statusBar->RemoveAllItems(false);
+    statusBar->TryActivate();
+    statusBar->m_layoutLocked = true;
+    statusBar->Redraw();
     m_savedGameTimeMs = g_frameTime;
     return 1;
 }
@@ -5249,9 +5231,8 @@ i32 CPlay::OpenLevelOverlay(b32 showQuitConfirmation) {
 RVA(0x000d6560, 0x45)
 i32 CPlay::CloseLevelOverlay(i32) {
     if (m_levelOverlayOpen != false) {
-        CGruntzStatusBar* worker = m_statusBar;
         m_levelOverlayOpen = false;
-        worker->CloseLevelOverlay();
+        m_statusBar->CloseLevelOverlay();
         if (g_gameReg->GetGameMode() != GAMEMODE_MULTIPLAYER) {
             g_frameTime = m_savedGameTimeMs;
         }
