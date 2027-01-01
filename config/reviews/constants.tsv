@@ -1982,7 +1982,7 @@ return:c:@S@CWarlord@F@Moving#	return	return CWarlord::Moving()	i32	0	4	src/Grun
 return:c:@S@CWarlord@F@Panic#	return	return CWarlord::Panic()	i32	0	4	src/Gruntz/FortressLogic.cpp	1		0	f03e4ea0783a	pending	
 return:c:@S@CWormhole@F@Idle#	return	return CWormhole::Idle()	i32	0	4	src/Gruntz/FortressLogic.cpp	1		0	38d20f2b00df	pending	
 unparsed:FortressLogic.cpp	unparsed	src/Gruntz/FortressLogic.cpp		1	6	src/Gruntz/FortressLogic.cpp	1		0	e3bfe6600607	keep	initial values and area extents of macros
-value:c:@S@CAniAdvanceCursor@F@Advance#i#	value	value CAniAdvanceCursor::Advance(u32)	i32	1	2	src/Gruntz/FortressLogic.cpp	1	ANIM_EVENT_COMPLETE=1	2	80a97d60a745	keep	1 when the last frame ended
+value:c:@S@CAniAdvanceCursor@F@Advance#i#	value	value CAniAdvanceCursor::Advance(u32)	i32	1	2	src/Gruntz/FortressLogic.cpp	1	ANIM_EVENT_KEY_FRAME=1	2	80a97d60a745	keep	1 when the last frame ended
 value:c:@S@CDynamic@F@GetHealth#1	value	value CDynamic::GetHealth()	i32	0	3	src/Gruntz/FortressLogic.cpp	1		0	5279bb11a52e	keep	no colour chosen yet
 value:c:@S@CLogic@F@GetSpeed#1	value	value CLogic::GetSpeed()	i32	0	2	src/Gruntz/FortressLogic.cpp	2		0	269602d7e4b7	keep	0: the level gives no speed, the attribute file does
 value:c:FortressLogic.cpp@S@CExitTrigger@F@Archive#*$@S@CArchiver#I#i#L#@id	value	value Archive::id	i32	0	2	src/Gruntz/FortressLogic.cpp	1		0	a9f51d42e30f	auto:local-zero-init	
@@ -2163,7 +2163,7 @@ value:c:Grunt.cpp@S@CGruntDirectionData@F@Load#*$@S@CArchiver#@i	value	value Loa
 value:c:Grunt.cpp@S@CGruntDirectionData@F@Save#*$@S@CArchiver#@i	value	value Save::i	i32	0	1	src/Gruntz/Grunt.cpp	1		0	5e24f8f01418	auto:loop-counter	
 call:c:@F@Max<#I>#I#I#:argument:1	call	call Max<>(int, int):argument:1	int	0	1	src/Gruntz/GruntBehavior.cpp	1		0	50e8ae66de85	arithmetic	lower bound of health
 call:c:@S@CDynamic@F@SetDamage#I#:argument:1	call	call CDynamic::SetDamage(i32):argument:1	i32	0	1	src/Gruntz/GruntBehavior.cpp	1		0	49c9e7d2e9b6	keep	a planted time bomb starts without damage
-call:c:@S@CDynamic@F@SetSortKey#I#:argument:1/via:+[1]	call	call CDynamic::SetSortKey(i32):argument:1 via +[1]	i32	100000,100033,800000	10	src/Gruntz/GruntBehavior.cpp	2	SORTKEY_ROLLING_BALL_BASE=100000	1	619fc9027dd9	pending	
+call:c:@S@CDynamic@F@SetSortKey#I#:argument:1/via:+[1]	call	call CDynamic::SetSortKey(i32):argument:1 via +[1]	i32	100000,100033,800000	10	src/Gruntz/GruntBehavior.cpp	2	SORTKEY_SCREEN_Y_BASE=100000	1	619fc9027dd9	pending	
 call:c:@S@CDynamic@F@SetSortKey#I#:argument:1/via:UNARY_OPERATOR	call	call CDynamic::SetSortKey(i32):argument:1 via UNARY_OPERATOR	i32	-1	3	src/Gruntz/GruntBehavior.cpp	1		0	a8218aff1ab4	pending	
 call:c:@S@CGrunt@F@GiveItem#I#I#I#I#:argument:3	call	call CGrunt::GiveItem(i32, b32, i32, b32):argument:3	i32	0	14	src/Gruntz/GruntBehavior.cpp	6	SPELL_RANDOM=0	1	8a5023e6ddf2	pending	reopened (was keep; changed: sites) scroll spell, 0 where the pickup is no scroll
 call:c:@S@CGruntMgr@F@AddGruntPuddle#I#I#I#I#I#I#:argument:6	call	call CGruntMgr::AddGruntPuddle(i32, i32, i32, i32, b32, i32):argument:6	i32	25	2	src/Gruntz/GruntBehavior.cpp	2		0	8f0be3a08083	keep	goo points of one grunt

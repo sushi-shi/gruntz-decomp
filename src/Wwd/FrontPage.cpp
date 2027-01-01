@@ -27,7 +27,7 @@ b32 CFrontPage::Init(i32 w, i32 h, ColorDepth bpp) {
         mode |= DDSCL_ALLOWMODEX;
     }
     b32 created;
-    if (HAS(world->m_flags, SURFACEMGR_EMULATION_ONLY)) {
+    if (HAS(world->m_flags, WAP_EMULATION_ONLY)) {
         // API-forced: DirectDraw takes DDCREATE_EMULATIONONLY in the GUID* slot.
         GUID* emulationOnly = reinterpret_cast<GUID*>(DDCREATE_EMULATIONONLY);
         created = deviceManager->CreateDevice(world->m_hWnd, emulationOnly, w, h, bpp, mode);
@@ -63,7 +63,7 @@ b32 CFrontPage::Init(i32 w, i32 h, ColorDepth bpp) {
     }
 
     i32 backBufferCount = 1;
-    if (HAS(GetWorld()->m_flags, SURFACEMGR_TRIPLE_BUFFER)) {
+    if (HAS(GetWorld()->m_flags, WAP_TRIPLE_BUFFER)) {
         backBufferCount = 2;
     }
     m_surface = deviceManager->CreateFlippingPrimarySurface(backBufferCount);
@@ -106,7 +106,7 @@ b32 CFrontPage::Resize(i32 w, i32 h, ColorDepth bpp) {
         return false;
     }
     i32 backBufferCount = 1;
-    if (HAS(GetWorld()->m_flags, SURFACEMGR_TRIPLE_BUFFER)) {
+    if (HAS(GetWorld()->m_flags, WAP_TRIPLE_BUFFER)) {
         backBufferCount = 2;
     }
     m_surface = manager->CreateFlippingPrimarySurface(backBufferCount);

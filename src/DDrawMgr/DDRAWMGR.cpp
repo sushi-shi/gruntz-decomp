@@ -934,7 +934,7 @@ DDSurfacePoolKind CFileImageSurface::GetPoolKind() {
 
 RVA(0x00143cd0, 0x6)
 DDSurfacePoolKind CDDrawPrimarySurface::GetPoolKind() {
-    return POOLKIND_MODE;
+    return POOLKIND_PRIMARY;
 }
 
 RVA(0x00143ce0, 0x6)

@@ -141,7 +141,7 @@ BOOL CALLBACK Multi_MenuDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
             Multi_MenuDlg_Init(hDlg, g_currentMulti);
             return true;
         case WM_COMMAND:
-            if (wParam == IDX(IDC_NET_LOBBY_LAUNCH)) {
+            if (wParam == IDX(IDC_NET_MENU)) {
                 KillTimer(hDlg, NET_DIALOG_TIMER);
                 EndDialog(hDlg, wParam);
                 return true;

@@ -538,7 +538,7 @@ candidateFound:
     CGrunt** r2 = m_gruntMgr->PlayerUnits(m_playerIndex);
     for (i32 k = TM_UNITS_PER_PLAYER; k != 0; k--) {
         CGrunt* g = *r2;
-        if (g != NULL && g->GetBattlezTask() == BZTASK_UNASSIGNED) {
+        if (g != NULL && g->GetBattlezTask() == BZTASK_DEFEND) {
             freeCount++;
         }
         r2++;
@@ -548,7 +548,7 @@ candidateFound:
     if (roll >= m_defenderChance || freeCount >= budget) {
         unit->SetBattlezTask(BZTASK_ADVANCE);
     } else {
-        unit->SetBattlezTask(BZTASK_UNASSIGNED);
+        unit->SetBattlezTask(BZTASK_DEFEND);
     }
     unit->SetAiType(AI_BATTLEZ_PATH);
     unit->SetAiState(AISTATE_SEEK);
@@ -635,7 +635,7 @@ b32 CCompConAI::UpdateAllGruntz() {
                 }
             }
             if (unit->GetEquippedToolType() == PICKUP_BRICK
-                && unit->GetBattlezTask() == BZTASK_UNASSIGNED) {
+                && unit->GetBattlezTask() == BZTASK_DEFEND) {
                 unit->SetBattlezTask(BZTASK_CARRY_BRICK);
                 unit->RecycleCoords();
             }
@@ -859,7 +859,7 @@ b32 CCompConAI::UpdateAllGruntz() {
                 && unit->GetAnimationActName() != "I" && unit->GetAnimationActName() != "G"
                 && unit->GetAnimationActName() != "L" && unit->GetAnimationActName() != "P"
                 && unit->GetAnimationActName() != "J" && unit->GetAnimationActName() != "C"
-                && unit->GetAnimationActName() != "R" && unit->GetBattlezTask() != BZTASK_UNASSIGNED
+                && unit->GetAnimationActName() != "R" && unit->GetBattlezTask() != BZTASK_DEFEND
                 && RouteToNearbyEnemy(unit) != false) {
                 routed = true;
             }
@@ -912,7 +912,7 @@ b32 CCompConAI::UpdateAllGruntz() {
         m_mapMgr->Clip(NULL);
         if (!routed) {
             switch (unit->GetBattlezTask()) {
-                case BZTASK_UNASSIGNED:
+                case BZTASK_DEFEND:
                     StepDefenderUnit(unit);
                     break;
                 case BZTASK_PURSUE_ENEMY:
@@ -979,7 +979,7 @@ b32 CCompConAI::UpdateAllGruntz() {
                 if (unit->GetEquippedToolType() != PICKUP_WINGZ) {
                     continue;
                 }
-                if (!(cell & IDX(CELL_FLAG_SPECIAL)) && !(cell & IDX(CELL_FLAG_WATER))) {
+                if (!(cell & IDX(CELL_FLAG_DEATH)) && !(cell & IDX(CELL_FLAG_WATER))) {
                     continue;
                 }
                 if (cell & BRICKZ_CELL_OCCUPIED) {
@@ -1073,7 +1073,7 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
                 CellKey(unit->GetScreenTile().m_x, unit->GetScreenTile().m_y),
                 TRIGID_ANY
             );
-            if (rec->GetType() == TRIGID_SWITCH_2) {
+            if (rec->GetType() == TRIGID_HOLD_SWITCH) {
                 unit->SetAiState(AISTATE_SEEK);
                 unit->RecycleCoords();
                 unit->SetBattlezTask(BZTASK_SEEK_SWITCH);
@@ -1095,7 +1095,7 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
             i32 secondCellFlags = m_mapMgr->CellFlagsAt(bx, by);
             if (secondCellFlags & IDX(CELL_FLAG_BREAKABLE)) {
                 i32 firstCellFlags = m_mapMgr->CellFlagsAt(ax, ay);
-                if (!(firstCellFlags & IDX(CELL_FLAG_SPECIAL))) {
+                if (!(firstCellFlags & IDX(CELL_FLAG_DEATH))) {
                     m_gruntMgr->UseTool(
                         unit->GetPlayerIndex(),
                         unit->GetUnitIndex(),
@@ -1160,7 +1160,7 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
                     return true;
                 }
             }
-            i32 wingzGate = pathHeadFlags & IDX(CELL_FLAG_SPECIAL);
+            i32 wingzGate = pathHeadFlags & IDX(CELL_FLAG_DEATH);
             if (wingzGate) {
                 if (unit->GetEquippedToolType() == PICKUP_WINGZ) {
                     return true;
@@ -1211,7 +1211,7 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
                 return false;
             }
         }
-        if (pathHeadFlags & IDX(CELL_FLAG_SPECIAL)) {
+        if (pathHeadFlags & IDX(CELL_FLAG_DEATH)) {
             if (unit->GetEquippedToolType() != PICKUP_WINGZ) {
                 goto returnZero;
             }
@@ -1918,7 +1918,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                                     scanRow,
                                     &path,
                                     0,
-                                    IDX(CELL_FLAG_SOLID | CELL_FLAG_SPECIAL | CELL_FLAG_WATER
+                                    IDX(CELL_FLAG_SOLID | CELL_FLAG_DEATH | CELL_FLAG_WATER
                                         | CELL_FLAG_SPIKES | CELL_FLAG_SINK_HAZARD
                                         | CELL_FLAG_GAUNTLET_BRICK)
                                         | BRICKZ_CELL_OCCUPIED,
@@ -1955,7 +1955,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
         g->GetScreenTile(&tp);
         i32 key = CellKey(keyHi, tp.m_y);
         CTileTriggerSwitchLogic* r = m_tileTriggers->FindSwitchLogic(key, TRIGID_ANY);
-        if (r->GetType() == TRIGID_SWITCH_2) {
+        if (r->GetType() == TRIGID_HOLD_SWITCH) {
             g->SetAiState(AISTATE_SEEK);
             g->RecycleCoords();
             g->SetBattlezTask(BZTASK_SEEK_SWITCH);
@@ -2191,7 +2191,7 @@ void CCompConAI::ClaimTilesAround(CGrunt* unit, i32 col, i32 row, b32 requireUno
     if (g_battlezClaimSearchActive == false) {
         return;
     }
-    const MapCellFlags blocked = CELL_FLAG_SOLID | CELL_FLAG_SPECIAL | CELL_FLAG_GAUNTLET_BRICK;
+    const MapCellFlags blocked = CELL_FLAG_SOLID | CELL_FLAG_DEATH | CELL_FLAG_GAUNTLET_BRICK;
     i32 flags = m_mapMgr->m_rows[row][col].m_flags;
     if (flags & IDX(CELL_FLAG_HIDDEN_POWERUP)) {
         CPtrList powerupPath(10);
@@ -2456,7 +2456,7 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
                             g_gameReg->GetVoiceMgr()->PlayVoice(unit, 0x366, -1, 0, -1, -1);
                         }
                         m_blockedVoiceTiming.Clear();
-                        m_blockedVoiceTiming.m_intervalLo = BLOCKED_VOICE_INTERVAL_MS;
+                        m_blockedVoiceTiming.m_intervalLo = ENEMY_DETECT_VOICE_INTERVAL_MS;
                         m_blockedVoiceTiming.m_intervalHi = 0;
                         m_blockedVoiceTiming.m_start = g_frameTime;
                     }
@@ -2708,7 +2708,7 @@ b32 CCompConAI::GiveRandomResource(CGrunt* unit) {
                 if (u == NULL) {
                     continue;
                 }
-                if (u->GetBattlezTask() != BZTASK_UNASSIGNED) {
+                if (u->GetBattlezTask() != BZTASK_DEFEND) {
                     continue;
                 }
                 if (u->IsInCombat() != false) {

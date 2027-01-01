@@ -62,7 +62,7 @@ b32 CPageMgr::Init(i32 w, i32 h, ColorDepth bpp, i32 flags) {
         GetWorld()->SetInitError(WORLDERR_BACK_SURFACE);
         return false;
     }
-    if (!HAS(flags, SURFACEMGR_SKIP_OVERLAY)) {
+    if (!HAS(flags, WAP_SKIP_OVERLAY)) {
         if (!m_overlayPage->Init(w, h, bpp, 0)) {
             GetWorld()->SetInitError(WORLDERR_OVERLAY_SURFACE);
             return false;
@@ -220,7 +220,7 @@ void CPageMgr::ClearAllPages(u32 color) {
     m_frontPage->GetSurface()->Flip(NULL);
     m_backPage->GetSurface()->Fill(color);
     m_frontPage->GetSurface()->Flip(NULL);
-    if (HAS(GetWorld()->m_flags, SURFACEMGR_TRIPLE_BUFFER)) {
+    if (HAS(GetWorld()->m_flags, WAP_TRIPLE_BUFFER)) {
         m_backPage->GetSurface()->Fill(color);
         m_frontPage->GetSurface()->Flip(NULL);
     }
@@ -229,7 +229,7 @@ void CPageMgr::ClearAllPages(u32 color) {
 RVA(0x00158dc0, 0x7d)
 b32 CPageMgr::CopyFrontToBackBuffers() {
     b32 ok = CopyFrontToSurface(m_backPage);
-    if (ok && HAS(GetWorld()->m_flags, SURFACEMGR_TRIPLE_BUFFER)) {
+    if (ok && HAS(GetWorld()->m_flags, WAP_TRIPLE_BUFFER)) {
         m_frontPage->GetSurface()->Flip(NULL);
         ok = CopyFrontToSurface(m_backPage);
     }

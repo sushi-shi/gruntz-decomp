@@ -225,8 +225,8 @@ CGrunt::CGrunt(CDynamic* owner) : CMovingLogic(owner), CWapX(owner) {
     UNSET_COORD(m_unusedBattleCell);
     m_guardCommandPending = false;
     m_aiState = AISTATE_SEEK;
-    m_battlezTask = BZTASK_UNASSIGNED;
-    m_object->SetSortKey(m_object->m_screenY + SORTKEY_ROLLING_BALL_BASE);
+    m_battlezTask = BZTASK_DEFEND;
+    m_object->SetSortKey(m_object->m_screenY + SORTKEY_SCREEN_Y_BASE);
     m_enemyDetectVoicePending = true;
 }
 
@@ -1012,7 +1012,7 @@ b32 CGrunt::StepGruntMovement() {
     }
     if (usingSpring != false
         && ((flags & IDX(CELL_FLAG_SPIKES | CELL_FLAG_WATER_CROSSING))
-            || (flags & IDX(CELL_FLAG_SPECIAL)))) {
+            || (flags & IDX(CELL_FLAG_DEATH)))) {
         if (target.m_x == m_destinationPx.m_x && target.m_y == m_destinationPx.m_y) {
             if (flags & BRICKZ_BLOCKED_MASK) {
                 SetDirection(1000, direction);
@@ -1082,7 +1082,7 @@ b32 CGrunt::StepGruntMovement() {
     }
     if (usingWingz) {
         if ((flags
-             & IDX(CELL_FLAG_SPECIAL | CELL_FLAG_WATER | CELL_FLAG_SPIKES | CELL_FLAG_SINK_HAZARD))
+             & IDX(CELL_FLAG_DEATH | CELL_FLAG_WATER | CELL_FLAG_SPIKES | CELL_FLAG_SINK_HAZARD))
             && m_wingzEnabled == false) {
             SetWingz(true);
         }
@@ -1318,14 +1318,14 @@ b32 CGrunt::Init(
 ) {
     if (aiType != AI_NONE) {
         if (aiType != AI_BATTLEZ_PATH) {
-            m_blockedMask = ARRIVAL_FLAGS_ENEMY;
+            m_blockedMask = BLOCKED_MASK_ENEMY;
         } else {
-            m_blockedMask = ARRIVAL_FLAGS_BATTLEZ;
+            m_blockedMask = BLOCKED_MASK_BATTLEZ;
         }
     } else {
-        m_blockedMask = ARRIVAL_FLAGS_PLAYER;
+        m_blockedMask = BLOCKED_MASK_PLAYER;
         if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
-            m_blockedMask = ARRIVAL_FLAGS_PLAYER_SINGLE;
+            m_blockedMask = BLOCKED_MASK_PLAYER_QUESTZ;
         }
     }
     m_arrivalTargetPx.Set(-1, -1);
@@ -1733,7 +1733,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
                 m_defenderRadius = 1;
             }
             m_passableMask =
-                IDX(CELL_FLAG_SPECIAL | CELL_FLAG_WATER | CELL_FLAG_SPIKES | CELL_FLAG_SINK_HAZARD);
+                IDX(CELL_FLAG_DEATH | CELL_FLAG_WATER | CELL_FLAG_SPIKES | CELL_FLAG_SINK_HAZARD);
             m_wingzEnabled = false;
             m_wingzTime = 100;
             m_toolConfigured = true;
@@ -2275,7 +2275,7 @@ b32 CGrunt::SnapBack(b32 clearArrivalState) {
     m_object->SetScreenX(m_previousTilePx.m_x);
     m_object->SetScreenY(m_previousTilePx.m_y);
     object = m_object;
-    object->SetSortKey(object->m_screenY + SORTKEY_ROLLING_BALL_BASE);
+    object->SetSortKey(object->m_screenY + SORTKEY_SCREEN_Y_BASE);
 
     i32 oldY = m_tilePx.m_y >> TILE_SHIFT_PX;
     i32 oldX = m_tilePx.m_x >> TILE_SHIFT_PX;
@@ -2301,7 +2301,7 @@ void CGrunt::SnapForward(b32 clearArrivalState) {
     m_object->SetScreenX(m_tilePx.m_x);
     m_object->SetScreenY(m_tilePx.m_y);
     CSprite* object = m_object;
-    object->SetSortKey(object->m_screenY + SORTKEY_ROLLING_BALL_BASE);
+    object->SetSortKey(object->m_screenY + SORTKEY_SCREEN_Y_BASE);
     StopGrunt(clearArrivalState, 1);
     if (m_betweenTiles != false) {
 
@@ -2721,7 +2721,7 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
     }
     i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(tileX, tileY);
     if ((flags & (BRICKZ_BLOCKED_MASK | IDX(CELL_FLAG_SPIKES)))
-        || (flags & IDX(CELL_FLAG_SPECIAL | CELL_FLAG_ARROW))) {
+        || (flags & IDX(CELL_FLAG_DEATH | CELL_FLAG_ARROW))) {
         return false;
     }
 
@@ -3554,7 +3554,7 @@ b32 CGrunt::DropTool() {
     i32 tileX = centerX >> TILE_SHIFT_PX;
     i32 tileY = centerY >> TILE_SHIFT_PX;
     i32 cellFlags = g_gameReg->GetMapMgr()->CellFlagsAt(tileX, tileY);
-    if ((cellFlags & BRICKZ_BLOCKED_MASK) || (cellFlags & IDX(CELL_FLAG_SPECIAL))) {
+    if ((cellFlags & BRICKZ_BLOCKED_MASK) || (cellFlags & IDX(CELL_FLAG_DEATH))) {
         return false;
     }
     m_gruntMgr->AddInGameIcon(toolType, centerX, centerY, 0, 1, 0);
@@ -3739,7 +3739,7 @@ b32 CGrunt::FindDetour() {
                 if (!CanEnterCell(
                         flags,
                         m_blockedMask
-                            | (BRICKZ_CELL_OCCUPIED | IDX(CELL_FLAG_OBJECT | CELL_FLAG_SPECIAL)),
+                            | (BRICKZ_CELL_OCCUPIED | IDX(CELL_FLAG_OBJECT | CELL_FLAG_DEATH)),
                         m_passableMask
                     )) {
                     continue;
@@ -3753,7 +3753,7 @@ b32 CGrunt::FindDetour() {
                     &detour,
                     0,
                     m_blockedMask
-                        | (BRICKZ_CELL_OCCUPIED | IDX(CELL_FLAG_OBJECT | CELL_FLAG_SPECIAL)),
+                        | (BRICKZ_CELL_OCCUPIED | IDX(CELL_FLAG_OBJECT | CELL_FLAG_DEATH)),
                     m_passableMask
                 );
                 if (found != 0) {

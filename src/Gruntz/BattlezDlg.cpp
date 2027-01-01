@@ -323,31 +323,31 @@ static LRESULT CALLBACK BattlezMapComboEditProc(HWND hWnd, UINT msg, WPARAM wPar
 RVA(0x00015aa0, 0x6)
 DATA_MESSAGE_MAP(0x001e88b0, 0x001e88b8)
 BEGIN_MESSAGE_MAP(CBattlezDlg, CDialog)
-    ON_CBN_SELCHANGE(CTRL_PLAYER_TYPE0, CBattlezDlg::OnSelChangeType1)
-    ON_CBN_SELCHANGE(CTRL_PLAYER_TYPE1, CBattlezDlg::OnSelChangeType2)
-    ON_CBN_SELCHANGE(CTRL_PLAYER_TYPE2, CBattlezDlg::OnSelChangeType3)
-    ON_CBN_SELCHANGE(CTRL_PLAYER_TYPE3, CBattlezDlg::OnSelChangeType4)
+    ON_CBN_SELCHANGE(IDC_TYPE1, CBattlezDlg::OnSelChangeType1)
+    ON_CBN_SELCHANGE(IDC_TYPE2, CBattlezDlg::OnSelChangeType2)
+    ON_CBN_SELCHANGE(IDC_TYPE3, CBattlezDlg::OnSelChangeType3)
+    ON_CBN_SELCHANGE(IDC_TYPE4, CBattlezDlg::OnSelChangeType4)
     ON_WM_MEASUREITEM()
     ON_WM_DRAWITEM()
-    ON_BN_CLICKED(CTRL_PLAYER_COLOR0, CBattlezDlg::OnColor1)
-    ON_BN_CLICKED(CTRL_PLAYER_COLOR1, CBattlezDlg::OnColor2)
-    ON_BN_CLICKED(CTRL_PLAYER_COLOR2, CBattlezDlg::OnColor3)
-    ON_BN_CLICKED(CTRL_PLAYER_COLOR3, CBattlezDlg::OnColor4)
+    ON_BN_CLICKED(IDC_COLOR1, CBattlezDlg::OnColor1)
+    ON_BN_CLICKED(IDC_COLOR2, CBattlezDlg::OnColor2)
+    ON_BN_CLICKED(IDC_COLOR3, CBattlezDlg::OnColor3)
+    ON_BN_CLICKED(IDC_COLOR4, CBattlezDlg::OnColor4)
     ON_BN_CLICKED(IDC_LOAD_CUSTOM, CBattlezDlg::OnLoadCustom)
     ON_CBN_SELCHANGE(IDC_MAPLIST, CBattlezDlg::OnSelchangeMaplist)
-    ON_EN_KILLFOCUS(CTRL_PLAYER_NAME0, CBattlezDlg::OnKillfocusName1)
-    ON_EN_KILLFOCUS(CTRL_PLAYER_NAME1, CBattlezDlg::OnKillfocusName2)
-    ON_EN_KILLFOCUS(CTRL_PLAYER_NAME2, CBattlezDlg::OnKillfocusName3)
-    ON_EN_KILLFOCUS(CTRL_PLAYER_NAME3, CBattlezDlg::OnKillfocusName4)
-    ON_EN_CHANGE(CTRL_PLAYER_NAME1, CBattlezDlg::OnChangeName2)
-    ON_EN_CHANGE(CTRL_PLAYER_NAME0, CBattlezDlg::OnChangeName1)
-    ON_EN_CHANGE(CTRL_PLAYER_NAME2, CBattlezDlg::OnChangeName3)
-    ON_EN_CHANGE(CTRL_PLAYER_NAME3, CBattlezDlg::OnChangeName4)
+    ON_EN_KILLFOCUS(IDC_NAME1, CBattlezDlg::OnKillfocusName1)
+    ON_EN_KILLFOCUS(IDC_NAME2, CBattlezDlg::OnKillfocusName2)
+    ON_EN_KILLFOCUS(IDC_NAME3, CBattlezDlg::OnKillfocusName3)
+    ON_EN_KILLFOCUS(IDC_NAME4, CBattlezDlg::OnKillfocusName4)
+    ON_EN_CHANGE(IDC_NAME2, CBattlezDlg::OnChangeName2)
+    ON_EN_CHANGE(IDC_NAME1, CBattlezDlg::OnChangeName1)
+    ON_EN_CHANGE(IDC_NAME3, CBattlezDlg::OnChangeName3)
+    ON_EN_CHANGE(IDC_NAME4, CBattlezDlg::OnChangeName4)
     ON_WM_PAINT()
-    ON_CBN_SELCHANGE(CTRL_PLAYER_MAX_GRUNTZ0, CBattlezDlg::OnSelchangeMaxgruntz1)
-    ON_CBN_SELCHANGE(CTRL_PLAYER_MAX_GRUNTZ1, CBattlezDlg::OnSelchangeMaxgruntz2)
-    ON_CBN_SELCHANGE(CTRL_PLAYER_MAX_GRUNTZ2, CBattlezDlg::OnSelchangeMaxgruntz3)
-    ON_CBN_SELCHANGE(CTRL_PLAYER_MAX_GRUNTZ3, CBattlezDlg::OnSelchangeMaxgruntz4)
+    ON_CBN_SELCHANGE(IDC_MAXGRUNTZ1, CBattlezDlg::OnSelchangeMaxgruntz1)
+    ON_CBN_SELCHANGE(IDC_MAXGRUNTZ2, CBattlezDlg::OnSelchangeMaxgruntz2)
+    ON_CBN_SELCHANGE(IDC_MAXGRUNTZ3, CBattlezDlg::OnSelchangeMaxgruntz3)
+    ON_CBN_SELCHANGE(IDC_MAXGRUNTZ4, CBattlezDlg::OnSelchangeMaxgruntz4)
 END_MESSAGE_MAP()
 
 RVA(0x00015ac0, 0x60)
@@ -355,16 +355,16 @@ CComboBox* CBattlezDlg::GetTypeComboBox(i32 slot) {
     CComboBox* result = NULL;
     switch (static_cast<PlayerSlot>(slot)) {
         case PLAYER_SLOT_0:
-            result = static_cast<CComboBox*>(GetDlgItem(CTRL_PLAYER_TYPE0));
+            result = static_cast<CComboBox*>(GetDlgItem(IDC_TYPE1));
             break;
         case PLAYER_SLOT_1:
-            result = static_cast<CComboBox*>(GetDlgItem(CTRL_PLAYER_TYPE1));
+            result = static_cast<CComboBox*>(GetDlgItem(IDC_TYPE2));
             break;
         case PLAYER_SLOT_2:
-            result = static_cast<CComboBox*>(GetDlgItem(CTRL_PLAYER_TYPE2));
+            result = static_cast<CComboBox*>(GetDlgItem(IDC_TYPE3));
             break;
         case PLAYER_SLOT_3:
-            result = static_cast<CComboBox*>(GetDlgItem(CTRL_PLAYER_TYPE3));
+            result = static_cast<CComboBox*>(GetDlgItem(IDC_TYPE4));
             break;
     }
     return result;
@@ -375,16 +375,16 @@ CEdit* CBattlezDlg::GetNameEditCtrl(i32 slot) {
     CEdit* result = NULL;
     switch (static_cast<PlayerSlot>(slot)) {
         case PLAYER_SLOT_0:
-            result = static_cast<CEdit*>(GetDlgItem(CTRL_PLAYER_NAME0));
+            result = static_cast<CEdit*>(GetDlgItem(IDC_NAME1));
             break;
         case PLAYER_SLOT_1:
-            result = static_cast<CEdit*>(GetDlgItem(CTRL_PLAYER_NAME1));
+            result = static_cast<CEdit*>(GetDlgItem(IDC_NAME2));
             break;
         case PLAYER_SLOT_2:
-            result = static_cast<CEdit*>(GetDlgItem(CTRL_PLAYER_NAME2));
+            result = static_cast<CEdit*>(GetDlgItem(IDC_NAME3));
             break;
         case PLAYER_SLOT_3:
-            result = static_cast<CEdit*>(GetDlgItem(CTRL_PLAYER_NAME3));
+            result = static_cast<CEdit*>(GetDlgItem(IDC_NAME4));
             break;
     }
     return result;
@@ -395,16 +395,16 @@ CComboBox* CBattlezDlg::GetMaxGruntzComboBox(i32 slot) {
     CComboBox* result = NULL;
     switch (static_cast<PlayerSlot>(slot)) {
         case PLAYER_SLOT_0:
-            result = static_cast<CComboBox*>(GetDlgItem(CTRL_PLAYER_MAX_GRUNTZ0));
+            result = static_cast<CComboBox*>(GetDlgItem(IDC_MAXGRUNTZ1));
             break;
         case PLAYER_SLOT_1:
-            result = static_cast<CComboBox*>(GetDlgItem(CTRL_PLAYER_MAX_GRUNTZ1));
+            result = static_cast<CComboBox*>(GetDlgItem(IDC_MAXGRUNTZ2));
             break;
         case PLAYER_SLOT_2:
-            result = static_cast<CComboBox*>(GetDlgItem(CTRL_PLAYER_MAX_GRUNTZ2));
+            result = static_cast<CComboBox*>(GetDlgItem(IDC_MAXGRUNTZ3));
             break;
         case PLAYER_SLOT_3:
-            result = static_cast<CComboBox*>(GetDlgItem(CTRL_PLAYER_MAX_GRUNTZ3));
+            result = static_cast<CComboBox*>(GetDlgItem(IDC_MAXGRUNTZ4));
             break;
     }
     return result;
@@ -415,16 +415,16 @@ CButton* CBattlezDlg::GetColourButton(i32 slot) {
     CButton* result = NULL;
     switch (static_cast<PlayerSlot>(slot)) {
         case PLAYER_SLOT_0:
-            result = static_cast<CButton*>(GetDlgItem(CTRL_PLAYER_COLOR0));
+            result = static_cast<CButton*>(GetDlgItem(IDC_COLOR1));
             break;
         case PLAYER_SLOT_1:
-            result = static_cast<CButton*>(GetDlgItem(CTRL_PLAYER_COLOR1));
+            result = static_cast<CButton*>(GetDlgItem(IDC_COLOR2));
             break;
         case PLAYER_SLOT_2:
-            result = static_cast<CButton*>(GetDlgItem(CTRL_PLAYER_COLOR2));
+            result = static_cast<CButton*>(GetDlgItem(IDC_COLOR3));
             break;
         case PLAYER_SLOT_3:
-            result = static_cast<CButton*>(GetDlgItem(CTRL_PLAYER_COLOR3));
+            result = static_cast<CButton*>(GetDlgItem(IDC_COLOR4));
             break;
     }
     return result;
@@ -565,7 +565,7 @@ void CBattlezDlg::OnDrawItem(i32 nIDCtl, DRAWITEMSTRUCT* lpdis) {
     COLORREF color;
     b32 shouldDraw = false;
     switch (nIDCtl) {
-        case CTRL_PLAYER_COLOR0:
+        case IDC_COLOR1:
             if (GetColourButton(0)->IsWindowEnabled()) {
                 color = TintColorRef(m_gameManager->GetPlayer(0).GetColor());
             } else {
@@ -573,7 +573,7 @@ void CBattlezDlg::OnDrawItem(i32 nIDCtl, DRAWITEMSTRUCT* lpdis) {
             }
             shouldDraw = true;
             break;
-        case CTRL_PLAYER_COLOR1:
+        case IDC_COLOR2:
             if (GetColourButton(1)->IsWindowEnabled()) {
                 color = TintColorRef(m_gameManager->GetPlayer(1).GetColor());
             } else {
@@ -581,7 +581,7 @@ void CBattlezDlg::OnDrawItem(i32 nIDCtl, DRAWITEMSTRUCT* lpdis) {
             }
             shouldDraw = true;
             break;
-        case CTRL_PLAYER_COLOR2:
+        case IDC_COLOR3:
             if (GetColourButton(2)->IsWindowEnabled()) {
                 color = TintColorRef(m_gameManager->GetPlayer(2).GetColor());
             } else {
@@ -589,7 +589,7 @@ void CBattlezDlg::OnDrawItem(i32 nIDCtl, DRAWITEMSTRUCT* lpdis) {
             }
             shouldDraw = true;
             break;
-        case CTRL_PLAYER_COLOR3:
+        case IDC_COLOR4:
             if (GetColourButton(3)->IsWindowEnabled()) {
                 color = TintColorRef(m_gameManager->GetPlayer(3).GetColor());
             } else {
@@ -614,7 +614,7 @@ void CBattlezDlg::OnColor1() {
     if (dlg.DoModal() == IDOK) {
         if (ChangeColor(0, dlg.m_pickedColor)) {
             OnPlayerOptionsChanged();
-            GetDlgItem(CTRL_PLAYER_COLOR0)->InvalidateRect(NULL, true);
+            GetDlgItem(IDC_COLOR1)->InvalidateRect(NULL, true);
         }
     }
 }
@@ -626,7 +626,7 @@ void CBattlezDlg::OnColor2() {
     if (dlg.DoModal() == IDOK) {
         if (ChangeColor(1, dlg.m_pickedColor)) {
             OnPlayerOptionsChanged();
-            GetDlgItem(CTRL_PLAYER_COLOR1)->InvalidateRect(NULL, true);
+            GetDlgItem(IDC_COLOR2)->InvalidateRect(NULL, true);
         }
     }
 }
@@ -637,7 +637,7 @@ void CBattlezDlg::OnColor3() {
     if (dlg.DoModal() == IDOK) {
         if (ChangeColor(2, dlg.m_pickedColor)) {
             OnPlayerOptionsChanged();
-            GetDlgItem(CTRL_PLAYER_COLOR2)->InvalidateRect(NULL, true);
+            GetDlgItem(IDC_COLOR3)->InvalidateRect(NULL, true);
         }
     }
 }
@@ -648,7 +648,7 @@ void CBattlezDlg::OnColor4() {
     if (dlg.DoModal() == IDOK) {
         if (ChangeColor(3, dlg.m_pickedColor)) {
             OnPlayerOptionsChanged();
-            GetDlgItem(CTRL_PLAYER_COLOR3)->InvalidateRect(NULL, true);
+            GetDlgItem(IDC_COLOR4)->InvalidateRect(NULL, true);
         }
     }
 }

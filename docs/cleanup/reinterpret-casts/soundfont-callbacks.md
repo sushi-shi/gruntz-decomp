@@ -25,7 +25,7 @@ reinterpret_cast<SfManagerFactory*>(GetProcAddress(g_sfDll, "SFManager"))
 
 ## Evidence and correction
 
-[SFManager_SelectBestDevice](../../../src/Gruntz/SoundFont.cpp#L78) requests interface `0x00010000`. The existing [Creative header](../../../vendor/sfman-1.01/SFMAN.H) defines that as `ID_SFMANL100API`, distinct from `ID_SFMANL101API` (`0x00010001`), but omitted the 1.0 table declaration.
+[SF_Init](../../../src/Gruntz/SoundFont.cpp#L78) requests interface `0x00010000`. The existing [Creative header](../../../vendor/sfman-1.01/SFMAN.H) defines that as `ID_SFMANL100API`, distinct from `ID_SFMANL101API` (`0x00010001`), but omitted the 1.0 table declaration.
 
 The [pinned Creative/E-mu header preserved by kX](https://github.com/kxproject/kx-audio-driver/blob/19d1e856533e475b702121c42fd9463855808947/h/sfman/SFMAN.H#L438-L481) supplies the missing table: 1.0 has no pathname-query slot. Its callback at offset `0x34` is `SF_ClearLoadedBank`, taking exactly the two supplied arguments. The [matching implementation](https://github.com/kxproject/kx-audio-driver/blob/19d1e856533e475b702121c42fd9463855808947/kxsfman/sfman32.cpp#L505-L551) independently constructs that 1.0 table, selects it for the requested ID, and exports the manager as data. This is direct API-family evidence, not an analogy or proof that the kX DLL itself shipped with Gruntz.
 

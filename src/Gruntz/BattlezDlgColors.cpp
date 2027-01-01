@@ -37,7 +37,7 @@ RVA_COMPGEN(0x00017980, 0x1e, ??_GCBattlezDlgColors@@UAEPAXI@Z)
 RVA(0x000179b0, 0xcb)
 void CBattlezDlgColors::DoDataExchange(CDataExchange* pDX) {
     if (pDX->m_bSaveAndValidate) {
-        CListBox* colorList = static_cast<CListBox*>(GetDlgItem(CTRL_COLOR_LIST));
+        CListBox* colorList = static_cast<CListBox*>(GetDlgItem(IDC_COLOR_LIST));
         long selection = colorList->GetCurSel();
         long color = colorList->GetItemData(selection);
         m_pickedColor = static_cast<ColorTint>(color);
@@ -45,7 +45,7 @@ void CBattlezDlgColors::DoDataExchange(CDataExchange* pDX) {
             m_pickedColor = TINT_WHITE;
         }
     } else {
-        CListBox* colorList = static_cast<CListBox*>(GetDlgItem(CTRL_COLOR_LIST));
+        CListBox* colorList = static_cast<CListBox*>(GetDlgItem(IDC_COLOR_LIST));
         for (i32 i = 0; i < TINT_COUNT; i++) {
             b32 available = true;
             CPlayerSlot* player = m_gameManager->m_players;
@@ -69,7 +69,7 @@ DATA_MESSAGE_MAP(0x001e8d10, 0x001e8d18)
 BEGIN_MESSAGE_MAP(CBattlezDlgColors, CDialog)
     ON_WM_MEASUREITEM()
     ON_WM_DRAWITEM()
-    ON_LBN_DBLCLK(CTRL_COLOR_LIST, CBattlezDlgColors::OnDblclkColorList)
+    ON_LBN_DBLCLK(IDC_COLOR_LIST, CBattlezDlgColors::OnDblclkColorList)
 END_MESSAGE_MAP()
 
 RVA(0x00017ae0, 0x20)
@@ -81,8 +81,8 @@ void CBattlezDlgColors::OnMeasureItem(i32 nIDCtl, MEASUREITEMSTRUCT* lpmis) {
 
 RVA(0x00017b10, 0x1b8)
 void CBattlezDlgColors::OnDrawItem(i32 nIDCtl, DRAWITEMSTRUCT* lpdis) {
-    CListBox* colorList = static_cast<CListBox*>(GetDlgItem(CTRL_COLOR_LIST));
-    if (nIDCtl == CTRL_COLOR_LIST) {
+    CListBox* colorList = static_cast<CListBox*>(GetDlgItem(IDC_COLOR_LIST));
+    if (nIDCtl == IDC_COLOR_LIST) {
         CDC dc;
         dc.Attach(lpdis->hDC);
         COLORREF color;

@@ -254,7 +254,7 @@ CEyeCandy::CEyeCandy(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     if (m_object->GetSortKey() == 0 && m_object->GetFrameImage() != NULL) {
         m_object->SetSortKey(
             ScreenPos(m_object).m_y + m_object->GetFrameImage()->GetAnchorY()
-            + SORTKEY_ROLLING_BALL_BASE
+            + SORTKEY_SCREEN_Y_BASE
         );
     }
     CheckLargeAnimation(this);
@@ -266,7 +266,7 @@ CEyeCandyAni::CEyeCandyAni(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     if (m_object->GetSortKey() == 0 && m_object->GetFrameImage() != NULL) {
         m_object->SetSortKey(
             ScreenPos(m_object).m_y + m_object->GetFrameImage()->GetAnchorY()
-            + SORTKEY_ROLLING_BALL_BASE
+            + SORTKEY_SCREEN_Y_BASE
         );
     }
     CheckLargeAnimation(this);

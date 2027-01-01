@@ -614,7 +614,7 @@ b32 CSmackMgr::Configure(MovieLayout mode, MovieOpenFlags openFlags, POINT* orig
     }
 
     switch (mode) {
-        case MOVIE_TILE:
+        case MOVIE_ZOOM:
             m_scaleX = m_screenWidth / m_smackHandle->Width;
             m_scaleY = m_screenHeight / m_smackHandle->Height;
             if (HAS(openFlags, MOVIE_OPEN_USE_ORIGIN)) {
@@ -642,7 +642,7 @@ b32 CSmackMgr::Configure(MovieLayout mode, MovieOpenFlags openFlags, POINT* orig
                 m_originY = (m_screenHeight - m_smackHandle->Height) >> 1;
             }
             break;
-        case MOVIE_TILE_OR_STRETCH:
+        case MOVIE_FULL_SCREEN:
             if (m_screenWidth % m_smackHandle->Width == 0
                 && m_screenHeight % m_smackHandle->Height == 0) {
                 m_scaleX = m_screenWidth / m_smackHandle->Width;

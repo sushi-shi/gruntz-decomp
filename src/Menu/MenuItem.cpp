@@ -40,9 +40,9 @@ b32 CMenuItem::Init(
     m_secondaryCommandId = 0;
     m_commandParam = 0;
     if (HAS(m_flags, MENU_ITEM_INITIAL_DISABLED)) {
-        m_state = MENUSTATE_DISABLED;
+        m_state = MENU_ITEM_DISABLED;
     } else {
-        m_state = MENUSTATE_NORMAL;
+        m_state = MENU_ITEM_NORMAL;
     }
     if (!UsesStateAnimations()) {
         m_stateFrames = m_world->FindImageSet(imageSetKey);
@@ -63,7 +63,7 @@ i32 CMenuItem::GetFrameWidth() {
     if (!m_stateFrames) {
         return 0;
     }
-    CImage* frame = m_stateFrames->GetAt(IDX(MENUSTATE_SELECTED));
+    CImage* frame = m_stateFrames->GetAt(IDX(MENU_ITEM_SELECTED));
     if (!frame) {
         return 0;
     }
@@ -75,7 +75,7 @@ i32 CMenuItem::GetFrameHeight() {
     if (!m_stateFrames) {
         return 0;
     }
-    CImage* frame = m_stateFrames->GetAt(IDX(MENUSTATE_SELECTED));
+    CImage* frame = m_stateFrames->GetAt(IDX(MENU_ITEM_SELECTED));
     if (!frame) {
         return 0;
     }
@@ -134,13 +134,13 @@ b32 CMenuItem::Select(b32 playFocusSound) {
     if (playFocusSound) {
         m_menuTree->PlayFocusSound();
     }
-    SetState(MENUSTATE_SELECTED);
+    SetState(MENU_ITEM_SELECTED);
     return true;
 }
 
 RVA(0x001856c0, 0xd)
 b32 CMenuItem::Deselect() {
-    SetState(MENUSTATE_NORMAL);
+    SetState(MENU_ITEM_NORMAL);
     return true;
 }
 
@@ -255,11 +255,11 @@ b32 CAnimatedMenuItem::DrawAt(CVirtPage* target, i32 centerX, i32 centerY) {
 RVA(0x00185950, 0x1b)
 CImageSet* CAnimatedMenuItem::GetStateFrames() {
     switch (m_state) {
-        case MENUSTATE_NORMAL:
+        case MENU_ITEM_NORMAL:
             return m_normalFrames;
-        case MENUSTATE_SELECTED:
+        case MENU_ITEM_SELECTED:
             return m_selectedFrames;
-        case MENUSTATE_DISABLED:
+        case MENU_ITEM_DISABLED:
             return m_disabledFrames;
     }
     return NULL;

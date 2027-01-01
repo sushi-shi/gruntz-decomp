@@ -22,7 +22,7 @@ RVA_DYNINIT(0x000a1190, 0x29, s_rcVersion)
 static inline void
 DisableUnlessCompleted(CMenuItem* item, QuestLevel completedLevel, QuestLevel requiredLevel) {
     if (completedLevel > QUESTLEVEL_LAST || completedLevel < requiredLevel) {
-        item->SetState(MENUSTATE_DISABLED);
+        item->SetState(MENU_ITEM_DISABLED);
     }
 }
 
@@ -49,7 +49,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
         MENU_ITEM_FLAGS_NONE
     );
     if (g_spawnMode) {
-        item->SetState(MENUSTATE_DISABLED);
+        item->SetState(MENU_ITEM_DISABLED);
     }
     page->AddItem(
         "MULTIPLAYER",
@@ -58,24 +58,12 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
         "MULTIPLAYER",
         MENU_ITEM_FLAGS_NONE
     );
-    page->AddItem(
-        "OPTIONZ",
-        "MENU_MAINMENU_OPTIONZ",
-        IDX(CMD_CONFIG_SETTINGS),
-        NULL,
-        MENU_ITEM_FLAGS_NONE
-    );
+    page->AddItem("OPTIONZ", "MENU_MAINMENU_OPTIONZ", IDX(CMD_OPTIONS), NULL, MENU_ITEM_FLAGS_NONE);
     item = page->AddItem("MOVIEZ", "MENU_MAINMENU_MOVIEZ", 0, "MOVIEZ", MENU_ITEM_FLAGS_NONE);
     if (g_spawnMode) {
-        item->SetState(MENUSTATE_DISABLED);
+        item->SetState(MENU_ITEM_DISABLED);
     }
-    page->AddItem(
-        "HELP",
-        "MENU_MAINMENU_HELP",
-        IDX(CMD_SHOW_BOOTY_STATE),
-        NULL,
-        MENU_ITEM_FLAGS_NONE
-    );
+    page->AddItem("HELP", "MENU_MAINMENU_HELP", IDX(CMD_HELP), NULL, MENU_ITEM_FLAGS_NONE);
     page->AddItem("QUIT", "MENU_MAINMENU_QUIT", IDX(CMD_QUIT), NULL, MENU_ITEM_FLAGS_NONE);
     if (!menuTree->AddPage(page)) {
         return false;
@@ -95,7 +83,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     page->AddItem(
         "QUICKSTART",
         "MENU_SINGLEPLAYER_QUICKSTART",
-        IDX(CMD_CONTINUE_AT_MAX_LEVEL),
+        IDX(CMD_QUICK_START),
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
@@ -110,14 +98,14 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     page->AddItem(
         "LOADGAME",
         "MENU_SINGLEPLAYER_LOADGAME",
-        IDX(CMD_LOAD_GAME_DIALOG),
+        IDX(CMD_LOAD_GAME),
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
     page->AddItem(
         "CUSTOMLEVELZ",
         "MENU_SINGLEPLAYER_CUSTOMLEVELZ",
-        IDX(CMD_CAPTURE_WORLD),
+        IDX(CMD_CUSTOM_LEVEL),
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
@@ -145,7 +133,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
         MENU_ITEM_FLAGS_NONE
     );
     if (g_spawnMode) {
-        item->SetState(MENUSTATE_DISABLED);
+        item->SetState(MENU_ITEM_DISABLED);
     }
     page->AddItem("JOIN", "MENU_MULTIPLAYER_JOIN", IDX(CMD_MULTI_JOIN), NULL, MENU_ITEM_FLAGS_NONE);
     page->AddItem("BACK", "MENU_MULTIPLAYER_BACK", 0, "MAIN", MENU_ITEM_FLAGS_NONE);
@@ -158,19 +146,25 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
         delete page;
         return false;
     }
-    page->AddItem("LOGO", "MENU_MOVIEZ_LOGO", IDX(CMD_RESTART_LEVEL), NULL, MENU_ITEM_FLAGS_NONE);
-    page->AddItem("INTRO", "MENU_MOVIEZ_INTRO", IDX(CMD_RESTART_WORLD), NULL, MENU_ITEM_FLAGS_NONE);
+    page->AddItem("LOGO", "MENU_MOVIEZ_LOGO", IDX(CMD_PLAY_LOGO_MOVIE), NULL, MENU_ITEM_FLAGS_NONE);
+    page->AddItem(
+        "INTRO",
+        "MENU_MOVIEZ_INTRO",
+        IDX(CMD_PLAY_INTRO_MOVIE),
+        NULL,
+        MENU_ITEM_FLAGS_NONE
+    );
     item = page->AddItem(
         "FINAL",
         "MENU_MOVIEZ_FINAL",
-        IDX(CMD_RESTART_GAME),
+        IDX(CMD_PLAY_FINAL_MOVIE),
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
     if (!g_gameReg->GetSaveMgr()->IsCampaignComplete()) {
-        item->SetState(MENUSTATE_DISABLED);
+        item->SetState(MENU_ITEM_DISABLED);
     }
-    page->AddItem("CREDITZ", "MENU_MOVIEZ_CREDITZ", IDX(CMD_SHOW_HELP), NULL, MENU_ITEM_FLAGS_NONE);
+    page->AddItem("CREDITZ", "MENU_MOVIEZ_CREDITZ", IDX(CMD_CREDITS), NULL, MENU_ITEM_FLAGS_NONE);
     page->AddItem("BACK", "MENU_MOVIEZ_BACK", 0, "MAIN", MENU_ITEM_FLAGS_NONE);
     if (!menuTree->AddPage(page)) {
         return false;
@@ -287,7 +281,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     page->AddItem(
         "STAGE1",
         "MENU_AREAS_STAGE1",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_TRAINING_STAGE1),
         0,
         NULL,
@@ -296,7 +290,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     page->AddItem(
         "STAGE2",
         "MENU_AREAS_STAGE2",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_TRAINING_STAGE2),
         0,
         NULL,
@@ -305,7 +299,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     page->AddItem(
         "STAGE3",
         "MENU_AREAS_STAGE3",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_TRAINING_STAGE3),
         0,
         NULL,
@@ -314,7 +308,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     page->AddItem(
         "STAGE4",
         "MENU_AREAS_STAGE4",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_TRAINING_STAGE4),
         0,
         NULL,
@@ -339,7 +333,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     page->AddItem(
         "STAGE1",
         "MENU_AREAS_STAGE1",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA1_STAGE1),
         0,
         NULL,
@@ -348,7 +342,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE2",
         "MENU_AREAS_STAGE2",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA1_STAGE2),
         0,
         NULL,
@@ -358,7 +352,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE3",
         "MENU_AREAS_STAGE3",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA1_STAGE3),
         0,
         NULL,
@@ -368,7 +362,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE4",
         "MENU_AREAS_STAGE4",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA1_STAGE4),
         0,
         NULL,
@@ -402,7 +396,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE1",
         "MENU_AREAS_STAGE1",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA2_STAGE1),
         0,
         NULL,
@@ -412,7 +406,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE2",
         "MENU_AREAS_STAGE2",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA2_STAGE2),
         0,
         NULL,
@@ -422,7 +416,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE3",
         "MENU_AREAS_STAGE3",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA2_STAGE3),
         0,
         NULL,
@@ -432,7 +426,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE4",
         "MENU_AREAS_STAGE4",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA2_STAGE4),
         0,
         NULL,
@@ -466,7 +460,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE1",
         "MENU_AREAS_STAGE1",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA3_STAGE1),
         0,
         NULL,
@@ -476,7 +470,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE2",
         "MENU_AREAS_STAGE2",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA3_STAGE2),
         0,
         NULL,
@@ -486,7 +480,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE3",
         "MENU_AREAS_STAGE3",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA3_STAGE3),
         0,
         NULL,
@@ -496,7 +490,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE4",
         "MENU_AREAS_STAGE4",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA3_STAGE4),
         0,
         NULL,
@@ -530,7 +524,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE1",
         "MENU_AREAS_STAGE1",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA4_STAGE1),
         0,
         NULL,
@@ -540,7 +534,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE2",
         "MENU_AREAS_STAGE2",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA4_STAGE2),
         0,
         NULL,
@@ -550,7 +544,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE3",
         "MENU_AREAS_STAGE3",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA4_STAGE3),
         0,
         NULL,
@@ -560,7 +554,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE4",
         "MENU_AREAS_STAGE4",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA4_STAGE4),
         0,
         NULL,
@@ -594,7 +588,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE1",
         "MENU_AREAS_STAGE1",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA5_STAGE1),
         0,
         NULL,
@@ -604,7 +598,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE2",
         "MENU_AREAS_STAGE2",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA5_STAGE2),
         0,
         NULL,
@@ -614,7 +608,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE3",
         "MENU_AREAS_STAGE3",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA5_STAGE3),
         0,
         NULL,
@@ -624,7 +618,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE4",
         "MENU_AREAS_STAGE4",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA5_STAGE4),
         0,
         NULL,
@@ -658,7 +652,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE1",
         "MENU_AREAS_STAGE1",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA6_STAGE1),
         0,
         NULL,
@@ -668,7 +662,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE2",
         "MENU_AREAS_STAGE2",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA6_STAGE2),
         0,
         NULL,
@@ -678,7 +672,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE3",
         "MENU_AREAS_STAGE3",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA6_STAGE3),
         0,
         NULL,
@@ -688,7 +682,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE4",
         "MENU_AREAS_STAGE4",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA6_STAGE4),
         0,
         NULL,
@@ -722,7 +716,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE1",
         "MENU_AREAS_STAGE1",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA7_STAGE1),
         0,
         NULL,
@@ -732,7 +726,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE2",
         "MENU_AREAS_STAGE2",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA7_STAGE2),
         0,
         NULL,
@@ -742,7 +736,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE3",
         "MENU_AREAS_STAGE3",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA7_STAGE3),
         0,
         NULL,
@@ -752,7 +746,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE4",
         "MENU_AREAS_STAGE4",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA7_STAGE4),
         0,
         NULL,
@@ -786,7 +780,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE1",
         "MENU_AREAS_STAGE1",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA8_STAGE1),
         0,
         NULL,
@@ -796,7 +790,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE2",
         "MENU_AREAS_STAGE2",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA8_STAGE2),
         0,
         NULL,
@@ -806,7 +800,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE3",
         "MENU_AREAS_STAGE3",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA8_STAGE3),
         0,
         NULL,
@@ -816,7 +810,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     item = page->AddItem(
         "STAGE4",
         "MENU_AREAS_STAGE4",
-        IDX(CMD_LOAD_WORLD),
+        IDX(CMD_LOAD_LEVEL),
         IDX(QUESTLEVEL_AREA8_STAGE4),
         0,
         NULL,

@@ -28,7 +28,7 @@ if (key != NULL) {
 }
 ```
 
-The same class's `LoadPaletteFromSource`, `CreatePaletteFromRgb` and `LoadPaletteFromFile` take optional `const char*` names. No direct source caller of the trailing-data member was found; it remains a virtual member, so absence of a named call does not prove unreachability. There is no supplied original C++ symbol proving that this parameter was an integer. Retyping changes reconstructed C++ mangling, while keeping the target's pointer-sized argument slot and vtable position; the combined build must verify the actual emitted body and metadata.
+The same class's `LoadPalette`, `CreatePaletteFromRgb` and `LoadPaletteFromFile` take optional `const char*` names. No direct source caller of the trailing-data member was found; it remains a virtual member, so absence of a named call does not prove unreachability. There is no supplied original C++ symbol proving that this parameter was an integer. Retyping changes reconstructed C++ mangling, while keeping the target's pointer-sized argument slot and vtable position; the combined build must verify the actual emitted body and metadata.
 
 ## Storage and safety
 

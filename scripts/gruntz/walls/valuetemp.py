@@ -11,8 +11,8 @@ two adjacent member offsets through one base register:
 
   target-only   retail takes the pair by value where we read the members -
                 give the class the accessor and consume it as an rvalue
-                (`Coord LastTilePx() { return m_lastTilePx; }`, used as
-                `LastTilePx().m_x`, NOT bound to a named local).
+                (`Coord TilePx() { return m_tilePx; }`, used as
+                `TilePx().m_x`, NOT bound to a named local).
   base-only     the mirror: we copy a pair retail reads in place.
 
 ONLY A MEMBER PAIR IS COMPARABLE. A pair read from another FRAME slot is a local
@@ -78,7 +78,7 @@ FRAME_LOAD = re.compile(r"^(e[a-z][a-z]),(?:DWORD PTR )?\[esp(?:\+0x([0-9a-f]+))
 REG_MOVE = re.compile(r"^(e[a-z][a-z]),(e[a-z][a-z])$")
 # An address-taken frame object is live THROUGHOUT, and only its BASE appears in
 # the operand - so a per-dword read scan calls its interior fields dead. That is
-# the sieve's one false-positive class (CCompConAI::ScanRegion built two
+# the sieve's one false-positive class (CCompConAI::UpdateBrickzGrunt built two
 # adjacent RECTs, `lea`'d both and pushed one; the sieve read the second RECT's
 # right/bottom stores as a Coord temp). An address-take therefore covers a whole
 # object: up to the next address-taken base, capped at the widest aggregate this

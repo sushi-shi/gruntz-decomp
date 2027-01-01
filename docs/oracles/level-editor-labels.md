@@ -162,11 +162,11 @@ member name uses other words, the label is the reference.
 | plane header | Name, Width, Height (tile size), Tiles Wide, Tiles High, X Percent, Y Percent (movement), Fill Color, Z Coord |
 | object record | ID, Name, Logic, Image Set, Animation, X, Y, Z, I, the four flag words, Score, Points, Powerup, Damage, Smarts, Health, Move Rect, Hit Rect, Attack Rect, Clip Rect, User1 Rect, User2 Rect, User 1 to User 8, xMin, yMin, xMax, yMax, Speed X, Speed Y, xTweak, yTweak, Counter, Speed, Width, Height, Direction, Face Dir, Time Delay, Frame Delay, Object Type, Hit Type Flags, xMoveRes, yMoveRes |
 
-`PlaneObjectRecord` follows these labels. `WwdHeader` keeps `m_created`
-(Birth), `m_tileDirectory` (Image Dir), `m_palette` (Pal Rez) and
-`m_imageDirectory` (Image Set); `CDynamic` keeps `m_extent` (Move Rect),
-`m_area` (Hit Rect), `m_switchRect` (Attack Rect), `m_clip` (Clip Rect) and
-`m_strideX`/`m_strideY` (xMoveRes/yMoveRes).
+`PlaneObjectRecord` follows these labels. `WwdHeader` keeps `m_birth`
+(Birth), `m_imageDir` (Image Dir), `m_palette` (Pal Rez) and
+`m_imageSet` (Image Set); `CDynamic` keeps `m_moveRect` (Move Rect),
+`m_hitRect` (Hit Rect), `m_attackRect` (Attack Rect), `m_clip` (Clip Rect) and
+`m_moveResX`/`m_moveResY` (xMoveRes/yMoveRes).
 
 ## Gruntz value domains from the help file
 

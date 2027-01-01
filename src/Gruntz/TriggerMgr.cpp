@@ -81,24 +81,24 @@ CTileTriggerSwitchLogic* CTriggerMgr::AddTriggerSwitch(
 ) {
     CTileTriggerSwitchLogic* obj = NULL;
     switch (logicType) {
-        case TRIGID_SWITCH_1:
-        case TRIGID_SWITCH_2:
-        case TRIGID_SWITCH_5:
+        case TRIGID_TOGGLE_SWITCH:
+        case TRIGID_HOLD_SWITCH:
+        case TRIGID_ONCE_ONLY_SWITCH:
             obj = new CTileTriggerSwitchLogic;
             break;
-        case TRIGID_MULTI_SWITCH_3:
+        case TRIGID_MULTI_SWITCH:
             obj = new CTileMultiTriggerSwitchLogic;
             break;
-        case TRIGID_EXCLUSIVE_SWITCH_4:
+        case TRIGID_EXCLUSIVE_SWITCH:
             obj = new CTileExclusiveTriggerSwitchLogic;
             break;
-        case TRIGID_SECRET_SWITCH_6:
+        case TRIGID_SECRET_SWITCH:
             obj = new CTileSecretTriggerSwitchLogic;
             break;
-        case TRIGID_TIME_SWITCH_7:
+        case TRIGID_TIME_SWITCH:
             obj = new CTileTimeTriggerSwitchLogic;
             break;
-        case TRIGID_CHECKPOINT_SWITCH_8:
+        case TRIGID_CHECKPOINT_SWITCH:
             obj = new CCheckpointTriggerSwitchLogic;
             break;
     }
@@ -228,17 +228,17 @@ CTileTriggerLogic* CTriggerMgr::AddTrigger(
 ) {
     CTileTriggerLogic* obj = NULL;
     switch (logicType) {
-        case TRIGID_TILE_TRIGGER_21:
-        case TRIGID_TILE_TRIGGER_24:
+        case TRIGID_TILE_TRIGGER:
+        case TRIGID_CRUMBLE_TRIGGER:
             obj = new CTileTriggerLogic;
             break;
-        case TRIGID_SECRET_TRIGGER_25:
+        case TRIGID_SECRET_TRIGGER:
             obj = new CTileSecretTriggerLogic;
             break;
-        case TRIGID_COVERED_POWERUP_26:
+        case TRIGID_COVERED_POWERUP:
             obj = new CCoveredPowerupLogic;
             break;
-        case TRIGID_TIME_TRIGGER_23:
+        case TRIGID_TIME_TRIGGER:
             obj = new CTileTimeTriggerLogic;
             break;
     }
@@ -271,12 +271,12 @@ CTileTriggerLogic* CTriggerMgr::AddTrigger(
         return NULL;
     }
 
-    if (logicType == TRIGID_TIME_TRIGGER_23) {
+    if (logicType == TRIGID_TIME_TRIGGER) {
         m_timedLogics.AddTail(obj);
     } else {
         m_idleLogics.AddTail(obj);
     }
-    if (logicType == TRIGID_TILE_TRIGGER_21
+    if (logicType == TRIGID_TILE_TRIGGER
         && (tileType == TILEKIND_PYRAMID_LATCH_A || tileType == TILEKIND_PYRAMID_LATCH_B)) {
         m_latchedLeaf = obj;
     }
@@ -679,43 +679,43 @@ i32 CTriggerMgr::SerializeSwitchLogic(
     archive->Write(&tag, sizeof(tag));
 
     switch (tag) {
-        case TRIGID_SWITCH_1:
+        case TRIGID_TOGGLE_SWITCH:
 
             if (logic->Archive(archive, mode, typeId, payload)) {
                 break;
             }
             return 0;
-        case TRIGID_SWITCH_2:
+        case TRIGID_HOLD_SWITCH:
             if (logic->Archive(archive, mode, typeId, payload)) {
                 break;
             }
             return 0;
-        case TRIGID_MULTI_SWITCH_3:
+        case TRIGID_MULTI_SWITCH:
             if (logic->Archive(archive, mode, typeId, payload)) {
                 break;
             }
             return 0;
-        case TRIGID_EXCLUSIVE_SWITCH_4:
+        case TRIGID_EXCLUSIVE_SWITCH:
             if (logic->Archive(archive, mode, typeId, payload)) {
                 break;
             }
             return 0;
-        case TRIGID_SWITCH_5:
+        case TRIGID_ONCE_ONLY_SWITCH:
             if (logic->Archive(archive, mode, typeId, payload)) {
                 break;
             }
             return 0;
-        case TRIGID_SECRET_SWITCH_6:
+        case TRIGID_SECRET_SWITCH:
             if (logic->Archive(archive, mode, typeId, payload)) {
                 break;
             }
             return 0;
-        case TRIGID_TIME_SWITCH_7:
+        case TRIGID_TIME_SWITCH:
             if (logic->Archive(archive, mode, typeId, payload)) {
                 break;
             }
             return 0;
-        case TRIGID_CHECKPOINT_SWITCH_8:
+        case TRIGID_CHECKPOINT_SWITCH:
 
             if (logic->Archive(archive, mode, typeId, payload) == 0) {
                 return 0;
@@ -742,32 +742,32 @@ i32 CTriggerMgr::SerializeTriggerLogic(
     archive->Write(&tag, sizeof(tag));
 
     switch (tag) {
-        case TRIGID_GIANT_ROCK_22:
+        case TRIGID_GIANT_ROCK:
             if ((static_cast<CGiantRockLogic*>(logic))->Archive(archive, mode, typeId, payload)) {
                 break;
             }
             return 0;
-        case TRIGID_TILE_TRIGGER_21:
+        case TRIGID_TILE_TRIGGER:
             if (logic->Archive(archive, mode, typeId, payload)) {
                 break;
             }
             return 0;
-        case TRIGID_TIME_TRIGGER_23:
+        case TRIGID_TIME_TRIGGER:
             if (logic->Archive(archive, mode, typeId, payload)) {
                 break;
             }
             return 0;
-        case TRIGID_TILE_TRIGGER_24:
+        case TRIGID_CRUMBLE_TRIGGER:
             if (logic->Archive(archive, mode, typeId, payload)) {
                 break;
             }
             return 0;
-        case TRIGID_SECRET_TRIGGER_25:
+        case TRIGID_SECRET_TRIGGER:
             if (logic->Archive(archive, mode, typeId, payload)) {
                 break;
             }
             return 0;
-        case TRIGID_COVERED_POWERUP_26:
+        case TRIGID_COVERED_POWERUP:
             if (logic->Archive(archive, mode, typeId, payload) == 0) {
                 return 0;
             }
@@ -805,23 +805,23 @@ void* CTriggerMgr::DeserializeLogic(
     TrigLogicId id;
     reader->Read(&id, sizeof(id));
     switch (id) {
-        case TRIGID_SWITCH_1:
+        case TRIGID_TOGGLE_SWITCH:
             DESERIALIZE_TRIGGER_LOGIC(CTileTriggerSwitchLogic, CTileTriggerSwitchLogic);
-        case TRIGID_SWITCH_2:
+        case TRIGID_HOLD_SWITCH:
             DESERIALIZE_TRIGGER_LOGIC(CTileTriggerSwitchLogic, CTileTriggerSwitchLogic);
-        case TRIGID_MULTI_SWITCH_3:
+        case TRIGID_MULTI_SWITCH:
             DESERIALIZE_TRIGGER_LOGIC(CTileTriggerSwitchLogic, CTileMultiTriggerSwitchLogic);
-        case TRIGID_EXCLUSIVE_SWITCH_4:
+        case TRIGID_EXCLUSIVE_SWITCH:
             DESERIALIZE_TRIGGER_LOGIC(CTileTriggerSwitchLogic, CTileExclusiveTriggerSwitchLogic);
-        case TRIGID_SWITCH_5:
+        case TRIGID_ONCE_ONLY_SWITCH:
             DESERIALIZE_TRIGGER_LOGIC(CTileTriggerSwitchLogic, CTileTriggerSwitchLogic);
-        case TRIGID_SECRET_SWITCH_6:
+        case TRIGID_SECRET_SWITCH:
             DESERIALIZE_TRIGGER_LOGIC(CTileTriggerSwitchLogic, CTileSecretTriggerSwitchLogic);
-        case TRIGID_TIME_SWITCH_7:
+        case TRIGID_TIME_SWITCH:
             DESERIALIZE_TRIGGER_LOGIC(CTileTriggerSwitchLogic, CTileTimeTriggerSwitchLogic);
-        case TRIGID_CHECKPOINT_SWITCH_8:
+        case TRIGID_CHECKPOINT_SWITCH:
             DESERIALIZE_TRIGGER_LOGIC(CTileTriggerSwitchLogic, CCheckpointTriggerSwitchLogic);
-        case TRIGID_TILE_TRIGGER_21: {
+        case TRIGID_TILE_TRIGGER: {
             CTileTriggerLogic* obj = new CTileTriggerLogic;
             if (obj->Archive(reader, SERIAL_LOAD, typeId, payload) == 0) {
                 return NULL;
@@ -836,15 +836,15 @@ void* CTriggerMgr::DeserializeLogic(
             }
             return obj;
         }
-        case TRIGID_GIANT_ROCK_22:
+        case TRIGID_GIANT_ROCK:
             DESERIALIZE_TRIGGER_LOGIC(CGiantRockLogic, CGiantRockLogic);
-        case TRIGID_TIME_TRIGGER_23:
+        case TRIGID_TIME_TRIGGER:
             DESERIALIZE_TRIGGER_LOGIC(CTileTriggerLogic, CTileTimeTriggerLogic);
-        case TRIGID_TILE_TRIGGER_24:
+        case TRIGID_CRUMBLE_TRIGGER:
             DESERIALIZE_TRIGGER_LOGIC(CTileTriggerLogic, CTileTriggerLogic);
-        case TRIGID_SECRET_TRIGGER_25:
+        case TRIGID_SECRET_TRIGGER:
             DESERIALIZE_TRIGGER_LOGIC(CTileTriggerLogic, CTileSecretTriggerLogic);
-        case TRIGID_COVERED_POWERUP_26:
+        case TRIGID_COVERED_POWERUP:
             DESERIALIZE_TRIGGER_LOGIC(CTileTriggerLogic, CCoveredPowerupLogic);
         default:
             return NULL;
@@ -880,9 +880,8 @@ CGiantRockLogic* CTriggerMgr::GetGiantRock(i32 tileX, i32 tileY) {
     for (i32 scanX = tileX - 1; scanX < tileX + 2; scanX++) {
         for (i32 scanY = tileY - 1; scanY < tileY + 2; scanY++) {
 
-            CGiantRockLogic* logic = static_cast<CGiantRockLogic*>(
-                FindLogic(CellKey(scanX, scanY), TRIGID_GIANT_ROCK_22)
-            );
+            CGiantRockLogic* logic =
+                static_cast<CGiantRockLogic*>(FindLogic(CellKey(scanX, scanY), TRIGID_GIANT_ROCK));
             if (logic != NULL) {
                 return logic;
             }
@@ -907,7 +906,7 @@ i32 CTriggerMgr::RevealTileContents(i32 tileX, i32 tileY, i32 playerSlot) {
         return 1;
     }
 
-    if (FindLogic(CellKey(tileX, tileY), TRIGID_COVERED_POWERUP_26) != NULL) {
+    if (FindLogic(CellKey(tileX, tileY), TRIGID_COVERED_POWERUP) != NULL) {
         return 1;
     }
     CGiantRockLogic* found = GetGiantRock(tileX, tileY);

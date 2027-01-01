@@ -349,7 +349,7 @@ void CProjectile::Move() {
             m_targetPxY >> TILE_SHIFT_PX
         );
         if ((cellFlags & IDX(CELL_FLAG_WATER | CELL_FLAG_SINK_HAZARD)) == 0) {
-            if ((cellFlags & IDX(CELL_FLAG_SPECIAL)) != 0) {
+            if ((cellFlags & IDX(CELL_FLAG_DEATH)) != 0) {
                 if ((cellFlags & IDX(CELL_FLAG_REVEALED_POWERUP)) != 0) {
                     falls = true;
                 } else {
@@ -740,7 +740,7 @@ i32 CTimeBomb::Idle() {
         m_object->m_screenX >> TILE_SHIFT_PX,
         m_object->m_screenY >> TILE_SHIFT_PX
     );
-    if ((cellFlags & BRICKZ_BLOCKED_MASK) != 0 || (cellFlags & IDX(CELL_FLAG_SPECIAL)) != 0) {
+    if ((cellFlags & BRICKZ_BLOCKED_MASK) != 0 || (cellFlags & IDX(CELL_FLAG_DEATH)) != 0) {
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         TBombGridClear(m_object);
         return 0;

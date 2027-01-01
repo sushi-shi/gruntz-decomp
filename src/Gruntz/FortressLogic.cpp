@@ -660,7 +660,7 @@ i32 CGruntPuddle::Idle() {
         CMapMgr* grid = reg->GetMapMgr();
         i32 tx = m_tileX;
         i32 flags = grid->CellFlagsAt(tx, ty);
-        if ((flags & BRICKZ_BLOCKED_MASK) != 0 || (flags & IDX(CELL_FLAG_SPECIAL)) != 0) {
+        if ((flags & BRICKZ_BLOCKED_MASK) != 0 || (flags & IDX(CELL_FLAG_DEATH)) != 0) {
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             CGruntMgr* manager = g_gameReg->GetGruntMgr();
             POSITION pos = manager->GetPuddleHeadPosition();

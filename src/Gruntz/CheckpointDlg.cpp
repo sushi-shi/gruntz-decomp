@@ -17,7 +17,7 @@ RVA(0x00023520, 0x3e)
 void CCheckpointDlg::DoDataExchange(CDataExchange* pDX) {
     if (!pDX->m_bSaveAndValidate) {
         NetLobby::g_curDlg = GetSafeHwnd();
-        CButton* doNotAsk = static_cast<CButton*>(GetDlgItem(IDC_CHECKPOINT_DO_NOT_ASK));
+        CButton* doNotAsk = static_cast<CButton*>(GetDlgItem(IDC_AGAIN));
         doNotAsk->SetCheck(BST_UNCHECKED);
     }
 }
@@ -25,12 +25,12 @@ void CCheckpointDlg::DoDataExchange(CDataExchange* pDX) {
 RVA(0x00023570, 0x6)
 DATA_MESSAGE_MAP(0x001e94b8, 0x001e94c0)
 BEGIN_MESSAGE_MAP(CCheckpointDlg, CDialog)
-    ON_BN_CLICKED(IDC_CHECKPOINT_DO_NOT_ASK, CCheckpointDlg::OnAgain)
+    ON_BN_CLICKED(IDC_AGAIN, CCheckpointDlg::OnAgain)
 END_MESSAGE_MAP()
 
 RVA(0x00023590, 0x31)
 void CCheckpointDlg::OnAgain() {
-    CButton* doNotAsk = static_cast<CButton*>(GetDlgItem(IDC_CHECKPOINT_DO_NOT_ASK));
+    CButton* doNotAsk = static_cast<CButton*>(GetDlgItem(IDC_AGAIN));
     i32 checked = doNotAsk->GetCheck();
     CGruntzMgr* gameManager = g_gameReg;
     gameManager->m_checkpointPrompts = checked == BST_UNCHECKED;

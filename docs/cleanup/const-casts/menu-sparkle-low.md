@@ -4,7 +4,7 @@
 
 ## Our code and the writable-buffer contract
 
-[VisualAndMarkerLogic.cpp](../../../src/Gruntz/VisualAndMarkerLogic.cpp) defines and loads the object as follows; the call is in the `SERIAL_LOAD` branch of `CMenuSparkle::SerializeDispatch`:
+[VisualAndMarkerLogic.cpp](../../../src/Gruntz/VisualAndMarkerLogic.cpp) defines and loads the object as follows; the call is in the `SERIAL_LOAD` branch of `CMenuSparkle::Archive`:
 
 ```cpp
 DATA(0x001ea3d4)

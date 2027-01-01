@@ -497,7 +497,7 @@ b32 CTileMultiTriggerSwitchLogic::IsEverySwitchDown() {
         if (key == 0) {
             return true;
         }
-        CTileTriggerSwitchLogic* other = m_owner->FindSwitchLogic(key, TRIGID_MULTI_SWITCH_3);
+        CTileTriggerSwitchLogic* other = m_owner->FindSwitchLogic(key, TRIGID_MULTI_SWITCH);
         if (other == NULL) {
             g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), IDX(TRIGSITE_MULTI_KEY_MISS));
             return false;
@@ -520,7 +520,7 @@ b32 CTileExclusiveTriggerSwitchLogic::SetDown() {
     i32 i = 0;
     while (done == false && i < TILE_TRIGGER_SWITCH_MAX) {
         CTileTriggerSwitchLogic* other =
-            m_owner->FindSwitchLogic(m_linkedSwitchKeys[i], TRIGID_EXCLUSIVE_SWITCH_4);
+            m_owner->FindSwitchLogic(m_linkedSwitchKeys[i], TRIGID_EXCLUSIVE_SWITCH);
         if (other == NULL) {
             g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), IDX(TRIGSITE_EXCLUSIVE_KEY_MISS));
             return false;
@@ -704,11 +704,11 @@ i32 CTileTriggerLogic::Update(unsigned long unusedFrameDelta) {
     if (elapsed > m_leadInSpan) {
         elapsed -= m_leadInSpan;
         if (elapsed > m_dutyOnSpan + m_dutyOffSpan) {
-            if (m_typeId == TRIGID_TILE_TRIGGER_24) {
+            if (m_typeId == TRIGID_CRUMBLE_TRIGGER) {
                 Toggle();
                 return TIMED_SEQUENCE_DONE;
             }
-            if (m_typeId != TRIGID_TIME_TRIGGER_23) {
+            if (m_typeId != TRIGID_TIME_TRIGGER) {
                 if (m_dutyOn == true) {
                     Toggle();
                 }
@@ -719,14 +719,14 @@ i32 CTileTriggerLogic::Update(unsigned long unusedFrameDelta) {
             if (m_dutyOn == false) {
                 Toggle();
                 m_dutyOn = true;
-                if (m_typeId == TRIGID_TILE_TRIGGER_24) {
+                if (m_typeId == TRIGID_CRUMBLE_TRIGGER) {
                     return TIMED_SEQUENCE_DONE;
                 }
             }
         } else if (m_dutyOn == true) {
             Toggle();
             m_dutyOn = false;
-            if (m_typeId != TRIGID_TIME_TRIGGER_23) {
+            if (m_typeId != TRIGID_TIME_TRIGGER) {
                 return TIMED_SEQUENCE_IDLE;
             }
         }
@@ -825,7 +825,7 @@ b32 CCheckpointTriggerSwitchLogic::IsEverySwitchDown() {
         if (key == 0) {
             return true;
         }
-        CTileTriggerSwitchLogic* other = m_owner->FindSwitchLogic(key, TRIGID_CHECKPOINT_SWITCH_8);
+        CTileTriggerSwitchLogic* other = m_owner->FindSwitchLogic(key, TRIGID_CHECKPOINT_SWITCH);
         if (other == NULL) {
             g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), IDX(TRIGSITE_CHECKPOINT_KEY_MISS));
             return false;

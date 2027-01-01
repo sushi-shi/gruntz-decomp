@@ -170,10 +170,10 @@ i32 CGruntMgr::AddGrunt(
         i32 tx = x >> TILE_SHIFT_PX;
         i32 ty = y >> TILE_SHIFT_PX;
         i32 attr = grid->CellFlagsAt(tx, ty);
-        if ((attr & ARRIVAL_FLAGS_PLAYER_SINGLE) != 0 && (passableFlags & attr) == 0) {
+        if ((attr & BLOCKED_MASK_PLAYER_QUESTZ) != 0 && (passableFlags & attr) == 0) {
             goto fail;
         }
-        if ((attr & IDX(CELL_FLAG_SPECIAL | CELL_FLAG_ARROW)) != 0) {
+        if ((attr & IDX(CELL_FLAG_DEATH | CELL_FLAG_ARROW)) != 0) {
             goto fail;
         }
         if ((attr & IDX(CELL_FLAG_SPIKES)) != 0) {
@@ -517,7 +517,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
         case TILEKIND_TIME_SWITCH:
             sw = play->GetTileTriggers()->FindSwitchLogic(
                 CellKey(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX),
-                TRIGID_TIME_SWITCH_7
+                TRIGID_TIME_SWITCH
             );
             if (sw == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
@@ -561,7 +561,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
         case TILEKIND_SECRET_SWITCH:
             sw = play->GetTileTriggers()->FindSwitchLogic(
                 CellKey(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX),
-                TRIGID_SECRET_SWITCH_6
+                TRIGID_SECRET_SWITCH
             );
             if (sw == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
@@ -651,7 +651,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
         case TILEKIND_MULTI_SWITCH:
             sw = play->GetTileTriggers()->FindSwitchLogic(
                 CellKey(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX),
-                TRIGID_MULTI_SWITCH_3
+                TRIGID_MULTI_SWITCH
             );
             if (sw == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
@@ -694,7 +694,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
         case TILEKIND_EXCLUSIVE_SWITCH:
             sw = play->GetTileTriggers()->FindSwitchLogic(
                 CellKey(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX),
-                TRIGID_EXCLUSIVE_SWITCH_4
+                TRIGID_EXCLUSIVE_SWITCH
             );
             if (sw == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
@@ -795,7 +795,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
         case TILEKIND_CRUMBLEWATERBRIDGE: {
             CTileTriggerLogic* logic = play->GetTileTriggers()->AddTrigger(
                 tag,
-                TRIGID_TILE_TRIGGER_24,
+                TRIGID_CRUMBLE_TRIGGER,
                 x >> TILE_SHIFT_PX,
                 y >> TILE_SHIFT_PX,
                 0,
@@ -819,7 +819,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
             }
             CTileTriggerLogic* logic = play->GetTileTriggers()->AddTrigger(
                 tag,
-                TRIGID_TILE_TRIGGER_24,
+                TRIGID_CRUMBLE_TRIGGER,
                 tileX,
                 tileY,
                 0,
@@ -841,7 +841,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, i32 x, i32 y) {
             }
             sw = play->GetTileTriggers()->FindSwitchLogic(
                 CellKey(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX),
-                TRIGID_CHECKPOINT_SWITCH_8
+                TRIGID_CHECKPOINT_SWITCH
             );
             if (sw == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
@@ -911,7 +911,7 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, i32 sx, i32 sy) {
         case TILEKIND_TIME_SWITCH_UP: {
             CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->FindSwitchLogic(
                 CellKey(sx >> TILE_SHIFT_PX, sy >> TILE_SHIFT_PX),
-                TRIGID_TIME_SWITCH_7
+                TRIGID_TIME_SWITCH
             );
             if (obj == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
@@ -919,7 +919,7 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, i32 sx, i32 sy) {
                     sx,
                     sy,
                     TRIGERR_LOOKUP_MISS,
-                    TRIGSITE_APPLY_SWITCH_40
+                    TRIGSITE_APPLY_TIME_SWITCH
                 );
                 return false;
             }
@@ -937,7 +937,7 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, i32 sx, i32 sy) {
                     sx,
                     sy,
                     TRIGERR_LOOKUP_MISS,
-                    TRIGSITE_APPLY_SWITCH_34
+                    TRIGSITE_APPLY_TOGGLE_SWITCH
                 );
                 return false;
             }
@@ -955,7 +955,7 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, i32 sx, i32 sy) {
                     sx,
                     sy,
                     TRIGERR_LOOKUP_MISS,
-                    TRIGSITE_APPLY_SWITCH_36
+                    TRIGSITE_APPLY_HOLD_SWITCH
                 );
                 return false;
             }
@@ -982,7 +982,7 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, i32 sx, i32 sy) {
                     sx,
                     sy,
                     TRIGERR_LINK_BROKEN,
-                    TRIGSITE_APPLY_TRIGGER_36
+                    TRIGSITE_APPLY_HOLD_TRIGGER
                 );
                 return false;
             }
@@ -992,7 +992,7 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, i32 sx, i32 sy) {
             CTileMultiTriggerSwitchLogic* obj =
                 static_cast<CTileMultiTriggerSwitchLogic*>(play->GetTileTriggers()->FindSwitchLogic(
                     CellKey(sx >> TILE_SHIFT_PX, sy >> TILE_SHIFT_PX),
-                    TRIGID_MULTI_SWITCH_3
+                    TRIGID_MULTI_SWITCH
                 ));
             if (obj == NULL) {
                 REPORT_TILE_TRIGGER_ERROR(
@@ -1000,7 +1000,7 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, i32 sx, i32 sy) {
                     sx,
                     sy,
                     TRIGERR_LOOKUP_MISS,
-                    TRIGSITE_APPLY_SWITCH_38
+                    TRIGSITE_APPLY_MULTI_SWITCH
                 );
                 return false;
             }
@@ -1026,7 +1026,7 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, i32 sx, i32 sy) {
                         sx,
                         sy,
                         TRIGERR_LINK_BROKEN,
-                        TRIGSITE_APPLY_TRIGGER_38
+                        TRIGSITE_APPLY_MULTI_TRIGGER
                     );
                     return false;
                 }
@@ -1048,7 +1048,7 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, i32 sx, i32 sy) {
             CCheckpointTriggerSwitchLogic* obj = static_cast<CCheckpointTriggerSwitchLogic*>(
                 play->GetTileTriggers()->FindSwitchLogic(
                     CellKey(sx >> TILE_SHIFT_PX, sy >> TILE_SHIFT_PX),
-                    TRIGID_CHECKPOINT_SWITCH_8
+                    TRIGID_CHECKPOINT_SWITCH
                 )
             );
             if (obj == NULL) {
@@ -1057,7 +1057,7 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, i32 sx, i32 sy) {
                     sx,
                     sy,
                     TRIGERR_LOOKUP_MISS,
-                    TRIGSITE_APPLY_SWITCH_42
+                    TRIGSITE_APPLY_CHECKPOINT
                 );
                 return false;
             }
@@ -1212,7 +1212,7 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
                 }
                 i32 flags = grid->CellFlagsAt(argTileX, argTileY);
                 if ((flags & (BRICKZ_BLOCKED_MASK | IDX(CELL_FLAG_OBJECT))) != 0
-                    || (flags & IDX(CELL_FLAG_SPECIAL)) != 0) {
+                    || (flags & IDX(CELL_FLAG_DEATH)) != 0) {
                     return UNIT_ACTION_REFUSED;
                 }
                 AddInGameIcon(PICKUP_WARPSTONE, bx, by, 0, grunt->m_warpstoneAnchorIndex, 0);
@@ -1279,7 +1279,7 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
         CGruntzMapMgr* grid = g_gameReg->GetMapMgr();
         i32 flags = grid->CellFlagsAt(argTileX, argTileY);
         if ((flags & (BRICKZ_BLOCKED_MASK | IDX(CELL_FLAG_OBJECT))) != 0
-            || (flags & IDX(CELL_FLAG_SPECIAL | CELL_FLAG_ARROW)) != 0) {
+            || (flags & IDX(CELL_FLAG_DEATH | CELL_FLAG_ARROW)) != 0) {
             return UNIT_ACTION_REFUSED;
         }
 
@@ -1984,7 +1984,7 @@ i32 CGruntMgr::GruntUsingItem(
                 CCoveredPowerupLogic* found =
                     static_cast<CCoveredPowerupLogic*>(state->GetTileTriggers()->FindLogic(
                         CellKey(tileX, tileY),
-                        TRIGID_COVERED_POWERUP_26
+                        TRIGID_COVERED_POWERUP
                     ));
                 if (found != NULL) {
                     found->Destroy(TILEKIND_COVERED_POWERUP);
@@ -2034,7 +2034,7 @@ i32 CGruntMgr::GruntUsingItem(
                 CCoveredPowerupLogic* found =
                     static_cast<CCoveredPowerupLogic*>(state->GetTileTriggers()->FindLogic(
                         CellKey(tileX, tileY),
-                        TRIGID_COVERED_POWERUP_26
+                        TRIGID_COVERED_POWERUP
                     ));
                 if (found != NULL) {
                     found->Destroy(cellType);
@@ -2800,7 +2800,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
         } else {
             CGruntzMapMgr* grid = g_gameReg->GetMapMgr();
             i32 flags = grid->CellFlagsAt(tx, ty);
-            if ((flags & BRICKZ_BLOCKED_MASK) != 0 || (flags & IDX(CELL_FLAG_SPECIAL)) != 0) {
+            if ((flags & BRICKZ_BLOCKED_MASK) != 0 || (flags & IDX(CELL_FLAG_DEATH)) != 0) {
                 play->SetCursor(targetingCursorId, false);
             } else {
                 play->SetCursor(IDX(toyType) + kPickupCursorIdBase, true);
@@ -3004,7 +3004,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                 }
                 CGruntzMapMgr* grid = g_gameReg->GetMapMgr();
                 i32 flags = grid->CellFlagsAt(tx, ty);
-                if ((flags & BRICKZ_BLOCKED_MASK) == 0 && (flags & IDX(CELL_FLAG_SPECIAL)) == 0) {
+                if ((flags & BRICKZ_BLOCKED_MASK) == 0 && (flags & IDX(CELL_FLAG_DEATH)) == 0) {
                     play->SetCursor(IDX(toolType) + kPickupCursorIdBase, true);
                     return true;
                 }
@@ -3302,7 +3302,7 @@ b32 CGruntMgr::PlaceWarpStone(i32 x, i32 y, i32 anchorIndex) {
     i32 ty = y >> TILE_SHIFT_PX;
     i32 tile = grid->CellFlagsAt(tx, ty);
     if ((tile & (BRICKZ_BLOCKED_MASK | IDX(CELL_FLAG_OBJECT))) == 0
-        && (tile & IDX(CELL_FLAG_SPECIAL)) == 0) {
+        && (tile & IDX(CELL_FLAG_DEATH)) == 0) {
         this->AddInGameIcon(
             PICKUP_WARPSTONE,
             (tx << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -3885,7 +3885,7 @@ b32 CGruntMgr::ExplodeBomb(i32 centerX, i32 centerY, i32 radiusTiles, i32 killer
             }
 
             CCoveredPowerupLogic* lo = static_cast<CCoveredPowerupLogic*>(
-                play->GetTileTriggers()->FindLogic(CellKey(tx, ty), TRIGID_COVERED_POWERUP_26)
+                play->GetTileTriggers()->FindLogic(CellKey(tx, ty), TRIGID_COVERED_POWERUP)
             );
             if (lo != NULL) {
                 lo->Destroy(type);

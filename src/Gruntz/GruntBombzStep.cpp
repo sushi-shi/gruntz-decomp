@@ -65,7 +65,7 @@ b32 CGrunt::UpdateBombz() {
     }
 
     if (static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS && m_idleVariantActive == false
-        && m_hasExtent != false && static_cast<u32>(GetDwell()) > DWELL_STUCK_RESET_MS) {
+        && m_hasExtent != false && static_cast<u32>(GetDwell()) > DWELL_WANDER_MS) {
         if (IsArrivalRerollPending()) {
             CDynamic* object = m_object;
             SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)

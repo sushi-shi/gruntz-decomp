@@ -608,16 +608,15 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
 
     m_world = new CWap;
     i32 flags =
-        IDX(SURFACEMGR_SKIP_OVERLAY | SURFACEMGR_DIRECT_OBJECT_MOVEMENT
-            | SURFACEMGR_CONSUME_ANIMATION_EVENTS | SURFACEMGR_SOUND_PRIORITY);
+        IDX(WAP_SKIP_OVERLAY | WAP_DIRECT_OBJECT_MOVEMENT | WAP_CONSUME_ANIMATION_EVENTS
+            | WAP_SOUND_PRIORITY);
     if (g_disableAudio || g_disableSound) {
         flags =
-            IDX(SURFACEMGR_SKIP_OVERLAY | SURFACEMGR_DISABLE_SOUND
-                | SURFACEMGR_DIRECT_OBJECT_MOVEMENT | SURFACEMGR_CONSUME_ANIMATION_EVENTS
-                | SURFACEMGR_SOUND_PRIORITY);
+            IDX(WAP_SKIP_OVERLAY | WAP_DISABLE_SOUND | WAP_DIRECT_OBJECT_MOVEMENT
+                | WAP_CONSUME_ANIMATION_EVENTS | WAP_SOUND_PRIORITY);
     }
     if (g_enableEmulation) {
-        flags |= IDX(SURFACEMGR_EMULATION_ONLY);
+        flags |= IDX(WAP_EMULATION_ONLY);
     }
     m_colorDepth = BPP_RGB_16;
     if (!m_world->Init(m_gameWnd->m_hwnd, SCREEN_W_PX, SCREEN_H_PX, BPP_RGB_16, flags)) {
@@ -1074,18 +1073,18 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
                 HAS(g_debugDisplayFlags, DEBUG_DISPLAY_FRAME_RATE)
             );
             return true;
-        case CHEAT_DEBUG_FLAG20:
+        case CHEAT_NO_INFO:
             g_debugDisplayFlags ^= DEBUG_DISPLAY_SUPPRESS;
             World()->GetSoundMgr()->PlaySound("GAME_MINORCHEAT");
             break;
-        case CHEAT_BRICK_TEXT_DISPLAY:
+        case CHEAT_TIMING_DISPLAY:
             g_debugDisplayFlags ^= DEBUG_DISPLAY_TIMING;
             g_debugDisplayFlags &= ~DEBUG_DISPLAY_TIMING_ALTERNATE;
             g_sDebug1.Empty();
             g_sDebug2.Empty();
             World()->GetSoundMgr()->PlaySound("GAME_MINORCHEAT");
             break;
-        case CHEAT_BRICK_TEXT_ALT_DISPLAY:
+        case CHEAT_TIMING_ALTERNATE_DISPLAY:
             g_debugDisplayFlags ^= DEBUG_DISPLAY_TIMING_ALTERNATE;
             g_debugDisplayFlags &= ~DEBUG_DISPLAY_TIMING;
             g_sDebug1.Empty();
@@ -1116,9 +1115,9 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
             }
             return true;
         }
-        case CHEAT_NO_OP:
+        case CHEAT_DEVHEADS:
             break;
-        case CHEAT_BRICK_GO_AWAY:
+        case CHEAT_POWERUP_GHOST:
             GIVE_POWERUP(PICKUP_GHOST, "Hey, where did you go?");
 
         case CHEAT_GIVE_BOMB:
@@ -1227,24 +1226,24 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
         case CHEAT_GIVE_TELEPORT_BRICK:
             GIVE_ITEM(PICKUP_BLUEBRICK, "Teleport Brickz are cool!");
 
-        case CHEAT_BRICK_ASSIMILATE:
+        case CHEAT_POWERUP_CONVERSION:
             GIVE_POWERUP(PICKUP_CONVERSION, "Oh yes, they will be assimilated!");
-        case CHEAT_BRICK_DEATH:
+        case CHEAT_POWERUP_DEATHTOUCH:
             GIVE_POWERUP(
                 PICKUP_DEATHTOUCH,
                 "Ladies and gentlemen, please welcome... death... "
                 "He'll be here all week."
             );
-        case CHEAT_BRICK_SUPER_GRUNT:
+        case CHEAT_POWERUP_INVULNERABILITY:
             GIVE_POWERUP(PICKUP_INVULNERABILITY, "Super Grunt to the rescue!");
-        case CHEAT_BRICK_HURT:
+        case CHEAT_POWERUP_REACTIVEARMOR:
             GIVE_POWERUP(
                 PICKUP_REACTIVEARMOR,
                 "This is gonna hurt them more than it will hurt you."
             );
-        case CHEAT_BRICK_SWALLOW:
+        case CHEAT_POWERUP_ROIDZ:
             GIVE_POWERUP(PICKUP_ROIDZ, "How did you swallow that?");
-        case CHEAT_BRICK_NO_RUNNING:
+        case CHEAT_POWERUP_SUPERSPEED:
             GIVE_POWERUP(PICKUP_SUPERSPEED, "There is no running allowed by the pool!");
         case CHEAT_COLOR_GRUNTZ:
             if (!FindPlayState()) {
@@ -1254,7 +1253,7 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
             World()->GetSoundMgr()->PlaySound("GAME_MAJORCHEAT");
             AddChatText("How about a little color in your Gruntz?");
             return true;
-        case CHEAT_REGION_MONITOR: {
+        case CHEAT_CURSE_MONITOR: {
             CPlay* play = FindPlayState();
             if (!play) {
                 return false;
@@ -1264,7 +1263,7 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
             AddChatText("Whoah... you should get this monitor fixed.");
             return true;
         }
-        case CHEAT_REGION_DARK: {
+        case CHEAT_CURSE_DARKNESS: {
             CPlay* play = FindPlayState();
             if (!play) {
                 return false;
@@ -1274,7 +1273,7 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
             AddChatText("Is is dark in here?");
             return true;
         }
-        case CHEAT_REGION_WINDOW: {
+        case CHEAT_CURSE_TINY_VIEWPORT: {
             CPlay* play = FindPlayState();
             if (!play) {
                 return false;
@@ -1284,19 +1283,19 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
             AddChatText("Awww... isn't this little window cute?");
             return true;
         }
-        case CHEAT_ABILITY_FREEZE:
+        case CHEAT_SPELL_FREEZE:
             CAST_SPELL(SPELL_FREEZE, "Freeze spellz are coooooooooooooooooool!");
-        case CHEAT_ABILITY_HEAL:
+        case CHEAT_SPELL_HEALTH:
             CAST_SPELL(SPELL_HEALTH, "For only $9.95, you too can have the healing power!");
-        case CHEAT_ABILITY_ZOMBIE:
+        case CHEAT_SPELL_RESURRECTION:
             CAST_SPELL(SPELL_RESURRECTION, "Aaahh!  Zombiez!");
-        case CHEAT_ABILITY_PARTY:
+        case CHEAT_SPELL_RANDOM_TOYZ:
             CAST_SPELL(SPELL_RANDOM_TOYZ, "It's party time!");
-        case CHEAT_ABILITY_TELEPORT:
+        case CHEAT_SPELL_TELEPORT:
             CAST_SPELL(SPELL_TELEPORT, "Oh where oh where did the teleported Gruntz go?");
-        case CHEAT_ABILITY_ROLL:
+        case CHEAT_SPELL_ROLLING_BALLZ:
             CAST_SPELL(SPELL_ROLLING_BALLZ, "Rollin, rollin, rollin.");
-        case CHEAT_DEBUG_FLAG400:
+        case CHEAT_BUILD_INFO:
             g_debugDisplayFlags ^= DEBUG_DISPLAY_BUILD_INFO;
             World()->GetSoundMgr()->PlaySound("GAME_MINORCHEAT");
             break;
@@ -1304,8 +1303,8 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
             World()->GetSoundMgr()->PlaySound("GAME_WAWA", VOLUME_PCT_MAX);
             AddChatText("WA WA WA WA WA WA!");
             return true;
+        case CHEAT_HOLOGRAM:
         case CHEAT_KEVIN_LAMBERT:
-        case CHEAT_KEVIN_LAMBERT_ALT:
         case CHEAT_KEVIN_LAMBERT_ALT2: {
             CPlay* play = FindPlayState();
             if (!play) {
@@ -1412,20 +1411,20 @@ RVA(0x000862f0, 0x4369)
 b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
     switch (nID) {
         case CMD_NEW_GAME:
-        case CMD_NEW_GAME_ALT:
+        case CMD_PLAY_SINGLE:
             m_gameMode = GAMEMODE_QUESTZ;
             if (!SetGameLevel(1, false, 1)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1054);
             }
             return true;
-        case CMD_LOAD_WORLD:
+        case CMD_LOAD_LEVEL:
             m_gameMode = GAMEMODE_QUESTZ;
             m_strWorldFile.Empty();
             if (!SetGameLevel(lParam, false, 1)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1055);
             }
             return true;
-        case CMD_CONTINUE_AT_MAX_LEVEL:
+        case CMD_QUICK_START:
             m_gameMode = GAMEMODE_QUESTZ;
             m_strWorldFile.Empty();
             if (!SetGameLevel(IDX(m_saveMgr->m_progress.m_maxLevel), false, 1)) {
@@ -1485,7 +1484,7 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
                 static_cast<CMulti*>(m_curState)->RestartLevel(lParam);
             }
             return true;
-        case CMD_LOAD_GAME_DIALOG:
+        case CMD_LOAD_GAME:
             if (m_curState->GetType() == GAMESTATE_PLAY
                 || m_curState->GetType() == GAMESTATE_MENU) {
                 if (!g_spawnMode) {
@@ -1493,7 +1492,7 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
                 }
             }
             return true;
-        case CMD_QUICK_SAVE_PROMPT:
+        case CMD_SAVE_GAME:
             if (m_curState->GetType() == GAMESTATE_PLAY) {
                 CPlay* play = FindPlayState();
                 if (play->CanQuickSave()) {
@@ -1517,153 +1516,153 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
                 }
             }
             return true;
-        case CMD_RESTART_LEVEL:
+        case CMD_PLAY_LOGO_MOVIE:
             PLAY_MOVIE(MOVIE_ENTRY_LOGO);
-        case CMD_RESTART_WORLD:
+        case CMD_PLAY_INTRO_MOVIE:
             PLAY_MOVIE(MOVIE_ENTRY_INTRO);
-        case CMD_RESTART_WORLD_NO_CURSOR:
+        case CMD_PLAY_INTRO_MOVIE_KEEP_CURSOR:
             PLAY_MOVIE_KEEP_CURSOR(MOVIE_ENTRY_INTRO);
-        case CMD_RESTART_GAME:
+        case CMD_PLAY_FINAL_MOVIE:
             PLAY_MOVIE(MOVIE_ENTRY_ENDING);
-        case CMD_WARP_LEVEL1:
+        case CMD_FIRST_LEVEL:
             WARP_TO_LEVEL(1, 1058);
-        case CMD_DEBUG_WARP_LEVEL37:
+        case CMD_WARP_TRAINING1:
             WARP_TO_LEVEL(37, 1114);
-        case CMD_DEBUG_WARP_LEVEL38:
+        case CMD_WARP_TRAINING2:
             WARP_TO_LEVEL(38, 1115);
-        case CMD_DEBUG_WARP_LEVEL39:
+        case CMD_WARP_TRAINING3:
             WARP_TO_LEVEL(39, 1116);
-        case CMD_DEBUG_WARP_LEVEL40:
+        case CMD_WARP_TRAINING4:
             WARP_TO_LEVEL(40, 1117);
-        case CMD_DEBUG_WARP_LEVEL1:
+        case CMD_WARP_LEVEL1:
             WARP_TO_LEVEL(1, 1118);
-        case CMD_DEBUG_WARP_LEVEL2:
+        case CMD_WARP_LEVEL2:
             WARP_TO_LEVEL(2, 1119);
-        case CMD_DEBUG_WARP_LEVEL3:
+        case CMD_WARP_LEVEL3:
             WARP_TO_LEVEL(3, 1120);
-        case CMD_DEBUG_WARP_LEVEL4:
+        case CMD_WARP_LEVEL4:
             WARP_TO_LEVEL(4, 1121);
-        case CMD_DEBUG_WARP_LEVEL5:
+        case CMD_WARP_LEVEL5:
             WARP_TO_LEVEL(5, 1122);
-        case CMD_DEBUG_WARP_LEVEL6:
+        case CMD_WARP_LEVEL6:
             WARP_TO_LEVEL(6, 1119);
-        case CMD_DEBUG_WARP_LEVEL7:
+        case CMD_WARP_LEVEL7:
             WARP_TO_LEVEL(7, 1120);
-        case CMD_DEBUG_WARP_LEVEL8:
+        case CMD_WARP_LEVEL8:
             WARP_TO_LEVEL(8, 1121);
-        case CMD_DEBUG_WARP_LEVEL9:
+        case CMD_WARP_LEVEL9:
             WARP_TO_LEVEL(9, 1122);
-        case CMD_DEBUG_WARP_LEVEL10:
+        case CMD_WARP_LEVEL10:
             WARP_TO_LEVEL(10, 1123);
-        case CMD_DEBUG_WARP_LEVEL11:
+        case CMD_WARP_LEVEL11:
             WARP_TO_LEVEL(11, 1124);
-        case CMD_DEBUG_WARP_LEVEL12:
+        case CMD_WARP_LEVEL12:
             WARP_TO_LEVEL(12, 1125);
-        case CMD_DEBUG_WARP_LEVEL13:
+        case CMD_WARP_LEVEL13:
             WARP_TO_LEVEL(13, 1126);
-        case CMD_DEBUG_WARP_LEVEL14:
+        case CMD_WARP_LEVEL14:
             WARP_TO_LEVEL(14, 1127);
-        case CMD_DEBUG_WARP_LEVEL15:
+        case CMD_WARP_LEVEL15:
             WARP_TO_LEVEL(15, 1128);
-        case CMD_DEBUG_WARP_LEVEL16:
+        case CMD_WARP_LEVEL16:
             WARP_TO_LEVEL(16, 1129);
-        case CMD_DEBUG_WARP_LEVEL17:
+        case CMD_WARP_LEVEL17:
             WARP_TO_LEVEL(17, 1130);
-        case CMD_DEBUG_WARP_LEVEL18:
+        case CMD_WARP_LEVEL18:
             WARP_TO_LEVEL(18, 1131);
-        case CMD_DEBUG_WARP_LEVEL19:
+        case CMD_WARP_LEVEL19:
             WARP_TO_LEVEL(19, 1132);
-        case CMD_DEBUG_WARP_LEVEL20:
+        case CMD_WARP_LEVEL20:
             WARP_TO_LEVEL(20, 1133);
-        case CMD_DEBUG_WARP_LEVEL21:
+        case CMD_WARP_LEVEL21:
             WARP_TO_LEVEL(21, 1134);
-        case CMD_DEBUG_WARP_LEVEL22:
+        case CMD_WARP_LEVEL22:
             WARP_TO_LEVEL(22, 1135);
-        case CMD_DEBUG_WARP_LEVEL23:
+        case CMD_WARP_LEVEL23:
             WARP_TO_LEVEL(23, 1136);
-        case CMD_DEBUG_WARP_LEVEL24:
+        case CMD_WARP_LEVEL24:
             WARP_TO_LEVEL(24, 1137);
-        case CMD_DEBUG_WARP_LEVEL25:
+        case CMD_WARP_LEVEL25:
             WARP_TO_LEVEL(25, 1138);
-        case CMD_DEBUG_WARP_LEVEL26:
+        case CMD_WARP_LEVEL26:
             WARP_TO_LEVEL(26, 1139);
-        case CMD_DEBUG_WARP_LEVEL27:
+        case CMD_WARP_LEVEL27:
             WARP_TO_LEVEL(27, 1140);
-        case CMD_DEBUG_WARP_LEVEL28:
+        case CMD_WARP_LEVEL28:
             WARP_TO_LEVEL(28, 1141);
-        case CMD_DEBUG_WARP_LEVEL29:
+        case CMD_WARP_LEVEL29:
             WARP_TO_LEVEL(29, 1142);
-        case CMD_DEBUG_WARP_LEVEL30:
+        case CMD_WARP_LEVEL30:
             WARP_TO_LEVEL(30, 1143);
-        case CMD_DEBUG_WARP_LEVEL31:
+        case CMD_WARP_LEVEL31:
             WARP_TO_LEVEL(31, 1144);
-        case CMD_DEBUG_WARP_LEVEL32:
+        case CMD_WARP_LEVEL32:
             WARP_TO_LEVEL(32, 1145);
-        case CMD_DEBUG_WARP_LEVEL101:
+        case CMD_WARP_SECRET_LEVEL1:
             WARP_TO_LEVEL(101, 1118);
-        case CMD_DEBUG_WARP_LEVEL102:
+        case CMD_WARP_SECRET_LEVEL2:
             WARP_TO_LEVEL(102, 1119);
-        case CMD_DEBUG_WARP_LEVEL103:
+        case CMD_WARP_SECRET_LEVEL3:
             WARP_TO_LEVEL(103, 1120);
-        case CMD_DEBUG_WARP_LEVEL104:
+        case CMD_WARP_SECRET_LEVEL4:
             WARP_TO_LEVEL(104, 1121);
-        case CMD_DEBUG_WARP_LEVEL105:
+        case CMD_WARP_SECRET_LEVEL5:
             WARP_TO_LEVEL(105, 1122);
-        case CMD_DEBUG_WARP_LEVEL106:
+        case CMD_WARP_SECRET_LEVEL6:
             WARP_TO_LEVEL(106, 1119);
-        case CMD_DEBUG_WARP_LEVEL107:
+        case CMD_WARP_SECRET_LEVEL7:
             WARP_TO_LEVEL(107, 1120);
-        case CMD_DEBUG_WARP_LEVEL108:
+        case CMD_WARP_SECRET_LEVEL8:
             WARP_TO_LEVEL(108, 1121);
-        case CMD_DEBUG_WARP_LEVEL109:
+        case CMD_WARP_SECRET_LEVEL9:
             WARP_TO_LEVEL(109, 1122);
-        case CMD_DEBUG_WARP_LEVEL110:
+        case CMD_WARP_SECRET_LEVEL10:
             WARP_TO_LEVEL(110, 1123);
-        case CMD_DEBUG_WARP_LEVEL111:
+        case CMD_WARP_SECRET_LEVEL11:
             WARP_TO_LEVEL(111, 1124);
-        case CMD_DEBUG_WARP_LEVEL112:
+        case CMD_WARP_SECRET_LEVEL12:
             WARP_TO_LEVEL(112, 1125);
-        case CMD_DEBUG_WARP_LEVEL113:
+        case CMD_WARP_SECRET_LEVEL13:
             WARP_TO_LEVEL(113, 1126);
-        case CMD_DEBUG_WARP_LEVEL114:
+        case CMD_WARP_SECRET_LEVEL14:
             WARP_TO_LEVEL(114, 1127);
-        case CMD_DEBUG_WARP_LEVEL115:
+        case CMD_WARP_SECRET_LEVEL15:
             WARP_TO_LEVEL(115, 1128);
-        case CMD_DEBUG_WARP_LEVEL116:
+        case CMD_WARP_SECRET_LEVEL16:
             WARP_TO_LEVEL(116, 1129);
-        case CMD_DEBUG_WARP_LEVEL117:
+        case CMD_WARP_SECRET_LEVEL17:
             WARP_TO_LEVEL(117, 1130);
-        case CMD_DEBUG_WARP_LEVEL118:
+        case CMD_WARP_SECRET_LEVEL18:
             WARP_TO_LEVEL(118, 1131);
-        case CMD_DEBUG_WARP_LEVEL119:
+        case CMD_WARP_SECRET_LEVEL19:
             WARP_TO_LEVEL(119, 1132);
-        case CMD_DEBUG_WARP_LEVEL120:
+        case CMD_WARP_SECRET_LEVEL20:
             WARP_TO_LEVEL(120, 1133);
-        case CMD_DEBUG_WARP_LEVEL121:
+        case CMD_WARP_SECRET_LEVEL21:
             WARP_TO_LEVEL(121, 1134);
-        case CMD_DEBUG_WARP_LEVEL122:
+        case CMD_WARP_SECRET_LEVEL22:
             WARP_TO_LEVEL(122, 1135);
-        case CMD_DEBUG_WARP_LEVEL123:
+        case CMD_WARP_SECRET_LEVEL23:
             WARP_TO_LEVEL(123, 1136);
-        case CMD_DEBUG_WARP_LEVEL124:
+        case CMD_WARP_SECRET_LEVEL24:
             WARP_TO_LEVEL(124, 1137);
-        case CMD_DEBUG_WARP_LEVEL125:
+        case CMD_WARP_SECRET_LEVEL25:
             WARP_TO_LEVEL(125, 1138);
-        case CMD_DEBUG_WARP_LEVEL126:
+        case CMD_WARP_SECRET_LEVEL26:
             WARP_TO_LEVEL(126, 1139);
-        case CMD_DEBUG_WARP_LEVEL127:
+        case CMD_WARP_SECRET_LEVEL27:
             WARP_TO_LEVEL(127, 1140);
-        case CMD_DEBUG_WARP_LEVEL128:
+        case CMD_WARP_SECRET_LEVEL28:
             WARP_TO_LEVEL(128, 1141);
-        case CMD_DEBUG_WARP_LEVEL129:
+        case CMD_WARP_SECRET_LEVEL29:
             WARP_TO_LEVEL(129, 1142);
-        case CMD_DEBUG_WARP_LEVEL130:
+        case CMD_WARP_SECRET_LEVEL30:
             WARP_TO_LEVEL(130, 1143);
-        case CMD_DEBUG_WARP_LEVEL131:
+        case CMD_WARP_SECRET_LEVEL31:
             WARP_TO_LEVEL(131, 1144);
-        case CMD_DEBUG_WARP_LEVEL132:
+        case CMD_WARP_SECRET_LEVEL32:
             WARP_TO_LEVEL(132, 1145);
-        case CMD_WEB_SITE:
+        case CMD_BROWSE_WEB:
             if (m_curState->GetType() == GAMESTATE_MENU
                 || m_curState->GetType() == GAMESTATE_ATTRACT) {
                 while (ShowCursor(true) < 0) {
@@ -1692,22 +1691,22 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1062);
             }
             return true;
-        case CMD_SHOW_CREDITS:
+        case CMD_CREDITS_OVER_CURRENT:
             if (!SetGameState(GAMESTATE_CREDITS_OVER_CURRENT, 1, true, 0)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1063);
             }
             return true;
-        case CMD_SHOW_BOOTY:
+        case CMD_BOOTY_OVER_CURRENT:
             if (!SetGameState(GAMESTATE_BOOTY_OVER_CURRENT, 1, true, lParam)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1064);
             }
             return true;
-        case CMD_NEXT_STATE:
+        case CMD_PREVIOUS_STATE:
             if (!SetPrevGameState()) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1065);
             }
             return true;
-        case CMD_SHOW_HELP:
+        case CMD_CREDITS:
             if (!SetGameState(GAMESTATE_CREDITS, 1, false, 0)
                 && !SetGameState(GAMESTATE_MENU, 1, false, 0)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1066);
@@ -1725,17 +1724,17 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
                 PostMessageA(m_gameWnd->GetHwnd(), WM_COMMAND, IDX(CMD_MAIN_MENU), 0);
             }
             return true;
-        case CMD_SHOW_STATE0:
+        case CMD_SPLASH:
             if (!SetGameState(GAMESTATE_SPLASH, 1, false, 0)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1069);
             }
             return true;
-        case CMD_SHOW_STATE07:
+        case CMD_DEMO:
             if (!SetGameState(GAMESTATE_DEMO, 1, false, 0)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1070);
             }
             return true;
-        case CMD_PAUSE_TOGGLE: {
+        case CMD_PAUSE: {
             if (m_curState->GetType() == GAMESTATE_PLAY
                 || m_curState->GetType() == GAMESTATE_MULTI) {
                 CPlay* play = static_cast<CPlay*>(m_curState);
@@ -1748,7 +1747,7 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
             }
             return true;
         }
-        case CMD_FINISH_LEVEL: {
+        case CMD_PAUSE_FOR_MESSAGE: {
             if (m_curState->GetType() == GAMESTATE_PLAY
                 || m_curState->GetType() == GAMESTATE_MULTI) {
                 Pause(TogglePause(), false);
@@ -1762,11 +1761,11 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
                 }
             }
             return true;
-        case CMD_LOBBY_RESET:
+        case CMD_LOBBY_LAUNCH:
             m_lobbyProbed = false;
             PostMessageA(m_gameWnd->GetHwnd(), WM_COMMAND, CMD_PLAY_RACING, 0);
             return true;
-        case CMD_EXIT_TO_ATTRACT:
+        case CMD_NEXT_LEVEL:
             if (IsPlayState()) {
                 if (!m_curState->OnNextLevel()) {
                     if (!SetGameState(GAMESTATE_ATTRACT, 1, false, 0)) {
@@ -1777,12 +1776,12 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
                 }
             }
             return true;
-        case CMD_CAPTURE_WORLD:
+        case CMD_CUSTOM_LEVEL:
             if (!g_spawnMode) {
                 DoExternalLevel();
             }
             return true;
-        case CMD_NEXT_LEVEL:
+        case CMD_SKIP_TO_NEXT_LEVEL:
             if (!SetNextGameLevel()) {
                 ReportError(IDX(IDS_CHANGE_LEVEL), 1073);
             }
@@ -1803,7 +1802,7 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
         case CMD_QUIT:
             Exit();
             return true;
-        case CMD_SHOW_BOOTY_STATE: {
+        case CMD_HELP: {
             if (m_curState->GetType() == GAMESTATE_HELP
                 || m_curState->GetType() == GAMESTATE_BOOTY_OVER_CURRENT
                 || m_curState->GetType() == GAMESTATE_RESERVED_0F
@@ -1819,7 +1818,7 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
             }
             return true;
         }
-        case CMD_CONFIG_SETTINGS: {
+        case CMD_OPTIONS: {
             GameStateId state = static_cast<GameStateId>(m_curState->GetType());
             CMenuState* menu;
             if (state == GAMESTATE_MENU) {
@@ -1864,22 +1863,22 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
             }
             return true;
         }
-        case CMD_STANDARD_RESOLUTION:
+        case CMD_DEFAULT_VIDEO:
             if (IsInPlayState()) {
                 DefVideoResolution(false);
             }
             return true;
-        case CMD_NEXT_RESOLUTION:
+        case CMD_INCREASE_VIDEO:
             if (IsInPlayState()) {
                 IncVideoResolution();
             }
             return true;
-        case CMD_PREVIOUS_RESOLUTION:
+        case CMD_DECREASE_VIDEO:
             if (IsInPlayState()) {
                 DecVideoResolution();
             }
             return true;
-        case CMD_SCREENSHOT: {
+        case CMD_DUMP_SCREEN: {
             SaveFrontBufferShot(
                 m_settings,
                 this,
@@ -2558,7 +2557,7 @@ void CGruntzMgr::DoCheckpointDialog() {
     }
     CCheckpointDlg dlg(NULL);
     if (RunMfcDialog(&dlg, false) == IDOK) {
-        SendMessageA(m_gameWnd->GetHwnd(), WM_COMMAND, IDX(CMD_QUICK_SAVE_PROMPT), 0);
+        SendMessageA(m_gameWnd->GetHwnd(), WM_COMMAND, IDX(CMD_SAVE_GAME), 0);
     }
 }
 
@@ -3205,7 +3204,7 @@ b32 CGruntzMgr::PlayMovie(i32 entryId) {
             dsound
         )) {
         MovieOpenFlags openFlags = m_isInterlaced ? MOVIE_OPEN_INTERLACED : MOVIE_OPEN_DEFAULT;
-        if (player.Open(m_strMoviePath, entryId, MOVIE_TILE, openFlags, NULL, NULL)) {
+        if (player.Open(m_strMoviePath, entryId, MOVIE_ZOOM, openFlags, NULL, NULL)) {
             m_modalBusy = true;
             player.Play(MOVIE_PUMP_SKIP_ON_KEY, 1);
             m_modalBusy = false;
@@ -3306,7 +3305,7 @@ RVA(0x00090220, 0x2f)
 void CGruntzMgr::StartLevel(i32 level) {
     if (level > 0 && level <= IDX(QUESTLEVEL_POST_LAST)) {
         i32 start = (level == IDX(QUESTLEVEL_RESTART)) ? IDX(QUESTLEVEL_FIRST) : level;
-        PostMessageA(m_gameWnd->GetHwnd(), WM_COMMAND, IDX(CMD_LOAD_WORLD), start);
+        PostMessageA(m_gameWnd->GetHwnd(), WM_COMMAND, IDX(CMD_LOAD_LEVEL), start);
     }
 }
 
@@ -3954,9 +3953,9 @@ b32 CGruntzMgr::SetDepth(i32 depth) {
     }
 
     m_world->Term();
-    i32 flags = IDX(SURFACEMGR_SKIP_OVERLAY);
+    i32 flags = IDX(WAP_SKIP_OVERLAY);
     if (g_disableAudio) {
-        flags = IDX(SURFACEMGR_SKIP_OVERLAY | SURFACEMGR_DISABLE_SOUND);
+        flags = IDX(WAP_SKIP_OVERLAY | WAP_DISABLE_SOUND);
     }
     if (!m_world->Init(m_gameWnd->GetHwnd(), SCREEN_W_PX, SCREEN_H_PX, m_colorDepth, flags)) {
         ReportWorldStatus(WORLD_REPORT_COLOR_DEPTH_REINIT);
@@ -4061,7 +4060,7 @@ b32 CGruntzMgr::SetAssetRoot(char* path) {
         return false;
     }
     CSplashState::s_titleName = path;
-    PostMessageA(m_gameWnd->GetHwnd(), WM_COMMAND, IDX(CMD_SHOW_STATE0), 0);
+    PostMessageA(m_gameWnd->GetHwnd(), WM_COMMAND, IDX(CMD_SPLASH), 0);
     return true;
 }
 

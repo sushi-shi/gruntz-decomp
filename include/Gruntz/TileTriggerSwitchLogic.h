@@ -29,7 +29,7 @@ public:
         if (m_initialized != false) {
             return false;
         }
-        if (typeId == TRIGID_EXCLUSIVE_SWITCH_4 && linkedSwitchKeys[0] == 0) {
+        if (typeId == TRIGID_EXCLUSIVE_SWITCH && linkedSwitchKeys[0] == 0) {
             return false;
         }
         memcpy(m_linkedSwitchKeys, linkedSwitchKeys, sizeof(m_linkedSwitchKeys));

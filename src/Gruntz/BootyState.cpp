@@ -1703,7 +1703,7 @@ b32 CBootyState::HandleContinueInput() {
         if (g_gameReg->GetStatsMgr()->GetLevelNumber() == IDX(QUESTLEVEL_CAMPAIGN_LAST)) {
             m_world->GetSoundMgr()->StopAllStreams();
             g_gameReg->PlayMovie(IDX(MOVIE_ENTRY_ENDING));
-            PostMessage(g_gameReg->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_SHOW_HELP), 0);
+            PostMessage(g_gameReg->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_CREDITS), 0);
         } else {
             g_gameReg->SetGameLevel(
                 g_gameReg->GetStatsMgr()->GetLevelNumber() % IDX(QUESTLEVEL_TRAINING_LAST) + 1,

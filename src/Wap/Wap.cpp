@@ -101,7 +101,7 @@ b32 CWap::Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags) {
         SetInitError(WORLDERR_LEVEL_EXTENTS);
         return false;
     }
-    if (HAS(flags, SURFACEMGR_DIRECT_OBJECT_MOVEMENT)) {
+    if (HAS(flags, WAP_DIRECT_OBJECT_MOVEMENT)) {
         m_level->AddFlags(4);
     }
     if (!m_pageMgr->Init(w, h, bpp, flags)) {
@@ -110,19 +110,19 @@ b32 CWap::Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags) {
     }
 
     i32 cooperativeLevel = DSSCL_NORMAL;
-    if (HAS(flags, SURFACEMGR_SOUND_PRIORITY)) {
+    if (HAS(flags, WAP_SOUND_PRIORITY)) {
         cooperativeLevel = DSSCL_PRIORITY;
     }
     if (!m_soundStream->Init(hWnd, cooperativeLevel)) {
         delete m_soundStream;
         m_soundStream = NULL;
-        if (HAS(flags, SURFACEMGR_REQUIRE_SOUND)) {
+        if (HAS(flags, WAP_REQUIRE_SOUND)) {
             SetInitError(WORLDERR_SOUND_OUTPUT);
             return false;
         }
     }
     if (m_soundStream != NULL) {
-        if (HAS(flags, SURFACEMGR_DISABLE_SOUND)) {
+        if (HAS(flags, WAP_DISABLE_SOUND)) {
             delete m_soundStream;
             m_soundStream = NULL;
         }

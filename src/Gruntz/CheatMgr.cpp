@@ -62,23 +62,23 @@ void CCheatMgr::SetDefaultCheats() {
     AddNonCheat("\x8a\x8d\x83\x8d\x90", IDX(CHEAT_FRAME_RATE_DISPLAY));
     AddNonCheat("\x8a\x8d\x8d\x8c\x90", IDX(CHEAT_WORLD_POSITION_DISPLAY));
     AddNonCheat("\x8a\x8d\x8c\x7f\x87\x82\x80\x91\x90", IDX(CHEAT_OBJECT_COUNT_DISPLAY));
-    AddNonCheat("\x8a\x8d\x8b\x8c\x86\x8b\x83\x8c", IDX(CHEAT_DEBUG_FLAG20));
+    AddNonCheat("\x8a\x8d\x8b\x8c\x86\x8b\x83\x8c", IDX(CHEAT_NO_INFO));
     AddNonCheat("\x8a\x8d\x90\x91\x8c\x8d\x94\x7e\x91\x80\x85", IDX(CHEAT_ELAPSED_TIME_DISPLAY));
     // MPHOLOGRAM, MPLAMBERT, MPLAMBERTIAN, MPGOBLE, MPSCORPIO, MPCHOP
-    AddNonCheat("\x8a\x8d\x85\x8c\x89\x8c\x84\x8f\x7e\x8a", IDX(CHEAT_KEVIN_LAMBERT));
-    AddNonCheat("\x8a\x8d\x89\x7e\x8a\x7f\x82\x8f\x91", IDX(CHEAT_KEVIN_LAMBERT_ALT));
-    AddNonCheat("\x8a\x8d\x89\x7e\x8a\x7f\x82\x8f\x91\x86\x7e\x8b", IDX(CHEAT_KEVIN_LAMBERT_ALT));
+    AddNonCheat("\x8a\x8d\x85\x8c\x89\x8c\x84\x8f\x7e\x8a", IDX(CHEAT_HOLOGRAM));
+    AddNonCheat("\x8a\x8d\x89\x7e\x8a\x7f\x82\x8f\x91", IDX(CHEAT_KEVIN_LAMBERT));
+    AddNonCheat("\x8a\x8d\x89\x7e\x8a\x7f\x82\x8f\x91\x86\x7e\x8b", IDX(CHEAT_KEVIN_LAMBERT));
     AddNonCheat("\x8a\x8d\x84\x8c\x7f\x89\x82", IDX(CHEAT_PROGRAMMING_GOD));
     AddNonCheat("\x8a\x8d\x90\x80\x8c\x8f\x8d\x86\x8c", IDX(CHEAT_PROGRAMMING_GOD));
-    AddNonCheat("\x8a\x8d\x80\x85\x8c\x8d", IDX(CHEAT_KEVIN_LAMBERT_ALT));
+    AddNonCheat("\x8a\x8d\x80\x85\x8c\x8d", IDX(CHEAT_KEVIN_LAMBERT));
     // MPLITH, MPLOGO, MPMONOLITH, MONOLITH
     AddNonCheat("\x8a\x8d\x89\x86\x91\x85", IDX(CHEAT_MONOLITH));
     AddNonCheat("\x8a\x8d\x89\x8c\x84\x8c", IDX(CHEAT_MONOLITH));
     AddNonCheat("\x8a\x8d\x8a\x8c\x8b\x8c\x89\x86\x91\x85", IDX(CHEAT_MONOLITH));
     AddNonCheat("\x8a\x8c\x8b\x8c\x89\x86\x91\x85", IDX(CHEAT_MONOLITH));
     // MPDEVHEADS, MPBUILD, MPWILDWACKY, MPWAWAWAWAWAWA
-    AddNonCheat("\x8a\x8d\x81\x82\x93\x85\x82\x7e\x81\x90", IDX(CHEAT_NO_OP));
-    AddNonCheat("\x8a\x8d\x7f\x92\x86\x89\x81", IDX(CHEAT_DEBUG_FLAG400));
+    AddNonCheat("\x8a\x8d\x81\x82\x93\x85\x82\x7e\x81\x90", IDX(CHEAT_DEVHEADS));
+    AddNonCheat("\x8a\x8d\x7f\x92\x86\x89\x81", IDX(CHEAT_BUILD_INFO));
     AddNonCheat("\x8a\x8d\x94\x86\x89\x81\x94\x7e\x80\x88\x96", IDX(CHEAT_WILD_WACKY));
     AddNonCheat("\x8a\x8d\x94\x7e\x94\x7e\x94\x7e\x94\x7e\x94\x7e\x94\x7e", IDX(CHEAT_WAWA));
     LoadCheatConfig();
@@ -100,12 +100,12 @@ void CCheatMgr::LoadCheatConfig() {
                 if (g_buteMgr.GetInt(section, "NonCheat", 0) == 1) {
                     AddNonCheat(
                         g_buteMgr.GetString(section, "Text", noText),
-                        g_buteMgr.GetInt(section, "Value", IDX(CHEAT_KEVIN_LAMBERT_ALT))
+                        g_buteMgr.GetInt(section, "Value", IDX(CHEAT_KEVIN_LAMBERT))
                     );
                 } else {
                     SetCheat(
                         g_buteMgr.GetString(section, "Text", noText),
-                        g_buteMgr.GetInt(section, "Value", IDX(CHEAT_KEVIN_LAMBERT_ALT)),
+                        g_buteMgr.GetInt(section, "Value", IDX(CHEAT_KEVIN_LAMBERT)),
                         CHEAT_ENTRY_NO_FLAGS
                     );
                 }

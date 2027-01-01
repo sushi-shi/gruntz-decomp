@@ -87,7 +87,7 @@ b32 CHelpState::OnUpdate() {
     i32 n = g_joystickDevices->GetCount();
     for (i = 0; i < n; i++) {
         if (g_joystickDevices->GetAt(i)->GetPressedButtons() & IDX(INPUT_BUTTON_MASK)) {
-            PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_NEXT_STATE), 0);
+            PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_PREVIOUS_STATE), 0);
             m_mgr->m_owner->SetRunning(false);
             return true;
         }
@@ -121,13 +121,13 @@ b32 CHelpState::OnRebuild() {
 RVA(0x000953f0, 0x37)
 b32 CHelpState::OnKeyDown(i32 virtualKey, long keyData) {
     if (virtualKey == VK_ESCAPE || virtualKey == VK_SPACE || virtualKey == VK_RETURN) {
-        PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_NEXT_STATE), 0);
+        PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_PREVIOUS_STATE), 0);
     }
     return true;
 }
 
 RVA(0x00095440, 0x24)
 b32 CHelpState::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
-    PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_NEXT_STATE), 0);
+    PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_PREVIOUS_STATE), 0);
     return true;
 }

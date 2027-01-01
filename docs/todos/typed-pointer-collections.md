@@ -39,8 +39,8 @@ source layer the original developers wrote around each collection.
   without the check in retail and stay raw.
 
 - `CGruntzStatusBar::m_tabLists`: `DELETE_STATUS_ITEMS(list)` deletes every item
-  and empties the list (ResetWidgets, ClearActiveTabContent, SetGameTabContent, CloseLevelOverlay). It is
-  a macro: `ClearActiveTabContent` re-reads `m_activeTab` for `RemoveAll`, which an
+  and empties the list (ResetWidgets, RemoveSelectedTabItems, SetGameTabContent, CloseLevelOverlay). It is
+  a macro: `RemoveSelectedTabItems` re-reads `m_activeTab` for `RemoveAll`, which an
   inline taking the index drops (100 -> 66.5). Render/refresh/hit-test walks
   stay raw.
 
@@ -58,7 +58,7 @@ source layer the original developers wrote around each collection.
 - `CWorldMgr::m_imageSets`: the existing `CollisionAtHandle` now replaces
   its open-coded clear-check and image-set lookup at 9 sites (TriggerMgr,
   TriggerMgrGrid, BrickzCellFlags, TileTriggerContainer, Play, LookupTile,
-  AxisProbe). `CPlay`'s raw tile-token lookups (`GetAt(tcidx)`, unmasked)
+  GetTileAttribute). `CPlay`'s raw tile-token lookups (`GetAt(tcidx)`, unmasked)
   stay raw.
 
 - `CWorldMgr::m_planes`/`m_imageSets`: `RELEASE_LEVEL_CHILDREN` is now only
@@ -111,7 +111,7 @@ Surviving Monolith source linked into Gruntz (`libs/dibmgr`, and NOLF's
 `LtWnd`) walks raw `CPtrList`s with a cast at each `GetNext`, so a per-site
 cast in a plain walk is the era idiom, not missing API. Remaining leads:
 
-- `CTriggerMgr::m_idleLogics`: `WireTileSwitchLogic` repeats the
+- `CTriggerMgr::m_idleLogics`: `StepOnTile` repeats the
   "record move on linked idle logics" walk per switch kind; an inline
   `RecordLinkedMoves(key)` drops it 90.29 -> 88.85 (function-scope
   `pos`/`anyHit` suggest copy-pasted cases).

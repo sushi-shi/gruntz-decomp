@@ -49,13 +49,13 @@ b32 CGrunt::UpdateTimeBombz() {
     }
     m_defenderPx = m_tilePx;
 
-    if (m_aiState == AISTATE_PHASE_MIRROR_THEN_COOLDOWN) {
-        MIRROR_GRUNT_ACROSS_ARRIVAL();
+    if (m_aiState == AISTATE_BACK_OFF_THEN_COOLDOWN) {
+        BACK_OFF_FROM_ARRIVAL_CELL();
         ResetDwell();
         m_aiState = AISTATE_COOLDOWN;
     }
-    if (m_aiState == AISTATE_PHASE_MIRROR_THEN_SEEK) {
-        MIRROR_GRUNT_ACROSS_ARRIVAL();
+    if (m_aiState == AISTATE_BACK_OFF_THEN_SEEK) {
+        BACK_OFF_FROM_ARRIVAL_CELL();
         m_aiState = AISTATE_SEEK;
         return true;
     }
@@ -164,7 +164,7 @@ b32 CGrunt::UpdateTimeBombz() {
             return true;
     }
 
-    if (m_aiState != AISTATE_COOLDOWN && m_aiState != AISTATE_PHASE_MIRROR_THEN_COOLDOWN
+    if (m_aiState != AISTATE_COOLDOWN && m_aiState != AISTATE_BACK_OFF_THEN_COOLDOWN
         && CoordCount() >= 2) {
         POSITION pos = CoordHead();
         Coord step = *GetNextCoord(pos);
@@ -179,7 +179,7 @@ b32 CGrunt::UpdateTimeBombz() {
                 TileCenterPixel(step.m_y)
             );
             SetArrivalCell(step);
-            m_aiState = AISTATE_PHASE_MIRROR_THEN_COOLDOWN;
+            m_aiState = AISTATE_BACK_OFF_THEN_COOLDOWN;
             return true;
         }
     }
@@ -189,7 +189,7 @@ b32 CGrunt::UpdateTimeBombz() {
             != 0) {
             SetArrivalCell(step);
             RecycleCoords();
-            m_aiState = AISTATE_PHASE_MIRROR_THEN_SEEK;
+            m_aiState = AISTATE_BACK_OFF_THEN_SEEK;
         }
     }
     return true;

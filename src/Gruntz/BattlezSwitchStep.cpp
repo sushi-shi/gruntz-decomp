@@ -43,7 +43,7 @@ b32 CCompConAI::RerouteSwitchSeeker(CGrunt* grunt) {
             Coord tile = grunt->GetScreenTile();
             if ((col != tile.m_x || row != tile.m_y) && m_mapMgr->IsValidTile(col, row)) {
                 i32 flags = m_mapMgr->CellFlagsAt(col, row);
-                if ((flags & BRICKZ_BLOCKED_MASK) == 0 && (flags & IDX(CELL_FLAG_SPECIAL)) == 0) {
+                if ((flags & BRICKZ_BLOCKED_MASK) == 0 && (flags & IDX(CELL_FLAG_DEATH)) == 0) {
                     grunt->MoveToTile(
                         col,
                         row,

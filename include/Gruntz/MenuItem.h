@@ -69,7 +69,7 @@ public:
         return m_fixedCenter;
     }
     b32 IsSelectable() {
-        return m_state == MENUSTATE_NORMAL || m_state == MENUSTATE_SELECTED;
+        return m_state == MENU_ITEM_NORMAL || m_state == MENU_ITEM_SELECTED;
     }
 
     RVA(0x00184650, 0xa)

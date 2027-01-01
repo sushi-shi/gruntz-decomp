@@ -17,7 +17,7 @@
 
 RVA(0x0016d2a0, 0x26)
 zBitSet::~zBitSet() {
-    if (m_capacity > BITARRAY_WORD_BITS) {
+    if (m_capacity > UPB) {
         free(m_words);
     }
 }
@@ -27,16 +27,16 @@ RVA(0x0016d2f0, 0xac)
 zBitSet& zBitSet::operator=(const zBitSet& that) {
     if (this != &that) {
         if (m_capacity != that.m_capacity) {
-            if (m_capacity > BITARRAY_WORD_BITS) {
+            if (m_capacity > UPB) {
                 delete[] m_words;
             }
-            if (that.m_capacity > BITARRAY_WORD_BITS) {
+            if (that.m_capacity > UPB) {
                 m_words = static_cast<u32*>(
                     malloc((that.m_capacity >> BITARRAY_WORD_SHIFT) * sizeof(*m_words))
                 );
                 if (!m_words) {
                     handle(_nomem, 0xc);
-                    m_capacity = BITARRAY_WORD_BITS;
+                    m_capacity = UPB;
                     return *this;
                 }
             }
@@ -175,7 +175,7 @@ badchar: {
 }
 
 DATA(0x0021ad28)
-u32 zBitSet::defcap = BITARRAY_WORD_BITS;
+u32 zBitSet::defcap = UPB;
 
 RVA_DYNINIT(0x0016d6f0, 0x5, zBitSet::ceh)
 RVA_DYNINIT(0x0016d700, 0x10, zBitSet::ceh)

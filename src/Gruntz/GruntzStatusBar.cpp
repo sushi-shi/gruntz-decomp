@@ -392,7 +392,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                     PostMessageA(
                         g_gameReg->GetGameWindow()->GetHwnd(),
                         WM_COMMAND,
-                        IDX(CMD_PAUSE_TOGGLE),
+                        IDX(CMD_PAUSE),
                         0
                     );
                     return true;
@@ -401,7 +401,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                     PostMessageA(
                         g_gameReg->GetGameWindow()->GetHwnd(),
                         WM_COMMAND,
-                        IDX(CMD_LOAD_GAME_DIALOG),
+                        IDX(CMD_LOAD_GAME),
                         0
                     );
                     return true;
@@ -410,7 +410,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                     PostMessageA(
                         g_gameReg->GetGameWindow()->GetHwnd(),
                         WM_COMMAND,
-                        IDX(CMD_QUICK_SAVE_PROMPT),
+                        IDX(CMD_SAVE_GAME),
                         0
                     );
                     return true;
@@ -419,7 +419,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                     PostMessageA(
                         g_gameReg->GetGameWindow()->GetHwnd(),
                         WM_COMMAND,
-                        IDX(CMD_SHOW_BOOTY_STATE),
+                        IDX(CMD_HELP),
                         0
                     );
                     return true;
@@ -428,7 +428,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                     PostMessageA(
                         g_gameReg->GetGameWindow()->GetHwnd(),
                         WM_COMMAND,
-                        IDX(CMD_CONFIG_SETTINGS),
+                        IDX(CMD_OPTIONS),
                         0
                     );
                     return true;

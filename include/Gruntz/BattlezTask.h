@@ -5,7 +5,7 @@
 #include <Gruntz/TriggerGridDimensions.h>
 
 GZ_ENUM_BEGIN(BattlezTask)
-    BZTASK_UNASSIGNED = 0,
+    BZTASK_DEFEND = 0,
     BZTASK_PURSUE_ENEMY = 2,
     BZTASK_ASSIGNED_TARGET = 3,
     BZTASK_ADVANCE = 4,

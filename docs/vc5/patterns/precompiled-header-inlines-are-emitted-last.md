@@ -60,7 +60,7 @@ first function:
 | --: | :-- |
 | 0 | `CGruntzMgr::LaunchApp` |
 | 200 | `CGruntzMgr::BuildMoviePath` |
-| 1,000 | `CGruntzMgr::EnsureStandardVideoMode` |
+| 1,000 | `CGruntzMgr::DefVideoResolution` |
 | 3,000 | `CGruntzMgr::OnCommand` |
 
 The more bodies a unit and its own headers have in front, the earlier the

@@ -217,19 +217,19 @@ inline void CMapMgr::ComputeCellFlags(i32 x, i32 y, i32 tileId) {
             cell->m_flags = IDX(CELL_FLAG_WATER | CELL_FLAG_PYRAMID_OR_BRIDGE);
             break;
         case TILEKIND_DEATHBRIDGE_UP:
-            cell->m_flags = IDX(CELL_FLAG_SPECIAL | CELL_FLAG_PYRAMID_OR_BRIDGE);
+            cell->m_flags = IDX(CELL_FLAG_DEATH | CELL_FLAG_PYRAMID_OR_BRIDGE);
             break;
         case TILEKIND_DEATH:
-            cell->m_flags = IDX(CELL_FLAG_SPECIAL);
+            cell->m_flags = IDX(CELL_FLAG_DEATH);
             break;
         case TILEKIND_REVEALED_POWERUP:
-            cell->m_flags = IDX(CELL_FLAG_REVEALED_POWERUP | CELL_FLAG_SPECIAL);
+            cell->m_flags = IDX(CELL_FLAG_REVEALED_POWERUP | CELL_FLAG_DEATH);
             break;
         case TILEKIND_COVERED_POWERUP:
             cell->m_flags = IDX(CELL_FLAG_COVERED_POWERUP);
             break;
         case TILEKIND_TOGGLEDEATHBRIDGE_UP:
-            cell->m_flags = IDX(CELL_FLAG_SPECIAL | CELL_FLAG_TOGGLE_BRIDGE);
+            cell->m_flags = IDX(CELL_FLAG_DEATH | CELL_FLAG_TOGGLE_BRIDGE);
             break;
         case TILEKIND_SWITCH_A:
             cell->m_flags = IDX(CELL_FLAG_SWITCH);
@@ -310,7 +310,7 @@ inline void CMapMgr::ComputeCellFlags(i32 x, i32 y, i32 tileId) {
             cell->m_flags = IDX(CELL_FLAG_SPIKES);
             break;
         default:
-            cell->m_flags = (tileId == -1) ? IDX(CELL_FLAG_SPECIAL) : 0;
+            cell->m_flags = (tileId == -1) ? IDX(CELL_FLAG_DEATH) : 0;
             break;
     }
     if (edgeBit != 0) {

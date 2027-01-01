@@ -123,7 +123,7 @@ the same amount, for every count from 0 to 511:
 - **512 is not a law.** In `gruntbehavior` four unfinished functions keep
   changing: `CGrunt::GruntInRadius` repeats at 1,024 and not at 512,
   `CGrunt::StepBehavior` at none of the shifts tried up to 1,048,576,
-  `CGrunt::AdvanceMotion` differs at 8,192 more and `CGrunt::UpdateArrival` at
+  `CGrunt::AdvanceMotion` differs at 8,192 more and `CGrunt::StartToyUseAnimation` at
   65,536 more.
 - **The place counts, too.** With N typedefs behind the includes instead of in
   front of them, only the unit's own names move against those of the headers.

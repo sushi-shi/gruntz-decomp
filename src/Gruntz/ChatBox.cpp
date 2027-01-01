@@ -106,14 +106,14 @@ void CGruntzChatBox::OnChar(i32 charCode, long keyData) {
                         if (bute.GetInt(text, "NonCheat", 0) == 1) {
                             if (g_gameReg->GetCheatMgr()->AddNonCheat(
                                     static_cast<const char*>(code),
-                                    bute.GetInt(text, "Value", IDX(CHEAT_KEVIN_LAMBERT_ALT))
+                                    bute.GetInt(text, "Value", IDX(CHEAT_KEVIN_LAMBERT))
                                 )) {
                                 enabled++;
                             }
                         } else {
                             if (g_gameReg->GetCheatMgr()->SetCheat(
                                     static_cast<const char*>(code),
-                                    bute.GetInt(text, "Value", IDX(CHEAT_KEVIN_LAMBERT_ALT)),
+                                    bute.GetInt(text, "Value", IDX(CHEAT_KEVIN_LAMBERT)),
                                     0
                                 )) {
                                 enabled++;

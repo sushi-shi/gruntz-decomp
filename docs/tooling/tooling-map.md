@@ -194,8 +194,8 @@ decisions alone and checks the object against the build using the same
 identity check as `inline-trace`.
 
 Compare requests in compiler order. A direct load can advance the cursor
-where a named local already has a register. In `UncoverPickup`, reading
-the registry directly at `SpawnPickup` requests EAX. Caching that pointer
+where a named local already has a register. In `Destroy`, reading
+the registry directly at `AddInGameIcon` requests EAX. Caching that pointer
 omits the request, moving the register used to create the text sprite
 later on. Check the first affected load against its siblings, then compare
 the complete function, including relocation sites. Scheduling can reorder

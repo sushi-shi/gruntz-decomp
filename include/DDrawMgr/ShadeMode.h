@@ -20,7 +20,7 @@ GZ_ENUM_BEGIN(ShadeMode)
 
     SHADE_ALPHA_16 = 8,
 
-    SHADE_GREY_TABLE = 9,
+    SHADE_RGB444_TABLE = 9,
 
     SHADE_PAL_16 = 10,
 

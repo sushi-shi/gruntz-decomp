@@ -76,7 +76,7 @@ CStaticHazard::CStaticHazard(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         case AREA_HIGH_ON_SWEETZ:
         case AREA_MINIATURE_MASTERZ:
         case AREA_GRUNTZ_IN_SPACE:
-            m_object->SetHealth(m_object->m_screenY + SORTKEY_ROLLING_BALL_BASE + TILE_HALF_PX);
+            m_object->SetHealth(m_object->m_screenY + SORTKEY_SCREEN_Y_BASE + TILE_HALF_PX);
             break;
         default:
             break;

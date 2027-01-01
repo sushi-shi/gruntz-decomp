@@ -321,33 +321,33 @@ void CMultiStartDlg::DoDataExchange(CDataExchange* pDX) {
 RVA(0x000c2620, 0x6)
 DATA_MESSAGE_MAP(0x001ea578, 0x001ea580)
 BEGIN_MESSAGE_MAP(CMultiStartDlg, CDialog)
-    ON_CBN_SELCHANGE(CTRL_PLAYER_TYPE0, CMultiStartDlg::OnSelChangeType1)
-    ON_CBN_SELCHANGE(CTRL_PLAYER_TYPE1, CMultiStartDlg::OnSelChangeType2)
-    ON_CBN_SELCHANGE(CTRL_PLAYER_TYPE2, CMultiStartDlg::OnSelChangeType3)
-    ON_CBN_SELCHANGE(CTRL_PLAYER_TYPE3, CMultiStartDlg::OnSelChangeType4)
+    ON_CBN_SELCHANGE(IDC_TYPE1, CMultiStartDlg::OnSelChangeType1)
+    ON_CBN_SELCHANGE(IDC_TYPE2, CMultiStartDlg::OnSelChangeType2)
+    ON_CBN_SELCHANGE(IDC_TYPE3, CMultiStartDlg::OnSelChangeType3)
+    ON_CBN_SELCHANGE(IDC_TYPE4, CMultiStartDlg::OnSelChangeType4)
     ON_WM_TIMER()
     ON_WM_MEASUREITEM()
     ON_WM_DRAWITEM()
-    ON_BN_CLICKED(CTRL_PLAYER_COLOR0, CMultiStartDlg::OnColor1)
-    ON_BN_CLICKED(CTRL_PLAYER_COLOR1, CMultiStartDlg::OnColor2)
-    ON_BN_CLICKED(CTRL_PLAYER_COLOR2, CMultiStartDlg::OnColor3)
-    ON_BN_CLICKED(CTRL_PLAYER_COLOR3, CMultiStartDlg::OnColor4)
+    ON_BN_CLICKED(IDC_COLOR1, CMultiStartDlg::OnColor1)
+    ON_BN_CLICKED(IDC_COLOR2, CMultiStartDlg::OnColor2)
+    ON_BN_CLICKED(IDC_COLOR3, CMultiStartDlg::OnColor3)
+    ON_BN_CLICKED(IDC_COLOR4, CMultiStartDlg::OnColor4)
     ON_BN_CLICKED(IDC_LOAD_CUSTOM, CMultiStartDlg::OnLoadCustom)
     ON_CBN_SELCHANGE(IDC_MAPLIST, CMultiStartDlg::OnSelchangeMaplist)
     ON_BN_CLICKED(IDC_NETCHAT_SEND, CMultiStartDlg::OnSend)
-    ON_EN_CHANGE(CTRL_PLAYER_NAME1, CMultiStartDlg::OnChangeName2)
-    ON_EN_CHANGE(CTRL_PLAYER_NAME0, CMultiStartDlg::OnChangeName1)
-    ON_EN_CHANGE(CTRL_PLAYER_NAME2, CMultiStartDlg::OnChangeName3)
-    ON_EN_CHANGE(CTRL_PLAYER_NAME3, CMultiStartDlg::OnChangeName4)
-    ON_CBN_SELCHANGE(CTRL_PLAYER_MAX_GRUNTZ0, CMultiStartDlg::OnSelchangeMaxgruntz1)
-    ON_CBN_SELCHANGE(CTRL_PLAYER_MAX_GRUNTZ1, CMultiStartDlg::OnSelchangeMaxgruntz2)
-    ON_CBN_SELCHANGE(CTRL_PLAYER_MAX_GRUNTZ2, CMultiStartDlg::OnSelchangeMaxgruntz3)
-    ON_CBN_SELCHANGE(CTRL_PLAYER_MAX_GRUNTZ3, CMultiStartDlg::OnSelchangeMaxgruntz4)
+    ON_EN_CHANGE(IDC_NAME2, CMultiStartDlg::OnChangeName2)
+    ON_EN_CHANGE(IDC_NAME1, CMultiStartDlg::OnChangeName1)
+    ON_EN_CHANGE(IDC_NAME3, CMultiStartDlg::OnChangeName3)
+    ON_EN_CHANGE(IDC_NAME4, CMultiStartDlg::OnChangeName4)
+    ON_CBN_SELCHANGE(IDC_MAXGRUNTZ1, CMultiStartDlg::OnSelchangeMaxgruntz1)
+    ON_CBN_SELCHANGE(IDC_MAXGRUNTZ2, CMultiStartDlg::OnSelchangeMaxgruntz2)
+    ON_CBN_SELCHANGE(IDC_MAXGRUNTZ3, CMultiStartDlg::OnSelchangeMaxgruntz3)
+    ON_CBN_SELCHANGE(IDC_MAXGRUNTZ4, CMultiStartDlg::OnSelchangeMaxgruntz4)
     ON_CBN_SELCHANGE(IDC_NETLIST, CMultiStartDlg::OnSelchangeNetlist)
-    ON_BN_CLICKED(CTRL_PLAYER_READY0, CMultiStartDlg::OnReady1)
-    ON_BN_CLICKED(CTRL_PLAYER_READY1, CMultiStartDlg::OnReady2)
-    ON_BN_CLICKED(CTRL_PLAYER_READY2, CMultiStartDlg::OnReady3)
-    ON_BN_CLICKED(CTRL_PLAYER_READY3, CMultiStartDlg::OnReady4)
+    ON_BN_CLICKED(IDC_READY1, CMultiStartDlg::OnReady1)
+    ON_BN_CLICKED(IDC_READY2, CMultiStartDlg::OnReady2)
+    ON_BN_CLICKED(IDC_READY3, CMultiStartDlg::OnReady3)
+    ON_BN_CLICKED(IDC_READY4, CMultiStartDlg::OnReady4)
     ON_BN_CLICKED(IDC_MULTIHELP, CMultiStartDlg::OnMultihelp)
     ON_CBN_SELCHANGE(IDC_MAPLIST, CMultiStartDlg::OnSelchangeMaplist)
 END_MESSAGE_MAP()
@@ -357,16 +357,16 @@ CComboBox* CMultiStartDlg::GetTypeComboBox(i32 slot) {
     CComboBox* result = NULL;
     switch (static_cast<PlayerSlot>(slot)) {
         case PLAYER_SLOT_0:
-            result = static_cast<CComboBox*>(GetDlgItem(CTRL_PLAYER_TYPE0));
+            result = static_cast<CComboBox*>(GetDlgItem(IDC_TYPE1));
             break;
         case PLAYER_SLOT_1:
-            result = static_cast<CComboBox*>(GetDlgItem(CTRL_PLAYER_TYPE1));
+            result = static_cast<CComboBox*>(GetDlgItem(IDC_TYPE2));
             break;
         case PLAYER_SLOT_2:
-            result = static_cast<CComboBox*>(GetDlgItem(CTRL_PLAYER_TYPE2));
+            result = static_cast<CComboBox*>(GetDlgItem(IDC_TYPE3));
             break;
         case PLAYER_SLOT_3:
-            result = static_cast<CComboBox*>(GetDlgItem(CTRL_PLAYER_TYPE3));
+            result = static_cast<CComboBox*>(GetDlgItem(IDC_TYPE4));
             break;
     }
     return result;
@@ -377,16 +377,16 @@ CButton* CMultiStartDlg::GetReadyCheck(i32 slot) {
     CButton* result = NULL;
     switch (static_cast<PlayerSlot>(slot)) {
         case PLAYER_SLOT_0:
-            result = static_cast<CButton*>(GetDlgItem(CTRL_PLAYER_READY0));
+            result = static_cast<CButton*>(GetDlgItem(IDC_READY1));
             break;
         case PLAYER_SLOT_1:
-            result = static_cast<CButton*>(GetDlgItem(CTRL_PLAYER_READY1));
+            result = static_cast<CButton*>(GetDlgItem(IDC_READY2));
             break;
         case PLAYER_SLOT_2:
-            result = static_cast<CButton*>(GetDlgItem(CTRL_PLAYER_READY2));
+            result = static_cast<CButton*>(GetDlgItem(IDC_READY3));
             break;
         case PLAYER_SLOT_3:
-            result = static_cast<CButton*>(GetDlgItem(CTRL_PLAYER_READY3));
+            result = static_cast<CButton*>(GetDlgItem(IDC_READY4));
             break;
     }
     return result;
@@ -397,16 +397,16 @@ CEdit* CMultiStartDlg::GetNameEditCtrl(i32 slot) {
     CEdit* result = NULL;
     switch (static_cast<PlayerSlot>(slot)) {
         case PLAYER_SLOT_0:
-            result = static_cast<CEdit*>(GetDlgItem(CTRL_PLAYER_NAME0));
+            result = static_cast<CEdit*>(GetDlgItem(IDC_NAME1));
             break;
         case PLAYER_SLOT_1:
-            result = static_cast<CEdit*>(GetDlgItem(CTRL_PLAYER_NAME1));
+            result = static_cast<CEdit*>(GetDlgItem(IDC_NAME2));
             break;
         case PLAYER_SLOT_2:
-            result = static_cast<CEdit*>(GetDlgItem(CTRL_PLAYER_NAME2));
+            result = static_cast<CEdit*>(GetDlgItem(IDC_NAME3));
             break;
         case PLAYER_SLOT_3:
-            result = static_cast<CEdit*>(GetDlgItem(CTRL_PLAYER_NAME3));
+            result = static_cast<CEdit*>(GetDlgItem(IDC_NAME4));
             break;
     }
     return result;
@@ -417,16 +417,16 @@ CComboBox* CMultiStartDlg::GetMaxGruntzComboBox(i32 slot) {
     CComboBox* result = NULL;
     switch (static_cast<PlayerSlot>(slot)) {
         case PLAYER_SLOT_0:
-            result = static_cast<CComboBox*>(GetDlgItem(CTRL_PLAYER_MAX_GRUNTZ0));
+            result = static_cast<CComboBox*>(GetDlgItem(IDC_MAXGRUNTZ1));
             break;
         case PLAYER_SLOT_1:
-            result = static_cast<CComboBox*>(GetDlgItem(CTRL_PLAYER_MAX_GRUNTZ1));
+            result = static_cast<CComboBox*>(GetDlgItem(IDC_MAXGRUNTZ2));
             break;
         case PLAYER_SLOT_2:
-            result = static_cast<CComboBox*>(GetDlgItem(CTRL_PLAYER_MAX_GRUNTZ2));
+            result = static_cast<CComboBox*>(GetDlgItem(IDC_MAXGRUNTZ3));
             break;
         case PLAYER_SLOT_3:
-            result = static_cast<CComboBox*>(GetDlgItem(CTRL_PLAYER_MAX_GRUNTZ3));
+            result = static_cast<CComboBox*>(GetDlgItem(IDC_MAXGRUNTZ4));
             break;
     }
     return result;
@@ -437,16 +437,16 @@ CButton* CMultiStartDlg::GetColourButton(i32 slot) {
     CButton* result = NULL;
     switch (static_cast<PlayerSlot>(slot)) {
         case PLAYER_SLOT_0:
-            result = static_cast<CButton*>(GetDlgItem(CTRL_PLAYER_COLOR0));
+            result = static_cast<CButton*>(GetDlgItem(IDC_COLOR1));
             break;
         case PLAYER_SLOT_1:
-            result = static_cast<CButton*>(GetDlgItem(CTRL_PLAYER_COLOR1));
+            result = static_cast<CButton*>(GetDlgItem(IDC_COLOR2));
             break;
         case PLAYER_SLOT_2:
-            result = static_cast<CButton*>(GetDlgItem(CTRL_PLAYER_COLOR2));
+            result = static_cast<CButton*>(GetDlgItem(IDC_COLOR3));
             break;
         case PLAYER_SLOT_3:
-            result = static_cast<CButton*>(GetDlgItem(CTRL_PLAYER_COLOR3));
+            result = static_cast<CButton*>(GetDlgItem(IDC_COLOR4));
             break;
     }
     return result;
@@ -646,7 +646,7 @@ void CMultiStartDlg::OnDrawItem(i32 nIDCtl, DRAWITEMSTRUCT* lpdis) {
     COLORREF color;
     b32 shouldDraw = false;
     switch (nIDCtl) {
-        case CTRL_PLAYER_COLOR0:
+        case IDC_COLOR1:
             if (GetColourButton(0)->IsWindowEnabled()) {
                 color = TintColorRef(m_gameManager->GetPlayer(0).GetColor());
             } else {
@@ -654,7 +654,7 @@ void CMultiStartDlg::OnDrawItem(i32 nIDCtl, DRAWITEMSTRUCT* lpdis) {
             }
             shouldDraw = true;
             break;
-        case CTRL_PLAYER_COLOR1:
+        case IDC_COLOR2:
             if (GetColourButton(1)->IsWindowEnabled()) {
                 color = TintColorRef(m_gameManager->GetPlayer(1).GetColor());
             } else {
@@ -662,7 +662,7 @@ void CMultiStartDlg::OnDrawItem(i32 nIDCtl, DRAWITEMSTRUCT* lpdis) {
             }
             shouldDraw = true;
             break;
-        case CTRL_PLAYER_COLOR2:
+        case IDC_COLOR3:
             if (GetColourButton(2)->IsWindowEnabled()) {
                 color = TintColorRef(m_gameManager->GetPlayer(2).GetColor());
             } else {
@@ -670,7 +670,7 @@ void CMultiStartDlg::OnDrawItem(i32 nIDCtl, DRAWITEMSTRUCT* lpdis) {
             }
             shouldDraw = true;
             break;
-        case CTRL_PLAYER_COLOR3:
+        case IDC_COLOR4:
             if (GetColourButton(3)->IsWindowEnabled()) {
                 color = TintColorRef(m_gameManager->GetPlayer(3).GetColor());
             } else {
@@ -701,7 +701,7 @@ void CMultiStartDlg::OnColor1() {
     if (dlg.DoModal() == IDOK) {
         if (ChangeColor(0, IDX(dlg.m_pickedColor))) {
             BroadcastPlayerSlotChanges();
-            GetDlgItem(CTRL_PLAYER_COLOR0)->InvalidateRect(NULL, true);
+            GetDlgItem(IDC_COLOR1)->InvalidateRect(NULL, true);
         }
     }
 }
@@ -718,7 +718,7 @@ void CMultiStartDlg::OnColor2() {
     if (dlg.DoModal() == IDOK) {
         if (ChangeColor(1, IDX(dlg.m_pickedColor))) {
             BroadcastPlayerSlotChanges();
-            GetDlgItem(CTRL_PLAYER_COLOR1)->InvalidateRect(NULL, true);
+            GetDlgItem(IDC_COLOR2)->InvalidateRect(NULL, true);
         }
     }
 }
@@ -735,7 +735,7 @@ void CMultiStartDlg::OnColor3() {
     if (dlg.DoModal() == IDOK) {
         if (ChangeColor(2, IDX(dlg.m_pickedColor))) {
             BroadcastPlayerSlotChanges();
-            GetDlgItem(CTRL_PLAYER_COLOR2)->InvalidateRect(NULL, true);
+            GetDlgItem(IDC_COLOR3)->InvalidateRect(NULL, true);
         }
     }
 }
@@ -752,7 +752,7 @@ void CMultiStartDlg::OnColor4() {
     if (dlg.DoModal() == IDOK) {
         if (ChangeColor(3, IDX(dlg.m_pickedColor))) {
             BroadcastPlayerSlotChanges();
-            GetDlgItem(CTRL_PLAYER_COLOR3)->InvalidateRect(NULL, true);
+            GetDlgItem(IDC_COLOR4)->InvalidateRect(NULL, true);
         }
     }
 }
@@ -934,10 +934,10 @@ b32 CMultiStartDlg::UpdatePlayers(b32 force) {
         }
         ok->EnableWindow(hasRemoteHumanPlayer & allLivePlayersReady);
     }
-    GetDlgItem(CTRL_PLAYER_COLOR0)->Invalidate();
-    GetDlgItem(CTRL_PLAYER_COLOR1)->Invalidate();
-    GetDlgItem(CTRL_PLAYER_COLOR2)->Invalidate();
-    GetDlgItem(CTRL_PLAYER_COLOR3)->Invalidate();
+    GetDlgItem(IDC_COLOR1)->Invalidate();
+    GetDlgItem(IDC_COLOR2)->Invalidate();
+    GetDlgItem(IDC_COLOR3)->Invalidate();
+    GetDlgItem(IDC_COLOR4)->Invalidate();
     return true;
 }
 
@@ -984,20 +984,20 @@ void CMultiStartDlg::OnUpdate() {
             CWnd* latencyUnitControl;
             switch (static_cast<PlayerSlot>(i)) {
                 case PLAYER_SLOT_0:
-                    latencyValueControl = GetDlgItem(CTRL_PLAYER_LATENCY_VALUE0);
-                    latencyUnitControl = GetDlgItem(CTRL_PLAYER_LATENCY_UNIT0);
+                    latencyValueControl = GetDlgItem(IDC_PLAYER_LATENCY_VALUE0);
+                    latencyUnitControl = GetDlgItem(IDC_PLAYER_LATENCY_UNIT0);
                     break;
                 case PLAYER_SLOT_1:
-                    latencyValueControl = GetDlgItem(CTRL_PLAYER_LATENCY_VALUE1);
-                    latencyUnitControl = GetDlgItem(CTRL_PLAYER_LATENCY_UNIT1);
+                    latencyValueControl = GetDlgItem(IDC_PLAYER_LATENCY_VALUE1);
+                    latencyUnitControl = GetDlgItem(IDC_PLAYER_LATENCY_UNIT1);
                     break;
                 case PLAYER_SLOT_2:
-                    latencyValueControl = GetDlgItem(CTRL_PLAYER_LATENCY_VALUE2);
-                    latencyUnitControl = GetDlgItem(CTRL_PLAYER_LATENCY_UNIT2);
+                    latencyValueControl = GetDlgItem(IDC_PLAYER_LATENCY_VALUE2);
+                    latencyUnitControl = GetDlgItem(IDC_PLAYER_LATENCY_UNIT2);
                     break;
                 case PLAYER_SLOT_3:
-                    latencyValueControl = GetDlgItem(CTRL_PLAYER_LATENCY_VALUE3);
-                    latencyUnitControl = GetDlgItem(CTRL_PLAYER_LATENCY_UNIT3);
+                    latencyValueControl = GetDlgItem(IDC_PLAYER_LATENCY_VALUE3);
+                    latencyUnitControl = GetDlgItem(IDC_PLAYER_LATENCY_UNIT3);
                     break;
             }
             if (player->IsActive() && player->IsHumanControlled()) {

@@ -224,10 +224,10 @@ b32 CMenuPage::SetFocusedItem(CMenuItem* item, b32 playFocusSound) {
     if (!item) {
         return false;
     }
-    if (item->m_state == MENUSTATE_SELECTED) {
+    if (item->m_state == MENU_ITEM_SELECTED) {
         return true;
     }
-    if (item->m_state != MENUSTATE_NORMAL) {
+    if (item->m_state != MENU_ITEM_NORMAL) {
         return false;
     }
     if (m_focusedItem) {
@@ -274,7 +274,7 @@ b32 CMenuPage::Draw(CVirtPage* target) {
         if (item) {
             drawY += item->GetFrameHeight() / 2;
             item->DrawAt(target, centerX, drawY);
-            if (item->m_state == MENUSTATE_SELECTED
+            if (item->m_state == MENU_ITEM_SELECTED
                 && !HAS(m_flags, MENU_PAGE_HIDE_FOCUS_CURSORS)) {
                 m_menuTree->DrawFocusCursors(target, item, centerX, drawY);
             }
@@ -444,7 +444,7 @@ b32 CMenuPage::DrawMultiColumn(CVirtPage* target) {
         if (item) {
             drawY += item->GetFrameHeight() / 2;
             item->DrawAt(target, columnX, drawY);
-            if (item->m_state == MENUSTATE_SELECTED
+            if (item->m_state == MENU_ITEM_SELECTED
                 && !HAS(m_flags, MENU_PAGE_HIDE_FOCUS_CURSORS)) {
                 m_menuTree->DrawFocusCursors(target, item, columnX, drawY);
             }

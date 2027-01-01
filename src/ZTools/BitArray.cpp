@@ -40,7 +40,7 @@ RVA(0x001936e0, 0xd3)
 i32 zBitSet::realloc(u32 nbits) {
     i32 ndwords = (nbits >> BITARRAY_WORD_SHIFT) + ((nbits & BITARRAY_BIT_MASK) != 0);
     u32* nbuf;
-    if (m_capacity > BITARRAY_WORD_BITS) {
+    if (m_capacity > UPB) {
         nbuf = static_cast<u32*>(::realloc(m_words, ndwords * sizeof(*nbuf)));
         if (!nbuf) {
             goto fail;
@@ -56,7 +56,7 @@ i32 zBitSet::realloc(u32 nbits) {
         memmove(nbuf, &m_inline, sizeof(m_inline));
     }
     m_words = nbuf;
-    m_capacity = ndwords * BITARRAY_WORD_BITS;
+    m_capacity = ndwords * UPB;
     return 1;
 fail:
     handle(_nomem, ENOMEM);

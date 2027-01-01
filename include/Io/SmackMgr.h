@@ -22,13 +22,13 @@ class CWnd;
 struct DDModeInfo;
 
 GZ_ENUM_BEGIN(MovieLayout)
-    MOVIE_TILE = 0,
+    MOVIE_ZOOM = 0,
 
     MOVIE_DEST_RECT = 1,
 
     MOVIE_SINGLE = 2,
 
-    MOVIE_TILE_OR_STRETCH = 3
+    MOVIE_FULL_SCREEN = 3
 GZ_ENUM_END(MovieLayout)
 
 GZ_ENUM_FLAGS_BEGIN(MovieOpenFlags, i32)
@@ -82,7 +82,7 @@ public:
         m_borrowedDisplayResources = false;
         m_palette = NULL;
         m_frameDecoded = false;
-        m_layout = MOVIE_TILE;
+        m_layout = MOVIE_ZOOM;
         m_scaleX = 0;
         m_scaleY = 0;
         m_destRect = NULL;

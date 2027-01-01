@@ -13,11 +13,11 @@ inline extent helper:
 
 ```cpp
 // One expression:
-i32 top = m_extent.top + y;
+i32 top = m_moveRect.top + y;
 
 // Initialize from the coordinate, then add the relative extent:
 i32 top = y;
-top += m_extent.top;
+top += m_moveRect.top;
 ```
 
 At the first expanded overlap check in `CWorldMgr::BroadPhase`, the change was:
@@ -35,7 +35,7 @@ retail encoding, including the existing register assignments and load order.
 
 For reproduction, use the complete source at
 [a6aa271a1](https://github.com/sushi-shi/gruntz-decomp/commit/a6aa271a1),
-including `CDynamic::ExtentAt` in `include/Wap/Dynamic.h` and its
+including `CDynamic::MoveRectAt` in `include/Wap/Dynamic.h` and its
 callers in `src/Wwd/WorldMgrMove.cpp`. Run `gruntz match worldmgrmove` inside
 `nix develop`, save the function comparison, replace only the two initialization
 statements with the single expression above, and compare again. Keep the rest

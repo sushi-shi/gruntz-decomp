@@ -147,7 +147,7 @@ Both have witnesses for `/Ob2`, a body that nothing in its own object calls:
 | :-- | :-- | :-- |
 | `Wap` | `CImageSet::AddFrameAt` (0x1521c0) | `InsertFrame`, `LoadFrame`, `CreateDescriptorFrame`, `CreateBlankFrame` |
 | | `CImage::SetOrigin` (0x153330) | `LoadDispatch` |
-| | `CSoundMgr::AddCue` (0x157ec0) | `LoadCueFromSource`, `LoadCueFromFile` |
+| | `CSoundMgr::AddSound` (0x157ec0) | `LoadSoundFromSource`, `LoadSoundFromFile` |
 | `Wwd` | `CDynamicMgr::CreateNamedContainerObject` (0x159a10) | `LoadObjects` |
 | | `CWorldMgr::FindFloor` (0x15f090) | `ClimbUp` |
 | | `CPlane::SetTileSizeFromImageSet` (0x161fa0) | `Read` |
@@ -181,7 +181,7 @@ One per project, a plain function of the same file that `/Ob2` would expand:
 | dibmgr | `CDibMgr::RemoveDib` | `RemovePal` |
 | NetMgr | `CNetMgr::RemovePlayerById` | `RemovePlayer` |
 | Font | `FontRenderer::MeasureText` | `Font::GetMaxHeight` (four bytes long) |
-| SmackMgr | `CFecMgr::AddFile`, `CSmackMgr::HandleError` | `Random`, `ResetPalette` |
+| SmackMgr | `CFecMgr::AddFile`, `CSmackMgr::ReleaseDisplay` | `Random`, `ResetPalette` |
 | faders | `CFaderLight::~CFaderLight` | `Term` (one byte long) |
 
 ### Function packaging
@@ -238,8 +238,8 @@ both, and not `/Ox`, which holds neither.
 
 ## Open
 
-- **`CSoundMgr::ConfigurePrimaryFromFirstCue`** calls
-  `ConfigurePrimaryFromCue` in retail and holds it expanded in ours: the callee
+- **`CSoundMgr::ConfigurePrimaryFromFirstSound`** calls
+  `ConfigurePrimaryFromSound` in retail and holds it expanded in ours: the callee
   costs 144 as we spell it and has to cost 175. The accessor of the stream and
   tests against `false` make it 156, the results in a local 159.
 - **The shade blitter** has no function that decides `/Ob`, and

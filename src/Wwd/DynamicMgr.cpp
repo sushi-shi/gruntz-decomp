@@ -471,7 +471,7 @@ inline b32 CDynamicMgr::BoxesOverlap(CDynamic* areaObj, CDynamic* switchObj) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015a210, 0x432)
 void CDynamicMgr::DrawObjectDebugGeometry() {
-    if (m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_HIT_RECT)) {
+    if (m_flags & IDX(DYNAMIC_MGR_FLAG_DEBUG_HIT_RECT)) {
         POSITION pos = m_list.GetHeadPosition();
         CPlane* view = GetWorld()->GetLevel()->m_mainPlane;
         CVirtPage* drawHost = GetWorld()->GetPageMgr()->GetBackPage();
@@ -482,7 +482,7 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
             }
         }
     }
-    if (m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_ATTACK_RECT)) {
+    if (m_flags & IDX(DYNAMIC_MGR_FLAG_DEBUG_ATTACK_RECT)) {
         POSITION pos = m_list.GetHeadPosition();
         CPlane* view = GetWorld()->GetLevel()->m_mainPlane;
         CVirtPage* drawHost = GetWorld()->GetPageMgr()->GetBackPage();
@@ -493,7 +493,7 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
             }
         }
     }
-    if (m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_MOVE_RECT)) {
+    if (m_flags & IDX(DYNAMIC_MGR_FLAG_DEBUG_MOVE_RECT)) {
         POSITION pos = m_list.GetHeadPosition();
         CPlane* view = GetWorld()->GetLevel()->m_mainPlane;
         CVirtPage* drawHost = GetWorld()->GetPageMgr()->GetBackPage();
@@ -504,7 +504,7 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
             }
         }
     }
-    if (m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_ORIGIN)) {
+    if (m_flags & IDX(DYNAMIC_MGR_FLAG_DEBUG_ORIGIN)) {
         POSITION pos = m_list.GetHeadPosition();
         CPlane* view = GetWorld()->GetLevel()->m_mainPlane;
         CVirtPage* drawHost = GetWorld()->GetPageMgr()->GetBackPage();
@@ -546,7 +546,7 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
             }
         }
     }
-    if (m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_SURFACE_MEMORY)) {
+    if (m_flags & IDX(DYNAMIC_MGR_FLAG_DEBUG_SURFACE_MEMORY)) {
         POSITION pos = m_list.GetHeadPosition();
         CVirtPage* drawHost = GetWorld()->GetPageMgr()->GetBackPage();
         CPlane* view = GetWorld()->GetLevel()->m_mainPlane;
@@ -590,7 +590,7 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
 RVA(0x0015a650, 0x12c)
 void CDynamicMgr::DrawObjectSortKeys() {
     i32 w, h;
-    if (!(m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_SORT_KEY))) {
+    if (!(m_flags & IDX(DYNAMIC_MGR_FLAG_DEBUG_SORT_KEY))) {
         return;
     }
     POSITION pos = m_list.GetHeadPosition();

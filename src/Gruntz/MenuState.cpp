@@ -271,7 +271,7 @@ b32 CMenuState::OnUpdate() {
             PostMessageA(
                 GetGameManager()->GetGameWindow()->GetHwnd(),
                 WM_COMMAND,
-                IDX(CMD_NEXT_STATE),
+                IDX(CMD_PREVIOUS_STATE),
                 0
             );
         }

@@ -129,7 +129,7 @@ void CExplosion::BuildStateMap() {
 RVA(0x000476b0, 0x69)
 i32 CExplosion::Idle() {
     i32 event = m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
-    if (event == ANIM_EVENT_COMPLETE) {
+    if (event == ANIM_EVENT_KEY_FRAME) {
         if (m_object->GetScore() == EXPLOSION_HITS_AREA) {
             g_gameReg->GetGruntMgr()
                 ->ExplodeBomb(m_object->m_screenX, m_object->m_screenY, 1, m_object->GetSmarts());

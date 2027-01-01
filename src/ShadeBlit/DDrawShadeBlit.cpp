@@ -1548,7 +1548,7 @@ void SetDefaultShadeTable(CShadeTable* v, ShadeMode mode) {
         case SHADE_PAL_ALPHA_16:
             s_palette16ShadeTable = v;
             break;
-        case SHADE_GREY_TABLE:
+        case SHADE_RGB444_TABLE:
             s_rgb444ShadeTable = v;
             break;
     }

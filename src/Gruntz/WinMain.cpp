@@ -42,7 +42,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
                 SendMessageA(hPrev, WM_SYSCOMMAND, SC_RESTORE, 0);
             }
             if (lpCmdLine != NULL && strstr(lpCmdLine, "LOBBYLAUNCH") != NULL) {
-                PostMessageA(hPrev, WM_COMMAND, IDX(CMD_LOBBY_RESET), 0);
+                PostMessageA(hPrev, WM_COMMAND, IDX(CMD_LOBBY_LAUNCH), 0);
             }
         }
         return 0;

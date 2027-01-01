@@ -47,7 +47,7 @@ goes through it.
   windows and the dialogs, listed with their original names in
   [jump-table-names.md](cleanup-proposals/jump-table-names.md).
 - Members that several classes repeat and whose name is not found yet are the
-  most useful to work on: `GetTypeTag`, `SerializeDispatch`, `RestoreDisplay`,
+  most useful to work on: `GetTypeTag`, `Archive`, `RestoreDisplay`,
   `SetupImage` and `Setup` of the status bar items. The last table of the
   summary has the present list, and `--signatures F --names words.txt` tries a
   word list on all classes at once.
@@ -127,7 +127,7 @@ an MFC application with `/Yu"stdafx.h"`, both with
 
 - The three functions retail's thunks to `0x0bd4c0`, `0x0bd4e0` and
   `0x0e57d0` name have no caller. The two empty ones (`Multi.cpp`) and
-  the save-slot query (`SaveGame.cpp`) carry placeholder names, and the
+  the save-slot query (`Archive_Save.cpp`) carry placeholder names, and the
   query's flag read is not retail's: retail loads the flag dword and masks
   it to a byte.
 - Order inside an object. No `.cpp` defines its labelled functions or its
@@ -169,7 +169,7 @@ an MFC application with `/Yu"stdafx.h"`, both with
   * `ambientsoundmgr` from `bootystate` (`CGruntzMgr::GetRandomNumber()`,
     `0x00cd00`), `gruntcombat` from `gruntzmgr` (`CSoundMgr::GetSound`,
     `0x05b7e0`), `gruntbehavior` from `aniadvancecursor` (`CAni::RecordAt`,
-    `0x06b270`), `play` from `gruntmgr` (`CPlane::GetTileHandle`,
+    `0x06b270`), `play` from `gruntmgr` (`CPlane::GetValue`,
     `0x0d53a0`). In each a function of the first unit calls the inline member in
     retail and holds it expanded in ours.
 - `.bss`: storage retail keeps that no retail instruction reads or writes, so

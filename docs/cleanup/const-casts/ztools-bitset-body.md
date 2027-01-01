@@ -4,7 +4,7 @@
 
 ```cpp
 u32* body() const {
-    return m_capacity > BITARRAY_WORD_BITS ? m_words : const_cast<u32*>(&m_inline);
+    return m_capacity > UPB ? m_words : const_cast<u32*>(&m_inline);
 }
 ```
 

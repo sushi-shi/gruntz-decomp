@@ -223,7 +223,7 @@ void CGrunt::Create() {
     m_aiType = AI_NONE;
     m_inCombat = false;
     m_idleVariantActive = false;
-    m_blockedMask = ARRIVAL_FLAGS_PLAYER;
+    m_blockedMask = BLOCKED_MASK_PLAYER;
     m_passableMask = 0;
     m_deathAnimStarted = false;
     m_guarding = false;
@@ -347,7 +347,7 @@ void CGrunt::StepBehavior(char*) {
         if (hasWingz != false) {
             if (flags
                 & IDX(
-                    CELL_FLAG_SPECIAL | CELL_FLAG_WATER | CELL_FLAG_SPIKES | CELL_FLAG_SINK_HAZARD
+                    CELL_FLAG_DEATH | CELL_FLAG_WATER | CELL_FLAG_SPIKES | CELL_FLAG_SINK_HAZARD
                 )) {
                 if (m_wingzEnabled == false) {
                     SetWingz(true);
@@ -369,7 +369,7 @@ void CGrunt::StepBehavior(char*) {
             }
         }
 
-        if (((flags & IDX(CELL_FLAG_SPECIAL)) && m_wingzEnabled == false)
+        if (((flags & IDX(CELL_FLAG_DEATH)) && m_wingzEnabled == false)
             || (m_blockedMask & flags & BRICKZ_CELL_OCCUPIED)
             || ((m_blockedMask & flags) && !(flags & m_passableMask))) {
             i32 hazardTileX = m_tilePx.m_x >> TILE_SHIFT_PX;
@@ -1214,7 +1214,7 @@ i32 CGrunt::Death() {
     if (m_deathType == DEATH_DROP) {
         return 0;
     }
-    if (m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta) == ANIM_EVENT_COMPLETE) {
+    if (m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta) == ANIM_EVENT_KEY_FRAME) {
         if (m_activePickupType == PICKUP_BOMB && m_deathType != DEATH_MELT) {
             m_gruntMgr->ExplodeBomb(m_object->m_screenX, m_object->m_screenY, 1, m_playerIndex);
         } else {
@@ -1681,7 +1681,7 @@ i32 CGrunt::UsingToy() {
         return 0;
     }
 
-    if (m_toyTiming.Expired() && m_toyBreakStarted == false && event == ANIM_EVENT_COMPLETE) {
+    if (m_toyTiming.Expired() && m_toyBreakStarted == false && event == ANIM_EVENT_KEY_FRAME) {
         HideToyTimeSprite();
         SetToyBreakPose();
         m_toyBreakStarted = true;
@@ -1689,7 +1689,7 @@ i32 CGrunt::UsingToy() {
         return 0;
     }
     StopVehicleLoopSound();
-    if (event == ANIM_EVENT_COMPLETE) {
+    if (event == ANIM_EVENT_KEY_FRAME) {
         StartToyUseAnimation(false, false);
     }
     return 0;
@@ -1875,7 +1875,7 @@ i32 CGrunt::Idle() {
         }
         return 0;
     }
-    if (m_idleDelayTiming.Expired() && event == ANIM_EVENT_COMPLETE) {
+    if (m_idleDelayTiming.Expired() && event == ANIM_EVENT_KEY_FRAME) {
         SetIdle(false, true, true);
     }
     return 0;
@@ -2057,7 +2057,7 @@ i32 CGrunt::Exit() {
                 PostMessageA(
                     g_gameReg->GetGameWindow()->GetHwnd(),
                     WM_COMMAND,
-                    IDX(CMD_LOAD_WORLD),
+                    IDX(CMD_LOAD_LEVEL),
                     world
                 );
             }
@@ -2929,7 +2929,7 @@ i32 CGrunt::SetEnter(i32 mode) {
 // @early-stop
 RVA(0x00067f80, 0x313)
 i32 CGrunt::Enter() {
-    if (m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta) == ANIM_EVENT_COMPLETE) {
+    if (m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta) == ANIM_EVENT_KEY_FRAME) {
         RESOLVE_ENTRANCE_OCCUPANT();
         CSprite* sprite = m_object;
         i32 oldPxX = m_tilePx.m_x;

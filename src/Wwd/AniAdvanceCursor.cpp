@@ -41,7 +41,7 @@ void CAniAdvanceCursor::BindSprite(CSprite* sprite) {
     m_finished = true;
     m_animation = NULL;
     m_durationScale = 1.0f;
-    m_consumeEvents = sprite->GetWorld()->m_flags & SURFACEMGR_CONSUME_ANIMATION_EVENTS;
+    m_consumeEvents = sprite->GetWorld()->m_flags & WAP_CONSUME_ANIMATION_EVENTS;
     m_useElapsedTime = true;
 }
 

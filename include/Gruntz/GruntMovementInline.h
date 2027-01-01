@@ -70,7 +70,7 @@ inline void CGrunt::RepathToward(CGrunt* target) {
         (grunt)->RecycleCoords();                                                                  \
     } while (0)
 
-#define MIRROR_GRUNT_ACROSS_ARRIVAL()                                                              \
+#define BACK_OFF_FROM_ARRIVAL_CELL()                                                               \
     do {                                                                                           \
         i32 gx = GetScreenTile().m_x - m_arrivalCell.m_x + GetScreenTile().m_x;                    \
         i32 gy = GetScreenTile().m_y - m_arrivalCell.m_y + GetScreenTile().m_y;                    \

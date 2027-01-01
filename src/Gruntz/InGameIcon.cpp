@@ -490,7 +490,7 @@ i32 CInGameIcon::Idle() {
         i32 tileY = m_object->m_screenY >> TILE_SHIFT_PX;
         i32 tileX = m_object->m_screenX >> TILE_SHIFT_PX;
         i32 cellFlags = tileGrid->CellFlagsAt(tileX, tileY);
-        if ((cellFlags & BRICKZ_BLOCKED_MASK) != 0 || (cellFlags & IDX(CELL_FLAG_SPECIAL)) != 0) {
+        if ((cellFlags & BRICKZ_BLOCKED_MASK) != 0 || (cellFlags & IDX(CELL_FLAG_DEATH)) != 0) {
             g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         }

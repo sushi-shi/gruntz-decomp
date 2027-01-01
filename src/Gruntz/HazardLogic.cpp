@@ -108,7 +108,7 @@ CRollingBall::CRollingBall(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
 
     SNAP_OBJECT_TO_TILE_CENTER_DOUBLE_POS(m_object, snapX, snapY, m_posX, m_posY)
-    m_object->SetSortKey(SORTKEY_ROLLING_BALL_BASE + snapY);
+    m_object->SetSortKey(SORTKEY_SCREEN_Y_BASE + snapY);
     CImageSet* frameSet = m_wwdObject->GetImageSet();
     if (frameSet != NULL) {
         CString name;
@@ -223,7 +223,7 @@ i32 CRollingBall::Idle() {
         }
         i32 cellFlags = g_gameReg->GetMapMgr()->CellFlagsAt(tileX, tileY);
 
-        if ((cellFlags & BRICKZ_BLOCKED_MASK) != 0 || (cellFlags & IDX(CELL_FLAG_SPECIAL)) != 0) {
+        if ((cellFlags & BRICKZ_BLOCKED_MASK) != 0 || (cellFlags & IDX(CELL_FLAG_DEATH)) != 0) {
             CString imageSet;
             CString animation;
 
@@ -501,7 +501,7 @@ i32 CRollingBall::Idle() {
 
     m_object->SetScreenX(newX);
     m_object->SetScreenY(newY);
-    m_object->SetSortKey(SORTKEY_ROLLING_BALL_BASE + m_object->m_screenY);
+    m_object->SetSortKey(SORTKEY_SCREEN_Y_BASE + m_object->m_screenY);
     return 0;
 }
 
@@ -947,7 +947,7 @@ b32 CKitchenSlime::StartNextTile() {
 
         if (tile.m_y >= m_object->m_moveRect.top && tile.m_x <= m_object->m_moveRect.right
             && tile.m_y <= m_object->m_moveRect.bottom && tile.m_x >= m_object->m_moveRect.left
-            && !(cellFlags & BRICKZ_BLOCKED_MASK) && !(cellFlags & IDX(CELL_FLAG_SPECIAL))) {
+            && !(cellFlags & BRICKZ_BLOCKED_MASK) && !(cellFlags & IDX(CELL_FLAG_DEATH))) {
             found = true;
         } else {
             if (++turns > IDX(CARDINAL_COUNT)) {

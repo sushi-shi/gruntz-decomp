@@ -22,8 +22,8 @@ prove that a vendor never writes through a pointer.
 | `zBitSet::body` | `const_cast<u32*>(&m_inline)` | [Mutable bitset accessor](ztools-bitset-body.md) |
 | `CGruntzChatBox::HandleTextInputKey` | CString input view to mutable broadcast input | [Game chat input](chat-input.md) |
 | `CMultiStartDlg::OnSend` | CString message view to mutable broadcast input | [Lobby chat message](chat-dialog.md) |
-| `CMenuSparkle::SerializeDispatch` | `const_cast<i32*>(&g_menuSparkleLo)` | [Sparkle lower bound](menu-sparkle-low.md) |
-| `CMenuSparkle::SerializeDispatch` | `const_cast<i32*>(&g_menuSparkleHi)` | [Sparkle upper bound](menu-sparkle-high.md) |
+| `CMenuSparkle::Archive` | `const_cast<i32*>(&g_menuSparkleLo)` | [Sparkle lower bound](menu-sparkle-low.md) |
+| `CMenuSparkle::Archive` | `const_cast<i32*>(&g_menuSparkleHi)` | [Sparkle upper bound](menu-sparkle-high.md) |
 
 The repeated wrappers and paired fields are separate sites even when they
 share an explanation. There are ten expressions and ten corresponding pages.

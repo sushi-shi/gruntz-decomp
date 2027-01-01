@@ -1506,7 +1506,7 @@ b32 CPlay::OnChar(i32 charCode, long keyData) {
     }
     if (m_helpMessageActive != false) {
         m_helpMessageActive = false;
-        PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_FINISH_LEVEL), 0);
+        PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_PAUSE_FOR_MESSAGE), 0);
         return true;
     }
 
@@ -2253,7 +2253,7 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
     }
     if (m_helpMessageActive != false) {
         m_helpMessageActive = false;
-        PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_FINISH_LEVEL), 0);
+        PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_PAUSE_FOR_MESSAGE), 0);
         return true;
     }
     if (m_levelOverlayOpen != false
@@ -2590,7 +2590,7 @@ b32 CPlay::OnRButtonDown(u16 keyFlags, i32 x, i32 y) {
     }
     if (m_helpMessageActive != false) {
         m_helpMessageActive = false;
-        PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_FINISH_LEVEL), 0);
+        PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_PAUSE_FOR_MESSAGE), 0);
         return true;
     }
     if (m_levelOverlayOpen != false) {
@@ -2756,19 +2756,19 @@ void CPlay::DisplayDebugInfo() {
     strcat(line, fpsText);
 
     CDynamicMgr* objects = m_world->GetDynamicMgr();
-    if (objects->m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_HIT_RECT)) {
+    if (objects->m_flags & IDX(DYNAMIC_MGR_FLAG_DEBUG_HIT_RECT)) {
         strcat(line, " rcHit ");
     }
-    if (objects->m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_ATTACK_RECT)) {
+    if (objects->m_flags & IDX(DYNAMIC_MGR_FLAG_DEBUG_ATTACK_RECT)) {
         strcat(line, " rcAttack ");
     }
-    if (objects->m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_MOVE_RECT)) {
+    if (objects->m_flags & IDX(DYNAMIC_MGR_FLAG_DEBUG_MOVE_RECT)) {
         strcat(line, " rcMove ");
     }
-    if (objects->m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_ORIGIN)) {
+    if (objects->m_flags & IDX(DYNAMIC_MGR_FLAG_DEBUG_ORIGIN)) {
         strcat(line, " ptOrg ");
     }
-    if (objects->m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_SORT_KEY)) {
+    if (objects->m_flags & IDX(DYNAMIC_MGR_FLAG_DEBUG_SORT_KEY)) {
         strcat(line, " Z = On");
     }
 
@@ -4229,8 +4229,7 @@ b32 CPlay::AddObjects() {
                 while (found == false && tileX < object->GetSpeedX() + 2) {
                     tileY = object->GetSpeedY() - 1;
                     while (found == false && tileY < object->GetSpeedY() + 2) {
-                        rock =
-                            m_tileTriggers->FindLogic((tileX << 8) + tileY, TRIGID_GIANT_ROCK_22);
+                        rock = m_tileTriggers->FindLogic((tileX << 8) + tileY, TRIGID_GIANT_ROCK);
                         if (rock != NULL) {
                             found = true;
                         }
@@ -4267,7 +4266,7 @@ b32 CPlay::AddObjects() {
             } else if (type == TILEKIND_GAUNTLET_ROCK_A || type == TILEKIND_GAUNTLET_ROCK_B
                        || type == TILEKIND_COVERED_POWERUP || type == TILEKIND_REVEALED_POWERUP) {
                 CTileTriggerLogic* cover =
-                    m_tileTriggers->FindLogic(object->m_id, TRIGID_COVERED_POWERUP_26);
+                    m_tileTriggers->FindLogic(object->m_id, TRIGID_COVERED_POWERUP);
                 if (cover == NULL) {
                     MODAL_REPORT_AT(
                         "Bad switch at: x=%d, y=%d",
@@ -4294,7 +4293,7 @@ b32 CPlay::AddObjects() {
                 case TILEKIND_MULTI_SWITCH:
                 case TILEKIND_MULTI_SWITCH_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
-                            TRIGID_MULTI_SWITCH_3,
+                            TRIGID_MULTI_SWITCH,
                             object->GetSpeedX(),
                             object->GetSpeedY(),
                             object->m_id,
@@ -4321,7 +4320,7 @@ b32 CPlay::AddObjects() {
                 case TILEKIND_EXCLUSIVE_SWITCH:
                 case TILEKIND_EXCLUSIVE_SWITCH_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
-                            TRIGID_EXCLUSIVE_SWITCH_4,
+                            TRIGID_EXCLUSIVE_SWITCH,
                             object->GetSpeedX(),
                             object->GetSpeedY(),
                             object->m_id,
@@ -4350,7 +4349,7 @@ b32 CPlay::AddObjects() {
                     // fall through
                 case TILEKIND_SECRET_SWITCH_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
-                            TRIGID_SECRET_SWITCH_6,
+                            TRIGID_SECRET_SWITCH,
                             object->GetSpeedX(),
                             object->GetSpeedY(),
                             object->m_id,
@@ -4377,7 +4376,7 @@ b32 CPlay::AddObjects() {
                 case TILEKIND_TIME_SWITCH:
                 case TILEKIND_TIME_SWITCH_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
-                            TRIGID_TIME_SWITCH_7,
+                            TRIGID_TIME_SWITCH,
                             object->GetSpeedX(),
                             object->GetSpeedY(),
                             object->m_id,
@@ -4404,7 +4403,7 @@ b32 CPlay::AddObjects() {
                 case TILEKIND_CHECKPOINT:
                 case TILEKIND_CHECKPOINT_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
-                            TRIGID_CHECKPOINT_SWITCH_8,
+                            TRIGID_CHECKPOINT_SWITCH,
                             object->GetSpeedX(),
                             object->GetSpeedY(),
                             object->m_id,
@@ -4431,7 +4430,7 @@ b32 CPlay::AddObjects() {
                 case TILEKIND_SWITCH_A:
                 case TILEKIND_SWITCH_A_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
-                            TRIGID_SWITCH_1,
+                            TRIGID_TOGGLE_SWITCH,
                             object->GetSpeedX(),
                             object->GetSpeedY(),
                             object->m_id,
@@ -4460,7 +4459,7 @@ b32 CPlay::AddObjects() {
                 case TILEKIND_SWITCH_B:
                 case TILEKIND_SWITCH_B_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
-                            TRIGID_SWITCH_2,
+                            TRIGID_HOLD_SWITCH,
                             object->GetSpeedX(),
                             object->GetSpeedY(),
                             object->m_id,
@@ -4489,7 +4488,7 @@ b32 CPlay::AddObjects() {
                 case TILEKIND_SWITCH_C:
                 case TILEKIND_SWITCH_C_UP:
                     if (!m_tileTriggers->AddTriggerSwitch(
-                            TRIGID_SWITCH_5,
+                            TRIGID_ONCE_ONLY_SWITCH,
                             object->GetSpeedX(),
                             object->GetSpeedY(),
                             object->m_id,
@@ -4535,8 +4534,7 @@ b32 CPlay::AddObjects() {
                 while (found == false && tileX < object->GetSpeedX() + 2) {
                     tileY = object->GetSpeedY() - 1;
                     while (found == false && tileY < object->GetSpeedY() + 2) {
-                        rock =
-                            m_tileTriggers->FindLogic((tileX << 8) + tileY, TRIGID_GIANT_ROCK_22);
+                        rock = m_tileTriggers->FindLogic((tileX << 8) + tileY, TRIGID_GIANT_ROCK);
                         if (rock != NULL) {
                             found = true;
                         }
@@ -4573,7 +4571,7 @@ b32 CPlay::AddObjects() {
             } else if (type == TILEKIND_GAUNTLET_ROCK_A || type == TILEKIND_GAUNTLET_ROCK_B
                        || type == TILEKIND_COVERED_POWERUP) {
                 CTileTriggerLogic* cover =
-                    m_tileTriggers->FindLogic(object->m_id, TRIGID_COVERED_POWERUP_26);
+                    m_tileTriggers->FindLogic(object->m_id, TRIGID_COVERED_POWERUP);
                 if (cover == NULL) {
                     MODAL_REPORT_AT(
                         "Bad trigger at: x=%d, y=%d",
@@ -4599,7 +4597,7 @@ b32 CPlay::AddObjects() {
             if (type >= TILEKIND_TOGGLE_BRIDGE_FIRST && type <= TILEKIND_TOGGLE_BRIDGE_LAST) {
                 if (!m_tileTriggers->AddTrigger(
                         type,
-                        TRIGID_TIME_TRIGGER_23,
+                        TRIGID_TIME_TRIGGER,
                         object->GetSpeedX(),
                         object->GetSpeedY(),
                         object->m_id,
@@ -4626,7 +4624,7 @@ b32 CPlay::AddObjects() {
             } else {
                 if (!m_tileTriggers->AddTrigger(
                         type,
-                        TRIGID_TILE_TRIGGER_21,
+                        TRIGID_TILE_TRIGGER,
                         object->GetSpeedX(),
                         object->GetSpeedY(),
                         object->m_id,
@@ -4656,7 +4654,7 @@ b32 CPlay::AddObjects() {
             type = level->GetTileAttribute(object->GetScreenX(), object->GetScreenY());
             if (!m_tileTriggers->AddTrigger(
                     type,
-                    TRIGID_SECRET_TRIGGER_25,
+                    TRIGID_SECRET_TRIGGER,
                     object->GetSpeedX(),
                     object->GetSpeedY(),
                     object->m_id,
@@ -4850,7 +4848,7 @@ b32 CPlay::BuildRockAndCoveredPowerupLogics() {
             TileCollisionKind tile = level->GetTileAttribute(object->m_screenX, object->m_screenY);
             if (m_tileTriggers->AddTrigger(
                     tile,
-                    TRIGID_COVERED_POWERUP_26,
+                    TRIGID_COVERED_POWERUP,
                     object->m_speedX,
                     object->m_speedY,
                     object->m_id,
@@ -5490,7 +5488,7 @@ b32 CPlay::ShowHelpMessage(i32 messageId) {
     m_redrawFrames = 2;
     m_helpMessageActive = true;
 
-    PostMessageA(g_gameReg->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_FINISH_LEVEL), 0);
+    PostMessageA(g_gameReg->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_PAUSE_FOR_MESSAGE), 0);
     if (m_cursorSnapSprite) {
         m_cursorSnapSprite->Hide();
     }

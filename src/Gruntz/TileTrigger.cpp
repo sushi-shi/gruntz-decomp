@@ -256,8 +256,7 @@ CCheckpointTrigger::CCheckpointTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(o
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
 
     m_object->SetSortKey(
-        ScreenPos(m_object).m_y + m_object->GetFrameImage()->GetAnchorY()
-        + SORTKEY_ROLLING_BALL_BASE
+        ScreenPos(m_object).m_y + m_object->GetFrameImage()->GetAnchorY() + SORTKEY_SCREEN_Y_BASE
     );
     memset(m_switchKeys, 0, sizeof(m_switchKeys));
     if (!m_object->HasMoveRect()) {
@@ -327,7 +326,7 @@ i32 CCheckpointTrigger::Unset() {
             return 0;
         }
         CTileTriggerSwitchLogic* checkpointSwitch =
-            play->GetTileTriggers()->FindSwitchLogic(key, TRIGID_CHECKPOINT_SWITCH_8);
+            play->GetTileTriggers()->FindSwitchLogic(key, TRIGID_CHECKPOINT_SWITCH);
         if (checkpointSwitch == NULL) {
             g_gameReg->ReportError(
                 IDX(TRIGERR_LOOKUP_MISS),
@@ -362,7 +361,7 @@ i32 CCheckpointTrigger::Unset() {
 
     CTileTriggerSwitchLogic* pickedSwitch = play->GetTileTriggers()->FindSwitchLogic(
         m_switchKeys[g_gameReg->GetRandomNumber(0, m_switchCount - 1)],
-        TRIGID_CHECKPOINT_SWITCH_8
+        TRIGID_CHECKPOINT_SWITCH
     );
     if (pickedSwitch == NULL) {
         g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), IDX(TRIGSITE_CHECKPOINTTRIGGER_KEY_MISS));

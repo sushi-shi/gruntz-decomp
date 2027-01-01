@@ -161,7 +161,7 @@ i32 CObjectDropper::Idle() {
             i32 y = target->m_screenY;
             i32 cellFlags =
                 g_gameReg->GetMapMgr()->CellFlagsAt(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX);
-            if ((cellFlags & IDX(CELL_FLAG_SPECIAL)) == 0) {
+            if ((cellFlags & IDX(CELL_FLAG_DEATH)) == 0) {
                 g_gameReg->World()->GetDynamicMgr()->CreateSprite(
                     0,
                     x,
@@ -303,7 +303,7 @@ i32 CDroppedObject::Dropping() {
         i32 cellFlags =
             g_gameReg->GetMapMgr()->CellFlagsAt(x >> TILE_SHIFT_PX, m_landY >> TILE_SHIFT_PX);
         if ((cellFlags & IDX(CELL_FLAG_WATER | CELL_FLAG_SINK_HAZARD)) == 0) {
-            if ((cellFlags & IDX(CELL_FLAG_SPECIAL)) != 0) {
+            if ((cellFlags & IDX(CELL_FLAG_DEATH)) != 0) {
                 if (cellFlags == IDX(CELL_FLAG_REVEALED_POWERUP)) {
                     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 } else {
