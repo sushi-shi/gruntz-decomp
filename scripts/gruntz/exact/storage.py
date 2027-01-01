@@ -74,15 +74,44 @@ def _numbered(name: str) -> bool:
 
 
 def repeated(units: dict[str, tuple[list[Variable], Places]]) -> dict[str, int]:
-    """One bucket for each variable that several objects have (a header's
-    static), where its own name's does not do: the buckets with which the
-    table gets the fewest rows."""
-    homes = Counter(v.name for variables, places in units.values()
-                    for v in variables if v.name in places
-                    and not _numbered(v.name))
-    shared = {name for name, count in homes.items() if count > 1}
-    if not shared:
-        return {}
+    """{variable that several objects have (a header's static, or file statics
+    of one name): the one bucket it is told in all of them}, where its own
+    name's does not do. A variable that needs another bucket in one of its
+    objects is not here: each object tells it then."""
+    homes: dict[str, set[str]] = defaultdict(set)
+    for unit, (variables, places) in units.items():
+        for v in variables:
+            if v.name in places and not _numbered(v.name):
+                homes[v.name].add(unit)
+    shared = {name for name, found in homes.items() if len(found) > 1}
+    while True:
+        told: dict[str, int] = {}
+        for names in _together({name: homes[name] for name in shared}):
+            told |= _one_for_all(units, names)
+        apart = {name for unit, found in units.items()
+                 for name in order(unit, *found, told)[0] if name in told}
+        if not apart:
+            return dict(sorted(told.items(), key=lambda row: (row[1], row[0])))
+        shared -= apart
+
+
+def _together(homes: dict[str, set[str]]) -> list[set[str]]:
+    """The names in groups that no object connects: the buckets of one group
+    say nothing about another's."""
+    groups: list[tuple[set[str], set[str]]] = []
+    for name in sorted(homes):
+        names, objects = {name}, set(homes[name])
+        for group in [g for g in groups if g[1] & objects]:
+            groups.remove(group)
+            names |= group[0]
+            objects |= group[1]
+        groups.append((names, objects))
+    return [names for names, _objects in groups]
+
+
+def _one_for_all(units: dict[str, tuple[list[Variable], Places]],
+                 shared: set[str]) -> dict[str, int]:
+    """The buckets for `shared` with which the table gets the fewest rows."""
     natural, before = {}, defaultdict(Counter)
     wrong = defaultdict(lambda: [0] * TAIL)
     for variables, places in units.values():
@@ -104,9 +133,10 @@ def repeated(units: dict[str, tuple[list[Variable], Places]]) -> dict[str, int]:
                 edge = min(level[other.name], TAIL)
                 for at in range(edge, TAIL) if first else range(edge):
                     wrong[one.name][at] += 1
-    # retail's order of the shared ones: who stands in front of most others
-    line = sorted(shared, key=lambda name: -sum(
-        1 for count in before[name].values() if count > 0))
+    # retail's order of the shared ones: who stands in front of most others. A
+    # tie goes by name: every run has to make the same table
+    line = sorted(shared, key=lambda name: (-sum(
+        1 for count in before[name].values() if count > 0), name))
     mixed = {unit: found for unit, found in units.items()
              if any(v.name in shared for v in found[0])}
     tried = {}

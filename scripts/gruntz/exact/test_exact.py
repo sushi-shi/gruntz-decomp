@@ -6,13 +6,16 @@ the committed table.
 
 from __future__ import annotations
 
+import os
 import struct
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 from gruntz.delink.coffx import Obj
-from gruntz.exact import apply, places, sections, storage, table, thunks
+from gruntz.exact import apply, marks, places, sections, storage, table, thunks
 from gruntz.exact import variables as var
 from gruntz.exact.copy import ObjectCopy
 from gruntz.exact.sections import Move
@@ -335,6 +338,83 @@ class Variables(unittest.TestCase):
         for unit, (ours, where) in units.items():
             told, trouble = storage.order(unit, ours, where, shared)
             self.assertEqual((told, trouble), ({}, []))
+
+
+class OneNameInSeveralObjects(unittest.TestCase):
+    """Three files have a static of one name; the table has to say the same on
+    every run, and the check has to agree with it."""
+
+    @staticmethod
+    def units(*places_):
+        """An object for each place of `s_trace` among three names of its own;
+        the compiler puts it behind the first."""
+        out = {}
+        for k, place in enumerate(places_):
+            own = [f"low{k}", f"high{k}", f"top{k}"]
+            line = line_of((own[0], 4, 4, 20), ("s_trace", 4, 4, 50),
+                           (own[1], 4, 4, 80), (own[2], 4, 4, 90))
+            order = [*own[:place], "s_trace", *own[place:]]
+            out[f"u{k}"] = line, {name: 0x1000 * (k + 1) + 4 * i
+                                  for i, name in enumerate(order)}
+        return out
+
+    def seen(self, units):
+        line = [(unit, 4, None) for unit in units]
+        return marks.World({}, [], [], [], 0, [], places.Places(
+            storage=[*line, ("", 4, 0x9000)]), units)
+
+    def table_of(self, units) -> list[Mark]:
+        """`marks --write` and a read of what it wrote."""
+        seen = self.seen(units)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "marks.tsv"
+            table.write(marks.rows(seen, [BSS])[0], path)
+            told = table.read(path)
+        self.assertEqual(marks.findings(seen, told, [BSS]), [])
+        for unit, (ours, where) in units.items():
+            line = var.arrange(ours, apply.told_variables(told, unit))
+            self.assertEqual([v.name for v in line],
+                             sorted(where, key=where.__getitem__), unit)
+        return [m for m in told if m.told.startswith(var.BUCKET)]
+
+    def test_two_needs_are_a_row_for_each_object(self):
+        told = self.table_of(self.units(0, 0, 3))
+        self.assertEqual([(m.unit, m.name) for m in told],
+                         [("u0", "s_trace"), ("u1", "s_trace"), ("u2", "s_trace")])
+        self.assertEqual(len({m.told for m in told}), 2)
+
+    def test_one_need_is_one_row(self):
+        told = self.table_of(self.units(0, 0, 0))
+        self.assertEqual([(m.unit, m.name) for m in told], [(EVERY, "s_trace")])
+
+    def test_no_need_in_one_of_them_is_no_row_there(self):
+        told = self.table_of(self.units(1, 0, 3))
+        self.assertEqual([(m.unit, m.name) for m in told],
+                         [("u1", "s_trace"), ("u2", "s_trace")])
+
+    SCRIPT = """
+from gruntz.exact import storage
+from gruntz.exact.variables import Variable
+def unit(number, names, buckets, order):
+    have = [Variable(n, 4 * i, 4, 4, b) for i, (b, n) in enumerate(sorted(zip(buckets, names)))]
+    return have, {n: 0x1000 * number + 4 * i for i, n in enumerate(order)}
+units = {}
+for k in range(3):
+    units[f"a{k}"] = unit(k, "pqrst", (10, 20, 30, 40, 50), "tpsqr")
+for k in range(3, 6):
+    units[f"b{k}"] = unit(k, "vwxyz", (15, 25, 35, 45, 55), "zvywx")
+print(storage.plan(units, [(u, 4, None) for u in units], set()))
+"""
+
+    def test_every_run_makes_the_same_table(self):
+        """Names that share no object say nothing about each other, and a tie
+        between two of them must not go by the order of a set."""
+        said = {subprocess.run([sys.executable, "-c", self.SCRIPT], check=True, text=True,
+                               capture_output=True, env={
+                                   **os.environ, "PYTHONHASHSEED": str(seed),
+                                   "PYTHONPATH": str(Path(storage.__file__).parents[2])}
+                               ).stdout for seed in range(6)}
+        self.assertEqual(len(said), 1)
 
 
 class Places(unittest.TestCase):

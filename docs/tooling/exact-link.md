@@ -57,7 +57,7 @@ candidate, byte for byte.
 | column | |
 | --- | --- |
 | `kind` | `thunk`, `bss` or `order` |
-| `unit` | the object the row is about; `*` for a header's static that every object repeats. A thunk row names the function's owner and applies to every object |
+| `unit` | the object the row is about; `*` for a static that several objects have (a header's, or file statics of one name) when one bucket is right in all of them. Where one of them needs another, each object has its own row. A thunk row names the function's owner and applies to every object |
 | `rva` | where retail has the thing |
 | `name` | the function's decorated name; the variable as the compiler hashes it; the section as `section name:first symbol` |
 | `last` | `order`: the last section of the block, `-` for a single one |
@@ -95,8 +95,11 @@ about and few others.
 from the objects alone: the variables in the compiler's order, each at the next
 multiple of its alignment. Without a row this gives every one of our objects
 back unchanged. A `bucket` row puts a variable where a name of that bucket
-would stand (`0x400` is the first variable with a zero initialiser); a header's
-static gets one bucket for all objects, chosen so that the table is shortest.
+would stand (`0x400` is the first variable with a zero initialiser); a static
+that several objects have gets one bucket for all of them, chosen so that the
+table is shortest, unless one of them needs another. Names that no object has
+together are solved apart. The same objects give the same table on every run,
+so the check finds nothing right after `--write`.
 A `room` row says how far the next variable is. Behind the last one it is
 computed from the next object: link.exe leaves a fifth of each section of a
 command-line object free behind it, so the length is known to some six bytes
