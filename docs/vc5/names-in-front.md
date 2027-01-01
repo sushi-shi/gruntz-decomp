@@ -2,33 +2,84 @@
 
 An unchanged function can compile differently when something in front of it in
 the translation unit changes. On the pinned compiler (Visual C++ 5.0 SP3,
-`c1xx.dll` SHA-256 `e27df3bb…d3d9`) the variable is the **count of names declared in front
-of the function**. Nothing about the names themselves enters: not their
-spelling, not their length, not their order.
+`c1xx.dll` SHA-256 `e27df3bb…d3d9`, `c2.exe` `e75aecaf…5fae`) the variable is a
+**count of names**. The compiler numbers every name it meets, and the back end
+puts operands and names in orders that follow from the numbers.
+Nothing about the names themselves enters: not their spelling, not their
+length, not their order.
+
+For one function it comes down to these counts, which other code decides:
+
+| | is the counter's value | and so the first number of |
+| --- | --- | --- |
+| `names` | where the front end meets the function's definition | its own names: parameters, `this`, locals, temporaries of expressions |
+| `made` | where the back end begins the function | the names that the back end makes for it: the parameters and locals of the bodies it expands |
+| a name's own | where the front end meets the name's first declaration | itself: a global or a function that the function uses |
 
 [`gruntz names-in-front`](../tooling/names-in-front.md) uses this to tell the
-compiler a count for a unit. This file is the mechanism and its measurements.
-The counts and unit names below are those of commit `4e74021b6`. A count moves
-with every name a header gains or loses; what a declaration adds, the length
-of the runs and what else moves do not.
+compiler these for a function. This file is the mechanism.
 
 ## The counter
 
 The C++ front end gives every declared name a 24-bit key from one counter, the
-dword at RVA `0xccb58` of `c1xx.dll` (section `.datafe`, file offset
-`0xba158`). The image holds 16 there. 36 places in the code take the value
-into the low 24 bits of a symbol record and add 1, each behind a check that
-ends in fatal error C1055, "compiler limit: out of keys".
+dword at RVA `0xccb58` of `c1xx.dll` (section `.datafe`). The image holds 16
+there. 36 places in the code take the value into the low 24 bits of a symbol
+record and add 1, each behind a check that ends in fatal error C1055,
+"compiler limit: out of keys".
 
 - The compiler declares 147 names for itself, so the first name of an empty
   `.cpp` gets key 163 with the project's flags.
 - The key is the symbol handle of the `gl` and `sy` streams that the front end
-  hands to `c2.exe` (`/d1il<prefix>` writes them to files).
+  hands to `c2.exe` (`/d1il<prefix>` writes them to files). The streams are
+  otherwise the same with any count.
+- A function's own names have the keys that follow one another from its
+  definition on, also when a class has declared it long before.
+- `c2.exe` takes the last count over (`0x497df8`) and goes on from it in a
+  counter of its own, `0x491050`. Each time it expands a body it gives that
+  body's parameters and locals new keys there, and it numbers its labels from
+  the same counter. So `made` depends on all names of the unit, those behind
+  the function too, and on what was expanded in the functions before it.
+- Some temporaries count down from `0x3fffff`, again for each function
+  (`0x104ccb5c` in `c1xx.dll`). Nothing in front moves them.
 - The key is also the number in compiler-private names: `$L<n>` labels and the
   `$S<n>` suffix of file statics.
 
-A copy of the DLL with 16 + N at that offset numbers every name of the unit N
-higher. That is the whole of what `cl /Bx<copy>` changes.
+## Where a key decides code
+
+`c2.exe` sorts the operands of a commutative operation (`0x40922a`, compared at
+`0x408d58`) by one dword, the larger first:
+
+```text
+bits 16..31   what it costs to evaluate the operand, in registers
+bits  0..15   its hash (0x4053bf)
+                  a name:         (key & 0xffff) ^ (key >> 16)
+                  a constant:     the same of its value
+                  an operation:   the hashes of its operands ^ the operator's number
+```
+
+Two operands that cost the same stand in the order of their hashes. Which one
+is evaluated first then decides the order of two loads, which of two equal
+register candidates is taken first, and which operand stands left
+([an unchanged function](patterns/tu-state-probe-family-decides-reachability.md)).
+The key is read for this at `0x40548e` and `0x4054b8`. In two more places,
+`0x41802d` and `0x418035`, its six low bits choose one of 64 lists of names at
+`0x494250`, which the register allocator walks.
+
+The second way is the order of a walk. The names of a function hang in a scope of
+1,024 lists, by the ten low bits of their keys (insertion `0x4285e8`), and two
+things go over them list by list:
+
+- the next name of a scope (`0x42105e`), which the passes ask that visit every
+  name of a function;
+- the expansion of a body (`0x44ac08`): it takes the names of the body's scope in
+  that order, gives each the next key and puts it into the function's scope.
+
+So the order of a function's own names against the made ones follows from both
+counts modulo 1,024, and turns where one of them passes a multiple of it.
+
+These are all the places where a count reaches the code: a back end that reads
+told keys there, and nowhere else, gives what real names give
+([the proof](../tooling/names-in-front.md#the-proof)).
 
 The counter can be read at every line of a compile. A copy of `c1xx.dll` that logs
 each allocation ([how](comdat-order.md#what-decides-the-address)) writes the dword down
@@ -77,6 +128,11 @@ the first.
 | `<string.h>` | 266 |
 | `<windows.h>` | 28,798 |
 | `<afxwin.h>` with what it reads | 26,751 |
+| behind `<afxwin.h>` with `VC_EXTRALEAN`: `<afxext.h>`, `<afxcmn.h>`, `<afxsock.h>`, `<afxdb.h>` | 2,198, 2,965, 723, 4,510 |
+| the same: `<afxdisp.h>`, `<afxole.h>` (it reads `<afxext.h>`) | 16,032, 21,968 |
+| behind our `StdAfx.h`: `<math.h>`, `<io.h>`, `<winsock.h>`, `<mmsystem.h>` | 336, 217, 364, 1,800 |
+| the same: `<ddraw.h>`, `<ole2.h>`, `<dplay.h>` | 8,055, 12,157, 13,224 |
+| behind `Gruntz/StdAfx.h`: `<smack.h>`, `<mss.h>`, `<dplay.h>` | 351, 1,696, 6,383 |
 
 A control on real code: `CButeMgr::ScanTok` turns exact when 105 keys are
 added behind the includes of `ButeMgr.cpp`. It does so with 105 typedefs,
@@ -97,61 +153,54 @@ the relocation names changed and nothing else.
 So a rename that costs a match has changed a count somewhere: a declaration
 was added or removed with it, or a header was read at another place.
 
-## What follows from the count
+## What follows from the counts
 
-The front end's streams for a unit are the same with N names more as with N
-typedefs in front, and differ from the plain ones in the keys alone. The back
-end then orders some equal choices by the key: which of two independent loads
-comes first, which of two equal register candidates is taken first, which
-operand of a commutative operation stands left
-([an unchanged function](patterns/tu-state-probe-family-decides-reachability.md)).
-`c2.exe` has a table of 64 lists at `0x494250`, indexed at `0x417fca` by the
-low six bits of a number in the expression node. That it is the carrier is not
-shown, and the cycles below are longer than 64.
-
-Of the 114 C++ units with a function below 100, 68 have a function whose code
-changes with the count, and in 29 of them some count turns functions exact,
-47 in all. Measured with the told copy, which moves every key of a unit by
-the same amount, for every count from 0 to 511:
-
-| Function | Unit | Exact with so many names more | Of 512 | Cycle |
-| --- | --- | --- | ---: | ---: |
-| `CButeMgr::ScanTok` | `butemgr` | 105 to 360 | 256 | 512 |
-| `zBitSet::realloc` | `bitarray` | 80 to 335 | 256 | 512 |
-| `CGrunt::StartEntranceAnimation` | `gruntbehavior` | 24 to 279 | 256 | 512 |
-| `CInitLevel::IsSameWorld` | `initlevel` | 139 to 394 | 256 | 512 |
-| `CDib::Fill` | `imagepool` | 22 to 85, then every 128 | 256 | 128 |
-| `CDib::FillRect` | `imagepool` | 5 to 20, then every 32 | 256 | 32 |
-| `CPlane::ActivateVisibleObjects` | `plane` | 3 to 10, then every 16 | 256 | 16 |
-| `CImageSet::GetMemoryUsage` | `imageset` | 1 to 4, then every 8 | 256 | 8 |
-| `CDynamicMgr::SumWeighted` | `dynamicmgr` | 57 to 72, then every 128 | 64 | 128 |
-| `CMiniMap::BuildHoneyPalette` | `minimap` | 5, then every 16 | 32 | 16 |
-| `CLevelTimer::AddTime` | `leveltimer` | 12, 28, 44, 52, 60, then nearly every 64 | 39 | 512 |
-
-- **A choice is right for half of the counts.** The plain case is one choice
-  that holds for a run of counts and fails for the next run of the same
-  length; the runs seen are 4, 8, 16, 64 and 256 long. A function with
-  several such choices is retail's where all of them are right at once: a
-  quarter, an eighth or a sixteenth of the counts, in short runs.
-- **Most of it comes again 512 later.** The whole objects of `butemgr`,
-  `visualandmarkerlogic` and `state` are the same with N and
-  with N + 512 names, section by section, for every N tried, and for
-  `butemgr` also with 1,024 to 65,536 more. With 16, 64, 128 or 256 more
-  `butemgr` is not.
-- **512 is not a law.** In `gruntbehavior` four unfinished functions keep
-  changing: `CGrunt::GruntInRadius` repeats at 1,024 and not at 512,
-  `CGrunt::PreprocessState` at none of the shifts tried up to 1,048,576,
-  `CGrunt::AdvanceMotion` differs at 8,192 more and `CGrunt::SetUsingToy` at
-  65,536 more.
-- **The place counts, too.** With N typedefs behind the includes instead of in
-  front of them, only the unit's own names move against those of the headers.
-  `ScanTok` turns at the same 105, but `StartEntranceAnimation` then holds for
-  runs of 251 to 261 counts and not for 256.
-- **Not every lost match is the count.** `CState::ReleaseResources` and
-  `CSingleFrameMessage::CSingleFrameMessage` do not change with any count from
-  0 to 511. The first one neither with 52 counts of typedefs behind its
-  includes up to 1,024, nor with one to three functions in front of it; the
-  second one neither with up to 1,150 typedefs behind the includes.
+- **A choice is right for half of the counts.** In `a->x + a->y` the two hashes
+  are made of one key and two offsets. So the order follows from one bit of the
+  key of `a`: the highest bit in which the offsets of `x` and `y` differ. With
+  offsets 4 and 8 that is bit 3, and the order holds for 8 counts and fails for
+  the next 8. Measured with eight pairs of offsets from 4 to 0x2030, each at 40
+  counts between 1 and 60,000, without an exception.
+- **The runs are 4, 8, 16, 64 or 256 long** for the offsets of most classes, and
+  the cycle is twice that. Offsets that differ by more than 512 bytes give
+  longer ones: `CGrunt` is large. A function with several such choices is
+  retail's where all of them are right at once: a quarter, an eighth or a
+  sixteenth of the counts, in short runs.
+- **Two names keep their order until one of them passes 65,536.** A hash has
+  sixteen bits. Up to key 65,535 the name declared later has the larger one.
+  The next key is 1 in the hash, so a name that passes the boundary comes from
+  the largest to the smallest, and every order with a name in front of the
+  boundary turns. Once both have passed, the old order is back. So for a pair of
+  names the question is not how many names there are, but whether the key of this
+  name has passed and the key of that one has not.
+- **The game's units lie at the boundary.** Their headers bring about 58,000
+  names, so some functions have own names on this side and made ones on the
+  other, and some hundred names more or fewer in a header can turn them. Counts
+  that turn several functions of a unit cluster where its first own names pass,
+  5,000 to 7,500 more than ours. That is where the boundary lies and says nothing
+  of how many names the original had: each larger count with the same low bits
+  does the same.
+- **No one number of names is missing in front of all units.** Units contradict
+  each other: some functions are exact only with their own names past the
+  boundary, and others, such as `CAmbientSound::Restart`, not where their made
+  names have passed and their own have not. Which number fits which units stands
+  in [the findings](../todos/names-in-front-findings.md).
+- **A walk turns at 1,024.** It depends on where the own names and the made
+  ones stand in the 1,024 lists. Most counts give one order of the two groups,
+  and the few at which a group runs over the last list another.
+- **The two counts are independent.** A choice within the function's own text
+  hangs on `names`, one within an expanded body on `made`. Real declarations in
+  front of a function move both; a longer function behind it moves `made`
+  alone.
+- **Names of headers** stand in front of the function in both the original and
+  ours, each at its own distance. An expression such as
+  `(r >> rightR) << leftR | (g >> rightG) << leftG` of four globals orders its two
+  sides by the keys of the four, whatever stands between them and the function: the eight palettes of
+  `CMiniMap` are retail's when four such globals count 1 more, or 3 fewer.
+- **Not every lost match is a count.** Of the functions below 100 that no count
+  makes exact, about half do not change with any
+  ([the findings](../todos/names-in-front-findings.md)). The others have
+  something else wrong as well, and what differs at their best count is that.
 
 ## The same compiler made both versions
 
@@ -163,36 +212,19 @@ each. One count gives the one and another count the other, from the same
 source, so those builds differed in what stood in front of the function and
 not in the compiler.
 
-182 functions differ between retail and the European build. Ours is retail's
-already in 116 of them. Of the other 66 a count turns 13 exact, 30 change with
-the count and stay below 100, and 23 do not change with it.
-
 ## What else moves
 
-- **Private names.** `$L` labels and `$S` statics carry the key, so a told
-  count renumbers them. They are static symbols and reach no linked image; the
-  comparison rewrites them on both sides.
-- **The order of some COMDATs** ([the rule](comdat-order.md)). The vector deleting destructor thunks at the
-  end of `butemgr`'s object stand in another order with 105 names more than
-  with 0. Real declarations move such an order more often, since they also
-  take memory: seven typedefs in front of `visualandmarkerlogic` exchange the
-  RTTI records of two classes, and the told copy never does there.
-  `gruntz walls emission --unit UNIT` shows the order against retail's.
-- **Nothing else.** With the numbers in private names masked, a told object
-  differs from the plain one only in the functions that change and in those
-  thunks: no section, symbol value or relocation place besides. In the 29
-  units that a count helped, no section stood elsewhere than with the plain
-  compiler.
-
-## Told copy and real names
-
-Compiled from the same path, the told copy with N and the plain compiler with
-N typedefs in front of the first include gave byte-identical objects in 19 of
-27 trials over `butemgr`, `gruntbehavior`, `bitarray` and
-`visualandmarkerlogic` (N from 0 to 777). In the other eight every section is
-the same by name, bytes and relocations, and thunks or RTTI records stand in
-another order, which the typedefs moved.
-
-The path of the source is part of the comparison: the same source compiled
-from a path of another length can order those thunks differently too
-([why](comdat-order.md)).
+- **Private names.** `$L` labels and the `$S` at the end of a static's name carry
+  the key. They are static symbols and reach no linked image; the comparison
+  rewrites them on both sides. The number of `$E` helpers and of the `$S` at the
+  beginning of a guard's name is
+  [another counter](data-layout.md) and decides no code.
+- **The order of functions, a little.** A body in the stream holds the key of each
+  name that it uses, and a larger key takes more bytes there. In a unit with a
+  precompiled header the back end compares places in two streams, so real names
+  in front can move an inline body among the functions ([the rule](comdat-order.md)).
+- **The order of type records and some thunks** follows addresses in the front end
+  (the same page). Real declarations take memory there and can move it.
+- **Nothing else.** A told count takes neither bytes nor memory: with the numbers
+  in private names masked, telling a function other counts changes that
+  function's sections and no other, in any unit.
