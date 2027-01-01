@@ -978,8 +978,24 @@ def solve(table: Table, thunk: Thunk, changes: int, names=()) -> tuple[int, int,
     return len(tests), tried, hits
 
 
+#: Hits of a search that are printed; a file gets all of them when there are more.
+SHOWN = 40
+
+
+def write_hits(name: str, rows: list) -> str:
+    """Every hit of a search, (fitting slots, tested slots, rva, decorated
+    name) a row, in a file of build/gen/thunk-order; its path."""
+    from gruntz.core.paths import BUILD, REPO
+    from gruntz.core.tsv import write
+    path = BUILD / "gen/thunk-order" / (
+        re.sub(r"[^\w.-]+", "_", name).strip("_")[:80] + ".tsv")
+    write(path, [f"# gruntz verify thunk-order: every hit of the search for {name}."],
+          ["fits", "of", "rva", "name"], rows)
+    return str(path.relative_to(REPO)) if path.is_relative_to(REPO) else str(path)
+
+
 def solve_lines(table: Table, thunk: Thunk, changes: int, names=(),
-                top: int = 12) -> list[str]:
+                top: int = SHOWN) -> list[str]:
     tested, tried, hits = solve(table, thunk, changes, names)
     lines = [f"{thunk.name}  {thunk.target:#x}: {tested} function(s) share the "
              f"method name and signature; {tried:,} other names tried"]
@@ -987,6 +1003,10 @@ def solve_lines(table: Table, thunk: Thunk, changes: int, names=(),
         return [lines[0], "  its signature holds types this reader does not vary"]
     family = table.family(thunk)
     chance = sum(table.chance(t.index) for t in family) / len(family)
+    if len(hits) > top:
+        lines.append(f"  {len(hits):,} hits, all of them in " + write_hits(
+            "signatures " + thunk.name,
+            [[fits, tested, f"{thunk.target:#010x}", name] for fits, name in hits]))
     for fits in sorted({count for count, _name in hits}, reverse=True):
         names_ = [name for count, name in hits if count == fits]
         if top <= 0:

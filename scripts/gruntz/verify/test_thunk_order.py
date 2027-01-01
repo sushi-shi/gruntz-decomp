@@ -5,6 +5,7 @@ import io
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from gruntz.core import tsv
 from gruntz.graph.archives import Module, search
@@ -318,6 +319,20 @@ class Tools(unittest.TestCase):
         self.assertEqual(tried, 3 * 6)          # words by access and constness
         self.assertEqual([name for fits, name in hits if fits == 9], [self.right[0]])
 
+    def test_hits_that_are_not_printed_are_in_a_file(self):
+        thunk = self.table.find(f"{CLASSES[0]}::OnKey")[0]
+        _tested, _tried, hits = order.solve(self.table, thunk, 1)
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch("gruntz.core.paths.BUILD", Path(folder)):
+            text = "\n".join(order.solve_lines(self.table, thunk, 1, top=len(hits)))
+            self.assertNotIn("all of them in", text)
+            for _fits, name in hits:
+                self.assertIn(name, text)
+            text = "\n".join(order.solve_lines(self.table, thunk, 1, top=0))
+            path = Path(text.partition("all of them in ")[2].split("\n")[0])
+            _banner, _header, rows = tsv.read(path)
+        self.assertEqual([(int(row["fits"]), row["name"]) for row in rows], hits)
+
     def test_a_candidate_is_tried_on_the_whole_family(self):
         thunk = self.table.find(self.ours[self.right[3]])[0]
         text = "\n".join(order.try_names(self.table, thunk, [("", self.right[3])]))
@@ -477,6 +492,17 @@ class Words(unittest.TestCase):
         text = thunk_words.verdict(hits, expected, len(words))
         self.assertIn("chance", text)
         self.assertIn("words give one chance hit here", text)
+
+    def test_a_long_list_of_hits_goes_to_a_file(self):
+        aims = [thunk_words.Aim(self.table.find("CTwo::Second")[0])]
+        words = [f"Word{k}" for k in range(20000)]
+        result = thunk_words.search(self.table, aims, words)
+        self.assertGreater(len(result.hits), thunk_words.SHOWN)
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch("gruntz.core.paths.BUILD", Path(folder)):
+            text = "\n".join(thunk_words.report(self.table, [result], len(words)))
+            path = Path(text.partition("every hit: ")[2].split("\n")[0])
+            self.assertEqual(len(tsv.read(path)[2]), len(result.hits))
 
     def test_nothing_to_search(self):
         table, _rvas = world([*KNOWN, self.fine])

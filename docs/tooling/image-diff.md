@@ -77,6 +77,10 @@ gruntz verify thunk-order --access [--class CPlay]
 gruntz verify thunk-order --externals [--tsv build/externals.tsv]
 ```
 
+A search prints up to forty hits (`--words`: twenty lines for a function) and
+writes all of them to a file of `build/gen/thunk-order/` when there are more;
+the output names the file.
+
 `--candidates`, `--try` and `--signatures` also apply the change to every
 function with the same method name and signature. One slot admits an unrelated
 name about once in two hundred, so a search over thousands of names always

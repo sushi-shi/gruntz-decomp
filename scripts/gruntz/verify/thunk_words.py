@@ -213,7 +213,7 @@ def verdict(hits: int, expected: float, words: int) -> str:
 
 
 def report(table: Table, results: list[Result], words: int) -> list[str]:
-    lines, total, expected = [], 0, 0.0
+    lines, total, expected, cut = [], 0, 0.0, False
     for result in sorted(results, key=lambda r: r.expected):
         family = table.family(result.aims[0].thunk) \
             if result.hits and len(result.aims) == 1 else []
@@ -235,7 +235,12 @@ def report(table: Table, results: list[Result], words: int) -> list[str]:
         lines += shown
         more = len(result.hits) - result.hits.index(hit) - 1 if result.hits else 0
         if more:
+            cut = True
             lines.append(f"  ... {more} more word(s) for {result.aims[0].thunk.name}")
+    if cut:
+        lines.append("  every hit: " + order.write_hits("words", [
+            [len(result.aims), len(result.aims), f"{thunk.target:#010x}", name]
+            for result in results for hit in result.hits for thunk, name in hit.names]))
     tried = sum(r.tried for r in results)
     what = f"{len(results)} function(s)" if all(len(r.aims) == 1 for r in results) \
         else f"{len(results)} group(s) of {sum(len(r.aims) for r in results)} functions"
