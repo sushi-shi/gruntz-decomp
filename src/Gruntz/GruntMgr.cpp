@@ -2,6 +2,8 @@
 
 #include <rva.h>
 
+#include <Gruntz/GruntzMgr.h>
+
 #include <Gruntz/GruntMgr.h>
 
 #include <ButeMgr/ButeMgr.h>
@@ -41,7 +43,6 @@
 #include <Gruntz/GruntToolInline.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMapMgr.h>
-#include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzStatusBar.h>
 #include <Gruntz/HealthPct.h>
 #include <Gruntz/InGameIcon.h>

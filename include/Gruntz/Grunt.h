@@ -167,6 +167,9 @@ public:
         b32 Load(class CArchiver* ar);
     };
 
+    CGrunt() {}
+    CGrunt(CDynamic* owner);
+
     static CActReg m_stateMap;
     static void BuildStateMap();
     void HideHealthSprite() {
@@ -378,16 +381,16 @@ public:
     virtual void Term() OVERRIDE;
     virtual void Move() OVERRIDE;
 
-    RVA(0x00029a80, 0x29)
-    b32 IsAtSavedScreenPos() {
-        return m_object->m_screenX == m_tilePx.x && m_object->m_screenY == m_tilePx.y;
-    }
-
     RVA(0x00029a50, 0x15)
     CPoint GetPos() {
         i32 x = GetSpriteObject()->GetScreenX();
         i32 y = GetSpriteObject()->GetScreenY();
         return CPoint(x, y);
+    }
+
+    RVA(0x00029a80, 0x29)
+    b32 IsAtSavedScreenPos() {
+        return m_object->m_screenX == m_tilePx.x && m_object->m_screenY == m_tilePx.y;
     }
 
     RVA(0x00031c70, 0x1d)
@@ -913,9 +916,6 @@ public:
     CTimer m_shimmerTiming;
     CTimer m_walkVoiceTiming;
     i32 m_unusedSaved5;
-
-    CGrunt() {}
-    CGrunt(CDynamic* owner);
 
     void SetImages(b32 toyMode, b32 mobileToy);
     i32 SetIdle(b32 refreshFrame, b32 chooseIdleVariant, b32 playVoiceCue);
