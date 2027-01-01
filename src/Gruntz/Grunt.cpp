@@ -632,7 +632,7 @@ b32 CGrunt::MoveTo(
                 i32 startFlags = g_gameReg->GetMapMgr()->CellFlagsAt(start.m_x, start.m_y);
                 if (!(startFlags & IDX(CELL_FLAG_ARROW))
                     && ((stepFlags & BRICKZ_CELL_OCCUPIED)
-                        || !CAN_ENTER_CELL(stepFlags, blockedMask, passableMask))) {
+                        || !IsCellPassable(stepFlags, blockedMask, passableMask))) {
                     if (stepCount == 1 && m_betweenTiles == false) {
                         StopGrunt(true, true);
                         if (IsGruntAtSavedScreenPos(this)) {
