@@ -2,9 +2,11 @@
 
     gruntz build [targets...] [-j N] [--force-delink] [-v]
     gruntz link  [--flat] [--order F] ...           -> `ninja candidate`
-    gruntz match <unit|source>...                   -> the fast loop: compile,
+    gruntz match <unit|source>... [--scores]        -> the fast loop: compile,
                                                        label, delink, compare
                                                        only those units
+    gruntz match <unit> --try FILE                  -> score another source of
+                                                       the unit, tree untouched
     gruntz match [--reference R] [--all]            -> build, then the deltas
     gruntz play  [--retail]                         -> build + link, install
                                                        into the game env, run
@@ -14,7 +16,8 @@
 edge owns it) and runs the default target. `link` is the same graph with the
 opt-in phase-2 target. `match <unit>` is the matching loop: it rebuilds only the
 named units (an edited header is not propagated to other TUs), re-delinks only
-when their labels changed, and prints their functions against the banked MAX;
+when their labels changed, and prints which functions are below 100 now, which
+moved in this run, and what the banked MAX would do (gruntz.graph.match_report);
 everything else keeps its last build until `gruntz build`. Bare `match` builds
 the compare target and reports the units whose objects CHANGED. Gates run only
 for `gruntz build verify`, when preparing a merge.
@@ -258,12 +261,19 @@ def resolve_units(specs: list[str]) -> list[str]:
     return list(dict.fromkeys(out))
 
 
-def match_units(units: list[str], *, jobs: int | None, verbose: bool) -> int:
+def previous_report() -> "match_report.Previous":
+    """The scores of the last build, read before this run replaces them."""
+    from gruntz.graph import match_report
+    return match_report.Previous.load(REPO / graph.REPORT_JSON, REPO / graph.BINDINGS)
+
+
+def match_units(units: list[str], *, jobs: int | None, verbose: bool,
+                every: bool = False) -> int:
     """The fast loop: compile, label, delink, and compare only `units`.
 
     Every other unit keeps its last-built objects, claims, and scores, even
     when an edited header would change them; `gruntz build` refreshes them.
-    No fingerprints, no gates.
+    No gates. `every` lists the exact functions too.
     """
     import time
 
@@ -276,10 +286,12 @@ def match_units(units: list[str], *, jobs: int | None, verbose: bool) -> int:
 
     started = time.monotonic()
     report_path = REPO / graph.REPORT_JSON
+    previous = previous_report()
 
     targets = [f"{graph.BASE_DIR}/{u}.obj" for u in units]
     targets += [f"{graph.CLAIMS_DIR}/{u}.tsv" for u in units]
-    rc = ninja(targets, jobs=jobs, verbose=verbose)
+    rc = ninja(targets, jobs=jobs, verbose=verbose,
+               extra=() if verbose else ("--quiet",))
     if rc:
         return rc
 
@@ -291,76 +303,93 @@ def match_units(units: list[str], *, jobs: int | None, verbose: bool) -> int:
         delink.run(model, target_dir=target_dir, only=units)
         project.project(manifest_units(), target_dir, REPO / graph.COMPARE_DIR)
     normalize.normalize(REPO / graph.BASE_DIR, target_dir,
-                        REPO / graph.COMPARE_DIR, units)
+                        REPO / graph.COMPARE_DIR, units, quiet=not verbose)
     objdiff.report(REPO / graph.COMPARE_DIR, report_path)
 
     after = scores.functions(scores.load(report_path))
-    print_unit_functions(units, after)
+    print_unit_functions(units, after, previous, every=every)
     print(f"\n[match] {', '.join(units)} in {time.monotonic() - started:.1f}s"
           + (" (labels changed: delinked)" if bindings_changed else ""))
     return 0
 
 
-def print_unit_functions(units: list[str], after: dict) -> None:
-    """MAX movement only. An unchanged function keeps its banked MAX, so a CUR
-    dip is noise and stays silent; it is listed only when it rises above MAX.
-    An edited function's MAX becomes its new score, so it is listed with the
-    MAX it replaces: `drop` when the edit moved its CUR down, `reset` when CUR
-    held and only the new source hash lowered MAX (HIST keeps the old peak)."""
+#: A bare `gruntz match` over more changed units than this counts the functions
+#: below 100 instead of listing them.
+LISTED_UNITS = 8
+
+
+def print_unit_functions(units: list[str], after: dict, previous, *,
+                         every: bool = False) -> None:
+    """Each unit's report (gruntz.graph.match_report)."""
     from contextlib import redirect_stdout
     from io import StringIO
 
     from gruntz import names_in_front
+    from gruntz.graph import match_report
     from gruntz.verify import baseline
-    from gruntz.verify.baseline import EPS
-    from gruntz.verify.fingerprints import fingerprinter, real_edit, regenerate
+    from gruntz.verify.classify import model_rvas
+    from gruntz.verify.fingerprints import fingerprinter, regenerate
     told = names_in_front.lines(units, after)
     with redirect_stdout(StringIO()):
         regenerate()
     fp, _cpp_of, _stale = fingerprinter()
-    bank = baseline.load()
+    bank, rvas = baseline.load(), model_rvas()
     resets = []
     for unit in units:
-        rows = sorted((name, pct) for (u, name), pct in after.items() if u == unit)
-        if not rows:
-            print(f"\n{unit}: no paired functions in the report")
-            continue
-        shown, at_max = [], 0
-        for name, pct in rows:
-            row = bank.get((unit, name))
-            if row is None:
-                shown.append((pct, None, name, "new"))
-                at_max += pct >= 100.0
-                continue
-            edited = real_edit(row["fp"], fp(unit, name))
-            new_max = pct if edited else max(row["best"], pct)
-            at_max += new_max >= 100.0
-            if edited and pct > row["best"] + EPS:
-                shown.append((pct, row["best"], name, "up"))
-            elif edited and row["best"] - pct > EPS:
-                # CUR held against the bank, as the MAX gate classifies it: the
-                # worktree's previous report may already contain the edit.
-                held = abs(pct - row["cur"]) <= EPS
-                if held:
-                    resets.append((row.get("addr"), unit, name, row["best"], pct))
-                shown.append((pct, row["best"], name,
-                              "reset: CUR held, recorded for syntactic recovery"
-                              if held else "drop"))
-            elif edited and pct < 100.0:
-                shown.append((pct, row["best"], name, "edited"))
-            elif not edited and pct > row["best"] + EPS:
-                shown.append((pct, row["best"], name, "up"))
-        print(f"\n{unit}: {at_max}/{len(rows)} at MAX 100")
-        for line in told.get(unit, []):
-            print(f"  {line}")
-        if not shown:
-            print("  no MAX change")
-            continue
-        print(f"  {'now':>8} {'max':>8}  function  [kind]")
-        for pct, best, name, kind in sorted(shown, key=lambda r: (r[0], r[2])):
-            print(f"  {pct:8.2f} {'' if best is None else f'{best:8.2f}':>8}  "
-                  f"{name}  [{kind}]")
+        rows = match_report.functions(unit, after, previous, bank, rvas, fp)
+        print()
+        print("\n".join(match_report.unit_lines(
+            unit, rows, told=told.get(unit, []), every=every,
+            table=len(units) <= LISTED_UNITS)))
+        resets += [(f.rva, unit, f.name, f.best, f.now) for f in rows if f.kind == "reset"]
     record_resets(resets)
+
+
+def built_from_the_tree(unit: str) -> bool:
+    """Whether the unit's object is that of the source as it stands. The
+    manifest is brought up to date first: a dry run stops at a stale one."""
+    def asked(*argv: str) -> str:
+        return subprocess.run(["ninja", "-f", graph.NINJA, *argv], cwd=REPO,
+                              capture_output=True, text=True).stdout
+    asked(graph.NINJA)
+    return "no work to do" in asked("-n", f"{graph.BASE_DIR}/{unit}.obj")
+
+
+def try_sources(unit: str, files: list[Path], *, every: bool) -> int:
+    """`gruntz match UNIT --try FILE`: score alternative sources of the unit
+    beside the tree's last scores. Writes nothing outside build/try."""
+    import time
+
+    from gruntz.graph import match_report, trial
+    from gruntz.tool import ToolError
+    from gruntz.verify import baseline, scores
+    from gruntz.verify.classify import model_rvas
+
+    started = time.monotonic()
+    if missing := [str(path) for path in files if not path.is_file()]:
+        print(f"[match] no such file: {' '.join(missing)}", file=sys.stderr)
+        return 2
+    if not (REPO / graph.REPORT_JSON).is_file():
+        print(f"[match] nothing to compare with yet: run `gruntz match {unit}` once",
+              file=sys.stderr)
+        return 2
+    found = []
+    for path in files:
+        try:
+            found.append((str(path), trial.try_source(unit, path)))
+        except ToolError as e:
+            print(f"[match] {path}: {e}", file=sys.stderr)
+            return 1
+    tree = {name: pct for (owner, name), pct in
+            scores.functions(scores.load(REPO / graph.REPORT_JSON)).items() if owner == unit}
+    print("\n".join(match_report.trial_lines(
+        unit, found, tree, baseline.load(), model_rvas(), every=every)))
+    if not built_from_the_tree(unit):
+        print(f"[match] the tree column is the last build's; {unit} or a header of it "
+              f"has been edited since (`gruntz match {unit}` refreshes it)")
+    print(f"[match] tried {len(files)} source(s) of {unit} in "
+          f"{time.monotonic() - started:.1f}s; the tree and its scores are untouched")
+    return 0
 
 
 #: Functions whose MAX an edit lowered while their CUR held: a later
@@ -407,6 +436,15 @@ def match_main(argv: list[str] | None = None) -> int:
                     help="summarise every unit below 100%%, not only the changed ones")
     ap.add_argument("--no-functions", dest="functions", action="store_false",
                     help="unit rows only")
+    ap.add_argument("--scores", action="store_true",
+                    help="list every function of the unit(s), not only those "
+                         "below 100")
+    ap.add_argument("--try", dest="tries", metavar="FILE", type=Path,
+                    action="append", default=[],
+                    help="with one unit: compile FILE in place of the unit's "
+                         "source into a scratch object and score it against "
+                         "retail beside the tree's scores. Nothing in the tree "
+                         "or the build changes. Repeat it to compare several")
     ap.add_argument("-k", "--keep-going", action="store_true",
                     help="build every edge that can still build, then summarise "
                          "anyway. The exit code still reports the failure and "
@@ -415,11 +453,16 @@ def match_main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
 
     configure_if_needed()
-    if a.units:
-        return match_units(resolve_units(a.units), jobs=a.jobs, verbose=a.verbose)
+    units = resolve_units(a.units)
+    if a.tries:
+        if len(units) != 1:
+            ap.error("--try compiles another source of ONE unit; name it")
+        return try_sources(units[0], a.tries, every=a.scores)
+    if units:
+        return match_units(units, jobs=a.jobs, verbose=a.verbose, every=a.scores)
 
     from gruntz.verify import scores
-    before = object_census()
+    before, previous = object_census(), previous_report()
     rc = ninja(["compare"], jobs=a.jobs, verbose=a.verbose,
                keep_going=a.keep_going)
     if rc and not a.keep_going:
@@ -446,8 +489,8 @@ def match_main(argv: list[str] | None = None) -> int:
     if a.all or not changed:
         print_summary(report, all_units=False)
     elif a.functions:
-        print_unit_functions(changed,
-                             scores.functions(scores.load(report_path)))
+        print_unit_functions(changed, scores.functions(scores.load(report_path)),
+                             previous, every=a.scores)
     else:
         print_changed(report, changed, functions=False)
     print_told_summary()

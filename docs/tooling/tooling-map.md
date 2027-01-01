@@ -18,7 +18,8 @@ The loop is one directed graph, emitted into `build/build.ninja` and run by
 | :-- | :-- | :-- |
 | `gruntz configure` | `gruntz.graph.emit` | `config/units.toml` → `build/build.ninja` (self-regenerating edge) |
 | `gruntz build` | `gruntz.graph.verbs` | configure-if-needed, then ninja's default target |
-| `gruntz match <unit\|source>...` | `gruntz.graph.verbs` | the fast matching loop: compile, label, delink (only when labels changed), and compare **only** the named units, then report MAX changes only (edited functions, and unchanged ones that beat their MAX; CUR dips of unchanged functions stay silent); no gates |
+| `gruntz match <unit\|source>... [--scores]` | `gruntz.graph.verbs` | the fast matching loop: compile, label, delink (only when labels changed), and compare **only** the named units; prints the functions below 100 now, the ones that moved in this run, and the MAX changes ([the loop](build-system.md#the-matching-loop-gruntz-match-unit)); no gates |
+| `gruntz match <unit> --try FILE` | `gruntz.graph.trial` | score another source of the unit beside the tree's scores, without touching the tree or the build |
 | `gruntz match` | `gruntz.graph.verbs` | without units: the full build, then the compare summary for the units whose **objects changed** |
 | `gruntz names-in-front [--write] [--state-drops] [UNIT...]` | `gruntz.names_in_front` | the count of names the compiler is told in front of a unit: `--write` tries the counts and makes `config/exact/names-in-front.tsv` (resumable; `--units-from FILE`), bare checks every row, with units shows what each function allows, `--state-drops` says which lost scores of `docs/todos/` a count brings back ([names in front](names-in-front.md)) |
 | `gruntz link` | `gruntz.graph.link` | PHASE 2, opt-in: base objs (+ `.res`) → `GRUNTZ.candidate.EXE` + `.map`, on retail's link line ([candidate linking](../vc5/linker-flags.md)) |

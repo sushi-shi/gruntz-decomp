@@ -42,6 +42,7 @@ entry (idempotent).
 nix develop                     # the dev shell: analysis tools + MSVC 5.0 under Wine
 gruntz init                     # once: the build wine prefix
 gruntz match <unit|source>...   # fast loop: only these units, no gates
+gruntz match <unit> --try FILE  # score another source of the unit, tree untouched
 gruntz build                    # cl -> labels -> model -> delink -> compare
 gruntz build verify             # + MAX gate and gate tiers (merge preparation)
 gruntz match                    # the full build, then the summary for the CHANGED units
@@ -49,6 +50,45 @@ gruntz match                    # the full build, then the summary for the CHANG
 
 Pass ninja arguments straight through: `gruntz build -j8 -v`, or name a phony
 target: `gruntz build base`.
+
+## The matching loop: `gruntz match UNIT...`
+
+It compiles, labels, delinks (when a label changed) and compares only the named
+units, even after an edit of a header that other units include, and prints for
+each one:
+
+```
+soundfontpath: 4/5 at MAX 100, 1 below 100 now, 1 moved in this run
+  below 100 now:
+        now     max    peak  rva       function
+      50.00  100.00  100.00  0x0f8ea0  ?SoundFontDeviceReady@@YAHXZ
+  moved in this run:
+     before     now  rva       function
+     100.00   50.00  0x0f8ea0  ?SoundFontDeviceReady@@YAHXZ
+  MAX changes:
+        max     now  rva       function  [kind]
+     100.00   50.00  0x0f8ea0  ?SoundFontDeviceReady@@YAHXZ  [drop]
+```
+
+- **below 100 now**: where the unit stands: the score of this compile, the
+  banked MAX and the all-time peak (HIST). `--scores` lists every function.
+- **moved in this run**: what the edit did, against the report the run
+  replaced. Another compile of the same source moves nothing.
+- **MAX changes**: what a bank would write. An unedited function keeps its
+  MAX, so its dip is no change; it is listed only as `up`. An edited function
+  takes its new score as MAX: `up`, `drop`, `edited` (still below 100), or
+  `reset` when its score held and only the new source hash lowers MAX.
+
+A renamed function keeps its earlier score and its banked row: both are joined
+by retail address when the name is new.
+
+**A/B trials** need no edit of the tree: `--try FILE` compiles FILE as the
+unit's source into a scratch object, with the unit's flags, precompiled header
+and [told count](names-in-front.md), and prints its scores beside the tree's
+last ones. Repeat `--try` to compare several files. Quoted includes are found
+beside FILE, then in the unit's own directory; headers are the tree's. A row
+marked `*` differs between the columns. Functions are scored under the names the
+build's labels give them, so one that FILE renames scores 0.
 
 ## Incrementality: what re-runs after an edit
 

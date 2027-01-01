@@ -3,14 +3,12 @@
     the unit's source --cl /Bx build/told/<N>/c1xx.dll--> build/told/trial/<unit>/<N>/
                       --normalize, objdiff--> {function: fuzzy percent}
 
-The same steps as `gruntz match`, on a private copy of one unit's pairing, so
-trials run side by side and never touch build/objdiff. The target objects are
-the ones the last build delinked.
+The compile and the comparison are `gruntz.graph.trial`'s: a private copy of one
+unit's pairing, so trials run side by side and never touch build/objdiff.
 """
 
 from __future__ import annotations
 
-import shutil
 from pathlib import Path
 
 from gruntz import graph
@@ -22,28 +20,8 @@ TRIAL = BUILD / compiler.TOLD / "trial"
 
 def scores(unit: str, more: int) -> table.Scores:
     """The unit compiled with `more` names in front: its functions' scores."""
-    from gruntz.compare import normalize, project
-    from gruntz.graph import pch
-    from gruntz.graph.cc import compile_unit
-    from gruntz.manifest import by_unit, flag_profiles
-    from gruntz.tool import objdiff
-    from gruntz.verify import scores as report
-
-    spec = by_unit()[unit]
-    work = TRIAL / unit / str(more)
-    shutil.rmtree(work, ignore_errors=True)
-    try:
-        compile_unit(REPO / spec["source"], work / "base" / f"{unit}.obj",
-                     flag_profiles()[spec["flags"]], names_in_front=more,
-                     pch=pch.for_unit(unit, names_in_front=more))
-        target = REPO / graph.TARGET_DIR
-        normalize.normalize(work / "base", target, work, [unit], quiet=True)
-        project.project([unit], target, work)
-        found = report.functions(report.load(
-            objdiff.report(work, work / "report.json")))
-    finally:
-        shutil.rmtree(work, ignore_errors=True)
-    return {name: pct for (owner, name), pct in found.items() if owner == unit}
+    from gruntz.graph import trial
+    return trial.scores(unit, TRIAL / unit / str(more), names_in_front=more)
 
 
 def told_cplusplus(source: str | Path) -> bool:
