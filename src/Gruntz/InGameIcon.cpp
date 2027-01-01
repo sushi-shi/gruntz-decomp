@@ -33,6 +33,7 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/MapCellInline.h>
+#include <Gruntz/ObjectCoordInline.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/ResolveNodeInline.h>
@@ -81,10 +82,16 @@ i32 ToyPeek(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CToyPeek)
 }
 
+static inline b32 IsEasyMode(const CGruntzMgr* mgr) {
+    return mgr->GetEasyMode() != false && mgr->GetGameMode() == GAMEMODE_QUESTZ;
+}
+
 // @early-stop
 RVA(0x00095b10, 0x15f0)
 CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
-    SNAP_OBJECT_TO_TILE_CENTER_COPY(m_object, snapX, snapY)
+    Coord pos = ScreenPos(m_object);
+    m_object->m_screenX = (pos.m_x & ~TILE_MASK_PX) + TILE_HALF_PX;
+    m_object->m_screenY = (pos.m_y & ~TILE_MASK_PX) + TILE_HALF_PX;
     m_object->SetSortKey(SORTKEY_INGAME_INFO);
 
     SET_ANIMATION_ACT("A");
@@ -264,28 +271,28 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BAS
             SetPickupSoundCue("GAME_POWERUP");
             glitter = ICON_GLITTER_POWERUP_RED;
         } else if (name.Compare("GAME_INGAMEICONZ_SECRETW") == 0) {
-            if (g_gameReg->GetEasyMode() != false && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+            if (IsEasyMode(g_gameReg)) {
                 SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 return;
             }
             m_object->SetSmarts(IDX(PICKUP_W));
             SetPickupSoundCue("GAME_POWERUP");
         } else if (name.Compare("GAME_INGAMEICONZ_SECRETA") == 0) {
-            if (g_gameReg->GetEasyMode() != false && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+            if (IsEasyMode(g_gameReg)) {
                 SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 return;
             }
             m_object->SetSmarts(IDX(PICKUP_A));
             SetPickupSoundCue("GAME_POWERUP");
         } else if (name.Compare("GAME_INGAMEICONZ_SECRETR") == 0) {
-            if (g_gameReg->GetEasyMode() != false && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+            if (IsEasyMode(g_gameReg)) {
                 SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 return;
             }
             m_object->SetSmarts(IDX(PICKUP_R));
             SetPickupSoundCue("GAME_POWERUP");
         } else if (name.Compare("GAME_INGAMEICONZ_SECRETP") == 0) {
-            if (g_gameReg->GetEasyMode() != false && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+            if (IsEasyMode(g_gameReg)) {
                 SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 return;
             }
@@ -333,8 +340,8 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BAS
     if (glitter != ICON_GLITTER_NONE) {
         m_glitterSprite = g_gameReg->World()->ChildGroup()->CreateSprite(
             0,
-            m_object->m_screenX,
-            m_object->m_screenY,
+            ScreenPos(m_object).m_x,
+            ScreenPos(m_object).m_y,
             SORTKEY_INGAME_INFO_FX,
             "SimpleAnimation",
             WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
@@ -424,16 +431,15 @@ CActReg CInGameIcon::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00097880, 0x102)
 void CInGameIcon::ProcessState(u32 id) {
-    DispatchRegisteredAct(this, id);
+    if (m_stateMap[id] != NULL) {
+        (this->*m_stateMap[id])();
+    }
 }
 
 RVA(0x000979e0, 0x2ac)
 void CInGameIcon::BuildStateMap() {
-    ACT_NAME_ID(id, "A")
-    CInGameIcon::m_stateMap[id] = static_cast<CActHandler>(&CInGameIcon::Idle);
-
-    ACT_NAME_ID(id2, "B")
-    CInGameIcon::m_stateMap[id2] = static_cast<CActHandler>(&CInGameIcon::UpdateRespawn);
+    REGISTER_ACT(m_stateMap, "A", &CInGameIcon::Idle);
+    REGISTER_ACT(m_stateMap, "B", &CInGameIcon::WaitingToRespawn);
 }
 
 RVA_DYNINIT(0x00097d40, 0xa, CToyPeek::m_stateMap)
@@ -445,19 +451,20 @@ CActReg CToyPeek::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00097de0, 0x102)
 void CToyPeek::ProcessState(u32 id) {
-    DispatchRegisteredAct(this, id);
+    if (m_stateMap[id] != NULL) {
+        (this->*m_stateMap[id])();
+    }
 }
 
 RVA(0x00097f40, 0x18d)
 void CToyPeek::BuildStateMap() {
-    ACT_NAME_ID(id, "A")
-    CToyPeek::m_stateMap[id] = static_cast<CActHandler>(&CToyPeek::Idle);
+    REGISTER_ACT(m_stateMap, "A", &CToyPeek::Idle);
 }
 
 // @early-stop
 RVA(0x00098140, 0x18e)
 CToyPeek::CToyPeek(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
-    m_object->m_screenY -= TOY_PEEK_RISE_PX;
+    m_object->m_screenY = ScreenPos(m_object).m_y - TOY_PEEK_RISE_PX;
     m_object->SetSortKey(SORTKEY_GRUNT_HUD);
     SetImageFrameByName("GAME_STATUSBAR_TABZ_STATZTAB_SMALLICONZ", m_object->GetSmarts());
     m_countdownTiming.Start(TOY_PEEK_DURATION_MS);
@@ -607,7 +614,7 @@ b32 CInGameIcon::TryGivePickupToGrunt(i32 playerIndex, i32 unitIndex) {
 
 // @early-stop
 RVA(0x00098a90, 0x18d)
-i32 CInGameIcon::UpdateRespawn() {
+i32 CInGameIcon::WaitingToRespawn() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (m_respawnTimer.Expired()) {
         Show();
@@ -677,7 +684,6 @@ b32 CInGameIcon::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     return true;
 }
 
-// @early-stop
 RVA(0x00099110, 0x215)
 CInGameText::CInGameText(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), CWapX(obj) {
     if (g_gameReg->GetGameMode() == GAMEMODE_MULTIPLAYER) {
@@ -691,18 +697,18 @@ CInGameText::CInGameText(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BAS
 
     InGameTextVisibility visibilityMode = static_cast<InGameTextVisibility>(m_object->GetHealth());
     if (visibilityMode == INGAME_TEXT_EASY_ONLY) {
-        if (g_gameReg->GetEasyMode() == false || g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
+        if (!IsEasyMode(g_gameReg)) {
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             return;
         }
     } else if (visibilityMode == INGAME_TEXT_NORMAL_ONLY) {
-        if (g_gameReg->GetEasyMode() != false && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+        if (IsEasyMode(g_gameReg)) {
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             return;
         }
     }
 
-    SNAP_OBJECT_TO_TILE_CENTER(m_object)
+    CENTER_OBJECT_ON_TILE(m_object);
     m_object->SetSortKey(SORTKEY_INGAME_INFO);
     m_lastReaderPlayerIndex = -1;
     m_lastReaderUnitIndex = -1;
@@ -717,13 +723,20 @@ CActReg CInGameText::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00099460, 0x102)
 void CInGameText::ProcessState(u32 id) {
-    DispatchRegisteredAct(this, id);
+    if (m_stateMap[id] != NULL) {
+        (this->*m_stateMap[id])();
+    }
 }
 
 RVA(0x000995c0, 0x18d)
 void CInGameText::BuildStateMap() {
-    ACT_NAME_ID(id, "A")
-    CInGameText::m_stateMap[id] = static_cast<CActHandler>(&CInGameText::Idle);
+    REGISTER_ACT(m_stateMap, "A", &CInGameText::Idle);
+}
+
+static inline void PlayCueInView(CGruntzMgr* mgr, i32 x, i32 y, const char* key) {
+    if (::PtInRect(mgr->GetViewBounds(), x, y)) {
+        PlayRegistryCueIfElapsed(mgr->World()->SoundRegistry(), key);
+    }
 }
 
 RVA(0x000997c0, 0x1e7)
@@ -755,12 +768,7 @@ i32 CInGameText::Idle() {
             return 0;
         }
 
-        i32 screenY = m_object->m_screenY;
-        i32 screenX = m_object->m_screenX;
-        CGruntzMgr* gameMgr = g_gameReg;
-        if (::PtInRect(&gameMgr->m_viewBounds, screenX, screenY)) {
-            PlayRegistryCueIfElapsed(gameMgr->World()->SoundRegistry(), "GAME_HELPBOOK");
-        }
+        PlayCueInView(g_gameReg, m_object->m_screenX, m_object->m_screenY, "GAME_HELPBOOK");
 
         m_lastReaderPlayerIndex = playerIndex;
         m_lastReaderUnitIndex = unitIndex;
