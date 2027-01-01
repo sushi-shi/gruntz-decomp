@@ -10,3 +10,4 @@ include/Gruntz/GruntzMgr.h	retail 0x85b50-0x860af: the destructors Term needs st
 src/Gruntz/Play.cpp	retail 0xc8640-0xc8980: ~CTriggerMgr stands in front of the inline constructors of the status bar's records and of ~CGruntzStatusBar
 src/Wwd/WorldMgr.cpp	retail 0x161190-0x161590: the inline members of CWorldMgr stand in front of those of the three tile image sets
 src/Wap/Wap.cpp	retail 0x156cb0-0x157a70: the inline members of CArchiver and CFileMem stand behind those of every manager that CWap makes
+src/Wwd/AniAdvanceCursor.cpp	retail 0x15cbe0-0x15cc30: CAniFrameRecord's inline member stands in front of CImageSet's

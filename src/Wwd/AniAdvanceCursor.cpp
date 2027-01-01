@@ -2,10 +2,11 @@
 
 #include <rva.h>
 
+#include <Gruntz/AniAdvanceCursor.h>
+#include <Wwd/Ani.h>
 #include <DDrawMgr/AniAdvance.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/Logic.h>
-#include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/AniMgr.h>
 #include <Gruntz/GameRegistry.h>
@@ -25,7 +26,6 @@
 #include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>
-#include <Wwd/Ani.h>
 #include <Wwd/AniInline.h>
 #include <Wwd/AnimationEventCode.h>
 #include <Wwd/LogicRecordEvent.h>
