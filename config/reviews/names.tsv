@@ -109,6 +109,7 @@ method:CButeMgr::Tag	method	CButeMgr::Tag	include/ButeMgr/ButeMgr.h	1	ours			not
 method:CButeMgr::TagList	method	CButeMgr::TagList	include/ButeMgr/ButeMgr.h	3	ours			not judged: library object	d77dfd8369d1	pending	
 typedef:CButeMgr::TableOfItems	typedef	CButeMgr::TableOfItems	include/ButeMgr/ButeMgr.h	70	ours				db1bb528437a	pending	
 typedef:CButeMgr::TableOfTags	typedef	CButeMgr::TableOfTags	include/ButeMgr/ButeMgr.h	3	ours				db1bb528437a	pending	
+file:ButeMgr/StdAfx.h	file	StdAfx.h	include/ButeMgr/StdAfx.h	1	lineage	avp2-butemgr-stdafx-h			43a053e76000	auto:lineage	
 file:TranType.h	file	TranType.h	include/ButeMgr/TranType.h	1	ours				cbdac75fa213	pending	
 field:TranType::A	field	TranType::A	include/ButeMgr/TranType.h	2	ours				9ba1c9811af7	pending	
 field:TranType::ActionType	field	TranType::ActionType	include/ButeMgr/TranType.h	1	ours				9ba1c9811af7	pending	
@@ -1046,6 +1047,7 @@ method:CDibPal::SetPos	method	CDibPal::SetPos	include/DibMgr/DibPal.h	4	lineage	
 method:CDibPal::Term	method	CDibPal::Term	include/DibMgr/DibPal.h	1	lineage	src-libs-dibmgr-dibpal-h		not judged: library object	9db88e9a41b3	auto:lineage	
 struct:DIB_LOGPAL256_struct	struct	DIB_LOGPAL256_struct	include/DibMgr/DibPal.h	0	lineage	src-libs-dibmgr-dibpal-h		not judged: no destructor or default constructor has a jump	575cb99303da	auto:lineage	
 typedef:DIB_LOGPAL256	typedef	DIB_LOGPAL256	include/DibMgr/DibPal.h	2	lineage	src-libs-dibmgr-dibpal-h			c3d1914ee633	auto:lineage	
+file:DibMgr/StdAfx.h	file	StdAfx.h	include/DibMgr/StdAfx.h	3	lineage	avp2-dibmgr-stdafx-h			43a053e76000	auto:lineage	
 file:DinInputConstants.h	file	DinInputConstants.h	include/DinMgr2/DinInputConstants.h	3	ours				b9d3ab7b54f8	keep	named for what it holds
 enumerator:DINPUT_STATE_PRESSED	enumerator	DINPUT_STATE_PRESSED	include/DinMgr2/DinInputConstants.h	30	ours				6fbc77bb9e21	keep	fits every use
 enumerator:JOYSTICK_AXIS_MAX	enumerator	JOYSTICK_AXIS_MAX	include/DinMgr2/DinInputConstants.h	1	ours				6fbc77bb9e21	keep	fits every use
@@ -1429,6 +1431,7 @@ macro:GZ_ENUM_STORAGE	macro	GZ_ENUM_STORAGE	include/Enums.h	32	ours				b6a495f50
 macro:GZ_STRICT_ENUMS	macro	GZ_STRICT_ENUMS	include/Enums.h	3	ours				b6a495f506f5	pending	
 macro:HAS	macro	HAS	include/Enums.h	104	ours				b6a495f506f5	pending	
 macro:IDX	macro	IDX	include/Enums.h	2031	ours				b6a495f506f5	pending	
+file:FaderMgr/StdAfx.h	file	StdAfx.h	include/FaderMgr/StdAfx.h	9	ours				3f466a8ccecd	pending	
 file:Font.h	file	Font.h	include/Font/Font.h	3	ours				f082d3d92718	keep	the font file and its renderer: the whole of one archive between NetMgr.lib and the FEC archive (config/link_archives.tsv, anon26)
 class:Font	class	Font	include/Font/Font.h	21	asset-key	"Font"		not judged: no destructor or default constructor has a jump	c8554ea0a006	keep	our name: a library class without RTTI or a jump. LithTech's later LithFont shares nothing with it
 class:FontRenderer	class	FontRenderer	include/Font/Font.h	13	ours			not judged: no destructor or default constructor has a jump	0e879ccbb4b8	keep	our name: a library class without RTTI or a jump; draws and measures with the font it is given
@@ -8053,6 +8056,10 @@ enumerator:StatusSampleMode::STATUS_SAMPLE_TOOL	enumerator	StatusSampleMode::STA
 enumerator:StatusSampleMode::STATUS_SAMPLE_TOY	enumerator	StatusSampleMode::STATUS_SAMPLE_TOY	include/Gruntz/StatusSampleMode.h	1	ours				e5e3f9a3ac45	pending	
 enumerator:StatusSampleMode::STATUS_SAMPLE_UNINITIALIZED	enumerator	StatusSampleMode::STATUS_SAMPLE_UNINITIALIZED	include/Gruntz/StatusSampleMode.h	1	ours				e5e3f9a3ac45	pending	
 file:Gruntz/StdAfx.h	file	StdAfx.h	include/Gruntz/StdAfx.h	128	ours				3f466a8ccecd	pending	
+macro:MFC_MESSAGE_MAP_CLASS	macro	MFC_MESSAGE_MAP_CLASS	include/Gruntz/StdAfx.h	3	ours				35d37e2e29aa	pending	
+typedef:CBattlezDlg::MfcMessageMapClass	typedef	CBattlezDlg::MfcMessageMapClass	include/Gruntz/StdAfx.h	3	ours				d2b32c01a764	pending	
+typedef:CBattlezDlgColors::MfcMessageMapClass	typedef	CBattlezDlgColors::MfcMessageMapClass	include/Gruntz/StdAfx.h	2	ours				d2b32c01a764	pending	
+typedef:CMultiStartDlg::MfcMessageMapClass	typedef	CMultiStartDlg::MfcMessageMapClass	include/Gruntz/StdAfx.h	3	ours				d2b32c01a764	pending	
 file:String.h	file	String.h	include/Gruntz/String.h	112	ours				c5fb25db4a4e	pending	
 file:TargetSelectionKind.h	file	TargetSelectionKind.h	include/Gruntz/TargetSelectionKind.h	106	ours				262a41de9e6e	pending	
 enum:TargetSelectionKind	enum	TargetSelectionKind	include/Gruntz/TargetSelectionKind.h	2	ours				71de3b3e98db	pending	
@@ -9512,8 +9519,10 @@ method:CVirtBaseList::VirtualFoo	method	CVirtBaseList::VirtualFoo	include/Lith/v
 method:CVirtBaseListItem::Next	method	CVirtBaseListItem::Next	include/Lith/virtlist.h	1	lineage	avp2-lith-virtlist-h		not judged: no retail address	9cc11f3ecb96	auto:lineage	
 method:CVirtBaseListItem::Prev	method	CVirtBaseListItem::Prev	include/Lith/virtlist.h	0	lineage	avp2-lith-virtlist-h		not judged: no retail address	9cc11f3ecb96	auto:lineage	
 method:CVirtBaseListItem::VirtualFoo	method	CVirtBaseListItem::VirtualFoo	include/Lith/virtlist.h	0	lineage	avp2-lith-virtlist-h		not judged: no retail address	9cc11f3ecb96	auto:lineage	
+file:Logic/StdAfx.h	file	StdAfx.h	include/Logic/StdAfx.h	3	ours				3f466a8ccecd	pending	
 file:MakeRect.h	file	MakeRect.h	include/MakeRect.h	27	ours				53ff30612859	pending	
 function:MakeRect	function	MakeRect	include/MakeRect.h	0	ours			not judged: no retail address	19a2f3ef0b6a	pending	
+file:Menu/StdAfx.h	file	StdAfx.h	include/Menu/StdAfx.h	4	ours				3f466a8ccecd	pending	
 file:Midi.h	file	Midi.h	include/MidiMgr/Midi.h	106	ours				fcd7561a4676	proven	the Gruntz launcher's debug build quotes C:\Proj\midimgr\Midi.cpp and MidiMgr.cpp
 class:CMidi	class	CMidi	include/MidiMgr/Midi.h	40	asset-key	"MIDI"		not judged: no destructor or default constructor has a jump	9dc41f01aceb	keep	renamed from MidiSequence. cross-file: CreditsState.cpp, GruntzMgr.cpp, Play.h. Inferred: Midi.cpp holds the class as Dib.cpp holds CDib and MidiMgr.cpp CMidiMgr
 field:CMidi::m_looping	field	CMidi::m_looping	include/MidiMgr/Midi.h	7	ours				1c0734bd1196	keep	renamed from MidiSequence::m_looping. read with every reader and writer in the library; the name fits
@@ -9754,6 +9763,7 @@ method:CRegMgr::IsValid	method	CRegMgr::IsValid	include/RegMgr/RegMgr.h	0	lineag
 method:CRegMgr::Set	method	CRegMgr::Set	include/RegMgr/RegMgr.h	42	ours			not judged: library object	5e9a29ab5121	pending	
 method:CRegMgr::SetSubKey	method	CRegMgr::SetSubKey	include/RegMgr/RegMgr.h	1	ours			not judged: library object	5e9a29ab5121	pending	
 method:CRegMgr::Term	method	CRegMgr::Term	include/RegMgr/RegMgr.h	2	ours			not judged: library object	5e9a29ab5121	pending	
+file:RegMgr/StdAfx.h	file	StdAfx.h	include/RegMgr/StdAfx.h	1	lineage	src-libs-regmgr32-stdafx-h			43a053e76000	auto:lineage	
 file:RezTypeTag.h	file	RezTypeTag.h	include/RezMgr/RezTypeTag.h	160	ours				f467701f4ffe	pending	
 enum:RezTypeTag	enum	RezTypeTag	include/RezMgr/RezTypeTag.h	1	ours				de4d951dd80f	pending	
 enumerator:RezTypeTag::IMGTAG_DIP	enumerator	RezTypeTag::IMGTAG_DIP	include/RezMgr/RezTypeTag.h	5	ours				c5ca3fe3e1b8	pending	
@@ -9767,6 +9777,7 @@ enumerator:RezTypeTag::REZ_TAG_TXT	enumerator	RezTypeTag::REZ_TAG_TXT	include/Re
 enumerator:RezTypeTag::REZ_TAG_WAV	enumerator	RezTypeTag::REZ_TAG_WAV	include/RezMgr/RezTypeTag.h	3	ours				c5ca3fe3e1b8	pending	
 enumerator:RezTypeTag::REZ_TAG_WWD	enumerator	RezTypeTag::REZ_TAG_WWD	include/RezMgr/RezTypeTag.h	10	ours				c5ca3fe3e1b8	pending	
 enumerator:RezTypeTag::REZ_TAG_XMI	enumerator	RezTypeTag::REZ_TAG_XMI	include/RezMgr/RezTypeTag.h	9	ours				c5ca3fe3e1b8	pending	
+file:RezMgr/StdAfx.h	file	StdAfx.h	include/RezMgr/StdAfx.h	3	lineage	avp2-rezmgr-stdafx-h			43a053e76000	auto:lineage	
 file:rezfile.h	file	rezfile.h	include/RezMgr/rezfile.h	160	lineage	avp2-rezmgr-rezfile-h			7e7b19e7f1b2	auto:lineage	
 class:CBaseRezFile	class	CBaseRezFile	include/RezMgr/rezfile.h	28	lineage	avp2-rezmgr-rezfile-h		not judged: no destructor or default constructor has a jump	880cdfe275f7	auto:lineage	
 class:CBaseRezFileList	class	CBaseRezFileList	include/RezMgr/rezfile.h	2	lineage	avp2-rezmgr-rezfile-h		not judged: no destructor or default constructor has a jump	880cdfe275f7	auto:lineage	
@@ -10107,12 +10118,10 @@ file:SafeDelete.h	file	SafeDelete.h	include/SafeDelete.h	25	ours				bb9115cb3792
 macro:SAFE_DELETE	macro	SAFE_DELETE	include/SafeDelete.h	77	ours				32d02f592cda	pending	
 macro:SAFE_DELETE_ARRAY	macro	SAFE_DELETE_ARRAY	include/SafeDelete.h	11	ours				32d02f592cda	pending	
 macro:SAFE_RELEASE	macro	SAFE_RELEASE	include/SafeDelete.h	16	ours				32d02f592cda	pending	
-file:include/StdAfx.h	file	StdAfx.h	include/StdAfx.h	256	ours				3f466a8ccecd	pending	
-function:timeGetTime	function	timeGetTime	include/StdAfx.h	20	ours			not judged: no retail address	930bce34d0c8	pending	
-macro:MFC_MESSAGE_MAP_CLASS	macro	MFC_MESSAGE_MAP_CLASS	include/StdAfx.h	3	ours				35d37e2e29aa	pending	
-typedef:CBattlezDlg::MfcMessageMapClass	typedef	CBattlezDlg::MfcMessageMapClass	include/StdAfx.h	3	ours				d2b32c01a764	pending	
-typedef:CBattlezDlgColors::MfcMessageMapClass	typedef	CBattlezDlgColors::MfcMessageMapClass	include/StdAfx.h	2	ours				d2b32c01a764	pending	
-typedef:CMultiStartDlg::MfcMessageMapClass	typedef	CMultiStartDlg::MfcMessageMapClass	include/StdAfx.h	3	ours				d2b32c01a764	pending	
+file:ShadeBlit/StdAfx.h	file	StdAfx.h	include/ShadeBlit/StdAfx.h	1	ours				3f466a8ccecd	pending	
+file:ShadeTable/StdAfx.h	file	StdAfx.h	include/ShadeTable/StdAfx.h	2	ours				3f466a8ccecd	pending	
+file:SmackMgr/StdAfx.h	file	StdAfx.h	include/SmackMgr/StdAfx.h	2	ours				3f466a8ccecd	pending	
+file:include/StdAfx.h	file	StdAfx.h	include/StdAfx.h	64	ours				3f466a8ccecd	pending	
 file:AsyncKeyState.h	file	AsyncKeyState.h	include/Utils/AsyncKeyState.h	141	ours				be51457c15c6	pending	
 enumerator:ASYNC_KEYSTATE_DOWN	enumerator	ASYNC_KEYSTATE_DOWN	include/Utils/AsyncKeyState.h	19	ours				39db53018343	pending	
 file:BitArrayWord.h	file	BitArrayWord.h	include/Utils/BitArrayWord.h	148	ours				4d099686ea03	todo	delete with its enum once BitSet.h has the surviving header's UB and UPB (proposals)
@@ -10400,6 +10409,7 @@ method:CImageSetMgr::RemoveByKey	method	CImageSetMgr::RemoveByKey	include/Wap/Im
 method:CImageSetMgr::RemoveImageSet	method	CImageSetMgr::RemoveImageSet	include/Wap/ImageSetMgr.h	1	ours			not judged: library object	8c8a3aa65151	keep	renamed from CImageSetRegistry::RemoveImageSet. deletes the given set
 method:CImageSetMgr::RemoveWithPrefix	method	CImageSetMgr::RemoveWithPrefix	include/Wap/ImageSetMgr.h	8	ours			not judged: library object	8c8a3aa65151	keep	renamed from CImageSetRegistry::RemoveWithPrefix. as in CAniMgr and CSoundMgr
 method:CImageSetMgr::Term	method	CImageSetMgr::Term	include/Wap/ImageSetMgr.h	1	ours			not judged: library object	8c8a3aa65151	keep	renamed from CImageSetMgr::Unload. renamed from CImageSetRegistry::Unload. override of CWapObj
+file:Wap/StdAfx.h	file	StdAfx.h	include/Wap/StdAfx.h	10	ours				3f466a8ccecd	pending	
 file:Wap.h	file	Wap.h	include/Wap/Wap.h	159	ours				4f274b7154cb	keep	renamed from DDrawSurfaceMgr.h. done: Wap.h, holds CWap
 class:CWap	class	CWap	include/Wap/Wap.h	193	ours			not judged: no destructor or default constructor has a jump	0817da1b0671	proven	jump table: 17 slots, Init of the status bar items, of CGruntzStatusBar and of CGruntMgr, the four LoadObject... of CInitLevel
 enumerator:WAP_CONSUME_ANIMATION_EVENTS	enumerator	WAP_CONSUME_ANIMATION_EVENTS	include/Wap/Wap.h	3	ours				ea951bf614bc	keep	renamed from SURFACEMGR_CONSUME_ANIMATION_EVENTS. the flags of CWap::Init; follows the class
@@ -10935,6 +10945,7 @@ method:WwdDirtyRect::Set	method	WwdDirtyRect::Set	include/Wwd/RenderState.h	8	ou
 method:WwdDirtyRect::Validate	method	WwdDirtyRect::Validate	include/Wwd/RenderState.h	3	ours			not judged: no retail address	fe1259dc2959	pending	
 struct:WwdDirtyRect	struct	WwdDirtyRect	include/Wwd/RenderState.h	2	ours			not judged: no destructor or default constructor has a jump	cb88a1546523	pending	
 file:RenderStateInline.h	file	RenderStateInline.h	include/Wwd/RenderStateInline.h	11	ours				7c48da0bb52c	keep	renamed from ResolveNodeInline.h. done: RenderStateInline.h
+file:Wwd/StdAfx.h	file	StdAfx.h	include/Wwd/StdAfx.h	25	ours				3f466a8ccecd	pending	
 file:TransientDrawList.h	file	TransientDrawList.h	include/Wwd/TransientDrawList.h	9	ours				4be79242f19a	keep	renamed from DDrawWorkerList.h. done: TransientDrawList.h, after the class
 class:CTransientDrawList	class	CTransientDrawList	include/Wwd/TransientDrawList.h	15	ours			not judged: no destructor or default constructor has a jump	db332fedc1ee	pending	
 field:CTransientDrawList::m_items	field	CTransientDrawList::m_items	include/Wwd/TransientDrawList.h	13	ours				4bf599c48828	pending	
