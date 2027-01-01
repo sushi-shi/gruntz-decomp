@@ -265,18 +265,15 @@ names	enumerator:SCROLL_BORDER_X_PX@Play.cpp	keep	new; names the number at every
 names	enumerator:SCROLL_BORDER_Y_PX@Play.cpp	keep	new; names the number at every use
 names	function:EnqueueGiveTool@Play.cpp	keep	new file-local helper; belongs in CommandMgr.h, see the proposals
 names	function:EnqueuePlaceGrunt@Play.cpp	keep	new file-local helper; belongs in CommandMgr.h, see the proposals
-globals	0x00212618	rename	to s_lastLevelIndex, file static: done
-globals	0x00212f78	ok	defined once here; Play.h declares it, GruntzPlayer.cpp reads it
-globals	0x00212fc0	ok	defined once here; Play.h declares it, GruntzPlayer.cpp reads it
-globals	0x0024c020	rename	to s_szCustomText, file static: done; the name fits retail's .bss order
-globals	0x0024c26c	ok	only GetMidi uses it; 21 other names were tried for retail's .bss order and none that fits means the same
+globals	0x00212618	ok	renamed to s_lastLevelIndex, a file static
+globals	0x00212f78	move	to GruntzPlayer.cpp, its only reader; it stands in front of its strings there
+globals	0x00212fc0	move	to GruntzPlayer.cpp, its only reader; it stands in front of its strings there
+globals	0x0024c020	ok	renamed to s_szCustomText, a file static; the name fits retail's .bss order
+globals	0x0024c26c	ok	only GetMidi uses it; some fifty other names were tried for retail's .bss order; the few that fit are chance (8% each)
 globals	0x0024c270	ok	only LoadScrollSpeedOptions uses it; fits retail's .bss order
 globals	0x0024c274	ok	only LoadScrollSpeedOptions uses it; fits retail's .bss order
-globals	0x0024c284	rename	to s_deactivateProfileMs, zero-initialized file static: done; in place in the .bss order now
-globals	0x0024c288	rename	to s_flipProfileMs, zero-initialized file static: done; in place in the .bss order now
-globals	0x0024c3f0	move	to GruntzPlayer.cpp: its address lies among that unit's globals and its functions use it
-globals	0x002bf3bc	ok	declared in one header; its address is apart from the unit's .bss block
-globals	0x002bf3c0	ok	declared in one header; its address is apart from the unit's .bss block
+globals	0x0024c284	ok	renamed to s_deactivateProfileMs, a zero-initialized file static; in place in the .bss order now
+globals	0x0024c288	ok	renamed to s_flipProfileMs, a zero-initialized file static; in place in the .bss order now
 constants	extent:c:@S@CPlay@FI@m_anchors	count/size	the four warp stone pieces; the four groups of placed objects
 constants	extent:c:@S@CPlay@FI@m_pad1b8/via:-[0]	count/size	the span between two known offsets
 constants	extent:c:@S@CPlay@FI@m_pad1b8/via:-[1]	count/size	the span between two known offsets

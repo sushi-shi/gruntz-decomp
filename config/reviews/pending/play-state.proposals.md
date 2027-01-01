@@ -74,12 +74,13 @@ that an unrelated name fits the slot.
   number while it is set. Its `extern` belongs in `GruntzMgr.h`, since
   `GruntzMgr.cpp` defines it, and `SECRET_LEVEL_OFFSET` beside it; the `0x64` in
   `PlayAssetLoad.cpp` is that constant.
-- `g_playerColorAvailable`, `FindAvailablePlayerColor`,
-  `SetPlayerColorAvailable`, `IsPlayerColorAvailable` and
-  `ResetPlayerColorAvailability` belong to `GruntzPlayer.cpp`, and their
-  declarations to its header: the array's address lies among that unit's
-  globals, and only its functions touch it. `GetColorName` and
-  `GetDifficultyName` are defined there too and declared in `Play.h`.
+- `g_colorNames` and `g_difficultyNames` belong to `GruntzPlayer.cpp`, their
+  only reader, where they stand in front of their strings (units-rest says the
+  same). Their declarations and those of `g_playerColorAvailable`,
+  `FindAvailablePlayerColor`, `SetPlayerColorAvailable`,
+  `IsPlayerColorAvailable`, `ResetPlayerColorAvailability`, `GetColorName` and
+  `GetDifficultyName`, which that unit defines, then leave `Play.h` for its
+  header.
 - `Play.h` still declares `ActiveWait` by hand, because `Attract.cpp` takes it
   from there: include `<Utils/DebugTiming.h>` in `Attract.cpp` and drop the
   line.
