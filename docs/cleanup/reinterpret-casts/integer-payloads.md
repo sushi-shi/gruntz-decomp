@@ -11,7 +11,7 @@ Nine expressions remain: two action IDs in pointer-valued slots and seven payloa
 | `ActFindId` | `reinterpret_cast<i32>(g_buteTree.lookup(key))` | `i32*` slot value → `i32` ID |
 | `ActInsertId` | `reinterpret_cast<i32*>(id)` | `i32` ID → non-owning `i32*` slot value |
 
-`i32` is `int` in [Ints.h](../../../include/Ints.h). [zSymTab<T>](../../../include/ZTools/PTree.h) exposes `T* lookup(const char*)` and `T* add(const char*, T*)`; it does not offer an integer-valued specialization. [The global instance](../../../src/Logic/LogicEventDispatch.cpp) is `zSymTab<i32>` constructed with `zPtrColl::PASSIVE`.
+`i32` is `int` in [Ints.h](../../../include/Ints.h). [zSymTab<T>](../../../include/ZTools/PTree.h) exposes `T* lookup(const char*)` and `T* add(const char*, T*)`; it does not offer an integer-valued specialization. [The global instance](../../../src/Logic/UserLogic.cpp) is `zSymTab<i32>` constructed with `zPtrColl::PASSIVE`.
 
 [ACT_NAME_ID](../../../include/Gruntz/ActNameRegistry.h#L14) queries an action name, treats zero as absence, and stores the allocated action ID. The associated action-handler array and string collection use that same ID. The returned pointer representation is never used here as the address of an integer object. There is therefore no alignment or pointee-lifetime requirement at these two expressions; dereferencing such a value, or enabling ownership-based teardown, would violate the contract.
 
@@ -31,7 +31,7 @@ and the readers the other:
 | --- | --- | --- |
 | `GameSerializationCallback`, [SerialObjectFactory.cpp](../../../src/Gruntz/SerialObjectFactory.cpp) | `reinterpret_cast<long>(payload)` | the `void*` of the world's callback into the `long` of `CGruntzMgr::Archive` |
 | three loops of [DynamicMgr.cpp](../../../src/Wwd/DynamicMgr.cpp) | `reinterpret_cast<long>(object)`, twice, `reinterpret_cast<long>(obj)` | each object is handed its own address |
-| `CUserLogic`, [LogicEventDispatch.cpp](../../../src/Logic/LogicEventDispatch.cpp); `CWapX`, [WapSerializationInline.h](../../../include/Gruntz/WapSerializationInline.h); [FortressLogic.cpp](../../../src/Gruntz/FortressLogic.cpp) | `reinterpret_cast<CDynamic*>(object)`, twice, `reinterpret_cast<CDynamic*>(obj)` | on loading the logic takes the object back |
+| `CUserLogic`, [UserLogic.cpp](../../../src/Logic/UserLogic.cpp); `CWapX`, [WapSerializationInline.h](../../../include/Gruntz/WapSerializationInline.h); [FortressLogic.cpp](../../../src/Gruntz/FortressLogic.cpp) | `reinterpret_cast<CDynamic*>(object)`, twice, `reinterpret_cast<CDynamic*>(obj)` | on loading the logic takes the object back |
 
 The object is alive for the whole call. The world's callback passes `NULL` in
 the save phases and the address of its own snapshot header in the load phases.

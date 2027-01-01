@@ -1433,6 +1433,11 @@ source = "src/Logic/LogicEventDispatch.cpp"
 flags = "cpp-noeh"
 
 [[unit]]
+unit = "userlogic"
+source = "src/Logic/UserLogic.cpp"
+flags = "cpp-noeh"
+
+[[unit]]
 unit = "fecmgr"
 source = "src/SmackMgr/FecMgr.cpp"
 flags = "cpp"

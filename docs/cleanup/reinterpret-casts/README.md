@@ -119,7 +119,7 @@ contract and provenance. Source line numbers can move.
 | [src/Gruntz/Utils.cpp:295](../../../src/Gruntz/Utils.cpp#L295) | `reinterpret_cast<CREATESNAPSHOT>(GetProcAddress(hKernel, "CreateToolhelp32Snapshot"))` | [win32-procedures](win32-procedures.md) |
 | [src/Gruntz/Utils.cpp:301](../../../src/Gruntz/Utils.cpp#L301) | `reinterpret_cast<MODULEWALK>(GetProcAddress(hKernel, "Module32First"))` | [win32-procedures](win32-procedures.md) |
 | [src/Gruntz/Utils.cpp:307](../../../src/Gruntz/Utils.cpp#L307) | `reinterpret_cast<MODULEWALK>(GetProcAddress(hKernel, "Module32Next"))` | [win32-procedures](win32-procedures.md) |
-| [src/Logic/LogicEventDispatch.cpp:83](../../../src/Logic/LogicEventDispatch.cpp#L83) | `reinterpret_cast<CDynamic*>(object)` | [integer-payloads](integer-payloads.md) |
+| [src/Logic/UserLogic.cpp:55](../../../src/Logic/UserLogic.cpp#L55) | `reinterpret_cast<CDynamic*>(object)` | [integer-payloads](integer-payloads.md) |
 | [src/NetMgr/NetMgr.cpp:251](../../../src/NetMgr/NetMgr.cpp#L251) | `reinterpret_cast<CNetService*>(itemData)` | [net-records](net-records.md) |
 | [src/NetMgr/NetMgr.cpp:362](../../../src/NetMgr/NetMgr.cpp#L362) | `reinterpret_cast<CSession*>(itemData)` | [net-records](net-records.md) |
 | [src/NetMgr/NetMgr.cpp:409](../../../src/NetMgr/NetMgr.cpp#L409) | `reinterpret_cast<LPDPSESSIONDESC2>(descriptionBytes)` | [net-records](net-records.md) |

@@ -104,7 +104,7 @@ that the units' header classes were in one; that it was `/YX` and not a shared
 | the world framework, two libraries (`Wap`, `Wwd`) | the units of the next table | `cpp-ob2` | **2** P | P | `/YX` P | P |
 | the motion streams (`Motion`) | `movinglogicserial` | `cpp` | - | - | - | - |
 | zTools | `ptlook` to `ptdiff`, `pttrav`, `ptins`, `bitarray`, `bitarraystream` | `cpp` | 1 P | P | - | P |
-| the logic library (`Logic`) | `logiceventdispatch` (`LogicEventDispatch.cpp`), `movinglogic` | `cpp-noeh` | - | - | - | **without** P |
+| the logic library (`Logic`) | `logiceventdispatch`, `userlogic`, `movinglogic` | `cpp-noeh` | - | - | - | **without** P |
 | CryptMgr | `cryptmgr`, `blowfish` | `cpp` | - | - | - | - |
 | ButeMgr | `butemgr` | `cpp` | 1 P | P | not its own header P | P |
 | dibmgr | `dibmgr`, `dib`, `dibpal` | `cpp` | 1 P | - | - | P |
