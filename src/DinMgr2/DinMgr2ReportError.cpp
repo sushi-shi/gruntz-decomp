@@ -47,6 +47,7 @@ void CDirectInputMgr::ReportError(char* file, i32 line, HRESULT hr) {
 
     switch (hr) {
         case DI_OK:
+            // Retail bug: this is DirectDraw's name; the code is DI_OK.
             strcpy(szCode, "DD_OK");
             strcpy(szMsg, "No error");
             break;
