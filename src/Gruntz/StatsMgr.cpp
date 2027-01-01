@@ -20,7 +20,7 @@ static inline i32 AreaFirstIndex(i32 levelNumber) {
 }
 
 RVA(0x000fc9c0, 0x17)
-b32 CStatsMgr::Init(QuestLevelStats* levelRecords) {
+b32 CStatsMgr::Init(STATS* levelRecords) {
     Reset();
     m_levelRecords = levelRecords;
     return true;
@@ -164,7 +164,7 @@ i32 CStatsMgr::GetKillz(i32 playerIndex) {
 RVA(0x000fccf0, 0x57)
 b32 CStatsMgr::IsGamePerfect() {
     for (i32 i = 0; i < IDX(QUESTLEVEL_CAMPAIGN_LAST); i++) {
-        QuestLevelStats* levelStats = &m_levelRecords[i];
+        STATS* levelStats = &m_levelRecords[i];
         if (levelStats->m_completed == false) {
             return false;
         }
@@ -242,7 +242,7 @@ b32 CStatsMgr::GotWarpLetter(i32 letterIndex) {
     if (levelIndex == m_levelNumber - 1) {
         return m_warpLetterFound;
     }
-    QuestLevelStats* levelStats = &m_levelRecords[levelIndex];
+    STATS* levelStats = &m_levelRecords[levelIndex];
     return levelStats->m_warpLetterFound;
 }
 
@@ -378,7 +378,7 @@ i32 CStatsMgr::GetCompletionTimeArea() {
 
 RVA(0x000fd330, 0x84)
 void CStatsMgr::UpdateLevelStats(i32 levelNumber, b32 writeAvailableCounts) {
-    QuestLevelStats* levelStats = &m_levelRecords[levelNumber - 1];
+    STATS* levelStats = &m_levelRecords[levelNumber - 1];
     if (writeAvailableCounts == false) {
         levelStats->m_completed = true;
         levelStats->m_elapsedTimeMs = m_elapsedTimeMs;

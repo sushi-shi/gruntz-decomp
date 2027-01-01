@@ -22,7 +22,7 @@ class CStatsMgr {
 public:
     CStatsMgr();
 
-    b32 Init(QuestLevelStats* levelRecords);
+    b32 Init(STATS* levelRecords);
     ~CStatsMgr() {
         Term();
     }
@@ -171,7 +171,7 @@ public:
     void UpdateLevelStats(i32 levelNumber, b32 writeAvailableCounts);
     b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
 
-    QuestLevelStats* m_levelRecords;
+    STATS* m_levelRecords;
     i32 m_levelNumber;
     b32 m_isCustomLevel;
     b32 m_currentAreaComplete;

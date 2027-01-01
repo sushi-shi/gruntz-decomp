@@ -35,7 +35,7 @@ struct SaveGameProgress {
     GZ_ENUM_STORAGE(QuestLevel, u32) m_maxLevel;
     GZ_ENUM_STORAGE(QuestLevel, u32) m_completedLevel;
     u32 m_campaignCompleteMagic;
-    QuestLevelStats m_levelStats[SAVE_LEVEL_STATS_COUNT];
+    STATS m_levelStats[SAVE_LEVEL_STATS_COUNT];
 };
 
 struct SaveSlot {

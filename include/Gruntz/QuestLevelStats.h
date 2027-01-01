@@ -3,7 +3,7 @@
 
 #include <Ints.h>
 
-struct QuestLevelStats {
+struct STATS {
     b32 m_completed;
     b32 m_isEasyMode;
     i32 m_elapsedTimeMs;
