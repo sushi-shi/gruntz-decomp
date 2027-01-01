@@ -152,7 +152,7 @@ void CWap::Cleanup() {
 }
 
 RVA(0x00155f00, 0x41)
-b32 CWap::IsReady() {
+b32 CWap::IsValid() {
     return m_displayBuffers != NULL && m_childGroup != NULL && m_transientDrawList != NULL
            && m_imageRegistry != NULL && m_logicRegistry != NULL && m_displayBuffers->IsValid()
            && m_level != NULL;

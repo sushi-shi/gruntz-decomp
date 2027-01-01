@@ -64,7 +64,7 @@ public:
     CWap();
 
     virtual ~CWap() OVERRIDE;
-    virtual b32 IsReady();
+    virtual b32 IsValid();
 
     virtual b32 Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags);
     virtual void Cleanup();
