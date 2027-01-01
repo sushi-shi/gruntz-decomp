@@ -104,9 +104,14 @@ void FontRenderer::DrawGlyphRun(
     }
 
     if (x - clipRect.left + clipRect.right > surface->GetWidth()) {
+        // Retail bug: what stands out over the edge is added here where it has to be taken away.
+        // Nothing is cut off, and a line that is too long for the screen goes on at the left edge
+        // one pixel lower.
         clipRect.right += x + clipRect.Width() - surface->GetWidth();
     }
     if (y - clipRect.top + clipRect.bottom > surface->GetHeight()) {
+        // Retail bug: as for the right side, the rows that stand out are added and not taken away,
+        // and they are written behind the surface.
         clipRect.bottom += y + clipRect.Height() - surface->GetHeight();
     }
 
@@ -178,6 +183,8 @@ void FontRenderer::DrawGlyphRun(
                 u16* destination = pixels + ((row - clipRect.top + drawPosition.y) * pitchBytes) / 2
                                    + drawPosition.x;
                 for (col = firstGlyphColumn; col < clippedGlyphWidth; col++) {
+                    // Retail bug: row runs to the height of the highest glyph, but each bitmap has
+                    // only its own rows, so for a lower glyph this reads on behind it.
                     u8 coverage = glyphBitmap[row * measuredExtent.cx + col];
 
                     if (coverage != 0) {
@@ -195,6 +202,8 @@ void FontRenderer::DrawGlyphRun(
                 u16* destination = pixels + ((row - clipRect.top + drawPosition.y) * pitchBytes) / 2
                                    + drawPosition.x;
                 for (col = firstGlyphColumn; col < clippedGlyphWidth; col++) {
+                    // Retail bug: as above, for a glyph that is not the highest this reads behind
+                    // its bitmap.
                     if (glyphBitmap[row * measuredExtent.cx + col] != 0) {
                         *destination = packedColor;
                     }
@@ -221,6 +230,8 @@ void FontRenderer::DrawWrapped(
     i32 lineAdvance = m_font->GetMaxHeight() + lineSpacing;
     if (centerText) {
         CSize textExtent = MeasureWrapped(remainingText, bounds);
+        // Retail bug: MeasureWrapped knows nothing of lineSpacing, so text of several lines with a
+        // spacing stands too low.
         bounds.top = bounds.top + bounds.Height() / 2 - textExtent.cy / 2;
     }
 
@@ -319,6 +330,9 @@ void FontRenderer::DrawWrapped(
                     measuredExtent = MeasureText(CString(word.GetAt(0), 1));
                     i32 glyphWidth = measuredExtent.cx;
                     if (glyphWidth + x > bounds.right) {
+                        // Retail bug: the next line is begun before the full one is drawn, so each
+                        // part of a long word stands one line too low. The branch above draws
+                        // first.
                         y = y + lineAdvance;
                         x = bounds.left;
                         if (centerText) {
@@ -338,6 +352,9 @@ void FontRenderer::DrawWrapped(
                     if (lineAdvance + y >= bounds.bottom) {
                         break;
                     }
+                    // Retail bug: the letter is never taken off the word, so a word that is wider
+                    // than the box is drawn as its first letter again and again until the box is
+                    // full. MeasureWrapped steps through the letters.
                     line += word[0];
                     x += glyphWidth;
                 }
@@ -468,6 +485,8 @@ CSize FontRenderer::MeasureWrapped(CString remainingText, CRect bounds) {
                     if (glyphWidth + x > bounds.right) {
                         y = y + m_font->GetMaxHeight();
                         x = bounds.left;
+                        // Retail bug: line is not emptied after this as in DrawWrapped, so the
+                        // width of a long word grows with every line it is broken into.
                         CSize lineExtent = MeasureText(line);
                         i32 lineWidth = lineExtent.cx;
                         maxExtent.cx = max(maxExtent.cx, lineWidth);
@@ -479,6 +498,8 @@ CSize FontRenderer::MeasureWrapped(CString remainingText, CRect bounds) {
                     x += glyphWidth;
                 }
             }
+            // Retail bug: the width of the line that ends here is not looked at, so text whose
+            // widest line ends with a newline is measured too narrow.
             if (newlineAfterWord) {
                 y = y + m_font->GetMaxHeight();
                 x = bounds.left;
@@ -486,6 +507,8 @@ CSize FontRenderer::MeasureWrapped(CString remainingText, CRect bounds) {
             }
         }
     }
+    // Retail bug: maxExtent.cx is a width already and no position, so bounds.left must not be taken
+    // off.
     return CSize(maxExtent.cx - bounds.left + 1, m_font->GetMaxHeight() + (y - bounds.top) + 1);
 }
 
@@ -572,6 +595,8 @@ CSize FontRenderer::LayoutWrapped(CString remainingText, CRect bounds, i32* outC
                     if (m_font->GetMaxHeight() + y >= bounds.bottom) {
                         break;
                     }
+                    // Retail bug: as in DrawWrapped, the letter is never taken off the word, so the
+                    // first one is counted until the box is full.
                     line += word[0];
                     x += glyphWidth;
                 }
