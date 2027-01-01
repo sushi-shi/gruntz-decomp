@@ -19,8 +19,6 @@ inline char* ZVecNoScratch() {
     return reinterpret_cast<char*>(ZVEC_NO_SCRATCH_ADDRESS);
 }
 
-extern char g_out_of_memory[];
-
 class _zvec : public zErrHandling {
 public:
     i32 high() const {

@@ -35,7 +35,7 @@ _zvec::_zvec(size_t s, i32 l, i32 h, void* overflow)
             return;
         }
     }
-    handle(g_out_of_memory, 0xc);
+    handle("out of memory", 0xc);
 }
 
 RVA_COMPGEN(0x0016df20, 0x1e, ??_G_zvec@@MAEPAXI@Z)

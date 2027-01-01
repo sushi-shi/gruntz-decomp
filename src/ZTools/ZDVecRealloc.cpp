@@ -10,9 +10,6 @@
 // @identity-TODO: the original zTools file name is unknown; no surviving library carries this
 // object. The retail contribution band proves only that it is its own translation unit.
 
-DATA(0x0021adf4)
-char g_out_of_memory[] = "out of memory";
-
 RVA(0x0016da80, 0x10b)
 i32 _zdvec::realloc(i32 idx, i32 at) {
     char* p;
@@ -20,7 +17,7 @@ i32 _zdvec::realloc(i32 idx, i32 at) {
         idx -= at;
         p = static_cast<char*>(::realloc(vec, (hi - idx + 1) * size));
         if (!p) {
-            handle(g_out_of_memory, 0x22);
+            handle("out of memory", 0x22);
             return 0;
         }
         i32 oldbytes = (hi - lo + 1) * size;
@@ -34,7 +31,7 @@ i32 _zdvec::realloc(i32 idx, i32 at) {
         idx += at;
         p = static_cast<char*>(::realloc(vec, (idx - lo + 1) * size));
         if (!p) {
-            handle(g_out_of_memory, 0x22);
+            handle("out of memory", 0x22);
             return 0;
         }
         init = p + (hi - lo + 1) * size;
