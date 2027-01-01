@@ -139,7 +139,7 @@ void CContainerObject::BltDirty(CVirtPage* dst, CVirtPage* src) {
 }
 
 RVA(0x00166910, 0x34)
-void CContainerObject::BltDirtyEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) {
+void CContainerObject::BltDirtyEx(CPage* dst, CVirtPage* src, CVirtPage* restoreSrc) {
     POSITION pos = m_children.GetHeadPosition();
     while (pos != NULL) {
         static_cast<CDynamic*>(m_children.GetNext(pos))->BltDirtyEx(dst, src, restoreSrc);

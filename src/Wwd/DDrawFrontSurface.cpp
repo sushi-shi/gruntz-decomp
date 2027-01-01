@@ -116,5 +116,5 @@ b32 CDDrawFrontSurface::Resize(i32 w, i32 h, ColorDepth bpp) {
     if (!m_surface->IsValid()) {
         return false;
     }
-    return CRenderSurface::Resize(w, h, bpp);
+    return CPage::Resize(w, h, bpp);
 }

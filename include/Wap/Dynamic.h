@@ -22,7 +22,7 @@
 GZ_ENUM_FORWARD(MoveMode);
 
 class CVirtPage;
-class CRenderSurface;
+class CPage;
 class CContainerObject;
 class CImageSet;
 
@@ -45,7 +45,7 @@ public:
 
     virtual void Render(CVirtPage* ctx) = 0;
     virtual void BltDirty(CVirtPage* dst, CVirtPage* src) = 0;
-    virtual void BltDirtyEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) = 0;
+    virtual void BltDirtyEx(CPage* dst, CVirtPage* src, CVirtPage* restoreSrc) = 0;
     virtual void BltDirtyRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* restoreSrc) = 0;
 
     virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object);
@@ -278,7 +278,7 @@ public:
     virtual b32 Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) OVERRIDE;
     virtual void Render(CVirtPage* ctx) OVERRIDE;
     virtual void BltDirty(CVirtPage* dst, CVirtPage* src) OVERRIDE;
-    virtual void BltDirtyEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) OVERRIDE;
+    virtual void BltDirtyEx(CPage* dst, CVirtPage* src, CVirtPage* restoreSrc) OVERRIDE;
     virtual void BltDirtyRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* restoreSrc) OVERRIDE;
     virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
 
@@ -410,7 +410,7 @@ public:
     virtual b32 Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) OVERRIDE;
     virtual void Render(CVirtPage* ctx) OVERRIDE;
     virtual void BltDirty(CVirtPage* dst, CVirtPage* src) OVERRIDE;
-    virtual void BltDirtyEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) OVERRIDE;
+    virtual void BltDirtyEx(CPage* dst, CVirtPage* src, CVirtPage* restoreSrc) OVERRIDE;
     virtual void BltDirtyRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* restoreSrc) OVERRIDE;
 
     void Clear();
@@ -436,7 +436,7 @@ public:
     virtual unsigned long GetType() OVERRIDE;
     virtual void Render(CVirtPage* ctx) OVERRIDE;
     virtual void BltDirty(CVirtPage* dst, CVirtPage* src) OVERRIDE;
-    virtual void BltDirtyEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) OVERRIDE;
+    virtual void BltDirtyEx(CPage* dst, CVirtPage* src, CVirtPage* restoreSrc) OVERRIDE;
     virtual void BltDirtyRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* restoreSrc) OVERRIDE;
 
     virtual b32 SetupDeferred(i32 sortKey, CLogic* logicTemplate);
@@ -451,7 +451,7 @@ public:
     virtual unsigned long GetType() OVERRIDE;
     virtual void Render(CVirtPage* ctx) OVERRIDE;
     virtual void BltDirty(CVirtPage* dst, CVirtPage* src) OVERRIDE;
-    virtual void BltDirtyEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) OVERRIDE;
+    virtual void BltDirtyEx(CPage* dst, CVirtPage* src, CVirtPage* restoreSrc) OVERRIDE;
     virtual void BltDirtyRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* restoreSrc) OVERRIDE;
 
     virtual b32 SetupDot(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate, i32 dotColor);

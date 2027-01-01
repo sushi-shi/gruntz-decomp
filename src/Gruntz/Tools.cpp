@@ -199,7 +199,7 @@ i32 LayerBlitFrame(CWap* surfaceMgr, CImage* src, i32 x, i32 y, b32 useFront, b3
         return 0;
     }
 
-    CRenderSurface* node;
+    CPage* node;
     if (useFront) {
         node = surfaceMgr->GetDisplayBuffers()->GetFrontSurface();
         if (!node) {
@@ -460,7 +460,7 @@ i32 DrawCenteredPageText(
     if (world == NULL) {
         return 0;
     }
-    CRenderSurface* renderSurface;
+    CPage* renderSurface;
     if (useFrontPage != false) {
         renderSurface = world->GetDisplayBuffers()->GetFrontSurface();
         if (renderSurface == NULL) {

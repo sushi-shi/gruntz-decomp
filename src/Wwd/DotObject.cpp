@@ -7,7 +7,7 @@
 #include <Wap/Dynamic.h>
 #include <Wap/DynamicInline.h>
 #include <Wap32/CoordUnset.h>
-#include <Wwd/RenderSurfaceInline.h>
+#include <Wwd/PageInline.h>
 #include <Wwd/VirtPage.h>
 
 #include <ddraw.h>
@@ -49,7 +49,7 @@ void CDotObject::BltDirty(CVirtPage* dst, CVirtPage* src) {
 }
 
 RVA(0x001662a0, 0x1fa)
-void CDotObject::BltDirtyEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) {
+void CDotObject::BltDirtyEx(CPage* dst, CVirtPage* src, CVirtPage* restoreSrc) {
     if (m_dirty.IsValid() && m_lastDirty.IsValid()) {
         i32 dx = abs(m_dirty.m_position.x - m_lastDirty.m_position.x) + 1;
         i32 dy = abs(m_dirty.m_position.y - m_lastDirty.m_position.y) + 1;

@@ -275,7 +275,7 @@ b32 CState::CircleFadeOut(
 
 // @identity-TODO: an inline of the render surface's class; its callers here show
 // that it has a second arm, taken when a rectangle is given, but not that arm's body.
-static inline void BltToSurface(CRenderSurface* target, CDDSurface* source, RECT* rect) {
+static inline void BltToSurface(CPage* target, CDDSurface* source, RECT* rect) {
     if (rect == NULL) {
         target->GetSurface()->Blt(source);
     } else {

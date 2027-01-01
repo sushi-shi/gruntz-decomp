@@ -218,7 +218,7 @@ RVA(0x0015ba80, 0x3)
 inline void CDeferredObject::BltDirty(CVirtPage*, CVirtPage*) {}
 
 RVA(0x0015ba90, 0x3)
-inline void CDeferredObject::BltDirtyEx(CRenderSurface*, CVirtPage*, CVirtPage*) {}
+inline void CDeferredObject::BltDirtyEx(CPage*, CVirtPage*, CVirtPage*) {}
 
 RVA(0x0015baa0, 0x3)
 inline void CDeferredObject::BltDirtyRegions(CVirtPage*, CVirtPage*, CVirtPage*) {}

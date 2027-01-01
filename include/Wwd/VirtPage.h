@@ -21,17 +21,17 @@ GZ_ENUM_FLAGS_BEGIN(RenderBufferFlags, i32)
 GZ_ENUM_FLAGS_END(RenderBufferFlags, i32)
 GZ_ENUM_FLAGS_OPS(RenderBufferFlags)
 
-class CVirtPage : public CRenderSurface {
+class CVirtPage : public CPage {
 public:
     RVA(0x00159090, 0x24)
     virtual b32 IsValid() OVERRIDE {
-        return m_surface != NULL && CRenderSurface::IsValid();
+        return m_surface != NULL && CPage::IsValid();
     }
 
     void DrawCount(RECT* rc, i32 n);
     void DrawLabel(RECT* rc, char* text);
 
-    CVirtPage(CWap* owner, i32 id, i32 flags) : CRenderSurface(owner, id, flags) {
+    CVirtPage(CWap* owner, i32 id, i32 flags) : CPage(owner, id, flags) {
         m_surface = NULL;
         m_ownsSurface = true;
     }
@@ -66,9 +66,9 @@ inline CVirtPage::~CVirtPage() {
     Unload();
 }
 
-class CDDrawFrontSurface : public CRenderSurface {
+class CDDrawFrontSurface : public CPage {
 public:
-    CDDrawFrontSurface(CWap* owner, i32 id, i32 flags) : CRenderSurface(owner, id, flags) {
+    CDDrawFrontSurface(CWap* owner, i32 id, i32 flags) : CPage(owner, id, flags) {
         m_surface = NULL;
     }
 
@@ -76,7 +76,7 @@ public:
 
     RVA(0x00159150, 0x24)
     virtual b32 IsValid() OVERRIDE {
-        return m_surface != NULL && CRenderSurface::IsValid();
+        return m_surface != NULL && CPage::IsValid();
     }
     virtual void Unload() OVERRIDE;
     RVA(0x00159180, 0x6)

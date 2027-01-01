@@ -17,8 +17,8 @@
 #include <Wap/Wap.h>
 #include <Wap/WapFindInline.h>
 #include <Wwd/Ani.h>
+#include <Wwd/PageInline.h>
 #include <Wwd/PageMgr.h>
-#include <Wwd/RenderSurfaceInline.h>
 #include <Wwd/VirtPage.h>
 
 #include <ddraw.h>
@@ -70,7 +70,7 @@ void CSprite::BltDirty(CVirtPage* dst, CVirtPage* src) {
 }
 
 RVA(0x001506b0, 0x1ec)
-void CSprite::BltDirtyEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) {
+void CSprite::BltDirtyEx(CPage* dst, CVirtPage* src, CVirtPage* restoreSrc) {
     if (m_dirty.IsValid() && m_lastDirty.IsValid()) {
         RECT ir;
         if (IntersectRect(&ir, &m_dirty.m_rect, &m_lastDirty.m_rect)) {

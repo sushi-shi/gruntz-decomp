@@ -21,7 +21,7 @@
 RVA(0x00163c90, 0x116)
 b32 CVirtPage::Init(i32 w, i32 h, ColorDepth bpp, i32 flags) {
     m_flags = flags;
-    if (!CRenderSurface::Init(w, h, bpp)) {
+    if (!CPage::Init(w, h, bpp)) {
         if (m_id == IDX(DDRAW_PAGE_BACK)) {
             GetWorld()->SetInitError(WORLDERR_FRONT_DIMENSIONS);
         } else {
@@ -64,7 +64,7 @@ b32 CVirtPage::Init(CDDSurface* src) {
     i32 w = src->GetWidth();
     ColorDepth bpp = src->GetBitDepth();
     i32 h = src->GetHeight();
-    if (!CRenderSurface::Init(w, h, bpp)) {
+    if (!CPage::Init(w, h, bpp)) {
         return false;
     }
     m_id = IDX(DDRAW_PAGE_FOREIGN_SURFACE);
@@ -236,7 +236,7 @@ b32 CVirtPage::Resize(i32 w, i32 h, ColorDepth bpp) {
                 return false;
             }
         }
-        if (!CRenderSurface::Resize(w, h, bpp)) {
+        if (!CPage::Resize(w, h, bpp)) {
             return false;
         }
     }

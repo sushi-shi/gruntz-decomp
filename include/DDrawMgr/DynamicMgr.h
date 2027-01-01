@@ -19,7 +19,7 @@ class CSprite;
 class CContainerObject;
 class CDotObject;
 class CDeferredObject;
-class CRenderSurface;
+class CPage;
 class CVirtPage;
 
 class CDynamicMgr : public CWapObj {
@@ -37,7 +37,7 @@ public:
 
     virtual void BltDirtyChildren(CVirtPage* dst, CVirtPage* src);
 
-    virtual void BltDirtyChildrenEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc);
+    virtual void BltDirtyChildrenEx(CPage* dst, CVirtPage* src, CVirtPage* restoreSrc);
     virtual void BltDirtyChildRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* restoreSrc);
     virtual void InvalidateLastDirtyRects();
     virtual void DestroyChildren();

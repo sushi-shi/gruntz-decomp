@@ -66,11 +66,10 @@ public:
     CVirtPage* m_overlayBuffer;
 };
 
-// @identity-TODO: CPage, the base that Claw's RTTI gives CVirtPage.
-class CRenderSurface : public CWapObj {
+class CPage : public CWapObj {
 public:
     RVA(0x00158f30, 0x27)
-    CRenderSurface(CWap* owner, i32 id, i32 flags) : CWapObj(owner, id, flags) {
+    CPage(CWap* owner, i32 id, i32 flags) : CWapObj(owner, id, flags) {
         Unload();
     }
 
@@ -99,7 +98,7 @@ public:
 
     void BlitDirtyRect(CVirtPage* other, const POINT& pos, const SIZE& size);
 
-    virtual ~CRenderSurface() OVERRIDE;
+    virtual ~CPage() OVERRIDE;
 
     i32 m_width;
     i32 m_height;
@@ -109,12 +108,12 @@ public:
 };
 
 RVA(0x00158fb0, 0x19)
-inline CRenderSurface::~CRenderSurface() {
+inline CPage::~CPage() {
     Unload();
 }
 
 RVA(0x00158fd0, 0x41)
-inline b32 CRenderSurface::Init(i32 w, i32 h, ColorDepth bpp) {
+inline b32 CPage::Init(i32 w, i32 h, ColorDepth bpp) {
     if (w <= 0 || h <= 0) {
         return false;
     }
@@ -129,7 +128,7 @@ inline b32 CRenderSurface::Init(i32 w, i32 h, ColorDepth bpp) {
 }
 
 RVA(0x00159020, 0x55)
-inline b32 CRenderSurface::Resize(i32 w, i32 h, ColorDepth bpp) {
+inline b32 CPage::Resize(i32 w, i32 h, ColorDepth bpp) {
     if (w <= 0 || h <= 0) {
         return false;
     }
@@ -147,7 +146,7 @@ inline b32 CRenderSurface::Resize(i32 w, i32 h, ColorDepth bpp) {
 }
 
 RVA(0x00159080, 0x8)
-inline void CRenderSurface::Unload() {
+inline void CPage::Unload() {
     m_width = 0;
 }
 

@@ -278,6 +278,6 @@ b32 CPageMgr::CopyOverlayToBack() {
     return true;
 }
 
-RVA_COMPGEN(0x00158f90, 0x1e, ??_GCRenderSurface@@UAEPAXI@Z)
+RVA_COMPGEN(0x00158f90, 0x1e, ??_GCPage@@UAEPAXI@Z)
 RVA_COMPGEN(0x001590d0, 0x1e, ??_GCVirtPage@@UAEPAXI@Z)
 RVA_COMPGEN(0x00159190, 0x1e, ??_GCDDrawFrontSurface@@UAEPAXI@Z)

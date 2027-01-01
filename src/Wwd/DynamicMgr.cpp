@@ -319,7 +319,7 @@ void CDynamicMgr::BltDirtyChildren(CVirtPage* dst, CVirtPage* src) {
 }
 
 RVA(0x00159cf0, 0x42)
-void CDynamicMgr::BltDirtyChildrenEx(CRenderSurface* dst, CVirtPage* src, CVirtPage* restoreSrc) {
+void CDynamicMgr::BltDirtyChildrenEx(CPage* dst, CVirtPage* src, CVirtPage* restoreSrc) {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
         CDynamic* obj = NextChild(pos);
