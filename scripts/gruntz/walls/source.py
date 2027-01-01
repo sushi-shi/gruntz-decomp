@@ -164,7 +164,7 @@ def load(unit: str, name: str, base: Path, made=None) -> dict[int, list[str]]:
         from gruntz.graph import pch
         cl.compile(REPO / spec["source"], obj,
                    [*flags, *names_in_front.cl_flags(unit), "/Z7",
-                    *pch.ensure(unit, names_in_front=names_in_front.told(unit))])
+                    *pch.ensure(unit)])
         return verified_lines(obj.read_bytes(), base.read_bytes(), name, spec["source"])
 
 

@@ -27,8 +27,8 @@ worktree's directory, and `build` itself never is.
 
 `adopt` gives an existing worktree (made by hand, its prefix a link to
 another checkout's) a prefix of its own and drops its objects, which the next
-build makes again or finds. `clean` deletes the compiler images that trials of
-the names-in-front count leave by the gigabyte. `remove` refuses uncommitted or
+build makes again or finds. `clean` deletes the compiler copies and the scratch
+that trials leave. `remove` refuses uncommitted or
 untracked files, stops the tree's Wine server, keeps its command history in
 the repository's git directory and runs `git worktree remove`. `list` names
 every worktree with its branch, its distance from main, its state and the
@@ -340,14 +340,13 @@ def adopt(path: Path) -> None:
 
 
 def trial_images(tree: Path) -> list[Path]:
-    """Copies of the compiler and precompiled headers told a count, and scratch
-    of trials. The build makes the few it needs again."""
+    """Copies of the compiler that are told counts, precompiled headers of
+    trials, and scratch. The build makes the few it needs again."""
     build = tree / "build"
     if build.is_symlink():
         return []                      # another checkout's
     return [*build.glob("told/*"), *build.glob("try/*"), *build.glob("pch/auto/*"),
-            *(path for path in build.glob("pch/*.pch")
-              if path.stem.rpartition(".")[2].isdigit())]
+            *build.glob("c2-shim/told/*")]
 
 
 def size_of(paths: list[Path]) -> int:

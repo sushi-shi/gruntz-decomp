@@ -43,8 +43,8 @@ from a small DLL built out of the toolchain's own LIBCMT.LIB."""),
         'scripts/gruntz/graph/pch.py', ('AUTO', 'create_flags', 'use_flags'),
         """The compiler flags that make and use a precompiled header."""),
 }
-#: Shipped only when a unit has a row in the table: the front end that counts
-#: so many names more (docs/tooling/names-in-front.md).
+#: Shipped only when a function has a row in the table: the back end that is
+#: told its counts of names (docs/tooling/names-in-front.md).
 NAMES_IN_FRONT = 'config/exact/names-in-front.tsv'
 TOLD_COMPILER = ('scripts/gruntz/names_in_front/compiler.py',
                  'scripts/gruntzbuild/names_in_front.py')
@@ -151,14 +151,15 @@ def prelude_object(project, row):
 
 
 def told(files):
-    """{unit: the names more its compiler counts}; empty without a table."""
+    """{unit: {function: what its compiler is told}}; empty without a table."""
     if NAMES_IN_FRONT not in files:
         return {}
     from gruntz.names_in_front import table
     with tempfile.TemporaryDirectory() as temp:
         path = Path(temp) / 'names-in-front.tsv'
         path.write_bytes(files[NAMES_IN_FRONT])
-        return table.names(path)
+        return {unit: {name: list(count) for name, count in sorted(counts.items())}
+                for unit, counts in table.counts(table.read(path)).items()}
 
 
 def generate(files):

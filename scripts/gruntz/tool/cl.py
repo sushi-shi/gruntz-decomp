@@ -49,6 +49,25 @@ def repo_include_flags() -> list[str]:
     return [f"/I{winepath(d)}" for d in dirs]
 
 
+def command(src: Path | str, out: Path | str, flags: list[str], *,
+            extra_includes: list[Path] = ()) -> list[str]:
+    """What runs cl on one TU: with the clock and the TMP of CLOCK and TEMP."""
+    src, out = Path(src).resolve(), Path(out).resolve()
+    line = [winepath(era_tool("cl.exe")), *repo_include_flags(),
+            *[f"/I{winepath(d)}" for d in extra_includes],
+            *flags, f"/Fo{winepath(out)}", winepath(src)]
+    for word in line:
+        if re.search(r'[\s&|<>^"%]', word):
+            raise ToolError(f"cl cannot be told {word!r}: its line goes "
+                            "through cmd.exe, which would read it differently")
+    return clocked(["cmd", "/c", f"set TMP={TEMP}&&" + " ".join(line)])
+
+
+def clocked(argv: list[str]) -> list[str]:
+    """A Windows program under wine with its clock at CLOCK."""
+    return ["env", *(f"{k}={v}" for k, v in frozen_clock(CLOCK).items()), "wine", *argv]
+
+
 def compile(src: Path | str, out: Path | str, flags: list[str], *,
             extra_includes: list[Path] = (), timeout: float | None = None) -> str:
     """Compile one TU; return cl's output. Raises ToolError without an .obj."""
@@ -58,17 +77,9 @@ def compile(src: Path | str, out: Path | str, flags: list[str], *,
     out.parent.mkdir(parents=True, exist_ok=True)
     out.unlink(missing_ok=True)
 
-    line = [winepath(era_tool("cl.exe")), *repo_include_flags(),
-            *[f"/I{winepath(d)}" for d in extra_includes],
-            *flags, f"/Fo{winepath(out)}", winepath(src)]
-    for word in line:
-        if re.search(r'[\s&|<>^"%]', word):
-            raise ToolError(f"cl cannot be told {word!r}: its line goes "
-                            "through cmd.exe, which would read it differently")
     # Wine gives a program the TMP of the registry, whatever ours is, so a
     # shell sets it. A prefix's own setting may be anything.
-    argv = ["env", *(f"{k}={v}" for k, v in frozen_clock(CLOCK).items()),
-            "wine", "cmd", "/c", f"set TMP={TEMP}&&" + " ".join(line)]
+    argv = command(src, out, flags, extra_includes=extra_includes)
     boot()
     output, rc = run(argv, cwd=out.parent, timeout=timeout, success=out)
     if not out.exists():

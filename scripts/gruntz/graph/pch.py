@@ -24,12 +24,10 @@ behind the unit's own functions (docs/vc5/patterns/
 precompiled-header-inlines-are-emitted-last.md), and the image is part of the
 compiler's state for every function of the unit.
 
-cl refuses an image made with other code generation options, and a unit that
-is told a count of names (config/exact/names-in-front.tsv) needs an image
-whose names carry that count too. So there is one image per
-(project, flags profile, count): build/pch/<project>.<profile>[.<count>].pch.
-The ninja graph makes the ones the manifest needs; `ensure` makes any other
-on demand (a trial with another count), under a lock.
+cl refuses an image made with other code generation options, so there is one
+image per (project, flags profile): build/pch/<project>.<profile>.pch. The
+ninja graph makes the ones the manifest needs; `ensure` makes any other on
+demand, under a lock.
 
 Beside each image stands `<image>.made-from`, the digest of what it was made
 from (gruntz.graph.inputs). An image holds addresses and times, so its bytes
@@ -79,10 +77,9 @@ def check(manifest: dict) -> None:
                              f"(defined: {sorted(projects)})")
 
 
-def image(project: str, profile: str, told: int = 0) -> str:
+def image(project: str, profile: str) -> str:
     """Repo-relative path of one image."""
-    count = f".{told}" if told else ""
-    return f"{DIR}/{project}.{profile}{count}.pch"
+    return f"{DIR}/{project}.{profile}.pch"
 
 
 def create_flags(header: str, image_file: Path | str) -> list[str]:
@@ -113,7 +110,7 @@ def image_digest(image_file: Path | str) -> str | None:
 
 
 def create(source: Path | str, image_file: Path | str, header: str,
-           flags: list[str], *, names_in_front: int = 0) -> None:
+           flags: list[str]) -> None:
     """Precompile `header` through `source` into `image_file`.
 
     The image appears by one rename, so a unit compiled at the same moment
@@ -121,21 +118,19 @@ def create(source: Path | str, image_file: Path | str, header: str,
     """
     from gruntz.core import slots
     from gruntz.graph import inputs
-    from gruntz.names_in_front.compiler import flag
     from gruntz.tool import cl
 
     image_file = Path(image_file).resolve()
     image_file.parent.mkdir(parents=True, exist_ok=True)
     rel = inputs.relative(source)
     def digest() -> str | None:
-        return rel and inputs.image_key(rel, header, flags, names_in_front)
+        return rel and inputs.image_key(rel, header, flags)
     key, label = digest(), made_from(image_file)
     staged = image_file.with_name(f".{image_file.name}.{os.getpid():08d}")
     obj = staged.with_suffix(".obj")
     try:
         with slots.hold():
-            cl.compile(source, obj, [*flags, *flag(names_in_front),
-                                     *create_flags(header, staged)])
+            cl.compile(source, obj, [*flags, *create_flags(header, staged)])
         label.unlink(missing_ok=True)
         staged.replace(image_file)
         if key and digest() == key:
@@ -145,7 +140,7 @@ def create(source: Path | str, image_file: Path | str, header: str,
         obj.unlink(missing_ok=True)
 
 
-def for_unit(unit: str, *, names_in_front: int = 0) -> tuple[str, Path | None] | None:
+def for_unit(unit: str) -> tuple[str, Path | None] | None:
     """(header, image) that compiles `unit` as the build does, with the image
     made first when it is missing or older than what it is made from. None
     for a unit without `pch`; (AUTO, None) for a /YX unit, whose image
@@ -164,7 +159,7 @@ def for_unit(unit: str, *, names_in_front: int = 0) -> tuple[str, Path | None] |
     if project == AUTO:
         return AUTO, None
     row = table(load())[project]
-    image_file = REPO / image(project, spec["flags"], names_in_front)
+    image_file = REPO / image(project, spec["flags"])
     inputs = [REPO / row["source"],
               *(REPO / h for h in Scanner().headers(row["source"]))]
     newest = max(p.stat().st_mtime for p in inputs if p.exists())
@@ -173,13 +168,13 @@ def for_unit(unit: str, *, names_in_front: int = 0) -> tuple[str, Path | None] |
         fcntl.flock(lock, fcntl.LOCK_EX)
         if not image_file.is_file() or image_file.stat().st_mtime < newest:
             create(REPO / row["source"], image_file, row["header"],
-                   flag_profiles()[spec["flags"]], names_in_front=names_in_front)
+                   flag_profiles()[spec["flags"]])
     return row["header"], image_file
 
 
-def ensure(unit: str, *, names_in_front: int = 0) -> list[str]:
+def ensure(unit: str) -> list[str]:
     """`for_unit` as the `/Yu` flags; nothing for a unit without `pch`."""
-    found = for_unit(unit, names_in_front=names_in_front)
+    found = for_unit(unit)
     if found and found[0] == AUTO:
         # A fresh image per compile: one path per process, emptied first,
         # and what an earlier process left there is cleared after an hour.

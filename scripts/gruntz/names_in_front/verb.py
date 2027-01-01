@@ -1,79 +1,24 @@
 """gruntz.names_in_front.verb - the command: try the counts, write the table,
-check it, show what each function allows. See the package docstring."""
+check it, say what the counts do. See the package docstring."""
 
 from __future__ import annotations
 
 import argparse
 import sys
-from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from gruntz import names_in_front
 from gruntz.core.paths import REPO
-from gruntz.names_in_front import table
+from gruntz.names_in_front import search, table
+from gruntz.names_in_front.compiler import Count
 
 TAG = "[names-in-front]"
-#: Compiles at a time: one shared wineserver thrashes past about eight cl.exe.
+#: Compiles at a time: one shared wineserver thrashes past about eight.
 JOBS = 8
-#: So many trials between two saves of a unit's results.
-CHUNK = 64
 #: The lists of functions that fell with what stands in front of them.
 DROPS = ("docs/todos/state-drops.tsv", "docs/todos/syntactic-recovery.tsv")
-EVERY = list(range(table.PERIOD))
-
-
-def _trial(task: tuple[str, int]) -> table.Scores:
-    from gruntz.names_in_front import trial
-    return trial.scores(*task)
-
-
-class Search:
-    """The trials of units, kept in build/told/trial/<unit>.json as they are
-    made: a search that is stopped goes on from what it has, as long as the
-    unit's source, headers, flags and retail object are the same. The images
-    of the front end and of the precompiled headers that it made for its counts
-    are deleted when it ends: there can be 512 of each, 3 GB together."""
-
-    def __init__(self, jobs: int):
-        self.jobs = jobs
-        self.pool: ProcessPoolExecutor | None = None
-        self.counts: set[int] = set()
-
-    def __enter__(self) -> "Search":
-        return self
-
-    def __exit__(self, *_exc) -> None:
-        if self.pool is not None:
-            self.pool.shutdown(cancel_futures=True)
-        from gruntz.names_in_front import trial
-        trial.discard_images(self.counts)
-
-    def tried(self, unit: str, counts: list[int]) -> table.Found:
-        """The unit's scores with each of the counts."""
-        from gruntz.names_in_front import trial
-        key = trial.key(unit)
-        found = trial.saved(unit, key)
-        missing = [more for more in counts if more not in found]
-        self.counts.update(missing)
-        if missing and self.pool is None:
-            self.pool = ProcessPoolExecutor(self.jobs)
-        for start in range(0, len(missing), CHUNK):
-            chunk = missing[start:start + CHUNK]
-            for more, scores in zip(chunk, self.pool.map(_trial, [(unit, more) for more in chunk])):
-                found[more] = scores
-            trial.save(unit, key, found)
-        return {more: found[more] for more in counts}
-
-    def choice(self, unit: str, screen: bool) -> tuple[table.Choice, bool]:
-        """(the unit's choice, whether no function changes with the count).
-        With `screen` the 47 counts of the screen come first, and a unit that
-        does not move with them is not tried further."""
-        if screen:
-            found = self.tried(unit, table.SCREEN)
-            if not table.moves(found):
-                return table.Choice(found), True
-        found = self.tried(unit, EVERY)
-        return table.Choice(found), not table.moves(found)
+#: The lists round a score to four places.
+ROUNDED = 0.00006
 
 
 def manifest_units() -> dict[str, dict]:
@@ -81,28 +26,20 @@ def manifest_units() -> dict[str, dict]:
     return by_unit()
 
 
-def tellable(units: dict[str, dict]) -> set[str]:
-    from gruntz.names_in_front.trial import told_cplusplus
-    return {unit for unit, spec in units.items() if told_cplusplus(spec["source"])}
-
-
 def report_scores() -> dict[tuple[str, str], float]:
     from gruntz.verify import scores
     return scores.functions(scores.load())
 
 
-def open_units() -> list[str]:
-    """The units with a function below 100 by the last build's report."""
-    return sorted({unit for (unit, _name), pct in report_scores().items() if pct < table.EXACT})
+def addresses() -> dict[tuple[str, str], int]:
+    """(unit, function) -> retail address, for every scored function."""
+    from gruntz.verify.classify import scored_rvas
+    return {key: rva for key, rva in scored_rvas(report_scores()).items() if rva is not None}
 
 
 def asked_units(given: list[str]) -> list[str]:
     from gruntz.graph.verbs import resolve_units
-    asked = resolve_units(given)
-    if strangers := [unit for unit in asked if unit not in tellable(manifest_units())]:
-        raise SystemExit(f"{TAG} not C++ sources, so not compiled by c1xx.dll: "
-                         f"{' '.join(strangers)}")
-    return asked
+    return resolve_units(given)
 
 
 def listed(path: str) -> list[str]:
@@ -122,136 +59,182 @@ def chosen(text: str) -> list[int]:
         if not first.isdigit() or (dash and not last.isdigit()):
             raise ValueError(f"{part.strip()!r} is neither a count nor a range")
         numbers.update(range(int(first), int(last or first) + 1))
-    if not numbers:
-        raise ValueError(f"{text!r} holds no count")
     return sorted(numbers)
 
 
-def said(choice: table.Choice, still: bool) -> str:
+# --------------------------------------------------------------------------- #
+# what a search says
+# --------------------------------------------------------------------------- #
+def told_as(count: Count) -> str:
+    return " and ".join(part for part in (
+        f"{count.names} names in front" if count.names else "",
+        f"{count.made} made" if count.made else "") if part)
+
+
+def said(name: str, function: search.Function, row: table.Row | None) -> str:
+    """One line for one function."""
+    now = function.without()
+    if row:
+        return f"{now:.2f}, 100 with {told_as(row.count)}: {name}"
+    if len(function.scores) == 1:
+        return f"{now:.2f} with every count: {name}"
+    best, point = function.best()
+    return (f"{now:.2f}, never exact, at most {best:.2f}"
+            + (f" with {told_as(function.told(point))}" if any(point) else " (as it is)")
+            + f": {name}")
+
+
+def line(functions: dict[str, search.Function], rows: list[table.Row]) -> str:
     """One line for one unit."""
-    if choice.names is not None:
-        line = (f"{choice.names} names more, of {table.spelled(choice.fits)}: "
-                f"{len(choice.turns)} exact by it: {' '.join(choice.turns)}")
-        if choice.apart:
-            line += f"; want another count: {' '.join(choice.apart)}"
-        if choice.lowers:
-            line += f"; below 100 and lower than with 0: {' '.join(choice.lowers)}"
-        return line
-    if choice.blocked:
-        more, lost = next(iter(choice.blocked.items()))
-        return (f"no row: {' '.join(choice.apart)} would be exact with {more} and others, "
-                f"but each such count costs functions that are exact now, {more} costs {' '.join(lost)}")
-    return ("no function changes with the count" if still
-            else "functions change with the count, none turns exact")
+    turned = [row.function for row in rows]
+    move = [name for name, f in functions.items() if name not in turned and len(f.scores) > 1]
+    return (f"{len(functions)} function(s) below 100, {len(turned)} exact with a count, "
+            f"{len(move)} change and are never exact"
+            + (": " + " ".join(turned) if turned else ""))
 
 
+def rows_of(unit: str, functions: dict[str, search.Function], where: dict,
+            before: dict[str, table.Row]) -> list[table.Row]:
+    """The unit's rows. A row that still makes its function exact stays as it
+    is: one that was written again each time would say nothing new."""
+    made = []
+    for name, function in functions.items():
+        old = before.get(name)
+        if old and function.without() < table.EXACT and fits(function, old.count):
+            made.append(old._replace(without=function.without()))
+        elif new := search.row(where[unit, name], unit, name, function):
+            made.append(new)
+    return made
+
+
+def fits(function: search.Function, count: Count) -> bool:
+    """Whether a count was tried and made the function exact."""
+    point = tuple(told - own if told else 0 for told, own in zip(count, function.count))
+    return function.scores.get(function.points.get(point), 0.0) >= table.EXACT
+
+
+# --------------------------------------------------------------------------- #
+# the verbs
+# --------------------------------------------------------------------------- #
 def write(given: list[str], from_file: str | None, jobs: int) -> int:
     from gruntz.graph import verbs
-    units = manifest_units()
-    before = table.read(names_in_front.TABLE)
-    gone = sorted(before.keys() - units.keys())
-    named = asked_units([*given, *(listed(from_file) if from_file else [])])
-    asked = named or sorted((set(open_units()) | before.keys()) & tellable(units))
-    kept = [row for unit, row in before.items()
-            if named and unit not in asked and unit not in gone]
-    # Units named on the command line get every count. The tree, and a list
-    # in a file, go through the screen first.
-    screen = not given
-    print(f"{TAG} {len(asked)} unit(s), {'47 counts first, then ' if screen else ''}"
-          f"{table.PERIOD} counts each, {jobs} at a time", flush=True)
+    units, where = manifest_units(), addresses()
+    before = table.renewed(table.read(names_in_front.TABLE),
+                           {rva: key for key, rva in where.items()})
+    asked = asked_units([*given, *(listed(from_file) if from_file else [])]) or sorted(
+        {unit for (unit, _name), pct in report_scores().items() if pct < table.EXACT}
+        | {row.unit for row in before if row.unit in units})
+    kept = [row for row in before if row.unit not in asked and row.unit in units]
+    print(f"{TAG} {len(asked)} unit(s), {jobs} compiles at a time", flush=True)
     made = []
-    with Search(jobs) as search:
+    with search.Search(jobs) as tries:
         for number, unit in enumerate(asked, 1):
-            choice, still = search.choice(unit, screen and unit not in before)
-            print(f"{TAG} {number}/{len(asked)} {unit}: {said(choice, still)}", flush=True)
-            if choice.names is not None:
-                made.append(table.row(unit, choice))
+            functions = tries.unit(unit)
+            rows = rows_of(unit, functions, where,
+                           {row.function: row for row in before if row.unit == unit})
+            made += rows
+            print(f"{TAG} {number}/{len(asked)} {unit}: {line(functions, rows)}", flush=True)
     table.write(names_in_front.TABLE, [*kept, *made])
-    now = {row["unit"]: int(row["names"]) for row in made}
-    if away := [*gone, *(unit for unit in asked if unit in before and unit not in now)]:
-        print(f"{TAG} without a row now: {' '.join(away)}")
-    print(f"{TAG} {names_in_front.TABLE_REL}: {len(made) + len(kept)} unit(s), "
-          f"{sum(len(row['turns'].split()) for row in made)} function(s) turned; "
-          f"no count helps {len(asked) - len(made)} of the {len(asked)} tried")
-    changed = [unit for unit in asked
-               if now.get(unit, 0) != int(before.get(unit, {}).get("names", 0))]
+    print(f"{TAG} {names_in_front.TABLE_REL}: {len(kept) + len(made)} function(s) in "
+          f"{len({row.unit for row in [*kept, *made]})} unit(s), {len(made)} of them in the units tried")
+    now, was = table.counts([*kept, *made]), table.counts(before)
+    changed = [unit for unit in asked if now.get(unit) != was.get(unit)]
+    discard(now)
     if not changed:
         return 0
     verbs.configure_if_needed(force=True)
     return verbs.match_units(changed, jobs=None, verbose=False)
 
 
+def discard(told: dict[str, table.Counts]) -> None:
+    """Delete the told copies of the compiler that no row asks for."""
+    import shutil
+
+    from gruntz.core.paths import BUILD
+    from gruntz.names_in_front import compiler
+    from gruntz.names_in_front.trial import FOLDER
+    from gruntz.tool.wine import era_tool
+    wanted = {compiler.told(era_tool(compiler.BACK_END), era_tool(compiler.LIBRARY),
+                            BUILD / compiler.TOLD, counts).parent for counts in told.values()}
+    for folder in (BUILD / compiler.TOLD).iterdir() if (BUILD / compiler.TOLD).is_dir() else ():
+        if folder.is_dir() and folder != FOLDER and folder not in wanted:
+            shutil.rmtree(folder, ignore_errors=True)
+
+
 def check(jobs: int) -> int:
-    """Is every row right, and needed?"""
-    units = manifest_units()
-    rows = table.read(names_in_front.TABLE)
-    lines = []
-    with Search(jobs) as search:
-        for unit, row in rows.items():
-            if unit not in tellable(units):
-                lines.append(f"{unit}: stale, there is no such C++ unit")
-                continue
-            more = int(row["names"])
-            found = search.tried(unit, [0, more])
-            plain, with_count = found[0], found[more]
-            turns = sorted(table.exact(with_count) - table.exact(plain))
-            if not turns:
-                lines.append(f"{unit}: not needed, no function is exact only with {more}")
-            elif lost := sorted(table.exact(plain) - table.exact(with_count)):
-                lines.append(f"{unit}: {more} does not fit any more, it costs {' '.join(lost)}")
-            elif turns != row["turns"].split():
-                lines.append(f"{unit}: {more} turns {' '.join(turns)}, the row says {row['turns']}")
-    for line in lines:
-        print(f"{TAG} {line}")
-    print(f"{TAG} {len(rows)} unit(s) are told a count"
-          + ("; `gruntz names-in-front --write` makes the table again" if lines
+    """Is every row right, and needed, and does no other function change?"""
+    from gruntz.names_in_front import objects, trial
+    units, where = manifest_units(), addresses()
+    here = {rva: key for key, rva in where.items()}
+    rows, lines_ = table.read(names_in_front.TABLE), []
+    for unit in sorted({row.unit for row in rows}):
+        own = [row for row in rows if row.unit == unit]
+        if unit not in units:
+            lines_.append(f"{unit}: there is no such unit any more")
+            continue
+        told = table.counts(own)[unit]
+        with trial.front(unit) as front:
+            (plain, _out), (data, _out) = trial.compiled(front, {}), trial.compiled(front, told)
+            _codes, scores = trial.scored((front, told, []))
+            _codes, without = trial.scored((front, {}, []))
+        for row in own:
+            name = row.function
+            if name not in scores:
+                today = here.get(row.rva)
+                lines_.append(f"{unit}: {name} is "
+                              + (f"{today[1]} of {today[0]} now" if today else "gone"))
+            elif scores[name] < table.EXACT:
+                lines_.append(f"{unit}: {scores[name]:.2f} and not exact with {told_as(row.count)}: "
+                              f"{name}")
+            elif without[name] >= table.EXACT:
+                lines_.append(f"{unit}: not needed, exact without the row: {name}")
+        if others := [name for name in objects.differences(plain, data) if name not in told]:
+            lines_.append(f"{unit}: the rows change more than their functions: {' '.join(others)}")
+    for text in lines_:
+        print(f"{TAG} {text}")
+    print(f"{TAG} {len(rows)} function(s) are told a count"
+          + ("; `gruntz names-in-front --write UNIT` makes the rows of a unit again" if lines_
              else ", all of them right and needed" if rows else ""))
-    return int(bool(lines))
+    return int(bool(lines_))
 
 
 def show(given: list[str], jobs: int) -> int:
-    """Per function: the counts with which it is exact."""
-    with Search(jobs) as search:
+    """What the counts do to each function that is below 100 without a row."""
+    where = addresses()
+    with search.Search(jobs) as tries:
         for unit in asked_units(given):
-            found = search.tried(unit, EVERY)
-            choice = table.Choice(found)
-            print(f"{unit}: told {names_in_front.told(unit)} now. {said(choice, not table.moves(found))}")
-            for name in sorted(found[0]):
-                scores = [found[more].get(name, -1.0) for more in EVERY]
-                if len({round(score, 6) for score in scores}) == 1:
-                    continue
-                fits = [more for more in EVERY if scores[more] >= table.EXACT]
-                if fits:
-                    print(f"    exact with {table.spelled(fits)}: {name}")
-                else:
-                    print(f"    never exact, {min(scores):.2f} to {max(scores):.2f} "
-                          f"({scores[0]:.2f} with 0): {name}")
+            functions = tries.unit(unit)
+            rows = {name: search.row(where.get((unit, name), 0), unit, name, function)
+                    for name, function in functions.items()}
+            print(f"{unit}: {line(functions, [row for row in rows.values() if row])}")
+            for name, function in functions.items():
+                print(f"    {said(name, function, rows[name])}")
+                count, row = function.count, rows[name]
+                print(f"        in our unit {told_as(count)}"
+                      + (f"; exact with {table.spelled_run(row.names_fit)} names" if row and row.names_fit else "")
+                      + (f"; exact with {table.spelled_run(row.made_fit)} made" if row and row.made_fit else ""))
     return 0
 
 
-def show_counts(given: list[str], counts: list[int], jobs: int) -> int:
-    """Per function: its score with each of the chosen counts, 0 beside them."""
-    counts = sorted({0, *counts})
-    with Search(jobs) as search:
-        for unit in asked_units(given):
-            found = search.tried(unit, counts)
-            rows = {name: [found[more].get(name, -1.0) for more in counts]
-                    for name in sorted(found[0])}
-            moved = {name: scores for name, scores in rows.items()
-                     if max(scores) - min(scores) > table.EPS}
-            print(f"{unit}: told {names_in_front.told(unit)} now; with each count "
-                  + ", ".join(f"{more}: {len(table.exact(found[more]))} exact" for more in counts))
-            if not moved:
-                print("    no function changes between these counts")
-                continue
-            print("    " + " ".join(f"{more:>7}" for more in counts) + "  function")
-            for name, scores in sorted(moved.items(), key=lambda item: (min(item[1]), item[0])):
-                print("    " + " ".join(f"{score:7.2f}" for score in scores) + f"  {name}")
+def show_counts(given: list[str], more: list[int], jobs: int) -> int:
+    """Per function: its score with so many names more in front, and with so
+    many more made."""
+    more = sorted({0, *more})
+    for unit in asked_units(given):
+        with search.Search(jobs) as tries:
+            known = tries.unit(unit, {})
+            functions = tries.unit(unit, {name: [point for kind in function.kinds
+                                                 for point in search.line(kind, 0, more)]
+                                          for name, function in known.items()})
+        print(f"{unit}: with so many more than in our unit\n    "
+              + " ".join(f"{number:>7}" for number in more))
+        for name, function in functions.items():
+            for kind in function.kinds:
+                scores = [function.scores[function.points[point]]
+                          for point in search.line(kind, 0, more)]
+                print("    " + " ".join(f"{score:7.2f}" for score in scores)
+                      + f"  {Count._fields[kind]:<5} {name}")
     return 0
-
-
-#: The lists round a score to four places.
-ROUNDED = 0.00006
 
 
 def dropped(given: list[str]) -> tuple[dict[str, dict[str, float]], list[str]]:
@@ -284,42 +267,40 @@ def dropped(given: list[str]) -> tuple[dict[str, dict[str, float]], list[str]]:
     return rows, lost_rows
 
 
+def regained(function: search.Function | None, score: float) -> tuple[str, str]:
+    """(back | told | no, words): whether a count brings the lost score back.
+    A search leaves out a function that is exact without a row."""
+    if function is None or function.without() >= score - ROUNDED:
+        return "back", "back without a count"
+    nearest = [point for point, digest in function.points.items()
+               if function.scores[digest] >= score - ROUNDED]
+    if nearest:
+        point = function.settled() if score >= table.EXACT - ROUNDED else None
+        point = point or min(nearest, key=lambda p: (sum(p), p))
+        return "told", f"{score:.2f} again with {told_as(function.told(point))}"
+    best, point = function.best()
+    return "no", (f"lost {score:.2f}, {function.without():.2f} now, "
+                  + ("the same with every count" if len(function.scores) == 1 else
+                     f"at most {best:.2f} with a count"))
+
+
 def state_drops(given: list[str], jobs: int) -> int:
     """For each function of the two lists: the counts that bring it back to
     the score it lost. Writes nothing."""
-    (rows, strangers), units = dropped(given), tellable(manifest_units())
-    back = already = total = 0
-    with Search(jobs) as search:
+    rows, strangers = dropped(given)
+    tally = {"back": 0, "told": 0, "no": 0}
+    with search.Search(jobs) as tries:
         for number, (unit, lost) in enumerate(sorted(rows.items()), 1):
-            total += len(lost)
-            if unit not in units:
-                print(f"{TAG} {number}/{len(rows)} {unit}: not a C++ unit, {len(lost)} row(s) left")
-                continue
-            found = search.tried(unit, EVERY)
-            regained = {name: [more for more in EVERY
-                               if found[more].get(name, -1.0) >= score - ROUNDED]
-                        for name, score in lost.items()}
-            wanted = [fits for fits in regained.values() if fits and 0 not in fits]
-            together = [more for more in EVERY if all(more in fits for fits in regained.values())]
-            print(f"{TAG} {number}/{len(rows)} {unit}: {len(wanted)} of {len(lost)} back with a count"
-                  + (f", all rows of the unit with {table.spelled(together)}" if wanted else ""),
-                  flush=True)
-            for name, score in sorted(lost.items()):
-                scores = [found[more].get(name, -1.0) for more in EVERY]
-                if 0 in regained[name]:
-                    print(f"    back without a count, {scores[0]:.2f}: {name}")
-                    already += 1
-                elif regained[name]:
-                    print(f"    {score:.2f} again with {table.spelled(regained[name])}: {name}")
-                    back += 1
-                else:
-                    best = max(scores)
-                    print(f"    not with any count: lost {score:.2f}, {scores[0]:.2f} with 0, at most "
-                          f"{best:.2f} with {scores.index(best)}: {name}")
+            functions = tries.unit(unit)
+            found = {name: regained(functions.get(name), score) for name, score in lost.items()}
+            print(f"{TAG} {number}/{len(rows)} {unit}", flush=True)
+            for name, (verdict, words) in sorted(found.items(), key=lambda item: item[1][0]):
+                tally[verdict] += 1
+                print(f"    {words}: {name}")
     for row in strangers:
         print(f"{TAG} no unit has this function today: {row}")
-    print(f"{TAG} of {total} function(s) of {' and '.join(DROPS)}: {back} back with a count, "
-          f"{already} back without one, {total - back - already} with none"
+    print(f"{TAG} of {sum(tally.values())} function(s) of {' and '.join(DROPS)}: {tally['told']} "
+          f"back with a count, {tally['back']} back without one, {tally['no']} with none"
           + (f"; {len(strangers)} row(s) name a function that is gone" if strangers else ""))
     return 0
 
@@ -328,41 +309,44 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="gruntz names-in-front", description=names_in_front.__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("unit", nargs="*", help="unit stems or source paths")
-    parser.add_argument("--write", action="store_true",
-                        help=f"write {names_in_front.TABLE_REL}, then build the units whose count changed")
+    does = parser.add_mutually_exclusive_group()
+    does.add_argument("--write", action="store_true",
+                      help=f"write {names_in_front.TABLE_REL}, then build the units whose counts changed")
+    does.add_argument("--state-drops", action="store_true",
+                      help=f"which functions of {' and '.join(DROPS)} a count brings back to "
+                           "their lost score (of the named units, or of all); writes nothing")
+    does.add_argument("--counts", metavar="A,B,C", type=chosen,
+                      help="with units: each function's score with so many more than in our unit; "
+                           "`24-40` is a range")
+    does.add_argument("--findings", action="store_true",
+                      help="write docs/todos/names-in-front-findings.md from what the searches saved")
+    does.add_argument("--prove", action="store_true",
+                      help="with units: compare the told compiler with the plain one")
     parser.add_argument("--units-from", metavar="FILE",
                         help="with --write: the units of this file, one a line or several")
-    parser.add_argument("--state-drops", action="store_true",
-                        help=f"which functions of {' and '.join(DROPS)} a count brings back to "
-                             "their lost score (of the named units, or of all); writes nothing")
-    parser.add_argument("--counts", metavar="A,B,C",
-                        help="with units: try only these counts (and 0), `24-40` is a range; "
-                             "prints each moving function's score with every one")
     parser.add_argument("-j", "--jobs", type=int, default=JOBS, help=f"compiles at a time (default {JOBS})")
     args = parser.parse_args(sys.argv[1:] if argv is None else argv)
     if args.jobs < 1:
         parser.error("--jobs must be positive")
-    if args.write and args.state_drops:
-        parser.error("--state-drops writes nothing; it does not go with --write")
     if args.units_from and not args.write:
         parser.error("--units-from goes with --write")
-    counts = None
-    if args.counts is not None:
-        if not args.unit or args.write or args.state_drops:
-            parser.error("--counts goes with units, and with neither --write nor --state-drops")
-        try:
-            counts = chosen(args.counts)
-        except ValueError as e:
-            parser.error(f"--counts: {e}")
+    if (args.counts or args.prove) and not args.unit:
+        parser.error("--counts and --prove go with units")
     try:
-        if counts is not None:
-            return show_counts(args.unit, counts, args.jobs)
+        if args.counts:
+            return show_counts(args.unit, args.counts, args.jobs)
         if args.write:
             return write(args.unit, args.units_from, args.jobs)
         if args.state_drops:
             return state_drops(args.unit, args.jobs)
+        if args.findings:
+            from gruntz.names_in_front import findings
+            return findings.write()
+        if args.prove:
+            from gruntz.names_in_front import prove
+            return prove.main(asked_units(args.unit), args.jobs)
         return show(args.unit, args.jobs) if args.unit else check(args.jobs)
     except KeyboardInterrupt:
-        print(f"{TAG} stopped. The trials made so far are kept; the same command goes on from them",
+        print(f"{TAG} stopped. What was tried is kept; the same command goes on from there",
               file=sys.stderr)
         return 130

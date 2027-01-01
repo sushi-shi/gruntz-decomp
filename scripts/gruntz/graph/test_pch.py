@@ -13,10 +13,8 @@ class PrecompiledHeader(unittest.TestCase):
                  {"unit": "b", "source": "src/Lib/B.cpp", "flags": "cpp"}],
     }
 
-    def test_one_image_per_project_profile_and_count(self):
+    def test_one_image_per_project_and_profile(self):
         self.assertEqual(pch.image("game", "cpp-rtti"), "build/pch/game.cpp-rtti.pch")
-        self.assertEqual(pch.image("game", "cpp-rtti", 105),
-                         "build/pch/game.cpp-rtti.105.pch")
         self.assertNotEqual(pch.image("game", "cpp"), pch.image("game", "cpp-rtti"))
 
     def test_the_table(self):

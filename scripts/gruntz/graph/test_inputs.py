@@ -46,7 +46,7 @@ class Digests(unittest.TestCase):
         self.assertEqual(self.key(), before)
 
     def test_flags_count_and_image_count(self):
-        keys = {self.key(), self.key(flags=("/O2", "/GX")), self.key(told=3),
+        keys = {self.key(), self.key(flags=("/O2", "/GX")), self.key(told={"?f@@YAXXZ": (3, 0)}),
                 self.key(pch=("StdAfx.h", "aa")), self.key(pch=("StdAfx.h", "bb"))}
         self.assertEqual(len(keys), 5)
 

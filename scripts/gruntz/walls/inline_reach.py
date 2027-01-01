@@ -142,6 +142,7 @@ def need(site: dict, action: str) -> str:
 def reach(token: str, max_rules: int, width: int = 8, pair_width: int = 4) -> dict:
     from gruntz import graph
     from gruntz.compare.canonicalize import canonicalize_coff
+    from gruntz import names_in_front
     from gruntz.tool import ToolError, objdiff
     from gruntz.walls import inline_trace
     from gruntz.walls.diagnose import _locate
@@ -161,7 +162,8 @@ def reach(token: str, max_rules: int, width: int = 8, pair_width: int = 4) -> di
 
     def run(rules: list[str], tag: str) -> tuple[float, list[str], dict]:
         raw = work / f"{tag}.obj"
-        text = inline_trace.compile_traced(src, flags, raw, rules=rules)
+        text = inline_trace.compile_traced(src, flags, raw, rules=rules,
+                                           told=names_in_front.told(unit))
         root = next((r for r in inline_trace.parse(text)["roots"] if r["symbol"] == symbol), None)
         if root is None:
             raise SystemExit(f"inline-reach: the trace has no root {symbol}")

@@ -75,7 +75,7 @@ class Built(NamedTuple):
     work: Path
     given: str                 # the trial as it was written
     source: Path               # the file that cl was given
-    flags: list                # of the unit, without the told count and the pch
+    flags: list                # of the unit, without the told counts and the pch
     object: Path               # as cl wrote it
     pch: tuple | None = None   # (header, image) it was compiled from
     beside: tuple = ()         # folders of the source's quoted includes
@@ -115,7 +115,7 @@ def _searched_first(folder: Path | None):
             os.environ["CL"] = before
 
 
-def _image(unit: str, work: Path, files: dict, flags: list, told: int):
+def _image(unit: str, work: Path, files: dict, flags: list):
     """(header, image) for the unit: the build's, or one made here when a
     replaced header is part of it."""
     from gruntz.graph import pch
@@ -126,15 +126,14 @@ def _image(unit: str, work: Path, files: dict, flags: list, told: int):
         row = pch.table(load())[project]
         if files.keys() & {row["source"], *Scanner().headers(row["source"])}:
             image = work / "pch" / f"{project}.pch"
-            pch.create(REPO / row["source"], image, row["header"], flags,
-                       names_in_front=told)
+            pch.create(REPO / row["source"], image, row["header"], flags)
             return row["header"], image
-    return pch.for_unit(unit, names_in_front=told)
+    return pch.for_unit(unit)
 
 
 @contextmanager
 def built(unit: str, work: Path, *, source: Path | None = None,
-          names_in_front: int = 0, files: dict | None = None, given: str = ""):
+          told: dict | None = None, files: dict | None = None, given: str = ""):
     """`unit` compiled into `work`, which is removed afterwards.
 
     `source` replaces the unit's own file. It is compiled as `<work>/<the
@@ -166,8 +165,8 @@ def built(unit: str, work: Path, *, source: Path | None = None,
             shutil.copyfile(path, work / place)
         out = work / "base" / f"{unit}.obj"
         with _searched_first(work / "include" if files else None):
-            image = _image(unit, work, files, profile, names_in_front)
-            compile_unit(compiled, out, flags, names_in_front=names_in_front, pch=image)
+            image = _image(unit, work, files, profile)
+            compile_unit(compiled, out, flags, told=told, pch=image)
             yield Built(unit, work, given, compiled, flags, out, image, beside)
     finally:
         shutil.rmtree(work, ignore_errors=True)
@@ -198,9 +197,9 @@ def score(made: Built) -> dict[str, float]:
 
 
 def scores(unit: str, work: Path, *, source: Path | None = None,
-           names_in_front: int = 0) -> dict[str, float]:
+           told: dict | None = None) -> dict[str, float]:
     """Compile `unit` into `work` and score it."""
-    with built(unit, work, source=source, names_in_front=names_in_front) as made:
+    with built(unit, work, source=source, told=told) as made:
         return score(made)
 
 
@@ -220,7 +219,7 @@ def part_of(unit: str, one: Variant) -> tuple[Path | None, dict]:
 
 @contextmanager
 def tried(unit: str, one: Variant):
-    """The unit built with the trial's files, told the count the build tells
+    """The unit built with the trial's files, told the counts the build tells
     it, its functions joined to retail's."""
     from gruntz import names_in_front
     from gruntz.graph import trial_names
@@ -230,7 +229,7 @@ def tried(unit: str, one: Variant):
         raise ToolError(f"{unit} reads none of {', '.join(one.files)}")
     try:
         with built(unit, SCRATCH / f"{unit}.{os.getpid()}", source=source, files=headers,
-                   names_in_front=names_in_front.told(unit), given=one.given) as made:
+                   told=names_in_front.told(unit), given=one.given) as made:
             try:
                 made = made._replace(names=trial_names.names(made, one.files))
             except trial_names.Unreadable as error:

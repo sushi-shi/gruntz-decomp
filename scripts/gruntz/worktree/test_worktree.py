@@ -133,7 +133,7 @@ class Remove(Case):
 class Clean(Case):
     def test_trial_images_go_and_the_builds_own_stay(self):
         tree = self.create()
-        files = {"told/4711/c1xx.dll": False, "pch/gruntz.cpp-rtti.4711.pch": False,
+        files = {"told/4711/c2.exe": False, "c2-shim/told/4711/c2.exe": False,
                  "try/a.12/base/a.obj": False, "pch/gruntz.cpp-rtti.pch": True,
                  "objdiff/base/a.obj": True}
         for name in files:

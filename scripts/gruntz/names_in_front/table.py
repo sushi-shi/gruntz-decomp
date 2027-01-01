@@ -1,47 +1,61 @@
-"""gruntz.names_in_front.table - the table and the choice of a count. Pure.
+"""gruntz.names_in_front.table - the table and the choice of the counts. Pure.
 
-    unit      names  fits       turns
-    bitarray  207    80 to 335  ?realloc@zBitSet@@AAEHI@Z
+    rva       unit     names  names_fit       made  made_fit  without  function
+    0x162c50  plane    33488  33480 to 33495  -     -         99.9286  ?ActivateVisible...
 
-`names` is what the compiler is told for the unit, `fits` every count tried
-that turns the same functions, `turns` the functions that are exact with the
-count and not without it.
+One row tells the compiler one function's two counts: `names`, the key it gives
+the function's first own name, and `made`, the first key the back end gives a
+name it makes for the function (gruntz.names_in_front.compiler). `-` leaves a
+count as it is. Both are whole numbers and no differences, so a row goes on
+fitting when names come or go anywhere outside the function.
 """
 
 from __future__ import annotations
 
 from pathlib import Path
+from typing import NamedTuple
 
 from gruntz.core import tsv
+from gruntz.names_in_front.compiler import TEMPORARY, Count
 
-#: The counts tried are 0 to PERIOD - 1. Every function seen to turn exact
-#: does so in runs of 256 counts that come again 512 later, and whole objects
-#: repeat at 512 (docs/vc5/names-in-front.md); a few unfinished functions
-#: keep changing with larger counts, so "period" is the rule, not a law.
-PERIOD = 512
-#: When the whole tree is asked, a unit is first tried with these counts:
-#: every one below 16 and every 16th. A unit in which no function scores
-#: differently among them is not tried further.
-SCREEN = sorted({*range(16), *range(0, PERIOD, 16)})
-COLUMNS = ["unit", "names", "fits", "turns"]
+#: So many counts in a row show what the nine low bits of the keys do, and so
+#: many such windows what the other bits of the hash do
+#: (docs/vc5/names-in-front.md).
+PERIOD, WINDOWS = 512, 128
+#: A window is first tried with these of its counts: every one below 64 and
+#: every 8th. Code that only a few counts in between give is not seen.
+SCREEN = sorted({*range(64), *range(0, PERIOD, 8)})
+COLUMNS = ["rva", "unit", "names", "names_fit", "made", "made_fit", "without", "function"]
 BANNER = [
     "# GENERATED: `gruntz names-in-front --write` makes it again.",
-    "# What the compiler is told: it counts `names` names more in front of the",
-    "# unit. docs/tooling/names-in-front.md.",
-    f"# fits: every count below {PERIOD} that turns the same functions.",
-    "# turns: the functions that are exact with the count and not without it.",
+    "# What the compiler is told for one function, so that its code is retail's:",
+    "# names  so many names are counted in front of the function",
+    "# made   so many when the back end begins it, its own names included",
+    "# *_fit  the run of counts around it that do the same; - leaves the count as it is",
+    "# without  the function's score without the row. docs/tooling/names-in-front.md",
 ]
 #: Scores are objdiff percentages; two that differ by less are the same.
 EPS = 1e-6
 EXACT = 100.0
 
 Scores = dict[str, float]               # function -> fuzzy percent
-Found = dict[int, Scores]               # names more -> the unit's scores
+Run = tuple[int, int]                   # first and last of consecutive numbers
+Counts = dict[str, Count]               # function -> what it is told
 
 
-def runs(numbers: list[int]) -> list[tuple[int, int]]:
+class Row(NamedTuple):
+    rva: int
+    unit: str
+    function: str
+    count: Count
+    names_fit: Run | None
+    made_fit: Run | None
+    without: float
+
+
+def runs(numbers) -> list[Run]:
     """(first, last) of each run of consecutive numbers, ascending."""
-    found: list[tuple[int, int]] = []
+    found: list[Run] = []
     for number in sorted(set(numbers)):
         if found and found[-1][1] == number - 1:
             found[-1] = (found[-1][0], number)
@@ -50,148 +64,104 @@ def runs(numbers: list[int]) -> list[tuple[int, int]]:
     return found
 
 
-def spelled(numbers: list[int]) -> str:
+def spelled(numbers) -> str:
     """`3, 24 to 130`; `none` for no number."""
-    return ", ".join(f"{first} to {last}" if last > first else str(first)
-                     for first, last in runs(numbers)) or "none"
+    return ", ".join(spelled_run(run) for run in runs(numbers)) or "none"
 
 
-def parsed(text: str) -> list[int]:
-    """The numbers `spelled` wrote."""
-    numbers: list[int] = []
-    if text.strip() in ("", "none"):
-        return numbers
-    for part in text.split(","):
-        first, _, last = part.strip().partition(" to ")
-        numbers += range(int(first), int(last or first) + 1)
-    return numbers
+def spelled_run(run: Run | None) -> str:
+    if run is None:
+        return "-"
+    return f"{run[0]} to {run[1]}" if run[1] > run[0] else str(run[0])
 
 
-def longest(numbers: list[int]) -> tuple[int, int]:
+def parsed_run(text: str) -> Run | None:
+    if text == "-":
+        return None
+    first, _, last = text.partition(" to ")
+    return int(first), int(last or first)
+
+
+def longest(numbers) -> Run:
     """The longest run (the first of equally long ones)."""
     return max(runs(numbers), key=lambda run: (run[1] - run[0], -run[0]))
 
 
-def middle(numbers: list[int], quiet: frozenset[int] = frozenset()) -> int:
-    """The middle of the longest run: it still fits when a header gets a few
-    names more or fewer. Where some counts of that run are `quiet`, the one
-    of them nearest the middle."""
-    first, last = longest(numbers)
-    centre = (first + last) // 2
-    inside = [number for number in range(first, last + 1) if number in quiet]
-    return min(inside, key=lambda number: (abs(number - centre), number)) if inside else centre
+def around(number: int, numbers) -> Run:
+    """The run of `numbers` that holds `number`."""
+    return next(run for run in runs(numbers) if run[0] <= number <= run[1])
+
+
+def middle(run: Run) -> int:
+    return (run[0] + run[1]) // 2
 
 
 def exact(scores: Scores) -> frozenset[str]:
     return frozenset(name for name, pct in scores.items() if pct >= EXACT)
 
 
-def worse(now: Scores, before: Scores) -> list[str]:
-    """The functions that score lower in `now` than in `before`, or are gone."""
-    return sorted(name for name, pct in before.items()
-                  if now.get(name, -1.0) < pct - EPS)
-
-
-class Choice:
-    """What one unit's trials say.
-
-    A count FITS when every function that is exact with 0 is exact with it,
-    at least one more is, and no count keeping all of those turns more.
-
-    names     the count to tell, or None when no count fits
-    fits      the counts that fit and turn the same functions as `names`
-    turns     the functions exact with `names` and not with 0
-    lowers    the functions below 100 that score lower with `names` than
-              with 0: their code changes with the count too
-    never     below 100 with every count: something else is wrong with them
-    apart     exact with some count, but not with `names`: they want another
-              count than the chosen functions, so names are missing or
-              surplus between them in the source
-    blocked   {count: functions}: counts that turn a function exact but
-              cost one that is exact with 0, where no count fits
-    """
-
-    def __init__(self, found: Found):
-        if 0 not in found:
-            raise ValueError("the trials lack count 0, the plain source")
-        plain = found[0]
-        was = exact(plain)
-        ever = frozenset().union(*(exact(scores) for scores in found.values()))
-        self.never = sorted(set(plain) - ever)
-        gain = {more: exact(scores) - was for more, scores in found.items()
-                if exact(scores) - was}
-        good = {more: turned for more, turned in gain.items()
-                if was <= exact(found[more])}
-        self.names: int | None = None
-        self.fits: list[int] = []
-        self.turns: list[str] = []
-        self.lowers: list[str] = []
-        self.blocked: dict[int, list[str]] = {}
-        if good:
-            most = max(len(turned) for turned in good.values())
-            # Counts that turn equally many functions can turn other ones; a
-            # run is of counts that turn exactly the same set.
-            sets: dict[frozenset[str], list[int]] = {}
-            for more, turned in good.items():
-                if len(turned) == most:
-                    sets.setdefault(turned, []).append(more)
-            turned, self.fits = max(
-                sets.items(), key=lambda item: (longest(item[1])[1] - longest(item[1])[0],
-                                                len(item[1]), sorted(item[0])))
-            self.fits.sort()
-            quiet = frozenset(more for more in self.fits if not worse(found[more], plain))
-            self.names = middle(self.fits, quiet)
-            self.turns = sorted(turned)
-            self.lowers = worse(found[self.names], plain)
-        elif gain:
-            self.blocked = {more: sorted(was - exact(found[more])) for more in sorted(gain)}
-        self.apart = sorted(ever - was - set(self.turns))
-
-
-def moves(found: Found) -> bool:
-    """Does any function score differently with one of the counts tried?"""
-    first = next(iter(found.values()))
-    return any(scores != first for scores in found.values())
-
-
-def read(path: Path) -> dict[str, dict[str, str]]:
-    """unit -> its row. No table is no rows."""
+def read(path: Path) -> list[Row]:
+    """The rows. No table is no rows."""
     if not Path(path).is_file():
-        return {}
+        return []
     _banner, header, rows = tsv.read(path)
     if header != COLUMNS:
         raise ValueError(f"{path}: the columns are {header}, not {COLUMNS}")
-    table: dict[str, dict[str, str]] = {}
+    table, seen = [], set()
     for row in rows:
-        more = int(row["names"])
-        if not 0 < more < PERIOD:
-            raise ValueError(f"{path}: {row['unit']} is told {more} names; "
-                             f"a count is 1 to {PERIOD - 1}")
-        if row["unit"] in table:
-            raise ValueError(f"{path}: {row['unit']} has two rows")
-        table[row["unit"]] = row
+        count = Count(*(0 if row[kind] == "-" else int(row[kind]) for kind in Count._fields))
+        if not any(count) or not all(0 <= number < TEMPORARY for number in count):
+            raise ValueError(f"{path}: {row['function']} is told {row['names']} names and "
+                             f"{row['made']} made, which is nothing")
+        key = row["unit"], row["function"]
+        if key in seen:
+            raise ValueError(f"{path}: {row['function']} of {row['unit']} has two rows")
+        seen.add(key)
+        table.append(Row(tsv.rint(row["rva"]), *key, count, parsed_run(row["names_fit"]),
+                         parsed_run(row["made_fit"]), float(row["without"])))
     return table
 
 
-def names(path: Path) -> dict[str, int]:
-    """unit -> so many names more."""
-    return {unit: int(row["names"]) for unit, row in read(path).items()}
+def write(path: Path, rows: list[Row]) -> bool:
+    """The table by unit and address. Without rows it keeps its banner and
+    header: the file is an input of the build graph. True if it changed."""
+    return tsv.write(Path(path), BANNER, COLUMNS, [
+        {"rva": f"{row.rva:#08x}", "unit": row.unit, "function": row.function,
+         "names": str(row.count.names or "-"), "made": str(row.count.made or "-"),
+         "names_fit": spelled_run(row.names_fit), "made_fit": spelled_run(row.made_fit),
+         "without": f"{row.without:.4f}"}
+        for row in sorted(rows, key=lambda row: (row.unit, row.rva, row.function))])
 
 
-def write(path: Path, rows: list[dict[str, str]]) -> bool:
-    """The table, sorted by unit. Without rows it keeps its banner and header:
-    the file is an input of the build graph and stays. True if it changed."""
-    return tsv.write(Path(path), BANNER, COLUMNS, sorted(rows, key=lambda row: row["unit"]))
+def counts(rows: list[Row]) -> dict[str, Counts]:
+    """unit -> function -> what it is told."""
+    found: dict[str, Counts] = {}
+    for row in rows:
+        found.setdefault(row.unit, {})[row.function] = row.count
+    return found
 
 
-def row(unit: str, choice: Choice) -> dict[str, str]:
-    return {"unit": unit, "names": str(choice.names), "fits": spelled(choice.fits),
-            "turns": " ".join(choice.turns)}
+def told(told_counts: Counts) -> str:
+    """A unit's counts as one word of a command line: `33488:0=?f@@YAXXZ,...`.
+    No decorated name holds a comma or an equals sign."""
+    return ",".join(f"{count.names}:{count.made}={name}"
+                    for name, count in sorted(told_counts.items()))
 
 
-def by_table(row: dict[str, str], scores: Scores) -> tuple[list[str], list[str]]:
-    """A row's `turns` split by the unit's scores now: (exact, so only by the
-    table; no longer exact, so the row wants writing again)."""
-    turns = row["turns"].split()
-    held = [name for name in turns if scores.get(name, 0.0) >= EXACT]
-    return held, [name for name in turns if name not in held]
+def parsed(text: str) -> Counts:
+    """The counts `told` wrote."""
+    found = {}
+    for part in filter(None, text.split(",")):
+        numbers, _, name = part.partition("=")
+        names, _, made = numbers.partition(":")
+        if not name or not names.isdigit() or not made.isdigit():
+            raise ValueError(f"{part!r} is not NAMES:MADE=FUNCTION")
+        found[name] = Count(int(names), int(made))
+    return found
+
+
+def renewed(rows: list[Row], present: dict[int, tuple[str, str]]) -> list[Row]:
+    """The rows under the unit and the name that hold each address today
+    (`present`), so that a renamed or moved function keeps its counts."""
+    return [row._replace(**dict(zip(("unit", "function"), present.get(row.rva, row[1:3]))))
+            for row in rows]

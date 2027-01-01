@@ -725,23 +725,22 @@ def try_flags(units: list[str], drop: list[str], add: list[str], *,
     # changed profile gets images of its own.
     made = {}
     for unit in units:
-        name, told = header_of(unit), names_in_front.told(unit)
-        key = (name, by_unit[unit]["flags"], told)
+        name = header_of(unit)
+        key = (name, by_unit[unit]["flags"])
         if name in (None, images.AUTO) or key in made:
             continue
         row = images.table(manifest.load())[name]
-        made[key] = (row["header"], work / "pch" / f"{name}.{key[1]}.{told}.pch")
-        images.create(REPO / row["source"], made[key][1], row["header"], changed(unit),
-                      names_in_front=told)
+        made[key] = (row["header"], work / "pch" / f"{name}.{key[1]}.pch")
+        images.create(REPO / row["source"], made[key][1], row["header"], changed(unit))
 
     def one(unit):
-        name, told = header_of(unit), names_in_front.told(unit)
+        name = header_of(unit)
         flags = changed(unit) + names_in_front.cl_flags(unit)
         if name == images.AUTO:
             (work / "pch").mkdir(exist_ok=True)
             image = (images.AUTO, work / "pch" / f"{unit}.auto.pch")
         else:
-            image = made.get((name, by_unit[unit]["flags"], told))
+            image = made.get((name, by_unit[unit]["flags"]))
         if image:
             flags += images.use_flags(*image)
         try:

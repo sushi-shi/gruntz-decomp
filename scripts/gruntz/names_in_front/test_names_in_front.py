@@ -1,9 +1,9 @@
-"""The pure logic of gruntz names-in-front: runs, the choice of a count, the
-table round trip, the patch of the front end."""
+"""The pure logic of gruntz names-in-front: the patch of the back end, the
+table, what a search tries next and what it tells."""
 
 from __future__ import annotations
 
-import hashlib
+import os
 import struct
 import tempfile
 import unittest
@@ -11,282 +11,376 @@ from pathlib import Path
 from unittest import mock
 
 from gruntz import names_in_front
-from gruntz.names_in_front import compiler, table, trial, verb
+from gruntz.names_in_front import compiler, findings, objects, prove, search, table, trial, verb
+from gruntz.names_in_front.compiler import Count
+from gruntz.names_in_front.search import FAR, Function
+
+OURS = Count(40000, 50000)
 
 
-def found(exact_with: dict[str, set[int]], counts: int = 64,
-          other: dict[str, dict[int, float]] | None = None) -> table.Found:
-    """Trials in which each function is exact with the given counts and 99
-    otherwise; `other` gives unfinished functions their score per count."""
-    out: table.Found = {}
-    for more in range(counts):
-        scores = {name: 100.0 if more in fits else 99.0 for name, fits in exact_with.items()}
-        for name, by_count in (other or {}).items():
-            scores[name] = by_count.get(more, 90.0)
-        out[more] = scores
-    return out
+def tried(code, count: Count = OURS, exact=(), score=99.0) -> Function:
+    """A function searched to the end. `code(names, made)` is its code; the
+    codes in `exact` are retail's."""
+    function = Function(count, {(0, 0): code(0, 0)})
+    for _round in range(20):
+        points = function.wanted()
+        for point in points:
+            function.points[point] = code(*point)
+        unscored = function.unscored()
+        for digest in unscored:
+            function.scores[digest] = 100.0 if digest in exact else score
+        if not points and not unscored:
+            return function
+    raise AssertionError("the search does not end")
 
 
 class Runs(unittest.TestCase):
-    def test_runs_and_spelling_round_trip(self):
+    def test_runs_and_spelling(self):
         numbers = [3, 24, 25, 26, 40, 41]
         self.assertEqual(table.runs(numbers), [(3, 3), (24, 26), (40, 41)])
         self.assertEqual(table.spelled(numbers), "3, 24 to 26, 40 to 41")
-        self.assertEqual(table.parsed(table.spelled(numbers)), numbers)
         self.assertEqual(table.spelled([]), "none")
-        self.assertEqual(table.parsed("none"), [])
+        for run in ((3, 3), (24, 26), None):
+            self.assertEqual(table.parsed_run(table.spelled_run(run)), run)
 
-    def test_middle_of_the_longest_run(self):
-        self.assertEqual(table.middle([1, 2, 10, 11, 12, 13, 14, 30]), 12)
-        self.assertEqual(table.middle([5]), 5)
-        # of two equally long runs the first
-        self.assertEqual(table.middle([1, 2, 3, 7, 8, 9]), 2)
+    def test_longest_and_around(self):
+        self.assertEqual(table.longest([1, 2, 10, 11, 12, 13, 14, 30]), (10, 14))
+        self.assertEqual(table.longest([1, 2, 3, 7, 8, 9]), (1, 3))      # the first of equals
+        self.assertEqual(table.around(8, [1, 2, 3, 7, 8, 9]), (7, 9))
 
-    def test_middle_prefers_a_quiet_count_of_the_same_run(self):
-        numbers = list(range(10, 21))
-        self.assertEqual(table.middle(numbers, frozenset({11, 17, 40})), 17)
-        self.assertEqual(table.middle(numbers, frozenset({40})), 15)
-
-
-class Choosing(unittest.TestCase):
-    def test_no_function_turns(self):
-        choice = table.Choice(found({"f": set(range(64)), "g": set()}))
-        self.assertIsNone(choice.names)
-        self.assertEqual(choice.never, ["g"])
-        self.assertEqual(choice.apart, [])
-
-    def test_one_function_turns(self):
-        choice = table.Choice(found({"kept": set(range(64)), "f": set(range(24, 50))}))
-        self.assertEqual((choice.names, choice.turns), (36, ["f"]))
-        self.assertEqual(choice.fits, list(range(24, 50)))
-        self.assertEqual(table.row("unit", choice),
-                         {"unit": "unit", "names": "36", "fits": "24 to 49", "turns": "f"})
-
-    def test_a_count_must_keep_what_is_exact_without_it(self):
-        choice = table.Choice(found({"kept": set(range(30)), "f": set(range(24, 50))}))
-        self.assertEqual(choice.fits, list(range(24, 30)))
-        self.assertEqual(choice.names, 26)
-
-    def test_no_count_keeps_everything(self):
-        choice = table.Choice(found({"kept": set(range(20)), "f": set(range(24, 50))}))
-        self.assertIsNone(choice.names)
-        self.assertEqual(choice.blocked[24], ["kept"])
-        self.assertEqual(choice.apart, ["f"])
-
-    def test_the_count_that_turns_most(self):
-        choice = table.Choice(found({"f": set(range(10, 40)), "g": set(range(30, 60))}))
-        self.assertEqual((choice.fits, choice.turns), (list(range(30, 40)), ["f", "g"]))
-        self.assertEqual(choice.apart, [])
-
-    def test_functions_that_want_different_counts(self):
-        choice = table.Choice(found({"f": set(range(10, 30)), "g": set(range(40, 45))}))
-        self.assertEqual((choice.names, choice.turns), (19, ["f"]))
-        self.assertEqual(choice.apart, ["g"])
-
-    def test_an_unfinished_function_that_dips_moves_the_count_inside_the_run(self):
-        dips = {more: 85.0 for more in range(64) if more % 2 == 0}
-        choice = table.Choice(found({"f": set(range(24, 50))}, other={"u": {**dips, 0: 90.0}}))
-        self.assertEqual(choice.fits, list(range(24, 50)))
-        self.assertEqual((choice.names, choice.lowers), (35, []))
-        all_dip = {more: 85.0 for more in range(1, 64)}
-        choice = table.Choice(found({"f": set(range(24, 50))}, other={"u": all_dip}))
-        self.assertEqual((choice.names, choice.lowers), (36, ["u"]))
-
-    def test_trials_need_the_plain_source(self):
-        with self.assertRaises(ValueError):
-            table.Choice({3: {"f": 100.0}})
-
-    def test_moves(self):
-        self.assertFalse(table.moves({0: {"f": 99.0}, 1: {"f": 99.0}}))
-        self.assertTrue(table.moves({0: {"f": 99.0}, 1: {"f": 99.5}}))
-
-    def test_the_screen_holds_the_short_cycle_and_every_sixteenth(self):
-        self.assertEqual(table.SCREEN[:17], list(range(17)))
-        self.assertIn(table.PERIOD - 16, table.SCREEN)
-        self.assertEqual(len(table.SCREEN), 16 + table.PERIOD // 16 - 1)
-
-
-class Table(unittest.TestCase):
-    def test_round_trip(self):
-        with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "exact" / "names-in-front.tsv"
-            self.assertEqual(table.read(path), {})
-            rows = [{"unit": "zeta", "names": "7", "fits": "5 to 9", "turns": "?f@@YAXXZ"},
-                    {"unit": "alpha", "names": "200", "fits": "100 to 300", "turns": "?g@@YAXXZ ?h@@YAXXZ"}]
-            self.assertTrue(table.write(path, rows))
-            self.assertFalse(table.write(path, rows))
-            self.assertEqual(list(table.read(path)), ["alpha", "zeta"])
-            self.assertEqual(table.names(path), {"alpha": 200, "zeta": 7})
-            self.assertEqual(table.read(path)["alpha"]["turns"].split(), ["?g@@YAXXZ", "?h@@YAXXZ"])
-            self.assertTrue(table.write(path, []))
-            self.assertEqual(table.read(path), {})
-            self.assertEqual(table.names(path), {})
-            self.assertIn("\t".join(table.COLUMNS), path.read_text())
-
-    def test_a_count_outside_the_range_is_refused(self):
-        with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "t.tsv"
-            for bad in ("0", str(table.PERIOD)):
-                path.write_text("\t".join(table.COLUMNS) + f"\nunit\t{bad}\tnone\tf\n")
-                with self.assertRaises(ValueError):
-                    table.read(path)
-
-    def test_by_table(self):
-        row = {"unit": "u", "names": "7", "fits": "7", "turns": "f g"}
-        self.assertEqual(table.by_table(row, {"f": 100.0, "g": 99.2, "h": 100.0}), (["f"], ["g"]))
-
-    def test_what_match_and_build_say(self):
-        with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "names-in-front.tsv"
-            table.write(path, [{"unit": "u", "names": "7", "fits": "7", "turns": "f g"}])
-            with mock.patch.object(names_in_front, "TABLE", path):
-                scores = {("u", "f"): 100.0, ("u", "g"): 99.0, ("v", "f"): 50.0}
-                said = names_in_front.lines(["u", "v"], scores)
-                self.assertEqual(list(said), ["u"])
-                self.assertIn("1 function(s) exact only by the table: f", said["u"][0])
-                self.assertIn("no longer exact with 7: g", said["u"][1])
-                self.assertEqual(names_in_front.lines(["v"], scores), {})
-                self.assertIn("1 unit(s) are told a count; 1 function(s)",
-                              names_in_front.summary(scores)[0])
+    def test_the_screen_holds_the_short_cycles_and_every_eighth(self):
+        self.assertEqual(table.SCREEN[:65], list(range(65)))
+        self.assertEqual(len(table.SCREEN), 120)
 
 
 class Searching(unittest.TestCase):
-    """What is saved of a search, and how it goes on."""
+    def test_a_function_that_no_count_changes_ends_with_the_first_step(self):
+        function = tried(lambda names, made: "a")
+        self.assertEqual(len(function.points), 2 * len([*table.SCREEN, *FAR]) - 1)
+        self.assertIsNone(function.settled())
+        self.assertIsNone(search.row(1, "unit", "f", function))
+        self.assertEqual(function.best(), (99.0, (0, 0)))
 
-    class Pool:
-        """Stands in for the process pool: counts what it is asked for."""
+    def test_names_in_front(self):
+        function = tried(lambda names, made: "b" if 24 <= names % 256 < 152 else "a", exact="b")
+        row = search.row(0x1000, "unit", "f", function)
+        self.assertEqual(row.count, Count(40000 + (24 + 151) // 2, 0))
+        self.assertEqual((row.names_fit, row.made_fit), ((40024, 40151), None))
+        self.assertEqual(row.without, 99.0)
 
-        def __init__(self):
-            self.asked: list[tuple[str, int]] = []
+    def test_made_names(self):
+        function = tried(lambda names, made: "b" if made >= 400 else "a", exact="b")
+        row = search.row(0x1000, "unit", "f", function)
+        self.assertEqual((row.count, row.made_fit), (Count(0, 50455), (50400, 50511)))
 
-        def map(self, _function, tasks):
-            self.asked += tasks
-            return [{"f": 100.0 if more >= 3 else 99.0} for _unit, more in tasks]
+    def test_every_count_is_tried_only_of_a_kind_that_changes_it(self):
+        function = tried(lambda names, made: str(names % 512 // 300))
+        self.assertEqual(len([p for p in function.points if p[1] == 0 and p[0] < 512]), 512)
+        self.assertEqual(len([p for p in function.points if 0 < p[1] < 512]),
+                         len(table.SCREEN) - 1)
 
-        def shutdown(self, **_kwargs):
-            pass
+    def test_another_window(self):
+        def code(names, made):          # past 5,000 the low bits choose as well
+            return "b" if names >= 5000 and 100 <= names % 512 < 200 else "c" \
+                if names >= 5000 else "d" if 100 <= names % 512 < 200 else "a"
+        function = tried(code, exact="b")
+        row = search.row(1, "unit", "f", function)
+        self.assertEqual(row.count, Count(40000 + 10 * 512 + (100 + 199) // 2, 0))
+        self.assertEqual(row.names_fit, (45220, 45319))
 
-    def test_saved_trials_belong_to_their_key(self):
-        with tempfile.TemporaryDirectory() as directory, \
-                mock.patch.object(trial, "TRIAL", Path(directory) / "trial"):
-            self.assertEqual(trial.saved("u", "k"), {})
-            trial.save("u", "k", {7: {"f": 99.5}, 0: {"f": 99.0}})
-            self.assertEqual(trial.saved("u", "k"), {0: {"f": 99.0}, 7: {"f": 99.5}})
-            self.assertEqual(trial.saved("u", "another source"), {})
-            (Path(directory) / "trial" / "u.json").write_text("{ torn")
-            self.assertEqual(trial.saved("u", "k"), {})
+    def test_a_function_exact_with_one_count_pins_the_other_that_moves_it_too(self):
+        def code(names, made):
+            return ("n" if names >= 256 else "-") + ("m" if 100 <= made < 200 else "-")
+        function = tried(code, exact=["n-"])
+        row = search.row(1, "unit", "f", function)
+        self.assertEqual(row.count, Count(40000 + (256 + 511) // 2, 50000))
+        self.assertEqual(row.made_fit, (50000, 50099))
 
-    def test_a_search_goes_on_from_what_is_saved(self):
-        with tempfile.TemporaryDirectory() as directory, \
-                mock.patch.object(trial, "TRIAL", Path(directory) / "trial"), \
-                mock.patch.object(trial, "key", lambda unit: "k"), \
-                mock.patch.object(verb, "CHUNK", 2):
-            search = verb.Search(4)
-            search.pool = pool = self.Pool()
-            self.assertEqual(search.tried("u", [0, 1, 2]), {0: {"f": 99.0}, 1: {"f": 99.0}, 2: {"f": 99.0}})
-            self.assertEqual(pool.asked, [("u", 0), ("u", 1), ("u", 2)])
-            self.assertEqual(sorted(trial.saved("u", "k")), [0, 1, 2])
-            again = verb.Search(4)
-            again.pool = second = self.Pool()
-            found = again.tried("u", [0, 1, 2, 3, 4])
-            self.assertEqual(second.asked, [("u", 3), ("u", 4)])
-            self.assertEqual(found[4], {"f": 100.0})
+    def test_both_counts(self):
+        def code(names, made):
+            return ("n" if 64 <= names < 128 else "-") + ("m" if 100 <= made < 200 else "-")
+        function = tried(code, exact=["nm"])
+        row = search.row(1, "unit", "f", function)
+        self.assertEqual(row.count, Count(40000 + (64 + 127) // 2, 50000 + (100 + 199) // 2))
+        self.assertEqual((row.names_fit, row.made_fit), ((40064, 40127), (50100, 50199)))
 
-    def test_a_unit_that_does_not_move_in_the_screen_is_not_tried_further(self):
-        with tempfile.TemporaryDirectory() as directory, \
-                mock.patch.object(trial, "TRIAL", Path(directory) / "trial"), \
-                mock.patch.object(trial, "key", lambda unit: "k"):
-            search = verb.Search(4)
-            search.pool = pool = self.Pool()
-            pool.map = lambda _function, tasks: [{"f": 99.0} for _task in tasks]
-            choice, still = search.choice("u", screen=True)
-            self.assertTrue(still)
-            self.assertIsNone(choice.names)
-            self.assertEqual(len(trial.saved("u", "k")), len(table.SCREEN))
+    def test_a_count_is_told_only_where_it_was_seen_exact(self):
+        def code(names, made):          # what fits of one depends on the other
+            return "b" if 10 <= names < 40 and (made < 5 or made >= names) else "a"
+        function = tried(code, exact="b")
+        point = function.settled()
+        self.assertEqual(code(*point), "b")
+        row = search.row(1, "unit", "f", function)
+        for names in range(row.names_fit[0], row.names_fit[1] + 1):
+            self.assertEqual(code(names - 40000, point[1]), "b")
+        for made in range(row.made_fit[0], row.made_fit[1] + 1):
+            self.assertEqual(code(point[0], made - 50000), "b")
 
-    def test_the_images_of_a_search_go_with_it(self):
+    def test_a_function_without_a_name_of_its_own_has_no_count_in_front(self):
+        function = tried(lambda names, made: "b" if made >= 256 else "a", Count(0, 50000), "b")
+        self.assertFalse([point for point in function.points if point[0]])
+        self.assertEqual(search.row(1, "unit", "f", function).count.names, 0)
+
+    def test_a_better_score_is_no_row(self):
+        function = tried(lambda names, made: "b" if names >= 256 else "a")
+        function.scores["b"] = 99.9
+        self.assertIsNone(search.row(1, "unit", "f", function))
+        self.assertEqual(function.best(), (99.9, (256, 0)))
+        self.assertEqual(verb.said("f", function, None),
+                         "99.00, never exact, at most 99.90 with 40256 names in front and "
+                         "50000 made: f")
+
+    def test_what_is_saved_comes_back(self):
+        function = tried(lambda names, made: "b" if names >= 256 else "a", exact="b")
+        with mock.patch.object(trial, "save") as save:
+            search.Search._save("unit", "key", {"f": function})
+        data = save.call_args.args[1]
+        self.assertEqual(search.loaded(data, "key"), {"f": function})
+        self.assertIsNone(search.loaded(data, "another"))
+        self.assertIsNone(search.loaded(None, "key"))
+
+    def test_one_compile_tries_one_point_of_each_function(self):
+        class Pool:
+            def map(self, work, tasks):
+                seen.extend(tasks)
+                return [work(task) for task in tasks]
+        seen, search_ = [], search.Search(1)
+        search_.pool = Pool()
+        functions = {"f": Function(OURS, {(0, 0): "a"}), "g": Function(OURS, {(0, 0): "a"})}
+        with mock.patch.object(trial, "digests",
+                               lambda task: {name: str(count) for name, count in task[1].items()}):
+            search_._try(None, functions, {"f": [(1, 0), (2, 0)], "g": [(0, 7)]})
+        self.assertEqual([task[1] for task in seen],
+                         [{"f": Count(40001, 50000), "g": Count(40000, 50007)},
+                          {"f": Count(40002, 50000)}])
+        self.assertEqual(functions["g"].points[0, 7], str(Count(40000, 50007)))
+
+
+class Table(unittest.TestCase):
+    ROWS = [table.Row(0x2000, "zeta", "?f@@YAXXZ", Count(7, 0), (5, 9), None, 99.5),
+            table.Row(0x1000, "alpha", "?g@@YAXXZ", Count(200, 300), (100, 300), (300, 300), 40.0)]
+
+    def test_round_trip(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            made = [root / "build/told/3/c1xx.dll", root / "build/told/7/c1xx.dll",
-                    root / "build/pch/game.cpp.3.pch", root / "build/pch/game.cpp.7.pch",
-                    root / "build/pch/game.cpp.pch", root / "build/told/9/c1xx.dll",
-                    root / "build/told/trial/u.json"]
-            for path in made:
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_bytes(b"image")
-            told = root / "names-in-front.tsv"
-            table.write(told, [{"unit": "u", "names": "7", "fits": "7", "turns": "f"}])
-            with mock.patch.object(trial, "REPO", root), \
-                    mock.patch.object(trial, "BUILD", root / "build"), \
-                    mock.patch.object(trial, "TRIAL", root / "build/told/trial"), \
-                    mock.patch.object(trial, "key", lambda unit: "k"), \
-                    mock.patch.object(names_in_front, "TABLE", told):
-                with verb.Search(4) as search:
-                    search.pool = self.Pool()
-                    search.tried("v", [0, 3, 7])
-            self.assertEqual([path.exists() for path in made],
-                             [False, True, False, True, True, True, True])
+            path = Path(directory) / "exact" / "names-in-front.tsv"
+            self.assertEqual(table.read(path), [])
+            self.assertTrue(table.write(path, self.ROWS))
+            self.assertFalse(table.write(path, self.ROWS[::-1]))
+            self.assertEqual(table.read(path), self.ROWS[::-1])
+            self.assertEqual(table.counts(table.read(path)),
+                             {"alpha": {"?g@@YAXXZ": Count(200, 300)},
+                              "zeta": {"?f@@YAXXZ": Count(7, 0)}})
+            self.assertTrue(table.write(path, []))
+            self.assertEqual(table.read(path), [])
 
-    def test_chosen_counts(self):
-        self.assertEqual(verb.chosen("5, 0,24-26"), [0, 5, 24, 25, 26])
-        for bad in ("", "a", "3-", "-3"):
+    def test_a_row_tells_something_once(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "table.tsv"
+            table.write(path, [self.ROWS[0]._replace(count=Count(0, 0))])
+            with self.assertRaisesRegex(ValueError, "is nothing"):
+                table.read(path)
+            table.write(path, [self.ROWS[0]] * 2)
+            with self.assertRaisesRegex(ValueError, "two rows"):
+                table.read(path)
+
+    def test_the_word_of_the_command_line(self):
+        counts = table.counts(self.ROWS)["alpha"]
+        self.assertEqual(table.told(counts), "200:300=?g@@YAXXZ")
+        self.assertEqual(table.parsed(table.told(counts)), counts)
+        self.assertEqual(table.parsed(""), {})
+        for wrong in ("200=?f@@YAXXZ", "200:x=?f@@YAXXZ", "200:3"):
             with self.assertRaises(ValueError):
-                verb.chosen(bad)
+                table.parsed(wrong)
 
-    def test_units_from_a_file(self):
-        with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "units.txt"
-            path.write_text("# the first batch\nbutemgr basehash\n\ngruntbehavior  # large\n")
-            self.assertEqual(verb.listed(str(path)), ["butemgr", "basehash", "gruntbehavior"])
-            with self.assertRaises(SystemExit):
-                verb.listed(str(Path(directory) / "missing.txt"))
-
-    def test_one_line_for_a_unit(self):
-        turned = table.Choice(found({"f": set(range(24, 50)), "g": {3}}))
-        self.assertEqual(verb.said(turned, False),
-                         "36 names more, of 24 to 49: 1 exact by it: f; want another count: g")
-        nothing = table.Choice(found({"f": set()}))
-        self.assertEqual(verb.said(nothing, True), "no function changes with the count")
-        self.assertEqual(verb.said(nothing, False), "functions change with the count, none turns exact")
-        blocked = table.Choice(found({"kept": set(range(20)), "f": set(range(24, 50))}))
-        self.assertIn("24 costs kept", verb.said(blocked, False))
+    def test_a_renamed_or_moved_function_keeps_its_row(self):
+        new = table.renewed(self.ROWS, {0x2000: ("eta", "?h@@YAXXZ")})
+        self.assertEqual([(row.unit, row.function, row.count) for row in new],
+                         [("eta", "?h@@YAXXZ", Count(7, 0)), ("alpha", "?g@@YAXXZ", Count(200, 300))])
 
 
-class FirstPass(unittest.TestCase):
-    def stock(self) -> bytes:
-        data = bytearray(compiler.NEXT + 64)
-        struct.pack_into("<I", data, compiler.NEXT, compiler.FIRST)
+class Lines(unittest.TestCase):
+    def test_what_match_and_build_say(self):
+        scores = {("zeta", "?f@@YAXXZ"): 100.0, ("alpha", "?g@@YAXXZ"): 98.0}
+        with mock.patch.object(table, "read", return_value=Table.ROWS):
+            self.assertEqual(names_in_front.lines(["zeta"], scores), {
+                "zeta": [f"1 function(s) exact only by {names_in_front.TABLE_REL}: ?f@@YAXXZ"]})
+            said = names_in_front.summary(scores)
+        self.assertEqual(said[0], "[names-in-front] 1 function(s) of 2 unit(s) are exact only by "
+                                  f"{names_in_front.TABLE_REL}")
+        self.assertIn("has a row and is not exact: ?g@@YAXXZ", said[1])
+
+    def test_a_row_that_still_fits_stays_as_it_is(self):
+        function = tried(lambda names, made: "b" if 24 <= names < 152 else "a", exact="b")
+        old = table.Row(0x1000, "unit", "f", Count(40030, 0), (40024, 40151), None, 98.0)
+        where = {("unit", "f"): 0x1000}
+        self.assertEqual(verb.rows_of("unit", {"f": function}, where, {"f": old}),
+                         [old._replace(without=99.0)])
+        gone = old._replace(count=Count(40200, 0))
+        self.assertEqual(verb.rows_of("unit", {"f": function}, where, {"f": gone})[0].count,
+                         Count(40087, 0))
+
+    def test_lost_scores(self):
+        function = tried(lambda names, made: "b" if names >= 256 else "a", exact="b")
+        self.assertEqual(verb.regained(function, 100.0)[0], "told")
+        self.assertEqual(verb.regained(function, 99.0)[0], "back")
+        self.assertEqual(verb.regained(None, 100.0)[0], "back")
+        still = tried(lambda names, made: "a")
+        self.assertEqual(verb.regained(still, 100.0),
+                         ("no", "lost 100.00, 99.00 now, the same with every count"))
+
+    def test_the_findings_hold_each_function_once(self):
+        exact = tried(lambda names, made: "b" if names >= 256 else "a", exact="b")
+        moves = tried(lambda names, made: str(names % 512 // 300))
+        still = tried(lambda names, made: "a")
+        row = search.row(0x1000, "u", "?exact", exact)
+        text = findings.text({"u": {"?exact": exact, "?moves": moves, "?still": still}}, [row],
+                             {"u": {"?exact": 100.0, "?still": 100.0}}, [])
+        self.assertIn("3 functions in 1 units: 1 exact with a count, 1 change and are never "
+                      "exact, 1 do not change.", text)
+        for name in ("?exact", "?still"):
+            self.assertEqual(text.count(f"`{name}`"), 2)
+        self.assertEqual(text.count("`?moves`"), 1)
+
+    def test_counts_of_the_command_line(self):
+        self.assertEqual(verb.chosen("0,24-26,256"), [0, 24, 25, 26, 256])
+        for wrong in ("", "a", "3-", "-3"):
+            with self.assertRaises(ValueError):
+                verb.chosen(wrong)
+
+
+class BackEnd(unittest.TestCase):
+    """The patch, on a program of the same shape with the same code at the
+    patched places."""
+
+    @classmethod
+    def stock(cls) -> bytes:
+        size = 0x60000
+        data = bytearray(0x400 + size)
+        struct.pack_into("<2s58xI", data, 0, b"MZ", 0x80)
+        struct.pack_into("<4sHHIIIHH", data, 0x80, b"PE\0\0", 0x14C, 1, 0, 0, 0, 224, 0)
+        struct.pack_into("<II", data, 0x98 + 32, 0x1000, 0x200)
+        struct.pack_into("<II", data, 0x98 + 56, 0x1000 + size, 0x400)
+        struct.pack_into("<8sIIII", data, 0x98 + 224, b".text", size, 0x1000, size, 0x400)
+        for place, old, _on in compiler.HOOKS.values():
+            at = place - compiler.IMAGE_BASE - 0x1000 + 0x400
+            data[at:at + len(old) // 2] = bytes.fromhex(old)
         return bytes(data)
 
-    def test_only_the_counter_changes(self):
+    def patched(self, counts, log=False):
+        import hashlib
         stock = self.stock()
         with mock.patch.object(compiler, "SHA256", hashlib.sha256(stock).hexdigest()):
-            told = compiler.first_pass(stock, 37)
-            self.assertEqual(struct.unpack_from("<I", told, compiler.NEXT)[0], compiler.FIRST + 37)
-            self.assertEqual([i for i, (a, b) in enumerate(zip(stock, told)) if a != b], [compiler.NEXT])
-            self.assertEqual(compiler.first_pass(stock, 0), stock)
-            with self.assertRaises(ValueError):
-                compiler.first_pass(stock, -1)
+            return stock, compiler.back_end(stock, counts, log)
 
-    def test_another_file_is_refused(self):
-        with self.assertRaises(ValueError):
-            compiler.first_pass(self.stock(), 1)
+    def test_only_the_hooked_places_and_the_headers_change(self):
+        stock, made = self.patched({"?f@@YAXXZ": Count(3, 4)})
+        places = {at + k for place, old, _on in compiler.HOOKS.values()
+                  for at in [place - compiler.IMAGE_BASE - 0x1000 + 0x400]
+                  for k in range(len(old) // 2)}
+        changed = {at for at, (a, b) in enumerate(zip(stock, made)) if a != b}
+        self.assertTrue({at for at in changed if at >= 0x400} <= places)
+        self.assertEqual(struct.unpack_from("<H", made, 0x86)[0], 2)
+        name, size, rva, raw, at = struct.unpack_from("<8sIIII", made, 0x98 + 224 + 40)
+        self.assertEqual((name, rva, raw), (b".told\0\0\0", 0x61000, len(made) - at))
+        self.assertIn(b"?f@@YAXXZ\0", made[at:at + size])
 
-    def test_the_copy_is_made_once_and_made_again_if_it_differs(self):
-        stock = self.stock()
-        with tempfile.TemporaryDirectory() as directory, \
-                mock.patch.object(compiler, "SHA256", hashlib.sha256(stock).hexdigest()):
-            source = Path(directory) / "c1xx.dll"
-            source.write_bytes(stock)
-            place = compiler.told(source, Path(directory) / "told", 5)
-            self.assertEqual(place, Path(directory) / "told" / "5" / "c1xx.dll")
-            self.assertEqual(place.read_bytes(), compiler.first_pass(stock, 5))
-            place.write_bytes(b"other")
-            self.assertEqual(compiler.told(source, Path(directory) / "told", 5).read_bytes(),
-                             compiler.first_pass(stock, 5))
+    def test_each_hook_jumps_into_the_section_and_back_behind_itself(self):
+        _stock, made = self.patched({})
+        base = 0x461000
+        labels = compiler._section(base, {}, False)[1]
+        for name, (place, _old, on) in compiler.HOOKS.items():
+            at = place - compiler.IMAGE_BASE - 0x1000 + 0x400
+            self.assertEqual(made[at], 0xE9)
+            self.assertEqual(place + 5 + struct.unpack_from("<i", made, at + 1)[0], labels[name])
+            self.assertEqual(labels[f"{name}_on"], on)
 
-    def test_no_count_adds_no_flag(self):
-        self.assertEqual(compiler.flag(0), [])
+    def test_the_little_assembler(self):
+        code, labels = compiler.assembled("a: 90 eb >b  # words\n e9 >>a b: a1 =there", 0x1000,
+                                          {"there": 0x42})
+        self.assertEqual(code.hex(), "90" "eb05" "e9f8ffffff" "a142000000")
+        self.assertEqual(labels["b"], 0x1008)
+
+    def test_another_program_or_a_wrong_count_is_refused(self):
+        with self.assertRaisesRegex(ValueError, "not the one of Visual C"):
+            compiler.back_end(self.stock(), {})
+        with self.assertRaisesRegex(ValueError, "no counts"):
+            self.patched({"?f@@YAXXZ": Count(compiler.TEMPORARY, 0)})
+
+    def test_no_row_no_flag(self):
+        self.assertEqual(compiler.flag({}), [])
+
+    def test_one_copy_for_the_same_counts(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as directory:
+            folder, stock = Path(directory), Path(directory) / "c2.exe"
+            stock.write_bytes(self.stock())
+            (folder / "lib.dll").write_bytes(b"library")
+            with mock.patch.object(compiler, "SHA256", hashlib.sha256(self.stock()).hexdigest()):
+                one = compiler.told(stock, folder / "lib.dll", folder / "told", {"?f": Count(1, 0)})
+                before = one.stat().st_mtime_ns
+                self.assertEqual(compiler.told(stock, folder / "lib.dll", folder / "told",
+                                               {"?f": Count(1, 0)}), one)
+                other = compiler.told(stock, folder / "lib.dll", folder / "told", {"?f": Count(2, 0)})
+            self.assertEqual(one.stat().st_mtime_ns, before)
+            self.assertNotEqual(one.parent, other.parent)
+            self.assertEqual(one.with_name(compiler.LIBRARY).read_bytes(), b"library")
+
+
+class Reading(unittest.TestCase):
+    def test_the_log(self):
+        found = trial.logged("A.cpp\r\n33000 41000 ?f@@YAXXZ\r\n4128768 41002 _$E3\r\n")
+        self.assertEqual(found, {"?f@@YAXXZ": Count(33000, 41000), "_$E3": Count(0, 41002)})
+
+    def test_private_names_lose_their_numbers(self):
+        self.assertEqual(objects.masked("$L72240"), "$L")
+        self.assertEqual(objects.masked("_x$S123"), "_x$S")
+        for name in ("_$E12", "?f@@YAXXZ", "$L"):
+            self.assertEqual(objects.masked(name), name)
+
+    def test_names_come_in_front_of_the_label(self):
+        text = "#include <A.h>\n\nRVA(0x00001000, 0x10)\nint f() {\n"
+        at = prove.definition(text, 0x1000)
+        self.assertEqual(at, 2)
+        self.assertEqual(prove.with_names(text, at, 2).split("\n")[2:5],
+                         ["typedef int NameInFront0;", "typedef int NameInFront1;",
+                          "RVA(0x00001000, 0x10)"])
+        self.assertIsNone(prove.definition(text, 0x2000))
+
+
+SAMPLE = """
+struct Node { int x, y, z; };
+extern Node *root;
+extern int g(int);
+int plain(Node *v) { return root->x + g(v->y) + v->z; }
+int sample(Node *v, Node *w) { return v->x * w->y + root->z + (w->x ^ v->z); }
+"""
+
+
+@unittest.skipUnless(os.environ.get("MSVC_DIR"), "requires the pinned VC5 environment")
+class Compiled(unittest.TestCase):
+    def test_a_copy_that_is_told_nothing_or_another_function_changes_nothing(self):
+        from gruntz.tool import cl
+        from gruntz.tool.wine import era_tool, winepath
+        from gruntz.graph.cc import stabilise
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            source = folder / "sample.cpp"
+            source.write_text(SAMPLE)
+
+            def made(counts):
+                copy = compiler.told(era_tool("c2.exe"), era_tool("mspdb50.dll"), folder, counts)
+                return compile_([f"/B2{winepath(copy)}"])
+
+            def compile_(flags):
+                out = folder / "sample.obj"
+                cl.compile(source, out, ["/nologo", "/c", "/O2", "/MT", *flags])
+                return stabilise(out.read_bytes())
+            plain = compile_([])
+            self.assertEqual(made({}), plain)
+            self.assertEqual(made({"?nobody@@YAXXZ": Count(5, 6)}), plain)
+            for count in (200, 300, 400, 500):
+                found = objects.differences(plain, made({"?sample@@YAHPAUNode@@0@Z": Count(count)}))
+                self.assertIn(found, ([], ["?sample@@YAHPAUNode@@0@Z"]))
 
 
 if __name__ == "__main__":

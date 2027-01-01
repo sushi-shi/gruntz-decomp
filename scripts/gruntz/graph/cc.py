@@ -1,7 +1,7 @@
 """gruntz.graph.cc - the `cl` edge driver: compile, stabilise, write-if-changed.
 
     python3 -m gruntz.graph.cc --out <obj> --src <src> [--unit U]
-                               [--names-in-front N] -- <cl flags>
+                               [--told COUNTS] -- <cl flags>
 
 gruntz.tool.cl runs the compiler (and already owns the wine plumbing: the
 persistent wineserver, the temp-FILE capture and process-group kill that keep
@@ -148,13 +148,13 @@ def install(new: bytes, out: Path) -> bool:
 
 
 def compile_unit(src: Path | str, out: Path | str, flags: list[str], *,
-                 names_in_front: int = 0,
+                 told: dict | None = None,
                  pch: tuple[str, Path | str] | None = None) -> bool:
     """Compile one TU into `out`. Returns True when the object changed.
 
-    `names_in_front` is the unit's count from config/exact/names-in-front.tsv:
-    the front end is then a copy that numbers the unit's names that much
-    higher (gruntz.names_in_front.compiler). 0 adds nothing to the command.
+    `told` is the unit's {function: counts} of config/exact/names-in-front.tsv:
+    the back end is then a copy that is told them (gruntz.names_in_front).
+    Without any nothing is added to the command.
 
     `pch` is (header, image): the unit starts from its project's precompiled
     header (gruntz.graph.pch). None adds nothing to the command.
@@ -175,7 +175,7 @@ def compile_unit(src: Path | str, out: Path | str, flags: list[str], *,
             used = (header, "" if header == AUTO else image_digest(image))
             if used[1] is None:
                 return None             # an image nobody signed: not shared
-        return inputs.object_key(src, flags, told=names_in_front, pch=used)
+        return inputs.object_key(src, flags, told=told, pch=used)
 
     def done(data: bytes, key: str | None) -> bool:
         changed = install(data, out)
@@ -204,7 +204,7 @@ def compile_unit(src: Path | str, out: Path | str, flags: list[str], *,
             use = use_flags(header, scratch / (out.stem + ".pch")
                             if header == AUTO else image)
         with slots.hold():
-            cl.compile(src, staged, [*flags, *flag(names_in_front), *use])
+            cl.compile(src, staged, [*flags, *flag(told or {}), *use])
         data = stabilise(staged.read_bytes())
         if key and coff_defect(data) is None and digest() == key:
             store.put("object", key, data)
@@ -217,15 +217,17 @@ def compile_unit(src: Path | str, out: Path | str, flags: list[str], *,
 
 def main(argv: list[str] | None = None) -> int:
     import argparse
+
+    from gruntz.names_in_front.table import parsed
     ap = argparse.ArgumentParser(
         prog="gruntz.graph.cc", description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True)
     ap.add_argument("--src", required=True)
     ap.add_argument("--unit", help="manifest unit name (diagnostics only)")
-    ap.add_argument("--names-in-front", type=int, default=0, metavar="N",
-                    help="compile with the front end that counts N names "
-                         "more (config/exact/names-in-front.tsv)")
+    ap.add_argument("--told", type=parsed, default={}, metavar="COUNTS",
+                    help="NAMES:MADE=FUNCTION,...: compile with a back end that "
+                         "is told these counts (config/exact/names-in-front.tsv)")
     ap.add_argument("--pch-header", metavar="NAME",
                     help="the precompiled header as the sources spell it")
     ap.add_argument("--pch-use", metavar="IMAGE",
@@ -243,15 +245,13 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if a.pch_create:
             from gruntz.graph import pch
-            pch.create(a.src, a.out, a.pch_header, flags,
-                       names_in_front=a.names_in_front)
+            pch.create(a.src, a.out, a.pch_header, flags)
             return 0
         found = (a.pch_header, a.pch_use) if a.pch_use else None
         if a.pch_auto:
             from gruntz.graph.pch import AUTO
             found = (AUTO, None)
-        compile_unit(a.src, a.out, flags, names_in_front=a.names_in_front,
-                     pch=found)
+        compile_unit(a.src, a.out, flags, told=a.told, pch=found)
     except ToolError as e:
         print(f"[cl] {a.unit or a.src}: {e}", file=sys.stderr)
         return 1

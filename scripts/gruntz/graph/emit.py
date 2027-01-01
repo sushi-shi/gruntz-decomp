@@ -57,6 +57,7 @@ possible failure, and a delinker swap gave `ninja: no work to do`.
 from __future__ import annotations
 
 import os
+import shlex
 import sys
 from pathlib import Path
 
@@ -108,7 +109,7 @@ TOOL_MODS = _mods("tool/__init__.py", "tool/wine.py", "core/paths.py")
 DIGEST_MODS = _mods("graph/inputs.py", "graph/scan.py")
 CL_MODS = _mods("graph/cc.py", "tool/cl.py") + DIGEST_MODS + TOOL_MODS
 #: What a unit with a row in the names-in-front table is compiled by, beyond
-#: CL_MODS: the module that makes the told copy of the front end.
+#: CL_MODS: the module that makes the told copy of the back end.
 TOLD_MODS = _mods("names_in_front/compiler.py")
 #: What a unit that starts from a precompiled header is compiled by.
 PCH_MODS = _mods("graph/pch.py")
@@ -148,7 +149,8 @@ VERIFY_BASELINES = [
 FINGERPRINTS = "build/gen/func_fingerprints.tsv"
 VERIFY_STAMP = "build/objdiff/.verify.stamp"
 CONFIGURE_MODS = _mods("graph/", "manifest.py", "core/paths.py",
-                       "names_in_front/__init__.py", "names_in_front/table.py")
+                       "names_in_front/__init__.py", "names_in_front/table.py",
+                       "names_in_front/compiler.py")
 
 
 # --------------------------------------------------------------------------- #
@@ -383,7 +385,7 @@ def emit(out: Path | None = None) -> tuple[int, int]:
     pch_rows = pch.table(manifest)
     pch_headers = {name: scan.headers(row["source"]) for name, row in pch_rows.items()}
     base_objs = [e[0] for e in cl_edges]
-    told = names_in_front_table.names(REPO / NAMES_IN_FRONT)
+    told = names_in_front_table.counts(names_in_front_table.read(REPO / NAMES_IN_FRONT))
     headers_by_unit = {e[4]: e[2] for e in cl_edges}
 
     with out.open("w", encoding="utf-8") as f:
@@ -428,33 +430,29 @@ def emit(out: Path | None = None) -> tuple[int, int]:
                command="$py -m gruntz.graph.cc --out $out --src $in "
                        "--unit $unit -- $cflags",
                description="cl $unit", pool="wine", restat=True)
-        # A unit with a row in the names-in-front table has a rule of its own,
-        # so every other unit keeps the command line it always had. The count
-        # stands ON the command line: when the table is written again, ninja
-        # reruns exactly the edges whose count moved.
+        # What the functions of a unit are told stands ON its command line:
+        # when the names-in-front table is written again, ninja reruns exactly
+        # the edges whose counts moved. `$telling` is empty without a row.
         w.rule("cl_told",
                command="$py -m gruntz.graph.cc --out $out --src $in "
-                       "--unit $unit --names-in-front $told -- $cflags",
-               description="cl $unit (told $told names in front)",
-               pool="wine", restat=True)
+                       "--unit $unit $telling -- $cflags",
+               description="cl $unit (told counts)", pool="wine", restat=True)
         # A unit of a project with a precompiled header starts from the
-        # project's image: one per (project, flags profile, told count), each
-        # made by one `pch` edge that every such unit depends on.
+        # project's image: one per (project, flags profile), each made by one
+        # `pch` edge that every such unit depends on.
         w.rule("pch",
                command="$py -m gruntz.graph.cc --out $out --src $in "
-                       "--pch-create --pch-header $pch_header "
-                       "--names-in-front $told -- $cflags",
+                       "--pch-create --pch-header $pch_header -- $cflags",
                description="cl /Yc $pch_header ($out)", pool="wine")
         w.rule("cl_pch",
                command="$py -m gruntz.graph.cc --out $out --src $in "
-                       "--unit $unit --names-in-front $told "
-                       "--pch-header $pch_header --pch-use $pch -- $cflags",
+                       "--unit $unit --pch-header $pch_header --pch-use $pch "
+                       "$telling -- $cflags",
                description="cl $unit (/Yu $pch_header)",
                pool="wine", restat=True)
         w.rule("cl_yx",
                command="$py -m gruntz.graph.cc --out $out --src $in "
-                       "--unit $unit --names-in-front $told --pch-auto "
-                       "-- $cflags",
+                       "--unit $unit --pch-auto $telling -- $cflags",
                description="cl $unit (/YX)", pool="wine", restat=True)
         w.newline()
         images: dict[str, tuple] = {}
@@ -464,30 +462,28 @@ def emit(out: Path | None = None) -> tuple[int, int]:
                 variables["cflags"] = " ".join(cflags)
             implicit = headers + CL_MODS + [graph.TOOLCHAIN_ID]
             if unit in told:
-                variables["told"] = str(told[unit])
+                variables["telling"] = "--told " + ninja_syntax.escape(
+                    shlex.quote(names_in_front_table.told(told[unit])))
                 implicit = implicit + TOLD_MODS
             rule = "cl_told" if unit in told else "cl"
             if unit in pch_of and pch_of[unit][0] == pch.AUTO:
-                variables["told"] = str(told.get(unit, 0))
                 implicit = implicit + PCH_MODS
                 rule = "cl_yx"
             elif unit in pch_of:
                 project, profile = pch_of[unit]
-                image = pch.image(project, profile, told.get(unit, 0))
-                images[image] = (project, cflags, told.get(unit, 0))
-                variables.update(pch=image, told=str(told.get(unit, 0)),
-                                 pch_header=pch_rows[project]["header"])
+                image = pch.image(project, profile)
+                images[image] = (project, cflags)
+                variables.update(pch=image, pch_header=pch_rows[project]["header"])
                 implicit = implicit + [image] + PCH_MODS
                 rule = "cl_pch"
             w.build(obj, rule, inputs=src,
                     implicit=implicit, variables=variables)
-        for image, (project, cflags, count) in sorted(images.items()):
+        for image, (project, cflags) in sorted(images.items()):
             row = pch_rows[project]
             w.build(image, "pch", inputs=row["source"],
                     implicit=(pch_headers[project] + CL_MODS + PCH_MODS
-                              + (TOLD_MODS if count else [])
                               + [graph.TOOLCHAIN_ID]),
-                    variables={"pch_header": row["header"], "told": str(count),
+                    variables={"pch_header": row["header"],
                                "cflags": " ".join(cflags)})
         w.newline()
 

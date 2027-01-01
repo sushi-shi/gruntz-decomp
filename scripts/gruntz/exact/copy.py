@@ -25,6 +25,7 @@ EXTERNAL, STATIC, LABEL, WEAK = 2, 3, 6, 105
 CODE, UNINITIALIZED, COMDAT = 0x20, 0x80, 0x1000
 ASSOCIATIVE = 5
 ABSOLUTE = 6                    # a relocation with a whole address
+RELOCATION = 10                 # the length of a record
 
 
 @dataclass

@@ -79,15 +79,17 @@ def shared_fingerprint(project):
 
 
 def compiler_flags(unit):
-    """The unit's flags, and the front end it asks for (`names_in_front`)."""
+    """The unit's flags, and the back end that its functions ask for: for each
+    in `names_in_front` the counts of names it is told."""
     if not unit.get('names_in_front'):
         return unit['flags']
     from gruntzbuild import names_in_front
-    return [*unit['flags'], *names_in_front.flag(unit['names_in_front'])]
+    return [*unit['flags'], *names_in_front.flag(
+        {name: names_in_front.Count(*count) for name, count in unit['names_in_front'].items()})]
 
 
 def header_images(project, directory):
-    """{(header project, flags, names): (row, unit, image, object)}: one
+    """{(header project, flags): (row, unit, image, object)}: one
     precompiled header for each set of flags its units are compiled with. The
     object of the first is the one the link line names."""
     images = {}
@@ -104,13 +106,13 @@ def header_images(project, directory):
 
 
 def image_key(unit):
-    return (unit.get('pch'), tuple(unit['flags']), unit.get('names_in_front', 0))
+    return unit.get('pch'), tuple(unit['flags'])
 
 
 def precompile(image, shared):
     row, unit, path, obj = image
     stamp = path.with_suffix('.sha256')
-    flags = compiler_flags(unit)
+    flags = unit['flags']
     expected = hashlib.sha256(shared + json.dumps([row, flags]).encode()).hexdigest()
     if path.is_file() and obj.is_file() and stamp.is_file() and stamp.read_text() == expected:
         return
@@ -159,7 +161,7 @@ def compile_all(project, build, jobs, given=None):
     images = header_images(project, headers)
     units, compiled = project['units'], 0
     for unit in units:
-        compiler_flags(unit)    # makes its front end, before two threads want the same one
+        compiler_flags(unit)    # makes its back end, before two threads want the same one
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         for done in [pool.submit(precompile, image, shared) for image in images.values()]:
             done.result()

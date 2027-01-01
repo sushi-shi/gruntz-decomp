@@ -2,10 +2,11 @@
 
 Each result of a compiler gets one digest of everything that decides it:
 
-    image     a project's precompiled header: the closure of its source, the
-              flags, the told count
-    object    the closure of the unit's source, the flags, the told count, the
-              image's digest, and how cl is told the checkout's own path
+    image     a project's precompiled header: the closure of its source and
+              the flags
+    object    the closure of the unit's source, the flags, the counts its
+              functions are told, the image's digest, and how cl is told the
+              checkout's own path
     fragment  the closure, the compilation-database flags and the tools of
               the label extraction
 
@@ -118,16 +119,16 @@ def toolchain() -> tuple:
     return tuple(out)
 
 
-def image_key(source: str, header: str, flags: list[str], told: int = 0,
+def image_key(source: str, header: str, flags: list[str],
               inputs: Inputs | None = None) -> str:
     """The digest of a project's precompiled header."""
     from gruntz.tool.wine import winepath
     inputs = inputs or Inputs()
     return store.key("image", tools(CL_TOOLS), toolchain(), winepath(REPO),
-                     header, flags, told, inputs.closure(source))
+                     header, flags, inputs.closure(source))
 
 
-def object_key(source: Path | str, flags: list[str], *, told: int = 0,
+def object_key(source: Path | str, flags: list[str], *, told: dict | None = None,
                pch: tuple[str, str] | None = None,
                inputs: Inputs | None = None) -> str | None:
     """The digest of a unit's object, or None for a source outside the tree.
@@ -140,7 +141,8 @@ def object_key(source: Path | str, flags: list[str], *, told: int = 0,
         return None
     inputs = inputs or Inputs()
     return store.key("object", tools(CL_TOOLS), toolchain(), winepath(REPO),
-                     winepath(REPO / rel), flags, told, pch, inputs.closure(rel))
+                     winepath(REPO / rel), flags, sorted((told or {}).items()), pch,
+                     inputs.closure(rel))
 
 
 def fragment_key(unit: str, source: str, flags: list[str] | None,
@@ -201,20 +203,21 @@ def expected(repo: Path = REPO) -> dict[Path, str]:
     inputs = Inputs(repo)
     data = manifest.load()
     profiles, projects = data["flags"], pch.table(data)
-    told = names_in_front.names(repo / TABLE_REL)
+    told = names_in_front.counts(names_in_front.read(repo / TABLE_REL))
     db = clang.compdb()
     out = {}
     for unit in data["unit"]:
         name, source, flags = unit["unit"], unit["source"], profiles[unit["flags"]]
-        count, project, used = told.get(name, 0), unit.get("pch"), None
+        project, used = unit.get("pch"), None
         if project == pch.AUTO:
             used = (pch.AUTO, "")
         elif project is not None:
             row = projects[project]
             used = (row["header"], image_key(row["source"], row["header"], flags,
-                                             count, inputs))
+                                             inputs))
         obj = repo / graph.BASE_DIR / f"{name}.obj"
-        out[obj] = object_key(source, flags, told=count, pch=used, inputs=inputs)
+        out[obj] = object_key(source, flags, told=told.get(name), pch=used,
+                              inputs=inputs)
         body = None
         if reads_object(repo / source) and obj.is_file():
             body = obj.read_bytes()

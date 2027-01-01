@@ -65,9 +65,10 @@ def _shim_sha() -> str:
     return _sha(SHIM_SOURCE / "c2trace.c", SHIM_SOURCE / "mspdb50.def")
 
 
-def overlay() -> Path:
+def overlay(told: dict | None = None) -> Path:
     """The traced back end: c2.exe, the real mspdb50 as mspdb50r.dll and the
-    stand-in mspdb50.dll, side by side. Returns the c2.exe path."""
+    stand-in mspdb50.dll, side by side. Returns the c2.exe path; for a unit
+    with told counts (gruntz.names_in_front) that of a told copy beside it."""
     from gruntz.tool import ToolError
     from gruntz.tool.wine import era_tool, run
 
@@ -81,7 +82,7 @@ def overlay() -> Path:
     stamp, dll = OVERLAY / "shim.sha256", OVERLAY / "mspdb50.dll"
     want = _shim_sha()
     if dll.is_file() and stamp.is_file() and stamp.read_text().strip() == want:
-        return OVERLAY / "c2.exe"
+        return _told_overlay(told) if told else OVERLAY / "c2.exe"
     work = OVERLAY / "shim-build"
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir()
@@ -94,14 +95,23 @@ def overlay() -> Path:
         raise ToolError("c2 shim build failed:\n" + output[-2000:])
     shutil.copyfile(work / "mspdb50.dll", dll)
     stamp.write_text(want + "\n")
-    return OVERLAY / "c2.exe"
+    return _told_overlay(told) if told else OVERLAY / "c2.exe"
+
+
+def _told_overlay(told: dict) -> Path:
+    from gruntz.names_in_front import compiler
+    from gruntz.tool.wine import era_tool
+    copy = compiler.told(era_tool("c2.exe"), OVERLAY / "mspdb50.dll", OVERLAY / "told", told)
+    compiler.place(copy.with_name("mspdb50r.dll"), (OVERLAY / "mspdb50r.dll").read_bytes())
+    return copy
 
 
 def compile_traced(src: Path, flags: list[str], out: Path,
                    rules: list[str] | None = None, *, registers: bool = False,
                    stack: bool = False, colors: bool = False,
-                   order: bool = False) -> str:
-    """Compile `src` through the traced back end; returns the trace text.
+                   order: bool = False, told: dict | None = None) -> str:
+    """Compile `src` through the traced back end, which is told the counts of
+    `told`; returns the trace text.
 
     `rules` (shim rule lines: root, owner, callee, occurrence, E|K) force
     those inline decisions. Register and stack traces observe a normal compile."""
@@ -110,7 +120,7 @@ def compile_traced(src: Path, flags: list[str], out: Path,
 
     if rules is not None and (registers or stack or colors):
         raise ValueError("allocation tracing requires an unmodified inline pass")
-    c2 = overlay()
+    c2 = overlay(told)
     log = out.with_suffix(".trace")
     log.unlink(missing_ok=True)
     env = {"GRUNTZ_C2_TRACE": winepath(log)}
@@ -237,9 +247,8 @@ def print_order(unit: str, root: str | None) -> int:
 
 
 def unit_source(unit: str) -> tuple[Path, list[str]]:
-    """The unit's source and the flags the build compiles it with, the told
-    front end of config/exact/names-in-front.tsv included."""
-    from gruntz import names_in_front
+    """The unit's source and the flags the build compiles it with. What its
+    functions are told goes to `compile_traced` apart."""
     from gruntz.graph import pch
     from gruntz.graph.emit import load_units
 
@@ -247,8 +256,7 @@ def unit_source(unit: str) -> tuple[Path, list[str]]:
     for entry in units:
         if entry["unit"] == unit:
             return REPO / entry["source"], [
-                *entry["cflags"], *names_in_front.cl_flags(unit),
-                *pch.ensure(unit, names_in_front=names_in_front.told(unit))]
+                *entry["cflags"], *pch.ensure(unit)]
     raise SystemExit(f"inline-trace: no unit {unit!r} in config/units.toml")
 
 
@@ -299,7 +307,7 @@ def verified_compile(unit: str, out: Path, *,
                      registers: bool = False, stack: bool = False,
                      colors: bool = False) -> tuple[str, Path, list[str], Path]:
     """Return a trace and its inputs only when the build object is reproduced."""
-    from gruntz import graph
+    from gruntz import graph, names_in_front
 
     src, flags = unit_source(unit)
     expected = REPO / graph.BASE_DIR / f"{unit}.obj"
@@ -307,7 +315,8 @@ def verified_compile(unit: str, out: Path, *,
     if not expected.is_file():
         raise SystemExit(f"{command}: {expected} missing - run `gruntz build` first")
     out.parent.mkdir(parents=True, exist_ok=True)
-    text = compile_traced(src, flags, out, registers=registers, stack=stack, colors=colors)
+    text = compile_traced(src, flags, out, registers=registers, stack=stack, colors=colors,
+                          told=names_in_front.told(unit))
     if _comparable(out.read_bytes()) != _comparable(expected.read_bytes()):
         raise SystemExit(f"{command}: the traced object differs from {expected}. "
                          f"Rebuild with `gruntz match {unit}` before tracing.")
@@ -341,23 +350,25 @@ def load(unit: str, *, refresh: bool = False) -> dict:
     return trace_unit(unit)
 
 
-def trial_flags(made) -> list[str]:
+def trial_flags(made, *, told: bool = True) -> list[str]:
     """Everything that a source `gruntz.graph.trial` has just built was compiled
-    with: the told count and the precompiled header too."""
+    with: the precompiled header and, with `told`, the told back end too."""
     from gruntz import names_in_front
     from gruntz.graph import pch
     image = [] if made.pch is None else pch.ensure(made.unit) if made.pch[0] == pch.AUTO \
         else pch.use_flags(*made.pch)
-    return [*made.flags, *names_in_front.cl_flags(made.unit), *image]
+    return [*made.flags, *(names_in_front.cl_flags(made.unit) if told else []), *image]
 
 
 def compile_trial(made, **kinds) -> str:
     """The trace text of a trial; `kinds` are those of `compile_traced`. The
     traced compile has to reproduce the trial's own object."""
+    from gruntz import names_in_front
     from gruntz.tool import ToolError
     out = made.work / "trace" / f"{made.unit}.obj"
     out.parent.mkdir(exist_ok=True)
-    text = compile_traced(made.source, trial_flags(made), out, **kinds)
+    text = compile_traced(made.source, trial_flags(made, told=False), out,
+                          told=names_in_front.told(made.unit), **kinds)
     if _comparable(out.read_bytes()) != _comparable(made.object.read_bytes()):
         raise ToolError("the traced object differs from the untraced one")
     return text
