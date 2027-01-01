@@ -2738,7 +2738,6 @@ b32 CPlay::DrawWorldPresent() {
     return true;
 }
 
-// @early-stop
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000cf0a0, 0x567)
@@ -2749,7 +2748,6 @@ void CPlay::DisplayDebugInfo() {
 
     char line[512];
     char fpsText[64];
-    char text[64];
     line[0] = 0;
 
     sprintf(fpsText, "Fps = %i ", m_mgr->m_fps);
@@ -2773,10 +2771,12 @@ void CPlay::DisplayDebugInfo() {
     }
 
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_OBJECT_COUNT)) {
+        char text[32];
         sprintf(text, " Sprites = %i ", m_world->GetDynamicMgr()->GetCount());
         strcat(line, text);
     }
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_WORLD_POSITION)) {
+        char text[32];
         CPlane* mainPlane = m_world->GetLevel()->m_mainPlane;
         sprintf(text, " Pos = %i,%i", mainPlane->GetScrollPixelX(), mainPlane->GetScrollPixelY());
         strcat(line, text);
@@ -2788,6 +2788,7 @@ void CPlay::DisplayDebugInfo() {
         time += " ";
     }
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_NETWORK_COUNTERS)) {
+        char text[64];
         sprintf(
             text,
             " Sent = %i, Rcvd = %i, Frame = %i Counter = %lu",
@@ -2799,6 +2800,7 @@ void CPlay::DisplayDebugInfo() {
         strcat(line, text);
     }
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_FRAME_RATE_LIMIT)) {
+        char text[32];
         sprintf(text, " FpsLimit = %i ", m_mgr->m_targetFps);
         strcat(line, text);
     }
@@ -2814,9 +2816,10 @@ void CPlay::DisplayDebugInfo() {
     SetBkColor(hdc, RGB(0, 0, 0));
     DisplayChatMessages(hdc);
 
+    RECT lineRect;
+    // Retail lays the viewport over the buffers above, so it has a scope of its own.
     {
         RECT viewport = m_world->GetLevel()->GetViewportRect();
-        RECT lineRect;
         SET_RECT_COMPONENTS(
             lineRect,
             viewport.left,
@@ -2824,8 +2827,8 @@ void CPlay::DisplayDebugInfo() {
             viewport.right,
             viewport.bottom
         );
-        DrawTextA(hdc, line, -1, &lineRect, DT_SINGLELINE);
     }
+    DrawTextA(hdc, line, -1, &lineRect, DT_SINGLELINE);
 
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_PROFILE_TEXT)) {
         SetBkMode(hdc, OPAQUE);
