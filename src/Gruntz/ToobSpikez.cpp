@@ -12,6 +12,7 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
+#include <Gruntz/ObjectCoordInline.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Wap32/TileGeometry.h>
@@ -24,14 +25,13 @@ i32 ToobSpikez(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CToobSpikez)
 }
 
-// @early-stop
 RVA(0x001145c0, 0x18e)
 CToobSpikez::CToobSpikez(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SwitchAnimationByName("GAME_CYCLE100", 0);
     SET_ANIMATION_ACT("A");
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
-    m_object->SetSpeedX(m_object->m_screenX >> TILE_SHIFT_PX);
-    m_object->SetSpeedY(m_object->m_screenY >> TILE_SHIFT_PX);
+    m_object->SetSpeedX(ScreenPos(m_object).m_x >> TILE_SHIFT_PX);
+    m_object->SetSpeedY(ScreenPos(m_object).m_y >> TILE_SHIFT_PX);
     m_object->SetSortKey(SORTKEY_TOOB_SPIKE);
 }
 
