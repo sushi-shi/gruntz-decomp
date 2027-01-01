@@ -1,2 +1,0 @@
-rva	unit	function	lost_max	cur	cause
-0x083450	gruntzmgr	?Setup@CGruntzMgr@@UAEHPAVCGameWnd@@PAD@Z	100.0000	99.7523	the four edges of the move rectangle are one RECT, so the source hash changed; the score is the one it had before; exact again with 44, 56, 108 or 120 names in front
