@@ -1,4 +1,4 @@
-#include <StdAfx.h>
+#include <ShadeTable/StdAfx.h>
 
 #include <rva.h>
 
