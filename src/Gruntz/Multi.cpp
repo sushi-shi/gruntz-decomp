@@ -89,6 +89,13 @@ i32 g_serviceId = NET_SERVICE_NONE;
 DATA(0x00246378)
 CNetOptionsStatePacket g_optionsClosedMsg;
 
+RVA_DYNINIT(0x000b5360, 0xa, g_dropPlayerName)
+RVA_DYNINIT(0x000b5380, 0xa, g_dropPlayerName)
+RVA_DYNINIT(0x000b53a0, 0xe, g_dropPlayerName)
+RVA_DYNINIT(0x000b53c0, 0xa, g_dropPlayerName)
+DATA(0x002473d8)
+CString g_dropPlayerName;
+
 RVA_DYNINIT(0x000b53e0, 0xa, g_gruntzLogFile)
 RVA_DYNINIT(0x000b5400, 0xa, g_gruntzLogFile)
 RVA_DYNINIT(0x000b5420, 0xe, g_gruntzLogFile)
@@ -100,13 +107,6 @@ DATA(0x002467d8)
 char g_receiveBuffer[NET_RECEIVE_BUFFER_BYTES];
 DATA(0x00246fd8)
 CNetOptionsStatePacket g_optionsOpenMsg;
-
-RVA_DYNINIT(0x000b5360, 0xa, g_dropPlayerName)
-RVA_DYNINIT(0x000b5380, 0xa, g_dropPlayerName)
-RVA_DYNINIT(0x000b53a0, 0xe, g_dropPlayerName)
-RVA_DYNINIT(0x000b53c0, 0xa, g_dropPlayerName)
-DATA(0x002473d8)
-CString g_dropPlayerName;
 
 DATA(0x002473e0)
 CNetChatPacket g_chatMessage;
