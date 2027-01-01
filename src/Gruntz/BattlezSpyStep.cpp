@@ -21,17 +21,18 @@ static inline void ClearBattlezRoute(CGrunt* unit) {
 }
 
 static inline b32 NearAttackWaypoint(CGrunt* unit, CCompConAI* opponent) {
+    b32 nearby = false;
     CDynamic* sprite = unit->GetSpriteObject();
     i32 tileX = sprite->m_screenX >> TILE_SHIFT_PX;
     i32 tileY = sprite->m_screenY >> TILE_SHIFT_PX;
-    b32 nearby = false;
     i32 count = opponent->GetAttackWaypointCount();
     if (count > 0) {
         for (i32 i = 0; i < count; ++i) {
             Coord waypoint = *opponent->GetAttackWaypoint(i);
-            i32 dy = abs(waypoint.m_y - tileY);
             i32 dx = abs(waypoint.m_x - tileX);
-            if (dx + dy <= 6) {
+            i32 dy = abs(waypoint.m_y - tileY);
+            i32 distance = dx + dy;
+            if (distance <= 6) {
                 nearby = true;
             }
         }
