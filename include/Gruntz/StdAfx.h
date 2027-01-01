@@ -28,7 +28,7 @@
 #endif
 
 #include <ButeMgr/ButeMgr.h>
-#include <Wwd/AniInline.h>
+#include <Wwd/Ani.h>
 #include <Wap/Wap.h>
 #include <Wwd/VirtPage.h>
 #include <Wwd/WorldMgr.h>

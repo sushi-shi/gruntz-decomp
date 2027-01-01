@@ -11,7 +11,6 @@
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActNames.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/ChatMgr.h>
 #include <Gruntz/ColorTint.h>
@@ -60,7 +59,6 @@
 #include <Wwd/Ani.h>
 #include <Wwd/AniAdvance.h>
 #include <Wwd/AniAdvanceCursor.h>
-#include <Wwd/AniInline.h>
 #include <Wwd/Archiver.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/DynamicMgrLookupInline.h>

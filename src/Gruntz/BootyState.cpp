@@ -12,7 +12,7 @@
 #include <Font/FontSel.h>
 #include <Globals.h>
 #include <Gruntz/ActNames.h>
-#include <Gruntz/AniAdvanceCursorInline.h>
+#include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/Attract.h>
 #include <Gruntz/BankMgr.h>
 #include <Gruntz/BattleStatRow.h>

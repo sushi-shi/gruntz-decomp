@@ -7,13 +7,13 @@
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>
 #include <Wap32/WapObj.h>
+#include <Wwd/Ani.h>
+#include <Wwd/AniFrameRecord.h>
 
 #include <stddef.h>
 
 class CSprite;
 class CDynamic;
-class CAniFrameRecord;
-class CAni;
 class CArchiver;
 class CWap;
 
@@ -37,7 +37,9 @@ public:
     void SetPendingEventCode(i32 code) {
         m_pendingEventCode = code;
     }
-    inline b32 IsComplete() const;
+    b32 IsComplete() const {
+        return m_finished && m_recordDurationRemaining == 0;
+    }
     void SetAnimation(CAni* animation);
     void RestartAnimation(b32 resetElapsedTime);
 
@@ -48,7 +50,18 @@ public:
 
     b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object);
     i32 Advance(u32 elapsedMs);
-    inline void AdvanceToNextRecord();
+    void AdvanceToNextRecord() {
+        m_recordIndex++;
+        m_currentRecord = m_animation->RecordAt(m_recordIndex);
+        if (m_currentRecord == NULL) {
+            m_recordIndex = 0;
+            m_currentRecord = m_animation->RecordAt(0);
+        }
+        if (m_currentRecord != NULL) {
+            m_currentEventCode = m_pendingEventCode;
+            SetPendingEventCode(m_currentRecord->m_eventCode);
+        }
+    }
     inline void RestartAtSecond();
     inline void StartTiming();
 

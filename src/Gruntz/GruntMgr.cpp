@@ -54,7 +54,7 @@
 #include <Gruntz/Multi.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/Play.h>
-#include <Gruntz/PlayDefeatCountdown.h>
+#include <Gruntz/PlayInline.h>
 #include <Gruntz/PlayerCommandKind.h>
 #include <Gruntz/PlayerSlot.h>
 #include <Gruntz/Projectile.h>

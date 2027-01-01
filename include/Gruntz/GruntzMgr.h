@@ -122,6 +122,10 @@ public:
         return m_gruntMgr;
     }
 
+    CGrunt* FindGrunt(const GruntIdentity& identity) {
+        return GetGruntMgr()->UnitAt(identity.m_playerIndex, identity.m_unitIndex);
+    }
+
     CCommandMgr* GetCommandMgr() {
         return m_commandMgr;
     }

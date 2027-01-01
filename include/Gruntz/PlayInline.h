@@ -28,6 +28,11 @@
         g_pGruntzMgr->GetGruntMgr()->SelectGroup(slot);                                            \
     }
 
+inline void CPlay::CancelDefeatCountdown() {
+    SetDefeatCountdown(false, 0xbb7);
+    m_statusBar->LockDestructButton(true);
+}
+
 inline void CPlay::DrawMiniMap() {
     if (m_minimap != NULL && m_statusBar->GetPos() != STATUSBAR_HIDDEN
         && m_statusBar->GetActiveTab() != TAB_GAME) {

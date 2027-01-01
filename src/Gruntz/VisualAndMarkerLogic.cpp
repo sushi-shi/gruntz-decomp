@@ -8,7 +8,6 @@
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActNames.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/BigAnimationInline.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameIconFlashState.h>

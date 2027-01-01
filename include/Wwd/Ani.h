@@ -29,7 +29,13 @@ public:
     virtual ~CAni() OVERRIDE {
         DeleteAll();
     }
-    inline CAniFrameRecord* RecordAt(i32 index) const;
+    RVA(0x0006b270, 0x1b)
+    CAniFrameRecord* RecordAt(i32 index) const {
+        if (index >= 0 && index < m_records.GetSize()) {
+            return static_cast<CAniFrameRecord*>(m_records.GetAt(index));
+        }
+        return NULL;
+    }
     i32 Build(CSoundMgr* soundRegistry, u8* data, i32 flags);
     i32 LoadResource(CSoundMgr* soundRegistry, CRezItm* entry, i32 flags);
     i32 LoadFile(CSoundMgr* soundRegistry, const char* filename, i32 unused);

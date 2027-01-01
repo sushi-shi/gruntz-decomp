@@ -12,7 +12,6 @@
 #include <Gruntz/ActReg.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/Grunt.h>
-#include <Gruntz/GruntCellInline.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzMgr.h>
@@ -108,7 +107,7 @@ b32 CGruntSelectedSprite::Init(CPoint identity) {
 
 RVA(0x0007e9f0, 0x5f)
 i32 CGruntSelectedSprite::Idle() {
-    CGrunt* grunt = FindGruntByIdentity(g_pGruntzMgr, m_gruntIdentity);
+    CGrunt* grunt = g_pGruntzMgr->FindGrunt(m_gruntIdentity);
     if (grunt != NULL && grunt->IsSelected() != false) {
         m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
         m_object->m_screenX = grunt->GetSpriteObject()->m_screenX;
@@ -245,7 +244,7 @@ b32 CGruntToySprite::Init(CPoint identity) {
 
 RVA(0x0007f960, 0x85)
 i32 CGruntToySprite::Idle() {
-    CGrunt* grunt = FindGruntByIdentity(g_pGruntzMgr, m_gruntIdentity);
+    CGrunt* grunt = g_pGruntzMgr->FindGrunt(m_gruntIdentity);
     if (grunt == NULL) {
         return 0;
     }
@@ -358,7 +357,7 @@ b32 CGruntPowerupSprite::Init(CPoint identity, i32 powerupId) {
 RVA(0x00080410, 0x51)
 i32 CGruntPowerupSprite::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
-    CGrunt* grunt = FindGruntByIdentity(g_pGruntzMgr, m_gruntIdentity);
+    CGrunt* grunt = g_pGruntzMgr->FindGrunt(m_gruntIdentity);
     if (grunt != NULL) {
         m_object->SetScreenX(grunt->GetSpriteObject()->m_screenX);
         m_object->SetScreenY(grunt->GetSpriteObject()->m_screenY);

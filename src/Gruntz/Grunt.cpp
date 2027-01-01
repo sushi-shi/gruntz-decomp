@@ -101,7 +101,6 @@
 #include <Wwd/Ani.h>
 #include <Wwd/AniAdvance.h>
 #include <Wwd/AniAdvanceCursor.h>
-#include <Wwd/AniInline.h>
 #include <Wwd/Archiver.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/LogicState.h>

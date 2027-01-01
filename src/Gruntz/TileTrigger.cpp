@@ -9,13 +9,11 @@
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActNames.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/Grunt.h>
-#include <Gruntz/GruntCellInline.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntIdentity.h>
 #include <Gruntz/GruntMgr.h>
@@ -42,7 +40,6 @@
 #include <Wwd/Ani.h>
 #include <Wwd/AniAdvance.h>
 #include <Wwd/AniAdvanceCursor.h>
-#include <Wwd/AniInline.h>
 #include <Wwd/Archiver.h>
 #include <Wwd/LogicState.h>
 #include <Wwd/Plane.h>
@@ -372,7 +369,7 @@ i32 CCheckpointTrigger::Unset() {
     identity.m_playerIndex = GruntIdentity::UnpackPlayerIndex(occupant);
     occupant = GruntIdentity::UnpackUnitIndex(occupant);
     identity.m_unitIndex = occupant;
-    CGrunt* grunt = FindGruntByIdentity(g_pGruntzMgr, identity);
+    CGrunt* grunt = g_pGruntzMgr->FindGrunt(identity);
     if (grunt == NULL) {
         return 0;
     }
