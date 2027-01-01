@@ -97,13 +97,13 @@ GZ_ENUM_CONST_END(UnhandledCommandId)
         GameStateId state = static_cast<GameStateId>(m_curState->GetType());                       \
         if (state == GAMESTATE_MENU) {                                                             \
             menu = static_cast<CMenuState*>(m_curState);                                           \
-            static_cast<CMenuState*>(m_curState)->StopMusicChain();                                \
+            static_cast<CMenuState*>(m_curState)->StopLoopingMusic();                              \
             while (ShowCursor(false) >= 0) {                                                       \
             }                                                                                      \
         }                                                                                          \
         PlayMovie(IDX(movie));                                                                     \
         if (menu) {                                                                                \
-            menu->StartMusic();                                                                    \
+            menu->StartLoopingMusic();                                                             \
             while (ShowCursor(true) < 0) {                                                         \
             }                                                                                      \
         }                                                                                          \
@@ -116,11 +116,11 @@ GZ_ENUM_CONST_END(UnhandledCommandId)
         GameStateId state = static_cast<GameStateId>(m_curState->GetType());                       \
         if (state == GAMESTATE_MENU) {                                                             \
             menu = static_cast<CMenuState*>(m_curState);                                           \
-            static_cast<CMenuState*>(m_curState)->StopMusicChain();                                \
+            static_cast<CMenuState*>(m_curState)->StopLoopingMusic();                              \
         }                                                                                          \
         PlayMovie(IDX(movie));                                                                     \
         if (menu) {                                                                                \
-            menu->StartMusic();                                                                    \
+            menu->StartLoopingMusic();                                                             \
         }                                                                                          \
         return true;                                                                               \
     }

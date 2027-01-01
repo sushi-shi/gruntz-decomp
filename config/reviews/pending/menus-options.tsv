@@ -15,6 +15,11 @@ constants	call:c:@F@LoadVideoResolutionConfig#*$@S@HWND__#I#$@E@Resolution#:argu
 constants	call:c:@S@CBattlezDlg@F@GetMaxGruntzComboBox#I#:argument:1	keep	the player slot
 constants	call:c:@S@CCheatMgr@F@AddCheat#*1C#I#I#:argument:3	enum:CheatEntryFlags	done: CHEAT_ENTRY_NON_CHEAT, CHEAT_ENTRY_NO_FLAGS; the 0 in ChatBoxOwner.cpp: proposal
 constants	call:c:@S@CDC@F@LineTo#I#I#:argument:2/via:+[1]	keep	the height of the message font
+constants	call:c:@S@CMenuPage@F@AddItem#*1C#S0_#I#I#I#S0_#I#:argument:4	keep	no area, no second command
+constants	call:c:@S@CMenuPage@F@AddItem#*1C#S0_#I#I#I#S0_#I#:argument:5	keep	no area, no second command
+constants	call:c:@S@CMenuPage@F@AddItem#*1C#S0_#I#S0_#I#:argument:3	enum:GruntzCommandId	done: every command has its enumerator; 0 sends none
+constants	call:c:@S@CMenuTree@F@ConfigureCursorAnimations#*1C#i#I#:argument:2	keep	100 ms a frame, 32 pixels beside the item
+constants	call:c:@S@CMenuTree@F@ConfigureCursorAnimations#*1C#i#I#:argument:3	keep	100 ms a frame, 32 pixels beside the item
 constants	call:c:@S@CString@F@GetBufferSetLength#I#:argument:1/via:-[1]	arithmetic	drops the last character
 constants	call:c:@S@CString@F@SetAt#I#C#:argument:2/via:CXX_STATIC_CAST_EXPR/+[1]	named	done: s_codeOffset
 constants	extent:c:@S@CCheatMgr@FI@m_pendingCode/via:-[0]	count/size	done: char[256]
@@ -133,6 +138,8 @@ constants	value:c:@g_caretBlinkOn/via:^=	keep	toggles the caret
 constants	value:c:@g_caretBlinkRemainingMs	named	done: s_caretBlinkMs
 constants	value:c:@g_focusedSlotCommand/via:UNARY_OPERATOR	keep	-1: no name field has had the focus
 constants	value:c:@g_inputCaretOffsetX	keep	no text in front of the caret
+constants	value:c:@g_menuTextRect	keep	the line at the foot of the screen
+constants	value:c:@g_versionRect	keep	the line at the foot of the screen
 constants	value:c:@s_nOrgMusicVolume	keep	the initializer is gone, see the globals list
 constants	value:c:@s_nOrgScrollSpeed	keep	the initializer is gone, see the globals list
 constants	value:c:@s_nOrgSoundVolume	keep	the initializer is gone, see the globals list
@@ -156,6 +163,13 @@ constants	value:c:LoadGameMenu.cpp@F@LoadGameCommand#*$@S@HWND__#I#*$@S@CSaveMgr
 constants	value:c:LoadGameMenu.cpp@F@LoadGameCommand#*$@S@HWND__#I#*$@S@CSaveMgr#@info/via:UNARY_OPERATOR	keep	-1: the command is no button of this kind
 constants	value:c:LoadGameMenu.cpp@F@LoadGameCommand#*$@S@HWND__#I#*$@S@CSaveMgr#@slot	keep	the slot number of the button, 0 to 9
 constants	value:c:LoadGameMenu.cpp@F@LoadGameCommand#*$@S@HWND__#I#*$@S@CSaveMgr#@slot/via:UNARY_OPERATOR	keep	-1: the command is no button of this kind
+constants	value:c:MenuPage.cpp@S@CMenuPage@F@Draw#*$@S@CVirtPage#@centerX/via:+[0]/+[1]//[0]/+[1]	arithmetic	the middle of the page or column
+constants	value:c:MenuPage.cpp@S@CMenuPage@F@Draw#*$@S@CVirtPage#@centerX/via:+[0]/+[1]//[1]	arithmetic	the middle of the page or column
+constants	value:c:MenuPage.cpp@S@CMenuPage@F@DrawMultiColumn#*$@S@CVirtPage#@centerX/via:+[0]/+[1]//[0]/+[1]	arithmetic	the middle of the page or column
+constants	value:c:MenuPage.cpp@S@CMenuPage@F@DrawMultiColumn#*$@S@CVirtPage#@centerX/via:+[0]/+[1]//[1]	arithmetic	the middle of the page or column
+constants	value:c:MenuPage.cpp@S@CMenuPage@F@DrawMultiColumn#*$@S@CVirtPage#@columnX/via:+[0]/+[1]//[1]	arithmetic	the middle of the page or column
+constants	value:c:MenuState.cpp@S@CMenuState@F@OnEnter#I#@titleNumber/via:+[1]	arithmetic	the title screens count from one
+constants	value:c:MenuState.cpp@S@CMenuState@F@OnRebuild#@titleNumber/via:+[1]	arithmetic	the title screens count from one
 constants	value:c:SaveGameDialogs.cpp@F@SaveGameCommand#*$@S@HWND__#I#*$@S@CSaveMgr#@command/via:UNARY_OPERATOR	keep	-1: no name field has had the focus
 constants	value:c:SaveGameDialogs.cpp@F@SaveGameCommand#*$@S@HWND__#I#*$@S@CSaveMgr#@del	keep	the slot number of the button, 0 to 9
 constants	value:c:SaveGameDialogs.cpp@F@SaveGameCommand#*$@S@HWND__#I#*$@S@CSaveMgr#@del/via:UNARY_OPERATOR	keep	-1: the command is no button of this kind
@@ -210,6 +224,8 @@ globals	0x0022bde8	rename	done: named for the control of Gruntz.rc it holds (g_h
 globals	0x0022bdec	rename	done: named for the control of Gruntz.rc it holds (g_hwndSound, g_hwndVoice, g_hwndMusic, g_hwndEasyMode, g_hwndResolution, g_hwndMusicVolume, g_hwndSoundVolume, g_hwndVoiceVolume); the eight zero-initialized globals keep their definition order
 globals	0x0022bdf0	rename	done: named for the control of Gruntz.rc it holds (g_hwndSound, g_hwndVoice, g_hwndMusic, g_hwndEasyMode, g_hwndResolution, g_hwndMusicVolume, g_hwndSoundVolume, g_hwndVoiceVolume); the eight zero-initialized globals keep their definition order
 globals	0x0022bdf4	rename	done: named for the control of Gruntz.rc it holds (g_hwndSound, g_hwndVoice, g_hwndMusic, g_hwndEasyMode, g_hwndResolution, g_hwndMusicVolume, g_hwndSoundVolume, g_hwndVoiceVolume); the eight zero-initialized globals keep their definition order
+globals	0x00245cc8	relink	done: s_rcVersion, static in MainMenuBuilder.h; the two copies stand first in their units' blocks and no other code builds the rectangle
+globals	0x00245d88	relink	done: the copy of s_rcVersion in MainMenuBuilder.cpp, which does not read it
 globals	0x0024c814	rename	to g_pDibMgr; done; fits the .bss order; external linkage is proven: a static makes "delete" test ecx where retail tests esi
 names	class:CCheatMgr	proven	jump table: Init(HWND), Term and the destructor fit
 names	enum:AdvancedOptionsDlgId@AdvancedOptions.cpp	rename:AdvancedDlgId	done: after the procedure Mgr_AdvancedDlg
@@ -324,6 +340,9 @@ names	field:CCheatMgr::m_entries	keep	says what the member holds
 names	field:CCheatMgr::m_flag	rename:CCheatMgr::m_pendingCode	done: it was the first character of the 256 byte text m_pendingCode, which init, term and an accepted code empty
 names	field:CCheatMgr::m_pendingCode	keep	says what the member holds
 names	field:CCheatMgr::m_pendingCodeLength	keep	says what the member holds
+names	field:CMenuState::m_activateCueDurationMs	keep	says what the member holds
+names	field:CMenuState::m_menuMusicCue	keep	says what the member holds
+names	field:CMenuState::m_menuTree	keep	says what the member holds
 names	field:CMultiStartDlg::m_latencyList	keep	the connection settings the host chooses from, a CConMgr
 names	field:CMultiStartDlg::m_mapName	keep	the map the host chose
 names	field:CState::m_cursorBufferIndex	keep	says what the member holds
@@ -369,6 +388,8 @@ names	file:CheatMgr.cpp	keep	our name, after its class
 names	file:CheatMgr.h	keep	our name, after its class
 names	file:FontConfig.cpp	todo	rename to ChatMgr: the files hold the class CChatMgr, whose name the jump table proves, and no font configuration; the link order puts the unit between ChatBoxOwner.cpp and CheatMgr.cpp, where ChatMgr stands
 names	file:FontConfig.h	todo	rename to ChatMgr: the files hold the class CChatMgr, whose name the jump table proves, and no font configuration; the link order puts the unit between ChatBoxOwner.cpp and CheatMgr.cpp, where ChatMgr stands
+names	file:MainMenuBuilder.cpp	keep	our name; the original file name is not known
+names	file:MainMenuBuilder.h	keep	our name; the original file name is not known
 names	file:SaveSlotCtrlId.h	keep	our name; the control ids of the save and load dialogs, which two units share. Retail had them in resource.h, whose symbols are lost
 names	file:State.h	keep	after its class; the link order puts the unit where State stands
 names	file:VideoConfig.cpp	keep	our name; the original file name is not known
@@ -377,6 +398,7 @@ names	file:Wnd.h	todo	delete: done. It declared nothing and had one include
 names	function:ApplyGameOptions	rename:Audio_RestoreSettings	done: proven with the family of Audio_FillDialog; IDCANCEL calls it to put the Org values back
 names	function:BattlezNoOp@Dialogs.cpp	rename:CBattlezDlg::UpdateGameSettings	done: inferred with CMultiStartDlg::EnableChatControls, which stands at the same place: of eight million names twenty fit both slots and this one alone reads like the neighbours UpdatePlayers, UpdateMapControls and SendGameSettings
 names	function:BattlezNoOpArg@Dialogs.cpp	rename:CBattlezDlg::UpdatePlayers	done: proven, CMultiStartDlg has the same member at the same place; void UpdatePlayers(int) fits
+names	function:BuildMainMenuTree	rename:BuildMainMenu	done: inferred. BuildMainMenu(CMenuPageMgr*, int) fits the slot; the name of CMenuTree is not found, so it stays out of place
 names	function:ConfigureDialogScrollBar	rename:InitScrollBar	done: proven with SetScrollBarPos
 names	function:DialogInit	rename:Display_FillDialog	done: proven, the same verbs as Audio_FillDialog and Audio_ReadDialog fit both slots of VideoOptions.cpp
 names	function:FillCustomLevelList	rename:InitDialog	done: proven with InitDialog of AdvancedOptions.cpp; both it and ReadDialog fit their slots here (0.10% each)
@@ -386,6 +408,7 @@ names	function:FillLoadDialog	rename:Load_InitDialog	done: proven with Save_Init
 names	function:FillSaveDialog	rename:Save_InitDialog	done: proven. Save_InitDialog and Load_InitDialog fit their two slots (0.17 and 0.10%) out of ten prefixes with fourteen verbs, and Save_OnCommand and Load_OnCommand their two (0.10 and 0.20%); the same scheme holds for the audio, display, advanced and custom world dialogs
 names	function:GameOptionsDlgProc	rename:Config_AudioDlg	done: proven. Get Medieval has the dialog resource CONFIG_AUDIO with the same sound and music controls, and a procedure is named after its resource (Config_DisplayDlg beside it); fits the jump table in a window of 7 buckets
 names	function:GetDialogScrollPosition	rename:GetScrollBarPos	done: proven with SetScrollBarPos
+names	function:IsPressed@MenuState.cpp	todo	move: a member of CInputDeviceGroup in InputDeviceGroup.h, see cleanup-menus
 names	function:LabelLoadSlot	rename:Load_InitSlot	done: ours, in the scheme of Load_InitDialog; not testable while the name of SaveSlot is unknown
 names	function:LabelSaveSlot	rename:Save_InitSlot	done: ours, in the scheme of Save_InitDialog, which calls it ten times; not testable while the name of SaveSlot is unknown
 names	function:LoadCustomWorldInfo	rename:DoInfoDialog	done: ours, after the recovered Do...Dialog of CGruntzMgr (out of place): it runs the dialog CUSTOM_WORLDINFO. Not found in 17,000 names on its slot
@@ -455,6 +478,7 @@ names	global:g_savedBattlezMapEditProc@Dialogs.cpp	keep	the window procedure Bat
 names	global:g_selectedLevelName@CustomWorldDialog.cpp	keep	the level the dialog hands back; fits the .bss order
 names	global:g_slotState	rename:g_dialogSaveSlot	done: the slot the info, delete and overwrite dialogs are about
 names	global:g_unusedMusicEnabledSnapshot	rename:s_nOrgMidiPlaying	done: inferred. The stem Org of its nine neighbours and the .bss order (bucket 0x5d in 0x57 to 0x69); nothing reads it
+names	global:g_versionRect	rename:s_rcVersion	done: header static of MainMenuBuilder.h with its two copies; fits the .bss order of both units (59 in 0 to 69)
 names	global:g_videoResolutionMode@VideoConfig.cpp	rename:g_resolution	done: the Resolution the dialog chose; GetResolution and the slider speak of the resolution
 names	global:s_campaignCompleteMagic@SaveMgr.cpp	keep	the value that marks a won campaign
 names	global:s_loadDlgSaveGame@LoadGameMenu.cpp	keep	the save manager the load dialog works on
@@ -481,6 +505,29 @@ names	method:CCheatMgr::FindCheat	keep	ours: an inline, no address in retail
 names	method:CCheatMgr::HasUsedCheats	keep	ours: an inline, no address in retail
 names	method:CCheatMgr::LoadCheatConfig	keep	ours: adds the codes of the attributes file whose date has not passed; 5,000 names do not fit
 names	method:CCheatMgr::RegisterCheats	keep	ours. SetDefaultCheats fits the slot, a lead (one slot)
+names	method:CMenuPage::InitializeMembers	keep	ours: says what it does; library object, no jump to test it with
+names	method:CMenuPage::MoveFocusDownFollowingLinks	keep	ours: says what it does; library object, no jump to test it with
+names	method:CMenuPage::MoveFocusLeftFollowingLinks	keep	ours: says what it does; library object, no jump to test it with
+names	method:CMenuPage::MoveFocusRightFollowingLinks	keep	ours: says what it does; library object, no jump to test it with
+names	method:CMenuPage::MoveFocusUpFollowingLinks	keep	ours: says what it does; library object, no jump to test it with
+names	method:CMenuState::BuildVersionString	rename:CMenuState::DisplayVersionInfo	done: inferred. Fits the slot with its CRect (0.10%), one of fifteen plain names, beside the recovered CPlay::DisplayDebugInfo and CMulti::SendVersionInfo
+names	method:CMenuState::CommitState	todo	delete: done; declared without a body or a caller
+names	method:CMenuState::GetType	proven	jump table: fits here and in the other states
+names	method:CMenuState::HandleControllerInput	todo	delete: done; written straight into OnUpdate the chain is exact
+names	method:CMenuState::Init	proven	jump table: fits here and in the other states
+names	method:CMenuState::OnEnter	proven	jump table: fits here and in the other states
+names	method:CMenuState::OnExit	proven	jump table: fits here and in the other states
+names	method:CMenuState::OnKeyDown	proven	jump table: fits here and in the other states
+names	method:CMenuState::OnLButtonDblClick	proven	jump table: fits here and in the other states
+names	method:CMenuState::OnLButtonDown	proven	jump table: fits here and in the other states
+names	method:CMenuState::OnMouseMove	proven	jump table: fits here and in the other states
+names	method:CMenuState::OnPaint	proven	jump table: fits here and in the other states
+names	method:CMenuState::OnRebuild	proven	jump table: fits here and in the other states
+names	method:CMenuState::OnRestore	proven	jump table: fits here and in the other states
+names	method:CMenuState::OnUpdate	proven	jump table: fits here and in the other states
+names	method:CMenuState::StartMusic	rename:CMenuState::StartLoopingMusic	done: proven. StartLoopingMusic() and StopLoopingMusic(), both public and void, fit both slots (0.07% each); it plays the menu's music looping
+names	method:CMenuState::StopMusicChain	rename:CMenuState::StopLoopingMusic	done: proven with StartLoopingMusic
+names	method:CMenuState::Term	proven	jump table: fits here and in the other states
 names	method:CMultiStartDlg::AddChatMessage	keep	fits the jump table as it stands, like 59 of the class's 62 members
 names	method:CMultiStartDlg::ChangeColor	proven	jump table: the name fits its slot here and in CBattlezDlg
 names	method:CMultiStartDlg::EnableChatControls	rename:CMultiStartDlg::UpdateGameSettings	cross-file (MultiStartDlg.cpp): fits with CBattlezDlg::UpdateGameSettings, the empty member at the same place

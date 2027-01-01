@@ -9,7 +9,6 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/HelpState.h>
 #include <Gruntz/LevelArea.h>
 #include <Gruntz/MenuItemState.h>
 #include <Gruntz/MenuPage.h>
@@ -18,24 +17,29 @@
 #include <Gruntz/SaveMgr.h>
 #include <Gruntz/StartUpPrompt.h>
 
-RVA_DYNINIT(0x000a1190, 0x29, g_menuTextRect)
-DATA(0x00245d88)
-CRect g_menuTextRect(5, 453, 635, 478);
+RVA_DYNINIT(0x000a1190, 0x29, s_rcVersion)
+
+static inline void
+DisableUnlessCompleted(CMenuItem* item, QuestLevel completedLevel, QuestLevel requiredLevel) {
+    if (completedLevel > QUESTLEVEL_LAST || completedLevel < requiredLevel) {
+        item->SetState(MENUSTATE_DISABLED);
+    }
+}
 
 RVA(0x000a11d0, 0x180d)
-i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
+b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
     if (menuTree == NULL) {
-        return 0;
+        return false;
     }
 
     CMenuPage* page;
     CMenuItem* item;
-    QuestLevel questProgress;
+    QuestLevel completedLevel;
 
     page = new CMenuPage;
-    if (page->Configure(menuTree, "MAIN", "MENU_MAINMENU_TITLE", NULL, MENU_PAGE_FLAGS_NONE) == 0) {
+    if (!page->Configure(menuTree, "MAIN", "MENU_MAINMENU_TITLE", NULL, MENU_PAGE_FLAGS_NONE)) {
         delete page;
-        return 0;
+        return false;
     }
     item = page->AddItem(
         "SINGLEPLAYER",
@@ -44,7 +48,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         "SINGLEPLAYER",
         MENU_ITEM_FLAGS_NONE
     );
-    if (g_cdPromptResult != false) {
+    if (g_cdPromptResult) {
         item->SetState(MENUSTATE_DISABLED);
     }
     page->AddItem(
@@ -54,98 +58,136 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         "MULTIPLAYER",
         MENU_ITEM_FLAGS_NONE
     );
-    page->AddItem("OPTIONZ", "MENU_MAINMENU_OPTIONZ", 0x80e2, NULL, MENU_ITEM_FLAGS_NONE);
+    page->AddItem(
+        "OPTIONZ",
+        "MENU_MAINMENU_OPTIONZ",
+        IDX(CMD_CONFIG_SETTINGS),
+        NULL,
+        MENU_ITEM_FLAGS_NONE
+    );
     item = page->AddItem("MOVIEZ", "MENU_MAINMENU_MOVIEZ", 0, "MOVIEZ", MENU_ITEM_FLAGS_NONE);
-    if (g_cdPromptResult != false) {
+    if (g_cdPromptResult) {
         item->SetState(MENUSTATE_DISABLED);
     }
-    page->AddItem("HELP", "MENU_MAINMENU_HELP", 0x8035, NULL, MENU_ITEM_FLAGS_NONE);
-    page->AddItem("QUIT", "MENU_MAINMENU_QUIT", 0x8008, NULL, MENU_ITEM_FLAGS_NONE);
-    if (menuTree->AddPage(page) == 0) {
-        return 0;
+    page->AddItem(
+        "HELP",
+        "MENU_MAINMENU_HELP",
+        IDX(CMD_SHOW_BOOTY_STATE),
+        NULL,
+        MENU_ITEM_FLAGS_NONE
+    );
+    page->AddItem("QUIT", "MENU_MAINMENU_QUIT", IDX(CMD_QUIT), NULL, MENU_ITEM_FLAGS_NONE);
+    if (!menuTree->AddPage(page)) {
+        return false;
     }
 
     page = new CMenuPage;
-    if (page->Configure(
+    if (!page->Configure(
             menuTree,
             "SINGLEPLAYER",
             "MENU_SINGLEPLAYER_TITLE",
             "MAIN",
             MENU_PAGE_FLAGS_NONE
-        )
-        == 0) {
+        )) {
         delete page;
-        return 0;
+        return false;
     }
-    page->AddItem("QUICKSTART", "MENU_SINGLEPLAYER_QUICKSTART", 0x8174, NULL, MENU_ITEM_FLAGS_NONE);
+    page->AddItem(
+        "QUICKSTART",
+        "MENU_SINGLEPLAYER_QUICKSTART",
+        IDX(CMD_CONTINUE_AT_MAX_LEVEL),
+        NULL,
+        MENU_ITEM_FLAGS_NONE
+    );
     page->AddItem("QUESTZ", "MENU_SINGLEPLAYER_QUESTZ", 0, "QUESTZ", MENU_ITEM_FLAGS_NONE);
-    page->AddItem("BATTLEZ", "MENU_SINGLEPLAYER_BATTLEZ", 0x80e1, NULL, MENU_ITEM_FLAGS_NONE);
-    page->AddItem("LOADGAME", "MENU_SINGLEPLAYER_LOADGAME", 0x80ce, NULL, MENU_ITEM_FLAGS_NONE);
+    page->AddItem(
+        "BATTLEZ",
+        "MENU_SINGLEPLAYER_BATTLEZ",
+        IDX(CMD_OPEN_BATTLEZ_SETUP),
+        NULL,
+        MENU_ITEM_FLAGS_NONE
+    );
+    page->AddItem(
+        "LOADGAME",
+        "MENU_SINGLEPLAYER_LOADGAME",
+        IDX(CMD_LOAD_GAME_DIALOG),
+        NULL,
+        MENU_ITEM_FLAGS_NONE
+    );
     page->AddItem(
         "CUSTOMLEVELZ",
         "MENU_SINGLEPLAYER_CUSTOMLEVELZ",
-        0x8042,
+        IDX(CMD_CAPTURE_WORLD),
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
     page->AddItem("BACK", "MENU_SINGLEPLAYER_BACK", 0, "MAIN", MENU_ITEM_FLAGS_NONE);
-    if (menuTree->AddPage(page) == 0) {
-        return 0;
+    if (!menuTree->AddPage(page)) {
+        return false;
     }
 
     page = new CMenuPage;
-    if (page->Configure(
+    if (!page->Configure(
             menuTree,
             "MULTIPLAYER",
             "MENU_MULTIPLAYER_TITLE",
             "MAIN",
             MENU_PAGE_FLAGS_NONE
-        )
-        == 0) {
+        )) {
         delete page;
-        return 0;
+        return false;
     }
-    item = page->AddItem("HOST", "MENU_MULTIPLAYER_HOST", 0x80d3, NULL, MENU_ITEM_FLAGS_NONE);
-    if (g_cdPromptResult != false) {
+    item = page->AddItem(
+        "HOST",
+        "MENU_MULTIPLAYER_HOST",
+        IDX(CMD_MULTI_HOST),
+        NULL,
+        MENU_ITEM_FLAGS_NONE
+    );
+    if (g_cdPromptResult) {
         item->SetState(MENUSTATE_DISABLED);
     }
-    page->AddItem("JOIN", "MENU_MULTIPLAYER_JOIN", 0x80d2, NULL, MENU_ITEM_FLAGS_NONE);
+    page->AddItem("JOIN", "MENU_MULTIPLAYER_JOIN", IDX(CMD_MULTI_JOIN), NULL, MENU_ITEM_FLAGS_NONE);
     page->AddItem("BACK", "MENU_MULTIPLAYER_BACK", 0, "MAIN", MENU_ITEM_FLAGS_NONE);
-    if (menuTree->AddPage(page) == 0) {
-        return 0;
+    if (!menuTree->AddPage(page)) {
+        return false;
     }
 
     page = new CMenuPage;
-    if (page->Configure(menuTree, "MOVIEZ", "MENU_MOVIEZ_TITLE", "MAIN", MENU_PAGE_FLAGS_NONE)
-        == 0) {
+    if (!page->Configure(menuTree, "MOVIEZ", "MENU_MOVIEZ_TITLE", "MAIN", MENU_PAGE_FLAGS_NONE)) {
         delete page;
-        return 0;
+        return false;
     }
-    page->AddItem("LOGO", "MENU_MOVIEZ_LOGO", 0x8170, NULL, MENU_ITEM_FLAGS_NONE);
-    page->AddItem("INTRO", "MENU_MOVIEZ_INTRO", 0x8171, NULL, MENU_ITEM_FLAGS_NONE);
-    item = page->AddItem("FINAL", "MENU_MOVIEZ_FINAL", 0x8173, NULL, MENU_ITEM_FLAGS_NONE);
-    if (g_gameReg->GetSaveGame()->IsCampaignComplete() == 0) {
+    page->AddItem("LOGO", "MENU_MOVIEZ_LOGO", IDX(CMD_RESTART_LEVEL), NULL, MENU_ITEM_FLAGS_NONE);
+    page->AddItem("INTRO", "MENU_MOVIEZ_INTRO", IDX(CMD_RESTART_WORLD), NULL, MENU_ITEM_FLAGS_NONE);
+    item = page->AddItem(
+        "FINAL",
+        "MENU_MOVIEZ_FINAL",
+        IDX(CMD_RESTART_GAME),
+        NULL,
+        MENU_ITEM_FLAGS_NONE
+    );
+    if (!g_gameReg->GetSaveGame()->IsCampaignComplete()) {
         item->SetState(MENUSTATE_DISABLED);
     }
-    page->AddItem("CREDITZ", "MENU_MOVIEZ_CREDITZ", 0x8021, NULL, MENU_ITEM_FLAGS_NONE);
+    page->AddItem("CREDITZ", "MENU_MOVIEZ_CREDITZ", IDX(CMD_SHOW_HELP), NULL, MENU_ITEM_FLAGS_NONE);
     page->AddItem("BACK", "MENU_MOVIEZ_BACK", 0, "MAIN", MENU_ITEM_FLAGS_NONE);
-    if (menuTree->AddPage(page) == 0) {
-        return 0;
+    if (!menuTree->AddPage(page)) {
+        return false;
     }
 
     page = new CMenuPage;
-    if (page->Configure(
+    if (!page->Configure(
             menuTree,
             "QUESTZ",
             "MENU_QUESTZ_TITLE",
             "SINGLEPLAYER",
             MENU_PAGE_FLAGS_NONE
-        )
-        == 0) {
+        )) {
         delete page;
-        return 0;
+        return false;
     }
-    questProgress = g_gameReg->GetSaveGame()->GetCompletedLevel();
+    completedLevel = g_gameReg->GetSaveGame()->GetCompletedLevel();
     page->AddItem("TRAINING", "MENU_QUESTZ_TRAINING", 0, "TRAINING", MENU_ITEM_FLAGS_NONE);
     page->AddItem(
         "AREA1",
@@ -165,9 +207,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         "AREA2",
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA1_STAGE4_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA1_STAGE4);
     item = page->AddItem(
         "AREA3",
         "MENU_QUESTZ_AREA3",
@@ -177,9 +217,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         "AREA3",
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA2_STAGE4_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA2_STAGE4);
     item = page->AddItem(
         "AREA4",
         "MENU_QUESTZ_AREA4",
@@ -189,9 +227,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         "AREA4",
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA3_STAGE4_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA3_STAGE4);
     item = page->AddItem(
         "AREA5",
         "MENU_QUESTZ_AREA5",
@@ -201,9 +237,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         "AREA5",
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA4_STAGE4_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA4_STAGE4);
     item = page->AddItem(
         "AREA6",
         "MENU_QUESTZ_AREA6",
@@ -213,9 +247,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         "AREA6",
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA5_STAGE4_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA5_STAGE4);
     item = page->AddItem(
         "AREA7",
         "MENU_QUESTZ_AREA7",
@@ -225,9 +257,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         "AREA7",
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA6_STAGE4_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA6_STAGE4);
     item = page->AddItem(
         "AREA8",
         "MENU_QUESTZ_AREA8",
@@ -237,25 +267,22 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         "AREA8",
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA7_STAGE4_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA7_STAGE4);
     page->AddItem("BACK", "MENU_QUESTZ_BACK", 0, "SINGLEPLAYER", MENU_ITEM_FLAGS_NONE);
-    if (menuTree->AddPage(page) == 0) {
-        return 0;
+    if (!menuTree->AddPage(page)) {
+        return false;
     }
 
     page = new CMenuPage;
-    if (page->Configure(
+    if (!page->Configure(
             menuTree,
             "TRAINING",
             "MENU_AREAS_TRAININGTITLE",
             "QUESTZ",
             MENU_PAGE_FLAGS_NONE
-        )
-        == 0) {
+        )) {
         delete page;
-        return 0;
+        return false;
     }
     page->AddItem(
         "STAGE1",
@@ -294,15 +321,20 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         MENU_ITEM_FLAGS_NONE
     );
     page->AddItem("BACK", "MENU_AREAS_BACK", 0, "QUESTZ", MENU_ITEM_FLAGS_NONE);
-    if (menuTree->AddPage(page) == 0) {
-        return 0;
+    if (!menuTree->AddPage(page)) {
+        return false;
     }
 
     page = new CMenuPage;
-    if (page->Configure(menuTree, "AREA1", "MENU_AREAS_AREA1TITLE", "QUESTZ", MENU_PAGE_FLAGS_NONE)
-        == 0) {
+    if (!page->Configure(
+            menuTree,
+            "AREA1",
+            "MENU_AREAS_AREA1TITLE",
+            "QUESTZ",
+            MENU_PAGE_FLAGS_NONE
+        )) {
         delete page;
-        return 0;
+        return false;
     }
     page->AddItem(
         "STAGE1",
@@ -322,9 +354,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA1_STAGE1_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA1_STAGE1);
     item = page->AddItem(
         "STAGE3",
         "MENU_AREAS_STAGE3",
@@ -334,9 +364,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA1_STAGE2_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA1_STAGE2);
     item = page->AddItem(
         "STAGE4",
         "MENU_AREAS_STAGE4",
@@ -346,9 +374,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA1_STAGE3_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA1_STAGE3);
     page->AddItem(
         "BACK",
         "MENU_AREAS_BACK",
@@ -358,15 +384,20 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         "QUESTZ",
         MENU_ITEM_FLAGS_NONE
     );
-    if (menuTree->AddPage(page) == 0) {
-        return 0;
+    if (!menuTree->AddPage(page)) {
+        return false;
     }
 
     page = new CMenuPage;
-    if (page->Configure(menuTree, "AREA2", "MENU_AREAS_AREA2TITLE", "QUESTZ", MENU_PAGE_FLAGS_NONE)
-        == 0) {
+    if (!page->Configure(
+            menuTree,
+            "AREA2",
+            "MENU_AREAS_AREA2TITLE",
+            "QUESTZ",
+            MENU_PAGE_FLAGS_NONE
+        )) {
         delete page;
-        return 0;
+        return false;
     }
     item = page->AddItem(
         "STAGE1",
@@ -377,9 +408,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA1_STAGE4_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA1_STAGE4);
     item = page->AddItem(
         "STAGE2",
         "MENU_AREAS_STAGE2",
@@ -389,9 +418,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA2_STAGE1_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA2_STAGE1);
     item = page->AddItem(
         "STAGE3",
         "MENU_AREAS_STAGE3",
@@ -401,9 +428,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA2_STAGE2_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA2_STAGE2);
     item = page->AddItem(
         "STAGE4",
         "MENU_AREAS_STAGE4",
@@ -413,9 +438,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA2_STAGE3_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA2_STAGE3);
     page->AddItem(
         "BACK",
         "MENU_AREAS_BACK",
@@ -425,15 +448,20 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         "QUESTZ",
         MENU_ITEM_FLAGS_NONE
     );
-    if (menuTree->AddPage(page) == 0) {
-        return 0;
+    if (!menuTree->AddPage(page)) {
+        return false;
     }
 
     page = new CMenuPage;
-    if (page->Configure(menuTree, "AREA3", "MENU_AREAS_AREA3TITLE", "QUESTZ", MENU_PAGE_FLAGS_NONE)
-        == 0) {
+    if (!page->Configure(
+            menuTree,
+            "AREA3",
+            "MENU_AREAS_AREA3TITLE",
+            "QUESTZ",
+            MENU_PAGE_FLAGS_NONE
+        )) {
         delete page;
-        return 0;
+        return false;
     }
     item = page->AddItem(
         "STAGE1",
@@ -444,9 +472,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA2_STAGE4_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA2_STAGE4);
     item = page->AddItem(
         "STAGE2",
         "MENU_AREAS_STAGE2",
@@ -456,9 +482,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA3_STAGE1_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA3_STAGE1);
     item = page->AddItem(
         "STAGE3",
         "MENU_AREAS_STAGE3",
@@ -468,9 +492,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA3_STAGE2_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA3_STAGE2);
     item = page->AddItem(
         "STAGE4",
         "MENU_AREAS_STAGE4",
@@ -480,9 +502,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA3_STAGE3_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA3_STAGE3);
     page->AddItem(
         "BACK",
         "MENU_AREAS_BACK",
@@ -492,15 +512,20 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         "QUESTZ",
         MENU_ITEM_FLAGS_NONE
     );
-    if (menuTree->AddPage(page) == 0) {
-        return 0;
+    if (!menuTree->AddPage(page)) {
+        return false;
     }
 
     page = new CMenuPage;
-    if (page->Configure(menuTree, "AREA4", "MENU_AREAS_AREA4TITLE", "QUESTZ", MENU_PAGE_FLAGS_NONE)
-        == 0) {
+    if (!page->Configure(
+            menuTree,
+            "AREA4",
+            "MENU_AREAS_AREA4TITLE",
+            "QUESTZ",
+            MENU_PAGE_FLAGS_NONE
+        )) {
         delete page;
-        return 0;
+        return false;
     }
     item = page->AddItem(
         "STAGE1",
@@ -511,9 +536,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA3_STAGE4_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA3_STAGE4);
     item = page->AddItem(
         "STAGE2",
         "MENU_AREAS_STAGE2",
@@ -523,9 +546,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA4_STAGE1_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA4_STAGE1);
     item = page->AddItem(
         "STAGE3",
         "MENU_AREAS_STAGE3",
@@ -535,9 +556,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA4_STAGE2_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA4_STAGE2);
     item = page->AddItem(
         "STAGE4",
         "MENU_AREAS_STAGE4",
@@ -547,9 +566,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA4_STAGE3_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA4_STAGE3);
     page->AddItem(
         "BACK",
         "MENU_AREAS_BACK",
@@ -559,15 +576,20 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         "QUESTZ",
         MENU_ITEM_FLAGS_NONE
     );
-    if (menuTree->AddPage(page) == 0) {
-        return 0;
+    if (!menuTree->AddPage(page)) {
+        return false;
     }
 
     page = new CMenuPage;
-    if (page->Configure(menuTree, "AREA5", "MENU_AREAS_AREA5TITLE", "QUESTZ", MENU_PAGE_FLAGS_NONE)
-        == 0) {
+    if (!page->Configure(
+            menuTree,
+            "AREA5",
+            "MENU_AREAS_AREA5TITLE",
+            "QUESTZ",
+            MENU_PAGE_FLAGS_NONE
+        )) {
         delete page;
-        return 0;
+        return false;
     }
     item = page->AddItem(
         "STAGE1",
@@ -578,9 +600,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA4_STAGE4_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA4_STAGE4);
     item = page->AddItem(
         "STAGE2",
         "MENU_AREAS_STAGE2",
@@ -590,9 +610,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA5_STAGE1_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA5_STAGE1);
     item = page->AddItem(
         "STAGE3",
         "MENU_AREAS_STAGE3",
@@ -602,9 +620,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA5_STAGE2_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA5_STAGE2);
     item = page->AddItem(
         "STAGE4",
         "MENU_AREAS_STAGE4",
@@ -614,9 +630,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA5_STAGE3_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA5_STAGE3);
     page->AddItem(
         "BACK",
         "MENU_AREAS_BACK",
@@ -626,15 +640,20 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         "QUESTZ",
         MENU_ITEM_FLAGS_NONE
     );
-    if (menuTree->AddPage(page) == 0) {
-        return 0;
+    if (!menuTree->AddPage(page)) {
+        return false;
     }
 
     page = new CMenuPage;
-    if (page->Configure(menuTree, "AREA6", "MENU_AREAS_AREA6TITLE", "QUESTZ", MENU_PAGE_FLAGS_NONE)
-        == 0) {
+    if (!page->Configure(
+            menuTree,
+            "AREA6",
+            "MENU_AREAS_AREA6TITLE",
+            "QUESTZ",
+            MENU_PAGE_FLAGS_NONE
+        )) {
         delete page;
-        return 0;
+        return false;
     }
     item = page->AddItem(
         "STAGE1",
@@ -645,9 +664,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA5_STAGE4_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA5_STAGE4);
     item = page->AddItem(
         "STAGE2",
         "MENU_AREAS_STAGE2",
@@ -657,9 +674,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA6_STAGE1_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA6_STAGE1);
     item = page->AddItem(
         "STAGE3",
         "MENU_AREAS_STAGE3",
@@ -669,9 +684,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA6_STAGE2_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA6_STAGE2);
     item = page->AddItem(
         "STAGE4",
         "MENU_AREAS_STAGE4",
@@ -681,9 +694,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA6_STAGE3_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA6_STAGE3);
     page->AddItem(
         "BACK",
         "MENU_AREAS_BACK",
@@ -693,15 +704,20 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         "QUESTZ",
         MENU_ITEM_FLAGS_NONE
     );
-    if (menuTree->AddPage(page) == 0) {
-        return 0;
+    if (!menuTree->AddPage(page)) {
+        return false;
     }
 
     page = new CMenuPage;
-    if (page->Configure(menuTree, "AREA7", "MENU_AREAS_AREA7TITLE", "QUESTZ", MENU_PAGE_FLAGS_NONE)
-        == 0) {
+    if (!page->Configure(
+            menuTree,
+            "AREA7",
+            "MENU_AREAS_AREA7TITLE",
+            "QUESTZ",
+            MENU_PAGE_FLAGS_NONE
+        )) {
         delete page;
-        return 0;
+        return false;
     }
     item = page->AddItem(
         "STAGE1",
@@ -712,9 +728,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA6_STAGE4_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA6_STAGE4);
     item = page->AddItem(
         "STAGE2",
         "MENU_AREAS_STAGE2",
@@ -724,9 +738,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA7_STAGE1_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA7_STAGE1);
     item = page->AddItem(
         "STAGE3",
         "MENU_AREAS_STAGE3",
@@ -736,9 +748,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA7_STAGE2_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA7_STAGE2);
     item = page->AddItem(
         "STAGE4",
         "MENU_AREAS_STAGE4",
@@ -748,9 +758,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA7_STAGE3_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA7_STAGE3);
     page->AddItem(
         "BACK",
         "MENU_AREAS_BACK",
@@ -760,15 +768,20 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         "QUESTZ",
         MENU_ITEM_FLAGS_NONE
     );
-    if (menuTree->AddPage(page) == 0) {
-        return 0;
+    if (!menuTree->AddPage(page)) {
+        return false;
     }
 
     page = new CMenuPage;
-    if (page->Configure(menuTree, "AREA8", "MENU_AREAS_AREA8TITLE", "QUESTZ", MENU_PAGE_FLAGS_NONE)
-        == 0) {
+    if (!page->Configure(
+            menuTree,
+            "AREA8",
+            "MENU_AREAS_AREA8TITLE",
+            "QUESTZ",
+            MENU_PAGE_FLAGS_NONE
+        )) {
         delete page;
-        return 0;
+        return false;
     }
     item = page->AddItem(
         "STAGE1",
@@ -779,9 +792,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA7_STAGE4_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA7_STAGE4);
     item = page->AddItem(
         "STAGE2",
         "MENU_AREAS_STAGE2",
@@ -791,9 +802,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA8_STAGE1_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA8_STAGE1);
     item = page->AddItem(
         "STAGE3",
         "MENU_AREAS_STAGE3",
@@ -803,9 +812,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA8_STAGE2_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA8_STAGE2);
     item = page->AddItem(
         "STAGE4",
         "MENU_AREAS_STAGE4",
@@ -815,9 +822,7 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (questProgress > QUESTLEVEL_LAST || questProgress < QUESTLEVEL_AREA8_STAGE3_END) {
-        item->SetState(MENUSTATE_DISABLED);
-    }
+    DisableUnlessCompleted(item, completedLevel, QUESTLEVEL_AREA8_STAGE3);
     page->AddItem(
         "BACK",
         "MENU_AREAS_BACK",
@@ -827,5 +832,5 @@ i32 BuildMainMenuTree(CMenuTree* menuTree, i32) {
         "QUESTZ",
         MENU_ITEM_FLAGS_NONE
     );
-    return menuTree->AddPage(page) != 0;
+    return menuTree->AddPage(page) != false;
 }

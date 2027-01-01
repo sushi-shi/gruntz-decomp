@@ -5,6 +5,8 @@
 
 class CMenuTree;
 
-i32 BuildMainMenuTree(CMenuTree* menuTree, i32 unused);
+static CRect s_rcVersion(5, 453, 635, 478);
+
+b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId);
 
 #endif // GRUNTZ_GRUNTZ_MAINMENUBUILDER_H

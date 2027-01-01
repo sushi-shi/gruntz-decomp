@@ -1852,13 +1852,13 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
             CMenuState* menu;
             if (state == GAMESTATE_MENU) {
                 menu = static_cast<CMenuState*>(m_curState);
-                static_cast<CMenuState*>(m_curState)->StopMusicChain();
+                static_cast<CMenuState*>(m_curState)->StopLoopingMusic();
             } else {
                 menu = NULL;
             }
             DoDialog("CONFIG_SETTINGS", Config_AudioDlg, false);
             if (menu) {
-                menu->StartMusic();
+                menu->StartLoopingMusic();
             }
             return true;
         }

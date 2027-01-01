@@ -73,10 +73,8 @@ RVA_DYNINIT(0x0009fd50, 0x5, NW)
 RVA_DYNINIT(0x0009fd70, 0x17, NW)
 RVA_DYNINIT(0x0009fda0, 0x5, None)
 RVA_DYNINIT(0x0009fdc0, 0x1a, None)
-RVA_DYNINIT(0x0009fdf0, 0x5, g_versionRect)
-RVA_DYNINIT(0x0009fe10, 0x29, g_versionRect)
-DATA(0x00245cc8)
-CRect g_versionRect(5, 453, 635, 478);
+RVA_DYNINIT(0x0009fdf0, 0x5, s_rcVersion)
+RVA_DYNINIT(0x0009fe10, 0x29, s_rcVersion)
 
 RVA(0x0009fe50, 0x343)
 b32 CMenuState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
@@ -144,7 +142,7 @@ b32 CMenuState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateI
         m_activateCueDurationMs = 0;
     }
 
-    if (!BuildMainMenuTree(m_menuTree, previousStateId)) {
+    if (!BuildMainMenu(m_menuTree, previousStateId)) {
         return false;
     }
 
@@ -206,12 +204,12 @@ b32 CMenuState::OnEnter(i32 previousState) {
 
     while (ShowCursor(true) < 0) {
     }
-    StartMusic();
+    StartLoopingMusic();
     return true;
 }
 
 RVA(0x000a05a0, 0x74)
-void CMenuState::StartMusic() {
+void CMenuState::StartLoopingMusic() {
     if (m_menuMusicCue == NULL) {
         return;
     }
@@ -229,7 +227,7 @@ void CMenuState::StartMusic() {
 }
 
 RVA(0x000a0640, 0x6a)
-void CMenuState::StopMusicChain() {
+void CMenuState::StopLoopingMusic() {
     if (m_menuMusicCue && m_menuMusicCue->IsPlaying()) {
         m_menuMusicCue->GetSound()->RampVolumeTo(0, 500, true);
         while (m_menuMusicCue->IsPlaying()) {
@@ -243,7 +241,7 @@ b32 CMenuState::OnExit(i32 nextState) {
     m_world->GetDisplayBuffers()->CopyOverlayToBack();
     m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
     u32 start = timeGetTime();
-    StopMusicChain();
+    StopLoopingMusic();
     while (timeGetTime() < start + m_activateCueDurationMs) {
     }
     return true;
@@ -258,7 +256,12 @@ static inline b32 IsPressed(CInputDeviceGroup* devices, u32 buttons) {
     return false;
 }
 
-inline void CMenuState::HandleControllerInput() {
+RVA(0x000a0750, 0x1d0)
+b32 CMenuState::OnUpdate() {
+    CInputDeviceGroup* devices = g_joystickDevices;
+    for (i32 i = 0; i < devices->GetCount(); i++) {
+        devices->GetAt(i)->Poll();
+    }
     if (IsPressed(g_joystickDevices, IDX(INPUT_DOWN))) {
         m_menuTree->MoveFocusDown();
     } else if (IsPressed(g_joystickDevices, IDX(INPUT_UP))) {
@@ -279,19 +282,10 @@ inline void CMenuState::HandleControllerInput() {
             );
         }
     }
-}
-
-RVA(0x000a0750, 0x1d0)
-b32 CMenuState::OnUpdate() {
-    CInputDeviceGroup* devices = g_joystickDevices;
-    for (i32 i = 0; i < devices->GetCount(); i++) {
-        devices->GetAt(i)->Poll();
-    }
-    HandleControllerInput();
 
     m_menuTree->Update(g_frameDelta);
     m_menuTree->DrawActivePage();
-    BuildVersionString(g_versionRect);
+    DisplayVersionInfo(s_rcVersion);
     m_menuTree->PresentFrame();
     return true;
 }
@@ -412,7 +406,7 @@ b32 CMenuState::OnPaint() {
 }
 
 RVA(0x000a0d80, 0xd7)
-void CMenuState::BuildVersionString(CRect bounds) {
+void CMenuState::DisplayVersionInfo(CRect bounds) {
     CString text;
     if (g_versionMid == 0) {
         text.Format("Gruntz v%d.%d", g_versionMajor, g_versionMinor);

@@ -464,6 +464,7 @@ rva	size	name	owner	class
 0x00245c78	0xc	?SE_245c78@@3UGruntDirectionCell@@A	loadgamemenu	copy
 0x00245c88	0xc	?None_245c88@@3UGruntDirectionCell@@A	loadgamemenu	copy
 0x00245c98	0xc	?SW_245c98@@3UGruntDirectionCell@@A	loadgamemenu	copy
+0x00245cc8	0x10	?s_rcVersion_245cc8@@3VCRect@@A	menustate	copy
 0x00245cd8	0xc	?E_245cd8@@3UGruntDirectionCell@@A	menustate	copy
 0x00245ce8	0xc	?N_245ce8@@3UGruntDirectionCell@@A	menustate	copy
 0x00245cf8	0xc	?S_245cf8@@3UGruntDirectionCell@@A	menustate	copy
@@ -473,6 +474,7 @@ rva	size	name	owner	class
 0x00245d38	0xc	?SE_245d38@@3UGruntDirectionCell@@A	menustate	copy
 0x00245d48	0xc	?None_245d48@@3UGruntDirectionCell@@A	menustate	copy
 0x00245d58	0xc	?SW_245d58@@3UGruntDirectionCell@@A	menustate	copy
+0x00245d88	0x10	?s_rcVersion_245d88@@3VCRect@@A	mainmenubuilder	copy
 0x00245d98	0xc	?E_245d98@@3UGruntDirectionCell@@A	mainmenubuilder	copy
 0x00245da8	0xc	?N_245da8@@3UGruntDirectionCell@@A	mainmenubuilder	copy
 0x00245db8	0xc	?S_245db8@@3UGruntDirectionCell@@A	mainmenubuilder	copy

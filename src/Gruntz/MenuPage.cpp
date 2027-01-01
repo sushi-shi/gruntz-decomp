@@ -180,6 +180,7 @@ CAnimatedMenuItem* CMenuPage::AddAnimatedItem(
     }
     return item;
 }
+
 RVA(0x00183990, 0x38)
 b32 CMenuPage::PrepareForActivation() {
     if (m_focusedItem) {
