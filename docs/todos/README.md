@@ -44,3 +44,11 @@ function below a best score it keeps is already in `config/match_baseline.tsv`.
 | `rva`, `unit`, `function` | the function |
 | `lost_max`, `cur` | the score before the change and now |
 | `cause` | the change in front of it, and the evidence that its body is right |
+
+## Versions in other builds
+
+`sibling-shapes.tsv` is written by `gruntz sibling census --unmatched --tsv
+docs/todos/sibling-shapes.tsv`: for each function below MAX 100 the builds that
+hold it unchanged, and per family (Gruntz, Claw, Get Medieval) the version that
+says most about the source, with the number of instructions and numbers that
+differ. The columns are described in `docs/tooling/sibling.md`.

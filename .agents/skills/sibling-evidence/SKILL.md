@@ -30,13 +30,21 @@ link 5.10. Four other builds exist:
 - a Polish build, linked 1999-05-17 with link 5.00: about 180 differ.
 
 178 of the European and Polish differences are the same in both, so those two
-probably came from another compiler build. 66 of the 351 unmatched functions
-have a second version in one of these builds.
+probably came from another compiler build. `gruntz sibling census` counts the
+functions with a second version in one of these builds.
 
-**Sibling games.** Claw (six builds, 1997-07 to 1998-04) shares about 520-610
-Gruntz functions byte for byte, and Get Medieval (1998-04 and 1999-03) about
-630. 28 unmatched Gruntz functions are among them: DDSurface, DDrawShadeBlit,
-LevelPlane, the faders, WwdGrid, NetMgr.
+**Sibling games.** Claw (eight builds, 1997-07 to 1998-04) holds 520 to 670
+Gruntz functions byte for byte and 180 to 330 more with the same instructions
+around another class layout; Get Medieval (five builds, 1998-04 to 1999-03)
+about 690 and 340. Each holds another version of some 200 further functions.
+`docs/todos/sibling-shapes.tsv` lists, for the functions below 100, which
+build has which version, and `docs/todos/cleanup-proposals/sibling-shapes.md`
+the most valuable ones first.
+
+`gruntz sibling find <rva>` says of each build whether the function is `same`,
+`same-shape` (only numbers differ: the same source, another layout),
+`same-mix` or `changed`, with what differs in words; `gruntz sibling diff <rva>
+<build> --context 2` shows it.
 
 **Debug builds.** The Gruntz launcher `AUTORUN.EXE` (DIBMGR, midimgr), the
 1998 dev pack's `softsound.dll` (DSndMgr), and Monolith's debug `.lib` files
@@ -71,6 +79,12 @@ written once, for no game in particular.
 - Test the candidate against all three games. Byte differences between them
   must be relocations, member offsets or a revision of the library, each
   accounted for.
+- A version that differs only in operand order, or in which local has which
+  slot, is a second compile of the same source. The source has to allow both,
+  and what differs is not a statement to change.
+- Of several revisions take the one nearest to retail in date and in the
+  number of differing instructions; what an older one lacks was added later
+  and stands together in the source.
 - A helper that VC5 expanded in Gruntz may be retained out of line in Claw,
   Get Medieval or another Gruntz build.
 - `docs/vc5/patterns/cross-game-binary-oracle-proves-shared-source-family.md`

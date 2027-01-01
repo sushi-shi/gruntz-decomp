@@ -6,10 +6,10 @@
 # program has on its medium, `size` its length in bytes (the index hashes
 # only files of a listed size).
 #
-# family: gruntz   - another build of the game; a function that differs
-#                    from retail is located and classified
-#         claw, medieval - the sibling games built on the same engine code;
-#                    only unchanged functions are reported
+# family: gruntz   - another build of the game: the link order places a
+#                    function that differs from retail
+#         claw, medieval - the sibling games built on the same engine code,
+#                    linked in another order: a function is found by its shape
 #
 # The reference is retail GRUNTZ.EXE (1998-12-05) and is not listed.
 

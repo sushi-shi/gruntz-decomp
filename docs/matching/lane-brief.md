@@ -142,9 +142,11 @@ workers own other units and may be editing them right now.
   `stack-trace` take `--try` too. Never swap a trial into the tree to look at it.
 - `gruntz build --moved` after a header edit lists what moved, split into
   units whose own source changed and units that only saw the header.
-- `gruntz sibling find <rva>` and `gruntz sibling diff <rva> <build>`: the
-  other Gruntz builds, Claw and Get Medieval. A second compiled version of the
-  same source decides between spellings retail cannot tell apart.
+- `gruntz sibling find <rva>` and `gruntz sibling diff <rva> <build>
+  --context 2`: the other Gruntz builds, Claw and Get Medieval, also where the
+  class layout differs. A second compiled version of the same source decides
+  between spellings retail cannot tell apart; look your functions up in
+  `docs/todos/cleanup-proposals/sibling-shapes.md` first.
 - `gruntz sema xref`, `gruntz sema disasm`, `gruntz sema class`: the retail
   image, assembly only.
 

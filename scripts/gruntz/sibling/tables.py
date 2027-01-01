@@ -3,20 +3,26 @@
 A row is a dict with `s` (status) and, where known, `a` (the RVA in that
 build):
 
-  same       the retail bytes occur unchanged (link-filled fields masked);
-             `n` counts the occurrences
-  short      fewer than MIN_COMPARE fixed bytes; not compared
-  absent     not found (builds of another game: nothing more is asked)
-  same-mix / changed
-             a Gruntz build holds a different version at `a` (`size`, the
-             instruction counts `na`/`nb`, `differ`, and `how` it was placed)
-  unplaced   a Gruntz build holds no unchanged copy and no counterpart could
-             be placed
+  same        the retail bytes occur unchanged (link-filled fields masked);
+              `n` counts the occurrences
+  short       too few fixed bytes; not compared
+  same-shape  the same instructions with other numbers in them
+  same-mix    other instructions of the same mnemonics
+  changed     other mnemonics
+  unplaced    a Gruntz build holds no copy and no counterpart could be placed
+  absent      the same for a build of another game
 
-Placing a counterpart needs no symbols: functions keep their link order, so
-the nearest unchanged neighbours on both sides bound a gap in both images,
-and the function starts inside the two gaps are paired in order, with the
-resemblance of the listings deciding where the counts differ.
+The three in the middle carry `size`, the instruction counts `na`/`nb`,
+`differ` (instructions without a partner), `nums` ([kind, retail's, there,
+how often] for each number that differs between partners), `kind` and `words`
+(`shape.reading`), and how the counterpart was found: `how` and `conf`.
+
+Three ways find a counterpart. `gruntz.sibling.search` looks for the shape of
+the code, in every build. A Gruntz build keeps the link order, so the nearest
+unchanged neighbours on both sides bound a gap in both images, and the
+function starts inside the two gaps are paired in order, with the resemblance
+of the code deciding where the counts differ. What is then still missing is
+looked for by content.
 
 Tables are cached in build/sibling/, keyed by the build's sha256 and by a
 digest of the retail image, the labelled extents and VERSION.
@@ -28,24 +34,34 @@ import hashlib
 import json
 import sys
 from bisect import bisect_left, bisect_right
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
 from pathlib import Path
 from typing import Callable, NamedTuple
 
 from gruntz.core.paths import BUILD
-from gruntz.sibling import listing
+from gruntz.sibling import search, shape
+from gruntz.sibling.codes import Codes
 from gruntz.sibling.functions import Function
 from gruntz.sibling.image import Program
 from gruntz.sibling.mask import (Pattern, find_all, image_mask, make_pattern,
-                                 matches_at, strip_padding)
+                                 matches_at)
 
-#: Bump when a change here, in image.py or in listing.py alters a table.
-VERSION = 1
+#: Bump when a change here, in image.py, codes.py, shape.py or search.py
+#: alters a table.
+VERSION = 4
 CACHE = BUILD / "sibling"
 
 SAME, SHORT, ABSENT, UNPLACED = "same", "short", "absent", "unplaced"
-DIFFERENT = (listing.SAME_MIX, listing.CHANGED, UNPLACED)
+#: A counterpart that is not retail's bytes, from the nearest to the farthest.
+SECOND = (shape.SAME_SHAPE, shape.SAME_MIX, shape.CHANGED)
+DIFFERENT = (*SECOND, UNPLACED)
+
+#: What a counterpart is worth as evidence, the most first. The kinds are those
+#: of `shape.reading`: a second compile of one source, then another revision,
+#: then the same code around another layout.
+WORTH = ("swap", "order", "registers", "mixed", "revision", "layout")
 
 #: A duplicated body is resolved by its neighbours; this many hits are kept.
 HIT_LIMIT = 64
@@ -230,121 +246,126 @@ def place(targets: list[int], gap: Gap, retail_starts: list[int],
 
 # -- one build ----------------------------------------------------------------
 
-def _trimmed(prog: Program, rva: int, end: int) -> int:
-    return len(strip_padding(prog.body(rva, end - rva)))
+def second_version(row: dict) -> bool:
+    """The row is another compiled version, not only another layout."""
+    return row["s"] in SECOND and row["kind"] != "layout"
 
 
-class Listings:
-    """Normalised listings of one program, decoded once per function."""
-
-    def __init__(self, prog: Program, sizes: dict[int, int], known: list[int]):
-        self.prog, self.sizes, self.known = prog, sizes, known
-        self._cache: dict[int, tuple[list, int]] = {}
-
-    def decoded(self, rva: int) -> tuple[list[listing.Insn], int]:
-        """(instructions, size) of the function at `rva`. A size stated in
-        `sizes` is exact. Otherwise the body runs to the next known start, on
-        past a start that one of its conditional branches jumps over, and
-        stops early at a natural end (the census missed the next start)."""
-        prog = self.prog
-        lo = prog.image_base + rva
-        size = self.sizes.get(rva)
-        if size is not None:
-            return listing.decode(prog.body(rva, size), lo), size
-        end = prog.next_start(rva, self.known)
-        for _ in range(4):
-            size = _trimmed(prog, rva, end)
-            insns = listing.decode(prog.body(rva, size), lo)
-            if not listing.overruns(listing.code_part(insns, lo, lo + size),
-                                    lo + size):
-                break
-            end = prog.next_start(end, self.known)
-        natural = listing.natural_end(insns, lo, lo + size)
-        if natural < lo + size:
-            size = _trimmed(prog, rva, natural - prog.image_base)
-            insns = [i for i in insns if i.addr < lo + size]
-        return insns, size
-
-    def code(self, rva: int, callee=None) -> tuple[list[listing.Line], int]:
-        """(normalised lines, size); cached when no `callee` namer is given."""
-        if callee is None and rva in self._cache:
-            return self._cache[rva]
-        insns, size = self.decoded(rva)
-        lo = self.prog.image_base + rva
-        got = (listing.normalise(listing.code_part(insns, lo, lo + size), lo,
-                                 lo + size, self.prog.absolute_range, callee),
-               size)
-        if callee is None:
-            self._cache[rva] = got
-        return got
+def worth(row: dict) -> tuple:
+    """Sorts the rows of one function, the best evidence first."""
+    if row["s"] in SECOND:
+        return (WORTH.index(row["kind"]), row["conf"] != search.SURE,
+                row["differ"], sum(n for *_x, n in row["nums"]))
+    return (len(WORTH) + (row["s"] != SAME),)
 
 
-def build_table(ref: Program, functions: list[Function],
-                patterns: list[Pattern], sib: Program, family: str,
-                threads: int = 4) -> dict[int, dict]:
-    rvas = [f.rva for f in functions]
-    locate = family == "gruntz"
-    hits, anchors, weak = correspond(rvas, patterns, sib.text, sib.text_rva,
-                                     HIT_LIMIT if locate else 2)
+def _row(here: list, there: list, size: int, hit: search.Hit) -> dict:
+    verdict = shape.compare(here, there)
+    numbers = Counter((n.kind, n.left, n.right) for n in verdict.numbers)
+    return {"s": verdict.cls, "a": hit.rva, "how": hit.how,
+            "conf": hit.confidence, "size": size, "na": verdict.left,
+            "nb": verdict.right, "differ": verdict.differ,
+            "kind": verdict.kind, "words": verdict.words,
+            "resized": sum(n.resized for n in verdict.numbers),
+            "nums": [[*key, n] for key, n in numbers.most_common()]}
+
+
+class Reference:
+    """Retail's functions, decoded and indexed once for every build."""
+
+    def __init__(self, ref: Program, functions: list[Function]):
+        self.program, self.functions = ref, functions
+        self.rvas = [f.rva for f in functions]
+        self.patterns = retail_patterns(ref, functions)
+        self.codes = Codes(ref, {f.rva: f.size for f in functions}, self.rvas)
+        self.tokens = {rva: search.tokens(self.codes.insns(rva))
+                       for rva in self.rvas}
+        self.copies = Counter(self.tokens.values())
+        self.content = search.ContentIndex(self.rvas, self.codes)
+        self.starts = sorted(set(ref.starts()) | set(self.rvas))
+
+
+def build_table(ref: Reference, sib: Program, family: str) -> dict[int, dict]:
+    functions, patterns, rvas = ref.functions, ref.patterns, ref.rvas
+    gruntz = family == "gruntz"
+    hits, anchors, weak = correspond(rvas, patterns, sib.text, sib.text_rva)
     rows: dict[int, dict] = {}
     missing = []
     for k, fn in enumerate(functions):
         if not patterns[k].comparable:
             rows[fn.rva] = {"s": SHORT}
-            if locate and k in weak:
+            if gruntz and k in weak:
                 rows[fn.rva]["a"] = weak[k]
         elif hits[k]:
             rows[fn.rva] = {"s": SAME, "n": len(hits[k]),
                             "a": anchors.get(k, hits[k][0])}
-            if locate and k not in anchors:
+            if k not in anchors:
                 rows[fn.rva]["ambiguous"] = True
-        elif locate:
-            missing.append(k)
         else:
-            rows[fn.rva] = {"s": ABSENT}
+            missing.append(fn.rva)
     if not missing:
         return rows
 
-    order = sorted(anchors)
-    retail_starts = sorted(set(ref.starts()) | set(rvas))
-    ours = Listings(ref, {f.rva: f.size for f in functions}, rvas)
-    theirs = Listings(sib, {}, sorted(set(anchors.values())))
+    certain = {rvas[k]: a for k, a in anchors.items()}
+    ours = ref.codes
+    theirs = Codes(sib, {}, sorted(set(certain.values())))
+    neighbours = search.Neighbours(certain)
+    taken = {at for found in hits for at in found}
+
+    def settle(found: dict[int, search.Hit]) -> None:
+        for rva, hit in found.items():
+            here = ours.insns(rva)
+            if hit.how.startswith("shape"):
+                # retail's instruction count states the extent
+                there = theirs.read(hit.rva, 2 * ours.sizes[rva] + 64,
+                                    len(here))
+                size = there[-1].end - there[0].at
+                theirs.sizes[hit.rva] = size
+            there, size = theirs.code(hit.rva)
+            rows[rva] = _row(here, there, size, hit)
+            missing.remove(rva)
+
+    settle(search.by_shape({rva: ref.tokens[rva] for rva in missing},
+                           ref.copies, search.ShapeIndex(sib, theirs),
+                           neighbours, taken))
+    if gruntz:
+        settle(_by_order(ref, list(missing), neighbours.anchors, sib, theirs))
+    if missing:
+        taken.update(row["a"] for row in rows.values() if "a" in row)
+        settle(search.by_content(list(missing), ours, theirs, ref.content,
+                                 search.ContentIndex(sib.starts(), theirs),
+                                 neighbours, taken))
+    for rva in missing:
+        rows[rva] = {"s": UNPLACED if gruntz else ABSENT}
+    return rows
+
+
+def _by_order(ref: Reference, missing: list[int], certain: dict[int, int],
+              sib: Program, theirs: Codes) -> dict[int, search.Hit]:
+    """The counterparts the link order of a Gruntz build places."""
+    order = sorted(certain)
 
     def ratio(a: int, b: int) -> float:
-        left, right = ours.code(a)[0], theirs.code(b)[0]
+        left, right = ref.codes.insns(a), theirs.insns(b)
         if not left or not right or not 1 / 3 <= len(left) / len(right) <= 3:
             return 0.0
-        return listing.compare(left, right).ratio
+        return shape.ratio(left, right, ALIGN_FLOOR)
 
     gaps: dict[tuple, list[int]] = {}
-    for k in missing:
-        i = bisect_left(order, k)
+    for rva in missing:
+        i = bisect_left(order, rva)
         gaps.setdefault((order[i - 1] if i else None,
-                         order[i] if i < len(order) else None), []).append(k)
-
-    def one_gap(item) -> dict[int, dict]:
-        (before, after), members = item
-        gap = Gap((rvas[before], anchors[before]) if before is not None else None,
-                  (rvas[after], anchors[after]) if after is not None else None)
-        placed = place([rvas[k] for k in members], gap, retail_starts,
-                       sib.starts(), ratio)
-        out = {}
-        for rva, (start, how) in placed.items():
-            if start is None:
-                out[rva] = {"s": UNPLACED}
-                continue
-            right, size = theirs.code(start)
-            verdict = listing.compare(ours.code(rva)[0], right)
-            out[rva] = {"s": verdict.cls, "a": start, "how": how, "size": size,
-                        "na": verdict.left, "nb": verdict.right,
-                        "differ": verdict.differ}
-        return out
-
-    sib.starts()
-    with ThreadPoolExecutor(max_workers=threads) as pool:
-        for part in pool.map(one_gap, gaps.items()):
-            rows.update(part)
-    return rows
+                         order[i] if i < len(order) else None), []).append(rva)
+    out = {}
+    for (before, after), members in gaps.items():
+        gap = Gap((before, certain[before]) if before is not None else None,
+                  (after, certain[after]) if after is not None else None)
+        for rva, (start, how) in place(members, gap, ref.starts,
+                                       sib.starts(), ratio).items():
+            if start is not None:
+                out[rva] = search.Hit(start, how, search.LIKELY
+                                      if how == "similar" else search.SURE)
+    return out
 
 
 # -- cache --------------------------------------------------------------------
@@ -380,13 +401,12 @@ def _store(sha256: str, digest: str, rows: dict[int, dict]) -> None:
     tmp.replace(path)
 
 
-_WORK: tuple | None = None       # (ref, functions, patterns), set before fork
+_WORK: Reference | None = None       # set before fork
 
 
 def _compute(job: tuple[str, str, str]) -> tuple[str, dict[int, dict]]:
     key, path, family = job
-    ref, functions, patterns = _WORK
-    return key, build_table(ref, functions, patterns, Program(path), family)
+    return key, build_table(_WORK, Program(path), family)
 
 
 def load_tables(ref: Program, functions: list[Function],
@@ -407,8 +427,7 @@ def load_tables(ref: Program, functions: list[Function],
     if todo:
         print(f"[sibling] comparing {len(functions)} functions with "
               f"{len(todo)} build(s) ...", file=sys.stderr)
-        _WORK = (ref, functions, retail_patterns(ref, functions))
-        ref.starts()
+        _WORK = Reference(ref, functions)
         sha_of = {key: sha256 for key, _p, _f, sha256 in todo}
         work = [(key, path, family) for key, path, family, _s in todo]
         if jobs > 1 and len(work) > 1:

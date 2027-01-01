@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import sys
+from collections import Counter
 
 from gruntz.core.paths import BUILD, retail_exe
 from gruntz.sibling import builds as cfg
 from gruntz.sibling import functions as fns
-from gruntz.sibling import listing, tables
+from gruntz.sibling import listing, shape, tables
+from gruntz.sibling.codes import Codes
 from gruntz.sibling.image import ImageError, Program
 from gruntz.sibling.mask import MIN_COMPARE, find_all, matches_at
 from gruntz.tool import ToolError
@@ -95,18 +97,36 @@ def status(args) -> int:
 
 # -- find ---------------------------------------------------------------------
 
+def _numbers(row: dict) -> list[shape.Number]:
+    return [shape.Number(kind, left, right, False)
+            for kind, left, right, n in row["nums"] for _ in range(n)]
+
+
+def _measure(row: dict) -> str:
+    """How far a counterpart is from retail, in numbers."""
+    parts = []
+    if row["s"] != shape.SAME_SHAPE:
+        parts.append(f"{row['differ']} of {max(row['na'], row['nb'])} "
+                     f"instructions differ")
+    numbers = sum(n for *_x, n in row["nums"])
+    parts.append(f"{numbers} number{'' if numbers == 1 else 's'} differ"
+                 f"{'s' if numbers == 1 else ''}")
+    return ", ".join(parts)
+
+
 def _describe(row: dict) -> str:
     s = row["s"]
     at = f"0x{row['a']:x}" if "a" in row else "-"
     if s == tables.SAME:
         extra = f"  ({row['n']} copies)" if row["n"] > 1 else ""
-        return f"{s:<9} {at}{extra}"
-    if s in (listing.SAME_MIX, listing.CHANGED):
-        return (f"{s:<9} {at}  size {row['size']}, {row['nb']} instructions, "
-                f"{row['differ']} differ, placed by {row['how']}")
+        return f"{s:<10} {at}{extra}"
+    if s in tables.SECOND:
+        return (f"{s:<10} {at}  size {row['size']}, {row['nb']} instructions; "
+                f"{_measure(row)}; {row['words']}  [{row['conf']}: "
+                f"{row['how']}]")
     if s == tables.SHORT and "a" in row:
-        return f"{s:<9} {at}  (not compared; bytes agree at the expected place)"
-    return f"{s:<9} {at}"
+        return f"{s:<10} {at}  (not compared; bytes agree at the expected place)"
+    return f"{s:<10} {at}"
 
 
 def find(args) -> int:
@@ -127,13 +147,24 @@ def find(args) -> int:
         row = rows[b.key][fn.rva]
         differs |= row["s"] in tables.DIFFERENT
         print(f"  {b.key:<{width}}  {b.family:<8}  {b.linked}  {_describe(row)}")
+        if row["s"] in tables.SECOND and row["nums"]:
+            print(f"  {'':<{width}}  {shape.summary(_numbers(row))}")
     return 1 if differs else 0
 
 
 # -- census -------------------------------------------------------------------
 
+FAMILIES = ("gruntz", "claw", "medieval")
 CENSUS_HEADER = ["rva", "size", "unit", "function", "max", "compared",
-                 "same", "differs"]
+                 "same", *FAMILIES, "reading"]
+
+
+def _cell(key: str, row: dict) -> str:
+    """One build's version in a table: status, build, distance."""
+    if row["s"] in tables.SECOND:
+        return f"{row['s']} {key}: {_measure(row)}" \
+               + ("" if row["conf"] == "sure" else " (likely)")
+    return f"{row['s']} {key}" if row["s"] == tables.SAME else ""
 
 
 def census(args) -> int:
@@ -144,19 +175,30 @@ def census(args) -> int:
             continue
         mine = {b.key: rows[b.key][fn.rva] for b in have}
         short = all(r["s"] == tables.SHORT for r in mine.values())
+        best = {}
+        for b in have:
+            row = mine[b.key]
+            if b.family not in best or tables.worth(row) \
+                    < tables.worth(mine[best[b.family]]):
+                best[b.family] = b.key
+        top = min(best.values(), key=lambda key: tables.worth(mine[key]))
         out.append([
             f"0x{fn.rva:x}", str(fn.size), fn.unit, fn.name,
             "" if fn.best is None else f"{fn.best:.2f}",
             "short" if short else str(tables.retail_pattern(ref, fn).fixed),
             ",".join(k for k, r in mine.items() if r["s"] == tables.SAME),
-            ",".join(f"{k}:{r['s']}" for k, r in mine.items()
-                     if r["s"] in tables.DIFFERENT)])
+            *(_cell(best[f], mine[best[f]]) if f in best else ""
+              for f in FAMILIES),
+            mine[top]["words"] if mine[top]["s"] in tables.SECOND else ""])
     if args.tsv:
         from gruntz.core.tsv import write
         banner = ["# gruntz sibling census"
                   + (" --unmatched" if args.unmatched else "")
                   + ": per retail function, the builds holding it unchanged "
-                    "and the Gruntz builds holding another version."]
+                    "and per family the version that says most about the "
+                    "source: another compiled version before the same "
+                    "instructions around another layout, and that before "
+                    "unchanged bytes. The reading is that of the best one."]
         write(args.tsv, banner, CENSUS_HEADER, out)
     else:
         print("\t".join(CENSUS_HEADER))
@@ -168,27 +210,29 @@ def census(args) -> int:
     print(f"{len(out)} functions listed, {compared} long enough to compare "
           f"({MIN_COMPARE}+ fixed bytes)", file=report)
     width = max(len(b.key) for b in have)
-    print(f"{'build':<{width}}  {'family':<8}  {'linked':<10}  {'same':>5}  "
-          f"{'same-mix':>8}  {'changed':>7}  {'unplaced':>8}", file=report)
-    below = {f.rva for f in functions
-             if f.best is not None and f.best < 100.0}
-    second: set[int] = set()
+    columns = (tables.SAME, *tables.SECOND, tables.UNPLACED)
+    print(f"{'build':<{width}}  {'family':<8}  {'linked':<10}  "
+          + "  ".join(f"{c:>10}" for c in columns), file=report)
     for b in have:
-        count = dict.fromkeys((tables.SAME, *tables.DIFFERENT), 0)
-        for rva, row in rows[b.key].items():
-            if rva in listed and row["s"] in count:
-                count[row["s"]] += 1
-                if row["s"] in (listing.SAME_MIX, listing.CHANGED):
-                    second.add(rva)
-        gruntz = b.family == "gruntz"
-        cells = [f"{count[s]:>{w}}" if gruntz else f"{'-':>{w}}"
-                 for s, w in ((listing.SAME_MIX, 8), (listing.CHANGED, 7),
-                              (tables.UNPLACED, 8))]
+        count = Counter(row["s"] for rva, row in rows[b.key].items()
+                        if rva in listed)
+        cells = [str(count[c]) if b.family == "gruntz" or c != tables.UNPLACED
+                 else "-" for c in columns]
         print(f"{b.key:<{width}}  {b.family:<8}  {b.linked:<10}  "
-              f"{count[tables.SAME]:>5}  " + "  ".join(cells), file=report)
-    print(f"{len(second & below)} functions below MAX 100 have a located "
-          f"second version in a Gruntz build ({len(second)} functions in all)",
-          file=report)
+              + "  ".join(f"{c:>10}" for c in cells), file=report)
+    below = {f.rva for f in functions
+             if f.best is not None and f.best < 100.0} & listed
+    for what, families in (("another Gruntz build", ("gruntz",)),
+                           ("another game", ("claw", "medieval"))):
+        tabs = [rows[b.key] for b in have if b.family in families]
+        second = {rva for t in tabs for rva in listed
+                  if tables.second_version(t[rva])}
+        held = {rva for t in tabs for rva in listed
+                if t[rva]["s"] in (tables.SAME, *tables.SECOND)}
+        print(f"{what}: {len(held & below)} functions below MAX 100 are "
+              f"there, {len(second & below)} of them as a second compiled "
+              f"version ({len(held)} and {len(second)} of all listed)",
+              file=report)
     if args.tsv:
         print(f"table written to {args.tsv}")
     return 0
@@ -236,20 +280,37 @@ def diff(args) -> int:
         rva = placed.get(sib.through_thunk(target - sib.image_base))
         return f"fn 0x{rva:x}" if rva is not None else "?"
 
-    left, _size = tables.Listings(ref, {fn.rva: fn.size}, []).code(fn.rva, ours)
-    right, size = tables.Listings(
-        sib, {}, sorted(a for a, rva in placed.items()
-                        if table[rva]["s"] == tables.SAME)).code(start, theirs)
-    verdict = listing.compare(left, right)
+    left, _size = Codes(ref, {fn.rva: fn.size}, []).code(fn.rva)
+    known = sorted(a for a, rva in placed.items()
+                   if table[rva]["s"] == tables.SAME)
+    extent = {start: row["size"]} if row.get("a") == start and "size" in row \
+        else {}
+    right, size = Codes(sib, extent, known).code(start)
+    verdict = shape.compare(left, right)
     print(f"retail 0x{fn.rva:x} ({fn.size} bytes, {verdict.left} instructions)"
           f"  vs  {build.key} 0x{start:x} ({size} bytes, {verdict.right} "
           f"instructions)")
     print(f"{fn.unit or '-'}  {fn.name or '-'}")
-    print(f"{verdict.cls}: {verdict.differ} instructions differ")
+    print(f"{verdict.cls}: {verdict.differ} instructions and "
+          f"{len(verdict.numbers)} numbers differ: {verdict.words}")
+    if verdict.numbers:
+        print(f"numbers: {shape.summary(verdict.numbers, 24)}")
     print()
-    for line in listing.side_by_side(left, right, args.width):
+    rows = listing.side_by_side(_lines(ref, left, fn.size, ours),
+                                _lines(sib, right, size, theirs), args.width)
+    for line in listing.around(rows, args.width, args.context):
         print(line)
     return 1
+
+
+def _lines(prog: Program, code: list[shape.Insn], size: int,
+           callee) -> list[listing.Line]:
+    if not code:
+        return []
+    lo = code[0].at
+    return listing.lines(code, prog.body(lo - prog.image_base,
+                                         code[-1].end - lo),
+                         lo + size, prog.absolute_range, callee)
 
 
 # -- check --------------------------------------------------------------------

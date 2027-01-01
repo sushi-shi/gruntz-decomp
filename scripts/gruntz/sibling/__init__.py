@@ -11,15 +11,18 @@
 
     gruntz sibling find <rva|mangled-name>
         One retail function across every build: where its bytes occur
-        unchanged, and for a Gruntz build that holds another version, where
-        that version is and how it differs (same-mix, changed, unplaced).
+        unchanged, where the same instructions stand with other numbers in
+        them (same-shape: another class layout), and where another version
+        stands and how it differs (same-mix, changed).
 
     gruntz sibling census [--unmatched] [--tsv PATH]
         The same for every labelled function (or only MAX < 100), and the
         counts per build.
 
     gruntz sibling diff <rva|mangled-name> <build> [--at ADDRESS]
-        Retail's version beside that build's, as normalised disassembly.
+                        [--context N]
+        Retail's version beside that build's, as normalised disassembly,
+        with the numbers that differ marked.
 
     gruntz sibling check <unit> [--function NAME]
         Which builds contain the bytes OUR object for that unit compiles to.
@@ -85,6 +88,8 @@ def main(argv=None) -> int:
     d.add_argument("--at", metavar="ADDRESS",
                    help="compare with the code at this address of the build "
                         "instead of the located counterpart")
+    d.add_argument("--context", type=int, metavar="N",
+                   help="only the rows that differ and N rows around each")
     d.add_argument("--width", type=int, default=46,
                    help="width of the left column (default 46)")
 

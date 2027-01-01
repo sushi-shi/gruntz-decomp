@@ -39,7 +39,8 @@ decompiler on any Gruntz build.
 Claw (1997) and Get Medieval (1998) were built on the same 2D engine and
 shared libraries. Each contains several hundred Gruntz functions byte for
 byte, mostly DirectDraw surfaces, sound, input, network, level planes and
-faders.
+faders, and a few hundred more whose code is the same around another class
+layout. `gruntz sibling find` reports both.
 
 | Game | Builds held (link date) |
 | :-- | :-- |

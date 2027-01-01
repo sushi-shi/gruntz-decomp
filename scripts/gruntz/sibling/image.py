@@ -120,7 +120,7 @@ class Program:
         return best
 
 
-def _ends_a_function(text: bytes, off: int, absolute: tuple[int, int],
+def ends_a_function(text: bytes, off: int, absolute: tuple[int, int],
                      fill: bool = True) -> bool:
     """True when the bytes before `off` can close the previous function:
     fill (when `fill`), a return, an unconditional jump, or the tail of a
@@ -162,7 +162,7 @@ def _scan_starts(prog: Program) -> set[int]:
         a function that does not return)."""
         if 0 <= off < n and (base + off) % 16 == 0 and not table(off) \
                 and text[off] not in _FILL and (
-                _ends_a_function(text, off, prog.absolute_range)
+                ends_a_function(text, off, prog.absolute_range)
                 or (after_call and off >= 5 and text[off - 5] == 0xE8)):
             out.add(base + off)
 
@@ -189,7 +189,7 @@ def _scan_starts(prog: Program) -> set[int]:
         end = off - 1
         while end > 0 and text[end - 1] in _FILL:
             end -= 1
-        if _ends_a_function(text, end, prog.absolute_range, fill=False):
+        if ends_a_function(text, end, prog.absolute_range, fill=False):
             out.add(base + off)
     for site in absolute_sites(text, lo, lo + n):
         admit_after_fill(struct.unpack_from("<I", text, site)[0] - lo)

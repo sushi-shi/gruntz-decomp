@@ -6,7 +6,8 @@ Medieval, which share the engine. [Other builds as evidence](../oracles/README.m
 describes them and what they prove. `gruntz sibling` answers, per function:
 
 - which builds hold retail's bytes unchanged;
-- which Gruntz builds hold a different version, where it is and how it differs;
+- which hold the same instructions around another class layout;
+- which hold a different version, where it is and how it differs;
 - which builds contain the bytes that our own compiled object produces.
 
 A second compiled version of one source is a constraint: one source has to
@@ -49,15 +50,15 @@ always retail (`build/exe/GRUNTZ.EXE`) and is not listed.
 | `gruntz sibling status [--rescan]` | which configured builds were found |
 | `gruntz sibling find <rva\|mangled-name>` | one retail function across every build |
 | `gruntz sibling census [--unmatched] [--tsv PATH]` | every labelled function (or only MAX < 100) across every build, and the counts per build |
-| `gruntz sibling diff <rva\|mangled-name> <build> [--at ADDRESS]` | retail's version beside that build's, as normalised disassembly |
+| `gruntz sibling diff <rva\|mangled-name> <build> [--at ADDRESS] [--context N]` | retail's version beside that build's, as normalised disassembly; with `--context` only the rows that differ and N around them |
 | `gruntz sibling check <unit> [--function NAME]` | which builds contain the bytes our object for that unit compiles to |
 
 Exit codes: 0 answered; 1 answered with a difference (a build is missing, the
 function differs somewhere); 2 a prerequisite is missing.
 
 The first `find`, `census` or `diff` compares every function with every build
-and caches one table per build in `build/sibling/`. A table is recomputed when
-the labelled extents change; `--refresh` forces it.
+(about a minute) and caches one table per build in `build/sibling/`. A table is
+recomputed when the labelled extents change; `--refresh` forces it.
 
 ## What "same" means
 
@@ -70,8 +71,65 @@ than 24 bytes outside those fields is `short` and is not compared.
 not say the masked call reaches the same function or the masked address names
 the same global.
 
-For Claw and Get Medieval nothing more is asked: a function is `same` or
-`absent`.
+## The shape of a function
+
+A class is laid out differently in each game, so an engine function of
+unchanged source has other member offsets in Claw than in Gruntz, and its bytes
+do not occur there. What does not change is its shape: the instructions with
+their numbers left out. Opcode, operand kinds, registers and scale are kept;
+displacements, immediates and branch distances are compared apart. The width
+of a number does not count, because a member that moves across 0x80 changes
+the encoding and not the code.
+
+| status | meaning |
+| :-- | :-- |
+| `same` | retail's bytes |
+| `same-shape` | the same instructions, other numbers in them |
+| `same-mix` | the same multiset of mnemonics: registers, operand order or instruction order differ |
+| `changed` | the mnemonics differ |
+| `unplaced`, `absent` | nothing found, in a Gruntz build and in another game |
+
+Every counterpart carries a reading of its difference:
+
+| reading | what it means for the source |
+| :-- | :-- |
+| the same instructions | another layout or another constant; the build says what retail says |
+| operand order only, or operands or locals exchanged | a second compile of the same source; the count of names in front decides |
+| other registers, or another place | a second compile, or a small change of the source |
+| only in retail, only there | another revision, with what was added |
+
+`same-shape` can still be a second compile: when two members or two locals
+have changed places with each other, the reading says so. The numbers that
+differ are listed as `member 0x34 there 0x3c (x5)`. Kinds: `member` (from a
+register), `frame` (from ESP), `constant`.
+
+### How a counterpart is found, and how sure it is
+
+In brackets behind each: `sure` or `likely`, and the way.
+
+- `shape, beside its neighbour`: the shape stands where a neighbour already
+  found predicts it. Functions keep their distance inside one object of a
+  library, in every game.
+- `shape, found once`: the shape occurs once in the build and once in retail,
+  has 24 instructions or more, and no neighbour is near. 60 make it sure.
+- `content, ...`: another version of the code. The candidate shares the most
+  rare runs of instructions, resembles no other function of retail more, and
+  stands beside a neighbour or is far ahead of the next candidate.
+- `anchored`, `order`, `similar`: placed by the link order of a Gruntz build,
+  see below.
+
+A function of fewer than 12 instructions is never claimed. Asked for functions
+whose place had been taken away, the search named another function in one case
+of twenty, nearly always the twin of a pair such as `ResolveLeftCollision` and
+`ResolveRightCollision`. Read `diff` before building on a `likely` one.
+
+### The table of `census`
+
+`same` lists the builds with retail's bytes. The columns `gruntz`, `claw` and
+`medieval` give the version of that family that says most about the source: a
+second compile before another revision, that before the same instructions around
+another layout, and that before unchanged bytes, each with its distance.
+`reading` describes the best of the three.
 
 ## Where an object ends
 
@@ -94,11 +152,9 @@ front tells the start of an object as well: `CWwdSpatialMgr::Init` has the small
 moves in retail, the palette registry in the Claw of 1997-07-13 and the page in
 the one of 1998-01-06. So `WwdSpatialMgr.cpp` begins with `OnFound`.
 
-`find` compares bytes. A library function whose class has a member elsewhere in
-the other game differs in one offset and is `absent`, though it stands there.
-Compare the mnemonics and registers with every number left out, and the order
-can still be read: the four callbacks of `LogicEventDispatch.cpp` read their
-logic at another offset in Get Medieval, and behind them stands
+A `same-shape` function serves as well: the four callbacks of
+`LogicEventDispatch.cpp` read their logic at another offset in Get Medieval, and
+behind them stands
 `CMovingLogic::Move` in front of the initialisers of `UserLogic.cpp`, which retail
 has the other way round.
 
@@ -113,24 +169,14 @@ NetMgr's nodes keep it.
 
 Functions keep their link order between builds. For a function with no
 unchanged copy, the nearest unchanged neighbours on each side bound a gap in
-both images, and the function starts inside the two gaps are paired. The
-report says how the counterpart was placed:
+both images, and the function starts inside the two gaps are paired:
 
 - `anchored`: both neighbours predict the same start.
 - `order`: the gap holds as many starts on each side, and the pairs that
   resemble each other all sit at equal positions.
 - `similar`: paired by resemblance, keeping the order of the starts.
 
-and classifies the difference from the two disassemblies:
-
-- `same-mix`: both versions use the same multiset of mnemonics. The likely
-  difference is register choice, operand order or instruction order.
-- `changed`: the mnemonic multisets differ.
-- `unplaced`: no counterpart was found. In a demo this is usually a function
-  the demo does not have.
-
-`differ` counts the instructions of the longer version that have no equal
-partner in the other, comparing position-independent text.
+A function that is `unplaced` in a demo is usually one the demo does not have.
 
 A later build can contain a real source change. `same-mix` in a build linked
 weeks later suggests a second compile of unchanged source; `changed` needs a
@@ -148,11 +194,15 @@ tables stored after the code are left out. The mark between the columns:
 | :-- | :-- |
 | (blank) | equal |
 | `~` | equal apart from a branch offset or the callee |
+| `#` | equal apart from a number |
 | `\|` | different instructions |
 | `<` `>` | present on one side only |
 
+Only `#` marks: the same source around another layout. Any `|`, `<` or `>`:
+another compile or another revision.
+
 `--at ADDRESS` compares with the code at an address of your choice in that
-build, for an `unplaced` function or a build of another game.
+build, for a function no search has found.
 
 ## Checking our own object
 
@@ -177,8 +227,13 @@ bytes at another address: a duplicate body, not this function.
   between functions. A function that nothing references and that no fill
   precedes is missed, and its predecessor's extent then runs into it; a
   listing that ends in a second prologue shows this.
-- Placement assumes unchanged link order between the bounding neighbours. A
-  function moved to another place in the image is `unplaced`.
+- The unoptimised builds (the launcher's debug build, Monolith's debug
+  libraries) are not compared. Without optimisation every local lies in memory
+  and every helper is called, so no shape survives; read them by hand
+  ([other builds as evidence](../oracles/README.md#debug-builds)).
+- `same-shape` ignores every number, a constant as well as an offset. Two
+  functions that differ only in a flag have one shape; the list of numbers
+  shows it.
 - Only functions with a sized label (`RVA`, `RVA_COMPGEN`, `RVA_DYNINIT`) are
   listed; the zlib rows of the baseline are not.
 - Identical bodies cannot be told apart by content. The copy a neighbour
