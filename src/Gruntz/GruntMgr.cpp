@@ -1251,15 +1251,12 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
     if (grunt == NULL || grunt->IsEntranceCommitted() == false || grunt->IsBusy() != false) {
         return UNIT_ACTION_REFUSED;
     }
-    i32 argTileX = worldX >> TILE_SHIFT_PX;
-    i32 argTileY = worldY >> TILE_SHIFT_PX;
+    Coord argTile = ScreenTile(Coord(worldX, worldY));
+    i32 argTileX = argTile.m_x;
+    i32 argTileY = argTile.m_y;
     i32 cellTileX = grunt->LastTilePx().m_x >> TILE_SHIFT_PX;
     i32 cellTileY = grunt->LastTilePx().m_y >> TILE_SHIFT_PX;
-    CDynamic* o = grunt->m_object;
-    if (o->m_screenX != grunt->LastTilePx().m_x) {
-        return UNIT_ACTION_OUT_OF_RANGE;
-    }
-    if (o->m_screenY != grunt->LastTilePx().m_y) {
+    if (!IsGruntAtSavedScreenPos(grunt)) {
         return UNIT_ACTION_OUT_OF_RANGE;
     }
 
