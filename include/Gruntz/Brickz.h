@@ -125,6 +125,9 @@ inline BrickzCell CMapMgr::CellAt(i32 x, i32 y) {
         return m_rows[y][x];
     }
     BrickzCell cell;
+    // Retail bug: this sets every byte to one, not the flags to CELL_FLAG_SOLID, so a tile outside
+    // the map counts as solid, water, covered powerup and time bomb at once. CellFlagsAt gives
+    // only CELL_FLAG_SOLID there.
     memset(&cell, 1, sizeof(cell));
     return cell;
 }
@@ -320,6 +323,10 @@ inline void CMapMgr::ComputeCellFlags(i32 x, i32 y, i32 tileId) {
             if (r < 0 || static_cast<u32>(r) >= m_height) {
                 continue;
             }
+            // Retail bug: this leaves out the first column of the map, while the rows are tested
+            // with "r < 0" right above. Water there keeps its old CELL_FLAG_WATER_CROSSING when a
+            // tile beside it changes, so a grunt with a spring is let over it, or stopped at it,
+            // wrongly.
             if (c <= 0 || static_cast<u32>(c) >= m_width) {
                 continue;
             }

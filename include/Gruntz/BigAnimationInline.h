@@ -13,6 +13,8 @@ template<class Logic> inline void CheckLargeAnimation(Logic* logic) {
     if (logic->GetSpriteObject()->GetFrameImage() == NULL) {
         return;
     }
+    // Retail bug: the width of the image is held against the limit for the height, too; a limit
+    // for the width is never read.
     if (FrameSize(logic->GetSpriteObject()->GetFrameImage()).x
             < g_ButeMgr.GetInt("World", "BigActHeight")
         && FrameSize(logic->GetSpriteObject()->GetFrameImage()).y
