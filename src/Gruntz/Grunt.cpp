@@ -33,8 +33,6 @@
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
-#include <Gruntz/GameStateRecord.h>
-#include <Gruntz/GameStateRecordLoad.h>
 #include <Gruntz/GruntActionInline.h>
 #include <Gruntz/GruntAiState.h>
 #include <Gruntz/GruntCombatClockInline.h>
@@ -44,8 +42,6 @@
 #include <Gruntz/GruntDirection.h>
 #include <Gruntz/GruntDirectionInline.h>
 #include <Gruntz/GruntDirStatics.h>
-#include <Gruntz/GruntEntranceArrival.h>
-#include <Gruntz/GruntEntranceMove.h>
 #include <Gruntz/GruntHealthSprite.h>
 #include <Gruntz/GruntIdentity.h>
 #include <Gruntz/GruntMgr.h>
@@ -241,7 +237,7 @@ CGrunt::CGrunt(CDynamic* owner) : CMovingLogic(owner, CMovingLogic::GRUNT_SCALE)
 
 RVA(0x00048360, 0x7e)
 void CGrunt::Term() {
-    this->RecycleCoords();
+    RecycleCoords();
 
     while (HeadOrder() != NULL) {
         DeleteHeadOrder();
@@ -370,8 +366,6 @@ void CGrunt::SetAnis(b32 toyMode, b32 mobileToy) {
     LOAD_POSE(AT(m_poseToy, GRUNT_TOY_BREAK), "_TOY-BREAK");
 }
 
-#undef LOAD_POSE
-
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0004a780, 0x1ec)
@@ -455,14 +449,14 @@ GruntDirectionCell* CGrunt::GetDirectionTo(CGrunt* other, bool preferDiagonal) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0004a9f0, 0x1aa)
 b32 CGrunt::IntersectsTileObjectAxes() {
-    CGrunt* tgt = m_triggerMgr->FindAtPixel(m_object->m_screenX, m_object->m_screenY);
-    if (tgt == NULL) {
+    CGrunt* target = m_triggerMgr->FindAtPixel(m_object->m_screenX, m_object->m_screenY);
+    if (target == NULL) {
         return false;
     }
     RECT r;
-    CopyRect(&r, &tgt->m_wwdObject->m_area);
-    CDynamic* th = tgt->GetSpriteObject();
-    OffsetRect(&r, th->m_screenX, th->m_screenY);
+    CopyRect(&r, &target->m_wwdObject->m_area);
+    CDynamic* targetObject = target->GetSpriteObject();
+    OffsetRect(&r, targetObject->m_screenX, targetObject->m_screenY);
 
     POINT a, b;
 
@@ -1124,7 +1118,7 @@ void CGrunt::SetEntrancePos(b32 clearArrivalState, b32 recycleRoute) {
         m_actionTargetsGrunt = false;
     }
     if (recycleRoute && m_aiType != AI_BATTLEZ_PATH && !CoordsEmpty()) {
-        this->RecycleCoords();
+        RecycleCoords();
     }
 }
 
@@ -1324,7 +1318,7 @@ b32 CGrunt::ShowSelectedSprite() {
 
 RVA(0x0004d800, 0x440)
 b32 CGrunt::Init(
-    class CGruntMgr* board,
+    CGruntMgr* board,
     i32 playerIndex,
     i32 unitIndex,
     i32 colorIndex,
@@ -2195,7 +2189,6 @@ b32 CGrunt::SetCarriedToy(PickupType toyType) {
         default:
             break;
     }
-#undef INIT_TOY_USE_RECTS
 
     g_gameReg->GetCurrentState()->SetAssetGroupLoaded(name, true, true, NULL);
 
@@ -2214,47 +2207,47 @@ b32 CGrunt::SetCarriedToy(PickupType toyType) {
 }
 RVA(0x000511b0, 0x246)
 void CGrunt::FaceTowardPixel(i32 x, i32 y) {
-    CSprite* h = m_object;
-    i32 dy = y - h->m_screenY;
-    i32 dx = x - h->m_screenX;
-    i32 cx = h->m_screenX;
+    CSprite* object = m_object;
+    i32 dy = y - object->m_screenY;
+    i32 dx = x - object->m_screenX;
+    i32 screenX = object->m_screenX;
 
     if (dx == 0) {
-        if (y > h->m_screenY) {
+        if (y > object->m_screenY) {
             SetFacing(1000, S);
-        } else if (y < h->m_screenY) {
+        } else if (y < object->m_screenY) {
             SetFacing(1000, N);
         }
         return;
     }
 
-    float ratio = static_cast<float>(dy) / dx;
-    if (ratio > 2.0f || ratio < -2.0f) {
-        if (y > h->m_screenY) {
+    float slope = static_cast<float>(dy) / dx;
+    if (slope > 2.0f || slope < -2.0f) {
+        if (y > object->m_screenY) {
             SetFacing(1000, S);
         } else {
             SetFacing(1000, N);
         }
         return;
     }
-    if (ratio <= 0.5 && ratio >= -0.5) {
-        if (x > cx) {
+    if (slope <= 0.5 && slope >= -0.5) {
+        if (x > screenX) {
             SetFacing(1000, E);
         } else {
             SetFacing(1000, W);
         }
         return;
     }
-    if (ratio > 0.5) {
-        if (x > cx) {
+    if (slope > 0.5) {
+        if (x > screenX) {
             SetFacing(1000, SE);
         } else {
             SetFacing(1000, NW);
         }
         return;
     }
-    if (ratio < -0.5) {
-        if (x > cx) {
+    if (slope < -0.5) {
+        if (x > screenX) {
             SetFacing(1000, NE);
         } else {
             SetFacing(1000, SW);
@@ -2328,8 +2321,8 @@ b32 CGrunt::IsDropReady(b32 clearArrivalState) {
 RVA(0x000517b0, 0x7d)
 void CGrunt::SnapToLastTile(b32 clearArrivalState) {
     SET_SCREEN_POS(m_object, m_lastTilePx.m_x, m_lastTilePx.m_y);
-    CSprite* h = m_object;
-    h->SetSortKey(h->m_screenY + SORTKEY_ROLLING_BALL_BASE);
+    CSprite* object = m_object;
+    object->SetSortKey(object->m_screenY + SORTKEY_ROLLING_BALL_BASE);
     SetEntrancePos(clearArrivalState, 1);
     if (m_arrivalPending != false) {
 
@@ -2816,7 +2809,7 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
         );
         m_lastTilePx.Set(-1, -1);
         SetEntrancePos(true, true);
-        this->RecycleCoords();
+        RecycleCoords();
         if (m_aiType == AI_BATTLEZ_PATH) {
             m_aiState = AISTATE_SEEK;
             m_routePassableMask = 0;
@@ -3333,13 +3326,13 @@ Coord* CGrunt::EntranceTileOffset(Coord* out) {
 
 RVA(0x00057060, 0x72)
 void CGrunt::CalcSpeed(double dt) {
-    CSprite* h = m_object;
-    double dx = static_cast<double>(m_lastTilePx.m_x) - static_cast<double>(h->m_screenX);
-    double dy = static_cast<double>(m_lastTilePx.m_y) - static_cast<double>(h->m_screenY);
+    CSprite* object = m_object;
+    double dx = static_cast<double>(m_lastTilePx.m_x) - static_cast<double>(object->m_screenX);
+    double dy = static_cast<double>(m_lastTilePx.m_y) - static_cast<double>(object->m_screenY);
 
     m_moveSpeed = (sqrt(SQR(dx) + SQR(dy)) / static_cast<double>(m_timePerTile)) * dt;
-    m_movePosX = static_cast<double>(h->m_screenX);
-    m_movePosY = static_cast<double>(h->m_screenY);
+    m_movePosX = static_cast<double>(object->m_screenX);
+    m_movePosY = static_cast<double>(object->m_screenY);
 }
 
 RVA(0x00057100, 0x590)
@@ -3554,12 +3547,12 @@ void CGrunt::SetColor(i32 colorIndex) {
     if (colorIndex < 0 || colorIndex >= IDX(PICKUP_TIMEBOMB)) {
         m_colorIndex = PICKUP_NONE;
     }
-    CShadeTable* sel = g_gameReg->GruntPalettes()->GetShadeTable(
+    CShadeTable* table = g_gameReg->GruntPalettes()->GetShadeTable(
         IDX(m_colorIndex),
         m_activePickupType >= PICKUP_TOYZ_FIRST
     );
-    CSprite* h = m_object;
-    h->SetDrawFill(SHADE_PAL_16, sel);
+    CSprite* object = m_object;
+    object->SetDrawFill(SHADE_PAL_16, table);
 }
 
 RVA(0x00057890, 0x19c)
@@ -3695,162 +3688,162 @@ void CGrunt::DestroyAnims() {
 
 RVA(0x00057db0, 0x8f8)
 b32 CGrunt::PathScan() {
-    CMapMgr* grid = g_gameReg->GetMapMgr();
+    CMapMgr* map = g_gameReg->GetMapMgr();
 
-    CPtrList* coordz = GetCoordList();
+    CPtrList* route = GetCoordList();
     if (CoordsEmpty()) {
         return true;
     }
 
-    POSITION node = coordz->GetHeadPosition();
+    POSITION position = route->GetHeadPosition();
 
     Coord start = ScreenTile(this);
 
     {
-        CRect rs(start.m_x - 2, start.m_y - 2, start.m_x + 2, start.m_y + 2);
-        grid->Clip(&rs);
+        CRect searchBounds(start.m_x - 2, start.m_y - 2, start.m_x + 2, start.m_y + 2);
+        map->Clip(&searchBounds);
     }
 
     Coord target = *GetTailCoord();
-    i32 hits = 0;
+    i32 failures = 0;
 
-    while (node != NULL) {
-        Coord* co = static_cast<Coord*>(coordz->GetNext(node));
-        if (co != NULL) {
+    while (position != NULL) {
+        Coord* step = static_cast<Coord*>(route->GetNext(position));
+        if (step != NULL) {
 
-            if ((grid->CellFlagsAtUnchecked(co->m_x, co->m_y) & BRICKZ_CELL_OCCUPIED) == 0
-                || *co == target) {
+            if ((map->CellFlagsAtUnchecked(step->m_x, step->m_y) & BRICKZ_CELL_OCCUPIED) == 0
+                || *step == target) {
 
-                CPtrList s(10);
-                i32 res = grid->FindPathWithEndpointOverrides(
+                CPtrList detour(10);
+                i32 found = map->FindPathWithEndpointOverrides(
                     start.m_x,
                     start.m_y,
-                    co->m_x,
-                    co->m_y,
-                    &s,
+                    step->m_x,
+                    step->m_y,
+                    &detour,
                     1,
                     m_arrivalFlags | BRICKZ_CELL_OCCUPIED,
                     m_passableMask
                 );
-                if (res != 0) {
-                    if (!s.IsEmpty()) {
+                if (found != 0) {
+                    if (!detour.IsEmpty()) {
 
-                        while (node != NULL) {
-                            Coord* src = static_cast<Coord*>(coordz->GetNext(node));
-                            s.AddTail(g_coordPool.PopCopy(*src));
+                        while (position != NULL) {
+                            Coord* rest = static_cast<Coord*>(route->GetNext(position));
+                            detour.AddTail(g_coordPool.PopCopy(*rest));
                         }
 
-                        this->RecycleCoords();
+                        RecycleCoords();
 
-                        POSITION p = s.GetHeadPosition();
-                        while (p != NULL) {
-                            Coord* d = static_cast<Coord*>(s.GetNext(p));
-                            if (d != NULL) {
-                                if (*d != start) {
-                                    coordz->AddTail(d);
+                        POSITION detourPosition = detour.GetHeadPosition();
+                        while (detourPosition != NULL) {
+                            Coord* detourStep = static_cast<Coord*>(detour.GetNext(detourPosition));
+                            if (detourStep != NULL) {
+                                if (*detourStep != start) {
+                                    route->AddTail(detourStep);
                                 }
                             }
                         }
-                        RECYCLE_HEAD_COORD(s)
-                        s.RemoveAll();
-                        grid->Clip(NULL);
+                        RECYCLE_HEAD_COORD(detour)
+                        detour.RemoveAll();
+                        map->Clip(NULL);
                         return true;
                     }
                 } else {
-                    hits++;
+                    failures++;
                 }
             }
         }
 
-        if (hits == GRUNT_COMBAT_FULL_SCAN_HITS) {
-            grid->Clip(NULL);
+        if (failures == GRUNT_DETOUR_MAX_FAILURES) {
+            map->Clip(NULL);
             break;
         }
     }
 
-    grid->Clip(NULL);
+    map->Clip(NULL);
 
-    CRect nb(target.m_x - 4, target.m_y - 4, target.m_x + 4, target.m_y + 4);
-    if (::PtInRect(&nb, start.m_x, start.m_y)) {
+    CRect nearTarget(target.m_x - 4, target.m_y - 4, target.m_x + 4, target.m_y + 4);
+    if (::PtInRect(&nearTarget, start.m_x, start.m_y)) {
 
-        grid->Clip(&nb);
+        map->Clip(&nearTarget);
 
         for (i32 dy = -1; dy < 2; dy++) {
             for (i32 dx = -1; dx < 2; dx++) {
                 if (dy == 0 && dx == 0) {
                     continue;
                 }
-                i32 rr = target.m_y + dy;
-                i32 cc = target.m_x + dx;
+                i32 tileY = target.m_y + dy;
+                i32 tileX = target.m_x + dx;
 
-                i32 cf = grid->CellFlagsAt(cc, rr);
+                i32 flags = map->CellFlagsAt(tileX, tileY);
                 if (!CanEnterCell(
-                        cf,
+                        flags,
                         m_arrivalFlags
                             | (BRICKZ_CELL_OCCUPIED | IDX(CELL_FLAG_OBJECT | CELL_FLAG_SPECIAL)),
                         m_passableMask
                     )) {
                     continue;
                 }
-                CPtrList s(10);
-                i32 res = grid->FindPathWithEndpointOverrides(
+                CPtrList detour(10);
+                i32 found = map->FindPathWithEndpointOverrides(
                     start.m_x,
                     start.m_y,
-                    cc,
-                    rr,
-                    &s,
+                    tileX,
+                    tileY,
+                    &detour,
                     0,
                     m_arrivalFlags
                         | (BRICKZ_CELL_OCCUPIED | IDX(CELL_FLAG_OBJECT | CELL_FLAG_SPECIAL)),
                     m_passableMask
                 );
-                if (res != 0) {
+                if (found != 0) {
 
-                    if (!s.IsEmpty()) {
-                        RECYCLE_HEAD_COORD(s)
-                        if (!s.IsEmpty()) {
+                    if (!detour.IsEmpty()) {
+                        RECYCLE_HEAD_COORD(detour)
+                        if (!detour.IsEmpty()) {
 
-                            this->RecycleCoords();
+                            RecycleCoords();
 
-                            POSITION p = s.GetHeadPosition();
-                            while (p != NULL) {
-                                coordz->AddTail(s.GetNext(p));
+                            POSITION detourPosition = detour.GetHeadPosition();
+                            while (detourPosition != NULL) {
+                                route->AddTail(detour.GetNext(detourPosition));
                             }
-                            s.RemoveAll();
+                            detour.RemoveAll();
 
-                            if (grid->FindPathWithEndpointOverrides(
-                                    cc,
-                                    rr,
+                            if (map->FindPathWithEndpointOverrides(
+                                    tileX,
+                                    tileY,
                                     target.m_x,
                                     target.m_y,
-                                    &s,
+                                    &detour,
                                     1,
                                     m_arrivalFlags,
                                     m_passableMask
                                 )
                                 != 0) {
-                                if (!s.IsEmpty()) {
-                                    RECYCLE_HEAD_COORD(s)
-                                    if (!s.IsEmpty()) {
-                                        POSITION q = s.GetHeadPosition();
-                                        while (q != NULL) {
-                                            coordz->AddTail(s.GetNext(q));
+                                if (!detour.IsEmpty()) {
+                                    RECYCLE_HEAD_COORD(detour)
+                                    if (!detour.IsEmpty()) {
+                                        POSITION lastPosition = detour.GetHeadPosition();
+                                        while (lastPosition != NULL) {
+                                            route->AddTail(detour.GetNext(lastPosition));
                                         }
-                                        s.RemoveAll();
+                                        detour.RemoveAll();
                                     }
                                 }
                             }
-                            grid->Clip(NULL);
+                            map->Clip(NULL);
                             return true;
                         }
                     }
-                    grid->Clip(NULL);
+                    map->Clip(NULL);
                     return false;
                 }
             }
         }
     }
-    grid->Clip(NULL);
+    map->Clip(NULL);
     return false;
 }
 
