@@ -69,14 +69,15 @@ the matching machinery removed. See [source export](docs/tooling/clean-source.md
 ## Branches
 
 ```text
-main (you are here) --export--> source --merge--> engine* --merge--> new-world*
+main (you are here) --export--> source --merge--> monolith*
 ```
 
 `main` is the reconstruction. [`source`](https://github.com/sushi-shi/gruntz-decomp/tree/source)
 is generated from it and never edited by hand: use it to build and play without
 the matching tools. Its README starts with the one-command Nix launcher.
-`engine` (small improvements of the source) and `new-world` (large refactors and
-the port, on the `port-*` branches today) are planned. `gruntz ripple` carries a
+[`monolith`](https://github.com/sushi-shi/gruntz-decomp/tree/monolith) holds all
+work on the game itself, the port among it; it is paused and still stands on an
+older snapshot of `source`. `gruntz ripple` carries a
 change from one branch to the next: [branches](docs/tooling/ripple.md).
 
 ## The pipeline

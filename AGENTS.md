@@ -17,8 +17,8 @@ storage, control flow, calling conventions, referents) outranks any score.
 
 ## Branches
 
-- `config/branches.toml` names four roles: decomp (this tree) -> source
-  (generated, never edited by hand) -> engine -> new-world.
+- `config/branches.toml` names three roles: decomp (this tree) -> source
+  (generated, never edited by hand) -> monolith (all port work; paused).
 - Start a change on the role that owns it. `gruntz ripple` carries it
   downstream (`ripple` skill, `docs/tooling/ripple.md`); it pushes nothing
   unless the owner asks.
