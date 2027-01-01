@@ -5,3 +5,4 @@
 # file. Duplicates, the prelude and the group order are still checked.
 # path	evidence
 src/Gruntz/SerialObjectFactory.cpp	retail 0x00f2a0-0x0135a0 and the vtables at 0x1e7154-0x1e885c: the inline members of the logic classes GameSerializationCallback creates stand in class-definition order
+src/Gruntz/GruntzMgr.cpp	retail 0x85b50-0x86089 and 0x8c470-0x8d66b: the destructors Term needs and the inline members of the states SetGameState creates stand in class-definition order: CState, CPlay, CAttract, CMenuState, CHelpState, CSplashState, CDemo, CMulti, CBootyState, CMultiBootyState, CCreditsState; CSaveMgr, CCommandMgr, CGruntMgr, CVoiceMgr, CCheatMgr, CAmbientSoundMgr, CChatMgr, CDirectInputMgr

@@ -22,6 +22,7 @@
 #include <Gruntz/BootyCheatState.h>
 #include <Gruntz/BootyMessages.h>
 #include <Gruntz/BootySeqPhase.h>
+#include <Gruntz/BootyState.h>
 #include <Gruntz/BootyStateMacros.h>
 #include <Gruntz/BootyStatRow.h>
 #include <Gruntz/BootyStatsInline.h>
@@ -33,7 +34,6 @@
 #include <Gruntz/DirectionRingIndex.h>
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameMode.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>

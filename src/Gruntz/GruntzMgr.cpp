@@ -20,32 +20,24 @@
 #include <DDrawMgr/PixelShift.h>
 #include <DDrawMgr/ShadeTableCache.h>
 #include <DDrawMgr/WorkerLookup.h>
-#include <DinMgr2/DirectInputMgr.h>
 #include <DinMgr2/InputMgrPtr.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>
-#include <Gruntz/AmbientSoundMgr.h>
-#include <Gruntz/Attract.h>
 #include <Gruntz/BattlezMapConfig.h>
-#include <Gruntz/CheatMgr.h>
-#include <Gruntz/CommandMgr.h>
 #include <Gruntz/ControlMgr.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/CurPlayer.h>
-#include <Gruntz/Demo.h>
 #include <Gruntz/Dialogs.h>
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FaderMgr.h>
 #include <Gruntz/FaderSettings.h>
 #include <Gruntz/FileStream.h>
-#include <Gruntz/FontConfig.h>
 #include <Gruntz/Fonts.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/FrameCountdown.h>
 #include <Gruntz/GameLevel.h>
-#include <Gruntz/GameMode.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRand.h>
@@ -55,7 +47,6 @@
 #include <Gruntz/GameText.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
-#include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzApp.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzCommandMacros.h>
@@ -64,7 +55,6 @@
 #include <Gruntz/GruntzMgrMacros.h>
 #include <Gruntz/GruntzPlayer.h>
 #include <Gruntz/GruntzStatusBar.h>
-#include <Gruntz/HelpState.h>
 #include <Gruntz/InputDeviceGroup.h>
 #include <Gruntz/InputDeviceSel.h>
 #include <Gruntz/LevelArea.h>
@@ -76,11 +66,9 @@
 #include <Gruntz/MgrAutoScroll.h>
 #include <Gruntz/MovieEntryId.h>
 #include <Gruntz/MovieId.h>
-#include <Gruntz/Multi.h>
 #include <Gruntz/NetLobby.h>
 #include <Gruntz/PathBuffer.h>
 #include <Gruntz/PickupType.h>
-#include <Gruntz/Play.h>
 #include <Gruntz/PortalPath.h>
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/Resolution.h>
@@ -96,7 +84,6 @@
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/SpellId.h>
-#include <Gruntz/SplashState.h>
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/StartUpPrompt.h>
 #include <Gruntz/StatsMgr.h>
@@ -105,7 +92,6 @@
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/Utils.h>
 #include <Gruntz/VideoConfig.h>
-#include <Gruntz/VoiceMgr.h>
 #include <Gruntz/Warlord.h>
 #include <Image/CImage.h>
 #include <Image/ImageSet.h>
@@ -128,6 +114,24 @@
 #include <Wap32/Wap32.h>
 #include <Wwd/WwdFile.h>
 #include <Wwd/WwdGameObjectFamily.h>
+// The state and manager headers stand in retail's class-definition order: cl emits
+// the inline members of a unit in that order (include-order-pinned.tsv).
+#include <Gruntz/Play.h>
+#include <Gruntz/Attract.h>
+#include <Gruntz/MenuState.h>
+#include <Gruntz/HelpState.h>
+#include <Gruntz/SplashState.h>
+#include <Gruntz/Demo.h>
+#include <Gruntz/Multi.h>
+#include <Gruntz/BootyState.h>
+#include <Gruntz/CreditsState.h>
+#include <Gruntz/CommandMgr.h>
+#include <Gruntz/GruntMgr.h>
+#include <Gruntz/VoiceMgr.h>
+#include <Gruntz/CheatMgr.h>
+#include <Gruntz/AmbientSoundMgr.h>
+#include <Gruntz/FontConfig.h>
+#include <DinMgr2/DirectInputMgr.h>
 
 #include <ddraw.h>
 #include <dplobby.h>

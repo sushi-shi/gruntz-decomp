@@ -1,143 +1,22 @@
-#ifndef SRC_GRUNTZ_GAMEMODE_H
-#define SRC_GRUNTZ_GAMEMODE_H
+#ifndef GRUNTZ_GRUNTZ_BOOTYSTATE_H
+#define GRUNTZ_GRUNTZ_BOOTYSTATE_H
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawSurfaceMgr.h>
+#include <Enums.h>
 #include <Gruntz/BootySeqPhase.h>
 #include <Gruntz/BootyStatRow.h>
 #include <Gruntz/ClockInterval.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameStateId.h>
-#include <Gruntz/GlyphStringDraw.h>
-#include <Gruntz/InputDeviceGroup.h>
-#include <Gruntz/MenuTree.h>
 #include <Gruntz/State.h>
-#include <Gruntz/View.h>
-
-extern CRect g_versionRect;
-
-#include <Gruntz/FrameClock.h>
 #include <Gruntz/WarpLetter.h>
+#include <Ints.h>
 
 GZ_ENUM_FORWARD(GruntDirection);
 
-extern RECT g_bootyStatValueRects[8];
-
-class CSound;
-class CSmackMgr;
-class CDynamic;
 class CSprite;
 
-class CMenuState : public CState {
-    inline void HandleControllerInput();
-
-public:
-    CMenuState() {
-        m_menuTree = NULL;
-    }
-    virtual i32 OnRebuild() OVERRIDE;
-
-    virtual i32 Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
-    virtual i32 OnPaint() OVERRIDE;
-    virtual i32 OnRestore() OVERRIDE;
-    virtual i32 OnEnter(i32 previousState) OVERRIDE;
-    virtual i32 OnKeyDown(i32, long) OVERRIDE;
-    virtual i32 OnLButtonDown(u16, i32, i32) OVERRIDE;
-    virtual i32 OnLButtonDblClick(u16, i32, i32) OVERRIDE;
-    virtual i32 OnMouseMove(u16, i32, i32) OVERRIDE;
-
-    RVA(0x0008ce60, 0x55)
-    virtual ~CMenuState() OVERRIDE {
-        Term();
-    }
-    RVA(0x0008ce10, 0x6)
-    virtual i32 GetType() OVERRIDE {
-        return GAMESTATE_MENU;
-    }
-    virtual i32 OnUpdate() OVERRIDE;
-    virtual void Term() OVERRIDE;
-    virtual i32 OnExit(i32 nextState) OVERRIDE;
-
-    void StartMusic();
-    void StopMusicChain();
-
-    i32 CommitState();
-
-    CMenuTree* m_menuTree;
-    i32 m_activateCueDurationMs;
-    CSound* m_menuMusicCue;
-
-    void BuildVersionString(CRect r);
-};
-
-class CCreditsState : public CState {
-public:
-    CCreditsState() {
-        m_flashColor = 0;
-        m_flashTimer = 0;
-        m_fadeCountdown = 0;
-        m_fxEnabled = false;
-        m_scrollReseedTimer = 0;
-        m_scrollAccum = 0;
-        m_scrollStep = 0;
-        m_scrollRect.SetRect(0, 0, 0x280, 0x1e0);
-        m_drawRect.SetRect(0, 0, 0x280, 0x1e0);
-        m_reserved20c = 1;
-        m_videoHandle = NULL;
-        m_videoPlaying = false;
-        m_musicStarted = false;
-    }
-
-    virtual i32 Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
-
-    RVA(0x0008d5e0, 0x8b)
-    virtual ~CCreditsState() OVERRIDE {
-        Term();
-    }
-    virtual void Term() OVERRIDE;
-    RVA(0x0008d590, 0x6)
-    virtual i32 GetType() OVERRIDE {
-        return GAMESTATE_CREDITS;
-    }
-    virtual i32 OnUpdate() OVERRIDE;
-    virtual i32 OnRebuild() OVERRIDE;
-    virtual i32 OnRestore() OVERRIDE;
-    virtual i32 OnEnter(i32 previousState) OVERRIDE;
-    virtual i32 OnExit(i32 nextState) OVERRIDE;
-    virtual i32 OnKeyDown(i32, long) OVERRIDE;
-    virtual i32 OnLButtonDown(u16, i32, i32) OVERRIDE;
-
-    i32 DrawScrollingCredits();
-
-    i32 FinishState();
-    i32 StepVideo();
-    i32 FlashColor();
-
-    void LoadCreditzAssets();
-
-    b32 m_musicStarted;
-    i32 m_flashColor;
-    i32 m_flashTimer;
-    i32 m_fadeCountdown;
-    b32 m_fxEnabled;
-
-    CRect m_scrollRect;
-    CRect m_drawRect;
-    CRgn m_clipRegion;
-    CString m_caption;
-    i32 m_scrollReseedTimer;
-
-    double m_scrollAccum;
-    double m_scrollStep;
-    b32 m_videoPlaying;
-    i32 m_reserved20c; // 1 in init, 2 in credits; never read
-    CSmackMgr* m_videoHandle;
-
-    i32 InitAttractTitle();
-
-    i32 SetupTitle();
-};
+extern RECT g_bootyStatValueRects[8];
 
 class CBootyState : public CState {
 public:
@@ -296,4 +175,4 @@ public:
     CSprite* m_winnerFortSprite;
 };
 
-#endif // SRC_GRUNTZ_GAMEMODE_H
+#endif // GRUNTZ_GRUNTZ_BOOTYSTATE_H

@@ -19,12 +19,12 @@
 #include <Gruntz/BankMgr.h>
 #include <Gruntz/Fader.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameMode.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
+#include <Gruntz/InputDeviceGroup.h>
 #include <Gruntz/LevelPreview.h>
 #include <Gruntz/MainMenuBuilder.h>
 #include <Gruntz/MenuTree.h>

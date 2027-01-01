@@ -2,6 +2,8 @@
 
 #include <rva.h>
 
+#include <Gruntz/CreditsState.h>
+
 #include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/DDrawSubMgrPages.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
@@ -17,7 +19,6 @@
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/Fader.h>
 #include <Gruntz/FrameCountdown.h>
-#include <Gruntz/GameMode.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -25,6 +26,7 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
+#include <Gruntz/InputDeviceGroup.h>
 #include <Gruntz/LevelPreview.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/RezSync.h>
