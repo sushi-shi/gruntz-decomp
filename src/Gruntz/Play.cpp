@@ -3156,12 +3156,12 @@ void CPlay::DrawChatMessages(HDC dc) {
 // @early-stop
 RVA(0x000d0120, 0x65c)
 i32 CPlay::SetCursor(i32 cursorId, b32 targetValid) {
-    ToolCursorId cursor = static_cast<ToolCursorId>(cursorId);
     if (m_cursorId == cursorId && targetValid == m_cursorTargetValid) {
         return 1;
     }
-    if (cursor >= CURSOR_CHIP_FIRST && cursor <= CURSOR_CHIP_LAST) {
-        if (LoadCursorAnimation("GAME_INGAMEICONZ_NORMCHIPZ", cursorId, false, 0x64, false) == 0) {
+
+    if (cursorId >= IDX(CURSOR_CHIP_FIRST) && cursorId <= IDX(CURSOR_CHIP_LAST)) {
+        if (!LoadCursorAnimation("GAME_INGAMEICONZ_NORMCHIPZ", cursorId, false, 100, false)) {
             return 0;
         }
         if (m_cursorSnapSprite != NULL) {
@@ -3171,24 +3171,18 @@ i32 CPlay::SetCursor(i32 cursorId, b32 targetValid) {
         m_cursorOffset.m_y = 0;
         m_pickupPlacementActive = true;
         m_cursorTargetValid = false;
-        m_cursorId = cursorId;
-        return 1;
-    }
-    if (cursor == CURSOR_POINTER) {
-        if (LoadCursorAnimation("GAME_CURSORZ_POINTER", 1, true, 0x64, false) == 0) {
+    } else if (cursorId == IDX(CURSOR_POINTER)) {
+        if (!LoadCursorAnimation("GAME_CURSORZ_POINTER", 1, true, 100, false)) {
             return 0;
         }
         if (m_cursorSnapSprite != NULL) {
             m_cursorSnapSprite->Show();
         }
-        m_cursorOffset.m_x = 0x10;
-        m_cursorOffset.m_y = 0x10;
+        m_cursorOffset.m_x = 16;
+        m_cursorOffset.m_y = 16;
         m_cursorTargetValid = false;
-        m_cursorId = cursorId;
-        return 1;
-    }
-    if (cursor == CURSOR_FLAILINGGRUNT) {
-        if (LoadCursorAnimation("GAME_CURSORZ_FLAILINGGRUNT", 1, true, 0x64, true) == 0) {
+    } else if (cursorId == IDX(CURSOR_FLAILINGGRUNT)) {
+        if (!LoadCursorAnimation("GAME_CURSORZ_FLAILINGGRUNT", 1, true, 100, true)) {
             return 0;
         }
         if (m_cursorSnapSprite != NULL) {
@@ -3198,194 +3192,194 @@ i32 CPlay::SetCursor(i32 cursorId, b32 targetValid) {
         m_cursorOffset.m_y = 0;
         m_gruntPlacementActive = true;
         m_cursorTargetValid = false;
-        g_gameReg->VoiceMgr()->PlayVoice(NULL, 0x33e, -1, 1, -1, -1);
-        m_carriedGruntVoiceTimer.m_intervalLo = CARRIED_GRUNT_VOICE_INTERVAL_MS;
-        m_carriedGruntVoiceTimer.m_intervalHi = 0;
-        m_carriedGruntVoiceTimer.m_startLo = g_frameTime;
-        m_carriedGruntVoiceTimer.m_startHi = 0;
-        m_cursorId = cursorId;
-        return 1;
-    }
-    if (cursor < CURSOR_TOOL_FIRST) {
-        return 0;
-    }
-    switch (cursor) {
-        case CURSOR_TOOL_HANDZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_HANDZ", 1, targetValid, 0x64, true) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_BOMBZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_BOMBZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_BOOMERANGZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_BOOMERANGZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_BRICKZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_BRICKZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_CLUBZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_CLUBZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_GAUNTLETZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_GAUNTLETZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_GLOVEZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_GLOVEZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_GOOBERZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_GOOBERZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_GRAVITYBOOTZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_GRAVITYBOOTZ", 1, targetValid, 0x64, false)
-                == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_GUNHATZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_GUNHATZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_NERFGUNZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_NERFGUNZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_ROCKZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_ROCKZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_SHIELDZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_SHIELDZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_SHOVELZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_SHOVELZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_SPRINGZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_SPRINGZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_SPYZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_SPYZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_SWORDZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_SWORDZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_TIMEBOMBZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_TIMEBOMBZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_TOOBZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_TOOBZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_WANDZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_WANDZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_WARPSTONEZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_WARPSTONEZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_WELDERZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_WELDERZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_WINGZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_WINGZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_BABYWALKERZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_BABYWALKERZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_BEACHBALLZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_BEACHBALLZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_BIGWHEELZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_BIGWHEELZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_GOKARTZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_GOKARTZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_JACKINTHEBOXZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_JACKINTHEBOXZ", 1, targetValid, 0x64, false)
-                == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_JUMPROPEZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_JUMPROPEZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_POGOSTICKZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_POGOSTICKZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_SCROLLZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_SCROLLZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_SQUEAKTOYZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_SQUEAKTOYZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        case CURSOR_TOOL_YOYOZ:
-            if (LoadCursorAnimation("GAME_CURSORZ_YOYOZ", 1, targetValid, 0x64, false) == 0) {
-                return 0;
-            }
-            break;
-        default:
+        g_gameReg->VoiceMgr()->PlayVoice(NULL, VOICE_CURSOR_SCARED, -1, true, -1, -1);
+        m_carriedGruntVoiceTimer.Start(CARRIED_GRUNT_VOICE_INTERVAL_MS);
+    } else {
+        if (cursorId < IDX(CURSOR_TOOL_FIRST)) {
             return 0;
+        }
+        switch (static_cast<ToolCursorId>(cursorId)) {
+            case CURSOR_TOOL_HANDZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_HANDZ", 1, targetValid, 100, true)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_BOMBZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_BOMBZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_BOOMERANGZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_BOOMERANGZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_BRICKZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_BRICKZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_CLUBZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_CLUBZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_GAUNTLETZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_GAUNTLETZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_GLOVEZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_GLOVEZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_GOOBERZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_GOOBERZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_GRAVITYBOOTZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_GRAVITYBOOTZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_GUNHATZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_GUNHATZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_NERFGUNZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_NERFGUNZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_ROCKZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_ROCKZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_SHIELDZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_SHIELDZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_SHOVELZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_SHOVELZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_SPRINGZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_SPRINGZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_SPYZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_SPYZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_SWORDZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_SWORDZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_TIMEBOMBZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_TIMEBOMBZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_TOOBZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_TOOBZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_WANDZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_WANDZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_WARPSTONEZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_WARPSTONEZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_WELDERZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_WELDERZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_WINGZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_WINGZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_BABYWALKERZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_BABYWALKERZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_BEACHBALLZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_BEACHBALLZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_BIGWHEELZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_BIGWHEELZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_GOKARTZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_GOKARTZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_JACKINTHEBOXZ:
+                if (!LoadCursorAnimation(
+                        "GAME_CURSORZ_JACKINTHEBOXZ",
+                        1,
+                        targetValid,
+                        100,
+                        false
+                    )) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_JUMPROPEZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_JUMPROPEZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_POGOSTICKZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_POGOSTICKZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_SCROLLZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_SCROLLZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_SQUEAKTOYZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_SQUEAKTOYZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            case CURSOR_TOOL_YOYOZ:
+                if (!LoadCursorAnimation("GAME_CURSORZ_YOYOZ", 1, targetValid, 100, false)) {
+                    return 0;
+                }
+                break;
+            default:
+                return 0;
+        }
+        if (m_cursorSnapSprite != NULL) {
+            m_cursorSnapSprite->Hide();
+        }
+        m_cursorOffset.m_x = 0;
+        m_cursorOffset.m_y = 0;
+        m_cursorTargetValid = targetValid;
     }
-    if (m_cursorSnapSprite != NULL) {
-        m_cursorSnapSprite->Hide();
-    }
-    m_cursorOffset.m_x = 0;
-    m_cursorOffset.m_y = 0;
-    m_cursorTargetValid = targetValid;
     m_cursorId = cursorId;
     return 1;
 }
