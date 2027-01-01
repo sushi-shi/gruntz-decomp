@@ -65,7 +65,8 @@ CANDIDATE_MAP = "build/exe/GRUNTZ.candidate.map"
 RESOURCE_SCRIPT = "src/Gruntz/Gruntz.rc"
 RESOURCE_RES = "build/gen/gruntz.res"
 
-#: `wine cl` parallelism. Wine serialises far more than it looks under a
-#: shared wineserver, and past ~8 concurrent cl.exe the server thrashes and
-#: the build slows down; the pool caps the cl edges without capping ninja.
-WINE_POOL_DEPTH = 8
+#: `wine cl` parallelism of one build. Every cl talks to the prefix's one
+#: wineserver, which has one thread: all 274 units take 16 s with 8 compilers,
+#: 13 s with 12, 11 s with 16 and 16 s again with 24. The pool caps the cl
+#: edges without capping ninja; gruntz.core.slots caps all builds together.
+WINE_POOL_DEPTH = 16

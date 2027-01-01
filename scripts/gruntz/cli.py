@@ -59,15 +59,24 @@ TOOLS = ("wine", "cl", "link", "rc", "delinker", "pdbutil", "objdiff",
          "objdump", "ghidra", "clangd", "rez")
 
 
+#: Commands that rewrite build/: one of them at a time in a worktree.
+WRITERS = {"build", "match", "link", "delink"}
+
 #: Query families where rc=1 answers "different", not "failed".
 QUERY_COMMANDS = {"sema", "walls", "lineage", "sibling", "ripple"}
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Run one command and record it in build/gruntz_usage.{log,jsonl}."""
+    """Run one command and record it in build/gruntz_usage.{log,jsonl}.
+
+    The checkout the caller stands in decides: when $GRUNTZ_DIR or the
+    package path names another one, the command starts again with the right
+    ones (gruntz.core.checkout)."""
+    from gruntz.core.checkout import reenter
     from gruntz.core.paths import BUILD
     from gruntz.core.usage import run_logged
     argv = list(sys.argv[1:] if argv is None else argv)
+    reenter(argv)
     failure_rc = 2 if argv and argv[0] in QUERY_COMMANDS else 1
     return run_logged(_dispatch, argv, BUILD / "gruntz_usage.log",
                       failure_rc=failure_rc)
@@ -79,6 +88,18 @@ def _dispatch(argv: list[str]) -> int:
         print(f"\ntools: {', '.join(TOOLS)}")
         return 0 if argv else 2
     cmd, rest = argv[0], argv[1:]
+    if cmd in WRITERS and not any(a in ("-h", "--help") for a in rest):
+        import shlex
+        from gruntz.core import build_lock
+        from gruntz.core import store
+        with build_lock.hold(shlex.join(["gruntz", *argv])):
+            rc = _run(cmd, rest)
+        store.prune_sometimes()
+        return rc
+    return _run(cmd, rest)
+
+
+def _run(cmd: str, rest: list[str]) -> int:
     if cmd in ("labels", "model", "delink", "compare"):
         import importlib
         mod = importlib.import_module(

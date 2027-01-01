@@ -30,6 +30,11 @@ whose names carry that count too. So there is one image per
 (project, flags profile, count): build/pch/<project>.<profile>[.<count>].pch.
 The ninja graph makes the ones the manifest needs; `ensure` makes any other
 on demand (a trial with another count), under a lock.
+
+Beside each image stands `<image>.made-from`, the digest of what it was made
+from (gruntz.graph.inputs). An image holds addresses and times, so its bytes
+differ between two makings of one header; the digest is what an object made
+from it is known by.
 """
 
 from __future__ import annotations
@@ -94,6 +99,19 @@ def use_flags(header: str, image_file: Path | str) -> list[str]:
     return ["/YX", where] if header == AUTO else [f"/Yu{header}", where]
 
 
+def made_from(image_file: Path | str) -> Path:
+    image_file = Path(image_file)
+    return image_file.with_name(image_file.name + ".made-from")
+
+
+def image_digest(image_file: Path | str) -> str | None:
+    """What an image was made from, or None when nothing says."""
+    try:
+        return made_from(image_file).read_text().strip() or None
+    except OSError:
+        return None
+
+
 def create(source: Path | str, image_file: Path | str, header: str,
            flags: list[str], *, names_in_front: int = 0) -> None:
     """Precompile `header` through `source` into `image_file`.
@@ -101,17 +119,27 @@ def create(source: Path | str, image_file: Path | str, header: str,
     The image appears by one rename, so a unit compiled at the same moment
     reads either the old one or the new one and never a half-written file.
     """
+    from gruntz.core import slots
+    from gruntz.graph import inputs
     from gruntz.names_in_front.compiler import flag
     from gruntz.tool import cl
 
     image_file = Path(image_file).resolve()
     image_file.parent.mkdir(parents=True, exist_ok=True)
-    staged = image_file.with_name(f".{image_file.name}.{os.getpid()}")
+    rel = inputs.relative(source)
+    def digest() -> str | None:
+        return rel and inputs.image_key(rel, header, flags, names_in_front)
+    key, label = digest(), made_from(image_file)
+    staged = image_file.with_name(f".{image_file.name}.{os.getpid():08d}")
     obj = staged.with_suffix(".obj")
     try:
-        cl.compile(source, obj, [*flags, *flag(names_in_front),
-                                 *create_flags(header, staged)])
+        with slots.hold():
+            cl.compile(source, obj, [*flags, *flag(names_in_front),
+                                     *create_flags(header, staged)])
+        label.unlink(missing_ok=True)
         staged.replace(image_file)
+        if key and digest() == key:
+            label.write_text(key + "\n")
     finally:
         staged.unlink(missing_ok=True)
         obj.unlink(missing_ok=True)
@@ -161,7 +189,7 @@ def ensure(unit: str, *, names_in_front: int = 0) -> list[str]:
         for old in folder.glob("*.pch"):
             if time.time() - old.stat().st_mtime > 3600:
                 old.unlink(missing_ok=True)
-        fresh = folder / f"{unit}.{os.getpid()}.pch"
+        fresh = folder / f"{unit}.{os.getpid():08d}.pch"
         fresh.unlink(missing_ok=True)
         return use_flags(AUTO, fresh)
     return use_flags(*found) if found else []

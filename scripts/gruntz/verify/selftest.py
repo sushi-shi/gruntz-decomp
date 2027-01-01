@@ -4545,7 +4545,8 @@ class ClEdgeObjectIntegrityControls(unittest.TestCase):
             with mock.patch("gruntz.tool.cl.compile", fake):
                 cc.compile_unit(src, Path(td) / "base" / "u.obj", [])
         parts = seen["staged"].parts
-        self.assertIn(str(os.getpid()), parts, f"shared staging dir: {parts}")
+        self.assertIn(os.getpid(), [int(p) for p in parts if p.isdigit()],
+                      f"shared staging dir: {parts}")
         self.assertIn(".tmp", parts)
 
     def test_an_unwritable_object_tree_is_a_message(self):
@@ -5523,6 +5524,9 @@ def main(argv=None) -> int:
                     help="run only controls whose name contains this "
                          "substring (repeatable; comma-separated also works)")
     a = ap.parse_args(list(argv or []))
+    # A control plants wrong answers; none may reach the store every worktree
+    # reads its results from.
+    os.environ["GRUNTZ_STORE"] = "off"
     verbosity = 2 if a.verbose else 1
     loader = unittest.TestLoader()
     wanted = [p.strip() for spec in a.patterns for p in spec.split(",")

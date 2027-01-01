@@ -270,18 +270,17 @@
       # is THE package root, put on PYTHONPATH so the package + every `python -m
       # gruntz.<x>` child import resolves.
       gruntz-cli = pkgs.writeShellScriptBin "gruntz" ''
-        # Resolve the repo/worktree root robustly: GRUNTZ_DIR (set by the shell
-        # hook), else walk up from $PWD to the dir holding scripts/gruntz/cli.py
-        # (so `gruntz` works from build/, src/, any subdir), else git toplevel.
-        d="''${GRUNTZ_DIR:-}"
-        if [ -z "$d" ]; then
-          p="$PWD"
-          while [ "$p" != "/" ]; do
-            if [ -f "$p/scripts/gruntz/cli.py" ]; then d="$p"; break; fi
-            p="$(dirname "$p")"
-          done
-        fi
-        [ -n "$d" ] || d="$(git rev-parse --show-toplevel 2>/dev/null || true)"
+        # The checkout the caller stands in, found by walking up from $PWD (so
+        # `gruntz` works from any subdirectory). GRUNTZ_DIR, which a shell
+        # entered in another worktree exports, counts only outside of every
+        # checkout: a command typed in a worktree is about that worktree.
+        d=""
+        p="$PWD"
+        while [ "$p" != "/" ]; do
+          if [ -f "$p/scripts/gruntz/cli.py" ]; then d="$p"; break; fi
+          p="$(dirname "$p")"
+        done
+        [ -n "$d" ] || d="''${GRUNTZ_DIR:-}"
         if [ ! -f "$d/scripts/gruntz/cli.py" ]; then
           echo "gruntz: repo root not found (run inside the gruntz checkout, or set GRUNTZ_DIR)" >&2
           exit 2

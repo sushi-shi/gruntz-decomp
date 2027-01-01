@@ -103,7 +103,10 @@ def _mods(*rel: str) -> list[str]:
 #: the labels edge is 311 clang passes, and making it depend on the whole
 #: toolchain would re-run all of them whenever an unrelated module is touched.
 TOOL_MODS = _mods("tool/__init__.py", "tool/wine.py", "core/paths.py")
-CL_MODS = _mods("graph/cc.py", "tool/cl.py") + TOOL_MODS
+#: What digests a compile's inputs. A change there changes every digest, so
+#: the outputs have to be signed again (from the store, when it has them).
+DIGEST_MODS = _mods("graph/inputs.py", "graph/scan.py")
+CL_MODS = _mods("graph/cc.py", "tool/cl.py") + DIGEST_MODS + TOOL_MODS
 #: What a unit with a row in the names-in-front table is compiled by, beyond
 #: CL_MODS: the module that makes the told copy of the front end.
 TOLD_MODS = _mods("names_in_front/compiler.py")
@@ -112,7 +115,8 @@ PCH_MODS = _mods("graph/pch.py")
 COMPDB_MODS = _mods("graph/compdb.py", "tool/clang.py", "manifest.py",
                     "core/paths.py")
 LABELS_MODS = _mods("retail_labels/", "tool/clang.py", "core/coff.py",
-                    "core/tsv.py", "manifest.py", "core/paths.py", "core/msvc_names.py")
+                    "core/pe.py", "core/tsv.py", "manifest.py", "core/paths.py",
+                    "core/msvc_names.py") + DIGEST_MODS
 MODEL_MODS = _mods("model.py", "retail_labels/", "core/tsv.py", "core/paths.py",
                    "core/msvc_names.py")
 DELINK_MODS = _mods("delink/", "tool/delinker.py", "core/pe.py",
@@ -399,9 +403,8 @@ def emit(out: Path | None = None) -> tuple[int, int]:
         w.variable("cflags", " ".join(global_cflags))
         w.newline()
 
-        # Wine serialises more than it appears under one shared wineserver;
-        # past ~8 concurrent cl.exe the server thrashes and the build gets
-        # SLOWER. Cap the compiler edges without capping ninja's own -j.
+        # One wineserver serves every cl of this build; past the pool's depth
+        # more compilers make it SLOWER (graph.WINE_POOL_DEPTH).
         w.pool("wine", graph.WINE_POOL_DEPTH)
         w.newline()
 

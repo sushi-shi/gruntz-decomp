@@ -71,19 +71,46 @@ def era_tool(name: str) -> Path:
     return p
 
 
+def prefix() -> Path:
+    return Path(os.environ.get("WINEPREFIX") or Path.home() / ".wine")
+
+
+#: {the prefix: [(a drive's directory, "G:")]}, the longest directory first.
+_drives: dict[Path, list[tuple[str, str]]] = {}
+
+
+def drives() -> list[tuple[str, str]]:
+    """The drive letters of the prefix, read from its dosdevices links."""
+    here = prefix()
+    if here not in _drives:
+        found = []
+        links = here / "dosdevices"
+        for link in links.iterdir() if links.is_dir() else ():
+            if len(link.name) == 2 and link.name[1] == ":" and link.name[0].isalpha():
+                target = os.path.realpath(link)
+                if os.path.isdir(target):
+                    found.append((target.rstrip("/"), link.name.upper()))
+        # A directory two letters name takes the earlier one.
+        _drives[here] = sorted(found, key=lambda d: (-len(d[0]), d[1]))
+    return _drives[here]
+
+
 def winepath(p: Path | str) -> str:
-    """Unix path -> windows path. stderr is discarded on purpose: winepath can
-    be the call that boots the persistent wine session, and a daemonised
-    session inheriting our stderr holds the caller's pipe open forever."""
-    exe = require("winepath")
-    try:
-        return subprocess.check_output([exe, "-w", str(p)],
-                                       text=True,
-                                       stderr=subprocess.DEVNULL).strip()
-    except subprocess.CalledProcessError as e:
-        raise ToolError(f"winepath -w {p} failed (rc={e.returncode}) - the "
-                        "wine prefix may not be initialised; run "
-                        "`gruntz init`") from e
+    """Unix path -> windows path, by the prefix's drive letters.
+
+    The letters are links to directories, so the answer needs no Wine: the
+    `winepath` program starts three processes and takes 70 ms to read the same
+    links, and one compile asks for nine paths. The deepest drive wins, so
+    a prefix that maps a letter to the checkout gives every file in it a path
+    that does not say where the checkout is.
+    """
+    require("wine")
+    text = os.path.abspath(p)
+    for root, letter in drives():
+        if text == root or text.startswith(root + "/"):
+            return letter + (text[len(root):].replace("/", "\\") or "\\")
+    raise ToolError(f"no drive of the wine prefix {prefix()} holds {text} - the "
+                    "prefix may not be initialised; run `gruntz init`")
 
 
 def ensure_wineserver() -> None:
@@ -158,6 +185,42 @@ def _reg(*args: str, capture: bool = False) -> subprocess.CompletedProcess:
                           text=True, capture_output=capture, **quiet)
 
 
+def _wanted_environment() -> dict[str, str]:
+    """What the registry has to hold: the toolchain's programs on PATH, its
+    headers and libraries in INCLUDE and LIB."""
+    msvc = toolchain_root()
+    try:
+        dx = dxsdk_dir()
+    except RuntimeError as e:
+        raise ToolError(str(e)) from e
+    return {"PATH": winepath(msvc / "bin"),
+            "INCLUDE": ";".join([winepath(dx / "Include"), winepath(msvc / "include")]),
+            "LIB": ";".join([winepath(dx / "Lib"), winepath(msvc / "lib")])}
+
+
+def configured() -> bool:
+    """Whether the prefix's registry FILE holds the wanted environment.
+
+    Read from system.reg, so a shell that is entered for one command does not
+    start Wine five times to hear that nothing has to change.
+    """
+    try:
+        text = (prefix() / "system.reg").read_text(errors="replace")
+        wanted = _wanted_environment()
+    except (OSError, ToolError):
+        return False
+    section = text.partition("Session Manager\\\\Environment]")[2].partition("\n[")[0]
+    held = {}
+    for line in section.splitlines():
+        name, _, value = line.partition("=")
+        held[name.strip('"').upper()] = value
+    def spelled(name: str) -> str:
+        return wanted[name].replace("\\", "\\\\")
+    return (spelled("PATH") in held.get("PATH", "")
+            and all(held.get(name, "").endswith(f'"{spelled(name)}"')
+                    for name in ("INCLUDE", "LIB")))
+
+
 def ensure_link_deps() -> None:
     """link.exe statically imports MSDIS100.DLL, which itself imports
     MSVCP50.DLL. Toolchain r3+ bundles both beside link.exe (the app dir wins
@@ -170,8 +233,7 @@ def ensure_link_deps() -> None:
             raise ToolError("msdis100.dll present but msvcp50.dll missing "
                             "from the toolchain - re-pin the r3+ release")
         return
-    prefix = Path(os.environ.get("WINEPREFIX") or Path.home() / ".wine")
-    if find_ci(prefix / "drive_c/windows/syswow64", "msdis100.dll") is not None:
+    if find_ci(prefix() / "drive_c/windows/syswow64", "msdis100.dll") is not None:
         return
     raise ToolError("msdis100.dll missing (toolchain bin/ and the prefix) - "
                     "re-pin the r3+ toolchain release")
@@ -182,24 +244,22 @@ def init_prefix(force: bool = False) -> None:
     tools find binaries/headers/libs. DX6 comes FIRST in INCLUDE/LIB: VC5
     ships DirectX 3-era DDRAW.H/DPLAY.H which would shadow the DX6 SDK's
     (IID_IDirectPlay4A would not resolve)."""
-    prefix = Path(os.environ.get("WINEPREFIX") or Path.home() / ".wine")
-    if force or not (prefix / "drive_c").is_dir():
-        prefix.mkdir(parents=True, exist_ok=True)
+    place = prefix()
+    if force or not (place / "drive_c").is_dir():
+        place.mkdir(parents=True, exist_ok=True)
         try:
             subprocess.run([require("wineboot"), "--init"], check=True)
         except subprocess.CalledProcessError as e:
             raise ToolError(f"wineboot --init failed (rc={e.returncode}) for "
-                            f"prefix {prefix}") from e
+                            f"prefix {place}") from e
         subprocess.run([require("wineserver"), "--wait"], check=False)
+        _drives.clear()
 
-    msvc = toolchain_root()
-    try:
-        dx = dxsdk_dir()
-    except RuntimeError as e:
-        raise ToolError(str(e)) from e
-    vc_bin = winepath(msvc / "bin")
-    include = ";".join([winepath(dx / "Include"), winepath(msvc / "include")])
-    lib = ";".join([winepath(dx / "Lib"), winepath(msvc / "lib")])
+    if not force and configured():
+        ensure_link_deps()
+        return
+    wanted = _wanted_environment()
+    vc_bin, include, lib = wanted["PATH"], wanted["INCLUDE"], wanted["LIB"]
 
     cur = _reg("query", _ENV_KEY, "/v", "PATH", capture=True)
     cur_path = next((line.split()[-1] for line in cur.stdout.splitlines()
@@ -217,6 +277,8 @@ def init_prefix(force: bool = False) -> None:
 
 def verify_prefix() -> None:
     """Fail unless the registry INCLUDE exists and lists dx before msvc."""
+    if configured():
+        return
     got = _reg("query", _ENV_KEY, "/v", "INCLUDE", capture=True)
     val = "".join(line for line in got.stdout.splitlines() if "REG_" in line).lower()
     if "include" not in val:

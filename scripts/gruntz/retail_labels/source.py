@@ -604,6 +604,44 @@ def extract_unit(unit: str, source: str, compdb: dict) -> tuple[list[list[str]],
     return rows, problems
 
 
+def reads_object(path) -> bool:
+    """Whether the extraction of this source consults cl's object."""
+    try:
+        text = path.read_text(errors="replace")
+    except OSError:
+        return False
+    return bool(DATA_COMPGEN_RE.search(blank_comments(text)))
+
+
+def shared_rows(unit: str, source: str, compdb: dict) -> tuple[list[list[str]], list[str], str]:
+    """`extract_unit`, or its rows from the repository's store when some
+    worktree has extracted this unit from the same inputs; and the digest of
+    those inputs. Only an extraction without a problem is kept, so a problem
+    is reported by every build that has it."""
+    import json
+
+    from gruntz.core import slots, store
+    from gruntz.graph import inputs
+
+    def digest() -> str:
+        obj = BASE_OBJS / f"{unit}.obj"
+        body = obj.read_bytes() if reads_object(REPO / source) and obj.is_file() else None
+        return inputs.fragment_key(
+            unit, source, compdb.get(os.path.realpath(str(REPO / source))), body)
+
+    key = digest()
+    held = store.get("fragment", key)
+    if held is not None:
+        return json.loads(held), [], key
+    with slots.hold():
+        rows, problems = extract_unit(unit, source, compdb)
+    if digest() != key:
+        return rows, problems, ""
+    if not problems:
+        store.put("fragment", key, json.dumps(rows).encode())
+    return rows, problems, key
+
+
 MACRO_SITE_RE = re.compile(
     r"\b(RVA_COMPGEN|RVA_DYNINIT|DATA_COMPGEN|RVA|DATA)\s*\(\s*(0x[0-9a-fA-F]+)")
 
@@ -676,6 +714,8 @@ def run(only_units: list[str] | None = None, jobs: int = os.cpu_count() or 4):
     content-idempotent so unchanged TUs never dirty downstream edges."""
     from concurrent.futures import ThreadPoolExecutor
 
+    from gruntz.graph.inputs import sign
+
     db = clang.compdb()
     units = manifest_units()
     if only_units is not None:
@@ -694,13 +734,15 @@ def run(only_units: list[str] | None = None, jobs: int = os.cpu_count() or 4):
     changed, problems = [], []
 
     def one(u):
-        rows, probs = extract_unit(u["unit"], u["source"], db)
+        rows, probs, key = shared_rows(u["unit"], u["source"], db)
         if any(isinstance(pr, str) and "FATAL" in pr for pr in probs):
             # never replace a good cached fragment with a truncated one
             return u["unit"], None, probs
         banner = [f"# GENERATED claim fragment for unit {u['unit']} - the "
                   f"macros in {u['source']} are the storage; do not edit."]
-        did = write_tsv(FRAGMENTS / f"{u['unit']}.tsv", banner, HEADER, rows)
+        path = FRAGMENTS / f"{u['unit']}.tsv"
+        did = write_tsv(path, banner, HEADER, rows)
+        sign(path, key or None)
         return u["unit"], did, probs
 
     with ThreadPoolExecutor(max_workers=jobs) as pool:

@@ -49,6 +49,17 @@ scratch names used to be shared:
 covers the other way an incomplete object reaches the tree (a cl killed
 mid-write, a full disk), which nothing checked before: the edge must FAIL, not
 enrol a short object that labels, the delink manifests and normalize then read.
+
+A unit whose inputs some worktree of this repository has compiled before is
+not compiled again. gruntz.graph.inputs digests everything that decides the
+object, gruntz.core.store holds the objects by that digest, and the same
+digest is signed beside the installed object, which is how `gruntz land`
+proves that build/ belongs to the tree in front of it. The digest is taken
+before the compile and again after it: a file saved in between must not enter
+the store under the digest of its old text.
+
+The compile itself waits for one of the slots every worktree shares
+(gruntz.core.slots).
 """
 
 from __future__ import annotations
@@ -59,6 +70,7 @@ import struct
 import sys
 from pathlib import Path
 
+from gruntz.graph import BASE_DIR
 from gruntz.tool import ToolError
 
 #: COFF file header: Machine(2) NumberOfSections(2) TimeDateStamp(4) ...
@@ -147,15 +159,39 @@ def compile_unit(src: Path | str, out: Path | str, flags: list[str], *,
     `pch` is (header, image): the unit starts from its project's precompiled
     header (gruntz.graph.pch). None adds nothing to the command.
     """
+    from gruntz.core import slots, store
+    from gruntz.graph import inputs
     from gruntz.names_in_front.compiler import flag
     from gruntz.tool import cl
 
     src, out = Path(src), Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
+
+    def digest() -> str | None:
+        from gruntz.graph.pch import AUTO, image_digest
+        used = None
+        if pch is not None:
+            header, image = pch
+            used = (header, "" if header == AUTO else image_digest(image))
+            if used[1] is None:
+                return None             # an image nobody signed: not shared
+        return inputs.object_key(src, flags, told=names_in_front, pch=used)
+
+    def done(data: bytes, key: str | None) -> bool:
+        changed = install(data, out)
+        if out.parent.resolve() == (inputs.REPO / BASE_DIR).resolve():
+            inputs.sign(out.resolve(), key)
+        return changed
+
+    key = digest()
+    held = store.get("object", key) if key else None
+    if held is not None:
+        return done(held, key)
     # Per-PROCESS scratch DIRECTORY, so the staged file keeps the unit's own
     # name (cl's /Fo is verbatim) while two concurrent builds of one unit
-    # cannot delete or half-read each other's object.
-    scratch = out.parent / ".tmp" / str(os.getpid())
+    # cannot delete or half-read each other's object. The name has one length,
+    # because cl orders symbols by addresses that move with its paths' lengths.
+    scratch = out.parent / ".tmp" / f"{os.getpid():08d}"
     scratch.mkdir(parents=True, exist_ok=True)
     staged = scratch / out.name
     try:
@@ -167,8 +203,14 @@ def compile_unit(src: Path | str, out: Path | str, flags: list[str], *,
             header, image = pch
             use = use_flags(header, scratch / (out.stem + ".pch")
                             if header == AUTO else image)
-        cl.compile(src, staged, [*flags, *flag(names_in_front), *use])
-        return install(staged.read_bytes(), out)
+        with slots.hold():
+            cl.compile(src, staged, [*flags, *flag(names_in_front), *use])
+        data = stabilise(staged.read_bytes())
+        if key and coff_defect(data) is None and digest() == key:
+            store.put("object", key, data)
+        else:
+            key = None
+        return done(data, key)
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
 
