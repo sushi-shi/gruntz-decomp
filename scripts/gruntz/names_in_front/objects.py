@@ -14,6 +14,7 @@ a static's name (`_Pos$S32825`) goes too.
 
 from __future__ import annotations
 
+import bisect
 import hashlib
 import re
 import struct
@@ -82,6 +83,51 @@ def functions(data: bytes) -> dict[str, str]:
         if part.owner:
             found.setdefault(part.owner, hashlib.sha256()).update(repr(part[1:]).encode())
     return {name: digest.hexdigest()[:16] for name, digest in found.items()}
+
+
+class Copy(NamedTuple):
+    """One copy of a function's code."""
+    digest: str
+    code: bytes                 # with nothing where a relocation stands
+
+
+def copies(data: bytes, wanted) -> dict[str, list[Copy]]:
+    """{wanted function: each copy of its code}, in the order that a searching
+    back end made them: one behind the other in one section, each with the
+    function's symbol where it begins. A plain object has one copy. The code and
+    its relocations count, not the handlers and tables of its frame."""
+    obj = ObjectCopy(data)
+    by_index = {symbol.index: symbol for symbol in obj.symbols}
+    found: dict[str, list[Copy]] = {}
+    for section in obj.sections:
+        name = section.first
+        if name not in wanted or not section.flags & CODE or section.parent:
+            continue
+        at = obj._header(section.number)
+        size, start, table = struct.unpack_from("<III", obj.data, at + 16)
+        count, = struct.unpack_from("<H", obj.data, at + 32)
+        begins = sorted({s.value for s in section.symbols if s.name == name})
+        named: list[list] = [[] for _ in begins]
+        for k in range(count):
+            site, index, kind = struct.unpack_from("<IIH", obj.data, table + RELOCATION * k)
+            symbol, number = by_index[index], bisect.bisect_right(begins, site) - 1
+            inside = symbol.section == section.number and symbol.storage in (STATIC, LABEL)
+            named[number].append((site - begins[number], kind, masked(symbol.name),
+                                  symbol.value - begins[number] if inside else 0))
+        for begin, end, relocations in zip(begins, [*begins[1:], size], named):
+            code = bytes(obj.data[start + begin:start + end])
+            digest = hashlib.sha256(code + repr(relocations).encode()).hexdigest()[:16]
+            bare = bytearray(code)
+            for site, *_what in relocations:
+                bare[site:site + 4] = bytes(len(bare[site:site + 4]))
+            found.setdefault(name, []).append(Copy(digest, bytes(bare)))
+    return found
+
+
+def apart(ours: bytes, theirs: bytes) -> int:
+    """In how many bytes two codes differ, at the same places. Only to choose
+    among many codes which are worth a comparison; 0 is the same code."""
+    return sum(map(int.__ne__, ours, theirs)) + abs(len(ours) - len(theirs))
 
 
 def differences(one: bytes, other: bytes) -> list[str]:

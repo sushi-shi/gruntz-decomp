@@ -51,15 +51,11 @@ class Runs(unittest.TestCase):
         self.assertEqual(table.longest([1, 2, 3, 7, 8, 9]), (1, 3))      # the first of equals
         self.assertEqual(table.around(8, [1, 2, 3, 7, 8, 9]), (7, 9))
 
-    def test_the_screen_holds_the_short_cycles_and_every_eighth(self):
-        self.assertEqual(table.SCREEN[:65], list(range(65)))
-        self.assertEqual(len(table.SCREEN), 120)
-
 
 class Searching(unittest.TestCase):
     def test_a_function_that_no_count_changes_ends_with_the_first_step(self):
         function = tried(lambda names, made: "a")
-        self.assertEqual(len(function.points), 2 * len([*table.SCREEN, *FAR]) - 1)
+        self.assertEqual(len(function.points), 2 * (table.PERIOD + len(FAR)) - 1)
         self.assertIsNone(function.settled())
         self.assertIsNone(search.row(1, "unit", "f", function))
         self.assertEqual(function.best(), (99.0, (0, 0, 0)))
@@ -84,20 +80,14 @@ class Searching(unittest.TestCase):
         row = search.row(0x1000, "unit", "f", function)
         self.assertEqual((row.count, row.made_fit), (Count(0, 50455), (50400, 50511)))
 
-    def test_every_count_is_tried_only_of_a_kind_that_changes_it(self):
-        function = tried(lambda names, made: str(names % 512 // 300))
-        self.assertEqual(len([p for p in function.points if p[1] == 0 and p[0] < 512]), 512)
-        self.assertEqual(len([p for p in function.points if 0 < p[1] < 512]),
-                         len(table.SCREEN) - 1)
-
     def test_another_window(self):
         def code(names, made):          # past 5,000 the low bits choose as well
             return "b" if names >= 5000 and 100 <= names % 512 < 200 else "c" \
                 if names >= 5000 else "d" if 100 <= names % 512 < 200 else "a"
         function = tried(code, exact="b")
         row = search.row(1, "unit", "f", function)
-        self.assertEqual(row.count, Count(40000 + 16 * 512 + (100 + 199) // 2, 0))
-        self.assertEqual(row.names_fit, (48292, 48391))
+        self.assertEqual(row.count, Count(40000 + 10 * 512 + (100 + 199) // 2, 0))
+        self.assertEqual(row.names_fit, (45220, 45319))
 
     def test_a_function_exact_with_one_count_pins_the_other_that_moves_it_too(self):
         def code(names, made):
@@ -141,6 +131,15 @@ class Searching(unittest.TestCase):
                          "99.00, never exact, at most 99.90 with 40256 names in front and "
                          "50000 made: f\n        see it with --try '40256:50000=f'")
 
+    def test_of_very_many_codes_the_nearest_are_compared(self):
+        function = Function(OURS, {(0, 0, 0): "a"}, {"a": 50.0}, {"a": 99})
+        function.points.update({(n, 0, 0): str(n) for n in range(1, 400)})
+        function.apart.update({str(n): abs(n - 200) for n in range(1, 400)})
+        nearest = function.unscored()
+        self.assertEqual(len(nearest), search.COMPARED)
+        self.assertIn("200", nearest)
+        self.assertNotIn("1", nearest)
+
     def test_what_is_saved_comes_back(self):
         function = tried(lambda names, made: "b" if names >= 256 else "a", exact="b")
         with mock.patch.object(trial, "save") as save:
@@ -150,7 +149,7 @@ class Searching(unittest.TestCase):
         self.assertIsNone(search.loaded(data, "another"))
         self.assertIsNone(search.loaded(None, "key"))
 
-    def test_one_compile_tries_one_point_of_each_function(self):
+    def test_one_compile_tries_many_points_of_each_function(self):
         class Pool:
             def map(self, work, tasks):
                 seen.extend(tasks)
@@ -158,12 +157,14 @@ class Searching(unittest.TestCase):
         seen, search_ = [], search.Search(1)
         search_.pool = Pool()
         functions = {name: Function(OURS, {(0, 0, 0): "a"}) for name in "fg"}
-        with mock.patch.object(trial, "digests",
-                               lambda task: {name: str(count) for name, count in task[1].items()}):
-            search_._try(mock.Mock(unit="unit"), functions, {"f": [(1, 0, 0), (2, 0, 0)], "g": [(0, 7, 0)]})
+        with mock.patch.object(search, "COPIES", 2), mock.patch.object(
+                trial, "digests", lambda task: {name: [(str(count), 9) for count in counts]
+                                                for name, counts in task[1].items()}):
+            search_._try(mock.Mock(unit="unit"), functions,
+                         {"f": [(1, 0, 0), (2, 0, 0), (3, 0, 0)], "g": [(0, 7, 0)]})
         self.assertEqual([task[1] for task in seen],
-                         [{"f": Count(40001, 50000), "g": Count(40000, 50007)},
-                          {"f": Count(40002, 50000)}])
+                         [{"f": [Count(40001, 50000), Count(40002, 50000)],
+                           "g": [Count(40000, 50007)]}, {"f": [Count(40003, 50000)]}])
         self.assertEqual(functions["g"].points[0, 7, 0], str(Count(40000, 50007)))
 
 
@@ -283,11 +284,11 @@ class BackEnd(unittest.TestCase):
             data[at:at + len(old) // 2] = bytes.fromhex(old)
         return bytes(data)
 
-    def patched(self, counts, log=False):
+    def patched(self, counts):
         import hashlib
         stock = self.stock()
         with mock.patch.object(compiler, "SHA256", hashlib.sha256(stock).hexdigest()):
-            return stock, compiler.back_end(stock, counts, log)
+            return stock, compiler.back_end(stock, counts)
 
     def test_only_the_hooked_places_and_the_headers_change(self):
         stock, made = self.patched({"?f@@YAXXZ": Count(3, 4)})
@@ -354,14 +355,20 @@ class Reading(unittest.TestCase):
         for name in ("_$E12", "?f@@YAXXZ", "$L"):
             self.assertEqual(objects.masked(name), name)
 
-    def test_names_come_in_front_of_the_label(self):
-        text = "#include <A.h>\n\nRVA(0x00001000, 0x10)\nint f() {\n"
-        at = prove.definition(text, 0x1000)
-        self.assertEqual(at, 2)
-        self.assertEqual(prove.with_names(text, at, 2).split("\n")[2:5],
+    def test_names_come_in_front_of_every_label(self):
+        text = "#include <A.h>\n\nRVA(0x00001000, 0x10)\nint f() {\n}\nRVA(0x1010, 0x10)\nint g();\n"
+        self.assertEqual(prove.with_names(text, iter([2, 1])).split("\n")[2:9],
                          ["typedef int NameInFront0;", "typedef int NameInFront1;",
-                          "RVA(0x00001000, 0x10)"])
-        self.assertIsNone(prove.definition(text, 0x2000))
+                          "RVA(0x00001000, 0x10)", "int f() {", "}",
+                          "typedef int NameInFront2;", "RVA(0x1010, 0x10)"])
+
+    def test_the_names_of_a_round_are_the_same_in_every_run(self):
+        import itertools
+        def first(number):
+            return list(itertools.islice(prove._numbers("unit", number), 5))
+        self.assertEqual(first(0), first(0))
+        self.assertNotEqual(first(0), first(2))
+        self.assertEqual(first(1)[0], prove.FAR)
 
 
 SAMPLE = """

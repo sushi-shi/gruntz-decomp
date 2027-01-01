@@ -23,13 +23,8 @@ from gruntz.names_in_front.compiler import TEMPORARY, Count
 #: So many counts in a row show what the nine low bits of the keys do
 #: (docs/vc5/names-in-front.md).
 PERIOD = 512
-#: So many windows of them show what the other bits of the hash do: the next
-#: seven have every value of the next three bits, and every eighth of the 128
-#: finds where a key passes another name's.
-WINDOWS = [*range(1, 8), *range(8, 128, 8)]
-#: A window is first tried with these of its counts: every one below 64 and
-#: every 8th. Code that only a few counts in between give is not seen.
-SCREEN = sorted({*range(64), *range(0, PERIOD, 8)})
+#: So many windows of them have every value of the sixteen bits of a hash.
+WINDOWS = 128
 COLUMNS = ["rva", "unit", "names", "names_fit", "made", "made_fit", "headers_fit", "without",
            "function"]
 BANNER = [

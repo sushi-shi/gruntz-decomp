@@ -4,7 +4,7 @@
     | the driver takes the next function  | its name is looked up in `.told`   |
     | its own names are read              | their first key F; told N: + N - F |
     | an operand is hashed by its name's  | ... by the key, and what is added  |
-    |   key                               |                                    |
+    |   key; names are walked by theirs   |                                    |
 
 The front end of Visual C++ 5.0 gives every declared name the next value of one
 counter, its key; the back end goes on counting for the names it makes itself.
@@ -18,10 +18,11 @@ function follows from two counts that other code decides:
             for the parameters and locals of the bodies expanded in it
 
 The told copy reads the keys of a function as if the counts were the told ones,
-while it compiles this one function and nowhere but in the hash. With `names`
-that is what declarations in front of the function's definition would do.
+while it compiles this one function: where it hashes them, and where it goes
+over names in the order of their keys. That is what declarations in front of
+the function's definition would do.
 
-Six places of c2.exe are patched, each with a jump into a section that the
+Eight places of c2.exe are patched, each with a jump into a section that the
 copy has more (`.told`). For a function that is not in the table they compute
 what the instructions they replace compute. Nothing else differs: no name is
 declared and the keys themselves stay, and with them the `$S` names.
@@ -64,9 +65,11 @@ class Count(NamedTuple):
 
 IMAGE_BASE = 0x400000
 #: Addresses in c2.exe: the record of the function in work, the back end's own
-#: counter, the front end's last count, the stream of names, printf.
+#: counter, the front end's last count, the stream of names, the list of the
+#: functions to compile, printf.
 ADDRESSES = {"function": 0x495F1C, "counter": 0x491050, "declared": 0x497DF8,
-             "stream": 0x490B84, "printf": 0x48D098}
+             "stream": 0x490B84, "functions": 0x4973D4, "printf": 0x48D098,
+             "walked": 0x491090, "walked_to": 0x491098}
 #: {the code that goes there: (place, the bytes there, where c2.exe goes on)}.
 HOOKS = {
     # mov ecx, [function] of the driver's loop, in front of the function's reader
@@ -79,18 +82,38 @@ HOOKS = {
     # mov ebx, [r+0x28]; jmp: the key of a name, to choose one of 64 lists
     "list1": (0x41802D, "8b5828eb98", 0x417FCA),
     "list2": (0x418035, "8b5a28eb90", 0x417FCA),
+    # push esi; mov esi, edx; push edi; mov edi, ecx: the next name of a scope
+    "walk": (0x42105E, "568bf2578bf9", 0x421064),
+    # sub esp, 8; push ebx; push ebp; push esi: the names of a body that is
+    # expanded get keys of the back end, in the order of their scope
+    "expand": (0x44AC08, "83ec08535556", 0x44AC0E),
 }
+#: The scope of every name outside functions, which is never walked as told.
+GLOBAL_SCOPE = 0x48FB68
+#: So many names a body may have to be walked as told.
+NAMES = 0x4000
+#: And for a search: mov ecx, [functions], where the driver's loop begins.
+SEARCH_HOOKS = {"next_function": (0x4537A2, "8b0dd4734900", 0x4537A8)}
 #: The `.told` section. `name:` is a label, `=name` its address, `>name` a
 #: jump's distance in one byte and `>>name` in four; the rest is code. EBP is
 #: the function's name. The reader of `own` reads the function in work and, in
 #: the middle of that, the bodies to expand in it: EDI is the record of what it
-#: has read, and the names hang in 1,024 lists of the scope at [ESI+0x10], each
-#: with its key at +0x28.
+#: has read, and the names hang in the scope at [ESI+0x10].
+#: A scope is a word and 1,024 lists, by the ten low bits of a name's key, which
+#: stands at +0x28; the newest name is the first of its list. What goes over a
+#: scope list by list follows the keys, so it has to go as they would stand with
+#: the told ones: `walk` gives the name behind EDX in the scope ECX, to each
+#: number first the made names that belong there, then the own ones, then those
+#: declared in front (a body that is expanded has some). `expand` puts all names
+#: of the scope EDX in that order into its first list.
 CODE = """
 told_names: 00000000   told_made: 00000000      # of the function in work
 first:      00000000                            # the key of its first own name
-add_names:  00000000   add_made:  00000000      # what is added to a key
-add_front:  00000000
+add_made:   00000000                            # what is added to a key: made,
+add_names:  00000000                            # own
+add_front:  00000000                            # or declared in front
+is_told:    00000000                            # whether anything is added
+number:     00000000   group:     00000000      # where `walk` is
 begin:    60  8b0d =function  8b6918            # pushad; ecx = function; ebp = its name
           bb =table                             # ebx = table
 next:     8b3b  85ff  74 >found                 # edi = [ebx]; the last row: all zero
@@ -99,13 +122,14 @@ same:     8a06  3a07  75 >other                 # the same byte?
           46  47  84c0  75 >same                # up to the end of both names
           eb >found
 other:    83c310  eb >next
-found:    8b4304  a3 =told_names                # ebx = the function's row
+found:    AGAIN
+          8b4304  a3 =told_names                # ebx = the function's row
           8b430c  a3 =add_front
           8b5308  8915 =told_made
           85d2  74 >made_done                   # made: what is missing to the told count
           2b15 =counter
 made_done: 8915 =add_made
-          c705 =add_names 00000000
+          33c0  a3 =add_names  a3 =is_told
           61  8b0d =function  e9 >>begin_on
 own:      60  3b3d =function  75 >own_end       # pushad; not for a body it expands
           8b5e10  ba 00003f00  33c9             # edx = the lowest key of ...
@@ -121,6 +145,7 @@ list_done: 41  81f9 00040000  72 >list
           81fa 00003f00  74 >own_done           # a function without a name of its own
           8bc1  2bc2
 own_done: a3 =add_names
+          0b05 =add_made  0b05 =add_front  a3 =is_told
           LOG
 own_end:  61  8b0d =stream  e9 >>own_on
 key:      3d 00003f00  73 >key_done             # eax = a key: a temporary's stays
@@ -135,11 +160,65 @@ hash2:    8b4028  e8 >>key  8bf0  e9 >>hash2_on
 list1:    8b5828  eb >listed
 list2:    8b5a28
 listed:   50  8bc3  e8 >>key  8bd8  58  e9 >>list1_on
+walk:     81f9 =global  74 >walk_natural
+          833d =is_told 00  75 >walk_told
+walk_natural: 56  8bf2  57  8bf9  e9 >>walk_on
+walk_told: 52  53  56  57                       # edi = the scope, esi = a name
+          8bf9  8bf2  85d2  75 >follow
+          33c0  a3 =number  a3 =group
+chain:    a1 =group  8b0c85 =add_made           # the list they really stand in:
+          f7d9  030d =number  81e1 ff030000     # ecx = (number - added) & 0x3ff
+          8b748f04  eb >test
+follow:   8b36
+test:     85f6  74 >chain_done
+          8b4628  33c9                          # ecx = the group of the name
+          3b05 =declared  73 >known
+          41  3b05 =first  73 >known
+          41
+known:    3b0d =group  75 >follow
+          8bc6  eb >walk_end
+chain_done: ff05 =group  833d =group 03  72 >chain
+          8325 =group 00
+          ff05 =number  813d =number 00040000  72 >chain
+          33c0
+walk_end: a3 =walked_to  893d =walked
+          5f  5e  5b  5a  c3
+expand:   833d =is_told 00  74 >expand_natural
+          60  8bfa  33db  33d2                  # edi = the scope, ebx = a number
+gather:   8bcf  e8 >>walk_told  85c0  74 >gathered
+          89049d =names  43  8bd0
+          81fb =most  72 >gather
+          cc                                    # more than NAMES
+gathered: 83c704  8bd7  b9 00040000  f3ab       # every list empty
+          85db  74 >linked
+          8bfa  be =names
+link:     ad  8907  8bf8  4b  75 >link          # all names in the first
+          832700
+linked:   61
+expand_natural: 83ec08  53  55  56  e9 >>expand_on
 """
-#: With `log` the copy prints each function's name and its two counts as they
+#: A copy for a search prints each function's name and its two counts as they
 #: are: printf(format, first, counter, name).
 LOG = "ff7718  ff35 =counter  52  68 =format  ff15 =printf  83c410"
 FORMAT = b"%d %d %s\n\0"
+#: And it compiles a function as often as it has rows, one behind the other in
+#: the function's section. A row is used once: its name becomes the empty one.
+#: If the next row has the same name, the function goes back to the head of the
+#: list (+0x66 is the next one, bit 1 of +0x6a says that it is done).
+AGAIN = """
+          8b03  85c0  74 >used                  # eax = the row's name; none: no row
+          c703 =empty
+          3b4310  75 >used
+          8b0d =function  890d =again
+used:"""
+NEXT_FUNCTION = """
+again:    00000000
+empty:    00000000
+next_function: a1 =again  85c0  74 >others
+          83606afd  8b0d =functions  894866  a3 =functions
+          33c9  890d =again
+others:   8b0d =functions  e9 >>next_function_on
+"""
 
 
 def assembled(code: str, base: int, known: dict[str, int]) -> tuple[bytes, dict[str, int]]:
@@ -170,35 +249,52 @@ def assembled(code: str, base: int, known: dict[str, int]) -> tuple[bytes, dict[
     return bytes(out), labels
 
 
-def _section(base: int, counts: dict[str, Count], log: bool) -> tuple[bytes, dict[str, int]]:
+def _section(base: int, counts: dict[str, list[Count]],
+             search: bool) -> tuple[bytes, dict[str, int]]:
     """The `.told` section for the address `base`, and where its labels are."""
-    known = {**ADDRESSES, **{f"{name}_on": on for name, (_at, _old, on) in HOOKS.items()}}
-    code = CODE.replace("LOG", LOG if log else "")
-    size = len(assembled(code, base, {**known, "table": 0, "format": 0})[0])
+    known = {**ADDRESSES, "global": GLOBAL_SCOPE, "most": NAMES, **{f"{name}_on": on for name, (_at, _old, on) in
+                             {**HOOKS, **SEARCH_HOOKS}.items()}}
+    code = CODE.replace("LOG", LOG if search else "").replace("AGAIN", AGAIN if search else "") \
+        + (NEXT_FUNCTION if search else "")
+    size = len(assembled(code, base, {**known, "table": 0, "format": 0, "names": 0})[0])
     known["table"] = base + size
-    text = known["table"] + 16 * (len(counts) + 1)
+    text = known["table"] + 16 * (sum(map(len, counts.values())) + 1)
     rows, strings = bytearray(), bytearray()
-    for name, count in sorted(counts.items()):
-        rows += struct.pack("<IIIi", text + len(strings), *count)
+    for name, told in sorted(counts.items()):
+        for count in told:
+            rows += struct.pack("<IIIi", text + len(strings), *count)
         strings += name.encode("latin-1") + b"\0"
     known["format"] = text + len(strings)
+    strings += FORMAT if search else b""
+    known["names"] = text + len(strings) + -len(strings) % 4
     body, labels = assembled(code, base, known)
-    return body + rows + bytes(16) + strings + (FORMAT if log else b""), labels
+    return body + rows + bytes(16) + strings + bytes(-len(strings) % 4), labels
 
 
 def patch() -> bytes:
     """The code of an empty table: what two searches must have alike."""
-    return _section(IMAGE_BASE, {}, False)[0]
+    return _section(IMAGE_BASE, {}, True)[0]
 
 
-def back_end(stock: bytes, counts: dict[str, Count], log: bool = False) -> bytes:
+def back_end(stock: bytes, counts: dict[str, Count]) -> bytes:
     """The bytes of a c2.exe that is told `counts`, {decorated name: Count}."""
+    return _patched(stock, {name: [count] for name, count in counts.items()}, False)
+
+
+def searching(stock: bytes, counts: dict[str, list[Count]]) -> bytes:
+    """One that compiles each of these functions with each of its counts, one
+    copy behind the other, and prints the counts it finds."""
+    return _patched(stock, counts, True)
+
+
+def _patched(stock: bytes, counts: dict[str, list[Count]], search: bool) -> bytes:
     if hashlib.sha256(stock).hexdigest() != SHA256:
         raise ValueError("this c2.exe is not the one of Visual C++ 5.0 SP3 "
                          "that gruntz.names_in_front.compiler knows")
-    for name, count in counts.items():
-        if not all(0 <= number < TEMPORARY for number in count[:2]):
-            raise ValueError(f"{name}: {tuple(count)} are no counts of names")
+    for name, told in counts.items():
+        for count in told:
+            if not all(0 <= number < TEMPORARY for number in count[:2]):
+                raise ValueError(f"{name}: {tuple(count)} are no counts of names")
     data = bytearray(stock)
     pe = struct.unpack_from("<I", data, 0x3C)[0]
     sections, optional = struct.unpack_from("<H12xH", data, pe + 6)
@@ -209,8 +305,8 @@ def back_end(stock: bytes, counts: dict[str, Count], log: bool = False) -> bytes
         raise ValueError("c2.exe has no room for the header of another section")
 
     rva = struct.unpack_from("<I", data, pe + 24 + 56)[0]                  # SizeOfImage
-    body, labels = _section(IMAGE_BASE + rva, counts, log)
-    for name, (place_, old, _on) in HOOKS.items():
+    body, labels = _section(IMAGE_BASE + rva, counts, search)
+    for name, (place_, old, _on) in {**HOOKS, **(SEARCH_HOOKS if search else {})}.items():
         before = bytes.fromhex(old)
         at = next(pointer + place_ - IMAGE_BASE - start
                   for _name, _size, start, raw, pointer in headers
@@ -221,10 +317,12 @@ def back_end(stock: bytes, counts: dict[str, Count], log: bool = False) -> bytes
         data[at:at + len(before)] = jump.ljust(len(before), b"\x90")
     data += bytes(-len(data) % file_align)
     raw = body + bytes(-len(body) % file_align)
-    struct.pack_into("<8sIIIIIIHHI", data, table + 40 * sections, b".told", len(body), rva,
+    # Behind what is stored, `expand` has room for the names of one body.
+    size = len(body) + 4 * NAMES
+    struct.pack_into("<8sIIIIIIHHI", data, table + 40 * sections, b".told", size, rva,
                      len(raw), len(data), 0, 0, 0, 0, 0xE0000060)           # code and data, rwx
     struct.pack_into("<H", data, pe + 6, sections + 1)
-    struct.pack_into("<I", data, pe + 24 + 56, rva + len(raw) + -len(raw) % align)
+    struct.pack_into("<I", data, pe + 24 + 56, rva + size + -size % align)
     return bytes(data + raw)
 
 

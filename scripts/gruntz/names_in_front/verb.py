@@ -245,7 +245,7 @@ def show_counts(given: list[str], more: list[int], jobs: int) -> int:
               + " ".join(f"{number:>7}" for number in more))
         for name, function in functions.items():
             for kind in function.kinds:
-                scores = [function.scores[function.points[point]]
+                scores = [function.scores.get(function.points[point], float("nan"))
                           for point in search.line(kind, search.OURS, more)]
                 print("    " + " ".join(f"{score:7.2f}" for score in scores)
                       + f"  {Count._fields[kind]:<5} {name}")
@@ -288,7 +288,7 @@ def regained(function: search.Function | None, score: float) -> tuple[str, str]:
     if function is None or function.without() >= score - ROUNDED:
         return "back", "back without a count"
     nearest = [point for point, digest in function.points.items()
-               if not point[search.HEADERS] and function.scores[digest] >= score - ROUNDED]
+               if not point[search.HEADERS] and function.scores.get(digest, 0.0) >= score - ROUNDED]
     if nearest:
         point = function.settled() if score >= table.EXACT - ROUNDED else None
         point = point or min(nearest, key=lambda p: (sum(p), p))

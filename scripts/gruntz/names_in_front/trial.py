@@ -32,10 +32,12 @@ class Front(NamedTuple):
     folder: Path
     command: tuple[str, ...]            # the line of c2.exe
     counts: table.Counts                # every function's counts as they are
+    retail: dict[str, bytes]            # the functions' code in retail
 
 
-def _streams(unit: str, folder: Path) -> tuple[str, ...]:
-    """The unit's streams as `folder`/il*; the line that cl gives c2.exe."""
+def _streams(unit: str, folder: Path, source: Path | None) -> tuple[str, ...]:
+    """The unit's streams as `folder`/il*; the line that cl gives c2.exe. With
+    `source` those of a copy, compiled under the unit's own path below."""
     from gruntz.core import slots
     from gruntz.graph import pch
     from gruntz.manifest import by_unit, flag_profiles
@@ -48,10 +50,16 @@ def _streams(unit: str, folder: Path) -> tuple[str, ...]:
         image = (pch.AUTO, folder / f"{unit}.pch")
     flags = [*flag_profiles()[spec["flags"]], *(pch.use_flags(*image) if image else []),
              "/Bd", f"/d1il{winepath(folder / 'il')}"]
+    compiled_ = REPO / spec["source"]
+    if source is not None:
+        flags.append(f"/I{winepath(compiled_.parent)}")
+        compiled_ = folder / spec["source"]
+        compiled_.parent.mkdir(parents=True)
+        shutil.copyfile(source, compiled_)
     boot()
     with slots.hold():
         # cl looks for the streams where it would have put them and stops.
-        output, _rc = run(cl.command(REPO / spec["source"], folder / f"{unit}.obj", flags),
+        output, _rc = run(cl.command(compiled_, folder / f"{unit}.obj", flags),
                           cwd=folder)
     line = re.search(r"`(\S*\\c2\.exe -il .*)'", output)
     if line is None or not (folder / "ilex").is_file():
@@ -59,8 +67,9 @@ def _streams(unit: str, folder: Path) -> tuple[str, ...]:
     return tuple(line[1].split())
 
 
-def compiled(front: Front, counts: table.Counts, log: bool = False) -> tuple[bytes, str]:
-    """(the unit's object with these counts told, what the back end printed)."""
+def compiled(front: Front, counts: dict, search: bool = False) -> tuple[bytes, str]:
+    """(the unit's object with these counts told, what the back end printed).
+    With `search` a function has a list of counts and is compiled with each."""
     from gruntz.core import slots
     from gruntz.graph.cc import coff_defect, stabilise
     from gruntz.tool import ToolError, cl
@@ -69,7 +78,8 @@ def compiled(front: Front, counts: table.Counts, log: bool = False) -> tuple[byt
     place = front.folder / f"{os.getpid():08d}"
     copy, out = place / compiler.BACK_END, place / f"{front.unit}.obj"
     compiler.place(copy.with_name(compiler.LIBRARY), era_tool(compiler.LIBRARY).read_bytes())
-    compiler.place(copy, compiler.back_end(era_tool(compiler.BACK_END).read_bytes(), counts, log))
+    make = compiler.searching if search else compiler.back_end
+    compiler.place(copy, make(era_tool(compiler.BACK_END).read_bytes(), counts))
     out.unlink(missing_ok=True)
     line = list(front.command)
     line[0] = winepath(copy)
@@ -85,19 +95,22 @@ def compiled(front: Front, counts: table.Counts, log: bool = False) -> tuple[byt
 
 
 def logged(output: str) -> table.Counts:
-    """The counts that the logging copy printed. A function without a name of
-    its own has no `names` to tell."""
-    found = {}
+    """The counts that a searching copy printed, each function's first. One
+    without a name of its own has no `names` to tell."""
+    found: table.Counts = {}
     for line in output.replace("\r", "").splitlines():
         if line_ := re.fullmatch(r"(\d+) (\d+) (\S+)", line):
             names = int(line_[1])
-            found[line_[3]] = Count(names if names < compiler.TEMPORARY else 0, int(line_[2]))
+            found.setdefault(line_[3], Count(names if names < compiler.TEMPORARY else 0,
+                                             int(line_[2])))
     return found
 
 
 @contextmanager
-def front(unit: str):
-    """The unit's streams, kept as long as the block runs."""
+def front(unit: str, source: Path | None = None):
+    """The unit's streams, or those of a copy of its source, kept as long as the
+    block runs."""
+    from gruntz.compare.normalize import target_object
     from gruntz.tool.wine import boot
     for left in FOLDER.glob("*.*/"):           # by a run that was killed
         if left.is_dir() and not Path("/proc", left.suffix[1:]).exists():
@@ -106,18 +119,34 @@ def front(unit: str):
     shutil.rmtree(folder, ignore_errors=True)
     folder.mkdir(parents=True)
     try:
-        made = Front(unit, folder, _streams(unit, folder), {})
+        made = Front(unit, folder, _streams(unit, folder, source), {}, {})
         boot()
-        yield made._replace(counts=logged(compiled(made, {}, log=True)[1]))
+        counts = logged(compiled(made, {}, search=True)[1])
+        target = target_object(REPO / graph.TARGET_DIR, unit)
+        retail = objects.copies(target.read_bytes(), counts) if target else {}
+        yield made._replace(counts=counts, retail={
+            name: found[0].code for name, found in retail.items()})
     finally:
         shutil.rmtree(folder, ignore_errors=True)
 
 
-def digests(task: tuple[Front, table.Counts, list[str]]) -> dict[str, str]:
-    """{function: digest} of the wanted functions with these counts."""
-    front_, counts, wanted = task
-    found = objects.functions(compiled(front_, counts)[0])
-    return {name: found.get(name, "-") for name in wanted}
+def digests(task: tuple[Front, dict[str, list[Count]]]) -> dict[str, list[tuple[str, int]]]:
+    """{function: (digest, bytes that differ from retail's) with each of its
+    counts}."""
+    front_, counts = task
+    found = objects.copies(compiled(front_, counts, search=True)[0], counts)
+    for name, told in counts.items():
+        if len(found.get(name, [])) != len(told):
+            raise RuntimeError(f"{front_.unit}: {len(found.get(name, []))} copies of {name} "
+                               f"for {len(told)} counts")
+    out = {}
+    for name, made in found.items():
+        apart = {copy.digest: copy.code for copy in made}
+        retail = front_.retail.get(name)
+        apart = {digest: objects.apart(code, retail) if retail else 0
+                 for digest, code in apart.items()}
+        out[name] = [(copy.digest, apart[copy.digest]) for copy in made]
+    return out
 
 
 def scored(task: tuple[Front, table.Counts, list[str]]) -> tuple[dict[str, str], table.Scores]:
@@ -133,8 +162,8 @@ def scored(task: tuple[Front, table.Counts, list[str]]) -> tuple[dict[str, str],
         scores = trial.score(trial.Built(front_.unit, work, "", place, [], place))
     finally:
         shutil.rmtree(work, ignore_errors=True)
-    found = objects.functions(data)
-    return {name: found.get(name, "-") for name in wanted}, scores
+    found = objects.copies(data, wanted)
+    return {name: found[name][0].digest for name in wanted if name in found}, scores
 
 
 def key(unit: str) -> str:
