@@ -291,7 +291,6 @@ i32 CMapMgr::FindPathWithEndpointOverrides(
     return blockedMask;
 }
 
-// @early-stop
 RVA(0x00082030, 0x1a1)
 i32 CMapMgr::UpdateDiagonals(CGruntzMgr* unused) {
     BrickzCell* cell = m_cellPool;
@@ -299,10 +298,10 @@ i32 CMapMgr::UpdateDiagonals(CGruntzMgr* unused) {
         for (u32 r = 0; r < m_height; r++) {
             for (u32 c = 0; c < m_width; c++) {
                 if ((cell->m_flags & IDX(CELL_FLAG_WATER)) != 0) {
+                    BrickzCell* up = NULL;
                     BrickzCell* down = NULL;
                     BrickzCell* right = NULL;
                     BrickzCell* left = NULL;
-                    BrickzCell* up = NULL;
                     BrickzCell* ur = NULL;
                     BrickzCell* dr = NULL;
                     BrickzCell* dl = NULL;
@@ -332,7 +331,13 @@ i32 CMapMgr::UpdateDiagonals(CGruntzMgr* unused) {
                         dl = down - 1;
                     }
                     cell->m_flags &= ~IDX(CELL_FLAG_WATER_CROSSING);
-                    if (BRICKZ_OPPOSITE_NEIGHBORS_OPEN) {
+                    if (BRICKZ_NEIGHBORS_OPEN(up, down)) {
+                        cell->m_flags |= IDX(CELL_FLAG_WATER_CROSSING);
+                    } else if (BRICKZ_NEIGHBORS_OPEN(right, left)) {
+                        cell->m_flags |= IDX(CELL_FLAG_WATER_CROSSING);
+                    } else if (BRICKZ_NEIGHBORS_OPEN(ur, dl)) {
+                        cell->m_flags |= IDX(CELL_FLAG_WATER_CROSSING);
+                    } else if (BRICKZ_NEIGHBORS_OPEN(ul, dr)) {
                         cell->m_flags |= IDX(CELL_FLAG_WATER_CROSSING);
                     }
                 }

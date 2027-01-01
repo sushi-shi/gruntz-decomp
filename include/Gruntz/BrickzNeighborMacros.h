@@ -35,13 +35,8 @@
         dl = down - 1;                                                                             \
     }
 
-#define BRICKZ_OPPOSITE_NEIGHBORS_OPEN                                                             \
-    ((up && down && !(up->m_flags & BRICKZ_BLOCKED_MASK)                                           \
-      && !(down->m_flags & BRICKZ_BLOCKED_MASK))                                                   \
-     || (right && left && !(right->m_flags & BRICKZ_BLOCKED_MASK)                                  \
-         && !(left->m_flags & BRICKZ_BLOCKED_MASK))                                                \
-     || (ur && dl && !(ur->m_flags & BRICKZ_BLOCKED_MASK) && !(dl->m_flags & BRICKZ_BLOCKED_MASK)) \
-     || (ul && dr && !(ul->m_flags & BRICKZ_BLOCKED_MASK)                                          \
-         && !(dr->m_flags & BRICKZ_BLOCKED_MASK)))
+#define BRICKZ_NEIGHBORS_OPEN(first, second)                                                       \
+    ((first) && (second) && !((first)->m_flags & BRICKZ_BLOCKED_MASK)                              \
+     && !((second)->m_flags & BRICKZ_BLOCKED_MASK))
 
 #endif // GRUNTZ_GRUNTZ_BRICKZNEIGHBORMACROS_H

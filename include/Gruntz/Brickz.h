@@ -133,7 +133,6 @@ inline BrickzCell CMapMgr::CellAt(i32 x, i32 y) {
     return *source;
 }
 
-// @early-stop
 RVA(0x00077790, 0x4f0)
 inline void CMapMgr::ComputeCellFlags(i32 x, i32 y, i32 tileId) {
 
@@ -329,14 +328,19 @@ inline void CMapMgr::ComputeCellFlags(i32 x, i32 y, i32 tileId) {
                 continue;
             }
             BrickzCell* nc = &m_rows[r][c];
-            i32 nf = nc->m_flags & ~IDX(CELL_FLAG_WATER_CROSSING);
-            nc->m_flags = nf;
-            if ((nf & IDX(CELL_FLAG_WATER)) == 0) {
+            nc->m_flags &= ~IDX(CELL_FLAG_WATER_CROSSING);
+            if ((nc->m_flags & IDX(CELL_FLAG_WATER)) == 0) {
                 continue;
             }
             DECLARE_BRICKZ_NEIGHBORS(nc, c, r)
-            if (BRICKZ_OPPOSITE_NEIGHBORS_OPEN) {
-                nc->m_flags = nf | IDX(CELL_FLAG_WATER_CROSSING);
+            if (BRICKZ_NEIGHBORS_OPEN(up, down)) {
+                nc->m_flags |= IDX(CELL_FLAG_WATER_CROSSING);
+            } else if (BRICKZ_NEIGHBORS_OPEN(right, left)) {
+                nc->m_flags |= IDX(CELL_FLAG_WATER_CROSSING);
+            } else if (BRICKZ_NEIGHBORS_OPEN(ur, dl)) {
+                nc->m_flags |= IDX(CELL_FLAG_WATER_CROSSING);
+            } else if (BRICKZ_NEIGHBORS_OPEN(ul, dr)) {
+                nc->m_flags |= IDX(CELL_FLAG_WATER_CROSSING);
             }
         }
     }
