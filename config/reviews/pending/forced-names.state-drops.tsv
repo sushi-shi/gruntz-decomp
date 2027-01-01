@@ -1,3 +1,2 @@
 rva	unit	function	lost_max	cur	cause
-0x083450	gruntzmgr	?Setup@CGruntzMgr@@UAEHPAVCGameWnd@@PAD@Z	100.0000	99.7523	the four edges of the move rectangle are one RECT, so the source hash changed; the score is the one it had before; exact with 40 names in front (and every 64 more)
-0x04d800	grunt	?Init@CGrunt@@QAEHPAVCGruntMgr@@HHHHHHHHHPAUtagRECT@@H@Z	100.0000	99.7193	AcquireToy takes an int, so a cast at its call went and the source hash changed; compiler state (base and index swapped, one nop); exact with 8 names in front (and every 16 more)
+0x083450	gruntzmgr	?Setup@CGruntzMgr@@UAEHPAVCGameWnd@@PAD@Z	100.0000	99.7523	the four edges of the move rectangle are one RECT, so the source hash changed; the score is the one it had before; exact again with 44, 56, 108 or 120 names in front

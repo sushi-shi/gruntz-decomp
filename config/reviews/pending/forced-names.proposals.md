@@ -5,11 +5,13 @@ with its parameters, and reads as the other names of the game do. The names were
 guessed function by function in order of plausibility, not taken from a
 generator. All of them are `inferred` unless the clue says more than the slot.
 
-**How many are wrong.** The same lists were put on 40 foreign slots each. Of the
-hits that come as early in their list as the ones taken here, one in five to one
-in ten is there by chance. The order inside a bucket (below) agrees: it went
-against 7 of the 60 pairs it could judge, and four names were taken back. So expect
-some 10 to 18 of the 92 names to be wrong, and take a second fact over the slot
+**How many are wrong.** Expect some 5 to 15 of the 98 function names to be wrong.
+The same lists were put on 40 foreign slots each: of the hits that come as early
+in their list as the ones taken here, one in five to one in ten is there by
+chance. The order inside a bucket (below) agreed: it went against seven names,
+which are taken back, and a wrong name stands on the right side as often as on
+the wrong one. None of the 98 is proven. In the review lists each is `inferred`,
+with its slot and its clue (`forced-names.tsv`). Take a second fact over the slot
 wherever one turns up.
 
 ## Adopted: functions
@@ -22,7 +24,7 @@ wherever one turns up.
 | 0x008b90 | `CUserLogic::FinalizeStep` | `CUserLogic::PostprocessState` | `UAEXPAD@Z` | 0.07 | see PreprocessState |
 | 0x0097f0 | `CActionOptions::Deactivate` | `CActionOptions::TurnOff` | `QAEXXZ` | 0.05 | beside ActionOptionsOff; closes the menu |
 | 0x00a000 | `CPlane::WorldToViewport` | `CPlane::WorldToLocal` | `QAEXPAJ0@Z` | 0.29 | turns a point of the level into one of the plane |
-| 0x013610 | `SerializeSyncMarker` | `Archive_Assert` | `YAHPAVCArchiver@@HPBDH@Z` | 0.27 | prefix of the file, as Archive_Save and Archive_Load; the callers pass __FILE__ and __LINE__ |
+| 0x013610 | `SerializeSyncMarker` | `Archive_Assert` | `YAHPAVCArchiver@@HPBDH@Z` | 0.27 | prefix of the file, as Archive_Save and Archive_Load; its last two parameters are a file and a line |
 | 0x013c70 | `CMovingLogic::FinalizeStep` | `CMovingLogic::PostprocessState` | `UAEXPAD@Z` | 0.05 | see PreprocessState |
 | 0x01f9b0 | `StartUpPrompt` | `CD_VerifyGame` | `YAHPAUHWND__@@@Z` | 0.10 | beside CD_ExistGame, which it asks |
 | 0x020ef0 | `CChatMgr::GetInputText` | `CChatMgr::GetCurInput` | `QAE?AVCString@@XZ` | 0.07 | returns the line being typed |
@@ -60,7 +62,7 @@ wherever one turns up.
 | 0x07b930 | `CGruntMgr::ApplyGruntAreaEffect` | `CGruntMgr::AffectGruntzInRadius` | `QAEHHHHHH@Z` | 0.12 | walks the gruntz within a radius and gives each the effect |
 | 0x07d140 | `CGruntMgr::StartPlayerVictorySequence` | `CGruntMgr::ExitGruntz` | `QAEHH@Z` | 0.10 | calls SetExit on every grunt of a player |
 | 0x07d330 | `CGruntMgr::StopLoopSounds` | `CGruntMgr::RestartLoopingSounds` | `QAEXXZ` | 0.02 | goes over the looping sounds of the gruntz and the objects |
-| 0x082250 | `CMapMgr::LineIsClear` | `CGruntzMapMgr::IsDirectPath` | `QAEHHHHH@Z` | 0.10 | asks whether a straight path is free; its callers use the map of the game, so the class is the derived one |
+| 0x082250 | `CMapMgr::LineIsClear` | `CGruntzMapMgr::IsDirectPath` | `QAEHHHHH@Z` | 0.10 | asks whether a straight line of cells is free; fits only as a member of the derived map class |
 | 0x08c6b0 | `CState::UnusedStateAction` | `CState::UpdateMenu` | `UAEHXZ` | 0.05 | virtual of every state, called where the menu is stepped |
 | 0x08f320 | `CGruntzMgr::RejectWorldFileCommand` | `CGruntzMgr::DoExternalWorld` | `QAEHXZ` | 0.10 | beside GetExternalWorld |
 | 0x08f9f0 | `CGruntzMgr::ShowToggleMessage` | `CGruntzMgr::AddChatStateText` | `QAEHPADH@Z` | 0.07 | prints '%s is ON' to the chat |
@@ -90,7 +92,6 @@ wherever one turns up.
 | 0x0d5f00 | `CPlay::SetCameraPosition` | `CPlay::SetViewCenter` | `QAEHHH@Z` | 0.07 | centres the view |
 | 0x0d60b0 | `CPlay::StartLevelPlay` | `CPlay::StartGame` | `IAEHXZ` | 0.10 | protected, as the loaders beside it |
 | 0x0daa60 | `CPlayerSlot::ClearRoundState` | `CPlayerSlot::ActivatePlayer` | `IAEHXZ` | 0.10 | protected; gives the slot its start values |
-| 0x0db2f0 | `CPlayerSlot::Deactivate` | `CPlayerSlot::DeactivateCompCon` | `QAEHXZ` | 0.05 | terminates the computer player; either this or CGruntzMgr::IsCustomBattlezLevel is wrong (one bucket, wrong order) |
 | 0x0e81e0 | `CSBI_MenuItem::ResolveFrame` | `CSBI_MenuItem::SetImage` | `QAEHPBDH@Z` | 0.54 | finds the image of the item |
 | 0x0e84f0 | `CSBI_MenuItem::ClearHighlight` | `CSBI_MenuItem::Unhighlight` | `QAEHXZ` | 0.15 | UnhighlightAllMenuItems calls it on every button |
 | 0x0ea0f0 | `CSBI_StatzTabArrow::SetUnsampledDirection` | `CSBI_StatzTabArrow::SetIn` | `QAEXHH@Z` | 0.12 | the words of CSBI_ImageSetAni, which has SetIn and SetOut |
@@ -112,11 +113,11 @@ wherever one turns up.
 | 0x1192d0 | `BlockScreenSaver` | `PreventScreenSaver` | `YAHPAUHWND__@@IIJ@Z` | 0.07 | keeps the screen saver off |
 | 0x11c730 | `CVoiceMgr::StopVoice` | `CVoiceMgr::StopGruntTalking` | `QAEXH@Z` | 0.05 | its counterpart is the line a grunt speaks |
 
-Names taken without a row going away: `CUser::AddScore(int, int, int)` and
-`CPlay::StartWarning(int, int)` fit their slots but stand on the wrong side of
-another inferred name (`CCommandMgr::ProcessAllCommands(int)` for the second),
-`CGruntMgr::CheckExitLevel(int, int, const RECT*)` settles the row of
-`CPlay::UpdateLogic`, and five names wait for `CPoint` (below).
+Seven more names are taken without a row of their own going away.
+`CGruntMgr::CheckExitLevel(int, int, const RECT*)` (was `CheckExit`) fits, and it
+frees the row of `CPlay::UpdateLogic`, which the old name contradicted. `GetPos`,
+`GetCurLocation`, `GetNextTile`, `GetFinalDestination` and `SetFinalDestination`
+fit with `CPoint` or `POINT` for `Coord`, and `CMapMgr::SetClipRect` with `CRect*`.
 
 ## Adopted: globals
 
@@ -125,18 +126,18 @@ another inferred name (`CCommandMgr::ProcessAllCommands(int)` for the second),
 | `g_msgScratch`, `g_buteMgr`, `g_areaNames`, `g_screenShakeMinDelayMs`, `g_screenShakeMaxDelayMs` | `g_szMsg`, `g_ButeMgr`, `g_strAreaNames`, `g_nScreenShakeDelayMin`, `g_nScreenShakeDelayMax` | the five stand in this order inside one window: 4 chances in 100,000, some 100 combinations tried |
 | `g_screenShakeAmplitudeX`, `...Y` | `g_nScreenShakeXMax`, `g_nScreenShakeYMax` | both fit, 0.13% for the pair; the form of the delays |
 | four `g_debugGruntMove...` | `RECT g_rcGMove` | 2.0%; the dialog's group is `Move Rect`; the storage is aligned to 8, as one aggregate is and four ints are not |
-| `g_lastColours`, `g_lastDiffs` | `g_nLastColours`, `g_nLastDiffs` | the registry keys `LastColour%d` and `LastDiff%d`; `g_nLastMaxGruntz` does not fit |
 
 ## What helped
 
 - **The order inside a bucket.** Names of one bucket stand in the reverse of the
-  order in which the linker met them. `--candidates` does not look at it. Of 18
-  pairs of proven names none is the wrong way round, of 661 pairs of other names
-  11. It took back four names that fitted: `CCompConAI::SetMode`,
-  `CSBI_MenuItem::UnsetState`, `CPlay::ReEnterPlay` and
-  `CMulti::GetPlayerLagTime`. Worth a test in `gruntz verify thunk-order`; it
-  needs the order of the externals of the last link, which
-  `scripts/gruntz/exact/marks.py` has as `Slot.met`.
+  order in which the linker met them. So wherever a jump follows one the linker
+  met earlier, the bucket has grown between the two, whatever the names are, and
+  the jumps between two names say how far apart their buckets are at least.
+  `--candidates` does not look at it. It contradicts seven names that fitted
+  their slots; they are under the leads below. Of the 98 names that stay, two are
+  in a pair that stands the wrong way round, and the other name of the pair is
+  wrong: `CGruntPaletteTable::Init` (against six names) and
+  `CMultiStartDlg::HandleTypeSelchange` (against three).
 - **An override can have another access than its base.** `CMulti` overrides
   `TermLevel` and `UpdateUserInput` of `CPlay` as private. Trying each class with
   its own access solved pairs that 1,700 million names had not.
@@ -163,6 +164,20 @@ Not applied because retail calls `GetPos` in functions where ours then expands
 it: 0x32ce0 (85.95), 0x302c0 (94.82), 0x2edb0 (97.93), 0x31610 (94.70); 0x168340
 (93.85) stores in another order. It is a job for a matching lane, on bodies.
 
+### Names the order contradicts
+
+Each fits its slot and reads well, and stands on the wrong side of another name.
+
+| rva | fits | against |
+| :-- | :-- | :-- |
+| 0x2c0a0 `CCompConAI::QueueForTool` | `int SetMode(CGrunt*, int)` | the constructor of `zDArray` at 0x8710 |
+| 0xe8480 `CSBI_MenuItem::ClearMatchingState` | `int UnsetState(int)` | `CEyeCandyAni::BuildStateMap` |
+| 0xd6fa0 `CPlay::EnterMode` | `private: int ReEnterPlay(int)` | `CGruntzStatusBar::Archive` |
+| 0xbd030 `CMulti::GetMaxAckLatency` | `private: unsigned long GetPlayerLagTime()` | `CGrunt::ShowToyTimeSprite`, which is proven |
+| 0x1181d0 `CUser::UpdateBestScore` | `int AddScore(int, int, int)` | four names, one of them from RTTI |
+| 0xd9240 `CPlay::SetDefeatCountdown` | `int StartWarning(int, int)` | `CCommandMgr::ProcessAllCommands(int)`, itself inferred: one of the two is wrong |
+| 0xdb2f0 `CPlayerSlot::Deactivate` | `int DeactivateCompCon()` | `CGruntzMgr::IsCustomBattlezLevel(CString)`, itself inferred: one of the two is wrong |
+
 ### Single functions
 
 | rva | fits | why not |
@@ -182,28 +197,28 @@ it: 0x32ce0 (85.95), 0x302c0 (94.82), 0x2edb0 (97.93), 0x31610 (94.70); 0x168340
 Fit, but in wide windows and without a second fact: `g_nTileDeath` for
 `g_areaPitDeath` (23%), `g_fp` for `g_logFile` (5%), `g_nAttractScreens` for
 `g_attractStateCount` (2.3%, the 46th of its list), `g_sDropIn` (7%),
-`s_szError` (29%), `s_bColorFree` (29%). `g_coordPool` and `g_cfgWord` have
+`s_szError` (29%), `s_bColorFree` (29%),
+`g_nLastColours` for `g_lastColours` (7%; `g_nLastDiffs` does not stay in its
+window beside it). `g_coordPool` and `g_cfgWord` have
 windows of 2%; 435 and 264 names give nothing that reads well.
 
 ## What is left and what it would take
 
-Rows of `config/exact/link-marks.tsv`, before and after this pass: 473 and 382
-`thunk`, 128 and 118 `bss`, 155 and 159 `order`, 4 and 4 `mention`. The `order`
-rows are the type descriptors of `SerialObjectFactory.cpp` and `GruntzMgr.cpp`,
-which the declarations in front move about: 28 rows came and 24 went.
+Rows of `config/exact/link-marks.tsv`, before and after this pass: 472 and 382
+`thunk`, 125 and 115 `bss`, 156 and 157 `order`, 3 and 3 `mention`.
 
 | group | rows | what would settle it |
 | :-- | --: | :-- |
-| members with plain types | 227 | the method's name; 32 of `CMulti`, 29 of `CGruntzMgr`, 28 of `CPlay`, 32 of `CCompConAI` in all groups together |
+| members with plain types | 230 | the method's name; 37 of `CMulti`, 28 of `CGruntzMgr`, 28 of `CPlay`, 32 of `CCompConAI` in all groups together |
 | free functions | 44 | the prefix of the file and the name; the screen shots and text functions of `Tools.cpp` (`Tools_Init` and `Tools_Term` fit, none of the other `Tools_` names tried does) |
-| one of two fits | 27 | the name of either |
+| one of two fits | 24 | the name of either; 0x011730 and 0x0b6580 need no name: their buckets are 4034 and above, our link has 4034 buckets and retail 4041 or 4042, so our objects mention some 22 external symbols too few |
 | a parameter of an enum type | 27 | the name, with `int` for the enum |
 | a parameter or result of type `Coord` | 18 | `CPoint`, above; then ten names |
 | a class whose name is ours | 19 | `CGruntPaletteTable`, `CGruntPalette`, `CAniPlayer`, `CGruntDirectionData`, `CDirection`: one class name settles all of its functions |
 | the record of a save slot | 15 | its type name; `Encode(X*)` and `Decode(X*)` are the two functions to test it on |
 | the net frame | 5 | its type name |
-| `bss`, a global's name | 48 | 10 in `SF.cpp`, 5 in `GruntzMgr.cpp`, 3 each in `Tools.cpp`, `CompConAI.cpp`, `ScreenPos.cpp` and `FileImage.cpp`; 9 are the direction letters, which only stand wrong beside a guard |
-| `bss`, a guard byte | 28 | the number of declarations in front: the count of the unit, no name |
+| `bss`, a global's name | 48 | 10 in `SF.cpp`, 5 in `GruntzMgr.cpp`, 3 each in `Tools.cpp`, `CompConAI.cpp`, `ScreenPos.cpp` and `FileImage.cpp`; 8 are the direction letters, which only stand wrong beside a guard |
+| `bss`, a guard byte | 25 | the number of declarations in front: the count of the unit, no name |
 | `bss`, room behind a variable | 42 | the unused statics of the original; nothing in the image names them |
 
 **Out of reach without the original text.** The 42 rooms: the image has the
