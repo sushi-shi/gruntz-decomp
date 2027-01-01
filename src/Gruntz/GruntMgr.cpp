@@ -1660,7 +1660,7 @@ CDirection __stdcall FindDetourStep(
     if (grunt->DestinationPx() == Coord(goalX, goalY)) {
         return None;
     }
-    i32 blockedMask = grunt->GetBlockedMask() | BRICKZ_CELL_OCCUPIED;
+    i32 blockedMask = grunt->m_blockedMask | BRICKZ_CELL_OCCUPIED;
     i32 lastX = grunt->m_tilePx.m_x;
     i32 lastY = grunt->m_tilePx.m_y;
     i32 passableMask = grunt->m_passableMask;
