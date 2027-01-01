@@ -220,6 +220,9 @@ both, and not `/Ox`, which holds neither.
 
 - **Gruntz: `/Yu`**, one header for the project
   ([what it held](../todos/exact-link.md#source-preludes-and-precompiled-headers)).
+  Its order shows where retail keeps functions of several of its headers behind one
+  unit: `CSprite`'s class, then `MotionMgr.h`, then `UserLogic.h` (`grunt`; the last two
+  also `serialobjectfactory`).
   Which MFC headers it held beyond `<afxwin.h>` is not shown. `<afxext.h>` stands in
   the surviving `stdafx.h` of ButeMgr, dibmgr, RegMgr and of Shogo's and Blood
   II's servers, and nothing in retail contradicts it here. No set of MFC headers

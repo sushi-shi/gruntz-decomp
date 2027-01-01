@@ -19,19 +19,19 @@ destructors and in front of `State.h`, and `ChatMgr.cpp` reads `GruntzMgr.h`:
 Backward steps: `chatmgr` 1 to 0, `gruntzmgr` 6 to 4; `battlezdlg` 1 to 2 and `grunt` 3
 to 4. In the linked image 98 items of `.text` were out of order and 93 are.
 
-## The order of the headers in the prelude (not applied)
+## The order of the headers in the prelude (`MotionMgr.h` applied)
 
 What retail's places say about `include/Gruntz/StdAfx.h`, each compiled:
 
 | order of the prelude | backward steps, game units | exact | `~CGameMgr` from its window |
 | :-- | --: | --: | --: |
-| as it is | 32 | 2,424 | +148,184 |
+| as it was | 32 | 2,424 | +148,184 |
 | `Wap32.h` directly behind MFC | 32 | 2,424 | +33,725 |
 | `Wap/Wap.h`, `Wap/Dynamic.h`, `Gruntz/MotionMgr.h` behind `ButeMgr.h` | **30** | 2,425 | +148,306 |
 | both, and `RegMgr.h` behind `Wap32.h` | 31 | 2,425 | +33,789 |
 | `ButeMgr.h` and `Wap32.h` behind the logic headers | 32 | 2,424 | +148,064 |
 
-- **`MotionMgr.h` stands behind the class of `CSprite` and in front of `UserLogic.h`.** Retail has
+- **`MotionMgr.h` stands behind the class of `CSprite` and in front of `UserLogic.h`** (applied). Retail has
   `CSprite::SetAni`, `~CMotionMgr`, `CMotionMgr::SetMaxStep`, `CUserLogic`'s constructor in
   this order behind `grunt`, and `CMotionMgr`'s constructor in front of `CUserLogic`'s in
   `serialobjectfactory`. A step goes in `grunt` and one in `gruntbehavior`, no function
