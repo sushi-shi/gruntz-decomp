@@ -145,7 +145,7 @@ CRollingBall::CRollingBall(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     m_isEnding = false;
     m_fallLatch = false;
     m_speed = 32.0 / static_cast<double>(static_cast<u32>(timePerTile));
-    CLEAR_OBJECT_AREA
+    CLEAR_HIT_RECT
     m_overshoot = 0.0;
 }
 
@@ -569,7 +569,7 @@ CSpotLight::CSpotLight(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     CShadeTable* fill = g_gameReg->GetLightMgr()->GetShadeTable(m_object->GetPowerup());
     m_object->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
     m_orbitCenterObject = NULL;
-    CLEAR_OBJECT_AREA
+    CLEAR_HIT_RECT
     m_targetPlayerIndex = -1;
     m_targetUnitIndex = -1;
     m_isQuestz = false;
@@ -788,7 +788,7 @@ CKitchenSlime::CKitchenSlime(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     }
     SET_ANIMATION_ACT("A");
     SwitchAnimationByName("GAME_CYCLE100", 0);
-    CLEAR_OBJECT_AREA
+    CLEAR_HIT_RECT
 }
 
 RVA_DYNINIT(0x000b28a0, 0xa, CKitchenSlime::m_stateMap)
@@ -1277,7 +1277,7 @@ CRainCloud::CRainCloud(CDynamic* obj) : CPathHazard(obj) {
     CShadeTable* fill = g_gameReg->GetLightMgr()->GetShadeTable(RAINCLOUD_SHADE_NORMAL);
     m_object->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
     SwitchAnimationByName("LEVEL_RAINCLOUD", 0);
-    SET_OBJECT_AREA(1)
+    SET_HIT_RECT(1)
 }
 
 RVA(0x000b4a90, 0x145)
@@ -1311,7 +1311,7 @@ CUFO::CUFO(CDynamic* obj) : CPathHazard(obj) {
     }
     CSprite* o = m_object;
     SET_DRAW_FILL_FRACTION(o, SHADE_ALPHA_16, UFO_ALPHA);
-    CLEAR_OBJECT_AREA
+    CLEAR_HIT_RECT
 }
 
 RVA(0x000b4c40, 0x4b)

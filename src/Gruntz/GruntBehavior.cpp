@@ -3165,7 +3165,7 @@ i32 CGrunt::SetFreeze() {
     m_object->SetSortKey(m_object->m_screenY + 100000);
     SwitchAnimationByName("GRUNTZ_DEATHZ_FREEZE", false);
     DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
-    APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_FREEZE", frame);
+    SET_IMAGE_FRAME_BY_NAME("GRUNTZ_DEATHZ_FREEZE", frame);
     m_freezeDelayDone = true;
     m_freezeUnfrozen = false;
     return 0;

@@ -272,7 +272,7 @@ CExitTrigger::CExitTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     CENTER_OBJECT_ON_TILE(m_object);
     m_object->SetSortKey(SORTKEY_EXIT_TRIGGER);
-    SET_OBJECT_AREA(1)
+    SET_HIT_RECT(1)
     SwitchAnimationByName("GAME_CYCLE100", 0);
     m_warlordLogic = NULL;
     CPlayerSlot* slot = &g_gameReg->m_players[m_object->m_smarts];

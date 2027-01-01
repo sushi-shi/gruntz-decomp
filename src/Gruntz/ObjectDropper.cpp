@@ -109,7 +109,7 @@ CObjectDropper::CObjectDropper(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     }
     m_object->SetDrawFill(SHADE_DST_BY_SRC_16, g_gameReg->GetLightMgr()->GetShadeTable(LMCT_BLACK));
     m_dropTiming.Clear();
-    SET_OBJECT_AREA(1)
+    SET_HIT_RECT(1)
 }
 
 RVA_DYNINIT(0x000c5ee0, 0xa, CObjectDropper::m_stateMap)

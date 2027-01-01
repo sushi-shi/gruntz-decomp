@@ -123,6 +123,6 @@ i32 CLightFx::SetIdle() {
 RVA(0x0009d7b0, 0x40)
 i32 CLightFx::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
-    MARK_OBJECT_COMPLETE_IF(m_wwdObject->GetAnimationCursor().IsComplete() && m_deleteWhenComplete)
+    DELETE_OBJECT_IF(m_wwdObject->GetAnimationCursor().IsComplete() && m_deleteWhenComplete)
     return 0;
 }

@@ -93,7 +93,7 @@ void CParticlez::BuildStateMap() {
 RVA(0x00047090, 0x39)
 i32 CParticlez::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
-    MARK_OBJECT_COMPLETE_IF(m_wwdObject->GetAnimationCursor().IsComplete())
+    DELETE_OBJECT_IF(m_wwdObject->GetAnimationCursor().IsComplete())
     return 0;
 }
 
@@ -133,6 +133,6 @@ i32 CExplosion::Idle() {
                 ->ExplodeBomb(m_object->m_screenX, m_object->m_screenY, 1, m_object->GetSmarts());
         }
     }
-    MARK_OBJECT_COMPLETE_IF(m_wwdObject->GetAnimationCursor().IsComplete())
+    DELETE_OBJECT_IF(m_wwdObject->GetAnimationCursor().IsComplete())
     return 0;
 }

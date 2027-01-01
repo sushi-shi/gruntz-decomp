@@ -182,7 +182,7 @@ typedef i32 (CUserLogic::*CActHandler)();
 
 #define APPLY_NAME_INLINE(name) m_wwdObject->SetImageSetByName(name)
 
-#define APPLY_LOOKUP_SPRITE_INLINE(name, frame) m_wwdObject->SetImageFrameByName(name, frame)
+#define SET_IMAGE_FRAME_BY_NAME(name, frame) m_wwdObject->SetImageFrameByName(name, frame)
 
 #define ADVANCE_CURRENT_ANIMATION_CURSOR(cursor, elapsed)                                          \
     m_wwdObject->GetAnimationCursor().Advance(elapsed);                                            \
@@ -193,7 +193,7 @@ typedef i32 (CUserLogic::*CActHandler)();
     CAniFrameRecord* record = animation->RecordAt(0);                                              \
     i32 frame = record->m_frameParameter;
 
-#define SET_OBJECT_FLAGS_INLINE(bits) m_wwdObject->AddFlags(bits)
+#define ADD_OBJECT_FLAGS(bits) m_wwdObject->AddFlags(bits)
 
 #define HIDE_OBJECT_INLINE() m_wwdObject->Hide()
 
@@ -203,23 +203,23 @@ typedef i32 (CUserLogic::*CActHandler)();
         SwitchAnimationByName("GAME_CYCLE100", 0);                                                 \
     }
 
-#define MARK_OBJECT_COMPLETE_IF(condition)                                                         \
+#define DELETE_OBJECT_IF(condition)                                                                \
     if (condition) {                                                                               \
-        SET_OBJECT_FLAGS_INLINE(0x10000);                                                          \
+        ADD_OBJECT_FLAGS(0x10000);                                                                 \
     }
 
 #define APPLY_FIRST_ANIMATION_FRAME_SPRITE(name, animation, record)                                \
     CAni* animation = m_wwdObject->m_animationCursor.GetAnimation();                               \
     CAniFrameRecord* record = animation->RecordAt(0);                                              \
-    APPLY_LOOKUP_SPRITE_INLINE(name, record->m_frameParameter);
+    SET_IMAGE_FRAME_BY_NAME(name, record->m_frameParameter);
 
-#define SET_OBJECT_AREA(value)                                                                     \
+#define SET_HIT_RECT(value)                                                                        \
     m_object->m_hitRect.left = value;                                                              \
     m_object->m_hitRect.right = value;                                                             \
     m_object->m_hitRect.top = value;                                                               \
     m_object->m_hitRect.bottom = value;
 
-#define CLEAR_OBJECT_AREA                                                                          \
+#define CLEAR_HIT_RECT                                                                             \
     m_object->m_hitRect.left = 0;                                                                  \
     m_object->m_hitRect.right = 0;                                                                 \
     m_object->m_hitRect.top = 0;                                                                   \

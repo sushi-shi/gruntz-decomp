@@ -456,6 +456,6 @@ b32 CTileTriggerTransition::Init(const char* imageSetName, const char* animation
 RVA(0x00110110, 0x39)
 i32 CTileTriggerTransition::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
-    MARK_OBJECT_COMPLETE_IF(m_wwdObject->GetAnimationCursor().IsComplete())
+    DELETE_OBJECT_IF(m_wwdObject->GetAnimationCursor().IsComplete())
     return 0;
 }
