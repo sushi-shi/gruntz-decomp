@@ -39,17 +39,17 @@ static CSFMIDILocation g_sfMidiLocation;
 DATA(0x0024dad0)
 static CSFBufferObject g_sfBufferObject;
 DATA(0x0024dae0)
-static char g_sfMusic4[GRUNTZ_PATH_BUFFER_SIZE];
+static char g_sfMusicPath4[GRUNTZ_PATH_BUFFER_SIZE];
 DATA(0x0024dbe0)
-static DWORD g_staticSampleBytes;
+static DWORD g_sfTotalSampleBytes;
 DATA(0x0024dc28)
-static char g_sfLocal4[GRUNTZ_PATH_BUFFER_SIZE];
+static char g_sfLocalPath4[GRUNTZ_PATH_BUFFER_SIZE];
 DATA(0x0024dd28)
 static u16 g_sfDeviceId;
 DATA(0x0024dd30)
-static char g_sfMusic[GRUNTZ_PATH_BUFFER_SIZE];
+static char g_sfMusicPath[GRUNTZ_PATH_BUFFER_SIZE];
 DATA(0x0024de30)
-static char g_sfLocal[GRUNTZ_PATH_BUFFER_SIZE];
+static char g_sfLocalPath[GRUNTZ_PATH_BUFFER_SIZE];
 DATA(0x0024df30)
 static CSFCapsObject g_sfCaps;
 DATA(0x0024df98)
@@ -59,7 +59,7 @@ static DWORD g_sfRouterId;
 DATA(0x0024dfa0)
 static char g_sfDir[GRUNTZ_PATH_BUFFER_SIZE];
 DATA(0x0024e0a0)
-static DWORD g_sfVer = 0;
+static DWORD g_sfFreeSampleBytes = 0;
 DATA(0x0024e0a4)
 static u16 g_sfDeviceCount = 0;
 DATA(0x0024e0a8)
@@ -112,7 +112,7 @@ i32 SF_Init() {
                 g_sfDevice->SF_Open(g_sfDeviceIndex);
                 g_sfDevice->SF_QueryStaticSampleMemorySize(
                     g_sfDeviceIndex,
-                    &g_staticSampleBytes,
+                    &g_sfTotalSampleBytes,
                     &g_sfCandidateSampleBytes
                 );
                 u8 r = static_cast<u8>(((g_sfCandidateSampleBytes >> 0x13) + 0x40));
@@ -164,9 +164,13 @@ i32 SF_Init() {
     g_sfCaps.m_SizeOf = sizeof(g_sfCaps);
     g_sfDevice->SF_GetDevCaps(g_sfDeviceId, &g_sfCaps);
     if (!(g_sfCaps.m_DevCaps & 0x80000000)) {
-        g_sfDevice->SF_QueryStaticSampleMemorySize(g_sfDeviceId, &g_staticSampleBytes, &g_sfVer);
+        g_sfDevice->SF_QueryStaticSampleMemorySize(
+            g_sfDeviceId,
+            &g_sfTotalSampleBytes,
+            &g_sfFreeSampleBytes
+        );
     } else {
-        g_sfVer = static_cast<DWORD>(-1);
+        g_sfFreeSampleBytes = static_cast<DWORD>(-1);
     }
     g_sfDevice->SF_GetRouterID(g_sfDeviceId, &g_sfRouterId);
     DWORD v = g_sfRouterId;
@@ -222,10 +226,10 @@ i32 SF_Load(char drive) {
     if (len > 0 && g_sfDir[len - 1] == '\\') {
         g_sfDir[len - 1] = '\0';
     }
-    sprintf(g_sfLocal4, "%s\\Gruntz4.SF2", g_sfDir);
-    sprintf(g_sfLocal, "%s\\Gruntz.SF2", g_sfDir);
-    sprintf(g_sfMusic4, "%c:\\MUSIC\\Gruntz4.SF2", drive);
-    sprintf(g_sfMusic, "%c:\\MUSIC\\Gruntz.SF2", drive);
+    sprintf(g_sfLocalPath4, "%s\\Gruntz4.SF2", g_sfDir);
+    sprintf(g_sfLocalPath, "%s\\Gruntz.SF2", g_sfDir);
+    sprintf(g_sfMusicPath4, "%c:\\MUSIC\\Gruntz4.SF2", drive);
+    sprintf(g_sfMusicPath, "%c:\\MUSIC\\Gruntz.SF2", drive);
     SF_Clear();
 
     g_sfMidiLocation.m_BankIndex = 1;
@@ -234,15 +238,15 @@ i32 SF_Load(char drive) {
     g_sfBufferObject.m_Flag = 0;
     int hiVer = 0;
     i32 res = 0x6b;
-    if (g_sfVer >= 0x37115c) {
+    if (g_sfFreeSampleBytes >= 0x37115c) {
         hiVer = 1;
     }
-    g_sfBufferObject.m_Buffer = hiVer ? g_sfLocal4 : g_sfLocal;
+    g_sfBufferObject.m_Buffer = hiVer ? g_sfLocalPath4 : g_sfLocalPath;
     if (SF_ExistFile(g_sfBufferObject.m_Buffer)) {
         res = g_sfDevice->SF_LoadBank(g_sfDeviceId, &g_sfMidiLocation, &g_sfBufferObject);
     }
     if (res != 0) {
-        g_sfBufferObject.m_Buffer = hiVer ? g_sfMusic4 : g_sfMusic;
+        g_sfBufferObject.m_Buffer = hiVer ? g_sfMusicPath4 : g_sfMusicPath;
         res = g_sfDevice->SF_LoadBank(g_sfDeviceId, &g_sfMidiLocation, &g_sfBufferObject);
     }
     return res == 0;
