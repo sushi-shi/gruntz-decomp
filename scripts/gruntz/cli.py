@@ -15,6 +15,9 @@
                                      the game env, run it under gamescope
                                      (integer-scaled; --retail = the control)
     gruntz clean [--verify]          export a standalone C++ source project
+    gruntz worktree <sub>            create, adopt, remove and list checkouts
+                                     that are ready to match (new, adopt,
+                                     clean, remove, list)
     gruntz ripple <sub>              carry a change through the branches of
                                      config/branches.toml (status, export,
                                      merge)
@@ -108,7 +111,7 @@ def _run(cmd: str, rest: list[str]) -> int:
         sys.argv = [f"gruntz {cmd}", *rest]
         return mod.main()
     if cmd in ("sema", "walls", "ghidra", "verify", "rsrc", "lsp", "lineage", "clean",
-               "sibling", "ripple"):
+               "sibling", "ripple", "worktree"):
         import importlib
         return importlib.import_module(f"gruntz.{cmd}").main(rest)
     if cmd == "permute":
@@ -190,12 +193,15 @@ def _run(cmd: str, rest: list[str]) -> int:
         sys.argv = ["gruntz configure", *rest]
         return configure()
     if cmd == "init":
+        from gruntz import worktree
         from gruntz.tool import ToolError
         from gruntz.tool.wine import init_prefix, verify_prefix
         try:
+            worktree.prepare()
             init_prefix()
             verify_prefix()
-        except ToolError as e:
+            worktree.settle()
+        except (ToolError, worktree.WorktreeError, OSError) as e:
             print(f"[init] {e}", file=sys.stderr)
             return 1
         # The dev shell runs this at every entry: stdout belongs to the command
