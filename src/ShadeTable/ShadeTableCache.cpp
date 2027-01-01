@@ -48,7 +48,6 @@ void CShadeTableCache::FreeTables() {
     m_arr.RemoveAll();
 }
 
-// @early-stop
 RVA(0x0014df40, 0x5f4)
 CShadeTable* CShadeTableCache::FlashTable(
     PALETTEENTRY* pal,
@@ -114,7 +113,7 @@ CShadeTable* CShadeTableCache::FlashTable(
             u8 rn = static_cast<u8>(
                 min(INTERPOLATE(
                         static_cast<float>(pal[i].peRed),
-                        (static_cast<float>(endPct) * static_cast<float>(pal[i].peRed)) / 100.0f,
+                        (static_cast<float>(endPct) * static_cast<float>(pal[i].peRed) / 100.0f),
                         uu
                     ),
                     255.0f)
@@ -122,7 +121,7 @@ CShadeTable* CShadeTableCache::FlashTable(
             u8 gn = static_cast<u8>(
                 min(INTERPOLATE(
                         static_cast<float>(pal[i].peGreen),
-                        (static_cast<float>(endPct) * static_cast<float>(pal[i].peGreen)) / 100.0f,
+                        (static_cast<float>(endPct) * static_cast<float>(pal[i].peGreen) / 100.0f),
                         uu
                     ),
                     255.0f)
@@ -130,7 +129,7 @@ CShadeTable* CShadeTableCache::FlashTable(
             u8 bn = static_cast<u8>(
                 min(INTERPOLATE(
                         static_cast<float>(pal[i].peBlue),
-                        (static_cast<float>(endPct) * static_cast<float>(pal[i].peBlue)) / 100.0f,
+                        (static_cast<float>(endPct) * static_cast<float>(pal[i].peBlue) / 100.0f),
                         uu
                     ),
                     255.0f)
@@ -159,11 +158,11 @@ CShadeTableCache::BrightRampTable(PALETTEENTRY* pal, i32 steps, i32 pct, i32 gam
     u8* data = t->GetData();
     for (i32 i = 0; i < PALETTE_ENTRY_COUNT; i++) {
         for (i32 j = 0; j < steps; j++) {
-            float red = pal[i].peRed * 0.5859375f;
-            float green = pal[i].peGreen * 0.296875f;
-            float blue = pal[i].peBlue * 0.109375f;
-            float luma = static_cast<u8>(red + green + blue);
-            luma /= 255.0f;
+            float luma = static_cast<u8>(
+                             pal[i].peRed * 0.5859375f + pal[i].peGreen * 0.296875f
+                             + pal[i].peBlue * 0.109375f
+                         )
+                         / 255.0f;
             float factor = static_cast<float>(pow(1.0f / (luma + 1.0f), gamma));
             float scale = static_cast<float>(j) / steps * ((pct - 100) * factor / 100.0f) + 1.0f;
             u8 rn = static_cast<u8>(
@@ -184,7 +183,6 @@ CShadeTableCache::BrightRampTable(PALETTEENTRY* pal, i32 steps, i32 pct, i32 gam
     return t;
 }
 
-// @early-stop
 RVA(0x0014e830, 0x1b9)
 CShadeTable* CShadeTableCache::ColorRampTable(PALETTEENTRY* pal, i32 steps, COLORREF color) {
     CShadeTable* t = new CShadeTable;
