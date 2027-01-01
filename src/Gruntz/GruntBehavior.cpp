@@ -2878,11 +2878,9 @@ i32 CGrunt::SetEnter(i32 mode) {
 
 #define RESOLVE_ENTRANCE_OCCUPANT()                                                                \
     do {                                                                                           \
-        CGruntzMapMgr* grid = g_gameReg->GetMapMgr();                                              \
-        Coord tile = ScreenTile(this);                                                             \
-        i32 flags = grid->CellFlagsAt(tile.m_x, tile.m_y);                                         \
+        i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(GetScreenTileX(), GetScreenTileY());       \
         if (flags & BRICKZ_CELL_OCCUPIED) {                                                        \
-            i32 owner = grid->OccupantAt(static_cast<u32>(tile.m_x), static_cast<u32>(tile.m_y));  \
+            i32 owner = g_gameReg->GetMapMgr()->OccupantAt(GetScreenTileX(), GetScreenTileY());    \
             i32 playerIndex = GruntIdentity::UnpackPlayerIndex(owner);                             \
             i32 unitIndex = GruntIdentity::UnpackUnitIndex(owner);                                 \
             if (m_playerIndex != playerIndex || m_unitIndex != unitIndex) {                        \
@@ -2896,7 +2894,7 @@ i32 CGrunt::SetEnter(i32 mode) {
         m_entranceCommitted = true;                                                                \
         m_object->SetSortKey(m_object->m_screenY + 100000);                                        \
         if (m_wwdObject->GetAnimationCursor().GetAnimation()                                       \
-            == FindAnimation("GRUNTZ_ENTRANCEZ_DROP")) {                                           \
+            == m_wwdObject->GetWorld()->GetAniMgr()->GetAni("GRUNTZ_ENTRANCEZ_DROP")) {            \
             if (m_playerIndex == g_curPlayer) {                                                    \
                 g_gameReg->GetVoiceMgr()->PlayVoice(this, VOICE_CURSOR_GOOD, -1, false, -1, -1);   \
                 m_gruntMgr->SelectGrunt(m_playerIndex, m_unitIndex, false, false);                 \
@@ -2913,7 +2911,6 @@ i32 CGrunt::SetEnter(i32 mode) {
         SetAnis(false, false);                                                                     \
     } while (0)
 
-// @early-stop
 RVA(0x00067f80, 0x313)
 i32 CGrunt::Enter() {
     if (m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta) == ANIM_EVENT_KEY_FRAME) {

@@ -101,11 +101,11 @@ inline Coord ScreenTile(CGrunt* unit) {
 }
 
 inline i32 CGrunt::GetScreenTileX() const {
-    return m_object->m_screenX >> TILE_SHIFT_PX;
+    return m_object->GetScreenX() >> TILE_SHIFT_PX;
 }
 
 inline i32 CGrunt::GetScreenTileY() const {
-    return m_object->m_screenY >> TILE_SHIFT_PX;
+    return m_object->GetScreenY() >> TILE_SHIFT_PX;
 }
 
 inline i32 CGrunt::GetSquaredTileDistance(CGrunt* other) {
