@@ -411,7 +411,6 @@ CShadeTable* CShadeTableCache::BrightenTable(float scale) {
     return t;
 }
 
-// @early-stop
 RVA(0x0014f310, 0x297)
 CShadeTable* CShadeTableCache::TintTable(COLORREF color) {
     CShadeTable* t = new CShadeTable;
@@ -434,20 +433,21 @@ CShadeTable* CShadeTableCache::TintTable(COLORREF color) {
 
     for (i32 level = PIXEL_NIBBLE_MASK; level > -1; level--) {
         for (i32 r = 0; r < PIXEL_NIBBLE_VALUE_COUNT; r++) {
-            u8 rn = static_cast<u8>(
-                ((r * level / PIXEL_NIBBLE_MASK) << PIXEL_NIBBLE_BITS) + subr / PIXEL_NIBBLE_MASK
-            );
             for (i32 g = 0; g < PIXEL_NIBBLE_VALUE_COUNT; g++) {
-                u8 gn = static_cast<u8>(
-                    ((g * level / PIXEL_NIBBLE_MASK) << PIXEL_NIBBLE_BITS)
-                    + subg / PIXEL_NIBBLE_MASK
-                );
                 for (i32 b = 0; b < PIXEL_NIBBLE_VALUE_COUNT; b++) {
+                    u8 rn = static_cast<u8>(
+                        ((r * level / PIXEL_NIBBLE_MASK) << PIXEL_NIBBLE_BITS)
+                        + subr / PIXEL_NIBBLE_MASK
+                    );
+                    u8 gn = static_cast<u8>(
+                        ((g * level / PIXEL_NIBBLE_MASK) << PIXEL_NIBBLE_BITS)
+                        + subg / PIXEL_NIBBLE_MASK
+                    );
                     u8 bn = static_cast<u8>(
                         ((b * level / PIXEL_NIBBLE_MASK) << PIXEL_NIBBLE_BITS)
                         + subb / PIXEL_NIBBLE_MASK
                     );
-                    *out++ = PackPixel16(rn, gn, bn);
+                    *out++ = PackPalEntry16(rn, gn, bn);
                 }
             }
         }
