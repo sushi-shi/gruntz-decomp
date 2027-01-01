@@ -12,28 +12,28 @@
 
 RVA(0x0017d8f0, 0x1e)
 CFaderMgr::CFaderMgr() {
-    m_active = false;
+    m_initialized = false;
     m_traceEnabled = false;
 }
 
 RVA(0x0017d910, 0x65)
 CFaderMgr::~CFaderMgr() {
-    FreeAll();
+    Term();
 }
 
 RVA(0x0017d980, 0x1f)
-i32 CFaderMgr::SetDefaults(CDDSurface* primary, CDDSurface* secondary, CDirectDrawMgr* manager) {
-    m_primarySurface = primary;
-    m_secondarySurface = secondary;
+b32 CFaderMgr::SetDefaults(CDDSurface* target, CDDSurface* source, CDirectDrawMgr* manager) {
+    m_defaultTarget = target;
+    m_defaultSource = source;
     m_deviceManager = manager;
-    m_active = true;
-    return 1;
+    m_initialized = true;
+    return true;
 }
 
 RVA(0x0017d9a0, 0x11)
-void CFaderMgr::FreeAll() {
+void CFaderMgr::Term() {
     DeleteAll();
-    m_active = false;
+    m_initialized = false;
 }
 
 RVA(0x0017d9c0, 0x7a0)
@@ -51,17 +51,17 @@ CFader* CFaderMgr::Add(FaderKind nFaderType, CFaderConfig* pInit) {
             }
             CFaderShape* f = new CFaderShape;
             fader = f;
-            f->SetDefaultSurfaces(m_primarySurface, m_secondarySurface);
+            f->SetDefaultSurfaces(m_defaultTarget, m_defaultSource);
             f->SetDeviceManager(m_deviceManager);
             if (pInit == NULL) {
                 CShapeFaderConfig init;
-                if (f->ApplyInit(&init) == 0) {
+                if (!f->Init(&init)) {
                     Trace("CFaderMgr::Add (...) - Invalid init class");
                     delete fader;
                     return NULL;
                 }
             } else {
-                if (f->ApplyInit(pInit) == 0) {
+                if (!f->Init(pInit)) {
                     Trace("CFaderMgr::Add (...) - Invalid init class");
                     delete fader;
                     return NULL;
@@ -79,17 +79,17 @@ CFader* CFaderMgr::Add(FaderKind nFaderType, CFaderConfig* pInit) {
             }
             CFaderLight* f = new CFaderLight;
             fader = f;
-            f->SetDefaultSurfaces(m_primarySurface, m_secondarySurface);
+            f->SetDefaultSurfaces(m_defaultTarget, m_defaultSource);
             f->SetDeviceManager(m_deviceManager);
             if (pInit == NULL) {
                 CLightFaderConfig init;
-                if (f->ApplyInit(&init) == 0) {
+                if (!f->Init(&init)) {
                     Trace("CFaderMgr::Add (...) - Invalid init class");
                     delete fader;
                     return NULL;
                 }
             } else {
-                if (f->ApplyInit(pInit) == 0) {
+                if (!f->Init(pInit)) {
                     Trace("CFaderMgr::Add (...) - Invalid init class");
                     delete fader;
                     return NULL;
@@ -107,17 +107,17 @@ CFader* CFaderMgr::Add(FaderKind nFaderType, CFaderConfig* pInit) {
             }
             CFaderSine* f = new CFaderSine;
             fader = f;
-            f->SetDefaultSurfaces(m_primarySurface, m_secondarySurface);
+            f->SetDefaultSurfaces(m_defaultTarget, m_defaultSource);
             f->SetDeviceManager(m_deviceManager);
             if (pInit == NULL) {
                 CSineFaderConfig init;
-                if (f->ApplyInit(&init) == 0) {
+                if (!f->Init(&init)) {
                     Trace("CFaderMgr::Add (...) - Invalid init class");
                     delete fader;
                     return NULL;
                 }
             } else {
-                if (f->ApplyInit(pInit) == 0) {
+                if (!f->Init(pInit)) {
                     Trace("CFaderMgr::Add (...) - Invalid init class");
                     delete fader;
                     return NULL;
@@ -135,17 +135,17 @@ CFader* CFaderMgr::Add(FaderKind nFaderType, CFaderConfig* pInit) {
             }
             CFaderRadial* f = new CFaderRadial;
             fader = f;
-            f->SetDefaultSurfaces(m_primarySurface, m_secondarySurface);
+            f->SetDefaultSurfaces(m_defaultTarget, m_defaultSource);
             f->SetDeviceManager(m_deviceManager);
             if (pInit == NULL) {
                 CRadialFaderConfig init;
-                if (f->ApplyInit(&init) == 0) {
+                if (!f->Init(&init)) {
                     Trace("CFaderMgr::Add (...) - Invalid init class");
                     delete fader;
                     return NULL;
                 }
             } else {
-                if (f->ApplyInit(pInit) == 0) {
+                if (!f->Init(pInit)) {
                     Trace("CFaderMgr::Add (...) - Invalid init class");
                     delete fader;
                     return NULL;
@@ -163,17 +163,17 @@ CFader* CFaderMgr::Add(FaderKind nFaderType, CFaderConfig* pInit) {
             }
             CFaderFlat* f = new CFaderFlat;
             fader = f;
-            f->SetDefaultSurfaces(m_primarySurface, m_secondarySurface);
+            f->SetDefaultSurfaces(m_defaultTarget, m_defaultSource);
             f->SetDeviceManager(m_deviceManager);
             if (pInit == NULL) {
                 CFlatFaderConfig init;
-                if (f->ApplyInit(&init) == 0) {
+                if (!f->Init(&init)) {
                     Trace("CFaderMgr::Add (...) - Invalid init class");
                     delete fader;
                     return NULL;
                 }
             } else {
-                if (f->ApplyInit(pInit) == 0) {
+                if (!f->Init(pInit)) {
                     Trace("CFaderMgr::Add (...) - Invalid init class");
                     delete fader;
                     return NULL;
@@ -191,17 +191,17 @@ CFader* CFaderMgr::Add(FaderKind nFaderType, CFaderConfig* pInit) {
             }
             CFaderMesh* f = new CFaderMesh;
             fader = f;
-            f->SetDefaultSurfaces(m_primarySurface, m_secondarySurface);
+            f->SetDefaultSurfaces(m_defaultTarget, m_defaultSource);
             f->SetDeviceManager(m_deviceManager);
             if (pInit == NULL) {
                 CMeshFaderConfig init;
-                if (f->ApplyInit(&init) == 0) {
+                if (!f->Init(&init)) {
                     Trace("CFaderMgr::Add (...) - Invalid init class");
                     delete fader;
                     return NULL;
                 }
             } else {
-                if (f->ApplyInit(pInit) == 0) {
+                if (!f->Init(pInit)) {
                     Trace("CFaderMgr::Add (...) - Invalid init class");
                     delete fader;
                     return NULL;
@@ -215,7 +215,7 @@ CFader* CFaderMgr::Add(FaderKind nFaderType, CFaderConfig* pInit) {
     }
 
     if (fader != NULL) {
-        m_arr.Add(fader);
+        m_faders.Add(fader);
     }
     return fader;
 }
@@ -224,31 +224,21 @@ RVA_COMPGEN(0x0017e160, 0x8, ??1CShapeFaderConfig@@QAE@XZ)
 
 RVA(0x0017e170, 0x5b)
 void CFaderMgr::Remove(CFader* pFader) {
-    i32 i = 0;
-    i32 count = m_arr.GetSize();
-    while (i <= count - 1) {
-        if (m_arr[i] == pFader) {
-            m_arr.RemoveAt(i);
+    for (i32 i = 0; i <= m_faders.GetUpperBound(); i++) {
+        if (m_faders[i] == pFader) {
+            m_faders.RemoveAt(i);
             delete pFader;
             return;
         }
-        i++;
     }
 }
 
 RVA(0x0017e1d0, 0x4d)
 void CFaderMgr::DeleteAll() {
-    i32 i = 0;
-    i32 last = m_arr.GetUpperBound();
-    if (last >= 0) {
-        do {
-            CFader* p = m_arr[i];
-            delete p;
-            i++;
-            last = m_arr.GetUpperBound();
-        } while (i <= last);
+    for (i32 i = 0; i <= m_faders.GetUpperBound(); i++) {
+        delete m_faders[i];
     }
-    m_arr.RemoveAll();
+    m_faders.RemoveAll();
 }
 
 // @identity-TODO: placement beside Trace is the only evidence for the setting's name.
@@ -260,9 +250,7 @@ void CFaderMgr::SetTraceEnabled(b32 enabled) {
 }
 
 RVA(0x0017e230, 0xc)
-void CFaderMgr::Trace(CString s) {
-    static_cast<void>(s);
-}
+void CFaderMgr::Trace(CString s) {}
 
 RVA_COMPGEN(0x0017e240, 0x51, ??1?$CArray@PAVCFader@@PAV1@@@UAE@XZ)
 RVA_COMPGEN(0x0017e2a0, 0x188, ?Serialize@?$CArray@PAVCFader@@PAV1@@@UAEXAAVCArchive@@@Z)

@@ -16,98 +16,94 @@ CFaderRadial::CFaderRadial() {
     m_cells = NULL;
     m_unusedOne = 1;
 }
+
 RVA_COMPGEN(0x0017f9d0, 0x1e, ??_GCFaderRadial@@UAEPAXI@Z)
 
 RVA(0x0017f9f0, 0x4f)
 CFaderRadial::~CFaderRadial() {
-    FreeBuffer();
+    Term();
 }
 
 RVA(0x0017fa40, 0x1f3)
-i32 CFaderRadial::ApplyInit(CFaderConfig* desc) {
-    CRadialFaderConfig* cfg = static_cast<CRadialFaderConfig*>(desc);
-    SelectTarget(m_dstSurface, cfg->m_targetSurface);
+b32 CFaderRadial::Init(CFaderConfig* pInit) {
+    CRadialFaderConfig* init = static_cast<CRadialFaderConfig*>(pInit);
+    SelectTarget(m_targetSurface, init->m_targetSurface);
+    SelectSource(m_sourceSurface, init->m_sourceSurface);
 
-    SelectSource(m_srcSurface, cfg->m_sourceSurface);
-
-    if (cfg->m_shadeTable == NULL) {
-
-        CDDPalette* pal = cfg->m_palette;
-        m_table = m_cache.HueRampTable(pal->m_entries, 0x10, 0);
+    if (init->m_shadeTable == NULL) {
+        m_shadeTable = m_cache.HueRampTable(init->m_palette->m_entries, 16, 0);
         m_ownsTable = true;
     } else {
-        m_table = cfg->m_shadeTable;
+        m_shadeTable = init->m_shadeTable;
         m_ownsTable = false;
     }
-    if (m_table == NULL) {
-        return 0;
+    if (m_shadeTable == NULL) {
+        return false;
     }
 
-    CDDSurface* s = m_srcSurface;
-    m_fadeDivisor = static_cast<float>(s->GetWidth()) * 0.5f;
-    m_centerX = s->GetWidth() / 2;
-    m_centerY = s->GetHeight() / 2;
-    m_cells = new CFaderRadialCell[s->GetHeight() * s->GetWidth()];
+    m_fadeDivisor = static_cast<float>(m_sourceSurface->GetWidth()) * 0.5f;
+    m_centerX = m_sourceSurface->GetWidth() / 2;
+    m_centerY = m_sourceSurface->GetHeight() / 2;
+    m_cells = new CFaderRadialCell[m_sourceSurface->GetHeight() * m_sourceSurface->GetWidth()];
 
-    i32 cx = m_centerX;
-    i32 cy = m_centerY;
-    m_maxRadius = static_cast<i32>((sqrt(static_cast<double>((SQR(cx) + SQR(cy)))) * 10000.0));
+    m_maxRadius =
+        static_cast<i32>(sqrt(static_cast<double>(SQR(m_centerX) + SQR(m_centerY))) * 10000.0);
 
-    for (i32 y = 0; y < m_srcSurface->GetHeight(); y++) {
-        for (i32 x = 0; x < m_srcSurface->GetWidth(); x++) {
+    for (i32 y = 0; y < m_sourceSurface->GetHeight(); y++) {
+        for (i32 x = 0; x < m_sourceSurface->GetWidth(); x++) {
             i32 dx = x - m_centerX;
             i32 dy = y - m_centerY;
             CFaderRadialCell cell;
             cell.m_radius = static_cast<float>(
-                (static_cast<double>(m_maxRadius)
-                 - sqrt(static_cast<double>((SQR(dx) + SQR(dy)))) * 10000.0 + 1.0)
+                static_cast<double>(m_maxRadius)
+                - sqrt(static_cast<double>(SQR(dx) + SQR(dy))) * 10000.0 + 1.0
             );
             float fade = cell.m_radius / m_fadeDivisor + 1.0f;
             cell.m_vx = static_cast<float>(dx) * fade;
             cell.m_vy = static_cast<float>(m_centerY - y) * fade;
-            cell.m_pixel = m_srcSurface->GetPixel(x, y);
-            m_cells[y * m_srcSurface->GetWidth() + x] = cell;
+            cell.m_pixel = m_sourceSurface->GetPixel(x, y);
+            m_cells[y * m_sourceSurface->GetWidth() + x] = cell;
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x0017fc40, 0x11)
-void CFaderRadial::FreeBuffer() {
+void CFaderRadial::Term() {
     if (m_cells) {
         delete[] m_cells;
     }
 }
 
 RVA(0x0017fc60, 0x136)
-void CFaderRadial::RenderFrame(i32 frame) {
-    u8* scratch = new u8[m_dstSurface->GetWidth()];
-    m_dstSurface->Clear(0);
-    m_srcSurface->Lock(NULL);
-    u8* base = static_cast<u8*>(m_dstSurface->Lock(NULL));
-    if (m_table->GetData() == NULL) {
+void CFaderRadial::RenderFrame(u32 frame) {
+    u8* scratch = new u8[m_targetSurface->GetWidth()];
+    m_targetSurface->Clear(0);
+    m_sourceSurface->Lock(NULL);
+    u8* targetBits = static_cast<u8*>(m_targetSurface->Lock(NULL));
+    if (m_shadeTable->GetData() == NULL) {
         return;
     }
 
-    for (i32 i = 0; i < m_srcSurface->GetWidth() * m_srcSurface->GetHeight(); i++) {
-        float d = m_cells[i].m_radius - static_cast<float>(static_cast<u32>(frame));
-        if (d > 1.0f) {
-            float sf = d / m_fadeDivisor + 1.0f;
-            i32 px = m_centerX + static_cast<i32>((m_cells[i].m_vx / sf));
-            i32 py = m_centerY - static_cast<i32>((m_cells[i].m_vy / sf));
-            if (px > 0 && px < m_dstSurface->GetWidth() && py > 0
-                && py < m_dstSurface->GetHeight()) {
-                base[py * m_dstSurface->m_apiDesc.lPitch + px] = m_cells[i].m_pixel;
+    for (i32 i = 0; i < m_sourceSurface->GetWidth() * m_sourceSurface->GetHeight(); i++) {
+        float radius = m_cells[i].m_radius - static_cast<float>(frame);
+        if (radius > 1.0f) {
+            double fade = radius / m_fadeDivisor + 1.0f;
+            i32 x = m_centerX + static_cast<i32>(m_cells[i].m_vx / fade);
+            i32 y = m_centerY - static_cast<i32>(m_cells[i].m_vy / fade);
+            if (x > 0 && x < m_targetSurface->GetWidth() && y > 0
+                && y < m_targetSurface->GetHeight()) {
+                targetBits[m_targetSurface->PixelOffset(0, y) + x] = m_cells[i].m_pixel;
             }
         }
     }
 
-    // The direct COM receiver preserves the frame and loop-value lifetimes.
-    m_srcSurface->m_ddSurface->Unlock(NULL);
-    m_dstSurface->Unlock();
+    m_sourceSurface->Unlock();
+    m_targetSurface->Unlock();
     delete[] scratch;
 }
+
 RVA(0x0017fda0, 0x8)
-i32 CFaderRadial::GetFrameCount() {
+u32 CFaderRadial::GetFrameCount() {
     return m_maxRadius;
 }

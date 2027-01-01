@@ -10,22 +10,22 @@
 
 RVA(0x0017e450, 0x23)
 CFader::CFader() {
-    m_table = NULL;
+    m_shadeTable = NULL;
     m_ownsTable = true;
 }
 
 RVA_COMPGEN(0x0017e480, 0x1e, ??_GCFader@@UAEPAXI@Z)
 RVA(0x0017e4a0, 0x69)
 CFader::~CFader() {
-    if (m_table && m_ownsTable) {
-        m_cache.FindRemove(m_table);
-        m_table = NULL;
+    if (m_shadeTable && m_ownsTable) {
+        m_cache.FindRemove(m_shadeTable);
+        m_shadeTable = NULL;
     }
 }
 
 RVA(0x0017e510, 0x23)
-void CFader::Wait(i32 delay) {
-    DWORD target = GetTickCount() + delay;
+void CFader::Wait(i32 delayMs) {
+    DWORD target = GetTickCount() + delayMs;
     while (GetTickCount() < target) {
     }
 }
@@ -33,19 +33,19 @@ void CFader::Wait(i32 delay) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0017e540, 0xd8)
-void CFader::RunFadeStepped(i32 step, i32 lead, i32 vsync) {
+void CFader::RunFadeStepped(i32 step, i32 leadMs, b32 waitVBlank) {
     i32 count = GetFrameCount();
     if (count < 1) {
         return;
     }
     BeginFade();
     RenderFrame(0);
-    Wait(lead);
+    Wait(leadMs);
     DWORD startTick = GetTickCount();
     i32 loops = 0;
     i32 frame = 1;
     while (frame <= count) {
-        if (vsync && m_deviceManager) {
+        if (waitVBlank && m_deviceManager) {
             m_deviceManager->GetDirectDraw()->WaitForVerticalBlank(DDWAITVB_BLOCKBEGIN, NULL);
         }
         RenderFrame(frame);
@@ -56,14 +56,14 @@ void CFader::RunFadeStepped(i32 step, i32 lead, i32 vsync) {
         RenderFrame(count);
         loops++;
     }
-    float fLoops = static_cast<float>(loops);
-    m_measuredFps =
-        static_cast<i32>((fLoops / (static_cast<float>(GetTickCount() - startTick) * 0.001f)));
+    m_measuredFps = static_cast<i32>(
+        static_cast<float>(loops) / (static_cast<float>(GetTickCount() - startTick) * 0.001f)
+    );
     EndFade();
 }
 
 RVA(0x0017e620, 0x13b)
-void CFader::RunFade(u32 dur, i32 lead, i32 vsync) {
+void CFader::RunFade(u32 durationMs, i32 leadMs, b32 waitVBlank) {
     i32 frame = 0;
     i32 prev = 0;
     i32 count = GetFrameCount();
@@ -72,43 +72,37 @@ void CFader::RunFade(u32 dur, i32 lead, i32 vsync) {
     }
     BeginFade();
     RenderFrame(0);
-    Wait(lead);
+    Wait(leadMs);
     i32 loops = 0;
     DWORD startTick = GetTickCount();
-    if (count >= 0) {
-        float fStart = static_cast<float>(startTick);
-        float fDur = static_cast<float>(dur);
-        float fCount = static_cast<float>(count);
-        do {
-            frame =
-                static_cast<i32>(((static_cast<float>(GetTickCount()) - fStart) / fDur * fCount));
-            if (prev != frame && frame <= count && frame > 0) {
-                if (vsync && m_deviceManager) {
-                    m_deviceManager->GetDirectDraw()->WaitForVerticalBlank(
-                        DDWAITVB_BLOCKBEGIN,
-                        NULL
-                    );
-                }
-                RenderFrame(frame);
-                loops++;
+    while (frame <= count) {
+        frame = static_cast<i32>(
+            (static_cast<float>(GetTickCount()) - static_cast<float>(startTick))
+            / static_cast<float>(durationMs) * static_cast<float>(count)
+        );
+        if (prev != frame && frame <= count && frame > 0) {
+            if (waitVBlank && m_deviceManager) {
+                m_deviceManager->GetDirectDraw()->WaitForVerticalBlank(DDWAITVB_BLOCKBEGIN, NULL);
             }
-            prev = frame;
-        } while (frame <= count);
+            RenderFrame(frame);
+            loops++;
+        }
+        prev = frame;
     }
     if (frame != count) {
         RenderFrame(count);
         loops++;
     }
-    float fLoops = static_cast<float>(loops);
-    m_measuredFps =
-        static_cast<i32>((fLoops / (static_cast<float>(GetTickCount() - startTick) * 0.001f)));
+    m_measuredFps = static_cast<i32>(
+        static_cast<float>(loops) / (static_cast<float>(GetTickCount() - startTick) * 0.001f)
+    );
     EndFade();
 }
 
 RVA(0x0017e760, 0x11)
-void CFader::SetDefaultSurfaces(CDDSurface* primary, CDDSurface* secondary) {
-    m_primarySurface = primary;
-    m_secondarySurface = secondary;
+void CFader::SetDefaultSurfaces(CDDSurface* target, CDDSurface* source) {
+    m_defaultTarget = target;
+    m_defaultSource = source;
 }
 
 RVA(0x0017e780, 0xa)
@@ -132,11 +126,11 @@ CShapeFaderConfig::CShapeFaderConfig() {
     m_kind = FADER_CONFIG_SHAPE;
     m_targetSurface = NULL;
     m_sourceSurface = NULL;
-    m_warpSourceSurface = NULL;
-    m_halfWidth = 0x32;
+    m_warpSurface = NULL;
+    m_halfWidth = 50;
     m_mode = FADER_SWEEP_FORWARD;
     m_stripCopy = true;
-    m_useLut = false;
+    m_useShadeTable = false;
     m_shadeTable = NULL;
     m_shadeTablePath = "";
     m_palette = NULL;
@@ -159,7 +153,7 @@ CSineFaderConfig::CSineFaderConfig() {
     m_targetSurface = NULL;
     m_sourceSurface = NULL;
     m_clearToBlack = true;
-    m_intensityPercent = 0xf;
+    m_intensityPercent = 15;
 }
 
 RVA(0x0017e8b0, 0x27)
@@ -179,7 +173,7 @@ CFlatFaderConfig::CFlatFaderConfig() {
     m_sourceSurface = NULL;
     m_unusedOption = 0;
     m_splitPercent = 0;
-    m_durationPercent = 0x19;
+    m_durationPercent = 25;
 }
 
 RVA(0x0017e910, 0x29)

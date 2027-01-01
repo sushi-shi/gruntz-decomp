@@ -22,91 +22,83 @@ CFaderFlat::~CFaderFlat() {
 }
 
 RVA(0x0017f5e0, 0x7d)
-i32 CFaderFlat::ApplyInit(CFaderConfig* desc) {
-    CFlatFaderConfig* s = static_cast<CFlatFaderConfig*>(desc);
-    SelectTarget(m_dstSurface, s->m_targetSurface);
-    SelectSource(m_srcSurface, s->m_sourceSurface);
-    m_unusedOption = s->m_unusedOption;
-    m_durationPercent = s->m_durationPercent;
-    m_splitPercent = s->m_splitPercent;
+b32 CFaderFlat::Init(CFaderConfig* pInit) {
+    CFlatFaderConfig* init = static_cast<CFlatFaderConfig*>(pInit);
+    SelectTarget(m_targetSurface, init->m_targetSurface);
+    SelectSource(m_sourceSurface, init->m_sourceSurface);
+    m_unusedOption = init->m_unusedOption;
+    m_bandPercent = init->m_durationPercent;
+    m_splitPercent = init->m_splitPercent;
     m_previousFrame = 0;
-    m_rowStates = new i32[m_srcSurface->GetHeight()];
-    for (i32 i = 0; i < m_srcSurface->GetHeight(); i++) {
+    m_rowStates = new i32[m_sourceSurface->GetHeight()];
+    for (i32 i = 0; i < m_sourceSurface->GetHeight(); i++) {
         m_rowStates[i] = 0;
     }
-    return 1;
+    return true;
 }
 
 // @early-stop
 RVA(0x0017f660, 0x2e6)
-void CFaderFlat::RenderFrame(i32 frame) {
-    u16* srcBits = static_cast<u16*>(m_srcSurface->Lock(NULL));
-    u16* dstBits = static_cast<u16*>(m_dstSurface->Lock(NULL));
-    i32 h = m_srcSurface->GetHeight();
-    i32 w = m_srcSurface->GetWidth();
-    i32 base = h - frame - 1;
-    i32 span = m_durationPercent * h / 100;
-    if (span + base > h) {
-        span = h - base;
+void CFaderFlat::RenderFrame(u32 frame) {
+    u16* sourceBits = static_cast<u16*>(m_sourceSurface->Lock(NULL));
+    u16* targetBits = static_cast<u16*>(m_targetSurface->Lock(NULL));
+    i32 width = m_sourceSurface->GetWidth();
+    i32 height = m_sourceSurface->GetHeight();
+    i32 bandTop = height - frame - 1;
+    i32 bandRows = m_bandPercent * height / 100;
+    if (bandRows + bandTop > height) {
+        bandRows = height - bandTop;
     }
-    i32 half = (m_splitPercent * w / 100) / 2 + w / 2;
-    i32 rest = w - half;
-    i32 end = span + base;
-    i32 y = max(0, base);
-    while (y < end) {
-        double s = sin(static_cast<float>(y - base) / span * 1.570795f);
-        i32 n1 = static_cast<i32>(s * half);
-        i32 n2 = static_cast<i32>(s * rest);
+    i32 leftWidth = (m_splitPercent * width / 100) / 2 + width / 2;
+    i32 rightWidth = width - leftWidth;
+    i32 y = max(0, bandTop);
+    while (y < bandRows + bandTop) {
+        double shown = sin(static_cast<float>(y - bandTop) / bandRows * 1.570795f);
+        i32 leftShown = static_cast<i32>(shown * leftWidth);
+        i32 rightShown = static_cast<i32>(shown * rightWidth);
         memcpy(
-            dstBits + m_dstSurface->m_apiDesc.lPitch * y / 2,
-            srcBits + m_srcSurface->m_apiDesc.lPitch * y / 2 + half - n1,
-            n1 * 2
+            &targetBits[m_targetSurface->PixelOffset(0, y) / 2],
+            &sourceBits[m_sourceSurface->PixelOffset(0, y) / 2 + leftWidth - leftShown],
+            leftShown * 2
         );
         memcpy(
-            dstBits + m_dstSurface->m_apiDesc.lPitch * y / 2 + w - n2,
-            srcBits + m_srcSurface->m_apiDesc.lPitch * y / 2 + half,
-            n2 * 2
+            &targetBits[m_targetSurface->PixelOffset(0, y) / 2 + width - rightShown],
+            &sourceBits[m_sourceSurface->PixelOffset(0, y) / 2 + leftWidth],
+            rightShown * 2
         );
         y++;
         memcpy(
-            dstBits + m_dstSurface->m_apiDesc.lPitch * y / 2,
-            srcBits + m_srcSurface->m_apiDesc.lPitch * y / 2 + rest - n2,
-            n2 * 2
+            &targetBits[m_targetSurface->PixelOffset(0, y) / 2],
+            &sourceBits[m_sourceSurface->PixelOffset(0, y) / 2 + rightWidth - rightShown],
+            rightShown * 2
         );
         memcpy(
-            dstBits + m_dstSurface->m_apiDesc.lPitch * y / 2 + w - n1,
-            srcBits + m_srcSurface->m_apiDesc.lPitch * y / 2 + rest,
-            n1 * 2
+            &targetBits[m_targetSurface->PixelOffset(0, y) / 2 + width - leftShown],
+            &sourceBits[m_sourceSurface->PixelOffset(0, y) / 2 + rightWidth],
+            leftShown * 2
         );
         y++;
     }
-    i32 lastRow = h - 1;
-    i32 y0 = lastRow;
-    y0 = min(y0, end);
-    i32 y2 = y0;
-    for (;;) {
-        i32 stop = y0 + frame - m_previousFrame;
-        stop = min(lastRow, stop);
-        if (y2 >= stop) {
-            break;
-        }
+    i32 bandEnd = min(height - 1, bandRows + bandTop);
+    for (i32 row = bandEnd;
+         row < min(height - 1, static_cast<i32>(bandEnd + frame - m_previousFrame));
+         row++) {
         memcpy(
-            dstBits + m_dstSurface->m_apiDesc.lPitch * y2 / 2,
-            srcBits + m_srcSurface->m_apiDesc.lPitch * y2 / 2,
-            w * 2
+            &targetBits[m_targetSurface->PixelOffset(0, row) / 2],
+            &sourceBits[m_sourceSurface->PixelOffset(0, row) / 2],
+            width * 2
         );
-        y2++;
     }
     m_previousFrame = frame;
 
-    m_srcSurface->Unlock();
-    m_dstSurface->Unlock();
+    m_sourceSurface->Unlock();
+    m_targetSurface->Unlock();
 }
 
 RVA(0x0017f950, 0x24)
-i32 CFaderFlat::GetFrameCount() {
-    i32 n = m_srcSurface->GetHeight();
-    return n + (m_durationPercent * n) / 100;
+u32 CFaderFlat::GetFrameCount() {
+    i32 height = m_sourceSurface->GetHeight();
+    return height + m_bandPercent * height / 100;
 }
 
 // @identity-TODO: owner and no-op behavior are proven; the method identity is not.

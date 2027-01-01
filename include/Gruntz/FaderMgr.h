@@ -15,12 +15,9 @@ class CFaderMgr {
 public:
     CFaderMgr();
     ~CFaderMgr();
-    i32 SetDefaults(
-        class CDDSurface* primary,
-        class CDDSurface* secondary,
-        class CDirectDrawMgr* manager
-    );
-    void FreeAll();
+    b32
+    SetDefaults(class CDDSurface* target, class CDDSurface* source, class CDirectDrawMgr* manager);
+    void Term();
     CFader* Add(FaderKind nFaderType, class CFaderConfig* pInit);
 
     void Remove(CFader* pFader);
@@ -29,11 +26,11 @@ public:
     void SetTraceEnabled(b32 enabled);
     void Trace(CString s);
 
-    class CDDSurface* m_primarySurface;
-    class CDDSurface* m_secondarySurface;
-    b32 m_active;
+    class CDDSurface* m_defaultTarget;
+    class CDDSurface* m_defaultSource;
+    b32 m_initialized;
     b32 m_traceEnabled;
-    CFaderArray m_arr;
+    CFaderArray m_faders;
 
     class CDirectDrawMgr* m_deviceManager;
 };

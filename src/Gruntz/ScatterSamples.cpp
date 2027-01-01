@@ -5,11 +5,10 @@
 #include <Gruntz/Fader.h>
 #include <Ints.h>
 
-#include <stddef.h>
 #include <stdlib.h>
 
 RVA(0x00182940, 0x13c)
-void ScatterSamples(i32* out, i32 start, i32 end, i32 count) {
+void ScatterSamples(i32* out, i32 start, i32 end, i32 seed) {
     if (start > end) {
         return;
     }
@@ -19,53 +18,46 @@ void ScatterSamples(i32* out, i32 start, i32 end, i32 count) {
 
     i32 span = end - start;
     i32 prime;
-    // The search walks a COPY: [esp+0x18] still holds the original span at the
-    // `r - 1 <= span` test below, so the loop must not clobber it.
-    i32 probe = span;
-    while (probe < 100000) {
-        if (IsPrime(probe)) {
-            prime = probe;
-            goto have_prime;
-        }
-        probe++;
-    }
-    prime = count;
-
-have_prime:
-    i32* used = new i32[prime];
-    if (used == NULL) {
-        return;
-    }
-
-    i32 k;
-    i32 r;
-    i32 step;
-    for (i32 s = 1; s < prime - 1; s++) {
-        b32 ok = true;
-        for (k = 0; k < prime; k++) {
-            used[k] = 0;
-        }
-        r = count;
-        for (k = 0; k < prime - 1; k++) {
-            r = (s * r) % prime;
-            if (used[r - 1] != 0) {
-                ok = false;
-                break;
-            }
-            used[r - 1] = 1;
-        }
-        if (ok != false) {
-            step = s;
+    for (i32 candidate = span; candidate < 100000; candidate++) {
+        if (IsPrime(candidate)) {
+            prime = candidate;
             break;
         }
     }
 
-    r = count;
-    for (k = 0; k < prime; k++) {
-        r = (step * r) % prime;
-        if (r - 1 <= span) {
-            i32 v = r + start - 1;
-            *out++ = __max(0, __min(v, end));
+    b32* used = new b32[prime];
+    if (used == NULL) {
+        return;
+    }
+
+    i32 i;
+    i32 sample;
+    i32 step;
+    for (i32 root = 1; root < prime - 1; root++) {
+        b32 isGenerator = true;
+        for (i = 0; i < prime; i++) {
+            used[i] = false;
+        }
+        sample = seed;
+        for (i = 0; i < prime - 1; i++) {
+            sample = (root * sample) % prime;
+            if (used[sample - 1]) {
+                isGenerator = false;
+                break;
+            }
+            used[sample - 1] = true;
+        }
+        if (isGenerator) {
+            step = root;
+            break;
+        }
+    }
+
+    sample = seed;
+    for (i = 0; i < prime; i++) {
+        sample = (step * sample) % prime;
+        if (sample - 1 <= span) {
+            *out++ = __max(0, __min(sample + start - 1, end));
         }
     }
 
@@ -73,15 +65,11 @@ have_prime:
 }
 
 RVA(0x00182a80, 0x2e)
-i32 IsPrime(i32 n) {
-    i32 d = 2;
-    if (d >= n) {
-        return 1;
-    }
-    for (; d < n; d++) {
-        if (n % d == 0) {
-            return 0;
+b32 IsPrime(i32 n) {
+    for (i32 divisor = 2; divisor < n; divisor++) {
+        if (n % divisor == 0) {
+            return false;
         }
     }
-    return 1;
+    return true;
 }
