@@ -6,7 +6,8 @@ storage, control flow, calling conventions, referents) outranks any score.
 
 ## Environment
 
-- Work inside `nix develop`. Builds are per worktree: `export GRUNTZ_DIR=$PWD`.
+- Work inside `nix develop`. Builds are per worktree; the directory a command
+  is typed in selects it (`docs/tooling/worktrees.md`).
 - Never run or launch the game. Never use the Ghidra decompiler on
   `GRUNTZ.EXE`; read assembly, xrefs, RTTI, vtables, data, and relocations.
 - `CLAUDE.md` is a symlink to this file; skills live in `.agents/skills/`

@@ -13,15 +13,18 @@ what is open and why.
 ## Slots and branches
 
 - A slot is a git worktree with its own `build/`, created for one lane and
-  removed after that lane's merge. Never share a `build/` between lanes, and
-  never edit inputs another worker is compiling.
-- Create one from the current main: `git worktree add <path> -b <lane-branch>
-  origin/main`. Copy `build/` from a built checkout, then run one
-  `gruntz build` inside the slot with `GRUNTZ_DIR` set to it (`AGENTS.md`
-  "Environment"); changing directory alone does not select the worktree.
-- Lane branches stay local until their merge PR. After the merge, delete the
-  branch and `git worktree remove <path>`. Copy `build/gruntz_usage.log` out
-  first if the command history is wanted.
+  removed after that lane's landing. Never share a `build/` between lanes,
+  and never edit inputs another worker is compiling.
+- Create one from local main with `gruntz lane new NAME FILES...` (a lane
+  with its file list and a commit check that refuses files outside it), or
+  `gruntz worktree new PATH -b BRANCH` for work without a file list
+  (`docs/tooling/worktrees.md`). Both give a real `build/`, adopt matching
+  objects from the shared store, and never link `build` to another tree's.
+  The directory a command is typed in selects the worktree.
+- `gruntz lane status` lists the lanes; `gruntz worktree list` shows each
+  tree's disk. Lane branches stay local. After the landing,
+  `gruntz worktree remove PATH` and delete the branch.
+- Workers read `docs/cleanup/lane-brief.md` for a cleanup lane.
 
 ## Lanes
 
@@ -82,36 +85,33 @@ nothing.
 
 ## Merging a lane
 
-In the lane's slot:
+`gruntz land BRANCH` (`docs/tooling/land.md`) does the whole landing in the
+lane's slot, one landing at a time: rebase onto main, build, link, the review
+lists and the lane's verdicts, ledgers, gates, bank, one commit, checks,
+fast-forward of main. `--dry-run` shows what it would do, `--check` does
+everything except moving main, `--queue A B C` lands several in order and
+stops at the first problem. It never pushes.
 
-1. `git fetch origin && git rebase origin/main`. Finish source conflicts
-   first. For a `README.md` conflict, take main's side; the build regenerates
-   it. For a `config/match_baseline.tsv` conflict, run
-   `gruntz verify merge-baseline`: it merges Git's three stages per row. A
-   row only one side changed comes from that side; a row both changed keeps
-   the higher MAX (the lane's on a tie) and the higher HIST. CUR moves on
-   every bank and is not an earned change. Never take either whole side of
-   the ledger: that drops a banked MAX that cannot be re-earned or revives
-   stale fingerprints that make the next bank reset a MAX. Before staging,
-   inspect the rows both sides changed, especially those whose source hash
-   or RVA differs, and confirm the lane's reported MAX values are present.
-   If another merge already landed the same fix, drop the duplicate commit
-   (or cherry-pick only the lane's unique commits onto `origin/main`).
-2. `gruntz build verify` BEFORE banking, so the MAX gate compares the lane
-   with main's baseline (after a bank it compares the lane with itself and
-   cannot see a drop). The full build also refreshes every unit whose
-   compared symbols a lane renamed; `gruntz match <unit>` alone leaves other
-   units on their last targets. Of the score events only a fresh `REGRESS`
-   or a `LOST` row blocks; `RESET` and
-   `DIP` are informational. A REGRESS is either fixed in the lane or
-   adjudicated by the user before merging. Run `gruntz verify selftest` only
-   if the lane touched `scripts/`.
-3. `gruntz match <edited units> --record` files byte-neutral MAX resets in
-   `docs/todos/syntactic-recovery.tsv`; commit that file if it changed.
-4. `gruntz verify bank` from that complete build, then commit the baseline
-   and README.
-5. Push, open a PR that lists each function's change, squash-merge, delete the
-   remote branch, remove the slot.
+What it does for you, and what to know when it stops:
+
+1. Rebase. Finish source conflicts by hand; the landing undoes its rebase and
+   says which file. The score ledger is merged per row
+   (`gruntz verify merge-baseline`): a row only one side changed comes from
+   that side; a row both changed keeps the higher MAX (the lane's on a tie)
+   and the higher HIST. Never take either whole side of the ledger: that
+   drops a banked MAX that cannot be re-earned or revives stale fingerprints.
+   The review lists are merged per row too (`gruntz verify merge-lists`).
+   `config/exact/link-marks.tsv` is never resolved by hand: regenerate it
+   (`gruntz link && gruntz exact marks --write`).
+2. Gates run BEFORE the bank, so the MAX gate compares the lane with main's
+   baseline. Of the score events only a fresh `REGRESS` or a `LOST` row
+   blocks; `RESET` and `DIP` are informational. A REGRESS passes only when
+   the function is listed in the lane's state drops or in
+   `docs/todos/syntactic-recovery.tsv`; otherwise it is fixed in the lane or
+   adjudicated by the user.
+3. Link. A lane whose tree does not link does not land.
+4. After a landing that changed source, regenerate the exact-link table on
+   main if `gruntz exact marks` reports findings.
 
 Never commit or build in a half-finished rebase: check `git status` for
 unmerged paths before every build.
