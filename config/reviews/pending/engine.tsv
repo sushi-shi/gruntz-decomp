@@ -51,3 +51,29 @@ constants	operand(&):c:AniRecord.cpp@S@CDDrawPaletteResource@F@LoadPaletteFromFi
 constants	value:c:@g_aniParsedCueListBytes	count/size	a byte count
 constants	value:c:@g_aniParsedCueListBytes/via:+[1]	count/size	the terminator
 constants	value:c:@S@CWapObj@FI@m_flags/via:|=	keep	the same bit kept in the object
+names	field:CAniMgr::m_animations	keep	ours: the map from key to CAni
+names	method:CAniMgr::AddAnimation	keep	ours: enters an animation under its key; retail expands it in both loaders (/Ob2) and keeps the body, so RegisterAnimation beside it is gone
+names	method:CAniMgr::ClearAnimations	keep	ours: deletes every animation
+names	method:CAniMgr::FindAnimation	rename:GetAni	jump table: ?GetAni@CAniMgr@@QAEPAVCAni@@PBD@Z fits 0x6b2a0 (0.20%); the family Get<X> of C<X>Mgr returning C<X>*, whose GetSound and GetLogic fit too; proven. An inline member of AniMgr.h
+names	method:CAniMgr::FindAnimationKey	keep	ours: the key an animation is registered under, for the save file
+names	method:CAniMgr::HasWithPrefix	keep	ours: whether a key starts with the prefix
+names	method:CAniMgr::IsReady	rename:Init	the override of CWapObj::IsReady, whose retail name is Init
+names	method:CWapObj::IsReady	rename:Init	jump table: virtual int CWapObj::Init() fits 0xd5da0 (0.45%), with IsValid proven beside it; Init and Term are the pair every manager has; likely
+names	method:CWapObj::Unload	rename:Term	the counterpart of Init in the same vtable, void and without arguments as every proven Term; no jump to test it; inferred
+names	method:CAniMgr::Unload	rename:Term	the override of CWapObj::Unload (inferred: Term)
+names	method:CAniMgr::LoadAnimationFromFile	keep	ours: new CAni, CAni::LoadFile, AddAnimation
+names	method:CAniMgr::LoadAnimationFromSource	keep	ours: new CAni, CAni::LoadResource, AddAnimation
+names	method:CAniMgr::LoadFromTree	keep	ours: every animation of a resource directory and its subdirectories
+names	method:CAniMgr::LoadNamedAnimation	keep	ours: the resource item's own name as the key
+names	method:CAniMgr::RegisterAnimation	keep	gone: AddAnimation is called in its place
+names	method:CAniMgr::RemoveAnimation	keep	ours: takes one animation out and deletes it
+names	method:CAniMgr::RemoveWithPrefix	keep	ours: takes out every animation whose key starts with prefix and separator
+constants	call:c:@S@CAni@F@LoadFile#*$@S@CSoundMgr#*1C#I#:argument:3	keep	no flags; CAni::LoadFile never reads it
+constants	call:c:@S@CAni@F@LoadResource#*$@S@CSoundMgr#*$@S@CRezItm#I#:argument:3	keep	no flags
+constants	nodest:AniMgr.cpp:LoadFromTree(CRezDir *, const char *, const char *):trivial-function-literal	keep	an empty string
+constants	return:c:@S@CAniMgr@F@HasWithPrefix#*1C#	named	b32 with true and false
+constants	return:c:@S@CAniMgr@F@IsReady#	named	b32 with true
+constants	return:c:@S@CAniMgr@F@LoadFromTree#*$@S@CRezDir#*1C#S2_#	count/size	number loaded
+constants	value:c:@S@CAni@F@LoadFile#*$@S@CSoundMgr#*1C#I#	named	tested as a boolean
+constants	value:c:@S@CAni@F@LoadResource#*$@S@CSoundMgr#*$@S@CRezItm#I#	named	tested as a boolean
+constants	value:c:AniMgr.cpp@S@CAniMgr@F@LoadFromTree#*$@S@CRezDir#*1C#S2_#@keyBuffer	count/size	buffer for one key

@@ -14,9 +14,10 @@
 #include <string.h>
 
 RVA(0x00152640, 0x6)
-i32 CAniMgr::IsReady() {
-    return 1;
+b32 CAniMgr::IsReady() {
+    return true;
 }
+
 RVA(0x00152650, 0x5)
 void CAniMgr::Unload() {
     ClearAnimations();
@@ -45,13 +46,11 @@ void CAniMgr::ClearAnimations() {
     POSITION pos = m_animations.GetStartPosition();
     CString key;
     CAni* animation = NULL;
-    if (pos != NULL) {
-        do {
-            MapGetNext(m_animations, pos, key, animation);
-            if (animation != NULL) {
-                delete animation;
-            }
-        } while (pos != NULL);
+    while (pos != NULL) {
+        MapGetNext(m_animations, pos, key, animation);
+        if (animation != NULL) {
+            delete animation;
+        }
     }
     m_animations.RemoveAll();
 }
@@ -84,12 +83,11 @@ CAni* CAniMgr::LoadAnimationFromSource(const char* key, CRezItm* source) {
     if (animation == NULL) {
         return NULL;
     }
-    if (animation->LoadResource(GetWorld()->SoundRegistry(), source, 0) == 0) {
-
+    if (!animation->LoadResource(GetWorld()->SoundRegistry(), source, 0)) {
         delete animation;
         return NULL;
     }
-    RegisterAnimation(animation, key);
+    AddAnimation(animation, key);
     return animation;
 }
 
@@ -101,12 +99,11 @@ CAni* CAniMgr::LoadAnimationFromFile(const char* key, const char* path) {
     if (animation == NULL) {
         return NULL;
     }
-    if (animation->LoadFile(GetWorld()->SoundRegistry(), path, 0) == 0) {
-
+    if (!animation->LoadFile(GetWorld()->SoundRegistry(), path, 0)) {
         delete animation;
         return NULL;
     }
-    RegisterAnimation(animation, key);
+    AddAnimation(animation, key);
     return animation;
 }
 
@@ -124,7 +121,7 @@ CAni* CAniMgr::LoadNamedAnimation(CRezItm* source) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00152ab0, 0x16)
 void CAniMgr::AddAnimation(CAni* animation, const char* key) {
-    RegisterAnimation(animation, key);
+    m_animations[key] = animation;
 }
 
 RVA(0x00152ad0, 0x17f)
@@ -146,32 +143,29 @@ i32 CAniMgr::LoadFromTree(CRezDir* tree, const char* prefix, const char* separat
         node = static_cast<CRezDir*>(tree->GetNextSubDir(node));
     }
     CRezTyp* group = tree->GetFirstType();
-    if (group != NULL) {
-        do {
-
-            CRezItm* source = tree->GetFirstItem(group);
-            while (source != NULL) {
-                if (source->GetType() == REZ_TAG_ANI) {
-                    if (prefix != NULL && *prefix != 0) {
-                        sprintf(keyBuffer, "%s%s%s", prefix, separator, source->GetName());
-                    } else {
-                        strcpy(keyBuffer, source->GetName());
-                    }
-                    if (LoadAnimationFromSource(keyBuffer, source) != NULL) {
-                        ++loadedCount;
-                    }
+    while (group != NULL) {
+        CRezItm* source = tree->GetFirstItem(group);
+        while (source != NULL) {
+            if (source->GetType() == REZ_TAG_ANI) {
+                if (prefix != NULL && *prefix != 0) {
+                    sprintf(keyBuffer, "%s%s%s", prefix, separator, source->GetName());
+                } else {
+                    strcpy(keyBuffer, source->GetName());
                 }
-                source = tree->GetNextItem(source);
+                if (LoadAnimationFromSource(keyBuffer, source) != NULL) {
+                    ++loadedCount;
+                }
             }
-            group = tree->GetNextType(group);
-        } while (group != NULL);
+            source = tree->GetNextItem(source);
+        }
+        group = tree->GetNextType(group);
     }
     delete[] keyBuffer;
     return loadedCount;
 }
 
 RVA(0x00152c50, 0xdc)
-i32 CAniMgr::HasWithPrefix(const char* prefix) {
+b32 CAniMgr::HasWithPrefix(const char* prefix) {
     i32 prefixLength = strlen(prefix);
     CString key;
     CAni* animation = NULL;
@@ -179,10 +173,10 @@ i32 CAniMgr::HasWithPrefix(const char* prefix) {
     while (pos != NULL) {
         MapGetNext(m_animations, pos, key, animation);
         if (strncmp(key, prefix, prefixLength) == 0) {
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
 RVA(0x00152d30, 0xd4)

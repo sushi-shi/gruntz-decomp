@@ -14,15 +14,15 @@ class CAniMgr : public CWapObj {
 public:
     CAniMgr(CWap* owner);
 
-    virtual i32 IsValid() OVERRIDE;
-    virtual i32 IsReady() OVERRIDE;
+    virtual b32 IsValid() OVERRIDE;
+    virtual b32 IsReady() OVERRIDE;
     virtual void Unload() OVERRIDE;
 
     CAni* FindAnimation(const char* key);
     void RemoveAnimation(CAni* target);
     void ClearAnimations();
     i32 RemoveWithPrefix(const char* prefix, const char* separator);
-    i32 HasWithPrefix(const char* prefix);
+    b32 HasWithPrefix(const char* prefix);
     CString FindAnimationKey(CAni* target);
     virtual ~CAniMgr() OVERRIDE;
 
@@ -33,11 +33,6 @@ public:
     i32 LoadFromTree(CRezDir* tree, const char* prefix, const char* separator);
 
     CMapStringToPtr m_animations;
-
-private:
-    void RegisterAnimation(CAni* animation, const char* key) {
-        m_animations[key] = animation;
-    }
 };
 
 #endif // GRUNTZ_ANIMGR_H
