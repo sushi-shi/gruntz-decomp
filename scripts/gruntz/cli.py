@@ -21,6 +21,9 @@
     gruntz lane <sub>                one worker's files: a worktree with a file
                                      list its commits are held to (new, status,
                                      allow, check)
+    gruntz land BRANCH...            put finished lanes on main, one at a time:
+                                     rebase, build, link, lists, gates, bank,
+                                     fast-forward; never pushes
     gruntz ripple <sub>              carry a change through the branches of
                                      config/branches.toml (status, export,
                                      merge)
@@ -114,7 +117,7 @@ def _run(cmd: str, rest: list[str]) -> int:
         sys.argv = [f"gruntz {cmd}", *rest]
         return mod.main()
     if cmd in ("sema", "walls", "ghidra", "verify", "rsrc", "lsp", "lineage", "clean",
-               "sibling", "ripple", "worktree", "lane"):
+               "sibling", "ripple", "worktree", "lane", "land"):
         import importlib
         return importlib.import_module(f"gruntz.{cmd}").main(rest)
     if cmd == "permute":
