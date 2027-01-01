@@ -5,18 +5,18 @@ A narrow load is not determined only by the final value's width. With MSVC
 load through a macro that truncates it.
 
 The real `CLatencyList::FillCombo` TU provides a three-way control. Its two
-[record fields](../../../include/Gruntz/KeyedList.h) are signed 32-bit integers:
+[record fields](../../../include/Gruntz/LatencyList.h) are signed 32-bit integers:
 
 ```cpp
 // Direct fields inside the SDK macro: 16-bit loads.
-i32 data = MAKELONG(rec->m_commandDelay, rec->m_resendInterval);
+i32 data = MAKELONG(node->m_cmdDelay, node->m_resendDelay);
 
 // Inline getters with hand-written packing: 32-bit loads, different schedule.
-i32 data = ((rec->GetResendInterval() & 0xffff) * 0x10000)
-           | (rec->GetCommandDelay() & 0xffff);
+i32 data = ((node->GetResendDelay() & 0xffff) * 0x10000)
+           | (node->GetCmdDelay() & 0xffff);
 
 // Inline getters inside the SDK macro: retail's 32-bit loads and masks.
-i32 data = MAKELONG(rec->GetCommandDelay(), rec->GetResendInterval());
+i32 data = MAKELONG(node->GetCmdDelay(), node->GetResendDelay());
 ```
 
 The getters return `i32` by value and have no emitted calls at this site.

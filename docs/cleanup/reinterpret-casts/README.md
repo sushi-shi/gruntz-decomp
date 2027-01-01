@@ -4,7 +4,7 @@ This directory reviews every `reinterpret_cast` in `src/` and `include/`,
 including repaired and retained unsafe boundaries. The review began with
 71 expressions. Nine original sites no longer need reinterpretation, four DIB sites are now
 the surviving library text, and one SDK output-storage cast is now explicit.
-**59 expressions remain.**
+**60 expressions remain.**
 The [const-cast review](../const-casts/README.md) separately records all ten
 remaining const casts.
 
@@ -88,9 +88,10 @@ contract and provenance. Source line numbers can move.
 | [src/Gruntz/GameLevel.cpp:166](../../../src/Gruntz/GameLevel.cpp#L166) | `reinterpret_cast<const WwdPlaneHeader*>(block + source->m_planesOffset)` | [world-records](world-records.md) |
 | [src/Gruntz/GameLevel.cpp:177](../../../src/Gruntz/GameLevel.cpp#L177) | `reinterpret_cast<WwdTileDescTable*>(block + source->m_tileDescriptionsOffset)` | [world-records](world-records.md) |
 | [src/Gruntz/GameLevel.cpp:1537](../../../src/Gruntz/GameLevel.cpp#L1537) | `reinterpret_cast<Bytef*>(src)` | [world-records](world-records.md) |
-| [src/Gruntz/MultiStartDlg.cpp:97](../../../src/Gruntz/MultiStartDlg.cpp#L97) | `reinterpret_cast<WNDPROC>(GetWindowLongA(editHwnd, GWL_WNDPROC))` | [win32-procedures](win32-procedures.md) |
-| [src/Gruntz/MultiStartDlg.cpp:98](../../../src/Gruntz/MultiStartDlg.cpp#L98) | `reinterpret_cast<LONG>(MultiMapComboEditProc)` | [win32-procedures](win32-procedures.md) |
-| [src/Gruntz/MultiStartDlg.cpp:106](../../../src/Gruntz/MultiStartDlg.cpp#L106) | `reinterpret_cast<LPCTSTR>(lParam)` | [win32-procedures](win32-procedures.md) |
+| [src/Gruntz/MultiStartDlg.cpp:90](../../../src/Gruntz/MultiStartDlg.cpp#L90) | `reinterpret_cast<WNDPROC>(GetWindowLongA(editHwnd, GWL_WNDPROC))` | [win32-procedures](win32-procedures.md) |
+| [src/Gruntz/MultiStartDlg.cpp:91](../../../src/Gruntz/MultiStartDlg.cpp#L91) | `reinterpret_cast<LONG>(MultiMapComboEditProc)` | [win32-procedures](win32-procedures.md) |
+| [src/Gruntz/MultiStartDlg.cpp:99](../../../src/Gruntz/MultiStartDlg.cpp#L99) | `reinterpret_cast<LPCTSTR>(lParam)` | [win32-procedures](win32-procedures.md) |
+| [src/Gruntz/MultiStartDlg.cpp:613](../../../src/Gruntz/MultiStartDlg.cpp#L613) | `reinterpret_cast<LPARAM>(buffer)` | [win32-procedures](win32-procedures.md) |
 | [src/Gruntz/SFSelectDevice.cpp:86](../../../src/Gruntz/SFSelectDevice.cpp#L86) | `reinterpret_cast<SFMANAGER*>(GetProcAddress(g_sfDll, "SFManager"))` | [soundfont-callbacks](soundfont-callbacks.md) |
 | [src/Gruntz/SFSelectDevice.cpp:95](../../../src/Gruntz/SFSelectDevice.cpp#L95) | `reinterpret_cast<PDWORD>(&g_sfDevice)` | [soundfont-callbacks](soundfont-callbacks.md) |
 | [src/Gruntz/SerialObjectFactory.cpp:339](../../../src/Gruntz/SerialObjectFactory.cpp#L339) | `reinterpret_cast<i32>(payload)` | [integer-payloads](integer-payloads.md) |

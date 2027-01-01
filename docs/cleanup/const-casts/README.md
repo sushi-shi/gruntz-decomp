@@ -21,7 +21,7 @@ prove that a vendor never writes through a pointer.
 | `zErrHandling::handle_inl` | `const_cast<zErrHandling*>(this)` | [Inline error-handler identity](ztools-error-handle-inl.md) |
 | `zBitSet::body` | `const_cast<u32*>(&m_inline)` | [Mutable bitset accessor](ztools-bitset-body.md) |
 | `CChatBox::HandleTextInputKey` | CString input view to mutable broadcast input | [Game chat input](chat-input.md) |
-| `CMultiStartDlg::OnChatSend` | CString message view to mutable broadcast input | [Lobby chat message](chat-dialog.md) |
+| `CMultiStartDlg::OnSend` | CString message view to mutable broadcast input | [Lobby chat message](chat-dialog.md) |
 | `CMenuSparkle::SerializeDispatch` | `const_cast<i32*>(&g_menuSparkleLo)` | [Sparkle lower bound](menu-sparkle-low.md) |
 | `CMenuSparkle::SerializeDispatch` | `const_cast<i32*>(&g_menuSparkleHi)` | [Sparkle upper bound](menu-sparkle-high.md) |
 

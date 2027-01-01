@@ -1,22 +1,24 @@
 # Win32 window procedures and dynamically loaded Toolhelp functions
 
-This page accounts for **nine retained expressions**: three in `MultiStartDlg.cpp` and six in `Utils.cpp`. They cross real Windows API boundaries. Equal pointer widths alone would not justify an arbitrary callback cast; each target signature and calling convention must agree with the actual exported function or window message.
+This page accounts for **ten retained expressions**: four in `MultiStartDlg.cpp` and six in `Utils.cpp`. They cross real Windows API boundaries. Equal pointer widths alone would not justify an arbitrary callback cast; each target signature and calling convention must agree with the actual exported function or window message.
 
 ## Window subclassing: three sites
 
 | Site | Exact expression | Source → destination |
 | --- | --- | --- |
-| [InitializeWorldCombo](../../../src/Gruntz/MultiStartDlg.cpp#L97), save previous procedure | `reinterpret_cast<WNDPROC>(GetWindowLongA(editHwnd, GWL_WNDPROC))` | SDK `LONG` result → `WNDPROC` |
+| [InitMapControls](../../../src/Gruntz/MultiStartDlg.cpp#L90), save previous procedure | `reinterpret_cast<WNDPROC>(GetWindowLongA(editHwnd, GWL_WNDPROC))` | SDK `LONG` result → `WNDPROC` |
 | Same function, install callback | `reinterpret_cast<LONG>(MultiMapComboEditProc)` | `LRESULT (CALLBACK*)(HWND, UINT, WPARAM, LPARAM)` → SDK `LONG` |
-| [MultiMapComboEditProc](../../../src/Gruntz/MultiStartDlg.cpp#L106), decode `WM_SETTEXT` | `reinterpret_cast<LPCTSTR>(lParam)` | SDK `LPARAM` → narrow-build `const char*` |
+| [MultiMapComboEditProc](../../../src/Gruntz/MultiStartDlg.cpp#L99), decode `WM_SETTEXT` | `reinterpret_cast<LPCTSTR>(lParam)` | SDK `LPARAM` → narrow-build `const char*` |
 
 The declarations come from the [pinned VC5 toolchain](../../vc5/toolchain-vc50-sp3.md): `msvc/include/WINUSER.H` declares `WNDPROC`, `GetWindowLongA`, `SetWindowLongA`, and `CallWindowProcA`; `WINDEF.H` defines `CALLBACK` as `__stdcall`, `LPARAM` as `LONG`, and the message/result integer types. `WINNT.H` defines `LONG` as `long`. The project is Win32: these integers and pointers occupy 32 bits. The source callback exactly matches `WNDPROC`, including its return type and `CALLBACK` convention.
 
-`InitializeWorldCombo` locates the combo's child edit control, makes it readonly, stores its previous procedure in the `WNDPROC` global `g_savedMultiWndProc`, and installs `MultiMapComboEditProc`. The callback rejects an empty `WM_SETTEXT` string and delegates other messages through `CallWindowProcA`. It does not dereference a function pointer as an object. In particular, the saved procedure must be passed to `CallWindowProcA`, not assumed to be directly callable: Windows can represent a previous procedure with an internal value understood by that API.
+`InitMapControls` locates the combo's child edit control, makes it readonly, stores its previous procedure in the `WNDPROC` global `g_savedMultiMapEditProc`, and installs `MultiMapComboEditProc`. The callback rejects an empty `WM_SETTEXT` string and delegates other messages through `CallWindowProcA`. It does not dereference a function pointer as an object. In particular, the saved procedure must be passed to `CallWindowProcA`, not assumed to be directly callable: Windows can represent a previous procedure with an internal value understood by that API.
 
-The text cast is valid only under the `WM_SETTEXT` payload contract: its integer message slot carries a pointer to readable, NUL-terminated narrow text for the duration of message dispatch. `strcmp` reads it without taking ownership. The cast does not validate nullness, termination, or provenance; arbitrary messages with invalid text remain unsafe. No blanket claim about malicious message inputs follows from the correct type conversion. The installed callback has static program lifetime; `g_savedMultiWndProc` is a single global, so the code also assumes the corresponding subclass lifecycle rather than independently tracking multiple edit instances.
+The text cast is valid only under the `WM_SETTEXT` payload contract: its integer message slot carries a pointer to readable, NUL-terminated narrow text for the duration of message dispatch. `strcmp` reads it without taking ownership. The cast does not validate nullness, termination, or provenance; arbitrary messages with invalid text remain unsafe. No blanket claim about malicious message inputs follows from the correct type conversion. The installed callback has static program lifetime; `g_savedMultiMapEditProc` is a single global, so the code also assumes the corresponding subclass lifecycle rather than independently tracking multiple edit instances.
 
 Microsoft's [commit-pinned edit-control subclassing example](https://github.com/MicrosoftDocs/win32/blob/e103fa4e8810bd8d42c4777e17081e24dbe62dbd/desktop-src/winmsg/using-window-procedures.md#subclassing-a-window) uses the same Windows integer/procedure boundary and delegates through `CallWindowProc`. This is an API example, not original Gruntz source. The [WM_SETTEXT contract](https://learn.microsoft.com/en-us/windows/win32/winmsg/wm-settext) identifies the text pointer carried by `lParam`.
+
+The fourth expression, `reinterpret_cast<LPARAM>(buffer)` in [AddChatMessage](../../../src/Gruntz/MultiStartDlg.cpp#L613), is the sending side of the same contract: `EM_REPLACESEL` takes a pointer to NUL-terminated text in its `LPARAM` and reads it before `SendMessage` returns, while the local buffer is alive.
 
 ### Origin and possible removal
 
