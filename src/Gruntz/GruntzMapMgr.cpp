@@ -237,7 +237,6 @@ i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
     return 1;
 }
 
-// @early-stop
 RVA(0x00081e10, 0x1a7)
 i32 CMapMgr::FindPathWithEndpointOverrides(
     i32 startX,
@@ -249,22 +248,17 @@ i32 CMapMgr::FindPathWithEndpointOverrides(
     i32 blockedMask,
     i32 passableMask
 ) {
-    CMapMgr* self = this;
-    if (static_cast<u32>(startX) >= self->GetWidth()
-        || static_cast<u32>(startY) >= self->GetHeight()
-        || static_cast<u32>(goalX) >= self->GetWidth()
-        || static_cast<u32>(goalY) >= self->GetHeight()) {
+    if (static_cast<u32>(startX) >= GetWidth() || static_cast<u32>(startY) >= GetHeight()
+        || static_cast<u32>(goalX) >= GetWidth() || static_cast<u32>(goalY) >= GetHeight()) {
         return 0;
     }
-    BrickzCell* goalCell = &self->m_rows[goalY][goalX];
-    BrickzCell* startCell = &self->m_rows[startY][startX];
-    i32 savedStartOccupantId = startCell->m_occupantId;
-    i32 savedGoalFlags = goalCell->m_flags;
-    i32 goalWasOccupied = (static_cast<u32>(savedGoalFlags) >> 29) & 1;
-    i32 savedStartFlags = startCell->m_flags;
-    i32 savedGoalOccupantId = goalCell->m_occupantId;
+    b32 goalWasOccupied = (CellFlagsAtUnchecked(goalX, goalY) & BRICKZ_CELL_OCCUPIED) != 0;
+    i32 savedStartOccupantId = m_rows[startY][startX].m_occupantId;
+    i32 savedGoalOccupantId = m_rows[goalY][goalX].m_occupantId;
+    i32 savedStartFlags = CellFlagsAtUnchecked(startX, startY);
+    i32 savedGoalFlags = CellFlagsAtUnchecked(goalX, goalY);
     if (goalWasOccupied != 0) {
-        goalCell->m_flags = savedGoalFlags & BRICKZ_CELL_UNOCCUPIED_MASK;
+        CellFlagsAtUnchecked(goalX, goalY) &= BRICKZ_CELL_UNOCCUPIED_MASK;
     }
 
     m_rows[startY][startX].m_occupantId = -1;
@@ -274,7 +268,7 @@ i32 CMapMgr::FindPathWithEndpointOverrides(
         CellFlagsAtUnchecked(startX, startY) = 0;
         CellFlagsAtUnchecked(goalX, goalY) = 0;
     }
-    blockedMask = self->CMapMgr::FindPath(
+    blockedMask = CMapMgr::FindPath(
         startX,
         startY,
         goalX,
@@ -292,8 +286,7 @@ i32 CMapMgr::FindPathWithEndpointOverrides(
         CellFlagsAtUnchecked(goalX, goalY) = savedGoalFlags;
     }
     if (goalWasOccupied != 0) {
-        BrickzCell* restoredGoalCell = &m_rows[goalY][goalX];
-        restoredGoalCell->m_flags |= BRICKZ_CELL_OCCUPIED;
+        CellFlagsAtUnchecked(goalX, goalY) |= BRICKZ_CELL_OCCUPIED;
     }
     return blockedMask;
 }
