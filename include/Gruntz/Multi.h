@@ -9,6 +9,7 @@
 #include <Gruntz/GlyphStringDraw.h>
 #include <Gruntz/MapMgr.h>
 #include <Gruntz/Play.h>
+#include <Gruntz/PlayerSlot.h>
 #include <NetMgr/NetMsgId.h>
 
 #include <dplay.h>
@@ -19,7 +20,7 @@ class CNetMgr;
 class CPlayer;
 class CPlayerSlot;
 class CSession;
-struct CNetGameConfigPacket;
+struct CNetGameSettingsPacket;
 struct CNetPlayerRegistrationPacket;
 struct CNetPlayerTablePacket;
 struct CNetPlayerUpdatePacket;
@@ -109,11 +110,20 @@ public:
         return m_resendDelay;
     }
 
+    void ResetFrameTiming() {
+        m_sendCountdownMs = 0;
+        m_lastFrameTimeMs = timeGetTime();
+        m_frameDeltaMs = 0;
+        m_reserved5ec = 0;
+        m_reserved5e8 = 0;
+        m_accumTime = 0;
+        m_lastFrameSyncTime = timeGetTime();
+    }
     b32 AdvanceGameFrame();
     void DrawGameFrame();
     b32 FrameSyncWait();
 
-    i32 DoDialog(const char* tmpl, DLGPROC handler, i32 lparam);
+    i32 DoDialog(const char* tmpl, DLGPROC handler, b32 notify);
     void DoPauseDialog();
     void DoOptionzDialog();
     void DoOutOfSyncDialog();
@@ -190,9 +200,9 @@ public:
     b32 WaitForOtherPlayers();
     b32 PollSessionGated(CSession* session, CPlayer* localPlayer);
 
-    b32 WaitForGameConfig();
+    b32 WaitForGameSettings();
     b32 SendGameSettings(CPlayer* recipient);
-    b32 ApplyGameConfig(CNetGameConfigPacket* config);
+    b32 ApplyGameSettings(CNetGameSettingsPacket* config);
     b32 VerifyCustomLevel(CSession* session, CPlayer* localPlayer);
     b32 ExchangeLevelChecksums(i32 checksum);
     void SendVersionInfo(CPlayer* recipient);
@@ -219,8 +229,8 @@ public:
     b32 m_removedByHost;
     b32 m_levelChecksumsMatch;
     b32 m_levelVerificationComplete;
-    i32 m_levelChecksumReceived[4];
-    i32 m_levelChecksums[4];
+    b32 m_levelChecksumReceived[PLAYER_SLOT_COUNT];
+    i32 m_levelChecksums[PLAYER_SLOT_COUNT];
     b32 m_pollAbort;
     b32 m_colorSelectionRejected;
     b32 m_gameFull;
@@ -231,7 +241,7 @@ public:
     b32 m_gameStarted;
     b32 m_waitDialogReplyReceived;
     b32 m_lobbyLaunch;
-    b32 m_gameConfigUpdated;
+    b32 m_gameSettingsUpdated;
     b32 m_savedEffectsEnabled;
     b32 m_roundComplete;
     CString m_providerConfigPrefix;
@@ -260,7 +270,7 @@ public:
     // does not read them, so their original roles remain unknown.
     i32 m_reserved5e8;
     i32 m_reserved5ec;
-    i32 m_playerLatencyMs[4];
+    i32 m_playerLatencyMs[PLAYER_SLOT_COUNT];
     b32 m_dynCmdDelay;
 
     CDWordArray m_readyPlayerIds;

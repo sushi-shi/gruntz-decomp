@@ -70,7 +70,7 @@ void CMultiMgr::Term() {
     m_batchBuilt = false;
     m_sequence = 0;
     m_commandPeriod = 1;
-    for (i32 i = 0; i < 4; i++) {
+    for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         CMultiPlayer* slot = &m_slots[i];
         slot->m_isDraining = false;
         slot->m_drainSequence = 0;
@@ -85,10 +85,10 @@ void CMultiMgr::Term() {
         slot->ClearAdvance(slot->ReceivedAhead());
         slot->ClearAdvance(slot->PeerReceivedAhead());
     }
-    for (i32 j = 0; j < 0x80; j++) {
+    for (i32 j = 0; j < 128; j++) {
         m_commandByTick[j] = NULL;
     }
-    for (i32 k = 0; k < 0x80; k++) {
+    for (i32 k = 0; k < 128; k++) {
         m_commandRecords[k].m_sequence = 0;
         m_commandRecords[k].m_entryCount = 0;
         m_commandRecords[k].m_payloadLength = 0;
@@ -116,14 +116,14 @@ void CMultiMgr::Reset() {
     m_batchBuilt = false;
     m_sequence = 0;
     i32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
         m_slots[i].Reset();
     }
 
-    for (i = 0; i < 0x80; i++) {
+    for (i = 0; i < 128; i++) {
         m_commandByTick[i] = NULL;
     }
-    for (i = 0; i < 0x80; i++) {
+    for (i = 0; i < 128; i++) {
         m_commandRecords[i].m_sequence = 0;
         m_commandRecords[i].m_entryCount = 0;
         m_commandRecords[i].m_payloadLength = 0;
@@ -138,8 +138,8 @@ void CMultiMgr::BuildGruntzCrcInfo() {
 
     CString info("crc info for all gruntz:\n------------------------\n");
 
-    for (i32 player = 0; player < 4; player++) {
-        for (i32 g = 0; g < 0xf; g++) {
+    for (i32 player = 0; player < PLAYER_SLOT_COUNT; player++) {
+        for (i32 g = 0; g < TM_UNITS_PER_PLAYER; g++) {
 
             CGrunt* grunt = m_owner->Mgr()->m_triggerMgr->UnitAt(player, g);
             if (grunt == NULL) {
@@ -202,7 +202,7 @@ void RecycleGruntRecord(GruntRec* record) {
 
 RVA(0x000bf5a0, 0x110)
 i32 CMultiMgr::ReceiveMessages(unsigned long elapsedMs) {
-    for (i32 i = 0; i < 4; i++) {
+    for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         if (m_slots[i].m_state == NETSLOT_ACTIVE) {
             m_slots[i].m_latency += elapsedMs;
         }
@@ -294,7 +294,7 @@ RVA(0x000bf9e0, 0xfe)
 i32 CMultiMgr::SendMessages() {
     if (m_batchBuilt == false && (m_commandTick + 1) % m_commandPeriod == 0) {
         i32 batchSequence = m_sequence + 2;
-        GruntRec* record = &m_commandRecords[batchSequence % 0x80];
+        GruntRec* record = &m_commandRecords[batchSequence % 128];
         record->m_sequence = batchSequence;
         record->m_payloadLength = 0;
         record->m_entryCount = 0;
@@ -333,13 +333,12 @@ RVA(0x000bfb40, 0xe2)
 i32 CMultiMgr::SendDropMessages() {
     i32 count = 0;
     CMultiPlayer* source = m_slots;
-    for (i32 sourceIndex = 0; sourceIndex < 4; sourceIndex++, source++) {
+    for (i32 sourceIndex = 0; sourceIndex < PLAYER_SLOT_COUNT; sourceIndex++, source++) {
         if (source && source->m_state == NETSLOT_ACTIVE && source->IsDraining() != false) {
             i32 firstSequence, lastSequence;
             source->GetRecordRange(&firstSequence, &lastSequence);
-            CMultiPlayer* recipient = m_slots;
-            i32 recipientsRemaining = 4;
-            do {
+            for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
+                CMultiPlayer* recipient = &m_slots[i];
                 if (recipient && recipient->m_state == NETSLOT_ACTIVE
                     && recipient->IsDraining() == false) {
                     for (i32 sequence = firstSequence; sequence <= lastSequence; sequence++) {
@@ -362,8 +361,7 @@ i32 CMultiMgr::SendDropMessages() {
                         }
                     }
                 }
-                recipient++;
-            } while (--recipientsRemaining);
+            }
         }
     }
     return count;
@@ -403,9 +401,8 @@ i32 CMultiMgr::SendDropMessage(
 RVA(0x000bfd40, 0x116)
 i32 CMultiMgr::SendNormalMessages() {
     i32 count = 0;
-    CMultiPlayer* slot = m_slots;
-    i32 slotsRemaining = 4;
-    do {
+    for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
+        CMultiPlayer* slot = &m_slots[i];
         if (slot && slot->m_state == NETSLOT_ACTIVE && slot->IsDraining() == false) {
             i32 candidateSequence = m_sequence + 2;
             if (m_batchBuilt == false && (m_commandTick + 1) % m_commandPeriod == 0) {
@@ -442,8 +439,7 @@ i32 CMultiMgr::SendNormalMessages() {
                 }
             }
         }
-        slot++;
-    } while (--slotsRemaining);
+    }
     return count;
 }
 
@@ -463,7 +459,7 @@ i32 CMultiMgr::SendNormalMessage(CMultiPlayer* slot, i32 sequence) {
     if (slot->IsAdvance(slot->ReceivedAhead(), baseSeq + 3)) {
         flags |= 0x20;
     }
-    GruntRec* entry = &m_commandRecords[sequence % 0x80];
+    GruntRec* entry = &m_commandRecords[sequence % 128];
     g_sendNormalMsg.m_flags = flags;
     g_sendNormalMsg.m_sequence = sequence;
     g_sendNormalMsg.m_windowBase = slot->GetContiguousSequence();
@@ -490,20 +486,20 @@ CMultiPlayer* CMultiMgr::AddPlayer(i32 index, i32 state) {
     if (slot == NULL) {
         return NULL;
     }
-    (static_cast<CMultiPlayer*>(slot))->Term();
+    slot->Term();
     return slot->Init(m_owner, &m_mgr->GetPlayer(index), state) ? slot : NULL;
 }
 
 RVA(0x000c0070, 0x15)
 void CMultiMgr::KeepEveryoneAlive() {
-    for (i32 i = 0; i < 4; i++) {
+    for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         m_slots[i].m_latency = 0;
     }
 }
 
 RVA(0x000c00a0, 0x31)
 CMultiPlayer* CMultiMgr::FindSlotByPlayerId(i32 playerId) {
-    for (i32 i = 0; i < 4; i++) {
+    for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         if (m_slots[i].GetPlayer()->GetNetworkPlayerId() == playerId) {
             return &m_slots[i];
         }
@@ -517,9 +513,8 @@ void CMultiMgr::CheckDroppedPlayers() {
     i32 withoutFlag = 0;
     CMultiPlayer* base = m_slots;
     {
-        CMultiPlayer* slot = base;
-        i32 slotsRemaining = 4;
-        do {
+        for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
+            CMultiPlayer* slot = &m_slots[i];
             if (slot) {
                 NetSlotState state = slot->m_state;
                 if (state == NETSLOT_ACTIVE && slot->IsDraining() != false) {
@@ -529,25 +524,21 @@ void CMultiMgr::CheckDroppedPlayers() {
                     withoutFlag++;
                 }
             }
-            slot++;
-        } while (--slotsRemaining);
+        }
     }
     if (withoutFlag == 0) {
-        CMultiPlayer* slot = base;
-        i32 slotsRemaining = 4;
-        do {
+        for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
+            CMultiPlayer* slot = &m_slots[i];
             if (slot && slot->m_state == NETSLOT_ACTIVE) {
                 slot->Reset();
                 CPlayerSlot* player = slot->GetPlayer();
                 slot->m_state = NETSLOT_DONE;
                 player->m_dropped = true;
             }
-            slot++;
-        } while (--slotsRemaining);
+        }
     } else if (withFlag != 0) {
-        CMultiPlayer* slot = base;
-        i32 slotsRemaining = 4;
-        do {
+        for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
+            CMultiPlayer* slot = &m_slots[i];
             if (slot && slot->m_state == NETSLOT_ACTIVE && slot->IsDraining() != false
                 && m_sequence > slot->m_drainSequence + 2) {
                 slot->Reset();
@@ -555,8 +546,7 @@ void CMultiMgr::CheckDroppedPlayers() {
                 slot->m_state = NETSLOT_DONE;
                 player->m_dropped = true;
             }
-            slot++;
-        } while (--slotsRemaining);
+        }
     }
 }
 
@@ -572,14 +562,12 @@ i32 CMultiMgr::AdvanceFrame() {
     if (!ReadyForSequence(nextSeq)) {
         return 0;
     }
-    CMultiPlayer* slot = m_slots;
-    i32 slotsRemaining = 4;
-    do {
+    for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
+        CMultiPlayer* slot = &m_slots[i];
         if (slot && slot->m_state == NETSLOT_ACTIVE && slot->IsDraining() == false) {
             slot->RemoveRecord(m_sequence - 4);
         }
-        slot++;
-    } while (--slotsRemaining);
+    }
     m_commandTick = nextTick;
     m_sequence = nextSeq;
     m_batchBuilt = false;
@@ -588,7 +576,7 @@ i32 CMultiMgr::AdvanceFrame() {
 
 RVA(0x000c0290, 0x63)
 i32 CMultiMgr::ReadyForSequence(i32 sequence) {
-    for (i32 i = 0; i < 4; i++) {
+    for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         CMultiPlayer* slot = &m_slots[i];
         if (slot != NULL) {
             if (slot->m_state == NETSLOT_ACTIVE && !slot->IsDraining()) {
@@ -612,7 +600,7 @@ i32 CMultiMgr::ReadyForSequence(i32 sequence) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000c0320, 0x37)
 i32 CMultiMgr::AllPeerWindowsReached(i32 sequence) {
-    for (i32 i = 0; i < 4; i++) {
+    for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         CMultiPlayer* slot = &m_slots[i];
         if (slot != NULL && slot->m_state == NETSLOT_ACTIVE && slot->IsDraining() == false
             && slot->m_peerWindowBase < sequence) {
@@ -626,12 +614,11 @@ i32 CMultiMgr::AllPeerWindowsReached(i32 sequence) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000c0370, 0x28)
 void CMultiMgr::RecordSequenceForAllSlots(i32 sequence) {
-    CMultiPlayer* slot = m_slots;
-    for (i32 i = 4; i != 0; i--) {
+    for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
+        CMultiPlayer* slot = &m_slots[i];
         if (slot->m_state == NETSLOT_ACTIVE) {
             slot->RecordReceivedSequence(sequence);
         }
-        slot++;
     }
 }
 
@@ -639,12 +626,11 @@ void CMultiMgr::RecordSequenceForAllSlots(i32 sequence) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000c03b0, 0x28)
 void CMultiMgr::RecordPeerWindowForAllSlots(i32 sequence) {
-    CMultiPlayer* slot = m_slots;
-    for (i32 i = 4; i != 0; i--) {
+    for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
+        CMultiPlayer* slot = &m_slots[i];
         if (slot->m_state == NETSLOT_ACTIVE) {
             slot->RecordPeerWindowBase(sequence);
         }
-        slot++;
     }
 }
 
@@ -661,7 +647,7 @@ CGruntzCommand* CMultiMgr::GetCommandAtTick(i32 commandTick) {
 RVA(0x000c0460, 0x2e)
 CMultiPlayer* CMultiMgr::GetDeadPlayer(u32 latencyThreshold) {
 
-    for (i32 i = 0; i < 4; i++) {
+    for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         CMultiPlayer* slot = &m_slots[i];
         if (slot && slot->m_state == NETSLOT_ACTIVE && slot->IsDraining() == false
             && static_cast<u32>(slot->m_latency) > latencyThreshold) {
@@ -673,7 +659,7 @@ CMultiPlayer* CMultiMgr::GetDeadPlayer(u32 latencyThreshold) {
 
 RVA(0x000c04a0, 0x37)
 i32 CMultiMgr::IsEveryoneAlive(i32 latencyLimit) {
-    for (i32 i = 0; i < 4; i++) {
+    for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         CMultiPlayer* slot = &m_slots[i];
         if (slot != NULL && slot->m_state == NETSLOT_ACTIVE && slot->IsDraining() == false
             && static_cast<u32>(slot->m_latency) > static_cast<u32>(latencyLimit)) {
@@ -688,7 +674,7 @@ i32 CMultiMgr::VerifyChecksums() {
     i32 sequence = m_sequence - 2;
     GruntRec* expected = &m_commandRecords[sequence % 128];
     if (expected != NULL) {
-        for (i32 i = 0; i < 4; i++) {
+        for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
             CMultiPlayer* slot = &m_slots[i];
             if (slot != NULL && slot->m_state == NETSLOT_ACTIVE && slot->IsDraining() == false) {
                 GruntRec* received = slot->FindRecord(sequence);

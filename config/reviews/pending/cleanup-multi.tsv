@@ -98,3 +98,8 @@ globals	0x00248d08	ok	done; zero initializer: retail has the thirteen from 0x248
 globals	0x00248d0c	ok	done; zero initializer: retail has the thirteen from 0x248ce0 to 0x248d14 behind every walked name, in definition order
 globals	0x00248d10	ok	done; zero initializer: retail has the thirteen from 0x248ce0 to 0x248d14 behind every walked name, in definition order
 globals	0x00248d14	ok	done; zero initializer: retail has the thirteen from 0x248ce0 to 0x248d14 behind every walked name, in definition order
+names	field:CMulti::m_gameConfigUpdated	rename:m_gameSettingsUpdated	done; the text "Can't get game settings" and SendGameSettings
+names	method:CMulti::WaitForGameConfig	rename:WaitForGameSettings	done; ours; the same words
+names	method:CMulti::ApplyGameConfig	rename:ApplyGameSettings	done; ours; the same words
+names	struct:CNetGameConfigPacket	rename:CNetGameSettingsPacket	done; ours; the packet of SendGameSettings
+names	field:CNetWireMsg::m_gameConfig	rename:m_gameSettings	done; ours; the same words

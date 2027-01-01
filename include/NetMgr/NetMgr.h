@@ -203,7 +203,7 @@ struct GruntRec {
 class CGruntzCommand;
 struct CNetPacketPrefix;
 struct CNetMsg;
-struct CNetGameConfigPacket;
+struct CNetGameSettingsPacket;
 struct CNetChatPacket;
 
 union CNetWireMsg {
@@ -218,7 +218,7 @@ union CNetWireMsg {
     CNetPlayerUpdatePacket* m_playerUpdate;
     CNetPlayerTablePacket* m_playerTable;
     CNetVersionPacket* m_versionCheck;
-    CNetGameConfigPacket* m_gameConfig;
+    CNetGameSettingsPacket* m_gameSettings;
     CNetChatPacket* m_chat;
 };
 

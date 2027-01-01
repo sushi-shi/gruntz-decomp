@@ -6,7 +6,7 @@
 #include <Ints.h>
 #include <NetMgr/NetMsgId.h>
 
-struct CNetGameConfigPacket {
+struct CNetGameSettingsPacket {
     GZ_ENUM_STORAGE(NetPacketFlags, u8) m_flags;
     NetMsgId m_messageId;
     b32 m_usesCustomLevel;

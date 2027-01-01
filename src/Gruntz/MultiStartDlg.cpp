@@ -1056,11 +1056,11 @@ void CMultiStartDlg::OnUpdate() {
             UpdateNetControls();
             g_playerRosterChanged = false;
         }
-        if (g_multi->m_gameConfigUpdated) {
+        if (g_multi->m_gameSettingsUpdated) {
             EnableChatControls();
             UpdateMapControls();
             UpdateNetControls();
-            g_multi->m_gameConfigUpdated = false;
+            g_multi->m_gameSettingsUpdated = false;
         }
         g_updateBusy = false;
         return;
