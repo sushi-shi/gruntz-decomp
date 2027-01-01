@@ -3,6 +3,7 @@
 
 #include <rva.h>
 
+#include <Enums.h>
 #include <Ints.h>
 
 class CDDSurface;
@@ -13,21 +14,19 @@ struct ClipVtx {
     i32 m_fx, m_fu, m_fv;
 };
 
-extern ClipVtx g_rasterOddClipPassBuffer[100];
-extern ClipVtx g_rasterEvenClipPassBuffer[100];
-extern ClipVtx g_rasterEdgeR[4096];
-extern ClipVtx g_rasterEdgeL[4096];
-extern i32 g_rasterVtxCount;
-extern u8* g_rasterDestRow;
-extern i16* g_rasterDestPtr;
+GZ_ENUM_CONST_BEGIN(RasterLimits)
+    RASTER_CLIP_NONE = -1,
+    RASTER_FRACTION_BITS = 14,
+    CLIP_VERTEX_CAPACITY = 100,
+    RASTER_ROW_COUNT = 4096
+GZ_ENUM_CONST_END(RasterLimits)
 
-i32 RotateRasterize(
+b32 RotateRasterize(
     ClipVtx* verts,
     i32 n,
     CDDSurface* dst,
     CDDSurface* src,
-
-    i32 mode,
+    b32 useColorKey,
     i32 colorkey,
     i32 clipLeft,
     i32 clipRight,
@@ -35,9 +34,16 @@ i32 RotateRasterize(
     i32 clipBottom
 );
 
-i32 WarpTextureBlit(ClipVtx* va, i32 n, CDDSurface* dst, CDDSurface* src, i32 mode, i32 colorkey);
+b32 DrawTexturedPolygon(
+    ClipVtx* va,
+    i32 n,
+    CDDSurface* dst,
+    CDDSurface* src,
+    b32 useColorKey,
+    i32 colorkey
+);
 
-i32 ImagePolyClipRect(
+b32 ClipPolygonToRect(
     ClipVtx* poly,
     i32 n,
     i32 clipLeft,
@@ -46,6 +52,6 @@ i32 ImagePolyClipRect(
     i32 clipBottom
 );
 
-i32 FillPolygon(ClipVtx* verts, i32 count, CDDSurface* surf, i16 color);
+b32 FillPolygon(ClipVtx* verts, i32 count, CDDSurface* surf, i16 color);
 
 #endif

@@ -14,6 +14,24 @@ globals	0x002846f0	ok	now s_palette, a static of the one function that uses it: 
 globals	0x00284af0	ok	now s_palette, a static of the one function that uses it: six loaders with a private table of 256 entries each (inferred: a file static would be shared)
 globals	0x00284ef0	ok	now s_palette, a static of the one function that uses it: six loaders with a private table of 256 entries each (inferred: a file static would be shared)
 globals	0x002852f0	ok	now s_palette, a static of the one function that uses it: six loaders with a private table of 256 entries each (inferred: a file static would be shared)
+globals	0x001efb10	not-a-global	a pooled literal, bare in the source now: the six constants of the unit (0, -pi/180, 16384, -16384, 0.5, -pi) stand in the order in which the functions use them
+globals	0x001efb14	not-a-global	a pooled literal, bare in the source now: the six constants of the unit (0, -pi/180, 16384, -16384, 0.5, -pi) stand in the order in which the functions use them
+globals	0x001efb20	not-a-global	a pooled literal too; still a named static const, because the census kind of the two rows is in config/retail/data.tsv, which another lane holds (proposals)
+globals	0x001efb24	not-a-global	a pooled literal too; still a named static const, because the census kind of the two rows is in config/retail/data.tsv, which another lane holds (proposals)
+globals	0x002856f0	ok	file static now: no other object refers to it. Zeroed and plain definitions alternate in retail, so the original wrote them all one way and the order says little about one name
+globals	0x002856f4	ok	file static now: no other object refers to it. Zeroed and plain definitions alternate in retail, so the original wrote them all one way and the order says little about one name
+globals	0x002856f8	ok	file static now: no other object refers to it. Zeroed and plain definitions alternate in retail, so the original wrote them all one way and the order says little about one name
+globals	0x002a16f8	ok	file static now: no other object refers to it. Zeroed and plain definitions alternate in retail, so the original wrote them all one way and the order says little about one name
+globals	0x002a16fc	ok	file static now: no other object refers to it. Zeroed and plain definitions alternate in retail, so the original wrote them all one way and the order says little about one name
+globals	0x002a1700	ok	file static now: no other object refers to it. Zeroed and plain definitions alternate in retail, so the original wrote them all one way and the order says little about one name
+globals	0x002a1708	ok	file static now: no other object refers to it. Zeroed and plain definitions alternate in retail, so the original wrote them all one way and the order says little about one name
+globals	0x002a21f8	ok	file static now: no other object refers to it. Zeroed and plain definitions alternate in retail, so the original wrote them all one way and the order says little about one name
+globals	0x002a2ce8	ok	file static now: no other object refers to it. Zeroed and plain definitions alternate in retail, so the original wrote them all one way and the order says little about one name
+globals	0x002a2cf0	ok	file static now: no other object refers to it. Zeroed and plain definitions alternate in retail, so the original wrote them all one way and the order says little about one name
+globals	0x002becf0	ok	file static now: no other object refers to it. Zeroed and plain definitions alternate in retail, so the original wrote them all one way and the order says little about one name
+globals	0x002becf4	ok	file static now: no other object refers to it. Zeroed and plain definitions alternate in retail, so the original wrote them all one way and the order says little about one name
+globals	0x002becf8	ok	file static now: no other object refers to it. Zeroed and plain definitions alternate in retail, so the original wrote them all one way and the order says little about one name
+globals	0x002becfc	ok	file static now: no other object refers to it. Zeroed and plain definitions alternate in retail, so the original wrote them all one way and the order says little about one name
 names	file:Blowfish.h	proven	lineage src-libs-cryptmgr-blowfish-h: the surviving header, word for word
 names	function:Blowfish_decipher	proven	surviving blowfish.cpp and the symbols of NOLF's and AVP2's CryptMgr.lib (?Blowfish_encipher@@YAXPAK0@Z)
 names	function:Blowfish_encipher	proven	surviving blowfish.cpp and the symbols of NOLF's and AVP2's CryptMgr.lib (?Blowfish_encipher@@YAXPAK0@Z)
@@ -68,6 +86,7 @@ names	method:FecEntry::PayloadLength	todo	deleted: our own accessors; the plain 
 names	method:FecEntry::Scramble	todo	deleted: our own accessors; the plain members compile to the same bytes or better ones
 names	struct:FecArchiveHeader	keep	the two records of the file
 names	struct:FecEntry	keep	the two records of the file
+names	file:DDrawPolyFill.h	todo	deleted: it only included RasterVtx.h
 names	file:CImage.h	keep	named for its class, which RTTI proves
 names	field:CImage::m_anchorX	keep	half the size: the centre, which the position names
 names	field:CImage::m_anchorY	keep	half the size: the centre, which the position names
@@ -148,6 +167,21 @@ names	struct:BmpFileImage	keep	the library's copy of the record; Monolith's two 
 names	struct:PcxHeader	keep	the library's copy of the record; Monolith's two surviving copies carry their library's prefix (DIB_, REZ_), so this one's is unknown
 names	struct:PcxRgb	keep	the library's copy of the record; Monolith's two surviving copies carry their library's prefix (DIB_, REZ_), so this one's is unknown
 names	union:BmpFileHeaderStamp	todo	deleted: the plain BITMAPFILEHEADER with strcpy on bfType, as the surviving CDib::Save8 writes it, gives the same bytes
+names	file:PolygonWinding.h	keep	the one enum of PolyIsConvexCW
+names	enum:PolygonWinding	keep	the sign of a cross product and no sign yet
+names	enumerator:PolygonWinding::POLYGON_WINDING_CLOCKWISE	keep	see the enum
+names	enumerator:PolygonWinding::POLYGON_WINDING_COUNTERCLOCKWISE	keep	see the enum
+names	enumerator:PolygonWinding::POLYGON_WINDING_UNSET	keep	see the enum
+names	file:WarpTextureBlit.h	todo	deleted: externs of data that one file uses; the constant went to RasterVtx.h
+names	enumerator:WARP_TEXTURE_FRACTION_BITS	rename:RASTER_FRACTION_BITS	applied: FillPolygon steps in the same 18.14 numbers and has no texture
+names	function:WarpIsPow2	rename:IsPowerOf2	applied
+names	global:g_warpColorkey	rename:s_texColorKey	applied
+names	global:g_warpTexBase	rename:s_texBase	applied
+names	global:g_warpU	rename:s_texU	applied
+names	global:g_warpUMask	rename:s_texVMask	applied: the loop masks V with it, to the bits above the width
+names	global:g_warpUStep	rename:s_texUStep	applied
+names	global:g_warpV	rename:s_texV	applied
+names	global:g_warpVStep	rename:s_texVStep	applied
 names	file:BitArrayWord.h	todo	delete with its enum once BitSet.h has the surviving header's UB and UPB (proposals)
 names	enumerator:BITARRAY_BIT_MASK	todo	delete: the surviving ztools.h writes n & 31 (proposals)
 names	enumerator:BITARRAY_WORD_BITS	rename:UPB	surviving ztools.h: const int UB = 8*sizeof(unsigned), UPB = 8*sizeof(unsigned *). Cross-file: BitSet.h and src/ZTools use it (proposals)
@@ -177,6 +211,9 @@ names	global:s_palBmp@FileImage.cpp	rename:s_palette	applied: a static of its on
 names	global:s_palPcx@FileImage.cpp	rename:s_palette	applied: a static of its one function
 names	global:s_palPcxData@FileImage.cpp	rename:s_palette	applied: a static of its one function
 names	global:s_palPidData@FileImage.cpp	rename:s_palette	applied: a static of its one function
+names	file:ImagePolyClip.cpp	keep	the polygon clipper and its two rasterizers; one object of DDrawMgr.lib behind FileImage.cpp. In no build of Claw or Get Medieval
+names	function:PolyIsConvexCW@ImagePolyClip.cpp	keep	says what it does; no caller in retail
+names	global:s_degToRadNeg@ImagePolyClip.cpp	todo	deleted: a pooled literal
 names	file:BitArray.cpp	todo	move to src/ZTools: one object of the zTools library, zBitSet's extend, operator+= and realloc; the library's own file name is unknown (proposals)
 names	file:BitArrayStream.cpp	todo	move to src/ZTools: one object of the zTools library, zBitSet's two stream operators; the library's own file name is unknown (proposals)
 names	file:DebugTiming.cpp	todo	move to src/Wap32: the object arrives inside the span of the archive that holds GameWnd and GameApp (config/link_archives.tsv, anon07); the file name is ours (proposals)
@@ -348,6 +385,63 @@ constants	value:c:FileImage.cpp@S@CDDSurface@F@SaveRle16#*C#*$@S@CFileImagePal#I
 constants	value:c:FileImage.cpp@S@CDDSurface@F@SaveRle16#*C#*$@S@CFileImagePal#I#@line/via:*[0]	count/size	three bytes a pixel, one or three apart
 constants	value:c:FileImage.cpp@S@CDDSurface@F@SaveRle16#*C#*$@S@CFileImagePal#I#@src/via:+=	arithmetic	the next 16-bit pixel
 constants	value:c:FileImage.cpp@S@CDDSurface@F@SaveTga#*1C#*$@S@CFileImagePal#I#@mode	keep	boolean, b32 true/false now
+constants	call:c:@F@ImagePolyClipRect#*$@S@ClipVtx#I#I#I#I#I#:argument:2	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+constants	extent:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@mtx	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+constants	extent:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@prod	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+constants	extent:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@sq	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+constants	index:c:@g_rasterEvenClipPassBuffer/via:-[1]	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+constants	index:c:@g_rasterOddClipPassBuffer/via:-[1]	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+constants	index:c:ImagePolyClip.cpp@F@FillPolygon#*$@S@ClipVtx#I#*$@S@CDDSurface#S#@verts/via:-[1]	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+constants	index:c:ImagePolyClip.cpp@F@ImagePolyClipRect#*$@S@ClipVtx#I#I#I#I#I#@poly/via:-[1]	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+constants	index:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@mtx	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+constants	index:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@pivot	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+constants	index:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@prod	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+constants	index:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@sq	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+constants	index:c:ImagePolyClip.cpp@F@PolyIsConvexCW#*$@S@ClipVtx#I#@verts/via:%[0]/+[1]	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+constants	index:c:ImagePolyClip.cpp@F@ProjectWallQuad#*$@S@CDDSurface#I#I#I#I#I#S#$@S@tagRECT#@wall	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+constants	index:c:ImagePolyClip.cpp@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#@verts/via:-[1]	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+constants	index:c:ImagePolyClip.cpp@F@WarpTextureBlit#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#@va/via:-[1]	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+constants	nodest:ImagePolyClip.cpp:ImageRotateBlit(i32, i32, i32 *, CDDSurface *, CDDSurface *, float, float, i32, i32):trivial-function-literal	arithmetic	bits of an int, zero tests and the loop over them
+constants	nodest:ImagePolyClip.cpp:WarpIsPow2(i32):trivial-function-literal	arithmetic	bits of an int, zero tests and the loop over them
+constants	nodest:ImagePolyClip.cpp:WarpTextureBlit(ClipVtx *, i32, CDDSurface *, CDDSurface *, i32, i32):comparison-or-bound	arithmetic	bits of an int, zero tests and the loop over them
+constants	nodest:ImagePolyClip.cpp:WarpTextureBlit(ClipVtx *, i32, CDDSurface *, CDDSurface *, i32, i32):trivial-function-literal	arithmetic	bits of an int, zero tests and the loop over them
+constants	operand(&):c:ImagePolyClip.cpp@F@WarpIsPow2#I#@x	arithmetic	lowest bit
+constants	operand(<):c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@k	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+constants	operand(<):c:ImagePolyClip.cpp@F@ProjectWallQuad#*$@S@CDDSurface#I#I#I#I#I#S#$@S@tagRECT#@i	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+constants	operand(<):c:ImagePolyClip.cpp@F@ProjectWallQuad#*$@S@CDDSurface#I#I#I#I#I#S#$@S@tagRECT#@j	count/size	the four corners of a quad, the vertex before the first, and the sides of a rectangle
+constants	return:c:@F@FillPolygon#*$@S@ClipVtx#I#*$@S@CDDSurface#S#	keep	boolean, b32 true/false now
+constants	return:c:@F@ImagePolyClipRect#*$@S@ClipVtx#I#I#I#I#I#	keep	boolean, b32 true/false now
+constants	return:c:@F@PolyIsConvexCW#*$@S@ClipVtx#I#	keep	boolean, b32 true/false now
+constants	return:c:@F@ProjectWallQuad#*$@S@CDDSurface#I#I#I#I#I#S#$@S@tagRECT#	keep	boolean, b32 true/false now
+constants	return:c:@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#	keep	boolean, b32 true/false now
+constants	return:c:@F@WarpTextureBlit#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#	keep	boolean, b32 true/false now
+constants	unparsed:ImagePolyClip.cpp	arithmetic	two bytes a pixel in the inline assembly
+constants	value:c:@F@ImagePolyClipRect#*$@S@ClipVtx#I#I#I#I#I#	keep	boolean result, tested with ! now
+constants	value:c:@F@WarpIsPow2#I#	keep	boolean result, tested with ! now
+constants	value:c:@g_rasterVtxCount	keep	zero before use; a colour key of 0 has its own loop
+constants	value:c:@g_warpColorkey	keep	zero before use; a colour key of 0 has its own loop
+constants	value:c:@g_warpU	keep	zero before use; a colour key of 0 has its own loop
+constants	value:c:@g_warpUMask	keep	zero before use; a colour key of 0 has its own loop
+constants	value:c:@g_warpUMask/via:<<[0]/<<[0]/+[1]	arithmetic	width - 1: 0x3ffff is -1 in the 18 bits that the shift leaves, and both compile to the same code
+constants	value:c:@g_warpUStep	keep	zero before use; a colour key of 0 has its own loop
+constants	value:c:@g_warpV	keep	zero before use; a colour key of 0 has its own loop
+constants	value:c:@g_warpVStep	keep	zero before use; a colour key of 0 has its own loop
+constants	value:c:ImagePolyClip.cpp@F@FillPolygon#*$@S@ClipVtx#I#*$@S@CDDSurface#S#@maxYi/via:UNARY_OPERATOR	named	RASTER_ROW_COUNT + 1, and -1 for the row before the first: the ends of an empty range
+constants	value:c:ImagePolyClip.cpp@F@FillPolygon#*$@S@ClipVtx#I#*$@S@CDDSurface#S#@minYi	named	RASTER_ROW_COUNT + 1, and -1 for the row before the first: the ends of an empty range
+constants	value:c:ImagePolyClip.cpp@F@ImagePolyClipRect#*$@S@ClipVtx#I#I#I#I#I#@n1	keep	nothing left of the polygon
+constants	value:c:ImagePolyClip.cpp@F@ImagePolyClipRect#*$@S@ClipVtx#I#I#I#I#I#@n2	keep	nothing left of the polygon
+constants	value:c:ImagePolyClip.cpp@F@ImagePolyClipRect#*$@S@ClipVtx#I#I#I#I#I#@n3	keep	nothing left of the polygon
+constants	value:c:ImagePolyClip.cpp@F@ImagePolyClipRect#*$@S@ClipVtx#I#I#I#I#I#@n4	keep	nothing left of the polygon
+constants	value:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@cx/via:>>[1]	arithmetic	half the size
+constants	value:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDDSurface#S1_#f#f#I#I#@cy/via:>>[1]	arithmetic	half the size
+constants	value:c:ImagePolyClip.cpp@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#@clipLeft/via:UNARY_OPERATOR	named	RASTER_CLIP_NONE
+constants	value:c:ImagePolyClip.cpp@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#@n	keep	nothing left of the polygon
+constants	value:c:ImagePolyClip.cpp@F@WarpIsPow2#I#@c	arithmetic	count of set bits and the bit itself
+constants	value:c:ImagePolyClip.cpp@F@WarpIsPow2#I#@i	arithmetic	count of set bits and the bit itself
+constants	value:c:ImagePolyClip.cpp@F@WarpTextureBlit#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#@m	arithmetic	count of set bits and the bit itself
+constants	value:c:ImagePolyClip.cpp@F@WarpTextureBlit#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#@maxY/via:UNARY_OPERATOR	named	RASTER_ROW_COUNT + 1, and -1 for the row before the first: the ends of an empty range
+constants	value:c:ImagePolyClip.cpp@F@WarpTextureBlit#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#@minY	named	RASTER_ROW_COUNT + 1, and -1 for the row before the first: the ends of an empty range
+constants	value:c:ImagePolyClip.cpp@F@WarpTextureBlit#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#@mode	keep	boolean, b32 useColorKey now
 constants	call:c:@S@zBitSet@F@realloc#i#:argument:1/via:+[1]	arithmetic	room for bit idx is idx + 1 bits
 constants	nodest:BitArray.cpp:extend(u32):trivial-function-literal	arithmetic	one bit shifted to its place
 constants	return:c:@S@zBitSet@F@realloc#i#	keep	int 1 or 0 as the surviving declaration int realloc(unsigned) has it

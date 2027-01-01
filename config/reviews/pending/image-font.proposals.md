@@ -82,3 +82,26 @@
 - Still open from the status bar lane: `CImage::SetShadeMode` and
   `SetShadeTable` as members. The two bodies are in `Image/CImageShade.h`;
   sixteen calls in `SBI_WellGoo.cpp` and `SBI_WarlordHead.cpp` change with it.
+
+## ImagePolyClip
+
+- `ProjectWallQuad` draws a line of a given thickness, clipped to a rectangle:
+  `DrawThickLine`, in `DDrawMgr/WallProject.h` and one call in `DIRSURF.cpp`.
+  `CDDSurface::DecodeThunk`, which only passes its arguments on, is
+  `CDDSurface::DrawLine`; its `halfWidth` is the whole width (the function
+  halves it).
+- `RotateRasterize` clips a textured polygon to a rectangle and draws it:
+  `DrawClippedPolygon`, with one call in `DIRSURF.cpp`, where the four `-1` are
+  `RASTER_CLIP_NONE` (`Image/RasterVtx.h`).
+- The `i32 mode` of `ImageRotateBlit`, `RotateBlit`, `ScaleBlit`,
+  `RotateScaleBlit` and `StretchBlit` is `b32 useColorKey`: 0 copies every
+  pixel, any other value leaves out the pixels of `colorkey`.
+- **The last two constants of `ProjectWallQuad` are literals.** In
+  `config/retail/data.tsv` give the rows `0x1efb10`, `0x1efb14`, `0x1efb20` and
+  `0x1efb24` the kind `fppool` (the file is the menus-options lane's), then
+  delete `s_half` and `s_negativePi` and write `width * DATA_COMPGEN(0x001efb20,
+  0.5f)` and `- DATA_COMPGEN(0x001efb24, -3.1415927f)`, which is `+ pi`: VC5
+  pools the addend negated. Built that way in this lane:
+  `ProjectWallQuad` 91.27 against 84.12 with the two named constants, every
+  other function unchanged, and the compiler's pool is retail's, constant for
+  constant. The pins can go when the function is exact.
