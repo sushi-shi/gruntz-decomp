@@ -118,10 +118,14 @@ def score_weights(cur: dict, ledger: dict, sizes: dict,
     return tot
 
 
-def render_block(mods: dict, started_fzw: float, eng: dict, tot: dict) -> str:
+def render_block(mods: dict, started_fzw: float, started_code: int,
+                 eng: dict, tot: dict) -> str:
     """The README score block (between the markers): everything at MAX, plus
-    one CUR/MAX/HIST line."""
-    tot_fn, tot_code = eng["real_fn"], eng["real_code"]
+    one CUR/MAX/HIST line. Every weight is the report's own size of a function
+    (`scores.function_sizes`), and so is the total, to which only what has no
+    unit yet adds its size in the Model."""
+    tot_fn = eng["real_fn"]
+    tot_code = started_code + eng["unmatched_code"]
 
     rows = []
     for mod in sorted(mods, key=lambda k: -mods[k]["tf"]):

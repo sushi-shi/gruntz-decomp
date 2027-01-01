@@ -291,14 +291,14 @@ def refresh_readme_block(report=None) -> bool:
     from gruntz.verify.universe import engine_universe, target_rvas
     doc, cur, base, fp, _stale, rvas = load_state(report)
     umeas = scores.unit_measures(doc)
-    mods, started_fzw, _started_code = rm.collect_modules(umeas)
+    mods, started_fzw, started_code = rm.collect_modules(umeas)
     model = resolve()
-    sizes = {(b.unit, b.name): b.size for b in model.functions
-             if b.name and b.size}
+    sizes = scores.function_sizes(doc)
     ledger, *_ = bank_rows(cur, base, fp, rvas)
     tot = rm.score_weights(cur, ledger, sizes, mods, rm.unit_modules(),
                            target_rvas(model))
-    block = rm.render_block(mods, started_fzw, engine_universe(model), tot)
+    block = rm.render_block(mods, started_fzw, started_code,
+                            engine_universe(model), tot)
     return rm.write_block(block)
 
 
@@ -531,8 +531,7 @@ def cmd_bank(argv) -> int:
     mods, started_fzw, started_code = rm.collect_modules(umeas)
     from gruntz.model import resolve
     model = resolve()
-    sizes = {(b.unit, b.name): b.size for b in model.functions
-             if b.name and b.unit}
+    sizes = scores.function_sizes(doc)
     from gruntz.verify.universe import engine_universe, target_rvas
     eng = engine_universe(model)
 
@@ -565,7 +564,7 @@ def cmd_bank(argv) -> int:
         banked = bl.load()
         tot = rm.score_weights(cur, banked, sizes, mods, rm.unit_modules(),
                                target_rvas(model))
-        block = rm.render_block(mods, started_fzw, eng, tot)
+        block = rm.render_block(mods, started_fzw, started_code, eng, tot)
         changed_r = rm.write_block(block)
         print(f"README score block "
               f"{'UPDATED' if changed_r else 'unchanged'} "

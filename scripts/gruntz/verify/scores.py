@@ -145,6 +145,12 @@ def unit_measures(doc: dict) -> dict[str, dict]:
             for u in doc.get("units", [])}
 
 
+def function_sizes(doc: dict) -> dict[tuple[str, str], int]:
+    """{(unit, mangled): bytes}, the sizes the report weighs its scores by."""
+    return {(u.get("name", "").split("/")[-1], f["name"]): int(f.get("size") or 0)
+            for u in doc.get("units", []) for f in u.get("functions", [])}
+
+
 def hard_failures(doc: dict) -> list[str]:
     """Report defects that must NEVER pass a gate.
 
