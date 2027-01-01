@@ -186,8 +186,8 @@ i32 CRollingBall::Idle() {
             anim->SetImageSetByName("LEVEL_ROLLINGBALL_EXPLOSION");
             SwitchAnimationByName("LEVEL_ROLLINGBALLEXPLOSION", 0);
             CMapMgr* map = g_gameReg->GetMapMgr();
-            i32 tileY = m_object->m_screenY >> TILE_SHIFT_PX;
-            i32 tileX = m_object->m_screenX >> TILE_SHIFT_PX;
+            i32 tileY = GetTileY();
+            i32 tileX = GetTileX();
             if (static_cast<u32>(tileX) < map->m_width && static_cast<u32>(tileY) < map->m_height) {
                 map->CellFlagsAtUnchecked(tileX, tileY) &= 0xefffffff;
             }
@@ -282,8 +282,8 @@ i32 CRollingBall::Idle() {
                     m_speed = 16.0 / static_cast<double>(timePerTile);
 
                     CMapMgr* grid = g_gameReg->GetMapMgr();
-                    i32 ballTileY = m_object->m_screenY >> TILE_SHIFT_PX;
-                    i32 ballTileX = m_object->m_screenX >> TILE_SHIFT_PX;
+                    i32 ballTileY = GetTileY();
+                    i32 ballTileX = GetTileX();
                     i32 tileId;
                     if (static_cast<u32>(ballTileX) < grid->m_width
                         && static_cast<u32>(ballTileY) < grid->m_height) {

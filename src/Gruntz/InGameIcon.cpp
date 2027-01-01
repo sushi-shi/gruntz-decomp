@@ -352,11 +352,7 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         return;
     }
 
-    g_gameReg->GetMapMgr()->SetObjectIdAt(
-        ScreenPos(m_object).m_x >> TILE_SHIFT_PX,
-        ScreenPos(m_object).m_y >> TILE_SHIFT_PX,
-        m_object->GetObjectId()
-    );
+    g_gameReg->GetMapMgr()->SetObjectIdAt(GetTileX(), GetTileY(), m_object->GetObjectId());
     m_object->Show();
 }
 
@@ -464,7 +460,7 @@ CToyPeek::CToyPeek(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
 
 RVA(0x00098340, 0x71)
 i32 CToyPeek::Idle() {
-    i32 tileX = m_object->m_screenX >> TILE_SHIFT_PX;
+    i32 tileX = GetTileX();
     i32 tileY = (m_object->m_screenY + TOY_PEEK_RISE_PX) >> TILE_SHIFT_PX;
     if (!m_countdownTiming.Expired() && g_gameReg->GetMapMgr()->ObjectIdAt(tileX, tileY) != 0) {
         return 0;
@@ -487,11 +483,11 @@ i32 CInGameIcon::Idle() {
     PickupType pickupType = GetPickupType();
     if (pickupType == PICKUP_TOYBOX) {
         CMapMgr* tileGrid = g_gameReg->GetMapMgr();
-        i32 tileY = m_object->m_screenY >> TILE_SHIFT_PX;
-        i32 tileX = m_object->m_screenX >> TILE_SHIFT_PX;
-        i32 cellFlags = tileGrid->CellFlagsAt(tileX, tileY);
+        Coord tile;
+        GetScreenTile(&tile);
+        i32 cellFlags = tileGrid->CellFlagsAt(tile.m_x, tile.m_y);
         if ((cellFlags & BRICKZ_BLOCKED_MASK) != 0 || (cellFlags & IDX(CELL_FLAG_DEATH)) != 0) {
-            g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
+            g_gameReg->GetMapMgr()->SetObjectIdAt(tile.m_x, tile.m_y, 0);
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         }
     } else if ((pickupType == PICKUP_WAND || pickupType == PICKUP_SCROLL)
@@ -601,11 +597,7 @@ i32 CInGameIcon::WaitingToRespawn() {
             }
             g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
         }
-        g_gameReg->GetMapMgr()->SetObjectIdAt(
-            m_object->m_screenX >> TILE_SHIFT_PX,
-            m_object->m_screenY >> TILE_SHIFT_PX,
-            m_object->GetObjectId()
-        );
+        g_gameReg->GetMapMgr()->SetObjectIdAt(GetTileX(), GetTileY(), m_object->GetObjectId());
     }
     return 0;
 }
