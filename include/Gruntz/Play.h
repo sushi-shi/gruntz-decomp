@@ -90,7 +90,7 @@ protected:
     void DrawCustomLevelBanner();
 
 public:
-    void DrawDebugStatsFull();
+    void DisplayDebugInfo();
 
     CPlay();
     virtual ~CPlay() OVERRIDE;
@@ -99,35 +99,35 @@ public:
     virtual i32 GetType() OVERRIDE {
         return GAMESTATE_PLAY;
     }
-    virtual i32 OnUpdate() OVERRIDE;
+    virtual b32 OnUpdate() OVERRIDE;
 
-    virtual i32 Init(CGruntzMgr*, i32, i32) OVERRIDE;
+    virtual b32 Init(CGruntzMgr*, i32, i32) OVERRIDE;
 
     virtual void Term() OVERRIDE;
 
-    virtual i32 OnRebuild() OVERRIDE;
+    virtual b32 OnRebuild() OVERRIDE;
 
-    virtual i32 OnRestore() OVERRIDE;
-    virtual i32 OnEnter(i32 previousState) OVERRIDE;
-    virtual i32 OnExit(i32 nextState) OVERRIDE;
-    virtual i32 OnChar(i32 charCode, long keyData) OVERRIDE;
-    virtual i32 OnKeyDown(i32 virtualKey, long keyData) OVERRIDE;
-    virtual i32 OnKeyUp(i32 virtualKey, long keyData) OVERRIDE;
-    virtual i32 OnLButtonDown(u16 keyFlags, i32 x, i32 y) OVERRIDE;
-    virtual i32 OnLButtonUp(u16 keyFlags, i32 x, i32 y) OVERRIDE;
-    virtual i32 OnLButtonDblClick(u16 keyFlags, i32 x, i32 y) OVERRIDE;
-    virtual i32 OnRButtonDown(u16 keyFlags, i32 x, i32 y) OVERRIDE;
-    virtual i32 OnRButtonUp(u16 keyFlags, i32 x, i32 y) OVERRIDE;
-    virtual i32 OnRButtonDblClick(u16 keyFlags, i32 x, i32 y) OVERRIDE;
+    virtual b32 OnRestore() OVERRIDE;
+    virtual b32 OnEnter(i32 previousState) OVERRIDE;
+    virtual b32 OnExit(i32 nextState) OVERRIDE;
+    virtual b32 OnChar(i32 charCode, long keyData) OVERRIDE;
+    virtual b32 OnKeyDown(i32 virtualKey, long keyData) OVERRIDE;
+    virtual b32 OnKeyUp(i32 virtualKey, long keyData) OVERRIDE;
+    virtual b32 OnLButtonDown(u16 keyFlags, i32 x, i32 y) OVERRIDE;
+    virtual b32 OnLButtonUp(u16 keyFlags, i32 x, i32 y) OVERRIDE;
+    virtual b32 OnLButtonDblClick(u16 keyFlags, i32 x, i32 y) OVERRIDE;
+    virtual b32 OnRButtonDown(u16 keyFlags, i32 x, i32 y) OVERRIDE;
+    virtual b32 OnRButtonUp(u16 keyFlags, i32 x, i32 y) OVERRIDE;
+    virtual b32 OnRButtonDblClick(u16 keyFlags, i32 x, i32 y) OVERRIDE;
     RVA(0x0008c970, 0x1c)
-    virtual i32 OnMouseMove(u16 keyFlags, i32 cursorX, i32 cursorY) OVERRIDE {
+    virtual b32 OnMouseMove(u16 keyFlags, i32 cursorX, i32 cursorY) OVERRIDE {
         m_cursorX = cursorX;
         m_cursorY = cursorY;
-        return 1;
+        return true;
     }
-    virtual i32 OnNextLevel() OVERRIDE;
-    virtual i32 Pause() OVERRIDE;
-    virtual i32 UnPause() OVERRIDE;
+    virtual b32 OnNextLevel() OVERRIDE;
+    virtual b32 Pause() OVERRIDE;
+    virtual b32 UnPause() OVERRIDE;
 
     RVA(0x0008c930, 0x3)
     virtual i32 UnusedPlayQuery() {
@@ -140,25 +140,25 @@ public:
 
     virtual i32 CountObjectsByCategory(WwdObjectType category);
 
-    virtual i32 SetRezDirs();
+    virtual b32 SetRezDirs();
 
-    virtual i32 SetLevel(i32 level, i32 unused);
+    virtual b32 SetLevel(i32 level, i32 unused);
 
-    virtual i32 HandleDragMove(i32 keyFlags, i32 x, i32 y);
+    virtual b32 HandleDragMove(i32 keyFlags, i32 x, i32 y);
     virtual void UnloadLevel();
     virtual void ClearLevelState();
     virtual void ModeCleanup();
 
-    virtual i32 DrawStateMessage();
+    virtual b32 DrawStateMessage();
 
     virtual void OnSharedAssetDirectoriesResolved();
 
-    virtual void DrawChatMessages(HDC dc);
+    virtual void DisplayChatMessages(HDC dc);
 
     virtual void UpdateGameplayInput();
 
     virtual void UpdateWorldFrame();
-    virtual i32 UpdateWorldFixedSteps();
+    virtual i32 UpdateLogic();
 
 protected:
     virtual i32 LoadMusic(i32);
@@ -192,7 +192,7 @@ public:
     inline void FreeStartMarkers();
     inline void FreePlacedObjectCells(i32 group);
 
-    i32 RestoreCursorSaveUnder();
+    b32 RestoreCursorSaveUnder();
 
     void DrawMessageText(
         i32 messageId,
@@ -205,72 +205,72 @@ public:
         RECT* bounds
     );
 
-    i32 ShowHelpMessage(i32 messageId);
+    b32 ShowHelpMessage(i32 messageId);
 
     void DrawMessageFrame(i32 index, b32 useFront);
 
     void DrawSaveMessage(i32 messageId);
     i32 LoadGruntz(CMulti* multiplayerSession);
 
-    i32 StepViewportResize();
+    b32 StepViewportResize();
     i32 GetMidi();
     inline void UpdateAmbientMusic();
     inline void DrawVisibleWorld();
     inline void DrawWorldView();
     void StepScroll();
-    i32 DoBlackScreen(b32 active);
-    i32 SetTinyViewportCurse(b32 active);
-    i32 DoScreenShake(b32 active);
-    i32 DoRandomColors(b32 active);
+    b32 DoBlackScreen(b32 active);
+    b32 SetTinyViewportCurse(b32 active);
+    b32 DoScreenShake(b32 active);
+    b32 DoRandomColors(b32 active);
 
-    i32 ShrinkView(i32 step);
-    i32 EnlargeView(i32 step);
-    i32 DrawDarknessView();
+    b32 ShrinkView(i32 step);
+    b32 EnlargeView(i32 step);
+    b32 DrawDarknessView();
 
-    i32 ResetViewport();
+    b32 ResetViewport();
 
     void StartCurseMidi();
     void StopCurseMidi();
 
-    i32 ProfileDeltaFrame();
-    i32 ProfileInputFrame();
+    b32 ProfileDeltaFrame();
+    b32 ProfileInputFrame();
 
     void DrawDebugStats();
 
-    i32 LoadCursorAnimation(
+    b32 LoadCursorAnimation(
         const char* spriteKey,
         i32 initialFrame,
         b32 animate,
         i32 frameDelayMs,
         b32 tintForPlayer
     );
-    i32 AdvanceCursorAnimation(i32 elapsedMs);
-    i32 SetCameraPosition(i32 worldX, i32 worldY);
+    b32 AdvanceCursorAnimation(i32 elapsedMs);
+    b32 SetCameraPosition(i32 worldX, i32 worldY);
 
-    i32 OnStatusBarDockChanged(StatusBarDock dock, StatusBarDock unused);
+    b32 OnStatusBarDockChanged(StatusBarDock dock, StatusBarDock unused);
 
     b32 AddGruntz();
-    i32 ValidateLevelTiles();
+    b32 AddObjects();
 
-    i32 UpdateProgressBar(b32 final);
-    i32 DiscardQueuedInput();
+    b32 UpdateProgressBar(b32 final);
+    b32 DiscardQueuedInput();
 
 protected:
     i32 LoadLevelAnis(i32 force);
 
 public:
-    i32 DrawLevelInfoText();
+    b32 DrawLevelInfoText();
 
-    i32 InitProgressBar();
+    b32 InitProgressBar();
 
-    i32 ForwardReady();
+    b32 ForwardReady();
     void ResetRightClickState();
 
-    i32 PrepareReturnToMenu();
+    b32 PrepareReturnToMenu();
 
-    i32 SelectCursor(i32 cursorId);
+    b32 SelectCursor(i32 cursorId);
 
-    i32 ExecuteCommand(
+    b32 ExecuteCommand(
         u8 playerIndex,
         u8 unitIndex,
         u8 commandKind,
@@ -281,18 +281,18 @@ public:
     );
     i32 Flip();
 
-    i32 CloseLevelOverlay(i32 unused);
+    b32 CloseLevelOverlay(i32 unused);
     i32 ClearPlacedObjects();
-    i32 ResetCursor();
+    b32 ResetCursor();
 
-    i32 SetDefeatCountdown(b32 active, i32 durationMs);
+    b32 SetDefeatCountdown(b32 active, i32 durationMs);
     inline void CancelDefeatCountdown();
-    i32 CanQuickSave();
-    i32 FinishSelectionDrag();
+    b32 CanQuickSave();
+    b32 FinishSelectionDrag();
 
-    i32 DrawWorldPresent();
+    b32 DrawWorldPresent();
 
-    i32 OpenLevelOverlay(b32 showQuitConfirmation);
+    b32 OpenLevelOverlay(b32 showQuitConfirmation);
 
 protected:
     i32 LoadLevelTiles(i32 force);
@@ -310,12 +310,12 @@ protected:
     i32 LoadGruntzAnis(CMulti* multiplayerSession);
 
 public:
-    i32 EnterMode(GameStateId mode);
-    i32 StartLevelPlay();
+    b32 EnterMode(GameStateId previousState);
+    b32 StartLevelPlay();
 
-    i32 FindStartPointAt(i32 x, i32 y, i32* outX, i32* outY);
+    b32 FindStartPointAt(i32 x, i32 y, i32* outX, i32* outY);
 
-    i32 AddLevelGruntz();
+    b32 AddEnemyGruntz();
 
 protected:
     i32 SetSoundDelays();
@@ -323,13 +323,13 @@ protected:
 public:
     i32 UnloadGruntz(CMulti* multiplayerSession);
 
-    i32 LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAssetGroups);
+    b32 LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAssetGroups);
 
-    i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
+    b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
 
     i32 SerializeHeader(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
-    i32 Save(CArchiver* ar);
-    i32 Load(CArchiver* ar);
+    b32 Save(CArchiver* ar);
+    b32 Load(CArchiver* ar);
 
     // @identity-TODO: only CString construction/destruction identifies this member;
     // the following unaccessed word preserves m_returnToMenuOnComplete's retail offset.
@@ -434,13 +434,13 @@ public:
     i32 m_focusPlayerIndex;
     MidiSequence* m_savedMusicSequence;
 
-    i32 SaveUnderAndDrawCursor(CVirtPage* page);
-    i32 SetCursor(i32 cursorId, b32 targetValid);
-    i32 LoadScrollSpeedOptions();
+    b32 SaveUnderAndDrawCursor(CVirtPage* page);
+    b32 SetCursor(i32 cursorId, b32 targetValid);
+    b32 LoadScrollSpeedOptions();
     i32 LoadGrunt(i32 gruntType, i32 loadAssets, i32 showLoadingText, CMulti* multiplayerSession);
 
-    i32 BuildRockAndCoveredPowerupLogics();
-    i32 RandomizePlayerAssignments();
+    b32 BuildRockAndCoveredPowerupLogics();
+    b32 RandomizePlayerAssignments();
 };
 
 ColorTint FindAvailablePlayerColor();
@@ -451,11 +451,8 @@ void ResetPlayerColorAvailability();
 extern GruntDeathType g_areaPitDeath;
 
 extern b32 g_skipNextRestoreMessage;
-extern i32 g_deactivateProfileMs;
-extern i32 g_flipProfileMs;
 extern b32 g_playerColorAvailable[TINT_COUNT];
 
-extern i32 g_lastLevelNum;
 extern GruntDeathType g_nHazardDeath;
 GZ_ENUM_CONST_BEGIN(SecretLevel)
     SECRET_LEVEL_OFFSET = 100
