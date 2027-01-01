@@ -17,6 +17,7 @@ Start with the root [README](../README.md) for setup and the build loop.
 - [Cleanup lanes and review lists](cleanup/README.md): the globals, names and bare-number lists, how a worker takes rows and records verdicts; [the brief of one lane](cleanup/lane-brief.md); [constant review](cleanup/constant-review.md).
 - [Const-cast contracts](cleanup/const-casts/README.md): every remaining cast, the declarations that require it, provenance, and GitHub comparisons.
 - [Reinterpret-cast contracts](cleanup/reinterpret-casts/README.md): pointer, record, callback and SDK boundaries, including repaired sites.
+- [Bugs in the original game](bugs.md): the mistakes the source keeps on purpose, as a player or a level maker meets them.
 - [clangd](tooling/clangd.md) and [runtime DLLs](vc5/runtime-dlls.md).
 
 - [Other builds as evidence](oracles/README.md) and [Monolith's games and what they share](research/monolith-games.md).

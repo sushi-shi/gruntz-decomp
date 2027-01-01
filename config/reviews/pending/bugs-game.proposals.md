@@ -128,6 +128,20 @@ statement is retail's. This list holds the rest.
   view drifts. Retail bug, or meant.
 - `ExistProcess` (Utils.cpp): the snapshot stays open when the process is found. The program ends
   right after that.
+- `STEP_AXIS` (MotionMacros.h): the highest speed is held only in the positive direction. Nobody sets
+  `m_maxVelocity`, so it stays at its huge first value and this is never seen.
+- `CellKey` (TriggerMgr.h): `tileX * 0x100 + tileY` gives two tiles the same key in a level of more
+  than 256 rows. Retail bug, or meant: no level of the game is that high.
 
 ## 3. Statements of exact functions that look like a fault of ours
+No statement of a function at 100 looks wrong because of us: instructions, constants and targets
+are retail's. What looks wrong are names:
 
+- `TILEKIND_REVEALED_POWERUP`, `CELL_FLAG_REVEALED_POWERUP`: the tile is a hole. A grunt on it dies
+  `DEATH_HOLE` (GruntBehavior.cpp), an object that falls on it vanishes (Projectile.cpp), the flag
+  stands together with `CELL_FLAG_DEATH`, and it is what a grunt with a shovel may cross. The remark
+  in `CDroppedObject::Dropping` therefore says "hole".
+
+Two remarks that stood in the source before this pass are in functions below 100:
+`CCompConAI::UpdateAllGruntz` and `CPlay::LoadScrollSpeedOptions`. Both statements are
+retail's by their bytes, so the remarks were left.
