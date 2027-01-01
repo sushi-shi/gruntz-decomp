@@ -104,13 +104,6 @@ RVA_DYNINIT(0x0003d230, 0x17, NW)
 RVA_DYNINIT(0x0003d260, 0x5, None)
 RVA_DYNINIT(0x0003d280, 0x1a, None)
 
-inline CDynamic* ObjectOrNull(CDynamic* object) {
-    if (object == NULL) {
-        return NULL;
-    }
-    return object;
-}
-
 inline void SetPlayerOf(CDynamic* object, i32 player) {
     if (object != NULL) {
         object->SetSmarts(player);
@@ -1572,7 +1565,7 @@ CFortressFlag::CFortressFlag(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     SwitchAnimationByName("GAME_CYCLE100", 0);
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_NO_HIT_ALWAYS_ACTIVE);
-    i32 idx = IDX(g_gameReg->m_players[ObjectOrNull(m_object)->m_smarts].m_color);
+    i32 idx = IDX(g_gameReg->m_players[GetOwnObject()->m_smarts].m_color);
     CShadeTable* sel = g_gameReg->GruntPalettes()->GetShadeTable(idx, 0);
     m_object->SetDrawFill(SHADE_PAL_16, sel);
 }

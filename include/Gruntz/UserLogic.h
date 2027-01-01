@@ -103,6 +103,13 @@ public:
         return m_object;
     }
 
+    CSprite* GetOwnObject() const {
+        if (m_object == NULL) {
+            return NULL;
+        }
+        return m_object;
+    }
+
     RVA(0x00029a50, 0x15)
     void GetScreenPos(Coord* out) {
         POINT pos;

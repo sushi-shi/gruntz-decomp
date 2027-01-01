@@ -64,13 +64,12 @@ i32 Explosion(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CExplosion)
 }
 
-// @early-stop
 RVA(0x00046ad0, 0x15e)
 CParticlez::CParticlez(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
     m_object->SetSortKey(SORTKEY_ACTOR_BEHIND);
-    m_object->m_dirty.Validate();
+    GetOwnObject()->m_dirty.Validate();
 }
 
 RVA_DYNINIT(0x00046c90, 0xa, CParticlez::m_stateMap)
@@ -98,14 +97,13 @@ i32 CParticlez::Idle() {
     return 0;
 }
 
-// @early-stop
 RVA(0x000470e0, 0x16b)
 CExplosion::CExplosion(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetImageSetByName("GAME_EXPLOSION");
     SET_ANIMATION_ACT("A");
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
     m_object->SetSortKey(SORTKEY_OVERLAY);
-    m_object->m_dirty.Validate();
+    GetOwnObject()->m_dirty.Validate();
 }
 
 RVA_DYNINIT(0x000472b0, 0xa, CExplosion::m_stateMap)
