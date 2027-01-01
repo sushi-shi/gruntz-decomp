@@ -8,7 +8,8 @@
 #           addresses, so a renamed or split unit keeps its archive.
 # basis     path:     the name is a project directory retail's strings carry
 #           order:    retail's arrival order forces a boundary before the
-#                     archive (docs/vc5/linker-flags.md); the name is ours
+#                     archive (docs/vc5/linker-flags.md); the name is ours and
+#                     says what the members hold
 #           inferred: the name is a library Monolith shipped elsewhere whose
 #                     classes these members hold; splitting it off its
 #                     neighbour does not change the pull order
@@ -29,42 +30,36 @@ shell32.lib	toolchain		position
 nafxcw.lib	toolchain		position	its plain .text members follow advapi32's stub
 libcmt.lib	toolchain		position	
 comctl32.lib	toolchain		position	nine stubs between libcmt's first members and DinMgr2
-dinput.lib	toolchain		position	second round: after libcmt, before anon12; first round: before DinMgr2
+dinput.lib	toolchain		position	second round: after libcmt, before Wap; first round: before DinMgr2
 dsound.lib	toolchain		position	
 ddraw.lib	toolchain		position	
 DinMgr2.lib	archive	0x132ce0-0x1350b0	path	C:\Proj\DinMgr2\DinMgr2.cpp, InputDevice.cpp
 Dsndmgr.lib	archive	0x1350b0-0x138490	path	C:\Proj\Dsndmgr\DSNDMGR.CPP, DSndMgSR.cpp
-anon03.lib	archive	0x138490-0x139080	order	the MIDI manager: requested from the command line, yet it arrives after what Dsndmgr's own members request
-mss32.lib	toolchain		position	sixteen stubs between anon03 and anon04
-anon04.lib	archive	0x139080-0x139210	order	requested by Dsndmgr's first member, arrives after the mss32 stubs anon03 requested
+MidiMgr.lib	archive	0x138490-0x139080	order	CMidiMgr; the Gruntz launcher carries C:\Proj\midimgr\MidiMgr.cpp, Midi.cpp: requested from the command line, yet it arrives after what Dsndmgr's own members request
+mss32.lib	toolchain		position	sixteen stubs between MidiMgr and BaseList
+BaseList.lib	archive	0x139080-0x139210	order	CBaseList of lith, whose other files are in Menu: requested by Dsndmgr's first member, arrives after the mss32 stubs MidiMgr requested
 RegMgr.lib	archive	0x139210-0x1396f0	inferred	CRegMgr
 RezMgr.lib	archive	0x1396f0-0x13cf00	inferred	CRezMgr
-anon07.lib	archive	0x13cf00-0x13e050	order	
-winmm.lib	toolchain		position	one stub between anon07 and DDrawMgr
-DDrawMgr.lib	archive	0x13e050-0x1487c0	path	C:\Proj\DDrawMgr\DIRSURF.CPP, DDRAWMGR.CPP, DIRPAL.CPP
-anon09.lib	archive	0x1487c0-0x148ce0	order	weak: rests on the order of two references inside DDRAWMGR.CPP's object
-anon10.lib	archive	0x148ce0-0x14de30	order	
-anon11.lib	archive	0x14de30-0x1504d0	order	
-anon12.lib	archive	0x1504d0-0x152e90,0x1915c0-0x193080	order	the second span arrives in the second round before libcimt: it sits in an archive searched before anon18, which one is not decided
-anon13.lib	archive	0x152e90-0x154aa0	order	
-anon14.lib	archive	0x154aa0-0x1591e0	order	
-anon15.lib	archive	0x1591e0-0x1615a0	order	weak: rests on the order of two adjacent references inside one command-line object
-anon16.lib	archive	0x1615a0-0x163bc0	order	
-anon17.lib	archive	0x163bc0-0x166e00	order	
-anon18.lib	archive	0x166e00-0x169000	order	weak: rests on the order of two references inside one library object
-libcimt.lib	toolchain		position	fifteen members between anon18 and anon19
-anon19.lib	archive	0x16cdd0-0x16d190	order	
-ztools.lib	archive	0x16d190-0x16e4c0,0x193080-0x1937c0	inferred	the z* classes; the second span arrives in the second round between libcimt and dplayx, requested by anon21 and ButeMgr
-anon21.lib	archive	0x16e4c0-0x16f680	order	
+Wap32.lib	archive	0x13cf00-0x13e050	order	CGameApp, CGameWnd, CGameMgr
+winmm.lib	toolchain		position	one stub between Wap32 and DDrawMgr
+DDrawMgr.lib	archive	0x13e050-0x148ce0	path	C:\Proj\DDrawMgr\DIRSURF.CPP, DDRAWMGR.CPP, DIRPAL.CPP
+ShadeBlit.lib	archive	0x148ce0-0x14de30	order	CDDrawShadeBlit
+ShadeTable.lib	archive	0x14de30-0x1504d0	order	CShadeTable and its cache
+Wap.lib	archive	0x1504d0-0x1588f0,0x1915c0-0x193080	order	CWap, the sprites, images, animations and sounds: the first library of the world framework (docs/vc5/project-settings.md); the second span arrives in the second round before libcimt: its archive is searched before Wwd, and which one it is is not decided
+Wwd.lib	archive	0x1588f0-0x169000	order	the pages, the level of a .WWD file (Wap World Data) and its planes: the second library of the world framework; the boundary is behind CSound, which only the object of CSoundMgr asks for
+libcimt.lib	toolchain		position	fifteen members between Wwd and Motion
+Motion.lib	archive	0x16cdd0-0x16d190	order	the stream operators of CMotionMgr
+ztools.lib	archive	0x16d190-0x16e4c0,0x193080-0x1937c0	inferred	the z* classes; the second span arrives in the second round between libcimt and dplayx, requested by Logic and ButeMgr
+Logic.lib	archive	0x16e4c0-0x16f680	order	the act dispatch of the logic objects and CMovingLogic
 CryptMgr.lib	archive	0x16f680-0x170210	inferred	CCryptMgr
 ButeMgr.lib	archive	0x170210-0x174e90	inferred	CButeMgr
 dibmgr.lib	archive	0x174e90-0x177660	inferred	CDibMgr
 dplayx.lib	toolchain		position	one stub between dibmgr and NetMgr
 NetMgr.lib	archive	0x177660-0x179700	path	C:\Proj\NetMgr\NetMgr.cpp
-anon26.lib	archive	0x179700-0x17b510	order	
-oldnames.lib	toolchain		position	after ButeMgr and before anon28: where its aliases are loaded decides when chdir, strupr and access arrive
-anon27.lib	archive	0x17b510-0x17d8b0	order	
-smackw32.lib	toolchain		position	ten stubs between anon27 and anon28
-anon28.lib	archive	0x17d8b0-0x182ab0	order	
-anon29.lib	archive	0x182ab0-0x18b780	order	holds the zlib objects: uncompr arrives between its other members
-version.lib	toolchain		position	three stubs after anon29, before kernel32's second round
+Font.lib	archive	0x179700-0x17b510	order	Font, FontRenderer
+oldnames.lib	toolchain		position	after ButeMgr and before FaderMgr: where its aliases are loaded decides when chdir, strupr and access arrive
+SmackMgr.lib	archive	0x17b510-0x17d8b0	order	CFecMgr, CSmackMgr
+smackw32.lib	toolchain		position	ten stubs between SmackMgr and FaderMgr
+FaderMgr.lib	archive	0x17d8b0-0x182ab0	order	CFaderMgr and the faders
+Menu.lib	archive	0x182ab0-0x18b780	order	the menu classes, with the objects of lith and zlib: uncompr arrives between its other members
+version.lib	toolchain		position	three stubs after Menu, before kernel32's second round

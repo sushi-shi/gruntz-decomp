@@ -101,14 +101,12 @@ objects and names every archived unit that leaves retail's arrival order.
 - **Boundaries by order.** The other archives are the visits retail's
   arrival order shows. The plan is the coarsest partition that reproduces
   it: two libraries that stood next to each other and delivered in queue
-  order cannot be told from one. Their names are placeholders.
+  order cannot be told from one. Their names are ours and say what the members
+  hold.
 - **Inferred names.** Where one visit holds the classes of two libraries
   Monolith shipped elsewhere (`CRegMgr` and `CRezMgr`, `CButeMgr` and
   `CDibMgr`), the plan splits it and uses those names. The split does not
   change the pull order.
-- **Weak boundaries.** Three boundaries rest on the order of two references
-  inside a single object, which a reconstruction can get wrong. The plan's
-  notes mark them.
 - **Toolchain libraries by position.** `kernel32` to `shell32` deliver before
   MFC and in the order of the IDE's default library line. `oldnames` stands
   between `ButeMgr` and the fader archive: its aliases for `chdir` and
