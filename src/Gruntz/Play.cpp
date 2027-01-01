@@ -834,41 +834,34 @@ i32 CPlay::ProfileDeltaFrame() {
 
 RVA(0x000ca200, 0xe54)
 i32 CPlay::SetLevel(i32 level, i32) {
-    CPlay* self = this;
-    CGruntzMgr* gameReg;
-    CRezDir* bank;
-    CRezDir* prevTiles;
-    i32 reload = 0;
-    i32 diff = 0;
+    i32 areaChanged = 0;
+    i32 levelChanged = 0;
+    char name[32];
+    i32 loadedAssetGroups[37];
 
-    char nameBuf[0x20];
-    // The asset loader also accesses index 0x25, overlapping saved exception-chain state.
-    i32 initScratch[0x25];
-
-    self->m_inputBlocked = true;
+    m_inputBlocked = true;
     g_frameDelta = 0;
     g_lastNow = 0;
     g_frameTime = 0;
     g_levelBias100 = false;
-    if (level > 0x64) {
-        level -= 0x64;
+    if (level > SECRET_LEVEL_OFFSET) {
+        level -= SECRET_LEVEL_OFFSET;
         g_levelBias100 = true;
     }
 
-    CLevelTimer* worker = self->m_levelTimer;
-    if (worker != NULL) {
-        worker->Stop();
+    if (m_levelTimer != NULL) {
+        m_levelTimer->Stop();
     }
 
-    SoundStream* grid = self->m_world->SoundRegistry()->GetSoundStream();
-    if (grid != NULL) {
-        grid->StopAllStreams();
+    CSoundMgr* soundMgr = m_world->SoundRegistry();
+    if (soundMgr->GetSoundStream() != NULL) {
+        soundMgr->GetSoundStream()->StopAllStreams();
     }
-    self->m_mgr->GetMidiManager()->ClearSequences();
-    self->m_mgr->m_worldSounds->RemoveAll();
-    self->m_mgr->VoiceMgr()->StopAll();
-    self->m_mgr->VoiceMgr()->ClearVoiceSprites();
-    self->m_mgr->EnsureStandardVideoMode(false);
+    m_mgr->GetMidiManager()->ClearSequences();
+    m_mgr->m_worldSounds->RemoveAll();
+    m_mgr->VoiceMgr()->StopAll();
+    m_mgr->VoiceMgr()->ClearVoiceSprites();
+    m_mgr->EnsureStandardVideoMode(false);
 
     if (g_gameReg->GetGameMode() != GAMEMODE_MULTIPLAYER) {
         g_curPlayer = 0;
@@ -877,38 +870,34 @@ i32 CPlay::SetLevel(i32 level, i32) {
         }
     }
 
-    for (i32 a = 0; a < 4; ++a) {
-        self->m_anchors[a].m_x = -1;
-        self->m_anchors[a].m_y = -1;
+    for (i32 anchor = 0; anchor < 4; anchor++) {
+        m_anchors[anchor].m_x = -1;
+        m_anchors[anchor].m_y = -1;
     }
 
     g_engineTimeMs = g_lastNow;
     g_engineFrameDelta = g_frameDelta;
 
-    for (i32 t = 0; t < 4; ++t) {
-        CGruntzMgr* mgr = self->m_mgr;
-        gameReg = g_gameReg;
-        CPlayerSlot* team = &mgr->GetPlayer(t);
-        if (gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
-            team->Init(t);
-            if (t == 0) {
-                team->m_active = true;
-                team->m_joined = true;
+    for (i32 playerIndex = 0; playerIndex < PLAYER_SLOT_COUNT; playerIndex++) {
+        CPlayerSlot* player = &m_mgr->GetPlayer(playerIndex);
+        if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+            player->Init(playerIndex);
+            if (playerIndex == 0) {
+                player->m_active = true;
+                player->m_joined = true;
             }
         } else {
-            team->m_dropped = false;
-            team->m_joined = team->IsActive();
-            team->SetEliminated(false);
+            player->m_dropped = false;
+            player->m_joined = player->IsActive();
+            player->SetEliminated(false);
         }
     }
 
-    b32 modeFlag = GetType() == GAMESTATE_MULTI;
-    CMulti* savedThis = modeFlag ? static_cast<CMulti*>(self) : NULL;
-    self->m_initialFramePending = true;
-    self->m_levelIndex = level;
-    {
-        self->m_levelArea = LevelAreaForLevel(level);
-    }
+    b32 isMultiplayer = GetType() == GAMESTATE_MULTI;
+    CMulti* multi = isMultiplayer ? static_cast<CMulti*>(this) : NULL;
+    m_initialFramePending = true;
+    m_levelIndex = level;
+    m_levelArea = LevelAreaForLevel(level);
 
     g_frameTime = 0;
     if (g_gameReg->GetGameMode() == GAMEMODE_BATTLEZ) {
@@ -920,474 +909,435 @@ i32 CPlay::SetLevel(i32 level, i32) {
     g_gameReg->GetCommandMgr()->m_pendingLocalCommands.RemoveAll();
     g_gameReg->GetCommandMgr()->RecycleQueuedCommands();
     g_frameTicks = 0;
-    self->m_returnToMenuOnComplete = false;
-    self->m_mgr->m_isCustomLevel = false;
+    m_returnToMenuOnComplete = false;
+    m_mgr->m_isCustomLevel = false;
 
-    CGruntzMgr* mgr = self->m_mgr;
-    if (!mgr->m_strWorldFile.IsEmpty()) {
-        CRezItm* ins;
-        char* desc;
-        char* p;
-        char c;
-        if (mgr->m_isBuiltInBattlezLevel != false) {
-
-            bank = mgr->m_resourceArchive->GetDirFromPath("GAME_BATTLEZ");
-            if (bank == NULL) {
-                goto fail0;
-            }
-            ins = bank->GetRez(
-                static_cast<const char*>(self->m_mgr->GetWorldFileName()),
-                REZ_TAG_WWD
-            );
-            if (ins == NULL) {
+    if (!m_mgr->m_strWorldFile.IsEmpty()) {
+        if (m_mgr->m_isBuiltInBattlezLevel != false) {
+            CRezDir* levels = m_mgr->m_resourceArchive->GetDirFromPath("GAME_BATTLEZ");
+            if (levels == NULL) {
                 return 0;
             }
-            desc = static_cast<char*>(static_cast<void*>(ins->Load()));
-            if (desc == NULL) {
-                goto fail0;
-            }
-            p = desc + 0x10;
-            c = *p;
-            while (c != 0) {
-                if (c < '0' || c > '9') {
-                    ++p;
-                    c = *p;
-                    continue;
-                }
-                break;
-            }
-            level = atoi(p);
-            ins->UnLoad();
-        } else if (mgr->m_isBuiltInMultiplayerLevel != false) {
-
-            bank = mgr->m_resourceArchive->GetDirFromPath("GAME_MULTI");
-            if (bank == NULL) {
-                goto fail0;
-            }
-            ins = bank->GetRez(
-                static_cast<const char*>(self->m_mgr->GetWorldFileName()),
-                REZ_TAG_WWD
-            );
-            if (ins == NULL) {
+            CRezItm* item = levels->GetRez(m_mgr->GetWorldFileName(), REZ_TAG_WWD);
+            if (item == NULL) {
                 return 0;
             }
-            desc = static_cast<char*>(static_cast<void*>(ins->Load()));
-            if (desc == NULL) {
-                goto fail0;
+            WwdHeader* header = reinterpret_cast<WwdHeader*>(item->Load());
+            if (header == NULL) {
+                return 0;
             }
-            p = desc + 0x10;
-            c = *p;
-            while (c != 0) {
-                if (c < '0' || c > '9') {
-                    ++p;
-                    c = *p;
-                    continue;
-                }
-                break;
+            char* digits = header->m_levelName;
+            while (*digits && (*digits < '0' || *digits > '9')) {
+                digits++;
             }
-            level = atoi(p);
-            ins->UnLoad();
+            level = atoi(digits);
+            item->UnLoad();
+        } else if (m_mgr->m_isBuiltInMultiplayerLevel != false) {
+            CRezDir* levels = m_mgr->m_resourceArchive->GetDirFromPath("GAME_MULTI");
+            if (levels == NULL) {
+                return 0;
+            }
+            CRezItm* item = levels->GetRez(m_mgr->GetWorldFileName(), REZ_TAG_WWD);
+            if (item == NULL) {
+                return 0;
+            }
+            WwdHeader* header = reinterpret_cast<WwdHeader*>(item->Load());
+            if (header == NULL) {
+                return 0;
+            }
+            char* digits = header->m_levelName;
+            while (*digits && (*digits < '0' || *digits > '9')) {
+                digits++;
+            }
+            level = atoi(digits);
+            item->UnLoad();
         } else {
-
-            level = WwdFile::ValidateMainBlock(self->m_mgr->GetWorldFileName());
-            self->m_returnToMenuOnComplete = true;
-            self->m_mgr->m_isCustomLevel = true;
+            level = WwdFile::ValidateMainBlock(m_mgr->GetWorldFileName());
+            m_returnToMenuOnComplete = true;
+            m_mgr->m_isCustomLevel = true;
         }
 
-        self->m_levelIndex = level;
-        self->m_levelArea = LevelAreaForLevel(level);
+        m_levelIndex = level;
+        m_levelArea = LevelAreaForLevel(level);
     }
 
-    sprintf(nameBuf, "AREA%i", IDX(self->m_levelArea));
-    bank = self->m_resourceArchive->GetDirFromPath(nameBuf);
-    self->m_levelResources = bank;
-    if (bank == NULL) {
-        goto fail0;
+    sprintf(name, "AREA%i", IDX(m_levelArea));
+    m_levelResources = m_resourceArchive->GetDirFromPath(name);
+    if (m_levelResources == NULL) {
+        return 0;
     }
 
-    {
-        LevelArea page = self->m_levelArea;
-        switch (page) {
-            case AREA_ROCKY_ROADZ:
-            case AREA_GRUNTZICLEZ:
-                g_areaPitDeath = DEATH_SINK;
-                break;
-            case AREA_TROUBLE_IN_THE_TROPICZ:
-                g_areaPitDeath = DEATH_BURN;
-                g_nHazardDeath = DEATH_BURN;
-                break;
-            case AREA_HIGH_ON_SWEETZ:
-                g_areaPitDeath = DEATH_FALL;
-                g_nHazardDeath = DEATH_BURN;
-                break;
-            case AREA_HIGH_ROLLERZ:
-                g_areaPitDeath = DEATH_FALL;
-                g_nHazardDeath = DEATH_QUICKFALL;
-                break;
-            case AREA_HONEY_I_SHRUNK_THE_GRUNTZ:
-                g_areaPitDeath = DEATH_MELT;
-                g_nHazardDeath = DEATH_ELECTROCUTE;
-                break;
-            case AREA_MINIATURE_MASTERZ:
-                g_areaPitDeath = DEATH_SINK;
-                g_nHazardDeath = DEATH_EXPLODE;
-                break;
-            case AREA_GRUNTZ_IN_SPACE:
-                g_areaPitDeath = DEATH_FALL2;
-                g_nHazardDeath = DEATH_EXPLODE;
-                break;
-            default:
-                g_areaPitDeath = DEATH_SINK;
-                g_nHazardDeath = DEATH_DROP;
-                break;
+    switch (m_levelArea) {
+        case AREA_ROCKY_ROADZ:
+        case AREA_GRUNTZICLEZ:
+            g_areaPitDeath = DEATH_SINK;
+            break;
+        case AREA_TROUBLE_IN_THE_TROPICZ:
+            g_areaPitDeath = DEATH_BURN;
+            g_nHazardDeath = DEATH_BURN;
+            break;
+        case AREA_HIGH_ON_SWEETZ:
+            g_areaPitDeath = DEATH_FALL;
+            g_nHazardDeath = DEATH_BURN;
+            break;
+        case AREA_HIGH_ROLLERZ:
+            g_areaPitDeath = DEATH_FALL;
+            g_nHazardDeath = DEATH_QUICKFALL;
+            break;
+        case AREA_HONEY_I_SHRUNK_THE_GRUNTZ:
+            g_areaPitDeath = DEATH_MELT;
+            g_nHazardDeath = DEATH_ELECTROCUTE;
+            break;
+        case AREA_MINIATURE_MASTERZ:
+            g_areaPitDeath = DEATH_SINK;
+            g_nHazardDeath = DEATH_EXPLODE;
+            break;
+        case AREA_GRUNTZ_IN_SPACE:
+            g_areaPitDeath = DEATH_FALL2;
+            g_nHazardDeath = DEATH_EXPLODE;
+            break;
+        default:
+            g_areaPitDeath = DEATH_SINK;
+            g_nHazardDeath = DEATH_DROP;
+            break;
+    }
+
+    CRezDir* stateResources = m_stateResources;
+    m_stateResources = m_levelResources;
+    UpdateWindow(m_mgr->GetGameWindow()->GetHwnd());
+
+    if (!m_mgr->m_strWorldFile.IsEmpty()) {
+        if (m_mgr->IsBuiltInBattlezLevel() == false
+            && m_mgr->m_isBuiltInMultiplayerLevel == false) {
+            sprintf(name, "CUSTOMLEVEL");
         }
+    } else if (level > IDX(QUESTLEVEL_LAST)) {
+        sprintf(name, "TRAINING");
     }
 
-    {
-        prevTiles = self->m_stateResources;
-        self->m_stateResources = (self->m_levelResources);
-        UpdateWindow(self->m_mgr->GetGameWindow()->GetHwnd());
-
-        mgr = self->m_mgr;
-        if (!mgr->m_strWorldFile.IsEmpty()) {
-            if (mgr->IsBuiltInBattlezLevel() == false
-                && mgr->m_isBuiltInMultiplayerLevel == false) {
-                sprintf(nameBuf, "CUSTOMLEVEL");
-            }
-        } else if (level > 0x24) {
-            sprintf(nameBuf, "TRAINING");
-        }
+    if (!LoadScreen(name, 0, 0, 0, 0, true)) {
+        return 0;
     }
-
-    if (!LoadScreen(nameBuf, 0, 0, 0, 0, true)) {
-        goto fail0;
-    }
-    FadeSineToBuffer(0x50, 0x3e8, 0, true);
+    FadeSineToBuffer(80, 1000, 0, true);
     DrawLevelInfoText();
-    self->m_stateResources = prevTiles;
-    {
-        i32* z = initScratch;
-        i32 n = 0x25;
-        while (n--) {
-            *z++ = 0;
-        }
-    }
+    m_stateResources = stateResources;
+    memset(loadedAssetGroups, 0, sizeof(loadedAssetGroups));
     InitProgressBar();
     UpdateProgressBar(false);
     ClearLevelState();
-    if (modeFlag) {
-        (savedThis)->SendKeepAliveMessage();
+    if (isMultiplayer) {
+        multi->SendKeepAliveMessage();
     }
     DiscardQueuedInput();
 
     if (!InitLevel(level)) {
-        goto fail0;
+        return 0;
     }
 
-    {
-        reload = !g_pAreaMgr->IsSameArea(g_lastLevelNum);
-        diff = (level != g_lastLevelNum) ? 1 : 0;
-        if (g_pAreaMgr == NULL) {
+    areaChanged = !g_pAreaMgr->IsSameArea(g_lastLevelNum);
+    levelChanged = level != g_lastLevelNum;
+    if (g_pAreaMgr == NULL) {
+        return 0;
+    }
+    g_lastLevelNum = level;
+
+    UpdateProgressBar(false);
+    if (isMultiplayer) {
+        multi->SendKeepAliveMessage();
+    }
+    DiscardQueuedInput();
+
+    UpdateProgressBar(false);
+    if (isMultiplayer) {
+        multi->SendKeepAliveMessage();
+    }
+    DiscardQueuedInput();
+
+    if (!LoadLevelTiles(levelChanged)) {
+        return 0;
+    }
+    UpdateProgressBar(false);
+    if (isMultiplayer) {
+        multi->SendKeepAliveMessage();
+    }
+    DiscardQueuedInput();
+
+    if (levelChanged != 0 && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+        UnloadGruntz(multi);
+    }
+    UpdateProgressBar(false);
+    DiscardQueuedInput();
+
+    if (!LoadLevelImages(areaChanged)) {
+        return 0;
+    }
+    UpdateProgressBar(false);
+    if (isMultiplayer) {
+        multi->SendKeepAliveMessage();
+    }
+    DiscardQueuedInput();
+
+    if (!LoadGameImages(areaChanged)) {
+        return 0;
+    }
+    UpdateProgressBar(false);
+    if (isMultiplayer) {
+        multi->SendKeepAliveMessage();
+    }
+    DiscardQueuedInput();
+
+    if (!LoadGruntzImages(multi)) {
+        return 0;
+    }
+    UpdateProgressBar(false);
+    DiscardQueuedInput();
+
+    if (!LoadLevelSounds(areaChanged)) {
+        return 0;
+    }
+    UpdateProgressBar(false);
+    if (isMultiplayer) {
+        multi->SendKeepAliveMessage();
+    }
+    DiscardQueuedInput();
+
+    if (!LoadGameSounds(areaChanged)) {
+        return 0;
+    }
+    UpdateProgressBar(false);
+    if (isMultiplayer) {
+        multi->SendKeepAliveMessage();
+    }
+    DiscardQueuedInput();
+
+    if (!LoadGruntzSounds(NULL)) {
+        return 0;
+    }
+    UpdateProgressBar(false);
+    if (isMultiplayer) {
+        multi->SendKeepAliveMessage();
+    }
+    DiscardQueuedInput();
+
+    SetSoundDelays();
+    if (isMultiplayer) {
+        multi->SendKeepAliveMessage();
+    }
+    DiscardQueuedInput();
+
+    if (!LoadLevelAnis(areaChanged)) {
+        return 0;
+    }
+    UpdateProgressBar(false);
+    if (isMultiplayer) {
+        multi->SendKeepAliveMessage();
+    }
+    DiscardQueuedInput();
+
+    if (!LoadGameAnis(areaChanged)) {
+        return 0;
+    }
+    UpdateProgressBar(false);
+    if (isMultiplayer) {
+        multi->SendKeepAliveMessage();
+    }
+    DiscardQueuedInput();
+
+    if (!LoadGruntzAnis(NULL)) {
+        return 0;
+    }
+    UpdateProgressBar(false);
+    if (isMultiplayer) {
+        multi->SendKeepAliveMessage();
+    }
+    DiscardQueuedInput();
+
+    if (!LoadWorld(areaChanged)) {
+        return 0;
+    }
+    UpdateProgressBar(false);
+    if (isMultiplayer) {
+        multi->SendKeepAliveMessage();
+    }
+    DiscardQueuedInput();
+
+    m_mgr->RecomputeViewScale();
+    CGameLevel* gameLevel = m_world->GetLevel();
+    if (gameLevel->m_mainPlane != NULL) {
+        gameLevel->m_mainPlane->ActivateKeepActiveObjects();
+    }
+    gameLevel = m_world->GetLevel();
+    if (gameLevel->m_mainPlane != NULL) {
+        gameLevel->m_mainPlane->ActivateVisibleObjects();
+    }
+    UpdateProgressBar(false);
+    if (isMultiplayer) {
+        multi->SendKeepAliveMessage();
+    }
+    DiscardQueuedInput();
+    m_mgr->GetMapMgr()->Term();
+
+    CLevelPlane* mainPlane = m_world->GetLevel()->m_mainPlane;
+    if (!m_mgr->GetMapMgr()
+             ->BuildCellAttributes(mainPlane->GetTileColumns(), mainPlane->GetTileRows())) {
+        return 0;
+    }
+    if (!m_mgr->GetMapMgr()->UpdateDiagonals(m_mgr)) {
+        return 0;
+    }
+
+    if (m_minimap == NULL) {
+        m_minimap = new CMiniMap;
+        if (!m_minimap->Init(m_mgr, 250)) {
             return 0;
         }
-        g_lastLevelNum = level;
-
-        UpdateProgressBar(false);
-        if (modeFlag) {
-            (savedThis)->SendKeepAliveMessage();
-        }
-        DiscardQueuedInput();
-
-        UpdateProgressBar(false);
-        if (modeFlag) {
-            (savedThis)->SendKeepAliveMessage();
-        }
-        DiscardQueuedInput();
-
-        if (!LoadLevelTiles(diff)) {
-            goto fail0;
-        }
     }
-
-    UpdateProgressBar(false);
-    if (modeFlag) {
-        (savedThis)->SendKeepAliveMessage();
-    }
-    DiscardQueuedInput();
-    if (diff != 0 && (g_gameReg)->GetGameMode() == GAMEMODE_QUESTZ) {
-        UnloadGruntz(savedThis);
-    }
-    UpdateProgressBar(false);
-    DiscardQueuedInput();
-    if (!LoadLevelImages(reload)) {
-        goto fail0;
-    }
-    UpdateProgressBar(false);
-    if (modeFlag) {
-        (savedThis)->SendKeepAliveMessage();
-    }
-    DiscardQueuedInput();
-    if (!LoadGameImages(reload)) {
-        goto fail0;
-    }
-    UpdateProgressBar(false);
-    if (modeFlag) {
-        (savedThis)->SendKeepAliveMessage();
-    }
-    DiscardQueuedInput();
-    if (!LoadGruntzImages(savedThis)) {
-        goto fail0;
-    }
-    UpdateProgressBar(false);
-    DiscardQueuedInput();
-    if (!LoadLevelSounds(reload)) {
-        goto fail0;
-    }
-    UpdateProgressBar(false);
-    if (modeFlag) {
-        (savedThis)->SendKeepAliveMessage();
-    }
-    DiscardQueuedInput();
-    if (!LoadGameSounds(reload)) {
-        goto fail0;
-    }
-    UpdateProgressBar(false);
-    if (modeFlag) {
-        (savedThis)->SendKeepAliveMessage();
-    }
-    DiscardQueuedInput();
-    if (!LoadGruntzSounds(NULL)) {
-        goto fail0;
-    }
-    UpdateProgressBar(false);
-    if (modeFlag) {
-        (savedThis)->SendKeepAliveMessage();
-    }
-    DiscardQueuedInput();
-    SetSoundDelays();
-    if (modeFlag) {
-        (savedThis)->SendKeepAliveMessage();
-    }
-    DiscardQueuedInput();
-    if (!LoadLevelAnis(reload)) {
-        goto fail0;
-    }
-    UpdateProgressBar(false);
-    if (modeFlag) {
-        (savedThis)->SendKeepAliveMessage();
-    }
-    DiscardQueuedInput();
-    if (!LoadGameAnis(reload)) {
-        goto fail0;
-    }
-    UpdateProgressBar(false);
-    if (modeFlag) {
-        (savedThis)->SendKeepAliveMessage();
-    }
-    DiscardQueuedInput();
-    if (!LoadGruntzAnis(NULL)) {
-        goto fail0;
-    }
-    UpdateProgressBar(false);
-    if (modeFlag) {
-        (savedThis)->SendKeepAliveMessage();
-    }
-    DiscardQueuedInput();
-    if (!LoadWorld(reload)) {
-        goto fail0;
-    }
-    UpdateProgressBar(false);
-    if (modeFlag) {
-        (savedThis)->SendKeepAliveMessage();
-    }
-    DiscardQueuedInput();
-
-    self->m_mgr->RecomputeViewScale();
-    if (self->m_world->GetLevel()->m_mainPlane != NULL) {
-        (static_cast<CLevelPlane*>(self->m_world->GetLevel()->m_mainPlane))
-            ->ActivateKeepActiveObjects();
-    }
-    if (self->m_world->GetLevel()->m_mainPlane != NULL) {
-        (static_cast<CLevelPlane*>(self->m_world->GetLevel()->m_mainPlane))
-            ->ActivateVisibleObjects();
-    }
-    UpdateProgressBar(false);
-    if (modeFlag) {
-        (savedThis)->SendKeepAliveMessage();
-    }
-    DiscardQueuedInput();
-    self->m_mgr->GetMapMgr()->Term();
-
-    {
-        CLevelPlane* mainPlane = static_cast<CLevelPlane*>(self->m_world->GetLevel()->m_mainPlane);
-        CGruntzMapMgr* tileGrid = self->m_mgr->GetMapMgr();
-        if (!tileGrid->BuildCellAttributes(mainPlane->GetTileColumns(), mainPlane->GetTileRows())) {
-            goto fail0;
-        }
-    }
-    if (!(static_cast<CMapMgr*>(self->m_mgr->GetMapMgr()))->UpdateDiagonals(self->m_mgr)) {
-        goto fail0;
-    }
-
-    if (self->m_minimap == NULL) {
-        CMiniMap* minimap = new CMiniMap;
-        self->m_minimap = minimap;
-        if (!minimap->Init(self->m_mgr, 0xfa)) {
-            goto fail0;
-        }
-    }
-    if (!self->m_minimap->SetTileSetColors(self->m_levelArea)) {
-        goto fail0;
+    if (!m_minimap->SetTileSetColors(IDX(m_levelArea))) {
+        return 0;
     }
 
     if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
-        CString warp;
-        i32 notTraining = 1;
-        if (warp.LoadString(IDS_TRAINING_WORLD_NAME)) {
-            if (warp == g_gameReg->GetWorldFileName()) {
-                notTraining = 0;
+        CString trainingWorld;
+        b32 randomizePlayers = true;
+        if (trainingWorld.LoadString(IDS_TRAINING_WORLD_NAME)) {
+            if (trainingWorld == g_gameReg->GetWorldFileName()) {
+                randomizePlayers = false;
             }
         }
-        if (notTraining) {
+        if (randomizePlayers) {
             RandomizePlayerAssignments();
         }
     }
 
-    if (self->m_mgr->GetGameMode() == GAMEMODE_BATTLEZ) {
-        self->m_mgr->SetupBattlez();
+    if (m_mgr->GetGameMode() == GAMEMODE_BATTLEZ) {
+        m_mgr->SetupBattlez();
     }
-    self->m_mgr->GetSaveGame()
-        ->InitializeLevelSlot(&self->m_saveSlot, self->m_levelIndex, self->m_mgr);
-    {
-        CString key;
-        g_gameReg->GetTriggerMgr()->SetLocalWarlord(NULL);
-        i32 count = self->m_levelIndex;
-        i32 i = count - ((count - 1) % 4);
-        for (; i < self->m_levelIndex; ++i) {
+    m_mgr->GetSaveGame()->InitializeLevelSlot(&m_saveSlot, m_levelIndex, m_mgr);
 
-            key.Format("Level%i", i);
-            CGruntMgr* bm = g_gameReg->GetTriggerMgr();
-            i32 v = g_buteMgr.GetInt("WarpStone", static_cast<const char*>(key));
-            bm->AddWarpStoneFragment(static_cast<WarpStoneFragment>(v));
-        }
-        self->m_statusBar->ResetForLevel(self->m_levelIndex);
-
-        CSprite* scrollSink = self->m_world->ChildGroup()->CreateSprite(
-            0,
-            0,
-            0,
-            0x13880,
-            "CursorSnapSprite",
-            WWD_GAME_OBJECT_FLAGS_WORLD_SPACE_NO_HIT
+    CString key;
+    g_gameReg->GetTriggerMgr()->SetLocalWarlord(NULL);
+    i32 stage = m_levelIndex - (m_levelIndex - 1) % QUESTLEVEL_PER_AREA;
+    for (; stage < m_levelIndex; stage++) {
+        key.Format("Level%i", stage);
+        g_gameReg->GetTriggerMgr()->AddWarpStoneFragment(
+            static_cast<WarpStoneFragment>(g_buteMgr.GetInt("WarpStone", key))
         );
-        self->m_cursorSnapSprite = scrollSink;
-        if (scrollSink != NULL) {
-            self->m_world->ChildGroup()->UpdateObjects(0);
-            if (savedThis == NULL) {
+    }
+    m_statusBar->ResetForLevel(m_levelIndex);
 
-                CGruntzStatusBar* statusBar = self->m_statusBar;
-                i32 originX = TIMER_ORIGIN_X_STATUSBAR_RIGHT_PX;
-                if (statusBar->GetDockState() != STATUSBAR_DOCK_RIGHT) {
-                    originX = TIMER_ORIGIN_X_PX;
-                }
-                if (!self->m_levelTimer->Init(originX, TIMER_ORIGIN_Y_PX)) {
-                    self->FreeLevelTimer();
-                }
-            }
-            {
-                if (LoadRequiredCharacterAssets(savedThis, initScratch)
-                    && BuildRockAndCoveredPowerupLogics() && ValidateLevelTiles()
-                    && AddLevelGruntz()) {
-                    self->m_world->ChildGroup()->UpdateObjects(0);
-                    self->m_statusBar->SetNextItem();
-                    (static_cast<CDirectInputMgr*>(g_inputMgr))->ReadAll();
-                    while (ShowCursor(false) >= 0)
-                        ;
-                    self->m_mgr->RefreshGameClock();
-                    if (self->m_world->GetLevel()->m_mainPlane != NULL) {
-                        (static_cast<CLevelPlane*>(self->m_world->GetLevel()->m_mainPlane))
-                            ->ActivateKeepActiveObjects();
-                    }
-                    if (self->m_world->GetLevel()->m_mainPlane != NULL) {
-                        (static_cast<CLevelPlane*>(self->m_world->GetLevel()->m_mainPlane))
-                            ->ActivateVisibleObjects();
-                    }
-                    UpdateProgressBar(false);
-                    if (modeFlag) {
-                        (savedThis)->SendKeepAliveMessage();
-                    }
-                    DiscardQueuedInput();
-                    if (LoadMusic(reload)) {
-                        goto okContinue;
-                    }
-                }
-                return 0;
-            }
-        }
+    m_cursorSnapSprite = m_world->ChildGroup()->CreateSprite(
+        0,
+        0,
+        0,
+        80000,
+        "CursorSnapSprite",
+        WWD_GAME_OBJECT_FLAGS_WORLD_SPACE_NO_HIT
+    );
+    if (m_cursorSnapSprite == NULL) {
+        return 0;
+    }
+    m_world->ChildGroup()->UpdateObjects(0);
 
-    okContinue:
-        UpdateProgressBar(false);
-        if (modeFlag) {
-            (savedThis)->SendKeepAliveMessage();
+    if (!isMultiplayer) {
+        i32 timerX = TIMER_ORIGIN_X_STATUSBAR_RIGHT_PX;
+        if (m_statusBar->GetDockState() != STATUSBAR_DOCK_RIGHT) {
+            timerX = TIMER_ORIGIN_X_PX;
         }
-        DiscardQueuedInput();
-        UpdateProgressBar(true);
-        ActiveWait(0x64);
-        if (modeFlag) {
-            (savedThis)->SendKeepAliveMessage();
+        if (!m_levelTimer->Init(timerX, TIMER_ORIGIN_Y_PX)) {
+            FreeLevelTimer();
+            return 0;
         }
-
-        gameReg = g_gameReg;
-        if (gameReg->IsLoadingSaveGame() == false) {
-            CDDSurface* mapHost =
-                self->m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface();
-            mapHost->ShadeRect(0x32, NULL);
-            gameReg = g_gameReg;
-        }
-
-        if (gameReg->GetGameMode() != GAMEMODE_MULTIPLAYER
-            && gameReg->IsLoadingSaveGame() == false) {
-            CString scr;
-            self->m_waitingForStart = true;
-            self->m_inputBlocked = false;
-            RECT rect;
-            SET_RECT_COMPONENTS(rect, 0, 0, SCREEN_W_PX, SCREEN_H_PX);
-            if (scr.LoadString(IDS_CONTINUE_PROMPT)) {
-                DrawTextToFrontSurface(self->m_world, &scr, &rect, 0x78, 1, 0xff, 0xff, 0, 1);
-            }
-        } else {
-            self->m_inputBlocked = true;
-        }
-
-        self->m_scrollEdgeLock = 0;
-        self->m_levelOverlayOpen = false;
-        self->m_helpMessageActive = false;
-        self->m_playerCommandPending = false;
-        self->m_levelTimeExpired = false;
-        self->m_messageBlinkTimer.Start(0x1f4);
-        self->m_messageBlinkVisible = true;
-        self->m_messageText = "";
-        self->m_lastMessageId = 0;
-        self->m_tinyViewportCurseActive = false;
-        self->m_darknessCurseActive = false;
-        self->m_monitorCurseActive = false;
-        self->m_randomColorsCurseActive = false;
-        self->m_defeatCountdownActive = false;
-        self->m_focusPlayerIndex = 3;
-        self->m_loadingScreenVisible = true;
-        g_skipNextRestoreMessage = false;
-        ResetViewport();
-        if ((g_gameReg)->GetGameMode() == GAMEMODE_MULTIPLAYER) {
-            g_skipNextRestoreMessage = true;
-            self->m_loadingScreenVisible = false;
-            self->m_mgr->RestoreVideoResolution();
-        }
-        self->m_mgr->ChatLog()->RemoveAll();
-        return 1;
     }
 
-fail0:
-    return 0;
+    if (!LoadRequiredCharacterAssets(multi, loadedAssetGroups)) {
+        return 0;
+    }
+    if (!BuildRockAndCoveredPowerupLogics()) {
+        return 0;
+    }
+    if (!ValidateLevelTiles()) {
+        return 0;
+    }
+    if (!AddLevelGruntz()) {
+        return 0;
+    }
+    m_world->ChildGroup()->UpdateObjects(0);
+    m_statusBar->SetNextItem();
+    g_inputMgr->ReadAll();
+    while (ShowCursor(false) >= 0) {
+    }
+    m_mgr->RefreshGameClock();
+    gameLevel = m_world->GetLevel();
+    if (gameLevel->m_mainPlane != NULL) {
+        gameLevel->m_mainPlane->ActivateKeepActiveObjects();
+    }
+    gameLevel = m_world->GetLevel();
+    if (gameLevel->m_mainPlane != NULL) {
+        gameLevel->m_mainPlane->ActivateVisibleObjects();
+    }
+    UpdateProgressBar(false);
+    if (isMultiplayer) {
+        multi->SendKeepAliveMessage();
+    }
+    DiscardQueuedInput();
+
+    if (!LoadMusic(areaChanged)) {
+        return 0;
+    }
+    UpdateProgressBar(false);
+    if (isMultiplayer) {
+        multi->SendKeepAliveMessage();
+    }
+    DiscardQueuedInput();
+    UpdateProgressBar(true);
+    ActiveWait(100);
+    if (isMultiplayer) {
+        multi->SendKeepAliveMessage();
+    }
+
+    if (g_gameReg->IsLoadingSaveGame() == false) {
+        m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->ShadeRect(50, NULL);
+    }
+
+    if (g_gameReg->GetGameMode() != GAMEMODE_MULTIPLAYER
+        && g_gameReg->IsLoadingSaveGame() == false) {
+        m_waitingForStart = true;
+        m_inputBlocked = false;
+        CString text;
+        RECT textRect;
+        SET_RECT_COMPONENTS(textRect, 0, 0, SCREEN_W_PX, SCREEN_H_PX);
+        if (text.LoadString(IDS_CONTINUE_PROMPT)) {
+            DrawTextToFrontSurface(m_world, &text, &textRect, 120, true, 255, 255, 0, true);
+        }
+    } else {
+        m_inputBlocked = true;
+    }
+
+    m_scrollEdgeLock = 0;
+    m_levelOverlayOpen = false;
+    m_helpMessageActive = false;
+    m_playerCommandPending = false;
+    m_levelTimeExpired = false;
+    m_messageBlinkTimer.Start(MESSAGE_BLINK_INTERVAL_MS);
+    m_messageBlinkVisible = true;
+    m_messageText = "";
+    m_lastMessageId = 0;
+    m_tinyViewportCurseActive = false;
+    m_darknessCurseActive = false;
+    m_monitorCurseActive = false;
+    m_randomColorsCurseActive = false;
+    m_defeatCountdownActive = false;
+    m_focusPlayerIndex = 3;
+    m_loadingScreenVisible = true;
+    g_skipNextRestoreMessage = false;
+    ResetViewport();
+    if (g_gameReg->GetGameMode() == GAMEMODE_MULTIPLAYER) {
+        g_skipNextRestoreMessage = true;
+        m_loadingScreenVisible = false;
+        m_mgr->RestoreVideoResolution();
+    }
+    m_mgr->ChatLog()->RemoveAll();
+    return 1;
 }
 
 #undef PTR

@@ -20,22 +20,6 @@
 
 #include <string.h>
 
-inline void CPlay::ResetAssetLoadState(CPlayerSlot* player) {
-    player->m_active = true;
-    player->SetHumanControlled(true);
-    m_tinyViewportCurseActive = false;
-    m_darknessCurseActive = false;
-    m_monitorCurseActive = false;
-    m_randomColorsCurseActive = false;
-    m_viewportResizeMode = VIEW_RESIZE_IDLE;
-    m_inputBlocked = true;
-    m_cameraBookmarkIndex = -1;
-    m_defeatCountdownActive = false;
-    m_scrollEdgeActive = 0;
-    m_scrollEdgeLock = 0;
-    m_levelTimer = NULL;
-}
-
 inline void CPlay::HandleSelectionGroupKey(i32 slot) {
     if (g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5)) {
         g_gameReg->GetTriggerMgr()->SaveSelectionGroup(slot);

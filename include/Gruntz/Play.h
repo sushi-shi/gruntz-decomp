@@ -57,7 +57,6 @@ public:
     inline void SetCompletedFinalLevel(b32 completed);
     inline void SetReturningToMenu(b32 returning);
     inline void SetInitialFramePending(b32 pending);
-    inline void ResetAssetLoadState(CPlayerSlot* player);
 
     CTriggerMgr* GetTileTriggers() const {
         return m_tileTriggers;
@@ -442,6 +441,10 @@ extern b32 g_playerColorAvailable[TINT_COUNT];
 
 extern i32 g_lastLevelNum;
 extern GruntDeathType g_nHazardDeath;
+GZ_ENUM_CONST_BEGIN(SecretLevel)
+    SECRET_LEVEL_OFFSET = 100
+GZ_ENUM_CONST_END(SecretLevel)
+
 extern b32 g_levelBias100;
 extern char* g_colorNames[];
 extern char* g_difficultyNames[];
