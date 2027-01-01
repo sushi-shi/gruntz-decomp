@@ -2783,10 +2783,9 @@ i32 CPlay::UnPause() {
 
 RVA(0x000cef50, 0x46)
 i32 CPlay::PrepareReturnToMenu() {
-
     m_mgr->m_strWorldFile.Empty();
     if (m_completedFinalLevel != false) {
-        if (m_world->GetDisplayBuffers()->HasOverlay() != 0) {
+        if (m_world->GetDisplayBuffers()->HasOverlay()) {
             m_world->GetDisplayBuffers()->CopyFrontToOverlay();
         }
         m_mgr->PlayMovie(IDX(MOVIE_ENTRY_ENDING));
@@ -2796,31 +2795,22 @@ i32 CPlay::PrepareReturnToMenu() {
 
 RVA(0x000cefc0, 0xa2)
 i32 CPlay::DrawWorldPresent() {
-
-    {
-        CGameLevel* lvl = m_world->GetLevel();
-        if (lvl->m_mainPlane != NULL) {
-            lvl->m_mainPlane->DeactivateDistantObjects();
-        }
+    CGameLevel* level = m_world->GetLevel();
+    if (level->m_mainPlane != NULL) {
+        level->m_mainPlane->DeactivateDistantObjects();
     }
-    {
-        CGameLevel* lvl = m_world->GetLevel();
-        if (lvl->m_mainPlane != NULL) {
-            lvl->m_mainPlane->ActivateVisibleObjects();
-        }
+    level = m_world->GetLevel();
+    if (level->m_mainPlane != NULL) {
+        level->m_mainPlane->ActivateVisibleObjects();
     }
     m_world->ChildGroup()->UpdateObjects(1);
-    {
-        CGameLevel* lvl = m_world->GetLevel();
-        if (lvl->m_mainPlane != NULL) {
-            lvl->m_mainPlane->DeactivateDistantObjects();
-        }
+    level = m_world->GetLevel();
+    if (level->m_mainPlane != NULL) {
+        level->m_mainPlane->DeactivateDistantObjects();
     }
-    {
-        CGameLevel* lvl = m_world->GetLevel();
-        if (lvl->m_mainPlane != NULL) {
-            lvl->m_mainPlane->ActivateVisibleObjects();
-        }
+    level = m_world->GetLevel();
+    if (level->m_mainPlane != NULL) {
+        level->m_mainPlane->ActivateVisibleObjects();
     }
     m_world->ChildGroup()->UpdateObjects(1);
     DrawVisibleWorld();
@@ -2837,60 +2827,60 @@ void CPlay::DrawDebugStatsFull() {
         return;
     }
 
-    char buf[0x200];
-    char fpsScratch[0x40];
-    char scratch[0x40];
-    buf[0] = 0;
+    char line[512];
+    char fpsText[64];
+    char text[64];
+    line[0] = 0;
 
-    sprintf(fpsScratch, "Fps = %i ", m_mgr->m_fps);
-    strcat(buf, fpsScratch);
+    sprintf(fpsText, "Fps = %i ", m_mgr->m_fps);
+    strcat(line, fpsText);
 
-    CDynamicMgr* group = m_world->ChildGroup();
-    if (group->m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_HIT_RECT)) {
-        strcat(buf, " rcHit ");
+    CDynamicMgr* objects = m_world->ChildGroup();
+    if (objects->m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_HIT_RECT)) {
+        strcat(line, " rcHit ");
     }
-    if (group->m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_ATTACK_RECT)) {
-        strcat(buf, " rcAttack ");
+    if (objects->m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_ATTACK_RECT)) {
+        strcat(line, " rcAttack ");
     }
-    if (group->m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_MOVE_RECT)) {
-        strcat(buf, " rcMove ");
+    if (objects->m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_MOVE_RECT)) {
+        strcat(line, " rcMove ");
     }
-    if (group->m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_ORIGIN)) {
-        strcat(buf, " ptOrg ");
+    if (objects->m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_ORIGIN)) {
+        strcat(line, " ptOrg ");
     }
-    if (group->m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_SORT_KEY)) {
-        strcat(buf, " Z = On");
+    if (objects->m_flags & IDX(DDRAW_CHILD_GROUP_FLAG_DEBUG_SORT_KEY)) {
+        strcat(line, " Z = On");
     }
 
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_OBJECT_COUNT)) {
-        sprintf(scratch, " Sprites = %i ", m_world->ChildGroup()->GetCount());
-        strcat(buf, scratch);
+        sprintf(text, " Sprites = %i ", m_world->ChildGroup()->GetCount());
+        strcat(line, text);
     }
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_WORLD_POSITION)) {
-        CLevelPlane* p = m_world->GetLevel()->m_mainPlane;
-        sprintf(scratch, " Pos = %i,%i", p->GetScrollPixelX(), p->GetScrollPixelY());
-        strcat(buf, scratch);
+        CLevelPlane* mainPlane = m_world->GetLevel()->m_mainPlane;
+        sprintf(text, " Pos = %i,%i", mainPlane->GetScrollPixelX(), mainPlane->GetScrollPixelY());
+        strcat(line, text);
     }
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_ELAPSED_TIME)) {
-        CString t = TimeToString(g_frameTime);
-        t += " ";
-        strcat(buf, t);
-        t += " ";
+        CString time = TimeToString(g_frameTime);
+        time += " ";
+        strcat(line, time);
+        time += " ";
     }
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_NETWORK_COUNTERS)) {
         sprintf(
-            scratch,
+            text,
             " Sent = %i, Rcvd = %i, Frame = %i Counter = %lu",
             m_packetsSent,
             m_packetsRcvd,
             GetGameFrameNumber(),
             g_frameTime
         );
-        strcat(buf, scratch);
+        strcat(line, text);
     }
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_FRAME_RATE_LIMIT)) {
-        sprintf(scratch, " FpsLimit = %i ", m_mgr->m_targetFps);
-        strcat(buf, scratch);
+        sprintf(text, " FpsLimit = %i ", m_mgr->m_targetFps);
+        strcat(line, text);
     }
 
     CDDSurface* surface = m_world->GetDisplayBuffers()->GetBackBuffer()->GetSurface();
@@ -2905,37 +2895,43 @@ void CPlay::DrawDebugStatsFull() {
     DrawChatMessages(hdc);
 
     {
-        RECT lr = m_world->GetLevel()->GetViewportRect();
-        RECT dr;
-        SET_RECT_COMPONENTS(dr, lr.left, lr.bottom - 0x1c, lr.right, lr.bottom);
-        DrawTextA(hdc, buf, -1, &dr, DT_SINGLELINE);
+        RECT viewport = m_world->GetLevel()->GetViewportRect();
+        RECT lineRect;
+        SET_RECT_COMPONENTS(
+            lineRect,
+            viewport.left,
+            viewport.bottom - 28,
+            viewport.right,
+            viewport.bottom
+        );
+        DrawTextA(hdc, line, -1, &lineRect, DT_SINGLELINE);
     }
 
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_PROFILE_TEXT)) {
         SetBkMode(hdc, OPAQUE);
         if (!g_sDebug1.IsEmpty()) {
-            TextOutA(hdc, 0, 0x00, g_sDebug1, g_sDebug1.GetLength());
+            TextOutA(hdc, 0, 0, g_sDebug1, g_sDebug1.GetLength());
         }
         if (!g_sDebug2.IsEmpty()) {
-            TextOutA(hdc, 0, 0x10, g_sDebug2, g_sDebug2.GetLength());
+            TextOutA(hdc, 0, 16, g_sDebug2, g_sDebug2.GetLength());
         }
         if (!g_sDebug3.IsEmpty()) {
-            TextOutA(hdc, 0, 0x20, g_sDebug3, g_sDebug3.GetLength());
+            TextOutA(hdc, 0, 32, g_sDebug3, g_sDebug3.GetLength());
         }
         if (!g_sDebug4.IsEmpty()) {
-            TextOutA(hdc, 0, 0x30, g_sDebug4, g_sDebug4.GetLength());
+            TextOutA(hdc, 0, 48, g_sDebug4, g_sDebug4.GetLength());
         }
         if (!g_sDebug5.IsEmpty()) {
-            TextOutA(hdc, 0, 0x40, g_sDebug5, g_sDebug5.GetLength());
+            TextOutA(hdc, 0, 64, g_sDebug5, g_sDebug5.GetLength());
         }
         if (!g_sDebug6.IsEmpty()) {
-            TextOutA(hdc, 0, 0x50, g_sDebug6, g_sDebug6.GetLength());
+            TextOutA(hdc, 0, 80, g_sDebug6, g_sDebug6.GetLength());
         }
         if (!g_sDebug7.IsEmpty()) {
-            TextOutA(hdc, 0, 0x60, g_sDebug7, g_sDebug7.GetLength());
+            TextOutA(hdc, 0, 96, g_sDebug7, g_sDebug7.GetLength());
         }
         if (!g_sDebug8.IsEmpty()) {
-            TextOutA(hdc, 0, 0x70, g_sDebug8, g_sDebug8.GetLength());
+            TextOutA(hdc, 0, 112, g_sDebug8, g_sDebug8.GetLength());
         }
     }
     surface->GetDirectDrawSurface()->ReleaseDC(hdc);
@@ -2947,43 +2943,42 @@ void CPlay::DrawDebugStats() {
         return;
     }
 
-    char buf[0x200];
-    char scratch[0x40];
-    buf[0] = 0;
+    char line[512];
+    char text[64];
+    line[0] = 0;
 
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_FRAME_RATE)) {
-        sprintf(scratch, "Fps = %i ", m_mgr->m_fps);
-        strcat(buf, scratch);
+        sprintf(text, "Fps = %i ", m_mgr->m_fps);
+        strcat(line, text);
     }
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_OBJECT_COUNT)) {
-        sprintf(scratch, " Objs = %i ", m_world->ChildGroup()->GetCount());
-        strcat(buf, scratch);
+        sprintf(text, " Objs = %i ", m_world->ChildGroup()->GetCount());
+        strcat(line, text);
     }
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_WORLD_POSITION)) {
-        CLevelPlane* p = m_world->GetLevel()->m_mainPlane;
-
-        sprintf(scratch, " Pos = %i,%i", p->GetScrollPixelX(), p->GetScrollPixelY());
-        strcat(buf, scratch);
+        CLevelPlane* mainPlane = m_world->GetLevel()->m_mainPlane;
+        sprintf(text, " Pos = %i,%i", mainPlane->GetScrollPixelX(), mainPlane->GetScrollPixelY());
+        strcat(line, text);
     }
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_TIMING)) {
-        strcat(buf, " Timing = On ");
+        strcat(line, " Timing = On ");
     }
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_ELAPSED_TIME)) {
-        CString t = TimeToString(g_frameTime);
-        t += " ";
-        strcat(buf, t);
-        t += " ";
+        CString time = TimeToString(g_frameTime);
+        time += " ";
+        strcat(line, time);
+        time += " ";
     }
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_NETWORK_COUNTERS)) {
         sprintf(
-            scratch,
+            text,
             " Sent = %i, Rcvd = %i, Frame = %i Counter = %lu",
             m_packetsSent,
             m_packetsRcvd,
             GetGameFrameNumber(),
             g_frameTime
         );
-        strcat(buf, scratch);
+        strcat(line, text);
     }
 
     CDDSurface* surface = m_world->GetDisplayBuffers()->GetBackBuffer()->GetSurface();
@@ -2997,18 +2992,17 @@ void CPlay::DrawDebugStats() {
     SetBkColor(hdc, RGB(0, 0, 0));
     DrawChatMessages(hdc);
 
-    if (buf[0] != 0) {
-        RECT lr;
-
-        RecordBytes<RECT> reuse;
-        reuse.m_chars = scratch;
-        CopyRect(&lr, g_gameReg->GetViewRect(static_cast<RECT*>(reuse.m_rec)));
-        RECT dr;
-        SET_RECT_COMPONENTS(dr, lr.left, lr.bottom - 0x1c, lr.right, lr.bottom);
-        if (lr.left > 0) {
-            DrawTextA(hdc, buf, -1, &dr, DT_SINGLELINE);
+    if (line[0] != 0) {
+        RECT view;
+        RecordBytes<RECT> result;
+        result.m_chars = text;
+        CopyRect(&view, g_gameReg->GetViewRect(static_cast<RECT*>(result.m_rec)));
+        RECT lineRect;
+        SET_RECT_COMPONENTS(lineRect, view.left, view.bottom - 28, view.right, view.bottom);
+        if (view.left > 0) {
+            DrawTextA(hdc, line, -1, &lineRect, DT_SINGLELINE);
         } else {
-            TextOutA(hdc, 0, dr.top, buf, strlen(buf));
+            TextOutA(hdc, 0, lineRect.top, line, strlen(line));
         }
     }
     surface->GetDirectDrawSurface()->ReleaseDC(hdc);
@@ -3021,14 +3015,13 @@ void CPlay::UpdateGameplayInput() {
 
 RVA(0x000cfbd0, 0x8f)
 i32 CPlay::OnNextLevel() {
-    QuestLevel level = CurrentQuestLevel();
-    if (level == QUESTLEVEL_CAMPAIGN_LAST) {
+    if (CurrentQuestLevel() == QUESTLEVEL_CAMPAIGN_LAST) {
         m_completedFinalLevel = true;
         m_returningToMenu = true;
 
-        CSoundMgr* reg = m_world->SoundRegistry();
-        if (reg->GetSoundStream()) {
-            reg->GetSoundStream()->StopAllStreams();
+        CSoundMgr* soundMgr = m_world->SoundRegistry();
+        if (soundMgr->GetSoundStream()) {
+            soundMgr->GetSoundStream()->StopAllStreams();
         }
         m_mgr->GetMidiManager()->ClearSequences();
         m_mgr->m_worldSounds->RemoveAll();
@@ -3052,21 +3045,21 @@ void CPlay::DrawCustomLevelBanner() {
         return;
     }
     {
-        CString world = m_mgr->GetWorldFileName();
-        if (world.IsEmpty()) {
+        CString worldFile = m_mgr->GetWorldFileName();
+        if (worldFile.IsEmpty()) {
             return;
         }
-        CString base;
+        CString levelName;
         if (m_mgr->IsBuiltInBattlezLevel() == false
             && m_mgr->m_isBuiltInMultiplayerLevel == false) {
-            base = WwdFile::GetMapBaseName(world);
+            levelName = WwdFile::GetMapBaseName(worldFile);
         } else {
-            base = world;
+            levelName = worldFile;
         }
-        if (base.IsEmpty()) {
+        if (levelName.IsEmpty()) {
             return;
         }
-        sprintf(g_customLevelText, "Custom Level: %s", static_cast<const char*>(base));
+        sprintf(g_customLevelText, "Custom Level: %s", static_cast<const char*>(levelName));
     }
     CDDSurface* surface = m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface();
     if (surface == NULL) {
@@ -3079,18 +3072,18 @@ void CPlay::DrawCustomLevelBanner() {
     }
     SetBkMode(hdc, TRANSPARENT);
     SetTextColor(hdc, RGB(0, 0, 0));
-    RECT rc;
-    SET_RECT_COMPONENTS(rc, 0, 0x1b8, 0x27f, 0x1d6);
-    DrawTextA(hdc, g_customLevelText, -1, &rc, DT_CENTER | DT_SINGLELINE);
+    RECT textRect;
+    SET_RECT_COMPONENTS(textRect, 0, 440, SCREEN_W_PX - 1, 470);
+    DrawTextA(hdc, g_customLevelText, -1, &textRect, DT_CENTER | DT_SINGLELINE);
     surface->GetDirectDrawSurface()->ReleaseDC(hdc);
 }
 
 RVA(0x000cfef0, 0xbc)
 i32 CPlay::DrawStateMessage() {
-    ShadeAndPresentScreen(0x3c);
+    ShadeAndPresentScreen(60);
 
-    CImageSet* set = m_world->FindImageSet("GAME_MESSAGEZ");
-    if (set == NULL) {
+    CImageSet* messages = m_world->FindImageSet("GAME_MESSAGEZ");
+    if (messages == NULL) {
         return 0;
     }
 
@@ -3098,19 +3091,17 @@ i32 CPlay::DrawStateMessage() {
     if (GetType() == GAMESTATE_DEMO) {
         index = 4;
     }
-    CImage* frame = set->GetAt(index);
-    if (frame == NULL) {
+    CImage* message = messages->GetAt(index);
+    if (message == NULL) {
         return 0;
     }
 
-    CVirtPage* surf = m_world->GetDisplayBuffers()->GetBackBuffer();
-    if (surf == NULL) {
+    CVirtPage* backBuffer = m_world->GetDisplayBuffers()->GetBackBuffer();
+    if (backBuffer == NULL) {
         return 0;
     }
-    (static_cast<CImage*>(frame))->RenderFrame(surf, surf->m_width / 2, surf->m_height / 2, 0);
-    m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(
-        static_cast<CDDSurface*>(0)
-    );
+    message->RenderFrame(backBuffer, backBuffer->m_width / 2, backBuffer->m_height / 2, 0);
+    m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
     return 1;
 }
 
@@ -3132,15 +3123,15 @@ void CPlay::OnSharedAssetDirectoriesResolved() {}
 
 RVA(0x000d0050, 0x3a)
 i32 CPlay::CountObjectsByCategory(WwdObjectType category) {
-    CObList* container = m_world->ChildGroup()->GetList();
-    if (container == NULL) {
+    CObList* objects = m_world->ChildGroup()->GetList();
+    if (objects == NULL) {
         return 0;
     }
-    POSITION pos = container->GetHeadPosition();
+    POSITION pos = objects->GetHeadPosition();
     i32 count = 0;
     while (pos != NULL) {
-        CDynamic* sprite = m_world->ChildGroup()->NextChild(pos);
-        if (sprite != NULL && sprite->m_objectType == category) {
+        CDynamic* object = m_world->ChildGroup()->NextChild(pos);
+        if (object != NULL && object->m_objectType == category) {
             count++;
         }
     }
@@ -3149,8 +3140,8 @@ i32 CPlay::CountObjectsByCategory(WwdObjectType category) {
 
 RVA(0x000d00a0, 0x5a)
 void CPlay::DrawChatMessages(HDC dc) {
-    CRect dst(m_world->GetLevel()->GetViewportRect());
-    m_mgr->ChatLog()->DrawMessages(8, dc, &dst, 0x10);
+    CRect viewport(m_world->GetLevel()->GetViewportRect());
+    m_mgr->ChatLog()->DrawMessages(8, dc, &viewport, DT_WORDBREAK);
 }
 
 // @early-stop
@@ -3395,25 +3386,22 @@ i32 CPlay::LoadCursorAnimation(
     if (m_world == NULL) {
         return 0;
     }
-    CImageSet* grid = m_world->FindImageSet(spriteKey);
-    m_cursorSprite = grid;
-    if (grid == NULL) {
+    m_cursorSprite = m_world->FindImageSet(spriteKey);
+    if (m_cursorSprite == NULL) {
         return 0;
     }
     m_cursorUsesPlayerTint = tintForPlayer;
     if (tintForPlayer != false) {
-        CGruntzMgr* w = m_mgr;
-        i32 id = g_curPlayer;
-        CShadeTable* spr = w->GruntPalettes()->GetShadeTable(IDX(w->GetPlayer(id).GetColor()), 0);
-        if (spr == NULL) {
-            spr = g_gameReg->GruntPalettes()->GetShadeTable(1, 0);
+        CShadeTable* shadeTable =
+            m_mgr->GruntPalettes()->GetShadeTable(IDX(m_mgr->GetPlayer(g_curPlayer).GetColor()), 0);
+        if (shadeTable == NULL) {
+            shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
         }
         m_cursorSprite->SetAllShadeModes(SHADE_PAL_16);
-        m_cursorSprite->SetAllShadeTables(spr);
+        m_cursorSprite->SetAllShadeTables(shadeTable);
     }
-    CImage* frame = m_cursorSprite->GetAt(initialFrame);
-    m_cursorImage = frame;
-    if (frame == NULL) {
+    m_cursorImage = m_cursorSprite->GetAt(initialFrame);
+    if (m_cursorImage == NULL) {
         return 0;
     }
     m_cursorFrameIndex = initialFrame;
@@ -3429,17 +3417,15 @@ i32 CPlay::AdvanceCursorAnimation(i32 elapsedMs) {
         return 1;
     }
     if (static_cast<u32>(m_cursorFrameCountdownMs) > static_cast<u32>(elapsedMs)) {
-        m_cursorFrameCountdownMs = m_cursorFrameCountdownMs - elapsedMs;
+        m_cursorFrameCountdownMs -= elapsedMs;
     } else {
         m_cursorFrameCountdownMs = m_cursorFrameDelayMs;
-        m_cursorFrameIndex = m_cursorFrameIndex + 1;
-        i32 idx = m_cursorFrameIndex;
-        CImageSet* g = m_cursorSprite;
-        CImage* frame = g->GetAt(idx);
-        m_cursorImage = frame;
-        if (frame == NULL) {
-            m_cursorImage = IMAGE_SET_FRAME_AT_UNCHECKED(g, g->GetMinIndex());
-            m_cursorFrameIndex = g->GetMinIndex();
+        m_cursorFrameIndex++;
+        m_cursorImage = m_cursorSprite->GetAt(m_cursorFrameIndex);
+        if (m_cursorImage == NULL) {
+            m_cursorImage =
+                IMAGE_SET_FRAME_AT_UNCHECKED(m_cursorSprite, m_cursorSprite->GetMinIndex());
+            m_cursorFrameIndex = m_cursorSprite->GetMinIndex();
         }
     }
     return 1;
@@ -3517,8 +3503,6 @@ i32 CPlay::SaveUnderAndDrawCursor(CVirtPage* pair) {
 // @early-stop
 RVA(0x000d0db0, 0x347)
 i32 CPlay::HandleDragMove(i32 keyFlags, i32 x, i32 y) {
-
-    LevelCoordRect box;
     if (m_waitingForStart != false) {
         return 1;
     }
@@ -3535,46 +3519,43 @@ i32 CPlay::HandleDragMove(i32 keyFlags, i32 x, i32 y) {
             return 1;
         }
         m_statusBar->SetSpritePos(m_statusBarDragOffsetX + x, m_statusBarDragOffsetY + y);
-        goto rearm;
+        if (m_cursorSnapSprite == NULL) {
+            return 1;
+        }
+        m_cursorSnapSprite->Hide();
+        return 1;
     }
 
     if (m_levelOverlayOpen != false) {
         return m_statusBar->OnMouseMove(keyFlags, x, y);
     }
 
-    box = m_world->GetLevel()->GetViewportRect();
-    if (x >= box.left && x <= box.right && y >= box.top && y <= box.bottom) {
-
+    LevelCoordRect viewport = m_world->GetLevel()->GetViewportRect();
+    if (x >= viewport.left && x <= viewport.right && y >= viewport.top && y <= viewport.bottom) {
         if (m_dragInProgress != false) {
             m_statusBar->ClearButtonHighlights(TAB_ALL);
         }
         m_dragInProgress = false;
         if (m_selectionDragActive != false) {
-
-            {
-                i32 anchorX = m_selectionAnchorX;
-                i32 curX = m_cursorX;
-                m_selectionRect.left = min(curX, anchorX);
-                m_selectionRect.right = max(curX, anchorX);
-                i32 anchorY = m_selectionAnchorY;
-                i32 curY = m_cursorY;
-                m_selectionRect.top = min(curY, anchorY);
-                m_selectionRect.bottom = max(curY, anchorY);
-            }
-        rearm:
-            CSprite* s = m_cursorSnapSprite;
-            if (s == NULL) {
+            i32 anchorX = m_selectionAnchorX;
+            i32 cursorX = m_cursorX;
+            m_selectionRect.left = min(cursorX, anchorX);
+            m_selectionRect.right = max(cursorX, anchorX);
+            i32 anchorY = m_selectionAnchorY;
+            i32 cursorY = m_cursorY;
+            m_selectionRect.top = min(cursorY, anchorY);
+            m_selectionRect.bottom = max(cursorY, anchorY);
+            if (m_cursorSnapSprite == NULL) {
                 return 1;
             }
-            s->Hide();
+            m_cursorSnapSprite->Hide();
             return 1;
         }
 
-        if (m_chatBox->HitTest(x, y) == 0 && m_mgr->GetFrameGate() == false
+        if (!m_chatBox->HitTest(x, y) && m_mgr->GetFrameGate() == false
             && m_waitingForStart == false && m_gruntPlacementActive == false
             && m_pickupPlacementActive == false) {
-
-            if (m_cursorId != 0) {
+            if (m_cursorId != IDX(CURSOR_POINTER)) {
                 if (m_cursorSnapSprite != NULL) {
                     m_cursorSnapSprite->Hide();
                 }
@@ -3583,11 +3564,8 @@ i32 CPlay::HandleDragMove(i32 keyFlags, i32 x, i32 y) {
                     m_cursorSnapSprite->Show();
                 }
             }
-            CGameLevel* v = m_world->GetLevel();
-            CPoint worldPoint = v->ViewportToWorld(CPoint(x, y));
-            i32 wx = worldPoint.x;
-            i32 wy = worldPoint.y;
-            m_mgr->GetTriggerMgr()->OnMouseMove(wx, wy);
+            CPoint point = m_world->GetLevel()->ViewportToWorld(CPoint(x, y));
+            m_mgr->GetTriggerMgr()->OnMouseMove(point.x, point.y);
             return 1;
         }
         if (m_cursorSnapSprite != NULL) {
@@ -3602,14 +3580,13 @@ i32 CPlay::HandleDragMove(i32 keyFlags, i32 x, i32 y) {
     m_dragInProgress = true;
     m_statusBar->OnMouseMove(keyFlags, x, y);
     if (m_selectionDragActive != false) {
-
-        m_selectionRect.left = max(m_cursorX, box.left);
+        m_selectionRect.left = max(m_cursorX, viewport.left);
         m_selectionRect.left = min(m_selectionRect.left, m_selectionAnchorX);
-        m_selectionRect.right = min(m_cursorX, box.right);
+        m_selectionRect.right = min(m_cursorX, viewport.right);
         m_selectionRect.right = max(m_selectionRect.right, m_selectionAnchorX);
-        m_selectionRect.top = max(m_cursorY, box.top);
+        m_selectionRect.top = max(m_cursorY, viewport.top);
         m_selectionRect.top = min(m_selectionRect.top, m_selectionAnchorY);
-        m_selectionRect.bottom = min(m_cursorY, box.bottom);
+        m_selectionRect.bottom = min(m_cursorY, viewport.bottom);
         m_selectionRect.bottom = max(m_selectionRect.bottom, m_selectionAnchorY);
     }
     if (m_cursorTargetValid != false && m_mgr->GetTriggerMgr()->IsTargeting() == false) {
