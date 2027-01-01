@@ -52,7 +52,7 @@ inline void CGrunt::ResetToyMovement() {
     {                                                                                              \
         (grunt)->m_arrivalRerollTiming.Clear();                                                    \
         (grunt)->SetGuarding(true);                                                                \
-        (grunt)->SetDefenderPosition((grunt)->LastTilePx());                                       \
+        (grunt)->SetDefenderPosition((grunt)->TilePx());                                           \
         PickupType kind = (grunt)->GetActivePickupType();                                          \
                                                                                                    \
         switch (kind) {                                                                            \
@@ -73,7 +73,7 @@ inline void CGrunt::ResetToyMovement() {
         (grunt)->SetAiState(AISTATE_SEEK);                                                         \
         (grunt)->SetArrivalCell(Coord(-1, -1));                                                    \
         (grunt)->ClearGruntActionTarget();                                                         \
-        (grunt)->SetArrivalFlags((grunt)->GetArrivalFlags() | BLOCKED_MASK_GUARD);                 \
+        (grunt)->SetBlockedMask((grunt)->GetBlockedMask() | BLOCKED_MASK_GUARD);                   \
         SET_RECT_XY_EXTENTS((grunt)->GetSpriteObject()->m_moveRect, 0, 0, 0, 0);                   \
         (grunt)->StopGrunt(1, 1);                                                                  \
     }
@@ -83,7 +83,7 @@ inline void CGrunt::ResetToyMovement() {
         (grunt)->m_arrivalRerollTiming.Clear();                                                    \
         (grunt)->SetGuarding(false);                                                               \
         (grunt)->SetAiType(AI_NONE);                                                               \
-        (grunt)->SetArrivalFlags((grunt)->GetArrivalFlags() & ~BLOCKED_MASK_GUARD);                \
+        (grunt)->SetBlockedMask((grunt)->GetBlockedMask() & ~BLOCKED_MASK_GUARD);                  \
         (grunt)->StopGrunt(1, 1);                                                                  \
     }
 
