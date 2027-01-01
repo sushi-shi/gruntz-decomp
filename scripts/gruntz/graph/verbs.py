@@ -382,7 +382,7 @@ def print_unit_functions(units: list[str], after: dict, previous, *,
         print()
         print("\n".join(match_report.unit_lines(
             unit, rows, told=told.get(unit, []), every=every, table=table,
-            tallies=wholediff.tallies(unit, match_report.hard(
+            apart=wholediff.beside_the_score(unit, match_report.below(
                 {f.name: f.now for f in rows})) if table else {})))
         resets += [(f.rva, unit, f.name, f.best, f.now) for f in rows if f.kind == "reset"]
     if resets and record:
@@ -428,8 +428,9 @@ def try_sources(units: list[str], trials: list, *, every: bool) -> int:
 
     def use(made):
         scored = trial.score(made)
-        return scored, wholediff.tallies(made.unit, wanted.union(
-            match_report.hard(scored)), made.pair), made.relabelled()
+        return scored, wholediff.beside_the_score(made.unit, {
+            name: scored.get(name, 0.0) for name in wanted | match_report.below(scored).keys()},
+            made.pair), made.relabelled()
 
     started = time.monotonic()
     if trial.missing(trials, "match"):
@@ -442,18 +443,19 @@ def try_sources(units: list[str], trials: list, *, every: bool) -> int:
     bank, rvas, failed = baseline.load(), scored_rvas(()), 0
     for unit in units:
         tree = {name: pct for (owner, name), pct in held.items() if owner == unit}
-        wanted = set(match_report.hard(tree))
+        wanted = match_report.below(tree).keys()
         found, wrong = trial.each(unit, trials, "match", use)
         failed += wrong
         if not found:
             continue
         heads = [f"try{number}" if len(trials) > 1 else "try" for number, *_rest in found]
-        tallies = {head: counted for head, (_n, _given, (_s, counted, _l)) in zip(heads, found)}
-        # the tree's own count beside every one a trial has
-        tallies["tree"] = wholediff.tallies(unit, set().union(wanted, *tallies.values()))
+        apart = {head: said for head, (_n, _given, (_s, said, _l)) in zip(heads, found)}
+        # the tree's own beside every one a trial has
+        apart["tree"] = wholediff.beside_the_score(unit, {
+            name: tree.get(name, 0.0) for name in set().union(wanted, *apart.values())})
         print("\n".join(match_report.trial_lines(
             unit, [(head, given, scored) for head, (_n, given, (scored, _c, _l))
-                   in zip(heads, found)], tree, bank, rvas, every=every, tallies=tallies,
+                   in zip(heads, found)], tree, bank, rvas, every=every, apart=apart,
             notes={head: lines for head, (_n, _given, (_s, _c, lines)) in zip(heads, found)})))
         if not built_from_the_tree(unit):
             print(f"[match] the tree column is the last build's; {unit} or a header of "

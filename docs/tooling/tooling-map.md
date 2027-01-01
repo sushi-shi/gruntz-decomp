@@ -125,7 +125,7 @@ certification (trading one cross-jump for another) raised it.
 | `gruntz walls abstractions` | `gruntz.walls.abstractions` | source-aware semantic routing for every sub-100 row: identity/object/call/textual/algorithm/expression |
 | `gruntz walls diagnose <fn>` | `gruntz.walls.diagnose` | classify one wall: referent → inline/call-set → cfg → regalloc |
 | `gruntz walls diagnose <fn> --source` | `gruntz.walls.source` | first differing byte or relocation beside verified candidate source lines. Add `--asm` for the whole pair |
-| `gruntz walls diff <fn> [-C N] [--summary]` | `gruntz.walls.wholediff` | the whole function, ours and retail's aligned, every differing instruction marked with its class, and the count of each class ([below](#the-whole-function)) |
+| `gruntz walls diff <fn> [-C N] [--summary] [--structure]` | `gruntz.walls.wholediff` | the whole function, ours and retail's aligned, every differing instruction marked with its class, the count of each class, and how far the structure is apart with registers and stack slots masked ([below](#the-whole-function)) |
 | `gruntz walls keys <fn> [--all]` | `gruntz.walls.operand_keys` | the orders of two operands that are not retail's, the compiler's sort key of each operand, and whether the count of names or the numbers of temporaries would give retail's ([below](#the-order-of-operands)) |
 | `gruntz walls switchmap <fn>` | `gruntz.walls.switchmap` | switch jump tables: cases whose arm mapping differs from retail (`--all`: every sub-100 row) |
 | `gruntz walls inline-model` | `gruntz.walls.inline_model` | the cl 5.0 inline-budget model (`--gap`, `--measure-cb`) |
@@ -198,6 +198,7 @@ differs starts with its class:
 ```
 ?ConsiderArrival@CGrunt@@QAEXH@Z  0x052f40  [grunt]
   ours 30 instructions, retail 30: 28/30 aligned, 23 the same; register 5, order 2
+  structure: 2 instruction(s) apart, 0 jump(s) elsewhere, 0 call(s), jump(s) or exit(s) out of order
   ours                                               | retail
     12  mov edi,DWORD PTR [esi+0x180]                |   12  =
 O [ours 1b]                                          |   18  mov eax,DWORD PTR [ecx+0x5c]
@@ -240,6 +241,23 @@ several the nearest counts. A row that differs in both can differ in another
 way. Here a moved instruction is one row, the one at retail's place. The tree's
 rows are those of the last build, and the tool says when the unit has been
 edited since.
+
+#### Structure
+
+The score counts a wrong register as much as a wrong statement, so a nesting
+nearer to retail's can score lower. The line `structure` of `walls diff`, which
+`gruntz match` prints below each function under 100 as well, leaves the choice
+of registers and stack slots out:
+
+| number | counts |
+| :-- | :-- |
+| instructions apart | instructions of the longer side without one beside them that is the same but for registers and slots |
+| jumps elsewhere | jumps beside their counterpart that lead to another place |
+| out of order | calls, jumps and exits that are missing, or stand at another place in the sequence of them |
+
+Work on the form of a function until all three are 0; what is left then is
+registers, slots and their causes. `--structure` lists only the rows that these
+numbers count.
 
 ### The order of operands
 

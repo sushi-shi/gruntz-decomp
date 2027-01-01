@@ -25,9 +25,6 @@ from typing import NamedTuple
 from gruntz.verify.baseline import EPS
 
 EXACT = 100.0
-#: Below this the line of a function also says how many of its instructions
-#: stand beside retail's: objdiff gives every version of a hard function 0.00.
-HARD = 50.0
 #: So many notes of a trial are printed; a renamed class can have a hundred.
 NOTES = 12
 
@@ -130,11 +127,12 @@ def _rva(value: int | None) -> str:
 
 
 def unit_lines(unit: str, rows: list[Function], *, told: list[str] = (),
-               every: bool = False, table: bool = True, tallies: dict = {}
+               every: bool = False, table: bool = True, apart: dict = {}
                ) -> list[str]:
     """The report of one unit. `every` lists exact functions too; without
-    `table` the standing is counted, not listed. `tallies` holds the aligned
-    instructions of the hard functions (gruntz.walls.wholediff)."""
+    `table` the standing is counted, not listed. `apart` says for the functions
+    below 100 how far they are from retail but for registers and stack slots
+    (gruntz.walls.wholediff)."""
     if not rows:
         return [f"{unit}: no paired functions in the report"]
     below = [f for f in rows if f.now < EXACT]
@@ -147,9 +145,10 @@ def unit_lines(unit: str, rows: list[Function], *, told: list[str] = (),
     if shown and (table or every):
         lines.append(f"  {'every function' if every else 'below 100 now'}:")
         lines.append(f"    {'now':>7} {'max':>7} {'peak':>7}  {'rva':<8}  function")
-        lines += [f"    {_pct(f.now)} {_pct(f.best)} {_pct(f.hist)}  {_rva(f.rva)}  {f.name}"
-                  + (f"  [{tallies[f.name]}]" if f.name in tallies else "")
-                  for f in shown]
+        for f in shown:
+            lines.append(f"    {_pct(f.now)} {_pct(f.best)} {_pct(f.hist)}  {_rva(f.rva)}  {f.name}")
+            if f.name in apart:
+                lines.append(f"{'':28}{apart[f.name]}")
     if moved:
         lines.append("  moved in this run:")
         lines.append(f"    {'before':>7} {'now':>7}  {'rva':<8}  function")
@@ -165,22 +164,22 @@ def unit_lines(unit: str, rows: list[Function], *, told: list[str] = (),
     return lines
 
 
-def hard(scores: dict[str, float]) -> list[str]:
-    """The functions of some scores whose aligned instructions are worth a look."""
-    return [name for name, pct in scores.items() if pct < HARD]
+def below(scores: dict[str, float]) -> dict[str, float]:
+    """The scores that are not exact."""
+    return {name: pct for name, pct in scores.items() if pct < EXACT}
 
 
 def trial_lines(unit: str, trials: list[tuple[str, str, dict[str, float]]],
                 tree: dict[str, float], bank: dict, rvas: dict[Key, int], *,
-                every: bool = False, tallies: dict[str, dict] = {},
+                every: bool = False, apart: dict[str, dict] = {},
                 notes: dict[str, list[str]] = {}) -> list[str]:
     """Alternative sources, each (column head, file, scores), against the
     tree's last scores: every function that
     is below 100 in some column or differs between two (all with `every`).
     The names are those of the build's labels, for a function the trial renames
-    too; one it no longer emits scores 0. `tallies` holds {column head:
-    {function: its aligned instructions}} of the hard ones, `notes` lines to
-    print below a column's own."""
+    too; one it no longer emits scores 0. `apart` holds {column head: {function:
+    how far it is from retail but for registers and stack slots}}, `notes`
+    lines to print below a column's own."""
     lines = [f"{unit}: {len(tree)} function(s) in the tree, "
              f"{sum(pct >= EXACT for pct in tree.values())} exact"]
     columns = [scores for _head, _path, scores in trials]
@@ -211,6 +210,6 @@ def trial_lines(unit: str, trials: list[tuple[str, str, dict[str, float]]],
         lines.append(f"  {'*' if differs else ' '} "
                      + " ".join(_pct(v) for v in [*values, row.get("best"), row.get("hist")])
                      + f"  {_rva(rvas.get((unit, name)))}  {name}")
-        lines += [f"        {head:>7}: {tallies[head][name]}" for head in [*heads, "tree"]
-                  if name in tallies.get(head, ())]
+        lines += [f"        {head:>7}: {apart[head][name]}" for head in [*heads, "tree"]
+                  if name in apart.get(head, ())]
     return lines

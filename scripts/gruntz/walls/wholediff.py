@@ -1,6 +1,7 @@
 """gruntz walls diff - one whole function, ours and retail's, side by side.
 
     gruntz walls diff <rva|mangled|CClass::Member> [--context N] [--summary]
+    gruntz walls diff <...> --structure
     gruntz walls diff <...> --try FILE [--try FILE ...] [--against-tree]
 
 Every instruction of both sides in one aligned listing, from the normalized
@@ -23,6 +24,19 @@ Branch displacements are compared by where they lead, so an instruction of
 another size above them makes no difference. Switch tables are data and are not
 listed (`gruntz walls switchmap`). The classes say what differs and not why:
 `walls diagnose` names the wall, `walls semdiff` compares the operands as sets.
+
+The line `structure` says how far the two are apart but for the choice of
+registers and stack slots. A better form of the source brings these numbers down
+also where the score falls:
+
+    instructions apart   instructions of the longer side without one beside
+                         them that is the same but for registers and slots
+    jumps elsewhere      jumps beside their counterpart that lead to another place
+    out of order         calls, jumps and exits that are missing or stand at
+                         another place in the sequence of them
+
+`--structure` lists only the rows that these count, and shows the others as the
+same.
 
 `--try FILE` compares another source of the unit, or another header, without
 touching the tree (gruntz.graph.trial). With several, or with --against-tree,
@@ -56,6 +70,9 @@ _NUMBER = re.compile(r"\b0x[0-9a-f]+\b")
 #: how far from its place, in instructions, an instruction counts as moved: the
 #: very same one, and one that also got other registers
 MOVE_WINDOW, LOOSE_WINDOW = 40, 8
+#: below this score the tally is said too: objdiff gives every version of a hard
+#: function 0.00
+HARD = 50.0
 #: a gap with more pairs than this is listed one side after the other
 GAP_CELLS = 400_000
 
@@ -249,6 +266,10 @@ def counts(rows: list[Row]) -> Counter:
     return out
 
 
+def differing(rows: list[Row]) -> list[Row]:
+    return [row for row in rows if row.mark != SAME]
+
+
 class Tally(NamedTuple):
     """How much of a function stands beside its counterpart. It still moves
     where objdiff gives two versions of a hard function the same 0.00."""
@@ -267,18 +288,63 @@ def tally(rows: list[Row]) -> Tally:
                  sum(row.mark == SAME for row in rows), max(ours, retail))
 
 
-def tallies(unit: str, names, pair=None) -> dict[str, Tally]:
-    """The tallies of some functions of a unit; one that a side lacks has none."""
+def beside_the_score(unit: str, scores: dict[str, float], pair=None) -> dict[str, str]:
+    """What `gruntz match` says beside the score of some functions of a unit: the
+    structure, and the tally of a hard one; nothing where a side lacks it."""
     from gruntz.walls import semdiff
-    out = {}
-    for name in names:
+    out: dict[str, str] = {}
+    try:
+        objects = semdiff.pair_objects(unit, pair or semdiff.NORM) if scores else None
+    except OSError:
+        return out
+    for name in scores:
         try:
-            ours, retail = semdiff.function_lines(unit, name, pair or semdiff.NORM)
-        except (OSError, ValueError):
-            continue                   # no such object, or not in it
+            ours, retail = semdiff.function_lines(unit, name, objects=objects)
+        except ValueError:
+            continue                   # one side does not define it
         if ours and retail:
-            out[name] = tally(align(instructions(ours, name), instructions(retail, name)))
+            rows = align(instructions(ours, name), instructions(retail, name))
+            apart = structure(rows)
+            out[name] = f"{tally(rows)}; {apart}" if scores[name] < HARD else str(apart)
     return out
+
+
+class Structure(NamedTuple):
+    """How far two functions are apart but for registers and stack slots."""
+    instructions: int
+    jumps: int                    # beside their counterpart, leading elsewhere
+    order: int                    # of calls, jumps and exits
+
+    def __str__(self) -> str:
+        if not any(self):
+            return "structure: the same"
+        return (f"structure: {self.instructions} instruction(s) apart, {self.jumps} jump(s) "
+                f"elsewhere, {self.order} call(s), jump(s) or exit(s) out of order")
+
+
+def alike(row: Row) -> bool:
+    """The same instruction but for registers, stack slots and where it jumps."""
+    return row.mark in (SAME, REGISTER, STACK) or (
+        row.mark == BRANCH and row.ours.op == row.retail.op)
+
+
+def structure(rows: list[Row]) -> Structure:
+    def flow(side: list[Insn]) -> list[tuple]:
+        return [(x.op, _registers(x.text) if x.op == "call" else "", x.ref if x.op == "call" else "")
+                for x in side if x.op in ("call", "ret") or x.op.startswith(("j", "loop"))]
+    ours = [row.ours for row in rows if row.ours]
+    retail = [row.retail for row in rows if row.retail]
+    a, b = flow(ours), flow(retail)
+    held = sum(block.size for block in
+               SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks())
+    return Structure(max(len(ours), len(retail)) - sum(map(alike, rows)),
+                     sum(row.mark == BRANCH and alike(row) for row in rows),
+                     max(len(a), len(b)) - held)
+
+
+def structural(rows: list[Row]) -> list[Row]:
+    """The rows with registers and stack slots as if they agreed."""
+    return [row._replace(mark=SAME) if row.mark in (REGISTER, STACK) else row for row in rows]
 
 
 def summary(rows: list[Row]) -> str:
@@ -396,9 +462,12 @@ def report(binding, rows: list[Row], args, tree: list[Row] | None = None) -> Non
     found = tally(rows)
     print(f"{binding.name}  0x{binding.rva:06x}  [{binding.unit}]")
     print(f"  ours {ours} instructions, retail {retail}: {found}; {summary(rows)}")
+    print(f"  {structure(rows)}")
+    if args.structure:
+        rows, tree = structural(rows), tree and structural(tree)
     if tree is not None:
         print("\n".join(against_lines(against(tree, rows), rows=not args.summary)))
-    if args.summary or found.same == ours == retail:
+    if args.summary or not differing(rows):
         return
     print(f"  {'ours':<{WIDTH}} | retail")
     print("\n".join(listing(rows, args.context)))
@@ -411,6 +480,8 @@ def main(argv=None) -> int:
     ap.add_argument("-C", "--context", type=int, metavar="N",
                     help="only the differing instructions and N around each "
                          "(default: the whole function)")
+    ap.add_argument("--structure", action="store_true",
+                    help="list only what differs with registers and stack slots masked")
     ap.add_argument("--summary", action="store_true",
                     help="only the counts of each class of difference")
     ap.add_argument("--against-tree", action="store_true",

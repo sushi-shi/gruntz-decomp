@@ -2,7 +2,7 @@
 
 import unittest
 
-from gruntz.graph.match_report import (Previous, functions, hard, judge, trial_lines,
+from gruntz.graph.match_report import (Previous, functions, below, judge, trial_lines,
                                        unit_lines)
 
 
@@ -64,6 +64,12 @@ class Lines(unittest.TestCase):
         self.assertEqual(lines[-1], "  no MAX change")
         self.assertFalse(any(line.endswith("  b") for line in lines))
 
+    def test_the_structure_stands_below_its_function(self):
+        key = ("u", "a")
+        lines = self.report({key: 98.0}, {}, {key: row(98.0)}, apart={"a": "3 apart"})
+        at = next(i for i, line in enumerate(lines) if line.endswith("  a"))
+        self.assertEqual(lines[at + 1].strip(), "3 apart")
+
     def test_every_function_on_request_and_only_a_count_without_the_table(self):
         a, b = ("u", "a"), ("u", "b")
         bank = {a: row(98.0), b: row(100.0)}
@@ -92,15 +98,15 @@ class Trials(unittest.TestCase):
                             {"a": 100.0}, {}, {})
         self.assertEqual(lines[3].split()[:3], ["try1", "try3", "tree"])
 
-    def test_a_hard_function_says_how_much_of_it_is_aligned(self):
+    def test_every_column_says_how_far_apart_the_structure_is(self):
         lines = trial_lines("u", [("try1", "A.cpp", {"a": 0.0}), ("try2", "B.cpp", {"a": 0.0})],
-                            {"a": 0.0, "b": 100.0}, {}, {}, tallies={
-                                "try1": {"a": "60/120 aligned"}, "try2": {"a": "75/120 aligned"},
-                                "tree": {"a": "58/120 aligned"}})
+                            {"a": 0.0, "b": 100.0}, {}, {}, apart={
+                                "try1": {"a": "60 apart"}, "try2": {"a": "45 apart"},
+                                "tree": {"a": "62 apart"}})
         at = next(i for i, line in enumerate(lines) if line.endswith("  a"))
         self.assertEqual([line.strip() for line in lines[at + 1:at + 4]], [
-            "try1: 60/120 aligned", "try2: 75/120 aligned", "tree: 58/120 aligned"])
-        self.assertEqual(hard({"a": 0.0, "b": 49.9, "c": 50.0}), ["a", "b"])
+            "try1: 60 apart", "try2: 45 apart", "tree: 62 apart"])
+        self.assertEqual(below({"a": 0.0, "b": 99.99, "c": 100.0}), {"a": 0.0, "b": 99.99})
 
     def test_nothing_to_list(self):
         lines = trial_lines("u", [("try", "A.cpp", {"a": 100.0})],

@@ -282,14 +282,19 @@ def pair_lines(token: str):
     return b, *function_lines(b.unit, b.name)
 
 
-def function_lines(unit: str, name: str, pair=NORM) -> tuple[list[Line], list[Line]]:
+def pair_objects(unit: str, pair=NORM) -> tuple[Obj, Obj]:
+    """Our object and retail's of a unit, from a folder of normalized pairs."""
+    target = pair / "target" / f"{unit}.c.obj"
+    return Obj(pair / "base" / f"{unit}.obj"), \
+        Obj(target if target.exists() else pair / "target" / f"{unit}.obj")
+
+
+def function_lines(unit: str, name: str, pair=NORM, objects: tuple[Obj, Obj] | None = None
+                   ) -> tuple[list[Line], list[Line]]:
     """(base lines, target lines) of a function in a folder of normalized
-    pairs: the build's, or a trial's."""
-    base = Obj(pair / "base" / f"{unit}.obj")
-    tgt_path = pair / "target" / f"{unit}.c.obj"
-    if not tgt_path.exists():
-        tgt_path = pair / "target" / f"{unit}.obj"
-    tgt = Obj(tgt_path)
+    pairs: the build's, or a trial's. `objects` are its `pair_objects`, for who
+    asks for many functions."""
+    base, tgt = objects or pair_objects(unit, pair)
     bb, brel, _bs = _find_function(base, name)
     tb, trel, _ts = _find_function(tgt, name)
     if bb is None or tb is None:

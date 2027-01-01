@@ -57,8 +57,11 @@ workers own other units and may be editing them right now.
 - Name hashes decide the order of locals on the frame and of uninitialised
   globals: [patterns](../vc5/patterns/) and
   [data-layout.md](../vc5/data-layout.md).
-- A function that reads 0.00 shows its aligned-instruction count in `gruntz
-  match`; compare candidates by that.
+- **The score hides structure.** `gruntz match` and `gruntz walls diff` say below
+  the score how far a function is apart with registers and stack slots masked:
+  instructions, jumps that lead elsewhere, and the order of calls and exits.
+  Compare candidates by these first; a nesting that scored 52 was nearer than one
+  at 89.
 - **Register order shows the inlines.** A value passed to an inline setter or
   getter takes EAX and does not advance the scratch-register rotation; a value
   stored or read directly takes the next register in turn. Rotated registers in
@@ -146,7 +149,8 @@ workers own other units and may be editing them right now.
   function keeps its row when the trial changes its signature: the `RVA()` label
   pairs it.
 - `gruntz walls diff <rva> --try FILE --against-tree` shows which differing rows
-  that trial fixes and adds; `diagnose`, `semdiff`, `register-trace` and
+  that trial fixes and adds, `--structure` only the rows that differ with
+  registers and stack slots masked; `diagnose`, `semdiff`, `register-trace` and
   `stack-trace` take `--try` too. Never swap a trial into the tree to look at it.
 - `gruntz walls keys <rva>` says for two operands in the wrong order whether the
   count of names can turn them, or only other temporaries in front of the place,

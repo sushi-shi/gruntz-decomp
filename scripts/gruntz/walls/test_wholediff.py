@@ -3,8 +3,9 @@
 import unittest
 
 from gruntz.walls.semdiff import Line
-from gruntz.walls.wholediff import (against, against_lines, align, counts, instructions,
-                                    listing, summary, tally)
+from gruntz.walls.wholediff import (Structure, against, against_lines, align, counts,
+                                    differing, instructions, listing, structural, structure,
+                                    summary, tally)
 
 ME = "?Fn@C@@QAEHXZ"
 
@@ -80,6 +81,36 @@ class Branches(unittest.TestCase):
         ours = side("test eax,eax", "je 0xc", "inc ecx", "ret")
         self.assertEqual(marks(ours, side("test eax,eax", "je 0x8", "inc ecx", "ret")), " B  ")
         self.assertEqual(marks(ours, side("test eax,eax", "jne 0xc", "inc ecx", "ret")), " B  ")
+
+
+class Structures(unittest.TestCase):
+    RETAIL = ("test eax,eax", "je 0x14", ("call 0x0", "?G@@YAXXZ"), "mov eax,0x1", "ret",
+              "xor eax,eax", "ret")
+
+    def of(self, *ours):
+        return structure(align(side(*ours), side(*self.RETAIL)))
+
+    def test_registers_and_slots_do_not_count(self):
+        rows = align(side("mov eax,DWORD PTR [esp+0x8]", "push esi", "ret"),
+                     side("mov ecx,DWORD PTR [esp+0xc]", "push edi", "ret"))
+        self.assertEqual(structure(rows), Structure(0, 0, 0))
+        self.assertEqual(str(structure(rows)), "structure: the same")
+        self.assertEqual(len(differing(rows)), 2)
+        self.assertEqual(differing(structural(rows)), [])
+
+    def test_a_jump_to_another_place(self):
+        self.assertEqual(self.of("test eax,eax", "je 0xc", *self.RETAIL[2:]), Structure(0, 1, 0))
+
+    def test_blocks_that_changed_place(self):
+        found = self.of("test eax,eax", "jne 0xc", "xor eax,eax", "ret", ("call 0x0", "?G@@YAXXZ"),
+                        "mov eax,0x1", "ret")
+        self.assertEqual(found.instructions, 3)        # the jump, and the block of two
+        self.assertEqual(found.order, 2)               # the jump's condition, one exit
+
+    def test_an_operand_and_a_call_of_another_function_count(self):
+        found = self.of(*self.RETAIL[:2], ("call 0x0", "?H@@YAXXZ"), "mov eax,0x2",
+                        *self.RETAIL[4:])
+        self.assertEqual(found, Structure(2, 0, 1))
 
 
 class AgainstTheTree(unittest.TestCase):
