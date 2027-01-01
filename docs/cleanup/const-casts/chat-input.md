@@ -5,7 +5,7 @@
 [CGruntzChatBox::HandleTextInputKey](../../../src/Gruntz/ChatBox.cpp#L63) contains:
 
 ```cpp
-char* input = const_cast<char*>(static_cast<const char*>(m_gameText->GetInputText()));
+char* input = const_cast<char*>(static_cast<const char*>(m_gameText->GetCurInput()));
 multi->BroadcastChatLine(input, 1, 1, NULL);
 ```
 
@@ -13,7 +13,7 @@ The cast bypasses CString's mutation contract. The caller's storage is mutable, 
 
 ## Owner and SDK contract
 
-[GetInputText](../../../include/Gruntz/ChatMgr.h#L36) returns `CString` **by value**, copying the mutable `m_inputText` member. It does not return a writable buffer or a reference to that member.
+[GetCurInput](../../../include/Gruntz/ChatMgr.h#L36) returns `CString` **by value**, copying the mutable `m_inputText` member. It does not return a writable buffer or a reference to that member.
 
 The project's [pinned VC5 toolchain](../../vc5/toolchain-vc50-sp3.md) includes the actual MFC implementation; [the packager](../../../scripts/create-toolchain-release.py#L211) preserves its source under `msvc/mfc-src`. These are the relevant SDK definitions, inspected in that package:
 
