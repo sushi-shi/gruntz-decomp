@@ -1373,7 +1373,6 @@ void CCompConAI::Deactivate() {
     m_active = false;
 }
 
-// @early-stop
 RVA(0x0002ae00, 0x42e)
 b32 CCompConAI::HandleUnitContact(CGrunt* actor, CGrunt* other) {
     if (other->IsEntranceCommitted() == false) {
@@ -1435,9 +1434,10 @@ b32 CCompConAI::HandleUnitContact(CGrunt* actor, CGrunt* other) {
         return true;
     }
 
-    Coord goal = actor->GetScreenTile();
-    goal.m_y += GetRandom(9) - 5;
-    goal.m_x += GetRandom(9) - 5;
+    i32 goalY = ScreenTile(actor).m_y;
+    i32 goalX = ScreenTile(actor).m_x;
+    goalY += GetRandom(9) - 5;
+    goalX += GetRandom(9) - 5;
     CRect box(
         actor->GetScreenTile().m_x - 5,
         actor->GetScreenTile().m_y - 5,
@@ -1447,8 +1447,8 @@ b32 CCompConAI::HandleUnitContact(CGrunt* actor, CGrunt* other) {
     m_mapMgr->Clip(&box);
     RouteUnitTo(
         actor,
-        goal.m_x,
-        goal.m_y,
+        goalX,
+        goalY,
         BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKES) | BRICKZ_CELL_OCCUPIED,
         0,
         0
