@@ -482,7 +482,6 @@ i32 CDirectDrawSurface::SetDestColorKey(u32 key) {
     return SetColorKey(DDCKEY_DESTBLT, &ck);
 }
 
-// @early-stop
 RVA(0x0013ebb0, 0x126)
 void CDirectDrawSurface::FlipVertical() {
     if (GetHeight() <= 1) {
@@ -498,24 +497,27 @@ void CDirectDrawSurface::FlipVertical() {
         return;
     }
 
-    i32 height = GetHeight();
+    // The locals and the loops of the surviving CDib::Invert.
+    u32 k, s, d;
+    i32 j;
     i32 width = GetWidth();
-    for (i32 y = 0; y < height / 2; y++) {
-        i32 x;
-        i32 top = GetRowOffset(y);
-        for (x = 0; x < width; x++) {
-            line[x] = bits[top++];
+    i32 height = GetHeight();
+
+    for (i32 i = 0; i < height / 2; i++) {
+        k = GetRowOffset(i);
+        for (j = 0; j < width; j++) {
+            line[j] = bits[k++];
         }
 
-        i32 bottom = GetRowOffset(height - y - 1);
-        top = GetRowOffset(y);
-        for (x = 0; x < width; x++) {
-            bits[top++] = bits[bottom++];
+        s = GetRowOffset(height - 1 - i);
+        d = GetRowOffset(i);
+        for (j = 0; j < width; j++) {
+            bits[d++] = bits[s++];
         }
 
-        bottom = GetRowOffset(height - y - 1);
-        for (x = 0; x < width; x++) {
-            bits[bottom++] = line[x];
+        d = GetRowOffset(height - 1 - i);
+        for (j = 0; j < width; j++) {
+            bits[d++] = line[j];
         }
     }
 
