@@ -218,6 +218,8 @@ b32 CImage::CopyFrom(CImage* other) {
     }
     m_surface->Fill(0);
     b32 copied = m_surface->Blt(other->m_surface);
+    // Retail bug: Blt answers with an HRESULT, so this is true when the copy has failed and false
+    // when it was made.
     return copied != 0;
 }
 
@@ -264,6 +266,10 @@ b32 CImage::Reload(CRezItm* src, b32 keyed) {
         return false;
     }
 
+    // Retail bug: the file that Load read in is not given back with UnLoad as Resolve does, so each
+    // picture restored after the surfaces were lost keeps its file in memory.
+    // Retail bug: keyed is not asked here, so a picture loaded without a transparent color gets one.
+    // The other loaders go through SurfaceColorKey.
     return m_surface->LoadFromMemory(
         GetWorld()->GetDirectDrawMgr(),
         data,
@@ -405,6 +411,8 @@ void CImage::RenderFrameClipped(CVirtPage* target, i32 x, i32 y, RECT* clipRect,
     DATA(0x002bf228)
     static CRenderState s_state;
     if (s_state.Init(GetWorld(), 0, x, y, stateFlags, 0)) {
+        // Retail bug: nothing clears the clip of the call before, and s_state outlives the call, so
+        // a picture drawn without a clip gets the last one.
         if (clipRect != NULL) {
             s_state.m_clip = *clipRect;
         }
@@ -492,11 +500,16 @@ void CImage::BlitShadeMirrorInvert(CRenderState* info, CVirtPage* dst) {
     DECLARE_IMAGE_DEST_EXTENTS(info, x, y, right, bottom);
     DECLARE_CLIPPED_IMAGE_RECT(d, info, dst, x, y, right, bottom, w, h)
     RECT s;
+    // Retail bug: the blitter takes the clip of a mirrored picture in the order of the screen, as
+    // BlitShadeMirror gives it. Counted from the right here, a picture turned both ways shows the
+    // wrong half when a side is clipped.
     s.left = right - d.right;
     s.top = bottom - d.bottom;
     s.right = s.left + w - 1;
     s.bottom = s.top + h - 1;
     if (info->m_hasShadeOverride) {
+        // Retail bug: m_light is not set from m_fillFraction as in BlitShade, so the picture is
+        // drawn with the light of whoever drew it last.
         m_shadeBlitter->Select(info->GetShadeMode(), info->m_shadeTable);
     }
     m_shadeBlitter->Blit(&d, dst->GetSurface(), &s, true, true);
@@ -515,6 +528,8 @@ void CImage::BlitShadeMirror(CRenderState* info, CVirtPage* dst) {
     s.right = s.left + w - 1;
     s.bottom = s.top + h - 1;
     if (info->m_hasShadeOverride) {
+        // Retail bug: m_light is not set from m_fillFraction as in BlitShade, so the picture is
+        // drawn with the light of whoever drew it last.
         m_shadeBlitter->Select(info->GetShadeMode(), info->m_shadeTable);
     }
     m_shadeBlitter->Blit(&d, dst->GetSurface(), &s, true, false);
@@ -533,6 +548,8 @@ void CImage::BlitShadeInvert(CRenderState* info, CVirtPage* dst) {
     s.right = s.left + w - 1;
     s.bottom = s.top + h - 1;
     if (info->m_hasShadeOverride) {
+        // Retail bug: m_light is not set from m_fillFraction as in BlitShade, so the picture is
+        // drawn with the light of whoever drew it last.
         m_shadeBlitter->Select(info->GetShadeMode(), info->m_shadeTable);
     }
     m_shadeBlitter->Blit(&d, dst->GetSurface(), &s, false, true);

@@ -64,6 +64,8 @@ void CSprite::BltDirty(CVirtPage* dst, CVirtPage* src) {
     m_lastDirty = m_dirty;
     if (m_dirty.m_armed != -1) {
         RECT* r = &m_dirty.m_rect;
+        // Retail bug: m_rect holds the last column and row of the picture, but BltFast stops in
+        // front of them, so these two stay on the screen.
         dst->GetSurface()->BltFast(r->left, r->top, src->GetSurface(), r, DDBLTFAST_WAIT);
         m_dirty.Invalidate();
     }

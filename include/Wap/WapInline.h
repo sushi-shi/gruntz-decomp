@@ -79,6 +79,8 @@ inline CTransientImage::~CTransientImage() {
 
 RVA(0x00157280, 0x30)
 inline b32 CTransientImage::PlaceImage(i32 x, i32 y, const char* imageSetName, i32 frameIndex) {
+    // Retail bug: the answer is not asked for. Where the picture is not found the item is added all
+    // the same, and Render goes through its NULL image.
     SetImageByName(imageSetName, frameIndex);
     return CTransientDrawItem::SetPosition(x, y);
 }

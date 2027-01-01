@@ -152,6 +152,8 @@ i32 CAniMgr::LoadFromTree(CRezDir* tree, const char* prefix, const char* separat
                 } else {
                     strcpy(keyBuffer, source->GetName());
                 }
+                // Retail bug: the key is not looked up first as CSoundMgr::LoadFromTree does, so an
+                // animation that is there already is replaced and never deleted.
                 if (LoadAnimationFromSource(keyBuffer, source) != NULL) {
                     ++loadedCount;
                 }

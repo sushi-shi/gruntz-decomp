@@ -376,7 +376,8 @@ b32 CWap::LoadSnapshotHeader(
         return false;
     }
 
-    // Retail reads into the pointer argument slot, overwriting subsequent arguments.
+    // Retail bug: the header is read over the pointer itself and the arguments behind it, and not
+    // into the record the pointer leads to.
     archive.Read(&header, sizeof(CSnapshotHeader));
     if (data != NULL && dataSize > 0) {
         archive.Read(data, dataSize);
