@@ -99,17 +99,23 @@ def lines(units: list[str] | None, scores: dict[tuple[str, str], float]) -> dict
     return said
 
 
+def told_exact(scores: dict[tuple[str, str], float]) -> tuple[int, int]:
+    """(functions that are exact only by the table, the numbers it tells for it)."""
+    from gruntz.names_in_front import table
+    rows = table.read(TABLE)
+    return (sum(scores.get((row.unit, row.function), 0.0) >= table.EXACT for row in rows),
+            table.numbers(rows))
+
+
 def summary(scores: dict[tuple[str, str], float]) -> list[str]:
     """The end of a full build: one line for the whole table, one per unit
     with a row that no longer holds."""
     said = lines(None, scores)
     if not said:
         return []
-    from gruntz.names_in_front import table
-    rows = table.read(TABLE)
-    held = sum(scores.get((row.unit, row.function), 0.0) >= table.EXACT for row in rows)
+    held, numbers = told_exact(scores)
     out = [f"[names-in-front] {held} function(s) of {len(said)} unit(s) are exact only by "
-           f"{TABLE_REL}"]
+           f"the {numbers} number(s) of {TABLE_REL}"]
     out += [f"[names-in-front] {unit}: {line}" for unit, unit_lines in said.items()
             for line in unit_lines[1:]]
     return out

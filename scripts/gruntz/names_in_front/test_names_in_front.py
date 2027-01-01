@@ -334,8 +334,9 @@ class Lines(unittest.TestCase):
             self.assertEqual(names_in_front.lines(["zeta"], scores), {
                 "zeta": [f"1 function(s) exact only by {names_in_front.TABLE_REL}: ?f@@YAXXZ"]})
             said = names_in_front.summary(scores)
+            self.assertEqual(names_in_front.told_exact(scores), (1, 2))
         self.assertEqual(said[0], "[names-in-front] 1 function(s) of 2 unit(s) are exact only by "
-                                  f"{names_in_front.TABLE_REL}")
+                                  f"the 2 number(s) of {names_in_front.TABLE_REL}")
         self.assertIn("has a row and is not exact: ?g@@YAXXZ", said[1])
 
     def test_a_row_that_still_fits_stays_as_it_is(self):
@@ -365,9 +366,10 @@ class Lines(unittest.TestCase):
         text = findings.text({"u": {"?exact": exact, "?moves": moves, "?still": still}}, [row],
                              {"u": {"?exact": 100.0, "?still": 100.0}}, [],
                              {("u", "?exact"): 99.5, ("u", "?still"): 100.0, ("u", "?moves"): 98.0})
-        self.assertIn("3 functions in 1 units: 1 exact with a count, 1 change and are never "
-                      "exact, 1 do not change.", text)
         self.assertIn("| u | `?exact` | 99.00 | names +383 | its own |", text)
+        self.assertIn("**2 functions are below 100 with the table applied.** 1 of them change with a "
+                      "count and are never exact, 1 change with none. 1 of the 2 were exact", text)
+        self.assertIn("**The table has 1 rows and tells 1 numbers**: 1 of the 3 functions", text)
         self.assertIn("**MAX below 100: 2.** 1 are exact with a count", text)
         self.assertIn("**MAX 100 and not exact today: 1.** The table brings 0 back. 1 it does", text)
 

@@ -94,7 +94,8 @@ def by_best(found: dict[str, dict[str, search.Function]], bank: dict[tuple[str, 
     below = len(kinds["proven"]) + len(kinds["more"]) + len(kinds["neither"])
     return ["## By the best banked score", "",
             f"**MAX below 100: {below}.** {len(kinds['proven'])} are exact with a count, so their "
-            f"source is proven and the next bank makes their MAX 100. {len(kinds['more'])} more score "
+            f"source is proven: the build has the table, and a bank makes their MAX 100. "
+            f"{len(kinds['more'])} more score "
             f"higher than their MAX with a count and are not exact. {len(kinds['neither'])} do not.",
             *_table(["Proven by a count", "Function", "MAX", "With a count"], kinds["proven"]),
             *_table(["More than MAX", "Function", "MAX", "With a count"], kinds["more"]),
@@ -124,9 +125,16 @@ def text(found: dict[str, dict[str, search.Function]], rows: list[table.Row],
             else:
                 classes["still"].append([unit, f"`{name}`", now, *_orders(function)])
     total = sum(map(len, classes.values()))
-    lines = [HEAD, f"{total} functions in {len(found)} units: {len(classes['exact'])} exact with a "
-             f"count, {len(classes['change'])} change and are never exact, {len(classes['still'])} "
-             f"do not change. The table has {len(rows)} rows with {table.numbers(rows)} numbers.", "",
+    left = len(classes["change"]) + len(classes["still"])
+    once = sum((bank or {}).get((unit, name), 0.0) >= table.EXACT for unit, functions in found.items()
+               for name in functions if (unit, name) not in told)
+    lines = [HEAD, f"**{left} functions are below 100 with the table applied.** "
+             f"{len(classes['change'])} of them change with a count and are never exact, "
+             f"{len(classes['still'])} change with none. {once} of the {left} were exact before with "
+             f"the source that they have today (MAX 100); the other {left - once} are unproven.", "",
+             f"**The table has {len(rows)} rows and tells {table.numbers(rows)} numbers**: "
+             f"{len(classes['exact'])} of the {total} functions that are below 100 without it are "
+             "exact with it.", "",
              *by_best(found, bank or {}, rows), "## Exact with a count",
              *_table(["Unit", "Function", "Without", "More than ours", "Number"],
                      classes["exact"]),

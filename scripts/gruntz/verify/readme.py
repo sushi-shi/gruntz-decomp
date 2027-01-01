@@ -119,11 +119,13 @@ def score_weights(cur: dict, ledger: dict, sizes: dict,
 
 
 def render_block(mods: dict, started_fzw: float, started_code: int,
-                 eng: dict, tot: dict) -> str:
+                 eng: dict, tot: dict, told: tuple[int, int] = (0, 0)) -> str:
     """The README score block (between the markers): everything at MAX, plus
     one CUR/MAX/HIST line. Every weight is the report's own size of a function
     (`scores.function_sizes`), and so is the total, to which only what has no
-    unit yet adds its size in the Model."""
+    unit yet adds its size in the Model. `told` says how many functions are
+    exact only because the compiler is told counts of names, and by how many
+    numbers."""
     tot_fn = eng["real_fn"]
     tot_code = started_code + eng["unmatched_code"]
 
@@ -154,6 +156,9 @@ def render_block(mods: dict, started_fzw: float, started_code: int,
         f"({_pct(tot['max'], tot_fn):.2f}%) &middot; "
         f"{fuzzy(tot['cw']):.2f}% fuzzy.**",
         "",
+        *([f"{told[0]:,} of them are exact only because the compiler is told how many "
+           f"names stand in front of them, by {told[1]:,} numbers "
+           "([names in front](docs/tooling/names-in-front.md)).", ""] if told[0] else []),
         f"{tot_fn - tot['max']:,} functions are below 100 at MAX.",
         "",
         *table,

@@ -185,6 +185,9 @@ def _report(args, gate: bool) -> int:
     total = int(m.get("total_functions") or 0)
     print(f"scored {total} function(s) (EH band carved) - {exact} exact, "
           f"overall fuzzy {float(m.get('fuzzy_match_percent') or 0.0):.2f}%")
+    from gruntz import names_in_front
+    for line in names_in_front.summary(cur):
+        print(line)
     print(f"below the banked MAX (beyond EPS={EPS}): "
           f"{len(regress)} REGRESS ({len(carried)} carried, {len(fresh)} fresh), "
           f"{len(buckets.get('RESET', []))} RESET, "
@@ -295,10 +298,12 @@ def refresh_readme_block(report=None) -> bool:
     model = resolve()
     sizes = scores.function_sizes(doc)
     ledger, *_ = bank_rows(cur, base, fp, rvas)
+    from gruntz import names_in_front
     tot = rm.score_weights(cur, ledger, sizes, mods, rm.unit_modules(),
                            target_rvas(model))
     block = rm.render_block(mods, started_fzw, started_code,
-                            engine_universe(model), tot)
+                            engine_universe(model), tot,
+                            names_in_front.told_exact(cur))
     return rm.write_block(block)
 
 
@@ -562,9 +567,11 @@ def cmd_bank(argv) -> int:
         # `Fuzzy Max` reads the JUST-banked baseline, so the block and the
         # ledger describe the same tree state.
         banked = bl.load()
+        from gruntz import names_in_front
         tot = rm.score_weights(cur, banked, sizes, mods, rm.unit_modules(),
                                target_rvas(model))
-        block = rm.render_block(mods, started_fzw, started_code, eng, tot)
+        block = rm.render_block(mods, started_fzw, started_code, eng, tot,
+                                names_in_front.told_exact(cur))
         changed_r = rm.write_block(block)
         print(f"README score block "
               f"{'UPDATED' if changed_r else 'unchanged'} "
