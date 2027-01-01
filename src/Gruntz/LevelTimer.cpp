@@ -30,6 +30,7 @@
 #include <Wap/Wap.h>
 #include <Wap/WapFindInline.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/DynamicMgrLookupInline.h>
 #include <Wwd/PageMgr.h>
 
 #include <string.h>
@@ -117,11 +118,10 @@ i32 CLevelTimer::Update(unsigned long elapsedMs) {
         }
         i32 key = g_gameReg->GetPlayer(0).GetWarlordObjectId();
         if (key != 0) {
-            CDynamic* obj = NULL;
-            CDynamic* hit = NULL;
-            if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(key, obj)) {
-                hit = obj;
-            }
+            CDynamic* hit = LookupObjectById(
+                g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
+                key
+            );
             if (hit != NULL && hit->GetLogicRecord()->UserLogic() != NULL) {
                 static_cast<CWarlord*>(hit->GetLogicRecord()->UserLogic())->SetDeath();
             }
@@ -132,11 +132,10 @@ i32 CLevelTimer::Update(unsigned long elapsedMs) {
     if (static_cast<u32>(v) < 0xea60) {
         i32 key = g_gameReg->GetPlayer(0).GetWarlordObjectId();
         if (key != 0) {
-            CDynamic* obj = NULL;
-            CDynamic* hit = NULL;
-            if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(key, obj)) {
-                hit = obj;
-            }
+            CDynamic* hit = LookupObjectById(
+                g_gameReg->World()->ChildGroup()->m_registeredGameObjectsById,
+                key
+            );
             if (hit != NULL && hit->GetLogicRecord()->UserLogic() != NULL) {
                 static_cast<CWarlord*>(hit->GetLogicRecord()->UserLogic())->SetPanic();
             }
