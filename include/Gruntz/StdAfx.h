@@ -11,6 +11,7 @@
 
 #include <ButeMgr/ButeMgr.h>
 #include <Gruntz/LogicTypeTableInline.h>
+#include <Gruntz/MovingLogic.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/UserLogic.h>
 #include <RegMgr/RegMgr.h>
