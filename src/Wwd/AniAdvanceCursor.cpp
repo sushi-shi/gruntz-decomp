@@ -2,14 +2,11 @@
 
 #include <rva.h>
 
-#include <Wwd/WwdFactoryObject.h>
-
 #include <DDrawMgr/AniAdvance.h>
 #include <DDrawMgr/DDrawSubMgr.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/Logic.h>
-#include <DDrawMgr/LogicCtorInline.h>
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/AniElement.h>
@@ -36,203 +33,11 @@
 #include <Wwd/WwdAnimStepMode.h>
 #include <Wwd/WwdGameObjectFamily.h>
 #include <Wwd/WwdObjMgr.h>
-#include <Wwd/WwdRectOverlapInline.h>
 
 #include <string.h>
 
 namespace {
 #include <Gruntz/GameRand.h>
-}
-
-RVA(0x0015b340, 0x2b)
-i32 CLogic::Consume(i32 amount) {
-    i32 remaining = m_timeDelay;
-    if (remaining == 0) {
-        return remaining;
-    }
-    if (static_cast<u32>(amount) >= static_cast<u32>(remaining)) {
-        m_timeDelay = 0;
-        return 0;
-    }
-    m_timeDelay = remaining - amount;
-    return 1;
-}
-
-RVA(0x0015b370, 0x1d)
-b32 CDynamic::IsValid() {
-    if (m_logicRecord == NULL) {
-        return false;
-    }
-    if (m_world != NULL && m_id != WAPOBJ_ID_NONE) {
-        return true;
-    }
-    return false;
-}
-
-RVA(0x0015b390, 0x128)
-CDynamic::CDynamic(CWap* owner, i32 id, i32 objectFlags)
-    : CRenderState(owner, id, objectFlags, CRenderState::INLINE_SEED),
-      m_region(WwdRegion::INLINE_SEED),
-      m_shadow(WwdDirtyRect::INLINE_SEED) {
-    AttachToOwner(owner, id);
-}
-
-RVA_COMPGEN(0x0015b4c0, 0x1e, ??_GCDynamic@@UAEPAXI@Z)
-
-RVA_COMPGEN(0x0015b4f0, 0xde, ??1CDynamic@@UAE@XZ)
-
-RVA(0x0015b650, 0x4d)
-void CDynamic::Notify(CDynamic* p) {
-    if (m_flags & IDX(WWD_GAME_OBJECT_FLAG_AUTO_HIT_DAMAGE)) {
-        m_health -= p->GetDamage();
-        if (m_health <= 0) {
-            m_logicRecord->SetLogicEvent(ACT_HEALTH_DEPLETED);
-        }
-    } else {
-        CLogic* h = m_hitLogic;
-        if (h != NULL) {
-            m_hitSource = p;
-            h->Dispatch(this);
-        }
-    }
-}
-
-RVA(0x0015b6a0, 0xb)
-i32 CAniAdvanceCursor::IsValid() {
-    return m_boundObject != NULL;
-}
-
-RVA_COMPGEN(0x0015b6b0, 0x1e, ??_GCAniAdvanceCursor@@UAEPAXI@Z)
-
-RVA_COMPGEN(0x0015b6d0, 0x5b, ??1CAniAdvanceCursor@@UAE@XZ)
-
-RVA(0x0015b730, 0x2b)
-CAniAdvanceCursor::CAniAdvanceCursor(CWap* owner, i32 id, i32 flags)
-    : CWapObj(owner, id, flags, CWapObj::NO_SEED) {
-    m_boundObject = NULL;
-    m_animation = NULL;
-    m_currentRecord = NULL;
-}
-
-RVA(0x0015b760, 0x6)
-unsigned long CSprite::GetType() {
-    return CLASSID_WWD_SPRITE_OBJECT;
-}
-
-RVA_COMPGEN(0x0015b770, 0x1e, ??_GCSprite@@UAEPAXI@Z)
-
-RVA_COMPGEN(0x0015b790, 0x1a6, ??1CSprite@@UAE@XZ)
-
-RVA(0x0015b940, 0x38)
-b32 CSprite::Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) {
-    m_soundCue = NULL;
-    m_animationCursor.BindSprite(this);
-    return CDynamic::Setup(x, y, sortKey, logicTemplate);
-}
-
-RVA(0x0015ba20, 0x1c)
-void CSprite::Render(CVirtPage* pair) {
-    if (m_frameImage) {
-        m_frameImage->RenderImage(this, pair);
-    }
-}
-
-RVA(0x0015ba40, 0x1d)
-b32 CWwdDeferredObject::IsValid() {
-    if (m_logicRecord == NULL) {
-        return false;
-    }
-    if (m_world != NULL && m_id != WAPOBJ_ID_NONE) {
-        return true;
-    }
-    return false;
-}
-
-RVA(0x0015ba60, 0x6)
-unsigned long CWwdDeferredObject::GetType() {
-    return CLASSID_WWD_DEFERRED_OBJECT;
-}
-
-RVA(0x0015ba70, 0x3)
-void CWwdDeferredObject::Render(CVirtPage*) {}
-
-RVA(0x0015ba80, 0x3)
-void CWwdDeferredObject::BltDirty(CVirtPage*, CVirtPage*) {}
-
-RVA(0x0015ba90, 0x3)
-void CWwdDeferredObject::BltDirtyEx(CRenderSurface*, CVirtPage*, CVirtPage*) {}
-
-RVA(0x0015baa0, 0x3)
-void CWwdDeferredObject::BltDirtyRegions(CVirtPage*, CVirtPage*, CVirtPage*) {}
-
-RVA_COMPGEN(0x0015bab0, 0x1e, ??_GCWwdDeferredObject@@UAEPAXI@Z)
-RVA(0x0015bad0, 0x153)
-CWwdDeferredObject::~CWwdDeferredObject() {
-    Unload();
-}
-
-RVA(0x0015bc30, 0x16)
-b32 CWwdDeferredObject::SetupDeferred(i32 sortKey, CLogic* logicTemplate) {
-    return CDynamic::Setup(0, 0, sortKey, logicTemplate);
-}
-
-RVA(0x0015bcd0, 0xb)
-b32 CWwdGameObject::IsValid() {
-    return m_logicRecord != NULL;
-}
-
-RVA(0x0015bce0, 0x6)
-unsigned long CWwdGameObject::GetType() {
-    return CLASSID_WWD_CONTAINER_OBJECT;
-}
-
-RVA_COMPGEN(0x0015bcf0, 0x1e, ??_GCWwdGameObject@@UAEPAXI@Z)
-RVA(0x0015bd10, 0x1ef)
-CWwdGameObject::~CWwdGameObject() {
-    Unload();
-}
-
-RVA(0x0015bfb0, 0x4a)
-i32 CDynamicMgr::RectsOverlap(RECT* a, RECT* b) {
-    return CDDrawRectsOverlap(a, b);
-}
-
-RVA(0x0015c000, 0x1d)
-b32 CWwdDotObject::IsValid() {
-    if (m_logicRecord == NULL) {
-        return false;
-    }
-    if (m_world != NULL && m_id != WAPOBJ_ID_NONE) {
-        return true;
-    }
-    return false;
-}
-
-RVA(0x0015c020, 0x6)
-unsigned long CWwdDotObject::GetType() {
-    return CLASSID_WWD_DOT_OBJECT;
-}
-
-RVA(0x0015c030, 0x7)
-u8 CWwdDotObject::GetDotColor() {
-    return m_dotColor;
-}
-
-RVA(0x0015c040, 0xd)
-void CWwdDotObject::SetDotColor(u8 dotColor) {
-    m_dotColor = dotColor;
-}
-
-RVA_COMPGEN(0x0015c050, 0x1e, ??_GCWwdDotObject@@UAEPAXI@Z)
-RVA(0x0015c070, 0x159)
-CWwdDotObject::~CWwdDotObject() {
-    Unload();
-}
-
-RVA(0x0015c1d0, 0x26)
-b32 CWwdDotObject::SetupDot(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate, i32 dotColor) {
-    m_dotColor = static_cast<u8>(dotColor);
-    return CDynamic::Setup(x, y, sortKey, logicTemplate);
 }
 
 // @early-stop

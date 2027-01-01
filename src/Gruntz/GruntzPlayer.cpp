@@ -109,6 +109,9 @@
 
 class CImage;
 
+DATA(0x0024c3f0)
+b32 g_playerColorAvailable[TINT_COUNT];
+
 RVA(0x000da790, 0xb0)
 CPlayerSlot::CPlayerSlot() {
     m_playerIndex = -1;

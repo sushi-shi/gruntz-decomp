@@ -1029,7 +1029,7 @@ rva	size	name	owner	class
 0x002515d8	0xc	?SW_2515d8@@3UGruntDirectionCell@@A	gruntspawnconfig	copy
 0x002bf29c	0x1	_?$S@?1??RenderFrameClipped@CImage@@QAEXPAVCVirtPage@@HHPAUtagRECT@@H@Z@4EA$S	cimage	copy
 0x002bf314	0x1	_?$S@?1??RenderFrame@CImage@@QAEXPAVCVirtPage@@HHH@Z@4EA$S	cimage	copy
-0x002bf388	0x1	_?$S@?1??UpdateObjects@CDynamicMgr@@UAEXH@Z@4EA$S	wwdobjmgr	copy
+0x002bf388	0x1	_?$S@?1??UpdateObjects@CDynamicMgr@@UAEXH@Z@4EA$S	dynamicmgr	copy
 0x002bf67c	0x1	_?$S@?1??GetPoint@CButeMgr@@QAEAAVCPoint@@PBD0@Z@4EA$S	butemgr	copy
 0x002bf680	0x1	_?$S@?1??GetRange@CButeMgr@@QAEAAVCARange@@PBD0@Z@4EA$S	butemgr	copy
 0x002bf684	0x1	_?$S@?1??GetVector@CButeMgr@@QAEAAVCAVector@@PBD0@Z@4EA$S	butemgr	copy
@@ -1042,7 +1042,7 @@ rva	size	name	owner	class
 0x002bf6d0	0x10	_?defVal@?1??GetRect@CButeMgr@@QAEAAVCRect@@PBD0@Z@4V3@A$S	butemgr	copy
 0x002c127d	0x1	??_B?1??GetRandomNumber@@YAHXZ@51	include/Gruntz/GameRand.h:GetRandomNumber	common
 0x002c1288	0x4	?s_holdrand@?1??GetRandomNumber@@YAHXZ@4JA	include/Gruntz/GameRand.h:GetRandomNumber	common
-0x002c278c	0x1	??_B?1??GetRandomNumber@?A0x303bff2c82ad75df@@YAHXZ@51	src/Wwd/WwdFactoryObject.cpp:GetRandomNumber	common
-0x002c2798	0x4	?s_holdrand@?1??GetRandomNumber@?A0x303bff2c82ad75df@@YAHXZ@4JA	src/Wwd/WwdFactoryObject.cpp:GetRandomNumber	common
+0x002c278c	0x1	??_B?1??GetRandomNumber@?A0x58e2b1df02a8ef1c@@YAHXZ@51	src/Wwd/AniAdvanceCursor.cpp:GetRandomNumber	common
+0x002c2798	0x4	?s_holdrand@?1??GetRandomNumber@?A0x58e2b1df02a8ef1c@@YAHXZ@4JA	src/Wwd/AniAdvanceCursor.cpp:GetRandomNumber	common
 0x002c279c	0x1	??_B?1??GetRandomNumber@?A0x6c2b5d26f4a3ec60@@YAHXZ@51	src/DDrawMgr/FaderSine.cpp:GetRandomNumber	common
 0x002c27a8	0x4	?s_holdrand@?1??GetRandomNumber@?A0x6c2b5d26f4a3ec60@@YAHXZ@4JA	src/DDrawMgr/FaderSine.cpp:GetRandomNumber	common

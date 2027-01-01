@@ -2,8 +2,6 @@
 
 #include <rva.h>
 
-#include <Wwd/WwdObjMgr.h>
-
 #include <DDrawMgr/DDrawSubMgrPages.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DDrawSurfacePair.h>
@@ -31,12 +29,12 @@
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>
 #include <Wwd/LogicRecordEvent.h>
-#include <Wwd/WwdFactoryObject.h>
 #include <Wwd/WwdFile.h>
 #include <Wwd/WwdGameObjectFamily.h>
+#include <Wwd/WwdGameObjectFamilyInline.h>
+#include <Wwd/WwdObjMgr.h>
 #include <Wwd/WwdObjMgrInline.h>
 #include <Wwd/WwdObjMgrMacros.h>
-#include <Wwd/WwdRectOverlapInline.h>
 
 #include <new>
 
@@ -46,6 +44,10 @@ DATA(0x0021ab20)
 b32 g_soundEnabled = true;
 DATA(0x0021ab24)
 i32 g_soundVolumePercent = 100;
+DATA(0x002bf3bc)
+u32 g_engineFrameDelta = 0;
+DATA(0x002bf3c0)
+u32 g_engineTimeMs = 0;
 
 RVA(0x001591e0, 0x5)
 void CDynamicMgr::Unload() {
@@ -164,7 +166,7 @@ CSprite* CDynamicMgr::CreateSpriteObject(
     CLogic* logicTemplate,
     i32 objectFlags
 ) {
-    CSprite* result = new CSprite(GetWorld(), id, objectFlags, CDynamic::INLINE_BASE);
+    CSprite* result = new CSprite(GetWorld(), id, objectFlags);
     if (result->Setup(x, y, sortKey, logicTemplate) == 0) {
         if (result != NULL) {
             delete result;
@@ -174,7 +176,7 @@ CSprite* CDynamicMgr::CreateSpriteObject(
     InsertSorted(result, 1);
     if (HAS(static_cast<WwdGameObjectFlags>(objectFlags),
             WWD_GAME_OBJECT_FLAG_DISPATCH_ON_CREATE)) {
-        result->GetLogicRecord()->m_dispatch(result);
+        result->GetLogicRecord()->Dispatch(result);
     }
     return result;
 }
@@ -298,18 +300,10 @@ void CDynamicMgr::UpdateObjects(i32 advanceClock) {
     while (pos != NULL) {
         CWwdGameObject* obj = static_cast<CWwdGameObject*>(NextChild(pos));
         CLogic* record = obj->GetLogicRecord();
-        if (record->Consume(static_cast<i32>(g_engineFrameDelta)) == 0) {
-            i32* refc = &record->m_frameDelay;
-            if (*refc != 0) {
-                --*refc;
-            } else {
-                record->Dispatch(static_cast<CDynamic*>(obj));
-            }
-        }
-        WwdGameObjectFlags objectFlags = static_cast<WwdGameObjectFlags>(obj->m_flags);
-        if (HAS(objectFlags, WWD_GAME_OBJECT_FLAG_PENDING_DELETE)) {
+        record->Update(obj, g_engineFrameDelta);
+        if (obj->HasFlags(WWD_GAME_OBJECT_FLAG_PENDING_DELETE)) {
             s_killQueue.Add(static_cast<CObject*>(obj));
-        } else if (HAS(objectFlags, WWD_GAME_OBJECT_FLAG_SORT_PENDING)) {
+        } else if (obj->HasFlags(WWD_GAME_OBJECT_FLAG_SORT_PENDING)) {
             s_sortQueue.Add(static_cast<CObject*>(obj));
         }
     }
@@ -317,13 +311,12 @@ void CDynamicMgr::UpdateObjects(i32 advanceClock) {
     i32 i;
     for (i = 0; i < s_killQueue.GetSize(); i++) {
         CWwdGameObject* obj = static_cast<CWwdGameObject*>(s_killQueue.GetAt(i));
-        if (HAS(static_cast<WwdGameObjectFlags>(obj->m_flags),
-                WWD_GAME_OBJECT_FLAG_DISPATCH_OBJECT_REMOVED)) {
+        if (obj->HasFlags(WWD_GAME_OBJECT_FLAG_DISPATCH_OBJECT_REMOVED)) {
             CLogic* record = obj->GetLogicRecord();
             record->SetLogicEvent(ACT_OBJECT_REMOVED);
             record->Dispatch(static_cast<CDynamic*>(obj));
         }
-        if (HAS(static_cast<WwdGameObjectFlags>(obj->m_flags), WWD_GAME_OBJECT_FLAG_UNREGISTERED)) {
+        if (obj->HasFlags(WWD_GAME_OBJECT_FLAG_UNREGISTERED)) {
             if (obj != NULL) {
                 delete obj;
             }
@@ -448,97 +441,59 @@ void CDynamicMgr::ClearChildren() {
 }
 
 // @early-stop
-RVA(0x00159f00, 0x22e)
-void CDynamicMgr::CollideBroadcast() {
-    i32 mask1;
-    i32 mask2;
-    POSITION pos = m_list.GetHeadPosition();
-    while (pos != NULL) {
-        CDynamic* oi = NextChild(pos);
-        if (!(oi->m_flags & IDX(WWD_GAME_OBJECT_FLAG_NO_HIT))) {
-            POSITION ip = pos;
-            while (ip != NULL) {
-                CDynamic* oj = NextChild(ip);
-                i32 fj = oj->m_flags;
-                if (fj & IDX(WWD_GAME_OBJECT_FLAG_NO_HIT)) {
-                    continue;
-                }
-                i32 fi = oi->m_flags;
-                if (WorldSpaceDifference(oj->m_flags, oi->m_flags)) {
-                    continue;
-                }
-
-                if (!(fi & IDX(WWD_GAME_OBJECT_FLAG_SAFE))
-                    && !(fj & IDX(WWD_GAME_OBJECT_FLAG_DISABLE_ATTACKS))) {
-                    mask1 = ObjectTypeBits(oj->m_objectType, oi->m_hitTypeFlags);
-                    mask2 = oj->AttackBits(oi);
-                    if (mask1 || mask2) {
-                        b32 overlap;
-                        if (!oj->HasAttackBounds()) {
-                            overlap = false;
-                        } else if (!oi->HasHitBounds()) {
-                            overlap = false;
-                        } else {
-                            RECT ra, rb;
-                            PLACE_OBJECT_RECT(ra, oi, m_area);
-                            PLACE_OBJECT_RECT(rb, oj, m_switchRect);
-                            overlap = RectsOverlap(&ra, &rb);
-                        }
-                        if (overlap) {
-                            if (mask2) {
-                                CLogic* attackLogic = oj->m_attackLogic;
-                                if (attackLogic != NULL) {
-                                    oj->m_attackTarget = oi;
-
-                                    attackLogic->Dispatch(oj);
-                                }
-                            }
-                            if (mask1) {
-                                if (oi->m_flags & IDX(WWD_GAME_OBJECT_FLAG_AUTO_HIT_DAMAGE)) {
-                                    oi->SetHealth(oi->GetHealth() - oj->GetDamage());
-                                    if (oi->GetHealth() <= 0) {
-
-                                        oi->GetLogicRecord()->SetLogicEvent(ACT_HEALTH_DEPLETED);
-                                    }
-                                } else {
-                                    CLogic* hitLogic = oi->m_hitLogic;
-                                    if (hitLogic != NULL) {
-                                        oi->m_hitSource = oj;
-                                        hitLogic->Dispatch(oi);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-
-                if (oj->m_flags & IDX(WWD_GAME_OBJECT_FLAG_SAFE)) {
-                    continue;
-                }
-                if (oi->m_flags & IDX(WWD_GAME_OBJECT_FLAG_DISABLE_ATTACKS)) {
-                    continue;
-                }
-                mask1 = ObjectTypeBits(oi->m_objectType, oj->m_hitTypeFlags);
-                mask2 = oi->AttackBits(oj);
-                if ((mask1 || mask2) && BoxesOverlap(oj, oi)) {
-                    if (mask2) {
-                        CLogic* attackLogic = oi->m_attackLogic;
-                        if (attackLogic != NULL) {
-                            oi->m_attackTarget = oj;
-                            attackLogic->Dispatch(oi);
-                        }
-                    }
-                    if (mask1) {
-                        oj->Notify(oi);
-                    }
-                }
+inline void CDynamicMgr::CollideObjects(CDynamic* first, CDynamic* second) {
+    if (second->HasFlags(WWD_GAME_OBJECT_FLAG_NO_HIT)) {
+        return;
+    }
+    if (second->HasFlags(WWD_GAME_OBJECT_FLAG_WORLD_SPACE)
+        != first->HasFlags(WWD_GAME_OBJECT_FLAG_WORLD_SPACE)) {
+        return;
+    }
+    if (!first->HasFlags(WWD_GAME_OBJECT_FLAG_SAFE)
+        && !second->HasFlags(WWD_GAME_OBJECT_FLAG_DISABLE_ATTACKS)) {
+        i32 hit = first->HitBits(second);
+        i32 attack = second->AttackBits(first);
+        if ((hit || attack) && BoxesOverlap(first, second)) {
+            if (attack) {
+                second->NotifyAttack(first);
+            }
+            if (hit) {
+                first->Notify(second);
+            }
+        }
+    }
+    if (!second->HasFlags(WWD_GAME_OBJECT_FLAG_SAFE)
+        && !first->HasFlags(WWD_GAME_OBJECT_FLAG_DISABLE_ATTACKS)) {
+        i32 hit = second->HitBits(first);
+        i32 attack = first->AttackBits(second);
+        if ((hit || attack) && BoxesOverlap(second, first)) {
+            if (attack) {
+                first->NotifyAttack(second);
+            }
+            if (hit) {
+                second->Notify(first);
             }
         }
     }
 }
 
+RVA(0x00159f00, 0x22e)
+void CDynamicMgr::CollideBroadcast() {
+    POSITION pos = m_list.GetHeadPosition();
+    while (pos != NULL) {
+        CDynamic* first = NextChild(pos);
+        if (first->HasFlags(WWD_GAME_OBJECT_FLAG_NO_HIT)) {
+            continue;
+        }
+        POSITION next = pos;
+        while (next != NULL) {
+            CollideObjects(first, NextChild(next));
+        }
+    }
+}
+
 RVA(0x0015a130, 0xdc)
-i32 CDynamicMgr::BoxesOverlap(CDynamic* areaObj, CDynamic* switchObj) {
+inline i32 CDynamicMgr::BoxesOverlap(CDynamic* areaObj, CDynamic* switchObj) {
     if (!switchObj->HasAttackBounds()) {
         return 0;
     }
@@ -549,7 +504,7 @@ i32 CDynamicMgr::BoxesOverlap(CDynamic* areaObj, CDynamic* switchObj) {
     RECT ra, rb;
     PLACE_OBJECT_RECT(ra, areaObj, m_area);
     PLACE_OBJECT_RECT(rb, switchObj, m_switchRect);
-    return CDDrawRectsOverlap(&ra, &rb);
+    return RectsOverlap(&ra, &rb);
 }
 
 // @early-stop
@@ -1239,34 +1194,10 @@ i32 CDynamicMgr::PruneOrphans() {
     return n;
 }
 
-RVA(0x0015b270, 0x11)
-WwdDirtyRect::WwdDirtyRect() {
-    m_rect.left = COORD_UNSET;
-    m_armed = -1;
-}
-
-RVA(0x0015b2a0, 0xb)
-WwdGridNode::WwdGridNode() {
-    m_bucket = NULL;
-    m_reserved08 = 0;
-}
-
-RVA(0x0015b2b0, 0xe)
-WwdRegion::WwdRegion() : WwdGridNode(WwdGridNode::NO_SEED) {
-    SeedFields();
-}
-
-RVA(0x0015b2c0, 0x3d)
-CRenderState::CRenderState(CWap* owner, i32 id, i32 flags)
-    : CWapObj(owner, id, flags, CWapObj::NO_SEED), m_dirty(WwdDirtyRect::INLINE_SEED) {
-    m_screenX = COORD_UNSET;
-    m_clip.left = COORD_UNSET;
-    m_level = NULL;
-    m_stateFlags = SPRITE_STATE_NONE;
-}
-
-RVA(0x0015b300, 0x40)
-CLogic::CLogic(CWap* owner, i32 id, i32 logicFlags)
-    : CWapObj(owner, id, logicFlags, CWapObj::NO_SEED) {
-    ResetLogicFields();
-}
+RVA_COMPGEN(0x0015b4c0, 0x1e, ??_GCDynamic@@UAEPAXI@Z)
+RVA_COMPGEN(0x0015b4e0, 0x10, ??1WwdRegion@@QAE@XZ)
+RVA_COMPGEN(0x0015b6b0, 0x1e, ??_GCAniAdvanceCursor@@UAEPAXI@Z)
+RVA_COMPGEN(0x0015b770, 0x1e, ??_GCSprite@@UAEPAXI@Z)
+RVA_COMPGEN(0x0015bab0, 0x1e, ??_GCWwdDeferredObject@@UAEPAXI@Z)
+RVA_COMPGEN(0x0015bcf0, 0x1e, ??_GCWwdGameObject@@UAEPAXI@Z)
+RVA_COMPGEN(0x0015c050, 0x1e, ??_GCWwdDotObject@@UAEPAXI@Z)

@@ -73,8 +73,8 @@ void CWwdGrid::FreeBuckets() {
 
 RVA(0x00191840, 0x48)
 i32 CWwdGrid::Add(WwdRegion* r) {
-    i32 row = (r->m_y - m_bounds.m_minY) >> m_cellHeightShift;
-    i32 column = (r->m_x - m_bounds.m_minX) >> m_cellWidthShift;
+    i32 row = (r->m_position.y - m_bounds.m_minY) >> m_cellHeightShift;
+    i32 column = (r->m_position.x - m_bounds.m_minX) >> m_cellWidthShift;
     BucketHead* bucket = m_buckets + (row * m_cols + column);
     r->m_bucket = bucket;
     bucket->InsertFirst(r);

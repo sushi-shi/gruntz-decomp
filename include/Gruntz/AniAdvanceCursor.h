@@ -23,30 +23,10 @@ GZ_ENUM_CONST_END(AniAdvanceValue)
 class CAniAdvanceCursor : public CWapObj {
 public:
     inline i32 IsComplete() const;
-    enum EInlineCursor {
-        INLINE_CURSOR
-    };
     CAniAdvanceCursor() {}
 
     CAniAdvanceCursor(class CWap* owner, i32 id, i32 flags);
-    CAniAdvanceCursor(class CWap* owner, i32 id, i32 flags, EInlineCursor)
-        : CWapObj(owner, id, flags) {
-        m_boundObject = NULL;
-        m_animation = NULL;
-        m_currentRecord = NULL;
-    }
-    CAniAdvanceCursor(class CWap* owner, i32 id, i32 flags, CWapObj::ENoSeed)
-        : CWapObj(owner, id, flags, CWapObj::NO_SEED) {
-        m_boundObject = NULL;
-        m_animation = NULL;
-        m_currentRecord = NULL;
-    }
-    virtual ~CAniAdvanceCursor() OVERRIDE {
-        Unload();
-        m_id = -1;
-        m_flags = 0;
-        m_world = NULL;
-    }
+    virtual ~CAniAdvanceCursor() OVERRIDE;
     virtual i32 IsValid() OVERRIDE;
 
     virtual void Unload() OVERRIDE;

@@ -32,49 +32,23 @@ struct WwdRect {
 
 struct WwdGridNode : CBaseListItem {
     WwdGridNode();
+    ~WwdGridNode() {}
 
-    enum ENoSeed {
-        NO_SEED
-    };
-    WwdGridNode(ENoSeed) {}
     // @identity-TODO: node construction and region seeding zero this word;
     // grid traversal only consumes the bucket and coordinate members.
     i32 m_reserved08;
     BucketHead* m_bucket;
-    i32 m_x;
-    i32 m_y;
+    CPoint m_position;
 };
 
 inline i32 WwdRect::Contains(const WwdGridNode* point) const {
-    return point->m_x >= m_minX && point->m_y >= m_minY && point->m_x <= m_maxX
-           && point->m_y <= m_maxY;
+    return point->m_position.x >= m_minX && point->m_position.y >= m_minY
+           && point->m_position.x <= m_maxX && point->m_position.y <= m_maxY;
 }
 
 struct WwdRegion : WwdGridNode {
     WwdRegion();
 
-    enum EInlineSeed {
-        INLINE_SEED
-    };
-    WwdRegion(EInlineSeed) : WwdGridNode(WwdGridNode::NO_SEED) {
-        SeedFields();
-    }
-
-    enum EBaseCall {
-        BASE_CALL
-    };
-    WwdRegion(EBaseCall) : WwdGridNode() {
-        m_object = NULL;
-    }
-
-    void SeedFields() {
-        m_bucket = NULL;
-        m_reserved08 = 0;
-        m_object = NULL;
-    }
-
-    RVA(0x0015b4e0, 0x10)
-    ~WwdRegion() {}
     class CDynamic* m_object;
 };
 

@@ -50,7 +50,8 @@ public:
         m_payloadSize = 0;
     }
 
-    i32 Consume(i32 amount);
+    b32 Consume(u32 elapsedMs);
+    void Update(CDynamic* object, u32 elapsedMs);
 
     i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object);
     i32 CacheTargetId(void* context);
@@ -104,7 +105,7 @@ public:
     }
     i32 m_eventCode;
 
-    i32 m_timeDelay;
+    u32 m_timeDelay;
     i32 m_frameDelay;
     i32 m_userFlags;
     i32 m_minX;

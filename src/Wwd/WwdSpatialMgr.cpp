@@ -231,8 +231,8 @@ i32 CWwdSpatialMgr::DeactivateOutside(i32 centerX, i32 centerY) {
             if (y >= m_levelBounds.bottom) {
                 y = m_levelBounds.bottom;
             }
-            r->m_x = x;
-            r->m_y = y;
+            r->m_position.x = x;
+            r->m_position.y = y;
             WwdGameObjectFlags flags = static_cast<WwdGameObjectFlags>(obj->m_flags);
             i32 result;
             if (HAS(flags, WWD_GAME_OBJECT_FLAG_LARGE_ACTIVE_REGION)) {

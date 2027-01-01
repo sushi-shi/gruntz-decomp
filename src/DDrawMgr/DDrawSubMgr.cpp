@@ -54,13 +54,6 @@
 DATA(0x001eff2c)
 const float g_volumePercentUnitScale = 0.009999999776482582f;
 
-RVA(0x00156cb0, 0x20)
-CWapObj::CWapObj(CWap* owner, i32 id, i32 flags) {
-    m_id = id;
-    m_flags = flags;
-    m_world = owner;
-}
-
 RVA(0x00156cd0, 0x16)
 i32 CDDrawPaletteRegistry::IsValid() {
     if (m_world == NULL) {

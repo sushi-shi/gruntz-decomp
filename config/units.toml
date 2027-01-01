@@ -886,8 +886,8 @@ source = "src/Wwd/WwdGameObject.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "wwdfactoryobject"
-source = "src/Wwd/WwdFactoryObject.cpp"
+unit = "aniadvancecursor"
+source = "src/Wwd/AniAdvanceCursor.cpp"
 flags = "cpp"
 
 [[unit]]
@@ -906,9 +906,10 @@ source = "src/DDrawMgr/DDrawSubMgrPages.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "wwdobjmgr"
-source = "src/Wwd/WwdObjMgr.cpp"
+unit = "dynamicmgr"
+source = "src/Wwd/DynamicMgr.cpp"
 flags = "cpp"
+pch = "auto"
 
 [[unit]]
 unit = "ddsurfacekinds"

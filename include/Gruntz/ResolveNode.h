@@ -53,10 +53,9 @@ struct WwdDirtyRect {
         m_rect = rect;
         m_armed = 0;
     }
-    POINT m_position;
+    CPoint m_position;
     RECT m_rect;
-    SIZE
-    m_size;
+    CSize m_size;
     i32 m_armed;
 };
 
@@ -95,11 +94,6 @@ public:
     CRenderState();
 
     CRenderState(CWap* owner, i32 id, i32 flags);
-
-    enum EInlineSeed {
-        INLINE_SEED
-    };
-    CRenderState(CWap* owner, i32 id, i32 flags, EInlineSeed);
 
     enum ENoSeed {
         NO_SEED

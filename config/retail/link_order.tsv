@@ -193,8 +193,8 @@
 191	ddrawsurfacemgr	0x00155840	0x00156ca2	lib	DDrawMgr	13	position
 192	ddrawsubmgr	0x00156cb0	0x001588e1	lib	DDrawMgr	88	position
 193	ddrawsubmgrpages	0x001588f0	0x001591d8	lib	DDrawMgr	34	position
-194	wwdobjmgr	0x001591e0	0x0015b340	lib	Wwd	51	position
-195	wwdfactoryobject	0x0015b340	0x0015ccc8	lib	Wwd	39	position
+194	dynamicmgr	0x001591e0	0x0015c282	lib	Wwd	78	position
+195	aniadvancecursor	0x0015c290	0x0015ccc8	lib	Wwd	14	position
 196	gamelevel	0x0015ccd0	0x00161322	lib	Gruntz	69	position
 197	imageset3g	0x001614b0	0x0016712d	lib	Gruntz	11	position	interleaves:ddrawsurfacepair+ddrawworkerhost+imageset1+imageset2+imageset3+levelplane+wwdgameobjectrender
 198	levelplane	0x001615a0	0x00163a00	lib	DDrawMgr	22	position	interleaves:imageset3g

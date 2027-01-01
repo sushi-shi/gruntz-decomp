@@ -30,6 +30,7 @@
 #include <RectMacros.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>
+#include <Wwd/WwdGameObjectFamilyInline.h>
 #include <Wwd/WwdSpatialMgr.h>
 
 #include <new>

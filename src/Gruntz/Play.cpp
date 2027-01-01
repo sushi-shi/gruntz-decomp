@@ -178,11 +178,6 @@ GZ_ENUM_BEGIN(ToolCursorId)
     CURSOR_TOOL_YOYOZ = 0xe8
 GZ_ENUM_END(ToolCursorId)
 
-DATA(0x002bf3bc)
-u32 g_engineFrameDelta = 0;
-DATA(0x002bf3c0)
-u32 g_engineTimeMs = 0;
-
 DATA(0x00212610)
 i32 g_warpX = -1;
 DATA(0x00212614)
@@ -190,6 +185,8 @@ i32 g_warpY = -1;
 DATA(0x00212618)
 i32 g_lastLevelNum = -1;
 
+DATA(0x0024c27c)
+CLevelPlane* g_backView = NULL;
 DATA(0x0024c284)
 i32 g_deactivateProfileMs;
 DATA(0x0024c288)
@@ -200,9 +197,6 @@ char* g_colorNames[] =
     {"Color 0", "Color 1", "Color 2", "Color 3", "Color 4", "Color 5", "Color 6", "Color 7"};
 DATA(0x00212fc0)
 char* g_difficultyNames[] = {"Easy", "Normal", "Hard"};
-
-DATA(0x0024c3f0)
-b32 g_playerColorAvailable[TINT_COUNT];
 
 DATA(0x0024c020)
 char g_customLevelText[0x200];

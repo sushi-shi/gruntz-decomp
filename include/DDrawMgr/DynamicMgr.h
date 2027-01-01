@@ -162,6 +162,7 @@ public:
 
     i32 RectsOverlap(RECT* a, RECT* b);
     i32 BoxesOverlap(CDynamic* areaObj, CDynamic* switchObj);
+    void CollideObjects(CDynamic* first, CDynamic* second);
 
     inline CDynamic* NextSpriteChild();
     inline CDynamic* FirstSpriteChild();

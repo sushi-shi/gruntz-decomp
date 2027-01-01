@@ -32,44 +32,12 @@ class CAni;
 
 class CDynamic : public CRenderState {
 public:
-    enum EInlineBase {
-        INLINE_BASE
-    };
-
-    enum EInlineBaseAndRegion {
-        INLINE_BASE_AND_REGION
-    };
-
     CDynamic(CWap* owner, i32 id, i32 objectFlags);
-    CDynamic(CWap* owner, i32 id, i32 objectFlags, EInlineBase);
-    CDynamic(CWap* owner, i32 id, i32 objectFlags, EInlineBaseAndRegion);
-    virtual ~CDynamic() OVERRIDE {
-        Unload();
-    }
+    virtual ~CDynamic() OVERRIDE;
 
     virtual b32 IsValid() OVERRIDE;
 
-    RVA(0x0015b5d0, 0x7c)
-    virtual void Unload() OVERRIDE {
-        if (m_logicRecord) {
-            delete m_logicRecord;
-            m_logicRecord = NULL;
-        }
-        if (m_hitLogic) {
-            delete m_hitLogic;
-            m_hitLogic = NULL;
-        }
-        if (m_attackLogic) {
-            delete m_attackLogic;
-            m_attackLogic = NULL;
-        }
-        if (m_collisionLogic) {
-            delete m_collisionLogic;
-            m_collisionLogic = NULL;
-        }
-        m_shadow.Reset();
-        CRenderState::Unload();
-    }
+    virtual void Unload() OVERRIDE;
 
     virtual b32 Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate);
 
@@ -81,6 +49,7 @@ public:
     virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object);
 
     void Notify(CDynamic* p);
+    void NotifyAttack(CDynamic* target);
     i32 NotifyCollision(CDynamic* other) {
         m_hitOther = other;
         LogicRecordDispatchFn dispatch = m_collisionLogic->GetDispatch();
@@ -147,7 +116,15 @@ public:
         return m_switchRect.left != COORD_UNSET;
     }
 
-    i32 AttackBits(CDynamic* target) const;
+    i32 HasFlags(WwdGameObjectFlags flags) const {
+        return m_flags & IDX(flags);
+    }
+    i32 HitBits(CDynamic* attacker) const {
+        return static_cast<i32>(attacker->m_objectType) & IDX(m_hitTypeFlags);
+    }
+    i32 AttackBits(CDynamic* target) const {
+        return static_cast<i32>(target->m_objectType) & IDX(m_attackTypeMask);
+    }
     i32 CollisionBits(CDynamic* target) const {
         return static_cast<i32>(target->m_objectType) & IDX(m_collMask);
     }
@@ -187,8 +164,6 @@ public:
     void AddLogicAttack(char* key);
     void AddLogicBump(char* key);
     b32 NotifyForEventCode(i32 eventCode);
-
-    void AttachToOwner(CWap* owner, i32 id);
 
     const i32& GetSortKey() const {
         return m_sortKey;
@@ -286,68 +261,11 @@ public:
     i32 m_objectId;
 };
 
-inline i32 CDynamic::AttackBits(CDynamic* target) const {
-    i32 bits = static_cast<i32>(target->m_objectType) & IDX(m_attackTypeMask);
-    return bits;
-}
-
-inline void CDynamic::AttachToOwner(CWap* owner, i32 id) {
-    m_screenX = COORD_UNSET;
-    m_posCache = NULL;
-    m_logicRecord = new CLogic(owner, id, 0);
-    m_carrier = NULL;
-    m_hitLogic = NULL;
-    m_attackLogic = NULL;
-    m_collisionLogic = NULL;
-    m_objectId = g_wwdObjIdCounter;
-    g_wwdObjIdCounter = g_wwdObjIdCounter + 1;
-}
-
-inline CDynamic::CDynamic(CWap* owner, i32 id, i32 objectFlags, EInlineBase)
-    : CRenderState(owner, id, objectFlags) {
-    AttachToOwner(owner, id);
-}
-
-inline CDynamic::CDynamic(CWap* owner, i32 id, i32 objectFlags, EInlineBaseAndRegion)
-    : CRenderState(owner, id, objectFlags), m_region(WwdRegion::BASE_CALL) {
-    AttachToOwner(owner, id);
-}
-
 class CSprite : public CDynamic {
 public:
-    CSprite(CWap* owner, i32 id, i32 objectFlags)
-        : CDynamic(owner, id, objectFlags),
-          m_animationCursor(owner, id, objectFlags, CAniAdvanceCursor::INLINE_CURSOR) {
-        ResetSpriteFields();
-    }
-    CSprite(CWap* owner, i32 id, i32 objectFlags, CWapObj::ENoSeed)
-        : CDynamic(owner, id, objectFlags),
-          m_animationCursor(owner, id, objectFlags, CWapObj::NO_SEED) {
-        ResetSpriteFields();
-    }
-    CSprite(CWap* owner, i32 id, i32 objectFlags, EInlineBase)
-        : CDynamic(owner, id, objectFlags, INLINE_BASE), m_animationCursor(owner, id, objectFlags) {
-        ResetSpriteFields();
-    }
-    void ResetSpriteFields() {
-        m_reserved18c = -1;
-        m_frameIndex = -1;
-        m_frameImage = NULL;
-        m_imageSet = NULL;
-        m_soundCue = NULL;
-    }
-    virtual ~CSprite() OVERRIDE {
-        Unload();
-    }
-
-    RVA(0x0015b980, 0x96)
-    virtual void Unload() OVERRIDE {
-        m_reserved18c = -1;
-        m_frameIndex = -1;
-        m_frameImage = NULL;
-        m_imageSet = NULL;
-        CDynamic::Unload();
-    }
+    CSprite(CWap* owner, i32 id, i32 objectFlags);
+    virtual ~CSprite() OVERRIDE;
+    virtual void Unload() OVERRIDE;
     virtual unsigned long GetType() OVERRIDE;
     virtual b32 Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) OVERRIDE;
     virtual void Render(CVirtPage* ctx) OVERRIDE;
@@ -398,23 +316,10 @@ public:
 
 class CWwdGameObject : public CSprite {
 public:
-    CWwdGameObject(CWap* owner, i32 id, i32 objectFlags)
-        : CSprite(owner, id, objectFlags), m_children(0xa) {
-        m_reserved1f8 = 0;
-    }
+    CWwdGameObject(CWap* owner, i32 id, i32 objectFlags);
     virtual ~CWwdGameObject() OVERRIDE;
     virtual b32 IsValid() OVERRIDE;
-
-    RVA(0x0015bf00, 0xa1)
-    virtual void Unload() OVERRIDE {
-        Clear();
-        m_reserved1f8 = 0;
-        m_reserved18c = -1;
-        m_frameIndex = -1;
-        m_frameImage = NULL;
-        m_imageSet = NULL;
-        CDynamic::Unload();
-    }
+    virtual void Unload() OVERRIDE;
     virtual unsigned long GetType() OVERRIDE;
 
     virtual b32 Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) OVERRIDE;
@@ -440,15 +345,10 @@ public:
 
 class CWwdDeferredObject : public CDynamic {
 public:
-    CWwdDeferredObject(CWap* owner, i32 id, i32 objectFlags)
-        : CDynamic(owner, id, objectFlags, INLINE_BASE_AND_REGION) {}
+    CWwdDeferredObject(CWap* owner, i32 id, i32 objectFlags);
     virtual ~CWwdDeferredObject() OVERRIDE;
     virtual b32 IsValid() OVERRIDE;
-
-    RVA(0x0015bc50, 0x7c)
-    virtual void Unload() OVERRIDE {
-        CDynamic::Unload();
-    }
+    virtual void Unload() OVERRIDE;
     virtual unsigned long GetType() OVERRIDE;
     virtual void Render(CVirtPage* ctx) OVERRIDE;
     virtual void BltDirty(CVirtPage* dst, CVirtPage* src) OVERRIDE;
@@ -460,18 +360,10 @@ public:
 
 class CWwdDotObject : public CDynamic {
 public:
-    CWwdDotObject(CWap* owner, i32 id, i32 objectFlags)
-        : CDynamic(owner, id, objectFlags, INLINE_BASE_AND_REGION) {
-        m_dotColor = 0;
-    }
+    CWwdDotObject(CWap* owner, i32 id, i32 objectFlags);
     virtual ~CWwdDotObject() OVERRIDE;
     virtual b32 IsValid() OVERRIDE;
-
-    RVA(0x0015c200, 0x82)
-    virtual void Unload() OVERRIDE {
-        m_dotColor = 0;
-        CDynamic::Unload();
-    }
+    virtual void Unload() OVERRIDE;
     virtual unsigned long GetType() OVERRIDE;
     virtual void Render(CVirtPage* ctx) OVERRIDE;
     virtual void BltDirty(CVirtPage* dst, CVirtPage* src) OVERRIDE;

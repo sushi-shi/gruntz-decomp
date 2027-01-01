@@ -125,9 +125,6 @@ void StartScreenShake(
     g_screenShakeMaxDelayMs = maxDelayMs;
 }
 
-DATA(0x0024c27c)
-CLevelPlane* g_backView;
-
 DATA(0x0024cfc0)
 u32 g_screenShakeEndTime;
 

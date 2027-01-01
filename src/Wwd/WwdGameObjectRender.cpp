@@ -15,6 +15,7 @@
 #include <Utils/MapTyped.h>
 #include <Wap32/CoordUnset.h>
 #include <Wwd/WwdGameObjectFamily.h>
+#include <Wwd/WwdGameObjectFamilyInline.h>
 
 #include <ddraw.h>
 #include <new>
@@ -118,7 +119,7 @@ CWwdGameObject* CWwdGameObject::CreateObject(
     CLogic* logicTemplate,
     int objectFlags
 ) {
-    CSprite* result = new CSprite(GetWorld(), id, objectFlags, CWapObj::NO_SEED);
+    CSprite* result = new CSprite(GetWorld(), id, objectFlags);
     if (result == NULL) {
         return NULL;
     }
@@ -132,8 +133,7 @@ CWwdGameObject* CWwdGameObject::CreateObject(
         return NULL;
     }
     result->m_posCache = node;
-    if (HAS(static_cast<WwdGameObjectFlags>(result->m_flags),
-            WWD_GAME_OBJECT_FLAG_DISPATCH_ON_CREATE)) {
+    if (result->HasFlags(WWD_GAME_OBJECT_FLAG_DISPATCH_ON_CREATE)) {
         result->GetLogicRecord()->Dispatch(result);
     }
     return static_cast<CWwdGameObject*>(result);

@@ -316,8 +316,8 @@ b32 CDynamic::Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) {
     m_area.left = COORD_UNSET;
     m_switchRect.left = COORD_UNSET;
     m_region.m_object = this;
-    m_region.m_x = m_screenX;
-    m_region.m_y = m_screenY;
+    m_region.m_position.x = m_screenX;
+    m_region.m_position.y = m_screenY;
     LogicRecordFlags logicFlags = static_cast<LogicRecordFlags>(m_logicRecord->m_flags);
     if (HAS(logicFlags, LOGIC_RECORD_FLAG_LARGE_ACTIVE_REGION)) {
         m_flags |= IDX(WWD_GAME_OBJECT_FLAG_LARGE_ACTIVE_REGION);

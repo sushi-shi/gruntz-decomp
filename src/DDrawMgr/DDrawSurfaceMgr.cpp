@@ -25,6 +25,7 @@
 #include <SafeDelete.h>
 #include <Wap32/Object.h>
 #include <Wap32/WapObj.h>
+#include <Wap32/WapObjInline.h>
 #include <Wwd/WwdObjMgr.h>
 
 #include <dsound.h>
