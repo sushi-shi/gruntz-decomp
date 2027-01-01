@@ -2312,14 +2312,14 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
                     CPoint target = m_world->GetLevel()->ViewportToWorld(CPoint(x, y));
                     i32 playerIndex;
                     i32 unitIndex;
-                    if (g_gameReg->GetGruntMgr()->PickGruntAtWorldPoint(
-                            target.x,
-                            target.y,
-                            &playerIndex,
-                            &unitIndex,
-                            g_curPlayer
-                        )
-                        != NULL) {
+                    CGrunt* grunt = g_gameReg->GetGruntMgr()->PickGruntAtWorldPoint(
+                        target.x,
+                        target.y,
+                        &playerIndex,
+                        &unitIndex,
+                        g_curPlayer
+                    );
+                    if (grunt != NULL) {
                         m_mgr->GetCommandMgr()
                             ->GiveTool(playerIndex, unitIndex, m_selectedCursorId);
                         m_playerCommandPending = true;
@@ -2332,7 +2332,7 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
                     box.right = target.x + 15;
                     box.bottom = target.y + 15;
                     RECT tileExtents = {0, 0, 0, 0};
-                    CGrunt* grunt = g_gameReg->GetGruntMgr()->FindGruntInArea(
+                    grunt = g_gameReg->GetGruntMgr()->FindGruntInArea(
                         target.x,
                         target.y,
                         &tileExtents,
@@ -2353,8 +2353,7 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
             return true;
         }
     } else {
-        worldX = y;
-        worldY = y;
+        worldX = worldY = y;
     }
 
     if (m_statusBar == NULL) {
