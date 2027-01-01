@@ -104,3 +104,4 @@ rva	unit	function	lost_max	cur	cause
 0x0f0e20	gruntgooberzstep	?UpdateGooberz@CGrunt@@QAEHXZ	97.9793	95.6593	inline budget: ScanCell costs 12 too much for its empty point, until GetScreenPos returns by value
 0x0f60f0	grunttimebombzstep	?UpdateTimeBombz@CGrunt@@QAEHXZ	98.5187	93.2119	inline budget: ScanCell costs 12 too much for its empty point, until GetScreenPos returns by value
 0x0f71c0	grunttoolthiefstep	?UpdateToolThief@CGrunt@@QAEHXZ	98.8140	96.7674	every call agrees; the point has constructors now, which moves the coordinate temporaries
+0x0cf770	play	?DrawDebugStats@CPlay@@QAEXXZ	100.0000	99.5356	GetViewRect returns its rectangle by value (retail signature, jump table); retail keeps the temporary in the slot of the text buffer, ours beside it
