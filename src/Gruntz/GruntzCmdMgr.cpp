@@ -330,8 +330,8 @@ i32 CGruntzSingleCommand::DecodePacket(char* data, i32) {
     data += 2;
     m_unitIndex = *data++;
 
-    if (m_commandKind >= PLAYERCMD_GIVE_TOOL) {
-        m_pickupType = static_cast<u8>(*data++);
+    if (m_commandKind >= PLAYERCMD_WITH_ITEM_FIRST) {
+        m_pickupType = static_cast<PickupType>(*data++);
     }
     return data - start;
 }
@@ -366,7 +366,7 @@ i32 CGruntzSingleCommand::EncodePacket(char* buffer, i32) {
     w += 2;
     *w = m_unitIndex;
     w++;
-    if (m_commandKind >= PLAYERCMD_GIVE_TOOL) {
+    if (m_commandKind >= PLAYERCMD_WITH_ITEM_FIRST) {
         *w = static_cast<char>(IDX(m_pickupType));
         w++;
     }

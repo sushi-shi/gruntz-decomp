@@ -67,7 +67,7 @@ public:
 class CGruntzSingleCommand : public CGruntzCommand {
 public:
     u8 m_unitIndex;
-    GZ_ENUM_STORAGE(PickupType, u8) m_pickupType;
+    GZ_ENUM_STORAGE(PickupType, i8) m_pickupType;
 
     b32 Init(
         u8 playerIndex,
