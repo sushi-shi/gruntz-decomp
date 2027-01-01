@@ -1197,7 +1197,6 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
     return true;
 }
 
-// @early-stop
 RVA(0x0002a570, 0x4c6)
 b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
     CPtrList* coordList = unit->GetCoordList();
@@ -1219,7 +1218,7 @@ b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
             continue;
         }
         if ((m_mapMgr->CellFlagsAtUnchecked(coord->m_x, coord->m_y) & IDX(CELL_FLAG_SOLID))
-            && (coord->m_x != tail.m_x || coord->m_y != tail.m_y)) {
+            && *coord != tail) {
             continue;
         }
         CPtrList list(10);
@@ -1244,36 +1243,38 @@ b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
                 BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_PYRAMID_OR_BRIDGE)
                     | BRICKZ_CELL_OCCUPIED,
                 flags
-            ) != 0
-            && !list.IsEmpty()) {
-            RECYCLE_HEAD_COORD(list)
-            if (!list.IsEmpty()) {
-                while (node != NULL) {
-                    list.AddTail(
-                        g_coordPool.PopCopy(*static_cast<Coord*>(coordList->GetNext(node)))
-                    );
-                }
+            ) == false
+            || list.IsEmpty()) {
+            iter++;
+            continue;
+        }
+        RECYCLE_HEAD_COORD(list)
+        if (list.IsEmpty()) {
+            iter++;
+            continue;
+        }
+        while (node != NULL) {
+            list.AddTail(g_coordPool.PopCopy(*static_cast<Coord*>(coordList->GetNext(node))));
+        }
 
-                unit->RecycleCoords();
+        unit->RecycleCoords();
 
-                POSITION qp = list.GetHeadPosition();
-                while (qp != NULL) {
-                    Coord* c3 = static_cast<Coord*>(list.GetNext(qp));
-                    if (c3 != NULL && (*c3 != center)) {
-                        coordList->AddTail(c3);
-                    }
-                }
-
-                m_mapMgr->Clip(NULL);
-                Coord destination = *unit->GetTailCoord();
-                unit->SetDestinationPx(
-                    (destination.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
-                    (destination.m_y << TILE_SHIFT_PX) + TILE_HALF_PX
-                );
-                return true;
+        POSITION qp = list.GetHeadPosition();
+        while (qp != NULL) {
+            Coord* c3 = static_cast<Coord*>(list.GetNext(qp));
+            if (c3 != NULL && (*c3 != center)) {
+                coordList->AddTail(c3);
             }
         }
-        iter++;
+
+        m_mapMgr->Clip(NULL);
+        Coord destination = *unit->GetTailCoord();
+        unit->SetDestinationPx(
+            (destination.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
+            (destination.m_y << TILE_SHIFT_PX) + TILE_HALF_PX
+        );
+
+        return true;
     }
 
     m_mapMgr->Clip(NULL);
