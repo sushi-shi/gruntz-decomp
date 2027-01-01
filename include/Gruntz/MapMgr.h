@@ -81,6 +81,9 @@ public:
     u32 GetWidth() const {
         return m_width;
     }
+    b32 IsValidTile(i32 x, i32 y) const {
+        return static_cast<u32>(x) < GetWidth() && static_cast<u32>(y) < GetHeight();
+    }
     u32 GetHeight() const {
         return m_height;
     }

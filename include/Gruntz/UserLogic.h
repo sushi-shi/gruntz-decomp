@@ -98,9 +98,21 @@ public:
         return m_object;
     }
 
-    void GetScreenPos(Coord* out);
+    RVA(0x00029a50, 0x15)
+    Coord GetScreenPos() {
+        POINT pos;
+        pos.x = m_object->GetScreenX();
+        pos.y = m_object->GetScreenY();
+        return Coord(pos.x, pos.y);
+    }
 
-    void GetScreenTile(Coord* out);
+    RVA(0x00031c70, 0x1d)
+    Coord GetScreenTile() {
+        Coord tile = GetScreenPos();
+        tile.m_x >>= TILE_SHIFT_PX;
+        tile.m_y >>= TILE_SHIFT_PX;
+        return tile;
+    }
 
     void BuildLogicTypeTable(CDynamic* obj);
 
@@ -150,7 +162,7 @@ typedef i32 (CUserLogic::*CActHandler)();
     CAniAdvanceCursor* cursor = &m_wwdObject->GetAnimationCursor();
 
 #define GET_SCREEN_TILE_Y_FIRST(logic, out)                                                        \
-    (logic)->GetScreenPos((&out));                                                                 \
+    out = (logic)->GetScreenPos();                                                                 \
     out.m_y >>= TILE_SHIFT_PX;                                                                     \
     out.m_x >>= TILE_SHIFT_PX;
 
@@ -225,12 +237,6 @@ typedef i32 (CUserLogic::*CActHandler)();
     if (!CWapX::Archive(stateAr, mode, typeId, object)) {                                          \
         return 0;                                                                                  \
     }
-
-inline void CUserLogic::GetScreenTile(Coord* out) {
-    GetScreenPos(out);
-    out->m_x >>= TILE_SHIFT_PX;
-    out->m_y >>= TILE_SHIFT_PX;
-}
 
 #define USERLOGIC_ATTACH_TO_OBJECT(obj)                                                            \
     m_logicObject = (obj);                                                                         \

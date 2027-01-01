@@ -6,7 +6,12 @@
 #include <Gruntz/GruntAiState.h>
 #include <Gruntz/GruntCoordInline.h>
 #include <Gruntz/GruntMgr.h>
+#include <Gruntz/VoiceGroupId.h>
+#include <Wap32/TileGeometry.h>
 #include <Wwd/AnimationEventCode.h>
+
+#include <math.h>
+#include <stdlib.h>
 
 inline i32 IsGruntAtSavedScreenPos(CGrunt* grunt) {
     return grunt->GetSpriteObject()->m_screenX == grunt->m_lastTilePx.m_x
@@ -67,8 +72,8 @@ inline void CGrunt::RepathToward(CGrunt* target) {
 
 #define MIRROR_GRUNT_ACROSS_ARRIVAL()                                                              \
     do {                                                                                           \
-        i32 gx = ScanCell().m_x - m_arrivalCell.m_x + ScanCell().m_x;                              \
-        i32 gy = ScanCell().m_y - m_arrivalCell.m_y + ScanCell().m_y;                              \
+        i32 gx = GetScreenTile().m_x - m_arrivalCell.m_x + GetScreenTile().m_x;                    \
+        i32 gy = GetScreenTile().m_y - m_arrivalCell.m_y + GetScreenTile().m_y;                    \
         MoveToTile(gx, gy, 0, m_arrivalFlags, 1, 0);                                               \
     } while (0)
 
@@ -103,11 +108,52 @@ inline i32 CGrunt::GetScreenTileY() const {
     return m_object->m_screenY >> TILE_SHIFT_PX;
 }
 
-inline Coord CGrunt::ScanCell() {
-    Coord t;
-    GetScreenPos(&t);
-    ScreenTile(&t);
-    return t;
+inline b32 CGrunt::MoveToGrunt(CGrunt* enemy, b32 clearEndpointFlags, i32 extraPassableMask) {
+    Coord targetTile = enemy->GetScreenPos();
+    targetTile.m_x >>= TILE_SHIFT_PX;
+    targetTile.m_y >>= TILE_SHIFT_PX;
+    if (MoveToTile(
+            targetTile.m_x,
+            targetTile.m_y,
+            0,
+            GetArrivalFlags(),
+            clearEndpointFlags,
+            extraPassableMask
+        )) {
+        return true;
+    }
+    return false;
+}
+
+inline b32 CGrunt::MoveToGrunt(
+    CGrunt* target,
+    i32 arrivalAction,
+    i32 blockedMask,
+    b32 clearEndpointFlags,
+    i32 extraPassableMask
+) {
+    Coord tile = target->GetScreenPos();
+    tile.m_x >>= TILE_SHIFT_PX;
+    tile.m_y >>= TILE_SHIFT_PX;
+    if (MoveToTile(
+            tile.m_x,
+            tile.m_y,
+            arrivalAction,
+            blockedMask,
+            clearEndpointFlags,
+            extraPassableMask
+        )) {
+        return true;
+    }
+    return false;
+}
+
+inline i32 CGrunt::GetTileDistance(CGrunt* other) {
+    Coord from = GetScreenTile();
+    Coord to = other->GetScreenTile();
+    i32 dx = abs(to.m_x - from.m_x);
+    i32 dy = abs(to.m_y - from.m_y);
+    return static_cast<i32>(sqrt(static_cast<double>(SquaredDistance(dx, dy))));
 }
 
 inline void CGrunt::SetBusyAndDeselect() {

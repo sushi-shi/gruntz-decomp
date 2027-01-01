@@ -84,13 +84,11 @@ b32 CGrunt::StepHitAndRunnerBehavior() {
             }
             if (enemy != NULL && static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS) {
                 if (GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
-                    Coord targetTile;
-                    enemy->GetScreenTile(&targetTile);
-                    if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetArrivalFlags(), 1, 0)) {
+                    if (MoveToGrunt(enemy, 1, 0)) {
                         StopGrunt(1, 1);
                         Coord targetId(enemy->GetPlayerIndex(), enemy->GetUnitIndex());
                         m_arrivalCell = targetId;
-                        SetAiState(AISTATE_CHASE);
+                        m_aiState = AISTATE_CHASE;
                         PlayVoiceInView(VOICE_ENEMYDETECT);
                     }
                 }
@@ -188,10 +186,10 @@ b32 CGrunt::StepHitAndRunnerBehavior() {
                         g_gameReg->GetGruntMgr()->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
                     if (target != NULL) {
                         CRect targetArea(
-                            ScreenTile(target).m_x - 2,
-                            ScreenTile(target).m_y - 2,
-                            ScreenTile(target).m_x + 3,
-                            ScreenTile(target).m_y + 3
+                            target->GetScreenTile().m_x - 2,
+                            target->GetScreenTile().m_y - 2,
+                            target->GetScreenTile().m_x + 3,
+                            target->GetScreenTile().m_y + 3
                         );
                         if (targetArea.PtInRect(CPoint(retreatX, retreatY))) {
                             clearOfTarget = false;

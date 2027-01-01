@@ -53,8 +53,8 @@ b32 CGrunt::UpdateToolThief() {
         && m_arrivalCell.m_x < TM_UNITS_PER_PLAYER) {
         CGrunt* target = g_gameReg->GetGruntMgr()->UnitAt(0, m_arrivalCell.m_x);
         if (target != NULL && target->IsEntranceCommitted() != false) {
-            i32 dx = abs(target->ScanCell().m_x - ScanCell().m_x);
-            i32 dy = abs(target->ScanCell().m_y - ScanCell().m_y);
+            i32 dx = abs(target->GetScreenTile().m_x - GetScreenTile().m_x);
+            i32 dy = abs(target->GetScreenTile().m_y - GetScreenTile().m_y);
             if (dx <= 1 && dy <= 1) {
                 PickupType tool = target->GetEquippedToolType();
                 if (tool != PICKUP_WARPSTONE && tool != PICKUP_BOMB) {

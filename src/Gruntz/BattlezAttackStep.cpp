@@ -32,8 +32,7 @@ i32 g_battlezRoutePassableMask;
 inline CGrunt* CCompConAI::FindNearbyEnemy(CGrunt* unit) {
     i32 width = m_tileGrid->GetWidth();
     i32 height = m_tileGrid->GetHeight();
-    Coord searchTile;
-    unit->GetScreenPos(&searchTile);
+    Coord searchTile = unit->GetScreenPos();
     ScreenTile(&searchTile);
     return FindNearestEnemyInBox(
         searchTile.m_x,
@@ -43,18 +42,21 @@ inline CGrunt* CCompConAI::FindNearbyEnemy(CGrunt* unit) {
     );
 }
 
+inline void CCompConAI::WanderIdleUnit(CGrunt* unit) {
+    Coord tile = unit->GetScreenPos();
+    ScreenTile(&tile);
+    RerouteIdleUnit(unit, tile.m_x, tile.m_y, m_idleWanderRangeX, m_idleWanderRangeY, -1);
+}
+
 RVA(0x00031610, 0x501)
 b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
     if (unit->CoordsEmpty()) {
         if (unit->GetAiState() != AISTATE_ATTACK) {
             CGrunt* candidateTarget = FindNearbyEnemy(unit);
             if (candidateTarget != NULL) {
-                Coord targetTile;
-                candidateTarget->GetScreenTile(&targetTile);
                 // The initial chase passes the mask in the arrival-action slot.
-                if (unit->MoveToTile(
-                        targetTile.m_x,
-                        targetTile.m_y,
+                if (unit->MoveToGrunt(
+                        candidateTarget,
                         BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKES),
                         0,
                         1,
@@ -69,16 +71,7 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
             }
 
             if (static_cast<u32>(unit->GetDwell()) > static_cast<u32>(m_idleRerouteDelay)) {
-                Coord currentTile;
-                unit->GetScreenTile(&currentTile);
-                RerouteIdleUnit(
-                    unit,
-                    currentTile.m_x,
-                    currentTile.m_y,
-                    m_idleWanderRangeX,
-                    m_idleWanderRangeY,
-                    -1
-                );
+                WanderIdleUnit(unit);
                 if (unit->CoordCount() > m_idleRouteLimitX + m_idleRouteLimitY) {
                     unit->RecycleCoords();
                 }
@@ -125,14 +118,7 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
         if (static_cast<u32>(unit->GetDwell()) <= static_cast<u32>(m_targetRerouteDelay)) {
             return true;
         }
-        Coord currentTile;
-        unit->GetScreenTile(&currentTile);
-        Coord start = currentTile;
-        Coord targetTile = target->GetTilePos();
-        i32 dx = abs(targetTile.m_x - start.m_x);
-        i32 dy = abs(targetTile.m_y - start.m_y);
-        i32 distance = static_cast<i32>(sqrt(static_cast<double>(SquaredDistance(dx, dy))));
-        if (distance > m_assignedTargetMaxDistance) {
+        if (unit->GetTileDistance(target) > m_assignedTargetMaxDistance) {
             unit->RecycleCoords();
             unit->SetArrivalCell(Coord(-1, -1));
             unit->SetAiState(AISTATE_SEEK);
@@ -157,11 +143,6 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
         unit->SetArrivalCell(Coord(-1, -1));
     }
     return true;
-}
-
-RVA(0x00031c70, 0x1d)
-Coord CGrunt::GetTilePos() {
-    return ScreenTile(m_object);
 }
 
 RVA(0x00031ca0, 0x2f2)
@@ -248,10 +229,8 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
                     return true;
                 }
                 goal = unit->DefenderPosition();
-                unit->GetScreenPos(&currentScreenPos);
-                i32 currentDx = abs(baseTile.m_x - (currentScreenPos.m_x >> TILE_SHIFT_PX));
-                unit->GetScreenPos(&currentScreenPos);
-                i32 currentDy = abs(baseTile.m_y - (currentScreenPos.m_y >> TILE_SHIFT_PX));
+                i32 currentDx = abs(baseTile.m_x - unit->GetScreenTile().m_x);
+                i32 currentDy = abs(baseTile.m_y - unit->GetScreenTile().m_y);
                 i32 currentDistanceSquared = SquaredDistance(currentDx, currentDy);
                 i32 goalDx = abs(baseTile.m_x - goal.m_x);
                 i32 goalDy = abs(baseTile.m_y - goal.m_y);

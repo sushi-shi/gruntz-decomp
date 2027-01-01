@@ -89,16 +89,7 @@ b32 CGrunt::UpdateGauntletz() {
             }
             if (enemy != NULL && static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS) {
                 if (GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
-                    Coord targetTile;
-                    enemy->GetScreenTile(&targetTile);
-                    if (MoveToTile(
-                            targetTile.m_x,
-                            targetTile.m_y,
-                            0,
-                            GetArrivalFlags(),
-                            0,
-                            IDX(CELL_FLAG_BREAKABLE)
-                        )) {
+                    if (MoveToGrunt(enemy, 0, IDX(CELL_FLAG_BREAKABLE))) {
                         StopGrunt(1, 1);
                         Coord targetId(enemy->GetPlayerIndex(), enemy->GetUnitIndex());
                         m_arrivalCell = targetId;

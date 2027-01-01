@@ -177,7 +177,6 @@ public:
     }
     inline void SetBrickPickupType(PickupType brickPickupType);
     inline void SetPendingPickupType(PickupType pendingPickupType);
-    inline Coord ScanCell();
     i32 GetPlayerIndex() const {
         return m_playerIndex;
     }
@@ -775,8 +774,6 @@ public:
     void RestartLoopingSounds();
     void DestroyAnims();
 
-    Coord GetTilePos();
-
     void EnsurePowerupLoopSound(const char* key);
 
     b32 CanUseItem();
@@ -901,6 +898,15 @@ public:
         b32 clearEndpointFlags,
         i32 extraPassableMask
     );
+    inline b32 MoveToGrunt(CGrunt* enemy, b32 clearEndpointFlags, i32 extraPassableMask);
+    inline b32 MoveToGrunt(
+        CGrunt* target,
+        i32 arrivalAction,
+        i32 blockedMask,
+        b32 clearEndpointFlags,
+        i32 extraPassableMask
+    );
+    inline i32 GetTileDistance(CGrunt* other);
 
     b32 SetCarriedToy(PickupType toyType);
 

@@ -73,15 +73,14 @@ b32 CGrunt::UpdateSmartChaser() {
 
     i32 reach = m_defenderRadius + m_reachRect.right + 1;
     CRect box(
-        ScanCell().m_x - reach,
-        ScanCell().m_y - reach,
-        ScanCell().m_x + reach + 1,
-        ScanCell().m_y + reach + 1
+        GetScreenTile().m_x - reach,
+        GetScreenTile().m_y - reach,
+        GetScreenTile().m_x + reach + 1,
+        GetScreenTile().m_y + reach + 1
     );
     if (enemy != NULL) {
-        Coord enemyPos;
-        enemy->GetScreenPos(&enemyPos);
-        if (!box.PtInRect(CPoint(enemyPos.m_x >> TILE_SHIFT_PX, enemyPos.m_y >> TILE_SHIFT_PX))) {
+        Coord enemyTile = enemy->GetScreenTile();
+        if (!box.PtInRect(CPoint(enemyTile.m_x, enemyTile.m_y))) {
             enemy = NULL;
         }
     }
@@ -139,16 +138,7 @@ b32 CGrunt::UpdateSmartChaser() {
                     i32 enemyRank = WeaponPriority(enemy->GetActivePickupType());
                     if (ownRank <= enemyRank
                         && GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
-                        Coord targetTile;
-                        enemy->GetScreenTile(&targetTile);
-                        if (MoveToTile(
-                                targetTile.m_x,
-                                targetTile.m_y,
-                                0,
-                                GetArrivalFlags(),
-                                1,
-                                0
-                            )) {
+                        if (MoveToGrunt(enemy, 1, 0)) {
                             StopGrunt(1, 1);
                             Coord targetId(enemy->GetPlayerIndex(), enemy->GetUnitIndex());
                             m_arrivalCell = targetId;

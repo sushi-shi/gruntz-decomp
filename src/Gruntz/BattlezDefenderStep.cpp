@@ -34,6 +34,17 @@ static inline void ClearAssignedEnemy(CGrunt* unit) {
     unit->SetAiState(AISTATE_SEEK);
 }
 
+inline CGrunt* CCompConAI::FindDefenderTarget(CGrunt* defender) {
+    Coord searchTile = defender->GetScreenPos();
+    ScreenTile(&searchTile);
+    return FindNearestEnemyInBox(
+        searchTile.m_x,
+        searchTile.m_y,
+        m_defenderSearchRadiusX,
+        m_defenderSearchRadiusY
+    );
+}
+
 // @early-stop
 RVA(0x00033520, 0xbc3)
 b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
@@ -42,41 +53,31 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
         return true;
     }
     if (state != AISTATE_ATTACK) {
-        Coord searchTile;
-        defender->GetScreenTile(&searchTile);
-        CGrunt* target = FindNearestEnemyInBox(
-            searchTile.m_x,
-            searchTile.m_y,
-            m_defenderSearchRadiusX,
-            m_defenderSearchRadiusY
-        );
+        CGrunt* target = FindDefenderTarget(defender);
         if (target != NULL) {
             defender->RecycleCoords();
 
             i32 blockedMask =
                 BATTLEZ_BLOCKED_TERRAIN
                 | IDX(CELL_FLAG_SWITCH | CELL_FLAG_REVEALED_POWERUP | CELL_FLAG_SPIKES);
-            i32 manhattanDistance = abs(target->ScanCell().m_x - defender->ScanCell().m_x)
-                                    + abs(target->ScanCell().m_y - defender->ScanCell().m_y);
+            i32 manhattanDistance =
+                abs(target->GetScreenTile().m_x - defender->GetScreenTile().m_x)
+                + abs(target->GetScreenTile().m_y - defender->GetScreenTile().m_y);
             if (manhattanDistance <= 10) {
                 CRect searchBounds(
-                    defender->ScanCell().m_x - 5,
-                    defender->ScanCell().m_y - 5,
-                    defender->ScanCell().m_x + 5,
-                    defender->ScanCell().m_y + 5
+                    defender->GetScreenTile().m_x - 5,
+                    defender->GetScreenTile().m_y - 5,
+                    defender->GetScreenTile().m_x + 5,
+                    defender->GetScreenTile().m_y + 5
                 );
                 CMapMgr* grid = m_tileGrid;
                 blockedMask |= BRICKZ_CELL_OCCUPIED;
                 grid->Clip(&searchBounds);
             }
-            {
-                Coord targetTile;
-                target->GetScreenTile(&targetTile);
-                if (defender->MoveToTile(targetTile.m_x, targetTile.m_y, 0, blockedMask, 0, 0)) {
-                    defender->SetAiState(AISTATE_ATTACK);
-                    SetAssignedEnemy(defender, target);
-                    defender->ResetDwell();
-                }
+            if (defender->MoveToGrunt(target, 0, blockedMask, 0, 0)) {
+                defender->SetAiState(AISTATE_ATTACK);
+                SetAssignedEnemy(defender, target);
+                defender->ResetDwell();
             }
             if (manhattanDistance <= 10) {
                 m_tileGrid->Clip(NULL);
@@ -97,16 +98,7 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                 }
                 defender->SetAiState(AISTATE_SEEK);
             } else {
-                i32 targetDistance;
-                {
-                    Coord defenderTile = defender->GetTilePos();
-                    Coord targetTile = target->GetTilePos();
-                    i32 dx = abs(targetTile.m_x - defenderTile.m_x);
-                    i32 dy = abs(targetTile.m_y - defenderTile.m_y);
-                    targetDistance =
-                        static_cast<i32>(sqrt(static_cast<double>(SquaredDistance(dx, dy))));
-                }
-                if (targetDistance > m_defenderTargetMaxDistance) {
+                if (defender->GetTileDistance(target) > m_defenderTargetMaxDistance) {
                     if (GetAttackWaypointCount() != 0) {
                         Coord* attackWaypoint =
                             GetAttackWaypoint(rand() % GetAttackWaypointCount());
@@ -129,27 +121,21 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                         BATTLEZ_BLOCKED_TERRAIN
                         | IDX(CELL_FLAG_SWITCH | CELL_FLAG_REVEALED_POWERUP | CELL_FLAG_SPIKES);
                     i32 manhattanDistance =
-                        abs(target->ScanCell().m_x - defender->ScanCell().m_x)
-                        + abs(target->ScanCell().m_y - defender->ScanCell().m_y);
+                        abs(target->GetScreenTile().m_x - defender->GetScreenTile().m_x)
+                        + abs(target->GetScreenTile().m_y - defender->GetScreenTile().m_y);
                     if (manhattanDistance <= 10) {
                         CRect searchBounds(
-                            defender->ScanCell().m_x - 5,
-                            defender->ScanCell().m_y - 5,
-                            defender->ScanCell().m_x + 5,
-                            defender->ScanCell().m_y + 5
+                            defender->GetScreenTile().m_x - 5,
+                            defender->GetScreenTile().m_y - 5,
+                            defender->GetScreenTile().m_x + 5,
+                            defender->GetScreenTile().m_y + 5
                         );
                         CMapMgr* grid = m_tileGrid;
                         blockedMask |= BRICKZ_CELL_OCCUPIED;
                         grid->Clip(&searchBounds);
                     }
-                    {
-                        Coord targetTile;
-                        target->GetScreenTile(&targetTile);
-                        if (defender
-                                ->MoveToTile(targetTile.m_x, targetTile.m_y, 0, blockedMask, 0, 0)
-                            == 0) {
-                            ClearAssignedEnemy(defender);
-                        }
+                    if (!defender->MoveToGrunt(target, 0, blockedMask, 0, 0)) {
+                        ClearAssignedEnemy(defender);
                     }
                     if (manhattanDistance <= 10) {
                         m_tileGrid->Clip(NULL);
