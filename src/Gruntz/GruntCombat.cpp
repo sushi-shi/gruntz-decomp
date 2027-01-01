@@ -688,7 +688,8 @@ b32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPx
     }
 
     if (m_arrivalPending != false) {
-        m_triggerMgr->WireTileSwitchLogic(this, m_object->m_screenX, m_object->m_screenY);
+        Coord pos = ScreenPos(m_object);
+        m_triggerMgr->WireTileSwitchLogic(this, pos.m_x, pos.m_y);
         m_arrivalPending = false;
     }
     m_inCombat = true;
@@ -697,7 +698,7 @@ b32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPx
     HandleCombatContact(targetPxX, targetPxY, true, targetPlayerIndex, targetUnitIndex);
     i32 stamina = m_stamina;
     SetAttackTargetIdentity(targetPlayerIndex, targetUnitIndex);
-    m_attackTargetPx.Set(targetPxX, targetPxY);
+    m_attackTargetPx = Coord(targetPxX, targetPxY);
     if (stamina < STAMINA_FULL || m_busy != false) {
         m_attackQueued = true;
         return true;
@@ -714,6 +715,9 @@ b32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPx
     return true;
 }
 
+// @early-stop
+// The same instructions as retail; the receiver of the last call is loaded one
+// store later here.
 RVA(0x0005b570, 0x12b)
 b32 CGrunt::BeginAttack(i32 targetPxX, i32 targetPxY) {
     if (m_entranceCommitted != false && !IsAnimationAct("F") && m_stamina >= STAMINA_FULL) {
