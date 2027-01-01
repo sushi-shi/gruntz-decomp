@@ -380,7 +380,7 @@ b32 CPlay::OnEnter(i32 previousState) {
     while (ShowCursor(false) >= 0) {
     }
     m_statusBarDragActive = false;
-    m_dragInProgress = false;
+    m_cursorOverStatusBar = false;
     m_gruntPlacementActive = false;
     m_pickupPlacementActive = false;
     m_cursorTargetValid = false;
@@ -554,8 +554,8 @@ b32 CPlay::OnUpdate() {
         }
 
         if (m_defeatCountdownActive != false) {
-            i32 secondsLeft = m_defeatCountdownTiming.Remaining() / MILLIS_PER_SECOND + 1;
-            if (m_defeatCountdownTiming.Expired()) {
+            i32 secondsLeft = m_defeatCountdownTimer.Remaining() / MILLIS_PER_SECOND + 1;
+            if (m_defeatCountdownTimer.Expired()) {
                 if (m_statusBar->m_destructButtonLocked != false) {
                     g_gameReg->m_triggerMgr->StartPlayerDefeatSequence(IDX(PLAYER_SLOT_ALL));
                 } else {
@@ -3531,10 +3531,10 @@ b32 CPlay::HandleDragMove(i32 keyFlags, i32 x, i32 y) {
 
     LevelCoordRect viewport = m_world->GetLevel()->GetViewportRect();
     if (x >= viewport.left && x <= viewport.right && y >= viewport.top && y <= viewport.bottom) {
-        if (m_dragInProgress != false) {
+        if (m_cursorOverStatusBar != false) {
             m_statusBar->ClearButtonHighlights(TAB_ALL);
         }
-        m_dragInProgress = false;
+        m_cursorOverStatusBar = false;
         if (m_selectionDragActive != false) {
             i32 anchorX = m_selectionAnchorX;
             i32 cursorX = m_cursorX;
@@ -3576,7 +3576,7 @@ b32 CPlay::HandleDragMove(i32 keyFlags, i32 x, i32 y) {
     if (m_cursorSnapSprite != NULL) {
         m_cursorSnapSprite->Hide();
     }
-    m_dragInProgress = true;
+    m_cursorOverStatusBar = true;
     m_statusBar->OnMouseMove(keyFlags, x, y);
     if (m_selectionDragActive != false) {
         m_selectionRect.left = max(m_cursorX, viewport.left);
@@ -5713,7 +5713,7 @@ b32 CPlay::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     }
     SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_tinyViewportCurseTimer);
     SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_darknessCurseTimer);
-    SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_defeatCountdownTiming);
+    SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_defeatCountdownTimer);
     SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_monitorCurseTimer);
     SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_randomColorsCurseTimer);
     SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_carriedGruntVoiceTimer);
@@ -5734,7 +5734,7 @@ b32 CPlay::Save(CArchiver* ar) {
     ar->Write(&m_completedFinalLevel, sizeof(m_completedFinalLevel));
     ar->Write(&m_savedGameTimeMs, sizeof(m_savedGameTimeMs));
     ar->Write(&m_rngSeed, sizeof(m_rngSeed));
-    ar->Write(&m_dragInProgress, sizeof(m_dragInProgress));
+    ar->Write(&m_cursorOverStatusBar, sizeof(m_cursorOverStatusBar));
     ar->Write(&m_reserved2f0, sizeof(m_reserved2f0));
     ar->Write(&m_selectedCursorId, sizeof(m_selectedCursorId));
     ar->Write(&m_cursorId, sizeof(m_cursorId));
@@ -5841,7 +5841,7 @@ b32 CPlay::Load(CArchiver* ar) {
     ar->Read(&m_completedFinalLevel, sizeof(m_completedFinalLevel));
     ar->Read(&m_savedGameTimeMs, sizeof(m_savedGameTimeMs));
     ar->Read(&m_rngSeed, sizeof(m_rngSeed));
-    ar->Read(&m_dragInProgress, sizeof(m_dragInProgress));
+    ar->Read(&m_cursorOverStatusBar, sizeof(m_cursorOverStatusBar));
     ar->Read(&m_reserved2f0, sizeof(m_reserved2f0));
     ar->Read(&m_selectedCursorId, sizeof(m_selectedCursorId));
     ar->Read(&m_cursorId, sizeof(m_cursorId));
@@ -6179,7 +6179,7 @@ b32 CPlay::DiscardQueuedInput() {
 RVA(0x000d9240, 0x3c)
 b32 CPlay::SetDefeatCountdown(b32 active, i32 durationMs) {
     if (active != false) {
-        m_defeatCountdownTiming.Start(durationMs);
+        m_defeatCountdownTimer.Start(durationMs);
     }
     m_defeatCountdownActive = active;
     return true;

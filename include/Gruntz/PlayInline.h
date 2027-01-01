@@ -60,7 +60,7 @@ inline void CPlay::FreePlacedObjectCells(i32 group) {
 inline void CPlay::UpdateAmbientMusic() {
     if (m_introMusicComplete == false) {
         if (m_introMusicTimer.Expired()) {
-            char sequenceName[0x40];
+            char sequenceName[64];
             wsprintfA(sequenceName, "AMBIENT%d", GetMidi());
             if (g_gameReg->m_musicEnabled != false) {
                 m_mgr->m_midi->PlaySequence(sequenceName, true);

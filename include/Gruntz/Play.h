@@ -279,7 +279,6 @@ public:
         u8 pickupType,
         u8 unusedScheduleSlot
     );
-    i32 Flip();
 
     b32 CloseLevelOverlay(i32 unused);
     i32 ClearPlacedObjects();
@@ -353,7 +352,7 @@ public:
 
     CTriggerMgr* m_tileTriggers;
     b32 m_statusBarDragActive;
-    b32 m_dragInProgress;
+    b32 m_cursorOverStatusBar;
     // @identity-TODO: initialized and save-streamed, but never used by play logic.
     i32 m_reserved2f0;
     i32 m_selectedCursorId;
@@ -404,7 +403,7 @@ public:
 
     CPtrArray m_cameraBookmarks;
     i32 m_cameraBookmarkIndex;
-    CTimer m_defeatCountdownTiming;
+    CTimer m_defeatCountdownTimer;
     b32 m_defeatCountdownActive;
     i32 m_scrollEdgeActive;
     i32 m_scrollEdgeLock;
@@ -508,7 +507,7 @@ inline CPlay::CPlay() {
     m_playerCommandPending = false;
     m_gruntPlacementActive = false;
     m_pickupPlacementActive = false;
-    m_dragInProgress = false;
+    m_cursorOverStatusBar = false;
     m_cursorTargetValid = false;
 }
 
