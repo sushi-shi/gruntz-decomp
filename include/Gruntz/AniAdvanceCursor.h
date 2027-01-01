@@ -12,7 +12,7 @@
 
 class CSprite;
 class CDynamic;
-class CAniFrameRecord;
+struct CAniFrameRecord;
 class CAni;
 class CArchiver;
 
@@ -49,11 +49,9 @@ public:
     i32 Archive(CArchiver* archive, i32 mode, u32 typeId, long object);
     i32 Advance(u32 elapsedMs);
     inline void AdvanceToNextRecord();
-    inline void StepPosition();
     inline void Restart();
     inline void RestartAtSecond();
     inline void StartTiming();
-    inline void PlayCue();
 
     CSprite* m_boundObject;
     CAni* m_animation;

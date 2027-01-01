@@ -288,6 +288,9 @@ public:
         return m_imageSet;
     }
 
+    i32 GetFrameIndex() const {
+        return m_frameIndex;
+    }
     CImage* GetFrameImage() const {
         return m_frameImage;
     }
@@ -307,6 +310,18 @@ public:
     void SetAni(CAni* animation, b32 advanceImmediately);
     b32 IntersectsViewport();
 
+    void SetImageOffset(i32 x, i32 y) {
+        m_imageOffsetX = x;
+        m_imageOffsetY = y;
+    }
+    void MoveBy(i32 dx, i32 dy) {
+        if (HAS(m_stateFlags, SPRITE_STATE_MIRROR)) {
+            m_screenX -= dx;
+        } else {
+            m_screenX += dx;
+        }
+        m_screenY += dy;
+    }
     RVA(0x0015cc50, 0x38)
     void ClampToFirstFrame() {
         if (m_imageSet != NULL) {
@@ -326,7 +341,8 @@ public:
             m_frameIndex++;
             m_frameImage = m_imageSet->GetAt(m_frameIndex);
             if (m_frameImage == NULL) {
-                ClampToFirstFrame();
+                m_frameIndex = m_imageSet->GetMinIndex();
+                m_frameImage = m_imageSet->GetAt(m_frameIndex);
             }
         }
     }

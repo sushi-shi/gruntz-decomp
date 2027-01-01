@@ -4,6 +4,8 @@
 #include <rva.h>
 
 #include <Enums.h>
+#include <Gruntz/Sound.h>
+#include <Gruntz/SoundState.h>
 #include <Ints.h>
 #include <Wwd/WwdAnimStepMode.h>
 
@@ -56,6 +58,20 @@ struct CAniFrameRecord : public CObject {
             return NULL;
         }
         return m_cues[GetRandomNumber() % m_cueCount];
+    }
+
+    void PlayCueAt(i32 x) {
+        CSound* cue = PickCue();
+        if (cue != NULL) {
+            cue->PlaySpatialized(x, 0, 0, 0);
+        }
+    }
+
+    void PlayCue() {
+        CSound* cue = PickCue();
+        if (cue != NULL) {
+            cue->Play(g_soundVolumePercent, 0, 0, false);
+        }
     }
 
     inline CAniFrameRecord() {

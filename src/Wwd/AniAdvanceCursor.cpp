@@ -103,8 +103,10 @@ inline void CAniAdvanceCursor::Restart() {
         m_recordIndex = 0;
         m_currentRecord = m_animation->RecordAt(0);
         m_finished = false;
+        i32 eventCode = m_currentRecord->m_eventCode;
         m_durationScale = 1.0f;
-        m_currentEventCode = m_pendingEventCode = m_currentRecord->m_eventCode;
+        m_pendingEventCode = eventCode;
+        m_currentEventCode = eventCode;
     }
 }
 
@@ -133,67 +135,6 @@ inline void CAniAdvanceCursor::StartTiming() {
         m_recordDurationRemaining = static_cast<i32>(
             (static_cast<double>(static_cast<u32>(recordDuration)) * m_durationScale)
         );
-    }
-}
-
-inline void CAniAdvanceCursor::StepPosition() {
-    m_boundObject->m_imageOffsetX = 0;
-    m_boundObject->m_imageOffsetY = 0;
-    switch (m_currentRecord->m_positionMode) {
-        case WWDPOS_PLOT_OFFSET: {
-            CAniFrameRecord* record = m_currentRecord;
-            CSprite* sprite = m_boundObject;
-            sprite->m_imageOffsetX = record->m_positionParameterX;
-            sprite->m_imageOffsetY = record->m_positionParameterY;
-            break;
-        }
-        case WWDPOS_MOVE_RELATIVE: {
-            CAniFrameRecord* record = m_currentRecord;
-            CSprite* sprite = m_boundObject;
-            i32 x = sprite->m_screenX;
-            i32 dy = record->m_positionParameterY;
-            i32 dx = record->m_positionParameterX;
-            if (HAS(sprite->m_stateFlags, SPRITE_STATE_MIRROR)) {
-                sprite->m_screenX = x - dx;
-            } else {
-                sprite->m_screenX = x + dx;
-            }
-            sprite->m_screenY = sprite->m_screenY + dy;
-            break;
-        }
-        case WWDPOS_MOVE_ABSOLUTE:
-            m_boundObject->SetScreenX(m_currentRecord->m_positionParameterX);
-            m_boundObject->SetScreenY(m_currentRecord->m_positionParameterY);
-            break;
-        default:
-            break;
-    }
-}
-
-inline void CAniAdvanceCursor::PlayCue() {
-    CSprite* sprite = m_boundObject;
-    b32 shouldPlayCue = true;
-    if (HAS(static_cast<WwdGameObjectFlags>(sprite->m_flags),
-            WWD_GAME_OBJECT_FLAG_CULL_SOUND_WHEN_NOT_DRAWN)
-        || HAS(m_currentRecord->m_flags, ANI_RECORD_FLAG_CULL_CUE_WHEN_NOT_DRAWN)) {
-        if (!sprite->m_dirty.IsValid()) {
-            shouldPlayCue = false;
-        }
-    }
-    if (shouldPlayCue) {
-        CAniFrameRecord* cueRecord = m_currentRecord;
-        if (HAS(cueRecord->m_flags, ANI_RECORD_FLAG_POSITIONAL_CUE)) {
-            i32 sourceX = sprite->m_screenX;
-            CSound* soundCue = cueRecord->PickCue();
-            if (soundCue != NULL) {
-                soundCue->PlaySpatialized(sourceX, 0, 0, 0);
-            }
-        } else {
-            CSound* soundCue = cueRecord->PickCue();
-            if (soundCue != NULL) {
-                soundCue->Play(g_soundVolumePercent, 0, 0, false);
-            }
-        }
     }
 }
 
@@ -248,8 +189,44 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
                 break;
         }
 
-        StepPosition();
-        PlayCue();
+        m_boundObject->SetImageOffset(0, 0);
+        switch (m_currentRecord->m_positionMode) {
+            case WWDPOS_PLOT_OFFSET:
+                m_boundObject->SetImageOffset(
+                    m_currentRecord->m_positionParameterX,
+                    m_currentRecord->m_positionParameterY
+                );
+                break;
+            case WWDPOS_MOVE_RELATIVE:
+                m_boundObject->MoveBy(
+                    m_currentRecord->m_positionParameterX,
+                    m_currentRecord->m_positionParameterY
+                );
+                break;
+            case WWDPOS_MOVE_ABSOLUTE:
+                m_boundObject->SetScreenX(m_currentRecord->m_positionParameterX);
+                m_boundObject->SetScreenY(m_currentRecord->m_positionParameterY);
+                break;
+            default:
+                break;
+        }
+        CSprite* sprite = m_boundObject;
+        b32 shouldPlayCue = true;
+        if (HAS(static_cast<WwdGameObjectFlags>(sprite->m_flags),
+                WWD_GAME_OBJECT_FLAG_CULL_SOUND_WHEN_NOT_DRAWN)
+            || HAS(m_currentRecord->m_flags, ANI_RECORD_FLAG_CULL_CUE_WHEN_NOT_DRAWN)) {
+            if (!sprite->m_dirty.IsValid()) {
+                shouldPlayCue = false;
+            }
+        }
+        if (shouldPlayCue) {
+            CAniFrameRecord* cueRecord = m_currentRecord;
+            if (HAS(cueRecord->m_flags, ANI_RECORD_FLAG_POSITIONAL_CUE)) {
+                cueRecord->PlayCueAt(sprite->m_screenX);
+            } else {
+                cueRecord->PlayCue();
+            }
+        }
 
         StartTiming();
         CAniFrameRecord* timingRecord = m_currentRecord;
@@ -267,7 +244,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
                 break;
             }
             case WWDLOOP_AT_PARAM: {
-                if (m_currentRecord->m_frameParameter == m_boundObject->m_frameIndex) {
+                if (m_boundObject->GetFrameIndex() == m_currentRecord->GetFrameParameter()) {
                     if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
                         AdvanceToNextRecord();
                     }
@@ -277,7 +254,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
             case WWDLOOP_AT_FIRST: {
                 CSprite* loopSprite = m_boundObject;
                 CImageSet* imageSet = loopSprite->GetImageSet();
-                if (loopSprite->m_frameIndex == imageSet->GetMinIndex()) {
+                if (loopSprite->GetFrameIndex() == imageSet->GetMinIndex()) {
                     if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
                         AdvanceToNextRecord();
                     }
@@ -287,7 +264,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
             case WWDLOOP_AT_LAST: {
                 CSprite* loopSprite = m_boundObject;
                 CImageSet* imageSet = loopSprite->GetImageSet();
-                if (loopSprite->m_frameIndex == imageSet->GetMaxIndex()) {
+                if (loopSprite->GetFrameIndex() == imageSet->GetMaxIndex()) {
                     if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
                         AdvanceToNextRecord();
                     }
@@ -297,7 +274,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
             case WWDLOOP_AFTER_FIRST: {
                 CSprite* loopSprite = m_boundObject;
                 CImageSet* imageSet = loopSprite->GetImageSet();
-                if (loopSprite->m_frameIndex == imageSet->GetMinIndex() + 1) {
+                if (loopSprite->GetFrameIndex() == imageSet->GetMinIndex() + 1) {
                     if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
                         AdvanceToNextRecord();
                     }
@@ -312,7 +289,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
             case WWDLOOP_BEFORE_LAST: {
                 CSprite* loopSprite = m_boundObject;
                 CImageSet* imageSet = loopSprite->GetImageSet();
-                if (loopSprite->m_frameIndex == imageSet->GetMaxIndex() - 1) {
+                if (loopSprite->GetFrameIndex() == imageSet->GetMaxIndex() - 1) {
                     if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
                         AdvanceToNextRecord();
                     }

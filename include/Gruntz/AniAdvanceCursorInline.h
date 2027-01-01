@@ -10,13 +10,11 @@ inline i32 CAniAdvanceCursor::IsComplete() const {
 }
 
 inline void CAniAdvanceCursor::AdvanceToNextRecord() {
-    CAni* animation = m_animation;
-    m_recordIndex = m_recordIndex + 1;
-    CAniFrameRecord* record = animation->RecordAt(m_recordIndex);
-    m_currentRecord = record;
-    if (record == NULL) {
+    m_recordIndex++;
+    m_currentRecord = m_animation->RecordAt(m_recordIndex);
+    if (m_currentRecord == NULL) {
         m_recordIndex = 0;
-        m_currentRecord = animation->RecordAt(0);
+        m_currentRecord = m_animation->RecordAt(0);
     }
     if (m_currentRecord != NULL) {
         m_currentEventCode = m_pendingEventCode;
