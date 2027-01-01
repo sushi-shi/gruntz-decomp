@@ -31,7 +31,7 @@ b32 CVoiceMgr::Init(CGruntzMgr* game) {
         return false;
     }
     m_world = NULL;
-    memset(m_indicators, 0, sizeof(m_indicators));
+    memset(m_voiceSprites, 0, sizeof(m_voiceSprites));
     memset(m_streamVoices, 0, sizeof(m_streamVoices));
     m_game = game;
     m_world = game->World();
@@ -57,7 +57,7 @@ void CVoiceMgr::Term() {
     }
     m_game = NULL;
     m_world = NULL;
-    memset(m_indicators, 0, sizeof(m_indicators));
+    memset(m_voiceSprites, 0, sizeof(m_voiceSprites));
     memset(m_streamVoices, 0, sizeof(m_streamVoices));
 }
 
@@ -74,8 +74,8 @@ b32 CVoiceMgr::AddVoiceSprites() {
             WWD_GAME_OBJECT_FLAGS_SKIP_SERIALIZATION_WORLD_SPRITE
         );
         spr->GetLogicRecord()->Dispatch(spr);
-        m_indicators[i] = static_cast<CGruntVoice*>(spr->GetLogicRecord()->UserLogic());
-        if (m_indicators[i] == NULL) {
+        m_voiceSprites[i] = static_cast<CGruntVoice*>(spr->GetLogicRecord()->UserLogic());
+        if (m_voiceSprites[i] == NULL) {
             return false;
         }
     }
@@ -84,7 +84,7 @@ b32 CVoiceMgr::AddVoiceSprites() {
 
 RVA(0x0011af90, 0xb)
 void CVoiceMgr::ClearVoiceSprites() {
-    memset(m_indicators, 0, sizeof(m_indicators));
+    memset(m_voiceSprites, 0, sizeof(m_voiceSprites));
 }
 
 RVA(0x0011afb0, 0x321)
@@ -95,7 +95,7 @@ b32 CVoiceMgr::PlayGruntVoice(
     i32 priority,
     i32 percent
 ) {
-    if (m_indicators[0] == NULL && !AddVoiceSprites()) {
+    if (m_voiceSprites[0] == NULL && !AddVoiceSprites()) {
         return false;
     }
     if (grunt == NULL) {
@@ -125,7 +125,7 @@ b32 CVoiceMgr::PlayGruntVoice(
         }
     }
     for (i32 i = 0; i < VOICE_SLOT_COUNT; i++) {
-        if (m_indicators[i]->m_priority >= priority) {
+        if (m_voiceSprites[i]->m_priority >= priority) {
             return false;
         }
     }
@@ -136,10 +136,10 @@ b32 CVoiceMgr::PlayGruntVoice(
     if (m_world->GetSoundStream() == NULL) {
         return false;
     }
-    i32 firstPriority = m_indicators[0]->m_priority;
-    i32 secondPriority = m_indicators[1]->m_priority;
-    i32 firstSourceObjectId = m_indicators[0]->m_sourceObjectId;
-    i32 secondSourceObjectId = m_indicators[1]->m_sourceObjectId;
+    i32 firstPriority = m_voiceSprites[0]->m_priority;
+    i32 secondPriority = m_voiceSprites[1]->m_priority;
+    i32 firstSourceObjectId = m_voiceSprites[0]->m_sourceObjectId;
+    i32 secondSourceObjectId = m_voiceSprites[1]->m_sourceObjectId;
     i32 slotIndex;
     if (firstPriority <= secondPriority) {
         slotIndex = 0;
@@ -178,7 +178,7 @@ b32 CVoiceMgr::PlayGruntVoice(
     if (m_streamVoices[slotIndex]->PlaySource(source, m_voiceVolume, 0, 0, false) == 0) {
         return false;
     }
-    if (!m_indicators[slotIndex]->BeginPlayback(
+    if (!m_voiceSprites[slotIndex]->BeginPlayback(
             grunt->GetSpriteObject()->GetObjectId(),
             m_streamVoices[slotIndex],
             priority,
@@ -198,7 +198,7 @@ b32 CVoiceMgr::PlayVoice(
     i32 priority,
     i32 percent
 ) {
-    if (m_indicators[0] == NULL && !AddVoiceSprites()) {
+    if (m_voiceSprites[0] == NULL && !AddVoiceSprites()) {
         return false;
     }
     if (sourceGrunt == NULL && unpositioned == false) {
@@ -219,7 +219,7 @@ b32 CVoiceMgr::PlayVoice(
         priority = g_buteMgr.GetInt(voiceSection, "Pri", 1);
     }
     for (i32 i = 0; i < VOICE_SLOT_COUNT; i++) {
-        if (m_indicators[i]->m_priority >= priority) {
+        if (m_voiceSprites[i]->m_priority >= priority) {
             return false;
         }
     }
@@ -234,10 +234,10 @@ b32 CVoiceMgr::PlayVoice(
     if (m_world->GetSoundStream() == NULL) {
         return false;
     }
-    i32 firstPriority = m_indicators[0]->m_priority;
-    i32 secondPriority = m_indicators[1]->m_priority;
-    i32 firstSourceObjectId = m_indicators[0]->m_sourceObjectId;
-    i32 secondSourceObjectId = m_indicators[1]->m_sourceObjectId;
+    i32 firstPriority = m_voiceSprites[0]->m_priority;
+    i32 secondPriority = m_voiceSprites[1]->m_priority;
+    i32 firstSourceObjectId = m_voiceSprites[0]->m_sourceObjectId;
+    i32 secondSourceObjectId = m_voiceSprites[1]->m_sourceObjectId;
     i32 slotIndex;
     if (firstPriority <= secondPriority) {
         slotIndex = 0;
@@ -276,7 +276,7 @@ b32 CVoiceMgr::PlayVoice(
     if (m_streamVoices[slotIndex]->PlaySource(source, m_voiceVolume, 0, 0, false) == 0) {
         return false;
     }
-    if (m_indicators[slotIndex]->BeginPlayback(
+    if (m_voiceSprites[slotIndex]->BeginPlayback(
             sourceObjectId,
             m_streamVoices[slotIndex],
             priority,
@@ -296,7 +296,7 @@ b32 CVoiceMgr::PlayWarlordVoice(
     i32 priority,
     i32 percent
 ) {
-    if (m_indicators[0] == NULL && !AddVoiceSprites()) {
+    if (m_voiceSprites[0] == NULL && !AddVoiceSprites()) {
         return false;
     }
     if (sourceObjectId == 0) {
@@ -317,7 +317,7 @@ b32 CVoiceMgr::PlayWarlordVoice(
         priority = g_buteMgr.GetInt(voiceSection, "Pri", 1);
     }
     for (i32 i = 0; i < VOICE_SLOT_COUNT; i++) {
-        if (m_indicators[i]->m_priority >= priority) {
+        if (m_voiceSprites[i]->m_priority >= priority) {
             return false;
         }
     }
@@ -328,10 +328,10 @@ b32 CVoiceMgr::PlayWarlordVoice(
     if (m_world->GetSoundStream() == NULL) {
         return false;
     }
-    i32 firstPriority = m_indicators[0]->m_priority;
-    i32 secondPriority = m_indicators[1]->m_priority;
-    i32 firstSourceObjectId = m_indicators[0]->m_sourceObjectId;
-    i32 secondSourceObjectId = m_indicators[1]->m_sourceObjectId;
+    i32 firstPriority = m_voiceSprites[0]->m_priority;
+    i32 secondPriority = m_voiceSprites[1]->m_priority;
+    i32 firstSourceObjectId = m_voiceSprites[0]->m_sourceObjectId;
+    i32 secondSourceObjectId = m_voiceSprites[1]->m_sourceObjectId;
     i32 slotIndex;
     if (firstPriority <= secondPriority) {
         slotIndex = 0;
@@ -370,7 +370,7 @@ b32 CVoiceMgr::PlayWarlordVoice(
     if (m_streamVoices[slotIndex]->PlaySource(source, m_voiceVolume, 0, 0, false) == 0) {
         return false;
     }
-    if (m_indicators[slotIndex]->BeginPlayback(
+    if (m_voiceSprites[slotIndex]->BeginPlayback(
             sourceObjectId,
             m_streamVoices[slotIndex],
             priority,
@@ -597,7 +597,7 @@ CSetInfo::CSetInfo(CString name, unsigned long data) {
 RVA(0x0011c6c0, 0x27)
 b32 CVoiceMgr::IsAnyVoicePlaying() {
     for (i32 i = 0; i < VOICE_SLOT_COUNT; i++) {
-        if (m_indicators[i] != NULL && m_indicators[i]->m_priority != 0) {
+        if (m_voiceSprites[i] != NULL && m_voiceSprites[i]->m_priority != 0) {
             return true;
         }
     }
@@ -608,7 +608,7 @@ b32 CVoiceMgr::IsAnyVoicePlaying() {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0011c700, 0x20)
 b32 CVoiceMgr::IsVoicePlaying(i32 slotIndex) {
-    if (m_indicators[slotIndex] != NULL && m_indicators[slotIndex]->m_priority != 0) {
+    if (m_voiceSprites[slotIndex] != NULL && m_voiceSprites[slotIndex]->m_priority != 0) {
         return true;
     }
     return false;
@@ -616,21 +616,21 @@ b32 CVoiceMgr::IsVoicePlaying(i32 slotIndex) {
 
 RVA(0x0011c730, 0x5c)
 void CVoiceMgr::StopVoice(i32 sourceObjectId) {
-    i32 firstSourceObjectId = m_indicators[0]->m_sourceObjectId;
-    i32 secondSourceObjectId = m_indicators[1]->m_sourceObjectId;
+    i32 firstSourceObjectId = m_voiceSprites[0]->m_sourceObjectId;
+    i32 secondSourceObjectId = m_voiceSprites[1]->m_sourceObjectId;
     if (firstSourceObjectId == sourceObjectId) {
         if (m_streamVoices[0] != NULL) {
             m_streamVoices[0]->m_feeder.Pause();
         }
-        if (m_indicators[0] != NULL) {
-            m_indicators[0]->ResetPlayback();
+        if (m_voiceSprites[0] != NULL) {
+            m_voiceSprites[0]->ResetPlayback();
         }
     } else if (secondSourceObjectId == sourceObjectId) {
         if (m_streamVoices[1] != NULL) {
             m_streamVoices[1]->m_feeder.Pause();
         }
-        if (m_indicators[1] != NULL) {
-            m_indicators[1]->ResetPlayback();
+        if (m_voiceSprites[1] != NULL) {
+            m_voiceSprites[1]->ResetPlayback();
         }
     }
 }
@@ -642,8 +642,8 @@ void CVoiceMgr::StopAll() {
         if (m_streamVoices[k] != NULL) {
             m_streamVoices[k]->m_feeder.Pause();
         }
-        if (m_indicators[k] != NULL) {
-            m_indicators[k]->ResetPlayback();
+        if (m_voiceSprites[k] != NULL) {
+            m_voiceSprites[k]->ResetPlayback();
         }
     }
 }

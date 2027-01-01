@@ -78,7 +78,7 @@ public:
     CVoiceMgr() {
         m_game = NULL;
         m_world = NULL;
-        memset(m_indicators, 0, sizeof(m_indicators));
+        memset(m_voiceSprites, 0, sizeof(m_voiceSprites));
         memset(m_streamVoices, 0, sizeof(m_streamVoices));
     }
 
@@ -133,7 +133,7 @@ public:
     CGruntzMgr* m_game;
 
     CWap* m_world;
-    CGruntVoice* m_indicators[VOICE_SLOT_COUNT];
+    CGruntVoice* m_voiceSprites[VOICE_SLOT_COUNT];
 
     StreamVoice* m_streamVoices[VOICE_SLOT_COUNT];
 
