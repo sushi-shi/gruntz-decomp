@@ -315,6 +315,9 @@ CTriggerMgr::AddBrickz(i32 brickTile, i32 tileX, i32 tileY, i32 cellKey, i32 pla
     }
     RECT revealedToPlayer = {0, 0, 0, 0};
     switch (static_cast<PlayerSlot>(playerSlot)) {
+        case PLAYER_SLOT_0:
+            revealedToPlayer.left = 1;
+            break;
         case PLAYER_SLOT_1:
             revealedToPlayer.top = 1;
             break;
@@ -325,9 +328,8 @@ CTriggerMgr::AddBrickz(i32 brickTile, i32 tileX, i32 tileY, i32 cellKey, i32 pla
             revealedToPlayer.bottom = 1;
             break;
         case PLAYER_SLOT_ALL:
-            revealedToPlayer.top = revealedToPlayer.right = revealedToPlayer.bottom = 1;
-        case PLAYER_SLOT_0:
-            revealedToPlayer.left = 1;
+            revealedToPlayer.left = revealedToPlayer.top = revealedToPlayer.right =
+                revealedToPlayer.bottom = 1;
             break;
     }
     if (!event->Build(
