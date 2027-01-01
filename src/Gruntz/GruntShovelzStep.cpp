@@ -124,7 +124,7 @@ b32 CGrunt::UpdateShovelz() {
             CPoint bestTile(-1, -1);
             grid->SetClipRect(&search);
             for (i32 row = search.top; row < search.bottom; row++) {
-                BrickzCell* cell = &grid->CellAtUnchecked(search.left, row);
+                MapCell* cell = &grid->CellAtUnchecked(search.left, row);
                 for (i32 col = search.left; col < search.right; col++) {
                     if ((cell->m_flags & IDX(CELL_FLAG_COVERED_POWERUP)) != 0) {
                         i32 distance = abs(row - tileY) + abs(col - tileX);
@@ -159,7 +159,7 @@ b32 CGrunt::UpdateShovelz() {
     CPoint* step = GetHeadCoord();
     i32 col = step->x;
     i32 row = step->y;
-    BrickzCell& cell = grid->CellAtUnchecked(step->x, step->y);
+    MapCell& cell = grid->CellAtUnchecked(step->x, step->y);
     if ((cell.m_flags & IDX(CELL_FLAG_REVEALED_POWERUP)) != 0
         || (cell.m_flags & IDX(CELL_FLAG_COVERED_POWERUP)) != 0) {
         m_gruntMgr

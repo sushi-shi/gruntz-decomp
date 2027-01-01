@@ -1,15 +1,15 @@
 #ifndef GRUNTZ_GRUNTZ_BRICKZNEIGHBORMACROS_H
 #define GRUNTZ_GRUNTZ_BRICKZNEIGHBORMACROS_H
 
-#define DECLARE_BRICKZ_NEIGHBORS(cell, x, y)                                                       \
-    BrickzCell* up = NULL;                                                                         \
-    BrickzCell* down = NULL;                                                                       \
-    BrickzCell* right = NULL;                                                                      \
-    BrickzCell* left = NULL;                                                                       \
-    BrickzCell* ur = NULL;                                                                         \
-    BrickzCell* dr = NULL;                                                                         \
-    BrickzCell* dl = NULL;                                                                         \
-    BrickzCell* ul = NULL;                                                                         \
+#define DECLARE_CELL_NEIGHBORS(cell, x, y)                                                         \
+    MapCell* up = NULL;                                                                            \
+    MapCell* down = NULL;                                                                          \
+    MapCell* right = NULL;                                                                         \
+    MapCell* left = NULL;                                                                          \
+    MapCell* ur = NULL;                                                                            \
+    MapCell* dr = NULL;                                                                            \
+    MapCell* dl = NULL;                                                                            \
+    MapCell* ul = NULL;                                                                            \
     if ((y) > 0) {                                                                                 \
         up = (cell) - m_width;                                                                     \
     }                                                                                              \
@@ -35,7 +35,7 @@
         dl = down - 1;                                                                             \
     }
 
-#define BRICKZ_NEIGHBORS_OPEN(first, second)                                                       \
+#define CELL_NEIGHBORS_OPEN(first, second)                                                         \
     ((first) && (second) && !((first)->m_flags & BRICKZ_BLOCKED_MASK)                              \
      && !((second)->m_flags & BRICKZ_BLOCKED_MASK))
 

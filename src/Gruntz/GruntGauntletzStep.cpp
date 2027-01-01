@@ -194,7 +194,7 @@ b32 CGrunt::UpdateGauntletz() {
 
     if (!CoordsEmpty()) {
         CPoint* step = GetHeadCoord();
-        BrickzCell& cell = g_gameReg->GetMapMgr()->CellAtUnchecked(step->x, step->y);
+        MapCell& cell = g_gameReg->GetMapMgr()->CellAtUnchecked(step->x, step->y);
         if ((cell.m_flags & IDX(CELL_FLAG_BREAKABLE)) != 0) {
             StopGrunt(1, 1);
             if (!CoordsEmpty()) {

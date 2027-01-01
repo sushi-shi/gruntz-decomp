@@ -10,8 +10,8 @@
 #include <Gruntz/TileCollisionKind.h>
 #include <Ints.h>
 
-struct BrickzCell;
-struct BrickzCellNode;
+struct MapCell;
+struct ClosedNode;
 struct PATHNODE;
 class CWap;
 struct tagRECT;
@@ -47,11 +47,11 @@ public:
     ~CClosedList();
     b32 Init(unsigned long count);
     void Term();
-    inline BrickzCellNode* Pop();
-    inline void Push(BrickzCellNode* node);
+    inline ClosedNode* Pop();
+    inline void Push(ClosedNode* node);
 
-    BrickzCellNode* m_storage;
-    BrickzCellNode* m_freeList;
+    ClosedNode* m_storage;
+    ClosedNode* m_freeList;
     u32 m_count;
 };
 
@@ -132,8 +132,8 @@ public:
 
     i32 CellFlagsAt(i32 x, i32 y);
     i32& CellFlagsAtUnchecked(i32 x, i32 y);
-    BrickzCell CellAt(i32 x, i32 y);
-    BrickzCell& CellAtUnchecked(i32 x, i32 y);
+    MapCell CellAt(i32 x, i32 y);
+    MapCell& CellAtUnchecked(i32 x, i32 y);
     b32 IsClaimCandidate(i32 x, i32 y) const;
     TileCollisionKind CellTypeAt(i32 x, i32 y) const;
     i32 TileIdAt(u32 x, u32 y) const;
@@ -163,8 +163,8 @@ protected:
     void RemoveFromClosed(PATHNODE* node, b32 recycleNode);
 
 public:
-    BrickzCell* m_cellPool;
-    BrickzCell** m_rows;
+    MapCell* m_cellPool;
+    MapCell** m_rows;
     u32 m_width;
     u32 m_height;
     u32 m_cellCount;

@@ -57,7 +57,7 @@ i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
     i32 goldThreshold = weight;
     i32 totalWeight = weight + g_ButeMgr.GetInt("Brickz", "Black");
 
-    BrickzCell* cell = m_cellPool;
+    MapCell* cell = m_cellPool;
     for (u32 tileY = 0; tileY < m_height; tileY++) {
         for (u32 tileX = 0; tileX < m_width; tileX++, cell++) {
             i32 tileId = grid->GetValue(tileX, tileY);
@@ -295,19 +295,19 @@ i32 CMapMgr::FindPathWithEndpointOverrides(
 
 RVA(0x00082030, 0x1a1)
 i32 CMapMgr::UpdateDiagonals(CGruntzMgr* unused) {
-    BrickzCell* cell = m_cellPool;
+    MapCell* cell = m_cellPool;
     if (m_dirty != false) {
         for (u32 r = 0; r < m_height; r++) {
             for (u32 c = 0; c < m_width; c++) {
                 if ((cell->m_flags & IDX(CELL_FLAG_WATER)) != 0) {
-                    BrickzCell* up = NULL;
-                    BrickzCell* down = NULL;
-                    BrickzCell* right = NULL;
-                    BrickzCell* left = NULL;
-                    BrickzCell* ur = NULL;
-                    BrickzCell* dr = NULL;
-                    BrickzCell* dl = NULL;
-                    BrickzCell* ul = NULL;
+                    MapCell* up = NULL;
+                    MapCell* down = NULL;
+                    MapCell* right = NULL;
+                    MapCell* left = NULL;
+                    MapCell* ur = NULL;
+                    MapCell* dr = NULL;
+                    MapCell* dl = NULL;
+                    MapCell* ul = NULL;
                     if (r != 0) {
                         up = cell - m_width;
                     }
@@ -333,13 +333,13 @@ i32 CMapMgr::UpdateDiagonals(CGruntzMgr* unused) {
                         dl = down - 1;
                     }
                     cell->m_flags &= ~IDX(CELL_FLAG_WATER_CROSSING);
-                    if (BRICKZ_NEIGHBORS_OPEN(up, down)) {
+                    if (CELL_NEIGHBORS_OPEN(up, down)) {
                         cell->m_flags |= IDX(CELL_FLAG_WATER_CROSSING);
-                    } else if (BRICKZ_NEIGHBORS_OPEN(right, left)) {
+                    } else if (CELL_NEIGHBORS_OPEN(right, left)) {
                         cell->m_flags |= IDX(CELL_FLAG_WATER_CROSSING);
-                    } else if (BRICKZ_NEIGHBORS_OPEN(ur, dl)) {
+                    } else if (CELL_NEIGHBORS_OPEN(ur, dl)) {
                         cell->m_flags |= IDX(CELL_FLAG_WATER_CROSSING);
-                    } else if (BRICKZ_NEIGHBORS_OPEN(ul, dr)) {
+                    } else if (CELL_NEIGHBORS_OPEN(ul, dr)) {
                         cell->m_flags |= IDX(CELL_FLAG_WATER_CROSSING);
                     }
                 }

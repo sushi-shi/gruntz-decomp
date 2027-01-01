@@ -18,10 +18,10 @@ class CStatsMgr;
 struct tagRECT;
 struct PATHNODE;
 
-struct BrickzCellNode {
-    PATHNODE* m_searchNode;
-    BrickzCellNode* m_cellPrev;
-    BrickzCellNode* m_cellNext;
+struct ClosedNode {
+    PATHNODE* m_pathNode;
+    ClosedNode* m_prev;
+    ClosedNode* m_next;
 };
 
 struct PATHNODE {
@@ -34,7 +34,7 @@ struct PATHNODE {
     PATHNODE* m_openPrev;
 
     PATHNODE* m_parent;
-    BrickzCellNode* m_cellLink;
+    ClosedNode* m_closedNode;
 };
 
 inline PATHNODE* CPathList::Pop() {
@@ -55,21 +55,21 @@ inline void CPathList::Push(PATHNODE* node) {
     m_freeList = node;
 }
 
-inline BrickzCellNode* CClosedList::Pop() {
-    BrickzCellNode* node = m_freeList;
-    BrickzCellNode* next = node->m_cellNext;
+inline ClosedNode* CClosedList::Pop() {
+    ClosedNode* node = m_freeList;
+    ClosedNode* next = node->m_next;
     if (next == NULL) {
         return NULL;
     }
     m_freeList = next;
-    next->m_cellPrev = NULL;
+    next->m_prev = NULL;
     return node;
 }
 
-inline void CClosedList::Push(BrickzCellNode* node) {
-    node->m_cellNext = m_freeList;
-    node->m_cellPrev = NULL;
-    m_freeList->m_cellPrev = node;
+inline void CClosedList::Push(ClosedNode* node) {
+    node->m_next = m_freeList;
+    node->m_prev = NULL;
+    m_freeList->m_prev = node;
     m_freeList = node;
 }
 
@@ -88,18 +88,18 @@ GZ_ENUM_CONST_BEGIN(BrickStackRandomization)
     BRICK_THREE_STACK_MIDDLE_ROLL_MAX = 400
 GZ_ENUM_CONST_END(BrickStackRandomization)
 
-struct BrickzCell {
+struct MapCell {
     i32 m_flags;
     i32 m_occupantId;
     i32 m_objectId;
     i32 m_tileId;
-    TileCollisionKind m_typeCode;
-    i32 m_count;
-    BrickzCellNode* m_head;
+    TileCollisionKind m_tileKind;
+    i32 m_openCount;
+    ClosedNode* m_closedHead;
 };
 
 inline TileCollisionKind CMapMgr::CellTypeAt(i32 x, i32 y) const {
-    return m_rows[y][x].m_typeCode;
+    return m_rows[y][x].m_tileKind;
 }
 
 inline i32 CMapMgr::TileIdAt(u32 x, u32 y) const {
@@ -110,21 +110,21 @@ inline i32 CMapMgr::TileIdAt(u32 x, u32 y) const {
 }
 
 inline b32 CMapMgr::IsClaimCandidate(i32 x, i32 y) const {
-    const BrickzCell& cell = m_rows[y][x];
+    const MapCell& cell = m_rows[y][x];
     return !(cell.m_flags & IDX(CELL_FLAG_CLAIM_VISITED))
            && ((cell.m_flags & IDX(CELL_FLAG_GAUNTLET_BRICK | CELL_FLAG_HIDDEN_POWERUP))
-               || cell.m_typeCode == TILEKIND_AI_PATH_BLOCKER);
+               || cell.m_tileKind == TILEKIND_AI_PATH_BLOCKER);
 }
 
-inline BrickzCell& CMapMgr::CellAtUnchecked(i32 x, i32 y) {
+inline MapCell& CMapMgr::CellAtUnchecked(i32 x, i32 y) {
     return m_rows[y][x];
 }
 
-inline BrickzCell CMapMgr::CellAt(i32 x, i32 y) {
+inline MapCell CMapMgr::CellAt(i32 x, i32 y) {
     if (static_cast<u32>(x) < m_width && static_cast<u32>(y) < m_height) {
         return m_rows[y][x];
     }
-    BrickzCell cell;
+    MapCell cell;
     // Retail bug: this sets every byte to one, not the flags to CELL_FLAG_SOLID, so a tile outside
     // the map counts as solid, water, covered powerup and time bomb at once. CellFlagsAt gives
     // only CELL_FLAG_SOLID there.
@@ -135,7 +135,7 @@ inline BrickzCell CMapMgr::CellAt(i32 x, i32 y) {
 RVA(0x00077790, 0x4f0)
 inline void CMapMgr::ComputeCellFlags(i32 x, i32 y, i32 tileId) {
 
-    BrickzCell* cell = &m_rows[y][x];
+    MapCell* cell = &m_rows[y][x];
     TileCollisionKind typeCode = m_world->GetLevel()->LookupTile(x, y);
 
     i32 oldFlags = cell->m_flags;
@@ -316,7 +316,7 @@ inline void CMapMgr::ComputeCellFlags(i32 x, i32 y, i32 tileId) {
     }
     cell->m_flags |= keep;
     cell->m_tileId = tileId;
-    cell->m_typeCode = typeCode;
+    cell->m_tileKind = typeCode;
 
     for (i32 c = x - 1; c <= x + 1; c++) {
         for (i32 r = y - 1; r <= y + 1; r++) {
@@ -330,19 +330,19 @@ inline void CMapMgr::ComputeCellFlags(i32 x, i32 y, i32 tileId) {
             if (c <= 0 || static_cast<u32>(c) >= m_width) {
                 continue;
             }
-            BrickzCell* nc = &m_rows[r][c];
+            MapCell* nc = &m_rows[r][c];
             nc->m_flags &= ~IDX(CELL_FLAG_WATER_CROSSING);
             if ((nc->m_flags & IDX(CELL_FLAG_WATER)) == 0) {
                 continue;
             }
-            DECLARE_BRICKZ_NEIGHBORS(nc, c, r)
-            if (BRICKZ_NEIGHBORS_OPEN(up, down)) {
+            DECLARE_CELL_NEIGHBORS(nc, c, r)
+            if (CELL_NEIGHBORS_OPEN(up, down)) {
                 nc->m_flags |= IDX(CELL_FLAG_WATER_CROSSING);
-            } else if (BRICKZ_NEIGHBORS_OPEN(right, left)) {
+            } else if (CELL_NEIGHBORS_OPEN(right, left)) {
                 nc->m_flags |= IDX(CELL_FLAG_WATER_CROSSING);
-            } else if (BRICKZ_NEIGHBORS_OPEN(ur, dl)) {
+            } else if (CELL_NEIGHBORS_OPEN(ur, dl)) {
                 nc->m_flags |= IDX(CELL_FLAG_WATER_CROSSING);
-            } else if (BRICKZ_NEIGHBORS_OPEN(ul, dr)) {
+            } else if (CELL_NEIGHBORS_OPEN(ul, dr)) {
                 nc->m_flags |= IDX(CELL_FLAG_WATER_CROSSING);
             }
         }
@@ -429,18 +429,18 @@ inline b32 CMapMgr::CanStepBetween(
     if (static_cast<u32>(targetX) >= m_width || static_cast<u32>(targetY) >= m_height) {
         return false;
     }
-    BrickzCell** rows = m_rows;
-    BrickzCell* target = &rows[targetY][targetX];
+    MapCell** rows = m_rows;
+    MapCell* target = &rows[targetY][targetX];
     if (!CAN_ENTER_CELL(target->m_flags, blockedMask, passableMask)) {
         return false;
     }
-    BrickzCell* source = &rows[sourceY][sourceX];
+    MapCell* source = &rows[sourceY][sourceX];
     i32 dx = targetX - sourceX;
     i32 dy = targetY - sourceY;
     if (dx != 0 && dy != 0) {
         if (dx > 0 && dy > 0) {
-            BrickzCell* sourceRow = source + m_width;
-            BrickzCell* targetRow = target - m_width;
+            MapCell* sourceRow = source + m_width;
+            MapCell* targetRow = target - m_width;
             if (((source + 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
                 || (sourceRow->m_flags & BRICKZ_CELL_ROUTE_MASKB)
                 || ((target - 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
@@ -448,8 +448,8 @@ inline b32 CMapMgr::CanStepBetween(
                 return false;
             }
         } else if (dx < 0 && dy > 0) {
-            BrickzCell* sourceRow = source + m_width;
-            BrickzCell* targetRow = target - m_width;
+            MapCell* sourceRow = source + m_width;
+            MapCell* targetRow = target - m_width;
             if (((source - 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
                 || (sourceRow->m_flags & BRICKZ_CELL_ROUTE_MASKB)
                 || ((target + 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
@@ -457,8 +457,8 @@ inline b32 CMapMgr::CanStepBetween(
                 return false;
             }
         } else if (dx > 0 && dy < 0) {
-            BrickzCell* sourceRow = source - m_width;
-            BrickzCell* targetRow = target + m_width;
+            MapCell* sourceRow = source - m_width;
+            MapCell* targetRow = target + m_width;
             if (((source + 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
                 || (sourceRow->m_flags & BRICKZ_CELL_ROUTE_MASKB)
                 || ((target - 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
@@ -466,8 +466,8 @@ inline b32 CMapMgr::CanStepBetween(
                 return false;
             }
         } else if (dx < 0 && dy < 0) {
-            BrickzCell* sourceRow = source - m_width;
-            BrickzCell* targetRow = target + m_width;
+            MapCell* sourceRow = source - m_width;
+            MapCell* targetRow = target + m_width;
             if (((source - 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
                 || (sourceRow->m_flags & BRICKZ_CELL_ROUTE_MASKB)
                 || ((target + 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)

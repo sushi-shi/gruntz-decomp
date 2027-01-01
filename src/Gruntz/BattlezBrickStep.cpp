@@ -31,7 +31,7 @@ b32 CCompConAI::UpdateBrickzGrunt(CGrunt* unit) {
             CMapMgr* grid = m_mapMgr;
             i32 flags = grid->CellFlagsAt(col, row);
             if ((flags & IDX(CELL_FLAG_GAUNTLET_BRICK))
-                && grid->CellAtUnchecked(col, row).m_typeCode == TILEKIND_GAUNTLET_BRICK_C) {
+                && grid->CellAtUnchecked(col, row).m_tileKind == TILEKIND_GAUNTLET_BRICK_C) {
                 unit->DeletePathList();
                 return true;
             }
@@ -51,7 +51,7 @@ b32 CCompConAI::UpdateBrickzGrunt(CGrunt* unit) {
             if (IntersectRect(&search, &box, &map)) {
                 u32 attempts = 0;
                 for (i32 row = search.top; row < search.bottom; row++) {
-                    BrickzCell* cell = &m_mapMgr->CellAtUnchecked(search.left, row);
+                    MapCell* cell = &m_mapMgr->CellAtUnchecked(search.left, row);
                     if (attempts > 4) {
                         break;
                     }
@@ -73,7 +73,7 @@ b32 CCompConAI::UpdateBrickzGrunt(CGrunt* unit) {
                                 }
                                 attempts++;
                             } else if ((flags & IDX(CELL_FLAG_GAUNTLET_BRICK))
-                                       && cell->m_typeCode != TILEKIND_GAUNTLET_BRICK_C) {
+                                       && cell->m_tileKind != TILEKIND_GAUNTLET_BRICK_C) {
                                 if (RouteUnitTo(
                                         unit,
                                         col,

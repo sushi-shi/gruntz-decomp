@@ -499,7 +499,7 @@ b32 CCompConAI::TrySpawnGrunt(b32 allowReserved) {
     }
     i32 i = 0;
     CPoint* cand = NULL;
-    BrickzCell tileRec;
+    MapCell tileRec;
     for (; i < m_spawnTiles.GetSize(); i++) {
         cand = static_cast<CPoint*>(m_spawnTiles.GetAt(i));
         if (cand != NULL) {
@@ -1079,17 +1079,17 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
     }
 
     CPoint first = *static_cast<CPoint*>(coordList->GetHead());
-    BrickzCell firstCell = m_mapMgr->CellAt(first.x, first.y);
+    MapCell firstCell = m_mapMgr->CellAt(first.x, first.y);
     CPtrList* path = unit->GetCoordList();
     if (path->IsEmpty()) {
         return false;
     }
     CPoint pathHead = *static_cast<CPoint*>(path->GetHead());
     CPoint current = unit->GetCurLocation();
-    BrickzCell pathHeadCell = m_mapMgr->CellAt(pathHead.x, pathHead.y);
+    MapCell pathHeadCell = m_mapMgr->CellAt(pathHead.x, pathHead.y);
     PickupType prim = EQUIPPED_TOOL_TERNARY_LE(unit);
 
-    BrickzCell currentCell = m_mapMgr->CellAt(unit->GetCurLocation().x, unit->GetCurLocation().y);
+    MapCell currentCell = m_mapMgr->CellAt(unit->GetCurLocation().x, unit->GetCurLocation().y);
 
     if ((currentCell.m_flags & IDX(CELL_FLAG_SWITCH))
         && unit->GetBattlezTask() != BZTASK_SEEK_SWITCH) {
@@ -1883,7 +1883,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
 
     CPoint first = *static_cast<CPoint*>(coordList->GetHead());
 
-    BrickzCell dest = m_mapMgr->CellAt(g->GetCurLocation().x, g->GetCurLocation().y);
+    MapCell dest = m_mapMgr->CellAt(g->GetCurLocation().x, g->GetCurLocation().y);
     i32 ownFlags = m_mapMgr->CellAt(first.x, first.y).m_flags;
 
     i32 maskFlags = ownFlags & BRICKZ_CELL_UNOCCUPIED_MASK;
@@ -1915,7 +1915,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                 )
                 == 0) {
                 for (; scan.top < scan.bottom; scan.top++) {
-                    BrickzCell* rowCell = &m_mapMgr->CellAtUnchecked(scan.left, scan.top);
+                    MapCell* rowCell = &m_mapMgr->CellAtUnchecked(scan.left, scan.top);
                     for (i32 scanCol = scan.left; scanCol < scan.right; scanCol++) {
                         CPtrList path(10);
                         // Retail bug: the cell is not moved on with the column, so each column asks for the
@@ -2467,7 +2467,7 @@ b32 CCompConAI::SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, CPoint tile
         while (n != NULL) {
             CPoint* c = unit->GetNextCoord(n);
             if (c != NULL) {
-                BrickzCell* row = m_mapMgr->m_rows[c->y];
+                MapCell* row = m_mapMgr->m_rows[c->y];
                 if (row[c->x].m_flags & IDX(CELL_FLAG_SWITCH)) {
                     found = true;
                     target = *c;
@@ -2865,7 +2865,7 @@ b32 CCompConAI::PathCrossesSwitch(CGrunt* unit) {
     if (node == NULL) {
         return false;
     }
-    BrickzCell** rows = m_mapMgr->m_rows;
+    MapCell** rows = m_mapMgr->m_rows;
     while (node != NULL) {
         CPoint* c = unit->GetNextCoord(node);
         i32 y = c->y;
