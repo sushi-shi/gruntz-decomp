@@ -45,7 +45,7 @@ b32 CGrunt::UpdateDefender() {
     Coord postTile = m_defenderPx;
     ScreenTile(&postTile);
 
-    i32 reach = m_defenderRadius + m_reachRect.right - 1;
+    i32 reach = m_defenderRadius + m_toolAA.right - 1;
     i32 routeRadius = m_defenderRadius - 1;
     CRect reachArea(
         postTile.m_x - reach,
@@ -58,7 +58,7 @@ b32 CGrunt::UpdateDefender() {
         i32 dx = abs(GetScreenTile().m_x - (m_defenderPx.m_x >> TILE_SHIFT_PX));
         i32 dy = abs(GetScreenTile().m_y - (m_defenderPx.m_y >> TILE_SHIFT_PX));
         if (Max(dx, dy) > m_defenderRadius) {
-            m_defenderPx = m_lastTilePx;
+            m_defenderPx = m_tilePx;
             return true;
         }
     }
@@ -99,17 +99,17 @@ b32 CGrunt::UpdateDefender() {
             }
         }
     } else {
-        m_blockedVoicePending = false;
+        m_enemyDetectVoicePending = false;
     }
 
     if (enemy != NULL && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
         Coord enemyTile = ScreenTile(enemy);
         i32 dx = abs(enemyTile.m_x - postTile.m_x);
         i32 dy = abs(enemyTile.m_y - postTile.m_y);
-        if (Max(dx, dy) < m_defenderRadius + m_reachRect.right) {
-            if (m_blockedVoicePending != false) {
+        if (Max(dx, dy) < m_defenderRadius + m_toolAA.right) {
+            if (m_enemyDetectVoicePending != false) {
                 PlayVoiceInView(VOICE_ENEMYDETECT);
-                m_blockedVoicePending = false;
+                m_enemyDetectVoicePending = false;
             }
 
             if (reachArea.PtInRect(CPoint(enemyTile.m_x, enemyTile.m_y)) && m_defenderRadius > 1) {
@@ -186,7 +186,7 @@ b32 CGrunt::UpdateDefender() {
                             if (previous != NULL) {
                                 i32 enemyDx = abs(previous->m_x - enemyTile.m_x);
                                 i32 enemyDy = abs(previous->m_y - enemyTile.m_y);
-                                if (Max(enemyDx, enemyDy) <= m_reachRect.right) {
+                                if (Max(enemyDx, enemyDy) <= m_toolAA.right) {
                                     g_coordPool.Push(step);
                                     RemoveCoordAt(current);
                                     while (position != NULL) {

@@ -40,20 +40,20 @@
 
 RVA(0x000ec670, 0x298)
 b32 CGrunt::UpdateBombz() {
-    CGrunt* enemy = m_triggerMgr->GetClosestEnemyGrunt(this);
-    m_defenderPx = m_lastTilePx;
+    CGrunt* enemy = m_gruntMgr->GetClosestEnemyGrunt(this);
+    m_defenderPx = m_tilePx;
     if (enemy != NULL && GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
         if (static_cast<u32>(GetDwell()) > 250) {
             Coord targetTile = ScreenTile(enemy);
             if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetBlockedMask(), 1, 0)) {
                 CDynamic* object = enemy->GetSpriteObject();
-                if (m_triggerMgr
+                if (m_gruntMgr
                         ->UseTool(m_playerIndex, m_unitIndex, object->m_screenX, object->m_screenY)
                     == -1) {
                     ResetDwell();
-                    if (m_blockedVoicePending != false) {
+                    if (m_enemyDetectVoicePending != false) {
                         PlayVoiceInView(VOICE_ENEMYDETECT);
-                        m_blockedVoicePending = false;
+                        m_enemyDetectVoicePending = false;
                         ResetDwell();
                         return true;
                     }
@@ -77,7 +77,7 @@ b32 CGrunt::UpdateBombz() {
         } else {
             ResetArrivalReroll();
         }
-        m_blockedVoicePending = true;
+        m_enemyDetectVoicePending = true;
         ResetDwell();
     }
     return true;

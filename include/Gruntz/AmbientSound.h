@@ -79,7 +79,7 @@ public:
                 return;
             }
             if (g_gameReg->IsSoundEnabled() == false
-                || g_gameReg->m_worldSounds->IsEnabled() == false) {
+                || g_gameReg->m_ambientSoundMgr->IsEnabled() == false) {
                 return;
             }
             if (rampMs == 0) {

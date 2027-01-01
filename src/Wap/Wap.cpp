@@ -32,17 +32,17 @@
 
 RVA(0x00155840, 0x41)
 CWap::CWap() {
-    m_displayBuffers = NULL;
-    m_childGroup = NULL;
+    m_pageMgr = NULL;
+    m_dynamicMgr = NULL;
     m_transientDrawList = NULL;
     m_imageRegistry = NULL;
-    m_logicRegistry = NULL;
+    m_logicMgr = NULL;
     m_paletteRegistry = NULL;
-    m_deviceManager = NULL;
+    m_directDrawMgr = NULL;
     m_soundStream = NULL;
     m_level = NULL;
-    m_soundRegistry = NULL;
-    m_animRegistry = NULL;
+    m_soundMgr = NULL;
+    m_aniMgr = NULL;
     m_flags = 0;
     m_lastError = WORLDERR_NONE;
     SetSerializationCallback(NULL);
@@ -61,19 +61,19 @@ b32 CWap::Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags) {
     m_hWnd = hWnd;
     m_flags = flags;
 
-    m_displayBuffers = new CPageMgr(this);
-    m_childGroup = new CDynamicMgr(this);
+    m_pageMgr = new CPageMgr(this);
+    m_dynamicMgr = new CDynamicMgr(this);
     m_transientDrawList = new CTransientDrawList(this);
     m_imageRegistry = new CImageSetMgr(this);
-    m_logicRegistry = new CLogicMgr(this);
+    m_logicMgr = new CLogicMgr(this);
     m_paletteRegistry = new CDDrawPaletteRegistry(this);
     m_level = new CWorldMgr(this, 0, 0);
-    m_soundRegistry = new CSoundMgr(this);
-    m_animRegistry = new CAniMgr(this);
-    m_deviceManager = new CDirectDrawMgr();
+    m_soundMgr = new CSoundMgr(this);
+    m_aniMgr = new CAniMgr(this);
+    m_directDrawMgr = new CDirectDrawMgr();
     m_soundStream = new SoundStream();
 
-    if (!m_childGroup->Init()) {
+    if (!m_dynamicMgr->Init()) {
         SetInitError(WORLDERR_CHILD_GROUP);
         return false;
     }
@@ -85,7 +85,7 @@ b32 CWap::Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags) {
         SetInitError(WORLDERR_IMAGE_REGISTRY);
         return false;
     }
-    if (!m_logicRegistry->Init()) {
+    if (!m_logicMgr->Init()) {
         SetInitError(WORLDERR_LOGIC_REGISTRY);
         return false;
     }
@@ -93,7 +93,7 @@ b32 CWap::Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags) {
         SetInitError(WORLDERR_PALETTE_REGISTRY);
         return false;
     }
-    if (!m_animRegistry->Init()) {
+    if (!m_aniMgr->Init()) {
         SetInitError(WORLDERR_ANIM_REGISTRY);
         return false;
     }
@@ -104,7 +104,7 @@ b32 CWap::Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags) {
     if (HAS(flags, SURFACEMGR_DIRECT_OBJECT_MOVEMENT)) {
         m_level->AddFlags(4);
     }
-    if (!m_displayBuffers->Init(w, h, bpp, flags)) {
+    if (!m_pageMgr->Init(w, h, bpp, flags)) {
         SetInitError(WORLDERR_CREATE_PAGES);
         return false;
     }
@@ -127,7 +127,7 @@ b32 CWap::Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags) {
             m_soundStream = NULL;
         }
     }
-    if (!m_soundRegistry->BindSoundStream(true)) {
+    if (!m_soundMgr->BindSoundStream(true)) {
         SetInitError(WORLDERR_SOUND_REGISTRY);
         return false;
     }
@@ -137,23 +137,23 @@ b32 CWap::Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags) {
 RVA(0x00155e20, 0xd1)
 void CWap::Term() {
     SAFE_DELETE(m_level);
-    SAFE_DELETE(m_soundRegistry);
+    SAFE_DELETE(m_soundMgr);
     SAFE_DELETE(m_soundStream);
-    SAFE_DELETE(m_displayBuffers);
-    SAFE_DELETE(m_childGroup);
+    SAFE_DELETE(m_pageMgr);
+    SAFE_DELETE(m_dynamicMgr);
     SAFE_DELETE(m_transientDrawList);
     SAFE_DELETE(m_imageRegistry);
-    SAFE_DELETE(m_logicRegistry);
+    SAFE_DELETE(m_logicMgr);
     SAFE_DELETE(m_paletteRegistry);
-    SAFE_DELETE(m_animRegistry);
-    SAFE_DELETE(m_deviceManager);
+    SAFE_DELETE(m_aniMgr);
+    SAFE_DELETE(m_directDrawMgr);
     SetSerializationCallback(NULL);
 }
 
 RVA(0x00155f00, 0x41)
 b32 CWap::IsValid() {
-    return m_displayBuffers != NULL && m_childGroup != NULL && m_transientDrawList != NULL
-           && m_imageRegistry != NULL && m_logicRegistry != NULL && m_displayBuffers->IsValid()
+    return m_pageMgr != NULL && m_dynamicMgr != NULL && m_transientDrawList != NULL
+           && m_imageRegistry != NULL && m_logicMgr != NULL && m_pageMgr->IsValid()
            && m_level != NULL;
 }
 
@@ -164,9 +164,9 @@ void CWap::SetRestoreHandler(SurfaceRestoreFn handler) {
 
 RVA(0x00155f60, 0x56)
 b32 CWap::SetDimensions(i32 w, i32 h, ColorDepth bpp) {
-    CFrontPage* front = m_displayBuffers->GetFrontPage();
+    CFrontPage* front = m_pageMgr->GetFrontPage();
     if (front->GetWidth() != w || front->GetHeight() != h) {
-        if (!m_displayBuffers->ResizePages(w, h, bpp)) {
+        if (!m_pageMgr->ResizePages(w, h, bpp)) {
             return false;
         }
         if (m_level != NULL) {
@@ -182,12 +182,12 @@ b32 CWap::SetDimensions(i32 w, i32 h, ColorDepth bpp) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00155fc0, 0x2e)
 void CWap::ShutdownSound() {
-    if (m_soundRegistry != NULL) {
-        SoundStream* stream = m_soundRegistry->GetSoundStream();
+    if (m_soundMgr != NULL) {
+        SoundStream* stream = m_soundMgr->GetSoundStream();
         if (stream != NULL) {
             stream->StopAllStreams();
         }
-        m_soundRegistry->ClearSounds();
+        m_soundMgr->ClearSounds();
     }
     if (m_soundStream != NULL) {
         m_soundStream->Term();

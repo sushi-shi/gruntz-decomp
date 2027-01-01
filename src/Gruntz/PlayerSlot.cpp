@@ -254,7 +254,7 @@ b32 CPlayerSlot::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
             ar->Write(&m_active, sizeof(m_active));
             ar->Write(&m_joined, sizeof(m_joined));
             ar->Write(&m_eliminated, sizeof(m_eliminated));
-            g_serialCounter++;
+            g_syncCount++;
             memset(name, 0, sizeof(name));
             strcpy(name, m_name);
             ar->Write(name, SERIAL_NAME_LEN);
@@ -273,7 +273,7 @@ b32 CPlayerSlot::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
             ar->Read(&m_active, sizeof(m_active));
             ar->Read(&m_joined, sizeof(m_joined));
             ar->Read(&m_eliminated, sizeof(m_eliminated));
-            g_serialCounter++;
+            g_syncCount++;
             ar->Read(name, SERIAL_NAME_LEN);
             m_name = name;
             ar->Read(&m_focusX, sizeof(m_focusX));

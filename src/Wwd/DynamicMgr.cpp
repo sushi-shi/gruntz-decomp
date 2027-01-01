@@ -65,8 +65,8 @@ void CDynamicMgr::DestroyChildren() {
         }
     }
     m_list.RemoveAll();
-    m_activeGameObjectsById.RemoveAll();
-    m_registeredGameObjectsById.RemoveAll();
+    m_activeObjectsById.RemoveAll();
+    m_objectsById.RemoveAll();
 }
 
 RVA(0x00159250, 0x185)
@@ -356,8 +356,8 @@ void CDynamicMgr::RemoveAndDelete(CDynamic* obj) {
         return;
     }
     m_list.RemoveAt(obj->m_listPos);
-    m_registeredGameObjectsById.RemoveKey(WwdKey(obj));
-    m_activeGameObjectsById.RemoveKey(WwdKey(obj));
+    m_objectsById.RemoveKey(WwdKey(obj));
+    m_activeObjectsById.RemoveKey(WwdKey(obj));
     delete obj;
 }
 
@@ -377,7 +377,7 @@ void CDynamicMgr::InsertSorted(CDynamic* obj, b32 addToMaps) {
         return;
     }
     if (addToMaps) {
-        m_activeGameObjectsById[WwdKey(obj)] = obj;
+        m_activeObjectsById[WwdKey(obj)] = obj;
         REGISTER_CHILD_OBJECT_ID(obj);
     }
     POSITION pos = m_list.GetHeadPosition();
@@ -461,8 +461,8 @@ inline b32 CDynamicMgr::BoxesOverlap(CDynamic* areaObj, CDynamic* switchObj) {
     }
 
     RECT ra, rb;
-    PLACE_OBJECT_RECT(ra, areaObj, m_area);
-    PLACE_OBJECT_RECT(rb, switchObj, m_switchRect);
+    PLACE_OBJECT_RECT(ra, areaObj, m_hitRect);
+    PLACE_OBJECT_RECT(rb, switchObj, m_attackRect);
     return RectsOverlap(&ra, &rb);
 }
 
@@ -478,7 +478,7 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
         while (pos != NULL) {
             CDynamic* obj = GetNextObject(pos);
             if (obj->HasHitRect()) {
-                DrawObjectDebugRect(obj, obj->m_area, view, drawHost);
+                DrawObjectDebugRect(obj, obj->m_hitRect, view, drawHost);
             }
         }
     }
@@ -489,7 +489,7 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
         while (pos != NULL) {
             CDynamic* obj = GetNextObject(pos);
             if (obj->HasAttackRect()) {
-                DrawObjectDebugRect(obj, obj->m_switchRect, view, drawHost);
+                DrawObjectDebugRect(obj, obj->m_attackRect, view, drawHost);
             }
         }
     }
@@ -500,7 +500,7 @@ void CDynamicMgr::DrawObjectDebugGeometry() {
         while (pos != NULL) {
             CDynamic* obj = GetNextObject(pos);
             if (obj->HasMoveRect()) {
-                DrawObjectDebugRect(obj, obj->m_extent, view, drawHost);
+                DrawObjectDebugRect(obj, obj->m_moveRect, view, drawHost);
             }
         }
     }
@@ -841,7 +841,7 @@ i32 CDynamicMgr::ComputeChecksum() {
 RVA(0x0015ab30, 0x38)
 void CDynamicMgr::UnregisterObjectAt(POSITION pos, CDynamic* obj) {
     REMOVE_ACTIVE_OBJECT_AT(pos, obj);
-    m_registeredGameObjectsById.RemoveKey(WwdKey(obj));
+    m_objectsById.RemoveKey(WwdKey(obj));
 }
 
 RVA(0x0015ab70, 0x27)
@@ -857,11 +857,11 @@ void CDynamicMgr::RegisterObjectId(CDynamic* obj) {
 RVA(0x0015abc0, 0x5e)
 i32 CDynamicMgr::CountSerializableObjects() {
     i32 objectCount = 0;
-    POSITION pos = m_registeredGameObjectsById.GetStartPosition();
+    POSITION pos = m_objectsById.GetStartPosition();
     while (pos != NULL) {
         void* key = NULL;
         CDynamic* object = NULL;
-        MapGetNext(m_registeredGameObjectsById, pos, key, object);
+        MapGetNext(m_objectsById, pos, key, object);
         if (object != NULL && !object->HasFlags(WWD_GAME_OBJECT_FLAG_SKIP_SERIALIZATION)) {
             ++objectCount;
         }
@@ -874,11 +874,11 @@ b32 CDynamicMgr::DispatchSerializationToObjects(CArchiver* ar, SerialMode mode, 
     if (ar == NULL) {
         return false;
     }
-    POSITION pos = m_registeredGameObjectsById.GetStartPosition();
+    POSITION pos = m_objectsById.GetStartPosition();
     while (pos != NULL) {
         void* key = NULL;
         CDynamic* object = NULL;
-        MapGetNext(m_registeredGameObjectsById, pos, key, object);
+        MapGetNext(m_objectsById, pos, key, object);
         if (object != NULL && !object->HasFlags(WWD_GAME_OBJECT_FLAG_SKIP_SERIALIZATION)) {
             object->Archive(
                 ar,
@@ -896,11 +896,11 @@ b32 CDynamicMgr::WriteObjectSnapshots(CArchiver* ar, u32 flags) {
     if (ar == NULL) {
         return false;
     }
-    POSITION pos = m_registeredGameObjectsById.GetStartPosition();
+    POSITION pos = m_objectsById.GetStartPosition();
     while (pos != NULL) {
         void* key = NULL;
         CDynamic* object = NULL;
-        MapGetNext(m_registeredGameObjectsById, pos, key, object);
+        MapGetNext(m_objectsById, pos, key, object);
         if (object != NULL && !object->HasFlags(WWD_GAME_OBJECT_FLAG_SKIP_SERIALIZATION)) {
 
             object->WriteSnapshot(ar, flags);
@@ -922,7 +922,7 @@ b32 CDynamicMgr::LoadObjects(CArchiver* ar, u32 count, u32 flags) {
         ar->Read(&desc, sizeof(desc));
 
         CDynamic* object = NULL;
-        if (LookupObjectById(m_registeredGameObjectsById, desc.m_objectId) != NULL) {
+        if (LookupObjectById(m_objectsById, desc.m_objectId) != NULL) {
             return false;
         }
 
@@ -1018,11 +1018,11 @@ b32 CDynamicMgr::SerializeObjects(CArchiver* ar, u32 flags) {
     if (ar == NULL) {
         return false;
     }
-    POSITION pos = m_registeredGameObjectsById.GetStartPosition();
+    POSITION pos = m_objectsById.GetStartPosition();
     while (pos != NULL) {
         void* key = NULL;
         CDynamic* object = NULL;
-        MapGetNext(m_registeredGameObjectsById, pos, key, object);
+        MapGetNext(m_objectsById, pos, key, object);
         if (object != NULL && !object->HasFlags(WWD_GAME_OBJECT_FLAG_SKIP_SERIALIZATION)) {
             i32 objectId = object->GetObjectId();
             ar->Write(&objectId, sizeof(objectId));
@@ -1046,7 +1046,7 @@ b32 CDynamicMgr::DeserializeObjects(CArchiver* ar, u32 count, u32 flags) {
         if (objectId == 0) {
             return false;
         }
-        CDynamic* obj = LookupObjectById(m_registeredGameObjectsById, objectId);
+        CDynamic* obj = LookupObjectById(m_objectsById, objectId);
         if (obj == NULL) {
             return false;
         }
@@ -1067,14 +1067,14 @@ b32 CDynamicMgr::DeserializeObjects(CArchiver* ar, u32 count, u32 flags) {
 RVA(0x0015b1d0, 0x9b)
 i32 CDynamicMgr::PruneOrphans() {
     i32 n = 0;
-    POSITION pos = m_registeredGameObjectsById.GetStartPosition();
+    POSITION pos = m_objectsById.GetStartPosition();
     while (pos != NULL) {
         void* key = NULL;
         CDynamic* object = NULL;
-        MapGetNext(m_registeredGameObjectsById, pos, key, object);
+        MapGetNext(m_objectsById, pos, key, object);
         if (object != NULL) {
-            if (LookupActiveObject(m_activeGameObjectsById, WwdKey(object)) == NULL) {
-                m_registeredGameObjectsById.RemoveKey(WwdKey(object));
+            if (LookupActiveObject(m_activeObjectsById, WwdKey(object)) == NULL) {
+                m_objectsById.RemoveKey(WwdKey(object));
                 delete object;
                 ++n;
             }

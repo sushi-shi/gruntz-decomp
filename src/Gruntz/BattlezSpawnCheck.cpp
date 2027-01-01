@@ -27,7 +27,7 @@ b32 CCompConAI::UpdateGauntletzGrunt(CGrunt* unit) {
     if (!unit->CoordsEmpty()) {
         return true;
     }
-    if (m_tileGrid->CellFlagsAtUnchecked(unit->ArrivalCell().m_x, unit->ArrivalCell().m_y)
+    if (m_mapMgr->CellFlagsAtUnchecked(unit->ArrivalCell().m_x, unit->ArrivalCell().m_y)
         & IDX(CELL_FLAG_BREAKABLE)) {
         if (static_cast<u32>(unit->GetDwell()) <= static_cast<u32>(m_targetRerouteDelay)) {
             return true;

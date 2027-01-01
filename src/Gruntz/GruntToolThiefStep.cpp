@@ -43,7 +43,7 @@
 // @early-stop
 RVA(0x000f71c0, 0x721)
 b32 CGrunt::UpdateToolThief() {
-    m_defenderPx = m_lastTilePx;
+    m_defenderPx = m_tilePx;
     if (!CoordsEmpty() && g_gameReg->GetGruntMgr()->UnitAt(0, m_arrivalCell.m_x) == NULL) {
         RecycleCoords();
         m_arrivalCell.m_x = 0;
@@ -101,7 +101,7 @@ b32 CGrunt::UpdateToolThief() {
             return true;
         }
 
-        m_defenderPx = m_lastTilePx;
+        m_defenderPx = m_tilePx;
         if (enemy != NULL && GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
             if (m_inCombat == false && m_stamina >= STAMINA_FULL && IsGruntAtSavedScreenPos(enemy)
                 && IsPtInToolAA(
@@ -113,15 +113,15 @@ b32 CGrunt::UpdateToolThief() {
             if (static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
                 Coord targetTile = ScreenTile(enemy);
                 if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetBlockedMask(), 1, 0)) {
-                    if (m_blockedVoicePending != false) {
+                    if (m_enemyDetectVoicePending != false) {
                         PlayVoiceInView(VOICE_ENEMYDETECT);
-                        m_blockedVoicePending = false;
+                        m_enemyDetectVoicePending = false;
                     }
                     ResetDwell();
                 }
             }
         } else {
-            m_blockedVoicePending = false;
+            m_enemyDetectVoicePending = false;
         }
     } else if (CoordsEmpty()) {
         if (m_aiState == AISTATE_SEEK) {

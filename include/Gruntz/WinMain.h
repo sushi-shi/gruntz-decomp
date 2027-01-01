@@ -8,6 +8,6 @@ extern i32 g_versionMid;
 extern i32 g_versionMinor;
 extern i32 g_buildNumber;
 
-extern HINSTANCE g_appResHandle;
+extern HINSTANCE g_hInstance;
 
 #endif // GRUNTZ_WINMAIN_H

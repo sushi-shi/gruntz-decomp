@@ -90,8 +90,8 @@ CDirectSoundBuffer::CDirectSoundBuffer(IDirectSoundBuffer* buffer, CDirectSoundM
     m_durationMs = 0;
     m_reacquireCb = NULL;
     m_reacquireArg = 0;
-    m_baseSampleRate = 0;
-    m_sampleRate = 0;
+    m_baseBytesPerSecond = 0;
+    m_bytesPerSecond = 0;
     if (m_pDSBuffer != NULL) {
         HRESULT hResult;
         DSBCAPS caps;
@@ -486,7 +486,7 @@ BOOL CDirectSoundBuffer::SetFrequencyOffsetPercent(i32 percentOffset) {
         frequency = DSBFREQUENCY_MIN + 1;
     }
     BOOL result = SetFrequency(frequency);
-    SetBytesPerSecond(m_baseSampleRate * percentOffset / 100 + m_baseSampleRate);
+    SetBytesPerSecond(m_baseBytesPerSecond * percentOffset / 100 + m_baseBytesPerSecond);
     UpdateDuration();
     return result;
 }
@@ -495,7 +495,7 @@ RVA(0x001359a0, 0x18)
 void CDirectSoundBuffer::UpdateDuration() {
     ASSERT(this != NULL);
     ASSERT(m_owner != NULL);
-    m_durationMs = m_sampleCount * MILLIS_PER_SECOND / m_sampleRate;
+    m_durationMs = m_bufferBytes * MILLIS_PER_SECOND / m_bytesPerSecond;
 }
 
 RVA(0x001359c0, 0x54)

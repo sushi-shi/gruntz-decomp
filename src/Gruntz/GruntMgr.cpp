@@ -122,7 +122,7 @@ b32 CGruntMgr::Init(CWap* world) {
     m_world = world;
     m_cameraTrackingActive = false;
     m_localWarlord = NULL;
-    m_countdownActive = true;
+    m_finishCheckActive = true;
     return true;
 }
 
@@ -1308,7 +1308,7 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
 
     Coord hitTile = hit->TilePx();
     if (hitTile != destination) {
-        Coord hitCommit = hit->m_commitPx;
+        Coord hitCommit = hit->m_previousTilePx;
         if (hitCommit != destination) {
             return UNIT_ACTION_REFUSED;
         }
@@ -1383,7 +1383,7 @@ void CGruntMgr::CheckExit(i32 x, i32 y, RECT* tileExtents) {
     }
     if (grunt->IsNotAnimationAct("B") && grunt->GetEquippedToolType() == PICKUP_WARPSTONE) {
         CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-        g_gameReg->m_gameStats->m_elapsedTimeMs += play->m_levelTimer->m_stamp.Elapsed();
+        g_gameReg->m_statsMgr->m_elapsedTimeMs += play->m_levelTimer->m_stamp.Elapsed();
         play->m_levelTimer->Stop();
         play->CancelDefeatCountdown();
         StartPlayerVictorySequence(g_curPlayer);
@@ -1439,15 +1439,15 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
     }
     if (count <= 1) {
         CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-        if (m_finishState == FINISH_STATE_DEFEAT && play->m_statusBar->m_levelOverlayActive == false
-            && play->m_statusBar->m_quitConfirmationActive == false && m_localWarlord == NULL) {
+        if (m_finishState == FINISH_STATE_DEFEAT && play->m_statusBar->m_dialogActive == false
+            && play->m_statusBar->m_quitDialogActive == false && m_localWarlord == NULL) {
             if (m_finishDelayTiming.Expired()) {
                 play->OpenLevelOverlay(false);
             }
         }
     }
 
-    if (m_countdownActive == false) {
+    if (m_finishCheckActive == false) {
         return 0;
     }
 
@@ -1461,7 +1461,7 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
                 (static_cast<CMulti*>(g_gameReg->GetCurrentState()))->m_roundComplete = true;
             }
             (static_cast<CPlay*>(g_gameReg->GetCurrentState()))->OpenLevelOverlay(false);
-            m_countdownActive = false;
+            m_finishCheckActive = false;
             return 0;
         }
         return 0;
@@ -1475,7 +1475,7 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
             return 0;
         }
         (static_cast<CPlay*>(g_gameReg->GetCurrentState()))->OpenLevelOverlay(false);
-        m_countdownActive = false;
+        m_finishCheckActive = false;
         return 0;
     }
 
@@ -1496,7 +1496,7 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
                             && !slot->IsEliminated()) {
                             slot->SetEliminated(true);
                             CDynamic* out = LookupObjectById(
-                                g_gameReg->World()->GetDynamicMgr()->m_registeredGameObjectsById,
+                                g_gameReg->World()->GetDynamicMgr()->m_objectsById,
                                 slot->GetWarlordObjectId()
                             );
                             if (out) {
@@ -1516,7 +1516,7 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
                         if (lastSlot && lastSlot->HasJoinedRound() && !lastSlot->HasDropped()
                             && !lastSlot->IsEliminated()) {
                             CDynamic* out = LookupObjectById(
-                                g_gameReg->World()->GetDynamicMgr()->m_registeredGameObjectsById,
+                                g_gameReg->World()->GetDynamicMgr()->m_objectsById,
                                 lastSlot->GetWarlordObjectId()
                             );
                             if (out) {
@@ -1637,8 +1637,8 @@ CDirection __stdcall FindDetourStep(
         return None;
     }
     i32 blockedMask = grunt->GetBlockedMask() | BRICKZ_CELL_OCCUPIED;
-    i32 lastX = grunt->m_lastTilePx.m_x;
-    i32 lastY = grunt->m_lastTilePx.m_y;
+    i32 lastX = grunt->m_tilePx.m_x;
+    i32 lastY = grunt->m_tilePx.m_y;
     i32 passableMask = grunt->m_passableMask;
     switch (dir) {
         case DIR_NORTH:
@@ -2154,7 +2154,7 @@ i32 CGruntMgr::GruntUsingItem(
                     i32 objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
                         CDynamic* mapped = LookupObjectById(
-                            g_gameReg->World()->GetDynamicMgr()->m_registeredGameObjectsById,
+                            g_gameReg->World()->GetDynamicMgr()->m_objectsById,
                             objectId
                         );
                         if (mapped == NULL) {
@@ -2210,7 +2210,7 @@ i32 CGruntMgr::GruntUsingItem(
                     objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
                         CDynamic* mapped = LookupObjectById(
-                            g_gameReg->World()->GetDynamicMgr()->m_registeredGameObjectsById,
+                            g_gameReg->World()->GetDynamicMgr()->m_objectsById,
                             objectId
                         );
                         if (mapped == NULL) {
@@ -2269,7 +2269,7 @@ i32 CGruntMgr::GruntUsingItem(
                     i32 objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
                         CDynamic* mapped = LookupObjectById(
-                            g_gameReg->World()->GetDynamicMgr()->m_registeredGameObjectsById,
+                            g_gameReg->World()->GetDynamicMgr()->m_objectsById,
                             objectId
                         );
                         if (mapped == NULL) {
@@ -2325,7 +2325,7 @@ i32 CGruntMgr::GruntUsingItem(
                     objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
                         CDynamic* mapped = LookupObjectById(
-                            g_gameReg->World()->GetDynamicMgr()->m_registeredGameObjectsById,
+                            g_gameReg->World()->GetDynamicMgr()->m_objectsById,
                             objectId
                         );
                         if (mapped == NULL) {
@@ -2494,10 +2494,10 @@ CGrunt* CGruntMgr::GetClosestEnemyGrunt(CGrunt* w) {
 // @early-stop
 RVA(0x00077f80, 0xab)
 CGrunt* CGruntMgr::GetClosestFriendlyGrunt(CGrunt* g) {
-    i32 tx = g->m_lastTilePx.m_x >> TILE_SHIFT_PX;
+    i32 tx = g->m_tilePx.m_x >> TILE_SHIFT_PX;
     i32 playerIndex = g->GetPlayerIndex();
     CGrunt** units = PlayerUnits(playerIndex);
-    i32 ty = g->m_lastTilePx.m_y >> TILE_SHIFT_PX;
+    i32 ty = g->m_tilePx.m_y >> TILE_SHIFT_PX;
     CGrunt* best = NULL;
     i32 bestDist = INT_MAX;
     for (i32 unitIndex = 0; unitIndex < TM_UNITS_PER_PLAYER; unitIndex++) {
@@ -2924,7 +2924,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                 i32 occupantId = grid->ObjectIdAt(tx, ty);
                 if (occupantId != 0) {
                     CDynamic* occupant = LookupObjectById(
-                        g_gameReg->World()->GetDynamicMgr()->m_registeredGameObjectsById,
+                        g_gameReg->World()->GetDynamicMgr()->m_objectsById,
                         occupantId
                     );
                     if (occupant != NULL) {
@@ -3314,7 +3314,7 @@ b32 CGruntMgr::PlaceWarpStone(i32 x, i32 y, i32 anchorIndex) {
     } else {
         CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
         i32 idx = anchorIndex - 1;
-        POINT* rec = (idx < 0 || idx >= 4) ? NULL : &play->m_anchors[idx];
+        POINT* rec = (idx < 0 || idx >= 4) ? NULL : &play->m_warpStonePositions[idx];
         if (rec != NULL) {
             this->AddInGameIcon(PICKUP_WARPSTONE, rec->x, rec->y, 0, anchorIndex, 0);
         }
@@ -3333,8 +3333,8 @@ void CGruntMgr::UnregisterUnit(i32 playerIndex, i32 unitIndex, b32 exitedLevel) 
     if (grunt->IsUnregisteredFromBoard() != false) {
         return;
     }
-    if (grunt->m_arrivalPending == false) {
-        this->StepOffTile(grunt, grunt->m_lastTilePx.m_x, grunt->m_lastTilePx.m_y);
+    if (grunt->m_betweenTiles == false) {
+        this->StepOffTile(grunt, grunt->m_tilePx.m_x, grunt->m_tilePx.m_y);
     }
     g_gameReg->GetMapMgr()->ReleaseCellOccupancy(
         grunt->TilePx().m_x >> TILE_SHIFT_PX,
@@ -3552,7 +3552,7 @@ b32 CGruntMgr::Save(CArchiver* ar) {
             i32 id = 0;
             if (grunt != NULL) {
                 id = grunt->GetSpriteObject()->GetObjectId();
-                LookupObjectById(world->GetDynamicMgr()->m_registeredGameObjectsById, id);
+                LookupObjectById(world->GetDynamicMgr()->m_objectsById, id);
             }
             ar->Write(&id, sizeof(id));
         }
@@ -3604,7 +3604,7 @@ b32 CGruntMgr::Save(CArchiver* ar) {
             return false;
         }
         objId = obj->GetSpriteObject()->GetObjectId();
-        LookupObjectById(world->GetDynamicMgr()->m_registeredGameObjectsById, objId);
+        LookupObjectById(world->GetDynamicMgr()->m_objectsById, objId);
         ar->Write(&objId, sizeof(objId));
     }
     hasOv = m_actionOptionsMenu != NULL;
@@ -3618,7 +3618,7 @@ b32 CGruntMgr::Save(CArchiver* ar) {
     ar->Write(&m_levelWarpStoneCollected, sizeof(m_levelWarpStoneCollected));
     ar->Write(&m_finishState, sizeof(m_finishState));
     ar->Write(&m_cameraTargetIdentity, sizeof(m_cameraTargetIdentity));
-    ar->Write(&m_countdownActive, sizeof(m_countdownActive));
+    ar->Write(&m_finishCheckActive, sizeof(m_finishCheckActive));
     ar->Write(&m_finishReason, sizeof(m_finishReason));
     ar->Write(&m_playerControlEnabled, sizeof(m_playerControlEnabled));
     ar->Write(&g_curPlayer, sizeof(g_curPlayer));
@@ -3648,8 +3648,7 @@ b32 CGruntMgr::Load(CArchiver* ar) {
             ar->Read(&objectId, sizeof(objectId));
             CGrunt* grunt = NULL;
             if (objectId != 0) {
-                CDynamic* found =
-                    LookupObjectById(world->GetDynamicMgr()->m_registeredGameObjectsById, objectId);
+                CDynamic* found = LookupObjectById(world->GetDynamicMgr()->m_objectsById, objectId);
                 if (found == NULL) {
                     return false;
                 }
@@ -3696,8 +3695,7 @@ b32 CGruntMgr::Load(CArchiver* ar) {
 
     ar->Read(&objectId, sizeof(objectId));
     if (objectId != 0) {
-        CSprite* obj =
-            LookupSpriteObjectById(world->GetDynamicMgr()->m_registeredGameObjectsById, objectId);
+        CSprite* obj = LookupSpriteObjectById(world->GetDynamicMgr()->m_objectsById, objectId);
         m_cameraSprite = obj;
         if (obj == NULL) {
             return false;
@@ -3706,8 +3704,7 @@ b32 CGruntMgr::Load(CArchiver* ar) {
 
     ar->Read(&objectId, sizeof(objectId));
     if (objectId != 0) {
-        CDynamic* found =
-            LookupObjectById(world->GetDynamicMgr()->m_registeredGameObjectsById, objectId);
+        CDynamic* found = LookupObjectById(world->GetDynamicMgr()->m_objectsById, objectId);
         if (found == NULL) {
             return false;
         }
@@ -3728,8 +3725,7 @@ b32 CGruntMgr::Load(CArchiver* ar) {
         if (objectId == 0) {
             return false;
         }
-        CDynamic* found =
-            LookupObjectById(world->GetDynamicMgr()->m_registeredGameObjectsById, objectId);
+        CDynamic* found = LookupObjectById(world->GetDynamicMgr()->m_objectsById, objectId);
         if (found == NULL) {
             return false;
         }
@@ -3759,7 +3755,7 @@ b32 CGruntMgr::Load(CArchiver* ar) {
     ar->Read(&m_levelWarpStoneCollected, sizeof(m_levelWarpStoneCollected));
     ar->Read(&m_finishState, sizeof(m_finishState));
     ar->Read(&m_cameraTargetIdentity, sizeof(m_cameraTargetIdentity));
-    ar->Read(&m_countdownActive, sizeof(m_countdownActive));
+    ar->Read(&m_finishCheckActive, sizeof(m_finishCheckActive));
     ar->Read(&m_finishReason, sizeof(m_finishReason));
     ar->Read(&m_playerControlEnabled, sizeof(m_playerControlEnabled));
     ar->Read(&g_curPlayer, sizeof(g_curPlayer));

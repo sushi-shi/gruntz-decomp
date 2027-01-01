@@ -50,7 +50,7 @@ __inline b32 CTileTriggerLogic::Setup(
     if (m_initialized != false) {
         return false;
     }
-    m_typeTag = typeTag;
+    m_typeId = typeTag;
     m_tileX = tileX;
     m_tileY = tileY;
     m_cellKey = cellKey;
@@ -59,7 +59,7 @@ __inline b32 CTileTriggerLogic::Setup(
     m_startClock = g_frameTime;
     m_dutyOn = false;
     m_dutyOnSpan = dutyOnSpan;
-    m_tileToken = tileToken;
+    m_replacementTile = tileToken;
     m_leadInSpan = leadInSpan;
     m_dutyOffSpan = dutyOffSpan;
     if (typeTag != TRIGID_COVERED_POWERUP_26 && m_dutyOffSpan == 0) {
@@ -85,7 +85,7 @@ __inline b32 CGiantRockLogic::Build(
     memcpy(m_replacementTiles, replacementTiles, sizeof(m_replacementTiles));
     m_pickupType = pickupType;
     m_textId = textId;
-    m_typeTag = TRIGID_GIANT_ROCK_22;
+    m_typeId = TRIGID_GIANT_ROCK_22;
     m_tileX = tileX;
     m_tileY = tileY;
     m_cellKey = cellKey;
@@ -94,7 +94,7 @@ __inline b32 CGiantRockLogic::Build(
     m_startClock = g_frameTime;
     m_dutyOn = false;
     m_dutyOnSpan = 0;
-    m_tileToken = 0;
+    m_replacementTile = 0;
     m_leadInSpan = 0;
     m_dutyOffSpan = 0;
     m_startClock = g_frameTime;

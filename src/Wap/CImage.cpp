@@ -28,7 +28,7 @@
 DATA(0x002bf318)
 DDBLTFX g_bltFx = {0};
 DATA(0x002bf37c)
-b32 g_resourceInstallActive = false;
+b32 g_imagesInSystemMemory = false;
 DATA(0x002bf380)
 i32 g_surfaceColorKey = 0;
 
@@ -48,7 +48,7 @@ RVA(0x00152e90, 0x8b)
 b32 CImage::Create(char* path, b32 keyed) {
     i32 colorKey = SurfaceColorKey(keyed);
     i32 surfaceCaps = 0;
-    if (g_resourceInstallActive) {
+    if (g_imagesInSystemMemory) {
         surfaceCaps = DDSCAPS_SYSTEMMEMORY;
     }
 
@@ -108,7 +108,7 @@ b32 CImage::LoadDispatch(void* data, FileImageFormat format, u32 size, b32 keyed
         m_originY = 0;
     }
     i32 surfaceCaps = 0;
-    if (g_resourceInstallActive) {
+    if (g_imagesInSystemMemory) {
         surfaceCaps = DDSCAPS_SYSTEMMEMORY;
     }
 
@@ -133,7 +133,7 @@ RVA(0x001530e0, 0x92)
 b32 CImage::CreateBlankSurface(i32 width, i32 height, b32 keyed) {
     i32 colorKey = SurfaceColorKey(keyed);
     i32 surfaceCaps = 0;
-    if (g_resourceInstallActive) {
+    if (g_imagesInSystemMemory) {
         surfaceCaps = DDSCAPS_SYSTEMMEMORY;
     }
 

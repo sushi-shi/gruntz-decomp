@@ -9,8 +9,8 @@ void DisplayMessage(const char* msg);
 
 extern i32 g_attractStateCount;
 
-extern i32 g_localVersion;
-extern i32 g_remoteVersion;
+extern i32 g_rezSync;
+extern i32 g_gameVersion;
 extern i32 g_cfgWord;
 extern GUID g_dplayAppGuid;
 

@@ -142,7 +142,7 @@ void CMultiMgr::DisplayDebugInfo() {
     for (i32 player = 0; player < PLAYER_SLOT_COUNT; player++) {
         for (i32 g = 0; g < TM_UNITS_PER_PLAYER; g++) {
 
-            CGrunt* grunt = m_owner->Mgr()->m_triggerMgr->UnitAt(player, g);
+            CGrunt* grunt = m_owner->Mgr()->m_gruntMgr->UnitAt(player, g);
             if (grunt == NULL) {
                 continue;
             }
@@ -673,7 +673,7 @@ unsigned long CMultiMgr::CalcSyncCRC() {
     i32 sum = 0;
     for (i32 player = 0; player < PLAYER_SLOT_COUNT; player++) {
         for (i32 g = 0; g < TM_UNITS_PER_PLAYER; g++) {
-            CGrunt* grunt = m_owner->Mgr()->m_triggerMgr->UnitAt(player, g);
+            CGrunt* grunt = m_owner->Mgr()->m_gruntMgr->UnitAt(player, g);
             if (grunt != NULL) {
                 sum += IDX(grunt->m_facing.m_direction) + grunt->GetStamina()
                        + grunt->GetToyTimePercent() + grunt->GetHealth()

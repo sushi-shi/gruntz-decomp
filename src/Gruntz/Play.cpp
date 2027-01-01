@@ -219,7 +219,7 @@ b32 CPlay::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     m_cameraBookmarkIndex = -1;
     m_defeatCountdownActive = false;
     m_scrollEdgeActive = 0;
-    m_scrollEdgeLock = 0;
+    m_scrollKeysHeld = 0;
     m_levelTimer = NULL;
 
     if (!CState::Init(gameManager, levelIndex, previousStateId)) {
@@ -335,7 +335,7 @@ b32 CPlay::OnEnter(i32 previousState) {
         if (!EnterMode(GAMESTATE_HELP)) {
             return false;
         }
-        m_stepCountdown = 2;
+        m_redrawFrames = 2;
     } else if (m_loadingScreenVisible == false || m_mgr->GetGameMode() == GAMEMODE_MULTIPLAYER) {
         if (!EnterMode(static_cast<GameStateId>(previousState))) {
             return false;
@@ -351,7 +351,7 @@ b32 CPlay::OnEnter(i32 previousState) {
     m_selectionDragActive = false;
     if (m_loadingScreenVisible == false) {
         if (previousState != GAMESTATE_HELP) {
-            m_mgr->m_worldSounds->Restart();
+            m_mgr->m_ambientSoundMgr->Restart();
         }
         m_mgr->GetGruntMgr()->StopLoopSounds();
         m_mgr->GetVoiceMgr()->StopAll();
@@ -405,7 +405,7 @@ b32 CPlay::OnUpdate() {
 
         m_world->GetDynamicMgr()->UpdateObjects(false);
         DrawVisibleWorld();
-        m_mgr->m_worldSounds->SetPosition(
+        m_mgr->m_ambientSoundMgr->SetPosition(
             m_world->m_level->m_mainPlane->GetScrollPixelX(),
             m_world->m_level->m_mainPlane->GetScrollPixelY()
         );
@@ -464,8 +464,8 @@ b32 CPlay::OnUpdate() {
         }
 
         if (m_selectionDragActive == false) {
-            if (m_mgr->m_triggerMgr->m_cameraTrackingActive != false) {
-                m_mgr->m_triggerMgr->UpdateCameraTracking();
+            if (m_mgr->m_gruntMgr->m_cameraTrackingActive != false) {
+                m_mgr->m_gruntMgr->UpdateCameraTracking();
             }
             LoadScrollSpeedOptions();
         }
@@ -478,7 +478,7 @@ b32 CPlay::OnUpdate() {
             UpdateWorldFrame();
         }
 
-        m_mgr->m_worldSounds->SetPosition(
+        m_mgr->m_ambientSoundMgr->SetPosition(
             m_world->m_level->m_mainPlane->GetScrollPixelX(),
             m_world->m_level->m_mainPlane->GetScrollPixelY()
         );
@@ -521,9 +521,9 @@ b32 CPlay::OnUpdate() {
             i32 secondsLeft = m_defeatCountdownTimer.Remaining() / MILLIS_PER_SECOND + 1;
             if (m_defeatCountdownTimer.Expired()) {
                 if (m_statusBar->m_destructButtonLocked != false) {
-                    g_gameReg->m_triggerMgr->StartPlayerDefeatSequence(IDX(PLAYER_SLOT_ALL));
+                    g_gameReg->m_gruntMgr->StartPlayerDefeatSequence(IDX(PLAYER_SLOT_ALL));
                 } else {
-                    g_gameReg->m_triggerMgr->StartPlayerDefeatSequence(g_curPlayer);
+                    g_gameReg->m_gruntMgr->StartPlayerDefeatSequence(g_curPlayer);
                 }
 
                 m_levelTimer->Stop();
@@ -533,7 +533,7 @@ b32 CPlay::OnUpdate() {
                 i32 warlordId = g_gameReg->m_players[0].m_warlordObjectId;
                 if (warlordId != 0) {
                     CDynamic* warlord = LookupObjectById(
-                        g_gameReg->World()->GetDynamicMgr()->m_registeredGameObjectsById,
+                        g_gameReg->World()->GetDynamicMgr()->m_objectsById,
                         warlordId
                     );
                     if (warlord != NULL && warlord->m_logicRecord->m_userLogic != NULL) {
@@ -561,10 +561,10 @@ b32 CPlay::OnUpdate() {
         m_levelTimer->Draw(backBuffer, false);
         m_chatBox->Draw(backBuffer);
         DrawDebugStats();
-        m_mgr->m_triggerMgr->DrawActionOptions();
+        m_mgr->m_gruntMgr->DrawActionOptions();
 
-        if (m_levelTimeExpired != false && m_statusBar->m_levelOverlayActive == false
-            && m_statusBar->m_quitConfirmationActive == false) {
+        if (m_levelTimeExpired != false && m_statusBar->m_dialogActive == false
+            && m_statusBar->m_quitDialogActive == false) {
             if (m_messageBlinkTimer.Expired()) {
                 m_messageBlinkVisible = (m_messageBlinkVisible == false);
                 m_messageBlinkTimer.Start(MESSAGE_BLINK_INTERVAL_MS);
@@ -621,8 +621,8 @@ b32 CPlay::OnUpdate() {
         soundStream->TickStreams(now);
     }
     if (m_helpMessageActive != false) {
-        if (m_stepCountdown > 0) {
-            m_stepCountdown--;
+        if (m_redrawFrames > 0) {
+            m_redrawFrames--;
             DrawVisibleWorld();
             m_statusBar->Draw();
             backBuffer->GetSurface()->ShadeRect(50, NULL);
@@ -633,8 +633,7 @@ b32 CPlay::OnUpdate() {
     } else {
         DrawVisibleWorld();
         m_statusBar->Draw();
-        if (m_statusBar->m_levelOverlayActive == false
-            && m_statusBar->m_quitConfirmationActive == false) {
+        if (m_statusBar->m_dialogActive == false && m_statusBar->m_quitDialogActive == false) {
             DisplayTextMessage(IDS_GAME_PAUSED, 120, false, 255, 255, 0, true, NULL);
         }
         m_levelTimer->Draw(backBuffer, true);
@@ -707,7 +706,7 @@ i32 CPlay::UpdateLogic() {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000c9e40, 0x1d7)
 b32 CPlay::ProfileInputFrame() {
-    m_mgr->m_worldSounds->SetPosition(
+    m_mgr->m_ambientSoundMgr->SetPosition(
         m_world->m_level->m_mainPlane->GetScrollPixelX(),
         m_world->m_level->m_mainPlane->GetScrollPixelY()
     );
@@ -786,7 +785,7 @@ b32 CPlay::ProfileDeltaFrame() {
         UpdateWorldFrame();
     }
     updateMs = timeGetTime() - updateMs;
-    m_mgr->m_worldSounds->SetPosition(
+    m_mgr->m_ambientSoundMgr->SetPosition(
         m_world->m_level->m_mainPlane->GetScrollPixelX(),
         m_world->m_level->m_mainPlane->GetScrollPixelY()
     );
@@ -821,10 +820,10 @@ b32 CPlay::SetLevel(i32 level, i32) {
     g_frameDelta = 0;
     g_lastNow = 0;
     g_frameTime = 0;
-    g_levelBias100 = false;
+    g_isSecretLevel = false;
     if (level > SECRET_LEVEL_OFFSET) {
         level -= SECRET_LEVEL_OFFSET;
-        g_levelBias100 = true;
+        g_isSecretLevel = true;
     }
 
     if (m_levelTimer != NULL) {
@@ -833,7 +832,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
 
     m_world->GetSoundMgr()->StopAllStreams();
     m_mgr->GetMidiMgr()->ClearSequences();
-    m_mgr->m_worldSounds->RemoveAll();
+    m_mgr->m_ambientSoundMgr->RemoveAll();
     m_mgr->GetVoiceMgr()->StopAll();
     m_mgr->GetVoiceMgr()->ClearVoiceSprites();
     m_mgr->DefVideoResolution(false);
@@ -846,8 +845,8 @@ b32 CPlay::SetLevel(i32 level, i32) {
     }
 
     for (i32 anchor = 0; anchor < 4; anchor++) {
-        m_anchors[anchor].x = -1;
-        m_anchors[anchor].y = -1;
+        m_warpStonePositions[anchor].x = -1;
+        m_warpStonePositions[anchor].y = -1;
     }
 
     g_engineTimeMs = g_lastNow;
@@ -878,7 +877,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
     if (g_gameReg->GetGameMode() == GAMEMODE_BATTLEZ) {
         srand(timeGetTime());
     }
-    g_resourceInstallActive = false;
+    g_imagesInSystemMemory = false;
     ScreenPos_Reset();
     g_gameReg->GetStatsMgr()->Reset();
     g_gameReg->GetCommandMgr()->m_pendingLocalCommands.RemoveAll();
@@ -901,7 +900,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
             if (header == NULL) {
                 return false;
             }
-            char* digits = header->m_levelName;
+            char* digits = header->m_name;
             while (*digits && (*digits < '0' || *digits > '9')) {
                 digits++;
             }
@@ -920,7 +919,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
             if (header == NULL) {
                 return false;
             }
-            char* digits = header->m_levelName;
+            char* digits = header->m_name;
             while (*digits && (*digits < '0' || *digits > '9')) {
                 digits++;
             }
@@ -1009,9 +1008,9 @@ b32 CPlay::SetLevel(i32 level, i32) {
         return false;
     }
 
-    areaChanged = !g_pAreaMgr->IsSameArea(s_lastLevelIndex);
+    areaChanged = !g_pInitLevel->IsSameArea(s_lastLevelIndex);
     levelChanged = level != s_lastLevelIndex;
-    if (g_pAreaMgr == NULL) {
+    if (g_pInitLevel == NULL) {
         return false;
     }
     s_lastLevelIndex = level;
@@ -1287,7 +1286,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
         m_inputBlocked = true;
     }
 
-    m_scrollEdgeLock = 0;
+    m_scrollKeysHeld = 0;
     m_levelOverlayOpen = false;
     m_helpMessageActive = false;
     m_playerCommandPending = false;
@@ -1346,7 +1345,7 @@ void CPlay::ClearLevelState() {
     ForwardReady();
     m_world->GetSoundMgr()->StopAllStreams();
     m_mgr->GetMidiMgr()->ClearSequences();
-    m_mgr->m_worldSounds->RemoveAll();
+    m_mgr->m_ambientSoundMgr->RemoveAll();
     m_mgr->GetVoiceMgr()->ClearVoiceSprites();
     g_gameReg->GetGruntMgr()->StopLoopSounds();
     m_world->GetLevel()->ReleaseChildren();
@@ -1396,7 +1395,7 @@ void CPlay::ModeCleanup() {
     if (m_mgr) {
         m_mgr->GetMidiMgr()->ClearSequences();
 
-        m_mgr->m_worldSounds->RemoveAll();
+        m_mgr->m_ambientSoundMgr->RemoveAll();
     }
     if (m_world) {
         m_world->GetImageRegistry()->ClearImageSets();
@@ -1458,7 +1457,7 @@ b32 CPlay::OnRestore() {
 
     m_statusBar->Redraw();
     m_statusBar->Draw();
-    m_stepCountdown = 2;
+    m_redrawFrames = 2;
     m_world->GetPageMgr()->CopyBackToOverlay();
     DissolveFadeIn(80, 1000, 0, true);
     return true;
@@ -1560,9 +1559,8 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
         return true;
     }
 
-    if (m_statusBar->m_levelOverlayActive != false
-        || m_statusBar->m_quitConfirmationActive != false) {
-        if (m_statusBar->m_quitConfirmationActive != false) {
+    if (m_statusBar->m_dialogActive != false || m_statusBar->m_quitDialogActive != false) {
+        if (m_statusBar->m_quitDialogActive != false) {
             if (vk == 'Y' || vk == VK_RETURN) {
                 if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
                     m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
@@ -1629,7 +1627,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             }
             if (vk == 'O') {
                 if (m_mgr->GetGameMode() != GAMEMODE_QUESTZ
-                    && m_statusBar->m_observerTabAvailable != false) {
+                    && m_statusBar->m_observeAvailable != false) {
                     g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     CloseLevelOverlay(0);
                 }
@@ -1941,19 +1939,19 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
 
     if (lparam & (KF_EXTENDED << 16)) {
         if (vk == VK_LEFT) {
-            m_scrollEdgeLock |= SCROLL_EDGE_LEFT;
+            m_scrollKeysHeld |= SCROLL_EDGE_LEFT;
             return true;
         }
         if (vk == VK_RIGHT) {
-            m_scrollEdgeLock |= SCROLL_EDGE_RIGHT;
+            m_scrollKeysHeld |= SCROLL_EDGE_RIGHT;
             return true;
         }
         if (vk == VK_UP) {
-            m_scrollEdgeLock |= SCROLL_EDGE_TOP;
+            m_scrollKeysHeld |= SCROLL_EDGE_TOP;
             return true;
         }
         if (vk == VK_DOWN) {
-            m_scrollEdgeLock |= SCROLL_EDGE_BOTTOM;
+            m_scrollKeysHeld |= SCROLL_EDGE_BOTTOM;
             return true;
         }
         if (vk == VK_INSERT || vk == VK_DELETE || vk == VK_HOME || vk == VK_END || vk == VK_PRIOR
@@ -2223,13 +2221,13 @@ RVA(0x000cda70, 0x7a)
 b32 CPlay::OnKeyUp(i32 vk, long lparam) {
     if (lparam & (KF_EXTENDED << 16)) {
         if (vk == VK_LEFT) {
-            m_scrollEdgeLock &= ~SCROLL_EDGE_LEFT;
+            m_scrollKeysHeld &= ~SCROLL_EDGE_LEFT;
         } else if (vk == VK_RIGHT) {
-            m_scrollEdgeLock &= ~SCROLL_EDGE_RIGHT;
+            m_scrollKeysHeld &= ~SCROLL_EDGE_RIGHT;
         } else if (vk == VK_UP) {
-            m_scrollEdgeLock &= ~SCROLL_EDGE_TOP;
+            m_scrollKeysHeld &= ~SCROLL_EDGE_TOP;
         } else if (vk == VK_DOWN) {
-            m_scrollEdgeLock &= ~SCROLL_EDGE_BOTTOM;
+            m_scrollKeysHeld &= ~SCROLL_EDGE_BOTTOM;
         }
     }
     return true;
@@ -2940,7 +2938,7 @@ b32 CPlay::OnNextLevel() {
 
         m_world->GetSoundMgr()->StopAllStreams();
         m_mgr->GetMidiMgr()->ClearSequences();
-        m_mgr->m_worldSounds->RemoveAll();
+        m_mgr->m_ambientSoundMgr->RemoveAll();
         m_mgr->GetVoiceMgr()->ClearVoiceSprites();
         PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_MAIN_MENU), 0);
         return true;
@@ -3569,7 +3567,7 @@ b32 CPlay::LoadScrollSpeedOptions() {
     SIZE
     modeSize = m_mgr->GetModeSize();
 
-    if (m_cursorX < SCROLL_BORDER_X_PX || (m_scrollEdgeLock & SCROLL_EDGE_LEFT)) {
+    if (m_cursorX < SCROLL_BORDER_X_PX || (m_scrollKeysHeld & SCROLL_EDGE_LEFT)) {
         if (m_scrollEdgeActive & SCROLL_EDGE_LEFT) {
             i32 distance = (timeGetTime() - m_lastScrollTimeX) * speed / MILLIS_PER_SECOND;
             if (distance) {
@@ -3586,7 +3584,7 @@ b32 CPlay::LoadScrollSpeedOptions() {
         m_scrollEdgeActive &= ~SCROLL_EDGE_LEFT;
     }
 
-    if (m_cursorX > modeSize.cx - SCROLL_BORDER_X_PX || (m_scrollEdgeLock & SCROLL_EDGE_RIGHT)) {
+    if (m_cursorX > modeSize.cx - SCROLL_BORDER_X_PX || (m_scrollKeysHeld & SCROLL_EDGE_RIGHT)) {
         if (m_scrollEdgeActive & SCROLL_EDGE_RIGHT) {
             i32 distance = (timeGetTime() - m_lastScrollTimeX) * speed / MILLIS_PER_SECOND;
             if (distance) {
@@ -3603,7 +3601,7 @@ b32 CPlay::LoadScrollSpeedOptions() {
         m_scrollEdgeActive &= ~SCROLL_EDGE_RIGHT;
     }
 
-    if (m_cursorY < SCROLL_BORDER_Y_PX || (m_scrollEdgeLock & SCROLL_EDGE_TOP)) {
+    if (m_cursorY < SCROLL_BORDER_Y_PX || (m_scrollKeysHeld & SCROLL_EDGE_TOP)) {
         if (m_scrollEdgeActive & SCROLL_EDGE_TOP) {
             i32 distance = (timeGetTime() - m_lastScrollTimeY) * speed / MILLIS_PER_SECOND;
             if (distance) {
@@ -3621,7 +3619,7 @@ b32 CPlay::LoadScrollSpeedOptions() {
         m_scrollEdgeActive &= ~SCROLL_EDGE_TOP;
     }
 
-    if (m_cursorY > modeSize.cy - SCROLL_BORDER_Y_PX || (m_scrollEdgeLock & SCROLL_EDGE_BOTTOM)) {
+    if (m_cursorY > modeSize.cy - SCROLL_BORDER_Y_PX || (m_scrollKeysHeld & SCROLL_EDGE_BOTTOM)) {
         if (m_scrollEdgeActive & SCROLL_EDGE_BOTTOM) {
             i32 distance = (timeGetTime() - m_lastScrollTimeY) * speed / MILLIS_PER_SECOND;
             if (distance) {
@@ -3669,7 +3667,7 @@ void CPlay::DrawSaveMessage(i32 messageId) {
     RECT viewport = m_world->GetLevel()->GetViewportRect();
     GetTextBounds(&textRect, &viewport);
     DrawTextToFrontSurface(m_world, &text, &textRect, 120, true, 255, 255, 0, true);
-    m_stepCountdown = 2;
+    m_redrawFrames = 2;
 }
 
 RVA(0x000d1890, 0x1ba)
@@ -4168,7 +4166,7 @@ b32 CPlay::AddGruntz() {
                 object->m_direction,
                 logicRecord->m_minX,
                 logicRecord->m_maxX,
-                &object->m_extent
+                &object->m_moveRect
             );
             if (unitIndex == -1) {
                 CString message;
@@ -4300,9 +4298,9 @@ b32 CPlay::AddObjects() {
                             object->GetSpeedX(),
                             object->GetSpeedY(),
                             object->m_id,
-                            object->m_extent,
-                            object->m_area,
-                            object->m_switchRect,
+                            object->m_moveRect,
+                            object->m_hitRect,
+                            object->m_attackRect,
                             object->m_clip,
                             object->GetLogicRecord()->GetUserRect1(),
                             object->GetLogicRecord()->GetUserRect2(),
@@ -4327,9 +4325,9 @@ b32 CPlay::AddObjects() {
                             object->GetSpeedX(),
                             object->GetSpeedY(),
                             object->m_id,
-                            object->m_extent,
-                            object->m_area,
-                            object->m_switchRect,
+                            object->m_moveRect,
+                            object->m_hitRect,
+                            object->m_attackRect,
                             object->m_clip,
                             object->GetLogicRecord()->GetUserRect1(),
                             object->GetLogicRecord()->GetUserRect2(),
@@ -4356,9 +4354,9 @@ b32 CPlay::AddObjects() {
                             object->GetSpeedX(),
                             object->GetSpeedY(),
                             object->m_id,
-                            object->m_extent,
-                            object->m_area,
-                            object->m_switchRect,
+                            object->m_moveRect,
+                            object->m_hitRect,
+                            object->m_attackRect,
                             object->m_clip,
                             object->GetLogicRecord()->GetUserRect1(),
                             object->GetLogicRecord()->GetUserRect2(),
@@ -4383,9 +4381,9 @@ b32 CPlay::AddObjects() {
                             object->GetSpeedX(),
                             object->GetSpeedY(),
                             object->m_id,
-                            object->m_extent,
-                            object->m_area,
-                            object->m_switchRect,
+                            object->m_moveRect,
+                            object->m_hitRect,
+                            object->m_attackRect,
                             object->m_clip,
                             object->GetLogicRecord()->GetUserRect1(),
                             object->GetLogicRecord()->GetUserRect2(),
@@ -4410,9 +4408,9 @@ b32 CPlay::AddObjects() {
                             object->GetSpeedX(),
                             object->GetSpeedY(),
                             object->m_id,
-                            object->m_extent,
-                            object->m_area,
-                            object->m_switchRect,
+                            object->m_moveRect,
+                            object->m_hitRect,
+                            object->m_attackRect,
                             object->m_clip,
                             object->GetLogicRecord()->GetUserRect1(),
                             object->GetLogicRecord()->GetUserRect2(),
@@ -4437,9 +4435,9 @@ b32 CPlay::AddObjects() {
                             object->GetSpeedX(),
                             object->GetSpeedY(),
                             object->m_id,
-                            object->m_extent,
-                            object->m_area,
-                            object->m_switchRect,
+                            object->m_moveRect,
+                            object->m_hitRect,
+                            object->m_attackRect,
                             object->m_clip,
                             object->GetLogicRecord()->GetUserRect1(),
                             object->GetLogicRecord()->GetUserRect2(),
@@ -4466,9 +4464,9 @@ b32 CPlay::AddObjects() {
                             object->GetSpeedX(),
                             object->GetSpeedY(),
                             object->m_id,
-                            object->m_extent,
-                            object->m_area,
-                            object->m_switchRect,
+                            object->m_moveRect,
+                            object->m_hitRect,
+                            object->m_attackRect,
                             object->m_clip,
                             object->GetLogicRecord()->GetUserRect1(),
                             object->GetLogicRecord()->GetUserRect2(),
@@ -4495,9 +4493,9 @@ b32 CPlay::AddObjects() {
                             object->GetSpeedX(),
                             object->GetSpeedY(),
                             object->m_id,
-                            object->m_extent,
-                            object->m_area,
-                            object->m_switchRect,
+                            object->m_moveRect,
+                            object->m_hitRect,
+                            object->m_attackRect,
                             object->m_clip,
                             object->GetLogicRecord()->GetUserRect1(),
                             object->GetLogicRecord()->GetUserRect2(),
@@ -4605,9 +4603,9 @@ b32 CPlay::AddObjects() {
                         object->GetSpeedX(),
                         object->GetSpeedY(),
                         object->m_id,
-                        object->m_extent,
-                        object->m_area,
-                        object->m_switchRect,
+                        object->m_moveRect,
+                        object->m_hitRect,
+                        object->m_attackRect,
                         object->m_clip,
                         object->GetLogicRecord()->GetUserRect1(),
                         object->GetLogicRecord()->GetUserRect2(),
@@ -4632,9 +4630,9 @@ b32 CPlay::AddObjects() {
                         object->GetSpeedX(),
                         object->GetSpeedY(),
                         object->m_id,
-                        object->m_extent,
-                        object->m_area,
-                        object->m_switchRect,
+                        object->m_moveRect,
+                        object->m_hitRect,
+                        object->m_attackRect,
                         object->m_clip,
                         object->GetLogicRecord()->GetUserRect1(),
                         object->GetLogicRecord()->GetUserRect2(),
@@ -4662,9 +4660,9 @@ b32 CPlay::AddObjects() {
                     object->GetSpeedX(),
                     object->GetSpeedY(),
                     object->m_id,
-                    object->m_extent,
-                    object->m_area,
-                    object->m_switchRect,
+                    object->m_moveRect,
+                    object->m_hitRect,
+                    object->m_attackRect,
                     object->m_clip,
                     object->GetLogicRecord()->GetUserRect1(),
                     object->GetLogicRecord()->GetUserRect2(),
@@ -4717,7 +4715,7 @@ b32 CPlay::AddObjects() {
                         object->GetSpeedX(),
                         object->GetSpeedY(),
                         object->m_id,
-                        object->m_extent
+                        object->m_moveRect
                     )
                     == NULL) {
                     MODAL_REPORT_AT(
@@ -4808,28 +4806,28 @@ b32 CPlay::BuildRockAndCoveredPowerupLogics() {
             continue;
         }
         if (!object->HasMoveRect()) {
-            object->m_extent.left = 0;
+            object->m_moveRect.left = 0;
         }
         if (!object->HasHitRect()) {
-            object->m_area.left = 0;
+            object->m_hitRect.left = 0;
         }
         if (!object->HasAttackRect()) {
-            object->m_switchRect.left = 0;
+            object->m_attackRect.left = 0;
         }
         if (object->m_clip.left == COORD_UNSET) {
             object->m_clip.left = 0;
         }
         LogicRecordDispatchFn dispatch = object->GetLogicRecord()->GetDispatch();
         if (dispatch == GiantRock) {
-            replacementTiles[0] = object->m_extent.left;
-            replacementTiles[1] = object->m_extent.top;
-            replacementTiles[2] = object->m_extent.right;
-            replacementTiles[3] = object->m_area.left;
-            replacementTiles[4] = object->m_area.top;
-            replacementTiles[5] = object->m_area.right;
-            replacementTiles[6] = object->m_switchRect.left;
-            replacementTiles[7] = object->m_switchRect.top;
-            replacementTiles[8] = object->m_switchRect.right;
+            replacementTiles[0] = object->m_moveRect.left;
+            replacementTiles[1] = object->m_moveRect.top;
+            replacementTiles[2] = object->m_moveRect.right;
+            replacementTiles[3] = object->m_hitRect.left;
+            replacementTiles[4] = object->m_hitRect.top;
+            replacementTiles[5] = object->m_hitRect.right;
+            replacementTiles[6] = object->m_attackRect.left;
+            replacementTiles[7] = object->m_attackRect.top;
+            replacementTiles[8] = object->m_attackRect.right;
             if (m_tileTriggers->AddGiantRockLogic(
                     object->m_speedX,
                     object->m_speedY,
@@ -4856,9 +4854,9 @@ b32 CPlay::BuildRockAndCoveredPowerupLogics() {
                     object->m_speedX,
                     object->m_speedY,
                     object->m_id,
-                    object->m_extent,
-                    object->m_area,
-                    object->m_switchRect,
+                    object->m_moveRect,
+                    object->m_hitRect,
+                    object->m_attackRect,
                     object->m_clip,
                     object->GetLogicRecord()->GetUserRect1(),
                     object->GetLogicRecord()->GetUserRect2(),
@@ -4916,7 +4914,7 @@ b32 CPlay::AddEnemyGruntz() {
                 object->m_direction,
                 object->GetLogicRecord()->m_minX,
                 object->GetLogicRecord()->m_maxX,
-                &object->m_extent
+                &object->m_moveRect
             )
             == -1) {
             CString message;
@@ -5090,7 +5088,7 @@ b32 CPlay::StartLevelPlay() {
         m_levelTimer->Start();
     }
     CGruntMgr* gruntMgr = m_mgr->GetGruntMgr();
-    gruntMgr->m_countdownActive = true;
+    gruntMgr->m_finishCheckActive = true;
     gruntMgr->m_finishState = FINISH_STATE_ACTIVE;
     gruntMgr->m_targetingCursorId = 0;
     gruntMgr->m_gooTimer.Clear();
@@ -5124,8 +5122,8 @@ b32 CPlay::OpenLevelOverlay(b32 showQuitConfirmation) {
     }
     m_statusBar->Pause(true);
     CGruntzStatusBar* statusBar = m_statusBar;
-    statusBar->m_levelOverlayActive = true;
-    statusBar->m_quitConfirmationActive = showQuitConfirmation;
+    statusBar->m_dialogActive = true;
+    statusBar->m_quitDialogActive = showQuitConfirmation;
     statusBar->RemoveAllItems(false);
     statusBar->RestoreAllItems();
     statusBar->m_layoutLocked = true;
@@ -5469,7 +5467,7 @@ b32 CPlay::EnterMode(GameStateId previousState) {
     m_cursorSavedSurfaceValid[1] = false;
     m_cursorBufferIndex = 0;
     if (m_mgr->m_soundEnabled != false && previousState != GAMESTATE_HELP) {
-        m_mgr->m_worldSounds->Restart();
+        m_mgr->m_ambientSoundMgr->Restart();
     }
     if (previousState == GAMESTATE_HELP) {
         g_frameTime = m_savedGameTimeMs;
@@ -5489,7 +5487,7 @@ b32 CPlay::ShowHelpMessage(i32 messageId) {
         return false;
     }
     m_lastMessageId = messageId;
-    m_stepCountdown = 2;
+    m_redrawFrames = 2;
     m_helpMessageActive = true;
 
     PostMessageA(g_gameReg->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_FINISH_LEVEL), 0);
@@ -5660,7 +5658,7 @@ b32 CPlay::Save(CArchiver* ar) {
     }
 
     for (i32 anchor = 0; anchor < 4; anchor++) {
-        ar->Write(&m_anchors[anchor], sizeof(m_anchors[anchor]));
+        ar->Write(&m_warpStonePositions[anchor], sizeof(m_warpStonePositions[anchor]));
     }
 
     for (i32 group = 0; group < PLAYER_SLOT_COUNT; group++) {
@@ -5673,7 +5671,7 @@ b32 CPlay::Save(CArchiver* ar) {
 
     ar->Write(&m_messageBlinkVisible, sizeof(m_messageBlinkVisible));
 
-    g_serialCounter++;
+    g_syncCount++;
     {
         char text[512];
         memset(text, 0, sizeof(text));
@@ -5691,7 +5689,7 @@ b32 CPlay::Save(CArchiver* ar) {
     ar->Write(&m_cursorFrameCountdownMs, sizeof(m_cursorFrameCountdownMs));
     ar->Write(&m_cursorFrameIndex, sizeof(m_cursorFrameIndex));
 
-    g_serialCounter++;
+    g_syncCount++;
     {
         i32 objectId = 0;
         if (m_cursorSnapSprite != NULL) {
@@ -5770,7 +5768,7 @@ b32 CPlay::Load(CArchiver* ar) {
     }
 
     for (i32 anchor = 0; anchor < 4; anchor++) {
-        ar->Read(&m_anchors[anchor], sizeof(m_anchors[anchor]));
+        ar->Read(&m_warpStonePositions[anchor], sizeof(m_warpStonePositions[anchor]));
     }
 
     for (i32 group = 0; group < PLAYER_SLOT_COUNT; group++) {
@@ -5784,7 +5782,7 @@ b32 CPlay::Load(CArchiver* ar) {
     }
 
     ar->Read(&m_messageBlinkVisible, sizeof(m_messageBlinkVisible));
-    g_serialCounter++;
+    g_syncCount++;
     {
         char text[512];
         ar->Read(text, sizeof(text));
@@ -5799,12 +5797,12 @@ b32 CPlay::Load(CArchiver* ar) {
     ar->Read(&m_cursorFrameCountdownMs, sizeof(m_cursorFrameCountdownMs));
     ar->Read(&m_cursorFrameIndex, sizeof(m_cursorFrameIndex));
 
-    g_serialCounter++;
+    g_syncCount++;
     {
         i32 objectId;
         ar->Read(&objectId, sizeof(objectId));
         m_cursorSnapSprite =
-            LookupSpriteObjectById(world->GetDynamicMgr()->m_registeredGameObjectsById, objectId);
+            LookupSpriteObjectById(world->GetDynamicMgr()->m_objectsById, objectId);
         if (m_cursorSnapSprite == NULL && objectId != 0) {
             return false;
         }
@@ -5834,7 +5832,7 @@ b32 CPlay::Load(CArchiver* ar) {
     ar->Read(&m_defeatCountdownActive, sizeof(m_defeatCountdownActive));
     ar->Read(&m_cursorUsesPlayerTint, sizeof(m_cursorUsesPlayerTint));
     ar->Read(&m_cameraBookmarkIndex, sizeof(m_cameraBookmarkIndex));
-    m_stepCountdown = 2;
+    m_redrawFrames = 2;
     ar->Read(&m_focusPlayerIndex, sizeof(m_focusPlayerIndex));
 
     ar->Read(&count, sizeof(count));
@@ -6131,26 +6129,26 @@ b32 CPlay::RandomizePlayerAssignments() {
             || dispatch == WayPoint || dispatch == GuardPoint) {
             object->SetSmarts(playerPermutation[object->m_smarts]);
         } else if (dispatch == Brickz) {
-            if (object->m_extent.left == COORD_UNSET) {
-                object->m_extent.left = 0;
+            if (object->m_moveRect.left == COORD_UNSET) {
+                object->m_moveRect.left = 0;
             }
-            if (object->m_area.left == COORD_UNSET) {
-                object->m_area.left = 0;
+            if (object->m_hitRect.left == COORD_UNSET) {
+                object->m_hitRect.left = 0;
             }
-            if (object->m_switchRect.left == COORD_UNSET) {
-                object->m_switchRect.left = 0;
+            if (object->m_attackRect.left == COORD_UNSET) {
+                object->m_attackRect.left = 0;
             }
             if (object->m_clip.left == COORD_UNSET) {
                 object->m_clip.left = 0;
             }
 
             i32 permutedPlayerFlags[PLAYER_SLOT_COUNT];
-            permutedPlayerFlags[playerPermutation[0]] = object->m_extent.left;
-            permutedPlayerFlags[playerPermutation[1]] = object->m_extent.top;
-            permutedPlayerFlags[playerPermutation[2]] = object->m_extent.right;
-            permutedPlayerFlags[playerPermutation[3]] = object->m_extent.bottom;
+            permutedPlayerFlags[playerPermutation[0]] = object->m_moveRect.left;
+            permutedPlayerFlags[playerPermutation[1]] = object->m_moveRect.top;
+            permutedPlayerFlags[playerPermutation[2]] = object->m_moveRect.right;
+            permutedPlayerFlags[playerPermutation[3]] = object->m_moveRect.bottom;
             SET_RECT_COMPONENTS(
-                object->m_extent,
+                object->m_moveRect,
                 permutedPlayerFlags[0],
                 permutedPlayerFlags[1],
                 permutedPlayerFlags[2],
@@ -6334,7 +6332,7 @@ b32 CPlay::DrawLevelInfoText() {
                 case QUESTLEVEL_TRAINING_STAGE4:
                     levelTitle.LoadString(IDS_LEVEL_TITLE_TRAINING_STAGE4);
             }
-            if (g_levelBias100 != false) {
+            if (g_isSecretLevel != false) {
                 levelLabel.LoadString(IDS_SECRET_LEVEL_STAGE);
                 levelTitle.LoadString(IDS_SECRET_LEVEL_TITLE);
             }
@@ -6398,7 +6396,7 @@ i32 CPlay::ClearPlacedObjects() {
                 i32 occupantId = g_gameReg->GetMapMgr()->ObjectIdAt(cell->m_x, cell->m_y);
                 if (occupantId != 0) {
                     CDynamic* occupant = LookupObjectById(
-                        g_gameReg->World()->GetDynamicMgr()->m_registeredGameObjectsById,
+                        g_gameReg->World()->GetDynamicMgr()->m_objectsById,
                         occupantId
                     );
                     if (occupant == NULL) {
@@ -6465,8 +6463,8 @@ RVA(0x000da3b0, 0x6e)
 b32 CPlay::CanQuickSave() {
     if (m_loadingScreenVisible == false && m_waitingForStart == false && m_levelOverlayOpen == false
         && m_defeatCountdownActive == false && m_statusBar->m_layoutLocked == false
-        && m_statusBar->m_levelOverlayActive == false
-        && m_statusBar->m_quitConfirmationActive == false && g_gameReg->IsPaused() == false
+        && m_statusBar->m_dialogActive == false && m_statusBar->m_quitDialogActive == false
+        && g_gameReg->IsPaused() == false
         && g_gameReg->GetGruntMgr()->IsPlayerControlEnabled() != false) {
         return true;
     }

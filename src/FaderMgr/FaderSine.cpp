@@ -32,10 +32,10 @@ b32 CFaderSine::Init(CFaderInit* pInit) {
     }
     m_width = m_targetSurface->GetWidth();
     m_height = m_targetSurface->GetHeight();
-    if (init->m_intensityPercent < 0 || init->m_intensityPercent > 100) {
+    if (init->m_bandPercent < 0 || init->m_bandPercent > 100) {
         return false;
     }
-    m_bandPercent = init->m_intensityPercent;
+    m_bandPercent = init->m_bandPercent;
     m_bandRows = static_cast<i32>(m_height * (static_cast<float>(m_bandPercent) * 0.01f));
     for (i32 i = 0; i < FADER_SINE_CAPACITY; i++) {
         m_appliedCounts[i] = 0;

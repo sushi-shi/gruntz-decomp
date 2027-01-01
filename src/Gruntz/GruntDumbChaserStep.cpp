@@ -42,7 +42,7 @@
 
 RVA(0x000ef6b0, 0x61d)
 b32 CGrunt::UpdateDumbChaser() {
-    m_defenderPx = m_lastTilePx;
+    m_defenderPx = m_tilePx;
     FIND_NEAREST_ENEMY_AT_TARGET(enemy, atTarget)
 
     if (IsInCombat() != false) {
@@ -114,8 +114,8 @@ b32 CGrunt::UpdateDumbChaser() {
         }
 
         case AISTATE_CHASE: {
-            CGrunt* target = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
-            CGrunt* nearest = m_triggerMgr->GetClosestEnemyGrunt(this);
+            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            CGrunt* nearest = m_gruntMgr->GetClosestEnemyGrunt(this);
             if (nearest == NULL || nearest == target) {
                 if (target == NULL || target->IsEntranceCommitted() == false
                     || !GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())) {
@@ -144,7 +144,7 @@ b32 CGrunt::UpdateDumbChaser() {
                 SetDwell(DWELL_REPATH_MS);
                 break;
             }
-            CGrunt* target = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
             if (target != NULL && GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())
                 && target->IsEntranceCommitted() != false) {
                 if (m_attackQueued != false || m_attackWindupActive != false

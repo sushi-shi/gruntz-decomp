@@ -166,11 +166,11 @@ b32 InitInfo(HWND hDlg) {
     char baseLevel[32];
     WwdHeader info;
     if (g_gameReg->World()->GetLevel()->IsValidWwd(g_customLevelPath, &info)) {
-        sprintf(baseLevel, "%i", LevelNumber(info.m_levelName));
+        sprintf(baseLevel, "%i", LevelNumber(info.m_name));
         SetDlgItemTextA(hDlg, IDC_CUSTOM_WORLD_NAME, g_selectedLevelName);
         SetDlgItemTextA(hDlg, IDC_CUSTOM_WORLD_AUTHOR, info.m_author);
         SetDlgItemTextA(hDlg, IDC_CUSTOM_WORLD_BASE_LEVEL, baseLevel);
-        SetDlgItemTextA(hDlg, IDC_CUSTOM_WORLD_CREATION, info.m_created);
+        SetDlgItemTextA(hDlg, IDC_CUSTOM_WORLD_CREATION, info.m_birth);
     } else {
         SetDlgItemTextA(hDlg, IDC_CUSTOM_WORLD_NAME, "Bad Level File");
         SetDlgItemTextA(hDlg, IDC_CUSTOM_WORLD_AUTHOR, "Bad Level File");
@@ -241,9 +241,9 @@ BOOL CALLBACK Custom_WorldInfoDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPa
                 && g_customWorldGameWorld->GetLevel()->IsValidWwd(g_customLevelPath, &info)) {
                 SetDlgItemTextA(hDlg, IDC_CUSTOM_WORLD_NAME, g_infoLevelName);
                 SetDlgItemTextA(hDlg, IDC_CUSTOM_WORLD_AUTHOR, info.m_author);
-                sprintf(baseLevel, "%i", LevelNumber(info.m_levelName));
+                sprintf(baseLevel, "%i", LevelNumber(info.m_name));
                 SetDlgItemTextA(hDlg, IDC_CUSTOM_WORLD_BASE_LEVEL, baseLevel);
-                SetDlgItemTextA(hDlg, IDC_CUSTOM_WORLD_CREATION, info.m_created);
+                SetDlgItemTextA(hDlg, IDC_CUSTOM_WORLD_CREATION, info.m_birth);
                 bad = false;
             }
             if (bad) {

@@ -126,12 +126,12 @@ public:
     }
 
     b32 IsPaused() const {
-        return m_frameGate;
+        return m_paused;
     }
 
     b32 TogglePause() {
-        m_frameGate ^= 1;
-        return m_frameGate;
+        m_paused ^= 1;
+        return m_paused;
     }
 
     void SpinWaitForMs(u32 ms);
@@ -140,7 +140,7 @@ public:
 
     CGameWnd* m_gameWnd;
     CGameApp* m_owner;
-    b32 m_frameGate;
+    b32 m_paused;
     b32 m_soundEnabled;
     b32 m_musicEnabled;
     i32 m_fps;

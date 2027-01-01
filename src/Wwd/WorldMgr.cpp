@@ -143,7 +143,7 @@ b32 CWorldMgr::LoadWwd(WwdHeader* hdr) {
         inflated = buffer;
     }
 
-    strcpy(m_levelName, header->m_levelName);
+    strcpy(m_levelName, header->m_name);
     SetFlags(header->m_flags);
     m_checksum = header->m_checksum;
 
@@ -761,7 +761,7 @@ i32 CWorldMgr::ResolveRightCollision(
         if (y == bottom) {
             y++;
         } else {
-            y += object->m_strideY;
+            y += object->m_moveResY;
             y = min(bottom, y);
         }
     }
@@ -793,7 +793,7 @@ i32 CWorldMgr::ResolveLeftCollision(
         if (y == bottom) {
             y++;
         } else {
-            y += object->m_strideY;
+            y += object->m_moveResY;
             y = min(bottom, y);
         }
     }
@@ -817,7 +817,7 @@ i32 CWorldMgr::StopAtCeiling(CDynamic* object, i32 destX, i32 destY, i32 moveFla
         if (x == right) {
             x++;
         } else {
-            x += object->m_strideX;
+            x += object->m_moveResX;
         }
     }
     return destY;
@@ -846,7 +846,7 @@ i32 CWorldMgr::CheckFooting(CDynamic* object, i32 destX, i32 destY, i32 moveFlag
         if (x == right) {
             x++;
         } else {
-            x += object->m_strideX;
+            x += object->m_moveResX;
         }
     }
 
@@ -879,13 +879,13 @@ i32 CWorldMgr::ResolveFloorCollision(CDynamic* object, i32 destX, i32 destY, i32
             i32 climbTop;
             if (FindClimbTop(x, y, y - deltaY, &climbTop)) {
                 object->SetMoveMode(MOVE_GROUNDED);
-                return climbTop - object->m_extent.bottom - 1;
+                return climbTop - object->m_moveRect.bottom - 1;
             }
         }
         if (x == right) {
             x++;
         } else {
-            x += object->m_strideX;
+            x += object->m_moveResX;
         }
     }
 
@@ -896,11 +896,11 @@ i32 CWorldMgr::ResolveFloorCollision(CDynamic* object, i32 destX, i32 destY, i32
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015f090, 0x127)
 b32 CWorldMgr::FindFloor(CDynamic* object, i32 x, i32 y, i32* floorY) {
-    i32 limit = object->GetScreenY() + object->m_extent.bottom;
+    i32 limit = object->GetScreenY() + object->m_moveRect.bottom;
     for (i32 row = y; row >= limit; row--) {
         TileCollisionKind kind = GetTileAttribute(x, row);
         if (kind != TILEKIND_SOLID && kind != TILEKIND_GROUND) {
-            *floorY = row - object->m_extent.bottom;
+            *floorY = row - object->m_moveRect.bottom;
             return true;
         }
     }
@@ -926,7 +926,7 @@ i32 CWorldMgr::ResolveCeilingCollision(CDynamic* object, i32 destX, i32 destY, i
         if (x == right) {
             x++;
         } else {
-            x += object->m_strideX;
+            x += object->m_moveResX;
         }
     }
 
@@ -937,11 +937,11 @@ i32 CWorldMgr::ResolveCeilingCollision(CDynamic* object, i32 destX, i32 destY, i
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015f340, 0x124)
 b32 CWorldMgr::FindCeiling(CDynamic* object, i32 x, i32 y, i32* ceilingY) {
-    i32 limit = object->GetScreenY() + object->m_extent.top - 1;
+    i32 limit = object->GetScreenY() + object->m_moveRect.top - 1;
     for (i32 row = y; row <= limit; row++) {
         TileCollisionKind kind = GetTileAttribute(x, row);
         if (kind != TILEKIND_SOLID) {
-            *ceilingY = row - object->m_extent.top;
+            *ceilingY = row - object->m_moveRect.top;
             return true;
         }
     }
@@ -952,8 +952,8 @@ b32 CWorldMgr::FindCeiling(CDynamic* object, i32 x, i32 y, i32* ceilingY) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015f470, 0x193)
 b32 CWorldMgr::IsTouchingClimb(CDynamic* object, i32 x, i32 y) {
-    i32 below = object->m_extent.bottom + y + 1;
-    i32 above = object->m_extent.top + y - 1;
+    i32 below = object->m_moveRect.bottom + y + 1;
+    i32 above = object->m_moveRect.top + y - 1;
     if (GetTileAttribute(x, above) == TILEKIND_CLIMB) {
         return true;
     }
@@ -969,11 +969,11 @@ RVA(0x0015f610, 0x191)
 i32 CWorldMgr::ClimbUp(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
     destY = ResolveCeilingCollision(object, destX, destY, moveFlags);
     if (!IsTouchingClimb(object, destX, destY)) {
-        i32 below = object->m_extent.bottom + destY + 1;
+        i32 below = object->m_moveRect.bottom + destY + 1;
         i32 climbTop;
         if (FindClimbTop(destX, below - destY + object->GetScreenY(), below, &climbTop)) {
             if (climbTop > destY) {
-                destY = climbTop - object->m_extent.bottom - 1;
+                destY = climbTop - object->m_moveRect.bottom - 1;
                 object->SetMoveMode(MOVE_GROUNDED);
             }
         }
@@ -1013,7 +1013,7 @@ b32 CWorldMgr::FindClimbTop(i32 x, i32 endY, i32 startY, i32* topY) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015f9f0, 0x11a)
 b32 CWorldMgr::FindClimbBelow(CDynamic* object, i32 x, i32 y, i32* climbX, i32 moveFlags) {
-    i32 below = object->m_extent.bottom + y + 1;
+    i32 below = object->m_moveRect.bottom + y + 1;
     if (GetTileAttribute(x, below + 1) != TILEKIND_CLIMB) {
         return false;
     }
@@ -1032,7 +1032,7 @@ b32 CWorldMgr::FindClimbBelow(CDynamic* object, i32 x, i32 y, i32* climbX, i32 m
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015fb10, 0x119)
 b32 CWorldMgr::FindClimbAbove(CDynamic* object, i32 x, i32 y, i32* climbX, i32 moveFlags) {
-    i32 probeY = object->m_extent.top + y - 1;
+    i32 probeY = object->m_moveRect.top + y - 1;
     if (GetTileAttribute(x, probeY) != TILEKIND_CLIMB) {
         return false;
     }
@@ -1095,11 +1095,11 @@ b32 CWorldMgr::CanLandOnPlatform(
     i32* landingY,
     i32 moveFlags
 ) {
-    if (platform->m_area.left != -1 && object->m_extent.left != -1
+    if (platform->m_hitRect.left != -1 && object->m_moveRect.left != -1
         && object->GetScreenY() <= destY) {
-        i32 platformLeft = platform->m_area.left + platform->GetScreenX();
-        i32 platformRight = platform->m_area.right + platform->GetScreenX();
-        i32 platformTop = platform->m_area.top + platform->GetScreenY();
+        i32 platformLeft = platform->m_hitRect.left + platform->GetScreenX();
+        i32 platformRight = platform->m_hitRect.right + platform->GetScreenX();
+        i32 platformTop = platform->m_hitRect.top + platform->GetScreenY();
         RECT bounds;
         object->MoveRectAt(destX, destY, bounds);
         i32 left = bounds.left;
@@ -1114,11 +1114,11 @@ b32 CWorldMgr::CanLandOnPlatform(
             && left <= platformRight) {
             if (previousBottom == bottom) {
                 if (bottom == platformTop - 1) {
-                    *landingY = platformTop - object->m_extent.bottom - 1;
+                    *landingY = platformTop - object->m_moveRect.bottom - 1;
                     return true;
                 }
             } else if (bottom >= platformTop - 1) {
-                *landingY = platformTop - object->m_extent.bottom - 1;
+                *landingY = platformTop - object->m_moveRect.bottom - 1;
                 return true;
             }
         }
@@ -1143,19 +1143,19 @@ b32 CWorldMgr::IsOnPlatform(
     if (platform->m_objectType != WWD_OBJECT_TYPE_SPECIAL) {
         return false;
     }
-    if (platform->m_area.left == -1) {
+    if (platform->m_hitRect.left == -1) {
         return false;
     }
-    if (object->m_extent.left == -1) {
+    if (object->m_moveRect.left == -1) {
         return false;
     }
 
-    i32 platformLeft = platform->m_area.left + platform->GetScreenX();
-    i32 platformRight = platform->m_area.right + platform->GetScreenX();
-    i32 platformTop = platform->m_area.top + platform->GetScreenY();
-    i32 right = object->m_extent.right + destX;
-    i32 left = object->m_extent.left + destX;
-    i32 bottom = object->m_extent.bottom + destY;
+    i32 platformLeft = platform->m_hitRect.left + platform->GetScreenX();
+    i32 platformRight = platform->m_hitRect.right + platform->GetScreenX();
+    i32 platformTop = platform->m_hitRect.top + platform->GetScreenY();
+    i32 right = object->m_moveRect.right + destX;
+    i32 left = object->m_moveRect.left + destX;
+    i32 bottom = object->m_moveRect.bottom + destY;
     if (right < platformLeft) {
         return false;
     }
@@ -1186,7 +1186,7 @@ b32 CWorldMgr::GetTileSpan(i32 x, i32 y, i32* left, i32* right) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160080, 0x187)
 b32 CWorldMgr::IsOnGround(CDynamic* object, i32 deltaX) {
-    i32 y = object->GetScreenY() + object->m_extent.bottom + 1;
+    i32 y = object->GetScreenY() + object->m_moveRect.bottom + 1;
     return GetTileAttribute(object->GetScreenX() + deltaX, y) == TILEKIND_SOLID
            || GetTileAttribute(object->GetScreenX() + deltaX, y) == TILEKIND_GROUND;
 }
@@ -1195,7 +1195,7 @@ b32 CWorldMgr::IsOnGround(CDynamic* object, i32 deltaX) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160210, 0x234)
 b32 CWorldMgr::IsOnFloor(CDynamic* object, i32 deltaX) {
-    i32 y = object->GetScreenY() + object->m_extent.bottom + 1;
+    i32 y = object->GetScreenY() + object->m_moveRect.bottom + 1;
     return GetTileAttribute(object->GetScreenX() + deltaX, y) == TILEKIND_SOLID
            || GetTileAttribute(object->GetScreenX() + deltaX, y) == TILEKIND_GROUND
            || GetTileAttribute(object->GetScreenX() + deltaX, y) == TILEKIND_CLIMB;
@@ -1207,7 +1207,7 @@ RVA(0x00160450, 0xd6)
 b32 CWorldMgr::IsSolidAbove(CDynamic* object, i32 deltaY) {
     return GetTileAttribute(
                object->GetScreenX(),
-               object->GetScreenY() + object->m_extent.top + deltaY
+               object->GetScreenY() + object->m_moveRect.top + deltaY
            )
            == TILEKIND_SOLID;
 }
@@ -1255,7 +1255,7 @@ b32 CWorldMgr::ReadWwdHeaderName(const char* path, char* name) {
         return false;
     }
 
-    strcpy(name, header.m_levelName);
+    strcpy(name, header.m_name);
     return true;
 }
 
@@ -1315,7 +1315,7 @@ RVA(0x001608c0, 0xc0)
 TileCollisionKind CWorldMgr::GetTileAtFeet(CDynamic* object, i32 deltaX) {
     return GetTileAttribute(
         object->GetScreenX() + deltaX,
-        object->m_extent.bottom + object->GetScreenY()
+        object->m_moveRect.bottom + object->GetScreenY()
     );
 }
 
@@ -1325,7 +1325,7 @@ RVA(0x00160980, 0xc0)
 TileCollisionKind CWorldMgr::GetTileAtHead(CDynamic* object, i32 deltaX) {
     return GetTileAttribute(
         object->GetScreenX() + deltaX,
-        object->m_extent.top + object->GetScreenY()
+        object->m_moveRect.top + object->GetScreenY()
     );
 }
 
@@ -1341,7 +1341,7 @@ b32 CWorldMgr::DropToFloor(CDynamic* object, i32 unused) {
     }
 
     i32 x = object->GetScreenX();
-    i32 y = object->m_extent.bottom + object->GetScreenY();
+    i32 y = object->m_moveRect.bottom + object->GetScreenY();
     TileCollisionKind kind = GetTileAttribute(x, y);
 
     i32 startY = y;

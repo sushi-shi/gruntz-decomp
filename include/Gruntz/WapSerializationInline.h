@@ -16,11 +16,10 @@
 
 #define SERIAL_READ_OBJECT_REF(ar, world, field)                                                   \
     do {                                                                                           \
-        g_serialCounter++;                                                                         \
+        g_syncCount++;                                                                             \
         i32 id;                                                                                    \
         (ar)->Read(&id, sizeof(id));                                                               \
-        (field) =                                                                                  \
-            LookupSpriteObjectById((world)->GetDynamicMgr()->m_registeredGameObjectsById, id);     \
+        (field) = LookupSpriteObjectById((world)->GetDynamicMgr()->m_objectsById, id);             \
         if ((field) == NULL && id != 0) {                                                          \
             return false;                                                                          \
         }                                                                                          \
@@ -28,7 +27,7 @@
 
 #define SERIAL_WRITE_OBJECT_REF(ar, field)                                                         \
     do {                                                                                           \
-        g_serialCounter++;                                                                         \
+        g_syncCount++;                                                                             \
         i32 id = 0;                                                                                \
         if ((field) != NULL) {                                                                     \
             id = (field)->GetObjectId();                                                           \
@@ -54,7 +53,7 @@ inline b32 CWapX::Archive(CArchiver* archive, i32 mode, u32 unusedTypeId, long o
             if (strlen(name) == 0) {
                 m_previousAnimation = NULL;
             } else {
-                m_previousAnimation = m_ownerLogicRecord->GetWorld()->m_animRegistry->GetAni(name);
+                m_previousAnimation = m_ownerLogicRecord->GetWorld()->m_aniMgr->GetAni(name);
             }
             break;
         }
@@ -64,9 +63,7 @@ inline b32 CWapX::Archive(CArchiver* archive, i32 mode, u32 unusedTypeId, long o
             if (m_previousAnimation != NULL) {
                 strcpy(
                     name,
-                    m_ownerLogicRecord->GetWorld()->m_animRegistry->FindAnimationKey(
-                        m_previousAnimation
-                    )
+                    m_ownerLogicRecord->GetWorld()->m_aniMgr->FindAnimationKey(m_previousAnimation)
                 );
             }
             archive->Write(name, SERIAL_NAME_LEN);

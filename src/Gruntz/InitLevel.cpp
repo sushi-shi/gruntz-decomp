@@ -25,7 +25,7 @@ static inline b32 IsObjectKey(LPCTSTR key) {
 }
 
 DATA(0x0021139c)
-CInitLevel* g_pAreaMgr = &g_initLevel;
+CInitLevel* g_pInitLevel = &g_initLevel;
 
 RVA_DYNINIT(0x00099b60, 0xa, g_initLevel)
 RVA_DYNINIT(0x00099b80, 0xa, g_initLevel)
@@ -314,7 +314,7 @@ b32 CInitLevel::LoadObjectImages(CWap* surfaceMgr, CRezDir* src) {
     while (resourceEntry != NULL) {
         if (!resourceEntry->m_resourcePresent) {
             char resourcePath[128];
-            g_resourceInstallActive = true;
+            g_imagesInSystemMemory = true;
             sprintf(resourcePath, "IMAGEZ_%s", static_cast<LPCTSTR>(resourceEntry->GetRezString()));
             CRezDir* resourceTree = src->GetDirFromPath(resourcePath);
             if (resourceTree == NULL) {
@@ -326,7 +326,7 @@ b32 CInitLevel::LoadObjectImages(CWap* surfaceMgr, CRezDir* src) {
                 "_"
             );
             TRACE("%s\n", static_cast<LPCTSTR>(resourceEntry->GetSetString()));
-            g_resourceInstallActive = false;
+            g_imagesInSystemMemory = false;
             resourceEntry->m_resourcePresent = true;
         }
         resourceEntry = m_objectResources.NextEntry();
@@ -355,7 +355,7 @@ b32 CInitLevel::LoadObjectSounds(CWap* surfaceMgr, CRezDir* src) {
     }
     m_objectResources.UnMarkSets();
 
-    CMapStringToPtr* registryMap = &surfaceMgr->GetSoundMgr()->m_cues;
+    CMapStringToPtr* registryMap = &surfaceMgr->GetSoundMgr()->m_sounds;
     if (registryMap == NULL) {
         return false;
     }

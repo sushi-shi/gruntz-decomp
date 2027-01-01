@@ -172,10 +172,10 @@ CGrunt::CGrunt(CDynamic* owner) : CMovingLogic(owner), CWapX(owner) {
                                   | WWD_OBJECT_TYPE_ESHOT | WWD_OBJECT_TYPE_SPECIAL
                                   | static_cast<WwdObjectType>(0x300);
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_COLLIDE);
-    m_wwdObject->m_collMask |= WWD_OBJECT_TYPE_GENERIC | WWD_OBJECT_TYPE_PLAYER
-                               | WWD_OBJECT_TYPE_ENEMY | WWD_OBJECT_TYPE_POWERUP
-                               | WWD_OBJECT_TYPE_SHOT | WWD_OBJECT_TYPE_PSHOT
-                               | WWD_OBJECT_TYPE_USER_1;
+    m_wwdObject->m_bumpTypeMask |= WWD_OBJECT_TYPE_GENERIC | WWD_OBJECT_TYPE_PLAYER
+                                   | WWD_OBJECT_TYPE_ENEMY | WWD_OBJECT_TYPE_POWERUP
+                                   | WWD_OBJECT_TYPE_SHOT | WWD_OBJECT_TYPE_PSHOT
+                                   | WWD_OBJECT_TYPE_USER_1;
     m_wwdObject->m_attackTypeMask = WWD_OBJECT_TYPE_GENERIC;
     m_playerIndex = -1;
     m_unitIndex = -1;
@@ -204,10 +204,10 @@ CGrunt::CGrunt(CDynamic* owner) : CMovingLogic(owner), CWapX(owner) {
     m_wingzEnabled = false;
     m_vehicleLoopSound = NULL;
     m_powerupLoopSound = NULL;
-    m_reachRect = CRect(-1, -1, 1, 1);
-    m_reachExclusionRect = CRect(0, 0, 0, 0);
-    m_toyUseRect = CRect(0, 0, 0, 0);
-    m_toyUseExclusionRect = CRect(0, 0, 0, 0);
+    m_toolAA = CRect(-1, -1, 1, 1);
+    m_toolAAHole = CRect(0, 0, 0, 0);
+    m_toyAA = CRect(0, 0, 0, 0);
+    m_toyAAHole = CRect(0, 0, 0, 0);
 
     m_toyTiming.Clear();
     m_idleDelayTiming.Clear();
@@ -227,7 +227,7 @@ CGrunt::CGrunt(CDynamic* owner) : CMovingLogic(owner), CWapX(owner) {
     m_aiState = AISTATE_SEEK;
     m_battlezTask = BZTASK_UNASSIGNED;
     m_object->SetSortKey(m_object->m_screenY + SORTKEY_ROLLING_BALL_BASE);
-    m_blockedVoicePending = true;
+    m_enemyDetectVoicePending = true;
 }
 
 RVA(0x00048360, 0x7e)
@@ -444,12 +444,12 @@ CDirection* CGrunt::GetDirectionTo(CGrunt* other, bool preferDiagonal) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0004a9f0, 0x1aa)
 b32 CGrunt::IntersectsTileObjectAxes() {
-    CGrunt* target = m_triggerMgr->GetClosestGrunt(m_object->m_screenX, m_object->m_screenY);
+    CGrunt* target = m_gruntMgr->GetClosestGrunt(m_object->m_screenX, m_object->m_screenY);
     if (target == NULL) {
         return false;
     }
     RECT r;
-    CopyRect(&r, &target->m_wwdObject->m_area);
+    CopyRect(&r, &target->m_wwdObject->m_hitRect);
     CDynamic* targetObject = target->GetSpriteObject();
     OffsetRect(&r, targetObject->m_screenX, targetObject->m_screenY);
 
@@ -519,7 +519,7 @@ b32 CGrunt::Select() {
     }
 
     if (m_guarding != false && g_gameReg->GetGameMode() == GAMEMODE_MULTIPLAYER) {
-        m_triggerMgr->ClearPlayerDefender(m_playerIndex, m_unitIndex);
+        m_gruntMgr->ClearPlayerDefender(m_playerIndex, m_unitIndex);
     } else if (m_guarding != false) {
         END_GUARD(this);
     }
@@ -596,14 +596,14 @@ b32 CGrunt::MoveTo(
     i32 extraPassableMask
 ) {
     m_pendingTrigger = false;
-    if (GetAnimationActName() != "D" || pxX != m_entrancePx.m_x || pxY != m_entrancePx.m_y) {
+    if (GetAnimationActName() != "D" || pxX != m_destinationPx.m_x || pxY != m_destinationPx.m_y) {
         RecycleCoords();
 
         Coord start = ScreenTile(TilePx());
         Coord goal(pxX, pxY);
         ScreenTile(&goal);
         if (blockedMask == -1) {
-            blockedMask = m_arrivalFlags;
+            blockedMask = m_blockedMask;
         }
         m_arrivalTargetPx.Set(pxX, pxY);
         i32 passableMask = extraPassableMask | m_passableMask;
@@ -633,7 +633,7 @@ b32 CGrunt::MoveTo(
                 if (!(startFlags & IDX(CELL_FLAG_ARROW))
                     && ((stepFlags & BRICKZ_CELL_OCCUPIED)
                         || !CanEnterCell(stepFlags, blockedMask, passableMask))) {
-                    if (stepCount == 1 && m_arrivalPending == false) {
+                    if (stepCount == 1 && m_betweenTiles == false) {
                         StopGrunt(true, true);
                         if (IsGruntAtSavedScreenPos(this)) {
                             FaceTowardTile(goal.m_x, goal.m_y);
@@ -667,7 +667,7 @@ b32 CGrunt::MoveTo(
                     }
                 }
             }
-            m_entrancePx.Set(pxX, pxY);
+            m_destinationPx.Set(pxX, pxY);
             if (startWalking != false) {
                 SetMoving();
             }
@@ -760,7 +760,7 @@ b32 CGrunt::MoveTo(
                 if (rerouted != false && CoordCount() == 1
                     && arrivalAction == ARRIVAL_ACTION_USE_TOOL
                     && m_activePickupType == PICKUP_GAUNTLETZ) {
-                    m_triggerMgr->UseTool(m_playerIndex, m_unitIndex, pxX, pxY);
+                    m_gruntMgr->UseTool(m_playerIndex, m_unitIndex, pxX, pxY);
                     StopGrunt(true, true);
                     return true;
                 }
@@ -871,7 +871,7 @@ b32 CGrunt::MoveTo(
                     if (IsGruntAtSavedScreenPos(this)) {
                         FaceTowardTile(walkX, walkY);
                     }
-                    if (m_arrivalPending == false) {
+                    if (m_betweenTiles == false) {
                         return false;
                     }
                     m_arrivalAction = arrivalAction;
@@ -879,7 +879,7 @@ b32 CGrunt::MoveTo(
                 }
             }
             StopGrunt(true, true);
-            if (m_arrivalPending == false) {
+            if (m_betweenTiles == false) {
                 return false;
             }
             m_arrivalAction = arrivalAction;
@@ -893,7 +893,7 @@ b32 CGrunt::MoveTo(
 RVA(0x0004c170, 0xbe7)
 b32 CGrunt::StepGruntMovement() {
     Coord destination = DestinationPx();
-    if (m_lastTilePx.m_x == destination.m_x && m_lastTilePx.m_y == destination.m_y) {
+    if (m_tilePx.m_x == destination.m_x && m_tilePx.m_y == destination.m_y) {
         return true;
     }
     if (m_aiType == AI_BATTLEZ_PATH) {
@@ -937,17 +937,14 @@ b32 CGrunt::StepGruntMovement() {
         }
     }
     if (testCell == false || (flags & BRICKZ_CELL_OCCUPIED)
-        || !CanEnterCell(flags, m_arrivalFlags, m_passableMask)) {
+        || !CanEnterCell(flags, m_blockedMask, m_passableMask)) {
         if (m_busy == false
             && !(
-                map->CellFlagsAt(
-                    m_lastTilePx.m_x >> TILE_SHIFT_PX,
-                    m_lastTilePx.m_y >> TILE_SHIFT_PX
-                )
+                map->CellFlagsAt(m_tilePx.m_x >> TILE_SHIFT_PX, m_tilePx.m_y >> TILE_SHIFT_PX)
                 & IDX(CELL_FLAG_ARROW)
             )) {
             if (m_aiType == AI_BATTLEZ_PATH || CoordsEmpty()
-                || !CanEnterCell(flags, m_arrivalFlags, m_passableMask)) {
+                || !CanEnterCell(flags, m_blockedMask, m_passableMask)) {
                 SetDirection(1000, direction);
                 StopGrunt(true, true);
                 return false;
@@ -985,7 +982,7 @@ b32 CGrunt::StepGruntMovement() {
             }
         } else if ((flags & BRICKZ_CELL_OCCUPIED) && !(flags & IDX(CELL_FLAG_ARROW))) {
             i32 occupant = map->OccupantAt(tileX, tileY);
-            m_triggerMgr->RemoveGrunt(
+            m_gruntMgr->RemoveGrunt(
                 GruntIdentity::UnpackPlayerIndex(occupant),
                 GruntIdentity::UnpackUnitIndex(occupant),
                 DEATH_SQUASH,
@@ -1016,14 +1013,14 @@ b32 CGrunt::StepGruntMovement() {
     if (usingSpring != false
         && ((flags & IDX(CELL_FLAG_SPIKES | CELL_FLAG_WATER_CROSSING))
             || (flags & IDX(CELL_FLAG_SPECIAL)))) {
-        if (target.m_x == m_entrancePx.m_x && target.m_y == m_entrancePx.m_y) {
+        if (target.m_x == m_destinationPx.m_x && target.m_y == m_destinationPx.m_y) {
             if (flags & BRICKZ_BLOCKED_MASK) {
                 SetDirection(1000, direction);
                 StopGrunt(true, true);
                 return false;
             }
         } else {
-            Coord beyond(target.m_x * 2 - m_lastTilePx.m_x, target.m_y * 2 - m_lastTilePx.m_y);
+            Coord beyond(target.m_x * 2 - m_tilePx.m_x, target.m_y * 2 - m_tilePx.m_y);
             i32 beyondX = beyond.m_x >> TILE_SHIFT_PX;
             i32 beyondY = beyond.m_y >> TILE_SHIFT_PX;
             if (g_gameReg->GetMapMgr()->CellFlagsAt(beyondX, beyondY)
@@ -1044,11 +1041,11 @@ b32 CGrunt::StepGruntMovement() {
             target = beyond;
         }
         if (g_gameReg->GetMapMgr()->CanStepBetween(
-                m_lastTilePx.m_x >> TILE_SHIFT_PX,
-                m_lastTilePx.m_y >> TILE_SHIFT_PX,
+                m_tilePx.m_x >> TILE_SHIFT_PX,
+                m_tilePx.m_y >> TILE_SHIFT_PX,
                 target.m_x >> TILE_SHIFT_PX,
                 target.m_y >> TILE_SHIFT_PX,
-                m_arrivalFlags,
+                m_blockedMask,
                 m_passableMask
             )
             == false) {
@@ -1059,20 +1056,20 @@ b32 CGrunt::StepGruntMovement() {
     }
 
     m_reserved210 = 0;
-    m_triggerMgr->StepOffTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
+    m_gruntMgr->StepOffTile(this, m_tilePx.m_x, m_tilePx.m_y);
     m_coordRetryCount = 0;
     SetDirection(1000, direction);
-    m_commitPx = m_lastTilePx;
+    m_previousTilePx = m_tilePx;
     g_gameReg->GetMapMgr()->ReleaseCellOccupancy(
-        m_lastTilePx.m_x >> TILE_SHIFT_PX,
-        m_lastTilePx.m_y >> TILE_SHIFT_PX
+        m_tilePx.m_x >> TILE_SHIFT_PX,
+        m_tilePx.m_y >> TILE_SHIFT_PX
     );
     tileX = target.m_x >> TILE_SHIFT_PX;
     tileY = target.m_y >> TILE_SHIFT_PX;
     g_gameReg->GetMapMgr()->AcquireCellOccupancy(tileX, tileY, m_playerIndex, m_unitIndex);
-    m_lastTilePx = target;
+    m_tilePx = target;
     CalcSpeed(1.0);
-    m_arrivalPending = true;
+    m_betweenTiles = true;
     if (usingToob) {
         if (flags & IDX(CELL_FLAG_WATER)) {
             if (m_toobWaterMode == false) {
@@ -1100,7 +1097,7 @@ b32 CGrunt::StepGruntMovement() {
 RVA(0x0004d060, 0x98)
 void CGrunt::StopGrunt(b32 clearArrivalState, b32 recycleRoute) {
     m_reserved210 = 0;
-    m_entrancePx = m_lastTilePx;
+    m_destinationPx = m_tilePx;
     if (clearArrivalState) {
         m_arrivalAction = ARRIVAL_ACTION_NONE;
         m_actionTargetsGrunt = false;
@@ -1321,20 +1318,20 @@ b32 CGrunt::Init(
 ) {
     if (aiType != AI_NONE) {
         if (aiType != AI_BATTLEZ_PATH) {
-            m_arrivalFlags = ARRIVAL_FLAGS_ENEMY;
+            m_blockedMask = ARRIVAL_FLAGS_ENEMY;
         } else {
-            m_arrivalFlags = ARRIVAL_FLAGS_BATTLEZ;
+            m_blockedMask = ARRIVAL_FLAGS_BATTLEZ;
         }
     } else {
-        m_arrivalFlags = ARRIVAL_FLAGS_PLAYER;
+        m_blockedMask = ARRIVAL_FLAGS_PLAYER;
         if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
-            m_arrivalFlags = ARRIVAL_FLAGS_PLAYER_SINGLE;
+            m_blockedMask = ARRIVAL_FLAGS_PLAYER_SINGLE;
         }
     }
     m_arrivalTargetPx.Set(-1, -1);
     m_defenderPx.Set(-1, -1);
     m_powerupDuration = 0;
-    m_blockedVoicePending = true;
+    m_enemyDetectVoicePending = true;
     m_selectionClickCount = 0;
     m_toyTileIndex = 0;
     m_pendingPickupType = PICKUP_INVALID;
@@ -1354,7 +1351,7 @@ b32 CGrunt::Init(
     m_arrivalRerollTiming.Clear();
     m_holdTiming.Clear();
     m_colorIndex = static_cast<PickupType>(colorIndex);
-    m_triggerMgr = board;
+    m_gruntMgr = board;
     m_daFlag = true;
     m_arrivalAction = ARRIVAL_ACTION_NONE;
     m_toolConfigured = true;
@@ -1365,7 +1362,7 @@ b32 CGrunt::Init(
     m_spawnProtectionActive = false;
     m_deathType = DEATH_NONE;
     m_pendingTrigger = false;
-    m_cellRemovalNotified = false;
+    m_unregisteredFromBoard = false;
     m_killerPlayerIndex = -1;
     m_passableMask = 0;
     m_savedColorIndex = -1;
@@ -1375,15 +1372,15 @@ b32 CGrunt::Init(
     GiveItem(typeKind, true, IDX(SPELL_RANDOM), false);
     if (span != NULL) {
         SET_RECT_XY_EXTENTS(
-            m_object->m_extent,
-            (m_lastTilePx.m_x >> TILE_SHIFT_PX) - span->left,
-            span->right + (m_lastTilePx.m_x >> TILE_SHIFT_PX),
-            (m_lastTilePx.m_y >> TILE_SHIFT_PX) - span->top,
-            span->bottom + (m_lastTilePx.m_y >> TILE_SHIFT_PX)
+            m_object->m_moveRect,
+            (m_tilePx.m_x >> TILE_SHIFT_PX) - span->left,
+            span->right + (m_tilePx.m_x >> TILE_SHIFT_PX),
+            (m_tilePx.m_y >> TILE_SHIFT_PX) - span->top,
+            span->bottom + (m_tilePx.m_y >> TILE_SHIFT_PX)
         );
     }
     RECT reach;
-    CopyRect(&reach, &m_object->m_extent);
+    CopyRect(&reach, &m_object->m_moveRect);
     if (reach.right - reach.left == 0 && reach.top - reach.bottom == 0) {
         m_hasExtent = false;
     } else {
@@ -1403,8 +1400,8 @@ b32 CGrunt::Init(
     }
 
     g_gameReg->GetMapMgr()->AcquireCellOccupancy(
-        m_lastTilePx.m_x >> TILE_SHIFT_PX,
-        m_lastTilePx.m_y >> TILE_SHIFT_PX,
+        m_tilePx.m_x >> TILE_SHIFT_PX,
+        m_tilePx.m_y >> TILE_SHIFT_PX,
         m_playerIndex,
         m_unitIndex
     );
@@ -1415,11 +1412,11 @@ b32 CGrunt::Init(
     SetIdle(true, false, false);
     switch (aiType) {
         case AI_POSTGUARD:
-            m_defenderPx = m_lastTilePx;
+            m_defenderPx = m_tilePx;
             break;
         case AI_OBJECTGUARD:
             if (defenderQueuePosition == 0 && defenderPickupType == 0) {
-                m_defenderPx = m_lastTilePx;
+                m_defenderPx = m_tilePx;
                 m_aiType = AI_POSTGUARD;
             } else {
                 Coord defender(
@@ -1433,7 +1430,7 @@ b32 CGrunt::Init(
             break;
         case AI_DEFENDER:
         case AI_BOMBER:
-            m_defenderPx = m_lastTilePx;
+            m_defenderPx = m_tilePx;
             break;
     }
     return true;
@@ -1483,7 +1480,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_NONE: {
             m_animSetName = "NORMALGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             ResetBlockedMask();
             BlockQuestzExitArea(this);
             m_passableMask = 0;
@@ -1493,7 +1490,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_BOMB: {
             m_animSetName = "BOMBGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             ResetBlockedMask();
             BlockQuestzExitArea(this);
             m_passableMask = 0;
@@ -1503,7 +1500,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_BOOMERANG: {
             m_animSetName = "BOOMERANGGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             ResetBlockedMask();
             if (m_aiType == AI_DEFENDER) {
                 m_defenderRadius = 1;
@@ -1516,7 +1513,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_BRICK: {
             m_animSetName = "BRICKGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             ResetBlockedMask();
             BlockQuestzExitArea(this);
             m_passableMask = 0;
@@ -1526,7 +1523,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_CLUB: {
             m_animSetName = "CLUBGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             ResetBlockedMask();
             BlockQuestzExitArea(this);
             m_passableMask = 0;
@@ -1536,7 +1533,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_GAUNTLETZ: {
             m_animSetName = "GAUNTLETZGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             ResetBlockedMask();
             BlockQuestzExitArea(this);
             m_passableMask = 0;
@@ -1546,7 +1543,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_GLOVEZ: {
             m_animSetName = "GLOVEZGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             ResetBlockedMask();
             BlockQuestzExitArea(this);
             m_passableMask = 0;
@@ -1556,7 +1553,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_GOOBER: {
             m_animSetName = "GOOBERGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             ResetBlockedMask();
             BlockQuestzExitArea(this);
             m_passableMask = 0;
@@ -1577,7 +1574,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_GRAVITYBOOTZ: {
             m_animSetName = "GRAVITYBOOTZGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             ResetBlockedMask();
             BlockQuestzExitArea(this);
             m_passableMask = IDX(CELL_FLAG_SPIKES);
@@ -1587,7 +1584,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_GUNHAT: {
             m_animSetName = "GUNHATGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             ResetBlockedMask();
             if (m_aiType == AI_DEFENDER) {
                 m_defenderRadius = 1;
@@ -1600,7 +1597,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_NERFGUN: {
             m_animSetName = "NERFGUNGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             ResetBlockedMask();
             BlockQuestzExitArea(this);
             if (m_aiType == AI_DEFENDER) {
@@ -1613,7 +1610,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_ROCK: {
             m_animSetName = "ROCKGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             ResetBlockedMask();
             BlockQuestzExitArea(this);
             if (m_aiType == AI_DEFENDER) {
@@ -1626,7 +1623,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_SHIELD: {
             m_animSetName = "SHIELDGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             ResetBlockedMask();
             BlockQuestzExitArea(this);
             m_passableMask = 0;
@@ -1636,7 +1633,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_SHOVEL: {
             m_animSetName = "SHOVELGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             ResetBlockedMask();
             BlockQuestzExitArea(this);
             m_passableMask = 0;
@@ -1646,7 +1643,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_SPRING: {
             m_animSetName = "SPRINGGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             ResetBlockedMask();
             BlockQuestzExitArea(this);
             m_passableMask = IDX(CELL_FLAG_WATER_CROSSING);
@@ -1656,7 +1653,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_SPY: {
             m_animSetName = "SPYGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             ResetBlockedMask();
             BlockQuestzExitArea(this);
             m_passableMask = 0;
@@ -1666,7 +1663,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_SWORD: {
             m_animSetName = "SWORDGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             ResetBlockedMask();
             BlockQuestzExitArea(this);
             m_passableMask = 0;
@@ -1676,7 +1673,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_TIMEBOMB: {
             m_animSetName = "TIMEBOMBGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             ResetBlockedMask();
             BlockQuestzExitArea(this);
             m_passableMask = 0;
@@ -1686,7 +1683,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_TOOB: {
             m_animSetName = "TOOBGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             m_toobWaterMode = false;
             ResetBlockedMask();
             BlockQuestzExitArea(this);
@@ -1697,7 +1694,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_WAND: {
             m_animSetName = "WANDGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             ResetBlockedMask();
             BlockQuestzExitArea(this);
             m_passableMask = 0;
@@ -1707,7 +1704,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_WARPSTONE: {
             m_animSetName = "WARPSTONEGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             ResetBlockedMask();
             m_passableMask = 0;
             m_toolConfigured = false;
@@ -1716,7 +1713,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_WELDER: {
             m_animSetName = "WELDERGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             ResetBlockedMask();
             BlockQuestzExitArea(this);
             if (m_aiType == AI_DEFENDER) {
@@ -1729,7 +1726,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_WINGZ: {
             m_animSetName = "WINGZGRUNT";
             LOAD_GRUNT_TOOL_REACH()
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             ResetBlockedMask();
             BlockQuestzExitArea(this);
             if (m_aiType == AI_DEFENDER) {
@@ -1857,8 +1854,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_CONVERSION: {
             m_savedToolType = m_activePickupType;
             pickupType = PICKUP_NONE;
-            m_reachRect = CRect(-1, -1, 1, 1);
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAA = CRect(-1, -1, 1, 1);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             m_animSetName = "HAREKRISHNAGRUNT";
             ResetBlockedMask();
             BlockQuestzExitArea(this);
@@ -1872,8 +1869,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_DEATHTOUCH: {
             m_savedToolType = m_activePickupType;
             pickupType = PICKUP_NONE;
-            m_reachRect = CRect(-1, -1, 1, 1);
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAA = CRect(-1, -1, 1, 1);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             m_animSetName = "REAPERGRUNT";
             ResetBlockedMask();
             BlockQuestzExitArea(this);
@@ -1968,7 +1965,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             return true;
         }
         case PICKUP_RANDOMCOLORZ: {
-            m_triggerMgr->DoRandomColors(m_playerIndex, true);
+            m_gruntMgr->DoRandomColors(m_playerIndex, true);
             return true;
         }
         case PICKUP_SCREENSHAKE: {
@@ -1993,7 +1990,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_A:
         case PICKUP_R:
         case PICKUP_P: {
-            g_gameReg->m_gameStats->m_warpLetterFound = true;
+            g_gameReg->m_statsMgr->m_warpLetterFound = true;
             return true;
         }
         case PICKUP_HELPBOX: {
@@ -2001,7 +1998,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             return true;
         }
         case PICKUP_COIN: {
-            g_gameReg->m_gameStats->m_coinsCollected++;
+            g_gameReg->m_statsMgr->m_coinsCollected++;
             return true;
         }
         case PICKUP_STOPWATCH: {
@@ -2022,8 +2019,8 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             return true;
         }
         default: {
-            m_reachRect = CRect(-1, -1, 1, 1);
-            m_reachExclusionRect = CRect(0, 0, 0, 0);
+            m_toolAA = CRect(-1, -1, 1, 1);
+            m_toolAAHole = CRect(0, 0, 0, 0);
             m_animSetName = "NORMALGRUNT";
             break;
         }
@@ -2052,20 +2049,20 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
                 SetAni(m_poseWalk, false);
             } else {
                 SetIdle(true, false, false);
-                if (m_arrivalPending == false) {
-                    m_triggerMgr->StepOnTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
+                if (m_betweenTiles == false) {
+                    m_gruntMgr->StepOnTile(this, m_tilePx.m_x, m_tilePx.m_y);
                 }
             }
         }
         TileCollisionKind tk = g_gameReg->GetMapMgr()->CellTypeAt(
-            m_lastTilePx.m_x >> TILE_SHIFT_PX,
-            m_lastTilePx.m_y >> TILE_SHIFT_PX
+            m_tilePx.m_x >> TILE_SHIFT_PX,
+            m_tilePx.m_y >> TILE_SHIFT_PX
         );
         if (tk == TILEKIND_CHECKPOINT || tk == TILEKIND_CHECKPOINT_UP) {
             if (IsGruntAtSavedScreenPos(this)) {
                 Coord tile = TilePx();
-                m_triggerMgr->StepOffTile(this, tile.m_x, tile.m_y);
-                m_triggerMgr->StepOnTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
+                m_gruntMgr->StepOffTile(this, tile.m_x, tile.m_y);
+                m_gruntMgr->StepOnTile(this, m_tilePx.m_x, m_tilePx.m_y);
             }
         }
     } else {
@@ -2073,19 +2070,19 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
     }
     if (m_selected != false) {
         if (m_playerIndex == g_curPlayer) {
-            m_triggerMgr->ResetActionCursor();
+            m_gruntMgr->ResetActionCursor();
         }
     }
     if (pickupType == PICKUP_WARPSTONE) {
-        m_triggerMgr->FoundWarpStone(m_object->m_screenX, m_object->m_screenY);
+        m_gruntMgr->FoundWarpStone(m_object->m_screenX, m_object->m_screenY);
     }
     return true;
 }
 
 RVA(0x00050a50, 0x1c5)
 b32 CGrunt::SetToobWaterMode(b32 isWater) {
-    m_reachRect = CRect(-1, -1, 1, 1);
-    m_reachExclusionRect = CRect(0, 0, 0, 0);
+    m_toolAA = CRect(-1, -1, 1, 1);
+    m_toolAAHole = CRect(0, 0, 0, 0);
     m_toobWaterMode = isWater;
 
     if (isWater != false) {
@@ -2174,14 +2171,14 @@ b32 CGrunt::SetCarriedToy(PickupType toyType) {
     g_gameReg->GetCurrentState()->SetAssetGroupLoaded(name, true, true, NULL);
 
     TileCollisionKind tileKind = g_gameReg->GetMapMgr()->CellTypeAt(
-        m_lastTilePx.m_x >> TILE_SHIFT_PX,
-        m_lastTilePx.m_y >> TILE_SHIFT_PX
+        m_tilePx.m_x >> TILE_SHIFT_PX,
+        m_tilePx.m_y >> TILE_SHIFT_PX
     );
     if (tileKind == TILEKIND_CHECKPOINT || tileKind == TILEKIND_CHECKPOINT_UP) {
         if (IsGruntAtSavedScreenPos(this)) {
             Coord tile = TilePx();
-            m_triggerMgr->StepOffTile(this, tile.m_x, tile.m_y);
-            m_triggerMgr->StepOnTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
+            m_gruntMgr->StepOffTile(this, tile.m_x, tile.m_y);
+            m_gruntMgr->StepOnTile(this, m_tilePx.m_x, m_tilePx.m_y);
         }
     }
     return true;
@@ -2253,8 +2250,8 @@ RVA(0x00051510, 0x20f)
 b32 CGrunt::SnapBack(b32 clearArrivalState) {
     {
         CGruntzMapMgr* board = g_gameReg->GetMapMgr();
-        i32 x = m_commitPx.m_x >> TILE_SHIFT_PX;
-        i32 y = m_commitPx.m_y >> TILE_SHIFT_PX;
+        i32 x = m_previousTilePx.m_x >> TILE_SHIFT_PX;
+        i32 y = m_previousTilePx.m_y >> TILE_SHIFT_PX;
         i32 owner = board->OccupantAt(x, y);
         if (owner != -1) {
             return false;
@@ -2262,54 +2259,54 @@ b32 CGrunt::SnapBack(b32 clearArrivalState) {
     }
 
     CSprite* object = m_object;
-    i32 lastX = m_lastTilePx.m_x;
+    i32 lastX = m_tilePx.m_x;
     if (object->m_screenX == lastX) {
-        i32 lastY = m_lastTilePx.m_y;
+        i32 lastY = m_tilePx.m_y;
         if (object->m_screenY == lastY) {
             return false;
         }
     }
 
     if (!CoordsEmpty()) {
-        Coord tile(m_lastTilePx.m_x >> TILE_SHIFT_PX, m_lastTilePx.m_y >> TILE_SHIFT_PX);
+        Coord tile(m_tilePx.m_x >> TILE_SHIFT_PX, m_tilePx.m_y >> TILE_SHIFT_PX);
         AddHeadCoord(g_coordPool.PopCopy(tile));
     }
 
-    m_object->SetScreenX(m_commitPx.m_x);
-    m_object->SetScreenY(m_commitPx.m_y);
+    m_object->SetScreenX(m_previousTilePx.m_x);
+    m_object->SetScreenY(m_previousTilePx.m_y);
     object = m_object;
     object->SetSortKey(object->m_screenY + SORTKEY_ROLLING_BALL_BASE);
 
-    i32 oldY = m_lastTilePx.m_y >> TILE_SHIFT_PX;
-    i32 oldX = m_lastTilePx.m_x >> TILE_SHIFT_PX;
-    i32 newX = m_commitPx.m_x >> TILE_SHIFT_PX;
-    i32 newY = m_commitPx.m_y >> TILE_SHIFT_PX;
+    i32 oldY = m_tilePx.m_y >> TILE_SHIFT_PX;
+    i32 oldX = m_tilePx.m_x >> TILE_SHIFT_PX;
+    i32 newX = m_previousTilePx.m_x >> TILE_SHIFT_PX;
+    i32 newY = m_previousTilePx.m_y >> TILE_SHIFT_PX;
     g_gameReg->GetMapMgr()->ReleaseCellOccupancy(oldX, oldY);
     g_gameReg->GetMapMgr()->AcquireCellOccupancy(newX, newY, m_playerIndex, m_unitIndex);
 
-    m_lastTilePx = m_commitPx;
-    m_commitPx = m_entrancePx;
+    m_tilePx = m_previousTilePx;
+    m_previousTilePx = m_destinationPx;
     m_tileMoveCommitted = true;
 
     StopGrunt(clearArrivalState, 1);
-    if (m_arrivalPending != false) {
-        m_triggerMgr->StepOnTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
-        m_arrivalPending = false;
+    if (m_betweenTiles != false) {
+        m_gruntMgr->StepOnTile(this, m_tilePx.m_x, m_tilePx.m_y);
+        m_betweenTiles = false;
     }
     return true;
 }
 
 RVA(0x000517b0, 0x7d)
 void CGrunt::SnapForward(b32 clearArrivalState) {
-    m_object->SetScreenX(m_lastTilePx.m_x);
-    m_object->SetScreenY(m_lastTilePx.m_y);
+    m_object->SetScreenX(m_tilePx.m_x);
+    m_object->SetScreenY(m_tilePx.m_y);
     CSprite* object = m_object;
     object->SetSortKey(object->m_screenY + SORTKEY_ROLLING_BALL_BASE);
     StopGrunt(clearArrivalState, 1);
-    if (m_arrivalPending != false) {
+    if (m_betweenTiles != false) {
 
-        m_triggerMgr->StepOnTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
-        m_arrivalPending = false;
+        m_gruntMgr->StepOnTile(this, m_tilePx.m_x, m_tilePx.m_y);
+        m_betweenTiles = false;
     }
 }
 
@@ -2320,8 +2317,8 @@ b32 CGrunt::IsPtInToolAA(i32 x, i32 y) {
     x >>= TILE_SHIFT_PX;
     y >>= TILE_SHIFT_PX;
 
-    RECT reachBounds = m_reachRect;
-    RECT exclusionBounds = m_reachExclusionRect;
+    RECT reachBounds = m_toolAA;
+    RECT exclusionBounds = m_toolAAHole;
     OFFSET_RECT_COMPONENTS(reachBounds, originTileX, originTileY);
     reachBounds.right++;
     reachBounds.bottom++;
@@ -2354,8 +2351,8 @@ b32 CGrunt::IsPtInToyAA(i32 x, i32 y) {
     x >>= TILE_SHIFT_PX;
     y >>= TILE_SHIFT_PX;
 
-    RECT useBounds = m_toyUseRect;
-    RECT exclusionBounds = m_toyUseExclusionRect;
+    RECT useBounds = m_toyAA;
+    RECT exclusionBounds = m_toyAAHole;
     OFFSET_RECT_COMPONENTS(useBounds, originTileX, originTileY);
     useBounds.right++;
     useBounds.bottom++;
@@ -2463,7 +2460,7 @@ b32 CGrunt::StepToyMovement() {
         if ((flags & BRICKZ_CELL_OCCUPIED) && !(flags & IDX(CELL_FLAG_ARROW))) {
 
             i32 occupant = map->OccupantAt(nextTile.m_x, nextTile.m_y);
-            m_triggerMgr->RemoveGrunt(
+            m_gruntMgr->RemoveGrunt(
                 GruntIdentity::UnpackPlayerIndex(occupant),
                 GruntIdentity::UnpackUnitIndex(occupant),
                 DEATH_SQUASH,
@@ -2530,7 +2527,7 @@ b32 CGrunt::StepToyMovement() {
                 }
                 Coord targetCell = ScreenTile(next);
                 CMapMgr* mapMgr = g_gameReg->GetMapMgr();
-                i32 blockedMask = m_arrivalFlags | BRICKZ_CELL_OCCUPIED;
+                i32 blockedMask = m_blockedMask | BRICKZ_CELL_OCCUPIED;
                 if (mapMgr->CanStepBetween(
                         lastTile.m_x,
                         lastTile.m_y,
@@ -2600,7 +2597,7 @@ b32 CGrunt::StepToyMovement() {
                 }
                 Coord targetCell = ScreenTile(next);
                 CMapMgr* mapMgr = g_gameReg->GetMapMgr();
-                i32 blockedMask = m_arrivalFlags | BRICKZ_CELL_OCCUPIED;
+                i32 blockedMask = m_blockedMask | BRICKZ_CELL_OCCUPIED;
                 if (mapMgr->CanStepBetween(
                         lastTile.m_x,
                         lastTile.m_y,
@@ -2621,19 +2618,19 @@ b32 CGrunt::StepToyMovement() {
         }
     }
 
-    m_triggerMgr->StepOffTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
+    m_gruntMgr->StepOffTile(this, m_tilePx.m_x, m_tilePx.m_y);
     SetDirection(1000, facing);
-    m_commitPx = m_lastTilePx;
-    i32 oldY = m_lastTilePx.m_y >> TILE_SHIFT_PX;
-    i32 oldX = m_lastTilePx.m_x >> TILE_SHIFT_PX;
+    m_previousTilePx = m_tilePx;
+    i32 oldY = m_tilePx.m_y >> TILE_SHIFT_PX;
+    i32 oldX = m_tilePx.m_x >> TILE_SHIFT_PX;
     i32 newX = next.m_x >> TILE_SHIFT_PX;
     i32 newY = next.m_y >> TILE_SHIFT_PX;
     g_gameReg->GetMapMgr()->ReleaseCellOccupancy(oldX, oldY);
     g_gameReg->GetMapMgr()->AcquireCellOccupancy(newX, newY, m_playerIndex, m_unitIndex);
 
-    m_lastTilePx = next;
+    m_tilePx = next;
     CalcSpeed(1.0);
-    m_arrivalPending = true;
+    m_betweenTiles = true;
     m_toyTileIndex++;
     return true;
 }
@@ -2675,16 +2672,16 @@ b32 CGrunt::StepBombRun() {
         return false;
     }
 
-    m_triggerMgr->StepOffTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
+    m_gruntMgr->StepOffTile(this, m_tilePx.m_x, m_tilePx.m_y);
 
-    m_commitPx = m_lastTilePx;
+    m_previousTilePx = m_tilePx;
     Coord oldCell = ScreenTile(TilePx());
     g_gameReg->GetMapMgr()->ReleaseCellOccupancy(oldCell.m_x, oldCell.m_y);
     g_gameReg->GetMapMgr()->AcquireCellOccupancy(cell.m_x, cell.m_y, m_playerIndex, m_unitIndex);
 
-    m_lastTilePx = next;
+    m_tilePx = next;
     CalcSpeed(1.0);
-    m_arrivalPending = true;
+    m_betweenTiles = true;
     return true;
 }
 
@@ -2735,7 +2732,7 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
             }
             CancelToolAnimationEffects();
             if (m_activePickupType == PICKUP_BOMB) {
-                m_triggerMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
+                m_gruntMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
                 return true;
             }
         } else if (GetAnimationActName() == "G" || GetAnimationActName() == "L"
@@ -2751,7 +2748,7 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
         } else if (GetAnimationActName() == "N") {
             SettleTubeMove();
         } else if (GetAnimationActName() == "M") {
-            m_triggerMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
+            m_gruntMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
             return true;
         }
     }
@@ -2761,15 +2758,15 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
     }
     FinishCombat();
     Coord pos = ScreenPos(m_object);
-    m_triggerMgr->StepOffTile(this, pos.m_x, pos.m_y);
+    m_gruntMgr->StepOffTile(this, pos.m_x, pos.m_y);
     {
         DECLARE_TILE_CENTER_PIXEL_PAIR(spawnPx, spawnPy, tileX, tileY)
         m_object->m_screenX = spawnPx;
         m_object->m_screenY = spawnPy;
-        i32 oldX = m_lastTilePx.m_x >> TILE_SHIFT_PX;
-        i32 oldY = m_lastTilePx.m_y >> TILE_SHIFT_PX;
+        i32 oldX = m_tilePx.m_x >> TILE_SHIFT_PX;
+        i32 oldY = m_tilePx.m_y >> TILE_SHIFT_PX;
         g_gameReg->GetMapMgr()->ReleaseCellOccupancy(oldX, oldY);
-        m_lastTilePx.Set(-1, -1);
+        m_tilePx.Set(-1, -1);
         StopGrunt(true, true);
         RecycleCoords();
         if (m_aiType == AI_BATTLEZ_PATH) {
@@ -2823,7 +2820,7 @@ i32 CGrunt::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             }
             break;
         case SERIAL_POSTLOAD:
-            m_triggerMgr = g_gameReg->GetGruntMgr();
+            m_gruntMgr = g_gameReg->GetGruntMgr();
             break;
     }
     m_facing.Archive(ar, mode, typeId, object);
@@ -2863,15 +2860,15 @@ b32 CGrunt::Save(CArchiver* ar) {
     SERIAL_WRITE_OBJECT_REF(ar, m_toyTimeSprite);
     SERIAL_WRITE_OBJECT_REF(ar, m_wingzTimeSprite);
     SERIAL_WRITE_OBJECT_REF(ar, m_powerupSprite);
-    g_serialCounter++;
+    g_syncCount++;
     memset(name, 0, SERIAL_NAME_LEN);
     strcpy(name, static_cast<const char*>(m_animSetName));
     ar->Write(name, SERIAL_NAME_LEN);
-    g_serialCounter++;
+    g_syncCount++;
     memset(name, 0, SERIAL_NAME_LEN);
     strcpy(name, m_frameSetName);
     ar->Write(name, SERIAL_NAME_LEN);
-    g_serialCounter++;
+    g_syncCount++;
     memset(name, 0, SERIAL_NAME_LEN);
     strcpy(name, m_deathFrameSetName);
     ar->Write(name, SERIAL_NAME_LEN);
@@ -2906,12 +2903,12 @@ b32 CGrunt::Save(CArchiver* ar) {
     ar->Write(&m_reserved1b0, sizeof(m_reserved1b0));
     ar->Write(&m_reserved1b4, sizeof(m_reserved1b4));
     ar->Write(&m_selected, sizeof(m_selected));
-    ar->Write(&m_entrancePx, sizeof(m_entrancePx));
-    ar->Write(&m_lastTilePx, sizeof(m_lastTilePx));
-    ar->Write(&m_commitPx, sizeof(m_commitPx));
+    ar->Write(&m_destinationPx, sizeof(m_destinationPx));
+    ar->Write(&m_tilePx, sizeof(m_tilePx));
+    ar->Write(&m_previousTilePx, sizeof(m_previousTilePx));
     ar->Write(&m_reserved1dc, sizeof(m_reserved1dc));
     ar->Write(&m_busy, sizeof(m_busy));
-    ar->Write(&m_arrivalPending, sizeof(m_arrivalPending));
+    ar->Write(&m_betweenTiles, sizeof(m_betweenTiles));
     ar->Write(&m_playerIndex, sizeof(m_playerIndex));
     ar->Write(&m_unitIndex, sizeof(m_unitIndex));
     ar->Write(&m_colorIndex, sizeof(m_colorIndex));
@@ -2920,7 +2917,7 @@ b32 CGrunt::Save(CArchiver* ar) {
     ar->Write(&m_attackTarget, sizeof(m_attackTarget));
     ar->Write(&m_attackTargetPx, sizeof(m_attackTargetPx));
     ar->Write(&m_reserved210, sizeof(m_reserved210));
-    ar->Write(&m_struckPose, sizeof(m_struckPose));
+    ar->Write(&m_attackPose, sizeof(m_attackPose));
     ar->Write(&m_attackWindupActive, sizeof(m_attackWindupActive));
     ar->Write(&m_attackQueued, sizeof(m_attackQueued));
     ar->Write(&m_inCombat, sizeof(m_inCombat));
@@ -2928,10 +2925,10 @@ b32 CGrunt::Save(CArchiver* ar) {
     ar->Write(&m_toyBreakStarted, sizeof(m_toyBreakStarted));
     ar->Write(&m_bombRunStarting, sizeof(m_bombRunStarting));
     ar->Write(&m_actionTargetsGrunt, sizeof(m_actionTargetsGrunt));
-    ar->Write(&m_reachRect, sizeof(m_reachRect));
-    ar->Write(&m_reachExclusionRect, sizeof(m_reachExclusionRect));
-    ar->Write(&m_toyUseRect, sizeof(m_toyUseRect));
-    ar->Write(&m_toyUseExclusionRect, sizeof(m_toyUseExclusionRect));
+    ar->Write(&m_toolAA, sizeof(m_toolAA));
+    ar->Write(&m_toolAAHole, sizeof(m_toolAAHole));
+    ar->Write(&m_toyAA, sizeof(m_toyAA));
+    ar->Write(&m_toyAAHole, sizeof(m_toyAAHole));
     ar->Write(&m_health, sizeof(m_health));
     ar->Write(&m_stamina, sizeof(m_stamina));
     ar->Write(&m_toyTime, sizeof(m_toyTime));
@@ -2966,7 +2963,7 @@ b32 CGrunt::Save(CArchiver* ar) {
     ar->Write(&m_freezeDelayDone, sizeof(m_freezeDelayDone));
     ar->Write(&m_freezeUnfrozen, sizeof(m_freezeUnfrozen));
     ar->Write(&m_idleVariantActive, sizeof(m_idleVariantActive));
-    ar->Write(&m_arrivalFlags, sizeof(m_arrivalFlags));
+    ar->Write(&m_blockedMask, sizeof(m_blockedMask));
     ar->Write(&m_passableMask, sizeof(m_passableMask));
     ar->Write(&m_powerupType, sizeof(m_powerupType));
     ar->Write(&m_entranceArmed, sizeof(m_entranceArmed));
@@ -2974,7 +2971,7 @@ b32 CGrunt::Save(CArchiver* ar) {
     ar->Write(&m_spawnProtectionActive, sizeof(m_spawnProtectionActive));
     ar->Write(&m_hasExtent, sizeof(m_hasExtent));
     ar->Write(&m_unusedBattleCell, sizeof(m_unusedBattleCell));
-    ar->Write(&m_cellRemovalNotified, sizeof(m_cellRemovalNotified));
+    ar->Write(&m_unregisteredFromBoard, sizeof(m_unregisteredFromBoard));
     ar->Write(&m_pendingTrigger, sizeof(m_pendingTrigger));
     ar->Write(&m_killerPlayerIndex, sizeof(m_killerPlayerIndex));
     ar->Write(&m_guarding, sizeof(m_guarding));
@@ -2987,7 +2984,7 @@ b32 CGrunt::Save(CArchiver* ar) {
     ar->Write(&m_activeSpell, sizeof(m_activeSpell));
     ar->Write(&m_coordRetryCount, sizeof(m_coordRetryCount));
     ar->Write(&m_toyTileIndex, sizeof(m_toyTileIndex));
-    ar->Write(&m_blockedVoicePending, sizeof(m_blockedVoicePending));
+    ar->Write(&m_enemyDetectVoicePending, sizeof(m_enemyDetectVoicePending));
     ar->Write(&m_powerupDuration, sizeof(m_powerupDuration));
     ar->Write(&m_warpstoneAnchorIndex, sizeof(m_warpstoneAnchorIndex));
     ar->Write(&m_lowStaminaCued, sizeof(m_lowStaminaCued));
@@ -3080,12 +3077,12 @@ b32 CGrunt::Load(CArchiver* ar) {
     ar->Read(&m_reserved1b0, sizeof(m_reserved1b0));
     ar->Read(&m_reserved1b4, sizeof(m_reserved1b4));
     ar->Read(&m_selected, sizeof(m_selected));
-    ar->Read(&m_entrancePx, sizeof(m_entrancePx));
-    ar->Read(&m_lastTilePx, sizeof(m_lastTilePx));
-    ar->Read(&m_commitPx, sizeof(m_commitPx));
+    ar->Read(&m_destinationPx, sizeof(m_destinationPx));
+    ar->Read(&m_tilePx, sizeof(m_tilePx));
+    ar->Read(&m_previousTilePx, sizeof(m_previousTilePx));
     ar->Read(&m_reserved1dc, sizeof(m_reserved1dc));
     ar->Read(&m_busy, sizeof(m_busy));
-    ar->Read(&m_arrivalPending, sizeof(m_arrivalPending));
+    ar->Read(&m_betweenTiles, sizeof(m_betweenTiles));
     ar->Read(&m_playerIndex, sizeof(m_playerIndex));
     ar->Read(&m_unitIndex, sizeof(m_unitIndex));
     ar->Read(&m_colorIndex, sizeof(m_colorIndex));
@@ -3094,7 +3091,7 @@ b32 CGrunt::Load(CArchiver* ar) {
     ar->Read(&m_attackTarget, sizeof(m_attackTarget));
     ar->Read(&m_attackTargetPx, sizeof(m_attackTargetPx));
     ar->Read(&m_reserved210, sizeof(m_reserved210));
-    ar->Read(&m_struckPose, sizeof(m_struckPose));
+    ar->Read(&m_attackPose, sizeof(m_attackPose));
     ar->Read(&m_attackWindupActive, sizeof(m_attackWindupActive));
     ar->Read(&m_attackQueued, sizeof(m_attackQueued));
     ar->Read(&m_inCombat, sizeof(m_inCombat));
@@ -3102,10 +3099,10 @@ b32 CGrunt::Load(CArchiver* ar) {
     ar->Read(&m_toyBreakStarted, sizeof(m_toyBreakStarted));
     ar->Read(&m_bombRunStarting, sizeof(m_bombRunStarting));
     ar->Read(&m_actionTargetsGrunt, sizeof(m_actionTargetsGrunt));
-    ar->Read(&m_reachRect, sizeof(m_reachRect));
-    ar->Read(&m_reachExclusionRect, sizeof(m_reachExclusionRect));
-    ar->Read(&m_toyUseRect, sizeof(m_toyUseRect));
-    ar->Read(&m_toyUseExclusionRect, sizeof(m_toyUseExclusionRect));
+    ar->Read(&m_toolAA, sizeof(m_toolAA));
+    ar->Read(&m_toolAAHole, sizeof(m_toolAAHole));
+    ar->Read(&m_toyAA, sizeof(m_toyAA));
+    ar->Read(&m_toyAAHole, sizeof(m_toyAAHole));
     ar->Read(&m_health, sizeof(m_health));
     ar->Read(&m_stamina, sizeof(m_stamina));
     ar->Read(&m_toyTime, sizeof(m_toyTime));
@@ -3140,7 +3137,7 @@ b32 CGrunt::Load(CArchiver* ar) {
     ar->Read(&m_freezeDelayDone, sizeof(m_freezeDelayDone));
     ar->Read(&m_freezeUnfrozen, sizeof(m_freezeUnfrozen));
     ar->Read(&m_idleVariantActive, sizeof(m_idleVariantActive));
-    ar->Read(&m_arrivalFlags, sizeof(m_arrivalFlags));
+    ar->Read(&m_blockedMask, sizeof(m_blockedMask));
     ar->Read(&m_passableMask, sizeof(m_passableMask));
     ar->Read(&m_powerupType, sizeof(m_powerupType));
     ar->Read(&m_entranceArmed, sizeof(m_entranceArmed));
@@ -3148,7 +3145,7 @@ b32 CGrunt::Load(CArchiver* ar) {
     ar->Read(&m_spawnProtectionActive, sizeof(m_spawnProtectionActive));
     ar->Read(&m_hasExtent, sizeof(m_hasExtent));
     ar->Read(&m_unusedBattleCell, sizeof(m_unusedBattleCell));
-    ar->Read(&m_cellRemovalNotified, sizeof(m_cellRemovalNotified));
+    ar->Read(&m_unregisteredFromBoard, sizeof(m_unregisteredFromBoard));
     ar->Read(&m_pendingTrigger, sizeof(m_pendingTrigger));
     ar->Read(&m_killerPlayerIndex, sizeof(m_killerPlayerIndex));
     ar->Read(&m_guarding, sizeof(m_guarding));
@@ -3161,7 +3158,7 @@ b32 CGrunt::Load(CArchiver* ar) {
     ar->Read(&m_activeSpell, sizeof(m_activeSpell));
     ar->Read(&m_coordRetryCount, sizeof(m_coordRetryCount));
     ar->Read(&m_toyTileIndex, sizeof(m_toyTileIndex));
-    ar->Read(&m_blockedVoicePending, sizeof(m_blockedVoicePending));
+    ar->Read(&m_enemyDetectVoicePending, sizeof(m_enemyDetectVoicePending));
     ar->Read(&m_powerupDuration, sizeof(m_powerupDuration));
     ar->Read(&m_warpstoneAnchorIndex, sizeof(m_warpstoneAnchorIndex));
     ar->Read(&m_lowStaminaCued, sizeof(m_lowStaminaCued));
@@ -3289,8 +3286,8 @@ Coord* CGrunt::GetTileAhead(Coord* out) {
 RVA(0x00057060, 0x72)
 void CGrunt::CalcSpeed(double dt) {
     CSprite* object = m_object;
-    double dx = static_cast<double>(m_lastTilePx.m_x) - static_cast<double>(object->m_screenX);
-    double dy = static_cast<double>(m_lastTilePx.m_y) - static_cast<double>(object->m_screenY);
+    double dx = static_cast<double>(m_tilePx.m_x) - static_cast<double>(object->m_screenX);
+    double dy = static_cast<double>(m_tilePx.m_y) - static_cast<double>(object->m_screenY);
 
     m_moveSpeed = (sqrt(SQR(dx) + SQR(dy)) / static_cast<double>(m_timePerTile)) * dt;
     m_movePosX = static_cast<double>(object->m_screenX);
@@ -3320,17 +3317,17 @@ b32 CGrunt::CastSpell(i32 spellOverride) {
         case SPELL_FREEZE: {
             CreateLightFx(
                 g_gameReg->World()->GetDynamicMgr(),
-                m_lastTilePx.m_x,
-                m_lastTilePx.m_y,
+                m_tilePx.m_x,
+                m_tilePx.m_y,
                 SORTKEY_OVERLAY,
                 "GAME_LIGHTING_FLASH",
                 "GAME_FLASH",
                 9,
                 true
             );
-            return m_triggerMgr->ApplyGruntAreaEffect(
-                m_lastTilePx.m_x,
-                m_lastTilePx.m_y,
+            return m_gruntMgr->ApplyGruntAreaEffect(
+                m_tilePx.m_x,
+                m_tilePx.m_y,
                 g_buteMgr.GetInt("Spellz", "FreezeRadius", 8),
                 GRUNT_AREA_EFFECT_FREEZE,
                 -1
@@ -3339,17 +3336,17 @@ b32 CGrunt::CastSpell(i32 spellOverride) {
         case SPELL_HEALTH: {
             CreateLightFx(
                 g_gameReg->World()->GetDynamicMgr(),
-                m_lastTilePx.m_x,
-                m_lastTilePx.m_y,
+                m_tilePx.m_x,
+                m_tilePx.m_y,
                 SORTKEY_OVERLAY,
                 "GAME_LIGHTING_FLASH",
                 "GAME_FLASH",
                 2,
                 true
             );
-            return m_triggerMgr->ApplyGruntAreaEffect(
-                m_lastTilePx.m_x,
-                m_lastTilePx.m_y,
+            return m_gruntMgr->ApplyGruntAreaEffect(
+                m_tilePx.m_x,
+                m_tilePx.m_y,
                 g_buteMgr.GetInt("Spellz", "HealthRadius", 8),
                 GRUNT_AREA_EFFECT_HEAL,
                 -1
@@ -3358,34 +3355,34 @@ b32 CGrunt::CastSpell(i32 spellOverride) {
         case SPELL_RESURRECTION: {
             CreateLightFx(
                 g_gameReg->World()->GetDynamicMgr(),
-                m_lastTilePx.m_x,
-                m_lastTilePx.m_y,
+                m_tilePx.m_x,
+                m_tilePx.m_y,
                 SORTKEY_OVERLAY,
                 "GAME_LIGHTING_FLASH",
                 "GAME_FLASH",
                 8,
                 true
             );
-            return m_triggerMgr->RessurectGruntzInRadius(
-                m_lastTilePx.m_x,
-                m_lastTilePx.m_y,
+            return m_gruntMgr->RessurectGruntzInRadius(
+                m_tilePx.m_x,
+                m_tilePx.m_y,
                 g_buteMgr.GetInt("Spellz", "RessurectionRadius", 8)
             );
         }
         case SPELL_RANDOM_TOYZ: {
             CreateLightFx(
                 g_gameReg->World()->GetDynamicMgr(),
-                m_lastTilePx.m_x,
-                m_lastTilePx.m_y,
+                m_tilePx.m_x,
+                m_tilePx.m_y,
                 SORTKEY_OVERLAY,
                 "GAME_LIGHTING_FLASH",
                 "GAME_FLASH",
                 7,
                 true
             );
-            return m_triggerMgr->ApplyGruntAreaEffect(
-                m_lastTilePx.m_x,
-                m_lastTilePx.m_y,
+            return m_gruntMgr->ApplyGruntAreaEffect(
+                m_tilePx.m_x,
+                m_tilePx.m_y,
                 g_buteMgr.GetInt("Spellz", "ToyzRadius", 8),
                 GRUNT_AREA_EFFECT_GIVE_TOY,
                 -1
@@ -3394,17 +3391,17 @@ b32 CGrunt::CastSpell(i32 spellOverride) {
         case SPELL_TELEPORT: {
             CreateLightFx(
                 g_gameReg->World()->GetDynamicMgr(),
-                m_lastTilePx.m_x,
-                m_lastTilePx.m_y,
+                m_tilePx.m_x,
+                m_tilePx.m_y,
                 SORTKEY_OVERLAY,
                 "GAME_LIGHTING_FLASH",
                 "GAME_FLASH",
                 3,
                 true
             );
-            return m_triggerMgr->ApplyGruntAreaEffect(
-                m_lastTilePx.m_x,
-                m_lastTilePx.m_y,
+            return m_gruntMgr->ApplyGruntAreaEffect(
+                m_tilePx.m_x,
+                m_tilePx.m_y,
                 g_buteMgr.GetInt("Spellz", "TeleportRadius", 8),
                 GRUNT_AREA_EFFECT_TELEPORT,
                 -1
@@ -3413,8 +3410,8 @@ b32 CGrunt::CastSpell(i32 spellOverride) {
         case SPELL_ROLLING_BALLZ: {
             CreateLightFx(
                 g_gameReg->World()->GetDynamicMgr(),
-                m_lastTilePx.m_x,
-                m_lastTilePx.m_y,
+                m_tilePx.m_x,
+                m_tilePx.m_y,
                 SORTKEY_OVERLAY,
                 "GAME_LIGHTING_FLASH",
                 "GAME_FLASH",
@@ -3424,8 +3421,8 @@ b32 CGrunt::CastSpell(i32 spellOverride) {
 
             CSprite* northBall = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
                 0,
-                m_lastTilePx.m_x,
-                m_lastTilePx.m_y - TILE_SIZE_PX,
+                m_tilePx.m_x,
+                m_tilePx.m_y - TILE_SIZE_PX,
                 0,
                 "RollingBall",
                 WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
@@ -3442,8 +3439,8 @@ b32 CGrunt::CastSpell(i32 spellOverride) {
 
             CSprite* eastBall = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
                 0,
-                m_lastTilePx.m_x + TILE_SIZE_PX,
-                m_lastTilePx.m_y,
+                m_tilePx.m_x + TILE_SIZE_PX,
+                m_tilePx.m_y,
                 0,
                 "RollingBall",
                 WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
@@ -3460,8 +3457,8 @@ b32 CGrunt::CastSpell(i32 spellOverride) {
 
             CSprite* southBall = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
                 0,
-                m_lastTilePx.m_x,
-                m_lastTilePx.m_y + TILE_SIZE_PX,
+                m_tilePx.m_x,
+                m_tilePx.m_y + TILE_SIZE_PX,
                 0,
                 "RollingBall",
                 WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
@@ -3478,8 +3475,8 @@ b32 CGrunt::CastSpell(i32 spellOverride) {
 
             CSprite* westBall = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
                 0,
-                m_lastTilePx.m_x - TILE_SIZE_PX,
-                m_lastTilePx.m_y,
+                m_tilePx.m_x - TILE_SIZE_PX,
+                m_tilePx.m_y,
                 0,
                 "RollingBall",
                 WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
@@ -3560,7 +3557,7 @@ b32 CGrunt::DropTool() {
     if ((cellFlags & BRICKZ_BLOCKED_MASK) || (cellFlags & IDX(CELL_FLAG_SPECIAL))) {
         return false;
     }
-    m_triggerMgr->AddInGameIcon(toolType, centerX, centerY, 0, 1, 0);
+    m_gruntMgr->AddInGameIcon(toolType, centerX, centerY, 0, 1, 0);
     return true;
 }
 
@@ -3684,7 +3681,7 @@ b32 CGrunt::FindDetour() {
                     step->m_y,
                     &detour,
                     1,
-                    m_arrivalFlags | BRICKZ_CELL_OCCUPIED,
+                    m_blockedMask | BRICKZ_CELL_OCCUPIED,
                     m_passableMask
                 );
                 if (found != 0) {
@@ -3741,7 +3738,7 @@ b32 CGrunt::FindDetour() {
                 i32 flags = map->CellFlagsAt(tileX, tileY);
                 if (!CanEnterCell(
                         flags,
-                        m_arrivalFlags
+                        m_blockedMask
                             | (BRICKZ_CELL_OCCUPIED | IDX(CELL_FLAG_OBJECT | CELL_FLAG_SPECIAL)),
                         m_passableMask
                     )) {
@@ -3755,7 +3752,7 @@ b32 CGrunt::FindDetour() {
                     tileY,
                     &detour,
                     0,
-                    m_arrivalFlags
+                    m_blockedMask
                         | (BRICKZ_CELL_OCCUPIED | IDX(CELL_FLAG_OBJECT | CELL_FLAG_SPECIAL)),
                     m_passableMask
                 );
@@ -3780,7 +3777,7 @@ b32 CGrunt::FindDetour() {
                                     target.m_y,
                                     &detour,
                                     1,
-                                    m_arrivalFlags,
+                                    m_blockedMask,
                                     m_passableMask
                                 )
                                 != 0) {

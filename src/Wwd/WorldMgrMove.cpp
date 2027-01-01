@@ -71,10 +71,10 @@ i32 CWorldMgr::MoveAxisAligned(CDynamic* t, i32 x, i32 y, i32 flags) {
 
 RVA(0x00167260, 0x1ef)
 i32 CWorldMgr::MoveStepXHi(CDynamic* t, i32 x, i32 y, i32* px, i32 flags) {
-    i32 xEnd = x + t->m_extent.right;
-    i32 yHi = t->m_extent.bottom + y;
+    i32 xEnd = x + t->m_moveRect.right;
+    i32 yHi = t->m_moveRect.bottom + y;
     i32 state = 0;
-    i32 yLo = t->m_extent.top + y;
+    i32 yLo = t->m_moveRect.top + y;
     while (yLo <= yHi) {
         TileCollisionKind result = GetTileAttribute(xEnd, yLo);
         if (result == TILEKIND_GROUND && t->HasFlags(WWD_GAME_OBJECT_FLAG_GROUND_IS_PASSABLE)) {
@@ -91,7 +91,7 @@ i32 CWorldMgr::MoveStepXHi(CDynamic* t, i32 x, i32 y, i32* px, i32 flags) {
         if (yLo == yHi) {
             yLo++;
         } else {
-            yLo += t->m_strideY;
+            yLo += t->m_moveResY;
             yLo = min(yHi, yLo);
         }
     }
@@ -105,10 +105,10 @@ i32 CWorldMgr::MoveStepXHi(CDynamic* t, i32 x, i32 y, i32* px, i32 flags) {
 
 RVA(0x00167450, 0x1ef)
 i32 CWorldMgr::MoveStepXLo(CDynamic* t, i32 x, i32 y, i32* px, i32 flags) {
-    i32 xEnd = x + t->m_extent.left;
-    i32 yHi = t->m_extent.bottom + y;
+    i32 xEnd = x + t->m_moveRect.left;
+    i32 yHi = t->m_moveRect.bottom + y;
     i32 state = 0;
-    i32 yLo = t->m_extent.top + y;
+    i32 yLo = t->m_moveRect.top + y;
     while (yLo <= yHi) {
         TileCollisionKind result = GetTileAttribute(xEnd, yLo);
         if (result == TILEKIND_GROUND && t->HasFlags(WWD_GAME_OBJECT_FLAG_GROUND_IS_PASSABLE)) {
@@ -125,7 +125,7 @@ i32 CWorldMgr::MoveStepXLo(CDynamic* t, i32 x, i32 y, i32* px, i32 flags) {
         if (yLo == yHi) {
             yLo++;
         } else {
-            yLo += t->m_strideY;
+            yLo += t->m_moveResY;
             yLo = min(yHi, yLo);
         }
     }
@@ -139,10 +139,10 @@ i32 CWorldMgr::MoveStepXLo(CDynamic* t, i32 x, i32 y, i32* px, i32 flags) {
 
 RVA(0x00167640, 0x1eb)
 i32 CWorldMgr::MoveStepYHi(CDynamic* t, i32 x, i32 y, i32* py, i32 flags) {
-    i32 colHi = t->m_extent.right + x;
-    i32 fixedY = y + t->m_extent.bottom;
+    i32 colHi = t->m_moveRect.right + x;
+    i32 fixedY = y + t->m_moveRect.bottom;
     i32 state = 0;
-    i32 col = t->m_extent.left + x;
+    i32 col = t->m_moveRect.left + x;
     while (col <= colHi) {
         TileCollisionKind result = GetTileAttribute(col, fixedY);
         if (result == TILEKIND_GROUND && t->HasFlags(WWD_GAME_OBJECT_FLAG_GROUND_IS_PASSABLE)) {
@@ -159,7 +159,7 @@ i32 CWorldMgr::MoveStepYHi(CDynamic* t, i32 x, i32 y, i32* py, i32 flags) {
         if (col == colHi) {
             col++;
         } else {
-            col += t->m_strideX;
+            col += t->m_moveResX;
             col = min(colHi, col);
         }
     }
@@ -173,10 +173,10 @@ i32 CWorldMgr::MoveStepYHi(CDynamic* t, i32 x, i32 y, i32* py, i32 flags) {
 
 RVA(0x00167830, 0x1eb)
 i32 CWorldMgr::MoveStepYLo(CDynamic* t, i32 x, i32 y, i32* py, i32 flags) {
-    i32 colHi = t->m_extent.right + x;
-    i32 fixedY = y + t->m_extent.top;
+    i32 colHi = t->m_moveRect.right + x;
+    i32 fixedY = y + t->m_moveRect.top;
     i32 state = 0;
-    i32 col = t->m_extent.left + x;
+    i32 col = t->m_moveRect.left + x;
     while (col <= colHi) {
         TileCollisionKind result = GetTileAttribute(col, fixedY);
         if (result == TILEKIND_GROUND && t->HasFlags(WWD_GAME_OBJECT_FLAG_GROUND_IS_PASSABLE)) {
@@ -193,7 +193,7 @@ i32 CWorldMgr::MoveStepYLo(CDynamic* t, i32 x, i32 y, i32* py, i32 flags) {
         if (col == colHi) {
             col++;
         } else {
-            col += t->m_strideX;
+            col += t->m_moveResX;
             col = min(colHi, col);
         }
     }
@@ -209,11 +209,11 @@ i32 CWorldMgr::MoveStepYLo(CDynamic* t, i32 x, i32 y, i32* py, i32 flags) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00167a20, 0x11b)
 i32 CWorldMgr::ResolveRightX(CDynamic* t, i32 x, i32 y) {
-    i32 limit = t->GetScreenX() + t->m_extent.right;
+    i32 limit = t->GetScreenX() + t->m_moveRect.right;
     for (x--; x > limit; x--) {
         TileCollisionKind result = GetTileAttribute(x, y);
         if (result == TILEKIND_CLEAR) {
-            return x - t->m_extent.right;
+            return x - t->m_moveRect.right;
         }
     }
     return t->GetScreenX();
@@ -223,11 +223,11 @@ i32 CWorldMgr::ResolveRightX(CDynamic* t, i32 x, i32 y) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00167b40, 0x11b)
 i32 CWorldMgr::ResolveLeftX(CDynamic* t, i32 x, i32 y) {
-    i32 limit = t->GetScreenX() + t->m_extent.left;
+    i32 limit = t->GetScreenX() + t->m_moveRect.left;
     for (x++; x < limit; x++) {
         TileCollisionKind result = GetTileAttribute(x, y);
         if (result == TILEKIND_CLEAR) {
-            return x - t->m_extent.left;
+            return x - t->m_moveRect.left;
         }
     }
     return t->GetScreenX();
@@ -237,11 +237,11 @@ i32 CWorldMgr::ResolveLeftX(CDynamic* t, i32 x, i32 y) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00167c60, 0x11b)
 i32 CWorldMgr::ResolveBottomY(CDynamic* t, i32 x, i32 y) {
-    i32 limit = t->GetScreenY() + t->m_extent.bottom;
+    i32 limit = t->GetScreenY() + t->m_moveRect.bottom;
     for (y--; y > limit; y--) {
         TileCollisionKind result = GetTileAttribute(x, y);
         if (result == TILEKIND_CLEAR) {
-            return y - t->m_extent.bottom;
+            return y - t->m_moveRect.bottom;
         }
     }
     return t->GetScreenY();
@@ -251,11 +251,11 @@ i32 CWorldMgr::ResolveBottomY(CDynamic* t, i32 x, i32 y) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00167d80, 0x11b)
 i32 CWorldMgr::ResolveTopY(CDynamic* t, i32 x, i32 y) {
-    i32 limit = t->GetScreenY() + t->m_extent.top;
+    i32 limit = t->GetScreenY() + t->m_moveRect.top;
     for (y++; y < limit; y++) {
         TileCollisionKind result = GetTileAttribute(x, y);
         if (result == TILEKIND_CLEAR) {
-            return y - t->m_extent.top;
+            return y - t->m_moveRect.top;
         }
     }
     return t->GetScreenY();

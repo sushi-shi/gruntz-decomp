@@ -94,13 +94,14 @@ CVoiceTrigger::CVoiceTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     Hide();
     SET_ANIMATION_ACT("A");
     CENTER_OBJECT_ON_TILE(m_object);
-    m_object->m_area.left =
-        ScreenPos(m_object).m_x - (m_object->m_extent.left << TILE_SHIFT_PX) - 7;
-    m_object->m_area.right =
-        ScreenPos(m_object).m_x + (m_object->m_extent.right << TILE_SHIFT_PX) + 7;
-    m_object->m_area.top = ScreenPos(m_object).m_y - (m_object->m_extent.top << TILE_SHIFT_PX) - 7;
-    m_object->m_area.bottom =
-        ScreenPos(m_object).m_y + (m_object->m_extent.bottom << TILE_SHIFT_PX) + 7;
+    m_object->m_hitRect.left =
+        ScreenPos(m_object).m_x - (m_object->m_moveRect.left << TILE_SHIFT_PX) - 7;
+    m_object->m_hitRect.right =
+        ScreenPos(m_object).m_x + (m_object->m_moveRect.right << TILE_SHIFT_PX) + 7;
+    m_object->m_hitRect.top =
+        ScreenPos(m_object).m_y - (m_object->m_moveRect.top << TILE_SHIFT_PX) - 7;
+    m_object->m_hitRect.bottom =
+        ScreenPos(m_object).m_y + (m_object->m_moveRect.bottom << TILE_SHIFT_PX) + 7;
 }
 
 RVA_DYNINIT(0x00119da0, 0xa, CGruntVoice::m_stateMap)
@@ -148,10 +149,10 @@ i32 CVoiceTrigger::Idle() {
     CGrunt* hit = g_gameReg->GetGruntMgr()->FindGruntInArea(
         m_object->m_screenX,
         m_object->m_screenY,
-        &m_object->m_extent,
+        &m_object->m_moveRect,
         &playerIndex,
         &unitIndex,
-        &m_object->m_area
+        &m_object->m_hitRect
     );
     if (hit && playerIndex == g_curPlayer) {
         CDynamic* hs = hit->GetSpriteObject();

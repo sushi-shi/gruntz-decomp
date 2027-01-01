@@ -131,7 +131,7 @@ public:
     }
 
     i32 GetReplacementTile() const {
-        return m_tileToken;
+        return m_replacementTile;
     }
 
     i32 GetTileX() const {
@@ -147,10 +147,10 @@ public:
     }
 
     void SetType(TrigLogicId type) {
-        m_typeTag = type;
+        m_typeId = type;
     }
 
-    TrigLogicId m_typeTag;
+    TrigLogicId m_typeId;
     i32 m_tileX;
     i32 m_tileY;
     i32 m_cellKey;
@@ -165,7 +165,7 @@ public:
     u32 m_dutyOnSpan;
     u32 m_leadInSpan;
     u32 m_dutyOffSpan;
-    i32 m_tileToken;
+    i32 m_replacementTile;
     b32 m_dutyOn;
     i32 m_linkKeys[TILE_TRIGGER_SWITCH_MAX];
 };

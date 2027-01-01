@@ -261,29 +261,29 @@ CCheckpointTrigger::CCheckpointTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(o
     );
     memset(m_switchKeys, 0, sizeof(m_switchKeys));
     if (!m_object->HasMoveRect()) {
-        m_object->m_extent.left = 0;
+        m_object->m_moveRect.left = 0;
     }
     if (!m_object->HasHitRect()) {
-        m_object->m_area.left = 0;
+        m_object->m_hitRect.left = 0;
     }
     if (!m_object->HasAttackRect()) {
-        m_object->m_switchRect.left = 0;
+        m_object->m_attackRect.left = 0;
     }
     if (m_object->m_clip.left == COORD_UNSET) {
         m_object->m_clip.left = 0;
     }
-    m_switchKeys[0] = m_object->m_extent.left;
-    m_switchKeys[1] = m_object->m_extent.top;
-    m_switchKeys[2] = m_object->m_extent.right;
-    m_switchKeys[3] = m_object->m_extent.bottom;
-    m_switchKeys[4] = m_object->m_area.left;
-    m_switchKeys[5] = m_object->m_area.top;
-    m_switchKeys[6] = m_object->m_area.right;
-    m_switchKeys[7] = m_object->m_area.bottom;
-    m_switchKeys[8] = m_object->m_switchRect.left;
-    m_switchKeys[9] = m_object->m_switchRect.top;
-    m_switchKeys[10] = m_object->m_switchRect.right;
-    m_switchKeys[11] = m_object->m_switchRect.bottom;
+    m_switchKeys[0] = m_object->m_moveRect.left;
+    m_switchKeys[1] = m_object->m_moveRect.top;
+    m_switchKeys[2] = m_object->m_moveRect.right;
+    m_switchKeys[3] = m_object->m_moveRect.bottom;
+    m_switchKeys[4] = m_object->m_hitRect.left;
+    m_switchKeys[5] = m_object->m_hitRect.top;
+    m_switchKeys[6] = m_object->m_hitRect.right;
+    m_switchKeys[7] = m_object->m_hitRect.bottom;
+    m_switchKeys[8] = m_object->m_attackRect.left;
+    m_switchKeys[9] = m_object->m_attackRect.top;
+    m_switchKeys[10] = m_object->m_attackRect.right;
+    m_switchKeys[11] = m_object->m_attackRect.bottom;
     m_switchKeys[12] = m_object->m_clip.left;
     m_switchKeys[13] = m_object->m_clip.top;
     m_switchKeys[14] = m_object->m_clip.right;

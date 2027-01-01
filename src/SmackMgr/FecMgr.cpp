@@ -12,7 +12,7 @@
 
 RVA(0x0017b510, 0x55)
 b32 CFecMgr::Init() {
-    if (m_openGate) {
+    if (m_initialized) {
         return false;
     }
     m_readOpen = false;
@@ -21,23 +21,23 @@ b32 CFecMgr::Init() {
     memset(&m_header, 0, sizeof(m_header));
     memset(&m_entry, 0, sizeof(m_entry));
     m_nextIndex = 0;
-    m_openGate = true;
+    m_initialized = true;
     return true;
 }
 
 RVA(0x0017b570, 0x24)
 void CFecMgr::Close() {
-    if (!m_openGate) {
+    if (!m_initialized) {
         return;
     }
     CloseArchive();
     m_offsets.RemoveAll();
-    m_openGate = false;
+    m_initialized = false;
 }
 
 RVA(0x0017b5a0, 0x48)
 b32 CFecMgr::CloseArchive() {
-    if (m_openGate && (m_readOpen || m_writeOpen)) {
+    if (m_initialized && (m_readOpen || m_writeOpen)) {
         m_file.Close();
         m_readOpen = false;
         m_writeOpen = false;
@@ -55,7 +55,7 @@ b32 CFecMgr::OpenArchive(const char* name) {
     if (m_readOpen) {
         return false;
     }
-    if (!m_openGate) {
+    if (!m_initialized) {
         return false;
     }
     if (!m_file.Open(name, CFile::modeRead)) {
@@ -125,7 +125,7 @@ b32 CFecMgr::OpenArchive(const char* name) {
 
 RVA(0x0017b840, 0x53)
 HFILE CFecMgr::SeekFile(u32 idx) {
-    if (m_readOpen && m_openGate && idx <= m_header.m_fileCount && idx != 0) {
+    if (m_readOpen && m_initialized && idx <= m_header.m_fileCount && idx != 0) {
         if (m_file.Seek(m_offsets[idx - 1], CFile::begin) == m_offsets[idx - 1]) {
             return m_file;
         }
@@ -137,7 +137,7 @@ HFILE CFecMgr::SeekFile(u32 idx) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0017b8a0, 0xa2)
 b32 CFecMgr::CreateArchive(const char* name) {
-    if (name != NULL && !m_writeOpen && m_openGate
+    if (name != NULL && !m_writeOpen && m_initialized
         && m_file.Open(name, CFile::modeCreate | CFile::modeReadWrite)) {
         m_writeOpen = true;
 
@@ -164,7 +164,7 @@ RVA(0x0017b950, 0x380)
 b32 CFecMgr::AddFile(const char* name, b32* pCancel, void* pProgress) {
     i32 i;
     MSG msg;
-    if (!m_writeOpen || !m_openGate) {
+    if (!m_writeOpen || !m_initialized) {
         return false;
     }
 
@@ -250,7 +250,7 @@ b32 CFecMgr::AddFile(const char* name, b32* pCancel, void* pProgress) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0017bcd0, 0x28b)
 b32 CFecMgr::ExtractArchive(const char* dir, b32* pCancel, void* pProgress) {
-    if (!m_readOpen || !m_openGate) {
+    if (!m_readOpen || !m_initialized) {
         return false;
     }
     if (m_header.m_versionMajor == 1 && m_header.m_versionMinor == 0) {

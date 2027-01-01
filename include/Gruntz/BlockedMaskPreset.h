@@ -28,17 +28,17 @@ GZ_ENUM_CONST_END(PassableFlagsPreset)
 
 inline void CGrunt::ResetBlockedMask() {
     if (m_aiType == AI_NONE) {
-        m_arrivalFlags = ARRIVAL_FLAGS_PLAYER;
+        m_blockedMask = ARRIVAL_FLAGS_PLAYER;
     } else if (m_aiType == AI_BATTLEZ_PATH) {
-        m_arrivalFlags = ARRIVAL_FLAGS_BATTLEZ;
+        m_blockedMask = ARRIVAL_FLAGS_BATTLEZ;
     } else {
-        m_arrivalFlags = ARRIVAL_FLAGS_ENEMY;
+        m_blockedMask = ARRIVAL_FLAGS_ENEMY;
     }
 }
 
 inline void BlockQuestzExitArea(CGrunt* grunt) {
     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
-        grunt->m_arrivalFlags |= IDX(CELL_FLAG_EXIT_AREA);
+        grunt->m_blockedMask |= IDX(CELL_FLAG_EXIT_AREA);
     }
 }
 
@@ -52,7 +52,7 @@ inline void CGrunt::ResetToyMovement() {
     {                                                                                              \
         (grunt)->m_arrivalRerollTiming.Clear();                                                    \
         (grunt)->m_guarding = true;                                                                \
-        (grunt)->m_defenderPx = (grunt)->m_lastTilePx;                                             \
+        (grunt)->m_defenderPx = (grunt)->m_tilePx;                                                 \
         PickupType kind = (grunt)->GetActivePickupType();                                          \
                                                                                                    \
         switch (kind) {                                                                            \
@@ -73,8 +73,8 @@ inline void CGrunt::ResetToyMovement() {
         (grunt)->m_aiState = AISTATE_SEEK;                                                         \
         UNSET_COORD((grunt)->m_arrivalCell);                                                       \
         (grunt)->ClearGruntActionTarget();                                                         \
-        (grunt)->m_arrivalFlags |= ARRIVAL_FLAGS_GUARD;                                            \
-        SET_RECT_XY_EXTENTS((grunt)->GetSpriteObject()->m_extent, 0, 0, 0, 0);                     \
+        (grunt)->m_blockedMask |= ARRIVAL_FLAGS_GUARD;                                             \
+        SET_RECT_XY_EXTENTS((grunt)->GetSpriteObject()->m_moveRect, 0, 0, 0, 0);                   \
         (grunt)->StopGrunt(1, 1);                                                                  \
     }
 
@@ -83,7 +83,7 @@ inline void CGrunt::ResetToyMovement() {
         (grunt)->m_arrivalRerollTiming.Clear();                                                    \
         (grunt)->m_guarding = false;                                                               \
         (grunt)->m_aiType = AI_NONE;                                                               \
-        (grunt)->m_arrivalFlags &= ~ARRIVAL_FLAGS_GUARD;                                           \
+        (grunt)->m_blockedMask &= ~ARRIVAL_FLAGS_GUARD;                                            \
         (grunt)->StopGrunt(1, 1);                                                                  \
     }
 

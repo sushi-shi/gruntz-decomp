@@ -14,7 +14,7 @@ inline void SetImageShadeMode(CImage* image, ShadeMode mode) {
 
 inline void SetImageShadeTable(CImage* image, CShadeTable* shadeTable) {
     if (shadeTable != NULL && image->GetShadeBlitter() != NULL) {
-        image->GetShadeBlitter()->m_palDescr = shadeTable;
+        image->GetShadeBlitter()->m_shadeTable = shadeTable;
     }
 }
 

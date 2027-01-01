@@ -1366,7 +1366,7 @@ b32 CBootyState::OnUpdate() {
             m_sequencePhase = BOOTYSEQ_SCORES;
             g_gameReg->World()->GetSoundMgr()->PlaySound("BOOTY_BOOM");
             if (m_showAreaSummary && g_gameReg->GetStatsMgr()->IsCurrentAreaComplete()
-                && !g_levelBias100) {
+                && !g_isSecretLevel) {
                 RECT rect = {0, 36, 490, 100};
                 CString text("World Completed!");
                 m_completionTitleVisible = true;

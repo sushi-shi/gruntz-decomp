@@ -313,8 +313,7 @@ b32 CExitTrigger::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             arc->Read(&m_active, sizeof(m_active));
             arc->Read(&key, sizeof(key));
             if (key != 0) {
-                CDynamic* obj =
-                    LookupObjectById(holder->GetDynamicMgr()->m_registeredGameObjectsById, key);
+                CDynamic* obj = LookupObjectById(holder->GetDynamicMgr()->m_objectsById, key);
                 m_warlordLogic = static_cast<CWarlord*>(obj->GetLogicRecord()->UserLogic());
                 if (m_warlordLogic == NULL) {
                     return false;
@@ -327,11 +326,11 @@ b32 CExitTrigger::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
         case SERIAL_SAVE: {
             arc->Write(&m_active, sizeof(m_active));
             if (m_warlordLogic == NULL) {
-                g_serialCounter++;
+                g_syncCount++;
                 i32 id = 0;
                 arc->Write(&id, sizeof(id));
             } else {
-                g_serialCounter++;
+                g_syncCount++;
                 i32 id = 0;
                 if (m_warlordLogic->GetSpriteObject() != NULL) {
                     id = m_warlordLogic->GetSpriteObject()->GetObjectId();
@@ -368,7 +367,7 @@ i32 CExitTrigger::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
         CSprite* trig = m_object;
-        g_gameReg->GetGruntMgr()->CheckExit(trig->m_screenX, trig->m_screenY, &trig->m_area);
+        g_gameReg->GetGruntMgr()->CheckExit(trig->m_screenX, trig->m_screenY, &trig->m_hitRect);
     } else if (m_active != false) {
         i32 hitPlayerIndex;
         i32 hitUnitIndex;
@@ -376,7 +375,7 @@ i32 CExitTrigger::Idle() {
         if (g_gameReg->GetGruntMgr()->FindGruntInArea(
                 obj->m_screenX,
                 obj->m_screenY,
-                &obj->m_area,
+                &obj->m_hitRect,
                 &hitPlayerIndex,
                 &hitUnitIndex,
                 NULL
@@ -407,7 +406,7 @@ i32 CExitTrigger::Idle() {
             CPlayerSlot* claimed = &g_gameReg->GetPlayer(hitPlayerIndex);
             if (claimed != NULL) {
                 CDynamic* warlordObj = LookupObjectById(
-                    g_gameReg->World()->GetDynamicMgr()->m_registeredGameObjectsById,
+                    g_gameReg->World()->GetDynamicMgr()->m_objectsById,
                     claimed->GetWarlordObjectId()
                 );
                 CWarlord* wl = static_cast<CWarlord*>(warlordObj->GetLogicRecord()->UserLogic());
@@ -1128,8 +1127,7 @@ b32 CWarlord::Archive(CArchiver* ar, i32 mode, u32 typeId, long obj) {
             if (strlen(hdr) == 0) {
                 m_previousAnimation = NULL;
             } else {
-                CMapStringToPtr* map =
-                    &m_ownerLogicRecord->GetWorld()->m_animRegistry->m_animations;
+                CMapStringToPtr* map = &m_ownerLogicRecord->GetWorld()->m_aniMgr->m_animations;
                 CAni* previousAnimation = MapFind<CAni>(*map, hdr);
                 m_previousAnimation = previousAnimation;
             }
@@ -1140,11 +1138,8 @@ b32 CWarlord::Archive(CArchiver* ar, i32 mode, u32 typeId, long obj) {
             if (m_previousAnimation != NULL) {
                 strcpy(
                     buf,
-                    static_cast<const char*>(
-                        m_ownerLogicRecord->GetWorld()->m_animRegistry->FindAnimationKey(
-                            m_previousAnimation
-                        )
-                    )
+                    static_cast<const char*>(m_ownerLogicRecord->GetWorld()
+                                                 ->m_aniMgr->FindAnimationKey(m_previousAnimation))
                 );
             }
             ar->Write(buf, SERIAL_NAME_LEN);
@@ -1159,7 +1154,7 @@ b32 CWarlord::Archive(CArchiver* ar, i32 mode, u32 typeId, long obj) {
             if (world == NULL) {
                 goto fail;
             }
-            g_serialCounter++;
+            g_syncCount++;
             memset(buf, 0, sizeof(buf));
             strcpy(buf, static_cast<const char*>(m_warlordName));
             ar->Write(buf, SERIAL_NAME_LEN);
@@ -1183,7 +1178,7 @@ b32 CWarlord::Archive(CArchiver* ar, i32 mode, u32 typeId, long obj) {
             if (world == NULL) {
                 return false;
             }
-            g_serialCounter++;
+            g_syncCount++;
             ar->Read(buf, SERIAL_NAME_LEN);
             m_warlordName = buf;
 

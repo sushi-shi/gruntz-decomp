@@ -202,7 +202,7 @@ i32 CRollingBall::Idle() {
         if (g_gameReg->GetGruntMgr()->FindGruntInArea(
                 m_object->m_screenX,
                 m_object->m_screenY,
-                &m_object->m_area,
+                &m_object->m_hitRect,
                 &playerIndex,
                 &unitIndex,
                 NULL
@@ -615,7 +615,7 @@ i32 CSpotLight::Idle() {
         CGrunt* grunt = g_gameReg->GetGruntMgr()->FindGruntInArea(
             m_object->m_screenX,
             m_object->m_screenY,
-            &m_object->m_area,
+            &m_object->m_hitRect,
             &m_targetPlayerIndex,
             &m_targetUnitIndex,
             NULL
@@ -707,7 +707,7 @@ b32 CSpotLight::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             ar->Write(&m_orbitOffset.m_x, sizeof(m_orbitOffset.m_x));
             ar->Write(&m_orbitOffset.m_y, sizeof(m_orbitOffset.m_y));
             ar->Write(&m_orbitAngle, sizeof(m_orbitAngle));
-            g_serialCounter++;
+            g_syncCount++;
             {
                 i32 id = 0;
                 if (m_orbitCenterObject != NULL) {
@@ -728,12 +728,12 @@ b32 CSpotLight::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             ar->Read(&m_orbitOffset.m_x, sizeof(m_orbitOffset.m_x));
             ar->Read(&m_orbitOffset.m_y, sizeof(m_orbitOffset.m_y));
             ar->Read(&m_orbitAngle, sizeof(m_orbitAngle));
-            g_serialCounter++;
+            g_syncCount++;
             {
                 i32 id;
                 ar->Read(&id, sizeof(id));
                 m_orbitCenterObject =
-                    LookupSpriteObjectById(world->GetDynamicMgr()->m_registeredGameObjectsById, id);
+                    LookupSpriteObjectById(world->GetDynamicMgr()->m_objectsById, id);
                 if (m_orbitCenterObject == NULL && id != 0) {
                     return false;
                 }
@@ -768,17 +768,17 @@ CKitchenSlime::CKitchenSlime(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         return;
     }
-    m_object->m_extent.left = min(m_object->m_screenX, m_object->m_speedX);
+    m_object->m_moveRect.left = min(m_object->m_screenX, m_object->m_speedX);
 
     i32 right = m_object->m_speedX;
     right = max(m_object->m_screenX, right);
-    m_object->m_extent.right = right;
+    m_object->m_moveRect.right = right;
     i32 top = m_object->m_speedY;
     top = min(m_object->m_screenY, top);
-    m_object->m_extent.top = top;
+    m_object->m_moveRect.top = top;
     i32 bottom = m_object->m_speedY;
     bottom = max(m_object->m_screenY, bottom);
-    m_object->m_extent.bottom = bottom;
+    m_object->m_moveRect.bottom = bottom;
 
     CImageSet* frameSet = m_wwdObject->GetImageSet();
     if (frameSet != NULL) {
@@ -833,7 +833,7 @@ i32 CKitchenSlime::Idle() {
         CGrunt* grunt = g_gameReg->GetGruntMgr()->FindGruntInArea(
             m_object->m_screenX,
             m_object->m_screenY,
-            &m_object->m_area,
+            &m_object->m_hitRect,
             &playerIndex,
             &unitIndex,
             NULL
@@ -945,8 +945,8 @@ b32 CKitchenSlime::StartNextTile() {
         i32 tileY = tile.m_y >> TILE_SHIFT_PX;
         i32 cellFlags = g_gameReg->GetMapMgr()->CellFlagsAt(tileX, tileY);
 
-        if (tile.m_y >= m_object->m_extent.top && tile.m_x <= m_object->m_extent.right
-            && tile.m_y <= m_object->m_extent.bottom && tile.m_x >= m_object->m_extent.left
+        if (tile.m_y >= m_object->m_moveRect.top && tile.m_x <= m_object->m_moveRect.right
+            && tile.m_y <= m_object->m_moveRect.bottom && tile.m_x >= m_object->m_moveRect.left
             && !(cellFlags & BRICKZ_BLOCKED_MASK) && !(cellFlags & IDX(CELL_FLAG_SPECIAL))) {
             found = true;
         } else {
@@ -1035,18 +1035,18 @@ CPathHazard::CPathHazard(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
 
     m_waypoints[0].x = m_object->m_screenX;
     m_waypoints[0].y = m_object->m_screenY;
-    m_waypoints[1].x = (m_object->m_extent.left << TILE_SHIFT_PX) + TILE_HALF_PX;
-    m_waypoints[1].y = (m_object->m_extent.top << TILE_SHIFT_PX) + TILE_HALF_PX;
-    m_waypoints[2].x = (m_object->m_extent.right << TILE_SHIFT_PX) + TILE_HALF_PX;
-    m_waypoints[2].y = (m_object->m_extent.bottom << TILE_SHIFT_PX) + TILE_HALF_PX;
-    m_waypoints[3].x = (m_object->m_area.left << TILE_SHIFT_PX) + TILE_HALF_PX;
-    m_waypoints[3].y = (m_object->m_area.top << TILE_SHIFT_PX) + TILE_HALF_PX;
-    m_waypoints[4].x = (m_object->m_area.right << TILE_SHIFT_PX) + TILE_HALF_PX;
-    m_waypoints[4].y = (m_object->m_area.bottom << TILE_SHIFT_PX) + TILE_HALF_PX;
-    m_waypoints[5].x = (m_object->m_switchRect.left << TILE_SHIFT_PX) + TILE_HALF_PX;
-    m_waypoints[5].y = (m_object->m_switchRect.top << TILE_SHIFT_PX) + TILE_HALF_PX;
-    m_waypoints[6].x = (m_object->m_switchRect.right << TILE_SHIFT_PX) + TILE_HALF_PX;
-    m_waypoints[6].y = (m_object->m_switchRect.bottom << TILE_SHIFT_PX) + TILE_HALF_PX;
+    m_waypoints[1].x = (m_object->m_moveRect.left << TILE_SHIFT_PX) + TILE_HALF_PX;
+    m_waypoints[1].y = (m_object->m_moveRect.top << TILE_SHIFT_PX) + TILE_HALF_PX;
+    m_waypoints[2].x = (m_object->m_moveRect.right << TILE_SHIFT_PX) + TILE_HALF_PX;
+    m_waypoints[2].y = (m_object->m_moveRect.bottom << TILE_SHIFT_PX) + TILE_HALF_PX;
+    m_waypoints[3].x = (m_object->m_hitRect.left << TILE_SHIFT_PX) + TILE_HALF_PX;
+    m_waypoints[3].y = (m_object->m_hitRect.top << TILE_SHIFT_PX) + TILE_HALF_PX;
+    m_waypoints[4].x = (m_object->m_hitRect.right << TILE_SHIFT_PX) + TILE_HALF_PX;
+    m_waypoints[4].y = (m_object->m_hitRect.bottom << TILE_SHIFT_PX) + TILE_HALF_PX;
+    m_waypoints[5].x = (m_object->m_attackRect.left << TILE_SHIFT_PX) + TILE_HALF_PX;
+    m_waypoints[5].y = (m_object->m_attackRect.top << TILE_SHIFT_PX) + TILE_HALF_PX;
+    m_waypoints[6].x = (m_object->m_attackRect.right << TILE_SHIFT_PX) + TILE_HALF_PX;
+    m_waypoints[6].y = (m_object->m_attackRect.bottom << TILE_SHIFT_PX) + TILE_HALF_PX;
     m_waypoints[7].x = (m_object->m_clip.left << TILE_SHIFT_PX) + TILE_HALF_PX;
     m_waypoints[7].y = (m_object->m_clip.top << TILE_SHIFT_PX) + TILE_HALF_PX;
     m_waypoints[8].x = (m_object->m_clip.right << TILE_SHIFT_PX) + TILE_HALF_PX;
@@ -1131,7 +1131,7 @@ inline b32 CPathHazard::CheckGruntContact() {
         CGrunt* grunt = reg->GetGruntMgr()->FindGruntInArea(
             object->m_screenX,
             object->m_screenY,
-            &object->m_area,
+            &object->m_hitRect,
             &playerIndex,
             &unitIndex,
             &rect

@@ -42,7 +42,7 @@
 
 RVA(0x000f42f0, 0x15c0)
 b32 CGrunt::UpdateSmartChaser() {
-    m_defenderPx = m_lastTilePx;
+    m_defenderPx = m_tilePx;
     CGrunt* enemy = NULL;
     i32 best = INT_MAX;
     Coord lastTile = TilePx();
@@ -71,7 +71,7 @@ b32 CGrunt::UpdateSmartChaser() {
         }
     }
 
-    i32 reach = m_defenderRadius + m_reachRect.right + 1;
+    i32 reach = m_defenderRadius + m_toolAA.right + 1;
     CRect box(
         GetScreenTile().m_x - reach,
         GetScreenTile().m_y - reach,
@@ -133,7 +133,7 @@ b32 CGrunt::UpdateSmartChaser() {
                 i32 ownRank = WeaponPriority(m_activePickupType);
                 i32 enemyRank = WeaponPriority(enemy->GetActivePickupType());
                 if (ownRank <= enemyRank && static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS) {
-                    m_defenderPx = m_lastTilePx;
+                    m_defenderPx = m_tilePx;
                     i32 ownRank = WeaponPriority(m_activePickupType);
                     i32 enemyRank = WeaponPriority(enemy->GetActivePickupType());
                     if (ownRank <= enemyRank
@@ -175,7 +175,7 @@ b32 CGrunt::UpdateSmartChaser() {
         }
 
         case AISTATE_CHASE: {
-            CGrunt* target = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
             if (enemy == NULL || enemy == target) {
                 if (target != NULL) {
                     i32 ownRank = WeaponPriority(m_activePickupType);
@@ -208,7 +208,7 @@ b32 CGrunt::UpdateSmartChaser() {
                 SetDwell(DWELL_REPATH_MS);
                 break;
             }
-            CGrunt* target = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
             if (target != NULL) {
                 i32 ownRank = WeaponPriority(m_activePickupType);
                 i32 targetRank = WeaponPriority(target->GetActivePickupType());

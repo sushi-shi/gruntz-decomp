@@ -125,7 +125,7 @@ BOOL StreamVoice::Configure(i32 volumePct, i32 panPct, i32 frequencyOffsetPct, B
 
 RVA(0x00137590, 0x18)
 u32 StreamVoice::GetDurationMs() {
-    return m_feeder.m_windowLength * MILLIS_PER_SECOND / m_sampleRate;
+    return m_feeder.m_windowLength * MILLIS_PER_SECOND / m_bytesPerSecond;
 }
 
 RVA(0x001375b0, 0x77)

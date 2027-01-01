@@ -51,7 +51,7 @@ b32 CGrunt::UpdatePostGuard() {
                     TryAttackRememberedTarget(1);
                 }
             } else {
-                CGrunt* enemy = m_triggerMgr->GetClosestEnemyGrunt(this);
+                CGrunt* enemy = m_gruntMgr->GetClosestEnemyGrunt(this);
                 if (enemy != NULL && m_inCombat == false && m_stamina >= STAMINA_FULL
                     && IsPtInToolAA(
                         enemy->GetSpriteObject()->m_screenX,

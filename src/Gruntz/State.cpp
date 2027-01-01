@@ -69,9 +69,9 @@ b32 CState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
         if (imageResources == NULL) {
             return false;
         }
-        g_resourceInstallActive = true;
+        g_imagesInSystemMemory = true;
         m_world->GetImageRegistry()->LoadImageSetsFromTree(imageResources, "GAME", "_");
-        g_resourceInstallActive = false;
+        g_imagesInSystemMemory = false;
     }
     if (!m_world->GetSoundMgr()->HasWithPrefix("GAME")) {
         CRezDir* soundResources = m_resourceArchive->GetDirFromPath("GAME_SOUNDZ");
@@ -251,7 +251,7 @@ b32 CState::CircleFadeOut(
     }
 
     CFaderLightInit config;
-    config.m_clearMode = true;
+    config.m_clearToBlack = true;
     config.m_center.x = centerX;
     config.m_center.y = centerY;
     config.m_targetSurface = surface;
@@ -304,7 +304,7 @@ b32 CState::CircleFadeIn(i32 centerX, i32 centerY, unsigned long durationMs, uns
     }
 
     CFaderLightInit config;
-    config.m_clearMode = false;
+    config.m_clearToBlack = false;
     config.m_center.x = centerX;
     config.m_center.y = centerY;
     config.m_targetSurface = targetSurface;
@@ -369,7 +369,7 @@ b32 CState::DissolveFade(i32 intensityPercent, unsigned long durationMs, unsigne
 
     CFaderSineInit config;
     config.m_clearToBlack = false;
-    config.m_intensityPercent = intensityPercent;
+    config.m_bandPercent = intensityPercent;
     config.m_targetSurface = targetSurface;
     config.m_sourceSurface = sourceSurface;
     CFader* fader = faderMgr->Add(FADER_TYPE_SINE, &config);
@@ -419,7 +419,7 @@ b32 CState::DissolveFadeIn(
 
     CFaderSineInit config;
     config.m_clearToBlack = false;
-    config.m_intensityPercent = intensityPercent;
+    config.m_bandPercent = intensityPercent;
     config.m_targetSurface = targetSurface;
     config.m_sourceSurface = sourceSurface;
     CFader* fader = faderMgr->Add(FADER_TYPE_SINE, &config);
@@ -455,7 +455,7 @@ b32 CState::DissolveFadeOut(i32 intensityPercent, unsigned long durationMs, unsi
 
     CFaderSineInit config;
     config.m_clearToBlack = true;
-    config.m_intensityPercent = intensityPercent;
+    config.m_bandPercent = intensityPercent;
     config.m_targetSurface = surface;
     config.m_sourceSurface = NULL;
     CFader* fader = faderMgr->Add(FADER_TYPE_SINE, &config);

@@ -28,7 +28,7 @@ public:
     i32 Idle();
 
     GruntIdentity m_gruntIdentity;
-    PickupType m_lastLayer;
+    PickupType m_toyType;
 };
 
 #endif // GRUNTZ_CGRUNTTOYSPRITE_H

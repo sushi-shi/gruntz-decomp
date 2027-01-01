@@ -28,7 +28,7 @@ b32 CCompConAI::UpdateBrickzGrunt(CGrunt* unit) {
             Coord* goal = unit->GetTailCoord();
             i32 col = goal->m_x;
             i32 row = goal->m_y;
-            CMapMgr* grid = m_tileGrid;
+            CMapMgr* grid = m_mapMgr;
             i32 flags = grid->CellFlagsAt(col, row);
             if ((flags & IDX(CELL_FLAG_GAUNTLET_BRICK))
                 && grid->CellAtUnchecked(col, row).m_typeCode == TILEKIND_GAUNTLET_BRICK_C) {
@@ -44,12 +44,12 @@ b32 CCompConAI::UpdateBrickzGrunt(CGrunt* unit) {
                 unit->GetScreenTile().m_x + 5,
                 tileY + 5
             );
-            CRect map(0, 0, m_tileGrid->GetWidth(), m_tileGrid->GetHeight());
+            CRect map(0, 0, m_mapMgr->GetWidth(), m_mapMgr->GetHeight());
             RECT search;
             if (IntersectRect(&search, &box, &map)) {
                 u32 attempts = 0;
                 for (i32 row = search.top; row < search.bottom; row++) {
-                    BrickzCell* cell = &m_tileGrid->CellAtUnchecked(search.left, row);
+                    BrickzCell* cell = &m_mapMgr->CellAtUnchecked(search.left, row);
                     if (attempts > 4) {
                         break;
                     }
@@ -66,7 +66,7 @@ b32 CCompConAI::UpdateBrickzGrunt(CGrunt* unit) {
                                         0,
                                         0
                                     )) {
-                                    m_tileGrid->Clip(NULL);
+                                    m_mapMgr->Clip(NULL);
                                     return true;
                                 }
                                 attempts++;
@@ -81,7 +81,7 @@ b32 CCompConAI::UpdateBrickzGrunt(CGrunt* unit) {
                                         0,
                                         0
                                     )) {
-                                    m_tileGrid->Clip(NULL);
+                                    m_mapMgr->Clip(NULL);
                                     return true;
                                 }
                                 attempts++;
@@ -91,7 +91,7 @@ b32 CCompConAI::UpdateBrickzGrunt(CGrunt* unit) {
                     }
                 }
             }
-            m_tileGrid->Clip(NULL);
+            m_mapMgr->Clip(NULL);
             if (GetAttackWaypointCount() != 0) {
                 Coord* waypoint = GetAttackWaypoint(rand() % GetAttackWaypointCount());
                 unit->MoveToTile(waypoint->m_x, waypoint->m_y, 0, BATTLEZ_BLOCKED_TERRAIN, 0, 0);

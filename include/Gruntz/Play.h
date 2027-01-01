@@ -379,7 +379,7 @@ public:
 
     CPtrArray m_startMarkers;
 
-    POINT m_anchors[4];
+    POINT m_warpStonePositions[4];
 
     CPtrArray m_placedObjectCells[4];
     CLevelTimer* m_levelTimer;
@@ -409,7 +409,7 @@ public:
     CTimer m_defeatCountdownTimer;
     b32 m_defeatCountdownActive;
     i32 m_scrollEdgeActive;
-    i32 m_scrollEdgeLock;
+    i32 m_scrollKeysHeld;
     i32 m_loadingBarStep;
 
     CImage *m_loadingBarFill, *m_loadingBarEnd, *m_loadingBarStart;
@@ -432,7 +432,7 @@ public:
     b32 m_cursorTargetValid;
     i32 m_lastScrollTimeX;
     i32 m_lastScrollTimeY;
-    i32 m_stepCountdown;
+    i32 m_redrawFrames;
     i32 m_focusPlayerIndex;
     CMidi* m_savedMusicSequence;
 
@@ -463,7 +463,7 @@ GZ_ENUM_CONST_BEGIN(SecretLevel)
     SECRET_LEVEL_OFFSET = 100
 GZ_ENUM_CONST_END(SecretLevel)
 
-extern b32 g_levelBias100;
+extern b32 g_isSecretLevel;
 
 void ScreenPos_Shake(
     unsigned long durationMs,
@@ -504,7 +504,7 @@ inline CPlay::CPlay() {
     m_cursorUsesPlayerTint = false;
     m_defeatCountdownActive = false;
     m_introMusicComplete = true;
-    m_stepCountdown = 0;
+    m_redrawFrames = 0;
     m_savedMusicSequence = NULL;
     m_selectionDragActive = false;
     m_statusBarDragActive = false;

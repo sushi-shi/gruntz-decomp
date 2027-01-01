@@ -20,7 +20,7 @@ typedef enum StartUpStringId {
 RVA(0x0001f9b0, 0x2d2)
 b32 StartUpPrompt(HWND hWnd) {
     if (CD_ExistGame()) {
-        g_cdPromptResult = false;
+        g_spawnMode = false;
         return true;
     }
 
@@ -37,10 +37,10 @@ b32 StartUpPrompt(HWND hWnd) {
     char szCaption[64];
 
     if (!ExistFile(strPath)) {
-        g_cdPromptResult = false;
+        g_spawnMode = false;
         for (;;) {
             strcpy(szText, "Please insert the game CD-ROM into the drive.");
-            if (!LoadStringA(g_appResHandle, IDS_GAME_TITLE, szCaption, 62)) {
+            if (!LoadStringA(g_hInstance, IDS_GAME_TITLE, szCaption, 62)) {
                 strcpy(szCaption, "Gruntz");
             }
             if (MessageBoxA(hWnd, szText, szCaption, MB_OKCANCEL | MB_ICONEXCLAMATION) != IDOK) {
@@ -56,14 +56,14 @@ b32 StartUpPrompt(HWND hWnd) {
             }
         }
     } else {
-        if (!LoadStringA(g_appResHandle, IDS_RUN_IN_SPAWN_MODE, szText, 124)) {
+        if (!LoadStringA(g_hInstance, IDS_RUN_IN_SPAWN_MODE, szText, 124)) {
             strcpy(szText, "Gruntz CD-ROM not found. Run in Spawn Mode?");
         }
-        if (!LoadStringA(g_appResHandle, IDS_GAME_TITLE, szCaption, 62)) {
+        if (!LoadStringA(g_hInstance, IDS_GAME_TITLE, szCaption, 62)) {
             strcpy(szCaption, "Gruntz");
         }
         if (MessageBoxA(hWnd, szText, szCaption, MB_YESNO | MB_ICONEXCLAMATION) == IDYES) {
-            g_cdPromptResult = true;
+            g_spawnMode = true;
             return true;
         }
     }

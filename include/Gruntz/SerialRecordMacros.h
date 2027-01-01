@@ -6,10 +6,9 @@
 #define SERIALREF(field)                                                                           \
     do {                                                                                           \
         i32 id;                                                                                    \
-        ++g_serialCounter;                                                                         \
+        ++g_syncCount;                                                                             \
         ar->Read(&id, sizeof(id));                                                                 \
-        CSprite* r =                                                                               \
-            LookupSpriteObjectById(dir->GetDynamicMgr()->m_registeredGameObjectsById, id);         \
+        CSprite* r = LookupSpriteObjectById(dir->GetDynamicMgr()->m_objectsById, id);              \
         (field) = r;                                                                               \
         if (r == NULL && id != 0) {                                                                \
             return 0;                                                                              \
@@ -18,7 +17,7 @@
 
 #define READCSTR(field)                                                                            \
     do {                                                                                           \
-        ++g_serialCounter;                                                                         \
+        ++g_syncCount;                                                                             \
         ar->Read(buf, SERIAL_NAME_LEN);                                                            \
         (field) = buf;                                                                             \
     } while (0)

@@ -121,13 +121,13 @@ public:
     }
 
     b32 HasMoveRect() const {
-        return m_extent.left != COORD_UNSET;
+        return m_moveRect.left != COORD_UNSET;
     }
     b32 HasHitRect() const {
-        return m_area.left != COORD_UNSET;
+        return m_hitRect.left != COORD_UNSET;
     }
     b32 HasAttackRect() const {
-        return m_switchRect.left != COORD_UNSET;
+        return m_attackRect.left != COORD_UNSET;
     }
 
     i32 HasFlags(WwdGameObjectFlags flags) const {
@@ -140,14 +140,14 @@ public:
         return static_cast<i32>(target->m_objectType) & IDX(m_attackTypeMask);
     }
     i32 BumpBits(CDynamic* target) const {
-        return static_cast<i32>(target->m_objectType) & IDX(m_collMask);
+        return static_cast<i32>(target->m_objectType) & IDX(m_bumpTypeMask);
     }
     RECT& MoveRectAt(const i32& x, const i32& y, RECT& bounds) const {
-        i32 left = m_extent.left + x;
+        i32 left = m_moveRect.left + x;
         i32 top = y;
-        top += m_extent.top;
-        i32 right = x + m_extent.right;
-        i32 bottom = m_extent.bottom + y;
+        top += m_moveRect.top;
+        i32 right = x + m_moveRect.right;
+        i32 bottom = m_moveRect.bottom + y;
         bounds.left = left;
         bounds.top = top;
         bounds.right = right;
@@ -157,10 +157,10 @@ public:
 
     b32 MoveRectsOverlapAt(const i32& x, const i32& y, CDynamic* b, RECT& bounds) const {
         const RECT& aBounds = MoveRectAt(x, y, bounds);
-        i32 bLeft = b->m_screenX + b->m_extent.left;
-        i32 bTop = b->m_extent.top + b->m_screenY;
-        i32 bBottom = b->m_screenY + b->m_extent.bottom;
-        i32 bRight = b->m_screenX + b->m_extent.right;
+        i32 bLeft = b->m_screenX + b->m_moveRect.left;
+        i32 bTop = b->m_moveRect.top + b->m_screenY;
+        i32 bBottom = b->m_screenY + b->m_moveRect.bottom;
+        i32 bRight = b->m_screenX + b->m_moveRect.right;
         return aBounds.left <= bRight && aBounds.right >= bLeft && aBounds.top <= bBottom
                && aBounds.bottom >= bTop;
     }
@@ -224,9 +224,9 @@ public:
     WwdObjectType m_hitTypeFlags;
     WwdObjectType m_attackTypeMask;
 
-    GZ_ENUM_STORAGE(WwdObjectType, u32) m_collMask;
-    i32 m_strideX;
-    i32 m_strideY;
+    GZ_ENUM_STORAGE(WwdObjectType, u32) m_bumpTypeMask;
+    i32 m_moveResX;
+    i32 m_moveResY;
     i32 m_reserved100;
     i32 m_spawnX;
     i32 m_spawnY;
@@ -257,11 +257,11 @@ public:
     i32 m_direction;
     i32 m_faceDirection;
 
-    RECT m_extent;
+    RECT m_moveRect;
 
-    RECT m_area;
+    RECT m_hitRect;
 
-    RECT m_switchRect;
+    RECT m_attackRect;
 
     i32 m_speedX;
     i32 m_speedY;

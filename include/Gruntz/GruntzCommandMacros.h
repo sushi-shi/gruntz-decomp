@@ -31,14 +31,14 @@ GZ_ENUM_CONST_END(UnhandledCommandId)
         if (!FindPlayState()) {                                                                    \
             return false;                                                                          \
         }                                                                                          \
-        CGrunt* selected = m_triggerMgr->SoleSelectedGrunt();                                      \
+        CGrunt* selected = m_gruntMgr->SoleSelectedGrunt();                                        \
         if (!selected) {                                                                           \
             return false;                                                                          \
         }                                                                                          \
         if (selected->GetPlayerIndex() != g_curPlayer) {                                           \
             return false;                                                                          \
         }                                                                                          \
-        if (!m_triggerMgr->GivePickup(                                                             \
+        if (!m_gruntMgr->GivePickup(                                                               \
                 selected->GetPlayerIndex(),                                                        \
                 selected->GetUnitIndex(),                                                          \
                 powerup,                                                                           \
@@ -59,7 +59,7 @@ GZ_ENUM_CONST_END(UnhandledCommandId)
         if (!FindPlayState()) {                                                                    \
             return false;                                                                          \
         }                                                                                          \
-        CGrunt* selected = m_triggerMgr->SoleSelectedGrunt();                                      \
+        CGrunt* selected = m_gruntMgr->SoleSelectedGrunt();                                        \
         if (!selected) {                                                                           \
             return false;                                                                          \
         }                                                                                          \

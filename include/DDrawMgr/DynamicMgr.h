@@ -114,7 +114,7 @@ public:
 
     CDynamic* Find(i32 id, const char* key);
     BOOL LookupRegisteredObject(i32 objectId, CDynamic*& object) {
-        return MapLookupById(m_registeredGameObjectsById, objectId, object);
+        return MapLookupById(m_objectsById, objectId, object);
     }
 
     CDynamic* FindByObjectId(i32 objectId);
@@ -141,8 +141,8 @@ public:
     inline CDynamic* GetNextObject();
     CDynamic* GetNextObject(POSITION& pos);
     CDynamic* HeadChild() const;
-    CMapPtrToPtr m_activeGameObjectsById;
-    CMapPtrToPtr m_registeredGameObjectsById;
+    CMapPtrToPtr m_activeObjectsById;
+    CMapPtrToPtr m_objectsById;
 
     POSITION m_walkCursor;
 

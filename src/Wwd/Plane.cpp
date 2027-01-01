@@ -78,8 +78,8 @@ b32 CPlane::Read(const WwdPlaneHeader* pd, const char* blockBase, LevelCoordRect
     }
 
     m_flags = IDX(pd->m_flags);
-    m_movementXPercent = pd->m_movementXPercent;
-    m_movementYPercent = pd->m_movementYPercent;
+    m_movementXPercent = pd->m_xPercent;
+    m_movementYPercent = pd->m_yPercent;
     m_scrollCenterX = 0;
     m_scrollCenterY = 0;
     m_zCoord = -999999;
@@ -610,22 +610,22 @@ i32 CPlane::ReadObjectRecord(const PlaneObjectRecord* record) {
     obj->m_damage = *fields++;
     obj->m_smarts = *fields++;
     obj->m_health = *fields++;
-    SET_RECT_COMPONENTS(obj->m_extent, *fields++, *fields++, *fields++, *fields++);
-    SET_RECT_COMPONENTS(obj->m_area, *fields++, *fields++, *fields++, *fields++);
-    SET_RECT_COMPONENTS(obj->m_switchRect, *fields++, *fields++, *fields++, *fields++);
+    SET_RECT_COMPONENTS(obj->m_moveRect, *fields++, *fields++, *fields++, *fields++);
+    SET_RECT_COMPONENTS(obj->m_hitRect, *fields++, *fields++, *fields++, *fields++);
+    SET_RECT_COMPONENTS(obj->m_attackRect, *fields++, *fields++, *fields++, *fields++);
     SET_RECT_COMPONENTS(obj->m_clip, *fields++, *fields++, *fields++, *fields++);
 
-    if (obj->m_area.left == 0 && obj->m_area.right == 0) {
-        obj->m_area.left = COORD_UNSET;
+    if (obj->m_hitRect.left == 0 && obj->m_hitRect.right == 0) {
+        obj->m_hitRect.left = COORD_UNSET;
     }
-    if (obj->m_extent.left == 0 && obj->m_extent.right == 0) {
-        obj->m_extent.left = COORD_UNSET;
+    if (obj->m_moveRect.left == 0 && obj->m_moveRect.right == 0) {
+        obj->m_moveRect.left = COORD_UNSET;
     }
     if (obj->m_clip.left == 0 && obj->m_clip.right == 0) {
         obj->m_clip.left = COORD_UNSET;
     }
-    if (obj->m_switchRect.left == 0 && obj->m_switchRect.right == 0) {
-        obj->m_switchRect.left = COORD_UNSET;
+    if (obj->m_attackRect.left == 0 && obj->m_attackRect.right == 0) {
+        obj->m_attackRect.left = COORD_UNSET;
     }
 
     SET_RECT_COMPONENTS(logicRecord->m_userRect1, *fields++, *fields++, *fields++, *fields++);
@@ -660,11 +660,11 @@ i32 CPlane::ReadObjectRecord(const PlaneObjectRecord* record) {
     obj->SetHitTypeFlags(static_cast<WwdObjectType>(*fields++));
 
     if (static_cast<u32>(*fields) > 0) {
-        obj->m_strideX = *fields;
+        obj->m_moveResX = *fields;
     }
     fields++;
     if (static_cast<u32>(*fields) > 0) {
-        obj->m_strideY = *fields;
+        obj->m_moveResY = *fields;
     }
 
     m_spatialMgr->ParkObject(obj);

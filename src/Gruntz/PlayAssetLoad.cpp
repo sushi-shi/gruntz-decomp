@@ -121,7 +121,7 @@ i32 CPlay::LoadLevelTiles(i32 force) {
 
     (static_cast<CImageSetMgr*>(self->m_world->GetImageRegistry()))->RemoveWithPrefix("ACTION", "");
     (static_cast<CImageSetMgr*>(self->m_world->GetImageRegistry()))->RemoveWithPrefix("BACK", "");
-    g_resourceInstallActive = false;
+    g_imagesInSystemMemory = false;
 
     CRezDir* tiles = (self->m_levelResources)->GetDirFromPath("TILEZ");
     if (!tiles) {
@@ -158,16 +158,16 @@ i32 CPlay::LoadLevelAnis(i32 force) {
         return 0;
     }
     if (force == 0) {
-        if (m_world->m_animRegistry->HasWithPrefix("LEVEL") != 0) {
+        if (m_world->m_aniMgr->HasWithPrefix("LEVEL") != 0) {
             return 1;
         }
     }
-    m_world->m_animRegistry->RemoveWithPrefix("LEVEL", "_");
+    m_world->m_aniMgr->RemoveWithPrefix("LEVEL", "_");
     CRezDir* e = m_levelResources->GetDirFromPath("ANIZ");
     if (e == NULL) {
         return 0;
     }
-    m_world->m_animRegistry->LoadFromTree(static_cast<CRezDir*>(e), "LEVEL", "_");
+    m_world->m_aniMgr->LoadFromTree(static_cast<CRezDir*>(e), "LEVEL", "_");
     return 1;
 }
 
@@ -184,14 +184,14 @@ i32 CPlay::LoadLevelImages(i32 force) {
     }
 
     (static_cast<CImageSetMgr*>(self->m_world->GetImageRegistry()))->RemoveWithPrefix("LEVEL", "_");
-    g_resourceInstallActive = false;
+    g_imagesInSystemMemory = false;
 
     CRezDir* images = (self->m_levelResources)->GetDirFromPath("IMAGEZ");
     if (!images) {
         return 0;
     }
     self->m_world->GetImageRegistry()->LoadImageSetsFromTree(images, "LEVEL", "_");
-    g_resourceInstallActive = false;
+    g_imagesInSystemMemory = false;
     return 1;
 }
 
@@ -205,13 +205,13 @@ i32 CPlay::LoadGameImages(i32 force) {
         return 1;
     }
 
-    g_resourceInstallActive = true;
+    g_imagesInSystemMemory = true;
     CRezDir* images = (self->m_gameResources)->GetDirFromPath("IMAGEZ");
     if (!images) {
         return 0;
     }
     self->m_world->GetImageRegistry()->LoadImageSetsFromTree(images, "GAME", "_");
-    g_resourceInstallActive = false;
+    g_imagesInSystemMemory = false;
     return 1;
 }
 
@@ -345,7 +345,7 @@ i32 CPlay::LoadWorld(i32 unused) {
     } else {
         CString key;
         i32 sel = m_levelIndex;
-        if (g_levelBias100 != false) {
+        if (g_isSecretLevel != false) {
             sel += 0x64;
         }
         if (sel > 0x24 && sel <= 0x28) {
@@ -646,7 +646,7 @@ i32 CState::SetAssetGroupLoaded(
                 CopyRect(&r2, &r);
                 DrawTextToFrontSurface(g_gameReg->World(), &cs, &r2, 0x82, 1, 0xff, 0xff, 0, 1);
             }
-            g_resourceInstallActive = true;
+            g_imagesInSystemMemory = true;
             CRezDir* tree = m_gruntResources->GetDirFromPath("IMAGEZ_" + resourceGroup);
             if (tree == NULL) {
                 result = 0;
@@ -654,7 +654,7 @@ i32 CState::SetAssetGroupLoaded(
             }
             m_world->GetImageRegistry()
                 ->LoadImageSetsFromTree(tree, "GRUNTZ_" + resourceGroup, "_");
-            g_resourceInstallActive = false;
+            g_imagesInSystemMemory = false;
             if (multiplayerSession != NULL) {
                 multiplayerSession->SendKeepAliveMessage();
             }
@@ -767,7 +767,7 @@ i32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
     if (!self->m_world) {
         return 0;
     }
-    g_resourceInstallActive = true;
+    g_imagesInSystemMemory = true;
     if (!(static_cast<CImageSetMgr*>(self->m_world->GetImageRegistry()))
              ->HasWithPrefix("GRUNTZ_NORMALGRUNT")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("IMAGEZ_NORMALGRUNT");
@@ -845,7 +845,7 @@ i32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
             multiplayerSession->SendKeepAliveMessage();
         }
     }
-    g_resourceInstallActive = false;
+    g_imagesInSystemMemory = false;
     return 1;
 }
 

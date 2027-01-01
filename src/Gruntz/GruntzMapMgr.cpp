@@ -39,13 +39,13 @@
 // @early-stop
 RVA(0x000810f0, 0xa80)
 i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
-    m_attrMgr = g_gameReg->m_world;
-    CPlane* grid = m_attrMgr->m_level->m_mainPlane;
+    m_world = g_gameReg->m_world;
+    CPlane* grid = m_world->m_level->m_mainPlane;
     if (grid == NULL) {
         return 0;
     }
     CMapMgr::Init(width, height, NULL);
-    m_reserved90 = 0;
+    m_unusedSaved = 0;
 
     i32 totalWeight = g_buteMgr.GetInt("Brickz", "Brown");
     i32 brownThreshold = totalWeight;
@@ -205,9 +205,9 @@ i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
         }
     }
 
-    CDynamicMgr* childGroup = g_gameReg->m_world->m_childGroup;
+    CDynamicMgr* childGroup = g_gameReg->m_world->m_dynamicMgr;
     for (CDynamic* obj = childGroup->GetFirstObject(); obj != NULL;
-         obj = g_gameReg->m_world->m_childGroup->GetNextObject()) {
+         obj = g_gameReg->m_world->m_dynamicMgr->GetNextObject()) {
 
         if (obj->m_logicRecord->m_dispatch == &ExitTrigger) {
             i32 tileX = obj->m_screenX / TILE_SIZE_PX;
@@ -215,12 +215,12 @@ i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
             for (i32 xo = -1; xo < 2; xo++) {
                 i32 cx = tileX + xo;
                 for (i32 yo = -1; yo < 2; yo++) {
-                    m_arr.Add(g_coordPool.PopCopy(Coord(cx, tileY + yo)));
+                    m_exitCells.Add(g_coordPool.PopCopy(Coord(cx, tileY + yo)));
                 }
             }
 
-            for (i32 k = 0; k < m_arr.GetSize(); k++) {
-                Coord* elem = static_cast<Coord*>(m_arr[k]);
+            for (i32 k = 0; k < m_exitCells.GetSize(); k++) {
+                Coord* elem = static_cast<Coord*>(m_exitCells[k]);
                 if (elem != NULL && static_cast<u32>(elem->m_x) < m_width
                     && static_cast<u32>(elem->m_y) < m_height) {
                     m_cellPool[elem->m_y * m_width + elem->m_x].m_flags = IDX(CELL_FLAG_EXIT_AREA);
@@ -229,7 +229,7 @@ i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
                     g_coordPool.Push(elem);
                 }
             }
-            m_arr.RemoveAll();
+            m_exitCells.RemoveAll();
         }
     }
 
@@ -409,24 +409,24 @@ b32 CGruntzMapMgr::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     }
     switch (mode) {
         case SERIAL_LOAD: {
-            ar->Read(&m_reserved90, sizeof(m_reserved90));
+            ar->Read(&m_unusedSaved, sizeof(m_unusedSaved));
             u32 count;
             ar->Read(&count, sizeof(count));
             RecycleCells();
-            m_arr.SetSize(count, -1);
+            m_exitCells.SetSize(count, -1);
             for (u32 i = 0; i < count; i++) {
                 Coord* elem = g_coordPool.Pop();
                 ar->Read(elem, sizeof(Coord));
-                m_arr.SetAt(i, elem);
+                m_exitCells.SetAt(i, elem);
             }
             break;
         }
         case SERIAL_SAVE: {
-            ar->Write(&m_reserved90, sizeof(m_reserved90));
-            u32 count = m_arr.GetSize();
+            ar->Write(&m_unusedSaved, sizeof(m_unusedSaved));
+            u32 count = m_exitCells.GetSize();
             ar->Write(&count, sizeof(count));
             for (u32 i = 0; i < count; i++) {
-                Coord* elem = static_cast<Coord*>(m_arr.GetAt(i));
+                Coord* elem = static_cast<Coord*>(m_exitCells.GetAt(i));
                 if (elem == NULL) {
                     return false;
                 }

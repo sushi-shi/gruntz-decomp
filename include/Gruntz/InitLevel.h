@@ -79,6 +79,6 @@ public:
 };
 
 extern CInitLevel g_initLevel;
-extern CInitLevel* g_pAreaMgr;
+extern CInitLevel* g_pInitLevel;
 
 #endif // SRC_GRUNTZ_INITLEVEL_H

@@ -40,7 +40,7 @@
 
 RVA(0x000f7d90, 0x171)
 b32 CGrunt::UpdateToyThief() {
-    m_defenderPx = m_lastTilePx;
+    m_defenderPx = m_tilePx;
     if (m_carriedToyType == PICKUP_NONE) {
         m_aiType = AI_POSTGUARD;
         m_aiState = AISTATE_SEEK;
@@ -48,7 +48,7 @@ b32 CGrunt::UpdateToyThief() {
         return true;
     }
 
-    CGrunt* enemy = m_triggerMgr->GetClosestEnemyGrunt(this);
+    CGrunt* enemy = m_gruntMgr->GetClosestEnemyGrunt(this);
     if (enemy == NULL || enemy->IsEntranceCommitted() == false) {
         return true;
     }
@@ -65,12 +65,12 @@ b32 CGrunt::UpdateToyThief() {
             Coord targetTile = ScreenTile(enemy);
             MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetBlockedMask(), 1, 0);
             ResetDwell();
-            if (m_blockedVoicePending != false) {
+            if (m_enemyDetectVoicePending != false) {
                 PlayVoiceInView(VOICE_ENEMYDETECT);
-                m_blockedVoicePending = false;
+                m_enemyDetectVoicePending = false;
             }
         } else {
-            m_blockedVoicePending = false;
+            m_enemyDetectVoicePending = false;
         }
     }
     return true;

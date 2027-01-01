@@ -10,7 +10,7 @@ static inline Coord ScreenPosition(CDynamic* object) {
 }
 
 static inline RECT AttackTileNeighborhood(CGrunt* grunt) {
-    i32 halfBox = grunt->GetDefenderRadius() + grunt->m_reachRect.right + 1;
+    i32 halfBox = grunt->GetDefenderRadius() + grunt->m_toolAA.right + 1;
     CDynamic* object = grunt->GetSpriteObject();
     RECT box;
     box.top = (ScreenPos(object).m_y >> TILE_SHIFT_PX) - halfBox;

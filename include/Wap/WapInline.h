@@ -251,7 +251,7 @@ inline CTransientImage* CTransientDrawList::AddImage(i32 x, i32 y, CImage* image
 
 RVA(0x00157480, 0x1e)
 inline b32 CPageMgr::IsValid() {
-    return m_backBuffer != NULL && m_overlayBuffer != NULL && m_frontSurface != NULL;
+    return m_backPage != NULL && m_overlayPage != NULL && m_frontPage != NULL;
 }
 
 RVA(0x001574a0, 0x6)
@@ -260,9 +260,9 @@ inline unsigned long CPageMgr::GetType() {
 }
 
 inline CPageMgr::CPageMgr(CWap* owner) : CWapObj(owner, 0, 0) {
-    m_frontSurface = NULL;
-    m_backBuffer = NULL;
-    m_overlayBuffer = NULL;
+    m_frontPage = NULL;
+    m_backPage = NULL;
+    m_overlayPage = NULL;
 }
 
 RVA(0x001574d0, 0x5b)

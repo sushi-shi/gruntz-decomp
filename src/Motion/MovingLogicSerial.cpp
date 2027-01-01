@@ -36,9 +36,9 @@ ostream& WriteCurve(ostream& accum, const CMotionMgr& c) {
     accum << c.m_step.m_y;
     accum << c.m_step.m_z;
     accum << c.m_stepDisabled;
-    accum << c.m_reservedc0.m_x;
-    accum << c.m_reservedc0.m_y;
-    accum << c.m_reservedc0.m_z;
+    accum << c.m_reservedVector.m_x;
+    accum << c.m_reservedVector.m_y;
+    accum << c.m_reservedVector.m_z;
     accum << c.m_maxStep.m_x;
     accum << c.m_maxStep.m_y;
     accum << c.m_maxStep.m_z;
@@ -71,9 +71,9 @@ istream& ReadCurve(istream& accum, CMotionMgr& c) {
     accum >> c.m_step.m_y;
     accum >> c.m_step.m_z;
     accum >> c.m_stepDisabled;
-    accum >> c.m_reservedc0.m_x;
-    accum >> c.m_reservedc0.m_y;
-    accum >> c.m_reservedc0.m_z;
+    accum >> c.m_reservedVector.m_x;
+    accum >> c.m_reservedVector.m_y;
+    accum >> c.m_reservedVector.m_z;
     accum >> c.m_maxStep.m_x;
     accum >> c.m_maxStep.m_y;
     accum >> c.m_maxStep.m_z;

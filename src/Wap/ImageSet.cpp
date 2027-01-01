@@ -259,7 +259,7 @@ i32 CImageSet::SetAllShadeTables(CShadeTable* shadeTable) {
     for (i32 i = m_minIndex; i <= m_maxIndex; i++) {
         CImage* frame = GetAt(i);
         if (frame && frame->GetShadeBlitter()) {
-            frame->GetShadeBlitter()->m_palDescr = shadeTable;
+            frame->GetShadeBlitter()->m_shadeTable = shadeTable;
             count++;
         }
     }
@@ -278,7 +278,7 @@ ShadeMode CImageSet::GetFirstFrameShadeMode() {
     if (fmt == NULL) {
         return SHADE_COPY;
     }
-    return fmt->m_drawType;
+    return fmt->m_shadeMode;
 }
 
 // @dead-code

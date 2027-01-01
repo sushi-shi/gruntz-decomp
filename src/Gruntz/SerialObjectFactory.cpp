@@ -86,7 +86,7 @@
 #include <string.h>
 
 DATA(0x00229930)
-i32 g_saveBuf[0x24];
+i32 g_saveGameInfo[0x24];
 
 RVA(0x0000d170, 0x74)
 b32 Archive_Save(CGruntzMgr* mgr, const char* path) {
@@ -99,9 +99,9 @@ b32 Archive_Save(CGruntzMgr* mgr, const char* path) {
     if (strlen(path) == 0) {
         return false;
     }
-    g_serialCounter = 0;
-    memset(g_saveBuf, 0, sizeof(g_saveBuf));
-    g_saveBuf[0] = 1;
+    g_syncCount = 0;
+    memset(g_saveGameInfo, 0, sizeof(g_saveGameInfo));
+    g_saveGameInfo[0] = 1;
     if (mgr->World() == NULL) {
         return false;
     }
@@ -121,8 +121,8 @@ b32 Archive_Load(CGruntzMgr* mgr, const char* path) {
     if (strlen(path) == 0) {
         return false;
     }
-    g_serialCounter = 0;
-    memset(g_saveBuf, 0, sizeof(g_saveBuf));
+    g_syncCount = 0;
+    memset(g_saveGameInfo, 0, sizeof(g_saveGameInfo));
     if (mgr->World() == NULL) {
         return false;
     }
@@ -146,10 +146,10 @@ b32 __cdecl GameSerializationCallback(
 
     switch (mode) {
         case SERIAL_SNAPSHOT_BEGIN:
-            archive->Write(g_saveBuf, sizeof(g_saveBuf));
+            archive->Write(g_saveGameInfo, sizeof(g_saveGameInfo));
             break;
         case SERIAL_RESTORE_BEGIN:
-            archive->Read(g_saveBuf, sizeof(g_saveBuf));
+            archive->Read(g_saveGameInfo, sizeof(g_saveGameInfo));
             break;
         case SERIAL_CREATE: {
             CUserLogic** result = static_cast<CUserLogic**>(payload);
@@ -510,7 +510,7 @@ RVA_COMPGEN(0x000135a0, 0x44, ??1CVoiceTrigger@@UAE@XZ)
 DATA(0x00229a50)
 char g_syncErrMsgBuf[0x80];
 DATA(0x00229ad0)
-i32 g_serialCounter;
+i32 g_syncCount;
 
 GZ_ENUM_CONST_BEGIN(SerialSyncMarker)
     SERIAL_SYNC_MARKER_BASE = 0x1234666
@@ -521,12 +521,12 @@ GZ_ENUM_CONST_END(SerialSyncMarker)
 RVA(0x00013610, 0x8c)
 b32 SerializeSyncMarker(CArchiver* ar, i32 mode, const char* file, i32 line) {
     if (mode == SERIAL_SAVE) {
-        i32 marker = g_serialCounter + SERIAL_SYNC_MARKER_BASE;
+        i32 marker = g_syncCount + SERIAL_SYNC_MARKER_BASE;
         ar->Write(&marker, sizeof(marker));
     } else if (mode == SERIAL_LOAD) {
         i32 marker;
         ar->Read(&marker, sizeof(marker));
-        if (marker != g_serialCounter + SERIAL_SYNC_MARKER_BASE) {
+        if (marker != g_syncCount + SERIAL_SYNC_MARKER_BASE) {
             wsprintfA(g_syncErrMsgBuf, "save/load out of sync at %s, %d", file, line);
             g_gameReg->DisplayMessage(g_syncErrMsgBuf);
             return false;

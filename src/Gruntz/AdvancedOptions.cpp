@@ -34,7 +34,7 @@ BOOL CALLBACK Mgr_AdvancedDlg(HWND hWnd, UINT message, WPARAM wParam, LPARAM lPa
             InitDialog(hWnd, &s_registryHelper);
 
             {
-                HICON hIcon = LoadIconA(g_appResHandle, "GRUNTZ");
+                HICON hIcon = LoadIconA(g_hInstance, "GRUNTZ");
                 if (hIcon) {
                     SendMessageA(hWnd, WM_SETICON, ICON_BIG, reinterpret_cast<LPARAM>(hIcon));
                 }

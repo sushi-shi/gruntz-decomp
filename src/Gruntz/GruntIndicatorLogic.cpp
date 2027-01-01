@@ -230,7 +230,7 @@ CGruntToySprite::CGruntToySprite(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     Hide();
     m_object->SetSortKey(SORTKEY_GRUNT_HUD);
-    m_lastLayer = PICKUP_NONE;
+    m_toyType = PICKUP_NONE;
 }
 
 RVA_DYNINIT(0x0007f520, 0xa, CGruntToySprite::m_stateMap)
@@ -266,8 +266,8 @@ i32 CGruntToySprite::Idle() {
         return 0;
     }
     PickupType toyType = grunt->GetCarriedToyType();
-    if (m_lastLayer != toyType) {
-        m_lastLayer = toyType;
+    if (m_toyType != toyType) {
+        m_toyType = toyType;
         m_object->SetImageFrame(IDX(toyType));
     }
     m_object->SetScreenX(grunt->GetSpriteObject()->m_screenX);
@@ -280,11 +280,11 @@ i32 CGruntToySprite::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     switch (mode) {
         case SERIAL_SAVE:
             ar->Write(&m_gruntIdentity, sizeof(m_gruntIdentity));
-            ar->Write(&m_lastLayer, sizeof(m_lastLayer));
+            ar->Write(&m_toyType, sizeof(m_toyType));
             break;
         case SERIAL_LOAD:
             ar->Read(&m_gruntIdentity, sizeof(m_gruntIdentity));
-            ar->Read(&m_lastLayer, sizeof(m_lastLayer));
+            ar->Read(&m_toyType, sizeof(m_toyType));
             break;
     }
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)

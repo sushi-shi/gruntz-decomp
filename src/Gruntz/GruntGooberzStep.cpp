@@ -62,7 +62,7 @@ b32 CGrunt::UpdateGooberz() {
     if (IsAnimationAct("I")) {
         return true;
     }
-    m_defenderPx = m_lastTilePx;
+    m_defenderPx = m_tilePx;
     CMapMgr* grid = g_gameReg->GetMapMgr();
     grid->Clip(NULL);
 
@@ -104,11 +104,11 @@ b32 CGrunt::UpdateGooberz() {
             return true;
         }
     } else {
-        m_blockedVoicePending = false;
+        m_enemyDetectVoicePending = false;
     }
 
     if (enemy == NULL || !GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
-        m_blockedVoicePending = false;
+        m_enemyDetectVoicePending = false;
     } else if (m_inCombat == false) {
         if (m_stamina >= STAMINA_FULL && IsGruntAtSavedScreenPos(enemy)
             && IsPtInToolAA(
@@ -121,9 +121,9 @@ b32 CGrunt::UpdateGooberz() {
             Coord targetTile;
             enemy->GetScreenTile(&targetTile);
             if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetBlockedMask(), 1, 0)) {
-                if (m_blockedVoicePending != false) {
+                if (m_enemyDetectVoicePending != false) {
                     PlayVoiceInView(VOICE_ENEMYDETECT);
-                    m_blockedVoicePending = false;
+                    m_enemyDetectVoicePending = false;
                 }
                 ResetDwell();
             }
@@ -147,14 +147,14 @@ b32 CGrunt::UpdateGooberz() {
         i32 best = INT_MAX;
         Coord bestTile(0, 0);
 
-        POSITION pos = m_triggerMgr->GetPuddleHeadPosition();
+        POSITION pos = m_gruntMgr->GetPuddleHeadPosition();
         while (pos != NULL) {
-            CGruntPuddle* puddle = m_triggerMgr->GetNextPuddle(pos);
+            CGruntPuddle* puddle = m_gruntMgr->GetNextPuddle(pos);
             if (puddle->IsPending() == false) {
                 i32 puddleX = puddle->GetTileX();
                 i32 puddleY = puddle->GetTileY();
                 if (IsPtInToolAA(TileCenterPixel(puddleX), TileCenterPixel(puddleY))) {
-                    m_triggerMgr->UseTool(
+                    m_gruntMgr->UseTool(
                         GetPlayerIndex(),
                         GetUnitIndex(),
                         TileCenterPixel(puddleX),
@@ -174,7 +174,7 @@ b32 CGrunt::UpdateGooberz() {
         }
         if (best != INT_MAX) {
             if (abs(bestTile.m_x - tileX) <= 1 && abs(bestTile.m_y - tileY) <= 1) {
-                m_triggerMgr->UseTool(
+                m_gruntMgr->UseTool(
                     GetPlayerIndex(),
                     GetUnitIndex(),
                     TileCenterPixel(bestTile.m_x),
@@ -191,7 +191,7 @@ b32 CGrunt::UpdateGooberz() {
         if (!IsPuddleAt(step->m_x, step->m_y)) {
             return true;
         }
-        m_triggerMgr->UseTool(
+        m_gruntMgr->UseTool(
             GetPlayerIndex(),
             GetUnitIndex(),
             TileCenterPixel(step->m_x),

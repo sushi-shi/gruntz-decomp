@@ -270,25 +270,23 @@ void CMiniMap::DrawBorder(RECT* rect, CVirtPage* target, u16 color) {
     }
     i32 width = rect->right - rect->left + 1;
 
-    u16* topPixels = Pix16(
-        pixels + rect->top * surface->m_apiDesc.lPitch + rect->left * surface->m_bytesPerPixel
-    );
+    u16* topPixels =
+        Pix16(pixels + rect->top * surface->m_ddsd.lPitch + rect->left * surface->m_bytesPerPixel);
     for (i32 topX = 0; topX < width; topX++) {
         topPixels[topX] = color;
     }
 
     u16* bottomPixels = Pix16(
-        pixels + rect->bottom * surface->m_apiDesc.lPitch + rect->left * surface->m_bytesPerPixel
+        pixels + rect->bottom * surface->m_ddsd.lPitch + rect->left * surface->m_bytesPerPixel
     );
     for (i32 bottomX = 0; bottomX < width; bottomX++) {
         bottomPixels[bottomX] = color;
     }
 
     i32 height = rect->bottom - rect->top + 1;
-    i32 leftOffset = rect->left * surface->m_bytesPerPixel + rect->top * surface->m_apiDesc.lPitch;
-    i32 rightOffset =
-        rect->right * surface->m_bytesPerPixel + rect->top * surface->m_apiDesc.lPitch;
-    i32 rowStride = surface->m_apiDesc.lPitch;
+    i32 leftOffset = rect->left * surface->m_bytesPerPixel + rect->top * surface->m_ddsd.lPitch;
+    i32 rightOffset = rect->right * surface->m_bytesPerPixel + rect->top * surface->m_ddsd.lPitch;
+    i32 rowStride = surface->m_ddsd.lPitch;
     for (i32 y = 0; y < height; y++) {
         *Pix16(pixels + leftOffset) = color;
         *Pix16(pixels + rightOffset) = color;

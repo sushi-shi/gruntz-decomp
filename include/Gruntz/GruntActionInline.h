@@ -24,7 +24,7 @@
 
 #define TERMINATE_ACTIVE_BOMB_RUN(result)                                                          \
     (((result) = (GetAnimationActName() == "M"))                                                   \
-     && (m_triggerMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1), true))
+     && (m_gruntMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1), true))
 
 inline void ApplyGruntPalette(CGrunt* grunt, i32 colorIndex, b32 usingToy) {
     CShadeTable* table = g_gameReg->GruntPalettes()->GetShadeTable(colorIndex, usingToy);
@@ -103,7 +103,7 @@ inline void CGrunt::SettleTubeMove() {
 
 inline void CGrunt::SettleKnockback() {
     SnapForward(1);
-    m_triggerMgr->StepOnTile(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
+    m_gruntMgr->StepOnTile(this, m_tilePx.m_x, m_tilePx.m_y);
 }
 
 inline bool CGrunt::SettleActiveKnockback() {

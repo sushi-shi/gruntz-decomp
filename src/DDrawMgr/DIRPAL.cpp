@@ -89,10 +89,10 @@ b32 CDDPalette::LoadBmp(IDirectDraw2* dd, char* filename, u32 flags) {
         return false;
     }
 
-    if (file.Read(info.m_bmiColors, sizeof(info.m_bmiColors)) != sizeof(info.m_bmiColors)) {
+    if (file.Read(info.colors, sizeof(info.colors)) != sizeof(info.colors)) {
         return false;
     }
-    COPY_BGRX_PALETTE(pe, info.m_bmiColors, i, PALETTE_ENTRY_COUNT)
+    COPY_BGRX_PALETTE(pe, info.colors, i, PALETTE_ENTRY_COUNT)
     return Create(dd, pe, flags);
 }
 

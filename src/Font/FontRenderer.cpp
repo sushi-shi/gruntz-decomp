@@ -118,7 +118,7 @@ void FontRenderer::DrawGlyphRun(
     CLAMP_UPPER_INPLACE(clipRect.bottom, measuredExtent.cy);
 
     u16* pixels = static_cast<u16*>(surface->Lock(NULL));
-    i32 pitchBytes = surface->m_apiDesc.lPitch;
+    i32 pitchBytes = surface->m_ddsd.lPitch;
     if (pixels == NULL) {
         return;
     }

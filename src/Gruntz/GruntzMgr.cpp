@@ -330,9 +330,9 @@ DATA(0x002455b0)
 b32 g_traitorMode = false;
 
 DATA(0x0020fa70)
-i32 g_localVersion = 1;
+i32 g_rezSync = 1;
 DATA(0x0020fa74)
-i32 g_remoteVersion = 1;
+i32 g_gameVersion = 1;
 DATA(0x0020fa78)
 // The number of each movie on the DVD, by MovieId + 1; nothing reads it.
 i32 g_nDvdMovieNumbers[16] = {1, 2, -1, 3, -1, 4, -1, 5, -1, 6, -1, 7, -1, 8, 9, 10};
@@ -348,7 +348,7 @@ CGruntzMgr::CGruntzMgr() {
     m_world = NULL;
     m_resourceArchive = NULL;
     m_settings = NULL;
-    m_gameStats = NULL;
+    m_statsMgr = NULL;
     m_reserved3c = NULL;
     m_faderMgr = NULL;
     m_cheatMgr = NULL;
@@ -357,16 +357,16 @@ CGruntzMgr::CGruntzMgr() {
     m_shadeCache = NULL;
     m_reserved64 = 0;
     m_lobby = NULL;
-    m_worldSounds = NULL;
-    m_saveGame = NULL;
-    m_chatLog = NULL;
-    m_voiceManager = NULL;
-    m_triggerMgr = NULL;
+    m_ambientSoundMgr = NULL;
+    m_saveMgr = NULL;
+    m_chatMgr = NULL;
+    m_voiceMgr = NULL;
+    m_gruntMgr = NULL;
     m_commandMgr = NULL;
-    m_tileGrid = NULL;
+    m_mapMgr = NULL;
     m_gruntPalettes = NULL;
-    m_lightFxMgr = NULL;
-    m_lobbyResult = 0;
+    m_lightMgr = NULL;
+    m_isLobbyLaunch = 0;
     m_lobbyProbed = false;
     m_delayedQuitPending = false;
     m_reserveda8 = 0;
@@ -374,9 +374,9 @@ CGruntzMgr::CGruntzMgr() {
     m_renderSuspended = false;
     m_reservedb4 = 0;
     m_loadingSaveGame = false;
-    m_isCheckpointPrompts = true;
+    m_checkpointPrompts = true;
     m_connSettings = NULL;
-    m_saveInfoRec = NULL;
+    m_saveSlot = NULL;
     m_numRuns = 0;
     m_numMovies = 0;
     m_reservedcc = 30;
@@ -437,9 +437,9 @@ b32 g_enableEmulation = false;
 DATA(0x002455e8)
 b32 g_monolithOverlayVisible = false;
 DATA(0x002455ec)
-b32 g_cdPromptResult = false;
+b32 g_spawnMode = false;
 DATA(0x002455f0)
-b32 g_levelBias100 = false;
+b32 g_isSecretLevel = false;
 DATA(0x002455f4)
 DebugDisplayFlags g_debugDisplayFlags = DEBUG_DISPLAY_NONE;
 DATA(0x002455f8)
@@ -495,7 +495,7 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
     g_enableHiColor = m_settings->Get("Enable HiColor", false);
     g_enableTrueColor = m_settings->Get("Enable TrueColor", false);
     g_enableEmulation = m_settings->Get("Enable Emulation", false);
-    m_isCheckpointPrompts = m_settings->Get("Checkpoint Prompts", true);
+    m_checkpointPrompts = m_settings->Get("Checkpoint Prompts", true);
     g_enableHiColor = true;
     g_nGPlayer = 0;
     g_nGTool = 0;
@@ -632,7 +632,7 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
     CWorldMgr* view = m_world->GetLevel();
     view->m_maxStepX = 14;
     view->m_maxStepY = 14;
-    m_world->m_displayBuffers->CreateOverlay(false, 0x30000);
+    m_world->m_pageMgr->CreateOverlay(false, 0x30000);
     RecomputeViewScale();
     AddLogics(m_world);
     if (!MakeRezPath()) {
@@ -682,13 +682,13 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
         m_midi->SetEnabled(false);
     }
 
-    SAFE_DELETE(m_worldSounds);
-    m_worldSounds = new CAmbientSoundMgr;
-    if (!m_worldSounds->Init(m_world->GetSoundMgr(), soundVolume)) {
+    SAFE_DELETE(m_ambientSoundMgr);
+    m_ambientSoundMgr = new CAmbientSoundMgr;
+    if (!m_ambientSoundMgr->Init(m_world->GetSoundMgr(), soundVolume)) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 1037);
         return false;
     }
-    m_worldSounds->SetEnabled(ambientEnabled);
+    m_ambientSoundMgr->SetEnabled(ambientEnabled);
     SetSoundVolume(soundVolume);
 
     SetVoiceVolume(voiceVolume);
@@ -735,20 +735,20 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
         return false;
     }
 
-    m_lightFxMgr = new CLightMgr;
-    if (!m_lightFxMgr->Init(this, NULL)) {
-        SAFE_DELETE(m_lightFxMgr);
+    m_lightMgr = new CLightMgr;
+    if (!m_lightMgr->Init(this, NULL)) {
+        SAFE_DELETE(m_lightMgr);
         ReportError(IDX(IDS_INITIALIZE_GAME), 1041);
         return false;
     }
-    m_saveGame = new CSaveMgr;
-    if (!m_saveGame->Init("")) {
-        SAFE_DELETE(m_saveGame);
+    m_saveMgr = new CSaveMgr;
+    if (!m_saveMgr->Init("")) {
+        SAFE_DELETE(m_saveMgr);
         ReportError(IDX(IDS_INITIALIZE_GAME), 1042);
         return false;
     }
-    m_gameStats = new CStatsMgr;
-    if (!m_gameStats->Init(m_saveGame->m_progress.m_levelStats)) {
+    m_statsMgr = new CStatsMgr;
+    if (!m_statsMgr->Init(m_saveMgr->m_progress.m_levelStats)) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 1124);
         return false;
     }
@@ -767,8 +767,8 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 1044);
         return false;
     }
-    m_tileGrid = new CGruntzMapMgr;
-    if (!m_tileGrid) {
+    m_mapMgr = new CGruntzMapMgr;
+    if (!m_mapMgr) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 1045);
         return false;
     }
@@ -804,21 +804,20 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
     }
 
     GetCheatMgr()->SetDefaultCheats();
-    m_chatLog = new CChatMgr;
+    m_chatMgr = new CChatMgr;
     if (!GetChatMgr()->Init(5000, 3000)) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 1050);
         return false;
     }
-    m_triggerMgr = new CGruntMgr;
-    if (!m_triggerMgr->Init(World())) {
-        SAFE_DELETE(m_triggerMgr);
+    m_gruntMgr = new CGruntMgr;
+    if (!m_gruntMgr->Init(World())) {
+        SAFE_DELETE(m_gruntMgr);
         ReportError(IDX(IDS_INITIALIZE_GAME), 1051);
         return false;
     }
-    g_localVersion = static_cast<i32>(
-        g_buteMgr.GetDword("General", "RezSync", static_cast<u32>(g_localVersion))
-    );
-    m_voiceManager = new CVoiceMgr;
+    g_rezSync =
+        static_cast<i32>(g_buteMgr.GetDword("General", "RezSync", static_cast<u32>(g_rezSync)));
+    m_voiceMgr = new CVoiceMgr;
     if (!GetVoiceMgr()->Init(this)) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 1119);
         return false;
@@ -920,7 +919,7 @@ void CGruntzMgr::Term() {
         if (m_midi) {
             m_settings->Set("Music Volume", m_midi->GetMasterVolume());
         }
-        if (m_voiceManager) {
+        if (m_voiceMgr) {
             m_settings->Set("Voice Volume", GetVoiceMgr()->m_voiceVolume);
         }
         if (m_world && World()->GetSoundMgr()) {
@@ -936,7 +935,7 @@ void CGruntzMgr::Term() {
             res = RES_800X600;
         }
         m_settings->Set("Resolution", IDX(res));
-        m_settings->Set("Checkpoint Prompts", m_isCheckpointPrompts);
+        m_settings->Set("Checkpoint Prompts", m_checkpointPrompts);
         if (m_colorDepth == BPP_RGB_16) {
             m_settings->Set("Enable HiColor", true);
         } else {
@@ -947,25 +946,25 @@ void CGruntzMgr::Term() {
     ClearStateStack();
     SAFE_DELETE(m_curState)
     SAFE_DELETE(m_gruntPalettes)
-    SAFE_DELETE(m_triggerMgr)
-    SAFE_DELETE(m_tileGrid)
-    SAFE_DELETE(m_gameStats)
+    SAFE_DELETE(m_gruntMgr)
+    SAFE_DELETE(m_mapMgr)
+    SAFE_DELETE(m_statsMgr)
     SAFE_DELETE(m_commandMgr)
     SAFE_DELETE(g_gameplayInput)
     SAFE_DELETE(g_inputMgr)
     SAFE_DELETE(m_cheatMgr)
     SAFE_DELETE(m_midi)
-    SAFE_DELETE(m_worldSounds)
+    SAFE_DELETE(m_ambientSoundMgr)
     SAFE_DELETE(m_faderMgr)
-    SAFE_DELETE(m_chatLog)
-    SAFE_DELETE(m_voiceManager)
+    SAFE_DELETE(m_chatMgr)
+    SAFE_DELETE(m_voiceMgr)
     SAFE_DELETE(m_world)
     SAFE_DELETE(m_resourceArchive)
     SAFE_DELETE(m_settings)
     SAFE_DELETE(m_reserved3c)
     SAFE_DELETE(m_shadeCache)
-    SAFE_DELETE(m_saveGame)
-    SAFE_DELETE(m_lightFxMgr)
+    SAFE_DELETE(m_saveMgr)
+    SAFE_DELETE(m_lightMgr)
     SF_Term();
     SAFE_RELEASE(m_lobby)
     if (m_connSettings) {
@@ -993,48 +992,48 @@ void CGruntzMgr::UpdateStats() {
     }
     CState* currentState = g_gameReg->m_curState;
 
-    m_gameStats->m_gruntzExited += m_triggerMgr->m_gruntzExitedByPlayer[g_curPlayer];
-    m_gameStats->m_gruntzLost += m_triggerMgr->m_gruntzLostByPlayer[g_curPlayer];
+    m_statsMgr->m_gruntzExited += m_gruntMgr->m_gruntzExitedByPlayer[g_curPlayer];
+    m_statsMgr->m_gruntzLost += m_gruntMgr->m_gruntzLostByPlayer[g_curPlayer];
 
     if (!m_strWorldFile.IsEmpty()) {
-        m_gameStats->SetLevel(IDX(QUESTLEVEL_FIRST));
-        m_gameStats->SetCustomLevel(true);
+        m_statsMgr->SetLevel(IDX(QUESTLEVEL_FIRST));
+        m_statsMgr->SetCustomLevel(true);
         return;
     }
 
     if (!GetCheatMgr()->HasUsedCheats()) {
-        m_gameStats->UpdateLevelStats(currentState->m_levelIndex, false);
-        g_gameReg->m_saveGame->UpdateMaxLevel(static_cast<QuestLevel>(currentState->m_levelIndex));
-        g_gameReg->m_saveGame->UpdateLastLevel(
+        m_statsMgr->UpdateLevelStats(currentState->m_levelIndex, false);
+        g_gameReg->m_saveMgr->UpdateMaxLevel(static_cast<QuestLevel>(currentState->m_levelIndex));
+        g_gameReg->m_saveMgr->UpdateLastLevel(
             static_cast<QuestLevel>(
                 (currentState->m_levelIndex % IDX(QUESTLEVEL_TRAINING_LAST)) + 1
             )
         );
-        g_gameReg->m_saveGame->Save(NULL, IDX(IDS_SAVING_GAME));
+        g_gameReg->m_saveMgr->Save(NULL, IDX(IDS_SAVING_GAME));
     }
-    m_gameStats->SetLevel(currentState->m_levelIndex);
-    m_gameStats->SetCustomLevel(false);
+    m_statsMgr->SetLevel(currentState->m_levelIndex);
+    m_statsMgr->SetCustomLevel(false);
 }
 
 RVA(0x000861e0, 0xc5)
 void CGruntzMgr::FinalizeLevelAndShowResults() {
     CState* currentState = m_curState;
     if (m_gameMode == GAMEMODE_QUESTZ) {
-        if (m_triggerMgr->GetFinishState() == FINISH_STATE_VICTORY) {
+        if (m_gruntMgr->GetFinishState() == FINISH_STATE_VICTORY) {
             UpdateStats();
         }
         SetGameState(GAMESTATE_BOOTY, 1, false, 0);
         return;
     }
-    g_gameReg->m_gameStats->SetLevel(currentState->m_levelIndex);
+    g_gameReg->m_statsMgr->SetLevel(currentState->m_levelIndex);
     if (m_gameMode == GAMEMODE_BATTLEZ) {
 
-        g_gameReg->m_gameStats->m_elapsedTimeMs +=
+        g_gameReg->m_statsMgr->m_elapsedTimeMs +=
             static_cast<CPlay*>(currentState)->m_levelTimer->m_stamp.Elapsed();
         SetGameState(GAMESTATE_MULTIBOOTY, 1, false, 0);
         return;
     }
-    CStatsMgr* gameStats = g_gameReg->m_gameStats;
+    CStatsMgr* gameStats = g_gameReg->m_statsMgr;
     u32 now = timeGetTime();
     gameStats->m_elapsedTimeMs += (now - g_roundStartTimeMs);
     SetGameState(GAMESTATE_MULTIBOOTY, 1, false, 0);
@@ -1190,7 +1189,7 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
             if (!FindPlayState()) {
                 return false;
             }
-            m_triggerMgr->StartPlayerDefeatSequence(IDX(PLAYER_SLOT_ALL));
+            m_gruntMgr->StartPlayerDefeatSequence(IDX(PLAYER_SLOT_ALL));
             i32 warlordId = g_gameReg->GetPlayer(0).GetWarlordObjectId();
             if (warlordId) {
                 CDynamic* object = LookupObjectById(
@@ -1251,7 +1250,7 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
             if (!FindPlayState()) {
                 return false;
             }
-            m_triggerMgr->DoRandomColors(-1, true);
+            m_gruntMgr->DoRandomColors(-1, true);
             World()->GetSoundMgr()->PlaySound("GAME_MAJORCHEAT");
             AddChatText("How about a little color in your Gruntz?");
             return true;
@@ -1350,9 +1349,9 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
             return true;
         case CHEAT_CHEATELSON:
             World()->GetSoundMgr()->PlaySound("GAME_MAJORCHEAT");
-            if (m_saveGame) {
-                m_saveGame->UpdateMaxLevel(QUESTLEVEL_CAMPAIGN_LAST);
-                m_saveGame->SetCampaignComplete();
+            if (m_saveMgr) {
+                m_saveMgr->UpdateMaxLevel(QUESTLEVEL_CAMPAIGN_LAST);
+                m_saveMgr->SetCampaignComplete();
             }
             AddChatText(
                 "They should call you Cheat Cheatelson from "
@@ -1371,32 +1370,32 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
         case CHEAT_WARP_TROPICZ:
             World()->GetSoundMgr()->PlaySound("GAME_MINORCHEAT");
             AddChatText("Warp to Trouble in the Tropicz activated!");
-            m_saveGame->UpdateMaxLevel(QUESTLEVEL_AREA2_STAGE4);
+            m_saveMgr->UpdateMaxLevel(QUESTLEVEL_AREA2_STAGE4);
             return true;
         case CHEAT_WARP_SWEETZ:
             World()->GetSoundMgr()->PlaySound("GAME_MINORCHEAT");
             AddChatText("Warp to High on Sweetz activated!");
-            m_saveGame->UpdateMaxLevel(QUESTLEVEL_AREA3_STAGE4);
+            m_saveMgr->UpdateMaxLevel(QUESTLEVEL_AREA3_STAGE4);
             return true;
         case CHEAT_WARP_ROLLERZ:
             World()->GetSoundMgr()->PlaySound("GAME_MINORCHEAT");
             AddChatText("Warp to High Rollerz activated!");
-            m_saveGame->UpdateMaxLevel(QUESTLEVEL_AREA4_STAGE4);
+            m_saveMgr->UpdateMaxLevel(QUESTLEVEL_AREA4_STAGE4);
             return true;
         case CHEAT_WARP_HONEY_SHRUNK:
             World()->GetSoundMgr()->PlaySound("GAME_MINORCHEAT");
             AddChatText("Warp to Honey, I Shrunk the Gruntz activated!");
-            m_saveGame->UpdateMaxLevel(QUESTLEVEL_AREA5_STAGE4);
+            m_saveMgr->UpdateMaxLevel(QUESTLEVEL_AREA5_STAGE4);
             return true;
         case CHEAT_WARP_MINIATURE_MASTERZ:
             World()->GetSoundMgr()->PlaySound("GAME_MINORCHEAT");
             AddChatText("Warp to The Miniature Masterz activated!");
-            m_saveGame->UpdateMaxLevel(QUESTLEVEL_AREA6_STAGE4);
+            m_saveMgr->UpdateMaxLevel(QUESTLEVEL_AREA6_STAGE4);
             return true;
         case CHEAT_WARP_GRUNTZ_IN_SPACE:
             World()->GetSoundMgr()->PlaySound("GAME_MINORCHEAT");
             AddChatText("Warp to Gruntz in Space activated!");
-            m_saveGame->UpdateMaxLevel(QUESTLEVEL_AREA7_STAGE4);
+            m_saveMgr->UpdateMaxLevel(QUESTLEVEL_AREA7_STAGE4);
             return true;
         case CHEAT_EXPLOSIONZ:
             g_explosionz ^= 1;
@@ -1429,7 +1428,7 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
         case CMD_CONTINUE_AT_MAX_LEVEL:
             m_gameMode = GAMEMODE_QUESTZ;
             m_strWorldFile.Empty();
-            if (!SetGameLevel(IDX(m_saveGame->m_progress.m_maxLevel), false, 1)) {
+            if (!SetGameLevel(IDX(m_saveMgr->m_progress.m_maxLevel), false, 1)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1055);
             }
             return true;
@@ -1444,7 +1443,7 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
             break;
 
         case CMD_LOAD_SAVED_GAME: {
-            SaveSlot* slot = m_saveInfoRec;
+            SaveSlot* slot = m_saveSlot;
             if (slot && (slot->m_flags & SAVESLOT_PRESENT)) {
                 m_loadingSaveGame = true;
                 CString levelName(slot->m_levelName);
@@ -1489,7 +1488,7 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
         case CMD_LOAD_GAME_DIALOG:
             if (m_curState->GetType() == GAMESTATE_PLAY
                 || m_curState->GetType() == GAMESTATE_MENU) {
-                if (!g_cdPromptResult) {
+                if (!g_spawnMode) {
                     DoLoadDialog();
                 }
             }
@@ -1513,7 +1512,7 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
         case CMD_QUICK_LOAD:
             if (m_curState->GetType() == GAMESTATE_PLAY
                 || m_curState->GetType() == GAMESTATE_MENU) {
-                if (!g_cdPromptResult) {
+                if (!g_spawnMode) {
                     DoQuickLoad();
                 }
             }
@@ -1742,8 +1741,8 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
                 CPlay* play = static_cast<CPlay*>(m_curState);
                 if (!play->m_waitingForStart && !play->m_loadingScreenVisible
                     && (!play->m_statusBar
-                        || (!play->m_statusBar->m_levelOverlayActive
-                            && !play->m_statusBar->m_quitConfirmationActive))) {
+                        || (!play->m_statusBar->m_dialogActive
+                            && !play->m_statusBar->m_quitDialogActive))) {
                     Pause(TogglePause(), true);
                 }
             }
@@ -1779,7 +1778,7 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
             }
             return true;
         case CMD_CAPTURE_WORLD:
-            if (!g_cdPromptResult) {
+            if (!g_spawnMode) {
                 DoExternalLevel();
             }
             return true;
@@ -1859,9 +1858,9 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
             g_soundEnabled = IsSoundEnabled();
             b32 enabled = IsSoundEnabled();
             if (enabled) {
-                m_worldSounds->Restart();
+                m_ambientSoundMgr->Restart();
             } else {
-                m_worldSounds->StopAll();
+                m_ambientSoundMgr->StopAll();
             }
             return true;
         }
@@ -2554,7 +2553,7 @@ BOOL CALLBACK Debug_PositionDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPara
 
 RVA(0x0008e6c0, 0x85)
 void CGruntzMgr::DoCheckpointDialog() {
-    if (!m_isCheckpointPrompts) {
+    if (!m_checkpointPrompts) {
         return;
     }
     CCheckpointDlg dlg(NULL);
@@ -2646,16 +2645,16 @@ b32 CGruntzMgr::Pause(b32 pauseGame, b32 pauseMusic) {
             }
         }
         if (activePlayers > 0) {
-            m_frameGate = true;
+            m_paused = true;
             static_cast<CMulti*>(m_curState)->OnPause();
-            m_frameGate = false;
+            m_paused = false;
             return true;
         }
     }
 
     if (pauseGame) {
-        if (m_worldSounds) {
-            m_worldSounds->StopAll();
+        if (m_ambientSoundMgr) {
+            m_ambientSoundMgr->StopAll();
         }
         if (m_world) {
             CSoundMgr* soundRegistry = World()->GetSoundMgr();
@@ -2678,9 +2677,9 @@ b32 CGruntzMgr::Pause(b32 pauseGame, b32 pauseMusic) {
         }
     }
     if (IsSoundEnabled()) {
-        m_worldSounds->Restart();
-        if (m_triggerMgr && IsSoundEnabled()) {
-            m_triggerMgr->StopLoopSounds();
+        m_ambientSoundMgr->Restart();
+        if (m_gruntMgr && IsSoundEnabled()) {
+            m_gruntMgr->StopLoopSounds();
         }
     }
     m_curState->UnPause();
@@ -2731,11 +2730,11 @@ b32 CGruntzMgr::IsPlayState() {
 RVA(0x0008eca0, 0x164)
 b32 CGruntzMgr::IsLobbyLaunch() {
     if (m_lobbyProbed) {
-        return m_lobbyResult;
+        return m_isLobbyLaunch;
     }
 
     m_lobbyProbed = true;
-    m_lobbyResult = false;
+    m_isLobbyLaunch = false;
 
     SAFE_RELEASE(m_lobby)
 
@@ -2781,8 +2780,8 @@ b32 CGruntzMgr::IsLobbyLaunch() {
         return false;
     }
 
-    m_lobbyResult = true;
-    return m_lobbyResult;
+    m_isLobbyLaunch = true;
+    return m_isLobbyLaunch;
 }
 
 // @dead-code
@@ -2812,8 +2811,8 @@ void CGruntzMgr::DisplayMessage(const char* msg) {
     if (app == NULL) {
         return;
     }
-    if (m_voiceManager) {
-        m_voiceManager->StopAll();
+    if (m_voiceMgr) {
+        m_voiceMgr->StopAll();
     }
     if (m_world) {
         m_world->GetPageMgr()->CopyFrontToSurface(m_world->GetPageMgr()->GetBackPage());
@@ -3134,7 +3133,7 @@ b32 CGruntzMgr::IsDefVideoResolution() {
 
 RVA(0x0008f9c0, 0x1d)
 b32 CGruntzMgr::AddChatText(const char* msg) {
-    CChatMgr* log = m_chatLog;
+    CChatMgr* log = m_chatMgr;
     if (log == NULL) {
         return false;
     }
@@ -3218,7 +3217,7 @@ b32 CGruntzMgr::PlayMovie(i32 entryId) {
 
 RVA(0x0008fea0, 0x6d)
 CFecMgr::CFecMgr() {
-    m_openGate = false;
+    m_initialized = false;
     m_readOpen = false;
     m_writeOpen = false;
     m_nextIndex = 0;
@@ -3319,11 +3318,11 @@ i32 CGruntzMgr::DoDialog(const char* tmpl, DLGPROC dlgProc, b32 notify) {
     if (dlgProc == NULL) {
         return 0;
     }
-    if (m_voiceManager) {
+    if (m_voiceMgr) {
         GetVoiceMgr()->StopAll();
     }
-    if (m_triggerMgr && IsSoundEnabled()) {
-        m_triggerMgr->StopLoopSounds();
+    if (m_gruntMgr && IsSoundEnabled()) {
+        m_gruntMgr->StopLoopSounds();
     }
     if (m_world) {
         if (notify && m_curState && m_curState->GetType() != GAMESTATE_MENU) {
@@ -3365,11 +3364,11 @@ i32 CGruntzMgr::DoDialog(const char* tmpl, DLGPROC dlgProc, b32 notify) {
 
 RVA(0x000903f0, 0x10c)
 i32 CGruntzMgr::RunMfcDialog(CDialog* dlg, b32 notify) {
-    if (m_voiceManager) {
+    if (m_voiceMgr) {
         GetVoiceMgr()->StopAll();
     }
-    if (m_triggerMgr && IsSoundEnabled()) {
-        m_triggerMgr->StopLoopSounds();
+    if (m_gruntMgr && IsSoundEnabled()) {
+        m_gruntMgr->StopLoopSounds();
     }
     if (m_world) {
         if (notify && m_curState && m_curState->GetType() != GAMESTATE_MENU) {
@@ -3743,7 +3742,7 @@ void CGruntzMgr::DoSpookyGruntz() {
             if (frame) {
                 CDDrawShadeBlit* blitter = frame->GetShadeBlitter();
                 if (blitter) {
-                    switch (blitter->m_drawType) {
+                    switch (blitter->m_shadeMode) {
                         case SHADE_DST_BY_SRC:
                             set->SetAllShadeModes(SHADE_COPY);
                             AddChatText("Back from the dead?");
@@ -3771,7 +3770,7 @@ void CGruntzMgr::DoShadowGruntz() {
             if (frame) {
                 CDDrawShadeBlit* blitter = frame->GetShadeBlitter();
                 if (blitter) {
-                    if (blitter->m_drawType != SHADE_DST_BY_LEVEL) {
+                    if (blitter->m_shadeMode != SHADE_DST_BY_LEVEL) {
                         set->SetAllShadeModes(SHADE_DST_BY_LEVEL);
                         set->SetAllLightLevels(GetRandom(255));
                         AddChatText("Me and my...");
@@ -3917,7 +3916,7 @@ void CGruntzMgr::SetSoundVolume(i32 volume) {
     if (m_world && World()->GetSoundMgr()) {
         g_soundVolumePercent = volume;
     }
-    CAmbientSoundMgr* worldSounds = m_worldSounds;
+    CAmbientSoundMgr* worldSounds = m_ambientSoundMgr;
     if (worldSounds) {
         worldSounds->SetMasterVolume(volume);
     }
@@ -3926,7 +3925,7 @@ void CGruntzMgr::SetSoundVolume(i32 volume) {
 RVA(0x00091a10, 0x17)
 i32 CGruntzMgr::SetVoiceVolume(i32 volume) {
     m_voiceVolume = volume;
-    CVoiceMgr* voiceManager = m_voiceManager;
+    CVoiceMgr* voiceManager = m_voiceMgr;
     if (voiceManager) {
         voiceManager->SetVolume(volume);
     }
@@ -3945,7 +3944,7 @@ b32 CGruntzMgr::SetDepth(i32 depth) {
         return false;
     }
 
-    SAFE_DELETE(m_worldSounds)
+    SAFE_DELETE(m_ambientSoundMgr)
     SAFE_DELETE(m_resourceArchive)
     m_colorDepth = static_cast<ColorDepth>(depth);
     g_enableTrueColor = false;
@@ -3982,13 +3981,13 @@ b32 CGruntzMgr::SetDepth(i32 depth) {
 
     ConfigureSurfaceColorKey(m_colorDepth);
 
-    SAFE_DELETE(m_worldSounds)
-    m_worldSounds = new CAmbientSoundMgr;
-    if (!m_worldSounds->Init(m_world->GetSoundMgr(), m_soundVolume)) {
+    SAFE_DELETE(m_ambientSoundMgr)
+    m_ambientSoundMgr = new CAmbientSoundMgr;
+    if (!m_ambientSoundMgr->Init(m_world->GetSoundMgr(), m_soundVolume)) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 1090);
         return false;
     }
-    m_worldSounds->SetEnabled(m_isAmbientEnabled);
+    m_ambientSoundMgr->SetEnabled(m_isAmbientEnabled);
     SetSoundVolume(m_soundVolume);
     return true;
 }
@@ -4181,9 +4180,9 @@ void CGruntzMgr::SetSound(b32 enabled) {
     b32 soundEnabled = IsSoundEnabled();
     g_soundEnabled = soundEnabled;
     if (IsSoundEnabled()) {
-        m_worldSounds->Restart();
+        m_ambientSoundMgr->Restart();
     } else {
-        m_worldSounds->StopAll();
+        m_ambientSoundMgr->StopAll();
     }
 }
 
@@ -4232,7 +4231,7 @@ b32 CGruntzMgr::DoLoadDialog() {
 
 RVA(0x00092530, 0x17c)
 b32 CGruntzMgr::DoQuickSave() {
-    if (m_saveGame == NULL) {
+    if (m_saveMgr == NULL) {
         return false;
     }
     if (m_curState->GetType() != GAMESTATE_PLAY) {
@@ -4244,19 +4243,19 @@ b32 CGruntzMgr::DoQuickSave() {
         DisplayMessage(message);
         return true;
     }
-    if (m_saveInfoRec == NULL || !(m_saveInfoRec->m_flags & SAVESLOT_PRESENT)) {
+    if (m_saveSlot == NULL || !(m_saveSlot->m_flags & SAVESLOT_PRESENT)) {
         return DoSaveDialog();
     }
 
     if (&static_cast<CPlay*>(m_curState)->m_saveSlot == NULL) {
         return false;
     }
-    if (m_voiceManager) {
+    if (m_voiceMgr) {
         GetVoiceMgr()->StopAll();
     }
-    FillSaveInfo(m_saveInfoRec, NULL);
+    FillSaveInfo(m_saveSlot, NULL);
 
-    if (!g_gameReg->m_saveGame->Save(m_saveInfoRec->m_savePath, IDX(IDS_QUICKSAVING_GAME))) {
+    if (!g_gameReg->m_saveMgr->Save(m_saveSlot->m_savePath, IDX(IDS_QUICKSAVING_GAME))) {
         DisplayMessage("ERROR - Cannot Save Game.");
         return true;
     }
@@ -4266,14 +4265,14 @@ b32 CGruntzMgr::DoQuickSave() {
 
 RVA(0x00092710, 0x77)
 b32 CGruntzMgr::DoQuickLoad() {
-    if (m_saveGame == NULL) {
+    if (m_saveMgr == NULL) {
         return false;
     }
-    if (m_voiceManager) {
+    if (m_voiceMgr) {
         GetVoiceMgr()->StopAll();
     }
-    if (m_saveInfoRec && (m_saveInfoRec->m_flags & SAVESLOT_PRESENT)) {
-        if (!m_saveGame->VerifySlot(m_saveInfoRec)) {
+    if (m_saveSlot && (m_saveSlot->m_flags & SAVESLOT_PRESENT)) {
+        if (!m_saveMgr->VerifySlot(m_saveSlot)) {
             return true;
         }
         PostMessageA(m_gameWnd->GetHwnd(), WM_COMMAND, IDX(CMD_LOAD_SAVED_GAME), 0);
@@ -4297,8 +4296,8 @@ b32 CGruntzMgr::FillSaveInfo(SaveSlot* slot, const char* name) {
     slot->m_isBattlez = (m_gameMode == GAMEMODE_BATTLEZ);
     slot->m_isCustom = m_isCustomLevel;
 
-    m_saveGame->CopySlot(slot, &play->m_saveSlot);
-    m_saveInfoRec = slot;
+    m_saveMgr->CopySlot(slot, &play->m_saveSlot);
+    m_saveSlot = slot;
     if (name) {
         strncpy(slot->m_name, name, sizeof(slot->m_name) - 1);
     }
@@ -4597,7 +4596,7 @@ b32 CGruntzMgr::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
         }
     }
 
-    if (!m_triggerMgr->Archive(ar, mode, typeId, payload)) {
+    if (!m_gruntMgr->Archive(ar, mode, typeId, payload)) {
         return false;
     }
     if (!FindPlayState()->Archive(ar, mode, typeId, payload)) {
@@ -4606,7 +4605,7 @@ b32 CGruntzMgr::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (!m_commandMgr->Archive(ar, mode, typeId, payload)) {
         return false;
     }
-    if (!m_tileGrid->Archive(ar, mode, typeId, payload)) {
+    if (!m_mapMgr->Archive(ar, mode, typeId, payload)) {
         return false;
     }
     if (!ScreenPos_Archive(
@@ -4617,7 +4616,7 @@ b32 CGruntzMgr::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
         )) {
         return false;
     }
-    return m_gameStats->Archive(ar, mode, typeId, payload) != false;
+    return m_statsMgr->Archive(ar, mode, typeId, payload) != false;
 }
 
 RVA(0x00093620, 0x254)
@@ -4628,7 +4627,7 @@ b32 CGruntzMgr::Save(CArchiver* ar) {
     if (m_world == NULL) {
         return false;
     }
-    g_serialCounter++;
+    g_syncCount++;
 
     char buf[SERIAL_NAME_LEN];
     memset(buf, 0, SERIAL_NAME_LEN);
@@ -4676,7 +4675,7 @@ b32 CGruntzMgr::Load(CArchiver* ar) {
     if (g_gameReg->World() == NULL) {
         return false;
     }
-    g_serialCounter++;
+    g_syncCount++;
 
     char buf[SERIAL_NAME_LEN];
     ar->Read(buf, SERIAL_NAME_LEN);
@@ -4726,7 +4725,7 @@ b32 CGruntzMgr::IsCustomBattlezLevel(CString path) {
         }
         file.Read(header, sizeof(header));
         file.Close();
-        if (strstr(header + offsetof(WwdHeader, m_levelName), "Battlez")) {
+        if (strstr(header + offsetof(WwdHeader, m_name), "Battlez")) {
             return true;
         }
     }

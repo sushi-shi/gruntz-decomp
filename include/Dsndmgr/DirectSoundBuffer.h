@@ -74,22 +74,22 @@ public:
         return m_reacquireArg;
     }
     void SetBufferBytes(u32 sampleCount) {
-        m_sampleCount = sampleCount;
+        m_bufferBytes = sampleCount;
     }
     u32 GetBufferBytes() const {
-        return m_sampleCount;
+        return m_bufferBytes;
     }
     void SetBaseBytesPerSecond(i32 sampleRate) {
-        m_baseSampleRate = sampleRate;
+        m_baseBytesPerSecond = sampleRate;
     }
     i32 GetBaseBytesPerSecond() const {
-        return m_baseSampleRate;
+        return m_baseBytesPerSecond;
     }
     void SetBytesPerSecond(u32 sampleRate) {
-        m_sampleRate = sampleRate;
+        m_bytesPerSecond = sampleRate;
     }
     u32 GetBytesPerSecond() const {
-        return m_sampleRate;
+        return m_bytesPerSecond;
     }
     void UpdateDuration();
     i32 Unlock(void* pChunk1, DWORD dwChunkSize1, void* pChunk2, DWORD dwChunkSize2);
@@ -120,12 +120,12 @@ public:
     long m_volume;
     u32 m_frequency;
     u32 m_durationMs;
-    u32 m_sampleCount;
+    u32 m_bufferBytes;
 
     SoundReacquireCallback m_reacquireCb;
     i32 m_reacquireArg;
-    i32 m_baseSampleRate;
-    u32 m_sampleRate;
+    i32 m_baseBytesPerSecond;
+    u32 m_bytesPerSecond;
     u32 m_caps;
     SoundBufferNode m_instanceNode;
     b32 m_reusable;

@@ -48,7 +48,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
         "SINGLEPLAYER",
         MENU_ITEM_FLAGS_NONE
     );
-    if (g_cdPromptResult) {
+    if (g_spawnMode) {
         item->SetState(MENUSTATE_DISABLED);
     }
     page->AddItem(
@@ -66,7 +66,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
         MENU_ITEM_FLAGS_NONE
     );
     item = page->AddItem("MOVIEZ", "MENU_MAINMENU_MOVIEZ", 0, "MOVIEZ", MENU_ITEM_FLAGS_NONE);
-    if (g_cdPromptResult) {
+    if (g_spawnMode) {
         item->SetState(MENUSTATE_DISABLED);
     }
     page->AddItem(
@@ -144,7 +144,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (g_cdPromptResult) {
+    if (g_spawnMode) {
         item->SetState(MENUSTATE_DISABLED);
     }
     page->AddItem("JOIN", "MENU_MULTIPLAYER_JOIN", IDX(CMD_MULTI_JOIN), NULL, MENU_ITEM_FLAGS_NONE);

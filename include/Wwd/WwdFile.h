@@ -26,12 +26,12 @@ struct WwdHeader {
     u32 m_reserved04;
     u32 m_flags;
     u32 m_reserved0c;
-    char m_levelName[0x40];
+    char m_name[0x40];
     char m_author[0x40];
-    char m_created[0x40];
+    char m_birth[0x40];
     char m_rezFile[0x100];
-    char m_tileDirectory[0x80];
-    char m_palette[0x80];
+    char m_imageDir[0x80];
+    char m_palRez[0x80];
     i32 m_startX;
     i32 m_startY;
     u32 m_reserved2d8;
@@ -42,8 +42,8 @@ struct WwdHeader {
     u32 m_checksum;
     u32 m_reserved2f0;
     char m_launchApp[0x80];
-    char m_imageDirectory[4][0x80];
-    char m_imagePrefix[4][0x20];
+    char m_imageSet[4][0x80];
+    char m_prefix[4][0x20];
 };
 
 struct WwdPlaneHeader {
@@ -63,8 +63,8 @@ struct WwdPlaneHeader {
     i32 m_tilesHigh;
     i32 m_scrollX;
     i32 m_scrollY;
-    i32 m_movementXPercent;
-    i32 m_movementYPercent;
+    i32 m_xPercent;
+    i32 m_yPercent;
     u32 m_fillColor;
     u32 m_imageSetsCount;
     i32 m_objectsCount;

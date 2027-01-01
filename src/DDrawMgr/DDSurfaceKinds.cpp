@@ -142,11 +142,11 @@ b32 CDDrawPrimarySurface::CreatePrimary(
     i32 descFlags,
     i32 backBufferCount
 ) {
-    memset(&m_apiDesc, 0, sizeof(m_apiDesc));
-    m_apiDesc.dwSize = sizeof(DDSURFACEDESC);
-    m_apiDesc.ddsCaps.dwCaps = caps | DDSCAPS_PRIMARYSURFACE;
-    m_apiDesc.dwFlags = descFlags;
-    m_apiDesc.dwBackBufferCount = backBufferCount;
+    memset(&m_ddsd, 0, sizeof(m_ddsd));
+    m_ddsd.dwSize = sizeof(DDSURFACEDESC);
+    m_ddsd.ddsCaps.dwCaps = caps | DDSCAPS_PRIMARYSURFACE;
+    m_ddsd.dwFlags = descFlags;
+    m_ddsd.dwBackBufferCount = backBufferCount;
     if (!CDirectDrawSurface::Init(manager, NULL)) {
         return false;
     }
@@ -165,7 +165,7 @@ b32 CDDrawPrimarySurface::Init(CDirectDrawMgr* manager, const DDSURFACEDESC* des
 
 RVA(0x00148b80, 0xb5)
 b32 CDDrawPrimarySurface::InstallColorFormat() {
-    u32 mask = m_apiDesc.ddpfPixelFormat.dwRBitMask;
+    u32 mask = m_ddsd.ddpfPixelFormat.dwRBitMask;
     i32 count = 0;
     i32 firstBit = -1;
     i32 bit;
@@ -181,7 +181,7 @@ b32 CDDrawPrimarySurface::InstallColorFormat() {
     g_dwRightShiftR = 8 - count;
     g_dwLeftShiftR = firstBit;
 
-    mask = m_apiDesc.ddpfPixelFormat.dwGBitMask;
+    mask = m_ddsd.ddpfPixelFormat.dwGBitMask;
     count = 0;
     firstBit = -1;
     for (bit = 0; bit < 32; bit++) {
@@ -196,7 +196,7 @@ b32 CDDrawPrimarySurface::InstallColorFormat() {
     g_dwRightShiftG = 8 - count;
     g_dwLeftShiftG = firstBit;
 
-    mask = m_apiDesc.ddpfPixelFormat.dwBBitMask;
+    mask = m_ddsd.ddpfPixelFormat.dwBBitMask;
     count = 0;
     firstBit = -1;
     for (bit = 0; bit < 32; bit++) {

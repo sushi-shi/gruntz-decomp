@@ -29,20 +29,20 @@ public:
     GetGridSize() const;
     inline void RecycleCells();
 
-    CPtrArray m_arr;
+    CPtrArray m_exitCells;
     // @identity-TODO: Init zeroes this word and Archive
     // streams it; cell lookup and occupancy operations never consume it.
-    i32 m_reserved90;
+    i32 m_unusedSaved;
 };
 
 inline void CGruntzMapMgr::RecycleCells() {
-    for (i32 i = 0; i < m_arr.GetSize(); i++) {
-        Coord* elem = static_cast<Coord*>(m_arr.GetAt(i));
+    for (i32 i = 0; i < m_exitCells.GetSize(); i++) {
+        Coord* elem = static_cast<Coord*>(m_exitCells.GetAt(i));
         if (elem != NULL) {
             g_coordPool.Push(elem);
         }
     }
-    m_arr.RemoveAll();
+    m_exitCells.RemoveAll();
 }
 
 RVA(0x00085480, 0x52)

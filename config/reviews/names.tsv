@@ -203,18 +203,13 @@ enumerator:PID_SRC_8BPP_SHADE	enumerator	PID_SRC_8BPP_SHADE	include/DDrawMgr/DDS
 enumerator:PID_SYSTEM_MEMORY	enumerator	PID_SYSTEM_MEMORY	include/DDrawMgr/DDSurface.h	2	ours				65f4d7fa0b1f	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
 enumerator:PID_TRANSPARENCY	enumerator	PID_TRANSPARENCY	include/DDrawMgr/DDSurface.h	3	ours				65f4d7fa0b1f	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
 enumerator:PID_VIDEO_MEMORY	enumerator	PID_VIDEO_MEMORY	include/DDrawMgr/DDSurface.h	1	ours				65f4d7fa0b1f	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
-field:PidHeader::m_fill	field	PidHeader::m_fill	include/DDrawMgr/DDSurface.h	1	ours				5f8bb4b2280f	rename:m_user1	user1 of CDib::InitPid, the key index with IDF_KEYINDEX
 field:PidHeader::m_flags	field	PidHeader::m_flags	include/DDrawMgr/DDSurface.h	6	ours				5f8bb4b2280f	keep	the words in front of the pixels; fits CDib::InitPid too
-field:PidHeader::m_formatTag	field	PidHeader::m_formatTag	include/DDrawMgr/DDSurface.h	0	ours				5f8bb4b2280f	rename:m_id	the surviving CDib::InitPid reads the words id, flags, width, height, x, y, user1, user2
 field:PidHeader::m_height	field	PidHeader::m_height	include/DDrawMgr/DDSurface.h	1	ours				5f8bb4b2280f	keep	the words in front of the pixels; fits CDib::InitPid too
 field:PidHeader::m_offsetX	field	PidHeader::m_offsetX	include/DDrawMgr/DDSurface.h	3	ours				5f8bb4b2280f	keep	the words in front of the pixels; fits CDib::InitPid too
 field:PidHeader::m_offsetY	field	PidHeader::m_offsetY	include/DDrawMgr/DDSurface.h	3	ours				5f8bb4b2280f	keep	the words in front of the pixels; fits CDib::InitPid too
 field:PidHeader::m_pixels	field	PidHeader::m_pixels	include/DDrawMgr/DDSurface.h	4	ours				5f8bb4b2280f	keep	the words in front of the pixels; fits CDib::InitPid too
-field:PidHeader::m_reserved1c	field	PidHeader::m_reserved1c	include/DDrawMgr/DDSurface.h	0	ours		address-name		01c61faeb16c	rename:m_user2	user2 of CDib::InitPid, as PidWriteHeader has it
 field:PidHeader::m_width	field	PidHeader::m_width	include/DDrawMgr/DDSurface.h	1	ours				5f8bb4b2280f	keep	the words in front of the pixels; fits CDib::InitPid too
 function:EnumAttachedSurfacesCallback	function	EnumAttachedSurfacesCallback	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	46f5f18ac334	keep	renamed from EnumSurfacesCallback. the callback of IDirectDrawSurface::EnumAttachedSurfaces
-global:g_imageCache	global	g_imageCache	include/DDrawMgr/DDSurface.h	6	ours				bb61e78862ed	rename:g_enumSurfaceArray	collects what the attached-surface callback wraps; fits retail's .bss order (inferred)
-global:g_lut16	global	g_lut16	include/DDrawMgr/DDSurface.h	3	ours				bb61e78862ed	rename:g_pal16	the palette as 16-bit pixels in Blit168; fits retail's .bss order (inferred)
 struct:PidHeader	struct	PidHeader	include/DDrawMgr/DDSurface.h	19	ours			not judged: no destructor or default constructor has a jump	52d21280fa83	keep	the words in front of the pixels; fits CDib::InitPid too
 typedef:PidFlags	typedef	PidFlags	include/DDrawMgr/DDSurface.h	6	ours				d52ceda446fd	keep	fits the decoders in FileImage.cpp and CImage.cpp; bits 0x08 and 0x10, which SavePid sets, have no name
 file:DDSurfaceCaps.h	file	DDSurfaceCaps.h	include/DDrawMgr/DDSurfaceCaps.h	3	ours				e6bf347849ed	pending	
@@ -255,13 +250,11 @@ enumerator:SHADE_RLE_TRANSPARENT_FLAG	enumerator	SHADE_RLE_TRANSPARENT_FLAG	incl
 field:CDDrawShadeBlit::m_blueTable	field	CDDrawShadeBlit::m_blueTable	include/DDrawMgr/DDrawShadeBlit.h	13	ours				4f87633cd5c3	keep	one blend level of g_BlendBlue
 field:CDDrawShadeBlit::m_colorKey	field	CDDrawShadeBlit::m_colorKey	include/DDrawMgr/DDrawShadeBlit.h	8	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
 field:CDDrawShadeBlit::m_doubleScanlines	field	CDDrawShadeBlit::m_doubleScanlines	include/DDrawMgr/DDrawShadeBlit.h	11	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
-field:CDDrawShadeBlit::m_drawType	field	CDDrawShadeBlit::m_drawType	include/DDrawMgr/DDrawShadeBlit.h	15	ours				4f87633cd5c3	rename:m_shadeMode	proposal: its type is ShadeMode; same outside users as m_palDescr
 field:CDDrawShadeBlit::m_dstBpp	field	CDDrawShadeBlit::m_dstBpp	include/DDrawMgr/DDrawShadeBlit.h	32	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
 field:CDDrawShadeBlit::m_greenTable	field	CDDrawShadeBlit::m_greenTable	include/DDrawMgr/DDrawShadeBlit.h	13	ours				4f87633cd5c3	keep	one blend level of g_BlendGreen
 field:CDDrawShadeBlit::m_height	field	CDDrawShadeBlit::m_height	include/DDrawMgr/DDrawShadeBlit.h	11	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
 field:CDDrawShadeBlit::m_isRgb555	field	CDDrawShadeBlit::m_isRgb555	include/DDrawMgr/DDrawShadeBlit.h	8	ours				4f87633cd5c3	keep	the destination is 5-5-5 and not 5-6-5
 field:CDDrawShadeBlit::m_light	field	CDDrawShadeBlit::m_light	include/DDrawMgr/DDrawShadeBlit.h	16	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
-field:CDDrawShadeBlit::m_palDescr	field	CDDrawShadeBlit::m_palDescr	include/DDrawMgr/DDrawShadeBlit.h	29	ours				4f87633cd5c3	rename:m_shadeTable	proposal: it is a CShadeTable, and SBI_WellGoo.cpp, SBI_WarlordHead.cpp, WwdGameObject.cpp and GruntzMgr.cpp use it
 field:CDDrawShadeBlit::m_palette	field	CDDrawShadeBlit::m_palette	include/DDrawMgr/DDrawShadeBlit.h	25	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
 field:CDDrawShadeBlit::m_redTable	field	CDDrawShadeBlit::m_redTable	include/DDrawMgr/DDrawShadeBlit.h	13	ours				4f87633cd5c3	keep	one blend level of g_BlendRed
 field:CDDrawShadeBlit::m_rleData	field	CDDrawShadeBlit::m_rleData	include/DDrawMgr/DDrawShadeBlit.h	146	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
@@ -361,7 +354,6 @@ struct:DDModeInfo	struct	DDModeInfo	include/DDrawMgr/DirectDrawMgr.h	5	ours			no
 struct:DisplayResolution	struct	DisplayResolution	include/DDrawMgr/DirectDrawMgr.h	11	ours			not judged: no destructor or default constructor has a jump	6443227697bd	keep	result of the resolution searches
 file:DynamicMgr.h	file	DynamicMgr.h	include/DDrawMgr/DynamicMgr.h	144	ours				5d1414dfe4c8	keep	inferred: named after its class, which the jump table names (was DDrawChildGroup.h)
 class:CDynamicMgr	class	CDynamicMgr	include/DDrawMgr/DynamicMgr.h	88	ours			not judged: no destructor or default constructor has a jump	b0b3f682799a	keep	inferred: jump table, CSprite* GetNextSprite(); the four engine registries are C<X>Mgr with Get<X>
-field:CDynamicMgr::m_activeGameObjectsById	field	CDynamicMgr::m_activeGameObjectsById	include/DDrawMgr/DynamicMgr.h	6	ours				cc304e2d7f4e	rename:m_activeObjectsById	holds CDynamic objects; cross-file
 field:CDynamicMgr::m_list	field	CDynamicMgr::m_list	include/DDrawMgr/DynamicMgr.h	41	ours				cc304e2d7f4e	keep	ours: the active objects in the order of their sort keys
 field:CDynamicMgr::m_registeredGameObjectsById	field	CDynamicMgr::m_registeredGameObjectsById	include/DDrawMgr/DynamicMgr.h	57	ours				cc304e2d7f4e	rename:m_objectsById	every object of the level, the parked ones too; cross-file
 field:CDynamicMgr::m_spriteScanCursor	field	CDynamicMgr::m_spriteScanCursor	include/DDrawMgr/DynamicMgr.h	4	ours				cc304e2d7f4e	keep	ours: where GetNextSprite goes on
@@ -1096,7 +1088,6 @@ class:CDirectSoundBuffer	class	CDirectSoundBuffer	include/Dsndmgr/DirectSoundBuf
 class:SoundBufferInstance	class	SoundBufferInstance	include/Dsndmgr/DirectSoundBuffer.h	7	ours			not judged: no destructor or default constructor has a jump	af7a07169dab	keep	named for what it is; no build or source names it
 class:SoundSample	class	SoundSample	include/Dsndmgr/DirectSoundBuffer.h	29	ours			not judged: no destructor or default constructor has a jump	af7a07169dab	keep	named for what it is; no build or source names it
 field:CDirectSoundBuffer::m_baseFrequency	field	CDirectSoundBuffer::m_baseFrequency	include/Dsndmgr/DirectSoundBuffer.h	7	ours				f79dcc3afd60	keep	read with every reader and writer in the library; the name fits
-field:CDirectSoundBuffer::m_baseSampleRate	field	CDirectSoundBuffer::m_baseSampleRate	include/Dsndmgr/DirectSoundBuffer.h	5	ours				f79dcc3afd60	rename:m_baseBytesPerSecond	not applied; CreateBuffer sets it from nAvgBytesPerSec
 field:CDirectSoundBuffer::m_caps	field	CDirectSoundBuffer::m_caps	include/Dsndmgr/DirectSoundBuffer.h	8	ours				f79dcc3afd60	keep	read with every reader and writer in the library; the name fits
 field:CDirectSoundBuffer::m_durationMs	field	CDirectSoundBuffer::m_durationMs	include/Dsndmgr/DirectSoundBuffer.h	3	ours				f79dcc3afd60	keep	read with every reader and writer in the library; the name fits
 field:CDirectSoundBuffer::m_dwPlayFlags	field	CDirectSoundBuffer::m_dwPlayFlags	include/Dsndmgr/DirectSoundBuffer.h	6	ours				f79dcc3afd60	proven	member of the surviving DirectX 8 source's 'DSMStrm required functionality'; adopted in the lineage ledger
@@ -1109,8 +1100,6 @@ field:CDirectSoundBuffer::m_reacquireArg	field	CDirectSoundBuffer::m_reacquireAr
 field:CDirectSoundBuffer::m_reacquireCb	field	CDirectSoundBuffer::m_reacquireCb	include/Dsndmgr/DirectSoundBuffer.h	5	ours				f79dcc3afd60	keep	read with every reader and writer in the library; the name fits
 field:CDirectSoundBuffer::m_restoreSource	field	CDirectSoundBuffer::m_restoreSource	include/Dsndmgr/DirectSoundBuffer.h	4	ours				f79dcc3afd60	keep	read with every reader and writer in the library; the name fits
 field:CDirectSoundBuffer::m_reusable	field	CDirectSoundBuffer::m_reusable	include/Dsndmgr/DirectSoundBuffer.h	4	ours				f79dcc3afd60	keep	read with every reader and writer in the library; the name fits
-field:CDirectSoundBuffer::m_sampleCount	field	CDirectSoundBuffer::m_sampleCount	include/Dsndmgr/DirectSoundBuffer.h	5	ours				f79dcc3afd60	rename:m_bufferBytes	not applied; CreateBuffer sets it from the size of the buffer
-field:CDirectSoundBuffer::m_sampleRate	field	CDirectSoundBuffer::m_sampleRate	include/Dsndmgr/DirectSoundBuffer.h	5	ours				f79dcc3afd60	rename:m_bytesPerSecond	not applied; CreateBuffer sets it from nAvgBytesPerSec
 field:CDirectSoundBuffer::m_volume	field	CDirectSoundBuffer::m_volume	include/Dsndmgr/DirectSoundBuffer.h	3	ours				f79dcc3afd60	keep	read with every reader and writer in the library; the name fits
 field:SoundBufferNode::m_buffer	field	SoundBufferNode::m_buffer	include/Dsndmgr/DirectSoundBuffer.h	6	ours				f79dcc3afd60	keep	read with every reader and writer in the library; the name fits
 field:SoundSample::m_instances	field	SoundSample::m_instances	include/Dsndmgr/DirectSoundBuffer.h	9	ours				f79dcc3afd60	keep	fits; its type is a list class of its own, see the proposals
@@ -1184,7 +1173,6 @@ field:CDirectSoundMgr::m_initialized	field	CDirectSoundMgr::m_initialized	includ
 field:CDirectSoundMgr::m_lastRampTickMs	field	CDirectSoundMgr::m_lastRampTickMs	include/Dsndmgr/SoundDevice.h	3	ours				6ca70194f283	keep	read with every reader and writer in the library; the name fits
 field:CDirectSoundMgr::m_primaryBuffer	field	CDirectSoundMgr::m_primaryBuffer	include/Dsndmgr/SoundDevice.h	8	ours				6ca70194f283	keep	read with every reader and writer in the library; the name fits
 field:CDirectSoundMgr::m_reacquireProc	field	CDirectSoundMgr::m_reacquireProc	include/Dsndmgr/SoundDevice.h	3	ours				6ca70194f283	keep	read with every reader and writer in the library; the name fits
-field:CDirectSoundMgr::m_reserved	field	CDirectSoundMgr::m_reserved	include/Dsndmgr/SoundDevice.h	0	ours				6ca70194f283	rename:m_dscaps	not applied; 0x60 bytes after the device are sizeof(DSCAPS), and the DirectX 8 system has a DSCAPS m_dscaps; inferred
 field:CDirectSoundMgr::m_samples	field	CDirectSoundMgr::m_samples	include/Dsndmgr/SoundDevice.h	5	ours				6ca70194f283	keep	read with every reader and writer in the library; the name fits
 field:CDirectSoundMgr::m_volumeRamps	field	CDirectSoundMgr::m_volumeRamps	include/Dsndmgr/SoundDevice.h	8	ours				6ca70194f283	keep	read with every reader and writer in the library; the name fits
 method:CDirectSoundMgr::BuildVolumeTable	method	CDirectSoundMgr::BuildVolumeTable	include/Dsndmgr/SoundDevice.h	1	ours			not judged: library object	38d58ddbd6a6	keep	read with every reader and writer in the library; the name fits
@@ -2121,7 +2109,6 @@ field:CCompConAI::m_toobzPct	field	CCompConAI::m_toobzPct	include/Gruntz/CompCon
 field:CCompConAI::m_toolBrickzPct	field	CCompConAI::m_toolBrickzPct	include/Gruntz/CompConAI.h	3	ours				ed3f0d3b965c	keep	renamed from CBattlezAiController::m_toolBrickzPct. cumulative threshold built from the Battlez attribute it is named for
 field:CCompConAI::m_toolzPct	field	CCompConAI::m_toolzPct	include/Gruntz/CompConAI.h	3	ours				ed3f0d3b965c	keep	renamed from CBattlezAiController::m_toolzPct. cumulative threshold built from the Battlez attribute it is named for
 field:CCompConAI::m_toyzPct	field	CCompConAI::m_toyzPct	include/Gruntz/CompConAI.h	3	ours				ed3f0d3b965c	keep	renamed from CBattlezAiController::m_toyzPct. cumulative threshold built from the Battlez attribute it is named for
-field:CCompConAI::m_triggerMgr	field	CCompConAI::m_triggerMgr	include/Gruntz/CompConAI.h	46	ours				ed3f0d3b965c	keep	renamed from CBattlezAiController::m_triggerMgr. ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
 field:CCompConAI::m_wandzPct	field	CCompConAI::m_wandzPct	include/Gruntz/CompConAI.h	3	ours				ed3f0d3b965c	keep	renamed from CBattlezAiController::m_wandzPct. cumulative threshold built from the Battlez attribute it is named for
 field:CCompConAI::m_welderzPct	field	CCompConAI::m_welderzPct	include/Gruntz/CompConAI.h	3	ours				ed3f0d3b965c	keep	renamed from CBattlezAiController::m_welderzPct. cumulative threshold built from the Battlez attribute it is named for
 field:CCompConAI::m_wingzPct	field	CCompConAI::m_wingzPct	include/Gruntz/CompConAI.h	2	ours				ed3f0d3b965c	keep	renamed from CBattlezAiController::m_wingzPct. cumulative threshold built from the Battlez attribute it is named for
@@ -3103,8 +3090,6 @@ field:CGrunt::m_aiType	field	CGrunt::m_aiType	include/Gruntz/Grunt.h	49	ours				
 field:CGrunt::m_animSetName	field	CGrunt::m_animSetName	include/Gruntz/Grunt.h	148	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_arrivalAction	field	CGrunt::m_arrivalAction	include/Gruntz/Grunt.h	20	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_arrivalCell	field	CGrunt::m_arrivalCell	include/Gruntz/Grunt.h	118	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
-field:CGrunt::m_arrivalFlags	field	CGrunt::m_arrivalFlags	include/Gruntz/Grunt.h	44	ours				ec113c272ff9	rename:m_blockedMask	cross-file (Grunt.h): every reader passes it as blockedMask; its partners are m_passableMask and m_routeBlockedMask
-field:CGrunt::m_arrivalPending	field	CGrunt::m_arrivalPending	include/Gruntz/Grunt.h	23	ours				ec113c272ff9	rename:m_betweenTiles	set when a step takes the next tile, cleared by the two functions that put the grunt on a tile
 field:CGrunt::m_arrivalRerollTiming	field	CGrunt::m_arrivalRerollTiming	include/Gruntz/Grunt.h	20	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_arrivalTargetPx	field	CGrunt::m_arrivalTargetPx	include/Gruntz/Grunt.h	15	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_attackQueued	field	CGrunt::m_attackQueued	include/Gruntz/Grunt.h	35	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
@@ -3114,15 +3099,12 @@ field:CGrunt::m_attackTiming	field	CGrunt::m_attackTiming	include/Gruntz/Grunt.h
 field:CGrunt::m_attackWindupActive	field	CGrunt::m_attackWindupActive	include/Gruntz/Grunt.h	38	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_battlezTargetPlayerIndex	field	CGrunt::m_battlezTargetPlayerIndex	include/Gruntz/Grunt.h	7	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_battlezTask	field	CGrunt::m_battlezTask	include/Gruntz/Grunt.h	8	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
-field:CGrunt::m_blockedVoicePending	field	CGrunt::m_blockedVoicePending	include/Gruntz/Grunt.h	34	ours				ec113c272ff9	rename:m_enemyDetectVoicePending	it gates exactly one voice, 870 = [SG870] ENEMYDETECT in the game attributes file: set when a grunt spawns or goes back to wandering, cleared when the voice is played or no enemy is near
 field:CGrunt::m_bombRunStarting	field	CGrunt::m_bombRunStarting	include/Gruntz/Grunt.h	9	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_brickPickupType	field	CGrunt::m_brickPickupType	include/Gruntz/Grunt.h	13	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_busy	field	CGrunt::m_busy	include/Gruntz/Grunt.h	51	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_carriedToyType	field	CGrunt::m_carriedToyType	include/Gruntz/Grunt.h	12	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
-field:CGrunt::m_cellRemovalNotified	field	CGrunt::m_cellRemovalNotified	include/Gruntz/Grunt.h	7	ours				ec113c272ff9	rename:m_unregisteredFromBoard	says what its accessors say
 field:CGrunt::m_colorIndex	field	CGrunt::m_colorIndex	include/Gruntz/Grunt.h	18	ours				ec113c272ff9	todo	retype: cross-file (Grunt.h): holds a ColorTint, not a PickupType; StepBehavior draws TINT_ORANGE to TINT_CYAN and falls back to TINT_WHITE
 field:CGrunt::m_combatTiming	field	CGrunt::m_combatTiming	include/Gruntz/Grunt.h	4	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
-field:CGrunt::m_commitPx	field	CGrunt::m_commitPx	include/Gruntz/Grunt.h	22	ours				ec113c272ff9	rename:m_previousTilePx	the tile it left with its last step; SnapBack returns there
 field:CGrunt::m_coordList	field	CGrunt::m_coordList	include/Gruntz/Grunt.h	19	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_coordRetryCount	field	CGrunt::m_coordRetryCount	include/Gruntz/Grunt.h	11	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_daFlag	field	CGrunt::m_daFlag	include/Gruntz/Grunt.h	7	ours				ec113c272ff9	keep	the state dump prints it as [da=%d]
@@ -3137,7 +3119,6 @@ field:CGrunt::m_directionData	field	CGrunt::m_directionData	include/Gruntz/Grunt
 field:CGrunt::m_dwell	field	CGrunt::m_dwell	include/Gruntz/Grunt.h	10	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_entranceArmed	field	CGrunt::m_entranceArmed	include/Gruntz/Grunt.h	9	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_entranceCommitted	field	CGrunt::m_entranceCommitted	include/Gruntz/Grunt.h	26	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
-field:CGrunt::m_entrancePx	field	CGrunt::m_entrancePx	include/Gruntz/Grunt.h	20	ours				ec113c272ff9	rename:m_destinationPx	MoveTo stores the pixel the grunt walks to; equal to the current tile when it stands
 field:CGrunt::m_entranceTiming	field	CGrunt::m_entranceTiming	include/Gruntz/Grunt.h	9	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_facing	field	CGrunt::m_facing	include/Gruntz/Grunt.h	50	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_flashTiming	field	CGrunt::m_flashTiming	include/Gruntz/Grunt.h	6	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
@@ -3183,8 +3164,6 @@ field:CGrunt::m_powerupLoopSound	field	CGrunt::m_powerupLoopSound	include/Gruntz
 field:CGrunt::m_powerupSprite	field	CGrunt::m_powerupSprite	include/Gruntz/Grunt.h	14	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_powerupTiming	field	CGrunt::m_powerupTiming	include/Gruntz/Grunt.h	13	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_powerupType	field	CGrunt::m_powerupType	include/Gruntz/Grunt.h	43	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
-field:CGrunt::m_reachExclusionRect	field	CGrunt::m_reachExclusionRect	include/Gruntz/Grunt.h	33	ours				ec113c272ff9	rename:m_toolAAHole	the part of the tool area that does not count; always empty
-field:CGrunt::m_reachRect	field	CGrunt::m_reachRect	include/Gruntz/Grunt.h	40	ours				ec113c272ff9	rename:m_toolAA	read from the attributes key ToolAA
 field:CGrunt::m_recordedFrameTick	field	CGrunt::m_recordedFrameTick	include/Gruntz/Grunt.h	6	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_reserved18c	field	CGrunt::m_reserved18c	include/Gruntz/Grunt.h	5	ours		address-name		5e73a6973e11	todo	saved, some also reset; nothing reads it, so its role is open
 field:CGrunt::m_reserved1a8	field	CGrunt::m_reserved1a8	include/Gruntz/Grunt.h	4	ours		address-name		5e73a6973e11	todo	saved, some also reset; nothing reads it, so its role is open
@@ -3212,7 +3191,6 @@ field:CGrunt::m_spawnProtectionActive	field	CGrunt::m_spawnProtectionActive	incl
 field:CGrunt::m_stamina	field	CGrunt::m_stamina	include/Gruntz/Grunt.h	64	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_staminaSprite	field	CGrunt::m_staminaSprite	include/Gruntz/Grunt.h	18	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_startingItemId	field	CGrunt::m_startingItemId	include/Gruntz/Grunt.h	5	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
-field:CGrunt::m_struckPose	field	CGrunt::m_struckPose	include/Gruntz/Grunt.h	7	ours				ec113c272ff9	rename:m_attackPose	cross-file: StartTargetedAttackAnimation stores the drawn GruntAttackPose in it (retail stores the same register), StartRangedAttackAnimation stores GRUNT_ATTACK2
 field:CGrunt::m_tileMoveCommitted	field	CGrunt::m_tileMoveCommitted	include/Gruntz/Grunt.h	14	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_timePerTile	field	CGrunt::m_timePerTile	include/Gruntz/Grunt.h	9	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_toobWaterMode	field	CGrunt::m_toobWaterMode	include/Gruntz/Grunt.h	21	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
@@ -3224,10 +3202,7 @@ field:CGrunt::m_toyTileIndex	field	CGrunt::m_toyTileIndex	include/Gruntz/Grunt.h
 field:CGrunt::m_toyTime	field	CGrunt::m_toyTime	include/Gruntz/Grunt.h	16	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_toyTimeSprite	field	CGrunt::m_toyTimeSprite	include/Gruntz/Grunt.h	17	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_toyTiming	field	CGrunt::m_toyTiming	include/Gruntz/Grunt.h	9	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
-field:CGrunt::m_toyUseExclusionRect	field	CGrunt::m_toyUseExclusionRect	include/Gruntz/Grunt.h	16	ours				ec113c272ff9	rename:m_toyAAHole	with m_toolAAHole
-field:CGrunt::m_toyUseRect	field	CGrunt::m_toyUseRect	include/Gruntz/Grunt.h	16	ours				ec113c272ff9	rename:m_toyAA	the toy counterpart of the tool area
 field:CGrunt::m_toyVariantThreshold	field	CGrunt::m_toyVariantThreshold	include/Gruntz/Grunt.h	7	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
-field:CGrunt::m_triggerMgr	field	CGrunt::m_triggerMgr	include/Gruntz/Grunt.h	151	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_unitIndex	field	CGrunt::m_unitIndex	include/Gruntz/Grunt.h	73	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_unusedBattleCell	field	CGrunt::m_unusedBattleCell	include/Gruntz/Grunt.h	8	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_vehicleLoopSound	field	CGrunt::m_vehicleLoopSound	include/Gruntz/Grunt.h	7	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
@@ -3360,7 +3335,7 @@ method:CGrunt::IsPtInToolAA	method	CGrunt::IsPtInToolAA	include/Gruntz/Grunt.h	5
 method:CGrunt::IsPtInToyAA	method	CGrunt::IsPtInToyAA	include/Gruntz/Grunt.h	7	ours			fits	dfc02efd0d2e	keep	renamed from CGrunt::IsInToyUseRange. fits the jump table together with IsPtInToolAA; the same test on the toy rectangle
 method:CGrunt::IsSelected	method	CGrunt::IsSelected	include/Gruntz/Grunt.h	3	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::IsSpawnProtected	method	CGrunt::IsSpawnProtected	include/Gruntz/Grunt.h	4	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
-method:CGrunt::IsUnregisteredFromBoard	method	CGrunt::IsUnregisteredFromBoard	include/Gruntz/Grunt.h	2	ours		accessor:m_cellRemovalNotified	not judged: no retail address	d4c245714abb	keep	with m_unregisteredFromBoard
+method:CGrunt::IsUnregisteredFromBoard	method	CGrunt::IsUnregisteredFromBoard	include/Gruntz/Grunt.h	2	ours			not judged: no retail address	dfc02efd0d2e	keep	with m_unregisteredFromBoard
 method:CGrunt::LastTilePx	method	CGrunt::LastTilePx	include/Gruntz/Grunt.h	66	ours			not judged: no retail address	dfc02efd0d2e	rename:TilePx	with its member
 method:CGrunt::Load	method	CGrunt::Load	include/Gruntz/Grunt.h	1	ours			fits	dfc02efd0d2e	proven	jump table: the family Load, fits its slot (2 access forms fit: QM) (was LoadStateRecord)
 method:CGrunt::LoseItem	method	CGrunt::LoseItem	include/Gruntz/Grunt.h	4	ours			fits	dfc02efd0d2e	proven	jump table: with `GiveItem` (was LoseMovementTool)
@@ -3636,7 +3611,6 @@ field:CGruntMgr::m_cameraSprite	field	CGruntMgr::m_cameraSprite	include/Gruntz/G
 field:CGruntMgr::m_cameraTargetIdentity	field	CGruntMgr::m_cameraTargetIdentity	include/Gruntz/GruntMgr.h	8	ours				0becc27e0095	keep	read every reader and writer; the name fits
 field:CGruntMgr::m_cameraTrackingActive	field	CGruntMgr::m_cameraTrackingActive	include/Gruntz/GruntMgr.h	9	ours				0becc27e0095	keep	read every reader and writer; the name fits
 field:CGruntMgr::m_collectedWarpStoneFragments	field	CGruntMgr::m_collectedWarpStoneFragments	include/Gruntz/GruntMgr.h	11	ours				0becc27e0095	keep	read every reader and writer; the name fits
-field:CGruntMgr::m_countdownActive	field	CGruntMgr::m_countdownActive	include/Gruntz/GruntMgr.h	10	ours				0becc27e0095	rename:m_finishCheckActive	true from level start until the end-of-level overlay opens; it counts nothing. Users: GooWellMgr.cpp, Play.cpp, TriggerMgr.cpp, TriggerMgrGrid.cpp
 field:CGruntMgr::m_finishDelayTiming	field	CGruntMgr::m_finishDelayTiming	include/Gruntz/GruntMgr.h	5	ours				0becc27e0095	keep	read every reader and writer; the name fits
 field:CGruntMgr::m_finishReason	field	CGruntMgr::m_finishReason	include/Gruntz/GruntMgr.h	8	ours				0becc27e0095	keep	read every reader and writer; the name fits
 field:CGruntMgr::m_finishState	field	CGruntMgr::m_finishState	include/Gruntz/GruntMgr.h	17	ours				0becc27e0095	keep	read every reader and writer; the name fits
@@ -3872,7 +3846,6 @@ function:TileCenterPixel	function	TileCenterPixel	include/Gruntz/GruntToolInline
 file:GruntToySprite.h	file	GruntToySprite.h	include/Gruntz/GruntToySprite.h	5	ours				eda82999f96e	pending	
 class:CGruntToySprite	class	CGruntToySprite	include/Gruntz/GruntToySprite.h	14	rtti	RTTI class CGruntToySprite		fits	c2e08d96fd62	auto:rtti	
 field:CGruntToySprite::m_gruntIdentity	field	CGruntToySprite::m_gruntIdentity	include/Gruntz/GruntToySprite.h	7	ours				0926d45d462b	pending	
-field:CGruntToySprite::m_lastLayer	field	CGruntToySprite::m_lastLayer	include/Gruntz/GruntToySprite.h	7	ours				0926d45d462b	rename:m_toyType	proposal: the PickupType of the toy whose icon is shown; no layer
 global:CGruntToySprite::m_stateMap	global	CGruntToySprite::m_stateMap	include/Gruntz/GruntToySprite.h	1	ours				41184c54fbd8	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CGruntToySprite>::s_table)
 method:CGruntToySprite::Archive	method	CGruntToySprite::Archive	include/Gruntz/GruntToySprite.h	0	ours			fits	b1f19a054533	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CGruntToySprite::BuildStateMap	method	CGruntToySprite::BuildStateMap	include/Gruntz/GruntToySprite.h	1	ours			fits	b1f19a054533	proven	jump table: 32 of 32 logics (was RegisterActs)
@@ -4218,8 +4191,6 @@ enumerator:WARP_UNSET	enumerator	WARP_UNSET	include/Gruntz/GruntzDebugDialog.h	6
 function:Debug_GruntTypeDlg	function	Debug_GruntTypeDlg	include/Gruntz/GruntzDebugDialog.h	1	ours			fits	51a9d53981da	proven	jump table: named after the dialog resource, 12 of 12 (was DebugGruntTypeDialogProc)
 file:GruntzMapMgr.h	file	GruntzMapMgr.h	include/Gruntz/GruntzMapMgr.h	103	ours				875445d2d820	keep	named for its class
 class:CGruntzMapMgr	class	CGruntzMapMgr	include/Gruntz/GruntzMapMgr.h	30	rtti	RTTI class CGruntzMapMgr		fits	21d440cf12dc	auto:rtti	
-field:CGruntzMapMgr::m_arr	field	CGruntzMapMgr::m_arr	include/Gruntz/GruntzMapMgr.h	11	ours				42cdf75f5cc4	rename:m_exitCells	only MarkExitArea of BrickzLoad.cpp fills it, with the cells around an exit, and empties it again; BrickzLoad.cpp uses it
-field:CGruntzMapMgr::m_reserved90	field	CGruntzMapMgr::m_reserved90	include/Gruntz/GruntzMapMgr.h	5	ours		address-name		bdd045a12b22	rename:m_unusedSaved	zeroed by BuildCellAttributes, saved and loaded, never read; BrickzLoad.cpp uses it
 method:CGruntzMapMgr::AcquireCellOccupancy	method	CGruntzMapMgr::AcquireCellOccupancy	include/Gruntz/GruntzMapMgr.h	8	ours			not judged: no retail address	6bcbcf7bc36a	keep	our name; body in MapCellInline.h
 method:CGruntzMapMgr::Archive	method	CGruntzMapMgr::Archive	include/Gruntz/GruntzMapMgr.h	1	ours			fits	6bcbcf7bc36a	proven	jump table: the family Archive, fits its slot (was SerializeDispatch)
 method:CGruntzMapMgr::GetGridSize	method	CGruntzMapMgr::GetGridSize	include/Gruntz/GruntzMapMgr.h	1	ours			not judged: no retail address	6bcbcf7bc36a	keep	width and height of the map in cells; body in MapCellInline.h
@@ -4231,7 +4202,6 @@ method:CGruntzMapMgr::Term	method	CGruntzMapMgr::Term	include/Gruntz/GruntzMapMg
 method:CGruntzMapMgr::TileIdAt	method	CGruntzMapMgr::TileIdAt	include/Gruntz/GruntzMapMgr.h	4	ours			not judged: no retail address	6bcbcf7bc36a	keep	tile id of a cell; body in MapCellInline.h
 file:GruntzMgr.h	file	GruntzMgr.h	include/Gruntz/GruntzMgr.h	103	ours				213553d1227b	keep	the class CGruntzMgr
 class:CGruntzMgr	class	CGruntzMgr	include/Gruntz/GruntzMgr.h	248	rtti	RTTI class CGruntzMgr		fits	c07a61f84caf	auto:rtti	
-field:CGruntzMgr::m_chatLog	field	CGruntzMgr::m_chatLog	include/Gruntz/GruntzMgr.h	5	ours				53f2bbf27f55	rename:m_chatMgr	proposal, in the inline body of ChatLog(): a CChatMgr
 field:CGruntzMgr::m_cheatMgr	field	CGruntzMgr::m_cheatMgr	include/Gruntz/GruntzMgr.h	5	ours				53f2bbf27f55	keep	fits every reader and writer
 field:CGruntzMgr::m_colorDepth	field	CGruntzMgr::m_colorDepth	include/Gruntz/GruntzMgr.h	14	ours				53f2bbf27f55	keep	fits every reader and writer
 field:CGruntzMgr::m_commandMgr	field	CGruntzMgr::m_commandMgr	include/Gruntz/GruntzMgr.h	8	ours				53f2bbf27f55	keep	fits every reader and writer
@@ -4243,23 +4213,19 @@ field:CGruntzMgr::m_driveLetter	field	CGruntzMgr::m_driveLetter	include/Gruntz/G
 field:CGruntzMgr::m_driveLetterProbed	field	CGruntzMgr::m_driveLetterProbed	include/Gruntz/GruntzMgr.h	3	ours				53f2bbf27f55	keep	fits every reader and writer
 field:CGruntzMgr::m_faderMgr	field	CGruntzMgr::m_faderMgr	include/Gruntz/GruntzMgr.h	5	ours				53f2bbf27f55	keep	fits every reader and writer
 field:CGruntzMgr::m_gameMode	field	CGruntzMgr::m_gameMode	include/Gruntz/GruntzMgr.h	90	ours				53f2bbf27f55	keep	fits every reader and writer
-field:CGruntzMgr::m_gameStats	field	CGruntzMgr::m_gameStats	include/Gruntz/GruntzMgr.h	19	ours				53f2bbf27f55	rename:m_statsMgr	proposal: a CStatsMgr
 field:CGruntzMgr::m_gruntPalettes	field	CGruntzMgr::m_gruntPalettes	include/Gruntz/GruntzMgr.h	6	ours				53f2bbf27f55	keep	fits every reader and writer
 field:CGruntzMgr::m_isAmbientEnabled	field	CGruntzMgr::m_isAmbientEnabled	include/Gruntz/GruntzMgr.h	5	ours				53f2bbf27f55	keep	the registry key it is read from and written to
 field:CGruntzMgr::m_isBuiltInBattlezLevel	field	CGruntzMgr::m_isBuiltInBattlezLevel	include/Gruntz/GruntzMgr.h	14	ours				53f2bbf27f55	keep	fits every reader and writer
 field:CGruntzMgr::m_isBuiltInMultiplayerLevel	field	CGruntzMgr::m_isBuiltInMultiplayerLevel	include/Gruntz/GruntzMgr.h	12	ours				53f2bbf27f55	keep	fits every reader and writer
-field:CGruntzMgr::m_isCheckpointPrompts	field	CGruntzMgr::m_isCheckpointPrompts	include/Gruntz/GruntzMgr.h	5	ours				53f2bbf27f55	rename:m_checkpointPrompts	proposal: the registry key Checkpoint Prompts
 field:CGruntzMgr::m_isCustomLevel	field	CGruntzMgr::m_isCustomLevel	include/Gruntz/GruntzMgr.h	13	ours				53f2bbf27f55	keep	fits every reader and writer
 field:CGruntzMgr::m_isEasyMode	field	CGruntzMgr::m_isEasyMode	include/Gruntz/GruntzMgr.h	10	ours				53f2bbf27f55	keep	the registry key it is read from and written to
 field:CGruntzMgr::m_isEffectsEnabled	field	CGruntzMgr::m_isEffectsEnabled	include/Gruntz/GruntzMgr.h	6	ours				53f2bbf27f55	keep	the registry key it is read from and written to
 field:CGruntzMgr::m_isHighDetail	field	CGruntzMgr::m_isHighDetail	include/Gruntz/GruntzMgr.h	6	ours				53f2bbf27f55	keep	the registry key it is read from and written to
 field:CGruntzMgr::m_isInterlaced	field	CGruntzMgr::m_isInterlaced	include/Gruntz/GruntzMgr.h	5	ours				53f2bbf27f55	keep	the registry key it is read from and written to
 field:CGruntzMgr::m_isVoiceEnabled	field	CGruntzMgr::m_isVoiceEnabled	include/Gruntz/GruntzMgr.h	6	ours				53f2bbf27f55	keep	the registry key it is read from and written to
-field:CGruntzMgr::m_lightFxMgr	field	CGruntzMgr::m_lightFxMgr	include/Gruntz/GruntzMgr.h	6	ours				53f2bbf27f55	rename:m_lightMgr	proposal, in the inline body of GetLightFxMgr(): a CLightMgr
 field:CGruntzMgr::m_loadingSaveGame	field	CGruntzMgr::m_loadingSaveGame	include/Gruntz/GruntzMgr.h	9	ours				53f2bbf27f55	keep	fits every reader and writer
 field:CGruntzMgr::m_lobby	field	CGruntzMgr::m_lobby	include/Gruntz/GruntzMgr.h	14	ours				53f2bbf27f55	keep	fits every reader and writer
 field:CGruntzMgr::m_lobbyProbed	field	CGruntzMgr::m_lobbyProbed	include/Gruntz/GruntzMgr.h	4	ours				53f2bbf27f55	keep	fits every reader and writer
-field:CGruntzMgr::m_lobbyResult	field	CGruntzMgr::m_lobbyResult	include/Gruntz/GruntzMgr.h	6	ours				53f2bbf27f55	rename:m_isLobbyLaunch	proposal: the answer InitializeLobbyConnectionSettings keeps
 field:CGruntzMgr::m_midi	field	CGruntzMgr::m_midi	include/Gruntz/GruntzMgr.h	36	ours				53f2bbf27f55	keep	fits every reader and writer
 field:CGruntzMgr::m_modalBusy	field	CGruntzMgr::m_modalBusy	include/Gruntz/GruntzMgr.h	17	ours				53f2bbf27f55	keep	fits every reader and writer
 field:CGruntzMgr::m_modeSize	field	CGruntzMgr::m_modeSize	include/Gruntz/GruntzMgr.h	26	ours				53f2bbf27f55	keep	fits every reader and writer
@@ -4277,8 +4243,6 @@ field:CGruntzMgr::m_reservedcc	field	CGruntzMgr::m_reservedcc	include/Gruntz/Gru
 field:CGruntzMgr::m_resourceArchive	field	CGruntzMgr::m_resourceArchive	include/Gruntz/GruntzMgr.h	18	ours				53f2bbf27f55	keep	fits every reader and writer
 field:CGruntzMgr::m_rezOnCd	field	CGruntzMgr::m_rezOnCd	include/Gruntz/GruntzMgr.h	3	ours				53f2bbf27f55	keep	renamed from CGruntzMgr::m_haveRez. done: true only when the archive is found on the CD
 field:CGruntzMgr::m_runsFromCd	field	CGruntzMgr::m_runsFromCd	include/Gruntz/GruntzMgr.h	3	ours				53f2bbf27f55	keep	renamed from CGruntzMgr::m_inGameDir. done: true when the current directory is on the CD drive
-field:CGruntzMgr::m_saveGame	field	CGruntzMgr::m_saveGame	include/Gruntz/GruntzMgr.h	25	ours				53f2bbf27f55	rename:m_saveMgr	proposal, in the inline body of GetSaveGame(): a CSaveMgr
-field:CGruntzMgr::m_saveInfoRec	field	CGruntzMgr::m_saveInfoRec	include/Gruntz/GruntzMgr.h	11	ours				53f2bbf27f55	rename:m_saveSlot	proposal, in the inline body of SetSaveSlot(): a SaveSlot*
 field:CGruntzMgr::m_savedModeSize	field	CGruntzMgr::m_savedModeSize	include/Gruntz/GruntzMgr.h	18	ours				53f2bbf27f55	keep	fits every reader and writer
 field:CGruntzMgr::m_scrollSpeed	field	CGruntzMgr::m_scrollSpeed	include/Gruntz/GruntzMgr.h	5	ours				53f2bbf27f55	keep	the registry key it is read from and written to
 field:CGruntzMgr::m_settings	field	CGruntzMgr::m_settings	include/Gruntz/GruntzMgr.h	75	ours				53f2bbf27f55	keep	fits every reader and writer
@@ -4288,13 +4252,9 @@ field:CGruntzMgr::m_stateStack	field	CGruntzMgr::m_stateStack	include/Gruntz/Gru
 field:CGruntzMgr::m_strMoviePath	field	CGruntzMgr::m_strMoviePath	include/Gruntz/GruntzMgr.h	10	ours				53f2bbf27f55	keep	fits every reader and writer
 field:CGruntzMgr::m_strRezPath	field	CGruntzMgr::m_strRezPath	include/Gruntz/GruntzMgr.h	5	ours				53f2bbf27f55	keep	fits every reader and writer
 field:CGruntzMgr::m_strWorldFile	field	CGruntzMgr::m_strWorldFile	include/Gruntz/GruntzMgr.h	97	ours				53f2bbf27f55	keep	fits every reader and writer
-field:CGruntzMgr::m_tileGrid	field	CGruntzMgr::m_tileGrid	include/Gruntz/GruntzMgr.h	8	ours				53f2bbf27f55	rename:m_mapMgr	proposal: a CGruntzMapMgr, its accessor is GetMapMgr
-field:CGruntzMgr::m_triggerMgr	field	CGruntzMgr::m_triggerMgr	include/Gruntz/GruntzMgr.h	42	ours				53f2bbf27f55	rename:m_gruntMgr	proposal: a CGruntMgr, no trigger manager
 field:CGruntzMgr::m_viewBounds	field	CGruntzMgr::m_viewBounds	include/Gruntz/GruntzMgr.h	7	ours				53f2bbf27f55	keep	fits every reader and writer
-field:CGruntzMgr::m_voiceManager	field	CGruntzMgr::m_voiceManager	include/Gruntz/GruntzMgr.h	12	ours				53f2bbf27f55	rename:m_voiceMgr	proposal, in the inline body of VoiceMgr()
 field:CGruntzMgr::m_voiceVolume	field	CGruntzMgr::m_voiceVolume	include/Gruntz/GruntzMgr.h	3	ours				53f2bbf27f55	keep	the registry key it is read from and written to
 field:CGruntzMgr::m_world	field	CGruntzMgr::m_world	include/Gruntz/GruntzMgr.h	66	ours				53f2bbf27f55	keep	fits every reader and writer
-field:CGruntzMgr::m_worldSounds	field	CGruntzMgr::m_worldSounds	include/Gruntz/GruntzMgr.h	37	ours				53f2bbf27f55	rename:m_ambientSoundMgr	proposal: a CAmbientSoundMgr
 function:Debug_JumpLevelDlg	function	Debug_JumpLevelDlg	include/Gruntz/GruntzMgr.h	1	ours			fits	d0f42a5492a5	proven	jump table: named after the dialog resource, 12 of 12 (was JumpLevelDialogProc)
 function:Debug_PositionDlg	function	Debug_PositionDlg	include/Gruntz/GruntzMgr.h	1	ours			fits	d0f42a5492a5	proven	jump table: named after the dialog resource, 12 of 12 (was WarpDialogProc)
 function:Debug_SkillDlg	function	Debug_SkillDlg	include/Gruntz/GruntzMgr.h	1	ours			fits	d0f42a5492a5	proven	jump table: named after the dialog resource, 12 of 12 (was SetSkillLevelDialogProc)
@@ -4364,7 +4324,7 @@ method:CGruntzMgr::GetGameMode	method	CGruntzMgr::GetGameMode	include/Gruntz/Gru
 method:CGruntzMgr::GetGruntMgr	method	CGruntzMgr::GetGruntMgr	include/Gruntz/GruntzMgr.h	212	ours			not judged: no retail address	ea12605d6fc3	keep	renamed from CGruntzMgr::GetTriggerMgr. proposal: the class is CGruntMgr; the two accessors retail keeps are GetMapMgr and GetCheatMgr
 method:CGruntzMgr::GetLevelCRC	method	CGruntzMgr::GetLevelCRC	include/Gruntz/GruntzMgr.h	4	ours			fits	ea12605d6fc3	keep	inferred: jump table: likely (was ResolveLevelChecksum)
 method:CGruntzMgr::GetLightMgr	method	CGruntzMgr::GetLightMgr	include/Gruntz/GruntzMgr.h	20	ours			not judged: no retail address	ea12605d6fc3	keep	renamed from CGruntzMgr::GetLightFxMgr. proposal: the class is CLightMgr, as GetMapMgr and GetCheatMgr
-method:CGruntzMgr::GetMapMgr	method	CGruntzMgr::GetMapMgr	include/Gruntz/GruntzMgr.h	263	ours		accessor:m_tileGrid	fits	89588a3fdb0e	proven	jump table: with `GetCheatMgr` (was GetTileGrid)
+method:CGruntzMgr::GetMapMgr	method	CGruntzMgr::GetMapMgr	include/Gruntz/GruntzMgr.h	263	ours			fits	ea12605d6fc3	proven	jump table: with `GetCheatMgr` (was GetTileGrid)
 method:CGruntzMgr::GetMidiMgr	method	CGruntzMgr::GetMidiMgr	include/Gruntz/GruntzMgr.h	48	ours			not judged: no retail address	ea12605d6fc3	keep	renamed from CGruntzMgr::GetMidiManager. proposal: the class is CMidiMgr, as GetMapMgr and GetCheatMgr
 method:CGruntzMgr::GetModeSize	method	CGruntzMgr::GetModeSize	include/Gruntz/GruntzMgr.h	25	ours			not judged: no retail address	ea12605d6fc3	keep	fits every reader
 method:CGruntzMgr::GetPlayer	method	CGruntzMgr::GetPlayer	include/Gruntz/GruntzMgr.h	147	ours			not judged: no retail address	ea12605d6fc3	keep	fits every reader
@@ -4556,7 +4516,6 @@ field:CGruntzStatusBar::m_gruntWellTargetLevel	field	CGruntzStatusBar::m_gruntWe
 field:CGruntzStatusBar::m_gruntzTabButton	field	CGruntzStatusBar::m_gruntzTabButton	include/Gruntz/GruntzStatusBar.h	12	ours				74a4c56632fb	keep	fits every reader and writer in the unit
 field:CGruntzStatusBar::m_layoutLocked	field	CGruntzStatusBar::m_layoutLocked	include/Gruntz/GruntzStatusBar.h	37	ours				74a4c56632fb	keep	fits every reader and writer in the unit
 field:CGruntzStatusBar::m_leftMachine	field	CGruntzStatusBar::m_leftMachine	include/Gruntz/GruntzStatusBar.h	29	ours				74a4c56632fb	keep	fits every reader and writer in the unit
-field:CGruntzStatusBar::m_levelOverlayActive	field	CGruntzStatusBar::m_levelOverlayActive	include/Gruntz/GruntzStatusBar.h	18	ours				74a4c56632fb	rename:m_dialogActive	outside the lane. AddDialogItems, RemoveDialog, TAB_DIALOG
 field:CGruntzStatusBar::m_multiTabButton	field	CGruntzStatusBar::m_multiTabButton	include/Gruntz/GruntzStatusBar.h	12	ours				74a4c56632fb	keep	fits every reader and writer in the unit
 field:CGruntzStatusBar::m_multiplayerPlayerIndex	field	CGruntzStatusBar::m_multiplayerPlayerIndex	include/Gruntz/GruntzStatusBar.h	13	ours				74a4c56632fb	keep	fits every reader and writer in the unit
 field:CGruntzStatusBar::m_nextItem	field	CGruntzStatusBar::m_nextItem	include/Gruntz/GruntzStatusBar.h	17	ours				74a4c56632fb	keep	renamed from CGruntzStatusBar::m_deliveryPickupType. done; inferred: GetNextItem returns it, SetNextItem sets it
@@ -4565,11 +4524,9 @@ field:CGruntzStatusBar::m_nextItemImage	field	CGruntzStatusBar::m_nextItemImage	
 field:CGruntzStatusBar::m_nextItemRect	field	CGruntzStatusBar::m_nextItemRect	include/Gruntz/GruntzStatusBar.h	31	ours				74a4c56632fb	keep	renamed from CGruntzStatusBar::m_deliveryItemRect. done; inferred: UpdateNextItem
 field:CGruntzStatusBar::m_nextItemState	field	CGruntzStatusBar::m_nextItemState	include/Gruntz/GruntzStatusBar.h	14	ours				74a4c56632fb	keep	renamed from CGruntzStatusBar::m_resourceDeliveryPhase. done; inferred: SetNextItem, UpdateNextItem
 field:CGruntzStatusBar::m_nextItemTargetX	field	CGruntzStatusBar::m_nextItemTargetX	include/Gruntz/GruntzStatusBar.h	10	ours				74a4c56632fb	keep	renamed from CGruntzStatusBar::m_deliveryTargetX. done; inferred: UpdateNextItem
-field:CGruntzStatusBar::m_observerTabAvailable	field	CGruntzStatusBar::m_observerTabAvailable	include/Gruntz/GruntzStatusBar.h	8	ours				74a4c56632fb	rename:m_observeAvailable	outside the lane: Play.cpp. It says that the dialog has the OBSERVE button, no tab
 field:CGruntzStatusBar::m_pad4e4	field	CGruntzStatusBar::m_pad4e4	include/Gruntz/GruntzStatusBar.h	0	ours		address-name		2cc210447404	todo	saved or only reserved; no reader in any function of the unit
 field:CGruntzStatusBar::m_pendingItemCount	field	CGruntzStatusBar::m_pendingItemCount	include/Gruntz/GruntzStatusBar.h	11	ours				74a4c56632fb	keep	renamed from CGruntzStatusBar::m_pendingResourceDeliveries. done; inferred: StartGruntMachine counts it while the machine runs
 field:CGruntzStatusBar::m_position	field	CGruntzStatusBar::m_position	include/Gruntz/GruntzStatusBar.h	44	ours				74a4c56632fb	keep	fits every reader and writer in the unit
-field:CGruntzStatusBar::m_quitConfirmationActive	field	CGruntzStatusBar::m_quitConfirmationActive	include/Gruntz/GruntzStatusBar.h	17	ours				74a4c56632fb	rename:m_quitDialogActive	outside the lane. The dialog with AREYOUSURE, YES and NO
 field:CGruntzStatusBar::m_redrawFrames	field	CGruntzStatusBar::m_redrawFrames	include/Gruntz/GruntzStatusBar.h	9	ours				74a4c56632fb	keep	fits every reader and writer in the unit
 field:CGruntzStatusBar::m_reserved2a0	field	CGruntzStatusBar::m_reserved2a0	include/Gruntz/GruntzStatusBar.h	1	ours		address-name		2cc210447404	todo	saved or only reserved; no reader in any function of the unit
 field:CGruntzStatusBar::m_reserved2b0	field	CGruntzStatusBar::m_reserved2b0	include/Gruntz/GruntzStatusBar.h	2	ours		address-name		2cc210447404	todo	saved or only reserved; no reader in any function of the unit
@@ -4860,7 +4817,6 @@ field:CInitLevel::m_currentLevelIndex	field	CInitLevel::m_currentLevelIndex	incl
 field:CInitLevel::m_objectResources	field	CInitLevel::m_objectResources	include/Gruntz/InitLevel.h	12	ours				c2a9c17abd21	keep	the CSetList of the object resources the level wants
 function:InitLevel	function	InitLevel	include/Gruntz/InitLevel.h	1	ours			fits	349a03ea4f86	proven	jump table: fits 0x99d10; named as a friend in InitLevel.h now, which the list takes for its owner
 global:g_initLevel	global	g_initLevel	include/Gruntz/InitLevel.h	3	ours				58582abf3b2f	keep	renamed from g_areaMgr. renamed: the one CInitLevel of the game, no area manager; no neighbour in .bss to test the name
-global:g_pAreaMgr	global	g_pAreaMgr	include/Gruntz/InitLevel.h	2	ours				58582abf3b2f	rename:g_pInitLevel	pointer to the one CInitLevel; Play.cpp is its only user
 method:CInitLevel::Clear	method	CInitLevel::Clear	include/Gruntz/InitLevel.h	3	ours			fits	1cc4f9a814bd	keep	jump table: fits 0x9a0b0 as a private member (one bucket, 0.02%), the only short verb of 60 that does
 method:CInitLevel::Init	method	CInitLevel::Init	include/Gruntz/InitLevel.h	1	ours			fits	1cc4f9a814bd	proven	jump table: common to the managers (was InitializeLevel)
 method:CInitLevel::InitLevel1	method	CInitLevel::InitLevel1	include/Gruntz/InitLevel.h	1	ours			fits	1cc4f9a814bd	proven	jump table: 40 of 40 slots, InitLevel1 to InitLevel40 (was InitializeArea1Stage1)
@@ -5145,7 +5101,6 @@ enumerator:PATH_NODES_PER_CELL	enumerator	PATH_NODES_PER_CELL	include/Gruntz/Map
 field:CClosedList::m_count	field	CClosedList::m_count	include/Gruntz/MapMgr.h	6	ours				d383477f2c74	keep	number of records in the block
 field:CClosedList::m_freeList	field	CClosedList::m_freeList	include/Gruntz/MapMgr.h	10	ours				d383477f2c74	keep	head of the chain of free records
 field:CClosedList::m_storage	field	CClosedList::m_storage	include/Gruntz/MapMgr.h	8	ours				d383477f2c74	keep	the allocated block
-field:CMapMgr::m_attrMgr	field	CMapMgr::m_attrMgr	include/Gruntz/MapMgr.h	3	ours				d383477f2c74	rename:m_world	a CWap: the world object whose level gives the tile attributes, as CMiniMap::m_world; used by BrickzLoad.cpp and Play.cpp
 field:CMapMgr::m_blockedMask	field	CMapMgr::m_blockedMask	include/Gruntz/MapMgr.h	7	ours				d383477f2c74	keep	cell flags that stop the running path search
 field:CMapMgr::m_bounds	field	CMapMgr::m_bounds	include/Gruntz/MapMgr.h	8	ours				d383477f2c74	keep	cells the path search may enter
 field:CMapMgr::m_cellCount	field	CMapMgr::m_cellCount	include/Gruntz/MapMgr.h	6	ours				d383477f2c74	keep	width times height
@@ -5478,7 +5433,6 @@ field:CMotionMgr::m_maxVelocity	field	CMotionMgr::m_maxVelocity	include/Gruntz/M
 field:CMotionMgr::m_minBounds	field	CMotionMgr::m_minBounds	include/Gruntz/MotionMgr.h	17	ours				46df47e54548	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
 field:CMotionMgr::m_position	field	CMotionMgr::m_position	include/Gruntz/MotionMgr.h	35	ours				46df47e54548	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
 field:CMotionMgr::m_previousPosition	field	CMotionMgr::m_previousPosition	include/Gruntz/MotionMgr.h	3	ours				46df47e54548	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
-field:CMotionMgr::m_reservedc0	field	CMotionMgr::m_reservedc0	include/Gruntz/MotionMgr.h	7	ours		address-name		8f8e134793a7	rename:m_reservedVector	cross-file: offset in the name; zeroed and streamed by MovingLogicSerial.cpp, never read
 field:CMotionMgr::m_step	field	CMotionMgr::m_step	include/Gruntz/MotionMgr.h	13	ours				46df47e54548	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
 field:CMotionMgr::m_stepDisabled	field	CMotionMgr::m_stepDisabled	include/Gruntz/MotionMgr.h	4	ours				46df47e54548	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
 field:CMotionMgr::m_time	field	CMotionMgr::m_time	include/Gruntz/MotionMgr.h	7	ours				46df47e54548	keep	fits every reader and writer in MovingLogic.cpp, MovingLogicSerial.cpp and Grunt.cpp
@@ -6074,7 +6028,6 @@ field:CObjectDropper::m_lastDropPlayerIndex	field	CObjectDropper::m_lastDropPlay
 field:CObjectDropper::m_lastDropUnitIndex	field	CObjectDropper::m_lastDropUnitIndex	include/Gruntz/ObjectDropper.h	11	ours				b6d601bd5fcc	keep	the grunt it dropped on last, -1 for none
 field:CObjectDropper::m_posX	field	CObjectDropper::m_posX	include/Gruntz/ObjectDropper.h	12	ours				b6d601bd5fcc	keep	unrounded position
 field:CObjectDropper::m_posY	field	CObjectDropper::m_posY	include/Gruntz/ObjectDropper.h	12	ours				b6d601bd5fcc	keep	unrounded position
-field:CObjectDropper::m_scrollMode	field	CObjectDropper::m_scrollMode	include/Gruntz/ObjectDropper.h	7	ours				b6d601bd5fcc	rename:m_dropScope	proposal: it holds an ObjectDropScope, whom the dropper drops on; nothing scrolls. Only DroppedObject.cpp uses it
 field:CObjectDropper::m_speed	field	CObjectDropper::m_speed	include/Gruntz/ObjectDropper.h	6	ours				b6d601bd5fcc	keep	pixels per millisecond
 field:CObjectDropper::m_travelDx	field	CObjectDropper::m_travelDx	include/Gruntz/ObjectDropper.h	10	ours				b6d601bd5fcc	keep	-1, 0 or 1 along the row
 field:CObjectDropper::m_travelDy	field	CObjectDropper::m_travelDy	include/Gruntz/ObjectDropper.h	10	ours				b6d601bd5fcc	keep	-1, 0 or 1 along the column
@@ -6266,7 +6219,6 @@ enumerator:SCROLL_EDGE_LEFT	enumerator	SCROLL_EDGE_LEFT	include/Gruntz/Play.h	6	
 enumerator:SCROLL_EDGE_RIGHT	enumerator	SCROLL_EDGE_RIGHT	include/Gruntz/Play.h	6	ours				c47c0438b856	keep	new; names the number at every use
 enumerator:SCROLL_EDGE_TOP	enumerator	SCROLL_EDGE_TOP	include/Gruntz/Play.h	6	ours				c47c0438b856	keep	new; names the number at every use
 enumerator:SECRET_LEVEL_OFFSET	enumerator	SECRET_LEVEL_OFFSET	include/Gruntz/Play.h	2	ours				c47c0438b856	keep	new; names the number at every use
-field:CPlay::m_anchors	field	CPlay::m_anchors	include/Gruntz/Play.h	11	ours				a3de2154bde8	rename:m_warpStonePositions	outside the lane (GruntMgr.cpp, InGameIcon.cpp). The tiles of the four warp stone pieces
 field:CPlay::m_cameraBookmarkIndex	field	CPlay::m_cameraBookmarkIndex	include/Gruntz/Play.h	22	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
 field:CPlay::m_cameraBookmarks	field	CPlay::m_cameraBookmarks	include/Gruntz/Play.h	11	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
 field:CPlay::m_carriedGruntVoiceTimer	field	CPlay::m_carriedGruntVoiceTimer	include/Gruntz/Play.h	4	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
@@ -6333,7 +6285,6 @@ field:CPlay::m_saveSlot	field	CPlay::m_saveSlot	include/Gruntz/Play.h	8	ours				
 field:CPlay::m_savedGameTimeMs	field	CPlay::m_savedGameTimeMs	include/Gruntz/Play.h	18	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
 field:CPlay::m_savedMusicSequence	field	CPlay::m_savedMusicSequence	include/Gruntz/Play.h	6	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
 field:CPlay::m_scrollEdgeActive	field	CPlay::m_scrollEdgeActive	include/Gruntz/Play.h	14	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
-field:CPlay::m_scrollEdgeLock	field	CPlay::m_scrollEdgeLock	include/Gruntz/Play.h	15	ours				a3de2154bde8	rename:m_scrollKeysHeld	outside the lane (Multi.cpp). The arrow keys that are down, as edge bits
 field:CPlay::m_selectedCursorId	field	CPlay::m_selectedCursorId	include/Gruntz/Play.h	13	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
 field:CPlay::m_selectionAnchorX	field	CPlay::m_selectionAnchorX	include/Gruntz/Play.h	5	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
 field:CPlay::m_selectionAnchorY	field	CPlay::m_selectionAnchorY	include/Gruntz/Play.h	5	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
@@ -6342,7 +6293,6 @@ field:CPlay::m_selectionRect	field	CPlay::m_selectionRect	include/Gruntz/Play.h	
 field:CPlay::m_startMarkers	field	CPlay::m_startMarkers	include/Gruntz/Play.h	6	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
 field:CPlay::m_statusBar	field	CPlay::m_statusBar	include/Gruntz/Play.h	206	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
 field:CPlay::m_statusBarDragActive	field	CPlay::m_statusBarDragActive	include/Gruntz/Play.h	8	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
-field:CPlay::m_stepCountdown	field	CPlay::m_stepCountdown	include/Gruntz/Play.h	9	ours				a3de2154bde8	rename:m_redrawFrames	outside the lane (LoadGameMenu.cpp). Set to 2, one per page, and counted down while the message is drawn again
 field:CPlay::m_syncTiming	field	CPlay::m_syncTiming	include/Gruntz/Play.h	1	ours				a3de2154bde8	todo	only saved; no reader says what it times
 field:CPlay::m_tileClick	field	CPlay::m_tileClick	include/Gruntz/Play.h	8	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
 field:CPlay::m_tileTriggers	field	CPlay::m_tileTriggers	include/Gruntz/Play.h	33	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
@@ -6361,7 +6311,6 @@ function:ScreenPos_Shake	function	ScreenPos_Shake	include/Gruntz/Play.h	1	ours		
 function:ScreenPos_Update	function	ScreenPos_Update	include/Gruntz/Play.h	6	ours			fits	3372ce713b09	proven	jump table, narrow slot 0.07%: all four functions of the file share `ScreenPos_` (was UpdateMgrScroll)
 function:SetPlayerColorAvailable	function	SetPlayerColorAvailable	include/Gruntz/Play.h	13	ours			out	3372ce713b09	keep	describes the function; our name; retail's table does not say otherwise
 global:g_areaPitDeath	global	g_areaPitDeath	include/Gruntz/Play.h	10	ours				325e02760f98	keep	fits every reader and writer
-global:g_levelBias100	global	g_levelBias100	include/Gruntz/Play.h	5	ours				325e02760f98	rename:g_isSecretLevel	outside the lane. A boolean: 100 (SECRET_LEVEL_OFFSET) is added to the level number while it is set
 global:g_nHazardDeath	global	g_nHazardDeath	include/Gruntz/Play.h	8	ours				325e02760f98	keep	inferred: bss order, likely (was g_areaHazardDeath)
 global:g_playerColorAvailable	global	g_playerColorAvailable	include/Gruntz/Play.h	4	ours				325e02760f98	keep	fits every reader and writer
 global:g_skipNextRestoreMessage	global	g_skipNextRestoreMessage	include/Gruntz/Play.h	4	ours				325e02760f98	keep	fits every reader and writer
@@ -6857,8 +6806,6 @@ global:g_enableHiColor	global	g_enableHiColor	include/Gruntz/RezSync.h	4	ours			
 global:g_enableHqMovie	global	g_enableHqMovie	include/Gruntz/RezSync.h	3	ours				2d7e256ea30e	pending	
 global:g_enableTriple	global	g_enableTriple	include/Gruntz/RezSync.h	1	ours				2d7e256ea30e	pending	
 global:g_enableTrueColor	global	g_enableTrueColor	include/Gruntz/RezSync.h	2	ours				2d7e256ea30e	pending	
-global:g_localVersion	global	g_localVersion	include/Gruntz/RezSync.h	4	ours				2d7e256ea30e	rename:g_rezSync	cross-file (GruntzMgr.cpp defines and reads it): the attribute General/RezSync is read into it; nothing of it is local
-global:g_remoteVersion	global	g_remoteVersion	include/Gruntz/RezSync.h	2	ours				2d7e256ea30e	rename:g_gameVersion	cross-file (GruntzMgr.cpp defines it): a constant of this program that both sides send and compare; nothing of it is remote
 file:RockNeighborMask.h	file	RockNeighborMask.h	include/Gruntz/RockNeighborMask.h	1	ours				485db4cb0491	keep	named for what it declares
 enumerator:ROCKADJ_ABOVE	enumerator	ROCKADJ_ABOVE	include/Gruntz/RockNeighborMask.h	6	ours				8970b6874035	keep	names its value at every use in the lane's files
 enumerator:ROCKADJ_BELOW	enumerator	ROCKADJ_BELOW	include/Gruntz/RockNeighborMask.h	6	ours				8970b6874035	keep	names its value at every use in the lane's files
@@ -7247,7 +7194,6 @@ enumerator:SerialMode::SERIAL_SAVE	enumerator	SerialMode::SERIAL_SAVE	include/Gr
 enumerator:SerialMode::SERIAL_SNAPSHOT_BEGIN	enumerator	SerialMode::SERIAL_SNAPSHOT_BEGIN	include/Gruntz/SerialArchive.h	2	ours				f781174f84af	pending	
 global:g_syncErrMsgBuf	global	g_syncErrMsgBuf	include/Gruntz/SerialArchive.h	2	ours				1f6800c4a8b5	keep	fits the .bss order; the text of the out of sync message
 file:SerialCounter.h	file	SerialCounter.h	include/Gruntz/SerialCounter.h	129	ours				9941531ac2f3	pending	
-global:g_serialCounter	global	g_serialCounter	include/Gruntz/SerialCounter.h	178	ours				ea4c5f9a51a9	rename:g_syncCount	cross-file (SerialCounter.h and the serialization macros): see the globals row
 file:SerialObjectFactory.h	file	SerialObjectFactory.h	include/Gruntz/SerialObjectFactory.h	5	ours				e58a06ac469d	keep	declares the save, the restore and the callback of SerialObjectFactory.cpp
 function:Archive_Load	function	Archive_Load	include/Gruntz/SerialObjectFactory.h	1	ours			fits	2d74f16ac9ee	keep	inferred: fits its narrow slot in the jump table (0.22%); a pair; the prefix is the file, which stands between AniCycle and the booty states (was RestoreGameFromFile)
 function:GameSerializationCallback	function	GameSerializationCallback	include/Gruntz/SerialObjectFactory.h	2	ours			out	2d74f16ac9ee	keep	the callback CWap calls for each step of a save or a load; retail's signature is probably (CWap*, CArchiver*, int, unsigned int, long), as the Archive family has it. 54,000 names with eight signatures give nothing that makes sense
@@ -7369,7 +7315,6 @@ function:SF_Clear	function	SF_Clear	include/Gruntz/SoundFontPath.h	2	ours			fits
 function:SF_ExistFile	function	SF_ExistFile	include/Gruntz/SoundFontPath.h	1	ours			fits	e23d3575f5e6	proven	jump table, narrow slot 0.12%: all six functions of the file share `SF_`; `ExistFile` of `Utils.cpp` (was SfFileExists)
 file:SoundMgr.h	file	SoundMgr.h	include/Gruntz/SoundMgr.h	147	ours				b6580a85992e	keep	inferred: named after its class, which the jump table names (was SoundCueRegistry.h)
 class:CSoundMgr	class	CSoundMgr	include/Gruntz/SoundMgr.h	65	ours			not judged: no destructor or default constructor has a jump	d063f35c164d	proven	jump table: CAmbientSoundMgr::Init, Init of the two ambient sounds, GetSound, PlaySound
-field:CSoundMgr::m_cues	field	CSoundMgr::m_cues	include/Gruntz/SoundMgr.h	24	ours				a6345e6578d8	rename:m_sounds	GetSound is proven (jump table) and returns the CSound of this map: what the manager holds is a sound; cross-file (InitLevel.cpp)
 field:CSoundMgr::m_defaultReplayDelayMs	field	CSoundMgr::m_defaultReplayDelayMs	include/Gruntz/SoundMgr.h	2	ours				a6345e6578d8	keep	ours: the delay a sound gets when it is added
 field:CSoundMgr::m_silentMode	field	CSoundMgr::m_silentMode	include/Gruntz/SoundMgr.h	14	ours				a6345e6578d8	keep	ours: set when the world has no sound stream; loads and plays then do nothing
 field:CSoundMgr::m_soundStream	field	CSoundMgr::m_soundStream	include/Gruntz/SoundMgr.h	13	ours				a6345e6578d8	keep	the SoundStream of the world
@@ -7485,7 +7430,6 @@ enumerator:STAMINA_FULL	enumerator	STAMINA_FULL	include/Gruntz/StaminaPct.h	56	o
 enumerator:STAMINA_HALF	enumerator	STAMINA_HALF	include/Gruntz/StaminaPct.h	1	ours				228ba9fd8d2a	pending	
 file:StartUpPrompt.h	file	StartUpPrompt.h	include/Gruntz/StartUpPrompt.h	6	ours				78c9cb6fe95b	keep	its one function
 function:StartUpPrompt	function	StartUpPrompt	include/Gruntz/StartUpPrompt.h	1	ours			out	f88e36200789	todo	says what it does; not the original (retail's jump table (gruntz verify thunk-order)), no name found
-global:g_cdPromptResult	global	g_cdPromptResult	include/Gruntz/StartUpPrompt.h	11	ours				75ebc8184ba9	rename:g_spawnMode	set by "Run in Spawn Mode?" (string 0x8021); the menu disables single player, hosting and the movies with it
 file:State.h	file	State.h	include/Gruntz/State.h	104	ours				bfea89f77edb	keep	after its class; the link order puts the unit where State stands
 class:CState	class	CState	include/Gruntz/State.h	90	rtti	RTTI class CState		fits	5ed3afaf9107	auto:rtti	
 enumerator:CURSOR_SAVE_SIZE	enumerator	CURSOR_SAVE_SIZE	include/Gruntz/State.h	6	ours				ff8c91c5ef9d	pending	
@@ -8039,10 +7983,8 @@ field:CTileTriggerLogic::m_owner	field	CTileTriggerLogic::m_owner	include/Gruntz
 field:CTileTriggerLogic::m_reserved14	field	CTileTriggerLogic::m_reserved14	include/Gruntz/TileTriggerLogic.h	4	ours		address-name		d08897be128f	todo	saved and loaded, neither set nor read elsewhere
 field:CTileTriggerLogic::m_reserved18	field	CTileTriggerLogic::m_reserved18	include/Gruntz/TileTriggerLogic.h	4	ours		address-name		d08897be128f	todo	saved and loaded, neither set nor read elsewhere
 field:CTileTriggerLogic::m_startClock	field	CTileTriggerLogic::m_startClock	include/Gruntz/TileTriggerLogic.h	10	ours				1894f92d2d8b	keep	fits every reader and writer; ours
-field:CTileTriggerLogic::m_tileToken	field	CTileTriggerLogic::m_tileToken	include/Gruntz/TileTriggerLogic.h	11	ours				1894f92d2d8b	rename:CTileTriggerLogic::m_replacementTile	the editor's Smarts field: the tile number placed when the tile is dug, broken, crumbled or swapped; goes with GetTileToken, which Play.cpp calls
 field:CTileTriggerLogic::m_tileX	field	CTileTriggerLogic::m_tileX	include/Gruntz/TileTriggerLogic.h	64	ours				1894f92d2d8b	keep	fits every reader and writer; ours
 field:CTileTriggerLogic::m_tileY	field	CTileTriggerLogic::m_tileY	include/Gruntz/TileTriggerLogic.h	64	ours				1894f92d2d8b	keep	fits every reader and writer; ours
-field:CTileTriggerLogic::m_typeTag	field	CTileTriggerLogic::m_typeTag	include/Gruntz/TileTriggerLogic.h	10	ours				1894f92d2d8b	rename:CTileTriggerLogic::m_typeId	the same value is m_typeId in the switch logic; TileTriggerContainer.cpp reads it
 method:CCoveredPowerupLogic::Destroy	method	CCoveredPowerupLogic::Destroy	include/Gruntz/TileTriggerLogic.h	3	ours			fits	5fd7116c81dc	proven	jump table, narrow slot 0.17%: one word for the three classes that take something away (was UncoverPickup)
 method:CCoveredPowerupLogic::GetPickupFaceDirection	method	CCoveredPowerupLogic::GetPickupFaceDirection	include/Gruntz/TileTriggerLogic.h	1	ours			not judged: no retail address	5fd7116c81dc	keep	the editor's Face Dir field (a duration or a spell); SpawnPickup takes it under this name
 method:CCoveredPowerupLogic::GetPickupType	method	CCoveredPowerupLogic::GetPickupType	include/Gruntz/TileTriggerLogic.h	1	ours			not judged: no retail address	5fd7116c81dc	keep	the editor's Powerup field, kept in the on span
@@ -8696,7 +8638,6 @@ method:CWayPoint::GetUserClassType	method	CWayPoint::GetUserClassType	include/Gr
 file:WinAPICdRom.h	file	WinAPICdRom.h	include/Gruntz/WinAPICdRom.h	2	ours				afe395b97bf4	keep	as the source file
 function:CD_ExistGame	function	CD_ExistGame	include/Gruntz/WinAPICdRom.h	3	ours			fits	f7889d52cfa7	keep	inferred: fits its narrow slot in the jump table (0.02%); the prefix CD_ of three functions of one file, with the Exist of ExistFile and SF_Exist (was IsGruntzCDInAnyDrive)
 file:WinMain.h	file	WinMain.h	include/Gruntz/WinMain.h	5	ours				a2fa34bdb619	keep	declares the start-up globals
-global:g_appResHandle	global	g_appResHandle	include/Gruntz/WinMain.h	6	ours				ae81f083c213	rename:g_hInstance	WinMain stores its hInstance in it; AdvancedOptions.cpp and StartUpPrompt.cpp load strings and an icon with it
 global:g_buildNumber	global	g_buildNumber	include/Gruntz/WinMain.h	2	ours				ae81f083c213	pending	
 global:g_versionMajor	global	g_versionMajor	include/Gruntz/WinMain.h	3	ours				ae81f083c213	pending	
 global:g_versionMid	global	g_versionMid	include/Gruntz/WinMain.h	3	ours				ae81f083c213	pending	
@@ -8895,7 +8836,6 @@ field:CImage::m_shadeBlitter	field	CImage::m_shadeBlitter	include/Image/CImage.h
 field:CImage::m_surface	field	CImage::m_surface	include/Image/CImage.h	40	ours				eb3ee97e6927	keep	fits every reader and writer
 field:CImage::m_width	field	CImage::m_width	include/Image/CImage.h	21	ours				eb3ee97e6927	keep	fits every reader and writer
 global:g_bltFx	global	g_bltFx	include/Image/CImage.h	9	ours				7c7cac1404c8	keep	zero-initialised, so the .bss order says nothing about the name
-global:g_resourceInstallActive	global	g_resourceInstallActive	include/Image/CImage.h	20	ours				7c7cac1404c8	rename:g_imagesInSystemMemory	cross-file: see the globals row
 global:g_surfaceColorKey	global	g_surfaceColorKey	include/Image/CImage.h	6	ours				7c7cac1404c8	keep	zero-initialised, so the .bss order says nothing about the name
 method:CImage::BlitInvert	method	CImage::BlitInvert	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	keep	renamed from CImage::BlitFlipH. applied: DDBLTFX_MIRRORUPDOWN, called for SPRITE_STATE_INVERT (the level editor's word)
 method:CImage::BlitMirror	method	CImage::BlitMirror	include/Image/CImage.h	1	ours			not judged: library object	9edafbd06ba7	keep	renamed from CImage::BlitFlipV. applied: DDBLTFX_MIRRORLEFTRIGHT, called for SPRITE_STATE_MIRROR (the level editor's word)
@@ -8932,8 +8872,6 @@ function:SetImageShadeTable	function	SetImageShadeTable	include/Image/CImageShad
 file:FileImageParse.h	file	FileImageParse.h	include/Image/FileImageParse.h	2	ours				ef5b099f4c6a	keep	the one macro that CImage.cpp and DDrawSurfacePair.cpp share
 macro:BEGIN_FILE_IMAGE_PARSE	macro	BEGIN_FILE_IMAGE_PARSE	include/Image/FileImageParse.h	3	ours				3280fbde35aa	keep	file type to image format, then the bytes; the same text in three functions, and the local it declares shows in all of them
 file:FileImageRecords.h	file	FileImageRecords.h	include/Image/FileImageRecords.h	2	ours				d9f0d8fd669e	keep	the BMP and PCX records of the surface loaders
-field:Bmp256Info::m_bmiColors	field	Bmp256Info::m_bmiColors	include/Image/FileImageRecords.h	9	ours				a12bd04e566e	rename:colors	the surviving twin DIB_BMI256 of dib.h has hdr and colors; DIRPAL.cpp uses it (proposals)
-field:Bmp256Info::m_bmiHeader	field	Bmp256Info::m_bmiHeader	include/Image/FileImageRecords.h	16	ours				a12bd04e566e	rename:hdr	the surviving twin DIB_BMI256 of dib.h has hdr and colors; goes with colors (proposals)
 field:BmpFileImage::m_fh	field	BmpFileImage::m_fh	include/Image/FileImageRecords.h	2	ours				a12bd04e566e	keep	a .BMP file of 256 colours from its first byte
 field:BmpFileImage::m_info	field	BmpFileImage::m_info	include/Image/FileImageRecords.h	8	ours				a12bd04e566e	keep	a .BMP file of 256 colours from its first byte
 field:PcxHeader::bitsPerPixel	field	PcxHeader::bitsPerPixel	include/Image/FileImageRecords.h	0	ours				a12bd04e566e	keep	renamed from PcxHeader::m_bitsPerPixel. applied: the PCX header of Monolith's dib.h and load_pcx.h (DIB_PCXHDR, REZ_PCXHDR) has the same fields under these names
@@ -9032,7 +8970,6 @@ field:CFecMgr::m_file	field	CFecMgr::m_file	include/Io/FecMgr.h	26	ours				e5ee8
 field:CFecMgr::m_header	field	CFecMgr::m_header	include/Io/FecMgr.h	20	ours				e5ee807c58eb	keep	fits every reader and writer
 field:CFecMgr::m_nextIndex	field	CFecMgr::m_nextIndex	include/Io/FecMgr.h	8	ours				e5ee807c58eb	keep	number of the last file added; AddFile writes it as the header's file count
 field:CFecMgr::m_offsets	field	CFecMgr::m_offsets	include/Io/FecMgr.h	11	ours				e5ee807c58eb	keep	renamed from CFecMgr::m_index. applied: where the contents of each file start
-field:CFecMgr::m_openGate	field	CFecMgr::m_openGate	include/Io/FecMgr.h	11	ours				e5ee807c58eb	rename:m_initialized	Init sets it, Close clears it and every method tests it; the constructor in GruntzMgr.cpp writes it (proposals)
 field:CFecMgr::m_readOpen	field	CFecMgr::m_readOpen	include/Io/FecMgr.h	8	ours				e5ee807c58eb	keep	fits every reader and writer
 field:CFecMgr::m_writeOpen	field	CFecMgr::m_writeOpen	include/Io/FecMgr.h	7	ours				e5ee807c58eb	keep	fits every reader and writer
 field:FecArchiveHeader::m_fileCount	field	FecArchiveHeader::m_fileCount	include/Io/FecMgr.h	5	ours				e5ee807c58eb	proven	string: "FEC File Version: %d.%d\\nNumber of Files: %d\\n" is printed from these three
@@ -9085,7 +9022,6 @@ method:CFileMem::Reset	method	CFileMem::Reset	include/Io/FileMem.h	2	ours			not 
 method:CFileMem::Write	method	CFileMem::Write	include/Io/FileMem.h	1	ours			not judged: library object	736504f6edd6	pending	
 file:GameSave.h	file	GameSave.h	include/Io/GameSave.h	4	ours				1912f3946802	pending	
 function:Archive_Save	function	Archive_Save	include/Io/GameSave.h	1	ours			fits	60a22eca1a32	keep	inferred: fits its narrow slot in the jump table (0.15%); a pair; the prefix is the file, which stands between AniCycle and the booty states (was SaveGame)
-global:g_saveBuf	global	g_saveBuf	include/Io/GameSave.h	9	ours				b41cf815935d	rename:g_saveGameInfo	cross-file (GameSave.h): see the globals row
 file:SmackMgr.h	file	SmackMgr.h	include/Io/SmackMgr.h	3	ours				8194b7a76b3a	keep	inferred: named after its class, which the jump table names (was MoviePlayer.h)
 class:CSmackMgr	class	CSmackMgr	include/Io/SmackMgr.h	28	ours			fits	f9721b09088e	keep	inferred: jump table, the destructor fits, and the pattern of every other manager
 enum:MovieLayout	enum	MovieLayout	include/Io/SmackMgr.h	12	ours				45cd9f90958d	keep	fits Configure
@@ -9103,18 +9039,15 @@ enumerator:MoviePlaybackResult::MOVIE_RESULT_ERROR	enumerator	MoviePlaybackResul
 enumerator:MoviePlaybackResult::MOVIE_RESULT_FINISHED	enumerator	MoviePlaybackResult::MOVIE_RESULT_FINISHED	include/Io/SmackMgr.h	3	ours				ffc10d534a1c	keep	what Pump returns for each way out
 enumerator:MoviePlaybackResult::MOVIE_RESULT_KEY_SKIP	enumerator	MoviePlaybackResult::MOVIE_RESULT_KEY_SKIP	include/Io/SmackMgr.h	1	ours				ffc10d534a1c	keep	what Pump returns for each way out
 enumerator:MoviePlaybackResult::MOVIE_RESULT_MOUSE_SKIP	enumerator	MoviePlaybackResult::MOVIE_RESULT_MOUSE_SKIP	include/Io/SmackMgr.h	1	ours				ffc10d534a1c	keep	what Pump returns for each way out
-field:CSmackMgr::m_blitMode	field	CSmackMgr::m_blitMode	include/Io/SmackMgr.h	5	ours				fc1c73c19299	rename:m_layout	holds the MovieLayout
 field:CSmackMgr::m_borrowedDisplayResources	field	CSmackMgr::m_borrowedDisplayResources	include/Io/SmackMgr.h	4	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
 field:CSmackMgr::m_bpp	field	CSmackMgr::m_bpp	include/Io/SmackMgr.h	7	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
-field:CSmackMgr::m_decodeStore	field	CSmackMgr::m_decodeStore	include/Io/SmackMgr.h	7	ours				fc1c73c19299	rename:m_fecMgr	a CFecMgr
 field:CSmackMgr::m_destRect	field	CSmackMgr::m_destRect	include/Io/SmackMgr.h	12	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
 field:CSmackMgr::m_directDraw	field	CSmackMgr::m_directDraw	include/Io/SmackMgr.h	4	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
 field:CSmackMgr::m_directDraw2	field	CSmackMgr::m_directDraw2	include/Io/SmackMgr.h	14	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
 field:CSmackMgr::m_directSound	field	CSmackMgr::m_directSound	include/Io/SmackMgr.h	4	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
-field:CSmackMgr::m_forceSingleRow	field	CSmackMgr::m_forceSingleRow	include/Io/SmackMgr.h	1	ours				fc1c73c19299	rename:m_interlaced	the same word under two names in a union: set when the film is opened interlaced, and then the rows are not doubled
 field:CSmackMgr::m_frameDecoded	field	CSmackMgr::m_frameDecoded	include/Io/SmackMgr.h	3	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
 field:CSmackMgr::m_initialized	field	CSmackMgr::m_initialized	include/Io/SmackMgr.h	15	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
-field:CSmackMgr::m_interlaced	field	CSmackMgr::m_interlaced	include/Io/SmackMgr.h	5	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
+field:CSmackMgr::m_interlaced	field	CSmackMgr::m_interlaced	include/Io/SmackMgr.h	6	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
 field:CSmackMgr::m_loopCount	field	CSmackMgr::m_loopCount	include/Io/SmackMgr.h	7	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
 field:CSmackMgr::m_originX	field	CSmackMgr::m_originX	include/Io/SmackMgr.h	10	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
 field:CSmackMgr::m_originY	field	CSmackMgr::m_originY	include/Io/SmackMgr.h	10	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
@@ -9132,13 +9065,9 @@ field:CSmackMgr::m_srcDesc	field	CSmackMgr::m_srcDesc	include/Io/SmackMgr.h	14	o
 field:CSmackMgr::m_srcSurf	field	CSmackMgr::m_srcSurf	include/Io/SmackMgr.h	18	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
 field:CSmackMgr::m_srcSurfRaw	field	CSmackMgr::m_srcSurfRaw	include/Io/SmackMgr.h	8	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
 field:CSmackMgr::m_streamOpen	field	CSmackMgr::m_streamOpen	include/Io/SmackMgr.h	6	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
-field:CSmackMgr::m_tilesAcross	field	CSmackMgr::m_tilesAcross	include/Io/SmackMgr.h	10	ours				fc1c73c19299	rename:m_scaleX	x * it + origin is the destination: a zoom factor
-field:CSmackMgr::m_tilesDown	field	CSmackMgr::m_tilesDown	include/Io/SmackMgr.h	11	ours				fc1c73c19299	rename:m_scaleY	y * it + origin is the destination: a zoom factor
 field:CSmackMgr::m_videoWnd	field	CSmackMgr::m_videoWnd	include/Io/SmackMgr.h	10	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
 field:CSmackMgr::m_window	field	CSmackMgr::m_window	include/Io/SmackMgr.h	4	ours				fc1c73c19299	keep	read with every reader and writer; the name fits
-field:PLAYLISTINFOSTRUCT::m_blitMode	field	PLAYLISTINFOSTRUCT::m_blitMode	include/Io/SmackMgr.h	3	ours				fc1c73c19299	rename:m_layout	holds the MovieLayout
 field:PLAYLISTINFOSTRUCT::m_count	field	PLAYLISTINFOSTRUCT::m_count	include/Io/SmackMgr.h	2	ours				fc1c73c19299	keep	the arguments of AddToPlaylist, which PlayList hands on
-field:PLAYLISTINFOSTRUCT::m_openArg	field	PLAYLISTINFOSTRUCT::m_openArg	include/Io/SmackMgr.h	3	ours				fc1c73c19299	rename:m_entryId	0 for a plain file, else the entry that Open takes out of the archive
 field:PLAYLISTINFOSTRUCT::m_openFlags	field	PLAYLISTINFOSTRUCT::m_openFlags	include/Io/SmackMgr.h	3	ours				fc1c73c19299	keep	the arguments of AddToPlaylist, which PlayList hands on
 field:PLAYLISTINFOSTRUCT::m_origin	field	PLAYLISTINFOSTRUCT::m_origin	include/Io/SmackMgr.h	6	ours				fc1c73c19299	keep	the arguments of AddToPlaylist, which PlayList hands on
 field:PLAYLISTINFOSTRUCT::m_pumpFlags	field	PLAYLISTINFOSTRUCT::m_pumpFlags	include/Io/SmackMgr.h	2	ours				fc1c73c19299	keep	the arguments of AddToPlaylist, which PlayList hands on
@@ -9901,7 +9830,6 @@ class:CSprite	class	CSprite	include/Wap/Dynamic.h	196	ours			not judged: no dest
 field:CContainerObject::m_children	field	CContainerObject::m_children	include/Wap/Dynamic.h	16	ours				e8943393f9e5	keep	renamed from CWwdGameObject::m_children. our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CContainerObject::m_reserved1f8	field	CContainerObject::m_reserved1f8	include/Wap/Dynamic.h	2	ours		address-name		a48dbf1dbd67	todo	renamed from CWwdGameObject::m_reserved1f8. @identity-TODO stays: only initialised and save-streamed, no reader in Gruntz; Claw and Get Medieval share the class, a reader there would name it
 field:CDotObject::m_dotColor	field	CDotObject::m_dotColor	include/Wap/Dynamic.h	6	ours				e8943393f9e5	keep	renamed from CWwdDotObject::m_dotColor. our name; fits its readers and writers in this lane; uses in other lanes not re-read
-field:CDynamic::m_area	field	CDynamic::m_area	include/Wap/Dynamic.h	75	ours				e8943393f9e5	rename:m_hitRect	editor label "Hit Rect"; accessor HasHitBounds; 73 uses, cross-file
 field:CDynamic::m_attackLogic	field	CDynamic::m_attackLogic	include/Wap/Dynamic.h	13	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CDynamic::m_attackTarget	field	CDynamic::m_attackTarget	include/Wap/Dynamic.h	2	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CDynamic::m_attackTypeMask	field	CDynamic::m_attackTypeMask	include/Wap/Dynamic.h	7	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
@@ -9909,12 +9837,10 @@ field:CDynamic::m_bumpLogic	field	CDynamic::m_bumpLogic	include/Wap/Dynamic.h	15
 field:CDynamic::m_bumpSource	field	CDynamic::m_bumpSource	include/Wap/Dynamic.h	2	ours				e8943393f9e5	keep	renamed from CDynamic::m_hitOther. done: set by NotifyBump, as m_hitSource is by NotifyHit
 field:CDynamic::m_carrier	field	CDynamic::m_carrier	include/Wap/Dynamic.h	10	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CDynamic::m_carrierId	field	CDynamic::m_carrierId	include/Wap/Dynamic.h	8	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
-field:CDynamic::m_collMask	field	CDynamic::m_collMask	include/Wap/Dynamic.h	7	ours				e8943393f9e5	rename:m_bumpTypeMask	object-type mask tested by CollisionBits before the bump logic; cross-file
 field:CDynamic::m_damage	field	CDynamic::m_damage	include/Wap/Dynamic.h	23	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
 field:CDynamic::m_deltaX	field	CDynamic::m_deltaX	include/Wap/Dynamic.h	5	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CDynamic::m_deltaY	field	CDynamic::m_deltaY	include/Wap/Dynamic.h	6	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CDynamic::m_direction	field	CDynamic::m_direction	include/Wap/Dynamic.h	30	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
-field:CDynamic::m_extent	field	CDynamic::m_extent	include/Wap/Dynamic.h	128	ours				e8943393f9e5	rename:m_moveRect	editor label "Move Rect" (PlaneObjectRecord::m_moveRect is copied into it); accessor is already HasMovementBounds; 157 uses, cross-file
 field:CDynamic::m_faceDirection	field	CDynamic::m_faceDirection	include/Wap/Dynamic.h	11	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
 field:CDynamic::m_health	field	CDynamic::m_health	include/Wap/Dynamic.h	9	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
 field:CDynamic::m_hitLogic	field	CDynamic::m_hitLogic	include/Wap/Dynamic.h	13	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
@@ -9945,9 +9871,6 @@ field:CDynamic::m_spawnX	field	CDynamic::m_spawnX	include/Wap/Dynamic.h	5	ours		
 field:CDynamic::m_spawnY	field	CDynamic::m_spawnY	include/Wap/Dynamic.h	5	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CDynamic::m_speedX	field	CDynamic::m_speedX	include/Wap/Dynamic.h	20	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
 field:CDynamic::m_speedY	field	CDynamic::m_speedY	include/Wap/Dynamic.h	20	ours				e8943393f9e5	proven	same word as the object-record field the editors label; CLevelPlane::ReadObjectRecord copies one into the other
-field:CDynamic::m_strideX	field	CDynamic::m_strideX	include/Wap/Dynamic.h	12	ours				e8943393f9e5	rename:m_moveResX	editor label "xMoveRes" (PlaneObjectRecord::m_moveResX); cross-file
-field:CDynamic::m_strideY	field	CDynamic::m_strideY	include/Wap/Dynamic.h	10	ours				e8943393f9e5	rename:m_moveResY	editor label "yMoveRes"; cross-file
-field:CDynamic::m_switchRect	field	CDynamic::m_switchRect	include/Wap/Dynamic.h	42	ours				e8943393f9e5	rename:m_attackRect	editor label "Attack Rect"; accessor HasAttackBounds; 44 uses, cross-file
 field:CSprite::m_animationCursor	field	CSprite::m_animationCursor	include/Wap/Dynamic.h	47	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CSprite::m_frameImage	field	CSprite::m_frameImage	include/Wap/Dynamic.h	24	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CSprite::m_frameIndex	field	CSprite::m_frameIndex	include/Wap/Dynamic.h	26	ours				e8943393f9e5	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
@@ -10139,19 +10062,13 @@ field:CSnapshotHeader::m_objIdCounter	field	CSnapshotHeader::m_objIdCounter	incl
 field:CSnapshotHeader::m_reserved	field	CSnapshotHeader::m_reserved	include/Wap/Wap.h	0	ours				c79cdddac5bb	todo	zeroed and written; no reader
 field:CSnapshotHeader::m_version	field	CSnapshotHeader::m_version	include/Wap/Wap.h	1	ours				c79cdddac5bb	keep	written by SaveSnapshot and read by LoadSnapshot as named
 field:CSnapshotHeader::m_year	field	CSnapshotHeader::m_year	include/Wap/Wap.h	1	ours				c79cdddac5bb	keep	written by SaveSnapshot and read by LoadSnapshot as named
-field:CWap::m_animRegistry	field	CWap::m_animRegistry	include/Wap/Wap.h	12	ours				c79cdddac5bb	rename:m_aniMgr	a CAniMgr
-field:CWap::m_childGroup	field	CWap::m_childGroup	include/Wap/Wap.h	8	ours				c79cdddac5bb	rename:m_dynamicMgr	a CDynamicMgr
-field:CWap::m_deviceManager	field	CWap::m_deviceManager	include/Wap/Wap.h	4	ours				c79cdddac5bb	rename:m_directDrawMgr	a CDirectDrawMgr
-field:CWap::m_displayBuffers	field	CWap::m_displayBuffers	include/Wap/Wap.h	10	ours				c79cdddac5bb	rename:m_pageMgr	follows the class
 field:CWap::m_flags	field	CWap::m_flags	include/Wap/Wap.h	10	ours				c79cdddac5bb	keep	fits its type and its readers
 field:CWap::m_hWnd	field	CWap::m_hWnd	include/Wap/Wap.h	4	ours				c79cdddac5bb	keep	fits its type and its readers
 field:CWap::m_imageRegistry	field	CWap::m_imageRegistry	include/Wap/Wap.h	7	ours				c79cdddac5bb	keep	fits its type and its readers
 field:CWap::m_lastError	field	CWap::m_lastError	include/Wap/Wap.h	4	ours				c79cdddac5bb	keep	fits its type and its readers
 field:CWap::m_level	field	CWap::m_level	include/Wap/Wap.h	36	ours				c79cdddac5bb	keep	fits its type and its readers
-field:CWap::m_logicRegistry	field	CWap::m_logicRegistry	include/Wap/Wap.h	6	ours				c79cdddac5bb	rename:m_logicMgr	a CLogicMgr
 field:CWap::m_paletteRegistry	field	CWap::m_paletteRegistry	include/Wap/Wap.h	8	ours				c79cdddac5bb	keep	fits its type and its readers
 field:CWap::m_serializationCallback	field	CWap::m_serializationCallback	include/Wap/Wap.h	3	ours				c79cdddac5bb	keep	fits its type and its readers
-field:CWap::m_soundRegistry	field	CWap::m_soundRegistry	include/Wap/Wap.h	8	ours				c79cdddac5bb	rename:m_soundMgr	a CSoundMgr
 field:CWap::m_soundStream	field	CWap::m_soundStream	include/Wap/Wap.h	16	ours				c79cdddac5bb	keep	fits its type and its readers
 field:CWap::m_transientDrawList	field	CWap::m_transientDrawList	include/Wap/Wap.h	11	ours				c79cdddac5bb	keep	fits its type and its readers
 function:SetSurfaceRestoreHandler	function	SetSurfaceRestoreHandler	include/Wap/Wap.h	1	ours			not judged: library object	64e468baee92	keep	fits
@@ -10235,7 +10152,6 @@ field:CGameMgr::m_fps	field	CGameMgr::m_fps	include/Wap32/Wap32.h	4	ours				cc61
 field:CGameMgr::m_fpsSampleFrameCount	field	CGameMgr::m_fpsSampleFrameCount	include/Wap32/Wap32.h	3	ours				cc61e70f08cd	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CGameMgr::m_fpsSampleStartMs	field	CGameMgr::m_fpsSampleStartMs	include/Wap32/Wap32.h	2	ours				cc61e70f08cd	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CGameMgr::m_frameBudgetMs	field	CGameMgr::m_frameBudgetMs	include/Wap32/Wap32.h	3	ours				cc61e70f08cd	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
-field:CGameMgr::m_frameGate	field	CGameMgr::m_frameGate	include/Wap32/Wap32.h	6	ours				cc61e70f08cd	rename:m_paused	every reader treats it as "game paused": FinishLevel(b32 pauseGame, ...) receives ToggleFrameGate(), CGruntzMgr sets it around RequestMultiplayerPause, the tick returns early when set; cross-file (Gruntz/GruntzMgr.cpp, Play.cpp)
 field:CGameMgr::m_gameWnd	field	CGameMgr::m_gameWnd	include/Wap32/Wap32.h	34	ours				cc61e70f08cd	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CGameMgr::m_musicEnabled	field	CGameMgr::m_musicEnabled	include/Wap32/Wap32.h	7	ours				cc61e70f08cd	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CGameMgr::m_owner	field	CGameMgr::m_owner	include/Wap32/Wap32.h	23	ours				cc61e70f08cd	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
@@ -10478,9 +10394,6 @@ field:CPage::m_height	field	CPage::m_height	include/Wwd/PageMgr.h	10	ours				556
 field:CPage::m_srcRect	field	CPage::m_srcRect	include/Wwd/PageMgr.h	9	ours				556f4e746e07	keep	renamed from CRenderSurface::m_srcRect. read with every reader and writer in the lane; the name fits
 field:CPage::m_surface	field	CPage::m_surface	include/Wwd/PageMgr.h	58	ours				556f4e746e07	keep	renamed from CRenderSurface::m_surface. read with every reader and writer in the lane; the name fits
 field:CPage::m_width	field	CPage::m_width	include/Wwd/PageMgr.h	14	ours				556f4e746e07	keep	renamed from CRenderSurface::m_width. read with every reader and writer in the lane; the name fits
-field:CPageMgr::m_backBuffer	field	CPageMgr::m_backBuffer	include/Wwd/PageMgr.h	23	ours				556f4e746e07	rename:m_backPage	renamed from CDisplayBuffers::m_backBuffer. a CVirtPage; with GetBackBuffer
-field:CPageMgr::m_frontSurface	field	CPageMgr::m_frontSurface	include/Wwd/PageMgr.h	20	ours				556f4e746e07	rename:m_frontPage	renamed from CDisplayBuffers::m_frontSurface. a CDDrawFrontSurface, a page; with GetFrontSurface
-field:CPageMgr::m_overlayBuffer	field	CPageMgr::m_overlayBuffer	include/Wwd/PageMgr.h	26	ours				556f4e746e07	rename:m_overlayPage	renamed from CDisplayBuffers::m_overlayBuffer. a CVirtPage; with GetOverlayBuffer
 method:CPage::BlitDirtyRect	method	CPage::BlitDirtyRect	include/Wwd/PageMgr.h	10	ours			not judged: no retail address	d9da2b2c3b68	keep	renamed from CRenderSurface::BlitDirtyRect. fits; the CVirtPage form of the blit is an empty body in retail, called ten times
 method:CPage::GetHeight	method	CPage::GetHeight	include/Wwd/PageMgr.h	15	ours			not judged: no retail address	d9da2b2c3b68	keep	renamed from CRenderSurface::GetHeight. read with every reader and writer in the lane; the name fits
 method:CPage::GetSurface	method	CPage::GetSurface	include/Wwd/PageMgr.h	114	ours			not judged: no retail address	d9da2b2c3b68	keep	renamed from CRenderSurface::GetSurface. read with every reader and writer in the lane; the name fits
@@ -10760,16 +10673,11 @@ field:PlaneObjectRecord::m_y	field	PlaneObjectRecord::m_y	include/Wwd/WwdFile.h	
 field:PlaneObjectRecord::m_z	field	PlaneObjectRecord::m_z	include/Wwd/WwdFile.h	0	ours				a9cadab16f97	proven	name follows the level editors' object-record label (docs/oracles/level-editor-labels.md, record field labels)
 field:WwdHeader::m_author	field	WwdHeader::m_author	include/Wwd/WwdFile.h	2	ours				a9cadab16f97	proven	editor label "Author"
 field:WwdHeader::m_checksum	field	WwdHeader::m_checksum	include/Wwd/WwdFile.h	5	ours				a9cadab16f97	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
-field:WwdHeader::m_created	field	WwdHeader::m_created	include/Wwd/WwdFile.h	2	ours				a9cadab16f97	rename:m_birth	editor label "Birth"; cross-file
 field:WwdHeader::m_flags	field	WwdHeader::m_flags	include/Wwd/WwdFile.h	3	ours				a9cadab16f97	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:WwdHeader::m_headerSize	field	WwdHeader::m_headerSize	include/Wwd/WwdFile.h	10	ours				a9cadab16f97	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
-field:WwdHeader::m_imageDirectory	field	WwdHeader::m_imageDirectory	include/Wwd/WwdFile.h	0	ours				a9cadab16f97	rename:m_imageSet	editor labels "Image Set 1" to "Image Set 4"
-field:WwdHeader::m_imagePrefix	field	WwdHeader::m_imagePrefix	include/Wwd/WwdFile.h	0	ours				a9cadab16f97	rename:m_prefix	editor labels "Prefix 1" to "Prefix 4"
 field:WwdHeader::m_launchApp	field	WwdHeader::m_launchApp	include/Wwd/WwdFile.h	0	ours				a9cadab16f97	proven	editor label "Launch App"
-field:WwdHeader::m_levelName	field	WwdHeader::m_levelName	include/Wwd/WwdFile.h	7	ours				a9cadab16f97	rename:m_name	editor label "Name"; cross-file (GameLevel.cpp)
 field:WwdHeader::m_mainBlockLength	field	WwdHeader::m_mainBlockLength	include/Wwd/WwdFile.h	5	ours				a9cadab16f97	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:WwdHeader::m_numPlanes	field	WwdHeader::m_numPlanes	include/Wwd/WwdFile.h	1	ours				a9cadab16f97	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
-field:WwdHeader::m_palette	field	WwdHeader::m_palette	include/Wwd/WwdFile.h	0	ours				a9cadab16f97	rename:m_palRez	editor label "Pal Rez"
 field:WwdHeader::m_planesOffset	field	WwdHeader::m_planesOffset	include/Wwd/WwdFile.h	1	ours				a9cadab16f97	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:WwdHeader::m_reserved04	field	WwdHeader::m_reserved04	include/Wwd/WwdFile.h	0	ours		address-name		a7f53ddb27c0	todo	reserved words of the WWD file format: no reader in the game; the editors label none of them
 field:WwdHeader::m_reserved0c	field	WwdHeader::m_reserved0c	include/Wwd/WwdFile.h	0	ours		address-name		a7f53ddb27c0	todo	reserved words of the WWD file format: no reader in the game; the editors label none of them
@@ -10779,14 +10687,11 @@ field:WwdHeader::m_rezFile	field	WwdHeader::m_rezFile	include/Wwd/WwdFile.h	0	ou
 field:WwdHeader::m_startX	field	WwdHeader::m_startX	include/Wwd/WwdFile.h	3	ours				a9cadab16f97	proven	editor label "Start X"
 field:WwdHeader::m_startY	field	WwdHeader::m_startY	include/Wwd/WwdFile.h	3	ours				a9cadab16f97	proven	editor label "Start Y"
 field:WwdHeader::m_tileDescriptionsOffset	field	WwdHeader::m_tileDescriptionsOffset	include/Wwd/WwdFile.h	2	ours				a9cadab16f97	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
-field:WwdHeader::m_tileDirectory	field	WwdHeader::m_tileDirectory	include/Wwd/WwdFile.h	0	ours				a9cadab16f97	rename:m_imageDir	editor label "Image Dir"
 field:WwdPlaneHeader::m_fillColor	field	WwdPlaneHeader::m_fillColor	include/Wwd/WwdFile.h	1	ours				a9cadab16f97	proven	editor label "Fill Color"
 field:WwdPlaneHeader::m_flags	field	WwdPlaneHeader::m_flags	include/Wwd/WwdFile.h	2	ours				a9cadab16f97	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:WwdPlaneHeader::m_headerSize	field	WwdPlaneHeader::m_headerSize	include/Wwd/WwdFile.h	1	ours				a9cadab16f97	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:WwdPlaneHeader::m_imageSetsCount	field	WwdPlaneHeader::m_imageSetsCount	include/Wwd/WwdFile.h	1	ours				a9cadab16f97	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:WwdPlaneHeader::m_imageSetsOffset	field	WwdPlaneHeader::m_imageSetsOffset	include/Wwd/WwdFile.h	1	ours				a9cadab16f97	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
-field:WwdPlaneHeader::m_movementXPercent	field	WwdPlaneHeader::m_movementXPercent	include/Wwd/WwdFile.h	1	ours				a9cadab16f97	rename:m_xPercent	editor label "X Percent" (movement); cross-file
-field:WwdPlaneHeader::m_movementYPercent	field	WwdPlaneHeader::m_movementYPercent	include/Wwd/WwdFile.h	1	ours				a9cadab16f97	rename:m_yPercent	editor label "Y Percent" (movement); cross-file
 field:WwdPlaneHeader::m_name	field	WwdPlaneHeader::m_name	include/Wwd/WwdFile.h	1	ours				a9cadab16f97	proven	editor label "Name"
 field:WwdPlaneHeader::m_objectsCount	field	WwdPlaneHeader::m_objectsCount	include/Wwd/WwdFile.h	1	ours				a9cadab16f97	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:WwdPlaneHeader::m_objectsOffset	field	WwdPlaneHeader::m_objectsOffset	include/Wwd/WwdFile.h	2	ours				a9cadab16f97	keep	our name; fits its readers and writers in this lane; uses in other lanes not re-read
@@ -11818,11 +11723,11 @@ method:CLogicMgr::Init	method	CLogicMgr::Init	include/DDrawMgr/LogicMgr.h	1	ours
 method:CLogicMgr::Term	method	CLogicMgr::Term	include/DDrawMgr/LogicMgr.h	1	ours			not judged: library object	f96966b67958	pending	
 method:CDirectInputMgr::PollKeyboardAndMouse	method	CDirectInputMgr::PollKeyboardAndMouse	include/DinMgr2/DirectInputMgr.h	4	ours			not judged: library object	faf071dc7c83	keep	renamed from CDirectInputMgr::ReadAll. not applied, GruntzMgr.cpp and Play.cpp call it; it polls the two and clears the joysticks
 method:CDirectSoundBuffer::GetBaseBytesPerSecond	method	CDirectSoundBuffer::GetBaseBytesPerSecond	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	keep	renamed from CDirectSoundBuffer::GetBaseSampleRate. not applied; with its member
-method:CDirectSoundBuffer::GetBufferBytes	method	CDirectSoundBuffer::GetBufferBytes	include/Dsndmgr/DirectSoundBuffer.h	1	ours		accessor:m_sampleCount	not judged: no retail address	d06575f413db	keep	with its member (was GetSampleCount)
-method:CDirectSoundBuffer::GetBytesPerSecond	method	CDirectSoundBuffer::GetBytesPerSecond	include/Dsndmgr/DirectSoundBuffer.h	1	ours		accessor:m_sampleRate	not judged: no retail address	0141c6f3f131	keep	with its member (was GetSampleRate)
+method:CDirectSoundBuffer::GetBufferBytes	method	CDirectSoundBuffer::GetBufferBytes	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	keep	with its member (was GetSampleCount)
+method:CDirectSoundBuffer::GetBytesPerSecond	method	CDirectSoundBuffer::GetBytesPerSecond	include/Dsndmgr/DirectSoundBuffer.h	1	ours			not judged: no retail address	23234b88ad0c	keep	with its member (was GetSampleRate)
 method:CDirectSoundBuffer::SetBaseBytesPerSecond	method	CDirectSoundBuffer::SetBaseBytesPerSecond	include/Dsndmgr/DirectSoundBuffer.h	3	ours			not judged: no retail address	23234b88ad0c	keep	renamed from CDirectSoundBuffer::SetBaseSampleRate. not applied; with its member
-method:CDirectSoundBuffer::SetBufferBytes	method	CDirectSoundBuffer::SetBufferBytes	include/Dsndmgr/DirectSoundBuffer.h	3	ours		accessor:m_sampleCount	not judged: no retail address	d06575f413db	keep	with its member (was SetSampleCount)
-method:CDirectSoundBuffer::SetBytesPerSecond	method	CDirectSoundBuffer::SetBytesPerSecond	include/Dsndmgr/DirectSoundBuffer.h	4	ours		accessor:m_sampleRate	not judged: no retail address	0141c6f3f131	keep	with its member (was SetSampleRate)
+method:CDirectSoundBuffer::SetBufferBytes	method	CDirectSoundBuffer::SetBufferBytes	include/Dsndmgr/DirectSoundBuffer.h	3	ours			not judged: no retail address	23234b88ad0c	keep	with its member (was SetSampleCount)
+method:CDirectSoundBuffer::SetBytesPerSecond	method	CDirectSoundBuffer::SetBytesPerSecond	include/Dsndmgr/DirectSoundBuffer.h	4	ours			not judged: no retail address	23234b88ad0c	keep	with its member (was SetSampleRate)
 method:SoundStream::Init	method	SoundStream::Init	include/Dsndmgr/SoundStream.h	2	ours			not judged: library object	0df6bc0a2712	keep	renamed from SoundStream::InitializeDevice. not applied, DDrawSurfaceMgr.cpp calls it; inferred, with CDirectSoundMgr::Init, which it wraps
 method:SoundStream::Term	method	SoundStream::Term	include/Dsndmgr/SoundStream.h	1	ours			not judged: library object	0df6bc0a2712	keep	renamed from SoundStream::ShutdownStreams. not applied, DDrawSurfaceMgr.cpp calls it; inferred, with CDirectSoundMgr::Term, which it ends with
 method:CAniAdvanceCursor::Term	method	CAniAdvanceCursor::Term	include/Gruntz/AniAdvanceCursor.h	1	ours			not judged: library object	ce15a7085f0c	keep	renamed from CAniAdvanceCursor::Unload. the override of CWapObj::Unload (inferred: Term)
@@ -11876,14 +11781,14 @@ method:CSprite::Term	method	CSprite::Term	include/Wap/Dynamic.h	2	ours			not jud
 method:CImageSet::Term	method	CImageSet::Term	include/Wap/ImageSet.h	1	ours			not judged: library object	47b4112c96c2	pending	
 method:CImageSetMgr::Init	method	CImageSetMgr::Init	include/Wap/ImageSetMgr.h	1	ours			not judged: library object	8c8a3aa65151	keep	renamed from CImageSetMgr::IsReady. renamed from CImageSetRegistry::IsReady. override of CWapObj; clears the blit effects
 method:CImageSetMgr::Term	method	CImageSetMgr::Term	include/Wap/ImageSetMgr.h	1	ours			not judged: library object	8c8a3aa65151	keep	renamed from CImageSetMgr::Unload. renamed from CImageSetRegistry::Unload. override of CWapObj
-method:CWap::GetAniMgr	method	CWap::GetAniMgr	include/Wap/Wap.h	92	ours		accessor:m_animRegistry	not judged: no retail address	ab1c4a8f558e	keep	returns the CAniMgr (was GetAnimationRegistry)
-method:CWap::GetDirectDrawMgr	method	CWap::GetDirectDrawMgr	include/Wap/Wap.h	48	ours		accessor:m_deviceManager	not judged: no retail address	c9b8a7e577f6	keep	returns the CDirectDrawMgr (was GetDeviceManager)
-method:CWap::GetDynamicMgr	method	CWap::GetDynamicMgr	include/Wap/Wap.h	198	ours		accessor:m_childGroup	not judged: no retail address	c229c18f3bb4	keep	returns the CDynamicMgr (was ChildGroup)
+method:CWap::GetAniMgr	method	CWap::GetAniMgr	include/Wap/Wap.h	92	ours			not judged: no retail address	5aafbafa856b	keep	returns the CAniMgr (was GetAnimationRegistry)
+method:CWap::GetDirectDrawMgr	method	CWap::GetDirectDrawMgr	include/Wap/Wap.h	48	ours			not judged: no retail address	5aafbafa856b	keep	returns the CDirectDrawMgr (was GetDeviceManager)
+method:CWap::GetDynamicMgr	method	CWap::GetDynamicMgr	include/Wap/Wap.h	198	ours			not judged: no retail address	5aafbafa856b	keep	returns the CDynamicMgr (was ChildGroup)
 method:CWap::GetLogicMgr	method	CWap::GetLogicMgr	include/Wap/Wap.h	97	ours			not judged: no retail address	5aafbafa856b	keep	renamed from CWap::GetLogicRegistry. returns the CLogicMgr
-method:CWap::GetPageMgr	method	CWap::GetPageMgr	include/Wap/Wap.h	181	ours		accessor:m_displayBuffers	not judged: no retail address	45d50e6a1c44	keep	follows the class (was GetDisplayBuffers)
+method:CWap::GetPageMgr	method	CWap::GetPageMgr	include/Wap/Wap.h	181	ours			not judged: no retail address	5aafbafa856b	keep	follows the class (was GetDisplayBuffers)
 method:CWap::GetSoundMgr	method	CWap::GetSoundMgr	include/Wap/Wap.h	358	ours			not judged: no retail address	5aafbafa856b	keep	renamed from CWap::SoundRegistry. returns the CSoundMgr
 method:CWap::Term	method	CWap::Term	include/Wap/Wap.h	2	ours			not judged: library object	5aafbafa856b	keep	renamed from CWap::Cleanup. inferred: the virtual behind Init that undoes it; the managers have Init and Term. One call outside the lane, GruntzMgr.cpp
-method:CGameMgr::IsPaused	method	CGameMgr::IsPaused	include/Wap32/Wap32.h	18	ours		accessor:m_frameGate	not judged: no retail address	e22286aceb1d	keep	accessor of the pause flag, 19 readers all test "paused"; cross-file (was GetFrameGate)
+method:CGameMgr::IsPaused	method	CGameMgr::IsPaused	include/Wap32/Wap32.h	18	ours			not judged: no retail address	97404b224593	keep	accessor of the pause flag, 19 readers all test "paused"; cross-file (was GetFrameGate)
 method:CGameMgr::TogglePause	method	CGameMgr::TogglePause	include/Wap32/Wap32.h	6	ours			not judged: no retail address	97404b224593	keep	renamed from CGameMgr::ToggleFrameGate. toggles the pause flag and returns it; result is passed as pauseGame; cross-file
 method:CGameWnd::Term	method	CGameWnd::Term	include/Wap32/Wap32.h	2	ours			not judged: library object	97404b224593	keep	renamed from CGameWnd::Destroy. CGruntzWnd::Term (proven, 0x94750) is the override-like twin that calls it, and Init, its counterpart, is proven; inferred
 method:CWapObj::Init	method	CWapObj::Init	include/Wap32/WapObj.h	0	ours			fits	b4bd5383eb34	keep	renamed from CWapObj::IsReady. jump table: virtual int CWapObj::Init() fits 0xd5da0 (0.45%), with IsValid proven beside it; Init and Term are the pair every manager has; likely
@@ -11906,7 +11811,7 @@ method:CCompConAI::QueueForTool	method	CCompConAI::QueueForTool	include/Gruntz/C
 method:CBattlezDlgColors::OnDblclkColorList	method	CBattlezDlgColors::OnDblclkColorList	include/Gruntz/Dialogs.h	1	ours			out	ad309d486eeb	keep	renamed from CBattlezDlgColors::OnOkCommand. cross-file (BattlezDlgColors.cpp): LBN_DBLCLK of the color list, ClassWizard's form
 method:CGrunt::DestinationPx	method	CGrunt::DestinationPx	include/Gruntz/Grunt.h	22	ours			out	dfc02efd0d2e	keep	renamed from CGrunt::EntrancePx. with its member
 method:CGrunt::FindDetour	method	CGrunt::FindDetour	include/Gruntz/Grunt.h	2	ours			out	dfc02efd0d2e	keep	renamed from CGrunt::PathScan. replaces the head of the route by a way round an occupied tile
-method:CGrunt::GetBlockedMask	method	CGrunt::GetBlockedMask	include/Gruntz/Grunt.h	40	ours		accessor:m_arrivalFlags	not judged: no retail address	8ef3d4a3917e	keep	goes with m_blockedMask (was GetArrivalFlags)
+method:CGrunt::GetBlockedMask	method	CGrunt::GetBlockedMask	include/Gruntz/Grunt.h	40	ours			not judged: no retail address	dfc02efd0d2e	keep	goes with m_blockedMask (was GetArrivalFlags)
 method:CGrunt::GetTileAhead	method	CGrunt::GetTileAhead	include/Gruntz/Grunt.h	1	ours			out	dfc02efd0d2e	keep	renamed from CGrunt::EntranceTileOffset. returns the pixel centre of the next tile in the facing direction; a by-value Coord result, see the proposals
 method:CGrunt::IsEnemyDetectVoicePending	method	CGrunt::IsEnemyDetectVoicePending	include/Gruntz/Grunt.h	1	ours			not judged: no retail address	dfc02efd0d2e	keep	renamed from CGrunt::IsBlockedVoicePending. it gates exactly one voice, 870 = [SG870] ENEMYDETECT in the game attributes file: set when a grunt spawns or goes back to wandering, cleared when the voice is played or no enemy is near
 method:CGrunt::ResetBlockedMask	method	CGrunt::ResetBlockedMask	include/Gruntz/Grunt.h	27	ours			not judged: no retail address	dfc02efd0d2e	keep	renamed from CGrunt::ResetArrivalFlags. cross-file: goes with m_blockedMask
@@ -11928,14 +11833,10 @@ method:CStatusBarItem::GetRect	method	CStatusBarItem::GetRect	include/Gruntz/Sta
 method:CStatusBarItem::SetRect	method	CStatusBarItem::SetRect	include/Gruntz/StatusBarItem.h	4	ours			not judged: no retail address	a837122dde87	keep	renamed from CStatusBarItem::SetBounds. proposal: sets m_rect; the four callers are in StatusBarMgr.cpp
 method:CTileTriggerLogic::GetReplacementTile	method	CTileTriggerLogic::GetReplacementTile	include/Gruntz/TileTriggerLogic.h	4	ours			not judged: no retail address	5fd7116c81dc	keep	renamed from CTileTriggerLogic::GetTileToken. with m_tileToken; Play.cpp calls it
 class:CDirectDrawSurface	class	CDirectDrawSurface	include/DDrawMgr/DDSurface.h	298	ours			not judged: no destructor or default constructor has a jump	1347b34c01e1	keep	inferred: the manager is CDirectDrawMgr (string), the files are DIRSURF and DIRPAL, and the sister library names the same wrapper CDirectSoundBuffer under CDirectSoundMgr (was CDDSurface)
-field:CDirectDrawSurface::m_apiDesc	field	CDirectDrawSurface::m_apiDesc	include/DDrawMgr/DDSurface.h	127	ours				5f8bb4b2280f	rename:m_ddsd	renamed from CDDSurface::m_apiDesc. inferred: the DDSURFACEDESC of the surface, ddsd in every DirectX sample of the time
 field:CDirectDrawSurface::m_bitDepth	field	CDirectDrawSurface::m_bitDepth	include/DDrawMgr/DDSurface.h	10	ours				5f8bb4b2280f	keep	renamed from CDDSurface::m_bitDepth. read with its writers in DIRSURF.cpp; the name fits
 field:CDirectDrawSurface::m_bytesPerPixel	field	CDirectDrawSurface::m_bytesPerPixel	include/DDrawMgr/DDSurface.h	26	ours				5f8bb4b2280f	keep	renamed from CDDSurface::m_bytesPerPixel. read with its writers in DIRSURF.cpp; the name fits
 field:CDirectDrawSurface::m_bytesPerRow	field	CDirectDrawSurface::m_bytesPerRow	include/DDrawMgr/DDSurface.h	16	ours				5f8bb4b2280f	keep	renamed from CDDSurface::m_bytesPerRow. read with its writers in DIRSURF.cpp; the name fits
 field:CDirectDrawSurface::m_ddSurface	field	CDirectDrawSurface::m_ddSurface	include/DDrawMgr/DDSurface.h	34	ours				5f8bb4b2280f	keep	renamed from CDDSurface::m_ddSurface. read with its writers in DIRSURF.cpp; the name fits
-field:CDirectDrawSurface::m_ddSurfaceBack	field	CDirectDrawSurface::m_ddSurfaceBack	include/DDrawMgr/DDSurface.h	6	ours				5f8bb4b2280f	rename:m_ddSurface1	renamed from CDDSurface::m_ddSurfaceBack. not a back buffer: CreateSurface returns the first interface here and m_ddSurface is the IDirectDrawSurface3 queried from it
-field:CDirectDrawSurface::m_dontOwn	field	CDirectDrawSurface::m_dontOwn	include/DDrawMgr/DDSurface.h	4	ours				5f8bb4b2280f	rename:m_flags	renamed from CDDSurface::m_dontOwn. a flags word: Refresh sets bit 1 with |=, FreeSurfaces tests the bit and then does not release
-field:CDirectDrawSurface::m_elements	field	CDirectDrawSurface::m_elements	include/DDrawMgr/DDSurface.h	8	ours				5f8bb4b2280f	rename:m_attachedSurfaces	renamed from CDDSurface::m_elements. filled by EnumAttachedSurfaces only
 field:CDirectDrawSurface::m_fullRect	field	CDirectDrawSurface::m_fullRect	include/DDrawMgr/DDSurface.h	12	ours				5f8bb4b2280f	keep	renamed from CDDSurface::m_fullRect. read with its writers in DIRSURF.cpp; the name fits
 field:CDirectDrawSurface::m_hasColorKey	field	CDirectDrawSurface::m_hasColorKey	include/DDrawMgr/DDSurface.h	5	ours				5f8bb4b2280f	keep	renamed from CDDSurface::m_hasColorKey. read with its writers in DIRSURF.cpp; the name fits
 field:CDirectDrawSurface::m_imageBytes	field	CDirectDrawSurface::m_imageBytes	include/DDrawMgr/DDSurface.h	2	ours				5f8bb4b2280f	keep	renamed from CDDSurface::m_imageBytes. read with its writers in DIRSURF.cpp; the name fits
@@ -11972,7 +11873,7 @@ method:CDirectDrawSurface::FlipVertical	method	CDirectDrawSurface::FlipVertical	
 method:CDirectDrawSurface::GetAttachedSurface	method	CDirectDrawSurface::GetAttachedSurface	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	keep	renamed from CDDSurface::GetAttachedSurface. renamed from CDDSurface::GetElementAt. element of the attached surfaces
 method:CDirectDrawSurface::GetBitDepth	method	CDirectDrawSurface::GetBitDepth	include/DDrawMgr/DDSurface.h	7	ours			not judged: no retail address	d9f0ac47f317	keep	renamed from CDDSurface::GetBitDepth. read in DIRSURF.cpp with its callers; the name fits
 method:CDirectDrawSurface::GetColorKey	method	CDirectDrawSurface::GetColorKey	include/DDrawMgr/DDSurface.h	1	ours			not judged: library object	d9f0ac47f317	keep	renamed from CDDSurface::GetColorKey. wraps the IDirectDrawSurface call of the name; the result is an HRESULT where it returns one
-method:CDirectDrawSurface::GetDesc	method	CDirectDrawSurface::GetDesc	include/DDrawMgr/DDSurface.h	2	ours			not judged: no retail address	d9f0ac47f317	keep	renamed from CDDSurface::GetDesc. renamed from CDDSurface::GetDescription. returns the DDSURFACEDESC; keep if the field keeps its name
+method:CDirectDrawSurface::GetDesc	method	CDirectDrawSurface::GetDesc	include/DDrawMgr/DDSurface.h	2	ours		accessor:m_ddsd	not judged: no retail address	c567de7062cc	keep	renamed from CDDSurface::GetDesc. renamed from CDDSurface::GetDescription. returns the DDSURFACEDESC; keep if the field keeps its name
 method:CDirectDrawSurface::GetDirectDrawSurface	method	CDirectDrawSurface::GetDirectDrawSurface	include/DDrawMgr/DDSurface.h	40	ours			not judged: no retail address	d9f0ac47f317	keep	renamed from CDDSurface::GetDirectDrawSurface. read in DIRSURF.cpp with its callers; the name fits
 method:CDirectDrawSurface::GetHeight	method	CDirectDrawSurface::GetHeight	include/DDrawMgr/DDSurface.h	73	ours			not judged: library object	d9f0ac47f317	keep	renamed from CDDSurface::GetHeight. read in DIRSURF.cpp with its callers; the name fits
 method:CDirectDrawSurface::GetPixel	method	CDirectDrawSurface::GetPixel	include/DDrawMgr/DDSurface.h	2	ours			not judged: no retail address	d9f0ac47f317	keep	renamed from CDDSurface::GetPixel. read in DIRSURF.cpp with its callers; the name fits
@@ -12028,28 +11929,22 @@ class:CFaderLightInit	class	CFaderLightInit	include/Gruntz/FaderInit.h	6	ours			
 class:CFaderMeshInit	class	CFaderMeshInit	include/Gruntz/FaderInit.h	4	ours			not judged: no destructor or default constructor has a jump	b54bc72f5a80	keep	renamed from CMeshFaderConfig. proposal, file not in this lane: as its base; Attract.cpp uses the light and sine ones
 class:CFaderRadialInit	class	CFaderRadialInit	include/Gruntz/FaderInit.h	4	ours			not judged: no destructor or default constructor has a jump	b54bc72f5a80	keep	renamed from CRadialFaderConfig. proposal, file not in this lane: as its base; Attract.cpp uses the light and sine ones
 class:CFaderSineInit	class	CFaderSineInit	include/Gruntz/FaderInit.h	7	ours			not judged: no destructor or default constructor has a jump	b54bc72f5a80	keep	renamed from CSineFaderConfig. proposal, file not in this lane: as its base; Attract.cpp uses the light and sine ones
-field:CFaderFlatInit::m_durationPercent	field	CFaderFlatInit::m_durationPercent	include/Gruntz/FaderInit.h	2	ours				c4653767a7ed	rename:m_bandPercent	renamed from CFlatFaderConfig::m_durationPercent. proposal, file not in this lane: as CFaderFlat: a share of the height, not a time
 field:CFaderFlatInit::m_splitPercent	field	CFaderFlatInit::m_splitPercent	include/Gruntz/FaderInit.h	2	ours				c4653767a7ed	keep	renamed from CFlatFaderConfig::m_splitPercent. as in CFaderFlat
 field:CFaderFlatInit::m_unusedOption	field	CFaderFlatInit::m_unusedOption	include/Gruntz/FaderInit.h	2	ours				c4653767a7ed	keep	renamed from CFlatFaderConfig::m_unusedOption. copied, read by nothing
 field:CFaderInit::m_kind	field	CFaderInit::m_kind	include/Gruntz/FaderInit.h	13	ours				c4653767a7ed	keep	renamed from CFaderConfig::m_kind. tag of the derived class, compared by CFaderMgr::Add
 field:CFaderInit::m_sourceSurface	field	CFaderInit::m_sourceSurface	include/Gruntz/FaderInit.h	17	ours				c4653767a7ed	keep	renamed from CFaderConfig::m_sourceSurface. read by SelectSource
 field:CFaderInit::m_targetSurface	field	CFaderInit::m_targetSurface	include/Gruntz/FaderInit.h	17	ours				c4653767a7ed	keep	renamed from CFaderConfig::m_targetSurface. read by SelectTarget
 field:CFaderLightInit::m_center	field	CFaderLightInit::m_center	include/Gruntz/FaderInit.h	6	ours				c4653767a7ed	keep	renamed from CLightFaderConfig::m_center. centre of the circle
-field:CFaderLightInit::m_clearMode	field	CFaderLightInit::m_clearMode	include/Gruntz/FaderInit.h	4	ours				c4653767a7ed	rename:m_clearToBlack	renamed from CLightFaderConfig::m_clearMode. proposal, file not in this lane: as CFaderLight and the sine structure; Attract.cpp writes it
 field:CFaderLightInit::m_palette	field	CFaderLightInit::m_palette	include/Gruntz/FaderInit.h	1	ours				c4653767a7ed	keep	renamed from CLightFaderConfig::m_palette. palette the ramp is built from
 field:CFaderLightInit::m_shadeTable	field	CFaderLightInit::m_shadeTable	include/Gruntz/FaderInit.h	4	ours				c4653767a7ed	keep	renamed from CLightFaderConfig::m_shadeTable. ready shade table
-field:CFaderLightInit::m_spanCount	field	CFaderLightInit::m_spanCount	include/Gruntz/FaderInit.h	2	ours				c4653767a7ed	rename:m_edgeWidth	renamed from CLightFaderConfig::m_spanCount. proposal, file not in this lane: as CFaderLight
 field:CFaderMeshInit::m_cols	field	CFaderMeshInit::m_cols	include/Gruntz/FaderInit.h	2	ours				c4653767a7ed	keep	renamed from CMeshFaderConfig::m_cols. columns of the grid
 field:CFaderMeshInit::m_flipTarget	field	CFaderMeshInit::m_flipTarget	include/Gruntz/FaderInit.h	3	ours				c4653767a7ed	keep	renamed from CMeshFaderConfig::m_flipTarget. surface flipped after each frame
-field:CFaderMeshInit::m_primeSource	field	CFaderMeshInit::m_primeSource	include/Gruntz/FaderInit.h	1	ours				c4653767a7ed	rename:m_backgroundSurface	renamed from CMeshFaderConfig::m_primeSource. proposal, file not in this lane: as CFaderMesh
-field:CFaderMeshInit::m_reverseOrder	field	CFaderMeshInit::m_reverseOrder	include/Gruntz/FaderInit.h	2	ours				c4653767a7ed	rename:m_disperse	renamed from CMeshFaderConfig::m_reverseOrder. proposal, file not in this lane: as CFaderMesh
 field:CFaderMeshInit::m_rows	field	CFaderMeshInit::m_rows	include/Gruntz/FaderInit.h	2	ours				c4653767a7ed	keep	renamed from CMeshFaderConfig::m_rows. rows of the grid
 field:CFaderMeshInit::m_unusedOption	field	CFaderMeshInit::m_unusedOption	include/Gruntz/FaderInit.h	2	ours				c4653767a7ed	keep	renamed from CMeshFaderConfig::m_unusedOption. copied, read by nothing
 field:CFaderRadialInit::m_palette	field	CFaderRadialInit::m_palette	include/Gruntz/FaderInit.h	2	ours				c4653767a7ed	keep	renamed from CRadialFaderConfig::m_palette. palette the ramp is built from
 field:CFaderRadialInit::m_shadeTable	field	CFaderRadialInit::m_shadeTable	include/Gruntz/FaderInit.h	3	ours				c4653767a7ed	keep	renamed from CRadialFaderConfig::m_shadeTable. ready shade table
 field:CFaderRadialInit::m_unusedOption	field	CFaderRadialInit::m_unusedOption	include/Gruntz/FaderInit.h	1	ours				c4653767a7ed	keep	renamed from CRadialFaderConfig::m_unusedOption. 1, read by nothing
 field:CFaderSineInit::m_clearToBlack	field	CFaderSineInit::m_clearToBlack	include/Gruntz/FaderInit.h	5	ours				c4653767a7ed	keep	renamed from CSineFaderConfig::m_clearToBlack. as in CFaderSine
-field:CFaderSineInit::m_intensityPercent	field	CFaderSineInit::m_intensityPercent	include/Gruntz/FaderInit.h	7	ours				c4653767a7ed	rename:m_bandPercent	renamed from CSineFaderConfig::m_intensityPercent. proposal, file not in this lane: as CFaderSine; Attract.cpp writes it and its callers pass it on
 file:FaderInitType.h	file	FaderInitType.h	include/Gruntz/FaderInitType.h	9	ours				066c0ef48e36	keep	renamed from FaderConfigKind.h. proposal, file not in this lane: with the enum
 enum:FaderInitType	enum	FaderInitType	include/Gruntz/FaderInitType.h	1	ours				cb2fe16e0f23	keep	renamed from FaderConfigKind. proposal, file not in this lane: tag of the init classes; values are FaderKind plus one, 0 is the untagged base
 enumerator:FaderInitType::FADER_INIT_FLAT	enumerator	FaderInitType::FADER_INIT_FLAT	include/Gruntz/FaderInitType.h	2	ours				6f738de40656	keep	renamed from FaderConfigKind::FADER_CONFIG_FLAT. proposal, file not in this lane: with the enum
@@ -12123,3 +12018,110 @@ method:CFrontPage::RestoreIfLost	method	CFrontPage::RestoreIfLost	include/Wwd/Vi
 method:CFrontPage::Term	method	CFrontPage::Term	include/Wwd/VirtPage.h	1	ours			not judged: library object	9792c4814071	keep	renamed from CDDrawFrontSurface::Term. renamed from CDDrawFrontSurface::Unload. overrides of CWapObj's virtual
 file:FrontPage.cpp	file	FrontPage.cpp	src/Wwd/FrontPage.cpp	1	ours				74548b224a76	keep	named for its class
 global:MODEX_MAX_WIDTH@FrontPage.cpp	global	MODEX_MAX_WIDTH	src/Wwd/FrontPage.cpp	1	ours				16e6670cb9ed	keep	renamed from global:MODEX_MAX_WIDTH@DDrawFrontSurface.cpp. named constant of this lane
+field:CDirectDrawSurface::m_attachedSurfaces	field	CDirectDrawSurface::m_attachedSurfaces	include/DDrawMgr/DDSurface.h	8	ours				5f8bb4b2280f	keep	renamed from CDirectDrawSurface::m_elements. renamed from CDDSurface::m_elements. filled by EnumAttachedSurfaces only
+field:CDirectDrawSurface::m_ddSurface1	field	CDirectDrawSurface::m_ddSurface1	include/DDrawMgr/DDSurface.h	6	ours				5f8bb4b2280f	keep	renamed from CDirectDrawSurface::m_ddSurfaceBack. renamed from CDDSurface::m_ddSurfaceBack. not a back buffer: CreateSurface returns the first interface here and m_ddSurface is the IDirectDrawSurface3 queried from it
+field:CDirectDrawSurface::m_ddsd	field	CDirectDrawSurface::m_ddsd	include/DDrawMgr/DDSurface.h	127	ours				5f8bb4b2280f	keep	renamed from CDirectDrawSurface::m_apiDesc. renamed from CDDSurface::m_apiDesc. inferred: the DDSURFACEDESC of the surface, ddsd in every DirectX sample of the time
+field:CDirectDrawSurface::m_flags	field	CDirectDrawSurface::m_flags	include/DDrawMgr/DDSurface.h	4	ours				5f8bb4b2280f	keep	renamed from CDirectDrawSurface::m_dontOwn. renamed from CDDSurface::m_dontOwn. a flags word: Refresh sets bit 1 with |=, FreeSurfaces tests the bit and then does not release
+field:PidHeader::m_id	field	PidHeader::m_id	include/DDrawMgr/DDSurface.h	0	ours				5f8bb4b2280f	keep	renamed from PidHeader::m_formatTag. the surviving CDib::InitPid reads the words id, flags, width, height, x, y, user1, user2
+field:PidHeader::m_user1	field	PidHeader::m_user1	include/DDrawMgr/DDSurface.h	1	ours				5f8bb4b2280f	keep	renamed from PidHeader::m_fill. user1 of CDib::InitPid, the key index with IDF_KEYINDEX
+field:PidHeader::m_user2	field	PidHeader::m_user2	include/DDrawMgr/DDSurface.h	0	ours				5f8bb4b2280f	keep	renamed from PidHeader::m_reserved1c. user2 of CDib::InitPid, as PidWriteHeader has it
+global:g_enumSurfaceArray	global	g_enumSurfaceArray	include/DDrawMgr/DDSurface.h	6	ours				bb61e78862ed	keep	renamed from g_imageCache. collects what the attached-surface callback wraps; fits retail's .bss order (inferred)
+global:g_pal16	global	g_pal16	include/DDrawMgr/DDSurface.h	3	ours				bb61e78862ed	keep	renamed from g_lut16. the palette as 16-bit pixels in Blit168; fits retail's .bss order (inferred)
+field:CDDrawShadeBlit::m_shadeMode	field	CDDrawShadeBlit::m_shadeMode	include/DDrawMgr/DDrawShadeBlit.h	15	ours				4f87633cd5c3	keep	renamed from CDDrawShadeBlit::m_drawType. proposal: its type is ShadeMode; same outside users as m_palDescr
+field:CDDrawShadeBlit::m_shadeTable	field	CDDrawShadeBlit::m_shadeTable	include/DDrawMgr/DDrawShadeBlit.h	29	ours				4f87633cd5c3	keep	renamed from CDDrawShadeBlit::m_palDescr. proposal: it is a CShadeTable, and SBI_WellGoo.cpp, SBI_WarlordHead.cpp, WwdGameObject.cpp and GruntzMgr.cpp use it
+field:CDynamicMgr::m_activeObjectsById	field	CDynamicMgr::m_activeObjectsById	include/DDrawMgr/DynamicMgr.h	6	ours				cc304e2d7f4e	keep	renamed from CDynamicMgr::m_activeGameObjectsById. holds CDynamic objects; cross-file
+field:CDynamicMgr::m_objectsById	field	CDynamicMgr::m_objectsById	include/DDrawMgr/DynamicMgr.h	38	ours				cc304e2d7f4e	keep	renamed from CDynamicMgr::m_registeredGameObjectsById. every object of the level, the parked ones too; cross-file
+field:CDirectSoundBuffer::m_baseBytesPerSecond	field	CDirectSoundBuffer::m_baseBytesPerSecond	include/Dsndmgr/DirectSoundBuffer.h	5	ours				f79dcc3afd60	keep	renamed from CDirectSoundBuffer::m_baseSampleRate. not applied; CreateBuffer sets it from nAvgBytesPerSec
+field:CDirectSoundBuffer::m_bufferBytes	field	CDirectSoundBuffer::m_bufferBytes	include/Dsndmgr/DirectSoundBuffer.h	5	ours				f79dcc3afd60	keep	renamed from CDirectSoundBuffer::m_sampleCount. not applied; CreateBuffer sets it from the size of the buffer
+field:CDirectSoundBuffer::m_bytesPerSecond	field	CDirectSoundBuffer::m_bytesPerSecond	include/Dsndmgr/DirectSoundBuffer.h	5	ours				f79dcc3afd60	keep	renamed from CDirectSoundBuffer::m_sampleRate. not applied; CreateBuffer sets it from nAvgBytesPerSec
+field:CDirectSoundMgr::m_dscaps	field	CDirectSoundMgr::m_dscaps	include/Dsndmgr/SoundDevice.h	0	ours				6ca70194f283	keep	renamed from CDirectSoundMgr::m_reserved. not applied; 0x60 bytes after the device are sizeof(DSCAPS), and the DirectX 8 system has a DSCAPS m_dscaps; inferred
+field:CCompConAI::m_gruntMgr	field	CCompConAI::m_gruntMgr	include/Gruntz/CompConAI.h	46	ours				ed3f0d3b965c	keep	renamed from CCompConAI::m_triggerMgr. renamed from CBattlezAiController::m_triggerMgr. ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CCompConAI::m_mapMgr	field	CCompConAI::m_mapMgr	include/Gruntz/CompConAI.h	112	ours				ed3f0d3b965c	keep	renamed from CCompConAI::m_tileGrid. renamed from CBattlezAiController::m_tileGrid. ours; fits its readers and writers in the lane and in GruntStateStep.cpp, GruntTileScan.cpp, TileScan.cpp
+field:CFaderFlatInit::m_bandPercent	field	CFaderFlatInit::m_bandPercent	include/Gruntz/FaderInit.h	2	ours				c4653767a7ed	keep	renamed from CFaderFlatInit::m_durationPercent. renamed from CFlatFaderConfig::m_durationPercent. proposal, file not in this lane: as CFaderFlat: a share of the height, not a time
+field:CFaderLightInit::m_clearToBlack	field	CFaderLightInit::m_clearToBlack	include/Gruntz/FaderInit.h	4	ours				c4653767a7ed	keep	renamed from CFaderLightInit::m_clearMode. renamed from CLightFaderConfig::m_clearMode. proposal, file not in this lane: as CFaderLight and the sine structure; Attract.cpp writes it
+field:CFaderLightInit::m_edgeWidth	field	CFaderLightInit::m_edgeWidth	include/Gruntz/FaderInit.h	2	ours				c4653767a7ed	keep	renamed from CFaderLightInit::m_spanCount. renamed from CLightFaderConfig::m_spanCount. proposal, file not in this lane: as CFaderLight
+field:CFaderMeshInit::m_backgroundSurface	field	CFaderMeshInit::m_backgroundSurface	include/Gruntz/FaderInit.h	1	ours				c4653767a7ed	keep	renamed from CFaderMeshInit::m_primeSource. renamed from CMeshFaderConfig::m_primeSource. proposal, file not in this lane: as CFaderMesh
+field:CFaderMeshInit::m_disperse	field	CFaderMeshInit::m_disperse	include/Gruntz/FaderInit.h	2	ours				c4653767a7ed	keep	renamed from CFaderMeshInit::m_reverseOrder. renamed from CMeshFaderConfig::m_reverseOrder. proposal, file not in this lane: as CFaderMesh
+field:CFaderSineInit::m_bandPercent	field	CFaderSineInit::m_bandPercent	include/Gruntz/FaderInit.h	7	ours				c4653767a7ed	keep	renamed from CFaderSineInit::m_intensityPercent. renamed from CSineFaderConfig::m_intensityPercent. proposal, file not in this lane: as CFaderSine; Attract.cpp writes it and its callers pass it on
+field:CGrunt::m_attackPose	field	CGrunt::m_attackPose	include/Gruntz/Grunt.h	7	ours				ec113c272ff9	keep	renamed from CGrunt::m_struckPose. cross-file: StartTargetedAttackAnimation stores the drawn GruntAttackPose in it (retail stores the same register), StartRangedAttackAnimation stores GRUNT_ATTACK2
+field:CGrunt::m_betweenTiles	field	CGrunt::m_betweenTiles	include/Gruntz/Grunt.h	23	ours				ec113c272ff9	keep	renamed from CGrunt::m_arrivalPending. set when a step takes the next tile, cleared by the two functions that put the grunt on a tile
+field:CGrunt::m_blockedMask	field	CGrunt::m_blockedMask	include/Gruntz/Grunt.h	44	ours				ec113c272ff9	keep	renamed from CGrunt::m_arrivalFlags. cross-file (Grunt.h): every reader passes it as blockedMask; its partners are m_passableMask and m_routeBlockedMask
+field:CGrunt::m_destinationPx	field	CGrunt::m_destinationPx	include/Gruntz/Grunt.h	20	ours				ec113c272ff9	keep	renamed from CGrunt::m_entrancePx. MoveTo stores the pixel the grunt walks to; equal to the current tile when it stands
+field:CGrunt::m_enemyDetectVoicePending	field	CGrunt::m_enemyDetectVoicePending	include/Gruntz/Grunt.h	34	ours				ec113c272ff9	keep	renamed from CGrunt::m_blockedVoicePending. it gates exactly one voice, 870 = [SG870] ENEMYDETECT in the game attributes file: set when a grunt spawns or goes back to wandering, cleared when the voice is played or no enemy is near
+field:CGrunt::m_gruntMgr	field	CGrunt::m_gruntMgr	include/Gruntz/Grunt.h	151	ours				ec113c272ff9	keep	renamed from CGrunt::m_triggerMgr. fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
+field:CGrunt::m_previousTilePx	field	CGrunt::m_previousTilePx	include/Gruntz/Grunt.h	22	ours				ec113c272ff9	keep	renamed from CGrunt::m_commitPx. the tile it left with its last step; SnapBack returns there
+field:CGrunt::m_tilePx	field	CGrunt::m_tilePx	include/Gruntz/Grunt.h	253	ours				ec113c272ff9	keep	renamed from CGrunt::m_lastTilePx. pixel centre of the tile the grunt occupies in the cell map
+field:CGrunt::m_toolAA	field	CGrunt::m_toolAA	include/Gruntz/Grunt.h	40	ours				ec113c272ff9	keep	renamed from CGrunt::m_reachRect. read from the attributes key ToolAA
+field:CGrunt::m_toolAAHole	field	CGrunt::m_toolAAHole	include/Gruntz/Grunt.h	33	ours				ec113c272ff9	keep	renamed from CGrunt::m_reachExclusionRect. the part of the tool area that does not count; always empty
+field:CGrunt::m_toyAA	field	CGrunt::m_toyAA	include/Gruntz/Grunt.h	16	ours				ec113c272ff9	keep	renamed from CGrunt::m_toyUseRect. the toy counterpart of the tool area
+field:CGrunt::m_toyAAHole	field	CGrunt::m_toyAAHole	include/Gruntz/Grunt.h	16	ours				ec113c272ff9	keep	renamed from CGrunt::m_toyUseExclusionRect. with m_toolAAHole
+field:CGrunt::m_unregisteredFromBoard	field	CGrunt::m_unregisteredFromBoard	include/Gruntz/Grunt.h	7	ours				ec113c272ff9	keep	renamed from CGrunt::m_cellRemovalNotified. says what its accessors say
+field:CGruntMgr::m_finishCheckActive	field	CGruntMgr::m_finishCheckActive	include/Gruntz/GruntMgr.h	10	ours				0becc27e0095	keep	renamed from CGruntMgr::m_countdownActive. true from level start until the end-of-level overlay opens; it counts nothing. Users: GooWellMgr.cpp, Play.cpp, TriggerMgr.cpp, TriggerMgrGrid.cpp
+field:CGruntToySprite::m_toyType	field	CGruntToySprite::m_toyType	include/Gruntz/GruntToySprite.h	7	ours				0926d45d462b	keep	renamed from CGruntToySprite::m_lastLayer. proposal: the PickupType of the toy whose icon is shown; no layer
+field:CGruntzMapMgr::m_exitCells	field	CGruntzMapMgr::m_exitCells	include/Gruntz/GruntzMapMgr.h	11	ours				42cdf75f5cc4	keep	renamed from CGruntzMapMgr::m_arr. only MarkExitArea of BrickzLoad.cpp fills it, with the cells around an exit, and empties it again; BrickzLoad.cpp uses it
+field:CGruntzMapMgr::m_unusedSaved	field	CGruntzMapMgr::m_unusedSaved	include/Gruntz/GruntzMapMgr.h	5	ours				42cdf75f5cc4	keep	renamed from CGruntzMapMgr::m_reserved90. zeroed by BuildCellAttributes, saved and loaded, never read; BrickzLoad.cpp uses it
+field:CGruntzMgr::m_ambientSoundMgr	field	CGruntzMgr::m_ambientSoundMgr	include/Gruntz/GruntzMgr.h	37	ours				53f2bbf27f55	keep	renamed from CGruntzMgr::m_worldSounds. proposal: a CAmbientSoundMgr
+field:CGruntzMgr::m_chatMgr	field	CGruntzMgr::m_chatMgr	include/Gruntz/GruntzMgr.h	5	ours				53f2bbf27f55	keep	renamed from CGruntzMgr::m_chatLog. proposal, in the inline body of ChatLog(): a CChatMgr
+field:CGruntzMgr::m_checkpointPrompts	field	CGruntzMgr::m_checkpointPrompts	include/Gruntz/GruntzMgr.h	5	ours				53f2bbf27f55	keep	renamed from CGruntzMgr::m_isCheckpointPrompts. proposal: the registry key Checkpoint Prompts
+field:CGruntzMgr::m_gruntMgr	field	CGruntzMgr::m_gruntMgr	include/Gruntz/GruntzMgr.h	42	ours				53f2bbf27f55	keep	renamed from CGruntzMgr::m_triggerMgr. proposal: a CGruntMgr, no trigger manager
+field:CGruntzMgr::m_isLobbyLaunch	field	CGruntzMgr::m_isLobbyLaunch	include/Gruntz/GruntzMgr.h	6	ours				53f2bbf27f55	keep	renamed from CGruntzMgr::m_lobbyResult. proposal: the answer InitializeLobbyConnectionSettings keeps
+field:CGruntzMgr::m_lightMgr	field	CGruntzMgr::m_lightMgr	include/Gruntz/GruntzMgr.h	6	ours				53f2bbf27f55	keep	renamed from CGruntzMgr::m_lightFxMgr. proposal, in the inline body of GetLightFxMgr(): a CLightMgr
+field:CGruntzMgr::m_mapMgr	field	CGruntzMgr::m_mapMgr	include/Gruntz/GruntzMgr.h	8	ours				53f2bbf27f55	keep	renamed from CGruntzMgr::m_tileGrid. proposal: a CGruntzMapMgr, its accessor is GetMapMgr
+field:CGruntzMgr::m_saveMgr	field	CGruntzMgr::m_saveMgr	include/Gruntz/GruntzMgr.h	25	ours				53f2bbf27f55	keep	renamed from CGruntzMgr::m_saveGame. proposal, in the inline body of GetSaveGame(): a CSaveMgr
+field:CGruntzMgr::m_saveSlot	field	CGruntzMgr::m_saveSlot	include/Gruntz/GruntzMgr.h	11	ours				53f2bbf27f55	keep	renamed from CGruntzMgr::m_saveInfoRec. proposal, in the inline body of SetSaveSlot(): a SaveSlot*
+field:CGruntzMgr::m_statsMgr	field	CGruntzMgr::m_statsMgr	include/Gruntz/GruntzMgr.h	19	ours				53f2bbf27f55	keep	renamed from CGruntzMgr::m_gameStats. proposal: a CStatsMgr
+field:CGruntzMgr::m_voiceMgr	field	CGruntzMgr::m_voiceMgr	include/Gruntz/GruntzMgr.h	12	ours				53f2bbf27f55	keep	renamed from CGruntzMgr::m_voiceManager. proposal, in the inline body of VoiceMgr()
+field:CGruntzStatusBar::m_dialogActive	field	CGruntzStatusBar::m_dialogActive	include/Gruntz/GruntzStatusBar.h	18	ours				74a4c56632fb	keep	renamed from CGruntzStatusBar::m_levelOverlayActive. outside the lane. AddDialogItems, RemoveDialog, TAB_DIALOG
+field:CGruntzStatusBar::m_observeAvailable	field	CGruntzStatusBar::m_observeAvailable	include/Gruntz/GruntzStatusBar.h	8	ours				74a4c56632fb	keep	renamed from CGruntzStatusBar::m_observerTabAvailable. outside the lane: Play.cpp. It says that the dialog has the OBSERVE button, no tab
+field:CGruntzStatusBar::m_quitDialogActive	field	CGruntzStatusBar::m_quitDialogActive	include/Gruntz/GruntzStatusBar.h	17	ours				74a4c56632fb	keep	renamed from CGruntzStatusBar::m_quitConfirmationActive. outside the lane. The dialog with AREYOUSURE, YES and NO
+global:g_pInitLevel	global	g_pInitLevel	include/Gruntz/InitLevel.h	2	ours				58582abf3b2f	keep	renamed from g_pAreaMgr. pointer to the one CInitLevel; Play.cpp is its only user
+field:CMapMgr::m_world	field	CMapMgr::m_world	include/Gruntz/MapMgr.h	3	ours				d383477f2c74	keep	renamed from CMapMgr::m_attrMgr. a CWap: the world object whose level gives the tile attributes, as CMiniMap::m_world; used by BrickzLoad.cpp and Play.cpp
+field:CMotionMgr::m_reservedVector	field	CMotionMgr::m_reservedVector	include/Gruntz/MotionMgr.h	7	ours				46df47e54548	keep	renamed from CMotionMgr::m_reservedc0. cross-file: offset in the name; zeroed and streamed by MovingLogicSerial.cpp, never read
+field:CObjectDropper::m_dropScope	field	CObjectDropper::m_dropScope	include/Gruntz/ObjectDropper.h	7	ours				b6d601bd5fcc	keep	renamed from CObjectDropper::m_scrollMode. proposal: it holds an ObjectDropScope, whom the dropper drops on; nothing scrolls. Only DroppedObject.cpp uses it
+field:CPlay::m_redrawFrames	field	CPlay::m_redrawFrames	include/Gruntz/Play.h	9	ours				a3de2154bde8	keep	renamed from CPlay::m_stepCountdown. outside the lane (LoadGameMenu.cpp). Set to 2, one per page, and counted down while the message is drawn again
+field:CPlay::m_scrollKeysHeld	field	CPlay::m_scrollKeysHeld	include/Gruntz/Play.h	15	ours				a3de2154bde8	keep	renamed from CPlay::m_scrollEdgeLock. outside the lane (Multi.cpp). The arrow keys that are down, as edge bits
+field:CPlay::m_warpStonePositions	field	CPlay::m_warpStonePositions	include/Gruntz/Play.h	11	ours				a3de2154bde8	keep	renamed from CPlay::m_anchors. outside the lane (GruntMgr.cpp, InGameIcon.cpp). The tiles of the four warp stone pieces
+global:g_isSecretLevel	global	g_isSecretLevel	include/Gruntz/Play.h	5	ours				325e02760f98	keep	renamed from g_levelBias100. outside the lane. A boolean: 100 (SECRET_LEVEL_OFFSET) is added to the level number while it is set
+global:g_gameVersion	global	g_gameVersion	include/Gruntz/RezSync.h	2	ours				2d7e256ea30e	keep	renamed from g_remoteVersion. cross-file (GruntzMgr.cpp defines it): a constant of this program that both sides send and compare; nothing of it is remote
+global:g_rezSync	global	g_rezSync	include/Gruntz/RezSync.h	4	ours				2d7e256ea30e	keep	renamed from g_localVersion. cross-file (GruntzMgr.cpp defines and reads it): the attribute General/RezSync is read into it; nothing of it is local
+global:g_syncCount	global	g_syncCount	include/Gruntz/SerialCounter.h	178	ours				ea4c5f9a51a9	keep	renamed from g_serialCounter. cross-file (SerialCounter.h and the serialization macros): see the globals row
+field:CSoundMgr::m_sounds	field	CSoundMgr::m_sounds	include/Gruntz/SoundMgr.h	24	ours				a6345e6578d8	keep	renamed from CSoundMgr::m_cues. GetSound is proven (jump table) and returns the CSound of this map: what the manager holds is a sound; cross-file (InitLevel.cpp)
+global:g_spawnMode	global	g_spawnMode	include/Gruntz/StartUpPrompt.h	11	ours				75ebc8184ba9	keep	renamed from g_cdPromptResult. set by "Run in Spawn Mode?" (string 0x8021); the menu disables single player, hosting and the movies with it
+field:CTileTriggerLogic::m_replacementTile	field	CTileTriggerLogic::m_replacementTile	include/Gruntz/TileTriggerLogic.h	11	ours				1894f92d2d8b	keep	renamed from CTileTriggerLogic::m_tileToken. the editor's Smarts field: the tile number placed when the tile is dug, broken, crumbled or swapped; goes with GetTileToken, which Play.cpp calls
+field:CTileTriggerLogic::m_typeId	field	CTileTriggerLogic::m_typeId	include/Gruntz/TileTriggerLogic.h	10	ours				1894f92d2d8b	keep	renamed from CTileTriggerLogic::m_typeTag. the same value is m_typeId in the switch logic; TileTriggerContainer.cpp reads it
+global:g_hInstance	global	g_hInstance	include/Gruntz/WinMain.h	6	ours				ae81f083c213	keep	renamed from g_appResHandle. WinMain stores its hInstance in it; AdvancedOptions.cpp and StartUpPrompt.cpp load strings and an icon with it
+global:g_imagesInSystemMemory	global	g_imagesInSystemMemory	include/Image/CImage.h	20	ours				7c7cac1404c8	keep	renamed from g_resourceInstallActive. cross-file: see the globals row
+field:Bmp256Info::colors	field	Bmp256Info::colors	include/Image/FileImageRecords.h	9	ours				a12bd04e566e	keep	renamed from Bmp256Info::m_bmiColors. the surviving twin DIB_BMI256 of dib.h has hdr and colors; DIRPAL.cpp uses it (proposals)
+field:Bmp256Info::hdr	field	Bmp256Info::hdr	include/Image/FileImageRecords.h	16	ours				a12bd04e566e	keep	renamed from Bmp256Info::m_bmiHeader. the surviving twin DIB_BMI256 of dib.h has hdr and colors; goes with colors (proposals)
+field:CFecMgr::m_initialized	field	CFecMgr::m_initialized	include/Io/FecMgr.h	11	ours				e5ee807c58eb	keep	renamed from CFecMgr::m_openGate. Init sets it, Close clears it and every method tests it; the constructor in GruntzMgr.cpp writes it (proposals)
+global:g_saveGameInfo	global	g_saveGameInfo	include/Io/GameSave.h	9	ours				b41cf815935d	keep	renamed from g_saveBuf. cross-file (GameSave.h): see the globals row
+field:CSmackMgr::m_fecMgr	field	CSmackMgr::m_fecMgr	include/Io/SmackMgr.h	7	ours				fc1c73c19299	keep	renamed from CSmackMgr::m_decodeStore. a CFecMgr
+field:CSmackMgr::m_layout	field	CSmackMgr::m_layout	include/Io/SmackMgr.h	5	ours				fc1c73c19299	keep	renamed from CSmackMgr::m_blitMode. holds the MovieLayout
+field:CSmackMgr::m_scaleX	field	CSmackMgr::m_scaleX	include/Io/SmackMgr.h	10	ours				fc1c73c19299	keep	renamed from CSmackMgr::m_tilesAcross. x * it + origin is the destination: a zoom factor
+field:CSmackMgr::m_scaleY	field	CSmackMgr::m_scaleY	include/Io/SmackMgr.h	11	ours				fc1c73c19299	keep	renamed from CSmackMgr::m_tilesDown. y * it + origin is the destination: a zoom factor
+field:PLAYLISTINFOSTRUCT::m_entryId	field	PLAYLISTINFOSTRUCT::m_entryId	include/Io/SmackMgr.h	3	ours				fc1c73c19299	keep	renamed from PLAYLISTINFOSTRUCT::m_openArg. 0 for a plain file, else the entry that Open takes out of the archive
+field:PLAYLISTINFOSTRUCT::m_layout	field	PLAYLISTINFOSTRUCT::m_layout	include/Io/SmackMgr.h	3	ours				fc1c73c19299	keep	renamed from PLAYLISTINFOSTRUCT::m_blitMode. holds the MovieLayout
+field:CDynamic::m_attackRect	field	CDynamic::m_attackRect	include/Wap/Dynamic.h	42	ours				e8943393f9e5	keep	renamed from CDynamic::m_switchRect. editor label "Attack Rect"; accessor HasAttackBounds; 44 uses, cross-file
+field:CDynamic::m_bumpTypeMask	field	CDynamic::m_bumpTypeMask	include/Wap/Dynamic.h	7	ours				e8943393f9e5	keep	renamed from CDynamic::m_collMask. object-type mask tested by CollisionBits before the bump logic; cross-file
+field:CDynamic::m_hitRect	field	CDynamic::m_hitRect	include/Wap/Dynamic.h	75	ours				e8943393f9e5	keep	renamed from CDynamic::m_area. editor label "Hit Rect"; accessor HasHitBounds; 73 uses, cross-file
+field:CDynamic::m_moveRect	field	CDynamic::m_moveRect	include/Wap/Dynamic.h	128	ours				e8943393f9e5	keep	renamed from CDynamic::m_extent. editor label "Move Rect" (PlaneObjectRecord::m_moveRect is copied into it); accessor is already HasMovementBounds; 157 uses, cross-file
+field:CDynamic::m_moveResX	field	CDynamic::m_moveResX	include/Wap/Dynamic.h	12	ours				e8943393f9e5	keep	renamed from CDynamic::m_strideX. editor label "xMoveRes" (PlaneObjectRecord::m_moveResX); cross-file
+field:CDynamic::m_moveResY	field	CDynamic::m_moveResY	include/Wap/Dynamic.h	10	ours				e8943393f9e5	keep	renamed from CDynamic::m_strideY. editor label "yMoveRes"; cross-file
+field:CWap::m_aniMgr	field	CWap::m_aniMgr	include/Wap/Wap.h	12	ours				c79cdddac5bb	keep	renamed from CWap::m_animRegistry. a CAniMgr
+field:CWap::m_directDrawMgr	field	CWap::m_directDrawMgr	include/Wap/Wap.h	4	ours				c79cdddac5bb	keep	renamed from CWap::m_deviceManager. a CDirectDrawMgr
+field:CWap::m_dynamicMgr	field	CWap::m_dynamicMgr	include/Wap/Wap.h	8	ours				c79cdddac5bb	keep	renamed from CWap::m_childGroup. a CDynamicMgr
+field:CWap::m_logicMgr	field	CWap::m_logicMgr	include/Wap/Wap.h	6	ours				c79cdddac5bb	keep	renamed from CWap::m_logicRegistry. a CLogicMgr
+field:CWap::m_pageMgr	field	CWap::m_pageMgr	include/Wap/Wap.h	10	ours				c79cdddac5bb	keep	renamed from CWap::m_displayBuffers. follows the class
+field:CWap::m_soundMgr	field	CWap::m_soundMgr	include/Wap/Wap.h	8	ours				c79cdddac5bb	keep	renamed from CWap::m_soundRegistry. a CSoundMgr
+field:CGameMgr::m_paused	field	CGameMgr::m_paused	include/Wap32/Wap32.h	6	ours				cc61e70f08cd	keep	renamed from CGameMgr::m_frameGate. every reader treats it as "game paused": FinishLevel(b32 pauseGame, ...) receives ToggleFrameGate(), CGruntzMgr sets it around RequestMultiplayerPause, the tick returns early when set; cross-file (Gruntz/GruntzMgr.cpp, Play.cpp)
+field:CPageMgr::m_backPage	field	CPageMgr::m_backPage	include/Wwd/PageMgr.h	23	ours				556f4e746e07	keep	renamed from CPageMgr::m_backBuffer. renamed from CDisplayBuffers::m_backBuffer. a CVirtPage; with GetBackBuffer
+field:CPageMgr::m_frontPage	field	CPageMgr::m_frontPage	include/Wwd/PageMgr.h	20	ours				556f4e746e07	keep	renamed from CPageMgr::m_frontSurface. renamed from CDisplayBuffers::m_frontSurface. a CDDrawFrontSurface, a page; with GetFrontSurface
+field:CPageMgr::m_overlayPage	field	CPageMgr::m_overlayPage	include/Wwd/PageMgr.h	26	ours				556f4e746e07	keep	renamed from CPageMgr::m_overlayBuffer. renamed from CDisplayBuffers::m_overlayBuffer. a CVirtPage; with GetOverlayBuffer
+field:WwdHeader::m_birth	field	WwdHeader::m_birth	include/Wwd/WwdFile.h	2	ours				a9cadab16f97	keep	renamed from WwdHeader::m_created. editor label "Birth"; cross-file
+field:WwdHeader::m_imageDir	field	WwdHeader::m_imageDir	include/Wwd/WwdFile.h	0	ours				a9cadab16f97	keep	renamed from WwdHeader::m_tileDirectory. editor label "Image Dir"
+field:WwdHeader::m_imageSet	field	WwdHeader::m_imageSet	include/Wwd/WwdFile.h	0	ours				a9cadab16f97	keep	renamed from WwdHeader::m_imageDirectory. editor labels "Image Set 1" to "Image Set 4"
+field:WwdHeader::m_name	field	WwdHeader::m_name	include/Wwd/WwdFile.h	7	ours				a9cadab16f97	keep	renamed from WwdHeader::m_levelName. editor label "Name"; cross-file (GameLevel.cpp)
+field:WwdHeader::m_palRez	field	WwdHeader::m_palRez	include/Wwd/WwdFile.h	0	ours				a9cadab16f97	keep	renamed from WwdHeader::m_palette. editor label "Pal Rez"
+field:WwdHeader::m_prefix	field	WwdHeader::m_prefix	include/Wwd/WwdFile.h	0	ours				a9cadab16f97	keep	renamed from WwdHeader::m_imagePrefix. editor labels "Prefix 1" to "Prefix 4"
+field:WwdPlaneHeader::m_xPercent	field	WwdPlaneHeader::m_xPercent	include/Wwd/WwdFile.h	1	ours				a9cadab16f97	keep	renamed from WwdPlaneHeader::m_movementXPercent. editor label "X Percent" (movement); cross-file
+field:WwdPlaneHeader::m_yPercent	field	WwdPlaneHeader::m_yPercent	include/Wwd/WwdFile.h	1	ours				a9cadab16f97	keep	renamed from WwdPlaneHeader::m_movementYPercent. editor label "Y Percent" (movement); cross-file

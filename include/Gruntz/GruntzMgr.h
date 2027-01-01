@@ -103,7 +103,7 @@ public:
 
     RVA(0x00075ad0, 0x4)
     CGruntzMapMgr* GetMapMgr() {
-        return m_tileGrid;
+        return m_mapMgr;
     }
 
     CPlayerSlot& GetPlayer(i32 playerIndex) {
@@ -111,7 +111,7 @@ public:
     }
 
     CGruntMgr* GetGruntMgr() {
-        return m_triggerMgr;
+        return m_gruntMgr;
     }
 
     CCommandMgr* GetCommandMgr() {
@@ -295,10 +295,10 @@ public:
     b32 Pause(b32 pauseGame, b32 pauseMusic);
     b32 FillSaveInfo(SaveSlot* slot, const char* name);
     CSaveMgr* GetSaveMgr() const {
-        return m_saveGame;
+        return m_saveMgr;
     }
     void SetSaveSlot(SaveSlot* const& slot) {
-        m_saveInfoRec = slot;
+        m_saveSlot = slot;
     }
     b32 IsLoadingSaveGame() const {
         return m_loadingSaveGame;
@@ -402,11 +402,11 @@ public:
     }
 
     CStatsMgr* GetStatsMgr() const {
-        return m_gameStats;
+        return m_statsMgr;
     }
 
     CLightMgr* GetLightMgr() const {
-        return m_lightFxMgr;
+        return m_lightMgr;
     }
 
     GameModeId GetGameMode() const {
@@ -434,7 +434,7 @@ public:
     }
 
     CVoiceMgr* GetVoiceMgr() {
-        return m_voiceManager;
+        return m_voiceMgr;
     }
 
     CGruntPaletteTable* GruntPalettes() {
@@ -446,7 +446,7 @@ public:
     }
 
     CChatMgr* GetChatMgr() {
-        return m_chatLog;
+        return m_chatMgr;
     }
 
     CState* m_curState;
@@ -468,30 +468,30 @@ public:
     i32 m_reserved4c;
     CShadeTableCache* m_shadeCache;
 
-    CAmbientSoundMgr* m_worldSounds;
+    CAmbientSoundMgr* m_ambientSoundMgr;
 
-    CSaveMgr* m_saveGame;
+    CSaveMgr* m_saveMgr;
 
-    CChatMgr* m_chatLog;
-    CVoiceMgr* m_voiceManager;
+    CChatMgr* m_chatMgr;
+    CVoiceMgr* m_voiceMgr;
 
     // @identity-TODO: initialized to zero; no reader identifies this word.
     i32 m_reserved64;
-    CGruntMgr* m_triggerMgr;
+    CGruntMgr* m_gruntMgr;
     CCommandMgr* m_commandMgr;
-    CGruntzMapMgr* m_tileGrid;
+    CGruntzMapMgr* m_mapMgr;
 
     CGruntPaletteTable* m_gruntPalettes;
 
-    CLightMgr* m_lightFxMgr;
+    CLightMgr* m_lightMgr;
 
-    CStatsMgr* m_gameStats;
+    CStatsMgr* m_statsMgr;
     i32 m_numRuns;
     i32 m_numMovies;
     ColorDepth m_colorDepth;
     tagSIZE m_modeSize;
     tagSIZE m_savedModeSize;
-    b32 m_lobbyResult;
+    b32 m_isLobbyLaunch;
     b32 m_lobbyProbed;
     b32 m_delayedQuitPending;
     // @identity-TODO: initialized to zero; no reader identifies this word.
@@ -501,8 +501,8 @@ public:
 
     // @identity-TODO: construction and lobby startup only zero this word.
     i32 m_reservedb4;
-    b32 m_isCheckpointPrompts;
-    SaveSlot* m_saveInfoRec;
+    b32 m_checkpointPrompts;
+    SaveSlot* m_saveSlot;
     struct IDirectPlayLobby* m_lobby;
 
     LPDPLCONNECTION m_connSettings;

@@ -22,9 +22,9 @@ b32 CDirectDrawSurface::InitBmp(
     i32 surfaceCaps
 ) {
     BmpFileImage* image = static_cast<BmpFileImage*>(data);
-    ColorDepth sourceDepth = static_cast<ColorDepth>(image->m_info.m_bmiHeader.biBitCount);
-    i32 width = image->m_info.m_bmiHeader.biWidth;
-    i32 height = image->m_info.m_bmiHeader.biHeight;
+    ColorDepth sourceDepth = static_cast<ColorDepth>(image->m_info.hdr.biBitCount);
+    i32 width = image->m_info.hdr.biWidth;
+    i32 height = image->m_info.hdr.biHeight;
     if (sourceDepth != BPP_PALETTED_8 && sourceDepth != BPP_RGB_24) {
         return false;
     }
@@ -42,7 +42,7 @@ b32 CDirectDrawSurface::InitBmp(
     if (convert && sourceDepth == BPP_PALETTED_8) {
         DATA(0x00283ef0)
         static PALETTEENTRY s_palette[PALETTE_ENTRY_COUNT];
-        RGBQUAD* src = image->m_info.m_bmiColors;
+        RGBQUAD* src = image->m_info.colors;
         COPY_BGRX_PALETTE(s_palette, src, i, PALETTE_ENTRY_COUNT)
         palette = s_palette;
     } else if (convert && displayDepth == BPP_PALETTED_8) {
@@ -96,9 +96,9 @@ b32 CDirectDrawSurface::InitBmp(CDirectDrawMgr* manager, const char* path, i32 s
 RVA(0x00143fc0, 0x142)
 b32 CDirectDrawSurface::DecodeBmp(CDirectDrawMgr* manager, void* data, u32 dataSize) {
     BmpFileImage* image = static_cast<BmpFileImage*>(data);
-    i32 width = image->m_info.m_bmiHeader.biWidth;
-    i32 height = image->m_info.m_bmiHeader.biHeight;
-    ColorDepth sourceDepth = static_cast<ColorDepth>(image->m_info.m_bmiHeader.biBitCount);
+    i32 width = image->m_info.hdr.biWidth;
+    i32 height = image->m_info.hdr.biHeight;
+    ColorDepth sourceDepth = static_cast<ColorDepth>(image->m_info.hdr.biBitCount);
     if (GetWidth() != width || GetHeight() != height) {
         return false;
     }
@@ -119,7 +119,7 @@ b32 CDirectDrawSurface::DecodeBmp(CDirectDrawMgr* manager, void* data, u32 dataS
     if (convert && sourceDepth == BPP_PALETTED_8) {
         DATA(0x002842f0)
         static PALETTEENTRY s_palette[PALETTE_ENTRY_COUNT];
-        RGBQUAD* src = image->m_info.m_bmiColors;
+        RGBQUAD* src = image->m_info.colors;
         COPY_BGRX_PALETTE(s_palette, src, i, PALETTE_ENTRY_COUNT)
         palette = s_palette;
     } else if (convert && displayDepth == BPP_PALETTED_8) {
@@ -187,12 +187,12 @@ b32 CDirectDrawSurface::InitRes(CDirectDrawMgr* manager, char* resourceName, i32
         return false;
     }
 
-    memset(&m_apiDesc, 0, sizeof(m_apiDesc));
-    m_apiDesc.dwSize = sizeof(m_apiDesc);
-    m_apiDesc.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH;
-    m_apiDesc.ddsCaps.dwCaps = surfaceCaps | DDSCAPS_OFFSCREENPLAIN;
-    m_apiDesc.dwWidth = width;
-    m_apiDesc.dwHeight = height;
+    memset(&m_ddsd, 0, sizeof(m_ddsd));
+    m_ddsd.dwSize = sizeof(m_ddsd);
+    m_ddsd.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH;
+    m_ddsd.ddsCaps.dwCaps = surfaceCaps | DDSCAPS_OFFSCREENPLAIN;
+    m_ddsd.dwWidth = width;
+    m_ddsd.dwHeight = height;
     if (!CDirectDrawSurface::Init(manager, NULL)) {
         return false;
     }
@@ -240,14 +240,14 @@ b32 CDirectDrawSurface::SaveBmp8(const char* path, CFileImagePal* pal, b32 appen
     }
 
     Bmp256Info bmi;
-    memset(&bmi.m_bmiHeader, 0, sizeof(bmi.m_bmiHeader));
-    bmi.m_bmiHeader.biSize = sizeof(bmi.m_bmiHeader);
-    bmi.m_bmiHeader.biWidth = GetWidth();
-    bmi.m_bmiHeader.biHeight = GetHeight();
-    bmi.m_bmiHeader.biPlanes = 1;
-    bmi.m_bmiHeader.biBitCount = IDX(BPP_PALETTED_8);
-    bmi.m_bmiHeader.biCompression = BI_RGB;
-    bmi.m_bmiHeader.biSizeImage = 0;
+    memset(&bmi.hdr, 0, sizeof(bmi.hdr));
+    bmi.hdr.biSize = sizeof(bmi.hdr);
+    bmi.hdr.biWidth = GetWidth();
+    bmi.hdr.biHeight = GetHeight();
+    bmi.hdr.biPlanes = 1;
+    bmi.hdr.biBitCount = IDX(BPP_PALETTED_8);
+    bmi.hdr.biCompression = BI_RGB;
+    bmi.hdr.biSizeImage = 0;
 
     PALETTEENTRY* pes = pal->m_srcPalette;
     if (pes == NULL) {
@@ -255,9 +255,9 @@ b32 CDirectDrawSurface::SaveBmp8(const char* path, CFileImagePal* pal, b32 appen
     }
 
     for (i32 i = 0; i < PALETTE_ENTRY_COUNT; i++) {
-        bmi.m_bmiColors[i].rgbRed = pes[i].peRed;
-        bmi.m_bmiColors[i].rgbGreen = pes[i].peGreen;
-        bmi.m_bmiColors[i].rgbBlue = pes[i].peBlue;
+        bmi.colors[i].rgbRed = pes[i].peRed;
+        bmi.colors[i].rgbGreen = pes[i].peGreen;
+        bmi.colors[i].rgbBlue = pes[i].peBlue;
     }
 
     BITMAPFILEHEADER bmf;
@@ -363,7 +363,7 @@ b32 CDirectDrawSurface::SaveBmp16(char* path, CFileImagePal* pal, b32 append) {
     file.Write(&bmi, sizeof(bmi));
 
     for (i32 y = GetHeight() - 1; y >= 0; y--) {
-        u16* src = Row16(bytes, y, m_apiDesc.lPitch);
+        u16* src = Row16(bytes, y, m_ddsd.lPitch);
         u8* dst = line;
         for (i32 x = 0; x < GetWidth(); x++) {
             u16 px = *src++;

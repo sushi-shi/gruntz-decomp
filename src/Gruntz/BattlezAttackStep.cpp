@@ -30,8 +30,8 @@ DATA(0x0022b7ec)
 i32 g_battlezRoutePassableMask;
 
 inline CGrunt* CCompConAI::FindNearbyEnemy(CGrunt* unit) {
-    i32 width = m_tileGrid->GetWidth();
-    i32 height = m_tileGrid->GetHeight();
+    i32 width = m_mapMgr->GetWidth();
+    i32 height = m_mapMgr->GetHeight();
     Coord searchTile;
     unit->GetScreenPos(&searchTile);
     ScreenTile(&searchTile);
@@ -90,7 +90,7 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
         return true;
     }
 
-    CGrunt* target = m_triggerMgr->UnitAt(unit->ArrivalCell().m_x, unit->ArrivalCell().m_y);
+    CGrunt* target = m_gruntMgr->UnitAt(unit->ArrivalCell().m_x, unit->ArrivalCell().m_y);
     CGrunt* candidateTarget = FindNearbyEnemy(unit);
 
     if (target != NULL && candidateTarget != NULL && target != candidateTarget) {
@@ -160,7 +160,7 @@ b32 CCompConAI::TrackAssignedEnemy(CGrunt* unit) {
         RESUME_GRUNT_BATTLEZ_ADVANCE(unit);
         return true;
     }
-    CGrunt* target = FindAssignedEnemy(m_triggerMgr, unit);
+    CGrunt* target = FindAssignedEnemy(m_gruntMgr, unit);
     if (target != NULL) {
         if (unit->IsPtInToolAA(
                 target->GetSpriteObject()->m_screenX,
@@ -173,7 +173,7 @@ b32 CCompConAI::TrackAssignedEnemy(CGrunt* unit) {
             return true;
         }
 
-        m_tileGrid->Clip(NULL);
+        m_mapMgr->Clip(NULL);
         if (static_cast<u32>(unit->GetDwell()) > DWELL_REPATH_MS && unit->CoordsEmpty()) {
             i32 flags = unit->GetRouteBlockedMask();
             unit->SetRoutePassableMask(BATTLEZ_ROUTE_ALL_TOOLS_TRIGGER);
@@ -306,7 +306,7 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
                 goto routeSuccess;
             }
             case AISTATE_BATTLEZ_FINAL_ROUTE: {
-                m_tileGrid->Clip(NULL);
+                m_mapMgr->Clip(NULL);
                 i32 passableMask = unit->GetRoutePassableMask();
                 ADD_BATTLEZ_TRAVERSAL_FLAGS(unit, passableMask);
                 if (unit->MoveToTile(

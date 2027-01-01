@@ -33,5 +33,5 @@ void CCheckpointDlg::OnAgain() {
     CButton* doNotAsk = static_cast<CButton*>(GetDlgItem(IDC_CHECKPOINT_DO_NOT_ASK));
     i32 checked = doNotAsk->GetCheck();
     CGruntzMgr* gameManager = g_gameReg;
-    gameManager->m_isCheckpointPrompts = checked == BST_UNCHECKED;
+    gameManager->m_checkpointPrompts = checked == BST_UNCHECKED;
 }

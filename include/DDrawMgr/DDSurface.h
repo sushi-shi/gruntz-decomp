@@ -38,16 +38,16 @@ GZ_ENUM_FLAGS_OPS(PidFlags)
 
 struct PidHeader {
 
-    u32 m_formatTag;
+    u32 m_id;
     PidFlags m_flags;
     i32 m_width;
     i32 m_height;
     i32 m_offsetX;
     i32 m_offsetY;
-    u32 m_fill;
+    u32 m_user1;
     // @identity-TODO: PID decoders begin pixels after this word without reading it;
     // SavePid writes zero in the corresponding PidWriteHeader field.
-    u32 m_reserved1c;
+    u32 m_user2;
 
     u8 m_pixels[1];
 };
@@ -87,7 +87,7 @@ public:
     }
 
     const DDSURFACEDESC& GetDesc() const {
-        return m_apiDesc;
+        return m_ddsd;
     }
 
     void* Lock(RECT* rect);
@@ -100,7 +100,7 @@ public:
     }
 
     i32 PixelOffset(i32 x, i32 y) const {
-        return y * m_apiDesc.lPitch + x * m_bytesPerPixel;
+        return y * m_ddsd.lPitch + x * m_bytesPerPixel;
     }
 
     u8 GetPixel(i32 x, i32 y);
@@ -224,14 +224,14 @@ public:
 
     POSITION m_pos;
     IDirectDrawSurface* m_ddSurface;
-    IDirectDrawSurface* m_ddSurfaceBack;
+    IDirectDrawSurface* m_ddSurface1;
 
-    DDSURFACEDESC m_apiDesc;
-    i32 m_dontOwn;
+    DDSURFACEDESC m_ddsd;
+    i32 m_flags;
 
     RECT m_fullRect;
     i32 m_imageBytes;
-    CPtrArray m_elements;
+    CPtrArray m_attachedSurfaces;
 
     ColorDepth m_bitDepth;
     i32 m_bytesPerRow;
@@ -244,19 +244,19 @@ public:
 
 RVA(0x00141310, 0x4)
 inline i32 CDirectDrawSurface::GetWidth() {
-    return m_apiDesc.dwWidth;
+    return m_ddsd.dwWidth;
 }
 
 RVA(0x00141320, 0x4)
 inline i32 CDirectDrawSurface::GetHeight() {
-    return m_apiDesc.dwHeight;
+    return m_ddsd.dwHeight;
 }
 
 inline CDirectDrawSurface::CDirectDrawSurface() {
     m_ddSurface = NULL;
-    m_ddSurfaceBack = NULL;
+    m_ddSurface1 = NULL;
     m_pos = NULL;
-    m_dontOwn = 0;
+    m_flags = 0;
     m_bitDepth = BPP_UNSET;
     m_restoreCallback = NULL;
 }
@@ -272,14 +272,14 @@ inline void CDirectDrawSurface::Unlock() {
 
 RVA(0x001413c0, 0xb)
 inline i32 CDirectDrawSurface::GetRowOffset(i32 n) {
-    return m_apiDesc.lPitch * n;
+    return m_ddsd.lPitch * n;
 }
 
 inline u8 CDirectDrawSurface::GetPixel(i32 x, i32 y) {
     u8* bits = static_cast<u8*>(Lock(NULL));
     if (bits != NULL) {
         i32 offset = m_bytesPerPixel * x;
-        offset += m_apiDesc.lPitch * y;
+        offset += m_ddsd.lPitch * y;
         u8 color = bits[offset];
         Unlock();
         return color;
@@ -291,15 +291,15 @@ inline void CDirectDrawSurface::PutPixel(i32 x, i32 y, u8 color) {
     u8* bits = static_cast<u8*>(Lock(NULL));
     if (bits != NULL) {
         i32 offset = m_bytesPerPixel * x;
-        offset += m_apiDesc.lPitch * y;
+        offset += m_ddsd.lPitch * y;
         bits[offset] = color;
         Unlock();
     }
 }
 
-extern u16 g_lut16[256];
+extern u16 g_pal16[256];
 
-extern CPtrArray g_imageCache;
+extern CPtrArray g_enumSurfaceArray;
 
 HRESULT __stdcall
 EnumAttachedSurfacesCallback(IDirectDrawSurface* surf, DDSURFACEDESC* desc, void* ctx);

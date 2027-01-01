@@ -163,7 +163,7 @@ public:
     RECT m_bounds;
     i32 m_gridW;
     i32 m_gridH;
-    CWap* m_attrMgr;
+    CWap* m_world;
 };
 
 #endif // SRC_GRUNTZ_MAPMGR_H

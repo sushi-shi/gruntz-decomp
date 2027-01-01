@@ -166,7 +166,7 @@ b32 CMulti::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     m_cameraBookmarkIndex = -1;
     m_defeatCountdownActive = false;
     m_scrollEdgeActive = 0;
-    m_scrollEdgeLock = 0;
+    m_scrollKeysHeld = 0;
     m_customLevelVerificationPending = false;
     m_allPlayersReady = false;
     m_sessionTerminated = false;
@@ -575,7 +575,7 @@ b32 CMulti::UpdateGameFrame() {
     CountDown(g_period500CountdownMs, g_frameDelta);
     m_world->GetDynamicMgr()->UpdateObjects(false);
     m_world->GetDynamicMgr()->CollideBroadcast();
-    m_mgr->m_triggerMgr->Update(g_frameDelta);
+    m_mgr->m_gruntMgr->Update(g_frameDelta);
     m_statusBar->Update(g_frameDelta);
     SoundStream* soundStream = m_world->m_soundStream;
     if (soundStream) {
@@ -584,7 +584,7 @@ b32 CMulti::UpdateGameFrame() {
         soundStream->TickStreams(soundTimeMs);
     }
     m_tileTriggers->Update(g_frameDelta);
-    m_mgr->m_tileGrid->UpdateDiagonals(m_mgr);
+    m_mgr->m_mapMgr->UpdateDiagonals(m_mgr);
     if (ready == false) {
         DrawGameFrame();
     }
@@ -614,14 +614,14 @@ void CMulti::DrawGameFrame() {
         m_statusBar->Redraw();
     }
     if (m_selectionDragActive == false) {
-        if (m_mgr->m_triggerMgr->m_cameraTrackingActive) {
-            m_mgr->m_triggerMgr->UpdateCameraTracking();
+        if (m_mgr->m_gruntMgr->m_cameraTrackingActive) {
+            m_mgr->m_gruntMgr->UpdateCameraTracking();
         } else {
             LoadScrollSpeedOptions();
         }
     }
     UpdateCursorSnap();
-    m_mgr->m_worldSounds->SetPosition(
+    m_mgr->m_ambientSoundMgr->SetPosition(
         m_world->m_level->m_mainPlane->GetScrollPixelX(),
         m_world->m_level->m_mainPlane->GetScrollPixelY()
     );
@@ -651,7 +651,7 @@ void CMulti::DrawGameFrame() {
     }
     m_chatBox->Draw(backBuffer);
     DrawDebugStats();
-    m_mgr->m_triggerMgr->DrawActionOptions();
+    m_mgr->m_gruntMgr->DrawActionOptions();
     UpdateCursor(g_frameDelta);
     DrawCursor(backBuffer);
     if (m_selectionDragActive) {
@@ -676,7 +676,7 @@ void CMulti::DrawGameFrame() {
 
 RVA(0x000b72c0, 0x30b)
 b32 CMulti::SetupLobbyConnection() {
-    m_mgr->m_lobbyResult = 0;
+    m_mgr->m_isLobbyLaunch = 0;
     m_lobbyLaunch = true;
     if (!m_netMgr) {
         return false;
@@ -2966,10 +2966,10 @@ void CMulti::HandleVersionCheck(CNetVersionPacket* packet) {
     }
 
     b32 mismatch = false;
-    if (g_localVersion != packet->m_rezSync) {
+    if (g_rezSync != packet->m_rezSync) {
         mismatch = true;
     }
-    if (g_remoteVersion != packet->m_gameVersion) {
+    if (g_gameVersion != packet->m_gameVersion) {
         mismatch = true;
     }
 
@@ -2998,9 +2998,9 @@ void CMulti::SendVersionInfo(CPlayer* recipient) {
 
     packet.m_flags |= NET_PACKET_APPLICATION;
     packet.m_cfgWord = g_cfgWord;
-    packet.m_gameVersion = g_remoteVersion;
+    packet.m_gameVersion = g_gameVersion;
     packet.m_buteChecksum = g_buteMgr.GetChecksum();
-    packet.m_rezSync = g_localVersion;
+    packet.m_rezSync = g_rezSync;
     packet.m_messageId = NETMSG_VERSION_INFO;
 
     SendDataToPlayer(recipient, &packet, sizeof(packet), DPSEND_GUARANTEED);

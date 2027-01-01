@@ -72,7 +72,7 @@ public:
     RVA(0x0005b7e0, 0x23)
     CSound* GetSound(const char* key) {
         void* value = NULL;
-        m_cues.Lookup(key, value);
+        m_sounds.Lookup(key, value);
         CSound* sound = static_cast<CSound*>(value);
         return sound;
     }
@@ -86,7 +86,7 @@ public:
     b32 ConfigurePrimaryFromSound(CSound* cue, b32 startPrimary);
 
     i32 GetCount() const {
-        return m_cues.GetCount();
+        return m_sounds.GetCount();
     }
 
     void ClearSounds();
@@ -99,7 +99,7 @@ public:
 
     b32 BindSoundStream(b32 allowUnavailable);
 
-    CMapStringToPtr m_cues;
+    CMapStringToPtr m_sounds;
     SoundStream* m_soundStream;
 
     b32 m_silentMode;

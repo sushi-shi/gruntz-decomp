@@ -27,7 +27,7 @@ BOOL CALLBACK SaveMgr_LoadDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)
             if (wParam == IDCANCEL || wParam == IDOK) {
                 CPlay* play = g_gameReg->FindPlayState();
                 if (play) {
-                    play->m_stepCountdown = 2;
+                    play->m_redrawFrames = 2;
                 }
                 EndDialog(hDlg, 0);
                 return true;

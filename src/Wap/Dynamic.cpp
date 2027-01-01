@@ -37,8 +37,8 @@ b32 CDynamic::Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) {
     m_spawnX = x;
     m_spawnY = y;
     m_spawnSortKey = sortKey;
-    m_strideX = 10;
-    m_strideY = 10;
+    m_moveResX = 10;
+    m_moveResY = 10;
     m_points = 0;
     m_score = 0;
     m_health = 0;
@@ -64,10 +64,10 @@ b32 CDynamic::Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) {
     m_objectType = WWD_OBJECT_TYPE_NONE;
     m_hitTypeFlags = WWD_OBJECT_TYPE_NONE;
     m_attackTypeMask = WWD_OBJECT_TYPE_NONE;
-    m_collMask = WWD_OBJECT_TYPE_NONE;
-    m_extent.left = COORD_UNSET;
-    m_area.left = COORD_UNSET;
-    m_switchRect.left = COORD_UNSET;
+    m_bumpTypeMask = WWD_OBJECT_TYPE_NONE;
+    m_moveRect.left = COORD_UNSET;
+    m_hitRect.left = COORD_UNSET;
+    m_attackRect.left = COORD_UNSET;
     m_region.SetObject(this);
     m_region.m_position.x = m_screenX;
     m_region.m_position.y = m_screenY;
@@ -221,9 +221,9 @@ b32 CDynamic::Serialize(CArchiver* ar) {
     ar->Write(&m_objectType, sizeof(m_objectType));
     ar->Write(&m_hitTypeFlags, sizeof(m_hitTypeFlags));
     ar->Write(&m_attackTypeMask, sizeof(m_attackTypeMask));
-    ar->Write(&m_collMask, sizeof(m_collMask));
-    ar->Write(&m_strideX, sizeof(m_strideX));
-    ar->Write(&m_strideY, sizeof(m_strideY));
+    ar->Write(&m_bumpTypeMask, sizeof(m_bumpTypeMask));
+    ar->Write(&m_moveResX, sizeof(m_moveResX));
+    ar->Write(&m_moveResY, sizeof(m_moveResY));
     ar->Write(&m_reserved100, sizeof(m_reserved100));
     ar->Write(&m_spawnX, sizeof(m_spawnX));
     ar->Write(&m_spawnY, sizeof(m_spawnY));
@@ -237,9 +237,9 @@ b32 CDynamic::Serialize(CArchiver* ar) {
     ar->Write(&m_health, sizeof(m_health));
     ar->Write(&m_direction, sizeof(m_direction));
     ar->Write(&m_faceDirection, sizeof(m_faceDirection));
-    ar->Write(&m_extent.left, sizeof(m_extent));
-    ar->Write(&m_area.left, sizeof(m_area));
-    ar->Write(&m_switchRect.left, sizeof(m_switchRect));
+    ar->Write(&m_moveRect.left, sizeof(m_moveRect));
+    ar->Write(&m_hitRect.left, sizeof(m_hitRect));
+    ar->Write(&m_attackRect.left, sizeof(m_attackRect));
     ar->Write(&m_speedX, sizeof(m_speedX));
     ar->Write(&m_speedY, sizeof(m_speedY));
     ar->Write(&m_reserved16c, sizeof(m_reserved16c));
@@ -298,9 +298,9 @@ b32 CDynamic::Deserialize(CArchiver* ar) {
     ar->Read(&m_objectType, sizeof(m_objectType));
     ar->Read(&m_hitTypeFlags, sizeof(m_hitTypeFlags));
     ar->Read(&m_attackTypeMask, sizeof(m_attackTypeMask));
-    ar->Read(&m_collMask, sizeof(m_collMask));
-    ar->Read(&m_strideX, sizeof(m_strideX));
-    ar->Read(&m_strideY, sizeof(m_strideY));
+    ar->Read(&m_bumpTypeMask, sizeof(m_bumpTypeMask));
+    ar->Read(&m_moveResX, sizeof(m_moveResX));
+    ar->Read(&m_moveResY, sizeof(m_moveResY));
     ar->Read(&m_reserved100, sizeof(m_reserved100));
     ar->Read(&m_spawnX, sizeof(m_spawnX));
     ar->Read(&m_spawnY, sizeof(m_spawnY));
@@ -314,9 +314,9 @@ b32 CDynamic::Deserialize(CArchiver* ar) {
     ar->Read(&m_health, sizeof(m_health));
     ar->Read(&m_direction, sizeof(m_direction));
     ar->Read(&m_faceDirection, sizeof(m_faceDirection));
-    ar->Read(&m_extent.left, sizeof(m_extent));
-    ar->Read(&m_area.left, sizeof(m_area));
-    ar->Read(&m_switchRect.left, sizeof(m_switchRect));
+    ar->Read(&m_moveRect.left, sizeof(m_moveRect));
+    ar->Read(&m_hitRect.left, sizeof(m_hitRect));
+    ar->Read(&m_attackRect.left, sizeof(m_attackRect));
     ar->Read(&m_speedX, sizeof(m_speedX));
     ar->Read(&m_speedY, sizeof(m_speedY));
     ar->Read(&m_reserved16c, sizeof(m_reserved16c));
@@ -370,8 +370,7 @@ b32 CDynamic::ResolveCarrier(CArchiver* ar) {
         return false;
     }
     if (m_carrierId != 0) {
-        m_carrier =
-            LookupObjectById(GetWorld()->GetDynamicMgr()->m_registeredGameObjectsById, m_carrierId);
+        m_carrier = LookupObjectById(GetWorld()->GetDynamicMgr()->m_objectsById, m_carrierId);
     } else {
         m_carrier = NULL;
     }

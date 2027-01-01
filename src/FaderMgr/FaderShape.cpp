@@ -177,8 +177,8 @@ void CFaderShape::RenderFrame(u32 frame) {
         seam = m_targetSize.cx / 2;
     }
     if (!m_stripCopy && frame == 0) {
-        i32 targetPitch = m_targetSurface->m_apiDesc.lPitch;
-        i32 sourcePitch = m_sourceSurface->m_apiDesc.lPitch;
+        i32 targetPitch = m_targetSurface->m_ddsd.lPitch;
+        i32 sourcePitch = m_sourceSurface->m_ddsd.lPitch;
         i32 rowBytes = min(targetPitch, sourcePitch);
         for (i32 row = 0; row < m_targetSize.cy; row++) {
             CopyBytes(

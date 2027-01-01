@@ -93,9 +93,9 @@ b32 CMenuState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateI
         if (imageResources == NULL) {
             return false;
         }
-        g_resourceInstallActive = true;
+        g_imagesInSystemMemory = true;
         World()->GetImageRegistry()->LoadImageSetsFromTree(imageResources, "MENU", "_");
-        g_resourceInstallActive = false;
+        g_imagesInSystemMemory = false;
     }
 
     if (!World()->GetSoundMgr()->HasWithPrefix("MENU")) {
@@ -407,7 +407,7 @@ void CMenuState::DisplayVersionInfo(CRect bounds) {
     } else {
         text.Format("Gruntz v%d.%d%d", g_versionMajor, g_versionMid, g_versionMinor);
     }
-    if (g_cdPromptResult) {
+    if (g_spawnMode) {
         text += " (SPAWN MODE)";
     }
     DrawTextToOverlaySurface(m_world, &text, &bounds, 100, true, 255, 255, 0, false);

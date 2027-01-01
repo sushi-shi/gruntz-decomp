@@ -296,7 +296,7 @@ public:
         m_cameraSprite = NULL;
         m_actionOptionsMenu = NULL;
         m_world = NULL;
-        m_countdownActive = true;
+        m_finishCheckActive = true;
         m_playerControlEnabled = true;
         m_rollingballLoop = NULL;
         m_teleportLoop = NULL;
@@ -377,7 +377,7 @@ public:
     CTimer m_finishDelayTiming;
 
     CWarlord* m_localWarlord;
-    b32 m_countdownActive;
+    b32 m_finishCheckActive;
     i32 m_targetingCursorId;
 
     CTimer m_gooTimer;

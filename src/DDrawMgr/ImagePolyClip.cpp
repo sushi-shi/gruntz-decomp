@@ -496,13 +496,13 @@ b32 DrawTexturedPolygon(
 
     ClipVtx* right = &s_rightEdge[minY];
     s_texBase = static_cast<i16*>(src->Lock(NULL));
-    i32 dstPitch = dst->m_apiDesc.lPitch;
+    i32 dstPitch = dst->m_ddsd.lPitch;
     s_destRow = static_cast<u8*>(dst->Lock(NULL));
     s_destRow += dstPitch * minY;
     s_texVMask = (src->GetWidth() - 1) << RASTER_FRACTION_BITS << shift;
 
     if (!useColorKey) {
-        for (i32 y = minY; y < maxY; y++, right++, s_destRow += dst->m_apiDesc.lPitch) {
+        for (i32 y = minY; y < maxY; y++, right++, s_destRow += dst->m_ddsd.lPitch) {
             ClipVtx* left = &s_leftEdge[y];
             i32 leftX = left->m_fx >> RASTER_FRACTION_BITS;
             i32 rightX = right->m_fx >> RASTER_FRACTION_BITS;
@@ -542,7 +542,7 @@ b32 DrawTexturedPolygon(
             }
         }
     } else if (s_texColorKey == 0) {
-        for (i32 y = minY; y < maxY; y++, right++, s_destRow += dst->m_apiDesc.lPitch) {
+        for (i32 y = minY; y < maxY; y++, right++, s_destRow += dst->m_ddsd.lPitch) {
             ClipVtx* left = &s_leftEdge[y];
             i32 leftX = left->m_fx >> RASTER_FRACTION_BITS;
             i32 rightX = right->m_fx >> RASTER_FRACTION_BITS;
@@ -585,7 +585,7 @@ b32 DrawTexturedPolygon(
             }
         }
     } else {
-        for (i32 y = minY; y < maxY; y++, right++, s_destRow += dst->m_apiDesc.lPitch) {
+        for (i32 y = minY; y < maxY; y++, right++, s_destRow += dst->m_ddsd.lPitch) {
             ClipVtx* left = &s_leftEdge[y];
             i32 leftX = left->m_fx >> RASTER_FRACTION_BITS;
             i32 rightX = right->m_fx >> RASTER_FRACTION_BITS;
@@ -674,10 +674,10 @@ b32 FillPolygon(ClipVtx* verts, i32 count, CDirectDrawSurface* surf, i16 color) 
         cur++;
     }
     ClipVtx* right = &s_rightEdge[minY];
-    i32 stride = surf->m_apiDesc.lPitch;
+    i32 stride = surf->m_ddsd.lPitch;
     s_destRow = static_cast<u8*>(surf->Lock(NULL));
     s_destRow += stride * minY;
-    for (i32 y = minY; y < maxY; y++, right++, s_destRow += surf->m_apiDesc.lPitch) {
+    for (i32 y = minY; y < maxY; y++, right++, s_destRow += surf->m_ddsd.lPitch) {
         i32 lo = s_leftEdge[y].m_fx >> RASTER_FRACTION_BITS;
         i32 hi = right->m_fx >> RASTER_FRACTION_BITS;
         if (lo > hi) {

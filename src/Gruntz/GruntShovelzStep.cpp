@@ -54,7 +54,7 @@ b32 CGrunt::UpdateShovelz() {
 
     FIND_NEAREST_ENEMY_AT_TARGET(enemy, atTarget)
 
-    m_defenderPx = m_lastTilePx;
+    m_defenderPx = m_tilePx;
 
     if (IsInCombat() != false) {
         if (IsAttackQueued() == false) {
@@ -83,7 +83,7 @@ b32 CGrunt::UpdateShovelz() {
     }
 
     if (enemy == NULL || !GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
-        m_blockedVoicePending = false;
+        m_enemyDetectVoicePending = false;
     } else if (m_inCombat == false) {
         if (m_stamina >= STAMINA_FULL && IsGruntAtSavedScreenPos(enemy)
             && IsPtInToolAA(
@@ -97,9 +97,9 @@ b32 CGrunt::UpdateShovelz() {
         if (m_inCombat == false && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
             Coord targetTile = ScreenTile(enemy);
             if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetBlockedMask(), 1, 0)) {
-                if (m_blockedVoicePending != false) {
+                if (m_enemyDetectVoicePending != false) {
                     PlayVoiceInView(VOICE_ENEMYDETECT);
-                    m_blockedVoicePending = false;
+                    m_enemyDetectVoicePending = false;
                 }
                 ResetDwell();
             }
@@ -135,7 +135,7 @@ b32 CGrunt::UpdateShovelz() {
             }
             if (best != INT_MAX) {
                 if (abs(bestTile.m_x - tileX) <= 1 && abs(bestTile.m_y - tileY) <= 1) {
-                    m_triggerMgr->UseTool(
+                    m_gruntMgr->UseTool(
                         GetPlayerIndex(),
                         GetUnitIndex(),
                         TileCenterPixel(bestTile.m_x),
@@ -158,7 +158,7 @@ b32 CGrunt::UpdateShovelz() {
     BrickzCell& cell = grid->CellAtUnchecked(step->m_x, step->m_y);
     if ((cell.m_flags & IDX(CELL_FLAG_REVEALED_POWERUP)) != 0
         || (cell.m_flags & IDX(CELL_FLAG_COVERED_POWERUP)) != 0) {
-        m_triggerMgr
+        m_gruntMgr
             ->UseTool(GetPlayerIndex(), GetUnitIndex(), TileCenterPixel(col), TileCenterPixel(row));
         StopGrunt(1, 1);
         ResetDwell();

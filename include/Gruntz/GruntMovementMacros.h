@@ -2,24 +2,24 @@
 #define GRUNTZ_GRUNTMOVEMENTMACROS_H
 
 #define GRUNT_AT_SAVED_SCREEN_POS(grunt)                                                           \
-    grunt->m_object->m_screenX == grunt->m_lastTilePx.m_x                                          \
-        && grunt->m_object->m_screenY == grunt->m_lastTilePx.m_y
+    grunt->m_object->m_screenX == grunt->m_tilePx.m_x                                              \
+        && grunt->m_object->m_screenY == grunt->m_tilePx.m_y
 
 #define GRUNT_NOT_AT_SAVED_SCREEN_POS(grunt)                                                       \
-    grunt->GetSpriteObject()->m_screenX != grunt->m_lastTilePx.m_x                                 \
-        || grunt->GetSpriteObject()->m_screenY != grunt->m_lastTilePx.m_y
+    grunt->GetSpriteObject()->m_screenX != grunt->m_tilePx.m_x                                     \
+        || grunt->GetSpriteObject()->m_screenY != grunt->m_tilePx.m_y
 
 #define GRUNT_OBJECT_AT_SAVED_SCREEN_POS(object, grunt)                                            \
-    object->m_screenX == grunt->m_lastTilePx.m_x && object->m_screenY == grunt->m_lastTilePx.m_y
+    object->m_screenX == grunt->m_tilePx.m_x && object->m_screenY == grunt->m_tilePx.m_y
 
-#define GRUNT_SCREEN_Y_AT_SAVED_POS(object, grunt) object->m_screenY == grunt->m_lastTilePx.m_y
-#define GRUNT_SCREEN_X_NOT_AT_SAVED_POS(object, grunt) object->m_screenX != grunt->m_lastTilePx.m_x
-#define GRUNT_SCREEN_Y_NOT_AT_SAVED_POS(object, grunt) object->m_screenY != grunt->m_lastTilePx.m_y
+#define GRUNT_SCREEN_Y_AT_SAVED_POS(object, grunt) object->m_screenY == grunt->m_tilePx.m_y
+#define GRUNT_SCREEN_X_NOT_AT_SAVED_POS(object, grunt) object->m_screenX != grunt->m_tilePx.m_x
+#define GRUNT_SCREEN_Y_NOT_AT_SAVED_POS(object, grunt) object->m_screenY != grunt->m_tilePx.m_y
 
 #define GRUNT_OBJECT_NOT_AT_SELF_SAVED_SCREEN_POS(object)                                          \
-    object->m_screenX != m_lastTilePx.m_x || object->m_screenY != m_lastTilePx.m_y
+    object->m_screenX != m_tilePx.m_x || object->m_screenY != m_tilePx.m_y
 
-#define GRUNT_X_AT_SAVED_POS(x, grunt) ((x) == (grunt)->m_lastTilePx.m_x)
+#define GRUNT_X_AT_SAVED_POS(x, grunt) ((x) == (grunt)->m_tilePx.m_x)
 #define DECLARE_SNAPPED_SCREEN_PIXEL_PAIR(object, pixelX, pixelY)                                  \
     i32 pixelX = (object->m_screenX & ~TILE_MASK_PX) + TILE_HALF_PX;                               \
     i32 pixelY = (object->m_screenY & ~TILE_MASK_PX) + TILE_HALF_PX;
@@ -44,8 +44,8 @@
     } while (0)
 
 #define COPY_LAST_TILE_TO_DEFENDER                                                                 \
-    m_defenderPx.m_x = m_lastTilePx.m_x;                                                           \
-    m_defenderPx.m_y = m_lastTilePx.m_y;
+    m_defenderPx.m_x = m_tilePx.m_x;                                                               \
+    m_defenderPx.m_y = m_tilePx.m_y;
 
 #define SET_GRUNT_ARRIVAL_TARGET(target)                                                           \
     StopGrunt(1, 1);                                                                               \
@@ -53,12 +53,12 @@
     m_arrivalCell.m_y = target->GetUnitIndex()
 
 #define FIND_NEAREST_ENEMY_AT_TARGET(grunt, atTarget)                                              \
-    CGrunt* grunt = m_triggerMgr->GetClosestEnemyGrunt(this);                                      \
+    CGrunt* grunt = m_gruntMgr->GetClosestEnemyGrunt(this);                                        \
     i32 atTarget = 0;                                                                              \
     MARK_NEAREST_ENEMY_AT_TARGET(grunt, atTarget)
 
 #define FIND_NEAREST_ENEMY_AT_TARGET_WITH_FLAG(grunt, atTarget)                                    \
-    CGrunt* grunt = m_triggerMgr->GetClosestEnemyGrunt(this);                                      \
+    CGrunt* grunt = m_gruntMgr->GetClosestEnemyGrunt(this);                                        \
     MARK_NEAREST_ENEMY_AT_TARGET(grunt, atTarget)
 
 #define MARK_NEAREST_ENEMY_AT_TARGET(grunt, atTarget)                                              \
@@ -82,39 +82,39 @@
 
 #define MV_N                                                                                       \
     MV_VEC(N);                                                                                     \
-    m_lastTilePx.m_y -= 0x10
+    m_tilePx.m_y -= 0x10
 
 #define MV_S                                                                                       \
     MV_VEC(S);                                                                                     \
-    m_lastTilePx.m_y += 0x10
+    m_tilePx.m_y += 0x10
 
 #define MV_E                                                                                       \
     MV_VEC(E);                                                                                     \
-    m_lastTilePx.m_x += 0x10
+    m_tilePx.m_x += 0x10
 
 #define MV_W                                                                                       \
     MV_VEC(W);                                                                                     \
-    m_lastTilePx.m_x -= 0x10
+    m_tilePx.m_x -= 0x10
 
 #define MV_NE                                                                                      \
     MV_VEC(NE);                                                                                    \
-    m_lastTilePx.m_x += 0x10;                                                                      \
-    m_lastTilePx.m_y -= 0x10
+    m_tilePx.m_x += 0x10;                                                                          \
+    m_tilePx.m_y -= 0x10
 
 #define MV_NW                                                                                      \
     MV_VEC(NW);                                                                                    \
-    m_lastTilePx.m_x -= 0x10;                                                                      \
-    m_lastTilePx.m_y -= 0x10
+    m_tilePx.m_x -= 0x10;                                                                          \
+    m_tilePx.m_y -= 0x10
 
 #define MV_SE                                                                                      \
     MV_VEC(SE);                                                                                    \
-    m_lastTilePx.m_x += 0x10;                                                                      \
-    m_lastTilePx.m_y += 0x10
+    m_tilePx.m_x += 0x10;                                                                          \
+    m_tilePx.m_y += 0x10
 
 #define MV_SW                                                                                      \
     MV_VEC(SW);                                                                                    \
-    m_lastTilePx.m_x -= 0x10;                                                                      \
-    m_lastTilePx.m_y += 0x10
+    m_tilePx.m_x -= 0x10;                                                                          \
+    m_tilePx.m_y += 0x10
 
 #define INIT_TOY_USE_RECTS()                                                                       \
     do {                                                                                           \
@@ -123,12 +123,12 @@
         bounds.top = -1;                                                                           \
         bounds.right = 1;                                                                          \
         bounds.bottom = 1;                                                                         \
-        m_toyUseRect = bounds;                                                                     \
+        m_toyAA = bounds;                                                                          \
         bounds.left = 0;                                                                           \
         bounds.top = 0;                                                                            \
         bounds.right = 0;                                                                          \
         bounds.bottom = 0;                                                                         \
-        m_toyUseExclusionRect = bounds;                                                            \
+        m_toyAAHole = bounds;                                                                      \
     } while (0)
 
 #endif // GRUNTZ_GRUNTMOVEMENTMACROS_H

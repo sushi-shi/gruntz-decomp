@@ -83,9 +83,9 @@ public:
     i32 m_height;
     u8* m_rleData;
     u32 m_rleLen;
-    ShadeMode m_drawType;
+    ShadeMode m_shadeMode;
     i32 m_light;
-    CShadeTable* m_palDescr;
+    CShadeTable* m_shadeTable;
 
     PALETTEENTRY* m_palette;
     i32 m_colorKey;

@@ -106,8 +106,8 @@ b32 CGruntzStatusBar::Init(CWap* world) {
     m_selectedResourceRow = RESOURCE_ROW_NONE;
     m_gruntMachineRunning = false;
     m_pendingItemCount = 0;
-    m_levelOverlayActive = false;
-    m_quitConfirmationActive = false;
+    m_dialogActive = false;
+    m_quitDialogActive = false;
     m_categoryThresholds[0] = g_buteMgr.GetInt("Multiplayer", "ToolzPercent");
     m_categoryThresholds[1] =
         m_categoryThresholds[0] + g_buteMgr.GetInt("Multiplayer", "ToyzPercent");
@@ -383,7 +383,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
             }
 
         case TAB_GAME:
-            if (m_levelOverlayActive != false) {
+            if (m_dialogActive != false) {
                 break;
             }
             switch (command) {
@@ -711,7 +711,7 @@ b32 CGruntzStatusBar::OnMouseMove(u16 keyFlags, i32 screenX, i32 screenY) {
             ClearButtonHighlights(TAB_GAME);
         }
     }
-    if (m_levelOverlayActive) {
+    if (m_dialogActive) {
         if (item->GetTab() == TAB_DIALOG) {
             SetMenuItemState(command, MENUITEM_HIGHLIGHT);
             return true;
@@ -3184,7 +3184,7 @@ void CGruntzStatusBar::ResetForLevel(i32) {
     m_layoutLocked = false;
     SAFE_DELETE(m_warpStoneFly);
     RemoveDialog();
-    m_observerTabAvailable = false;
+    m_observeAvailable = false;
     m_destructButtonLocked = false;
     RestoreAllItems();
 }
@@ -3458,7 +3458,7 @@ b32 CGruntzStatusBar::Save(CArchiver* ar) {
     ar->Write(&m_position, sizeof(m_position));
     ar->Write(&m_restorePosition, sizeof(m_restorePosition));
 
-    g_serialCounter++;
+    g_syncCount++;
 
     {
         i32 objectId = 0;
@@ -3494,8 +3494,8 @@ b32 CGruntzStatusBar::Save(CArchiver* ar) {
     ar->Write(&m_fallingItemRect, sizeof(m_fallingItemRect));
     ar->Write(&m_nextItemRect, sizeof(m_nextItemRect));
     ar->Write(&m_layoutLocked, sizeof(m_layoutLocked));
-    ar->Write(&m_levelOverlayActive, sizeof(m_levelOverlayActive));
-    ar->Write(&m_quitConfirmationActive, sizeof(m_quitConfirmationActive));
+    ar->Write(&m_dialogActive, sizeof(m_dialogActive));
+    ar->Write(&m_quitDialogActive, sizeof(m_quitDialogActive));
     ar->Write(&m_nextItemState, sizeof(m_nextItemState));
     ar->Write(&m_nextItem, sizeof(m_nextItem));
     ar->Write(&m_fallingItemState, sizeof(m_fallingItemState));
@@ -3507,7 +3507,7 @@ b32 CGruntzStatusBar::Save(CArchiver* ar) {
     ar->Write(&m_destructWarningState, sizeof(m_destructWarningState));
     ar->Write(&m_destructButtonFrame, sizeof(m_destructButtonFrame));
     ar->Write(&m_destructButtonLocked, sizeof(m_destructButtonLocked));
-    ar->Write(&m_observerTabAvailable, sizeof(m_observerTabAvailable));
+    ar->Write(&m_observeAvailable, sizeof(m_observeAvailable));
 
     for (i32 j = 0; j < GRUNT_OVEN_COUNT; j++) {
         ar->Write(&m_gruntOvenSlots[j].m_state, sizeof(m_gruntOvenSlots[j].m_state));
@@ -3578,8 +3578,8 @@ b32 CGruntzStatusBar::Load(CArchiver* ar) {
     ar->Read(&m_fallingItemRect, sizeof(m_fallingItemRect));
     ar->Read(&m_nextItemRect, sizeof(m_nextItemRect));
     ar->Read(&m_layoutLocked, sizeof(m_layoutLocked));
-    ar->Read(&m_levelOverlayActive, sizeof(m_levelOverlayActive));
-    ar->Read(&m_quitConfirmationActive, sizeof(m_quitConfirmationActive));
+    ar->Read(&m_dialogActive, sizeof(m_dialogActive));
+    ar->Read(&m_quitDialogActive, sizeof(m_quitDialogActive));
     ar->Read(&m_nextItemState, sizeof(m_nextItemState));
     ar->Read(&m_nextItem, sizeof(m_nextItem));
     ar->Read(&m_fallingItemState, sizeof(m_fallingItemState));
@@ -3591,7 +3591,7 @@ b32 CGruntzStatusBar::Load(CArchiver* ar) {
     ar->Read(&m_destructWarningState, sizeof(m_destructWarningState));
     ar->Read(&m_destructButtonFrame, sizeof(m_destructButtonFrame));
     ar->Read(&m_destructButtonLocked, sizeof(m_destructButtonLocked));
-    ar->Read(&m_observerTabAvailable, sizeof(m_observerTabAvailable));
+    ar->Read(&m_observeAvailable, sizeof(m_observeAvailable));
 
     for (i32 j = 0; j < GRUNT_OVEN_COUNT; j++) {
         ar->Read(&m_gruntOvenSlots[j].m_state, sizeof(m_gruntOvenSlots[j].m_state));
@@ -3730,7 +3730,7 @@ b32 CFlyingWarpStone::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload)
             ar->Write(&m_speedPixelsPerMs, sizeof(m_speedPixelsPerMs));
             ar->Write(&m_xDirection, sizeof(m_xDirection));
             ar->Write(&m_yDirection, sizeof(m_yDirection));
-            g_serialCounter++;
+            g_syncCount++;
 
             char name[SERIAL_NAME_LEN];
             i32 index = 0;
@@ -3802,7 +3802,7 @@ b32 CFlyingWarpStone::Draw() {
 
 RVA(0x0010a340, 0xbcb)
 b32 CGruntzStatusBar::AddDialogItems() {
-    if (m_levelOverlayActive == false) {
+    if (m_dialogActive == false) {
         return true;
     }
 
@@ -3813,7 +3813,7 @@ b32 CGruntzStatusBar::AddDialogItems() {
     cx = view.left + view.Width() / 2;
     cy = view.top + view.Height() / 2;
 
-    if (m_quitConfirmationActive != false) {
+    if (m_quitDialogActive != false) {
         cx -= 0x5e;
         cy -= 0x3c;
 
@@ -4046,7 +4046,7 @@ b32 CGruntzStatusBar::AddDialogItems() {
         );
         AddTabItem(TAB_DIALOG, observe);
         m_endPrimaryButton = observe;
-        m_observerTabAvailable = true;
+        m_observeAvailable = true;
 
         CSBI_MenuItem* statz;
         NEW_STATUS_BAR_ITEM(
@@ -4063,7 +4063,7 @@ b32 CGruntzStatusBar::AddDialogItems() {
         AddTabItem(TAB_DIALOG, statz);
         m_endSecondaryButton = statz;
     } else {
-        m_observerTabAvailable = false;
+        m_observeAvailable = false;
         CSBI_MenuItem* statz;
         NEW_STATUS_BAR_ITEM(
             statz,
@@ -4084,7 +4084,7 @@ b32 CGruntzStatusBar::AddDialogItems() {
 
 RVA(0x0010b210, 0xc5)
 void CGruntzStatusBar::RemoveDialog() {
-    if (m_levelOverlayActive == false) {
+    if (m_dialogActive == false) {
         return;
     }
     DELETE_STATUS_ITEMS(m_tabLists[IDX(TAB_DIALOG)])
@@ -4093,7 +4093,7 @@ void CGruntzStatusBar::RemoveDialog() {
     m_confirmYesButton = NULL;
     m_confirmNoButton = NULL;
     m_layoutLocked = false;
-    if (m_quitConfirmationActive == false && g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
+    if (m_quitDialogActive == false && g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
         if (m_position == STATUSBAR_HIDDEN) {
             Restore();
         }
@@ -4105,8 +4105,8 @@ void CGruntzStatusBar::RemoveDialog() {
     } else {
         m_gameplayControlsDisabled = false;
     }
-    m_levelOverlayActive = false;
-    m_quitConfirmationActive = false;
+    m_dialogActive = false;
+    m_quitDialogActive = false;
     Redraw();
 }
 

@@ -47,7 +47,7 @@ b32 CGrunt::UpdateGauntletz() {
     if (IsAnimationAct("I")) {
         return true;
     }
-    m_defenderPx = m_lastTilePx;
+    m_defenderPx = m_tilePx;
     FIND_NEAREST_ENEMY_AT_TARGET(enemy, atTarget)
 
     if (IsInCombat() != false) {
@@ -132,16 +132,16 @@ b32 CGrunt::UpdateGauntletz() {
         }
 
         case AISTATE_CHASE: {
-            CGrunt* target = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
-            CGrunt* nearest = m_triggerMgr->GetClosestEnemyGrunt(this);
+            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            CGrunt* nearest = m_gruntMgr->GetClosestEnemyGrunt(this);
             if (nearest == NULL || nearest == target) {
                 if (target == NULL || target->IsEntranceCommitted() == false
                     || !GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())) {
                     m_aiState = AISTATE_SEEK;
                 } else {
                     MoveTo(
-                        target->m_lastTilePx.m_x,
-                        target->m_lastTilePx.m_y,
+                        target->m_tilePx.m_x,
+                        target->m_tilePx.m_y,
                         0,
                         GetBlockedMask(),
                         0,
@@ -168,7 +168,7 @@ b32 CGrunt::UpdateGauntletz() {
                 m_aiState = AISTATE_CHASE;
                 break;
             }
-            CGrunt* target = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
             if (target != NULL && GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())
                 && target->IsEntranceCommitted() != false) {
                 if (m_attackQueued != false || m_attackWindupActive != false

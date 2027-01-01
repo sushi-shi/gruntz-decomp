@@ -299,7 +299,7 @@ i32 CActionOptions::Save(CArchiver* ar) {
 
     SERIAL_WRITE_IMAGE_SET(ar, tmp, m_greyChipSprite);
 
-    g_serialCounter++;
+    g_syncCount++;
     memset(tmp, 0, sizeof(tmp));
     {
         CImage* frame = m_frame;
@@ -311,7 +311,7 @@ i32 CActionOptions::Save(CArchiver* ar) {
         ar->Write(&zero, sizeof(zero));
     }
 
-    g_serialCounter++;
+    g_syncCount++;
     memset(tmp, 0, sizeof(tmp));
     {
         CImage* frame = m_buttonFrame[0];
@@ -323,7 +323,7 @@ i32 CActionOptions::Save(CArchiver* ar) {
         ar->Write(&zero, sizeof(zero));
     }
 
-    g_serialCounter++;
+    g_syncCount++;
     memset(tmp, 0, sizeof(tmp));
     {
         CImage* frame = m_buttonFrame[1];

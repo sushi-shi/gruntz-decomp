@@ -4,7 +4,7 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Ints.h>
 
-extern b32 g_cdPromptResult;
+extern b32 g_spawnMode;
 
 b32 StartUpPrompt(HWND hWnd);
 

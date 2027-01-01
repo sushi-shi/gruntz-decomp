@@ -39,8 +39,8 @@ RVA(0x00148ce0, 0x2f)
 CDDrawShadeBlit::CDDrawShadeBlit() {
     m_rleData = NULL;
     m_rleLen = 0;
-    m_palDescr = NULL;
-    m_drawType = SHADE_COPY;
+    m_shadeTable = NULL;
+    m_shadeMode = SHADE_COPY;
     m_light = SHADE_LIGHT_MIDPOINT;
     m_doubleScanlines = false;
     m_palette = NULL;
@@ -140,14 +140,8 @@ b32 CDDrawShadeBlit::BuildFromSurface(CDirectDrawSurface* surf, i32 keyVal, PALE
     if (bits == NULL) {
         return false;
     }
-    b32 built = BuildRle(
-        bits,
-        surf->GetWidth(),
-        surf->GetHeight(),
-        surf->m_apiDesc.lPitch,
-        keyVal,
-        palette
-    );
+    b32 built =
+        BuildRle(bits, surf->GetWidth(), surf->GetHeight(), surf->m_ddsd.lPitch, keyVal, palette);
     surf->Unlock();
     return built;
 }
@@ -188,7 +182,7 @@ b32 CDDrawShadeBlit::Build(PidHeader* src, i32 size, GZ_ENUM_PARAM(ColorDepth, u
     }
 
     if (HAS(src->m_flags, PID_FILL_IS_WORD)) {
-        m_colorKey = static_cast<u8>(src->m_fill);
+        m_colorKey = static_cast<u8>(src->m_user1);
     } else {
         m_colorKey = -1;
     }
@@ -424,7 +418,7 @@ b32 CDDrawShadeBlit::Blit(RECT* dst, CDirectDrawSurface* surf, RECT* clip, b32 m
         }
     }
 
-    if (m_drawType == SHADE_COPY) {
+    if (m_shadeMode == SHADE_COPY) {
         if (mirror) {
             BlitCopyMirrored(dst, surf, clip, flip);
         } else {
@@ -433,19 +427,19 @@ b32 CDDrawShadeBlit::Blit(RECT* dst, CDirectDrawSurface* surf, RECT* clip, b32 m
         return true;
     }
 
-    if (m_drawType == SHADE_DST_BY_SRC_16) {
+    if (m_shadeMode == SHADE_DST_BY_SRC_16) {
         if (m_srcBpp != PIXEL8_BYTES_PER_PIXEL
             || static_cast<u8>(bytesPerPixel) != PIXEL16_BYTES_PER_PIXEL) {
             return false;
         }
     }
-    if (m_drawType == SHADE_PAL_16 || m_drawType == SHADE_PAL_ALPHA_16) {
+    if (m_shadeMode == SHADE_PAL_16 || m_shadeMode == SHADE_PAL_ALPHA_16) {
         if (m_srcBpp != PIXEL8_BYTES_PER_PIXEL
             || static_cast<u8>(bytesPerPixel) != PIXEL16_BYTES_PER_PIXEL) {
             return false;
         }
     }
-    if (m_drawType == SHADE_ALPHA_16 || m_drawType == SHADE_PAL_ALPHA_16) {
+    if (m_shadeMode == SHADE_ALPHA_16 || m_shadeMode == SHADE_PAL_ALPHA_16) {
         i32 level = m_light >> BLEND_LEVEL_SHIFT;
         m_redTable = g_BlendRed[level][0];
         m_greenTable = g_BlendGreen[level][0];
@@ -466,7 +460,7 @@ inline void CDDrawShadeBlit::CopyRow(u8* dst, u8* src, i32 bytes) {
 
 RVA(0x00149950, 0x3a1)
 void CDDrawShadeBlit::BlitCopyForward(RECT* dst, CDirectDrawSurface* surf, RECT* clip, b32 flip) {
-    i32 pitch = surf->m_apiDesc.lPitch;
+    i32 pitch = surf->m_ddsd.lPitch;
     u8* base = static_cast<u8*>(surf->Lock(NULL));
 
     i32 pos = 0;
@@ -617,7 +611,7 @@ inline void CDDrawShadeBlit::CopyRowMirrored(u8* dst, u8* src, i32 bytes) {
 
 RVA(0x00149d00, 0x4f8)
 void CDDrawShadeBlit::BlitCopyMirrored(RECT* dst, CDirectDrawSurface* surf, RECT* clip, b32 flip) {
-    i32 pitch = surf->m_apiDesc.lPitch;
+    i32 pitch = surf->m_ddsd.lPitch;
     u8* base = static_cast<u8*>(surf->Lock(NULL));
 
     i32 pos = 0;
@@ -772,7 +766,7 @@ void CDDrawShadeBlit::BlitCopyMirrored(RECT* dst, CDirectDrawSurface* surf, RECT
 // @early-stop
 RVA(0x0014a200, 0x1570)
 void CDDrawShadeBlit::BlitShadedForward(RECT* dst, CDirectDrawSurface* surf, RECT* clip, b32 flip) {
-    i32 pitch = surf->m_apiDesc.lPitch;
+    i32 pitch = surf->m_ddsd.lPitch;
     u8* base = static_cast<u8*>(surf->Lock(NULL));
 
     u32 pos = 0;
@@ -931,7 +925,7 @@ void CDDrawShadeBlit::BlitShadedMirrored(
     RECT* clip,
     b32 flip
 ) {
-    i32 pitch = surf->m_apiDesc.lPitch;
+    i32 pitch = surf->m_ddsd.lPitch;
     u8* base = static_cast<u8*>(surf->Lock(NULL));
 
     i32 pos = 0, row = 0, x = 0;
@@ -1086,9 +1080,9 @@ void CDDrawShadeBlit::BlitShadedMirrored(
 // @early-stop
 RVA(0x0014c9f0, 0x5d0)
 void CDDrawShadeBlit::ConvertRow(u8* dst, u8* src, i32 count) {
-    switch (m_drawType) {
+    switch (m_shadeMode) {
         case SHADE_DST_BY_SRC: {
-            u8* table = m_palDescr->GetData();
+            u8* table = m_shadeTable->GetData();
             memcpy(g_scratch, dst, count);
             u8* scratch = g_scratch;
             while (count-- > 0) {
@@ -1101,7 +1095,7 @@ void CDDrawShadeBlit::ConvertRow(u8* dst, u8* src, i32 count) {
         }
         case SHADE_DST_BY_SRC_16: {
             u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
-            u16* table = m_palDescr->Lut16();
+            u16* table = m_shadeTable->Lut16();
             u16* rgb444 = s_rgb444ShadeTable->Lut16();
             memcpy(g_scratch, dst, count * sizeof(u16));
             u16* scratch = reinterpret_cast<u16*>(g_scratch); // byte-forced
@@ -1116,7 +1110,7 @@ void CDDrawShadeBlit::ConvertRow(u8* dst, u8* src, i32 count) {
         }
         case SHADE_PAL_16: {
             u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
-            u16* table = m_palDescr->Lut16();
+            u16* table = m_shadeTable->Lut16();
             while (count-- > 0) {
                 *dstPix = table[*src];
                 dstPix++;
@@ -1154,7 +1148,7 @@ void CDDrawShadeBlit::ConvertRow(u8* dst, u8* src, i32 count) {
             u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
             memcpy(g_scratch, dst, count * sizeof(u16));
             u16* scratch = reinterpret_cast<u16*>(g_scratch); // byte-forced
-            u16* table = m_palDescr->Lut16();
+            u16* table = m_shadeTable->Lut16();
             if (m_isRgb555) {
                 while (count-- > 0) {
                     u16 color = table[*src];
@@ -1179,7 +1173,7 @@ void CDDrawShadeBlit::ConvertRow(u8* dst, u8* src, i32 count) {
             break;
         }
         case SHADE_DST_BY_LEVEL: {
-            u8* table = m_palDescr->GetData();
+            u8* table = m_shadeTable->GetData();
             memcpy(g_scratch, dst, count);
             u8* scratch = g_scratch;
             while (count-- > 0) {
@@ -1190,7 +1184,7 @@ void CDDrawShadeBlit::ConvertRow(u8* dst, u8* src, i32 count) {
             break;
         }
         case SHADE_SRC_BY_LEVEL: {
-            u8* table = m_palDescr->GetData();
+            u8* table = m_shadeTable->GetData();
             while (count-- > 0) {
                 *dst = table[(*src << PALETTE_INDEX_BITS) + m_light];
                 dst++;
@@ -1206,7 +1200,7 @@ void CDDrawShadeBlit::ConvertRow(u8* dst, u8* src, i32 count) {
             break;
         }
         case SHADE_LERP_LEVEL: {
-            u8* table = m_palDescr->GetData();
+            u8* table = m_shadeTable->GetData();
             memcpy(g_scratch, dst, count);
             u8* scratch = g_scratch;
             while (count-- > 0) {
@@ -1226,10 +1220,10 @@ void CDDrawShadeBlit::ConvertRow(u8* dst, u8* src, i32 count) {
 RVA(0x0014cfc0, 0x620)
 void CDDrawShadeBlit::ConvertRowMirrored(u8* dst, u8* src, i32 count) {
     u8* table;
-    if (m_palDescr) {
-        table = m_palDescr->GetData();
+    if (m_shadeTable) {
+        table = m_shadeTable->GetData();
     }
-    switch (m_drawType) {
+    switch (m_shadeMode) {
         case SHADE_DST_BY_SRC: {
             memcpy(g_scratch, dst - count + 1, count);
             u8* scratch = &g_scratch[count - 1];
@@ -1243,7 +1237,7 @@ void CDDrawShadeBlit::ConvertRowMirrored(u8* dst, u8* src, i32 count) {
         }
         case SHADE_DST_BY_SRC_16: {
             u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
-            u16* table16 = m_palDescr->Lut16();
+            u16* table16 = m_shadeTable->Lut16();
             u16* rgb444 = s_rgb444ShadeTable->Lut16();
             memcpy(g_scratch, dst - (count + 1) * sizeof(u16), count * sizeof(u16));
             u16* scratch =
@@ -1259,7 +1253,7 @@ void CDDrawShadeBlit::ConvertRowMirrored(u8* dst, u8* src, i32 count) {
         }
         case SHADE_PAL_16: {
             u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
-            u16* table16 = m_palDescr->Lut16();
+            u16* table16 = m_shadeTable->Lut16();
             while (count-- > 0) {
                 *dstPix = table16[*src];
                 dstPix--;
@@ -1301,7 +1295,7 @@ void CDDrawShadeBlit::ConvertRowMirrored(u8* dst, u8* src, i32 count) {
             u16 red, green, blue;
             memcpy(g_scratch, dst - (count + 1) * sizeof(u16), count * sizeof(u16));
             u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
-            u16* table16 = m_palDescr->Lut16();
+            u16* table16 = m_shadeTable->Lut16();
             u16* scratch =
                 reinterpret_cast<u16*>(&g_scratch[(count - 1) * sizeof(u16)]); // byte-forced
             if (m_isRgb555) {
@@ -1372,9 +1366,9 @@ void CDDrawShadeBlit::ConvertRowMirrored(u8* dst, u8* src, i32 count) {
 
 RVA(0x0014d5e0, 0x370)
 void CDDrawShadeBlit::ConvertRowDoubleForward(u8* dst, u8* src, i32 count, i32 rowDelta) {
-    switch (m_drawType) {
+    switch (m_shadeMode) {
         case SHADE_DST_BY_SRC: {
-            u8* table = m_palDescr->GetData();
+            u8* table = m_shadeTable->GetData();
             memcpy(g_scratch, dst, count);
             u8* scratch = g_scratch;
             while (count-- > 0) {
@@ -1387,7 +1381,7 @@ void CDDrawShadeBlit::ConvertRowDoubleForward(u8* dst, u8* src, i32 count, i32 r
             break;
         }
         case SHADE_DST_BY_LEVEL: {
-            u8* table = m_palDescr->GetData();
+            u8* table = m_shadeTable->GetData();
             memcpy(g_scratch, dst, count);
             u8* scratch = g_scratch;
             while (count-- > 0) {
@@ -1400,7 +1394,7 @@ void CDDrawShadeBlit::ConvertRowDoubleForward(u8* dst, u8* src, i32 count, i32 r
         }
         case SHADE_DST_BY_SRC_16: {
             u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
-            u16* table = m_palDescr->Lut16();
+            u16* table = m_shadeTable->Lut16();
             u16* rgb444 = s_rgb444ShadeTable->Lut16();
             memcpy(g_scratch, dst, count * sizeof(u16));
             u16* scratch = reinterpret_cast<u16*>(g_scratch); // byte-forced
@@ -1451,9 +1445,9 @@ void CDDrawShadeBlit::ConvertRowDoubleForward(u8* dst, u8* src, i32 count, i32 r
 
 RVA(0x0014d950, 0x3a0)
 void CDDrawShadeBlit::ConvertRowDoubleMirrored(u8* dst, u8* src, i32 count, i32 rowDelta) {
-    switch (m_drawType) {
+    switch (m_shadeMode) {
         case SHADE_DST_BY_SRC: {
-            u8* table = m_palDescr->GetData();
+            u8* table = m_shadeTable->GetData();
             memcpy(g_scratch, dst - count + 1, count);
             u8* scratch = &g_scratch[count - 1];
             while (count-- > 0) {
@@ -1466,7 +1460,7 @@ void CDDrawShadeBlit::ConvertRowDoubleMirrored(u8* dst, u8* src, i32 count, i32 
             break;
         }
         case SHADE_DST_BY_LEVEL: {
-            u8* table = m_palDescr->GetData();
+            u8* table = m_shadeTable->GetData();
             memcpy(g_scratch, dst - count + 1, count);
             u8* scratch = &g_scratch[count - 1];
             while (count-- > 0) {
@@ -1479,7 +1473,7 @@ void CDDrawShadeBlit::ConvertRowDoubleMirrored(u8* dst, u8* src, i32 count, i32 
         }
         case SHADE_DST_BY_SRC_16: {
             u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
-            u16* table = m_palDescr->Lut16();
+            u16* table = m_shadeTable->Lut16();
             u16* rgb444 = s_rgb444ShadeTable->Lut16();
             memcpy(g_scratch, dst - (count + 1) * sizeof(u16), count * sizeof(u16));
             u16* scratch =
@@ -1562,32 +1556,32 @@ void SetDefaultShadeTable(CShadeTable* v, ShadeMode mode) {
 
 RVA(0x0014dd90, 0xa0)
 void CDDrawShadeBlit::Select(ShadeMode mode, CShadeTable* descr) {
-    m_drawType = mode;
+    m_shadeMode = mode;
     if (descr == NULL) {
         switch (mode) {
             case SHADE_DST_BY_SRC:
-                m_palDescr = s_dstBySrcShadeTable;
+                m_shadeTable = s_dstBySrcShadeTable;
                 break;
             case SHADE_DST_BY_LEVEL:
-                m_palDescr = s_dstByLevelShadeTable;
+                m_shadeTable = s_dstByLevelShadeTable;
                 break;
             case SHADE_SRC_BY_LEVEL:
-                m_palDescr = s_srcByLevelShadeTable;
+                m_shadeTable = s_srcByLevelShadeTable;
                 break;
             case SHADE_LERP_LEVEL:
-                m_palDescr = s_lerpLevelShadeTable;
+                m_shadeTable = s_lerpLevelShadeTable;
                 break;
             case SHADE_DST_BY_SRC_16:
-                m_palDescr = s_dstBySrc16ShadeTable;
+                m_shadeTable = s_dstBySrc16ShadeTable;
                 break;
             case SHADE_PAL_16:
-                m_palDescr = s_palette16ShadeTable;
+                m_shadeTable = s_palette16ShadeTable;
                 break;
             case SHADE_PAL_ALPHA_16:
-                m_palDescr = s_palette16ShadeTable;
+                m_shadeTable = s_palette16ShadeTable;
                 break;
         }
     } else {
-        m_palDescr = descr;
+        m_shadeTable = descr;
     }
 }

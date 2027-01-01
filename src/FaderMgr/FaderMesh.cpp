@@ -23,10 +23,10 @@ b32 CFaderMesh::Init(CFaderInit* pInit) {
     if (init->m_flipTarget == NULL) {
         return false;
     }
-    m_backgroundSurface = init->m_primeSource;
+    m_backgroundSurface = init->m_backgroundSurface;
     m_flipTarget = init->m_flipTarget;
     m_unusedOption = init->m_unusedOption;
-    m_disperse = init->m_reverseOrder;
+    m_disperse = init->m_disperse;
     m_cols = init->m_cols;
     m_rows = init->m_rows;
 

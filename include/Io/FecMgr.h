@@ -54,7 +54,7 @@ public:
     void EncodeName(const char* src, char* dst);
     void DecodeName(const char* src, char* dst, u16 len);
 
-    b32 m_openGate;
+    b32 m_initialized;
     b32 m_readOpen;
     b32 m_writeOpen;
     FecArchiveHeader m_header;

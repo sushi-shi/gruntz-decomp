@@ -141,8 +141,8 @@ CFaderLightInit::CFaderLightInit() {
     m_kind = FADER_INIT_LIGHT;
     m_targetSurface = NULL;
     m_sourceSurface = NULL;
-    m_clearMode = true;
-    m_spanCount = 0;
+    m_clearToBlack = true;
+    m_edgeWidth = 0;
     m_center = CPoint(SCREEN_HALF_W_PX, SCREEN_HALF_H_PX);
     m_shadeTable = NULL;
 }
@@ -153,7 +153,7 @@ CFaderSineInit::CFaderSineInit() {
     m_targetSurface = NULL;
     m_sourceSurface = NULL;
     m_clearToBlack = true;
-    m_intensityPercent = 15;
+    m_bandPercent = 15;
 }
 
 RVA(0x0017e8b0, 0x27)
@@ -173,7 +173,7 @@ CFaderFlatInit::CFaderFlatInit() {
     m_sourceSurface = NULL;
     m_unusedOption = 0;
     m_splitPercent = 0;
-    m_durationPercent = 25;
+    m_bandPercent = 25;
 }
 
 RVA(0x0017e910, 0x29)
@@ -182,7 +182,7 @@ CFaderMeshInit::CFaderMeshInit() {
     m_targetSurface = NULL;
     m_sourceSurface = NULL;
     m_flipTarget = NULL;
-    m_reverseOrder = false;
+    m_disperse = false;
     m_unusedOption = 0;
     m_cols = 0;
     m_rows = 0;

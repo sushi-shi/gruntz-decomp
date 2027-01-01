@@ -10,7 +10,7 @@
 
 #define SERIAL_READ_IMAGE_SET(ar, mgr, name, field)                                                \
     do {                                                                                           \
-        g_serialCounter++;                                                                         \
+        g_syncCount++;                                                                             \
         (ar)->Read(name, SERIAL_NAME_LEN);                                                         \
         if (strlen(name) != 0) {                                                                   \
             (field) = (mgr)->FindImageSet(name);                                                   \
@@ -21,7 +21,7 @@
 
 #define SERIAL_READ_FRAME(ar, mgr, name, index, field)                                             \
     do {                                                                                           \
-        g_serialCounter++;                                                                         \
+        g_syncCount++;                                                                             \
         (ar)->Read(name, SERIAL_NAME_LEN);                                                         \
         (ar)->Read(&(index), sizeof(index));                                                       \
         if (strlen(name) != 0) {                                                                   \
@@ -33,7 +33,7 @@
 
 #define SERIAL_WRITE_ANIMATION(ar, mgr, name, field)                                               \
     do {                                                                                           \
-        g_serialCounter++;                                                                         \
+        g_syncCount++;                                                                             \
         memset(name, 0, sizeof(name));                                                             \
         if ((field) != NULL) {                                                                     \
             strcpy(name, static_cast<const char*>((mgr)->GetAniMgr()->FindAnimationKey(field)));   \
@@ -42,7 +42,7 @@
     } while (0)
 
 #define SERIAL_WRITE_IMAGE_SET(ar, name, field)                                                    \
-    g_serialCounter++;                                                                             \
+    g_syncCount++;                                                                                 \
     memset(name, 0, sizeof(name));                                                                 \
     if ((field) != NULL) {                                                                         \
         strcpy(name, (field)->GetName());                                                          \
@@ -50,7 +50,7 @@
     (ar)->Write(name, SERIAL_NAME_LEN)
 
 #define SERIAL_WRITE_FRAME(ar, mgr, name, index, field)                                            \
-    g_serialCounter++;                                                                             \
+    g_syncCount++;                                                                                 \
     memset(name, 0, sizeof(name));                                                                 \
     index = 0;                                                                                     \
     if ((field) != NULL) {                                                                         \
@@ -61,7 +61,7 @@
 
 #define SERIAL_READ_ANIMATION(ar, mgr, name, field)                                                \
     do {                                                                                           \
-        g_serialCounter++;                                                                         \
+        g_syncCount++;                                                                             \
         (ar)->Read(name, SERIAL_NAME_LEN);                                                         \
         if (strlen(name) != 0) {                                                                   \
             (field) = (mgr)->GetAniMgr()->GetAni(name);                                            \
@@ -71,7 +71,7 @@
     } while (0)
 
 #define GS_IDXREF(field)                                                                           \
-    g_serialCounter++;                                                                             \
+    g_syncCount++;                                                                                 \
     s->Read(buf, SERIAL_NAME_LEN);                                                                 \
     s->Read(&idx, sizeof(idx));                                                                    \
     if (strlen(buf) != 0) {                                                                        \
@@ -86,7 +86,7 @@
     }
 
 #define GS_NAMEREF(field)                                                                          \
-    g_serialCounter++;                                                                             \
+    g_syncCount++;                                                                                 \
     s->Read(buf, SERIAL_NAME_LEN);                                                                 \
     if (strlen(buf) != 0) {                                                                        \
         out = 0;                                                                                   \

@@ -45,7 +45,7 @@ public:
     DoubleVector3 m_maxBounds;
     DoubleVector3 m_step;
     b32 m_stepDisabled;
-    DoubleVector3 m_reservedc0; // zeroed + save-streamed; Step never reads it
+    DoubleVector3 m_reservedVector; // zeroed + save-streamed; Step never reads it
     DoubleVector3 m_maxStep;
     DoubleVector3 m_maxVelocity;
 };
@@ -60,7 +60,7 @@ inline CMotionMgr::CMotionMgr() {
     VEC3_SET(m_acceleration, 0.0, 0.0, 0.0);
     m_time = 0.0;
     m_deltaTime = 0.0;
-    VEC3_SET(m_reservedc0, 0.0, 0.0, 0.0);
+    VEC3_SET(m_reservedVector, 0.0, 0.0, 0.0);
     m_stepDisabled = false;
     m_minBounds.m_x = g_movingLogicMin;
     m_maxBounds.m_x = g_movingLogicMax;

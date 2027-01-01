@@ -7,8 +7,8 @@
 #include <Ints.h>
 
 struct Bmp256Info {
-    BITMAPINFOHEADER m_bmiHeader;
-    RGBQUAD m_bmiColors[256];
+    BITMAPINFOHEADER hdr;
+    RGBQUAD colors[256];
 };
 
 #pragma pack(push, 1)

@@ -50,20 +50,20 @@
 
 RVA(0x001588f0, 0x1c5)
 b32 CPageMgr::Init(i32 w, i32 h, ColorDepth bpp, i32 flags) {
-    m_frontSurface = new CFrontPage(m_world, IDX(DDRAW_PAGE_FRONT), 0);
-    m_backBuffer = new CVirtPage(m_world, IDX(DDRAW_PAGE_BACK), 0);
-    m_overlayBuffer = new CVirtPage(m_world, IDX(DDRAW_PAGE_OVERLAY), 0);
+    m_frontPage = new CFrontPage(m_world, IDX(DDRAW_PAGE_FRONT), 0);
+    m_backPage = new CVirtPage(m_world, IDX(DDRAW_PAGE_BACK), 0);
+    m_overlayPage = new CVirtPage(m_world, IDX(DDRAW_PAGE_OVERLAY), 0);
 
-    if (!m_frontSurface->Init(w, h, bpp)) {
+    if (!m_frontPage->Init(w, h, bpp)) {
         GetWorld()->SetInitError(WORLDERR_FRONT_SURFACE);
         return false;
     }
-    if (!m_backBuffer->Init(w, h, bpp, 0)) {
+    if (!m_backPage->Init(w, h, bpp, 0)) {
         GetWorld()->SetInitError(WORLDERR_BACK_SURFACE);
         return false;
     }
     if (!HAS(flags, SURFACEMGR_SKIP_OVERLAY)) {
-        if (!m_overlayBuffer->Init(w, h, bpp, 0)) {
+        if (!m_overlayPage->Init(w, h, bpp, 0)) {
             GetWorld()->SetInitError(WORLDERR_OVERLAY_SURFACE);
             return false;
         }
@@ -73,9 +73,9 @@ b32 CPageMgr::Init(i32 w, i32 h, ColorDepth bpp, i32 flags) {
 
 RVA(0x00158ac0, 0x44)
 void CPageMgr::Term() {
-    SAFE_DELETE(m_frontSurface);
-    SAFE_DELETE(m_backBuffer);
-    SAFE_DELETE(m_overlayBuffer);
+    SAFE_DELETE(m_frontPage);
+    SAFE_DELETE(m_backPage);
+    SAFE_DELETE(m_overlayPage);
 }
 
 // @dead-code
@@ -84,12 +84,12 @@ RVA(0x00158b10, 0x2c)
 b32 CPageMgr::LoadPageImageFile(char* path, DDrawPageKind page) {
     CVirtPage* target;
     if (page == DDRAW_PAGE_OVERLAY) {
-        target = m_overlayBuffer;
+        target = m_overlayPage;
         if (target == NULL) {
             return false;
         }
     } else {
-        target = m_backBuffer;
+        target = m_backPage;
         if (target == NULL) {
             return false;
         }
@@ -101,12 +101,12 @@ RVA(0x00158b40, 0x2c)
 b32 CPageMgr::LoadPageImage(CRezItm* src, DDrawPageKind page) {
     CVirtPage* target;
     if (page == DDRAW_PAGE_OVERLAY) {
-        target = m_overlayBuffer;
+        target = m_overlayPage;
         if (target == NULL) {
             return false;
         }
     } else {
-        target = m_backBuffer;
+        target = m_backPage;
         if (target == NULL) {
             return false;
         }
@@ -118,14 +118,14 @@ b32 CPageMgr::LoadPageImage(CRezItm* src, DDrawPageKind page) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00158b70, 0x1c)
 void CPageMgr::BltDirtyChildrenEx() {
-    GetWorld()->GetDynamicMgr()->BltDirtyChildrenEx(m_frontSurface, m_backBuffer, m_overlayBuffer);
+    GetWorld()->GetDynamicMgr()->BltDirtyChildrenEx(m_frontPage, m_backPage, m_overlayPage);
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00158b90, 0x28)
 void CPageMgr::FlipAndBltDirtyChildren() {
-    m_frontSurface->GetSurface()->Flip(NULL);
+    m_frontPage->GetSurface()->Flip(NULL);
     CWap* world = GetWorld();
     CDynamicMgr* children = world->GetDynamicMgr();
     CPageMgr* pages = world->GetPageMgr();
@@ -134,10 +134,10 @@ void CPageMgr::FlipAndBltDirtyChildren() {
 
 RVA(0x00158bc0, 0x2e)
 b32 CPageMgr::RestoreLostSurfaces() {
-    if (m_frontSurface != NULL && !m_frontSurface->RestoreIfLost()) {
+    if (m_frontPage != NULL && !m_frontPage->RestoreIfLost()) {
         return false;
     }
-    if (m_overlayBuffer != NULL && !m_overlayBuffer->RestoreIfLost()) {
+    if (m_overlayPage != NULL && !m_overlayPage->RestoreIfLost()) {
         return false;
     }
     return true;
@@ -145,16 +145,16 @@ b32 CPageMgr::RestoreLostSurfaces() {
 
 RVA(0x00158bf0, 0x7f)
 b32 CPageMgr::ResizePages(i32 w, i32 h, ColorDepth bpp) {
-    if (m_frontSurface->GetWidth() != w || m_frontSurface->GetHeight() != h
-        || m_frontSurface->m_bpp != bpp) {
-        if (!m_frontSurface->Resize(w, h, bpp)) {
+    if (m_frontPage->GetWidth() != w || m_frontPage->GetHeight() != h
+        || m_frontPage->m_bpp != bpp) {
+        if (!m_frontPage->Resize(w, h, bpp)) {
             return false;
         }
-        if (!m_backBuffer->Resize(w, h, bpp)) {
+        if (!m_backPage->Resize(w, h, bpp)) {
             return false;
         }
         if (HasOverlay()) {
-            if (!m_overlayBuffer->Resize(w, h, bpp)) {
+            if (!m_overlayPage->Resize(w, h, bpp)) {
                 return false;
             }
         }
@@ -164,10 +164,10 @@ b32 CPageMgr::ResizePages(i32 w, i32 h, ColorDepth bpp) {
 
 RVA(0x00158c70, 0x36)
 b32 CPageMgr::CopyFrontToSurface(CVirtPage* dst) {
-    if (m_frontSurface == NULL) {
+    if (m_frontPage == NULL) {
         return false;
     }
-    CDirectDrawSurface* source = m_frontSurface->GetSurface();
+    CDirectDrawSurface* source = m_frontPage->GetSurface();
     if (source == NULL) {
         return false;
     }
@@ -181,29 +181,25 @@ b32 CPageMgr::CopyFrontToSurface(CVirtPage* dst) {
 
 RVA(0x00158cb0, 0x6a)
 b32 CPageMgr::CreateOverlay(b32 copyFromBack, i32 flags) {
-    if (m_overlayBuffer->IsValid()) {
+    if (m_overlayPage->IsValid()) {
         return false;
     }
-    if (!m_overlayBuffer->Init(
-            m_backBuffer->GetWidth(),
-            m_backBuffer->GetHeight(),
-            m_backBuffer->m_bpp,
-            flags
-        )) {
+    if (!m_overlayPage
+             ->Init(m_backPage->GetWidth(), m_backPage->GetHeight(), m_backPage->m_bpp, flags)) {
         return false;
     }
     if (copyFromBack) {
-        CopyPage(m_overlayBuffer, m_backBuffer);
+        CopyPage(m_overlayPage, m_backPage);
     }
     return true;
 }
 
 RVA(0x00158d20, 0x16)
 b32 CPageMgr::HasOverlay() {
-    if (m_overlayBuffer == NULL) {
+    if (m_overlayPage == NULL) {
         return false;
     }
-    if (!m_overlayBuffer->IsValid()) {
+    if (!m_overlayPage->IsValid()) {
         return false;
     }
     return true;
@@ -213,29 +209,29 @@ b32 CPageMgr::HasOverlay() {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00158d40, 0xd)
 void CPageMgr::UnloadOverlay() {
-    if (m_overlayBuffer != NULL) {
-        m_overlayBuffer->Term();
+    if (m_overlayPage != NULL) {
+        m_overlayPage->Term();
     }
 }
 
 RVA(0x00158d50, 0x61)
 void CPageMgr::ClearAllPages(u32 color) {
-    m_backBuffer->GetSurface()->Fill(color);
-    m_frontSurface->GetSurface()->Flip(NULL);
-    m_backBuffer->GetSurface()->Fill(color);
-    m_frontSurface->GetSurface()->Flip(NULL);
+    m_backPage->GetSurface()->Fill(color);
+    m_frontPage->GetSurface()->Flip(NULL);
+    m_backPage->GetSurface()->Fill(color);
+    m_frontPage->GetSurface()->Flip(NULL);
     if (HAS(GetWorld()->m_flags, SURFACEMGR_TRIPLE_BUFFER)) {
-        m_backBuffer->GetSurface()->Fill(color);
-        m_frontSurface->GetSurface()->Flip(NULL);
+        m_backPage->GetSurface()->Fill(color);
+        m_frontPage->GetSurface()->Flip(NULL);
     }
 }
 
 RVA(0x00158dc0, 0x7d)
 b32 CPageMgr::CopyFrontToBackBuffers() {
-    b32 ok = CopyFrontToSurface(m_backBuffer);
+    b32 ok = CopyFrontToSurface(m_backPage);
     if (ok && HAS(GetWorld()->m_flags, SURFACEMGR_TRIPLE_BUFFER)) {
-        m_frontSurface->GetSurface()->Flip(NULL);
-        ok = CopyFrontToSurface(m_backBuffer);
+        m_frontPage->GetSurface()->Flip(NULL);
+        ok = CopyFrontToSurface(m_backPage);
     }
     return ok;
 }
@@ -245,36 +241,36 @@ b32 CPageMgr::CopyFrontToOverlay() {
     if (!HasOverlay()) {
         return false;
     }
-    return CopyFrontToSurface(m_overlayBuffer);
+    return CopyFrontToSurface(m_overlayPage);
 }
 
 RVA(0x00158e90, 0x47)
 b32 CPageMgr::CopyBackToOverlay() {
-    if (m_backBuffer == NULL) {
+    if (m_backPage == NULL) {
         return false;
     }
-    if (m_overlayBuffer == NULL) {
+    if (m_overlayPage == NULL) {
         return false;
     }
-    if (!m_overlayBuffer->IsValid()) {
+    if (!m_overlayPage->IsValid()) {
         return false;
     }
-    CopyPage(m_overlayBuffer, m_backBuffer);
+    CopyPage(m_overlayPage, m_backPage);
     return true;
 }
 
 RVA(0x00158ee0, 0x47)
 b32 CPageMgr::CopyOverlayToBack() {
-    if (m_backBuffer == NULL) {
+    if (m_backPage == NULL) {
         return false;
     }
-    if (m_overlayBuffer == NULL) {
+    if (m_overlayPage == NULL) {
         return false;
     }
-    if (!m_overlayBuffer->IsValid()) {
+    if (!m_overlayPage->IsValid()) {
         return false;
     }
-    CopyPage(m_backBuffer, m_overlayBuffer);
+    CopyPage(m_backPage, m_overlayPage);
     return true;
 }
 

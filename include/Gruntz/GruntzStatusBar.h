@@ -351,14 +351,14 @@ public:
 
     b32 m_layoutLocked;
     CFlyingWarpStone* m_warpStoneFly;
-    b32 m_levelOverlayActive;
-    b32 m_quitConfirmationActive;
+    b32 m_dialogActive;
+    b32 m_quitDialogActive;
     DestructWarningState m_destructWarningState;
     DestructButtonFrame m_destructButtonFrame;
     CTimer m_destructWarningClock;
     CSBI_ImageSet* m_destructButtonImage;
     b32 m_destructButtonLocked;
-    b32 m_observerTabAvailable;
+    b32 m_observeAvailable;
     i32 m_categoryThresholds[RESOURCE_CATEGORY_COUNT];
     i32 m_brickThresholds[4];
     i32 m_toyThresholds[10];
@@ -393,8 +393,8 @@ inline CGruntzStatusBar::CGruntzStatusBar() {
     m_activeTab = TAB_NONE;
     m_gameplayControlsDisabled = false;
     m_tabsBuilt = false;
-    m_levelOverlayActive = false;
-    m_quitConfirmationActive = false;
+    m_dialogActive = false;
+    m_quitDialogActive = false;
     m_displayHeight = 480;
     m_multiplayerPlayerIndex = 0;
     memset(m_sideTabModes, 0, sizeof(m_sideTabModes));

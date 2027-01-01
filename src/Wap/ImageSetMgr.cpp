@@ -38,7 +38,7 @@ b32 CImageSetMgr::Init() {
 RVA(0x00154ac0, 0x12)
 void CImageSetMgr::Term() {
     ClearImageSets();
-    g_resourceInstallActive = false;
+    g_imagesInSystemMemory = false;
     g_surfaceColorKey = 0;
 }
 

@@ -165,25 +165,25 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
             m_object->SetSmarts(IDX(PICKUP_WARPSTONE));
             m_object->SetHealth(IDX(WARPSTONE_FRAGMENT_FIRST));
             CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-            play->m_anchors[0] = CPoint(m_object->m_screenX, m_object->m_screenY);
+            play->m_warpStonePositions[0] = CPoint(m_object->m_screenX, m_object->m_screenY);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ2") == 0) {
             m_object->SetSmarts(IDX(PICKUP_WARPSTONE));
             m_object->SetHealth(IDX(WARPSTONE_FRAGMENT_SECOND));
             CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-            play->m_anchors[1] = CPoint(m_object->m_screenX, m_object->m_screenY);
+            play->m_warpStonePositions[1] = CPoint(m_object->m_screenX, m_object->m_screenY);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ3") == 0) {
             m_object->SetSmarts(IDX(PICKUP_WARPSTONE));
             m_object->SetHealth(IDX(WARPSTONE_FRAGMENT_THIRD));
             CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-            play->m_anchors[2] = CPoint(m_object->m_screenX, m_object->m_screenY);
+            play->m_warpStonePositions[2] = CPoint(m_object->m_screenX, m_object->m_screenY);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ4") == 0) {
             m_object->SetSmarts(IDX(PICKUP_WARPSTONE));
             m_object->SetHealth(IDX(WARPSTONE_FRAGMENT_FOURTH));
             CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-            play->m_anchors[3] = CPoint(m_object->m_screenX, m_object->m_screenY);
+            play->m_warpStonePositions[3] = CPoint(m_object->m_screenX, m_object->m_screenY);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WELDERZ") == 0) {
             m_object->SetSmarts(IDX(PICKUP_WELDER));
@@ -351,7 +351,7 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         return;
     }
 
-    g_gameReg->m_tileGrid->SetObjectIdAt(
+    g_gameReg->m_mapMgr->SetObjectIdAt(
         m_object->m_screenX >> TILE_SHIFT_PX,
         m_object->m_screenY >> TILE_SHIFT_PX,
         m_object->GetObjectId()

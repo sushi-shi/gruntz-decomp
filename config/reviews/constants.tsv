@@ -12,7 +12,6 @@ value:c:@U@aword@S@blowfishinternals.h@1070@FI@byte1	value	value (unnamed struct
 value:c:@U@aword@S@blowfishinternals.h@1070@FI@byte2	value	value (unnamed struct at include/CryptMgr/blowfishinternals.h)::byte2	unsigned int	8	1	include/CryptMgr/blowfishinternals.h	1		0	1d3aafa722e0	keep	surviving blowfish.cpp, word for word
 value:c:@U@aword@S@blowfishinternals.h@1070@FI@byte3	value	value (unnamed struct at include/CryptMgr/blowfishinternals.h)::byte3	unsigned int	8	1	include/CryptMgr/blowfishinternals.h	1		0	b36d8c6bfb1f	keep	surviving blowfish.cpp, word for word
 extent:c:@S@PidHeader@FI@m_pixels	extent	extent PidHeader::m_pixels	u8[1]	1	1	include/DDrawMgr/DDSurface.h	1		0	dfd7334d0dda	count/size	the first of the pixel bytes behind the header
-extent:c:@g_lut16	extent	extent g_lut16	u16[256]	256	2	include/DDrawMgr/DDSurface.h	2		0	e9f7b5d8abe4	count/size	one pixel per palette entry; PALETTE_ENTRY_COUNT where the definition stands
 value:c:@S@IDirectDrawSurface@F@GetCaps#*$@S@_DDSCAPS#	value	value IDirectDrawSurface::GetCaps(LPDDSCAPS)	HRESULT	0	1	include/DDrawMgr/DDSurfaceCaps.h	1		0	866a14c29b53	pending	
 nodest:DDrawPaletteResource.h:CDDrawPaletteResource(i32, class CWap *):call-argument	nodest	CDDrawPaletteResource(i32, class CWap *): call-argument		0	1	include/DDrawMgr/DDrawPaletteResource.h	1		0	a021720f2f6b	pending	
 unparsed:DirPal.h	unparsed	include/DDrawMgr/DirPal.h		0	6	include/DDrawMgr/DirPal.h	1		0	cb2813e981f0	arithmetic	loop start and cleared flags inside the palette copy macros
@@ -120,8 +119,6 @@ nodest:InputDeviceGroup.h:CInputDeviceGroup():trivial-function-literal	nodest	CI
 extent:c:@S@RiffChunkHeader@FI@m_data	extent	extent RiffChunkHeader::m_data	u8[1]	1	1	include/Dsndmgr/RiffWave.h	1		0	76b0e6338031	pending	
 extent:c:@S@RiffWaveHeader@FI@m_chunks	extent	extent RiffWaveHeader::m_chunks	u8[1]	1	1	include/Dsndmgr/RiffWave.h	1		0	de6e8dbe9e6c	pending	
 preprocessor:RiffWave.h	preprocessor	include/Dsndmgr/RiffWave.h		1	1	include/Dsndmgr/RiffWave.h	1		0	3f36633a31aa	pending	
-extent:c:@S@CDirectSoundMgr@FI@m_reserved/via:-[0]	extent	extent CDirectSoundMgr::m_reserved via -[0]	char[96]	120	1	include/Dsndmgr/SoundDevice.h	1		0	fe6d89288f52	pending	
-extent:c:@S@CDirectSoundMgr@FI@m_reserved/via:-[1]	extent	extent CDirectSoundMgr::m_reserved via -[1]	char[96]	24	1	include/Dsndmgr/SoundDevice.h	1		0	9d15f0a1ef79	pending	
 unparsed:SoundTask.h	unparsed	include/Dsndmgr/SoundTask.h		0	2	include/Dsndmgr/SoundTask.h	1		0	01ad3ee6ac73	pending	
 unparsed:StreamFeeder.h	unparsed	include/Dsndmgr/StreamFeeder.h		0	1	include/Dsndmgr/StreamFeeder.h	1		0	5d744179e6b6	pending	
 return:c:@S@StreamVoice@F@PlaySource#*$@S@CRezItm#I#I#I#I#	return	return StreamVoice::PlaySource(CRezItm *, i32, i32, i32, b32)	i32	0	1	include/Dsndmgr/StreamVoice.h	1		0	986d66f9b01e	pending	
@@ -376,7 +373,6 @@ extent:c:@S@NetNormalMsg@FI@m_payload/via:-[0]/-[1]/*[0]	extent	extent NetNormal
 extent:c:@S@NetNormalMsg@FI@m_payload/via:-[1]/*[0]	extent	extent NetNormalMsg::m_payload via -[1]/*[0]	u8[1010]	2	1	include/Gruntz/NetPackets.h	1		0	f285528ef2d1	auto:sizeof-arithmetic	
 preprocessor:NetPackets.h	preprocessor	include/Gruntz/NetPackets.h		1	1	include/Gruntz/NetPackets.h	1		0	a82666c9ffd9	keep	#pragma pack(1): the two command messages go over the wire unpadded; moved from MultiPlayer.h
 value:c:Particlez.h@F@CreateParticlez#*$@S@CDynamicMgr#I#I#*1C#S2_#@sprite	value	value CreateParticlez::sprite	CSprite *	0	1	include/Gruntz/Particlez.h	1	NULL=0	3	fe3acc5eb53e	keep	CreateSprite: object id 0 lets the group assign one
-extent:c:@S@CPlay@FI@m_anchors	extent	extent CPlay::m_anchors	POINT[4]	4	1	include/Gruntz/Play.h	1		0	40716600d195	count/size	the four warp stone pieces; the four groups of placed objects
 extent:c:@S@CPlay@FI@m_pad1b8/via:-[0]	extent	extent CPlay::m_pad1b8 via -[0]	char[4]	444	1	include/Gruntz/Play.h	1		0	7850779e33b5	count/size	the span between two known offsets
 extent:c:@S@CPlay@FI@m_pad1b8/via:-[1]	extent	extent CPlay::m_pad1b8 via -[1]	char[4]	440	1	include/Gruntz/Play.h	1		0	e1ca94c0a7e4	count/size	the span between two known offsets
 extent:c:@S@CPlay@FI@m_placedObjectCells	extent	extent CPlay::m_placedObjectCells	CPtrArray[4]	4	1	include/Gruntz/Play.h	1		0	602ccb38518f	count/size	the four warp stone pieces; the four groups of placed objects
@@ -460,7 +456,6 @@ extent:c:@S@CGiantRockLogic@FI@m_replacementTiles	extent	extent CGiantRockLogic:
 value:c:@S@CTileTriggerLogic@FI@m_dutyOffSpan	value	value CTileTriggerLogic::m_dutyOffSpan	u32	0	2	include/Gruntz/TileTriggerLogicInline.h	1		0	04f625ff9bad	keep	milliseconds, 0 for none
 value:c:@S@CTileTriggerLogic@FI@m_dutyOnSpan	value	value CTileTriggerLogic::m_dutyOnSpan	u32	0	1	include/Gruntz/TileTriggerLogicInline.h	1		0	bcc328d2562c	keep	milliseconds, 0 for none
 value:c:@S@CTileTriggerLogic@FI@m_leadInSpan	value	value CTileTriggerLogic::m_leadInSpan	u32	0	1	include/Gruntz/TileTriggerLogicInline.h	1		0	e38f752448b5	keep	milliseconds, 0 for none
-value:c:@S@CTileTriggerLogic@FI@m_tileToken	value	value CTileTriggerLogic::m_tileToken	i32	0	2	include/Gruntz/TileTriggerLogicInline.h	2		0	baf1f6688570	keep	0 is no tile
 index:c:TileTriggerSwitchLogic.h@S@CTileTriggerSwitchLogic@F@Init#*$@S@CTriggerMgr#I#I#I#I#*I#I#l#I#@linkedSwitchKeys	index	index Init::linkedSwitchKeys		0	1	include/Gruntz/TileTriggerSwitchLogic.h	1		0	a67db6821d76	auto:index-zero	
 nodest:TileTriggerSwitchLogic.h:Init(CTriggerMgr *, i32, i32, i32, i32, i32 *, b32, unsigned long, i32):trivial-function-literal	nodest	Init(CTriggerMgr *, i32, i32, i32, i32, i32 *, b32, unsigned long, i32): trivial-function-literal		0	1	include/Gruntz/TileTriggerSwitchLogic.h	1		0	111e95998990	pending	
 operand(<):c:Timer.h@S@CTimer@F@Elapsed#1@elapsed	operand(<)	operand(<) Elapsed::elapsed	i64	0	1	include/Gruntz/Timer.h	1		0	f23e04bcc348	auto:sign-test	
@@ -493,7 +488,6 @@ operand(>):c:@S@CImage@FI@m_width	operand(>)	operand(>) CImage::m_width	i32	0	1	
 value:c:@S@CImage@FI@m_height	value	value CImage::m_height	i32	0	2	include/Image/CImage.h	2		0	40f46fc78209	count/size	an empty image
 value:c:@S@CImage@FI@m_width	value	value CImage::m_width	i32	0	2	include/Image/CImage.h	2		0	487a12fb8cd6	count/size	an empty image
 unparsed:FileImageParse.h	unparsed	include/Image/FileImageParse.h		0	2	include/Image/FileImageParse.h	1		0	b93f75f8dcec	keep	return 0 of a function that returns b32, and a null test written NULL
-extent:c:@S@Bmp256Info@FI@m_bmiColors	extent	extent Bmp256Info::m_bmiColors	RGBQUAD[256]	256	1	include/Image/FileImageRecords.h	1		0	b15e97a56f85	count/size	256 palette entries
 extent:c:@S@PcxHeader@FI@filler	extent	extent PcxHeader::filler	i8[54]	54	1	include/Image/FileImageRecords.h	1		0	bb613739ea91	count/size	fills the PCX header up to 128 bytes, as in DIB_PCXHDR
 extent:c:@S@PcxHeader@FI@pal16	extent	extent PcxHeader::pal16	PcxRgb[16]	16	1	include/Image/FileImageRecords.h	1		0	a12e09071cf0	count/size	renamed from extent PcxHeader::m_palette. the 16 colours of the PCX header
 preprocessor:FileImageRecords.h	preprocessor	include/Image/FileImageRecords.h		1	1	include/Image/FileImageRecords.h	1		0	013031d9590f	keep	pack(1): file records
@@ -503,7 +497,6 @@ unparsed:FileMem.h	unparsed	include/Io/FileMem.h		0	6	include/Io/FileMem.h	1		0	
 value:c:@S@CArchiver@FI@m_mode	value	value CArchiver::m_mode	i32	0	4	include/Io/FileMem.h	1		0	9b3d44893072	pending	
 value:c:@S@CArchiver@FI@m_option	value	value CArchiver::m_option	i32	0	3	include/Io/FileMem.h	1		0	04f82f28ad98	pending	
 value:c:@S@CFileMem@FI@m_length	value	value CFileMem::m_length	i32	0	2	include/Io/FileMem.h	2		0	8c40146781d1	pending	
-extent:c:@g_saveBuf	extent	extent g_saveBuf	i32[36]	36	2	include/Io/GameSave.h	2		0	185902d4b088	pending	
 extent:c:@S@CSmackMgr@FI@m_palEntries	extent	extent CSmackMgr::m_palEntries	PALETTEENTRY[256]	256	1	include/Io/SmackMgr.h	1		0	7ef22036dec8	pending	
 call:c:@F@SmackToBuffer:argument:2	call	call SmackToBuffer(Smack *, unsigned long, unsigned long, unsigned long, unsigned long, const void *, unsigned long):argument:2	unsigned long	0	1	include/Io/SmackMgrInline.h	1		0	746509f12ba2	keep	left and top of the buffer
 call:c:@F@SmackToBuffer:argument:3	call	call SmackToBuffer(Smack *, unsigned long, unsigned long, unsigned long, unsigned long, const void *, unsigned long):argument:3	unsigned long	0	1	include/Io/SmackMgrInline.h	1		0	2f7f8301a9f7	keep	left and top of the buffer
@@ -575,7 +568,6 @@ extent:c:@S@GameInfo@FI@m_szCmdLine	extent	extent GameInfo::m_szCmdLine	char[128
 extent:c:@S@GameInfo@FI@m_szGameIdentifier	extent	extent GameInfo::m_szGameIdentifier	char[64]	64	1	include/Wap32/Wap32.h	1		0	a897bc094e75	count/size	fixed string field of GameInfo (64 or 128 bytes)
 extent:c:@S@GameInfo@FI@m_szWindowClassName	extent	extent GameInfo::m_szWindowClassName	char[128]	128	1	include/Wap32/Wap32.h	1		0	38d6d1d5c6df	count/size	fixed string field of GameInfo (64 or 128 bytes)
 extent:c:@S@GameInfo@FI@m_szWindowName	extent	extent GameInfo::m_szWindowName	char[64]	64	1	include/Wap32/Wap32.h	1		0	3903b85372a6	count/size	fixed string field of GameInfo (64 or 128 bytes)
-value:c:@S@CGameMgr@FI@m_frameGate/via:^=	value	value CGameMgr::m_frameGate via ^=	b32	1	1	include/Wap32/Wap32.h	1		0	dbf8d36f4b95	pending	reopened (was keep; changed: sites) toggle of a b32 (pause flag) with ^= 1, as retail does
 value:c:@S@CWapObj@FI@m_flags	value	value CWapObj::m_flags	i32	0	2	include/Wap32/WapObj.h	1		0	f1067fda7130	pending	reopened (was keep; changed: sites) flags cleared: no bit set
 extent:c:@S@CAniSource@FI@m_pad00	extent	extent CAniSource::m_pad00	char[8]	8	1	include/Wwd/Ani.h	1		0	aacaada4e9f4	pending	
 extent:c:@S@CAniSource@FI@m_pad14	extent	extent CAniSource::m_pad14	char[12]	12	1	include/Wwd/Ani.h	1		0	f68128b3712b	pending	
@@ -609,14 +601,8 @@ extent:c:@S@PlaneObjectRecord@Ua@FI@m_fields/via:/[0]/-[1]	extent	extent (anonym
 extent:c:@S@PlaneObjectRecord@Ua@FI@m_fields/via:/[1]	extent	extent (anonymous union at include/Wwd/WwdFile.h)::m_fields via /[1]	i32[70]	4	1	include/Wwd/WwdFile.h	1		0	8af1ef4a3b1f	count/size	the fixed record after its id as i32 words: (0x11c - 4) / 4, 0x11c being the fixed size the plane reader steps over
 extent:c:@S@PlaneObjectRecord@Ua@Sa@FI@m_user	extent	extent (anonymous struct at include/Wwd/WwdFile.h)::m_user	i32[8]	8	1	include/Wwd/WwdFile.h	1		0	859d1c0aee63	count/size	User 1 to User 8 of the editor
 extent:c:@S@WwdHeader@FI@m_author	extent	extent WwdHeader::m_author	char[64]	64	1	include/Wwd/WwdFile.h	1		0	2d79af18bc37	count/size	field width of the WWD world header (file format)
-extent:c:@S@WwdHeader@FI@m_created	extent	extent WwdHeader::m_created	char[64]	64	1	include/Wwd/WwdFile.h	1		0	7d67ab62e934	count/size	field width of the WWD world header (file format)
-extent:c:@S@WwdHeader@FI@m_imageDirectory	extent	extent WwdHeader::m_imageDirectory	char[4][128]	4,128	2	include/Wwd/WwdFile.h	1		0	8c0f5636778d	count/size	field width of the WWD world header (file format)
-extent:c:@S@WwdHeader@FI@m_imagePrefix	extent	extent WwdHeader::m_imagePrefix	char[4][32]	4,32	2	include/Wwd/WwdFile.h	1		0	668f0756f39c	count/size	field width of the WWD world header (file format)
 extent:c:@S@WwdHeader@FI@m_launchApp	extent	extent WwdHeader::m_launchApp	char[128]	128	1	include/Wwd/WwdFile.h	1		0	6c9b9dc18766	count/size	field width of the WWD world header (file format)
-extent:c:@S@WwdHeader@FI@m_levelName	extent	extent WwdHeader::m_levelName	char[64]	64	1	include/Wwd/WwdFile.h	1		0	78914c91f52c	count/size	field width of the WWD world header (file format)
-extent:c:@S@WwdHeader@FI@m_palette	extent	extent WwdHeader::m_palette	char[128]	128	1	include/Wwd/WwdFile.h	1		0	11886a31b7c6	count/size	field width of the WWD world header (file format)
 extent:c:@S@WwdHeader@FI@m_rezFile	extent	extent WwdHeader::m_rezFile	char[256]	256	1	include/Wwd/WwdFile.h	1		0	d308bdba7612	count/size	field width of the WWD world header (file format)
-extent:c:@S@WwdHeader@FI@m_tileDirectory	extent	extent WwdHeader::m_tileDirectory	char[128]	128	1	include/Wwd/WwdFile.h	1		0	99a777fabd00	count/size	field width of the WWD world header (file format)
 extent:c:@S@WwdPlaneHeader@FI@m_name/via:-[0]	extent	extent WwdPlaneHeader::m_name via -[0]	char[64]	80	1	include/Wwd/WwdFile.h	1		0	e2a2f47505d2	count/size	name fills the header from 0x10 to 0x50 (file format)
 extent:c:@S@WwdPlaneHeader@FI@m_name/via:-[1]	extent	extent WwdPlaneHeader::m_name via -[1]	char[64]	16	1	include/Wwd/WwdFile.h	1		0	3bf6b9873fd4	count/size	name fills the header from 0x10 to 0x50 (file format)
 extent:c:@S@WwdPlaneHeader@FI@m_reserved94	extent	extent WwdPlaneHeader::m_reserved94	u32[3]	3	1	include/Wwd/WwdFile.h	1		0	11422c64ce32	count/size	reserved words closing the 0xa0-byte plane header
@@ -1075,13 +1061,11 @@ return:c:@S@CDirectSoundBuffer@F@GetVolumePercent#	return	return CDirectSoundBuf
 unparsed:DSndMgr.cpp	unparsed	src/Dsndmgr/DSndMgr.cpp		0	8	src/Dsndmgr/DSndMgr.cpp	1		0	a585aeefdf55	keep	the bounds inside ASSERT, which the release build drops
 value:c:@F@fclose	value	value fclose(FILE *)	int	0	3	src/Dsndmgr/DSndMgr.cpp	2		0	92d03c3d8979	pending	
 value:c:@F@fread	value	value fread(void *, size_t, size_t, FILE *)	size_t	1	4	src/Dsndmgr/DSndMgr.cpp	1		0	fc1a9f0f5e47	count/size	one record of the whole size
-value:c:@S@CDirectSoundBuffer@FI@m_baseSampleRate	value	value CDirectSoundBuffer::m_baseSampleRate	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	c88764b5741f	count/size	nothing set yet
 value:c:@S@CDirectSoundBuffer@FI@m_caps	value	value CDirectSoundBuffer::m_caps	u32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	9d8ea3149d15	keep	capabilities unknown: none of the control flags
 value:c:@S@CDirectSoundBuffer@FI@m_durationMs	value	value CDirectSoundBuffer::m_durationMs	u32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	c3a771eb5922	count/size	nothing set yet
 value:c:@S@CDirectSoundBuffer@FI@m_dwPlayFlags	value	value CDirectSoundBuffer::m_dwPlayFlags	u32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	45a3519fb1c7	keep	SDK: no play flags
 value:c:@S@CDirectSoundBuffer@FI@m_reacquireArg	value	value CDirectSoundBuffer::m_reacquireArg	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	a4071afcc1fb	count/size	nothing set yet
 value:c:@S@CDirectSoundBuffer@FI@m_reacquireCb	value	value CDirectSoundBuffer::m_reacquireCb	SoundReacquireCallback	0	1	src/Dsndmgr/DSndMgr.cpp	1	NULL=0	1	a44d84f93574	keep	NULL
-value:c:@S@CDirectSoundBuffer@FI@m_sampleRate	value	value CDirectSoundBuffer::m_sampleRate	u32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	f9fd55f00a87	count/size	nothing set yet
 value:c:@S@CDirectSoundMgr@FI@m_bufferFlags	value	value CDirectSoundMgr::m_bufferFlags	u32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	82aa37f80c56	keep	not initialised: no flags, and none of the DSSCL levels
 value:c:@S@CDirectSoundMgr@FI@m_cooperativeLevel	value	value CDirectSoundMgr::m_cooperativeLevel	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		1	dce4784578c5	keep	not initialised: no flags, and none of the DSSCL levels
 value:c:@S@CDirectSoundMgr@FI@m_lastRampTickMs	value	value CDirectSoundMgr::m_lastRampTickMs	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	e01f5035f58f	keep	no tick yet
@@ -2609,7 +2593,6 @@ value:c:@S@BrickzCell@FI@m_objectId	value	value BrickzCell::m_objectId	i32	0	1	s
 value:c:@S@BrickzCell@FI@m_occupantId/via:UNARY_OPERATOR	value	value BrickzCell::m_occupantId via UNARY_OPERATOR	i32	-1	4	src/Gruntz/GruntzMapMgr.cpp	2		0	7c02297cadb3	pending	
 value:c:@S@BrickzCell@FI@m_tileId	value	value BrickzCell::m_tileId	i32	0	1	src/Gruntz/GruntzMapMgr.cpp	1		0	95ac9b2d2b86	pending	
 value:c:@S@BrickzCell@FI@m_tileId/via:UNARY_OPERATOR	value	value BrickzCell::m_tileId via UNARY_OPERATOR	i32	-1	1	src/Gruntz/GruntzMapMgr.cpp	1		0	d4a71c90dca4	pending	
-value:c:@S@CGruntzMapMgr@FI@m_reserved90	value	value CGruntzMapMgr::m_reserved90	i32	0	1	src/Gruntz/GruntzMapMgr.cpp	1		0	e841bf26f6eb	pending	
 value:c:@S@CMapMgr@F@Archive#*$@S@CArchiver#I#i#L#	value	value CMapMgr::Archive(CArchiver *, i32, u32, long)	b32	0	1	src/Gruntz/GruntzMapMgr.cpp	1		0	bdf97291858b	keep	zero is the number: an empty count, mask, clock or result test
 value:c:@S@CMapMgr@F@CellFlagsAtUnchecked#I#I#	value	value CMapMgr::CellFlagsAtUnchecked(i32, i32)	i32 &	0	7	src/Gruntz/GruntzMapMgr.cpp	2		1	9861ade7e749	pending	
 value:c:@S@CMapMgr@FI@m_edgeMask	value	value CMapMgr::m_edgeMask	i32	0	2	src/Gruntz/GruntzMapMgr.cpp	2		0	24bd32adf8ab	pending	
@@ -2738,7 +2721,6 @@ value:c:@S@CGameMgr@FI@m_soundEnabled/via:^=	value	value CGameMgr::m_soundEnable
 value:c:@S@CGruntzMgr@F@IsPlayState#	value	value CGruntzMgr::IsPlayState()	b32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	31a677171df9	named	the result is tested as a boolean
 value:c:@S@CGruntzMgr@FI@m_computerPlayerCount/via:-[1]	value	value CGruntzMgr::m_computerPlayerCount via -[1]	i32	1	1	src/Gruntz/GruntzMgr.cpp	1		0	b515955e5530	pending	
 value:c:@S@CGruntzMgr@FI@m_driveLetter	value	value CGruntzMgr::m_driveLetter	char	0	1	src/Gruntz/GruntzMgr.cpp	1		0	5e188e4123c4	keep	no drive found yet
-value:c:@S@CGruntzMgr@FI@m_lobbyResult	value	value CGruntzMgr::m_lobbyResult	b32	0	2	src/Gruntz/GruntzMgr.cpp	2		0	0f7ad8bec7b7	named	b32, true and false
 value:c:@S@CGruntzMgr@FI@m_numMovies	value	value CGruntzMgr::m_numMovies	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	07ceebfcb144	keep	a count that starts at zero
 value:c:@S@CGruntzMgr@FI@m_numRuns	value	value CGruntzMgr::m_numRuns	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	19716cd602a4	keep	a count that starts at zero
 value:c:@S@CGruntzMgr@FI@m_reserved4c	value	value CGruntzMgr::m_reserved4c	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	c471583ecd30	keep	its meaning is not known
@@ -2762,7 +2744,6 @@ value:c:@g_frameTicks	value	value g_frameTicks	i32	0	2	src/Gruntz/GruntzMgr.cpp	
 value:c:@g_gooPuddlez/via:^=	value	value g_gooPuddlez via ^=	b32	1	1	src/Gruntz/GruntzMgr.cpp	1		0	744ae67999c1	keep	toggles a flag
 value:c:@g_gruntCreation/via:^=	value	value g_gruntCreation via ^=	b32	1	1	src/Gruntz/GruntzMgr.cpp	1		0	eb2b056364c3	keep	toggles a flag
 value:c:@g_gruntDestruction/via:^=	value	value g_gruntDestruction via ^=	b32	1	1	src/Gruntz/GruntzMgr.cpp	1		0	7573120ee778	keep	toggles a flag
-value:c:@g_localVersion	value	value g_localVersion	i32	1	1	src/Gruntz/GruntzMgr.cpp	1		0	6f03f56ce1de	keep	replaced by the attribute RezSync
 value:c:@g_nGAIType	value	value g_nGAIType	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	442a308f6172	keep	the default of the dialog field
 value:c:@g_nGCol	value	value g_nGCol	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	a1be9486474b	keep	the default of the dialog field
 value:c:@g_nGColor	value	value g_nGColor	i32	1	1	src/Gruntz/GruntzMgr.cpp	1		0	2a14e5e97e29	keep	the default of the dialog field
@@ -2776,7 +2757,6 @@ value:c:@g_period200CountdownMs	value	value g_period200CountdownMs	i32	0	3	src/G
 value:c:@g_period400CountdownMs	value	value g_period400CountdownMs	i32	0	3	src/Gruntz/GruntzMgr.cpp	2		1	b14bb3c55bea	keep	starts at zero; zero also means the period has run out
 value:c:@g_period500CountdownMs	value	value g_period500CountdownMs	i32	0	3	src/Gruntz/GruntzMgr.cpp	2		1	ec426479dc59	keep	starts at zero; zero also means the period has run out
 value:c:@g_period50CountdownMs	value	value g_period50CountdownMs	i32	0	3	src/Gruntz/GruntzMgr.cpp	2		1	319621626fa1	keep	starts at zero; zero also means the period has run out
-value:c:@g_remoteVersion	value	value g_remoteVersion	i32	1	1	src/Gruntz/GruntzMgr.cpp	1		0	7a5d84381950	keep	sent with the version packet and compared with it
 value:c:@g_surfaceColorKey	value	value g_surfaceColorKey	i32	0,16711812	4	src/Gruntz/GruntzMgr.cpp	3		0	9a316140f49a	keep	red 255 and blue 132 as a 24-bit pixel, the color PackRgb16 packs; 0 is the palette entry
 value:c:@g_traitorMode/via:^=	value	value g_traitorMode via ^=	b32	1	1	src/Gruntz/GruntzMgr.cpp	1		0	d132afe9eab4	keep	toggles a flag
 value:c:GruntzMgr.cpp@F@GetPortalPath#*C#@bufSize	value	value GetPortalPath::bufSize	DWORD	222	1	src/Gruntz/GruntzMgr.cpp	1		0	00985e4e0ed3	keep	renamed from value LaunchPortalExe::bufSize. decimal now: retail passes less than the buffer holds
@@ -3004,7 +2984,6 @@ value:c:HazardLogic.cpp@S@CUFO@F@CUFO#*$@S@CDynamic#@i	value	value CUFO::i	i32	0
 value:c:HazardLogic.cpp@S@CUFO@F@CUFO#*$@S@CDynamic#@light	value	value CUFO::light	CSprite *	0	2	src/Gruntz/HazardLogic.cpp	1	NULL=0	2	8f35b060d5bd	pending	
 value:c:HelpState.cpp@S@CHelpState@F@OnRestore#@presented	value	value OnRestore::presented	b32	0,1	4	src/Gruntz/HelpState.cpp	1		0	153a093c3404	keep	b32 result of LoadAndPresentTitlePage, whose unused parameters take 0 and 1
 value:c:HelpState.cpp@S@CHelpState@F@OnUpdate#@i	value	value OnUpdate::i	i32	0	2	src/Gruntz/HelpState.cpp	1		0	b03dfe0a5c95	auto:loop-counter	
-index:c:@S@CPlay@FI@m_anchors	index	index CPlay::m_anchors		0,1,2,3	4	src/Gruntz/InGameIcon.cpp	1		0	107db11685e0	keep	one anchor per warp stone fragment, the icon number less one
 nodest:InGameIcon.cpp:Idle():trivial-function-literal	nodest	Idle(): trivial-function-literal		0	2	src/Gruntz/InGameIcon.cpp	1		0	bc84473a200b	keep	renamed from UpdateAvailablePickup(): trivial-function-literal. a mask tested against 0
 operand(<):c:InGameIcon.cpp@S@CInGameIcon@F@SetColor#@colorIndex	operand(<)	operand(<) SetColor::colorIndex	i32	0	1	src/Gruntz/InGameIcon.cpp	1		0	0bb92aa97e6a	auto:sign-test	
 operand(>):c:@S@CDynamic@FI@m_damage	operand(>)	operand(>) CDynamic::m_damage	i32	0	1	src/Gruntz/InGameIcon.cpp	1		0	490a8ae00718	auto:sign-test	
@@ -3736,7 +3715,6 @@ operand(<):c:Play.cpp@S@CPlay@F@Save#*$@S@CArchiver#@anchor	operand(<)	operand(<
 operand(<):c:Play.cpp@S@CPlay@F@SetLevel#I#I#@anchor	operand(<)	operand(<) SetLevel::anchor	i32	4	1	src/Gruntz/Play.cpp	1		0	dab92bcaa44e	count/size	four warp stone pieces; four groups of placed objects
 operand(<):c:Play.cpp@S@CPlay@F@UpdateLogic#@i/via:-[1]	operand(<)	operand(<) UpdateLogic::i via -[1]	i32	1	1	src/Gruntz/Play.cpp	1		0	8a27d2c83d05	arithmetic	the last step of the loop
 operand(<=):c:@S@CPlay@F@CameraBookmarkCount#	operand(<=)	operand(<=) CPlay::CameraBookmarkCount()	i32	0	1	src/Gruntz/Play.cpp	1		0	00459e23877a	auto:sign-test	
-operand(>):c:@S@CPlay@FI@m_stepCountdown	operand(>)	operand(>) CPlay::m_stepCountdown	i32	0	1	src/Gruntz/Play.cpp	1		0	bafbb6df2c20	auto:sign-test	
 operand(>):c:@S@tagRECT@FI@left	operand(>)	operand(>) tagRECT::left	LONG	0	1	src/Gruntz/Play.cpp	1		0	11f73677f939	auto:sign-test	
 operand(>):c:Play.cpp@S@CPlay@F@AddObjects#@seconds	operand(>)	operand(>) AddObjects::seconds	i32	59	1	src/Gruntz/Play.cpp	1		0	e9cbe790835f	arithmetic	seconds and minutes
 operand(>):c:Play.cpp@S@CPlay@F@ClearPlacedObjects#@i	operand(>)	operand(>) ClearPlacedObjects::i	i32	0	1	src/Gruntz/Play.cpp	1		0	cc44e73631c4	auto:sign-test	
@@ -3756,8 +3734,6 @@ value:c:@S@CPlay@FI@m_cameraBookmarkIndex/via:UNARY_OPERATOR	value	value CPlay::
 value:c:@S@CPlay@FI@m_focusPlayerIndex/via:-[1]	value	value CPlay::m_focusPlayerIndex via -[1]	i32	1	1	src/Gruntz/Play.cpp	1		0	8195d889b7c2	named	PLAYER_SLOT_COUNT - 1, so that the first Tab picks player 0
 value:c:@S@CPlay@FI@m_lastMessageId	value	value CPlay::m_lastMessageId	i32	0	1	src/Gruntz/Play.cpp	1		0	aa06254d6c2b	keep	initial value
 value:c:@S@CPlay@FI@m_loadingBarStep	value	value CPlay::m_loadingBarStep	i32	1	2	src/Gruntz/Play.cpp	1		0	3c23399aec10	arithmetic	one step further
-value:c:@S@CPlay@FI@m_scrollEdgeLock	value	value CPlay::m_scrollEdgeLock	i32	0	3	src/Gruntz/Play.cpp	2		0	19c0a89362ca	keep	no ScrollEdge bit
-value:c:@S@CPlay@FI@m_stepCountdown	value	value CPlay::m_stepCountdown	i32	0,2	7	src/Gruntz/Play.cpp	3		0	1de0fcd869d6	keep	one frame per page
 value:c:@S@CState@F@IsValid#	value	value CState::IsValid()	b32	0	1	src/Gruntz/Play.cpp	1		0	23301c51f0af	auto:proven-replacement	reopened (was keep; changed: sites) boolean, b32 true/false; tested with ! here
 value:c:@S@CState@FI@m_cursorBufferIndex	value	value CState::m_cursorBufferIndex	i32	0	5	src/Gruntz/Play.cpp	2		0	1bf554e830d7	keep	the first of the two save-under buffers
 value:c:@S@CState@FI@m_statusBarDragOffsetX/via:CONDITIONAL_OPERATOR	value	value CState::m_statusBarDragOffsetX via CONDITIONAL_OPERATOR	i32	0	1	src/Gruntz/Play.cpp	1		0	06fea0b17727	keep	no offset
@@ -3994,9 +3970,7 @@ value:c:SaveMgr.cpp@S@CSaveMgr@F@Init#*1C#@i	value	value Init::i	i32	0	1	src/Gru
 value:c:SaveMgr.cpp@S@CSaveMgr@F@VerifySlot#*$@S@SaveSlot#@checksum	value	value VerifySlot::checksum	i32	0	1	src/Gruntz/SaveMgr.cpp	1		0	eaf75729454f	keep	GetLevelCRC gives 0 for a level it cannot find
 value:c:SaveMgr.cpp@s_campaignCompleteMagic	value	value s_campaignCompleteMagic	u32	1066	1	src/Gruntz/SaveMgr.cpp	1		0	4e1980bb11ea	auto:named-definition	
 extent:c:@g_syncErrMsgBuf	extent	extent g_syncErrMsgBuf	char[128]	128	1	src/Gruntz/SerialObjectFactory.cpp	1		0	a54731a4238f	count/size	room for the out of sync message
-index:c:@g_saveBuf	index	index g_saveBuf		0	1	src/Gruntz/SerialObjectFactory.cpp	1		0	5ae1c2f565b9	auto:index-zero	
 nodest:SerialObjectFactory.cpp:Archive_Save(CGruntzMgr *, const char *):trivial-function-literal	nodest	Archive_Save(CGruntzMgr *, const char *): trivial-function-literal		1	1	src/Gruntz/SerialObjectFactory.cpp	1		0	2ef4ee690d5e	keep	first number of the block in front of a save, 1 as the version in CSnapshotHeader; the load reads it back and nothing looks at it
-value:c:@g_serialCounter	value	value g_serialCounter	i32	0	2	src/Gruntz/SerialObjectFactory.cpp	1		0	e7ad42c7e311	keep	the count starts at 0 in each save and load
 call:c:@F@sprintf:argument:3/via:&[1]	call	call sprintf(char *, const char *, ...):argument:3 via &[1]		255	1	src/Gruntz/SoundFont.cpp	1		0	45505794ea03	pending	
 call:c:@F@sprintf:argument:4/via:&[1]	call	call sprintf(char *, const char *, ...):argument:4 via &[1]		255	1	src/Gruntz/SoundFont.cpp	1		0	d08bd9e863c1	pending	
 extent:c:SoundFont.cpp@g_routerSysEx	extent	extent g_routerSysEx	unsigned char[12]	12	1	src/Gruntz/SoundFont.cpp	1		0	202e303d1d1c	pending	
@@ -4775,9 +4749,6 @@ value:c:@S@CSmackMgr@FI@m_originX/via:>>[1]	value	value CSmackMgr::m_originX via
 value:c:@S@CSmackMgr@FI@m_originY	value	value CSmackMgr::m_originY	i32	0	3	src/SmackMgr/SmackMgr.cpp	2		0	7ae1e19c501b	keep	the corner of the screen
 value:c:@S@CSmackMgr@FI@m_originY/via:>>[1]	value	value CSmackMgr::m_originY via >>[1]	i32	1	3	src/SmackMgr/SmackMgr.cpp	1		0	bb6290a1b077	arithmetic	half of the margin
 value:c:@S@CSmackMgr@FI@m_smackBufMode	value	value CSmackMgr::m_smackBufMode	u32	0	3	src/SmackMgr/SmackMgr.cpp	2		2	842072050435	keep	SmackToBuffer for 8 bits: no SMACKBUFFER flag
-value:c:@S@CSmackMgr@FI@m_tilesAcross	value	value CSmackMgr::m_tilesAcross	i32	0,1	5	src/SmackMgr/SmackMgr.cpp	2		0	892fe548cf57	keep	a zoom factor: 1 is the size of the film
-value:c:@S@CSmackMgr@FI@m_tilesDown	value	value CSmackMgr::m_tilesDown	i32	0,1	6	src/SmackMgr/SmackMgr.cpp	2		0	8f9e50342598	keep	a zoom factor: 1 is the size of the film
-value:c:@S@PLAYLISTINFOSTRUCT@FI@m_openArg	value	value PLAYLISTINFOSTRUCT::m_openArg	i32	0	1	src/SmackMgr/SmackMgr.cpp	1		0	8d4274930653	keep	0: a plain file, no archive entry
 value:c:@S@PLAYLISTINFOSTRUCT@FI@m_src/via:+[1]	value	value PLAYLISTINFOSTRUCT::m_src via +[1]	char *	1	1	src/SmackMgr/SmackMgr.cpp	1		0	5f6967d2a0c3	count/size	the terminating NUL
 value:c:@S@SmackTag@FI@FrameNum/via:-[1]	value	value SmackTag::FrameNum via -[1]	unsigned long	1	1	src/SmackMgr/SmackMgr.cpp	1		0	66e3909462e6	arithmetic	the last frame
 value:c:@S@tagPALETTEENTRY@FI@peBlue	value	value tagPALETTEENTRY::peBlue	BYTE	0	4	src/SmackMgr/SmackMgr.cpp	3		0	e3a0850dd3d1	keep	black
@@ -4847,8 +4818,6 @@ value:c:@S@CDynamic@FI@m_score	value	value CDynamic::m_score	i32	0	1	src/Wap/Dyn
 value:c:@S@CDynamic@FI@m_smarts	value	value CDynamic::m_smarts	i32	0	1	src/Wap/Dynamic.cpp	1		0	af6698a4452f	keep	zero initial value of an object property in CDynamic::Setup
 value:c:@S@CDynamic@FI@m_speedX	value	value CDynamic::m_speedX	i32	0	1	src/Wap/Dynamic.cpp	1		0	b2a4f2d1cfd4	keep	zero initial value of an object property in CDynamic::Setup
 value:c:@S@CDynamic@FI@m_speedY	value	value CDynamic::m_speedY	i32	0	1	src/Wap/Dynamic.cpp	1		0	711fda845ee2	keep	zero initial value of an object property in CDynamic::Setup
-value:c:@S@CDynamic@FI@m_strideX	value	value CDynamic::m_strideX	i32	10	1	src/Wap/Dynamic.cpp	1		0	9aa779301218	keep	default move resolution of 10 pixels (editor label xMoveRes); proposal rename m_strideX to m_moveResX
-value:c:@S@CDynamic@FI@m_strideY	value	value CDynamic::m_strideY	i32	10	1	src/Wap/Dynamic.cpp	1		0	685f083001e3	keep	default move resolution of 10 pixels (editor label yMoveRes); proposal rename m_strideY to m_moveResY
 value:c:@S@CLogic@F@Archive#*$@S@CArchiver#I#i#L#	value	value CLogic::Archive(CArchiver *, i32, u32, long)	i32	0	1	src/Wap/Dynamic.cpp	1		0	8db26637199f	keep	renamed from value CLogic::SerializeDispatch(CArchiver *, SerialMode, LogicTypeId, CDynamic *). result of the call compared with 0 at its call sites in this file; boolean result, left as written
 value:c:@S@CLogic@F@EventCode#1	value	value CLogic::EventCode()	i32	0	1	src/Wap/Dynamic.cpp	1		0	ff642b635882	pending	
 value:c:@S@CLogic@FI@m_maxX	value	value CLogic::m_maxX	i32	0	1	src/Wap/Dynamic.cpp	1		0	834715748537	keep	zero initial value in CLogic::Init
@@ -5363,7 +5332,6 @@ value:c:ptins.cpp@S@zPTree@F@insert#*1C#*v#@newbranch/via:CONDITIONAL_OPERATOR/-
 value:c:@S@zPTree@FI@sbits/via:+[0]/*[1]	value	value zPTree::sbits via +[0]/*[1]	int	8	1	src/ZTools/ptree/ptlook.cpp	1		0	4173706d6353	pending	
 value:c:@S@zPTree@FI@sbits/via:+[1]	value	value zPTree::sbits via +[1]	int	7	1	src/ZTools/ptree/ptlook.cpp	1		0	e16f7b0fa250	pending	
 return:c:@S@CDirectDrawSurface@F@GetPixel#I#I#	return	return CDirectDrawSurface::GetPixel(i32, i32)	u8	0	1	include/DDrawMgr/DDSurface.h	1		0	6f5e8e08fc00	keep	renamed from return CDDSurface::GetPixel(i32, i32). colour 0 when the surface cannot be locked
-value:c:@S@CDirectDrawSurface@FI@m_dontOwn	value	value CDirectDrawSurface::m_dontOwn	i32	0	1	include/DDrawMgr/DDSurface.h	1		0	45b458ab0dda	keep	renamed from value CDDSurface::m_dontOwn. no flag set; the only bit is 1, do not release
 return:c:@F@SurfaceCaps#*$@S@CDirectDrawSurface#l#	return	return SurfaceCaps(CDirectDrawSurface *, DWORD)	DWORD	0	1	include/DDrawMgr/DDSurfaceCaps.h	1		0	d22907a3d023	pending	
 unparsed:BlockedMaskPreset.h	unparsed	include/Gruntz/BlockedMaskPreset.h		0,1,3	11	include/Gruntz/BlockedMaskPreset.h	1		0	1d14602ceb05	keep	renamed from include/Gruntz/ArrivalFlagsPreset.h. macro bodies: default radius 3 of PlayerDefenderRadius, + 1 as arithmetic, boolean arguments
 value:c:BrickzLogic.h@S@CBrickzLogic@F@RevealToPlayer#I#@player	value	value RevealToPlayer::player	i32	0	1	include/Gruntz/BrickzLogic.h	1		0	e09c2c688b6e	auto:loop-counter	
@@ -5390,7 +5358,6 @@ extent:c:DIRSURF.cpp@S@CDirectDrawSurface@F@DumpSurfaceInfo#I#@buf	extent	extent
 extent:c:DIRSURF.cpp@S@CDirectDrawSurface@F@StretchBlit#*$@S@CDirectDrawSurface#*$@S@tagRECT#S2_#I#I#@v	extent	extent StretchBlit::v	ClipVtx[4]	4	1	src/DDrawMgr/DIRSURF.cpp	1		0	e00b2b569040	count/size	renamed from extent:c:DIRSURF.cpp@S@CDDSurface@F@StretchBlit#*$@S@CDDSurface#*$@S@tagRECT#S2_#I#I#@v. a local buffer or table
 index:c:DIRSURF.cpp@S@CDirectDrawSurface@F@ShadeRect#I#*$@S@tagRECT#@redTable/via:+[0]/>>[0]	index	index ShadeRect::redTable via +[0]/>>[0]		0	2	src/DDrawMgr/DIRSURF.cpp	1		0	73e00139d378	auto:index-zero	
 index:c:DIRSURF.cpp@S@CDirectDrawSurface@F@StretchBlit#*$@S@CDirectDrawSurface#*$@S@tagRECT#S2_#I#I#@v	index	index StretchBlit::v		0,1,2,3	16	src/DDrawMgr/DIRSURF.cpp	1		0	0e97f2faf82c	arithmetic	renamed from index:c:DIRSURF.cpp@S@CDDSurface@F@StretchBlit#*$@S@CDDSurface#*$@S@tagRECT#S2_#I#I#@v. pixel, row or channel arithmetic
-operand(&):c:@S@CDirectDrawSurface@FI@m_dontOwn	operand(&)	operand(&) CDirectDrawSurface::m_dontOwn	i32	1	2	src/DDrawMgr/DIRSURF.cpp	1		0	0fda47e4d69a	keep	renamed from operand(&) CDDSurface::m_dontOwn. bit 0 of the ownership word
 operand(<):c:DIRSURF.cpp@S@CDirectDrawSurface@F@FlipVertical#@y/via:/[1]	operand(<)	operand(<) FlipVertical::y via /[1]	i32	2	1	src/DDrawMgr/DIRSURF.cpp	1		0	dd796fb5b42b	arithmetic	renamed from operand(<):c:DIRSURF.cpp@S@CDDSurface@F@FlipVertical#@y/via:/[1]. half of the rows
 operand(<=):c:@S@CDirectDrawSurface@F@GetHeight#	operand(<=)	operand(<=) CDirectDrawSurface::GetHeight()	i32	1	1	src/DDrawMgr/DIRSURF.cpp	1		0	e0d22d4f9b44	keep	renamed from operand(<=) CDDSurface::GetHeight(). one row needs no flip
 operand(>):c:DIRSURF.cpp@S@CDirectDrawSurface@F@ShadeRect#I#*$@S@tagRECT#@pct	operand(>)	operand(>) ShadeRect::pct	i32	100	1	src/DDrawMgr/DIRSURF.cpp	1		0	405a0035ddff	keep	renamed from operand(>):c:DIRSURF.cpp@S@CDDSurface@F@ShadeRect#I#*$@S@tagRECT#@pct. per cent
@@ -5403,7 +5370,6 @@ operand(>=):c:DIRSURF.cpp@S@CDirectDrawSurface@F@Blit824#*c#*$@S@tagPALETTEENTRY
 operand(>=):c:DIRSURF.cpp@S@CDirectDrawSurface@F@BlitDirect#*c#$@E@RasterRowOrder#@row	operand(>=)	operand(>=) BlitDirect::row	i32	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	621fc99a81cf	auto:sign-test	
 operand(>=):c:DIRSURF.cpp@S@CDirectDrawSurface@F@GetAttachedSurface#I#@i	operand(>=)	operand(>=) GetAttachedSurface::i	i32	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	94cb1edc217d	auto:sign-test	
 return:c:@S@CDirectDrawSurface@F@GetColorKey#/via:UNARY_OPERATOR	return	return CDirectDrawSurface::GetColorKey() via UNARY_OPERATOR	i32	-1	1	src/DDrawMgr/DIRSURF.cpp	1		0	3437b60510a3	keep	renamed from return CDDSurface::GetColorKey() via UNARY_OPERATOR. no index or no colour key
-value:c:@S@CDirectDrawSurface@FI@m_dontOwn/via:|=	value	value CDirectDrawSurface::m_dontOwn via |=	i32	1	1	src/DDrawMgr/DIRSURF.cpp	1		0	9a5226846f73	keep	renamed from value CDDSurface::m_dontOwn via |=. bit 1 of the flags word: borrowed, do not release; proposal: an enumerator in DDSurface.h
 value:c:DIRSURF.cpp@S@CDirectDrawSurface@F@Blit1624#*c#$@E@RasterRowOrder#@col	value	value Blit1624::col	i32	0	2	src/DDrawMgr/DIRSURF.cpp	1		0	829cad4d822b	auto:loop-counter	
 value:c:DIRSURF.cpp@S@CDirectDrawSurface@F@Blit1624#*c#$@E@RasterRowOrder#@row	value	value Blit1624::row	i32	0	1	src/DDrawMgr/DIRSURF.cpp	1		0	fcbf047731f7	auto:loop-counter	
 value:c:DIRSURF.cpp@S@CDirectDrawSurface@F@Blit1624#*c#$@E@RasterRowOrder#@row/via:-[1]	value	value Blit1624::row via -[1]	i32	1	1	src/DDrawMgr/DIRSURF.cpp	1		0	9d08ac337f26	auto:loop-counter	
@@ -5524,16 +5490,13 @@ value:c:ImagePolyClip.cpp@F@ImageRotateBlit#I#I#*I#*$@S@CDirectDrawSurface#S1_#f
 value:c:ImagePolyClip.cpp@F@ProjectWallQuad#*$@S@CDirectDrawSurface#I#I#I#I#I#S#$@S@tagRECT#@i	value	value ProjectWallQuad::i	i32	0	1	src/DDrawMgr/ImagePolyClip.cpp	1		0	bc53584a998b	auto:loop-counter	
 value:c:ImagePolyClip.cpp@F@ProjectWallQuad#*$@S@CDirectDrawSurface#I#I#I#I#I#S#$@S@tagRECT#@j	value	value ProjectWallQuad::j	i32	0	1	src/DDrawMgr/ImagePolyClip.cpp	1		0	1b9497f39c84	auto:loop-counter	
 value:c:ImagePolyClip.cpp@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDirectDrawSurface#S2_#I#I#I#I#I#I#@n	value	value RotateRasterize::n	i32	0	4	src/DDrawMgr/ImagePolyClip.cpp	1		0	bacbe6f78cfb	keep	renamed from value:c:ImagePolyClip.cpp@F@RotateRasterize#*$@S@ClipVtx#I#*$@S@CDDSurface#S2_#I#I#I#I#I#I#@n. nothing left of the polygon
-value:c:@S@CFaderFlatInit@FI@m_durationPercent	value	value CFaderFlatInit::m_durationPercent	i32	25	1	src/FaderMgr/Fader.cpp	1		0	a85f73c6fc7a	keep	renamed from value CFlatFaderConfig::m_durationPercent. default of the percentage, written 25
 value:c:@S@CFaderFlatInit@FI@m_splitPercent	value	value CFaderFlatInit::m_splitPercent	i32	0	1	src/FaderMgr/Fader.cpp	1		0	f0d410953d90	keep	renamed from value CFlatFaderConfig::m_splitPercent. default of the percentage
 value:c:@S@CFaderFlatInit@FI@m_unusedOption	value	value CFaderFlatInit::m_unusedOption	i32	0	1	src/FaderMgr/Fader.cpp	1		0	af7d9494433e	keep	renamed from value CFlatFaderConfig::m_unusedOption. default of an option nothing reads
-value:c:@S@CFaderLightInit@FI@m_spanCount	value	value CFaderLightInit::m_spanCount	i32	0	1	src/FaderMgr/Fader.cpp	1		0	160a603d29ce	keep	renamed from value CLightFaderConfig::m_spanCount. no shaded edge by default
 value:c:@S@CFaderMeshInit@FI@m_cols	value	value CFaderMeshInit::m_cols	i32	0	1	src/FaderMgr/Fader.cpp	1		0	c29999afb466	keep	renamed from value CMeshFaderConfig::m_cols. the caller has to set the grid
 value:c:@S@CFaderMeshInit@FI@m_rows	value	value CFaderMeshInit::m_rows	i32	0	1	src/FaderMgr/Fader.cpp	1		0	bfd0750a26db	keep	renamed from value CMeshFaderConfig::m_rows. the caller has to set the grid
 value:c:@S@CFaderMeshInit@FI@m_unusedOption	value	value CFaderMeshInit::m_unusedOption	i32	0	1	src/FaderMgr/Fader.cpp	1		0	d5fe2c944e68	keep	renamed from value CMeshFaderConfig::m_unusedOption. default of an option nothing reads
 value:c:@S@CFaderRadialInit@FI@m_unusedOption	value	value CFaderRadialInit::m_unusedOption	i32	1	1	src/FaderMgr/Fader.cpp	1		0	b2df0d163b3e	keep	renamed from value CRadialFaderConfig::m_unusedOption. default of an option nothing reads
 value:c:@S@CFaderShapeInit@FI@m_halfWidth	value	value CFaderShapeInit::m_halfWidth	i32	50	1	src/FaderMgr/Fader.cpp	1		0	53df4ffa0eab	keep	renamed from value CShapeFaderConfig::m_halfWidth. default in pixels, written 50
-value:c:@S@CFaderSineInit@FI@m_intensityPercent	value	value CFaderSineInit::m_intensityPercent	i32	15	1	src/FaderMgr/Fader.cpp	1		0	0dc18ad18c29	keep	renamed from value CSineFaderConfig::m_intensityPercent. default of the percentage, written 15
 nodest:FaderFlat.cpp:Init(CFaderInit *):trivial-function-literal	nodest	Init(CFaderInit *): trivial-function-literal		0	1	src/FaderMgr/FaderFlat.cpp	1		0	4fe93a115945	pending	
 value:c:FaderFlat.cpp@S@CFaderFlat@F@Init#*$@S@CFaderInit#@i	value	value Init::i	i32	0	1	src/FaderMgr/FaderFlat.cpp	1		0	8c85892bd44f	auto:loop-counter	
 call:c:@S@CDirectDrawSurface@F@PixelOffset#I#I#1:argument:1	call	call CDirectDrawSurface::PixelOffset(i32, i32):argument:1	i32	0	30	src/FaderMgr/FaderLight.cpp	5		0	841b7479cfde	pending	
@@ -5552,8 +5515,6 @@ operand(<):c:FaderShape.cpp@S@CFaderShape@F@Init#*$@S@CFaderInit#@i/via:*[0]	ope
 value:c:FaderShape.cpp@S@CFaderShape@F@Init#*$@S@CFaderInit#@i	value	value Init::i	i32	0	3	src/FaderMgr/FaderShape.cpp	1		0	4d93d45ea12e	auto:loop-counter	
 value:c:FaderShape.cpp@S@CFaderShape@F@Init#*$@S@CFaderInit#@rollWidth/via:*[1]	value	value Init::rollWidth via *[1]	i32	2	1	src/FaderMgr/FaderShape.cpp	1		0	4dcf456a79db	pending	
 nodest:FaderSine.cpp:Init(CFaderInit *):trivial-function-literal	nodest	Init(CFaderInit *): trivial-function-literal		0	2	src/FaderMgr/FaderSine.cpp	1		0	900a8c938855	pending	
-operand(<):c:@S@CFaderSineInit@FI@m_intensityPercent	operand(<)	operand(<) CFaderSineInit::m_intensityPercent	i32	0	1	src/FaderMgr/FaderSine.cpp	1		0	b8ac20e897d1	auto:sign-test	
-operand(>):c:@S@CFaderSineInit@FI@m_intensityPercent	operand(>)	operand(>) CFaderSineInit::m_intensityPercent	i32	100	1	src/FaderMgr/FaderSine.cpp	1		0	9faa533818f6	pending	
 value:c:FaderSine.cpp@S@CFaderSine@F@Init#*$@S@CFaderInit#@i	value	value Init::i	i32	0	1	src/FaderMgr/FaderSine.cpp	1		0	08ae1d0484aa	auto:loop-counter	
 call:c:@S@FontRenderer@F@DrawLine#$@S@CString#*$@S@CDirectDrawSurface#I#I#I#:argument:3/via:-[0]/+[1]//[1]	call	call FontRenderer::DrawLine(CString, CDirectDrawSurface *, i32, i32, b32):argument:3 via -[0]/+[1]//[1]	i32	2	5	src/Font/FontRenderer.cpp	1		0	5ab1389fad4e	arithmetic	renamed from call FontRenderer::DrawLine(CString, CDDSurface *, i32, i32, b32):argument:3 via -[0]/+[1]//[1]. half, to centre the line
 call:c:@S@FontRenderer@F@DrawLine#$@S@CString#*$@S@CDirectDrawSurface#I#I#I#:argument:3/via:-[1]//[1]	call	call FontRenderer::DrawLine(CString, CDirectDrawSurface *, i32, i32, b32):argument:3 via -[1]//[1]	i32	2	5	src/Font/FontRenderer.cpp	1		0	8d88054e97c9	arithmetic	renamed from call FontRenderer::DrawLine(CString, CDDSurface *, i32, i32, b32):argument:3 via -[1]//[1]. half, to centre the line
@@ -5623,3 +5584,42 @@ value:c:FrontPage.cpp@S@CFrontPage@F@Init#I#I#$@E@ColorDepth#@backBufferCount	va
 value:c:FrontPage.cpp@S@CFrontPage@F@Resize#I#I#$@E@ColorDepth#@backBufferCount	value	value Resize::backBufferCount	i32	1,2	2	src/Wwd/FrontPage.cpp	1		0	7dec78414f80	count/size	renamed from value:c:DDrawFrontSurface.cpp@S@CDDrawFrontSurface@F@Resize#I#I#$@E@ColorDepth#@backBufferCount. renamed from value:c:DDrawSurfacePair.cpp@S@CDDrawFrontSurface@F@Resize#I#I#$@E@ColorDepth#@backBufferCount. back buffers
 call:c:@S@CFrontPage@F@CFrontPage#*$@S@CWap#I#I#:argument:3	call	call CFrontPage::CFrontPage(CWap *, i32, i32):argument:3	i32	0	1	src/Wwd/PageMgr.cpp	1		0	40e9d302bc53	keep	renamed from call CDDrawFrontSurface::CDDrawFrontSurface(CWap *, i32, i32):argument:3. no flag
 call:c:@S@CDirectDrawSurface@F@LoadFromFile#*$@S@CDirectDrawMgr#*C#i#:argument:3	call	call CDirectDrawSurface::LoadFromFile(class CDirectDrawMgr *, char *, u32):argument:3	u32	0	1	src/Wwd/VirtPage.cpp	1		0	cacfb326cd3e	keep	renamed from call CDDSurface::LoadFromFile(class CDirectDrawMgr *, char *, u32):argument:3. renamed from call CDDSurface::MakeImageKey(class CDirectDrawMgr *, char *, u32):argument:3. colour key 0, as Resolve is called
+extent:c:@g_pal16	extent	extent g_pal16	u16[256]	256	2	include/DDrawMgr/DDSurface.h	2		0	96f1153144ad	count/size	renamed from extent g_lut16. one pixel per palette entry; PALETTE_ENTRY_COUNT where the definition stands
+value:c:@S@CDirectDrawSurface@FI@m_flags	value	value CDirectDrawSurface::m_flags	i32	0	1	include/DDrawMgr/DDSurface.h	1		0	3dbfd559ddaa	keep	renamed from value CDirectDrawSurface::m_dontOwn. renamed from value CDDSurface::m_dontOwn. no flag set; the only bit is 1, do not release
+extent:c:@S@CDirectSoundMgr@FI@m_dscaps/via:-[0]	extent	extent CDirectSoundMgr::m_dscaps via -[0]	char[96]	120	1	include/Dsndmgr/SoundDevice.h	1		0	5c26451a0adb	pending	
+extent:c:@S@CDirectSoundMgr@FI@m_dscaps/via:-[1]	extent	extent CDirectSoundMgr::m_dscaps via -[1]	char[96]	24	1	include/Dsndmgr/SoundDevice.h	1		0	e26790b63358	pending	
+extent:c:@S@CPlay@FI@m_warpStonePositions	extent	extent CPlay::m_warpStonePositions	POINT[4]	4	1	include/Gruntz/Play.h	1		0	aff57e2221a8	count/size	renamed from extent CPlay::m_anchors. the four warp stone pieces; the four groups of placed objects
+value:c:@S@CTileTriggerLogic@FI@m_replacementTile	value	value CTileTriggerLogic::m_replacementTile	i32	0	2	include/Gruntz/TileTriggerLogicInline.h	2		0	f55ca2852ad6	keep	renamed from value CTileTriggerLogic::m_tileToken. 0 is no tile
+extent:c:@S@Bmp256Info@FI@colors	extent	extent Bmp256Info::colors	RGBQUAD[256]	256	1	include/Image/FileImageRecords.h	1		0	23010a8bbd19	count/size	renamed from extent Bmp256Info::m_bmiColors. 256 palette entries
+extent:c:@g_saveGameInfo	extent	extent g_saveGameInfo	i32[36]	36	2	include/Io/GameSave.h	2		0	e09b2253693a	pending	
+value:c:@S@CGameMgr@FI@m_paused/via:^=	value	value CGameMgr::m_paused via ^=	b32	1	1	include/Wap32/Wap32.h	1		0	8955bb900b76	keep	toggle of a b32 (pause flag) with ^= 1, as retail does
+extent:c:@S@WwdHeader@FI@m_birth	extent	extent WwdHeader::m_birth	char[64]	64	1	include/Wwd/WwdFile.h	1		0	f7e3c395fb0b	count/size	renamed from extent WwdHeader::m_created. field width of the WWD world header (file format)
+extent:c:@S@WwdHeader@FI@m_imageDir	extent	extent WwdHeader::m_imageDir	char[128]	128	1	include/Wwd/WwdFile.h	1		0	c74167ba7faf	count/size	renamed from extent WwdHeader::m_tileDirectory. field width of the WWD world header (file format)
+extent:c:@S@WwdHeader@FI@m_imageSet	extent	extent WwdHeader::m_imageSet	char[4][128]	4,128	2	include/Wwd/WwdFile.h	1		0	8810093e21c3	count/size	renamed from extent WwdHeader::m_imageDirectory. field width of the WWD world header (file format)
+extent:c:@S@WwdHeader@FI@m_name	extent	extent WwdHeader::m_name	char[64]	64	1	include/Wwd/WwdFile.h	1		0	dea69397d914	count/size	renamed from extent WwdHeader::m_levelName. field width of the WWD world header (file format)
+extent:c:@S@WwdHeader@FI@m_palRez	extent	extent WwdHeader::m_palRez	char[128]	128	1	include/Wwd/WwdFile.h	1		0	ae32633aa013	count/size	renamed from extent WwdHeader::m_palette. field width of the WWD world header (file format)
+extent:c:@S@WwdHeader@FI@m_prefix	extent	extent WwdHeader::m_prefix	char[4][32]	4,32	2	include/Wwd/WwdFile.h	1		0	f95ec24ea2b1	count/size	renamed from extent WwdHeader::m_imagePrefix. field width of the WWD world header (file format)
+operand(&):c:@S@CDirectDrawSurface@FI@m_flags	operand(&)	operand(&) CDirectDrawSurface::m_flags	i32	1	2	src/DDrawMgr/DIRSURF.cpp	1		0	78b6b92a2ca7	keep	renamed from operand(&) CDirectDrawSurface::m_dontOwn. renamed from operand(&) CDDSurface::m_dontOwn. bit 0 of the ownership word
+value:c:@S@CDirectDrawSurface@FI@m_flags/via:|=	value	value CDirectDrawSurface::m_flags via |=	i32	1	1	src/DDrawMgr/DIRSURF.cpp	1		0	847d2e8fec70	keep	renamed from value CDirectDrawSurface::m_dontOwn via |=. renamed from value CDDSurface::m_dontOwn via |=. bit 1 of the flags word: borrowed, do not release; proposal: an enumerator in DDSurface.h
+value:c:@S@CDirectSoundBuffer@FI@m_baseBytesPerSecond	value	value CDirectSoundBuffer::m_baseBytesPerSecond	i32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	943355977f27	count/size	renamed from value CDirectSoundBuffer::m_baseSampleRate. nothing set yet
+value:c:@S@CDirectSoundBuffer@FI@m_bytesPerSecond	value	value CDirectSoundBuffer::m_bytesPerSecond	u32	0	1	src/Dsndmgr/DSndMgr.cpp	1		0	9c7bda14ddeb	count/size	renamed from value CDirectSoundBuffer::m_sampleRate. nothing set yet
+value:c:@S@CFaderFlatInit@FI@m_bandPercent	value	value CFaderFlatInit::m_bandPercent	i32	25	1	src/FaderMgr/Fader.cpp	1		0	c4c51c65bebd	keep	renamed from value CFaderFlatInit::m_durationPercent. renamed from value CFlatFaderConfig::m_durationPercent. default of the percentage, written 25
+value:c:@S@CFaderLightInit@FI@m_edgeWidth	value	value CFaderLightInit::m_edgeWidth	i32	0	1	src/FaderMgr/Fader.cpp	1		0	9425d52d78ce	keep	renamed from value CFaderLightInit::m_spanCount. renamed from value CLightFaderConfig::m_spanCount. no shaded edge by default
+value:c:@S@CFaderSineInit@FI@m_bandPercent	value	value CFaderSineInit::m_bandPercent	i32	15	1	src/FaderMgr/Fader.cpp	1		0	8415cb4b9c75	keep	renamed from value CFaderSineInit::m_intensityPercent. renamed from value CSineFaderConfig::m_intensityPercent. default of the percentage, written 15
+operand(<):c:@S@CFaderSineInit@FI@m_bandPercent	operand(<)	operand(<) CFaderSineInit::m_bandPercent	i32	0	1	src/FaderMgr/FaderSine.cpp	1		0	e5fc3336f374	auto:sign-test	
+operand(>):c:@S@CFaderSineInit@FI@m_bandPercent	operand(>)	operand(>) CFaderSineInit::m_bandPercent	i32	100	1	src/FaderMgr/FaderSine.cpp	1		0	09c52870c590	pending	
+value:c:@S@CGruntzMapMgr@FI@m_unusedSaved	value	value CGruntzMapMgr::m_unusedSaved	i32	0	1	src/Gruntz/GruntzMapMgr.cpp	1		0	04a530595013	pending	
+value:c:@S@CGruntzMgr@FI@m_isLobbyLaunch	value	value CGruntzMgr::m_isLobbyLaunch	b32	0	2	src/Gruntz/GruntzMgr.cpp	2		0	d2195de294ca	named	renamed from value CGruntzMgr::m_lobbyResult. b32, true and false
+value:c:@g_gameVersion	value	value g_gameVersion	i32	1	1	src/Gruntz/GruntzMgr.cpp	1		0	bad2d68b53df	keep	renamed from value g_remoteVersion. sent with the version packet and compared with it
+value:c:@g_rezSync	value	value g_rezSync	i32	1	1	src/Gruntz/GruntzMgr.cpp	1		0	b31b1bea80bf	keep	renamed from value g_localVersion. replaced by the attribute RezSync
+index:c:@S@CPlay@FI@m_warpStonePositions	index	index CPlay::m_warpStonePositions		0,1,2,3	4	src/Gruntz/InGameIcon.cpp	1		0	04fa98b39cd7	keep	renamed from index CPlay::m_anchors. one anchor per warp stone fragment, the icon number less one
+operand(>):c:@S@CPlay@FI@m_redrawFrames	operand(>)	operand(>) CPlay::m_redrawFrames	i32	0	1	src/Gruntz/Play.cpp	1		0	814947398a43	auto:sign-test	
+value:c:@S@CPlay@FI@m_redrawFrames	value	value CPlay::m_redrawFrames	i32	0,2	7	src/Gruntz/Play.cpp	3		0	d861fca4f5a4	keep	renamed from value CPlay::m_stepCountdown. one frame per page
+value:c:@S@CPlay@FI@m_scrollKeysHeld	value	value CPlay::m_scrollKeysHeld	i32	0	3	src/Gruntz/Play.cpp	2		0	ac23f66cb601	keep	renamed from value CPlay::m_scrollEdgeLock. no ScrollEdge bit
+index:c:@g_saveGameInfo	index	index g_saveGameInfo		0	1	src/Gruntz/SerialObjectFactory.cpp	1		0	8a81cd7e4977	auto:index-zero	
+value:c:@g_syncCount	value	value g_syncCount	i32	0	2	src/Gruntz/SerialObjectFactory.cpp	1		0	3c9a4b238955	keep	renamed from value g_serialCounter. the count starts at 0 in each save and load
+value:c:@S@CSmackMgr@FI@m_scaleX	value	value CSmackMgr::m_scaleX	i32	0,1	5	src/SmackMgr/SmackMgr.cpp	2		0	f5e304d53d3a	keep	renamed from value CSmackMgr::m_tilesAcross. a zoom factor: 1 is the size of the film
+value:c:@S@CSmackMgr@FI@m_scaleY	value	value CSmackMgr::m_scaleY	i32	0,1	6	src/SmackMgr/SmackMgr.cpp	2		0	6020d8f717b3	keep	renamed from value CSmackMgr::m_tilesDown. a zoom factor: 1 is the size of the film
+value:c:@S@PLAYLISTINFOSTRUCT@FI@m_entryId	value	value PLAYLISTINFOSTRUCT::m_entryId	i32	0	1	src/SmackMgr/SmackMgr.cpp	1		0	13cdf0d06623	keep	renamed from value PLAYLISTINFOSTRUCT::m_openArg. 0: a plain file, no archive entry
+value:c:@S@CDynamic@FI@m_moveResX	value	value CDynamic::m_moveResX	i32	10	1	src/Wap/Dynamic.cpp	1		0	3a27102d95ad	keep	renamed from value CDynamic::m_strideX. default move resolution of 10 pixels (editor label xMoveRes); proposal rename m_strideX to m_moveResX
+value:c:@S@CDynamic@FI@m_moveResY	value	value CDynamic::m_moveResY	i32	10	1	src/Wap/Dynamic.cpp	1		0	a14dd6f67b0c	keep	renamed from value CDynamic::m_strideY. default move resolution of 10 pixels (editor label yMoveRes); proposal rename m_strideY to m_moveResY

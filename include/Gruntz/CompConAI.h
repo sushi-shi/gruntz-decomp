@@ -98,8 +98,8 @@ public:
 
     b32 m_active;
     CGruntzMgr* m_game;
-    CGruntMgr* m_triggerMgr;
-    CMapMgr* m_tileGrid;
+    CGruntMgr* m_gruntMgr;
+    CMapMgr* m_mapMgr;
     CPlay* m_play;
     CTriggerMgr* m_tileTriggers;
 

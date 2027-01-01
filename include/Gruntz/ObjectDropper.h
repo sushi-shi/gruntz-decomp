@@ -43,7 +43,7 @@ public:
     i32 m_travelDy;
     i32 m_lastDropPlayerIndex;
     i32 m_lastDropUnitIndex;
-    ObjectDropScope m_scrollMode;
+    ObjectDropScope m_dropScope;
     CTimer m_dropTiming;
 };
 

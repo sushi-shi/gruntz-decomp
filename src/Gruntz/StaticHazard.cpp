@@ -81,10 +81,10 @@ CStaticHazard::CStaticHazard(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         default:
             break;
     }
-    m_object->m_area.left = m_object->m_screenX - HAZARD_AREA_HALF_PX;
-    m_object->m_area.right = m_object->m_area.left + 2 * HAZARD_AREA_HALF_PX;
-    m_object->m_area.top = m_object->m_screenY - HAZARD_AREA_HALF_PX;
-    m_object->m_area.bottom = m_object->m_area.top + 2 * HAZARD_AREA_HALF_PX;
+    m_object->m_hitRect.left = m_object->m_screenX - HAZARD_AREA_HALF_PX;
+    m_object->m_hitRect.right = m_object->m_hitRect.left + 2 * HAZARD_AREA_HALF_PX;
+    m_object->m_hitRect.top = m_object->m_screenY - HAZARD_AREA_HALF_PX;
+    m_object->m_hitRect.bottom = m_object->m_hitRect.top + 2 * HAZARD_AREA_HALF_PX;
     SET_ANIMATION_ACT("A");
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
     m_object->m_animationCursor.SetConsumeAnimationEvents(false);

@@ -192,15 +192,15 @@ void CVirtPage::DrawCross(i32 x, i32 y) {
     for (i = 1; i <= 3; i++) {
         bits[offset + i] = 0;
     }
-    i32 up = offset - m_surface->m_apiDesc.lPitch;
+    i32 up = offset - m_surface->m_ddsd.lPitch;
     for (i = 0; i < 3; i++) {
         bits[up] = static_cast<char>(0xff);
-        up -= m_surface->m_apiDesc.lPitch;
+        up -= m_surface->m_ddsd.lPitch;
     }
-    i32 down = offset + m_surface->m_apiDesc.lPitch;
+    i32 down = offset + m_surface->m_ddsd.lPitch;
     for (i = 0; i < 3; i++) {
         bits[down] = static_cast<char>(0xff);
-        down += m_surface->m_apiDesc.lPitch;
+        down += m_surface->m_ddsd.lPitch;
     }
 
     m_surface->Unlock();

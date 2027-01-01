@@ -138,8 +138,8 @@ b32 CCompConAI::Init(CGruntzMgr* mgr, i32 playerIndex, i32 difficulty) {
     m_resourceTimer = 0;
     m_game = mgr;
     m_playerIndex = playerIndex;
-    m_triggerMgr = mgr->GetGruntMgr();
-    m_tileGrid = mgr->GetMapMgr();
+    m_gruntMgr = mgr->GetGruntMgr();
+    m_mapMgr = mgr->GetMapMgr();
     m_play = static_cast<CPlay*>(mgr->GetCurrentState());
     m_tileTriggers = m_play->GetTileTriggers();
     m_active = true;
@@ -220,9 +220,9 @@ b32 CCompConAI::Init(CGruntzMgr* mgr, i32 playerIndex, i32 difficulty) {
     m_idleRouteLimitX = 6;
     m_idleRouteLimitY = 6;
     m_defenderTargetMaxDistance = 8;
-    m_idleWanderRangeX = m_tileGrid->GetWidth() / 3;
-    m_idleWanderRangeY = m_tileGrid->GetWidth() / 3;
-    m_assignedTargetMaxDistance = m_tileGrid->GetWidth() >> 2;
+    m_idleWanderRangeX = m_mapMgr->GetWidth() / 3;
+    m_idleWanderRangeY = m_mapMgr->GetWidth() / 3;
+    m_assignedTargetMaxDistance = m_mapMgr->GetWidth() >> 2;
     m_roundRobinTick = 0;
 
     m_toolzPct = g_buteMgr.GetInt("Battlez", "ToolzPercent");
@@ -316,7 +316,7 @@ b32 CCompConAI::Update() {
     }
 
     i32 mn = BATTLEZ_QUEUE_POSITION_UNSET;
-    CGrunt** units = m_triggerMgr->PlayerUnits(m_playerIndex);
+    CGrunt** units = m_gruntMgr->PlayerUnits(m_playerIndex);
     for (i32 s = TM_UNITS_PER_PLAYER; s != 0; s--) {
         CGrunt* u = *units;
         if (u != NULL && u->GetAiState() == AISTATE_RETURN && u->GetDefenderQueuePosition() < mn) {
@@ -326,7 +326,7 @@ b32 CCompConAI::Update() {
     }
     if (mn != 0 && mn != BATTLEZ_QUEUE_POSITION_UNSET) {
         for (i32 k = 0; k < TM_UNITS_PER_PLAYER; k++) {
-            CGrunt* u = m_triggerMgr->UnitAt(m_playerIndex, k);
+            CGrunt* u = m_gruntMgr->UnitAt(m_playerIndex, k);
             if (u != NULL && u->GetAiState() == AISTATE_RETURN) {
                 u->SetDefenderQueuePosition(u->GetDefenderQueuePosition() - mn);
             }
@@ -337,7 +337,7 @@ b32 CCompConAI::Update() {
     CGrunt* forcedUnit = NULL;
     if (m_resourceTimer - m_resourceLastFire > m_resourceCreationTime) {
         i32 r = GetRandom(TM_UNITS_PER_PLAYER - 1);
-        CGrunt* u = m_triggerMgr->UnitAt(m_playerIndex, r);
+        CGrunt* u = m_gruntMgr->UnitAt(m_playerIndex, r);
         forcedUnit = u;
         forced = false;
         if (u != NULL && u->GetAiState() == AISTATE_RETURN && u->GetDefenderQueuePosition() == 0) {
@@ -345,13 +345,13 @@ b32 CCompConAI::Update() {
         }
         if (!forced && GetRandom(9) != 0) {
             i32 r2 = GetRandom(TM_UNITS_PER_PLAYER - 1);
-            CGrunt* u2 = m_triggerMgr->UnitAt(m_playerIndex, r2);
+            CGrunt* u2 = m_gruntMgr->UnitAt(m_playerIndex, r2);
             if (u2 != NULL) {
                 GiveRandomResource(u2);
             }
         } else {
             for (i32 b = 0; b < TM_UNITS_PER_PLAYER; b++) {
-                CGrunt* unit = m_triggerMgr->UnitAt(m_playerIndex, b);
+                CGrunt* unit = m_gruntMgr->UnitAt(m_playerIndex, b);
                 if (forced) {
                     unit = forcedUnit;
                 }
@@ -426,7 +426,7 @@ b32 CCompConAI::Update() {
                 }
 
                 for (i32 c = 0; c < TM_UNITS_PER_PLAYER; c++) {
-                    CGrunt* mate = m_triggerMgr->UnitAt(m_playerIndex, c);
+                    CGrunt* mate = m_gruntMgr->UnitAt(m_playerIndex, c);
                     if (mate != NULL && mate->GetAiState() == AISTATE_RETURN) {
                         i32 q = unit->GetDefenderQueuePosition() - 1;
                         if (q < 0) {
@@ -450,7 +450,7 @@ b32 CCompConAI::Update() {
 RVA(0x00026470, 0x29d)
 b32 CCompConAI::TrySpawnGrunt(b32 allowReserved) {
     i32 occupied = 0;
-    CGrunt** units = m_triggerMgr->PlayerUnits(m_playerIndex);
+    CGrunt** units = m_gruntMgr->PlayerUnits(m_playerIndex);
     for (i32 unitsRemaining = TM_UNITS_PER_PLAYER; unitsRemaining != 0; unitsRemaining--) {
         if (*units != NULL) {
             occupied++;
@@ -467,7 +467,7 @@ b32 CCompConAI::TrySpawnGrunt(b32 allowReserved) {
         cand = static_cast<Coord*>(m_spawnTiles.GetAt(i));
         if (cand != NULL) {
 
-            tileRec = m_tileGrid->CellAtUnchecked(cand->m_x, cand->m_y);
+            tileRec = m_mapMgr->CellAtUnchecked(cand->m_x, cand->m_y);
             b32 usable = true;
             if (tileRec.m_flags & BRICKZ_CELL_OCCUPIED) {
 
@@ -535,7 +535,7 @@ candidateFound:
 
     i32 roll = GetRandom(0, 99);
     i32 freeCount = 0;
-    CGrunt** r2 = m_triggerMgr->PlayerUnits(m_playerIndex);
+    CGrunt** r2 = m_gruntMgr->PlayerUnits(m_playerIndex);
     for (i32 k = TM_UNITS_PER_PLAYER; k != 0; k--) {
         CGrunt* g = *r2;
         if (g != NULL && g->GetBattlezTask() == BZTASK_UNASSIGNED) {
@@ -572,7 +572,7 @@ inline bool CCompConAI::CheckUnitContact(CGrunt* unit) {
     for (i32 player = 0; player < PLAYER_SLOT_COUNT; ++player) {
         if (player != m_playerIndex) {
             for (i32 i = 0; i < TM_UNITS_PER_PLAYER; ++i) {
-                CGrunt* other = m_triggerMgr->UnitAt(player, i);
+                CGrunt* other = m_gruntMgr->UnitAt(player, i);
                 if (other != NULL
                     && unit->IsPtInToolAA(
                         other->GetSpriteObject()->m_screenX,
@@ -592,7 +592,7 @@ inline bool CCompConAI::IsEnemyInRect(const CRect& rect) {
     for (i32 player = 0; player < PLAYER_SLOT_COUNT; ++player) {
         if (player != m_playerIndex) {
             for (i32 i = 0; i < TM_UNITS_PER_PLAYER; ++i) {
-                CGrunt* enemy = m_triggerMgr->UnitAt(player, i);
+                CGrunt* enemy = m_gruntMgr->UnitAt(player, i);
                 if (enemy != NULL) {
                     CPoint tile(enemy->GetScreenTileX(), enemy->GetScreenTileY());
                     if (rect.PtInRect(tile)) {
@@ -610,13 +610,13 @@ b32 CCompConAI::UpdateAllGruntz() {
     m_roundRobinTick++;
     Coord tile;
     for (i32 i = 0; i < TM_UNITS_PER_PLAYER; i++) {
-        CGrunt* unit = m_triggerMgr->UnitAt(m_playerIndex, i);
+        CGrunt* unit = m_gruntMgr->UnitAt(m_playerIndex, i);
         if (unit != NULL && unit->IsHoldPending()) {
             return true;
         }
         if (unit != NULL && !unit->CoordsEmpty()) {
             tile = *unit->GetHeadCoord();
-            tile.m_x = m_tileGrid->GetWidth();
+            tile.m_x = m_mapMgr->GetWidth();
         }
         if (unit != NULL && !unit->IsArrivalRerollPending()) {
             RouteToNearbyPickup(unit);
@@ -653,7 +653,7 @@ b32 CCompConAI::UpdateAllGruntz() {
             }
             if (unit->GetBattlezTask() == BZTASK_SEEK_SWITCH) {
                 i32 flags =
-                    m_tileGrid->CellFlagsAt(unit->GetScreenTile().m_x, unit->GetScreenTile().m_y);
+                    m_mapMgr->CellFlagsAt(unit->GetScreenTile().m_x, unit->GetScreenTile().m_y);
                 if (!(flags & IDX(CELL_FLAG_SWITCH))) {
                     unit->SetBattlezTask(BZTASK_ADVANCE);
                     unit->SetArrivalCell(Coord(-1, -1));
@@ -713,9 +713,9 @@ b32 CCompConAI::UpdateAllGruntz() {
                     unit->GetScreenTile().m_x + 2,
                     unit->GetScreenTile().m_y + 2
                 );
-                m_tileGrid->Clip(&box);
+                m_mapMgr->Clip(&box);
                 for (i32 row = scan.top; row < scan.bottom; row++) {
-                    CMapMgr* grid = m_tileGrid;
+                    CMapMgr* grid = m_mapMgr;
                     for (i32 col = scan.left; col < scan.right; col++) {
                         if (static_cast<u32>(col) >= grid->GetWidth()
                             || static_cast<u32>(row) >= grid->GetHeight()
@@ -728,8 +728,8 @@ b32 CCompConAI::UpdateAllGruntz() {
                             Coord top;
                             unit->GetScreenTile(&top);
                             top.m_y -= 2;
-                            if (static_cast<u32>(probeX) < m_tileGrid->GetWidth()
-                                && static_cast<u32>(top.m_y) < m_tileGrid->GetHeight()
+                            if (static_cast<u32>(probeX) < m_mapMgr->GetWidth()
+                                && static_cast<u32>(top.m_y) < m_mapMgr->GetHeight()
                                 && unit->MoveToTile(
                                        probeX,
                                        top.m_y,
@@ -740,14 +740,14 @@ b32 CCompConAI::UpdateAllGruntz() {
                                        0
                                    ) != 0) {
                                 DelayOrdersAfterEscape(unit);
-                                m_tileGrid->Clip(NULL);
+                                m_mapMgr->Clip(NULL);
                                 return true;
                             }
                             Coord bottom;
                             unit->GetScreenTile(&bottom);
                             bottom.m_y += 2;
-                            if (static_cast<u32>(probeX) < m_tileGrid->GetWidth()
-                                && static_cast<u32>(bottom.m_y) < m_tileGrid->GetHeight()
+                            if (static_cast<u32>(probeX) < m_mapMgr->GetWidth()
+                                && static_cast<u32>(bottom.m_y) < m_mapMgr->GetHeight()
                                 && unit->MoveToTile(
                                        probeX,
                                        bottom.m_y,
@@ -758,7 +758,7 @@ b32 CCompConAI::UpdateAllGruntz() {
                                        0
                                    ) != 0) {
                                 DelayOrdersAfterEscape(unit);
-                                m_tileGrid->Clip(NULL);
+                                m_mapMgr->Clip(NULL);
                                 return true;
                             }
                             probeX++;
@@ -768,8 +768,8 @@ b32 CCompConAI::UpdateAllGruntz() {
                         unit->GetScreenTile(&tile);
                         while (probeY < tile.m_y + 3) {
                             i32 left = unit->GetScreenTile().m_x - 2;
-                            if (static_cast<u32>(left) < m_tileGrid->GetWidth()
-                                && static_cast<u32>(probeY) < m_tileGrid->GetHeight()
+                            if (static_cast<u32>(left) < m_mapMgr->GetWidth()
+                                && static_cast<u32>(probeY) < m_mapMgr->GetHeight()
                                 && unit->MoveToTile(
                                        left,
                                        probeY,
@@ -780,13 +780,13 @@ b32 CCompConAI::UpdateAllGruntz() {
                                        0
                                    ) != 0) {
                                 DelayOrdersAfterEscape(unit);
-                                m_tileGrid->Clip(NULL);
+                                m_mapMgr->Clip(NULL);
                                 return true;
                             }
                             // The right-side bounds check still passes the left column to MoveToTile.
                             if (static_cast<u32>(unit->GetScreenTile().m_x + 2)
-                                    < m_tileGrid->GetWidth()
-                                && static_cast<u32>(probeY) < m_tileGrid->GetHeight()
+                                    < m_mapMgr->GetWidth()
+                                && static_cast<u32>(probeY) < m_mapMgr->GetHeight()
                                 && unit->MoveToTile(
                                        left,
                                        probeY,
@@ -797,18 +797,18 @@ b32 CCompConAI::UpdateAllGruntz() {
                                        0
                                    ) != 0) {
                                 DelayOrdersAfterEscape(unit);
-                                m_tileGrid->Clip(NULL);
+                                m_mapMgr->Clip(NULL);
                                 return true;
                             }
                             probeY++;
                             unit->GetScreenTile(&tile);
                         }
-                        m_tileGrid->Clip(NULL);
+                        m_mapMgr->Clip(NULL);
                         return true;
                     }
                 }
             }
-            m_tileGrid->Clip(NULL);
+            m_mapMgr->Clip(NULL);
 
             b32 special = true;
             if (!IsGruntAtSavedScreenPos(unit)) {
@@ -883,7 +883,7 @@ b32 CCompConAI::UpdateAllGruntz() {
                 lowerRight.m_y + radius
             );
             if (IsEnemyInRect(spell)) {
-                m_triggerMgr->UseTool(
+                m_gruntMgr->UseTool(
                     unit->GetPlayerIndex(),
                     unit->GetUnitIndex(),
                     unit->TilePx().m_x,
@@ -909,7 +909,7 @@ b32 CCompConAI::UpdateAllGruntz() {
             || unit->IsInCombat() != false || !BattlezActDiffersFromIGLPJCR(unit)) {
             continue;
         }
-        m_tileGrid->Clip(NULL);
+        m_mapMgr->Clip(NULL);
         if (!routed) {
             switch (unit->GetBattlezTask()) {
                 case BZTASK_UNASSIGNED:
@@ -953,7 +953,7 @@ b32 CCompConAI::UpdateAllGruntz() {
             }
 
             Coord* destination;
-            i32 cell = m_tileGrid->CellFlagsAtUnchecked(next.m_x, next.m_y);
+            i32 cell = m_mapMgr->CellFlagsAtUnchecked(next.m_x, next.m_y);
             if (CanEnterCell(cell, unit->GetBlockedMask(), unit->GetPassableMask())
                 && !(cell & BRICKZ_CELL_OCCUPIED) && !(cell & IDX(CELL_FLAG_REVEALED_POWERUP))) {
                 b32 allowed = true;
@@ -1045,7 +1045,7 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
             goto recycleBail;
         }
 
-        i32 tile0 = m_tileGrid->CellFlagsAt(ux, uy);
+        i32 tile0 = m_mapMgr->CellFlagsAt(ux, uy);
         if (static_cast<u8>(tile0) == IDX(CELL_FLAG_SOLID)) {
             unit->RecycleCoords();
             return false;
@@ -1053,7 +1053,7 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
 
         POSITION head = coordList->GetHeadPosition();
         Coord* firstCoord = unit->GetCoordAt(head);
-        BrickzCell pathHeadCell = m_tileGrid->CellAt(firstCoord->m_x, firstCoord->m_y);
+        BrickzCell pathHeadCell = m_mapMgr->CellAt(firstCoord->m_x, firstCoord->m_y);
         if (unit->CoordsEmpty()) {
             goto returnZero;
         }
@@ -1061,11 +1061,11 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
         i32 cx = pathHead->m_x;
         i32 cy = pathHead->m_y;
         Coord current = unit->GetScreenTile();
-        pathHeadCell = m_tileGrid->CellAt(cx, cy);
+        pathHeadCell = m_mapMgr->CellAt(cx, cy);
         PickupType prim = EQUIPPED_TOOL_TERNARY_LE(unit);
 
         BrickzCell currentCell =
-            m_tileGrid->CellAt(unit->GetScreenTile().m_x, unit->GetScreenTile().m_y);
+            m_mapMgr->CellAt(unit->GetScreenTile().m_x, unit->GetScreenTile().m_y);
 
         if ((currentCell.m_flags & IDX(CELL_FLAG_SWITCH))
             && unit->GetBattlezTask() != BZTASK_SEEK_SWITCH) {
@@ -1092,11 +1092,11 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
             i32 ay = ca->m_y;
             i32 bx = cb->m_x;
             i32 by = cb->m_y;
-            i32 secondCellFlags = m_tileGrid->CellFlagsAt(bx, by);
+            i32 secondCellFlags = m_mapMgr->CellFlagsAt(bx, by);
             if (secondCellFlags & IDX(CELL_FLAG_BREAKABLE)) {
-                i32 firstCellFlags = m_tileGrid->CellFlagsAt(ax, ay);
+                i32 firstCellFlags = m_mapMgr->CellFlagsAt(ax, ay);
                 if (!(firstCellFlags & IDX(CELL_FLAG_SPECIAL))) {
-                    m_triggerMgr->UseTool(
+                    m_gruntMgr->UseTool(
                         unit->GetPlayerIndex(),
                         unit->GetUnitIndex(),
                         ax * TILE_SIZE_PX + TILE_HALF_PX,
@@ -1114,7 +1114,7 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
         i32 pathHeadFlags = pathHeadCell.m_flags;
         if ((pathHeadFlags & IDX(CELL_FLAG_HIDDEN_POWERUP)) && prim == PICKUP_BRICK
             && unit->GetBattlezTask() == BZTASK_CARRY_BRICK) {
-            m_triggerMgr->UseTool(
+            m_gruntMgr->UseTool(
                 unit->GetPlayerIndex(),
                 unit->GetUnitIndex(),
                 cx * TILE_SIZE_PX + TILE_HALF_PX,
@@ -1220,9 +1220,9 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
             return RepathAroundBlockedTiles(unit);
         }
         if (unit->GetEquippedToolType() == PICKUP_GOOBER) {
-            POSITION opos = m_triggerMgr->GetPuddleHeadPosition();
+            POSITION opos = m_gruntMgr->GetPuddleHeadPosition();
             while (opos != NULL) {
-                CGruntPuddle* cand = m_triggerMgr->GetNextPuddle(opos);
+                CGruntPuddle* cand = m_gruntMgr->GetNextPuddle(opos);
                 if (cand->IsPending() == false) {
                     i32 ox = cand->GetTileX();
                     i32 oy = cand->GetTileY();
@@ -1231,7 +1231,7 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
                             oy * TILE_SIZE_PX + TILE_HALF_PX
                         )
                         != 0) {
-                        m_triggerMgr->UseTool(
+                        m_gruntMgr->UseTool(
                             unit->GetPlayerIndex(),
                             unit->GetUnitIndex(),
                             ox * TILE_SIZE_PX + TILE_HALF_PX,
@@ -1265,7 +1265,7 @@ b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
     Coord center = unit->GetScreenTile();
     {
         CRect box(center.m_x - 6, center.m_y - 6, center.m_x + 6, center.m_y + 6);
-        m_tileGrid->Clip(&box);
+        m_mapMgr->Clip(&box);
     }
     Coord tail = *unit->GetTailCoord();
     u32 iter = 0;
@@ -1275,7 +1275,7 @@ b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
         if (coord == NULL) {
             continue;
         }
-        if ((m_tileGrid->CellFlagsAtUnchecked(coord->m_x, coord->m_y) & IDX(CELL_FLAG_SOLID))
+        if ((m_mapMgr->CellFlagsAtUnchecked(coord->m_x, coord->m_y) & IDX(CELL_FLAG_SOLID))
             && (coord->m_x != tail.m_x || coord->m_y != tail.m_y)) {
             continue;
         }
@@ -1291,7 +1291,7 @@ b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
         if (unit->ResolveEquippedToolType(er) == PICKUP_SPRING) {
             flags = BATTLEZ_ROUTE_SPRING_TRAVERSAL;
         }
-        if (m_tileGrid->FindPathWithEndpointOverrides(
+        if (m_mapMgr->FindPathWithEndpointOverrides(
                 center.m_x,
                 center.m_y,
                 coord->m_x,
@@ -1321,7 +1321,7 @@ b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
                     }
                 }
 
-                m_tileGrid->Clip(NULL);
+                m_mapMgr->Clip(NULL);
                 Coord destination = *unit->GetTailCoord();
                 unit->SetDestinationPx(
                     (destination.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -1333,7 +1333,7 @@ b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
         iter++;
     }
 
-    m_tileGrid->Clip(NULL);
+    m_mapMgr->Clip(NULL);
     return false;
 }
 
@@ -1348,7 +1348,7 @@ CGrunt* CCompConAI::FindNearestEnemyInBox(i32 cx, i32 cy, i32 halfW, i32 halfH) 
             continue;
         }
         for (i32 i = 0; i < TM_UNITS_PER_PLAYER; i++) {
-            CGrunt* u = m_triggerMgr->UnitAt(player, i);
+            CGrunt* u = m_gruntMgr->UnitAt(player, i);
             if (u == NULL) {
                 continue;
             }
@@ -1395,7 +1395,7 @@ CGrunt* CCompConAI::PickRandomIdleUnit(i32) {
     // The random cursor advances separately from the sequential unit scan.
     i32 cell = GetRandom(TM_UNITS_PER_PLAYER - 1);
     for (i32 i = 0; i < TM_UNITS_PER_PLAYER; i++) {
-        CGrunt* u = m_triggerMgr->UnitAt(opponent, i);
+        CGrunt* u = m_gruntMgr->UnitAt(opponent, i);
         if (u != NULL && u->IsSpawnProtected() == false) {
             return u;
         }
@@ -1441,7 +1441,7 @@ b32 CCompConAI::HandleUnitContact(CGrunt* actor, CGrunt* other) {
         if (actor->IsPtInToyAA(ul->m_screenX, ul->m_screenY) != 0) {
             if (actor->GetCarriedToyType() == PICKUP_SCROLL) {
                 CDynamic* tl = actor->GetSpriteObject();
-                m_triggerMgr->UseToy(
+                m_gruntMgr->UseToy(
                     actor->GetPlayerIndex(),
                     actor->GetUnitIndex(),
                     tl->m_screenX,
@@ -1449,7 +1449,7 @@ b32 CCompConAI::HandleUnitContact(CGrunt* actor, CGrunt* other) {
                 );
             } else {
                 CDynamic* ul2 = other->GetSpriteObject();
-                m_triggerMgr->UseToy(
+                m_gruntMgr->UseToy(
                     actor->GetPlayerIndex(),
                     actor->GetUnitIndex(),
                     ul2->m_screenX,
@@ -1478,7 +1478,7 @@ b32 CCompConAI::HandleUnitContact(CGrunt* actor, CGrunt* other) {
     box.left = actor->GetScreenTileX() - 5;
     xcoord += r2 - 5;
     box.right = actor->GetScreenTileX() + 5;
-    CMapMgr* board = m_tileGrid;
+    CMapMgr* board = m_mapMgr;
     box.bottom = actor->GetScreenTileY() + 5;
     box.top = actor->GetScreenTileY() - 5;
 
@@ -1491,7 +1491,7 @@ b32 CCompConAI::HandleUnitContact(CGrunt* actor, CGrunt* other) {
         0,
         0
     );
-    m_tileGrid->Clip(NULL);
+    m_mapMgr->Clip(NULL);
     return true;
 }
 
@@ -1729,7 +1729,7 @@ b32 CCompConAI::QueueForTool(CGrunt* unit, PickupType tool) {
     m_claimTimer = 0;
     unit->SetAiState(AISTATE_RETURN);
     unit->SetDefenderPickupType(tool);
-    CGrunt** units = m_triggerMgr->PlayerUnits(m_playerIndex);
+    CGrunt** units = m_gruntMgr->PlayerUnits(m_playerIndex);
     i32 count = 0;
     for (i32 k = 0; k < TM_UNITS_PER_PLAYER; k++) {
         CGrunt* p = units[k];
@@ -1756,7 +1756,7 @@ b32 CCompConAI::RouteToNearbyPickup(CGrunt* unit) {
         unit->GetScreenTile().m_x + 4,
         unit->GetScreenTile().m_y + 4
     );
-    m_tileGrid->Clip(&box);
+    m_mapMgr->Clip(&box);
 
     CDynamicMgr* coll = m_game->World()->GetDynamicMgr();
     CSprite* g = coll->GetFirstSprite();
@@ -1823,7 +1823,7 @@ b32 CCompConAI::RouteToNearbyPickup(CGrunt* unit) {
                             0
                         )
                         != false) {
-                        m_tileGrid->Clip(NULL);
+                        m_mapMgr->Clip(NULL);
                         return true;
                     }
                 } else {
@@ -1838,7 +1838,7 @@ b32 CCompConAI::RouteToNearbyPickup(CGrunt* unit) {
                                 0
                             )
                             != false) {
-                            m_tileGrid->Clip(NULL);
+                            m_mapMgr->Clip(NULL);
                             return true;
                         }
                     }
@@ -1848,7 +1848,7 @@ b32 CCompConAI::RouteToNearbyPickup(CGrunt* unit) {
 
         g = m_game->World()->GetDynamicMgr()->GetNextSprite();
     }
-    m_tileGrid->Clip(NULL);
+    m_mapMgr->Clip(NULL);
     return false;
 }
 
@@ -1876,8 +1876,8 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
 
     Coord a;
     Coord b;
-    BrickzCell dest = m_tileGrid->CellAt(g->GetScreenTile().m_x, g->GetScreenTile().m_y);
-    i32 ownFlags = m_tileGrid->CellAt(first.m_x, first.m_y).m_flags;
+    BrickzCell dest = m_mapMgr->CellAt(g->GetScreenTile().m_x, g->GetScreenTile().m_y);
+    i32 ownFlags = m_mapMgr->CellAt(first.m_x, first.m_y).m_flags;
 
     i32 maskFlags = ownFlags & BRICKZ_CELL_UNOCCUPIED_MASK;
     PickupType type = EQUIPPED_TOOL_TERNARY_LE(g);
@@ -1892,10 +1892,10 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                     g->GetScreenTile().m_x + 2,
                     g->GetScreenTile().m_y + 2
                 );
-                m_tileGrid->Clip(&box);
+                m_mapMgr->Clip(&box);
             }
 
-            RECT scan = m_tileGrid->GetSearchBounds();
+            RECT scan = m_mapMgr->GetSearchBounds();
 
             if (g->MoveToTile(
                     g->GetScreenTile().m_x - first.m_x,
@@ -1907,11 +1907,11 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                 )
                 == 0) {
                 for (i32 scanRow = scan.top; scanRow < scan.bottom; scanRow++) {
-                    BrickzCell* rowCell = &m_tileGrid->CellAtUnchecked(scan.left, scanRow);
+                    BrickzCell* rowCell = &m_mapMgr->CellAtUnchecked(scan.left, scanRow);
                     for (i32 scanCol = scan.left; scanCol < scan.right; scanCol++) {
                         CPtrList path(10);
                         if (!(rowCell->m_flags & BRICKZ_CELL_OCCUPIED)) {
-                            if (m_tileGrid->FindPathWithEndpointOverrides(
+                            if (m_mapMgr->FindPathWithEndpointOverrides(
                                     g->GetScreenTileX(),
                                     g->GetScreenTileY(),
                                     scanCol,
@@ -1931,12 +1931,12 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                                     g->AppendCoords(path);
                                     Coord* nt = g->GetTailCoord();
                                     SET_TILE_CENTER_PIXEL_PAIR(
-                                        g->m_entrancePx.m_x,
-                                        g->m_entrancePx.m_y,
+                                        g->m_destinationPx.m_x,
+                                        g->m_destinationPx.m_y,
                                         nt->m_x,
                                         nt->m_y
                                     )
-                                    m_tileGrid->Clip(NULL);
+                                    m_mapMgr->Clip(NULL);
                                     return true;
                                 }
                             }
@@ -1946,7 +1946,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
             }
         }
 
-        m_tileGrid->Clip(NULL);
+        m_mapMgr->Clip(NULL);
     }
 
     if ((dest.m_flags & IDX(CELL_FLAG_SWITCH)) && g->GetBattlezTask() != BZTASK_SEEK_SWITCH) {
@@ -1966,7 +1966,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
 
     if ((maskFlags & IDX(CELL_FLAG_HIDDEN_POWERUP)) && type == PICKUP_BRICK
         && g->GetBattlezTask() == BZTASK_CARRY_BRICK) {
-        m_triggerMgr->UseTool(
+        m_gruntMgr->UseTool(
             g->GetPlayerIndex(),
             g->GetUnitIndex(),
             (first.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -1978,8 +1978,8 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
 
     if ((maskFlags & IDX(CELL_FLAG_GAUNTLET_BRICK)) && type == PICKUP_BRICK
         && g->GetBattlezTask() == BZTASK_CARRY_BRICK) {
-        if (m_tileGrid->CellTypeAt(first.m_x, first.m_y) != TILEKIND_GAUNTLET_BRICK_C) {
-            m_triggerMgr->UseTool(
+        if (m_mapMgr->CellTypeAt(first.m_x, first.m_y) != TILEKIND_GAUNTLET_BRICK_C) {
+            m_gruntMgr->UseTool(
                 g->GetPlayerIndex(),
                 g->GetUnitIndex(),
                 (first.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -2008,7 +2008,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
         if (g->ResolveEquippedToolType(er) == PICKUP_BOMB
             || g->ResolveEquippedToolType(er) == PICKUP_TIMEBOMB) {
             if (g->ResolveEquippedToolType(er) == PICKUP_BOMB) {
-                m_triggerMgr->UseTool(
+                m_gruntMgr->UseTool(
                     g->GetPlayerIndex(),
                     g->GetUnitIndex(),
                     (first.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -2019,15 +2019,15 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
             if (g->ResolveEquippedToolType(er) == PICKUP_TIMEBOMB) {
                 for (i32 row = first.m_y - 1; row < first.m_y + 2; row++) {
                     for (i32 col = first.m_x - 1; col < first.m_x + 2; col++) {
-                        if (static_cast<u32>(col) < static_cast<u32>(m_tileGrid->GetWidth())
-                            && static_cast<u32>(row) < static_cast<u32>(m_tileGrid->GetHeight())) {
-                            i32 cf = m_tileGrid->CellFlagsAt(col, row);
+                        if (static_cast<u32>(col) < static_cast<u32>(m_mapMgr->GetWidth())
+                            && static_cast<u32>(row) < static_cast<u32>(m_mapMgr->GetHeight())) {
+                            i32 cf = m_mapMgr->CellFlagsAt(col, row);
                             if (cf & BRICKZ_BLOCKED_MASK) {
                                 return true;
                             }
                             DECLARE_TILE_CENTER_PIXEL_PAIR(hitX, hitY, col, row)
                             if (g->IsPtInToolAA(hitX, hitY) != 0) {
-                                m_triggerMgr
+                                m_gruntMgr
                                     ->UseTool(g->GetPlayerIndex(), g->GetUnitIndex(), hitX, hitY);
                             }
                             return true;
@@ -2048,7 +2048,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                     ResolveTileClaim(g, first, true);
                     return true;
                 }
-                m_triggerMgr->UseTool(
+                m_gruntMgr->UseTool(
                     g->GetPlayerIndex(),
                     g->GetUnitIndex(),
                     (first.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -2089,7 +2089,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                     }
                 }
             }
-            m_triggerMgr->UseTool(
+            m_gruntMgr->UseTool(
                 g->GetPlayerIndex(),
                 g->GetUnitIndex(),
                 (first.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -2118,7 +2118,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
         PickupType er2 = g->GetActivePickupType();
         if (g->ResolveEquippedToolType(er2) != PICKUP_WINGZ) {
             if (g->ResolveEquippedToolType(er2) == PICKUP_SHOVEL) {
-                m_triggerMgr->UseTool(
+                m_gruntMgr->UseTool(
                     g->GetPlayerIndex(),
                     g->GetUnitIndex(),
                     (first.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -2146,13 +2146,13 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
         i32 ox = g->GetScreenTileX();
         i32 row = GetRandom(2) + oy - 1;
         i32 col = GetRandom(2) + ox - 1;
-        if (static_cast<u32>(col) >= static_cast<u32>(m_tileGrid->GetWidth())
-            || static_cast<u32>(row) >= static_cast<u32>(m_tileGrid->GetHeight())) {
+        if (static_cast<u32>(col) >= static_cast<u32>(m_mapMgr->GetWidth())
+            || static_cast<u32>(row) >= static_cast<u32>(m_mapMgr->GetHeight())) {
             return true;
         }
-        i32 c0 = m_tileGrid->CellFlagsAt(col, row);
+        i32 c0 = m_mapMgr->CellFlagsAt(col, row);
         i32 c1 =
-            m_tileGrid->CellFlagsAt(col, row) & (BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH));
+            m_mapMgr->CellFlagsAt(col, row) & (BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH));
         if (c1 & BRICKZ_CELL_OCCUPIED) {
             return true;
         }
@@ -2192,11 +2192,11 @@ void CCompConAI::ClaimTilesAround(CGrunt* unit, i32 col, i32 row, b32 requireUno
         return;
     }
     const MapCellFlags blocked = CELL_FLAG_SOLID | CELL_FLAG_SPECIAL | CELL_FLAG_GAUNTLET_BRICK;
-    i32 flags = m_tileGrid->m_rows[row][col].m_flags;
+    i32 flags = m_mapMgr->m_rows[row][col].m_flags;
     if (flags & IDX(CELL_FLAG_HIDDEN_POWERUP)) {
         CPtrList powerupPath(10);
         Coord start = ScreenTile(unit);
-        if (m_tileGrid->FindPathWithEndpointOverrides(
+        if (m_mapMgr->FindPathWithEndpointOverrides(
                 start.m_x,
                 start.m_y,
                 col,
@@ -2218,7 +2218,7 @@ void CCompConAI::ClaimTilesAround(CGrunt* unit, i32 col, i32 row, b32 requireUno
             if (stack != NULL && stack->IsRevealedToPlayer(m_playerIndex) == 0) {
                 CPtrList hiddenPath(10);
                 Coord start = ScreenTile(unit);
-                if (m_tileGrid->FindPathWithEndpointOverrides(
+                if (m_mapMgr->FindPathWithEndpointOverrides(
                         start.m_x,
                         start.m_y,
                         col,
@@ -2237,7 +2237,7 @@ void CCompConAI::ClaimTilesAround(CGrunt* unit, i32 col, i32 row, b32 requireUno
             if (stack->IsClaimCandidate(m_playerIndex) != 0) {
                 CPtrList brickPath(10);
                 Coord start = ScreenTile(unit);
-                if (m_tileGrid->FindPathWithEndpointOverrides(
+                if (m_mapMgr->FindPathWithEndpointOverrides(
                         start.m_x,
                         start.m_y,
                         col,
@@ -2257,36 +2257,36 @@ void CCompConAI::ClaimTilesAround(CGrunt* unit, i32 col, i32 row, b32 requireUno
         }
     }
 
-    m_tileGrid->m_rows[row][col].m_flags |= IDX(CELL_FLAG_CLAIM_VISITED);
+    m_mapMgr->m_rows[row][col].m_flags |= IDX(CELL_FLAG_CLAIM_VISITED);
 
     i32 left = col - 1;
     i32 right = col + 1;
     i32 above = row - 1;
     i32 below = row + 1;
-    if (static_cast<u32>(left) < m_tileGrid->m_width && m_tileGrid->IsClaimCandidate(left, row)) {
+    if (static_cast<u32>(left) < m_mapMgr->m_width && m_mapMgr->IsClaimCandidate(left, row)) {
         ClaimTilesAround(unit, left, row, requireUnoccupied);
     }
-    if (static_cast<u32>(right) < m_tileGrid->m_width && m_tileGrid->IsClaimCandidate(right, row)) {
+    if (static_cast<u32>(right) < m_mapMgr->m_width && m_mapMgr->IsClaimCandidate(right, row)) {
         ClaimTilesAround(unit, right, row, requireUnoccupied);
     }
     // The two vertical neighbors also use the grid width.
-    if (static_cast<u32>(above) < m_tileGrid->m_width && m_tileGrid->IsClaimCandidate(col, above)) {
+    if (static_cast<u32>(above) < m_mapMgr->m_width && m_mapMgr->IsClaimCandidate(col, above)) {
         ClaimTilesAround(unit, col, above, requireUnoccupied);
     }
-    if (static_cast<u32>(below) < m_tileGrid->m_width && m_tileGrid->IsClaimCandidate(col, below)) {
+    if (static_cast<u32>(below) < m_mapMgr->m_width && m_mapMgr->IsClaimCandidate(col, below)) {
         ClaimTilesAround(unit, col, below, requireUnoccupied);
     }
-    if (CanClaimDiagonal(m_tileGrid, right, above)) {
+    if (CanClaimDiagonal(m_mapMgr, right, above)) {
         ClaimTilesAround(unit, right, above, requireUnoccupied);
     }
-    if (CanClaimDiagonal(m_tileGrid, right, below)) {
+    if (CanClaimDiagonal(m_mapMgr, right, below)) {
         ClaimTilesAround(unit, right, below, requireUnoccupied);
     }
-    if (CanClaimDiagonal(m_tileGrid, left, below)) {
+    if (CanClaimDiagonal(m_mapMgr, left, below)) {
         ClaimTilesAround(unit, left, below, requireUnoccupied);
     }
 
-    if (CanClaimDiagonal(m_tileGrid, left, above)) {
+    if (CanClaimDiagonal(m_mapMgr, left, above)) {
         ClaimTilesAround(unit, left, above, requireUnoccupied);
     }
 }
@@ -2302,17 +2302,17 @@ b32 CCompConAI::ResolveTileClaim(CGrunt* unit, Coord cell, b32 requireUnoccupied
         unit->GetScreenTile().m_x + 8,
         bottom + 8
     );
-    m_tileGrid->Clip(&box);
+    m_mapMgr->Clip(&box);
     ClaimTilesAround(unit, cell.m_x, cell.m_y, requireUnoccupied);
     if (g_battlezClaimSearchActive == false) {
         cell = unit->DestinationPx();
         Coord entranceTile = ScreenTile(cell);
         b32 restoreEntrance =
-            (m_tileGrid->CellFlagsAt(entranceTile.m_x, entranceTile.m_y) & IDX(CELL_FLAG_SWITCH))
+            (m_mapMgr->CellFlagsAt(entranceTile.m_x, entranceTile.m_y) & IDX(CELL_FLAG_SWITCH))
             != 0;
         if (!unit->CoordsEmpty()) {
             Coord* tail = unit->GetTailCoord();
-            if (m_tileGrid->CellFlagsAt(tail->m_x, tail->m_y) & IDX(CELL_FLAG_SWITCH)) {
+            if (m_mapMgr->CellFlagsAt(tail->m_x, tail->m_y) & IDX(CELL_FLAG_SWITCH)) {
                 cell = *tail;
                 restoreEntrance = true;
             }
@@ -2330,14 +2330,14 @@ b32 CCompConAI::ResolveTileClaim(CGrunt* unit, Coord cell, b32 requireUnoccupied
         }
     }
 
-    RECT sweep = m_tileGrid->GetSearchBounds();
+    RECT sweep = m_mapMgr->GetSearchBounds();
     for (i32 c = sweep.left; c < sweep.right; c++) {
         for (i32 r = sweep.top; r < sweep.bottom; r++) {
-            m_tileGrid->CellFlagsAtUnchecked(c, r) &= ~IDX(CELL_FLAG_CLAIM_VISITED);
+            m_mapMgr->CellFlagsAtUnchecked(c, r) &= ~IDX(CELL_FLAG_CLAIM_VISITED);
         }
     }
 
-    m_tileGrid->Clip(NULL);
+    m_mapMgr->Clip(NULL);
     return true;
 }
 
@@ -2357,7 +2357,7 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
             continue;
         }
         for (i32 i = 0; i < TM_UNITS_PER_PLAYER; i++) {
-            CGrunt* u = m_triggerMgr->UnitAt(player, i);
+            CGrunt* u = m_gruntMgr->UnitAt(player, i);
             if (u == NULL) {
                 continue;
             }
@@ -2409,7 +2409,7 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
     }
     if (best != NULL) {
         if (static_cast<u32>(unit->GetDwell()) > 100) {
-            m_tileGrid->Clip(&box);
+            m_mapMgr->Clip(&box);
 
             i32 flags = 0;
             PickupType prim = unit->GetActivePickupType();
@@ -2462,10 +2462,10 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
                     }
                 }
 
-                m_tileGrid->Clip(NULL);
+                m_mapMgr->Clip(NULL);
                 unit->ResetDwell();
             } else {
-                m_tileGrid->Clip(NULL);
+                m_mapMgr->Clip(NULL);
                 unit->ResetDwell();
                 return false;
             }
@@ -2494,7 +2494,7 @@ b32 CCompConAI::SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, i32 tileX, 
         while (n != NULL) {
             Coord* c = unit->GetNextCoord(n);
             if (c != NULL) {
-                BrickzCell* row = m_tileGrid->m_rows[c->m_y];
+                BrickzCell* row = m_mapMgr->m_rows[c->m_y];
                 if (row[c->m_x].m_flags & IDX(CELL_FLAG_SWITCH)) {
                     found = true;
                     target = *c;
@@ -2521,7 +2521,7 @@ b32 CCompConAI::SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, i32 tileX, 
             if (!unit->CoordsEmpty()) {
                 POSITION p = unit->CoordHead();
                 Coord* c = unit->GetCoordAt(p);
-                CMapMgr* b = m_tileGrid;
+                CMapMgr* b = m_mapMgr;
                 i32 word = b->CellFlagsAt(c->m_x, c->m_y);
                 if (!(word & BRICKZ_CELL_OCCUPIED)) {
                     return true;
@@ -2541,7 +2541,7 @@ b32 CCompConAI::SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, i32 tileX, 
 
     i32 r = GetRandom(TM_UNITS_PER_PLAYER - 1);
     for (i32 scanned = 0; scanned < TM_UNITS_PER_PLAYER; scanned++) {
-        CGrunt* cand = m_triggerMgr->UnitAt(m_playerIndex, r);
+        CGrunt* cand = m_gruntMgr->UnitAt(m_playerIndex, r);
         if (cand != NULL) {
             if (IsGruntAtSavedScreenPos(cand) && cand->IsEntranceCommitted() != false
                 && cand->IsDeathAnimationStarted() == false && cand->IsBusy() == false
@@ -2567,7 +2567,7 @@ b32 CCompConAI::SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, i32 tileX, 
                         CPtrList list(10);
                         Coord oc;
                         cand->GetScreenTile(&oc);
-                        if (m_tileGrid->FindPathWithEndpointOverrides(
+                        if (m_mapMgr->FindPathWithEndpointOverrides(
                                 oc.m_x,
                                 oc.m_y,
                                 target.m_x,
@@ -2691,7 +2691,7 @@ b32 CCompConAI::GiveRandomResource(CGrunt* unit) {
         }
         if (mode == PICKUP_BRICK) {
 
-            CGrunt** units = m_triggerMgr->PlayerUnits(m_playerIndex);
+            CGrunt** units = m_gruntMgr->PlayerUnits(m_playerIndex);
             i32 brickCarriers = 0;
             for (i32 s = TM_UNITS_PER_PLAYER; s != 0; s--) {
                 CGrunt* u = *units;
@@ -2704,7 +2704,7 @@ b32 CCompConAI::GiveRandomResource(CGrunt* unit) {
                 return true;
             }
             for (i32 b = 0; b < TM_UNITS_PER_PLAYER; b++) {
-                CGrunt* u = m_triggerMgr->UnitAt(m_playerIndex, b);
+                CGrunt* u = m_gruntMgr->UnitAt(m_playerIndex, b);
                 if (u == NULL) {
                     continue;
                 }
@@ -2805,7 +2805,7 @@ b32 CCompConAI::RouteUnitTo(
     if (unit->GetScreenTileX() == goalCol && unit->GetScreenTileY() == goalRow) {
         return false;
     }
-    if (m_tileGrid->FindPathWithEndpointOverrides(
+    if (m_mapMgr->FindPathWithEndpointOverrides(
             screenX >> TILE_SHIFT_PX,
             sprite->m_screenY >> TILE_SHIFT_PX,
             goalCol,
@@ -2825,8 +2825,8 @@ b32 CCompConAI::RouteUnitTo(
     AdoptBattlezRoute(unit, list);
     Coord destination = *unit->GetTailCoord();
     SET_TILE_CENTER_PIXEL_PAIR(
-        unit->m_entrancePx.m_x,
-        unit->m_entrancePx.m_y,
+        unit->m_destinationPx.m_x,
+        unit->m_destinationPx.m_y,
         destination.m_x,
         destination.m_y
     )
@@ -2848,7 +2848,7 @@ b32 CCompConAI::RouteUnitToGoal(CGrunt* unit, Coord goal, i32 blockedMask, i32 p
         }
 
         Coord start = ScreenTile(unit);
-        if (m_tileGrid->FindPathWithEndpointOverrides(
+        if (m_mapMgr->FindPathWithEndpointOverrides(
                 start.m_x,
                 start.m_y,
                 goal.m_x,
@@ -2891,7 +2891,7 @@ b32 CCompConAI::PathCrossesSwitch(CGrunt* unit) {
     if (node == NULL) {
         return false;
     }
-    BrickzCell** rows = m_tileGrid->m_rows;
+    BrickzCell** rows = m_mapMgr->m_rows;
     while (node != NULL) {
         Coord* c = unit->GetNextCoord(node);
         i32 y = c->m_y;
@@ -2905,7 +2905,7 @@ b32 CCompConAI::PathCrossesSwitch(CGrunt* unit) {
 
 RVA(0x000305b0, 0x121)
 b32 CCompConAI::IsCoordOccupied(CGrunt* selfUnit, i32 qx, i32 qy) {
-    CGrunt** units = m_triggerMgr->PlayerUnits(m_playerIndex);
+    CGrunt** units = m_gruntMgr->PlayerUnits(m_playerIndex);
     i32 i = 0;
     for (;;) {
         CGrunt* unit = *units;
@@ -2913,7 +2913,7 @@ b32 CCompConAI::IsCoordOccupied(CGrunt* selfUnit, i32 qx, i32 qy) {
             if (!unit->CoordsEmpty()) {
                 POSITION node = unit->CoordHead();
                 if (node != NULL) {
-                    CMapMgr* board = m_tileGrid;
+                    CMapMgr* board = m_mapMgr;
                     for (;;) {
                         Coord cell = *unit->GetNextCoord(node);
                         i32 tile = board->CellFlagsAt(cell.m_x, cell.m_y);
@@ -2953,7 +2953,7 @@ b32 CCompConAI::AlertToIntruder(i32 intruderPlayer, i32 intruderUnit, i32, i32) 
     if (intruderPlayer == m_playerIndex) {
         return true;
     }
-    CGrunt* intruder = m_triggerMgr->UnitAt(intruderPlayer, intruderUnit);
+    CGrunt* intruder = m_gruntMgr->UnitAt(intruderPlayer, intruderUnit);
     if (intruder == NULL) {
         return false;
     }
@@ -2967,7 +2967,7 @@ b32 CCompConAI::AlertToIntruder(i32 intruderPlayer, i32 intruderUnit, i32, i32) 
     }
     Coord target(intruderPlayer, intruderUnit);
     for (i32 i = 0; i < TM_UNITS_PER_PLAYER; i++) {
-        CGrunt* unit = m_triggerMgr->UnitAt(m_playerIndex, i);
+        CGrunt* unit = m_gruntMgr->UnitAt(m_playerIndex, i);
         if (unit == NULL) {
             continue;
         }
@@ -3019,7 +3019,7 @@ b32 CCompConAI::AlertToIntruder(i32 intruderPlayer, i32 intruderUnit, i32, i32) 
 RVA(0x00030990, 0x11b)
 b32 CCompConAI::TryResurrectGruntAt(i32 tileX, i32 tileY) {
     i32 occupied = 0;
-    CGrunt** units = m_triggerMgr->PlayerUnits(m_playerIndex);
+    CGrunt** units = m_gruntMgr->PlayerUnits(m_playerIndex);
     for (i32 unitsRemaining = TM_UNITS_PER_PLAYER; unitsRemaining != 0; unitsRemaining--) {
         if (*units != NULL) {
             occupied++;
@@ -3029,7 +3029,7 @@ b32 CCompConAI::TryResurrectGruntAt(i32 tileX, i32 tileY) {
     if (occupied >= m_game->GetPlayer(m_playerIndex).GetMaxGruntz()) {
         return false;
     }
-    i32 unitIndex = m_triggerMgr->AddGrunt(
+    i32 unitIndex = m_gruntMgr->AddGrunt(
         m_playerIndex,
         (tileX << TILE_SHIFT_PX) + TILE_HALF_PX,
         (tileY << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -3084,7 +3084,7 @@ b32 CCompConAI::RouteToLinkedSwitch(CGrunt* unit, i32 col, i32 row) {
 
     CTileTriggerLogic* cell;
 
-    if (m_tileGrid->CellTypeAt(col, row) == TILEKIND_PYRAMID_LATCH_A) {
+    if (m_mapMgr->CellTypeAt(col, row) == TILEKIND_PYRAMID_LATCH_A) {
         cell = m_tileTriggers->m_latchedLeaf;
     } else {
         cell = m_tileTriggers->FindLogic(CellKey(col, row), TRIGID_ANY);
@@ -3146,7 +3146,7 @@ b32 CCompConAI::RouteToLinkedSwitch(CGrunt* unit, i32 col, i32 row) {
         flags |= BATTLEZ_ROUTE_TOOB_TRAVERSAL;
     }
     Coord start = ScreenTile(unit);
-    if (m_tileGrid->FindPathWithEndpointOverrides(
+    if (m_mapMgr->FindPathWithEndpointOverrides(
             start.m_x,
             start.m_y,
             bestX,
@@ -3202,7 +3202,7 @@ Coord CCompConAI::GetRandomWaypoint(CGrunt* unit, i32 targetPlayerIndex) {
             Coord waypoint = *static_cast<Coord*>(attackWaypoints->GetAt(waypointIndex));
             b32 available = true;
             for (i32 unitIndex = 0; unitIndex < TM_UNITS_PER_PLAYER; unitIndex++) {
-                CGrunt* other = m_triggerMgr->UnitAt(m_playerIndex, unitIndex);
+                CGrunt* other = m_gruntMgr->UnitAt(m_playerIndex, unitIndex);
                 if (other != NULL && !other->CoordsEmpty()) {
                     Coord otherGoal = *other->GetTailCoord();
                     if (otherGoal == waypoint) {

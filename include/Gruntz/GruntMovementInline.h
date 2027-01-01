@@ -14,12 +14,12 @@
 #include <stdlib.h>
 
 inline i32 IsGruntAtSavedScreenPos(CGrunt* grunt) {
-    return grunt->GetSpriteObject()->m_screenX == grunt->m_lastTilePx.m_x
-           && grunt->GetSpriteObject()->m_screenY == grunt->m_lastTilePx.m_y;
+    return grunt->GetSpriteObject()->m_screenX == grunt->m_tilePx.m_x
+           && grunt->GetSpriteObject()->m_screenY == grunt->m_tilePx.m_y;
 }
 
 inline void CGrunt::CancelToolAnimationEffects() {
-    m_triggerMgr->GruntUsingItem(
+    m_gruntMgr->GruntUsingItem(
         GetPlayerIndex(),
         GetUnitIndex(),
         m_toolTargetTile.m_x,
@@ -31,7 +31,7 @@ inline void CGrunt::CancelToolAnimationEffects() {
 
 inline void CGrunt::UnregisterFromBoard(i32 exitedLevel) {
     if (IsUnregisteredFromBoard() == false) {
-        m_triggerMgr->UnregisterUnit(GetPlayerIndex(), GetUnitIndex(), exitedLevel);
+        m_gruntMgr->UnregisterUnit(GetPlayerIndex(), GetUnitIndex(), exitedLevel);
     }
 }
 
@@ -56,7 +56,7 @@ inline void CGrunt::ResetToSeek() {
 
 inline void CGrunt::RepathToward(CGrunt* target) {
     if (static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
-        MoveTo(target->m_lastTilePx.m_x, target->m_lastTilePx.m_y, 0, m_arrivalFlags, 1, 0);
+        MoveTo(target->m_tilePx.m_x, target->m_tilePx.m_y, 0, m_blockedMask, 1, 0);
         ResetDwell();
     }
 }
@@ -74,7 +74,7 @@ inline void CGrunt::RepathToward(CGrunt* target) {
     do {                                                                                           \
         i32 gx = GetScreenTile().m_x - m_arrivalCell.m_x + GetScreenTile().m_x;                    \
         i32 gy = GetScreenTile().m_y - m_arrivalCell.m_y + GetScreenTile().m_y;                    \
-        MoveToTile(gx, gy, 0, m_arrivalFlags, 1, 0);                                               \
+        MoveToTile(gx, gy, 0, m_blockedMask, 1, 0);                                                \
     } while (0)
 
 inline Coord ScreenTile(Coord pos) {
@@ -113,7 +113,7 @@ inline i32 CGrunt::GetSquaredTileDistance(CGrunt* other) {
 
 inline void CGrunt::SetBusyAndDeselect() {
     m_busy = true;
-    m_triggerMgr->DeselectGrunt(GetPlayerIndex(), GetUnitIndex(), 1);
+    m_gruntMgr->DeselectGrunt(GetPlayerIndex(), GetUnitIndex(), 1);
 }
 
 #endif // GRUNTZ_GRUNTMOVEMENTINLINE_H

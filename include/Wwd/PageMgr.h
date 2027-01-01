@@ -35,7 +35,7 @@ public:
     virtual b32 Init(i32 w, i32 h, ColorDepth bpp, i32 flags);
 
     CFrontPage* GetFrontPage() {
-        return m_frontSurface;
+        return m_frontPage;
     }
 
     b32 LoadPageImageFile(char* path, DDrawPageKind page);
@@ -55,15 +55,15 @@ public:
     b32 CopyOverlayToBack();
 
     CVirtPage* GetBackPage() const {
-        return m_backBuffer;
+        return m_backPage;
     }
     CVirtPage* GetOverlayPage() const {
-        return m_overlayBuffer;
+        return m_overlayPage;
     }
 
-    CFrontPage* m_frontSurface;
-    CVirtPage* m_backBuffer;
-    CVirtPage* m_overlayBuffer;
+    CFrontPage* m_frontPage;
+    CVirtPage* m_backPage;
+    CVirtPage* m_overlayPage;
 };
 
 class CPage : public CWapObj {

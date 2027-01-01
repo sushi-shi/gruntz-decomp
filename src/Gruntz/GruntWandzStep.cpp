@@ -42,18 +42,17 @@
 
 RVA(0x000f8240, 0x5b9)
 b32 CGrunt::UpdateWandz() {
-    m_defenderPx = m_lastTilePx;
+    m_defenderPx = m_tilePx;
     if (IsAnimationAct("I")) {
         return true;
     }
 
     switch (m_aiState) {
         case AISTATE_SEEK: {
-            CGrunt* enemy = m_triggerMgr->GetClosestEnemyGrunt(this);
+            CGrunt* enemy = m_gruntMgr->GetClosestEnemyGrunt(this);
             if (rand() % 100 == 0 && m_health > 26 && enemy != NULL && m_stamina >= STAMINA_FULL
                 && GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
-                m_triggerMgr
-                    ->UseTool(m_playerIndex, m_unitIndex, m_lastTilePx.m_x, m_lastTilePx.m_y);
+                m_gruntMgr->UseTool(m_playerIndex, m_unitIndex, m_tilePx.m_x, m_tilePx.m_y);
                 break;
             }
             if (m_idleVariantActive == false && m_hasExtent != false
@@ -80,8 +79,8 @@ b32 CGrunt::UpdateWandz() {
         }
 
         case AISTATE_CHASE: {
-            CGrunt* target = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
-            CGrunt* nearest = m_triggerMgr->GetClosestEnemyGrunt(this);
+            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            CGrunt* nearest = m_gruntMgr->GetClosestEnemyGrunt(this);
             if (nearest == NULL || nearest == target) {
                 if (target == NULL || target->IsEntranceCommitted() == false
                     || !GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())) {
@@ -109,7 +108,7 @@ b32 CGrunt::UpdateWandz() {
                 m_aiState = AISTATE_CHASE;
                 break;
             }
-            CGrunt* target = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
             if (target != NULL && GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())
                 && target->IsEntranceCommitted() != false) {
                 if (m_attackWindupActive != false || m_stamina < STAMINA_FULL) {

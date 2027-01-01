@@ -609,8 +609,8 @@ b32 CGiantRockLogic::Destroy() {
 
 RVA(0x00112590, 0x166)
 b32 CCoveredPowerupLogic::Destroy(i32 tileKind) {
-    if (m_tileToken != 0) {
-        g_gameReg->ChangeTile(m_tileX, m_tileY, m_tileToken);
+    if (m_replacementTile != 0) {
+        g_gameReg->ChangeTile(m_tileX, m_tileY, m_replacementTile);
     } else {
         switch (tileKind) {
             case TILEKIND_COVERED_POWERUP: {
@@ -686,7 +686,7 @@ b32 CTileTriggerLogic::Start() {
 
 RVA(0x001128b0, 0x88)
 b32 CTileSecretTriggerLogic::Toggle() {
-    i32 oldTile = m_tileToken;
+    i32 oldTile = m_replacementTile;
     if (oldTile == 0) {
         g_gameReg->ReportError(IDX(IDS_DEFAULT_ERROR), IDX(TRIGSITE_SECRET_NO_TILE));
         return false;
@@ -694,7 +694,7 @@ b32 CTileSecretTriggerLogic::Toggle() {
     CPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
     i32 tile = plane->GetValue(m_tileX, m_tileY);
     g_gameReg->ChangeTile(m_tileX, m_tileY, oldTile);
-    m_tileToken = tile;
+    m_replacementTile = tile;
     return true;
 }
 
@@ -704,11 +704,11 @@ i32 CTileTriggerLogic::Update(unsigned long unusedFrameDelta) {
     if (elapsed > m_leadInSpan) {
         elapsed -= m_leadInSpan;
         if (elapsed > m_dutyOnSpan + m_dutyOffSpan) {
-            if (m_typeTag == TRIGID_TILE_TRIGGER_24) {
+            if (m_typeId == TRIGID_TILE_TRIGGER_24) {
                 Toggle();
                 return TIMED_SEQUENCE_DONE;
             }
-            if (m_typeTag != TRIGID_TIME_TRIGGER_23) {
+            if (m_typeId != TRIGID_TIME_TRIGGER_23) {
                 if (m_dutyOn == true) {
                     Toggle();
                 }
@@ -719,14 +719,14 @@ i32 CTileTriggerLogic::Update(unsigned long unusedFrameDelta) {
             if (m_dutyOn == false) {
                 Toggle();
                 m_dutyOn = true;
-                if (m_typeTag == TRIGID_TILE_TRIGGER_24) {
+                if (m_typeId == TRIGID_TILE_TRIGGER_24) {
                     return TIMED_SEQUENCE_DONE;
                 }
             }
         } else if (m_dutyOn == true) {
             Toggle();
             m_dutyOn = false;
-            if (m_typeTag != TRIGID_TIME_TRIGGER_23) {
+            if (m_typeId != TRIGID_TIME_TRIGGER_23) {
                 return TIMED_SEQUENCE_IDLE;
             }
         }
@@ -1322,7 +1322,7 @@ b32 CTileTriggerLogic::Save(CArchiver* s) {
     s->Write(&m_dutyOnSpan, sizeof(m_dutyOnSpan));
     s->Write(&m_leadInSpan, sizeof(m_leadInSpan));
     s->Write(&m_dutyOffSpan, sizeof(m_dutyOffSpan));
-    s->Write(&m_tileToken, sizeof(m_tileToken));
+    s->Write(&m_replacementTile, sizeof(m_replacementTile));
     s->Write(&m_dutyOn, sizeof(m_dutyOn));
     s->Write(&m_startClock, sizeof(m_startClock));
     for (i32 i = 0; i < TILE_TRIGGER_SWITCH_MAX; i++) {
@@ -1348,7 +1348,7 @@ b32 CTileTriggerLogic::Load(CArchiver* s) {
     s->Read(&m_dutyOnSpan, sizeof(m_dutyOnSpan));
     s->Read(&m_leadInSpan, sizeof(m_leadInSpan));
     s->Read(&m_dutyOffSpan, sizeof(m_dutyOffSpan));
-    s->Read(&m_tileToken, sizeof(m_tileToken));
+    s->Read(&m_replacementTile, sizeof(m_replacementTile));
     s->Read(&m_dutyOn, sizeof(m_dutyOn));
     s->Read(&m_startClock, sizeof(m_startClock));
     for (i32 i = 0; i < TILE_TRIGGER_SWITCH_MAX; i++) {

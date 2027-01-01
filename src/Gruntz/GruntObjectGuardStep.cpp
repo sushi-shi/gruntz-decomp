@@ -41,7 +41,7 @@
 
 RVA(0x000f1c70, 0x620)
 b32 CGrunt::UpdateObjectGuard() {
-    m_arrivalFlags |= IDX(CELL_FLAG_OBJECT);
+    m_blockedMask |= IDX(CELL_FLAG_OBJECT);
     b32 atTarget = false;
     FIND_NEAREST_ENEMY_AT_TARGET_WITH_FLAG(enemy, atTarget)
 
@@ -73,7 +73,7 @@ b32 CGrunt::UpdateObjectGuard() {
 
     switch (m_aiState) {
         case AISTATE_SEEK: {
-            CGrunt* nearest = m_triggerMgr->GetClosestEnemyGrunt(this);
+            CGrunt* nearest = m_gruntMgr->GetClosestEnemyGrunt(this);
             if (nearest != NULL && m_inCombat == false && m_stamina >= STAMINA_FULL
                 && IsGruntAtSavedScreenPos(nearest)
                 && IsPtInToolAA(
@@ -85,11 +85,11 @@ b32 CGrunt::UpdateObjectGuard() {
             }
             if (m_inCombat == false && TilePx() == DestinationPx()) {
                 Coord guarded = ScreenTile(m_defenderPx);
-                Coord tile = ScreenTile(m_lastTilePx);
+                Coord tile = ScreenTile(m_tilePx);
                 if (tile.m_x < guarded.m_x && tile.m_y < guarded.m_y) {
                     MoveTo(
-                        m_lastTilePx.m_x + 2 * TILE_SIZE_PX,
-                        m_lastTilePx.m_y,
+                        m_tilePx.m_x + 2 * TILE_SIZE_PX,
+                        m_tilePx.m_y,
                         0,
                         GetBlockedMask(),
                         1,
@@ -97,8 +97,8 @@ b32 CGrunt::UpdateObjectGuard() {
                     );
                 } else if (tile.m_x < guarded.m_x && tile.m_y > guarded.m_y) {
                     MoveTo(
-                        m_lastTilePx.m_x,
-                        m_lastTilePx.m_y - 2 * TILE_SIZE_PX,
+                        m_tilePx.m_x,
+                        m_tilePx.m_y - 2 * TILE_SIZE_PX,
                         0,
                         GetBlockedMask(),
                         1,
@@ -106,8 +106,8 @@ b32 CGrunt::UpdateObjectGuard() {
                     );
                 } else if (tile.m_x > guarded.m_x && tile.m_y < guarded.m_y) {
                     MoveTo(
-                        m_lastTilePx.m_x,
-                        m_lastTilePx.m_y + 2 * TILE_SIZE_PX,
+                        m_tilePx.m_x,
+                        m_tilePx.m_y + 2 * TILE_SIZE_PX,
                         0,
                         GetBlockedMask(),
                         1,
@@ -115,8 +115,8 @@ b32 CGrunt::UpdateObjectGuard() {
                     );
                 } else if (tile.m_x > guarded.m_x && tile.m_y > guarded.m_y) {
                     MoveTo(
-                        m_lastTilePx.m_x - 2 * TILE_SIZE_PX,
-                        m_lastTilePx.m_y,
+                        m_tilePx.m_x - 2 * TILE_SIZE_PX,
+                        m_tilePx.m_y,
                         0,
                         GetBlockedMask(),
                         1,
@@ -130,22 +130,15 @@ b32 CGrunt::UpdateObjectGuard() {
         }
 
         case AISTATE_CHASE: {
-            CGrunt* target = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
-            CGrunt* nearest = m_triggerMgr->GetClosestEnemyGrunt(this);
+            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            CGrunt* nearest = m_gruntMgr->GetClosestEnemyGrunt(this);
             if (nearest == NULL || nearest == target) {
                 if (target == NULL || target->IsEntranceCommitted() == false
                     || !GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())
                     || !GruntInRadius(m_arrivalCell.m_x, m_arrivalCell.m_y)) {
                     m_aiState = AISTATE_RETURN;
                 } else {
-                    MoveTo(
-                        target->m_lastTilePx.m_x,
-                        target->m_lastTilePx.m_y,
-                        0,
-                        GetBlockedMask(),
-                        1,
-                        0
-                    );
+                    MoveTo(target->m_tilePx.m_x, target->m_tilePx.m_y, 0, GetBlockedMask(), 1, 0);
                     if (m_inCombat == false && m_stamina >= STAMINA_FULL
                         && IsPtInToolAA(
                             target->GetSpriteObject()->m_screenX,
@@ -174,7 +167,7 @@ b32 CGrunt::UpdateObjectGuard() {
                 m_aiState = AISTATE_SEEK;
                 break;
             }
-            CGrunt* nearest = m_triggerMgr->GetClosestEnemyGrunt(this);
+            CGrunt* nearest = m_gruntMgr->GetClosestEnemyGrunt(this);
             if (nearest != NULL) {
                 if (m_inCombat == false && m_stamina >= STAMINA_FULL
                     && IsGruntAtSavedScreenPos(nearest)

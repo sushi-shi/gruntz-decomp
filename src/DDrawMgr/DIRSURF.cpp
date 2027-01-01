@@ -31,12 +31,12 @@
 // Retail value of __FILE__ here; the line arguments are its __LINE__ values.
 #define DIRSURF_FILE "C:\\Proj\\DDrawMgr\\DIRSURF.CPP"
 
-RVA_DYNINIT(0x0013e060, 0xa, g_imageCache)
-RVA_DYNINIT(0x0013e070, 0xa, g_imageCache)
-RVA_DYNINIT(0x0013e080, 0xe, g_imageCache)
-RVA_DYNINIT(0x0013e090, 0xa, g_imageCache)
+RVA_DYNINIT(0x0013e060, 0xa, g_enumSurfaceArray)
+RVA_DYNINIT(0x0013e070, 0xa, g_enumSurfaceArray)
+RVA_DYNINIT(0x0013e080, 0xe, g_enumSurfaceArray)
+RVA_DYNINIT(0x0013e090, 0xa, g_enumSurfaceArray)
 DATA(0x00253c88)
-CPtrArray g_imageCache;
+CPtrArray g_enumSurfaceArray;
 
 DATA(0x00253ca0)
 u16 g_BlendGreen[BLEND_LEVEL_COUNT][BLEND_CHANNEL_VALUE_COUNT][BLEND_CHANNEL_VALUE_COUNT];
@@ -46,7 +46,7 @@ DATA(0x00273ca0)
 u16 g_BlendRed[BLEND_LEVEL_COUNT][BLEND_CHANNEL_VALUE_COUNT][BLEND_CHANNEL_VALUE_COUNT];
 
 DATA(0x00283ca0)
-u16 g_lut16[256];
+u16 g_pal16[256];
 DATA(0x00283ea0)
 i32 g_dwLeftShiftR;
 DATA(0x00283ea4)
@@ -64,7 +64,7 @@ i32 g_dwRightShiftB;
 RVA(0x0013e0a0, 0x27)
 b32 CDirectDrawSurface::Init(CDirectDrawMgr* manager, const DDSURFACEDESC* desc) {
     if (desc != NULL) {
-        memcpy(&m_apiDesc, desc, sizeof(m_apiDesc));
+        memcpy(&m_ddsd, desc, sizeof(m_ddsd));
     }
     return CreateSurface(manager);
 }
@@ -77,16 +77,16 @@ b32 CDirectDrawSurface::Init(
     ColorDepth bitDepth,
     i32 caps
 ) {
-    memset(&m_apiDesc, 0, sizeof(m_apiDesc));
-    m_apiDesc.ddsCaps.dwCaps = caps;
-    m_apiDesc.dwWidth = width;
-    m_apiDesc.dwHeight = height;
-    m_apiDesc.dwSize = sizeof(DDSURFACEDESC);
-    m_apiDesc.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH;
+    memset(&m_ddsd, 0, sizeof(m_ddsd));
+    m_ddsd.ddsCaps.dwCaps = caps;
+    m_ddsd.dwWidth = width;
+    m_ddsd.dwHeight = height;
+    m_ddsd.dwSize = sizeof(DDSURFACEDESC);
+    m_ddsd.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH;
     if (bitDepth != BPP_UNSET && bitDepth != manager->m_displayColorDepth) {
-        m_apiDesc.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH | DDSD_PIXELFORMAT;
-        m_apiDesc.ddpfPixelFormat.dwSize = sizeof(DDPIXELFORMAT);
-        m_apiDesc.ddpfPixelFormat.dwRGBBitCount = bitDepth;
+        m_ddsd.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH | DDSD_PIXELFORMAT;
+        m_ddsd.ddpfPixelFormat.dwSize = sizeof(DDPIXELFORMAT);
+        m_ddsd.ddpfPixelFormat.dwRGBBitCount = bitDepth;
     }
     return CreateSurface(manager);
 }
@@ -94,32 +94,32 @@ b32 CDirectDrawSurface::Init(
 RVA(0x0013e140, 0x1a0)
 b32 CDirectDrawSurface::Init(IDirectDrawSurface* surface) {
     m_ddSurface = surface;
-    memset(&m_apiDesc, 0, sizeof(m_apiDesc));
-    m_apiDesc.dwSize = sizeof(DDSURFACEDESC);
-    HRESULT hr = m_ddSurface->GetSurfaceDesc(&m_apiDesc);
+    memset(&m_ddsd, 0, sizeof(m_ddsd));
+    m_ddsd.dwSize = sizeof(DDSURFACEDESC);
+    HRESULT hr = m_ddSurface->GetSurfaceDesc(&m_ddsd);
     if (hr != DD_OK) {
         CDirectDrawMgr::ReportError(DIRSURF_FILE, 126, hr);
     }
 
-    ColorDepth bits = static_cast<ColorDepth>(m_apiDesc.ddpfPixelFormat.dwRGBBitCount);
+    ColorDepth bits = static_cast<ColorDepth>(m_ddsd.ddpfPixelFormat.dwRGBBitCount);
     m_hasColorKey = false;
     m_bitDepth = bits;
 
     switch (bits) {
         case BPP_PALETTED_8:
-            m_bytesPerRow = m_apiDesc.dwWidth;
+            m_bytesPerRow = m_ddsd.dwWidth;
             break;
         case BPP_RGB_16:
-            m_bytesPerRow = m_apiDesc.dwWidth * PIXEL16_BYTES_PER_PIXEL;
+            m_bytesPerRow = m_ddsd.dwWidth * PIXEL16_BYTES_PER_PIXEL;
             break;
         case BPP_RGB_24:
-            m_bytesPerRow = m_apiDesc.dwWidth * PIXEL24_BYTES_PER_PIXEL;
+            m_bytesPerRow = m_ddsd.dwWidth * PIXEL24_BYTES_PER_PIXEL;
             break;
         case BPP_RGB_32:
-            m_bytesPerRow = m_apiDesc.dwWidth * PIXEL32_BYTES_PER_PIXEL;
+            m_bytesPerRow = m_ddsd.dwWidth * PIXEL32_BYTES_PER_PIXEL;
             break;
         default:
-            m_bytesPerRow = m_apiDesc.dwWidth;
+            m_bytesPerRow = m_ddsd.dwWidth;
             break;
     }
 
@@ -141,13 +141,13 @@ b32 CDirectDrawSurface::Init(IDirectDrawSurface* surface) {
             break;
     }
 
-    m_pixelsPerRow = static_cast<u32>(m_apiDesc.lPitch) / static_cast<u32>(m_bytesPerPixel);
+    m_pixelsPerRow = static_cast<u32>(m_ddsd.lPitch) / static_cast<u32>(m_bytesPerPixel);
     m_fullRect.left = 0;
     m_fullRect.top = 0;
-    m_fullRect.right = m_apiDesc.dwWidth;
-    m_fullRect.bottom = m_apiDesc.dwHeight;
-    m_imageBytes = m_apiDesc.dwHeight * m_bytesPerRow;
-    m_dontOwn |= 1;
+    m_fullRect.right = m_ddsd.dwWidth;
+    m_fullRect.bottom = m_ddsd.dwHeight;
+    m_imageBytes = m_ddsd.dwHeight * m_bytesPerRow;
+    m_flags |= 1;
     return true;
 }
 
@@ -157,43 +157,43 @@ b32 CDirectDrawSurface::CreateSurface(CDirectDrawMgr* manager) {
         return false;
     }
 
-    HRESULT hr = manager->GetDirectDraw()->CreateSurface(&m_apiDesc, &m_ddSurfaceBack, NULL);
+    HRESULT hr = manager->GetDirectDraw()->CreateSurface(&m_ddsd, &m_ddSurface1, NULL);
     if (hr != DD_OK) {
         CDirectDrawMgr::ReportError(DIRSURF_FILE, 213, hr);
         return false;
     }
 
-    hr = m_ddSurfaceBack->QueryInterface(IID_IDirectDrawSurface3, PtrOut(&m_ddSurface));
+    hr = m_ddSurface1->QueryInterface(IID_IDirectDrawSurface3, PtrOut(&m_ddSurface));
     if (hr != DD_OK) {
         CDirectDrawMgr::ReportError(NULL, 0, hr);
         return false;
     }
 
-    memset(&m_apiDesc, 0, sizeof(m_apiDesc));
-    m_apiDesc.dwSize = sizeof(DDSURFACEDESC);
-    hr = m_ddSurface->GetSurfaceDesc(&m_apiDesc);
+    memset(&m_ddsd, 0, sizeof(m_ddsd));
+    m_ddsd.dwSize = sizeof(DDSURFACEDESC);
+    hr = m_ddSurface->GetSurfaceDesc(&m_ddsd);
     if (hr != DD_OK) {
         CDirectDrawMgr::ReportError(DIRSURF_FILE, 235, hr);
     }
 
-    ColorDepth bits = static_cast<ColorDepth>(m_apiDesc.ddpfPixelFormat.dwRGBBitCount);
+    ColorDepth bits = static_cast<ColorDepth>(m_ddsd.ddpfPixelFormat.dwRGBBitCount);
     m_hasColorKey = false;
     m_bitDepth = bits;
     switch (bits) {
         case BPP_PALETTED_8:
-            m_bytesPerRow = m_apiDesc.dwWidth;
+            m_bytesPerRow = m_ddsd.dwWidth;
             break;
         case BPP_RGB_16:
-            m_bytesPerRow = m_apiDesc.dwWidth * PIXEL16_BYTES_PER_PIXEL;
+            m_bytesPerRow = m_ddsd.dwWidth * PIXEL16_BYTES_PER_PIXEL;
             break;
         case BPP_RGB_24:
-            m_bytesPerRow = m_apiDesc.dwWidth * PIXEL24_BYTES_PER_PIXEL;
+            m_bytesPerRow = m_ddsd.dwWidth * PIXEL24_BYTES_PER_PIXEL;
             break;
         case BPP_RGB_32:
-            m_bytesPerRow = m_apiDesc.dwWidth * PIXEL32_BYTES_PER_PIXEL;
+            m_bytesPerRow = m_ddsd.dwWidth * PIXEL32_BYTES_PER_PIXEL;
             break;
         default:
-            m_bytesPerRow = m_apiDesc.dwWidth;
+            m_bytesPerRow = m_ddsd.dwWidth;
             break;
     }
 
@@ -215,33 +215,33 @@ b32 CDirectDrawSurface::CreateSurface(CDirectDrawMgr* manager) {
             break;
     }
 
-    m_pixelsPerRow = static_cast<u32>(m_apiDesc.lPitch) / static_cast<u32>(m_bytesPerPixel);
+    m_pixelsPerRow = static_cast<u32>(m_ddsd.lPitch) / static_cast<u32>(m_bytesPerPixel);
     m_fullRect.left = 0;
     m_fullRect.top = 0;
-    m_fullRect.right = m_apiDesc.dwWidth;
-    m_fullRect.bottom = m_apiDesc.dwHeight;
-    m_imageBytes = m_apiDesc.dwHeight * m_bytesPerRow;
+    m_fullRect.right = m_ddsd.dwWidth;
+    m_fullRect.bottom = m_ddsd.dwHeight;
+    m_imageBytes = m_ddsd.dwHeight * m_bytesPerRow;
     return true;
 }
 
 RVA(0x0013e4d0, 0x7e)
 void CDirectDrawSurface::Term() {
-    for (u32 i = 0; i < static_cast<u32>(m_elements.GetSize()); i++) {
-        CDirectDrawSurface* e = static_cast<CDirectDrawSurface*>(m_elements[i]);
+    for (u32 i = 0; i < static_cast<u32>(m_attachedSurfaces.GetSize()); i++) {
+        CDirectDrawSurface* e = static_cast<CDirectDrawSurface*>(m_attachedSurfaces[i]);
         delete e;
     }
-    m_elements.RemoveAll();
+    m_attachedSurfaces.RemoveAll();
     if (m_ddSurface != NULL) {
-        if ((m_dontOwn & 1) == 0) {
+        if ((m_flags & 1) == 0) {
             m_ddSurface->Release();
         }
         m_ddSurface = NULL;
     }
-    if (m_ddSurfaceBack != NULL) {
-        if ((m_dontOwn & 1) == 0) {
-            m_ddSurfaceBack->Release();
+    if (m_ddSurface1 != NULL) {
+        if ((m_flags & 1) == 0) {
+            m_ddSurface1->Release();
         }
-        m_ddSurfaceBack = NULL;
+        m_ddSurface1 = NULL;
     }
     m_restoreCallback = NULL;
 }
@@ -310,17 +310,17 @@ b32 CDirectDrawSurface::SetPalette(CDDPalette* palette, i32 unused) {
 
 RVA(0x0013e6d0, 0x88)
 void* CDirectDrawSurface::Lock(RECT* rect) {
-    HRESULT hr = m_ddSurface->Lock(rect, &m_apiDesc, DDLOCK_WAIT, NULL);
+    HRESULT hr = m_ddSurface->Lock(rect, &m_ddsd, DDLOCK_WAIT, NULL);
     if (hr == DD_OK) {
-        return m_apiDesc.lpSurface;
+        return m_ddsd.lpSurface;
     }
     if (hr == DDERR_SURFACELOST) {
         if (!RestoreSurface()) {
             return NULL;
         }
-        hr = m_ddSurface->Lock(NULL, &m_apiDesc, DDLOCK_WAIT, NULL);
+        hr = m_ddSurface->Lock(NULL, &m_ddsd, DDLOCK_WAIT, NULL);
         if (hr == DD_OK) {
-            return m_apiDesc.lpSurface;
+            return m_ddsd.lpSurface;
         }
         CDirectDrawMgr::ReportError(DIRSURF_FILE, 515, hr);
         return NULL;
@@ -387,20 +387,20 @@ i32 CDirectDrawSurface::Flip(CDirectDrawSurface* target) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0013e8f0, 0xb0)
 void CDirectDrawSurface::EnumAttachedSurfaces() {
-    for (u32 i = 0; i < static_cast<u32>(m_elements.GetSize()); i++) {
-        CDirectDrawSurface* item = static_cast<CDirectDrawSurface*>(g_imageCache[i]);
+    for (u32 i = 0; i < static_cast<u32>(m_attachedSurfaces.GetSize()); i++) {
+        CDirectDrawSurface* item = static_cast<CDirectDrawSurface*>(g_enumSurfaceArray[i]);
         delete item;
     }
-    m_elements.RemoveAll();
-    g_imageCache.RemoveAll();
+    m_attachedSurfaces.RemoveAll();
+    g_enumSurfaceArray.RemoveAll();
     HRESULT hr = m_ddSurface->EnumAttachedSurfaces(NULL, &EnumAttachedSurfacesCallback);
     if (hr != DD_OK) {
         CDirectDrawMgr::ReportError(DIRSURF_FILE, 733, hr);
     }
-    for (u32 j = 0; j < static_cast<u32>(g_imageCache.GetSize()); j++) {
-        m_elements.Add(g_imageCache[j]);
+    for (u32 j = 0; j < static_cast<u32>(g_enumSurfaceArray.GetSize()); j++) {
+        m_attachedSurfaces.Add(g_enumSurfaceArray[j]);
     }
-    g_imageCache.RemoveAll();
+    g_enumSurfaceArray.RemoveAll();
 }
 
 RVA(0x0013e9a0, 0xcc)
@@ -414,7 +414,7 @@ EnumAttachedSurfacesCallback(IDirectDrawSurface* surf, DDSURFACEDESC* desc, void
         if (!item->Init(payload)) {
             delete item;
         } else {
-            g_imageCache.Add(item);
+            g_enumSurfaceArray.Add(item);
         }
     }
     return DDENUMRET_OK;
@@ -424,8 +424,8 @@ EnumAttachedSurfacesCallback(IDirectDrawSurface* surf, DDSURFACEDESC* desc, void
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0013ea70, 0x21)
 CDirectDrawSurface* CDirectDrawSurface::GetAttachedSurface(i32 i) {
-    if (i >= 0 && i < m_elements.GetSize()) {
-        return static_cast<CDirectDrawSurface*>(m_elements.GetAt(i));
+    if (i >= 0 && i < m_attachedSurfaces.GetSize()) {
+        return static_cast<CDirectDrawSurface*>(m_attachedSurfaces.GetAt(i));
     }
     return NULL;
 }
@@ -531,7 +531,7 @@ b32 CDirectDrawSurface::BlitDirect(u8* src, RasterRowOrder rowOrder) {
     }
     if (rowOrder == RASTER_ROWS_BOTTOM_UP) {
         for (i32 row = GetHeight() - 1; row >= 0; row--) {
-            u8* dst = locked + row * m_apiDesc.lPitch;
+            u8* dst = locked + row * m_ddsd.lPitch;
             u8* sp = src;
             i32 i = m_bytesPerRow;
             while (i-- > 0) {
@@ -541,7 +541,7 @@ b32 CDirectDrawSurface::BlitDirect(u8* src, RasterRowOrder rowOrder) {
         }
     } else {
         for (i32 row = 0; row < GetHeight(); row++) {
-            u8* dst = locked + row * m_apiDesc.lPitch;
+            u8* dst = locked + row * m_ddsd.lPitch;
             u8* sp = src;
             i32 i = m_bytesPerRow;
             while (i-- > 0) {
@@ -670,10 +670,10 @@ b32 CDirectDrawSurface::ShadeBlt(RECT* dstRect, CDirectDrawSurface* src, RECT* s
 
     u16* dstPix = static_cast<u16*>(Lock(NULL));
     u16* srcPix = static_cast<u16*>(src->Lock(NULL));
-    dstPix += dr.top * (m_apiDesc.lPitch / 2) + dr.left;
-    srcPix += sr.top * (src->m_apiDesc.lPitch / 2) + sr.left;
-    i32 dstStep = m_apiDesc.lPitch / 2 - (dr.right - dr.left);
-    i32 srcStep = src->m_apiDesc.lPitch / 2 - (sr.right - sr.left);
+    dstPix += dr.top * (m_ddsd.lPitch / 2) + dr.left;
+    srcPix += sr.top * (src->m_ddsd.lPitch / 2) + sr.left;
+    i32 dstStep = m_ddsd.lPitch / 2 - (dr.right - dr.left);
+    i32 srcStep = src->m_ddsd.lPitch / 2 - (sr.right - sr.left);
     i32 height = dr.bottom - dr.top;
     i32 width = dr.right - dr.left;
     u16 red, green, blue;
@@ -745,12 +745,12 @@ b32 CDirectDrawSurface::ShadeRect(i32 pct, RECT* clip) {
         }
         CopyRect(&rc, clip);
     } else {
-        rc = CRect(0, 0, m_apiDesc.dwWidth, m_apiDesc.dwHeight);
+        rc = CRect(0, 0, m_ddsd.dwWidth, m_ddsd.dwHeight);
     }
     pct = pct * BLEND_LEVEL_COUNT / 100;
     u16* pixel = static_cast<u16*>(Lock(NULL));
-    pixel += rc.top * (m_apiDesc.lPitch / 2) + rc.left;
-    i32 rowStep = m_apiDesc.lPitch / 2 - (rc.right - rc.left);
+    pixel += rc.top * (m_ddsd.lPitch / 2) + rc.left;
+    i32 rowStep = m_ddsd.lPitch / 2 - (rc.right - rc.left);
     i32 height = rc.bottom - rc.top;
     i32 width = rc.right - rc.left;
     u16 red, green, blue;
@@ -866,10 +866,10 @@ void CDirectDrawSurface::Tile(CDirectDrawSurface* src, b32 useColorKey) {
             if (x + src->GetWidth() >= GetWidth() || y + src->GetHeight() >= GetHeight()) {
                 rect.left = 0;
                 rect.top = 0;
-                i32 w = m_apiDesc.dwWidth - x;
+                i32 w = m_ddsd.dwWidth - x;
                 w = min(w, src->GetWidth());
                 rect.right = w;
-                i32 h = m_apiDesc.dwHeight - y;
+                i32 h = m_ddsd.dwHeight - y;
                 h = min(h, src->GetHeight());
                 rect.bottom = h;
                 pRect = &rect;
@@ -938,7 +938,7 @@ b32 CDirectDrawSurface::Blit168(u8* srcv, PALETTEENTRY* pal, RasterRowOrder rowO
     }
 
     for (i32 i = 0; i < PALETTE_ENTRY_COUNT; i++) {
-        g_lut16[i] = PackPalEntry16(pal[i].peRed, pal[i].peGreen, pal[i].peBlue);
+        g_pal16[i] = PackPalEntry16(pal[i].peRed, pal[i].peGreen, pal[i].peBlue);
     }
     u8* locked = static_cast<u8*>(Lock(NULL));
     if (locked == NULL) {
@@ -946,17 +946,17 @@ b32 CDirectDrawSurface::Blit168(u8* srcv, PALETTEENTRY* pal, RasterRowOrder rowO
     }
     if (rowOrder == RASTER_ROWS_BOTTOM_UP) {
         for (i32 row = GetHeight() - 1; row >= 0; row--) {
-            u16* dst = Row16(locked, row, m_apiDesc.lPitch);
+            u16* dst = Row16(locked, row, m_ddsd.lPitch);
             for (i32 col = 0; col < GetWidth(); col++) {
-                *dst++ = g_lut16[*srcv];
+                *dst++ = g_pal16[*srcv];
                 srcv++;
             }
         }
     } else {
         for (i32 row = 0; row < GetHeight(); row++) {
-            u16* dst = Row16(locked, row, m_apiDesc.lPitch);
+            u16* dst = Row16(locked, row, m_ddsd.lPitch);
             for (i32 col = 0; col < GetWidth(); col++) {
-                *dst++ = g_lut16[*srcv];
+                *dst++ = g_pal16[*srcv];
                 srcv++;
             }
         }
@@ -973,7 +973,7 @@ b32 CDirectDrawSurface::Blit1624(u8* srcv, RasterRowOrder rowOrder) {
     }
     if (rowOrder == RASTER_ROWS_BOTTOM_UP) {
         for (i32 row = GetHeight() - 1; row >= 0; row--) {
-            u16* dst = Row16(locked, row, m_apiDesc.lPitch);
+            u16* dst = Row16(locked, row, m_ddsd.lPitch);
             for (i32 col = 0; col < GetWidth(); col++) {
                 u8 b = *srcv++;
                 u8 g = *srcv++;
@@ -983,7 +983,7 @@ b32 CDirectDrawSurface::Blit1624(u8* srcv, RasterRowOrder rowOrder) {
         }
     } else {
         for (i32 row = 0; row < GetHeight(); row++) {
-            u16* dst = Row16(locked, row, m_apiDesc.lPitch);
+            u16* dst = Row16(locked, row, m_ddsd.lPitch);
             for (i32 col = 0; col < GetWidth(); col++) {
                 u8 r = *srcv++;
                 u8 g = *srcv++;
@@ -1007,7 +1007,7 @@ b32 CDirectDrawSurface::Blit248(u8* srcv, PALETTEENTRY* pal, RasterRowOrder rowO
     }
     if (rowOrder == RASTER_ROWS_BOTTOM_UP) {
         for (i32 row = GetHeight() - 1; row >= 0; row--) {
-            u8* dst = locked + row * m_apiDesc.lPitch;
+            u8* dst = locked + row * m_ddsd.lPitch;
             for (i32 col = 0; col < GetWidth(); col++) {
                 u8 idx = *srcv++;
                 *dst++ = pal[idx].peBlue;
@@ -1017,7 +1017,7 @@ b32 CDirectDrawSurface::Blit248(u8* srcv, PALETTEENTRY* pal, RasterRowOrder rowO
         }
     } else {
         for (i32 row = 0; row < GetHeight(); row++) {
-            u8* dst = locked + row * m_apiDesc.lPitch;
+            u8* dst = locked + row * m_ddsd.lPitch;
             for (i32 col = 0; col < GetWidth(); col++) {
                 u8 idx = *srcv++;
                 *dst++ = pal[idx].peBlue;
@@ -1041,7 +1041,7 @@ b32 CDirectDrawSurface::Blit2416(u8* srcv, RasterRowOrder rowOrder) {
     u16* src = source.m_words;
     if (rowOrder == RASTER_ROWS_BOTTOM_UP) {
         for (i32 row = GetHeight() - 1; row >= 0; row--) {
-            u16* dst = Row16(locked, row, m_apiDesc.lPitch);
+            u16* dst = Row16(locked, row, m_ddsd.lPitch);
             for (i32 col = 0; col < GetWidth(); col++) {
                 u16 px = *src++;
                 u8 r;
@@ -1055,7 +1055,7 @@ b32 CDirectDrawSurface::Blit2416(u8* srcv, RasterRowOrder rowOrder) {
         }
     } else {
         for (i32 row = 0; row < GetHeight(); row++) {
-            u16* dst = Row16(locked, row, m_apiDesc.lPitch);
+            u16* dst = Row16(locked, row, m_ddsd.lPitch);
             for (i32 col = 0; col < GetWidth(); col++) {
                 u16 px = *src++;
                 u8 r;
@@ -1083,7 +1083,7 @@ b32 CDirectDrawSurface::Blit824(u8* srcv, PALETTEENTRY* pal, RasterRowOrder rowO
     }
     if (rowOrder == RASTER_ROWS_BOTTOM_UP) {
         for (i32 row = GetHeight() - 1; row >= 0; row--) {
-            u8* dst = locked + row * m_apiDesc.lPitch;
+            u8* dst = locked + row * m_ddsd.lPitch;
             for (i32 col = 0; col < GetWidth(); col++) {
                 u8 blue = *srcv++;
                 u8 green = *srcv++;
@@ -1093,7 +1093,7 @@ b32 CDirectDrawSurface::Blit824(u8* srcv, PALETTEENTRY* pal, RasterRowOrder rowO
         }
     } else {
         for (i32 row = 0; row < GetHeight(); row++) {
-            u8* dst = locked + row * m_apiDesc.lPitch;
+            u8* dst = locked + row * m_ddsd.lPitch;
             for (i32 col = 0; col < GetWidth(); col++) {
                 u8 blue = *srcv++;
                 u8 green = *srcv++;
@@ -1123,7 +1123,7 @@ b32 CDirectDrawSurface::Blit816(u8* srcv, PALETTEENTRY* pal, RasterRowOrder rowO
     u8 blue;
     if (rowOrder == RASTER_ROWS_BOTTOM_UP) {
         for (i32 row = GetHeight() - 1; row >= 0; row--) {
-            u8* dst = locked + row * m_apiDesc.lPitch;
+            u8* dst = locked + row * m_ddsd.lPitch;
             for (i32 col = 0; col < GetWidth(); col++) {
                 u16 px = *src++;
                 UnpackPixel16(px, red, green, blue);
@@ -1132,7 +1132,7 @@ b32 CDirectDrawSurface::Blit816(u8* srcv, PALETTEENTRY* pal, RasterRowOrder rowO
         }
     } else {
         for (i32 row = 0; row < GetHeight(); row++) {
-            u8* dst = locked + row * m_apiDesc.lPitch;
+            u8* dst = locked + row * m_ddsd.lPitch;
             for (i32 col = 0; col < GetWidth(); col++) {
                 u16 px = *src++;
                 UnpackPixel16(px, red, green, blue);
@@ -1148,9 +1148,9 @@ b32 CDirectDrawSurface::Blit816(u8* srcv, PALETTEENTRY* pal, RasterRowOrder rowO
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00140770, 0x326)
 void CDirectDrawSurface::DumpSurfaceInfo(b32 detailed) {
-    memset(&m_apiDesc, 0, sizeof(m_apiDesc));
-    m_apiDesc.dwSize = sizeof(DDSURFACEDESC);
-    LPDDSURFACEDESC desc = &m_apiDesc;
+    memset(&m_ddsd, 0, sizeof(m_ddsd));
+    m_ddsd.dwSize = sizeof(DDSURFACEDESC);
+    LPDDSURFACEDESC desc = &m_ddsd;
     m_ddSurface->GetSurfaceDesc(desc);
     if (desc == NULL) {
         return;
@@ -1180,10 +1180,10 @@ void CDirectDrawSurface::DumpSurfaceInfo(b32 detailed) {
         }
         DDrawLogLine(
             "Surface: width = %i, height = %i, depth = %i, pitch = %i\n",
-            m_apiDesc.dwWidth,
-            m_apiDesc.dwHeight,
+            m_ddsd.dwWidth,
+            m_ddsd.dwHeight,
             IDX(depth),
-            m_apiDesc.lPitch
+            m_ddsd.lPitch
         );
         return;
     }
@@ -1214,10 +1214,10 @@ void CDirectDrawSurface::DumpSurfaceInfo(b32 detailed) {
     DDrawLogLine("Surface Information for surface pointer %p:\n", this);
     DDrawLogLine(
         "width = %i, height = %i, depth = %i, pitch = %i\n",
-        m_apiDesc.dwWidth,
-        m_apiDesc.dwHeight,
+        m_ddsd.dwWidth,
+        m_ddsd.dwHeight,
         IDX(depth),
-        m_apiDesc.lPitch
+        m_ddsd.lPitch
     );
     if (depth == BPP_RGB_16) {
         DDrawLogLine(

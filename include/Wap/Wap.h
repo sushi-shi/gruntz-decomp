@@ -70,7 +70,7 @@ public:
     virtual void Term();
 
     CPageMgr* const& GetPageMgr() const {
-        return m_displayBuffers;
+        return m_pageMgr;
     }
 
     class CWorldMgr* GetLevel() const {
@@ -78,11 +78,11 @@ public:
     }
 
     CDynamicMgr* GetDynamicMgr() {
-        return m_childGroup;
+        return m_dynamicMgr;
     }
 
     CDirectDrawMgr* GetDirectDrawMgr() {
-        return m_deviceManager;
+        return m_directDrawMgr;
     }
 
     SoundStream* GetSoundStream() {
@@ -90,7 +90,7 @@ public:
     }
 
     CSoundMgr* GetSoundMgr() {
-        return m_soundRegistry;
+        return m_soundMgr;
     }
 
     CImageSetMgr* GetImageRegistry() {
@@ -98,11 +98,11 @@ public:
     }
 
     CLogicMgr* GetLogicMgr() {
-        return m_logicRegistry;
+        return m_logicMgr;
     }
 
     CAniMgr* GetAniMgr() {
-        return m_animRegistry;
+        return m_aniMgr;
     }
 
     void ShutdownSound();
@@ -143,21 +143,21 @@ public:
         i32 unused
     );
 
-    CPageMgr* m_displayBuffers;
+    CPageMgr* m_pageMgr;
 
-    CDynamicMgr* m_childGroup;
+    CDynamicMgr* m_dynamicMgr;
     CTransientDrawList* m_transientDrawList;
     CImageSetMgr* m_imageRegistry;
 
-    CLogicMgr* m_logicRegistry;
+    CLogicMgr* m_logicMgr;
     CDDrawPaletteRegistry* m_paletteRegistry;
-    CDirectDrawMgr* m_deviceManager;
+    CDirectDrawMgr* m_directDrawMgr;
     SoundStream* m_soundStream;
 
     class CWorldMgr* m_level;
-    CSoundMgr* m_soundRegistry;
+    CSoundMgr* m_soundMgr;
 
-    CAniMgr* m_animRegistry;
+    CAniMgr* m_aniMgr;
 
     HWND m_hWnd;
     WapFlags m_flags;

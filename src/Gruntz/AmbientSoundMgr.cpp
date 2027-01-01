@@ -350,7 +350,7 @@ void CAmbientSound::Update(i32 x, i32 y, b32 immediate) {
             return;
         }
         if (g_gameReg->IsSoundEnabled() == false
-            || g_gameReg->m_worldSounds->IsEnabled() == false) {
+            || g_gameReg->m_ambientSoundMgr->IsEnabled() == false) {
             return;
         }
         if (immediate != false) {
@@ -463,31 +463,31 @@ i32 AmbientSound(CDynamic* obj) {
         CSound* cue = sprite->m_soundCue;
         if (cue != NULL && g_gameReg != NULL) {
             RECT region;
-            CopyRect(&region, &obj->m_area);
+            CopyRect(&region, &obj->m_hitRect);
             if (record->m_minX > 0 || record->m_maxX > 0) {
                 SetRect(&region, record->m_minX, record->m_minY, record->m_maxX, record->m_maxY);
             }
-            if (g_gameReg->m_worldSounds != NULL) {
+            if (g_gameReg->m_ambientSoundMgr != NULL) {
                 CAmbientSound* placed;
-                if (obj->m_extent.top > 0) {
-                    placed = g_gameReg->m_worldSounds->AddRandom(
+                if (obj->m_moveRect.top > 0) {
+                    placed = g_gameReg->m_ambientSoundMgr->AddRandom(
                         cue->GetSound(),
                         VOLUME_PCT_MAX,
                         &region,
                         obj->GetDamage(),
-                        obj->m_extent.left,
-                        obj->m_extent.top,
-                        obj->m_extent.right,
-                        obj->m_extent.bottom,
+                        obj->m_moveRect.left,
+                        obj->m_moveRect.top,
+                        obj->m_moveRect.right,
+                        obj->m_moveRect.bottom,
                         0
                     );
                 } else {
                     placed =
-                        g_gameReg->m_worldSounds
+                        g_gameReg->m_ambientSoundMgr
                             ->Add(cue->GetSound(), VOLUME_PCT_MAX, &region, obj->GetDamage(), 0);
                 }
-                if (placed != NULL && obj->m_switchRect.top > 0) {
-                    placed->m_secondaryRegion = obj->m_switchRect;
+                if (placed != NULL && obj->m_attackRect.top > 0) {
+                    placed->m_secondaryRegion = obj->m_attackRect;
                 }
             }
         }
@@ -525,7 +525,7 @@ i32 SpotAmbientSound(CDynamic* obj) {
             record->m_positionedSound = NULL;
             CSound* cue = sprite->m_soundCue;
             if (cue != NULL && g_gameReg != NULL) {
-                CAmbientSoundMgr* worldSounds = g_gameReg->m_worldSounds;
+                CAmbientSoundMgr* worldSounds = g_gameReg->m_ambientSoundMgr;
                 if (worldSounds != NULL) {
                     POINT position;
                     position.x = obj->m_screenX;
@@ -548,7 +548,7 @@ i32 SpotAmbientSound(CDynamic* obj) {
         case ACT_LEAVE_ACTIVE_REGION: {
             CAmbientPosSound* sound = record->m_positionedSound;
             if (sound != NULL) {
-                g_gameReg->m_worldSounds->Remove(sound);
+                g_gameReg->m_ambientSoundMgr->Remove(sound);
                 record->m_positionedSound = NULL;
                 record->SetEventCode(AMBIENT_SOUND_UNPLACED);
             }

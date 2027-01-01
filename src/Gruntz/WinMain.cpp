@@ -29,7 +29,7 @@ i32 g_versionMinor = 0;
 DATA(0x00251614)
 i32 g_buildNumber = 0;
 DATA(0x00251618)
-HINSTANCE g_appResHandle = NULL;
+HINSTANCE g_hInstance = NULL;
 
 RVA(0x0011c860, 0x327)
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nShowCmd) {
@@ -73,7 +73,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
         return 0;
     }
 
-    g_appResHandle = hInstance;
+    g_hInstance = hInstance;
     b32 bAdvanced = false;
     ActiveWait(100);
     if (GetAsyncKeyState(VK_CONTROL) & ASYNC_KEYSTATE_DOWN) {
@@ -108,7 +108,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     }
 
     if (bAdvanced) {
-        int nDlgResult = DialogBoxA(g_appResHandle, "CONFIG_ADVANCED", NULL, Mgr_AdvancedDlg);
+        int nDlgResult = DialogBoxA(g_hInstance, "CONFIG_ADVANCED", NULL, Mgr_AdvancedDlg);
         if (nDlgResult == 0) {
             if (g_pApp != NULL) {
                 delete g_pApp;

@@ -22,7 +22,7 @@ CGameMgr::CGameMgr() {
     m_musicEnabled = true;
     m_gameWnd = NULL;
     m_owner = NULL;
-    m_frameGate = false;
+    m_paused = false;
     m_targetFps = 0;
     ResetFpsSampleWindow(true);
     ResetFrameTiming();

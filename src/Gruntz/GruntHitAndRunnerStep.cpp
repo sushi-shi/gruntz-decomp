@@ -45,7 +45,7 @@
 
 RVA(0x000ed9f0, 0x900)
 b32 CGrunt::StepHitAndRunnerBehavior() {
-    m_defenderPx = m_lastTilePx;
+    m_defenderPx = m_tilePx;
     b32 atTarget = false;
     FIND_NEAREST_ENEMY_AT_TARGET_WITH_FLAG(enemy, atTarget)
 
@@ -120,8 +120,8 @@ b32 CGrunt::StepHitAndRunnerBehavior() {
         }
 
         case AISTATE_CHASE: {
-            CGrunt* target = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
-            CGrunt* nearest = m_triggerMgr->GetClosestEnemyGrunt(this);
+            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            CGrunt* nearest = m_gruntMgr->GetClosestEnemyGrunt(this);
             if (nearest == NULL || nearest == target) {
                 if (target == NULL || target->IsEntranceCommitted() == false
                     || !GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())) {
@@ -148,7 +148,7 @@ b32 CGrunt::StepHitAndRunnerBehavior() {
                 SetAiState(AISTATE_SEEK);
                 break;
             }
-            CGrunt* target = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
+            CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
             if (target != NULL && GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())
                 && target->IsEntranceCommitted() != false) {
                 if (m_attackQueued != false || m_attackWindupActive != false

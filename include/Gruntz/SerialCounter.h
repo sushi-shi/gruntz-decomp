@@ -3,6 +3,6 @@
 
 #include <Ints.h>
 
-extern i32 g_serialCounter;
+extern i32 g_syncCount;
 
 #endif // INCLUDE_GRUNTZ_SERIALCOUNTER_H

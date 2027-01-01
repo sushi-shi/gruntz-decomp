@@ -47,7 +47,7 @@ b32 CGrunt::UpdateBrickz() {
     if (IsAnimationAct("I")) {
         return true;
     }
-    m_defenderPx = m_lastTilePx;
+    m_defenderPx = m_tilePx;
     CMapMgr* grid = g_gameReg->GetMapMgr();
     grid->Clip(NULL);
 
@@ -89,12 +89,12 @@ b32 CGrunt::UpdateBrickz() {
             return true;
         }
     } else {
-        m_blockedVoicePending = false;
+        m_enemyDetectVoicePending = false;
     }
 
     if (enemy == NULL || static_cast<u32>(GetDwell()) <= DWELL_REPATH_MS
         || !GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
-        m_blockedVoicePending = false;
+        m_enemyDetectVoicePending = false;
     } else if (m_inCombat == false) {
         if (m_stamina >= STAMINA_FULL && IsGruntAtSavedScreenPos(enemy)
             && IsPtInToolAA(
@@ -108,9 +108,9 @@ b32 CGrunt::UpdateBrickz() {
         if (m_inCombat == false) {
             Coord targetTile = ScreenTile(enemy);
             if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, GetBlockedMask(), 1, 0)) {
-                if (m_blockedVoicePending != false) {
+                if (m_enemyDetectVoicePending != false) {
                     PlayVoiceInView(VOICE_ENEMYDETECT);
-                    m_blockedVoicePending = false;
+                    m_enemyDetectVoicePending = false;
                 }
                 ResetDwell();
             }
@@ -148,7 +148,7 @@ b32 CGrunt::UpdateBrickz() {
             }
             if (best != INT_MAX) {
                 if (abs(bestTile.m_x - tileX) <= 1 && abs(bestTile.m_y - tileY) <= 1) {
-                    m_triggerMgr->UseTool(
+                    m_gruntMgr->UseTool(
                         m_playerIndex,
                         m_unitIndex,
                         TileCenterPixel(bestTile.m_x),
@@ -172,8 +172,7 @@ b32 CGrunt::UpdateBrickz() {
     if ((cell.m_flags & IDX(CELL_FLAG_HIDDEN_POWERUP)) != 0
         || cell.m_typeCode == TILEKIND_GAUNTLET_BRICK_A
         || cell.m_typeCode == TILEKIND_GAUNTLET_BRICK_B) {
-        m_triggerMgr
-            ->UseTool(m_playerIndex, m_unitIndex, TileCenterPixel(col), TileCenterPixel(row));
+        m_gruntMgr->UseTool(m_playerIndex, m_unitIndex, TileCenterPixel(col), TileCenterPixel(row));
         StopGrunt(1, 1);
         ResetDwell();
     }

@@ -27,7 +27,7 @@ b32 CFaderFlat::Init(CFaderInit* pInit) {
     SelectTarget(m_targetSurface, init->m_targetSurface);
     SelectSource(m_sourceSurface, init->m_sourceSurface);
     m_unusedOption = init->m_unusedOption;
-    m_bandPercent = init->m_durationPercent;
+    m_bandPercent = init->m_bandPercent;
     m_splitPercent = init->m_splitPercent;
     m_previousFrame = 0;
     m_rowStates = new i32[m_sourceSurface->GetHeight()];

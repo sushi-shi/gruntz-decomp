@@ -47,7 +47,7 @@ b32 CGrunt::UpdateTimeBombz() {
     if (IsAnimationAct("F")) {
         return true;
     }
-    m_defenderPx = m_lastTilePx;
+    m_defenderPx = m_tilePx;
 
     if (m_aiState == AISTATE_PHASE_MIRROR_THEN_COOLDOWN) {
         MIRROR_GRUNT_ACROSS_ARRIVAL();
@@ -62,7 +62,7 @@ b32 CGrunt::UpdateTimeBombz() {
 
     switch (m_aiState) {
         case AISTATE_SEEK: {
-            CGrunt* enemy = m_triggerMgr->GetClosestEnemyGrunt(this);
+            CGrunt* enemy = m_gruntMgr->GetClosestEnemyGrunt(this);
             if (enemy != NULL && enemy->IsEntranceCommitted() != false) {
                 if (m_inCombat == false && m_stamina >= STAMINA_FULL
                     && IsGruntAtSavedScreenPos(enemy)
@@ -92,12 +92,12 @@ b32 CGrunt::UpdateTimeBombz() {
                                 ~(IDX(CELL_FLAG_GAUNTLET_BRICK) | IDX(CELL_FLAG_BREAKABLE));
                         }
                         ResetDwell();
-                        if (m_blockedVoicePending != false) {
+                        if (m_enemyDetectVoicePending != false) {
                             PlayVoiceInView(VOICE_ENEMYDETECT);
-                            m_blockedVoicePending = false;
+                            m_enemyDetectVoicePending = false;
                         }
                     } else {
-                        m_blockedVoicePending = false;
+                        m_enemyDetectVoicePending = false;
                     }
                 }
             }

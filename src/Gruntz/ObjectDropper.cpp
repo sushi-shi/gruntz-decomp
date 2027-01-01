@@ -101,12 +101,12 @@ CObjectDropper::CObjectDropper(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     }
 
     u32 timePerTile = g_buteMgr.GetDword("Hazardz", "ObjectDropperTimePerTile", 1000);
-    m_scrollMode = OBJECT_DROP_ALL_PLAYERS;
+    m_dropScope = OBJECT_DROP_ALL_PLAYERS;
     m_lastDropPlayerIndex = -1;
     m_lastDropUnitIndex = -1;
     m_speed = static_cast<double>(TILE_SIZE_PX) / timePerTile;
     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
-        m_scrollMode = OBJECT_DROP_PLAYER_ZERO_ONLY;
+        m_dropScope = OBJECT_DROP_PLAYER_ZERO_ONLY;
     }
     m_object->SetDrawFill(SHADE_DST_BY_SRC_16, g_gameReg->GetLightMgr()->GetShadeTable(LMCT_BLACK));
     m_dropTiming.Clear();
@@ -148,14 +148,14 @@ i32 CObjectDropper::Idle() {
         CGrunt* grunt = g_gameReg->GetGruntMgr()->FindGruntInArea(
             object->m_screenX,
             object->m_screenY,
-            &object->m_area,
+            &object->m_hitRect,
             &playerIndex,
             &unitIndex,
             &box
         );
         if (grunt != NULL
             && (m_lastDropPlayerIndex != playerIndex || m_lastDropUnitIndex != unitIndex)
-            && (m_scrollMode == OBJECT_DROP_ALL_PLAYERS || playerIndex == 0)) {
+            && (m_dropScope == OBJECT_DROP_ALL_PLAYERS || playerIndex == 0)) {
             CDynamic* target = grunt->GetSpriteObject();
             i32 x = target->m_screenX;
             i32 y = target->m_screenY;
@@ -231,7 +231,7 @@ b32 CObjectDropper::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             ar->Write(&m_travelDy, sizeof(m_travelDy));
             ar->Write(&m_lastDropPlayerIndex, sizeof(m_lastDropPlayerIndex));
             ar->Write(&m_lastDropUnitIndex, sizeof(m_lastDropUnitIndex));
-            ar->Write(&m_scrollMode, sizeof(m_scrollMode));
+            ar->Write(&m_dropScope, sizeof(m_dropScope));
             break;
         case SERIAL_LOAD:
             ar->Read(&m_speed, sizeof(m_speed));
@@ -241,7 +241,7 @@ b32 CObjectDropper::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             ar->Read(&m_travelDy, sizeof(m_travelDy));
             ar->Read(&m_lastDropPlayerIndex, sizeof(m_lastDropPlayerIndex));
             ar->Read(&m_lastDropUnitIndex, sizeof(m_lastDropUnitIndex));
-            ar->Read(&m_scrollMode, sizeof(m_scrollMode));
+            ar->Read(&m_dropScope, sizeof(m_dropScope));
             break;
         case SERIAL_POSTLOAD:
             m_object->SetDrawFill(

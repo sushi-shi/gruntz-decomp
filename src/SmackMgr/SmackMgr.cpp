@@ -220,7 +220,7 @@ b32 CSmackMgr::Open(
         return false;
     }
 
-    m_blitMode = mode;
+    m_layout = mode;
     SmackSoundUseDirectSound(m_directSound);
 
     u32 smackOpenFlags = 0;
@@ -257,7 +257,7 @@ b32 CSmackMgr::Open(
         return false;
     }
 
-    m_blitMode = mode;
+    m_layout = mode;
     SmackSoundUseDirectSound(m_directSound);
 
     u32 smackOpenFlags = 0;
@@ -297,20 +297,20 @@ b32 CSmackMgr::Open(
     if (!m_initialized) {
         return false;
     }
-    if (!m_decodeStore.Init()) {
+    if (!m_fecMgr.Init()) {
         return false;
     }
-    if (!m_decodeStore.OpenArchive(path)) {
-        m_decodeStore.Close();
+    if (!m_fecMgr.OpenArchive(path)) {
+        m_fecMgr.Close();
         return false;
     }
-    i32 handle = m_decodeStore.SeekFile(entryId);
+    i32 handle = m_fecMgr.SeekFile(entryId);
     if (handle == 0) {
-        m_decodeStore.Close();
+        m_fecMgr.Close();
         return false;
     }
     if (!Open(handle, mode, openFlags, origin, rect)) {
-        m_decodeStore.Close();
+        m_fecMgr.Close();
         return false;
     }
     return true;
@@ -397,7 +397,7 @@ b32 CSmackMgr::CloseSmacker() {
     if (!m_streamOpen) {
         return false;
     }
-    m_decodeStore.Close();
+    m_fecMgr.Close();
     if (!m_smackHandle) {
         return false;
     }
@@ -435,7 +435,7 @@ b32 CSmackMgr::NextFrame() {
         UploadPalette();
     }
     DecodeFrame();
-    if (m_blitMode != MOVIE_DEST_RECT) {
+    if (m_layout != MOVIE_DEST_RECT) {
         while (SmackToBufferRect(m_smackHandle, 0) != 0) {
             BlitRect(
                 m_smackHandle->LastRectx,
@@ -525,17 +525,17 @@ i32 CSmackMgr::BlitRect(i32 x, i32 y, i32 w, i32 h) {
     } else {
         SET_RECT_COMPONENTS(
             dst,
-            x * m_tilesAcross + m_originX,
-            y * m_tilesDown + m_originY,
-            w * m_tilesAcross + dst.left,
-            h * m_tilesDown + dst.top
+            x * m_scaleX + m_originX,
+            y * m_scaleY + m_originY,
+            w * m_scaleX + dst.left,
+            h * m_scaleY + dst.top
         );
     }
     SET_RECT_COMPONENTS(src, x, y, x + w, y + h);
 
     for (;;) {
         HRESULT hr;
-        if (m_tilesAcross == 1 && m_tilesDown == 1 && m_destRect == NULL) {
+        if (m_scaleX == 1 && m_scaleY == 1 && m_destRect == NULL) {
             hr = m_primary->BltFast(dst.left, dst.top, m_srcSurf, &src, DDBLTFAST_WAIT);
             if (hr != DDERR_SURFACELOST) {
                 return hr;
@@ -615,8 +615,8 @@ b32 CSmackMgr::Configure(MovieLayout mode, MovieOpenFlags openFlags, POINT* orig
 
     switch (mode) {
         case MOVIE_TILE:
-            m_tilesAcross = m_screenWidth / m_smackHandle->Width;
-            m_tilesDown = m_screenHeight / m_smackHandle->Height;
+            m_scaleX = m_screenWidth / m_smackHandle->Width;
+            m_scaleY = m_screenHeight / m_smackHandle->Height;
             if (HAS(openFlags, MOVIE_OPEN_USE_ORIGIN)) {
                 if (!origin) {
                     return false;
@@ -624,13 +624,13 @@ b32 CSmackMgr::Configure(MovieLayout mode, MovieOpenFlags openFlags, POINT* orig
                 m_originX = origin->x;
                 m_originY = origin->y;
             } else {
-                m_originX = (m_screenWidth - m_tilesAcross * m_smackHandle->Width) >> 1;
-                m_originY = (m_screenHeight - m_tilesDown * m_smackHandle->Height) >> 1;
+                m_originX = (m_screenWidth - m_scaleX * m_smackHandle->Width) >> 1;
+                m_originY = (m_screenHeight - m_scaleY * m_smackHandle->Height) >> 1;
             }
             break;
         case MOVIE_SINGLE:
-            m_tilesAcross = 1;
-            m_tilesDown = 1;
+            m_scaleX = 1;
+            m_scaleY = 1;
             if (HAS(openFlags, MOVIE_OPEN_USE_ORIGIN)) {
                 if (!origin) {
                     return false;
@@ -645,8 +645,8 @@ b32 CSmackMgr::Configure(MovieLayout mode, MovieOpenFlags openFlags, POINT* orig
         case MOVIE_TILE_OR_STRETCH:
             if (m_screenWidth % m_smackHandle->Width == 0
                 && m_screenHeight % m_smackHandle->Height == 0) {
-                m_tilesAcross = m_screenWidth / m_smackHandle->Width;
-                m_tilesDown = m_screenHeight / m_smackHandle->Height;
+                m_scaleX = m_screenWidth / m_smackHandle->Width;
+                m_scaleY = m_screenHeight / m_smackHandle->Height;
                 if (HAS(openFlags, MOVIE_OPEN_USE_ORIGIN)) {
                     if (!origin) {
                         return false;
@@ -654,12 +654,12 @@ b32 CSmackMgr::Configure(MovieLayout mode, MovieOpenFlags openFlags, POINT* orig
                     m_originX = origin->x;
                     m_originY = origin->y;
                 } else {
-                    m_originX = (m_screenWidth - m_tilesAcross * m_smackHandle->Width) >> 1;
-                    m_originY = (m_screenHeight - m_tilesDown * m_smackHandle->Height) >> 1;
+                    m_originX = (m_screenWidth - m_scaleX * m_smackHandle->Width) >> 1;
+                    m_originY = (m_screenHeight - m_scaleY * m_smackHandle->Height) >> 1;
                 }
             } else {
-                m_tilesAcross = 1;
-                m_tilesDown = 1;
+                m_scaleX = 1;
+                m_scaleY = 1;
                 m_originX = 0;
                 m_originY = 0;
                 m_destRect = new RECT;
@@ -667,12 +667,12 @@ b32 CSmackMgr::Configure(MovieLayout mode, MovieOpenFlags openFlags, POINT* orig
                 m_destRect->left = 0;
                 m_destRect->bottom = m_screenHeight;
                 m_destRect->right = m_screenWidth;
-                m_blitMode = MOVIE_DEST_RECT;
+                m_layout = MOVIE_DEST_RECT;
             }
             break;
         case MOVIE_DEST_RECT:
-            m_tilesAcross = 1;
-            m_tilesDown = 1;
+            m_scaleX = 1;
+            m_scaleY = 1;
             m_originX = 0;
             m_originY = 0;
             if (!rect) {
@@ -686,7 +686,7 @@ b32 CSmackMgr::Configure(MovieLayout mode, MovieOpenFlags openFlags, POINT* orig
     }
 
     if (m_interlaced) {
-        m_tilesDown = 1;
+        m_scaleY = 1;
     }
     m_frameDecoded = false;
     m_loopCount = 0;
@@ -764,8 +764,8 @@ b32 CSmackMgr::AddToPlaylist(
     PLAYLISTINFOSTRUCT* rec = new PLAYLISTINFOSTRUCT;
     rec->m_src = new char[strlen(src) + 1];
     strcpy(rec->m_src, src);
-    rec->m_openArg = openArg;
-    rec->m_blitMode = mode;
+    rec->m_entryId = openArg;
+    rec->m_layout = mode;
     rec->m_openFlags = openFlags;
     if (origin != NULL) {
         rec->m_origin = new POINT;
@@ -834,10 +834,10 @@ MoviePlaybackResult CSmackMgr::PlayList(i32 loops) {
             if (clip->m_src == NULL) {
                 return MOVIE_RESULT_ERROR;
             }
-            if (clip->m_openArg == 0) {
+            if (clip->m_entryId == 0) {
                 if (!Open(
                         clip->m_src,
-                        clip->m_blitMode,
+                        clip->m_layout,
                         clip->m_openFlags,
                         clip->m_origin,
                         clip->m_rect
@@ -847,8 +847,8 @@ MoviePlaybackResult CSmackMgr::PlayList(i32 loops) {
             } else {
                 if (!Open(
                         clip->m_src,
-                        clip->m_openArg,
-                        clip->m_blitMode,
+                        clip->m_entryId,
+                        clip->m_layout,
                         clip->m_openFlags,
                         clip->m_origin,
                         clip->m_rect

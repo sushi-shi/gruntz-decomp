@@ -24,7 +24,7 @@ class CDDrawShadeBlit;
 
 struct PidHeader;
 
-extern b32 g_resourceInstallActive;
+extern b32 g_imagesInSystemMemory;
 extern i32 g_surfaceColorKey;
 
 class CImage : public CWapObj {

@@ -56,12 +56,12 @@
 RVA(0x000350d0, 0xfa)
 b32 CCompConAI::RouteToNearestGooPuddle(CGrunt* unit) {
     if (static_cast<u32>(unit->GetDwell()) > static_cast<u32>(m_gooPuddleSearchDelay)) {
-        POSITION pos = m_triggerMgr->GetPuddleHeadPosition();
+        POSITION pos = m_gruntMgr->GetPuddleHeadPosition();
         CGruntPuddle* best = NULL;
         i32 bestDist = INT_MAX;
         while (pos != NULL) {
-            CGruntPuddle* cand = m_triggerMgr->GetPuddleAt(pos);
-            m_triggerMgr->GetNextPuddle(pos);
+            CGruntPuddle* cand = m_gruntMgr->GetPuddleAt(pos);
+            m_gruntMgr->GetNextPuddle(pos);
             if (cand->IsPending() == false) {
                 i32 candX = cand->GetTileX();
                 i32 candY = cand->GetTileY();

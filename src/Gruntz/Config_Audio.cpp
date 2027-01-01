@@ -187,7 +187,7 @@ BOOL CALLBACK Config_AudioDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)
                 if (g_gameReg->GetCurrentState()->GetType() == GAMESTATE_MULTI) {
                     static_cast<CMulti*>(g_gameReg->GetCurrentState())->SendPause();
                 } else {
-                    EnableWindow(g_hwndEasyMode, !g_cdPromptResult);
+                    EnableWindow(g_hwndEasyMode, !g_spawnMode);
                 }
             }
             if (g_disableAudio) {

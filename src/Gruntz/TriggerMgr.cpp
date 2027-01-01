@@ -195,9 +195,9 @@ CTileTriggerLogic* CTriggerMgr::AddTrigger(i32 tileType, i32 logicType, CDynamic
         object->m_speedX,
         object->m_speedY,
         object->m_id,
-        object->m_extent,
-        object->m_area,
-        object->m_switchRect,
+        object->m_moveRect,
+        object->m_hitRect,
+        object->m_attackRect,
         object->m_clip,
         object->GetLogicRecord()->GetUserRect1(),
         object->GetLogicRecord()->GetUserRect2(),
@@ -417,7 +417,7 @@ CTileTriggerLogic* CTriggerMgr::FindLogic(i32 cellKey, TrigLogicId logicType) {
             if (logicType == TRIGID_ANY) {
                 return elem;
             }
-            if (elem->m_typeTag == logicType) {
+            if (elem->m_typeId == logicType) {
                 return elem;
             }
         }
@@ -429,7 +429,7 @@ CTileTriggerLogic* CTriggerMgr::FindLogic(i32 cellKey, TrigLogicId logicType) {
             if (logicType == TRIGID_ANY) {
                 return elem;
             }
-            if (elem->m_typeTag == logicType) {
+            if (elem->m_typeId == logicType) {
                 return elem;
             }
         }
@@ -738,7 +738,7 @@ i32 CTriggerMgr::SerializeTriggerLogic(
     if (logic == NULL) {
         return 0;
     }
-    TrigLogicId tag = logic->m_typeTag;
+    TrigLogicId tag = logic->m_typeId;
     archive->Write(&tag, sizeof(tag));
 
     switch (tag) {

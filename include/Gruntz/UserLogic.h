@@ -209,16 +209,16 @@ typedef i32 (CUserLogic::*CActHandler)();
     APPLY_LOOKUP_SPRITE_INLINE(name, record->m_frameParameter);
 
 #define SET_OBJECT_AREA(value)                                                                     \
-    m_object->m_area.left = value;                                                                 \
-    m_object->m_area.right = value;                                                                \
-    m_object->m_area.top = value;                                                                  \
-    m_object->m_area.bottom = value;
+    m_object->m_hitRect.left = value;                                                              \
+    m_object->m_hitRect.right = value;                                                             \
+    m_object->m_hitRect.top = value;                                                               \
+    m_object->m_hitRect.bottom = value;
 
 #define CLEAR_OBJECT_AREA                                                                          \
-    m_object->m_area.left = 0;                                                                     \
-    m_object->m_area.right = 0;                                                                    \
-    m_object->m_area.top = 0;                                                                      \
-    m_object->m_area.bottom = 0;
+    m_object->m_hitRect.left = 0;                                                                  \
+    m_object->m_hitRect.right = 0;                                                                 \
+    m_object->m_hitRect.top = 0;                                                                   \
+    m_object->m_hitRect.bottom = 0;
 
 #define SERIALIZE_USER_LOGIC_OR_RETURN(ar, mode, typeId, object)                                   \
     if (!CUserLogic::Archive(ar, mode, typeId, object)) {                                          \

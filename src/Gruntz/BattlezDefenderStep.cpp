@@ -67,7 +67,7 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                     defender->GetScreenTile().m_y + 5
                 );
                 blockedMask |= BRICKZ_CELL_OCCUPIED;
-                m_tileGrid->Clip(&searchBounds);
+                m_mapMgr->Clip(&searchBounds);
             }
             {
                 Coord targetTile;
@@ -79,11 +79,11 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                 }
             }
             if (manhattanDistance <= 10) {
-                m_tileGrid->Clip(NULL);
+                m_mapMgr->Clip(NULL);
             }
         }
     } else {
-        CGrunt* target = FindAssignedEnemy(m_triggerMgr, defender);
+        CGrunt* target = FindAssignedEnemy(m_gruntMgr, defender);
         if (target != NULL) {
             CDynamic* targetSprite = target->GetSpriteObject();
             if (defender->IsPtInToolAA(targetSprite->m_screenX, targetSprite->m_screenY)) {
@@ -133,7 +133,7 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                             defender->GetScreenTile().m_y + 5
                         );
                         blockedMask |= BRICKZ_CELL_OCCUPIED;
-                        m_tileGrid->Clip(&searchBounds);
+                        m_mapMgr->Clip(&searchBounds);
                     }
                     {
                         Coord targetTile;
@@ -150,7 +150,7 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                         }
                     }
                     if (manhattanDistance <= 10) {
-                        m_tileGrid->Clip(NULL);
+                        m_mapMgr->Clip(NULL);
                     }
                 }
                 defender->ResetDwell();

@@ -56,13 +56,13 @@ void CSoundMgr::RemoveSound(CSound* cue) {
     if (cue == NULL) {
         return;
     }
-    POSITION pos = m_cues.GetStartPosition();
+    POSITION pos = m_sounds.GetStartPosition();
     CString key;
     CSound* mappedCue = NULL;
     while (pos != NULL) {
-        MapGetNext(m_cues, pos, key, mappedCue);
+        MapGetNext(m_sounds, pos, key, mappedCue);
         if (cue == mappedCue) {
-            m_cues.RemoveKey(key);
+            m_sounds.RemoveKey(key);
             delete cue;
             return;
         }
@@ -71,16 +71,16 @@ void CSoundMgr::RemoveSound(CSound* cue) {
 
 RVA(0x00157bc0, 0xa2)
 void CSoundMgr::ClearSounds() {
-    POSITION pos = m_cues.GetStartPosition();
+    POSITION pos = m_sounds.GetStartPosition();
     CString key;
     CSound* cue = NULL;
     while (pos != NULL) {
-        MapGetNext(m_cues, pos, key, cue);
+        MapGetNext(m_sounds, pos, key, cue);
         if (cue != NULL) {
             delete cue;
         }
     }
-    m_cues.RemoveAll();
+    m_sounds.RemoveAll();
 }
 
 RVA(0x00157c70, 0xf8)
@@ -90,12 +90,12 @@ i32 CSoundMgr::RemoveWithPrefix(const char* prefix, const char* separator) {
     i32 prefixLength = match.GetLength();
     CString key;
     CSound* cue = NULL;
-    POSITION pos = m_cues.GetStartPosition();
+    POSITION pos = m_sounds.GetStartPosition();
     i32 removedCount = 0;
     while (pos != NULL) {
-        MapGetNext(m_cues, pos, key, cue);
+        MapGetNext(m_sounds, pos, key, cue);
         if (strncmp(key, match, prefixLength) == 0) {
-            m_cues.RemoveKey(key);
+            m_sounds.RemoveKey(key);
             if (cue != NULL) {
                 delete cue;
             }
@@ -158,7 +158,7 @@ CSound* CSoundMgr::LoadNamedSound(CRezItm* source) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00157ec0, 0x20)
 void CSoundMgr::AddSound(CSound* cue, const char* key) {
-    m_cues[key] = cue;
+    m_sounds[key] = cue;
     cue->m_replayDelayMs = m_defaultReplayDelayMs;
 }
 
@@ -214,18 +214,18 @@ i32 CSoundMgr::SumAudioBytes(const char* prefix) {
     if (m_silentMode) {
         return 0;
     }
-    POSITION pos = m_cues.GetStartPosition();
+    POSITION pos = m_sounds.GetStartPosition();
     i32 sum = 0;
     CSound* cue = NULL;
     CString key;
     while (pos != NULL) {
         cue = NULL;
-        MapGetNext(m_cues, pos, key, cue);
+        MapGetNext(m_sounds, pos, key, cue);
         if (cue != NULL) {
             if (prefix == NULL || *prefix == 0) {
-                sum += cue->GetSound()->m_sampleCount;
+                sum += cue->GetSound()->m_bufferBytes;
             } else if (strncmp(key, prefix, strlen(prefix)) == 0) {
-                sum += cue->GetSound()->m_sampleCount;
+                sum += cue->GetSound()->m_bufferBytes;
             }
         }
     }
@@ -256,13 +256,13 @@ CSound* CSoundMgr::GetFirstSound() {
     if (m_silentMode) {
         return NULL;
     }
-    POSITION pos = m_cues.GetStartPosition();
+    POSITION pos = m_sounds.GetStartPosition();
     if (pos == NULL) {
         return NULL;
     }
     CSound* cue = NULL;
     CString key;
-    MapGetNext(m_cues, pos, key, cue);
+    MapGetNext(m_sounds, pos, key, cue);
     return cue;
 }
 
@@ -276,20 +276,20 @@ CSound* CSoundMgr::GetNextSound(CSound* target) {
     if (m_silentMode) {
         return NULL;
     }
-    POSITION pos = m_cues.GetStartPosition();
+    POSITION pos = m_sounds.GetStartPosition();
     if (pos == NULL) {
         return NULL;
     }
     CSound* cue = NULL;
     CString key;
     while (pos != NULL) {
-        MapGetNext(m_cues, pos, key, cue);
+        MapGetNext(m_sounds, pos, key, cue);
         if (cue == target) {
             if (pos == NULL) {
                 return NULL;
             }
             cue = NULL;
-            MapGetNext(m_cues, pos, key, cue);
+            MapGetNext(m_sounds, pos, key, cue);
             return cue;
         }
     }
@@ -301,9 +301,9 @@ b32 CSoundMgr::HasWithPrefix(const char* prefix) {
     i32 prefixLength = strlen(prefix);
     CString key;
     CSound* cue = NULL;
-    POSITION pos = m_cues.GetStartPosition();
+    POSITION pos = m_sounds.GetStartPosition();
     while (pos != NULL) {
-        MapGetNext(m_cues, pos, key, cue);
+        MapGetNext(m_sounds, pos, key, cue);
         if (strncmp(key, prefix, prefixLength) == 0) {
             return true;
         }
@@ -360,9 +360,9 @@ CString CSoundMgr::FindSoundKey(CSound* target) {
         return key;
     }
     CSound* cue = NULL;
-    POSITION pos = m_cues.GetStartPosition();
+    POSITION pos = m_sounds.GetStartPosition();
     while (pos != NULL) {
-        MapGetNext(m_cues, pos, key, cue);
+        MapGetNext(m_sounds, pos, key, cue);
         if (cue == target) {
             return key;
         }

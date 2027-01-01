@@ -53,8 +53,8 @@ GZ_ENUM_END(MoviePlaybackResult)
 
 struct PLAYLISTINFOSTRUCT {
     char* m_src;
-    i32 m_openArg;
-    MovieLayout m_blitMode;
+    i32 m_entryId;
+    MovieLayout m_layout;
     MovieOpenFlags m_openFlags;
     POINT* m_origin;
     RECT* m_rect;
@@ -82,13 +82,13 @@ public:
         m_borrowedDisplayResources = false;
         m_palette = NULL;
         m_frameDecoded = false;
-        m_blitMode = MOVIE_TILE;
-        m_tilesAcross = 0;
-        m_tilesDown = 0;
+        m_layout = MOVIE_TILE;
+        m_scaleX = 0;
+        m_scaleY = 0;
         m_destRect = NULL;
         m_originX = 0;
         m_originY = 0;
-        m_forceSingleRow = false;
+        m_interlaced = false;
         m_smackBufMode = 0;
         m_videoWnd = NULL;
         m_directSound = NULL;
@@ -173,22 +173,19 @@ public:
     b32 m_frameDecoded;
     u32 m_smackBufMode;
 
-    MovieLayout m_blitMode;
+    MovieLayout m_layout;
     u32 m_screenWidth;
     u32 m_screenHeight;
 
     ColorDepth m_bpp;
-    i32 m_tilesAcross;
-    i32 m_tilesDown;
+    i32 m_scaleX;
+    i32 m_scaleY;
     i32 m_originX;
     i32 m_originY;
     RECT* m_destRect;
-    union {
-        b32 m_forceSingleRow;
-        b32 m_interlaced;
-    };
+    b32 m_interlaced;
     CWnd* m_videoWnd;
-    CFecMgr m_decodeStore;
+    CFecMgr m_fecMgr;
 
     CMoviePlaylist m_playlist;
     i32 m_loopCount;

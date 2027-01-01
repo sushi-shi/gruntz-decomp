@@ -59,9 +59,9 @@ public:
     SoundTaskList m_volumeRamps;
     IDirectSound* m_device;
 
-    // @identity-TODO: m_initialized's retail offset requires this unaccessed span;
-    // no capabilities call or whole-object use proves a DSCAPS member here.
-    char m_reserved[0x78 - 0x18];
+    // @identity-TODO: as long as a DSCAPS; no capabilities call and no whole-object use
+    // proves it, and nothing reads or writes the span.
+    char m_dscaps[0x78 - 0x18];
     b32 m_initialized;
     i32 m_lastRampTickMs;
 

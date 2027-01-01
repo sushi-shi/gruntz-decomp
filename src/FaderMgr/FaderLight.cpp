@@ -27,10 +27,10 @@ b32 CFaderLight::Init(CFaderInit* pInit) {
     m_previousFrame = 0;
     SelectTarget(m_targetSurface, init->m_targetSurface);
     SelectSource(m_sourceSurface, init->m_sourceSurface);
-    m_clearToBlack = init->m_clearMode;
+    m_clearToBlack = init->m_clearToBlack;
     m_center = init->m_center;
     m_palette = init->m_palette;
-    m_edgeWidth = init->m_spanCount;
+    m_edgeWidth = init->m_edgeWidth;
     if (m_edgeWidth > 0 && init->m_shadeTable == NULL && m_palette == NULL) {
         return false;
     }

@@ -196,10 +196,10 @@ public:
         m_health = health;
     }
     b32 IsUnregisteredFromBoard() const {
-        return m_cellRemovalNotified;
+        return m_unregisteredFromBoard;
     }
     void MarkUnregisteredFromBoard() {
-        m_cellRemovalNotified = true;
+        m_unregisteredFromBoard = true;
     }
     b32 IsSelected() const {
         return m_selected;
@@ -251,13 +251,13 @@ public:
 
     RVA(0x000759e0, 0x18)
     Coord DestinationPx() {
-        return m_entrancePx;
+        return m_destinationPx;
     }
     void SetDestinationPx(const Coord& pixels) {
-        m_entrancePx = pixels;
+        m_destinationPx = pixels;
     }
     void SetDestinationPx(i32 pixelX, i32 pixelY) {
-        m_entrancePx.Set(pixelX, pixelY);
+        m_destinationPx.Set(pixelX, pixelY);
     }
 
     PickupType GetColorIndex() const {
@@ -265,7 +265,7 @@ public:
     }
 
     Coord TilePx() {
-        return m_lastTilePx;
+        return m_tilePx;
     }
 
     BattlezTask GetBattlezTask() const {
@@ -318,7 +318,7 @@ public:
     void ResetToyMovement();
 
     i32 GetBlockedMask() const {
-        return m_arrivalFlags;
+        return m_blockedMask;
     }
 
     i32 GetPassableMask() const {
@@ -455,9 +455,9 @@ public:
     b32 SegmentCrossesRect(RECT* r, POINT* e1, POINT* e2);
 
     PickupType m_activePickupType;
-    Coord m_entrancePx;
-    Coord m_lastTilePx;
-    Coord m_commitPx;
+    Coord m_destinationPx;
+    Coord m_tilePx;
+    Coord m_previousTilePx;
     // @identity-TODO: reserved members in this layout are save-streamed, with
     // some also reset during initialization; no gameplay read identifies their roles.
     i32 m_reserved18c;
@@ -482,7 +482,7 @@ public:
     b32 m_selected;
     Coord m_reserved1dc;
     b32 m_busy;
-    b32 m_arrivalPending;
+    b32 m_betweenTiles;
     i32 m_playerIndex;
     i32 m_unitIndex;
     PickupType m_colorIndex;
@@ -491,7 +491,7 @@ public:
     Coord m_attackTarget;
     Coord m_attackTargetPx;
     i32 m_reserved210;
-    i32 m_struckPose;
+    i32 m_attackPose;
     b32 m_attackWindupActive;
     b32 m_attackQueued;
     b32 m_inCombat;
@@ -508,25 +508,25 @@ public:
     b32 m_freezeDelayDone;
     b32 m_freezeUnfrozen;
     b32 m_idleVariantActive;
-    i32 m_arrivalFlags;
+    i32 m_blockedMask;
     i32 m_passableMask;
     i32 m_routeBlockedMask;
     i32 m_routePassableMask;
     PickupType m_powerupType;
     b32 m_entranceArmed;
 
-    class CGruntMgr* m_triggerMgr;
+    class CGruntMgr* m_gruntMgr;
     i32 m_selectionClickCount;
 
     CTimer m_selectionClickResetTimer;
     CTimer m_holdTiming;
     Coord m_arrivalTargetPx;
 
-    RECT m_reachRect;
-    RECT m_reachExclusionRect;
+    RECT m_toolAA;
+    RECT m_toolAAHole;
 
-    RECT m_toyUseRect;
-    RECT m_toyUseExclusionRect;
+    RECT m_toyAA;
+    RECT m_toyAAHole;
     EnemyAiType m_aiType;
 
     EnemyAiType GetAiType() const {
@@ -626,7 +626,7 @@ public:
     GruntDeathType m_deathType;
     b32 m_spawnProtectionActive;
     b32 m_deathAnimStarted;
-    b32 m_cellRemovalNotified;
+    b32 m_unregisteredFromBoard;
     i32 m_killerPlayerIndex;
     i32 m_wandSpellOverride;
     i32 m_powerupDuration;
@@ -635,14 +635,14 @@ public:
     i32 m_coordRetryCount;
     u32 m_toyTileIndex;
     i32 m_warpstoneAnchorIndex;
-    b32 m_blockedVoicePending;
+    b32 m_enemyDetectVoicePending;
 
     b32 IsEnemyDetectVoicePending() const {
-        return m_blockedVoicePending;
+        return m_enemyDetectVoicePending;
     }
 
     void SetEnemyDetectVoicePending(b32 pending) {
-        m_blockedVoicePending = pending;
+        m_enemyDetectVoicePending = pending;
     }
 
     CAni* m_poseWalk;
