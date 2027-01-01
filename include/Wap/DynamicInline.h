@@ -19,7 +19,7 @@
 RVA(0x0015b2a0, 0xb)
 inline WwdGridNode::WwdGridNode() {
     m_bucket = NULL;
-    m_reserved08 = 0;
+    m_unused = 0;
 }
 
 RVA(0x0015b2b0, 0xe)
@@ -168,7 +168,7 @@ inline unsigned long CSprite::GetType() {
 
 inline CSprite::CSprite(CWap* owner, i32 id, i32 objectFlags)
     : CDynamic(owner, id, objectFlags), m_animationCursor(owner, id, objectFlags) {
-    m_reserved18c = -1;
+    m_unusedFrameIndex = -1;
     m_frameIndex = -1;
     m_frameImage = NULL;
     m_imageSet = NULL;
@@ -189,7 +189,7 @@ inline b32 CSprite::Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) {
 
 RVA(0x0015b980, 0x96)
 inline void CSprite::Term() {
-    m_reserved18c = -1;
+    m_unusedFrameIndex = -1;
     m_frameIndex = -1;
     m_frameImage = NULL;
     m_imageSet = NULL;
@@ -255,7 +255,7 @@ inline unsigned long CContainerObject::GetType() {
 
 inline CContainerObject::CContainerObject(CWap* owner, i32 id, i32 objectFlags)
     : CSprite(owner, id, objectFlags), m_children(0xa) {
-    m_reserved1f8 = 0;
+    m_unused = 0;
 }
 
 RVA(0x0015bd10, 0x1ef)
@@ -266,7 +266,7 @@ inline CContainerObject::~CContainerObject() {
 RVA(0x0015bf00, 0xa1)
 inline void CContainerObject::Term() {
     Clear();
-    m_reserved1f8 = 0;
+    m_unused = 0;
     CSprite::Term();
 }
 

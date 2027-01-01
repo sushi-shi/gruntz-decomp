@@ -23,7 +23,7 @@ public:
     CDDPalette() {
         m_palette = NULL;
         m_pos = NULL;
-        m_reserved = 0;
+        m_unused = 0;
         m_entries = NULL;
         m_readbackEntries = NULL;
         m_active = false;
@@ -70,8 +70,7 @@ public:
     POSITION m_pos;
 
     IDirectDrawPalette* m_palette;
-    // @identity-TODO: constructor and Destroy zero this word; no consumer identifies it.
-    i32 m_reserved;
+    i32 m_unused;
 
     PALETTEENTRY* m_entries;
     PALETTEENTRY* m_readbackEntries;

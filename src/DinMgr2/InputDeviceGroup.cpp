@@ -16,7 +16,7 @@ b32 CInputDeviceGroup::FillFrom(CGameDevice** src, i32 n, i32 unused) {
     if (n >= INPUT_GROUP_MAX_DEVICES) {
         return false;
     }
-    m_reserved00 = 0;
+    m_unused = 0;
     m_count = 0;
     for (i32 j = 0; j < INPUT_GROUP_MAX_DEVICES; j++) {
         m_items[j] = NULL;

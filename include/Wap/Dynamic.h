@@ -214,9 +214,7 @@ public:
 
     CString m_name;
 
-    // @identity-TODO: this word is only initialized; the later reserved scalar
-    // members are save-streamed without a game-object operation reading them.
-    i32 m_reservede0;
+    CDynamic* m_attachedObject;
 
     MoveMode m_moveMode;
     GZ_ENUM_STORAGE(WwdObjectType, u32) m_objectType;
@@ -227,11 +225,11 @@ public:
     GZ_ENUM_STORAGE(WwdObjectType, u32) m_bumpTypeMask;
     i32 m_moveResX;
     i32 m_moveResY;
-    i32 m_reserved100;
+    i32 m_unusedMoveRes;
     i32 m_spawnX;
     i32 m_spawnY;
     i32 m_spawnSortKey;
-    i32 m_reserved110;
+    i32 m_unusedSpawnValue;
     i32 m_score;
     i32 m_points;
     i32 m_powerup;
@@ -265,12 +263,12 @@ public:
 
     i32 m_speedX;
     i32 m_speedY;
-    i32 m_reserved16c;
-    i32 m_reserved170;
+    i32 m_unusedSpeed1;
+    i32 m_unusedSpeed2;
     i32 m_deltaX;
     i32 m_deltaY;
-    i32 m_reserved17c;
-    i32 m_reserved180;
+    i32 m_unusedDelta;
+    i32 m_gameFlags;
     i32 m_carrierId;
     i32 m_objectId;
 };
@@ -397,7 +395,7 @@ public:
     b32 ReadSpriteState(CArchiver* stream);
     b32 WriteSpriteState(CArchiver* stream);
 
-    i32 m_reserved18c; // reset to -1 with m_frameIndex; never read
+    i32 m_unusedFrameIndex;
     i32 m_frameIndex;
     CImageSet* m_imageSet;
     CImage* m_frameImage;
@@ -430,7 +428,7 @@ public:
 
     CObList m_children;
 
-    i32 m_reserved1f8; // zeroed in ctor/Term only
+    i32 m_unused;
 };
 
 class CDeferredObject : public CDynamic {

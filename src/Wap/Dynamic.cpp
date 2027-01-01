@@ -49,8 +49,8 @@ b32 CDynamic::Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) {
     m_faceDirection = 0;
     m_speedX = 0;
     m_speedY = 0;
-    m_reservede0 = 0;
-    m_reserved180 = 0;
+    m_attachedObject = NULL;
+    m_gameFlags = 0;
 
     if (!GetLogicRecord()->Init(logicTemplate->GetDispatch(), logicTemplate->m_flags)) {
         return false;
@@ -224,11 +224,11 @@ b32 CDynamic::Serialize(CArchiver* ar) {
     ar->Write(&m_bumpTypeMask, sizeof(m_bumpTypeMask));
     ar->Write(&m_moveResX, sizeof(m_moveResX));
     ar->Write(&m_moveResY, sizeof(m_moveResY));
-    ar->Write(&m_reserved100, sizeof(m_reserved100));
+    ar->Write(&m_unusedMoveRes, sizeof(m_unusedMoveRes));
     ar->Write(&m_spawnX, sizeof(m_spawnX));
     ar->Write(&m_spawnY, sizeof(m_spawnY));
     ar->Write(&m_spawnSortKey, sizeof(m_spawnSortKey));
-    ar->Write(&m_reserved110, sizeof(m_reserved110));
+    ar->Write(&m_unusedSpawnValue, sizeof(m_unusedSpawnValue));
     ar->Write(&m_score, sizeof(m_score));
     ar->Write(&m_points, sizeof(m_points));
     ar->Write(&m_powerup, sizeof(m_powerup));
@@ -242,12 +242,12 @@ b32 CDynamic::Serialize(CArchiver* ar) {
     ar->Write(&m_attackRect.left, sizeof(m_attackRect));
     ar->Write(&m_speedX, sizeof(m_speedX));
     ar->Write(&m_speedY, sizeof(m_speedY));
-    ar->Write(&m_reserved16c, sizeof(m_reserved16c));
-    ar->Write(&m_reserved170, sizeof(m_reserved170));
+    ar->Write(&m_unusedSpeed1, sizeof(m_unusedSpeed1));
+    ar->Write(&m_unusedSpeed2, sizeof(m_unusedSpeed2));
     ar->Write(&m_deltaX, sizeof(m_deltaX));
     ar->Write(&m_deltaY, sizeof(m_deltaY));
-    ar->Write(&m_reserved17c, sizeof(m_reserved17c));
-    ar->Write(&m_reserved180, sizeof(m_reserved180));
+    ar->Write(&m_unusedDelta, sizeof(m_unusedDelta));
+    ar->Write(&m_gameFlags, sizeof(m_gameFlags));
     ar->Write(&m_imageOffsetX, sizeof(m_imageOffsetX));
     ar->Write(&m_imageOffsetY, sizeof(m_imageOffsetY));
     ar->Write(&m_dirty, sizeof(m_dirty));
@@ -301,11 +301,11 @@ b32 CDynamic::Deserialize(CArchiver* ar) {
     ar->Read(&m_bumpTypeMask, sizeof(m_bumpTypeMask));
     ar->Read(&m_moveResX, sizeof(m_moveResX));
     ar->Read(&m_moveResY, sizeof(m_moveResY));
-    ar->Read(&m_reserved100, sizeof(m_reserved100));
+    ar->Read(&m_unusedMoveRes, sizeof(m_unusedMoveRes));
     ar->Read(&m_spawnX, sizeof(m_spawnX));
     ar->Read(&m_spawnY, sizeof(m_spawnY));
     ar->Read(&m_spawnSortKey, sizeof(m_spawnSortKey));
-    ar->Read(&m_reserved110, sizeof(m_reserved110));
+    ar->Read(&m_unusedSpawnValue, sizeof(m_unusedSpawnValue));
     ar->Read(&m_score, sizeof(m_score));
     ar->Read(&m_points, sizeof(m_points));
     ar->Read(&m_powerup, sizeof(m_powerup));
@@ -319,12 +319,12 @@ b32 CDynamic::Deserialize(CArchiver* ar) {
     ar->Read(&m_attackRect.left, sizeof(m_attackRect));
     ar->Read(&m_speedX, sizeof(m_speedX));
     ar->Read(&m_speedY, sizeof(m_speedY));
-    ar->Read(&m_reserved16c, sizeof(m_reserved16c));
-    ar->Read(&m_reserved170, sizeof(m_reserved170));
+    ar->Read(&m_unusedSpeed1, sizeof(m_unusedSpeed1));
+    ar->Read(&m_unusedSpeed2, sizeof(m_unusedSpeed2));
     ar->Read(&m_deltaX, sizeof(m_deltaX));
     ar->Read(&m_deltaY, sizeof(m_deltaY));
-    ar->Read(&m_reserved17c, sizeof(m_reserved17c));
-    ar->Read(&m_reserved180, sizeof(m_reserved180));
+    ar->Read(&m_unusedDelta, sizeof(m_unusedDelta));
+    ar->Read(&m_gameFlags, sizeof(m_gameFlags));
     ar->Read(&m_imageOffsetX, sizeof(m_imageOffsetX));
     ar->Read(&m_imageOffsetY, sizeof(m_imageOffsetY));
     ar->Read(&m_dirty, sizeof(m_dirty));

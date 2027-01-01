@@ -23,9 +23,7 @@ struct WwdGridNode : CBaseListItem {
                && m_position.y <= rect.bottom;
     }
 
-    // @identity-TODO: node construction and region seeding zero this word;
-    // grid traversal only consumes the bucket and coordinate members.
-    i32 m_reserved08;
+    i32 m_unused;
     BucketHead* m_bucket;
     CPoint m_position;
 };

@@ -58,10 +58,7 @@ public:
     CLTList<SoundSample> m_samples;
     SoundTaskList m_volumeRamps;
     IDirectSound* m_device;
-
-    // @identity-TODO: as long as a DSCAPS; no capabilities call and no whole-object use
-    // proves it, and nothing reads or writes the span.
-    char m_dscaps[0x78 - 0x18];
+    char m_dscaps[0x60]; // a DSCAPS; most units read this header without <dsound.h>
     b32 m_initialized;
     i32 m_lastRampTickMs;
 

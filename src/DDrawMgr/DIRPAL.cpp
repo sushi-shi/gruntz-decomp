@@ -64,7 +64,7 @@ b32 CDDPalette::CreateRGB(IDirectDraw2* dd, u8* rgb, u32 flags) {
 RVA(0x00147530, 0x54)
 void CDDPalette::Term() {
     m_pos = NULL;
-    m_reserved = 0;
+    m_unused = 0;
     if (m_palette != NULL) {
         // Retail bug: the DirectDraw palette is forgotten without a Release, so every palette the
         // game drops is leaked.

@@ -182,7 +182,7 @@ b32 CSprite::WriteSpriteState(CArchiver* ar) {
     if (ar == NULL) {
         return false;
     }
-    ar->Write(&m_reserved18c, sizeof(m_reserved18c));
+    ar->Write(&m_unusedFrameIndex, sizeof(m_unusedFrameIndex));
     ar->Write(&m_frameIndex, sizeof(m_frameIndex));
     b32 hasFrameImage = false;
     if (m_frameImage != NULL) {
@@ -208,7 +208,7 @@ b32 CSprite::ReadSpriteState(CArchiver* ar) {
     if (ar == NULL) {
         return false;
     }
-    ar->Read(&m_reserved18c, sizeof(m_reserved18c));
+    ar->Read(&m_unusedFrameIndex, sizeof(m_unusedFrameIndex));
     ar->Read(&m_frameIndex, sizeof(m_frameIndex));
     b32 hasFrameImage;
     ar->Read(&hasFrameImage, sizeof(hasFrameImage));
