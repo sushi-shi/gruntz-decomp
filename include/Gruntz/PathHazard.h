@@ -60,9 +60,6 @@ public:
     inline b32 CheckGruntContact();
     inline void UpdateFlash();
 
-    i32 HandleMovementAct();
-    i32 HandlePauseAct();
-
     double m_speed;
     DoubleVector2 m_pos;
     DoubleVector2 m_unit;

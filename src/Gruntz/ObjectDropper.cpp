@@ -289,8 +289,7 @@ void CDroppedObject::BuildStateMap() {
     CDroppedObject::m_stateMap[id] = static_cast<CActHandler>(&CDroppedObject::Dropping);
 
     ACT_NAME_ID(id2, "B")
-    CDroppedObject::m_stateMap[id2] =
-        static_cast<CActHandler>(&CDroppedObject::AdvanceImpactAnimation);
+    CDroppedObject::m_stateMap[id2] = static_cast<CActHandler>(&CDroppedObject::Hit);
 }
 
 RVA(0x000c7090, 0x230)
@@ -436,7 +435,4 @@ b32 CDroppedObjectShadow::Archive(CArchiver* ar, i32 mode, u32 typeId, long obje
     return true;
 }
 
-RVA(0x000c7be0, 0x5)
-i32 CDroppedObject::AdvanceImpactAnimation() {
-    return Hit();
-}
+RVA_COMPGEN(0x000c7be0, 0x5, ??_9@$BBM@AE)

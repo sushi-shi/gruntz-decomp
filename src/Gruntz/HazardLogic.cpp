@@ -1111,10 +1111,10 @@ void CPathHazard::ProcessState(u32 id) {
 RVA(0x000b3cc0, 0x2ac)
 void CPathHazard::BuildStateMap() {
     ACT_NAME_ID(id, "A")
-    CPathHazard::m_stateMap[id] = static_cast<CActHandler>(&CPathHazard::HandleMovementAct);
+    CPathHazard::m_stateMap[id] = static_cast<CActHandler>(&CPathHazard::Moving);
 
     ACT_NAME_ID(id2, "B")
-    CPathHazard::m_stateMap[id2] = static_cast<CActHandler>(&CPathHazard::HandlePauseAct);
+    CPathHazard::m_stateMap[id2] = static_cast<CActHandler>(&CPathHazard::Pause);
 }
 
 inline b32 CPathHazard::CheckGruntContact() {
@@ -1399,12 +1399,5 @@ b32 CPathHazard::Archive(CArchiver* stream, i32 mode, u32 typeId, long object) {
     return true;
 }
 
-RVA(0x000b5070, 0x5)
-i32 CPathHazard::HandleMovementAct() {
-    return Moving();
-}
-
-RVA(0x000b5080, 0x5)
-i32 CPathHazard::HandlePauseAct() {
-    return Pause();
-}
+RVA_COMPGEN(0x000b5070, 0x5, ??_9@$BEA@AE)
+RVA_COMPGEN(0x000b5080, 0x5, ??_9@$BEE@AE)

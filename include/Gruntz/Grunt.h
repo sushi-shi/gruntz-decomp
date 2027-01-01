@@ -780,7 +780,6 @@ public:
     Coord* GetTileAhead(Coord* out);
     void CalcSpeed(double dt);
     i32 SetAttackIdle();
-    i32 Attack2();
 
     void TurnToFace(i32 x, i32 y);
     void SetDirection(i32 unused, CDirection facing);

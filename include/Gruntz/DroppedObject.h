@@ -15,7 +15,6 @@ public:
     static CActReg m_stateMap;
     virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
 
-    i32 AdvanceImpactAnimation();
     RVA(0x00012560, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_DROPPEDOBJECT;

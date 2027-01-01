@@ -156,7 +156,7 @@ void CGrunt::BuildStateMap() {
     REGISTER_ACT(registry, "C", &CGrunt::Death);
     REGISTER_ACT(registry, "D", &CGrunt::Moving);
     REGISTER_ACT(registry, "E", &CGrunt::AttackIdle);
-    REGISTER_ACT(registry, "F", &CGrunt::Attack2);
+    REGISTER_ACT(registry, "F", &CGrunt::Attack);
     REGISTER_ACT(registry, "G", &CGrunt::UsingToy);
     REGISTER_ACT(registry, "H", &CGrunt::Struck);
     REGISTER_ACT(registry, "I", &CGrunt::UsingItem);
@@ -3435,8 +3435,4 @@ b32 CGrunt::FinishActiveAction() {
 #undef FINISH_ENTRANCE_DROP
 #undef COMPLETE_ENTRANCE_COMMIT
 
-RVA(0x0006b260, 0x5)
-i32 CGrunt::Attack2() {
-
-    return Attack();
-}
+RVA_COMPGEN(0x0006b260, 0x5, ??_9@$BCE@AE)
