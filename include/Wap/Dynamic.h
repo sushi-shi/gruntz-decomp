@@ -65,6 +65,12 @@ public:
         m_moveMode = mode;
     }
 
+    void SetObjectType(WwdObjectType type) {
+        m_objectType = type;
+    }
+    void SetHitTypeFlags(WwdObjectType flags) {
+        m_hitTypeFlags = flags;
+    }
     i32 GetFaceDirection() const {
         return m_faceDirection;
     }

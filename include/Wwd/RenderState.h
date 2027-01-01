@@ -53,6 +53,9 @@ struct WwdDirtyRect {
 // @identity-TODO: original class spelling is unavailable; runtime class is inherited.
 class CRenderState : public CWapObj {
 public:
+    void SetStateFlags(SpriteStateFlags flags) {
+        m_stateFlags = flags;
+    }
     b32 IsHidden() const {
         return HAS(m_stateFlags, SPRITE_STATE_NO_DRAW);
     }

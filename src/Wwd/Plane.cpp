@@ -602,15 +602,15 @@ i32 CPlane::ReadObjectRecord(const PlaneObjectRecord* record) {
 
     fields++;
     obj->AddFlags(*fields++);
-    obj->m_stateFlags = static_cast<SpriteStateFlags>(*fields++);
+    obj->SetStateFlags(static_cast<SpriteStateFlags>(*fields++));
     logicRecord->m_userFlags = *fields++;
 
-    obj->SetScore(*fields++);
-    obj->SetPoints(*fields++);
-    obj->SetPowerup(*fields++);
-    obj->SetDamage(*fields++);
-    obj->SetSmarts(*fields++);
-    obj->SetHealth(*fields++);
+    obj->m_score = *fields++;
+    obj->m_points = *fields++;
+    obj->m_powerup = *fields++;
+    obj->m_damage = *fields++;
+    obj->m_smarts = *fields++;
+    obj->m_health = *fields++;
     SET_RECT_COMPONENTS(obj->m_extent, *fields++, *fields++, *fields++, *fields++);
     SET_RECT_COMPONENTS(obj->m_area, *fields++, *fields++, *fields++, *fields++);
     SET_RECT_COMPONENTS(obj->m_switchRect, *fields++, *fields++, *fields++, *fields++);
@@ -643,28 +643,29 @@ i32 CPlane::ReadObjectRecord(const PlaneObjectRecord* record) {
     logicRecord->m_minY = *fields++;
     logicRecord->m_maxX = *fields++;
     logicRecord->m_maxY = *fields++;
-    obj->m_speedX = *fields++;
-    obj->m_speedY = *fields++;
+    obj->SetSpeedX(*fields++);
+    obj->SetSpeedY(*fields++);
     logicRecord->m_tweakX = *fields++;
     logicRecord->m_tweakY = *fields++;
     logicRecord->m_counter = *fields++;
-    logicRecord->SetSpeed(*fields++);
+    logicRecord->m_speed = *fields++;
     logicRecord->m_width = *fields++;
     logicRecord->m_height = *fields++;
     obj->m_direction = *fields++;
     obj->m_faceDirection = *fields++;
-    logicRecord->m_timeDelay = *fields++;
-    logicRecord->m_frameDelay = *fields++;
-    obj->m_objectType = static_cast<WwdObjectType>(*fields++);
-    obj->m_hitTypeFlags = static_cast<WwdObjectType>(*fields++);
+    u32 timeDelay = *fields++;
+    i32 frameDelay = *fields++;
+    logicRecord->m_timeDelay = timeDelay;
+    logicRecord->m_frameDelay = frameDelay;
+    obj->SetObjectType(static_cast<WwdObjectType>(*fields++));
+    obj->SetHitTypeFlags(static_cast<WwdObjectType>(*fields++));
 
-    u32 moveResX = *fields++;
-    if (moveResX > 0) {
-        obj->m_strideX = moveResX;
+    if (static_cast<u32>(*fields) > 0) {
+        obj->m_strideX = *fields;
     }
-    u32 moveResY = *fields++;
-    if (moveResY > 0) {
-        obj->m_strideY = moveResY;
+    fields++;
+    if (static_cast<u32>(*fields) > 0) {
+        obj->m_strideY = *fields;
     }
 
     m_spatialMgr->ParkObject(obj);
