@@ -332,6 +332,7 @@ b32 CDDrawShadeBlit::Decompress(u8* dest) {
     return true;
 }
 
+// @early-stop
 RVA(0x001495d0, 0x1a6)
 u8* CDDrawShadeBlit::EncodeRle16(const u8* src) {
     i32 i;
@@ -768,6 +769,7 @@ void CDDrawShadeBlit::BlitCopyMirrored(RECT* dst, CDDSurface* surf, RECT* clip, 
         convertRow(to, from, count);                                                               \
     }
 
+// @early-stop
 RVA(0x0014a200, 0x1570)
 void CDDrawShadeBlit::BlitShadedForward(RECT* dst, CDDSurface* surf, RECT* clip, b32 flip) {
     i32 pitch = surf->m_apiDesc.lPitch;
@@ -921,6 +923,7 @@ void CDDrawShadeBlit::BlitShadedForward(RECT* dst, CDDSurface* surf, RECT* clip,
     surf->Unlock();
 }
 
+// @early-stop
 RVA(0x0014b770, 0x1280)
 void CDDrawShadeBlit::BlitShadedMirrored(RECT* dst, CDDSurface* surf, RECT* clip, b32 flip) {
     i32 pitch = surf->m_apiDesc.lPitch;
@@ -1075,6 +1078,7 @@ void CDDrawShadeBlit::BlitShadedMirrored(RECT* dst, CDDSurface* surf, RECT* clip
     surf->Unlock();
 }
 
+// @early-stop
 RVA(0x0014c9f0, 0x5d0)
 void CDDrawShadeBlit::ConvertRow(u8* dst, u8* src, i32 count) {
     switch (m_drawType) {
@@ -1213,6 +1217,7 @@ void CDDrawShadeBlit::ConvertRow(u8* dst, u8* src, i32 count) {
     }
 }
 
+// @early-stop
 RVA(0x0014cfc0, 0x620)
 void CDDrawShadeBlit::ConvertRowMirrored(u8* dst, u8* src, i32 count) {
     u8* table;

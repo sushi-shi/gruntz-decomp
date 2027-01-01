@@ -481,6 +481,7 @@ i32 CDDSurface::SetDestColorKey(u32 key) {
     return SetColorKey(DDCKEY_DESTBLT, &ck);
 }
 
+// @early-stop
 RVA(0x0013ebb0, 0x126)
 void CDDSurface::FlipVertical() {
     if (GetHeight() <= 1) {

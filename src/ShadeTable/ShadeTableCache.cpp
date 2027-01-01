@@ -48,6 +48,7 @@ void CShadeTableCache::FreeTables() {
     m_arr.RemoveAll();
 }
 
+// @early-stop
 RVA(0x0014df40, 0x5f4)
 CShadeTable* CShadeTableCache::FlashTable(
     PALETTEENTRY* pal,
@@ -140,6 +141,7 @@ CShadeTable* CShadeTableCache::FlashTable(
     return t;
 }
 
+// @early-stop
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0014e540, 0x2ea)
@@ -182,6 +184,7 @@ CShadeTableCache::BrightRampTable(PALETTEENTRY* pal, i32 steps, i32 pct, i32 gam
     return t;
 }
 
+// @early-stop
 RVA(0x0014e830, 0x1b9)
 CShadeTable* CShadeTableCache::HueRampTable(PALETTEENTRY* pal, i32 steps, COLORREF color) {
     CShadeTable* t = new CShadeTable;
@@ -399,6 +402,7 @@ CShadeTable* CShadeTableCache::AddTable(float scale) {
     return t;
 }
 
+// @early-stop
 RVA(0x0014f310, 0x297)
 CShadeTable* CShadeTableCache::SubTable(COLORREF color) {
     CShadeTable* t = new CShadeTable;

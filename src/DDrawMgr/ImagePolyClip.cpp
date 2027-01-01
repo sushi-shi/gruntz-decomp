@@ -95,6 +95,7 @@ b32 PolyIsConvexCW(ClipVtx* verts, i32 count) {
     return dir == POLYGON_WINDING_CLOCKWISE;
 }
 
+// @early-stop
 RVA(0x00145f60, 0x242)
 void ImageRotateBlit(
     i32 destX,

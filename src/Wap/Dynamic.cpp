@@ -146,7 +146,6 @@ void CDynamic::AddLogicBump(char* key) {
     EnsureBumpLogic(GetWorld()->GetLogicRegistry()->GetLogic(key));
 }
 
-// @early-stop
 RVA(0x00151150, 0x190)
 b32 CDynamic::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     if (ar == NULL) {

@@ -20,7 +20,6 @@ b32 CContainerObject::Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) {
     return CDynamic::Setup(x, y, sortKey, logicTemplate) != false;
 }
 
-// @early-stop
 RVA(0x00166640, 0x13b)
 CSprite* CContainerObject::CreateObject(
     int id,

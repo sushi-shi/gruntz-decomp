@@ -513,7 +513,6 @@ static inline void ReadPlaneString(char* buf, const char*& cursor, i32 len) {
     buf[n] = 0;
 }
 
-// @early-stop
 RVA(0x00162af0, 0x806)
 i32 CPlane::ReadObjectRecord(const PlaneObjectRecord* record) {
     if (record == NULL) {

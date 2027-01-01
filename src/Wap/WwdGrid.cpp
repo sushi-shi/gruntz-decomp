@@ -88,7 +88,6 @@ void CWwdGrid::Remove(WwdRegion* r) {
     --m_count;
 }
 
-// @early-stop
 RVA(0x001918c0, 0x1a2)
 i32 CWwdGrid::Query(RECT q, b32 doRemove) {
     i32 fired = 0;

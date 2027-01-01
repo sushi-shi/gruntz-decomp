@@ -71,6 +71,7 @@ void FontRenderer::DrawLineClipped(
     DrawGlyphRun(text, surface, clipRect, x, y, blendGlyphs);
 }
 
+// @early-stop
 RVA(0x00179e70, 0x5ec)
 void FontRenderer::DrawGlyphRun(
     CString text,
@@ -383,7 +384,6 @@ CSize FontRenderer::MeasureText(CString text) {
     return extent;
 }
 
-// @early-stop
 RVA(0x0017ad10, 0x402)
 CSize FontRenderer::MeasureWrapped(CString remainingText, CRect bounds) {
     i32 y = bounds.top;

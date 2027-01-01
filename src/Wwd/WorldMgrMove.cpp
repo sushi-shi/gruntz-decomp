@@ -261,6 +261,7 @@ i32 CWorldMgr::ResolveTopY(CDynamic* t, i32 x, i32 y) {
     return t->GetScreenY();
 }
 
+// @early-stop
 RVA(0x00167ea0, 0x1b9)
 b32 CWorldMgr::BroadPhase(CDynamic* t, i32 candX, i32 candY) {
     if (!t->HasFlags(WWD_GAME_OBJECT_FLAG_COLLIDE_WITH_OBJECTS)) {

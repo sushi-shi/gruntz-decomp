@@ -435,6 +435,7 @@ inline void CDynamicMgr::CollideObjects(CDynamic* first, CDynamic* second) {
     }
 }
 
+// @early-stop
 RVA(0x00159f00, 0x22e)
 void CDynamicMgr::CollideBroadcast() {
     POSITION pos = m_list.GetHeadPosition();
@@ -908,6 +909,7 @@ b32 CDynamicMgr::WriteObjectSnapshots(CArchiver* ar, u32 flags) {
     return true;
 }
 
+// @early-stop
 RVA(0x0015ad30, 0x2ec)
 b32 CDynamicMgr::LoadObjects(CArchiver* ar, u32 count, u32 flags) {
     i32 savedCounter = 0;

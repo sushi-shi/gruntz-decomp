@@ -269,7 +269,6 @@ void CFaderShape::RenderFrame(u32 frame) {
     }
 }
 
-// @early-stop
 RVA(0x00181e50, 0x7b9)
 void CFaderShape::RenderPartialRoll(i32 col, i32 stripWidth) {
     i32 rollWidth = m_halfWidth * 2;

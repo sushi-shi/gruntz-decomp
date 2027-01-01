@@ -92,6 +92,7 @@ b32 CDDSurface::CreateFromBmpFile(CDirectDrawMgr* manager, const char* path, i32
     return created;
 }
 
+// @early-stop
 RVA(0x00143fc0, 0x142)
 b32 CDDSurface::DecodeBmp(CDirectDrawMgr* manager, void* data, u32 dataSize) {
     BmpFileImage* image = static_cast<BmpFileImage*>(data);
@@ -297,6 +298,7 @@ b32 CDDSurface::SaveBmp(const char* path, CFileImagePal* pal, b32 append) {
     return true;
 }
 
+// @early-stop
 RVA(0x00144640, 0x2be)
 b32 CDDSurface::SaveRle16(char* path, CFileImagePal* pal, b32 append) {
     if (!IsValid()) {

@@ -111,6 +111,7 @@ inline void CAniAdvanceCursor::StartTiming() {
     }
 }
 
+// @early-stop
 RVA(0x0015c360, 0x59c)
 i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
     if (m_animation == NULL) {
