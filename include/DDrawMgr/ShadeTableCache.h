@@ -47,7 +47,7 @@ struct CShadeTable {
 
     b32 LoadFromFile(CString path, i32 key = 0);
     b32 LoadFromMem(u8* buf, u32 len, i32 key = 0);
-    b32 ReadFrom(CFile* file, i32 key = 0);
+    b32 ReadFrom(CFile* file, i32 key);
     b32 SaveToFile(CString path);
 };
 

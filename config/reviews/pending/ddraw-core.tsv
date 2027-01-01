@@ -7,6 +7,7 @@ constants	call:c:@S@CDDrawShadeBlit@F@ConvertRowDoubleFwd#*c#S0_#I#I#:argument:3
 constants	call:c:@S@CDDrawShadeBlit@F@ConvertRowFlip#*c#S0_#I#:argument:3/via:CONDITIONAL_OPERATOR/>[0]	count/size	no pixels when the clip edge is already passed
 constants	call:c:@S@CDDrawShadeBlit@F@CopyRow#*c#S0_#I#:argument:3/via:CONDITIONAL_OPERATOR/>[0]	count/size	no pixels when the clip edge is already passed
 constants	call:c:@S@CDDrawShadeBlit@F@CopyRowFlip#*c#S0_#I#:argument:3/via:CONDITIONAL_OPERATOR/>[0]	count/size	no pixels when the clip edge is already passed
+constants	index:c:@S@LogPal256@FI@pes/via:-[1]//[1]	arithmetic	half of the reserved system colours stand at each end
 constants	index:c:@g_scratch/via:*[0]/-[1]	arithmetic	last pixel of the run
 constants	index:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@ConvertRowDouble#*c#S0_#I#I#@dstPix/via:/[1]	arithmetic	a row step in bytes as a step in 16-bit pixels
 constants	index:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@ConvertRowDoubleFwd#*c#S0_#I#I#@dstPix/via:/[1]	arithmetic	a row step in bytes as a step in 16-bit pixels
@@ -20,11 +21,14 @@ constants	operand(&):c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@ComputeColorMasks#@mask	a
 constants	operand(<):c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@ComputeColorMasks#@bit	count/size	bits of a DWORD mask
 constants	operand(<):c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@SetDisplayPaletteFromTrailingRgb#*c#i#I#@size	keep	round lower bound for a file image that ends in a palette; no shared meaning
 constants	operand(>=):c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@EncodeRle16#*1c#@x/via:-[1]	arithmetic	last column of the row
+constants	operand(|):c:@Ea@PID_TRANSPARENCY@PID_GRAMMAR_SKIPRUN/via:|[0]/|[1]	keep	0x08, a PID flag no decoder reads
+constants	operand(|):c:@Ea@PID_TRANSPARENCY@PID_GRAMMAR_SKIPRUN/via:|[1]	keep	0x10, a PID flag no decoder reads
 constants	return:c:@S@CImageSetRegistry@F@FindFrameIdentity#*$@S@CImage#*C#*I#	keep	done: b32 with true and false
 constants	return:c:@S@CImageSetRegistry@F@HasWithPrefix#*1C#	keep	done: b32 with true and false
 constants	return:c:@S@CImageSetRegistry@F@IsReady#	keep	done: b32 with true
 constants	return:c:@S@CImageSetRegistry@F@LoadImageSetsFromTree#*$@S@CRezDir#*1C#S2_#	count/size	no set loaded
 constants	return:c:@S@CImageSetRegistry@F@ReloadImageSetsFromTree#*$@S@CRezDir#*1C#S2_#/via:UNARY_OPERATOR	keep	failure, where a success returns a count; the callers in the states compare with -1
+constants	unparsed:DDrawShadeBlit.cpp	arithmetic	every second row, in SHADE_RUN
 constants	value:c:@S@CDDPalette@FI@m_colorCount	count/size	no fade running
 constants	value:c:@S@CDDPalette@FI@m_firstColorIndex	keep	first palette entry
 constants	value:c:@S@CDDPalette@FI@m_reserved	keep	zeroed by the constructor and Destroy, never read
@@ -42,12 +46,16 @@ constants	value:c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@ComputeColorMasks#@firstBit/vi
 constants	value:c:DDrawShadeBlit.cpp@S@CDDrawShadeBlit@F@EncodeRle16#*1c#@pos/via:+=/+[1]	arithmetic	the run byte itself
 constants	value:c:DDrawWorkerRegistry.cpp@S@CImageSetRegistry@F@LoadImageSetsFromTree#*$@S@CRezDir#*1C#S2_#@buf	count/size	room for a resource name
 constants	value:c:DDrawWorkerRegistry.cpp@S@CImageSetRegistry@F@ReloadImageSetsFromTree#*$@S@CRezDir#*1C#S2_#@buf	count/size	room for a resource name
+constants	value:c:DIRPAL.cpp@S@CDDPalette@F@CaptureSystemPalette#@hr	sdk:DD_OK	compared with DD_OK; the 0 is the first palette entry of SetEntries
 constants	value:c:DIRPAL.cpp@S@CDDPalette@F@StartFadeToColor#I#I#C#C#C#I#@hr	sdk:DD_OK	compared with DD_OK
 constants	value:c:DIRPAL.cpp@S@CDDPalette@F@StartFadeToPalette#I#I#*$@S@tagPALETTEENTRY#I#@hr	sdk:DD_OK	compared with DD_OK
 constants	value:c:ShadeTableCache.cpp@S@CShadeTableCache@F@FlashTable#*$@S@tagPALETTEENTRY#I#I#I#I#@bn/via:CXX_STATIC_CAST_EXPR/CONDITIONAL_OPERATOR/<[0]/+[0]/*[0]/CXX_STATIC_CAST_EXPR//[1]	arithmetic	percent
 constants	value:c:ShadeTableCache.cpp@S@CShadeTableCache@F@FlashTable#*$@S@tagPALETTEENTRY#I#I#I#I#@gn/via:CXX_STATIC_CAST_EXPR/CONDITIONAL_OPERATOR/<[0]/+[0]/*[0]/CXX_STATIC_CAST_EXPR//[1]	arithmetic	percent
 constants	value:c:ShadeTableCache.cpp@S@CShadeTableCache@F@FlashTable#*$@S@tagPALETTEENTRY#I#I#I#I#@rn/via:CXX_STATIC_CAST_EXPR/CONDITIONAL_OPERATOR/<[0]/+[0]/*[0]/CXX_STATIC_CAST_EXPR//[1]	arithmetic	percent
 constants	value:c:ShadeTableCache.cpp@S@CShadeTableCache@F@HsvShiftTable#*$@S@tagPALETTEENTRY#I#I#I#I#@scale/via:+[0]/*[1]//[0]/*[0]/-[1]	arithmetic	percent
+constants	value:c:ShadeTableCache.h@S@CShadeTable@F@LoadFromFile#$@S@CString#I#@key	keep	no key: every caller of the game leaves it out, and the Claw build has none
+constants	value:c:ShadeTableCache.h@S@CShadeTable@F@LoadFromMem#*c#i#I#@key	keep	no key: every caller of the game leaves it out, and the Claw build has none
+constants	value:c:ShadeTableCache.h@S@CShadeTable@F@Set#i#I#@key	keep	no key: every caller of the game leaves it out, and the Claw build has none
 globals	0x00283eb8	rename	to s_logEnabled; done; a file static, only this unit refers to it
 globals	0x00283ebc	rename	to s_msgBoxEnabled; done; a file static, only this unit refers to it
 globals	0x00283ec0	rename	to s_beepEnabled; done; a file static, only this unit refers to it
@@ -115,8 +123,11 @@ names	function:BuildColorChannelTables	keep	fills the blend tables after the cha
 names	function:CreateDirectDrawVia	keep	the DDENUMCALLBACK that asks the factory of Init for a DirectDraw object; now has the SDK signature
 names	function:DDrawLogLine	keep	empty in retail; the log strings of the library go through it
 names	function:DdEnumModesCallback	keep	the DDENUMMODESCALLBACK of EnumerateDisplayModes; now has the SDK signature
+names	function:MapGetNext@DDrawWorkerRegistry.cpp	keep	new: as MapLookup
+names	function:MapLookup@DDrawWorkerRegistry.cpp	keep	new: the CMapStringToOb form of the two helpers of Utils/MapTyped.h; proposal to move it there
 names	function:RestoreLostSurfaces	keep	calls the restore handler; its log line says restore handler
 names	function:SetShadeDescr	rename:SetDefaultShadeTable	proposal: Select takes the table it stored when its own argument is NULL; LightMgr.cpp calls it and LightMgr.h declares it
+names	global:PID_SHADE_FILE_FLAGS@DDrawShadeBlit.cpp	keep	new: the flag word SavePid gives a file, 0x3d
 names	global:g_ddBeepEnabled@DDrawMgrReportError.cpp	rename:s_beepEnabled	done: as s_logEnabled
 names	global:g_ddLogEnabled@DDrawMgrReportError.cpp	rename:s_logEnabled	done: a file static like the same four flags of the sound, input and network reporters; fits retail's .bss order
 names	global:g_ddMsgBoxEnabled@DDrawMgrReportError.cpp	rename:s_msgBoxEnabled	done: as s_logEnabled
@@ -132,6 +143,8 @@ names	global:g_pal@ShadeTableCache.cpp	rename:s_pal	done: a file static
 names	global:g_palette16ShadeTable	rename:s_palette16ShadeTable	done: file static
 names	global:g_restoreHandler	keep	the log line calls it restore handler
 names	global:g_srcByLevelShadeTable	rename:s_srcByLevelShadeTable	done: file static
+names	macro:FADE_CHANNEL@DIRPAL.cpp	keep	new: one step of a colour channel, fifteen times before
+names	macro:SHADE_RUN@DDrawShadeBlit.cpp	keep	new: one run of a shaded blit, ten identical blocks before
 names	method:CDDPalette::Apply	keep	writes the entries GetEntries read back into the palette object; dead in retail
 names	method:CDDPalette::BlendRange	keep	one step of a percent blend of a range towards a colour
 names	method:CDDPalette::CaptureSystemPalette	rename:MakeIdentity	proposal: body of CDibPal::MakeIdentity (surviving source, lineage row 973) plus writing the entries back; AniRecord.cpp calls it
@@ -164,6 +177,7 @@ names	method:CDDrawShadeBlit::CopyRowFlip	rename:CopyRowMirrored	done: BlitCopyM
 names	method:CDDrawShadeBlit::Teardown	rename:~CDDrawShadeBlit	proposal: it is the destructor. CImage::Unload calls it and then operator delete under one null test, which is what delete m_owned compiles to (measured); CImage.cpp is on another lane
 names	method:CDirectDrawMgr::Create24BitPrimarySurface	rename:CreateFlippingPrimarySurface	proposal: it asks for DDSCAPS_COMPLEX, DDSCAPS_FLIP and a back buffer count, and for no depth; DDrawSurfacePair.cpp calls it
 names	method:CDirectDrawMgr::GetCapsChecked	rename:UpdateCaps	proposal, inferred: protected HRESULT UpdateCaps() fits the slot of this inline of ddrawmgr.h and no public form does; its two calls in a row with dropped results are two public inlines around it
+names	method:CDirectDrawMgr::SetInitError	keep	new: the first error stays, seven places wrote it out; CWap::SetInitError is the same member of the sister class
 names	method:CImageSetRegistry::ClearImageSets	keep	deletes every set
 names	method:CImageSetRegistry::CreateBlankFrameByKey	keep	CreateBlankFrame of the named set, which it makes when missing
 names	method:CImageSetRegistry::CreateBlankFrameForImageSet	keep	CreateBlankFrame of the given set
@@ -194,4 +208,5 @@ names	method:CShadeTableCache::HueRampTable	rename:ColorRampTable	proposal: a ra
 names	method:CShadeTableCache::SubTable	rename:TintTable	proposal: blends every 4-4-4 colour towards the given one in sixteen levels, nothing is subtracted; LightMgr.cpp calls it
 names	struct:CDDPalette	keep	inferred from CDDSurface; the library has no RTTI and no jump, so no build tests it
 names	struct:DisplayResolution	keep	result of the resolution searches
+names	typedef:DirectDrawFactoryFn	keep	new: the function Init hands to DirectDrawEnumerate as its context; the four SDK callback parameters fix its type
 names	typedef:ShadeRect	rename:RECT	proposal: an alias of tagRECT that only CImage.cpp still uses; drop it there and here
