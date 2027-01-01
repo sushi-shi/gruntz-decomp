@@ -1469,23 +1469,20 @@ b32 CCompConAI::HandleUnitContact(CGrunt* actor, CGrunt* other) {
         return true;
     }
 
-    i32 ycoord = actor->GetScreenTileY();
-    i32 xcoord = actor->GetScreenTileX();
-    ycoord += GetRandom(9) - 5;
-    i32 r2 = GetRandom(9);
-    RECT box;
-    box.left = actor->GetScreenTileX() - 5;
-    xcoord += r2 - 5;
-    box.right = actor->GetScreenTileX() + 5;
-    CMapMgr* board = m_mapMgr;
-    box.bottom = actor->GetScreenTileY() + 5;
-    box.top = actor->GetScreenTileY() - 5;
-
-    board->Clip(&box);
+    Coord goal = actor->GetScreenTile();
+    goal.m_y += GetRandom(9) - 5;
+    goal.m_x += GetRandom(9) - 5;
+    CRect box(
+        actor->GetScreenTile().m_x - 5,
+        actor->GetScreenTile().m_y - 5,
+        actor->GetScreenTile().m_x + 5,
+        actor->GetScreenTile().m_y + 5
+    );
+    m_mapMgr->Clip(&box);
     RouteUnitTo(
         actor,
-        xcoord,
-        ycoord,
+        goal.m_x,
+        goal.m_y,
         BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKES) | BRICKZ_CELL_OCCUPIED,
         0,
         0
