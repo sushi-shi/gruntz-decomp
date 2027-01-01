@@ -429,7 +429,7 @@ public:
         m_isBuiltInBattlezLevel = builtIn;
     }
 
-    CWap* const& World() {
+    CWap* World() {
         return m_world;
     }
 
