@@ -28,7 +28,8 @@ i32 CGameLevel::ApplyMove(CDynamic* target, i32 destX, i32 destY, i32 moveFlags)
             result = MoveAxisAligned(target, destX, destY, moveFlags);
             break;
         case MOVE_DIRECT:
-            SET_SCREEN_POS(target, destX, destY);
+            target->SetScreenX(destX);
+            target->SetScreenY(destY);
             break;
     }
 
@@ -108,7 +109,8 @@ i32 CGameLevel::MoveAxisAligned(CDynamic* t, i32 x, i32 y, i32 flags) {
     } else if (y < curY) {
         result |= MoveStepYLo(t, x, y, &y, flags);
     }
-    SET_SCREEN_POS(t, x, y);
+    t->SetScreenX(x);
+    t->SetScreenY(y);
     return result;
 }
 

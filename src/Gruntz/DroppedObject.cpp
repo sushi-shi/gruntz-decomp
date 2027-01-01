@@ -216,7 +216,8 @@ i32 CObjectDropper::Idle() {
         }
     }
 
-    SET_SCREEN_POS(m_object, static_cast<i32>(m_posX), static_cast<i32>(m_posY));
+    m_object->SetScreenX(static_cast<i32>(m_posX));
+    m_object->SetScreenY(static_cast<i32>(m_posY));
     return 0;
 }
 
@@ -268,11 +269,8 @@ CDroppedObject::CDroppedObject(CDynamic* obj)
     i32 landY = (m_object->m_screenY & ~TILE_MASK_PX) + TILE_HALF_PX;
     i32 landX = (m_object->m_screenX & ~TILE_MASK_PX) + TILE_HALF_PX;
     m_landY = landY;
-    SET_SCREEN_POS(
-        m_object,
-        landX,
-        landY - g_buteMgr.GetInt("Hazardz", "DroppedObjectYOffset", 320)
-    );
+    m_object->SetScreenX(landX);
+    m_object->SetScreenY(landY - g_buteMgr.GetInt("Hazardz", "DroppedObjectYOffset", 320));
     m_fallY = m_object->m_screenY;
     m_object->SetSortKey(SORTKEY_ACTOR_FRONT);
     u32 timePerTile = g_buteMgr.GetDword("Hazardz", "DroppedObjectTimePerTile", 1000);

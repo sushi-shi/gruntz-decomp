@@ -273,11 +273,8 @@ i32 CGruntToySprite::Idle() {
         m_lastLayer = toyType;
         m_object->SetImageFrame(IDX(toyType));
     }
-    SET_SCREEN_POS(
-        m_object,
-        grunt->GetSpriteObject()->m_screenX,
-        grunt->GetSpriteObject()->m_screenY - 32
-    );
+    m_object->SetScreenX(grunt->GetSpriteObject()->m_screenX);
+    m_object->SetScreenY(grunt->GetSpriteObject()->m_screenY - 32);
     return 0;
 }
 
@@ -383,11 +380,8 @@ i32 CGruntPowerupSprite::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     CGrunt* grunt = FindGruntByIdentity(g_gameReg, m_gruntIdentity);
     if (grunt != NULL) {
-        SET_SCREEN_POS(
-            m_object,
-            grunt->GetSpriteObject()->m_screenX,
-            grunt->GetSpriteObject()->m_screenY
-        );
+        m_object->SetScreenX(grunt->GetSpriteObject()->m_screenX);
+        m_object->SetScreenY(grunt->GetSpriteObject()->m_screenY);
     }
     return 0;
 }

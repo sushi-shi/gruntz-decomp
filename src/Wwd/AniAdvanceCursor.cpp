@@ -247,11 +247,8 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
                 break;
             }
             case WWDPOS_MOVE_ABSOLUTE:
-                SET_SCREEN_POS(
-                    m_boundObject,
-                    m_currentRecord->m_positionParameterX,
-                    m_currentRecord->m_positionParameterY
-                );
+                m_boundObject->SetScreenX(m_currentRecord->m_positionParameterX);
+                m_boundObject->SetScreenY(m_currentRecord->m_positionParameterY);
                 break;
             default:
                 break;

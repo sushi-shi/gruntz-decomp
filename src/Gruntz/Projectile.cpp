@@ -336,9 +336,11 @@ void CProjectile::Move() {
                 SetFlightAnimation(4);
             }
         }
-        SET_SCREEN_POS(m_object, offX + m_curX, offY + m_curY);
+        m_object->SetScreenX(offX + m_curX);
+        m_object->SetScreenY(offY + m_curY);
         if (m_shadow != NULL) {
-            SET_SCREEN_POS(m_shadow, x, y);
+            m_shadow->SetScreenX(x);
+            m_shadow->SetScreenY(y);
         }
         return;
     }
@@ -476,9 +478,11 @@ void CBoomerang::Move() {
     double sinAngle;
     double cosAngle;
     if (m_returning == false && m_orbitAngle > 3.1415927) {
-        SET_SCREEN_POS(m_object, m_targetPxX, m_targetPxY);
+        m_object->SetScreenX(m_targetPxX);
+        m_object->SetScreenY(m_targetPxY);
         if (m_shadow != NULL) {
-            SET_SCREEN_POS(m_shadow, m_targetPxX, m_targetPxY);
+            m_shadow->SetScreenX(m_targetPxX);
+            m_shadow->SetScreenY(m_targetPxY);
         }
         m_returning = true;
     } else if (m_orbitAngle > 6.2831854 && m_returning != false) {
@@ -506,9 +510,11 @@ void CBoomerang::Move() {
     m_posX += m_orbitCenter.m_x;
     m_posY += m_orbitCenter.m_y;
     m_orbitAngle += angleDelta;
-    SET_SCREEN_POS(m_object, static_cast<i32>(m_posX), static_cast<i32>(m_posY));
+    m_object->SetScreenX(static_cast<i32>(m_posX));
+    m_object->SetScreenY(static_cast<i32>(m_posY));
     if (m_shadow != NULL) {
-        SET_SCREEN_POS(m_shadow, static_cast<i32>(m_posX), static_cast<i32>(m_posY));
+        m_shadow->SetScreenX(static_cast<i32>(m_posX));
+        m_shadow->SetScreenY(static_cast<i32>(m_posY));
     }
 }
 

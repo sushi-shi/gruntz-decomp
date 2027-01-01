@@ -16,14 +16,6 @@
 #include <Gruntz/SoundState.h>
 #include <Gruntz/Sprite.h>
 
-static __inline void SetSpriteScreenX(CSprite* sprite, i32 x) {
-    sprite->m_screenX = x;
-}
-
-static __inline void SetSpriteScreenY(CSprite* sprite, i32 y) {
-    sprite->m_screenY = y;
-}
-
 #define PLAY_TAB_SOUND(tab, key)                                                                   \
     if (m_activeTab == tab && m_position != STATUSBAR_HIDDEN) {                                    \
         g_gameReg->World()->SoundRegistry()->PlaySound(key);                                       \

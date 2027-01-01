@@ -174,7 +174,8 @@ CSingleFrameMessage::CSingleFrameMessage(CDynamic* obj)
     half.cy = bounds.Height() / 2;
     half.cx = bounds.Width() / 2;
     CPoint center = bounds.TopLeft() + half;
-    SET_SCREEN_POS(m_object, center.x, center.y);
+    m_object->SetScreenX(center.x);
+    m_object->SetScreenY(center.y);
 }
 
 RVA_DYNINIT(0x000ab510, 0xa, CSingleFrameMessage::m_stateMap)

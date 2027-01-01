@@ -63,6 +63,19 @@ public:
         m_stateFlags &= ~SPRITE_STATE_NO_DRAW;
     }
 
+    i32 GetScreenX() const {
+        return m_screenX;
+    }
+    i32 GetScreenY() const {
+        return m_screenY;
+    }
+    void SetScreenX(i32 x) {
+        m_screenX = x;
+    }
+    void SetScreenY(i32 y) {
+        m_screenY = y;
+    }
+
     void StopFlashing() {
         m_stateFlags &= ~SPRITE_STATE_FLASH;
     }
@@ -126,8 +139,8 @@ public:
 };
 
 #define SET_SCREEN_POS(node, x, y)                                                                 \
-    (node)->m_screenX = (x);                                                                       \
-    (node)->m_screenY = (y)
+    (node)->SetScreenX(x);                                                                         \
+    (node)->SetScreenY(y)
 
 #define SET_DRAW_FILL_SPLIT(activeNode, node, mode, table)                                         \
     activeNode->m_hasShadeOverride = true;                                                         \

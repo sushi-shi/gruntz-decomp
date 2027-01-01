@@ -776,7 +776,8 @@ void CGrunt::FinalizeStep(char* name) {
         } else if (dirY < 0.0 && y < m_lastTilePx.m_y) {
             y = m_lastTilePx.m_y;
         }
-        SET_SCREEN_POS(m_object, x, y);
+        m_object->SetScreenX(x);
+        m_object->SetScreenY(y);
         m_object->SetSortKey(m_object->m_screenY + 100000);
         return;
     }

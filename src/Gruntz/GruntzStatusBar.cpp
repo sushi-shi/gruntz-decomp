@@ -321,8 +321,8 @@ b32 CGruntzStatusBar::SetSpritePos(i32 x, i32 y) {
     if (m_collapsedSprite == NULL) {
         return false;
     }
-    SetSpriteScreenX(m_collapsedSprite, x);
-    SetSpriteScreenY(m_collapsedSprite, y);
+    m_collapsedSprite->SetScreenX(x);
+    m_collapsedSprite->SetScreenY(y);
     m_collapsedSpriteX = x;
     m_collapsedSpriteY = y;
     return true;

@@ -26,11 +26,8 @@ inline b32 CGruntVoice::PositionIndicatorAtLogicObject() {
         return false;
     }
     m_object->Show();
-    SET_SCREEN_POS(
-        m_object,
-        logic->GetSpriteObject()->m_screenX,
-        logic->GetSpriteObject()->m_screenY - 0x32
-    );
+    m_object->SetScreenX(logic->GetSpriteObject()->m_screenX);
+m_object->SetScreenY(logic->GetSpriteObject()->m_screenY - 0x32);
     return true;
 }
 
@@ -48,7 +45,8 @@ inline b32 CGruntVoice::PositionIndicatorAtSourceObject() {
             dx = layer->m_originX;
             dy = layer->m_originY;
         }
-        SET_SCREEN_POS(m_object, resolved->m_screenX + dx, resolved->m_screenY + dy - 0x32);
+        m_object->SetScreenX(resolved->m_screenX + dx);
+m_object->SetScreenY(resolved->m_screenY + dy - 0x32);
         return true;
     }
     return false;

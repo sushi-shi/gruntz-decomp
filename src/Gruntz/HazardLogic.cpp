@@ -506,7 +506,8 @@ i32 CRollingBall::Idle() {
         newY = static_cast<i32>(floor(m_posY));
     }
 
-    SET_SCREEN_POS(m_object, newX, newY);
+    m_object->SetScreenX(newX);
+    m_object->SetScreenY(newY);
     m_object->SetSortKey(SORTKEY_ROLLING_BALL_BASE + m_object->m_screenY);
     return 0;
 }
@@ -558,7 +559,8 @@ CSpotLight::CSpotLight(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE)
     } else {
         pixelX -= m_object->GetSmarts() << TILE_SHIFT_PX;
     }
-    SET_SCREEN_POS(m_object, pixelX, pixelY);
+    m_object->SetScreenX(pixelX);
+    m_object->SetScreenY(pixelY);
     double x = pixelX;
     m_position.m_x = x;
     m_position.m_y = y;
@@ -628,11 +630,8 @@ i32 CSpotLight::Idle() {
         if (grunt != NULL && grunt->GetPowerupType() != GRUNT_INVULNERABLE
             && (m_isQuestz == false || m_targetPlayerIndex == 0)) {
             SET_ANIMATION_ACT("B");
-            SET_SCREEN_POS(
-                m_object,
-                grunt->GetSpriteObject()->m_screenX,
-                grunt->GetSpriteObject()->m_screenY
-            );
+            m_object->SetScreenX(grunt->GetSpriteObject()->m_screenX);
+            m_object->SetScreenY(grunt->GetSpriteObject()->m_screenY);
             if (m_object->GetScore() == SPOTLIGHT_OF_UFO) {
                 g_gameReg->GetTriggerMgr()
                     ->RemoveGrunt(m_targetPlayerIndex, m_targetUnitIndex, DEATH_MELT, -1);
@@ -888,7 +887,8 @@ i32 CKitchenSlime::Idle() {
         newY = static_cast<i32>(floor(m_posY));
     }
 
-    SET_SCREEN_POS(m_object, newX, newY);
+    m_object->SetScreenX(newX);
+    m_object->SetScreenY(newY);
     return 0;
 }
 
@@ -1216,7 +1216,8 @@ i32 CPathHazard::Moving() {
         }
     }
 
-    SET_SCREEN_POS(m_object, newX, newY);
+    m_object->SetScreenX(newX);
+    m_object->SetScreenY(newY);
     return 0;
 }
 

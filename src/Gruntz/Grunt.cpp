@@ -2293,7 +2293,8 @@ b32 CGrunt::IsDropReady(b32 clearArrivalState) {
         AddHeadCoord(g_coordPool.PopCopy(tile));
     }
 
-    SET_SCREEN_POS(m_object, m_commitPx.m_x, m_commitPx.m_y);
+    m_object->SetScreenX(m_commitPx.m_x);
+    m_object->SetScreenY(m_commitPx.m_y);
     object = m_object;
     object->SetSortKey(object->m_screenY + SORTKEY_ROLLING_BALL_BASE);
 
@@ -2318,7 +2319,8 @@ b32 CGrunt::IsDropReady(b32 clearArrivalState) {
 
 RVA(0x000517b0, 0x7d)
 void CGrunt::SnapToLastTile(b32 clearArrivalState) {
-    SET_SCREEN_POS(m_object, m_lastTilePx.m_x, m_lastTilePx.m_y);
+    m_object->SetScreenX(m_lastTilePx.m_x);
+    m_object->SetScreenY(m_lastTilePx.m_y);
     CSprite* object = m_object;
     object->SetSortKey(object->m_screenY + SORTKEY_ROLLING_BALL_BASE);
     SetEntrancePos(clearArrivalState, 1);
@@ -2800,7 +2802,8 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
     m_triggerMgr->ApplySwitch(this, m_object->m_screenX, m_object->m_screenY);
     {
         DECLARE_TILE_CENTER_PIXEL_PAIR(spawnPx, spawnPy, tileX, tileY)
-        SET_SCREEN_POS(m_object, spawnPx, spawnPy);
+        m_object->SetScreenX(spawnPx);
+        m_object->SetScreenY(spawnPy);
         g_gameReg->GetMapMgr()->ReleaseCellOccupancy(
             m_lastTilePx.m_x >> TILE_SHIFT_PX,
             m_lastTilePx.m_y >> TILE_SHIFT_PX

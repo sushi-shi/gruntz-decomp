@@ -52,22 +52,6 @@ inline CSprite* CreateSimpleAnimationSprite(i32 sortKey) {
     );
 }
 
-inline i32 GetScreenX(const CDynamic* object) {
-    return object->m_screenX;
-}
-
-inline i32 GetScreenY(const CDynamic* object) {
-    return object->m_screenY;
-}
-
-inline void SetScreenX(CDynamic* object, i32 x) {
-    object->m_screenX = x;
-}
-
-inline void SetScreenY(CDynamic* object, i32 y) {
-    object->m_screenY = y;
-}
-
 inline void DecodeCheatCode(CString* code) {
     for (i32 i = 0; i < code->GetLength(); i++) {
         code->SetAt(i, static_cast<char>((*code)[i] - CHEAT_CODE_SHIFT));
