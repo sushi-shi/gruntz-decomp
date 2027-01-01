@@ -23,19 +23,19 @@ DATA(0x002bed08)
 u8 g_scratch[1280];
 
 DATA(0x002bf208)
-CShadeTable* g_dstBySrcShadeTable = NULL;
+static CShadeTable* s_dstBySrcShadeTable = NULL;
 DATA(0x002bf20c)
-CShadeTable* g_dstByLevelShadeTable = NULL;
+static CShadeTable* s_dstByLevelShadeTable = NULL;
 DATA(0x002bf210)
-CShadeTable* g_srcByLevelShadeTable = NULL;
+static CShadeTable* s_srcByLevelShadeTable = NULL;
 DATA(0x002bf214)
-CShadeTable* g_lerpLevelShadeTable = NULL;
+static CShadeTable* s_lerpLevelShadeTable = NULL;
 DATA(0x002bf218)
-CShadeTable* g_greyShadeTable = NULL;
+static CShadeTable* s_rgb444ShadeTable = NULL;
 DATA(0x002bf21c)
-CShadeTable* g_dstBySrc16ShadeTable = NULL;
+static CShadeTable* s_dstBySrc16ShadeTable = NULL;
 DATA(0x002bf220)
-CShadeTable* g_palette16ShadeTable = NULL;
+static CShadeTable* s_palette16ShadeTable = NULL;
 
 RVA(0x00148ce0, 0x2f)
 CDDrawShadeBlit::CDDrawShadeBlit() {
@@ -142,7 +142,7 @@ b32 CDDrawShadeBlit::BuildFromSurface(CDDSurface* surf, i32 keyVal, PALETTEENTRY
     if (bits == NULL) {
         return false;
     }
-    i32 r = BuildRle(
+    b32 built = BuildRle(
         bits,
         surf->GetWidth(),
         surf->GetHeight(),
@@ -151,7 +151,7 @@ b32 CDDrawShadeBlit::BuildFromSurface(CDDSurface* surf, i32 keyVal, PALETTEENTRY
         palette
     );
     surf->Unlock();
-    return r;
+    return built;
 }
 
 // @dead-code
@@ -162,13 +162,13 @@ b32 CDDrawShadeBlit::LoadFromFile(CString name, ColorDepth fmt) {
     if (!file.Open(name, CFile::modeRead | CFile::typeBinary, NULL)) {
         return false;
     }
-    RecordBytes<PidHeader> fileData;
-    fileData.m_bytes = new u8[file.GetLength()];
-    file.Read(fileData.m_bytes, file.GetLength());
-    i32 r = Build(fileData.m_rec, file.GetLength(), fmt);
+    u8* data = new u8[file.GetLength()];
+    file.Read(data, file.GetLength());
+    // byte-forced: the whole file was read into the buffer.
+    b32 built = Build(reinterpret_cast<PidHeader*>(data), file.GetLength(), fmt);
     file.Close();
-    delete[] fileData.m_bytes;
-    return r;
+    delete[] data;
+    return built;
 }
 
 RVA(0x001490d0, 0x173)
@@ -261,29 +261,33 @@ b32 CDDrawShadeBlit::WritePidFile(CString path, PidWriteHeader header) {
     return true;
 }
 
-// Preserved compiler bug: direct member writes leave header.flags uninitialized.
+// A saved file is transparent, for system memory and run-length coded. No decoder
+// reads 0x08 and 0x10.
+const i32 PID_SHADE_FILE_FLAGS =
+    IDX(PID_TRANSPARENCY) | IDX(PID_SYSTEM_MEMORY) | 0x08 | 0x10 | IDX(PID_GRAMMAR_SKIPRUN);
+
+// cl computes m_flags here and never stores it: the file gets an uninitialized word.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001493b0, 0xfd)
-
 b32 CDDrawShadeBlit::SavePid(CString path, i32 offsetX, i32 offsetY) {
     if (m_srcBpp != PIXEL8_BYTES_PER_PIXEL) {
         return false;
     }
     PidWriteHeader header;
-    header.m_formatTag = 0;
-    header.m_flags = 0x3d;
+    header.m_id = 0;
+    header.m_flags = PID_SHADE_FILE_FLAGS;
     if (m_palette != NULL) {
-        header.m_flags = 0xbd;
+        header.m_flags = PID_SHADE_FILE_FLAGS | IDX(PID_EMBEDDED_PALETTE);
     }
     header.m_width = m_width;
     header.m_height = m_height;
     header.m_offsetX = offsetX;
     header.m_offsetY = offsetY;
-    header.m_fill = 0;
-    header.m_reserved1c = 0;
+    header.m_user1 = 0;
+    header.m_user2 = 0;
     if (m_colorKey != -1) {
-        header.m_fill = static_cast<u8>(m_colorKey);
+        header.m_user1 = static_cast<u8>(m_colorKey);
         header.m_flags |= IDX(PID_FILL_IS_WORD);
     }
     if (m_palette != NULL) {
@@ -307,16 +311,17 @@ b32 CDDrawShadeBlit::Decompress(u8* dest) {
         fill = 0;
     }
     i32 x = 0;
-    i32 cursor = 0;
-    for (i32 y = 0; y < m_height;) {
-        if (m_rleData[cursor] & SHADE_RLE_TRANSPARENT_FLAG) {
-            memset(dest + y * m_width + x, fill, m_rleData[cursor] - SHADE_RLE_TRANSPARENT_FLAG);
-            x += m_rleData[cursor] - SHADE_RLE_TRANSPARENT_FLAG;
-            cursor += 1;
+    i32 y = 0;
+    i32 pos = 0;
+    while (y < m_height) {
+        if (m_rleData[pos] & SHADE_RLE_TRANSPARENT_FLAG) {
+            memset(dest + y * m_width + x, fill, m_rleData[pos] - SHADE_RLE_TRANSPARENT_FLAG);
+            x += m_rleData[pos] - SHADE_RLE_TRANSPARENT_FLAG;
+            pos++;
         } else {
-            memcpy(dest + y * m_width + x, m_rleData + cursor + 1, m_rleData[cursor]);
-            x += m_rleData[cursor];
-            cursor += m_rleData[cursor] + 1;
+            memcpy(dest + y * m_width + x, m_rleData + pos + 1, m_rleData[pos]);
+            x += m_rleData[pos];
+            pos += m_rleData[pos] + 1;
         }
         if (x >= m_width) {
             y++;
@@ -393,23 +398,23 @@ u8* CDDrawShadeBlit::EncodeRle16(const u8* src) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00149780, 0x69)
 b32 CDDrawShadeBlit::BlitAt(CDDSurface* dstSurf, i32 x, i32 y, b32 mirror, b32 flip) {
-    ShadeRect clip;
-    ShadeRect dst;
+    RECT clip;
+    RECT dst;
     SET_RECT_COMPONENTS(clip, 0, 0, m_width - 1, m_height - 1);
     SET_RECT_COMPONENTS(dst, x, y, x + m_width - 1, y + m_height - 1);
     return Blit(&dst, dstSurf, &clip, mirror, flip);
 }
 
 RVA(0x001497f0, 0x154)
-b32 CDDrawShadeBlit::Blit(ShadeRect* dst, CDDSurface* src, ShadeRect* clip, b32 mirror, b32 flip) {
+b32 CDDrawShadeBlit::Blit(RECT* dst, CDDSurface* surf, RECT* clip, b32 mirror, b32 flip) {
     if (clip->left < 0 || clip->right > m_width - 1 || clip->top < 0
         || clip->bottom > m_height - 1) {
         return false;
     }
 
-    i32 mode = src->m_bytesPerPixel;
-    m_dstBpp = static_cast<u8>(mode);
-    if (static_cast<u8>(mode) == PIXEL16_BYTES_PER_PIXEL) {
+    i32 bytesPerPixel = surf->m_bytesPerPixel;
+    m_dstBpp = static_cast<u8>(bytesPerPixel);
+    if (static_cast<u8>(bytesPerPixel) == PIXEL16_BYTES_PER_PIXEL) {
         if (PIXEL_FORMAT_IS_RGB555) {
             m_isRgb555 = true;
         } else {
@@ -417,29 +422,28 @@ b32 CDDrawShadeBlit::Blit(ShadeRect* dst, CDDSurface* src, ShadeRect* clip, b32 
         }
     }
 
-    ShadeMode drawType = m_drawType;
-    if (drawType == SHADE_COPY) {
+    if (m_drawType == SHADE_COPY) {
         if (mirror) {
-            BlitCopyMirrored(dst, src, clip, flip);
+            BlitCopyMirrored(dst, surf, clip, flip);
         } else {
-            BlitCopyForward(dst, src, clip, flip);
+            BlitCopyForward(dst, surf, clip, flip);
         }
         return true;
     }
 
-    if (drawType == SHADE_DST_BY_SRC_16) {
+    if (m_drawType == SHADE_DST_BY_SRC_16) {
         if (m_srcBpp != PIXEL8_BYTES_PER_PIXEL
-            || static_cast<u8>(mode) != PIXEL16_BYTES_PER_PIXEL) {
+            || static_cast<u8>(bytesPerPixel) != PIXEL16_BYTES_PER_PIXEL) {
             return false;
         }
     }
-    if (drawType == SHADE_PAL_16 || drawType == SHADE_PAL_ALPHA_16) {
+    if (m_drawType == SHADE_PAL_16 || m_drawType == SHADE_PAL_ALPHA_16) {
         if (m_srcBpp != PIXEL8_BYTES_PER_PIXEL
-            || static_cast<u8>(mode) != PIXEL16_BYTES_PER_PIXEL) {
+            || static_cast<u8>(bytesPerPixel) != PIXEL16_BYTES_PER_PIXEL) {
             return false;
         }
     }
-    if (drawType == SHADE_ALPHA_16 || drawType == SHADE_PAL_ALPHA_16) {
+    if (m_drawType == SHADE_ALPHA_16 || m_drawType == SHADE_PAL_ALPHA_16) {
         i32 level = m_light >> BLEND_LEVEL_SHIFT;
         m_redTable = g_BlendRed[level][0];
         m_greenTable = g_BlendGreen[level][0];
@@ -447,9 +451,9 @@ b32 CDDrawShadeBlit::Blit(ShadeRect* dst, CDDSurface* src, ShadeRect* clip, b32 
     }
 
     if (mirror) {
-        BlitShadedMirrored(dst, src, clip, flip);
+        BlitShadedMirrored(dst, surf, clip, flip);
     } else {
-        BlitShadedForward(dst, src, clip, flip);
+        BlitShadedForward(dst, surf, clip, flip);
     }
     return true;
 }
@@ -459,7 +463,7 @@ inline void CDDrawShadeBlit::CopyRow(u8* dst, u8* src, i32 bytes) {
 }
 
 RVA(0x00149950, 0x3a1)
-void CDDrawShadeBlit::BlitCopyForward(ShadeRect* dst, CDDSurface* surf, ShadeRect* clip, b32 flip) {
+void CDDrawShadeBlit::BlitCopyForward(RECT* dst, CDDSurface* surf, RECT* clip, b32 flip) {
     i32 pitch = surf->m_apiDesc.lPitch;
     u8* base = static_cast<u8*>(surf->Lock(NULL));
 
@@ -474,7 +478,7 @@ void CDDrawShadeBlit::BlitCopyForward(ShadeRect* dst, CDDSurface* surf, ShadeRec
                 pos++;
             } else {
                 x += m_rleData[pos];
-                pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
+                pos += m_rleData[pos] * m_srcBpp + 1;
             }
             if (x >= m_width) {
                 row++;
@@ -503,13 +507,9 @@ void CDDrawShadeBlit::BlitCopyForward(ShadeRect* dst, CDDSurface* surf, ShadeRec
                 x += m_rleData[pos] - SHADE_RLE_TRANSPARENT_FLAG;
                 pos++;
             } else {
-                CopyRow(
-                    base + x * m_dstBpp,
-                    &m_rleData[pos + 1],
-                    static_cast<i32>(m_rleData[pos]) * m_srcBpp
-                );
+                CopyRow(base + x * m_dstBpp, &m_rleData[pos + 1], m_rleData[pos] * m_srcBpp);
                 x += m_rleData[pos];
-                pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
+                pos += m_rleData[pos] * m_srcBpp + 1;
             }
             if (x >= m_width) {
                 row++;
@@ -532,7 +532,7 @@ void CDDrawShadeBlit::BlitCopyForward(ShadeRect* dst, CDDSurface* surf, ShadeRec
                         trans = true;
                     } else {
                         x += m_rleData[pos];
-                        pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
+                        pos += m_rleData[pos] * m_srcBpp + 1;
                         trans = false;
                     }
                 }
@@ -552,10 +552,10 @@ void CDDrawShadeBlit::BlitCopyForward(ShadeRect* dst, CDDSurface* surf, ShadeRec
                     CopyRow(
                         base + (x - clip->left) * m_dstBpp,
                         &m_rleData[pos + 1],
-                        static_cast<i32>(m_rleData[pos]) * m_srcBpp
+                        m_rleData[pos] * m_srcBpp
                     );
                     x += m_rleData[pos];
-                    pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
+                    pos += m_rleData[pos] * m_srcBpp + 1;
                 }
             } else {
                 row++;
@@ -573,22 +573,18 @@ void CDDrawShadeBlit::BlitCopyForward(ShadeRect* dst, CDDSurface* surf, ShadeRec
                 x += m_rleData[pos] - SHADE_RLE_TRANSPARENT_FLAG;
                 pos++;
             } else {
-                if (x + static_cast<i32>(m_rleData[pos]) >= clip->right) {
+                if (x + m_rleData[pos] >= clip->right) {
                     CopyRow(
                         base + x * m_dstBpp,
                         &m_rleData[pos + 1],
                         max(0, (clip->right - x) * m_srcBpp)
                     );
                     x += m_rleData[pos];
-                    pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
+                    pos += m_rleData[pos] * m_srcBpp + 1;
                 } else {
-                    CopyRow(
-                        base + x * m_dstBpp,
-                        &m_rleData[pos + 1],
-                        static_cast<i32>(m_rleData[pos]) * m_srcBpp
-                    );
+                    CopyRow(base + x * m_dstBpp, &m_rleData[pos + 1], m_rleData[pos] * m_srcBpp);
                     x += m_rleData[pos];
-                    pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
+                    pos += m_rleData[pos] * m_srcBpp + 1;
                 }
             }
             if (x >= m_width) {
@@ -602,28 +598,23 @@ void CDDrawShadeBlit::BlitCopyForward(ShadeRect* dst, CDDSurface* surf, ShadeRec
     surf->Unlock();
 }
 
-inline void CDDrawShadeBlit::CopyRowFlip(u8* dst, u8* src, i32 bytes) {
-    if (m_srcBpp == 1) {
+inline void CDDrawShadeBlit::CopyRowMirrored(u8* dst, u8* src, i32 bytes) {
+    if (m_srcBpp == PIXEL8_BYTES_PER_PIXEL) {
         while (bytes-- > 0) {
             *dst-- = *src++;
         }
     } else {
-        u16* d = Pix16(dst);
-        u16* s = Pix16(src);
+        u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
+        u16* srcPix = reinterpret_cast<u16*>(src); // byte-forced
         while (bytes-- > 0) {
-            *d-- = *s++;
+            *dstPix-- = *srcPix++;
             bytes--;
         }
     }
 }
 
 RVA(0x00149d00, 0x4f8)
-void CDDrawShadeBlit::BlitCopyMirrored(
-    ShadeRect* dst,
-    CDDSurface* surf,
-    ShadeRect* clip,
-    b32 flip
-) {
+void CDDrawShadeBlit::BlitCopyMirrored(RECT* dst, CDDSurface* surf, RECT* clip, b32 flip) {
     i32 pitch = surf->m_apiDesc.lPitch;
     u8* base = static_cast<u8*>(surf->Lock(NULL));
 
@@ -638,7 +629,7 @@ void CDDrawShadeBlit::BlitCopyMirrored(
                 pos++;
             } else {
                 x += m_rleData[pos];
-                pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
+                pos += m_rleData[pos] * m_srcBpp + 1;
             }
             if (x >= m_width) {
                 row++;
@@ -664,16 +655,16 @@ void CDDrawShadeBlit::BlitCopyMirrored(
                 break;
             }
             if (m_rleData[pos] & SHADE_RLE_TRANSPARENT_FLAG) {
-                x += SHADE_RLE_TRANSPARENT_FLAG - static_cast<i32>(m_rleData[pos]);
+                x += SHADE_RLE_TRANSPARENT_FLAG - m_rleData[pos];
                 pos++;
             } else {
-                CopyRowFlip(
+                CopyRowMirrored(
                     base + x * m_dstBpp,
                     &m_rleData[pos + 1],
-                    static_cast<i32>(m_rleData[pos]) * m_srcBpp
+                    m_rleData[pos] * m_srcBpp
                 );
                 x -= m_rleData[pos];
-                pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
+                pos += m_rleData[pos] * m_srcBpp + 1;
             }
             if (x <= 0) {
                 row++;
@@ -689,25 +680,25 @@ void CDDrawShadeBlit::BlitCopyMirrored(
                 break;
             }
             if (m_rleData[pos] & SHADE_RLE_TRANSPARENT_FLAG) {
-                x += SHADE_RLE_TRANSPARENT_FLAG - static_cast<i32>(m_rleData[pos]);
+                x += SHADE_RLE_TRANSPARENT_FLAG - m_rleData[pos];
                 pos++;
             } else {
-                if (x - static_cast<i32>(m_rleData[pos]) <= clip->left) {
-                    CopyRowFlip(
+                if (x - m_rleData[pos] <= clip->left) {
+                    CopyRowMirrored(
                         base + (x - clip->left) * m_dstBpp,
                         &m_rleData[pos + 1],
                         max(0, (x - clip->left) * m_srcBpp)
                     );
                     x -= m_rleData[pos];
-                    pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
+                    pos += m_rleData[pos] * m_srcBpp + 1;
                 } else {
-                    CopyRowFlip(
+                    CopyRowMirrored(
                         base + (x - clip->left) * m_dstBpp,
                         &m_rleData[pos + 1],
-                        static_cast<i32>(m_rleData[pos]) * m_srcBpp
+                        m_rleData[pos] * m_srcBpp
                     );
                     x -= m_rleData[pos];
-                    pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
+                    pos += m_rleData[pos] * m_srcBpp + 1;
                 }
             }
             if (x <= 0) {
@@ -724,17 +715,17 @@ void CDDrawShadeBlit::BlitCopyMirrored(
                 b32 trans = false;
                 while (x > clip->right) {
                     if (m_rleData[pos] & SHADE_RLE_TRANSPARENT_FLAG) {
-                        x += SHADE_RLE_TRANSPARENT_FLAG - static_cast<i32>(m_rleData[pos]);
+                        x += SHADE_RLE_TRANSPARENT_FLAG - m_rleData[pos];
                         pos++;
                         trans = true;
                     } else {
                         x -= m_rleData[pos];
-                        pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
+                        pos += m_rleData[pos] * m_srcBpp + 1;
                         trans = false;
                     }
                 }
                 if (x >= 0 && trans == false) {
-                    CopyRowFlip(
+                    CopyRowMirrored(
                         base + clip->right * m_dstBpp,
                         &m_rleData[pos] - (clip->right - x) * m_srcBpp,
                         (clip->right - x) * m_srcBpp
@@ -743,16 +734,16 @@ void CDDrawShadeBlit::BlitCopyMirrored(
             }
             if (x > 0) {
                 if (m_rleData[pos] & SHADE_RLE_TRANSPARENT_FLAG) {
-                    x += SHADE_RLE_TRANSPARENT_FLAG - static_cast<i32>(m_rleData[pos]);
+                    x += SHADE_RLE_TRANSPARENT_FLAG - m_rleData[pos];
                     pos++;
                 } else {
-                    CopyRowFlip(
+                    CopyRowMirrored(
                         base + x * m_dstBpp,
                         &m_rleData[pos + 1],
-                        static_cast<i32>(m_rleData[pos]) * m_srcBpp
+                        m_rleData[pos] * m_srcBpp
                     );
                     x -= m_rleData[pos];
-                    pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
+                    pos += m_rleData[pos] * m_srcBpp + 1;
                 }
             } else {
                 row++;
@@ -765,15 +756,21 @@ void CDDrawShadeBlit::BlitCopyMirrored(
     surf->Unlock();
 }
 
+// One run of opaque pixels. Under m_doubleScanlines every second row draws itself
+// and the row below it, and the rows between are left out.
+#define SHADE_RUN(convertRow, convertRowDouble, to, from, count)                                   \
+    if (m_doubleScanlines) {                                                                       \
+        if ((dst->top + row) % 2) {                                                                \
+            convertRowDouble(to, from, count, pitch);                                              \
+        }                                                                                          \
+    } else {                                                                                       \
+        convertRow(to, from, count);                                                               \
+    }
+
 RVA(0x0014a200, 0x1570)
-void CDDrawShadeBlit::BlitShadedForward(
-    ShadeRect* dst,
-    CDDSurface* src,
-    ShadeRect* clip,
-    b32 flip
-) {
-    i32 pitch = src->m_apiDesc.lPitch;
-    u8* base = static_cast<u8*>(src->Lock(NULL));
+void CDDrawShadeBlit::BlitShadedForward(RECT* dst, CDDSurface* surf, RECT* clip, b32 flip) {
+    i32 pitch = surf->m_apiDesc.lPitch;
+    u8* base = static_cast<u8*>(surf->Lock(NULL));
 
     u32 pos = 0;
     i32 row = 0, x = 0;
@@ -785,7 +782,7 @@ void CDDrawShadeBlit::BlitShadedForward(
                 pos++;
             } else {
                 x += m_rleData[pos];
-                pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
+                pos += m_rleData[pos] * m_srcBpp + 1;
             }
             if (x >= m_width) {
                 row++;
@@ -814,20 +811,15 @@ void CDDrawShadeBlit::BlitShadedForward(
                 x += m_rleData[pos] - SHADE_RLE_TRANSPARENT_FLAG;
                 pos++;
             } else {
-                if (m_doubleScanlines) {
-                    if ((dst->top + row) % 2) {
-                        ConvertRowDoubleFwd(
-                            base + x * m_dstBpp,
-                            &m_rleData[pos + 1],
-                            m_rleData[pos],
-                            pitch
-                        );
-                    }
-                } else {
-                    ConvertRow(base + x * m_dstBpp, &m_rleData[pos + 1], m_rleData[pos]);
-                }
+                SHADE_RUN(
+                    ConvertRow,
+                    ConvertRowDoubleForward,
+                    base + x * m_dstBpp,
+                    &m_rleData[pos + 1],
+                    m_rleData[pos]
+                )
                 x += m_rleData[pos];
-                pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
+                pos += m_rleData[pos] * m_srcBpp + 1;
             }
             if (x >= m_width) {
                 row++;
@@ -850,27 +842,18 @@ void CDDrawShadeBlit::BlitShadedForward(
                         trans = true;
                     } else {
                         x += m_rleData[pos];
-                        pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
+                        pos += m_rleData[pos] * m_srcBpp + 1;
                         trans = false;
                     }
                 }
                 if (x > clip->left && trans == false) {
-                    if (m_doubleScanlines) {
-                        if ((dst->top + row) % 2) {
-                            ConvertRowDoubleFwd(
-                                base,
-                                &m_rleData[pos] - (x - clip->left) * m_srcBpp,
-                                x - clip->left,
-                                pitch
-                            );
-                        }
-                    } else {
-                        ConvertRow(
-                            base,
-                            &m_rleData[pos] - (x - clip->left) * m_srcBpp,
-                            x - clip->left
-                        );
-                    }
+                    SHADE_RUN(
+                        ConvertRow,
+                        ConvertRowDoubleForward,
+                        base,
+                        &m_rleData[pos] - (x - clip->left) * m_srcBpp,
+                        x - clip->left
+                    )
                 }
             }
             if (x < m_width) {
@@ -878,24 +861,15 @@ void CDDrawShadeBlit::BlitShadedForward(
                     x += m_rleData[pos] - SHADE_RLE_TRANSPARENT_FLAG;
                     pos++;
                 } else {
-                    if (m_doubleScanlines) {
-                        if ((dst->top + row) % 2) {
-                            ConvertRowDoubleFwd(
-                                base + (x - clip->left) * m_dstBpp,
-                                &m_rleData[pos + 1],
-                                m_rleData[pos],
-                                pitch
-                            );
-                        }
-                    } else {
-                        ConvertRow(
-                            base + (x - clip->left) * m_dstBpp,
-                            &m_rleData[pos + 1],
-                            m_rleData[pos]
-                        );
-                    }
+                    SHADE_RUN(
+                        ConvertRow,
+                        ConvertRowDoubleForward,
+                        base + (x - clip->left) * m_dstBpp,
+                        &m_rleData[pos + 1],
+                        m_rleData[pos]
+                    )
                     x += m_rleData[pos];
-                    pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
+                    pos += m_rleData[pos] * m_srcBpp + 1;
                 }
             } else {
                 row++;
@@ -913,40 +887,26 @@ void CDDrawShadeBlit::BlitShadedForward(
                 x += m_rleData[pos] - SHADE_RLE_TRANSPARENT_FLAG;
                 pos++;
             } else {
-                if (x + static_cast<i32>(m_rleData[pos]) >= clip->right) {
-                    if (m_doubleScanlines) {
-                        if ((dst->top + row) % 2) {
-                            ConvertRowDoubleFwd(
-                                base + x * m_dstBpp,
-                                &m_rleData[pos + 1],
-                                max(0, clip->right - x),
-                                pitch
-                            );
-                        }
-                    } else {
-                        ConvertRow(
-                            base + x * m_dstBpp,
-                            &m_rleData[pos + 1],
-                            max(0, clip->right - x)
-                        );
-                    }
+                if (x + m_rleData[pos] >= clip->right) {
+                    SHADE_RUN(
+                        ConvertRow,
+                        ConvertRowDoubleForward,
+                        base + x * m_dstBpp,
+                        &m_rleData[pos + 1],
+                        max(0, clip->right - x)
+                    )
                     x += m_rleData[pos];
-                    pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
+                    pos += m_rleData[pos] * m_srcBpp + 1;
                 } else {
-                    if (m_doubleScanlines) {
-                        if ((dst->top + row) % 2) {
-                            ConvertRowDoubleFwd(
-                                base + x * m_dstBpp,
-                                &m_rleData[pos + 1],
-                                m_rleData[pos],
-                                pitch
-                            );
-                        }
-                    } else {
-                        ConvertRow(base + x * m_dstBpp, &m_rleData[pos + 1], m_rleData[pos]);
-                    }
+                    SHADE_RUN(
+                        ConvertRow,
+                        ConvertRowDoubleForward,
+                        base + x * m_dstBpp,
+                        &m_rleData[pos + 1],
+                        m_rleData[pos]
+                    )
                     x += m_rleData[pos];
-                    pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
+                    pos += m_rleData[pos] * m_srcBpp + 1;
                 }
             }
             if (x >= m_width) {
@@ -957,16 +917,11 @@ void CDDrawShadeBlit::BlitShadedForward(
         }
     }
 
-    src->Unlock();
+    surf->Unlock();
 }
 
 RVA(0x0014b770, 0x1280)
-void CDDrawShadeBlit::BlitShadedMirrored(
-    ShadeRect* dst,
-    CDDSurface* surf,
-    ShadeRect* clip,
-    b32 flip
-) {
+void CDDrawShadeBlit::BlitShadedMirrored(RECT* dst, CDDSurface* surf, RECT* clip, b32 flip) {
     i32 pitch = surf->m_apiDesc.lPitch;
     u8* base = static_cast<u8*>(surf->Lock(NULL));
 
@@ -979,7 +934,7 @@ void CDDrawShadeBlit::BlitShadedMirrored(
                 pos++;
             } else {
                 x += m_rleData[pos];
-                pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
+                pos += m_rleData[pos] * m_srcBpp + 1;
             }
             if (x >= m_width) {
                 row++;
@@ -1005,23 +960,18 @@ void CDDrawShadeBlit::BlitShadedMirrored(
                 break;
             }
             if (m_rleData[pos] & SHADE_RLE_TRANSPARENT_FLAG) {
-                x += SHADE_RLE_TRANSPARENT_FLAG - static_cast<i32>(m_rleData[pos]);
+                x += SHADE_RLE_TRANSPARENT_FLAG - m_rleData[pos];
                 pos++;
             } else {
-                if (m_doubleScanlines) {
-                    if ((dst->top + row) % 2) {
-                        ConvertRowDouble(
-                            base + x * m_dstBpp,
-                            &m_rleData[pos + 1],
-                            m_rleData[pos],
-                            pitch
-                        );
-                    }
-                } else {
-                    ConvertRowFlip(base + x * m_dstBpp, &m_rleData[pos + 1], m_rleData[pos]);
-                }
+                SHADE_RUN(
+                    ConvertRowMirrored,
+                    ConvertRowDoubleMirrored,
+                    base + x * m_dstBpp,
+                    &m_rleData[pos + 1],
+                    m_rleData[pos]
+                )
                 x -= m_rleData[pos];
-                pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
+                pos += m_rleData[pos] * m_srcBpp + 1;
             }
             if (x <= 0) {
                 row++;
@@ -1037,47 +987,29 @@ void CDDrawShadeBlit::BlitShadedMirrored(
                 break;
             }
             if (m_rleData[pos] & SHADE_RLE_TRANSPARENT_FLAG) {
-                x += SHADE_RLE_TRANSPARENT_FLAG - static_cast<i32>(m_rleData[pos]);
+                x += SHADE_RLE_TRANSPARENT_FLAG - m_rleData[pos];
                 pos++;
             } else {
-                if (x - static_cast<i32>(m_rleData[pos]) <= clip->left) {
-                    if (m_doubleScanlines) {
-                        if ((dst->top + row) % 2) {
-                            ConvertRowDouble(
-                                base + (x - clip->left) * m_dstBpp,
-                                &m_rleData[pos + 1],
-                                max(0, x - clip->left),
-                                pitch
-                            );
-                        }
-                    } else {
-                        ConvertRowFlip(
-                            base + (x - clip->left) * m_dstBpp,
-                            &m_rleData[pos + 1],
-                            max(0, x - clip->left)
-                        );
-                    }
+                if (x - m_rleData[pos] <= clip->left) {
+                    SHADE_RUN(
+                        ConvertRowMirrored,
+                        ConvertRowDoubleMirrored,
+                        base + (x - clip->left) * m_dstBpp,
+                        &m_rleData[pos + 1],
+                        max(0, x - clip->left)
+                    )
                     x -= m_rleData[pos];
-                    pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
+                    pos += m_rleData[pos] * m_srcBpp + 1;
                 } else {
-                    if (m_doubleScanlines) {
-                        if ((dst->top + row) % 2) {
-                            ConvertRowDouble(
-                                base + (x - clip->left) * m_dstBpp,
-                                &m_rleData[pos + 1],
-                                m_rleData[pos],
-                                pitch
-                            );
-                        }
-                    } else {
-                        ConvertRowFlip(
-                            base + (x - clip->left) * m_dstBpp,
-                            &m_rleData[pos + 1],
-                            m_rleData[pos]
-                        );
-                    }
+                    SHADE_RUN(
+                        ConvertRowMirrored,
+                        ConvertRowDoubleMirrored,
+                        base + (x - clip->left) * m_dstBpp,
+                        &m_rleData[pos + 1],
+                        m_rleData[pos]
+                    )
                     x -= m_rleData[pos];
-                    pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
+                    pos += m_rleData[pos] * m_srcBpp + 1;
                 }
             }
             if (x <= 0) {
@@ -1097,53 +1029,39 @@ void CDDrawShadeBlit::BlitShadedMirrored(
                 b32 trans = false;
                 while (x > clip->right) {
                     if (m_rleData[pos] & SHADE_RLE_TRANSPARENT_FLAG) {
-                        x += SHADE_RLE_TRANSPARENT_FLAG - static_cast<i32>(m_rleData[pos]);
+                        x += SHADE_RLE_TRANSPARENT_FLAG - m_rleData[pos];
                         pos++;
                         trans = true;
                     } else {
                         x -= m_rleData[pos];
-                        pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
+                        pos += m_rleData[pos] * m_srcBpp + 1;
                         trans = false;
                     }
                 }
                 if (x >= 0 && trans == false) {
-                    if (m_doubleScanlines) {
-                        if ((dst->top + row) % 2) {
-                            ConvertRowDouble(
-                                base + clip->right * m_dstBpp,
-                                &m_rleData[pos] - (clip->right - x) * m_srcBpp,
-                                clip->right - x,
-                                pitch
-                            );
-                        }
-                    } else {
-                        ConvertRowFlip(
-                            base + clip->right * m_dstBpp,
-                            &m_rleData[pos] - (clip->right - x) * m_srcBpp,
-                            clip->right - x
-                        );
-                    }
+                    SHADE_RUN(
+                        ConvertRowMirrored,
+                        ConvertRowDoubleMirrored,
+                        base + clip->right * m_dstBpp,
+                        &m_rleData[pos] - (clip->right - x) * m_srcBpp,
+                        clip->right - x
+                    )
                 }
             }
             if (x > 0) {
                 if (m_rleData[pos] & SHADE_RLE_TRANSPARENT_FLAG) {
-                    x += SHADE_RLE_TRANSPARENT_FLAG - static_cast<i32>(m_rleData[pos]);
+                    x += SHADE_RLE_TRANSPARENT_FLAG - m_rleData[pos];
                     pos++;
                 } else {
-                    if (m_doubleScanlines) {
-                        if ((dst->top + row) % 2) {
-                            ConvertRowDouble(
-                                base + x * m_dstBpp,
-                                &m_rleData[pos + 1],
-                                m_rleData[pos],
-                                pitch
-                            );
-                        }
-                    } else {
-                        ConvertRowFlip(base + x * m_dstBpp, &m_rleData[pos + 1], m_rleData[pos]);
-                    }
+                    SHADE_RUN(
+                        ConvertRowMirrored,
+                        ConvertRowDoubleMirrored,
+                        base + x * m_dstBpp,
+                        &m_rleData[pos + 1],
+                        m_rleData[pos]
+                    )
                     x -= m_rleData[pos];
-                    pos += static_cast<i32>(m_rleData[pos]) * m_srcBpp + 1;
+                    pos += m_rleData[pos] * m_srcBpp + 1;
                 }
             } else {
                 row++;
@@ -1174,12 +1092,12 @@ void CDDrawShadeBlit::ConvertRow(u8* dst, u8* src, i32 count) {
         case SHADE_DST_BY_SRC_16: {
             u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
             u16* table = m_palDescr->Lut16();
-            u16* grey = g_greyShadeTable->Lut16();
+            u16* rgb444 = s_rgb444ShadeTable->Lut16();
             memcpy(g_scratch, dst, count * sizeof(u16));
             u16* scratch = reinterpret_cast<u16*>(g_scratch); // byte-forced
             while (count-- > 0) {
                 u32 level = *src >> SHADE16_LEVEL_SHIFT;
-                *dstPix = table[grey[*scratch] + (level << SHADE16_LEVEL_INDEX_SHIFT)];
+                *dstPix = table[rgb444[*scratch] + (level << SHADE16_LEVEL_INDEX_SHIFT)];
                 dstPix++;
                 scratch++;
                 src++;
@@ -1295,7 +1213,7 @@ void CDDrawShadeBlit::ConvertRow(u8* dst, u8* src, i32 count) {
 }
 
 RVA(0x0014cfc0, 0x620)
-void CDDrawShadeBlit::ConvertRowFlip(u8* dst, u8* src, i32 count) {
+void CDDrawShadeBlit::ConvertRowMirrored(u8* dst, u8* src, i32 count) {
     u8* table;
     if (m_palDescr) {
         table = m_palDescr->GetData();
@@ -1315,13 +1233,13 @@ void CDDrawShadeBlit::ConvertRowFlip(u8* dst, u8* src, i32 count) {
         case SHADE_DST_BY_SRC_16: {
             u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
             u16* table16 = m_palDescr->Lut16();
-            u16* grey = g_greyShadeTable->Lut16();
+            u16* rgb444 = s_rgb444ShadeTable->Lut16();
             memcpy(g_scratch, dst - (count + 1) * sizeof(u16), count * sizeof(u16));
             u16* scratch =
                 reinterpret_cast<u16*>(&g_scratch[(count - 1) * sizeof(u16)]); // byte-forced
             while (count-- > 0) {
                 u32 level = *src >> SHADE16_LEVEL_SHIFT;
-                *dstPix = table16[grey[*scratch] + (level << SHADE16_LEVEL_INDEX_SHIFT)];
+                *dstPix = table16[rgb444[*scratch] + (level << SHADE16_LEVEL_INDEX_SHIFT)];
                 dstPix--;
                 scratch--;
                 src++;
@@ -1442,7 +1360,7 @@ void CDDrawShadeBlit::ConvertRowFlip(u8* dst, u8* src, i32 count) {
 }
 
 RVA(0x0014d5e0, 0x370)
-void CDDrawShadeBlit::ConvertRowDoubleFwd(u8* dst, u8* src, i32 count, i32 rowDelta) {
+void CDDrawShadeBlit::ConvertRowDoubleForward(u8* dst, u8* src, i32 count, i32 rowDelta) {
     switch (m_drawType) {
         case SHADE_DST_BY_SRC: {
             u8* table = m_palDescr->GetData();
@@ -1472,12 +1390,12 @@ void CDDrawShadeBlit::ConvertRowDoubleFwd(u8* dst, u8* src, i32 count, i32 rowDe
         case SHADE_DST_BY_SRC_16: {
             u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
             u16* table = m_palDescr->Lut16();
-            u16* grey = g_greyShadeTable->Lut16();
+            u16* rgb444 = s_rgb444ShadeTable->Lut16();
             memcpy(g_scratch, dst, count * sizeof(u16));
             u16* scratch = reinterpret_cast<u16*>(g_scratch); // byte-forced
             while (count-- > 0) {
                 u32 level = *src >> SHADE16_LEVEL_SHIFT;
-                u16 color = table[grey[*scratch] + (level << SHADE16_LEVEL_INDEX_SHIFT)];
+                u16 color = table[rgb444[*scratch] + (level << SHADE16_LEVEL_INDEX_SHIFT)];
                 *dstPix = color;
                 dstPix[rowDelta / 2] = color;
                 dstPix++;
@@ -1521,7 +1439,7 @@ void CDDrawShadeBlit::ConvertRowDoubleFwd(u8* dst, u8* src, i32 count, i32 rowDe
 }
 
 RVA(0x0014d950, 0x3a0)
-void CDDrawShadeBlit::ConvertRowDouble(u8* dst, u8* src, i32 count, i32 rowDelta) {
+void CDDrawShadeBlit::ConvertRowDoubleMirrored(u8* dst, u8* src, i32 count, i32 rowDelta) {
     switch (m_drawType) {
         case SHADE_DST_BY_SRC: {
             u8* table = m_palDescr->GetData();
@@ -1551,13 +1469,13 @@ void CDDrawShadeBlit::ConvertRowDouble(u8* dst, u8* src, i32 count, i32 rowDelta
         case SHADE_DST_BY_SRC_16: {
             u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
             u16* table = m_palDescr->Lut16();
-            u16* grey = g_greyShadeTable->Lut16();
+            u16* rgb444 = s_rgb444ShadeTable->Lut16();
             memcpy(g_scratch, dst - (count + 1) * sizeof(u16), count * sizeof(u16));
             u16* scratch =
                 reinterpret_cast<u16*>(&g_scratch[(count - 1) * sizeof(u16)]); // byte-forced
             while (count-- > 0) {
                 u32 level = *src >> SHADE16_LEVEL_SHIFT;
-                u16 color = table[grey[*scratch] + (level << SHADE16_LEVEL_INDEX_SHIFT)];
+                u16 color = table[rgb444[*scratch] + (level << SHADE16_LEVEL_INDEX_SHIFT)];
                 *dstPix = color;
                 dstPix[rowDelta / 2] = color;
                 dstPix--;
@@ -1605,28 +1523,28 @@ RVA(0x0014dcf0, 0xa0)
 void SetShadeDescr(CShadeTable* v, ShadeMode mode) {
     switch (mode) {
         case SHADE_DST_BY_SRC:
-            g_dstBySrcShadeTable = v;
+            s_dstBySrcShadeTable = v;
             break;
         case SHADE_DST_BY_LEVEL:
-            g_dstByLevelShadeTable = v;
+            s_dstByLevelShadeTable = v;
             break;
         case SHADE_SRC_BY_LEVEL:
-            g_srcByLevelShadeTable = v;
+            s_srcByLevelShadeTable = v;
             break;
         case SHADE_LERP_LEVEL:
-            g_lerpLevelShadeTable = v;
+            s_lerpLevelShadeTable = v;
             break;
         case SHADE_DST_BY_SRC_16:
-            g_dstBySrc16ShadeTable = v;
+            s_dstBySrc16ShadeTable = v;
             break;
         case SHADE_PAL_16:
-            g_palette16ShadeTable = v;
+            s_palette16ShadeTable = v;
             break;
         case SHADE_PAL_ALPHA_16:
-            g_palette16ShadeTable = v;
+            s_palette16ShadeTable = v;
             break;
         case SHADE_GREY_TABLE:
-            g_greyShadeTable = v;
+            s_rgb444ShadeTable = v;
             break;
     }
 }
@@ -1637,25 +1555,25 @@ void CDDrawShadeBlit::Select(ShadeMode mode, CShadeTable* descr) {
     if (descr == NULL) {
         switch (mode) {
             case SHADE_DST_BY_SRC:
-                m_palDescr = g_dstBySrcShadeTable;
+                m_palDescr = s_dstBySrcShadeTable;
                 break;
             case SHADE_DST_BY_LEVEL:
-                m_palDescr = g_dstByLevelShadeTable;
+                m_palDescr = s_dstByLevelShadeTable;
                 break;
             case SHADE_SRC_BY_LEVEL:
-                m_palDescr = g_srcByLevelShadeTable;
+                m_palDescr = s_srcByLevelShadeTable;
                 break;
             case SHADE_LERP_LEVEL:
-                m_palDescr = g_lerpLevelShadeTable;
+                m_palDescr = s_lerpLevelShadeTable;
                 break;
             case SHADE_DST_BY_SRC_16:
-                m_palDescr = g_dstBySrc16ShadeTable;
+                m_palDescr = s_dstBySrc16ShadeTable;
                 break;
             case SHADE_PAL_16:
-                m_palDescr = g_palette16ShadeTable;
+                m_palDescr = s_palette16ShadeTable;
                 break;
             case SHADE_PAL_ALPHA_16:
-                m_palDescr = g_palette16ShadeTable;
+                m_palDescr = s_palette16ShadeTable;
                 break;
         }
     } else {

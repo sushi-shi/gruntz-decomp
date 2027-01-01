@@ -31,17 +31,17 @@ GZ_ENUM_CONST_BEGIN(ShadeLightLevel)
     SHADE_LIGHT_MAX = 0xff
 GZ_ENUM_CONST_END(ShadeLightLevel)
 
+// The eight words CDib::InitPid reads: m_user1 holds the key index under
+// PID_FILL_IS_WORD, and no decoder gives m_user2 a meaning.
 struct PidWriteHeader {
-    i32 m_formatTag;
+    i32 m_id;
     i32 m_flags;
     i32 m_width;
     i32 m_height;
     i32 m_offsetX;
     i32 m_offsetY;
-    i32 m_fill;
-    // @identity-TODO: SavePid writes zero; WritePidFile includes the word in its
-    // complete header write, but the PID decoders assign it no meaning.
-    i32 m_reserved1c;
+    i32 m_user1;
+    i32 m_user2;
 };
 
 class CDDrawShadeBlit {
@@ -61,24 +61,24 @@ public:
     b32 Decompress(u8* dest);
 
     b32 BlitAt(CDDSurface* dstSurf, i32 x, i32 y, b32 mirror, b32 flip);
-    b32 Blit(ShadeRect* dst, CDDSurface* src, ShadeRect* clip, b32 mirror, b32 flip);
+    b32 Blit(RECT* dst, CDDSurface* surf, RECT* clip, b32 mirror, b32 flip);
 
     void Select(ShadeMode mode, CShadeTable* descr);
 
     inline void CopyRow(u8* dst, u8* src, i32 bytes);
-    void BlitCopyForward(ShadeRect* dst, CDDSurface* surf, ShadeRect* clip, b32 flip);
-    void BlitCopyMirrored(ShadeRect* dst, CDDSurface* surf, ShadeRect* clip, b32 flip);
-    inline void CopyRowFlip(u8* dst, u8* src, i32 bytes);
-    void BlitShadedForward(ShadeRect* dst, CDDSurface* src, ShadeRect* clip, b32 flip);
-    void BlitShadedMirrored(ShadeRect* dst, CDDSurface* surf, ShadeRect* clip, b32 flip);
+    void BlitCopyForward(RECT* dst, CDDSurface* surf, RECT* clip, b32 flip);
+    void BlitCopyMirrored(RECT* dst, CDDSurface* surf, RECT* clip, b32 flip);
+    inline void CopyRowMirrored(u8* dst, u8* src, i32 bytes);
+    void BlitShadedForward(RECT* dst, CDDSurface* surf, RECT* clip, b32 flip);
+    void BlitShadedMirrored(RECT* dst, CDDSurface* surf, RECT* clip, b32 flip);
 
     inline void ConvertRow(u8* dst, u8* src, i32 count);
 
-    inline void ConvertRowFlip(u8* dst, u8* src, i32 count);
+    inline void ConvertRowMirrored(u8* dst, u8* src, i32 count);
 
-    inline void ConvertRowDoubleFwd(u8* dst, u8* src, i32 count, i32 rowDelta);
+    inline void ConvertRowDoubleForward(u8* dst, u8* src, i32 count, i32 rowDelta);
 
-    inline void ConvertRowDouble(u8* dst, u8* src, i32 count, i32 rowDelta);
+    inline void ConvertRowDoubleMirrored(u8* dst, u8* src, i32 count, i32 rowDelta);
 
     b32 m_doubleScanlines;
     i32 m_width;
@@ -99,14 +99,5 @@ public:
     u16* m_greenTable;
     u16* m_blueTable;
 };
-
-extern u8 g_scratch[];
-extern CShadeTable* g_dstBySrcShadeTable;
-extern CShadeTable* g_dstByLevelShadeTable;
-extern CShadeTable* g_srcByLevelShadeTable;
-extern CShadeTable* g_lerpLevelShadeTable;
-extern CShadeTable* g_greyShadeTable;
-extern CShadeTable* g_dstBySrc16ShadeTable;
-extern CShadeTable* g_palette16ShadeTable;
 
 #endif // GRUNTZ_CDDRAWSHADEBLIT_H
