@@ -20,6 +20,8 @@ Changes that need files outside the lane, or that no review list holds.
   `DDRAWMGR.cpp`, and the lane edited those declarations (`gruntz lane allow`).
   Merge it into `ddrawmgr.h`, the file name retail's reports prove, or give it
   the name of `DirPal.h`.
+- `DDModeInfo`, which it declares too, is used by `CSmackMgr` alone: move it to
+  `Io/SmackMgr.h`.
 
 ## `CDirectDrawMgr`
 
