@@ -3661,6 +3661,14 @@ void CGrunt::StopLoopSounds() {
     STOP_GRUNT_LOOP_SOUNDS;
 }
 
+static inline b32 CanEnterCell(i32 cellFlags, i32 blockedMask, i32 passableMask) {
+    i32 blocked = cellFlags & blockedMask;
+    if (blocked & BRICKZ_CELL_OCCUPIED) {
+        return false;
+    }
+    return blocked == 0 || (cellFlags & passableMask) != 0;
+}
+
 RVA(0x00057db0, 0x8f8)
 b32 CGrunt::FindDetour() {
     CMapMgr* map = g_gameReg->GetMapMgr();
@@ -3682,9 +3690,9 @@ b32 CGrunt::FindDetour() {
     Coord target = *GetTailCoord();
     i32 failures = 0;
 
-    while (position != NULL) {
+    while (position) {
         Coord* step = static_cast<Coord*>(route->GetNext(position));
-        if (step != NULL) {
+        if (step) {
 
             if ((map->CellFlagsAtUnchecked(step->m_x, step->m_y) & BRICKZ_CELL_OCCUPIED) == 0
                 || *step == target) {
@@ -3703,7 +3711,7 @@ b32 CGrunt::FindDetour() {
                 if (found != 0) {
                     if (!detour.IsEmpty()) {
 
-                        while (position != NULL) {
+                        while (position) {
                             Coord* rest = static_cast<Coord*>(route->GetNext(position));
                             detour.AddTail(g_coordPool.PopCopy(*rest));
                         }
@@ -3711,9 +3719,9 @@ b32 CGrunt::FindDetour() {
                         RecycleCoords();
 
                         POSITION detourPosition = detour.GetHeadPosition();
-                        while (detourPosition != NULL) {
+                        while (detourPosition) {
                             Coord* detourStep = static_cast<Coord*>(detour.GetNext(detourPosition));
-                            if (detourStep != NULL) {
+                            if (detourStep) {
                                 if (*detourStep != start) {
                                     route->AddTail(detourStep);
                                 }
@@ -3752,7 +3760,7 @@ b32 CGrunt::FindDetour() {
                 i32 tileX = target.m_x + dx;
 
                 i32 flags = map->CellFlagsAt(tileX, tileY);
-                if (!CAN_ENTER_CELL(
+                if (!CanEnterCell(
                         flags,
                         m_blockedMask
                             | (BRICKZ_CELL_OCCUPIED | IDX(CELL_FLAG_OBJECT | CELL_FLAG_DEATH)),
@@ -3781,7 +3789,7 @@ b32 CGrunt::FindDetour() {
                             RecycleCoords();
 
                             POSITION detourPosition = detour.GetHeadPosition();
-                            while (detourPosition != NULL) {
+                            while (detourPosition) {
                                 route->AddTail(detour.GetNext(detourPosition));
                             }
                             detour.RemoveAll();
@@ -3795,13 +3803,12 @@ b32 CGrunt::FindDetour() {
                                     1,
                                     m_blockedMask,
                                     m_passableMask
-                                )
-                                != 0) {
+                                )) {
                                 if (!detour.IsEmpty()) {
                                     RECYCLE_HEAD_COORD(detour)
                                     if (!detour.IsEmpty()) {
                                         POSITION lastPosition = detour.GetHeadPosition();
-                                        while (lastPosition != NULL) {
+                                        while (lastPosition) {
                                             route->AddTail(detour.GetNext(lastPosition));
                                         }
                                         detour.RemoveAll();
