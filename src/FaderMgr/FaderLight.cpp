@@ -244,7 +244,7 @@ void CFaderLight::RenderFrame(u32 frame) {
     if (m_shadeTable != NULL) {
         lut = m_shadeTable->GetData();
     }
-    i32 row;
+    i32 row = 0;
     if (m_clearToBlack) {
         u8* copyBits;
         if (m_targetCopy != NULL) {
