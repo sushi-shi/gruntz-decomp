@@ -139,8 +139,7 @@
 122	gruntseektarget	0x000f71c0	0x000f78e1	cmdline	Gruntz	1	thunk(1),xcu:1259
 123	gruntpeertracking	0x000f7d90	0x000f7f01	cmdline	Gruntz	1	thunk(1),xcu:1270
 124	gruntdefenselean	0x000f8240	0x000f87f9	cmdline	Gruntz	1	thunk(1),xcu:1281
-125	sfselectdevice	0x000f8970	0x000f8d24	cmdline	Gruntz	1	thunk(1)
-126	soundfontpath	0x000f8e20	0x000f9135	cmdline	Gruntz	4	thunk(4)
+125	soundfont	0x000f8970	0x000f9135	cmdline	Gruntz	5	thunk(5)
 127	sparam	0x000f9160	0x000f93f1	cmdline	Gruntz	3	thunk(3)
 128	splashstate	0x000f9780	0x000f9bb4	cmdline	Gruntz	9	thunk(9),xcu:1292
 129	gameassetnamespaces	0x000f9ea0	0x000fa0bd	cmdline	Gruntz	1	thunk(1),xcu:1304
@@ -159,8 +158,8 @@
 147	triggermgr	0x00115f00	0x00118001	cmdline	Gruntz	26	thunk(26),xcu:1419
 148	namerecord	0x00118040	0x001182c3	cmdline	Gruntz	4	thunk(4)
 149	gameinfostring	0x001182f0	0x001185c1	cmdline	Gruntz	4	thunk(4)
-150	utils	0x00118930	0x00119309	cmdline	Gruntz	12	thunk(12),xcu:1430
-151	gruntvoice	0x00119320	0x0011aa78	cmdline	Gruntz	14	thunk(14),xcu:1441
+150	utils	0x00118930	0x00119335	cmdline	Gruntz	13	thunk(13),xcu:1430
+151	gruntvoice	0x00119620	0x0011aa78	cmdline	Gruntz	13	thunk(13),xcu:1441
 152	gruntspawnconfig	0x0011adc0	0x0011c842	cmdline	Gruntz	19	thunk(19),xcu:1454
 153	winmain	0x0011c860	0x0011cb87	cmdline	Gruntz	1	thunk(1)
 154	dinmgr2	0x00132ce0	0x0013355a	lib	DinMgr2	17	position

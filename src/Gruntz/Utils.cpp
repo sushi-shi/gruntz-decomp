@@ -5,8 +5,10 @@
 #include <Gruntz/Utils.h>
 
 #include <Enums.h>
+#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntDirStatics.h>
-#include <Utils/FileExists.h>
+#include <Gruntz/GruntzMgr.h>
+#include <Gruntz/RezSync.h>
 
 #include <malloc.h>
 #include <stdio.h>
@@ -44,7 +46,18 @@ void ClearTopmostStyle(HWND hWnd) {
     }
 }
 
-RVA_COMPGEN(0x001189c0, 0x45, ?FileExists@@YAHPBD@Z)
+RVA(0x001189c0, 0x45)
+b32 FileExists(const char* szPath) {
+    OFSTRUCT of;
+
+    if (!szPath) {
+        return false;
+    }
+    if (!*szPath) {
+        return false;
+    }
+    return OpenFile(szPath, &of, OF_EXIST) != HFILE_ERROR;
+}
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
@@ -372,4 +385,11 @@ BOOL BlockScreenSaver(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
         }
     }
     return 0;
+}
+
+RVA(0x00119320, 0x15)
+void ButeParseErrorSink(const char* msg) {
+    if (g_gameReg) {
+        g_gameReg->DisplayMessage(msg);
+    }
 }

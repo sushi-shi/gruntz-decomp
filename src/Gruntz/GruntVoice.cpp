@@ -60,15 +60,6 @@ RVA_DYNINIT(0x001195a0, 0x17, NW)
 RVA_DYNINIT(0x001195d0, 0x5, None)
 RVA_DYNINIT(0x001195f0, 0x1a, None)
 
-struct CString;
-
-RVA(0x00119320, 0x15)
-void ButeParseErrorSink(const char* msg) {
-    if (g_gameReg) {
-        g_gameReg->DisplayMessage(msg);
-    }
-}
-
 RVA(0x00119620, 0xf1)
 i32 GruntVoice(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGruntVoice)

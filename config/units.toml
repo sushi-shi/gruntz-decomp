@@ -118,8 +118,8 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "soundfontpath"
-source = "src/Gruntz/SoundFontPath.cpp"
+unit = "soundfont"
+source = "src/Gruntz/SoundFont.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -1120,12 +1120,6 @@ pch = "gruntz"
 [[unit]]
 unit = "hazardlogic"
 source = "src/Gruntz/HazardLogic.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
-
-[[unit]]
-unit = "sfselectdevice"
-source = "src/Gruntz/SFSelectDevice.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
