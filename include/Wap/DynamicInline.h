@@ -151,6 +151,8 @@ inline CAniAdvanceCursor::~CAniAdvanceCursor() {
     Term();
 }
 
+inline CAniAdvanceCursor::CAniAdvanceCursor() {}
+
 RVA(0x0015b730, 0x2b)
 inline CAniAdvanceCursor::CAniAdvanceCursor(CWap* owner, i32 id, i32 flags)
     : CWapObj(owner, id, flags) {

@@ -19,7 +19,7 @@ class CWap;
 
 class CAniAdvanceCursor : public CWapObj {
 public:
-    CAniAdvanceCursor() {}
+    CAniAdvanceCursor();
 
     CAniAdvanceCursor(CWap* owner, i32 id, i32 flags);
     virtual ~CAniAdvanceCursor() OVERRIDE;
