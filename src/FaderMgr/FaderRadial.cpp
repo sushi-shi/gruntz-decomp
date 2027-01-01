@@ -31,6 +31,8 @@ b32 CFaderRadial::Init(CFaderInit* pInit) {
     SelectSource(m_sourceSurface, init->m_sourceSurface);
 
     if (init->m_shadeTable == NULL) {
+        // Retail bug: the parameters that CFaderMgr::Add fills in for itself have neither a table
+        // nor a palette, and this goes through the NULL palette.
         m_shadeTable = m_cache.ColorRampTable(init->m_palette->m_entries, 16, 0);
         m_ownsTable = true;
     } else {
@@ -82,6 +84,7 @@ void CFaderRadial::RenderFrame(u32 frame) {
     m_sourceSurface->Lock(NULL);
     u8* targetBits = static_cast<u8*>(m_targetSurface->Lock(NULL));
     if (m_shadeTable->GetData() == NULL) {
+        // Retail bug: both surfaces stay locked, and scratch is not deleted.
         return;
     }
 
@@ -91,6 +94,8 @@ void CFaderRadial::RenderFrame(u32 frame) {
             double fade = radius / m_fadeDivisor + 1.0f;
             i32 x = m_centerX + static_cast<i32>(m_cells[i].m_vx / fade);
             i32 y = m_centerY - static_cast<i32>(m_cells[i].m_vy / fade);
+            // Retail bug: column 0 and row 0 belong to the picture too, but they are left out and
+            // stay black.
             if (x > 0 && x < m_targetSurface->GetWidth() && y > 0
                 && y < m_targetSurface->GetHeight()) {
                 targetBits[m_targetSurface->PixelOffset(0, y) + x] = m_cells[i].m_pixel;

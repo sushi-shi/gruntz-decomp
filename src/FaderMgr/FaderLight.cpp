@@ -274,6 +274,9 @@ void CFaderLight::RenderFrame(u32 frame) {
                 m_spanStarts[row] = left;
                 m_spanEnds[row] = right;
             } else {
+                // Retail bug: m_width counts pixels here and bytes are wanted, so on a 16-bit
+                // screen only the left half of the row goes black. What was left of the picture
+                // right of it stays until the fade is over.
                 ClearBytes(m_targetBits + m_targetSurface->PixelOffset(0, row), m_width);
             }
         }

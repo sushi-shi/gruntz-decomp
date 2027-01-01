@@ -144,6 +144,8 @@ CFaderLightInit::CFaderLightInit() {
     m_clearToBlack = true;
     m_edgeWidth = 0;
     m_center = CPoint(SCREEN_HALF_W_PX, SCREEN_HALF_H_PX);
+    // Retail bug: m_palette is not cleared as in the other parameter blocks, so CFaderLight::Init
+    // tests a random pointer for a missing palette.
     m_shadeTable = NULL;
 }
 
@@ -181,6 +183,8 @@ CFaderMeshInit::CFaderMeshInit() {
     m_kind = FADER_INIT_MESH;
     m_targetSurface = NULL;
     m_sourceSurface = NULL;
+    // Retail bug: m_backgroundSurface is not cleared, so a fader without a background copies from a
+    // random pointer.
     m_flipTarget = NULL;
     m_disperse = false;
     m_unusedOption = 0;

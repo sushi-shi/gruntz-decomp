@@ -43,6 +43,8 @@ b32 CFaderSine::Init(CFaderInit* pInit) {
         m_sampleOrder[i] = 0;
         m_sampleCursors[i] = GetRandomNumber(0, m_width - 1);
     }
+    // Retail bug: the last column is m_width - 1. With m_width among the samples RenderFrame writes
+    // one pixel behind the row, and behind the picture for the last one.
     ScatterSamples(m_sampleOrder, 0, m_width, 1);
     return true;
 }

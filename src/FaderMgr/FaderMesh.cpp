@@ -110,6 +110,8 @@ void CFaderMesh::RenderFrame(u32 frame) {
         } else if (dstRect.right >= m_targetSurface->GetWidth()
                    && dstRect.left < m_targetSurface->GetWidth()) {
             endRect.right += m_targetSurface->GetWidth() - dstRect.right;
+            // Retail bug: right is the first column outside, so the width itself is the limit. The
+            // last column of the picture is never drawn, not even when it is complete.
             dstRect.right = m_targetSurface->GetWidth() - 1;
         }
         if (dstRect.top < 0 && dstRect.bottom > 0) {
@@ -118,10 +120,13 @@ void CFaderMesh::RenderFrame(u32 frame) {
         } else if (dstRect.bottom >= m_targetSurface->GetHeight()
                    && dstRect.top < m_targetSurface->GetHeight()) {
             endRect.bottom += m_targetSurface->GetHeight() - dstRect.bottom;
+            // Retail bug: as for the right side, the last row of the picture is never drawn.
             dstRect.bottom = m_targetSurface->GetHeight() - 1;
         }
 
         if (m_disperse) {
+            // Retail bug: only endRect was clipped along with dstRect, so a tile that leaves the
+            // screen is squeezed at its edge and not cut off.
             m_targetSurface->BltEx(dstRect, m_sourceSurface, startRect, DDBLT_WAIT, NULL);
         } else {
             m_targetSurface->BltEx(dstRect, m_sourceSurface, endRect, DDBLT_WAIT, NULL);
