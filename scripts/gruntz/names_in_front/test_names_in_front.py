@@ -193,9 +193,8 @@ class Searching(unittest.TestCase):
 
     def test_what_is_saved_comes_back(self):
         function = tried(lambda names, made: "b" if names >= 256 else "a", exact="b")
-        with mock.patch.object(trial, "save") as save, \
-                mock.patch.object(trial, "source", return_value="source"):
-            search.Search._save("unit", "key", {"f": function})
+        with mock.patch.object(trial, "save") as save:
+            search.Search(1)._save("unit", "key", {"f": function})
         data = json.loads(json.dumps(save.call_args.args[1]))
         self.assertIsInstance(hash(search.loaded(data, "key")["f"].count), int)
         self.assertEqual(search.loaded(data, "key"), {"f": function})
@@ -335,7 +334,8 @@ class Refresh(unittest.TestCase):
                 mock.patch("gruntz.verify.baseline.load", return_value=dict(bank)), \
                 mock.patch.object(table, "read", return_value=rows), \
                 mock.patch.object(verb, "all_checked", return_value=(found, {})), \
-                mock.patch.object(search, "verdicts", side_effect=lambda unit: {"never": None} if unit == "f" else {}), \
+                mock.patch.object(search, "verdicts", side_effect=lambda unit, _marks: {"never": None} if unit == "f" else {}), \
+                mock.patch.object(verb, "marks", return_value={}), \
                 mock.patch.object(verb, "searched", return_value=0) as searched, \
                 mock.patch("builtins.print"):
             verb.refresh([], 1)
@@ -366,17 +366,21 @@ class Refresh(unittest.TestCase):
         self.assertEqual(asked, ["a"])                      # the group is in two units now
 
 
-    def test_a_verdict_holds_as_long_as_the_source_is_the_same(self):
+    def test_a_verdict_holds_as_long_as_the_text_is_the_same(self):
         function = Function(Count(40000, 50000), {(0, 0, 0): "a"}, {"a": 90.0}, headers=(),
                             orders=(1, 2), reach=search.UNIFORM[0])
         exact = Function(Count(40000, 50000), {(0, 0, 0): "a"}, {"a": 90.0}, uniform=[(5, 20)])
-        with mock.patch.object(trial, "save") as save, \
-                mock.patch.object(trial, "source", return_value="source"):
-            search.Search._save("unit", "key", {"f": function, "g": exact})
-            with mock.patch.object(trial, "saved", return_value=save.call_args.args[1]):
-                self.assertEqual(search.verdicts("unit"), {"f": function})
-                with mock.patch.object(trial, "source", return_value="another"):
-                    self.assertEqual(search.verdicts("unit"), {})
+        marks = {("unit", "f"): (1, "text"), ("unit", "g"): (2, "text")}
+        with mock.patch.object(trial, "save") as save:
+            search.Search(1, marks=marks)._save("unit", "key", {"f": function, "g": exact})
+        saved = json.loads(json.dumps(save.call_args.args[1]))
+        with mock.patch.object(trial, "saved", return_value=saved):
+            self.assertEqual(search.remembered("unit", marks), {"f": function, "g": exact})
+            self.assertEqual(search.verdicts("unit", marks), {"f": function})
+            # renamed, edited, and gone to another unit
+            self.assertEqual(search.verdicts("unit", {("unit", "h"): (1, "text")}), {"h": function})
+            self.assertEqual(search.verdicts("unit", {("unit", "f"): (1, "other")}), {})
+            self.assertEqual(search.verdicts("unit", {("another", "f"): (1, "text")}), {})
 
 
 class Table(unittest.TestCase):

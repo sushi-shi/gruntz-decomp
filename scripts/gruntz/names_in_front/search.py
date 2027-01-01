@@ -345,6 +345,8 @@ def row(rva: int, unit: str, name: str, function: Function) -> table.Row | None:
     return table.Row(rva, unit, name, Count(*told, tell.headers), *fits, function.without())
 
 
+#: (unit, function) -> its address and its text as `verify.fingerprints` has it
+Marks = dict[tuple[str, str], tuple[int, str]]
 Group = tuple[tuple[str, ...], frozenset[int]]      # functions, the moves that fit them all
 
 
@@ -418,12 +420,13 @@ class Search:
     """Units tried with other counts. What is found is saved as it comes in
     build/told/trial/<unit>.json: a search that is stopped goes on from there,
     as long as the unit's source, headers, flags and retail object are the
-    same. `tell` gets a line for each round of trials as it begins. With `keep`
-    a function that no count made exact is not searched again as long as the
-    unit's source is the same (`verdicts`)."""
+    same. `tell` gets a line for each round of trials as it begins. `marks`
+    says which function of today is which of an earlier search (`remembered`).
+    With `keep` one that no count made exact then is not searched again."""
 
-    def __init__(self, jobs: int, tell=lambda line: None, keep: bool = False):
-        self.jobs, self.tell, self.keep = jobs, tell, keep
+    def __init__(self, jobs: int, tell=lambda line: None, marks: Marks | None = None,
+                 keep: bool = False):
+        self.jobs, self.tell, self.marks, self.keep = jobs, tell, marks or {}, keep
         self.pool: ProcessPoolExecutor | None = None
 
     def __enter__(self) -> "Search":
@@ -447,7 +450,7 @@ class Search:
             if functions is None:
                 functions = self._begin(front)
                 if self.keep:
-                    known = verdicts(unit)
+                    known = verdicts(unit, self.marks)
                     functions.update({name: known[name] for name in functions if name in known})
             for name, function in functions.items():
                 if function.count == front.counts[name] or not any(function.ends):
@@ -637,26 +640,36 @@ class Search:
                           f"{said - started:.0f} s")
             yield result
 
-    @staticmethod
-    def _save(unit: str, key: str, functions: dict[str, Function]) -> None:
+    def _save(self, unit: str, key: str, functions: dict[str, Function]) -> None:
         from gruntz.names_in_front import trial
-        trial.save(unit, {"key": key, "source": trial.source(unit), "functions": {
-            name: {"count": [f.count.names, f.count.made], "scores": f.scores, "apart": f.apart, "headers": f.headers,
+        trial.save(unit, {"key": key, "functions": {
+            name: {"mark": self.marks.get((unit, name)), "count": [f.count.names, f.count.made], "scores": f.scores, "apart": f.apart, "headers": f.headers,
                    "sayable": f.sayable, "ends": f.ends, "orders": f.orders,
                    "uniform": f.uniform, "reach": f.reach,
                    "points": [[*point, digest] for point, digest in sorted(f.points.items())]}
             for name, f in functions.items()}})
 
 
-def verdicts(unit: str) -> dict[str, Function]:
-    """The functions for which the last search found no count, if the unit's
-    source is still the one that it had. Such a verdict is about all values of
-    a count, so another number of names in front does not change it."""
+def remembered(unit: str, marks: Marks) -> dict[str, Function]:
+    """What the last search of the unit found, for its functions of today: those
+    at the same address with the same text, whatever their name. A search is
+    about all values of a count, so another number of names in front does not
+    change what it found."""
     from gruntz.names_in_front import trial
+    from gruntz.verify.fingerprints import SAME, compare
     data = trial.saved(unit)
-    if data is None or data.get("source") != trial.source(unit):
+    if data is None:
         return {}
-    return {name: function for name, function in loaded(data, None).items()
+    functions = loaded(data, None)
+    then = {saved["mark"][0]: (saved["mark"][1], functions[name])
+            for name, saved in data["functions"].items() if saved.get("mark")}
+    return {name: then[rva][1] for (owner, name), (rva, text) in marks.items()
+            if owner == unit and rva in then and compare(then[rva][0], text) == SAME}
+
+
+def verdicts(unit: str, marks: Marks) -> dict[str, Function]:
+    """The functions of `remembered` that no count made exact."""
+    return {name: function for name, function in remembered(unit, marks).items()
             if not function.solved() and function.done()}
 
 

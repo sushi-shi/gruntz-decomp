@@ -240,12 +240,6 @@ def key(unit: str) -> str:
     return digest.hexdigest()
 
 
-def source(unit: str) -> str:
-    """The unit's source file alone, as a hash."""
-    from gruntz.manifest import by_unit
-    return hashlib.sha256((REPO / by_unit()[unit]["source"]).read_bytes()).hexdigest()
-
-
 def saved(unit: str) -> dict | None:
     """What a search saved of the unit, or None."""
     import json

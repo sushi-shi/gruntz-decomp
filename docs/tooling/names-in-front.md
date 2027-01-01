@@ -84,8 +84,9 @@ on functions that were below 100 before.
   the other in the function's section: 64 counts cost little more than one.
 - **How long it takes.** A unit takes from ten seconds to some minutes; `gruntzmgr`, with the
   largest functions, and `ddrawshadeblit`, with hundreds of different codes, take
-  the longest. The tree takes about 40 minutes at `-j 10` on a machine that is
-  busy with other lanes, and the check of all rows half a minute.
+  the longest. The tree takes from 40 to 75 minutes at `-j 10` on a machine that is
+  busy with other lanes, a refresh after a change of the prelude about ten, and
+  the check of all rows half a minute.
 - **A run that is stopped goes on where it was.** The trials of a unit are
   kept in `build/told/trial/<unit>.json` and used again as long as the unit's
   source, the headers it reads, its flags and its retail object are the same.
@@ -102,7 +103,8 @@ by its address in the bank. It writes nothing.
 `--findings` sorts every function below 100 by its best banked score (is it
 proven by a count, or brought back by one), and into those that are exact with a
 count, those that change and are never exact, and those that no count changes,
-and lists the numbers of names that are missing in front, unit by unit, in [names-in-front-findings.md](../todos/names-in-front-findings.md).
+and lists the numbers of names that are missing in front, unit by unit, in
+[names-in-front-findings.md](../todos/names-in-front-findings.md).
 
 ## The table
 

@@ -37,6 +37,13 @@ def addresses() -> dict[tuple[str, str], int]:
     return {key: rva for key, rva in scored_rvas(report_scores()).items() if rva is not None}
 
 
+def marks() -> search.Marks:
+    from gruntz.verify import fingerprints
+    fingerprints.regenerate()
+    text, _source, _stale = fingerprints.fingerprinter()
+    return {key: (rva, text(*key)) for key, rva in addresses().items()}
+
+
 def asked_units(given: list[str]) -> list[str]:
     from gruntz.graph.verbs import resolve_units
     return resolve_units(given)
@@ -145,7 +152,7 @@ def refresh(given: list[str], jobs: int) -> int:
     """`write` for a tree in which only what stands in front of the functions
     changed: a told count is an absolute number, so most rows still fit."""
     from gruntz.verify import baseline
-    units, where, bank = manifest_units(), addresses(), baseline.load()
+    units, where, bank, known = manifest_units(), addresses(), baseline.load(), marks()
     before = table.renewed(table.read(names_in_front.TABLE),
                            {rva: key for key, rva in where.items()})
     found, ours = all_checked([row for row in before if row.unit in units], jobs)
@@ -159,7 +166,7 @@ def refresh(given: list[str], jobs: int) -> int:
     asked = sorted({*(asked_units(given) if given else []),
                     *(unit for unit, kind, _name, _text in found if kind == WRONG),
                     *(row.unit for row in kept if row.leader and (row.unit, row.leader) not in leaders),
-                    *(unit for unit, name in fallen if name not in search.verdicts(unit))})
+                    *(unit for unit, name in fallen if name not in search.verdicts(unit, known))})
     print(f"{TAG} {len(spare)} row(s) not needed any more; to search: {' '.join(asked) or 'nothing'}",
           flush=True)
     return searched(asked, kept, before, where, ours, jobs, keep=True)
@@ -217,7 +224,7 @@ def searched(asked: list[str], rows: list[table.Row], before: list[table.Row], w
     kept = [row for row in rows if row.unit not in asked]
     print(f"{TAG} {len(asked)} unit(s), {jobs} compiles at a time", flush=True)
     made, groups, every = {}, {}, {}
-    with search.Search(jobs, progress, keep) as tries:
+    with search.Search(jobs, progress, marks(), keep) as tries:
         for number, unit in enumerate(asked, 1):
             print(f"{TAG} {number}/{len(asked)} {unit}", flush=True)
             functions = tries.unit(unit)
@@ -327,7 +334,7 @@ def check(jobs: int) -> int:
 def show(given: list[str], jobs: int) -> int:
     """What the counts do to each function that is below 100 without a row."""
     where = addresses()
-    with search.Search(jobs, progress) as tries:
+    with search.Search(jobs, progress, marks()) as tries:
         for unit in asked_units(given):
             functions = tries.unit(unit)
             rows = {name: search.row(where.get((unit, name), 0), unit, name, function)
@@ -352,7 +359,7 @@ def show_counts(given: list[str], more: list[int], jobs: int) -> int:
     many more made."""
     more = sorted({0, *more})
     for unit in asked_units(given):
-        with search.Search(jobs) as tries:
+        with search.Search(jobs, marks=marks()) as tries:
             known = tries.unit(unit, {})
             functions = tries.unit(unit, {name: [point for kind in (*function.kinds, search.HEADERS)
                                                  for point in search.line(kind, search.OURS, more)]
@@ -416,7 +423,7 @@ def state_drops(given: list[str], jobs: int) -> int:
     the score it lost. Writes nothing."""
     rows, strangers = dropped(given)
     tally = {"back": 0, "told": 0, "no": 0}
-    with search.Search(jobs, progress) as tries:
+    with search.Search(jobs, progress, marks()) as tries:
         for number, (unit, lost) in enumerate(sorted(rows.items()), 1):
             functions = tries.unit(unit)
             found = {name: regained(functions.get(name), score) for name, score in lost.items()}

@@ -44,17 +44,13 @@ With 0 and 0 no order of operands is open, and the difference is of another kind
 def units(scores: dict[tuple[str, str], float], rows: list[table.Row]
           ) -> tuple[dict[str, dict[str, search.Function]], list[tuple[str, str]]]:
     """unit -> its functions that are below 100 or have a row, from the last
-    searches, and the functions that none was of. A search is about all values of
-    a count, so it holds as long as the unit's source is the same, whatever
-    changes in front of it."""
+    searches, and the functions that none was of (`search.remembered`)."""
     without = {(row.unit, row.function): row.without for row in rows}
     found: dict[str, dict[str, search.Function]] = {}
-    unknown, saved = [], {}
+    unknown, saved, marks = [], {}, verb.marks()
     for unit, name in sorted({key for key, pct in scores.items() if pct < table.EXACT} | without.keys()):
         if unit not in saved:
-            data = trial.saved(unit)
-            saved[unit] = search.loaded(data, None) if data is not None \
-                and data.get("source") == trial.source(unit) else {}
+            saved[unit] = search.remembered(unit, marks)
         function = saved[unit].get(name)
         if function is None:
             unknown.append((unit, name))
