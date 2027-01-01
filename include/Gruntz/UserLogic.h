@@ -102,7 +102,6 @@ public:
 
     void GetScreenTile(Coord* out);
 
-    void RegisterLogicTypesOnce();
     void BuildLogicTypeTable(CDynamic* obj);
 
     void LoadGruntTuningConstants(i32);
@@ -233,13 +232,6 @@ inline void CUserLogic::GetScreenTile(Coord* out) {
     out->m_y >>= TILE_SHIFT_PX;
 }
 
-inline void CUserLogic::RegisterLogicTypesOnce() {
-    if (!g_logicTypesRegistered) {
-        BuildLogicTypeTable(m_logicObject);
-        g_logicTypesRegistered = true;
-    }
-}
-
 #define USERLOGIC_ATTACH_TO_OBJECT(obj)                                                            \
     m_logicObject = (obj);                                                                         \
     m_object = static_cast<CSprite*>(obj);                                                         \
@@ -248,7 +240,10 @@ inline void CUserLogic::RegisterLogicTypesOnce() {
         zBitSet tmp("", 0);                                                                        \
         m_actBits = tmp;                                                                           \
     }                                                                                              \
-    RegisterLogicTypesOnce();                                                                      \
+    if (!g_logicTypesRegistered) {                                                                 \
+        BuildLogicTypeTable(m_logicObject);                                                        \
+        g_logicTypesRegistered = true;                                                             \
+    }                                                                                              \
     m_object->AddLogicHit("LogicHit");                                                             \
     m_object->AddLogicAttack("LogicAttack");                                                       \
     m_object->AddLogicBump("LogicBump");                                                           \
