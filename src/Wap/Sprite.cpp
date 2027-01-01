@@ -5,10 +5,10 @@
 #include <DDrawMgr/DDSurface.h>
 #include <Gruntz/AniMgr.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
+#include <Gruntz/WorldMgr.h>
 #include <Image/CImage.h>
 #include <Ints.h>
 #include <Io/FileMem.h>

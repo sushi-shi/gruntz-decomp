@@ -3,8 +3,8 @@
 #include <rva.h>
 
 #include <DDrawMgr/DynamicMgr.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/UserLogic.h>
+#include <Gruntz/WorldMgr.h>
 #include <Gruntz/WwdGrid.h>
 #include <RectMacros.h>
 #include <Wap/Wap.h>
@@ -16,7 +16,7 @@
 #include <Wwd/WwdSpatialMgr.h>
 
 RVA(0x00167130, 0x83)
-i32 CGameLevel::ApplyMove(CDynamic* target, i32 destX, i32 destY, i32 moveFlags) {
+i32 CWorldMgr::ApplyMove(CDynamic* target, i32 destX, i32 destY, i32 moveFlags) {
     i32 result = 0;
     i32 prevX = target->GetScreenX();
     i32 prevY = target->GetScreenY();
@@ -50,7 +50,7 @@ i32 CGameLevel::ApplyMove(CDynamic* target, i32 destX, i32 destY, i32 moveFlags)
 }
 
 RVA(0x001671c0, 0x97)
-i32 CGameLevel::MoveAxisAligned(CDynamic* t, i32 x, i32 y, i32 flags) {
+i32 CWorldMgr::MoveAxisAligned(CDynamic* t, i32 x, i32 y, i32 flags) {
     i32 result = 0;
     i32 curX = t->GetScreenX();
     if (x > curX) {
@@ -70,7 +70,7 @@ i32 CGameLevel::MoveAxisAligned(CDynamic* t, i32 x, i32 y, i32 flags) {
 }
 
 RVA(0x00167260, 0x1ef)
-i32 CGameLevel::MoveStepXHi(CDynamic* t, i32 x, i32 y, i32* px, i32 flags) {
+i32 CWorldMgr::MoveStepXHi(CDynamic* t, i32 x, i32 y, i32* px, i32 flags) {
     i32 xEnd = x + t->m_extent.right;
     i32 yHi = t->m_extent.bottom + y;
     i32 state = 0;
@@ -104,7 +104,7 @@ i32 CGameLevel::MoveStepXHi(CDynamic* t, i32 x, i32 y, i32* px, i32 flags) {
 }
 
 RVA(0x00167450, 0x1ef)
-i32 CGameLevel::MoveStepXLo(CDynamic* t, i32 x, i32 y, i32* px, i32 flags) {
+i32 CWorldMgr::MoveStepXLo(CDynamic* t, i32 x, i32 y, i32* px, i32 flags) {
     i32 xEnd = x + t->m_extent.left;
     i32 yHi = t->m_extent.bottom + y;
     i32 state = 0;
@@ -138,7 +138,7 @@ i32 CGameLevel::MoveStepXLo(CDynamic* t, i32 x, i32 y, i32* px, i32 flags) {
 }
 
 RVA(0x00167640, 0x1eb)
-i32 CGameLevel::MoveStepYHi(CDynamic* t, i32 x, i32 y, i32* py, i32 flags) {
+i32 CWorldMgr::MoveStepYHi(CDynamic* t, i32 x, i32 y, i32* py, i32 flags) {
     i32 colHi = t->m_extent.right + x;
     i32 fixedY = y + t->m_extent.bottom;
     i32 state = 0;
@@ -172,7 +172,7 @@ i32 CGameLevel::MoveStepYHi(CDynamic* t, i32 x, i32 y, i32* py, i32 flags) {
 }
 
 RVA(0x00167830, 0x1eb)
-i32 CGameLevel::MoveStepYLo(CDynamic* t, i32 x, i32 y, i32* py, i32 flags) {
+i32 CWorldMgr::MoveStepYLo(CDynamic* t, i32 x, i32 y, i32* py, i32 flags) {
     i32 colHi = t->m_extent.right + x;
     i32 fixedY = y + t->m_extent.top;
     i32 state = 0;
@@ -208,7 +208,7 @@ i32 CGameLevel::MoveStepYLo(CDynamic* t, i32 x, i32 y, i32* py, i32 flags) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00167a20, 0x11b)
-i32 CGameLevel::ResolveRightX(CDynamic* t, i32 x, i32 y) {
+i32 CWorldMgr::ResolveRightX(CDynamic* t, i32 x, i32 y) {
     i32 limit = t->GetScreenX() + t->m_extent.right;
     for (x--; x > limit; x--) {
         TileCollisionKind result = AxisProbe(x, y);
@@ -222,7 +222,7 @@ i32 CGameLevel::ResolveRightX(CDynamic* t, i32 x, i32 y) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00167b40, 0x11b)
-i32 CGameLevel::ResolveLeftX(CDynamic* t, i32 x, i32 y) {
+i32 CWorldMgr::ResolveLeftX(CDynamic* t, i32 x, i32 y) {
     i32 limit = t->GetScreenX() + t->m_extent.left;
     for (x++; x < limit; x++) {
         TileCollisionKind result = AxisProbe(x, y);
@@ -236,7 +236,7 @@ i32 CGameLevel::ResolveLeftX(CDynamic* t, i32 x, i32 y) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00167c60, 0x11b)
-i32 CGameLevel::ResolveBottomY(CDynamic* t, i32 x, i32 y) {
+i32 CWorldMgr::ResolveBottomY(CDynamic* t, i32 x, i32 y) {
     i32 limit = t->GetScreenY() + t->m_extent.bottom;
     for (y--; y > limit; y--) {
         TileCollisionKind result = AxisProbe(x, y);
@@ -250,7 +250,7 @@ i32 CGameLevel::ResolveBottomY(CDynamic* t, i32 x, i32 y) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00167d80, 0x11b)
-i32 CGameLevel::ResolveTopY(CDynamic* t, i32 x, i32 y) {
+i32 CWorldMgr::ResolveTopY(CDynamic* t, i32 x, i32 y) {
     i32 limit = t->GetScreenY() + t->m_extent.top;
     for (y++; y < limit; y++) {
         TileCollisionKind result = AxisProbe(x, y);
@@ -262,7 +262,7 @@ i32 CGameLevel::ResolveTopY(CDynamic* t, i32 x, i32 y) {
 }
 
 RVA(0x00167ea0, 0x1b9)
-b32 CGameLevel::BroadPhase(CDynamic* t, i32 candX, i32 candY) {
+b32 CWorldMgr::BroadPhase(CDynamic* t, i32 candX, i32 candY) {
     if (!t->HasFlags(WWD_GAME_OBJECT_FLAG_COLLIDE_WITH_OBJECTS)) {
         return false;
     }

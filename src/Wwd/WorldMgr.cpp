@@ -5,12 +5,12 @@
 #include <DDrawMgr/DynamicMgr.h>
 #include <Enums.h>
 #include <Globals.h>
-#include <Gruntz/GameLevel.h>
-#include <Gruntz/GameLevelInline.h>
 #include <Gruntz/ImageSets.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
+#include <Gruntz/WorldMgr.h>
+#include <Gruntz/WorldMgrInline.h>
 #include <Io/FileMem.h>
 #include <Pix16.h>
 #include <RectMacros.h>
@@ -30,8 +30,7 @@
 #include <zlib.h>
 
 RVA(0x0015ccd0, 0x118)
-CGameLevel::CGameLevel(CWap* owner, i32 id, i32 flags)
-    : CWapObj(owner, id, flags, CWapObj::NO_SEED) {
+CWorldMgr::CWorldMgr(CWap* owner, i32 id, i32 flags) : CWapObj(owner, id, flags, CWapObj::NO_SEED) {
     m_viewportRect.left = COORD_UNSET;
     m_mainPlane = NULL;
     m_mainIndex = -1;
@@ -42,7 +41,7 @@ CGameLevel::CGameLevel(CWap* owner, i32 id, i32 flags)
 }
 
 RVA(0x0015cdf0, 0xb8)
-b32 CGameLevel::LoadFileWithViewport(const char* path, LevelCoordRect* viewport) {
+b32 CWorldMgr::LoadFileWithViewport(const char* path, LevelCoordRect* viewport) {
     m_viewportRect = *viewport;
     SetSpatialDefaults();
     if (!LoadFromFile(path)) {
@@ -53,7 +52,7 @@ b32 CGameLevel::LoadFileWithViewport(const char* path, LevelCoordRect* viewport)
 }
 
 RVA(0x0015ceb0, 0xb8)
-b32 CGameLevel::LoadSourceWithViewport(CRezItm* source, LevelCoordRect* viewport) {
+b32 CWorldMgr::LoadSourceWithViewport(CRezItm* source, LevelCoordRect* viewport) {
     m_viewportRect = *viewport;
     SetSpatialDefaults();
     if (!LoadFromSource(source)) {
@@ -64,7 +63,7 @@ b32 CGameLevel::LoadSourceWithViewport(CRezItm* source, LevelCoordRect* viewport
 }
 
 RVA(0x0015cf70, 0xb8)
-b32 CGameLevel::LoadWwdWithViewport(WwdHeader* hdr, LevelCoordRect* viewport) {
+b32 CWorldMgr::LoadWwdWithViewport(WwdHeader* hdr, LevelCoordRect* viewport) {
     m_viewportRect = *viewport;
     SetSpatialDefaults();
     if (!LoadWwd(hdr)) {
@@ -75,14 +74,14 @@ b32 CGameLevel::LoadWwdWithViewport(WwdHeader* hdr, LevelCoordRect* viewport) {
 }
 
 RVA(0x0015d030, 0x92)
-b32 CGameLevel::SetViewportSize(i32 w, i32 h) {
+b32 CWorldMgr::SetViewportSize(i32 w, i32 h) {
     SetLevelViewport(&m_viewportRect, w, h);
     SetSpatialDefaults();
     return true;
 }
 
 RVA(0x0015d0d0, 0x99)
-b32 CGameLevel::SetViewportRect(LevelCoordRect* viewport) {
+b32 CWorldMgr::SetViewportRect(LevelCoordRect* viewport) {
     m_viewportRect = *viewport;
     SetSpatialDefaults();
     return true;
@@ -91,7 +90,7 @@ b32 CGameLevel::SetViewportRect(LevelCoordRect* viewport) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015d170, 0x73)
-void CGameLevel::SetSpatialDefaults() {
+void CWorldMgr::SetSpatialDefaults() {
     m_defaultActiveGridCellSize[0] = 500;
     m_defaultActiveGridCellSize[1] = 250;
     m_largeActiveGridCellSize[0] = 1000;
@@ -107,7 +106,7 @@ void CGameLevel::SetSpatialDefaults() {
 }
 
 RVA(0x0015d1f0, 0x87)
-void CGameLevel::Unload() {
+void CWorldMgr::Unload() {
     RELEASE_LEVEL_CHILDREN;
     m_viewportRect.left = COORD_UNSET;
     m_mainPlane = NULL;
@@ -117,7 +116,7 @@ void CGameLevel::Unload() {
 
 // @early-stop
 RVA(0x0015d280, 0x279)
-b32 CGameLevel::LoadWwd(WwdHeader* hdr) {
+b32 CWorldMgr::LoadWwd(WwdHeader* hdr) {
     ReleaseChildren();
 
     WwdHeader* header = hdr;
@@ -183,7 +182,7 @@ b32 CGameLevel::LoadWwd(WwdHeader* hdr) {
 }
 
 RVA(0x0015d500, 0x127)
-b32 CGameLevel::LoadFromFile(const char* path) {
+b32 CWorldMgr::LoadFromFile(const char* path) {
     CFile file;
     if (!file.Open(path, CFile::modeRead)) {
         return false;
@@ -205,7 +204,7 @@ b32 CGameLevel::LoadFromFile(const char* path) {
 }
 
 RVA(0x0015d630, 0x41)
-b32 CGameLevel::LoadFromSource(CRezItm* source) {
+b32 CWorldMgr::LoadFromSource(CRezItm* source) {
     void* data = source->Load();
     if (data == NULL) {
         return false;
@@ -220,14 +219,14 @@ b32 CGameLevel::LoadFromSource(CRezItm* source) {
 }
 
 RVA(0x0015d680, 0x71)
-void CGameLevel::ReleaseChildren() {
+void CWorldMgr::ReleaseChildren() {
     RELEASE_LEVEL_CHILDREN;
     m_mainPlane = NULL;
     m_mainIndex = -1;
 }
 
 RVA(0x0015d700, 0x81)
-b32 CGameLevel::SetViewportSizeAndUpdatePlanes(i32 w, i32 h) {
+b32 CWorldMgr::SetViewportSizeAndUpdatePlanes(i32 w, i32 h) {
     if (w <= 0) {
         return false;
     }
@@ -245,7 +244,7 @@ b32 CGameLevel::SetViewportSizeAndUpdatePlanes(i32 w, i32 h) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015d790, 0x8b)
-i32 CGameLevel::ReadImageSets(const WwdTileDescTable* table, char* cursor) {
+i32 CWorldMgr::ReadImageSets(const WwdTileDescTable* table, char* cursor) {
     if (cursor == NULL) {
         return -1;
     }
@@ -268,7 +267,7 @@ i32 CGameLevel::ReadImageSets(const WwdTileDescTable* table, char* cursor) {
 }
 
 RVA(0x0015d820, 0xa3)
-CTileImageSet* CGameLevel::ReadImageSet(WwdTileImageRecord* record) {
+CTileImageSet* CWorldMgr::ReadImageSet(WwdTileImageRecord* record) {
     if (record == NULL) {
         return NULL;
     }
@@ -295,7 +294,7 @@ CTileImageSet* CGameLevel::ReadImageSet(WwdTileImageRecord* record) {
 }
 
 RVA(0x0015d8d0, 0xc3)
-CPlane* CGameLevel::ReadPlane(const WwdPlaneHeader* header, const char* block, RECT*) {
+CPlane* CWorldMgr::ReadPlane(const WwdPlaneHeader* header, const char* block, RECT*) {
     CPlane* plane = new CPlane(GetWorld(), m_planes.GetSize(), 0);
     if (!plane->Read(header, block, &m_viewportRect)) {
         delete plane;
@@ -311,7 +310,7 @@ CPlane* CGameLevel::ReadPlane(const WwdPlaneHeader* header, const char* block, R
 }
 
 RVA(0x0015d9a0, 0xdc)
-CPlane* CGameLevel::ReadObjectPlane(
+CPlane* CWorldMgr::ReadObjectPlane(
     i32 tileColumns,
     i32 tileRows,
     i32 tileWidthPx,
@@ -344,7 +343,7 @@ CPlane* CGameLevel::ReadObjectPlane(
 }
 
 RVA(0x0015da80, 0x47)
-void CGameLevel::UpdatePlaneViewports(LevelCoordRect* viewport) {
+void CWorldMgr::UpdatePlaneViewports(LevelCoordRect* viewport) {
     m_viewportRect = *viewport;
     for (i32 i = 0; i < m_planes.GetSize(); i++) {
         static_cast<CPlane*>(m_planes[i])->SetViewportRect(viewport);
@@ -354,7 +353,7 @@ void CGameLevel::UpdatePlaneViewports(LevelCoordRect* viewport) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015dad0, 0x2c)
-void CGameLevel::DrawThroughMainPlane(CVirtPage* target) {
+void CWorldMgr::DrawThroughMainPlane(CVirtPage* target) {
     for (i32 i = 0; i <= m_mainIndex; i++) {
         static_cast<CPlane*>(m_planes[i])->Draw(target);
     }
@@ -363,7 +362,7 @@ void CGameLevel::DrawThroughMainPlane(CVirtPage* target) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015db00, 0x2e)
-void CGameLevel::DrawAfterMainPlane(CVirtPage* target) {
+void CWorldMgr::DrawAfterMainPlane(CVirtPage* target) {
     for (i32 i = m_mainIndex + 1; i < m_planes.GetSize(); i++) {
         static_cast<CPlane*>(m_planes[i])->Draw(target);
     }
@@ -372,7 +371,7 @@ void CGameLevel::DrawAfterMainPlane(CVirtPage* target) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015db30, 0xae)
-b32 CGameLevel::RemovePlane(i32 index) {
+b32 CWorldMgr::RemovePlane(i32 index) {
     CPlane* plane = GetPlane(index);
     if (plane == NULL) {
         return false;
@@ -396,7 +395,7 @@ b32 CGameLevel::RemovePlane(i32 index) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015dbe0, 0x70)
-b32 CGameLevel::MovePlane(i32 from, i32 to) {
+b32 CWorldMgr::MovePlane(i32 from, i32 to) {
     if (from >= 0 && to < m_planes.GetSize()) {
         if (from == to) {
             return true;
@@ -417,7 +416,7 @@ b32 CGameLevel::MovePlane(i32 from, i32 to) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015dc50, 0x33)
-void CGameLevel::ResetMainPlane() {
+void CWorldMgr::ResetMainPlane() {
     m_mainIndex = -1;
     m_mainPlane = NULL;
     for (i32 i = 0; i < m_planes.GetSize(); i++) {
@@ -426,7 +425,7 @@ void CGameLevel::ResetMainPlane() {
 }
 
 RVA(0x0015dc90, 0x141)
-void CGameLevel::VisitVisible(CVirtPage* target, CDynamicMgr* objects) {
+void CWorldMgr::VisitVisible(CVirtPage* target, CDynamicMgr* objects) {
     CObList* list = objects->GetList();
 
     if ((m_flags & IDX(WWD_FLAG_USE_Z_COORDS)) && list != NULL && GetPlane(0) != NULL) {
@@ -461,7 +460,7 @@ void CGameLevel::VisitVisible(CVirtPage* target, CDynamicMgr* objects) {
 }
 
 RVA(0x0015dde0, 0x5c)
-CPlane* CGameLevel::FindPlaneByName(const char* name) {
+CPlane* CWorldMgr::FindPlaneByName(const char* name) {
     for (i32 i = 0; i < m_planes.GetSize(); i++) {
         CPlane* plane = GetPlane(i);
         if (stricmp(name, plane->m_planeName) == 0) {
@@ -472,7 +471,7 @@ CPlane* CGameLevel::FindPlaneByName(const char* name) {
 }
 
 RVA(0x0015de40, 0x164)
-i32 CGameLevel::MoveToward(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
+i32 CWorldMgr::MoveToward(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
     if (abs(object->GetScreenX() - destX) <= m_maxStepX
         && abs(object->GetScreenY() - destY) <= m_maxStepY) {
         return DispatchMove(object, destX, destY, moveFlags);
@@ -529,7 +528,7 @@ i32 CGameLevel::MoveToward(CDynamic* object, i32 destX, i32 destY, i32 moveFlags
 }
 
 RVA(0x0015dfb0, 0x180)
-i32 CGameLevel::DispatchMove(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
+i32 CWorldMgr::DispatchMove(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
     if (m_flags & 4) {
         return ApplyMove(object, destX, destY, moveFlags);
     }
@@ -597,7 +596,7 @@ i32 CGameLevel::DispatchMove(CDynamic* object, i32 destX, i32 destY, i32 moveFla
 }
 
 RVA(0x0015e130, 0x1bb)
-i32 CGameLevel::MoveGrounded(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
+i32 CWorldMgr::MoveGrounded(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
     i32 result = 0;
 
     if (destX > object->GetScreenX()) {
@@ -644,7 +643,7 @@ done:
 }
 
 RVA(0x0015e2f0, 0x1b7)
-i32 CGameLevel::MoveFalling(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
+i32 CWorldMgr::MoveFalling(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
     i32 requestedX = destX;
     i32 result = 0;
 
@@ -693,7 +692,7 @@ i32 CGameLevel::MoveFalling(CDynamic* object, i32 destX, i32 destY, i32 moveFlag
 }
 
 RVA(0x0015e4b0, 0xf7)
-i32 CGameLevel::MoveRising(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
+i32 CWorldMgr::MoveRising(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
     i32 result = 0;
 
     if (destX > object->GetScreenX()) {
@@ -720,7 +719,7 @@ i32 CGameLevel::MoveRising(CDynamic* object, i32 destX, i32 destY, i32 moveFlags
 }
 
 RVA(0x0015e5b0, 0x162)
-i32 CGameLevel::MoveClimbing(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
+i32 CWorldMgr::MoveClimbing(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
     i32 result = 0;
 
     if (object->GetScreenY() < destY) {
@@ -741,7 +740,7 @@ i32 CGameLevel::MoveClimbing(CDynamic* object, i32 destX, i32 destY, i32 moveFla
 }
 
 RVA(0x0015e720, 0x14c)
-i32 CGameLevel::ResolveRightCollision(
+i32 CWorldMgr::ResolveRightCollision(
     CDynamic* object,
     i32 destX,
     i32 destY,
@@ -773,7 +772,7 @@ i32 CGameLevel::ResolveRightCollision(
 }
 
 RVA(0x0015e870, 0x14c)
-i32 CGameLevel::ResolveLeftCollision(
+i32 CWorldMgr::ResolveLeftCollision(
     CDynamic* object,
     i32 destX,
     i32 destY,
@@ -807,7 +806,7 @@ i32 CGameLevel::ResolveLeftCollision(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015e9c0, 0x139)
-i32 CGameLevel::StopAtCeiling(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
+i32 CWorldMgr::StopAtCeiling(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
     RECT bounds;
     object->ExtentAt(destX, destY, bounds);
     i32 right = bounds.right;
@@ -826,7 +825,7 @@ i32 CGameLevel::StopAtCeiling(CDynamic* object, i32 destX, i32 destY, i32 moveFl
 }
 
 RVA(0x0015eb00, 0x2d2)
-i32 CGameLevel::CheckFooting(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
+i32 CWorldMgr::CheckFooting(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
     RECT bounds;
     object->ExtentAt(destX, destY, bounds);
     i32 right = bounds.right;
@@ -855,7 +854,7 @@ i32 CGameLevel::CheckFooting(CDynamic* object, i32 destX, i32 destY, i32 moveFla
 }
 
 RVA(0x0015ede0, 0x2a7)
-i32 CGameLevel::ResolveFloorCollision(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
+i32 CWorldMgr::ResolveFloorCollision(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
     RECT bounds;
     object->ExtentAt(destX, destY, bounds);
     i32 left = bounds.left;
@@ -895,7 +894,7 @@ i32 CGameLevel::ResolveFloorCollision(CDynamic* object, i32 destX, i32 destY, i3
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015f090, 0x127)
-b32 CGameLevel::FindFloor(CDynamic* object, i32 x, i32 y, i32* floorY) {
+b32 CWorldMgr::FindFloor(CDynamic* object, i32 x, i32 y, i32* floorY) {
     i32 limit = object->GetScreenY() + object->m_extent.bottom;
     for (i32 row = y; row >= limit; row--) {
         TileCollisionKind kind = AxisProbe(x, row);
@@ -908,7 +907,7 @@ b32 CGameLevel::FindFloor(CDynamic* object, i32 x, i32 y, i32* floorY) {
 }
 
 RVA(0x0015f1c0, 0x171)
-i32 CGameLevel::ResolveCeilingCollision(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
+i32 CWorldMgr::ResolveCeilingCollision(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
     RECT bounds;
     object->ExtentAt(destX, destY, bounds);
     i32 left = bounds.left;
@@ -936,7 +935,7 @@ i32 CGameLevel::ResolveCeilingCollision(CDynamic* object, i32 destX, i32 destY, 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015f340, 0x124)
-b32 CGameLevel::FindCeiling(CDynamic* object, i32 x, i32 y, i32* ceilingY) {
+b32 CWorldMgr::FindCeiling(CDynamic* object, i32 x, i32 y, i32* ceilingY) {
     i32 limit = object->GetScreenY() + object->m_extent.top - 1;
     for (i32 row = y; row <= limit; row++) {
         TileCollisionKind kind = AxisProbe(x, row);
@@ -951,7 +950,7 @@ b32 CGameLevel::FindCeiling(CDynamic* object, i32 x, i32 y, i32* ceilingY) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015f470, 0x193)
-b32 CGameLevel::IsTouchingClimb(CDynamic* object, i32 x, i32 y) {
+b32 CWorldMgr::IsTouchingClimb(CDynamic* object, i32 x, i32 y) {
     i32 below = object->m_extent.bottom + y + 1;
     i32 above = object->m_extent.top + y - 1;
     if (AxisProbe(x, above) == TILEKIND_CLIMB) {
@@ -966,7 +965,7 @@ b32 CGameLevel::IsTouchingClimb(CDynamic* object, i32 x, i32 y) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015f610, 0x191)
-i32 CGameLevel::ClimbUp(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
+i32 CWorldMgr::ClimbUp(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
     destY = ResolveCeilingCollision(object, destX, destY, moveFlags);
     if (!IsTouchingClimb(object, destX, destY)) {
         i32 below = object->m_extent.bottom + destY + 1;
@@ -984,7 +983,7 @@ i32 CGameLevel::ClimbUp(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015f7b0, 0x11f)
-i32 CGameLevel::ClimbDown(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
+i32 CWorldMgr::ClimbDown(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
     destY = ResolveFloorCollision(object, destX, destY, moveFlags);
     if (object->GetMoveMode() == MOVE_GROUNDED) {
         return destY;
@@ -996,7 +995,7 @@ i32 CGameLevel::ClimbDown(CDynamic* object, i32 destX, i32 destY, i32 moveFlags)
 }
 
 RVA(0x0015f8d0, 0x113)
-b32 CGameLevel::FindClimbTop(i32 x, i32 endY, i32 startY, i32* topY) {
+b32 CWorldMgr::FindClimbTop(i32 x, i32 endY, i32 startY, i32* topY) {
     if (endY <= startY) {
         return false;
     }
@@ -1012,7 +1011,7 @@ b32 CGameLevel::FindClimbTop(i32 x, i32 endY, i32 startY, i32* topY) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015f9f0, 0x11a)
-b32 CGameLevel::FindClimbBelow(CDynamic* object, i32 x, i32 y, i32* climbX, i32 moveFlags) {
+b32 CWorldMgr::FindClimbBelow(CDynamic* object, i32 x, i32 y, i32* climbX, i32 moveFlags) {
     i32 below = object->m_extent.bottom + y + 1;
     if (AxisProbe(x, below + 1) != TILEKIND_CLIMB) {
         return false;
@@ -1031,7 +1030,7 @@ b32 CGameLevel::FindClimbBelow(CDynamic* object, i32 x, i32 y, i32* climbX, i32 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015fb10, 0x119)
-b32 CGameLevel::FindClimbAbove(CDynamic* object, i32 x, i32 y, i32* climbX, i32 moveFlags) {
+b32 CWorldMgr::FindClimbAbove(CDynamic* object, i32 x, i32 y, i32* climbX, i32 moveFlags) {
     i32 probeY = object->m_extent.top + y - 1;
     if (AxisProbe(x, probeY) != TILEKIND_CLIMB) {
         return false;
@@ -1050,7 +1049,7 @@ b32 CGameLevel::FindClimbAbove(CDynamic* object, i32 x, i32 y, i32* climbX, i32 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015fc30, 0x17f)
-b32 CGameLevel::IsClimbTop(i32 x, i32 y) {
+b32 CWorldMgr::IsClimbTop(i32 x, i32 y) {
     if (AxisProbe(x, y) != TILEKIND_CLIMB) {
         return false;
     }
@@ -1058,7 +1057,7 @@ b32 CGameLevel::IsClimbTop(i32 x, i32 y) {
 }
 
 RVA(0x0015fdb0, 0x8a)
-b32 CGameLevel::TryLandOnPlatform(
+b32 CWorldMgr::TryLandOnPlatform(
     CDynamic* object,
     i32 destX,
     i32 destY,
@@ -1087,7 +1086,7 @@ b32 CGameLevel::TryLandOnPlatform(
 
 // @early-stop
 RVA(0x0015fe40, 0xd4)
-b32 CGameLevel::CanLandOnPlatform(
+b32 CWorldMgr::CanLandOnPlatform(
     CDynamic* object,
     CDynamic* platform,
     i32 destX,
@@ -1127,7 +1126,7 @@ b32 CGameLevel::CanLandOnPlatform(
 }
 
 RVA(0x0015ff20, 0xc0)
-b32 CGameLevel::IsOnPlatform(
+b32 CWorldMgr::IsOnPlatform(
     CDynamic* object,
     CDynamic* platform,
     i32 destX,
@@ -1166,7 +1165,7 @@ b32 CGameLevel::IsOnPlatform(
 }
 
 RVA(0x0015ffe0, 0x99)
-b32 CGameLevel::GetTileSpan(i32 x, i32 y, i32* left, i32* right) {
+b32 CWorldMgr::GetTileSpan(i32 x, i32 y, i32* left, i32* right) {
     CLAMP_PIXEL_TO_PLANE(x, y, m_mainPlane);
     CPlane* plane = m_mainPlane;
     i32 tileX = x >> plane->m_shiftX;
@@ -1185,7 +1184,7 @@ b32 CGameLevel::GetTileSpan(i32 x, i32 y, i32* left, i32* right) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160080, 0x187)
-b32 CGameLevel::IsOnGround(CDynamic* object, i32 deltaX) {
+b32 CWorldMgr::IsOnGround(CDynamic* object, i32 deltaX) {
     i32 y = object->GetScreenY() + object->m_extent.bottom + 1;
     return AxisProbe(object->GetScreenX() + deltaX, y) == TILEKIND_SOLID
            || AxisProbe(object->GetScreenX() + deltaX, y) == TILEKIND_GROUND;
@@ -1194,7 +1193,7 @@ b32 CGameLevel::IsOnGround(CDynamic* object, i32 deltaX) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160210, 0x234)
-b32 CGameLevel::IsOnFloor(CDynamic* object, i32 deltaX) {
+b32 CWorldMgr::IsOnFloor(CDynamic* object, i32 deltaX) {
     i32 y = object->GetScreenY() + object->m_extent.bottom + 1;
     return AxisProbe(object->GetScreenX() + deltaX, y) == TILEKIND_SOLID
            || AxisProbe(object->GetScreenX() + deltaX, y) == TILEKIND_GROUND
@@ -1204,13 +1203,13 @@ b32 CGameLevel::IsOnFloor(CDynamic* object, i32 deltaX) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160450, 0xd6)
-b32 CGameLevel::IsSolidAbove(CDynamic* object, i32 deltaY) {
+b32 CWorldMgr::IsSolidAbove(CDynamic* object, i32 deltaY) {
     return AxisProbe(object->GetScreenX(), object->GetScreenY() + object->m_extent.top + deltaY)
            == TILEKIND_SOLID;
 }
 
 RVA(0x00160530, 0x125)
-b32 CGameLevel::IsValidWwd(const char* path, WwdHeader* header) {
+b32 CWorldMgr::IsValidWwd(const char* path, WwdHeader* header) {
     if (path == NULL) {
         return false;
     }
@@ -1232,7 +1231,7 @@ b32 CGameLevel::IsValidWwd(const char* path, WwdHeader* header) {
 }
 
 RVA(0x00160660, 0x12b)
-b32 CGameLevel::ReadWwdHeaderName(const char* path, char* name) {
+b32 CWorldMgr::ReadWwdHeaderName(const char* path, char* name) {
     WwdHeader header;
     if (path == NULL) {
         return false;
@@ -1258,7 +1257,7 @@ b32 CGameLevel::ReadWwdHeaderName(const char* path, char* name) {
 
 // @early-stop
 RVA(0x00160790, 0xd2)
-Bytef* CGameLevel::InflateMainBlock(WwdHeader* src, Bytef* dest, u32 destLen) {
+Bytef* CWorldMgr::InflateMainBlock(WwdHeader* src, Bytef* dest, u32 destLen) {
     if (src == NULL) {
         return NULL;
     }
@@ -1292,7 +1291,7 @@ Bytef* CGameLevel::InflateMainBlock(WwdHeader* src, Bytef* dest, u32 destLen) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160870, 0x43)
-u32 CGameLevel::DeflateMainBlock(const Bytef* src, u32 srcLen, Bytef* dest, u32 destLen) {
+u32 CWorldMgr::DeflateMainBlock(const Bytef* src, u32 srcLen, Bytef* dest, u32 destLen) {
     if (src == NULL) {
         return 0;
     }
@@ -1309,21 +1308,21 @@ u32 CGameLevel::DeflateMainBlock(const Bytef* src, u32 srcLen, Bytef* dest, u32 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001608c0, 0xc0)
-TileCollisionKind CGameLevel::GetTileAtFeet(CDynamic* object, i32 deltaX) {
+TileCollisionKind CWorldMgr::GetTileAtFeet(CDynamic* object, i32 deltaX) {
     return AxisProbe(object->GetScreenX() + deltaX, object->m_extent.bottom + object->GetScreenY());
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160980, 0xc0)
-TileCollisionKind CGameLevel::GetTileAtHead(CDynamic* object, i32 deltaX) {
+TileCollisionKind CWorldMgr::GetTileAtHead(CDynamic* object, i32 deltaX) {
     return AxisProbe(object->GetScreenX() + deltaX, object->m_extent.top + object->GetScreenY());
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160a40, 0x201)
-b32 CGameLevel::DropToFloor(CDynamic* object, i32 unused) {
+b32 CWorldMgr::DropToFloor(CDynamic* object, i32 unused) {
     if (!object->HasMovementBounds()) {
         return false;
     }
@@ -1352,7 +1351,7 @@ b32 CGameLevel::DropToFloor(CDynamic* object, i32 unused) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160c50, 0x289)
-b32 CGameLevel::IsRowClear(i32 startX, i32 y, i32 endX, i32 step) {
+b32 CWorldMgr::IsRowClear(i32 startX, i32 y, i32 endX, i32 step) {
     i32 x = startX;
     if (endX > startX) {
         for (; x <= endX; x += step) {
@@ -1371,7 +1370,7 @@ b32 CGameLevel::IsRowClear(i32 startX, i32 y, i32 endX, i32 step) {
 }
 
 RVA(0x00160ee0, 0xd)
-void CGameLevel::MainPlaneNotify() {
+void CWorldMgr::MainPlaneNotify() {
     if (m_mainPlane != NULL) {
         m_mainPlane->UpdateActiveRegionSizes();
     }
@@ -1380,7 +1379,7 @@ void CGameLevel::MainPlaneNotify() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160ef0, 0x42)
-b32 CGameLevel::ValidateAllPlanes(char* errorText) {
+b32 CWorldMgr::ValidateAllPlanes(char* errorText) {
     b32 valid = true;
     if (errorText != NULL) {
         *errorText = '\0';
@@ -1394,14 +1393,14 @@ b32 CGameLevel::ValidateAllPlanes(char* errorText) {
 }
 
 RVA(0x00160f40, 0x23)
-void CGameLevel::NotifyAllPlanes() {
+void CWorldMgr::NotifyAllPlanes() {
     for (i32 i = 0; i < m_planes.GetSize(); i++) {
         static_cast<CPlane*>(m_planes[i])->ResolveColorKey();
     }
 }
 
 RVA(0x00160f70, 0x120)
-b32 CGameLevel::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
+b32 CWorldMgr::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (ar == NULL) {
         return false;
     }
@@ -1438,14 +1437,14 @@ b32 CGameLevel::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00161090, 0xe)
-b32 CGameLevel::CanSave(CArchiver* ar) {
+b32 CWorldMgr::CanSave(CArchiver* ar) {
     return ar != NULL;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001610a0, 0x70)
-b32 CGameLevel::Save(CArchiver* ar) {
+b32 CWorldMgr::Save(CArchiver* ar) {
     if (ar == NULL) {
         return false;
     }
@@ -1460,7 +1459,7 @@ b32 CGameLevel::Save(CArchiver* ar) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00161110, 0x64)
-b32 CGameLevel::Load(CArchiver* ar) {
+b32 CWorldMgr::Load(CArchiver* ar) {
     if (ar == NULL) {
         return false;
     }
@@ -1474,11 +1473,11 @@ b32 CGameLevel::Load(CArchiver* ar) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00161180, 0xe)
-b32 CGameLevel::CanLoad(CArchiver* ar) {
+b32 CWorldMgr::CanLoad(CArchiver* ar) {
     return ar != NULL;
 }
 
-RVA_COMPGEN(0x001611c0, 0x1e, ??_GCGameLevel@@UAEPAXI@Z)
+RVA_COMPGEN(0x001611c0, 0x1e, ??_GCWorldMgr@@UAEPAXI@Z)
 
 RVA_COMPGEN(0x00161350, 0x1e, ??_GCUniformTileImageSet@@UAEPAXI@Z)
 RVA_COMPGEN(0x00161370, 0x7, ??1CUniformTileImageSet@@UAE@XZ)

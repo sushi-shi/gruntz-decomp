@@ -6,13 +6,13 @@
 #include <Gruntz/ControlMgr.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LevelTimer.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/PlayerSlot.h>
+#include <Gruntz/WorldMgr.h>
 #include <MidiMgr/MidiMgr.h>
 #include <Wap/Wap.h>
 #include <Wwd/PageMgr.h>

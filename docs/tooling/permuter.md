@@ -9,10 +9,10 @@ It is an evidence generator, not a substitute for reconstruction.
 Two bounded modes are supported:
 
 ```sh
-gruntz permute state --source src/Wwd/GameLevel.cpp --rva 0x160450 \
+gruntz permute state --source src/Wwd/WorldMgr.cpp --rva 0x160450 \
   --trials 60 --jobs 4 --state-summary /tmp/probe-head-states.json
 
-gruntz permute variants src/Wwd/GameLevel.cpp 0x160450 \
+gruntz permute variants src/Wwd/WorldMgr.cpp 0x160450 \
   --axes-from /tmp/probe-head-axes.json --min-depth 0 --max-depth 2 \
   --state-trials 32 --state-insertion target --jobs 4 \
   --wall-time-seconds 900 -o /tmp/probe-head-manifest.json --run
@@ -81,7 +81,7 @@ before scoring; otherwise raw `$L...` labels can hide an exact result. Parallel
 results are still scored and audited one target at a time, and only a real-TU
 result can bank MAX. A target-only harness may be useful as an explicitly
 non-authoritative prefilter, but it is not the default because it can change C1
-handle state; on `gamelevelmove` it was also no faster after warm-up because the
+handle state; on `worldmgrmove` it was also no faster after warm-up because the
 shared header parse dominated both 0.90-second compiles.
 Exact closure requires all of:
 

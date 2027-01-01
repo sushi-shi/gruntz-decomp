@@ -12,7 +12,6 @@
 #include <Gruntz/ActReg.h>
 #include <Gruntz/ActRegistry.h>
 #include <Gruntz/CurPlayer.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -34,6 +33,7 @@
 #include <Gruntz/Ufo.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/VoiceTrigger.h>
+#include <Gruntz/WorldMgr.h>
 #include <Image/CImage.h>
 #include <Utils/MapTyped.h>
 #include <Wap32/TileGeometry.h>

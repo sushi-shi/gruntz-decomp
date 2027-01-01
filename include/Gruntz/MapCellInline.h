@@ -2,12 +2,12 @@
 #define GRUNTZ_GRUNTZ_MAPCELLINLINE_H
 
 #include <Gruntz/Brickz.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntIdentity.h>
 #include <Gruntz/GruntzMapMgr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/MapCellFlags.h>
+#include <Gruntz/WorldMgr.h>
 #include <Wap/Dynamic.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/Plane.h>

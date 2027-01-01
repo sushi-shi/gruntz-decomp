@@ -7,7 +7,7 @@ Both instructions compute the same sum; their SIB bytes differ.
 
 ## Measured control
 
-In the real `gamelevelmove` translation unit, MSVC 5.0 SP3 with the project's
+In the real `worldmgrmove` translation unit, MSVC 5.0 SP3 with the project's
 `/O2 /MT` profile emitted different encodings for these two forms inside the
 inline extent helper:
 
@@ -20,7 +20,7 @@ i32 top = y;
 top += m_extent.top;
 ```
 
-At the first expanded overlap check in `CGameLevel::BroadPhase`, the change was:
+At the first expanded overlap check in `CWorldMgr::BroadPhase`, the change was:
 
 ```asm
 ; One expression:             8d 1c 11
@@ -36,7 +36,7 @@ retail encoding, including the existing register assignments and load order.
 For reproduction, use the complete source at
 [a6aa271a1](https://github.com/sushi-shi/gruntz-decomp/commit/a6aa271a1),
 including `CDynamic::ExtentAt` in `include/Wap/Dynamic.h` and its
-callers in `src/Wwd/GameLevelMove.cpp`. Run `gruntz match gamelevelmove` inside
+callers in `src/Wwd/WorldMgrMove.cpp`. Run `gruntz match worldmgrmove` inside
 `nix develop`, save the function comparison, replace only the two initialization
 statements with the single expression above, and compare again. Keep the rest
 of the TU and its headers fixed; this is a real-TU observation, not a claim that

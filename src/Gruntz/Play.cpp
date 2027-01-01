@@ -35,7 +35,6 @@
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRand.h>
@@ -100,6 +99,7 @@
 #include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/Warlord.h>
+#include <Gruntz/WorldMgr.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Image/CImage.h>
 #include <Ints.h>
@@ -585,7 +585,7 @@ b32 CPlay::OnUpdate() {
         }
         m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
         UpdateMgrScroll(g_gameReg, m_statusBar, m_tinyViewportCurseActive);
-        CGameLevel* level = m_world->m_level;
+        CWorldMgr* level = m_world->m_level;
         if (level->m_mainPlane != NULL) {
             level->m_mainPlane->DeactivateDistantObjects();
         }
@@ -652,7 +652,7 @@ b32 CPlay::OnUpdate() {
 RVA(0x000c9c20, 0x79)
 void CPlay::UpdateWorldFrame() {
     UpdateGameplayInput();
-    CGameLevel* level = m_world->GetLevel();
+    CWorldMgr* level = m_world->GetLevel();
     if (level->m_mainPlane != NULL) {
         level->m_mainPlane->ActivateVisibleObjects();
     }
@@ -686,13 +686,13 @@ i32 CPlay::UpdateLogic() {
         time += delta;
         m_mgr->SetTimes(now, delta, time);
         if (i > 0 && i < steps - 1) {
-            CGameLevel* level = m_world->GetLevel();
+            CWorldMgr* level = m_world->GetLevel();
             if (level->m_mainPlane != NULL) {
                 level->m_mainPlane->DeactivateDistantObjects();
             }
         }
         UpdateGameplayInput();
-        CGameLevel* level = m_world->GetLevel();
+        CWorldMgr* level = m_world->GetLevel();
         if (level->m_mainPlane != NULL) {
             level->m_mainPlane->ActivateVisibleObjects();
         }
@@ -720,7 +720,7 @@ b32 CPlay::ProfileInputFrame() {
     inputMs = timeGetTime() - inputMs;
 
     u32 activateMs = timeGetTime();
-    CGameLevel* level = m_world->m_level;
+    CWorldMgr* level = m_world->m_level;
     if (level->m_mainPlane != NULL) {
         level->m_mainPlane->ActivateVisibleObjects();
     }
@@ -810,7 +810,7 @@ b32 CPlay::ProfileDeltaFrame() {
     DrawDebugStats();
     m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
 
-    CGameLevel* level = m_world->m_level;
+    CWorldMgr* level = m_world->m_level;
     if (level->m_mainPlane != NULL) {
         level->m_mainPlane->DeactivateDistantObjects();
     }
@@ -1144,7 +1144,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
     DiscardQueuedInput();
 
     m_mgr->RecomputeViewScale();
-    CGameLevel* gameLevel = m_world->GetLevel();
+    CWorldMgr* gameLevel = m_world->GetLevel();
     if (gameLevel->m_mainPlane != NULL) {
         gameLevel->m_mainPlane->ActivateKeepActiveObjects();
     }
@@ -2663,7 +2663,7 @@ b32 CPlay::OnRButtonDown(u16 keyFlags, i32 x, i32 y) {
 }
 
 RVA(0x000cedf0, 0xf)
-i32 CGameLevel::ActivateVisibleObjectsOnMainPlane() {
+i32 CWorldMgr::ActivateVisibleObjectsOnMainPlane() {
     if (m_mainPlane != NULL) {
         return m_mainPlane->ActivateVisibleObjects();
     }
@@ -2671,7 +2671,7 @@ i32 CGameLevel::ActivateVisibleObjectsOnMainPlane() {
 }
 
 RVA(0x000cee10, 0xf)
-i32 CGameLevel::DeactivateDistantObjectsOnMainPlane() {
+i32 CWorldMgr::DeactivateDistantObjectsOnMainPlane() {
     if (m_mainPlane != NULL) {
         return m_mainPlane->DeactivateDistantObjects();
     }
@@ -2733,7 +2733,7 @@ b32 CPlay::PrepareReturnToMenu() {
 
 RVA(0x000cefc0, 0xa2)
 b32 CPlay::DrawWorldPresent() {
-    CGameLevel* level = m_world->GetLevel();
+    CWorldMgr* level = m_world->GetLevel();
     if (level->m_mainPlane != NULL) {
         level->m_mainPlane->DeactivateDistantObjects();
     }
@@ -4241,7 +4241,7 @@ b32 CPlay::AddObjects() {
         LogicRecordDispatchFn dispatch = object->GetLogicRecord()->GetDispatch();
 
         if (dispatch == TileTriggerSwitch) {
-            CGameLevel* level = m_world->GetLevel();
+            CWorldMgr* level = m_world->GetLevel();
             type = level->AxisProbe(object->GetScreenX(), object->GetScreenY());
             if (type == TILEKIND_GIANT_ROCK) {
 
@@ -4547,7 +4547,7 @@ b32 CPlay::AddObjects() {
                 }
             }
         } else if (dispatch == TileTrigger) {
-            CGameLevel* level = m_world->GetLevel();
+            CWorldMgr* level = m_world->GetLevel();
             type = level->AxisProbe(object->GetScreenX(), object->GetScreenY());
             if (type == TILEKIND_GIANT_ROCK) {
 
@@ -4674,7 +4674,7 @@ b32 CPlay::AddObjects() {
                 object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             }
         } else if (dispatch == TileSecretTrigger) {
-            CGameLevel* level = m_world->GetLevel();
+            CWorldMgr* level = m_world->GetLevel();
             type = level->AxisProbe(object->GetScreenX(), object->GetScreenY());
             if (!m_tileTriggers->AddTrigger(
                     type,
@@ -4868,7 +4868,7 @@ b32 CPlay::BuildRockAndCoveredPowerupLogics() {
             }
             object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         } else if (dispatch == CoveredPowerup) {
-            CGameLevel* level = m_world->GetLevel();
+            CWorldMgr* level = m_world->GetLevel();
             TileCollisionKind tile = level->AxisProbe(object->m_screenX, object->m_screenY);
             if (m_tileTriggers->AddTrigger(
                     tile,
@@ -5084,14 +5084,14 @@ b32 CPlay::StartLevelPlay() {
             }
             g_gameReg->GetSaveMgr()->Save(NULL, IDS_SAVING_GAME);
         }
-        CGameLevel* level = m_mgr->World()->GetLevel();
+        CWorldMgr* level = m_mgr->World()->GetLevel();
         SetCameraPosition(level->m_header.m_startX, level->m_header.m_startY);
     } else {
         CPlayerSlot* player = &g_gameReg->GetPlayer(g_curPlayer);
         if (player != NULL) {
             SetCameraPosition(player->GetFocusX(), player->GetFocusY());
         } else {
-            CGameLevel* level = m_mgr->World()->GetLevel();
+            CWorldMgr* level = m_mgr->World()->GetLevel();
             SetCameraPosition(level->m_header.m_startX, level->m_header.m_startY);
         }
     }
@@ -5480,7 +5480,7 @@ b32 CPlay::EnterMode(GameStateId previousState) {
     m_world->GetDisplayBuffers()->CopyBackToOverlay();
     FadeSineToBuffer(80, 1000, 0, true);
 
-    CGameLevel* level = m_world->m_level;
+    CWorldMgr* level = m_world->m_level;
     if (level->m_mainPlane != NULL) {
         level->m_mainPlane->DeactivateDistantObjects();
     }

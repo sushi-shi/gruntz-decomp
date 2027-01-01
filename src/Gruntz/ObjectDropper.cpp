@@ -18,7 +18,6 @@
 #include <Gruntz/DroppedObject.h>
 #include <Gruntz/DroppedObjectShadow.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRegistry.h>
@@ -42,6 +41,7 @@
 #include <Gruntz/TileSnapMacros.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
+#include <Gruntz/WorldMgr.h>
 #include <Image/CImage.h>
 #include <Io/FileMem.h>
 #include <RectMacros.h>

@@ -137,7 +137,7 @@ an MFC application with `/Yu"stdafx.h"`, both with
     members of a class in declaration order. They stand elsewhere where a
     function is inline in ours and out of line in retail or the reverse,
     where another function needs them first, or where the class came from
-    a precompiled header that the build does not have: `gamelevel`,
+    a precompiled header that the build does not have: `worldmgr`,
     `gruntzmgr`. In `serialobjectfactory` six constructors that retail emits
     among the inline members of their classes are `.cpp` definitions, and
     `CTileTrigger` is defined in `UserLogic.h`, in front of every other logic

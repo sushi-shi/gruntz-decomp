@@ -23,7 +23,6 @@
 #include <Gruntz/CurPlayer.h>
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/ErrorStringId.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRand.h>
@@ -88,6 +87,7 @@
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/Warlord.h>
+#include <Gruntz/WorldMgr.h>
 #include <Io/FileMem.h>
 #include <Lith/BDefs.h>
 #include <RectMacros.h>
@@ -410,7 +410,7 @@ CGrunt* CGruntMgr::PickGruntAtScreenPoint(
     i32* outUnitIndex,
     i32 playerSelector
 ) {
-    CGameLevel* level = m_world->GetLevel();
+    CWorldMgr* level = m_world->GetLevel();
     CPoint worldPoint = level->ViewportToWorld(CPoint(screenX, screenY));
     i32 worldX = worldPoint.x;
     i32 worldY = worldPoint.y;
@@ -499,7 +499,7 @@ b32 CGruntMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
         g->m_neighborScanEnabled = true;
     }
 
-    CGameLevel* level = m_world->GetLevel();
+    CWorldMgr* level = m_world->GetLevel();
     TileCollisionKind tag = level->AxisProbe(x, y);
 
     CTileTriggerSwitchLogic* sw;
@@ -899,7 +899,7 @@ b32 CGruntMgr::WireTileSwitchLogic(CGrunt* g, i32 x, i32 y) {
 RVA(0x0006d300, 0x5db)
 b32 CGruntMgr::ApplySwitch(CGrunt* g, i32 sx, i32 sy) {
     CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-    CGameLevel* view = m_world->GetLevel();
+    CWorldMgr* view = m_world->GetLevel();
     TileCollisionKind kind = view->AxisProbe(sx, sy);
     switch (kind) {
         case TILEKIND_TIME_SWITCH_UP: {
@@ -1976,7 +1976,7 @@ i32 CGruntMgr::GruntUsingItem(
 ) {
     CGrunt* unit = UnitAt(playerIndex, unitIndex);
     CPlay* state = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-    CGameLevel* grid = m_world->GetLevel();
+    CWorldMgr* grid = m_world->GetLevel();
 
     TileCollisionKind cellType = grid->LookupTile(tileX, tileY);
 
@@ -2524,7 +2524,7 @@ CGrunt* CGruntMgr::GetClosestFriendlyGrunt(CGrunt* g) {
 // @early-stop
 RVA(0x00078060, 0x18d)
 void CGruntMgr::SelectGruntzInRect(CRect selectionRect, b32 preserveSelection) {
-    CGameLevel* level = m_world->GetLevel();
+    CWorldMgr* level = m_world->GetLevel();
     CPoint topLeft = level->ViewportToWorld(CPoint(selectionRect.left, selectionRect.top));
     selectionRect.left = topLeft.x;
     selectionRect.top = topLeft.y;
@@ -3199,7 +3199,7 @@ b32 CGruntMgr::OpenActionOptionsMenu(
         == false) {
         return false;
     }
-    CGameLevel* view = m_world->GetLevel();
+    CWorldMgr* view = m_world->GetLevel();
     CPoint worldPoint = view->ViewportToWorld(CPoint(pointerX, pointerY));
     i32 worldX = worldPoint.x;
     i32 worldY = worldPoint.y;
@@ -3245,7 +3245,7 @@ void CGruntMgr::CollectLevelWarpStone(i32 worldX, i32 worldY) {
         play->SetCameraPosition(worldX, worldY);
     }
 
-    CGameLevel* level = g_gameReg->World()->GetLevel();
+    CWorldMgr* level = g_gameReg->World()->GetLevel();
     LONG viewportX = worldX;
     LONG viewportY = worldY;
     level->m_mainPlane->WorldToViewport(&viewportX, &viewportY);

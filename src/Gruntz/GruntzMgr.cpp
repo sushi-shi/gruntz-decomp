@@ -37,7 +37,7 @@
 #include <Gruntz/Fonts.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/FrameCountdown.h>
-#include <Gruntz/GameLevel.h>
+#include <Gruntz/WorldMgr.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRand.h>
@@ -628,7 +628,7 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
     m_world->GetLevel()->UpdatePlaneViewports(&rect);
     SET_SIZE_COMPONENTS(m_modeSize, SCREEN_W_PX, SCREEN_H_PX);
     m_world->SetRestoreHandler(&RestoreGameGraphics);
-    CGameLevel* view = m_world->GetLevel();
+    CWorldMgr* view = m_world->GetLevel();
     view->m_maxStepX = 14;
     view->m_maxStepY = 14;
     m_world->m_displayBuffers->CreateOverlay(false, 0x30000);
@@ -2844,7 +2844,7 @@ void CGruntzMgr::DisplayMessage(const char* msg) {
 RVA(0x0008efe0, 0x54)
 b32 CGruntzMgr::ToggleTopPlane() {
     if (IsValid() && m_world) {
-        CGameLevel* level = World()->GetLevel();
+        CWorldMgr* level = World()->GetLevel();
         if (level) {
             u32 idx = level->m_planes.GetSize();
             if (idx == LEVEL_EXTENDED_PLANE_COUNT) {
@@ -2865,7 +2865,7 @@ b32 CGruntzMgr::ToggleTopPlane() {
 RVA(0x0008f060, 0x35)
 b32 CGruntzMgr::ToggleMiddlePlane() {
     if (IsValid() && m_world) {
-        CGameLevel* level = World()->GetLevel();
+        CWorldMgr* level = World()->GetLevel();
         if (level) {
             CPlane* plane = level->m_mainPlane;
             if (plane) {
@@ -2882,7 +2882,7 @@ b32 CGruntzMgr::ToggleMiddlePlane() {
 RVA(0x0008f0b0, 0x46)
 b32 CGruntzMgr::ToggleBottomPlane() {
     if (IsValid() && m_world) {
-        CGameLevel* level = World()->GetLevel();
+        CWorldMgr* level = World()->GetLevel();
         if (level) {
             CPlane* plane = level->GetPlane(0);
             if (plane && !(plane->m_flags & IDX(WWD_PLANE_FLAG_MAIN_PLANE))) {
@@ -3096,7 +3096,7 @@ void CGruntzMgr::RecomputeViewScale() {
     if (m_world == NULL) {
         return;
     }
-    CGameLevel* level = World()->GetLevel();
+    CWorldMgr* level = World()->GetLevel();
     LevelCoordRect viewport = level->GetViewportRect();
     i32 width = viewport.right - viewport.left + 1;
     i32 height = viewport.bottom - viewport.top + 1;
@@ -3968,7 +3968,7 @@ b32 CGruntzMgr::ReinitializeWorldForColorDepth(ColorDepth depth) {
     }
 
     m_world->SetRestoreHandler(&RestoreGameGraphics);
-    CGameLevel* view = m_world->GetLevel();
+    CWorldMgr* view = m_world->GetLevel();
     view->m_maxStepX = 14;
     view->m_maxStepY = 14;
     RegisterGameObjectLogicTypes(m_world);

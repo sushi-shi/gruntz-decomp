@@ -107,7 +107,7 @@ objects and names every archived unit that leaves retail's arrival order.
   Monolith shipped elsewhere (`CRegMgr` and `CRezMgr`, `CButeMgr` and
   `CDibMgr`), the plan splits it and uses those names. The split does not
   change the pull order.
-- **Order that decides nothing.** `gamelevel`'s object asks for the three tile
+- **Order that decides nothing.** `worldmgr`'s object asks for the three tile
   image sets in the order of their class records modulo 16 KB
   ([type records and thunks](comdat-order.md#type-records-and-thunks-the-address-of-the-class-modulo-16-kb)),
   so the order turns with any header in front of them. Retail has rect, uniform,

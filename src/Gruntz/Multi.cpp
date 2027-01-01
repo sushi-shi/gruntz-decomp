@@ -23,7 +23,6 @@
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/FrameCountdown.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -56,6 +55,7 @@
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/Utils.h>
 #include <Gruntz/VoiceMgr.h>
+#include <Gruntz/WorldMgr.h>
 #include <MidiMgr/MidiMgr.h>
 #include <MsgParam.h>
 #include <NetMgr/NetMgr.h>

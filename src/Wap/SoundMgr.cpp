@@ -4,10 +4,10 @@
 
 #include <Dsndmgr/SoundStream.h>
 #include <Dsndmgr/VolumeScale.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
+#include <Gruntz/WorldMgr.h>
 #include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>
 #include <Wap/Wap.h>
@@ -241,7 +241,7 @@ b32 CSoundMgr::PlaySpatializedCue(
     i32 maxPanOffsetPx,
     i32 fullPanOffsetPx
 ) {
-    CGameLevel* level = GetWorld()->GetLevel();
+    CWorldMgr* level = GetWorld()->GetLevel();
     if (level != NULL && level->m_mainPlane != NULL && !m_silentMode) {
         CSound* cue = GetSound(key);
         if (cue != NULL) {

@@ -3,7 +3,6 @@
 #include <Gruntz/ActionOptions.h>
 
 #include <Enums.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
@@ -14,6 +13,7 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialWorkerRefMacros.h>
 #include <Gruntz/Sprite.h>
+#include <Gruntz/WorldMgr.h>
 #include <Image/CImage.h>
 #include <Io/FileMem.h>
 #include <Wap/ImageSetMgr.h>
@@ -176,7 +176,7 @@ i32 CActionOptions::Draw() {
     if (!m_active) {
         return 1;
     }
-    CGameLevel* level = g_gameReg->World()->GetLevel();
+    CWorldMgr* level = g_gameReg->World()->GetLevel();
     LONG sx = m_screenX;
     LONG sy = m_screenY;
     level->m_mainPlane->WorldToViewport(&sx, &sy);

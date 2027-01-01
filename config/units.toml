@@ -404,14 +404,14 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "gamelevel"
-source = "src/Wwd/GameLevel.cpp"
+unit = "worldmgr"
+source = "src/Wwd/WorldMgr.cpp"
 flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]
-unit = "gamelevelmove"
-source = "src/Wwd/GameLevelMove.cpp"
+unit = "worldmgrmove"
+source = "src/Wwd/WorldMgrMove.cpp"
 flags = "cpp-ob2"
 pch = "auto"
 

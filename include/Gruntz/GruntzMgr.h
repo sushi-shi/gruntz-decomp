@@ -28,7 +28,7 @@ GZ_ENUM_FORWARD(MovieId);
 class CDialog;
 
 #include <MidiMgr/MidiMgr.h>
-#include <Gruntz/GameLevel.h>
+#include <Gruntz/WorldMgr.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GruntzMapMgr.h>
 #include <Gruntz/PlayerSlot.h>
@@ -61,7 +61,7 @@ class CFaderMgr;
 class CCheatMgr;
 class CShadeTableCache;
 class CVoiceMgr;
-class CGameLevel;
+class CWorldMgr;
 class CLightMgr;
 
 class CRezMgr;

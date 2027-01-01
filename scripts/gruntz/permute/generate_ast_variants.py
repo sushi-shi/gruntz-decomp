@@ -18,9 +18,9 @@ rejected rather than left for the compiler to filter.
 
 Run inside ``nix develop .#build``::
 
-    gruntz permute variants src/Wwd/GameLevel.cpp 0x160450 \
+    gruntz permute variants src/Wwd/WorldMgr.cpp 0x160450 \
         --max-depth 2 --state-trials 16 --limit 4096 \
-        -o /tmp/gamelevel-variants.json --run
+        -o /tmp/worldmgr-variants.json --run
 """
 
 from __future__ import annotations

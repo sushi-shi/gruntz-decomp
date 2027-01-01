@@ -12,10 +12,10 @@
 #include <Enums.h>
 #include <Gruntz/AniMgr.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SoundMgr.h>
+#include <Gruntz/WorldMgr.h>
 #include <Io/FileMem.h>
 #include <SafeDelete.h>
 #include <Wap/Dynamic.h>
@@ -67,7 +67,7 @@ b32 CWap::Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags) {
     m_imageRegistry = new CImageSetMgr(this);
     m_logicRegistry = new CLogicMgr(this);
     m_paletteRegistry = new CDDrawPaletteRegistry(this);
-    m_level = new CGameLevel(this, 0, 0);
+    m_level = new CWorldMgr(this, 0, 0);
     m_soundRegistry = new CSoundMgr(this);
     m_animRegistry = new CAniMgr(this);
     m_deviceManager = new CDirectDrawMgr();

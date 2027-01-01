@@ -96,7 +96,7 @@ values, with "All" storing `-1`.
 | User 4 | `0x4000` | GZ CW GM | none |
 
 User 3 is `0x3000` in all three editors, so it overlaps User 1 and User 2.
-`CGrunt` takes User 1 as its object type, and `CGameLevel` tests Special to
+`CGrunt` takes User 1 as its object type, and `CWorldMgr` tests Special to
 find objects a mover can land on. `CGrunt`'s hit mask also sets `0x100` and
 `0x200`, which no editor labels.
 

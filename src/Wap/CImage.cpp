@@ -7,8 +7,8 @@
 #include <DDrawMgr/DDSurface.h>
 #include <Enums.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/State.h>
+#include <Gruntz/WorldMgr.h>
 #include <Image/CImage.h>
 #include <Image/FileImageParse.h>
 #include <Image/ImageClipMacros.h>

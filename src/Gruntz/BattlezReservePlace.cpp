@@ -14,7 +14,6 @@
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/EnemyAiType.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -40,6 +39,7 @@
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/VoiceMgr.h>
+#include <Gruntz/WorldMgr.h>
 #include <Io/FileMem.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/WwdFile.h>

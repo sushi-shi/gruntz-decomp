@@ -2,7 +2,6 @@
 
 #include <rva.h>
 
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MotionMacros.h>
 #include <Gruntz/MotionMgr.h>
@@ -10,6 +9,7 @@
 #include <Gruntz/MovingLogic.h>
 #include <Gruntz/MovingLogicSerial.h>
 #include <Gruntz/SerialArchive.h>
+#include <Gruntz/WorldMgr.h>
 #include <Io/FileMem.h>
 #include <Wap/Wap.h>
 #include <Wwd/MoveFlags.h>

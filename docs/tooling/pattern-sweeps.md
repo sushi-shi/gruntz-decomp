@@ -55,7 +55,7 @@ unrelated bodies. Rows carry the retail RVA and the current MAX.
 gruntz walls patterns flags --try spotlight,imagepolyclip --add /Op
 gruntz walls patterns flags --profile cpp-noeh --add /GX
 gruntz walls patterns flags --try dsndmgr,rezmgr --drop /O2 --add /Ox --add /Gf  # /O2 without /Gy
-gruntz walls patterns flags --try gamelevel --pch none
+gruntz walls patterns flags --try worldmgr --pch none
 ```
 
 `--profile NAME` adds every unit of that profile. `--pch` takes `auto` (`/YX`),

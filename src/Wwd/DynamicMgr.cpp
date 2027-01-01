@@ -12,13 +12,13 @@
 #include <Globals.h>
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/ObList.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/UserLogic.h>
+#include <Gruntz/WorldMgr.h>
 #include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
 #include <Wap/CallbackObject.h>
@@ -50,7 +50,7 @@ void CDynamicMgr::Unload() {
 
 RVA(0x001591f0, 0x54)
 void CDynamicMgr::DestroyChildren() {
-    CGameLevel* level = GetWorld()->GetLevel();
+    CWorldMgr* level = GetWorld()->GetLevel();
     if (level != NULL) {
         CPlane* plane = level->m_mainPlane;
         if (plane != NULL) {

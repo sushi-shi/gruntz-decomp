@@ -1,25 +1,25 @@
 # WWD byte storage and record views
 
-This family contains eight spelled casts: six in `GameLevel.cpp` and two in `Plane.cpp`. The decompression result still passes through an intermediate `WwdHeader*`. That detour is a retained reconstruction choice, not an SDK requirement or evidence that a C++ header object was constructed inside the buffer. The table accounts for every expression.
+This family contains eight spelled casts: six in `WorldMgr.cpp` and two in `Plane.cpp`. The decompression result still passes through an intermediate `WwdHeader*`. That detour is a retained reconstruction choice, not an SDK requirement or evidence that a C++ header object was constructed inside the buffer. The table accounts for every expression.
 
 ## Every site
 
 | Site | Current expression | Actual types and purpose |
 | --- | --- | --- |
-| W1: [LoadWwd](../../../src/Wwd/GameLevel.cpp#L135) | `reinterpret_cast<char*>(source)` | `WwdHeader*` → `char*`; use the original WWD allocation as a byte-addressed base for file offsets. |
-| W2: [LoadWwd, decompressed result](../../../src/Wwd/GameLevel.cpp#L148) | `reinterpret_cast<WwdHeader*>(InflateMainBlock(source, buf, capacity))` | `Bytef*` (`unsigned char*`) → `WwdHeader*`; hold the returned address in `hdr` for a null check. No header member is read through this result. |
-| W3: [decompressed byte base](../../../src/Wwd/GameLevel.cpp#L154) | `reinterpret_cast<char*>(hdr)` | `WwdHeader*` → `char*`; the second leg of W2, establishing the byte cursor used by later table readers. |
-| W4: [plane headers](../../../src/Wwd/GameLevel.cpp#L166) | `reinterpret_cast<const WwdPlaneHeader*>(block + source->m_planesOffset)` | `char*` at a file offset → record pointer, then a contiguous plane-record walk. |
-| W5: [tile-description table](../../../src/Wwd/GameLevel.cpp#L177) | `reinterpret_cast<WwdTileDescTable*>(block + source->m_tileDescriptionsOffset)` | `char*` at a file offset → count/header and variable descriptor tail. |
-| W6: [InflateMainBlock](../../../src/Wwd/GameLevel.cpp#L1537) | `reinterpret_cast<Bytef*>(src) + src->m_headerSize` | `WwdHeader*` → unsigned-byte pointer, then skip the file header to obtain zlib input. |
+| W1: [LoadWwd](../../../src/Wwd/WorldMgr.cpp#L135) | `reinterpret_cast<char*>(source)` | `WwdHeader*` → `char*`; use the original WWD allocation as a byte-addressed base for file offsets. |
+| W2: [LoadWwd, decompressed result](../../../src/Wwd/WorldMgr.cpp#L148) | `reinterpret_cast<WwdHeader*>(InflateMainBlock(source, buf, capacity))` | `Bytef*` (`unsigned char*`) → `WwdHeader*`; hold the returned address in `hdr` for a null check. No header member is read through this result. |
+| W3: [decompressed byte base](../../../src/Wwd/WorldMgr.cpp#L154) | `reinterpret_cast<char*>(hdr)` | `WwdHeader*` → `char*`; the second leg of W2, establishing the byte cursor used by later table readers. |
+| W4: [plane headers](../../../src/Wwd/WorldMgr.cpp#L166) | `reinterpret_cast<const WwdPlaneHeader*>(block + source->m_planesOffset)` | `char*` at a file offset → record pointer, then a contiguous plane-record walk. |
+| W5: [tile-description table](../../../src/Wwd/WorldMgr.cpp#L177) | `reinterpret_cast<WwdTileDescTable*>(block + source->m_tileDescriptionsOffset)` | `char*` at a file offset → count/header and variable descriptor tail. |
+| W6: [InflateMainBlock](../../../src/Wwd/WorldMgr.cpp#L1537) | `reinterpret_cast<Bytef*>(src) + src->m_headerSize` | `WwdHeader*` → unsigned-byte pointer, then skip the file header to obtain zlib input. |
 | W7: [CPlane::Read](../../../src/Wwd/Plane.cpp#L124) | `reinterpret_cast<const i32*>(blockBase + pd->m_tilesOffset)` | `const char*` → `const i32*`; copy the serialized tile-handle run into an owned integer array. |
 | W8: [LoadObjectRecords](../../../src/Wwd/Plane.cpp#L545) | `reinterpret_cast<const PlaneObjectRecord*>(recordCursor)` | `const char*` → fixed object-record prefix followed by four length-counted strings. |
 
 ## Allocation and ownership chain
 
-[LoadFromFile](../../../src/Wwd/GameLevel.cpp#L238) allocates `new u8[file.GetLength()]`, reads the file, calls `LoadWwd`, then deletes the allocation. Its `RecordBytes<WwdHeader>` union supplies the initial record view. [LoadFromSource](../../../src/Wwd/GameLevel.cpp#L261) borrows `CRezItm::Load()` storage and calls `UnLoad()` after parsing. Both therefore retain the underlying bytes during the synchronous readers. The union and the alternative cast through `void*` do not independently prove object lifetime or alias safety.
+[LoadFromFile](../../../src/Wwd/WorldMgr.cpp#L238) allocates `new u8[file.GetLength()]`, reads the file, calls `LoadWwd`, then deletes the allocation. Its `RecordBytes<WwdHeader>` union supplies the initial record view. [LoadFromSource](../../../src/Wwd/WorldMgr.cpp#L261) borrows `CRezItm::Load()` storage and calls `UnLoad()` after parsing. Both therefore retain the underlying bytes during the synchronous readers. The union and the alternative cast through `void*` do not independently prove object lifetime or alias safety.
 
-For compressed input, [LoadWwd](../../../src/Wwd/GameLevel.cpp#L140) allocates a separate `Bytef[]`, copies/inflates into it, and frees it at the success/failure exits. Header metadata continues to be read from the original `source`; plane/table offsets use the decompressed `block`. W2 holds the returned address as `WwdHeader*`, checks it for null, then W3 converts it to the byte cursor. The intermediate pointer is never dereferenced as a header. Its static type establishes neither construction nor ownership; `buf`/`ehAlloc` remains the allocation owner.
+For compressed input, [LoadWwd](../../../src/Wwd/WorldMgr.cpp#L140) allocates a separate `Bytef[]`, copies/inflates into it, and frees it at the success/failure exits. Header metadata continues to be read from the original `source`; plane/table offsets use the decompressed `block`. W2 holds the returned address as `WwdHeader*`, checks it for null, then W3 converts it to the byte cursor. The intermediate pointer is never dereferenced as a header. Its static type establishes neither construction nor ownership; `buf`/`ehAlloc` remains the allocation owner.
 
 [CPlane::Read](../../../src/Wwd/Plane.cpp#L121) copies the tile run into its own `new i32[]`. [ReadObjectRecord](../../../src/Wwd/Plane.cpp#L565) constructs a sprite and local `CString` values from the input, then initializes owned object fields; it does not intentionally retain `recordCursor`. Plane/table views must not outlive the source or inflate buffer. The separately owned tile/object state is what survives parsing.
 

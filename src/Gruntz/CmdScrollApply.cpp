@@ -5,7 +5,6 @@
 #include <ButeMgr/ButeMgr.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/FrameCountdown.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
@@ -13,6 +12,7 @@
 #include <Gruntz/MgrAutoScroll.h>
 #include <Gruntz/ScrollState.h>
 #include <Gruntz/StatusBarDock.h>
+#include <Gruntz/WorldMgr.h>
 #include <Ints.h>
 #include <RectMacros.h>
 #include <Wap/ImageSetMgr.h>

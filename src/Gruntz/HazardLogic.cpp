@@ -15,7 +15,6 @@
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CardinalDir.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRegistry.h>
@@ -52,6 +51,7 @@
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/Ufo.h>
 #include <Gruntz/UserLogic.h>
+#include <Gruntz/WorldMgr.h>
 #include <Image/CImage.h>
 #include <Io/FileMem.h>
 #include <Lith/BDefs.h>
@@ -227,7 +227,7 @@ i32 CRollingBall::Idle() {
             CString imageSet;
             CString animation;
 
-            CGameLevel* level = g_gameReg->World()->GetLevel();
+            CWorldMgr* level = g_gameReg->World()->GetLevel();
             i32 targetTileY = m_target.m_y >> TILE_SHIFT_PX;
             i32 targetTileX = m_target.m_x >> TILE_SHIFT_PX;
             CLAMP_TILE_TO_PLANE(targetTileX, targetTileY, level->m_mainPlane);

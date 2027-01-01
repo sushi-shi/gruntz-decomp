@@ -4,7 +4,6 @@
 
 #include <Gruntz/CommandMgr.h>
 
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzCommand.h>
@@ -15,6 +14,7 @@
 #include <Gruntz/RezSync.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/State.h>
+#include <Gruntz/WorldMgr.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Io/FileMem.h>
 #include <Wap32/TileGeometry.h>
@@ -227,7 +227,7 @@ void CCommandMgr::AddCommand(
     u16 screenY,
     u8 scheduleSlot
 ) {
-    CGameLevel* level = m_manager->m_world->GetLevel();
+    CWorldMgr* level = m_manager->m_world->GetLevel();
     CPoint point = level->ViewportToWorld(CPoint(screenX, screenY));
     point.x = (point.x & ~TILE_MASK_PX) + TILE_HALF_PX;
     point.y = (point.y & ~TILE_MASK_PX) + TILE_HALF_PX;

@@ -5,7 +5,6 @@
 #include <Gruntz/CustomWorldDialog.h>
 
 #include <Enums.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDirStatics.h>
@@ -13,6 +12,7 @@
 #include <Gruntz/NetLobby.h>
 #include <Gruntz/PortalPath.h>
 #include <Gruntz/Utils.h>
+#include <Gruntz/WorldMgr.h>
 #include <Ints.h>
 #include <Wwd/WwdFile.h>
 
@@ -218,7 +218,7 @@ i32 WwdFile::ValidateMainBlock(CString name) {
         return -1;
     }
 
-    CGameLevel* level = g_gameReg->World()->GetLevel();
+    CWorldMgr* level = g_gameReg->World()->GetLevel();
     if (level == NULL) {
         return -1;
     }

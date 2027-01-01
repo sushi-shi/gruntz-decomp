@@ -21,7 +21,6 @@
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRand.h>
@@ -84,6 +83,7 @@
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceMgr.h>
+#include <Gruntz/WorldMgr.h>
 #include <Image/CImage.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
@@ -382,7 +382,7 @@ void CGrunt::StepBehavior(char*) {
             || ((m_arrivalFlags & flags) && !(flags & m_passableMask))) {
             i32 hazardTileX = m_lastTilePx.m_x >> TILE_SHIFT_PX;
             i32 hazardTileY = m_lastTilePx.m_y >> TILE_SHIFT_PX;
-            CGameLevel* level = g_gameReg->World()->GetLevel();
+            CWorldMgr* level = g_gameReg->World()->GetLevel();
             TileCollisionKind tileKind = level->LookupTile(hazardTileX, hazardTileY);
 
             b32 lethal = true;

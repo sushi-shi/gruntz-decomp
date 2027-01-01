@@ -82,12 +82,12 @@ contract and provenance. Source line numbers can move.
 | [src/Wwd/Plane.cpp:545](../../../src/Wwd/Plane.cpp#L545) | `reinterpret_cast<const PlaneObjectRecord*>(recordCursor)` | [world-records](world-records.md) |
 | [src/Gruntz/BootyState.cpp:233](../../../src/Gruntz/BootyState.cpp#L233) | `reinterpret_cast<i32>( g_bootyCheatMessages[24].m_description + sizeof(BootyCheatMessage) )` | [integer-payloads](integer-payloads.md) |
 | [src/Gruntz/BootyState.cpp:247](../../../src/Gruntz/BootyState.cpp#L247) | `reinterpret_cast<i32>(p)` | [integer-payloads](integer-payloads.md) |
-| [src/Wwd/GameLevel.cpp:135](../../../src/Wwd/GameLevel.cpp#L135) | `reinterpret_cast<char*>(source)` | [world-records](world-records.md) |
-| [src/Wwd/GameLevel.cpp:148](../../../src/Wwd/GameLevel.cpp#L148) | `reinterpret_cast<WwdHeader*>(InflateMainBlock(source, buf, capacity))` | [world-records](world-records.md) |
-| [src/Wwd/GameLevel.cpp:154](../../../src/Wwd/GameLevel.cpp#L154) | `reinterpret_cast<char*>(hdr)` | [world-records](world-records.md) |
-| [src/Wwd/GameLevel.cpp:166](../../../src/Wwd/GameLevel.cpp#L166) | `reinterpret_cast<const WwdPlaneHeader*>(block + source->m_planesOffset)` | [world-records](world-records.md) |
-| [src/Wwd/GameLevel.cpp:177](../../../src/Wwd/GameLevel.cpp#L177) | `reinterpret_cast<WwdTileDescTable*>(block + source->m_tileDescriptionsOffset)` | [world-records](world-records.md) |
-| [src/Wwd/GameLevel.cpp:1537](../../../src/Wwd/GameLevel.cpp#L1537) | `reinterpret_cast<Bytef*>(src)` | [world-records](world-records.md) |
+| [src/Wwd/WorldMgr.cpp:135](../../../src/Wwd/WorldMgr.cpp#L135) | `reinterpret_cast<char*>(source)` | [world-records](world-records.md) |
+| [src/Wwd/WorldMgr.cpp:148](../../../src/Wwd/WorldMgr.cpp#L148) | `reinterpret_cast<WwdHeader*>(InflateMainBlock(source, buf, capacity))` | [world-records](world-records.md) |
+| [src/Wwd/WorldMgr.cpp:154](../../../src/Wwd/WorldMgr.cpp#L154) | `reinterpret_cast<char*>(hdr)` | [world-records](world-records.md) |
+| [src/Wwd/WorldMgr.cpp:166](../../../src/Wwd/WorldMgr.cpp#L166) | `reinterpret_cast<const WwdPlaneHeader*>(block + source->m_planesOffset)` | [world-records](world-records.md) |
+| [src/Wwd/WorldMgr.cpp:177](../../../src/Wwd/WorldMgr.cpp#L177) | `reinterpret_cast<WwdTileDescTable*>(block + source->m_tileDescriptionsOffset)` | [world-records](world-records.md) |
+| [src/Wwd/WorldMgr.cpp:1537](../../../src/Wwd/WorldMgr.cpp#L1537) | `reinterpret_cast<Bytef*>(src)` | [world-records](world-records.md) |
 | [src/Gruntz/MultiStartDlg.cpp:90](../../../src/Gruntz/MultiStartDlg.cpp#L90) | `reinterpret_cast<WNDPROC>(GetWindowLongA(editHwnd, GWL_WNDPROC))` | [win32-procedures](win32-procedures.md) |
 | [src/Gruntz/MultiStartDlg.cpp:91](../../../src/Gruntz/MultiStartDlg.cpp#L91) | `reinterpret_cast<LONG>(MultiMapComboEditProc)` | [win32-procedures](win32-procedures.md) |
 | [src/Gruntz/MultiStartDlg.cpp:99](../../../src/Gruntz/MultiStartDlg.cpp#L99) | `reinterpret_cast<LPCTSTR>(lParam)` | [win32-procedures](win32-procedures.md) |

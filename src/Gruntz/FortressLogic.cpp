@@ -22,7 +22,6 @@
 #include <Gruntz/ExitTrigger.h>
 #include <Gruntz/FortressFlag.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRand.h>
@@ -66,6 +65,7 @@
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/Warlord.h>
 #include <Gruntz/WarlordOwner.h>
+#include <Gruntz/WorldMgr.h>
 #include <Gruntz/Wormhole.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Image/CImage.h>

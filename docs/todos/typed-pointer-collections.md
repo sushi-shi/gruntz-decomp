@@ -52,16 +52,16 @@ source layer the original developers wrote around each collection.
   enumeration callback use `CPtrArray::Add`, the sort swap `SetAt`.
 
 - `SetAtGrow(GetSize(), x)` is `Add(x)` at 27 sites across the array
-  families. `CGameLevel::ReadPlane`/`ReadObjectPlane` keep the longhand:
+  families. `CWorldMgr::ReadPlane`/`ReadObjectPlane` keep the longhand:
   `Add` drops both from 100 to about 95.7.
 
-- `CGameLevel::m_imageSets`: the existing `CollisionAtHandle` now replaces
+- `CWorldMgr::m_imageSets`: the existing `CollisionAtHandle` now replaces
   its open-coded clear-check and image-set lookup at 9 sites (TriggerMgr,
   TriggerMgrGrid, BrickzCellFlags, TileTriggerContainer, Play, LookupTile,
   AxisProbe). `CPlay`'s raw tile-token lookups (`GetAt(tcidx)`, unmasked)
   stay raw.
 
-- `CGameLevel::m_planes`/`m_imageSets`: `RELEASE_LEVEL_CHILDREN` is now only
+- `CWorldMgr::m_planes`/`m_imageSets`: `RELEASE_LEVEL_CHILDREN` is now only
   the delete-and-empty of both arrays and also covers `Unload`, which clears
   the viewport between it and the main-plane reset. `GetPlane` stays the
   checked accessor; the unchecked plane walks stay raw.

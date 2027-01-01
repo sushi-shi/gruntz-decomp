@@ -11,7 +11,6 @@
 #include <Gruntz/BrickzNeighborMacros.h>
 #include <Gruntz/BridgeTileId.h>
 #include <Gruntz/CoordPool.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRand.h>
@@ -26,6 +25,7 @@
 #include <Gruntz/StatsMgr.h>
 #include <Gruntz/TileCollisionKind.h>
 #include <Gruntz/UserLogic.h>
+#include <Gruntz/WorldMgr.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <Wap32/CoordUnset.h>

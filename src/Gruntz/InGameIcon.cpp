@@ -16,7 +16,6 @@
 #include <Gruntz/Brickz.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRegistry.h>
@@ -50,6 +49,7 @@
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/WapSerializationInline.h>
 #include <Gruntz/WarpStoneFragment.h>
+#include <Gruntz/WorldMgr.h>
 #include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
 #include <Wap32/TileGeometry.h>

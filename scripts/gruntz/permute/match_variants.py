@@ -9,9 +9,9 @@ restored after every compile, and generated source is emitted only for exact clo
 
 Example::
 
-    gruntz permute variants src/Wwd/GameLevel.cpp 0x160450 \
+    gruntz permute variants src/Wwd/WorldMgr.cpp 0x160450 \
         --state-trials 32 --min-depth 1 --max-depth 3 --limit 512 \
-        -o /tmp/gamelevel-combined.json --run
+        -o /tmp/worldmgr-combined.json --run
 
 The public CLI classifies the wall and checks historical MAX before entering here.
 """

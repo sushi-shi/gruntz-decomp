@@ -7,7 +7,6 @@
 #include <DDrawMgr/DDSurface.h>
 #include <Gruntz/ChatMgr.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
@@ -17,6 +16,7 @@
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/TileTriggerLogicInline.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
+#include <Gruntz/WorldMgr.h>
 #include <Io/FileMem.h>
 #include <Wap/Dynamic.h>
 #include <Wap/Wap.h>
@@ -832,7 +832,7 @@ void* CTriggerMgr::DeserializeLogic(
             obj->SetOwner(this);
             obj->SetType(id);
 
-            CGameLevel* level = g_gameReg->World()->GetLevel();
+            CWorldMgr* level = g_gameReg->World()->GetLevel();
             TileCollisionKind tileKind = level->LookupTile(obj->GetTileX(), obj->GetTileY());
             if (tileKind == TILEKIND_PYRAMID_LATCH_A || tileKind == TILEKIND_PYRAMID_LATCH_B) {
                 this->m_latchedLeaf = obj;

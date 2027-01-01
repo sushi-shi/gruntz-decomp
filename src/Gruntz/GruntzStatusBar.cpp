@@ -14,7 +14,6 @@
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/CurPlayer.h>
 #include <Gruntz/FlyingWarpStone.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
@@ -61,6 +60,7 @@
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/WarlordHeadState.h>
+#include <Gruntz/WorldMgr.h>
 #include <Image/CImage.h>
 #include <Ints.h>
 #include <Io/FileMem.h>

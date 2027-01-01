@@ -5,10 +5,10 @@
 
 #include <Enums.h>
 #include <Gruntz/BrickzNeighborMacros.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/MapMgr.h>
 #include <Gruntz/TileCollisionKind.h>
+#include <Gruntz/WorldMgr.h>
 #include <Ints.h>
 #include <Wap/Wap.h>
 

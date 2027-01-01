@@ -14,7 +14,6 @@
 #include <Gruntz/CurPlayer.h>
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
@@ -36,6 +35,7 @@
 #include <Gruntz/ToggleTileId.h>
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/UserLogic.h>
+#include <Gruntz/WorldMgr.h>
 #include <Io/FileMem.h>
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>

@@ -11,7 +11,6 @@
 #include <Gruntz/ExitTrigger.h>
 #include <Gruntz/FortressFlag.h>
 #include <Gruntz/FrameCountdown.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/Grunt.h>
@@ -31,6 +30,7 @@
 #include <Gruntz/Teleporter.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/Warlord.h>
+#include <Gruntz/WorldMgr.h>
 #include <Gruntz/Wormhole.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
@@ -128,7 +128,7 @@ i32 DemoMover(CDynamic* owner) {
                 cameraY--;
             }
 
-            CGameLevel* level = record->GetWorld()->GetLevel();
+            CWorldMgr* level = record->GetWorld()->GetLevel();
             CPlane* mainPlane = level->m_mainPlane;
             mainPlane->SetScrollPosition(cameraX, cameraY);
 

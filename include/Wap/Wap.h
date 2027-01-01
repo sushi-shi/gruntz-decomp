@@ -73,7 +73,7 @@ public:
         return m_displayBuffers;
     }
 
-    class CGameLevel* GetLevel() const {
+    class CWorldMgr* GetLevel() const {
         return m_level;
     }
 
@@ -154,7 +154,7 @@ public:
     CDirectDrawMgr* m_deviceManager;
     SoundStream* m_soundStream;
 
-    class CGameLevel* m_level;
+    class CWorldMgr* m_level;
     CSoundMgr* m_soundRegistry;
 
     CAniMgr* m_animRegistry;

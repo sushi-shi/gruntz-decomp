@@ -28,7 +28,6 @@
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRegistry.h>
@@ -76,6 +75,7 @@
 #include <Gruntz/View.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/Warlord.h>
+#include <Gruntz/WorldMgr.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Image/CImage.h>
 #include <Ints.h>

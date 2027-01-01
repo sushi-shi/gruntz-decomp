@@ -13,9 +13,9 @@
 #include <DDrawMgr/PixelShift.h>
 #include <Enums.h>
 #include <Globals.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
+#include <Gruntz/WorldMgr.h>
 #include <Image/CImage.h>
 #include <Io/FileMem.h>
 #include <MakeRect.h>
@@ -467,7 +467,7 @@ b32 CPlane::LoadObjectRecords(const char* recordCursor, i32 objectCount) {
     if (activeGroup == NULL) {
         return false;
     }
-    CGameLevel* level = world->GetLevel();
+    CWorldMgr* level = world->GetLevel();
     if (level == NULL) {
         return false;
     }
@@ -775,7 +775,7 @@ void CPlane::UpdateActiveRegionSizes() {
     if (m_spatialMgr == NULL) {
         return;
     }
-    CGameLevel* level = GetWorld()->GetLevel();
+    CWorldMgr* level = GetWorld()->GetLevel();
     if (level == NULL) {
         return;
     }

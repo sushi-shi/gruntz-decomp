@@ -123,7 +123,7 @@ public:
 
     WwdDirtyRect m_dirty;
 
-    class CGameLevel* m_level;
+    class CWorldMgr* m_level;
     SpriteStateFlags m_stateFlags;
     i32 m_flashCountdown;
     i32 m_flashInterval;

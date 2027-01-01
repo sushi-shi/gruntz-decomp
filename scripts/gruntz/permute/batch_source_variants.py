@@ -11,7 +11,7 @@ Example manifest::
 
     {
       "schema": 1,
-      "source": "src/Wwd/GameLevel.cpp",
+      "source": "src/Wwd/WorldMgr.cpp",
       "rva": "0x160450",
       "axes": [
         {
@@ -27,8 +27,8 @@ Example manifest::
 
 Run inside ``nix develop .#build``::
 
-    gruntz permute variants src/Wwd/GameLevel.cpp 0x160450 \
-        --axes-from /tmp/gamelevel-variants.json -o /tmp/generated.json --run
+    gruntz permute variants src/Wwd/WorldMgr.cpp 0x160450 \
+        --axes-from /tmp/worldmgr-variants.json -o /tmp/generated.json --run
 
 The real source is restored after every compile and on interruption.  Results contain
 scores, sizes, and ordered relocation metrics.  Candidate source is retained only for

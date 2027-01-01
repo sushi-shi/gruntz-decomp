@@ -18,13 +18,13 @@
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniMgr.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/StateId.h>
+#include <Gruntz/WorldMgr.h>
 #include <Image/CImage.h>
 #include <Io/FileMem.h>
 #include <Pix16.h>

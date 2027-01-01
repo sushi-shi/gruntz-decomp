@@ -3,10 +3,10 @@
 #include <rva.h>
 
 #include <Dsndmgr/VolumeScale.h>
-#include <Gruntz/GameLevel.h>
 #include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
+#include <Gruntz/WorldMgr.h>
 #include <Pix16.h>
 #include <RezMgr/rezmgr.h>
 #include <Wap/Wap.h>

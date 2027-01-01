@@ -1,5 +1,5 @@
-#ifndef SRC_GRUNTZ_GAMELEVEL_H
-#define SRC_GRUNTZ_GAMELEVEL_H
+#ifndef SRC_GRUNTZ_WORLDMGR_H
+#define SRC_GRUNTZ_WORLDMGR_H
 
 #include <rva.h>
 
@@ -37,10 +37,10 @@ GZ_ENUM_CONST_BEGIN(LevelPlaneLayout)
     LEVEL_EXTENDED_PLANE_COUNT = 4
 GZ_ENUM_CONST_END(LevelPlaneLayout)
 
-class CGameLevel : public CWapObj {
+class CWorldMgr : public CWapObj {
 public:
-    CGameLevel(CWap* owner, i32 id, i32 flags);
-    virtual ~CGameLevel() OVERRIDE;
+    CWorldMgr(CWap* owner, i32 id, i32 flags);
+    virtual ~CWorldMgr() OVERRIDE;
 
     RVA(0x00161190, 0x1f)
     virtual b32 IsValid() OVERRIDE {
@@ -254,12 +254,12 @@ public:
 };
 
 RVA(0x001611e0, 0x82)
-inline CGameLevel::~CGameLevel() {
+inline CWorldMgr::~CWorldMgr() {
     Unload();
 }
 
 RVA(0x00161270, 0xb2)
-inline TileCollisionKind CGameLevel::AxisProbe(i32 x, i32 y) {
+inline TileCollisionKind CWorldMgr::AxisProbe(i32 x, i32 y) {
     CLAMP_PIXEL_TO_PLANE(x, y, m_mainPlane);
     CPlane* plane = m_mainPlane;
     i32 tileX = x >> plane->m_shiftX;
@@ -290,4 +290,4 @@ inline TileCollisionKind CGameLevel::AxisProbe(i32 x, i32 y) {
     }                                                                                              \
     m_imageSets.RemoveAll()
 
-#endif // SRC_GRUNTZ_GAMELEVEL_H
+#endif // SRC_GRUNTZ_WORLDMGR_H
