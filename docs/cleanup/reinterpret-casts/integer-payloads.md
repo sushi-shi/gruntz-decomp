@@ -8,7 +8,7 @@ Nine expressions remain: two action IDs in pointer-valued slots and seven payloa
 
 | Site | Exact expression | Source → destination |
 | --- | --- | --- |
-| `ActFindId` | `reinterpret_cast<i32>(g_buteTree.lookup(key))` | `i32*` slot value → `i32` ID |
+| `ActFindId` | `reinterpret_cast<i32>(g_actIds.lookup(key))` | `i32*` slot value → `i32` ID |
 | `ActInsertId` | `reinterpret_cast<i32*>(id)` | `i32` ID → non-owning `i32*` slot value |
 
 `i32` is `int` in [Ints.h](../../../include/Ints.h). [zSymTab<T>](../../../include/ZTools/PTree.h) exposes `T* lookup(const char*)` and `T* add(const char*, T*)`; it does not offer an integer-valued specialization. [The global instance](../../../src/Logic/UserLogic.cpp) is `zSymTab<i32>` constructed with `zPtrColl::PASSIVE`.

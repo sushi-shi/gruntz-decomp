@@ -63,7 +63,7 @@ REFER = ("lea", "imm", "indcall", "iat")
 #:   width      979 offsets adjudicated, 0 findings, 0.00% on the control set.
 #:              and-mask = g_sfDeviceIndex (u16 read 4 B, stored 2 B);
 #:              dword-pair = g_movingLogicMin (const double moved as two
-#:              dwords); vptr = g_buteTree's +0/+8 `??_7` stamps; string-op =
+#:              dwords); vptr = g_actIds's +0/+8 `??_7` stamps; string-op =
 #:              `repnz scas al` inlined strlen; byte-buffer = ___init_numeric
 #:              copying the 2-byte literal g_dot with one WORD move;
 #:              negative-addend = `[ecx + &next - 1]`; record-copy = complete

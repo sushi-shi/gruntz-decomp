@@ -57,7 +57,7 @@ contract and provenance. Source line numbers can move.
 
 | Code | Current expression | Contract |
 | --- | --- | --- |
-| [include/Gruntz/ActRegistry.h:11](../../../include/Gruntz/ActRegistry.h#L11) | `reinterpret_cast<i32>(g_buteTree.lookup(key))` | [integer-payloads](integer-payloads.md) |
+| [include/Gruntz/ActRegistry.h:11](../../../include/Gruntz/ActRegistry.h#L11) | `reinterpret_cast<i32>(g_actIds.lookup(key))` | [integer-payloads](integer-payloads.md) |
 | [include/Gruntz/ActRegistry.h:15](../../../include/Gruntz/ActRegistry.h#L15) | `reinterpret_cast<i32*>(id)` | [integer-payloads](integer-payloads.md) |
 | [include/Gruntz/WapSerializationInline.h:49](../../../include/Gruntz/WapSerializationInline.h#L49) | `reinterpret_cast<CDynamic*>(object)` | [integer-payloads](integer-payloads.md) |
 | [include/Utils/FreeNodePool.h:55](../../../include/Utils/FreeNodePool.h#L55) | `reinterpret_cast<Node*>(static_cast<char*>(payload) - m_linkOffset)` | [node-pool](node-pool.md) |

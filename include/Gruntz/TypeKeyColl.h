@@ -6,12 +6,12 @@
 #include <Gruntz/ActRegistry.h>
 #include <ZTools/ZDArray.h>
 
-extern zDArray<CString> g_typeColl;
+extern zDArray<CString> g_actNames;
 
-extern i32 g_typeCounter;
+extern i32 g_nextActId;
 
 inline const CString& GetAnimationActName(i32 id) {
-    return g_typeColl[id];
+    return g_actNames[id];
 }
 
 #endif // GRUNTZ_GRUNTZ_TYPEKEYCOLL_H
