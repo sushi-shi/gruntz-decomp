@@ -461,7 +461,7 @@ file:DynamicMgr.h	file	DynamicMgr.h	include/DDrawMgr/DynamicMgr.h	144	ours				5d
 class:CDynamicMgr	class	CDynamicMgr	include/DDrawMgr/DynamicMgr.h	90	ours			not judged: no destructor or default constructor has a jump	b0b3f682799a	keep	inferred: jump table, CSprite* GetNextSprite(); the four engine registries are C<X>Mgr with Get<X>
 field:CDynamicMgr::m_activeGameObjectsById	field	CDynamicMgr::m_activeGameObjectsById	include/DDrawMgr/DynamicMgr.h	6	ours				cc304e2d7f4e	rename:m_activeObjectsById	holds CDynamic objects; cross-file
 field:CDynamicMgr::m_list	field	CDynamicMgr::m_list	include/DDrawMgr/DynamicMgr.h	41	ours				cc304e2d7f4e	keep	ours: the active objects in the order of their sort keys
-field:CDynamicMgr::m_registeredGameObjectsById	field	CDynamicMgr::m_registeredGameObjectsById	include/DDrawMgr/DynamicMgr.h	38	ours				cc304e2d7f4e	rename:m_objectsById	every object of the level, the parked ones too; cross-file
+field:CDynamicMgr::m_registeredGameObjectsById	field	CDynamicMgr::m_registeredGameObjectsById	include/DDrawMgr/DynamicMgr.h	39	ours				cc304e2d7f4e	rename:m_objectsById	every object of the level, the parked ones too; cross-file
 field:CDynamicMgr::m_spriteScanCursor	field	CDynamicMgr::m_spriteScanCursor	include/DDrawMgr/DynamicMgr.h	4	ours				cc304e2d7f4e	keep	ours: where GetNextSprite goes on
 field:CDynamicMgr::m_walkCursor	field	CDynamicMgr::m_walkCursor	include/DDrawMgr/DynamicMgr.h	6	ours				cc304e2d7f4e	keep	ours: where NextChild goes on
 method:CDynamicMgr::AddNamedSprite	method	CDynamicMgr::AddNamedSprite	include/DDrawMgr/DynamicMgr.h	1	ours			not judged: library object	8f21f7bdceb1	keep	renamed from CDynamicMgr::AttachSprite. done: sets a given sprite up with the logic of that name and enters it; LoadObjects only
@@ -511,7 +511,7 @@ method:CDynamicMgr::IsIdUnique	method	CDynamicMgr::IsIdUnique	include/DDrawMgr/D
 method:CDynamicMgr::IsReady	method	CDynamicMgr::IsReady	include/DDrawMgr/DynamicMgr.h	1	ours			not judged: library object	8f21f7bdceb1	rename:Init	the override of CWapObj::IsReady, whose retail name is Init
 method:CDynamicMgr::IsValid	method	CDynamicMgr::IsValid	include/DDrawMgr/DynamicMgr.h	0	ours			not judged: library object	8f21f7bdceb1	proven	jump table: CImage::IsValid with GetType; the overrides of one virtual
 method:CDynamicMgr::LoadObjects	method	CDynamicMgr::LoadObjects	include/DDrawMgr/DynamicMgr.h	1	ours			not judged: library object	8f21f7bdceb1	keep	ours: makes the objects of a save game
-method:CDynamicMgr::LookupRegisteredObject	method	CDynamicMgr::LookupRegisteredObject	include/DDrawMgr/DynamicMgr.h	16	ours			not judged: no retail address	8f21f7bdceb1	keep	ours: an object by its object id
+method:CDynamicMgr::LookupRegisteredObject	method	CDynamicMgr::LookupRegisteredObject	include/DDrawMgr/DynamicMgr.h	15	ours			not judged: no retail address	8f21f7bdceb1	keep	ours: an object by its object id
 method:CDynamicMgr::NextChild	method	CDynamicMgr::NextChild	include/DDrawMgr/DynamicMgr.h	57	ours			not judged: no retail address	8f21f7bdceb1	rename:GetNextObject	goes with GetNextSprite; cross-file
 method:CDynamicMgr::NextSpriteChild	method	CDynamicMgr::NextSpriteChild	include/DDrawMgr/DynamicMgr.h	3	ours			out	8f21f7bdceb1	rename:GetNextSprite	jump table: ?GetNextSprite@CDynamicMgr@@QAEPAVCSprite@@XZ fits 0x31250 at 0.05%, the plain one of several hits of a sweep of names; it returns a CSprite*, and with CSprite proven the name says what the function does; likely. cross-file (BattlezMapConfig.cpp)
 method:CDynamicMgr::PruneList	method	CDynamicMgr::PruneList	include/DDrawMgr/DynamicMgr.h	1	ours			not judged: library object	8f21f7bdceb1	keep	ours: deletes the active objects that do not ask to stay
@@ -8489,13 +8489,13 @@ method:CUFO::Moving	method	CUFO::Moving	include/Gruntz/Ufo.h	0	ours			fits	aa2b1
 file:UserLogic.h	file	UserLogic.h	include/Gruntz/UserLogic.h	139	ours				336ce941ac99	pending	
 class:CTileTrigger	class	CTileTrigger	include/Gruntz/UserLogic.h	18	rtti	RTTI class CTileTrigger		fits	1478f6e8e213	auto:rtti	
 class:CUserBase	class	CUserBase	include/Gruntz/UserLogic.h	2	rtti	RTTI class CUserBase		fits	1478f6e8e213	auto:rtti	
-class:CUserLogic	class	CUserLogic	include/Gruntz/UserLogic.h	262	rtti	RTTI class CUserLogic		fits	1478f6e8e213	auto:rtti	
+class:CUserLogic	class	CUserLogic	include/Gruntz/UserLogic.h	261	rtti	RTTI class CUserLogic		fits	1478f6e8e213	auto:rtti	
 class:CWapX	class	CWapX	include/Gruntz/UserLogic.h	177	rtti	RTTI class CWapX		fits	1478f6e8e213	auto:rtti	
 field:CUserLogic::m_actBits	field	CUserLogic::m_actBits	include/Gruntz/UserLogic.h	3	ours				c17dd26e94db	pending	
 field:CUserLogic::m_deferredCallback	field	CUserLogic::m_deferredCallback	include/Gruntz/UserLogic.h	8	ours				c17dd26e94db	pending	
 field:CUserLogic::m_gatedCallback	field	CUserLogic::m_gatedCallback	include/Gruntz/UserLogic.h	8	ours				c17dd26e94db	pending	
 field:CUserLogic::m_gatedCallbackCode	field	CUserLogic::m_gatedCallbackCode	include/Gruntz/UserLogic.h	10	ours				c17dd26e94db	pending	
-field:CUserLogic::m_logicObject	field	CUserLogic::m_logicObject	include/Gruntz/UserLogic.h	3	ours				c17dd26e94db	pending	
+field:CUserLogic::m_logicObject	field	CUserLogic::m_logicObject	include/Gruntz/UserLogic.h	2	ours				c17dd26e94db	pending	
 field:CUserLogic::m_logicRecord	field	CUserLogic::m_logicRecord	include/Gruntz/UserLogic.h	128	ours				c17dd26e94db	pending	
 field:CUserLogic::m_object	field	CUserLogic::m_object	include/Gruntz/UserLogic.h	831	ours				c17dd26e94db	pending	
 field:CUserLogic::m_previousAnimationActId	field	CUserLogic::m_previousAnimationActId	include/Gruntz/UserLogic.h	112	ours				c17dd26e94db	pending	
@@ -8506,7 +8506,7 @@ field:CWapX::m_ownerLogicRecord	field	CWapX::m_ownerLogicRecord	include/Gruntz/U
 field:CWapX::m_previousAnimation	field	CWapX::m_previousAnimation	include/Gruntz/UserLogic.h	11	ours				c17dd26e94db	pending	
 field:CWapX::m_wwdObject	field	CWapX::m_wwdObject	include/Gruntz/UserLogic.h	215	ours				c17dd26e94db	pending	
 global:CTileTrigger::m_stateMap	global	CTileTrigger::m_stateMap	include/Gruntz/UserLogic.h	1	ours				cb51ab2c0411	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CTileTrigger>::s_table)
-global:g_logicTypesRegistered	global	g_logicTypesRegistered	include/Gruntz/UserLogic.h	6	ours				cb51ab2c0411	pending	
+global:g_logicTypesRegistered	global	g_logicTypesRegistered	include/Gruntz/UserLogic.h	5	ours				cb51ab2c0411	pending	
 macro:ADVANCE_CURRENT_ANIMATION_CURSOR	macro	ADVANCE_CURRENT_ANIMATION_CURSOR	include/Gruntz/UserLogic.h	5	ours				87824320a920	pending	
 macro:APPLY_FIRST_ANIMATION_FRAME_SPRITE	macro	APPLY_FIRST_ANIMATION_FRAME_SPRITE	include/Gruntz/UserLogic.h	3	ours				87824320a920	pending	
 macro:APPLY_LOOKUP_SPRITE_INLINE	macro	APPLY_LOOKUP_SPRITE_INLINE	include/Gruntz/UserLogic.h	1	ours				87824320a920	pending	
@@ -8554,7 +8554,6 @@ method:CUserLogic::IsAnimationAct	method	CUserLogic::IsAnimationAct	include/Grun
 method:CUserLogic::IsNotAnimationAct	method	CUserLogic::IsNotAnimationAct	include/Gruntz/UserLogic.h	27	ours			not judged: no retail address	8cd747b7efcb	pending	
 method:CUserLogic::LoadGruntTuningConstants	method	CUserLogic::LoadGruntTuningConstants	include/Gruntz/UserLogic.h	0	ours			not judged: no retail address	8cd747b7efcb	pending	
 method:CUserLogic::ProcessState	method	CUserLogic::ProcessState	include/Gruntz/UserLogic.h	1	ours			fits	8cd747b7efcb	proven	jump table: 52 of 52 logics (was FireActivation)
-method:CUserLogic::RegisterLogicTypesOnce	method	CUserLogic::RegisterLogicTypesOnce	include/Gruntz/UserLogic.h	1	ours			not judged: no retail address	8cd747b7efcb	pending	
 method:CUserLogic::StepBehavior	method	CUserLogic::StepBehavior	include/Gruntz/UserLogic.h	1	ours			out	8cd747b7efcb	pending	
 method:CUserLogic::Term	method	CUserLogic::Term	include/Gruntz/UserLogic.h	68	ours			fits	8cd747b7efcb	proven	jump table: 2 of 2 (was OnObjectRemoved)
 method:CWapX::Archive	method	CWapX::Archive	include/Gruntz/UserLogic.h	57	ours			fits	8cd747b7efcb	proven	jump table: the family Archive, fits its slot (was SerializeAnimationState)
@@ -10173,7 +10172,7 @@ file:Dynamic.h	file	Dynamic.h	include/Wap/Dynamic.h	143	ours				0537bc8e5366	kee
 class:CContainerObject	class	CContainerObject	include/Wap/Dynamic.h	22	ours			not judged: no destructor or default constructor has a jump	9023534b056f	keep	renamed from CWwdGameObject. done: the class with the child list, CLASSID_WWD_CONTAINER_OBJECT, made by CreateContainerObject. The list's objects are typed CDynamic now, which the jump table proves for every game function that takes one. Ours: no RTTI, no string
 class:CDeferredObject	class	CDeferredObject	include/Wap/Dynamic.h	16	ours			not judged: no destructor or default constructor has a jump	9023534b056f	keep	renamed from CWwdDeferredObject. done: with CDynamic and CSprite proven the prefix is not the engine's; ours
 class:CDotObject	class	CDotObject	include/Wap/Dynamic.h	18	ours			not judged: no destructor or default constructor has a jump	9023534b056f	keep	renamed from CWwdDotObject. done: with CDynamic and CSprite proven the prefix is not the engine's; ours
-class:CDynamic	class	CDynamic	include/Wap/Dynamic.h	688	ours			not judged: no destructor or default constructor has a jump	9023534b056f	proven	jump table: the logic constructors (68 of 68) and dispatchers (74 of 74) take a class CDynamic*
+class:CDynamic	class	CDynamic	include/Wap/Dynamic.h	687	ours			not judged: no destructor or default constructor has a jump	9023534b056f	proven	jump table: the logic constructors (68 of 68) and dispatchers (74 of 74) take a class CDynamic*
 class:CSprite	class	CSprite	include/Wap/Dynamic.h	190	ours			not judged: no destructor or default constructor has a jump	9023534b056f	proven	jump table: SetAni(CAni*, int), the result of GetNextSprite
 field:CContainerObject::m_children	field	CContainerObject::m_children	include/Wap/Dynamic.h	16	ours				e8943393f9e5	keep	renamed from CWwdGameObject::m_children. our name; fits its readers and writers in this lane; uses in other lanes not re-read
 field:CContainerObject::m_reserved1f8	field	CContainerObject::m_reserved1f8	include/Wap/Dynamic.h	2	ours		address-name		a48dbf1dbd67	todo	renamed from CWwdGameObject::m_reserved1f8. @identity-TODO stays: only initialised and save-streamed, no reader in Gruntz; Claw and Get Medieval share the class, a reader there would name it
@@ -10711,7 +10710,7 @@ enumerator:AnimationEventCode::ANIM_EVENT_TOOL_APPLIES	enumerator	AnimationEvent
 file:DynamicMgrLookupInline.h	file	DynamicMgrLookupInline.h	include/Wwd/DynamicMgrLookupInline.h	6	ours				96122731ba5e	keep	renamed from WwdObjMgrInline.h. header named for the one enum, class or helper group it declares; our name, no quoted original
 function:DrawObjectDebugRect	function	DrawObjectDebugRect	include/Wwd/DynamicMgrLookupInline.h	3	ours			not judged: no retail address	adef11188645	keep	our name; no native witness, fits its uses
 function:LookupActiveObject	function	LookupActiveObject	include/Wwd/DynamicMgrLookupInline.h	1	ours			not judged: no retail address	adef11188645	keep	our name; no native witness, fits its uses
-function:LookupObjectById	function	LookupObjectById	include/Wwd/DynamicMgrLookupInline.h	6	ours			not judged: no retail address	adef11188645	keep	our name; no native witness, fits its uses
+function:LookupObjectById	function	LookupObjectById	include/Wwd/DynamicMgrLookupInline.h	7	ours			not judged: no retail address	adef11188645	keep	our name; no native witness, fits its uses
 function:WwdKey	function	WwdKey	include/Wwd/DynamicMgrLookupInline.h	10	ours			not judged: no retail address	adef11188645	keep	object id as the CMapPtrToPtr key
 file:DynamicMgrMacros.h	file	DynamicMgrMacros.h	include/Wwd/DynamicMgrMacros.h	1	ours				360297287d45	keep	renamed from WwdObjMgrMacros.h. header named for the one enum, class or helper group it declares; our name, no quoted original
 macro:PLACE_OBJECT_RECT	macro	PLACE_OBJECT_RECT	include/Wwd/DynamicMgrMacros.h	2	ours				72c94c5637aa	keep	our name; no native witness, fits its uses
