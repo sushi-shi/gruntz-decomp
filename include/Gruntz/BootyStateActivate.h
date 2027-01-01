@@ -9,20 +9,36 @@
 #include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GlyphStringDraw.h>
 #include <Gruntz/GruntzMgr.h>
+#include <Gruntz/SoundInline.h>
+#include <Gruntz/SoundMgr.h>
 #include <Ints.h>
 #include <Wwd/WwdGameObjectFlags.h>
 
 class CWap;
 
-GZ_ENUM_BEGIN(SecretBonusTier)
-    SECRET_BONUS_TIER_ONE = 1,
-    SECRET_BONUS_TIER_TWO = 2,
-    SECRET_BONUS_TIER_THREE = 3
-GZ_ENUM_END(SecretBonusTier)
+GZ_ENUM_CONST_BEGIN(BootyCheatConstants)
+    BOOTY_CHEATS_PER_AREA = 3,
+    BOOTY_CHEAT_GAME_PERFECT = 24,
+    BOOTY_CHEAT_COUNT = 25,
+    CHEAT_CODE_SHIFT = 61
+GZ_ENUM_CONST_END(BootyCheatConstants)
 
-GZ_ENUM_CONST_BEGIN(BootyEffectCount)
-    BOOTY_EXPLOSION_COUNT = 8
-GZ_ENUM_CONST_END(BootyEffectCount)
+GZ_ENUM_CONST_BEGIN(BootyScreenConstants)
+    BOOTY_FRAME_MS = 33,
+    PERFECT_MARGIN_PX = 130,
+    WARPLETTER_Y = 220,
+    WARPLETTER_START_Y = 500
+GZ_ENUM_CONST_END(BootyScreenConstants)
+
+struct BootyCheatInfo {
+    char m_encodedCode[32];
+    char m_description[128];
+};
+
+#define STAT(getter, field)                                                                        \
+    ((m_showAreaSummary && g_gameReg->GetGameStats()->IsCurrentAreaComplete())                     \
+         ? g_gameReg->GetGameStats()->getter()                                                     \
+         : g_gameReg->GetGameStats()->field)
 
 inline CSprite* CreateSimpleAnimationSprite(i32 sortKey) {
     return g_gameReg->World()->ChildGroup()->CreateSprite(
@@ -49,6 +65,23 @@ inline void SetScreenX(CDynamic* object, i32 x) {
 
 inline void SetScreenY(CDynamic* object, i32 y) {
     object->m_screenY = y;
+}
+
+inline void PlayCueAtVolume(CSoundMgr* registry, const char* key, i32 volumePercent, b32 looping) {
+    if (!registry->IsSilent()) {
+        CSound* cue = registry->FindCue(key);
+        if (cue != NULL) {
+            PlaySoundCueIfElapsed(cue, volumePercent, 0, 0, looping);
+        }
+    }
+}
+
+inline i32 SumCounts(const i32* counts, i32 size) {
+    i32 sum = 0;
+    for (i32 i = 0; i < size; i++) {
+        sum += counts[i];
+    }
+    return sum;
 }
 
 #endif // GRUNTZ_BOOTYSTATEACTIVATE_H

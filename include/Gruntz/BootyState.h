@@ -12,18 +12,16 @@
 #include <Gruntz/WarpLetter.h>
 #include <Ints.h>
 
-GZ_ENUM_FORWARD(GruntDirection);
+GZ_ENUM_FORWARD_SPLIT(PickupType, i8);
 
 class CSprite;
-
-extern RECT g_bootyStatValueRects[8];
 
 class CBootyState : public CState {
 public:
     CBootyState() {
         m_completionHintHandled = false;
         m_sequencePhase = BOOTYSEQ_START;
-        m_statRowIndex = 0;
+        m_scoreIndex = 0;
         m_warpLetterIndex = 0;
         m_letterRevealStarted = false;
         m_missingLetterSoundStarted = false;
@@ -35,13 +33,13 @@ public:
         for (i32 t = 0; t < 4; t++) {
             m_warpStonePieceSprites[t] = NULL;
         }
-        for (i32 i = 0; i < 8; i++) {
-            m_readyFlags[i] = 0;
-            m_statLabelVisible[i] = 0;
+        for (i32 i = 0; i < IDX(BOOTYSTAT_COUNT); i++) {
+            m_scoreValueVisible[i] = false;
+            m_scoreLabelVisible[i] = false;
         }
     }
 
-    virtual i32 Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
+    virtual b32 Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
 
     RVA(0x0008d440, 0x55)
     virtual ~CBootyState() OVERRIDE {
@@ -52,37 +50,39 @@ public:
     virtual i32 GetType() OVERRIDE {
         return GAMESTATE_BOOTY;
     }
-    virtual i32 OnUpdate() OVERRIDE;
-    virtual i32 OnRebuild() OVERRIDE;
-    virtual i32 OnPaint() OVERRIDE;
-    virtual i32 OnRestore() OVERRIDE;
-    virtual i32 OnEnter(i32 previousState) OVERRIDE;
-    virtual i32 OnExit(i32 nextState) OVERRIDE;
-    virtual i32 OnKeyDown(i32, long) OVERRIDE;
-    virtual i32 OnLButtonDown(u16, i32, i32) OVERRIDE;
-    virtual i32 OnRButtonDown(u16, i32, i32) OVERRIDE;
+    virtual b32 OnUpdate() OVERRIDE;
+    virtual b32 OnRebuild() OVERRIDE;
+    virtual b32 OnPaint() OVERRIDE;
+    virtual b32 OnRestore() OVERRIDE;
+    virtual b32 OnEnter(i32 previousState) OVERRIDE;
+    virtual b32 OnExit(i32 nextState) OVERRIDE;
+    virtual b32 OnKeyDown(i32, long) OVERRIDE;
+    virtual b32 OnLButtonDown(u16, i32, i32) OVERRIDE;
+    virtual b32 OnRButtonDown(u16, i32, i32) OVERRIDE;
 
-    i32 HandleContinueInput();
-    i32 ShowSecretBonusMessage();
+    b32 HandleContinueInput();
+    b32 ShowSecretz();
     void UpdateText();
-    i32 InitWarp();
-    i32 UpdateWarp();
+    b32 InitWarp();
+    b32 UpdateWarp();
 
-    i32 InitScores();
-    i32 UpdateScores();
-    void FormatStatValue(CString* buf, BootyStatRow sel);
+    b32 InitScores();
+    b32 UpdateScores();
+    void FormatStatValue(CString* text, BootyStatRow row);
 
-    i32 InitWarpstonez();
+    b32 InitWarpstonez();
 
-    i32 UpdateWarpstonez();
+    b32 UpdateWarpstonez();
     b32 UpdateRunningGruntz();
-    i32 InitRunningGruntz();
-    i32 InitPerfect();
+    b32 InitRunningGruntz();
+    b32 InitPerfect();
 
-    i32 UpdatePerfect();
+    b32 UpdatePerfect();
 
-    void PickGruntSprintStartPosition(GruntDirection direction, i32* outX, i32* outY);
+private:
+    void GetRandomStartPoint(i32 direction, i32* x, i32* y);
 
+public:
     b32 m_skipAnimations;
     b32 m_completionHintHandled;
     BootySeqPhase m_sequencePhase;
@@ -101,16 +101,16 @@ public:
     CSprite* m_warpStoneGlitterSprite;
     b32 m_completionTitleVisible;
 
-    CSprite* m_sprintSprites[8];
+    CSprite* m_runningGruntSprites[8];
 
-    CSprite* m_bombSprites[8];
-    CSprite* m_goKartSprites[8];
-    CSprite* m_explosionSprites[8];
+    CSprite* m_bombSprites[IDX(BOOTYSTAT_COUNT)];
+    CSprite* m_goKartSprites[IDX(BOOTYSTAT_COUNT)];
+    CSprite* m_explosionSprites[IDX(BOOTYSTAT_COUNT)];
 
-    i32 m_readyFlags[8];
-    i32 m_statLabelVisible[8];
-    i32 m_statRowIndex;
-    CSprite* m_letterPlaceholderSprites[4];
+    b32 m_scoreValueVisible[IDX(BOOTYSTAT_COUNT)];
+    b32 m_scoreLabelVisible[IDX(BOOTYSTAT_COUNT)];
+    i32 m_scoreIndex;
+    CSprite* m_letterPlaceholderSprites[WARPLETTER_COUNT];
     CSprite* m_letterRevealSprites[WARPLETTER_COUNT];
     i32 m_warpLetterIndex;
     b32 m_letterRevealStarted;
@@ -119,17 +119,17 @@ public:
 
     CSprite* m_bootyPerfectSprite;
 
-    CSprite* m_statIcons[8];
+    CSprite* m_scoreIcons[IDX(BOOTYSTAT_COUNT)];
 };
 
 class CMultiBootyState : public CState {
 public:
     CMultiBootyState() {
         m_reserved1b4 = 0;
-        m_sequenceState = BOOTYSEQ_START;
+        m_sequencePhase = BOOTYSEQ_START;
     }
 
-    virtual i32 Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
+    virtual b32 Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
 
     RVA(0x0008d510, 0x55)
     virtual ~CMultiBootyState() OVERRIDE {
@@ -140,29 +140,29 @@ public:
     virtual i32 GetType() OVERRIDE {
         return GAMESTATE_MULTIBOOTY;
     }
-    virtual i32 OnUpdate() OVERRIDE;
-    virtual i32 OnRebuild() OVERRIDE;
-    virtual i32 OnPaint() OVERRIDE;
-    virtual i32 OnRestore() OVERRIDE;
-    virtual i32 OnEnter(i32 previousState) OVERRIDE;
-    virtual i32 OnExit(i32 nextState) OVERRIDE;
-    virtual i32 OnKeyDown(i32, long) OVERRIDE;
-    virtual i32 OnLButtonDown(u16, i32, i32) OVERRIDE;
-    virtual i32 OnRButtonDown(u16, i32, i32) OVERRIDE;
+    virtual b32 OnUpdate() OVERRIDE;
+    virtual b32 OnRebuild() OVERRIDE;
+    virtual b32 OnPaint() OVERRIDE;
+    virtual b32 OnRestore() OVERRIDE;
+    virtual b32 OnEnter(i32 previousState) OVERRIDE;
+    virtual b32 OnExit(i32 nextState) OVERRIDE;
+    virtual b32 OnKeyDown(i32, long) OVERRIDE;
+    virtual b32 OnLButtonDown(u16, i32, i32) OVERRIDE;
+    virtual b32 OnRButtonDown(u16, i32, i32) OVERRIDE;
 
     void DrawBattleStats();
 
     i32 GetWinningPlayerIndex();
 
-    void BuildPickupIconKey(CString* imageSetName, i32 pickupType);
+    void BuildPickupIconKey(CString* imageSetName, PickupType pickup);
 
-    CString GetWarlordName(i32 id);
+    CString GetWarlord(i32 playerIndex);
 
-    i32 HandleContinueInput();
+    b32 HandleContinueInput();
 
     // @identity-TODO: construction and activation zero this word; no semantic read.
     i32 m_reserved1b4;
-    BootySeqPhase m_sequenceState;
+    BootySeqPhase m_sequencePhase;
     CSprite* m_puddleSprites[4];
     CSprite* m_gruntSprites[4];
     CSprite* m_toolIcons[4];
