@@ -1,40 +1,60 @@
 # Proposals: the prelude of the game project
 
-Nothing in the source was changed. These replace the last paragraph of "How long
-were the original files?" in `docs/todos/cleanup-proposals/link-residue.md`.
-
-## The missing inline bodies are in `GruntzMgr.h`, not in the prelude
+## The missing inline bodies are in `GruntzMgr.h`, not in the prelude (applied)
 
 A function of MFC's own headers has a fixed place in the prelude's stream, so a
 header added behind `afxwin.h` cannot bring one in front of a function of the
-unit. Compiled with `afxext.h`, with `afxole.h`, `afxodlgs.h` and `afxdisp.h`, and with
-`afxdb.h` and `afxdao.h` as well, the three units have the same functions out of place.
-`CGameMgr`'s in `gruntzmgr` goes further back: `Wap32.h` stands behind MFC's headers.
+unit. Compiled with `afxext.h`, with the OLE headers and with the database ones as
+well, `battlezdlg`, `chatmgr` and `gruntzmgr` have the same functions out of place.
 
-| unit | retail needs in front | ours | `GruntzMgr.h` as it is | and with its managers |
-| :-- | --: | --: | --: | --: |
-| `chatmgr`, `RenderInputText` | 67,712 | 17,646 | 63,990 | 86,246 |
-| `gruntzmgr`, `~CState` | 77,172 | 39,802 | (read) | 63,482 |
-| `battlezdlg`, `DoDataExchange` | 139,002 | 88,180 | (read) | 111,225 |
+`GruntzMgr.h` reads the headers of its managers now, in the order of retail's
+destructors and in front of `State.h`, and `ChatMgr.cpp` reads `GruntzMgr.h`:
 
-- **`ChatMgr.cpp` reads `GruntzMgr.h`.** It is one of 26 files of the project that do
-  not in ours. This alone closes 46,344 of the 50,066 bytes.
-- **`GruntzMgr.h` reads the headers of the managers**, in front of `State.h`. The
-  managers' destructors stand in retail in this order, which is the order of their
-  headers: `SaveMgr.h`, `CommandMgr.h`, `GruntMgr.h`, `GruntzMapMgr.h`, `VoiceMgr.h`,
-  `CheatMgr.h`, `AmbientSoundMgr.h`, `ChatMgr.h`, `DinMgr2/DirectInputMgr.h`,
-  `MidiMgr/MidiMgr.h`. In place of the four of them that it reads today, behind
-  `SpriteRefTable.h`, and `State.h` behind them, two of the six backward steps of
-  `gruntzmgr` go; with the include in `ChatMgr.cpp` all of `chatmgr` is in retail's order.
-- That trial has 2,410 exact functions in the 128 units (2,404 without): 15 more, 9
-  fewer, which is what any other count of names gives. The order is its evidence,
-  not the score.
-- **`Wap32.h` stands earlier in the prelude.** Retail has `~CGameMgr` between `GetRezPath`
-  and `Term`, 185,061 and 185,283 in our unit; it is at 333,921 of our prelude. Directly
-  behind MFC's headers it would be at 219,686, by arithmetic and not compiled, and the
-  unit would then lack 34.4 to 34.6 KB in front of it.
-- `gruntzmgr` still lacks 13.7 KB and `battlezdlg` 27.8 KB. Inline members that
-  retail never uses leave no trace, so this can stay open.
+| in front of | retail needs | before | now |
+| :-- | --: | --: | --: |
+| `RenderInputText` (`chatmgr`) | 67,712 | 17,646 | 86,407 |
+| `~CState` (`gruntzmgr`) | 77,172 | 39,802 | 63,643 |
+| `DoDataExchange` (`battlezdlg`) | 139,002 | 88,180 | 111,691 |
+
+Backward steps: `chatmgr` 1 to 0, `gruntzmgr` 6 to 4; `battlezdlg` 1 to 2 and `grunt` 3
+to 4. In the linked image 98 items of `.text` were out of order and 93 are.
+
+## The order of the headers in the prelude (not applied)
+
+What retail's places say about `include/Gruntz/StdAfx.h`, each compiled:
+
+| order of the prelude | backward steps, game units | exact | `~CGameMgr` from its window |
+| :-- | --: | --: | --: |
+| as it is | 32 | 2,424 | +148,184 |
+| `Wap32.h` directly behind MFC | 32 | 2,424 | +33,725 |
+| `Wap/Wap.h`, `Wap/Dynamic.h`, `Gruntz/MotionMgr.h` behind `ButeMgr.h` | **30** | 2,425 | +148,306 |
+| both, and `RegMgr.h` behind `Wap32.h` | 31 | 2,425 | +33,789 |
+| `ButeMgr.h` and `Wap32.h` behind the logic headers | 32 | 2,424 | +148,064 |
+
+- **`MotionMgr.h` stands behind the class of `CSprite` and in front of `UserLogic.h`.** Retail has
+  `CSprite::SetAni`, `~CMotionMgr`, `CMotionMgr::SetMaxStep`, `CUserLogic`'s constructor in
+  this order behind `grunt`, and `CMotionMgr`'s constructor in front of `CUserLogic`'s in
+  `serialobjectfactory`. A step goes in `grunt` and one in `gruntbehavior`, no function
+  leaves 100 and one score moves (`OpenActionOptionsMenu`, 99.85 to 100).
+- **`Wap32.h` stands in front of `ButeMgr.h`.** Nothing but `gruntzmgr` tells. Directly behind
+  MFC it is 33,725 bytes too late, and no order of the eight brings it nearer: only
+  MFC's 217,844 bytes are in front of it then. So the rest is missing in `GruntzMgr.cpp`'s own
+  stream, 33.7 to 33.9 KB in front of `GetRezPath`, of which 13.5 KB in front of `State.h`.
+- **`ButeMgr.h` stands in front of the logic headers**: `grunt` wants `CSprite` as late as it can be.
+- `RegMgr.h` (418 bytes) and `WapSerializationInline.h`: no function tells.
+- **The prelude lacks bytes in front of `CSprite::SetAni`.** It stands behind the last function of
+  `Grunt.cpp`, which begins at 325,958 in ours; `SetAni` is at 303,919. So 22.0 KB more, or 17.2
+  with `Wap32.h` in front. `afxext.h` gives 15.2, unused inline members of the engine's classes any number.
+- `CTileTrigger` and `Coord` are not in the prelude; `CTimer` is, behind `CMotionMgr`.
+
+## The files that do not read `GruntzMgr.h`
+
+25 are left. None is decided. Four keep a function of the prelude (`edit_attribs`
+`CButeMgr::Parse`, `winapicdrom` `~CRegMgr`, `battlezdefenderstep` `handle_inl`, `actionarea`
+`CUserBase` and what follows), the other 21 none. Each was compiled with the header in
+front of its own: some 12,000 names and 74 KB more, no function in another place, no
+score moved. The four functions lie from 251,749 on in the prelude, and the units end
+at 169,679 at most with the header.
 
 ## Guard bytes: more static members in front
 

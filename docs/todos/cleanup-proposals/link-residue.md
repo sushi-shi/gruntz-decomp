@@ -25,7 +25,6 @@ next. Nothing here was edited.
 | | `CMotionMgr`, `CUserLogic` constructors | `MotionMgr.h` stands in front of `UserLogic.h` in the prelude |
 | | `CMovingLogic` | constructor, `GetUserClassType` and a written destructor in the class body, in this order; `FinalizeStep` behind the class |
 | `battlezdlg` | `CWnd::OnPaint`, `BeginModalState`, `EndModalState` | the next section |
-| `chatmgr` | `CPen::~CPen` | the next section |
 | `compconai` | `CUserLogic::GetScreenPos`, `CGrunt::IsAtSavedScreenPos` | inline members from a header near the front of the unit: bodies between 16 and 55 KB, neither in the prelude nor in `CompConAI.cpp` |
 | | `CMapMgr::Clip` | `HandleUnitContact` (below 100) is the first function that calls it out of line; in ours only `RouteToNearbyPickup` does. Goes with that function |
 | | `CPlane::Align`, `CDynamicMgr::NextSpriteChild` | behind the template instances of the unit, in front of `_zdvec::get`: inline members of the prelude's headers |
@@ -40,8 +39,6 @@ next. Nothing here was edited.
 | | `CMapMgr::ComputeCellFlags` | in front of `CPlane::SetValue`: `MapMgr`'s header in front of `Plane.h` |
 | `gruntzmapmgr` | the block to `Archive` | `CWorldMgr::LookupTile` stands behind it: inline in the prelude, not in a header of the unit |
 | `gruntzmgr` | the default constructor closure of `CPtrList` | an inline body between `CMapMgr::IsCellClear` and `CGruntzMapMgr::Term` is the first to make an array of lists |
-| | `CSaveMgr`, `CCommandMgr`, `CGruntMgr` destructors | in front of `CGruntzMapMgr`'s: `GruntzMapMgr.h` is read behind `GruntMgr.h` and in front of `VoiceMgr.h` |
-| | `CMidiMgr::~CMidiMgr` | behind `CDirectInputMgr`'s: `MidiMgr.h` is read behind `DinMgr2.h` |
 | | `CRect::SetRect`, `CRgn` | the next section |
 | | `CPlay` | destructor, `GetType`, `UnusedPlayQuery`, `GetGameFrameNumber`, `OnMouseMove` in the class body in this order |
 | `multi` | `CNetMgr` destructors | `~CNetMgr` is inline in `NetMgr.h` and not a function of `Multi.cpp` |
@@ -69,21 +66,15 @@ those headers stand first in any prelude:
 
 | unit | retail has | in front of | ours has in front | retail at least | missing | all lines can give |
 | :-- | :-- | :-- | --: | --: | --: | --: |
-| `battlezdlg` | `CWnd::OnPaint` (129,815) | the constructor | 83,840 | 129,815 | 45,975 | 322 |
-| `battlezdlg` | `CWnd::EndModalState` (139,002) | the deleting destructor | 84,205 | 139,002 | 54,797 | 322 |
-| `chatmgr` | `CPen::~CPen` (67,712) | `RenderInputText` | 17,646 | 67,712 | 50,066 | 240 |
-| `gruntzmgr` | `CRgn::~CRgn` (77,172) | `CState::~CState`, in a header | 36,958 | 77,172 | 40,214 | 242 |
+| `battlezdlg` | `CWnd::OnPaint` (129,815) | the constructor | 110,955 | 129,815 | 18,860 | 322 |
+| `battlezdlg` | `CWnd::EndModalState` (139,002) | the deleting destructor | 111,320 | 139,002 | 27,682 | 322 |
+| `gruntzmgr` | `CRgn::~CRgn` (77,172) | `CState::~CState`, in a header | 63,643 | 77,172 | 13,529 | 242 |
 
 So no row is evidence about the length of a file: no number of comment and
-blank lines comes near. Of all rows that name a function of the prelude the
-nearest is `PlaySelectionVoice` in `grunt`, 1,889 bytes away with 242 that lines
-can give, and there ours has too much in front. What is missing is 40 to 55 KB of inline bodies in the
-headers these three units read behind the prelude, some thousand one-line
-members' worth, and it is the same amount in all of them. Two things can be:
-headers that we keep in the prelude were read by the units (what stands behind
-MFC's headers in our prelude takes some 115 KB), or a header they all read had
-more inline code. The rows above that take `CTileTrigger`, `Coord` and the grunt accessors out of the
-prelude speak for the first.
+blank lines comes near. What is missing is in the headers that the units read
+behind the prelude: inline members that retail does not use leave no other trace.
+The headers of the managers, read by `GruntzMgr.h` in retail's order, took up
+about half of it, and all of it in `chatmgr`.
 
 The rows of the other units compare with functions of our own headers in the
 prelude, whose offsets depend on what the prelude holds. They say order, not

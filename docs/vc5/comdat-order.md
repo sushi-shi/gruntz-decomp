@@ -48,8 +48,14 @@ the header's from the first line of the prelude, the unit's from 0 behind it.
   the end of the object.
 - So what counts is the number of bytes of bodies in front: in the unit's own
   headers, in the `.cpp`, and for the header's functions in the prelude in
-  front of them. Names, macros, typedefs, declarations and whether an inline
-  function is used do not count.
+  front of them. Macros, typedefs, declarations and whether an inline function
+  is used take no bytes themselves.
+- The names in front count a little: a body holds the key of each name that it
+  uses ([the counter](names-in-front.md)), and a larger key takes more bytes.
+  One `v = 1;` takes 12 bytes where the key is near 163, 14 near 1,163, 16 near
+  33,163 and 11 near 66,163. A header that brings the names behind it past
+  32,767 moves every body behind them: `<afxext.h>` has 11 KB of bodies, and in
+  front of the game's prelude it moves `CSprite::SetAni` by 15.
 
 `gruntz walls inline-trace <unit> --order` prints the list with both offsets.
 

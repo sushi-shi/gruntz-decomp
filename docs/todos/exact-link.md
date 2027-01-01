@@ -101,7 +101,7 @@ an MFC application with `/Yu"stdafx.h"`, both with
 
 | project | built | evidence | open |
 | --- | --- | --- | --- |
-| Gruntz (the command-line objects) | `/Yu` from `Gruntz/StdAfx.h` | retail has `CUserBase`, `CUserLogic` and `BuildLogicTypeTable` (`actionarea`), `CGameApp` (`gruntzapp`), `CGameWnd` (`gruntzwnd`), `CButeMgr` with its iostream and zTools bases (`chatbox`), `CRegMgr` (`winapicdrom`) and `CWaitCursor` (`battlezdlgcustom`) behind the unit's own functions; no function of the game calls `_mbscmp`, which an inline `CString::Compare` would under `_MBCS` | what else the header held: `battlezdlg` has `CWnd::BeginModalState` and `EndModalState` two functions later than retail (and with them the import slot of `EnableWindow`), `chatmgr` has `CPen::~CPen` at the end and `triggermgrhittest` one inline accessor later, where retail has them in place |
+| Gruntz (the command-line objects) | `/Yu` from `Gruntz/StdAfx.h` | retail has `CUserBase`, `CUserLogic` and `BuildLogicTypeTable` (`actionarea`), `CGameApp` (`gruntzapp`), `CGameWnd` (`gruntzwnd`), `CButeMgr` with its iostream and zTools bases (`chatbox`), `CRegMgr` (`winapicdrom`) and `CWaitCursor` (`battlezdlgcustom`) behind the unit's own functions; no function of the game calls `_mbscmp`, which an inline `CString::Compare` would under `_MBCS` | what else the header held: `battlezdlg` has `CWnd::BeginModalState` and `EndModalState` later than retail (and with them the import slot of `EnableWindow`), `triggermgrhittest` one inline accessor later, where retail has them in place |
 | lith (`basehash`, `baselist`, `dprintf`, `virtlist`) | `Lith/StdAfx.h`: `windows.h` and `lithtypes.h`, no MFC, no precompiled header | the sources include `"windows.h"`; with these names in front and none of ours all thirteen `basehash` bodies are exact, inside the one run of eight counts in 512 that has all of them | the lith headers read `lithtypes.h` themselves in the source; here only lith's own units get its seven names |
 | Dsndmgr, the MIDI manager, DDrawMgr (`dirsurf`, `ddrawmgr`, `ddrawmgrreporterror`, `fileimage`, `imagepolyclip`, `dirpal`), `cimage`, `font`, the menu units | `/YX` | the unit's own header classes stand behind its functions in retail (`CMidi`, `CDirectDrawSurface`, `CRenderState`, `CMenuItem`, `CAnimatedMenuItem`, `CMenuPage`, `SoundTask`), and with every header precompiled the object has that order; no function scores lower | whether it was `/YX` or `/Yu` with a `stdafx.h` that named the library header: both give this object |
 | the world framework (the units of `Wap` and `Wwd`) | `/YX` | the inline bodies of the unit's header classes stand in class order behind its functions in retail, and ours have that order since the classes define them inline | |
@@ -128,13 +128,12 @@ an MFC application with `/Yu"stdafx.h"`, both with
 - Order inside an object. No `.cpp` defines its labelled functions or its
   initialised data out of retail's order (`gruntz verify tu-order`). What the
   report still counts is emitted by the compiler, not placed by a definition:
-  - In `gruntzmgr` 19 functions are left. The precompiled ones (`CGameMgr`'s
+  - In `gruntzmgr` 10 functions are left. The precompiled ones (`CGameMgr`'s
     destructors, `CRgn`, `CRect::SetRect`, `CObject::operator delete`) stand
     later than retail's, which says that retail's unit had more inline bodies
     in front of them
     ([the rule](../vc5/patterns/precompiled-header-inlines-are-emitted-last.md)).
-    `CMidiMgr` and `CGruntzMapMgr` are defined through `GruntzMgr.h` in front
-    of `CSaveMgr`, in retail behind it. `CGruntzMgr::IsValid` and three
+    `CGruntzMgr::IsValid` and three
     members and the destructor of `CMulti` are inline in their classes.
   - Inline members, deleting destructors and vtables. cl emits them behind
     the function that first needs them, classes in definition order and the
