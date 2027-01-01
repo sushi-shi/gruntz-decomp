@@ -10,7 +10,7 @@
 class CStatusBarSprite : public CUserLogic, public CWapX {
 public:
     RVA(0x00011ac0, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_STATUSBARSPRITE;
     }
     RVA(0x00011ae0, 0x47)
@@ -23,8 +23,8 @@ public:
 public:
     CStatusBarSprite() {}
     CStatusBarSprite(CDynamic* obj);
-    virtual void FireActivation(i32 id) OVERRIDE;
-    static void RegisterActs();
+    virtual void ProcessState(u32 id) OVERRIDE;
+    static void BuildStateMap();
     i32 AdvanceAnim();
 };
 

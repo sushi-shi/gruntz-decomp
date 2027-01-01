@@ -128,7 +128,7 @@ CPlayerSlot::CPlayerSlot() {
 }
 
 RVA(0x000da870, 0xb8)
-i32 CPlayerSlot::SeedForSlot(i32 index) {
+i32 CPlayerSlot::Init(i32 index) {
     m_playerIndex = index;
     m_networkPlayerId = -2;
     m_active = false;
@@ -149,7 +149,7 @@ i32 CPlayerSlot::SeedForSlot(i32 index) {
 }
 
 RVA(0x000da960, 0x5b)
-void CPlayerSlot::Clear() {
+void CPlayerSlot::Term() {
     CLEAR_GRUNTZ_PLAYER;
 }
 
@@ -295,14 +295,14 @@ void ResetPlayerColorAvailability() {
 }
 
 RVA(0x000db200, 0x51)
-i32 CPlayerSlot::TrySetColor(ColorTint color) {
+i32 CPlayerSlot::ChangeColor(i32 color) {
     if (m_color == color) {
         return 1;
     }
-    if (IsPlayerColorAvailable(color)) {
+    if (IsPlayerColorAvailable(static_cast<ColorTint>(color))) {
         SetPlayerColorAvailable(m_color, true);
-        SetPlayerColorAvailable(color, false);
-        m_color = color;
+        SetPlayerColorAvailable(static_cast<ColorTint>(color), false);
+        m_color = static_cast<ColorTint>(color);
         return 1;
     }
     return 0;

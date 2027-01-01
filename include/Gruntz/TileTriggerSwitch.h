@@ -8,8 +8,9 @@
 #include <Gruntz/UserLogic.h>
 
 class CTileTriggerSwitch : public CUserLogic, public CWapX {
+public:
     RVA(0x00011030, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_TILETRIGGERSWITCH;
     }
 
@@ -25,8 +26,8 @@ public:
     CTileTriggerSwitch() {}
     CTileTriggerSwitch(CDynamic* obj);
 
-    virtual void FireActivation(i32 id) OVERRIDE;
-    static void RegisterActs();
+    virtual void ProcessState(u32 id) OVERRIDE;
+    static void BuildStateMap();
     i32 AdvanceAnim();
 };
 

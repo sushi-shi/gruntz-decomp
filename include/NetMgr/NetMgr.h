@@ -150,7 +150,7 @@ public:
 
     CMultiPlayer();
     ~CMultiPlayer();
-    void ResetSlot();
+    void Term();
     void RecordReceivedSequence(i32 sequence);
     void RecordPeerWindowBase(i32 sequence);
     void ClearSequenceSet(i32* sequences);
@@ -163,11 +163,11 @@ public:
     void GetRecordRange(i32* minimum, i32* maximum);
     GruntRec* FindRecord(i32 sequence);
     void ClearRecords();
-    void BeginDrain();
+    void Drop();
     void ClearSyncState();
     void ClearDrainAcks();
-    CString GetPlayerName();
-    i32 Initialize(CMulti* owner, CPlayerSlot* player, NetSlotState state);
+    CString GetName();
+    i32 Init(CMulti* owner, CPlayerSlot* player, i32 state);
     i32 ProcessPacket(i32 playerId, char* packet, i32 packetSize);
 
     i32 DrainAcknowledged();
@@ -257,15 +257,15 @@ public:
     CMultiPlayer* CreateSlot(i32 index, NetSlotState state);
     i32 VerifyChecksums();
     void InitializeFields();
-    void ResetRound();
+    void Reset();
     i32 ReadyForSequence(i32 sequence);
 
     CMultiPlayer* FindLaggingSlot(u32 latencyThreshold);
 
-    i32 Initialize(CGruntzMgr* mgr, class CMulti* owner, CNetMgr* netMgr);
+    i32 Init(CGruntzMgr* mgr, class CMulti* owner, CNetMgr* netMgr);
 
     ~CMultiMgr();
-    void Shutdown();
+    void Term();
     i32 Poll(i32 elapsedMs);
     i32 Dispatch(i32 senderId, CNetPacketPrefix* message, i32 messageSize);
     i32 DispatchSystemMessage(LPDPMSG_GENERIC message, i32 messageSize);
@@ -275,7 +275,7 @@ public:
     i32 SendGruntRecord(i32 sequence, GruntRec* record, u8 flags, i32 sourceSlot, i32 recipientId);
     i32 SendPendingRecords();
     i32 SendRecord(CMultiPlayer* slot, i32 sequence);
-    void ReconcileDrainingSlots();
+    void CheckDroppedPlayers();
     i32 AdvanceTick();
     CGruntzCommand* GetCommandAtTick(i32 commandTick);
 

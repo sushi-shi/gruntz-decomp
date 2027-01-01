@@ -25,17 +25,17 @@
 
 // @early-stop
 RVA(0x000e8a70, 0x18c)
-b32 CSBI_GruntMachine::Initialize(
+b32 CSBI_GruntMachine::Init(
     CGruntzStatusBar* owner,
     CWap* world,
-    SbiCommandId cmd,
-    StatusBarTab tab,
-    RECT rc,
+    i32 cmd,
+    i32 tab,
+    CRect rc,
     const char* key,
     i32 leftFrameIndex,
     i32 rightFrameIndex
 ) {
-    if (!CStatusBarItem::Setup(owner, world, cmd, tab, rc, key, leftFrameIndex)) {
+    if (!CStatusBarItem::Init(owner, world, cmd, tab, rc, key, leftFrameIndex)) {
         return false;
     }
     m_redrawFrames = 0;
@@ -68,19 +68,19 @@ b32 CSBI_GruntMachine::Initialize(
 }
 
 RVA(0x000e8c70, 0xc)
-void CSBI_GruntMachine::Reset() {
+void CSBI_GruntMachine::Term() {
     m_leftFrame = NULL;
     m_rightFrame = NULL;
     m_machineFrames = NULL;
 }
 
 RVA(0x000e8c90, 0x8)
-b32 CSBI_GruntMachine::Refresh(i32) {
+b32 CSBI_GruntMachine::Update(unsigned long) {
     return true;
 }
 
 RVA(0x000e8cb0, 0xc4)
-b32 CSBI_GruntMachine::Render() {
+b32 CSBI_GruntMachine::Draw() {
     if (m_redrawFrames > 0) {
         m_redrawFrames--;
         m_leftFrame = m_machineFrames->GetAt(m_leftFrameIndex);

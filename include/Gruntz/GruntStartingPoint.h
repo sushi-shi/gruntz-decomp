@@ -11,7 +11,7 @@
 class CGruntStartingPoint : public CUserLogic, public CWapX {
 public:
     RVA(0x000105b0, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_GRUNTSTARTINGPOINT;
     }
     RVA(0x000105d0, 0x47)
@@ -25,7 +25,7 @@ public:
     CGruntStartingPoint() {}
     CGruntStartingPoint(CDynamic* obj);
 
-    virtual void FireActivation(i32 id) OVERRIDE;
+    virtual void ProcessState(u32 id) OVERRIDE;
     static CActReg m_stateMap;
 
     i32 Idle();

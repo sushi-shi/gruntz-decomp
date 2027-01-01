@@ -13,7 +13,7 @@ public:
     CBehindCandy(CDynamic* obj);
 
     RVA(0x0000fb70, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_BEHINDCANDY;
     }
     RVA(0x0000fb90, 0x47)

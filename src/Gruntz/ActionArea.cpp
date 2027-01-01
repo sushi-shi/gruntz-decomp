@@ -31,7 +31,7 @@ GZ_ENUM_CONST_BEGIN(ActionAreaPulse)
 GZ_ENUM_CONST_END(ActionAreaPulse)
 
 RVA(0x00007c60, 0xf1)
-i32 DispatchActionAreaLogic(CDynamic* owner) {
+i32 ActionArea(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CActionArea)
 }
 
@@ -57,7 +57,7 @@ template<> DATA(0x00229388)
 CActReg CActRegPool<CActionArea>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000080e0, 0x102)
-void CActionArea::FireActivation(i32 id) {
+void CActionArea::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 

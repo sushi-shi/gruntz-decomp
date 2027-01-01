@@ -77,7 +77,7 @@ public:
 
     void StartPlayback();
 
-    void ApplyMasterVolume(i32 masterVolume);
+    void SetMasterVolume(i32 masterVolume);
 
     i32 InitFromKey(
         CSoundMgr* cueRegistry,

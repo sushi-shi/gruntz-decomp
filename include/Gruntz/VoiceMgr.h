@@ -35,9 +35,9 @@ public:
     }
 
     BOOL Init(CGruntzMgr* game);
-    void Clear();
-    BOOL CreateVoiceIndicators();
-    void ClearVoiceIndicatorSlots();
+    void Term();
+    BOOL AddVoiceSprites();
+    void ClearVoiceSprites();
     i32 ResolveGruntVoiceGroup(CGrunt* grunt, i32 cueId);
 
     class CRezItm* SelectVoiceVariant(i32 voiceGroup, i32 variantIndex);
@@ -49,7 +49,7 @@ public:
     }
 
     BOOL
-    PlayGruntVoiceCue(class CGrunt* grunt, i32 cueId, i32 variantIndex, i32 priority, i32 percent);
+    PlayGruntVoice(class CGrunt* grunt, i32 cueId, i32 variantIndex, i32 priority, i32 percent);
 
     i32 PlayVoice(
         CGrunt* sourceGrunt,
@@ -63,10 +63,10 @@ public:
     i32 PlayVoice(i32 sourceObjectId, i32 voiceGroup, i32 variantIndex, i32 priority, i32 percent);
     CResourceNameList* BuildVoiceGroup(i32 voiceGroup);
     i32 IsAnyVoicePlaying();
-    i32 IsVoiceSlotPlaying(i32 slotIndex);
+    i32 IsVoicePlaying(i32 slotIndex);
     void StopVoice(i32 sourceObjectId);
-    void PauseAllVoices();
-    void ResetVoiceSelections();
+    void StopAll();
+    void Reset();
     BOOL IsVoiceEnabled();
     ~CVoiceMgr();
 

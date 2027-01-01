@@ -383,7 +383,7 @@ public:
     void SetImageSetByName(const char* name);
     b32 SetAnimationByName(const char* key, b32 advanceImmediately);
     b32 SetSoundCueByName(const char* name);
-    void SetAnimation(CAni* animation, b32 advanceImmediately);
+    void SetAni(CAni* animation, b32 advanceImmediately);
     b32 IntersectsViewport();
 
     void ClampToFirstFrame();

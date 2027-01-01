@@ -63,26 +63,26 @@ public:
 
     b32 Load(CArchiver* ar);
 
-    b32 SetWorld(CWap* world);
+    b32 Init(CWap* world);
 
     b32 UpdateCameraTracking();
 
     void CloseActionOptionsMenu();
 
-    b32 RenderActionOptionsMenu();
+    b32 DrawActionOptions();
 
-    b32 HasWarpStoneFragment(WarpStoneFragment fragment);
+    b32 HasWarpStone(i32 fragment);
     void AddWarpStoneFragment(WarpStoneFragment fragment) {
         m_collectedWarpStoneFragments.Add(static_cast<u8>(IDX(fragment)));
     }
 
-    void ClearSelection();
+    void DeselectAllGruntz();
 
-    b32 IsUnitSelected(i32 playerIndex, i32 unitIndex);
+    b32 IsGruntSelected(i32 playerIndex, i32 unitIndex);
 
     b32 StartPlayerVictorySequence(i32 playerIndex);
 
-    i32 GetUnitSelectionGroupMarker(i32 playerIndex, i32 unitIndex);
+    i32 GetGroup(i32 playerIndex, i32 unitIndex);
 
     b32 IsPlayerControlEnabled() const {
         return m_playerControlEnabled;
@@ -93,19 +93,13 @@ public:
     }
     void CancelTargeting();
 
-    void ClearSelectionGroups();
+    void RemoveAllGroups();
 
     void ClearSelectedUnitIds();
 
-    b32 StartUnitDeathForObject(
-        CGrunt* unit,
-        i32 playerSelector,
-        GruntDeathType deathType,
-        i32 killerPlayerIndex
-    );
+    b32 RemoveGrunt(CGrunt* unit, i32 playerSelector, i32 deathType, i32 killerPlayerIndex);
 
-    b32
-    StartUnitDeath(i32 playerIndex, i32 unitIndex, GruntDeathType deathType, i32 killerPlayerIndex);
+    b32 RemoveGrunt(i32 playerIndex, i32 unitIndex, i32 deathType, i32 killerPlayerIndex);
 
     void UnregisterUnit(i32 playerIndex, i32 unitIndex, b32 exitedLevel);
 
@@ -125,21 +119,21 @@ public:
         i32 playerSelector
     );
 
-    void Cleanup();
+    void Term();
 
     i32 NearestOtherPlayerUnitDistSq(i32 skipPlayerIndex, i32 px, i32 py);
 
     void DestroyAllAnims();
 
-    b32 RemovePlayerUnitsImmediately(i32 playerSelector);
+    b32 RemoveAllGruntz(i32 playerSelector);
 
     b32 StartPlayerDefeatSequence(i32 playerSelector);
 
-    CGrunt* FindNearestUnitForPlayer(CGrunt* g);
+    CGrunt* GetClosestFriendlyGrunt(CGrunt* g);
 
-    b32 RemoveUnitFromSelection(i32 playerIndex, i32 unitIndex, b32 removeFromGroups);
+    b32 DeselectGrunt(i32 playerIndex, i32 unitIndex, b32 removeFromGroups);
 
-    b32 SpawnPuddle(
+    b32 AddGruntPuddle(
         i32 x,
         i32 y,
         i32 playerIndex,
@@ -148,7 +142,7 @@ public:
         i32 gaugePoints
     );
 
-    b32 PlacePuddle(CDynamic* sprite, b32 animatePlacement);
+    b32 AddGruntPuddle(CDynamic* sprite, b32 animatePlacement);
 
     POSITION GetPuddleHeadPosition() const {
         return m_puddles.GetHeadPosition();
@@ -163,12 +157,12 @@ public:
         m_puddles.RemoveAt(position);
     }
 
-    i32 SpawnGrunt(
+    i32 AddGrunt(
         i32 playerIndex,
         i32 x,
         i32 y,
         i32 z,
-        GruntEntranceMode mode,
+        i32 mode,
         i32 defaultColorIndex,
         i32 toolType,
         i32 carriedToyType,
@@ -179,22 +173,22 @@ public:
         RECT* span
     );
 
-    b32 SelectUnit(i32 playerIndex, i32 unitIndex, b32 extendSelection, b32 keepSelected);
+    b32 SelectGrunt(i32 playerIndex, i32 unitIndex, b32 extendSelection, b32 keepSelected);
 
-    b32 LoadCameraSprite();
+    b32 AddCameraSprite();
     void SetCameraTarget(i32 playerIndex, i32 unitIndex) {
         Coord target = {playerIndex, unitIndex};
         m_cameraTargetIdentity = target;
         m_cameraTrackingActive = true;
-        LoadCameraSprite();
+        AddCameraSprite();
     }
     void ClearCameraSprite();
     void StopCameraTracking();
 
     b32 ApplySwitch(CGrunt* g, i32 sx, i32 sy);
 
-    i32 UseEquippedToolAt(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY);
-    i32 UseToyAt(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY);
+    i32 UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY);
+    i32 UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY);
 
     b32 MoveUnitTo(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY, i32 arrivalAction);
 
@@ -243,26 +237,26 @@ public:
 
     b32 Save(CArchiver* ar);
 
-    b32 HandleActionOptionsPointer(i32 x, i32 y);
+    b32 CheckActionOptions(i32 x, i32 y);
 
     b32 ConvertGrunt(i32 srcPlayerIndex, i32 srcUnitIndex, i32 dstPlayerIndex, i32 colorIndex);
 
     void LoseLevelWarpStone();
 
-    b32 SetRandomGruntColors(i32 skipPlayerIndex, b32 enable);
+    b32 DoRandomColors(i32 skipPlayerIndex, b32 enable);
 
     b32 SaveSelectionGroup(i32 idx);
 
-    b32 RecallSelectionGroup(i32 slot);
+    b32 SelectGroup(i32 slot);
 
     b32 ToggleToolTargeting();
     b32 ToggleToyTargeting();
 
-    b32 EnqueueSelectedStop();
+    b32 StopSelectedGruntz();
 
-    void SelectUnitsInRect(RECT selectionRect, b32 preserveSelection);
+    void SelectGruntzInRect(CRect selectionRect, b32 preserveSelection);
 
-    b32 UpdateFrame(i32 deltaMs);
+    b32 Update(unsigned long deltaMs);
 
     void BeginLevelFinish(FinishLevelReason reason);
     void StartFinishDelay(u32 durationMs) {
@@ -271,7 +265,7 @@ public:
 
     b32 ResurrectGruntsInArea(i32 centerX, i32 centerY, i32 radiusTiles);
 
-    CGrunt* FindNearestEnemy(CGrunt* g);
+    CGrunt* GetClosestEnemyGrunt(CGrunt* g);
 
     b32 CenterOnGroup(b32 trackUnit);
 
@@ -318,7 +312,7 @@ public:
     }
     RVA(0x00085c50, 0x83)
     ~CGruntMgr() {
-        Cleanup();
+        Term();
     }
 
     b32 SpawnPickup(
@@ -330,7 +324,7 @@ public:
         i32 damage
     );
 
-    b32 DropBattlezWarpStone(i32 x, i32 y, i32 anchorIndex);
+    b32 PlaceWarpStone(i32 x, i32 y, i32 anchorIndex);
 
     b32 SpawnExplosion(i32 x, i32 y, i32 killerPlayerIndex, i32 animationVariant);
 

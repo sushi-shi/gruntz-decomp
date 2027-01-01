@@ -18,15 +18,15 @@ public:
     SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
     RVA(0x00011430, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_CHECKPOINTTRIGGER;
     }
 
     CCheckpointTrigger() {}
     CCheckpointTrigger(CDynamic* obj);
 
-    virtual void FireActivation(i32 id) OVERRIDE;
-    static void RegisterActs();
+    virtual void ProcessState(u32 id) OVERRIDE;
+    static void BuildStateMap();
     i32 Unset();
     i32 Set();
 

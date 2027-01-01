@@ -11,8 +11,8 @@ public:
     CGruntzApp();
     virtual ~CGruntzApp() OVERRIDE;
 
-    virtual void CloseResources() OVERRIDE;
-    virtual CGameWnd* InitializeGameWindow() OVERRIDE;
+    virtual void Term() OVERRIDE;
+    virtual CGameWnd* OnCreateGameWindow() OVERRIDE;
 
     virtual b32 Init(
         HINSTANCE hInstance,
@@ -26,12 +26,12 @@ public:
     virtual void ShowError() OVERRIDE;
 
     RVA(0x00080aa0, 0x5)
-    virtual b32 HandleCommand(i32 notifyCode, GruntzCommandId cmdId, i32 lParam) OVERRIDE {
+    virtual b32 OnCommand(u16 notifyCode, u32 cmdId, long lParam) OVERRIDE {
         return false;
     }
 
     void ShowMessage(const char* msg, HWND hParent);
-    virtual CGameMgr* InitializeGameManager() OVERRIDE;
+    virtual CGameMgr* OnCreateGameManager() OVERRIDE;
     static BOOL CALLBACK ErrorDialogProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam);
 };
 

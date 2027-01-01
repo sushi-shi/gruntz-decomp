@@ -18,15 +18,15 @@ public:
 
     i32 AdvanceImpactAnimation();
     RVA(0x00012560, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_DROPPEDOBJECT;
     }
-    virtual i32 AdvanceAnimation() OVERRIDE;
+    virtual i32 Hit() OVERRIDE;
 
     CDroppedObject() {}
     CDroppedObject(CDynamic* obj);
-    static void RegisterActs();
-    virtual void FireActivation(i32 id) OVERRIDE;
+    static void BuildStateMap();
+    virtual void ProcessState(u32 id) OVERRIDE;
     i32 Dropping();
 
     double m_fallSpeed;

@@ -26,12 +26,12 @@ public:
 
     CPtrList m_messages;
     i32 Initialize(i32 messageHoldMs, i32 crowdedMessageHoldMs);
-    void ClearMessages();
-    void Reset();
+    void RemoveAll();
+    void Term();
     i32 AddMessage(const char* messageText, GZ_ENUM_PARAM(GameTextFlags, i32) flags, i32 colorTint);
-    void AdvanceMessageTimer(i32 deltaMs);
+    void Update(unsigned long deltaMs);
 
-    i32 HandleInputChar(i32 charCode, i32 keyData);
+    i32 OnChar(i32 charCode, long keyData);
 
     RVA(0x00020ef0, 0x20)
     CString GetInputText() {
@@ -42,10 +42,10 @@ public:
 
     i32 DrawMessages(i32 maxMessages, HDC hdc, RECT* bounds, UINT format);
 
-    i32 DrawInputCaret(HDC hdc, RECT* rect);
+    i32 DrawCursor(HDC hdc, RECT* rect);
 
     i32 RenderInputText(HDC hdc, i32 maxWidth, RECT* rect);
-    i32 DrawWithFont(const char* text, HDC hdc, RECT* rect, UINT format);
+    i32 DrawString(const char* text, HDC hdc, RECT* rect, UINT format);
     i32 DrawCenteredText(
         const CString* sourceText,
         HDC hdc,

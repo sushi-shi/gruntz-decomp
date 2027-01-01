@@ -40,20 +40,16 @@
 #include <string.h>
 
 RVA(0x000ec670, 0x298)
-b32 CGrunt::StepBomberBehavior() {
-    CGrunt* enemy = m_triggerMgr->FindNearestEnemy(this);
+b32 CGrunt::UpdateBombz() {
+    CGrunt* enemy = m_triggerMgr->GetClosestEnemyGrunt(this);
     m_defenderPx = m_lastTilePx;
     if (enemy != NULL && GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
         if (static_cast<u32>(m_dwell) > 250) {
             Coord targetTile = ScreenTile(enemy);
             if (MoveToTile(targetTile.m_x, targetTile.m_y, 0, m_arrivalFlags, 1, 0)) {
                 CDynamic* object = enemy->GetSpriteObject();
-                if (m_triggerMgr->UseEquippedToolAt(
-                        m_playerIndex,
-                        m_unitIndex,
-                        object->m_screenX,
-                        object->m_screenY
-                    )
+                if (m_triggerMgr
+                        ->UseTool(m_playerIndex, m_unitIndex, object->m_screenX, object->m_screenY)
                     == -1) {
                     m_dwell = 0;
                     if (m_blockedVoicePending != false) {

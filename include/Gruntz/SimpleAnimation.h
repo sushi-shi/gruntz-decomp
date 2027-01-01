@@ -12,7 +12,7 @@
 class CSimpleAnimation : public CUserLogic, public CWapX {
 public:
     RVA(0x0000f910, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_SIMPLEANIMATION;
     }
     RVA(0x0000f930, 0x47)
@@ -25,7 +25,7 @@ public:
     CSimpleAnimation(CDynamic* obj);
     i32 AdvanceAnim();
 
-    virtual void FireActivation(i32 id) OVERRIDE;
+    virtual void ProcessState(u32 id) OVERRIDE;
     static CActReg m_stateMap;
 };
 

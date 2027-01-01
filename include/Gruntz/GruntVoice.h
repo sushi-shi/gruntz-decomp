@@ -22,12 +22,12 @@ class CGruntVoice : public CUserLogic, public CWapX {
 public:
     CGruntVoice(CDynamic* obj);
 
-    virtual void FireActivation(i32 actionId) OVERRIDE;
+    virtual void ProcessState(u32 actionId) OVERRIDE;
     i32 BeginPlayback(i32 sourceObjectId, StreamVoice* stream, i32 priority, i32 positionMode);
     void ResetPlayback();
 
-    i32 HideIndicator();
-    i32 UpdateIndicator();
+    i32 Idle();
+    i32 Play();
 
     StreamVoice* m_stream;
 

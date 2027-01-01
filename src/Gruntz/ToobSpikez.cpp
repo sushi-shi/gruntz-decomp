@@ -20,7 +20,7 @@
 #include <stddef.h>
 
 RVA(0x00114480, 0xf1)
-i32 DispatchToobSpikezLogic(CDynamic* owner) {
+i32 ToobSpikez(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CToobSpikez)
 }
 
@@ -43,12 +43,12 @@ template<> DATA(0x0024e978)
 CActReg CActRegPool<CToobSpikez>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00114860, 0x102)
-void CToobSpikez::FireActivation(i32 id) {
+void CToobSpikez::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
 RVA(0x001149c0, 0x18d)
-void CToobSpikez::RegisterActs() {
+void CToobSpikez::BuildStateMap() {
     ACT_NAME_ID(id, "A")
     CActRegPool<CToobSpikez>::s_table[id] = static_cast<CActHandler>(&CToobSpikez::AdvanceAnim);
 }

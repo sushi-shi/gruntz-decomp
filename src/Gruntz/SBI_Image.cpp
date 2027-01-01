@@ -27,17 +27,17 @@
 #include <string.h>
 
 RVA(0x000e6c80, 0xc3)
-b32 CSBI_Image::SetupImage(
+b32 CSBI_Image::Init(
     CGruntzStatusBar* owner,
     CWap* world,
-    SbiCommandId cmd,
-    StatusBarTab tab,
-    RECT rc,
+    i32 cmd,
+    i32 tab,
+    CRect rc,
     const char* key,
     i32 frameIndex,
-    i32 unused
+    unsigned long unused
 ) {
-    if (!CStatusBarItem::Setup(owner, world, cmd, tab, rc, key, frameIndex)) {
+    if (!CStatusBarItem::Init(owner, world, cmd, tab, rc, key, frameIndex)) {
         return false;
     }
     m_redrawFrames = 0;
@@ -51,17 +51,17 @@ b32 CSBI_Image::SetupImage(
 }
 
 RVA(0x000e6d90, 0x8)
-void CSBI_Image::Reset() {
+void CSBI_Image::Term() {
     SetFrame(NULL);
 }
 
 RVA(0x000e6db0, 0x8)
-b32 CSBI_Image::Refresh(i32) {
+b32 CSBI_Image::Update(unsigned long) {
     return true;
 }
 
 RVA(0x000e6dd0, 0x45)
-b32 CSBI_Image::Render() {
+b32 CSBI_Image::Draw() {
     if (m_redrawFrames > 0) {
         m_redrawFrames--;
         CImage* image = m_frame;

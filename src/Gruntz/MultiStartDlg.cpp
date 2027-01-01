@@ -149,7 +149,7 @@ b32 CMultiStartDlg::UpdateMapControls() {
     mapList->SetCurSel(-1);
     m_usesCustomMap = g_multiState->m_usesCustomLevel;
     if (m_usesCustomMap) {
-        mapEdit->SetWindowTextA(g_multiState->CustomLevelName());
+        mapEdit->SetWindowTextA(g_multiState->GetCustomLevelName());
     } else {
         CString currentName;
         mapEdit->GetWindowTextA(currentName);
@@ -224,7 +224,7 @@ RVA(0x000c20a0, 0x45a)
 void CMultiStartDlg::DoDataExchange(CDataExchange* pDX) {
     CRegMgr* reg = static_cast<CRegMgr*>(g_gameReg->m_settings);
     if (!pDX->m_bSaveAndValidate) {
-        GetDlgItem(IDC_MULTI_GAME_NAME)->SetWindowTextA(g_multiState->GameName());
+        GetDlgItem(IDC_MULTI_GAME_NAME)->SetWindowTextA(g_multiState->GetSessionName());
         NetLobby::g_curDlg = GetSafeHwnd();
         if (!InitMapControls()) {
             return;
@@ -821,7 +821,7 @@ void CMultiStartDlg::OnSend() {
         input->SetWindowTextA("");
         // Broadcast truncation writes into the CString buffer without updating its length;
         // this local is destroyed immediately afterward.
-        g_multiState->BroadcastChatLine(
+        g_multiState->SendChatMessage(
             const_cast<char*>(static_cast<const char*>(message)),
             false,
             false,
@@ -1102,7 +1102,7 @@ void CMultiStartDlg::OnOK() {
         return;
     }
     // The original tests the addresses of the two functions, not their results.
-    if (&CMulti::GetCommandDelay == NULL) {
+    if (&CMulti::GetCmdDelay == NULL) {
         return;
     }
     if (&CMulti::GetResendDelay == NULL) {
@@ -1115,7 +1115,7 @@ void CMultiStartDlg::OnOK() {
         false,
         usesCustomLevel,
         0,
-        usesCustomLevel ? g_multiState->CustomLevelName() : g_multiState->BuiltInLevelName()
+        usesCustomLevel ? g_multiState->GetCustomLevelName() : g_multiState->BuiltInLevelName()
     );
     g_multiState->m_levelChecksumsMatch = false;
     if (!g_multiState->ExchangeLevelChecksums(levelChecksum)) {
@@ -1137,7 +1137,7 @@ void CMultiStartDlg::OnOK() {
 }
 
 RVA(0x000c4e00, 0x7)
-i32 CMulti::GetCommandDelay() {
+i32 CMulti::GetCmdDelay() {
     return m_commandDelay;
 }
 

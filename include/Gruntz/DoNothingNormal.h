@@ -15,7 +15,7 @@ public:
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
     }
     RVA(0x0000f7e0, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_DONOTHINGNORMAL;
     }
     RVA(0x0000f800, 0x47)

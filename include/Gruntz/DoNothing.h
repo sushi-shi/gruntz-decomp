@@ -13,7 +13,7 @@ public:
     CDoNothing(CDynamic* obj);
 
     RVA(0x0000f6b0, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_DONOTHING;
     }
     RVA(0x0000f6d0, 0x47)

@@ -42,7 +42,7 @@
 #include <string.h>
 
 RVA(0x000862f0, 0x4369)
-b32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
+b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
     switch (nID) {
         case CMD_NEW_GAME:
         case CMD_NEW_GAME_ALT:
@@ -75,7 +75,7 @@ b32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
             OpenBattlezSetup();
             // fall through
         default:
-            if (m_curState->GetStateId() == GAMESTATE_PLAY) {
+            if (m_curState->GetType() == GAMESTATE_PLAY) {
                 switch (static_cast<GruntzCommandId>(LOWORD(IDX(nID)))) {
                     case CHEAT_PROGRAMMING_GOD:
                         PLAY_CUE("GAME_MINORCHEAT");
@@ -136,7 +136,7 @@ b32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
                         );
                         return true;
                     case CHEAT_MONOLITH: {
-                        CPlay* play = PickPlayOrPausedState();
+                        CPlay* play = FindPlayState();
                         if (play && ToggleMonolithOverlay()) {
                             PLAY_CUE("GAME_MONOLITH");
                             AppendChatMessage("Monolith Rulez...");
@@ -145,7 +145,7 @@ b32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
                                     m_midi->PlaySequence("MONOLITH", true);
                                 } else {
                                     char sequenceName[128];
-                                    wsprintfA(sequenceName, "AMBIENT%d", play->GetMusicVariant());
+                                    wsprintfA(sequenceName, "AMBIENT%d", play->GetMidi());
                                     m_midi->PlaySequence(sequenceName, true);
                                 }
                             }
@@ -222,7 +222,7 @@ b32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
                     case CHEAT_GIVE_YO_YO:
                         GIVE_ITEM(PICKUP_YOYO, "Yo-Yoz are cool!");
                     case CHEAT_NUKE: {
-                        if (!PickPlayOrPausedState()) {
+                        if (!FindPlayState()) {
                             return false;
                         }
                         m_triggerMgr->StartPlayerDefeatSequence(IDX(PLAYER_SLOT_ALL));
@@ -246,7 +246,7 @@ b32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
                         return true;
                     }
                     case CHEAT_KILL_TIMER: {
-                        CPlay* play = PickPlayOrPausedState();
+                        CPlay* play = FindPlayState();
                         if (!play) {
                             return false;
                         }
@@ -284,35 +284,35 @@ b32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
                     case CHEAT_BRICK_NO_RUNNING:
                         GIVE_POWERUP(PICKUP_SUPERSPEED, "There is no running allowed by the pool!");
                     case CHEAT_COLOR_GRUNTZ:
-                        if (!PickPlayOrPausedState()) {
+                        if (!FindPlayState()) {
                             return false;
                         }
-                        m_triggerMgr->SetRandomGruntColors(-1, true);
+                        m_triggerMgr->DoRandomColors(-1, true);
                         PLAY_CUE("GAME_MAJORCHEAT");
                         AppendChatMessage("How about a little color in your Gruntz?");
                         return true;
                     case CHEAT_REGION_MONITOR: {
-                        CPlay* play = PickPlayOrPausedState();
+                        CPlay* play = FindPlayState();
                         if (!play) {
                             return false;
                         }
-                        play->SetMonitorCurse(true);
+                        play->DoScreenShake(true);
                         PLAY_CUE("GAME_MAJORCHEAT");
                         AppendChatMessage("Whoah... you should get this monitor fixed.");
                         return true;
                     }
                     case CHEAT_REGION_DARK: {
-                        CPlay* play = PickPlayOrPausedState();
+                        CPlay* play = FindPlayState();
                         if (!play) {
                             return false;
                         }
-                        play->SetDarknessCurse(true);
+                        play->DoBlackScreen(true);
                         PLAY_CUE("GAME_MAJORCHEAT");
                         AppendChatMessage("Is is dark in here?");
                         return true;
                     }
                     case CHEAT_REGION_WINDOW: {
-                        CPlay* play = PickPlayOrPausedState();
+                        CPlay* play = FindPlayState();
                         if (!play) {
                             return false;
                         }
@@ -356,7 +356,7 @@ b32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
                     case CHEAT_KEVIN_LAMBERT:
                     case CHEAT_KEVIN_LAMBERT_ALT:
                     case CHEAT_KEVIN_LAMBERT_ALT2: {
-                        CPlay* play = PickPlayOrPausedState();
+                        CPlay* play = FindPlayState();
                         if (!play) {
                             return false;
                         }
@@ -374,14 +374,14 @@ b32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
                         ShowToggleMessage("Goo puddlez", g_gooPuddlez);
                         return true;
                     case CHEAT_FILL_GOO: {
-                        CPlay* play = PickPlayOrPausedState();
+                        CPlay* play = FindPlayState();
                         if (!play) {
                             return false;
                         }
                         if (!play->m_statusBar) {
                             return false;
                         }
-                        play->m_statusBar->AdvanceGruntWell(GRUNT_WELL_FULL);
+                        play->m_statusBar->AddWellGoo(GRUNT_WELL_FULL);
                         PLAY_CUE("GAME_MAJORCHEAT");
                         AppendChatMessage("May your Wellz be full of Goo!");
                         return true;
@@ -409,7 +409,7 @@ b32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
                         );
                         return true;
                     case CHEAT_PSYCHE:
-                        RunModalDialog("PSYCHE", PsycheDialogProc, false);
+                        DoDialog("PSYCHE", PsycheDialogProc, false);
                         return true;
                     case CHEAT_CLEAR_CHEATS:
                         PLAY_CUE("GAME_MAJORCHEAT");
@@ -497,39 +497,39 @@ b32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
         case CMD_NO_OP80_8:
             return true;
         case CMD_MULTI_LOAD_LEVEL:
-            if (m_curState && m_curState->GetStateId() == GAMESTATE_MULTI) {
+            if (m_curState && m_curState->GetType() == GAMESTATE_MULTI) {
                 static_cast<CMulti*>(m_curState)->LoadAndSynchronizeLevel(lParam);
             }
             return true;
         case CMD_LOAD_GAME_DIALOG:
-            if (m_curState->GetStateId() == GAMESTATE_PLAY
-                || m_curState->GetStateId() == GAMESTATE_MENU) {
+            if (m_curState->GetType() == GAMESTATE_PLAY
+                || m_curState->GetType() == GAMESTATE_MENU) {
                 if (!g_cdPromptResult) {
-                    RunLoadGameDialog();
+                    DoLoadDialog();
                 }
             }
             return true;
         case CMD_QUICK_SAVE_PROMPT:
-            if (m_curState->GetStateId() == GAMESTATE_PLAY) {
-                CPlay* play = PickPlayOrPausedState();
+            if (m_curState->GetType() == GAMESTATE_PLAY) {
+                CPlay* play = FindPlayState();
                 if (play->CanQuickSave()) {
-                    RunSaveGameDialog();
+                    DoSaveDialog();
                 }
             }
             return true;
         case CMD_QUICK_SAVE:
-            if (m_curState->GetStateId() == GAMESTATE_PLAY) {
-                CPlay* play = PickPlayOrPausedState();
+            if (m_curState->GetType() == GAMESTATE_PLAY) {
+                CPlay* play = FindPlayState();
                 if (play->CanQuickSave()) {
-                    Quicksave();
+                    DoQuickSave();
                 }
             }
             return true;
         case CMD_QUICK_LOAD:
-            if (m_curState->GetStateId() == GAMESTATE_PLAY
-                || m_curState->GetStateId() == GAMESTATE_MENU) {
+            if (m_curState->GetType() == GAMESTATE_PLAY
+                || m_curState->GetType() == GAMESTATE_MENU) {
                 if (!g_cdPromptResult) {
-                    Quickload();
+                    DoQuickLoad();
                 }
             }
             return true;
@@ -680,8 +680,8 @@ b32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
         case CMD_DEBUG_WARP_LEVEL132:
             WARP_TO_LEVEL(132, 1145);
         case CMD_WEB_SITE:
-            if (m_curState->GetStateId() == GAMESTATE_MENU
-                || m_curState->GetStateId() == GAMESTATE_ATTRACT) {
+            if (m_curState->GetType() == GAMESTATE_MENU
+                || m_curState->GetType() == GAMESTATE_ATTRACT) {
                 while (ShowCursor(true) < 0) {
                 }
                 LaunchWebBrowser("http://www.gruntzgoo.com/");
@@ -690,31 +690,31 @@ b32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
         case CMD_MULTI_JOIN:
             m_gameMode = GAMEMODE_MULTIPLAYER;
             g_hostServicesMode = false;
-            if (!TransitionState(GAMESTATE_MULTI, 1, false, 0)
-                && !TransitionState(GAMESTATE_ATTRACT, 1, false, 0)) {
+            if (!SetGameState(GAMESTATE_MULTI, 1, false, 0)
+                && !SetGameState(GAMESTATE_ATTRACT, 1, false, 0)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1060);
             }
             return true;
         case CMD_MULTI_HOST:
             m_gameMode = GAMEMODE_MULTIPLAYER;
             g_hostServicesMode = true;
-            if (!TransitionState(GAMESTATE_MULTI, 1, false, 0)
-                && !TransitionState(GAMESTATE_ATTRACT, 1, false, 0)) {
+            if (!SetGameState(GAMESTATE_MULTI, 1, false, 0)
+                && !SetGameState(GAMESTATE_ATTRACT, 1, false, 0)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1061);
             }
             return true;
         case CMD_MAIN_MENU:
-            if (!TransitionState(GAMESTATE_MENU, 1, false, 0)) {
+            if (!SetGameState(GAMESTATE_MENU, 1, false, 0)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1062);
             }
             return true;
         case CMD_SHOW_CREDITS:
-            if (!TransitionState(GAMESTATE_CREDITS_OVER_CURRENT, 1, true, 0)) {
+            if (!SetGameState(GAMESTATE_CREDITS_OVER_CURRENT, 1, true, 0)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1063);
             }
             return true;
         case CMD_SHOW_BOOTY:
-            if (!TransitionState(GAMESTATE_BOOTY_OVER_CURRENT, 1, true, lParam)) {
+            if (!SetGameState(GAMESTATE_BOOTY_OVER_CURRENT, 1, true, lParam)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1064);
             }
             return true;
@@ -724,36 +724,36 @@ b32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
             }
             return true;
         case CMD_SHOW_HELP:
-            if (!TransitionState(GAMESTATE_CREDITS, 1, false, 0)
-                && !TransitionState(GAMESTATE_MENU, 1, false, 0)) {
+            if (!SetGameState(GAMESTATE_CREDITS, 1, false, 0)
+                && !SetGameState(GAMESTATE_MENU, 1, false, 0)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1066);
             }
             return true;
         case CMD_ATTRACT:
-            if (!TransitionState(GAMESTATE_ATTRACT, 1, false, 0)) {
+            if (!SetGameState(GAMESTATE_ATTRACT, 1, false, 0)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1067);
             }
             return true;
         case CMD_RETURN_TO_ATTRACT:
-            if (!TransitionState(GAMESTATE_ATTRACT, 1, false, 0)) {
+            if (!SetGameState(GAMESTATE_ATTRACT, 1, false, 0)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1068);
             } else {
                 PostMessageA(m_gameWnd->GetHwnd(), WM_COMMAND, IDX(CMD_MAIN_MENU), 0);
             }
             return true;
         case CMD_SHOW_STATE0:
-            if (!TransitionState(GAMESTATE_SPLASH, 1, false, 0)) {
+            if (!SetGameState(GAMESTATE_SPLASH, 1, false, 0)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1069);
             }
             return true;
         case CMD_SHOW_STATE07:
-            if (!TransitionState(GAMESTATE_DEMO, 1, false, 0)) {
+            if (!SetGameState(GAMESTATE_DEMO, 1, false, 0)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1070);
             }
             return true;
         case CMD_PAUSE_TOGGLE: {
-            if (m_curState->GetStateId() == GAMESTATE_PLAY
-                || m_curState->GetStateId() == GAMESTATE_MULTI) {
+            if (m_curState->GetType() == GAMESTATE_PLAY
+                || m_curState->GetType() == GAMESTATE_MULTI) {
                 CPlay* play = static_cast<CPlay*>(m_curState);
                 if (!play->m_waitingForStart && !play->m_loadingScreenVisible
                     && (!play->m_statusBar
@@ -765,14 +765,14 @@ b32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
             return true;
         }
         case CMD_FINISH_LEVEL: {
-            if (m_curState->GetStateId() == GAMESTATE_PLAY
-                || m_curState->GetStateId() == GAMESTATE_MULTI) {
+            if (m_curState->GetType() == GAMESTATE_PLAY
+                || m_curState->GetType() == GAMESTATE_MULTI) {
                 FinishLevel(ToggleFrameGate(), false);
             }
             return true;
         }
         case CMD_PRESENT_WORLD:
-            if (CheckPlayState()) {
+            if (IsPlayState()) {
                 if (!static_cast<CPlay*>(m_curState)->DrawWorldPresent()) {
                     ReportError(IDX(IDS_SET_GAME_STATE), 1071);
                 }
@@ -783,9 +783,9 @@ b32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
             PostMessageA(m_gameWnd->GetHwnd(), WM_COMMAND, 0x8025, 0);
             return true;
         case CMD_EXIT_TO_ATTRACT:
-            if (CheckPlayState()) {
-                if (!m_curState->CompleteLevel()) {
-                    if (!TransitionState(GAMESTATE_ATTRACT, 1, false, 0)) {
+            if (IsPlayState()) {
+                if (!m_curState->OnNextLevel()) {
+                    if (!SetGameState(GAMESTATE_ATTRACT, 1, false, 0)) {
                         ReportError(IDX(IDS_SET_GAME_STATE), 1072);
                     } else {
                         PostMessageA(m_gameWnd->GetHwnd(), WM_COMMAND, IDX(CMD_MAIN_MENU), 0);
@@ -804,15 +804,15 @@ b32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
             }
             return true;
         case CMD_PREV_LEVEL:
-            if (m_curState->GetStateId() == GAMESTATE_PLAY
-                || m_curState->GetStateId() == GAMESTATE_MULTI) {
+            if (m_curState->GetType() == GAMESTATE_PLAY
+                || m_curState->GetType() == GAMESTATE_MULTI) {
                 GoToPrevLevel();
                 return true;
             }
             // fall through
         case CMD_RETURN_TO_MENU:
             m_curState->m_returningToMenu = true;
-            if (!TransitionState(GAMESTATE_MENU, 1, false, 0)) {
+            if (!SetGameState(GAMESTATE_MENU, 1, false, 0)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1074);
             }
             return true;
@@ -820,23 +820,23 @@ b32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
             DelayedQuit();
             return true;
         case CMD_SHOW_BOOTY_STATE: {
-            if (m_curState->GetStateId() == GAMESTATE_HELP
-                || m_curState->GetStateId() == GAMESTATE_BOOTY_OVER_CURRENT
-                || m_curState->GetStateId() == GAMESTATE_RESERVED_0F
-                || m_curState->GetStateId() == GAMESTATE_SPLASH
-                || m_curState->GetStateId() == GAMESTATE_CREDITS
-                || m_curState->GetStateId() == GAMESTATE_BOOTY
-                || m_curState->GetStateId() == GAMESTATE_MULTIBOOTY
-                || m_curState->GetStateId() == GAMESTATE_MULTI) {
+            if (m_curState->GetType() == GAMESTATE_HELP
+                || m_curState->GetType() == GAMESTATE_BOOTY_OVER_CURRENT
+                || m_curState->GetType() == GAMESTATE_RESERVED_0F
+                || m_curState->GetType() == GAMESTATE_SPLASH
+                || m_curState->GetType() == GAMESTATE_CREDITS
+                || m_curState->GetType() == GAMESTATE_BOOTY
+                || m_curState->GetType() == GAMESTATE_MULTIBOOTY
+                || m_curState->GetType() == GAMESTATE_MULTI) {
                 return true;
             }
-            if (!TransitionState(GAMESTATE_HELP, 1, true, 0)) {
+            if (!SetGameState(GAMESTATE_HELP, 1, true, 0)) {
                 ReportError(IDX(IDS_SET_GAME_STATE), 1075);
             }
             return true;
         }
         case CMD_CONFIG_SETTINGS: {
-            GameStateId state = m_curState->GetStateId();
+            GameStateId state = static_cast<GameStateId>(m_curState->GetType());
             CMenuState* menu;
             if (state == GAMESTATE_MENU) {
                 menu = static_cast<CMenuState*>(m_curState);
@@ -844,7 +844,7 @@ b32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
             } else {
                 menu = NULL;
             }
-            RunModalDialog("CONFIG_SETTINGS", GameOptionsDlgProc, false);
+            DoDialog("CONFIG_SETTINGS", GameOptionsDlgProc, false);
             if (menu) {
                 menu->StartMusic();
             }
@@ -854,8 +854,8 @@ b32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
             if (!GetFrameGate()) {
                 m_musicEnabled ^= 1;
                 b32 enabled = IsMusicEnabled();
-                if (CheckPlayState() || m_curState->GetStateId() == GAMESTATE_CREDITS_OVER_CURRENT
-                    || m_curState->GetStateId() == GAMESTATE_MENU) {
+                if (IsPlayState() || m_curState->GetType() == GAMESTATE_CREDITS_OVER_CURRENT
+                    || m_curState->GetType() == GAMESTATE_MENU) {
                     if (enabled) {
                         m_midi->RestartCurrent(true);
                     } else {
@@ -878,7 +878,7 @@ b32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
             if (soundEnabled != false) {
                 m_worldSounds->Resume();
             } else {
-                m_worldSounds->Stop();
+                m_worldSounds->StopAll();
             }
             return true;
         }
@@ -909,7 +909,7 @@ b32 CGruntzMgr::HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) {
             return true;
         }
         case CMD_RELOAD_LEVEL: {
-            if (PickPlayOrPausedState()) {
+            if (FindPlayState()) {
                 m_strWorldFile = m_strWorldFile;
                 if (!LoadLevel(m_curState->m_levelIndex, false, 1)) {
                     ReportError(IDX(IDS_CHANGE_LEVEL), 1076);

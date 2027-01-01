@@ -58,12 +58,8 @@ DATA(0x001e9708)
 static const double s_msPerSecond = 1000.0;
 
 RVA(0x00038d20, 0x176)
-b32 CCreditsState::LoadGameAssetNamespaces(
-    CGruntzMgr* gameManager,
-    i32 levelIndex,
-    i32 previousStateId
-) {
-    if (!CState::LoadGameAssetNamespaces(gameManager, levelIndex, previousStateId)) {
+b32 CCreditsState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
+    if (!CState::Init(gameManager, levelIndex, previousStateId)) {
         return false;
     }
     while (ShowCursor(false) >= 0) {
@@ -124,7 +120,7 @@ b32 CCreditsState::LoadGameAssetNamespaces(
 }
 
 RVA(0x00038f00, 0x87)
-void CCreditsState::ReleaseResources() {
+void CCreditsState::Term() {
     if (m_world) {
         CSoundMgr* reg = m_world->SoundRegistry();
         if (reg->GetSoundStream()) {
@@ -140,21 +136,21 @@ void CCreditsState::ReleaseResources() {
         delete m_videoHandle;
         m_videoHandle = NULL;
     }
-    CState::ReleaseResources();
+    CState::Term();
 }
 
 RVA_COMPGEN(0x00038fc0, 0xa5, ??1CSmackMgr@@QAE@XZ)
 RVA_COMPGEN(0x000390a0, 0x5d, ??1CFecMgr@@QAE@XZ)
 
 RVA(0x00039120, 0x2c)
-b32 CCreditsState::EnterState(GameStateId previousState) {
+b32 CCreditsState::OnEnter(i32 previousState) {
     while (ShowCursor(false) >= 0) {
     }
     return InitAttractTitle() != false;
 }
 
 RVA(0x00039160, 0x46)
-b32 CCreditsState::LeaveState(GameStateId nextState) {
+b32 CCreditsState::OnExit(i32 nextState) {
     GetGameManager()->GetMidiManager()->EndCurrent();
     GetGameManager()->GetMidiManager()->ClearSequences();
     m_stateResources = ResourceArchive()->GetDirFromPath("STATEZ_ATTRACT");
@@ -163,11 +159,11 @@ b32 CCreditsState::LeaveState(GameStateId nextState) {
 }
 
 RVA(0x000391d0, 0x17c)
-b32 CCreditsState::Render() {
+b32 CCreditsState::OnUpdate() {
     IDirectDrawSurface* frontSurface =
         m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->GetDirectDrawSurface();
     if (frontSurface == NULL || frontSurface->IsLost() != DD_OK) {
-        if (!RestoreGraphics()) {
+        if (!OnRestore()) {
             GetGameManager()->ReportError(IDX(IDS_RESTORE_GAME), 4000);
             return false;
         }
@@ -227,7 +223,7 @@ b32 CCreditsState::Render() {
 }
 
 RVA(0x000393b0, 0x3a)
-b32 CCreditsState::RestoreGraphics() {
+b32 CCreditsState::OnRestore() {
     if (!m_world->GetDisplayBuffers()->RestoreLostSurfaces()) {
         return false;
     }
@@ -238,8 +234,8 @@ b32 CCreditsState::RestoreGraphics() {
 }
 
 RVA(0x00039400, 0x2f)
-b32 CCreditsState::RestoreDisplay() {
-    if (!IsActive()) {
+b32 CCreditsState::OnRebuild() {
+    if (!IsValid()) {
         return false;
     }
     while (ShowCursor(false) >= 0) {
@@ -248,7 +244,7 @@ b32 CCreditsState::RestoreDisplay() {
 }
 
 RVA(0x00039440, 0x46)
-b32 CCreditsState::OnKeyDown(i32 virtualKey, i32 keyData) {
+b32 CCreditsState::OnKeyDown(i32 virtualKey, long keyData) {
     if (virtualKey == VK_ESCAPE || virtualKey == VK_SPACE || virtualKey == VK_RETURN) {
         if (m_previousStateId == GAMESTATE_MENU) {
             PostMessageA(
@@ -270,7 +266,7 @@ b32 CCreditsState::OnKeyDown(i32 virtualKey, i32 keyData) {
 }
 
 RVA(0x000394b0, 0x86)
-b32 CCreditsState::OnLButtonDown(i32 keyFlags, i32 x, i32 y) {
+b32 CCreditsState::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
     POINT point = {x, y};
     RECT danceCorner = {0, 0, 100, 100};
     if (PtInRect(&danceCorner, point)) {
@@ -510,5 +506,5 @@ RVA_COMPGEN(0x0008c400, 0x46, ??1CRgn@@UAE@XZ)
 RVA_COMPGEN(0x0008d5b0, 0x1e, ??_GCCreditsState@@UAEPAXI@Z)
 RVA(0x0008d5e0, 0x8b)
 CCreditsState::~CCreditsState() {
-    ReleaseResources();
+    Term();
 }

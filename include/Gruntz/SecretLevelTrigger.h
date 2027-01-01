@@ -11,7 +11,7 @@
 class CSecretLevelTrigger : public CUserLogic, public CWapX {
 public:
     RVA(0x00010b90, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_SECRETLEVELTRIGGER;
     }
     RVA(0x00010bb0, 0x47)
@@ -21,8 +21,8 @@ public:
 
     CSecretLevelTrigger();
     CSecretLevelTrigger(CDynamic* obj);
-    static void RegisterActs();
-    virtual void FireActivation(i32 id) OVERRIDE;
+    static void BuildStateMap();
+    virtual void ProcessState(u32 id) OVERRIDE;
     static CActReg m_stateMap;
     i32 Idle();
 };

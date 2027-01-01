@@ -12,7 +12,7 @@
 // Cheat: the item becomes the mouse cursor, to be dropped on a grunt.
 #define GIVE_ITEM(item, message)                                                                   \
     {                                                                                              \
-        CPlay* play = PickPlayOrPausedState();                                                     \
+        CPlay* play = FindPlayState();                                                             \
         if (!play) {                                                                               \
             return false;                                                                          \
         }                                                                                          \
@@ -25,7 +25,7 @@
 // Cheat: the one selected grunt takes the powerup.
 #define GIVE_POWERUP(powerup, message)                                                             \
     {                                                                                              \
-        if (!PickPlayOrPausedState()) {                                                            \
+        if (!FindPlayState()) {                                                                    \
             return false;                                                                          \
         }                                                                                          \
         CGrunt* selected = m_triggerMgr->SoleSelectedGrunt();                                      \
@@ -51,7 +51,7 @@
 // Cheat: the one selected grunt casts the spell.
 #define CAST_SPELL(spell, message)                                                                 \
     {                                                                                              \
-        if (!PickPlayOrPausedState()) {                                                            \
+        if (!FindPlayState()) {                                                                    \
             return false;                                                                          \
         }                                                                                          \
         CGrunt* selected = m_triggerMgr->SoleSelectedGrunt();                                      \
@@ -83,14 +83,14 @@
 #define PLAY_MOVIE(movie)                                                                          \
     {                                                                                              \
         CMenuState* menu = NULL;                                                                   \
-        GameStateId state = m_curState->GetStateId();                                              \
+        GameStateId state = static_cast<GameStateId>(m_curState->GetType());                       \
         if (state == GAMESTATE_MENU) {                                                             \
             menu = static_cast<CMenuState*>(m_curState);                                           \
             static_cast<CMenuState*>(m_curState)->StopMusicChain();                                \
             while (ShowCursor(false) >= 0) {                                                       \
             }                                                                                      \
         }                                                                                          \
-        PlayMovieEntry(IDX(movie));                                                                \
+        PlayMovie(IDX(movie));                                                                     \
         if (menu) {                                                                                \
             menu->StartMusic();                                                                    \
             while (ShowCursor(true) < 0) {                                                         \
@@ -102,12 +102,12 @@
 #define PLAY_MOVIE_KEEP_CURSOR(movie)                                                              \
     {                                                                                              \
         CMenuState* menu = NULL;                                                                   \
-        GameStateId state = m_curState->GetStateId();                                              \
+        GameStateId state = static_cast<GameStateId>(m_curState->GetType());                       \
         if (state == GAMESTATE_MENU) {                                                             \
             menu = static_cast<CMenuState*>(m_curState);                                           \
             static_cast<CMenuState*>(m_curState)->StopMusicChain();                                \
         }                                                                                          \
-        PlayMovieEntry(IDX(movie));                                                                \
+        PlayMovie(IDX(movie));                                                                     \
         if (menu) {                                                                                \
             menu->StartMusic();                                                                    \
         }                                                                                          \

@@ -24,12 +24,8 @@
 #include <ddraw.h>
 
 RVA(0x00095090, 0x6e)
-b32 CHelpState::LoadGameAssetNamespaces(
-    CGruntzMgr* gameManager,
-    i32 levelIndex,
-    i32 previousStateId
-) {
-    if (!CState::LoadGameAssetNamespaces(gameManager, levelIndex, previousStateId)) {
+b32 CHelpState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
+    if (!CState::Init(gameManager, levelIndex, previousStateId)) {
         return false;
     }
     while (ShowCursor(false) >= 0) {
@@ -43,12 +39,12 @@ b32 CHelpState::LoadGameAssetNamespaces(
 }
 
 RVA(0x00095120, 0x5)
-void CHelpState::ReleaseResources() {
-    CState::ReleaseResources();
+void CHelpState::Term() {
+    CState::Term();
 }
 
 RVA(0x00095140, 0x6e)
-b32 CHelpState::EnterState(GameStateId previousState) {
+b32 CHelpState::OnEnter(i32 previousState) {
     m_mgr->EnsureStandardVideoMode(false);
 
     if (!m_world->GetDisplayBuffers()->HasOverlay()
@@ -66,16 +62,16 @@ b32 CHelpState::EnterState(GameStateId previousState) {
 }
 
 RVA(0x000951d0, 0x8)
-b32 CHelpState::LeaveState(GameStateId nextState) {
+b32 CHelpState::OnExit(i32 nextState) {
     return true;
 }
 
 RVA(0x000951f0, 0xeb)
-b32 CHelpState::Render() {
+b32 CHelpState::OnUpdate() {
     IDirectDrawSurface* frontSurface =
         m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->GetDirectDrawSurface();
     if (frontSurface == NULL || frontSurface->IsLost() != DD_OK) {
-        if (!RestoreGraphics()) {
+        if (!OnRestore()) {
             m_mgr->ReportError(IDX(IDS_RESTORE_GAME), 1093);
             return false;
         }
@@ -101,7 +97,7 @@ b32 CHelpState::Render() {
 }
 
 RVA(0x00095320, 0x56)
-b32 CHelpState::RestoreGraphics() {
+b32 CHelpState::OnRestore() {
     if (!m_world->GetDisplayBuffers()->RestoreLostSurfaces()) {
         return false;
     }
@@ -114,8 +110,8 @@ b32 CHelpState::RestoreGraphics() {
 }
 
 RVA(0x000953a0, 0x3c)
-b32 CHelpState::RestoreDisplay() {
-    if (!IsActive()) {
+b32 CHelpState::OnRebuild() {
+    if (!IsValid()) {
         return false;
     }
     while (ShowCursor(false) >= 0) {
@@ -124,7 +120,7 @@ b32 CHelpState::RestoreDisplay() {
 }
 
 RVA(0x000953f0, 0x37)
-b32 CHelpState::OnKeyDown(i32 virtualKey, i32 keyData) {
+b32 CHelpState::OnKeyDown(i32 virtualKey, long keyData) {
     if (virtualKey == VK_ESCAPE || virtualKey == VK_SPACE || virtualKey == VK_RETURN) {
         PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_NEXT_STATE), 0);
     }
@@ -132,7 +128,7 @@ b32 CHelpState::OnKeyDown(i32 virtualKey, i32 keyData) {
 }
 
 RVA(0x00095440, 0x24)
-b32 CHelpState::OnLButtonDown(i32 keyFlags, i32 x, i32 y) {
+b32 CHelpState::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
     PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_NEXT_STATE), 0);
     return true;
 }

@@ -42,7 +42,7 @@
 #include <string.h>
 
 RVA(0x000f42f0, 0x15c0)
-b32 CGrunt::StepSmartChaserBehavior() {
+b32 CGrunt::UpdateSmartChaser() {
     m_defenderPx = m_lastTilePx;
     CGrunt* enemy = NULL;
     i32 best = INT_MAX;
@@ -167,9 +167,9 @@ b32 CGrunt::StepSmartChaserBehavior() {
                 if (IsArrivalRerollPending()) {
                     CDynamic* object = m_object;
                     SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
-                    if (static_cast<u32>(destination.m_x) < g_gameReg->GetTileGrid()->GetWidth()
+                    if (static_cast<u32>(destination.m_x) < g_gameReg->GetMapMgr()->GetWidth()
                         && static_cast<u32>(destination.m_y)
-                               < g_gameReg->GetTileGrid()->GetHeight()) {
+                               < g_gameReg->GetMapMgr()->GetHeight()) {
                         MoveToTile(destination.m_x, destination.m_y, 0, m_arrivalFlags, 1, 0);
                     }
                     i32 routeLength = CoordCount();

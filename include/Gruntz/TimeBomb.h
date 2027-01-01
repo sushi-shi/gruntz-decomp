@@ -13,15 +13,15 @@ class CTimeBomb : public CUserLogic, public CWapX {
 public:
     virtual i32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
     RVA(0x00012a20, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_TIMEBOMB;
     }
 
 public:
     CTimeBomb() {}
     CTimeBomb(CDynamic* obj);
-    virtual void FireActivation(i32 id) OVERRIDE;
-    static void RegisterActs();
+    virtual void ProcessState(u32 id) OVERRIDE;
+    static void BuildStateMap();
 
     i32 UpdateCountdown();
 

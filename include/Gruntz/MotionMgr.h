@@ -21,7 +21,7 @@ public:
 
     void InitializeDefaults();
 
-    i32 SetKinematics(
+    i32 Init(
         double posX,
         double posY,
         double posZ,

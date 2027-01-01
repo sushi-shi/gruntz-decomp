@@ -41,7 +41,7 @@
 #include <string.h>
 
 RVA(0x000f8240, 0x5b9)
-b32 CGrunt::StepMagicWandGruntBehavior() {
+b32 CGrunt::UpdateWandz() {
     m_defenderPx = m_lastTilePx;
     if (IsAnimationAct("I")) {
         return true;
@@ -49,15 +49,11 @@ b32 CGrunt::StepMagicWandGruntBehavior() {
 
     switch (m_aiState) {
         case AISTATE_SEEK: {
-            CGrunt* enemy = m_triggerMgr->FindNearestEnemy(this);
+            CGrunt* enemy = m_triggerMgr->GetClosestEnemyGrunt(this);
             if (rand() % 100 == 0 && m_health > 26 && enemy != NULL && m_stamina >= STAMINA_FULL
                 && GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
-                m_triggerMgr->UseEquippedToolAt(
-                    m_playerIndex,
-                    m_unitIndex,
-                    m_lastTilePx.m_x,
-                    m_lastTilePx.m_y
-                );
+                m_triggerMgr
+                    ->UseTool(m_playerIndex, m_unitIndex, m_lastTilePx.m_x, m_lastTilePx.m_y);
                 break;
             }
             if (m_idleVariantActive == false && m_hasExtent != false
@@ -65,9 +61,9 @@ b32 CGrunt::StepMagicWandGruntBehavior() {
                 if (IsArrivalRerollPending()) {
                     CDynamic* object = m_object;
                     SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
-                    if (static_cast<u32>(destination.m_x) < g_gameReg->GetTileGrid()->GetWidth()
+                    if (static_cast<u32>(destination.m_x) < g_gameReg->GetMapMgr()->GetWidth()
                         && static_cast<u32>(destination.m_y)
-                               < g_gameReg->GetTileGrid()->GetHeight()) {
+                               < g_gameReg->GetMapMgr()->GetHeight()) {
                         MoveToTile(destination.m_x, destination.m_y, 0, m_arrivalFlags, 1, 0);
                     }
                     i32 routeLength = CoordCount();
@@ -85,7 +81,7 @@ b32 CGrunt::StepMagicWandGruntBehavior() {
 
         case AISTATE_CHASE: {
             CGrunt* target = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
-            CGrunt* nearest = m_triggerMgr->FindNearestEnemy(this);
+            CGrunt* nearest = m_triggerMgr->GetClosestEnemyGrunt(this);
             if (nearest == NULL || nearest == target) {
                 if (target == NULL || target->IsEntranceCommitted() == false
                     || !GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())) {

@@ -32,20 +32,20 @@
 #include <Utils/MapTyped.h>
 
 RVA(0x000e80e0, 0x8c)
-b32 CSBI_MenuItem::SetupImage(
+b32 CSBI_MenuItem::Init(
     CGruntzStatusBar* owner,
     CWap* world,
-    SbiCommandId cmd,
-    StatusBarTab tab,
-    RECT rc,
+    i32 cmd,
+    i32 tab,
+    CRect rc,
     const char* key,
     i32 frameIndex,
-    i32 unused
+    unsigned long unused
 ) {
     if (key == NULL) {
         return false;
     }
-    if (!CStatusBarItem::Setup(owner, world, cmd, tab, rc, key, frameIndex)) {
+    if (!CStatusBarItem::Init(owner, world, cmd, tab, rc, key, frameIndex)) {
         return false;
     }
     m_kind = SBI_KIND_MENU_ITEM;
@@ -60,12 +60,12 @@ b32 CSBI_MenuItem::SetupImage(
 }
 
 RVA(0x000e81a0, 0x8)
-void CSBI_MenuItem::Reset() {
+void CSBI_MenuItem::Term() {
     SetFrame(NULL);
 }
 
 RVA(0x000e81c0, 0x8)
-b32 CSBI_MenuItem::Refresh(i32) {
+b32 CSBI_MenuItem::Update(unsigned long) {
     return true;
 }
 
@@ -90,7 +90,7 @@ b32 CSBI_MenuItem::ResolveFrame(const char* key, i32 frameIndex) {
 }
 
 RVA(0x000e82a0, 0x45)
-b32 CSBI_MenuItem::Render() {
+b32 CSBI_MenuItem::Draw() {
     if (m_redrawFrames > 0) {
         m_redrawFrames--;
         CImage* image = m_frame;
@@ -119,7 +119,7 @@ b32 CSBI_MenuItem::SetState(SbiMenuItemState state, b32 playHighlightSound) {
         m_owner->ClearActiveTabContent();
         m_owner->SetActiveTab(static_cast<StatusBarTab>(IDX(m_cmd)));
         m_owner->BuildActiveTabContent();
-        m_owner->RequestRedraw();
+        m_owner->Redraw();
     } else if (state == MENUITEM_HIGHLIGHT && playHighlightSound) {
         PlayRegistryCueIfElapsed(g_gameReg->World()->SoundRegistry(), "GAME_TABHIGHLIGHT2");
     }

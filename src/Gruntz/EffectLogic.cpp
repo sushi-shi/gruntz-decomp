@@ -55,12 +55,12 @@ RVA_DYNINIT(0x00046800, 0x5, s_gruntDirCenter)
 RVA_DYNINIT(0x00046820, 0x1a, s_gruntDirCenter)
 
 RVA(0x00046850, 0xf1)
-i32 DispatchParticlezLogic(CDynamic* owner) {
+i32 Particlez(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CParticlez)
 }
 
 RVA(0x00046990, 0xf1)
-i32 DispatchExplosionLogic(CDynamic* owner) {
+i32 Explosion(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CExplosion)
 }
 
@@ -81,12 +81,12 @@ template<> DATA(0x00244870)
 CActReg CActRegPool<CParticlez>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00046d30, 0x102)
-void CParticlez::FireActivation(i32 id) {
+void CParticlez::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
 RVA(0x00046e90, 0x18d)
-void CParticlez::RegisterActs() {
+void CParticlez::BuildStateMap() {
     ACT_NAME_ID(id, "A")
     CActRegPool<CParticlez>::s_table[id] = static_cast<CActHandler>(&CParticlez::Update);
 }
@@ -116,7 +116,7 @@ template<> DATA(0x002447f8)
 CActReg CActRegPool<CExplosion>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00047350, 0x102)
-void CExplosion::FireActivation(i32 id) {
+void CExplosion::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 

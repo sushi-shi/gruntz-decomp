@@ -138,7 +138,7 @@ i32 CGruntMgr::HandleToolAnimationCue(
                     ));
                 if (found != NULL) {
                     found->UncoverPickup(TILEKIND_COVERED_POWERUP);
-                    state->GetTileTriggers()->RemoveIdleLogic(found);
+                    state->GetTileTriggers()->RemoveTrigger(found);
                     return 1;
                 }
                 CGruntzMgr* reg = g_gameReg;
@@ -146,7 +146,7 @@ i32 CGruntMgr::HandleToolAnimationCue(
                                     [m_world->m_level->m_mainPlane->m_tileRowOffsets[tileY] + tileX]
                                 + 1;
                 reg->m_world->m_level->m_mainPlane->SetCell(tileX, tileY, uncovered);
-                reg->GetTileGrid()->ComputeCellFlags(tileX, tileY, uncovered);
+                reg->GetMapMgr()->ComputeCellFlags(tileX, tileY, uncovered);
                 return 1;
             }
             if (cellType == TILEKIND_REVEALED_POWERUP) {
@@ -194,14 +194,14 @@ i32 CGruntMgr::HandleToolAnimationCue(
                     ));
                 if (found != NULL) {
                     found->UncoverPickup(cellType);
-                    state->GetTileTriggers()->RemoveIdleLogic(found);
+                    state->GetTileTriggers()->RemoveTrigger(found);
                 } else if (cellType == TILEKIND_GAUNTLET_ROCK_A) {
                     SetMainPlaneTile(g_gameReg, tileX, tileY, 0x5a);
                 } else {
                     SetMainPlaneTile(g_gameReg, tileX, tileY, 0x5b);
                 }
             } else if (cellType == TILEKIND_GIANT_ROCK) {
-                CGiantRockLogic* rock = state->GetTileTriggers()->FindNearbyGiantRock(tileX, tileY);
+                CGiantRockLogic* rock = state->GetTileTriggers()->GetGiantRock(tileX, tileY);
                 if (rock == NULL) {
                     CString diag;
                     diag.Format("No giant rock logic found at: x=%d, y=%d", px, py);
@@ -213,14 +213,14 @@ i32 CGruntMgr::HandleToolAnimationCue(
                     return 0;
                 }
                 rock->BreakRock();
-                state->GetTileTriggers()->RemoveIdleLogic(rock);
+                state->GetTileTriggers()->RemoveTrigger(rock);
                 return 1;
             } else if (cellType == TILEKIND_GAUNTLET_BRICK_A
                        || cellType == TILEKIND_GAUNTLET_BRICK_B
                        || cellType == TILEKIND_GAUNTLET_BRICK_C) {
                 CBrickzLogic* event = state->GetTileTriggers()->FindBrickStackAt(tileX, tileY);
                 if (event->BreakTopBrick(unit) != 0) {
-                    state->GetTileTriggers()->RemoveBrickStack(event);
+                    state->GetTileTriggers()->RemoveBrickz(event);
                 }
                 return 1;
             } else {
@@ -278,7 +278,7 @@ i32 CGruntMgr::HandleToolAnimationCue(
                     return 1;
                 }
                 static_cast<CPlay*>(g_gameReg->GetCurrentState())
-                    ->m_statusBar->AdvanceGruntWell(gaugePoints);
+                    ->m_statusBar->AddWellGoo(gaugePoints);
                 return 1;
             }
             return 1;
@@ -295,11 +295,11 @@ i32 CGruntMgr::HandleToolAnimationCue(
                     i32 y = firstRow - 1;
                     RevealSpyTile(this, state, x, y, playerIndex, SORTKEY_OVERLAY);
 
-                    i32 objectId = g_gameReg->GetTileGrid()->ObjectIdAt(x, y);
+                    i32 objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
                         CDynamic* mapped = LookupSpyObject(objectId);
                         if (mapped == NULL) {
-                            g_gameReg->GetTileGrid()->SetObjectIdAt(tileX, tileY, 0);
+                            g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
                         } else {
                             ShowSpyToy(this, mapped, x, y, playerIndex, SORTKEY_GRUNT_HUD);
                         }
@@ -308,11 +308,11 @@ i32 CGruntMgr::HandleToolAnimationCue(
                     y = tileY + ring + 1;
                     RevealSpyTile(this, state, x, y, playerIndex, SORTKEY_OVERLAY);
 
-                    objectId = g_gameReg->GetTileGrid()->ObjectIdAt(x, y);
+                    objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
                         CDynamic* mapped = LookupSpyObject(objectId);
                         if (mapped == NULL) {
-                            g_gameReg->GetTileGrid()->SetObjectIdAt(tileX, tileY, 0);
+                            g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
                         } else {
                             ShowSpyToy(this, mapped, x, y, playerIndex, SORTKEY_GRUNT_HUD);
                         }
@@ -324,11 +324,11 @@ i32 CGruntMgr::HandleToolAnimationCue(
                     i32 x = tileX - ring - 1;
                     RevealSpyTile(this, state, x, y, playerIndex, SORTKEY_GRUNT_HUD);
 
-                    i32 objectId = g_gameReg->GetTileGrid()->ObjectIdAt(x, y);
+                    i32 objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
                         CDynamic* mapped = LookupSpyObject(objectId);
                         if (mapped == NULL) {
-                            g_gameReg->GetTileGrid()->SetObjectIdAt(tileX, tileY, 0);
+                            g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
                         } else {
                             ShowSpyToy(this, mapped, x, y, playerIndex, SORTKEY_OVERLAY);
                         }
@@ -337,11 +337,11 @@ i32 CGruntMgr::HandleToolAnimationCue(
                     x = tileX + ring + 1;
                     RevealSpyTile(this, state, x, y, playerIndex, SORTKEY_OVERLAY);
 
-                    objectId = g_gameReg->GetTileGrid()->ObjectIdAt(x, y);
+                    objectId = g_gameReg->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
                         CDynamic* mapped = LookupSpyObject(objectId);
                         if (mapped == NULL) {
-                            g_gameReg->GetTileGrid()->SetObjectIdAt(tileX, tileY, 0);
+                            g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
                         } else {
                             ShowSpyToy(this, mapped, x, y, playerIndex, SORTKEY_OVERLAY);
                         }
@@ -374,13 +374,8 @@ i32 CGruntMgr::HandleToolAnimationCue(
                         brickTile = BRICKTILE_BROWN_1;
                         break;
                 }
-                if (state->GetTileTriggers()->AddPlayerBrickStack(
-                        brickTile,
-                        tileX,
-                        tileY,
-                        CellKey(tileX, tileY),
-                        playerIndex
-                    )
+                if (state->GetTileTriggers()
+                        ->AddBrickz(brickTile, tileX, tileY, CellKey(tileX, tileY), playerIndex)
                     == NULL) {
                     return 0;
                 }
@@ -393,8 +388,7 @@ i32 CGruntMgr::HandleToolAnimationCue(
             }
             if (cellType == TILEKIND_GAUNTLET_BRICK_A || cellType == TILEKIND_GAUNTLET_BRICK_B) {
                 CBrickzLogic* event = state->GetTileTriggers()->FindBrickStackAt(tileX, tileY);
-                if (event
-                        ->AddTopBrick(unit->m_brickPickupType, static_cast<PlayerSlot>(playerIndex))
+                if (event->AddBrick(unit->m_brickPickupType, static_cast<PlayerSlot>(playerIndex))
                     == 0) {
                     return 0;
                 }

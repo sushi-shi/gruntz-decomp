@@ -30,44 +30,44 @@ public:
 
     virtual b32 SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
 
-    virtual b32 Setup(
+    virtual b32 Init(
         CGruntzStatusBar* owner,
         CWap* world,
-        SbiCommandId cmd,
-        StatusBarTab tab,
-        RECT rc,
+        i32 cmd,
+        i32 tab,
+        CRect rc,
         const char* key,
         i32 frameIndex
     );
-    virtual void Reset();
+    virtual void Term();
 
     RVA(0x00100600, 0x8)
-    virtual b32 Refresh(i32) {
+    virtual b32 Update(unsigned long) {
         return true;
     }
 
     RVA(0x00100510, 0x6)
-    virtual b32 Render() {
+    virtual b32 Draw() {
         return true;
     }
 
     RVA(0x00100530, 0x5)
-    virtual b32 OnClick(i32, i32, i32) {
+    virtual b32 OnLButtonDown(u16, i32, i32) {
         return false;
     }
 
     RVA(0x00100550, 0x5)
-    virtual b32 OnDoubleClick(i32, i32, i32) {
+    virtual b32 OnLButtonDblClick(u16, i32, i32) {
         return false;
     }
 
     RVA(0x00100570, 0x5)
-    virtual b32 OnPointerRelease(i32, i32, i32) {
+    virtual b32 OnLButtonUp(u16, i32, i32) {
         return false;
     }
 
     RVA(0x00100590, 0x5)
-    virtual b32 OnPointerDrag(i32, i32, i32) {
+    virtual b32 OnMouseMove(u16, i32, i32) {
         return false;
     }
 
@@ -129,16 +129,16 @@ inline CStatusBarItem::CStatusBarItem() {
 
 RVA(0x00100780, 0xb)
 inline CStatusBarItem::~CStatusBarItem() {
-    Reset();
+    Term();
 }
 
 RVA(0x00100660, 0x50)
-inline b32 CStatusBarItem::Setup(
+inline b32 CStatusBarItem::Init(
     CGruntzStatusBar* owner,
     CWap* world,
-    SbiCommandId cmd,
-    StatusBarTab tab,
-    RECT rc,
+    i32 cmd,
+    i32 tab,
+    CRect rc,
     const char* key,
     i32 frameIndex
 ) {
@@ -147,9 +147,9 @@ inline b32 CStatusBarItem::Setup(
     }
     m_owner = owner;
     m_world = world;
-    m_tab = tab;
+    m_tab = static_cast<StatusBarTab>(tab);
     m_rect = rc;
-    m_cmd = cmd;
+    m_cmd = static_cast<SbiCommandId>(cmd);
     return true;
 }
 

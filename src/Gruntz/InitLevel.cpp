@@ -43,13 +43,13 @@ CInitLevel::~CInitLevel() {
 RVA_COMPGEN(0x00099ca0, 0x49, ??1CResourceNameList@@QAE@XZ)
 
 RVA(0x00099d10, 0x20)
-i32 InitializeLevelArea(i32 levelIndex) {
+i32 InitLevel(i32 levelIndex) {
     g_areaMgr.Reset();
-    return g_areaMgr.InitializeLevel(levelIndex) != 0;
+    return g_areaMgr.Init(levelIndex) != 0;
 }
 
 RVA(0x00099d40, 0x2c0)
-i32 CInitLevel::InitializeLevel(i32 index) {
+i32 CInitLevel::Init(i32 index) {
     QuestLevel level = static_cast<QuestLevel>(index);
     if (level <= QUESTLEVEL_NONE || level > QUESTLEVEL_TRAINING_LAST) {
         return 0;
@@ -59,124 +59,124 @@ i32 CInitLevel::InitializeLevel(i32 index) {
     i32 result = 0;
     switch (level) {
         case QUESTLEVEL_AREA1_STAGE1:
-            result = InitializeArea1Stage1();
+            result = InitLevel1();
             break;
         case QUESTLEVEL_AREA1_STAGE2:
-            result = InitializeArea1Stage2();
+            result = InitLevel2();
             break;
         case QUESTLEVEL_AREA1_STAGE3:
-            result = InitializeArea1Stage3();
+            result = InitLevel3();
             break;
         case QUESTLEVEL_AREA1_STAGE4:
-            result = InitializeArea1Stage4();
+            result = InitLevel4();
             break;
         case QUESTLEVEL_AREA2_STAGE1:
-            result = InitializeArea2Stage1();
+            result = InitLevel5();
             break;
         case QUESTLEVEL_AREA2_STAGE2:
-            result = InitializeArea2Stage2();
+            result = InitLevel6();
             break;
         case QUESTLEVEL_AREA2_STAGE3:
-            result = InitializeArea2Stage3();
+            result = InitLevel7();
             break;
         case QUESTLEVEL_AREA2_STAGE4:
-            result = InitializeArea2Stage4();
+            result = InitLevel8();
             break;
         case QUESTLEVEL_AREA3_STAGE1:
-            result = InitializeArea3Stage1();
+            result = InitLevel9();
             break;
         case QUESTLEVEL_AREA3_STAGE2:
-            result = InitializeArea3Stage2();
+            result = InitLevel10();
             break;
         case QUESTLEVEL_AREA3_STAGE3:
-            result = InitializeArea3Stage3();
+            result = InitLevel11();
             break;
         case QUESTLEVEL_AREA3_STAGE4:
-            result = InitializeArea3Stage4();
+            result = InitLevel12();
             break;
         case QUESTLEVEL_AREA4_STAGE1:
-            result = InitializeArea4Stage1();
+            result = InitLevel13();
             break;
         case QUESTLEVEL_AREA4_STAGE2:
-            result = InitializeArea4Stage2();
+            result = InitLevel14();
             break;
         case QUESTLEVEL_AREA4_STAGE3:
-            result = InitializeArea4Stage3();
+            result = InitLevel15();
             break;
         case QUESTLEVEL_AREA4_STAGE4:
-            result = InitializeArea4Stage4();
+            result = InitLevel16();
             break;
         case QUESTLEVEL_AREA5_STAGE1:
-            result = InitializeArea5Stage1();
+            result = InitLevel17();
             break;
         case QUESTLEVEL_AREA5_STAGE2:
-            result = InitializeArea5Stage2();
+            result = InitLevel18();
             break;
         case QUESTLEVEL_AREA5_STAGE3:
-            result = InitializeArea5Stage3();
+            result = InitLevel19();
             break;
         case QUESTLEVEL_AREA5_STAGE4:
-            result = InitializeArea5Stage4();
+            result = InitLevel20();
             break;
         case QUESTLEVEL_AREA6_STAGE1:
-            result = InitializeArea6Stage1();
+            result = InitLevel21();
             break;
         case QUESTLEVEL_AREA6_STAGE2:
-            result = InitializeArea6Stage2();
+            result = InitLevel22();
             break;
         case QUESTLEVEL_AREA6_STAGE3:
-            result = InitializeArea6Stage3();
+            result = InitLevel23();
             break;
         case QUESTLEVEL_AREA6_STAGE4:
-            result = InitializeArea6Stage4();
+            result = InitLevel24();
             break;
         case QUESTLEVEL_AREA7_STAGE1:
-            result = InitializeArea7Stage1();
+            result = InitLevel25();
             break;
         case QUESTLEVEL_AREA7_STAGE2:
-            result = InitializeArea7Stage2();
+            result = InitLevel26();
             break;
         case QUESTLEVEL_AREA7_STAGE3:
-            result = InitializeArea7Stage3();
+            result = InitLevel27();
             break;
         case QUESTLEVEL_AREA7_STAGE4:
-            result = InitializeArea7Stage4();
+            result = InitLevel28();
             break;
         case QUESTLEVEL_AREA8_STAGE1:
-            result = InitializeArea8Stage1();
+            result = InitLevel29();
             break;
         case QUESTLEVEL_AREA8_STAGE2:
-            result = InitializeArea8Stage2();
+            result = InitLevel30();
             break;
         case QUESTLEVEL_AREA8_STAGE3:
-            result = InitializeArea8Stage3();
+            result = InitLevel31();
             break;
         case QUESTLEVEL_AREA8_STAGE4:
-            result = InitializeArea8Stage4();
+            result = InitLevel32();
             break;
         case QUESTLEVEL_RESERVED_33:
-            result = InitializeReservedLevel33();
+            result = InitLevel33();
             break;
         case QUESTLEVEL_RESERVED_34:
-            result = InitializeReservedLevel34();
+            result = InitLevel34();
             break;
         case QUESTLEVEL_RESERVED_35:
-            result = InitializeReservedLevel35();
+            result = InitLevel35();
             break;
         case QUESTLEVEL_RESERVED_36:
-            result = InitializeReservedLevel36();
+            result = InitLevel36();
             break;
         case QUESTLEVEL_TRAINING_STAGE1:
-            result = InitializeTrainingStage1();
+            result = InitLevel37();
             break;
         case QUESTLEVEL_TRAINING_STAGE2:
-            result = InitializeTrainingStage2();
+            result = InitLevel38();
             break;
         case QUESTLEVEL_TRAINING_STAGE3:
-            result = InitializeTrainingStage3();
+            result = InitLevel39();
             break;
         case QUESTLEVEL_TRAINING_STAGE4:
-            result = InitializeTrainingStage4();
+            result = InitLevel40();
             break;
     }
     return result;
@@ -265,14 +265,14 @@ i32 CInitLevel::LoadObjectResources(CWap* surfaceMgr, CRezDir* src) {
     if (surfaceMgr == NULL) {
         return 0;
     }
-    LoadObjectImageResources(surfaceMgr, src);
-    LoadObjectSoundResources(surfaceMgr, src);
-    LoadObjectAnimResources(surfaceMgr, src);
+    LoadObjectImages(surfaceMgr, src);
+    LoadObjectSounds(surfaceMgr, src);
+    LoadObjectAnis(surfaceMgr, src);
     return 1;
 }
 
 RVA(0x0009a510, 0x275)
-i32 CInitLevel::LoadObjectImageResources(CWap* surfaceMgr, CRezDir* src) {
+i32 CInitLevel::LoadObjectImages(CWap* surfaceMgr, CRezDir* src) {
     if (surfaceMgr == NULL) {
         return 0;
     }
@@ -350,7 +350,7 @@ CString CResourceNameEntry::GetObjectResourceSuffix() {
 }
 
 RVA(0x0009a910, 0x261)
-i32 CInitLevel::LoadObjectSoundResources(CWap* surfaceMgr, CRezDir* src) {
+i32 CInitLevel::LoadObjectSounds(CWap* surfaceMgr, CRezDir* src) {
     if (surfaceMgr == NULL) {
         return 0;
     }
@@ -409,7 +409,7 @@ i32 CInitLevel::LoadObjectSoundResources(CWap* surfaceMgr, CRezDir* src) {
 }
 
 RVA(0x0009ac20, 0x261)
-i32 CInitLevel::LoadObjectAnimResources(CWap* surfaceMgr, CRezDir* src) {
+i32 CInitLevel::LoadObjectAnis(CWap* surfaceMgr, CRezDir* src) {
     if (surfaceMgr == NULL) {
         return 0;
     }
@@ -468,207 +468,207 @@ i32 CInitLevel::LoadObjectAnimResources(CWap* surfaceMgr, CRezDir* src) {
 }
 
 RVA(0x0009af30, 0x6)
-i32 CInitLevel::InitializeArea1Stage1() {
+i32 CInitLevel::InitLevel1() {
     return 1;
 }
 
 RVA(0x0009af50, 0x6)
-i32 CInitLevel::InitializeArea1Stage2() {
+i32 CInitLevel::InitLevel2() {
     return 1;
 }
 
 RVA(0x0009af70, 0x6)
-i32 CInitLevel::InitializeArea1Stage3() {
+i32 CInitLevel::InitLevel3() {
     return 1;
 }
 
 RVA(0x0009af90, 0x6)
-i32 CInitLevel::InitializeArea1Stage4() {
+i32 CInitLevel::InitLevel4() {
     return 1;
 }
 
 RVA(0x0009afb0, 0x6)
-i32 CInitLevel::InitializeArea2Stage1() {
+i32 CInitLevel::InitLevel5() {
     return 1;
 }
 
 RVA(0x0009afd0, 0x6)
-i32 CInitLevel::InitializeArea2Stage2() {
+i32 CInitLevel::InitLevel6() {
     return 1;
 }
 
 RVA(0x0009aff0, 0x6)
-i32 CInitLevel::InitializeArea2Stage3() {
+i32 CInitLevel::InitLevel7() {
     return 1;
 }
 
 RVA(0x0009b010, 0x6)
-i32 CInitLevel::InitializeArea2Stage4() {
+i32 CInitLevel::InitLevel8() {
     return 1;
 }
 
 RVA(0x0009b030, 0x6)
-i32 CInitLevel::InitializeArea3Stage1() {
+i32 CInitLevel::InitLevel9() {
     return 1;
 }
 
 RVA(0x0009b050, 0x6)
-i32 CInitLevel::InitializeArea3Stage2() {
+i32 CInitLevel::InitLevel10() {
     return 1;
 }
 
 RVA(0x0009b070, 0x6)
-i32 CInitLevel::InitializeArea3Stage3() {
+i32 CInitLevel::InitLevel11() {
     return 1;
 }
 
 RVA(0x0009b090, 0x6)
-i32 CInitLevel::InitializeArea3Stage4() {
+i32 CInitLevel::InitLevel12() {
     return 1;
 }
 
 RVA(0x0009b0b0, 0x6)
-i32 CInitLevel::InitializeArea4Stage1() {
+i32 CInitLevel::InitLevel13() {
     return 1;
 }
 
 RVA(0x0009b0d0, 0x6)
-i32 CInitLevel::InitializeArea4Stage2() {
+i32 CInitLevel::InitLevel14() {
     return 1;
 }
 
 RVA(0x0009b0f0, 0x6)
-i32 CInitLevel::InitializeArea4Stage3() {
+i32 CInitLevel::InitLevel15() {
     return 1;
 }
 
 RVA(0x0009b110, 0x6)
-i32 CInitLevel::InitializeArea4Stage4() {
+i32 CInitLevel::InitLevel16() {
     return 1;
 }
 
 RVA(0x0009b130, 0x6)
-i32 CInitLevel::InitializeArea5Stage1() {
+i32 CInitLevel::InitLevel17() {
     return 1;
 }
 
 RVA(0x0009b150, 0x6)
-i32 CInitLevel::InitializeArea5Stage2() {
+i32 CInitLevel::InitLevel18() {
     return 1;
 }
 
 RVA(0x0009b170, 0x6)
-i32 CInitLevel::InitializeArea5Stage3() {
+i32 CInitLevel::InitLevel19() {
     return 1;
 }
 
 RVA(0x0009b190, 0x6)
-i32 CInitLevel::InitializeArea5Stage4() {
+i32 CInitLevel::InitLevel20() {
     return 1;
 }
 
 RVA(0x0009b1b0, 0x6)
-i32 CInitLevel::InitializeArea6Stage1() {
+i32 CInitLevel::InitLevel21() {
     return 1;
 }
 
 RVA(0x0009b1d0, 0x6)
-i32 CInitLevel::InitializeArea6Stage2() {
+i32 CInitLevel::InitLevel22() {
     return 1;
 }
 
 RVA(0x0009b1f0, 0x6)
-i32 CInitLevel::InitializeArea6Stage3() {
+i32 CInitLevel::InitLevel23() {
     return 1;
 }
 
 RVA(0x0009b210, 0x6)
-i32 CInitLevel::InitializeArea6Stage4() {
+i32 CInitLevel::InitLevel24() {
     return 1;
 }
 
 RVA(0x0009b230, 0x6)
-i32 CInitLevel::InitializeArea7Stage1() {
+i32 CInitLevel::InitLevel25() {
     return 1;
 }
 
 RVA(0x0009b250, 0x6)
-i32 CInitLevel::InitializeArea7Stage2() {
+i32 CInitLevel::InitLevel26() {
     return 1;
 }
 
 RVA(0x0009b270, 0x6)
-i32 CInitLevel::InitializeArea7Stage3() {
+i32 CInitLevel::InitLevel27() {
     return 1;
 }
 
 RVA(0x0009b290, 0x6)
-i32 CInitLevel::InitializeArea7Stage4() {
+i32 CInitLevel::InitLevel28() {
     return 1;
 }
 
 RVA(0x0009b2b0, 0x6)
-i32 CInitLevel::InitializeArea8Stage1() {
+i32 CInitLevel::InitLevel29() {
     return 1;
 }
 
 RVA(0x0009b2d0, 0x6)
-i32 CInitLevel::InitializeArea8Stage2() {
+i32 CInitLevel::InitLevel30() {
     return 1;
 }
 
 RVA(0x0009b2f0, 0x6)
-i32 CInitLevel::InitializeArea8Stage3() {
+i32 CInitLevel::InitLevel31() {
     return 1;
 }
 
 RVA(0x0009b310, 0x6)
-i32 CInitLevel::InitializeArea8Stage4() {
+i32 CInitLevel::InitLevel32() {
     return 1;
 }
 
 RVA(0x0009b330, 0x6)
-i32 CInitLevel::InitializeReservedLevel33() {
+i32 CInitLevel::InitLevel33() {
     return 1;
 }
 
 RVA(0x0009b350, 0x6)
-i32 CInitLevel::InitializeReservedLevel34() {
+i32 CInitLevel::InitLevel34() {
     return 1;
 }
 
 RVA(0x0009b370, 0x6)
-i32 CInitLevel::InitializeReservedLevel35() {
+i32 CInitLevel::InitLevel35() {
     return 1;
 }
 
 RVA(0x0009b390, 0x6)
-i32 CInitLevel::InitializeReservedLevel36() {
+i32 CInitLevel::InitLevel36() {
     return 1;
 }
 
 RVA(0x0009b3b0, 0x6)
-i32 CInitLevel::InitializeTrainingStage1() {
+i32 CInitLevel::InitLevel37() {
     return 1;
 }
 
 RVA(0x0009b3d0, 0x6)
-i32 CInitLevel::InitializeTrainingStage2() {
+i32 CInitLevel::InitLevel38() {
     return 1;
 }
 
 RVA(0x0009b3f0, 0x6)
-i32 CInitLevel::InitializeTrainingStage3() {
+i32 CInitLevel::InitLevel39() {
     return 1;
 }
 
 RVA(0x0009b410, 0x6)
-i32 CInitLevel::InitializeTrainingStage4() {
+i32 CInitLevel::InitLevel40() {
     return 1;
 }
 
 RVA(0x0009b430, 0x49)
-b32 CInitLevel::IsSameWorld(i32 levelIndex) {
+b32 CInitLevel::IsSameArea(i32 levelIndex) {
     if (levelIndex <= 0) {
         return false;
     }

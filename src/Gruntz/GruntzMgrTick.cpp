@@ -39,7 +39,7 @@ b32 CGruntzMgr::PerFrameTick() {
 
     CGameMgr::PerFrameTick();
 
-    if (m_curState->GetStateId() != GAMESTATE_MULTI) {
+    if (m_curState->GetType() != GAMESTATE_MULTI) {
         g_lastNow = g_gameAppNowMs;
         g_frameDelta = g_gameAppFrameDeltaMs;
         if (g_frameDelta > 100) {
@@ -75,6 +75,6 @@ b32 CGruntzMgr::PerFrameTick() {
         return false;
     }
 
-    m_curState->Render();
+    m_curState->OnUpdate();
     return true;
 }

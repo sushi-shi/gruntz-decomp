@@ -17,7 +17,7 @@ public:
     SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
     RVA(0x000107a0, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_WARLORD;
     }
 
@@ -25,7 +25,7 @@ public:
     CWarlord() {}
     CWarlord(CDynamic* obj);
 
-    virtual void FireActivation(i32 id) OVERRIDE;
+    virtual void ProcessState(u32 id) OVERRIDE;
     static CActReg m_stateMap;
 
     i32 Idle();

@@ -14,7 +14,7 @@ public:
     CAniCycle(CDynamic* obj);
 
     RVA(0x0000f450, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_ANICYCLE;
     }
     RVA(0x0000f470, 0x47)
@@ -24,10 +24,10 @@ public:
         SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
     }
 
-    virtual void FireActivation(i32 id) OVERRIDE;
+    virtual void ProcessState(u32 id) OVERRIDE;
     static CActReg m_stateMap;
 
-    static void RegisterActs();
+    static void BuildStateMap();
 
     i32 AdvanceAnim();
 };

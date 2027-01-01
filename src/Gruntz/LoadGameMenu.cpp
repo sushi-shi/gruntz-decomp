@@ -25,7 +25,7 @@ BOOL CALLBACK GruntzLoadGameDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM l
 
         case WM_COMMAND:
             if (wParam == IDCANCEL || wParam == IDOK) {
-                CPlay* play = g_gameReg->PickPlayOrPausedState();
+                CPlay* play = g_gameReg->FindPlayState();
                 if (play) {
                     play->m_stepCountdown = 2;
                 }
@@ -191,7 +191,7 @@ b32 LoadGameCommand(HWND hDlg, i32 command, CSaveMgr* saveGame) {
             return false;
         }
         EnableWindow(hDlg, false);
-        g_gameReg->RunModalDialog("GAME_INFO", LevelPreviewDlgProc, false);
+        g_gameReg->DoDialog("GAME_INFO", LevelPreviewDlgProc, false);
         EnableWindow(hDlg, true);
         return false;
     }
@@ -235,7 +235,7 @@ b32 LoadGameCommand(HWND hDlg, i32 command, CSaveMgr* saveGame) {
             return false;
         }
         EnableWindow(hDlg, false);
-        b32 deleted = g_gameReg->RunModalDialog("GAME_DELETE", DeleteSaveDialogProc, false);
+        b32 deleted = g_gameReg->DoDialog("GAME_DELETE", DeleteSaveDialogProc, false);
         EnableWindow(hDlg, true);
         if (!deleted) {
             return false;

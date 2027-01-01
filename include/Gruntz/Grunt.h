@@ -232,26 +232,26 @@ public:
     inline i32 GetScreenTileX() const;
     RVA(0x0000f2f0, 0xc8)
     virtual ~CGrunt() OVERRIDE {
-        OnObjectRemoved();
+        Term();
     }
     virtual i32
     SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
     RVA(0x0000f2a0, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_GRUNT;
     }
 
     virtual void StepBehavior(char* animationActName) OVERRIDE;
 
-    virtual void FireActivation(i32 id) OVERRIDE;
+    virtual void ProcessState(u32 id) OVERRIDE;
 
-    virtual void Activate() OVERRIDE;
-    virtual i32 RecordFrameTick() OVERRIDE;
-    virtual i32 StepAttackFire() OVERRIDE;
+    virtual void Create() OVERRIDE;
+    virtual i32 Bump() OVERRIDE;
+    virtual i32 Attack() OVERRIDE;
 
-    virtual void OnObjectRemoved() OVERRIDE;
-    virtual void AdvanceMotion() OVERRIDE;
+    virtual void Term() OVERRIDE;
+    virtual void Move() OVERRIDE;
 
     i32 IsAtSavedScreenPos();
 
@@ -376,17 +376,17 @@ public:
         return m_toolTargetTile;
     }
 
-    i32 CreateHealthSprite();
-    i32 CreateToySprite();
-    i32 CreateStaminaSprite();
-    i32 CreateToyTimeSprite();
-    i32 CreateWingzTimeSprite();
+    i32 ShowHealthSprite();
+    i32 ShowToySprite();
+    i32 ShowStaminaSprite();
+    i32 ShowToyTimeSprite();
+    i32 ShowWingzTimeSprite();
     i32 CreatePowerupSprite(i32 powerupId);
-    i32 CreateSelectedSprite();
+    i32 ShowSelectedSprite();
 
     void ReadConfigFromButeMgr();
-    i32 StartDeathMovement();
-    void LoadAnimationSet(i32 toyMode, i32 mobileToy);
+    i32 SetMovingDeath();
+    void SetAnis(i32 toyMode, i32 mobileToy);
 
     i32 IsWithinReach(i32 x, i32 y);
 
@@ -397,33 +397,33 @@ public:
     i32 AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPxX, i32 targetPxY);
     CGrunt* TryAttackRememberedTarget(i32 requireTargetAtTile);
 
-    i32 StepDumbChaserBehavior();
+    i32 UpdateDumbChaser();
 
-    i32 StepSmartChaserBehavior();
-    i32 UpdateAttackIdleAnimation();
+    i32 UpdateSmartChaser();
+    i32 AttackIdle();
 
     i32 StepCompassMove();
 
-    i32 BeginFreezeAnimation();
+    i32 SetFreeze();
 
-    i32 StartToolUseAnimation(i32 tileX, i32 tileY);
+    i32 SetUsingItem(i32 tileX, i32 tileY);
 
-    i32 StartExitAnimation();
+    i32 SetExit();
 
-    i32 UpdateVehicleUseAnimation();
+    i32 MovingToy();
 
     i32 SetToobWaterMode(b32 isWater);
 
     void ClearWingz();
-    i32 SetWingzEnabled(b32 enable);
+    i32 SetWingz(b32 enable);
 
     i32 CastSpell(i32 spellOverride);
 
-    i32 UpdateDeathAnimation();
-    i32 UpdateDecayFade();
-    i32 UpdateToolUseAnimation();
+    i32 Death();
+    i32 Decay();
+    i32 UsingItem();
 
-    i32 StartDeath(GruntDeathType deathType, i32 killerPlayerIndex);
+    i32 SetDeath(i32 deathType, i32 killerPlayerIndex);
 
     i32 BeginPickupAnimation(
         PickupType type,
@@ -433,9 +433,9 @@ public:
         i32 countStats
     );
 
-    i32 LoseMovementTool();
+    i32 LoseItem();
 
-    i32 ApplyPickup(PickupType pickupType, i32 fresh, i32 scrollSpell, i32 defer);
+    i32 GiveItem(i32 pickupType, i32 fresh, i32 scrollSpell, i32 defer);
 
     i32 ApplyPickupAndClearPending(PickupType pickupType);
 
@@ -445,8 +445,8 @@ public:
     i32
     SetGruntActionTarget(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPxX, i32 targetPxY);
     void ConsiderArrival(i32 clearArrivalState);
-    void SetColorIndex(i32 colorIndex);
-    i32 TryDropToolAtCurrentTile();
+    void SetColor(i32 colorIndex);
+    i32 DropTool();
 
     i32 PathScan();
 
@@ -718,7 +718,7 @@ public:
     CGrunt() : CMovingLogic(CUserLogic::INLINE_BASE) {}
     CGrunt(CDynamic* owner);
 
-    void BuildImageSetNames(i32 toyMode, i32 mobileToy);
+    void SetImages(i32 toyMode, i32 mobileToy);
     void ResetIdleAnimation(i32 refreshFrame, i32 chooseIdleVariant, i32 playVoiceCue);
 
     i32 IsArrivalRerollPending() {
@@ -754,15 +754,15 @@ public:
         m_arrivalRerollTiming.Clear();
         m_arrivalRerollTiming.Start(GetRandom(29999) + 30000);
     }
-    i32 UpdateIdleAnimation();
+    i32 Idle();
     void Deselect();
-    i32 StartEntranceAnimation(GruntEntranceMode mode);
-    i32 UpdateEntranceAnimation();
+    i32 SetEnter(i32 mode);
+    i32 Enter();
 
     void SetEntrancePos(i32 clearArrivalState, i32 recycleRoute);
 
     void EnsureVehicleLoopSound(const char* key);
-    i32 UpdateScrollUseAnimation();
+    i32 UsingScroll();
     i32 Save(CArchiver* ar);
 
     i32 LoadStateRecord(CArchiver* ar);
@@ -779,14 +779,14 @@ public:
     i32 CanShowStamina();
     Coord* EntranceTileOffset(Coord* out);
     void ComputeFacing(double dt);
-    i32 StartAttackIdleAnimation();
-    i32 StepAttackAction();
+    i32 SetAttackIdle();
+    i32 Attack2();
 
     void FaceTowardPixel(i32 x, i32 y);
     void SetFacing(i32 unused, GruntDirectionCell facing);
     void PlaySelectionVoice(b32 isOwnedByLocalPlayer);
-    i32 StepPostGuardBehavior();
-    i32 UpdateBombRunAnimation();
+    i32 UpdatePostGuard();
+    i32 UsingBomb();
 
     i32 HandleCombatContact(
         i32 otherPxX,
@@ -827,18 +827,18 @@ public:
     );
     i32 StepGruntMovement();
     inline void AdvanceAlongFacing();
-    i32 TryTeleportToCell(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole);
+    i32 Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole);
 
     i32 FinishActiveAction();
 
     void RestorePreviousAppearance();
     void ApplyPendingPickup();
 
-    i32 StartWalkAnimation();
+    i32 SetMoving();
 
     i32 UpdatePickupAnimation();
 
-    i32 UpdateExitAnimation();
+    i32 Exit();
 
     i32 IsDropReady(i32 clearArrivalState = 0);
 
@@ -848,7 +848,7 @@ public:
 
     i32 BeginAttack(i32 targetPxX, i32 targetPxY);
 
-    i32 StartTargetedAttackAnimation(i32 targetPlayerIndex, i32 targetUnitIndex);
+    i32 SetAttack(i32 targetPlayerIndex, i32 targetUnitIndex);
 
     i32 StartRangedAttackAnimation();
 
@@ -856,46 +856,46 @@ public:
 
     i32 StepToyerBehavior();
 
-    i32 UpdateMovingDeathAnimation();
+    i32 MovingDeath();
 
-    i32 UpdateFreezeAnimation();
+    i32 Freeze();
 
-    i32 StepBomberBehavior();
+    i32 UpdateBombz();
 
-    i32 StepScrollGruntBehavior();
+    i32 UpdateScrollz();
 
-    i32 StepMagicWandGruntBehavior();
+    i32 UpdateWandz();
 
-    i32 StepObjectGuardBehavior();
+    i32 UpdateObjectGuard();
 
-    i32 StepTimeBomberBehavior();
+    i32 UpdateTimeBombz();
 
-    i32 StepGauntletGruntBehavior();
-    i32 StepToolThiefBehavior();
+    i32 UpdateGauntletz();
+    i32 UpdateToolThief();
     i32 StepHitAndRunnerBehavior();
-    i32 StepBrickLayerBehavior();
-    i32 StepGooSuckerBehavior();
-    i32 StepDiggerBehavior();
+    i32 UpdateBrickz();
+    i32 UpdateGooberz();
+    i32 UpdateShovelz();
 
     i32 StartBombGruntRun();
 
     virtual void FinalizeStep(char* name) OVERRIDE;
 
-    i32 UpdateToyUseAnimation();
-    i32 UpdateWalkAnimation();
-    i32 FinishStruckAnimation();
-    i32 FinishKnockbackAnimation();
+    i32 UsingToy();
+    i32 Moving();
+    i32 Struck();
+    i32 MovingStruck();
     i32 FinishToobMoveAnimation();
 
-    i32 StepCombatReaction(
-        PickupType attackKind,
+    i32 SetStruck(
+        i32 attackKind,
         i32 struckPose,
         i32 srcPlayerIndex,
         i32 srcUnitIndex,
         i32 srcPxX,
         i32 srcPxY,
         i32 fromProjectile,
-        PickupType attackerPowerupType
+        i32 attackerPowerupType
     );
 
     i32 MoveToTile(
@@ -909,21 +909,21 @@ public:
 
     i32 SetCarriedToy(PickupType toyType);
 
-    i32 Place(
+    i32 Init(
         class CGruntMgr* board,
         i32 playerIndex,
         i32 unitIndex,
-        PickupType colorIndex,
-        PickupType typeKind,
+        i32 colorIndex,
+        i32 typeKind,
         i32 carriedToyType,
-        EnemyAiType aiType,
+        i32 aiType,
         i32 defenderRadiusMinusOne,
         i32 defenderQueuePosition,
         i32 defenderPickupType,
         RECT* span,
-        GruntEntranceMode entranceMode
+        i32 entranceMode
     );
-    i32 StepDefenderBehavior();
+    i32 UpdateDefender();
 };
 
 typedef i32 (CGrunt::*GruntActHandler)();

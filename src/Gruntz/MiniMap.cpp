@@ -38,7 +38,7 @@ i32 CMiniMap::Init(CGruntzMgr* gameMgr, i32 refreshIntervalMs) {
     }
     m_gameMgr = gameMgr;
     m_triggerMgr = gameMgr->GetTriggerMgr();
-    m_mapMgr = gameMgr->GetTileGrid();
+    m_mapMgr = gameMgr->GetMapMgr();
     m_world = gameMgr->World();
     m_refreshInterval = refreshIntervalMs;
     m_cellScale = 1;
@@ -52,7 +52,7 @@ i32 CMiniMap::Init(CGruntzMgr* gameMgr, i32 refreshIntervalMs) {
 }
 
 RVA(0x000a3360, 0x29)
-void CMiniMap::Reset() {
+void CMiniMap::Term() {
     FreeSurface();
     m_gameMgr = NULL;
     m_triggerMgr = NULL;
@@ -104,7 +104,7 @@ inline void CMiniMap::GetTileColor(i32 tileId, u16& color) {
 }
 
 RVA(0x000a3460, 0x2f3)
-i32 CMiniMap::Refresh(i32 elapsedMs, b32 forceRefresh) {
+i32 CMiniMap::Update(i32 elapsedMs, b32 forceRefresh) {
     if (forceRefresh == false) {
 
         CountDown(m_refreshRemaining, static_cast<u32>(elapsedMs));
@@ -1002,7 +1002,7 @@ i32 CMiniMap::BuildSpacePalette() {
 }
 
 RVA(0x000a9480, 0x5c)
-i32 CMiniMap::BeginMinimapPan(i32, i32 cursorX, i32 cursorY) {
+i32 CMiniMap::OnLButtonDown(u16, i32 cursorX, i32 cursorY) {
     i32 cell[2];
     if (!ScreenPointToCell(cursorX, cursorY, cell, MINIMAP_SNAP_MARGIN_PX)) {
         return 0;
@@ -1020,7 +1020,7 @@ i32 CMiniMap::BeginMinimapPan(i32, i32 cursorX, i32 cursorY) {
 }
 
 RVA(0x000a9500, 0x16)
-i32 CMiniMap::EndMinimapPan(i32, i32, i32) {
+i32 CMiniMap::OnLButtonUp(u16, i32, i32) {
     if (m_panActive != false) {
         m_panActive = false;
     }
@@ -1031,12 +1031,12 @@ i32 CMiniMap::EndMinimapPan(i32, i32, i32) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000a9530, 0x5)
-i32 CMiniMap::IgnoreMinimapEvent(i32, i32, i32) {
+i32 CMiniMap::OnRButtonDown(u16, i32, i32) {
     return 0;
 }
 
 RVA(0x000a9550, 0x5b)
-i32 CMiniMap::IssueMinimapCommand(i32, i32 cursorX, i32 cursorY) {
+i32 CMiniMap::OnRButtonUp(u16, i32 cursorX, i32 cursorY) {
     i32 cell[2];
     if (!ScreenPointToCell(cursorX, cursorY, cell, MINIMAP_SNAP_MARGIN_PX)) {
         return 0;
@@ -1054,7 +1054,7 @@ i32 CMiniMap::IssueMinimapCommand(i32, i32 cursorX, i32 cursorY) {
 }
 
 RVA(0x000a95d0, 0x69)
-i32 CMiniMap::ContinueMinimapPan(i32, i32 cursorX, i32 cursorY) {
+i32 CMiniMap::OnMouseMove(u16, i32 cursorX, i32 cursorY) {
     if (m_panActive == false) {
         return 0;
     }

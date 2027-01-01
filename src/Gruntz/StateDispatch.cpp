@@ -9,7 +9,7 @@
 #include <Gruntz/LogicTypeTableInline.h>
 
 RVA(0x0009b770, 0xf1)
-i32 DispatchLevelTimeLogic(CDynamic* owner) {
+i32 LevelTime(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CLevelTime)
 }
 

@@ -12,7 +12,7 @@
 #include <Io/FileMem.h>
 
 RVA(0x0010bfa0, 0x1)
-void CStatusBarItem::Reset() {}
+void CStatusBarItem::Term() {}
 
 RVA(0x0010bfc0, 0xe8)
 b32 CStatusBarItem::SerializeFields(

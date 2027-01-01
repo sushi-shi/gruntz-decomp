@@ -31,14 +31,14 @@ public:
     CPlayerSlot();
     RVA(0x00083260, 0x57)
     ~CPlayerSlot() {
-        Clear();
+        Term();
     }
 
-    i32 SeedForSlot(i32 index);
-    void Clear();
+    i32 Init(i32 index);
+    void Term();
     i32 Reset();
 
-    i32 TrySetColor(ColorTint color);
+    i32 ChangeColor(i32 color);
     i32 ClearRoundState();
     RVA(0x0001f450, 0x20)
     CString GetName() {

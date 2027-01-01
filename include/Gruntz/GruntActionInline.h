@@ -24,7 +24,7 @@
 
 #define TERMINATE_ACTIVE_BOMB_RUN(result)                                                          \
     (((result) = (GetAnimationActName() == "M"))                                                   \
-     && (m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1), true))
+     && (m_triggerMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1), true))
 
 inline void ApplyGruntPalette(CGrunt* grunt, i32 colorIndex, b32 usingToy) {
     CShadeTable* table = g_gameReg->GruntPalettes()->GetShadeTable(colorIndex, usingToy);
@@ -59,7 +59,7 @@ inline void CGrunt::RestorePreviousAppearance() {
 inline void CGrunt::ApplyPendingPickup() {
     PickupType mode = m_pendingPickupType;
     if (mode >= PICKUP_POWERUPZ_FIRST) {
-        ApplyPickup(mode, 1, 0, 1);
+        GiveItem(mode, 1, 0, 1);
         m_pendingPickupType = PICKUP_INVALID;
         m_helpMessageId = 0;
         return;
@@ -73,7 +73,7 @@ inline void CGrunt::ApplyPendingPickup() {
         SetCarriedToy(mode);
         return;
     }
-    ApplyPickup(mode, 1, 0, 1);
+    GiveItem(mode, 1, 0, 1);
     m_pendingPickupType = PICKUP_INVALID;
 }
 
@@ -112,7 +112,7 @@ inline bool CGrunt::SettleActiveKnockback() {
     if (m_activePickupType == PICKUP_SCROLL) {                                                     \
         g_gameReg->VoiceMgr()->StopVoice(m_object->GetObjectId());                                 \
     }                                                                                              \
-    ApplyPickup(m_savedToolType, 1, 0, defer);                                                     \
+    GiveItem(m_savedToolType, 1, 0, defer);                                                        \
     {                                                                                              \
         i32 sortKey = m_object->m_screenY + 0x186a0;                                               \
         CSprite* object = m_object;                                                                \

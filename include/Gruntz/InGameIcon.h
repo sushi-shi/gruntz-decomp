@@ -36,7 +36,7 @@ public:
     SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
     RVA(0x00011cb0, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_INGAMEICON;
     }
 
@@ -62,7 +62,7 @@ public:
     void SetPickupSoundCue(const char* soundKey);
 
     b32 ApplyPickupPalette();
-    virtual void FireActivation(i32 id) OVERRIDE;
+    virtual void ProcessState(u32 id) OVERRIDE;
 
     i32 UpdateAvailablePickup();
     b32 TryGivePickupToGrunt(i32 playerIndex, i32 unitIndex);

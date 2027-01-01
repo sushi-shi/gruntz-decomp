@@ -49,7 +49,7 @@ b32 CGrunt::StepToyerBehavior() {
         return true;
     }
 
-    CGrunt* enemy = m_triggerMgr->FindNearestEnemy(this);
+    CGrunt* enemy = m_triggerMgr->GetClosestEnemyGrunt(this);
     if (enemy == NULL || enemy->IsEntranceCommitted() == false) {
         return true;
     }
@@ -58,7 +58,7 @@ b32 CGrunt::StepToyerBehavior() {
             enemy->GetSpriteObject()->m_screenX,
             enemy->GetSpriteObject()->m_screenY
         )) {
-        g_gameReg->GetTriggerMgr()->UseToyAt(
+        g_gameReg->GetTriggerMgr()->UseToy(
             m_playerIndex,
             m_unitIndex,
             enemy->GetSpriteObject()->m_screenX,

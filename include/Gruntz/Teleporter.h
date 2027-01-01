@@ -24,7 +24,7 @@ public:
     CTeleporter() {}
     CTeleporter(CDynamic* obj);
 
-    virtual void FireActivation(i32 id) OVERRIDE;
+    virtual void ProcessState(u32 id) OVERRIDE;
     static CActReg m_stateMap;
 
     void SetColor();
@@ -33,7 +33,7 @@ public:
     i32 Idle();
 
     RVA(0x00010d80, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_TELEPORTER;
     }
     virtual b32

@@ -19,7 +19,7 @@
 #include <stdio.h>
 
 RVA(0x000f9ea0, 0x21d)
-i32 CState::LoadGameAssetNamespaces(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
+i32 CState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     m_mgr = gameManager;
     m_resourceArchive = gameManager->m_resourceArchive;
     m_world = gameManager->World();

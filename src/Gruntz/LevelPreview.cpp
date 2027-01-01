@@ -39,9 +39,9 @@ b32 g_previewCancelQuits = false;
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000de030, 0xc2)
 
-i32 CPreviewState::LoadPreviewAssets(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
+i32 CPreviewState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
 
-    if (CState::LoadGameAssetNamespaces(gameManager, levelIndex, previousStateId) == 0) {
+    if (CState::Init(gameManager, levelIndex, previousStateId) == 0) {
         return 0;
     }
     while (ShowCursor(false) >= 0) {
@@ -66,19 +66,19 @@ i32 CPreviewState::LoadPreviewAssets(CGruntzMgr* gameManager, i32 levelIndex, i3
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000de140, 0x33)
-void CPreviewState::ReleasePreviewAssets() {
+void CPreviewState::Term() {
     CSoundMgr* soundRegistry = m_world->SoundRegistry();
     if (soundRegistry->GetSoundStream() != NULL) {
         soundRegistry->GetSoundStream()->StopAllStreams();
     }
     m_world->SoundRegistry()->RemoveWithPrefix("PREVIEW", "_");
-    CState::ReleaseResources();
+    CState::Term();
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000de190, 0x35)
-i32 CPreviewState::BeginPreview(i32 unused) {
+i32 CPreviewState::OnEnter(i32 unused) {
     while (ShowCursor(false) >= 0) {
     }
     ShowNextPreviewScreen();
@@ -90,18 +90,18 @@ i32 CPreviewState::BeginPreview(i32 unused) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000de1e0, 0x8)
-i32 CPreviewState::AcceptPreviewCommand(i32 unused) {
+i32 CPreviewState::OnExit(i32 unused) {
     return 1;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000de200, 0x85)
-i32 CPreviewState::UpdatePreview() {
+i32 CPreviewState::OnUpdate() {
     IDirectDrawSurface* frontSurface =
         m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->GetDirectDrawSurface();
     if (frontSurface == NULL || frontSurface->IsLost() != 0) {
-        if (RestoreGraphics() == 0) {
+        if (OnRestore() == 0) {
             m_mgr->ReportError(IDX(IDS_RESTORE_GAME), 0xfa0);
             return 0;
         }
@@ -118,7 +118,7 @@ i32 CPreviewState::UpdatePreview() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000de2c0, 0x5c)
-i32 CPreviewState::RestorePreviewGraphics() {
+i32 CPreviewState::OnRestore() {
     if (m_world->GetDisplayBuffers()->RestoreLostSurfaces() == 0) {
         return 0;
     }
@@ -133,7 +133,7 @@ i32 CPreviewState::RestorePreviewGraphics() {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000de340, 0x56)
 i32 CPreviewState::RedrawPreview() {
-    if (IsActive() == 0) {
+    if (IsValid() == 0) {
         return 0;
     }
     while (ShowCursor(false) >= 0) {
@@ -146,7 +146,7 @@ i32 CPreviewState::RedrawPreview() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000de3c0, 0x2d)
-i32 CPreviewState::HandlePreviewKey(i32 virtualKey, i32 unused) {
+i32 CPreviewState::OnKeyDown(i32 virtualKey, long unused) {
     if (virtualKey == VK_ESCAPE) {
         Cancel();
     }
@@ -159,7 +159,7 @@ i32 CPreviewState::HandlePreviewKey(i32 virtualKey, i32 unused) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000de400, 0xd)
-i32 CPreviewState::OnLButtonDown(i32, i32, i32) {
+i32 CPreviewState::OnLButtonDown(u16, i32, i32) {
     ShowNextPreviewScreen();
     return 1;
 }

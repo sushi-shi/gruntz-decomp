@@ -96,7 +96,7 @@ b32 CGameApp::InitInstance(
 
     InitializeAccelerators(m_gameInfo.m_szGameIdentifier);
 
-    m_gameWnd = InitializeGameWindow();
+    m_gameWnd = OnCreateGameWindow();
     if (!m_gameWnd) {
         return false;
     }
@@ -107,7 +107,7 @@ b32 CGameApp::InitInstance(
         return false;
     }
 
-    m_gameMgr = InitializeGameManager();
+    m_gameMgr = OnCreateGameManager();
     if (!m_gameMgr) {
         return false;
     }
@@ -156,7 +156,7 @@ b32 CGameApp::Init(
 }
 
 RVA(0x0013d8c0, 0x42)
-void CGameApp::CloseResources() {
+void CGameApp::Term() {
     if (m_hAccel) {
         DestroyAcceleratorTable(m_hAccel);
         m_hAccel = NULL;
@@ -269,12 +269,12 @@ void CGameApp::InitializeDefaultCreateStruct() {
 }
 
 RVA(0x0013db60, 0x57)
-CGameWnd* CGameApp::InitializeGameWindow() {
+CGameWnd* CGameApp::OnCreateGameWindow() {
     return new CGameWnd;
 }
 
 RVA(0x0013dbc0, 0x57)
-CGameMgr* CGameApp::InitializeGameManager() {
+CGameMgr* CGameApp::OnCreateGameManager() {
     return new CGameMgr;
 }
 
@@ -350,7 +350,7 @@ b32 CGameMgr::Run(CGameWnd* pGameWnd, char* szCmdLine) {
 }
 
 RVA(0x0013ddb0, 0x9)
-void CGameMgr::Close() {
+void CGameMgr::Term() {
     m_gameWnd = NULL;
     m_owner = NULL;
 }

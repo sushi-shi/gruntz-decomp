@@ -59,12 +59,12 @@ b32 CellTargetable(i32 tileX, i32 tileY) {
 }
 
 RVA(0x000f0e20, 0x928)
-b32 CGrunt::StepGooSuckerBehavior() {
+b32 CGrunt::UpdateGooberz() {
     if (IsAnimationAct("I")) {
         return true;
     }
     m_defenderPx = m_lastTilePx;
-    CMapMgr* grid = g_gameReg->GetTileGrid();
+    CMapMgr* grid = g_gameReg->GetMapMgr();
     grid->Clip(NULL);
 
     i32 tileX = ScanCell().m_x;
@@ -155,7 +155,7 @@ b32 CGrunt::StepGooSuckerBehavior() {
                 i32 puddleX = puddle->GetTileX();
                 i32 puddleY = puddle->GetTileY();
                 if (IsWithinReach(TileCenterPixel(puddleX), TileCenterPixel(puddleY))) {
-                    m_triggerMgr->UseEquippedToolAt(
+                    m_triggerMgr->UseTool(
                         GetPlayerIndex(),
                         GetUnitIndex(),
                         TileCenterPixel(puddleX),
@@ -175,7 +175,7 @@ b32 CGrunt::StepGooSuckerBehavior() {
         }
         if (best != INT_MAX) {
             if (abs(bestTile.m_x - tileX) <= 1 && abs(bestTile.m_y - tileY) <= 1) {
-                m_triggerMgr->UseEquippedToolAt(
+                m_triggerMgr->UseTool(
                     GetPlayerIndex(),
                     GetUnitIndex(),
                     TileCenterPixel(bestTile.m_x),
@@ -192,7 +192,7 @@ b32 CGrunt::StepGooSuckerBehavior() {
         if (!CellTargetable(step->m_x, step->m_y)) {
             return true;
         }
-        m_triggerMgr->UseEquippedToolAt(
+        m_triggerMgr->UseTool(
             GetPlayerIndex(),
             GetUnitIndex(),
             TileCenterPixel(step->m_x),

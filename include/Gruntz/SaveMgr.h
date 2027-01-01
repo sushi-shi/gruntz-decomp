@@ -55,13 +55,25 @@ class CSaveMgr {
 public:
     ~CSaveMgr();
 
-    b32 InitializeSaveDirectory(const char* saveDirectory);
-    void Reset();
-    void Init();
+    b32 Init(const char* saveDirectory);
+    void Term();
+
+private:
+    void Clear();
+
+private:
     b32 Load();
+
+public:
     b32 Save(char* savePath, i32 messageId);
-    b32 EncodeSlots();
-    b32 DecodeSlots();
+
+private:
+    b32 Encode();
+
+private:
+    b32 Decode();
+
+public:
     b32 InitializeNamedSlot(SaveSlot* slot, const char* name, CGruntzMgr* mgr);
     b32 CopySlot(SaveSlot* dst, const SaveSlot* src);
     b32 InitializeLevelSlot(SaveSlot* slot, i32 levelId, CGruntzMgr* mgr);
@@ -71,7 +83,7 @@ public:
     i32 Decode(void* slot);
     SaveSlot* GetSlot(i32 index);
     b32 TempFileExistsAt(i32 index);
-    b32 InitializeNamedSlotAt(i32 index, const char* name, CGruntzMgr* mgr);
+    b32 SetSlot(i32 index, const char* name, CGruntzMgr* mgr);
     b32 CopySlotAt(i32 index, const SaveSlot* src);
     b32 DeleteSlot(SaveSlot* slot);
 
@@ -91,7 +103,7 @@ public:
 };
 
 inline CSaveMgr::~CSaveMgr() {
-    Reset();
+    Term();
 }
 
 BOOL CALLBACK SaveGameDialogProc(HWND, UINT, WPARAM, LPARAM);

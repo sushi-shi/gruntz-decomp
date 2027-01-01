@@ -222,13 +222,9 @@ DATA(0x0022af10)
 b32 g_bootyCheatMessagesLoaded = false;
 
 RVA(0x00018830, 0x380)
-i32 CBootyState::LoadGameAssetNamespaces(
-    CGruntzMgr* gameManager,
-    i32 levelIndex,
-    i32 previousStateId
-) {
+i32 CBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
 
-    if (!CState::LoadGameAssetNamespaces(gameManager, levelIndex, previousStateId)) {
+    if (!CState::Init(gameManager, levelIndex, previousStateId)) {
         return 0;
     }
 
@@ -326,7 +322,7 @@ i32 CBootyState::LoadGameAssetNamespaces(
 
 // @early-stop
 RVA(0x00018c90, 0x72)
-void CBootyState::ReleaseResources() {
+void CBootyState::Term() {
     SoundStream* r = m_world->SoundRegistry()->GetSoundStream();
     if (r) {
         r->StopAllStreams();
@@ -335,11 +331,11 @@ void CBootyState::ReleaseResources() {
     m_world->SoundRegistry()->RemoveWithPrefix("GRUNTZ_WANDGRUNT", "_");
     m_world->GetImageRegistry()->RemoveWithPrefix("BOOTY", "_");
     m_world->GetImageRegistry()->RemoveWithPrefix("GRUNTZ_GOKARTGRUNT", "_");
-    CState::ReleaseResources();
+    CState::Term();
 }
 
 RVA(0x00018d30, 0xcd)
-i32 CBootyState::EnterState(GameStateId previousState) {
+i32 CBootyState::OnEnter(i32 previousState) {
     while (ShowCursor(false) >= 0)
         ;
     if (!LoadTitlePage("bg", 0, 0, 0, 0, true)) {
@@ -362,7 +358,7 @@ i32 CBootyState::EnterState(GameStateId previousState) {
 }
 
 RVA(0x00018e40, 0x81)
-i32 CBootyState::LeaveState(GameStateId nextState) {
+i32 CBootyState::OnExit(i32 nextState) {
     CSound* found = m_world->SoundRegistry()->FindCue("BOOTY_LOOP");
     if (found && found->IsPlaying()) {
         found->GetSound()->RampVolumeTo(0, 0x1f4, true);
@@ -668,73 +664,73 @@ void CBootyState::PickGruntSprintStartPosition(GruntDirection direction, i32* ou
     i32 flip;
     switch (direction) {
         case DIR_NORTH:
-            *outX = g_gameReg->Rand() % 0x281;
+            *outX = g_gameReg->GetRandomNumber() % 0x281;
             *outY = SCREEN_H_PX;
             return;
         case DIR_SOUTH:
-            *outX = g_gameReg->Rand() % 0x281;
+            *outX = g_gameReg->GetRandomNumber() % 0x281;
             *outY = 0;
             return;
         case DIR_EAST:
             *outX = 0;
-            *outY = g_gameReg->Rand() % 0x1e1;
+            *outY = g_gameReg->GetRandomNumber() % 0x1e1;
             return;
         case DIR_WEST:
             *outX = SCREEN_W_PX;
-            *outY = g_gameReg->Rand() % 0x1e1;
+            *outY = g_gameReg->GetRandomNumber() % 0x1e1;
             return;
         case DIR_NORTHEAST:
-            flip = g_gameReg->Rand() % 2;
+            flip = g_gameReg->GetRandomNumber() % 2;
             if (flip) {
                 *outX = 0;
-                *outY = g_gameReg->Rand() % 0xf1 + SCREEN_HALF_H_PX;
+                *outY = g_gameReg->GetRandomNumber() % 0xf1 + SCREEN_HALF_H_PX;
                 return;
             }
-            *outX = g_gameReg->Rand() % 0x141;
+            *outX = g_gameReg->GetRandomNumber() % 0x141;
             *outY = SCREEN_H_PX;
             return;
         case DIR_NORTHWEST:
-            flip = g_gameReg->Rand() % 2;
+            flip = g_gameReg->GetRandomNumber() % 2;
             if (flip) {
                 *outX = SCREEN_W_PX;
-                *outY = g_gameReg->Rand() % 0xf1 + SCREEN_HALF_H_PX;
+                *outY = g_gameReg->GetRandomNumber() % 0xf1 + SCREEN_HALF_H_PX;
                 return;
             }
-            *outX = g_gameReg->Rand() % 0x141 + SCREEN_HALF_W_PX;
+            *outX = g_gameReg->GetRandomNumber() % 0x141 + SCREEN_HALF_W_PX;
             *outY = SCREEN_H_PX;
             return;
         case DIR_SOUTHEAST:
-            flip = g_gameReg->Rand() % 2;
+            flip = g_gameReg->GetRandomNumber() % 2;
             if (flip) {
-                *outX = g_gameReg->RandRange(0, SCREEN_HALF_W_PX);
+                *outX = g_gameReg->GetRandomNumber(0, SCREEN_HALF_W_PX);
                 *outY = 0;
                 return;
             }
             *outX = 0;
-            *outY = g_gameReg->RandRange(0, SCREEN_HALF_H_PX);
+            *outY = g_gameReg->GetRandomNumber(0, SCREEN_HALF_H_PX);
             return;
         case DIR_SOUTHWEST:
-            if (g_gameReg->RandRange(0, 1)) {
-                *outX = g_gameReg->RandRange(0, SCREEN_HALF_W_PX) + SCREEN_HALF_W_PX;
+            if (g_gameReg->GetRandomNumber(0, 1)) {
+                *outX = g_gameReg->GetRandomNumber(0, SCREEN_HALF_W_PX) + SCREEN_HALF_W_PX;
                 *outY = 0;
                 return;
             }
             *outX = SCREEN_W_PX;
-            *outY = g_gameReg->RandRange(0, SCREEN_HALF_H_PX);
+            *outY = g_gameReg->GetRandomNumber(0, SCREEN_HALF_H_PX);
             return;
     }
 }
 
 RVA(0x00019f50, 0xb2)
-i32 CGruntzMgr::RandRange(i32 lo, i32 hi) {
+i32 CGruntzMgr::GetRandomNumber(i32 lo, i32 hi) {
     if ((hi - lo + 1) == 0) {
-        if (GetRandomNumber() & 1) {
+        if (::GetRandomNumber() & 1) {
             return lo;
         } else {
             return hi;
         }
     }
-    return (GetRandomNumber() % (hi - lo + 1)) + lo;
+    return (::GetRandomNumber() % (hi - lo + 1)) + lo;
 }
 
 // @early-stop
@@ -1327,11 +1323,11 @@ i32 CBootyState::CheckPerfectBonus() {
 }
 
 RVA(0x0001c210, 0x540)
-i32 CBootyState::Render() {
+i32 CBootyState::OnUpdate() {
     IDirectDrawSurface* frameSurf =
         m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->GetDirectDrawSurface();
     if (frameSurf == NULL || frameSurf->IsLost() != 0) {
-        if (RestoreGraphics() == 0) {
+        if (OnRestore() == 0) {
             m_mgr->ReportError(IDX(IDS_RESTORE_GAME), 0x459);
             return 0;
         }
@@ -1449,8 +1445,8 @@ i32 CBootyState::Render() {
 }
 
 RVA(0x0001c8a0, 0xec)
-i32 CBootyState::RestoreGraphics() {
-    if (CState::RestoreGraphics() == 0) {
+i32 CBootyState::OnRestore() {
+    if (CState::OnRestore() == 0) {
         return 0;
     }
     while (ShowCursor(false) >= 0) {
@@ -1542,13 +1538,13 @@ void CBootyState::DrawCompletionOverlay() {
 }
 
 RVA(0x0001ce10, 0xc)
-i32 CBootyState::RestoreDisplay() {
-    return IsActive() != 0;
+i32 CBootyState::OnRebuild() {
+    return IsValid() != 0;
 }
 
 RVA(0x0001ce30, 0x1d)
 i32 CBootyState::OnPaint() {
-    if (IsActive() == 0) {
+    if (IsValid() == 0) {
         return 0;
     }
     return CState::OnPaint() != 0;
@@ -1662,7 +1658,7 @@ i32 CBootyState::HandleContinueInput() {
             if (sub != NULL) {
                 sub->StopAllStreams();
             }
-            g_gameReg->PlayMovieEntry(IDX(MOVIE_ENTRY_ENDING));
+            g_gameReg->PlayMovie(IDX(MOVIE_ENTRY_ENDING));
             PostMessageA(g_gameReg->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_SHOW_HELP), 0);
         } else {
 
@@ -1673,27 +1669,23 @@ i32 CBootyState::HandleContinueInput() {
 }
 
 RVA(0x0001d3e0, 0x8)
-i32 CBootyState::OnLButtonDown(i32, i32, i32) {
+i32 CBootyState::OnLButtonDown(u16, i32, i32) {
     return HandleContinueInput();
 }
 
 RVA(0x0001d400, 0x8)
-i32 CBootyState::OnRButtonDown(i32, i32, i32) {
+i32 CBootyState::OnRButtonDown(u16, i32, i32) {
     return HandleContinueInput();
 }
 
 RVA(0x0001d420, 0x8)
-i32 CBootyState::OnKeyDown(i32, i32) {
+i32 CBootyState::OnKeyDown(i32, long) {
     return HandleContinueInput();
 }
 
 RVA(0x0001d440, 0xd7d)
-i32 CMultiBootyState::LoadGameAssetNamespaces(
-    CGruntzMgr* gameManager,
-    i32 levelIndex,
-    i32 previousStateId
-) {
-    if (!CState::LoadGameAssetNamespaces(gameManager, levelIndex, previousStateId)) {
+i32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
+    if (!CState::Init(gameManager, levelIndex, previousStateId)) {
         return 0;
     }
     m_mgr->EnsureStandardVideoMode(false);
@@ -1764,7 +1756,10 @@ i32 CMultiBootyState::LoadGameAssetNamespaces(
             (m_gruntSprites[i])->SetDrawFillReversed(SHADE_PAL_16, tint);
             m_gruntSprites[i]->Hide();
         } else {
-            key.Format("GRUNTZ_NORMALGRUNT_IDLE%d", (g_gameReg->Rand() % 2 != 0) ? 1 : 4);
+            key.Format(
+                "GRUNTZ_NORMALGRUNT_IDLE%d",
+                (g_gameReg->GetRandomNumber() % 2 != 0) ? 1 : 4
+            );
             m_gruntSprites[i] = CreateSimpleAnimationSprite(0);
             if (m_gruntSprites[i] == NULL) {
                 return 0;
@@ -1956,7 +1951,7 @@ i32 CMultiBootyState::LoadGameAssetNamespaces(
 }
 
 RVA(0x0001e520, 0x3e)
-void CMultiBootyState::ReleaseResources() {
+void CMultiBootyState::Term() {
 
     CSoundMgr* reg = m_world->SoundRegistry();
     if (reg->GetSoundStream()) {
@@ -1964,12 +1959,12 @@ void CMultiBootyState::ReleaseResources() {
     }
     m_world->SoundRegistry()->RemoveWithPrefix("BOOTY", "_");
 
-    m_mgr->VoiceMgr()->PauseAllVoices();
-    CState::ReleaseResources();
+    m_mgr->VoiceMgr()->StopAll();
+    CState::Term();
 }
 
 RVA(0x0001e570, 0xb4)
-i32 CMultiBootyState::EnterState(GameStateId previousState) {
+i32 CMultiBootyState::OnEnter(i32 previousState) {
     i32 ok = LoadTitlePage("multi", 0, 0, 0, 0, true);
     if (!ok) {
         return ok;
@@ -1990,7 +1985,7 @@ i32 CMultiBootyState::EnterState(GameStateId previousState) {
 }
 
 RVA(0x0001e660, 0x81)
-i32 CMultiBootyState::LeaveState(GameStateId nextState) {
+i32 CMultiBootyState::OnExit(i32 nextState) {
     CSound* found = m_world->SoundRegistry()->FindCue("BOOTY_LOOP");
     if (found && found->IsPlaying()) {
         found->GetSound()->RampVolumeTo(0, 0x1f4, true);
@@ -2319,11 +2314,11 @@ void CMultiBootyState::DrawBattleStats() {
 }
 
 RVA(0x0001f480, 0x1e9)
-i32 CMultiBootyState::Render() {
+i32 CMultiBootyState::OnUpdate() {
     IDirectDrawSurface* frameSurf =
         m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->GetDirectDrawSurface();
     if (frameSurf == NULL || frameSurf->IsLost() != 0) {
-        if (RestoreGraphics() == 0) {
+        if (OnRestore() == 0) {
             m_mgr->ReportError(IDX(IDS_RESTORE_GAME), 0x459);
             return 0;
         }
@@ -2353,8 +2348,8 @@ i32 CMultiBootyState::Render() {
 }
 
 RVA(0x0001f6f0, 0x10b)
-i32 CMultiBootyState::RestoreGraphics() {
-    if (!CState::RestoreGraphics()) {
+i32 CMultiBootyState::OnRestore() {
+    if (!CState::OnRestore()) {
         return 0;
     }
 
@@ -2399,13 +2394,13 @@ i32 CMultiBootyState::RestoreGraphics() {
 }
 
 RVA(0x0001f850, 0xc)
-i32 CMultiBootyState::RestoreDisplay() {
-    return IsActive() != 0;
+i32 CMultiBootyState::OnRebuild() {
+    return IsValid() != 0;
 }
 
 RVA(0x0001f870, 0x1d)
 i32 CMultiBootyState::OnPaint() {
-    if (IsActive() == 0) {
+    if (IsValid() == 0) {
         return 0;
     }
     return CState::OnPaint() != 0;
@@ -2420,17 +2415,17 @@ i32 CMultiBootyState::HandleContinueInput() {
 }
 
 RVA(0x0001f8e0, 0x8)
-i32 CMultiBootyState::OnLButtonDown(i32, i32, i32) {
+i32 CMultiBootyState::OnLButtonDown(u16, i32, i32) {
     return HandleContinueInput();
 }
 
 RVA(0x0001f900, 0x8)
-i32 CMultiBootyState::OnRButtonDown(i32, i32, i32) {
+i32 CMultiBootyState::OnRButtonDown(u16, i32, i32) {
     return HandleContinueInput();
 }
 
 RVA(0x0001f920, 0x8)
-i32 CMultiBootyState::OnKeyDown(i32, i32) {
+i32 CMultiBootyState::OnKeyDown(i32, long) {
     return HandleContinueInput();
 }
 
@@ -2447,11 +2442,11 @@ i32 CSound::PlayIfElapsed(
 RVA_COMPGEN(0x0008d410, 0x1e, ??_GCBootyState@@UAEPAXI@Z)
 RVA(0x0008d440, 0x55)
 CBootyState::~CBootyState() {
-    ReleaseResources();
+    Term();
 }
 
 RVA_COMPGEN(0x0008d4e0, 0x1e, ??_GCMultiBootyState@@UAEPAXI@Z)
 RVA(0x0008d510, 0x55)
 CMultiBootyState::~CMultiBootyState() {
-    ReleaseResources();
+    Term();
 }

@@ -16,11 +16,11 @@ public:
 
     void RemoveScheduledCommand(u8 playerIndex, u8 scheduleSlot);
 
-    b32 SetManager(CGruntzMgr* manager);
+    b32 Init(CGruntzMgr* manager);
 
-    void Shutdown();
+    void Term();
 
-    b32 ExecuteScheduledCommands(i32 scheduleSlot);
+    b32 ProcessAllCommands(i32 scheduleSlot);
 
     void RecycleQueuedCommands();
 
@@ -48,7 +48,7 @@ public:
         u8 scheduleSlot
     );
 
-    void EnqueueCommand(b32 isLocalCommand, CGruntzCommand* command);
+    void AddCommand(b32 isLocalCommand, CGruntzCommand* command);
 
     b32 Serialize(CArchiver* stream, SerialMode mode, LogicTypeId typeId, i32 payload);
 
@@ -66,7 +66,7 @@ public:
 
     RVA(0x00085bd0, 0x56)
     ~CCommandMgr() {
-        Shutdown();
+        Term();
     }
 
     CPtrList m_queuedCommands;

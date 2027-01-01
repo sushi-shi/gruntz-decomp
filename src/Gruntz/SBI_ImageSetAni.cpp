@@ -24,9 +24,9 @@ RVA(0x000e7980, 0x109)
 b32 CSBI_ImageSetAni::Init(
     CGruntzStatusBar* owner,
     CWap* world,
-    SbiCommandId cmd,
-    StatusBarTab tab,
-    RECT rc,
+    i32 cmd,
+    i32 tab,
+    CRect rc,
     const char* key,
     i32 frameStart,
     i32 frameEnd,
@@ -34,7 +34,7 @@ b32 CSBI_ImageSetAni::Init(
     b32 looping,
     i32 frameStep
 ) {
-    if (!CStatusBarItem::Setup(owner, world, cmd, tab, rc, key, frameStart)) {
+    if (!CStatusBarItem::Init(owner, world, cmd, tab, rc, key, frameStart)) {
         return false;
     }
     m_redrawFrames = 0;
@@ -77,12 +77,12 @@ b32 CSBI_ImageSetAni::Init(
 }
 
 RVA(0x000e7ae0, 0x8)
-b32 CSBI_ImageSetAni::Refresh(i32) {
+b32 CSBI_ImageSetAni::Update(unsigned long) {
     return true;
 }
 
 RVA(0x000e7b00, 0xe1)
-b32 CSBI_ImageSetAni::Render() {
+b32 CSBI_ImageSetAni::Draw() {
     if (m_redrawFrames > 0) {
         CImage* image = m_frameSet->GetAt(m_frameIndex);
         SetFrame(image);

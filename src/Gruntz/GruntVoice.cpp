@@ -70,12 +70,12 @@ void ButeParseErrorSink(const char* msg) {
 }
 
 RVA(0x00119620, 0xf1)
-i32 DispatchGruntVoiceLogic(CDynamic* owner) {
+i32 GruntVoice(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGruntVoice)
 }
 
 RVA(0x00119760, 0xf1)
-i32 DispatchVoiceTriggerLogic(CDynamic* owner) {
+i32 VoiceTrigger(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CVoiceTrigger)
 }
 
@@ -119,18 +119,17 @@ template<> DATA(0x002514d8)
 CActReg CActRegPool<CGruntVoice>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00119e40, 0x102)
-void CGruntVoice::FireActivation(i32 actionId) {
+void CGruntVoice::ProcessState(u32 actionId) {
     DispatchRegisteredAct(this, actionId);
 }
 
 RVA(0x00119fa0, 0x2ac)
 void RegisterGruntVoiceActions() {
     ACT_NAME_ID(id, "A")
-    CActRegPool<CGruntVoice>::s_table[id] = static_cast<CActHandler>(&CGruntVoice::HideIndicator);
+    CActRegPool<CGruntVoice>::s_table[id] = static_cast<CActHandler>(&CGruntVoice::Idle);
 
     ACT_NAME_ID(id2, "B")
-    CActRegPool<CGruntVoice>::s_table[id2] =
-        static_cast<CActHandler>(&CGruntVoice::UpdateIndicator);
+    CActRegPool<CGruntVoice>::s_table[id2] = static_cast<CActHandler>(&CGruntVoice::Play);
 }
 
 RVA_DYNINIT(0x0011a300, 0xa, CActRegPool<CVoiceTrigger>::s_table)
@@ -141,12 +140,12 @@ template<> DATA(0x00251500)
 CActReg CActRegPool<CVoiceTrigger>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0011a3a0, 0x102)
-void CVoiceTrigger::FireActivation(i32 actionId) {
+void CVoiceTrigger::ProcessState(u32 actionId) {
     DispatchRegisteredAct(this, actionId);
 }
 
 RVA(0x0011a500, 0x18d)
-void CVoiceTrigger::RegisterActs() {
+void CVoiceTrigger::BuildStateMap() {
     ACT_NAME_ID(id, "A")
     CActRegPool<CVoiceTrigger>::s_table[id] =
         static_cast<i32 (CUserLogic::*)()>(&CVoiceTrigger::Tick);
@@ -207,13 +206,13 @@ void CGruntVoice::ResetPlayback() {
 }
 
 RVA(0x0011a8c0, 0xf)
-i32 CGruntVoice::HideIndicator() {
+i32 CGruntVoice::Idle() {
     m_object->Hide();
     return 0;
 }
 
 RVA(0x0011a8e0, 0x198)
-i32 CGruntVoice::UpdateIndicator() {
+i32 CGruntVoice::Play() {
     if (m_stream == NULL || m_playbackTiming.Expired()) {
         m_stream = NULL;
         m_sourceObjectId = 0;

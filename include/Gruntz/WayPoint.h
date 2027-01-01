@@ -10,7 +10,7 @@
 class CWayPoint : public CUserLogic, public CWapX {
 public:
     RVA(0x00010220, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_WAYPOINT;
     }
     RVA(0x00010240, 0x47)

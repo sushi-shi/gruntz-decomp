@@ -19,7 +19,7 @@ public:
     SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
     RVA(0x00012960, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_PROJECTILE;
     }
     CProjectile();
@@ -27,8 +27,8 @@ public:
     CProjectile(CDynamic* owner);
     virtual ~CProjectile() OVERRIDE;
 
-    virtual b32 LaunchProjectile(
-        PickupType weaponType,
+    virtual b32 Init(
+        i32 weaponType,
         i32 sourcePlayerIndex,
         i32 sourceUnitIndex,
         i32 targetPxX,
@@ -37,7 +37,7 @@ public:
         i32 sourcePxY
     );
 
-    virtual void FireActivation(i32 id) OVERRIDE;
+    virtual void ProcessState(u32 id) OVERRIDE;
     static void RegisterType();
 
     i32 AdvanceAnimationAndDeleteWhenComplete();
@@ -45,7 +45,7 @@ public:
     b32 LaunchSound(const char* key);
     void StopSound();
     void SetFlightAnimation(i32 index);
-    virtual void AdvanceMotion() OVERRIDE;
+    virtual void Move() OVERRIDE;
 
     PickupType m_weaponType;
     i32 m_sourcePlayerIndex, m_sourceUnitIndex;

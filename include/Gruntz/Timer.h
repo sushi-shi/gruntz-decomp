@@ -15,9 +15,9 @@ class CVirtPage;
 class CLevelTimer {
 public:
     CLevelTimer();
-    i32 LoadTimerSprite(i32 originX, i32 originY);
-    void Reset();
-    i32 Tick(i32 elapsedMs);
+    i32 Init(i32 originX, i32 originY);
+    void Term();
+    i32 Update(unsigned long elapsedMs);
     i32 Draw(CVirtPage* target, b32 forceVisible);
     void SetTime(i32 minutes, i32 seconds);
     void AddTime(i32 minutes, i32 seconds);

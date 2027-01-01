@@ -29,7 +29,7 @@ class CPathHazard : public CUserLogic, public CWapX {
 public:
     virtual b32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
 
-    virtual void FireActivation(i32 id) OVERRIDE;
+    virtual void ProcessState(u32 id) OVERRIDE;
 
 public:
     CPathHazard();
@@ -37,11 +37,11 @@ public:
     CPathHazard(CDynamic* obj);
 
     RVA(0x00013210, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_PATHHAZARD;
     }
 
-    virtual i32 UpdateMovement();
+    virtual i32 Moving();
     virtual i32 UpdateWaypointPause();
 
     virtual b32 AdvanceWaypoint();
@@ -49,7 +49,7 @@ public:
     virtual b32 StartWaypointMovement();
 
     RVA(0x00013230, 0x8)
-    virtual b32 OnGruntContact(i32 playerIndex, i32 unitIndex) {
+    virtual b32 HandleCollision(i32 playerIndex, i32 unitIndex) {
         return true;
     }
 

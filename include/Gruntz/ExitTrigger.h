@@ -16,16 +16,16 @@ public:
     CExitTrigger(CDynamic* obj);
 
     RVA(0x00010870, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_EXITTRIGGER;
     }
     virtual b32
     SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
 
-    virtual void FireActivation(i32 id) OVERRIDE;
+    virtual void ProcessState(u32 id) OVERRIDE;
     static CActReg m_stateMap;
-    static void RegisterActs();
+    static void BuildStateMap();
     i32 AdvanceAnim();
 
     CWarlord* m_warlordLogic;

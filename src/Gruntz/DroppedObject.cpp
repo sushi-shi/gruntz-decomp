@@ -53,17 +53,17 @@
 #include <string.h>
 
 RVA(0x000c5630, 0xf4)
-i32 DispatchObjectDropperLogic(CDynamic* owner) {
+i32 ObjectDropper(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CObjectDropper)
 }
 
 RVA(0x000c5770, 0xf1)
-i32 DispatchDroppedObjectLogic(CDynamic* owner) {
+i32 DroppedObject(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CDroppedObject)
 }
 
 RVA(0x000c58b0, 0xf1)
-i32 DispatchDroppedObjectShadowLogic(CDynamic* owner) {
+i32 DroppedObjectShadow(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CDroppedObjectShadow)
 }
 
@@ -125,12 +125,12 @@ template<> DATA(0x0024be90)
 CActReg CActRegPool<CObjectDropper>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000c5f80, 0x102)
-void CObjectDropper::FireActivation(i32 id) {
+void CObjectDropper::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
 RVA(0x000c60e0, 0x18d)
-void CObjectDropper::RegisterActs() {
+void CObjectDropper::BuildStateMap() {
     ACT_NAME_ID(id, "A")
     CActRegPool<CObjectDropper>::s_table[id] = static_cast<CActHandler>(&CObjectDropper::Update);
 }
@@ -165,7 +165,7 @@ i32 CObjectDropper::Update() {
             i32 x = target->m_screenX;
             i32 y = target->m_screenY;
             i32 cellFlags =
-                g_gameReg->GetTileGrid()->CellFlagsAt(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX);
+                g_gameReg->GetMapMgr()->CellFlagsAt(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX);
             if ((cellFlags & IDX(CELL_FLAG_SPECIAL)) == 0) {
                 g_gameReg->World()->ChildGroup()->CreateSprite(
                     0,
@@ -292,12 +292,12 @@ template<> DATA(0x0024bed8)
 CActReg CActRegPool<CDroppedObject>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000c6bd0, 0x102)
-void CDroppedObject::FireActivation(i32 id) {
+void CDroppedObject::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
 RVA(0x000c6d30, 0x2ac)
-void CDroppedObject::RegisterActs() {
+void CDroppedObject::BuildStateMap() {
     ACT_NAME_ID(id, "A")
     CActRegPool<CDroppedObject>::s_table[id] = static_cast<CActHandler>(&CDroppedObject::Dropping);
 
@@ -314,7 +314,7 @@ i32 CDroppedObject::Dropping() {
     if (screenY > m_landY) {
         i32 x = m_object->m_screenX;
         i32 cellFlags =
-            g_gameReg->GetTileGrid()->CellFlagsAt(x >> TILE_SHIFT_PX, m_landY >> TILE_SHIFT_PX);
+            g_gameReg->GetMapMgr()->CellFlagsAt(x >> TILE_SHIFT_PX, m_landY >> TILE_SHIFT_PX);
         if ((cellFlags & IDX(CELL_FLAG_WATER | CELL_FLAG_SINK_HAZARD)) == 0) {
             if ((cellFlags & IDX(CELL_FLAG_SPECIAL)) != 0) {
                 if (cellFlags == IDX(CELL_FLAG_REVEALED_POWERUP)) {
@@ -364,7 +364,7 @@ i32 CDroppedObject::Dropping() {
 }
 
 RVA(0x000c7350, 0x39)
-i32 CDroppedObject::AdvanceAnimation() {
+i32 CDroppedObject::Hit() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (m_wwdObject->GetAnimationCursor().IsComplete()) {
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
@@ -417,12 +417,12 @@ template<> DATA(0x0024bf00)
 CActReg CActRegPool<CDroppedObjectShadow>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000c7750, 0x102)
-void CDroppedObjectShadow::FireActivation(i32 id) {
+void CDroppedObjectShadow::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
 RVA(0x000c78b0, 0x18d)
-void CDroppedObjectShadow::RegisterActs() {
+void CDroppedObjectShadow::BuildStateMap() {
     ACT_NAME_ID(id, "A")
     CActRegPool<CDroppedObjectShadow>::s_table[id] =
         static_cast<CActHandler>(&CDroppedObjectShadow::Advance);
@@ -466,5 +466,5 @@ b32 CDroppedObjectShadow::SerializeDispatch(
 
 RVA(0x000c7be0, 0x5)
 i32 CDroppedObject::AdvanceImpactAnimation() {
-    return AdvanceAnimation();
+    return Hit();
 }

@@ -41,12 +41,12 @@
 #include <string.h>
 
 RVA(0x000f2b20, 0x6e1)
-b32 CGrunt::StepScrollGruntBehavior() {
+b32 CGrunt::UpdateScrollz() {
     m_defenderPx = m_lastTilePx;
 
     switch (m_aiState) {
         case AISTATE_SEEK: {
-            CGrunt* enemy = m_triggerMgr->FindNearestEnemy(this);
+            CGrunt* enemy = m_triggerMgr->GetClosestEnemyGrunt(this);
             if (enemy != NULL && m_inCombat == false && m_stamina >= STAMINA_FULL
                 && IsGruntAtSavedScreenPos(enemy)
                 && IsWithinReach(
@@ -54,7 +54,7 @@ b32 CGrunt::StepScrollGruntBehavior() {
                     enemy->GetSpriteObject()->m_screenY
                 )) {
                 if (m_carriedToyType == PICKUP_SCROLL) {
-                    g_gameReg->GetTriggerMgr()->UseToyAt(
+                    g_gameReg->GetTriggerMgr()->UseToy(
                         m_playerIndex,
                         m_unitIndex,
                         enemy->GetSpriteObject()->m_screenX,
@@ -85,9 +85,9 @@ b32 CGrunt::StepScrollGruntBehavior() {
                 if (IsArrivalRerollPending()) {
                     CDynamic* object = m_object;
                     SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
-                    if (static_cast<u32>(destination.m_x) < g_gameReg->GetTileGrid()->GetWidth()
+                    if (static_cast<u32>(destination.m_x) < g_gameReg->GetMapMgr()->GetWidth()
                         && static_cast<u32>(destination.m_y)
-                               < g_gameReg->GetTileGrid()->GetHeight()) {
+                               < g_gameReg->GetMapMgr()->GetHeight()) {
                         MoveToTile(destination.m_x, destination.m_y, 0, m_arrivalFlags, 1, 0);
                     }
                     i32 routeLength = CoordCount();
@@ -104,7 +104,7 @@ b32 CGrunt::StepScrollGruntBehavior() {
 
         case AISTATE_CHASE: {
             CGrunt* target = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
-            CGrunt* nearest = m_triggerMgr->FindNearestEnemy(this);
+            CGrunt* nearest = m_triggerMgr->GetClosestEnemyGrunt(this);
             if (nearest == NULL || nearest == target) {
                 if (target == NULL || target->IsEntranceCommitted() == false
                     || !GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())) {
@@ -117,7 +117,7 @@ b32 CGrunt::StepScrollGruntBehavior() {
                             target->GetSpriteObject()->m_screenY
                         )) {
                         if (m_carriedToyType == PICKUP_SCROLL) {
-                            g_gameReg->GetTriggerMgr()->UseToyAt(
+                            g_gameReg->GetTriggerMgr()->UseToy(
                                 m_playerIndex,
                                 m_unitIndex,
                                 target->GetSpriteObject()->m_screenX,
@@ -153,7 +153,7 @@ b32 CGrunt::StepScrollGruntBehavior() {
                     )
                     && IsGruntAtSavedScreenPos(target)) {
                     if (m_carriedToyType == PICKUP_SCROLL) {
-                        g_gameReg->GetTriggerMgr()->UseToyAt(
+                        g_gameReg->GetTriggerMgr()->UseToy(
                             m_playerIndex,
                             m_unitIndex,
                             target->GetSpriteObject()->m_screenX,

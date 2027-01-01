@@ -39,7 +39,7 @@
                 m_object->m_screenX,                                                               \
                 m_object->m_screenY                                                                \
             )) {                                                                                   \
-            _g->VoiceMgr()->PlayGruntVoiceCue(this, (cue), -1, -1, -1);                            \
+            _g->VoiceMgr()->PlayGruntVoice(this, (cue), -1, -1, -1);                               \
         }                                                                                          \
     } while (0)
 
@@ -63,7 +63,7 @@
                 m_object->m_screenX,                                                               \
                 m_object->m_screenY                                                                \
             )) {                                                                                   \
-            _g->VoiceMgr()->PlayGruntVoiceCue(this, (cue), -1, -1, -1);                            \
+            _g->VoiceMgr()->PlayGruntVoice(this, (cue), -1, -1, -1);                               \
         }                                                                                          \
     } while (0)
 

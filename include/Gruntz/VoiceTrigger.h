@@ -18,11 +18,11 @@ public:
         OVERRIDE{SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)}
 
     RVA(0x00013550, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_VOICETRIGGER;
     }
-    virtual void FireActivation(i32 actionId) OVERRIDE;
-    static void RegisterActs();
+    virtual void ProcessState(u32 actionId) OVERRIDE;
+    static void BuildStateMap();
 
     i32 Tick();
 };

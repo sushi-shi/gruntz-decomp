@@ -409,7 +409,7 @@ b32 CState::OnPaint() {
 }
 
 RVA(0x000face0, 0x17c)
-b32 CState::RestoreGraphics() {
+b32 CState::OnRestore() {
     if (m_world == NULL) {
         return false;
     }

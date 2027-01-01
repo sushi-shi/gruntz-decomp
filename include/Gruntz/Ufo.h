@@ -18,13 +18,13 @@ public:
     virtual b32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
 
     RVA(0x000133b0, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_UFO;
     }
     CUFO() {}
     CUFO(CDynamic* obj);
 
-    virtual i32 UpdateMovement() OVERRIDE;
+    virtual i32 Moving() OVERRIDE;
 };
 
 #endif // GRUNTZ_CUFO_H

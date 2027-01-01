@@ -92,7 +92,7 @@ FS_INSTALL = "DWORD PTR fs:0x0,esp"      # the /GX registration node going live
 # it passes (`lea edx,[esp+0x20]` at slot -0x8), not a dead by-value temp.
 CONTROL = (("grunt", "?IsWithinReach@CGrunt@@QAEHHH@Z", 0x17C, "bt"),
            ("grunt", "?IsInToyUseRange@CGrunt@@QAEHHH@Z", 0x17C, "bt"),
-           ("gruntmgrgrid", "?UseEquippedToolAt@CGruntMgr@@QAEHHHHH@Z", 0x17C, ""))
+           ("gruntmgrgrid", "?UseTool@CGruntMgr@@QAEHHHHH@Z", 0x17C, ""))
 # (unit, symbol, member offset, provenance). The PROVENANCE walker's own known
 # positive: SaveScreenshot reaches its pair through a pointer read from a global,
 # which is the alias fact that keeps the store alive. It is at 100.00%, so both

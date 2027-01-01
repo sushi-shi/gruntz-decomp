@@ -34,18 +34,18 @@ GZ_ENUM_CONST_END(SelectedBarFrame)
 
 // @early-stop
 RVA(0x000ea1f0, 0x1fa)
-b32 CSBI_StatzTabGruntBar::Initialize(
+b32 CSBI_StatzTabGruntBar::Init(
     CGruntzStatusBar* owner,
     CWap* world,
-    SbiCommandId cmd,
-    StatusBarTab tab,
-    RECT rc,
+    i32 cmd,
+    i32 tab,
+    CRect rc,
     const char* key,
     i32 playerIndex,
     i32 unitIndex,
     b32 showSelectionGroup
 ) {
-    if (!CStatusBarItem::Setup(owner, world, cmd, tab, rc, key, playerIndex)) {
+    if (!CStatusBarItem::Init(owner, world, cmd, tab, rc, key, playerIndex)) {
         return false;
     }
     m_redrawFrames = 0;
@@ -96,7 +96,7 @@ b32 CSBI_StatzTabGruntBar::Initialize(
 }
 
 RVA(0x000ea470, 0x24)
-void CSBI_StatzTabGruntBar::Reset() {
+void CSBI_StatzTabGruntBar::Term() {
     m_healthIconImage = NULL;
     m_toolIconImage = NULL;
     m_toyIconImage = NULL;
@@ -111,7 +111,7 @@ void CSBI_StatzTabGruntBar::Reset() {
 }
 
 RVA(0x000ea4b0, 0x1c)
-b32 CSBI_StatzTabGruntBar::Refresh(i32) {
+b32 CSBI_StatzTabGruntBar::Update(unsigned long) {
     if (UpdateIcons()) {
         RequestRedraw();
     }
@@ -119,7 +119,7 @@ b32 CSBI_StatzTabGruntBar::Refresh(i32) {
 }
 
 RVA(0x000ea4e0, 0x172)
-b32 CSBI_StatzTabGruntBar::Render() {
+b32 CSBI_StatzTabGruntBar::Draw() {
     CVirtPage* target = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
     if (m_redrawFrames > 0) {
         m_redrawFrames--;
@@ -253,7 +253,7 @@ b32 CSBI_StatzTabGruntBar::UpdateIcons() {
         }
 
         if (m_groupBackgroundImage != NULL) {
-            groupMarker = triggerMgr->GetUnitSelectionGroupMarker(playerIndex, unitIndex);
+            groupMarker = triggerMgr->GetGroup(playerIndex, unitIndex);
         }
 
         selectionFrameIndex = m_selectionFrameIndex;

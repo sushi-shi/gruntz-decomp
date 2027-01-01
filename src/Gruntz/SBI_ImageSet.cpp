@@ -23,17 +23,17 @@
 #include <Io/FileMem.h>
 
 RVA(0x000e72f0, 0xc4)
-b32 CSBI_ImageSet::SetupImage(
+b32 CSBI_ImageSet::Init(
     CGruntzStatusBar* owner,
     CWap* world,
-    SbiCommandId cmd,
-    StatusBarTab tab,
-    RECT rc,
+    i32 cmd,
+    i32 tab,
+    CRect rc,
     const char* key,
     i32 frameIndex,
-    i32 unused
+    unsigned long unused
 ) {
-    if (!CStatusBarItem::Setup(owner, world, cmd, tab, rc, key, frameIndex)) {
+    if (!CStatusBarItem::Init(owner, world, cmd, tab, rc, key, frameIndex)) {
         return false;
     }
     m_redrawFrames = 0;
@@ -56,18 +56,18 @@ b32 CSBI_ImageSet::SetupImage(
 }
 
 RVA(0x000e7400, 0x9)
-void CSBI_ImageSet::Reset() {
+void CSBI_ImageSet::Term() {
     m_frameSet = NULL;
     SetFrame(NULL);
 }
 
 RVA(0x000e7420, 0x8)
-b32 CSBI_ImageSet::Refresh(i32) {
+b32 CSBI_ImageSet::Update(unsigned long) {
     return true;
 }
 
 RVA(0x000e7440, 0x5e)
-b32 CSBI_ImageSet::Render() {
+b32 CSBI_ImageSet::Draw() {
     if (m_redrawFrames > 0) {
         m_redrawFrames--;
         CImage* image = m_frameSet->GetAt(m_frameIndex);

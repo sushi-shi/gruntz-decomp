@@ -108,7 +108,7 @@
 class CImage;
 
 RVA(0x000db600, 0x8f)
-i32 CPlay::LoadActionTileSprites(i32 force) {
+i32 CPlay::LoadLevelTiles(i32 force) {
     CPlay* self = this;
     if (!self->m_world) {
         return 0;
@@ -156,7 +156,7 @@ i32 CPlay::LoadLevelSounds(i32 force) {
 }
 
 RVA(0x000db750, 0x70)
-i32 CPlay::LoadLevelAnims(i32 force) {
+i32 CPlay::LoadLevelAnis(i32 force) {
     if (m_world == NULL) {
         return 0;
     }
@@ -240,7 +240,7 @@ i32 CPlay::LoadGameSounds(i32 force) {
 }
 
 RVA(0x000db9b0, 0x53)
-i32 CPlay::LoadGameAnims(i32 force) {
+i32 CPlay::LoadGameAnis(i32 force) {
     CPlay* self = this;
     if (!self->m_world) {
         return 0;
@@ -507,8 +507,8 @@ i32 CPlay::ConfigureSoundReplayDelays() {
 }
 
 RVA(0x000dc6d0, 0x2e0)
-i32 CPlay::SetGruntTypeAssetsLoaded(
-    PickupType gruntType,
+i32 CPlay::LoadGrunt(
+    i32 gruntType,
     i32 loadAssets,
     i32 showLoadingText,
     CMulti* multiplayerSession
@@ -641,7 +641,7 @@ i32 CState::SetAssetGroupLoaded(
     i32 result;
     if (loadAssets != 0) {
         if (m_world->GetImageRegistry()->HasWithPrefix("GRUNTZ_" + resourceGroup) == 0) {
-            g_gameReg->VoiceMgr()->PauseAllVoices();
+            g_gameReg->VoiceMgr()->StopAll();
             (static_cast<CGruntMgr*>(g_gameReg->GetTriggerMgr()))->DestroyAllAnims();
             if (showLoadingText != 0) {
                 CString cs;
@@ -705,7 +705,7 @@ done:
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000dd050, 0x24b)
-i32 CPlay::LoadGruntAssetNamespaces(CMulti* multiplayerSession) {
+i32 CPlay::LoadGruntz(CMulti* multiplayerSession) {
     CString s;
     s = "NORMALGRUNT";
     if (!SetAssetGroupLoaded(s, 1, 0, multiplayerSession)) {
@@ -739,16 +739,16 @@ i32 CPlay::LoadGruntAssetNamespaces(CMulti* multiplayerSession) {
 }
 
 RVA(0x000dd340, 0x189)
-i32 CPlay::UnloadGruntAndWarlordAssets(CMulti* multiplayerSession) {
+i32 CPlay::UnloadGruntz(CMulti* multiplayerSession) {
     for (i32 id = IDX(GRUNT_BOOMERANG); id <= IDX(GRUNT_YOYO); id++) {
-        if (!SetGruntTypeAssetsLoaded(static_cast<PickupType>(id), 0, 0, NULL)) {
+        if (!LoadGrunt(static_cast<PickupType>(id), 0, 0, NULL)) {
             return 0;
         }
     }
-    if (!SetGruntTypeAssetsLoaded(GRUNT_HAREKRISHNA, 0, 0, multiplayerSession)) {
+    if (!LoadGrunt(GRUNT_HAREKRISHNA, 0, 0, multiplayerSession)) {
         return 0;
     }
-    if (!SetGruntTypeAssetsLoaded(GRUNT_REAPER, 0, 0, multiplayerSession)) {
+    if (!LoadGrunt(GRUNT_REAPER, 0, 0, multiplayerSession)) {
         return 0;
     }
     CString s("WARLORDZ_NAPOLEAN");
@@ -767,7 +767,7 @@ i32 CPlay::UnloadGruntAndWarlordAssets(CMulti* multiplayerSession) {
 }
 
 RVA(0x000dd540, 0x241)
-i32 CPlay::LoadGruntImageNamespaces(CMulti* multiplayerSession) {
+i32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
     CPlay* self = this;
     if (!self->m_world) {
         return 0;
@@ -855,7 +855,7 @@ i32 CPlay::LoadGruntImageNamespaces(CMulti* multiplayerSession) {
 }
 
 RVA(0x000dd830, 0x1e3)
-i32 CPlay::LoadGruntSoundNamespaces(CMulti* multiplayerSession) {
+i32 CPlay::LoadGruntzSounds(CMulti* multiplayerSession) {
     CPlay* self = this;
     if (!self->m_world) {
         return 0;
@@ -932,7 +932,7 @@ i32 CPlay::LoadGruntSoundNamespaces(CMulti* multiplayerSession) {
 }
 
 RVA(0x000ddaa0, 0x228)
-i32 CPlay::LoadGruntAnimationNamespaces(CMulti* multiplayerSession) {
+i32 CPlay::LoadGruntzAnis(CMulti* multiplayerSession) {
     CPlay* self = this;
     if (!self->m_world) {
         return 0;

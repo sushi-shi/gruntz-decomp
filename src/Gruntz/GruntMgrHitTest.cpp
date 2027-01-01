@@ -20,7 +20,7 @@
         *pCell = *step.Set(x, y);                                                                  \
     }                                                                                              \
     {                                                                                              \
-        i32 cell = g_gameReg->GetTileGrid()->CellFlagsAt(                                          \
+        i32 cell = g_gameReg->GetMapMgr()->CellFlagsAt(                                            \
             pCell->m_x >> TILE_SHIFT_PX,                                                           \
             pCell->m_y >> TILE_SHIFT_PX                                                            \
         );                                                                                         \
@@ -35,7 +35,7 @@
         *pCell = *step.Set(x, y);                                                                  \
     }                                                                                              \
     {                                                                                              \
-        i32 cell = g_gameReg->GetTileGrid()->CellFlagsAt(                                          \
+        i32 cell = g_gameReg->GetMapMgr()->CellFlagsAt(                                            \
             pCell->m_x >> TILE_SHIFT_PX,                                                           \
             pCell->m_y >> TILE_SHIFT_PX                                                            \
         );                                                                                         \
@@ -43,11 +43,11 @@
         if (IsCellPassable(cell, blockedMask, passableMask)) {                                     \
             ySide.Set(lastX, y);                                                                   \
             xSide.Set(x, lastY);                                                                   \
-            sideY = g_gameReg->GetTileGrid()->CellFlagsAt(                                         \
+            sideY = g_gameReg->GetMapMgr()->CellFlagsAt(                                           \
                 ySide.m_x >> TILE_SHIFT_PX,                                                        \
                 ySide.m_y >> TILE_SHIFT_PX                                                         \
             );                                                                                     \
-            i32 sideX = g_gameReg->GetTileGrid()->CellFlagsAt(                                     \
+            i32 sideX = g_gameReg->GetMapMgr()->CellFlagsAt(                                       \
                 xSide.m_x >> TILE_SHIFT_PX,                                                        \
                 xSide.m_y >> TILE_SHIFT_PX                                                         \
             );                                                                                     \
@@ -63,7 +63,7 @@
         *pCell = *step.Set(x, y);                                                                  \
     }                                                                                              \
     {                                                                                              \
-        i32 cell = g_gameReg->GetTileGrid()->CellFlagsAt(                                          \
+        i32 cell = g_gameReg->GetMapMgr()->CellFlagsAt(                                            \
             pCell->m_x >> TILE_SHIFT_PX,                                                           \
             pCell->m_y >> TILE_SHIFT_PX                                                            \
         );                                                                                         \
@@ -71,11 +71,11 @@
         if (IsCellPassable(cell, blockedMask, passableMask)) {                                     \
             Coord sideYStep = *ySide.Set(lastX, y);                                                \
             Coord sideXStep = *xSide.Set(x, lastY);                                                \
-            sideY = g_gameReg->GetTileGrid()->CellFlagsAt(                                         \
+            sideY = g_gameReg->GetMapMgr()->CellFlagsAt(                                           \
                 sideYStep.m_x >> TILE_SHIFT_PX,                                                    \
                 sideYStep.m_y >> TILE_SHIFT_PX                                                     \
             );                                                                                     \
-            i32 sideX = g_gameReg->GetTileGrid()->CellFlagsAt(                                     \
+            i32 sideX = g_gameReg->GetMapMgr()->CellFlagsAt(                                       \
                 sideXStep.m_x >> TILE_SHIFT_PX,                                                    \
                 sideXStep.m_y >> TILE_SHIFT_PX                                                     \
             );                                                                                     \
@@ -308,7 +308,7 @@ GruntDirectionCell __stdcall FindDetourStep(
                         *northEastGoalNorthWestStep.Set(lastX - TILE_SIZE_PX, lastY - TILE_SIZE_PX);
                 }
                 {
-                    i32 cell = g_gameReg->GetTileGrid()->CellFlagsAt(
+                    i32 cell = g_gameReg->GetMapMgr()->CellFlagsAt(
                         pCell->m_x >> TILE_SHIFT_PX,
                         pCell->m_y >> TILE_SHIFT_PX
                     );
@@ -316,7 +316,7 @@ GruntDirectionCell __stdcall FindDetourStep(
                     if (IsCellPassable(cell, blockedMask, passableMask)) {
                         northEastGoalNorthWestNorthSide.Set(lastX, (lastY - TILE_SIZE_PX));
                         northEastGoalNorthWestWestSide.Set((lastX - TILE_SIZE_PX), lastY);
-                        sideY = g_gameReg->GetTileGrid()->CellFlagsAt(
+                        sideY = g_gameReg->GetMapMgr()->CellFlagsAt(
                             northEastGoalNorthWestNorthSide.m_x >> TILE_SHIFT_PX,
                             northEastGoalNorthWestNorthSide.m_y >> TILE_SHIFT_PX
                         );
@@ -344,11 +344,11 @@ GruntDirectionCell __stdcall FindDetourStep(
                     if (IsCellPassable(cell, blockedMask, passableMask)) {
                         northEastGoalNorthEastNorthSide.Set(lastX, (lastY - TILE_SIZE_PX));
                         northEastGoalNorthEastEastSide.Set((lastX + TILE_SIZE_PX), lastY);
-                        sideY = g_gameReg->GetTileGrid()->CellFlagsAt(
+                        sideY = g_gameReg->GetMapMgr()->CellFlagsAt(
                             northEastGoalNorthEastNorthSide.m_x >> TILE_SHIFT_PX,
                             northEastGoalNorthEastNorthSide.m_y >> TILE_SHIFT_PX
                         );
-                        i32 sideX = g_gameReg->GetTileGrid()->CellFlagsAt(
+                        i32 sideX = g_gameReg->GetMapMgr()->CellFlagsAt(
                             northEastGoalNorthEastEastSide.m_x >> TILE_SHIFT_PX,
                             northEastGoalNorthEastEastSide.m_y >> TILE_SHIFT_PX
                         );
@@ -597,7 +597,7 @@ GruntDirectionCell __stdcall FindDetourStep(
                         *westSouthGoalSouthWestStep.Set(lastX - TILE_SIZE_PX, lastY + TILE_SIZE_PX);
                 }
                 {
-                    i32 cell = g_gameReg->GetTileGrid()->CellFlagsAt(
+                    i32 cell = g_gameReg->GetMapMgr()->CellFlagsAt(
                         pCell->m_x >> TILE_SHIFT_PX,
                         pCell->m_y >> TILE_SHIFT_PX
                     );
@@ -605,7 +605,7 @@ GruntDirectionCell __stdcall FindDetourStep(
                     if (IsCellPassable(cell, blockedMask, passableMask)) {
                         westSouthGoalSouthWestSouthSide.Set(lastX, (lastY + TILE_SIZE_PX));
                         westSouthGoalSouthWestWestSide.Set((lastX - TILE_SIZE_PX), lastY);
-                        sideY = g_gameReg->GetTileGrid()->CellFlagsAt(
+                        sideY = g_gameReg->GetMapMgr()->CellFlagsAt(
                             westSouthGoalSouthWestSouthSide.m_x >> TILE_SHIFT_PX,
                             westSouthGoalSouthWestSouthSide.m_y >> TILE_SHIFT_PX
                         );
@@ -768,7 +768,7 @@ GruntDirectionCell __stdcall FindDetourStep(
                     );
                 }
                 {
-                    i32 cell = g_gameReg->GetTileGrid()->CellFlagsAt(
+                    i32 cell = g_gameReg->GetMapMgr()->CellFlagsAt(
                         pCell->m_x >> TILE_SHIFT_PX,
                         pCell->m_y >> TILE_SHIFT_PX
                     );
@@ -786,7 +786,7 @@ GruntDirectionCell __stdcall FindDetourStep(
                             sideYStep->m_x >> TILE_SHIFT_PX,
                             sideYStep->m_y >> TILE_SHIFT_PX
                         );
-                        i32 sideX = g_gameReg->GetTileGrid()->CellFlagsAt(
+                        i32 sideX = g_gameReg->GetMapMgr()->CellFlagsAt(
                             sideXStep->m_x >> TILE_SHIFT_PX,
                             sideXStep->m_y >> TILE_SHIFT_PX
                         );
@@ -1110,7 +1110,7 @@ CGrunt* CGruntMgr::FindGruntAtPoint(
 ) {
     i32 tileX = worldX >> TILE_SHIFT_PX;
     i32 tileY = worldY >> TILE_SHIFT_PX;
-    CGruntzMapMgr* tileGrid = g_gameReg->GetTileGrid();
+    CGruntzMapMgr* tileGrid = g_gameReg->GetMapMgr();
     i32 packedIdentity = tileGrid->OccupantAt(tileX, tileY);
     if (packedIdentity == -1) {
         return NULL;
@@ -1180,14 +1180,13 @@ CGrunt* CGruntMgr::FindGruntInArea(
             i32 y = trow - tileExtents->top - 1;
             i32 yEnd = tileExtents->bottom + trow + 1;
             for (; static_cast<u32>(y) <= static_cast<u32>(yEnd); y++) {
-                if (static_cast<u32>(x) >= static_cast<u32>(g_gameReg->GetTileGrid()->GetWidth())) {
+                if (static_cast<u32>(x) >= static_cast<u32>(g_gameReg->GetMapMgr()->GetWidth())) {
                     continue;
                 }
-                if (static_cast<u32>(y)
-                    >= static_cast<u32>(g_gameReg->GetTileGrid()->GetHeight())) {
+                if (static_cast<u32>(y) >= static_cast<u32>(g_gameReg->GetMapMgr()->GetHeight())) {
                     continue;
                 }
-                i32 val = g_gameReg->GetTileGrid()->OccupantAt(x, y);
+                i32 val = g_gameReg->GetMapMgr()->OccupantAt(x, y);
                 if (val == -1) {
                     continue;
                 }

@@ -43,7 +43,7 @@
 #include <string.h>
 
 RVA(0x000ee800, 0x971)
-b32 CGrunt::StepDefenderBehavior() {
+b32 CGrunt::UpdateDefender() {
     Coord postTile = m_defenderPx;
     ScreenTile(&postTile);
 
@@ -122,13 +122,13 @@ b32 CGrunt::StepDefenderBehavior() {
             }
 
             if (reachArea.PtInRect(CPoint(enemyTile.m_x, enemyTile.m_y)) && m_defenderRadius > 1) {
-                RECT searchBounds = g_gameReg->GetTileGrid()->GetSearchBounds();
+                RECT searchBounds = g_gameReg->GetMapMgr()->GetSearchBounds();
                 CDWordArray savedFlags;
                 for (i32 saveY = searchBounds.top; saveY < searchBounds.bottom + 1; saveY++) {
                     for (i32 saveX = searchBounds.left; saveX < searchBounds.right + 1; saveX++) {
-                        if (static_cast<u32>(saveX) < g_gameReg->GetTileGrid()->GetWidth()
-                            && static_cast<u32>(saveY) < g_gameReg->GetTileGrid()->GetHeight()) {
-                            savedFlags.Add(g_gameReg->GetTileGrid()->CellFlagsAt(saveX, saveY));
+                        if (static_cast<u32>(saveX) < g_gameReg->GetMapMgr()->GetWidth()
+                            && static_cast<u32>(saveY) < g_gameReg->GetMapMgr()->GetHeight()) {
+                            savedFlags.Add(g_gameReg->GetMapMgr()->CellFlagsAt(saveX, saveY));
                         }
                     }
                 }
@@ -138,32 +138,31 @@ b32 CGrunt::StepDefenderBehavior() {
                 for (i32 x = postX - m_defenderRadius; x < postX + m_defenderRadius + 1; x++) {
                     i32 top = postY - m_defenderRadius;
                     i32 bottom = postY + m_defenderRadius;
-                    if (static_cast<u32>(x) < g_gameReg->GetTileGrid()->GetWidth()
-                        && static_cast<u32>(top) < g_gameReg->GetTileGrid()->GetHeight()
+                    if (static_cast<u32>(x) < g_gameReg->GetMapMgr()->GetWidth()
+                        && static_cast<u32>(top) < g_gameReg->GetMapMgr()->GetHeight()
                         && (x != enemyTile.m_x || top != enemyTile.m_y)) {
-                        g_gameReg->GetTileGrid()->CellFlagsAtUnchecked(x, top) =
-                            IDX(CELL_FLAG_SOLID);
+                        g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(x, top) = IDX(CELL_FLAG_SOLID);
                     }
-                    if (static_cast<u32>(x) < g_gameReg->GetTileGrid()->GetWidth()
-                        && static_cast<u32>(bottom) < g_gameReg->GetTileGrid()->GetHeight()
+                    if (static_cast<u32>(x) < g_gameReg->GetMapMgr()->GetWidth()
+                        && static_cast<u32>(bottom) < g_gameReg->GetMapMgr()->GetHeight()
                         && (x != enemyTile.m_x || bottom != enemyTile.m_y)) {
-                        g_gameReg->GetTileGrid()->CellFlagsAtUnchecked(x, bottom) =
+                        g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(x, bottom) =
                             IDX(CELL_FLAG_SOLID);
                     }
                 }
                 for (i32 y = postY - m_defenderRadius; y < postY + m_defenderRadius + 1; y++) {
                     i32 left = postX - m_defenderRadius;
                     i32 right = postX + m_defenderRadius;
-                    if (static_cast<u32>(left) < g_gameReg->GetTileGrid()->GetWidth()
-                        && static_cast<u32>(y) < g_gameReg->GetTileGrid()->GetHeight()
+                    if (static_cast<u32>(left) < g_gameReg->GetMapMgr()->GetWidth()
+                        && static_cast<u32>(y) < g_gameReg->GetMapMgr()->GetHeight()
                         && (left != enemyTile.m_x || y != enemyTile.m_y)) {
-                        g_gameReg->GetTileGrid()->CellFlagsAtUnchecked(left, y) =
+                        g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(left, y) =
                             IDX(CELL_FLAG_SOLID);
                     }
-                    if (static_cast<u32>(right) < g_gameReg->GetTileGrid()->GetWidth()
-                        && static_cast<u32>(y) < g_gameReg->GetTileGrid()->GetHeight()
+                    if (static_cast<u32>(right) < g_gameReg->GetMapMgr()->GetWidth()
+                        && static_cast<u32>(y) < g_gameReg->GetMapMgr()->GetHeight()
                         && (right != enemyTile.m_x || y != enemyTile.m_y)) {
-                        g_gameReg->GetTileGrid()->CellFlagsAtUnchecked(right, y) =
+                        g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(right, y) =
                             IDX(CELL_FLAG_SOLID);
                     }
                 }
@@ -175,9 +174,9 @@ b32 CGrunt::StepDefenderBehavior() {
                      restoreY++) {
                     for (i32 restoreX = searchBounds.left; restoreX < searchBounds.right + 1;
                          restoreX++) {
-                        if (static_cast<u32>(restoreX) < g_gameReg->GetTileGrid()->GetWidth()
-                            && static_cast<u32>(restoreY) < g_gameReg->GetTileGrid()->GetHeight()) {
-                            g_gameReg->GetTileGrid()->CellFlagsAtUnchecked(restoreX, restoreY) =
+                        if (static_cast<u32>(restoreX) < g_gameReg->GetMapMgr()->GetWidth()
+                            && static_cast<u32>(restoreY) < g_gameReg->GetMapMgr()->GetHeight()) {
+                            g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(restoreX, restoreY) =
                                 savedFlags.GetAt(saved++);
                         }
                     }
@@ -241,6 +240,6 @@ b32 CGrunt::StepDefenderBehavior() {
         }
     }
 
-    g_gameReg->GetTileGrid()->Clip(NULL);
+    g_gameReg->GetMapMgr()->Clip(NULL);
     return true;
 }

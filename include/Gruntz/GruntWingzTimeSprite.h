@@ -13,11 +13,12 @@ public:
     CGruntWingzTimeSprite(CDynamic* obj);
 
     RVA(0x000121a0, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_GRUNTWINGZTIMESPRITE;
     }
 
-    virtual i32 GetDisplayedValue(CGrunt* grunt) OVERRIDE;
+protected:
+    virtual i32 GetValue(CGrunt* grunt) OVERRIDE;
 };
 
 #endif // GRUNTZ_CGRUNTWINGZTIMESPRITE_H

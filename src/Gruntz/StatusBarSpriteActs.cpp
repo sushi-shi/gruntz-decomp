@@ -19,7 +19,7 @@
 #include <stddef.h>
 
 RVA(0x0010c0f0, 0xf1)
-i32 DispatchStatusBarSpriteLogic(CDynamic* owner) {
+i32 StatusBarSprite(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CStatusBarSprite)
 }
 
@@ -40,12 +40,12 @@ template<> DATA(0x0024e670)
 CActReg CActRegPool<CStatusBarSprite>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0010c4b0, 0x102)
-void CStatusBarSprite::FireActivation(i32 id) {
+void CStatusBarSprite::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
 RVA(0x0010c610, 0x18d)
-void CStatusBarSprite::RegisterActs() {
+void CStatusBarSprite::BuildStateMap() {
     ACT_NAME_ID(id, "A")
     (CActRegPool<CStatusBarSprite>::s_table[id]) =
         static_cast<i32 (CUserLogic::*)()>(&CStatusBarSprite::AdvanceAnim);

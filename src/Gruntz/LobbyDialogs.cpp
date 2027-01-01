@@ -341,7 +341,7 @@ void Multi_Dlg_OnSend(HWND hDlg, CMulti* multi) {
         if (edit) {
             if (GetWindowTextA(edit, text, 100) > 0) {
                 g_currentMulti
-                    ->BroadcastChatLine(text, true, true, GetDlgItem(hDlg, IDC_NETCHAT_LOG));
+                    ->SendChatMessage(text, true, true, GetDlgItem(hDlg, IDC_NETCHAT_LOG));
                 SetWindowTextA(edit, "");
             }
         }

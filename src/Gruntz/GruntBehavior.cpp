@@ -135,7 +135,7 @@ RVA_DYNINIT(0x0005baa0, 0x5, s_gruntDirCenter)
 RVA_DYNINIT(0x0005bac0, 0x1a, s_gruntDirCenter)
 
 RVA(0x0005baf0, 0xf4)
-i32 DispatchGruntLogic(CDynamic* owner) {
+i32 Grunt(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGrunt)
 }
 
@@ -147,36 +147,36 @@ template<> DATA(0x00244af0)
 CActReg CActRegPool<CGrunt>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0005bcd0, 0x102)
-void CGrunt::FireActivation(i32 id) {
+void CGrunt::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
 RVA(0x0005be30, 0x9e5)
 void RegisterGruntActions() {
     CActReg& registry = CActRegPool<CGrunt>::s_table;
-    REGISTER_ACT(registry, "A", &CGrunt::UpdateIdleAnimation);
-    REGISTER_ACT(registry, "B", &CGrunt::UpdateExitAnimation);
-    REGISTER_ACT(registry, "C", &CGrunt::UpdateDeathAnimation);
-    REGISTER_ACT(registry, "D", &CGrunt::UpdateWalkAnimation);
-    REGISTER_ACT(registry, "E", &CGrunt::UpdateAttackIdleAnimation);
-    REGISTER_ACT(registry, "F", &CGrunt::StepAttackAction);
-    REGISTER_ACT(registry, "G", &CGrunt::UpdateToyUseAnimation);
-    REGISTER_ACT(registry, "H", &CGrunt::FinishStruckAnimation);
-    REGISTER_ACT(registry, "I", &CGrunt::UpdateToolUseAnimation);
+    REGISTER_ACT(registry, "A", &CGrunt::Idle);
+    REGISTER_ACT(registry, "B", &CGrunt::Exit);
+    REGISTER_ACT(registry, "C", &CGrunt::Death);
+    REGISTER_ACT(registry, "D", &CGrunt::Moving);
+    REGISTER_ACT(registry, "E", &CGrunt::AttackIdle);
+    REGISTER_ACT(registry, "F", &CGrunt::Attack2);
+    REGISTER_ACT(registry, "G", &CGrunt::UsingToy);
+    REGISTER_ACT(registry, "H", &CGrunt::Struck);
+    REGISTER_ACT(registry, "I", &CGrunt::UsingItem);
     REGISTER_ACT(registry, "J", &CGrunt::UpdatePickupAnimation);
-    REGISTER_ACT(registry, "K", &CGrunt::UpdateEntranceAnimation);
-    REGISTER_ACT(registry, "L", &CGrunt::UpdateVehicleUseAnimation);
-    REGISTER_ACT(registry, "M", &CGrunt::UpdateBombRunAnimation);
+    REGISTER_ACT(registry, "K", &CGrunt::Enter);
+    REGISTER_ACT(registry, "L", &CGrunt::MovingToy);
+    REGISTER_ACT(registry, "M", &CGrunt::UsingBomb);
     REGISTER_ACT(registry, "N", &CGrunt::FinishToobMoveAnimation);
-    REGISTER_ACT(registry, "O", &CGrunt::FinishKnockbackAnimation);
-    REGISTER_ACT(registry, "P", &CGrunt::UpdateScrollUseAnimation);
-    REGISTER_ACT(registry, "Q", &CGrunt::UpdateFreezeAnimation);
-    REGISTER_ACT(registry, "R", &CGrunt::UpdateDecayFade);
-    REGISTER_ACT(registry, "S", &CGrunt::UpdateMovingDeathAnimation);
+    REGISTER_ACT(registry, "O", &CGrunt::MovingStruck);
+    REGISTER_ACT(registry, "P", &CGrunt::UsingScroll);
+    REGISTER_ACT(registry, "Q", &CGrunt::Freeze);
+    REGISTER_ACT(registry, "R", &CGrunt::Decay);
+    REGISTER_ACT(registry, "S", &CGrunt::MovingDeath);
 }
 
 RVA(0x0005caa0, 0x5e4)
-void CGrunt::Activate() {
+void CGrunt::Create() {
     double diagonal = sqrt(2.0);
     double unit = 1.0 / diagonal;
 
@@ -268,7 +268,7 @@ static inline CDynamic* FindRegisteredObject(CDynamicMgr* group, i32 objectId) {
 }
 
 static inline void ClipGruntSearch(const RECT* bounds) {
-    g_gameReg->GetTileGrid()->Clip(bounds);
+    g_gameReg->GetMapMgr()->Clip(bounds);
 }
 
 RVA(0x0005d210, 0x1554)
@@ -315,14 +315,14 @@ void CGrunt::StepBehavior(char*) {
 
     if (IsGruntAtSavedScreenPos(this)) {
         CGruntzMgr* reg = g_gameReg;
-        CMapMgr* grid = reg->GetTileGrid();
+        CMapMgr* grid = reg->GetMapMgr();
         i32 tileX = m_lastTilePx.m_x >> TILE_SHIFT_PX;
         i32 tileY = m_lastTilePx.m_y >> TILE_SHIFT_PX;
         i32 objectId = grid->ObjectIdAt(tileX, tileY);
         if (objectId != 0) {
             CDynamic* object = FindRegisteredObject(reg->World()->ChildGroup(), objectId);
             if (object == NULL) {
-                g_gameReg->GetTileGrid()->SetObjectIdAt(tileX, tileY, 0);
+                g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
             } else {
                 CInGameIcon* icon =
                     static_cast<CInGameIcon*>(object->GetLogicRecord()->UserLogic());
@@ -340,7 +340,7 @@ void CGrunt::StepBehavior(char*) {
         }
 
         reg = g_gameReg;
-        i32 flags = reg->GetTileGrid()->CellFlagsAt(tileX, tileY);
+        i32 flags = reg->GetMapMgr()->CellFlagsAt(tileX, tileY);
         if (flags & 0x100000) {
             reg->GetPlayer(0)
                 .GetBattlezAiController()
@@ -365,27 +365,24 @@ void CGrunt::StepBehavior(char*) {
                     CELL_FLAG_SPECIAL | CELL_FLAG_WATER | CELL_FLAG_SPIKES | CELL_FLAG_SINK_HAZARD
                 )) {
                 if (m_wingzEnabled == false) {
-                    SetWingzEnabled(true);
+                    SetWingz(true);
                     return;
                 }
             } else if (m_wingzEnabled != false) {
-                SetWingzEnabled(false);
+                SetWingz(false);
                 return;
             }
         } else if (hasToob != false) {
             if (flags & IDX(CELL_FLAG_WATER)) {
                 if (m_toobWaterMode == false) {
-                    StartToolUseAnimation(
+                    SetUsingItem(
                         m_lastTilePx.m_x >> TILE_SHIFT_PX,
                         m_lastTilePx.m_y >> TILE_SHIFT_PX
                     );
                     return;
                 }
             } else if (m_toobWaterMode != false) {
-                StartToolUseAnimation(
-                    m_lastTilePx.m_x >> TILE_SHIFT_PX,
-                    m_lastTilePx.m_y >> TILE_SHIFT_PX
-                );
+                SetUsingItem(m_lastTilePx.m_x >> TILE_SHIFT_PX, m_lastTilePx.m_y >> TILE_SHIFT_PX);
                 return;
             }
         }
@@ -414,7 +411,7 @@ void CGrunt::StepBehavior(char*) {
                     lethal = false;
                     break;
                 default: {
-                    i32 tileId = g_gameReg->GetTileGrid()->TileIdAt(hazardTileX, hazardTileY);
+                    i32 tileId = g_gameReg->GetMapMgr()->TileIdAt(hazardTileX, hazardTileY);
                     if (tileId == s_tileInvisible) {
                         hazard = g_areaPitDeath;
                     } else {
@@ -433,7 +430,7 @@ void CGrunt::StepBehavior(char*) {
                     break;
             }
             if (lethal != false) {
-                m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, hazard, -1);
+                m_triggerMgr->RemoveGrunt(m_playerIndex, m_unitIndex, hazard, -1);
                 return;
             }
         }
@@ -442,7 +439,7 @@ void CGrunt::StepBehavior(char*) {
             PickupType tool = m_activePickupType;
             if (ResolveEquippedToolType(tool) != PICKUP_GRAVITYBOOTZ) {
                 if (tool == PICKUP_SPRING || tool == PICKUP_TOOB) {
-                    LoseMovementTool();
+                    LoseItem();
                 }
                 if (m_wingzEnabled == false && m_powerupType != GRUNT_INVULNERABLE
                     && (m_activePickupType != PICKUP_BOMB || IsNotAnimationAct("M"))
@@ -459,7 +456,7 @@ void CGrunt::StepBehavior(char*) {
                     m_health = health;
                     if (health <= 0) {
                         ConsiderArrival(true);
-                        m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
+                        m_triggerMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
                         return;
                     }
                     PLAY_VOICE_IN_VIEW(VOICE_DAMAGETILE);
@@ -469,7 +466,7 @@ void CGrunt::StepBehavior(char*) {
         } else if (flags & 0x2000000) {
             if (m_activePickupType == PICKUP_TOOB) {
                 if (IsNotAnimationAct("N")) {
-                    LoseMovementTool();
+                    LoseItem();
                 }
             }
         }
@@ -506,52 +503,52 @@ void CGrunt::StepBehavior(char*) {
                     if (!IsHoldPending()) {
                         switch (m_aiType) {
                             case AI_DUMBCHASER:
-                                StepDumbChaserBehavior();
+                                UpdateDumbChaser();
                                 break;
                             case AI_SMARTCHASER:
-                                StepSmartChaserBehavior();
+                                UpdateSmartChaser();
                                 break;
                             case AI_HITANDRUNNER:
                                 StepHitAndRunnerBehavior();
                                 break;
                             case AI_DEFENDER:
-                                StepDefenderBehavior();
+                                UpdateDefender();
                                 break;
                             case AI_POSTGUARD:
-                                StepPostGuardBehavior();
+                                UpdatePostGuard();
                                 break;
                             case AI_OBJECTGUARD:
-                                StepObjectGuardBehavior();
+                                UpdateObjectGuard();
                                 break;
                             case AI_BOMBER:
-                                StepBomberBehavior();
+                                UpdateBombz();
                                 break;
                             case AI_BRICKLAYER:
-                                StepBrickLayerBehavior();
+                                UpdateBrickz();
                                 break;
                             case AI_GOOSUCKER:
-                                StepGooSuckerBehavior();
+                                UpdateGooberz();
                                 break;
                             case AI_DIGGER:
-                                StepDiggerBehavior();
+                                UpdateShovelz();
                                 break;
                             case AI_GAUNTLETZGRUNT:
-                                StepGauntletGruntBehavior();
+                                UpdateGauntletz();
                                 break;
                             case AI_TIMEBOMBER:
-                                StepTimeBomberBehavior();
+                                UpdateTimeBombz();
                                 break;
                             case AI_TOOLTHIEF:
-                                StepToolThiefBehavior();
+                                UpdateToolThief();
                                 break;
                             case AI_TOYER:
                                 StepToyerBehavior();
                                 break;
                             case AI_MAGICWANDGRUNT:
-                                StepMagicWandGruntBehavior();
+                                UpdateWandz();
                                 break;
                             case AI_SCROLLGRUNT:
-                                StepScrollGruntBehavior();
+                                UpdateScrollz();
                                 break;
                         }
                     }
@@ -590,8 +587,8 @@ void CGrunt::StepBehavior(char*) {
         if (m_wingzTiming.Remaining() == 0) {
             ConsiderArrival(true);
             m_wingzTime = 0;
-            SetWingzEnabled(false);
-            LoseMovementTool();
+            SetWingz(false);
+            LoseItem();
         }
     }
 
@@ -619,7 +616,7 @@ void CGrunt::StepBehavior(char*) {
             m_health = health;
             if (health <= 0) {
                 ConsiderArrival(true);
-                m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
+                m_triggerMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
                 return;
             }
             m_powerupTiming.Start(g_buteMgr.GetDword("Powerupz", "ConversionTime", 500));
@@ -675,7 +672,7 @@ void CGrunt::StepBehavior(char*) {
                         HIDE_AND_CLEAR_GRUNT_SPRITE(m_powerupSprite)
                         PickupType savedTool = m_savedToolType;
                         m_activePickupType = PICKUP_INVALID;
-                        ApplyPickup(savedTool, true, 0, false);
+                        GiveItem(savedTool, true, 0, false);
                         break;
                     }
                 }
@@ -694,19 +691,15 @@ void CGrunt::StepBehavior(char*) {
                             break;
                     }
                 }
-                BuildImageSetNames(toyMode, mobileToy);
-                LoadAnimationSet(toyMode, mobileToy);
+                SetImages(toyMode, mobileToy);
+                SetAnis(toyMode, mobileToy);
             }
         }
     }
 
     if (m_pendingTrigger != false && GetStamina() >= STAMINA_FULL) {
-        m_triggerMgr->UseEquippedToolAt(
-            m_playerIndex,
-            m_unitIndex,
-            m_pendingTriggerPx.m_x,
-            m_pendingTriggerPx.m_y
-        );
+        m_triggerMgr
+            ->UseTool(m_playerIndex, m_unitIndex, m_pendingTriggerPx.m_x, m_pendingTriggerPx.m_y);
         m_pendingTrigger = false;
     }
 }
@@ -749,7 +742,7 @@ static inline i32 OppositeGridIndex(i32 index) {
 RVA(0x0005ecd0, 0x4f3)
 void CGrunt::FinalizeStep(char* name) {
     CUserLogic::FinalizeStep(name);
-    AdvanceMotion();
+    Move();
     if (m_vehicleLoopSound != NULL) {
         if (IsNotAnimationAct("L") && IsNotAnimationAct("G")) {
             StopVehicleLoopSound();
@@ -799,12 +792,12 @@ void CGrunt::FinalizeStep(char* name) {
 }
 
 RVA(0x0005f310, 0xb5e)
-void CGrunt::AdvanceMotion() {
+void CGrunt::Move() {
     if (m_aiType != AI_BATTLEZ_PATH) {
         if (IsAnimationAct("A") && !CoordsEmpty()) {
             Coord nextPathTile = *GetHeadCoord();
             i32 nextCellFlags =
-                g_gameReg->GetTileGrid()->CellFlagsAtUnchecked(nextPathTile.m_x, nextPathTile.m_y);
+                g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(nextPathTile.m_x, nextPathTile.m_y);
             if (!(nextCellFlags & BRICKZ_CELL_OCCUPIED)
                 && CanEnterCell(nextCellFlags, m_arrivalFlags, m_passableMask)) {
                 Coord destinationTile = *GetTailCoord();
@@ -815,7 +808,7 @@ void CGrunt::AdvanceMotion() {
                     destinationTile.m_y
                 )
                 m_coordRetryCount = 0;
-                StartWalkAnimation();
+                SetMoving();
             } else if (static_cast<u32>(m_coordRetryCount) <= 5) {
                 if (PathScan() != 0) {
                     Coord reroutedDestinationTile = *GetTailCoord();
@@ -827,13 +820,13 @@ void CGrunt::AdvanceMotion() {
                     )
                     if (!CoordsEmpty()) {
                         Coord* reroutedNextTile = GetHeadCoord();
-                        i32 reroutedCellFlags = g_gameReg->GetTileGrid()->CellFlagsAtUnchecked(
+                        i32 reroutedCellFlags = g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(
                             reroutedNextTile->m_x,
                             reroutedNextTile->m_y
                         );
                         if (!(reroutedCellFlags & BRICKZ_CELL_OCCUPIED)) {
                             m_coordRetryCount = 0;
-                            StartWalkAnimation();
+                            SetMoving();
                         }
                     }
                 } else {
@@ -899,17 +892,14 @@ void CGrunt::AdvanceMotion() {
                                 targetPxX = m_arrivalTargetPx.m_x;
                                 targetPxY = m_arrivalTargetPx.m_y;
                             }
-                            result = m_triggerMgr->UseEquippedToolAt(
-                                m_playerIndex,
-                                m_unitIndex,
-                                targetPxX,
-                                targetPxY
-                            );
+                            result =
+                                m_triggerMgr
+                                    ->UseTool(m_playerIndex, m_unitIndex, targetPxX, targetPxY);
                         } else {
                             result = 0;
                         }
                     } else {
-                        result = m_triggerMgr->UseEquippedToolAt(
+                        result = m_triggerMgr->UseTool(
                             m_playerIndex,
                             m_unitIndex,
                             m_arrivalTargetPx.m_x,
@@ -953,14 +943,13 @@ void CGrunt::AdvanceMotion() {
                                 targetPxX = m_arrivalTargetPx.m_x;
                                 targetPxY = m_arrivalTargetPx.m_y;
                             }
-                            result =
-                                m_triggerMgr
-                                    ->UseToyAt(m_playerIndex, m_unitIndex, targetPxX, targetPxY);
+                            result = m_triggerMgr
+                                         ->UseToy(m_playerIndex, m_unitIndex, targetPxX, targetPxY);
                         } else {
                             result = 0;
                         }
                     } else {
-                        result = m_triggerMgr->UseToyAt(
+                        result = m_triggerMgr->UseToy(
                             m_playerIndex,
                             m_unitIndex,
                             m_arrivalTargetPx.m_x,
@@ -990,7 +979,7 @@ void CGrunt::AdvanceMotion() {
         }
         if (IsAnimationAct("M")) {
             if (ClaimSwitchTile() == 0) {
-                m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
+                m_triggerMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
             }
             return;
         }
@@ -1010,7 +999,7 @@ void CGrunt::AdvanceMotion() {
 }
 
 RVA(0x00060150, 0xdd0)
-i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
+i32 CGrunt::SetDeath(i32 deathType, i32 killerPlayerIndex) {
     if (m_deathAnimStarted != false) {
         return 0;
     }
@@ -1034,7 +1023,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
     if (m_inCombat != false && m_attackQueued == false) {
         RESET_GRUNT_COMBAT_STATE(this)
     }
-    m_triggerMgr->RemoveUnitFromSelection(m_playerIndex, m_unitIndex, true);
+    m_triggerMgr->DeselectGrunt(m_playerIndex, m_unitIndex, true);
 
     SET_ANIMATION_ACT("C");
 
@@ -1077,7 +1066,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_SINK", DEATH_FRAME());
             PLAY_VOICE_IF_VISIBLE(VOICE_DEATHZ_SINK);
             m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, false);
-            StartDeathMovement();
+            SetMovingDeath();
             break;
 
         case DEATH_HOLE:
@@ -1123,7 +1112,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             break;
 
         case DEATH_FALL: {
-            CMapMgr* grid = g_gameReg->GetTileGrid();
+            CMapMgr* grid = g_gameReg->GetMapMgr();
             TileCollisionKind tileKind = grid->CellTypeAt(
                 m_object->m_screenX >> TILE_SHIFT_PX,
                 m_object->m_screenY >> TILE_SHIFT_PX
@@ -1145,12 +1134,12 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_FALL", DEATH_FRAME());
             PLAY_VOICE_IF_VISIBLE(voiceGroup);
             m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, false);
-            StartDeathMovement();
+            SetMovingDeath();
             break;
         }
 
         case DEATH_FALL2: {
-            CMapMgr* grid = g_gameReg->GetTileGrid();
+            CMapMgr* grid = g_gameReg->GetMapMgr();
             TileCollisionKind tileKind = grid->CellTypeAt(
                 m_object->m_screenX >> TILE_SHIFT_PX,
                 m_object->m_screenY >> TILE_SHIFT_PX
@@ -1173,7 +1162,7 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
             APPLY_LOOKUP_SPRITE_INLINE("GRUNTZ_DEATHZ_FALL", DEATH_FRAME());
             PLAY_VOICE_IF_VISIBLE(voiceGroup);
             m_triggerMgr->UnregisterUnit(m_playerIndex, m_unitIndex, false);
-            StartDeathMovement();
+            SetMovingDeath();
             break;
         }
 
@@ -1252,24 +1241,21 @@ i32 CGrunt::StartDeath(GruntDeathType deathType, i32 killerPlayerIndex) {
     }
 
     if (m_activePickupType == PICKUP_WARPSTONE && g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
-        m_triggerMgr->DropBattlezWarpStone(
-            m_object->m_screenX,
-            m_object->m_screenY,
-            m_warpstoneAnchorIndex
-        );
+        m_triggerMgr
+            ->PlaceWarpStone(m_object->m_screenX, m_object->m_screenY, m_warpstoneAnchorIndex);
     }
     if (m_aiType == AI_TOOLTHIEF) {
-        TryDropToolAtCurrentTile();
+        DropTool();
     }
     m_powerupType = GRUNT_NORMAL;
-    m_deathType = deathType;
+    m_deathType = static_cast<GruntDeathType>(deathType);
     return 0;
 }
 
 #undef DEATH_FRAME
 
 RVA(0x000612a0, 0x23c)
-i32 CGrunt::UpdateDeathAnimation() {
+i32 CGrunt::Death() {
     if (m_deathType == DEATH_DROP) {
         return 0;
     }
@@ -1278,7 +1264,7 @@ i32 CGrunt::UpdateDeathAnimation() {
             m_triggerMgr
                 ->ApplyExplosion(m_object->m_screenX, m_object->m_screenY, 1, m_playerIndex);
         } else {
-            m_triggerMgr->SpawnPuddle(
+            m_triggerMgr->AddGruntPuddle(
                 m_object->m_screenX,
                 m_object->m_screenY,
                 m_playerIndex,
@@ -1318,7 +1304,7 @@ i32 CGrunt::UpdateDeathAnimation() {
 }
 
 RVA(0x00061570, 0x11d)
-i32 CGrunt::UpdateDecayFade() {
+i32 CGrunt::Decay() {
     if (m_idleWindowTiming.Expired()) {
         Hide();
         m_wwdObject->GetImageSet()->SetAllShadeModes(SHADE_COPY);
@@ -1337,7 +1323,7 @@ i32 CGrunt::UpdateDecayFade() {
 }
 
 RVA(0x000616e0, 0xa8)
-i32 CGrunt::StartAttackIdleAnimation() {
+i32 CGrunt::SetAttackIdle() {
     SwitchAnimation(m_poseAttackIdle);
 
     DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
@@ -1349,7 +1335,7 @@ i32 CGrunt::StartAttackIdleAnimation() {
 }
 
 RVA(0x000617c0, 0x127)
-i32 CGrunt::UpdateAttackIdleAnimation() {
+i32 CGrunt::AttackIdle() {
     if (m_inCombat == false) {
         ResetIdleAnimation(true, false, false);
         return 0;
@@ -1387,7 +1373,7 @@ i32 CGrunt::UpdateAttackIdleAnimation() {
 
 // @early-stop
 RVA(0x00061940, 0x200)
-i32 CGrunt::StartTargetedAttackAnimation(i32 targetPlayerIndex, i32 targetUnitIndex) {
+i32 CGrunt::SetAttack(i32 targetPlayerIndex, i32 targetUnitIndex) {
     if (m_activePickupType >= PICKUP_TOYZ_FIRST) {
         return 0;
     }
@@ -1419,7 +1405,7 @@ i32 CGrunt::StartTargetedAttackAnimation(i32 targetPlayerIndex, i32 targetUnitIn
             break;
     }
 
-    CreateHealthSprite();
+    ShowHealthSprite();
 
     ArmCombatTimeout();
 
@@ -1450,7 +1436,7 @@ i32 CGrunt::StartRangedAttackAnimation() {
 }
 
 RVA(0x00061cb0, 0x380)
-i32 CGrunt::StepAttackFire() {
+i32 CGrunt::Attack() {
     i32 advanced = m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     b32 targetGone = false;
     if (advanced == ANIM_EVENT_EFFECT_FRAME) {
@@ -1472,7 +1458,7 @@ i32 CGrunt::StepAttackFire() {
                 sprite->GetLogicRecord()->Dispatch(sprite);
                 CProjectile* projectile =
                     static_cast<CProjectile*>(sprite->GetLogicRecord()->UserLogic());
-                if (projectile->LaunchProjectile(
+                if (projectile->Init(
                         m_activePickupType,
                         m_playerIndex,
                         m_unitIndex,
@@ -1498,7 +1484,7 @@ i32 CGrunt::StepAttackFire() {
                 sprite->GetLogicRecord()->Dispatch(sprite);
                 CProjectile* projectile =
                     static_cast<CProjectile*>(sprite->GetLogicRecord()->UserLogic());
-                if (projectile->LaunchProjectile(
+                if (projectile->Init(
                         m_activePickupType,
                         m_playerIndex,
                         m_unitIndex,
@@ -1533,7 +1519,7 @@ i32 CGrunt::StepAttackFire() {
                 CGrunt* target =
                     m_triggerMgr->UnitAt(m_attackTarget.m_playerIndex, m_attackTarget.m_unitIndex);
                 if (target != NULL) {
-                    target->StepCombatReaction(
+                    target->SetStruck(
                         m_activePickupType,
                         m_struckPose,
                         m_playerIndex,
@@ -1545,7 +1531,7 @@ i32 CGrunt::StepAttackFire() {
                     );
                     if (target->GetEquippedToolType() == PICKUP_BOMB
                         && m_powerupType != GRUNT_INVULNERABLE) {
-                        m_triggerMgr->StartUnitDeath(
+                        m_triggerMgr->RemoveGrunt(
                             m_playerIndex,
                             m_unitIndex,
                             DEATH_EXPLODE,
@@ -1570,7 +1556,7 @@ i32 CGrunt::StepAttackFire() {
         m_lowStaminaCued = false;
         m_stamina = 0;
         if (m_healthSprite != NULL) {
-            CreateStaminaSprite();
+            ShowStaminaSprite();
         }
         m_attackWindupActive = false;
     }
@@ -1579,13 +1565,13 @@ i32 CGrunt::StepAttackFire() {
         return 0;
     }
     if (m_activePickupType == GRUNT_BOOMERANG) {
-        ApplyPickup(PICKUP_NONE, true, 0, false);
+        GiveItem(PICKUP_NONE, true, 0, false);
     }
     m_object->SetSortKey(m_object->m_screenY + 100000);
     b32 inCombat = m_inCombat;
     m_busy = false;
     if (inCombat != false) {
-        StartAttackIdleAnimation();
+        SetAttackIdle();
         return 0;
     }
     ResetIdleAnimation(true, false, false);
@@ -1607,7 +1593,7 @@ i32 CGrunt::UpdateArrival(b32 walking, b32 commit) {
                         (screenY & ~TILE_MASK_PX) + TILE_HALF_PX
                     )
                     != 0) {
-                    m_triggerMgr->UseToyAt(m_playerIndex, m_unitIndex, screenX, screenY);
+                    m_triggerMgr->UseToy(m_playerIndex, m_unitIndex, screenX, screenY);
                 }
             }
         }
@@ -1654,7 +1640,7 @@ i32 CGrunt::UpdateArrival(b32 walking, b32 commit) {
         DWORD toyTimeMs = g_buteMgr.GetDword(static_cast<const char*>(m_animSetName), "ToyTime");
         m_toyTiming.Start(toyTimeMs);
         m_toyTime = 100;
-        CreateToyTimeSprite();
+        ShowToyTimeSprite();
     }
 
     if (walking != false) {
@@ -1715,18 +1701,18 @@ i32 CGrunt::UpdateArrival(b32 walking, b32 commit) {
 }
 
 RVA(0x00062840, 0x25d)
-i32 CGrunt::UpdateToyUseAnimation() {
+i32 CGrunt::UsingToy() {
     i32 event = m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (m_wwdObject->GetAnimationCursor().IsComplete()) {
         if (m_selected != false) {
-            CreateHealthSprite();
-            CreateStaminaSprite();
-            CreateToySprite();
+            ShowHealthSprite();
+            ShowStaminaSprite();
+            ShowToySprite();
         }
         SET_ANIMATION_ACT("A");
-        ApplyPickup(m_savedToolType, true, 0, false);
+        GiveItem(m_savedToolType, true, 0, false);
         m_busy = false;
-        i32 flags = g_gameReg->GetTileGrid()->CellFlagsAt(
+        i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(
             m_lastTilePx.m_x >> TILE_SHIFT_PX,
             m_lastTilePx.m_y >> TILE_SHIFT_PX
         );
@@ -1756,7 +1742,7 @@ i32 CGrunt::UpdateToyUseAnimation() {
 }
 
 RVA(0x00062b40, 0x11)
-i32 CGrunt::RecordFrameTick() {
+i32 CGrunt::Bump() {
     m_recordedFrameTick = g_frameTicks;
     return 1;
 }
@@ -1829,7 +1815,7 @@ void CGrunt::ResetIdleAnimation(b32 refreshFrame, b32 chooseIdleVariant, b32 pla
             }
             idle = GetRandom(IDX(GRUNT_IDLE2), idle);
             if (playVoiceCue != false) {
-                g_gameReg->Rand();
+                g_gameReg->GetRandomNumber();
                 b32 focused = (m_playerIndex == g_curPlayer);
                 if (focused && idle > 90) {
                     PLAY_GRUNT_CUE_IF_VISIBLE(GRUNT_VOICE_IDLE1);
@@ -1894,9 +1880,9 @@ void CGrunt::ResetIdleAnimation(b32 refreshFrame, b32 chooseIdleVariant, b32 pla
 }
 
 RVA(0x000633e0, 0x2f1)
-i32 CGrunt::UpdateIdleAnimation() {
+i32 CGrunt::Idle() {
     if (m_busy != false && IsGruntAtSavedScreenPos(this)) {
-        i32 flags = g_gameReg->GetTileGrid()->CellFlagsAt(
+        i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(
             m_object->m_screenX >> TILE_SHIFT_PX,
             m_object->m_screenY >> TILE_SHIFT_PX
         );
@@ -1941,7 +1927,7 @@ i32 CGrunt::UpdateIdleAnimation() {
 
 // @early-stop
 RVA(0x000637a0, 0x2f8)
-i32 CGrunt::StartWalkAnimation() {
+i32 CGrunt::SetMoving() {
     if (IsAnimationAct("D") || IsAnimationAct("L")) {
         return 0;
     }
@@ -1961,7 +1947,7 @@ i32 CGrunt::StartWalkAnimation() {
     }
 
     Coord* targetCoord = GetHeadCoord();
-    CMapMgr* tileGrid = g_gameReg->GetTileGrid();
+    CMapMgr* tileGrid = g_gameReg->GetMapMgr();
     i32 targetCellFlags = tileGrid->CellFlagsAt(targetCoord->m_x, targetCoord->m_y);
     if (!(targetCellFlags & BRICKZ_CELL_OCCUPIED)) {
         SET_ANIMATION_ACT("D");
@@ -1983,7 +1969,7 @@ i32 CGrunt::StartWalkAnimation() {
 }
 
 RVA(0x00063b60, 0x1cf)
-i32 CGrunt::UpdateWalkAnimation() {
+i32 CGrunt::Moving() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     u32 elapsed = m_walkVoiceTiming.Elapsed();
     if (elapsed <= 10000) {
@@ -2004,19 +1990,19 @@ i32 CGrunt::UpdateWalkAnimation() {
 }
 
 RVA(0x00063db0, 0x32f)
-i32 CGrunt::UpdateVehicleUseAnimation() {
+i32 CGrunt::MovingToy() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (m_wwdObject->GetAnimationCursor().IsComplete()) {
         if (m_selected != false) {
-            CreateHealthSprite();
-            CreateStaminaSprite();
-            CreateToySprite();
+            ShowHealthSprite();
+            ShowStaminaSprite();
+            ShowToySprite();
         }
         SET_ANIMATION_ACT("A");
-        ApplyPickup(m_savedToolType, true, 0, false);
+        GiveItem(m_savedToolType, true, 0, false);
         m_busy = false;
 
-        i32 flags = g_gameReg->GetTileGrid()->CellFlagsAt(
+        i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(
             m_lastTilePx.m_x >> TILE_SHIFT_PX,
             m_lastTilePx.m_y >> TILE_SHIFT_PX
         );
@@ -2060,7 +2046,7 @@ i32 CGrunt::UpdateVehicleUseAnimation() {
 }
 
 RVA(0x000641b0, 0x2c1)
-i32 CGrunt::StartExitAnimation() {
+i32 CGrunt::SetExit() {
     if (m_deathAnimStarted != false) {
         return 0;
     }
@@ -2105,7 +2091,7 @@ i32 CGrunt::StartExitAnimation() {
         PLAY_VOICE_IF_VISIBLE(VOICE_EXITZ_THREE);
     }
 
-    CWapX::ApplyAnimation(exitAnimation, false);
+    CWapX::SetAni(exitAnimation, false);
     i32 frame = static_cast<CAniFrameRecord*>(
                     m_wwdObject->GetAnimationCursor().GetAnimation()->AtChecked(0)
     )
@@ -2116,7 +2102,7 @@ i32 CGrunt::StartExitAnimation() {
 
 // @early-stop
 RVA(0x00064540, 0x11c)
-i32 CGrunt::UpdateExitAnimation() {
+i32 CGrunt::Exit() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (m_wwdObject->GetAnimationCursor().IsComplete()) {
         if (m_deathType == GRUNT_DEATH_WARPOUT) {
@@ -2141,15 +2127,15 @@ i32 CGrunt::UpdateExitAnimation() {
 }
 
 RVA(0x000646b0, 0x9c8)
-i32 CGrunt::StepCombatReaction(
-    PickupType attackKind,
+i32 CGrunt::SetStruck(
+    i32 attackKind,
     i32 struckPose,
     i32 srcPlayerIndex,
     i32 srcUnitIndex,
     i32 srcPxX,
     i32 srcPxY,
     b32 fromProjectile,
-    PickupType attackerPowerupType
+    i32 attackerPowerupType
 ) {
     if (m_entranceCommitted == false || m_spawnProtectionActive != false) {
         return 0;
@@ -2167,7 +2153,7 @@ i32 CGrunt::StepCombatReaction(
         } else if (IsAnimationAct("O")) {
             SettleKnockback();
         } else if (IsAnimationAct("Q")) {
-            m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_SHATTER, srcPlayerIndex);
+            m_triggerMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_SHATTER, srcPlayerIndex);
             return 0;
         } else if (IsAnimationAct("J")) {
             RestorePreviousAppearance();
@@ -2176,20 +2162,20 @@ i32 CGrunt::StepCombatReaction(
             SettleTubeMove();
         }
     }
-    CreateHealthSprite();
+    ShowHealthSprite();
     ArmCombatTimeout();
     if (GRUNT_NOT_AT_SAVED_SCREEN_POS(this)) {
         ConsiderArrival(true);
     }
     if (ApplyCombatHitEffects(
-            attackKind,
+            static_cast<PickupType>(attackKind),
             struckPose,
             srcPlayerIndex,
             srcUnitIndex,
             srcPxX,
             srcPxY,
             fromProjectile,
-            attackerPowerupType
+            static_cast<PickupType>(attackerPowerupType)
         )
         == 0) {
         return 0;
@@ -2208,7 +2194,7 @@ i32 CGrunt::StepCombatReaction(
             i32 attackerPxY = sprite->m_screenY;
             if (m_neighborScanEnabled != false && m_entranceCommitted != false
                 && IsWithinReach(attackerPxX, attackerPxY)) {
-                if (!(g_gameReg->GetTileGrid()->CellFlagsAt(
+                if (!(g_gameReg->GetMapMgr()->CellFlagsAt(
                           m_lastTilePx.m_x >> TILE_SHIFT_PX,
                           m_lastTilePx.m_y >> TILE_SHIFT_PX
                       )
@@ -2230,19 +2216,19 @@ i32 CGrunt::StepCombatReaction(
 }
 
 RVA(0x00065300, 0x148)
-i32 CGrunt::FinishStruckAnimation() {
+i32 CGrunt::Struck() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (!m_wwdObject->GetAnimationCursor().IsComplete()) {
         return 0;
     }
     if (m_health <= 0) {
         m_entranceCommitted = false;
-        m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_NORMAL, m_killerPlayerIndex);
+        m_triggerMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, m_killerPlayerIndex);
         return 0;
     }
     m_busy = false;
 
-    i32 flags = g_gameReg->GetTileGrid()->CellFlagsAt(
+    i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(
         m_lastTilePx.m_x >> TILE_SHIFT_PX,
         m_lastTilePx.m_y >> TILE_SHIFT_PX
     );
@@ -2259,12 +2245,12 @@ i32 CGrunt::FinishStruckAnimation() {
         ResetIdleAnimation(true, false, false);
         return 0;
     }
-    StartAttackIdleAnimation();
+    SetAttackIdle();
     return 0;
 }
 
 RVA(0x000654b0, 0x130)
-i32 CGrunt::FinishKnockbackAnimation() {
+i32 CGrunt::MovingStruck() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (!m_wwdObject->GetAnimationCursor().IsComplete()) {
         return 0;
@@ -2276,10 +2262,10 @@ i32 CGrunt::FinishKnockbackAnimation() {
     m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
     if (m_health <= 0) {
         m_entranceCommitted = false;
-        m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_NORMAL, m_killerPlayerIndex);
+        m_triggerMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, m_killerPlayerIndex);
         return 0;
     }
-    i32 flags = g_gameReg->GetTileGrid()->CellFlagsAt(
+    i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(
         m_lastTilePx.m_x >> TILE_SHIFT_PX,
         m_lastTilePx.m_y >> TILE_SHIFT_PX
     );
@@ -2290,13 +2276,13 @@ i32 CGrunt::FinishKnockbackAnimation() {
         MoveTo(m_commitPx.m_x, m_commitPx.m_y, ARRIVAL_ACTION_NONE, -1, true, 0);
         return 0;
     }
-    StartAttackIdleAnimation();
+    SetAttackIdle();
     return 0;
 }
 
 // @early-stop
 RVA(0x00065630, 0x34b)
-i32 CGrunt::StartToolUseAnimation(i32 tileX, i32 tileY) {
+i32 CGrunt::SetUsingItem(i32 tileX, i32 tileY) {
     if (IsAnimationAct("I")) {
         CancelToolAnimationEffects();
     } else {
@@ -2359,7 +2345,7 @@ i32 CGrunt::StartToolUseAnimation(i32 tileX, i32 tileY) {
 }
 
 RVA(0x00065a60, 0x159)
-i32 CGrunt::UpdateToolUseAnimation() {
+i32 CGrunt::UsingItem() {
     i32 advanced = m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (advanced > 0) {
         AnimationEventCode cue = static_cast<AnimationEventCode>(advanced);
@@ -2374,14 +2360,14 @@ i32 CGrunt::UpdateToolUseAnimation() {
             m_lowStaminaCued = false;
             m_stamina = 0;
             if (m_healthSprite != NULL) {
-                CreateStaminaSprite();
+                ShowStaminaSprite();
             }
             if (m_activePickupType == PICKUP_WAND) {
                 CastSpell(m_activeSpell);
                 i32 health = m_health - g_buteMgr.GetInt("WANDGRUNT", "HealthLoss", 25);
                 m_health = Max(0, health);
                 if (m_health <= 0) {
-                    m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
+                    m_triggerMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
                 }
             }
         }
@@ -2420,22 +2406,22 @@ i32 CGrunt::FinishToobMoveAnimation() {
     }
     m_busy = false;
     if (m_selected != false) {
-        CreateHealthSprite();
-        CreateStaminaSprite();
-        CreateToySprite();
+        ShowHealthSprite();
+        ShowStaminaSprite();
+        ShowToySprite();
     }
     SET_ANIMATION_ACT("D");
     SetToobWaterMode(m_toobWaterMode);
     i32 tileX = m_lastTilePx.m_x >> TILE_SHIFT_PX;
     i32 tileY = m_lastTilePx.m_y >> TILE_SHIFT_PX;
-    if (g_gameReg->GetTileGrid()->CellFlagsAt(tileX, tileY) & 0x2000000) {
-        LoseMovementTool();
+    if (g_gameReg->GetMapMgr()->CellFlagsAt(tileX, tileY) & 0x2000000) {
+        LoseItem();
     }
-    i32 objectId = g_gameReg->GetTileGrid()->ObjectIdAt(tileX, tileY);
+    i32 objectId = g_gameReg->GetMapMgr()->ObjectIdAt(tileX, tileY);
     if (objectId != 0) {
         CDynamic* object = FindRegisteredObject(g_gameReg->World()->ChildGroup(), objectId);
         if (object == NULL) {
-            g_gameReg->GetTileGrid()->SetObjectIdAt(tileX, tileY, 0);
+            g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
         } else {
             CInGameIcon* icon = static_cast<CInGameIcon*>(object->GetLogicRecord()->UserLogic());
             icon->TryGivePickupToGrunt(m_playerIndex, m_unitIndex);
@@ -2659,7 +2645,7 @@ b32 CGrunt::BeginPickupAnimation(
                 "GRUNTZ_PICKUPS_MEGAPHONE"
             );
             m_pickupAnimation = pickupAnimation;
-            PickupType n = static_cast<PickupType>(play->m_statusBar->GetNextResourcePickup());
+            PickupType n = static_cast<PickupType>(play->m_statusBar->GetNextItem());
             if (countStats != false) {
                 if (n >= PICKUP_EQUIPPABLE_FIRST && n <= PICKUP_EQUIPPABLE_LAST
                     && n != PICKUP_WARPSTONE) {
@@ -2873,9 +2859,9 @@ b32 CGrunt::UpdatePickupAnimation() {
     RestorePreviousAppearance();
 
     if (m_selected != false) {
-        CreateHealthSprite();
-        CreateStaminaSprite();
-        CreateToySprite();
+        ShowHealthSprite();
+        ShowStaminaSprite();
+        ShowToySprite();
     }
 
     PickupType mode = m_pendingPickupType;
@@ -2915,7 +2901,7 @@ b32 CGrunt::GruntInRadius(i32 playerIndex, i32 unitIndex) {
 }
 
 RVA(0x00067bd0, 0x2ef)
-i32 CGrunt::StartEntranceAnimation(GruntEntranceMode mode) {
+i32 CGrunt::SetEnter(i32 mode) {
     SET_ANIMATION_ACT("K");
 
     m_entranceArmed = true;
@@ -2992,7 +2978,7 @@ i32 CGrunt::StartEntranceAnimation(GruntEntranceMode mode) {
 
 #define RESOLVE_ENTRANCE_OCCUPANT()                                                                \
     do {                                                                                           \
-        CGruntzMapMgr* grid = g_gameReg->GetTileGrid();                                            \
+        CGruntzMapMgr* grid = g_gameReg->GetMapMgr();                                              \
         Coord tile = ScreenTile(this);                                                             \
         i32 flags = grid->CellFlagsAt(tile.m_x, tile.m_y);                                         \
         if (flags & BRICKZ_CELL_OCCUPIED) {                                                        \
@@ -3000,7 +2986,7 @@ i32 CGrunt::StartEntranceAnimation(GruntEntranceMode mode) {
             i32 playerIndex = GruntIdentity::UnpackPlayerIndex(owner);                             \
             i32 unitIndex = GruntIdentity::UnpackUnitIndex(owner);                                 \
             if (m_playerIndex != playerIndex || m_unitIndex != unitIndex) {                        \
-                m_triggerMgr->StartUnitDeath(playerIndex, unitIndex, DEATH_SQUASH, m_playerIndex); \
+                m_triggerMgr->RemoveGrunt(playerIndex, unitIndex, DEATH_SQUASH, m_playerIndex);    \
             }                                                                                      \
         }                                                                                          \
     } while (0)
@@ -3016,23 +3002,23 @@ i32 CGrunt::StartEntranceAnimation(GruntEntranceMode mode) {
             )) {                                                                                   \
             if (m_playerIndex == g_curPlayer) {                                                    \
                 g_gameReg->VoiceMgr()->PlayVoice(this, VOICE_CURSOR_GOOD, -1, false, -1, -1);      \
-                m_triggerMgr->SelectUnit(m_playerIndex, m_unitIndex, false, false);                \
+                m_triggerMgr->SelectGrunt(m_playerIndex, m_unitIndex, false, false);               \
             }                                                                                      \
             m_spawnProtectionActive = true;                                                        \
             m_entranceTiming.Start(g_buteMgr.GetDword("Grunt", "EntranceSafeTime", 5000));         \
             m_flashTiming.m_interval = 0;                                                          \
-        } else if (m_triggerMgr->IsUnitSelected(m_playerIndex, m_unitIndex)) {                     \
+        } else if (m_triggerMgr->IsGruntSelected(m_playerIndex, m_unitIndex)) {                    \
             Select();                                                                              \
         }                                                                                          \
         m_busy = false;                                                                            \
         ReadConfigFromButeMgr();                                                                   \
-        BuildImageSetNames(false, false);                                                          \
-        LoadAnimationSet(false, false);                                                            \
+        SetImages(false, false);                                                                   \
+        SetAnis(false, false);                                                                     \
     } while (0)
 
 // @early-stop
 RVA(0x00067f80, 0x313)
-i32 CGrunt::UpdateEntranceAnimation() {
+i32 CGrunt::Enter() {
     if (m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta) == ANIM_EVENT_COMPLETE) {
         RESOLVE_ENTRANCE_OCCUPANT();
         CSprite* sprite = m_object;
@@ -3046,9 +3032,9 @@ i32 CGrunt::UpdateEntranceAnimation() {
         i32 newTileY = newPxY >> TILE_SHIFT_PX;
 
         if (oldPxX != -1 && m_lastTilePx.m_y != -1) {
-            g_gameReg->GetTileGrid()->ReleaseCellOccupancy(oldTileX, oldTileY);
+            g_gameReg->GetMapMgr()->ReleaseCellOccupancy(oldTileX, oldTileY);
         }
-        g_gameReg->GetTileGrid()
+        g_gameReg->GetMapMgr()
             ->AcquireCellOccupancy(newTileX, newTileY, m_playerIndex, m_unitIndex);
         m_lastTilePx.m_x = newPxX;
         m_lastTilePx.m_y = newPxY;
@@ -3065,7 +3051,7 @@ i32 CGrunt::UpdateEntranceAnimation() {
 }
 
 RVA(0x00068370, 0x14c)
-i32 CGrunt::UpdateBombRunAnimation() {
+i32 CGrunt::UsingBomb() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (m_wwdObject->GetAnimationCursor().IsComplete()) {
         m_bombRunStarting = false;
@@ -3088,8 +3074,8 @@ i32 CGrunt::UpdateBombRunAnimation() {
                 false
             )
             != NULL) {
-            m_triggerMgr->StartUnitDeath(playerIndex, unitIndex, DEATH_EXPLODE, -1);
-            m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
+            m_triggerMgr->RemoveGrunt(playerIndex, unitIndex, DEATH_EXPLODE, -1);
+            m_triggerMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
         } else {
             m_entranceCommitted = true;
         }
@@ -3114,7 +3100,7 @@ i32 CGrunt::StartBombGruntRun() {
     SetBusyAndDeselect();
     SnapToLastTile(true);
     SetEntrancePos(true, true);
-    if (ApplyPickup(PICKUP_BOMB, true, 0, true) == 0) {
+    if (GiveItem(PICKUP_BOMB, true, 0, true) == 0) {
         m_triggerMgr->SpawnExplosion(m_object->m_screenX, m_object->m_screenY, -1, 0);
         return 0;
     }
@@ -3139,11 +3125,11 @@ i32 CGrunt::StartBombGruntRun() {
 
 // @early-stop
 RVA(0x00068880, 0x67c)
-b32 CGrunt::SetWingzEnabled(b32 enable) {
+b32 CGrunt::SetWingz(b32 enable) {
     if (enable != false) {
         m_wingzEnabled = true;
         m_wingzTiming.Start(static_cast<i32>(static_cast<double>(m_wingzTime) * 100.0 - (-0.5)));
-        CreateWingzTimeSprite();
+        ShowWingzTimeSprite();
 
         m_directionData[0].IdleName() = "GRUNTZ_WINGZGRUNT_NORTHWEST_ITEM";
         m_directionData[1].IdleName() = "GRUNTZ_WINGZGRUNT_NORTH_ITEM";
@@ -3242,7 +3228,7 @@ b32 CGrunt::SetWingzEnabled(b32 enable) {
 }
 
 RVA(0x000690a0, 0x1c5)
-i32 CGrunt::UpdateScrollUseAnimation() {
+i32 CGrunt::UsingScroll() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (!m_wwdObject->GetAnimationCursor().IsComplete()) {
         return 0;
@@ -3265,16 +3251,16 @@ i32 CGrunt::UpdateScrollUseAnimation() {
     }
 
     if (m_selected != false) {
-        CreateHealthSprite();
-        CreateStaminaSprite();
-        CreateToySprite();
+        ShowHealthSprite();
+        ShowStaminaSprite();
+        ShowToySprite();
     }
 
     SET_ANIMATION_ACT("A");
-    ApplyPickup(m_savedToolType, true, 0, false);
+    GiveItem(m_savedToolType, true, 0, false);
     m_busy = false;
 
-    i32 flags = g_gameReg->GetTileGrid()->CellFlagsAt(
+    i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(
         m_lastTilePx.m_x >> TILE_SHIFT_PX,
         m_lastTilePx.m_y >> TILE_SHIFT_PX
     );
@@ -3289,7 +3275,7 @@ i32 CGrunt::UpdateScrollUseAnimation() {
 }
 
 RVA(0x000692f0, 0x850)
-i32 CGrunt::BeginFreezeAnimation() {
+i32 CGrunt::SetFreeze() {
     if (m_entranceCommitted == false) {
         return 0;
     }
@@ -3301,7 +3287,7 @@ i32 CGrunt::BeginFreezeAnimation() {
             }
             CancelToolAnimationEffects();
             if (m_activePickupType == PICKUP_BOMB) {
-                m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
+                m_triggerMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
                 return 0;
             }
         } else if (GRUNT_IS_USING_TOY()) {
@@ -3314,7 +3300,7 @@ i32 CGrunt::BeginFreezeAnimation() {
         } else if (IsAnimationAct("N")) {
             SettleTubeMove();
         } else if (GetAnimationActName() == "M") {
-            m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
+            m_triggerMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
             return 0;
         }
     }
@@ -3339,17 +3325,17 @@ i32 CGrunt::BeginFreezeAnimation() {
 }
 
 RVA(0x00069d60, 0x1e1)
-i32 CGrunt::UpdateFreezeAnimation() {
+i32 CGrunt::Freeze() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (m_wwdObject->GetAnimationCursor().IsComplete()) {
         if (m_freezeUnfrozen != false) {
             m_busy = false;
             ReadConfigFromButeMgr();
-            BuildImageSetNames(false, false);
-            LoadAnimationSet(false, false);
+            SetImages(false, false);
+            SetAnis(false, false);
             ResetIdleAnimation(true, false, false);
             Coord tile = ScreenTile(LastTilePx());
-            i32 flags = g_gameReg->GetTileGrid()->CellFlagsAt(tile.m_x, tile.m_y);
+            i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(tile.m_x, tile.m_y);
             if (flags & IDX(CELL_FLAG_ARROW)) {
                 m_triggerMgr->WireTileSwitchLogic(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
             }
@@ -3369,7 +3355,7 @@ i32 CGrunt::UpdateFreezeAnimation() {
 }
 
 RVA(0x00069fd0, 0x69)
-i32 CGrunt::UpdateMovingDeathAnimation() {
+i32 CGrunt::MovingDeath() {
 
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (!m_wwdObject->GetAnimationCursor().IsComplete()) {
@@ -3381,12 +3367,12 @@ i32 CGrunt::UpdateMovingDeathAnimation() {
 }
 
 RVA(0x0006a060, 0x520)
-b32 CGrunt::StartDeathMovement() {
+b32 CGrunt::SetMovingDeath() {
     m_moveSpeed = 16.0 / static_cast<double>(g_buteMgr.GetDword("Grunt", "MovingDeathTime", 1000));
 
     CGruntzMgr* game = g_gameReg;
     CState* state = game->GetCurrentState();
-    i32 tileId = game->GetTileGrid()->TileIdAt(
+    i32 tileId = game->GetMapMgr()->TileIdAt(
         m_object->m_screenX >> TILE_SHIFT_PX,
         m_object->m_screenY >> TILE_SHIFT_PX
     );
@@ -3517,10 +3503,10 @@ b32 CGrunt::StartDeathMovement() {
         i32 newTx = newX >> TILE_SHIFT_PX;                                                         \
         i32 newTy = newY >> TILE_SHIFT_PX;                                                         \
         if (oldTx != -1 && oldTy != -1) {                                                          \
-            CGruntzMapMgr* oldGrid = g_gameReg->GetTileGrid();                                     \
+            CGruntzMapMgr* oldGrid = g_gameReg->GetMapMgr();                                       \
             oldGrid->ReleaseCellOccupancy(oldTx, oldTy);                                           \
         }                                                                                          \
-        CGruntzMapMgr* newGrid = g_gameReg->GetTileGrid();                                         \
+        CGruntzMapMgr* newGrid = g_gameReg->GetMapMgr();                                           \
         newGrid->AcquireCellOccupancy(newTx, newTy, m_playerIndex, m_unitIndex);                   \
         m_lastTilePx.m_x = newX;                                                                   \
         m_lastTilePx.m_y = newY;                                                                   \
@@ -3568,9 +3554,9 @@ b32 CGrunt::FinishActiveAction() {
 #undef COMPLETE_ENTRANCE_COMMIT
 
 RVA(0x0006b260, 0x5)
-i32 CGrunt::StepAttackAction() {
+i32 CGrunt::Attack2() {
 
-    return StepAttackFire();
+    return Attack();
 }
 
 RVA(0x0006b270, 0x1b)
@@ -3585,7 +3571,7 @@ CAni* CAniMgr::FindAnimation(const char* key) {
 }
 
 RVA(0x0006b2e0, 0x39)
-void CWapX::ApplyAnimation(CAni* animation, b32 advanceImmediately) {
+void CWapX::SetAni(CAni* animation, b32 advanceImmediately) {
     m_previousAnimation = m_wwdObject->GetAnimationCursor().GetAnimation();
     CAniAdvanceCursor* cursor = &m_wwdObject->GetAnimationCursor();
     cursor->SetAnimation(animation);

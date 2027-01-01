@@ -36,26 +36,25 @@ public:
     CMenuState() {
         m_menuTree = NULL;
     }
-    virtual i32 RestoreDisplay() OVERRIDE;
+    virtual i32 OnRebuild() OVERRIDE;
 
-    virtual i32
-    LoadGameAssetNamespaces(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
+    virtual i32 Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
     virtual i32 OnPaint() OVERRIDE;
-    virtual i32 RestoreGraphics() OVERRIDE;
-    virtual i32 EnterState(GameStateId previousState) OVERRIDE;
-    virtual i32 OnKeyDown(i32, i32) OVERRIDE;
-    virtual i32 OnLButtonDown(i32, i32, i32) OVERRIDE;
-    virtual i32 OnLButtonDblClk(i32, i32, i32) OVERRIDE;
-    virtual i32 OnMouseMove(i32, i32, i32) OVERRIDE;
+    virtual i32 OnRestore() OVERRIDE;
+    virtual i32 OnEnter(i32 previousState) OVERRIDE;
+    virtual i32 OnKeyDown(i32, long) OVERRIDE;
+    virtual i32 OnLButtonDown(u16, i32, i32) OVERRIDE;
+    virtual i32 OnLButtonDblClick(u16, i32, i32) OVERRIDE;
+    virtual i32 OnMouseMove(u16, i32, i32) OVERRIDE;
 
     virtual ~CMenuState() OVERRIDE;
     RVA(0x0008ce10, 0x6)
-    virtual GameStateId GetStateId() OVERRIDE {
+    virtual i32 GetType() OVERRIDE {
         return GAMESTATE_MENU;
     }
-    virtual i32 Render() OVERRIDE;
-    virtual void ReleaseResources() OVERRIDE;
-    virtual i32 LeaveState(GameStateId nextState) OVERRIDE;
+    virtual i32 OnUpdate() OVERRIDE;
+    virtual void Term() OVERRIDE;
+    virtual i32 OnExit(i32 nextState) OVERRIDE;
 
     void StartMusic();
     void StopMusicChain();
@@ -87,22 +86,21 @@ public:
         m_musicStarted = false;
     }
 
-    virtual i32
-    LoadGameAssetNamespaces(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
+    virtual i32 Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
 
     virtual ~CCreditsState() OVERRIDE;
-    virtual void ReleaseResources() OVERRIDE;
+    virtual void Term() OVERRIDE;
     RVA(0x0008d590, 0x6)
-    virtual GameStateId GetStateId() OVERRIDE {
+    virtual i32 GetType() OVERRIDE {
         return GAMESTATE_CREDITS;
     }
-    virtual i32 Render() OVERRIDE;
-    virtual i32 RestoreDisplay() OVERRIDE;
-    virtual i32 RestoreGraphics() OVERRIDE;
-    virtual i32 EnterState(GameStateId previousState) OVERRIDE;
-    virtual i32 LeaveState(GameStateId nextState) OVERRIDE;
-    virtual i32 OnKeyDown(i32, i32) OVERRIDE;
-    virtual i32 OnLButtonDown(i32, i32, i32) OVERRIDE;
+    virtual i32 OnUpdate() OVERRIDE;
+    virtual i32 OnRebuild() OVERRIDE;
+    virtual i32 OnRestore() OVERRIDE;
+    virtual i32 OnEnter(i32 previousState) OVERRIDE;
+    virtual i32 OnExit(i32 nextState) OVERRIDE;
+    virtual i32 OnKeyDown(i32, long) OVERRIDE;
+    virtual i32 OnLButtonDown(u16, i32, i32) OVERRIDE;
 
     i32 DrawScrollingCredits();
 
@@ -158,24 +156,23 @@ public:
         }
     }
 
-    virtual i32
-    LoadGameAssetNamespaces(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
+    virtual i32 Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
 
     virtual ~CBootyState() OVERRIDE;
-    virtual void ReleaseResources() OVERRIDE;
+    virtual void Term() OVERRIDE;
     RVA(0x0008d3f0, 0x6)
-    virtual GameStateId GetStateId() OVERRIDE {
+    virtual i32 GetType() OVERRIDE {
         return GAMESTATE_BOOTY;
     }
-    virtual i32 Render() OVERRIDE;
-    virtual i32 RestoreDisplay() OVERRIDE;
+    virtual i32 OnUpdate() OVERRIDE;
+    virtual i32 OnRebuild() OVERRIDE;
     virtual i32 OnPaint() OVERRIDE;
-    virtual i32 RestoreGraphics() OVERRIDE;
-    virtual i32 EnterState(GameStateId previousState) OVERRIDE;
-    virtual i32 LeaveState(GameStateId nextState) OVERRIDE;
-    virtual i32 OnKeyDown(i32, i32) OVERRIDE;
-    virtual i32 OnLButtonDown(i32, i32, i32) OVERRIDE;
-    virtual i32 OnRButtonDown(i32, i32, i32) OVERRIDE;
+    virtual i32 OnRestore() OVERRIDE;
+    virtual i32 OnEnter(i32 previousState) OVERRIDE;
+    virtual i32 OnExit(i32 nextState) OVERRIDE;
+    virtual i32 OnKeyDown(i32, long) OVERRIDE;
+    virtual i32 OnLButtonDown(u16, i32, i32) OVERRIDE;
+    virtual i32 OnRButtonDown(u16, i32, i32) OVERRIDE;
 
     i32 HandleContinueInput();
     i32 ShowSecretBonusMessage();
@@ -244,24 +241,23 @@ public:
         m_sequenceState = BOOTYSEQ_WARP_CUE;
     }
 
-    virtual i32
-    LoadGameAssetNamespaces(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
+    virtual i32 Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
 
     virtual ~CMultiBootyState() OVERRIDE;
-    virtual void ReleaseResources() OVERRIDE;
+    virtual void Term() OVERRIDE;
     RVA(0x0008d4c0, 0x6)
-    virtual GameStateId GetStateId() OVERRIDE {
+    virtual i32 GetType() OVERRIDE {
         return GAMESTATE_MULTIBOOTY;
     }
-    virtual i32 Render() OVERRIDE;
-    virtual i32 RestoreDisplay() OVERRIDE;
+    virtual i32 OnUpdate() OVERRIDE;
+    virtual i32 OnRebuild() OVERRIDE;
     virtual i32 OnPaint() OVERRIDE;
-    virtual i32 RestoreGraphics() OVERRIDE;
-    virtual i32 EnterState(GameStateId previousState) OVERRIDE;
-    virtual i32 LeaveState(GameStateId nextState) OVERRIDE;
-    virtual i32 OnKeyDown(i32, i32) OVERRIDE;
-    virtual i32 OnLButtonDown(i32, i32, i32) OVERRIDE;
-    virtual i32 OnRButtonDown(i32, i32, i32) OVERRIDE;
+    virtual i32 OnRestore() OVERRIDE;
+    virtual i32 OnEnter(i32 previousState) OVERRIDE;
+    virtual i32 OnExit(i32 nextState) OVERRIDE;
+    virtual i32 OnKeyDown(i32, long) OVERRIDE;
+    virtual i32 OnLButtonDown(u16, i32, i32) OVERRIDE;
+    virtual i32 OnRButtonDown(u16, i32, i32) OVERRIDE;
 
     void DrawBattleStats();
 

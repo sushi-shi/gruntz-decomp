@@ -11,7 +11,7 @@
 class CFrontCandyAni : public CUserLogic, public CWapX {
 public:
     RVA(0x0000fdd0, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_FRONTCANDYANI;
     }
     RVA(0x0000fdf0, 0x47)
@@ -23,10 +23,10 @@ public:
         : CUserLogic(CUserLogic::INLINE_BASE) {}
     CFrontCandyAni(CDynamic* obj);
 
-    virtual void FireActivation(i32 id) OVERRIDE;
+    virtual void ProcessState(u32 id) OVERRIDE;
     static CActReg m_stateMap;
 
-    static void RegisterActs();
+    static void BuildStateMap();
     i32 AdvanceAnim();
 };
 

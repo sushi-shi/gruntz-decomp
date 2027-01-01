@@ -40,14 +40,14 @@ inline void CPlay::HandleSelectionGroupKey(i32 slot) {
     if (g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5)) {
         g_gameReg->GetTriggerMgr()->SaveSelectionGroup(slot);
     } else {
-        g_gameReg->GetTriggerMgr()->RecallSelectionGroup(slot);
+        g_gameReg->GetTriggerMgr()->SelectGroup(slot);
     }
 }
 
 inline void CPlay::FreeLevelTimer() {
     CLevelTimer* timer = m_levelTimer;
     if (timer != NULL) {
-        timer->Reset();
+        timer->Term();
         delete timer;
         m_levelTimer = NULL;
     }
@@ -77,7 +77,7 @@ inline void CPlay::UpdateAmbientMusic() {
     if (m_introMusicComplete == false) {
         if (m_introMusicTimer.Expired()) {
             char sequenceName[0x40];
-            wsprintfA(sequenceName, "AMBIENT%d", GetMusicVariant());
+            wsprintfA(sequenceName, "AMBIENT%d", GetMidi());
             if (g_gameReg->m_musicEnabled != false) {
                 m_mgr->m_midi->PlaySequence(sequenceName, true);
             } else {

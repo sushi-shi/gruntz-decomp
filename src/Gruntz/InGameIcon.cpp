@@ -67,17 +67,17 @@ GZ_ENUM_CONST_BEGIN(ToyPeekConstants)
 GZ_ENUM_CONST_END(ToyPeekConstants)
 
 RVA(0x00095750, 0xf4)
-i32 DispatchInGameIconLogic(CDynamic* owner) {
+i32 InGameIcon(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CInGameIcon)
 }
 
 RVA(0x00095890, 0xf1)
-i32 DispatchInGameTextLogic(CDynamic* owner) {
+i32 InGameText(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CInGameText)
 }
 
 RVA(0x000959d0, 0xf1)
-i32 DispatchToyPeekLogic(CDynamic* owner) {
+i32 ToyPeek(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CToyPeek)
 }
 
@@ -423,7 +423,7 @@ template<> DATA(0x002458b0)
 CActReg CActRegPool<CInGameIcon>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00097880, 0x102)
-void CInGameIcon::FireActivation(i32 id) {
+void CInGameIcon::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
@@ -445,7 +445,7 @@ template<> DATA(0x00245928)
 CActReg CActRegPool<CToyPeek>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00097de0, 0x102)
-void CToyPeek::FireActivation(i32 id) {
+void CToyPeek::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
@@ -469,7 +469,7 @@ RVA(0x00098340, 0x71)
 i32 CToyPeek::Update() {
     i32 tileX = m_object->m_screenX >> TILE_SHIFT_PX;
     i32 tileY = (m_object->m_screenY + TOY_PEEK_RISE_PX) >> TILE_SHIFT_PX;
-    if (!m_countdownTiming.Expired() && g_gameReg->GetTileGrid()->ObjectIdAt(tileX, tileY) != 0) {
+    if (!m_countdownTiming.Expired() && g_gameReg->GetMapMgr()->ObjectIdAt(tileX, tileY) != 0) {
         return 0;
     }
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
@@ -494,12 +494,12 @@ i32 CInGameIcon::UpdateAvailablePickup() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     PickupType pickupType = GetPickupType();
     if (pickupType == PICKUP_TOYBOX) {
-        CMapMgr* tileGrid = g_gameReg->GetTileGrid();
+        CMapMgr* tileGrid = g_gameReg->GetMapMgr();
         i32 tileY = m_object->m_screenY >> TILE_SHIFT_PX;
         i32 tileX = m_object->m_screenX >> TILE_SHIFT_PX;
         i32 cellFlags = tileGrid->CellFlagsAt(tileX, tileY);
         if ((cellFlags & BRICKZ_BLOCKED_MASK) != 0 || (cellFlags & IDX(CELL_FLAG_SPECIAL)) != 0) {
-            g_gameReg->GetTileGrid()->SetObjectIdAt(tileX, tileY, 0);
+            g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         }
     } else if ((pickupType == PICKUP_WAND || pickupType == PICKUP_SCROLL)
@@ -551,7 +551,7 @@ b32 CInGameIcon::TryGivePickupToGrunt(i32 playerIndex, i32 unitIndex) {
             } else if (animate != false) {
                 given = grunt->BeginPickupAnimation(toyType, fresh, 0, scrollSpell, false);
             } else {
-                given = grunt->ApplyPickup(toyType, fresh, scrollSpell, false);
+                given = grunt->GiveItem(toyType, fresh, scrollSpell, false);
             }
             if (given != false) {
                 if (m_pickupSoundCue != NULL
@@ -621,16 +621,16 @@ i32 CInGameIcon::UpdateRespawn() {
 
         i32 tileX = m_object->m_screenX >> TILE_SHIFT_PX;
         i32 tileY = m_object->m_screenY >> TILE_SHIFT_PX;
-        i32 occupantId = g_gameReg->GetTileGrid()->ObjectIdAt(tileX, tileY);
+        i32 occupantId = g_gameReg->GetMapMgr()->ObjectIdAt(tileX, tileY);
         if (occupantId != 0) {
             CDynamic* occupant = NULL;
             if (g_gameReg->World()->ChildGroup()->LookupRegisteredObject(occupantId, occupant)
                 && occupant != NULL) {
                 occupant->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             }
-            g_gameReg->GetTileGrid()->SetObjectIdAt(tileX, tileY, 0);
+            g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
         }
-        g_gameReg->GetTileGrid()->SetObjectIdAt(
+        g_gameReg->GetMapMgr()->SetObjectIdAt(
             m_object->m_screenX >> TILE_SHIFT_PX,
             m_object->m_screenY >> TILE_SHIFT_PX,
             m_object->GetObjectId()
@@ -727,7 +727,7 @@ template<> DATA(0x00245950)
 CActReg CActRegPool<CInGameText>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00099460, 0x102)
-void CInGameText::FireActivation(i32 id) {
+void CInGameText::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 

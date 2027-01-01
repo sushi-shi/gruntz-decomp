@@ -71,16 +71,16 @@ public:
     CGruntzMgr();
     virtual ~CGruntzMgr() OVERRIDE;
     virtual i32 Run(CGameWnd*, char*) OVERRIDE;
-    virtual i32 IsActive() OVERRIDE;
+    virtual i32 IsValid() OVERRIDE;
 
-    virtual void Close() OVERRIDE;
+    virtual void Term() OVERRIDE;
     void FinalizeLevelAndShowResults();
     void OnCheckpointReached();
     void DelayedQuit();
 
     i32 LaunchPortal(i32 quitAfter);
 
-    i32 LaunchProcessInDir(char* sApp, char* sPath);
+    i32 LaunchApp(const char* sApp, const char* sPath);
 
     void Post(i32 code);
     i32 OpenBattlezSetup();
@@ -89,7 +89,7 @@ public:
     void XorLiveObjectFlags(i32 mask);
 
     RVA(0x00075ad0, 0x4)
-    CGruntzMapMgr* GetTileGrid() {
+    CGruntzMapMgr* GetMapMgr() {
         return m_tileGrid;
     }
 
@@ -121,23 +121,23 @@ public:
 
     void RefreshGameClock();
     void HandleAppActivation(b32 active, i32 unused);
-    i32 CheckPlayState();
+    i32 IsPlayState();
     i32 EnsureStandardVideoMode(b32 save);
     i32 SetVideoMode(i32 w, i32 h, b32 saveMode);
 
     i32 TryNextResolution();
     i32 TryPreviousResolution();
 
-    i32 ForwardCharToState(i32 charCode, i32 keyData);
-    i32 ForwardKeyDownToState(i32 virtualKey, i32 keyData);
-    i32 ForwardKeyUpToState(i32 virtualKey, i32 keyData);
-    i32 ForwardLButtonDownToState(i32 keyFlags, i32 x, i32 y);
-    i32 ForwardLButtonUpToState(i32 keyFlags, i32 x, i32 y);
-    i32 ForwardLButtonDblClkToState(i32 keyFlags, i32 x, i32 y);
-    i32 ForwardRButtonDownToState(i32 keyFlags, i32 x, i32 y);
-    i32 ForwardRButtonUpToState(i32 keyFlags, i32 x, i32 y);
-    i32 ForwardRButtonDblClkToState(i32 keyFlags, i32 x, i32 y);
-    i32 ForwardMouseMoveToState(i32 keyFlags, i32 x, i32 y);
+    i32 OnChar(i32 charCode, long keyData);
+    i32 OnKeyDown(i32 virtualKey, long keyData);
+    i32 OnKeyUp(i32 virtualKey, long keyData);
+    i32 OnLButtonDown(u16 keyFlags, i32 x, i32 y);
+    i32 OnLButtonUp(u16 keyFlags, i32 x, i32 y);
+    i32 OnLButtonDblClick(u16 keyFlags, i32 x, i32 y);
+    i32 OnRButtonDown(u16 keyFlags, i32 x, i32 y);
+    i32 OnRButtonUp(u16 keyFlags, i32 x, i32 y);
+    i32 OnRButtonDblClick(u16 keyFlags, i32 x, i32 y);
+    i32 OnMouseMove(u16 keyFlags, i32 x, i32 y);
 
     CState* GetCurrentState() const {
         return m_curState;
@@ -146,12 +146,12 @@ public:
         return &m_viewBounds;
     }
 
-    CState* TopState();
-    void PushState(CState* s);
-    i32 PopTopIfMatches(CState* s);
+    CState* GetPrevState();
+    void AddPrevState(CState* s);
+    i32 RemovePrevState(CState* s);
     void ClearStateStack();
     i32 CheckMovieFileExists();
-    CState* FindStateById(GameStateId id);
+    CState* FindState(i32 id);
 
     i32 GoToNextLevel();
     i32 GoToPrevLevel();
@@ -191,8 +191,8 @@ public:
 
     i32 RegisterSetSkillDebugCmd();
 
-    i32 Rand();
-    i32 RandRange(i32 lo, i32 hi);
+    i32 GetRandomNumber();
+    i32 GetRandomNumber(i32 lo, i32 hi);
     CMidiMgr* GetMidiManager() const {
         return m_midi;
     }
@@ -227,19 +227,19 @@ public:
     }
     void SetSoundVolume(i32 v);
 
-    void StopAudioPlayback();
-    void DeactivateAllPlayers();
+    void StopAudio();
+    void ResetPlayers();
     RVA(0x000928c0, 0x23)
     CString GetWorldFileName() {
         return m_strWorldFile;
     }
-    i32 AdvanceComputerPlayerTurns();
-    i32 InitializeBattlezPlayers();
+    i32 UpdateBattlez();
+    i32 SetupBattlez();
     void SetTileHandle(i32 x, i32 y, i32 tileHandle);
     i32 LoadLevel(i32 level, b32 forceTransition, i32 unused);
     i32 SwitchToNextState();
 
-    i32 TransitionState(GameStateId stateId, i32 areaArg, b32 keepCurrent, i32 unused);
+    i32 SetGameState(i32 stateId, i32 areaArg, b32 keepCurrent, i32 unused);
 
     void ShowModalMessage(const char* msg);
 
@@ -285,26 +285,26 @@ public:
     void SetGameClock(i32 now, i32 delta, i32 abs);
     void ResetClockGlobals();
     i32 UpdateGameplayInput();
-    void SetSoundEnabled(b32 enabled);
+    void SetSound(b32 enabled);
     i32 ApplySavedVideoMode();
-    i32 PaintCurrentState();
+    i32 OnPaint();
     void OnMusicMuteBegin();
     void OnMusicMuteEnd();
     void OnMusicFadeStep(i32 value);
     i32 PlayLogoMovie();
 
-    CPlay* PickPlayOrPausedState();
-    CState* PickPausedThenPlayState();
+    CPlay* FindPlayState();
+    CState* GetCurState();
 
-    i32 RunModalDialog(const char* tmpl, DLGPROC dlgProc, b32 notify);
+    i32 DoDialog(const char* tmpl, DLGPROC dlgProc, b32 notify);
 
-    virtual i32 HandleCommand(i32 notifyCode, GruntzCommandId nID, i32 lParam) OVERRIDE;
+    virtual i32 OnCommand(u16 notifyCode, u32 nID, long lParam) OVERRIDE;
 
-    void SetMusicEnabled(b32 enabled);
-    i32 RunLoadGameDialog();
-    i32 Quicksave();
+    void SetMusic(b32 enabled);
+    i32 DoLoadDialog();
+    i32 DoQuickSave();
 
-    i32 Quickload();
+    i32 DoQuickLoad();
     i32 RunDebugGruntTypeDialog();
 
     i32 SetInactivePlayerName(
@@ -319,18 +319,18 @@ public:
     i32 CountActivePlayers(b32 includeComputerPlayers);
 
     CPlayerSlot* FindPlayerByNetworkId(i32 networkPlayerId);
-    i32 ResetPlayerSlot(i32 slot);
-    void ResetAllPlayerSlots();
+    i32 RemovePlayer(i32 slot);
+    void RemoveAllPlayers();
     i32 IsStandardVideoMode();
     i32 DebugJumpLevel();
     i32 PostSlotCommandB1(i32 slot);
     i32 PostSlotCommandB6(i32 slot);
 
-    i32 RunSaveGameDialog();
+    i32 DoSaveDialog();
 
     i32 IsBattlezMapFile(CString path);
 
-    i32 PlayMovieEntry(i32 entryId);
+    i32 PlayMovie(i32 entryId);
 
     i32 LaunchWebBrowser(char* url);
 
@@ -339,7 +339,7 @@ public:
     }
 
     RVA(0x00020f20, 0x4)
-    CCheatMgr* CheatMgr() {
+    CCheatMgr* GetCheatMgr() {
         return m_cheatMgr;
     }
 

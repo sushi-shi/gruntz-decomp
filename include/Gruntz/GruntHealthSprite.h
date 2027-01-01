@@ -13,19 +13,21 @@ class CGrunt;
 
 class CGruntHealthSprite : public CUserLogic, public CWapX {
 public:
-public:
     virtual i32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
     RVA(0x00011f60, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_GRUNTHEALTHSPRITE;
     }
-    virtual void FireActivation(i32 id) OVERRIDE;
-    static void RegisterActs();
+    virtual void ProcessState(u32 id) OVERRIDE;
+    static void BuildStateMap();
 
     i32 HealthUpdate();
     i32 BindToGrunt(GruntIdentity identity, i32 displayedValue);
 
-    virtual i32 GetDisplayedValue(CGrunt* grunt);
+protected:
+    virtual i32 GetValue(CGrunt* grunt);
+
+public:
     CGruntHealthSprite();
     CGruntHealthSprite(CUserLogic::EInlineBase) {}
     CGruntHealthSprite(CDynamic* obj);

@@ -42,7 +42,7 @@
 #include <string.h>
 
 RVA(0x000ef6b0, 0x61d)
-b32 CGrunt::StepDumbChaserBehavior() {
+b32 CGrunt::UpdateDumbChaser() {
     m_defenderPx = m_lastTilePx;
     FIND_NEAREST_ENEMY_AT_TARGET(enemy, atTarget)
 
@@ -101,8 +101,8 @@ b32 CGrunt::StepDumbChaserBehavior() {
                 && static_cast<u32>(m_dwell) > DWELL_STUCK_RESET_MS) {
                 CDynamic* object = m_object;
                 SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
-                if (static_cast<u32>(destination.m_x) < g_gameReg->GetTileGrid()->GetWidth()
-                    && static_cast<u32>(destination.m_y) < g_gameReg->GetTileGrid()->GetHeight()) {
+                if (static_cast<u32>(destination.m_x) < g_gameReg->GetMapMgr()->GetWidth()
+                    && static_cast<u32>(destination.m_y) < g_gameReg->GetMapMgr()->GetHeight()) {
                     MoveToTile(destination.m_x, destination.m_y, 0, m_arrivalFlags, 1, 0);
                 }
                 i32 routeLength = CoordCount();
@@ -116,7 +116,7 @@ b32 CGrunt::StepDumbChaserBehavior() {
 
         case AISTATE_CHASE: {
             CGrunt* target = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
-            CGrunt* nearest = m_triggerMgr->FindNearestEnemy(this);
+            CGrunt* nearest = m_triggerMgr->GetClosestEnemyGrunt(this);
             if (nearest == NULL || nearest == target) {
                 if (target == NULL || target->IsEntranceCommitted() == false
                     || !GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())) {

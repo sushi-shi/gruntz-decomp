@@ -42,7 +42,7 @@ CPtrList CPtrListPool<GruntRec>::s_freeList(0xa);
 static void NoopSync(CGruntzCommand* command);
 
 RVA(0x000bef80, 0x51)
-i32 CMultiMgr::Initialize(CGruntzMgr* mgr, CMulti* owner, CNetMgr* netMgr) {
+i32 CMultiMgr::Init(CGruntzMgr* mgr, CMulti* owner, CNetMgr* netMgr) {
     if (mgr == NULL) {
         return 0;
     }
@@ -55,13 +55,13 @@ i32 CMultiMgr::Initialize(CGruntzMgr* mgr, CMulti* owner, CNetMgr* netMgr) {
     m_mgr = mgr;
     m_owner = owner;
     m_netMgr = netMgr;
-    ResetRound();
+    Reset();
     m_commandPeriod = owner->m_commandDelay;
     return 1;
 }
 
 RVA(0x000bf000, 0xd5)
-void CMultiMgr::Shutdown() {
+void CMultiMgr::Term() {
     m_mgr = NULL;
     m_owner = NULL;
     m_netMgr = NULL;
@@ -111,7 +111,7 @@ void CMultiPlayer::ClearDrainAcks() {
 }
 
 RVA(0x000bf150, 0x58)
-void CMultiMgr::ResetRound() {
+void CMultiMgr::Reset() {
     m_commandTick = 0;
     m_batchBuilt = false;
     m_sequence = 0;
@@ -490,8 +490,8 @@ CMultiPlayer* CMultiMgr::CreateSlot(i32 index, NetSlotState state) {
     if (slot == NULL) {
         return NULL;
     }
-    (static_cast<CMultiPlayer*>(slot))->ResetSlot();
-    return slot->Initialize(m_owner, &m_mgr->GetPlayer(index), state) ? slot : NULL;
+    (static_cast<CMultiPlayer*>(slot))->Term();
+    return slot->Init(m_owner, &m_mgr->GetPlayer(index), state) ? slot : NULL;
 }
 
 RVA(0x000c0070, 0x15)
@@ -512,7 +512,7 @@ CMultiPlayer* CMultiMgr::FindSlotByPlayerId(i32 playerId) {
 }
 
 RVA(0x000c00f0, 0xaf)
-void CMultiMgr::ReconcileDrainingSlots() {
+void CMultiMgr::CheckDroppedPlayers() {
     i32 withFlag = 0;
     i32 withoutFlag = 0;
     CMultiPlayer* base = m_slots;
@@ -568,7 +568,7 @@ i32 CMultiMgr::AdvanceTick() {
         m_commandTick = nextTick;
         return 1;
     }
-    ReconcileDrainingSlots();
+    CheckDroppedPlayers();
     if (!ReadyForSequence(nextSeq)) {
         return 0;
     }

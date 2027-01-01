@@ -45,37 +45,37 @@
 #include <stddef.h>
 
 RVA(0x0007db20, 0xf1)
-i32 DispatchGruntSelectedSpriteLogic(CDynamic* owner) {
+i32 GruntSelectedSprite(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGruntSelectedSprite)
 }
 
 RVA(0x0007dc60, 0xf1)
-i32 DispatchGruntHealthSpriteLogic(CDynamic* owner) {
+i32 GruntHealthSprite(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGruntHealthSprite)
 }
 
 RVA(0x0007dda0, 0xf1)
-i32 DispatchGruntToySpriteLogic(CDynamic* owner) {
+i32 GruntToySprite(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGruntToySprite)
 }
 
 RVA(0x0007dee0, 0xf1)
-i32 DispatchGruntStaminaSpriteLogic(CDynamic* owner) {
+i32 GruntStaminaSprite(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGruntStaminaSprite)
 }
 
 RVA(0x0007e020, 0xf1)
-i32 DispatchGruntToyTimeSpriteLogic(CDynamic* owner) {
+i32 GruntToyTimeSprite(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGruntToyTimeSprite)
 }
 
 RVA(0x0007e160, 0xf1)
-i32 DispatchGruntWingzTimeSpriteLogic(CDynamic* owner) {
+i32 GruntWingzTimeSprite(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGruntWingzTimeSprite)
 }
 
 RVA(0x0007e2a0, 0xf1)
-i32 DispatchGruntPowerupSpriteLogic(CDynamic* owner) {
+i32 GruntPowerupSprite(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGruntPowerupSprite)
 }
 
@@ -96,12 +96,12 @@ template<> DATA(0x00244da8)
 CActReg CActRegPool<CGruntSelectedSprite>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0007e660, 0x102)
-void CGruntSelectedSprite::FireActivation(i32 id) {
+void CGruntSelectedSprite::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
 RVA(0x0007e7c0, 0x18d)
-void CGruntSelectedSprite::RegisterActs() {
+void CGruntSelectedSprite::BuildStateMap() {
     ACT_NAME_ID(id, "A")
     (CActRegPool<CGruntSelectedSprite>::s_table[id]) =
         static_cast<i32 (CUserLogic::*)()>(&CGruntSelectedSprite::Update);
@@ -169,12 +169,12 @@ template<> DATA(0x00244d80)
 CActReg CActRegPool<CGruntHealthSprite>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0007ed70, 0x102)
-void CGruntHealthSprite::FireActivation(i32 id) {
+void CGruntHealthSprite::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
 RVA(0x0007eed0, 0x18d)
-void CGruntHealthSprite::RegisterActs() {
+void CGruntHealthSprite::BuildStateMap() {
     ACT_NAME_ID(id, "A")
     (CActRegPool<CGruntHealthSprite>::s_table[id]) =
         static_cast<i32 (CUserLogic::*)()>(&CGruntHealthSprite::HealthUpdate);
@@ -189,7 +189,7 @@ b32 CGruntHealthSprite::BindToGrunt(GruntIdentity identity, i32 displayedValue) 
 }
 
 RVA(0x0007f160, 0xd)
-i32 CGruntHealthSprite::GetDisplayedValue(CGrunt* grunt) {
+i32 CGruntHealthSprite::GetValue(CGrunt* grunt) {
     return grunt->GetHealth();
 }
 
@@ -202,7 +202,7 @@ i32 CGruntHealthSprite::HealthUpdate() {
     if (grunt == NULL) {
         return 0;
     }
-    i32 displayedValue = GetDisplayedValue(grunt);
+    i32 displayedValue = GetValue(grunt);
     if (m_displayedValue != displayedValue) {
         m_object->SetImageFrame(MeterFrame(displayedValue));
         m_displayedValue = displayedValue;
@@ -252,12 +252,12 @@ template<> DATA(0x00244d58)
 CActReg CActRegPool<CGruntToySprite>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0007f5c0, 0x102)
-void CGruntToySprite::FireActivation(i32 id) {
+void CGruntToySprite::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
 RVA(0x0007f720, 0x18d)
-void CGruntToySprite::RegisterActs() {
+void CGruntToySprite::BuildStateMap() {
     ACT_NAME_ID(id, "A")
     (CActRegPool<CGruntToySprite>::s_table[id]) =
         static_cast<i32 (CUserLogic::*)()>(&CGruntToySprite::Update);
@@ -319,7 +319,7 @@ CGruntStaminaSprite::CGruntStaminaSprite(CDynamic* obj) : CGruntHealthSprite(obj
 }
 
 RVA(0x0007fbb0, 0xd)
-i32 CGruntStaminaSprite::GetDisplayedValue(CGrunt* grunt) {
+i32 CGruntStaminaSprite::GetValue(CGrunt* grunt) {
     return grunt->GetStamina();
 }
 
@@ -333,7 +333,7 @@ CGruntToyTimeSprite::CGruntToyTimeSprite(CDynamic* obj) : CGruntHealthSprite(obj
 }
 
 RVA(0x0007fca0, 0xd)
-i32 CGruntToyTimeSprite::GetDisplayedValue(CGrunt* grunt) {
+i32 CGruntToyTimeSprite::GetValue(CGrunt* grunt) {
     return grunt->GetToyTimePercent();
 }
 
@@ -347,7 +347,7 @@ CGruntWingzTimeSprite::CGruntWingzTimeSprite(CDynamic* obj) : CGruntHealthSprite
 }
 
 RVA(0x0007fd90, 0xd)
-i32 CGruntWingzTimeSprite::GetDisplayedValue(CGrunt* grunt) {
+i32 CGruntWingzTimeSprite::GetValue(CGrunt* grunt) {
     return grunt->m_wingzTime;
 }
 
@@ -368,12 +368,12 @@ template<> DATA(0x00244d30)
 CActReg CActRegPool<CGruntPowerupSprite>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00080020, 0x102)
-void CGruntPowerupSprite::FireActivation(i32 id) {
+void CGruntPowerupSprite::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
 RVA(0x00080180, 0x18d)
-void CGruntPowerupSprite::RegisterActs() {
+void CGruntPowerupSprite::BuildStateMap() {
     ACT_NAME_ID(id, "A")
     (CActRegPool<CGruntPowerupSprite>::s_table[id]) =
         static_cast<i32 (CUserLogic::*)()>(&CGruntPowerupSprite::Update);

@@ -12,7 +12,7 @@
 class CTileTriggerTransition : public CUserLogic, public CWapX {
 public:
     RVA(0x00011730, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_TILETRIGGERTRANSITION;
     }
 
@@ -25,8 +25,8 @@ public:
         OVERRIDE {
         SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
     }
-    virtual void FireActivation(i32 id) OVERRIDE;
-    static void RegisterActs();
+    virtual void ProcessState(u32 id) OVERRIDE;
+    static void BuildStateMap();
     b32 Init(const char* imageSetName, const char* animationName);
     i32 UpdateTransitionAnimation();
 };

@@ -42,7 +42,7 @@ public:
         m_revealedToPlayer[1] = revealedToPlayer.top;
         m_revealedToPlayer[2] = revealedToPlayer.right;
         m_revealedToPlayer[3] = revealedToPlayer.bottom;
-        SetBrickTile(brickTile);
+        SetTile(brickTile);
         return true;
     }
 
@@ -73,11 +73,11 @@ public:
         return candidate;
     }
 
-    b32 SetBrickTile(BrickTileId brickTile);
+    b32 SetTile(i32 brickTile);
 
     b32 BreakTopBrick(CGrunt* grunt);
 
-    b32 AddTopBrick(PickupType brick, PlayerSlot playerSlot);
+    b32 AddBrick(i32 brick, i32 playerSlot);
 
     b32 Serialize(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
 

@@ -38,7 +38,7 @@ CActionOptions::CActionOptions() {
 }
 
 RVA(0x000090e0, 0x100)
-i32 CActionOptions::LoadAssets() {
+i32 CActionOptions::Init() {
     m_active = false;
     m_frame = g_gameReg->World()->FindFrame("GAME_ACTIONOPTIONZMENUBAR", 1);
     if (!m_frame) {
@@ -108,7 +108,7 @@ i32 CActionOptions::Init(
 }
 
 RVA(0x000092e0, 0x8)
-void CActionOptions::Clear() {
+void CActionOptions::Term() {
     m_loaded = false;
 }
 
@@ -172,7 +172,7 @@ i32 CActionOptions::Refresh() {
 }
 
 RVA(0x000094c0, 0x131)
-i32 CActionOptions::Render() {
+i32 CActionOptions::Draw() {
     if (!m_active) {
         return 1;
     }
@@ -197,7 +197,7 @@ i32 CActionOptions::Render() {
 }
 
 RVA(0x00009650, 0xcf)
-i32 CActionOptions::UpdateHoverState(i32 mx, i32 my) {
+i32 CActionOptions::OnMouseMove(i32 mx, i32 my) {
     if (!m_active) {
         return 1;
     }

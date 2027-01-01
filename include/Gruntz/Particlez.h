@@ -16,7 +16,7 @@ public:
     CParticlez(CDynamic* obj);
 
     RVA(0x00012cd0, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_PARTICLEZ;
     }
     RVA(0x00012cf0, 0x47)
@@ -25,9 +25,9 @@ public:
         OVERRIDE {
         SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
     }
-    virtual void FireActivation(i32 id) OVERRIDE;
+    virtual void ProcessState(u32 id) OVERRIDE;
 
-    static void RegisterActs();
+    static void BuildStateMap();
     i32 Update();
 };
 

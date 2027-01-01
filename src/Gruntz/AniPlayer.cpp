@@ -25,9 +25,9 @@ RVA(0x000e5ad0, 0x84)
 i32 CAniPlayer::Start(
     CGruntzStatusBar* owner,
     CWap* host,
-    SbiCommandId cmd,
-    StatusBarTab tab,
-    RECT rc,
+    i32 cmd,
+    i32 tab,
+    CRect rc,
     const char* key,
     i32 frameStart,
     i32 frameEnd,

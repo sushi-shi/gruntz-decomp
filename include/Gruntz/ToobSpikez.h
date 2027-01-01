@@ -16,7 +16,7 @@ public:
     i32 AdvanceAnim();
 
     RVA(0x00012ba0, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_TOOBSPIKEZ;
     }
     RVA(0x00012bc0, 0x47)
@@ -25,8 +25,8 @@ public:
         OVERRIDE {
         SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
     }
-    virtual void FireActivation(i32 id) OVERRIDE;
-    static void RegisterActs();
+    virtual void ProcessState(u32 id) OVERRIDE;
+    static void BuildStateMap();
 };
 
 #endif // GRUNTZ_CTOOBSPIKEZ_H

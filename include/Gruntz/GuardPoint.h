@@ -10,7 +10,7 @@
 class CGuardPoint : public CUserLogic, public CWapX {
 public:
     RVA(0x00010350, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_GUARDPOINT;
     }
     RVA(0x00010370, 0x47)

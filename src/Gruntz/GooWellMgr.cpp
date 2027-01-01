@@ -27,7 +27,7 @@
 
 // @early-stop
 RVA(0x0006eb80, 0x5ef)
-i32 CGruntMgr::UpdateFrame(i32 deltaMs) {
+i32 CGruntMgr::Update(unsigned long deltaMs) {
     if (g_gameReg->IsSoundEnabled()) {
 
         if (m_rollingballWanted) {
@@ -194,12 +194,12 @@ i32 CGruntMgr::UpdateFrame(i32 deltaMs) {
         }
 
         if (m_gooTimer.Expired()) {
-            obj->m_statusBar->AdvanceGruntWell(1);
+            obj->m_statusBar->AddWellGoo(1);
             m_gooTimer.Start(g_buteMgr.GetDword("Multiplayer", "TimePerGoo", 0x258));
         }
 
         if (m_resourceTimer.Expired()) {
-            obj->m_statusBar->RequestResourceDelivery();
+            obj->m_statusBar->StartGruntMachine();
             m_resourceTimer.Start(g_buteMgr.GetDword("Multiplayer", "TimePerResource", 0x7530));
         }
 

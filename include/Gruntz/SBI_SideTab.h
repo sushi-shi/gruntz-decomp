@@ -28,25 +28,25 @@ public:
     }
     RVA(0x00105200, 0x55)
     virtual ~CSBI_SideTab() OVERRIDE {
-        Reset();
+        Term();
     }
 
     virtual b32 SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
         OVERRIDE;
-    virtual void Reset() OVERRIDE;
-    virtual b32 Refresh(i32 deltaMs) OVERRIDE;
-    virtual b32 Render() OVERRIDE;
+    virtual void Term() OVERRIDE;
+    virtual b32 Update(unsigned long deltaMs) OVERRIDE;
+    virtual b32 Draw() OVERRIDE;
 
-    b32 Initialize(
+    b32 Init(
         CGruntzStatusBar* owner,
         CWap* world,
-        SbiCommandId cmd,
-        StatusBarTab tab,
-        RECT rc,
+        i32 cmd,
+        i32 tab,
+        CRect rc,
         const char* key,
         i32 playerIndex,
         i32 unitIndex,
-        StatusSampleMode sampleMode,
+        i32 sampleMode,
         b32 onLeft
     );
 

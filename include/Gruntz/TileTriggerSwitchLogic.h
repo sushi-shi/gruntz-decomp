@@ -46,8 +46,8 @@ public:
         memcpy(m_linkedSwitchKeys, rect, sizeof(m_linkedSwitchKeys));
         return Setup(owner, typeId, tileX, tileY, cellKey, active, damageParam, requiredPickupType);
     }
-    virtual b32 SwitchDown();
-    virtual b32 SwitchUp();
+    virtual b32 SetDown();
+    virtual b32 SetUp();
 
     CTileTriggerSwitchLogic();
 
@@ -109,30 +109,38 @@ public:
 };
 
 class CTileExclusiveTriggerSwitchLogic : public CTileTriggerSwitchLogic {
-    virtual b32 SwitchDown() OVERRIDE;
+public:
+    virtual b32 SetDown() OVERRIDE;
 
 public:
     CTileExclusiveTriggerSwitchLogic();
 };
 
 class CTileSecretTriggerSwitchLogic : public CTileTriggerSwitchLogic {
-    virtual b32 SwitchDown() OVERRIDE;
+public:
+    virtual b32 SetDown() OVERRIDE;
 
 public:
     CTileSecretTriggerSwitchLogic();
 };
 
 class CTileTimeTriggerSwitchLogic : public CTileTriggerSwitchLogic {
-    virtual b32 SwitchDown() OVERRIDE;
-    virtual b32 SwitchUp() OVERRIDE;
+public:
+    virtual b32 SetDown() OVERRIDE;
+
+public:
+    virtual b32 SetUp() OVERRIDE;
 
 public:
     CTileTimeTriggerSwitchLogic();
 };
 
 class CCheckpointTriggerSwitchLogic : public CTileTriggerSwitchLogic {
-    virtual b32 SwitchDown() OVERRIDE;
-    virtual b32 SwitchUp() OVERRIDE;
+public:
+    virtual b32 SetDown() OVERRIDE;
+
+public:
+    virtual b32 SetUp() OVERRIDE;
 
 public:
     CCheckpointTriggerSwitchLogic();

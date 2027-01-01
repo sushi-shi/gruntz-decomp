@@ -44,9 +44,9 @@
 #include <string.h>
 
 RVA(0x0003bfa0, 0x42)
-b32 CDemo::LoadGameAssetNamespaces(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
+b32 CDemo::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     gameManager->m_strWorldFile.Empty();
-    if (!CPlay::LoadGameAssetNamespaces(gameManager, levelIndex, previousStateId)) {
+    if (!CPlay::Init(gameManager, levelIndex, previousStateId)) {
         return false;
     }
     m_demoCountdownMs = 1200000;
@@ -54,12 +54,12 @@ b32 CDemo::LoadGameAssetNamespaces(CGruntzMgr* gameManager, i32 levelIndex, i32 
 }
 
 RVA(0x0003c010, 0x5)
-void CDemo::ReleaseResources() {
-    CPlay::ReleaseResources();
+void CDemo::Term() {
+    CPlay::Term();
 }
 
 RVA(0x0003c030, 0x22)
-b32 CDemo::CompleteLevel() {
+b32 CDemo::OnNextLevel() {
     PostMessageA(m_mgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_ATTRACT), 0);
     return true;
 }
@@ -93,8 +93,8 @@ b32 CDemo::LoadLevelWorld(b32 reload) {
 }
 
 RVA(0x0003c220, 0xa4)
-b32 CDemo::Render() {
-    CPlay::Render();
+b32 CDemo::OnUpdate() {
+    CPlay::OnUpdate();
     CInputDeviceGroup* devices = g_joystickDevices;
     i32 n = devices->m_count;
     for (i32 i = 0; i < n; i++) {
@@ -111,7 +111,7 @@ b32 CDemo::Render() {
 }
 
 RVA(0x0003c300, 0x183)
-i32 DispatchDemoMoverLogic(CDynamic* owner) {
+i32 DemoMover(CDynamic* owner) {
     CLogic* record = owner->GetLogicRecord();
     switch (static_cast<DemoMoverState>(record->EventCode())) {
         case DEMO_MOVER_SCROLL_TO_TARGET: {
@@ -159,6 +159,6 @@ i32 DispatchDemoMoverLogic(CDynamic* owner) {
 }
 
 RVA(0x0003c500, 0x6)
-i32 DispatchDemoSignLogic(CDynamic* owner) {
+i32 DemoSign(CDynamic* owner) {
     return 1;
 }

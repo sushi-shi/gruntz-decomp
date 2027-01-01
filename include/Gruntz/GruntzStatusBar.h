@@ -107,26 +107,26 @@ public:
 
     RVA(0x000c8980, 0x64)
     ~CGruntzStatusBar() {
-        Teardown();
+        Term();
     }
 
     i32 BuildActiveTabContent();
     i32 BuildGameTabContent();
 
     void StartDestructWarning(i32 countdownMs);
-    i32 StartWarpStoneFly(i32 srcX, i32 srcY, WarpStoneFragment fragment);
-    void ResetGruntOvens();
-    void EmptyGruntOven(i32 idx);
-    i32 StartAvailableGruntOven();
-    void AdvanceGruntWell(i32 delta);
-    void DrainGruntWell(i32 delta);
-    void SetGruntWellTarget(i32 value);
+    i32 AddFlyingWarpStone(i32 srcX, i32 srcY, i32 fragment);
+    void ResetOvens();
+    void ResetOven(i32 idx);
+    i32 StartNextOven();
+    void AddWellGoo(i32 delta);
+    void SubtractWellGoo(i32 delta);
+    void SetWellGooLevel(i32 value);
     void SetGruntWell(i32 value);
     void UpdateStatusSystems();
     void Reset();
-    void ToggleUnitSample(i32 unitIndex);
-    void SetLeftMachineAnimation(i32 initialFrame, SbiMachineState state, i32 frameDelayMs);
-    void SetRightMachineAnimation(i32 initialFrame, SbiMachineState state, i32 frameDelayMs);
+    void ToggleSideTab(i32 unitIndex);
+    void SetLeftMachine(i32 initialFrame, i32 state, unsigned long frameDelayMs);
+    void SetRightMachine(i32 initialFrame, i32 state, unsigned long frameDelayMs);
     void FinishGruntPlacement(b32 placed);
     void ClearResourceSlot(i32 category, ResourceSlotRow row);
     i32 AddResourceToSlot(i32 category, i32 pickupValue, i32 row);
@@ -137,40 +137,40 @@ public:
     i32 BuildStatusBarTabs();
 
     i32 BuildLevelOverlay();
-    i32 PrepareNextResource();
-    i32 Initialize(CWap* world);
-    i32 Render();
-    i32 HandleClick(i32 mouseFlags, i32 screenX, i32 screenY);
-    i32 UpdateStatusBar(i32 deltaMs);
+    i32 SetNextItem();
+    i32 Init(CWap* world);
+    i32 Draw();
+    i32 OnLButtonDown(u16 mouseFlags, i32 screenX, i32 screenY);
+    i32 Update(unsigned long deltaMs);
     void BuildGameTabResumeButton(b32 show);
     void BuildGameTabPauseButton();
 
-    i32 StartGruntOven(i32);
-    void UpdateConveyorAnimations();
-    void UpdateResourceMachineAnimation();
-    void ResetResourceMachine();
-    void UpdateResourceDeliveryAnimation();
+    i32 StartOven(i32);
+    void UpdateConveyorBelts();
+    void UpdateGruntMachine();
+    void ResetGruntMachine();
+    void UpdateNextItem();
     i32 StartResourceGrinderDrop(i32 pickupValue, i32 barX, i32 barY);
-    i32 RequestResourceDelivery();
+    i32 StartGruntMachine();
     void ResetForLevel(i32);
 
     void ResetConveyorBelts();
 
     i32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
 
-    i32 GetNextResourcePickup();
-    i32 SetUnitSampleMode(i32 unitIndex, StatusSampleMode sampleMode);
-    void UpdateGruntOvens();
-    void TickGruntWell();
+    i32 GetNextItem();
+    i32 AddSideTab(i32 unitIndex, i32 sampleMode);
+    void UpdateOvens();
+    void UpdateWell();
     void UpdateResourceGrinderAnimation();
     void RefreshResourceImages();
-    void UpdateDestructWarningAnimation();
-    i32 CreateCollapsedSprite();
-    i32 SetButtonState(SbiCommandId cmd, SbiMenuItemState state);
+    void UpdateDestructButton();
+    i32 AddStatusBarSprite();
+    i32 SetMenuItemState(i32 cmd, i32 state);
 
-    void Teardown();
+    void Term();
     i32 TryActivate();
-    i32 RequestRedraw();
+    i32 Redraw();
     i32 SelectToolResource(ResourceSlotRow row);
     i32 SelectToyResource(ResourceSlotRow row);
     i32 SelectBrickResource(ResourceSlotRow row);
@@ -180,10 +180,10 @@ public:
     i32 Serialize(CArchiver* s);
     i32 Deserialize(CArchiver* s);
 
-    i32 HandleDoubleClick(i32 keyFlags, i32 screenX, i32 screenY);
+    i32 OnLButtonDblClick(u16 keyFlags, i32 screenX, i32 screenY);
 
-    i32 OnPointerRelease(i32 keyFlags, i32 x, i32 y);
-    i32 HandlePointerDrag(i32 keyFlags, i32 screenX, i32 screenY);
+    i32 OnLButtonUp(u16 keyFlags, i32 x, i32 y);
+    i32 OnMouseMove(u16 keyFlags, i32 screenX, i32 screenY);
     CStatusBarItem* HitTestItems(i32 screenX, i32 screenY);
     void ResetWidgets(b32 deleteCollapsedSprite);
     void ClearActiveTabContent();
@@ -210,19 +210,23 @@ public:
     void SetActiveTab(StatusBarTab tab) {
         m_activeTab = tab;
     }
-    i32 SetDockState(StatusBarDock state);
-    i32 RestoreStatusBar();
-    i32 SetCollapsedSpritePosition(i32 x, i32 y);
+
+private:
+    i32 SetPos(i32 state);
+
+public:
+    i32 Restore();
+    i32 SetSpritePos(i32 x, i32 y);
     i32 HitTestCollapsedSprite(i32 screenX, i32 screenY);
     i32 QueuePickupReward(i32 pickupValue, i32 score);
     void DiscardSelectedResource(i32 pickupValue);
 
-    i32 DockStatusBarLeft();
-    i32 HideStatusBar();
+    i32 GoLeft();
+    i32 Minimize();
 
     void CycleMultiplayerPlayer(i32 reverse);
 
-    i32 DockStatusBarRight();
+    i32 GoRight();
 
     StatusBarDock m_position;
     StatusBarDock m_restorePosition;

@@ -27,7 +27,7 @@ CGruntzApp::CGruntzApp() {}
 RVA_COMPGEN(0x00080880, 0x1e, ??_GCGruntzApp@@UAEPAXI@Z)
 RVA(0x000808b0, 0x60)
 CGruntzApp::~CGruntzApp() {
-    CloseResources();
+    Term();
 }
 
 RVA(0x00080930, 0x31)
@@ -55,17 +55,17 @@ b32 CGruntzApp::Init(
 }
 
 RVA(0x00080980, 0x5)
-void CGruntzApp::CloseResources() {
-    CGameApp::CloseResources();
+void CGruntzApp::Term() {
+    CGameApp::Term();
 }
 
 RVA(0x000809a0, 0x57)
-CGameWnd* CGruntzApp::InitializeGameWindow() {
+CGameWnd* CGruntzApp::OnCreateGameWindow() {
     return new CGruntzWnd;
 }
 
 RVA(0x00080a20, 0x5a)
-CGameMgr* CGruntzApp::InitializeGameManager() {
+CGameMgr* CGruntzApp::OnCreateGameManager() {
     return new CGruntzMgr;
 }
 

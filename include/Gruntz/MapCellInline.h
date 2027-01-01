@@ -13,14 +13,14 @@
 #include <Wwd/WwdGameObjectFamily.h>
 
 static inline void ClearTileBit(CGruntzMgr* reg, CDynamic* owner) {
-    reg->GetTileGrid()
+    reg->GetMapMgr()
         ->SetObjectIdAt(owner->m_screenX >> TILE_SHIFT_PX, owner->m_screenY >> TILE_SHIFT_PX, 0);
 }
 
 static inline void SetMainPlaneTile(CGruntzMgr* reg, i32 tileX, i32 tileY, i32 tile) {
     CLevelPlane* plane = reg->m_world->GetLevel()->m_mainPlane;
     SET_LEVEL_PLANE_CELL(plane, tileX, tileY, tile);
-    reg->GetTileGrid()->ComputeCellFlags(tileX, tileY, tile);
+    reg->GetMapMgr()->ComputeCellFlags(tileX, tileY, tile);
 }
 
 inline SIZE
@@ -58,7 +58,7 @@ CGruntzMapMgr::AcquireCellOccupancy(i32 tileX, i32 tileY, i32 playerIndex, i32 u
 }
 
 static inline void TBombGridClear(CDynamic* obj) {
-    CMapMgr* g = g_gameReg->GetTileGrid();
+    CMapMgr* g = g_gameReg->GetMapMgr();
     i32 cy = obj->m_screenY >> TILE_SHIFT_PX;
     i32 cx = obj->m_screenX >> TILE_SHIFT_PX;
     if (static_cast<u32>(cx) < static_cast<u32>(g->GetWidth())

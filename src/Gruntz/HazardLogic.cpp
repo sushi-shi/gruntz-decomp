@@ -75,32 +75,32 @@ inline b32 IsObjectAt(const CDynamic* object, const Coord& position) {
 }
 
 RVA(0x000af0a0, 0xf4)
-i32 DispatchRollingBallLogic(CDynamic* owner) {
+i32 RollingBall(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CRollingBall)
 }
 
 RVA(0x000af1e0, 0xf4)
-i32 DispatchSpotLightLogic(CDynamic* owner) {
+i32 SpotLight(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CSpotLight)
 }
 
 RVA(0x000af320, 0xf4)
-i32 DispatchKitchenSlimeLogic(CDynamic* owner) {
+i32 KitchenSlime(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CKitchenSlime)
 }
 
 RVA(0x000af460, 0xf4)
-i32 DispatchPathHazardLogic(CDynamic* owner) {
+i32 PathHazard(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CPathHazard)
 }
 
 RVA(0x000af5a0, 0xf4)
-i32 DispatchRainCloudLogic(CDynamic* owner) {
+i32 RainCloud(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CRainCloud)
 }
 
 RVA(0x000af6e0, 0xf4)
-i32 DispatchUFOLogic(CDynamic* owner) {
+i32 UFO(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CUFO)
 }
 
@@ -160,12 +160,12 @@ template<> DATA(0x002461b0)
 CActReg CActRegPool<CRollingBall>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000afde0, 0x102)
-void CRollingBall::FireActivation(i32 id) {
+void CRollingBall::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
 RVA(0x000aff40, 0x18d)
-void CRollingBall::RegisterActs() {
+void CRollingBall::BuildStateMap() {
     ACT_NAME_ID(id, "A")
     CActRegPool<CRollingBall>::s_table[id] = static_cast<CActHandler>(&CRollingBall::Update);
 }
@@ -187,7 +187,7 @@ i32 CRollingBall::Update() {
         if (m_lifeTimer.Expired()) {
             anim->SetImageSetByName("LEVEL_ROLLINGBALL_EXPLOSION");
             SwitchAnimationByName("LEVEL_ROLLINGBALLEXPLOSION", 0);
-            CMapMgr* map = g_gameReg->GetTileGrid();
+            CMapMgr* map = g_gameReg->GetMapMgr();
             i32 tileY = m_object->m_screenY >> TILE_SHIFT_PX;
             i32 tileX = m_object->m_screenX >> TILE_SHIFT_PX;
             if (static_cast<u32>(tileX) < map->m_width && static_cast<u32>(tileY) < map->m_height) {
@@ -211,7 +211,7 @@ i32 CRollingBall::Update() {
                 &unitIndex,
                 NULL
             )) {
-            g_gameReg->GetTriggerMgr()->StartUnitDeath(playerIndex, unitIndex, DEATH_SQUASH, -1);
+            g_gameReg->GetTriggerMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_SQUASH, -1);
         }
     }
 
@@ -221,11 +221,11 @@ i32 CRollingBall::Update() {
 
         i32 tileX = m_target.m_x >> TILE_SHIFT_PX;
         i32 tileY = m_target.m_y >> TILE_SHIFT_PX;
-        CMapMgr* map = g_gameReg->GetTileGrid();
+        CMapMgr* map = g_gameReg->GetMapMgr();
         if (static_cast<u32>(tileX) < map->m_width && static_cast<u32>(tileY) < map->m_height) {
             map->CellFlagsAtUnchecked(tileX, tileY) &= 0xefffffff;
         }
-        i32 cellFlags = g_gameReg->GetTileGrid()->CellFlagsAt(tileX, tileY);
+        i32 cellFlags = g_gameReg->GetMapMgr()->CellFlagsAt(tileX, tileY);
 
         if ((cellFlags & BRICKZ_BLOCKED_MASK) != 0 || (cellFlags & IDX(CELL_FLAG_SPECIAL)) != 0) {
             CString imageSet;
@@ -284,7 +284,7 @@ i32 CRollingBall::Update() {
                         g_buteMgr.GetDword("Hazardz", "RollingBallTimePerTile", 1000);
                     m_speed = 16.0 / static_cast<double>(timePerTile);
 
-                    CMapMgr* grid = g_gameReg->GetTileGrid();
+                    CMapMgr* grid = g_gameReg->GetMapMgr();
                     i32 ballTileY = m_object->m_screenY >> TILE_SHIFT_PX;
                     i32 ballTileX = m_object->m_screenX >> TILE_SHIFT_PX;
                     i32 tileId;
@@ -464,7 +464,7 @@ i32 CRollingBall::Update() {
         m_posX += m_object->m_screenX;
         m_posY += m_object->m_screenY;
         m_overshoot = 0.0;
-        CMapMgr* grid = g_gameReg->GetTileGrid();
+        CMapMgr* grid = g_gameReg->GetMapMgr();
         i32 targetTileX = m_target.m_x >> TILE_SHIFT_PX;
         i32 targetTileY = m_target.m_y >> TILE_SHIFT_PX;
         if (static_cast<u32>(targetTileX) < grid->m_width
@@ -608,7 +608,7 @@ template<> DATA(0x00246188)
 CActReg CActRegPool<CSpotLight>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000b1630, 0x102)
-void CSpotLight::FireActivation(i32 id) {
+void CSpotLight::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
@@ -642,7 +642,7 @@ i32 CSpotLight::UpdateSwinging() {
             );
             if (m_object->GetScore() == SPOTLIGHT_OF_UFO) {
                 g_gameReg->GetTriggerMgr()
-                    ->StartUnitDeath(m_targetPlayerIndex, m_targetUnitIndex, DEATH_MELT, -1);
+                    ->RemoveGrunt(m_targetPlayerIndex, m_targetUnitIndex, DEATH_MELT, -1);
                 i32 laser = WapRand(2);
                 CString name;
                 name.Format("LEVEL_UFOHAZARDLASER%d", laser);
@@ -651,7 +651,7 @@ i32 CSpotLight::UpdateSwinging() {
             } else {
                 grunt->SnapToLastTile(1);
                 g_gameReg->GetTriggerMgr()
-                    ->StartUnitDeath(m_targetPlayerIndex, m_targetUnitIndex, DEATH_KAROKE, -1);
+                    ->RemoveGrunt(m_targetPlayerIndex, m_targetUnitIndex, DEATH_KAROKE, -1);
                 return 0;
             }
         }
@@ -835,7 +835,7 @@ template<> DATA(0x00246228)
 CActReg CActRegPool<CKitchenSlime>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000b2940, 0x102)
-void CKitchenSlime::FireActivation(i32 id) {
+void CKitchenSlime::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
@@ -862,7 +862,7 @@ i32 CKitchenSlime::Tick() {
             NULL
         );
         if (grunt != NULL && grunt->GetPowerupType() != GRUNT_INVULNERABLE) {
-            g_gameReg->GetTriggerMgr()->StartUnitDeath(playerIndex, unitIndex, DEATH_MELT, -1);
+            g_gameReg->GetTriggerMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_MELT, -1);
         }
     }
 
@@ -974,7 +974,7 @@ b32 CKitchenSlime::StartNextTile() {
 
         i32 tileX = tile.m_x >> TILE_SHIFT_PX;
         i32 tileY = tile.m_y >> TILE_SHIFT_PX;
-        i32 cellFlags = g_gameReg->GetTileGrid()->CellFlagsAt(tileX, tileY);
+        i32 cellFlags = g_gameReg->GetMapMgr()->CellFlagsAt(tileX, tileY);
 
         if (tile.m_y >= m_object->m_extent.top && tile.m_x <= m_object->m_extent.right
             && tile.m_y <= m_object->m_extent.bottom && tile.m_x >= m_object->m_extent.left
@@ -1132,7 +1132,7 @@ template<> DATA(0x00246250)
 CActReg CActRegPool<CPathHazard>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000b3b60, 0x102)
-void CPathHazard::FireActivation(i32 id) {
+void CPathHazard::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
@@ -1170,7 +1170,7 @@ inline b32 CPathHazard::CheckGruntContact() {
         );
         if (grunt != NULL && grunt->GetPowerupType() != GRUNT_INVULNERABLE) {
             if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ || playerIndex == 0) {
-                if (OnGruntContact(playerIndex, unitIndex) == false) {
+                if (HandleCollision(playerIndex, unitIndex) == false) {
                     return false;
                 }
             }
@@ -1195,7 +1195,7 @@ inline void CPathHazard::UpdateFlash() {
 }
 
 RVA(0x000b4020, 0x26c)
-i32 CPathHazard::UpdateMovement() {
+i32 CPathHazard::Moving() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
 
     if (CheckGruntContact() == false) {
@@ -1242,15 +1242,15 @@ i32 CPathHazard::UpdateMovement() {
 }
 
 RVA(0x000b4330, 0x8)
-i32 CUFO::UpdateMovement() {
-    CPathHazard::UpdateMovement();
+i32 CUFO::Moving() {
+    CPathHazard::Moving();
     return 0;
 }
 
 RVA(0x000b4350, 0x7e)
-i32 CRainCloud::UpdateMovement() {
+i32 CRainCloud::Moving() {
     UpdateFlash();
-    CPathHazard::UpdateMovement();
+    CPathHazard::Moving();
     return 0;
 }
 
@@ -1275,10 +1275,10 @@ i32 CPathHazard::UpdateWaypointPause() {
 }
 
 RVA(0x000b4640, 0x104)
-b32 CRainCloud::OnGruntContact(i32 playerIndex, i32 unitIndex) {
+b32 CRainCloud::HandleCollision(i32 playerIndex, i32 unitIndex) {
     m_flashActive = true;
     m_flashTimer.Start(g_buteMgr.GetDword("Hazardz", "RainCloudFlashTime", 2000));
-    g_gameReg->GetTriggerMgr()->StartUnitDeath(playerIndex, unitIndex, DEATH_ELECTROCUTE, -1);
+    g_gameReg->GetTriggerMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_ELECTROCUTE, -1);
 
     if (::PtInRect(g_gameReg->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
         PlayRegistryCueIfElapsed(g_gameReg->World()->SoundRegistry(), "LEVEL_CLOUDHAZARDKILL");
@@ -1441,7 +1441,7 @@ b32 CPathHazard::SerializeDispatch(
 
 RVA(0x000b5070, 0x5)
 i32 CPathHazard::HandleMovementAct() {
-    return UpdateMovement();
+    return Moving();
 }
 
 RVA(0x000b5080, 0x5)

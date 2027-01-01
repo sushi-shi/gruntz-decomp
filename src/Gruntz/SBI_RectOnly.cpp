@@ -6,16 +6,16 @@
 #include <Ints.h>
 
 RVA(0x000e86e0, 0x53)
-b32 CSBI_RectOnly::Setup(
+b32 CSBI_RectOnly::Init(
     CGruntzStatusBar* owner,
     CWap* world,
-    SbiCommandId cmd,
-    StatusBarTab tab,
-    RECT rc,
+    i32 cmd,
+    i32 tab,
+    CRect rc,
     const char* key,
     i32 frameIndex
 ) {
-    if (!CStatusBarItem::Setup(owner, world, cmd, tab, rc, key, frameIndex)) {
+    if (!CStatusBarItem::Init(owner, world, cmd, tab, rc, key, frameIndex)) {
         return false;
     }
     SetEnabled(true);
@@ -23,9 +23,9 @@ b32 CSBI_RectOnly::Setup(
 }
 
 RVA(0x000e8760, 0x1)
-void CSBI_RectOnly::Reset() {}
+void CSBI_RectOnly::Term() {}
 
 RVA(0x000e8780, 0x8)
-b32 CSBI_RectOnly::Refresh(i32) {
+b32 CSBI_RectOnly::Update(unsigned long) {
     return true;
 }

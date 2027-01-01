@@ -14,7 +14,7 @@ public:
     SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
     RVA(0x000106e0, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_GRUNTCREATIONPOINT;
     }
 
@@ -22,9 +22,9 @@ public:
     CGruntCreationPoint() {}
     CGruntCreationPoint(CDynamic* obj);
 
-    static void RegisterActs();
+    static void BuildStateMap();
 
-    virtual void FireActivation(i32 id) OVERRIDE;
+    virtual void ProcessState(u32 id) OVERRIDE;
     static CActReg m_stateMap;
     i32 AdvanceAnim();
 };

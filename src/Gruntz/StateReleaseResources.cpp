@@ -10,7 +10,7 @@
 #include <stddef.h>
 
 RVA(0x000fa150, 0x74)
-void CState::ReleaseResources() {
+void CState::Term() {
     if (m_world == NULL) {
         m_ready = false;
         return;

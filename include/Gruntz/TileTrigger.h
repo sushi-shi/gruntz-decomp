@@ -9,7 +9,7 @@
 class CTileSecretTrigger : public CTileTrigger {
 public:
     RVA(0x000114f0, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_TILESECRETTRIGGER;
     }
     CTileSecretTrigger() {}
@@ -19,7 +19,7 @@ public:
 class CGiantRock : public CTileTrigger {
 public:
     RVA(0x000115b0, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_GIANTROCK;
     }
     CGiantRock() {}
@@ -29,7 +29,7 @@ public:
 class CCoveredPowerup : public CTileTrigger {
 public:
     RVA(0x00011670, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_COVEREDPOWERUP;
     }
     CCoveredPowerup() : CTileTrigger(CUserLogic::INLINE_BASE) {}

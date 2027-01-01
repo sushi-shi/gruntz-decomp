@@ -105,52 +105,52 @@ RVA_DYNINIT(0x0003d260, 0x5, s_gruntDirCenter)
 RVA_DYNINIT(0x0003d280, 0x1a, s_gruntDirCenter)
 
 RVA(0x0003d2b0, 0xf1)
-i32 DispatchGruntStartingPointLogic(CDynamic* owner) {
+i32 GruntStartingPoint(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGruntStartingPoint)
 }
 
 RVA(0x0003d3f0, 0xf1)
-i32 DispatchExitTriggerLogic(CDynamic* owner) {
+i32 ExitTrigger(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CExitTrigger)
 }
 
 RVA(0x0003d530, 0xf1)
-i32 DispatchGruntCreationPointLogic(CDynamic* owner) {
+i32 GruntCreationPoint(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGruntCreationPoint)
 }
 
 RVA(0x0003d670, 0xf1)
-i32 DispatchWormholeLogic(CDynamic* owner) {
+i32 Wormhole(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CWormhole)
 }
 
 RVA(0x0003d7b0, 0xf1)
-i32 DispatchGruntPuddleLogic(CDynamic* owner) {
+i32 GruntPuddle(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGruntPuddle)
 }
 
 RVA(0x0003d8f0, 0xf1)
-i32 DispatchTeleporterLogic(CDynamic* owner) {
+i32 Teleporter(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CTeleporter)
 }
 
 RVA(0x0003da30, 0xf1)
-i32 DispatchSecretTeleporterTriggerLogic(CDynamic* owner) {
+i32 SecretTeleporterTrigger(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CSecretTeleporterTrigger)
 }
 
 RVA(0x0003db70, 0xf4)
-i32 DispatchWarlordLogic(CDynamic* owner) {
+i32 Warlord(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CWarlord)
 }
 
 RVA(0x0003dcb0, 0xf1)
-i32 DispatchFortressFlagLogic(CDynamic* owner) {
+i32 FortressFlag(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CFortressFlag)
 }
 
 RVA(0x0003ddf0, 0xf1)
-i32 DispatchSecretLevelTriggerLogic(CDynamic* owner) {
+i32 SecretLevelTrigger(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CSecretLevelTrigger)
 }
 
@@ -172,7 +172,7 @@ DATA(0x002446d8)
 CActReg CGruntStartingPoint::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0003e1a0, 0x102)
-void CGruntStartingPoint::FireActivation(i32 id) {
+void CGruntStartingPoint::ProcessState(u32 id) {
     if (m_stateMap[id] != NULL) {
         (this->*m_stateMap[id])();
     }
@@ -249,14 +249,14 @@ DATA(0x00244700)
 CActReg CGruntCreationPoint::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0003e960, 0x102)
-void CGruntCreationPoint::FireActivation(i32 id) {
+void CGruntCreationPoint::ProcessState(u32 id) {
     if (m_stateMap[id] != NULL) {
         (this->*m_stateMap[id])();
     }
 }
 
 RVA(0x0003eac0, 0x18d)
-void CGruntCreationPoint::RegisterActs() {
+void CGruntCreationPoint::BuildStateMap() {
     REGISTER_ACT(m_stateMap, "A", &CGruntCreationPoint::AdvanceAnim);
 }
 
@@ -369,14 +369,14 @@ DATA(0x002445c0)
 CActReg CExitTrigger::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0003f290, 0x102)
-void CExitTrigger::FireActivation(i32 id) {
+void CExitTrigger::ProcessState(u32 id) {
     if (m_stateMap[id] != NULL) {
         (this->*m_stateMap[id])();
     }
 }
 
 RVA(0x0003f3f0, 0x18d)
-void CExitTrigger::RegisterActs() {
+void CExitTrigger::BuildStateMap() {
     REGISTER_ACT(m_stateMap, "A", &CExitTrigger::AdvanceAnim);
 }
 
@@ -417,8 +417,7 @@ i32 CExitTrigger::AdvanceAnim() {
             }
             g_gameReg->GetGameStats()->RecordFlagCapture(hitPlayerIndex, owningPlayer);
             g_gameReg->GetTriggerMgr()->StartPlayerDefeatSequence(owningPlayer);
-            g_gameReg->GetTriggerMgr()
-                ->StartUnitDeath(hitPlayerIndex, hitUnitIndex, DEATH_EXIT, -1);
+            g_gameReg->GetTriggerMgr()->RemoveGrunt(hitPlayerIndex, hitUnitIndex, DEATH_EXIT, -1);
             if (m_warlordLogic != NULL) {
                 m_warlordLogic->ResolveDeathAnimation();
                 m_warlordLogic = NULL;
@@ -438,7 +437,7 @@ i32 CExitTrigger::AdvanceAnim() {
             POSITION pos = grp->GetHeadPosition();
             while (pos != NULL) {
                 CDynamic* cur = grp->NextChild(pos);
-                if (cur->GetLogicRecord()->GetDispatch() == DispatchGruntCreationPointLogic
+                if (cur->GetLogicRecord()->GetDispatch() == GruntCreationPoint
                     && cur->GetSmarts() == owningPlayer) {
                     cur->SetSmarts(hitPlayerIndex);
                     CShadeTable* tbl = g_gameReg->GruntPalettes()->GetShadeTable(
@@ -453,7 +452,7 @@ i32 CExitTrigger::AdvanceAnim() {
                         static_cast<CPlay*>(g_gameReg->GetCurrentState())->m_startMarkers.Add(mark);
                     }
                 }
-                if (cur->GetLogicRecord()->GetDispatch() == DispatchFortressFlagLogic
+                if (cur->GetLogicRecord()->GetDispatch() == FortressFlag
                     && cur->GetSmarts() == owningPlayer) {
                     cur->SetSmarts(hitPlayerIndex);
                     CShadeTable* tbl = g_gameReg->GruntPalettes()->GetShadeTable(
@@ -497,8 +496,7 @@ i32 CExitTrigger::AdvanceAnim() {
             while (pos != NULL) {
                 CDynamic* cur = grp->NextChild(pos);
                 LogicRecordDispatchFn dispatch = cur->GetLogicRecord()->GetDispatch();
-                if (dispatch == DispatchGruntCreationPointLogic
-                    || dispatch == DispatchFortressFlagLogic) {
+                if (dispatch == GruntCreationPoint || dispatch == FortressFlag) {
                     if (cur->GetSmarts() == m_object->GetSmarts()) {
                         i32 x = cur->m_screenX;
                         i32 y = cur->m_screenY;
@@ -575,7 +573,7 @@ DATA(0x00244660)
 CActReg CWormhole::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00040050, 0x102)
-void CWormhole::FireActivation(i32 id) {
+void CWormhole::ProcessState(u32 id) {
     if (m_stateMap[id] != NULL) {
         (this->*m_stateMap[id])();
     }
@@ -611,7 +609,7 @@ i32 CWormhole::Idle() {
         CDynamic* obj = g_gameReg->World()->ChildGroup()->NextChild(pos);
         if (obj != NULL) {
             CLogic* record = obj->GetLogicRecord();
-            if (record->GetDispatch() == &DispatchTeleporterLogic && obj->m_screenX == teleporterX
+            if (record->GetDispatch() == &Teleporter && obj->m_screenX == teleporterX
                 && obj->m_screenY == teleporterY && record->UserLogic() != NULL) {
                 static_cast<CTeleporter*>(record->UserLogic())->SetOpen();
             }
@@ -641,7 +639,7 @@ DATA(0x002445e8)
 CActReg CGruntPuddle::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00040750, 0x102)
-void CGruntPuddle::FireActivation(i32 id) {
+void CGruntPuddle::ProcessState(u32 id) {
     if (m_stateMap[id] != NULL) {
         (this->*m_stateMap[id])();
     }
@@ -683,7 +681,7 @@ i32 CGruntPuddle::Idle() {
     if (m_placed != false) {
         CGruntzMgr* reg = g_gameReg;
         i32 ty = m_tileY;
-        CMapMgr* grid = reg->GetTileGrid();
+        CMapMgr* grid = reg->GetMapMgr();
         i32 tx = m_tileX;
         i32 flags = grid->CellFlagsAt(tx, ty);
         if ((flags & BRICKZ_BLOCKED_MASK) != 0 || (flags & IDX(CELL_FLAG_SPECIAL)) != 0) {
@@ -830,7 +828,7 @@ DATA(0x002446b0)
 CActReg CTeleporter::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00041520, 0x102)
-void CTeleporter::FireActivation(i32 id) {
+void CTeleporter::ProcessState(u32 id) {
     if (m_stateMap[id] != NULL) {
         (this->*m_stateMap[id])();
     }
@@ -900,7 +898,7 @@ i32 CTeleporter::Idle() {
     }
 
     if (static_cast<TeleporterKind>(m_object->GetSmarts()) == TELEPORTER_SECRET) {
-        grunt->TryTeleportToCell(m_object->m_speedX, m_object->m_speedY, true, true);
+        grunt->Teleport(m_object->m_speedX, m_object->m_speedY, true, true);
         g_gameReg->GetGameStats()->m_secretsFound++;
         SwitchAnimationByName("GAME_TELEPORTERCLOSE", 0);
         CSprite* s = m_object;
@@ -932,7 +930,7 @@ i32 CTeleporter::Idle() {
         spawned->SetSpeedX(m_object->m_screenX);
         spawned->SetSpeedY(m_object->m_screenY);
         spawned->SetSmarts(m_object->GetHealth());
-        grunt->TryTeleportToCell(m_object->m_speedX, m_object->m_speedY, false, false);
+        grunt->Teleport(m_object->m_speedX, m_object->m_speedY, false, false);
         SwitchAnimationByName("GAME_TELEPORTERCLOSE", 0);
     }
 
@@ -969,14 +967,14 @@ DATA(0x00244688)
 CActReg CSecretTeleporterTrigger::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00042150, 0x102)
-void CSecretTeleporterTrigger::FireActivation(i32 id) {
+void CSecretTeleporterTrigger::ProcessState(u32 id) {
     if (m_stateMap[id] != NULL) {
         (this->*m_stateMap[id])();
     }
 }
 
 RVA(0x000422b0, 0x18d)
-void CSecretTeleporterTrigger::RegisterActs() {
+void CSecretTeleporterTrigger::BuildStateMap() {
     REGISTER_ACT(m_stateMap, "A", &CSecretTeleporterTrigger::Idle);
 }
 
@@ -1002,14 +1000,14 @@ DATA(0x00244598)
 CActReg CSecretLevelTrigger::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00042760, 0x102)
-void CSecretLevelTrigger::FireActivation(i32 id) {
+void CSecretLevelTrigger::ProcessState(u32 id) {
     if (m_stateMap[id] != NULL) {
         (this->*m_stateMap[id])();
     }
 }
 
 RVA(0x000428c0, 0x18d)
-void CSecretLevelTrigger::RegisterActs() {
+void CSecretLevelTrigger::BuildStateMap() {
     REGISTER_ACT(m_stateMap, "A", &CSecretLevelTrigger::Idle);
 }
 
@@ -1033,7 +1031,7 @@ i32 CSecretLevelTrigger::Idle() {
             equipped = false;
         }
         if (equipped != false) {
-            g_gameReg->GetTriggerMgr()->StartUnitDeath(playerIndex, unitIndex, DEATH_DRAIN, -1);
+            g_gameReg->GetTriggerMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_DRAIN, -1);
         }
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
     }
@@ -1299,7 +1297,7 @@ DATA(0x00244610)
 CActReg CWarlord::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00044640, 0x102)
-void CWarlord::FireActivation(i32 id) {
+void CWarlord::ProcessState(u32 id) {
     if (m_stateMap[id] != NULL) {
         (this->*m_stateMap[id])();
     }
@@ -1644,14 +1642,14 @@ DATA(0x00244638)
 CActReg CFortressFlag::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x00046080, 0x102)
-void CFortressFlag::FireActivation(i32 id) {
+void CFortressFlag::ProcessState(u32 id) {
     if (m_stateMap[id] != NULL) {
         (this->*m_stateMap[id])();
     }
 }
 
 RVA(0x000461e0, 0x18d)
-void CFortressFlag::RegisterActs() {
+void CFortressFlag::BuildStateMap() {
     REGISTER_ACT(m_stateMap, "A", &CFortressFlag::AdvanceAnim);
 }
 

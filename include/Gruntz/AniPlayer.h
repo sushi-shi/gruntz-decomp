@@ -16,9 +16,9 @@ public:
     i32 Start(
         CGruntzStatusBar* owner,
         CWap* host,
-        SbiCommandId cmd,
-        StatusBarTab tab,
-        RECT rc,
+        i32 cmd,
+        i32 tab,
+        CRect rc,
         const char* key,
         i32 frameStart,
         i32 frameEnd,

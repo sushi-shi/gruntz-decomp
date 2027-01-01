@@ -44,12 +44,12 @@
 #include <string.h>
 
 RVA(0x000ecc90, 0x86a)
-b32 CGrunt::StepBrickLayerBehavior() {
+b32 CGrunt::UpdateBrickz() {
     if (IsAnimationAct("I")) {
         return true;
     }
     m_defenderPx = m_lastTilePx;
-    CMapMgr* grid = g_gameReg->GetTileGrid();
+    CMapMgr* grid = g_gameReg->GetMapMgr();
     grid->Clip(NULL);
 
     i32 tileX = ScanCell().m_x;
@@ -149,7 +149,7 @@ b32 CGrunt::StepBrickLayerBehavior() {
             }
             if (best != INT_MAX) {
                 if (abs(bestTile.m_x - tileX) <= 1 && abs(bestTile.m_y - tileY) <= 1) {
-                    m_triggerMgr->UseEquippedToolAt(
+                    m_triggerMgr->UseTool(
                         GetPlayerIndex(),
                         GetUnitIndex(),
                         TileCenterPixel(bestTile.m_x),
@@ -173,12 +173,8 @@ b32 CGrunt::StepBrickLayerBehavior() {
     if ((cell.m_flags & IDX(CELL_FLAG_HIDDEN_POWERUP)) != 0
         || cell.m_typeCode == TILEKIND_GAUNTLET_BRICK_A
         || cell.m_typeCode == TILEKIND_GAUNTLET_BRICK_B) {
-        m_triggerMgr->UseEquippedToolAt(
-            GetPlayerIndex(),
-            GetUnitIndex(),
-            TileCenterPixel(col),
-            TileCenterPixel(row)
-        );
+        m_triggerMgr
+            ->UseTool(GetPlayerIndex(), GetUnitIndex(), TileCenterPixel(col), TileCenterPixel(row));
         SetEntrancePos(1, 1);
         ResetDwell();
     }

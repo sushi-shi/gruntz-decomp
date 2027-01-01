@@ -144,7 +144,7 @@ b32 CBattlezAiController::LoadConfig(
     m_game = mgr;
     m_playerIndex = playerIndex;
     m_triggerMgr = mgr->GetTriggerMgr();
-    m_tileGrid = mgr->GetTileGrid();
+    m_tileGrid = mgr->GetMapMgr();
     m_play = static_cast<CPlay*>(mgr->GetCurrentState());
     m_tileTriggers = m_play->GetTileTriggers();
     m_active = true;
@@ -161,7 +161,7 @@ b32 CBattlezAiController::LoadConfig(
 
     for (CDynamic* cur = mgr->World()->ChildGroup()->FirstChild(); cur != NULL;
          cur = mgr->World()->ChildGroup()->NextChild()) {
-        if (cur->GetLogicRecord()->GetDispatch() == &DispatchGruntCreationPointLogic
+        if (cur->GetLogicRecord()->GetDispatch() == &GruntCreationPoint
             && cur->GetSmarts() == playerIndex) {
             Coord* slot = g_coordPool.Pop();
             slot->m_x = cur->m_screenX / TILE_SIZE_PX;
@@ -172,7 +172,7 @@ b32 CBattlezAiController::LoadConfig(
 
     for (CDynamic* cur2 = mgr->World()->ChildGroup()->FirstChild(); cur2 != NULL;
          cur2 = mgr->World()->ChildGroup()->NextChild()) {
-        if (cur2->GetLogicRecord()->GetDispatch() == &DispatchExitTriggerLogic
+        if (cur2->GetLogicRecord()->GetDispatch() == &ExitTrigger
             && cur2->GetSmarts() == playerIndex) {
             m_baseTile.m_x = cur2->m_screenX / TILE_SIZE_PX;
             m_baseTile.m_y = cur2->m_screenY / TILE_SIZE_PX;
@@ -182,7 +182,7 @@ b32 CBattlezAiController::LoadConfig(
 
     for (CDynamic* cur3 = mgr->World()->ChildGroup()->FirstChild(); cur3 != NULL;
          cur3 = mgr->World()->ChildGroup()->NextChild()) {
-        if (cur3->GetLogicRecord()->GetDispatch() == &DispatchWayPointLogic
+        if (cur3->GetLogicRecord()->GetDispatch() == &WayPoint
             && cur3->GetSmarts() == playerIndex) {
             Coord* slot = g_coordPool.Pop();
             slot->m_x = cur3->m_screenX >> TILE_SHIFT_PX;
@@ -499,7 +499,7 @@ candidateFound:
     );
     i32 cell;
     if (allowReserved != false) {
-        cell = m_game->GetTriggerMgr()->SpawnGrunt(
+        cell = m_game->GetTriggerMgr()->AddGrunt(
             m_playerIndex,
             screen.m_x,
             screen.m_y,
@@ -515,7 +515,7 @@ candidateFound:
             NULL
         );
     } else {
-        cell = m_game->GetTriggerMgr()->SpawnGrunt(
+        cell = m_game->GetTriggerMgr()->AddGrunt(
             m_playerIndex,
             screen.m_x,
             screen.m_y,
@@ -894,7 +894,7 @@ b32 CBattlezAiController::UpdateUnits() {
                 lowerRight.m_y + radius
             );
             if (IsEnemyInRect(spell)) {
-                m_triggerMgr->UseEquippedToolAt(
+                m_triggerMgr->UseTool(
                     unit->GetPlayerIndex(),
                     unit->GetUnitIndex(),
                     unit->LastTilePx().m_x,
@@ -1002,7 +1002,7 @@ b32 CBattlezAiController::UpdateUnits() {
                 TileCenterPixel(destination->m_x),
                 TileCenterPixel(destination->m_y)
             );
-            unit->StartWalkAnimation();
+            unit->SetMoving();
             return true;
         }
     }
@@ -1126,7 +1126,7 @@ b32 CBattlezAiController::ValidateUnitPath(CGrunt* unit) {
             if (secondCellFlags & IDX(CELL_FLAG_BREAKABLE)) {
                 i32 firstCellFlags = m_tileGrid->CellFlagsAt(ax, ay);
                 if (!(firstCellFlags & IDX(CELL_FLAG_SPECIAL))) {
-                    m_triggerMgr->UseEquippedToolAt(
+                    m_triggerMgr->UseTool(
                         unit->GetPlayerIndex(),
                         unit->GetUnitIndex(),
                         ax * TILE_SIZE_PX + TILE_HALF_PX,
@@ -1144,7 +1144,7 @@ b32 CBattlezAiController::ValidateUnitPath(CGrunt* unit) {
         i32 pathHeadFlags = pathHeadCell.m_flags;
         if ((pathHeadFlags & IDX(CELL_FLAG_HIDDEN_POWERUP)) && prim == PICKUP_BRICK
             && unit->GetBattlezTask() == BZTASK_CARRY_BRICK) {
-            m_triggerMgr->UseEquippedToolAt(
+            m_triggerMgr->UseTool(
                 unit->GetPlayerIndex(),
                 unit->GetUnitIndex(),
                 cx * TILE_SIZE_PX + TILE_HALF_PX,
@@ -1261,7 +1261,7 @@ b32 CBattlezAiController::ValidateUnitPath(CGrunt* unit) {
                             oy * TILE_SIZE_PX + TILE_HALF_PX
                         )
                         != 0) {
-                        m_triggerMgr->UseEquippedToolAt(
+                        m_triggerMgr->UseTool(
                             unit->GetPlayerIndex(),
                             unit->GetUnitIndex(),
                             ox * TILE_SIZE_PX + TILE_HALF_PX,
@@ -1472,7 +1472,7 @@ b32 CBattlezAiController::HandleUnitContact(CGrunt* actor, CGrunt* other) {
         if (actor->IsInToyUseRange(ul->m_screenX, ul->m_screenY) != 0) {
             if (actor->GetCarriedToyType() == PICKUP_SCROLL) {
                 CDynamic* tl = actor->GetSpriteObject();
-                m_triggerMgr->UseToyAt(
+                m_triggerMgr->UseToy(
                     actor->GetPlayerIndex(),
                     actor->GetUnitIndex(),
                     tl->m_screenX,
@@ -1480,7 +1480,7 @@ b32 CBattlezAiController::HandleUnitContact(CGrunt* actor, CGrunt* other) {
                 );
             } else {
                 CDynamic* ul2 = other->GetSpriteObject();
-                m_triggerMgr->UseToyAt(
+                m_triggerMgr->UseToy(
                     actor->GetPlayerIndex(),
                     actor->GetUnitIndex(),
                     ul2->m_screenX,
@@ -1792,7 +1792,7 @@ b32 CBattlezAiController::RouteToNearbyPickup(CGrunt* unit) {
     CDynamicMgr* coll = m_game->World()->ChildGroup();
     CDynamic* g = coll->FirstSpriteChild();
     while (g != NULL) {
-        if (g->GetLogicRecord()->GetDispatch() == &DispatchInGameIconLogic && !g->IsHidden()) {
+        if (g->GetLogicRecord()->GetDispatch() == &InGameIcon && !g->IsHidden()) {
             b32 special = false;
 
             switch (static_cast<PickupType>(g->GetSmarts())) {
@@ -2011,7 +2011,7 @@ b32 CBattlezAiController::ResolveArrival(CGrunt* g) {
 
     if ((maskFlags & IDX(CELL_FLAG_HIDDEN_POWERUP)) && type == PICKUP_BRICK
         && g->GetBattlezTask() == BZTASK_CARRY_BRICK) {
-        m_triggerMgr->UseEquippedToolAt(
+        m_triggerMgr->UseTool(
             g->GetPlayerIndex(),
             g->GetUnitIndex(),
             (first.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -2024,7 +2024,7 @@ b32 CBattlezAiController::ResolveArrival(CGrunt* g) {
     if ((maskFlags & IDX(CELL_FLAG_GAUNTLET_BRICK)) && type == PICKUP_BRICK
         && g->GetBattlezTask() == BZTASK_CARRY_BRICK) {
         if (m_tileGrid->CellTypeAt(first.m_x, first.m_y) != TILEKIND_GAUNTLET_BRICK_C) {
-            m_triggerMgr->UseEquippedToolAt(
+            m_triggerMgr->UseTool(
                 g->GetPlayerIndex(),
                 g->GetUnitIndex(),
                 (first.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -2053,7 +2053,7 @@ b32 CBattlezAiController::ResolveArrival(CGrunt* g) {
         if (g->ResolveEquippedToolType(er) == PICKUP_BOMB
             || g->ResolveEquippedToolType(er) == PICKUP_TIMEBOMB) {
             if (g->ResolveEquippedToolType(er) == PICKUP_BOMB) {
-                m_triggerMgr->UseEquippedToolAt(
+                m_triggerMgr->UseTool(
                     g->GetPlayerIndex(),
                     g->GetUnitIndex(),
                     (first.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -2072,12 +2072,8 @@ b32 CBattlezAiController::ResolveArrival(CGrunt* g) {
                             }
                             DECLARE_TILE_CENTER_PIXEL_PAIR(hitX, hitY, col, row)
                             if (g->IsWithinReach(hitX, hitY) != 0) {
-                                m_triggerMgr->UseEquippedToolAt(
-                                    g->GetPlayerIndex(),
-                                    g->GetUnitIndex(),
-                                    hitX,
-                                    hitY
-                                );
+                                m_triggerMgr
+                                    ->UseTool(g->GetPlayerIndex(), g->GetUnitIndex(), hitX, hitY);
                             }
                             return true;
                         }
@@ -2097,7 +2093,7 @@ b32 CBattlezAiController::ResolveArrival(CGrunt* g) {
                     ResolveTileClaim(g, first, true);
                     return true;
                 }
-                m_triggerMgr->UseEquippedToolAt(
+                m_triggerMgr->UseTool(
                     g->GetPlayerIndex(),
                     g->GetUnitIndex(),
                     (first.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -2138,7 +2134,7 @@ b32 CBattlezAiController::ResolveArrival(CGrunt* g) {
                     }
                 }
             }
-            m_triggerMgr->UseEquippedToolAt(
+            m_triggerMgr->UseTool(
                 g->GetPlayerIndex(),
                 g->GetUnitIndex(),
                 (first.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -2167,7 +2163,7 @@ b32 CBattlezAiController::ResolveArrival(CGrunt* g) {
         PickupType er2 = g->GetActivePickupType();
         if (g->ResolveEquippedToolType(er2) != PICKUP_WINGZ) {
             if (g->ResolveEquippedToolType(er2) == PICKUP_SHOVEL) {
-                m_triggerMgr->UseEquippedToolAt(
+                m_triggerMgr->UseTool(
                     g->GetPlayerIndex(),
                     g->GetUnitIndex(),
                     (first.m_x << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -3096,7 +3092,7 @@ b32 CBattlezAiController::TryResurrectGruntAt(i32 tileX, i32 tileY) {
     if (occupied >= m_game->GetPlayer(m_playerIndex).GetMaxGruntz()) {
         return false;
     }
-    i32 unitIndex = m_triggerMgr->SpawnGrunt(
+    i32 unitIndex = m_triggerMgr->AddGrunt(
         m_playerIndex,
         (tileX << TILE_SHIFT_PX) + TILE_HALF_PX,
         (tileY << TILE_SHIFT_PX) + TILE_HALF_PX,

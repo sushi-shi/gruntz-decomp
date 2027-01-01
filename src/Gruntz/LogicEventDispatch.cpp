@@ -17,25 +17,25 @@
 #include <strstrea.h>
 
 RVA(0x0016e4c0, 0xf)
-i32 DispatchLogicHit(CDynamic* obj) {
-    return obj->GetLogicRecord()->UserLogic()->AdvanceAnimation();
+i32 LogicHit(CDynamic* obj) {
+    return obj->GetLogicRecord()->UserLogic()->Hit();
 }
 
 RVA(0x0016e4d0, 0xf)
 i32 DispatchLogicAttack(CDynamic* obj) {
-    return obj->GetLogicRecord()->UserLogic()->StepAttackFire();
+    return obj->GetLogicRecord()->UserLogic()->Attack();
 }
 
 RVA(0x0016e4e0, 0xf)
-i32 DispatchLogicBump(CDynamic* obj) {
-    return obj->GetLogicRecord()->UserLogic()->RecordFrameTick();
+i32 LogicBump(CDynamic* obj) {
+    return obj->GetLogicRecord()->UserLogic()->Bump();
 }
 
 RVA(0x0016e4f0, 0x19b)
 i32 DispatchLogicEvent(CUserLogic* ar) {
     CString* entry = &g_typeColl[ar->m_logicRecord->EventCode()];
     ar->StepBehavior(entry->GetBuffer(0));
-    ar->FireActivation(ar->m_logicRecord->EventCode());
+    ar->ProcessState(ar->m_logicRecord->EventCode());
 
     entry = &g_typeColl[ar->m_logicRecord->EventCode()];
     ar->FinalizeStep(entry->GetBuffer(0));

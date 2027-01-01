@@ -44,7 +44,7 @@
 #include <string.h>
 
 RVA(0x000f0130, 0x7c0)
-b32 CGrunt::StepGauntletGruntBehavior() {
+b32 CGrunt::UpdateGauntletz() {
     if (IsAnimationAct("I")) {
         return true;
     }
@@ -115,9 +115,9 @@ b32 CGrunt::StepGauntletGruntBehavior() {
                 if (IsArrivalRerollPending()) {
                     CDynamic* object = m_object;
                     SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
-                    if (static_cast<u32>(destination.m_x) < g_gameReg->GetTileGrid()->GetWidth()
+                    if (static_cast<u32>(destination.m_x) < g_gameReg->GetMapMgr()->GetWidth()
                         && static_cast<u32>(destination.m_y)
-                               < g_gameReg->GetTileGrid()->GetHeight()) {
+                               < g_gameReg->GetMapMgr()->GetHeight()) {
                         MoveToTile(destination.m_x, destination.m_y, 0, m_arrivalFlags, 1, 0);
                     }
                     i32 routeLength = CoordCount();
@@ -134,7 +134,7 @@ b32 CGrunt::StepGauntletGruntBehavior() {
 
         case AISTATE_CHASE: {
             CGrunt* target = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
-            CGrunt* nearest = m_triggerMgr->FindNearestEnemy(this);
+            CGrunt* nearest = m_triggerMgr->GetClosestEnemyGrunt(this);
             if (nearest == NULL || nearest == target) {
                 if (target == NULL || target->IsEntranceCommitted() == false
                     || !GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())) {
@@ -198,13 +198,13 @@ b32 CGrunt::StepGauntletGruntBehavior() {
 
     if (!CoordsEmpty()) {
         Coord* step = GetHeadCoord();
-        BrickzCell& cell = g_gameReg->GetTileGrid()->CellAtUnchecked(step->m_x, step->m_y);
+        BrickzCell& cell = g_gameReg->GetMapMgr()->CellAtUnchecked(step->m_x, step->m_y);
         if ((cell.m_flags & IDX(CELL_FLAG_BREAKABLE)) != 0) {
             SetEntrancePos(1, 1);
             if (!CoordsEmpty()) {
                 RecycleCoords();
             }
-            g_gameReg->GetTriggerMgr()->UseEquippedToolAt(
+            g_gameReg->GetTriggerMgr()->UseTool(
                 m_playerIndex,
                 m_unitIndex,
                 TileCenterPixel(step->m_x),

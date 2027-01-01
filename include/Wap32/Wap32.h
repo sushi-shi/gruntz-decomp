@@ -26,11 +26,11 @@ public:
     }
 
     RVA(0x00094c40, 0x5)
-    virtual b32 PreDispatchMessage(UINT, WPARAM, LPARAM) {
+    virtual b32 OnMessage(UINT, WPARAM, LPARAM) {
         return false;
     }
     RVA(0x00094c60, 0x5)
-    virtual b32 HandleWindowCommand(i32, i32, i32) {
+    virtual b32 OnCommand(u16, u32, long) {
         return false;
     }
 
@@ -50,34 +50,34 @@ public:
 
     virtual b32 OnDestroy();
     RVA(0x00094ca0, 0x5)
-    virtual b32 OnLButtonDown(WPARAM keyFlags, i32 x, i32 y) {
+    virtual b32 OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
         return false;
     }
     RVA(0x00094cc0, 0x5)
-    virtual b32 OnRButtonDown(WPARAM keyFlags, i32 x, i32 y) {
+    virtual b32 OnRButtonDown(u16 keyFlags, i32 x, i32 y) {
         return false;
     }
     RVA(0x00094ce0, 0x5)
-    virtual b32 OnLButtonUp(WPARAM keyFlags, i32 x, i32 y) {
+    virtual b32 OnLButtonUp(u16 keyFlags, i32 x, i32 y) {
         return false;
     }
     RVA(0x00094d00, 0x5)
-    virtual b32 OnRButtonUp(WPARAM keyFlags, i32 x, i32 y) {
+    virtual b32 OnRButtonUp(u16 keyFlags, i32 x, i32 y) {
         return false;
     }
     RVA(0x00094d20, 0x5)
-    virtual b32 OnMouseMove(WPARAM keyFlags, i32 x, i32 y) {
+    virtual b32 OnMouseMove(u16 keyFlags, i32 x, i32 y) {
         return false;
     }
     RVA(0x00094d40, 0x5)
-    virtual b32 OnLButtonDblClk(WPARAM keyFlags, i32 x, i32 y) {
+    virtual b32 OnLButtonDblClick(u16 keyFlags, i32 x, i32 y) {
         return false;
     }
     RVA(0x00094d60, 0x5)
-    virtual b32 OnRButtonDblClk(WPARAM keyFlags, i32 x, i32 y) {
+    virtual b32 OnRButtonDblClick(u16 keyFlags, i32 x, i32 y) {
         return false;
     }
-    virtual b32 OnCommand(WPARAM wParam, LPARAM lParam);
+    virtual b32 DispatchCommand(WPARAM wParam, LPARAM lParam);
 
     const HWND& GetHwnd() const {
         return m_hwnd;
@@ -101,14 +101,14 @@ public:
     CGameMgr();
 
     virtual ~CGameMgr() {
-        Close();
+        Term();
     }
     virtual b32 Run(CGameWnd* pGameWnd, char* szCmdLine);
-    virtual void Close();
-    virtual b32 IsActive();
+    virtual void Term();
+    virtual b32 IsValid();
 
     virtual b32 PerFrameTick();
-    virtual b32 HandleCommand(i32, GruntzCommandId, i32);
+    virtual b32 OnCommand(u16, u32, long);
 
     CGameWnd* const& GetGameWindow() const {
         return m_gameWnd;
@@ -182,7 +182,7 @@ public:
     CGameApp();
 
     virtual ~CGameApp() {
-        CloseResources();
+        Term();
         --g_gameAppInstanceCount;
     }
 
@@ -209,10 +209,10 @@ public:
             CW_USEDEFAULT
         );
     }
-    virtual void CloseResources();
+    virtual void Term();
 
     RVA(0x00080d60, 0x18)
-    virtual b32 HasWindowAndManager() {
+    virtual b32 IsValid() {
         return m_gameWnd != NULL && m_gameMgr != NULL;
     }
     virtual b32 RunMessageLoop();
@@ -221,14 +221,14 @@ public:
     virtual void FreeGameManager();
 
     RVA(0x00080d90, 0x5)
-    virtual b32 HandleCommand(i32, GruntzCommandId, i32) {
+    virtual b32 OnCommand(u16, u32, long) {
         return false;
     }
     virtual b32 InitializeAccelerators(LPCSTR lpTable);
     RVA(0x00080db0, 0x1)
     virtual void ShowError() {}
-    virtual CGameWnd* InitializeGameWindow();
-    virtual CGameMgr* InitializeGameManager();
+    virtual CGameWnd* OnCreateGameWindow();
+    virtual CGameMgr* OnCreateGameManager();
     virtual void InitializeDefaultWindowClass();
     virtual void InitializeDefaultCreateStruct();
 

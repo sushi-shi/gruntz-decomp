@@ -188,7 +188,7 @@ i32 CGruntzMapMgr::BuildCellAttributes(i32 width, i32 height) {
     for (CDynamic* obj = childGroup->FirstChild(); obj != NULL;
          obj = g_gameReg->m_world->m_childGroup->NextChild()) {
 
-        if (obj->m_logicRecord->m_dispatch == &DispatchExitTriggerLogic) {
+        if (obj->m_logicRecord->m_dispatch == &ExitTrigger) {
             MarkExitArea(this, obj);
         }
     }

@@ -42,7 +42,7 @@
 #include <string.h>
 
 RVA(0x000f1c70, 0x620)
-b32 CGrunt::StepObjectGuardBehavior() {
+b32 CGrunt::UpdateObjectGuard() {
     m_arrivalFlags |= IDX(CELL_FLAG_OBJECT);
     b32 atTarget = false;
     FIND_NEAREST_ENEMY_AT_TARGET_WITH_FLAG(enemy, atTarget)
@@ -79,7 +79,7 @@ b32 CGrunt::StepObjectGuardBehavior() {
 
     switch (m_aiState) {
         case AISTATE_SEEK: {
-            CGrunt* nearest = m_triggerMgr->FindNearestEnemy(this);
+            CGrunt* nearest = m_triggerMgr->GetClosestEnemyGrunt(this);
             if (nearest != NULL && m_inCombat == false && m_stamina >= STAMINA_FULL
                 && IsGruntAtSavedScreenPos(nearest)
                 && IsWithinReach(
@@ -137,7 +137,7 @@ b32 CGrunt::StepObjectGuardBehavior() {
 
         case AISTATE_CHASE: {
             CGrunt* target = m_triggerMgr->UnitAt(m_arrivalCell.m_x, m_arrivalCell.m_y);
-            CGrunt* nearest = m_triggerMgr->FindNearestEnemy(this);
+            CGrunt* nearest = m_triggerMgr->GetClosestEnemyGrunt(this);
             if (nearest == NULL || nearest == target) {
                 if (target == NULL || target->IsEntranceCommitted() == false
                     || !GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())
@@ -180,7 +180,7 @@ b32 CGrunt::StepObjectGuardBehavior() {
                 m_aiState = AISTATE_SEEK;
                 break;
             }
-            CGrunt* nearest = m_triggerMgr->FindNearestEnemy(this);
+            CGrunt* nearest = m_triggerMgr->GetClosestEnemyGrunt(this);
             if (nearest != NULL) {
                 if (m_inCombat == false && m_stamina >= STAMINA_FULL
                     && IsGruntAtSavedScreenPos(nearest)

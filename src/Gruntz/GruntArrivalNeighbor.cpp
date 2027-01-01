@@ -37,7 +37,7 @@
 #include <string.h>
 
 RVA(0x000f26f0, 0x106)
-b32 CGrunt::StepPostGuardBehavior() {
+b32 CGrunt::UpdatePostGuard() {
     switch (m_aiState) {
         case AISTATE_SEEK:
             break;
@@ -52,7 +52,7 @@ b32 CGrunt::StepPostGuardBehavior() {
                     TryAttackRememberedTarget(1);
                 }
             } else {
-                CGrunt* enemy = m_triggerMgr->FindNearestEnemy(this);
+                CGrunt* enemy = m_triggerMgr->GetClosestEnemyGrunt(this);
                 if (enemy != NULL && m_inCombat == false && m_stamina >= STAMINA_FULL
                     && IsWithinReach(
                         enemy->GetSpriteObject()->m_screenX,

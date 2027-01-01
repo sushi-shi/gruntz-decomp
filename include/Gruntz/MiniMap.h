@@ -31,13 +31,13 @@ public:
 
     i32 Init(CGruntzMgr* gameMgr, i32 refreshIntervalMs);
 
-    void Reset();
+    void Term();
 
     void FreeSurface();
 
     i32 AllocSurface();
 
-    i32 Refresh(i32 elapsedMs, b32 forceRefresh);
+    i32 Update(i32 elapsedMs, b32 forceRefresh);
 
     i32 Draw(CVirtPage* target, RECT* bounds);
 
@@ -59,15 +59,15 @@ public:
     void FillSpan(u32 x1, u32 x2, u16 color);
     void GetTileColor(i32 tileId, u16& color);
 
-    i32 BeginMinimapPan(i32 unusedFlags, i32 cursorX, i32 cursorY);
+    i32 OnLButtonDown(u16 unusedFlags, i32 cursorX, i32 cursorY);
 
-    i32 EndMinimapPan(i32 unusedFlags, i32 unusedX, i32 unusedY);
+    i32 OnLButtonUp(u16 unusedFlags, i32 unusedX, i32 unusedY);
 
-    i32 IgnoreMinimapEvent(i32 unusedFlags, i32 unusedX, i32 unusedY);
+    i32 OnRButtonDown(u16 unusedFlags, i32 unusedX, i32 unusedY);
 
-    i32 IssueMinimapCommand(i32 unusedFlags, i32 cursorX, i32 cursorY);
+    i32 OnRButtonUp(u16 unusedFlags, i32 cursorX, i32 cursorY);
 
-    i32 ContinueMinimapPan(i32 unusedFlags, i32 cursorX, i32 cursorY);
+    i32 OnMouseMove(u16 unusedFlags, i32 cursorX, i32 cursorY);
 
     i32 ScreenPointToCell(i32 cursorX, i32 cursorY, i32* outCell, i32 snapMargin);
 

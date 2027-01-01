@@ -76,20 +76,20 @@ const u16 g_unitIndexBitTable[16] = {
 };
 
 RVA(0x000239d0, 0xf)
-b32 CCommandMgr::SetManager(CGruntzMgr* manager) {
+b32 CCommandMgr::Init(CGruntzMgr* manager) {
     m_manager = manager;
     return true;
 }
 
 RVA(0x000239f0, 0xc)
-void CCommandMgr::Shutdown() {
+void CCommandMgr::Term() {
     m_manager = NULL;
     ClearCommands();
 }
 
 RVA(0x00023a10, 0xe7)
-b32 CCommandMgr::ExecuteScheduledCommands(i32 scheduleSlot) {
-    b32 isMultiplayer = (m_manager->GetCurrentState()->GetStateId() == GAMESTATE_MULTI);
+b32 CCommandMgr::ProcessAllCommands(i32 scheduleSlot) {
+    b32 isMultiplayer = (m_manager->GetCurrentState()->GetType() == GAMESTATE_MULTI);
     CPlay* play = static_cast<CPlay*>(m_manager->GetCurrentState());
     CGruntzCommand* commandsByPlayer[PLAYER_SLOT_COUNT];
     commandsByPlayer[0] = NULL;
@@ -177,7 +177,7 @@ void CCommandMgr::EnqueueSingle(
         unitIndex,
         pickupType
     );
-    EnqueueCommand(isLocalCommand, command);
+    AddCommand(isLocalCommand, command);
 }
 
 RVA(0x00023ca0, 0x47)
@@ -201,18 +201,18 @@ void CCommandMgr::EnqueueMulti(
         unitCount,
         unitIndices
     );
-    EnqueueCommand(isLocalCommand, command);
+    AddCommand(isLocalCommand, command);
 }
 
 RVA(0x00023d10, 0x5a)
-void CCommandMgr::EnqueueCommand(b32 isLocalCommand, CGruntzCommand* command) {
+void CCommandMgr::AddCommand(b32 isLocalCommand, CGruntzCommand* command) {
     if (!command) {
         return;
     }
     if (isLocalCommand) {
-        if (m_manager->GetCurrentState()->GetStateId() == GAMESTATE_PLAY) {
+        if (m_manager->GetCurrentState()->GetType() == GAMESTATE_PLAY) {
             command->m_submitFlags = COMMAND_SUBMIT_IMMEDIATE;
-        } else if (m_manager->GetCurrentState()->GetStateId() == GAMESTATE_MULTI) {
+        } else if (m_manager->GetCurrentState()->GetType() == GAMESTATE_MULTI) {
             command->m_submitFlags = COMMAND_SUBMIT_PENDING_SLOT;
         }
         m_pendingLocalCommands.AddTail(command);

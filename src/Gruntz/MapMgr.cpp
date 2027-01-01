@@ -45,7 +45,7 @@ CPathList::CPathList() {
 
 RVA(0x0009e720, 0x5)
 CPathList::~CPathList() {
-    Free();
+    Term();
 }
 
 // @early-stop
@@ -81,7 +81,7 @@ i32 CPathList::Allocate(u32 count) {
 }
 
 RVA(0x0009e7e0, 0x29)
-void CPathList::Free() {
+void CPathList::Term() {
     if (m_storage) {
         delete[] m_storage;
     }
@@ -95,7 +95,7 @@ CClosedList::CClosedList() {
 
 RVA(0x0009e840, 0x5)
 CClosedList::~CClosedList() {
-    Free();
+    Term();
 }
 
 // @early-stop
@@ -132,7 +132,7 @@ i32 CClosedList::Allocate(u32 count) {
 }
 
 RVA(0x0009e900, 0x28)
-void CClosedList::Free() {
+void CClosedList::Term() {
     if (m_storage) {
         delete[] m_storage;
     }
@@ -155,7 +155,7 @@ CMapMgr::CMapMgr() {
 
 RVA(0x0009e9e0, 0x5d)
 CMapMgr::~CMapMgr() {
-    Reset();
+    Term();
 }
 
 // @early-stop
@@ -190,7 +190,7 @@ i32 CMapMgr::AllocGrid(i32 width, i32 height, void (*callback)()) {
 }
 
 RVA(0x0009ec30, 0x4b)
-void CMapMgr::Reset() {
+void CMapMgr::Term() {
     if (m_cellPool) {
         delete[] m_cellPool;
     }
@@ -198,8 +198,8 @@ void CMapMgr::Reset() {
         delete[] m_rows;
     }
 
-    m_nodePool.Free();
-    m_cellNodePool.Free();
+    m_nodePool.Term();
+    m_cellNodePool.Term();
 
     m_cellPool = NULL;
     m_rows = NULL;

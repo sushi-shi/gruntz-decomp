@@ -19,13 +19,13 @@ class CKitchenSlime : public CUserLogic, public CWapX {
 public:
     virtual b32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
     RVA(0x000130b0, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_KITCHENSLIME;
     }
 
 public:
     static void RegisterType();
-    virtual void FireActivation(i32 id) OVERRIDE;
+    virtual void ProcessState(u32 id) OVERRIDE;
     i32 Tick();
     b32 StartNextTile();
     CKitchenSlime() {}

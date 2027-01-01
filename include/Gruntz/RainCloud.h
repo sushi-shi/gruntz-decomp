@@ -11,14 +11,14 @@ class CRainCloud : public CPathHazard {
 public:
     virtual b32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
     RVA(0x000132f0, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_RAINCLOUD;
     }
     CRainCloud() {}
     CRainCloud(CDynamic* obj);
 
-    virtual i32 UpdateMovement() OVERRIDE;
-    virtual b32 OnGruntContact(i32 playerIndex, i32 unitIndex) OVERRIDE;
+    virtual i32 Moving() OVERRIDE;
+    virtual b32 HandleCollision(i32 playerIndex, i32 unitIndex) OVERRIDE;
 };
 
 #endif // GRUNTZ_CRAINCLOUD_H

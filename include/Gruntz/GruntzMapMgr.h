@@ -22,7 +22,7 @@ public:
     GetGridSize() const;
     ~CGruntzMapMgr();
 
-    virtual void Reset() OVERRIDE;
+    virtual void Term() OVERRIDE;
 
     virtual i32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
         OVERRIDE;
@@ -36,7 +36,7 @@ public:
 };
 
 RVA(0x00085480, 0x52)
-inline void CGruntzMapMgr::Reset() {
+inline void CGruntzMapMgr::Term() {
     for (i32 i = 0; i < m_arr.GetSize(); i++) {
         Coord* elem = static_cast<Coord*>(m_arr.GetAt(i));
         if (elem != NULL) {
@@ -44,7 +44,7 @@ inline void CGruntzMapMgr::Reset() {
         }
     }
     m_arr.RemoveAll();
-    CMapMgr::Reset();
+    CMapMgr::Term();
 }
 
 RVA(0x00085d10, 0xa7)
@@ -56,7 +56,7 @@ inline CGruntzMapMgr::~CGruntzMapMgr() {
         }
     }
     m_arr.RemoveAll();
-    CMapMgr::Reset();
+    CMapMgr::Term();
 }
 
 #endif // GRUNTZ_CGRUNTZMAPMGR_H

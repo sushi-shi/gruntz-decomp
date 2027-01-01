@@ -8,7 +8,7 @@ RVA(0x00008b50, 0x3)
 void CUserLogic::StepBehavior(char* animationActName) {}
 
 RVA(0x00008b70, 0x3)
-void CUserLogic::FireActivation(i32) {}
+void CUserLogic::ProcessState(u32) {}
 
 RVA(0x00008b90, 0x40)
 void CUserLogic::FinalizeStep(char*) {

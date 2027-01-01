@@ -14,7 +14,7 @@ class CInGameText : public CUserLogic, public CWapX {
 public:
     virtual i32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
     RVA(0x00011d70, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_INGAMETEXT;
     }
 
@@ -22,7 +22,7 @@ public:
     CInGameText() {}
     CInGameText(CDynamic* obj);
 
-    virtual void FireActivation(i32 id) OVERRIDE;
+    virtual void ProcessState(u32 id) OVERRIDE;
     i32 UpdateHelpBook();
 
     i32 m_lastReaderPlayerIndex;

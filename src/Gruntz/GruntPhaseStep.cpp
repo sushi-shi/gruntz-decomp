@@ -43,7 +43,7 @@
 #include <string.h>
 
 RVA(0x000f60f0, 0xb30)
-b32 CGrunt::StepTimeBomberBehavior() {
+b32 CGrunt::UpdateTimeBombz() {
     m_neighborScanEnabled = false;
     if (IsAnimationAct("F")) {
         return true;
@@ -63,7 +63,7 @@ b32 CGrunt::StepTimeBomberBehavior() {
 
     switch (m_aiState) {
         case AISTATE_SEEK: {
-            CGrunt* enemy = m_triggerMgr->FindNearestEnemy(this);
+            CGrunt* enemy = m_triggerMgr->GetClosestEnemyGrunt(this);
             if (enemy != NULL && enemy->IsEntranceCommitted() != false) {
                 if (m_inCombat == false && m_stamina >= STAMINA_FULL
                     && IsGruntAtSavedScreenPos(enemy)
@@ -106,7 +106,7 @@ b32 CGrunt::StepTimeBomberBehavior() {
                     m_arrivalCell.m_x + 5,
                     m_arrivalCell.m_y + 5
                 );
-                g_gameReg->GetTileGrid()->Clip(&box);
+                g_gameReg->GetMapMgr()->Clip(&box);
 
                 CDWordArray ring;
                 ring.Add(((m_arrivalCell.m_x - 2) << 16) | (m_arrivalCell.m_y - 2));
@@ -130,22 +130,22 @@ b32 CGrunt::StepTimeBomberBehavior() {
                     DWORD tile = ring.GetAt(choice);
                     i32 col = HIWORD(tile);
                     i32 row = LOWORD(tile);
-                    CMapMgr* grid = g_gameReg->GetTileGrid();
-                    if (static_cast<u32>(col) < g_gameReg->GetTileGrid()->GetWidth()
-                        && static_cast<u32>(row) < g_gameReg->GetTileGrid()->GetHeight()) {
+                    CMapMgr* grid = g_gameReg->GetMapMgr();
+                    if (static_cast<u32>(col) < g_gameReg->GetMapMgr()->GetWidth()
+                        && static_cast<u32>(row) < g_gameReg->GetMapMgr()->GetHeight()) {
                         i32 flags = grid->CellFlagsAt(col, row);
                         if ((flags & BRICKZ_BLOCKED_MASK) == 0) {
                             if (MoveToTile(col, row, 0, m_arrivalFlags, 1, 0)) {
                                 m_aiState = AISTATE_COOLDOWN;
                                 m_dwell = 0;
-                                g_gameReg->GetTileGrid()->Clip(NULL);
+                                g_gameReg->GetMapMgr()->Clip(NULL);
                                 return true;
                             }
                         }
                     }
                     ring.RemoveAt(choice, 1);
                 }
-                g_gameReg->GetTileGrid()->Clip(NULL);
+                g_gameReg->GetMapMgr()->Clip(NULL);
                 m_aiState = AISTATE_SEEK;
             }
             break;
@@ -163,10 +163,10 @@ b32 CGrunt::StepTimeBomberBehavior() {
         POSITION pos = CoordHead();
         Coord step = *GetNextCoord(pos);
         Coord next = *GetCoordAt(pos);
-        if ((g_gameReg->GetTileGrid()->CellFlagsAt(next.m_x, next.m_y) & IDX(CELL_FLAG_BREAKABLE))
+        if ((g_gameReg->GetMapMgr()->CellFlagsAt(next.m_x, next.m_y) & IDX(CELL_FLAG_BREAKABLE))
             != 0) {
             RecycleCoords();
-            g_gameReg->GetTriggerMgr()->UseEquippedToolAt(
+            g_gameReg->GetTriggerMgr()->UseTool(
                 m_playerIndex,
                 m_unitIndex,
                 TileCenterPixel(step.m_x),
@@ -179,7 +179,7 @@ b32 CGrunt::StepTimeBomberBehavior() {
     }
     if (!CoordsEmpty()) {
         Coord step = *GetHeadCoord();
-        if ((g_gameReg->GetTileGrid()->CellFlagsAt(step.m_x, step.m_y) & IDX(CELL_FLAG_BREAKABLE))
+        if ((g_gameReg->GetMapMgr()->CellFlagsAt(step.m_x, step.m_y) & IDX(CELL_FLAG_BREAKABLE))
             != 0) {
             SetArrivalCell(step);
             RecycleCoords();

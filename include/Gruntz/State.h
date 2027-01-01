@@ -26,82 +26,81 @@ public:
     CState();
 
     virtual ~CState() {
-        CState::ReleaseResources();
+        CState::Term();
     }
 
-    virtual i32
-    LoadGameAssetNamespaces(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId);
+    virtual i32 Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId);
 
-    virtual void ReleaseResources();
+    virtual void Term();
     RVA(0x0008c490, 0x4)
-    virtual i32 IsActive() {
+    virtual i32 IsValid() {
         return m_ready;
     }
     RVA(0x0008c4b0, 0x6)
-    virtual GameStateId GetStateId() {
+    virtual i32 GetType() {
         return GAMESTATE_BASE;
     }
     RVA(0x0008c4d0, 0x6)
-    virtual i32 Render() {
+    virtual i32 OnUpdate() {
         return 1;
     }
     RVA(0x0008c4f0, 0x3)
-    virtual i32 RestoreDisplay() {
+    virtual i32 OnRebuild() {
         return 0;
     }
     virtual i32 OnPaint();
 
-    virtual i32 RestoreGraphics();
+    virtual i32 OnRestore();
     RVA(0x0008c510, 0x8)
-    virtual i32 EnterState(GameStateId previousState) {
+    virtual i32 OnEnter(i32 previousState) {
         return 1;
     }
-    virtual i32 LeaveState(GameStateId nextState);
+    virtual i32 OnExit(i32 nextState);
 
     RVA(0x0008c550, 0x5)
-    virtual i32 OnChar(i32 charCode, i32 keyData) {
+    virtual i32 OnChar(i32 charCode, long keyData) {
         return 0;
     }
     RVA(0x0008c570, 0x5)
-    virtual i32 OnKeyDown(i32 virtualKey, i32 keyData) {
+    virtual i32 OnKeyDown(i32 virtualKey, long keyData) {
         return 0;
     }
     RVA(0x0008c590, 0x5)
-    virtual i32 OnKeyUp(i32 virtualKey, i32 keyData) {
+    virtual i32 OnKeyUp(i32 virtualKey, long keyData) {
         return 0;
     }
     RVA(0x0008c5b0, 0x5)
-    virtual i32 OnLButtonDown(i32 keyFlags, i32 x, i32 y) {
+    virtual i32 OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
         return 0;
     }
     RVA(0x0008c5d0, 0x5)
-    virtual i32 OnLButtonUp(i32 keyFlags, i32 x, i32 y) {
+    virtual i32 OnLButtonUp(u16 keyFlags, i32 x, i32 y) {
         return 0;
     }
     RVA(0x0008c5f0, 0x5)
-    virtual i32 OnLButtonDblClk(i32 keyFlags, i32 x, i32 y) {
+    virtual i32 OnLButtonDblClick(u16 keyFlags, i32 x, i32 y) {
         return 0;
     }
     RVA(0x0008c610, 0x5)
-    virtual i32 OnRButtonDown(i32 keyFlags, i32 x, i32 y) {
+    virtual i32 OnRButtonDown(u16 keyFlags, i32 x, i32 y) {
         return 0;
     }
     RVA(0x0008c630, 0x5)
-    virtual i32 OnRButtonUp(i32 keyFlags, i32 x, i32 y) {
+    virtual i32 OnRButtonUp(u16 keyFlags, i32 x, i32 y) {
         return 0;
     }
     RVA(0x0008c650, 0x5)
-    virtual i32 OnRButtonDblClk(i32 keyFlags, i32 x, i32 y) {
+    virtual i32 OnRButtonDblClick(u16 keyFlags, i32 x, i32 y) {
         return 0;
     }
 
     RVA(0x0008c670, 0x5)
-    virtual i32 OnMouseMove(i32 keyFlags, i32 x, i32 y) {
+    virtual i32 OnMouseMove(u16 keyFlags, i32 x, i32 y) {
         return 0;
     }
 
     RVA(0x0008c690, 0x3)
-    virtual i32 CompleteLevel() {
+    virtual i32 OnNextLevel() {
         return 0;
     }
 
@@ -113,11 +112,11 @@ public:
     virtual i32 DrawStateText(i32 x, i32 y, char* str, i32 color, i32 bkMode);
 
     RVA(0x0008c6d0, 0x6)
-    virtual i32 PauseGame() {
+    virtual i32 Pause() {
         return 1;
     }
     RVA(0x0008c6f0, 0x6)
-    virtual i32 ResumeGame() {
+    virtual i32 UnPause() {
         return 1;
     }
 

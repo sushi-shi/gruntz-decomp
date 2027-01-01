@@ -13,14 +13,14 @@ public:
 public:
     virtual i32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
     RVA(0x00012320, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_GRUNTPOWERUPSPRITE;
     }
     CGruntPowerupSprite() {}
     CGruntPowerupSprite(CDynamic* obj);
 
-    virtual void FireActivation(i32 id) OVERRIDE;
-    static void RegisterActs();
+    virtual void ProcessState(u32 id) OVERRIDE;
+    static void BuildStateMap();
 
     i32 BindToGrunt(GruntIdentity identity, i32 powerupId);
     i32 Update();

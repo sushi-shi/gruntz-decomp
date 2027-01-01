@@ -85,7 +85,7 @@ i32 g_defaultGruntColorIndex;
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00077f80, 0xab)
-CGrunt* CGruntMgr::FindNearestUnitForPlayer(CGrunt* g) {
+CGrunt* CGruntMgr::GetClosestFriendlyGrunt(CGrunt* g) {
     i32 tx = g->m_lastTilePx.m_x >> TILE_SHIFT_PX;
     i32 playerIndex = g->GetPlayerIndex();
     CGrunt** units = PlayerUnits(playerIndex);
@@ -109,7 +109,7 @@ CGrunt* CGruntMgr::FindNearestUnitForPlayer(CGrunt* g) {
 
 // @early-stop
 RVA(0x00078060, 0x18d)
-void CGruntMgr::SelectUnitsInRect(RECT selectionRect, b32 preserveSelection) {
+void CGruntMgr::SelectGruntzInRect(CRect selectionRect, b32 preserveSelection) {
     CGameLevel* level = m_world->GetLevel();
     CPoint topLeft = level->ViewportToWorld(CPoint(selectionRect.left, selectionRect.top));
     selectionRect.left = topLeft.x;
@@ -138,12 +138,12 @@ void CGruntMgr::SelectUnitsInRect(RECT selectionRect, b32 preserveSelection) {
                     && selectionRect.bottom >= gruntBounds.top) {
                     if (playerIndex == g_curPlayer) {
                         if (preserveSelection == false && grunt->IsEntranceCommitted() != false) {
-                            ClearSelection();
+                            DeselectAllGruntz();
                             preserveSelection = true;
                         }
-                        SelectUnit(g_curPlayer, unitIndex, true, true);
+                        SelectGrunt(g_curPlayer, unitIndex, true, true);
                     } else {
-                        grunt->CreateHealthSprite();
+                        grunt->ShowHealthSprite();
                         grunt->StartHudRetireTimer();
                     }
                 }
@@ -154,7 +154,7 @@ void CGruntMgr::SelectUnitsInRect(RECT selectionRect, b32 preserveSelection) {
 
 // @early-stop
 RVA(0x00078260, 0x165)
-b32 CGruntMgr::RemoveUnitFromSelection(i32 playerIndex, i32 unitIndex, b32 removeFromGroups) {
+b32 CGruntMgr::DeselectGrunt(i32 playerIndex, i32 unitIndex, b32 removeFromGroups) {
     if (removeFromGroups != false) {
         for (i32 groupIndex = 0; groupIndex < SELECTION_GROUP_COUNT; groupIndex++) {
             POSITION pos = m_selectionGroups[groupIndex].GetHeadPosition();
@@ -201,7 +201,7 @@ b32 CGruntMgr::RemoveUnitFromSelection(i32 playerIndex, i32 unitIndex, b32 remov
 }
 
 RVA(0x00078430, 0x7f)
-void CGruntMgr::ClearSelection() {
+void CGruntMgr::DeselectAllGruntz() {
     POSITION pos = m_selectedUnitIds.GetHeadPosition();
     while (pos != NULL) {
         Coord* payload = static_cast<Coord*>(m_selectedUnitIds.GetNext(pos));
@@ -217,7 +217,7 @@ void CGruntMgr::ClearSelection() {
 }
 
 RVA(0x000784d0, 0x3a)
-b32 CGruntMgr::IsUnitSelected(i32 playerIndex, i32 unitIndex) {
+b32 CGruntMgr::IsGruntSelected(i32 playerIndex, i32 unitIndex) {
     POSITION pos = m_selectedUnitIds.GetHeadPosition();
     while (pos != NULL) {
         Coord* p = static_cast<Coord*>(m_selectedUnitIds.GetNext(pos));
@@ -363,7 +363,7 @@ b32 CGruntMgr::UpdateCameraTracking() {
 }
 
 RVA(0x00078960, 0x9b)
-b32 CGruntMgr::LoadCameraSprite() {
+b32 CGruntMgr::AddCameraSprite() {
     if (m_cameraSprite != NULL) {
         return false;
     }
@@ -412,7 +412,7 @@ b32 CGruntMgr::UpdateTargetingCursor(LONG x, LONG y) {
 
     CActionOptions* menu = m_actionOptionsMenu;
     if (menu != NULL && menu->IsActive() != false) {
-        menu->UpdateHoverState(x, y);
+        menu->OnMouseMove(x, y);
         return true;
     }
     CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
@@ -439,7 +439,7 @@ b32 CGruntMgr::UpdateTargetingCursor(LONG x, LONG y) {
         if (targetsGrunt != false) {
             play->LoadCursorSprites(IDX(toyType) + kPickupCursorIdBase, true);
         } else {
-            CGruntzMapMgr* grid = g_gameReg->GetTileGrid();
+            CGruntzMapMgr* grid = g_gameReg->GetMapMgr();
             i32 flags = grid->CellFlagsAt(tx, ty);
             if ((flags & BRICKZ_BLOCKED_MASK) != 0 || (flags & IDX(CELL_FLAG_SPECIAL)) != 0) {
                 play->LoadCursorSprites(targetingCursorId, false);
@@ -553,7 +553,7 @@ b32 CGruntMgr::UpdateTargetingCursor(LONG x, LONG y) {
                 return true;
 
             case PICKUP_SPY: {
-                CGruntzMapMgr* grid = g_gameReg->GetTileGrid();
+                CGruntzMapMgr* grid = g_gameReg->GetMapMgr();
                 if (targetingCursorId != 0 || collision == TILEKIND_GAUNTLET_ROCK_A
                     || collision == TILEKIND_GAUNTLET_ROCK_B || collision == TILEKIND_GIANT_ROCK
                     || collision == TILEKIND_GAUNTLET_BRICK_A
@@ -642,7 +642,7 @@ b32 CGruntMgr::UpdateTargetingCursor(LONG x, LONG y) {
                 if (targetingCursorId == 0) {
                     break;
                 }
-                CGruntzMapMgr* grid = g_gameReg->GetTileGrid();
+                CGruntzMapMgr* grid = g_gameReg->GetMapMgr();
                 i32 flags = grid->CellFlagsAt(tx, ty);
                 if ((flags & BRICKZ_BLOCKED_MASK) == 0 && (flags & IDX(CELL_FLAG_SPECIAL)) == 0) {
                     play->LoadCursorSprites(IDX(toolType) + kPickupCursorIdBase, true);
@@ -813,10 +813,10 @@ b32 CGruntMgr::OpenActionOptionsMenu(
 ) {
     if (m_actionOptionsMenu == NULL) {
         m_actionOptionsMenu = new CActionOptions;
-        if (m_actionOptionsMenu->LoadAssets() == false) {
+        if (m_actionOptionsMenu->Init() == false) {
             CActionOptions* menu = m_actionOptionsMenu;
             if (menu != NULL) {
-                menu->Clear();
+                menu->Term();
                 delete menu;
                 m_actionOptionsMenu = NULL;
             }
@@ -854,16 +854,16 @@ b32 CGruntMgr::OpenActionOptionsMenu(
 }
 
 RVA(0x00079b00, 0x15)
-b32 CGruntMgr::RenderActionOptionsMenu() {
+b32 CGruntMgr::DrawActionOptions() {
     CActionOptions* menu = m_actionOptionsMenu;
     if (menu) {
-        return menu->Render();
+        return menu->Draw();
     }
     return true;
 }
 
 RVA(0x00079b30, 0x3e)
-b32 CGruntMgr::HasWarpStoneFragment(WarpStoneFragment fragment) {
+b32 CGruntMgr::HasWarpStone(i32 fragment) {
 
     i32 fragmentCount = m_collectedWarpStoneFragments.GetSize();
     for (i32 fragmentIndex = 0; fragmentIndex < fragmentCount; fragmentIndex++) {
@@ -898,15 +898,15 @@ void CGruntMgr::CollectLevelWarpStone(i32 worldX, i32 worldY) {
     CGruntzStatusBar* statusBar = play->m_statusBar;
     if (statusBar->m_layoutLocked == false) {
         if (statusBar->GetDockState() == STATUSBAR_HIDDEN) {
-            statusBar->RestoreStatusBar();
+            statusBar->Restore();
         }
         if (statusBar->GetActiveTab() != TAB_GAME) {
-            statusBar->SetButtonState(SBICMD_TAB_GAME, MENUITEM_SELECTED);
+            statusBar->SetMenuItemState(SBICMD_TAB_GAME, MENUITEM_SELECTED);
         }
         statusBar->SetGameTabContent(GAME_TAB_MENU, true);
-        statusBar->RequestRedraw();
+        statusBar->Redraw();
     }
-    if (play->m_statusBar->StartWarpStoneFly(viewportX, viewportY, fragment) != false) {
+    if (play->m_statusBar->AddFlyingWarpStone(viewportX, viewportY, fragment) != false) {
         play->m_statusBar->m_layoutLocked = true;
     } else {
         AddWarpStoneFragment(fragment);
@@ -945,11 +945,11 @@ void CGruntMgr::LoseLevelWarpStone() {
 }
 
 RVA(0x00079ea0, 0xc2)
-b32 CGruntMgr::DropBattlezWarpStone(i32 x, i32 y, i32 anchorIndex) {
+b32 CGruntMgr::PlaceWarpStone(i32 x, i32 y, i32 anchorIndex) {
     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
         return false;
     }
-    CGruntzMapMgr* grid = g_gameReg->GetTileGrid();
+    CGruntzMapMgr* grid = g_gameReg->GetMapMgr();
     i32 tx = x >> TILE_SHIFT_PX;
     i32 ty = y >> TILE_SHIFT_PX;
     i32 tile = grid->CellFlagsAt(tx, ty);
@@ -988,7 +988,7 @@ void CGruntMgr::UnregisterUnit(i32 playerIndex, i32 unitIndex, b32 exitedLevel) 
     if (grunt->m_arrivalPending == false) {
         this->ApplySwitch(grunt, grunt->m_lastTilePx.m_x, grunt->m_lastTilePx.m_y);
     }
-    g_gameReg->GetTileGrid()->ReleaseCellOccupancy(
+    g_gameReg->GetMapMgr()->ReleaseCellOccupancy(
         grunt->LastTilePx().m_x >> TILE_SHIFT_PX,
         grunt->LastTilePx().m_y >> TILE_SHIFT_PX
     );
@@ -1017,7 +1017,7 @@ void CGruntMgr::UnregisterUnit(i32 playerIndex, i32 unitIndex, b32 exitedLevel) 
 }
 
 RVA(0x0007a180, 0x86)
-b32 CGruntMgr::SpawnPuddle(
+b32 CGruntMgr::AddGruntPuddle(
     i32 x,
     i32 y,
     i32 playerIndex,
@@ -1043,11 +1043,11 @@ b32 CGruntMgr::SpawnPuddle(
     sprite->SetSmarts(playerIndex);
     sprite->SetScore(colorIndex);
     sprite->SetPoints(gaugePoints);
-    return PlacePuddle(sprite, animatePlacement);
+    return AddGruntPuddle(sprite, animatePlacement);
 }
 
 RVA(0x0007a240, 0x143)
-b32 CGruntMgr::PlacePuddle(CDynamic* sprite, b32 animatePlacement) {
+b32 CGruntMgr::AddGruntPuddle(CDynamic* sprite, b32 animatePlacement) {
     CGruntPuddle* puddle = static_cast<CGruntPuddle*>(sprite->GetLogicRecord()->UserLogic());
     i32 gaugePoints = sprite->GetPoints();
     if (gaugePoints == 0) {
@@ -1108,7 +1108,7 @@ b32 CGruntMgr::SpawnToyBox(i32 x, i32 y, i32 playerIndex, PickupType toyType, i3
     while (pos != NULL) {
         CDynamic* obj = children->NextChild(pos);
         LogicRecordDispatchFn dispatch = obj->GetLogicRecord()->GetDispatch();
-        if (dispatch == DispatchInGameIconLogic || dispatch == DispatchInGameTextLogic) {
+        if (dispatch == InGameIcon || dispatch == InGameText) {
             i32 ox = obj->m_screenX >> TILE_SHIFT_PX;
             i32 oy = obj->m_screenY >> TILE_SHIFT_PX;
             if (tx == ox && ty == oy) {
@@ -1160,7 +1160,7 @@ b32 CGruntMgr::StartPlayerDefeatSequence(i32 playerSelector) {
     }
 
     CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-    play->CancelCursorAction();
+    play->ResetCursor();
     play->CancelDefeatCountdown();
     return true;
 }
@@ -1404,7 +1404,7 @@ b32 CGruntMgr::Load(CArchiver* ar) {
 
     CActionOptions* menu = m_actionOptionsMenu;
     if (menu != NULL) {
-        menu->Clear();
+        menu->Term();
         delete menu;
         m_actionOptionsMenu = NULL;
     }
@@ -1432,7 +1432,7 @@ b32 CGruntMgr::Load(CArchiver* ar) {
 }
 
 RVA(0x0007b1b0, 0x12b)
-b32 CGruntMgr::HandleActionOptionsPointer(i32 x, i32 y) {
+b32 CGruntMgr::CheckActionOptions(i32 x, i32 y) {
     CActionOptions* menu = m_actionOptionsMenu;
     m_targetingCursorId = 0;
     if (menu == NULL || menu->m_active == false) {
@@ -1531,7 +1531,7 @@ b32 CGruntMgr::ApplyExplosion(i32 centerX, i32 centerY, i32 radiusTiles, i32 kil
 
             if (type != TILEKIND_GAUNTLET_ROCK_A && type != TILEKIND_GAUNTLET_ROCK_B) {
                 if (type == TILEKIND_GIANT_ROCK) {
-                    CGiantRockLogic* gr = play->GetTileTriggers()->FindNearbyGiantRock(tx, ty);
+                    CGiantRockLogic* gr = play->GetTileTriggers()->GetGiantRock(tx, ty);
                     if (gr == NULL) {
                         REPORT_TILE_TRIGGER_ERROR(
                             "No giant rock logic found around: x=%d, y=%d",
@@ -1543,7 +1543,7 @@ b32 CGruntMgr::ApplyExplosion(i32 centerX, i32 centerY, i32 radiusTiles, i32 kil
                         return false;
                     }
                     gr->BreakRock();
-                    play->GetTileTriggers()->RemoveIdleLogic(gr);
+                    play->GetTileTriggers()->RemoveTrigger(gr);
                     continue;
                 }
                 if (type != TILEKIND_GAUNTLET_BRICK_A && type != TILEKIND_GAUNTLET_BRICK_B
@@ -1552,7 +1552,7 @@ b32 CGruntMgr::ApplyExplosion(i32 centerX, i32 centerY, i32 radiusTiles, i32 kil
                 }
                 CBrickzLogic* o = play->GetTileTriggers()->FindBrickStackAt(tx, ty);
                 if (o->BreakTopBrick(NULL)) {
-                    play->GetTileTriggers()->RemoveBrickStack(o);
+                    play->GetTileTriggers()->RemoveBrickz(o);
                 }
                 continue;
             }
@@ -1562,7 +1562,7 @@ b32 CGruntMgr::ApplyExplosion(i32 centerX, i32 centerY, i32 radiusTiles, i32 kil
             );
             if (lo != NULL) {
                 lo->UncoverPickup(type);
-                play->GetTileTriggers()->RemoveIdleLogic(lo);
+                play->GetTileTriggers()->RemoveTrigger(lo);
             } else {
                 if (type == TILEKIND_GAUNTLET_ROCK_A) {
                     SetMainPlaneTile(g_gameReg, tx, ty, 0x5a);
@@ -1639,22 +1639,17 @@ b32 CGruntMgr::ApplyGruntAreaEffect(
                 switch (effect) {
                     case GRUNT_AREA_EFFECT_DROP:
                         if (grunt->GetPowerupType() != GRUNT_INVULNERABLE) {
-                            StartUnitDeath(playerIndex, unitIndex, DEATH_DROP, killerPlayerIndex);
+                            RemoveGrunt(playerIndex, unitIndex, DEATH_DROP, killerPlayerIndex);
                         }
                         break;
                     case GRUNT_AREA_EFFECT_EXPLODE:
                         if (grunt->GetPowerupType() != GRUNT_INVULNERABLE) {
-                            StartUnitDeath(
-                                playerIndex,
-                                unitIndex,
-                                DEATH_EXPLODE,
-                                killerPlayerIndex
-                            );
+                            RemoveGrunt(playerIndex, unitIndex, DEATH_EXPLODE, killerPlayerIndex);
                         }
                         break;
                     case GRUNT_AREA_EFFECT_SQUASH:
                         if (grunt->GetPowerupType() != GRUNT_INVULNERABLE) {
-                            StartUnitDeath(playerIndex, unitIndex, DEATH_SQUASH, killerPlayerIndex);
+                            RemoveGrunt(playerIndex, unitIndex, DEATH_SQUASH, killerPlayerIndex);
                         }
                         break;
                     case GRUNT_AREA_EFFECT_TELEPORT: {
@@ -1665,7 +1660,7 @@ b32 CGruntMgr::ApplyGruntAreaEffect(
                         do {
                             i32 tileX = GetRandom(1, maxTileX);
                             i32 tileY = GetRandom(1, maxTileY);
-                            if (grunt->TryTeleportToCell(tileX, tileY, false, true)) {
+                            if (grunt->Teleport(tileX, tileY, false, true)) {
                                 placed = true;
                                 CDynamic* flashObject =
                                     g_gameReg->World()->ChildGroup()->CreateSprite(
@@ -1688,7 +1683,7 @@ b32 CGruntMgr::ApplyGruntAreaEffect(
                             break;
                         }
                         grunt->SetHealth(HEALTH_FULL);
-                        grunt->CreateHealthSprite();
+                        grunt->ShowHealthSprite();
                         grunt->ArmCombatTimeout();
                         CreateLightFx(
                             g_gameReg->World()->ChildGroup(),
@@ -1711,7 +1706,7 @@ b32 CGruntMgr::ApplyGruntAreaEffect(
                         if (toy == PICKUP_SCROLL) {
                             toy = PICKUP_YOYO;
                         }
-                        grunt->ApplyPickup(toy, 1, 0, 0);
+                        grunt->GiveItem(toy, 1, 0, 0);
                         CreateLightFx(
                             g_gameReg->World()->ChildGroup(),
                             gruntX,
@@ -1728,7 +1723,7 @@ b32 CGruntMgr::ApplyGruntAreaEffect(
                         if (gruntX == x && gruntY == y) {
                             break;
                         }
-                        grunt->BeginFreezeAnimation();
+                        grunt->SetFreeze();
                         CDynamic* object = grunt->GetSpriteObject();
                         CreateLightFx(
                             g_gameReg->World()->ChildGroup(),
@@ -1796,7 +1791,7 @@ b32 CGruntMgr::ResurrectGruntsInArea(i32 centerX, i32 centerY, i32 radiusTiles) 
                 aiType = g_buteMgr.GetInt("Grunt", "RessurectAIType");
                 aiRadius = g_buteMgr.GetInt("Grunt", "RessurectAIRadius");
             }
-            if (SpawnGrunt(
+            if (AddGrunt(
                     playerIndex,
                     (tileX << TILE_SHIFT_PX) + TILE_HALF_PX,
                     (tileY << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -1817,7 +1812,7 @@ b32 CGruntMgr::ResurrectGruntsInArea(i32 centerX, i32 centerY, i32 radiusTiles) 
         } else if (player->IsActive() != false && player->HasDropped() == false
                    && player->IsEliminated() == false) {
             if (player->IsHumanControlled() != false) {
-                if (SpawnGrunt(
+                if (AddGrunt(
                         playerIndex,
                         (tileX << TILE_SHIFT_PX) + TILE_HALF_PX,
                         (tileY << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -1883,7 +1878,7 @@ b32 CGruntMgr::ConvertGrunt(
     DECLARE_SNAPPED_SCREEN_PIXEL_PAIR(sourceObject, spawnX, spawnY)
     PickupType toolType = EQUIPPED_TOOL_TERNARY_GT(sourceGrunt);
     PickupType carriedToyType = sourceGrunt->GetCarriedToyType();
-    this->StartUnitDeath(srcPlayerIndex, srcUnitIndex, DEATH_DROP, dstPlayerIndex);
+    this->RemoveGrunt(srcPlayerIndex, srcUnitIndex, DEATH_DROP, dstPlayerIndex);
     CDynamicMgr* spriteGroup = m_world->ChildGroup();
     CSprite* sprite =
         spriteGroup
@@ -1895,7 +1890,7 @@ b32 CGruntMgr::ConvertGrunt(
 
     CGrunt* convertedGrunt = static_cast<CGrunt*>(sprite->GetLogicRecord()->UserLogic());
 
-    if (convertedGrunt->Place(
+    if (convertedGrunt->Init(
             this,
             dstPlayerIndex,
             freeUnitIndex,
@@ -1920,7 +1915,7 @@ b32 CGruntMgr::ConvertGrunt(
 }
 
 RVA(0x0007c2e0, 0xb5)
-b32 CGruntMgr::SetRandomGruntColors(i32 skipPlayerIndex, b32 enable) {
+b32 CGruntMgr::DoRandomColors(i32 skipPlayerIndex, b32 enable) {
     for (i32 playerIndex = 0; playerIndex < PLAYER_SLOT_COUNT; playerIndex++) {
         if (playerIndex != skipPlayerIndex) {
             for (i32 unitIndex = 0; unitIndex < TM_UNITS_PER_PLAYER; unitIndex++) {
@@ -1931,11 +1926,10 @@ b32 CGruntMgr::SetRandomGruntColors(i32 skipPlayerIndex, b32 enable) {
                         if (grunt->m_savedColorIndex == -1) {
                             grunt->m_savedColorIndex = IDX(grunt->GetColorIndex());
                         }
-                        grunt->SetColorIndex(colorIndex);
-                        (static_cast<CPlay*>(g_gameReg->GetCurrentState()))
-                            ->SetRandomColorsCurse(true);
+                        grunt->SetColor(colorIndex);
+                        (static_cast<CPlay*>(g_gameReg->GetCurrentState()))->DoRandomColors(true);
                     } else if (grunt->m_savedColorIndex != -1) {
-                        grunt->SetColorIndex(grunt->m_savedColorIndex);
+                        grunt->SetColor(grunt->m_savedColorIndex);
                         grunt->m_savedColorIndex = -1;
                     }
                 }
@@ -2228,8 +2222,8 @@ b32 CGruntMgr::SaveSelectionGroup(i32 idx) {
 }
 
 RVA(0x0007cd40, 0x18f)
-b32 CGruntMgr::RecallSelectionGroup(i32 slot) {
-    ClearSelection();
+b32 CGruntMgr::SelectGroup(i32 slot) {
+    DeselectAllGruntz();
     CActionOptions* menu = m_actionOptionsMenu;
     if (menu != NULL && menu->IsActive() != false) {
         CloseActionOptionsMenu();
@@ -2251,7 +2245,7 @@ b32 CGruntMgr::RecallSelectionGroup(i32 slot) {
         Coord* payload = static_cast<Coord*>(m_selectionGroups[slot].GetNext(pos));
         CGrunt* grunt = UnitAt(payload->m_x, payload->m_y);
         if (grunt != NULL) {
-            SelectUnit(payload->m_x, payload->m_y, true, false);
+            SelectGrunt(payload->m_x, payload->m_y, true, false);
             if (m_lastRecalledGroup == slot) {
                 CDynamic* disp = grunt->GetSpriteObject();
                 i32 x = disp->m_screenX;
@@ -2314,7 +2308,7 @@ b32 CGruntMgr::CenterOnGroup(b32 trackUnit) {
         if (selectedGrunt != NULL) {
             i32 playerIndex = selectedGrunt->GetPlayerIndex();
             i32 unitIndex = selectedGrunt->GetUnitIndex();
-            if (IsUnitSelected(playerIndex, unitIndex)) {
+            if (IsGruntSelected(playerIndex, unitIndex)) {
                 SetCameraTarget(playerIndex, unitIndex);
             }
         }
@@ -2323,7 +2317,7 @@ b32 CGruntMgr::CenterOnGroup(b32 trackUnit) {
 }
 
 RVA(0x0007d0c0, 0x57)
-void CGruntMgr::ClearSelectionGroups() {
+void CGruntMgr::RemoveAllGroups() {
     for (i32 groupIndex = 0; groupIndex < SELECTION_GROUP_COUNT; groupIndex++) {
         POSITION pos = m_selectionGroups[groupIndex].GetHeadPosition();
         while (pos != NULL) {
@@ -2342,13 +2336,13 @@ b32 CGruntMgr::StartPlayerVictorySequence(i32 playerIndex) {
     for (i32 unitIndex = 0; unitIndex < TM_UNITS_PER_PLAYER; unitIndex++) {
         CGrunt* unit = UnitAt(playerIndex, unitIndex);
         if (unit != NULL && unit->IsDeathAnimationStarted() == false) {
-            unit->StartExitAnimation();
+            unit->SetExit();
         }
     }
     if (playerIndex == g_curPlayer) {
         m_playerControlEnabled = false;
     }
-    (static_cast<CPlay*>(g_gameReg->GetCurrentState()))->CancelCursorAction();
+    (static_cast<CPlay*>(g_gameReg->GetCurrentState()))->ResetCursor();
     return true;
 }
 
@@ -2375,7 +2369,7 @@ i32 CGruntMgr::NearestOtherPlayerUnitDistSq(i32 skipPlayerIndex, i32 px, i32 py)
 }
 
 RVA(0x0007d2a0, 0x64)
-i32 CGruntMgr::GetUnitSelectionGroupMarker(i32 playerIndex, i32 unitIndex) {
+i32 CGruntMgr::GetGroup(i32 playerIndex, i32 unitIndex) {
     if (playerIndex != g_curPlayer) {
         return 0;
     }
@@ -2413,7 +2407,7 @@ void CGruntMgr::DestroyAllAnims() {
         if (obj != NULL) {
             CLogic* record = obj->GetLogicRecord();
 
-            if (record->GetDispatch() == DispatchProjectileLogic) {
+            if (record->GetDispatch() == Projectile) {
                 (static_cast<CProjectile*>(record->UserLogic()))->m_sound = NULL;
             }
         }
@@ -2429,7 +2423,7 @@ void CGruntMgr::DestroyAllAnims() {
         teleportSound->Stop();
         m_teleportLoop = NULL;
     }
-    CState* state = g_gameReg->PickPausedThenPlayState();
+    CState* state = g_gameReg->GetCurState();
     if (state != NULL) {
         CGruntzStatusBar* statusBar = (static_cast<CPlay*>(state))->m_statusBar;
         if (statusBar != NULL) {
@@ -2515,7 +2509,7 @@ b32 CGruntMgr::ToggleToyTargeting() {
 }
 
 RVA(0x0007d6e0, 0xea)
-b32 CGruntMgr::EnqueueSelectedStop() {
+b32 CGruntMgr::StopSelectedGruntz() {
     if (m_playerControlEnabled == false) {
         return false;
     }

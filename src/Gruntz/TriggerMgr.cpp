@@ -88,7 +88,7 @@ i32 DrawCenteredPageText(
 }
 
 RVA(0x00115f00, 0x13)
-i32 CTriggerMgr::Initialize() {
+i32 CTriggerMgr::Init() {
     if (m_initialized != false) {
         return 0;
     }
@@ -97,7 +97,7 @@ i32 CTriggerMgr::Initialize() {
 }
 
 RVA(0x00115f30, 0x18)
-void CTriggerMgr::Shutdown() {
+void CTriggerMgr::Term() {
     if (m_initialized != false) {
         RemoveAll();
         m_initialized = false;
@@ -179,7 +179,7 @@ CTileTriggerSwitchLogic* CTriggerMgr::AddSwitchLogic(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00116320, 0x66)
-i32 CTriggerMgr::RemoveSwitchLogic(i32 cellKey, TrigLogicId logicType) {
+i32 CTriggerMgr::RemoveTriggerSwitch(i32 cellKey, i32 logicType) {
     POSITION pos = m_switchLogics.GetHeadPosition();
     while (pos != NULL) {
         POSITION cur = pos;
@@ -331,18 +331,20 @@ CTileTriggerLogic* CTriggerMgr::AddLogic(
 }
 
 RVA(0x00116a40, 0xf5)
-CBrickzLogic* CTriggerMgr::AddBrickStack(
-    BrickTileId brickTile,
-    i32 tileX,
-    i32 tileY,
-    i32 cellKey,
-    RECT revealedToPlayer
-) {
+CBrickzLogic*
+CTriggerMgr::AddBrickz(i32 brickTile, i32 tileX, i32 tileY, i32 cellKey, RECT revealedToPlayer) {
     CBrickzLogic* event = new CBrickzLogic;
     if (event == NULL) {
         return NULL;
     }
-    if (!event->Build(this, brickTile, tileX, tileY, cellKey, revealedToPlayer)) {
+    if (!event->Build(
+            this,
+            static_cast<BrickTileId>(brickTile),
+            tileX,
+            tileY,
+            cellKey,
+            revealedToPlayer
+        )) {
         delete event;
         return NULL;
     }
@@ -351,13 +353,8 @@ CBrickzLogic* CTriggerMgr::AddBrickStack(
 }
 
 RVA(0x00116b80, 0x120)
-CBrickzLogic* CTriggerMgr::AddPlayerBrickStack(
-    BrickTileId brickTile,
-    i32 tileX,
-    i32 tileY,
-    i32 cellKey,
-    i32 playerSlot
-) {
+CBrickzLogic*
+CTriggerMgr::AddBrickz(i32 brickTile, i32 tileX, i32 tileY, i32 cellKey, i32 playerSlot) {
     CBrickzLogic* event = new CBrickzLogic;
     if (event == NULL) {
         return NULL;
@@ -379,7 +376,14 @@ CBrickzLogic* CTriggerMgr::AddPlayerBrickStack(
             revealedToPlayer.left = 1;
             break;
     }
-    if (!event->Build(this, brickTile, tileX, tileY, cellKey, revealedToPlayer)) {
+    if (!event->Build(
+            this,
+            static_cast<BrickTileId>(brickTile),
+            tileX,
+            tileY,
+            cellKey,
+            revealedToPlayer
+        )) {
         delete event;
         return NULL;
     }
@@ -419,7 +423,7 @@ CGiantRockLogic* CTriggerMgr::AddGiantRockLogic(
 }
 
 RVA(0x00116e60, 0x59)
-i32 CTriggerMgr::RemoveIdleLogic(CTileTriggerLogic* logic) {
+i32 CTriggerMgr::RemoveTrigger(CTileTriggerLogic* logic) {
     POSITION pos = m_idleLogics.GetHeadPosition();
     while (pos != NULL) {
         POSITION cur = pos;
@@ -509,7 +513,7 @@ void CTriggerMgr::RemoveAll() {
 }
 
 RVA(0x001170b0, 0x72)
-i32 CTriggerMgr::UpdateTimedLogics(i32 unusedFrameDelta) {
+i32 CTriggerMgr::Update(unsigned long unusedFrameDelta) {
     POSITION pos = m_timedLogics.GetHeadPosition();
     while (pos != NULL) {
         POSITION cur = pos;
@@ -527,7 +531,7 @@ i32 CTriggerMgr::UpdateTimedLogics(i32 unusedFrameDelta) {
 }
 
 RVA(0x00117150, 0x53)
-i32 CTriggerMgr::ActivateTimedLogic(CTileTriggerLogic* logic) {
+i32 CTriggerMgr::StartTimedTrigger(CTileTriggerLogic* logic) {
     POSITION pos = m_idleLogics.GetHeadPosition();
     while (pos != NULL) {
         POSITION cur = pos;
@@ -555,7 +559,7 @@ CBrickzLogic* CTriggerMgr::FindBrickStackByCellKey(i32 cellKey) {
 }
 
 RVA(0x00117200, 0x53)
-i32 CTriggerMgr::RemoveBrickStack(CBrickzLogic* event) {
+i32 CTriggerMgr::RemoveBrickz(CBrickzLogic* event) {
     POSITION pos = m_brickStacks.GetHeadPosition();
     while (pos != NULL) {
         POSITION cur_node = pos;
@@ -888,7 +892,7 @@ i32 CTriggerMgr::LoadInitialized(CArchiver* archive) {
 }
 
 RVA(0x00117ec0, 0x7f)
-CGiantRockLogic* CTriggerMgr::FindNearbyGiantRock(i32 tileX, i32 tileY) {
+CGiantRockLogic* CTriggerMgr::GetGiantRock(i32 tileX, i32 tileY) {
     for (i32 scanX = tileX - 1; scanX < tileX + 2; scanX++) {
         for (i32 scanY = tileY - 1; scanY < tileY + 2; scanY++) {
 
@@ -916,13 +920,13 @@ i32 CTriggerMgr::RevealTileContents(i32 tileX, i32 tileY, i32 playerSlot) {
         } else {
             elem->m_revealedToPlayer[playerSlot] = 1;
         }
-        elem->SetBrickTile(elem->GetBrickTile());
+        elem->SetTile(elem->GetBrickTile());
         return 1;
     }
 
     if (FindLogic(CellKey(tileX, tileY), TRIGID_COVERED_POWERUP_26) != NULL) {
         return 1;
     }
-    CGiantRockLogic* found = FindNearbyGiantRock(tileX, tileY);
+    CGiantRockLogic* found = GetGiantRock(tileX, tileY);
     return found != NULL;
 }

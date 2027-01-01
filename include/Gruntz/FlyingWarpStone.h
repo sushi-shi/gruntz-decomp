@@ -17,8 +17,8 @@ class CFlyingWarpStone {
 public:
     CFlyingWarpStone();
 
-    i32 Init(CGruntzStatusBar* owner, i32 srcX, i32 srcY, WarpStoneFragment fragment);
-    i32 Tick(u32 dt);
+    i32 Init(CGruntzStatusBar* owner, i32 srcX, i32 srcY, i32 fragment);
+    i32 Update(unsigned long dt);
     i32 Draw();
 
     i32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);

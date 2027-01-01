@@ -11,7 +11,7 @@
 class CCursorSnapSprite : public CUserLogic, public CWapX {
 public:
     RVA(0x00011860, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_CURSORSNAPSPRITE;
     }
     RVA(0x00011880, 0x47)
@@ -22,7 +22,7 @@ public:
     CCursorSnapSprite() {}
     CCursorSnapSprite(CDynamic* obj);
 
-    virtual void FireActivation(i32 id) OVERRIDE;
+    virtual void ProcessState(u32 id) OVERRIDE;
 
     i32 AdvanceAnim();
 };

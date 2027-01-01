@@ -59,47 +59,47 @@
 #include <string.h>
 
 RVA(0x0010cb10, 0xf1)
-i32 DispatchTileTriggerLogic(CDynamic* owner) {
+i32 TileTrigger(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CTileTrigger)
 }
 
 RVA(0x0010cc50, 0xf1)
-i32 DispatchTileTriggerSwitchLogic(CDynamic* owner) {
+i32 TileTriggerSwitch(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CTileTriggerSwitch)
 }
 
 RVA(0x0010cd90, 0xf1)
-i32 DispatchTileSecretTriggerLogic(CDynamic* owner) {
+i32 TileSecretTrigger(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CTileSecretTrigger)
 }
 
 RVA(0x0010ced0, 0xf1)
-i32 DispatchGiantRockLogic(CDynamic* owner) {
+i32 GiantRock(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGiantRock)
 }
 
 RVA(0x0010d010, 0xf1)
-i32 DispatchCoveredPowerupLogic(CDynamic* owner) {
+i32 CoveredPowerup(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CCoveredPowerup)
 }
 
 RVA(0x0010d150, 0xf1)
-i32 DispatchTileTriggerTransitionLogic(CDynamic* owner) {
+i32 TileTriggerTransition(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CTileTriggerTransition)
 }
 
 RVA(0x0010d290, 0xf4)
-i32 DispatchCheckpointTriggerLogic(CDynamic* owner) {
+i32 CheckpointTrigger(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CCheckpointTrigger)
 }
 
 RVA(0x0010d3d0, 0xf1)
-i32 DispatchBrickzLogic(CDynamic* owner) {
+i32 Brickz(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CBrickz)
 }
 
 RVA(0x0010d510, 0xf1)
-i32 DispatchWarpStonePadLogic(CDynamic* owner) {
+i32 WarpStonePad(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CWarpStonePad)
 }
 
@@ -122,12 +122,12 @@ template<> DATA(0x0024e6a0)
 CActReg CActRegPool<CWarpStonePad>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0010d8c0, 0x102)
-void CWarpStonePad::FireActivation(i32 id) {
+void CWarpStonePad::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
 RVA(0x0010da20, 0x18d)
-void CWarpStonePad::RegisterActs() {
+void CWarpStonePad::BuildStateMap() {
     REGISTER_ACT(CActRegPool<CWarpStonePad>::s_table, "A", &CWarpStonePad::AdvanceAnim);
 }
 
@@ -154,12 +154,12 @@ template<> DATA(0x0024e798)
 CActReg CActRegPool<CTileTriggerSwitch>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0010dea0, 0x102)
-void CTileTriggerSwitch::FireActivation(i32 id) {
+void CTileTriggerSwitch::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
 RVA(0x0010e000, 0x18d)
-void CTileTriggerSwitch::RegisterActs() {
+void CTileTriggerSwitch::BuildStateMap() {
     REGISTER_ACT(CActRegPool<CTileTriggerSwitch>::s_table, "A", &CTileTriggerSwitch::AdvanceAnim);
 }
 
@@ -191,12 +191,12 @@ template<> DATA(0x0024e810)
 CActReg CActRegPool<CTileTrigger>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0010e4a0, 0x102)
-void CTileTrigger::FireActivation(i32 id) {
+void CTileTrigger::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
 RVA(0x0010e600, 0x18d)
-void CTileTrigger::RegisterActs() {
+void CTileTrigger::BuildStateMap() {
     REGISTER_ACT(CActRegPool<CTileTrigger>::s_table, "A", &CTileTrigger::AdvanceAnim);
 }
 
@@ -223,12 +223,12 @@ template<> DATA(0x0024e7c0)
 CActReg CActRegPool<CBrickz>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0010ea80, 0x102)
-void CBrickz::FireActivation(i32 id) {
+void CBrickz::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
 RVA(0x0010ebe0, 0x18d)
-void CBrickz::RegisterActs() {
+void CBrickz::BuildStateMap() {
     REGISTER_ACT(CActRegPool<CBrickz>::s_table, "A", &CBrickz::Trigger);
 }
 
@@ -301,12 +301,12 @@ template<> DATA(0x0024e7e8)
 CActReg CActRegPool<CCheckpointTrigger>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0010f1e0, 0x102)
-void CCheckpointTrigger::FireActivation(i32 id) {
+void CCheckpointTrigger::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
 RVA(0x0010f340, 0x2ac)
-void CCheckpointTrigger::RegisterActs() {
+void CCheckpointTrigger::BuildStateMap() {
     REGISTER_ACT(CActRegPool<CCheckpointTrigger>::s_table, "A", &CCheckpointTrigger::Unset);
     REGISTER_ACT(CActRegPool<CCheckpointTrigger>::s_table, "B", &CCheckpointTrigger::Set);
 }
@@ -370,7 +370,7 @@ i32 CCheckpointTrigger::Unset() {
             pick = hi;
         }
     } else {
-        pick = reg->Rand() % span;
+        pick = reg->GetRandomNumber() % span;
     }
 
     CTileTriggerSwitchLogic* pickedSwitch =
@@ -381,7 +381,7 @@ i32 CCheckpointTrigger::Unset() {
     }
 
     i32 occupant =
-        g_gameReg->GetTileGrid()->OccupantAt(pickedSwitch->GetTileX(), pickedSwitch->GetTileY());
+        g_gameReg->GetMapMgr()->OccupantAt(pickedSwitch->GetTileX(), pickedSwitch->GetTileY());
     if (occupant == -1) {
         return 0;
     }
@@ -450,12 +450,12 @@ template<> DATA(0x0024e720)
 CActReg CActRegPool<CTileTriggerTransition>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0010fd10, 0x102)
-void CTileTriggerTransition::FireActivation(i32 id) {
+void CTileTriggerTransition::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
 RVA(0x0010fe70, 0x18d)
-void CTileTriggerTransition::RegisterActs() {
+void CTileTriggerTransition::BuildStateMap() {
     REGISTER_ACT(
         CActRegPool<CTileTriggerTransition>::s_table,
         "A",

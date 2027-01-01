@@ -16,13 +16,13 @@ struct AmbientPoint;
 class CAmbientSoundMgr {
 public:
     i32 Init(CSoundMgr* cueRegistry, i32 masterVolume);
-    void Teardown();
+    void RemoveAll();
     void SetMasterVolume(i32 masterVolume);
-    void Stop();
+    void StopAll();
     void Resume();
     void SetEnabled(b32 enabled);
-    void SetListenerPosition(i32 x, i32 y);
-    void Deactivate();
+    void SetPosition(i32 x, i32 y);
+    void Term();
     CAmbientSoundMgr();
     ~CAmbientSoundMgr();
 
@@ -94,7 +94,7 @@ inline CAmbientSoundMgr::CAmbientSoundMgr() : m_list(0xa) {
 }
 
 inline CAmbientSoundMgr::~CAmbientSoundMgr() {
-    Deactivate();
+    Term();
 }
 
 inline void CAmbientSoundMgr::SetEnabled(b32 enabled) {
@@ -105,7 +105,7 @@ inline void CAmbientSoundMgr::SetEnabled(b32 enabled) {
         }
     } else if (m_enabled != false) {
         m_enabled = false;
-        Stop();
+        StopAll();
     }
 }
 

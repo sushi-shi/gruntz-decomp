@@ -13,14 +13,14 @@ public:
     CBehindCandyAni() : CUserLogic(CUserLogic::INLINE_BASE) {}
     CBehindCandyAni(CDynamic* obj);
 
-    virtual void FireActivation(i32 id) OVERRIDE;
+    virtual void ProcessState(u32 id) OVERRIDE;
     static CActReg m_stateMap;
 
-    static void RegisterActs();
+    static void BuildStateMap();
     i32 AdvanceAnim();
 
     RVA(0x00010030, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_BEHINDCANDYANI;
     }
     RVA(0x00010050, 0x47)

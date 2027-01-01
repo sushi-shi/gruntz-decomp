@@ -28,19 +28,19 @@ public:
 
     virtual b32 SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
         OVERRIDE;
-    virtual void Reset() OVERRIDE;
-    virtual b32 Refresh(i32 deltaMs) OVERRIDE;
-    virtual b32 Render() OVERRIDE;
+    virtual void Term() OVERRIDE;
+    virtual b32 Update(unsigned long deltaMs) OVERRIDE;
+    virtual b32 Draw() OVERRIDE;
 
-    virtual b32 SetupImage(
+    virtual b32 Init(
         CGruntzStatusBar* owner,
         CWap* world,
-        SbiCommandId cmd,
-        StatusBarTab tab,
-        RECT rc,
+        i32 cmd,
+        i32 tab,
+        CRect rc,
         const char* key,
         i32 frameIndex,
-        i32 unused
+        unsigned long unused
     ) OVERRIDE;
 
     b32 ResolveFrame(const char* key, i32 frameIndex);
@@ -54,7 +54,7 @@ public:
 
 RVA(0x001007d0, 0x7f)
 inline CSBI_MenuItem::~CSBI_MenuItem() {
-    Reset();
+    Term();
 }
 
 #endif // SBI_MENUITEM_H

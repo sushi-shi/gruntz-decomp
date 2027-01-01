@@ -31,7 +31,7 @@
 #include <strstrea.h>
 
 RVA(0x000204e0, 0x19)
-b32 CGruntzChatBox::Attach(CWap* world, CChatMgr* gameText) {
+b32 CGruntzChatBox::Init(CWap* world, CChatMgr* gameText) {
     m_world = world;
     m_gameText = gameText;
     m_attached = true;
@@ -39,13 +39,13 @@ b32 CGruntzChatBox::Attach(CWap* world, CChatMgr* gameText) {
 }
 
 RVA(0x00020510, 0x8)
-void CGruntzChatBox::Deactivate() {
+void CGruntzChatBox::Term() {
     m_attached = false;
 }
 
 RVA(0x00020530, 0x61)
-void CGruntzChatBox::Configure(ChatBoxLayout layout) {
-    m_layout = layout;
+void CGruntzChatBox::SetPos(i32 layout) {
+    m_layout = static_cast<ChatBoxLayout>(layout);
 
     if (layout == CHATBOX_WITH_RIGHT_STATUSBAR || layout == CHATBOX_WITH_HIDDEN_STATUSBAR) {
         m_originX = 0;
@@ -58,17 +58,17 @@ void CGruntzChatBox::Configure(ChatBoxLayout layout) {
 }
 
 RVA(0x000205c0, 0x741)
-void CGruntzChatBox::HandleTextInputKey(i32 charCode, i32 keyData) {
-    if (!m_gameText->HandleInputChar(charCode, keyData)) {
+void CGruntzChatBox::OnChar(i32 charCode, long keyData) {
+    if (!m_gameText->OnChar(charCode, keyData)) {
         return;
     }
 
-    if (g_gameReg->GetCurrentState()->GetStateId() == GAMESTATE_MULTI) {
+    if (g_gameReg->GetCurrentState()->GetType() == GAMESTATE_MULTI) {
         CMulti* multi = static_cast<CMulti*>(g_gameReg->GetCurrentState());
         // The temporary shares m_inputText storage. Broadcasting can modify that buffer
         // without CString copy-on-write or updating its cached length.
         char* input = const_cast<char*>(static_cast<const char*>(m_gameText->GetInputText()));
-        multi->BroadcastChatLine(input, true, true, NULL);
+        multi->SendChatMessage(input, true, true, NULL);
     } else {
         if (m_gameText->GetInputText().Left(17).CompareNoCase("Enable Cheatzfile") == 0) {
             CString args = m_gameText->GetInputText();
@@ -104,14 +104,14 @@ void CGruntzChatBox::HandleTextInputKey(i32 charCode, i32 keyData) {
                             continue;
                         }
                         if (bute.GetInt(text, "NonCheat", 0) == 1) {
-                            if (g_gameReg->CheatMgr()->AddNonCheat(
+                            if (g_gameReg->GetCheatMgr()->AddNonCheat(
                                     static_cast<const char*>(code),
                                     bute.GetInt(text, "Value", IDX(CHEAT_KEVIN_LAMBERT_ALT))
                                 )) {
                                 enabled++;
                             }
                         } else {
-                            if (g_gameReg->CheatMgr()->AddCheat(
+                            if (g_gameReg->GetCheatMgr()->AddCheat(
                                     static_cast<const char*>(code),
                                     bute.GetInt(text, "Value", IDX(CHEAT_KEVIN_LAMBERT_ALT)),
                                     0
@@ -130,7 +130,7 @@ void CGruntzChatBox::HandleTextInputKey(i32 charCode, i32 keyData) {
                 }
             }
         } else {
-            g_gameReg->CheatMgr()->CheckCode(m_gameText->GetInputText());
+            g_gameReg->GetCheatMgr()->CheckCode(m_gameText->GetInputText());
         }
     }
     m_gameText->EndInput();

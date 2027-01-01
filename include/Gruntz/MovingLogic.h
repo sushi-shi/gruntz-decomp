@@ -24,7 +24,7 @@ public:
 
     virtual i32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
     RVA(0x00013bb0, 0x4)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_NONE;
     }
 
@@ -39,7 +39,7 @@ public:
             m_deferredCallback = NULL;
             m_gatedCallbackCode = IDX(ACT_NONE);
         }
-        AdvanceMotion();
+        Move();
     }
 
 public:
@@ -50,7 +50,7 @@ public:
     CMovingLogic(CDynamic* owner);
     CMovingLogic(CDynamic* owner, EGruntScale);
 
-    virtual void AdvanceMotion();
+    virtual void Move();
 
     CMotionMgr* Motion() {
         return &m_motion;
@@ -95,7 +95,7 @@ inline CMovingLogic::CMovingLogic(CDynamic* owner) : CUserLogic(owner) {
     } else {
         Motion()->m_maxBounds.m_y = static_cast<double>(maxY);
     }
-    m_motion.SetKinematics(
+    m_motion.Init(
         static_cast<double>(m_object->m_screenX),
         static_cast<double>(m_object->m_screenY),
         0.0,
@@ -142,7 +142,7 @@ inline CMovingLogic::CMovingLogic(CDynamic* owner, EGruntScale) : CUserLogic(own
     } else {
         Motion()->m_maxBounds.m_y = static_cast<double>(maxY);
     }
-    m_motion.SetKinematics(
+    m_motion.Init(
         static_cast<double>(m_object->m_screenX),
         static_cast<double>(m_object->m_screenY),
         0.0,
@@ -163,7 +163,7 @@ inline void CMovingLogic::BeginMotion() {
     m_collisionFlags = 0;
     m_moveFlags = 0;
     m_object->m_moveMode = MOVE_DIRECT;
-    CMovingLogic::AdvanceMotion();
+    CMovingLogic::Move();
 }
 
 #endif // GRUNTZ_CMOVINGLOGIC_H

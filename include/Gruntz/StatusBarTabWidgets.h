@@ -42,22 +42,22 @@ public:
 
     RVA(0x00104a00, 0x94)
     virtual ~CSBI_WarlordHead() OVERRIDE {
-        Reset();
+        Term();
     }
 
     virtual i32 SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
         OVERRIDE;
-    virtual i32 Render() OVERRIDE;
+    virtual i32 Draw() OVERRIDE;
 
-    virtual i32 SetupImage(
+    virtual i32 Init(
         CGruntzStatusBar* owner,
         CWap* host,
-        SbiCommandId cmd,
-        StatusBarTab tab,
-        RECT rc,
+        i32 cmd,
+        i32 tab,
+        CRect rc,
         const char* key,
         i32 frame,
-        i32 extra
+        unsigned long extra
     ) OVERRIDE;
 
     i32 SetHeadShading(ShadeMode shadeMode, CShadeTable* shadeTable);
@@ -91,21 +91,21 @@ public:
 
     RVA(0x00104b00, 0x55)
     virtual ~CSBI_StatzTabGruntBar() OVERRIDE {
-        Reset();
+        Term();
     }
 
     virtual i32 SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
         OVERRIDE;
-    virtual void Reset() OVERRIDE;
-    virtual i32 Refresh(i32 deltaMs) OVERRIDE;
-    virtual i32 Render() OVERRIDE;
+    virtual void Term() OVERRIDE;
+    virtual i32 Update(unsigned long deltaMs) OVERRIDE;
+    virtual i32 Draw() OVERRIDE;
 
-    i32 Initialize(
+    i32 Init(
         CGruntzStatusBar* owner,
         CWap* host,
-        SbiCommandId cmd,
-        StatusBarTab tab,
-        RECT rect,
+        i32 cmd,
+        i32 tab,
+        CRect rect,
         const char* iconSetName,
         i32 playerIndex,
         i32 unitIndex,
@@ -148,23 +148,23 @@ public:
 
     RVA(0x00104bb0, 0x94)
     virtual ~CSBI_WellGoo() OVERRIDE {
-        Reset();
+        Term();
     }
 
     virtual i32 SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
         OVERRIDE;
-    virtual i32 Setup(
+    virtual i32 Init(
         CGruntzStatusBar* owner,
         CWap* host,
-        SbiCommandId cmd,
-        StatusBarTab tab,
-        RECT rc,
+        i32 cmd,
+        i32 tab,
+        CRect rc,
         const char* key,
         i32 fillPercent
     ) OVERRIDE;
-    virtual void Reset() OVERRIDE;
-    virtual i32 Refresh(i32 deltaMs) OVERRIDE;
-    virtual i32 Render() OVERRIDE;
+    virtual void Term() OVERRIDE;
+    virtual i32 Update(unsigned long deltaMs) OVERRIDE;
+    virtual i32 Draw() OVERRIDE;
 
     CDDSurface* m_fillSurface;
     CDDrawShadeBlit* m_fillBlitter;
@@ -178,7 +178,7 @@ public:
 };
 
 RVA(0x00104c80, 0x1f)
-inline void CSBI_WellGoo::Reset() {
+inline void CSBI_WellGoo::Term() {
     if (m_fillSurface != NULL) {
         m_world->GetDeviceManager()->RemoveSurface(m_fillSurface);
         m_fillSurface = NULL;
@@ -197,21 +197,21 @@ public:
 
     RVA(0x00104ce0, 0x55)
     virtual ~CSBI_GruntMachine() OVERRIDE {
-        Reset();
+        Term();
     }
 
     virtual i32 SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
         OVERRIDE;
-    virtual void Reset() OVERRIDE;
-    virtual i32 Refresh(i32 deltaMs) OVERRIDE;
-    virtual i32 Render() OVERRIDE;
+    virtual void Term() OVERRIDE;
+    virtual i32 Update(unsigned long deltaMs) OVERRIDE;
+    virtual i32 Draw() OVERRIDE;
 
-    i32 Initialize(
+    i32 Init(
         CGruntzStatusBar* owner,
         CWap* host,
-        SbiCommandId cmd,
-        StatusBarTab tab,
-        RECT rect,
+        i32 cmd,
+        i32 tab,
+        CRect rect,
         const char* frameSetName,
         i32 leftFrameIndex,
         i32 rightFrameIndex

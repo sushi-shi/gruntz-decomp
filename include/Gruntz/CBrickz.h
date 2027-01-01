@@ -13,7 +13,7 @@ public:
     CBrickz(CDynamic* obj);
 
     RVA(0x00011300, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_BRICKZ;
     }
     RVA(0x00011320, 0x47)
@@ -23,8 +23,8 @@ public:
         SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
     }
 
-    virtual void FireActivation(i32 id) OVERRIDE;
-    static void RegisterActs();
+    virtual void ProcessState(u32 id) OVERRIDE;
+    static void BuildStateMap();
     i32 Trigger();
 };
 

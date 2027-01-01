@@ -27,17 +27,17 @@ GZ_ENUM_CONST_BEGIN(WarlordHeadFrame)
 GZ_ENUM_CONST_END(WarlordHeadFrame)
 
 RVA(0x000eb6b0, 0x67)
-b32 CSBI_WarlordHead::SetupImage(
+b32 CSBI_WarlordHead::Init(
     CGruntzStatusBar* owner,
     CWap* world,
-    SbiCommandId cmd,
-    StatusBarTab tab,
-    RECT rc,
+    i32 cmd,
+    i32 tab,
+    CRect rc,
     const char* key,
     i32 frameIndex,
-    i32 unused
+    unsigned long unused
 ) {
-    if (!CSBI_ImageSet::SetupImage(owner, world, cmd, tab, rc, key, frameIndex, unused)) {
+    if (!CSBI_ImageSet::Init(owner, world, cmd, tab, rc, key, frameIndex, unused)) {
         return false;
     }
     SetDisplayState(IDX(WARLORD_HEAD_NORMAL));
@@ -79,7 +79,7 @@ b32 CSBI_WarlordHead::SetDisplayState(i32 state) {
 }
 
 RVA(0x000eb880, 0xbd)
-b32 CSBI_WarlordHead::Render() {
+b32 CSBI_WarlordHead::Draw() {
     if (m_redrawFrames > 0) {
         m_redrawFrames--;
         CVirtPage* target = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();

@@ -52,17 +52,17 @@ public:
         return static_cast<CTileTriggerLogic*>(m_timedLogics.GetNext(position));
     }
 
-    i32 RemoveIdleLogic(CTileTriggerLogic* logic);
+    i32 RemoveTrigger(CTileTriggerLogic* logic);
 
     CTileTriggerLogic* FindLogic(i32 cellKey, TrigLogicId logicType);
-    i32 UpdateTimedLogics(i32 unusedFrameDelta);
-    i32 ActivateTimedLogic(CTileTriggerLogic* logic);
+    i32 Update(unsigned long unusedFrameDelta);
+    i32 StartTimedTrigger(CTileTriggerLogic* logic);
 
-    i32 RemoveBrickStack(CBrickzLogic* evt);
+    i32 RemoveBrickz(CBrickzLogic* evt);
 
     RVA(0x000c8640, 0x70)
     ~CTriggerMgr() {
-        Shutdown();
+        Term();
     }
 
     CTileTriggerLogic* AddLogic(
@@ -99,7 +99,7 @@ public:
     void AddLogicFromRecord(TileCollisionKind tileType, TrigLogicId logicType, CDynamic* object);
 
     CBrickzLogic*
-    AddBrickStack(BrickTileId brickTile, i32 tileX, i32 tileY, i32 cellKey, RECT revealedToPlayer);
+    AddBrickz(i32 brickTile, i32 tileX, i32 tileY, i32 cellKey, RECT revealedToPlayer);
 
     CGiantRockLogic* AddGiantRockLogic(
         i32 tileX,
@@ -111,18 +111,17 @@ public:
         i32 pickupFaceDirection
     );
 
-    CBrickzLogic*
-    AddPlayerBrickStack(BrickTileId brickTile, i32 tileX, i32 tileY, i32 cellKey, i32 playerSlot);
+    CBrickzLogic* AddBrickz(i32 brickTile, i32 tileX, i32 tileY, i32 cellKey, i32 playerSlot);
 
-    i32 Initialize();
-    i32 RemoveSwitchLogic(i32 cellKey, TrigLogicId logicType);
+    i32 Init();
+    i32 RemoveTriggerSwitch(i32 cellKey, i32 logicType);
 
     CTileTriggerSwitchLogic* FindSwitchLogic(i32 cellKey, TrigLogicId logicType);
 
     CBrickzLogic* FindBrickStackByCellKey(i32 cellKey);
     CBrickzLogic* FindBrickStackAt(i32 tileX, i32 tileY);
 
-    CGiantRockLogic* FindNearbyGiantRock(i32 tileX, i32 tileY);
+    CGiantRockLogic* GetGiantRock(i32 tileX, i32 tileY);
 
     CTileTriggerSwitchLogic* AddSwitchLogic(
         TrigLogicId logicType,
@@ -152,7 +151,7 @@ public:
 
     i32 RevealTileContents(i32 tileX, i32 tileY, i32 playerSlot);
 
-    void Shutdown();
+    void Term();
 
     CPtrList m_switchLogics;
     CPtrList m_idleLogics;

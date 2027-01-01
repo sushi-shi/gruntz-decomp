@@ -30,16 +30,16 @@ GZ_ENUM_CONST_BEGIN(WellGooFrame)
 GZ_ENUM_CONST_END(WellGooFrame)
 
 RVA(0x000e6020, 0x288)
-b32 CSBI_WellGoo::Setup(
+b32 CSBI_WellGoo::Init(
     CGruntzStatusBar* owner,
     CWap* world,
-    SbiCommandId cmd,
-    StatusBarTab tab,
-    RECT rc,
+    i32 cmd,
+    i32 tab,
+    CRect rc,
     const char* key,
     i32 fillPercent
 ) {
-    if (!CStatusBarItem::Setup(owner, world, cmd, tab, rc, key, fillPercent)) {
+    if (!CStatusBarItem::Init(owner, world, cmd, tab, rc, key, fillPercent)) {
         return false;
     }
     m_redrawFrames = 0;
@@ -95,12 +95,12 @@ b32 CSBI_WellGoo::Setup(
 }
 
 RVA(0x000e6360, 0x8)
-b32 CSBI_WellGoo::Refresh(i32) {
+b32 CSBI_WellGoo::Update(unsigned long) {
     return true;
 }
 
 RVA(0x000e6380, 0xf9)
-b32 CSBI_WellGoo::Render() {
+b32 CSBI_WellGoo::Draw() {
     if (m_redrawFrames <= 0) {
         return true;
     }

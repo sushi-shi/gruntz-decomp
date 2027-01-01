@@ -10,7 +10,7 @@
 class CLevelTime : public CUserLogic, public CWapX {
 public:
     RVA(0x00011990, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_LEVELTIME;
     }
     RVA(0x000119b0, 0x47)

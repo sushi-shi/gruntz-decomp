@@ -33,14 +33,14 @@ DATA(0x0024b6b0)
 char g_sequenceListBuffer[0x40];
 
 RVA(0x000c0b10, 0x72)
-i32 CMultiPlayer::Initialize(CMulti* owner, CPlayerSlot* player, NetSlotState state) {
+i32 CMultiPlayer::Init(CMulti* owner, CPlayerSlot* player, i32 state) {
     if (player == NULL) {
         return 0;
     }
     if (owner == NULL) {
         return 0;
     }
-    m_state = state;
+    m_state = static_cast<NetSlotState>(state);
     m_isDraining = false;
     m_drainSequence = 0;
     m_player = player;
@@ -53,7 +53,7 @@ i32 CMultiPlayer::Initialize(CMulti* owner, CPlayerSlot* player, NetSlotState st
 }
 
 RVA(0x000c0bb0, 0x47)
-void CMultiPlayer::ResetSlot() {
+void CMultiPlayer::Term() {
     m_state = NETSLOT_EMPTY;
     m_isDraining = false;
     m_drainSequence = 0;
@@ -93,7 +93,7 @@ CMultiPlayer::QueueRecord(GruntRec* record, u8 entryCount, char* cursor, i32 rem
         command->m_submitFlags = COMMAND_SUBMIT_SCHEDULED;
         remaining -= consumed;
         cursor += consumed;
-        m_owner->Mgr()->GetCommandMgr()->EnqueueCommand(false, command);
+        m_owner->Mgr()->GetCommandMgr()->AddCommand(false, command);
     }
 }
 
@@ -349,7 +349,7 @@ i32 CMultiPlayer::DrainAcknowledged() {
 }
 
 RVA(0x000c1390, 0x15)
-void CMultiPlayer::BeginDrain() {
+void CMultiPlayer::Drop() {
     if (m_isDraining == false) {
         m_isDraining = true;
         m_drainSequence = m_contiguousSequence;

@@ -59,20 +59,16 @@ CInputDeviceGroup* g_joystickDevices = NULL;
 
 RVA(0x0008ce60, 0x55)
 CMenuState::~CMenuState() {
-    ReleaseResources();
+    Term();
 }
 
 RVA(0x0009fe50, 0x343)
-b32 CMenuState::LoadGameAssetNamespaces(
-    CGruntzMgr* gameManager,
-    i32 levelIndex,
-    i32 previousStateId
-) {
+b32 CMenuState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     if (previousStateId == IDX(GAMESTATE_NONE)) {
         return false;
     }
 
-    if (!CState::LoadGameAssetNamespaces(gameManager, levelIndex, previousStateId)) {
+    if (!CState::Init(gameManager, levelIndex, previousStateId)) {
         return false;
     }
     m_mgr->EnsureStandardVideoMode(false);
@@ -141,7 +137,7 @@ b32 CMenuState::LoadGameAssetNamespaces(
 }
 
 RVA(0x000a02c0, 0x7d)
-void CMenuState::ReleaseResources() {
+void CMenuState::Term() {
     m_world->GetImageRegistry()->RemoveWithPrefix("MENU", "_");
     m_world->SoundRegistry()->RemoveWithPrefix("MENU", "_");
     if (m_world) {
@@ -156,11 +152,11 @@ void CMenuState::ReleaseResources() {
         delete m_menuTree;
         m_menuTree = NULL;
     }
-    CState::ReleaseResources();
+    CState::Term();
 }
 
 RVA(0x000a03f0, 0x14b)
-b32 CMenuState::EnterState(GameStateId previousState) {
+b32 CMenuState::OnEnter(i32 previousState) {
     char stateName[32];
     char titleName[32];
 
@@ -227,7 +223,7 @@ void CMenuState::StopMusicChain() {
 }
 
 RVA(0x000a06d0, 0x5f)
-b32 CMenuState::LeaveState(GameStateId nextState) {
+b32 CMenuState::OnExit(i32 nextState) {
     m_world->GetDisplayBuffers()->CopyOverlayToBack();
     m_world->GetDisplayBuffers()->GetFrontSurface()->GetSurface()->Flip(NULL);
     u32 start = timeGetTime();
@@ -270,7 +266,7 @@ inline void CMenuState::HandleControllerInput() {
 }
 
 RVA(0x000a0750, 0x1d0)
-b32 CMenuState::Render() {
+b32 CMenuState::OnUpdate() {
     CInputDeviceGroup* devices = g_joystickDevices;
     for (i32 i = 0; i < devices->GetCount(); i++) {
         devices->GetAt(i)->Poll();
@@ -285,8 +281,8 @@ b32 CMenuState::Render() {
 }
 
 RVA(0x000a09a0, 0x6a)
-b32 CMenuState::RestoreGraphics() {
-    if (!CState::RestoreGraphics()) {
+b32 CMenuState::OnRestore() {
+    if (!CState::OnRestore()) {
         return false;
     }
     CRezDir* imageResources = StateResources()->GetDirFromPath("IMAGEZ");
@@ -296,7 +292,7 @@ b32 CMenuState::RestoreGraphics() {
     if (m_world->GetImageRegistry()->ReloadImageSetsFromTree(imageResources, "MENU", "_") == -1) {
         return false;
     }
-    if (!RestoreDisplay()) {
+    if (!OnRebuild()) {
         return false;
     }
     while (ShowCursor(true) < 0) {
@@ -305,11 +301,11 @@ b32 CMenuState::RestoreGraphics() {
 }
 
 RVA(0x000a0a30, 0x110)
-b32 CMenuState::RestoreDisplay() {
+b32 CMenuState::OnRebuild() {
     char stateName[32];
     char titleName[32];
 
-    if (!IsActive()) {
+    if (!IsValid()) {
         return false;
     }
 
@@ -342,7 +338,7 @@ b32 CMenuState::RestoreDisplay() {
 }
 
 RVA(0x000a0b90, 0xc7)
-b32 CMenuState::OnKeyDown(i32 virtualKey, i32 keyData) {
+b32 CMenuState::OnKeyDown(i32 virtualKey, long keyData) {
     if (virtualKey == VK_DOWN) {
         m_menuTree->MoveFocusDownFollowingLinks();
     } else if (virtualKey == VK_UP) {
@@ -368,7 +364,7 @@ b32 CMenuState::OnKeyDown(i32 virtualKey, i32 keyData) {
 }
 
 RVA(0x000a0ca0, 0x21)
-b32 CMenuState::OnLButtonDown(i32 keyFlags, i32 x, i32 y) {
+b32 CMenuState::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
     if (m_menuTree) {
         m_menuTree->ClickAt(x, y);
     }
@@ -376,7 +372,7 @@ b32 CMenuState::OnLButtonDown(i32 keyFlags, i32 x, i32 y) {
 }
 
 RVA(0x000a0ce0, 0x21)
-b32 CMenuState::OnLButtonDblClk(i32 keyFlags, i32 x, i32 y) {
+b32 CMenuState::OnLButtonDblClick(u16 keyFlags, i32 x, i32 y) {
     if (m_menuTree) {
         m_menuTree->ClickAt(x, y);
     }
@@ -384,19 +380,19 @@ b32 CMenuState::OnLButtonDblClk(i32 keyFlags, i32 x, i32 y) {
 }
 
 RVA(0x000a0d20, 0x8)
-b32 CMenuState::OnMouseMove(i32 keyFlags, i32 x, i32 y) {
+b32 CMenuState::OnMouseMove(u16 keyFlags, i32 x, i32 y) {
     return true;
 }
 
 RVA(0x000a0d40, 0x24)
 b32 CMenuState::OnPaint() {
-    if (!IsActive()) {
+    if (!IsValid()) {
         return false;
     }
     if (!CState::OnPaint()) {
         return false;
     }
-    return RestoreDisplay();
+    return OnRebuild();
 }
 
 RVA(0x000a0d80, 0xd7)

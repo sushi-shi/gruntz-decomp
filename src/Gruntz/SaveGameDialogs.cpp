@@ -387,7 +387,7 @@ b32 SaveGameCommand(HWND hDlg, i32 command, CSaveMgr* saveGame) {
             return false;
         }
         EnableWindow(hDlg, false);
-        g_gameReg->RunModalDialog("GAME_INFO", LevelPreviewDlgProc, false);
+        g_gameReg->DoDialog("GAME_INFO", LevelPreviewDlgProc, false);
         EnableWindow(hDlg, true);
         return false;
     }
@@ -431,7 +431,7 @@ b32 SaveGameCommand(HWND hDlg, i32 command, CSaveMgr* saveGame) {
             return false;
         }
         EnableWindow(hDlg, false);
-        b32 deleted = g_gameReg->RunModalDialog("GAME_DELETE", DeleteSaveDialogProc, false);
+        b32 deleted = g_gameReg->DoDialog("GAME_DELETE", DeleteSaveDialogProc, false);
         EnableWindow(hDlg, true);
         if (!deleted) {
             return false;
@@ -498,14 +498,14 @@ b32 SaveGameCommand(HWND hDlg, i32 command, CSaveMgr* saveGame) {
             if (g_slotState != NULL) {
                 EnableWindow(hDlg, false);
                 b32 overwrite =
-                    g_gameReg->RunModalDialog("GAME_OVERWRITE", OverwriteSaveDialogProc, false);
+                    g_gameReg->DoDialog("GAME_OVERWRITE", OverwriteSaveDialogProc, false);
                 EnableWindow(hDlg, true);
                 if (!overwrite) {
                     return true;
                 }
             }
         }
-        saveGame->InitializeNamedSlotAt(slot, name, g_gameReg);
+        saveGame->SetSlot(slot, name, g_gameReg);
         g_gameReg->FillSaveInfo(saveGame->GetSlot(slot), name);
         EndDialog(hDlg, 1);
         if (!saveGame->Save(saveGame->GetSlot(slot)->m_savePath, IDS_SAVING_GAME)) {

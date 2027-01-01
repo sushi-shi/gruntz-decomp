@@ -32,7 +32,7 @@
 #include <stddef.h>
 
 RVA(0x0009cdc0, 0xf1)
-i32 DispatchLightFxLogic(CDynamic* owner) {
+i32 LightFx(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CLightFx)
 }
 
@@ -49,12 +49,12 @@ template<> DATA(0x00245ad0)
 CActReg CActRegPool<CLightFx>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0009d1c0, 0x102)
-void CLightFx::FireActivation(i32 id) {
+void CLightFx::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
 RVA(0x0009d320, 0x18d)
-void CLightFx::RegisterActs() {
+void CLightFx::BuildStateMap() {
     ACT_NAME_ID(id, "A")
     (CActRegPool<CLightFx>::s_table[id]) =
         static_cast<i32 (CUserLogic::*)()>(&CLightFx::AdvanceAnim);

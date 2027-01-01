@@ -10,7 +10,7 @@
 class CFrontCandy : public CUserLogic, public CWapX {
 public:
     RVA(0x0000fa40, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_FRONTCANDY;
     }
     RVA(0x0000fa60, 0x47)

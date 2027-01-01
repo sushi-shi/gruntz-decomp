@@ -147,8 +147,8 @@ i32 CChatMgr::Initialize(i32 messageHoldMs, i32 crowdedMessageHoldMs) {
 }
 
 RVA(0x00021b60, 0x4d)
-void CChatMgr::Reset() {
-    ClearMessages();
+void CChatMgr::Term() {
+    RemoveAll();
     m_inputText.Empty();
     if (m_arialFont) {
         DeleteObject(m_arialFont);
@@ -165,7 +165,7 @@ void CChatMgr::Reset() {
 }
 
 RVA(0x00021bd0, 0x45)
-void CChatMgr::ClearMessages() {
+void CChatMgr::RemoveAll() {
     POSITION messagePosition = m_messages.GetHeadPosition();
     while (messagePosition) {
         GameTextMessage* message =
@@ -217,7 +217,7 @@ i32 CChatMgr::AddMessage(
 }
 
 RVA(0x00021d80, 0x79)
-void CChatMgr::AdvanceMessageTimer(i32 deltaMs) {
+void CChatMgr::Update(unsigned long deltaMs) {
     if (m_inputActive) {
         m_inputElapsedMs += deltaMs;
     }
@@ -258,7 +258,7 @@ void CChatMgr::AdvanceMessageTimer(i32 deltaMs) {
 // @early-stop
 RVA(0x00021e20, 0x95)
 
-i32 CChatMgr::HandleInputChar(i32 charCode, i32 keyData) {
+i32 CChatMgr::OnChar(i32 charCode, long keyData) {
     static_cast<void>(keyData);
     m_inputElapsedMs = 0;
     if (charCode == '\r') {
@@ -304,7 +304,7 @@ void CChatMgr::EndInput() {
 }
 
 RVA(0x00021f20, 0x162)
-i32 CChatMgr::DrawInputCaret(HDC hdc, RECT* rect) {
+i32 CChatMgr::DrawCursor(HDC hdc, RECT* rect) {
     if (hdc == NULL) {
         return 0;
     }
@@ -356,7 +356,7 @@ i32 CChatMgr::RenderInputText(HDC hdc, i32 maxWidth, RECT* rect) {
         g_caretBlinkOn ^= 1;
     }
     if (g_caretBlinkOn != false && text.IsEmpty()) {
-        DrawInputCaret(hdc, rect);
+        DrawCursor(hdc, rect);
         return 1;
     }
     HGDIOBJ prev = NULL;
@@ -364,7 +364,7 @@ i32 CChatMgr::RenderInputText(HDC hdc, i32 maxWidth, RECT* rect) {
         prev = SelectObject(hdc, m_arialFont);
     }
     if (g_caretBlinkOn) {
-        DrawInputCaret(hdc, rect);
+        DrawCursor(hdc, rect);
     }
     int(WINAPI * pDraw)(HDC, LPCSTR, int, LPRECT, UINT) = DrawTextA;
     RECT rc = *rect;
@@ -471,7 +471,7 @@ i32 CChatMgr::DrawMessages(i32 maxMessages, HDC hdc, RECT* bounds, UINT format) 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00022770, 0x7d)
-i32 CChatMgr::DrawWithFont(const char* text, HDC hdc, RECT* rect, UINT format) {
+i32 CChatMgr::DrawString(const char* text, HDC hdc, RECT* rect, UINT format) {
     if (hdc == NULL) {
         return 0;
     }
@@ -558,5 +558,5 @@ i32 CChatMgr::DrawCenteredText(
 
 RVA(0x00085f40, 0x56)
 CChatMgr::~CChatMgr() {
-    Reset();
+    Term();
 }

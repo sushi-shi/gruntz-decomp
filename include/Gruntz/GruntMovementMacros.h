@@ -53,12 +53,12 @@
     m_arrivalCell.m_y = target->GetUnitIndex()
 
 #define FIND_NEAREST_ENEMY_AT_TARGET(grunt, atTarget)                                              \
-    CGrunt* grunt = m_triggerMgr->FindNearestEnemy(this);                                          \
+    CGrunt* grunt = m_triggerMgr->GetClosestEnemyGrunt(this);                                      \
     i32 atTarget = 0;                                                                              \
     MARK_NEAREST_ENEMY_AT_TARGET(grunt, atTarget)
 
 #define FIND_NEAREST_ENEMY_AT_TARGET_WITH_FLAG(grunt, atTarget)                                    \
-    CGrunt* grunt = m_triggerMgr->FindNearestEnemy(this);                                          \
+    CGrunt* grunt = m_triggerMgr->GetClosestEnemyGrunt(this);                                      \
     MARK_NEAREST_ENEMY_AT_TARGET(grunt, atTarget)
 
 #define MARK_NEAREST_ENEMY_AT_TARGET(grunt, atTarget)                                              \

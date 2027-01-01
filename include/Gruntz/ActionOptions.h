@@ -32,15 +32,15 @@ public:
         i32 playerIndex,
         i32 unitIndex
     );
-    void Clear();
+    void Term();
     i32 RefreshIfActive(i32 unusedDeltaMs);
     i32 Refresh();
-    i32 Render();
-    i32 UpdateHoverState(i32 mx, i32 my);
+    i32 Draw();
+    i32 OnMouseMove(i32 mx, i32 my);
     ActionOptionHit HitTestButtons(i32 mx, i32 my);
     void Deactivate();
     i32 Serialize(CArchiver* ar);
-    i32 LoadAssets();
+    i32 Init();
 
     int Deserialize(CArchiver* s);
 

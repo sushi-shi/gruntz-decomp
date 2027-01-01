@@ -31,7 +31,7 @@ public:
     CControlMgr();
     ~CControlMgr();
 
-    i32 Init(CDirectInputMgr* manager, InputDeviceSel selection);
+    i32 Init(CDirectInputMgr* manager, i32 selection);
 
     i32 SelectDevices(CDirectInputMgr* manager, InputDeviceSel selection);
 
@@ -39,7 +39,7 @@ public:
 
     i32 Update();
 
-    i32 ResetInputState();
+    i32 Reset();
 
     void ClearButtonState() {
         m_pressedButtons = 0;

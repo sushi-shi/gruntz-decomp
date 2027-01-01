@@ -34,7 +34,7 @@ CLevelTimer::CLevelTimer() {
 }
 
 RVA(0x0009bb00, 0x119)
-i32 CLevelTimer::LoadTimerSprite(i32 originX, i32 originY) {
+i32 CLevelTimer::Init(i32 originX, i32 originY) {
     CImageSet* spr = g_gameReg->World()->FindImageSet("GAME_TIMER");
     m_sprite = spr;
     if (!spr) {
@@ -70,12 +70,12 @@ i32 CLevelTimer::LoadTimerSprite(i32 originX, i32 originY) {
 }
 
 RVA(0x0009bc70, 0x18)
-void CLevelTimer::Reset() {
+void CLevelTimer::Term() {
     RESET_TIMER_SPRITES;
 }
 
 RVA(0x0009bca0, 0x25d)
-i32 CLevelTimer::Tick(i32 elapsedMs) {
+i32 CLevelTimer::Update(unsigned long elapsedMs) {
     static_cast<void>(elapsedMs);
     if (!m_running) {
         return 1;

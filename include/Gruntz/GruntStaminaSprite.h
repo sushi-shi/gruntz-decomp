@@ -13,11 +13,12 @@ public:
     CGruntStaminaSprite(CDynamic* obj);
 
     RVA(0x00012020, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_GRUNTSTAMINASPRITE;
     }
 
-    virtual i32 GetDisplayedValue(CGrunt* grunt) OVERRIDE;
+protected:
+    virtual i32 GetValue(CGrunt* grunt) OVERRIDE;
 };
 
 #endif // GRUNTZ_CGRUNTSTAMINASPRITE_H

@@ -416,7 +416,7 @@ Grunt.cpp:g_movingSeed		g_movingSeed	?g_movingSeed@@3HA	extern	-		0	grunt	src/Gr
 0x00212fc0	0x00212fc0	g_difficultyNames	?g_difficultyNames@@3PAPADA	extern	.data	12	1	play	src/Gruntz/Play.cpp	include/Gruntz/Play.h	1	1		1	ok		agrees	cc90aac2fedf	pending	
 0x002455f0	0x002455f0	g_levelBias100	?g_levelBias100@@3HA	extern	.bss	4	1	play	src/Gruntz/Play.cpp	include/Gruntz/Play.h	1	1		3	ok	not judged: apart from its unit's retail block	agrees	4ac684c53727	pending	
 0x0024c020	0x0024c020	g_customLevelText	?g_customLevelText@@3PADA	extern	.bss	512	1	play	src/Gruntz/Play.cpp		1	0		1	ok	out of place	agrees	a85345047216	pending	
-0x0024c26c	0x0024c26c	CPlay::GetMusicVariant()::s_musicVariant	_?s_musicVariant@?1??GetMusicVariant@CPlay@@QAEHXZ@4HA$S	function static	.bss	4	1	play	src/Gruntz/Play.cpp		1	0		1	ok	out of place	agrees	3f0e5f0961f5	pending	
+0x0024c26c	0x0024c26c	CPlay::GetMidi()::s_musicVariant	_?s_musicVariant@?1??GetMidi@CPlay@@QAEHXZ@4HA$S	function static	.bss	4	1	play	src/Gruntz/Play.cpp		1	0		1	ok	out of place	agrees	67b30a02f277	pending	
 0x0024c270	0x0024c270	CPlay::LoadScrollSpeedOptions()::s_scrollSpeedRange	_?s_scrollSpeedRange@?1??LoadScrollSpeedOptions@CPlay@@QAEHXZ@4HA$S	function static	.bss	4	1	play	src/Gruntz/Play.cpp		1	0		1	ok	fits	agrees	f422d708aac9	pending	
 0x0024c274	0x0024c274	CPlay::LoadScrollSpeedOptions()::s_minScrollSpeed	_?s_minScrollSpeed@?1??LoadScrollSpeedOptions@CPlay@@QAEHXZ@4HA$S	function static	.bss	4	1	play	src/Gruntz/Play.cpp		1	0		1	ok	fits	agrees	260cfbb59a1e	pending	
 0x0024c284	0x0024c284	g_deactivateProfileMs	?g_deactivateProfileMs@@3HA	extern	.bss	4	1	play	src/Gruntz/Play.cpp	include/Gruntz/Play.h	1	1		1	ok	out of place	agrees	51e52e2c0889	pending	

@@ -21,7 +21,7 @@
 #include <stddef.h>
 
 RVA(0x0003a200, 0xf1)
-i32 DispatchCursorSnapSpriteLogic(CDynamic* owner) {
+i32 CursorSnapSprite(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CCursorSnapSprite)
 }
 
@@ -43,7 +43,7 @@ template<> DATA(0x0022bfa0)
 CActReg CActRegPool<CCursorSnapSprite>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x0003a5b0, 0x102)
-void CCursorSnapSprite::FireActivation(i32 id) {
+void CCursorSnapSprite::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 

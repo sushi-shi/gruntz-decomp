@@ -38,7 +38,7 @@ public:
         return 1;
     }
     RVA(0x000087f0, 0x3)
-    virtual LogicTypeId GetTypeTag() {
+    virtual unsigned long GetUserClassType() {
         return LOGIC_UNSET;
     }
 };
@@ -55,45 +55,45 @@ public:
     CUserLogic(CDynamic* obj, EInlineBase);
     virtual i32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
     RVA(0x00008840, 0x4)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_NONE;
     }
     virtual ~CUserLogic() OVERRIDE {}
 
     virtual void StepBehavior(char* animationActName);
 
-    virtual void FireActivation(i32 id);
+    virtual void ProcessState(u32 id);
 
     virtual void FinalizeStep(char* name);
 
     RVA(0x000088d0, 0x1)
-    virtual void Activate() {}
+    virtual void Create() {}
     RVA(0x000088f0, 0x6)
-    virtual i32 AdvanceAnimation() {
+    virtual i32 Hit() {
         return 1;
     }
     RVA(0x00008910, 0x6)
-    virtual i32 RecordFrameTick() {
+    virtual i32 Bump() {
         return 1;
     }
 
     RVA(0x00008930, 0x6)
-    virtual i32 StepAttackFire() {
+    virtual i32 Attack() {
         return 1;
     }
 
     RVA(0x00008950, 0x1)
-    virtual void OnLeaveActiveRegion() {}
+    virtual void Deactivate() {}
     RVA(0x00008970, 0x1)
-    virtual void OnObjectRemoved() {}
+    virtual void Term() {}
     RVA(0x00008990, 0x1)
-    virtual void AfterLoad() {}
+    virtual void ArchiveLoad() {}
     RVA(0x000089b0, 0x1)
-    virtual void AfterSave() {}
+    virtual void ArchiveSave() {}
     RVA(0x000089d0, 0x1)
-    virtual void PrepareSave() {}
+    virtual void ArchivePreSave() {}
     RVA(0x000089f0, 0x1)
-    virtual void AfterLoadReferences() {}
+    virtual void ArchivePostLoad() {}
 
     CSprite* const& GetSpriteObject() const {
         return m_object;
@@ -280,7 +280,7 @@ public:
         CDynamic* object
     );
 
-    void ApplyAnimation(class CAni* animation, i32 advanceImmediately);
+    void SetAni(class CAni* animation, i32 advanceImmediately);
 
     CDynamic* m_gameObject;
     CSprite* m_wwdObject;
@@ -317,7 +317,7 @@ public:
 
     void SwitchAnimationAndMaybeAdvance(CAni* anim, i32 advanceImmediately) {
         m_previousAnimation = m_wwdObject->GetAnimationCursor().GetAnimation();
-        m_wwdObject->SetAnimation(anim, advanceImmediately);
+        m_wwdObject->SetAni(anim, advanceImmediately);
     }
 
     i32 SwitchAnimationByName(const char* key, i32 advanceImmediately) {
@@ -329,7 +329,7 @@ public:
 class CTileTrigger : public CUserLogic, public CWapX {
 public:
     RVA(0x000111d0, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_TILETRIGGER;
     }
     RVA(0x000111f0, 0x47)
@@ -343,8 +343,8 @@ public:
     CTileTrigger();
     CTileTrigger(CUserLogic::EInlineBase) {}
     CTileTrigger(CDynamic* obj);
-    virtual void FireActivation(i32 id) OVERRIDE;
-    static void RegisterActs();
+    virtual void ProcessState(u32 id) OVERRIDE;
+    static void BuildStateMap();
     i32 AdvanceAnim();
 };
 

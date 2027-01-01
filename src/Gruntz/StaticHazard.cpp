@@ -42,7 +42,7 @@
 #include <stddef.h>
 
 RVA(0x000fb660, 0xf1)
-i32 DispatchStaticHazardLogic(CDynamic* owner) {
+i32 StaticHazard(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CStaticHazard)
 }
 
@@ -52,7 +52,7 @@ i32 DispatchStaticHazardLogic(CDynamic* owner) {
 
 #define UPDATE_HAZARD_TILE_FLAGS(op, mask)                                                         \
     {                                                                                              \
-        CMapMgr* grid = g_gameReg->GetTileGrid();                                                  \
+        CMapMgr* grid = g_gameReg->GetMapMgr();                                                    \
         i32 row = m_tileRow;                                                                       \
         i32 col = m_tileCol;                                                                       \
         if (static_cast<u32>(col) < grid->m_width && static_cast<u32>(row) < grid->m_height) {     \
@@ -115,12 +115,12 @@ template<> DATA(0x0024e3d0)
 CActReg CActRegPool<CStaticHazard>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000fbbf0, 0x102)
-void CStaticHazard::FireActivation(i32 id) {
+void CStaticHazard::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
 RVA(0x000fbd50, 0x2ac)
-void CStaticHazard::RegisterActs() {
+void CStaticHazard::BuildStateMap() {
     ACT_NAME_ID(id, "A")
     CActRegPool<CStaticHazard>::s_table[id] =
         static_cast<CActHandler>(&CStaticHazard::UpdateIdleState);
@@ -192,7 +192,7 @@ i32 CStaticHazard::UpdateActiveState() {
             false
         );
         if (victim != NULL) {
-            g_gameReg->GetTriggerMgr()->StartUnitDeath(
+            g_gameReg->GetTriggerMgr()->RemoveGrunt(
                 playerIndex,
                 unitIndex,
                 static_cast<GruntDeathType>(m_object->GetSmarts()),

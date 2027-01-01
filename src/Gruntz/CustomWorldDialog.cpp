@@ -62,7 +62,7 @@ CString RunCustomWorldDialog(HWND parent, CString* outSource) {
     g_customWorldParent = parent;
 
     g_customWorldInst = g_gameReg->m_owner->m_hInstance;
-    b32 accepted = g_gameReg->RunModalDialog("CUSTOM_WORLD", CustomWorldDlgProc, false);
+    b32 accepted = g_gameReg->DoDialog("CUSTOM_WORLD", CustomWorldDlgProc, false);
     if (!accepted) {
         g_customLevelPath.Empty();
     }

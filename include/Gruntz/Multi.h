@@ -52,23 +52,22 @@ public:
     }
     virtual ~CMulti() OVERRIDE;
 
-    virtual i32
-    LoadGameAssetNamespaces(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
+    virtual i32 Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
 
-    virtual void ReleaseResources() OVERRIDE;
-    virtual GameStateId GetStateId() OVERRIDE;
+    virtual void Term() OVERRIDE;
+    virtual i32 GetType() OVERRIDE;
 
-    virtual i32 Render() OVERRIDE;
-    virtual i32 EnterState(GameStateId previousState) OVERRIDE;
-    virtual i32 LeaveState(GameStateId nextState) OVERRIDE;
-    virtual i32 OnChar(i32 charCode, i32 keyData) OVERRIDE;
-    virtual i32 CompleteLevel() OVERRIDE;
+    virtual i32 OnUpdate() OVERRIDE;
+    virtual i32 OnEnter(i32 previousState) OVERRIDE;
+    virtual i32 OnExit(i32 nextState) OVERRIDE;
+    virtual i32 OnChar(i32 charCode, long keyData) OVERRIDE;
+    virtual i32 OnNextLevel() OVERRIDE;
     virtual i32 UnusedPlayQuery() OVERRIDE;
-    virtual i32 GetNetworkCommandTick() OVERRIDE;
+    virtual i32 GetGameFrameNumber() OVERRIDE;
 
-    virtual i32 LoadLevel(i32 level, i32 unused) OVERRIDE;
+    virtual i32 SetLevel(i32 level, i32 unused) OVERRIDE;
 
-    virtual void OnExit() OVERRIDE;
+    virtual void UnloadLevel() OVERRIDE;
     virtual void UpdateGameplayInput() OVERRIDE;
 
     CGruntzMgr* Mgr() {
@@ -97,9 +96,9 @@ public:
         return m_session;
     }
 
-    CString GameName();
+    CString GetSessionName();
     RVA(0x000b7ad0, 0x23)
-    CString PlayerName() {
+    CString GetPlayerName() {
         return m_playerName;
     }
 
@@ -108,16 +107,20 @@ public:
         return m_builtInLevelName;
     }
     RVA(0x000b60d0, 0x23)
-    CString CustomLevelName() {
+    CString GetCustomLevelName() {
         return m_customLevelName;
     }
-    i32 GetCommandDelay();
+    i32 GetCmdDelay();
     i32 GetResendDelay();
     void ShowNetworkMessage(const char* message, i32 code);
 
     void ShowNetworkMessageById(u32 stringId, i32 code);
     void ReportNetError(i32 code);
+
+private:
     i32 JoinSession();
+
+public:
     i32 RunErrorDialog(char* tmpl, DLGPROC handler, i32 lparam);
     void SendKeepAlive();
 
@@ -148,7 +151,7 @@ public:
     i32 PollSession();
     i32 AutoTuneCmdDelay();
 
-    void ShowDropPlayerDialog();
+    void DoDropPlayerDialog();
 
     i32 BroadcastPlayerTable(CNetPlayerNode* recipient);
     i32 BroadcastPlayerUpdate(CPlayerSlot* player);
@@ -160,11 +163,11 @@ public:
         i32 networkPlayerId
     );
 
-    i32 BroadcastChatLine(char* text, i32 prefixPlayerName, i32 echoLocally, HWND edit);
+    i32 SendChatMessage(char* text, i32 prefixPlayerName, i32 echoLocally, HWND edit);
     i32 ReadGroupSel();
     i32 AdvanceGameFrame();
-    void RenderGameFrame();
-    void OnOutOfSync();
+    void DrawGameFrame();
+    void DoOutOfSyncDialog();
 
     i32 SetupNetworkConnection();
     void Close();
@@ -206,7 +209,7 @@ public:
     i32 RegisterPlayerFromPacket(CNetPlayerRegistrationPacket* packet);
     i32 DeactivatePlayer(i32 slotIndex);
     i32 RequestMultiplayerPause();
-    void ShowMultiplayerPauseDialog();
+    void DoPauseDialog();
     void ShowMultiplayerOptionsDialog();
     i32 ApplyPlayerUpdate(CNetPlayerUpdatePacket* packet);
     i32 AnnounceOptionsOpened();
@@ -223,7 +226,7 @@ public:
     void HandleVersionCheck(CNetVersionPacket* packet);
     void SendVersionCheck(CNetPlayerNode* recipient);
 
-    void SetGameName(CString s);
+    void SetSessionName(CString s);
     void SetPlayerName(CString s);
 
     CMultiMgr* m_session;

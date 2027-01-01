@@ -691,7 +691,7 @@ b32 CDynamic::WriteSnapshot(CArchiver* dst, LogicTypeId unused) {
     CUserLogic* logic = record->UserLogic();
     LogicTypeId logicTypeId = LOGIC_UNSET;
     if (logic != NULL) {
-        logicTypeId = logic->GetTypeTag();
+        logicTypeId = static_cast<LogicTypeId>(logic->GetUserClassType());
     }
 
     WwdSnapshot snapshot;

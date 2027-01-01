@@ -11,7 +11,7 @@
 class CSecretTeleporterTrigger : public CUserLogic, public CWapX {
 public:
     RVA(0x000109f0, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_SECRETTELEPORTERTRIGGER;
     }
     RVA(0x00010a10, 0x47)
@@ -22,9 +22,9 @@ public:
     CSecretTeleporterTrigger() {}
     CSecretTeleporterTrigger(CDynamic* obj);
 
-    static void RegisterActs();
+    static void BuildStateMap();
 
-    virtual void FireActivation(i32 id) OVERRIDE;
+    virtual void ProcessState(u32 id) OVERRIDE;
     static CActReg m_stateMap;
 
     i32 Idle();

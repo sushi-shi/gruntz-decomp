@@ -89,17 +89,17 @@ inline void CProjectile::SetFlightAnimation(i32 index) {
 }
 
 RVA(0x000de8a0, 0xf4)
-i32 DispatchProjectileLogic(CDynamic* owner) {
+i32 Projectile(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CProjectile)
 }
 
 RVA(0x000de9e0, 0xf4)
-i32 DispatchBoomerangLogic(CDynamic* owner) {
+i32 Boomerang(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CBoomerang)
 }
 
 RVA(0x000deb20, 0xf1)
-i32 DispatchTimeBombLogic(CDynamic* owner) {
+i32 TimeBomb(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CTimeBomb)
 }
 
@@ -126,8 +126,8 @@ CProjectile::~CProjectile() {
 }
 
 RVA(0x000df050, 0x6ed)
-b32 CProjectile::LaunchProjectile(
-    PickupType weaponType,
+b32 CProjectile::Init(
+    i32 weaponType,
     i32 sourcePlayerIndex,
     i32 sourceUnitIndex,
     i32 targetPxX,
@@ -138,7 +138,7 @@ b32 CProjectile::LaunchProjectile(
     CString key;
     m_sourcePlayerIndex = sourcePlayerIndex;
     m_sourceUnitIndex = sourceUnitIndex;
-    m_weaponType = weaponType;
+    m_weaponType = static_cast<PickupType>(weaponType);
     m_targetPxX = (targetPxX & ~TILE_MASK_PX) + TILE_HALF_PX;
     m_targetPxY = (targetPxY & ~TILE_MASK_PX) + TILE_HALF_PX;
     m_sourcePxX = sourcePxX;
@@ -255,7 +255,7 @@ template<> DATA(0x0024c758)
 CActReg CActRegPool<CProjectile>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000df9a0, 0x102)
-void CProjectile::FireActivation(i32 id) {
+void CProjectile::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
@@ -267,7 +267,7 @@ void CProjectile::RegisterType() {
 }
 
 RVA(0x000dfd00, 0x70c)
-void CProjectile::AdvanceMotion() {
+void CProjectile::Move() {
     if (m_arrived != false) {
         return;
     }
@@ -352,7 +352,7 @@ void CProjectile::AdvanceMotion() {
     m_arrived = true;
     b32 falls = false;
     if (m_weaponType != PICKUP_WINGZ) {
-        i32 cellFlags = g_gameReg->GetTileGrid()->CellFlagsAt(
+        i32 cellFlags = g_gameReg->GetMapMgr()->CellFlagsAt(
             m_targetPxX >> TILE_SHIFT_PX,
             m_targetPxY >> TILE_SHIFT_PX
         );
@@ -429,8 +429,8 @@ CBoomerang::CBoomerang(CDynamic* owner) : CProjectile(owner) {
 }
 
 RVA(0x000e0690, 0x1a9)
-b32 CBoomerang::LaunchProjectile(
-    PickupType weaponType,
+b32 CBoomerang::Init(
+    i32 weaponType,
     i32 sourcePlayerIndex,
     i32 sourceUnitIndex,
     i32 targetPxX,
@@ -438,7 +438,7 @@ b32 CBoomerang::LaunchProjectile(
     i32 sourcePxX,
     i32 sourcePxY
 ) {
-    if (CProjectile::LaunchProjectile(
+    if (CProjectile::Init(
             weaponType,
             sourcePlayerIndex,
             sourceUnitIndex,
@@ -472,7 +472,7 @@ b32 CBoomerang::LaunchProjectile(
 }
 
 RVA(0x000e08b0, 0x1de)
-void CBoomerang::AdvanceMotion() {
+void CBoomerang::Move() {
     double sinAngle;
     double cosAngle;
     if (m_returning == false && m_orbitAngle > 3.1415927) {
@@ -538,7 +538,7 @@ void CProjectile::ScanTargets(b32 returned) {
             if (m_sourcePlayerIndex == playerIndex && m_sourceUnitIndex == unitIndex) {
                 if (returned != false && grunt->IsEntranceCommitted() != false
                     && grunt->GetActivePickupType() == PICKUP_NONE) {
-                    grunt->ApplyPickup(PICKUP_BOOMERANG, true, 0, false);
+                    grunt->GiveItem(PICKUP_BOOMERANG, true, 0, false);
                 }
                 return;
             }
@@ -554,7 +554,7 @@ void CProjectile::ScanTargets(b32 returned) {
 
             Coord identity;
             m_hitList.AddTail(g_coordPool.PopCopy(*identity.Set(hitPlayerIndex, hitUnitIndex)));
-            grunt->StepCombatReaction(
+            grunt->SetStruck(
                 m_weaponType,
                 GRUNT_STRUCK2,
                 m_sourcePlayerIndex,
@@ -711,12 +711,12 @@ template<> DATA(0x0024c780)
 CActReg CActRegPool<CTimeBomb>::s_table(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000e1830, 0x102)
-void CTimeBomb::FireActivation(i32 id) {
+void CTimeBomb::ProcessState(u32 id) {
     DispatchRegisteredAct(this, id);
 }
 
 RVA(0x000e1990, 0x18d)
-void CTimeBomb::RegisterActs() {
+void CTimeBomb::BuildStateMap() {
     ACT_NAME_ID(id, "A")
     CActRegPool<CTimeBomb>::s_table[id] = static_cast<CActHandler>(&CTimeBomb::UpdateCountdown);
 }
@@ -742,7 +742,7 @@ CTimeBomb::CTimeBomb(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), 
     Coord tileCoord;
     tileCoord.Set(m_object->m_screenX, m_object->m_screenY);
     ScreenTile(&tileCoord);
-    CMapMgr* tileGrid = g_gameReg->GetTileGrid();
+    CMapMgr* tileGrid = g_gameReg->GetMapMgr();
     if (tileCoord.m_x < tileGrid->GetWidth() && tileCoord.m_y < tileGrid->GetHeight()) {
         tileGrid->CellFlagsAtUnchecked(tileCoord.m_x, tileCoord.m_y) |= IDX(CELL_FLAG_TIME_BOMB);
     }
@@ -751,7 +751,7 @@ CTimeBomb::CTimeBomb(CDynamic* obj) : CUserLogic(obj, CUserLogic::INLINE_BASE), 
 
 RVA(0x000e1e60, 0x1ac)
 i32 CTimeBomb::UpdateCountdown() {
-    i32 cellFlags = g_gameReg->GetTileGrid()->CellFlagsAt(
+    i32 cellFlags = g_gameReg->GetMapMgr()->CellFlagsAt(
         m_object->m_screenX >> TILE_SHIFT_PX,
         m_object->m_screenY >> TILE_SHIFT_PX
     );

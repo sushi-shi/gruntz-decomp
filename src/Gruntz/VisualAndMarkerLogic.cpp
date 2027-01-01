@@ -50,7 +50,7 @@
 #include <stddef.h>
 
 RVA(0x000a9a40, 0xf1)
-i32 DispatchAniCycleLogic(CDynamic* owner) {
+i32 AniCycle(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CAniCycle)
 }
 
@@ -62,67 +62,67 @@ i32 DispatchSingleFrameMessageLogic(CDynamic* owner) {
 }
 
 RVA(0x000a9cc0, 0xf1)
-i32 DispatchDoNothingLogic(CDynamic* owner) {
+i32 DoNothing(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CDoNothing)
 }
 
 RVA(0x000a9e00, 0x10c)
-i32 DispatchDoNothingNormalLogic(CDynamic* owner) {
+i32 DoNothingNormal(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CDoNothingNormal)
 }
 
 RVA(0x000a9f60, 0xf1)
-i32 DispatchSimpleAnimationLogic(CDynamic* owner) {
+i32 SimpleAnimation(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CSimpleAnimation)
 }
 
 RVA(0x000aa0a0, 0xf1)
-i32 DispatchMenuSparkleLogic(CDynamic* owner) {
+i32 MenuSparkle(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CMenuSparkle)
 }
 
 RVA(0x000aa1e0, 0xf1)
-i32 DispatchFrontCandyLogic(CDynamic* owner) {
+i32 FrontCandy(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CFrontCandy)
 }
 
 RVA(0x000aa320, 0xf1)
-i32 DispatchBehindCandyLogic(CDynamic* owner) {
+i32 BehindCandy(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CBehindCandy)
 }
 
 RVA(0x000aa460, 0xf1)
-i32 DispatchFrontCandyAniLogic(CDynamic* owner) {
+i32 FrontCandyAni(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CFrontCandyAni)
 }
 
 RVA(0x000aa5a0, 0xf1)
-i32 DispatchBehindCandyAniLogic(CDynamic* owner) {
+i32 BehindCandyAni(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CBehindCandyAni)
 }
 
 RVA(0x000aa6e0, 0xf1)
-i32 DispatchEyeCandyLogic(CDynamic* owner) {
+i32 EyeCandy(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CEyeCandy)
 }
 
 RVA(0x000aa820, 0xf1)
-i32 DispatchEyeCandyAniLogic(CDynamic* owner) {
+i32 EyeCandyAni(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CEyeCandyAni)
 }
 
 RVA(0x000aa960, 0xf1)
-i32 DispatchWayPointLogic(CDynamic* owner) {
+i32 WayPoint(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CWayPoint)
 }
 
 RVA(0x000aaaa0, 0xf1)
-i32 DispatchSingleAnimationLogic(CDynamic* owner) {
+i32 SingleAnimation(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CSingleAnimation)
 }
 
 RVA(0x000aabe0, 0xf1)
-i32 DispatchGuardPointLogic(CDynamic* owner) {
+i32 GuardPoint(CDynamic* owner) {
     LOGIC_RECORD_DISPATCH(CGuardPoint)
 }
 
@@ -143,14 +143,14 @@ DATA(0x00246088)
 CActReg CAniCycle::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000aaf80, 0x102)
-void CAniCycle::FireActivation(i32 id) {
+void CAniCycle::ProcessState(u32 id) {
     if (m_stateMap[id] != NULL) {
         (this->*m_stateMap[id])();
     }
 }
 
 RVA(0x000ab0e0, 0x18d)
-void CAniCycle::RegisterActs() {
+void CAniCycle::BuildStateMap() {
     REGISTER_ACT(m_stateMap, "A", &CAniCycle::AdvanceAnim);
 }
 
@@ -185,7 +185,7 @@ DATA(0x00245ef0)
 CActReg CSingleFrameMessage::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000ab5b0, 0x102)
-void CSingleFrameMessage::FireActivation(i32 id) {
+void CSingleFrameMessage::ProcessState(u32 id) {
     if (m_stateMap[id] != NULL) {
         (this->*m_stateMap[id])();
     }
@@ -194,7 +194,7 @@ void CSingleFrameMessage::FireActivation(i32 id) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000ab710, 0x18d)
-void CSingleFrameMessage::RegisterActs() {
+void CSingleFrameMessage::BuildStateMap() {
     REGISTER_ACT(m_stateMap, "A", &CSingleFrameMessage::AdvanceAnim);
 }
 
@@ -219,7 +219,7 @@ DATA(0x00246038)
 CActReg CSimpleAnimation::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000abc10, 0x102)
-void CSimpleAnimation::FireActivation(i32 id) {
+void CSimpleAnimation::ProcessState(u32 id) {
     if (m_stateMap[id] != NULL) {
         (this->*m_stateMap[id])();
     }
@@ -283,14 +283,14 @@ DATA(0x00246060)
 CActReg CEyeCandyAni::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000acbb0, 0x102)
-void CEyeCandyAni::FireActivation(i32 id) {
+void CEyeCandyAni::ProcessState(u32 id) {
     if (m_stateMap[id] != NULL) {
         (this->*m_stateMap[id])();
     }
 }
 
 RVA(0x000acd10, 0x18d)
-void CEyeCandyAni::RegisterActs() {
+void CEyeCandyAni::BuildStateMap() {
     REGISTER_ACT(m_stateMap, "A", &CEyeCandyAni::AdvanceAnim);
 }
 
@@ -315,14 +315,14 @@ DATA(0x002460b0)
 CActReg CFrontCandyAni::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000ad1b0, 0x102)
-void CFrontCandyAni::FireActivation(i32 id) {
+void CFrontCandyAni::ProcessState(u32 id) {
     if (m_stateMap[id] != NULL) {
         (this->*m_stateMap[id])();
     }
 }
 
 RVA(0x000ad310, 0x18d)
-void CFrontCandyAni::RegisterActs() {
+void CFrontCandyAni::BuildStateMap() {
     REGISTER_ACT(m_stateMap, "A", &CFrontCandyAni::AdvanceAnim);
 }
 
@@ -348,14 +348,14 @@ DATA(0x00245f98)
 CActReg CBehindCandyAni::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000ad850, 0x102)
-void CBehindCandyAni::FireActivation(i32 id) {
+void CBehindCandyAni::ProcessState(u32 id) {
     if (m_stateMap[id] != NULL) {
         (this->*m_stateMap[id])();
     }
 }
 
 RVA(0x000ad9b0, 0x18d)
-void CBehindCandyAni::RegisterActs() {
+void CBehindCandyAni::BuildStateMap() {
     REGISTER_ACT(m_stateMap, "A", &CBehindCandyAni::AdvanceAnim);
 }
 
@@ -387,7 +387,7 @@ DATA(0x00246010)
 CActReg CMenuSparkle::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000ade60, 0x102)
-void CMenuSparkle::FireActivation(i32 id) {
+void CMenuSparkle::ProcessState(u32 id) {
     if (m_stateMap[id] != NULL) {
         (this->*m_stateMap[id])();
     }
@@ -494,14 +494,14 @@ DATA(0x00245f70)
 CActReg CSingleAnimation::m_stateMap(ACT_ID_FIRST, ACT_ID_LAST);
 
 RVA(0x000aea20, 0x102)
-void CSingleAnimation::FireActivation(i32 id) {
+void CSingleAnimation::ProcessState(u32 id) {
     if (m_stateMap[id] != NULL) {
         (this->*m_stateMap[id])();
     }
 }
 
 RVA(0x000aeb80, 0x18d)
-void CSingleAnimation::RegisterActs() {
+void CSingleAnimation::BuildStateMap() {
     REGISTER_ACT(m_stateMap, "A", &CSingleAnimation::AdvanceAnim);
 }
 

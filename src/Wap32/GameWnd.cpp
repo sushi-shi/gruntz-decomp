@@ -71,7 +71,7 @@ LRESULT CALLBACK CGameApp::GameWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, L
         return DefWindowProcA(hwnd, uMsg, wParam, lParam);
     }
 
-    if (pWnd->PreDispatchMessage(uMsg, wParam, lParam)) {
+    if (pWnd->OnMessage(uMsg, wParam, lParam)) {
         return 0;
     }
 
@@ -137,7 +137,7 @@ LRESULT CALLBACK CGameApp::GameWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, L
             }
             break;
         case WM_COMMAND:
-            if (g_activeGameWnd->OnCommand(wParam, lParam)) {
+            if (g_activeGameWnd->DispatchCommand(wParam, lParam)) {
                 return 0;
             }
             break;
@@ -187,7 +187,7 @@ LRESULT CALLBACK CGameApp::GameWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, L
             }
             break;
         case WM_LBUTTONDBLCLK:
-            if (g_activeGameWnd->OnLButtonDblClk(
+            if (g_activeGameWnd->OnLButtonDblClick(
                     wParam,
                     static_cast<i32>(LOWORD(lParam)),
                     static_cast<i32>(HIWORD(lParam))
@@ -196,7 +196,7 @@ LRESULT CALLBACK CGameApp::GameWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, L
             }
             break;
         case WM_RBUTTONDBLCLK:
-            if (g_activeGameWnd->OnRButtonDblClk(
+            if (g_activeGameWnd->OnRButtonDblClick(
                     wParam,
                     static_cast<i32>(LOWORD(lParam)),
                     static_cast<i32>(HIWORD(lParam))
@@ -215,19 +215,17 @@ b32 CGameWnd::OnCreate(LPARAM) {
 }
 
 RVA(0x0013d3a0, 0x6a)
-b32 CGameWnd::OnCommand(WPARAM wParam, LPARAM lParam) {
+b32 CGameWnd::DispatchCommand(WPARAM wParam, LPARAM lParam) {
     i32 notifyCode = static_cast<i32>(HIWORD(wParam));
     i32 cmdId = static_cast<i32>(LOWORD(wParam));
 
-    if (m_owner->HandleCommand(notifyCode, static_cast<GruntzCommandId>(cmdId), lParam)) {
+    if (m_owner->OnCommand(notifyCode, cmdId, lParam)) {
         return true;
     }
-    if (HandleWindowCommand(notifyCode, cmdId, lParam)) {
+    if (OnCommand(notifyCode, cmdId, lParam)) {
         return true;
     }
-    return m_owner->GetGameManager()
-               ->HandleCommand(notifyCode, static_cast<GruntzCommandId>(cmdId), lParam)
-           != 0;
+    return m_owner->GetGameManager()->OnCommand(notifyCode, cmdId, lParam) != 0;
 }
 
 RVA(0x0013d410, 0x5)

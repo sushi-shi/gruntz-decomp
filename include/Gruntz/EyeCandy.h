@@ -13,7 +13,7 @@ public:
     CEyeCandy(CDynamic* obj);
 
     RVA(0x0000fca0, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_EYECANDY;
     }
     RVA(0x0000fcc0, 0x47)

@@ -11,19 +11,18 @@ class CDemo : public CPlay {
 public:
     RVA(0x0008d0d0, 0xc4)
     virtual ~CDemo() OVERRIDE {
-        CDemo::ReleaseResources();
+        CDemo::Term();
     }
 
-    virtual b32
-    LoadGameAssetNamespaces(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
+    virtual b32 Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) OVERRIDE;
 
-    virtual void ReleaseResources() OVERRIDE;
+    virtual void Term() OVERRIDE;
     RVA(0x0008d080, 0x6)
-    virtual GameStateId GetStateId() OVERRIDE {
+    virtual i32 GetType() OVERRIDE {
         return GAMESTATE_DEMO;
     }
-    virtual b32 Render() OVERRIDE;
-    virtual b32 CompleteLevel() OVERRIDE;
+    virtual b32 OnUpdate() OVERRIDE;
+    virtual b32 OnNextLevel() OVERRIDE;
     virtual b32 LoadLevelWorld(b32 reload) OVERRIDE;
 
     b32 SetupDemoActors();

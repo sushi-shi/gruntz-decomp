@@ -24,15 +24,15 @@ public:
 
     virtual b32 SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
         OVERRIDE;
-    virtual b32 Refresh(i32 deltaMs) OVERRIDE;
-    virtual b32 Render() OVERRIDE;
+    virtual b32 Update(unsigned long deltaMs) OVERRIDE;
+    virtual b32 Draw() OVERRIDE;
 
     virtual b32 Init(
         CGruntzStatusBar* owner,
         CWap* world,
-        SbiCommandId cmd,
-        StatusBarTab tab,
-        RECT rc,
+        i32 cmd,
+        i32 tab,
+        CRect rc,
         const char* key,
         i32 frameStart,
         i32 frameEnd,
@@ -53,7 +53,7 @@ public:
 
 RVA(0x001047f0, 0x94)
 inline CSBI_ImageSetAni::~CSBI_ImageSetAni() {
-    Reset();
+    Term();
 }
 
 class CSBI_StatzTabArrow : public CSBI_ImageSetAni {
@@ -64,7 +64,7 @@ public:
 
     RVA(0x001048f0, 0xa9)
     virtual ~CSBI_StatzTabArrow() OVERRIDE {
-        Reset();
+        Term();
     }
 
     void SetUnsampledDirection(StatusBarDock position, b32 animate);

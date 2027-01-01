@@ -186,15 +186,12 @@ b32 CGrunt::HandleCombatContact(
                     if (IsInToyUseRange(targetPxX, targetPxY) != 0) {
                         FinishActiveAction();
                     }
-                    useResult =
-                        m_triggerMgr->UseToyAt(m_playerIndex, m_unitIndex, screenX, screenY);
+                    useResult = m_triggerMgr->UseToy(m_playerIndex, m_unitIndex, screenX, screenY);
                 } else {
                     if (IsWithinReach(targetPxX, targetPxY) != 0) {
                         FinishActiveAction();
                     }
-                    useResult =
-                        m_triggerMgr
-                            ->UseEquippedToolAt(m_playerIndex, m_unitIndex, screenX, screenY);
+                    useResult = m_triggerMgr->UseTool(m_playerIndex, m_unitIndex, screenX, screenY);
                 }
                 if (useResult == 0 || useResult == 1) {
                     if (useResult == 1) {
@@ -207,7 +204,7 @@ b32 CGrunt::HandleCombatContact(
         FaceTowardPixel(otherPxX, otherPxY);
 
         if (IsNotAnimationAct("H") && IsNotAnimationAct("F") && IsNotAnimationAct("O")) {
-            StartAttackIdleAnimation();
+            SetAttackIdle();
         }
     }
     return true;
@@ -428,7 +425,7 @@ b32 CGrunt::ApplyCombatHitEffects(
                 enemyHealth = max(0, enemyHealth);
                 enemy->SetHealth(enemyHealth);
                 if (enemyHealth <= 0) {
-                    m_triggerMgr->StartUnitDeath(srcPlayerIndex, srcUnitIndex, DEATH_NORMAL, -1);
+                    m_triggerMgr->RemoveGrunt(srcPlayerIndex, srcUnitIndex, DEATH_NORMAL, -1);
                 }
             }
         }
@@ -438,7 +435,7 @@ b32 CGrunt::ApplyCombatHitEffects(
     health = max(0, health);
     m_health = health;
     if (m_activePickupType == PICKUP_BOMB) {
-        m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_NORMAL, srcPlayerIndex);
+        m_triggerMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, srcPlayerIndex);
         return false;
     }
     if (health <= 0) {
@@ -466,7 +463,7 @@ b32 CGrunt::ApplyCombatHitEffects(
         if (m_health > 0) {
             return true;
         }
-        m_triggerMgr->StartUnitDeath(m_playerIndex, m_unitIndex, DEATH_BURN, srcPlayerIndex);
+        m_triggerMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_BURN, srcPlayerIndex);
         return false;
     }
 
@@ -578,7 +575,7 @@ b32 CGrunt::ApplyCombatHitEffects(
     }
 
     i32 blockedMask = m_arrivalFlags | BRICKZ_CELL_OCCUPIED;
-    CMapMgr* grid = g_gameReg->GetTileGrid();
+    CMapMgr* grid = g_gameReg->GetMapMgr();
     i32 newTileY = newPos.m_y >> TILE_SHIFT_PX;
     i32 newTileX = newPos.m_x >> TILE_SHIFT_PX;
     i32 tileX = m_lastTilePx.m_x >> TILE_SHIFT_PX;
@@ -597,12 +594,12 @@ b32 CGrunt::ApplyCombatHitEffects(
     if (m_arrivalPending == false) {
         m_triggerMgr->ApplySwitch(this, m_lastTilePx.m_x, m_lastTilePx.m_y);
     }
-    CGruntzMapMgr* oldGrid = g_gameReg->GetTileGrid();
+    CGruntzMapMgr* oldGrid = g_gameReg->GetMapMgr();
     i32 ox = m_lastTilePx.m_x >> TILE_SHIFT_PX;
     i32 oy = m_lastTilePx.m_y >> TILE_SHIFT_PX;
     oldGrid->ReleaseCellOccupancy(ox, oy);
 
-    CGruntzMapMgr* newGrid = g_gameReg->GetTileGrid();
+    CGruntzMapMgr* newGrid = g_gameReg->GetMapMgr();
     newGrid->AcquireCellOccupancy(newTileX, newTileY, m_playerIndex, m_unitIndex);
 
     if (!CoordsEmpty()) {
@@ -642,7 +639,7 @@ b32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPx
     if (toolType == PICKUP_WARPSTONE || toolType == PICKUP_WAND) {
         return false;
     }
-    i32 flags = g_gameReg->GetTileGrid()->CellFlagsAt(
+    i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(
         m_lastTilePx.m_x >> TILE_SHIFT_PX,
         m_lastTilePx.m_y >> TILE_SHIFT_PX
     );
@@ -650,7 +647,7 @@ b32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPx
         return false;
     }
 
-    CreateHealthSprite();
+    ShowHealthSprite();
     ArmCombatTimeout();
     m_neighborScanEnabled = true;
 
@@ -668,7 +665,7 @@ b32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPx
         hasBomb = true;
     }
     if (hasBomb != false) {
-        StartToolUseAnimation(targetPxX >> TILE_SHIFT_PX, targetPxY >> TILE_SHIFT_PX);
+        SetUsingItem(targetPxX >> TILE_SHIFT_PX, targetPxY >> TILE_SHIFT_PX);
         return true;
     }
 
@@ -683,7 +680,7 @@ b32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPx
         m_arrivalPending = false;
     }
     m_inCombat = true;
-    target->CreateHealthSprite();
+    target->ShowHealthSprite();
     target->ArmCombatTimeout();
     HandleCombatContact(targetPxX, targetPxY, true, targetPlayerIndex, targetUnitIndex);
     i32 stamina = m_stamina;
@@ -701,7 +698,7 @@ b32 CGrunt::AttackGrunt(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPx
         m_playerIndex,
         m_unitIndex
     );
-    StartTargetedAttackAnimation(targetPlayerIndex, targetUnitIndex);
+    SetAttack(targetPlayerIndex, targetUnitIndex);
     return true;
 }
 
@@ -711,7 +708,7 @@ b32 CGrunt::BeginAttack(i32 targetPxX, i32 targetPxY) {
         FaceTowardPixel(targetPxX, targetPxY);
         m_inCombat = true;
         m_attackWindupActive = true;
-        CreateHealthSprite();
+        ShowHealthSprite();
 
         ArmCombatTimeout();
         m_neighborScanEnabled = true;

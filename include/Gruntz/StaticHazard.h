@@ -16,16 +16,16 @@ GZ_ENUM_CONST_END(StaticHazardConstants)
 class CStaticHazard : public CUserLogic, public CWapX {
 public:
     RVA(0x00012ae0, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_STATICHAZARD;
     }
     virtual b32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
     CStaticHazard() {}
     CStaticHazard(CDynamic* obj);
-    static void RegisterActs();
+    static void BuildStateMap();
     i32 UpdateIdleState();
     i32 UpdateActiveState();
-    virtual void FireActivation(i32 id) OVERRIDE;
+    virtual void ProcessState(u32 id) OVERRIDE;
 
     u32 m_pulseEpoch;
     i32 m_activeWindow;
@@ -35,6 +35,6 @@ public:
     i32 m_tileRow;
 };
 
-i32 DispatchStaticHazardLogic(CDynamic* obj);
+i32 StaticHazard(CDynamic* obj);
 
 #endif // GRUNTZ_CSTATICHAZARD_H

@@ -14,7 +14,7 @@ class CRollingBall : public CUserLogic, public CWapX {
 public:
     virtual b32 SerializeDispatch(CArchiver*, SerialMode, LogicTypeId, CDynamic*) OVERRIDE;
     RVA(0x00012f30, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_ROLLINGBALL;
     }
 
@@ -22,9 +22,9 @@ public:
     CRollingBall() : CUserLogic(CUserLogic::INLINE_BASE) {}
     CRollingBall(CDynamic* obj);
 
-    virtual void FireActivation(i32 id) OVERRIDE;
+    virtual void ProcessState(u32 id) OVERRIDE;
 
-    static void RegisterActs();
+    static void BuildStateMap();
 
     i32 Update();
 

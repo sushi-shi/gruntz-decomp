@@ -14,27 +14,27 @@
         case ACT_UNINITIALISED: {                                                                  \
             record->SetLogicEvent(ACT_LIVE);                                                       \
             CUserLogic* sub = new LEAF(owner);                                                     \
-            sub->Activate();                                                                       \
+            sub->Create();                                                                         \
             record->m_userLogic = sub;                                                             \
             break;                                                                                 \
         }                                                                                          \
         case ACT_OBJECT_REMOVED:                                                                   \
-            record->UserLogic()->OnObjectRemoved();                                                \
+            record->UserLogic()->Term();                                                           \
             break;                                                                                 \
         case ACT_LEAVE_ACTIVE_REGION:                                                              \
-            record->UserLogic()->OnLeaveActiveRegion();                                            \
+            record->UserLogic()->Deactivate();                                                     \
             break;                                                                                 \
         case ACT_PREPARE_SAVE:                                                                     \
-            record->UserLogic()->PrepareSave();                                                    \
+            record->UserLogic()->ArchivePreSave();                                                 \
             break;                                                                                 \
         case ACT_AFTER_LOAD_REFERENCES:                                                            \
-            record->UserLogic()->AfterLoadReferences();                                            \
+            record->UserLogic()->ArchivePostLoad();                                                \
             break;                                                                                 \
         case ACT_AFTER_LOAD:                                                                       \
-            record->UserLogic()->AfterLoad();                                                      \
+            record->UserLogic()->ArchiveLoad();                                                    \
             break;                                                                                 \
         case ACT_AFTER_SAVE:                                                                       \
-            record->UserLogic()->AfterSave();                                                      \
+            record->UserLogic()->ArchiveSave();                                                    \
             break;                                                                                 \
         case ACT_LIVE:                                                                             \
             break;                                                                                 \

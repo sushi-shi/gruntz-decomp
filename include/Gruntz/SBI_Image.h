@@ -20,22 +20,22 @@ public:
     CSBI_RectOnly();
     virtual ~CSBI_RectOnly() OVERRIDE;
 
-    virtual b32 Setup(
+    virtual b32 Init(
         CGruntzStatusBar* owner,
         CWap* world,
-        SbiCommandId cmd,
-        StatusBarTab tab,
-        RECT rc,
+        i32 cmd,
+        i32 tab,
+        CRect rc,
         const char* key,
         i32 frameIndex
     ) OVERRIDE;
-    virtual void Reset() OVERRIDE;
-    virtual b32 Refresh(i32 deltaMs) OVERRIDE;
+    virtual void Term() OVERRIDE;
+    virtual b32 Update(unsigned long deltaMs) OVERRIDE;
 };
 
 RVA(0x00100700, 0x55)
 inline CSBI_RectOnly::~CSBI_RectOnly() {
-    Reset();
+    Term();
 }
 
 class CSBI_Image : public CSBI_RectOnly {
@@ -45,19 +45,19 @@ public:
 
     virtual b32 SerializeFields(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload)
         OVERRIDE;
-    virtual void Reset() OVERRIDE;
-    virtual b32 Refresh(i32 deltaMs) OVERRIDE;
-    virtual b32 Render() OVERRIDE;
+    virtual void Term() OVERRIDE;
+    virtual b32 Update(unsigned long deltaMs) OVERRIDE;
+    virtual b32 Draw() OVERRIDE;
 
-    virtual b32 SetupImage(
+    virtual b32 Init(
         CGruntzStatusBar* owner,
         CWap* world,
-        SbiCommandId cmd,
-        StatusBarTab tab,
-        RECT rc,
+        i32 cmd,
+        i32 tab,
+        CRect rc,
         const char* key,
         i32 frameIndex,
-        i32 unused
+        unsigned long unused
     );
 
     void SetFrame(CImage* frame) {
@@ -74,7 +74,7 @@ inline CSBI_RectOnly::CSBI_RectOnly() {
 
 RVA(0x00100870, 0x6a)
 inline CSBI_Image::~CSBI_Image() {
-    Reset();
+    Term();
 }
 
 inline CSBI_Image::CSBI_Image() {

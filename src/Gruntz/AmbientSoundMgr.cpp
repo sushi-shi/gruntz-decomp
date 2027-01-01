@@ -44,16 +44,16 @@ i32 CAmbientSoundMgr::Init(CSoundMgr* cueRegistry, i32 masterVolume) {
 }
 
 RVA(0x0000b620, 0x26)
-void CAmbientSoundMgr::Deactivate() {
+void CAmbientSoundMgr::Term() {
     if (m_cueRegistry != NULL && m_cueRegistry->GetSoundStream() != NULL) {
         m_cueRegistry->GetSoundStream()->ClearVolumeRamps();
     }
-    Teardown();
+    RemoveAll();
     m_cueRegistry = NULL;
 }
 
 RVA(0x0000b660, 0x2b)
-void CAmbientSoundMgr::Teardown() {
+void CAmbientSoundMgr::RemoveAll() {
     POSITION pos = m_list.GetHeadPosition();
     while (pos != NULL) {
         CAmbientSound* sound = static_cast<CAmbientSound*>(m_list.GetNext(pos));
@@ -230,13 +230,13 @@ void CAmbientSoundMgr::SetMasterVolume(i32 masterVolume) {
     while (pos != NULL) {
         CAmbientSound* sound = static_cast<CAmbientSound*>(m_list.GetNext(pos));
         if (sound != NULL) {
-            sound->ApplyMasterVolume(masterVolume);
+            sound->SetMasterVolume(masterVolume);
         }
     }
 }
 
 RVA(0x0000bc80, 0x44)
-void CAmbientSoundMgr::Stop() {
+void CAmbientSoundMgr::StopAll() {
     if (m_cueRegistry != NULL && m_cueRegistry->GetSoundStream() != NULL) {
         m_cueRegistry->GetSoundStream()->ClearVolumeRamps();
     }
@@ -265,7 +265,7 @@ void CAmbientSoundMgr::Resume() {
 }
 
 RVA(0x0000bd60, 0x4b)
-void CAmbientSoundMgr::SetListenerPosition(i32 x, i32 y) {
+void CAmbientSoundMgr::SetPosition(i32 x, i32 y) {
     m_listenerX = x;
     m_listenerY = y;
     POSITION pos = m_list.GetHeadPosition();
@@ -327,7 +327,7 @@ i32 CAmbientSound::InitFromSound(
 }
 
 RVA(0x0000bf10, 0x72)
-void CAmbientSound::ApplyMasterVolume(i32 masterVolume) {
+void CAmbientSound::SetMasterVolume(i32 masterVolume) {
     if (m_masterVolume == masterVolume) {
         return;
     }
@@ -591,19 +591,19 @@ void CAmbientPosSound::Update(i32 x, i32 y, b32 immediate) {
 }
 
 RVA(0x0000c810, 0x18)
-i32 DispatchGlobalAmbientSoundLogic(CDynamic* obj) {
+i32 GlobalAmbientSound(CDynamic* obj) {
     g_posSoundReq = 1;
-    return DispatchAmbientSoundLogic(obj);
+    return AmbientSound(obj);
 }
 
 RVA(0x0000c840, 0x13d)
-i32 DispatchAmbientSoundLogic(CDynamic* obj) {
+i32 AmbientSound(CDynamic* obj) {
     CLogic* record = obj->GetLogicRecord();
     CSprite* sprite = static_cast<CSprite*>(obj);
     if (record->m_eventCode == 0) {
         obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
         obj->Hide();
-        if (record->GetDispatch() == DispatchGlobalAmbientSoundLogic) {
+        if (record->GetDispatch() == GlobalAmbientSound) {
             obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
         } else {
             obj->ClearFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
@@ -650,13 +650,13 @@ i32 DispatchAmbientSoundLogic(CDynamic* obj) {
 }
 
 RVA(0x0000c9d0, 0x18)
-i32 DispatchAmbientPosSoundLogic(CDynamic* obj) {
+i32 AmbientPosSound(CDynamic* obj) {
     g_posSoundReq = 2;
-    return DispatchSpotAmbientSoundLogic(obj);
+    return SpotAmbientSound(obj);
 }
 
 RVA(0x0000ca00, 0xf0)
-i32 DispatchSpotAmbientSoundLogic(CDynamic* obj) {
+i32 SpotAmbientSound(CDynamic* obj) {
     CLogic* record = obj->GetLogicRecord();
     CSprite* sprite = static_cast<CSprite*>(obj);
     i32 state = record->m_eventCode;
@@ -745,9 +745,9 @@ void CRandomAmbientSound::Update(i32 x, i32 y, b32 immediate) {
 }
 
 RVA(0x0000cd00, 0x46)
-i32 CGruntzMgr::Rand() {
+i32 CGruntzMgr::GetRandomNumber() {
     i32 seed;
-    return GetRandomNumber();
+    return ::GetRandomNumber();
 }
 
 RVA(0x0000cd70, 0xe5)

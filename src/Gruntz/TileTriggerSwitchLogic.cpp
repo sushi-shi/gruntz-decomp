@@ -84,7 +84,7 @@ b32 CTileTriggerSwitchLogic::Setup(
 }
 
 RVA(0x00110570, 0xfb)
-b32 CTileTriggerSwitchLogic::SwitchDown() {
+b32 CTileTriggerSwitchLogic::SetDown() {
     CLevelPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
     i32 tile = plane->m_tileHandles[plane->m_tileRowOffsets[m_tileY] + m_tileX] + 1;
     SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, tile);
@@ -99,7 +99,7 @@ b32 CTileTriggerSwitchLogic::SwitchDown() {
 }
 
 RVA(0x001106b0, 0xf4)
-b32 CTileTriggerSwitchLogic::SwitchUp() {
+b32 CTileTriggerSwitchLogic::SetUp() {
     CLevelPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
     i32 tile = plane->m_tileHandles[plane->m_tileRowOffsets[m_tileY] + m_tileX] - 1;
     SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, tile);
@@ -399,10 +399,10 @@ b32 CTileTriggerLogic::Tick() {
             CGruntzMgr* reg = g_gameReg;
             if (now == TILEKIND_BLACKPYRAMID_UP) {
                 reg->m_world->GetLevel()->m_mainPlane->SetCell(tx, ty, IDX(PYRAMIDTILE_BLACK_UP));
-                reg->GetTileGrid()->ComputeCellFlags(tx, ty, IDX(PYRAMIDTILE_BLACK_UP));
+                reg->GetMapMgr()->ComputeCellFlags(tx, ty, IDX(PYRAMIDTILE_BLACK_UP));
             } else {
                 reg->m_world->GetLevel()->m_mainPlane->SetCell(tx, ty, IDX(PYRAMIDTILE_BLACK_DOWN));
-                reg->GetTileGrid()->ComputeCellFlags(tx, ty, IDX(PYRAMIDTILE_BLACK_DOWN));
+                reg->GetMapMgr()->ComputeCellFlags(tx, ty, IDX(PYRAMIDTILE_BLACK_DOWN));
             }
             break;
         }
@@ -420,10 +420,10 @@ b32 CTileTriggerLogic::Tick() {
             CGruntzMgr* reg = g_gameReg;
             if (now == TILEKIND_WHITEPYRAMID_UP) {
                 reg->m_world->GetLevel()->m_mainPlane->SetCell(tx, ty, IDX(PYRAMIDTILE_WHITE_UP));
-                reg->GetTileGrid()->ComputeCellFlags(tx, ty, IDX(PYRAMIDTILE_WHITE_UP));
+                reg->GetMapMgr()->ComputeCellFlags(tx, ty, IDX(PYRAMIDTILE_WHITE_UP));
             } else {
                 reg->m_world->GetLevel()->m_mainPlane->SetCell(tx, ty, IDX(PYRAMIDTILE_WHITE_DOWN));
-                reg->GetTileGrid()->ComputeCellFlags(tx, ty, IDX(PYRAMIDTILE_WHITE_DOWN));
+                reg->GetMapMgr()->ComputeCellFlags(tx, ty, IDX(PYRAMIDTILE_WHITE_DOWN));
             }
             break;
         }
@@ -442,11 +442,11 @@ b32 CTileTriggerLogic::Tick() {
             if (now == TILEKIND_CHECKPOINTPYRAMID_UP) {
                 reg->m_world->GetLevel()
                     ->m_mainPlane->SetCell(tx, ty, IDX(PYRAMIDTILE_CHECKPOINT_UP));
-                reg->GetTileGrid()->ComputeCellFlags(tx, ty, IDX(PYRAMIDTILE_CHECKPOINT_UP));
+                reg->GetMapMgr()->ComputeCellFlags(tx, ty, IDX(PYRAMIDTILE_CHECKPOINT_UP));
             } else {
                 reg->m_world->GetLevel()
                     ->m_mainPlane->SetCell(tx, ty, IDX(PYRAMIDTILE_CHECKPOINT_DOWN));
-                reg->GetTileGrid()->ComputeCellFlags(tx, ty, IDX(PYRAMIDTILE_CHECKPOINT_DOWN));
+                reg->GetMapMgr()->ComputeCellFlags(tx, ty, IDX(PYRAMIDTILE_CHECKPOINT_DOWN));
             }
             break;
         }
@@ -464,10 +464,10 @@ b32 CTileTriggerLogic::Tick() {
             CGruntzMgr* reg = g_gameReg;
             if (now == TILEKIND_WATERBRIDGE_UP) {
                 reg->m_world->GetLevel()->m_mainPlane->SetCell(tx, ty, IDX(BRIDGETILE_WATER_UP));
-                reg->GetTileGrid()->ComputeCellFlags(tx, ty, IDX(BRIDGETILE_WATER_UP));
+                reg->GetMapMgr()->ComputeCellFlags(tx, ty, IDX(BRIDGETILE_WATER_UP));
             } else {
                 reg->m_world->GetLevel()->m_mainPlane->SetCell(tx, ty, IDX(BRIDGETILE_WATER_DOWN));
-                reg->GetTileGrid()->ComputeCellFlags(tx, ty, IDX(BRIDGETILE_WATER_DOWN));
+                reg->GetMapMgr()->ComputeCellFlags(tx, ty, IDX(BRIDGETILE_WATER_DOWN));
             }
             break;
         }
@@ -485,10 +485,10 @@ b32 CTileTriggerLogic::Tick() {
             CGruntzMgr* reg = g_gameReg;
             if (now == TILEKIND_DEATHBRIDGE_UP) {
                 reg->m_world->GetLevel()->m_mainPlane->SetCell(tx, ty, IDX(BRIDGETILE_DEATH_UP));
-                reg->GetTileGrid()->ComputeCellFlags(tx, ty, IDX(BRIDGETILE_DEATH_UP));
+                reg->GetMapMgr()->ComputeCellFlags(tx, ty, IDX(BRIDGETILE_DEATH_UP));
             } else {
                 reg->m_world->GetLevel()->m_mainPlane->SetCell(tx, ty, IDX(BRIDGETILE_DEATH_DOWN));
-                reg->GetTileGrid()->ComputeCellFlags(tx, ty, IDX(BRIDGETILE_DEATH_DOWN));
+                reg->GetMapMgr()->ComputeCellFlags(tx, ty, IDX(BRIDGETILE_DEATH_DOWN));
             }
             break;
         }
@@ -596,10 +596,10 @@ RVA(0x00112050, 0x12)
 CTileExclusiveTriggerSwitchLogic::CTileExclusiveTriggerSwitchLogic() {}
 
 RVA(0x00112080, 0x138)
-b32 CTileExclusiveTriggerSwitchLogic::SwitchDown() {
+b32 CTileExclusiveTriggerSwitchLogic::SetDown() {
     b32 done = false;
     i32 toggledCount = 0;
-    CTileTriggerSwitchLogic::SwitchDown();
+    CTileTriggerSwitchLogic::SetDown();
     i32 i = 0;
     while (done == false && i < TILE_TRIGGER_SWITCH_MAX) {
         CTileTriggerSwitchLogic* other =
@@ -609,7 +609,7 @@ b32 CTileExclusiveTriggerSwitchLogic::SwitchDown() {
             return false;
         }
         if (other->GetCellKey() != m_cellKey && other->m_active != false) {
-            other->SwitchUp();
+            other->SetUp();
             b32 found = false;
             POSITION pos = m_owner->GetIdleHeadPosition();
             while (pos != NULL) {
@@ -750,24 +750,24 @@ RVA(0x001127f0, 0x12)
 CCheckpointTriggerSwitchLogic::CCheckpointTriggerSwitchLogic() {}
 
 RVA(0x00112820, 0xc)
-b32 CTileSecretTriggerSwitchLogic::SwitchDown() {
-    return CTileTriggerSwitchLogic::SwitchDown() != false;
+b32 CTileSecretTriggerSwitchLogic::SetDown() {
+    return CTileTriggerSwitchLogic::SetDown() != false;
 }
 
 RVA(0x00112840, 0xc)
-b32 CTileTimeTriggerSwitchLogic::SwitchDown() {
-    return CTileTriggerSwitchLogic::SwitchDown() != false;
+b32 CTileTimeTriggerSwitchLogic::SetDown() {
+    return CTileTriggerSwitchLogic::SetDown() != false;
 }
 
 RVA(0x00112860, 0xc)
-b32 CTileTimeTriggerSwitchLogic::SwitchUp() {
-    return CTileTriggerSwitchLogic::SwitchUp() != false;
+b32 CTileTimeTriggerSwitchLogic::SetUp() {
+    return CTileTriggerSwitchLogic::SetUp() != false;
 }
 
 RVA(0x00112880, 0x12)
 b32 CTileTriggerLogic::StartTimedSequence() {
     m_startClock = g_frameTime;
-    return m_owner->ActivateTimedLogic(this);
+    return m_owner->StartTimedTrigger(this);
 }
 
 RVA(0x001128b0, 0x88)
@@ -869,7 +869,7 @@ b32 CCheckpointTriggerSwitchLogic::BuildSmall(
 }
 
 RVA(0x00112b70, 0x5a)
-b32 CCheckpointTriggerSwitchLogic::SwitchDown() {
+b32 CCheckpointTriggerSwitchLogic::SetDown() {
     CLevelPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
     i32 tile = plane->m_tileHandles[plane->m_tileRowOffsets[m_tileY] + m_tileX] + 1;
     SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, tile);
@@ -878,7 +878,7 @@ b32 CCheckpointTriggerSwitchLogic::SwitchDown() {
 }
 
 RVA(0x00112bf0, 0x5e)
-b32 CCheckpointTriggerSwitchLogic::SwitchUp() {
+b32 CCheckpointTriggerSwitchLogic::SetUp() {
     CLevelPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
     i32 tile = plane->m_tileHandles[plane->m_tileRowOffsets[m_tileY] + m_tileX] - 1;
     SetMainPlaneTile(g_gameReg, m_tileX, m_tileY, tile);
@@ -929,8 +929,8 @@ CBrickzLogic::CBrickzLogic() {
 }
 
 RVA(0x00112da0, 0x100)
-b32 CBrickzLogic::SetBrickTile(BrickTileId brickTile) {
-    m_brickTile = brickTile;
+b32 CBrickzLogic::SetTile(i32 brickTile) {
+    m_brickTile = static_cast<BrickTileId>(brickTile);
     if (!IsRevealedToPlayer(g_curPlayer)) {
         switch (brickTile) {
             case BRICKTILE_BROWN_1:
@@ -1085,7 +1085,7 @@ b32 CBrickzLogic::BreakTopBrick(CGrunt* grunt) {
 
     if (IDX(brokenBrick) != 0 && grunt != NULL) {
         if (brokenBrick == BRICKTILE_RED_1) {
-            grunt->ApplyPickup(PICKUP_NONE, 1, 0, 0);
+            grunt->GiveItem(PICKUP_NONE, 1, 0, 0);
             grunt->SetBusy(false);
         } else if (brokenBrick == BRICKTILE_BLUE_1) {
             g_gameReg->GetTriggerMgr()->ApplyGruntAreaEffect(
@@ -1115,7 +1115,7 @@ b32 CBrickzLogic::BreakTopBrick(CGrunt* grunt) {
             } else {
                 m_revealedToPlayer[slot] = true;
             }
-            SetBrickTile(m_brickTile);
+            SetTile(m_brickTile);
             return false;
         } else if (brokenBrick == BRICKTILE_BLACK_1) {
             g_gameReg->GetTriggerMgr()->SpawnExplosion(
@@ -1164,13 +1164,13 @@ b32 CBrickzLogic::BreakTopBrick(CGrunt* grunt) {
     }
 
     if (newTile != m_brickTile) {
-        SetBrickTile(newTile);
+        SetTile(newTile);
     }
     return newTile == BRICKTILE_CLEARED;
 }
 
 RVA(0x00113420, 0x358)
-b32 CBrickzLogic::AddTopBrick(PickupType brick, PlayerSlot playerSlot) {
+b32 CBrickzLogic::AddBrick(i32 brick, i32 playerSlot) {
     if (brick == PICKUP_BROWNBRICK) {
         switch (m_brickTile) {
             case BRICKTILE_BROWN_1:
@@ -1320,7 +1320,7 @@ b32 CBrickzLogic::AddTopBrick(PickupType brick, PlayerSlot playerSlot) {
     } else {
         m_revealedToPlayer[IDX(playerSlot)] = true;
     }
-    SetBrickTile(m_brickTile);
+    SetTile(m_brickTile);
     return true;
 }
 

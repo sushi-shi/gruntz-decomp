@@ -21,12 +21,12 @@ public:
     CActionArea() {}
     CActionArea(CDynamic* obj);
 
-    virtual void FireActivation(i32 id) OVERRIDE;
+    virtual void ProcessState(u32 id) OVERRIDE;
 
     b32 Init(i32 color);
 
     RVA(0x00007f80, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_ACTIONAREA;
     }
 

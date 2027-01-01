@@ -44,7 +44,7 @@
 
 // @early-stop
 RVA(0x000f71c0, 0x721)
-b32 CGrunt::StepToolThiefBehavior() {
+b32 CGrunt::UpdateToolThief() {
     m_defenderPx = m_lastTilePx;
     if (!CoordsEmpty() && g_gameReg->GetTriggerMgr()->UnitAt(0, m_arrivalCell.m_x) == NULL) {
         RecycleCoords();
@@ -60,8 +60,8 @@ b32 CGrunt::StepToolThiefBehavior() {
             if (dx <= 1 && dy <= 1) {
                 PickupType tool = target->GetEquippedToolType();
                 if (tool != PICKUP_WARPSTONE && tool != PICKUP_BOMB) {
-                    ApplyPickup(tool, 1, 0, 0);
-                    target->ApplyPickup(PICKUP_NONE, 1, 0, 0);
+                    GiveItem(tool, 1, 0, 0);
+                    target->GiveItem(PICKUP_NONE, 1, 0, 0);
                     m_aiState = AISTATE_COOLDOWN;
                     RecycleCoords();
                     return true;

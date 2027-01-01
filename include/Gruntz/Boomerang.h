@@ -16,12 +16,12 @@ public:
     SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, CDynamic* object)
         OVERRIDE;
     RVA(0x000129b0, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_BOOMERANG;
     }
-    virtual void AdvanceMotion() OVERRIDE;
-    virtual i32 LaunchProjectile(
-        PickupType weaponType,
+    virtual void Move() OVERRIDE;
+    virtual i32 Init(
+        i32 weaponType,
         i32 sourcePlayerIndex,
         i32 sourceUnitIndex,
         i32 targetPxX,

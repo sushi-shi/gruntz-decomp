@@ -117,7 +117,7 @@ inline Coord CGrunt::ScanCell() {
 
 inline void CGrunt::SetBusyAndDeselect() {
     m_busy = true;
-    m_triggerMgr->RemoveUnitFromSelection(GetPlayerIndex(), GetUnitIndex(), 1);
+    m_triggerMgr->DeselectGrunt(GetPlayerIndex(), GetUnitIndex(), 1);
 }
 
 #endif // GRUNTZ_GRUNTMOVEMENTINLINE_H

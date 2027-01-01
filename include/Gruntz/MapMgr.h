@@ -22,7 +22,7 @@ public:
     CPathList();
     ~CPathList();
     i32 Allocate(u32 count);
-    void Free();
+    void Term();
     inline BrickzNode* Pop();
     inline void Push(BrickzNode* node);
 
@@ -36,7 +36,7 @@ public:
     CClosedList();
     ~CClosedList();
     i32 Allocate(u32 count);
-    void Free();
+    void Term();
     inline BrickzCellNode* Pop();
     inline void Push(BrickzCellNode* node);
 
@@ -51,7 +51,7 @@ public:
     CMapMgr();
     ~CMapMgr();
 
-    virtual void Reset();
+    virtual void Term();
     virtual i32 SerializeDispatch(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
     virtual i32 Save(CArchiver*);
     virtual i32 Load(CArchiver*);

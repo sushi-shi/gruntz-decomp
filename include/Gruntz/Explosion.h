@@ -16,7 +16,7 @@ GZ_ENUM_CONST_END(ExplosionScore)
 class CExplosion : public CUserLogic, public CWapX {
 public:
     RVA(0x00012e00, 0x6)
-    virtual LogicTypeId GetTypeTag() OVERRIDE {
+    virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_EXPLOSION;
     }
     RVA(0x00012e20, 0x47)
@@ -30,7 +30,7 @@ public:
     CExplosion() {}
     CExplosion(CDynamic* obj);
 
-    virtual void FireActivation(i32 id) OVERRIDE;
+    virtual void ProcessState(u32 id) OVERRIDE;
 
     i32 Update();
 };

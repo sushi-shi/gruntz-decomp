@@ -27,14 +27,14 @@
 static const u32 s_campaignCompleteMagic = 0x42a;
 
 RVA(0x000e4b60, 0x158)
-b32 CSaveMgr::InitializeSaveDirectory(const char* saveDirectory) {
+b32 CSaveMgr::Init(const char* saveDirectory) {
     if (saveDirectory == NULL) {
         return false;
     }
     m_saveDirectory = saveDirectory;
     m_progressFilePath = m_saveDirectory + "Gruntz.sav";
     memset(&m_progress, 0, sizeof(m_progress));
-    Init();
+    Clear();
     Load();
     for (i32 i = 0; i < SAVE_SLOT_COUNT; i++) {
         SaveSlot* slot = GetSlot(i);
@@ -48,13 +48,13 @@ b32 CSaveMgr::InitializeSaveDirectory(const char* saveDirectory) {
 }
 
 RVA(0x000e4d20, 0x12)
-void CSaveMgr::Reset() {
-    Init();
+void CSaveMgr::Term() {
+    Clear();
     m_progressFilePath.Empty();
 }
 
 RVA(0x000e4d50, 0x2f)
-void CSaveMgr::Init() {
+void CSaveMgr::Clear() {
     m_progress.m_maxLevel = QUESTLEVEL_TRAINING_FIRST;
     for (i32 i = 0; i < SAVE_SLOT_COUNT; i++) {
         SaveSlot* slot = GetSlot(i);
@@ -73,8 +73,8 @@ b32 CSaveMgr::Load() {
     file.Read(&m_progress, sizeof(m_progress));
     file.Read(m_slots, sizeof(m_slots));
     file.Close();
-    if (!DecodeSlots()) {
-        Init();
+    if (!Decode()) {
+        Clear();
     }
     return true;
 }
@@ -90,11 +90,11 @@ b32 CSaveMgr::Save(char* savePath, i32 messageId) {
     if (!file.Open(m_progressFilePath, CFile::modeWrite, NULL)) {
         return false;
     }
-    EncodeSlots();
+    Encode();
     file.Write(&m_progress, sizeof(m_progress));
     file.Write(m_slots, sizeof(m_slots));
     file.Close();
-    DecodeSlots();
+    Decode();
     if (savePath != NULL) {
         CPlay* state = static_cast<CPlay*>(g_gameReg->GetCurrentState());
         g_gameReg->World()->GetDisplayBuffers()->CopyFrontToOverlay();
@@ -117,7 +117,7 @@ b32 CSaveMgr::Save(char* savePath, i32 messageId) {
 }
 
 RVA(0x000e50a0, 0x3e)
-b32 CSaveMgr::EncodeSlots() {
+b32 CSaveMgr::Encode() {
     i32 sum = 0;
     for (i32 i = 0; i < SAVE_SLOT_COUNT; i++) {
         sum += Encode(GetSlot(i));
@@ -130,7 +130,7 @@ b32 CSaveMgr::EncodeSlots() {
 }
 
 RVA(0x000e50f0, 0x2f)
-b32 CSaveMgr::DecodeSlots() {
+b32 CSaveMgr::Decode() {
     i32 sum = 0;
     for (i32 i = 0; i < SAVE_SLOT_COUNT; i++) {
         sum += Decode(GetSlot(i));
@@ -150,7 +150,7 @@ b32 CSaveMgr::InitializeNamedSlot(SaveSlot* slot, const char* name, CGruntzMgr* 
     slot->m_levelId = static_cast<CPlay*>(mgr->GetCurrentState())->m_levelIndex;
     slot->m_count = 0;
     slot->m_active = true;
-    if (mgr->CheatMgr()->HasUsedCheats()) {
+    if (mgr->GetCheatMgr()->HasUsedCheats()) {
         slot->m_flags = SAVESLOT_PRESENT | SAVESLOT_CHEATS_USED;
     }
     strncpy(slot->m_name, name, sizeof(slot->m_name) - 1);
@@ -186,7 +186,7 @@ b32 CSaveMgr::InitializeLevelSlot(SaveSlot* slot, i32 levelId, CGruntzMgr* mgr) 
     slot->m_flags = SAVESLOT_PRESENT;
     slot->m_levelId = levelId;
     slot->m_count = 0;
-    if (mgr->CheatMgr()->HasUsedCheats()) {
+    if (mgr->GetCheatMgr()->HasUsedCheats()) {
         slot->m_flags = SAVESLOT_PRESENT | SAVESLOT_CHEATS_USED;
     }
     slot->m_levelChecksum = ComputeLevelChecksum(slot);
@@ -282,7 +282,7 @@ SaveSlot* CSaveMgr::GetSlot(i32 index) {
 }
 
 RVA(0x000e54e0, 0x25)
-b32 CSaveMgr::InitializeNamedSlotAt(i32 index, const char* name, CGruntzMgr* mgr) {
+b32 CSaveMgr::SetSlot(i32 index, const char* name, CGruntzMgr* mgr) {
     return InitializeNamedSlot(GetSlot(index), name, mgr);
 }
 

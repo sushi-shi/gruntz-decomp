@@ -24,7 +24,7 @@ const u32 g_defaultMaxStep = 24;
 
 // @early-stop
 RVA(0x0016ea90, 0x234)
-void CMovingLogic::AdvanceMotion() {
+void CMovingLogic::Move() {
 
     m_previousScreenPosition.m_x = static_cast<i32>(Motion()->m_position.m_x);
     m_previousScreenPosition.m_y = static_cast<i32>(Motion()->m_position.m_y);

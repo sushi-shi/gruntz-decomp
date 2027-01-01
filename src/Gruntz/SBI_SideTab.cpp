@@ -31,19 +31,19 @@
 #include <Io/FileMem.h>
 
 RVA(0x000e9600, 0x18c)
-b32 CSBI_SideTab::Initialize(
+b32 CSBI_SideTab::Init(
     CGruntzStatusBar* owner,
     CWap* world,
-    SbiCommandId cmd,
-    StatusBarTab tab,
-    RECT rc,
+    i32 cmd,
+    i32 tab,
+    CRect rc,
     const char* key,
     i32 playerIndex,
     i32 unitIndex,
-    StatusSampleMode sampleMode,
+    i32 sampleMode,
     b32 onLeft
 ) {
-    if (!CStatusBarItem::Setup(owner, world, cmd, tab, rc, key, playerIndex)) {
+    if (!CStatusBarItem::Init(owner, world, cmd, tab, rc, key, playerIndex)) {
         return false;
     }
     m_redrawFrames = 0;
@@ -71,20 +71,20 @@ b32 CSBI_SideTab::Initialize(
     if (m_backgroundImage == NULL) {
         return false;
     }
-    m_sampleMode = sampleMode;
+    m_sampleMode = static_cast<StatusSampleMode>(sampleMode);
     m_iconIndex = SMALLICON_NONE;
     m_hasSample = UpdateSampleIcon();
     return true;
 }
 
 RVA(0x000e9800, 0x9)
-void CSBI_SideTab::Reset() {
+void CSBI_SideTab::Term() {
     m_backgroundImage = NULL;
     m_iconImage = NULL;
 }
 
 RVA(0x000e9820, 0x11)
-b32 CSBI_SideTab::Refresh(i32) {
+b32 CSBI_SideTab::Update(unsigned long) {
     m_hasSample = UpdateSampleIcon();
     return false;
 }
@@ -124,7 +124,7 @@ b32 CSBI_SideTab::UpdateSampleIcon() {
 }
 
 RVA(0x000e99c0, 0x4c)
-b32 CSBI_SideTab::Render() {
+b32 CSBI_SideTab::Draw() {
     if (m_hasSample) {
         CVirtPage* target = g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer();
         m_backgroundImage->RenderFrame(target, m_drawPosition.m_x, m_drawPosition.m_y, 0);

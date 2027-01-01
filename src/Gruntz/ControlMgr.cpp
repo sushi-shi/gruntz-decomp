@@ -10,17 +10,17 @@
 #include <stddef.h>
 
 RVA(0x000382c0, 0x52)
-i32 CControlMgr::Init(CDirectInputMgr* manager, InputDeviceSel selection) {
+i32 CControlMgr::Init(CDirectInputMgr* manager, i32 selection) {
     if (manager == NULL) {
         return 0;
     }
     ClearButtonState();
     m_suppressed = false;
-    if (!SelectDevices(manager, selection)) {
+    if (!SelectDevices(manager, static_cast<InputDeviceSel>(selection))) {
         return 0;
     }
     ConfigureGameplayKeys();
-    ResetInputState();
+    Reset();
     Update();
     return 1;
 }
@@ -141,7 +141,7 @@ i32 CControlMgr::Update() {
 }
 
 RVA(0x000386b0, 0x5d)
-i32 CControlMgr::ResetInputState() {
+i32 CControlMgr::Reset() {
     CGameDevice* d = m_primaryDevice;
     if (d) {
         d->ResetState();
