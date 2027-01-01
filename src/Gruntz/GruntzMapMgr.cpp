@@ -47,15 +47,15 @@ i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
     CMapMgr::Init(width, height, NULL);
     m_unusedSaved = 0;
 
-    i32 totalWeight = g_buteMgr.GetInt("Brickz", "Brown");
-    i32 brownThreshold = totalWeight;
-    totalWeight += g_buteMgr.GetInt("Brickz", "Red");
-    i32 redThreshold = totalWeight;
-    totalWeight += g_buteMgr.GetInt("Brickz", "Blue");
-    i32 blueThreshold = totalWeight;
-    totalWeight += g_buteMgr.GetInt("Brickz", "Gold");
-    i32 goldThreshold = totalWeight;
-    totalWeight += g_buteMgr.GetInt("Brickz", "Black");
+    i32 weight = g_buteMgr.GetInt("Brickz", "Brown");
+    i32 brownThreshold = weight;
+    weight += g_buteMgr.GetInt("Brickz", "Red");
+    i32 redThreshold = weight;
+    weight += g_buteMgr.GetInt("Brickz", "Blue");
+    i32 blueThreshold = weight;
+    weight += g_buteMgr.GetInt("Brickz", "Gold");
+    i32 goldThreshold = weight;
+    i32 totalWeight = weight + g_buteMgr.GetInt("Brickz", "Black");
 
     BrickzCell* cell = m_cellPool;
     for (u32 tileY = 0; tileY < m_height; tileY++) {
@@ -99,6 +99,7 @@ i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
                         } else {
                             tileId = IDX(BRICKTILE_BLACK_1);
                         }
+                        grid->SetValue(tileX, tileY, tileId);
                         break;
                     }
                     case BRICKTILE_BROWN_2:
@@ -138,6 +139,7 @@ i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
                                         ? BRICKTILE_BLACK_2_TOP
                                         : BRICKTILE_BLACK_2_LOW);
                         }
+                        grid->SetValue(tileX, tileY, tileId);
                         break;
                     }
                     case BRICKTILE_BROWN_3:
@@ -193,12 +195,12 @@ i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
                                 tileId = IDX(BRICKTILE_BLACK_3_TOP);
                             }
                         }
+                        grid->SetValue(tileX, tileY, tileId);
                         break;
                     }
                     default:
                         break;
                 }
-                grid->SetValue(tileX, tileY, tileId);
             }
 
             ComputeCellFlags(tileX, tileY, tileId);
