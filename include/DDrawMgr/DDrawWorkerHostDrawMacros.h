@@ -9,7 +9,7 @@
             dr.top = (yp);                                                                         \
             dr.right = (xp) + ((srcp)->right - (srcp)->left);                                      \
             dr.bottom = (yp) + ((srcp)->bottom - (srcp)->top);                                     \
-            surf->BltEx(&dr, 0, 0, DDBLT_WAIT | DDBLT_COLORFILL, &m_fillFx);                       \
+            surf->BltEx(&dr, NULL, NULL, DDBLT_WAIT | DDBLT_COLORFILL, &m_fillFx);                 \
         } else if (h_ != static_cast<u32>(s_tileInvisible)) {                                      \
             CImageSet* fr_ = ImageSetAt(h_ >> 16);                                                 \
             i32 idx_ = static_cast<i32>(h_ & WWD_TILE_IMAGE_SET_INDEX_MASK);                       \
