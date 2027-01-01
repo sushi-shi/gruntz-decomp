@@ -17,41 +17,20 @@ Scores were measured in a trial and then reverted unless a line says otherwise.
   behind it. Most constructors of this lane were closed by reading this way.
 - This belongs on a page of `docs/vc5/patterns/`.
 
-## `CGrunt` constructs 24 to 48 too much (lane of `Grunt.h`)
+## `GameSerializationCallback`: lane B's change, measured again here
 
-`GameSerializationCallback` (0x00d2a0, 99.99) is right but for the base
-constructors inside `CCoveredPowerup` and `CGiantRock`, which are the wrong way
-round. Replayed with today's trace:
+Lane B applies it; nothing of it is in this lane. As headers on
+`serialobjectfactory`, on top of this lane's `CUserLogic`:
 
-- At `CCoveredPowerup` 3,136 is left for 40 calls, 78 each, and `CTileTrigger()`
-  costs 79. It expands with 24 to 48 less spent in front, and `CGiantRock`'s is
-  then refused without any other change.
-- In front stand `CGrunt` (539), `CRollingBall` (101, one `Coord`, one `CTimer`),
-  `CTeleporter` (90, one `CTimer`) and classes without members of their own. A
-  member with a trivial constructor costs its class 11, so three or four members
-  of `CGrunt` that have one now (`Coord`, `CTimer`, a vector) had none.
-  `CGrunt(CDynamic*)` is exact either way: such a member leaves no code.
-- Behind `CGiantRock` and in front of `CVoiceTrigger` the classes then need 16 to
-  94 more (front 24), 25 to 103 (front 33) or 36 to 114 (front 44). Up to 66 more
-  can stand there today without changing a call.
-
-### The back half: vectors that are two numbers
-
-`CSpotLight` has three `DoubleVector2`. The same pairs are loose in its
-neighbours, and each as a vector adds 11:
-
-| class | pairs | cost |
-| :-- | :-- | --: |
-| `CPathHazard` | `m_posX/Y`, `m_unitX/Y`, `m_roundBiasX/Y` | 33 |
-| `CKitchenSlime` | `m_posX/Y`, `m_dirX/Y` | 22 |
-| `CObjectDropper` | `m_posX/Y` | 11 |
-| `CProjectile` | `m_posX/Y`, `m_dirX/Y`, `m_roundX/Y` | 33 |
-
-The `Coord` candidates are `CStaticHazard::m_tileCol/Row`,
-`CBoomerang::m_launchX/Y` and `CProjectile::m_targetPxX/Y`, `m_curX/Y`,
-`m_sourcePxX/Y`. All of them together pass the limit, so not every pair is one.
-The sum is evidence that some are, not which. This is a change of fields, for the
-rename pass, after `CGrunt`'s half.
+- four points of `CGrunt` as `POINT` and the three pairs of `CPathHazard` as
+  `DoubleVector2` give 100.00;
+- three points, without `m_pendingTriggerPx`, stay at 99.99: the two writes in
+  `GruntMgr.cpp` are needed;
+- the vectors alone change no call; the points alone lose the kept
+  `CVoiceTrigger()`.
+- With the vectors in `HazardLogic.cpp` (46 uses) the functions of `CPathHazard`,
+  `CRainCloud` and `CUFO` keep their bytes, but `CPathHazard::Moving` is then an
+  edited function that compiler state moves between 100 and 99.99.
 
 ## `AddSelectedTabItems` lacks two inline calls in one place
 
