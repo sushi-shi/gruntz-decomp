@@ -38,7 +38,7 @@ adler32	1	1
 advancedoptions	5	5
 ambientsoundmgr	36	36
 ani	6	6
-aniadvancecursor	14	12
+aniadvancecursor	14	13
 aniframerecord	4	4
 animatedmenuitem	8	8
 animgr	14	14
@@ -98,7 +98,7 @@ dinmgr2	26	26
 dinmgr2reporterror	2	2
 direction	5	5
 dirpal	25	25
-dirsurf	57	54
+dirsurf	57	56
 dotobject	4	3
 dprintf	17	17
 dsmstrm	11	11
@@ -254,7 +254,7 @@ serialobjectfactory	246	245
 session	2	2
 sf	6	6
 shadetable	8	8
-shadetablecache	26	21
+shadetablecache	26	22
 smackmgr	23	23
 sound	5	5
 soundmgr	21	21
@@ -407,7 +407,7 @@ ani	?LoadFile@CAni@@QAEHPAVCSoundMgr@@PBDH@Z	100.0000	100.0000	9	n1:9c726cc52cec
 ani	?LoadResource@CAni@@QAEHPAVCSoundMgr@@PAVCRezItm@@H@Z	100.0000	100.0000	9	n1:03b48ab01de3	0x1655c0	100.0000	
 aniadvancecursor	?Advance@CAniAdvanceCursor@@QAEHI@Z	98.9641	98.9641	29	n1:61de90d26885	0x15c360	98.9641	
 aniadvancecursor	?Archive@CAniAdvanceCursor@@QAEHPAVCArchiver@@HIJ@Z	100.0000	100.0000	7	n1:bb325ef9827e	0x15c900	100.0000	
-aniadvancecursor	?BindSprite@CAniAdvanceCursor@@QAEXPAVCSprite@@@Z	95.4167	95.4167	9	n1:feff824e94f3	0x15c290	95.4167	
+aniadvancecursor	?BindSprite@CAniAdvanceCursor@@QAEHPAVCSprite@@@Z	100.0000	100.0000	10	n1:f2f8264d6b65	0x15c290	100.0000	
 aniadvancecursor	?CanDeserialize@CAniAdvanceCursor@@QAEHPAVCArchiver@@@Z	100.0000	100.0000	2	n1:c5990f8a9785	0x15cbd0	100.0000	
 aniadvancecursor	?CanSerialize@CAniAdvanceCursor@@QAEHPAVCArchiver@@@Z	100.0000	100.0000	2	n1:c5990f8a9785	0x15c960	100.0000	
 aniadvancecursor	?ClampToFirstFrame@CSprite@@QAEXXZ	100.0000	100.0000	6	n1:95c66ce326b9	0x15cc50	100.0000	
@@ -1209,7 +1209,7 @@ dirpal	?Term@CDDPalette@@QAEXXZ	100.0000	100.0000	4	n1:1fbfe5161b75	0x147530	100
 dirpal	?Tick@CDDPalette@@QAEHXZ	100.0000	100.0000	11	n1:35ed031f7aaf	0x1480a0	100.0000	
 dirsurf	??1CDirectDrawSurface@@UAE@XZ	100.0000	100.0000	1	cpp:n1:4fee0cf09967	0x141350	100.0000	
 dirsurf	??_GCDirectDrawSurface@@UAEPAXI@Z	100.0000	100.0000	1	cpp:n1:4fee0cf09967	0x141330	100.0000	
-dirsurf	?Blit1624@CDirectDrawSurface@@QAEHPAEW4RasterRowOrder@@@Z	100.0000	95.1172	12	n1:9af90c0599ad	0x13fce0	100.0000	
+dirsurf	?Blit1624@CDirectDrawSurface@@QAEHPAEW4RasterRowOrder@@@Z	100.0000	100.0000	12	n1:9af90c0599ad	0x13fce0	100.0000	
 dirsurf	?Blit168@CDirectDrawSurface@@QAEHPAEPAUtagPALETTEENTRY@@W4RasterRowOrder@@@Z	100.0000	100.0000	11	n1:5c8e4cb6e2e0	0x13fbb0	100.0000	
 dirsurf	?Blit2416@CDirectDrawSurface@@QAEHPAEW4RasterRowOrder@@@Z	100.0000	100.0000	8	n1:927f190004d0	0x13ff80	100.0000	
 dirsurf	?Blit248@CDirectDrawSurface@@QAEHPAEPAUtagPALETTEENTRY@@W4RasterRowOrder@@@Z	100.0000	100.0000	9	n1:dfb1d5c70204	0x13fe60	100.0000	
@@ -1232,7 +1232,7 @@ dirsurf	?EnumAttachedSurfacesCallback@@YGJPAUIDirectDrawSurface@@PAU_DDSURFACEDE
 dirsurf	?Fill@CDirectDrawSurface@@QAEHI@Z	100.0000	100.0000	10	n1:81b05c8591d5	0x13e760	100.0000	
 dirsurf	?FillRect@CDirectDrawSurface@@QAEHPAUtagRECT@@H@Z	100.0000	100.0000	6	n1:36ced6ffab12	0x13e7d0	100.0000	
 dirsurf	?Flip@CDirectDrawSurface@@QAEHPAV1@@Z	100.0000	100.0000	7	n1:83aeae5eb688	0x13e850	100.0000	
-dirsurf	?FlipVertical@CDirectDrawSurface@@QAEXXZ	92.4737	92.4737	7	n1:4ac4f49e59ac	0x13ebb0	92.4737	
+dirsurf	?FlipVertical@CDirectDrawSurface@@QAEXXZ	100.0000	100.0000	8	n1:b9c7fc2ba034	0x13ebb0	100.0000	
 dirsurf	?GetAttachedSurface@CDirectDrawSurface@@QAEPAV1@H@Z	100.0000	100.0000	2	n1:8c9e8966e5b5	0x13ea70	100.0000	
 dirsurf	?GetColorKey@CDirectDrawSurface@@QAEHXZ	100.0000	100.0000	5	n1:1dd190f79fe8	0x13fa60	100.0000	
 dirsurf	?GetHeight@CDirectDrawSurface@@QAEHXZ	100.0000	100.0000	2	n1:2570925c5481	0x141320	100.0000	
@@ -1652,7 +1652,7 @@ fileimage	?InitRes@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PADH@Z	100.0000	10
 fileimage	?LoadBmp@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAD@Z	100.0000	100.0000	8	n1:165dad4944a3	0x144110	100.0000	
 fileimage	?LoadPcx@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAD@Z	100.0000	100.0000	6	n1:165dad4944a3	0x145110	100.0000	
 fileimage	?LoadPid@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PADI@Z	100.0000	100.0000	6	n1:d5f5ede067b7	0x145cd0	100.0000	
-fileimage	?SaveBmp16@CDirectDrawSurface@@QAEHPADPAVCFileImagePal@@H@Z	98.4739	98.4739	15	n1:410d394994ea	0x144640	98.4739	
+fileimage	?SaveBmp16@CDirectDrawSurface@@QAEHPADPAVCFileImagePal@@H@Z	99.9431	99.9431	16	n1:5faebd58cc74	0x144640	99.9431	
 fileimage	?SaveBmp24@CDirectDrawSurface@@QAEHPBDPAVCFileImagePal@@H@Z	100.0000	100.0000	19	n1:5fa4b46d6835	0x144900	100.0000	
 fileimage	?SaveBmp8@CDirectDrawSurface@@QAEHPBDPAVCFileImagePal@@H@Z	100.0000	100.0000	13	n1:fe609f4682fd	0x1443b0	100.0000	
 fileimage	?SaveBmp@CDirectDrawSurface@@QAEHPADPAVCFileImagePal@@H@Z	100.0000	100.0000	3	n1:3e28502a21ae	0x144350	100.0000	
@@ -4059,7 +4059,7 @@ shadetablecache	?AddFromBuffer@CShadeTableCache@@QAEPAUCShadeTable@@PAEH@Z	100.0
 shadetablecache	?AddFromFile@CShadeTableCache@@QAEPAUCShadeTable@@VCString@@@Z	100.0000	100.0000	4	n1:52239800a6b7	0x14f6c0	100.0000	
 shadetablecache	?BlendTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HH@Z	99.2571	99.2571	7	n1:d2b1f67a7c81	0x14e9f0	100.0000	
 shadetablecache	?BrightRampTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HHHH@Z	87.5275	87.5275	15	n1:a23a0b54d237	0x14e540	99.5413	
-shadetablecache	?BrightenTable@CShadeTableCache@@QAEPAUCShadeTable@@M@Z	94.4066	94.4066	13	n1:3ab843c048f7	0x14f080	94.4066	
+shadetablecache	?BrightenTable@CShadeTableCache@@QAEPAUCShadeTable@@M@Z	94.9121	94.9121	14	n1:0a7623f7ac0c	0x14f080	94.9121	
 shadetablecache	?ColorRampTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HK@Z	100.0000	100.0000	9	n1:23a401b85ad7	0x14e830	100.0000	
 shadetablecache	?CompareHue@CShadeTableCache@@SAHPBX0@Z	100.0000	100.0000	3	n1:ebb28a05ef52	0x14fa60	100.0000	
 shadetablecache	?CompareLuma@CShadeTableCache@@SAHPBX0@Z	100.0000	100.0000	2	n1:9cd55f58a165	0x14ed10	100.0000	
@@ -4076,7 +4076,7 @@ shadetablecache	?Rgb444Table@CShadeTableCache@@QAEPAUCShadeTable@@XZ	83.5227	83.
 shadetablecache	?RgbToHsv@@YA?AUColorHSV@@K@Z	100.0000	100.0000	4	n1:5ed06ac11005	0x14fcc0	100.0000	
 shadetablecache	?Serialize@?$CArray@PAUCShadeTable@@PAU1@@@UAEXAAVCArchive@@@Z	100.0000	100.0000	1	cpp:n1:386d7f66f70d	0x14fe90	100.0000	
 shadetablecache	?SetSize@?$CArray@PAUCShadeTable@@PAU1@@@QAEXHH@Z	100.0000	100.0000	1	cpp:n1:386d7f66f70d	0x150040	100.0000	
-shadetablecache	?TintTable@CShadeTableCache@@QAEPAUCShadeTable@@K@Z	96.3575	96.3575	24	n1:b4eb95f9d99e	0x14f310	96.3575	
+shadetablecache	?TintTable@CShadeTableCache@@QAEPAUCShadeTable@@K@Z	100.0000	100.0000	25	n1:f96a54125eb1	0x14f310	100.0000	
 smackmgr	?AddToPlaylist@CSmackMgr@@QAEHPBDHW4MovieLayout@@HPAUtagPOINT@@PAUtagRECT@@HH@Z	100.0000	100.0000	3	n1:49c86df075d9	0x17d3a0	100.0000	
 smackmgr	?BlitRect@CSmackMgr@@QAEHHHHH@Z	100.0000	100.0000	5	n1:cc3b1f3a68b7	0x17cdf0	100.0000	
 smackmgr	?ClearPlaylist@CSmackMgr@@QAEHXZ	100.0000	100.0000	2	n1:f5041acdf391	0x17d6b0	100.0000	

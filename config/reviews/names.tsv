@@ -211,7 +211,7 @@ field:CDirectDrawSurface::m_bytesPerPixel	field	CDirectDrawSurface::m_bytesPerPi
 field:CDirectDrawSurface::m_bytesPerRow	field	CDirectDrawSurface::m_bytesPerRow	include/DDrawMgr/DDSurface.h	16	ours				5f8bb4b2280f	keep	renamed from CDDSurface::m_bytesPerRow. read with its writers in DIRSURF.cpp; the name fits
 field:CDirectDrawSurface::m_ddSurface	field	CDirectDrawSurface::m_ddSurface	include/DDrawMgr/DDSurface.h	34	ours				5f8bb4b2280f	keep	renamed from CDDSurface::m_ddSurface. read with its writers in DIRSURF.cpp; the name fits
 field:CDirectDrawSurface::m_ddSurface1	field	CDirectDrawSurface::m_ddSurface1	include/DDrawMgr/DDSurface.h	6	ours				5f8bb4b2280f	keep	renamed from CDirectDrawSurface::m_ddSurfaceBack. renamed from CDDSurface::m_ddSurfaceBack. not a back buffer: CreateSurface returns the first interface here and m_ddSurface is the IDirectDrawSurface3 queried from it
-field:CDirectDrawSurface::m_ddsd	field	CDirectDrawSurface::m_ddsd	include/DDrawMgr/DDSurface.h	127	ours				5f8bb4b2280f	keep	renamed from CDirectDrawSurface::m_apiDesc. renamed from CDDSurface::m_apiDesc. inferred: the DDSURFACEDESC of the surface, ddsd in every DirectX sample of the time
+field:CDirectDrawSurface::m_ddsd	field	CDirectDrawSurface::m_ddsd	include/DDrawMgr/DDSurface.h	126	ours				5f8bb4b2280f	keep	renamed from CDirectDrawSurface::m_apiDesc. renamed from CDDSurface::m_apiDesc. inferred: the DDSURFACEDESC of the surface, ddsd in every DirectX sample of the time
 field:CDirectDrawSurface::m_flags	field	CDirectDrawSurface::m_flags	include/DDrawMgr/DDSurface.h	4	ours				5f8bb4b2280f	keep	renamed from CDirectDrawSurface::m_dontOwn. renamed from CDDSurface::m_dontOwn. a flags word: Refresh sets bit 1 with |=, FreeSurfaces tests the bit and then does not release
 field:CDirectDrawSurface::m_fullRect	field	CDirectDrawSurface::m_fullRect	include/DDrawMgr/DDSurface.h	12	ours				5f8bb4b2280f	keep	renamed from CDDSurface::m_fullRect. read with its writers in DIRSURF.cpp; the name fits
 field:CDirectDrawSurface::m_hasColorKey	field	CDirectDrawSurface::m_hasColorKey	include/DDrawMgr/DDSurface.h	5	ours				5f8bb4b2280f	keep	renamed from CDDSurface::m_hasColorKey. read with its writers in DIRSURF.cpp; the name fits
@@ -266,7 +266,7 @@ method:CDirectDrawSurface::GetDirectDrawSurface	method	CDirectDrawSurface::GetDi
 method:CDirectDrawSurface::GetHeight	method	CDirectDrawSurface::GetHeight	include/DDrawMgr/DDSurface.h	73	ours			not judged: library object	d9f0ac47f317	keep	renamed from CDDSurface::GetHeight. read in DIRSURF.cpp with its callers; the name fits
 method:CDirectDrawSurface::GetPixel	method	CDirectDrawSurface::GetPixel	include/DDrawMgr/DDSurface.h	2	ours			not judged: no retail address	d9f0ac47f317	keep	renamed from CDDSurface::GetPixel. read in DIRSURF.cpp with its callers; the name fits
 method:CDirectDrawSurface::GetPoolKind	method	CDirectDrawSurface::GetPoolKind	include/DDrawMgr/DDSurface.h	0	ours			not judged: library object	d9f0ac47f317	todo	renamed from CDDSurface::GetPoolKind. see the enum: says which subclass it is, no caller
-method:CDirectDrawSurface::GetRowOffset	method	CDirectDrawSurface::GetRowOffset	include/DDrawMgr/DDSurface.h	10	ours			not judged: library object	d9f0ac47f317	keep	renamed from CDDSurface::GetRowOffset. renamed from CDDSurface::Scale. lPitch * n: the offset of row n
+method:CDirectDrawSurface::GetRowOffset	method	CDirectDrawSurface::GetRowOffset	include/DDrawMgr/DDSurface.h	11	ours			not judged: library object	d9f0ac47f317	keep	renamed from CDDSurface::GetRowOffset. renamed from CDDSurface::Scale. lPitch * n: the offset of row n
 method:CDirectDrawSurface::GetWidth	method	CDirectDrawSurface::GetWidth	include/DDrawMgr/DDSurface.h	78	ours			not judged: library object	d9f0ac47f317	keep	renamed from CDDSurface::GetWidth. read in DIRSURF.cpp with its callers; the name fits
 method:CDirectDrawSurface::Init	method	CDirectDrawSurface::Init	include/DDrawMgr/DDSurface.h	15	ours			not judged: library object	d9f0ac47f317	keep	renamed from CDDSurface::Init. creates a surface from size, depth and caps; draws nothing. Inferred from dibmgr, the surviving sister library: CDib has Init overloads for a size, for bytes and for a file (was BlitSurf)
 method:CDirectDrawSurface::InitBmp	method	CDirectDrawSurface::InitBmp	include/DDrawMgr/DDSurface.h	3	ours			not judged: library object	d9f0ac47f317	keep	renamed from CDDSurface::InitBmp. creates the surface from it; inferred from dibmgr, whose CDib::InitBmp, InitPcx, InitPid and InitRes take the bytes or the file name and are chosen by the same tests in the same order (was CreateFromBmpData)
@@ -651,7 +651,7 @@ function:FindNearestColor	function	FindNearestColor	include/DDrawMgr/PaletteColo
 function:WeightedPaletteChannel	function	WeightedPaletteChannel	include/DDrawMgr/PaletteColorInline.h	3	ours			not judged: no retail address	92f254220cec	keep	read with every reader and writer in the lane; the name fits
 file:PaletteSize.h	file	PaletteSize.h	include/DDrawMgr/PaletteSize.h	39	ours				72b99cda5c6b	keep	names what the unit holds; no string quotes a file name
 enumerator:LOGICAL_PALETTE_VERSION	enumerator	LOGICAL_PALETTE_VERSION	include/DDrawMgr/PaletteSize.h	2	ours				54ee709d6097	keep	fits every use
-enumerator:PALETTE_ENTRY_COUNT	enumerator	PALETTE_ENTRY_COUNT	include/DDrawMgr/PaletteSize.h	104	ours				54ee709d6097	keep	fits every use
+enumerator:PALETTE_ENTRY_COUNT	enumerator	PALETTE_ENTRY_COUNT	include/DDrawMgr/PaletteSize.h	103	ours				54ee709d6097	keep	fits every use
 enumerator:PALETTE_INDEX_BITS	enumerator	PALETTE_INDEX_BITS	include/DDrawMgr/PaletteSize.h	14	ours				54ee709d6097	keep	fits every use
 enumerator:PALETTE_RGB_BYTE_COUNT	enumerator	PALETTE_RGB_BYTE_COUNT	include/DDrawMgr/PaletteSize.h	25	ours				54ee709d6097	keep	fits every use
 file:PixelFormatMacros.h	file	PixelFormatMacros.h	include/DDrawMgr/PixelFormatMacros.h	26	ours				0973e01ea306	keep	names what the unit holds; no string quotes a file name
@@ -668,11 +668,11 @@ enumerator:PIXEL24_BYTES_PER_PIXEL	enumerator	PIXEL24_BYTES_PER_PIXEL	include/DD
 enumerator:PIXEL32_BYTES_PER_PIXEL	enumerator	PIXEL32_BYTES_PER_PIXEL	include/DDrawMgr/PixelShift.h	4	ours				4714f0ac3664	keep	fits every use
 enumerator:PIXEL8_BYTES_PER_PIXEL	enumerator	PIXEL8_BYTES_PER_PIXEL	include/DDrawMgr/PixelShift.h	20	ours				4714f0ac3664	keep	fits every use
 enumerator:PIXEL_BITS_PER_BYTE	enumerator	PIXEL_BITS_PER_BYTE	include/DDrawMgr/PixelShift.h	1	ours				4714f0ac3664	keep	fits every use
-enumerator:PIXEL_BYTE_MASK	enumerator	PIXEL_BYTE_MASK	include/DDrawMgr/PixelShift.h	6	ours				4714f0ac3664	keep	fits every use
+enumerator:PIXEL_BYTE_MASK	enumerator	PIXEL_BYTE_MASK	include/DDrawMgr/PixelShift.h	9	ours				4714f0ac3664	keep	fits every use
 enumerator:PIXEL_NIBBLE_BITS	enumerator	PIXEL_NIBBLE_BITS	include/DDrawMgr/PixelShift.h	3	ours				4714f0ac3664	keep	fits every use
 enumerator:PIXEL_NIBBLE_MASK	enumerator	PIXEL_NIBBLE_MASK	include/DDrawMgr/PixelShift.h	11	ours				4714f0ac3664	keep	fits every use
 enumerator:PIXEL_NIBBLE_MIDPOINT	enumerator	PIXEL_NIBBLE_MIDPOINT	include/DDrawMgr/PixelShift.h	3	ours				4714f0ac3664	keep	fits every use
-enumerator:PIXEL_NIBBLE_VALUE_COUNT	enumerator	PIXEL_NIBBLE_VALUE_COUNT	include/DDrawMgr/PixelShift.h	10	ours				4714f0ac3664	keep	fits every use
+enumerator:PIXEL_NIBBLE_VALUE_COUNT	enumerator	PIXEL_NIBBLE_VALUE_COUNT	include/DDrawMgr/PixelShift.h	11	ours				4714f0ac3664	keep	fits every use
 enumerator:RGB16_BLUE_TO_4_SHIFT	enumerator	RGB16_BLUE_TO_4_SHIFT	include/DDrawMgr/PixelShift.h	2	ours				4714f0ac3664	keep	fits every use
 enumerator:RGB555_CHANNEL_BITS	enumerator	RGB555_CHANNEL_BITS	include/DDrawMgr/PixelShift.h	37	ours				4714f0ac3664	keep	fits every use
 enumerator:RGB555_CHANNEL_MASK	enumerator	RGB555_CHANNEL_MASK	include/DDrawMgr/PixelShift.h	48	ours				4714f0ac3664	keep	fits every use
@@ -686,8 +686,8 @@ enumerator:RGB565_GREEN_TO_4_SHIFT	enumerator	RGB565_GREEN_TO_4_SHIFT	include/DD
 enumerator:RGB565_GREEN_TO_5_SHIFT	enumerator	RGB565_GREEN_TO_5_SHIFT	include/DDrawMgr/PixelShift.h	16	ours				4714f0ac3664	keep	fits every use
 enumerator:RGB565_RED_TO_4_SHIFT	enumerator	RGB565_RED_TO_4_SHIFT	include/DDrawMgr/PixelShift.h	1	ours				4714f0ac3664	keep	fits every use
 enumerator:RGB565_RED_UP	enumerator	RGB565_RED_UP	include/DDrawMgr/PixelShift.h	10	ours				4714f0ac3664	keep	fits every use
-function:PackPalEntry16	function	PackPalEntry16	include/DDrawMgr/PixelShift.h	8	ours			not judged: no retail address	1de3919472da	keep	read with every reader and writer in the lane; the name fits
-function:PackPixel16	function	PackPixel16	include/DDrawMgr/PixelShift.h	2	ours			not judged: no retail address	1de3919472da	keep	read with every reader and writer in the lane; the name fits
+function:PackPalEntry16	function	PackPalEntry16	include/DDrawMgr/PixelShift.h	9	ours			not judged: no retail address	1de3919472da	keep	read with every reader and writer in the lane; the name fits
+function:PackPixel16	function	PackPixel16	include/DDrawMgr/PixelShift.h	1	ours			not judged: no retail address	1de3919472da	keep	read with every reader and writer in the lane; the name fits
 function:PackRgb16	function	PackRgb16	include/DDrawMgr/PixelShift.h	176	ours			not judged: no retail address	1de3919472da	keep	read with every reader and writer in the lane; the name fits
 function:UnpackPixel16	function	UnpackPixel16	include/DDrawMgr/PixelShift.h	6	ours			not judged: no retail address	1de3919472da	keep	read with every reader and writer in the lane; the name fits
 global:g_dwLeftShiftB	global	g_dwLeftShiftB	include/DDrawMgr/PixelShift.h	4	ours				2afe8b482dfc	keep	inferred: bss order, likely (was g_bUp)
@@ -9240,15 +9240,15 @@ function:FillPolygon	function	FillPolygon	include/Image/RasterVtx.h	1	ours			not
 function:RotateRasterize	function	RotateRasterize	include/Image/RasterVtx.h	2	ours			not judged: library object	b7184d8200f0	pending	
 struct:ClipVtx	struct	ClipVtx	include/Image/RasterVtx.h	41	ours			not judged: no destructor or default constructor has a jump	3b16a4205eb7	pending	
 file:Ints.h	file	Ints.h	include/Ints.h	257	ours				147c9098506d	pending	
-typedef:b32	typedef	b32	include/Ints.h	3754	ours				384d2ce2574b	pending	
+typedef:b32	typedef	b32	include/Ints.h	3756	ours				384d2ce2574b	pending	
 typedef:i16	typedef	i16	include/Ints.h	30	ours				384d2ce2574b	pending	
 typedef:i32	typedef	i32	include/Ints.h	10088	ours				384d2ce2574b	pending	
 typedef:i64	typedef	i64	include/Ints.h	11	ours				384d2ce2574b	pending	
 typedef:i8	typedef	i8	include/Ints.h	7	ours				384d2ce2574b	pending	
 typedef:u16	typedef	u16	include/Ints.h	563	ours				384d2ce2574b	pending	
-typedef:u32	typedef	u32	include/Ints.h	1331	ours				384d2ce2574b	pending	
+typedef:u32	typedef	u32	include/Ints.h	1332	ours				384d2ce2574b	pending	
 typedef:u64	typedef	u64	include/Ints.h	0	ours				384d2ce2574b	pending	
-typedef:u8	typedef	u8	include/Ints.h	877	ours				384d2ce2574b	pending	
+typedef:u8	typedef	u8	include/Ints.h	876	ours				384d2ce2574b	pending	
 file:FecMgr.h	file	FecMgr.h	include/Io/FecMgr.h	4	ours				a64768808808	keep	renamed from FecCrypt.h. done: FecMgr.h, beside SmackMgr.h
 class:CFecMgr	class	CFecMgr	include/Io/FecMgr.h	14	ours			fits	66221181aa66	keep	inferred: jump table, constructor and destructor fit and every other manager is a C...Mgr; the second search found no name that stands out
 enumerator:FEC_COPY_BUFFER_SIZE	enumerator	FEC_COPY_BUFFER_SIZE	include/Io/FecMgr.h	1	ours				e82d6a36cd29	keep	layout of the .FEC file: three magic bytes, the header, then entry, random padding and contents of each file
@@ -9726,8 +9726,8 @@ field:RecordBytes::m_chars	field	RecordBytes::m_chars	include/Pix16.h	0	ours				
 field:RecordBytes::m_dwords	field	RecordBytes::m_dwords	include/Pix16.h	0	ours				1302d61b02f5	pending	
 field:RecordBytes::m_rec	field	RecordBytes::m_rec	include/Pix16.h	0	ours				1302d61b02f5	pending	
 function:Load16	function	Load16	include/Pix16.h	0	ours			not judged: no retail address	55263c26be4b	pending	
-function:Pix16	function	Pix16	include/Pix16.h	9	ours			not judged: no retail address	55263c26be4b	pending	
-function:Row16	function	Row16	include/Pix16.h	7	ours			not judged: no retail address	55263c26be4b	pending	
+function:Pix16	function	Pix16	include/Pix16.h	10	ours			not judged: no retail address	55263c26be4b	pending	
+function:Row16	function	Row16	include/Pix16.h	6	ours			not judged: no retail address	55263c26be4b	pending	
 function:Span16	function	Span16	include/Pix16.h	5	ours			not judged: no retail address	55263c26be4b	pending	
 function:Store16	function	Store16	include/Pix16.h	0	ours			not judged: no retail address	55263c26be4b	pending	
 union:Pix16CPtr	union	Pix16CPtr	include/Pix16.h	2	ours				7dc074794c15	pending	
