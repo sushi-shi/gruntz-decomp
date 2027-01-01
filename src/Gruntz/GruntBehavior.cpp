@@ -2040,8 +2040,11 @@ i32 CGrunt::Exit() {
             i32 world = state->m_levelIndex + 100;
             CString worldName;
             worldName.Format("WORLDZ\\LEVEL%i", world);
-            if (state->m_levelResources
-                    ->GetRezFromPath(static_cast<LPCTSTR>(worldName), REZ_TAG_WWD)) {
+            CRezItm* level = state->m_levelResources->GetRezFromPath(
+                static_cast<LPCTSTR>(worldName),
+                REZ_TAG_WWD
+            );
+            if (level != NULL) {
                 PostMessageA(
                     g_gameReg->GetGameWindow()->GetHwnd(),
                     WM_COMMAND,
