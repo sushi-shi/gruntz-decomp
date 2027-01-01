@@ -541,12 +541,12 @@ field:CWap::m_flags	field	CWap::m_flags	include/DDrawMgr/DDrawSurfaceMgr.h	10	ou
 field:CWap::m_hWnd	field	CWap::m_hWnd	include/DDrawMgr/DDrawSurfaceMgr.h	4	ours				345965b40bea	pending	
 field:CWap::m_imageRegistry	field	CWap::m_imageRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	7	ours				345965b40bea	pending	
 field:CWap::m_lastError	field	CWap::m_lastError	include/DDrawMgr/DDrawSurfaceMgr.h	4	ours				345965b40bea	pending	
-field:CWap::m_level	field	CWap::m_level	include/DDrawMgr/DDrawSurfaceMgr.h	106	ours				345965b40bea	pending	
+field:CWap::m_level	field	CWap::m_level	include/DDrawMgr/DDrawSurfaceMgr.h	108	ours				345965b40bea	pending	
 field:CWap::m_logicRegistry	field	CWap::m_logicRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	6	ours				345965b40bea	pending	
 field:CWap::m_paletteRegistry	field	CWap::m_paletteRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	8	ours				345965b40bea	pending	
 field:CWap::m_serializationCallback	field	CWap::m_serializationCallback	include/DDrawMgr/DDrawSurfaceMgr.h	2	ours				345965b40bea	pending	
 field:CWap::m_soundRegistry	field	CWap::m_soundRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	8	ours				345965b40bea	pending	
-field:CWap::m_soundStream	field	CWap::m_soundStream	include/DDrawMgr/DDrawSurfaceMgr.h	15	ours				345965b40bea	pending	
+field:CWap::m_soundStream	field	CWap::m_soundStream	include/DDrawMgr/DDrawSurfaceMgr.h	16	ours				345965b40bea	pending	
 field:CWap::m_transientDrawList	field	CWap::m_transientDrawList	include/DDrawMgr/DDrawSurfaceMgr.h	11	ours				345965b40bea	pending	
 function:SetSurfaceRestoreHandler	function	SetSurfaceRestoreHandler	include/DDrawMgr/DDrawSurfaceMgr.h	1	ours			not judged: library object	7d631572c250	pending	
 method:CWap::ChildGroup	method	CWap::ChildGroup	include/DDrawMgr/DDrawSurfaceMgr.h	183	ours			not judged: no retail address	cf0a8494f607	pending	
@@ -559,9 +559,9 @@ method:CWap::GetAnimationRegistry	method	CWap::GetAnimationRegistry	include/DDra
 method:CWap::GetDeviceManager	method	CWap::GetDeviceManager	include/DDrawMgr/DDrawSurfaceMgr.h	48	ours			not judged: no retail address	cf0a8494f607	pending	
 method:CWap::GetDisplayBuffers	method	CWap::GetDisplayBuffers	include/DDrawMgr/DDrawSurfaceMgr.h	179	ours			not judged: no retail address	cf0a8494f607	pending	
 method:CWap::GetImageRegistry	method	CWap::GetImageRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	85	ours			not judged: no retail address	cf0a8494f607	pending	
-method:CWap::GetLevel	method	CWap::GetLevel	include/DDrawMgr/DDrawSurfaceMgr.h	208	ours			not judged: no retail address	cf0a8494f607	pending	
+method:CWap::GetLevel	method	CWap::GetLevel	include/DDrawMgr/DDrawSurfaceMgr.h	207	ours			not judged: no retail address	cf0a8494f607	pending	
 method:CWap::GetLogicRegistry	method	CWap::GetLogicRegistry	include/DDrawMgr/DDrawSurfaceMgr.h	100	ours			not judged: no retail address	cf0a8494f607	pending	
-method:CWap::GetSoundStream	method	CWap::GetSoundStream	include/DDrawMgr/DDrawSurfaceMgr.h	21	ours			not judged: no retail address	cf0a8494f607	pending	
+method:CWap::GetSoundStream	method	CWap::GetSoundStream	include/DDrawMgr/DDrawSurfaceMgr.h	20	ours			not judged: no retail address	cf0a8494f607	pending	
 method:CWap::Init	method	CWap::Init	include/DDrawMgr/DDrawSurfaceMgr.h	2	ours			not judged: library object	cf0a8494f607	pending	renamed from CCommandMgr::SetManager. retail's jump table (gruntz verify thunk-order): CCommandMgr::Init(CGruntzMgr*) fits (0.3 percent)
 method:CWap::InvokeSerializationCallback	method	CWap::InvokeSerializationCallback	include/DDrawMgr/DDrawSurfaceMgr.h	8	ours			not judged: no retail address	cf0a8494f607	pending	
 method:CWap::IsReady	method	CWap::IsReady	include/DDrawMgr/DDrawSurfaceMgr.h	0	ours			not judged: library object	cf0a8494f607	pending	
@@ -579,7 +579,7 @@ typedef:DDrawSurfaceMgrFlags	typedef	DDrawSurfaceMgrFlags	include/DDrawMgr/DDraw
 typedef:SurfaceRestoreFn	typedef	SurfaceRestoreFn	include/DDrawMgr/DDrawSurfaceMgr.h	4	ours				c611e7cd2658	pending	
 typedef:WorldSerializationCallback	typedef	WorldSerializationCallback	include/DDrawMgr/DDrawSurfaceMgr.h	7	ours				c611e7cd2658	pending	
 file:DDrawSurfacePair.h	file	DDrawSurfacePair.h	include/DDrawMgr/DDrawSurfacePair.h	36	ours				24313a8326be	pending	
-class:CVirtPage	class	CVirtPage	include/DDrawMgr/DDrawSurfacePair.h	225	ours			not judged: no destructor or default constructor has a jump	0ef834acede4	keep	inferred: jump table, Draw of CLevelTimer, CMiniMap and CGruntzChatBox, protected CPlay::DrawCursor(CVirtPage*); Claw's RTTI names a CVirtPage
+class:CVirtPage	class	CVirtPage	include/DDrawMgr/DDrawSurfacePair.h	221	ours			not judged: no destructor or default constructor has a jump	0ef834acede4	keep	inferred: jump table, Draw of CLevelTimer, CMiniMap and CGruntzChatBox, protected CPlay::DrawCursor(CVirtPage*); Claw's RTTI names a CVirtPage
 enumerator:RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW	enumerator	RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW	include/DDrawMgr/DDrawSurfacePair.h	5	ours				5c3599d8b64d	pending	
 enumerator:RENDER_BUFFER_SYSTEM_MEMORY	enumerator	RENDER_BUFFER_SYSTEM_MEMORY	include/DDrawMgr/DDrawSurfacePair.h	4	ours				5c3599d8b64d	pending	
 field:CVirtPage::m_ownsSurface	field	CVirtPage::m_ownsSurface	include/DDrawMgr/DDrawSurfacePair.h	4	ours				19e2cca45b54	pending	
@@ -635,7 +635,7 @@ method:CImageSet::SetKey	method	CImageSet::SetKey	include/DDrawMgr/DDrawWorker.h
 method:CImageSet::Unload	method	CImageSet::Unload	include/DDrawMgr/DDrawWorker.h	1	ours			not judged: library object	90fed78deb50	pending	
 file:DDrawWorkerCtx.h	file	DDrawWorkerCtx.h	include/DDrawMgr/DDrawWorkerCtx.h	1	ours				c0380914abb3	pending	
 file:DDrawWorkerHost.h	file	DDrawWorkerHost.h	include/DDrawMgr/DDrawWorkerHost.h	127	ours				a38bdfd1b58e	pending	
-class:CLevelPlane	class	CLevelPlane	include/DDrawMgr/DDrawWorkerHost.h	176	ours			not judged: no destructor or default constructor has a jump	ece66e7c0350	pending	
+class:CLevelPlane	class	CLevelPlane	include/DDrawMgr/DDrawWorkerHost.h	175	ours			not judged: no destructor or default constructor has a jump	ece66e7c0350	pending	
 field:CLevelPlane::m_fillFx	field	CLevelPlane::m_fillFx	include/DDrawMgr/DDrawWorkerHost.h	15	ours				5a370ee01aca	pending	
 field:CLevelPlane::m_imageSets	field	CLevelPlane::m_imageSets	include/DDrawMgr/DDrawWorkerHost.h	5	ours				5a370ee01aca	pending	
 field:CLevelPlane::m_movementXPercent	field	CLevelPlane::m_movementXPercent	include/DDrawMgr/DDrawWorkerHost.h	8	ours				5a370ee01aca	pending	
@@ -1792,8 +1792,8 @@ macro:BIT	macro	BIT	include/Enums.h	0	ours				b6a495f506f5	pending
 macro:GZ_ENUM_BEGIN	macro	GZ_ENUM_BEGIN	include/Enums.h	116	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_BEGIN_SPLIT	macro	GZ_ENUM_BEGIN_SPLIT	include/Enums.h	8	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_BITFIELD	macro	GZ_ENUM_BITFIELD	include/Enums.h	0	ours				b6a495f506f5	pending	
-macro:GZ_ENUM_CONST_BEGIN	macro	GZ_ENUM_CONST_BEGIN	include/Enums.h	118	ours				b6a495f506f5	pending	
-macro:GZ_ENUM_CONST_END	macro	GZ_ENUM_CONST_END	include/Enums.h	118	ours				b6a495f506f5	pending	
+macro:GZ_ENUM_CONST_BEGIN	macro	GZ_ENUM_CONST_BEGIN	include/Enums.h	123	ours				b6a495f506f5	pending	
+macro:GZ_ENUM_CONST_END	macro	GZ_ENUM_CONST_END	include/Enums.h	123	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_END	macro	GZ_ENUM_END	include/Enums.h	116	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_END_SPLIT	macro	GZ_ENUM_END_SPLIT	include/Enums.h	8	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_FLAGS_BEGIN	macro	GZ_ENUM_FLAGS_BEGIN	include/Enums.h	28	ours				b6a495f506f5	pending	
@@ -2153,7 +2153,7 @@ enumerator:BattleStatRow::BATTLEROW_POWERUPZ	enumerator	BattleStatRow::BATTLEROW
 enumerator:BattleStatRow::BATTLEROW_TOOLZ	enumerator	BattleStatRow::BATTLEROW_TOOLZ	include/Gruntz/BattleStatRow.h	1	ours				0e58297a780f	pending	
 enumerator:BattleStatRow::BATTLEROW_TOYZ	enumerator	BattleStatRow::BATTLEROW_TOYZ	include/Gruntz/BattleStatRow.h	1	ours				0e58297a780f	pending	
 file:BattlezDifficulty.h	file	BattlezDifficulty.h	include/Gruntz/BattlezDifficulty.h	120	ours				07ceb84bd5b4	keep	holds the BattlezDifficulty enum
-enum:BattlezDifficulty	enum	BattlezDifficulty	include/Gruntz/BattlezDifficulty.h	11	ours				2e2fd40d2f33	keep	ours; the three values index the EasyDifficulty, NormalDifficulty and HardDifficulty attributes
+enum:BattlezDifficulty	enum	BattlezDifficulty	include/Gruntz/BattlezDifficulty.h	13	ours				2e2fd40d2f33	keep	ours; the three values index the EasyDifficulty, NormalDifficulty and HardDifficulty attributes
 enumerator:BattlezDifficulty::BZDIFF_EASY	enumerator	BattlezDifficulty::BZDIFF_EASY	include/Gruntz/BattlezDifficulty.h	11	ours				e531bc1a2f4c	keep	reads the EasyDifficulty attribute
 enumerator:BattlezDifficulty::BZDIFF_HARD	enumerator	BattlezDifficulty::BZDIFF_HARD	include/Gruntz/BattlezDifficulty.h	1	ours				e531bc1a2f4c	keep	reads the HardDifficulty attribute
 enumerator:BattlezDifficulty::BZDIFF_NORMAL	enumerator	BattlezDifficulty::BZDIFF_NORMAL	include/Gruntz/BattlezDifficulty.h	6	ours				e531bc1a2f4c	keep	reads the NormalDifficulty attribute
@@ -2694,9 +2694,8 @@ method:CTimer::GetInterval	method	CTimer::GetInterval	include/Gruntz/ClockInterv
 method:CTimer::GetStartTime	method	CTimer::GetStartTime	include/Gruntz/ClockInterval.h	7	ours			not judged: no retail address	5506591fc8f8	pending	
 method:CTimer::Remaining	method	CTimer::Remaining	include/Gruntz/ClockInterval.h	9	ours			not judged: no retail address	5506591fc8f8	pending	
 method:CTimer::Start	method	CTimer::Start	include/Gruntz/ClockInterval.h	89	ours			not judged: no retail address	5506591fc8f8	pending	
-file:CmdPool.h	file	CmdPool.h	include/Gruntz/CmdPool.h	2	ours				198a06bc69c3	pending	
 file:ColorTint.h	file	ColorTint.h	include/Gruntz/ColorTint.h	125	ours				113ded1d03ab	pending	
-enum:ColorTint	enum	ColorTint	include/Gruntz/ColorTint.h	46	editor	level-editor-labels.md			60827f9564d5	auto:editor	
+enum:ColorTint	enum	ColorTint	include/Gruntz/ColorTint.h	44	editor	level-editor-labels.md			60827f9564d5	auto:editor	
 enumerator:ColorTint::TINT_BLACK	enumerator	ColorTint::TINT_BLACK	include/Gruntz/ColorTint.h	6	ours				c77466084abe	pending	
 enumerator:ColorTint::TINT_BLUE	enumerator	ColorTint::TINT_BLUE	include/Gruntz/ColorTint.h	7	ours				c77466084abe	pending	
 enumerator:ColorTint::TINT_CYAN	enumerator	ColorTint::TINT_CYAN	include/Gruntz/ColorTint.h	7	ours				c77466084abe	pending	
@@ -3455,7 +3454,7 @@ method:CFlyingWarpStone::Draw	method	CFlyingWarpStone::Draw	include/Gruntz/Flyin
 method:CFlyingWarpStone::Init	method	CFlyingWarpStone::Init	include/Gruntz/FlyingWarpStone.h	1	ours			fits	6507bf6becd2	proven	jump table: common to the managers
 method:CFlyingWarpStone::Update	method	CFlyingWarpStone::Update	include/Gruntz/FlyingWarpStone.h	1	ours			fits	6507bf6becd2	proven	jump table: common to the managers (was Tick)
 file:FontConfig.h	file	FontConfig.h	include/Gruntz/FontConfig.h	11	ours				af040ad5fb4f	pending	
-class:CChatMgr	class	CChatMgr	include/Gruntz/FontConfig.h	23	ours			fits	f79139042e19	proven	jump table: destructor, Init(unsigned long, unsigned long), Term, Update, RemoveAll, OnChar(int, long)
+class:CChatMgr	class	CChatMgr	include/Gruntz/FontConfig.h	19	ours			fits	f79139042e19	proven	jump table: destructor, Init(unsigned long, unsigned long), Term, Update, RemoveAll, OnChar(int, long)
 enumerator:GAME_TEXT_CLEAR_EXISTING	enumerator	GAME_TEXT_CLEAR_EXISTING	include/Gruntz/FontConfig.h	1	ours				5ef6d15fa8e4	pending	
 enumerator:GAME_TEXT_COLORED	enumerator	GAME_TEXT_COLORED	include/Gruntz/FontConfig.h	3	ours				5ef6d15fa8e4	pending	
 enumerator:GAME_TEXT_FLAGS_NONE	enumerator	GAME_TEXT_FLAGS_NONE	include/Gruntz/FontConfig.h	6	ours				5ef6d15fa8e4	pending	
@@ -3514,16 +3513,16 @@ enumerator:FRAME_CLOCK_PERIOD_500_MS	enumerator	FRAME_CLOCK_PERIOD_500_MS	includ
 enumerator:FRAME_CLOCK_PERIOD_50_MS	enumerator	FRAME_CLOCK_PERIOD_50_MS	include/Gruntz/FrameClock.h	2	ours				eb3d9be8eddf	pending	
 global:g_engineFrameDelta	global	g_engineFrameDelta	include/Gruntz/FrameClock.h	77	ours				a1fc758431e5	pending	
 global:g_engineTimeMs	global	g_engineTimeMs	include/Gruntz/FrameClock.h	11	ours				a1fc758431e5	pending	
-global:g_frameDelta	global	g_frameDelta	include/Gruntz/FrameClock.h	93	ours				a1fc758431e5	pending	
+global:g_frameDelta	global	g_frameDelta	include/Gruntz/FrameClock.h	88	ours				a1fc758431e5	pending	
 global:g_frameTicks	global	g_frameTicks	include/Gruntz/FrameClock.h	9	ours				a1fc758431e5	pending	
 global:g_frameTime	global	g_frameTime	include/Gruntz/FrameClock.h	66	ours				a1fc758431e5	pending	
 global:g_lastNow	global	g_lastNow	include/Gruntz/FrameClock.h	18	ours				a1fc758431e5	pending	
-global:g_period100CountdownMs	global	g_period100CountdownMs	include/Gruntz/FrameClock.h	12	ours				a1fc758431e5	pending	
-global:g_period200CountdownMs	global	g_period200CountdownMs	include/Gruntz/FrameClock.h	12	ours				a1fc758431e5	pending	
-global:g_period400CountdownMs	global	g_period400CountdownMs	include/Gruntz/FrameClock.h	11	ours				a1fc758431e5	pending	
-global:g_period500CountdownMs	global	g_period500CountdownMs	include/Gruntz/FrameClock.h	12	ours				a1fc758431e5	pending	
-global:g_period50CountdownMs	global	g_period50CountdownMs	include/Gruntz/FrameClock.h	11	ours				a1fc758431e5	pending	
-file:FrameCountdown.h	file	FrameCountdown.h	include/Gruntz/FrameCountdown.h	7	ours				fc405a79f71a	pending	
+global:g_period100CountdownMs	global	g_period100CountdownMs	include/Gruntz/FrameClock.h	11	ours				a1fc758431e5	pending	
+global:g_period200CountdownMs	global	g_period200CountdownMs	include/Gruntz/FrameClock.h	11	ours				a1fc758431e5	pending	
+global:g_period400CountdownMs	global	g_period400CountdownMs	include/Gruntz/FrameClock.h	10	ours				a1fc758431e5	pending	
+global:g_period500CountdownMs	global	g_period500CountdownMs	include/Gruntz/FrameClock.h	11	ours				a1fc758431e5	pending	
+global:g_period50CountdownMs	global	g_period50CountdownMs	include/Gruntz/FrameClock.h	10	ours				a1fc758431e5	pending	
+file:FrameCountdown.h	file	FrameCountdown.h	include/Gruntz/FrameCountdown.h	8	ours				fc405a79f71a	pending	
 function:CountDown	function	CountDown	include/Gruntz/FrameCountdown.h	0	ours			not judged: no retail address	57af8cf99985	pending	
 function:CountdownRemaining	function	CountdownRemaining	include/Gruntz/FrameCountdown.h	0	ours			not judged: no retail address	57af8cf99985	pending	
 file:FrontCandy.h	file	FrontCandy.h	include/Gruntz/FrontCandy.h	2	ours				ec94123957d2	keep	named for what it declares
@@ -3585,7 +3584,7 @@ field:CGameLevel::m_largeActiveGridCellSize	field	CGameLevel::m_largeActiveGridC
 field:CGameLevel::m_largeActiveRegionSize	field	CGameLevel::m_largeActiveRegionSize	include/Gruntz/GameLevel.h	10	ours				6da9ca428b71	pending	
 field:CGameLevel::m_levelName	field	CGameLevel::m_levelName	include/Gruntz/GameLevel.h	5	ours				6da9ca428b71	pending	
 field:CGameLevel::m_mainIndex	field	CGameLevel::m_mainIndex	include/Gruntz/GameLevel.h	15	ours				6da9ca428b71	pending	
-field:CGameLevel::m_mainPlane	field	CGameLevel::m_mainPlane	include/Gruntz/GameLevel.h	289	ours				6da9ca428b71	pending	
+field:CGameLevel::m_mainPlane	field	CGameLevel::m_mainPlane	include/Gruntz/GameLevel.h	290	ours				6da9ca428b71	pending	
 field:CGameLevel::m_maxStepX	field	CGameLevel::m_maxStepX	include/Gruntz/GameLevel.h	4	ours				6da9ca428b71	pending	
 field:CGameLevel::m_maxStepY	field	CGameLevel::m_maxStepY	include/Gruntz/GameLevel.h	5	ours				6da9ca428b71	pending	
 field:CGameLevel::m_planes	field	CGameLevel::m_planes	include/Gruntz/GameLevel.h	40	ours				6da9ca428b71	pending	
@@ -4721,8 +4720,8 @@ enumerator:COMMAND_SUBMIT_IMMEDIATE	enumerator	COMMAND_SUBMIT_IMMEDIATE	include/
 enumerator:COMMAND_SUBMIT_PENDING_SLOT	enumerator	COMMAND_SUBMIT_PENDING_SLOT	include/Gruntz/GruntzCommand.h	1	ours				46653dd2f3d5	keep	tested and set by the command manager and the network code
 enumerator:COMMAND_SUBMIT_SCHEDULED	enumerator	COMMAND_SUBMIT_SCHEDULED	include/Gruntz/GruntzCommand.h	3	ours				46653dd2f3d5	keep	tested and set by the command manager and the network code
 enumerator:GruntzCommandRecordKind::COMMAND_RECORD_INVALID	enumerator	GruntzCommandRecordKind::COMMAND_RECORD_INVALID	include/Gruntz/GruntzCommand.h	0	ours				46653dd2f3d5	keep	tested and set by the command manager and the network code
-enumerator:GruntzCommandRecordKind::COMMAND_RECORD_MULTI	enumerator	GruntzCommandRecordKind::COMMAND_RECORD_MULTI	include/Gruntz/GruntzCommand.h	2	ours				46653dd2f3d5	keep	tested and set by the command manager and the network code
-enumerator:GruntzCommandRecordKind::COMMAND_RECORD_SINGLE	enumerator	GruntzCommandRecordKind::COMMAND_RECORD_SINGLE	include/Gruntz/GruntzCommand.h	2	ours				46653dd2f3d5	keep	tested and set by the command manager and the network code
+enumerator:GruntzCommandRecordKind::COMMAND_RECORD_MULTI	enumerator	GruntzCommandRecordKind::COMMAND_RECORD_MULTI	include/Gruntz/GruntzCommand.h	3	ours				46653dd2f3d5	keep	tested and set by the command manager and the network code
+enumerator:GruntzCommandRecordKind::COMMAND_RECORD_SINGLE	enumerator	GruntzCommandRecordKind::COMMAND_RECORD_SINGLE	include/Gruntz/GruntzCommand.h	3	ours				46653dd2f3d5	keep	tested and set by the command manager and the network code
 field:CGruntzCommand::m_commandKind	field	CGruntzCommand::m_commandKind	include/Gruntz/GruntzCommand.h	17	ours				1e86b7cd4056	keep	fits every reader and writer
 field:CGruntzCommand::m_playerIndex	field	CGruntzCommand::m_playerIndex	include/Gruntz/GruntzCommand.h	17	ours				1e86b7cd4056	keep	fits every reader and writer
 field:CGruntzCommand::m_scheduleSlot	field	CGruntzCommand::m_scheduleSlot	include/Gruntz/GruntzCommand.h	18	ours				1e86b7cd4056	keep	fits every reader and writer
@@ -4735,8 +4734,8 @@ field:CGruntzSingleCommand::m_unitIndex	field	CGruntzSingleCommand::m_unitIndex	
 global:CGruntzMultiCommand::s_freeList	global	CGruntzMultiCommand::s_freeList	include/Gruntz/GruntzCommand.h	5	ours				8c54143c8cda	pending	
 global:CGruntzSingleCommand::s_freeList	global	CGruntzSingleCommand::s_freeList	include/Gruntz/GruntzCommand.h	5	ours				8c54143c8cda	pending	
 method:CGruntzCommand::Archive	method	CGruntzCommand::Archive	include/Gruntz/GruntzCommand.h	3	ours			not judged: no retail address	15aac5c7f55a	todo	renamed from CGruntzCommand::Serialize. not the original (retail's jump table (gruntz verify thunk-order)); the class of the stream is unproven, so no name can be tested
-method:CGruntzCommand::DecodePacket	method	CGruntzCommand::DecodePacket	include/Gruntz/GruntzCommand.h	1	ours			not judged: no retail address	15aac5c7f55a	rename:In	lead, not proof: DWORD In(BYTE*, DWORD) and DWORD Out(BYTE*, DWORD) fit both classes each, the only pair of opposites with one signature among 60000 pairs; NetCmdSlot.cpp calls it
-method:CGruntzCommand::EncodePacket	method	CGruntzCommand::EncodePacket	include/Gruntz/GruntzCommand.h	1	ours			not judged: no retail address	15aac5c7f55a	rename:Out	lead, as DecodePacket; NetSessionMgr.cpp calls it
+method:CGruntzCommand::DecodePacket	method	CGruntzCommand::DecodePacket	include/Gruntz/GruntzCommand.h	1	ours			not judged: no retail address	15aac5c7f55a	rename:In	virtual unsigned long In(unsigned char*, unsigned long) fits both overrides, as Out does its two: four slots; not done: GruntzCommand.h and CommandMgr.cpp are not in this lane
+method:CGruntzCommand::EncodePacket	method	CGruntzCommand::EncodePacket	include/Gruntz/GruntzCommand.h	1	ours			not judged: no retail address	15aac5c7f55a	rename:Out	virtual unsigned long Out(unsigned char*, unsigned long) fits both overrides, as In does its two: four slots; not done: GruntzCommand.h and CommandMgr.cpp are not in this lane
 method:CGruntzCommand::Free	method	CGruntzCommand::Free	include/Gruntz/GruntzCommand.h	4	ours			not judged: no retail address	15aac5c7f55a	pending	
 method:CGruntzCommand::GetType	method	CGruntzCommand::GetType	include/Gruntz/GruntzCommand.h	1	ours			not judged: no retail address	15aac5c7f55a	pending	
 method:CGruntzCommand::Init	method	CGruntzCommand::Init	include/Gruntz/GruntzCommand.h	2	ours			fits	15aac5c7f55a	pending	
@@ -4745,8 +4744,8 @@ method:CGruntzCommand::Process	method	CGruntzCommand::Process	include/Gruntz/Gru
 method:CGruntzCommand::Save	method	CGruntzCommand::Save	include/Gruntz/GruntzCommand.h	0	ours			not judged: no retail address	15aac5c7f55a	todo	not the original (retail's jump table (gruntz verify thunk-order)); the class of the stream is unproven, so no name can be tested
 method:CGruntzCommand::Term	method	CGruntzCommand::Term	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	pending	
 method:CGruntzMultiCommand::Archive	method	CGruntzMultiCommand::Archive	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	proven	jump table: the family Archive, fits its slot (was Serialize)
-method:CGruntzMultiCommand::DecodePacket	method	CGruntzMultiCommand::DecodePacket	include/Gruntz/GruntzCommand.h	0	ours			out	15aac5c7f55a	rename:In	lead, not proof: DWORD In(BYTE*, DWORD) and DWORD Out(BYTE*, DWORD) fit both classes each, the only pair of opposites with one signature among 60000 pairs; NetCmdSlot.cpp calls it
-method:CGruntzMultiCommand::EncodePacket	method	CGruntzMultiCommand::EncodePacket	include/Gruntz/GruntzCommand.h	0	ours			out	15aac5c7f55a	rename:Out	lead, as DecodePacket; NetSessionMgr.cpp calls it
+method:CGruntzMultiCommand::DecodePacket	method	CGruntzMultiCommand::DecodePacket	include/Gruntz/GruntzCommand.h	0	ours			out	15aac5c7f55a	rename:In	virtual unsigned long In(unsigned char*, unsigned long) fits both overrides, as Out does its two: four slots; not done: GruntzCommand.h and CommandMgr.cpp are not in this lane
+method:CGruntzMultiCommand::EncodePacket	method	CGruntzMultiCommand::EncodePacket	include/Gruntz/GruntzCommand.h	0	ours			out	15aac5c7f55a	rename:Out	virtual unsigned long Out(unsigned char*, unsigned long) fits both overrides, as In does its two: four slots; not done: GruntzCommand.h and CommandMgr.cpp are not in this lane
 method:CGruntzMultiCommand::Free	method	CGruntzMultiCommand::Free	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	pending	
 method:CGruntzMultiCommand::FreeAll	method	CGruntzMultiCommand::FreeAll	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	pending	
 method:CGruntzMultiCommand::GetFreeCommand	method	CGruntzMultiCommand::GetFreeCommand	include/Gruntz/GruntzCommand.h	3	ours			fits	15aac5c7f55a	proven	jump table: 2 of 2, beside `Free` and `FreeAll` (was Allocate)
@@ -4757,8 +4756,8 @@ method:CGruntzMultiCommand::Process	method	CGruntzMultiCommand::Process	include/
 method:CGruntzMultiCommand::Save	method	CGruntzMultiCommand::Save	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	todo	not the original (retail's jump table (gruntz verify thunk-order)); the class of the stream is unproven, so no name can be tested
 method:CGruntzMultiCommand::Term	method	CGruntzMultiCommand::Term	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	pending	
 method:CGruntzSingleCommand::Archive	method	CGruntzSingleCommand::Archive	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	proven	jump table: the family Archive, fits its slot (was Serialize)
-method:CGruntzSingleCommand::DecodePacket	method	CGruntzSingleCommand::DecodePacket	include/Gruntz/GruntzCommand.h	0	ours			out	15aac5c7f55a	rename:In	lead, not proof: DWORD In(BYTE*, DWORD) and DWORD Out(BYTE*, DWORD) fit both classes each, the only pair of opposites with one signature among 60000 pairs; NetCmdSlot.cpp calls it
-method:CGruntzSingleCommand::EncodePacket	method	CGruntzSingleCommand::EncodePacket	include/Gruntz/GruntzCommand.h	0	ours			out	15aac5c7f55a	rename:Out	lead, as DecodePacket; NetSessionMgr.cpp calls it
+method:CGruntzSingleCommand::DecodePacket	method	CGruntzSingleCommand::DecodePacket	include/Gruntz/GruntzCommand.h	0	ours			out	15aac5c7f55a	rename:In	virtual unsigned long In(unsigned char*, unsigned long) fits both overrides, as Out does its two: four slots; not done: GruntzCommand.h and CommandMgr.cpp are not in this lane
+method:CGruntzSingleCommand::EncodePacket	method	CGruntzSingleCommand::EncodePacket	include/Gruntz/GruntzCommand.h	0	ours			out	15aac5c7f55a	rename:Out	virtual unsigned long Out(unsigned char*, unsigned long) fits both overrides, as In does its two: four slots; not done: GruntzCommand.h and CommandMgr.cpp are not in this lane
 method:CGruntzSingleCommand::Free	method	CGruntzSingleCommand::Free	include/Gruntz/GruntzCommand.h	0	ours			fits	15aac5c7f55a	pending	
 method:CGruntzSingleCommand::FreeAll	method	CGruntzSingleCommand::FreeAll	include/Gruntz/GruntzCommand.h	1	ours			fits	15aac5c7f55a	pending	
 method:CGruntzSingleCommand::GetFreeCommand	method	CGruntzSingleCommand::GetFreeCommand	include/Gruntz/GruntzCommand.h	3	ours			fits	15aac5c7f55a	proven	jump table: 2 of 2, beside `Free` and `FreeAll` (was Allocate)
@@ -5010,11 +5009,11 @@ method:CGruntzMapMgr::ReleaseCellOccupancy	method	CGruntzMapMgr::ReleaseCellOccu
 method:CGruntzMapMgr::Term	method	CGruntzMapMgr::Term	include/Gruntz/GruntzMapMgr.h	2	ours			fits	6bcbcf7bc36a	proven	jump table: 11 of 11, the family Term (was Reset)
 method:CGruntzMapMgr::TileIdAt	method	CGruntzMapMgr::TileIdAt	include/Gruntz/GruntzMapMgr.h	4	ours			not judged: no retail address	6bcbcf7bc36a	pending	
 file:GruntzMgr.h	file	GruntzMgr.h	include/Gruntz/GruntzMgr.h	113	ours				213553d1227b	pending	
-class:CGruntzMgr	class	CGruntzMgr	include/Gruntz/GruntzMgr.h	357	rtti	RTTI class CGruntzMgr		fits	c07a61f84caf	auto:rtti	
+class:CGruntzMgr	class	CGruntzMgr	include/Gruntz/GruntzMgr.h	355	rtti	RTTI class CGruntzMgr		fits	c07a61f84caf	auto:rtti	
 field:CGruntzMgr::m_chatLog	field	CGruntzMgr::m_chatLog	include/Gruntz/GruntzMgr.h	5	ours				53f2bbf27f55	pending	
 field:CGruntzMgr::m_cheatMgr	field	CGruntzMgr::m_cheatMgr	include/Gruntz/GruntzMgr.h	5	ours				53f2bbf27f55	pending	
 field:CGruntzMgr::m_colorDepth	field	CGruntzMgr::m_colorDepth	include/Gruntz/GruntzMgr.h	14	ours				53f2bbf27f55	pending	
-field:CGruntzMgr::m_commandMgr	field	CGruntzMgr::m_commandMgr	include/Gruntz/GruntzMgr.h	7	ours				53f2bbf27f55	pending	
+field:CGruntzMgr::m_commandMgr	field	CGruntzMgr::m_commandMgr	include/Gruntz/GruntzMgr.h	8	ours				53f2bbf27f55	pending	
 field:CGruntzMgr::m_computerPlayerCount	field	CGruntzMgr::m_computerPlayerCount	include/Gruntz/GruntzMgr.h	7	ours				53f2bbf27f55	pending	
 field:CGruntzMgr::m_connSettings	field	CGruntzMgr::m_connSettings	include/Gruntz/GruntzMgr.h	11	ours				53f2bbf27f55	pending	
 field:CGruntzMgr::m_curState	field	CGruntzMgr::m_curState	include/Gruntz/GruntzMgr.h	190	ours				53f2bbf27f55	pending	
@@ -5128,7 +5127,7 @@ method:CGruntzMgr::FindPlayerByNetworkId	method	CGruntzMgr::FindPlayerByNetworkI
 method:CGruntzMgr::FindState	method	CGruntzMgr::FindState	include/Gruntz/GruntzMgr.h	3	ours			fits	ea12605d6fc3	keep	inferred: jump table: likely (was FindStateById)
 method:CGruntzMgr::FinishLevel	method	CGruntzMgr::FinishLevel	include/Gruntz/GruntzMgr.h	6	ours			out	ea12605d6fc3	pending	
 method:CGruntzMgr::GetCheatMgr	method	CGruntzMgr::GetCheatMgr	include/Gruntz/GruntzMgr.h	11	ours			fits	ea12605d6fc3	proven	jump table: with `GetMapMgr` (was CheatMgr)
-method:CGruntzMgr::GetCommandMgr	method	CGruntzMgr::GetCommandMgr	include/Gruntz/GruntzMgr.h	25	ours			not judged: no retail address	ea12605d6fc3	pending	
+method:CGruntzMgr::GetCommandMgr	method	CGruntzMgr::GetCommandMgr	include/Gruntz/GruntzMgr.h	24	ours			not judged: no retail address	ea12605d6fc3	pending	
 method:CGruntzMgr::GetCurState	method	CGruntzMgr::GetCurState	include/Gruntz/GruntzMgr.h	3	ours			fits	ea12605d6fc3	keep	inferred: jump table: with `GetPrevState` (was PickPausedThenPlayState)
 method:CGruntzMgr::GetCurrentState	method	CGruntzMgr::GetCurrentState	include/Gruntz/GruntzMgr.h	96	ours			not judged: no retail address	ea12605d6fc3	pending	
 method:CGruntzMgr::GetEasyMode	method	CGruntzMgr::GetEasyMode	include/Gruntz/GruntzMgr.h	22	ours			not judged: no retail address	ea12605d6fc3	pending	
@@ -5266,7 +5265,7 @@ file:GruntzMgrMacros.h	file	GruntzMgrMacros.h	include/Gruntz/GruntzMgrMacros.h	2
 macro:IS_STANDARD_VIDEO_MODE	macro	IS_STANDARD_VIDEO_MODE	include/Gruntz/GruntzMgrMacros.h	2	ours				f31062b43ae2	pending	
 macro:MODAL_REPORT_AT	macro	MODAL_REPORT_AT	include/Gruntz/GruntzMgrMacros.h	24	ours				f31062b43ae2	pending	
 file:GruntzPlayer.h	file	GruntzPlayer.h	include/Gruntz/GruntzPlayer.h	116	ours				c53cc28be9ae	pending	
-class:CPlayerSlot	class	CPlayerSlot	include/Gruntz/GruntzPlayer.h	106	ours			fits	e34a393d81fe	proven	jump table: constructor, destructor, GetName, Term, Init(int), Archive
+class:CPlayerSlot	class	CPlayerSlot	include/Gruntz/GruntzPlayer.h	97	ours			fits	e34a393d81fe	proven	jump table: constructor, destructor, GetName, Term, Init(int), Archive
 field:CPlayerSlot::m_active	field	CPlayerSlot::m_active	include/Gruntz/GruntzPlayer.h	31	ours				2b5dc02e564c	pending	
 field:CPlayerSlot::m_battlezAiController	field	CPlayerSlot::m_battlezAiController	include/Gruntz/GruntzPlayer.h	1	ours				2b5dc02e564c	pending	
 field:CPlayerSlot::m_color	field	CPlayerSlot::m_color	include/Gruntz/GruntzPlayer.h	24	ours				2b5dc02e564c	pending	
@@ -5308,16 +5307,16 @@ method:CPlayerSlot::HasJoinedRound	method	CPlayerSlot::HasJoinedRound	include/Gr
 method:CPlayerSlot::Init	method	CPlayerSlot::Init	include/Gruntz/GruntzPlayer.h	2	ours			fits	0d49b3f78fa2	proven	jump table: common to the managers (was SeedForSlot)
 method:CPlayerSlot::IsActive	method	CPlayerSlot::IsActive	include/Gruntz/GruntzPlayer.h	35	ours			not judged: no retail address	0d49b3f78fa2	pending	
 method:CPlayerSlot::IsEliminated	method	CPlayerSlot::IsEliminated	include/Gruntz/GruntzPlayer.h	14	ours			not judged: no retail address	0d49b3f78fa2	pending	
-method:CPlayerSlot::IsHumanControlled	method	CPlayerSlot::IsHumanControlled	include/Gruntz/GruntzPlayer.h	28	ours			not judged: no retail address	0d49b3f78fa2	pending	
+method:CPlayerSlot::IsHumanControlled	method	CPlayerSlot::IsHumanControlled	include/Gruntz/GruntzPlayer.h	29	ours			not judged: no retail address	0d49b3f78fa2	pending	
 method:CPlayerSlot::Reset	method	CPlayerSlot::Reset	include/Gruntz/GruntzPlayer.h	2	ours			out	0d49b3f78fa2	pending	
 method:CPlayerSlot::SetEliminated	method	CPlayerSlot::SetEliminated	include/Gruntz/GruntzPlayer.h	6	ours			not judged: no retail address	0d49b3f78fa2	pending	
 method:CPlayerSlot::SetHumanControlled	method	CPlayerSlot::SetHumanControlled	include/Gruntz/GruntzPlayer.h	8	ours			not judged: no retail address	0d49b3f78fa2	pending	
 method:CPlayerSlot::SetWarlordObjectId	method	CPlayerSlot::SetWarlordObjectId	include/Gruntz/GruntzPlayer.h	1	ours			not judged: no retail address	0d49b3f78fa2	pending	
 method:CPlayerSlot::Term	method	CPlayerSlot::Term	include/Gruntz/GruntzPlayer.h	1	ours			fits	0d49b3f78fa2	proven	jump table: common to the managers (was Clear)
 method:PlayerLatency::Clear	method	PlayerLatency::Clear	include/Gruntz/GruntzPlayer.h	7	ours			not judged: no retail address	0d49b3f78fa2	pending	
-struct:PlayerLatency	struct	PlayerLatency	include/Gruntz/GruntzPlayer.h	2	ours			out	7b87be5504af	pending	
+struct:PlayerLatency	struct	PlayerLatency	include/Gruntz/GruntzPlayer.h	1	ours			out	7b87be5504af	pending	
 file:GruntzStatusBar.h	file	GruntzStatusBar.h	include/Gruntz/GruntzStatusBar.h	17	ours				5d96047f5903	keep	inferred: named after its class, which the jump table names (was StatusBarMgr.h)
-class:CGruntzStatusBar	class	CGruntzStatusBar	include/Gruntz/GruntzStatusBar.h	143	ours			fits	e125f2d8e19f	proven	jump table: destructor, Init(CWap*), Term, Update, Draw, Archive, Save, Load and the parameter of 11 Init functions
+class:CGruntzStatusBar	class	CGruntzStatusBar	include/Gruntz/GruntzStatusBar.h	142	ours			fits	e125f2d8e19f	proven	jump table: destructor, Init(CWap*), Term, Update, Draw, Archive, Save, Load and the parameter of 11 Init functions
 enum:GruntOvenSlotState	enum	GruntOvenSlotState	include/Gruntz/GruntzStatusBar.h	1	ours				ed3e13c08741	pending	
 enumerator:GRUNT_WELL_EMPTY	enumerator	GRUNT_WELL_EMPTY	include/Gruntz/GruntzStatusBar.h	6	ours				ed7901728a68	pending	
 enumerator:GRUNT_WELL_FULL	enumerator	GRUNT_WELL_FULL	include/Gruntz/GruntzStatusBar.h	3	ours				ed7901728a68	pending	
@@ -5983,7 +5982,7 @@ file:MapLogic.h	file	MapLogic.h	include/Gruntz/MapLogic.h	2	ours				b188ec042a65
 function:SerializeScrollState	function	SerializeScrollState	include/Gruntz/MapLogic.h	1	ours			out	f0f1b15d51a3	pending	
 file:MapMgr.h	file	MapMgr.h	include/Gruntz/MapMgr.h	129	ours				58903e1dde78	pending	
 class:CClosedList	class	CClosedList	include/Gruntz/MapMgr.h	7	ours			fits	5d36dd38a0ea	proven	jump table: constructor, destructor, Init(unsigned long), Term
-class:CMapMgr	class	CMapMgr	include/Gruntz/MapMgr.h	79	rtti	RTTI class CMapMgr		fits	0aaa8456a619	auto:rtti	
+class:CMapMgr	class	CMapMgr	include/Gruntz/MapMgr.h	78	rtti	RTTI class CMapMgr		fits	0aaa8456a619	auto:rtti	
 class:CPathList	class	CPathList	include/Gruntz/MapMgr.h	7	ours			fits	5d36dd38a0ea	proven	jump table: constructor, destructor, Init(unsigned long), Term
 field:CClosedList::m_count	field	CClosedList::m_count	include/Gruntz/MapMgr.h	6	ours				d383477f2c74	pending	
 field:CClosedList::m_freeList	field	CClosedList::m_freeList	include/Gruntz/MapMgr.h	10	ours				d383477f2c74	pending	
@@ -6440,197 +6439,193 @@ method:CMovingLogic::Move	method	CMovingLogic::Move	include/Gruntz/MovingLogic.h
 file:MovingLogicSerial.h	file	MovingLogicSerial.h	include/Gruntz/MovingLogicSerial.h	5	ours				f873c0ce0f46	pending	
 function:ReadCurve	function	ReadCurve	include/Gruntz/MovingLogicSerial.h	1	ours			not judged: library object	12fb54f57290	pending	
 function:WriteCurve	function	WriteCurve	include/Gruntz/MovingLogicSerial.h	1	ours			not judged: library object	12fb54f57290	pending	
-file:Multi.h	file	Multi.h	include/Gruntz/Multi.h	15	ours				bece5ab64d33	pending	
-class:CMulti	class	CMulti	include/Gruntz/Multi.h	179	rtti	RTTI class CMulti		fits	3855338fdccc	auto:rtti	
-field:CMulti::m_accumTime	field	CMulti::m_accumTime	include/Gruntz/Multi.h	9	ours				3f8ea474b3a3	pending	
-field:CMulti::m_allPlayersReady	field	CMulti::m_allPlayersReady	include/Gruntz/Multi.h	13	ours				3f8ea474b3a3	pending	
-field:CMulti::m_autoCommandDelay	field	CMulti::m_autoCommandDelay	include/Gruntz/Multi.h	9	ours				3f8ea474b3a3	rename:m_dynCmdDelay	registry value _DynCmdDelay; see proposals
-field:CMulti::m_builtInLevelName	field	CMulti::m_builtInLevelName	include/Gruntz/Multi.h	6	ours				3f8ea474b3a3	pending	
-field:CMulti::m_colorSelectionRejected	field	CMulti::m_colorSelectionRejected	include/Gruntz/Multi.h	4	ours				3f8ea474b3a3	pending	
-field:CMulti::m_commandDelay	field	CMulti::m_commandDelay	include/Gruntz/Multi.h	26	ours				3f8ea474b3a3	rename:m_cmdDelay	registry value _CmdDelay, session parameter CMDDELAY, and GetCmdDelay fits retail's jump table; see proposals
-field:CMulti::m_customLevelName	field	CMulti::m_customLevelName	include/Gruntz/Multi.h	6	ours				3f8ea474b3a3	pending	
-field:CMulti::m_customLevelVerificationPending	field	CMulti::m_customLevelVerificationPending	include/Gruntz/Multi.h	10	ours				3f8ea474b3a3	pending	
-field:CMulti::m_frameDeltaMs	field	CMulti::m_frameDeltaMs	include/Gruntz/Multi.h	8	ours				3f8ea474b3a3	pending	
-field:CMulti::m_gameClosed	field	CMulti::m_gameClosed	include/Gruntz/Multi.h	6	ours				3f8ea474b3a3	pending	
-field:CMulti::m_gameConfigUpdated	field	CMulti::m_gameConfigUpdated	include/Gruntz/Multi.h	7	ours				3f8ea474b3a3	pending	
-field:CMulti::m_gameFull	field	CMulti::m_gameFull	include/Gruntz/Multi.h	4	ours				3f8ea474b3a3	pending	
-field:CMulti::m_gameName	field	CMulti::m_gameName	include/Gruntz/Multi.h	3	ours				3f8ea474b3a3	pending	
-field:CMulti::m_gameStarted	field	CMulti::m_gameStarted	include/Gruntz/Multi.h	22	ours				3f8ea474b3a3	pending	
-field:CMulti::m_isHost	field	CMulti::m_isHost	include/Gruntz/Multi.h	62	ours				3f8ea474b3a3	pending	
-field:CMulti::m_lastFrameSyncTime	field	CMulti::m_lastFrameSyncTime	include/Gruntz/Multi.h	6	ours				3f8ea474b3a3	pending	
-field:CMulti::m_lastFrameTimeMs	field	CMulti::m_lastFrameTimeMs	include/Gruntz/Multi.h	5	ours				3f8ea474b3a3	pending	
-field:CMulti::m_lastSenderId	field	CMulti::m_lastSenderId	include/Gruntz/Multi.h	2	ours				3f8ea474b3a3	rename:m_waitDialogReply	it holds the value of NETMSG_WAIT_DIALOG_REPLY, a button id the dialogs end with, never a sender; see proposals
-field:CMulti::m_levelChecksumReceived	field	CMulti::m_levelChecksumReceived	include/Gruntz/Multi.h	3	ours				3f8ea474b3a3	pending	
-field:CMulti::m_levelChecksums	field	CMulti::m_levelChecksums	include/Gruntz/Multi.h	3	ours				3f8ea474b3a3	pending	
-field:CMulti::m_levelChecksumsMatch	field	CMulti::m_levelChecksumsMatch	include/Gruntz/Multi.h	8	ours				3f8ea474b3a3	pending	
-field:CMulti::m_levelVerificationComplete	field	CMulti::m_levelVerificationComplete	include/Gruntz/Multi.h	8	ours				3f8ea474b3a3	pending	
-field:CMulti::m_lobbyLaunch	field	CMulti::m_lobbyLaunch	include/Gruntz/Multi.h	3	ours				3f8ea474b3a3	pending	
-field:CMulti::m_localPlayer	field	CMulti::m_localPlayer	include/Gruntz/Multi.h	13	ours				3f8ea474b3a3	pending	
-field:CMulti::m_localPlayerId	field	CMulti::m_localPlayerId	include/Gruntz/Multi.h	28	ours				3f8ea474b3a3	pending	
-field:CMulti::m_netMgr	field	CMulti::m_netMgr	include/Gruntz/Multi.h	15	ours				3f8ea474b3a3	pending	
-field:CMulti::m_outOfSync	field	CMulti::m_outOfSync	include/Gruntz/Multi.h	6	ours				3f8ea474b3a3	pending	
-field:CMulti::m_p5c4	field	CMulti::m_p5c4	include/Gruntz/Multi.h	0	ours				3f8ea474b3a3	pending	
-field:CMulti::m_pad618	field	CMulti::m_pad618	include/Gruntz/Multi.h	0	ours		address-name		fed3767a4a75	pending	
-field:CMulti::m_playerLatencyMs	field	CMulti::m_playerLatencyMs	include/Gruntz/Multi.h	3	ours				3f8ea474b3a3	pending	
-field:CMulti::m_playerName	field	CMulti::m_playerName	include/Gruntz/Multi.h	2	ours				3f8ea474b3a3	pending	
-field:CMulti::m_pollAbort	field	CMulti::m_pollAbort	include/Gruntz/Multi.h	7	ours				3f8ea474b3a3	pending	
-field:CMulti::m_processedCommandTick	field	CMulti::m_processedCommandTick	include/Gruntz/Multi.h	7	ours				3f8ea474b3a3	pending	
-field:CMulti::m_providerConfigPrefix	field	CMulti::m_providerConfigPrefix	include/Gruntz/Multi.h	15	ours				3f8ea474b3a3	pending	
-field:CMulti::m_readyPlayerIds	field	CMulti::m_readyPlayerIds	include/Gruntz/Multi.h	7	ours				3f8ea474b3a3	pending	
-field:CMulti::m_removedByHost	field	CMulti::m_removedByHost	include/Gruntz/Multi.h	5	ours				3f8ea474b3a3	pending	
-field:CMulti::m_resendInterval	field	CMulti::m_resendInterval	include/Gruntz/Multi.h	21	ours				3f8ea474b3a3	rename:m_resendDelay	"Using CmdDelay of %d and ResendDelay of %d.", and GetResendDelay fits retail's jump table; see proposals
-field:CMulti::m_reserved5d0	field	CMulti::m_reserved5d0	include/Gruntz/Multi.h	2	ours		address-name		fed3767a4a75	pending	
-field:CMulti::m_reserved5e8	field	CMulti::m_reserved5e8	include/Gruntz/Multi.h	3	ours		address-name		fed3767a4a75	pending	
-field:CMulti::m_reserved5ec	field	CMulti::m_reserved5ec	include/Gruntz/Multi.h	3	ours		address-name		fed3767a4a75	pending	
-field:CMulti::m_roundComplete	field	CMulti::m_roundComplete	include/Gruntz/Multi.h	4	ours				3f8ea474b3a3	pending	
-field:CMulti::m_savedEffectsEnabled	field	CMulti::m_savedEffectsEnabled	include/Gruntz/Multi.h	3	ours				3f8ea474b3a3	pending	
-field:CMulti::m_sendCountdownMs	field	CMulti::m_sendCountdownMs	include/Gruntz/Multi.h	11	ours				3f8ea474b3a3	pending	
-field:CMulti::m_session	field	CMulti::m_session	include/Gruntz/Multi.h	23	ours				3f8ea474b3a3	pending	
-field:CMulti::m_sessionTerminated	field	CMulti::m_sessionTerminated	include/Gruntz/Multi.h	5	ours				3f8ea474b3a3	pending	
-field:CMulti::m_syncGate	field	CMulti::m_syncGate	include/Gruntz/Multi.h	3	ours				3f8ea474b3a3	pending	
-field:CMulti::m_usesCustomLevel	field	CMulti::m_usesCustomLevel	include/Gruntz/Multi.h	12	ours				3f8ea474b3a3	pending	
-field:CMulti::m_versionMismatch	field	CMulti::m_versionMismatch	include/Gruntz/Multi.h	4	ours				3f8ea474b3a3	pending	
-field:CMulti::m_waitDialogReplyReceived	field	CMulti::m_waitDialogReplyReceived	include/Gruntz/Multi.h	7	ours				3f8ea474b3a3	pending	
-field:CMulti::m_waitingForPlayers	field	CMulti::m_waitingForPlayers	include/Gruntz/Multi.h	8	ours				3f8ea474b3a3	pending	
-function:FillSessionList	function	FillSessionList	include/Gruntz/Multi.h	1	ours			out	e57b8fcb9ef2	pending	
-function:MultiJoinHandler	function	MultiJoinHandler	include/Gruntz/Multi.h	0	ours			not judged: no retail address	e57b8fcb9ef2	pending	
+file:Multi.h	file	Multi.h	include/Gruntz/Multi.h	15	ours				bece5ab64d33	keep	the class is CMulti (RTTI)
+class:CMulti	class	CMulti	include/Gruntz/Multi.h	172	rtti	RTTI class CMulti		fits	3855338fdccc	auto:rtti	
+enumerator:IDC_NET_GAME_NAME	enumerator	IDC_NET_GAME_NAME	include/Gruntz/Multi.h	3	ours				79915c20b30e	pending	
+enumerator:IDC_NET_LIST	enumerator	IDC_NET_LIST	include/Gruntz/Multi.h	5	ours				79915c20b30e	pending	
+enumerator:IDC_NET_PLAYER_NAME	enumerator	IDC_NET_PLAYER_NAME	include/Gruntz/Multi.h	3	ours				79915c20b30e	pending	
+enumerator:IDS_CANT_GET_GAME_SETTINGS	enumerator	IDS_CANT_GET_GAME_SETTINGS	include/Gruntz/Multi.h	1	ours				79915c20b30e	pending	
+enumerator:MULTI_DEAD_PLAYER_MS	enumerator	MULTI_DEAD_PLAYER_MS	include/Gruntz/Multi.h	1	ours				79915c20b30e	pending	
+enumerator:MULTI_FRAME_MS	enumerator	MULTI_FRAME_MS	include/Gruntz/Multi.h	4	ours				79915c20b30e	pending	
+enumerator:MULTI_JOIN_TIMER	enumerator	MULTI_JOIN_TIMER	include/Gruntz/Multi.h	6	ours				79915c20b30e	pending	
+enumerator:MULTI_LATE_PLAYER_MS	enumerator	MULTI_LATE_PLAYER_MS	include/Gruntz/Multi.h	1	ours				79915c20b30e	pending	
+enumerator:MULTI_POLL_SLEEP_MS	enumerator	MULTI_POLL_SLEEP_MS	include/Gruntz/Multi.h	3	ours				79915c20b30e	pending	
+enumerator:MULTI_RESEND_MS	enumerator	MULTI_RESEND_MS	include/Gruntz/Multi.h	4	ours				79915c20b30e	pending	
+enumerator:MULTI_SETTINGS_TIMEOUT_MS	enumerator	MULTI_SETTINGS_TIMEOUT_MS	include/Gruntz/Multi.h	1	ours				79915c20b30e	pending	
+enumerator:MULTI_START_TIMEOUT_MS	enumerator	MULTI_START_TIMEOUT_MS	include/Gruntz/Multi.h	2	ours				79915c20b30e	pending	
+enumerator:MULTI_VERIFY_TIMEOUT_MS	enumerator	MULTI_VERIFY_TIMEOUT_MS	include/Gruntz/Multi.h	2	ours				79915c20b30e	pending	
+enumerator:NET_PLAYER_ID_NONE	enumerator	NET_PLAYER_ID_NONE	include/Gruntz/Multi.h	2	ours				79915c20b30e	pending	renamed from enumerator:NET_PLAYER_ID_NONE@Multi.cpp. reopened (was keep; changed: owner) ours; the value means this at every site
+enumerator:NET_PREFERRED_PLAYER_INDEX_ANY	enumerator	NET_PREFERRED_PLAYER_INDEX_ANY	include/Gruntz/Multi.h	2	ours				79915c20b30e	pending	renamed from enumerator:NET_PREFERRED_PLAYER_INDEX_ANY@Multi.cpp. reopened (was keep; changed: owner) ours; the value means this at every site
+enumerator:NET_SERVICE_NONE	enumerator	NET_SERVICE_NONE	include/Gruntz/Multi.h	4	ours				79915c20b30e	pending	renamed from enumerator:NET_SERVICE_NONE@Multi.cpp. reopened (was keep; changed: owner) ours; the value means this at every site
+field:CMulti::m_accumTime	field	CMulti::m_accumTime	include/Gruntz/Multi.h	7	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_allPlayersReady	field	CMulti::m_allPlayersReady	include/Gruntz/Multi.h	13	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_builtInLevelName	field	CMulti::m_builtInLevelName	include/Gruntz/Multi.h	6	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_cmdDelay	field	CMulti::m_cmdDelay	include/Gruntz/Multi.h	26	ours				3f8ea474b3a3	keep	renamed from CMulti::m_commandDelay. done; named after GetCmdDelay and _CmdDelay
+field:CMulti::m_colorSelectionRejected	field	CMulti::m_colorSelectionRejected	include/Gruntz/Multi.h	4	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_customLevelName	field	CMulti::m_customLevelName	include/Gruntz/Multi.h	6	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_customLevelVerificationPending	field	CMulti::m_customLevelVerificationPending	include/Gruntz/Multi.h	10	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_dynCmdDelay	field	CMulti::m_dynCmdDelay	include/Gruntz/Multi.h	9	ours				3f8ea474b3a3	keep	renamed from CMulti::m_autoCommandDelay. done; named after the registry value _DynCmdDelay
+field:CMulti::m_frameDeltaMs	field	CMulti::m_frameDeltaMs	include/Gruntz/Multi.h	6	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_frameSkipEnabled	field	CMulti::m_frameSkipEnabled	include/Gruntz/Multi.h	3	ours				3f8ea474b3a3	keep	renamed from CMulti::m_syncGate. done; lets FrameSyncWait skip every other frame; never set
+field:CMulti::m_gameClosed	field	CMulti::m_gameClosed	include/Gruntz/Multi.h	6	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_gameFull	field	CMulti::m_gameFull	include/Gruntz/Multi.h	4	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_gameSettingsUpdated	field	CMulti::m_gameSettingsUpdated	include/Gruntz/Multi.h	7	ours				3f8ea474b3a3	keep	renamed from CMulti::m_gameConfigUpdated. done; the text "Can't get game settings" and SendGameSettings
+field:CMulti::m_gameStarted	field	CMulti::m_gameStarted	include/Gruntz/Multi.h	22	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_isHost	field	CMulti::m_isHost	include/Gruntz/Multi.h	62	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_lastFrameSyncTime	field	CMulti::m_lastFrameSyncTime	include/Gruntz/Multi.h	4	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_lastFrameTimeMs	field	CMulti::m_lastFrameTimeMs	include/Gruntz/Multi.h	4	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_levelChecksumReceived	field	CMulti::m_levelChecksumReceived	include/Gruntz/Multi.h	3	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_levelChecksums	field	CMulti::m_levelChecksums	include/Gruntz/Multi.h	3	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_levelChecksumsMatch	field	CMulti::m_levelChecksumsMatch	include/Gruntz/Multi.h	8	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_levelVerificationComplete	field	CMulti::m_levelVerificationComplete	include/Gruntz/Multi.h	8	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_lobbyLaunch	field	CMulti::m_lobbyLaunch	include/Gruntz/Multi.h	3	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_localPlayer	field	CMulti::m_localPlayer	include/Gruntz/Multi.h	39	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_localPlayerId	field	CMulti::m_localPlayerId	include/Gruntz/Multi.h	28	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_netMgr	field	CMulti::m_netMgr	include/Gruntz/Multi.h	51	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_outOfSync	field	CMulti::m_outOfSync	include/Gruntz/Multi.h	6	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_pad618	field	CMulti::m_pad618	include/Gruntz/Multi.h	0	ours		address-name		fed3767a4a75	keep	nothing reads or writes it; only the allocation shows its size
+field:CMulti::m_playerLatencyMs	field	CMulti::m_playerLatencyMs	include/Gruntz/Multi.h	3	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_playerName	field	CMulti::m_playerName	include/Gruntz/Multi.h	2	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_pollAbort	field	CMulti::m_pollAbort	include/Gruntz/Multi.h	7	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_processedCommandTick	field	CMulti::m_processedCommandTick	include/Gruntz/Multi.h	7	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_providerConfigPrefix	field	CMulti::m_providerConfigPrefix	include/Gruntz/Multi.h	15	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_readyPlayerIds	field	CMulti::m_readyPlayerIds	include/Gruntz/Multi.h	8	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_removedByHost	field	CMulti::m_removedByHost	include/Gruntz/Multi.h	5	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_resendDelay	field	CMulti::m_resendDelay	include/Gruntz/Multi.h	21	ours				3f8ea474b3a3	keep	renamed from CMulti::m_resendInterval. done; named after GetResendDelay and the text "ResendDelay of %d"
+field:CMulti::m_reserved5c8	field	CMulti::m_reserved5c8	include/Gruntz/Multi.h	0	ours		address-name		fed3767a4a75	pending	renamed from CMulti::m_p5c4. reopened (was rename:m_reserved5c8; changed: flags) done; one word at 0x5c8, nothing uses it
+field:CMulti::m_reserved5d0	field	CMulti::m_reserved5d0	include/Gruntz/Multi.h	2	ours		address-name		fed3767a4a75	keep	ours; says what its readers and writers use it for
+field:CMulti::m_reserved5e8	field	CMulti::m_reserved5e8	include/Gruntz/Multi.h	1	ours		address-name		fed3767a4a75	keep	ours; says what its readers and writers use it for
+field:CMulti::m_reserved5ec	field	CMulti::m_reserved5ec	include/Gruntz/Multi.h	1	ours		address-name		fed3767a4a75	keep	ours; says what its readers and writers use it for
+field:CMulti::m_roundComplete	field	CMulti::m_roundComplete	include/Gruntz/Multi.h	4	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_savedEffectsEnabled	field	CMulti::m_savedEffectsEnabled	include/Gruntz/Multi.h	3	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_sendCountdownMs	field	CMulti::m_sendCountdownMs	include/Gruntz/Multi.h	8	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_session	field	CMulti::m_session	include/Gruntz/Multi.h	32	ours				3f8ea474b3a3	keep	the CMultiMgr; m_multiMgr would read better, but GruntzMgr.cpp of another lane reads it; see the proposals
+field:CMulti::m_sessionName	field	CMulti::m_sessionName	include/Gruntz/Multi.h	3	ours				3f8ea474b3a3	keep	renamed from CMulti::m_gameName. done; GetSessionName and SetSessionName, both proven, read and write it
+field:CMulti::m_sessionTerminated	field	CMulti::m_sessionTerminated	include/Gruntz/Multi.h	5	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_usesCustomLevel	field	CMulti::m_usesCustomLevel	include/Gruntz/Multi.h	12	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_versionMismatch	field	CMulti::m_versionMismatch	include/Gruntz/Multi.h	4	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_waitDialogReply	field	CMulti::m_waitDialogReply	include/Gruntz/Multi.h	2	ours				3f8ea474b3a3	keep	renamed from CMulti::m_lastSenderId. done; the value of NETMSG_WAIT_DIALOG_REPLY
+field:CMulti::m_waitDialogReplyReceived	field	CMulti::m_waitDialogReplyReceived	include/Gruntz/Multi.h	7	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+field:CMulti::m_waitingForPlayers	field	CMulti::m_waitingForPlayers	include/Gruntz/Multi.h	8	ours				3f8ea474b3a3	keep	ours; says what its readers and writers use it for
+function:FillSessionList	function	FillSessionList	include/Gruntz/Multi.h	1	ours			out	e57b8fcb9ef2	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
 function:Multi_JoinDlg	function	Multi_JoinDlg	include/Gruntz/Multi.h	1	ours			fits	e57b8fcb9ef2	proven	jump table: named after the dialog resource, 12 of 12 (was MultiJoinDlgProc)
 function:Multi_ServiceDlg	function	Multi_ServiceDlg	include/Gruntz/Multi.h	2	ours			fits	e57b8fcb9ef2	proven	jump table: named after the dialog resource, 12 of 12 (was NetSetupDlgProc)
 function:Multi_UpdateSelection	function	Multi_UpdateSelection	include/Gruntz/Multi.h	1	ours			fits	e57b8fcb9ef2	keep	inferred: jump table: the prefix of its neighbours (was RefreshSessionSelection)
-global:g_ackThrottleDeadline	global	g_ackThrottleDeadline	include/Gruntz/Multi.h	2	ours				f791362420d2	pending	
-global:g_battlezTurnPlayerIndex	global	g_battlezTurnPlayerIndex	include/Gruntz/Multi.h	5	ours				f791362420d2	pending	
-global:g_connectRptMgr	global	g_connectRptMgr	include/Gruntz/Multi.h	10	ours				f791362420d2	pending	
-global:g_gameKey	global	g_gameKey	include/Gruntz/Multi.h	1	ours				f791362420d2	pending	
-global:g_hostServicesMode	global	g_hostServicesMode	include/Gruntz/Multi.h	5	ours				f791362420d2	pending	
-global:g_multiState	global	g_multiState	include/Gruntz/Multi.h	104	ours				f791362420d2	rename:g_multi	see the row of 0x0024bd5c and the proposals
-global:g_netMessageEditHwnd	global	g_netMessageEditHwnd	include/Gruntz/Multi.h	16	ours				f791362420d2	pending	
-global:g_netMgr	global	g_netMgr	include/Gruntz/Multi.h	13	ours				f791362420d2	pending	
-global:g_serviceId	global	g_serviceId	include/Gruntz/Multi.h	7	ours				f791362420d2	pending	
-global:g_sessionListHwnd	global	g_sessionListHwnd	include/Gruntz/Multi.h	7	ours				f791362420d2	pending	
-global:g_sessionName	global	g_sessionName	include/Gruntz/Multi.h	3	ours				f791362420d2	pending	
-method:CMulti::AdvanceGameFrame	method	CMulti::AdvanceGameFrame	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	pending	
-method:CMulti::AnnounceOptionsClosed	method	CMulti::AnnounceOptionsClosed	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	pending	
-method:CMulti::AppendEditLine	method	CMulti::AppendEditLine	include/Gruntz/Multi.h	3	ours			out	58c2787434ec	pending	
-method:CMulti::ApplyCmdDelayDefaults	method	CMulti::ApplyCmdDelayDefaults	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
-method:CMulti::ApplyGameConfig	method	CMulti::ApplyGameConfig	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
-method:CMulti::ApplyPlayerDrop	method	CMulti::ApplyPlayerDrop	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	pending	
-method:CMulti::ApplyPlayerTable	method	CMulti::ApplyPlayerTable	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
-method:CMulti::ApplyPlayerUpdate	method	CMulti::ApplyPlayerUpdate	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
-method:CMulti::AutoTuneCmdDelay	method	CMulti::AutoTuneCmdDelay	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
-method:CMulti::BroadcastPacket	method	CMulti::BroadcastPacket	include/Gruntz/Multi.h	5	ours			out	58c2787434ec	pending	
-method:CMulti::BroadcastPlayerIdMessage	method	CMulti::BroadcastPlayerIdMessage	include/Gruntz/Multi.h	17	ours			out	58c2787434ec	pending	
-method:CMulti::BroadcastPlayerTable	method	CMulti::BroadcastPlayerTable	include/Gruntz/Multi.h	8	ours			out	58c2787434ec	pending	
-method:CMulti::BroadcastPlayerUpdate	method	CMulti::BroadcastPlayerUpdate	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	pending	
-method:CMulti::BroadcastValueMessage	method	CMulti::BroadcastValueMessage	include/Gruntz/Multi.h	18	ours			out	58c2787434ec	pending	
-method:CMulti::BroadcastValuePacket	method	CMulti::BroadcastValuePacket	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	pending	
-method:CMulti::Close	method	CMulti::Close	include/Gruntz/Multi.h	0	ours			out	58c2787434ec	pending	
-method:CMulti::CreateHostPlayer	method	CMulti::CreateHostPlayer	include/Gruntz/Multi.h	0	ours			out	58c2787434ec	pending	
-method:CMulti::CreateHostSessionAndPlayer	method	CMulti::CreateHostSessionAndPlayer	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
-method:CMulti::CreateLocalPlayer	method	CMulti::CreateLocalPlayer	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
-method:CMulti::CreateSession	method	CMulti::CreateSession	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
-method:CMulti::DeactivatePlayer	method	CMulti::DeactivatePlayer	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
-method:CMulti::DetectConnectionConfig	method	CMulti::DetectConnectionConfig	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
+global:g_battlezTurnPlayerIndex	global	g_battlezTurnPlayerIndex	include/Gruntz/Multi.h	5	ours				f791362420d2	keep	ours; fits its users; the .bss order does not contradict it
+global:g_dropPlayerName	global	g_dropPlayerName	include/Gruntz/Multi.h	3	ours				f791362420d2	keep	renamed from g_sessionName. done; holds the name of the player to drop, never a session; fits
+global:g_hostServicesMode	global	g_hostServicesMode	include/Gruntz/Multi.h	5	ours				f791362420d2	keep	ours; fits its users; the .bss order does not contradict it
+global:g_netMessageEditHwnd	global	g_netMessageEditHwnd	include/Gruntz/Multi.h	16	ours				f791362420d2	keep	ours; fits its users; the .bss order does not contradict it
+method:CMulti::AdvanceGameFrame	method	CMulti::AdvanceGameFrame	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
+method:CMulti::AnnounceOptionsClosed	method	CMulti::AnnounceOptionsClosed	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
+method:CMulti::AppendEditLine	method	CMulti::AppendEditLine	include/Gruntz/Multi.h	3	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
+method:CMulti::ApplyGameSettings	method	CMulti::ApplyGameSettings	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	renamed from CMulti::ApplyGameConfig. done; ours; the same words
+method:CMulti::ApplyPlayerTable	method	CMulti::ApplyPlayerTable	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
+method:CMulti::ApplyPlayerUpdate	method	CMulti::ApplyPlayerUpdate	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
+method:CMulti::ArePlayersReady	method	CMulti::ArePlayersReady	include/Gruntz/Multi.h	0	ours			out	58c2787434ec	keep	renamed from CMulti::PollSessionGated. done; ours; the parameters are a session and a player, and the answer is m_allPlayersReady
+method:CMulti::AutoTuneCmdDelay	method	CMulti::AutoTuneCmdDelay	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
+method:CMulti::Close	method	CMulti::Close	include/Gruntz/Multi.h	0	ours			out	58c2787434ec	keep	an empty body nobody calls; nothing names it
+method:CMulti::CreateHostPlayer	method	CMulti::CreateHostPlayer	include/Gruntz/Multi.h	0	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
+method:CMulti::CreateMultiMgr	method	CMulti::CreateMultiMgr	include/Gruntz/Multi.h	1	ours			fits	58c2787434ec	pending	
+method:CMulti::CreateSession	method	CMulti::CreateSession	include/Gruntz/Multi.h	1	ours			fits	58c2787434ec	rename:CreateMultiMgr	done; fits its slot in the jump table as a private member; creates the CMultiMgr
+method:CMulti::DeactivatePlayer	method	CMulti::DeactivatePlayer	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
+method:CMulti::DisplayDirectPlayError	method	CMulti::DisplayDirectPlayError	include/Gruntz/Multi.h	8	ours			fits	58c2787434ec	keep	renamed from CMulti::ReportNetError. done; fits its slot in the jump table; inferred: shows the DirectPlay error through DisplayError
+method:CMulti::DisplayError	method	CMulti::DisplayError	include/Gruntz/Multi.h	19	ours			fits	58c2787434ec	pending	
+method:CMulti::DoDialog	method	CMulti::DoDialog	include/Gruntz/Multi.h	7	ours			fits	58c2787434ec	keep	renamed from CMulti::RunErrorDialog. done; fits its slot in the jump table; passes to the proven CGruntzMgr::DoDialog
 method:CMulti::DoDropPlayer	method	CMulti::DoDropPlayer	include/Gruntz/Multi.h	2	ours			fits	58c2787434ec	keep	inferred: jump table: it calls `DoDropPlayerDialog`; the first of 600,000 generated names (was CheckDropTimeout)
 method:CMulti::DoDropPlayerDialog	method	CMulti::DoDropPlayerDialog	include/Gruntz/Multi.h	1	ours			fits	58c2787434ec	proven	jump table: the `Do` dialogs (was ShowDropPlayerDialog)
+method:CMulti::DoOptionzDialog	method	CMulti::DoOptionzDialog	include/Gruntz/Multi.h	1	ours			fits	58c2787434ec	keep	renamed from CMulti::ShowMultiplayerOptionsDialog. done; fits its slot in the jump table; runs MULTI_OPTIONZ, as DoPauseDialog runs MULTI_PAUSE
 method:CMulti::DoOutOfSyncDialog	method	CMulti::DoOutOfSyncDialog	include/Gruntz/Multi.h	3	ours			fits	58c2787434ec	proven	jump table: the `Do` dialogs (was OnOutOfSync)
 method:CMulti::DoPauseDialog	method	CMulti::DoPauseDialog	include/Gruntz/Multi.h	2	ours			fits	58c2787434ec	proven	jump table: the `Do` dialogs (was ShowMultiplayerPauseDialog)
 method:CMulti::DrawGameFrame	method	CMulti::DrawGameFrame	include/Gruntz/Multi.h	3	ours			fits	58c2787434ec	keep	inferred: jump table: likely (was RenderGameFrame)
-method:CMulti::DropLobbyPlayer	method	CMulti::DropLobbyPlayer	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	pending	
-method:CMulti::ExchangeLevelChecksums	method	CMulti::ExchangeLevelChecksums	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	pending	
-method:CMulti::FrameSyncWait	method	CMulti::FrameSyncWait	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
+method:CMulti::DropLobbyPlayer	method	CMulti::DropLobbyPlayer	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
+method:CMulti::ExchangeLevelChecksums	method	CMulti::ExchangeLevelChecksums	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
+method:CMulti::FrameSyncWait	method	CMulti::FrameSyncWait	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
 method:CMulti::GetCmdDelay	method	CMulti::GetCmdDelay	include/Gruntz/Multi.h	1	ours			fits	58c2787434ec	proven	jump table: with `GetResendDelay` (was GetCommandDelay)
 method:CMulti::GetCustomLevelName	method	CMulti::GetCustomLevelName	include/Gruntz/Multi.h	5	ours			fits	58c2787434ec	keep	inferred: jump table: `Get` as in `GetSessionName` (was CustomLevelName)
 method:CMulti::GetGameFrameNumber	method	CMulti::GetGameFrameNumber	include/Gruntz/Multi.h	0	ours			fits	58c2787434ec	proven	jump table: 2 of 2 (`CPlay` too), best of 370,000 (was GetNetworkCommandTick)
 method:CMulti::GetLevelName	method	CMulti::GetLevelName	include/Gruntz/Multi.h	6	ours			fits	58c2787434ec	proven	jump table: with `GetCustomLevelName` (was BuiltInLevelName)
-method:CMulti::GetMaxAckLatency	method	CMulti::GetMaxAckLatency	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	pending	
+method:CMulti::GetMaxAckLatency	method	CMulti::GetMaxAckLatency	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
 method:CMulti::GetPlayerName	method	CMulti::GetPlayerName	include/Gruntz/Multi.h	9	ours			fits	58c2787434ec	proven	jump table: with `SetPlayerName` (was PlayerName)
 method:CMulti::GetResendDelay	method	CMulti::GetResendDelay	include/Gruntz/Multi.h	1	ours			fits	58c2787434ec	proven	jump table: our own name, with `GetCmdDelay`
 method:CMulti::GetSessionName	method	CMulti::GetSessionName	include/Gruntz/Multi.h	2	ours			fits	58c2787434ec	proven	jump table: with `SetSessionName` (was GameName)
 method:CMulti::GetType	method	CMulti::GetType	include/Gruntz/Multi.h	0	ours			fits	58c2787434ec	proven	jump table: 11 of 11 states (was GetStateId)
-method:CMulti::HandlePlayerCreated	method	CMulti::HandlePlayerCreated	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	pending	
-method:CMulti::HandleSystemMessage	method	CMulti::HandleSystemMessage	include/Gruntz/Multi.h	3	ours			out	58c2787434ec	pending	
-method:CMulti::HandleVersionCheck	method	CMulti::HandleVersionCheck	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
+method:CMulti::HandlePlayerCreated	method	CMulti::HandlePlayerCreated	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
+method:CMulti::HandleSystemMessage	method	CMulti::HandleSystemMessage	include/Gruntz/Multi.h	3	ours			out	58c2787434ec	keep	ours; HandleMessage(DPMSG_GENERIC*, unsigned int) fits, a lead: the size is an unsigned long where it is passed
+method:CMulti::HandleVersionCheck	method	CMulti::HandleVersionCheck	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
+method:CMulti::HostLobbySession	method	CMulti::HostLobbySession	include/Gruntz/Multi.h	1	ours			fits	58c2787434ec	keep	renamed from CMulti::SetupTcpIpConfig. done; fits its slot in the jump table; pair of JoinLobbySession, both first tries
+method:CMulti::HostSession	method	CMulti::HostSession	include/Gruntz/Multi.h	1	ours			fits	58c2787434ec	keep	renamed from CMulti::DetectConnectionConfig. done; fits its slot in the jump table as a private member, like its pair JoinSession
 method:CMulti::Init	method	CMulti::Init	include/Gruntz/Multi.h	0	ours			fits	58c2787434ec	proven	jump table: 11 of 11 states (was LoadGameAssetNamespaces)
+method:CMulti::JoinLobbySession	method	CMulti::JoinLobbySession	include/Gruntz/Multi.h	1	ours			fits	58c2787434ec	keep	renamed from CMulti::CreateLocalPlayer. done; fits its slot in the jump table; pair of HostLobbySession, both first tries
 method:CMulti::JoinSession	method	CMulti::JoinSession	include/Gruntz/Multi.h	1	ours			fits	58c2787434ec	keep	inferred: jump table: our own name, private
-method:CMulti::LoadAndSynchronizeLevel	method	CMulti::LoadAndSynchronizeLevel	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
-method:CMulti::LocalPlayer	method	CMulti::LocalPlayer	include/Gruntz/Multi.h	27	ours			not judged: no retail address	58c2787434ec	pending	
-method:CMulti::Mgr	method	CMulti::Mgr	include/Gruntz/Multi.h	56	ours			not judged: no retail address	58c2787434ec	pending	
-method:CMulti::NetGameMgr	method	CMulti::NetGameMgr	include/Gruntz/Multi.h	42	ours			not judged: no retail address	58c2787434ec	pending	
-method:CMulti::Network	method	CMulti::Network	include/Gruntz/Multi.h	36	ours			not judged: no retail address	58c2787434ec	pending	
+method:CMulti::LoadAndSynchronizeLevel	method	CMulti::LoadAndSynchronizeLevel	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	rename:RestartLevel	fits its slot in the jump table; the level the Restart button loads; not done: its one caller is in GruntzMgr.cpp, which another lane owns
+method:CMulti::Mgr	method	CMulti::Mgr	include/Gruntz/Multi.h	3	ours			not judged: no retail address	58c2787434ec	keep	ours; says what it is
 method:CMulti::OnChar	method	CMulti::OnChar	include/Gruntz/Multi.h	0	ours			fits	58c2787434ec	proven	jump table: 3 of 3 states
+method:CMulti::OnDropPlayer	method	CMulti::OnDropPlayer	include/Gruntz/Multi.h	2	ours			fits	58c2787434ec	keep	renamed from CMulti::ApplyPlayerDrop. done; fits its slot in the jump table with unsigned long
 method:CMulti::OnEnter	method	CMulti::OnEnter	include/Gruntz/Multi.h	0	ours			fits	58c2787434ec	proven	jump table: 10 of 10 states (was EnterState)
 method:CMulti::OnExit	method	CMulti::OnExit	include/Gruntz/Multi.h	0	ours			fits	58c2787434ec	proven	jump table: 10 of 10 states (was LeaveState)
-method:CMulti::OnJoinConfirm	method	CMulti::OnJoinConfirm	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
+method:CMulti::OnJoinConfirm	method	CMulti::OnJoinConfirm	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
 method:CMulti::OnNextLevel	method	CMulti::OnNextLevel	include/Gruntz/Multi.h	0	ours			fits	58c2787434ec	proven	jump table: 4 of 4 states (was CompleteLevel)
-method:CMulti::OnPlayerLeft	method	CMulti::OnPlayerLeft	include/Gruntz/Multi.h	4	ours			out	58c2787434ec	pending	
 method:CMulti::OnUpdate	method	CMulti::OnUpdate	include/Gruntz/Multi.h	0	ours			fits	58c2787434ec	proven	jump table: 11 of 11 states (was Render)
-method:CMulti::PollSession	method	CMulti::PollSession	include/Gruntz/Multi.h	10	ours			out	58c2787434ec	pending	
-method:CMulti::PollSessionGated	method	CMulti::PollSessionGated	include/Gruntz/Multi.h	0	ours			out	58c2787434ec	pending	
 method:CMulti::ProcessMessage	method	CMulti::ProcessMessage	include/Gruntz/Multi.h	2	ours			fits	58c2787434ec	keep	inferred: jump table: likely (was DispatchRecvMsg)
-method:CMulti::ReadGroupSel	method	CMulti::ReadGroupSel	include/Gruntz/Multi.h	0	ours			not judged: no retail address	58c2787434ec	pending	
-method:CMulti::RecordPlayerReady	method	CMulti::RecordPlayerReady	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	pending	
-method:CMulti::RegisterLocalPlayer	method	CMulti::RegisterLocalPlayer	include/Gruntz/Multi.h	3	ours			out	58c2787434ec	pending	
-method:CMulti::RegisterPlayer	method	CMulti::RegisterPlayer	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	pending	
-method:CMulti::RegisterPlayerFromPacket	method	CMulti::RegisterPlayerFromPacket	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
-method:CMulti::ReportMaxAckLatency	method	CMulti::ReportMaxAckLatency	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
-method:CMulti::ReportNetError	method	CMulti::ReportNetError	include/Gruntz/Multi.h	8	ours			out	58c2787434ec	pending	
-method:CMulti::RequestMultiplayerPause	method	CMulti::RequestMultiplayerPause	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
-method:CMulti::ResetPlayerCommands	method	CMulti::ResetPlayerCommands	include/Gruntz/Multi.h	3	ours			out	58c2787434ec	pending	
-method:CMulti::ResolveLocalPlayer	method	CMulti::ResolveLocalPlayer	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	pending	
-method:CMulti::RunErrorDialog	method	CMulti::RunErrorDialog	include/Gruntz/Multi.h	7	ours			out	58c2787434ec	pending	
-method:CMulti::SelectNetworkProvider	method	CMulti::SelectNetworkProvider	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
-method:CMulti::SelectedLevelIndex	method	CMulti::SelectedLevelIndex	include/Gruntz/Multi.h	5	ours			not judged: no retail address	58c2787434ec	pending	
+method:CMulti::ReceiveMessages	method	CMulti::ReceiveMessages	include/Gruntz/Multi.h	10	ours			fits	58c2787434ec	keep	renamed from CMulti::PollSession. done; fits its slot in the jump table; the same name and work as the proven CMultiMgr::ReceiveMessages
+method:CMulti::RecordPlayerReady	method	CMulti::RecordPlayerReady	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
+method:CMulti::RegisterLocalPlayer	method	CMulti::RegisterLocalPlayer	include/Gruntz/Multi.h	3	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
+method:CMulti::RegisterPlayer	method	CMulti::RegisterPlayer	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
+method:CMulti::RegisterPlayerFromPacket	method	CMulti::RegisterPlayerFromPacket	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
+method:CMulti::RemovePlayer	method	CMulti::RemovePlayer	include/Gruntz/Multi.h	4	ours			fits	58c2787434ec	keep	renamed from CMulti::OnPlayerLeft. done; fits its slot in the jump table with unsigned long
+method:CMulti::ReportMaxAckLatency	method	CMulti::ReportMaxAckLatency	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
+method:CMulti::RequestMultiplayerPause	method	CMulti::RequestMultiplayerPause	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	ours; OnPause fits, a lead; its caller is in GruntzMgr.cpp
+method:CMulti::ResetFrameTiming	method	CMulti::ResetFrameTiming	include/Gruntz/Multi.h	3	ours			not judged: no retail address	58c2787434ec	pending	
+method:CMulti::ResetPlayerCommands	method	CMulti::ResetPlayerCommands	include/Gruntz/Multi.h	3	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
+method:CMulti::SaveDelaySettings	method	CMulti::SaveDelaySettings	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	renamed from CMulti::ApplyCmdDelayDefaults. done; ours: it writes the delays to the registry; WriteSettings fits the slot, a lead
+method:CMulti::SelectNetworkProvider	method	CMulti::SelectNetworkProvider	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	ours; ChooseService fits as a private member with a struct CService, a lead: the two sister classes are class, not struct
 method:CMulti::SendChatMessage	method	CMulti::SendChatMessage	include/Gruntz/Multi.h	4	ours			fits	58c2787434ec	keep	inferred: jump table: likely (was BroadcastChatLine)
-method:CMulti::SendGameConfig	method	CMulti::SendGameConfig	include/Gruntz/Multi.h	6	ours			out	58c2787434ec	pending	
+method:CMulti::SendDataToOthers	method	CMulti::SendDataToOthers	include/Gruntz/Multi.h	25	ours			out (1 of 3)	58c2787434ec	pending	
+method:CMulti::SendDataToPlayer	method	CMulti::SendDataToPlayer	include/Gruntz/Multi.h	6	ours			out (1 of 4)	58c2787434ec	pending	
+method:CMulti::SendGameSettings	method	CMulti::SendGameSettings	include/Gruntz/Multi.h	6	ours			fits	58c2787434ec	keep	renamed from CMulti::SendGameConfig. done; fits its slot in the jump table with CPlayer*; the program says "Can't get game settings" when they do not come
 method:CMulti::SendKeepAliveMessage	method	CMulti::SendKeepAliveMessage	include/Gruntz/Multi.h	42	ours			fits	58c2787434ec	keep	inferred: jump table: `SendChatMessage`; the first of 600,000 generated names (was SendKeepAlive)
-method:CMulti::SendPacketTo	method	CMulti::SendPacketTo	include/Gruntz/Multi.h	3	ours			out	58c2787434ec	pending	
 method:CMulti::SendPause	method	CMulti::SendPause	include/Gruntz/Multi.h	1	ours			fits	58c2787434ec	keep	inferred: jump table: likely (was AnnounceOptionsOpened)
-method:CMulti::SendPlayerIdMessageTo	method	CMulti::SendPlayerIdMessageTo	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	keep	ours: SendToPlayer(CPlayer*, ...) waits for the class name CPlayer, which is only likely
-method:CMulti::SendToPlayer	method	CMulti::SendToPlayer	include/Gruntz/Multi.h	3	ours			fits	58c2787434ec	keep	inferred: jump table: two overloads (was SendPlayerIdMessageToId)
-method:CMulti::SendValueMessageTo	method	CMulti::SendValueMessageTo	include/Gruntz/Multi.h	0	ours			out	58c2787434ec	pending	
-method:CMulti::SendValueMessageToId	method	CMulti::SendValueMessageToId	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
-method:CMulti::SendValuePacketTo	method	CMulti::SendValuePacketTo	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	pending	
-method:CMulti::SendVersionCheck	method	CMulti::SendVersionCheck	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	ours: SendVersionInfo(CPlayer*) waits for the class name CPlayer, which is only likely
-method:CMulti::Session	method	CMulti::Session	include/Gruntz/Multi.h	12	ours			not judged: no retail address	58c2787434ec	pending	
+method:CMulti::SendPlayerTable	method	CMulti::SendPlayerTable	include/Gruntz/Multi.h	8	ours			out	58c2787434ec	keep	renamed from CMulti::BroadcastPlayerTable. done; ours; it goes to one player or to all others
+method:CMulti::SendPlayerUpdate	method	CMulti::SendPlayerUpdate	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	keep	renamed from CMulti::BroadcastPlayerUpdate. done; ours; pair of SendPlayerTable
+method:CMulti::SendToOthers	method	CMulti::SendToOthers	include/Gruntz/Multi.h	17	ours			fits	58c2787434ec	keep	renamed from CMulti::BroadcastPlayerIdMessage. done; fits its slot in the jump table; pair of SendToPlayer
+method:CMulti::SendToPlayer	method	CMulti::SendToPlayer	include/Gruntz/Multi.h	5	ours			fits	58c2787434ec	keep	inferred: jump table: two overloads (was SendPlayerIdMessageToId)
+method:CMulti::SendVersionInfo	method	CMulti::SendVersionInfo	include/Gruntz/Multi.h	1	ours			fits	58c2787434ec	keep	renamed from CMulti::SendVersionCheck. done; fits its slot in the jump table with CPlayer*
+method:CMulti::Session	method	CMulti::Session	include/Gruntz/Multi.h	4	ours			not judged: no retail address	58c2787434ec	keep	ours; says what it is
 method:CMulti::SetLevel	method	CMulti::SetLevel	include/Gruntz/Multi.h	1	ours			fits	58c2787434ec	proven	jump table: 2 of 2, CPlay and CMulti (was LoadLevel)
 method:CMulti::SetPlayerName	method	CMulti::SetPlayerName	include/Gruntz/Multi.h	2	ours			fits	58c2787434ec	proven	jump table: our own name, with `GetPlayerName`
 method:CMulti::SetSessionName	method	CMulti::SetSessionName	include/Gruntz/Multi.h	3	ours			fits	58c2787434ec	proven	jump table: with `GetSessionName` (was SetGameName)
-method:CMulti::SetupLobbyConnection	method	CMulti::SetupLobbyConnection	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
-method:CMulti::SetupNetworkConnection	method	CMulti::SetupNetworkConnection	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
-method:CMulti::SetupTcpIpConfig	method	CMulti::SetupTcpIpConfig	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
-method:CMulti::ShowMultiStartDlg	method	CMulti::ShowMultiStartDlg	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
-method:CMulti::ShowMultiplayerOptionsDialog	method	CMulti::ShowMultiplayerOptionsDialog	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
-method:CMulti::ShowNetworkMessage	method	CMulti::ShowNetworkMessage	include/Gruntz/Multi.h	18	ours			out	58c2787434ec	pending	
-method:CMulti::ShowNetworkMessageById	method	CMulti::ShowNetworkMessageById	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
+method:CMulti::SetupLobbyConnection	method	CMulti::SetupLobbyConnection	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
+method:CMulti::SetupNetworkConnection	method	CMulti::SetupNetworkConnection	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
+method:CMulti::ShowMultiStartDlg	method	CMulti::ShowMultiStartDlg	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
 method:CMulti::Term	method	CMulti::Term	include/Gruntz/Multi.h	2	ours			fits	58c2787434ec	proven	jump table: 11 of 11 states (was ReleaseResources)
 method:CMulti::UnloadLevel	method	CMulti::UnloadLevel	include/Gruntz/Multi.h	0	ours			out	58c2787434ec	keep	ours: unloads the level; renamed apart from retail OnExit(int)
-method:CMulti::UnusedPlayQuery	method	CMulti::UnusedPlayQuery	include/Gruntz/Multi.h	0	ours			out	58c2787434ec	pending	
-method:CMulti::UpdateGameplayInput	method	CMulti::UpdateGameplayInput	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
-method:CMulti::VerifyCustomLevel	method	CMulti::VerifyCustomLevel	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
-method:CMulti::WaitForGameConfig	method	CMulti::WaitForGameConfig	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
-method:CMulti::WaitForOtherPlayers	method	CMulti::WaitForOtherPlayers	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	pending	
-method:CMulti::WriteTag	method	CMulti::WriteTag	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	pending	
+method:CMulti::UnusedPlayQuery	method	CMulti::UnusedPlayQuery	include/Gruntz/Multi.h	0	ours			out	58c2787434ec	keep	an override of CPlay; no caller names it
+method:CMulti::UpdateGameplayInput	method	CMulti::UpdateGameplayInput	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	one of four slots with CPlay and CGruntzMgr, whose files other lanes own
+method:CMulti::UpdateLocalPlayer	method	CMulti::UpdateLocalPlayer	include/Gruntz/Multi.h	2	ours			fits	58c2787434ec	keep	renamed from CMulti::ResolveLocalPlayer. done; fits its slot in the jump table; inferred
+method:CMulti::VerifyCustomLevel	method	CMulti::VerifyCustomLevel	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
+method:CMulti::WaitForGameSettings	method	CMulti::WaitForGameSettings	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	renamed from CMulti::WaitForGameConfig. done; ours; the same words
+method:CMulti::WaitForOtherPlayers	method	CMulti::WaitForOtherPlayers	include/Gruntz/Multi.h	2	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
+method:CMulti::WriteTag	method	CMulti::WriteTag	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	ours; the tail of the unit, see the proposals
 file:MultiPlayer.h	file	MultiPlayer.h	include/Gruntz/MultiPlayer.h	2	ours				c3d68c76c561	keep	inferred: named after its class, which the jump table names (was NetCmdSlot.h)
-field:NetCmdSendMsg::m_checksum	field	NetCmdSendMsg::m_checksum	include/Gruntz/MultiPlayer.h	1	ours				240a07cd57e9	pending	
-field:NetCmdSendMsg::m_entryCount	field	NetCmdSendMsg::m_entryCount	include/Gruntz/MultiPlayer.h	1	ours				240a07cd57e9	pending	
-field:NetCmdSendMsg::m_flags	field	NetCmdSendMsg::m_flags	include/Gruntz/MultiPlayer.h	1	ours				240a07cd57e9	pending	
-field:NetCmdSendMsg::m_payload	field	NetCmdSendMsg::m_payload	include/Gruntz/MultiPlayer.h	2	ours				240a07cd57e9	pending	
-field:NetCmdSendMsg::m_sequence	field	NetCmdSendMsg::m_sequence	include/Gruntz/MultiPlayer.h	1	ours				240a07cd57e9	pending	
-field:NetCmdSendMsg::m_windowBase	field	NetCmdSendMsg::m_windowBase	include/Gruntz/MultiPlayer.h	1	ours				240a07cd57e9	pending	
-field:NetGruntRecMsg::m_checksum	field	NetGruntRecMsg::m_checksum	include/Gruntz/MultiPlayer.h	1	ours				240a07cd57e9	pending	
-field:NetGruntRecMsg::m_entryCount	field	NetGruntRecMsg::m_entryCount	include/Gruntz/MultiPlayer.h	1	ours				240a07cd57e9	pending	
-field:NetGruntRecMsg::m_flags	field	NetGruntRecMsg::m_flags	include/Gruntz/MultiPlayer.h	1	ours				240a07cd57e9	pending	
-field:NetGruntRecMsg::m_payload	field	NetGruntRecMsg::m_payload	include/Gruntz/MultiPlayer.h	2	ours				240a07cd57e9	pending	
-field:NetGruntRecMsg::m_sequence	field	NetGruntRecMsg::m_sequence	include/Gruntz/MultiPlayer.h	1	ours				240a07cd57e9	pending	
-field:NetGruntRecMsg::m_slot	field	NetGruntRecMsg::m_slot	include/Gruntz/MultiPlayer.h	1	ours				240a07cd57e9	pending	
-field:NetGruntRecMsg::m_windowBase	field	NetGruntRecMsg::m_windowBase	include/Gruntz/MultiPlayer.h	0	ours				240a07cd57e9	pending	
-global:g_lobbyRecvBuf	global	g_lobbyRecvBuf	include/Gruntz/MultiPlayer.h	4	ours				f172ac13d573	pending	
-global:g_netCmdSendMsg	global	g_netCmdSendMsg	include/Gruntz/MultiPlayer.h	7	ours				f172ac13d573	pending	
-global:g_netGruntRecMsg	global	g_netGruntRecMsg	include/Gruntz/MultiPlayer.h	7	ours				f172ac13d573	pending	
-struct:NetCmdSendMsg	struct	NetCmdSendMsg	include/Gruntz/MultiPlayer.h	3	ours			not judged: no destructor or default constructor has a jump	20bc7a3ba807	pending	
-struct:NetGruntRecMsg	struct	NetGruntRecMsg	include/Gruntz/MultiPlayer.h	3	ours			not judged: no destructor or default constructor has a jump	20bc7a3ba807	pending	
-file:MultiPlayerInline.h	file	MultiPlayerInline.h	include/Gruntz/MultiPlayerInline.h	2	ours				1b9b7aab986c	keep	inferred: named after its class, which the jump table names (was NetCmdSlotInline.h)
-function:ResetNetCmdSlotCommandWindow	function	ResetNetCmdSlotCommandWindow	include/Gruntz/MultiPlayerInline.h	5	ours			not judged: no retail address	aa76096f0322	pending	
+enumerator:NET_COMMAND_ADVANCE_2	enumerator	NET_COMMAND_ADVANCE_2	include/Gruntz/MultiPlayer.h	2	ours				46c15da6219d	pending	
+enumerator:NET_COMMAND_ADVANCE_3	enumerator	NET_COMMAND_ADVANCE_3	include/Gruntz/MultiPlayer.h	2	ours				46c15da6219d	pending	
+enumerator:NET_COMMAND_DROP	enumerator	NET_COMMAND_DROP	include/Gruntz/MultiPlayer.h	4	ours				46c15da6219d	pending	
+enumerator:NET_COMMAND_DROP_LAST	enumerator	NET_COMMAND_DROP_LAST	include/Gruntz/MultiPlayer.h	2	ours				46c15da6219d	pending	
+field:NetDropMsg::m_checksum	field	NetDropMsg::m_checksum	include/Gruntz/MultiPlayer.h	1	ours				240a07cd57e9	keep	renamed from NetGruntRecMsg::m_checksum. ours; says what its readers and writers use it for
+field:NetDropMsg::m_entryCount	field	NetDropMsg::m_entryCount	include/Gruntz/MultiPlayer.h	1	ours				240a07cd57e9	keep	renamed from NetGruntRecMsg::m_entryCount. ours; says what its readers and writers use it for
+field:NetDropMsg::m_flags	field	NetDropMsg::m_flags	include/Gruntz/MultiPlayer.h	1	ours				240a07cd57e9	keep	renamed from NetGruntRecMsg::m_flags. ours; says what its readers and writers use it for
+field:NetDropMsg::m_payload	field	NetDropMsg::m_payload	include/Gruntz/MultiPlayer.h	2	ours				240a07cd57e9	keep	renamed from NetGruntRecMsg::m_payload. ours; says what its readers and writers use it for
+field:NetDropMsg::m_sequence	field	NetDropMsg::m_sequence	include/Gruntz/MultiPlayer.h	1	ours				240a07cd57e9	keep	renamed from NetGruntRecMsg::m_sequence. ours; says what its readers and writers use it for
+field:NetDropMsg::m_slot	field	NetDropMsg::m_slot	include/Gruntz/MultiPlayer.h	1	ours				240a07cd57e9	keep	renamed from NetGruntRecMsg::m_slot. ours; says what its readers and writers use it for
+field:NetDropMsg::m_windowBase	field	NetDropMsg::m_windowBase	include/Gruntz/MultiPlayer.h	0	ours				240a07cd57e9	keep	renamed from NetGruntRecMsg::m_windowBase. ours; says what its readers and writers use it for
+field:NetNormalMsg::m_checksum	field	NetNormalMsg::m_checksum	include/Gruntz/MultiPlayer.h	1	ours				240a07cd57e9	keep	renamed from NetCmdSendMsg::m_checksum. ours; says what its readers and writers use it for
+field:NetNormalMsg::m_entryCount	field	NetNormalMsg::m_entryCount	include/Gruntz/MultiPlayer.h	1	ours				240a07cd57e9	keep	renamed from NetCmdSendMsg::m_entryCount. ours; says what its readers and writers use it for
+field:NetNormalMsg::m_flags	field	NetNormalMsg::m_flags	include/Gruntz/MultiPlayer.h	1	ours				240a07cd57e9	keep	renamed from NetCmdSendMsg::m_flags. ours; says what its readers and writers use it for
+field:NetNormalMsg::m_payload	field	NetNormalMsg::m_payload	include/Gruntz/MultiPlayer.h	2	ours				240a07cd57e9	keep	renamed from NetCmdSendMsg::m_payload. ours; says what its readers and writers use it for
+field:NetNormalMsg::m_sequence	field	NetNormalMsg::m_sequence	include/Gruntz/MultiPlayer.h	1	ours				240a07cd57e9	keep	renamed from NetCmdSendMsg::m_sequence. ours; says what its readers and writers use it for
+field:NetNormalMsg::m_windowBase	field	NetNormalMsg::m_windowBase	include/Gruntz/MultiPlayer.h	1	ours				240a07cd57e9	keep	renamed from NetCmdSendMsg::m_windowBase. ours; says what its readers and writers use it for
+struct:NetDropMsg	struct	NetDropMsg	include/Gruntz/MultiPlayer.h	2	ours			not judged: no destructor or default constructor has a jump	20bc7a3ba807	keep	renamed from NetGruntRecMsg. done; ours; the message of SendDropMessage
+struct:NetNormalMsg	struct	NetNormalMsg	include/Gruntz/MultiPlayer.h	2	ours			not judged: no destructor or default constructor has a jump	20bc7a3ba807	keep	renamed from NetCmdSendMsg. done; ours; the message of SendNormalMessage
 file:MultiStartDlg.h	file	MultiStartDlg.h	include/Gruntz/MultiStartDlg.h	2	ours				5dbbb1eaf43f	keep	to be empty once PlayerType moves to Dialogs.h
 enum:MultiplayerPlayerKind	enum	MultiplayerPlayerKind	include/Gruntz/MultiStartDlg.h	0	ours				910cffc00378	rename:PlayerType	what the type box of both dialogs lists (IDC_TYPE1 to 4, SetType, GetType in retail); moves to Dialogs.h, see proposals
 enumerator:MultiplayerPlayerKind::MULTI_PLAYER_COMPUTER_DIFFICULT	enumerator	MultiplayerPlayerKind::MULTI_PLAYER_COMPUTER_DIFFICULT	include/Gruntz/MultiStartDlg.h	0	ours				4b8657dc3928	rename:PLAYER_TYPE_COMPUTER_DIFFICULT	with its enum; Dialogs.cpp uses it too, see proposals
@@ -6639,13 +6634,13 @@ enumerator:MultiplayerPlayerKind::MULTI_PLAYER_COMPUTER_NORMAL	enumerator	Multip
 enumerator:MultiplayerPlayerKind::MULTI_PLAYER_HUMAN	enumerator	MultiplayerPlayerKind::MULTI_PLAYER_HUMAN	include/Gruntz/MultiStartDlg.h	2	ours				4b8657dc3928	rename:PLAYER_TYPE_HUMAN	with its enum; Dialogs.cpp uses it too, see proposals
 enumerator:MultiplayerPlayerKind::MULTI_PLAYER_SLOT_CLOSED	enumerator	MultiplayerPlayerKind::MULTI_PLAYER_SLOT_CLOSED	include/Gruntz/MultiStartDlg.h	6	ours				4b8657dc3928	rename:PLAYER_TYPE_NONE	with its enum; Dialogs.cpp uses it too, see proposals
 file:MultiStartDlgCtrlId.h	file	MultiStartDlgCtrlId.h	include/Gruntz/MultiStartDlgCtrlId.h	2	ours				09e47199d237	keep	the control ids of dialog 197
-enumerator:IDC_MULTI_CHAT_INPUT	enumerator	IDC_MULTI_CHAT_INPUT	include/Gruntz/MultiStartDlgCtrlId.h	3	ours				455cd9053bbc	pending	
-enumerator:IDC_MULTI_CHAT_LOG	enumerator	IDC_MULTI_CHAT_LOG	include/Gruntz/MultiStartDlgCtrlId.h	3	ours				455cd9053bbc	pending	
-enumerator:IDC_MULTI_CUSTOM_WORLD	enumerator	IDC_MULTI_CUSTOM_WORLD	include/Gruntz/MultiStartDlgCtrlId.h	5	ours				455cd9053bbc	pending	
-enumerator:IDC_MULTI_ECHO_LATENCY	enumerator	IDC_MULTI_ECHO_LATENCY	include/Gruntz/MultiStartDlgCtrlId.h	3	ours				455cd9053bbc	pending	
-enumerator:IDC_MULTI_GAME_NAME	enumerator	IDC_MULTI_GAME_NAME	include/Gruntz/MultiStartDlgCtrlId.h	2	ours				455cd9053bbc	pending	
-enumerator:IDC_MULTI_LATENCY	enumerator	IDC_MULTI_LATENCY	include/Gruntz/MultiStartDlgCtrlId.h	7	ours				455cd9053bbc	pending	
-enumerator:IDC_MULTI_WORLD	enumerator	IDC_MULTI_WORLD	include/Gruntz/MultiStartDlgCtrlId.h	23	ours				455cd9053bbc	pending	
+enumerator:IDC_GAME_NAME	enumerator	IDC_GAME_NAME	include/Gruntz/MultiStartDlgCtrlId.h	2	ours				455cd9053bbc	keep	renamed from IDC_MULTI_GAME_NAME. done; ours; the label of the game name, in both start dialogs
+enumerator:IDC_LOAD_CUSTOM	enumerator	IDC_LOAD_CUSTOM	include/Gruntz/MultiStartDlgCtrlId.h	5	ours				455cd9053bbc	keep	renamed from IDC_MULTI_CUSTOM_WORLD. done; ClassWizard names the handler after the control: OnLoadCustom fits
+enumerator:IDC_MAPLIST	enumerator	IDC_MAPLIST	include/Gruntz/MultiStartDlgCtrlId.h	23	ours				455cd9053bbc	keep	renamed from IDC_MULTI_WORLD. done; OnSelchangeMaplist fits
+enumerator:IDC_MULTIHELP	enumerator	IDC_MULTIHELP	include/Gruntz/MultiStartDlgCtrlId.h	3	ours				455cd9053bbc	keep	renamed from IDC_MULTI_ECHO_LATENCY. done; OnMultihelp fits
+enumerator:IDC_MULTI_CHAT_INPUT	enumerator	IDC_MULTI_CHAT_INPUT	include/Gruntz/MultiStartDlgCtrlId.h	3	ours				455cd9053bbc	keep	ours; the value means this at every site
+enumerator:IDC_MULTI_CHAT_LOG	enumerator	IDC_MULTI_CHAT_LOG	include/Gruntz/MultiStartDlgCtrlId.h	3	ours				455cd9053bbc	keep	ours; the value means this at every site
+enumerator:IDC_NETLIST	enumerator	IDC_NETLIST	include/Gruntz/MultiStartDlgCtrlId.h	7	ours				455cd9053bbc	keep	renamed from IDC_MULTI_LATENCY. done; OnSelchangeNetlist fits
 file:NetLobby.h	file	NetLobby.h	include/Gruntz/NetLobby.h	13	ours				f1e02ea87384	pending	
 global:NetLobby::g_curDlg	global	NetLobby::g_curDlg	include/Gruntz/NetLobby.h	27	ours				c82a2cc6b061	pending	
 global:NetLobby::g_sessionFlag	global	NetLobby::g_sessionFlag	include/Gruntz/NetLobby.h	2	ours				c82a2cc6b061	pending	
@@ -6661,21 +6656,21 @@ enumerator:NetLobbyCtrlId::IDC_NET_DROP_PLAYER	enumerator	NetLobbyCtrlId::IDC_NE
 enumerator:NetLobbyCtrlId::IDC_NET_LOBBY_LAUNCH	enumerator	NetLobbyCtrlId::IDC_NET_LOBBY_LAUNCH	include/Gruntz/NetLobbyCtrlId.h	1	ours				7a4e34ad73b0	rename:IDC_NET_MENU	the Menu button of the dialog Get Medieval calls MULTI_MENU; see proposals
 enumerator:NetLobbyCtrlId::IDC_NET_RESTART	enumerator	NetLobbyCtrlId::IDC_NET_RESTART	include/Gruntz/NetLobbyCtrlId.h	5	ours				7a4e34ad73b0	pending	
 enumerator:NetLobbyCtrlId::IDC_NET_RESUME	enumerator	NetLobbyCtrlId::IDC_NET_RESUME	include/Gruntz/NetLobbyCtrlId.h	7	ours				7a4e34ad73b0	pending	
-file:NetPackets.h	file	NetPackets.h	include/Gruntz/NetPackets.h	1	ours				520d5ed6cbdf	pending	
-field:CNetGameConfigPacket::m_autoCommandDelay	field	CNetGameConfigPacket::m_autoCommandDelay	include/Gruntz/NetPackets.h	2	ours				0eb4a67b5e52	pending	
-field:CNetGameConfigPacket::m_builtInLevelName	field	CNetGameConfigPacket::m_builtInLevelName	include/Gruntz/NetPackets.h	2	ours				0eb4a67b5e52	pending	
-field:CNetGameConfigPacket::m_commandDelay	field	CNetGameConfigPacket::m_commandDelay	include/Gruntz/NetPackets.h	2	ours				0eb4a67b5e52	pending	
-field:CNetGameConfigPacket::m_customLevelName	field	CNetGameConfigPacket::m_customLevelName	include/Gruntz/NetPackets.h	2	ours				0eb4a67b5e52	pending	
-field:CNetGameConfigPacket::m_flags	field	CNetGameConfigPacket::m_flags	include/Gruntz/NetPackets.h	1	ours				0eb4a67b5e52	pending	
-field:CNetGameConfigPacket::m_messageId	field	CNetGameConfigPacket::m_messageId	include/Gruntz/NetPackets.h	1	ours				0eb4a67b5e52	pending	
-field:CNetGameConfigPacket::m_resendInterval	field	CNetGameConfigPacket::m_resendInterval	include/Gruntz/NetPackets.h	2	ours				0eb4a67b5e52	pending	
-field:CNetGameConfigPacket::m_rngSeed	field	CNetGameConfigPacket::m_rngSeed	include/Gruntz/NetPackets.h	2	ours				0eb4a67b5e52	pending	
-field:CNetGameConfigPacket::m_usesCustomLevel	field	CNetGameConfigPacket::m_usesCustomLevel	include/Gruntz/NetPackets.h	2	ours				0eb4a67b5e52	pending	
-field:CNetMsg::m_flags	field	CNetMsg::m_flags	include/Gruntz/NetPackets.h	1	ours				0eb4a67b5e52	pending	
-field:CNetMsg::m_messageId	field	CNetMsg::m_messageId	include/Gruntz/NetPackets.h	1	ours				0eb4a67b5e52	pending	
-field:CNetMsg::m_value	field	CNetMsg::m_value	include/Gruntz/NetPackets.h	6	ours				0eb4a67b5e52	pending	
-struct:CNetGameConfigPacket	struct	CNetGameConfigPacket	include/Gruntz/NetPackets.h	4	ours			not judged: no destructor or default constructor has a jump	d37b3f267f4e	pending	
-struct:CNetMsg	struct	CNetMsg	include/Gruntz/NetPackets.h	2	ours			not judged: no destructor or default constructor has a jump	d37b3f267f4e	pending	
+file:NetPackets.h	file	NetPackets.h	include/Gruntz/NetPackets.h	1	ours				520d5ed6cbdf	keep	two packets that Multi.cpp and NetMgr.h share
+field:CNetGameSettingsPacket::m_builtInLevelName	field	CNetGameSettingsPacket::m_builtInLevelName	include/Gruntz/NetPackets.h	2	ours				0eb4a67b5e52	keep	renamed from CNetGameConfigPacket::m_builtInLevelName. ours; says what its readers and writers use it for
+field:CNetGameSettingsPacket::m_cmdDelay	field	CNetGameSettingsPacket::m_cmdDelay	include/Gruntz/NetPackets.h	2	ours				0eb4a67b5e52	keep	renamed from CNetGameConfigPacket::m_commandDelay. done; named after GetCmdDelay and _CmdDelay
+field:CNetGameSettingsPacket::m_customLevelName	field	CNetGameSettingsPacket::m_customLevelName	include/Gruntz/NetPackets.h	2	ours				0eb4a67b5e52	keep	renamed from CNetGameConfigPacket::m_customLevelName. ours; says what its readers and writers use it for
+field:CNetGameSettingsPacket::m_dynCmdDelay	field	CNetGameSettingsPacket::m_dynCmdDelay	include/Gruntz/NetPackets.h	2	ours				0eb4a67b5e52	keep	renamed from CNetGameConfigPacket::m_autoCommandDelay. done; named after the registry value _DynCmdDelay
+field:CNetGameSettingsPacket::m_flags	field	CNetGameSettingsPacket::m_flags	include/Gruntz/NetPackets.h	1	ours				0eb4a67b5e52	keep	renamed from CNetGameConfigPacket::m_flags. ours; says what its readers and writers use it for
+field:CNetGameSettingsPacket::m_messageId	field	CNetGameSettingsPacket::m_messageId	include/Gruntz/NetPackets.h	1	ours				0eb4a67b5e52	keep	renamed from CNetGameConfigPacket::m_messageId. ours; says what its readers and writers use it for
+field:CNetGameSettingsPacket::m_resendDelay	field	CNetGameSettingsPacket::m_resendDelay	include/Gruntz/NetPackets.h	2	ours				0eb4a67b5e52	keep	renamed from CNetGameConfigPacket::m_resendInterval. done; named after GetResendDelay and the text "ResendDelay of %d"
+field:CNetGameSettingsPacket::m_rngSeed	field	CNetGameSettingsPacket::m_rngSeed	include/Gruntz/NetPackets.h	2	ours				0eb4a67b5e52	keep	renamed from CNetGameConfigPacket::m_rngSeed. ours; says what its readers and writers use it for
+field:CNetGameSettingsPacket::m_usesCustomLevel	field	CNetGameSettingsPacket::m_usesCustomLevel	include/Gruntz/NetPackets.h	2	ours				0eb4a67b5e52	keep	renamed from CNetGameConfigPacket::m_usesCustomLevel. ours; says what its readers and writers use it for
+field:CNetMsg::m_flags	field	CNetMsg::m_flags	include/Gruntz/NetPackets.h	1	ours				0eb4a67b5e52	keep	ours; says what its readers and writers use it for
+field:CNetMsg::m_messageId	field	CNetMsg::m_messageId	include/Gruntz/NetPackets.h	1	ours				0eb4a67b5e52	keep	ours; says what its readers and writers use it for
+field:CNetMsg::m_value	field	CNetMsg::m_value	include/Gruntz/NetPackets.h	6	ours				0eb4a67b5e52	keep	ours; says what its readers and writers use it for
+struct:CNetGameSettingsPacket	struct	CNetGameSettingsPacket	include/Gruntz/NetPackets.h	4	ours			not judged: no destructor or default constructor has a jump	d37b3f267f4e	keep	renamed from CNetGameConfigPacket. done; ours; the packet of SendGameSettings
+struct:CNetMsg	struct	CNetMsg	include/Gruntz/NetPackets.h	2	ours			not judged: no destructor or default constructor has a jump	d37b3f267f4e	keep	ours; says what it is
 file:ObList.h	file	ObList.h	include/Gruntz/ObList.h	25	ours				0c50b114de78	pending	
 file:ObjTypeRegistrars.h	file	ObjTypeRegistrars.h	include/Gruntz/ObjTypeRegistrars.h	2	ours				b4ac5a8312ae	pending	
 file:ObjectCoordInline.h	file	ObjectCoordInline.h	include/Gruntz/ObjectCoordInline.h	2	ours				a4ace4bcf6a6	pending	
@@ -6873,7 +6868,7 @@ enumerator:PickupType::PICKUP_WELDER	enumerator	PickupType::PICKUP_WELDER	includ
 enumerator:PickupType::PICKUP_WINGZ	enumerator	PickupType::PICKUP_WINGZ	include/Gruntz/PickupType.h	64	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_YOYO	enumerator	PickupType::PICKUP_YOYO	include/Gruntz/PickupType.h	14	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
 file:Play.h	file	Play.h	include/Gruntz/Play.h	43	ours				2ca5d403d11f	pending	
-class:CPlay	class	CPlay	include/Gruntz/Play.h	325	rtti	RTTI class CPlay		fits	1853af17622f	auto:rtti	
+class:CPlay	class	CPlay	include/Gruntz/Play.h	324	rtti	RTTI class CPlay		fits	1853af17622f	auto:rtti	
 field:CPlay::Anchor::m_x	field	CPlay::Anchor::m_x	include/Gruntz/Play.h	6	ours				a3de2154bde8	pending	
 field:CPlay::Anchor::m_y	field	CPlay::Anchor::m_y	include/Gruntz/Play.h	6	ours				a3de2154bde8	pending	
 field:CPlay::m_anchors	field	CPlay::m_anchors	include/Gruntz/Play.h	13	ours				a3de2154bde8	pending	
@@ -6950,12 +6945,12 @@ field:CPlay::m_selectionAnchorY	field	CPlay::m_selectionAnchorY	include/Gruntz/P
 field:CPlay::m_selectionDragActive	field	CPlay::m_selectionDragActive	include/Gruntz/Play.h	16	ours				a3de2154bde8	pending	
 field:CPlay::m_selectionRect	field	CPlay::m_selectionRect	include/Gruntz/Play.h	28	ours				a3de2154bde8	pending	
 field:CPlay::m_startMarkers	field	CPlay::m_startMarkers	include/Gruntz/Play.h	6	ours				a3de2154bde8	pending	
-field:CPlay::m_statusBar	field	CPlay::m_statusBar	include/Gruntz/Play.h	185	ours				a3de2154bde8	pending	
+field:CPlay::m_statusBar	field	CPlay::m_statusBar	include/Gruntz/Play.h	184	ours				a3de2154bde8	pending	
 field:CPlay::m_statusBarDragActive	field	CPlay::m_statusBarDragActive	include/Gruntz/Play.h	8	ours				a3de2154bde8	pending	
 field:CPlay::m_stepCountdown	field	CPlay::m_stepCountdown	include/Gruntz/Play.h	10	ours				a3de2154bde8	pending	
 field:CPlay::m_syncTiming	field	CPlay::m_syncTiming	include/Gruntz/Play.h	1	ours				a3de2154bde8	pending	
 field:CPlay::m_tileClick	field	CPlay::m_tileClick	include/Gruntz/Play.h	6	ours				a3de2154bde8	pending	
-field:CPlay::m_tileTriggers	field	CPlay::m_tileTriggers	include/Gruntz/Play.h	36	ours				a3de2154bde8	pending	
+field:CPlay::m_tileTriggers	field	CPlay::m_tileTriggers	include/Gruntz/Play.h	35	ours				a3de2154bde8	pending	
 field:CPlay::m_tinyViewportCurseActive	field	CPlay::m_tinyViewportCurseActive	include/Gruntz/Play.h	21	ours				a3de2154bde8	pending	
 field:CPlay::m_tinyViewportCurseTimer	field	CPlay::m_tinyViewportCurseTimer	include/Gruntz/Play.h	4	ours				a3de2154bde8	pending	
 field:CPlay::m_viewportResizeMode	field	CPlay::m_viewportResizeMode	include/Gruntz/Play.h	10	ours				a3de2154bde8	pending	
@@ -7131,7 +7126,7 @@ enumerator:CURSE_DURATION_MS	enumerator	CURSE_DURATION_MS	include/Gruntz/PlayInt
 enumerator:FIXED_SUBSTEP_MS	enumerator	FIXED_SUBSTEP_MS	include/Gruntz/PlayIntervalMs.h	3	ours				4d9a994e7d60	pending	
 enumerator:INTRO_MUSIC_DURATION_MS	enumerator	INTRO_MUSIC_DURATION_MS	include/Gruntz/PlayIntervalMs.h	1	ours				4d9a994e7d60	pending	
 enumerator:MESSAGE_BLINK_INTERVAL_MS	enumerator	MESSAGE_BLINK_INTERVAL_MS	include/Gruntz/PlayIntervalMs.h	2	ours				4d9a994e7d60	pending	
-file:PlayStringId.h	file	PlayStringId.h	include/Gruntz/PlayStringId.h	5	ours				56cab98fce7f	pending	
+file:PlayStringId.h	file	PlayStringId.h	include/Gruntz/PlayStringId.h	6	ours				56cab98fce7f	pending	
 enumerator:IDS_AREA1_TITLE	enumerator	IDS_AREA1_TITLE	include/Gruntz/PlayStringId.h	1	ours				3baeae70827d	pending	
 enumerator:IDS_AREA2_TITLE	enumerator	IDS_AREA2_TITLE	include/Gruntz/PlayStringId.h	1	ours				3baeae70827d	pending	
 enumerator:IDS_AREA3_TITLE	enumerator	IDS_AREA3_TITLE	include/Gruntz/PlayStringId.h	1	ours				3baeae70827d	pending	
@@ -7183,7 +7178,7 @@ enumerator:IDS_LEVEL_TITLE_TRAINING_STAGE3	enumerator	IDS_LEVEL_TITLE_TRAINING_S
 enumerator:IDS_LEVEL_TITLE_TRAINING_STAGE4	enumerator	IDS_LEVEL_TITLE_TRAINING_STAGE4	include/Gruntz/PlayStringId.h	1	ours				3baeae70827d	pending	
 enumerator:IDS_LOADING	enumerator	IDS_LOADING	include/Gruntz/PlayStringId.h	2	ours				3baeae70827d	pending	
 enumerator:IDS_MULTIPLAYER_LEVEL	enumerator	IDS_MULTIPLAYER_LEVEL	include/Gruntz/PlayStringId.h	1	ours				3baeae70827d	pending	
-enumerator:IDS_PLEASE_WAIT	enumerator	IDS_PLEASE_WAIT	include/Gruntz/PlayStringId.h	2	ours				3baeae70827d	pending	
+enumerator:IDS_PLEASE_WAIT	enumerator	IDS_PLEASE_WAIT	include/Gruntz/PlayStringId.h	3	ours				3baeae70827d	pending	
 enumerator:IDS_QUEST_LEVEL	enumerator	IDS_QUEST_LEVEL	include/Gruntz/PlayStringId.h	0	ours				3baeae70827d	pending	
 enumerator:IDS_SECRET_LEVEL_STAGE	enumerator	IDS_SECRET_LEVEL_STAGE	include/Gruntz/PlayStringId.h	1	ours				3baeae70827d	pending	
 enumerator:IDS_SECRET_LEVEL_TITLE	enumerator	IDS_SECRET_LEVEL_TITLE	include/Gruntz/PlayStringId.h	1	ours				3baeae70827d	pending	
@@ -7205,9 +7200,9 @@ enumerator:PlayerCommandKind::PLAYERCMD_USE_TOOL_ON_GRUNT	enumerator	PlayerComma
 enumerator:PlayerCommandKind::PLAYERCMD_USE_TOY_AT_POINT	enumerator	PlayerCommandKind::PLAYERCMD_USE_TOY_AT_POINT	include/Gruntz/PlayerCommandKind.h	2	ours				cde66fb42ced	pending	
 enumerator:PlayerCommandKind::PLAYERCMD_USE_TOY_ON_GRUNT	enumerator	PlayerCommandKind::PLAYERCMD_USE_TOY_ON_GRUNT	include/Gruntz/PlayerCommandKind.h	2	ours				cde66fb42ced	pending	
 enumerator:PlayerCommandKind::PLAYERCMD_WITH_ITEM_FIRST	enumerator	PlayerCommandKind::PLAYERCMD_WITH_ITEM_FIRST	include/Gruntz/PlayerCommandKind.h	2	ours				cde66fb42ced	pending	
-file:PlayerSlot.h	file	PlayerSlot.h	include/Gruntz/PlayerSlot.h	76	ours				785851270abd	pending	
+file:PlayerSlot.h	file	PlayerSlot.h	include/Gruntz/PlayerSlot.h	78	ours				785851270abd	pending	
 enum:PlayerSlot	enum	PlayerSlot	include/Gruntz/PlayerSlot.h	13	editor	level-editor-labels.md			12180a910044	auto:editor	
-enumerator:PLAYER_SLOT_COUNT	enumerator	PLAYER_SLOT_COUNT	include/Gruntz/PlayerSlot.h	91	ours				c73ddb583a60	pending	
+enumerator:PLAYER_SLOT_COUNT	enumerator	PLAYER_SLOT_COUNT	include/Gruntz/PlayerSlot.h	135	ours				c73ddb583a60	pending	
 enumerator:PlayerSlot::PLAYER_SLOT_0	enumerator	PlayerSlot::PLAYER_SLOT_0	include/Gruntz/PlayerSlot.h	12	ours				c73ddb583a60	pending	
 enumerator:PlayerSlot::PLAYER_SLOT_1	enumerator	PlayerSlot::PLAYER_SLOT_1	include/Gruntz/PlayerSlot.h	12	ours				c73ddb583a60	pending	
 enumerator:PlayerSlot::PLAYER_SLOT_2	enumerator	PlayerSlot::PLAYER_SLOT_2	include/Gruntz/PlayerSlot.h	12	ours				c73ddb583a60	pending	
@@ -8153,9 +8148,9 @@ field:CState::m_faderMgr	field	CState::m_faderMgr	include/Gruntz/State.h	6	ours	
 field:CState::m_gameResources	field	CState::m_gameResources	include/Gruntz/State.h	12	ours				af2086da2056	pending	
 field:CState::m_gruntResources	field	CState::m_gruntResources	include/Gruntz/State.h	35	ours				af2086da2056	pending	
 field:CState::m_levelArea	field	CState::m_levelArea	include/Gruntz/State.h	14	ours				af2086da2056	pending	
-field:CState::m_levelIndex	field	CState::m_levelIndex	include/Gruntz/State.h	42	ours				af2086da2056	pending	
+field:CState::m_levelIndex	field	CState::m_levelIndex	include/Gruntz/State.h	46	ours				af2086da2056	pending	
 field:CState::m_levelResources	field	CState::m_levelResources	include/Gruntz/State.h	17	ours				af2086da2056	pending	
-field:CState::m_mgr	field	CState::m_mgr	include/Gruntz/State.h	295	ours				af2086da2056	pending	
+field:CState::m_mgr	field	CState::m_mgr	include/Gruntz/State.h	391	ours				af2086da2056	pending	
 field:CState::m_ownedSurface0	field	CState::m_ownedSurface0	include/Gruntz/State.h	4	ours				af2086da2056	pending	
 field:CState::m_ownedSurface1	field	CState::m_ownedSurface1	include/Gruntz/State.h	4	ours				af2086da2056	pending	
 field:CState::m_previousStateId	field	CState::m_previousStateId	include/Gruntz/State.h	9	ours				af2086da2056	pending	
@@ -8166,11 +8161,11 @@ field:CState::m_reserved44	field	CState::m_reserved44	include/Gruntz/State.h	5	o
 field:CState::m_reserved48	field	CState::m_reserved48	include/Gruntz/State.h	5	ours		address-name		7f89dd212b2a	pending	
 field:CState::m_resourceArchive	field	CState::m_resourceArchive	include/Gruntz/State.h	30	ours				af2086da2056	pending	
 field:CState::m_returningToMenu	field	CState::m_returningToMenu	include/Gruntz/State.h	10	ours				af2086da2056	pending	
-field:CState::m_stateResources	field	CState::m_stateResources	include/Gruntz/State.h	44	ours				af2086da2056	pending	
+field:CState::m_stateResources	field	CState::m_stateResources	include/Gruntz/State.h	45	ours				af2086da2056	pending	
 field:CState::m_statusBarDragOffsetX	field	CState::m_statusBarDragOffsetX	include/Gruntz/State.h	6	ours				af2086da2056	pending	
 field:CState::m_statusBarDragOffsetY	field	CState::m_statusBarDragOffsetY	include/Gruntz/State.h	7	ours				af2086da2056	pending	
 field:CState::m_versionString	field	CState::m_versionString	include/Gruntz/State.h	6	ours				af2086da2056	pending	
-field:CState::m_world	field	CState::m_world	include/Gruntz/State.h	522	ours				af2086da2056	pending	
+field:CState::m_world	field	CState::m_world	include/Gruntz/State.h	523	ours				af2086da2056	pending	
 method:CState::CircleFadeIn	method	CState::CircleFadeIn	include/Gruntz/State.h	0	ours			fits	7062cb6e687d	keep	inferred: jump table: the pair, in and out, with one signature (was FadeLightToBackBuffer)
 method:CState::CircleFadeOut	method	CState::CircleFadeOut	include/Gruntz/State.h	0	ours			fits	7062cb6e687d	keep	inferred: jump table: the pair, in and out, with one signature (was FadeLightToBlack)
 method:CState::DisplayScreen	method	CState::DisplayScreen	include/Gruntz/State.h	1	ours			fits	7062cb6e687d	keep	inferred: jump table: with `LoadScreen` (was PresentTitlePage)
@@ -8837,9 +8832,9 @@ method:CToyPeek::ProcessState	method	CToyPeek::ProcessState	include/Gruntz/ToyPe
 file:TraitorMode.h	file	TraitorMode.h	include/Gruntz/TraitorMode.h	25	ours				b092b45ea2ed	keep	declares g_traitorMode
 global:g_traitorMode	global	g_traitorMode	include/Gruntz/TraitorMode.h	12	ours				75965b96beab	proven	the cheat toggle shows "Traitor Mode" for it (GruntzMgrCmd.cpp)
 file:TriggerGridDimensions.h	file	TriggerGridDimensions.h	include/Gruntz/TriggerGridDimensions.h	62	ours				1bd73bd91522	pending	
-enumerator:TM_UNITS_PER_PLAYER	enumerator	TM_UNITS_PER_PLAYER	include/Gruntz/TriggerGridDimensions.h	72	ours				ddb609283211	pending	
+enumerator:TM_UNITS_PER_PLAYER	enumerator	TM_UNITS_PER_PLAYER	include/Gruntz/TriggerGridDimensions.h	73	ours				ddb609283211	pending	
 file:TriggerMgr.h	file	TriggerMgr.h	include/Gruntz/TriggerMgr.h	15	ours				c7ca242e56c3	keep	inferred: named after its class, which the jump table names (was TileTriggerContainer.h)
-class:CTriggerMgr	class	CTriggerMgr	include/Gruntz/TriggerMgr.h	51	ours			fits	ea6c830f951d	proven	jump table: destructor, Init, Term, Update, Archive, Save, Load, RemoveAll and 8 members
+class:CTriggerMgr	class	CTriggerMgr	include/Gruntz/TriggerMgr.h	50	ours			fits	ea6c830f951d	proven	jump table: destructor, Init, Term, Update, Archive, Save, Load, RemoveAll and 8 members
 field:CTriggerMgr::m_brickStacks	field	CTriggerMgr::m_brickStacks	include/Gruntz/TriggerMgr.h	14	ours				1fae05026289	pending	
 field:CTriggerMgr::m_idleLogics	field	CTriggerMgr::m_idleLogics	include/Gruntz/TriggerMgr.h	20	ours				1fae05026289	pending	
 field:CTriggerMgr::m_initialized	field	CTriggerMgr::m_initialized	include/Gruntz/TriggerMgr.h	9	ours				1fae05026289	pending	
@@ -9557,15 +9552,15 @@ global:g_warpUStep	global	g_warpUStep	include/Image/WarpTextureBlit.h	6	ours				
 global:g_warpV	global	g_warpV	include/Image/WarpTextureBlit.h	12	ours				d8aebb2726a1	pending	
 global:g_warpVStep	global	g_warpVStep	include/Image/WarpTextureBlit.h	9	ours				d8aebb2726a1	pending	
 file:Ints.h	file	Ints.h	include/Ints.h	257	ours				147c9098506d	pending	
-typedef:b32	typedef	b32	include/Ints.h	2026	ours				384d2ce2574b	pending	
+typedef:b32	typedef	b32	include/Ints.h	2185	ours				384d2ce2574b	pending	
 typedef:i16	typedef	i16	include/Ints.h	65	ours				384d2ce2574b	pending	
-typedef:i32	typedef	i32	include/Ints.h	13055	ours				384d2ce2574b	pending	
+typedef:i32	typedef	i32	include/Ints.h	12853	ours				384d2ce2574b	pending	
 typedef:i64	typedef	i64	include/Ints.h	24	ours				384d2ce2574b	pending	
 typedef:i8	typedef	i8	include/Ints.h	3	ours				384d2ce2574b	pending	
 typedef:u16	typedef	u16	include/Ints.h	579	ours				384d2ce2574b	pending	
-typedef:u32	typedef	u32	include/Ints.h	1468	ours				384d2ce2574b	pending	
+typedef:u32	typedef	u32	include/Ints.h	1445	ours				384d2ce2574b	pending	
 typedef:u64	typedef	u64	include/Ints.h	0	ours				384d2ce2574b	pending	
-typedef:u8	typedef	u8	include/Ints.h	863	ours				384d2ce2574b	pending	
+typedef:u8	typedef	u8	include/Ints.h	851	ours				384d2ce2574b	pending	
 file:FileMem.h	file	FileMem.h	include/Io/FileMem.h	98	ours				96f42def7bbf	pending	
 class:CArchiver	class	CArchiver	include/Io/FileMem.h	336	ours			not judged: no destructor or default constructor has a jump	00744439eeba	proven	jump table: 125 slots, every Archive, Save and Load
 class:CFileMem	class	CFileMem	include/Io/FileMem.h	9	ours			not judged: no destructor or default constructor has a jump	00744439eeba	pending	
@@ -9899,13 +9894,15 @@ global:g_directPlaySerialProviderGuid	global	g_directPlaySerialProviderGuid	incl
 global:g_directPlayTcpIpProviderGuid	global	g_directPlayTcpIpProviderGuid	include/NetMgr/NetGuids.h	1	ours				b360acddbe2d	pending	
 global:g_unclassifiedProviderGuid	global	g_unclassifiedProviderGuid	include/NetMgr/NetGuids.h	1	ours				b360acddbe2d	pending	
 file:NetMgr.h	file	NetMgr.h	include/NetMgr/NetMgr.h	11	string	netmgr.h			2ff91518908f	auto:string	
-class:CMultiMgr	class	CMultiMgr	include/NetMgr/NetMgr.h	34	ours			fits	1f2bd8e205f3	proven	jump table: destructor, Init(CGruntzMgr*, CMulti*, CNetMgr*), Term, Reset, AddPlayer
-class:CMultiPlayer	class	CMultiPlayer	include/NetMgr/NetMgr.h	62	asset-key	"Multiplayer"		fits	ee53e834eb27	proven	jump table: constructor, destructor, GetName, Term, Init(CMulti*, CPlayerSlot*, int), Reset, Clear
-class:CNetMgr	class	CNetMgr	include/NetMgr/NetMgr.h	60	rtti	RTTI class CNetMgr		fits	adbee7eb8962	auto:rtti	
-class:CNetPlayerNode	class	CNetPlayerNode	include/NetMgr/NetMgr.h	74	ours			not judged: no destructor or default constructor has a jump	1f2bd8e205f3	pending	
-class:CNetSessionListNode	class	CNetSessionListNode	include/NetMgr/NetMgr.h	40	ours			not judged: no destructor or default constructor has a jump	1f2bd8e205f3	pending	
+class:CMultiMgr	class	CMultiMgr	include/NetMgr/NetMgr.h	32	ours			fits	1f2bd8e205f3	proven	jump table: destructor, Init(CGruntzMgr*, CMulti*, CNetMgr*), Term, Reset, AddPlayer
+class:CMultiPlayer	class	CMultiPlayer	include/NetMgr/NetMgr.h	61	asset-key	"Multiplayer"		fits	ee53e834eb27	proven	jump table: constructor, destructor, GetName, Term, Init(CMulti*, CPlayerSlot*, int), Reset, Clear
+class:CNetMgr	class	CNetMgr	include/NetMgr/NetMgr.h	57	rtti	RTTI class CNetMgr		fits	adbee7eb8962	auto:rtti	
+class:CPlayer	class	CPlayer	include/NetMgr/NetMgr.h	73	asset-key	"Player"		not judged: no destructor or default constructor has a jump	ee53e834eb27	keep	renamed from CNetPlayerNode. done; six functions that mention it fit, among them SendDataToPlayer, whose name a seventh proves without it
+class:CSession	class	CSession	include/NetMgr/NetMgr.h	42	ours			not judged: no destructor or default constructor has a jump	1f2bd8e205f3	keep	renamed from CNetSessionListNode. done; CSession::GetName and CMulti::CreateSession fit, each the first name tried
+enumerator:NET_ADVANCE_COUNT	enumerator	NET_ADVANCE_COUNT	include/NetMgr/NetMgr.h	7	ours				a10bc331dd38	pending	
+enumerator:NET_ADVANCE_NONE	enumerator	NET_ADVANCE_NONE	include/NetMgr/NetMgr.h	4	ours				a10bc331dd38	pending	
 field:CMultiMgr::m_batchBuilt	field	CMultiMgr::m_batchBuilt	include/NetMgr/NetMgr.h	7	ours				f00e1a14311a	pending	
-field:CMultiMgr::m_commandByTick	field	CMultiMgr::m_commandByTick	include/NetMgr/NetMgr.h	6	ours				f00e1a14311a	pending	
+field:CMultiMgr::m_commandByTick	field	CMultiMgr::m_commandByTick	include/NetMgr/NetMgr.h	5	ours				f00e1a14311a	pending	
 field:CMultiMgr::m_commandPeriod	field	CMultiMgr::m_commandPeriod	include/NetMgr/NetMgr.h	8	ours				f00e1a14311a	pending	
 field:CMultiMgr::m_commandRecords	field	CMultiMgr::m_commandRecords	include/NetMgr/NetMgr.h	15	ours				f00e1a14311a	pending	
 field:CMultiMgr::m_commandTick	field	CMultiMgr::m_commandTick	include/NetMgr/NetMgr.h	10	ours				f00e1a14311a	pending	
@@ -9914,7 +9911,7 @@ field:CMultiMgr::m_mgr	field	CMultiMgr::m_mgr	include/NetMgr/NetMgr.h	4	ours				
 field:CMultiMgr::m_netMgr	field	CMultiMgr::m_netMgr	include/NetMgr/NetMgr.h	7	ours				f00e1a14311a	pending	
 field:CMultiMgr::m_owner	field	CMultiMgr::m_owner	include/NetMgr/NetMgr.h	14	ours				f00e1a14311a	pending	
 field:CMultiMgr::m_sequence	field	CMultiMgr::m_sequence	include/NetMgr/NetMgr.h	14	ours				f00e1a14311a	pending	
-field:CMultiMgr::m_slots	field	CMultiMgr::m_slots	include/NetMgr/NetMgr.h	27	ours				f00e1a14311a	pending	
+field:CMultiMgr::m_slots	field	CMultiMgr::m_slots	include/NetMgr/NetMgr.h	30	ours				f00e1a14311a	pending	
 field:CMultiPlayer::m_contiguousSequence	field	CMultiPlayer::m_contiguousSequence	include/NetMgr/NetMgr.h	15	ours				f00e1a14311a	pending	
 field:CMultiPlayer::m_drainAckFlags	field	CMultiPlayer::m_drainAckFlags	include/NetMgr/NetMgr.h	4	ours				f00e1a14311a	pending	
 field:CMultiPlayer::m_drainSequence	field	CMultiPlayer::m_drainSequence	include/NetMgr/NetMgr.h	11	ours				f00e1a14311a	pending	
@@ -9950,14 +9947,6 @@ field:CNetOptionsStatePacket::m_payload	field	CNetOptionsStatePacket::m_payload	
 field:CNetOptionsStatePacket::m_value	field	CNetOptionsStatePacket::m_value	include/NetMgr/NetMgr.h	2	ours				f00e1a14311a	pending	
 field:CNetPacketPrefix::m_routeFlags	field	CNetPacketPrefix::m_routeFlags	include/NetMgr/NetMgr.h	2	ours				f00e1a14311a	pending	
 field:CNetPacketPrefix::m_routeSlot	field	CNetPacketPrefix::m_routeSlot	include/NetMgr/NetMgr.h	1	ours				f00e1a14311a	pending	
-field:CNetPlayerNode::m_flags	field	CNetPlayerNode::m_flags	include/NetMgr/NetMgr.h	1	ours				f00e1a14311a	pending	
-field:CNetPlayerNode::m_listPosition	field	CNetPlayerNode::m_listPosition	include/NetMgr/NetMgr.h	4	ours				f00e1a14311a	pending	
-field:CNetPlayerNode::m_longName	field	CNetPlayerNode::m_longName	include/NetMgr/NetMgr.h	1	ours				f00e1a14311a	pending	
-field:CNetPlayerNode::m_ownedBufferA	field	CNetPlayerNode::m_ownedBufferA	include/NetMgr/NetMgr.h	5	ours				f00e1a14311a	pending	
-field:CNetPlayerNode::m_ownedBufferB	field	CNetPlayerNode::m_ownedBufferB	include/NetMgr/NetMgr.h	5	ours				f00e1a14311a	pending	
-field:CNetPlayerNode::m_playerId	field	CNetPlayerNode::m_playerId	include/NetMgr/NetMgr.h	4	ours				f00e1a14311a	pending	
-field:CNetPlayerNode::m_reserved1c	field	CNetPlayerNode::m_reserved1c	include/NetMgr/NetMgr.h	1	ours		address-name		e0c99a39b97e	pending	
-field:CNetPlayerNode::m_shortName	field	CNetPlayerNode::m_shortName	include/NetMgr/NetMgr.h	2	ours				f00e1a14311a	pending	
 field:CNetPlayerRecord::m_active	field	CNetPlayerRecord::m_active	include/NetMgr/NetMgr.h	2	ours				f00e1a14311a	pending	
 field:CNetPlayerRecord::m_color	field	CNetPlayerRecord::m_color	include/NetMgr/NetMgr.h	2	ours				f00e1a14311a	pending	
 field:CNetPlayerRecord::m_difficulty	field	CNetPlayerRecord::m_difficulty	include/NetMgr/NetMgr.h	2	ours				f00e1a14311a	pending	
@@ -9993,8 +9982,6 @@ field:CNetPlayerUpdatePacket::m_networkPlayerId	field	CNetPlayerUpdatePacket::m_
 field:CNetPlayerUpdatePacket::m_pad10	field	CNetPlayerUpdatePacket::m_pad10	include/NetMgr/NetMgr.h	0	ours		address-name		e0c99a39b97e	pending	
 field:CNetPlayerUpdatePacket::m_playerIndex	field	CNetPlayerUpdatePacket::m_playerIndex	include/NetMgr/NetMgr.h	2	ours				f00e1a14311a	pending	
 field:CNetPlayerUpdatePacket::m_ready	field	CNetPlayerUpdatePacket::m_ready	include/NetMgr/NetMgr.h	2	ours				f00e1a14311a	pending	
-field:CNetSessionListNode::m_listPosition	field	CNetSessionListNode::m_listPosition	include/NetMgr/NetMgr.h	3	ours				f00e1a14311a	pending	
-field:CNetSessionListNode::m_sessionDesc	field	CNetSessionListNode::m_sessionDesc	include/NetMgr/NetMgr.h	24	ours				f00e1a14311a	pending	
 field:CNetValuePacket::m_flags	field	CNetValuePacket::m_flags	include/NetMgr/NetMgr.h	8	ours				f00e1a14311a	pending	
 field:CNetValuePacket::m_messageId	field	CNetValuePacket::m_messageId	include/NetMgr/NetMgr.h	6	ours				f00e1a14311a	pending	
 field:CNetValuePacket::m_padc	field	CNetValuePacket::m_padc	include/NetMgr/NetMgr.h	0	ours				f00e1a14311a	pending	
@@ -10009,7 +9996,7 @@ field:CNetVersionPacket::m_remoteVersion	field	CNetVersionPacket::m_remoteVersio
 field:CNetWireMsg::m_bytes	field	CNetWireMsg::m_bytes	include/NetMgr/NetMgr.h	3	ours				f00e1a14311a	pending	
 field:CNetWireMsg::m_chat	field	CNetWireMsg::m_chat	include/NetMgr/NetMgr.h	1	ours				f00e1a14311a	pending	
 field:CNetWireMsg::m_dwords	field	CNetWireMsg::m_dwords	include/NetMgr/NetMgr.h	0	ours				f00e1a14311a	pending	
-field:CNetWireMsg::m_gameConfig	field	CNetWireMsg::m_gameConfig	include/NetMgr/NetMgr.h	1	ours				f00e1a14311a	pending	
+field:CNetWireMsg::m_gameSettings	field	CNetWireMsg::m_gameSettings	include/NetMgr/NetMgr.h	1	ours				f00e1a14311a	keep	renamed from CNetWireMsg::m_gameConfig. done; ours; the same words
 field:CNetWireMsg::m_msg	field	CNetWireMsg::m_msg	include/NetMgr/NetMgr.h	1	ours				f00e1a14311a	pending	
 field:CNetWireMsg::m_playerCreated	field	CNetWireMsg::m_playerCreated	include/NetMgr/NetMgr.h	2	ours				f00e1a14311a	pending	
 field:CNetWireMsg::m_playerDestroyed	field	CNetWireMsg::m_playerDestroyed	include/NetMgr/NetMgr.h	4	ours				f00e1a14311a	pending	
@@ -10019,6 +10006,16 @@ field:CNetWireMsg::m_playerUpdate	field	CNetWireMsg::m_playerUpdate	include/NetM
 field:CNetWireMsg::m_prefix	field	CNetWireMsg::m_prefix	include/NetMgr/NetMgr.h	3	ours				f00e1a14311a	pending	
 field:CNetWireMsg::m_system	field	CNetWireMsg::m_system	include/NetMgr/NetMgr.h	6	ours				f00e1a14311a	pending	
 field:CNetWireMsg::m_versionCheck	field	CNetWireMsg::m_versionCheck	include/NetMgr/NetMgr.h	1	ours				f00e1a14311a	pending	
+field:CPlayer::m_flags	field	CPlayer::m_flags	include/NetMgr/NetMgr.h	1	ours				f00e1a14311a	pending	
+field:CPlayer::m_formalName	field	CPlayer::m_formalName	include/NetMgr/NetMgr.h	1	ours				f00e1a14311a	keep	renamed from CNetPlayerNode::m_longName. done; the formal name of DirectPlay, beside m_friendlyName
+field:CPlayer::m_friendlyName	field	CPlayer::m_friendlyName	include/NetMgr/NetMgr.h	2	ours				f00e1a14311a	keep	renamed from CNetPlayerNode::m_shortName. done; GetFriendlyName returns it
+field:CPlayer::m_listPosition	field	CPlayer::m_listPosition	include/NetMgr/NetMgr.h	4	ours				f00e1a14311a	pending	
+field:CPlayer::m_ownedBufferA	field	CPlayer::m_ownedBufferA	include/NetMgr/NetMgr.h	5	ours				f00e1a14311a	pending	
+field:CPlayer::m_ownedBufferB	field	CPlayer::m_ownedBufferB	include/NetMgr/NetMgr.h	5	ours				f00e1a14311a	pending	
+field:CPlayer::m_playerId	field	CPlayer::m_playerId	include/NetMgr/NetMgr.h	4	ours				f00e1a14311a	pending	
+field:CPlayer::m_reserved1c	field	CPlayer::m_reserved1c	include/NetMgr/NetMgr.h	1	ours		address-name		e0c99a39b97e	pending	
+field:CSession::m_listPosition	field	CSession::m_listPosition	include/NetMgr/NetMgr.h	3	ours				f00e1a14311a	pending	
+field:CSession::m_sessionDesc	field	CSession::m_sessionDesc	include/NetMgr/NetMgr.h	24	ours				f00e1a14311a	pending	
 field:GruntRec::m_checksum	field	GruntRec::m_checksum	include/NetMgr/NetMgr.h	9	ours				f00e1a14311a	pending	
 field:GruntRec::m_entryCount	field	GruntRec::m_entryCount	include/NetMgr/NetMgr.h	8	ours				f00e1a14311a	pending	
 field:GruntRec::m_payload	field	GruntRec::m_payload	include/NetMgr/NetMgr.h	5	ours				f00e1a14311a	pending	
@@ -10033,51 +10030,48 @@ global:g_cfgWord	global	g_cfgWord	include/NetMgr/NetMgr.h	1	ours				f3032241b177
 global:g_dplayAppGuid	global	g_dplayAppGuid	include/NetMgr/NetMgr.h	2	ours				f3032241b177	pending	
 global:g_dropPlayerId	global	g_dropPlayerId	include/NetMgr/NetMgr.h	7	ours				f3032241b177	pending	
 global:g_localVersion	global	g_localVersion	include/NetMgr/NetMgr.h	4	ours				f3032241b177	pending	
-global:g_netChatPacket	global	g_netChatPacket	include/NetMgr/NetMgr.h	5	ours				f3032241b177	pending	
-global:g_optionsClosedPacket	global	g_optionsClosedPacket	include/NetMgr/NetMgr.h	4	ours				f3032241b177	pending	
-global:g_optionsOpenedPacket	global	g_optionsOpenedPacket	include/NetMgr/NetMgr.h	4	ours				f3032241b177	pending	
 global:g_playerRosterChanged	global	g_playerRosterChanged	include/NetMgr/NetMgr.h	9	ours				f3032241b177	pending	
 global:g_playersInOptionsCount	global	g_playersInOptionsCount	include/NetMgr/NetMgr.h	5	ours				f3032241b177	pending	
-global:g_recvBuffer	global	g_recvBuffer	include/NetMgr/NetMgr.h	3	ours				f3032241b177	pending	
 global:g_remoteVersion	global	g_remoteVersion	include/NetMgr/NetMgr.h	2	ours				f3032241b177	pending	
 global:g_validateProviders	global	g_validateProviders	include/NetMgr/NetMgr.h	2	ours				f3032241b177	pending	
 macro:NETMGR_H_FILE	macro	NETMGR_H_FILE	include/NetMgr/NetMgr.h	1	ours				26badf9474d6	pending	
 method:CMultiMgr::AddPlayer	method	CMultiMgr::AddPlayer	include/NetMgr/NetMgr.h	1	ours			fits	82f994bc5a7f	proven	jump table: 1 slot, with the class CMultiPlayer (was CreateSlot)
 method:CMultiMgr::AdvanceFrame	method	CMultiMgr::AdvanceFrame	include/NetMgr/NetMgr.h	1	ours			fits	82f994bc5a7f	proven	jump table: a lead of the second list that fits the narrower slot (was AdvanceTick)
-method:CMultiMgr::AllActiveLatenciesWithin	method	CMultiMgr::AllActiveLatenciesWithin	include/NetMgr/NetMgr.h	1	ours			out	82f994bc5a7f	pending	
 method:CMultiMgr::AllPeerWindowsReached	method	CMultiMgr::AllPeerWindowsReached	include/NetMgr/NetMgr.h	0	ours			out	82f994bc5a7f	pending	
 method:CMultiMgr::BuildGruntzCrcInfo	method	CMultiMgr::BuildGruntzCrcInfo	include/NetMgr/NetMgr.h	0	ours			out	82f994bc5a7f	pending	
 method:CMultiMgr::CheckDroppedPlayers	method	CMultiMgr::CheckDroppedPlayers	include/NetMgr/NetMgr.h	1	ours			fits	82f994bc5a7f	keep	inferred: jump table: likely (was ReconcileDrainingSlots)
+method:CMultiMgr::Clear	method	CMultiMgr::Clear	include/NetMgr/NetMgr.h	1	ours			fits	82f994bc5a7f	keep	renamed from CMultiMgr::InitializeFields. done; fits its slot in the jump table; the constructor calls it, as CMultiPlayer has a Clear
 method:CMultiMgr::ComputeChecksum	method	CMultiMgr::ComputeChecksum	include/NetMgr/NetMgr.h	2	ours			out	82f994bc5a7f	pending	
 method:CMultiMgr::Dispatch	method	CMultiMgr::Dispatch	include/NetMgr/NetMgr.h	1	ours			out	82f994bc5a7f	pending	
 method:CMultiMgr::DispatchSystemMessage	method	CMultiMgr::DispatchSystemMessage	include/NetMgr/NetMgr.h	1	ours			out	82f994bc5a7f	pending	
-method:CMultiMgr::FindLaggingSlot	method	CMultiMgr::FindLaggingSlot	include/NetMgr/NetMgr.h	2	ours			out	82f994bc5a7f	pending	
 method:CMultiMgr::FindSlotByPlayerId	method	CMultiMgr::FindSlotByPlayerId	include/NetMgr/NetMgr.h	5	ours			out	82f994bc5a7f	pending	
 method:CMultiMgr::GetCommandAtTick	method	CMultiMgr::GetCommandAtTick	include/NetMgr/NetMgr.h	1	ours			out	82f994bc5a7f	pending	
 method:CMultiMgr::GetCommandTick	method	CMultiMgr::GetCommandTick	include/NetMgr/NetMgr.h	5	ours			not judged: no retail address	82f994bc5a7f	pending	
+method:CMultiMgr::GetDeadPlayer	method	CMultiMgr::GetDeadPlayer	include/NetMgr/NetMgr.h	2	ours			fits	82f994bc5a7f	keep	renamed from CMultiMgr::FindLaggingSlot. done; fits its slot in the jump table with unsigned long; one set with IsEveryoneAlive
 method:CMultiMgr::Init	method	CMultiMgr::Init	include/NetMgr/NetMgr.h	1	ours			fits	82f994bc5a7f	proven	jump table: common to the managers (was Initialize)
-method:CMultiMgr::InitializeFields	method	CMultiMgr::InitializeFields	include/NetMgr/NetMgr.h	1	ours			out	82f994bc5a7f	pending	
+method:CMultiMgr::IsEveryoneAlive	method	CMultiMgr::IsEveryoneAlive	include/NetMgr/NetMgr.h	1	ours			fits	82f994bc5a7f	keep	renamed from CMultiMgr::AllActiveLatenciesWithin. done; fits its slot in the jump table with unsigned long; with GetDeadPlayer and KeepEveryoneAlive one set of names, all fit
+method:CMultiMgr::KeepEveryoneAlive	method	CMultiMgr::KeepEveryoneAlive	include/NetMgr/NetMgr.h	3	ours			fits	82f994bc5a7f	keep	renamed from CMultiMgr::ResetLatencies. done; fits its slot in the jump table; one set with IsEveryoneAlive
 method:CMultiMgr::ReadyForSequence	method	CMultiMgr::ReadyForSequence	include/NetMgr/NetMgr.h	1	ours			out	82f994bc5a7f	pending	
 method:CMultiMgr::ReceiveMessages	method	CMultiMgr::ReceiveMessages	include/NetMgr/NetMgr.h	1	ours			fits	82f994bc5a7f	proven	jump table: `CMulti` has the same member (was Poll)
 method:CMultiMgr::RecordPeerWindowForAllSlots	method	CMultiMgr::RecordPeerWindowForAllSlots	include/NetMgr/NetMgr.h	0	ours			out	82f994bc5a7f	pending	
 method:CMultiMgr::RecordSequenceForAllSlots	method	CMultiMgr::RecordSequenceForAllSlots	include/NetMgr/NetMgr.h	0	ours			out	82f994bc5a7f	pending	
-method:CMultiMgr::RelayDrainingRecords	method	CMultiMgr::RelayDrainingRecords	include/NetMgr/NetMgr.h	1	ours			out	82f994bc5a7f	pending	
 method:CMultiMgr::Reset	method	CMultiMgr::Reset	include/NetMgr/NetMgr.h	2	ours			fits	82f994bc5a7f	proven	jump table: common to the managers (was ResetRound)
-method:CMultiMgr::ResetLatencies	method	CMultiMgr::ResetLatencies	include/NetMgr/NetMgr.h	3	ours			out	82f994bc5a7f	pending	
 method:CMultiMgr::ScheduleCommand	method	CMultiMgr::ScheduleCommand	include/NetMgr/NetMgr.h	1	ours			out	82f994bc5a7f	pending	
-method:CMultiMgr::SendGruntRecord	method	CMultiMgr::SendGruntRecord	include/NetMgr/NetMgr.h	1	ours			out	82f994bc5a7f	pending	
+method:CMultiMgr::SendDropMessage	method	CMultiMgr::SendDropMessage	include/NetMgr/NetMgr.h	1	ours			out	82f994bc5a7f	keep	renamed from CMultiMgr::SendGruntRecord. done; inferred: the one message of SendDropMessages; the record type is not known
+method:CMultiMgr::SendDropMessages	method	CMultiMgr::SendDropMessages	include/NetMgr/NetMgr.h	1	ours			fits	82f994bc5a7f	keep	renamed from CMultiMgr::RelayDrainingRecords. done; fits its slot in the jump table; pair of SendNormalMessages
 method:CMultiMgr::SendMessages	method	CMultiMgr::SendMessages	include/NetMgr/NetMgr.h	1	ours			fits	82f994bc5a7f	keep	inferred: jump table: with `ReceiveMessages(unsigned long)` (was SendTick)
-method:CMultiMgr::SendPendingRecords	method	CMultiMgr::SendPendingRecords	include/NetMgr/NetMgr.h	1	ours			out	82f994bc5a7f	pending	
-method:CMultiMgr::SendRecord	method	CMultiMgr::SendRecord	include/NetMgr/NetMgr.h	5	ours			out	82f994bc5a7f	pending	
+method:CMultiMgr::SendNormalMessage	method	CMultiMgr::SendNormalMessage	include/NetMgr/NetMgr.h	5	ours			fits	82f994bc5a7f	keep	renamed from CMultiMgr::SendRecord. done; fits its slot in the jump table; the one message of SendNormalMessages
+method:CMultiMgr::SendNormalMessages	method	CMultiMgr::SendNormalMessages	include/NetMgr/NetMgr.h	1	ours			fits	82f994bc5a7f	keep	renamed from CMultiMgr::SendPendingRecords. done; fits its slot in the jump table; SendMessages calls it and SendDropMessages, and it SendNormalMessage: all three fit
 method:CMultiMgr::SetLocalPlayer	method	CMultiMgr::SetLocalPlayer	include/NetMgr/NetMgr.h	1	ours			not judged: no retail address	82f994bc5a7f	pending	
 method:CMultiMgr::Term	method	CMultiMgr::Term	include/NetMgr/NetMgr.h	1	ours			fits	82f994bc5a7f	proven	jump table: common to the managers (was Shutdown)
 method:CMultiMgr::VerifyChecksums	method	CMultiMgr::VerifyChecksums	include/NetMgr/NetMgr.h	1	ours			out	82f994bc5a7f	pending	
+method:CMultiPlayer::AddAdvance	method	CMultiPlayer::AddAdvance	include/NetMgr/NetMgr.h	3	ours			fits	82f994bc5a7f	keep	renamed from CMultiPlayer::AddSequence. done; fits its slot in the jump table; AddAdvance, RemoveAdvance, IsAdvance and ClearAdvance all fit as public members
 method:CMultiPlayer::AddRecord	method	CMultiPlayer::AddRecord	include/NetMgr/NetMgr.h	1	ours			out	82f994bc5a7f	pending	
-method:CMultiPlayer::AddSequence	method	CMultiPlayer::AddSequence	include/NetMgr/NetMgr.h	3	ours			out	82f994bc5a7f	pending	
+method:CMultiPlayer::AdvanceToString	method	CMultiPlayer::AdvanceToString	include/NetMgr/NetMgr.h	0	ours			out	82f994bc5a7f	pending	
 method:CMultiPlayer::Clear	method	CMultiPlayer::Clear	include/NetMgr/NetMgr.h	1	ours			fits	82f994bc5a7f	proven	jump table: 1 slot (was ClearDrainAcks)
+method:CMultiPlayer::ClearAdvance	method	CMultiPlayer::ClearAdvance	include/NetMgr/NetMgr.h	6	ours			fits	82f994bc5a7f	keep	renamed from CMultiPlayer::ClearSequenceSet. done; fits its slot in the jump table; one of four
+method:CMultiPlayer::ClearCommandWindow	method	CMultiPlayer::ClearCommandWindow	include/NetMgr/NetMgr.h	5	ours			not judged: no retail address	82f994bc5a7f	pending	
 method:CMultiPlayer::ClearRecords	method	CMultiPlayer::ClearRecords	include/NetMgr/NetMgr.h	2	ours			out	82f994bc5a7f	pending	
-method:CMultiPlayer::ClearSequenceSet	method	CMultiPlayer::ClearSequenceSet	include/NetMgr/NetMgr.h	6	ours			out	82f994bc5a7f	pending	
-method:CMultiPlayer::ContainsSequence	method	CMultiPlayer::ContainsSequence	include/NetMgr/NetMgr.h	9	ours			out	82f994bc5a7f	pending	
 method:CMultiPlayer::DrainAcknowledged	method	CMultiPlayer::DrainAcknowledged	include/NetMgr/NetMgr.h	1	ours			out	82f994bc5a7f	pending	
 method:CMultiPlayer::Drop	method	CMultiPlayer::Drop	include/NetMgr/NetMgr.h	2	ours			fits	82f994bc5a7f	keep	inferred: jump table: likely (was BeginDrain)
 method:CMultiPlayer::FindRecord	method	CMultiPlayer::FindRecord	include/NetMgr/NetMgr.h	3	ours			out	82f994bc5a7f	pending	
@@ -10087,6 +10081,7 @@ method:CMultiPlayer::GetPlayer	method	CMultiPlayer::GetPlayer	include/NetMgr/Net
 method:CMultiPlayer::GetRecordRange	method	CMultiPlayer::GetRecordRange	include/NetMgr/NetMgr.h	1	ours			out	82f994bc5a7f	pending	
 method:CMultiPlayer::HasReceivedThrough	method	CMultiPlayer::HasReceivedThrough	include/NetMgr/NetMgr.h	2	ours			not judged: no retail address	82f994bc5a7f	pending	
 method:CMultiPlayer::Init	method	CMultiPlayer::Init	include/NetMgr/NetMgr.h	1	ours			fits	82f994bc5a7f	proven	jump table: common to the managers (was Initialize)
+method:CMultiPlayer::IsAdvance	method	CMultiPlayer::IsAdvance	include/NetMgr/NetMgr.h	9	ours			fits	82f994bc5a7f	keep	renamed from CMultiPlayer::ContainsSequence. done; fits its slot in the jump table; one of four
 method:CMultiPlayer::IsDraining	method	CMultiPlayer::IsDraining	include/NetMgr/NetMgr.h	15	ours			not judged: no retail address	82f994bc5a7f	pending	
 method:CMultiPlayer::PeerReceivedAhead	method	CMultiPlayer::PeerReceivedAhead	include/NetMgr/NetMgr.h	10	ours			not judged: no retail address	82f994bc5a7f	pending	
 method:CMultiPlayer::ProcessPacket	method	CMultiPlayer::ProcessPacket	include/NetMgr/NetMgr.h	1	ours			out	82f994bc5a7f	pending	
@@ -10094,8 +10089,8 @@ method:CMultiPlayer::QueueRecord	method	CMultiPlayer::QueueRecord	include/NetMgr
 method:CMultiPlayer::ReceivedAhead	method	CMultiPlayer::ReceivedAhead	include/NetMgr/NetMgr.h	10	ours			not judged: no retail address	82f994bc5a7f	pending	
 method:CMultiPlayer::RecordPeerWindowBase	method	CMultiPlayer::RecordPeerWindowBase	include/NetMgr/NetMgr.h	2	ours			out	82f994bc5a7f	pending	
 method:CMultiPlayer::RecordReceivedSequence	method	CMultiPlayer::RecordReceivedSequence	include/NetMgr/NetMgr.h	2	ours			out	82f994bc5a7f	pending	
+method:CMultiPlayer::RemoveAdvance	method	CMultiPlayer::RemoveAdvance	include/NetMgr/NetMgr.h	3	ours			fits	82f994bc5a7f	keep	renamed from CMultiPlayer::RemoveSequence. done; fits its slot in the jump table; one of four
 method:CMultiPlayer::RemoveRecord	method	CMultiPlayer::RemoveRecord	include/NetMgr/NetMgr.h	2	ours			out	82f994bc5a7f	pending	
-method:CMultiPlayer::RemoveSequence	method	CMultiPlayer::RemoveSequence	include/NetMgr/NetMgr.h	3	ours			out	82f994bc5a7f	pending	
 method:CMultiPlayer::Reset	method	CMultiPlayer::Reset	include/NetMgr/NetMgr.h	4	ours			fits	82f994bc5a7f	proven	jump table: 3 of 3 with CMultiMgr::Reset and CVoiceMgr::Reset (was ClearSyncState)
 method:CMultiPlayer::Term	method	CMultiPlayer::Term	include/NetMgr/NetMgr.h	2	ours			fits	82f994bc5a7f	proven	jump table: common to the managers (was ResetSlot)
 method:CNetMgr::AddPlayer	method	CNetMgr::AddPlayer	include/NetMgr/NetMgr.h	3	ours			not judged: library object	82f994bc5a7f	pending	
@@ -10146,14 +10141,14 @@ method:CNetMgr::SendById	method	CNetMgr::SendById	include/NetMgr/NetMgr.h	4	ours
 method:CNetMgr::SendEx	method	CNetMgr::SendEx	include/NetMgr/NetMgr.h	0	ours			not judged: library object	82f994bc5a7f	pending	
 method:CNetMgr::SetReportMode	method	CNetMgr::SetReportMode	include/NetMgr/NetMgr.h	0	ours			not judged: library object	82f994bc5a7f	pending	
 method:CNetMgr::SetSelectedSession	method	CNetMgr::SetSelectedSession	include/NetMgr/NetMgr.h	3	ours			not judged: no retail address	82f994bc5a7f	pending	
-method:CNetPlayerNode::GetPlayerId	method	CNetPlayerNode::GetPlayerId	include/NetMgr/NetMgr.h	23	ours			not judged: no retail address	82f994bc5a7f	pending	
-method:CNetPlayerNode::Initialize	method	CNetPlayerNode::Initialize	include/NetMgr/NetMgr.h	1	ours			not judged: library object	82f994bc5a7f	pending	
-method:CNetPlayerNode::ShortName	method	CNetPlayerNode::ShortName	include/NetMgr/NetMgr.h	2	ours			out	82f994bc5a7f	pending	
-method:CNetSessionListNode::FreeSessionStrings	method	CNetSessionListNode::FreeSessionStrings	include/NetMgr/NetMgr.h	1	ours			not judged: library object	82f994bc5a7f	pending	
-method:CNetSessionListNode::Initialize	method	CNetSessionListNode::Initialize	include/NetMgr/NetMgr.h	1	ours			not judged: library object	82f994bc5a7f	pending	
-method:CNetSessionListNode::SessionName	method	CNetSessionListNode::SessionName	include/NetMgr/NetMgr.h	1	ours			out	82f994bc5a7f	pending	
-struct:CNetChatPacket	struct	CNetChatPacket	include/NetMgr/NetMgr.h	4	ours			not judged: no destructor or default constructor has a jump	826a9783e841	pending	
-struct:CNetOptionsStatePacket	struct	CNetOptionsStatePacket	include/NetMgr/NetMgr.h	6	ours			not judged: no destructor or default constructor has a jump	826a9783e841	pending	
+method:CPlayer::GetFriendlyName	method	CPlayer::GetFriendlyName	include/NetMgr/NetMgr.h	2	ours			fits	82f994bc5a7f	keep	renamed from CNetPlayerNode::ShortName. done; fits its slot in the jump table with class CPlayer; the friendly name of DirectPlay
+method:CPlayer::GetPlayerId	method	CPlayer::GetPlayerId	include/NetMgr/NetMgr.h	23	ours			not judged: no retail address	82f994bc5a7f	pending	
+method:CPlayer::Initialize	method	CPlayer::Initialize	include/NetMgr/NetMgr.h	1	ours			not judged: library object	82f994bc5a7f	pending	
+method:CSession::FreeSessionStrings	method	CSession::FreeSessionStrings	include/NetMgr/NetMgr.h	1	ours			not judged: library object	82f994bc5a7f	pending	
+method:CSession::GetName	method	CSession::GetName	include/NetMgr/NetMgr.h	1	ours			fits	82f994bc5a7f	keep	renamed from CNetSessionListNode::SessionName. done; fits its slot in the jump table with class CSession
+method:CSession::Initialize	method	CSession::Initialize	include/NetMgr/NetMgr.h	1	ours			not judged: library object	82f994bc5a7f	pending	
+struct:CNetChatPacket	struct	CNetChatPacket	include/NetMgr/NetMgr.h	3	ours			not judged: no destructor or default constructor has a jump	826a9783e841	pending	
+struct:CNetOptionsStatePacket	struct	CNetOptionsStatePacket	include/NetMgr/NetMgr.h	4	ours			not judged: no destructor or default constructor has a jump	826a9783e841	pending	
 struct:CNetPacketPrefix	struct	CNetPacketPrefix	include/NetMgr/NetMgr.h	3	ours			not judged: no destructor or default constructor has a jump	826a9783e841	pending	
 struct:CNetPlayerRecord	struct	CNetPlayerRecord	include/NetMgr/NetMgr.h	1	ours			not judged: no destructor or default constructor has a jump	826a9783e841	pending	
 struct:CNetPlayerRegistrationPacket	struct	CNetPlayerRegistrationPacket	include/NetMgr/NetMgr.h	6	ours			not judged: no destructor or default constructor has a jump	826a9783e841	pending	
@@ -10169,63 +10164,63 @@ global:g_code	global	g_code	include/NetMgr/NetMgrReportError.h	7	ours				e5a0b70
 global:g_szCode	global	g_szCode	include/NetMgr/NetMgrReportError.h	7	ours				e5a0b70cbfc9	pending	
 global:g_szMsg	global	g_szMsg	include/NetMgr/NetMgrReportError.h	6	ours				e5a0b70cbfc9	pending	
 file:NetMsgId.h	file	NetMsgId.h	include/NetMgr/NetMsgId.h	18	ours				afc4377c81da	pending	
-enum:NetMsgId	enum	NetMsgId	include/NetMgr/NetMsgId.h	19	ours				f4c2c5c25dfb	pending	
+enum:NetMsgId	enum	NetMsgId	include/NetMgr/NetMsgId.h	15	ours				f4c2c5c25dfb	pending	
 enumerator:NET_PACKET_APPLICATION	enumerator	NET_PACKET_APPLICATION	include/NetMgr/NetMsgId.h	20	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::NETMSG_ACK_LATENCY_REPORT	enumerator	NetMsgId::NETMSG_ACK_LATENCY_REPORT	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::NETMSG_ALL_PLAYERS_READY	enumerator	NetMsgId::NETMSG_ALL_PLAYERS_READY	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::NETMSG_APPLY_PLAYER_DROP	enumerator	NetMsgId::NETMSG_APPLY_PLAYER_DROP	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::NETMSG_CHAT_LINE	enumerator	NetMsgId::NETMSG_CHAT_LINE	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::NETMSG_ACK_LATENCY_REPORT	enumerator	NetMsgId::NETMSG_ACK_LATENCY_REPORT	include/NetMgr/NetMsgId.h	3	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::NETMSG_ALL_PLAYERS_READY	enumerator	NetMsgId::NETMSG_ALL_PLAYERS_READY	include/NetMgr/NetMsgId.h	4	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::NETMSG_APPLY_PLAYER_DROP	enumerator	NetMsgId::NETMSG_APPLY_PLAYER_DROP	include/NetMgr/NetMsgId.h	3	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::NETMSG_CHAT_LINE	enumerator	NetMsgId::NETMSG_CHAT_LINE	include/NetMgr/NetMsgId.h	3	ours				81f434a9db3f	pending	
 enumerator:NetMsgId::NETMSG_COLOR_REJECTED	enumerator	NetMsgId::NETMSG_COLOR_REJECTED	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::NETMSG_CONFIG	enumerator	NetMsgId::NETMSG_CONFIG	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::NETMSG_CONFIG	enumerator	NetMsgId::NETMSG_CONFIG	include/NetMgr/NetMsgId.h	3	ours				81f434a9db3f	pending	
 enumerator:NetMsgId::NETMSG_DROP_TIMEOUT	enumerator	NetMsgId::NETMSG_DROP_TIMEOUT	include/NetMgr/NetMsgId.h	1	ours				81f434a9db3f	pending	
 enumerator:NetMsgId::NETMSG_GAME_CLOSED	enumerator	NetMsgId::NETMSG_GAME_CLOSED	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
 enumerator:NetMsgId::NETMSG_GAME_FULL	enumerator	NetMsgId::NETMSG_GAME_FULL	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
 enumerator:NetMsgId::NETMSG_KEEP_ALIVE	enumerator	NetMsgId::NETMSG_KEEP_ALIVE	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
 enumerator:NetMsgId::NETMSG_LATENCY_PROBE	enumerator	NetMsgId::NETMSG_LATENCY_PROBE	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
 enumerator:NetMsgId::NETMSG_LATENCY_REPLY	enumerator	NetMsgId::NETMSG_LATENCY_REPLY	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::NETMSG_LEVEL_CHECKSUM	enumerator	NetMsgId::NETMSG_LEVEL_CHECKSUM	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::NETMSG_LEVEL_CHECKSUM	enumerator	NetMsgId::NETMSG_LEVEL_CHECKSUM	include/NetMgr/NetMsgId.h	4	ours				81f434a9db3f	pending	
 enumerator:NetMsgId::NETMSG_OPTIONS_CLOSED	enumerator	NetMsgId::NETMSG_OPTIONS_CLOSED	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
 enumerator:NetMsgId::NETMSG_OPTIONS_OPENED	enumerator	NetMsgId::NETMSG_OPTIONS_OPENED	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
 enumerator:NetMsgId::NETMSG_OUT_OF_SYNC	enumerator	NetMsgId::NETMSG_OUT_OF_SYNC	include/NetMgr/NetMsgId.h	3	ours				81f434a9db3f	pending	
 enumerator:NetMsgId::NETMSG_OUT_OF_SYNC_REPORT	enumerator	NetMsgId::NETMSG_OUT_OF_SYNC_REPORT	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::NETMSG_PAUSE	enumerator	NetMsgId::NETMSG_PAUSE	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::NETMSG_PAUSE	enumerator	NetMsgId::NETMSG_PAUSE	include/NetMgr/NetMsgId.h	3	ours				81f434a9db3f	pending	
 enumerator:NetMsgId::NETMSG_PLAYER_LEFT	enumerator	NetMsgId::NETMSG_PLAYER_LEFT	include/NetMgr/NetMsgId.h	3	ours				81f434a9db3f	pending	
 enumerator:NetMsgId::NETMSG_PLAYER_READY	enumerator	NetMsgId::NETMSG_PLAYER_READY	include/NetMgr/NetMsgId.h	3	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::NETMSG_PLAYER_TABLE	enumerator	NetMsgId::NETMSG_PLAYER_TABLE	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::NETMSG_REGISTER_PLAYER	enumerator	NetMsgId::NETMSG_REGISTER_PLAYER	include/NetMgr/NetMsgId.h	3	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::NETMSG_REMOVED_BY_HOST	enumerator	NetMsgId::NETMSG_REMOVED_BY_HOST	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::NETMSG_REQUEST_CONFIG	enumerator	NetMsgId::NETMSG_REQUEST_CONFIG	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::NETMSG_PLAYER_TABLE	enumerator	NetMsgId::NETMSG_PLAYER_TABLE	include/NetMgr/NetMsgId.h	3	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::NETMSG_REGISTER_PLAYER	enumerator	NetMsgId::NETMSG_REGISTER_PLAYER	include/NetMgr/NetMsgId.h	4	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::NETMSG_REMOVED_BY_HOST	enumerator	NetMsgId::NETMSG_REMOVED_BY_HOST	include/NetMgr/NetMsgId.h	3	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::NETMSG_REQUEST_CONFIG	enumerator	NetMsgId::NETMSG_REQUEST_CONFIG	include/NetMgr/NetMsgId.h	3	ours				81f434a9db3f	pending	
 enumerator:NetMsgId::NETMSG_REQUEST_PLAYER_TABLE	enumerator	NetMsgId::NETMSG_REQUEST_PLAYER_TABLE	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::NETMSG_UPDATE_PLAYER	enumerator	NetMsgId::NETMSG_UPDATE_PLAYER	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::NETMSG_UPDATE_PLAYER	enumerator	NetMsgId::NETMSG_UPDATE_PLAYER	include/NetMgr/NetMsgId.h	3	ours				81f434a9db3f	pending	
 enumerator:NetMsgId::NETMSG_VERIFY_CUSTOM_LEVEL	enumerator	NetMsgId::NETMSG_VERIFY_CUSTOM_LEVEL	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::NETMSG_VERIFY_FAILED	enumerator	NetMsgId::NETMSG_VERIFY_FAILED	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::NETMSG_VERIFY_OK	enumerator	NetMsgId::NETMSG_VERIFY_OK	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::NETMSG_VERSION_CHECK	enumerator	NetMsgId::NETMSG_VERSION_CHECK	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::NETMSG_VERSION_MISMATCH	enumerator	NetMsgId::NETMSG_VERSION_MISMATCH	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::NETMSG_VERIFY_FAILED	enumerator	NetMsgId::NETMSG_VERIFY_FAILED	include/NetMgr/NetMsgId.h	3	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::NETMSG_VERIFY_OK	enumerator	NetMsgId::NETMSG_VERIFY_OK	include/NetMgr/NetMsgId.h	3	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::NETMSG_VERSION_CHECK	enumerator	NetMsgId::NETMSG_VERSION_CHECK	include/NetMgr/NetMsgId.h	3	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::NETMSG_VERSION_MISMATCH	enumerator	NetMsgId::NETMSG_VERSION_MISMATCH	include/NetMgr/NetMsgId.h	3	ours				81f434a9db3f	pending	
 enumerator:NetMsgId::NETMSG_WAIT_DIALOG_REPLY	enumerator	NetMsgId::NETMSG_WAIT_DIALOG_REPLY	include/NetMgr/NetMsgId.h	13	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::NETMSG_YOU_WERE_DROPPED	enumerator	NetMsgId::NETMSG_YOU_WERE_DROPPED	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::STAT_ACK_LATENCY_REPORT	enumerator	NetMsgId::STAT_ACK_LATENCY_REPORT	include/NetMgr/NetMsgId.h	1	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::STAT_ALL_PLAYERS_READY	enumerator	NetMsgId::STAT_ALL_PLAYERS_READY	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::STAT_APPLY_PLAYER_DROP	enumerator	NetMsgId::STAT_APPLY_PLAYER_DROP	include/NetMgr/NetMsgId.h	1	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::STAT_CHAT	enumerator	NetMsgId::STAT_CHAT	include/NetMgr/NetMsgId.h	1	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::STAT_CONFIG	enumerator	NetMsgId::STAT_CONFIG	include/NetMgr/NetMsgId.h	1	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::STAT_LEVEL_CHECKSUM	enumerator	NetMsgId::STAT_LEVEL_CHECKSUM	include/NetMgr/NetMsgId.h	2	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::STAT_PAUSE	enumerator	NetMsgId::STAT_PAUSE	include/NetMgr/NetMsgId.h	1	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::STAT_PLAYER_TABLE	enumerator	NetMsgId::STAT_PLAYER_TABLE	include/NetMgr/NetMsgId.h	1	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::STAT_PLAYER_UPDATE	enumerator	NetMsgId::STAT_PLAYER_UPDATE	include/NetMgr/NetMsgId.h	1	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::STAT_REGISTER_PLAYER	enumerator	NetMsgId::STAT_REGISTER_PLAYER	include/NetMgr/NetMsgId.h	1	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::STAT_REMOVED_BY_HOST	enumerator	NetMsgId::STAT_REMOVED_BY_HOST	include/NetMgr/NetMsgId.h	1	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::STAT_REQUEST_CONFIG	enumerator	NetMsgId::STAT_REQUEST_CONFIG	include/NetMgr/NetMsgId.h	1	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::STAT_VERIFY_AGREE	enumerator	NetMsgId::STAT_VERIFY_AGREE	include/NetMgr/NetMsgId.h	1	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::STAT_VERIFY_DISAGREE	enumerator	NetMsgId::STAT_VERIFY_DISAGREE	include/NetMgr/NetMsgId.h	1	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::STAT_VERSION_CHECK	enumerator	NetMsgId::STAT_VERSION_CHECK	include/NetMgr/NetMsgId.h	1	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::STAT_VERSION_MISMATCH	enumerator	NetMsgId::STAT_VERSION_MISMATCH	include/NetMgr/NetMsgId.h	1	ours				81f434a9db3f	pending	
-enumerator:NetMsgId::STAT_YOU_WERE_DROPPED	enumerator	NetMsgId::STAT_YOU_WERE_DROPPED	include/NetMgr/NetMsgId.h	1	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::NETMSG_YOU_WERE_DROPPED	enumerator	NetMsgId::NETMSG_YOU_WERE_DROPPED	include/NetMgr/NetMsgId.h	3	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::STAT_ACK_LATENCY_REPORT	enumerator	NetMsgId::STAT_ACK_LATENCY_REPORT	include/NetMgr/NetMsgId.h	0	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::STAT_ALL_PLAYERS_READY	enumerator	NetMsgId::STAT_ALL_PLAYERS_READY	include/NetMgr/NetMsgId.h	0	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::STAT_APPLY_PLAYER_DROP	enumerator	NetMsgId::STAT_APPLY_PLAYER_DROP	include/NetMgr/NetMsgId.h	0	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::STAT_CHAT	enumerator	NetMsgId::STAT_CHAT	include/NetMgr/NetMsgId.h	0	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::STAT_CONFIG	enumerator	NetMsgId::STAT_CONFIG	include/NetMgr/NetMsgId.h	0	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::STAT_LEVEL_CHECKSUM	enumerator	NetMsgId::STAT_LEVEL_CHECKSUM	include/NetMgr/NetMsgId.h	0	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::STAT_PAUSE	enumerator	NetMsgId::STAT_PAUSE	include/NetMgr/NetMsgId.h	0	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::STAT_PLAYER_TABLE	enumerator	NetMsgId::STAT_PLAYER_TABLE	include/NetMgr/NetMsgId.h	0	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::STAT_PLAYER_UPDATE	enumerator	NetMsgId::STAT_PLAYER_UPDATE	include/NetMgr/NetMsgId.h	0	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::STAT_REGISTER_PLAYER	enumerator	NetMsgId::STAT_REGISTER_PLAYER	include/NetMgr/NetMsgId.h	0	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::STAT_REMOVED_BY_HOST	enumerator	NetMsgId::STAT_REMOVED_BY_HOST	include/NetMgr/NetMsgId.h	0	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::STAT_REQUEST_CONFIG	enumerator	NetMsgId::STAT_REQUEST_CONFIG	include/NetMgr/NetMsgId.h	0	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::STAT_VERIFY_AGREE	enumerator	NetMsgId::STAT_VERIFY_AGREE	include/NetMgr/NetMsgId.h	0	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::STAT_VERIFY_DISAGREE	enumerator	NetMsgId::STAT_VERIFY_DISAGREE	include/NetMgr/NetMsgId.h	0	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::STAT_VERSION_CHECK	enumerator	NetMsgId::STAT_VERSION_CHECK	include/NetMgr/NetMsgId.h	0	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::STAT_VERSION_MISMATCH	enumerator	NetMsgId::STAT_VERSION_MISMATCH	include/NetMgr/NetMsgId.h	0	ours				81f434a9db3f	pending	
+enumerator:NetMsgId::STAT_YOU_WERE_DROPPED	enumerator	NetMsgId::STAT_YOU_WERE_DROPPED	include/NetMgr/NetMsgId.h	0	ours				81f434a9db3f	pending	
 typedef:NetPacketFlags	typedef	NetPacketFlags	include/NetMgr/NetMsgId.h	0	ours				6f173d52ca29	pending	
 file:NetPacketLayout.h	file	NetPacketLayout.h	include/NetMgr/NetPacketLayout.h	11	ours				8be1d1d727fe	pending	
 enumerator:NET_COMMAND_RECORD_PAYLOAD_BYTES	enumerator	NET_COMMAND_RECORD_PAYLOAD_BYTES	include/NetMgr/NetPacketLayout.h	1	ours				b4ea99f33d4f	pending	
 enumerator:NET_COMMAND_WIRE_BUFFER_BYTES	enumerator	NET_COMMAND_WIRE_BUFFER_BYTES	include/NetMgr/NetPacketLayout.h	4	ours				b4ea99f33d4f	pending	
-enumerator:NET_RECEIVE_BUFFER_BYTES	enumerator	NET_RECEIVE_BUFFER_BYTES	include/NetMgr/NetPacketLayout.h	4	ours				b4ea99f33d4f	pending	
+enumerator:NET_RECEIVE_BUFFER_BYTES	enumerator	NET_RECEIVE_BUFFER_BYTES	include/NetMgr/NetPacketLayout.h	2	ours				b4ea99f33d4f	pending	
 file:NetProviderFindKind.h	file	NetProviderFindKind.h	include/NetMgr/NetProviderFindKind.h	1	ours				3474d5b3366a	pending	
 enumerator:NETPROVIDER_FIND_GENERIC	enumerator	NETPROVIDER_FIND_GENERIC	include/NetMgr/NetProviderFindKind.h	1	ours				d483e85884e2	pending	
 enumerator:NETPROVIDER_FIND_IPX	enumerator	NETPROVIDER_FIND_IPX	include/NetMgr/NetProviderFindKind.h	1	ours				d483e85884e2	pending	
@@ -10281,7 +10276,7 @@ macro:SET_RECT_COMPONENTS	macro	SET_RECT_COMPONENTS	include/RectMacros.h	54	ours
 macro:SET_RECT_XY_EXTENTS	macro	SET_RECT_XY_EXTENTS	include/RectMacros.h	9	ours				9baa92d67f36	pending	
 macro:SET_SIZE_COMPONENTS	macro	SET_SIZE_COMPONENTS	include/RectMacros.h	10	ours				9baa92d67f36	pending	
 file:RegMgr.h	file	RegMgr.h	include/RegMgr/RegMgr.h	155	ours				e4259ecafbb5	pending	
-class:CRegMgr	class	CRegMgr	include/RegMgr/RegMgr.h	45	lineage	reg-createkey-access		fits	9495b708a24c	auto:lineage	
+class:CRegMgr	class	CRegMgr	include/RegMgr/RegMgr.h	44	lineage	reg-createkey-access		fits	9495b708a24c	auto:lineage	
 field:CRegMgr::m_bInitialized	field	CRegMgr::m_bInitialized	include/RegMgr/RegMgr.h	13	ours				8030b0ac843e	pending	
 field:CRegMgr::m_hAppKey	field	CRegMgr::m_hAppKey	include/RegMgr/RegMgr.h	3	ours				8030b0ac843e	pending	
 field:CRegMgr::m_hCompanyKey	field	CRegMgr::m_hCompanyKey	include/RegMgr/RegMgr.h	3	ours				8030b0ac843e	pending	
@@ -10445,7 +10440,7 @@ method:CRezTypeHashTable::GetLast	method	CRezTypeHashTable::GetLast	include/RezM
 method:CRezTypeHashTable::HashFunc	method	CRezTypeHashTable::HashFunc	include/RezMgr/rezhash.h	2	lineage	avp2-rezmgr-rezhash-h		not judged: library object	1511172ceed2	auto:lineage	
 method:CRezTypeHashTable::Insert	method	CRezTypeHashTable::Insert	include/RezMgr/rezhash.h	1	lineage	avp2-rezmgr-rezhash-h		not judged: no retail address	1511172ceed2	auto:lineage	
 file:rezmgr.h	file	rezmgr.h	include/RezMgr/rezmgr.h	179	lineage	avp2-rezmgr-rezmgr-h			2aa59e5dfefb	auto:lineage	
-class:CRezDir	class	CRezDir	include/RezMgr/rezmgr.h	216	string	word in: CRezDir::Load Failed! (File is not sorted!)		not judged: no destructor or default constructor has a jump	9571030b1d05	pending	
+class:CRezDir	class	CRezDir	include/RezMgr/rezmgr.h	215	string	word in: CRezDir::Load Failed! (File is not sorted!)		not judged: no destructor or default constructor has a jump	9571030b1d05	pending	
 class:CRezItm	class	CRezItm	include/RezMgr/rezmgr.h	153	lineage	avp2-rezmgr-rezmgr-h		not judged: no destructor or default constructor has a jump	2db7932bbab5	auto:lineage	
 class:CRezMgr	class	CRezMgr	include/RezMgr/rezmgr.h	57	lineage	avp2-rezmgr-rezmgr-h		not judged: no destructor or default constructor has a jump	2db7932bbab5	auto:lineage	
 class:CRezMgr::CRezItmChunk	class	CRezMgr::CRezItmChunk	include/RezMgr/rezmgr.h	7	lineage	avp2-rezmgr-rezmgr-h		not judged: no destructor or default constructor has a jump	2db7932bbab5	auto:lineage	
@@ -10649,11 +10644,11 @@ typedef:REZSIZE	typedef	REZSIZE	include/RezMgr/reztypes.h	4	lineage	avp2-rezmgr-
 typedef:REZTIME	typedef	REZTIME	include/RezMgr/reztypes.h	16	lineage	avp2-rezmgr-reztypes-h			d39332252bec	auto:lineage	
 typedef:REZTYPE	typedef	REZTYPE	include/RezMgr/reztypes.h	32	lineage	avp2-rezmgr-reztypes-h			d39332252bec	auto:lineage	
 file:SafeDelete.h	file	SafeDelete.h	include/SafeDelete.h	24	ours				bb9115cb3792	pending	
-macro:SAFE_DELETE	macro	SAFE_DELETE	include/SafeDelete.h	67	ours				32d02f592cda	pending	
+macro:SAFE_DELETE	macro	SAFE_DELETE	include/SafeDelete.h	70	ours				32d02f592cda	pending	
 macro:SAFE_DELETE_ARRAY	macro	SAFE_DELETE_ARRAY	include/SafeDelete.h	11	ours				32d02f592cda	pending	
 macro:SAFE_RELEASE	macro	SAFE_RELEASE	include/SafeDelete.h	16	ours				32d02f592cda	pending	
 file:include/StdAfx.h	file	StdAfx.h	include/StdAfx.h	256	ours				3f466a8ccecd	pending	
-function:timeGetTime	function	timeGetTime	include/StdAfx.h	25	ours			not judged: no retail address	930bce34d0c8	pending	
+function:timeGetTime	function	timeGetTime	include/StdAfx.h	27	ours			not judged: no retail address	930bce34d0c8	pending	
 macro:MFC_MESSAGE_MAP_CLASS	macro	MFC_MESSAGE_MAP_CLASS	include/StdAfx.h	3	ours				35d37e2e29aa	pending	
 typedef:CBattlezDlg::MfcMessageMapClass	typedef	CBattlezDlg::MfcMessageMapClass	include/StdAfx.h	3	ours				d2b32c01a764	pending	
 typedef:CBattlezDlgColors::MfcMessageMapClass	typedef	CBattlezDlgColors::MfcMessageMapClass	include/StdAfx.h	2	ours				d2b32c01a764	pending	
@@ -10694,9 +10689,9 @@ function:PeekI16	function	PeekI16	include/Utils/PackedReadWrite.h	5	ours			not j
 function:PeekI32	function	PeekI32	include/Utils/PackedReadWrite.h	3	ours			not judged: no retail address	599797c6d4d3	pending	
 function:PokeI16	function	PokeI16	include/Utils/PackedReadWrite.h	5	ours			not judged: no retail address	599797c6d4d3	pending	
 function:ReadPackedDWORD	function	ReadPackedDWORD	include/Utils/PackedReadWrite.h	0	ours			not judged: no retail address	599797c6d4d3	pending	
-file:PtrListPool.h	file	PtrListPool.h	include/Utils/PtrListPool.h	2	ours				7c66fa541e62	pending	
-class:CPtrListPool	class	CPtrListPool	include/Utils/PtrListPool.h	4	ours			not judged: no destructor or default constructor has a jump	f3d87666a975	pending	
-global:CPtrListPool::s_freeList	global	CPtrListPool::s_freeList	include/Utils/PtrListPool.h	0	ours				d45d5fd89a5b	pending	
+file:PtrListPool.h	file	PtrListPool.h	include/Utils/PtrListPool.h	1	ours				7c66fa541e62	keep	holds the one template; see the proposals
+class:CPtrListPool	class	CPtrListPool	include/Utils/PtrListPool.h	4	ours			not judged: no destructor or default constructor has a jump	f3d87666a975	keep	one instance; GruntRec with a class static like CGruntzSingleCommand is the likely original, but its own name is not known; see the proposals
+global:CPtrListPool::s_freeList	global	CPtrListPool::s_freeList	include/Utils/PtrListPool.h	0	ours				d45d5fd89a5b	keep	ours; fits its users; the .bss order does not contradict it
 file:Square.h	file	Square.h	include/Utils/Square.h	1	ours				f90bb2083515	keep	one template, one user (Projectile.cpp)
 function:Sqr	function	Sqr	include/Utils/Square.h	0	ours			not judged: no retail address	dba53858becb	keep	square of an expression; Projectile.cpp squares its two deltas twice with it. BDefs.h has the macro SQR of the surviving source, which TileGeometry.h uses
 file:CoordUnset.h	file	CoordUnset.h	include/Wap32/CoordUnset.h	173	ours				bc9ea56861e8	keep	engine sentinel COORD_UNSET; the header no longer includes itself
@@ -11520,7 +11515,7 @@ method:_zvec::get	method	_zvec::get	include/ZTools/ZVec.h	0	lineage	reassess-zve
 method:_zvec::high	method	_zvec::high	include/ZTools/ZVec.h	0	lineage	reassess-zvec-high-low		not judged: no retail address	c061979c5863	auto:lineage	
 method:_zvec::low	method	_zvec::low	include/ZTools/ZVec.h	0	ours			not judged: no retail address	fc3193d3f7f8	pending	
 file:rva.h	file	rva.h	include/rva.h	260	ours				200f902e2fda	pending	
-macro:DATA	macro	DATA	include/rva.h	504	ours				a653078ff8e7	pending	
+macro:DATA	macro	DATA	include/rva.h	503	ours				a653078ff8e7	pending	
 macro:DATA_COMPGEN	macro	DATA_COMPGEN	include/rva.h	0	ours				a653078ff8e7	pending	
 macro:DATA_MESSAGE_MAP	macro	DATA_MESSAGE_MAP	include/rva.h	6	ours				a653078ff8e7	pending	
 macro:OVERRIDE	macro	OVERRIDE	include/rva.h	719	ours				a653078ff8e7	pending	
@@ -11913,29 +11908,38 @@ file:MenuTree.cpp	file	MenuTree.cpp	src/Gruntz/MenuTree.cpp	1	ours				375df56a41
 file:MiniMap.cpp	file	MiniMap.cpp	src/Gruntz/MiniMap.cpp	1	ours				a298c4b8d8ae	keep	inferred: named after its class, which the jump table names (was Minimap.cpp)
 file:MovingLogic.cpp	file	MovingLogic.cpp	src/Gruntz/MovingLogic.cpp	1	ours				6cd1dcc0c864	pending	
 file:MovingLogicSerial.cpp	file	MovingLogicSerial.cpp	src/Gruntz/MovingLogicSerial.cpp	1	ours				f7f76a30b70a	pending	
-file:Multi.cpp	file	Multi.cpp	src/Gruntz/Multi.cpp	1	ours				dacb78e13f7c	pending	
-enumerator:NET_PLAYER_ID_NONE@Multi.cpp	enumerator	NET_PLAYER_ID_NONE	src/Gruntz/Multi.cpp	2	ours				7817e35a9a30	pending	
-enumerator:NET_PREFERRED_PLAYER_INDEX_ANY@Multi.cpp	enumerator	NET_PREFERRED_PLAYER_INDEX_ANY	src/Gruntz/Multi.cpp	2	ours				7817e35a9a30	pending	
-enumerator:NET_SERVICE_NONE@Multi.cpp	enumerator	NET_SERVICE_NONE	src/Gruntz/Multi.cpp	4	ours				7817e35a9a30	pending	
-global:g_dropDialogOpen@Multi.cpp	global	g_dropDialogOpen	src/Gruntz/Multi.cpp	3	ours				0c1babe87b31	pending	
-global:g_frameSkipToggle@Multi.cpp	global	g_frameSkipToggle	src/Gruntz/Multi.cpp	2	ours				0c1babe87b31	pending	
-global:g_optionsDialogOpen@Multi.cpp	global	g_optionsDialogOpen	src/Gruntz/Multi.cpp	3	ours				0c1babe87b31	pending	
-global:g_pauseDialogOpen@Multi.cpp	global	g_pauseDialogOpen	src/Gruntz/Multi.cpp	3	ours				0c1babe87b31	pending	
+file:Multi.cpp	file	Multi.cpp	src/Gruntz/Multi.cpp	1	ours				dacb78e13f7c	keep	the class is CMulti (RTTI)
+global:g_ackThrottleDeadline@Multi.cpp	global	g_ackThrottleDeadline	src/Gruntz/Multi.cpp	2	ours				0c1babe87b31	pending	renamed from global:g_ackThrottleDeadline. reopened (was keep; changed: owner) when the next keep-alive may go out
+global:g_chatMessage@Multi.cpp	global	g_chatMessage	src/Gruntz/Multi.cpp	5	ours				0c1babe87b31	keep	renamed from g_netChatPacket. done; fits behind g_dropPlayerName
+global:g_connectMulti@Multi.cpp	global	g_connectMulti	src/Gruntz/Multi.cpp	10	ours				0c1babe87b31	keep	renamed from g_connectRptMgr. done; the CMulti the connection dialogs work on; zero initializer, so its name is not tested
+global:g_dropDialogOpen@Multi.cpp	global	g_dropDialogOpen	src/Gruntz/Multi.cpp	3	ours				0c1babe87b31	keep	ours; fits its users; the .bss order does not contradict it
+global:g_frameSkipToggle@Multi.cpp	global	g_frameSkipToggle	src/Gruntz/Multi.cpp	2	ours				0c1babe87b31	keep	ours; fits its users; the .bss order does not contradict it
+global:g_netMgr@Multi.cpp	global	g_netMgr	src/Gruntz/Multi.cpp	13	ours				0c1babe87b31	pending	renamed from global:g_netMgr. reopened (was keep; changed: owner) ours; fits its users; the .bss order does not contradict it
+global:g_optionsClosedMsg@Multi.cpp	global	g_optionsClosedMsg	src/Gruntz/Multi.cpp	4	ours				0c1babe87b31	keep	renamed from g_optionsClosedPacket. done; bucket 0x104 fits in front of NE
+global:g_optionsDialogOpen@Multi.cpp	global	g_optionsDialogOpen	src/Gruntz/Multi.cpp	3	ours				0c1babe87b31	keep	ours; fits its users; the .bss order does not contradict it
+global:g_optionsOpenMsg@Multi.cpp	global	g_optionsOpenMsg	src/Gruntz/Multi.cpp	4	ours				0c1babe87b31	keep	renamed from g_optionsOpenedPacket. done; pair of g_optionsClosedMsg; fits
+global:g_pauseDialogOpen@Multi.cpp	global	g_pauseDialogOpen	src/Gruntz/Multi.cpp	3	ours				0c1babe87b31	keep	ours; fits its users; the .bss order does not contradict it
+global:g_receiveBuffer@Multi.cpp	global	g_receiveBuffer	src/Gruntz/Multi.cpp	4	ours				0c1babe87b31	keep	renamed from g_recvBuffer. done; bucket 0x1c8 fits behind SW
+global:g_serviceId@Multi.cpp	global	g_serviceId	src/Gruntz/Multi.cpp	7	ours				0c1babe87b31	pending	renamed from global:g_serviceId. reopened (was keep; changed: owner) ours; fits its users; the .bss order does not contradict it
+global:g_sessionListHwnd@Multi.cpp	global	g_sessionListHwnd	src/Gruntz/Multi.cpp	7	ours				0c1babe87b31	pending	renamed from global:g_sessionListHwnd. reopened (was keep; changed: owner) ours; fits its users; the .bss order does not contradict it
 file:MultiHelpDlg.cpp	file	MultiHelpDlg.cpp	src/Gruntz/MultiHelpDlg.cpp	1	ours				212ad4541874	keep	holds CMultiHelpDlg (RTTI)
 file:MultiMgr.cpp	file	MultiMgr.cpp	src/Gruntz/MultiMgr.cpp	1	ours				56ed7421ce42	keep	inferred: named after its class, which the jump table names (was NetSessionMgr.cpp)
-function:NoopSync@MultiMgr.cpp	function	NoopSync	src/Gruntz/MultiMgr.cpp	1	ours			not judged: internal linkage, or not emitted by its own object	8d03ab2d5f2d	pending	
-global:CPtrListPool::s_freeList@MultiMgr.cpp	global	CPtrListPool::s_freeList	src/Gruntz/MultiMgr.cpp	3	ours				2a99597ddbf5	pending	
+function:NoopSync@MultiMgr.cpp	function	NoopSync	src/Gruntz/MultiMgr.cpp	1	ours			not judged: internal linkage, or not emitted by its own object	8d03ab2d5f2d	keep	static: retail has no jump to it; an empty body
+global:CPtrListPool::s_freeList@MultiMgr.cpp	global	CPtrListPool::s_freeList	src/Gruntz/MultiMgr.cpp	3	ours				2a99597ddbf5	keep	ours; fits its users; the .bss order does not contradict it
+global:g_gameRecvBuf@MultiMgr.cpp	global	g_gameRecvBuf	src/Gruntz/MultiMgr.cpp	4	ours				2a99597ddbf5	keep	renamed from g_lobbyRecvBuf. done; the running game receives into it; fits
+global:g_sendDropMsg@MultiMgr.cpp	global	g_sendDropMsg	src/Gruntz/MultiMgr.cpp	7	ours				2a99597ddbf5	keep	renamed from g_netGruntRecMsg. done; the message of SendDropMessage; fits
+global:g_sendNormalMsg@MultiMgr.cpp	global	g_sendNormalMsg	src/Gruntz/MultiMgr.cpp	7	ours				2a99597ddbf5	keep	renamed from g_netCmdSendMsg. done; the message of SendNormalMessage; fits
 file:MultiPlayer.cpp	file	MultiPlayer.cpp	src/Gruntz/MultiPlayer.cpp	1	ours				f57426427e73	keep	inferred: named after its class, which the jump table names (was NetCmdSlot.cpp)
-function:SequenceSetToString@MultiPlayer.cpp	function	SequenceSetToString	src/Gruntz/MultiPlayer.cpp	0	ours			out	35103acedefb	pending	
-global:g_sequenceListBuffer@MultiPlayer.cpp	global	g_sequenceListBuffer	src/Gruntz/MultiPlayer.cpp	3	ours				f5ab3fa10148	pending	
-global:g_sequenceScratch@MultiPlayer.cpp	global	g_sequenceScratch	src/Gruntz/MultiPlayer.cpp	2	ours				f5ab3fa10148	pending	
+global:g_advanceListBuffer@MultiPlayer.cpp	global	g_advanceListBuffer	src/Gruntz/MultiPlayer.cpp	3	ours				f5ab3fa10148	keep	renamed from g_sequenceListBuffer. done; the advance list as text; fits
+global:g_advanceNum@MultiPlayer.cpp	global	g_advanceNum	src/Gruntz/MultiPlayer.cpp	2	ours				f5ab3fa10148	keep	renamed from g_sequenceScratch. done; one number of the advance list as text; fits
 file:MultiStartDlg.cpp	file	MultiStartDlg.cpp	src/Gruntz/MultiStartDlg.cpp	1	ours				643c23254401	keep	holds CMultiStartDlg (RTTI); ClassWizard names the file after the class
 function:MultiMapComboEditProc@MultiStartDlg.cpp	function	MultiMapComboEditProc	src/Gruntz/MultiStartDlg.cpp	1	ours			not judged: internal linkage, or not emitted by its own object	2576ae423c1e	keep	static: retail reaches it without a jump; window procedure of the map box edit control
-global:g_computerNames@MultiStartDlg.cpp	global	g_computerNames	src/Gruntz/MultiStartDlg.cpp	1	ours				e9f7929497be	pending	
-global:g_latencyDisplayTick@MultiStartDlg.cpp	global	g_latencyDisplayTick	src/Gruntz/MultiStartDlg.cpp	3	ours				e9f7929497be	pending	
-global:g_netStatsTick@MultiStartDlg.cpp	global	g_netStatsTick	src/Gruntz/MultiStartDlg.cpp	4	ours				e9f7929497be	pending	
-global:g_savedMultiMapEditProc@MultiStartDlg.cpp	global	g_savedMultiMapEditProc	src/Gruntz/MultiStartDlg.cpp	2	ours				e9f7929497be	pending	
-global:g_updateBusy@MultiStartDlg.cpp	global	g_updateBusy	src/Gruntz/MultiStartDlg.cpp	7	ours				e9f7929497be	pending	
+global:g_computerNames@MultiStartDlg.cpp	global	g_computerNames	src/Gruntz/MultiStartDlg.cpp	1	ours				e9f7929497be	keep	ours; fits its users; the .bss order does not contradict it
+global:g_latencyDisplayTick@MultiStartDlg.cpp	global	g_latencyDisplayTick	src/Gruntz/MultiStartDlg.cpp	3	ours				e9f7929497be	keep	ours; fits its users; the .bss order does not contradict it
+global:g_multi@MultiStartDlg.cpp	global	g_multi	src/Gruntz/MultiStartDlg.cpp	104	ours				e9f7929497be	keep	renamed from g_multiState. done; bucket 0x128 fits; only MultiStartDlg.cpp uses it, its extern is gone
+global:g_netStatsTick@MultiStartDlg.cpp	global	g_netStatsTick	src/Gruntz/MultiStartDlg.cpp	4	ours				e9f7929497be	keep	ours; fits its users; the .bss order does not contradict it
+global:g_savedMultiMapEditProc@MultiStartDlg.cpp	global	g_savedMultiMapEditProc	src/Gruntz/MultiStartDlg.cpp	2	ours				e9f7929497be	keep	ours; fits its users; the .bss order does not contradict it
+global:g_updateBusy@MultiStartDlg.cpp	global	g_updateBusy	src/Gruntz/MultiStartDlg.cpp	7	ours				e9f7929497be	keep	ours; fits its users; the .bss order does not contradict it
 file:NameRecord.cpp	file	NameRecord.cpp	src/Gruntz/NameRecord.cpp	1	ours				5f1e563293ab	rename:GameInfo.cpp	holds the first five members of CGameInfo; GameInfoString.cpp holds the rest; see proposals
 file:Gruntz/PixelTileImageSet.cpp	file	PixelTileImageSet.cpp	src/Gruntz/PixelTileImageSet.cpp	1	ours				a634efd2219a	pending	
 file:Play.cpp	file	Play.cpp	src/Gruntz/Play.cpp	1	ours				b6911c27a01b	pending	

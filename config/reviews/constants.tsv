@@ -448,22 +448,19 @@ value:c:MovingLogic.h@S@CMovingLogic@F@CMovingLogic#*$@S@CDynamic#@maxX	value	va
 value:c:MovingLogic.h@S@CMovingLogic@F@CMovingLogic#*$@S@CDynamic#@maxY	value	value CMovingLogic::maxY	i32	0	1	include/Gruntz/MovingLogic.h	1		0	1effce433f64	pending	
 value:c:MovingLogic.h@S@CMovingLogic@F@CMovingLogic#*$@S@CDynamic#@minX	value	value CMovingLogic::minX	i32	0	1	include/Gruntz/MovingLogic.h	1		0	bd227dfeae5a	pending	
 value:c:MovingLogic.h@S@CMovingLogic@F@CMovingLogic#*$@S@CDynamic#@minY	value	value CMovingLogic::minY	i32	0	1	include/Gruntz/MovingLogic.h	1		0	c0106209013d	pending	
-extent:c:@S@CMulti@FI@m_levelChecksumReceived	extent	extent CMulti::m_levelChecksumReceived	i32[4]	4	1	include/Gruntz/Multi.h	1		0	bf88ed1a8c18	pending	
-extent:c:@S@CMulti@FI@m_levelChecksums	extent	extent CMulti::m_levelChecksums	i32[4]	4	1	include/Gruntz/Multi.h	1		0	1e922acf1bc0	pending	
-extent:c:@S@CMulti@FI@m_p5c4/via:-[0]	extent	extent CMulti::m_p5c4 via -[0]	char[4]	1484	1	include/Gruntz/Multi.h	1		0	217966257e7c	pending	
-extent:c:@S@CMulti@FI@m_p5c4/via:-[1]	extent	extent CMulti::m_p5c4 via -[1]	char[4]	1480	1	include/Gruntz/Multi.h	1		0	76887f38919c	pending	
-extent:c:@S@CMulti@FI@m_pad618/via:-[0]	extent	extent CMulti::m_pad618 via -[0]	char[72]	1632	1	include/Gruntz/Multi.h	1		0	627a719cd600	pending	
-extent:c:@S@CMulti@FI@m_pad618/via:-[1]	extent	extent CMulti::m_pad618 via -[1]	char[72]	1560	1	include/Gruntz/Multi.h	1		0	155b5dd677a2	pending	
-extent:c:@S@CMulti@FI@m_playerLatencyMs	extent	extent CMulti::m_playerLatencyMs	i32[4]	4	1	include/Gruntz/Multi.h	1		0	a086349a0090	pending	
-extent:c:@S@NetCmdSendMsg@FI@m_payload/via:-[0]/-[1]/*[0]	extent	extent NetCmdSendMsg::m_payload via -[0]/-[1]/*[0]	u8[1010]	3	1	include/Gruntz/MultiPlayer.h	1		0	39b38301072a	auto:sizeof-arithmetic	
-extent:c:@S@NetCmdSendMsg@FI@m_payload/via:-[1]/*[0]	extent	extent NetCmdSendMsg::m_payload via -[1]/*[0]	u8[1010]	2	1	include/Gruntz/MultiPlayer.h	1		0	8a1c1f05a2d1	auto:sizeof-arithmetic	
-extent:c:@S@NetGruntRecMsg@FI@m_payload/via:-[0]/-[1]/*[0]	extent	extent NetGruntRecMsg::m_payload via -[0]/-[1]/*[0]	u8[1009]	3	1	include/Gruntz/MultiPlayer.h	1		0	ea17b98694e6	auto:sizeof-arithmetic	
-extent:c:@S@NetGruntRecMsg@FI@m_payload/via:-[1]/*[0]	extent	extent NetGruntRecMsg::m_payload via -[1]/*[0]	u8[1009]	3	1	include/Gruntz/MultiPlayer.h	1		0	f2fb7645cbe0	auto:sizeof-arithmetic	
-preprocessor:MultiPlayer.h	preprocessor	include/Gruntz/MultiPlayer.h		1	2	include/Gruntz/MultiPlayer.h	1		0	0cddaac74bf1	pending	
-nodest:MultiPlayerInline.h:ResetNetCmdSlotCommandWindow(CMultiPlayer *):trivial-function-literal	nodest	ResetNetCmdSlotCommandWindow(CMultiPlayer *): trivial-function-literal		0	1	include/Gruntz/MultiPlayerInline.h	1		0	91e9970832fe	pending	
-value:c:MultiPlayerInline.h@F@ResetNetCmdSlotCommandWindow#*$@S@CMultiPlayer#@i	value	value ResetNetCmdSlotCommandWindow::i	i32	0	1	include/Gruntz/MultiPlayerInline.h	1		0	dc3fbaf83d99	auto:loop-counter	
-extent:c:@S@CNetGameConfigPacket@FI@m_builtInLevelName	extent	extent CNetGameConfigPacket::m_builtInLevelName	char[128]	128	1	include/Gruntz/NetPackets.h	1		0	5c45de990d97	pending	
-extent:c:@S@CNetGameConfigPacket@FI@m_customLevelName	extent	extent CNetGameConfigPacket::m_customLevelName	char[128]	128	1	include/Gruntz/NetPackets.h	1		0	4cdb6eda479d	pending	
+extent:c:@S@CMulti@FI@m_pad618/via:-[0]	extent	extent CMulti::m_pad618 via -[0]	char[72]	1632	1	include/Gruntz/Multi.h	1		0	627a719cd600	count/size	the tail TransitionState allocates and nothing reads
+extent:c:@S@CMulti@FI@m_pad618/via:-[1]	extent	extent CMulti::m_pad618 via -[1]	char[72]	1560	1	include/Gruntz/Multi.h	1		0	155b5dd677a2	count/size	the tail TransitionState allocates and nothing reads
+value:c:@S@CMulti@FI@m_accumTime	value	value CMulti::m_accumTime	u32	0	1	include/Gruntz/Multi.h	1		0	d2c3af8ee1a1	keep	0: reset or empty
+value:c:@S@CMulti@FI@m_frameDeltaMs	value	value CMulti::m_frameDeltaMs	i32	0	1	include/Gruntz/Multi.h	1		0	d50adc7719fe	keep	0: reset or empty
+value:c:@S@CMulti@FI@m_reserved5e8	value	value CMulti::m_reserved5e8	i32	0	1	include/Gruntz/Multi.h	1		0	06b517f09690	keep	0: reset or empty
+value:c:@S@CMulti@FI@m_reserved5ec	value	value CMulti::m_reserved5ec	i32	0	1	include/Gruntz/Multi.h	1		0	3bb545a806c5	keep	0: reset or empty
+extent:c:@S@NetDropMsg@FI@m_payload/via:-[0]/-[1]/*[0]	extent	extent NetDropMsg::m_payload via -[0]/-[1]/*[0]	u8[1009]	3	1	include/Gruntz/MultiPlayer.h	1		0	68e111de8e2d	auto:sizeof-arithmetic	
+extent:c:@S@NetDropMsg@FI@m_payload/via:-[1]/*[0]	extent	extent NetDropMsg::m_payload via -[1]/*[0]	u8[1009]	3	1	include/Gruntz/MultiPlayer.h	1		0	27210c1f685e	auto:sizeof-arithmetic	
+extent:c:@S@NetNormalMsg@FI@m_payload/via:-[0]/-[1]/*[0]	extent	extent NetNormalMsg::m_payload via -[0]/-[1]/*[0]	u8[1010]	3	1	include/Gruntz/MultiPlayer.h	1		0	810ae727ba55	auto:sizeof-arithmetic	
+extent:c:@S@NetNormalMsg@FI@m_payload/via:-[1]/*[0]	extent	extent NetNormalMsg::m_payload via -[1]/*[0]	u8[1010]	2	1	include/Gruntz/MultiPlayer.h	1		0	f285528ef2d1	auto:sizeof-arithmetic	
+preprocessor:MultiPlayer.h	preprocessor	include/Gruntz/MultiPlayer.h		1	2	include/Gruntz/MultiPlayer.h	1		0	0cddaac74bf1	keep	#pragma pack(1): the two messages go over the wire unpadded
+extent:c:@S@CNetGameSettingsPacket@FI@m_builtInLevelName	extent	extent CNetGameSettingsPacket::m_builtInLevelName	char[128]	128	1	include/Gruntz/NetPackets.h	1		0	30bcf759a2f7	count/size	renamed from extent CNetGameConfigPacket::m_builtInLevelName. a local or wire text buffer
+extent:c:@S@CNetGameSettingsPacket@FI@m_customLevelName	extent	extent CNetGameSettingsPacket::m_customLevelName	char[128]	128	1	include/Gruntz/NetPackets.h	1		0	8ad1ebd7d1ad	count/size	renamed from extent CNetGameConfigPacket::m_customLevelName. a local or wire text buffer
 value:c:Particlez.h@F@CreateParticlez#*$@S@CDynamicMgr#I#I#*1C#S2_#@sprite	value	value CreateParticlez::sprite	CSprite *	0	1	include/Gruntz/Particlez.h	1	NULL=0	3	fe3acc5eb53e	keep	CreateSprite: object id 0 lets the group assign one
 extent:c:@S@CPlay@FI@m_anchors	extent	extent CPlay::m_anchors	Anchor[4]	4	1	include/Gruntz/Play.h	1		0	40716600d195	pending	
 extent:c:@S@CPlay@FI@m_pad1b8/via:-[0]	extent	extent CPlay::m_pad1b8 via -[0]	char[4]	444	1	include/Gruntz/Play.h	1		0	7850779e33b5	pending	
@@ -635,8 +632,6 @@ return:c:@S@CMidiMgr@F@IsCurrentPlaying#/via:CONDITIONAL_OPERATOR	return	return 
 preprocessor:DPlaySessionFlags.h	preprocessor	include/NetMgr/DPlaySessionFlags.h		4,64,8192,32768	4	include/NetMgr/DPlaySessionFlags.h	1		0	50889134fb3f	pending	
 extent:c:@S@CMultiMgr@FI@m_commandByTick	extent	extent CMultiMgr::m_commandByTick	CGruntzCommand *[128]	128	1	include/NetMgr/NetMgr.h	1		0	2c56a9de901d	pending	
 extent:c:@S@CMultiMgr@FI@m_commandRecords	extent	extent CMultiMgr::m_commandRecords	GruntRec[128]	128	1	include/NetMgr/NetMgr.h	1		0	3696e3f72b9d	pending	
-extent:c:@S@CMultiPlayer@FI@m_peerReceivedAhead	extent	extent CMultiPlayer::m_peerReceivedAhead	i32[3]	3	1	include/NetMgr/NetMgr.h	1		0	a57bb4fff45d	pending	
-extent:c:@S@CMultiPlayer@FI@m_receivedAhead	extent	extent CMultiPlayer::m_receivedAhead	i32[3]	3	1	include/NetMgr/NetMgr.h	1		0	7a53ebb4fa9a	pending	
 extent:c:@S@CNetChatPacket@FI@m_text/via:-[1]/*[0]	extent	extent CNetChatPacket::m_text via -[1]/*[0]	char[1012]	3	1	include/NetMgr/NetMgr.h	1		0	7aa895d498e6	auto:sizeof-arithmetic	
 extent:c:@S@CNetOptionsStatePacket@FI@m_payload/via:-[1]/*[0]	extent	extent CNetOptionsStatePacket::m_payload via -[1]/*[0]	char[1012]	3	1	include/NetMgr/NetMgr.h	1		0	58f7e3c161c8	auto:sizeof-arithmetic	
 extent:c:@S@CNetPlayerRecord@FI@m_name/via:-[0]	extent	extent CNetPlayerRecord::m_name via -[0]	char[20]	32	1	include/NetMgr/NetMgr.h	1		0	8337e89f8c62	pending	
@@ -649,9 +644,11 @@ extent:c:@S@CNetPlayerUpdatePacket@FI@m_name/via:-[1]	extent	extent CNetPlayerUp
 extent:c:@S@CNetPlayerUpdatePacket@FI@m_pad10	extent	extent CNetPlayerUpdatePacket::m_pad10	char[1]	1	1	include/NetMgr/NetMgr.h	1		0	9ed46ed94f9a	pending	
 extent:c:@S@CNetValuePacket@FI@m_padc	extent	extent CNetValuePacket::m_padc	char[4]	4	1	include/NetMgr/NetMgr.h	1		0	f2c982d2bb29	pending	
 extent:c:@S@CNetVersionPacket@FI@m_pad10	extent	extent CNetVersionPacket::m_pad10	char[8]	8	1	include/NetMgr/NetMgr.h	1		0	158753379b06	pending	
-return:c:@S@CNetMgr@F@GetMessageCount#*$@S@CNetPlayerNode#	return	return CNetMgr::GetMessageCount(CNetPlayerNode *)	i32	0	1	include/NetMgr/NetMgr.h	1		0	e712da6737c9	pending	
-return:c:@S@CNetMgr@F@GetMessageCount#*$@S@CNetPlayerNode#/via:CONDITIONAL_OPERATOR	return	return CNetMgr::GetMessageCount(CNetPlayerNode *) via CONDITIONAL_OPERATOR	i32	0	1	include/NetMgr/NetMgr.h	1		0	45cb4d4ffed4	pending	
-value:c:@S@CNetPlayerNode@FI@m_playerId	value	value CNetPlayerNode::m_playerId	DPID	0	2	include/NetMgr/NetMgr.h	2		0	ce9336ed5c62	pending	
+nodest:NetMgr.h:ClearCommandWindow():trivial-function-literal	nodest	ClearCommandWindow(): trivial-function-literal		0	1	include/NetMgr/NetMgr.h	1		0	3afe5fd0ccde	pending	
+return:c:@S@CNetMgr@F@GetMessageCount#*$@S@CPlayer#	return	return CNetMgr::GetMessageCount(CPlayer *)	i32	0	1	include/NetMgr/NetMgr.h	1		0	a03b4dfb21ae	pending	
+return:c:@S@CNetMgr@F@GetMessageCount#*$@S@CPlayer#/via:CONDITIONAL_OPERATOR	return	return CNetMgr::GetMessageCount(CPlayer *) via CONDITIONAL_OPERATOR	i32	0	1	include/NetMgr/NetMgr.h	1		0	973e8aa8b343	pending	
+value:c:@S@CPlayer@FI@m_playerId	value	value CPlayer::m_playerId	DPID	0	2	include/NetMgr/NetMgr.h	2		0	90db329a0c7b	pending	
+value:c:NetMgr.h@S@CMultiPlayer@F@ClearCommandWindow#@i	value	value ClearCommandWindow::i	i32	0	1	include/NetMgr/NetMgr.h	1		0	94cf4f6eb649	auto:loop-counter	
 extent:c:@S@CRegMgr@FI@m_sApp	extent	extent CRegMgr::m_sApp	char[256]	256	1	include/RegMgr/RegMgr.h	1		0	8f96a6916c30	pending	
 extent:c:@S@CRegMgr@FI@m_sSubKey	extent	extent CRegMgr::m_sSubKey	char[256]	256	1	include/RegMgr/RegMgr.h	1		0	c51903bbe27f	pending	
 value:c:RegMgr.h@S@CRegMgr@F@Get#*1C#*v#&l#S1_#l#@defaultSize	value	value Get::defaultSize	DWORD	0	1	include/RegMgr/RegMgr.h	1		0	10de47160527	pending	
@@ -1210,7 +1207,7 @@ value:c:@S@CFileMem@F@Open#	value	value CFileMem::Open()	i32	0	1	src/DDrawMgr/DD
 value:c:@S@CGameLevel@F@SetViewportSizeAndUpdatePlanes#I#I#	value	value CGameLevel::SetViewportSizeAndUpdatePlanes(i32, i32)	i32	0	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	87f4687a8002	auto:zero-count-compare	
 value:c:@S@CSnapshotHeader@FI@m_version	value	value CSnapshotHeader::m_version	i32	1	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	82d95d6e9d8e	pending	
 value:c:@S@CWap@FI@m_flags	value	value CWap::m_flags	i32	0	1	src/DDrawMgr/DDrawSurfaceMgr.cpp	1		0	18482f0e1f73	pending	
-value:c:@g_engineFrameDelta	value	value g_engineFrameDelta	u32	0,33	4	src/DDrawMgr/DDrawSurfaceMgr.cpp	4		0	a729cf198325	pending	
+value:c:@g_engineFrameDelta	value	value g_engineFrameDelta	u32	0	3	src/DDrawMgr/DDrawSurfaceMgr.cpp	3		1	3f9be59a9552	pending	
 value:c:@g_engineTimeMs	value	value g_engineTimeMs	u32	0	2	src/DDrawMgr/DDrawSurfaceMgr.cpp	2		0	459ae889d3ec	pending	
 call:c:@S@CDDSurface@F@MakeImageKey#*$@S@CDirectDrawMgr#*C#i#:argument:3	call	call CDDSurface::MakeImageKey(class CDirectDrawMgr *, char *, u32):argument:3	u32	0	1	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	4e63d2c0364b	pending	
 call:c:@S@CDirectDrawMgr@F@CreateKeyedSurface#I#I#$@E@ColorDepth#I#I#:argument:4	call	call CDirectDrawMgr::CreateKeyedSurface(i32, i32, ColorDepth, i32, i32):argument:4	i32	0	2	src/DDrawMgr/DDrawSurfacePair.cpp	1		0	9774baea33d1	pending	
@@ -3130,7 +3127,6 @@ call:c:@F@CreateFontA:argument:7	call	call CreateFontA(int, int, int, int, int, 
 call:c:@F@CreateFontA:argument:8	call	call CreateFontA(int, int, int, int, int, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, LPCSTR):argument:8	DWORD	0	6	src/Gruntz/FontConfig.cpp	1		0	99a39ffbbc19	pending	
 call:c:@S@CDC@F@LineTo#I#I#:argument:2/via:+[1]	call	call CDC::LineTo(int, int):argument:2 via +[1]	int	12	1	src/Gruntz/FontConfig.cpp	1		0	375c032d1228	pending	
 call:c:@S@CString@F@GetBufferSetLength#I#:argument:1/via:-[1]	call	call CString::GetBufferSetLength(int):argument:1 via -[1]	int	1	1	src/Gruntz/FontConfig.cpp	1		0	680807cfebbe	pending	
-operand(&):c:@F@GetAsyncKeyState	operand(&)	operand(&) GetAsyncKeyState(int)	SHORT	32768,2147483648,2147483649	3	src/Gruntz/FontConfig.cpp	3		1	c5245ec89132	pending	
 operand(<):c:@S@CString@F@GetLength#1	operand(<)	operand(<) CString::GetLength()	int	80	1	src/Gruntz/FontConfig.cpp	1		0	d3774dd6493c	pending	
 operand(<=):c:FontConfig.cpp@S@CChatMgr@F@DrawMessages#I#*$@S@HDC__#*$@S@tagRECT#i#@maxMessages	operand(<=)	operand(<=) DrawMessages::maxMessages	i32	0	1	src/Gruntz/FontConfig.cpp	1		0	b778f2156aca	auto:sign-test	
 operand(<=):c:FontConfig.cpp@S@CChatMgr@F@DrawMessages#I#*$@S@HDC__#*$@S@tagRECT#i#@messageCount	operand(<=)	operand(<=) DrawMessages::messageCount	i32	0	1	src/Gruntz/FontConfig.cpp	1		0	50fcb4039763	auto:sign-test	
@@ -4092,7 +4088,7 @@ call:c:@S@CSmackMgr@F@Pump#I#I#:argument:2	call	call CSmackMgr::Pump(MoviePumpFl
 call:c:@S@CSoundMgr@F@ConfigurePrimaryFromCue#*$@S@CSound#I#:argument:2	call	call CSoundMgr::ConfigurePrimaryFromCue(CSound *, i32):argument:2	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	2f0209e3bf96	pending	
 call:c:@S@CState@F@ShadeAndPresentScreen#I#:argument:1	call	call CState::ShadeAndPresentScreen(i32):argument:1	i32	50,60	3	src/Gruntz/GruntzMgr.cpp	2		0	9434ed0dca71	pending	
 call:c:@S@CStatsMgr@F@SetLevel#I#:argument:1	call	call CStatsMgr::SetLevel(i32):argument:1	i32	1	1	src/Gruntz/GruntzMgr.cpp	1		0	013cab7d2372	pending	
-call:c:@S@CString@F@LoadStringA#i#:argument:1	call	call CString::LoadStringA(UINT):argument:1	UINT	33193,33194,33195	4	src/Gruntz/GruntzMgr.cpp	2	IDS_PLEASE_WAIT=33193;IDS_TRAINING_WORLD_NAME=33195	59	842042c949ee	pending	
+call:c:@S@CString@F@LoadStringA#i#:argument:1	call	call CString::LoadStringA(UINT):argument:1	UINT	33194,33195	3	src/Gruntz/GruntzMgr.cpp	1	IDS_TRAINING_WORLD_NAME=33195	59	39a0b0fd9087	pending	
 call:c:@S@CWapObj@F@ClearFlags#I#:argument:1	call	call CWapObj::ClearFlags(i32):argument:1	i32	2	1	src/Gruntz/GruntzMgr.cpp	1	WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE=2	4	3e36f8f8d6f9	pending	
 call:c:@S@FreeNodePool>#$@S@Coord@F@Init#I#I#:argument:1	call	call FreeNodePool::Init(i32, i32):argument:1	i32	20000	1	src/Gruntz/GruntzMgr.cpp	1		0	96803b5d8c75	pending	
 call:c:@S@FreeNodePool>#$@S@Coord@F@Init#I#I#:argument:2	call	call FreeNodePool::Init(i32, i32):argument:2	i32	4	1	src/Gruntz/GruntzMgr.cpp	1		0	25c9fec4bbb2	pending	
@@ -4280,7 +4276,7 @@ value:c:@S@CGruntzMgr@FI@m_reservedb4	value	value CGruntzMgr::m_reservedb4	i32	0
 value:c:@S@CGruntzMgr@FI@m_reservedcc	value	value CGruntzMgr::m_reservedcc	i32	30	1	src/Gruntz/GruntzMgr.cpp	1		0	0c67c78dc05c	pending	
 value:c:@S@CLevelPlane@FI@m_zCoord	value	value CLevelPlane::m_zCoord	i32	1000001	1	src/Gruntz/GruntzMgr.cpp	1		0	1290ec02683a	pending	
 value:c:@S@CPlay@F@Archive#*$@S@CArchiver#I#i#L#	value	value CPlay::Archive(CArchiver *, i32, u32, long)	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	79666e5f9f70	pending	
-value:c:@S@CPlay@F@SetLevel#I#I#	value	value CPlay::SetLevel(i32, i32)	i32	0	2	src/Gruntz/GruntzMgr.cpp	2		0	7167df9deb99	pending	
+value:c:@S@CPlay@F@SetLevel#I#I#	value	value CPlay::SetLevel(i32, i32)	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	99ab388f1e14	pending	
 value:c:@S@CPlayerSlot@F@Archive#*$@S@CArchiver#I#i#L#	value	value CPlayerSlot::Archive(CArchiver *, i32, u32, long)	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	8eed4383f259	pending	
 value:c:@S@CRegMgr@F@Get#*1C#l#	value	value CRegMgr::Get(const char *, DWORD)	DWORD	0,1	2	src/Gruntz/GruntzMgr.cpp	2		0	184afed57956	pending	
 value:c:@S@CRezMgr@F@Open#*1C#I#I#	value	value CRezMgr::Open(const char *, BOOL, BOOL)	BOOL	0	2	src/Gruntz/GruntzMgr.cpp	1		0	a8e17ae77172	auto:proven-replacement	
@@ -4290,14 +4286,14 @@ value:c:@S@CState@F@OnRebuild#	value	value CState::OnRebuild()	i32	0	1	src/Grunt
 value:c:@S@CStatsMgr@F@Archive#*$@S@CArchiver#I#i#L#	value	value CStatsMgr::Archive(CArchiver *, i32, u32, long)	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	8d7e5fc5e3a2	pending	
 value:c:@S@CWap@F@Init#*$@S@HWND__#I#I#$@E@ColorDepth#I#	value	value CWap::Init(HWND, i32, i32, ColorDepth, i32)	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	335fc69be8b3	auto:zero-count-compare	
 value:c:@g_attractStateCount	value	value g_attractStateCount	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	33a849a910a7	pending	
-value:c:@g_battlezTurnPlayerIndex	value	value g_battlezTurnPlayerIndex	i32	0	3	src/Gruntz/GruntzMgr.cpp	2		0	a040b50cbad4	pending	
+value:c:@g_battlezTurnPlayerIndex	value	value g_battlezTurnPlayerIndex	i32	0	3	src/Gruntz/GruntzMgr.cpp	2		0	a040b50cbad4	keep	0: reset or empty
 value:c:@g_debugGruntMoveBottom	value	value g_debugGruntMoveBottom	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	21755d08d7b8	pending	
 value:c:@g_debugGruntMoveLeft	value	value g_debugGruntMoveLeft	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	7701fef851fd	pending	
 value:c:@g_debugGruntMoveRight	value	value g_debugGruntMoveRight	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	1380d23256f1	pending	
 value:c:@g_debugGruntMoveTop	value	value g_debugGruntMoveTop	i32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	34d15c9aff52	pending	
 value:c:@g_explosionz	value	value g_explosionz	u32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	83d0999d3ccb	pending	
 value:c:@g_explosionz/via:^=	value	value g_explosionz via ^=	u32	1	1	src/Gruntz/GruntzMgr.cpp	1		0	aee3050d15d6	keep	toggles a flag
-value:c:@g_frameDelta	value	value g_frameDelta	u32	0,33,100	9	src/Gruntz/GruntzMgr.cpp	3		0	e82a4d870835	pending	
+value:c:@g_frameDelta	value	value g_frameDelta	u32	0,100	8	src/Gruntz/GruntzMgr.cpp	3		1	d43dcd4c30e7	named	MULTI_FRAME_MS
 value:c:@g_frameTicks	value	value g_frameTicks	i32	0	2	src/Gruntz/GruntzMgr.cpp	2		0	52f029e62f0d	keep	starts at zero; zero also means the period has run out
 value:c:@g_gooPuddlez	value	value g_gooPuddlez	u32	0	1	src/Gruntz/GruntzMgr.cpp	1		0	473490b28880	pending	
 value:c:@g_gooPuddlez/via:^=	value	value g_gooPuddlez via ^=	u32	1	1	src/Gruntz/GruntzMgr.cpp	1		0	744ae67999c1	keep	toggles a flag
@@ -4413,7 +4409,7 @@ value:c:GruntzPlayer.cpp@F@ResetPlayerColorAvailability#@i	value	value ResetPlay
 call:c:@F@SetRect:argument:2/via:UNARY_OPERATOR	call	call SetRect(LPRECT, int, int, int, int):argument:2 via UNARY_OPERATOR	int	-1	1	src/Gruntz/GruntzStatusBar.cpp	1		0	1e5280078949	pending	
 call:c:@F@SetRect:argument:4/via:UNARY_OPERATOR	call	call SetRect(LPRECT, int, int, int, int):argument:4 via UNARY_OPERATOR	int	-1	1	src/Gruntz/GruntzStatusBar.cpp	1		0	6b7e3c9040e0	pending	
 call:c:@F@SetRect:argument:5/via:UNARY_OPERATOR	call	call SetRect(LPRECT, int, int, int, int):argument:5 via UNARY_OPERATOR	int	-1	1	src/Gruntz/GruntzStatusBar.cpp	1		0	6346228418ec	pending	
-call:c:@F@memset:argument:2	call	call memset(void *, int, size_t):argument:2	int	0,1	159	src/Gruntz/GruntzStatusBar.cpp	53	CLEAR_VOICE_INDICATORS=0	1	4d553d435040	pending	
+call:c:@F@memset:argument:2	call	call memset(void *, int, size_t):argument:2	int	0,1	158	src/Gruntz/GruntzStatusBar.cpp	53	CLEAR_VOICE_INDICATORS=0	1	4d553d435040	pending	
 call:c:@S@CButeMgr@F@GetDword#*1C#S0_#l#:argument:3	call	call CButeMgr::GetDword(const char *, const char *, DWORD):argument:3	DWORD	1,8,25,50,100,125,200,500,600,1000,1500,2000,+6	99	src/Gruntz/GruntzStatusBar.cpp	13		0	7459bf951a13	pending	
 call:c:@S@CButeMgr@F@GetInt#*1C#S0_#I#:argument:3	call	call CButeMgr::GetInt(const char *, const char *, int):argument:3	int	0,1,2,3,4,8,14,16,24,25,28,42,+7	59	src/Gruntz/GruntzStatusBar.cpp	15	CHEAT_KEVIN_LAMBERT_ALT=32891	1	e555c69127c6	pending	
 call:c:@S@CDDSurface@F@Restore#*$@S@tagRECT#I#:argument:2	call	call CDDSurface::Restore(RECT *, i32):argument:2	i32	0	2	src/Gruntz/GruntzStatusBar.cpp	2		0	7a3aa98334c3	pending	
@@ -4832,7 +4828,7 @@ value:c:@S@CPreviewState@F@OnRestore#	value	value CPreviewState::OnRestore()	i32
 value:c:@S@CPreviewState@FI@m_nextPreviewIndex	value	value CPreviewState::m_nextPreviewIndex	i32	0	1	src/Gruntz/LevelPreview.cpp	1		0	a64c83ca87ef	pending	
 value:c:@S@CPreviewState@FI@m_nextPreviewIndex/via:+[1]	value	value CPreviewState::m_nextPreviewIndex via +[1]	i32	1	1	src/Gruntz/LevelPreview.cpp	1		0	6092aed2579e	pending	
 value:c:@S@CPreviewState@FI@m_previewCountdownMs	value	value CPreviewState::m_previewCountdownMs	u32	0,60000	3	src/Gruntz/LevelPreview.cpp	1		0	0bfebab5a934	pending	
-value:c:@S@CState@F@Init#*$@S@CGruntzMgr#I#I#	value	value CState::Init(CGruntzMgr *, i32, i32)	i32	0	2	src/Gruntz/LevelPreview.cpp	2		0	c7b858fdda27	named	the result is b32 and tested as a boolean
+value:c:@S@CState@F@Init#*$@S@CGruntzMgr#I#I#	value	value CState::Init(CGruntzMgr *, i32, i32)	i32	0	1	src/Gruntz/LevelPreview.cpp	1		0	5f51bd8ff2f3	pending	reopened (was named; changed: sites) the result is b32 and tested as a boolean
 value:c:LevelPreview.cpp@S@CPreviewState@F@OnRebuild#@result	value	value OnRebuild::result	i32	0	4	src/Gruntz/LevelPreview.cpp	1		0	60313bb3bed7	pending	
 value:c:LevelPreview.cpp@S@CPreviewState@F@OnRestore#@result	value	value OnRestore::result	i32	0	4	src/Gruntz/LevelPreview.cpp	1		0	5dcac414ba6f	pending	
 return:c:@S@CLightFx@F@Archive#*$@S@CArchiver#I#i#L#	return	return CLightFx::Archive(CArchiver *, i32, u32, long)	i32	1	1	src/Gruntz/LightFx.cpp	1		0	dca3ea97e0cf	pending	
@@ -4857,7 +4853,7 @@ value:c:LoadGameMenu.cpp@F@LoadGameCommand#*$@S@HWND__#I#*$@S@CSaveMgr#@slot	val
 value:c:LoadGameMenu.cpp@F@LoadGameCommand#*$@S@HWND__#I#*$@S@CSaveMgr#@slot/via:UNARY_OPERATOR	value	value LoadGameCommand::slot via UNARY_OPERATOR	i32	-1	2	src/Gruntz/LoadGameMenu.cpp	1		0	e71f09b576ba	pending	
 call:c:@F@GetWindowTextA:argument:3	call	call GetWindowTextA(HWND, LPSTR, int):argument:3	int	100	1	src/Gruntz/LobbyDialogs.cpp	1		0	4253660500c0	count/size	a hundred letters of a message
 call:c:@F@SetTimer:argument:3	call	call SetTimer(HWND, UINT, UINT, TIMERPROC):argument:3	UINT	500,750,2500	7	src/Gruntz/LobbyDialogs.cpp	2		0	8744271c0525	keep	the period of the dialog timer, 500 or 750 ms
-call:c:@S@CMultiMgr@F@AllActiveLatenciesWithin#I#:argument:1	call	call CMultiMgr::AllActiveLatenciesWithin(i32):argument:1	i32	10000	1	src/Gruntz/LobbyDialogs.cpp	1		0	4370d3ed644c	keep	ten seconds; Multi.cpp tests the same 0x2710 before it opens the dialog
+call:c:@S@CMultiMgr@F@IsEveryoneAlive#l#:argument:1	call	call CMultiMgr::IsEveryoneAlive(unsigned long):argument:1	unsigned long	10000	1	src/Gruntz/LobbyDialogs.cpp	1		0	9ec62c3c40db	keep	renamed from call CMultiMgr::AllActiveLatenciesWithin(i32):argument:1. ten seconds; Multi.cpp tests the same 0x2710 before it opens the dialog
 extent:c:LobbyDialogs.cpp@F@Multi_Dlg_OnSend#*$@S@HWND__#*$@S@CMulti#@text	extent	extent Multi_Dlg_OnSend::text	char[101]	101	1	src/Gruntz/LobbyDialogs.cpp	1		0	7502b3197f35	pending	
 extent:c:LobbyDialogs.cpp@F@Multi_DropInDlg_Init#*$@S@HWND__#*$@S@CMulti#@title	extent	extent Multi_DropInDlg_Init::title	char[128]	128	1	src/Gruntz/LobbyDialogs.cpp	1		0	d796b2f077cf	pending	
 operand(>):c:@F@GetWindowTextA	operand(>)	operand(>) GetWindowTextA(HWND, LPSTR, int)	int	0	1	src/Gruntz/LobbyDialogs.cpp	1		0	3de2ef81e290	auto:sign-test	
@@ -5198,413 +5194,234 @@ extent:c:MovingLogic.cpp@S@CMovingLogic@F@Archive#*$@S@CArchiver#I#i#L#@buf	exte
 return:c:@S@CMovingLogic@F@Archive#*$@S@CArchiver#I#i#L#	return	return CMovingLogic::Archive(CArchiver *, i32, u32, long)	i32	0	1	src/Gruntz/MovingLogic.cpp	1		0	7accf3310de6	pending	
 value:c:@g_defaultMaxStep	value	value g_defaultMaxStep	u32	24	1	src/Gruntz/MovingLogic.cpp	1		0	98ee1cbbe002	auto:named-definition	
 value:c:MovingLogic.cpp@S@CMovingLogic@F@Archive#*$@S@CArchiver#I#i#L#@accum	value	value Archive::accum	ostrstream	256	1	src/Gruntz/MovingLogic.cpp	1		0	2e1cbb3a32bd	pending	
-call:c:@F@ActiveWait#i#:argument:1	call	call ActiveWait(u32):argument:1	u32	2,100,250	4	src/Gruntz/Multi.cpp	3		0	3b1ba1c6fde0	pending	
-call:c:@F@ActiveWait#i#:argument:1/via:-[0]	call	call ActiveWait(u32):argument:1 via -[0]	u32	31	1	src/Gruntz/Multi.cpp	1		0	79f7ee677189	pending	
-call:c:@F@GetDlgItemTextA:argument:2	call	call GetDlgItemTextA(HWND, int, LPSTR, int):argument:2	int	1307,1308	2	src/Gruntz/Multi.cpp	1		1	d8aaedfecefb	named	IDC_EDIT_TEXT for 1077 here; 1307 and 1308 are in other files
+call:c:@F@ActiveWait#i#:argument:1	call	call ActiveWait(u32):argument:1	u32	2,100,250	4	src/Gruntz/Multi.cpp	3		0	3b1ba1c6fde0	keep	ms, each used once
+call:c:@F@ActiveWait#i#:argument:1/via:-[0]	call	call ActiveWait(u32):argument:1 via -[0]	u32	31	1	src/Gruntz/Multi.cpp	1		0	79f7ee677189	keep	ms, each used once
 call:c:@F@GetDlgItemTextA:argument:4	call	call GetDlgItemTextA(HWND, int, LPSTR, int):argument:4	int	10,32,64	3	src/Gruntz/Multi.cpp	2		0	57fc560079cc	count/size	sizeof the buffers here; the others are in other files
-call:c:@F@KillTimer:argument:2	call	call KillTimer(HWND, UINT):argument:2	UINT	1	3	src/Gruntz/Multi.cpp	1	NET_DIALOG_TIMER=1	1	95c7fc5b7b22	named	NET_DIALOG_TIMER in LobbyDialogs.cpp
-call:c:@F@SendMessageA:argument:3/via:CSTYLE_CAST_EXPR	call	call SendMessageA(HWND, UINT, WPARAM, LPARAM):argument:3 via CSTYLE_CAST_EXPR	WPARAM	0,9,63	3	src/Gruntz/Multi.cpp	1		0	dd9356a5b143	pending	
-call:c:@F@SendMessageA:argument:3/via:CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	call	call SendMessageA(HWND, UINT, WPARAM, LPARAM):argument:3 via CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	WPARAM	0	3	src/Gruntz/Multi.cpp	1		0	b0277c187082	pending	
-call:c:@F@SendMessageA:argument:4/via:CSTYLE_CAST_EXPR	call	call SendMessageA(HWND, UINT, WPARAM, LPARAM):argument:4 via CSTYLE_CAST_EXPR	LPARAM	9999	1	src/Gruntz/Multi.cpp	1		0	aead502b2e49	pending	
-call:c:@F@SendMessageA:argument:4/via:UNARY_OPERATOR	call	call SendMessageA(HWND, UINT, WPARAM, LPARAM):argument:4 via UNARY_OPERATOR	LPARAM	-1	2	src/Gruntz/Multi.cpp	2		0	dfc74e33813e	pending	
-call:c:@F@SetDlgItemTextA:argument:2	call	call SetDlgItemTextA(HWND, int, LPCSTR):argument:2	int	1307,1308	2	src/Gruntz/Multi.cpp	1		9	b194d5e1125b	pending	reopened (was named; changed: sites) IDC_CUSTOM_WORLD_NAME, _BASE_LEVEL, _AUTHOR and _CREATION, from the labels beside them in Gruntz.rc; 1077, 1099, 1307 and 1308 are other files'
-call:c:@F@SetTimer:argument:2	call	call SetTimer(HWND, UINT, UINT, TIMERPROC):argument:2	UINT	1	3	src/Gruntz/Multi.cpp	1	NET_DIALOG_TIMER=1	1	7bf0546f132c	named	NET_DIALOG_TIMER in LobbyDialogs.cpp
-call:c:@F@Sleep:argument:1	call	call Sleep(DWORD):argument:1	DWORD	50,250,1000	5	src/Gruntz/Multi.cpp	2		0	e002e1bfa877	pending	
-call:c:@S@CCommandMgr@F@ProcessAllCommands#I#:argument:1/via:%[1]	call	call CCommandMgr::ProcessAllCommands(i32):argument:1 via %[1]	i32	128	1	src/Gruntz/Multi.cpp	1		0	f653cfa21884	pending	
-call:c:@S@CDWordArray@F@Add#l#:argument:1	call	call CDWordArray::Add(DWORD):argument:1	DWORD	0	1	src/Gruntz/Multi.cpp	1		0	8d4117b0f621	pending	
-call:c:@S@CGruntzMgr@F@GetLevelCRC#I#I#I#I#$@S@CString#:argument:4	call	call CGruntzMgr::GetLevelCRC(b32, b32, b32, i32, CString):argument:4	i32	0	2	src/Gruntz/Multi.cpp	2		0	b5875c91e32c	pending	
-call:c:@S@CMulti@F@BroadcastValueMessage#$@E@NetMsgId#i#I#:argument:3	call	call CMulti::BroadcastValueMessage(NetMsgId, u32, i32):argument:3	i32	0	2	src/Gruntz/Multi.cpp	2		1	b7319e50f35a	pending	
-call:c:@S@CMulti@F@RegisterLocalPlayer#*1C#$@E@ColorTint#I#I#:argument:3/via:UNARY_OPERATOR	call	call CMulti::RegisterLocalPlayer(const char *, ColorTint, i32, i32):argument:3 via UNARY_OPERATOR	i32	-1	3	src/Gruntz/Multi.cpp	1		0	525b4f642f7f	pending	
-call:c:@S@CMulti@F@ReportNetError#I#:argument:1	call	call CMulti::ReportNetError(i32):argument:1	i32	0	8	src/Gruntz/Multi.cpp	1		0	ad65b2c9138d	pending	
-call:c:@S@CMulti@F@RunErrorDialog#*C#*FI(#*$@S@HWND__#i#i#L)#I#:argument:3	call	call CMulti::RunErrorDialog(char *, DLGPROC, i32):argument:3	i32	0	7	src/Gruntz/Multi.cpp	1		0	d95b0aecb82d	pending	
-call:c:@S@CMulti@F@SendChatMessage#*C#I#I#*$@S@HWND__#:argument:2	call	call CMulti::SendChatMessage(char *, i32, i32, HWND):argument:2	i32	1	1	src/Gruntz/Multi.cpp	1		0	08bccd326b49	named	true and false; the two parameters are b32, see proposals
-call:c:@S@CMulti@F@SendChatMessage#*C#I#I#*$@S@HWND__#:argument:3	call	call CMulti::SendChatMessage(char *, i32, i32, HWND):argument:3	i32	1	1	src/Gruntz/Multi.cpp	1		0	800d705618ff	named	true and false; the two parameters are b32, see proposals
-call:c:@S@CMulti@F@SendValueMessageToId#I#$@E@NetMsgId#I#I#:argument:4	call	call CMulti::SendValueMessageToId(i32, NetMsgId, i32, i32):argument:4	i32	0	1	src/Gruntz/Multi.cpp	1		0	055944aa2b9f	pending	
-call:c:@S@CMulti@F@SetLevel#I#I#:argument:1	call	call CMulti::SetLevel(i32, i32):argument:1	i32	1	1	src/Gruntz/Multi.cpp	1		0	05bea2fadf66	pending	
-call:c:@S@CMulti@F@SetLevel#I#I#:argument:2	call	call CMulti::SetLevel(i32, i32):argument:2	i32	1	1	src/Gruntz/Multi.cpp	1		0	b21ffc082961	pending	
-call:c:@S@CMulti@F@ShowNetworkMessage#*1C#I#:argument:2	call	call CMulti::ShowNetworkMessage(const char *, i32):argument:2	i32	0	16	src/Gruntz/Multi.cpp	4		0	e8b69b76e7a3	pending	
-call:c:@S@CMulti@F@ShowNetworkMessageById#i#I#:argument:1	call	call CMulti::ShowNetworkMessageById(u32, i32):argument:1	u32	32802	1	src/Gruntz/Multi.cpp	1		0	6557f9a3dce1	pending	
-call:c:@S@CMulti@F@ShowNetworkMessageById#i#I#:argument:2	call	call CMulti::ShowNetworkMessageById(u32, i32):argument:2	i32	0	1	src/Gruntz/Multi.cpp	1		0	4d9b8db7d2a2	pending	
-call:c:@S@CMultiMgr@F@FindLaggingSlot#i#:argument:1	call	call CMultiMgr::FindLaggingSlot(u32):argument:1	u32	5000	1	src/Gruntz/Multi.cpp	1		0	1987c56c8219	pending	
-call:c:@S@CMultiMgr@F@ScheduleCommand#*$@S@CGruntzCommand#c#:argument:2/via:CXX_STATIC_CAST_EXPR/<<[1]	call	call CMultiMgr::ScheduleCommand(CGruntzCommand *, u8):argument:2 via CXX_STATIC_CAST_EXPR/<<[1]	u8	1	1	src/Gruntz/Multi.cpp	1		0	a7a494586e95	pending	
-call:c:@S@CNetMgr@F@PopulateProviderList#*$@S@HWND__#I#:argument:2	call	call CNetMgr::PopulateProviderList(HWND, i32):argument:2	i32	0	1	src/Gruntz/Multi.cpp	1		0	78c2dd33a9d7	pending	
-call:c:@S@CPlay@F@HandleDragMove#I#I#I#:argument:1	call	call CPlay::HandleDragMove(i32, i32, i32):argument:1	i32	0	2	src/Gruntz/Multi.cpp	2		0	9dc58e50125c	pending	
-call:c:@S@CRegMgr@F@Get#*1C#l#:argument:2/via:UNARY_OPERATOR	call	call CRegMgr::Get(const char *, DWORD):argument:2 via UNARY_OPERATOR	DWORD	-1	7	src/Gruntz/Multi.cpp	2		0	b25211060d29	pending	
-extent:c:Multi.cpp@F@FillSessionList#*$@S@HWND__#*$@S@CNetMgr#@buf	extent	extent FillSessionList::buf	char[256]	256	1	src/Gruntz/Multi.cpp	1		0	f810ba23e6eb	pending	
-extent:c:Multi.cpp@F@Multi_ServiceDlg#*$@S@HWND__#i#i#L#@gameBuf	extent	extent Multi_ServiceDlg::gameBuf	char[68]	68	1	src/Gruntz/Multi.cpp	1		0	ac34ce905ed5	pending	
-extent:c:Multi.cpp@F@Multi_ServiceDlg#*$@S@HWND__#i#i#L#@nameBuf	extent	extent Multi_ServiceDlg::nameBuf	char[10]	10	1	src/Gruntz/Multi.cpp	1		0	1ca0d47f964a	pending	
-extent:c:Multi.cpp@S@CMulti@F@AppendEditLine#*$@S@HWND__#*1C#@buf	extent	extent AppendEditLine::buf	char[128]	128	1	src/Gruntz/Multi.cpp	1		0	7285f6973869	pending	
-extent:c:Multi.cpp@S@CMulti@F@CreateHostSessionAndPlayer#@buf	extent	extent CreateHostSessionAndPlayer::buf	char[256]	256	1	src/Gruntz/Multi.cpp	1		0	5f7f66c678b3	pending	
-extent:c:Multi.cpp@S@CMulti@F@OnChar#I#L#@buf	extent	extent OnChar::buf	char[256]	256	1	src/Gruntz/Multi.cpp	1		0	f971ba9bc3b4	pending	
-extent:c:Multi.cpp@S@CMulti@F@OnJoinConfirm#*$@S@HWND__#@buf	extent	extent OnJoinConfirm::buf	char[256]	256	1	src/Gruntz/Multi.cpp	1		0	4911b7498869	pending	
-extent:c:Multi.cpp@S@CMulti@F@ReportNetError#I#@buf	extent	extent ReportNetError::buf	char[512]	512	1	src/Gruntz/Multi.cpp	1		0	5a1f0dd18b0b	pending	
-extent:c:Multi.cpp@S@CMulti@F@SendChatMessage#*C#I#I#*$@S@HWND__#@line	extent	extent SendChatMessage::line	char[300]	300	1	src/Gruntz/Multi.cpp	1		0	1b15ac423ac1	pending	
-extent:c:Multi.cpp@S@CMulti@F@SetupLobbyConnection#@hostName	extent	extent SetupLobbyConnection::hostName	char[12]	12	1	src/Gruntz/Multi.cpp	1		0	efcc8919f7f6	pending	
-extent:c:Multi.cpp@S@CMulti@F@ShowNetworkMessage#*1C#I#@formattedMessage	extent	extent ShowNetworkMessage::formattedMessage	char[512]	512	1	src/Gruntz/Multi.cpp	1		0	c3363b044762	pending	
-extent:c:Multi.cpp@S@CMulti@F@ShowNetworkMessageById#i#I#@message	extent	extent ShowNetworkMessageById::message	char[298]	298	1	src/Gruntz/Multi.cpp	1		0	5de012478934	pending	
-extent:c:Multi.cpp@S@CMulti@F@WaitForOtherPlayers#@buf	extent	extent WaitForOtherPlayers::buf	char[64]	64	1	src/Gruntz/Multi.cpp	1		0	7d681d549d52	pending	
+call:c:@F@SendMessageA:argument:3/via:CSTYLE_CAST_EXPR	call	call SendMessageA(HWND, UINT, WPARAM, LPARAM):argument:3 via CSTYLE_CAST_EXPR	WPARAM	0,9,63	3	src/Gruntz/Multi.cpp	1		0	dd9356a5b143	count/size	text limits, and no WPARAM
+call:c:@F@SendMessageA:argument:3/via:CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	call	call SendMessageA(HWND, UINT, WPARAM, LPARAM):argument:3 via CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	WPARAM	0	3	src/Gruntz/Multi.cpp	1		0	b0277c187082	keep	keep
+call:c:@F@SendMessageA:argument:4/via:CSTYLE_CAST_EXPR	call	call SendMessageA(HWND, UINT, WPARAM, LPARAM):argument:4 via CSTYLE_CAST_EXPR	LPARAM	9999	1	src/Gruntz/Multi.cpp	1		0	aead502b2e49	keep	scroll to the end
+call:c:@F@SendMessageA:argument:4/via:UNARY_OPERATOR	call	call SendMessageA(HWND, UINT, WPARAM, LPARAM):argument:4 via UNARY_OPERATOR	LPARAM	-1	2	src/Gruntz/Multi.cpp	2		0	dfc74e33813e	keep	selection to the end, as EM_SETSEL documents
+call:c:@F@Sleep:argument:1	call	call Sleep(DWORD):argument:1	DWORD	250,1000	2	src/Gruntz/Multi.cpp	2		1	906511ac74b5	named	MULTI_POLL_SLEEP_MS; 250 lets the message out
+call:c:@S@CCommandMgr@F@ProcessAllCommands#I#:argument:1/via:%[1]	call	call CCommandMgr::ProcessAllCommands(i32):argument:1 via %[1]	i32	128	1	src/Gruntz/Multi.cpp	1		0	f653cfa21884	arithmetic	a place in the command ring
+call:c:@S@CDWordArray@F@Add#l#:argument:1	call	call CDWordArray::Add(DWORD):argument:1	DWORD	0	1	src/Gruntz/Multi.cpp	1		0	8d4117b0f621	keep	0: the default of an argument nothing else passes
+call:c:@S@CGruntzMgr@F@GetLevelCRC#I#I#I#I#$@S@CString#:argument:4	call	call CGruntzMgr::GetLevelCRC(b32, b32, b32, i32, CString):argument:4	i32	0	2	src/Gruntz/Multi.cpp	2		0	b5875c91e32c	keep	0: the default of an argument nothing else passes
+call:c:@S@CMulti@F@DisplayDirectPlayError#I#:argument:1	call	call CMulti::DisplayDirectPlayError(i32):argument:1	i32	0	8	src/Gruntz/Multi.cpp	1		0	78d3939a1741	keep	renamed from call CMulti::ReportNetError(i32):argument:1. 0: the default of an argument nothing else passes
+call:c:@S@CMulti@F@DisplayError#*1C#I#:argument:2	call	call CMulti::DisplayError(const char *, i32):argument:2	i32	0	16	src/Gruntz/Multi.cpp	4		0	27e55ef8ca50	keep	renamed from call CMulti::ShowNetworkMessage(const char *, i32):argument:2. 0: the default of an argument nothing else passes
+call:c:@S@CMulti@F@DisplayError#i#I#:argument:2	call	call CMulti::DisplayError(u32, i32):argument:2	i32	0	1	src/Gruntz/Multi.cpp	1		0	8e1b3bfb154d	keep	renamed from call CMulti::ShowNetworkMessageById(u32, i32):argument:2. 0: the default of an argument nothing else passes
+call:c:@S@CMulti@F@RegisterLocalPlayer#*1C#$@E@ColorTint#I#I#:argument:3/via:UNARY_OPERATOR	call	call CMulti::RegisterLocalPlayer(const char *, ColorTint, i32, i32):argument:3 via UNARY_OPERATOR	i32	-1	3	src/Gruntz/Multi.cpp	1		0	525b4f642f7f	keep	-1: any free slot
+call:c:@S@CMulti@F@SendDataToOthers#l#l#l#:argument:3	call	call CMulti::SendDataToOthers(unsigned long, unsigned long, unsigned long):argument:3	unsigned long	0	2	src/Gruntz/Multi.cpp	2		1	5f94cd99d419	keep	renamed from call CMulti::BroadcastValueMessage(NetMsgId, u32, i32):argument:3. no DPSEND flag: the message need not arrive
+call:c:@S@CMulti@F@SendDataToPlayer#l#l#l#l#:argument:4	call	call CMulti::SendDataToPlayer(unsigned long, unsigned long, unsigned long, unsigned long):argument:4	unsigned long	0	1	src/Gruntz/Multi.cpp	1		0	4404ebeec9d3	keep	renamed from call CMulti::SendValueMessageToId(i32, NetMsgId, i32, i32):argument:4. no DPSEND flag: the message need not arrive
+call:c:@S@CMulti@F@SetLevel#I#I#:argument:1	call	call CMulti::SetLevel(i32, i32):argument:1	i32	1	1	src/Gruntz/Multi.cpp	1		0	05bea2fadf66	keep	the first level; the second argument is not read
+call:c:@S@CMulti@F@SetLevel#I#I#:argument:2	call	call CMulti::SetLevel(i32, i32):argument:2	i32	1	1	src/Gruntz/Multi.cpp	1		0	b21ffc082961	keep	the first level; the second argument is not read
+call:c:@S@CMultiMgr@F@ScheduleCommand#*$@S@CGruntzCommand#c#:argument:2/via:CXX_STATIC_CAST_EXPR/*[1]	call	call CMultiMgr::ScheduleCommand(CGruntzCommand *, u8):argument:2 via CXX_STATIC_CAST_EXPR/*[1]	u8	2	1	src/Gruntz/Multi.cpp	1		0	415bd4ab9c68	pending	
+call:c:@S@CNetMgr@F@PopulateProviderList#*$@S@HWND__#I#:argument:2	call	call CNetMgr::PopulateProviderList(HWND, i32):argument:2	i32	0	1	src/Gruntz/Multi.cpp	1		0	78c2dd33a9d7	keep	0: the default of an argument nothing else passes
+call:c:@S@CPlay@F@HandleDragMove#I#I#I#:argument:1	call	call CPlay::HandleDragMove(i32, i32, i32):argument:1	i32	0	2	src/Gruntz/Multi.cpp	2		0	9dc58e50125c	keep	0: the default of an argument nothing else passes
+call:c:@S@CRegMgr@F@Get#*1C#l#:argument:2/via:UNARY_OPERATOR	call	call CRegMgr::Get(const char *, DWORD):argument:2 via UNARY_OPERATOR	DWORD	-1	7	src/Gruntz/Multi.cpp	2		0	b25211060d29	keep	-1: the value is not in the registry
+extent:c:Multi.cpp@F@FillSessionList#*$@S@HWND__#*$@S@CNetMgr#@buf	extent	extent FillSessionList::buf	char[256]	256	1	src/Gruntz/Multi.cpp	1		0	f810ba23e6eb	count/size	a local or wire text buffer
+extent:c:Multi.cpp@F@Multi_ServiceDlg#*$@S@HWND__#i#i#L#@gameBuf	extent	extent Multi_ServiceDlg::gameBuf	char[68]	68	1	src/Gruntz/Multi.cpp	1		0	ac34ce905ed5	count/size	a local or wire text buffer
+extent:c:Multi.cpp@F@Multi_ServiceDlg#*$@S@HWND__#i#i#L#@nameBuf	extent	extent Multi_ServiceDlg::nameBuf	char[10]	10	1	src/Gruntz/Multi.cpp	1		0	1ca0d47f964a	count/size	a local or wire text buffer
+extent:c:Multi.cpp@S@CMulti@F@AppendEditLine#*$@S@HWND__#*1C#@buf	extent	extent AppendEditLine::buf	char[128]	128	1	src/Gruntz/Multi.cpp	1		0	7285f6973869	count/size	a local or wire text buffer
+extent:c:Multi.cpp@S@CMulti@F@CreateSession#@buf	extent	extent CreateSession::buf	char[256]	256	1	src/Gruntz/Multi.cpp	1		0	d9a2fc07145d	count/size	renamed from extent CreateHostSessionAndPlayer::buf. a local or wire text buffer
+extent:c:Multi.cpp@S@CMulti@F@DisplayDirectPlayError#I#@buf	extent	extent DisplayDirectPlayError::buf	char[512]	512	1	src/Gruntz/Multi.cpp	1		0	5fdcccc767ab	count/size	renamed from extent ReportNetError::buf. a local or wire text buffer
+extent:c:Multi.cpp@S@CMulti@F@DisplayError#*1C#I#@formattedMessage	extent	extent DisplayError::formattedMessage	char[512]	512	1	src/Gruntz/Multi.cpp	1		0	c62ae1a31c19	count/size	renamed from extent ShowNetworkMessage::formattedMessage. a local or wire text buffer
+extent:c:Multi.cpp@S@CMulti@F@DisplayError#i#I#@message	extent	extent DisplayError::message	char[298]	298	1	src/Gruntz/Multi.cpp	1		0	7b5deb03be35	count/size	renamed from extent ShowNetworkMessageById::message. a local or wire text buffer
+extent:c:Multi.cpp@S@CMulti@F@OnChar#I#L#@buf	extent	extent OnChar::buf	char[256]	256	1	src/Gruntz/Multi.cpp	1		0	f971ba9bc3b4	count/size	a local or wire text buffer
+extent:c:Multi.cpp@S@CMulti@F@OnJoinConfirm#*$@S@HWND__#@buf	extent	extent OnJoinConfirm::buf	char[256]	256	1	src/Gruntz/Multi.cpp	1		0	4911b7498869	count/size	a local or wire text buffer
+extent:c:Multi.cpp@S@CMulti@F@SendChatMessage#*C#I#I#*$@S@HWND__#@line	extent	extent SendChatMessage::line	char[300]	300	1	src/Gruntz/Multi.cpp	1		0	1b15ac423ac1	count/size	a local or wire text buffer
+extent:c:Multi.cpp@S@CMulti@F@SetupLobbyConnection#@hostName	extent	extent SetupLobbyConnection::hostName	char[12]	12	1	src/Gruntz/Multi.cpp	1		0	efcc8919f7f6	count/size	a local or wire text buffer
+extent:c:Multi.cpp@S@CMulti@F@WaitForOtherPlayers#@sequenceName	extent	extent WaitForOtherPlayers::sequenceName	char[64]	64	1	src/Gruntz/Multi.cpp	1		0	ffd6c8e88ff1	count/size	renamed from extent WaitForOtherPlayers::buf. a local or wire text buffer
 index:c:Multi.cpp@F@Multi_ServiceDlg#*$@S@HWND__#i#i#L#@gameBuf	index	index Multi_ServiceDlg::gameBuf		0	2	src/Gruntz/Multi.cpp	1		0	7d1ed58c86d4	auto:index-zero	
 index:c:Multi.cpp@S@CMulti@F@AppendEditLine#*$@S@HWND__#*1C#@buf	index	index AppendEditLine::buf		0	1	src/Gruntz/Multi.cpp	1		0	474fffa3a924	auto:index-zero	
 index:c:Multi.cpp@S@CMulti@F@AppendEditLine#*$@S@HWND__#*1C#@str	index	index AppendEditLine::str		0	1	src/Gruntz/Multi.cpp	1		0	06d84c049e21	auto:index-zero	
-index:c:Multi.cpp@S@CMulti@F@SendChatMessage#*C#I#I#*$@S@HWND__#@text	index	index SendChatMessage::text		0,128	2	src/Gruntz/Multi.cpp	1		0	c6bf7fd0c285	pending	
-index:c:Multi.cpp@S@CMulti@F@SendChatMessage#*C#I#I#*$@S@HWND__#@text/via:-[1]	index	index SendChatMessage::text via -[1]		1	4	src/Gruntz/Multi.cpp	1		0	310ed82cab50	pending	
-index:c:Multi.cpp@S@CMulti@F@SetupLobbyConnection#@hostName	index	index SetupLobbyConnection::hostName		10	1	src/Gruntz/Multi.cpp	1		0	534e172e7045	pending	
-nodest:Multi.cpp:AppendEditLine(HWND, const char *):trivial-function-literal	nodest	AppendEditLine(HWND, const char *): trivial-function-literal		0	1	src/Gruntz/Multi.cpp	1		0	b5c58d0a3c84	pending	
-nodest:Multi.cpp:ExchangeLevelChecksums(i32):trivial-function-literal	nodest	ExchangeLevelChecksums(i32): trivial-function-literal		0	3	src/Gruntz/Multi.cpp	1		0	b361bc862cfd	pending	
-nodest:Multi.cpp:Init(CGruntzMgr *, i32, i32):trivial-function-literal	nodest	Init(CGruntzMgr *, i32, i32): trivial-function-literal		0	1	src/Gruntz/Multi.cpp	1		0	995919ea92bf	pending	
-nodest:Multi.cpp:Multi_ServiceDlg(HWND, UINT, WPARAM, LPARAM):trivial-function-literal	nodest	Multi_ServiceDlg(HWND, UINT, WPARAM, LPARAM): trivial-function-literal		0	2	src/Gruntz/Multi.cpp	1		0	df9817aa4e4f	pending	
-nodest:Multi.cpp:ProcessMessage(unsigned long, void *, unsigned long):trivial-function-literal	nodest	ProcessMessage(unsigned long, void *, unsigned long): trivial-function-literal		1	1	src/Gruntz/Multi.cpp	1		0	01dc638b49a9	pending	
-nodest:Multi.cpp:SendChatMessage(char *, i32, i32, HWND):trivial-function-literal	nodest	SendChatMessage(char *, i32, i32, HWND): trivial-function-literal		0	4	src/Gruntz/Multi.cpp	1		0	ad43d04ad5bc	pending	
-nodest:Multi.cpp:WaitForGameConfig():bitwise-or-packing	nodest	WaitForGameConfig(): bitwise-or-packing		2147483648	1	src/Gruntz/Multi.cpp	1		0	34dbec951694	pending	
-operand(<):c:Multi.cpp@S@CMulti@F@ApplyPlayerTable#*$@S@CNetPlayerTablePacket#@i	operand(<)	operand(<) ApplyPlayerTable::i	i32	4	1	src/Gruntz/Multi.cpp	1		0	41f628a4ec1c	pending	
+index:c:Multi.cpp@S@CMulti@F@SendChatMessage#*C#I#I#*$@S@HWND__#@text	index	index SendChatMessage::text		0,128	2	src/Gruntz/Multi.cpp	1		0	c6bf7fd0c285	count/size	ends the string
+index:c:Multi.cpp@S@CMulti@F@SendChatMessage#*C#I#I#*$@S@HWND__#@text/via:-[1]	index	index SendChatMessage::text via -[1]		1	4	src/Gruntz/Multi.cpp	1		0	310ed82cab50	arithmetic	the last letter
+index:c:Multi.cpp@S@CMulti@F@SetupLobbyConnection#@hostName	index	index SetupLobbyConnection::hostName		10	1	src/Gruntz/Multi.cpp	1		0	534e172e7045	count/size	ends the string
+nodest:Multi.cpp:ExchangeLevelChecksums(i32):trivial-function-literal	nodest	ExchangeLevelChecksums(i32): trivial-function-literal		0	1	src/Gruntz/Multi.cpp	1		0	61311c80e321	named	true and false
+nodest:Multi.cpp:Init(CGruntzMgr *, i32, i32):trivial-function-literal	nodest	Init(CGruntzMgr *, i32, i32): trivial-function-literal		0	1	src/Gruntz/Multi.cpp	1		0	995919ea92bf	named	true and false
+operand(&):c:@F@GetAsyncKeyState	operand(&)	operand(&) GetAsyncKeyState(int)	SHORT	32768,2147483648,2147483649	4	src/Gruntz/Multi.cpp	3		1	284534bea9a0	pending	
 operand(<):c:Multi.cpp@S@CMulti@F@ApplyPlayerUpdate#*$@S@CNetPlayerUpdatePacket#@playerIndex	operand(<)	operand(<) ApplyPlayerUpdate::playerIndex	i32	0	1	src/Gruntz/Multi.cpp	1		0	83c4d0df3d8a	auto:sign-test	
-operand(<):c:Multi.cpp@S@CMulti@F@BroadcastPlayerTable#*$@S@CNetPlayerNode#@i	operand(<)	operand(<) BroadcastPlayerTable::i	i32	4	1	src/Gruntz/Multi.cpp	1		0	fba706581c7e	pending	
-operand(<):c:Multi.cpp@S@CMulti@F@CreateSession#@i	operand(<)	operand(<) CreateSession::i	i32	4	1	src/Gruntz/Multi.cpp	1		0	103d4b5b6282	pending	
 operand(<):c:Multi.cpp@S@CMulti@F@DropLobbyPlayer#I#@slotIndex	operand(<)	operand(<) DropLobbyPlayer::slotIndex	i32	0	1	src/Gruntz/Multi.cpp	1		0	70d23ca40121	auto:sign-test	
-operand(<):c:Multi.cpp@S@CMulti@F@ExchangeLevelChecksums#I#@i	operand(<)	operand(<) ExchangeLevelChecksums::i	i32	4	2	src/Gruntz/Multi.cpp	1		0	4a67c42d9156	pending	
-operand(<):c:Multi.cpp@S@CMulti@F@GetMaxAckLatency#@i	operand(<)	operand(<) GetMaxAckLatency::i	i32	4	2	src/Gruntz/Multi.cpp	1		0	ba997799a997	pending	
-operand(<):c:Multi.cpp@S@CMulti@F@Init#*$@S@CGruntzMgr#I#I#@i	operand(<)	operand(<) Init::i	i32	4	1	src/Gruntz/Multi.cpp	1		0	30f919422ef7	pending	
-operand(<):c:Multi.cpp@S@CMulti@F@RecordPlayerReady#*$@S@CNetPlayerNode#I#@i	operand(<)	operand(<) RecordPlayerReady::i	i32	4	1	src/Gruntz/Multi.cpp	1		0	abf6838fba12	pending	
-operand(<):c:Multi.cpp@S@CMulti@F@RegisterPlayer#*1C#$@E@ColorTint#I#$@E@BattlezDifficulty#I#I#@i	operand(<)	operand(<) RegisterPlayer::i	i32	4	1	src/Gruntz/Multi.cpp	1		0	fc79f12cd760	pending	
-operand(<):c:Multi.cpp@S@CMulti@F@SetLevel#I#I#@i	operand(<)	operand(<) SetLevel::i	i32	4	1	src/Gruntz/Multi.cpp	1		0	7972992d1850	pending	
-operand(<):c:Multi.cpp@S@CMulti@F@WaitForOtherPlayers#@i	operand(<)	operand(<) WaitForOtherPlayers::i	i32	4	1	src/Gruntz/Multi.cpp	1		0	6b2be754f448	pending	
-operand(<):c:Multi.cpp@S@CMultiMgr@F@InitializeFields#@i	operand(<)	operand(<) InitializeFields::i	i32	4,128	2	src/Gruntz/Multi.cpp	1		0	8e1cef170cea	pending	
-operand(<=):c:@S@CMulti@FI@m_accumTime	operand(<=)	operand(<=) CMulti::m_accumTime	u32	30	1	src/Gruntz/Multi.cpp	1		0	ddf97d366d53	pending	
-operand(<=):c:Multi.cpp@S@CMulti@F@AutoTuneCmdDelay#@base	operand(<=)	operand(<=) AutoTuneCmdDelay::base	i32	5,8	2	src/Gruntz/Multi.cpp	1		0	a9bcc55602a6	pending	
-operand(<=):c:Multi.cpp@S@CMulti@F@PollSession#@count	operand(<=)	operand(<=) PollSession::count	i32	0	1	src/Gruntz/Multi.cpp	1		0	ef0ec4b31f96	auto:sign-test	
-operand(<=):c:Multi.cpp@S@CMulti@F@RegisterPlayer#*1C#$@E@ColorTint#I#$@E@BattlezDifficulty#I#I#@preferredPlayerIndex	operand(<=)	operand(<=) RegisterPlayer::preferredPlayerIndex	i32	4	1	src/Gruntz/Multi.cpp	1		0	a7cdcbbaf770	pending	
-operand(>):c:@S@CMulti@FI@m_accumTime	operand(>)	operand(>) CMulti::m_accumTime	u32	40	1	src/Gruntz/Multi.cpp	1		0	28482b86aac7	pending	
+operand(<):c:Multi.cpp@S@CMulti@F@WaitForOtherPlayers#@k/via:-[1]	operand(<)	operand(<) WaitForOtherPlayers::k via -[1]	i32	1	1	src/Gruntz/Multi.cpp	1		0	847616d1e305	pending	
+operand(<):c:Multi.cpp@S@CMultiMgr@F@Clear#@i	operand(<)	operand(<) Clear::i	i32	128	2	src/Gruntz/Multi.cpp	1		1	1bc04bdea844	pending	renamed from operand(<) InitializeFields::i. reopened (was named; changed: values) PLAYER_SLOT_COUNT; 128 is the command ring
+operand(<=):c:@S@CMulti@FI@m_accumTime	operand(<=)	operand(<=) CMulti::m_accumTime	u32	30	1	src/Gruntz/Multi.cpp	1		0	ddf97d366d53	keep	ms of a frame: pad to 31, skip above 40
+operand(<=):c:Multi.cpp@S@CMulti@F@AutoTuneCmdDelay#@cmdDelay	operand(<=)	operand(<=) AutoTuneCmdDelay::cmdDelay	i32	5,8	2	src/Gruntz/Multi.cpp	1		0	1466740959ee	keep	renamed from operand(<=) AutoTuneCmdDelay::base. the steps of the automatic delay, used once
+operand(<=):c:Multi.cpp@S@CMulti@F@ReceiveMessages#@count	operand(<=)	operand(<=) ReceiveMessages::count	i32	0	1	src/Gruntz/Multi.cpp	1		0	143646b74273	auto:sign-test	
+operand(<=):c:Multi.cpp@S@CMulti@F@RegisterPlayer#*1C#$@E@ColorTint#I#$@E@BattlezDifficulty#I#I#@preferredPlayerIndex	operand(<=)	operand(<=) RegisterPlayer::preferredPlayerIndex	i32	4	1	src/Gruntz/Multi.cpp	1		0	a7cdcbbaf770	keep	retail tests <= 4, one past the last slot
+operand(>):c:@S@CMulti@FI@m_accumTime	operand(>)	operand(>) CMulti::m_accumTime	u32	40	1	src/Gruntz/Multi.cpp	1		0	28482b86aac7	keep	ms of a frame: pad to 31, skip above 40
 operand(>):c:Multi.cpp@S@CMulti@F@AppendEditLine#*$@S@HWND__#*1C#@len	operand(>)	operand(>) AppendEditLine::len	i32	0	1	src/Gruntz/Multi.cpp	1		0	0aea96997260	auto:sign-test	
-operand(>):c:Multi.cpp@S@CMulti@F@AutoTuneCmdDelay#@probe	operand(>)	operand(>) AutoTuneCmdDelay::probe	i32	2	1	src/Gruntz/Multi.cpp	1		0	8a02cc4cb991	pending	
-operand(>):c:Multi.cpp@S@CMulti@F@AutoTuneCmdDelay#@tuned	operand(>)	operand(>) AutoTuneCmdDelay::tuned	u32	3	1	src/Gruntz/Multi.cpp	1		0	b80cb435379b	pending	
-operand(>):c:Multi.cpp@S@CMulti@F@OnChar#I#L#@n	operand(>)	operand(>) OnChar::n	i32	9	1	src/Gruntz/Multi.cpp	1		0	1c8f39d5ffcd	pending	
-operand(>):c:Multi.cpp@S@CMulti@F@PollSession#@count	operand(>)	operand(>) PollSession::count	i32	0	1	src/Gruntz/Multi.cpp	1		0	44b60b7684a0	auto:sign-test	
-operand(>):c:Multi.cpp@S@CMulti@F@SendChatMessage#*C#I#I#*$@S@HWND__#@len	operand(>)	operand(>) SendChatMessage::len	i32	0,128	3	src/Gruntz/Multi.cpp	1		0	8e7ee61229eb	pending	
-operand(>):c:Multi.cpp@S@CMulti@F@ShowNetworkMessage#*1C#I#@code	operand(>)	operand(>) ShowNetworkMessage::code	i32	0	1	src/Gruntz/Multi.cpp	1		0	06f60bec553b	auto:sign-test	
-operand(>=):c:@S@CGruntzMgr@F@CountActivePlayers#I#	operand(>=)	operand(>=) CGruntzMgr::CountActivePlayers(b32)	i32	4	3	src/Gruntz/Multi.cpp	1		0	888cefd6464e	pending	
-operand(>=):c:Multi.cpp@S@CMulti@F@ApplyPlayerUpdate#*$@S@CNetPlayerUpdatePacket#@playerIndex	operand(>=)	operand(>=) ApplyPlayerUpdate::playerIndex	i32	4	1	src/Gruntz/Multi.cpp	1		0	0a7bd09defe2	pending	
-operand(>=):c:Multi.cpp@S@CMulti@F@DropLobbyPlayer#I#@slotIndex	operand(>=)	operand(>=) DropLobbyPlayer::slotIndex	i32	4	1	src/Gruntz/Multi.cpp	1		0	1806938e0e24	pending	
+operand(>):c:Multi.cpp@S@CMulti@F@AutoTuneCmdDelay#@playerCount	operand(>)	operand(>) AutoTuneCmdDelay::playerCount	i32	2	1	src/Gruntz/Multi.cpp	1		0	2ce6cbfcb7b3	keep	renamed from operand(>) AutoTuneCmdDelay::probe. the steps of the automatic delay, used once
+operand(>):c:Multi.cpp@S@CMulti@F@AutoTuneCmdDelay#@tuned	operand(>)	operand(>) AutoTuneCmdDelay::tuned	u32	3	1	src/Gruntz/Multi.cpp	1		0	b80cb435379b	keep	the steps of the automatic delay, used once
+operand(>):c:Multi.cpp@S@CMulti@F@DisplayError#*1C#I#@code	operand(>)	operand(>) DisplayError::code	i32	0	1	src/Gruntz/Multi.cpp	1		0	ffaecad14045	auto:sign-test	
+operand(>):c:Multi.cpp@S@CMulti@F@OnChar#I#L#@n	operand(>)	operand(>) OnChar::n	i32	9	1	src/Gruntz/Multi.cpp	1		0	1c8f39d5ffcd	count/size	the length of the "Message: " prompt
+operand(>):c:Multi.cpp@S@CMulti@F@ReceiveMessages#@count	operand(>)	operand(>) ReceiveMessages::count	i32	0	1	src/Gruntz/Multi.cpp	1		0	7202775fc33e	auto:sign-test	
+operand(>):c:Multi.cpp@S@CMulti@F@SendChatMessage#*C#I#I#*$@S@HWND__#@len	operand(>)	operand(>) SendChatMessage::len	i32	0,128	3	src/Gruntz/Multi.cpp	1		0	8e7ee61229eb	count/size	the longest chat line
 operand(>=):c:Multi.cpp@S@CMulti@F@RegisterPlayer#*1C#$@E@ColorTint#I#$@E@BattlezDifficulty#I#I#@preferredPlayerIndex	operand(>=)	operand(>=) RegisterPlayer::preferredPlayerIndex	i32	0	1	src/Gruntz/Multi.cpp	1		0	f1d8fd3fd597	auto:sign-test	
-return:c:@S@CMulti@F@AdvanceGameFrame#	return	return CMulti::AdvanceGameFrame()	i32	1	2	src/Gruntz/Multi.cpp	1		0	cc5ad33dba01	pending	
-return:c:@S@CMulti@F@AnnounceOptionsClosed#	return	return CMulti::AnnounceOptionsClosed()	i32	1	1	src/Gruntz/Multi.cpp	1		0	3a1d5693a6cd	pending	
-return:c:@S@CMulti@F@ApplyGameConfig#*$@S@CNetGameConfigPacket#	return	return CMulti::ApplyGameConfig(CNetGameConfigPacket *)	i32	0,1	2	src/Gruntz/Multi.cpp	1		0	2b5845f35e96	pending	
-return:c:@S@CMulti@F@ApplyPlayerTable#*$@S@CNetPlayerTablePacket#	return	return CMulti::ApplyPlayerTable(CNetPlayerTablePacket *)	i32	0,1	2	src/Gruntz/Multi.cpp	1		0	33830a83cad9	pending	
-return:c:@S@CMulti@F@ApplyPlayerUpdate#*$@S@CNetPlayerUpdatePacket#	return	return CMulti::ApplyPlayerUpdate(CNetPlayerUpdatePacket *)	i32	0,1	4	src/Gruntz/Multi.cpp	1		0	e354506f3953	pending	
-return:c:@S@CMulti@F@AutoTuneCmdDelay#	return	return CMulti::AutoTuneCmdDelay()	i32	1	1	src/Gruntz/Multi.cpp	1		0	6be4807147e4	pending	
-return:c:@S@CMulti@F@BroadcastPacket#*v#I#I#	return	return CMulti::BroadcastPacket(void *, i32, i32)	i32	0	1	src/Gruntz/Multi.cpp	1		0	a7dc332ddecd	pending	
-return:c:@S@CMulti@F@BroadcastPlayerTable#*$@S@CNetPlayerNode#	return	return CMulti::BroadcastPlayerTable(CNetPlayerNode *)	i32	0,1	3	src/Gruntz/Multi.cpp	1		0	50c1e4d4b8fe	pending	
-return:c:@S@CMulti@F@CreateHostPlayer#*v#*1C#$@E@ColorTint#I#I#I#I#I#	return	return CMulti::CreateHostPlayer(void *, const char *, ColorTint, i32, i32, i32, i32, i32)	i32	0	2	src/Gruntz/Multi.cpp	1		0	53323c415cc5	pending	
-return:c:@S@CMulti@F@CreateLocalPlayer#	return	return CMulti::CreateLocalPlayer()	i32	0,1	3	src/Gruntz/Multi.cpp	1		0	b0d462877830	pending	
-return:c:@S@CMulti@F@CreateSession#	return	return CMulti::CreateSession()	i32	0,1	6	src/Gruntz/Multi.cpp	1		0	9d2ba47498d4	pending	
-return:c:@S@CMulti@F@DeactivatePlayer#I#	return	return CMulti::DeactivatePlayer(i32)	i32	0,1	3	src/Gruntz/Multi.cpp	1		0	578cc494907f	pending	
-return:c:@S@CMulti@F@DetectConnectionConfig#	return	return CMulti::DetectConnectionConfig()	i32	0,1	3	src/Gruntz/Multi.cpp	1		0	f0a5fbccaec0	pending	
-return:c:@S@CMulti@F@DropLobbyPlayer#I#	return	return CMulti::DropLobbyPlayer(i32)	i32	0,1	6	src/Gruntz/Multi.cpp	1		0	4f747c29fd77	pending	
-return:c:@S@CMulti@F@ExchangeLevelChecksums#I#	return	return CMulti::ExchangeLevelChecksums(i32)	i32	0,1	4	src/Gruntz/Multi.cpp	1		0	7ed6e0221880	pending	
-return:c:@S@CMulti@F@HandlePlayerCreated#*$@SA@DPMSG_CREATEPLAYERORGROUP#	return	return CMulti::HandlePlayerCreated(LPDPMSG_CREATEPLAYERORGROUP)	i32	0,1	6	src/Gruntz/Multi.cpp	1		0	c157b1d1347f	pending	
-return:c:@S@CMulti@F@HandleSystemMessage#*$@SA@DPMSG_GENERIC#I#	return	return CMulti::HandleSystemMessage(LPDPMSG_GENERIC, i32)	i32	0,1	7	src/Gruntz/Multi.cpp	1		0	b7f27590ec9f	pending	
-return:c:@S@CMulti@F@Init#*$@S@CGruntzMgr#I#I#	return	return CMulti::Init(CGruntzMgr *, i32, i32)	i32	0,1	16	src/Gruntz/Multi.cpp	1		0	009a978b649a	pending	
-return:c:@S@CMulti@F@JoinSession#	return	return CMulti::JoinSession()	i32	0,1	2	src/Gruntz/Multi.cpp	1		0	5e1429ac923c	pending	
-return:c:@S@CMulti@F@LoadAndSynchronizeLevel#I#	return	return CMulti::LoadAndSynchronizeLevel(i32)	i32	0,1	3	src/Gruntz/Multi.cpp	1		0	3cee98b93a40	pending	
-return:c:@S@CMulti@F@OnChar#I#L#	return	return CMulti::OnChar(i32, long)	i32	1	1	src/Gruntz/Multi.cpp	1		0	03ba97eb3562	pending	
-return:c:@S@CMulti@F@OnEnter#I#	return	return CMulti::OnEnter(i32)	i32	0,1	2	src/Gruntz/Multi.cpp	1		0	51803893cad6	pending	
-return:c:@S@CMulti@F@OnExit#I#	return	return CMulti::OnExit(i32)	i32	1	1	src/Gruntz/Multi.cpp	1		0	e9889ab7bd08	pending	
-return:c:@S@CMulti@F@OnJoinConfirm#*$@S@HWND__#	return	return CMulti::OnJoinConfirm(HWND)	i32	0,1	4	src/Gruntz/Multi.cpp	1		0	688995e35443	pending	
-return:c:@S@CMulti@F@OnPlayerLeft#I#	return	return CMulti::OnPlayerLeft(i32)	i32	0,1	5	src/Gruntz/Multi.cpp	1		0	bdce07c0580f	pending	
-return:c:@S@CMulti@F@OnUpdate#	return	return CMulti::OnUpdate()	i32	1	3	src/Gruntz/Multi.cpp	1		0	2fc1992cea4e	pending	
-return:c:@S@CMulti@F@PollSession#	return	return CMulti::PollSession()	i32	0	2	src/Gruntz/Multi.cpp	1		0	32ba91dc0e91	pending	
-return:c:@S@CMulti@F@PollSessionGated#I#I#	return	return CMulti::PollSessionGated(i32, i32)	i32	0,1	3	src/Gruntz/Multi.cpp	1		0	291b94a95e1d	pending	
-return:c:@S@CMulti@F@ProcessMessage#l#*v#l#	return	return CMulti::ProcessMessage(unsigned long, void *, unsigned long)	i32	0,1	16	src/Gruntz/Multi.cpp	1		0	6257b2e163f0	pending	
-return:c:@S@CMulti@F@RegisterPlayer#*1C#$@E@ColorTint#I#$@E@BattlezDifficulty#I#I#	return	return CMulti::RegisterPlayer(const char *, ColorTint, b32, BattlezDifficulty, i32, i32)	i32	0,1	3	src/Gruntz/Multi.cpp	1		0	08ff7f1318c9	pending	
-return:c:@S@CMulti@F@RegisterPlayerFromPacket#*$@S@CNetPlayerRegistrationPacket#	return	return CMulti::RegisterPlayerFromPacket(CNetPlayerRegistrationPacket *)	i32	1	1	src/Gruntz/Multi.cpp	1		0	397f178670ba	pending	
-return:c:@S@CMulti@F@RequestMultiplayerPause#	return	return CMulti::RequestMultiplayerPause()	i32	0,1	2	src/Gruntz/Multi.cpp	1		0	2ccb27a3f88b	pending	
-return:c:@S@CMulti@F@ResetPlayerCommands#I#	return	return CMulti::ResetPlayerCommands(i32)	i32	0,1	4	src/Gruntz/Multi.cpp	1		0	edd0870cb8ed	pending	
-return:c:@S@CMulti@F@ResolveLocalPlayer#	return	return CMulti::ResolveLocalPlayer()	i32	0	1	src/Gruntz/Multi.cpp	1		0	27d35afcb820	pending	
-return:c:@S@CMulti@F@RunErrorDialog#*C#*FI(#*$@S@HWND__#i#i#L)#I#	return	return CMulti::RunErrorDialog(char *, DLGPROC, i32)	i32	2	1	src/Gruntz/Multi.cpp	1		0	4e032221c718	pending	
-return:c:@S@CMulti@F@SendChatMessage#*C#I#I#*$@S@HWND__#	return	return CMulti::SendChatMessage(char *, i32, i32, HWND)	i32	0,1	4	src/Gruntz/Multi.cpp	1		0	ae6e3af7a473	pending	
-return:c:@S@CMulti@F@SendGameConfig#*$@S@CNetPlayerNode#	return	return CMulti::SendGameConfig(CNetPlayerNode *)	i32	1	1	src/Gruntz/Multi.cpp	1		0	385e7949f17d	pending	
-return:c:@S@CMulti@F@SendPacketTo#*$@S@CNetPlayerNode#*v#I#I#	return	return CMulti::SendPacketTo(CNetPlayerNode *, void *, i32, i32)	i32	0	2	src/Gruntz/Multi.cpp	1		0	d10b02d4c672	pending	
-return:c:@S@CMulti@F@SendPause#	return	return CMulti::SendPause()	i32	1	1	src/Gruntz/Multi.cpp	1		0	bef7e7af38e0	pending	
-return:c:@S@CMulti@F@SendPlayerIdMessageTo#*$@S@CNetPlayerNode#$@E@NetMsgId#I#	return	return CMulti::SendPlayerIdMessageTo(CNetPlayerNode *, NetMsgId, i32)	i32	0	1	src/Gruntz/Multi.cpp	1		0	df59b5e6cdf8	pending	
-return:c:@S@CMulti@F@SendValueMessageTo#*$@S@CNetPlayerNode#I#i#I#	return	return CMulti::SendValueMessageTo(CNetPlayerNode *, i32, u32, i32)	i32	0	1	src/Gruntz/Multi.cpp	1		0	64035e358b81	pending	
-return:c:@S@CMulti@F@SendValuePacketTo#*$@S@CNetPlayerNode#*$@S@CNetValuePacket#I#	return	return CMulti::SendValuePacketTo(CNetPlayerNode *, CNetValuePacket *, i32)	i32	0	1	src/Gruntz/Multi.cpp	1		0	453ea7853b99	pending	
-return:c:@S@CMulti@F@SetLevel#I#I#	return	return CMulti::SetLevel(i32, i32)	i32	0,1	5	src/Gruntz/Multi.cpp	1		0	6a5baf4834f1	pending	
-return:c:@S@CMulti@F@SetupLobbyConnection#	return	return CMulti::SetupLobbyConnection()	i32	0,1	9	src/Gruntz/Multi.cpp	1		0	8a80efbe931d	pending	
-return:c:@S@CMulti@F@SetupNetworkConnection#	return	return CMulti::SetupNetworkConnection()	i32	0,1	6	src/Gruntz/Multi.cpp	1		0	59b6a1db01a0	pending	
-return:c:@S@CMulti@F@SetupTcpIpConfig#	return	return CMulti::SetupTcpIpConfig()	i32	0,1	3	src/Gruntz/Multi.cpp	1		0	ad3fb37f4fca	pending	
-return:c:@S@CMulti@F@ShowMultiStartDlg#	return	return CMulti::ShowMultiStartDlg()	i32	0,1	3	src/Gruntz/Multi.cpp	1		0	dbab7ee77c0b	pending	
-return:c:@S@CMulti@F@VerifyCustomLevel#*$@S@CNetSessionListNode#*$@S@CNetPlayerNode#	return	return CMulti::VerifyCustomLevel(CNetSessionListNode *, CNetPlayerNode *)	i32	0,1	2	src/Gruntz/Multi.cpp	1		0	c6eef5eabe84	pending	
-return:c:@S@CMulti@F@WaitForGameConfig#	return	return CMulti::WaitForGameConfig()	i32	0,1	9	src/Gruntz/Multi.cpp	1		0	fce226437c0f	pending	
-return:c:@S@CMulti@F@WaitForOtherPlayers#	return	return CMulti::WaitForOtherPlayers()	i32	0,1	3	src/Gruntz/Multi.cpp	1		0	5cb261a1e53b	pending	
-value:c:@F@BlockScreenSaver#*$@S@HWND__#i#i#L#	value	value BlockScreenSaver(HWND, UINT, WPARAM, LPARAM)	BOOL	0	2	src/Gruntz/Multi.cpp	1		0	401682578776	auto:proven-replacement	
-value:c:@F@IsPlayerColorAvailable#$@E@ColorTint#	value	value IsPlayerColorAvailable(ColorTint)	i32	0	1	src/Gruntz/Multi.cpp	1		0	d0c5c40c3f7c	pending	
-value:c:@S@CCompConAI@F@Init#*$@S@CGruntzMgr#I#I#	value	value CCompConAI::Init(CGruntzMgr *, i32, i32)	b32	0	1	src/Gruntz/Multi.cpp	1		0	e2f48b95d69d	auto:proven-replacement	
-value:c:@S@CDWordArray@F@operator[]#I#	value	value CDWordArray::operator[](int)	DWORD &	0	2	src/Gruntz/Multi.cpp	1		0	74a79e6adcd8	pending	
-value:c:@S@CGruntzChatBox@F@Init#*$@S@CWap#*$@S@CChatMgr#	value	value CGruntzChatBox::Init(CWap *, CChatMgr *)	b32	0	2	src/Gruntz/Multi.cpp	2		0	6cc937ae2847	auto:proven-replacement	
-value:c:@S@CGruntzCommand@FI@m_scheduleSlot/via:CXX_STATIC_CAST_EXPR/%[1]	value	value CGruntzCommand::m_scheduleSlot via CXX_STATIC_CAST_EXPR/%[1]	u8	128	1	src/Gruntz/Multi.cpp	1		0	866cc2ee46b9	pending	
-value:c:@S@CGruntzMgr@F@InitializeLobbyConnectionSettings#	value	value CGruntzMgr::InitializeLobbyConnectionSettings()	i32	0	1	src/Gruntz/Multi.cpp	1		0	d3c0fe300246	pending	
-value:c:@S@CGruntzMgr@F@SetGameLevel#I#I#I#	value	value CGruntzMgr::SetGameLevel(i32, b32, i32)	i32	0	1	src/Gruntz/Multi.cpp	1		0	aaa125b999cd	pending	
-value:c:@S@CGruntzStatusBar@F@Init#*$@S@CWap#	value	value CGruntzStatusBar::Init(CWap *)	i32	0	2	src/Gruntz/Multi.cpp	2		0	8af72f885b3c	pending	
-value:c:@S@CMulti@F@ApplyGameConfig#*$@S@CNetGameConfigPacket#	value	value CMulti::ApplyGameConfig(CNetGameConfigPacket *)	i32	0	1	src/Gruntz/Multi.cpp	1		0	0db560f4f937	pending	
-value:c:@S@CMulti@F@BroadcastPacket#*v#I#I#	value	value CMulti::BroadcastPacket(void *, i32, i32)	i32	0	1	src/Gruntz/Multi.cpp	1		0	0236482cfc48	pending	
-value:c:@S@CMulti@F@CreateSession#	value	value CMulti::CreateSession()	i32	0	1	src/Gruntz/Multi.cpp	1		0	9f0084c439a9	pending	
-value:c:@S@CMulti@F@DeactivatePlayer#I#	value	value CMulti::DeactivatePlayer(i32)	i32	0	1	src/Gruntz/Multi.cpp	1		0	19abdeb79135	pending	
-value:c:@S@CMulti@F@ExchangeLevelChecksums#I#	value	value CMulti::ExchangeLevelChecksums(i32)	i32	0	1	src/Gruntz/Multi.cpp	1		0	e3b1a8b7b3c0	pending	
-value:c:@S@CMulti@F@OnJoinConfirm#*$@S@HWND__#	value	value CMulti::OnJoinConfirm(HWND)	i32	0	1	src/Gruntz/Multi.cpp	1		0	151bd9da6cfe	pending	
-value:c:@S@CMulti@F@RegisterLocalPlayer#*1C#$@E@ColorTint#I#I#	value	value CMulti::RegisterLocalPlayer(const char *, ColorTint, i32, i32)	i32	0	3	src/Gruntz/Multi.cpp	1		0	9fde6ced569e	pending	
-value:c:@S@CMulti@F@ResolveLocalPlayer#	value	value CMulti::ResolveLocalPlayer()	i32	0	1	src/Gruntz/Multi.cpp	1		0	b59efef80bc2	pending	
-value:c:@S@CMulti@F@RunErrorDialog#*C#*FI(#*$@S@HWND__#i#i#L)#I#	value	value CMulti::RunErrorDialog(char *, DLGPROC, i32)	i32	0	3	src/Gruntz/Multi.cpp	1		0	b3b1b8125880	pending	
-value:c:@S@CMulti@F@SelectedLevelIndex#	value	value CMulti::SelectedLevelIndex()	i32 &	1	1	src/Gruntz/Multi.cpp	1		0	4a9d0e43620d	pending	
-value:c:@S@CMulti@F@SendPacketTo#*$@S@CNetPlayerNode#*v#I#I#	value	value CMulti::SendPacketTo(CNetPlayerNode *, void *, i32, i32)	i32	0	1	src/Gruntz/Multi.cpp	1		0	46c32b959558	pending	
-value:c:@S@CMulti@F@SetLevel#I#I#	value	value CMulti::SetLevel(i32, i32)	i32	0	1	src/Gruntz/Multi.cpp	1		0	af72d7f6a50b	pending	
-value:c:@S@CMulti@F@SetupLobbyConnection#	value	value CMulti::SetupLobbyConnection()	i32	0	1	src/Gruntz/Multi.cpp	1		0	2ee3bbd86ecb	pending	
-value:c:@S@CMulti@F@SetupNetworkConnection#	value	value CMulti::SetupNetworkConnection()	i32	0	1	src/Gruntz/Multi.cpp	1		0	7942cd0cc28e	pending	
-value:c:@S@CMulti@F@ShowMultiStartDlg#	value	value CMulti::ShowMultiStartDlg()	i32	0	1	src/Gruntz/Multi.cpp	1		0	4cf829a8cdee	pending	
-value:c:@S@CMulti@F@WaitForGameConfig#	value	value CMulti::WaitForGameConfig()	i32	0	1	src/Gruntz/Multi.cpp	1		0	74e8367ae966	pending	
-value:c:@S@CMulti@F@WaitForOtherPlayers#	value	value CMulti::WaitForOtherPlayers()	i32	0	2	src/Gruntz/Multi.cpp	1		0	2f2aefbfa410	pending	
-value:c:@S@CMulti@FI@m_accumTime	value	value CMulti::m_accumTime	u32	0	3	src/Gruntz/Multi.cpp	1		0	7021ec6d17d0	pending	
-value:c:@S@CMulti@FI@m_commandDelay	value	value CMulti::m_commandDelay	i32	0,2,3,4,5	7	src/Gruntz/Multi.cpp	1		0	aa1198ca5b65	pending	
-value:c:@S@CMulti@FI@m_frameDeltaMs	value	value CMulti::m_frameDeltaMs	i32	0	3	src/Gruntz/Multi.cpp	1		0	2658e2462e62	pending	
-value:c:@S@CMulti@FI@m_lastFrameSyncTime/via:+[1]	value	value CMulti::m_lastFrameSyncTime via +[1]	i32	31	1	src/Gruntz/Multi.cpp	1		0	fde13807c01e	pending	
-value:c:@S@CMulti@FI@m_localPlayerId	value	value CMulti::m_localPlayerId	i32	0	1	src/Gruntz/Multi.cpp	1		0	6515a916b74b	pending	
-value:c:@S@CMulti@FI@m_processedCommandTick/via:-[1]	value	value CMulti::m_processedCommandTick via -[1]	i32	1	2	src/Gruntz/Multi.cpp	1		0	9712dfaba890	pending	
-value:c:@S@CMulti@FI@m_resendInterval	value	value CMulti::m_resendInterval	i32	0,10,30,60	7	src/Gruntz/Multi.cpp	1		0	ba967a24017a	pending	
-value:c:@S@CMulti@FI@m_reserved5d0	value	value CMulti::m_reserved5d0	i32	0	2	src/Gruntz/Multi.cpp	1		0	a08ed6cd785d	pending	
-value:c:@S@CMulti@FI@m_reserved5e8	value	value CMulti::m_reserved5e8	i32	0	3	src/Gruntz/Multi.cpp	1		0	3887efec7d98	pending	
-value:c:@S@CMulti@FI@m_reserved5ec	value	value CMulti::m_reserved5ec	i32	0	3	src/Gruntz/Multi.cpp	1		0	88d0efe492af	pending	
-value:c:@S@CMulti@FI@m_sendCountdownMs	value	value CMulti::m_sendCountdownMs	i32	0	7	src/Gruntz/Multi.cpp	1		0	c2be747e12c4	pending	
-value:c:@S@CMultiMgr@F@Init#*$@S@CGruntzMgr#*$@S@CMulti#*$@S@CNetMgr#	value	value CMultiMgr::Init(CGruntzMgr *, class CMulti *, CNetMgr *)	i32	0	1	src/Gruntz/Multi.cpp	1		0	9098b16cf3ac	pending	
-value:c:@S@CMultiMgr@F@VerifyChecksums#	value	value CMultiMgr::VerifyChecksums()	i32	0	1	src/Gruntz/Multi.cpp	1		0	985bed2310c2	pending	
-value:c:@S@CMultiMgr@FI@m_commandPeriod	value	value CMultiMgr::m_commandPeriod	i32	1	2	src/Gruntz/Multi.cpp	2		0	59fc33ce5407	pending	
-value:c:@S@CMultiPlayer@FI@m_latency	value	value CMultiPlayer::m_latency	i32	0	9	src/Gruntz/Multi.cpp	3		0	373e19a9a42f	pending	
-value:c:@S@CNetChatPacket@FI@m_value	value	value CNetChatPacket::m_value	i32	0	1	src/Gruntz/Multi.cpp	1		0	0c34dd88e7d1	pending	
-value:c:@S@CNetMgr@F@EnumServiceProviders#I#	value	value CNetMgr::EnumServiceProviders(b32)	i32	0	1	src/Gruntz/Multi.cpp	1		0	0174f46a19b0	auto:zero-count-compare	
-value:c:@S@CNetMgr@F@Initialize#*v#$@S@_GUID#	value	value CNetMgr::Initialize(void *, GUID)	i32	0	1	src/Gruntz/Multi.cpp	1		0	0d44d76e1408	pending	
-value:c:@S@CNetOptionsStatePacket@FI@m_value	value	value CNetOptionsStatePacket::m_value	i32	0	2	src/Gruntz/Multi.cpp	1		0	d14d8d36606d	pending	
-value:c:@S@CObList@F@GetCount#1	value	value CObList::GetCount()	int	1	1	src/Gruntz/Multi.cpp	1		0	d00ace2973c0	pending	
-value:c:@S@CPlay@F@SetCursor#I#I#	value	value CPlay::SetCursor(i32, b32)	i32	0	1	src/Gruntz/Multi.cpp	1		0	ffbfffc702fb	pending	
-value:c:@S@CPlay@F@SetRezDirs#	value	value CPlay::SetRezDirs()	i32	0	1	src/Gruntz/Multi.cpp	1		0	1a5e38045c2b	pending	
-value:c:@S@CPlay@FI@m_savedGameTimeMs	value	value CPlay::m_savedGameTimeMs	i32	0	4	src/Gruntz/Multi.cpp	1		0	0427eb6e4d31	pending	
-value:c:@S@CPlayerSlot@F@ChangeColor#I#	value	value CPlayerSlot::ChangeColor(i32)	i32	0	1	src/Gruntz/Multi.cpp	1		0	721057a43f46	pending	
-value:c:@S@CState@F@LoadAndPresentTitlePage#*1C#I#I#I#I#	value	value CState::LoadAndPresentTitlePage(const char *, i32, i32, i32, i32)	i32	0	1	src/Gruntz/Multi.cpp	1		0	442bfb7aeab4	pending	
-value:c:@S@CState@FI@m_levelIndex	value	value CState::m_levelIndex	i32	1	1	src/Gruntz/Multi.cpp	1		0	f7a0b0de599c	pending	
-value:c:@S@CTriggerMgr@F@Init#	value	value CTriggerMgr::Init()	i32	0	2	src/Gruntz/Multi.cpp	2		0	0f286cb3ed2b	pending	
-value:c:@g_ackThrottleDeadline/via:+[1]	value	value g_ackThrottleDeadline via +[1]	u32	1000	1	src/Gruntz/Multi.cpp	1		0	aab270553cf1	pending	
-value:c:@g_frameSkipToggle/via:^=	value	value g_frameSkipToggle via ^=	b32	1	1	src/Gruntz/Multi.cpp	1		0	e9914a84b22d	pending	
-value:c:@g_frameTime	value	value g_frameTime	u32	0	6	src/Gruntz/Multi.cpp	3		0	eadd350eabe6	pending	
-value:c:@g_frameTime/via:+=	value	value g_frameTime via +=	u32	33	1	src/Gruntz/Multi.cpp	1		0	37c09784ef0e	pending	
-value:c:@g_lastNow	value	value g_lastNow	i32	0	5	src/Gruntz/Multi.cpp	3		0	5f81bf00e1e3	pending	
-value:c:@g_lastNow/via:+=	value	value g_lastNow via +=	i32	33	1	src/Gruntz/Multi.cpp	1		0	3f4dd9790920	pending	
-value:c:@g_playersInOptionsCount	value	value g_playersInOptionsCount	i32	0	2	src/Gruntz/Multi.cpp	1		0	f184197311fa	pending	
-value:c:Multi.cpp@F@Multi_JoinDlg#*$@S@HWND__#i#i#L#@hr	value	value Multi_JoinDlg::hr	i32	0	3	src/Gruntz/Multi.cpp	1		0	d96db5531f7a	pending	
-value:c:Multi.cpp@F@Multi_JoinDlg#*$@S@HWND__#i#i#L#@t	value	value Multi_JoinDlg::t	i32	2000,5000	4	src/Gruntz/Multi.cpp	1		0	db9afa7b3ecc	pending	
-value:c:Multi.cpp@F@Multi_ServiceDlg#*$@S@HWND__#i#i#L#@cap	value	value Multi_ServiceDlg::cap	DWORD	10,64	2	src/Gruntz/Multi.cpp	1		0	aaaec5c01fab	pending	
-value:c:Multi.cpp@F@Multi_ServiceDlg#*$@S@HWND__#i#i#L#@combo	value	value Multi_ServiceDlg::combo	HWND	1020	2	src/Gruntz/Multi.cpp	1		0	f4cb2d03e279	pending	
-value:c:Multi.cpp@F@Multi_ServiceDlg#*$@S@HWND__#i#i#L#@edGame	value	value Multi_ServiceDlg::edGame	HWND	1308	1	src/Gruntz/Multi.cpp	1		0	8c95344a2338	pending	
-value:c:Multi.cpp@F@Multi_ServiceDlg#*$@S@HWND__#i#i#L#@edName	value	value Multi_ServiceDlg::edName	HWND	1307	1	src/Gruntz/Multi.cpp	1		0	1c0f443182a1	pending	
+return:c:@S@CMulti@F@ReceiveMessages#	return	return CMulti::ReceiveMessages()	i32	0	2	src/Gruntz/Multi.cpp	1		0	c8225c36cd95	keep	renamed from return CMulti::PollSession(). no message handled
+value:c:@S@CDWordArray@F@operator[]#I#	value	value CDWordArray::operator[](int)	DWORD &	0	2	src/Gruntz/Multi.cpp	1		0	74a79e6adcd8	named	a b32 result, tested with !
+value:c:@S@CGruntzCommand@FI@m_scheduleSlot/via:CXX_STATIC_CAST_EXPR/%[1]	value	value CGruntzCommand::m_scheduleSlot via CXX_STATIC_CAST_EXPR/%[1]	u8	128	1	src/Gruntz/Multi.cpp	1		0	866cc2ee46b9	arithmetic	ticks, message numbers and lengths
+value:c:@S@CMulti@F@DoDialog#*1C#*FI(#*$@S@HWND__#i#i#L)#I#	value	value CMulti::DoDialog(const char *, DLGPROC, b32)	i32	0	3	src/Gruntz/Multi.cpp	1		0	b20d18ec09a9	named	renamed from value CMulti::RunErrorDialog(char *, DLGPROC, i32). a b32 result, tested with !
+value:c:@S@CMulti@F@RegisterLocalPlayer#*1C#$@E@ColorTint#I#I#	value	value CMulti::RegisterLocalPlayer(const char *, ColorTint, i32, i32)	b32	0	1	src/Gruntz/Multi.cpp	1		0	8b984d1c77c0	named	a b32 result, tested with !
+value:c:@S@CMulti@FI@m_cmdDelay	value	value CMulti::m_cmdDelay	i32	0,2,3,4,5	7	src/Gruntz/Multi.cpp	1		0	815d473a3e64	keep	renamed from value CMulti::m_commandDelay. delays of each kind of connection in frames and ms; -1: not in the registry
+value:c:@S@CMulti@FI@m_lastFrameSyncTime/via:+[1]	value	value CMulti::m_lastFrameSyncTime via +[1]	i32	31	1	src/Gruntz/Multi.cpp	1		0	fde13807c01e	arithmetic	ticks, message numbers and lengths
+value:c:@S@CMulti@FI@m_localPlayerId	value	value CMulti::m_localPlayerId	i32	0	1	src/Gruntz/Multi.cpp	1		0	6515a916b74b	keep	0: reset or empty
+value:c:@S@CMulti@FI@m_processedCommandTick/via:-[1]	value	value CMulti::m_processedCommandTick via -[1]	i32	1	2	src/Gruntz/Multi.cpp	1		0	9712dfaba890	arithmetic	ticks, message numbers and lengths
+value:c:@S@CMulti@FI@m_resendDelay	value	value CMulti::m_resendDelay	i32	0,10,30,60	7	src/Gruntz/Multi.cpp	1		0	70590e87a0c6	keep	renamed from value CMulti::m_resendInterval. delays of each kind of connection in frames and ms; -1: not in the registry
+value:c:@S@CMulti@FI@m_reserved5d0	value	value CMulti::m_reserved5d0	i32	0	2	src/Gruntz/Multi.cpp	1		0	a08ed6cd785d	keep	0: reset or empty
+value:c:@S@CMulti@FI@m_sendCountdownMs	value	value CMulti::m_sendCountdownMs	i32	0	4	src/Gruntz/Multi.cpp	2		0	c2be747e12c4	keep	0: reset or empty
+value:c:@S@CMultiMgr@FI@m_commandPeriod	value	value CMultiMgr::m_commandPeriod	i32	1	2	src/Gruntz/Multi.cpp	2		0	59fc33ce5407	keep	one tick a message until Init
+value:c:@S@CMultiPlayer@FI@m_latency	value	value CMultiPlayer::m_latency	i32	0	9	src/Gruntz/Multi.cpp	3		0	373e19a9a42f	keep	0: reset or empty
+value:c:@S@CNetChatPacket@FI@m_value	value	value CNetChatPacket::m_value	i32	0	1	src/Gruntz/Multi.cpp	1		0	0c34dd88e7d1	keep	0: reset or empty
+value:c:@S@CNetOptionsStatePacket@FI@m_value	value	value CNetOptionsStatePacket::m_value	i32	0	2	src/Gruntz/Multi.cpp	1		0	d14d8d36606d	keep	0: reset or empty
+value:c:@S@CObList@F@GetCount#1	value	value CObList::GetCount()	int	1	1	src/Gruntz/Multi.cpp	1		0	d00ace2973c0	keep	nobody but this machine
+value:c:@S@CPlay@FI@m_savedGameTimeMs	value	value CPlay::m_savedGameTimeMs	i32	0	4	src/Gruntz/Multi.cpp	1		0	0427eb6e4d31	keep	0: reset or empty
+value:c:@S@CState@FI@m_levelIndex	value	value CState::m_levelIndex	i32	1	2	src/Gruntz/Multi.cpp	1		0	6ea8fa66b76d	keep	the first level
+value:c:@g_ackThrottleDeadline	value	value g_ackThrottleDeadline	u32	0	1	src/Gruntz/Multi.cpp	1		0	99a92c25e580	pending	
+value:c:@g_ackThrottleDeadline/via:+[1]	value	value g_ackThrottleDeadline via +[1]	u32	1000	1	src/Gruntz/Multi.cpp	1		0	aab270553cf1	keep	one keep-alive a second
+value:c:@g_frameSkipToggle/via:^=	value	value g_frameSkipToggle via ^=	b32	1	1	src/Gruntz/Multi.cpp	1		0	e9914a84b22d	keep	toggles the flag
+value:c:@g_frameTime	value	value g_frameTime	u32	0	6	src/Gruntz/Multi.cpp	3		0	eadd350eabe6	keep	0: reset or empty
+value:c:@g_lastNow	value	value g_lastNow	i32	0	5	src/Gruntz/Multi.cpp	3		0	5f81bf00e1e3	keep	0: reset or empty
+value:c:@g_playersInOptionsCount	value	value g_playersInOptionsCount	i32	0	2	src/Gruntz/Multi.cpp	1		0	f184197311fa	keep	0: reset or empty
+value:c:@g_roundStartTimeMs	value	value g_roundStartTimeMs	i32	0	1	src/Gruntz/Multi.cpp	1		0	1f8350215239	pending	
+value:c:Multi.cpp@F@Multi_JoinDlg#*$@S@HWND__#i#i#L#@hr	value	value Multi_JoinDlg::hr	i32	0	2	src/Gruntz/Multi.cpp	1		0	d96db5531f7a	sdk:DP_OK	the HRESULT of DirectPlay
+value:c:Multi.cpp@F@Multi_JoinDlg#*$@S@HWND__#i#i#L#@refreshMs	value	value Multi_JoinDlg::refreshMs	i32	2000,5000	4	src/Gruntz/Multi.cpp	1		0	513fe37ab4bb	keep	renamed from value Multi_JoinDlg::t. refresh in ms, slower over TCP/IP
+value:c:Multi.cpp@F@Multi_ServiceDlg#*$@S@HWND__#i#i#L#@size	value	value Multi_ServiceDlg::size	DWORD	10,64	2	src/Gruntz/Multi.cpp	1		0	c572c2407fd8	count/size	renamed from value Multi_ServiceDlg::cap. the sizes of the two name buffers
 value:c:Multi.cpp@S@CMulti@F@AppendEditLine#*$@S@HWND__#*1C#@len	value	value AppendEditLine::len	i32	0	1	src/Gruntz/Multi.cpp	1		0	6415611baab2	auto:zero-count-compare	
 value:c:Multi.cpp@S@CMulti@F@ApplyPlayerTable#*$@S@CNetPlayerTablePacket#@i	value	value ApplyPlayerTable::i	i32	0	1	src/Gruntz/Multi.cpp	1		0	8d41d2056c55	auto:loop-counter	
-value:c:Multi.cpp@S@CMulti@F@AutoTuneCmdDelay#@bump/via:CONDITIONAL_OPERATOR	value	value AutoTuneCmdDelay::bump via CONDITIONAL_OPERATOR	i32	1,2	2	src/Gruntz/Multi.cpp	1		0	f4982e01c026	pending	
-value:c:Multi.cpp@S@CMulti@F@AutoTuneCmdDelay#@resend	value	value AutoTuneCmdDelay::resend	i32	10	1	src/Gruntz/Multi.cpp	1		0	1bec14347a4a	pending	
-value:c:Multi.cpp@S@CMulti@F@AutoTuneCmdDelay#@resend/via:CONDITIONAL_OPERATOR	value	value AutoTuneCmdDelay::resend via CONDITIONAL_OPERATOR	i32	20,30	2	src/Gruntz/Multi.cpp	1		0	f928a4f98459	pending	
-value:c:Multi.cpp@S@CMulti@F@AutoTuneCmdDelay#@tuned/via:+[0]//[1]	value	value AutoTuneCmdDelay::tuned via +[0]//[1]	u32	30	1	src/Gruntz/Multi.cpp	1		0	1432a715334c	pending	
-value:c:Multi.cpp@S@CMulti@F@AutoTuneCmdDelay#@tuned/via:+[1]	value	value AutoTuneCmdDelay::tuned via +[1]	u32	2	1	src/Gruntz/Multi.cpp	1		0	f3786c523dd9	pending	
-value:c:Multi.cpp@S@CMulti@F@BroadcastPacket#*v#I#I#@hr	value	value BroadcastPacket::hr	i32	0	1	src/Gruntz/Multi.cpp	1		0	bf010ff6dad1	pending	
-value:c:Multi.cpp@S@CMulti@F@BroadcastPlayerTable#*$@S@CNetPlayerNode#@i	value	value BroadcastPlayerTable::i	i32	0	1	src/Gruntz/Multi.cpp	1		0	6dc9698c4ff7	auto:loop-counter	
-value:c:Multi.cpp@S@CMulti@F@BroadcastValuePacket#*$@S@CNetValuePacket#I#@hr	value	value BroadcastValuePacket::hr	i32	0	1	src/Gruntz/Multi.cpp	1		0	ea6dfcd39069	pending	
-value:c:Multi.cpp@S@CMulti@F@CreateHostSessionAndPlayer#@enumResult	value	value CreateHostSessionAndPlayer::enumResult	CNetSessionListNode *	0,4	2	src/Gruntz/Multi.cpp	1	NULL=0	1	49cf1c46f7fd	pending	
-value:c:Multi.cpp@S@CMulti@F@CreateSession#@b	value	value CreateSession::b	u8	0,127	2	src/Gruntz/Multi.cpp	1		0	fd6cc57656aa	pending	
-value:c:Multi.cpp@S@CMulti@F@CreateSession#@b/via:-[1]	value	value CreateSession::b via -[1]	u8	1	1	src/Gruntz/Multi.cpp	1		0	fc5d8a1af7f1	pending	
-value:c:Multi.cpp@S@CMulti@F@CreateSession#@i	value	value CreateSession::i	i32	0	1	src/Gruntz/Multi.cpp	1		0	d4b77f1f5d7b	auto:loop-counter	
-value:c:Multi.cpp@S@CMulti@F@DetectConnectionConfig#@cd/via:UNARY_OPERATOR	value	value DetectConnectionConfig::cd via UNARY_OPERATOR	i32	-1	1	src/Gruntz/Multi.cpp	1		0	d3afae89255d	pending	
-value:c:Multi.cpp@S@CMulti@F@DetectConnectionConfig#@rs/via:UNARY_OPERATOR	value	value DetectConnectionConfig::rs via UNARY_OPERATOR	i32	-1	1	src/Gruntz/Multi.cpp	1		0	667cc6fe3b9b	pending	
-value:c:Multi.cpp@S@CMulti@F@DoDropPlayer#@slot	value	value DoDropPlayer::slot	CMultiPlayer *	10000	1	src/Gruntz/Multi.cpp	1		1	c2c912045b84	pending	
-value:c:Multi.cpp@S@CMulti@F@ExchangeLevelChecksums#I#@abort	value	value ExchangeLevelChecksums::abort	i32	0,15000	6	src/Gruntz/Multi.cpp	1		0	bc232ced401a	pending	
-value:c:Multi.cpp@S@CMulti@F@ExchangeLevelChecksums#I#@allAcked	value	value ExchangeLevelChecksums::allAcked	i32	0,1	3	src/Gruntz/Multi.cpp	1		0	8f6c190d6b7a	pending	
-value:c:Multi.cpp@S@CMulti@F@ExchangeLevelChecksums#I#@allAgree	value	value ExchangeLevelChecksums::allAgree	i32	0,1	3	src/Gruntz/Multi.cpp	1		0	1e892b0b5e4c	pending	
-value:c:Multi.cpp@S@CMulti@F@ExchangeLevelChecksums#I#@checksum	value	value ExchangeLevelChecksums::checksum	i32	0	1	src/Gruntz/Multi.cpp	1		0	1c14e0ce5994	pending	
+value:c:Multi.cpp@S@CMulti@F@AutoTuneCmdDelay#@extra/via:CONDITIONAL_OPERATOR	value	value AutoTuneCmdDelay::extra via CONDITIONAL_OPERATOR	i32	1,2	2	src/Gruntz/Multi.cpp	1		0	ef63bd417d25	keep	renamed from value AutoTuneCmdDelay::bump via CONDITIONAL_OPERATOR. delays of each kind of connection in frames and ms; -1: not in the registry
+value:c:Multi.cpp@S@CMulti@F@AutoTuneCmdDelay#@resend	value	value AutoTuneCmdDelay::resend	i32	10,20,30	3	src/Gruntz/Multi.cpp	1		0	71f83cebdea2	keep	ms, each used once
+value:c:Multi.cpp@S@CMulti@F@AutoTuneCmdDelay#@tuned/via:+[0]//[1]	value	value AutoTuneCmdDelay::tuned via +[0]//[1]	u32	30	1	src/Gruntz/Multi.cpp	1		0	1432a715334c	keep	delays of each kind of connection in frames and ms; -1: not in the registry
+value:c:Multi.cpp@S@CMulti@F@AutoTuneCmdDelay#@tuned/via:+[1]	value	value AutoTuneCmdDelay::tuned via +[1]	u32	2	1	src/Gruntz/Multi.cpp	1		0	f3786c523dd9	keep	delays of each kind of connection in frames and ms; -1: not in the registry
+value:c:Multi.cpp@S@CMulti@F@CreateMultiMgr#@i	value	value CreateMultiMgr::i	i32	0	1	src/Gruntz/Multi.cpp	1		0	314d911ad2fa	auto:loop-counter	
+value:c:Multi.cpp@S@CMulti@F@CreateMultiMgr#@tick	value	value CreateMultiMgr::tick	u8	0,127	2	src/Gruntz/Multi.cpp	1		0	db6da8a0a3fe	arithmetic	renamed from value CreateSession::b. the tick before, in a ring of 128
+value:c:Multi.cpp@S@CMulti@F@CreateSession#@session	value	value CreateSession::session	CSession *	0	1	src/Gruntz/Multi.cpp	1	NULL=0	2	ce32f13f73f9	pending	renamed from value CreateHostSessionAndPlayer::enumResult. reopened (was named; changed: sites) PLAYER_SLOT_COUNT players; NULL
+value:c:Multi.cpp@S@CMulti@F@ExchangeLevelChecksums#I#@abort	value	value ExchangeLevelChecksums::abort	i32	0	2	src/Gruntz/Multi.cpp	1		1	3c65f7ac8802	named	MULTI_VERIFY_TIMEOUT_MS
+value:c:Multi.cpp@S@CMulti@F@ExchangeLevelChecksums#I#@checksum	value	value ExchangeLevelChecksums::checksum	i32	0	1	src/Gruntz/Multi.cpp	1		0	1c14e0ce5994	keep	0: reset or empty
 value:c:Multi.cpp@S@CMulti@F@ExchangeLevelChecksums#I#@i	value	value ExchangeLevelChecksums::i	i32	0	2	src/Gruntz/Multi.cpp	1		0	5428c6915c16	auto:loop-counter	
-value:c:Multi.cpp@S@CMulti@F@ExchangeLevelChecksums#I#@resend	value	value ExchangeLevelChecksums::resend	i32	0,5000	4	src/Gruntz/Multi.cpp	1		0	3947ea4e5e57	pending	
-value:c:Multi.cpp@S@CMulti@F@FrameSyncWait#@ret	value	value FrameSyncWait::ret	u32	0	1	src/Gruntz/Multi.cpp	1		0	555d2a613dd8	auto:local-zero-init	
+value:c:Multi.cpp@S@CMulti@F@ExchangeLevelChecksums#I#@resend	value	value ExchangeLevelChecksums::resend	i32	0	1	src/Gruntz/Multi.cpp	1		1	e0dae1c24adf	named	MULTI_RESEND_MS
 value:c:Multi.cpp@S@CMulti@F@GetMaxAckLatency#@i	value	value GetMaxAckLatency::i	i32	0	2	src/Gruntz/Multi.cpp	1		0	a7e26bcd752f	auto:loop-counter	
 value:c:Multi.cpp@S@CMulti@F@GetMaxAckLatency#@max	value	value GetMaxAckLatency::max	u32	0	1	src/Gruntz/Multi.cpp	1		0	6d5437772e2e	auto:local-zero-init	
+value:c:Multi.cpp@S@CMulti@F@HostLobbySession#@cmdDelay/via:UNARY_OPERATOR	value	value HostLobbySession::cmdDelay via UNARY_OPERATOR	i32	-1	1	src/Gruntz/Multi.cpp	1		0	039525fcac23	keep	renamed from value SetupTcpIpConfig::cd via UNARY_OPERATOR. delays of each kind of connection in frames and ms; -1: not in the registry
+value:c:Multi.cpp@S@CMulti@F@HostLobbySession#@resendDelay/via:UNARY_OPERATOR	value	value HostLobbySession::resendDelay via UNARY_OPERATOR	i32	-1	1	src/Gruntz/Multi.cpp	1		0	96524b5a8d0f	keep	renamed from value SetupTcpIpConfig::rs via UNARY_OPERATOR. delays of each kind of connection in frames and ms; -1: not in the registry
+value:c:Multi.cpp@S@CMulti@F@HostSession#@cmdDelay/via:UNARY_OPERATOR	value	value HostSession::cmdDelay via UNARY_OPERATOR	i32	-1	1	src/Gruntz/Multi.cpp	1		0	5b1034da109b	keep	renamed from value DetectConnectionConfig::cd via UNARY_OPERATOR. delays of each kind of connection in frames and ms; -1: not in the registry
+value:c:Multi.cpp@S@CMulti@F@HostSession#@resendDelay/via:UNARY_OPERATOR	value	value HostSession::resendDelay via UNARY_OPERATOR	i32	-1	1	src/Gruntz/Multi.cpp	1		0	ec8f706e5cb9	keep	renamed from value DetectConnectionConfig::rs via UNARY_OPERATOR. delays of each kind of connection in frames and ms; -1: not in the registry
 value:c:Multi.cpp@S@CMulti@F@Init#*$@S@CGruntzMgr#I#I#@i	value	value Init::i	i32	0	1	src/Gruntz/Multi.cpp	1		0	6853a28992fb	auto:loop-counter	
-value:c:Multi.cpp@S@CMulti@F@OnUpdate#@scheduleTick/via:+[1]/*[1]	value	value OnUpdate::scheduleTick via +[1]/*[1]	i32	2	1	src/Gruntz/Multi.cpp	1		0	1b45b59e885e	pending	
-value:c:Multi.cpp@S@CMulti@F@OnUpdate#@tickAdvanced	value	value OnUpdate::tickAdvanced	i32	0,1	3	src/Gruntz/Multi.cpp	1		0	11bf10552708	pending	
-value:c:Multi.cpp@S@CMulti@F@PollSession#@dispatched	value	value PollSession::dispatched	i32	0	1	src/Gruntz/Multi.cpp	1		0	45579e5c489b	auto:local-zero-init	
-value:c:Multi.cpp@S@CMulti@F@PollSession#@hr	value	value PollSession::hr	i32	0	3	src/Gruntz/Multi.cpp	1		0	cd436a8bbcb8	pending	
-value:c:Multi.cpp@S@CMulti@F@PollSession#@sender	value	value PollSession::sender	DPID	0	1	src/Gruntz/Multi.cpp	1		0	f13358048cf4	auto:local-zero-init	
-value:c:Multi.cpp@S@CMulti@F@PollSessionGated#I#I#@pollGate	value	value PollSessionGated::pollGate	i32	0	1	src/Gruntz/Multi.cpp	1		0	f249c56e2ec2	pending	
-value:c:Multi.cpp@S@CMulti@F@PollSessionGated#I#I#@sessionGate	value	value PollSessionGated::sessionGate	i32	0	1	src/Gruntz/Multi.cpp	1		0	e54b3c0ff486	pending	
-value:c:Multi.cpp@S@CMulti@F@ProcessMessage#l#*v#l#@np1/via:+[1]	value	value ProcessMessage::np1 via +[1]	i32	1	1	src/Gruntz/Multi.cpp	1		0	d230c1dc3092	pending	
-value:c:Multi.cpp@S@CMulti@F@ProcessMessage#l#*v#l#@senderId	value	value ProcessMessage::senderId	unsigned long	0	1	src/Gruntz/Multi.cpp	1		0	a2c6d7474083	pending	
-value:c:Multi.cpp@S@CMulti@F@RecordPlayerReady#*$@S@CNetPlayerNode#I#@i	value	value RecordPlayerReady::i	i32	0	3	src/Gruntz/Multi.cpp	1		0	47057b6c1b8c	auto:loop-counter	
-value:c:Multi.cpp@S@CMulti@F@RecordPlayerReady#*$@S@CNetPlayerNode#I#@recorded	value	value RecordPlayerReady::recorded	i32	0	1	src/Gruntz/Multi.cpp	1		0	ed830af6cb3e	auto:local-zero-init	
-value:c:Multi.cpp@S@CMulti@F@RecordPlayerReady#*$@S@CNetPlayerNode#I#@slot	value	value RecordPlayerReady::slot	i32	0	1	src/Gruntz/Multi.cpp	1		0	2661a4b35844	auto:local-zero-init	
-value:c:Multi.cpp@S@CMulti@F@RecordPlayerReady#*$@S@CNetPlayerNode#I#@stateThree	value	value RecordPlayerReady::stateThree	i32	0	1	src/Gruntz/Multi.cpp	1		0	1751dc326509	auto:local-zero-init	
+value:c:Multi.cpp@S@CMulti@F@OnUpdate#@scheduleTick/via:+[1]/*[1]	value	value OnUpdate::scheduleTick via +[1]/*[1]	i32	2	1	src/Gruntz/Multi.cpp	1		0	1b45b59e885e	arithmetic	ticks, message numbers and lengths
+value:c:Multi.cpp@S@CMulti@F@ProcessMessage#l#*v#l#@count/via:+[1]	value	value ProcessMessage::count via +[1]	i32	1	1	src/Gruntz/Multi.cpp	1		0	b51d751393ac	arithmetic	renamed from value ProcessMessage::np1 via +[1]. ticks, message numbers and lengths
+value:c:Multi.cpp@S@CMulti@F@ProcessMessage#l#*v#l#@senderId	value	value ProcessMessage::senderId	unsigned long	0	1	src/Gruntz/Multi.cpp	1		0	a2c6d7474083	keep	0: reset or empty
+value:c:Multi.cpp@S@CMulti@F@ReceiveMessages#@received	value	value ReceiveMessages::received	i32	0	1	src/Gruntz/Multi.cpp	1		0	c6415452db7c	auto:local-zero-init	
+value:c:Multi.cpp@S@CMulti@F@ReceiveMessages#@senderId	value	value ReceiveMessages::senderId	DPID	0	1	src/Gruntz/Multi.cpp	1		0	50152145df62	auto:local-zero-init	
+value:c:Multi.cpp@S@CMulti@F@RecordPlayerReady#*$@S@CPlayer#l#@i	value	value RecordPlayerReady::i	i32	0	3	src/Gruntz/Multi.cpp	1		0	b34044a2906b	auto:loop-counter	
+value:c:Multi.cpp@S@CMulti@F@RecordPlayerReady#*$@S@CPlayer#l#@recorded	value	value RecordPlayerReady::recorded	i32	0	1	src/Gruntz/Multi.cpp	1		0	8899fb949beb	auto:local-zero-init	
+value:c:Multi.cpp@S@CMulti@F@RecordPlayerReady#*$@S@CPlayer#l#@remoteCount	value	value RecordPlayerReady::remoteCount	i32	0	1	src/Gruntz/Multi.cpp	1		0	a882d7a53700	auto:local-zero-init	
+value:c:Multi.cpp@S@CMulti@F@RecordPlayerReady#*$@S@CPlayer#l#@slot	value	value RecordPlayerReady::slot	i32	0	1	src/Gruntz/Multi.cpp	1		0	263ec8cf3c51	auto:local-zero-init	
 value:c:Multi.cpp@S@CMulti@F@RegisterPlayer#*1C#$@E@ColorTint#I#$@E@BattlezDifficulty#I#I#@i	value	value RegisterPlayer::i	i32	0	1	src/Gruntz/Multi.cpp	1		0	00e3d35d4a16	auto:loop-counter	
-value:c:Multi.cpp@S@CMulti@F@ResetPlayerCommands#I#@end/via:+[1]/*[1]	value	value ResetPlayerCommands::end via +[1]/*[1]	i32	3	1	src/Gruntz/Multi.cpp	1		0	20ffd21d8c60	pending	
-value:c:Multi.cpp@S@CMulti@F@ResetPlayerCommands#I#@seq/via:*[0]/+[1]	value	value ResetPlayerCommands::seq via *[0]/+[1]	i32	1	1	src/Gruntz/Multi.cpp	1		0	9e45751396d4	pending	
-value:c:Multi.cpp@S@CMulti@F@SendChatMessage#*C#I#I#*$@S@HWND__#@echoLocally	value	value SendChatMessage::echoLocally	i32	0	2	src/Gruntz/Multi.cpp	1		0	eeebd9d87573	pending	
-value:c:Multi.cpp@S@CMulti@F@SendChatMessage#*C#I#I#*$@S@HWND__#@len	value	value SendChatMessage::len	i32	128	1	src/Gruntz/Multi.cpp	1		0	54bfbeae704e	pending	
-value:c:Multi.cpp@S@CMulti@F@SendChatMessage#*C#I#I#*$@S@HWND__#@packetLen/via:+[1]	value	value SendChatMessage::packetLen via +[1]	i32	1	1	src/Gruntz/Multi.cpp	1		0	9078a36c376f	pending	
-value:c:Multi.cpp@S@CMulti@F@SendChatMessage#*C#I#I#*$@S@HWND__#@prefixPlayerName	value	value SendChatMessage::prefixPlayerName	i32	0	1	src/Gruntz/Multi.cpp	1		0	acef72b2f732	pending	
-value:c:Multi.cpp@S@CMulti@F@SendPacketTo#*$@S@CNetPlayerNode#*v#I#I#@hr	value	value SendPacketTo::hr	i32	0	1	src/Gruntz/Multi.cpp	1		0	b8fe03f424b8	pending	
-value:c:Multi.cpp@S@CMulti@F@SendToPlayer#I#l#l#@hr	value	value SendToPlayer::hr	i32	0	1	src/Gruntz/Multi.cpp	1		0	0982bdef5d62	pending	
-value:c:Multi.cpp@S@CMulti@F@SendValueMessageToId#I#$@E@NetMsgId#I#I#@hr	value	value SendValueMessageToId::hr	i32	0	1	src/Gruntz/Multi.cpp	1		0	931a4162fd3c	pending	
-value:c:Multi.cpp@S@CMulti@F@SendValuePacketTo#*$@S@CNetPlayerNode#*$@S@CNetValuePacket#I#@hr	value	value SendValuePacketTo::hr	i32	0	1	src/Gruntz/Multi.cpp	1		0	e6f4afd8c2db	pending	
+value:c:Multi.cpp@S@CMulti@F@ResetPlayerCommands#I#@end/via:+[1]/*[1]	value	value ResetPlayerCommands::end via +[1]/*[1]	i32	3	1	src/Gruntz/Multi.cpp	1		0	20ffd21d8c60	arithmetic	ticks, message numbers and lengths
+value:c:Multi.cpp@S@CMulti@F@ResetPlayerCommands#I#@seq/via:*[0]/+[1]	value	value ResetPlayerCommands::seq via *[0]/+[1]	i32	1	1	src/Gruntz/Multi.cpp	1		0	9e45751396d4	arithmetic	ticks, message numbers and lengths
+value:c:Multi.cpp@S@CMulti@F@SendChatMessage#*C#I#I#*$@S@HWND__#@len	value	value SendChatMessage::len	i32	128	1	src/Gruntz/Multi.cpp	1		0	54bfbeae704e	keep	0: reset or empty
+value:c:Multi.cpp@S@CMulti@F@SendChatMessage#*C#I#I#*$@S@HWND__#@packetLen/via:+[1]	value	value SendChatMessage::packetLen via +[1]	i32	1	1	src/Gruntz/Multi.cpp	1		0	9078a36c376f	arithmetic	ticks, message numbers and lengths
+value:c:Multi.cpp@S@CMulti@F@SendPlayerTable#*$@S@CPlayer#@i	value	value SendPlayerTable::i	i32	0	1	src/Gruntz/Multi.cpp	1		0	13b2281790a0	auto:loop-counter	
 value:c:Multi.cpp@S@CMulti@F@SetLevel#I#I#@i	value	value SetLevel::i	i32	0	1	src/Gruntz/Multi.cpp	1		0	a506dbd43e81	auto:loop-counter	
-value:c:Multi.cpp@S@CMulti@F@SetupLobbyConnection#@idx/via:+[1]	value	value SetupLobbyConnection::idx via +[1]	i32	1	1	src/Gruntz/Multi.cpp	1		0	ba1ab00b4210	pending	
-value:c:Multi.cpp@S@CMulti@F@SetupTcpIpConfig#@cd/via:UNARY_OPERATOR	value	value SetupTcpIpConfig::cd via UNARY_OPERATOR	i32	-1	1	src/Gruntz/Multi.cpp	1		0	7a4d199ebdd9	pending	
-value:c:Multi.cpp@S@CMulti@F@SetupTcpIpConfig#@rs/via:UNARY_OPERATOR	value	value SetupTcpIpConfig::rs via UNARY_OPERATOR	i32	-1	1	src/Gruntz/Multi.cpp	1		0	72790d0cc7f3	pending	
-value:c:Multi.cpp@S@CMulti@F@ShowMultiStartDlg#@r	value	value ShowMultiStartDlg::r	i32	1	1	src/Gruntz/Multi.cpp	1		0	9e0f163b6abb	pending	
-value:c:Multi.cpp@S@CMulti@F@VerifyCustomLevel#*$@S@CNetSessionListNode#*$@S@CNetPlayerNode#@cfgId	value	value VerifyCustomLevel::cfgId	i32	0	1	src/Gruntz/Multi.cpp	1		0	aadd5ec09b93	pending	
-value:c:Multi.cpp@S@CMulti@F@WaitForGameConfig#@deadline/via:+[1]	value	value WaitForGameConfig::deadline via +[1]	u32	60000	1	src/Gruntz/Multi.cpp	1		0	9d4bf9bdb1b3	pending	
-value:c:Multi.cpp@S@CMulti@F@WaitForOtherPlayers#@abort	value	value WaitForOtherPlayers::abort	i32	0,120000	4	src/Gruntz/Multi.cpp	1		0	3e2d0660790f	pending	
-value:c:Multi.cpp@S@CMulti@F@WaitForOtherPlayers#@count	value	value WaitForOtherPlayers::count	i32	0	2	src/Gruntz/Multi.cpp	1		0	1a96b2aeb564	pending	
+value:c:Multi.cpp@S@CMulti@F@SetupLobbyConnection#@titleNumber/via:+[1]	value	value SetupLobbyConnection::titleNumber via +[1]	i32	1	1	src/Gruntz/Multi.cpp	1		0	715a375e9715	arithmetic	renamed from value SetupLobbyConnection::idx via +[1]. ticks, message numbers and lengths
+value:c:Multi.cpp@S@CMulti@F@WaitForOtherPlayers#@abort	value	value WaitForOtherPlayers::abort	i32	0	1	src/Gruntz/Multi.cpp	1		1	448e8c94a4c1	named	MULTI_START_TIMEOUT_MS
 value:c:Multi.cpp@S@CMulti@F@WaitForOtherPlayers#@i	value	value WaitForOtherPlayers::i	i32	0	1	src/Gruntz/Multi.cpp	1		0	beb684da3e07	auto:loop-counter	
-value:c:Multi.cpp@S@CMulti@F@WaitForOtherPlayers#@j	value	value WaitForOtherPlayers::j	i32	0	1	src/Gruntz/Multi.cpp	1		1	545d0e0980c4	pending	
-value:c:Multi.cpp@S@CMulti@F@WaitForOtherPlayers#@k	value	value WaitForOtherPlayers::k	i32	0,3	2	src/Gruntz/Multi.cpp	1		0	9cc7ac3e8159	pending	
-value:c:Multi.cpp@S@CMulti@F@WaitForOtherPlayers#@resend	value	value WaitForOtherPlayers::resend	i32	0,5000	4	src/Gruntz/Multi.cpp	1		0	4ca65ea3a858	pending	
-value:c:Multi.cpp@S@CMultiMgr@F@InitializeFields#@i	value	value InitializeFields::i	i32	0	2	src/Gruntz/Multi.cpp	1		0	25778eec598a	auto:loop-counter	
-call:c:@S@CMultiPlayer@F@ContainsSequence#*I#I#:argument:2/via:+[1]	call	call CMultiPlayer::ContainsSequence(i32 *, i32):argument:2 via +[1]	i32	1,2,3	3	src/Gruntz/MultiMgr.cpp	2		0	82aa952eb588	pending	
-call:c:@S@CMultiPlayer@F@RemoveRecord#I#:argument:1/via:-[1]	call	call CMultiPlayer::RemoveRecord(i32):argument:1 via -[1]	i32	4	1	src/Gruntz/MultiMgr.cpp	1		0	6e1ae0d4a544	pending	
-extent:c:MultiMgr.cpp@S@CMultiMgr@F@BuildGruntzCrcInfo#@szLine	extent	extent BuildGruntzCrcInfo::szLine	char[256]	256	1	src/Gruntz/MultiMgr.cpp	1		0	f89d21926969	pending	
-index:c:@S@CMultiMgr@FI@m_commandByTick/via:%[1]	index	index CMultiMgr::m_commandByTick via %[1]		128	2	src/Gruntz/MultiMgr.cpp	1		0	92e57196559d	pending	
-index:c:@S@CMultiMgr@FI@m_commandRecords/via:%[1]	index	index CMultiMgr::m_commandRecords via %[1]		128	3	src/Gruntz/MultiMgr.cpp	1		0	6ca33a11f315	pending	
-nodest:MultiMgr.cpp:AdvanceFrame():trivial-function-literal	nodest	AdvanceFrame(): trivial-function-literal		0	1	src/Gruntz/MultiMgr.cpp	1		0	185f1b83141d	pending	
-nodest:MultiMgr.cpp:Clear():trivial-function-literal	nodest	Clear(): trivial-function-literal		0	1	src/Gruntz/MultiMgr.cpp	1		0	2c1b5a41e58f	pending	
-nodest:MultiMgr.cpp:SendMessages():trivial-function-literal	nodest	SendMessages(): trivial-function-literal		0,1	2	src/Gruntz/MultiMgr.cpp	1		0	b40d2a8bd66b	pending	
-nodest:MultiMgr.cpp:SendPendingRecords():trivial-function-literal	nodest	SendPendingRecords(): trivial-function-literal		0,1	2	src/Gruntz/MultiMgr.cpp	1		0	e96778ba7ef1	pending	
-operand(&):c:@S@CNetPacketPrefix@FI@m_routeFlags	operand(&)	operand(&) CNetPacketPrefix::m_routeFlags	u8	1	1	src/Gruntz/MultiMgr.cpp	1		1	60e5373145b5	pending	
-operand(&):c:MultiMgr.cpp@S@CMultiMgr@F@GetCommandAtTick#I#@commandTick	operand(&)	operand(&) GetCommandAtTick::commandTick	i32	255	1	src/Gruntz/MultiMgr.cpp	1		0	283e3a9f5080	pending	
+value:c:Multi.cpp@S@CMulti@F@WaitForOtherPlayers#@j	value	value WaitForOtherPlayers::j	i32	0	1	src/Gruntz/Multi.cpp	1		0	545d0e0980c4	named	PLAYER_SLOT_COUNT in a plain loop
+value:c:Multi.cpp@S@CMulti@F@WaitForOtherPlayers#@k	value	value WaitForOtherPlayers::k	i32	0	1	src/Gruntz/Multi.cpp	1		0	a35f02a1f33f	named	PLAYER_SLOT_COUNT in a plain loop
+value:c:Multi.cpp@S@CMulti@F@WaitForOtherPlayers#@remoteCount	value	value WaitForOtherPlayers::remoteCount	i32	0	2	src/Gruntz/Multi.cpp	1		0	5a7a00990a15	named	renamed from value WaitForOtherPlayers::count. PLAYER_SLOT_COUNT in a plain loop
+value:c:Multi.cpp@S@CMulti@F@WaitForOtherPlayers#@resend	value	value WaitForOtherPlayers::resend	i32	0	1	src/Gruntz/Multi.cpp	1		1	99a2205eab16	named	MULTI_RESEND_MS
+value:c:Multi.cpp@S@CMultiMgr@F@Clear#@i	value	value Clear::i	i32	0	3	src/Gruntz/Multi.cpp	1		0	6b78cd191ca2	auto:loop-counter	
+call:c:@S@CMultiPlayer@F@IsAdvance#*I#I#:argument:2/via:+[1]	call	call CMultiPlayer::IsAdvance(i32 *, i32):argument:2 via +[1]	i32	1,2,3	3	src/Gruntz/MultiMgr.cpp	2		0	d855e371ebc3	arithmetic	renamed from call CMultiPlayer::ContainsSequence(i32 *, i32):argument:2 via +[1]. messages ahead of or behind the window
+call:c:@S@CMultiPlayer@F@RemoveRecord#I#:argument:1/via:-[1]	call	call CMultiPlayer::RemoveRecord(i32):argument:1 via -[1]	i32	4	1	src/Gruntz/MultiMgr.cpp	1		0	6e1ae0d4a544	arithmetic	messages ahead of or behind the window
+extent:c:MultiMgr.cpp@S@CMultiMgr@F@BuildGruntzCrcInfo#@szLine	extent	extent BuildGruntzCrcInfo::szLine	char[256]	256	1	src/Gruntz/MultiMgr.cpp	1		0	f89d21926969	count/size	a local or wire text buffer
+index:c:@S@CMultiMgr@FI@m_commandByTick/via:%[1]	index	index CMultiMgr::m_commandByTick via %[1]		128	2	src/Gruntz/MultiMgr.cpp	1		0	92e57196559d	count/size	the 128 entries of the command ring
+index:c:@S@CMultiMgr@FI@m_commandRecords/via:%[1]	index	index CMultiMgr::m_commandRecords via %[1]		128	3	src/Gruntz/MultiMgr.cpp	1		0	6ca33a11f315	count/size	the 128 entries of the command ring
+nodest:MultiMgr.cpp:AdvanceFrame():trivial-function-literal	nodest	AdvanceFrame(): trivial-function-literal		0	1	src/Gruntz/MultiMgr.cpp	1		0	185f1b83141d	named	true and false
+nodest:MultiMgr.cpp:Clear():trivial-function-literal	nodest	Clear(): trivial-function-literal		0	1	src/Gruntz/MultiMgr.cpp	1		0	2c1b5a41e58f	named	false: nobody has acknowledged the drop
+nodest:MultiMgr.cpp:SendMessages():trivial-function-literal	nodest	SendMessages(): trivial-function-literal		0,1	2	src/Gruntz/MultiMgr.cpp	1		0	b40d2a8bd66b	named	true and false
+nodest:MultiMgr.cpp:SendNormalMessages():trivial-function-literal	nodest	SendNormalMessages(): trivial-function-literal		0,1	2	src/Gruntz/MultiMgr.cpp	1		0	71a55edd0130	named	renamed from SendPendingRecords(): trivial-function-literal. true and false
+operand(&):c:MultiMgr.cpp@S@CMultiMgr@F@GetCommandAtTick#I#@commandTick	operand(&)	operand(&) GetCommandAtTick::commandTick	i32	255	1	src/Gruntz/MultiMgr.cpp	1		0	283e3a9f5080	keep	the low byte
 operand(<):c:MultiMgr.cpp@S@CMultiMgr@F@AddPlayer#I#I#@index	operand(<)	operand(<) AddPlayer::index	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	2e6f30d34b8a	auto:sign-test	
-operand(<):c:MultiMgr.cpp@S@CMultiMgr@F@AllActiveLatenciesWithin#I#@i	operand(<)	operand(<) AllActiveLatenciesWithin::i	i32	4	1	src/Gruntz/MultiMgr.cpp	1		0	c37fa095288a	pending	
-operand(<):c:MultiMgr.cpp@S@CMultiMgr@F@AllPeerWindowsReached#I#@i	operand(<)	operand(<) AllPeerWindowsReached::i	i32	4	1	src/Gruntz/MultiMgr.cpp	1		0	9b21eebdb47a	pending	
-operand(<):c:MultiMgr.cpp@S@CMultiMgr@F@BuildGruntzCrcInfo#@g	operand(<)	operand(<) BuildGruntzCrcInfo::g	i32	15	1	src/Gruntz/MultiMgr.cpp	1		0	f7575b758390	pending	
-operand(<):c:MultiMgr.cpp@S@CMultiMgr@F@BuildGruntzCrcInfo#@player	operand(<)	operand(<) BuildGruntzCrcInfo::player	i32	4	1	src/Gruntz/MultiMgr.cpp	1		0	4935a85a6dd1	pending	
-operand(<):c:MultiMgr.cpp@S@CMultiMgr@F@FindLaggingSlot#i#@i	operand(<)	operand(<) FindLaggingSlot::i	i32	4	1	src/Gruntz/MultiMgr.cpp	1		0	66fae4204cd3	pending	
-operand(<):c:MultiMgr.cpp@S@CMultiMgr@F@FindSlotByPlayerId#I#@i	operand(<)	operand(<) FindSlotByPlayerId::i	i32	4	1	src/Gruntz/MultiMgr.cpp	1		0	ae1fe8682891	pending	
-operand(<):c:MultiMgr.cpp@S@CMultiMgr@F@ReadyForSequence#I#@i	operand(<)	operand(<) ReadyForSequence::i	i32	4	1	src/Gruntz/MultiMgr.cpp	1		0	4e32ab35625e	pending	
-operand(<):c:MultiMgr.cpp@S@CMultiMgr@F@ReceiveMessages#l#@i	operand(<)	operand(<) ReceiveMessages::i	i32	4	1	src/Gruntz/MultiMgr.cpp	1		0	865d18309f0d	pending	
-operand(<):c:MultiMgr.cpp@S@CMultiMgr@F@RelayDrainingRecords#@sourceIndex	operand(<)	operand(<) RelayDrainingRecords::sourceIndex	i32	4	1	src/Gruntz/MultiMgr.cpp	1		0	9a1ea1c4bd7a	pending	
-operand(<):c:MultiMgr.cpp@S@CMultiMgr@F@Reset#@i	operand(<)	operand(<) Reset::i	i32	4,128	3	src/Gruntz/MultiMgr.cpp	1		0	3607595dbf4b	pending	
-operand(<):c:MultiMgr.cpp@S@CMultiMgr@F@ResetLatencies#@i	operand(<)	operand(<) ResetLatencies::i	i32	4	1	src/Gruntz/MultiMgr.cpp	1		0	09202544a626	pending	
-operand(<):c:MultiMgr.cpp@S@CMultiMgr@F@SendGruntRecord#I#*$@S@GruntRec#c#I#I#@sequence	operand(<)	operand(<) SendGruntRecord::sequence	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	8aee1a18028c	auto:sign-test	
-operand(<):c:MultiMgr.cpp@S@CMultiMgr@F@SendMessages#@commandTick/via:*[0]/+[1]	operand(<)	operand(<) SendMessages::commandTick via *[0]/+[1]	i32	1	1	src/Gruntz/MultiMgr.cpp	1		0	b78fcc8eb812	pending	
-operand(<):c:MultiMgr.cpp@S@CMultiMgr@F@SendRecord#*$@S@CMultiPlayer#I#@sequence	operand(<)	operand(<) SendRecord::sequence	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	927ca6144afe	auto:sign-test	
-operand(<):c:MultiMgr.cpp@S@CMultiMgr@F@Term#@i	operand(<)	operand(<) Term::i	i32	4	1	src/Gruntz/MultiMgr.cpp	1		0	8b7089b919da	pending	
-operand(<):c:MultiMgr.cpp@S@CMultiMgr@F@Term#@j	operand(<)	operand(<) Term::j	i32	128	1	src/Gruntz/MultiMgr.cpp	1		0	c06af2eacb9c	pending	
-operand(<):c:MultiMgr.cpp@S@CMultiMgr@F@Term#@k	operand(<)	operand(<) Term::k	i32	128	1	src/Gruntz/MultiMgr.cpp	1		0	cb381dfdb262	pending	
-operand(<):c:MultiMgr.cpp@S@CMultiMgr@F@VerifyChecksums#@i	operand(<)	operand(<) VerifyChecksums::i	i32	4	1	src/Gruntz/MultiMgr.cpp	1		0	ece26f6ebfbb	pending	
-operand(>):c:@S@CMultiMgr@FI@m_sequence/via:+[1]	operand(>)	operand(>) CMultiMgr::m_sequence via +[1]	i32	2	1	src/Gruntz/MultiMgr.cpp	1		0	517bd61b8922	pending	
+operand(<):c:MultiMgr.cpp@S@CMultiMgr@F@Reset#@i	operand(<)	operand(<) Reset::i	i32	128	2	src/Gruntz/MultiMgr.cpp	1		1	f0e45afe78de	named	PLAYER_SLOT_COUNT; 128 is the command ring
+operand(<):c:MultiMgr.cpp@S@CMultiMgr@F@SendDropMessage#I#*$@S@GruntRec#c#I#I#@sequence	operand(<)	operand(<) SendDropMessage::sequence	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	d701d7ac4ed1	auto:sign-test	
+operand(<):c:MultiMgr.cpp@S@CMultiMgr@F@SendMessages#@commandTick/via:*[0]/+[1]	operand(<)	operand(<) SendMessages::commandTick via *[0]/+[1]	i32	1	1	src/Gruntz/MultiMgr.cpp	1		0	b78fcc8eb812	arithmetic	the first tick of the next period
+operand(<):c:MultiMgr.cpp@S@CMultiMgr@F@SendNormalMessage#*$@S@CMultiPlayer#I#@sequence	operand(<)	operand(<) SendNormalMessage::sequence	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	fd9ea9ffc247	auto:sign-test	
+operand(<):c:MultiMgr.cpp@S@CMultiMgr@F@Term#@j	operand(<)	operand(<) Term::j	i32	128	1	src/Gruntz/MultiMgr.cpp	1		0	c06af2eacb9c	count/size	the 128 entries of the command ring; the array is declared in NetMgr.h, see the proposals
+operand(<):c:MultiMgr.cpp@S@CMultiMgr@F@Term#@k	operand(<)	operand(<) Term::k	i32	128	1	src/Gruntz/MultiMgr.cpp	1		0	cb381dfdb262	count/size	the 128 entries of the command ring; the array is declared in NetMgr.h, see the proposals
+operand(>):c:@S@CMultiMgr@FI@m_sequence/via:+[1]	operand(>)	operand(>) CMultiMgr::m_sequence via +[1]	i32	2	1	src/Gruntz/MultiMgr.cpp	1		0	517bd61b8922	arithmetic	two messages past the drop
 operand(>):c:MultiMgr.cpp@S@CMultiMgr@F@ReceiveMessages#l#@availableCount	operand(>)	operand(>) ReceiveMessages::availableCount	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	0ba29802b9af	auto:sign-test	
-return:c:@S@CMultiMgr@F@AdvanceFrame#	return	return CMultiMgr::AdvanceFrame()	i32	0,1	3	src/Gruntz/MultiMgr.cpp	1		0	d19e2e246b86	pending	
-return:c:@S@CMultiMgr@F@AllActiveLatenciesWithin#I#	return	return CMultiMgr::AllActiveLatenciesWithin(i32)	i32	0,1	2	src/Gruntz/MultiMgr.cpp	1		0	bbcdd06eee4e	pending	
-return:c:@S@CMultiMgr@F@AllPeerWindowsReached#I#	return	return CMultiMgr::AllPeerWindowsReached(i32)	i32	0,1	2	src/Gruntz/MultiMgr.cpp	1		0	8f860634ab0a	pending	
-return:c:@S@CMultiMgr@F@Dispatch#I#*$@S@CNetPacketPrefix#I#	return	return CMultiMgr::Dispatch(i32, CNetPacketPrefix *, i32)	i32	0	3	src/Gruntz/MultiMgr.cpp	1		0	6c541dc4df35	pending	
-return:c:@S@CMultiMgr@F@DispatchSystemMessage#*$@SA@DPMSG_GENERIC#I#	return	return CMultiMgr::DispatchSystemMessage(LPDPMSG_GENERIC, i32)	i32	0,1	5	src/Gruntz/MultiMgr.cpp	1		0	926c9d9c7ef8	pending	
-return:c:@S@CMultiMgr@F@Init#*$@S@CGruntzMgr#*$@S@CMulti#*$@S@CNetMgr#	return	return CMultiMgr::Init(CGruntzMgr *, CMulti *, CNetMgr *)	i32	0,1	4	src/Gruntz/MultiMgr.cpp	1		0	43a00e7798dd	pending	
-return:c:@S@CMultiMgr@F@ReadyForSequence#I#	return	return CMultiMgr::ReadyForSequence(i32)	i32	0,1	4	src/Gruntz/MultiMgr.cpp	1		0	558e26dde46d	pending	
-return:c:@S@CMultiMgr@F@SendGruntRecord#I#*$@S@GruntRec#c#I#I#	return	return CMultiMgr::SendGruntRecord(i32, GruntRec *, u8, i32, i32)	i32	0,1	2	src/Gruntz/MultiMgr.cpp	1		0	65ba7bdeb8b3	pending	
-return:c:@S@CMultiMgr@F@SendRecord#*$@S@CMultiPlayer#I#	return	return CMultiMgr::SendRecord(CMultiPlayer *, i32)	i32	0,1	2	src/Gruntz/MultiMgr.cpp	1		0	a08619813343	pending	
-return:c:@S@CMultiMgr@F@VerifyChecksums#	return	return CMultiMgr::VerifyChecksums()	i32	0,1	2	src/Gruntz/MultiMgr.cpp	1		0	05877f33b6ce	pending	
-value:c:@S@CMultiMgr@FI@m_commandTick	value	value CMultiMgr::m_commandTick	i32	0	3	src/Gruntz/MultiMgr.cpp	2		0	3423dca9a567	pending	
-value:c:@S@CMultiMgr@FI@m_sequence	value	value CMultiMgr::m_sequence	i32	0	3	src/Gruntz/MultiMgr.cpp	2		0	6c4fe53d9db9	pending	
-value:c:@S@CMultiPlayer@F@ContainsSequence#*I#I#	value	value CMultiPlayer::ContainsSequence(i32 *, i32)	i32	0	4	src/Gruntz/MultiMgr.cpp	1		0	4c585aa3c2e2	pending	
-value:c:@S@CMultiPlayer@F@DrainAcknowledged#	value	value CMultiPlayer::DrainAcknowledged()	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	4f24426ebd3e	pending	
-value:c:@S@CPtrListPool>#$@S@GruntRec@s_freeList	value	value CPtrListPool::s_freeList	CPtrList	10	1	src/Gruntz/MultiMgr.cpp	1		0	58af5408a2c8	pending	
-value:c:@S@GruntRec@FI@m_checksum	value	value GruntRec::m_checksum	i32	0	3	src/Gruntz/MultiMgr.cpp	2		0	5e32c1145a4f	pending	
-value:c:@S@GruntRec@FI@m_entryCount	value	value GruntRec::m_entryCount	unsigned char	0	4	src/Gruntz/MultiMgr.cpp	2		0	25f0cfe47eb0	pending	
-value:c:@S@GruntRec@FI@m_payloadLength	value	value GruntRec::m_payloadLength	i32	0	4	src/Gruntz/MultiMgr.cpp	2		0	17486b375f78	pending	
-value:c:@S@GruntRec@FI@m_sequence	value	value GruntRec::m_sequence	i32	0	3	src/Gruntz/MultiMgr.cpp	2		0	0fb6b14df5ef	pending	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@AdvanceFrame#@nextSeq/via:+[1]	value	value AdvanceFrame::nextSeq via +[1]	i32	1	1	src/Gruntz/MultiMgr.cpp	1		0	721909cc85a5	pending	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@AdvanceFrame#@nextTick/via:+[1]	value	value AdvanceFrame::nextTick via +[1]	i32	1	1	src/Gruntz/MultiMgr.cpp	1		0	57d42e29592b	pending	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@AdvanceFrame#@slotsRemaining	value	value AdvanceFrame::slotsRemaining	i32	4	1	src/Gruntz/MultiMgr.cpp	1		0	f9bb8ca30de4	pending	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@AllActiveLatenciesWithin#I#@i	value	value AllActiveLatenciesWithin::i	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	a3467d6dffb6	auto:loop-counter	
+value:c:@S@CMultiMgr@FI@m_commandTick	value	value CMultiMgr::m_commandTick	i32	0	3	src/Gruntz/MultiMgr.cpp	2		0	3423dca9a567	keep	0: reset or empty
+value:c:@S@CMultiMgr@FI@m_sequence	value	value CMultiMgr::m_sequence	i32	0	3	src/Gruntz/MultiMgr.cpp	2		0	6c4fe53d9db9	keep	0: reset or empty
+value:c:@S@CPtrListPool>#$@S@GruntRec@s_freeList	value	value CPtrListPool::s_freeList	CPtrList	10	1	src/Gruntz/MultiMgr.cpp	1		0	58af5408a2c8	count/size	the block size of CPtrList
+value:c:@S@GruntRec@FI@m_checksum	value	value GruntRec::m_checksum	i32	0	3	src/Gruntz/MultiMgr.cpp	2		0	5e32c1145a4f	keep	0: reset or empty
+value:c:@S@GruntRec@FI@m_entryCount	value	value GruntRec::m_entryCount	unsigned char	0	4	src/Gruntz/MultiMgr.cpp	2		0	25f0cfe47eb0	keep	0: reset or empty
+value:c:@S@GruntRec@FI@m_payloadLength	value	value GruntRec::m_payloadLength	i32	0	4	src/Gruntz/MultiMgr.cpp	2		0	17486b375f78	keep	0: reset or empty
+value:c:@S@GruntRec@FI@m_sequence	value	value GruntRec::m_sequence	i32	0	3	src/Gruntz/MultiMgr.cpp	2		0	0fb6b14df5ef	keep	0: reset or empty
+value:c:MultiMgr.cpp@S@CMultiMgr@F@AdvanceFrame#@i	value	value AdvanceFrame::i	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	039f9d6650b7	auto:loop-counter	
+value:c:MultiMgr.cpp@S@CMultiMgr@F@AdvanceFrame#@nextSeq/via:+[1]	value	value AdvanceFrame::nextSeq via +[1]	i32	1	1	src/Gruntz/MultiMgr.cpp	1		0	721909cc85a5	arithmetic	ticks, message numbers and lengths
+value:c:MultiMgr.cpp@S@CMultiMgr@F@AdvanceFrame#@nextTick/via:+[1]	value	value AdvanceFrame::nextTick via +[1]	i32	1	1	src/Gruntz/MultiMgr.cpp	1		0	57d42e29592b	arithmetic	ticks, message numbers and lengths
 value:c:MultiMgr.cpp@S@CMultiMgr@F@AllPeerWindowsReached#I#@i	value	value AllPeerWindowsReached::i	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	206151f1be9a	auto:loop-counter	
 value:c:MultiMgr.cpp@S@CMultiMgr@F@BuildGruntzCrcInfo#@g	value	value BuildGruntzCrcInfo::g	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	df9c5d1247cc	auto:loop-counter	
 value:c:MultiMgr.cpp@S@CMultiMgr@F@BuildGruntzCrcInfo#@player	value	value BuildGruntzCrcInfo::player	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	66e5b3df0dc2	auto:loop-counter	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@CheckDroppedPlayers#@slotsRemaining	value	value CheckDroppedPlayers::slotsRemaining	i32	4	3	src/Gruntz/MultiMgr.cpp	1		0	8f5f7f673edb	pending	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@CheckDroppedPlayers#@withFlag	value	value CheckDroppedPlayers::withFlag	i32	0	2	src/Gruntz/MultiMgr.cpp	1		0	2737da314249	pending	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@CheckDroppedPlayers#@withoutFlag	value	value CheckDroppedPlayers::withoutFlag	i32	0	2	src/Gruntz/MultiMgr.cpp	1		0	0ff3fbf38c82	pending	
+value:c:MultiMgr.cpp@S@CMultiMgr@F@CheckDroppedPlayers#@activeCount	value	value CheckDroppedPlayers::activeCount	i32	0	2	src/Gruntz/MultiMgr.cpp	1		0	270c08ff347f	keep	renamed from value CheckDroppedPlayers::withoutFlag. 0: reset or empty
+value:c:MultiMgr.cpp@S@CMultiMgr@F@CheckDroppedPlayers#@drainingCount	value	value CheckDroppedPlayers::drainingCount	i32	0	2	src/Gruntz/MultiMgr.cpp	1		0	db0c71ac5061	keep	renamed from value CheckDroppedPlayers::withFlag. 0: reset or empty
+value:c:MultiMgr.cpp@S@CMultiMgr@F@CheckDroppedPlayers#@i	value	value CheckDroppedPlayers::i	i32	0	3	src/Gruntz/MultiMgr.cpp	1		0	586435a8feff	auto:loop-counter	
 value:c:MultiMgr.cpp@S@CMultiMgr@F@ComputeChecksum#@g	value	value ComputeChecksum::g	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	424566b241b6	auto:loop-counter	
 value:c:MultiMgr.cpp@S@CMultiMgr@F@ComputeChecksum#@player	value	value ComputeChecksum::player	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	74c331947c60	auto:loop-counter	
 value:c:MultiMgr.cpp@S@CMultiMgr@F@ComputeChecksum#@sum	value	value ComputeChecksum::sum	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	86242f52fe2a	auto:local-zero-init	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@Dispatch#I#*$@S@CNetPacketPrefix#I#@senderId	value	value Dispatch::senderId	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	f15bf223cd86	pending	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@FindLaggingSlot#i#@i	value	value FindLaggingSlot::i	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	2eae78c97ee0	auto:loop-counter	
+value:c:MultiMgr.cpp@S@CMultiMgr@F@Dispatch#I#*$@S@CNetPacketPrefix#I#@senderId	value	value Dispatch::senderId	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	f15bf223cd86	keep	0: reset or empty
 value:c:MultiMgr.cpp@S@CMultiMgr@F@FindSlotByPlayerId#I#@i	value	value FindSlotByPlayerId::i	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	c276d3103db1	auto:loop-counter	
+value:c:MultiMgr.cpp@S@CMultiMgr@F@GetDeadPlayer#l#@i	value	value GetDeadPlayer::i	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	ed5fbcd3f333	auto:loop-counter	
+value:c:MultiMgr.cpp@S@CMultiMgr@F@IsEveryoneAlive#l#@i	value	value IsEveryoneAlive::i	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	621251723497	auto:loop-counter	
+value:c:MultiMgr.cpp@S@CMultiMgr@F@KeepEveryoneAlive#@i	value	value KeepEveryoneAlive::i	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	9d97385acb37	auto:loop-counter	
 value:c:MultiMgr.cpp@S@CMultiMgr@F@ReadyForSequence#I#@i	value	value ReadyForSequence::i	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	d509bf5a7146	auto:loop-counter	
 value:c:MultiMgr.cpp@S@CMultiMgr@F@ReceiveMessages#l#@i	value	value ReceiveMessages::i	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	ec2ff9663fdd	auto:loop-counter	
 value:c:MultiMgr.cpp@S@CMultiMgr@F@ReceiveMessages#l#@received	value	value ReceiveMessages::received	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	882f1cb14c4a	auto:local-zero-init	
 value:c:MultiMgr.cpp@S@CMultiMgr@F@ReceiveMessages#l#@senderId	value	value ReceiveMessages::senderId	DPID	0	1	src/Gruntz/MultiMgr.cpp	1		0	930425b4eef9	auto:local-zero-init	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@ReceiveMessages#l#@status	value	value ReceiveMessages::status	i32	0	3	src/Gruntz/MultiMgr.cpp	1		0	14cbd8fd80ff	pending	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@RecordPeerWindowForAllSlots#I#@i	value	value RecordPeerWindowForAllSlots::i	i32	0,4	2	src/Gruntz/MultiMgr.cpp	1		0	765ccb5e0edf	pending	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@RecordSequenceForAllSlots#I#@i	value	value RecordSequenceForAllSlots::i	i32	0,4	2	src/Gruntz/MultiMgr.cpp	1		0	ee1a5dc56b1e	pending	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@RelayDrainingRecords#@count	value	value RelayDrainingRecords::count	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	e2f98c370158	auto:local-zero-init	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@RelayDrainingRecords#@flags	value	value RelayDrainingRecords::flags	u8	1,3	2	src/Gruntz/MultiMgr.cpp	1		0	dc81fa45e438	pending	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@RelayDrainingRecords#@recipientsRemaining	value	value RelayDrainingRecords::recipientsRemaining	i32	4	1	src/Gruntz/MultiMgr.cpp	1		0	ce8a608ddb12	pending	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@RelayDrainingRecords#@sourceIndex	value	value RelayDrainingRecords::sourceIndex	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	896cdb122bcb	auto:loop-counter	
+value:c:MultiMgr.cpp@S@CMultiMgr@F@RecordPeerWindowForAllSlots#I#@i	value	value RecordPeerWindowForAllSlots::i	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	9ca25c8eb201	named	PLAYER_SLOT_COUNT in a plain loop
+value:c:MultiMgr.cpp@S@CMultiMgr@F@RecordSequenceForAllSlots#I#@i	value	value RecordSequenceForAllSlots::i	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	7f68c420c3ba	named	PLAYER_SLOT_COUNT in a plain loop
 value:c:MultiMgr.cpp@S@CMultiMgr@F@Reset#@i	value	value Reset::i	i32	0	3	src/Gruntz/MultiMgr.cpp	1		0	c3e297137e77	auto:loop-counter	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@ResetLatencies#@i	value	value ResetLatencies::i	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	2cdfb03c4894	auto:loop-counter	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@SendGruntRecord#I#*$@S@GruntRec#c#I#I#@result	value	value SendGruntRecord::result	i32	0	2	src/Gruntz/MultiMgr.cpp	1		0	532b9df83732	pending	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@SendMessages#@batchSequence/via:+[1]	value	value SendMessages::batchSequence via +[1]	i32	2	1	src/Gruntz/MultiMgr.cpp	1		0	c29b91fda60b	pending	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@SendPendingRecords#@candidateSequence/via:+[1]	value	value SendPendingRecords::candidateSequence via +[1]	i32	1,2	2	src/Gruntz/MultiMgr.cpp	1		0	59035518ff32	pending	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@SendPendingRecords#@candidateSequence/via:-[1]	value	value SendPendingRecords::candidateSequence via -[1]	i32	1,2	2	src/Gruntz/MultiMgr.cpp	1		0	5bcb4e14ba7d	pending	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@SendPendingRecords#@count	value	value SendPendingRecords::count	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	4fc0aaef927f	auto:local-zero-init	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@SendPendingRecords#@slotsRemaining	value	value SendPendingRecords::slotsRemaining	i32	4	1	src/Gruntz/MultiMgr.cpp	1		0	60c9d6a40566	pending	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@SendRecord#*$@S@CMultiPlayer#I#@flags	value	value SendRecord::flags	unsigned char	0,16	2	src/Gruntz/MultiMgr.cpp	1		0	343c71e5603e	pending	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@SendRecord#*$@S@CMultiPlayer#I#@flags/via:|=	value	value SendRecord::flags via |=	unsigned char	32	1	src/Gruntz/MultiMgr.cpp	1		0	28c27c4e6eb5	pending	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@SendRecord#*$@S@CMultiPlayer#I#@status	value	value SendRecord::status	i32	0	2	src/Gruntz/MultiMgr.cpp	1		0	6bc830d2aac4	pending	
+value:c:MultiMgr.cpp@S@CMultiMgr@F@SendDropMessage#I#*$@S@GruntRec#c#I#I#@result	value	value SendDropMessage::result	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	1d22cdac59df	pending	renamed from value SendGruntRecord::result. reopened (was sdk:DP_OK; changed: sites) the HRESULT of DirectPlay
+value:c:MultiMgr.cpp@S@CMultiMgr@F@SendDropMessages#@count	value	value SendDropMessages::count	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	084674bad3ee	auto:local-zero-init	
+value:c:MultiMgr.cpp@S@CMultiMgr@F@SendDropMessages#@i	value	value SendDropMessages::i	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	86b6b414c62b	auto:loop-counter	
+value:c:MultiMgr.cpp@S@CMultiMgr@F@SendDropMessages#@sourceIndex	value	value SendDropMessages::sourceIndex	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	4fedee8d1994	auto:loop-counter	
+value:c:MultiMgr.cpp@S@CMultiMgr@F@SendMessages#@batchSequence/via:+[1]	value	value SendMessages::batchSequence via +[1]	i32	2	1	src/Gruntz/MultiMgr.cpp	1		0	c29b91fda60b	arithmetic	ticks, message numbers and lengths
+value:c:MultiMgr.cpp@S@CMultiMgr@F@SendNormalMessage#*$@S@CMultiPlayer#I#@flags	value	value SendNormalMessage::flags	unsigned char	0	1	src/Gruntz/MultiMgr.cpp	1		1	068e1f3629ce	pending	renamed from value SendRecord::flags. reopened (was named; changed: sites) NetCommandFlags
+value:c:MultiMgr.cpp@S@CMultiMgr@F@SendNormalMessage#*$@S@CMultiPlayer#I#@status	value	value SendNormalMessage::status	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	5283042aea31	pending	renamed from value SendRecord::status. reopened (was sdk:DP_OK; changed: sites) the HRESULT of DirectPlay
+value:c:MultiMgr.cpp@S@CMultiMgr@F@SendNormalMessages#@candidateSequence/via:+[1]	value	value SendNormalMessages::candidateSequence via +[1]	i32	1,2	2	src/Gruntz/MultiMgr.cpp	1		0	06d1711eea5d	arithmetic	renamed from value SendPendingRecords::candidateSequence via +[1]. ticks, message numbers and lengths
+value:c:MultiMgr.cpp@S@CMultiMgr@F@SendNormalMessages#@candidateSequence/via:-[1]	value	value SendNormalMessages::candidateSequence via -[1]	i32	1,2	2	src/Gruntz/MultiMgr.cpp	1		0	7d1b1f13ab41	arithmetic	renamed from value SendPendingRecords::candidateSequence via -[1]. ticks, message numbers and lengths
+value:c:MultiMgr.cpp@S@CMultiMgr@F@SendNormalMessages#@count	value	value SendNormalMessages::count	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	dd9290b4d9a3	auto:local-zero-init	
+value:c:MultiMgr.cpp@S@CMultiMgr@F@SendNormalMessages#@i	value	value SendNormalMessages::i	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	361df5efb309	auto:loop-counter	
 value:c:MultiMgr.cpp@S@CMultiMgr@F@Term#@i	value	value Term::i	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	472f38378470	auto:loop-counter	
 value:c:MultiMgr.cpp@S@CMultiMgr@F@Term#@j	value	value Term::j	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	5c5e42fecde8	auto:loop-counter	
 value:c:MultiMgr.cpp@S@CMultiMgr@F@Term#@k	value	value Term::k	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	bbc1b4345d5d	auto:loop-counter	
 value:c:MultiMgr.cpp@S@CMultiMgr@F@VerifyChecksums#@i	value	value VerifyChecksums::i	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	b0d589211913	auto:loop-counter	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@VerifyChecksums#@sequence/via:-[1]	value	value VerifyChecksums::sequence via -[1]	i32	2	1	src/Gruntz/MultiMgr.cpp	1		0	27ae41682e6e	pending	
+value:c:MultiMgr.cpp@S@CMultiMgr@F@VerifyChecksums#@sequence/via:-[1]	value	value VerifyChecksums::sequence via -[1]	i32	2	1	src/Gruntz/MultiMgr.cpp	1		0	27ae41682e6e	arithmetic	ticks, message numbers and lengths
 value:c:MultiMgr.cpp@S@CMultiPlayer@F@Clear#@i	value	value Clear::i	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	39f0fd7b10f1	auto:loop-counter	
-call:c:@S@CMultiPlayer@F@AddSequence#*I#I#:argument:2/via:+[1]	call	call CMultiPlayer::AddSequence(i32 *, i32):argument:2 via +[1]	i32	2,3	2	src/Gruntz/MultiPlayer.cpp	1		0	dc20f535e9c4	pending	
-call:c:@S@CMultiPlayer@F@RemoveSequence#*I#I#:argument:2/via:+[1]	call	call CMultiPlayer::RemoveSequence(i32 *, i32):argument:2 via +[1]	i32	1	1	src/Gruntz/MultiPlayer.cpp	1		0	f53f5382c974	pending	
-extent:c:@g_sequenceListBuffer	extent	extent g_sequenceListBuffer	char[64]	64	1	src/Gruntz/MultiPlayer.cpp	1		0	260a107e550a	pending	
-extent:c:@g_sequenceScratch	extent	extent g_sequenceScratch	char[16]	16	1	src/Gruntz/MultiPlayer.cpp	1		0	66f6088de57f	pending	
-index:c:@g_sequenceListBuffer	index	index g_sequenceListBuffer		0	1	src/Gruntz/MultiPlayer.cpp	1		0	236117e3b29d	auto:index-zero	
-nodest:MultiPlayer.cpp:AddSequence(i32 *, i32):trivial-function-literal	nodest	AddSequence(i32 *, i32): trivial-function-literal		-1	1	src/Gruntz/MultiPlayer.cpp	1		0	439c9ef7884b	pending	
-nodest:MultiPlayer.cpp:ClearSequenceSet(i32 *):trivial-function-literal	nodest	ClearSequenceSet(i32 *): trivial-function-literal		-1	1	src/Gruntz/MultiPlayer.cpp	1		0	8bc9b704815c	pending	
-nodest:MultiPlayer.cpp:DrainAcknowledged():trivial-function-literal	nodest	DrainAcknowledged(): trivial-function-literal		0	1	src/Gruntz/MultiPlayer.cpp	1		0	78e04e8b4f83	pending	
-nodest:MultiPlayer.cpp:GetRecordRange(i32 *, i32 *):trivial-function-literal	nodest	GetRecordRange(i32 *, i32 *): trivial-function-literal		0	2	src/Gruntz/MultiPlayer.cpp	1		0	c03913e37f30	pending	
-nodest:MultiPlayer.cpp:GetRecordRange(i32 *, i32 *):unresolved	nodest	GetRecordRange(i32 *, i32 *): unresolved		2147483649	1	src/Gruntz/MultiPlayer.cpp	1		0	40beb36cb26c	pending	
-nodest:MultiPlayer.cpp:ProcessPacket(i32, char *, i32):trivial-function-literal	nodest	ProcessPacket(i32, char *, i32): trivial-function-literal		1	1	src/Gruntz/MultiPlayer.cpp	1		0	9974e15dabc2	pending	
-nodest:MultiPlayer.cpp:RemoveSequence(i32 *, i32):trivial-function-literal	nodest	RemoveSequence(i32 *, i32): trivial-function-literal		-1	1	src/Gruntz/MultiPlayer.cpp	1		0	c542b5ff2f1b	pending	
-nodest:MultiPlayer.cpp:SequenceSetToString(i32 *):trivial-function-literal	nodest	SequenceSetToString(i32 *): trivial-function-literal		-1,0	2	src/Gruntz/MultiPlayer.cpp	1		0	719280d2e372	pending	
-operand(&):c:MultiPlayer.cpp@S@CMultiPlayer@F@ProcessPacket#I#*C#I#@ackPlayerIndex	operand(&)	operand(&) ProcessPacket::ackPlayerIndex	i32	255	1	src/Gruntz/MultiPlayer.cpp	1		0	58621dd0ec44	pending	
-operand(&):c:MultiPlayer.cpp@S@CMultiPlayer@F@ProcessPacket#I#*C#I#@opcode	operand(&)	operand(&) ProcessPacket::opcode	u8	1,2,16,32	4	src/Gruntz/MultiPlayer.cpp	1		1	d3114fcf6baf	pending	
-operand(&):c:MultiPlayer.cpp@S@CMultiPlayer@F@QueueRecord#*$@S@GruntRec#c#*C#I#@commandFlags	operand(&)	operand(&) QueueRecord::commandFlags	u8	1,2	2	src/Gruntz/MultiPlayer.cpp	1		0	77a471b6f502	pending	
-operand(&):c:MultiPlayer.cpp@S@CMultiPlayer@F@QueueRecord#*$@S@GruntRec#c#*C#I#@entryCount	operand(&)	operand(&) QueueRecord::entryCount	u8	255	1	src/Gruntz/MultiPlayer.cpp	1		0	9f9842af9cc4	pending	
-operand(<):c:MultiPlayer.cpp@F@SequenceSetToString#*I#@i	operand(<)	operand(<) SequenceSetToString::i	i32	3	1	src/Gruntz/MultiPlayer.cpp	1		0	b07e8e5aa84a	pending	
-operand(<):c:MultiPlayer.cpp@S@CMultiPlayer@F@AddSequence#*I#I#@i	operand(<)	operand(<) AddSequence::i	i32	3	1	src/Gruntz/MultiPlayer.cpp	1		0	c61fc2a5045b	pending	
-operand(<):c:MultiPlayer.cpp@S@CMultiPlayer@F@ClearSequenceSet#*I#@i	operand(<)	operand(<) ClearSequenceSet::i	i32	3	1	src/Gruntz/MultiPlayer.cpp	1		0	5faa267dbbac	pending	
-operand(<):c:MultiPlayer.cpp@S@CMultiPlayer@F@ContainsSequence#*I#I#@i	operand(<)	operand(<) ContainsSequence::i	i32	3	1	src/Gruntz/MultiPlayer.cpp	1		0	73add9f43dd8	pending	
-operand(<):c:MultiPlayer.cpp@S@CMultiPlayer@F@DrainAcknowledged#@i	operand(<)	operand(<) DrainAcknowledged::i	i32	4	1	src/Gruntz/MultiPlayer.cpp	1		0	d0e5371b6f4d	pending	
-operand(<):c:MultiPlayer.cpp@S@CMultiPlayer@F@RemoveSequence#*I#I#@i	operand(<)	operand(<) RemoveSequence::i	i32	3	1	src/Gruntz/MultiPlayer.cpp	1		0	bd926fb7c342	pending	
+call:c:@S@CMultiPlayer@F@AddAdvance#*I#I#:argument:2/via:+[1]	call	call CMultiPlayer::AddAdvance(i32 *, i32):argument:2 via +[1]	i32	2,3	2	src/Gruntz/MultiPlayer.cpp	1		0	affc5dfaf82b	arithmetic	renamed from call CMultiPlayer::AddSequence(i32 *, i32):argument:2 via +[1]. messages ahead of or behind the window
+call:c:@S@CMultiPlayer@F@RemoveAdvance#*I#I#:argument:2/via:+[1]	call	call CMultiPlayer::RemoveAdvance(i32 *, i32):argument:2 via +[1]	i32	1	1	src/Gruntz/MultiPlayer.cpp	1		0	601806ac8bcd	arithmetic	renamed from call CMultiPlayer::RemoveSequence(i32 *, i32):argument:2 via +[1]. messages ahead of or behind the window
+extent:c:@g_advanceListBuffer	extent	extent g_advanceListBuffer	char[64]	64	1	src/Gruntz/MultiPlayer.cpp	1		0	c60ee94b69fb	count/size	renamed from extent g_sequenceListBuffer. a local or wire text buffer
+extent:c:@g_advanceNum	extent	extent g_advanceNum	char[16]	16	1	src/Gruntz/MultiPlayer.cpp	1		0	0aff4654afc8	count/size	renamed from extent g_sequenceScratch. a local or wire text buffer
+index:c:@g_advanceListBuffer	index	index g_advanceListBuffer		0	1	src/Gruntz/MultiPlayer.cpp	1		0	1945ecfb4f42	auto:index-zero	
+nodest:MultiPlayer.cpp:DrainAcknowledged():trivial-function-literal	nodest	DrainAcknowledged(): trivial-function-literal		0	1	src/Gruntz/MultiPlayer.cpp	1		0	78e04e8b4f83	named	true and false
+nodest:MultiPlayer.cpp:GetRecordRange(i32 *, i32 *):trivial-function-literal	nodest	GetRecordRange(i32 *, i32 *): trivial-function-literal		0	2	src/Gruntz/MultiPlayer.cpp	1		0	c03913e37f30	keep	an empty list has the range 0 to 0
+nodest:MultiPlayer.cpp:ProcessPacket(i32, char *, i32):trivial-function-literal	nodest	ProcessPacket(i32, char *, i32): trivial-function-literal		1	1	src/Gruntz/MultiPlayer.cpp	1		0	9974e15dabc2	named	true and false
+operand(&):c:MultiPlayer.cpp@S@CMultiPlayer@F@ProcessPacket#I#*C#I#@ackPlayerIndex	operand(&)	operand(&) ProcessPacket::ackPlayerIndex	i32	255	1	src/Gruntz/MultiPlayer.cpp	1		0	58621dd0ec44	keep	the low byte
+operand(&):c:MultiPlayer.cpp@S@CMultiPlayer@F@QueueRecord#*$@S@GruntRec#c#*C#I#@entryCount	operand(&)	operand(&) QueueRecord::entryCount	u8	255	1	src/Gruntz/MultiPlayer.cpp	1		0	9f9842af9cc4	keep	the low byte
 operand(>):c:MultiPlayer.cpp@S@CMultiPlayer@F@QueueRecord#*$@S@GruntRec#c#*C#I#@i	operand(>)	operand(>) QueueRecord::i	i32	0	1	src/Gruntz/MultiPlayer.cpp	1		0	3f6356b5e887	auto:sign-test	
-return:c:@S@CMultiPlayer@F@ContainsSequence#*I#I#	return	return CMultiPlayer::ContainsSequence(i32 *, i32)	i32	0,1	2	src/Gruntz/MultiPlayer.cpp	1		0	3a5472cdbc75	pending	
-return:c:@S@CMultiPlayer@F@DrainAcknowledged#	return	return CMultiPlayer::DrainAcknowledged()	i32	0,1	3	src/Gruntz/MultiPlayer.cpp	1		0	fcffa884051c	pending	
-return:c:@S@CMultiPlayer@F@Init#*$@S@CMulti#*$@S@CPlayerSlot#I#	return	return CMultiPlayer::Init(CMulti *, CPlayerSlot *, i32)	i32	0,1	3	src/Gruntz/MultiPlayer.cpp	1		0	de62f15659e0	pending	
-return:c:@S@CMultiPlayer@F@ProcessPacket#I#*C#I#	return	return CMultiPlayer::ProcessPacket(i32, char *, i32)	i32	0,1	8	src/Gruntz/MultiPlayer.cpp	1		0	6e55b359b2f5	pending	
-value:c:@S@CMultiPlayer@FI@m_contiguousSequence	value	value CMultiPlayer::m_contiguousSequence	i32	0	6	src/Gruntz/MultiPlayer.cpp	3		0	e35a9adb4111	pending	
-value:c:@S@CMultiPlayer@FI@m_drainSequence	value	value CMultiPlayer::m_drainSequence	i32	0	6	src/Gruntz/MultiPlayer.cpp	3		0	7bedd5491596	pending	
-value:c:@S@CMultiPlayer@FI@m_peerWindowBase	value	value CMultiPlayer::m_peerWindowBase	i32	0	6	src/Gruntz/MultiPlayer.cpp	3		0	aced5a8a543f	pending	
-value:c:MultiPlayer.cpp@F@SequenceSetToString#*I#@i	value	value SequenceSetToString::i	i32	0	1	src/Gruntz/MultiPlayer.cpp	1		0	f9ad2916c78e	auto:loop-counter	
-value:c:MultiPlayer.cpp@S@CMultiPlayer@F@AddSequence#*I#I#@i	value	value AddSequence::i	i32	0	1	src/Gruntz/MultiPlayer.cpp	1		0	ce476a069d87	auto:loop-counter	
-value:c:MultiPlayer.cpp@S@CMultiPlayer@F@ClearSequenceSet#*I#@i	value	value ClearSequenceSet::i	i32	0	1	src/Gruntz/MultiPlayer.cpp	1		0	a0513faebf3f	auto:loop-counter	
-value:c:MultiPlayer.cpp@S@CMultiPlayer@F@ContainsSequence#*I#I#@i	value	value ContainsSequence::i	i32	0	1	src/Gruntz/MultiPlayer.cpp	1		0	1b8f3c75ed7a	auto:loop-counter	
+value:c:@S@CMultiPlayer@FI@m_contiguousSequence	value	value CMultiPlayer::m_contiguousSequence	i32	0	6	src/Gruntz/MultiPlayer.cpp	3		0	e35a9adb4111	keep	0: reset or empty
+value:c:@S@CMultiPlayer@FI@m_drainSequence	value	value CMultiPlayer::m_drainSequence	i32	0	6	src/Gruntz/MultiPlayer.cpp	3		0	7bedd5491596	keep	0: reset or empty
+value:c:@S@CMultiPlayer@FI@m_peerWindowBase	value	value CMultiPlayer::m_peerWindowBase	i32	0	6	src/Gruntz/MultiPlayer.cpp	3		0	aced5a8a543f	keep	0: reset or empty
+value:c:MultiPlayer.cpp@S@CMultiPlayer@F@AddAdvance#*I#I#@i	value	value AddAdvance::i	i32	0	1	src/Gruntz/MultiPlayer.cpp	1		0	cd54ea80c1c4	auto:loop-counter	
+value:c:MultiPlayer.cpp@S@CMultiPlayer@F@AdvanceToString#*I#@i	value	value AdvanceToString::i	i32	0	1	src/Gruntz/MultiPlayer.cpp	1		0	cc6dc3fd08f0	auto:loop-counter	
+value:c:MultiPlayer.cpp@S@CMultiPlayer@F@ClearAdvance#*I#@i	value	value ClearAdvance::i	i32	0	1	src/Gruntz/MultiPlayer.cpp	1		0	3eb9ba55a7ac	auto:loop-counter	
 value:c:MultiPlayer.cpp@S@CMultiPlayer@F@DrainAcknowledged#@i	value	value DrainAcknowledged::i	i32	0	1	src/Gruntz/MultiPlayer.cpp	1		0	2a40ec503ea9	auto:loop-counter	
-value:c:MultiPlayer.cpp@S@CMultiPlayer@F@ProcessPacket#I#*C#I#@cursor/via:+=	value	value ProcessPacket::cursor via +=	char *	4	3	src/Gruntz/MultiPlayer.cpp	1		0	4d9d25b5fc60	pending	
+value:c:MultiPlayer.cpp@S@CMultiPlayer@F@IsAdvance#*I#I#@i	value	value IsAdvance::i	i32	0	1	src/Gruntz/MultiPlayer.cpp	1		0	7cd752e97985	auto:loop-counter	
 value:c:MultiPlayer.cpp@S@CMultiPlayer@F@ProcessPacket#I#*C#I#@cursor/via:+[1]	value	value ProcessPacket::cursor via +[1]	char *	1	1	src/Gruntz/MultiPlayer.cpp	1		0	7a4f4f6a1713	auto:pointer-arithmetic	
-value:c:MultiPlayer.cpp@S@CMultiPlayer@F@ProcessPacket#I#*C#I#@isDrainPacket/via:!=[1]	value	value ProcessPacket::isDrainPacket via !=[1]	b32	0	1	src/Gruntz/MultiPlayer.cpp	1		0	bb144280a0e4	pending	
-value:c:MultiPlayer.cpp@S@CMultiPlayer@F@ProcessPacket#I#*C#I#@record	value	value ProcessPacket::record	GruntRec *	0	1	src/Gruntz/MultiPlayer.cpp	1		0	9c411042df52	pending	
-value:c:MultiPlayer.cpp@S@CMultiPlayer@F@ProcessPacket#I#*C#I#@remaining/via:-=	value	value ProcessPacket::remaining via -=	i32	4	3	src/Gruntz/MultiPlayer.cpp	1		0	11a3031608a4	pending	
-value:c:MultiPlayer.cpp@S@CMultiPlayer@F@ProcessPacket#I#*C#I#@remaining/via:-[1]	value	value ProcessPacket::remaining via -[1]	i32	1	1	src/Gruntz/MultiPlayer.cpp	1		0	dd9ed45facf4	pending	
-value:c:MultiPlayer.cpp@S@CMultiPlayer@F@RecordReceivedSequence#I#@sequence/via:+[1]	value	value RecordReceivedSequence::sequence via +[1]	i32	1	1	src/Gruntz/MultiPlayer.cpp	1		0	ad22812e5684	pending	
-value:c:MultiPlayer.cpp@S@CMultiPlayer@F@RemoveSequence#*I#I#@i	value	value RemoveSequence::i	i32	0	1	src/Gruntz/MultiPlayer.cpp	1		0	da66990f327e	auto:loop-counter	
+value:c:MultiPlayer.cpp@S@CMultiPlayer@F@ProcessPacket#I#*C#I#@isDrainPacket/via:!=[1]	value	value ProcessPacket::isDrainPacket via !=[1]	b32	0	1	src/Gruntz/MultiPlayer.cpp	1		0	bb144280a0e4	arithmetic	ticks, message numbers and lengths
+value:c:MultiPlayer.cpp@S@CMultiPlayer@F@ProcessPacket#I#*C#I#@record	value	value ProcessPacket::record	GruntRec *	0	1	src/Gruntz/MultiPlayer.cpp	1		0	9c411042df52	keep	0: reset or empty
+value:c:MultiPlayer.cpp@S@CMultiPlayer@F@ProcessPacket#I#*C#I#@remaining/via:-=/*[0]	value	value ProcessPacket::remaining via -=/*[0]	i32	3	1	src/Gruntz/MultiPlayer.cpp	1		0	bd88d65d47a8	auto:sizeof-arithmetic	
+value:c:MultiPlayer.cpp@S@CMultiPlayer@F@ProcessPacket#I#*C#I#@remaining/via:-[1]	value	value ProcessPacket::remaining via -[1]	i32	1	1	src/Gruntz/MultiPlayer.cpp	1		0	dd9ed45facf4	arithmetic	ticks, message numbers and lengths
+value:c:MultiPlayer.cpp@S@CMultiPlayer@F@RecordReceivedSequence#I#@sequence/via:+[1]	value	value RecordReceivedSequence::sequence via +[1]	i32	1	1	src/Gruntz/MultiPlayer.cpp	1		0	ad22812e5684	arithmetic	ticks, message numbers and lengths
+value:c:MultiPlayer.cpp@S@CMultiPlayer@F@RemoveAdvance#*I#I#@i	value	value RemoveAdvance::i	i32	0	1	src/Gruntz/MultiPlayer.cpp	1		0	2f14de7bcc1b	auto:loop-counter	
 call:c:@F@SendMessageA:argument:3	call	call SendMessageA(HWND, UINT, WPARAM, LPARAM):argument:3	WPARAM	0	3	src/Gruntz/MultiStartDlg.cpp	2		3	30a1c0d995a8	keep	WPARAM 0: EM_REPLACESEL without undo, EM_LINESCROLL without columns
 call:c:@S@CComboBox@F@SetCurSel#I#:argument:1/via:UNARY_OPERATOR	call	call CComboBox::SetCurSel(int):argument:1 via UNARY_OPERATOR	int	-1	1	src/Gruntz/MultiStartDlg.cpp	1		0	ea62cec17e2a	keep	-1 clears the selection, as CB_SETCURSEL documents
 call:c:@S@CConMgr@F@SelectItem#*$@S@HWND__#I#I#I#:argument:3	call	call CConMgr::SelectItem(HWND, i32, i32, i32):argument:3	i32	0	2	src/Gruntz/MultiStartDlg.cpp	1		0	8878fe2bd2d9	keep	renamed from call CLatencyList::SelectItem(HWND, i32, i32, i32):argument:3. 0 and 0 are the delays of the line "Automatic"
@@ -5612,48 +5429,47 @@ call:c:@S@CConMgr@F@SelectItem#*$@S@HWND__#I#I#I#:argument:4	call	call CConMgr::
 call:c:@S@CDialog@F@EndDialog#I#:argument:1	call	call CDialog::EndDialog(int):argument:1	int	0	1	src/Gruntz/MultiStartDlg.cpp	1		1	514738db033e	sdk:IDOK	IDOK when the dialog ends well; 0 is neither button: the session ended
 call:c:@S@CEdit@F@LimitText#I#:argument:1	call	call CEdit::LimitText(int):argument:1	int	9,100	3	src/Gruntz/MultiStartDlg.cpp	2		0	30f6786c035c	count/size	nine letters of a name, a hundred of a message
 call:c:@S@CGruntzMgr@F@GetPlayer#I#:argument:1	call	call CGruntzMgr::GetPlayer(i32):argument:1	i32	0,1,2,3	42	src/Gruntz/MultiStartDlg.cpp	5		0	c13769515ced	keep	the player slot
-call:c:@S@CMultiStartDlg@F@ChangeColor#I#I#:argument:1	call	call CMultiStartDlg::ChangeColor(i32, i32):argument:1	i32	0,1,2,3	4	src/Gruntz/MultiStartDlg.cpp	1		0	386e15572110	pending	
+call:c:@S@CMultiStartDlg@F@ChangeColor#I#I#:argument:1	call	call CMultiStartDlg::ChangeColor(i32, i32):argument:1	i32	0,1,2,3	4	src/Gruntz/MultiStartDlg.cpp	1		0	386e15572110	keep	the player slot
 call:c:@S@CMultiStartDlg@F@CommitReadySelection#I#:argument:1	call	call CMultiStartDlg::CommitReadySelection(i32):argument:1	i32	0,1,2,3	4	src/Gruntz/MultiStartDlg.cpp	1		0	5b789396ea60	keep	the player slot
-call:c:@S@CMultiStartDlg@F@GetColourButton#I#:argument:1	call	call CMultiStartDlg::GetColourButton(i32):argument:1	i32	0,1,2,3	4	src/Gruntz/MultiStartDlg.cpp	1		0	dd96d1dd0ead	pending	
-call:c:@S@CMultiStartDlg@F@HandleNameChange#I#:argument:1	call	call CMultiStartDlg::HandleNameChange(i32):argument:1	i32	0,1,2,3	4	src/Gruntz/MultiStartDlg.cpp	1		0	e6499309e8ba	pending	
-call:c:@S@CMultiStartDlg@F@HandleTypeSelchange#I#:argument:1	call	call CMultiStartDlg::HandleTypeSelchange(i32):argument:1	i32	0,1,2,3	4	src/Gruntz/MultiStartDlg.cpp	1		0	b4c89b9997b6	pending	
-call:c:@S@CMultiStartDlg@F@SetMaxGruntz#I#I#:argument:2/via:CONDITIONAL_OPERATOR	call	call CMultiStartDlg::SetMaxGruntz(i32, i32):argument:2 via CONDITIONAL_OPERATOR	i32	0	1	src/Gruntz/MultiStartDlg.cpp	1		0	60e167e5d602	pending	
+call:c:@S@CMultiStartDlg@F@GetColourButton#I#:argument:1	call	call CMultiStartDlg::GetColourButton(i32):argument:1	i32	0,1,2,3	4	src/Gruntz/MultiStartDlg.cpp	1		0	dd96d1dd0ead	keep	the player slot
+call:c:@S@CMultiStartDlg@F@HandleNameChange#I#:argument:1	call	call CMultiStartDlg::HandleNameChange(i32):argument:1	i32	0,1,2,3	4	src/Gruntz/MultiStartDlg.cpp	1		0	e6499309e8ba	keep	the player slot
+call:c:@S@CMultiStartDlg@F@HandleTypeSelchange#I#:argument:1	call	call CMultiStartDlg::HandleTypeSelchange(i32):argument:1	i32	0,1,2,3	4	src/Gruntz/MultiStartDlg.cpp	1		0	b4c89b9997b6	keep	the player slot
+call:c:@S@CMultiStartDlg@F@SetMaxGruntz#I#I#:argument:2/via:CONDITIONAL_OPERATOR	call	call CMultiStartDlg::SetMaxGruntz(i32, i32):argument:2 via CONDITIONAL_OPERATOR	i32	0	1	src/Gruntz/MultiStartDlg.cpp	1		0	60e167e5d602	keep	no gruntz in an inactive slot
 call:c:@S@CWnd@F@SetTimer#i#i#*Fv(#*$@S@HWND__#i#i#l)#:argument:2	call	call CWnd::SetTimer(UINT, UINT, void (*)(HWND, UINT, UINT, DWORD) __attribute__((stdcall))):argument:2	UINT	50	1	src/Gruntz/MultiStartDlg.cpp	1		0	5c806206e5c4	keep	the period of the update timer, 50 ms
-extent:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@AddChatMessage#*1C#@buffer	extent	extent AddChatMessage::buffer	char[128]	128	1	src/Gruntz/MultiStartDlg.cpp	1		0	5d9eab37a084	pending	
+extent:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@AddChatMessage#*1C#@buffer	extent	extent AddChatMessage::buffer	char[128]	128	1	src/Gruntz/MultiStartDlg.cpp	1		0	5d9eab37a084	count/size	a local or wire text buffer
 extent:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@DoDataExchange#*$@S@CDataExchange#@mapName	extent	extent DoDataExchange::mapName	char[256]	256	1	src/Gruntz/MultiStartDlg.cpp	1		0	99310db17a47	count/size	a local text buffer
 extent:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@DoDataExchange#*$@S@CDataExchange#@path	extent	extent DoDataExchange::path	char[256]	256	1	src/Gruntz/MultiStartDlg.cpp	1		0	f41bb7c203f4	count/size	a local text buffer
-extent:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnMultihelp#@message	extent	extent OnMultihelp::message	char[128]	128	1	src/Gruntz/MultiStartDlg.cpp	1		0	b8ea93485d93	pending	
-extent:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnUpdate#@latencyText	extent	extent OnUpdate::latencyText	char[32]	32	1	src/Gruntz/MultiStartDlg.cpp	1		0	e267f2ef8a45	pending	
+extent:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnMultihelp#@message	extent	extent OnMultihelp::message	char[128]	128	1	src/Gruntz/MultiStartDlg.cpp	1		0	b8ea93485d93	count/size	a local or wire text buffer
+extent:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnUpdate#@latencyText	extent	extent OnUpdate::latencyText	char[32]	32	1	src/Gruntz/MultiStartDlg.cpp	1		0	e267f2ef8a45	count/size	a local or wire text buffer
 index:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@AddChatMessage#*1C#@buffer	index	index AddChatMessage::buffer		0	1	src/Gruntz/MultiStartDlg.cpp	1		0	7505fd39e447	auto:index-zero	
 index:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@AddChatMessage#*1C#@message	index	index AddChatMessage::message		0	1	src/Gruntz/MultiStartDlg.cpp	1		0	19408b5f749a	auto:index-zero	
-nodest:MultiStartDlg.cpp:OnUpdate():comparison-or-bound	nodest	OnUpdate(): comparison-or-bound		3,49	2	src/Gruntz/MultiStartDlg.cpp	1		0	97fd1cebbbbf	pending	
+nodest:MultiStartDlg.cpp:OnUpdate():comparison-or-bound	nodest	OnUpdate(): comparison-or-bound		3,49	2	src/Gruntz/MultiStartDlg.cpp	1		0	97fd1cebbbbf	keep	every fourth and every fiftieth update
 operand(>):c:MultiStartDlg.cpp@S@CMultiStartDlg@F@AddChatMessage#*1C#@len	operand(>)	operand(>) AddChatMessage::len	i32	0	1	src/Gruntz/MultiStartDlg.cpp	1		0	8eec7e4b5b44	auto:sign-test	
-return:c:@S@CMultiStartDlg@F@GetLocalSlot#/via:UNARY_OPERATOR	return	return CMultiStartDlg::GetLocalSlot() via UNARY_OPERATOR	i32	-1	1	src/Gruntz/MultiStartDlg.cpp	1		0	796bd7dbccfc	pending	
-return:c:@S@CMultiStartDlg@F@GetMaxGruntz#I#/via:+[1]	return	return CMultiStartDlg::GetMaxGruntz(i32) via +[1]	i32	1	1	src/Gruntz/MultiStartDlg.cpp	1		0	40f579610434	pending	
-return:c:@S@CMultiStartDlg@F@GetMaxGruntz#I#/via:UNARY_OPERATOR	return	return CMultiStartDlg::GetMaxGruntz(i32) via UNARY_OPERATOR	i32	-1	1	src/Gruntz/MultiStartDlg.cpp	1		0	fe2b66112e67	pending	
-return:c:@S@CMultiStartDlg@F@GetType#I#/via:UNARY_OPERATOR	return	return CMultiStartDlg::GetType(i32) via UNARY_OPERATOR	i32	-1	1	src/Gruntz/MultiStartDlg.cpp	1		0	80d4e1827637	pending	
+return:c:@S@CMultiStartDlg@F@GetLocalSlot#/via:UNARY_OPERATOR	return	return CMultiStartDlg::GetLocalSlot() via UNARY_OPERATOR	i32	-1	1	src/Gruntz/MultiStartDlg.cpp	1		0	796bd7dbccfc	keep	-1: this machine has no player
+return:c:@S@CMultiStartDlg@F@GetMaxGruntz#I#/via:+[1]	return	return CMultiStartDlg::GetMaxGruntz(i32) via +[1]	i32	1	1	src/Gruntz/MultiStartDlg.cpp	1		0	40f579610434	arithmetic	selection index + 1 is the count
+return:c:@S@CMultiStartDlg@F@GetMaxGruntz#I#/via:UNARY_OPERATOR	return	return CMultiStartDlg::GetMaxGruntz(i32) via UNARY_OPERATOR	i32	-1	1	src/Gruntz/MultiStartDlg.cpp	1		0	fe2b66112e67	keep	-1: no control, as CB_ERR
+return:c:@S@CMultiStartDlg@F@GetType#I#/via:UNARY_OPERATOR	return	return CMultiStartDlg::GetType(i32) via UNARY_OPERATOR	i32	-1	1	src/Gruntz/MultiStartDlg.cpp	1		0	80d4e1827637	keep	-1: no control, as CB_ERR
 return:c:MultiStartDlg.cpp@F@MultiMapComboEditProc#*$@S@HWND__#i#i#L#	return	return MultiMapComboEditProc(HWND, UINT, WPARAM, LPARAM)	LRESULT	0	1	src/Gruntz/MultiStartDlg.cpp	1		0	c0901fc16365	keep	the message is not passed on
 value:c:@g_latencyDisplayTick	value	value g_latencyDisplayTick	i32	0	3	src/Gruntz/MultiStartDlg.cpp	1		0	5d77cf0a0919	keep	the tick counter starts over
 value:c:@g_netStatsTick	value	value g_netStatsTick	i32	0	4	src/Gruntz/MultiStartDlg.cpp	1		0	17b79a8a4bb7	keep	the tick counter starts over
 value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@AddChatMessage#*1C#@len	value	value AddChatMessage::len	i32	0	1	src/Gruntz/MultiStartDlg.cpp	1		0	202769b5f3e9	auto:zero-count-compare	
 value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@DoDataExchange#*$@S@CDataExchange#@i	value	value DoDataExchange::i	i32	0	3	src/Gruntz/MultiStartDlg.cpp	1		0	7e9e83b31ca5	auto:loop-counter	
-value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnColor1#@dlg	value	value OnColor1::dlg	CBattlezDlgColors	0	1	src/Gruntz/MultiStartDlg.cpp	1	NULL=0	1	b32c7d08479d	pending	
-value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnColor2#@dlg	value	value OnColor2::dlg	CBattlezDlgColors	1	1	src/Gruntz/MultiStartDlg.cpp	1		1	975b5c3b56ec	pending	
-value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnColor3#@dlg	value	value OnColor3::dlg	CBattlezDlgColors	2	1	src/Gruntz/MultiStartDlg.cpp	1		1	d86fdab81296	pending	
-value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnColor4#@dlg	value	value OnColor4::dlg	CBattlezDlgColors	3	1	src/Gruntz/MultiStartDlg.cpp	1		1	5da67dff32e2	pending	
+value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnColor1#@dlg	value	value OnColor1::dlg	CBattlezDlgColors	0	1	src/Gruntz/MultiStartDlg.cpp	1	NULL=0	1	b32c7d08479d	keep	the player slot
+value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnColor2#@dlg	value	value OnColor2::dlg	CBattlezDlgColors	1	1	src/Gruntz/MultiStartDlg.cpp	1		1	975b5c3b56ec	keep	the player slot
+value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnColor3#@dlg	value	value OnColor3::dlg	CBattlezDlgColors	2	1	src/Gruntz/MultiStartDlg.cpp	1		1	d86fdab81296	keep	the player slot
+value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnColor4#@dlg	value	value OnColor4::dlg	CBattlezDlgColors	3	1	src/Gruntz/MultiStartDlg.cpp	1		1	5da67dff32e2	keep	the player slot
 value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnDrawItem#I#*$@S@tagDRAWITEMSTRUCT#@color/via:CSTYLE_CAST_EXPR/|[0]/|[0]/CSTYLE_CAST_EXPR	value	value OnDrawItem::color via CSTYLE_CAST_EXPR/|[0]/|[0]/CSTYLE_CAST_EXPR	COLORREF	200	4	src/Gruntz/MultiStartDlg.cpp	1		0	ee992a25eb8c	keep	grey of a disabled color button, RGB(200, 200, 200)
 value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnDrawItem#I#*$@S@tagDRAWITEMSTRUCT#@color/via:CSTYLE_CAST_EXPR/|[0]/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	value	value OnDrawItem::color via CSTYLE_CAST_EXPR/|[0]/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	COLORREF	200	4	src/Gruntz/MultiStartDlg.cpp	1		0	bad45d27ee06	keep	grey of a disabled color button, RGB(200, 200, 200)
 value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnDrawItem#I#*$@S@tagDRAWITEMSTRUCT#@color/via:CSTYLE_CAST_EXPR/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	value	value OnDrawItem::color via CSTYLE_CAST_EXPR/|[1]/<<[0]/CSTYLE_CAST_EXPR/CSTYLE_CAST_EXPR	COLORREF	200	4	src/Gruntz/MultiStartDlg.cpp	1		0	7dd5419934f7	keep	grey of a disabled color button, RGB(200, 200, 200)
-value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnSelchangeMaxgruntz1#@combo	value	value OnSelchangeMaxgruntz1::combo	CComboBox *	0	1	src/Gruntz/MultiStartDlg.cpp	1		0	1ec437b63b17	pending	
-value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnSelchangeMaxgruntz2#@combo	value	value OnSelchangeMaxgruntz2::combo	CComboBox *	1	1	src/Gruntz/MultiStartDlg.cpp	1		0	b986ebe1d8ec	pending	
-value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnSelchangeMaxgruntz3#@combo	value	value OnSelchangeMaxgruntz3::combo	CComboBox *	2	1	src/Gruntz/MultiStartDlg.cpp	1		0	c032d86bf009	pending	
-value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnSelchangeMaxgruntz4#@combo	value	value OnSelchangeMaxgruntz4::combo	CComboBox *	3	1	src/Gruntz/MultiStartDlg.cpp	1		0	75cd9e0d1f27	pending	
-value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnSelchangeNetlist#@cmdDelay	value	value OnSelchangeNetlist::cmdDelay	i32	0	1	src/Gruntz/MultiStartDlg.cpp	1		0	7dd8d2bb6215	pending	
-value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnSelchangeNetlist#@resendDelay	value	value OnSelchangeNetlist::resendDelay	i32	0	1	src/Gruntz/MultiStartDlg.cpp	1		0	acbc8e567d50	pending	
+value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnSelchangeMaxgruntz1#@combo	value	value OnSelchangeMaxgruntz1::combo	CComboBox *	0	1	src/Gruntz/MultiStartDlg.cpp	1		0	1ec437b63b17	keep	the player slot
+value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnSelchangeMaxgruntz2#@combo	value	value OnSelchangeMaxgruntz2::combo	CComboBox *	1	1	src/Gruntz/MultiStartDlg.cpp	1		0	b986ebe1d8ec	keep	the player slot
+value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnSelchangeMaxgruntz3#@combo	value	value OnSelchangeMaxgruntz3::combo	CComboBox *	2	1	src/Gruntz/MultiStartDlg.cpp	1		0	c032d86bf009	keep	the player slot
+value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnSelchangeMaxgruntz4#@combo	value	value OnSelchangeMaxgruntz4::combo	CComboBox *	3	1	src/Gruntz/MultiStartDlg.cpp	1		0	75cd9e0d1f27	keep	the player slot
+value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnSelchangeNetlist#@cmdDelay	value	value OnSelchangeNetlist::cmdDelay	i32	0	1	src/Gruntz/MultiStartDlg.cpp	1		0	7dd8d2bb6215	keep	0 and 0 are the delays of the line "Automatic"
+value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnSelchangeNetlist#@resendDelay	value	value OnSelchangeNetlist::resendDelay	i32	0	1	src/Gruntz/MultiStartDlg.cpp	1		0	acbc8e567d50	named	MULTI_RESEND_MS
 value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnUpdate#@i	value	value OnUpdate::i	i32	0	1	src/Gruntz/MultiStartDlg.cpp	1		0	bb246f563b30	auto:loop-counter	
-value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@OnUpdate#@verificationResult	value	value OnUpdate::verificationResult	i32	0	1	src/Gruntz/MultiStartDlg.cpp	1		0	735952a2a63a	pending	
 value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@UpdateButtonColours#@i	value	value UpdateButtonColours::i	i32	0	1	src/Gruntz/MultiStartDlg.cpp	1		0	d94693a14847	auto:loop-counter	
-value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@UpdateButtonColours#@shade/via:%[1]	value	value UpdateButtonColours::shade via %[1]	i32	255	1	src/Gruntz/MultiStartDlg.cpp	1		0	25093f10393f	pending	
+value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@UpdateButtonColours#@shade/via:%[1]	value	value UpdateButtonColours::shade via %[1]	i32	255	1	src/Gruntz/MultiStartDlg.cpp	1		0	25093f10393f	arithmetic	a colour channel
 value:c:MultiStartDlg.cpp@S@CMultiStartDlg@F@UpdatePlayers#I#@slot	value	value UpdatePlayers::slot	i32	0	1	src/Gruntz/MultiStartDlg.cpp	1		0	b999abdec20d	auto:loop-counter	
 operand(<):c:NameRecord.cpp@S@CGameInfo@F@CopyBody#*C#@nameLength	operand(<)	operand(<) CopyBody::nameLength	i32	16	1	src/Gruntz/NameRecord.cpp	1		0	2f93c1fee201	pending	
 operand(<):c:NameRecord.cpp@S@CGameInfo@F@SetNames#*C#S0_#I#@locationLength	operand(<)	operand(<) SetNames::locationLength	i32	0	1	src/Gruntz/NameRecord.cpp	1		0	3247d32a12d4	auto:sign-test	
@@ -5939,7 +5755,9 @@ return:c:@S@CState@F@DrawScreenTextImage#*1C#	return	return CState::DrawScreenTe
 value:c:@S@CDisplayBuffers@F@CreateOverlay#I#I#	value	value CDisplayBuffers::CreateOverlay(i32, i32)	i32	0	1	src/Gruntz/Play.cpp	1		0	125afa5ea69f	named	tested as a boolean; the result should be b32
 value:c:@S@CDisplayBuffers@F@HasOverlay#	value	value CDisplayBuffers::HasOverlay()	i32	0	2	src/Gruntz/Play.cpp	1		0	96b488c4b6c8	pending	
 value:c:@S@CGruntzChatBox@F@HitTest#I#I#	value	value CGruntzChatBox::HitTest(i32, i32)	b32	0	1	src/Gruntz/Play.cpp	1		0	eca857e612b1	auto:proven-replacement	
+value:c:@S@CGruntzChatBox@F@Init#*$@S@CWap#*$@S@CChatMgr#	value	value CGruntzChatBox::Init(CWap *, CChatMgr *)	b32	0	1	src/Gruntz/Play.cpp	1		0	f50eeb9c420f	auto:proven-replacement	
 value:c:@S@CGruntzMgr@F@SetVideoResolution#I#I#I#	value	value CGruntzMgr::SetVideoResolution(i32, i32, b32)	i32	0	1	src/Gruntz/Play.cpp	1		0	7bd089e84b28	pending	
+value:c:@S@CGruntzStatusBar@F@Init#*$@S@CWap#	value	value CGruntzStatusBar::Init(CWap *)	i32	0	1	src/Gruntz/Play.cpp	1		0	5be09be07af9	named	a b32 result, tested with !
 value:c:@S@CImage@F@Resolve#*$@S@CRezItm#I#	value	value CImage::Resolve(CRezItm *, i32)	i32	0	1	src/Gruntz/Play.cpp	1		0	8dbea083fc38	pending	
 value:c:@S@CPlay@F@CameraBookmarkCount#	value	value CPlay::CameraBookmarkCount()	i32	0	2	src/Gruntz/Play.cpp	1		0	c6e3a6f584fa	auto:zero-count-compare	
 value:c:@S@CPlay@F@LoadCursorAnimation#*1C#I#I#I#I#	value	value CPlay::LoadCursorAnimation(const char *, i32, b32, i32, b32)	i32	0	36	src/Gruntz/Play.cpp	1		0	875c5d69dfe7	pending	
@@ -5967,6 +5785,7 @@ value:c:@S@CPlayerSlot@FI@m_warlordObjectId	value	value CPlayerSlot::m_warlordOb
 value:c:@S@CState@FI@m_cursorBufferIndex	value	value CState::m_cursorBufferIndex	i32	0	5	src/Gruntz/Play.cpp	2		0	1bf554e830d7	pending	
 value:c:@S@CState@FI@m_statusBarDragOffsetY	value	value CState::m_statusBarDragOffsetY	i32	0	1	src/Gruntz/Play.cpp	1		0	89188a3b3ced	pending	
 value:c:@S@CTimer@Ua@Sa@FI@m_startHi	value	value (anonymous struct at include/Gruntz/ClockInterval.h)::m_startHi	i32	0	1	src/Gruntz/Play.cpp	1		0	ebc9d64e218b	pending	
+value:c:@S@CTriggerMgr@F@Init#	value	value CTriggerMgr::Init()	i32	0	1	src/Gruntz/Play.cpp	1		0	0b5d9c6e15f1	named	a b32 result, tested with !
 value:c:@S@Coord@FI@m_x	value	value Coord::m_x	i32	0,16	5	src/Gruntz/Play.cpp	2	TILE_HALF_PX=16	2	143e5d4da686	pending	
 value:c:@S@Coord@FI@m_y	value	value Coord::m_y	i32	0,1,16	5	src/Gruntz/Play.cpp	2	TILE_HALF_PX=16	1	8ff6f9b9b550	pending	
 value:c:@S@tagRECT@FI@bottom/via:+[1]/-[0]	value	value tagRECT::bottom via +[1]/-[0]	LONG	96	1	src/Gruntz/Play.cpp	1		0	1f532c9231d4	pending	
@@ -6195,7 +6014,7 @@ value:c:@g_sfVer/via:CXX_STATIC_CAST_EXPR/UNARY_OPERATOR	value	value g_sfVer via
 value:c:@g_staticSampleBytes	value	value g_staticSampleBytes	DWORD	0	1	src/Gruntz/SFSelectDevice.cpp	1		0	4d9582628ec3	pending	
 value:c:SFSelectDevice.cpp@F@SFManager_SelectBestDevice#@r/via:CXX_STATIC_CAST_EXPR/+[0]/>>[1]	value	value SFManager_SelectBestDevice::r via CXX_STATIC_CAST_EXPR/+[0]/>>[1]	u8	19	1	src/Gruntz/SFSelectDevice.cpp	1		0	be966f856bf5	pending	
 value:c:SFSelectDevice.cpp@F@SFManager_SelectBestDevice#@r/via:CXX_STATIC_CAST_EXPR/+[1]	value	value SFManager_SelectBestDevice::r via CXX_STATIC_CAST_EXPR/+[1]	u8	64	1	src/Gruntz/SFSelectDevice.cpp	1		0	292dab6ad637	pending	
-call:c:@F@EndDialog:argument:2	call	call EndDialog(HWND, int):argument:2	int	0,1	41	src/Gruntz/SaveGameDialogs.cpp	9		6	93605e6f71d6	keep	the dialog's int result, tested as a boolean by RunModalDialog's callers
+call:c:@F@EndDialog:argument:2	call	call EndDialog(HWND, int):argument:2	int	0,1	42	src/Gruntz/SaveGameDialogs.cpp	9		6	93605e6f71d6	keep	the dialog's int result, tested as a boolean by RunModalDialog's callers
 call:c:@F@sprintf:argument:3/via:+[1]	call	call sprintf(char *, const char *, ...):argument:3 via +[1]		1	1	src/Gruntz/SaveGameDialogs.cpp	1		0	fc60439682a2	arithmetic	slots count from 1 on screen
 call:c:@F@strcat:argument:2/via:+[1]	call	call strcat(char *, const char *):argument:2 via +[1]	char *	1	1	src/Gruntz/SaveGameDialogs.cpp	1		0	a48b08e0c9d4	auto:pointer-arithmetic	
 call:c:@F@wsprintfA:argument:3/via:CONDITIONAL_OPERATOR/+[0]/%[0]/-[1]	call	call wsprintfA(LPSTR, LPCSTR, ...):argument:3 via CONDITIONAL_OPERATOR/+[0]/%[0]/-[1]		1	1	src/Gruntz/SaveGameDialogs.cpp	1		0	f51b70187a76	arithmetic	level 1-based to stage
@@ -6667,7 +6486,7 @@ value:c:Utils.cpp@F@TimeToString#l#@nSeconds/via:/[1]	value	value TimeToString::
 call:c:@F@CheckDlgButton:argument:2	call	call CheckDlgButton(HWND, int, UINT):argument:2	int	1109,1133,1135,1137,1141,1237	6	src/Gruntz/VideoConfig.cpp	2	IDC_DISABLE_AUDIO=1133;IDC_DISABLE_MUSIC=1135	5	b460329c9285	pending	
 call:c:@F@ConfigureDialogScrollBar#*$@S@HWND__#I#I#I#:argument:2	call	call ConfigureDialogScrollBar(HWND, i32, i32, i32):argument:2	i32	1136,1138,1142,1144	4	src/Gruntz/VideoConfig.cpp	1		0	122f22a6a0a6	pending	
 call:c:@F@ConfigureDialogScrollBar#*$@S@HWND__#I#I#I#:argument:4	call	call ConfigureDialogScrollBar(HWND, i32, i32, i32):argument:4	i32	80,100	4	src/Gruntz/VideoConfig.cpp	1		0	fc740d312efe	pending	
-call:c:@F@GetDlgItem:argument:2	call	call GetDlgItem(HWND, int):argument:2	int	1020,1109,1133,1136,1137,1138,1141,1142,1144,1324	18	src/Gruntz/VideoConfig.cpp	2	IDC_CUSTOM_WORLD_LIST=1020	6	42c8e898a3bc	pending	
+call:c:@F@GetDlgItem:argument:2	call	call GetDlgItem(HWND, int):argument:2	int	1109,1133,1136,1137,1138,1141,1142,1144,1324	15	src/Gruntz/VideoConfig.cpp	1		7	3cb818bb2428	pending	
 call:c:@F@IsDlgButtonChecked:argument:2	call	call IsDlgButtonChecked(HWND, int):argument:2	int	1040,1109,1133,1135,1137,1141,1237	11	src/Gruntz/VideoConfig.cpp	3		0	5ab219c3e509	pending	
 call:c:@F@LoadVideoResolutionConfig#*$@S@HWND__#I#$@E@Resolution#:argument:2	call	call LoadVideoResolutionConfig(HWND, i32, Resolution):argument:2	i32	1324	1	src/Gruntz/VideoConfig.cpp	1		0	664d3ebf53f6	pending	
 extent:c:VideoConfig.cpp@F@LoadVideoResolutionConfig#*$@S@HWND__#I#$@E@Resolution#@szCaption	extent	extent LoadVideoResolutionConfig::szCaption	char[64]	64	1	src/Gruntz/VideoConfig.cpp	1		0	d31e52b7e353	pending	
@@ -7099,22 +6918,22 @@ operand(<):c:NetMgr.cpp@S@CNetMgr@F@ReadProviderSelection#*$@S@HWND__#@selection
 operand(<):c:NetMgr.cpp@S@CNetMgr@F@ReadSessionSelection#*$@S@HWND__#@selection	operand(<)	operand(<) ReadSessionSelection::selection	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	91cec3557c62	auto:sign-test	
 return:c:@S@CNetMgr@F@EnumServiceProviders#I#	return	return CNetMgr::EnumServiceProviders(b32)	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	eeaa3cb2b66d	pending	
 return:c:@S@CNetMgr@F@EnumerateAllPlayers#	return	return CNetMgr::EnumerateAllPlayers()	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	3f91804d2d24	pending	
-return:c:@S@CNetMgr@F@EnumerateSessionPlayers#*$@S@CNetSessionListNode#l#	return	return CNetMgr::EnumerateSessionPlayers(CNetSessionListNode *, DWORD)	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	275e48adea1f	pending	
+return:c:@S@CNetMgr@F@EnumerateSessionPlayers#*$@S@CSession#l#	return	return CNetMgr::EnumerateSessionPlayers(CSession *, DWORD)	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	723ec9889ec6	pending	
 return:c:@S@CNetMgr@F@EnumerateSessions#l#l#	return	return CNetMgr::EnumerateSessions(DWORD, DWORD)	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	f38b9056cf5a	pending	
 return:c:@S@CNetMgr@F@GetCaps#*$@SA@DPCAPS#l#	return	return CNetMgr::GetCaps(LPDPCAPS, DWORD)	i32	0,1	3	src/NetMgr/NetMgr.cpp	1		0	22fb1f7bc627	pending	
 return:c:@S@CNetMgr@F@GetConnectionLatency#l#/via:CONDITIONAL_OPERATOR	return	return CNetMgr::GetConnectionLatency(DWORD) via CONDITIONAL_OPERATOR	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	a02838a442d3	pending	
 return:c:@S@CNetMgr@F@GetMaxPlayers#/via:CONDITIONAL_OPERATOR	return	return CNetMgr::GetMaxPlayers() via CONDITIONAL_OPERATOR	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	ea5511ba0c6d	pending	
-return:c:@S@CNetMgr@F@GetPlayerCaps#*$@S@CNetPlayerNode#*$@SA@DPCAPS#l#	return	return CNetMgr::GetPlayerCaps(CNetPlayerNode *, LPDPCAPS, DWORD)	i32	0,1	5	src/NetMgr/NetMgr.cpp	1		0	0685f7d750fe	pending	
+return:c:@S@CNetMgr@F@GetPlayerCaps#*$@S@CPlayer#*$@SA@DPCAPS#l#	return	return CNetMgr::GetPlayerCaps(CPlayer *, LPDPCAPS, DWORD)	i32	0,1	5	src/NetMgr/NetMgr.cpp	1		0	bfcb52129ffe	pending	
 return:c:@S@CNetMgr@F@Initialize#*v#$@S@_GUID#	return	return CNetMgr::Initialize(void *, GUID)	i32	0,1	3	src/NetMgr/NetMgr.cpp	1		0	b644a18be276	pending	
 return:c:@S@CNetMgr@F@InitializeFromProvider#*$@S@CNetProviderNode#$@S@_GUID#	return	return CNetMgr::InitializeFromProvider(CNetProviderNode *, GUID)	i32	0,1	4	src/NetMgr/NetMgr.cpp	1		0	80e1def8196f	pending	
 return:c:@S@CNetMgr@F@ReadProviderSelection#*$@S@HWND__#	return	return CNetMgr::ReadProviderSelection(HWND)	i32	0	6	src/NetMgr/NetMgr.cpp	1		0	717c0c6f3b83	pending	
 return:c:@S@CNetMgr@F@ReadSessionSelection#*$@S@HWND__#	return	return CNetMgr::ReadSessionSelection(HWND)	i32	0	6	src/NetMgr/NetMgr.cpp	1		0	38873c539a2c	pending	
-return:c:@S@CNetMgr@F@RemovePlayer#*$@S@CNetPlayerNode#	return	return CNetMgr::RemovePlayer(CNetPlayerNode *)	i32	0,1	2	src/NetMgr/NetMgr.cpp	1		0	e7fb3fde58b7	pending	
+return:c:@S@CNetMgr@F@RemovePlayer#*$@S@CPlayer#	return	return CNetMgr::RemovePlayer(CPlayer *)	i32	0,1	2	src/NetMgr/NetMgr.cpp	1		0	eda2796f1403	pending	
 return:c:@S@CNetMgr@F@RemovePlayerById#l#	return	return CNetMgr::RemovePlayerById(DPID)	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	d15cebb0a196	pending	
-return:c:@S@CNetMgr@F@RemoveSessionListing#*$@S@CNetSessionListNode#	return	return CNetMgr::RemoveSessionListing(CNetSessionListNode *)	i32	0,1	2	src/NetMgr/NetMgr.cpp	1		0	4c59cbf71823	pending	
-return:c:NetMgr.cpp@F@PlayerIdOf#*$@S@CNetPlayerNode#/via:CONDITIONAL_OPERATOR	return	return PlayerIdOf(CNetPlayerNode *) via CONDITIONAL_OPERATOR	DPID	0	1	src/NetMgr/NetMgr.cpp	1		0	285ba4d3daa0	pending	
-value:c:@S@CNetPlayerNode@F@Initialize#l#*1C#S0_#l#	value	value CNetPlayerNode::Initialize(DPID, const char *, const char *, DWORD)	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	a4e08c8a0658	pending	
-value:c:@S@CNetSessionListNode@F@Initialize#*1$@SA@DPSESSIONDESC2#	value	value CNetSessionListNode::Initialize(LPCDPSESSIONDESC2)	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	5d7fa7a92b29	pending	
+return:c:@S@CNetMgr@F@RemoveSessionListing#*$@S@CSession#	return	return CNetMgr::RemoveSessionListing(CSession *)	i32	0,1	2	src/NetMgr/NetMgr.cpp	1		0	aade08b49e49	pending	
+return:c:NetMgr.cpp@F@PlayerIdOf#*$@S@CPlayer#/via:CONDITIONAL_OPERATOR	return	return PlayerIdOf(CPlayer *) via CONDITIONAL_OPERATOR	DPID	0	1	src/NetMgr/NetMgr.cpp	1		0	2b4f630c3d5f	pending	
+value:c:@S@CPlayer@F@Initialize#l#*1C#S0_#l#	value	value CPlayer::Initialize(DPID, const char *, const char *, DWORD)	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	2666de79bcd7	pending	
+value:c:@S@CSession@F@Initialize#*1$@SA@DPSESSIONDESC2#	value	value CSession::Initialize(LPCDPSESSIONDESC2)	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	a701418bf913	pending	
 value:c:NetMgr.cpp@F@NetEnumProviderCallback#*$@S@_GUID#*C#l#l#*v#@hr	value	value NetEnumProviderCallback::hr	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	c0162762d04b	pending	
 value:c:NetMgr.cpp@S@CNetMgr@F@AddPlayer#l#*1C#S0_#l#@hr	value	value AddPlayer::hr	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	f39478455082	pending	
 value:c:NetMgr.cpp@S@CNetMgr@F@CreatePlayer#*1C#S0_#*v#@hr	value	value CreatePlayer::hr	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	83355b22f4d0	pending	
@@ -7122,22 +6941,22 @@ value:c:NetMgr.cpp@S@CNetMgr@F@CreateSession#I#*C#I#*1C#@descriptionSize	value	v
 value:c:NetMgr.cpp@S@CNetMgr@F@CreateSession#I#*C#I#*1C#@hr	value	value CreateSession::hr	i32	0	2	src/NetMgr/NetMgr.cpp	1		0	660b11cca76c	pending	
 value:c:NetMgr.cpp@S@CNetMgr@F@EnumServiceProviders#I#@hr	value	value EnumServiceProviders::hr	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	f2624b8de17c	pending	
 value:c:NetMgr.cpp@S@CNetMgr@F@EnumerateAllPlayers#@hr	value	value EnumerateAllPlayers::hr	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	5974940ae756	pending	
-value:c:NetMgr.cpp@S@CNetMgr@F@EnumerateSessionPlayers#*$@S@CNetSessionListNode#l#@hr	value	value EnumerateSessionPlayers::hr	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	f344bf3217b5	pending	
+value:c:NetMgr.cpp@S@CNetMgr@F@EnumerateSessionPlayers#*$@S@CSession#l#@hr	value	value EnumerateSessionPlayers::hr	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	242de940354b	pending	
 value:c:NetMgr.cpp@S@CNetMgr@F@GetMaxPlayers#@ok	value	value GetMaxPlayers::ok	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	f95c976b02dc	pending	
 value:c:NetMgr.cpp@S@CNetMgr@F@GetPlayerNodeData#l#@dataSize	value	value GetPlayerNodeData::dataSize	DWORD	4	1	src/NetMgr/NetMgr.cpp	1		0	bd092129f807	pending	
 value:c:NetMgr.cpp@S@CNetMgr@F@Initialize#*v#$@S@_GUID#@hr	value	value Initialize::hr	i32	0	2	src/NetMgr/NetMgr.cpp	1		0	f87bccc6a5d2	pending	
 value:c:NetMgr.cpp@S@CNetMgr@F@InitializeFromProvider#*$@S@CNetProviderNode#$@S@_GUID#@hr	value	value InitializeFromProvider::hr	i32	0	2	src/NetMgr/NetMgr.cpp	1		0	8008889a72c0	pending	
-value:c:NetMgr.cpp@S@CNetMgr@F@JoinSessionAndCreatePlayer#*$@S@CNetSessionListNode#*1C#S2_#*v#@hr	value	value JoinSessionAndCreatePlayer::hr	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	e159af13858c	pending	
+value:c:NetMgr.cpp@S@CNetMgr@F@JoinSessionAndCreatePlayer#*$@S@CSession#*1C#S2_#*v#@hr	value	value JoinSessionAndCreatePlayer::hr	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	5d65f68bb84e	pending	
 value:c:NetMgr.cpp@S@CNetMgr@F@ReadProviderSelection#*$@S@HWND__#@itemData	value	value ReadProviderSelection::itemData	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	b46b7d0806cc	pending	
 value:c:NetMgr.cpp@S@CNetMgr@F@ReadSessionSelection#*$@S@HWND__#@itemData	value	value ReadSessionSelection::itemData	i32	0	1	src/NetMgr/NetMgr.cpp	1		0	56057d731ea2	pending	
-return:c:@S@CNetPlayerNode@F@Initialize#l#*1C#S0_#l#	return	return CNetPlayerNode::Initialize(DPID, const char *, const char *, DWORD)	i32	1	1	src/NetMgr/NetMgrNodes.cpp	1		0	a890304f8f9e	pending	
 return:c:@S@CNetProviderNode@F@IsIpxProvider#	return	return CNetProviderNode::IsIpxProvider()	i32	0	1	src/NetMgr/NetMgrNodes.cpp	1		0	d49274be1f98	pending	
 return:c:@S@CNetProviderNode@F@IsModemProvider#	return	return CNetProviderNode::IsModemProvider()	i32	0	1	src/NetMgr/NetMgrNodes.cpp	1		0	de76de71848c	pending	
 return:c:@S@CNetProviderNode@F@IsSerialProvider#	return	return CNetProviderNode::IsSerialProvider()	i32	0	1	src/NetMgr/NetMgrNodes.cpp	1		0	868664cb9214	pending	
 return:c:@S@CNetProviderNode@F@IsTcpIpProvider#	return	return CNetProviderNode::IsTcpIpProvider()	i32	0	1	src/NetMgr/NetMgrNodes.cpp	1		0	88e19d24e499	pending	
 return:c:@S@CNetProviderNode@F@MatchesUnclassifiedProvider#	return	return CNetProviderNode::MatchesUnclassifiedProvider()	i32	0	1	src/NetMgr/NetMgrNodes.cpp	1		0	81e4d474495b	pending	
-return:c:@S@CNetSessionListNode@F@Initialize#*1$@SA@DPSESSIONDESC2#	return	return CNetSessionListNode::Initialize(LPCDPSESSIONDESC2)	i32	0,1	2	src/NetMgr/NetMgrNodes.cpp	1		0	b838e1b41882	pending	
-value:c:@S@CNetPlayerNode@FI@m_reserved1c	value	value CNetPlayerNode::m_reserved1c	i32	0	1	src/NetMgr/NetMgrNodes.cpp	1		0	1cd9c81c5686	pending	
+return:c:@S@CPlayer@F@Initialize#l#*1C#S0_#l#	return	return CPlayer::Initialize(DPID, const char *, const char *, DWORD)	i32	1	1	src/NetMgr/NetMgrNodes.cpp	1		0	1e60daac0064	pending	
+return:c:@S@CSession@F@Initialize#*1$@SA@DPSESSIONDESC2#	return	return CSession::Initialize(LPCDPSESSIONDESC2)	i32	0,1	2	src/NetMgr/NetMgrNodes.cpp	1		0	e0f3a1652a45	pending	
+value:c:@S@CPlayer@FI@m_reserved1c	value	value CPlayer::m_reserved1c	i32	0	1	src/NetMgr/NetMgrNodes.cpp	1		0	c3cdb0fc6051	pending	
 value:c:@SA@DPSESSIONDESC2@FI@dwSize	value	value DPSESSIONDESC2::dwSize	DWORD	0	1	src/NetMgr/NetMgrNodes.cpp	1		0	572de5918f6e	pending	
 value:c:@SA@DPSESSIONDESC2@Ua@FI@lpszPasswordA/via:+[1]	value	value (anonymous union at build/clangd/inc-lower/dx/dplay.h)::lpszPasswordA via +[1]	LPSTR	8	1	src/NetMgr/NetMgrNodes.cpp	1		0	7da936321c81	pending	
 value:c:@SA@DPSESSIONDESC2@Ua@FI@lpszSessionNameA/via:+[1]	value	value (anonymous union at build/clangd/inc-lower/dx/dplay.h)::lpszSessionNameA via +[1]	LPSTR	8	1	src/NetMgr/NetMgrNodes.cpp	1		0	cccc7c958f7b	pending	
