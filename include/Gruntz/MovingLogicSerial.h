@@ -7,6 +7,8 @@
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>
 
+extern const double g_movingLogicEpsilon;
+
 class ostream;
 class istream;
 

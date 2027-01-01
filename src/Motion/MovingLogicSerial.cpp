@@ -10,6 +10,8 @@ DATA(0x001f04b0)
 const double g_movingLogicMin = -2147483647.0;
 DATA(0x001f04b8)
 const double g_movingLogicMax = 2147483646.0;
+DATA(0x001f04c0)
+const double g_movingLogicEpsilon = 0.1;
 
 RVA(0x0016cdd0, 0x22f)
 ostream& WriteCurve(ostream& accum, const CMotionMgr& c) {

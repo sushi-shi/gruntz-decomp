@@ -1,6 +1,7 @@
 #ifndef GRUNTZ_GRUNTZ_MAINMENUBUILDER_H
 #define GRUNTZ_GRUNTZ_MAINMENUBUILDER_H
 
+#include <Gruntz/GruntDirStatics.h>
 #include <Ints.h>
 
 class CMenuTree;

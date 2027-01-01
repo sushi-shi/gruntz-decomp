@@ -111,7 +111,7 @@ static const i32 s_noNetworkPlayer = -2;
 static const i32 s_defaultMaxGruntz = 15;
 
 DATA(0x00212f78)
-char* g_colorNames[] =
+char* g_colorNames[TINT_COUNT] =
     {"Color 0", "Color 1", "Color 2", "Color 3", "Color 4", "Color 5", "Color 6", "Color 7"};
 DATA(0x00212fc0)
 char* g_difficultyNames[] = {"Easy", "Normal", "Hard"};
