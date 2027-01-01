@@ -1,7 +1,7 @@
 rva	unit	function	lost_max	cur	cause
 0x144ee0	fileimage	?DecodePcx@CDDSurface@@QAEHPAVCDirectDrawMgr@@PAXI@Z	100.0000	99.8775	same score as before the edit (an unedited dip on main); the order of the two movsx pairs of width and height, which CreateFromPcxData with the same statements has right
 0x154270	cimage	?BlitShadeMirrorInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	100.0000	99.8571	renames in front of it and of it (BlitShadeNorm, m_owned) and true/true for 1/1; its statements are those of BlitShade, which rises from 97.13 to 100 with the same renames
-0x154750	cimage	?BlitShadeInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	99.9809	99.8851	the same renames; same statements as before
+0x154750	cimage	?BlitShadeInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	99.9809	99.8899	the same renames; same statements as before
 0x145e30	imagepolyclip	?PolyIsConvexCW@@YAHPAUClipVtx@@H@Z	98.1982	93.3153	renames and file statics in front of it: the unchanged text scores 93.05 there. Its locals, declared in reverse order to steer the x87 schedule, are plain initialised locals now (93.32 before and after the renames)
 0x17a460	font	?DrawWrapped@FontRenderer@@QAEXVCString@@PAVCDDSurface@@VCRect@@HHH@Z	100.0000	99.4530	same score as before the edit (an unedited dip on main); only its booleans were respelled
 0x1538c0	cimage	?BlitMirrorInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	100.0000	99.9146	the renames in front of it; its own text changed only in the macro's rectangle type (RECT either way). It was an unedited dip at 99.85 on main
