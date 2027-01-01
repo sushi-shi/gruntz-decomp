@@ -106,6 +106,28 @@ workers own other units and may be editing them right now.
   differs between builds only by the count: a source that gives another
   build's version is right. Such a function can turn only thousands of names
   further on, so a scan of a few hundred counts does not clear it.
+- **Two arms that end alike are written twice.** cl merges equal tails after
+  it has chosen the registers, so each arm counts; written once, the order of
+  everything in front changes. `break` to a shared `return` against a `return`
+  in each arm decides whether arms of different cases merge.
+- **A value that survives calls with no call in its range** means a case
+  without `break`: the fall-through keeps it alive.
+- **Early returns against nesting** decide whether a constant gets a register.
+- **A getter mixed with the member** ends the common use of the two reads; a
+  getter in a test stops a store from being lifted out of both branches.
+- **`x = a; if (a == M) x = b;` is not `x = a == M ? b : a`.**
+- **The pool tells literals from named constants:** literals lie in the order
+  of their first use behind the named ones.
+- **Register priorities can be computed** from `register-trace --blocks`: a
+  statement counts 1 (times 4 in a loop), an assignment or a use 2, a block the
+  value only passes through -1. The distance between two values says how many
+  references or statements are missing.
+- **The order of scratch-register requests gives the source's statement
+  order**, even where the scheduler moved the stores.
+- **Operand order** of `+ * | &` comes from a sort key (depth, leaves, a hash
+  of the leaves). With a name in the key the count decides; with only
+  temporaries in it no count helps, and an expression or local earlier in the
+  function is missing or surplus (`docs/todos/cleanup-proposals/d3.md`).
 - **Exception tables are not scored.** A function at 100 can still have wrong
   ones; `gruntz link --matched` shows them.
 
