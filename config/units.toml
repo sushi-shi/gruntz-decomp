@@ -491,11 +491,6 @@ unit = "savegamedialogs"
 source = "src/Gruntz/SaveGameDialogs.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
-[[unit]]
-unit = "gruntzmgrtick"
-source = "src/Gruntz/GruntzMgrTick.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
 
 [[unit]]
 unit = "rezfile"
@@ -609,12 +604,6 @@ pch = "gruntz"
 [[unit]]
 unit = "gruntbehavior"
 source = "src/Gruntz/GruntBehavior.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
-
-[[unit]]
-unit = "gruntzmgrcmd"
-source = "src/Gruntz/GruntzMgrCmd.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 

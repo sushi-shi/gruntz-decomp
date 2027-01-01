@@ -7,8 +7,11 @@
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>
 
+class CGruntzMgr;
 class CWap;
 class CArchiver;
+
+i32 RestoreGameFromFile(CGruntzMgr* mgr, char* path);
 
 i32 __cdecl GameSerializationCallback(
     CWap* ctx,

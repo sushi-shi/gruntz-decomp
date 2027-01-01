@@ -9,6 +9,15 @@
 class CGruntzMgr;
 class CRegMgr;
 
+void SaveFrontBufferShot(
+    CRegMgr* settings,
+    CGruntzMgr* mgr,
+    i32 width,
+    i32 height,
+    char* name,
+    b32 append
+);
+
 b32 SaveFrontBufferShotImpl(
     CRegMgr* settings,
     CGruntzMgr* mgr,
