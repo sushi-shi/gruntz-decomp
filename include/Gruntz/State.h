@@ -125,6 +125,7 @@ public:
         return true;
     }
 
+    b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
     b32 Save(CArchiver* ar);
     b32 Load(CArchiver* ar);
 

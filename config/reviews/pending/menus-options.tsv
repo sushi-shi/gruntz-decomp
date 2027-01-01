@@ -612,7 +612,7 @@ names	method:CMultiStartDlg::UpdateButtonColours	proven	jump table: the name fit
 names	method:CMultiStartDlg::UpdateMapControls	keep	fits the jump table as it stands, like 59 of the class's 62 members
 names	method:CMultiStartDlg::UpdateNetControls	keep	fits the jump table as it stands, like 59 of the class's 62 members
 names	method:CMultiStartDlg::UpdatePlayers	proven	jump table: the name fits its slot here and in CBattlezDlg
-names	method:CPlay::SerializeHeader	rename:CState::Archive	cross-file (Play.h, Play.cpp): proven, the function every class has, int Archive(CArchiver*, int, unsigned int, long); fits its slot, and it stands in the object of State.cpp. Compiled with these types and a call CState::Archive(...) in CPlay::Archive it is 100 (99.52 now)
+names	method:CPlay::SerializeHeader	rename:CState::Archive	done: proven, the function every class has, int Archive(CArchiver*, int, unsigned int, long); fits its slot, stands in the object of State.cpp, and is exact with these types (99.52 before)
 names	method:CPlayerSlot::ClearRoundState	keep	ours: says what it does; none of 2,800 names fits with a reason (DeactivateCompCon fits Deactivate's slot, a lead)
 names	method:CPlayerSlot::Deactivate	keep	ours: says what it does; none of 2,800 names fits with a reason (DeactivateCompCon fits Deactivate's slot, a lead)
 names	method:CPlayerSlot::GetBattlezAiController	keep	ours: an inline accessor, no address in retail

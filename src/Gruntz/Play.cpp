@@ -5666,12 +5666,7 @@ b32 CPlay::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (ar == NULL) {
         return false;
     }
-    if (!SerializeHeader(
-            ar,
-            static_cast<SerialMode>(mode),
-            static_cast<LogicTypeId>(typeId),
-            payload
-        )) {
+    if (!CState::Archive(ar, mode, typeId, payload)) {
         return false;
     }
     switch (mode) {

@@ -582,7 +582,7 @@ void CState::ShadeBackBuffer(i32 brightnessPercent) {
 }
 
 RVA(0x000fafa0, 0x3b)
-b32 CPlay::SerializeHeader(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload) {
+b32 CState::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (ar == NULL) {
         return false;
     }
