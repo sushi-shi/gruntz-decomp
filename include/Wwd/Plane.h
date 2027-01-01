@@ -97,6 +97,10 @@ public:
         m_tileHandles[index] = tileHandle;
     }
     void UpdatePlaneViewRect();
+    void SetScrollScalePercent(float xPercent, float yPercent) {
+        m_scrollScaleX = xPercent * 0.01f;
+        m_scrollScaleY = yPercent * 0.01f;
+    }
     void SetScrollPosition(i32 x, i32 y) {
         if (!HAS(static_cast<WwdPlaneFlags>(m_flags), WWD_PLANE_FLAG_MAIN_PLANE)) {
             m_scrollCenterX = static_cast<float>(x) * m_scrollScaleX;

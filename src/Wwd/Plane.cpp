@@ -51,7 +51,6 @@ CPlane::CPlane(CWap* owner, i32 id, i32 flags) : CWapObj(owner, id, flags, CWapO
     m_fillFx.dwSize = sizeof(DDBLTFX);
 }
 
-// @early-stop
 RVA(0x00161640, 0x3a2)
 b32 CPlane::Read(const WwdPlaneHeader* pd, const char* blockBase, LevelCoordRect* bounds) {
     if (pd->m_headerSize != WWD_PLANE_HEADER_SIZE) {
@@ -106,8 +105,10 @@ b32 CPlane::Read(const WwdPlaneHeader* pd, const char* blockBase, LevelCoordRect
 
     SetViewportRect(bounds);
 
-    m_scrollScaleX = static_cast<float>(m_movementXPercent) * 0.01f;
-    m_scrollScaleY = static_cast<float>(m_movementYPercent) * 0.01f;
+    SetScrollScalePercent(
+        static_cast<float>(m_movementXPercent),
+        static_cast<float>(m_movementYPercent)
+    );
 
     m_tileHandles = new unsigned long[m_tileRows * m_tileColumns];
     // Byte-forced view of packed WWD storage.
@@ -133,7 +134,6 @@ b32 CPlane::Read(const WwdPlaneHeader* pd, const char* blockBase, LevelCoordRect
     return true;
 }
 
-// @early-stop
 RVA(0x001619f0, 0x1f7)
 b32 CPlane::InitGeometry(
     i32 tileColumns,
@@ -175,8 +175,10 @@ b32 CPlane::InitGeometry(
         strcpy(m_planeName, planeName);
     }
     SetViewportRect(viewportRect);
-    m_scrollScaleX = static_cast<float>(m_movementXPercent) * 0.01f;
-    m_scrollScaleY = static_cast<float>(m_movementYPercent) * 0.01f;
+    SetScrollScalePercent(
+        static_cast<float>(m_movementXPercent),
+        static_cast<float>(m_movementYPercent)
+    );
     m_tileHandles = new unsigned long[m_tileColumns * m_tileRows];
     m_tileRowOffsets = new i32[m_tileRows];
     for (i32 i = 0; i < m_tileRows; i++) {
