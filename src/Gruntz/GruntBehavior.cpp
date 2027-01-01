@@ -1676,45 +1676,38 @@ i32 CGrunt::Bump() {
     return 1;
 }
 
-// @early-stop
 RVA(0x00062b70, 0x205)
 b32 CGrunt::SegmentCrossesRect(RECT* rect, POINT* start, POINT* end) {
-    i32 startY = start->y;
-    i32 endY = end->y;
 
-    i32 top = rect->top;
-    if ((startY < top) != (endY < top)) {
-        float t = static_cast<float>(top - startY) / static_cast<float>(endY - startY);
+    if ((start->y < rect->top) != (end->y < rect->top)) {
+        float t = static_cast<float>(rect->top - start->y) / static_cast<float>(end->y - start->y);
         float crossX = static_cast<float>(start->x) + t * static_cast<float>(end->x - start->x);
         if (crossX >= static_cast<float>(rect->left) && crossX <= static_cast<float>(rect->right)) {
             return true;
         }
     }
 
-    i32 bottom = rect->bottom;
-    if ((startY < bottom) != (endY < bottom)) {
-        float t = static_cast<float>(bottom - startY) / static_cast<float>(endY - startY);
+    if ((start->y < rect->bottom) != (end->y < rect->bottom)) {
+        float t =
+            static_cast<float>(rect->bottom - start->y) / static_cast<float>(end->y - start->y);
         float crossX = static_cast<float>(start->x) + t * static_cast<float>(end->x - start->x);
         if (crossX >= static_cast<float>(rect->left) && crossX <= static_cast<float>(rect->right)) {
             return true;
         }
     }
 
-    i32 startX = start->x;
-    i32 left = rect->left;
-    i32 endX = end->x;
-    if ((startX > left) != (endX > left)) {
-        float t = static_cast<float>(left - startX) / static_cast<float>(endX - startX);
-        float crossY = static_cast<float>(startY) + t * static_cast<float>(endY - startY);
+    if ((start->x > rect->left) != (end->x > rect->left)) {
+        float t = static_cast<float>(rect->left - start->x) / static_cast<float>(end->x - start->x);
+        float crossY = static_cast<float>(start->y) + t * static_cast<float>(end->y - start->y);
         if (crossY < static_cast<float>(rect->bottom) && crossY > static_cast<float>(rect->top)) {
             return true;
         }
     }
 
-    i32 right = rect->right;
-    if ((startX > right) != (endX > right)) {
-        float t = static_cast<float>(right - startX) / static_cast<float>(endX - startX);
-        float crossY = static_cast<float>(startY) + t * static_cast<float>(endY - startY);
+    if ((start->x > rect->right) != (end->x > rect->right)) {
+        float t =
+            static_cast<float>(rect->right - start->x) / static_cast<float>(end->x - start->x);
+        float crossY = static_cast<float>(start->y) + t * static_cast<float>(end->y - start->y);
         if (crossY < static_cast<float>(rect->bottom) && crossY > static_cast<float>(rect->top)) {
             return true;
         }
