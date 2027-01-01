@@ -20,7 +20,8 @@ lane's tree and taken out again.
   sign.
 - **Not /Ob2**, measured: `dirsurf`, `ddpagemgr` and `databuffer` lose
   functions that retail keeps as calls. So DDrawMgr and the Smacker player are
-  libraries of their own, beside the engine. `soundmgr` loses four functions
+  libraries of their own, beside the engine. The three tile image sets have
+  another flag set and were not measured. `soundmgr` loses four functions
   (`ConfigurePrimaryFromFirstCue`, `~CSound`, `LoadCueFromSource`,
   `LoadCueFromFile`) although it lies among the engine's objects: the calls that
   ours has there are worth a look.
@@ -57,8 +58,8 @@ lane's tree and taken out again.
   for the functions that create a surface say so, and the same holds for
   `ResolveEx`, `LoadByExt` and `LoadKeyed` in `Image.h` and for `CreateOverlay`,
   `CreatePrimary` and `CreateZBuffer` in `ddrawmgr.h`: `Init`. In retail's
-  vtables the form defined first, the one with a size, stands last in both
-  classes, where cl puts the overload declared first. Inferred: no name of the
+  vtables the form with a size stands last of the three in both classes, where
+  cl puts the overload declared first. Inferred: no name of the
   class is in any binary.
 - **A name for the colour key -1** (no key), which `DIRSURF.cpp`,
   `DDSurfaceKinds.cpp`, `DDrawSurfacePair.cpp` and `CDDrawShadeBlit` use, and an
