@@ -522,10 +522,8 @@ b32 CCompConAI::TrySpawnGrunt(b32 allowReserved) {
     return true;
 
 candidateFound:
-    POINT screen = m_game->World()->GetLevel()->m_mainPlane->Align(
-        cand->x << TILE_SHIFT_PX,
-        cand->y << TILE_SHIFT_PX
-    );
+    POINT screen =
+        m_game->World()->GetLevel()->Align(cand->x << TILE_SHIFT_PX, cand->y << TILE_SHIFT_PX);
     i32 cell;
     if (allowReserved != false) {
         cell = m_game->GetGruntMgr()->AddGrunt(
@@ -3185,19 +3183,5 @@ RVA_COMPGEN(0x000310f0, 0x8d, ??A?$zDArray@VCString@@@@QAEAAVCString@@H@Z)
 
 template void FreeNodePool<CPoint>::Push(void* p);
 RVA_COMPGEN(0x000311b0, 0x14, ?Push@?$FreeNodePool@VCPoint@@@@QAEXPAX@Z)
-
-RVA(0x000311e0, 0x4c)
-POINT CPlane::Align(i32 x, i32 y) {
-    POINT result;
-    i32 sx = m_shiftX;
-    i32 sy = m_shiftY;
-    result.x = x >> sx;
-    result.y = y >> sy;
-    result.x <<= sx;
-    result.y <<= sy;
-    result.x += m_tileWidthPx / 2;
-    result.y += m_tileHeightPx / 2;
-    return result;
-}
 
 RVA_COMPGEN(0x000312a0, 0x74, ?get@_zdvec@@IAEPAXH@Z)

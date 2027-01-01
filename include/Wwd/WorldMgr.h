@@ -152,6 +152,10 @@ public:
         return m_mainPlane;
     }
 
+    POINT Align(i32 x, i32 y) {
+        return m_mainPlane->Align(x, y);
+    }
+
     void WorldToViewport(LONG* x, LONG* y) {
         m_mainPlane->WorldToLocal(x, y);
     }

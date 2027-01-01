@@ -66,9 +66,6 @@ public:
     void SetTeleportWanted(b32 teleportWanted) {
         m_teleportWanted = teleportWanted;
     }
-    void SetRollingballWanted(b32 rollingballWanted) {
-        m_rollingballWanted = rollingballWanted;
-    }
     b32 IsCameraTrackingActive() const {
         return m_cameraTrackingActive;
     }

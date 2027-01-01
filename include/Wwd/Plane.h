@@ -141,7 +141,19 @@ public:
         WorldToLocal(&rect->right, &rect->bottom);
     }
 
-    POINT Align(i32 x, i32 y);
+    RVA(0x000311e0, 0x4c)
+    POINT Align(i32 x, i32 y) {
+        POINT result;
+        i32 sx = m_shiftX;
+        i32 sy = m_shiftY;
+        result.x = x >> sx;
+        result.y = y >> sy;
+        result.x <<= sx;
+        result.y <<= sy;
+        result.x += m_tileWidthPx / 2;
+        result.y += m_tileHeightPx / 2;
+        return result;
+    }
     RVA(0x000d53a0, 0x19)
     unsigned long GetValue(i32 tileX, i32 tileY) {
         i32 index = m_tileRowOffsets[tileY] + tileX;
