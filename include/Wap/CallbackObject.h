@@ -31,10 +31,9 @@ class CImage;
 class CVirtPage;
 class CSound;
 
-// @identity-TODO
-// The live callback-object snapshot branch proves slot 16, but the concrete owner
-// remains absent from RTTI, allocation sites, and the factory, whose mode-10 arm
-// returns failure without constructing an object.
+// @identity-TODO: our name. CDynamic::WriteSnapshot asks an object of CLASSID_CALLBACKOBJ for
+// its type through the virtual behind CSprite's last one. No class of Gruntz answers that id,
+// and the callback that would make such an object gives none.
 class CCallbackObject : public CSprite {
 public:
     virtual i32 GetSerialTypeId();

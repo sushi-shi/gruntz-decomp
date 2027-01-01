@@ -16,12 +16,9 @@ GZ_ENUM_FORWARD(FaderMode);
 class CDirectDrawSurface;
 struct CDDPalette;
 
-// @identity-TODO: original record spelling is unavailable.
 struct FaderMeshTile {
     CRect m_startRect;
     CRect m_endRect;
-    // @identity-TODO: Init stores 0.0f and 1.0f; nothing reads them. The names
-    // follow the pair of rectangles.
     float m_startTime;
     float m_endTime;
 };
@@ -192,8 +189,6 @@ public:
     CSize m_targetSize;
     CSize m_sourceSize;
     CSize m_warpSize;
-    // @identity-TODO: nothing reads or writes this span; Init allocates the
-    // lookup tables separately.
     u8 m_unusedBuffer[1024];
     i32* m_warpTable;
     u8* m_targetBits;

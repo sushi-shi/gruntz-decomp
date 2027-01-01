@@ -7,9 +7,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-// @identity-TODO: the original zTools file name is unknown; no surviving library carries this
-// object. The retail contribution band proves only that it is its own translation unit.
-
 RVA(0x0016da80, 0x10b)
 i32 _zdvec::realloc(i32 idx, i32 at) {
     char* p;

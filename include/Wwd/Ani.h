@@ -19,7 +19,6 @@ struct CAniSource {
     i32 m_reserved2[3];
 };
 
-// @identity-TODO: the original class spelling is not established.
 class CAni : public CObject {
 public:
     CAni() {

@@ -8,7 +8,6 @@
 
 struct WwdRegion;
 
-// @identity-TODO: original class spelling is unavailable.
 struct CObjectActivationGrid : public CWwdGrid {
     virtual void OnFound(WwdRegion* r) OVERRIDE;
 };

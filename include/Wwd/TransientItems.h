@@ -17,7 +17,6 @@ class CImageSet;
 
 class CVirtPage;
 
-// @identity-TODO: original class spelling is unavailable; runtime class is inherited.
 class CTransientDrawItem : public CRenderState {
 public:
     CTransientDrawItem(CWap* owner) : CRenderState(owner, 0, 0) {}
@@ -34,7 +33,6 @@ public:
     i32 m_renderPassesRemaining;
 };
 
-// @identity-TODO: original class spelling is unavailable; runtime class is inherited.
 struct CTransientPixel : public CTransientDrawItem {
     CTransientPixel(CWap* owner);
     virtual ~CTransientPixel() OVERRIDE;
@@ -48,7 +46,6 @@ struct CTransientPixel : public CTransientDrawItem {
     char m_pixelValue;
 };
 
-// @identity-TODO: original class spelling is unavailable; runtime class is inherited.
 struct CTransientImage : public CTransientDrawItem {
     CTransientImage(CWap* owner);
     virtual ~CTransientImage() OVERRIDE;

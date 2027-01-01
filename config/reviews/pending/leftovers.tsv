@@ -143,8 +143,41 @@ names	field:WwdPlaneHeader::m_reserved94	rename:m_reserved3	zero in each of the 
 names	field:WwdTileDescTable::m_reserved04	rename:m_reserved1	zero in each of the 60 levels that came with the three level editors
 names	field:WwdTileDescTable::m_reserved0c	rename:m_reserved2	zero in each of the 60 levels that came with the three level editors
 names	field:GameInfo::m_pad10c	rename:m_szWindowName	inferred: the second half of m_szWindowName[0x80]; the command line and the class name are 0x80 long too, and no code touches the span
-names	class:CFileImagePal	keep	gone: it was CDDPalette, whose m_entries is the one member SaveBmp8 reads (offset 0x0c); CDib::Save8 takes the library's palette class at the same place
 names	field:CInputDevice::m_padc	rename:m_unusedGuid	inferred: 16 bytes, a GUID's, between the device pointers and the DIDEVICEINSTANCE; nothing reads or writes it
 names	field:CMouseDevice::m_pad2b8	rename:m_unusedState	inferred: 16 bytes, a DIMOUSESTATE's, at the end of the mouse device; CreateDevice makes another one on the heap
 names	field:CNetPlayerUpdatePacket::m_reserved	rename:m_preferredPlayerIndex	the three player records have one layout, and the registration packet fills this byte with the preferred slot
 names	field:CNetPlayerRecord::m_reserved	rename:m_preferredPlayerIndex	the three player records have one layout, and the registration packet fills this byte with the preferred slot
+names	class:CInputConfig	keep	gone: it was CControlMgr. Its one member, the InputDeviceSel at 0x14, is CControlMgr::m_deviceSelection, and the two objects stand side by side on the link line
+names	method:CInputConfig::GetInputDeviceName	rename:GetDeviceString	inferred: ?GetDeviceString@CControlMgr@@QAE?AVCString@@H@Z fits the narrow slot of 0x387c0 (0.12%), one of 16 names tried
+names	field:CInputConfig::m_deviceId	rename:m_deviceSelection	the member of CControlMgr at the same offset
+names	method:CAniPlayer::Start	rename:Init	the override of CSBI_ImageSetAni::Init: same parameters, calls the base
+names	method:CAniPlayer::TickToggle	rename:Update	the override of CSBI_ImageSetAni::Update
+names	method:CAniPlayer::RenderCel	rename:Draw	the override of CSBI_ImageSetAni::Draw
+names	method:CAniPlayer::Serialize	rename:Archive	the override of CSBI_ImageSetAni::Archive: same parameters, calls the base
+names	class:CAniPlayer	todo	ours; its four methods are the overrides Init, Update, Draw and Archive, never constructed in any Gruntz build; the class name is not found in 2,200 million (jump-table-names-round2.md)
+names	field:CLightMgr::m_owner	rename:m_flags	the unsigned long behind the manager in Init, always 0: a word of flags, not an owner
+names	field:SaveGameProgress::m_header	rename:m_flags	the record begins as CUserBody does: flags 0, version 1; then the checksum and a zero
+names	class:CRenderState	keep	ours, by what it holds: place, clip rectangle and drawing flags of a thing drawn in a level. No build has an RTTI record or a string for it, and no game function takes one, so the jump table cannot test it
+names	class:CImageSet	keep	inferred: the level editors say Image Set for it
+names	class:CTransientDrawList	keep	ours, by what it does: pixels and images drawn over the page for a few frames. No build has an RTTI record or a string for it, and no game function takes one
+names	class:CTransientDrawItem	keep	ours, by what it does: pixels and images drawn over the page for a few frames. No build has an RTTI record or a string for it, and no game function takes one
+names	struct:CTransientPixel	keep	ours, by what it does: pixels and images drawn over the page for a few frames. No build has an RTTI record or a string for it, and no game function takes one
+names	struct:CTransientImage	keep	ours, by what it does: pixels and images drawn over the page for a few frames. No build has an RTTI record or a string for it, and no game function takes one
+names	class:CAniFrameRecord	keep	ours. RTTI, strings and the jump table were tried; CAni::RecordAt (0.42%) is the only function of the game that names it
+names	struct:CObjectActivationGrid	keep	ours, by what OnFound does. No RTTI record in any build, no string, no game function that takes one
+names	struct:StatusBarResourceSlot	keep	ours, by its use in m_conveyorBelts and m_resourceChips. The jump table excludes it (0xc86d0)
+names	struct:GruntOrder	todo	ours; only Save and Load read the list, and one of type 9 is all that is ever queued; the marker says so
+names	file:GruntPuddle.cpp	keep	the one function is a member of CGruntPuddle, and the file stands between GruntMgr and GruntzApp on the alphabetical link line
+names	class:CFileImagePal	keep	gone: it was CDDPalette, whose m_entries is the one member SaveBmp8 reads (0x0c); CDib::Save8 takes the palette class of its library at the same place
+names	file:ZBitSetAdd.cpp	keep	ours: no surviving library holds this object of zTools. The ones that survive have a prefix for the class and a word for the part: ptctdt, ehctdt, ptadd, slprep
+names	file:ZBitSetAssign.cpp	keep	ours: no surviving library holds this object of zTools. The ones that survive have a prefix for the class and a word for the part: ptctdt, ehctdt, ptadd, slprep
+names	file:ZBitSetCt.cpp	keep	ours: no surviving library holds this object of zTools. The ones that survive have a prefix for the class and a word for the part: ptctdt, ehctdt, ptadd, slprep
+names	file:ZBitSetDt.cpp	keep	ours: no surviving library holds this object of zTools. The ones that survive have a prefix for the class and a word for the part: ptctdt, ehctdt, ptadd, slprep
+names	file:ZBitSetFixup.cpp	keep	ours: no surviving library holds this object of zTools. The ones that survive have a prefix for the class and a word for the part: ptctdt, ehctdt, ptadd, slprep
+names	file:ZBitSetParse.cpp	keep	ours: no surviving library holds this object of zTools. The ones that survive have a prefix for the class and a word for the part: ptctdt, ehctdt, ptadd, slprep
+names	file:ZBitSetRead.cpp	keep	ours: no surviving library holds this object of zTools. The ones that survive have a prefix for the class and a word for the part: ptctdt, ehctdt, ptadd, slprep
+names	file:ZBitSetWrite.cpp	keep	ours: no surviving library holds this object of zTools. The ones that survive have a prefix for the class and a word for the part: ptctdt, ehctdt, ptadd, slprep
+names	file:ZDVecCtDt.cpp	keep	ours: no surviving library holds this object of zTools. The ones that survive have a prefix for the class and a word for the part: ptctdt, ehctdt, ptadd, slprep
+names	file:ZDVecRealloc.cpp	keep	ours: no surviving library holds this object of zTools. The ones that survive have a prefix for the class and a word for the part: ptctdt, ehctdt, ptadd, slprep
+names	file:ZVecCtDt.cpp	keep	ours: no surviving library holds this object of zTools. The ones that survive have a prefix for the class and a word for the part: ptctdt, ehctdt, ptadd, slprep
+names	file:__ip.cpp	keep	ours: no surviving library holds this object of zTools. The ones that survive have a prefix for the class and a word for the part: ptctdt, ehctdt, ptadd, slprep

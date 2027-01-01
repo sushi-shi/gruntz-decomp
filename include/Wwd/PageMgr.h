@@ -22,7 +22,6 @@ GZ_ENUM_BEGIN(DDrawPageKind)
     DDRAW_PAGE_FOREIGN_SURFACE = 99
 GZ_ENUM_END(DDrawPageKind)
 
-// @identity-TODO: original class spelling is unavailable; runtime class is inherited.
 class CPageMgr : public CWapObj {
 public:
     CPageMgr(CWap* owner);

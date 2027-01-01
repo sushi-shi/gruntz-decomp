@@ -1851,9 +1851,8 @@ b32 CCompConAI::RouteToNearbyPickup(CGrunt* unit) {
     return false;
 }
 
-// @identity-TODO BattlezMapConfigAcceptAlwaysArg - the surviving external
-// thunk and `ret 4` prove one callee-popped dword, but no use survives to prove
-// the original symbol name or whether this was a member.
+// @identity-TODO: our name. Nothing calls it in any build, and the jump table excludes it.
+// `ret 4` says one argument; whether it is a member cannot be told.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0002c670, 0x8)
@@ -3038,9 +3037,8 @@ b32 CCompConAI::ResurrectGrunt(i32 tileX, i32 tileY) {
     return true;
 }
 
-// @identity-TODO BattlezMapConfigAcceptAlwaysSixArgs - the surviving external
-// thunk and `ret 24` prove six callee-popped dwords, but no use survives to
-// distinguish a static callback from a six-argument member.
+// @identity-TODO: our name. Nothing calls it in any build, and the jump table excludes it.
+// `ret 24` says six arguments; whether it is a member cannot be told.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00030b00, 0x8)

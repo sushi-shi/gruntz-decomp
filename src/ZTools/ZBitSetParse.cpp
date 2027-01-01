@@ -8,9 +8,6 @@
 #include <ctype.h>
 #include <string.h>
 
-// @identity-TODO: the original zTools file name is unknown; no surviving library carries this
-// object.
-
 #undef isspace
 #undef isdigit
 

@@ -5,7 +5,7 @@
 #include <DinMgr2/DirectInputMgr.h>
 #include <DinMgr2/InputMgrPtr.h>
 #include <Enums.h>
-#include <Gruntz/InputConfig.h>
+#include <Gruntz/ControlMgr.h>
 #include <Gruntz/InputDeviceSel.h>
 #include <Gruntz/String.h>
 #include <MsgParam.h>
@@ -13,9 +13,9 @@
 #include <windowsx.h>
 
 RVA(0x000387c0, 0xd4)
-CString CInputConfig::GetInputDeviceName(i32 uppercase) {
+CString CControlMgr::GetDeviceString(b32 uppercase) {
     CString name("None");
-    switch (m_deviceId) {
+    switch (m_deviceSelection) {
         case INPUTDEV_KEYBOARD:
             name = "Keyboard";
             break;
@@ -32,7 +32,7 @@ CString CInputConfig::GetInputDeviceName(i32 uppercase) {
             name = "Joystick 4";
             break;
     }
-    if (uppercase != 0) {
+    if (uppercase) {
         name.MakeUpper();
     }
     return name;

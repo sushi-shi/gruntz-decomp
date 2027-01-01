@@ -117,7 +117,6 @@ static inline void GetWarpLetterName(CString* letter, i32 index) {
     }
 }
 
-// @identity-TODO: no code reads the last twelve entries.
 DATA(0x001e8fe8)
 const POINT s_warpStonePos[16] = {
     {472, 101},

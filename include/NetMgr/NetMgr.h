@@ -80,8 +80,9 @@ public:
     CString m_friendlyName;
     CString m_formalName;
     DWORD m_flags;
-    // @identity-TODO: both slots are independently zeroed and deleted, but no
-    // surviving retail writer or reader proves what either buffer contains.
+    // @identity-TODO: our names. The destructor deletes the two arrays and nothing makes them.
+    // DirectPlay keeps a local and a remote block of data for a player; which is which, and
+    // whether these are they, is not known.
     char* m_ownedBufferB;
     char* m_ownedBufferA;
     i32 m_unused;

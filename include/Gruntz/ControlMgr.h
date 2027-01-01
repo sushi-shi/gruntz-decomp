@@ -54,6 +54,8 @@ public:
     u8 GetDirectionBits();
     i32 SetDirectionBits(i32 flags);
 
+    CString GetDeviceString(b32 uppercase);
+
     CGameDevice* m_primaryDevice;
     CKeyboardDevice* m_keyboard;
     CJoystickDevice* m_joystick;

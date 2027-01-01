@@ -28,7 +28,6 @@ class CArchiver;
 struct PlaneObjectRecord;
 struct WwdPlaneHeader;
 
-// @identity-TODO: original class spelling is unavailable; runtime class is inherited.
 class CPlane : public CWapObj {
 public:
     LevelCoordRect* GetPlaneViewRect() {

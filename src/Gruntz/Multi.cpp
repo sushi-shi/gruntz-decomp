@@ -109,8 +109,9 @@ DATA(0x002473e0)
 CNetChatPacket g_chatMessage;
 
 namespace NetLobby {
-    // @identity-TODO: only its first byte is written (Multi_Dlg_OnTimer); the
-    // 1,280 bytes that follow it in retail have no other reader or writer.
+    // @identity-TODO: our name. Multi_Dlg_OnTimer puts a zero into the first byte, as one empties
+    // a text, and nothing reads it. Retail keeps 0x500 bytes from here to the next variable; how
+    // many of them are its own is not known.
     DATA(0x002487e0)
     char g_sessionFlag;
 } // namespace NetLobby
@@ -771,7 +772,8 @@ b32 CMulti::SetupNetworkConnection() {
     return true;
 }
 
-// @identity-TODO: adjacency to SetupNetworkConnection is the only evidence for the method's name.
+// @identity-TODO: our name, for its place behind SetupNetworkConnection. It is empty, nothing
+// calls it in any build, and the jump table says that the original name is another one.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000b7890, 0x1)
@@ -3052,7 +3054,8 @@ void CMulti::OpenGruntzLog() {
     OpenLogFile("c:\\gruntz.log");
 }
 
-// @identity-TODO: owner, ABI, and false result are proven; the query identity is not.
+// @identity-TODO: our name, for its place among the functions of the log file. Nothing calls
+// it in any build, and the jump table says that the original name is another one.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000bd480, 0x3)
@@ -3063,13 +3066,14 @@ b32 CMulti::IsLoggingEnabled() {
 RVA(0x000bd4a0, 0x3)
 void CMulti::WriteTag(const char*) {}
 
-// @identity-TODO FileLogNoOp: no caller or operand proves the name or a receiver.
+// @identity-TODO: our names, here and below, for the place behind the functions of the log
+// file. Both are empty and nothing calls them in any build. The jump table excludes the names;
+// members of CMulti with a variable argument list would look the same.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000bd4c0, 0x1)
 void FileLogNoOp() {}
 
-// @identity-TODO FileLogNoOpNext: no caller or operand proves the name or a receiver.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000bd4e0, 0x1)

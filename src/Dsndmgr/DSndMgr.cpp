@@ -1492,9 +1492,8 @@ BOOL CDirectSoundMgr::ClearVolumeRamps() {
     return TRUE;
 }
 
-// @identity-TODO The owner is proven: the unoptimized softsound.dll build of
-// this function tests the manager's initialized flag through this. Its purpose
-// is not: it returns FALSE on both paths and nothing calls it.
+// @identity-TODO: our name. The debug build of softsound.dll shows the body: a member that
+// answers FALSE whether the manager is initialized or not. Nothing calls it in Gruntz.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00136f50, 0x3)

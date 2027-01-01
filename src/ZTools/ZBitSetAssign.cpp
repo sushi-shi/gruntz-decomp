@@ -8,9 +8,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-// @identity-TODO: the original zTools file name is unknown; no surviving library carries this
-// object.
-
 RVA(0x0016d2f0, 0xac)
 zBitSet& zBitSet::operator=(const zBitSet& that) {
     if (this != &that) {

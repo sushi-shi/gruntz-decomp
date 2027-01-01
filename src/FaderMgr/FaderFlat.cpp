@@ -101,13 +101,13 @@ u32 CFaderFlat::GetFrameCount() {
     return height + m_bandPercent * height / 100;
 }
 
-// @identity-TODO: owner and no-op behavior are proven; the method identity is not.
+// @identity-TODO: our names, here and below. Both are empty and nothing calls them; a library
+// object has no jump that could test a name.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0017f980, 0x1)
 void CFaderFlat::PrepareFrame() {}
 
-// @identity-TODO: owner and no-op behavior are proven; the method identity is not.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0017f990, 0x1)

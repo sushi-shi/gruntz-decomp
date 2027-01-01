@@ -187,7 +187,8 @@ void CDirectDrawMgr::RemoveSurface(CDirectDrawSurface* item) {
     delete item;
 }
 
-// @identity-TODO: owner and no-op behavior are proven; the method identity is not.
+// @identity-TODO: our name. It is empty and nothing calls it in Gruntz; a library object has
+// no jump that could test a name.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00142190, 0x1)

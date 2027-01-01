@@ -27,7 +27,6 @@ GZ_ENUM_CONST_BEGIN(AniRecordTiming)
     ANI_FRAME_QUANTUM_MS = 22
 GZ_ENUM_CONST_END(AniRecordTiming)
 
-// @identity-TODO: original class spelling is unavailable; retail vtable has no RTTI.
 class CAniFrameRecord : public CObject {
 public:
     CAniFrameRecord() {

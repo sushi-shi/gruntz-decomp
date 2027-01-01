@@ -1,6 +1,3 @@
-// @identity-TODO
-// This isolated contribution has no file anchor or data reference proving its owner TU.
-
 #include <Gruntz/StdAfx.h>
 
 #include <rva.h>

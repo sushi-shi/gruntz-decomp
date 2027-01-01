@@ -7,9 +7,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-// @identity-TODO: the original zTools file name is unknown; no surviving library carries this
-// object. The retail contribution band proves only that it is its own translation unit.
-
 RVA_DYNINIT(0x0016de10, 0x5, _zvec::ceh)
 RVA_DYNINIT(0x0016de20, 0x10, _zvec::ceh)
 DATA(0x002bf468)

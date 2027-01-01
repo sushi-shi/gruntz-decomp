@@ -6,9 +6,6 @@
 
 #include <iostream.h>
 
-// @identity-TODO: the original zTools file name is unknown; no surviving library carries this
-// object.
-
 RVA(0x00193080, 0xb5)
 ostream& operator<<(ostream& accum, const zBitSet& bits) {
     if (accum.opfx()) {

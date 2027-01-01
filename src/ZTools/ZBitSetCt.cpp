@@ -5,9 +5,6 @@
 #include <Utils/BitArrayWord.h>
 #include <ZTools/BitSet.h>
 
-// @identity-TODO: the original zTools file name is unknown; no surviving library carries this
-// object. Claw and Get Medieval keep it away from the other members of its class.
-
 DATA(0x0021ad28)
 u32 zBitSet::defcap = UPB;
 

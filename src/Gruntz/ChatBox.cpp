@@ -208,8 +208,6 @@ b32 CGruntzChatBox::HitTest(i32 x, i32 y) {
     return false;
 }
 
-// @identity-TODO: an external function that pops one dword and ignores its receiver.
-// No caller, address-taker or operand survives to say what it answers.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00021260, 0x8)

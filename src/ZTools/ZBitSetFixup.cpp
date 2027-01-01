@@ -8,9 +8,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-// @identity-TODO: the original zTools file name is unknown; no surviving library carries this
-// object. The retail contribution band proves only that it is its own translation unit.
-
 RVA(0x0016e100, 0x7f)
 i32 zBitSet::fixup(u32 nbits) {
     if (nbits > UPB) {

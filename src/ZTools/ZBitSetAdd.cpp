@@ -5,9 +5,6 @@
 #include <Utils/BitArrayWord.h>
 #include <ZTools/BitSet.h>
 
-// @identity-TODO: the original zTools file name is unknown; no surviving library carries this
-// object. Claw and Get Medieval keep it away from the other members of its class.
-
 RVA(0x00193640, 0x40)
 zBitSet& zBitSet::extend(u32 idx) {
     if (realloc(idx + 1)) {

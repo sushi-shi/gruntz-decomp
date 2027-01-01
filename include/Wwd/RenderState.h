@@ -50,7 +50,6 @@ struct WwdDirtyRect {
     i32 m_armed;
 };
 
-// @identity-TODO: original class spelling is unavailable; runtime class is inherited.
 class CRenderState : public CWapObj {
 public:
     void SetStateFlags(SpriteStateFlags flags) {

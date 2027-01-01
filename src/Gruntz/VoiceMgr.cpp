@@ -470,7 +470,8 @@ i32 CVoiceMgr::ResolveGruntVoiceGroup(CGrunt* grunt, i32 cueId) {
     }
 }
 
-// @identity-TODO: only the one argument and the zero are known.
+// @identity-TODO: our name. It takes one argument and answers false, nothing calls it in any
+// build, and the jump table says that the original name is another one.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0011bec0, 0x5)

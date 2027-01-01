@@ -52,7 +52,6 @@ struct GruntOvenSlot {
     CTimer m_cookingClock;
 };
 
-// @identity-TODO: original record spelling is unavailable.
 struct StatusBarResourceSlot {
     RVA(0x000c86d0, 0x11)
     StatusBarResourceSlot() {}
@@ -63,7 +62,6 @@ struct StatusBarResourceSlot {
     CTimer m_clock;
 };
 
-// @identity-TODO: original record spelling is unavailable.
 struct GruntMachineAnimation {
     GruntMachineState m_state;
 

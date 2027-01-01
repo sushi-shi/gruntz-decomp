@@ -245,7 +245,8 @@ void CFaderMgr::DeleteAll() {
     m_faders.RemoveAll();
 }
 
-// @identity-TODO: placement beside Trace is the only evidence for the setting's name.
+// @identity-TODO: our name, for its place in front of Trace. Nothing calls it or reads the
+// member; a library object has no jump that could test a name.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0017e220, 0xa)

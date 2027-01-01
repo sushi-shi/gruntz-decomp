@@ -720,7 +720,7 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
     }
 
     m_lightMgr = new CLightMgr;
-    if (!m_lightMgr->Init(this, NULL)) {
+    if (!m_lightMgr->Init(this, 0)) {
         SAFE_DELETE(m_lightMgr);
         ReportError(IDX(IDS_INITIALIZE_GAME), 1041);
         return false;
@@ -2937,7 +2937,6 @@ b32 CGruntzMgr::ToggleUploading() {
     return false;
 }
 
-// @identity-TODO: owner, ABI, and false result are proven; the command identity is not.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0008f320, 0x3)
@@ -3793,19 +3792,22 @@ b32 CGruntzMgr::OnPaint() {
     return m_curState->OnPaint() != false;
 }
 
-// @identity-TODO: placement by the music controls is the only evidence for the hook's name.
+// @identity-TODO: our name, for its place by the music controls. It is empty, nothing calls
+// it in any build, and the jump table says that the original name is another one.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00091570, 0x1)
 void CGruntzMgr::OnMusicMuteBegin() {}
 
-// @identity-TODO: placement by the music controls is the only evidence for the hook's name.
+// @identity-TODO: our name, for its place by the music controls. It is empty, nothing calls
+// it in any build, and the jump table says that the original name is another one.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00091590, 0x1)
 void CGruntzMgr::OnMusicMuteEnd() {}
 
-// @identity-TODO: placement by the music controls is the only evidence for the hook's name.
+// @identity-TODO: our name, for its place by the music controls. It is empty, nothing calls
+// it in any build, and the jump table says that the original name is another one.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000915b0, 0x3)
@@ -3981,7 +3983,8 @@ b32 CGruntzMgr::SetDepth(i32 depth) {
     return true;
 }
 
-// @identity-TODO: placement after ReinitializeWorldForColorDepth is the only evidence for the hook's name.
+// @identity-TODO: our name, for its place behind ReinitializeWorldForColorDepth. It is empty,
+// nothing calls it in any build, and the jump table says that the original name is another one.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00091e00, 0x3)

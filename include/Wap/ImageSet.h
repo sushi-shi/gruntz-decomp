@@ -19,7 +19,6 @@ class CRezDir;
 class CRezItm;
 class CWap;
 
-// @identity-TODO: original class spelling is unavailable; runtime class is inherited.
 class CImageSet : public CWapObj {
 public:
     CImageSet(CWap* owner, i32 id) : CWapObj(owner, id, 0) {

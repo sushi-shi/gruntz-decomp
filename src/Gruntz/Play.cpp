@@ -2669,7 +2669,8 @@ b32 CPlay::OnRButtonUp(u16, i32, i32) {
     return true;
 }
 
-// @identity-TODO: owner and no-op behavior are proven; the method identity is not.
+// @identity-TODO: our name, for its place behind OnRButtonUp. It is empty, nothing calls it
+// in any build, and the jump table says that the original name is another one.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000cee50, 0x1)
