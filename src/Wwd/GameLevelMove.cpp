@@ -5,6 +5,7 @@
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <Gruntz/GameLevel.h>
+#include <Gruntz/GameLevelInline.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/WwdGrid.h>
 #include <RectMacros.h>
@@ -18,8 +19,8 @@
 RVA(0x00167130, 0x83)
 i32 CGameLevel::ApplyMove(CDynamic* target, i32 destX, i32 destY, i32 moveFlags) {
     i32 result = 0;
-    i32 prevX = target->m_screenX;
-    i32 prevY = target->m_screenY;
+    i32 prevX = target->GetScreenX();
+    i32 prevY = target->GetScreenY();
     MoveMode moveMode = target->GetMoveMode();
 
     switch (moveMode) {
@@ -43,67 +44,22 @@ i32 CGameLevel::ApplyMove(CDynamic* target, i32 destX, i32 destY, i32 moveFlags)
     if (objectFlags & IDX(WWD_GAME_OBJECT_FLAG_ON_CARRIER)) {
         result |= IDX(MOVE_RESULT_ON_CARRIER);
     }
-    if (target->m_screenX == prevX && target->m_screenY == prevY) {
+    if (target->GetScreenX() == prevX && target->GetScreenY() == prevY) {
         result |= IDX(MOVE_RESULT_NO_POSITION_CHANGE);
     }
     return result;
 }
 
-inline i32 CGameLevel::BacktrackRightX(CDynamic* t, i32 x, i32 y) {
-    i32 sx = t->m_screenX;
-    i32 limit = sx + t->m_extent.right;
-    for (x--; x > limit; x--) {
-        if (AxisProbe(x, y) == TILEKIND_CLEAR) {
-            return x - t->m_extent.right;
-        }
-    }
-    return t->m_screenX;
-}
-
-inline i32 CGameLevel::BacktrackLeftX(CDynamic* t, i32 x, i32 y) {
-    i32 limit = t->m_screenX;
-    limit += t->m_extent.left;
-    for (x++; x < limit; x++) {
-        if (AxisProbe(x, y) == TILEKIND_CLEAR) {
-            return x - t->m_extent.left;
-        }
-    }
-    return t->m_screenX;
-}
-
-inline i32 CGameLevel::BacktrackBottomY(CDynamic* t, i32 x, i32 y) {
-    i32 sy = t->m_screenY;
-    i32 limit = sy + t->m_extent.bottom;
-    for (y--; y > limit; y--) {
-        if (AxisProbe(x, y) == TILEKIND_CLEAR) {
-            return y - t->m_extent.bottom;
-        }
-    }
-    return t->m_screenY;
-}
-
-inline i32 CGameLevel::BacktrackTopY(CDynamic* t, i32 x, i32 y) {
-    i32 sy = t->m_screenY;
-    i32 e = t->m_extent.top;
-    i32 limit = sy + e;
-    for (y++; y < limit; y++) {
-        if (AxisProbe(x, y) == TILEKIND_CLEAR) {
-            return y - t->m_extent.top;
-        }
-    }
-    return t->m_screenY;
-}
-
 RVA(0x001671c0, 0x97)
 i32 CGameLevel::MoveAxisAligned(CDynamic* t, i32 x, i32 y, i32 flags) {
     i32 result = 0;
-    i32 curX = t->m_screenX;
+    i32 curX = t->GetScreenX();
     if (x > curX) {
         result = MoveStepXHi(t, x, y, &x, flags);
     } else if (x < curX) {
         result = MoveStepXLo(t, x, y, &x, flags);
     }
-    i32 curY = t->m_screenY;
+    i32 curY = t->GetScreenY();
     if (y > curY) {
         result |= MoveStepYHi(t, x, y, &y, flags);
     } else if (y < curY) {
@@ -121,17 +77,16 @@ i32 CGameLevel::MoveStepXHi(CDynamic* t, i32 x, i32 y, i32* px, i32 flags) {
     i32 state = 0;
     i32 yLo = t->m_extent.top + y;
     while (yLo <= yHi) {
-        TileCollisionKind result;
-        PROBE_TILE(this, xEnd, yLo, result);
+        TileCollisionKind result = AxisProbe(xEnd, yLo);
         if (result == TILEKIND_GROUND
             && (t->m_flags & IDX(WWD_GAME_OBJECT_FLAG_GROUND_IS_PASSABLE))) {
             result = TILEKIND_CLEAR;
         }
         if (result == TILEKIND_SOLID || result == TILEKIND_GROUND) {
             state |= IDX(MOVE_RESULT_AXIS_BLOCKED | MOVE_RESULT_TILE_RIGHT);
-            x = BacktrackRightX(t, xEnd, yLo);
-            if (x == t->m_screenX) {
-                *px = t->m_screenX;
+            x = ResolveRightX(t, xEnd, yLo);
+            if (x == t->GetScreenX()) {
+                *px = t->GetScreenX();
                 return state;
             }
         }
@@ -143,7 +98,7 @@ i32 CGameLevel::MoveStepXHi(CDynamic* t, i32 x, i32 y, i32* px, i32 flags) {
         }
     }
     if (BroadPhase(t, x, y) != 0) {
-        *px = t->m_screenX;
+        *px = t->GetScreenX();
         return state | IDX(MOVE_RESULT_OBJECT_COLLISION | MOVE_RESULT_OBJECT_RIGHT);
     }
     *px = x;
@@ -157,17 +112,16 @@ i32 CGameLevel::MoveStepXLo(CDynamic* t, i32 x, i32 y, i32* px, i32 flags) {
     i32 state = 0;
     i32 yLo = t->m_extent.top + y;
     while (yLo <= yHi) {
-        TileCollisionKind result;
-        PROBE_TILE(this, xEnd, yLo, result);
+        TileCollisionKind result = AxisProbe(xEnd, yLo);
         if (result == TILEKIND_GROUND
             && (t->m_flags & IDX(WWD_GAME_OBJECT_FLAG_GROUND_IS_PASSABLE))) {
             result = TILEKIND_CLEAR;
         }
         if (result == TILEKIND_SOLID || result == TILEKIND_GROUND) {
             state |= IDX(MOVE_RESULT_AXIS_BLOCKED | MOVE_RESULT_TILE_LEFT);
-            x = BacktrackLeftX(t, xEnd, yLo);
-            if (x == t->m_screenX) {
-                *px = t->m_screenX;
+            x = ResolveLeftX(t, xEnd, yLo);
+            if (x == t->GetScreenX()) {
+                *px = t->GetScreenX();
                 return state;
             }
         }
@@ -179,7 +133,7 @@ i32 CGameLevel::MoveStepXLo(CDynamic* t, i32 x, i32 y, i32* px, i32 flags) {
         }
     }
     if (BroadPhase(t, x, y) != 0) {
-        *px = t->m_screenX;
+        *px = t->GetScreenX();
         return state | IDX(MOVE_RESULT_OBJECT_COLLISION | MOVE_RESULT_OBJECT_LEFT);
     }
     *px = x;
@@ -193,17 +147,16 @@ i32 CGameLevel::MoveStepYHi(CDynamic* t, i32 x, i32 y, i32* py, i32 flags) {
     i32 state = 0;
     i32 col = t->m_extent.left + x;
     while (col <= colHi) {
-        TileCollisionKind result;
-        PROBE_TILE(this, col, fixedY, result);
+        TileCollisionKind result = AxisProbe(col, fixedY);
         if (result == TILEKIND_GROUND
             && (t->m_flags & IDX(WWD_GAME_OBJECT_FLAG_GROUND_IS_PASSABLE))) {
             result = TILEKIND_CLEAR;
         }
         if (result == TILEKIND_SOLID || result == TILEKIND_GROUND) {
             state |= IDX(MOVE_RESULT_AXIS_BLOCKED | MOVE_RESULT_TILE_BOTTOM);
-            y = BacktrackBottomY(t, col, fixedY);
-            if (y == t->m_screenY) {
-                *py = t->m_screenY;
+            y = ResolveBottomY(t, col, fixedY);
+            if (y == t->GetScreenY()) {
+                *py = t->GetScreenY();
                 return state;
             }
         }
@@ -215,7 +168,7 @@ i32 CGameLevel::MoveStepYHi(CDynamic* t, i32 x, i32 y, i32* py, i32 flags) {
         }
     }
     if (BroadPhase(t, x, y) != 0) {
-        *py = t->m_screenY;
+        *py = t->GetScreenY();
         return state | IDX(MOVE_RESULT_OBJECT_COLLISION | MOVE_RESULT_OBJECT_BOTTOM);
     }
     *py = y;
@@ -229,17 +182,16 @@ i32 CGameLevel::MoveStepYLo(CDynamic* t, i32 x, i32 y, i32* py, i32 flags) {
     i32 state = 0;
     i32 col = t->m_extent.left + x;
     while (col <= colHi) {
-        TileCollisionKind result;
-        PROBE_TILE(this, col, fixedY, result);
+        TileCollisionKind result = AxisProbe(col, fixedY);
         if (result == TILEKIND_GROUND
             && (t->m_flags & IDX(WWD_GAME_OBJECT_FLAG_GROUND_IS_PASSABLE))) {
             result = TILEKIND_CLEAR;
         }
         if (result == TILEKIND_SOLID || result == TILEKIND_GROUND) {
             state |= IDX(MOVE_RESULT_AXIS_BLOCKED | MOVE_RESULT_TILE_TOP);
-            y = BacktrackTopY(t, col, fixedY);
-            if (y == t->m_screenY) {
-                *py = t->m_screenY;
+            y = ResolveTopY(t, col, fixedY);
+            if (y == t->GetScreenY()) {
+                *py = t->GetScreenY();
                 return state;
             }
         }
@@ -251,7 +203,7 @@ i32 CGameLevel::MoveStepYLo(CDynamic* t, i32 x, i32 y, i32* py, i32 flags) {
         }
     }
     if (BroadPhase(t, x, y) != 0) {
-        *py = t->m_screenY;
+        *py = t->GetScreenY();
         return state | IDX(MOVE_RESULT_OBJECT_COLLISION | MOVE_RESULT_OBJECT_TOP);
     }
     *py = y;
@@ -262,65 +214,61 @@ i32 CGameLevel::MoveStepYLo(CDynamic* t, i32 x, i32 y, i32* py, i32 flags) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00167a20, 0x11b)
 i32 CGameLevel::ResolveRightX(CDynamic* t, i32 x, i32 y) {
-    i32 sx = t->m_screenX;
+    i32 sx = t->GetScreenX();
     i32 limit = sx + t->m_extent.right;
     for (x--; x > limit; x--) {
-        TileCollisionKind result;
-        PROBE_TILE(this, x, y, result);
+        TileCollisionKind result = AxisProbe(x, y);
         if (result == TILEKIND_CLEAR) {
             return x - t->m_extent.right;
         }
     }
-    return t->m_screenX;
+    return t->GetScreenX();
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00167b40, 0x11b)
 i32 CGameLevel::ResolveLeftX(CDynamic* t, i32 x, i32 y) {
-    i32 limit = t->m_screenX;
+    i32 limit = t->GetScreenX();
     limit += t->m_extent.left;
     for (x++; x < limit; x++) {
-        TileCollisionKind result;
-        PROBE_TILE(this, x, y, result);
+        TileCollisionKind result = AxisProbe(x, y);
         if (result == TILEKIND_CLEAR) {
             return x - t->m_extent.left;
         }
     }
-    return t->m_screenX;
+    return t->GetScreenX();
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00167c60, 0x11b)
 i32 CGameLevel::ResolveBottomY(CDynamic* t, i32 x, i32 y) {
-    i32 sy = t->m_screenY;
+    i32 sy = t->GetScreenY();
     i32 limit = sy + t->m_extent.bottom;
     for (y--; y > limit; y--) {
-        TileCollisionKind result;
-        PROBE_TILE(this, x, y, result);
+        TileCollisionKind result = AxisProbe(x, y);
         if (result == TILEKIND_CLEAR) {
             return y - t->m_extent.bottom;
         }
     }
-    return t->m_screenY;
+    return t->GetScreenY();
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00167d80, 0x11b)
 i32 CGameLevel::ResolveTopY(CDynamic* t, i32 x, i32 y) {
-    i32 sy = t->m_screenY;
+    i32 sy = t->GetScreenY();
     i32 e = t->m_extent.top;
     i32 limit = sy + e;
     for (y++; y < limit; y++) {
-        TileCollisionKind result;
-        PROBE_TILE(this, x, y, result);
+        TileCollisionKind result = AxisProbe(x, y);
         if (result == TILEKIND_CLEAR) {
             return y - t->m_extent.top;
         }
     }
-    return t->m_screenY;
+    return t->GetScreenY();
 }
 
 RVA(0x00167ea0, 0x1b9)
@@ -335,7 +283,7 @@ i32 CGameLevel::BroadPhase(CDynamic* t, i32 candX, i32 candY) {
         if (obj != t && (obj->m_flags & IDX(WWD_GAME_OBJECT_FLAG_COLLIDE_WITH_OBJECTS))
             && (t->CollisionBits(obj)) && t->HasMovementBounds() && obj->HasMovementBounds()) {
             RECT bounds;
-            if (!t->ExtentsOverlapAt(t->m_screenX, t->m_screenY, obj, bounds)) {
+            if (!t->ExtentsOverlapAt(t->GetScreenX(), t->GetScreenY(), obj, bounds)) {
                 if (t->ExtentsOverlapAt(candX, candY, obj, bounds)) {
                     b32 fire;
                     if (t->m_collisionLogic != NULL) {

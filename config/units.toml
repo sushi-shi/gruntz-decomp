@@ -419,7 +419,7 @@ pch = "auto"
 [[unit]]
 unit = "gamelevelmove"
 source = "src/Wwd/GameLevelMove.cpp"
-flags = "cpp"
+flags = "cpp-ob2"
 
 [[unit]]
 unit = "levelplane"

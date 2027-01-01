@@ -475,7 +475,8 @@ CLevelPlane* CGameLevel::FindPlaneByName(const char* name) {
 
 RVA(0x0015de40, 0x164)
 i32 CGameLevel::MoveToward(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
-    if (abs(ScreenX(object) - destX) <= m_maxStepX && abs(ScreenY(object) - destY) <= m_maxStepY) {
+    if (abs(object->GetScreenX() - destX) <= m_maxStepX
+        && abs(object->GetScreenY() - destY) <= m_maxStepY) {
         return DispatchMove(object, destX, destY, moveFlags);
     }
     if (object->m_flags & IDX(WWD_GAME_OBJECT_FLAG_ON_CARRIER)) {
@@ -492,14 +493,14 @@ i32 CGameLevel::MoveToward(CDynamic* object, i32 destX, i32 destY, i32 moveFlags
     i32 goalY = destY;
     i32 stepX = m_maxStepX;
     i32 stepY = m_maxStepY;
-    if (ScreenX(object) > goalX) {
+    if (object->GetScreenX() > goalX) {
         stepX = -stepX;
     }
-    if (ScreenY(object) > goalY) {
+    if (object->GetScreenY() > goalY) {
         stepY = -stepY;
     }
     do {
-        destX = ScreenX(object) + stepX;
+        destX = object->GetScreenX() + stepX;
         if (stepX > 0) {
             if (destX > goalX) {
                 destX = goalX;
@@ -507,7 +508,7 @@ i32 CGameLevel::MoveToward(CDynamic* object, i32 destX, i32 destY, i32 moveFlags
         } else if (destX < goalX) {
             destX = goalX;
         }
-        destY = ScreenY(object) + stepY;
+        destY = object->GetScreenY() + stepY;
         if (stepY > 0) {
             if (destY > goalY) {
                 destY = goalY;
@@ -520,7 +521,7 @@ i32 CGameLevel::MoveToward(CDynamic* object, i32 destX, i32 destY, i32 moveFlags
             moving = false;
         } else if (result & IDX(MOVE_RESULT_TILE_COLLISION)) {
             moving = false;
-        } else if (ScreenX(object) == goalX && ScreenY(object) == goalY) {
+        } else if (object->GetScreenX() == goalX && object->GetScreenY() == goalY) {
             moving = false;
         } else if (result & IDX(MOVE_RESULT_NO_POSITION_CHANGE)) {
             moving = false;
@@ -537,8 +538,8 @@ i32 CGameLevel::DispatchMove(CDynamic* object, i32 destX, i32 destY, i32 moveFla
 
     i32 result = 0;
     MoveMode mode = object->GetMoveMode();
-    i32 prevX = ScreenX(object);
-    i32 prevY = ScreenY(object);
+    i32 prevX = object->GetScreenX();
+    i32 prevY = object->GetScreenY();
 
     switch (mode) {
         case MOVE_GROUNDED:
@@ -576,8 +577,8 @@ i32 CGameLevel::DispatchMove(CDynamic* object, i32 destX, i32 destY, i32 moveFla
             result = MoveClimbing(object, destX, destY, moveFlags);
             break;
         case MOVE_DIRECT:
-            SetScreenX(object, destX);
-            SetScreenY(object, destY);
+            object->SetScreenX(destX);
+            object->SetScreenY(destY);
             break;
     }
 
@@ -591,7 +592,7 @@ i32 CGameLevel::DispatchMove(CDynamic* object, i32 destX, i32 destY, i32 moveFla
     if (objectFlags & IDX(WWD_GAME_OBJECT_FLAG_ON_CARRIER)) {
         result |= IDX(MOVE_RESULT_ON_CARRIER);
     }
-    if (ScreenX(object) == prevX && ScreenY(object) == prevY) {
+    if (object->GetScreenX() == prevX && object->GetScreenY() == prevY) {
         result |= IDX(MOVE_RESULT_NO_POSITION_CHANGE);
     }
     return result;
@@ -601,13 +602,13 @@ RVA(0x0015e130, 0x1bb)
 i32 CGameLevel::MoveGrounded(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
     i32 result = 0;
 
-    if (destX > ScreenX(object)) {
+    if (destX > object->GetScreenX()) {
         result = ResolveRightCollision(object, destX, destY, &destX, moveFlags);
-    } else if (destX < ScreenX(object)) {
+    } else if (destX < object->GetScreenX()) {
         result = ResolveLeftCollision(object, destX, destY, &destX, moveFlags);
     }
 
-    if (destY < ScreenY(object)) {
+    if (destY < object->GetScreenY()) {
         destY = ResolveCeilingCollision(object, destX, destY, moveFlags);
     }
 
@@ -639,8 +640,8 @@ i32 CGameLevel::MoveGrounded(CDynamic* object, i32 destX, i32 destY, i32 moveFla
         destY = CheckFooting(object, destX, destY, moveFlags);
     }
 done:
-    SetScreenX(object, destX);
-    SetScreenY(object, destY);
+    object->SetScreenX(destX);
+    object->SetScreenY(destY);
     return result;
 }
 
@@ -649,9 +650,9 @@ i32 CGameLevel::MoveFalling(CDynamic* object, i32 destX, i32 destY, i32 moveFlag
     i32 requestedX = destX;
     i32 result = 0;
 
-    if (destX > ScreenX(object)) {
+    if (destX > object->GetScreenX()) {
         result = ResolveRightCollision(object, destX, destY, &destX, moveFlags);
-    } else if (destX < ScreenX(object)) {
+    } else if (destX < object->GetScreenX()) {
         result = ResolveLeftCollision(object, destX, destY, &destX, moveFlags);
     }
 
@@ -680,16 +681,16 @@ i32 CGameLevel::MoveFalling(CDynamic* object, i32 destX, i32 destY, i32 moveFlag
         if (result & IDX(MOVE_RESULT_AXIS_BLOCKED)) {
             result &=
                 ~IDX(MOVE_RESULT_AXIS_BLOCKED | MOVE_RESULT_TILE_RIGHT | MOVE_RESULT_TILE_LEFT);
-            if (destX > ScreenX(object)) {
+            if (destX > object->GetScreenX()) {
                 result |= ResolveRightCollision(object, destX, destY, &destX, moveFlags);
-            } else if (destX < ScreenX(object)) {
+            } else if (destX < object->GetScreenX()) {
                 result |= ResolveLeftCollision(object, destX, destY, &destX, moveFlags);
             }
         }
     }
 
-    SetScreenX(object, destX);
-    SetScreenY(object, destY);
+    object->SetScreenX(destX);
+    object->SetScreenY(destY);
     return result;
 }
 
@@ -697,9 +698,9 @@ RVA(0x0015e4b0, 0xf7)
 i32 CGameLevel::MoveRising(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
     i32 result = 0;
 
-    if (destX > ScreenX(object)) {
+    if (destX > object->GetScreenX()) {
         result = ResolveRightCollision(object, destX, destY, &destX, moveFlags);
-    } else if (destX < ScreenX(object)) {
+    } else if (destX < object->GetScreenX()) {
         result = ResolveLeftCollision(object, destX, destY, &destX, moveFlags);
     }
 
@@ -715,8 +716,8 @@ i32 CGameLevel::MoveRising(CDynamic* object, i32 destX, i32 destY, i32 moveFlags
         }
     }
 
-    SetScreenX(object, destX);
-    SetScreenY(object, destY);
+    object->SetScreenX(destX);
+    object->SetScreenY(destY);
     return result;
 }
 
@@ -724,20 +725,20 @@ RVA(0x0015e5b0, 0x162)
 i32 CGameLevel::MoveClimbing(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
     i32 result = 0;
 
-    if (ScreenY(object) < destY) {
+    if (object->GetScreenY() < destY) {
         destY = ClimbDown(object, destX, destY, moveFlags);
     } else {
         destY = ClimbUp(object, destX, destY, moveFlags);
     }
 
-    if (destX > ScreenX(object)) {
+    if (destX > object->GetScreenX()) {
         result = ResolveRightCollision(object, destX, destY, &destX, moveFlags);
-    } else if (destX < ScreenX(object)) {
+    } else if (destX < object->GetScreenX()) {
         result = ResolveLeftCollision(object, destX, destY, &destX, moveFlags);
     }
 
-    SetScreenX(object, destX);
-    SetScreenY(object, destY);
+    object->SetScreenX(destX);
+    object->SetScreenY(destY);
     return result;
 }
 
@@ -758,7 +759,7 @@ i32 CGameLevel::ResolveRightCollision(
     for (i32 y = bounds.top; y <= bottom;) {
         if (AxisProbe(x, y) == TILEKIND_SOLID) {
             result |= IDX(MOVE_RESULT_AXIS_BLOCKED | MOVE_RESULT_TILE_RIGHT);
-            *outX = ScreenX(object);
+            *outX = object->GetScreenX();
             return result;
         }
         if (y == bottom) {
@@ -790,7 +791,7 @@ i32 CGameLevel::ResolveLeftCollision(
     for (i32 y = bounds.top; y <= bottom;) {
         if (AxisProbe(x, y) == TILEKIND_SOLID) {
             result |= IDX(MOVE_RESULT_AXIS_BLOCKED | MOVE_RESULT_TILE_LEFT);
-            *outX = ScreenX(object);
+            *outX = object->GetScreenX();
             return result;
         }
         if (y == bottom) {
@@ -815,7 +816,7 @@ i32 CGameLevel::StopAtCeiling(CDynamic* object, i32 destX, i32 destY, i32 moveFl
     i32 top = bounds.top;
     for (i32 x = bounds.left; x <= right;) {
         if (AxisProbe(x, top) == TILEKIND_SOLID) {
-            return ScreenY(object);
+            return object->GetScreenY();
         }
         if (x == right) {
             x++;
@@ -866,7 +867,7 @@ i32 CGameLevel::ResolveFloorCollision(CDynamic* object, i32 destX, i32 destY, i3
     if (AxisProbe(destX, y) == TILEKIND_DEATH) {
         object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_TOUCHED_DEATH_TILE));
     }
-    i32 deltaY = destY - ScreenY(object);
+    i32 deltaY = destY - object->GetScreenY();
 
     for (i32 x = left; x <= right;) {
         TileCollisionKind kind = AxisProbe(x, y);
@@ -897,7 +898,7 @@ i32 CGameLevel::ResolveFloorCollision(CDynamic* object, i32 destX, i32 destY, i3
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015f090, 0x127)
 b32 CGameLevel::FindFloor(CDynamic* object, i32 x, i32 y, i32* floorY) {
-    i32 limit = ScreenY(object) + object->m_extent.bottom;
+    i32 limit = object->GetScreenY() + object->m_extent.bottom;
     for (i32 row = y; row >= limit; row--) {
         TileCollisionKind kind = AxisProbe(x, row);
         if (kind != TILEKIND_SOLID && kind != TILEKIND_GROUND) {
@@ -938,7 +939,7 @@ i32 CGameLevel::ResolveCeilingCollision(CDynamic* object, i32 destX, i32 destY, 
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015f340, 0x124)
 b32 CGameLevel::FindCeiling(CDynamic* object, i32 x, i32 y, i32* ceilingY) {
-    i32 limit = ScreenY(object) + object->m_extent.top - 1;
+    i32 limit = object->GetScreenY() + object->m_extent.top - 1;
     for (i32 row = y; row <= limit; row++) {
         TileCollisionKind kind = AxisProbe(x, row);
         if (kind != TILEKIND_SOLID) {
@@ -972,7 +973,7 @@ i32 CGameLevel::ClimbUp(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
     if (!IsTouchingClimb(object, destX, destY)) {
         i32 below = object->m_extent.bottom + destY + 1;
         i32 climbTop;
-        if (FindClimbTop(destX, below - destY + ScreenY(object), below, &climbTop)) {
+        if (FindClimbTop(destX, below - destY + object->GetScreenY(), below, &climbTop)) {
             if (climbTop > destY) {
                 destY = climbTop - object->m_extent.bottom - 1;
                 object->SetMoveMode(MOVE_GROUNDED);
@@ -1096,16 +1097,17 @@ b32 CGameLevel::CanLandOnPlatform(
     i32* landingY,
     i32 moveFlags
 ) {
-    if (platform->m_area.left != -1 && object->m_extent.left != -1 && ScreenY(object) <= destY) {
-        i32 platformLeft = platform->m_area.left + ScreenX(platform);
-        i32 platformRight = platform->m_area.right + ScreenX(platform);
-        i32 platformTop = platform->m_area.top + ScreenY(platform);
+    if (platform->m_area.left != -1 && object->m_extent.left != -1
+        && object->GetScreenY() <= destY) {
+        i32 platformLeft = platform->m_area.left + platform->GetScreenX();
+        i32 platformRight = platform->m_area.right + platform->GetScreenX();
+        i32 platformTop = platform->m_area.top + platform->GetScreenY();
         RECT bounds;
         object->ExtentAt(destX, destY, bounds);
         i32 left = bounds.left;
         i32 right = bounds.right;
         i32 bottom = bounds.bottom;
-        i32 previousBottom = bottom - destY + ScreenY(object);
+        i32 previousBottom = bottom - destY + object->GetScreenY();
         i32 deltaY = platform->m_deltaY;
         if (deltaY > 0) {
             deltaY = 0;
@@ -1150,9 +1152,9 @@ b32 CGameLevel::IsOnPlatform(
         return false;
     }
 
-    i32 platformLeft = platform->m_area.left + ScreenX(platform);
-    i32 platformRight = platform->m_area.right + ScreenX(platform);
-    i32 platformTop = platform->m_area.top + ScreenY(platform);
+    i32 platformLeft = platform->m_area.left + platform->GetScreenX();
+    i32 platformRight = platform->m_area.right + platform->GetScreenX();
+    i32 platformTop = platform->m_area.top + platform->GetScreenY();
     i32 right = object->m_extent.right + destX;
     i32 left = object->m_extent.left + destX;
     i32 bottom = object->m_extent.bottom + destY;
@@ -1186,26 +1188,26 @@ b32 CGameLevel::GetTileSpan(i32 x, i32 y, i32* left, i32* right) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160080, 0x187)
 b32 CGameLevel::IsOnGround(CDynamic* object, i32 deltaX) {
-    i32 y = ScreenY(object) + object->m_extent.bottom + 1;
-    return AxisProbe(ScreenX(object) + deltaX, y) == TILEKIND_SOLID
-           || AxisProbe(ScreenX(object) + deltaX, y) == TILEKIND_GROUND;
+    i32 y = object->GetScreenY() + object->m_extent.bottom + 1;
+    return AxisProbe(object->GetScreenX() + deltaX, y) == TILEKIND_SOLID
+           || AxisProbe(object->GetScreenX() + deltaX, y) == TILEKIND_GROUND;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160210, 0x234)
 b32 CGameLevel::IsOnFloor(CDynamic* object, i32 deltaX) {
-    i32 y = ScreenY(object) + object->m_extent.bottom + 1;
-    return AxisProbe(ScreenX(object) + deltaX, y) == TILEKIND_SOLID
-           || AxisProbe(ScreenX(object) + deltaX, y) == TILEKIND_GROUND
-           || AxisProbe(ScreenX(object) + deltaX, y) == TILEKIND_CLIMB;
+    i32 y = object->GetScreenY() + object->m_extent.bottom + 1;
+    return AxisProbe(object->GetScreenX() + deltaX, y) == TILEKIND_SOLID
+           || AxisProbe(object->GetScreenX() + deltaX, y) == TILEKIND_GROUND
+           || AxisProbe(object->GetScreenX() + deltaX, y) == TILEKIND_CLIMB;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160450, 0xd6)
 b32 CGameLevel::IsSolidAbove(CDynamic* object, i32 deltaY) {
-    return AxisProbe(ScreenX(object), ScreenY(object) + object->m_extent.top + deltaY)
+    return AxisProbe(object->GetScreenX(), object->GetScreenY() + object->m_extent.top + deltaY)
            == TILEKIND_SOLID;
 }
 
@@ -1310,14 +1312,14 @@ u32 CGameLevel::DeflateMainBlock(const Bytef* src, u32 srcLen, Bytef* dest, u32 
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001608c0, 0xc0)
 TileCollisionKind CGameLevel::GetTileAtFeet(CDynamic* object, i32 deltaX) {
-    return AxisProbe(ScreenX(object) + deltaX, object->m_extent.bottom + ScreenY(object));
+    return AxisProbe(object->GetScreenX() + deltaX, object->m_extent.bottom + object->GetScreenY());
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160980, 0xc0)
 TileCollisionKind CGameLevel::GetTileAtHead(CDynamic* object, i32 deltaX) {
-    return AxisProbe(ScreenX(object) + deltaX, object->m_extent.top + ScreenY(object));
+    return AxisProbe(object->GetScreenX() + deltaX, object->m_extent.top + object->GetScreenY());
 }
 
 // @dead-code
@@ -1331,8 +1333,8 @@ b32 CGameLevel::DropToFloor(CDynamic* object, i32 unused) {
         return false;
     }
 
-    i32 x = ScreenX(object);
-    i32 y = object->m_extent.bottom + ScreenY(object);
+    i32 x = object->GetScreenX();
+    i32 y = object->m_extent.bottom + object->GetScreenY();
     TileCollisionKind kind = AxisProbe(x, y);
 
     i32 startY = y;
@@ -1345,7 +1347,7 @@ b32 CGameLevel::DropToFloor(CDynamic* object, i32 unused) {
         kind = AxisProbe(x, y);
     }
 
-    SetScreenY(object, ScreenY(object) + y - startY - 1);
+    object->SetScreenY(object->GetScreenY() + y - startY - 1);
     return true;
 }
 

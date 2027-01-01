@@ -19,9 +19,7 @@
 #include <Gruntz/PreviewState.h>
 #include <Gruntz/RezSync.h>
 #include <Gruntz/Sound.h>
-#include <Gruntz/SoundInline.h>
 #include <Gruntz/SoundMgr.h>
-#include <Gruntz/SoundMgrInline.h>
 #include <Gruntz/SoundState.h>
 #include <Gruntz/State.h>
 #include <RezMgr/rezmgr.h>
@@ -65,10 +63,7 @@ b32 CPreviewState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousSta
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000de140, 0x33)
 void CPreviewState::Term() {
-    CSoundMgr* soundRegistry = m_world->SoundRegistry();
-    if (soundRegistry->GetSoundStream() != NULL) {
-        soundRegistry->GetSoundStream()->StopAllStreams();
-    }
+    m_world->SoundRegistry()->StopAllStreams();
     m_world->SoundRegistry()->RemoveWithPrefix("PREVIEW", "_");
     CState::Term();
 }
@@ -172,7 +167,7 @@ void CPreviewState::ShowNextPreviewScreen() {
     if (!LoadScreen(m_currentPreviewName, 0, 0, 0, 0, true)) {
         failed = true;
     } else {
-        PlayRegistryCueIfElapsed(m_world->SoundRegistry(), "GAME_TELEPORTEROPEN");
+        m_world->SoundRegistry()->PlaySound("GAME_TELEPORTEROPEN");
         FadeSineToBuffer(80, 1000, 0, true);
     }
     m_previewCountdownMs = PREVIEW_DISPLAY_MS;

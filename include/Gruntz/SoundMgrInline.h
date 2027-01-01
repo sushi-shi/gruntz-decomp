@@ -1,6 +1,0 @@
-#ifndef GRUNTZ_SOUNDMGRINLINE_H
-#define GRUNTZ_SOUNDMGRINLINE_H
-
-#include <Gruntz/SoundMgr.h>
-
-#endif // GRUNTZ_SOUNDMGRINLINE_H

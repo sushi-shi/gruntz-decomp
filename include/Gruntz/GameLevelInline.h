@@ -9,22 +9,6 @@ static inline void SetLevelViewport(LevelCoordRect* rect, i32 w, i32 h) {
     SET_RECT_COMPONENTS(*rect, 0, 0, w - 1, h - 1);
 }
 
-static inline i32 ScreenX(const CDynamic* object) {
-    return object->m_screenX;
-}
-
-static inline i32 ScreenY(const CDynamic* object) {
-    return object->m_screenY;
-}
-
-static inline void SetScreenX(CDynamic* object, i32 x) {
-    object->m_screenX = x;
-}
-
-static inline void SetScreenY(CDynamic* object, i32 y) {
-    object->m_screenY = y;
-}
-
 RVA(0x000d53a0, 0x19)
 inline i32 CLevelPlane::GetTileHandle(i32 tileX, i32 tileY) {
     i32 index = m_tileRowOffsets[tileY] + tileX;

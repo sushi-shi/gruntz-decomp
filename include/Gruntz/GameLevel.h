@@ -248,10 +248,6 @@ private:
     i32 ResolveLeftX(CDynamic* t, i32 x, i32 y);
     i32 ResolveBottomY(CDynamic* t, i32 x, i32 y);
     i32 ResolveTopY(CDynamic* t, i32 x, i32 y);
-    i32 BacktrackRightX(CDynamic* t, i32 x, i32 y);
-    i32 BacktrackLeftX(CDynamic* t, i32 x, i32 y);
-    i32 BacktrackBottomY(CDynamic* t, i32 x, i32 y);
-    i32 BacktrackTopY(CDynamic* t, i32 x, i32 y);
 
 public:
     LevelCoordRect m_viewportRect;

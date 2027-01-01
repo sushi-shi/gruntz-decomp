@@ -138,10 +138,6 @@ public:
     RECT m_clip;
 };
 
-#define SET_SCREEN_POS(node, x, y)                                                                 \
-    (node)->SetScreenX(x);                                                                         \
-    (node)->SetScreenY(y)
-
 #define SET_DRAW_FILL_SPLIT(activeNode, node, mode, table)                                         \
     activeNode->m_hasShadeOverride = true;                                                         \
     node->m_shadeMode = mode;                                                                      \
