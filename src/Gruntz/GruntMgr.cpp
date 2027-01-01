@@ -3924,7 +3924,6 @@ b32 CGruntMgr::ExplodeBomb(i32 centerX, i32 centerY, i32 radiusTiles, i32 killer
     return true;
 }
 
-// @early-stop
 RVA(0x0007b930, 0x3e0)
 b32 CGruntMgr::ApplyGruntAreaEffect(
     i32 x,
@@ -3933,14 +3932,13 @@ b32 CGruntMgr::ApplyGruntAreaEffect(
     GruntAreaEffectKind effect,
     i32 killerPlayerIndex
 ) {
-    i32 radiusPx = radiusTiles << TILE_SHIFT_PX;
     RECT area;
     SET_RECT_XY_EXTENTS(
         area,
-        x - radiusPx - GRUNT_BODY_HALF_PX,
-        x + radiusPx + GRUNT_BODY_HALF_PX,
-        y - radiusPx - GRUNT_BODY_HALF_PX,
-        y + radiusPx + GRUNT_BODY_HALF_PX
+        x - radiusTiles * TILE_SIZE_PX - GRUNT_BODY_HALF_PX,
+        x + radiusTiles * TILE_SIZE_PX + GRUNT_BODY_HALF_PX,
+        y - radiusTiles * TILE_SIZE_PX - GRUNT_BODY_HALF_PX,
+        y + radiusTiles * TILE_SIZE_PX + GRUNT_BODY_HALF_PX
     );
     i32 maxTileX = m_world->GetLevel()->m_mainPlane->GetTileColumns() - 2;
     i32 maxTileY = m_world->GetLevel()->m_mainPlane->GetTileRows() - 2;
