@@ -326,7 +326,7 @@ public:
 
     b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
 
-    i32 SerializeHeader(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
+    b32 SerializeHeader(CArchiver* ar, SerialMode mode, LogicTypeId typeId, i32 payload);
     b32 Save(CArchiver* ar);
     b32 Load(CArchiver* ar);
 

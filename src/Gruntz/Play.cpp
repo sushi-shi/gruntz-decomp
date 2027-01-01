@@ -138,42 +138,42 @@
 GZ_ENUM_BEGIN(ToolCursorId)
     CURSOR_POINTER = 0,
     CURSOR_CHIP_FIRST = 1,
-    CURSOR_CHIP_LAST = 0x26,
-    CURSOR_FLAILINGGRUNT = 0x66,
-    CURSOR_TOOL_HANDZ = 0xc8,
+    CURSOR_CHIP_LAST = 38,
+    CURSOR_FLAILINGGRUNT = 102,
+    CURSOR_TOOL_HANDZ = 200,
     CURSOR_TOOL_FIRST = CURSOR_TOOL_HANDZ,
-    CURSOR_TOOL_BOMBZ = 0xc9,
-    CURSOR_TOOL_BOOMERANGZ = 0xca,
-    CURSOR_TOOL_BRICKZ = 0xcb,
-    CURSOR_TOOL_CLUBZ = 0xcc,
-    CURSOR_TOOL_GAUNTLETZ = 0xcd,
-    CURSOR_TOOL_GLOVEZ = 0xce,
-    CURSOR_TOOL_GOOBERZ = 0xcf,
-    CURSOR_TOOL_GRAVITYBOOTZ = 0xd0,
-    CURSOR_TOOL_GUNHATZ = 0xd1,
-    CURSOR_TOOL_NERFGUNZ = 0xd2,
-    CURSOR_TOOL_ROCKZ = 0xd3,
-    CURSOR_TOOL_SHIELDZ = 0xd4,
-    CURSOR_TOOL_SHOVELZ = 0xd5,
-    CURSOR_TOOL_SPRINGZ = 0xd6,
-    CURSOR_TOOL_SPYZ = 0xd7,
-    CURSOR_TOOL_SWORDZ = 0xd8,
-    CURSOR_TOOL_TIMEBOMBZ = 0xd9,
-    CURSOR_TOOL_TOOBZ = 0xda,
-    CURSOR_TOOL_WANDZ = 0xdb,
-    CURSOR_TOOL_WARPSTONEZ = 0xdc,
-    CURSOR_TOOL_WELDERZ = 0xdd,
-    CURSOR_TOOL_WINGZ = 0xde,
-    CURSOR_TOOL_BABYWALKERZ = 0xdf,
-    CURSOR_TOOL_BEACHBALLZ = 0xe0,
-    CURSOR_TOOL_BIGWHEELZ = 0xe1,
-    CURSOR_TOOL_GOKARTZ = 0xe2,
-    CURSOR_TOOL_JACKINTHEBOXZ = 0xe3,
-    CURSOR_TOOL_JUMPROPEZ = 0xe4,
-    CURSOR_TOOL_POGOSTICKZ = 0xe5,
-    CURSOR_TOOL_SCROLLZ = 0xe6,
-    CURSOR_TOOL_SQUEAKTOYZ = 0xe7,
-    CURSOR_TOOL_YOYOZ = 0xe8
+    CURSOR_TOOL_BOMBZ = 201,
+    CURSOR_TOOL_BOOMERANGZ = 202,
+    CURSOR_TOOL_BRICKZ = 203,
+    CURSOR_TOOL_CLUBZ = 204,
+    CURSOR_TOOL_GAUNTLETZ = 205,
+    CURSOR_TOOL_GLOVEZ = 206,
+    CURSOR_TOOL_GOOBERZ = 207,
+    CURSOR_TOOL_GRAVITYBOOTZ = 208,
+    CURSOR_TOOL_GUNHATZ = 209,
+    CURSOR_TOOL_NERFGUNZ = 210,
+    CURSOR_TOOL_ROCKZ = 211,
+    CURSOR_TOOL_SHIELDZ = 212,
+    CURSOR_TOOL_SHOVELZ = 213,
+    CURSOR_TOOL_SPRINGZ = 214,
+    CURSOR_TOOL_SPYZ = 215,
+    CURSOR_TOOL_SWORDZ = 216,
+    CURSOR_TOOL_TIMEBOMBZ = 217,
+    CURSOR_TOOL_TOOBZ = 218,
+    CURSOR_TOOL_WANDZ = 219,
+    CURSOR_TOOL_WARPSTONEZ = 220,
+    CURSOR_TOOL_WELDERZ = 221,
+    CURSOR_TOOL_WINGZ = 222,
+    CURSOR_TOOL_BABYWALKERZ = 223,
+    CURSOR_TOOL_BEACHBALLZ = 224,
+    CURSOR_TOOL_BIGWHEELZ = 225,
+    CURSOR_TOOL_GOKARTZ = 226,
+    CURSOR_TOOL_JACKINTHEBOXZ = 227,
+    CURSOR_TOOL_JUMPROPEZ = 228,
+    CURSOR_TOOL_POGOSTICKZ = 229,
+    CURSOR_TOOL_SCROLLZ = 230,
+    CURSOR_TOOL_SQUEAKTOYZ = 231,
+    CURSOR_TOOL_YOYOZ = 232
 GZ_ENUM_END(ToolCursorId)
 
 GZ_ENUM_CONST_BEGIN(EdgeScrollLayout)
@@ -858,7 +858,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
     b32 areaChanged = false;
     b32 levelChanged = false;
     char name[32];
-    i32 loadedAssetGroups[37];
+    b32 loadedAssetGroups[37];
 
     m_inputBlocked = true;
     g_frameDelta = 0;
@@ -1560,7 +1560,7 @@ b32 CPlay::OnChar(i32 charCode, long keyData) {
     if (m_waitingForStart != false) {
 
         if (StartLevelPlay() == 0) {
-            m_mgr->ReportError(IDX(IDS_INITIALIZE_GAME), 0x456);
+            m_mgr->ReportError(IDX(IDS_INITIALIZE_GAME), 1110);
         }
         return true;
     }
@@ -2162,7 +2162,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             SelectCursor(IDX(CURSOR_POINTER));
             return true;
         }
-        m_statusBar->FinishResourcePlacement(0, pickup);
+        m_statusBar->FinishResourcePlacement(false, pickup);
         SelectCursor(IDX(CURSOR_POINTER));
         if (column == 0) {
             if (row == RESOURCE_ROW_TOP) {
@@ -2309,7 +2309,7 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
     }
     if (m_waitingForStart != false) {
         if (!StartLevelPlay()) {
-            m_mgr->ReportError(IDX(IDS_INITIALIZE_GAME), 0x457);
+            m_mgr->ReportError(IDX(IDS_INITIALIZE_GAME), 1111);
         }
         return true;
     }
@@ -2415,7 +2415,7 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
                 }
             }
             m_pickupPlacementActive = false;
-            m_statusBar->FinishResourcePlacement(0, m_selectedCursorId);
+            m_statusBar->FinishResourcePlacement(false, m_selectedCursorId);
             SelectCursor(IDX(CURSOR_POINTER));
             return true;
         }
@@ -2497,7 +2497,7 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
         SetCursor(IDX(CURSOR_POINTER), false);
         i32 tab = m_statusBar->HitTestSideTabs(x, y);
         if (tab != -1) {
-            m_statusBar->SelectUnitAndCenterCamera(tab, 0);
+            m_statusBar->SelectUnitAndCenterCamera(tab, false);
             return true;
         }
 
@@ -2586,7 +2586,7 @@ b32 CPlay::OnLButtonDblClick(u16 keyFlags, i32 x, i32 y) {
 
     i32 tab = m_statusBar->HitTestSideTabs(x, y);
     if (tab != -1) {
-        m_statusBar->SelectUnitAndCenterCamera(tab, 1);
+        m_statusBar->SelectUnitAndCenterCamera(tab, true);
         return true;
     }
 
@@ -2663,7 +2663,7 @@ b32 CPlay::OnRButtonDown(u16 keyFlags, i32 x, i32 y) {
     }
     if (m_waitingForStart != false) {
         if (!StartLevelPlay()) {
-            m_mgr->ReportError(IDX(IDS_INITIALIZE_GAME), 0x458);
+            m_mgr->ReportError(IDX(IDS_INITIALIZE_GAME), 1112);
         }
         return true;
     }
@@ -6551,7 +6551,7 @@ b32 CPlay::ResetCursor() {
     }
     if (m_pickupPlacementActive != false) {
         m_pickupPlacementActive = false;
-        m_statusBar->FinishResourcePlacement(0, m_selectedCursorId);
+        m_statusBar->FinishResourcePlacement(false, m_selectedCursorId);
         SelectCursor(IDX(CURSOR_POINTER));
         changed = true;
     }
