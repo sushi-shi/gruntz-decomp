@@ -16,18 +16,6 @@
         (grunt)->m_coordList.RemoveAll();                                                          \
     }
 
-#define RECYCLE_GRUNT_COORDS_VIA_NEXTDATA(grunt)                                                   \
-    {                                                                                              \
-        POSITION position = (grunt)->m_coordList.GetHeadPosition();                                \
-        while (position != NULL) {                                                                 \
-            CPoint* coord = (grunt)->GetNextCoord(position);                                       \
-            if (coord != NULL) {                                                                   \
-                g_coordPool.Push(coord);                                                           \
-            }                                                                                      \
-        }                                                                                          \
-        (grunt)->m_coordList.RemoveAll();                                                          \
-    }
-
 #define RECYCLE_HEAD_COORD(list)                                                                   \
     {                                                                                              \
         CPoint* head = static_cast<CPoint*>((list).RemoveHead());                                  \

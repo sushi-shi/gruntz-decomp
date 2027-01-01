@@ -110,8 +110,6 @@ inline i32 CImageSet::SetKey(const char* src) {
 }
 
 // Caller-shape fallbacks for sites where VC5 cannot preserve the GetAt expansion.
-#define IMAGE_SET_CONTAINS_FRAME(imageSet, index)                                                  \
-    imageSet->GetMinIndex() <= index && imageSet->GetMaxIndex() >= index
 #define IMAGE_SET_FRAME_AT_UNCHECKED(imageSet, index)                                              \
     static_cast<CImage*>(imageSet->m_frames.GetAt(index))
 

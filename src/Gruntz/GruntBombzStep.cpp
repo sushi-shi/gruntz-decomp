@@ -67,7 +67,7 @@ b32 CGrunt::UpdateBombz() {
         && m_hasExtent != false && static_cast<u32>(GetDwell()) > DWELL_WANDER_MS) {
         if (IsArrivalRerollPending()) {
             CDynamic* object = m_object;
-            SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
+            SELECT_RANDOM_EXTENT_POINT(object, spanX, spanY, destination)
             MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), 1, 0);
             i32 routeLength = CoordCount();
             if (routeLength != 0 && routeLength > Max(spanX, spanY)) {

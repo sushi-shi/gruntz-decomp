@@ -98,7 +98,7 @@ b32 CGrunt::UpdateDumbChaser() {
             if (m_idleVariantActive == false && m_hasExtent != false
                 && static_cast<u32>(GetDwell()) > DWELL_WANDER_MS) {
                 CDynamic* object = m_object;
-                SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
+                SELECT_RANDOM_EXTENT_POINT(object, spanX, spanY, destination)
                 if (static_cast<u32>(destination.x) < g_pGruntzMgr->GetMapMgr()->GetWidth()
                     && static_cast<u32>(destination.y) < g_pGruntzMgr->GetMapMgr()->GetHeight()) {
                     MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), 1, 0);

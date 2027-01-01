@@ -178,8 +178,6 @@ typedef i32 (CUserLogic::*CActHandler)();
     m_previousAnimationActId = m_logicRecord->m_eventCode;                                         \
     m_logicRecord->m_eventCode = ActFindId(key)
 
-#define APPLY_NAME_INLINE(name) m_wwdObject->SetImageSetByName(name)
-
 #define SET_IMAGE_FRAME_BY_NAME(name, frame) m_wwdObject->SetImageFrameByName(name, frame)
 
 #define ADVANCE_CURRENT_ANIMATION_CURSOR(cursor, elapsed)                                          \
@@ -193,8 +191,6 @@ typedef i32 (CUserLogic::*CActHandler)();
 
 #define ADD_OBJECT_FLAGS(bits) m_wwdObject->AddFlags(bits)
 
-#define HIDE_OBJECT_INLINE() m_wwdObject->Hide()
-
 #define INITIALIZE_DEFAULT_CYCLE_ANIMATION                                                         \
     SET_ANIMATION_ACT("A");                                                                        \
     if (m_wwdObject->GetAnimationCursor().GetAnimation() == NULL) {                                \
@@ -203,7 +199,7 @@ typedef i32 (CUserLogic::*CActHandler)();
 
 #define DELETE_OBJECT_IF(condition)                                                                \
     if (condition) {                                                                               \
-        ADD_OBJECT_FLAGS(0x10000);                                                                 \
+        ADD_OBJECT_FLAGS(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));                                \
     }
 
 #define APPLY_FIRST_ANIMATION_FRAME_SPRITE(name, animation, record)                                \
@@ -237,12 +233,6 @@ typedef i32 (CUserLogic::*CActHandler)();
     if (!CWapX::Archive(ar, mode, typeId, object)) {                                               \
         return 0;                                                                                  \
     }
-
-#define SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_FROM(baseAr, stateAr, mode, typeId, object)       \
-    if (!CUserLogic::Archive(baseAr, mode, typeId, object)) {                                      \
-        return 0;                                                                                  \
-    }                                                                                              \
-    return CWapX::Archive(stateAr, mode, typeId, object) != 0;
 
 #define SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_FROM_OR_RETURN(                                   \
     baseAr,                                                                                        \

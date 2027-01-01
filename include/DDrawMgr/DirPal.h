@@ -22,16 +22,6 @@ extern HINSTANCE g_resModule;
         entries[index].peFlags = 0;                                                                \
     }
 
-#define COPY_RGB_PALETTE_DO(entries, rgb, index, count)                                            \
-    i32 index = 0;                                                                                 \
-    do {                                                                                           \
-        entries[index].peRed = *rgb++;                                                             \
-        entries[index].peGreen = *rgb++;                                                           \
-        entries[index].peBlue = *rgb++;                                                            \
-        entries[index].peFlags = 0;                                                                \
-        index++;                                                                                   \
-    } while (index < count);
-
 #define COPY_BGRX_PALETTE(entries, colors, index, count)                                           \
     for (i32 index = 0; index < count; index++) {                                                  \
         entries[index].peRed = colors[index].rgbRed;                                               \

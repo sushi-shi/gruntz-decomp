@@ -16,15 +16,6 @@
 
 #define GRUNT_IS_USING_TOY() (IsAnimationAct("G") || IsAnimationAct("L") || IsAnimationAct("P"))
 
-#define COMPLETE_ACTIVE_PICKUP()                                                                   \
-    (IsAnimationAct("J") && (RestorePreviousAppearance(), ApplyPendingPickup(), true))
-
-#define SETTLE_ACTIVE_TUBE_MOVE() (IsAnimationAct("N") && (SettleTubeMove(), true))
-
-#define TERMINATE_ACTIVE_BOMB_RUN(result)                                                          \
-    (((result) = (GetAnimationActName() == "M"))                                                   \
-     && (m_gruntMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1), true))
-
 inline void ApplyGruntPalette(CGrunt* grunt, i32 colorIndex, b32 usingToy) {
     CShadeTable* table = g_pGruntzMgr->GruntPalettes()->GetShadeTable(colorIndex, usingToy);
     CSprite* sprite = grunt->GetSpriteObject();

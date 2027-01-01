@@ -12,20 +12,9 @@
 #define GRUNT_OBJECT_AT_SAVED_SCREEN_POS(object, grunt)                                            \
     object->m_screenX == grunt->m_tilePx.x && object->m_screenY == grunt->m_tilePx.y
 
-#define GRUNT_SCREEN_Y_AT_SAVED_POS(object, grunt) object->m_screenY == grunt->m_tilePx.m_y
-#define GRUNT_SCREEN_X_NOT_AT_SAVED_POS(object, grunt) object->m_screenX != grunt->m_tilePx.m_x
-#define GRUNT_SCREEN_Y_NOT_AT_SAVED_POS(object, grunt) object->m_screenY != grunt->m_tilePx.m_y
-
-#define GRUNT_OBJECT_NOT_AT_SELF_SAVED_SCREEN_POS(object)                                          \
-    object->m_screenX != m_tilePx.m_x || object->m_screenY != m_tilePx.m_y
-
-#define GRUNT_X_AT_SAVED_POS(x, grunt) ((x) == (grunt)->m_tilePx.m_x)
 #define DECLARE_TILE_CENTER(object, pixelX, pixelY)                                                \
     i32 pixelX = (object->m_screenX & ~TILE_MASK_PX) + TILE_HALF_PX;                               \
     i32 pixelY = (object->m_screenY & ~TILE_MASK_PX) + TILE_HALF_PX;
-
-#define PIXEL_PAIR_NOT_AT_POSITION(pixelX, pixelY, savedX, savedY)                                 \
-    pixelX != savedX || pixelY != savedY
 
 #define ATTACK_GRUNT(target)                                                                       \
     AttackGrunt(                                                                                   \
@@ -42,15 +31,6 @@
         DeletePathList();                                                                          \
         m_aiState = AISTATE_RETREAT;                                                               \
     } while (0)
-
-#define COPY_LAST_TILE_TO_DEFENDER                                                                 \
-    m_defenderPx.m_x = m_tilePx.m_x;                                                               \
-    m_defenderPx.m_y = m_tilePx.m_y;
-
-#define SET_GRUNT_ARRIVAL_TARGET(target)                                                           \
-    StopGrunt(1, 1);                                                                               \
-    m_arrivalCell.m_x = target->GetPlayerIndex();                                                  \
-    m_arrivalCell.m_y = target->GetUnitIndex()
 
 #define FIND_CLOSEST_ENEMY(grunt, inToolArea)                                                      \
     CGrunt* grunt = m_gruntMgr->GetClosestEnemyGrunt(this);                                        \

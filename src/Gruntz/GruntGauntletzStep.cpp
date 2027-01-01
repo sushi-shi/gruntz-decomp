@@ -112,7 +112,7 @@ b32 CGrunt::UpdateGauntletz() {
                 && static_cast<u32>(GetDwell()) > DWELL_WANDER_MS) {
                 if (IsArrivalRerollPending()) {
                     CDynamic* object = m_object;
-                    SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
+                    SELECT_RANDOM_EXTENT_POINT(object, spanX, spanY, destination)
                     if (g_pGruntzMgr->GetMapMgr()->IsValidTile(destination.x, destination.y)) {
                         MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), 1, 0);
                     }
