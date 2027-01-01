@@ -56,9 +56,98 @@ DATA(3) int thing;
 
     def test_malformed_or_unknown_annotations_fail(self):
         for source in ('RVA(1)', 'DATA(1, 2)', 'DATA_COMPGEN(1, call(2)',
-                       'RVA_FUTURE(1)', 'GRUNTZ_EMIT_META', '/* unterminated', '"unterminated'):
+                       'RVA_FUTURE(1)', 'GRUNTZ_EMIT_META', '/* unterminated', '"unterminated',
+                       '#if defined(__clang__) && X\n#endif', '#ifdef X\n', '#endif\n',
+                       '#ifdef X\n#elif defined(__clang__)\n#endif'):
             with self.subTest(source=source), self.assertRaises(ValueError):
                 clean_source(source)
+
+    def test_what_stood_alone_leaves_no_line(self):
+        self.assertEqual(clean_source('''#include <StdAfx.h>
+
+// The owner.
+// @early-stop
+RVA(0x1000, 0x10)
+b32 CThing::Is() const { // why
+    // Retail has the test here.
+
+    DATA(0x2000)
+    static i32 s_count; /* a count */
+    return Ask(/* who */ m_owner, DATA_COMPGEN(0x3000, 0.5f)) /* else */ != false;
+    // behind it
+}
+
+RVA_COMPGEN(0x1010, 0x1, ??1CThing@@UAE@XZ)
+RVA_DYNINIT(0x1020, 0x2, s_thing)
+
+DATA(0x4000) CThing s_thing;
+struct CPart : CThing {
+public:
+    // --- the vtable
+
+    void Draw(i32 x) OVERRIDE;
+    void Draw(i32 x, i32 y)
+        OVERRIDE;
+    b32 Is() const OVERRIDE { return true; }
+};
+'''), '''#include <StdAfx.h>
+
+b32 CThing::Is() const {
+    static i32 s_count;
+    return Ask(m_owner, 0.5f) != false;
+}
+
+CThing s_thing;
+struct CPart : CThing {
+public:
+    void Draw(i32 x);
+    void Draw(i32 x, i32 y);
+    b32 Is() const { return true; }
+};
+''')
+
+    def test_a_macro_keeps_its_lines(self):
+        macro = ('#define DRAW(x)        \\\n    do {               \\\n        Draw(x);       \\\n'
+                 '    } while (0)\n')
+        self.assertEqual(clean_source(macro), macro)
+        self.assertEqual(clean_source(macro.replace('        Draw', '        // Why.    \\\n'
+                                                    '        Draw', 1).replace('// Why.', '/* Why. */')),
+                         macro)
+        self.assertEqual(clean_source('#define A \\\n    1 \\\n    /* last */\nint a;\n'),
+                         '#define A \\\n    1\nint a;\n')
+
+    def test_what_only_clang_reads_goes(self):
+        self.assertEqual(clean_source('''#ifdef __clang__
+#if X
+#define MFC_MESSAGE_MAP_CLASS(theClass) typedef theClass MapClass;
+#endif
+#else
+#define MFC_MESSAGE_MAP_CLASS(theClass)
+#endif
+class CDialog1 : CDialog {
+    void OnOk();
+
+    MFC_MESSAGE_MAP_CLASS(CDialog1)
+    DECLARE_MESSAGE_MAP()
+};
+#if !defined(__clang__)
+#if X
+int a;
+#else
+int b;
+#endif
+#endif
+'''), '''class CDialog1 : CDialog {
+    void OnOk();
+
+    DECLARE_MESSAGE_MAP()
+};
+#if X
+int a;
+#else
+int b;
+#endif
+''')
 
 
 class OutputSafety(unittest.TestCase):

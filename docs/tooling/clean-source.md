@@ -23,17 +23,34 @@ future exports must then use a different destination.
 `gruntz ripple export` makes an export the next commit of the generated source
 branch and checks a fresh clone of it; see [branches](ripple.md).
 
-The lexer removes project comments and `RVA`, `DATA`, compiler-generated and
-dynamic-initializer labels. `DATA_COMPGEN` becomes its value expression;
-`OVERRIDE` disappears for VC5. `rva.h` becomes `ProjectInts.h`, which brings
-the integer types and nothing else. It stays a header of its own because cl 5.0
-counts each header file it opens as one
-[name in front](../vc5/names-in-front.md), and without it a few functions
-compile differently. Strings and license notices survive; unknown
-annotation forms fail generation. Vendor files retain their original contents.
-The source manifest supplies compilation units and compiler flags. Matching
-configuration, annotations, score tables, analysis tools and test suites are
-excluded. The exported flake has only the pinned Nixpkgs input and build tools.
+The lexer ([lexer.py](../../scripts/gruntz/clean/lexer.py)) gives the text as if
+the reconstruction had left nothing in it:
+
+- Project comments go, and so do the labels `RVA`, `DATA`, `DATA_MESSAGE_MAP`,
+  `RVA_COMPGEN` and `RVA_DYNINIT`. `DATA_COMPGEN` becomes its value expression;
+  `OVERRIDE` disappears for VC5.
+- What only Clang reads goes: our tools parse the sources with it and nothing
+  compiles with it. `#ifdef __clang__` and its like leave the branch cl takes, and
+  `MFC_MESSAGE_MAP_CLASS` goes with its definition.
+- A line that held nothing else goes with them, and no blank line is left at
+  the edge of a block. A macro over several lines keeps its lines. Nothing is
+  formatted: every other character is the reconstruction's.
+- `rva.h` becomes `ProjectInts.h`, which brings the integer types and nothing
+  else. It stays a header of its own because cl 5.0 counts each header file it
+  opens as one [name in front](../vc5/names-in-front.md), and without it a few
+  functions compile differently.
+- Strings and license notices survive. An unknown annotation, or a condition on
+  Clang of another form, fails generation.
+
+Vendor files retain their original contents. Matching configuration, score
+tables, analysis tools and test suites are excluded. The exported flake has only
+the pinned Nixpkgs input and build tools.
+
+Everything about the build comes from the files the reconstruction's build
+reads, at each export: units, sources, [flag profiles](../vc5/project-settings.md)
+and precompiled headers from `config/units.toml`, libraries and members from
+`config/link_archives.tsv` and `link_order.tsv`. A new profile, a renamed library
+or a split file needs no change of the exporter.
 
 The shared Nix toolchain definition and low-level Wine compiler/resource/linker
 bridges are reused. Exported builds use their own Wine prefix. No retail
