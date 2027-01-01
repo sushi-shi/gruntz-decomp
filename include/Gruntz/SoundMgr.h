@@ -29,13 +29,13 @@ public:
         return m_silentMode;
     }
 
+    // clang-format off: an inserted brace pair makes the body dearer in the inline budget
     RVA(0x00114120, 0x70)
     b32 PlaySound(const char* key) {
         if (!m_silentMode) {
             CSound* cue = GetSound(key);
-            if (cue != NULL) {
-                return cue->Play(g_soundVolumePercent, 0, 0, false);
-            }
+            if (cue)
+                return cue->Play(g_soundVolumePercent, 0, 0, 0);
         }
         return false;
     }
@@ -43,12 +43,12 @@ public:
     b32 PlaySound(const char* key, i32 volumePercent, b32 looping = false) {
         if (!m_silentMode) {
             CSound* cue = GetSound(key);
-            if (cue != NULL) {
+            if (cue)
                 return cue->Play(volumePercent, 0, 0, looping);
-            }
         }
         return false;
     }
+    // clang-format on
 
     void StopAllStreams() {
         if (m_soundStream != NULL) {

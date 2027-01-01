@@ -32,17 +32,17 @@ public:
     i32 LoadFromFile(char* path);
     i32 LoadFromSource(CRezItm* source);
 
+    // clang-format off: an inserted brace pair makes the body dearer in the inline budget
     RVA(0x0001f940, 0x4c)
     i32 Play(i32 volumePercent, i32 panPercent, i32 frequencyOffsetPercent, b32 looping) {
-        if (g_soundEnabled == false) {
+        if (!g_soundEnabled)
             return 0;
-        }
-        if (g_engineTimeMs - m_lastPlayTimeMs < m_replayDelayMs) {
+        if (g_engineTimeMs - m_lastPlayTimeMs < m_replayDelayMs)
             return 0;
-        }
         m_lastPlayTimeMs = g_engineTimeMs;
         return m_sound->AcquireAndPlay(volumePercent, panPercent, frequencyOffsetPercent, looping);
     }
+    // clang-format on
 
     i32 PlaySpatialized(i32 sourceX, i32 listenerX, i32 maxPanOffsetPx, i32 fullPanOffsetPx);
 
