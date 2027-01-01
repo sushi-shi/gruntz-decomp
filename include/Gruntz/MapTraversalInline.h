@@ -14,8 +14,7 @@ inline b32 CMapMgr::CanStepBetween(
     if (sourceX == targetX && sourceY == targetY) {
         return true;
     }
-    u32 width = m_width;
-    if (static_cast<u32>(targetX) >= width || static_cast<u32>(targetY) >= m_height) {
+    if (static_cast<u32>(targetX) >= m_width || static_cast<u32>(targetY) >= m_height) {
         return false;
     }
     BrickzCell** rows = m_rows;
@@ -32,31 +31,39 @@ inline b32 CMapMgr::CanStepBetween(
     i32 dy = targetY - sourceY;
     if (dx != 0 && dy != 0) {
         if (dx > 0 && dy > 0) {
+            BrickzCell* sourceRow = source + m_width;
+            BrickzCell* targetRow = target - m_width;
             if (((source + 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
-                || ((source + width)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
+                || (sourceRow->m_flags & BRICKZ_CELL_ROUTE_MASKB)
                 || ((target - 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
-                || ((target - width)->m_flags & BRICKZ_CELL_ROUTE_MASKB)) {
+                || (targetRow->m_flags & BRICKZ_CELL_ROUTE_MASKB)) {
                 return false;
             }
         } else if (dx < 0 && dy > 0) {
+            BrickzCell* sourceRow = source + m_width;
+            BrickzCell* targetRow = target - m_width;
             if (((source - 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
-                || ((source + width)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
+                || (sourceRow->m_flags & BRICKZ_CELL_ROUTE_MASKB)
                 || ((target + 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
-                || ((target - width)->m_flags & BRICKZ_CELL_ROUTE_MASKB)) {
+                || (targetRow->m_flags & BRICKZ_CELL_ROUTE_MASKB)) {
                 return false;
             }
         } else if (dx > 0 && dy < 0) {
+            BrickzCell* sourceRow = source - m_width;
+            BrickzCell* targetRow = target + m_width;
             if (((source + 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
-                || ((source - width)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
+                || (sourceRow->m_flags & BRICKZ_CELL_ROUTE_MASKB)
                 || ((target - 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
-                || ((target + width)->m_flags & BRICKZ_CELL_ROUTE_MASKB)) {
+                || (targetRow->m_flags & BRICKZ_CELL_ROUTE_MASKB)) {
                 return false;
             }
         } else if (dx < 0 && dy < 0) {
+            BrickzCell* sourceRow = source - m_width;
+            BrickzCell* targetRow = target + m_width;
             if (((source - 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
-                || ((source - width)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
+                || (sourceRow->m_flags & BRICKZ_CELL_ROUTE_MASKB)
                 || ((target + 1)->m_flags & BRICKZ_CELL_ROUTE_MASKB)
-                || ((target + width)->m_flags & BRICKZ_CELL_ROUTE_MASKB)) {
+                || (targetRow->m_flags & BRICKZ_CELL_ROUTE_MASKB)) {
                 return false;
             }
         }

@@ -579,17 +579,14 @@ b32 CGrunt::ApplyCombatHitEffects(
         }
     }
 
-    i32 blockedMask = m_blockedMask | BRICKZ_CELL_OCCUPIED;
-    CMapMgr* grid = g_gameReg->GetMapMgr();
     i32 newTileY = newPos.m_y >> TILE_SHIFT_PX;
     i32 newTileX = newPos.m_x >> TILE_SHIFT_PX;
-    Coord tile = ScreenTile(TilePx());
-    if (!grid->CanStepBetween(
-            tile.m_x,
-            tile.m_y,
+    if (!g_gameReg->GetMapMgr()->CanStepBetween(
+            m_tilePx.m_x >> TILE_SHIFT_PX,
+            m_tilePx.m_y >> TILE_SHIFT_PX,
             newTileX,
             newTileY,
-            blockedMask,
+            m_blockedMask | BRICKZ_CELL_OCCUPIED,
             m_passableMask | PASSABLE_FLAGS_INVOLUNTARY
         )) {
         return true;
@@ -611,8 +608,10 @@ b32 CGrunt::ApplyCombatHitEffects(
 
     m_tilePx = newPos;
     SET_ANIMATION_ACT("O");
-    double distanceX = m_tilePx.m_x - m_object->m_screenX;
-    double distanceY = m_tilePx.m_y - m_object->m_screenY;
+    double distanceX = m_tilePx.m_x;
+    distanceX -= m_object->m_screenX;
+    double distanceY = m_tilePx.m_y;
+    distanceY -= m_object->m_screenY;
     double distance = sqrt(distanceX * distanceX + distanceY * distanceY);
     m_moveSpeed =
         distance / static_cast<double>(g_buteMgr.GetDword("Grunt", "KnockBackTimePerTile", 200));

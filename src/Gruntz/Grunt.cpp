@@ -2381,15 +2381,15 @@ b32 CGrunt::IsPtInToyAA(i32 x, i32 y) {
 RVA(0x00051c00, 0xd20)
 b32 CGrunt::StepToyMovement() {
     Coord tile = TilePx();
-    CGruntzMapMgr* map = g_gameReg->GetMapMgr();
-    Coord lastTile = ScreenTile(tile);
+    i32 lastTileX = tile.m_x >> TILE_SHIFT_PX;
+    i32 lastTileY = tile.m_y >> TILE_SHIFT_PX;
     b32 found = false;
     Coord next;
     CDirection facing;
 
-    if (map->CellFlagsAt(lastTile.m_x, lastTile.m_y) & IDX(CELL_FLAG_ARROW)) {
+    if (g_gameReg->GetMapMgr()->CellFlagsAt(lastTileX, lastTileY) & IDX(CELL_FLAG_ARROW)) {
 
-        switch (map->CellTypeAt(lastTile.m_x, lastTile.m_y)) {
+        switch (g_gameReg->GetMapMgr()->CellTypeAt(lastTileX, lastTileY)) {
             case TILEKIND_ARROW_UP_A:
             case TILEKIND_ARROW_UP_B:
                 next = Coord(tile.m_x, tile.m_y - TILE_SIZE_PX);
@@ -2445,19 +2445,19 @@ b32 CGrunt::StepToyMovement() {
                         facing = NW;
                         break;
                     default:
-                        next = tile;
+                        next = Coord(tile.m_x, tile.m_y);
                         break;
                 }
                 break;
             default:
-                next = tile;
+                next = Coord(tile.m_x, tile.m_y);
                 break;
         }
         Coord nextTile = ScreenTile(next);
-        i32 flags = map->CellFlagsAt(nextTile.m_x, nextTile.m_y);
+        i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(nextTile.m_x, nextTile.m_y);
         if ((flags & BRICKZ_CELL_OCCUPIED) && !(flags & IDX(CELL_FLAG_ARROW))) {
 
-            i32 occupant = map->OccupantAt(nextTile.m_x, nextTile.m_y);
+            i32 occupant = g_gameReg->GetMapMgr()->OccupantAt(nextTile.m_x, nextTile.m_y);
             m_gruntMgr->RemoveGrunt(
                 GruntIdentity::UnpackPlayerIndex(occupant),
                 GruntIdentity::UnpackUnitIndex(occupant),
@@ -2520,15 +2520,15 @@ b32 CGrunt::StepToyMovement() {
                         facing = NW;
                         break;
                     default:
-                        next = tile;
+                        next = Coord(tile.m_x, tile.m_y);
                         break;
                 }
                 Coord targetCell = ScreenTile(next);
                 CMapMgr* mapMgr = g_gameReg->GetMapMgr();
                 i32 blockedMask = m_blockedMask | BRICKZ_CELL_OCCUPIED;
                 if (mapMgr->CanStepBetween(
-                        lastTile.m_x,
-                        lastTile.m_y,
+                        lastTileX,
+                        lastTileY,
                         targetCell.m_x,
                         targetCell.m_y,
                         blockedMask,
@@ -2540,11 +2540,11 @@ b32 CGrunt::StepToyMovement() {
                     m_toyTileIndex = 0;
                 }
             } else {
-                next = tile;
+                next = Coord(tile.m_x, tile.m_y);
                 m_toyTileIndex = 0;
             }
         } else {
-            next = tile;
+            next = Coord(tile.m_x, tile.m_y);
         }
         if (found == false) {
             CByteArray directions;
@@ -2597,8 +2597,8 @@ b32 CGrunt::StepToyMovement() {
                 CMapMgr* mapMgr = g_gameReg->GetMapMgr();
                 i32 blockedMask = m_blockedMask | BRICKZ_CELL_OCCUPIED;
                 if (mapMgr->CanStepBetween(
-                        lastTile.m_x,
-                        lastTile.m_y,
+                        lastTileX,
+                        lastTileY,
                         targetCell.m_x,
                         targetCell.m_y,
                         blockedMask,
