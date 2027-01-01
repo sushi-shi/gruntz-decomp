@@ -196,7 +196,7 @@ b32 CMiniMap::Draw(CVirtPage* target, RECT* bounds) {
         m_surface->GetWidth() * m_cellScale + drawLeft,
         m_surface->GetHeight() * m_cellScale + drawTop
     );
-    if (target->GetSurface()->BltEx(&m_drawRect, m_surface, NULL, DDBLT_WAIT, NULL) != 0) {
+    if (target->GetSurface()->BltEx(&m_drawRect, m_surface, NULL, DDBLT_WAIT, NULL) != DD_OK) {
         return false;
     }
 

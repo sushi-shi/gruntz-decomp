@@ -19,9 +19,8 @@ names	global:g_areaMgr	rename:g_initLevel	renamed: the one CInitLevel of the gam
 names	global:g_pAreaMgr	rename:g_pInitLevel	pointer to the one CInitLevel; Play.cpp is its only user
 names	method:CInitLevel::Reset	rename:Clear	jump table: void CInitLevel::Clear() fits 0x9a0b0 as a private member (one bucket, 0.02%), the only short verb of 60 that does; its one outside caller, the function InitLevel, is a friend; renamed
 names	method:CInitLevel::Clear	keep	jump table: fits 0x9a0b0 as a private member (one bucket, 0.02%), the only short verb of 60 that does
-names	enum:ObjectKeyPrefix	keep	length of the key prefix of object resources
-names	enumerator:OBJECT_KEY_PREFIX_LENGTH	keep	length of "OBJECTZ_"
-names	function:IsObjectKey@InitLevel.cpp	keep	the prefix test the three loaders share
+names	enumerator:OBJECT_KEY_PREFIX_LENGTH@InitLevel.cpp	keep	length of "OBJECTZ_"
+names	function:InitLevel	proven	jump table: fits 0x99d10; named as a friend in InitLevel.h now, which the list takes for its owner
 names	file:GameLevel.h	keep	named for its class, as Monolith names its files
 names	file:GameLevel.cpp	keep	named for its class, as Monolith names its files
 names	file:GameLevelInline.h	keep	the inline helpers of the level code that need the object classes
@@ -29,7 +28,7 @@ names	class:CGameLevel	rename:CWorldMgr	jump table: int CWorldMgr::ActivateObjec
 names	class:CLevelPlane	rename:CPlane	jump table: void CPlane::SetValue(int,int,unsigned long) fits 0x77dc0 and unsigned long CPlane::GetValue(int,int) fits 0xd53a0 (0.2% and 0.3%); POINT CPlane::Align(int,int) fits 0x311e0; likely, not proven: no constructor to test
 names	method:CLevelPlane::SetCell	rename:SetValue	jump table: void CPlane::SetValue(int,int,unsigned long) fits 0x77dc0; goes with the class name
 names	method:CLevelPlane::GetTileHandle	rename:GetValue	jump table: unsigned long CPlane::GetValue(int,int) fits 0xd53a0; goes with the class name
-names	method:CLevelPlane::SnapToTileCenter	rename:Align	jump table: struct tagPOINT CPlane::Align(int,int) fits 0x311e0; goes with the class name
+names	method:CLevelPlane::SnapToTileCenter	rename:Align	jump table: struct tagPOINT CPlane::Align(int,int) fits 0x311e0 (1.0%); goes with the class name
 names	enumerator:LEVEL_EXTENDED_PLANE_COUNT	keep	fewer than four planes means no extended planes to read
 names	field:CGameLevel::m_array20	rename:m_unusedArray	renamed: nothing fills or reads the array
 names	field:CGameLevel::m_checksum	keep	the checksum word of the loaded WWD header
@@ -161,6 +160,9 @@ names	function:ScreenX	keep	screen position of an object; a member of CDynamic l
 names	function:ScreenY	keep	screen position of an object; a member of CDynamic later (see the proposals)
 names	function:SetScreenX	keep	sets the screen position of an object; a member of CDynamic later (see the proposals)
 names	function:SetScreenY	keep	sets the screen position of an object; a member of CDynamic later (see the proposals)
+names	method:CGameLevel::LoadFileWithViewport	keep	loads a level and sets its viewport rectangle
+names	method:CGameLevel::LoadSourceWithViewport	keep	loads a level and sets its viewport rectangle
+names	method:CGameLevel::LoadWwdWithViewport	keep	loads a level and sets its viewport rectangle
 names	file:MapMgr.h	keep	named for its class
 names	file:MapMgr.cpp	keep	named for its class
 names	field:CClosedList::m_count	keep	number of records in the block
@@ -190,11 +192,9 @@ names	field:CMapMgr::m_rows	keep	pointer to the first cell of each row
 names	field:CMapMgr::m_start	keep	the cell the search starts from
 names	field:CMapMgr::m_stepCb	rename:m_doneCallback	renamed: called once, when a search ends
 names	field:CMapMgr::m_width	keep	cells per row
-names	enum:PathCost	keep	cost of one step
-names	enumerator:PATH_COST_STRAIGHT	keep	cost of a step along an axis, and the weight of the estimate
-names	enumerator:PATH_COST_DIAGONAL	keep	cost of a diagonal step
-names	enum:PathNodeCount	keep	sizing of the two pools
-names	enumerator:PATH_NODES_PER_CELL	keep	both pools hold five records for each cell
+names	enumerator:PATH_COST_STRAIGHT@MapMgr.cpp	keep	cost of a step along an axis, and the weight of the estimate
+names	enumerator:PATH_COST_DIAGONAL@MapMgr.cpp	keep	cost of a diagonal step
+names	enumerator:PATH_NODES_PER_CELL@MapMgr.cpp	keep	both pools hold five records for each cell
 names	method:CClosedList::Allocate	rename:Init	jump table: CClosedList::Init(unsigned long) fits 0x9e860, as CPathList::Init(unsigned long) fits 0x9e740 (0.25% each); renamed
 names	method:CPathList::Allocate	rename:Init	jump table: CPathList::Init(unsigned long) fits 0x9e740, as CClosedList::Init(unsigned long) fits 0x9e860 (0.25% each); renamed
 names	method:CClosedList::Init	proven	jump table: CClosedList::Init(unsigned long) fits 0x9e860, as CPathList::Init(unsigned long) fits 0x9e740 (0.25% each)
@@ -274,5 +274,274 @@ names	method:CMiniMap::ScreenPointToCell	keep	our name; the jump table refuses i
 names	file:LevelPreview.h	keep	an empty header; remove it with its include (see the proposals)
 names	file:LevelPreview.cpp	keep	the preview state, one of the files whose states RTTI names; the class is CPreviewState
 names	global:g_previewCancelQuits@LevelPreview.cpp	keep	fits the .bss order of its unit; read by Cancel only and never written
-names	enum:PreviewTiming	keep	how long a preview screen stays
-names	enumerator:PREVIEW_DISPLAY_MS	keep	how long a preview screen stays
+names	enumerator:PREVIEW_DISPLAY_MS@LevelPreview.cpp	keep	how long a preview screen stays
+constants	extent:c:@S@CGameLevel@FI@m_defaultActiveGridCellSize	count/size	a width and a height; a SIZE once the outside users follow
+constants	extent:c:@S@CGameLevel@FI@m_largeActiveGridCellSize	count/size	a width and a height; a SIZE once the outside users follow
+constants	extent:c:@S@CGameLevel@FI@m_levelName	count/size	64 characters, as the name field of the WWD header
+constants	extent:c:@S@CGameLevel@FI@m_smallActiveGridCellSize	count/size	a width and a height; a SIZE once the outside users follow
+constants	unparsed:GameLevel.h	keep	loop starts and the macro end
+constants	extent:c:@S@CMiniMap@FI@m_unused	count/size	sixteen untouched bytes
+constants	value:c:@S@CMiniMap@FI@m_refreshInterval	keep	zero is the number: an empty count, mask, clock or result test
+constants	call:c:@S@CGameLevel@F@AxisProbe#I#I#:argument:2/via:+[1]	arithmetic	one pixel above, below or beside
+constants	call:c:@S@CGameLevel@F@AxisProbe#I#I#:argument:2/via:-[1]	arithmetic	one pixel above, below or beside
+constants	call:c:@S@CGameLevel@F@GetPlane#I#:argument:1	keep	index of the first plane
+constants	call:c:@S@CGameLevel@F@GetTileSpan#I#I#*I#S0_#:argument:2/via:+[1]	arithmetic	one pixel above, below or beside
+constants	call:c:@S@CLevelPlane@F@CLevelPlane#*$@S@CWap#I#I#:argument:3	keep	no flags
+constants	call:c:GameLevelInline.h@F@SetScreenY#*$@S@CDynamic#I#:argument:2/via:-[1]	arithmetic	one pixel above, below or beside
+constants	nodest:GameLevel.cpp:CanLandOnPlatform(CDynamic *, CDynamic *, i32, i32, i32 *, i32):trivial-function-literal	arithmetic	one pixel, or the middle of a span
+constants	nodest:GameLevel.cpp:FindClimbAbove(CDynamic *, i32, i32, i32 *, i32):arithmetic	arithmetic	one pixel, or the middle of a span
+constants	nodest:GameLevel.cpp:FindClimbBelow(CDynamic *, i32, i32, i32 *, i32):arithmetic	arithmetic	one pixel, or the middle of a span
+constants	nodest:GameLevel.cpp:FindClimbTop(i32, i32, i32, i32 *):trivial-function-literal	arithmetic	one pixel, or the middle of a span
+constants	nodest:GameLevel.cpp:GetTileSpan(i32, i32, i32 *, i32 *):trivial-function-literal	arithmetic	one pixel, or the middle of a span
+constants	nodest:GameLevel.cpp:IsOnPlatform(CDynamic *, CDynamic *, i32, i32, i32):trivial-function-literal	keep	test of a bit mask
+constants	nodest:GameLevel.cpp:SetSpatialDefaults():unresolved	keep	the cell sizes of the three object grids, width and height
+constants	nodest:GameLevel.cpp:TryLandOnPlatform(CDynamic *, i32, i32, i32 *, i32):trivial-function-literal	keep	test of a bit mask
+constants	operand(&):c:@S@CWapObj@FI@m_flags	keep	bit 4 of the level flags picks ApplyMove; WwdFlags has no name for it yet (see the proposals)
+constants	operand(>=):c:GameLevel.cpp@S@CGameLevel@F@CanLandOnPlatform#*$@S@CDynamic#S0_#I#I#*I#I#@bottom/via:-[1]	arithmetic	one pixel above the platform
+constants	return:c:@S@CGameLevel@F@DeflateMainBlock#*1c#i#*c#i#	keep	no bytes written
+constants	return:c:@S@CGameLevel@F@ReadImageSets#*1$@S@WwdTileDescTable#*C#/via:UNARY_OPERATOR	keep	no set read: the count is negative
+constants	return:c:@S@CGameLevel@F@ResolveFloorCollision#*$@S@CDynamic#I#I#I#/via:-[1]	arithmetic	one pixel above the climb
+constants	value:c:@S@CGameLevel@FI@m_checksum	keep	zero is the number: an empty count, mask, clock or result test
+constants	value:c:@S@CGameLevel@FI@m_mainIndex/via:UNARY_OPERATOR	keep	no main plane
+constants	value:c:@S@CLevelPlane@F@Archive#*$@S@CArchiver#I#i#L#	keep	zero is the number: an empty count, mask, clock or result test
+constants	value:c:@S@LevelDims@FI@m_h	keep	sizes of the three regions in pixels
+constants	value:c:@S@LevelDims@FI@m_w	keep	sizes of the three regions in pixels
+constants	value:c:@S@tagRECT@FI@left/via:UNARY_OPERATOR	keep	an unset rectangle; -1 is what the bytes of these two functions test, where the rest of the engine tests COORD_UNSET
+constants	value:c:GameLevel.cpp@S@CGameLevel@F@CanLandOnPlatform#*$@S@CDynamic#S0_#I#I#*I#I#@bottom/via:-[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:GameLevel.cpp@S@CGameLevel@F@CheckFooting#*$@S@CDynamic#I#I#I#@y/via:+[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:GameLevel.cpp@S@CGameLevel@F@ClimbUp#*$@S@CDynamic#I#I#I#@below/via:+[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:GameLevel.cpp@S@CGameLevel@F@ClimbUp#*$@S@CDynamic#I#I#I#@destY/via:-[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:GameLevel.cpp@S@CGameLevel@F@FindCeiling#*$@S@CDynamic#I#I#*I#@limit/via:-[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:GameLevel.cpp@S@CGameLevel@F@FindClimbAbove#*$@S@CDynamic#I#I#*I#I#@probeY/via:-[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:GameLevel.cpp@S@CGameLevel@F@FindClimbBelow#*$@S@CDynamic#I#I#*I#I#@below/via:+[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:GameLevel.cpp@S@CGameLevel@F@IsOnFloor#*$@S@CDynamic#I#@y/via:+[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:GameLevel.cpp@S@CGameLevel@F@IsOnGround#*$@S@CDynamic#I#@y/via:+[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:GameLevel.cpp@S@CGameLevel@F@IsOnPlatform#*$@S@CDynamic#S0_#I#I#I#@bottom/via:-[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:GameLevel.cpp@S@CGameLevel@F@IsTouchingClimb#*$@S@CDynamic#I#I#@above/via:-[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:GameLevel.cpp@S@CGameLevel@F@IsTouchingClimb#*$@S@CDynamic#I#I#@below/via:+[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:GameLevel.cpp@S@CGameLevel@F@LoadWwd#*$@S@WwdHeader#@buffer/via:+[1]	count/size	32 bytes of slack behind the inflated block
+constants	value:c:GameLevel.cpp@S@CGameLevel@F@LoadWwd#*$@S@WwdHeader#@size/via:+[1]	count/size	32 bytes of slack behind the inflated block
+constants	value:c:GameLevel.cpp@S@CGameLevel@F@ResolveCeilingCollision#*$@S@CDynamic#I#I#I#@y/via:-[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:GameLevel.cpp@S@CGameLevel@F@ResolveFloorCollision#*$@S@CDynamic#I#I#I#@y/via:+[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:GameLevel.cpp@S@CGameLevel@F@SetViewportSizeAndUpdatePlanes#I#I#@bottom/via:-[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:GameLevel.cpp@S@CGameLevel@F@SetViewportSizeAndUpdatePlanes#I#I#@right/via:-[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:GameLevel.cpp@S@CGameLevel@F@VisitVisible#*$@S@CVirtPage#*$@S@CDynamicMgr#@i	keep	the planes after the first
+constants	value:c:@S@CMapMgr@F@Archive#*$@S@CArchiver#I#i#L#	keep	zero is the number: an empty count, mask, clock or result test
+constants	extent:c:InitLevel.cpp@S@CInitLevel@F@LoadObjectAnis#*$@S@CWap#*$@S@CRezDir#@resourcePath	count/size	length of a path buffer
+constants	extent:c:InitLevel.cpp@S@CInitLevel@F@LoadObjectImages#*$@S@CWap#*$@S@CRezDir#@resourcePath	count/size	length of a path buffer
+constants	extent:c:InitLevel.cpp@S@CInitLevel@F@LoadObjectSounds#*$@S@CWap#*$@S@CRezDir#@resourcePath	count/size	length of a path buffer
+constants	value:c:@S@CInitLevel@F@Init#I#	keep	zero is the number: an empty count, mask, clock or result test
+constants	value:c:@S@CInitLevel@FI@m_currentLevelIndex	keep	zero is the number: an empty count, mask, clock or result test
+constants	extent:c:LevelPreview.cpp@S@CPreviewState@F@ShowNextPreviewScreen#@resourceKey	count/size	length of a key buffer
+constants	value:c:@S@CPreviewState@FI@m_nextPreviewIndex	keep	zero is the number: an empty count, mask, clock or result test
+constants	value:c:@S@CPreviewState@FI@m_previewCountdownMs	keep	zero is the number: an empty count, mask, clock or result test
+constants	value:c:LevelPreview.cpp@S@CPreviewState@F@OnRebuild#@presented	keep	position, unused arguments of LoadScreen
+constants	value:c:LevelPreview.cpp@S@CPreviewState@F@OnRestore#@presented	keep	position, unused arguments of LoadScreen
+constants	call:c:@S@CMapMgr@F@ExpandNeighbor#*$@S@BrickzNode#I#I#I#I#:argument:2	keep	one step of the eight directions
+constants	call:c:@S@CMapMgr@F@ExpandNeighbor#*$@S@BrickzNode#I#I#I#I#:argument:2/via:UNARY_OPERATOR	keep	one step of the eight directions
+constants	call:c:@S@CMapMgr@F@ExpandNeighbor#*$@S@BrickzNode#I#I#I#I#:argument:3	keep	one step of the eight directions
+constants	call:c:@S@CMapMgr@F@ExpandNeighbor#*$@S@BrickzNode#I#I#I#I#:argument:3/via:UNARY_OPERATOR	keep	one step of the eight directions
+constants	index:c:@S@CClosedList@FI@m_freeList/via:-[1]	arithmetic	last record of the block
+constants	index:c:@S@CPathList@FI@m_freeList/via:-[1]	arithmetic	last record of the block
+constants	nodest:MapMgr.cpp:ExpandNeighbor(BrickzNode *, i32, i32, i32, b32):trivial-function-literal	keep	test of a bit mask
+constants	nodest:MapMgr.cpp:FindPath(i32, i32, i32, i32, CPtrList *, i32, i32, i32):trivial-function-literal	keep	test of a bit mask
+constants	value:c:@S@BrickzCell@FI@m_count	keep	zero is the number: an empty count, mask, clock or result test
+constants	value:c:@S@BrickzNode@FI@m_gCost	keep	zero is the number: an empty count, mask, clock or result test
+constants	value:c:@S@CClosedList@FI@m_count	keep	zero is the number: an empty count, mask, clock or result test
+constants	value:c:@S@CMapMgr@FI@m_blockedMask/via:UNARY_OPERATOR	keep	every flag blocks
+constants	value:c:@S@CMapMgr@FI@m_diagonalMask	keep	zero is the number: an empty count, mask, clock or result test
+constants	value:c:@S@CMapMgr@FI@m_height	keep	zero is the number: an empty count, mask, clock or result test
+constants	value:c:@S@CMapMgr@FI@m_unused	keep	zero is the number: an empty count, mask, clock or result test
+constants	value:c:@S@CMapMgr@FI@m_width	keep	zero is the number: an empty count, mask, clock or result test
+constants	value:c:@S@CPathList@FI@m_count	keep	zero is the number: an empty count, mask, clock or result test
+constants	call:c:@S@CMiniMap@F@SetTileColor#l#s#:argument:1	keep	tile ids of the tile sets; the local that holds the colour names the kind of tile, checked against the tile attributes of nine demo levels
+constants	call:c:@S@CMiniMap@F@SetTileColors#l#l#s#:argument:1	keep	tile ids of the tile sets; the local that holds the colour names the kind of tile, checked against the tile attributes of nine demo levels
+constants	call:c:@S@CMiniMap@F@SetTileColors#l#l#s#:argument:2	keep	tile ids of the tile sets; the local that holds the colour names the kind of tile, checked against the tile attributes of nine demo levels
+constants	value:c:@S@CMiniMap@FI@m_cellScale	keep	one pixel per cell
+constants	value:c:@S@CMiniMap@FI@m_refreshRemaining	keep	zero is the number: an empty count, mask, clock or result test
+constants	value:c:@S@tagRECT@FI@bottom/via:+=/-[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:@S@tagRECT@FI@right/via:+=/-[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@centerX/via:+[1]//[0]/+[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@centerX/via:+[1]//[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@centerY/via:+[1]//[0]/+[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@centerY/via:+[1]//[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@drawLeft/via:-[1]//[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@drawTop/via:-[1]//[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@height/via:+[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@width/via:+[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorder#*$@S@tagRECT#*$@S@CVirtPage#s#@height/via:+[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorder#*$@S@tagRECT#*$@S@CVirtPage#s#@width/via:+[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorderRaw#*$@S@tagRECT#*C#s#@height/via:+[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorderRaw#*$@S@tagRECT#*C#s#@width/via:+[1]	arithmetic	inclusive edges, halves or one pixel
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@GetTileColor#I#&s#@color	keep	zero is the number: an empty count, mask, clock or result test
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@arrow	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@blackPyramid	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@blue	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@brick	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@bridge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@checkpointPyramid	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@checkpointSwitch	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@death	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@deathEdge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@green	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@ground	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@orange	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@otherGround	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@purple	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@red	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@rock	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@timePyramid	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@wall	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@water	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@waterEdge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet1Colors#@yellowSwitch	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@arrow	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@blackPyramid	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@blue	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@brick	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@checkpointPyramid	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@checkpointSwitch	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@death	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@deathEdge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@green	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@ground	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@orange	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@otherGround	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@purple	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@red	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@rock	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@timePyramid	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@wall	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@water	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@waterEdge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet2Colors#@yellowSwitch	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@arrow	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@blackPyramid	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@blue	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@brick	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@bridge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@checkpointPyramid	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@checkpointSwitch	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@death	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@deathEdge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@green	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@ground	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@orange	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@otherGround	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@purple	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@red	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@rock	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@timePyramid	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@wall	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@water	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@waterEdge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet3Colors#@yellowSwitch	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@arrow	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@blackPyramid	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@blue	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@brick	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@bridge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@checkpointPyramid	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@checkpointSwitch	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@death	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@green	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@ground	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@orange	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@otherGround	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@purple	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@red	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@rock	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@timePyramid	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@wall	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@water	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@waterEdge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet4Colors#@yellowSwitch	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@arrow	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@blackPyramid	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@blue	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@brick	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@bridge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@checkpointPyramid	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@checkpointSwitch	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@death	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@green	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@ground	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@orange	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@otherGround	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@purple	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@red	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@rock	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@timePyramid	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@wall	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@water	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@waterEdge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet5Colors#@yellowSwitch	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@arrow	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@blackPyramid	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@blue	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@brick	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@bridge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@checkpointPyramid	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@checkpointSwitch	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@death	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@deathEdge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@green	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@ground	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@orange	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@otherGround	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@purple	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@red	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@rock	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@timePyramid	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@wall	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@water	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@waterEdge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet6Colors#@yellowSwitch	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@arrow	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@blackPyramid	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@blue	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@brick	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@bridge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@checkpointPyramid	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@checkpointSwitch	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@crumblingBridge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@death	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@deathEdge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@green	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@ground	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@orange	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@otherGround	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@purple	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@red	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@rock	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@steadyBridge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@timePyramid	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@toggleBridge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@wall	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@water	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@waterEdge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet7Colors#@yellowSwitch	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@arrow	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@blackPyramid	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@blue	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@brick	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@bridge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@checkpointPyramid	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@checkpointSwitch	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@crumblingBridge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@death	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@green	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@ground	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@orange	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@otherGround	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@purple	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@red	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@rock	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@steadyBridge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@timePyramid	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@toggleBridge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@wall	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@water	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@waterEdge	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@SetTileSet8Colors#@yellowSwitch	keep	red, green and blue of a map colour, named by its local
+constants	value:c:MiniMap.cpp@S@CMiniMap@F@Update#I#I#@occupantId/via:UNARY_OPERATOR	keep	nobody stands on the cell; OccupantAt of MapCellInline.h returns it
