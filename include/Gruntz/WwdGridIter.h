@@ -33,6 +33,10 @@ struct WwdGridNode : CBaseListItem {
 struct WwdRegion : WwdGridNode {
     WwdRegion();
 
+    void SetObject(class CDynamic* object) {
+        m_object = object;
+    }
+
     class CDynamic* m_object;
 };
 

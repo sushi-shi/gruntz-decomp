@@ -28,7 +28,6 @@
 DATA(0x0021ab14)
 i32 g_wwdObjIdCounter = 1;
 
-// @early-stop
 RVA(0x00150d60, 0x14d)
 b32 CDynamic::Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) {
     CRenderState::SetPosition(x, y);
@@ -36,7 +35,6 @@ b32 CDynamic::Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) {
     m_screenY = y;
     m_sortKey = sortKey;
     m_spawnX = x;
-    CLogic* record = m_logicRecord;
     m_spawnY = y;
     m_spawnSortKey = sortKey;
     m_strideX = 10;
@@ -54,7 +52,7 @@ b32 CDynamic::Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) {
     m_reservede0 = 0;
     m_reserved180 = 0;
 
-    if (!record->Init(logicTemplate->GetDispatch(), logicTemplate->m_flags)) {
+    if (!GetLogicRecord()->Init(logicTemplate->GetDispatch(), logicTemplate->m_flags)) {
         return false;
     }
     m_hitLogic = NULL;
@@ -70,7 +68,7 @@ b32 CDynamic::Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) {
     m_extent.left = COORD_UNSET;
     m_area.left = COORD_UNSET;
     m_switchRect.left = COORD_UNSET;
-    m_region.m_object = this;
+    m_region.SetObject(this);
     m_region.m_position.x = m_screenX;
     m_region.m_position.y = m_screenY;
     LogicRecordFlags logicFlags = static_cast<LogicRecordFlags>(GetLogicRecord()->m_flags);
