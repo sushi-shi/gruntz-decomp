@@ -47,6 +47,12 @@ def category(binding) -> str:
     return "target"          # unclaimed reconstruction target
 
 
+def target_rvas(model) -> set[int]:
+    """The RVAs `engine_universe` counts as `real_fn`: a score of anything
+    else (a compiler-made `$E` helper) is no function of ours."""
+    return {b.rva for b in model.functions if category(b) == "target"}
+
+
 def engine_universe(model=None) -> dict:
     """{'real_fn','real_code','unmatched_fn','unmatched_code','categories'}.
 

@@ -288,7 +288,7 @@ def refresh_readme_block(report=None) -> bool:
     never block banking.
     """
     from gruntz.model import resolve
-    from gruntz.verify.universe import engine_universe
+    from gruntz.verify.universe import engine_universe, target_rvas
     doc, cur, base, fp, _stale, rvas = load_state(report)
     umeas = scores.unit_measures(doc)
     mods, started_fzw, _started_code = rm.collect_modules(umeas)
@@ -296,7 +296,8 @@ def refresh_readme_block(report=None) -> bool:
     sizes = {(b.unit, b.name): b.size for b in model.functions
              if b.name and b.size}
     ledger, *_ = bank_rows(cur, base, fp, rvas)
-    tot = rm.score_weights(cur, ledger, sizes, mods, rm.unit_modules())
+    tot = rm.score_weights(cur, ledger, sizes, mods, rm.unit_modules(),
+                           target_rvas(model))
     block = rm.render_block(mods, started_fzw, engine_universe(model), tot)
     return rm.write_block(block)
 
@@ -532,7 +533,7 @@ def cmd_bank(argv) -> int:
     model = resolve()
     sizes = {(b.unit, b.name): b.size for b in model.functions
              if b.name and b.unit}
-    from gruntz.verify.universe import engine_universe
+    from gruntz.verify.universe import engine_universe, target_rvas
     eng = engine_universe(model)
 
     if not a.baseline_only:
@@ -562,7 +563,8 @@ def cmd_bank(argv) -> int:
         # `Fuzzy Max` reads the JUST-banked baseline, so the block and the
         # ledger describe the same tree state.
         banked = bl.load()
-        tot = rm.score_weights(cur, banked, sizes, mods, rm.unit_modules())
+        tot = rm.score_weights(cur, banked, sizes, mods, rm.unit_modules(),
+                               target_rvas(model))
         block = rm.render_block(mods, started_fzw, eng, tot)
         changed_r = rm.write_block(block)
         print(f"README score block "

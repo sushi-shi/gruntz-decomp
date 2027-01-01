@@ -84,16 +84,25 @@ def collect_modules(umeas: dict[str, dict]):
 
 
 def score_weights(cur: dict, ledger: dict, sizes: dict,
-                  mods: dict, modules: dict) -> dict:
+                  mods: dict, modules: dict, targets: set) -> dict:
     """Fill each module's MAX exact count (`mx`) and MAX churn weight (`cw`,
     sum (MAX - CUR) * bytes), and return the whole-tree CUR/MAX/HIST exact
     counts and churn weights. `ledger` is the would-be banked ledger, so an
-    edited function's MAX is its new CUR."""
+    edited function's MAX is its new CUR.
+
+    `targets` are the RVAs of the denominator (`universe.target_rvas`). A
+    scored row outside it, a compiler-made `$E` helper, is counted on neither
+    side, so that the denominator less the exact count is what is left."""
     for a in mods.values():
         a["cw"], a["mx"] = 0.0, 0
     tot = {"cur": 0, "max": 0, "hist": 0, "cw": 0.0, "hw": 0.0}
     for key, pct in cur.items():
         row = ledger.get(key) or {}
+        if row.get("addr") is not None and row["addr"] not in targets:
+            mod = modules.get(key[0], "?")
+            if mod in mods:
+                mods[mod]["tf"] -= 1
+            continue
         mx = max(row.get("best", pct), pct)
         hs = max(row.get("hist", mx), mx)
         size = sizes.get(key, 0)
@@ -140,6 +149,8 @@ def render_block(mods: dict, started_fzw: float, eng: dict, tot: dict) -> str:
         f"**{tot['max']:,} / {tot_fn:,} functions exact "
         f"({_pct(tot['max'], tot_fn):.2f}%) &middot; "
         f"{fuzzy(tot['cw']):.2f}% fuzzy.**",
+        "",
+        f"{tot_fn - tot['max']:,} functions are below 100 at MAX.",
         "",
         *table,
         "",
