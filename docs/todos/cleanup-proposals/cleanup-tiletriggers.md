@@ -6,22 +6,11 @@ lanes, rename files or join units. Remove an item when it is done.
 Slots below are those of retail's jump table ([the table](../../vc5/thunk-order.md));
 the percentage is the share of all names that would fit the slot by chance.
 
-## Class names the jump table gives back
-
-- `CBrickzLogic` (was `CBrickStack`): `int Destroy(CGrunt*)` fits for
-  `BreakTopBrick` (0.45%). The header `TileActionEvent.h` holds only this
-  class: `BrickzLogic.h`.
-
 ## Method names the jump table gives back
 
-- `int Destroy()` is `CGiantRockLogic::BreakRock` (0.45%) and
-  `int Destroy(int)` is `CCoveredPowerupLogic::UncoverPickup` (0.37%).
 - `void ChangeTile(int, int, int)` is `CGruntzMgr::SetTileHandle` (0.20%).
-- `int Init(CTriggerMgr*, int, int, int, int, int, unsigned long, int)` fits
-  `CTileTriggerSwitchLogic::Setup` (1.0%): inferred. The seventh parameter, the
-  editor's Damage field, is a time then. `BuildSmall` is ours; no name tried
-  with 42 pointer types fits both its slots. Until it is found it is `Build`,
-  as the same operation of `CTileTriggerLogic`.
+- The seventh parameter of `CTileTriggerSwitchLogic::Init`, the editor's Damage
+  field, is an `unsigned long` in retail, as spans of time are.
 - Every fit spells `int` where we have an enum (`BrickTileId`, `TrigLogicId`,
   `TileCollisionKind`, `PickupType`, `PlayerSlot`). So
   `m_requiredPickupType` becomes a `PickupType` as a field only, with the cast
@@ -42,18 +31,18 @@ if (world->GetLevel()->LookupTile(m_tileX, m_tileY) == TILEKIND_GREENPYRAMID_UP)
 with these inlines visible:
 
 ```cpp
-inline void CPlane::SetCell(i32 tileX, i32 tileY, i32 tileHandle) {
+inline void CPlane::SetValue(i32 tileX, i32 tileY, i32 tileHandle) {
     i32 index = m_tileRowOffsets[tileY] + tileX;
     m_tileHandles[index] = tileHandle;
 }
-inline i32 CPlane::GetTileHandle(i32 tileX, i32 tileY) {
+inline i32 CPlane::GetValue(i32 tileX, i32 tileY) {
     i32 index = m_tileRowOffsets[tileY] + tileX;
     return m_tileHandles[index];
 }
 CPlane* const& CWorldMgr::GetMainPlane() const { return m_mainPlane; }
 inline TileCollisionKind CWorldMgr::LookupTile(i32 x, i32 y) {
     CLAMP_TILE_TO_PLANE(x, y, GetMainPlane());
-    i32 tile = GetMainPlane()->GetTileHandle(x, y);
+    i32 tile = GetMainPlane()->GetValue(x, y);
     if (tile == WWD_TILE_FILLED || tile == s_tileInvisible) {
         return TILEKIND_CLEAR;
     }
@@ -63,17 +52,17 @@ inline TileCollisionKind CWorldMgr::LookupTile(i32 x, i32 y) {
 }
 inline void CGruntzMgr::SetTileHandle(i32 x, i32 y, i32 tileHandle) {
     CPlane* plane = World()->GetLevel()->GetMainPlane();
-    plane->SetCell(x, y, tileHandle);
+    plane->SetValue(x, y, tileHandle);
     GetTileGrid()->ComputeCellFlags(x, y, tileHandle);
 }
 ```
 
 The compiler's inline budget then gives retail's split by itself: everything
-expanded as far as the orange pyramid, `SetCell` called from the black one on,
-`GetTileHandle` from the white one on, `LookupTile` and `SetTileHandle` from
+expanded as far as the orange pyramid, `SetValue` called from the black one on,
+`GetValue` from the white one on, `LookupTile` and `SetTileHandle` from
 the toggle bridges on (`gruntz walls inline-trace`). The costs
 decide it, which is why the accessor and the locals are as above; the crumble
-arms read the tile through `GetTileToken()`. Retail keeps one copy of each
+arms read the tile through `GetReplacementTile()`. Retail keeps one copy of each
 outside (0x77dc0, 0xd53a0, 0x82600, 0x111ec0), behind a function that uses it.
 
 They replace `SetMainPlaneTile` (`MapCellInline.h`),
@@ -86,10 +75,10 @@ They replace `SetMainPlaneTile` (`MapCellInline.h`),
   drop).
 - The whole tree was compiled with them on the source before this lane. These
   fell and want the same pass, because they mix a macro with a call:
-  `CWorldMgr::CanLandOnPlatform` 89.5 to 77.4, `FreeMove` 96.7 to 93.6
+  `CWorldMgr::CanLandOnPlatform` 89.5 to 77.4, `CheckFooting` 96.7 to 93.6
   (`PROBE_TILE` beside `PROBE_TILE_VIA_HANDLE`, which are one lookup by pixel),
-  `CGruntzMapMgr::BuildCellAttributes` 97.6 to 85.0 (retail calls `LookupTile`
-  there), `HandleToolAnimationCue` 87.8 to 84.3, `HandleTargetSelection` 99.9
+  `CGruntzMapMgr::Init` 97.6 to 85.0 (retail calls `LookupTile`
+  there), `HandleToolAnimationCue` 87.8 to 84.3, `OnAction` 99.9
   to 90.8 and `HandleActionOptionsPointer` 100 to 95.8.
 
 ## The random number of `CGruntzMgr`
@@ -121,31 +110,20 @@ They replace `SetMainPlaneTile` (`MapCellInline.h`),
 
 ## Names and numbers in other files
 
-- `TrigLogicId`: retail's messages name the switches. `TRIGID_SWITCH_1`,
-  `_2`, `_5` are `TRIGID_TOGGLE_SWITCH`, `TRIGID_HOLD_SWITCH` and
-  `TRIGID_ONCE_ONLY_SWITCH`, `TRIGID_TILE_TRIGGER_24` is
-  `TRIGID_CRUMBLE_TRIGGER`; the others lose the number. In the same way
-  `TILEKIND_SWITCH_A`, `_B`, `_C` are `TILEKIND_TOGGLE_SWITCH`,
-  `TILEKIND_HOLD_SWITCH`, `TILEKIND_ONCE_ONLY_SWITCH`.
+- `TILEKIND_SWITCH_A`, `_B`, `_C` are `TILEKIND_TOGGLE_SWITCH`,
+  `TILEKIND_HOLD_SWITCH`, `TILEKIND_ONCE_ONLY_SWITCH`, as retail's messages
+  name the switches and `TrigLogicId` does.
 - `TileCollisionKind`: `_UP` and `_DOWN` of pyramids, bridges and switches name
   where the tile goes next, not where it is: `TILEKIND_WATERBRIDGE_UP` is a
   sunken bridge (`CELL_FLAG_WATER`), `TILEKIND_SWITCH_A_UP` a pressed switch.
   `BridgeTileId` and `PyramidTileId` name the state. A `_RAISED` and
   `_LOWERED`, `_PRESSED` and `_RELEASED` say it.
-- `TRIGSITE_APPLY_SWITCH_40`, `_34`, `_36`, `_38`, `_42`, `TRIGGER_36` and
-  `_38` are numbered by the tile kind: `APPLY_TIME_SWITCH`, `TOGGLE_SWITCH`,
-  `HOLD_SWITCH`, `MULTI_SWITCH`, `CHECKPOINT`, `HOLD_TRIGGER`,
-  `MULTI_TRIGGER`.
-- `CTileTriggerLogic::m_tileToken` and `GetTileToken` (`Play.cpp`) are
-  `m_replacementTile` and `GetReplacementTile`, `m_typeTag`
-  (`TileTriggerContainer.cpp`) is `m_typeId`, as in the switch logic.
-- `SORTKEY_ROLLING_BALL_BASE` (100000) is the base of everything sorted by its
-  screen row: `SORTKEY_SCREEN_ROW_BASE`. `HazardLogic.cpp` and
-  `VisualAndMarkerLogic.cpp` have it as `0x186a0`.
+- `HazardLogic.cpp` and `VisualAndMarkerLogic.cpp` have `SORTKEY_SCREEN_Y_BASE` as
+  `0x186a0`.
 - `BRICKTILE_NONE = 0` in `BrickTileId.h`, for the brick that has no color in
-  `BreakTopBrick`.
+  `Destroy`.
 - `TileTriggerContainer.cpp`: the results of `UpdateTimedSequence` are
-  `TIMED_SEQUENCE_DONE` and `TIMED_SEQUENCE_IDLE`; `BuildSmall` and `Build`
+  `TIMED_SEQUENCE_DONE` and `TIMED_SEQUENCE_IDLE`; `Init` and `Build`
   return b32, so their results are compared with `false`, not `TRIGID_ANY`.
 - `CompConAI.cpp`: the two loops to 24 over `GetLinkKeys()` go to
   `TILE_TRIGGER_SWITCH_MAX`.

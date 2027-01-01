@@ -5,14 +5,8 @@ reach files of other lanes. Remove an item when it is done.
 
 ## Names in `CTriggerMgr`
 
-- `WireTileSwitchLogic` and `ApplySwitch` are `StepOnTile` and `StepOffTile`:
-  the first sends `SwitchDown` on arrival, the second `SwitchUp` on leaving.
-- `DestroyAllAnims`, and `CGrunt::DestroyAnims`, only stop loop sounds:
-  `StopLoopSounds`.
-- `CenterOnGroup` uses the selection, not a group: `CenterOnSelection`.
+- `CenterOnGruntz` uses the selection, not a group: `CenterOnSelection`.
 - `LoadCameraSprite` loads nothing: `CreateCameraSprite`.
-- `m_countdownActive` is true until the end-of-level overlay opens:
-  `m_finishCheckActive`.
 - `m_reserved274` is touched only by `Save` and `Load`.
 
 ## Other owners
@@ -25,9 +19,7 @@ reach files of other lanes. Remove an item when it is done.
   turns three `Clear`/`delete`/`NULL` sequences in the TriggerMgr files into
   `SAFE_DELETE` with no score change.
 - `CTileTriggerSwitchLogic::m_requiredPickupType` is a `PickupType`.
-- `SORTKEY_ROLLING_BALL_BASE` is the screen-Y sort base
-  (`SORTKEY_SCREEN_Y_BASE`); the bare 100000 stands at 26 places.
-- `CELL_FLAG_SPECIAL` marks a death tile: `CELL_FLAG_DEATH`.
+- The bare 100000 stands at 26 places where `SORTKEY_SCREEN_Y_BASE` belongs.
 - Delete `BattlezUnitKind.h` (no user left), `TileGrid.h` (three other files
   include it and use nothing) and the three `STATUSBAR_NONRIGHT_*` names.
   `TriggerMgrRecords.h` holds no records; 17 files include it without using
@@ -44,7 +36,7 @@ reach files of other lanes. Remove an item when it is done.
 ## Open forms
 
 - `FindDetourStep` keeps four hand-written diagonal blocks that mix
-  `m_tileGrid` and `GetTileGrid()`; the file's macros give a slightly lower
+  `m_mapMgr` and `GetTileGrid()`; the file's macros give a slightly lower
   score and no byte evidence decides.
 - `SpawnGrunt`, `UseEquippedToolAt` and `UseToyAt` keep their `goto`s:
   structured exits score lower and add a return retail lacks.

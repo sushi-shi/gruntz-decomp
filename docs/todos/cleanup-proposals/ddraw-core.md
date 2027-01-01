@@ -33,18 +33,16 @@ Changes that need files outside the lane, or that no review list holds.
   the caller: `CGruntzMgr` calls it twice in a row and drops both results, as
   two public inlines would that return `m_driverCaps.dwVidMemTotal` and
   `dwVidMemFree` after it. Inferred; `GruntzMgr.cpp` holds the body.
-- `ConfigureSurface` to `SetDisplayMode` (older proposal) returns an `HRESULT`
-  now: `DDrawSurfacePair.cpp` compares it with `BPP_UNSET` and means `DD_OK`.
-- `Create24BitPrimarySurface` makes a flipping primary surface of whatever depth
-  the display has: `CreateFlippingPrimarySurface` (`DDrawSurfacePair.cpp`).
+- `SetDisplayMode` returns an `HRESULT`: `PageMgr.cpp` compares it with
+  `BPP_UNSET` and means `DD_OK`.
 
 ## The PID file
 
 - `CDib::InitPid` of the surviving dibmgr names the format. The words are `id,
   flags, width, height, x, y, user1, user2`; flag 0x20 is `IDF_RLECOMPRESSED`
   and 0x100 is `IDF_KEYINDEX`, with the key index in `user1`. In `DDSurface.h`
-  `PID_GRAMMAR_SKIPRUN`, `PID_FILL_IS_WORD`, `PidHeader::m_fill`,
-  `m_formatTag` and `m_reserved1c` are those. `PidWriteHeader` has the names.
+  `PID_GRAMMAR_SKIPRUN`, `PID_FILL_IS_WORD`, `PidHeader::m_user1`,
+  `m_id` and `m_reserved1c` are those. `PidWriteHeader` has the names.
 - `PidHeader` repeats `PidWriteHeader` and adds `m_pixels[1]`. One struct of
   eight words does for both, with the pixels at `header + 1`: `WritePidFile`
   takes it by value with 32 bytes.
@@ -58,7 +56,7 @@ Changes that need files outside the lane, or that no review list holds.
   `CMapStringToPtr` ones.
 - `typedef tagRECT ShadeRect` in `DDrawShadeBlit.h` has no user left but
   `CImage.cpp`.
-- `SetShadeDescr` is defined in `DDrawShadeBlit.cpp` and declared in
+- `SetDefaultShadeTable` is defined in `DDrawShadeBlit.cpp` and declared in
   `Gruntz/LightMgr.h`; its declaration belongs in `DDrawShadeBlit.h`.
 - `g_scratch` of `DDrawShadeBlit.cpp` can be a file static (same scores) once
   the six rows of `config/retail/reloc_referents.tsv` that spell

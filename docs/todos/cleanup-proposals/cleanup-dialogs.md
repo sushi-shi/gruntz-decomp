@@ -19,7 +19,7 @@ lanes, rename files or join units. Remove an item when it is done.
   `WriteTag` as `WriteLog`, compiled out in this build. `Multi.h` declares
   them, `FileStream.h` and its includes in `WorldMgr.cpp`, `GruntzMgr.cpp`,
   `Image.h`, `FileMem.h` and five DDrawMgr files go away.
-  `SaveGame.h` no longer includes it.
+  `Archive_Save.h` no longer includes it.
 - `Dialogs.cpp` becomes `BattlezDlg.cpp` and `CustomLevelDlg.cpp`
   `BattlezDlgCustom.cpp`: each holds one RTTI-proven class, and ClassWizard
   names the file after it, as `BattlezDlgColors.cpp` already is.
@@ -41,9 +41,9 @@ lanes, rename files or join units. Remove an item when it is done.
   `SetPlayerColor` returns `b32`.
 - `b32 append` for `saveFlag` of `SaveBackBufferShot` and
   `SaveOverlayBufferShot` (`ChainForward.cpp`), `flag` of
-  `CDDSurface::SaveFile` and `SaveDispatch` and `mode` of `SaveBmp`: `SaveBmp`
-  opens the file with `modeNoTruncate` and seeks to its end when it is set.
-  They return `b32`.
+  `CDirectDrawSurface::SaveFile` and `SaveBmp` and `mode` of `SaveBmp8`:
+  `SaveBmp8` opens the file with `modeNoTruncate` and seeks to its end when it
+  is set. They return `b32`.
 - `GruntzMgr.cpp`: `CopySlot`, `FillSaveInfo`, `Quicksave` and the tests of
   `RunModalDialog` are `b32`; `FillSaveInfo`'s second parameter is the name
   the player gave, not a `snapshot`.
@@ -52,22 +52,20 @@ lanes, rename files or join units. Remove an item when it is done.
 
 ## Bare numbers
 
-- `IDS_SAVING_GAME` and `IDS_QUICKSAVING_GAME` (`SaveGame.h`) for `0x81a6` in
+- `IDS_SAVING_GAME` and `IDS_QUICKSAVING_GAME` (`Archive_Save.h`) for `0x81a6` in
   `GruntzMgr.cpp` and `Play.cpp` and `0x81a7` in `GruntzMgr.cpp`.
   `IDS_TRAINING_WORLD_NAME` for `0x81ab` in `GruntzMgr.cpp`.
 - `SAVESLOT_PRESENT` for the two `m_flags & 1` in `GruntzMgr.cpp`.
 - `MULTI_START_WATCHDOG_TIMER` for the five `KillTimer(1)` in
   `MultiStartDlg.cpp`.
-- `MultiplayerPlayerKind` (`MultiStartDlg.h`) is what the player-type box of
-  both dialogs lists, `None` to `Human`: it moves to `Dialogs.h` as
-  `PlayerType`, with `PLAYER_TYPE_NONE`, `PLAYER_TYPE_COMPUTER_EASY`, `_NORMAL`,
-  `_DIFFICULT` and `PLAYER_TYPE_HUMAN`. `MultiStartDlg.cpp` writes 0, 4 and
-  `+ 1` for it.
+- `PlayerType` (`MultiStartDlg.h`) is what the player-type box of both dialogs
+  lists, `None` to `Human`: it moves to `Dialogs.h`. `MultiStartDlg.cpp` writes
+  0, 4 and `+ 1` for it.
 
 ## Names
 
 - Control ids get MFC's prefix, as `IDC_MULTI_*` and `IDC_NET_*` have it:
-  `CTRL_PLAYER_*` and `CTRL_COLOR_LIST` of `Dialogs.h` and `CTRL_SAVESLOT_*`
+  `CTRL_PLAYER_*` and `IDC_COLOR_LIST` of `Dialogs.h` and `CTRL_SAVESLOT_*`
   and `CTRL_SAVEDLG_*` of `SaveSlotCtrlId.h` become `IDC_...`.
   `IDC_MULTI_WORLD`, `IDC_MULTI_CUSTOM_WORLD` and `IDC_MULTI_GAME_NAME` name
   the same controls in `CBattlezDlg` and lose `MULTI_`.
@@ -88,8 +86,6 @@ lanes, rename files or join units. Remove an item when it is done.
 - `WwdFile::ValidateMainBlock` is `WwdFile::GetBaseLevel`: it returns the
   number in the level name of a WWD header, which the custom level dialog
   shows beside the label "Base Level:", or -1.
-- `CBattlezDlgColors::OnOkCommand` is `OnDblclkColorList`, the `LBN_DBLCLK`
-  handler of its list.
 
 ## Still open
 

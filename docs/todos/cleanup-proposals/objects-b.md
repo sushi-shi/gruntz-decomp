@@ -63,7 +63,7 @@ fits the slot. Remove an item when it is done.
   `GetAnimationActName() == "K"` and 87.63 with the helper, as
   `cleanup-grunt.md` says of `GiveItem`.
 - **`CAniMgr` has no inline look-up by key.** `MapFind<CAni>(
-  ...GetAnimationRegistry()->m_animations, key)` stands 7 times in
+  ...GetAniMgr()->m_animations, key)` stands 7 times in
   `Projectile.cpp`, 12 times in `FortressLogic.cpp`, in `StaticHazard.cpp` and in
   `SERIAL_READ_ANIMATION`: one member beside `FindAnimation`, which is an
   ordinary function. Not measured.
@@ -74,24 +74,17 @@ fits the slot. Remove an item when it is done.
 
 ## Names
 
-- **`g_saveBuf` is refuted** by the `.bss` order; `g_saveGameInfo` fits (6.8%).
-  It is the game's block in front of the objects of a save, as `CSnapshotHeader`
-  is the engine's, and its first number is probably a version.
-- **`g_serialCounter` is refuted** as well; `g_syncCount` fits (44%, a wide
-  window). The "save/load out of sync" check compares it.
-- `SORTKEY_ROLLING_BALL_BASE`, now used for the candies too, has its rename
-  verdict already: `SORTKEY_SCREEN_Y_BASE`.
-- Not found: `SaveGame` and `RestoreGameFromFile` (pairs with the verbs `Save`
+- Not found: `Archive_Save` and `Archive_Load` (pairs with the verbs `Save`
   and `Load`, `Restore`, `Read`, `Open`, `Store`, `Write`, `Dump` and 45 words on
   each side; the search was stopped part way), the callback (54,000 names with eight
   signatures), `CProjectile::ScanTargets`, `CInGameIcon::SetPickupSoundCue`.
 
 ## Headers
 
-- **`Io/GameSave.h` goes.** `SaveGame` is declared in `SerialObjectFactory.h`
+- **`Io/GameSave.h` goes.** `Archive_Save` is declared in `SerialObjectFactory.h`
   beside its counterpart, with `b32`. Of the files that include the header only
   `SaveMgr.cpp` needs it; `SpriteRef.cpp` and `SaveGameDialogs.cpp` use nothing
-  of it, and `g_saveBuf` is used by `SerialObjectFactory.cpp` alone.
+  of it, and `g_saveGameInfo` is used by `SerialObjectFactory.cpp` alone.
 - **`g_syncErrMsgBuf`** is used by `SerialObjectFactory.cpp` alone too: its
   `extern` in `SerialArchive.h` goes.
 - **`HaznColl.h`** is included by `ActionArea.h` and `ActionArea.cpp` only now.

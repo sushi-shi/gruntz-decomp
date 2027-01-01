@@ -80,10 +80,10 @@ Each was measured in the named unit: the callers keep their score, and under
 - `Plane.cpp`: `SetTileSizeFromImageSet(set)` in `Read` and
   `SetTileSizeFromImage(f)` in `SetTileSizeFromImageSet`. `Load` and
   `DeactivateDistantObjects` move by one load order (99.98, 99.93).
-- `SoundMgr.cpp`: `AddCue(cue, key)` in `LoadCueFromSource` and
-  `LoadCueFromFile`; the macro `ADD_SOUND_CUE_ENTRY` goes. Together with the
-  split and the profile `cpp-ob2`. Left is `ConfigurePrimaryFromFirstCue`: its
-  callee `ConfigurePrimaryFromCue` costs 152 and has to cost 175 to stay a call.
+- `SoundMgr.cpp`: `AddSound(cue, key)` in `LoadSoundFromSource` and
+  `LoadSoundFromFile`; the macro `ADD_SOUND_CUE_ENTRY` goes. Together with the
+  split and the profile `cpp-ob2`. Left is `ConfigurePrimaryFromFirstSound`: its
+  callee `ConfigurePrimaryFromSound` costs 152 and has to cost 175 to stay a call.
   `GetSoundStream()` in place of the member gives 158.
 - `DynamicMgr.cpp`: in `LoadObjects` the three cases are
   `CreateNamedDeferredObject`, `CreateSprite` and `CreateNamedContainerObject`
@@ -118,8 +118,8 @@ Measured:
 By the rule, not measured:
 
 - `DDrawSubMgrPages.h`, `DDrawSurfacePair.h`: `CVirtPage` stands in front of
-  `CDDrawFrontSurface`.
+  `CFrontPage`.
 - `Plane.h`: `CWwdGridIter` and `CWwdSpatialMgr` stand in front of
   `CPlane`.
-- `DDSurface.h`: `~CDDSurface` is defined in front of `Unlock` and `Scale`.
+- `DDSurface.h`: `~CDirectDrawSurface` is defined in front of `Unlock` and `Scale`.
 - `AniElement.h`: `~CAni` is an inline member; `AniMgr.cpp` keeps it.

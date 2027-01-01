@@ -14,7 +14,7 @@ files of other lanes. Remove an item when it is done.
   `forced` and `countStats`, `TryAttackRememberedTarget`'s parameter.
 - `CCompConAI` methods defined outside the Battlez files still say
   `i32` and `return 1`: `StepDefenderUnit` (`GruntStateStep.cpp`),
-  `ScanRegion` (`GruntTileScan.cpp`), `RerouteSwitchSeeker` (`TileScan.cpp`).
+  `UpdateBrickzGrunt` (`GruntTileScan.cpp`), `RerouteSwitchSeeker` (`TileScan.cpp`).
   Tests of their results written `!= 0`: `Grunt.cpp`, `GruntStateStep.cpp`,
   `GruntTileScan.cpp`, `GruntzPlayer.cpp`, `Multi.cpp`, `TriggerMgr.cpp`.
 - `enum { IDD = 194 }` and `195` for `CBattlezDlgColors` and
@@ -29,14 +29,6 @@ files of other lanes. Remove an item when it is done.
 
 ## Names
 
-- `BZTASK_UNASSIGNED` is `BZTASK_DEFEND` (`Grunt.cpp`): `TrySpawnGrunt` gives
-  task 0 on the `DefenderChance` roll and its handler is `StepDefenderUnit`.
-- `ClaimCellFromRow` is `AlertToIntruder` (called from `GruntBehavior.cpp`):
-  it receives a grunt that stepped on this player's territory and assigns
-  units to it.
-- Inferred, weaker: `EnterDefenderMode` is `QueueForTool`, with `CGrunt`'s
-  `m_defenderPickupType` and `m_defenderQueuePosition` holding the tool a
-  blocked unit waits for and its place in the queue.
 - `g_battlezWandUseChanceDenominator` does not fit retail's `.bss` order; no
   fitting name that describes it was found.
 
@@ -48,7 +40,7 @@ files of other lanes. Remove an item when it is done.
   includes for `BootyStateActivate.cpp`.
 - Out-of-line copies of inline functions sit in Battlez files and belong in
   their owners' headers: `CUserLogic::GetScreenPos`,
-  `CGrunt::IsAtSavedScreenPos` and `CPlane::SnapToTileCenter`
+  `CGrunt::IsAtSavedScreenPos` and `CPlane::Align`
   (`CompConAI.cpp`), `CGrunt::GetTilePos` (`BattlezUnitStep.cpp`), the
   two `CGrunt` setters in `BattlezGruntInline.h`.
 - Check the object boundary between `battlezdlgcolors` and `customleveldlg`:

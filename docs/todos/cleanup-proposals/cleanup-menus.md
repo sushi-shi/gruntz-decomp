@@ -51,28 +51,10 @@ lanes, rename files or join units. Remove an item when it is done.
 - `CMenuState::StopMusicChain` is `StopMusic`, the pair of `StartMusic`;
   `BuildVersionString` is `DrawVersionString`: it formats the text and draws
   it on the overlay. `CommitState` is declared and has no body.
-- `MENUSTATE_NORMAL`, `MENUSTATE_SELECTED` and `MENUSTATE_DISABLED` are
-  `MENU_ITEM_NORMAL`, `MENU_ITEM_SELECTED` and `MENU_ITEM_DISABLED`: states of
-  a menu item, not of `CMenuState`. `MainMenuBuilder.cpp` uses them.
 - `GruntzLoadGameDlgProc` is `LoadGameDialogProc`, `DrawSaveGameMenu`
   (`SaveGameDialogs.cpp`) is `SaveGameCommand`: it handles the save dialog's
   buttons and draws nothing. `g_saveDlgSink` is defined in
-  `SaveGame.cpp` and used only in `SaveGameDialogs.cpp`: a file static
+  `Archive_Save.cpp` and used only in `SaveGameDialogs.cpp`: a file static
   `s_saveDlgSaveGame` there, as the load dialog's is.
-- Command ids, from their handlers and from the menu item that sends them:
-  `CMD_RESTART_LEVEL` (0x8170) plays the logo movie, `CMD_RESTART_WORLD`
-  (0x8171) the intro, `CMD_RESTART_WORLD_NO_CURSOR` (0x8172) the intro without
-  the cursor loops, `CMD_RESTART_GAME` (0x8173) the final movie: menu items
-  `LOGO`, `INTRO`, `FINAL`. They become `CMD_PLAY_LOGO_MOVIE`,
-  `CMD_PLAY_INTRO_MOVIE`, `CMD_PLAY_INTRO_MOVIE_NO_CURSOR` and
-  `CMD_PLAY_FINAL_MOVIE`; the macros `RESTART` and `RESTART2` are
-  `PLAY_MOVIE_FROM_MENU` forms.
-  `CMD_CAPTURE_WORLD` (0x8042, `CUSTOMLEVELZ`) asks for a custom level and
-  starts it: `CMD_CUSTOM_LEVEL`, with `CGruntzMgr::CaptureWorldFile`.
-  `CMD_CONTINUE_AT_MAX_LEVEL` (0x8174, `QUICKSTART`) is `CMD_QUICK_START`,
-  `CMD_CONFIG_SETTINGS` (0x80e2, `OPTIONZ`) is `CMD_OPTIONS`.
-  `CMD_NEXT_STATE` (0x8036) is `CMD_PREVIOUS_STATE`, with
-  `CGruntzMgr::SwitchToNextState`: it leaves the current state for the one
-  suspended below it.
 - `MainMenuBuilder.cpp` passes 13 command ids as bare hexadecimal numbers;
   each has an enumerator.

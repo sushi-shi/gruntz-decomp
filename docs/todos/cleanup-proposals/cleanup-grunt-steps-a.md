@@ -32,9 +32,9 @@ with the change applied and taken out again.
 
   ```cpp
   inline Coord RandomExtentPoint(CGameObject* object, i32& spanX, i32& spanY) {
-      spanX = abs(object->m_extent.right - object->m_extent.left);
-      spanY = abs(object->m_extent.bottom - object->m_extent.top);
-      Coord point = {object->m_extent.left, object->m_extent.top};
+      spanX = abs(object->m_moveRect.right - object->m_moveRect.left);
+      spanY = abs(object->m_moveRect.bottom - object->m_moveRect.top);
+      Coord point = {object->m_moveRect.left, object->m_moveRect.top};
       if (spanX != 0) {
           point.m_x += rand() % spanX;
       }
@@ -55,7 +55,7 @@ with the change applied and taken out again.
   functions (as one inline function it costs 5 to 29 points in the three
   measured, in two spellings) and the whole wander block (98.19 for the Scroll Grunt, which is
   100 with it written out). They were pasted from step to step.
-- `MIRROR_GRUNT_ACROSS_ARRIVAL` has to stay a macro: as an inline function
+- `BACK_OFF_FROM_ARRIVAL_CELL` has to stay a macro: as an inline function
   its `ScanCell` calls are called, and retail expands all eight.
 
 ## The other half of the step functions
@@ -82,9 +82,9 @@ The same changes, tried on the files as they stand:
   and for `TryAttackRememberedTarget`'s parameter. The 11 definitions here
   already say `b32`.
 - `CGruntPuddle`: one `Coord m_tile` with `Coord GetTile() const` for
-  `m_tileX`, `m_tileY`, `GetTileX` and `GetTileY`. `CellTargetable` went from
+  `m_tileX`, `m_tileY`, `GetTileX` and `GetTileY`. `IsPuddleAt` went from
   89.47 to 100 when the puddle's tile was compared as a Coord.
-- `b32 IsPuddleAt(Coord tile)` for `i32 CellTargetable(i32, i32)`
+- `b32 IsPuddleAt(Coord tile)` for `i32 IsPuddleAt(i32, i32)`
   (`GruntPuddle.h`): only one caller, and the by-value Coord compiles to the
   same bytes on both sides.
 - An enum for `CTriggerMgr::UseEquippedToolAt`'s three results: -1 out of
@@ -94,14 +94,7 @@ The same changes, tried on the files as they stand:
 
 ## Names
 
-- `m_blockedVoicePending` is `m_enemyDetectVoicePending`, with its two
-  accessors: the only voice it gates is 870, ENEMYDETECT in the attributes
-  file.
-- `DWELL_STUCK_RESET_MS` is `DWELL_WANDER_MS`; a new `DWELL_BOMBER_REPATH_MS`
-  for the bomber's 250.
-- `AISTATE_PHASE_MIRROR_THEN_COOLDOWN` and `..._THEN_SEEK` are
-  `AISTATE_BACK_OFF_THEN_COOLDOWN` and `..._THEN_SEEK`: the time bomber walks
-  away from the breakable tile.
+- A new `DWELL_BOMBER_REPATH_MS` beside `DWELL_WANDER_MS` for the bomber's 250.
 - Weaker: `m_arrivalCell` holds the chased grunt's player and unit index in
   the step functions that chase, and a tile in the time bomber's. A name for what the AI
   is after (`m_aiTarget`) would fit both.

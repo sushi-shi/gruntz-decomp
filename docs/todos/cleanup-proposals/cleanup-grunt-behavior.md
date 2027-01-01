@@ -13,46 +13,21 @@ search for the name.
   at the six tally sites of `CGrunt::BeginPickupAnimation`. Retail loads the
   stats object before the player index, as an inlined method does; the
   function goes from 98.36 to 100.
-- **`CGrunt::ResetIdleAnimation` returns `i32`** (`Grunt.h`): retail clears
+- **`CGrunt::SetIdle` returns `i32`** (`Grunt.h`): retail clears
   `eax` before its only return. Return 0 on both paths. 97.69 to 98.29.
   Changes the mangled name, so every caller's unit is relabelled.
 - **`CGrunt::SelectCombatHitCue` returns `SoundCue*`** (`Grunt.h`) instead of
   filling a `SoundCue*&`. `ApplyCombatHitEffects` compiles to the same code.
 - **`SETDIR` stores x before y** (`GruntMovementMacros.h`, one user,
-  `ApplyCombatHitEffects`): every arm of retail loads `m_lastTilePx.m_x` first.
+  `ApplyCombatHitEffects`): every arm of retail loads `m_tilePx.m_x` first.
   Costs 86.17 to 86.01. Drop its `this->` as well.
 
 ## Renames
 
-- `CGrunt::m_arrivalFlags` to `m_blockedMask`, with `GetArrivalFlags` to
-  `GetBlockedMask` and `ResetArrivalFlags` to `ResetBlockedMask` (`Grunt.h`).
-  Every reader passes it as `blockedMask` (`MoveTo`, `MoveToTile`,
-  `CanStepBetween`, `CanEnterCell`); its partners are `m_passableMask` and
-  `m_routeBlockedMask`. In `ArrivalFlagsPreset.h` with it:
-  `ARRIVAL_FLAGS_*` to `BLOCKED_MASK_*`, `ARRIVAL_FLAGS_PLAYER_SINGLE` to
-  `BLOCKED_MASK_PLAYER_QUESTZ`, `MarkQuestzArrival` to `BlockQuestzExitArea`,
-  and the file to `BlockedMaskPreset.h`.
-- `CGrunt::UpdateArrival` to `StartToyUseAnimation` (`Grunt.h`): it starts acts
-  G, L and P, whose updaters are `UpdateToyUseAnimation`,
-  `UpdateVehicleUseAnimation` and `UpdateScrollUseAnimation`. Partner of
-  `StartToolUseAnimation`.
-- `CGrunt::RectSegProbe` to `SegmentCrossesRect` (`Grunt.h`, users in
-  `Grunt.cpp`): tells whether a segment crosses an edge of a rectangle.
-- `CGrunt::m_struckPose` to `m_attackPose` (`Grunt.h`):
-  `StartTargetedAttackAnimation` stores the drawn `GruntAttackPose` in it.
-- `CMotionState::m_reservedc0` to `m_reservedVector` (`MotionState.h`, users in
-  `MovingLogicSerial.cpp`): the name holds an offset.
-- `SORTKEY_ROLLING_BALL_BASE` to `SORTKEY_SCREEN_Y_BASE` (`SortKeyLayer.h`):
-  the base of every key sorted by screen y. Then use it for the bare 100000 in
-  `GruntBehavior.cpp`, `Grunt.cpp`, `HazardLogic.cpp`, `TileLogicPump.cpp`,
-  `FortressLogic.cpp` and `GruntActionInline.h`. `GruntBehavior.cpp` also uses
-  100033 (an attacker) and 800000 (a toy in use) as such bases.
-- `CELL_FLAG_SPECIAL` to `CELL_FLAG_DEATH` (`MapCellFlags.h`):
-  `BrickzCell::SetTileAttributes` sets it only for `TILEKIND_DEATH`, the two
-  death bridges, an uncovered hole and the invisible tile.
-- `ANIM_EVENT_COMPLETE` to `ANIM_EVENT_KEY_FRAME` (`WwdAniDrawValue.h`): the
-  demo's `.INA` files carry event 1 on the last frame of idle, walk and toy
-  loops, but in the middle of grunt `DEATH` and `ENTRANCEZ` animations.
+- `SORTKEY_SCREEN_Y_BASE` (`SortKeyLayer.h`) for the bare 100000 in
+  `GruntBehavior.cpp`, `Grunt.cpp`, `HazardLogic.cpp`, `FortressLogic.cpp` and
+  `GruntActionInline.h`. `GruntBehavior.cpp` also uses 100033 (an attacker) and
+  800000 (a toy in use) as such bases.
 - `CWarlord::m_ownerTag` to `m_deathVoiceGroup` (`FortressLogic`): it holds the
   warlord's death voice group and goes to `PlayVoice`.
 
@@ -67,14 +42,14 @@ search for the name.
 - `b32` in `Grunt.h` where the definitions already say so: results of
   `ApplyCombatHitEffects`, `AttackGrunt`, `BeginAttack`,
   `BeginPickupAnimation`, `FinishActiveAction`, `GruntInRadius`,
-  `HandleCombatContact`, `RectSegProbe`, `SetWingzEnabled`,
+  `HandleCombatContact`, `SegmentCrossesRect`, `SetWingzEnabled`,
   `StartDeathMovement`, `UpdatePickupAnimation`; parameters of
-  `ResetIdleAnimation` (all), `UpdateArrival` (both), `BeginPickupAnimation`
+  `SetIdle` (all), `StartToyUseAnimation` (both), `BeginPickupAnimation`
   (`forced`, `countStats`), `fromProjectile`, `requireTargetAtTile`.
 - `b32` in `MapMgr.h` (`CanStepBetween`), `WorldMgr.h` (`PointInBounds`) and
   `UserLogic.h` (`ApplyAnimation`'s `advanceImmediately`), for the same reason.
 - `b32` for the 0/1 results of `CGrunt::MoveTo`, `IsWithinReach`,
-  `IsInToyUseRange`, `ClaimSwitchTile`, `StepCompassMove`, `StepGruntMovement`
+  `IsInToyUseRange`, `StepBombRun`, `StepToyMovement`, `StepGruntMovement`
   and `CProjectile::LaunchProjectile`.
 - `ClockInterval::Serialize` (`ClockInterval.h`, body in `SerialRecords.h`,
   included almost everywhere) and `CUserLogic::RecordFrameTick` with its
@@ -92,16 +67,16 @@ search for the name.
   | `0x10000000` | `HazardLogic.cpp`, a rolling ball's next cell | `CELL_FLAG_ROLLINGBALL` |
 
   Users: `StepBehavior` and `FinishToobMoveAnimation`, the `0x18000000` in
-  `ArrivalFlagsPreset.h`, and `keep` in `Brickz.h`.
+  `BlockedMaskPreset.h`, and `keep` in `Brickz.h`.
 - A result enum for `CTriggerMgr::UseToyAt` and `UseEquippedToolAt`
   (`TriggerMgr.h`): -1 not in reach yet, 0 refused, 1 used. Readers:
   `AdvanceMotion`, `HandleCombatContact`, `Play.cpp`.
 - A "no player" enumerator for -1 (`PlayerSlot.h`): the killer argument of
-  `StartUnitDeath`, `StartDeath` and `SpawnExplosion`.
+  `StartUnitDeath`, `StartDeath` and `MakeExplosion`.
 - A name for sort key -1 (`SortKeyLayer.h`): a grunt falling into a pit is
   drawn behind everything (`StartDeath`).
 - `Grunt.cpp`, two toy moves: `m_passableMask | 0x18000482` is
-  `m_passableMask | PASSABLE_FLAGS_INVOLUNTARY` (`ArrivalFlagsPreset.h`).
+  `m_passableMask | PASSABLE_FLAGS_INVOLUNTARY` (`BlockedMaskPreset.h`).
 - `Grunt.cpp`, `CastSpell`: the spell counts 3 and 6 are `SPELL_COUNT_QUESTZ`
   and `SPELL_COUNT_BATTLEZ` (`SpellId.h`).
 

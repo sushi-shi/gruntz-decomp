@@ -15,7 +15,7 @@ order, not by the proven ones only (next section).
   search itself wants a compiled loop; a small C program tried about ten million
   names a second.
 - **Twenty-two names fit the wide slot and not the narrowed one**, so each is
-  wrong or has a wrong neighbour: `CCreditsState::StepVideo`,
+  wrong or has a wrong neighbour: `CCreditsState::UpdateMovie`,
   `CMultiStartDlg::OnUpdate` and `HandleTypeSelchange`,
   `CInitLevel::InitLevel26`, `CGruntzMgr::DumpMemoryStats`, `BrowseWeb`,
   `OnMusicMuteBegin` and `FadeInMusic`, `CGameApp::ShowError`,
@@ -24,7 +24,7 @@ order, not by the proven ones only (next section).
   unsigned char)`, `CGruntzWnd::OnKeyDown`, `CPlay::UpdateLogic` and
   `UpdateCursorSnap`, `CGruntPaletteTable::Init`, `CGrunt::ShowSelectedSprite`,
   `CGruntzStatusBar::SetWellLevel`, `CTileTriggerTransition::GetUserClassType`,
-  `CMultiMgr::KeepEveryoneAlive` and `ProcessMessage`.
+  `CMultiMgr::SetEveryoneLagTime` and `ProcessMessage`.
 - **`CMultiMgr::ProcessMessage` against `CCompConAI::AddGruntz`.** The first
   hashes to bucket 25 and stands in front of the second, 24. Both cannot be
   right. `ProcessMessage` is kept: same name and types as `CMulti`'s, and
@@ -36,13 +36,6 @@ order, not by the proven ones only (next section).
   `CMulti::WriteSettings` (3056) is refuted only if
   `CBootyState::GetRandomStartPoint` (3059) in front of it is right, a lead
   itself; `SaveDelaySettings` stays.
-- **Leads, not applied**: `private: class CNetService* SelectNetworkService()`
-  for `CMulti::SelectNetworkProvider`, our name with the word of the dialogs and
-  the registry (`MULTI_HOSTSERVICES`, "Service"); `private: int
-  UpdateGameFrame()` for `AdvanceGameFrame`, beside the fitting `DrawGameFrame`;
-  `int ProcessMsg(unsigned long, unsigned char*, unsigned long)` for
-  `CMultiPlayer::ProcessPacket`; `GetFirstAndLastNetFrame` for
-  `GetNetFrameExtents`; `void SetEveryoneLagTime()` for `KeepEveryoneAlive`.
 - **Still without a name: two structs.** The one `SendDataToOthers(X, unsigned
   long)` and `SendDataToPlayer(CPlayer*, X, unsigned long)` take, 3 and 11
   buckets: neither function tests it for `NULL`, as their void pointer sisters
@@ -55,11 +48,8 @@ order, not by the proven ones only (next section).
 
 ## For the lane that holds `GruntzMgr.cpp`
 
-- **`g_localVersion` is `g_rezSync`**: the attribute `General/RezSync` is read
-  into it. **`g_remoteVersion` is `g_gameVersion`**: a constant of the program
-  that both sides send and compare. Neither is local or remote. The fields of
-  the version message are renamed. `g_cfgWord`, sent between them and read by
-  nobody, keeps its placeholder.
+- `g_cfgWord`, sent between `g_rezSync` and `g_gameVersion` in the version
+  message and read by nobody, keeps its placeholder.
 - The four are declared in `RezSync.h` now. That header is the public half of
   `GruntzMgr.cpp`'s globals; its own name says one of them.
 

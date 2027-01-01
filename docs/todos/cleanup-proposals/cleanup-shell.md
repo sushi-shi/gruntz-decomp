@@ -69,7 +69,7 @@ can fit by chance; the rows support each other by their words. Check each with
 | `CaptureWorldFile`, `OpenBattlezSetup` | `DoExternalLevel()`, `DoBattlezLevel()` | 0.3, 0.4 |
 | `DebugJumpLevel`, `RegisterSetSkillDebugCmd` | `DoJumpLevelDialog()`, `DoSetSkillDialog()` | 0.2, 0.4 |
 | `HandleDebugPosition`, `WarpCheat` | `SetDebugPosition()`, `WarpToPosition()` | 0.7, 0.2 |
-| `ShowMessageBox` | `MessageBox(const char*, unsigned)`, which the SDK macro turns into `MessageBoxA` | 0.4 |
+| `ShowMessage` | `MessageBox(const char*, unsigned)`, which the SDK macro turns into `MessageBoxA` | 0.4 |
 | `PlayMovieEntry`, `LaunchWebBrowser` | `PlayMovie(int)`, `BrowseWeb(char*)` | 0.2, 1.1 |
 | `CheatRevealTreasures` | `DoDevHeadsCheat()` | 1.1 |
 | `MuteMusicIfActive`, `RestoreMusicVolumeIfActive` | `FadeOutMusic(int)`, `FadeInMusic(int)` | 1.0, 0.8 |
@@ -123,7 +123,7 @@ dispatcher of Gruntz has the id or something sends it:
   calls, the next two expand `FindCue`, the last one expands both: that is the
   compiler's rule of giving a helper's body the caller's budget divided by the
   sites left. With the cheat switch as an inline member of its own, called as
-  `World()->SoundRegistry()->PlayCue(...)`, `gruntz walls inline-trace` gives
+  `World()->GetSoundMgr()->PlayCue(...)`, `gruntz walls inline-trace` gives
   every `PlayCue` expanded, `PlayIfElapsed` at the last one (and at the WAWA cue, which is written out)
   and `FindCue` at the last eight or nine instead of three, but only when no
   other inline call follows in `HandleCommand`; `CString::GetLength` of the load command

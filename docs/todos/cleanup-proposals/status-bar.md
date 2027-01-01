@@ -3,7 +3,7 @@
 ## Sound cues
 
 - `HiCueFind`, `HiCueLookup` and `HiCueTimed` are one call. Written as
-  `g_gameReg->World()->SoundRegistry()->PlaySound("GAME_TABHIGHLIGHT1")` at all
+  `g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1")` at all
   23 sites, `CGruntzStatusBar::OnLButtonDown` keeps its 99.71: the compiler's
   inline budget alone makes the first 8 sites call `GetSound` and `Play`, the
   next 11 expand `GetSound` and call `Play`, and the last 4 expand everything,
@@ -67,17 +67,16 @@
 - The constructor of `StatusBarResourceSlot` (0xc86d0, buckets 3197 to 3205) is
   out of place under that name; some 500,000 names built from the words of this class
   gave nothing.
-- `GetDockState()` reads `m_position`, and `SetPos` is proven: `GetPos()`.
 
 ## Items
 
 - The constructor of `CStatusBarItem` costs the compiler's front end 62. The
-  calls retail keeps in `BuildActiveTabContent` (98.08) need 66 to 69 and in
+  calls retail keeps in `AddSelectedTabItems` (98.08) need 66 to 69 and in
   `AddGameTabItems` (96.31) a function 46 dearer than ours or a cheaper
   `CSBI_RectOnly` or `CSBI_Image` constructor. No single change of the four
   constructors explains all four builders; `m_enabled = false` in place of
   `SetEnabled(false)` (55) makes the two others exact, as the present
-  `== false` in `NEW_STATUS_BAR_ITEM` does, and costs `BuildActiveTabContent` 1.6.
+  `== false` in `NEW_STATUS_BAR_ITEM` does, and costs `AddSelectedTabItems` 1.6.
 - `CSBI_WellGoo` can have `void SetLevel(i32)` that stores `m_fillPercent` and
   calls `RequestRedraw()`: `UpdateWell` is exact with it, as it is with the two
   statements on a local pointer that stand there now.
@@ -89,11 +88,6 @@
 
 - `IDS_ADD_STATUS_BAR_ITEMS` (32996 in `Gruntz.rc`) belongs in
   `ErrorStringId.h`; it is in `GruntzStatusBar.h` for now.
-- The headers keep their old names although the enums in them have new ones:
-  `SbiHlRowState.h` is `ConveyorBeltState.h`, `SbiBeltPhase.h`
-  `NextItemState.h`, `SbiFallingItemState.h` `FallingItemState.h`,
-  `SbiMachineState.h` `GruntMachineState.h`, `StatusBarHighlightRow.h`
-  `ResourceSlotRow.h`. Only `GruntzStatusBar.h` and its `.cpp` include them.
 - `Play.cpp` passes 0 and 1 to the `b32` parameters of
   `SelectUnitAndCenterCamera`, `FinishResourcePlacement` and
   `LockDestructButton`. `PlayDefeatCountdown.h` has 0xbb7 for 2999 ms.

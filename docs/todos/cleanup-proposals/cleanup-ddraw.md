@@ -4,21 +4,15 @@ Changes that need files outside the lane, or that no review list holds.
 
 ## `include/DDrawMgr/DDSurface.h`
 
-- `CDDSurface::BlitSurf` creates a surface from a size, depth and caps, and
-  `BlitIntoDesc` creates the surface from `m_apiDesc`; neither draws. Rename
+- `CDirectDrawSurface::Init` creates a surface from a size, depth and caps, and
+  `CreateSurface` creates the surface from `m_ddsd`; neither draws. Rename
   them to `Create` forms.
-- `CDDSurface::FillPalette(key)` sets the source colour key and
-  `m_hasColorKey`. Rename to `SetSrcColorKey` or the like.
-- `CDDSurface::Restore(dstRect, fillColor)` fills a rectangle. Rename to
+- `CDirectDrawSurface::Restore(dstRect, fillColor)` fills a rectangle. Rename to
   `FillRect`.
-- `CDDSurface::DecodeThunk` draws a thick line as a wall quad through
+- `CDirectDrawSurface::DrawWall` draws a thick line as a wall quad through
   `ProjectWallQuad`.
-- `CDDSurface::RotateBlit` takes a scale and passes angle 0; `ScaleBlit` takes
+- `CDirectDrawSurface::RotateBlit` takes a scale and passes angle 0; `ScaleBlit` takes
   an angle and passes scale 1. The two names are swapped.
-- `CDDSurface::ReloadImageCache` and `g_imageCache` enumerate attached
-  surfaces. `g_enumSurfaceArray` fits retail's `.bss` order (inferred).
-- `g_lut16` holds the palette as 16-bit pixels. `g_pal16` fits retail's `.bss`
-  order (inferred).
 - Status results from `i32` to `b32`; `Flip`, `SetColorKey`, `SetDestColorKey`,
   `Blt`, `BltEx` and `BltFast` return a DirectDraw result and become `HRESULT`.
 - A name for the colour key `-1` (no key), shared with `CDDrawShadeBlit`.
@@ -43,14 +37,6 @@ Changes that need files outside the lane, or that no review list holds.
 
 ## Members other lanes read
 
-- `CDDrawShadeBlit::m_palDescr` to `m_shadeTable` and `m_drawType` to
-  `m_shadeMode` (SBI_WellGoo.cpp, SBI_WarlordHead.cpp, WwdGameObject.cpp,
-  GruntzMgr.cpp).
-- `CDirectDrawMgr::ConfigureSurface` to `SetDisplayMode`: it passes its five
-  arguments to `IDirectDraw2::SetDisplayMode` (GruntzMgr.cpp,
-  DDrawSurfacePair.cpp).
-- `CShadeTableCache::AddFromArray` to `AddFromFile`: its argument is a path
-  (FaderShape.cpp). `FindRemove` to `Remove` (SpriteRef.cpp).
 - `CDirectDrawMgr::GetCapsChecked` returns an `HRESULT`; its body is in
   GruntzMgr.cpp.
 
@@ -67,5 +53,5 @@ Changes that need files outside the lane, or that no review list holds.
 ## Names-in-front rows
 
 - These are exact at some count of names in front and
-  could be recorded: `GreyTable` (40, 64, 192), `ConvertRowDouble` (236, 240,
+  could be recorded: `Rgb444Table` (40, 64, 192), `ConvertRowDouble` (236, 240,
   272, 300), `ConvertRowDoubleFwd` (32 to 256), `ShadeRect` (40).

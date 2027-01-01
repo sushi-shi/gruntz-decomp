@@ -10,7 +10,6 @@ fits the slot.
 | ours | retail | slot | chance | other files |
 | :-- | :-- | :-- | --: | :-- |
 
-
 - `CPlane` and `CWorldMgr` are likely, not proven. Neither class has a
   constructor or destructor among the game's objects, so the test that
   convicts a class name is not available. Each rests on two or three members.
@@ -35,7 +34,7 @@ Measured here, then taken back because the file is not this lane's:
 - give the unit `cpp-ob2`;
 - delete the four `Backtrack*` copies and their declarations in `WorldMgr.h`
   and call the `Resolve*` functions;
-- include `<Gruntz/WorldMgrInline.h>`, call `AxisProbe` where `PROBE_TILE`
+- include `<Gruntz/WorldMgrInline.h>`, call `GetTileAttribute` where `PROBE_TILE`
   stands, and use `ScreenX`, `ScreenY`, `SetScreenX` and `SetScreenY` for the
   object's position (the accessor calls decide which probes are expanded).
 
@@ -45,7 +44,7 @@ trial moved only `Save`, 100 to 99.98. The game's own units are not: 59 of 66
 functions that move get worse.
 
 `GruntMgr.cpp` (two sites) and `Play.cpp` still use `PROBE_TILE` and
-`PROBE_TILE_VIA_HANDLE`. `AxisProbe` is private and would become public. Not
+`PROBE_TILE_VIA_HANDLE`. `GetTileAttribute` is private and would become public. Not
 measured. The two macros go with the last user.
 
 ## Accessors and headers
@@ -54,7 +53,7 @@ measured. The two macros go with the last user.
   `CDynamic` needs four inline members, then `ScreenX`, `ScreenY`,
   `SetScreenX` and `SetScreenY` of `WorldMgrInline.h` and the status bar's
   `SetSpriteScreenX` and `SetSpriteScreenY` go.
-- `CPlane::GetTileHandle` is an inline body in `WorldMgrInline.h`, which
+- `CPlane::GetValue` is an inline body in `WorldMgrInline.h`, which
   only the level code includes: `CheckFooting` is exact with the call and 92.3
   without it. It belongs in the class header `DDrawMgr/Plane.h`
   together with the other inlines of the tile trigger lane ("One set of
@@ -69,7 +68,7 @@ measured. The two macros go with the last user.
   steps today.
 - `Demo.cpp` spells out `CWorldMgr::SetScrollPosition`.
   `CGruntzMgr::RecomputeViewScale` sets a region size and calls
-  `MainPlaneNotify` three times in a row: three calls of one inline member for
+  `UpdateActiveRegionSizes` three times in a row: three calls of one inline member for
   each size.
 - The region sizes (`LevelDims`) and the grid cell sizes (`i32[2]`) are each a
   `SIZE`; `Plane.cpp`, `GruntzMgr.cpp` and `CWwdSpatialMgr::Init` read
@@ -89,13 +88,6 @@ measured. The two macros go with the last user.
 - `WwdFlags` has no name for bit 4, which `DispatchMove` tests to take
   `ApplyMove` in place of the platform moves. The list's candidate
   `WWD_PLANE_FLAG_X_WRAPPING` is a plane flag and wrong here.
-- `CMapMgr::m_attrMgr` is the `CWap`: `m_world`. `CGruntzMapMgr::m_arr` holds
-  the cells around an exit for the time of one call: `m_exitCells`.
-  `m_reserved90` is saved and never read.
-- `g_pAreaMgr` is `g_pInitLevel`: it points at the one `CInitLevel`.
-- `MainPlaneNotify`, `NotifyAllPlanes`, `VisitVisible` and `AxisProbe` of
-  `CWorldMgr` say `UpdateActiveRegionSizes`, `ResolveColorKeys`, `Draw` and
-  `GetTileAttribute`; the verdicts are in the list.
 - White and black pyramids may be swapped. The tile attributes of nine demo
   levels put the timer switch next to the white pyramid (tiles 243 to 246) and
   switch C next to the black one (217, 218, 249, 250), and every colour table

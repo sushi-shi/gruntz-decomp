@@ -7,7 +7,7 @@ with the change applied and taken out again.
 
 - **`CAni::RecordAt` holds the bounds test itself** (`AniElementInline.h`),
   instead of calling `GetAt`; `GetAt` goes. `CTeleporter::Idle` 98.91 to 100,
-  `CGrunt::SetEnter` 99.15 to 100, and `CGrunt::SetFacing` is exact through
+  `CGrunt::SetEnter` 99.15 to 100, and `CGrunt::SetDirection` is exact through
   `DECLARE_FIRST_ANIMATION_FRAME` again (it writes `GetAt(0)` out until then).
   `CAni::AtChecked` (0x06b270) is then the out-of-line copy of this same
   function: give `RecordAt` its `RVA`, delete `AtChecked` from
@@ -25,7 +25,7 @@ with the change applied and taken out again.
 
   ```cpp
   Coord center = ScreenPos(m_object);
-  Coord saved = LastTilePx();
+  Coord saved = TilePx();
   center.m_x = (center.m_x & ~TILE_MASK_PX) + TILE_HALF_PX;
   center.m_y = (center.m_y & ~TILE_MASK_PX) + TILE_HALF_PX;
   ```
@@ -74,25 +74,15 @@ Applied here, because only the grunt's own files use them: `CalcSpeed(double)`
 `ReapplyLoopSoundParams`.
 
 Looked for and not found: the next-tile functions (`StepGruntMovement`,
-`StepCompassMove`, `ClaimSwitchTile`) with 34 verbs and 28 nouns in one pattern;
+`StepToyMovement`, `StepBombRun`) with 34 verbs and 28 nouns in one pattern;
 the four loop sound functions with 14 and 15 verbs, 37 and 16 objects and 37
 nouns; `GetDirectionTo` with 15 names, three classes and `CDirection` results.
 
-## Names of the three positions
-
-- `m_lastTilePx` is the tile the grunt occupies (`m_tilePx`), `m_commitPx` the
-  tile it left (`m_previousTilePx`), `m_entrancePx` the destination of the walk
-  (`m_destinationPx`): `MoveTo` stores its goal in the last, each step moves the
-  first into the second, `StopGrunt` copies the first into the third. Their
-  accessors with them.
-- `m_arrivalPending` is set by a step and cleared when the grunt is put on a
-  tile: `m_betweenTiles`.
-
 ## Types
 
-- `Coord CGrunt::GetTileAhead()` for `Coord* EntranceTileOffset(Coord* out)`:
-  the function fills the hidden result of a by-value return. One caller, the
-  time bomb in `GruntBehavior.cpp`.
+- `Coord CGrunt::GetTileAhead()` for `Coord* GetTileAhead(Coord* out)`: the
+  function fills the hidden result of a by-value return. One caller, the time
+  bomb in `GruntBehavior.cpp`.
 - `CGruntDirectionData m_directionData[3][3]`: every index is
   `3 * row + column` and both loops walk rows and columns. Users:
   `GruntBehavior.cpp`.
@@ -122,5 +112,5 @@ nouns; `GetDirectionTo` with 15 names, three classes and `CDirection` results.
   gotos into the arm). The two gotos that are left are those two jumps.
 - `SetCarriedToy` and the same last block of `GiveItem`: retail leaves `eax` out
   behind the test of the screen position; six spellings of the test are worse.
-- `ClaimSwitchTile`: `tile.m_y -= TILE_SIZE_PX; next = tile;` in each arm scores
+- `StepBombRun`: `tile.m_y -= TILE_SIZE_PX; next = tile;` in each arm scores
   87.10 but subtracts where retail adds -32, so the `Set` form stays at 79.24.

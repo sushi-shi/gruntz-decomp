@@ -101,7 +101,7 @@ each, and most are wide.
 
 | unit | ours | proposed | bucket | window | chance | tries |
 | :-- | :-- | :-- | --: | :-- | --: | --: |
-| `dirsurf` | `g_lut16` | `g_pal16` | 439 | 427..490 | 6.2% | 18 |
+| `dirsurf` | `g_pal16` | `g_pal16` | 439 | 427..490 | 6.2% | 18 |
 | `multistartdlg` | `g_multiState` | `g_pMulti` or `s_pMulti` | 324, 298 | 87..385 | 29% | 3 |
 | `netlobbydialogs` | `g_dropInPlayerName` | `g_sDropIn` | 30 | 0..69 | 6.8% | 2 |
 | `gruntzapp` | `g_errorText` | `s_szError` | 156 | 87..385 | 29% | 1 |
@@ -132,7 +132,7 @@ decides nothing about the code, but the source is wrong:
 | :-- | :-- |
 | `g_lastColours`, `g_lastDiffs`, `g_lastMaxGruntz` (registry keys `LastColour%d`, `LastDiff%d`, `LastMaxGruntz%d`) | the keys' words with 47 prefixes, singular and plural. `g_nLastColours` (31) and `g_nLastDiffs` (816) fit, `g_nLastMaxGruntz` (590) does not |
 | `g_bootyCheatMessages`, 385..403 | 112 names with `Cheat`, `Cheatz`, `Booty`, `Message` |
-| `g_saveBuf`, 0..69 if `SerialObjectFactory.cpp` defines it | 100 names with `Reserved`, `Extra`, `Save`, `Data` |
+| `g_saveGameInfo`, 0..69 if `SerialObjectFactory.cpp` defines it | 100 names with `Reserved`, `Extra`, `Save`, `Data` |
 | the fonts (`g_tinyFont` to `g_smallFont`) | 40,000 spellings; 1.0% fit and none is plain |
 | `g_attribsText`, `g_attribsLength`, `g_dwRectsText`, `g_dwRectsLength` | 524,000 spellings, 0.4% fit. Each pair is used by one dialog procedure and may be static inside it |
 | the SoundFont globals (`sfselectdevice`) | no proven name in the unit bounds them |

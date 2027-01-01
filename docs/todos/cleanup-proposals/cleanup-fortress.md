@@ -34,7 +34,7 @@ constructors are exact through them.
   evidence of its own.
 - `CKitchenSlime` goes from 99.70 to 99.97 with a by-value
   `Coord TileCenter(x, y)` for its two speed fields.
-- `CPlane::SnapToTileCenter` (0x311e0) and `CGruntzMgr::GetRect` (0x8e3a0)
+- `CPlane::Align` (0x311e0) and `CGruntzMgr::GetRect` (0x8e3a0)
   return the address of their first argument in EAX: they return a `Coord` and
   a `RECT` by value. `Coord::Set` (0x75a10) returns `this`, so it may be the
   constructor `Coord(i32, i32)`.
@@ -55,11 +55,10 @@ source. The spelling is open.
 ## Smaller ones
 
 - `100000` as the base of the layer sorted by screen y is
-  `SORTKEY_ROLLING_BALL_BASE` in `SortKeyLayer.h` and a bare number for grunts,
-  eye candy and the fortress flag. One name for all, such as
-  `SORTKEY_SCREEN_Y_BASE`.
+  `SORTKEY_SCREEN_Y_BASE` in `SortKeyLayer.h` and a bare number for grunts, eye
+  candy and the fortress flag.
 - Names for the -1 arguments of `CVoiceManager::PlayVoice` (any variant, default
-  priority, default percent) and for the 17 passed to `CGameText::AddMessage`
+  priority, default percent) and for the 17 passed to `CGameText::AddString`
   as a colour.
 - `b32` for `usingToy` of `CGruntPaletteTable::GetShadeTable` and for
   `advanceImmediately` of `CWapX::SwitchAnimationByName`; `return false` in the

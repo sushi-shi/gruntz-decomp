@@ -22,8 +22,8 @@ lane's tree and taken out again.
   functions that retail keeps as calls. So DDrawMgr and the Smacker player are
   libraries of their own, beside the engine. The three tile image sets have
   another flag set and were not measured. `soundmgr` loses four functions
-  (`ConfigurePrimaryFromFirstCue`, `~CSound`, `LoadCueFromSource`,
-  `LoadCueFromFile`) although it lies among the engine's objects: the calls that
+  (`ConfigurePrimaryFromFirstSound`, `~CSound`, `LoadSoundFromSource`,
+  `LoadSoundFromFile`) although it lies among the engine's objects: the calls that
   ours has there are worth a look.
 - A function with a `CString` or another object to destroy is not expanded
   under /Ob2 either: `CDDrawPaletteRegistry::Unload` and `ClearPalettes` are two
@@ -47,7 +47,7 @@ lane's tree and taken out again.
   and were not without (85 and 99). They read `m_ddSurface` itself, not its
   accessor. The states lane found the first in six more files. `Restore(RECT*,
   i32)` of today is `FillRect`.
-- **`GetPitch()`**: `DrawCross` still writes `m_surface->m_apiDesc.lPitch`.
+- **`GetPitch()`**: `DrawCross` still writes `m_surface->m_ddsd.lPitch`.
   `PixelOffset(x, y)` is proven by one more function: `DrawBox` is exact with
   it and was 91.75 with the product written out. In `DrawCross` the two
   spellings take turns at 100 and 99.84 with the headers in front.
@@ -62,14 +62,14 @@ lane's tree and taken out again.
   cl puts the overload declared first. Inferred: no name of the
   class is in any binary.
 - **A name for the colour key -1** (no key), which `DIRSURF.cpp`,
-  `DDSurfaceKinds.cpp`, `DDrawSurfacePair.cpp` and `CDDrawShadeBlit` use, and an
-  enumerator for bit 1 of `m_dontOwn` (`m_flags`): do not release.
+  `DDSurfaceKinds.cpp`, `PageMgr.cpp` and `CDDrawShadeBlit` use, and an
+  enumerator for bit 1 of `m_flags`: do not release.
 - **Types**: `b32` for the results that `DIRSURF.cpp` and `DDSurfaceKinds.cpp`
   define so; `HRESULT` for `Flip`, `Blt`, `BltEx`, `BltFast`, `SetColorKey` and
   its three forms (the decorated name changes); `RECT*` for `struct tagRECT*`;
-  `b32 append` for the last argument of `SaveFile`, `SaveDispatch`, `SaveBmp`,
-  `SaveRle16` and `SaveTga`.
-- `g_lut16`, `g_imageCache` and `EnumSurfacesCallback` are used by
+  `b32 append` for the last argument of `SaveFile`, `SaveBmp`, `SaveBmp8`,
+  `SaveBmp16` and `SaveBmp24`.
+- `g_pal16`, `g_enumSurfaceArray` and `EnumAttachedSurfacesCallback` are used by
   `DIRSURF.cpp` only. The three `extern` lines can go when the two globals take
   their names.
 - The pivot of `ImageRotateBlit` and of `RotateBlit`, `ScaleBlit` and
@@ -80,7 +80,7 @@ lane's tree and taken out again.
 - Retail keeps its body (0x3a1d0) among the inline copies at the end of
   `CreditsState.cpp`'s object, the jump table names it `Copy`, and its code
   stands expanded in `CreateOverlay`, `CopyBackToOverlay`, `CopyOverlayToBack`,
-  `CMenuTree::PresentFrame`, `CCreditsState::StepVideo` and twice in the booty
+  `CMenuTree::PresentFrame`, `CCreditsState::UpdateMovie` and twice in the booty
   state. Today it is the function `CopyPage` in `DDrawSurfacePair.h`, and
   `CreditsState.cpp` defines the member around it, because
   `CCreditsState::OnUpdate` calls it and ours would expand it (94.42).
@@ -94,7 +94,7 @@ lane's tree and taken out again.
   have other users.
 - `FlipFrontAndRestoreOverlay(CDisplayBuffers*)` is that second one: an inline
   member of `CDisplayBuffers`, behind an inline of `CWap` or `CState`, since
-  all four places pass `m_world->GetDisplayBuffers()`.
+  all four places pass `m_world->GetPageMgr()`.
 
 ## Objects and files
 
@@ -107,7 +107,7 @@ lane's tree and taken out again.
   `CLogicMgr`, `CAni`, the palettes, `CArchiver` and `CFileMem`, the transient
   items.
 - **The empty `CVirtPage::BlitDirtyRect`** (0x164650) stands between the two
-  functions of `CDDrawFrontSurface`, as `RestoreIfLost` of that page does
+  functions of `CFrontPage`, as `RestoreIfLost` of that page does
   (moved there in this lane). It is probably the front page's, and the first
   argument of `CSprite::BltDirtyRegions` and `CWwdDotObject::BltDirtyRegions` the
   front page.
@@ -145,7 +145,7 @@ lane's tree and taken out again.
 - `CreateOverlay` takes `RenderBufferFlags`; the enum stands in
   `DDrawSurfacePair.h`, which includes the header of `CreateOverlay`.
 - Repeated code that stays: the two `switch` statements of `Refresh` and
-  `BlitIntoDesc`, and the three loops over a colour mask in
+  `CreateSurface`, and the three loops over a colour mask in
   `InstallColorFormat` and `CDirectDrawMgr::ComputeColorMasks`. The report lines
   around them (126 to 213 in DIRSURF.CPP, 2092 to 2210 in DDRAWMGR.CPP) leave
   room for the code written out, not for a call.

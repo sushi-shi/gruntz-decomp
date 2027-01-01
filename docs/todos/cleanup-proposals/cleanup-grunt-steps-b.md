@@ -21,7 +21,7 @@ at 71b593f73 plus this lane, with the change applied and taken out again.
   Retail loads the position once and shifts a copy per use; only this body
   gives that. `RerouteSwitchSeeker` 92.66 to 99.90, `StepHitAndRunnerBehavior`
   99.60 to 99.94, `StepToolThiefBehavior` 98.81 to 98.83, `CGrunt::Place`
-  96.44 to 96.49, `RectSegProbe` 92.20 to 97.34, and the next item. Down, all
+  96.44 to 96.49, `SegmentCrossesRect` 92.20 to 97.34, and the next item. Down, all
   by compiler state in statements that do not use it:
   `StepDefenderBehavior` 100 to 99.99, `StepDiggerBehavior` 95.38 to 95.36,
   `FinishActiveAction` 95.60 to 95.57. No other function of the 13 units that
@@ -39,7 +39,7 @@ at 71b593f73 plus this lane, with the change applied and taken out again.
               }
           }
       }
-      i32 reach = w->GetDefenderRadius() + w->m_reachRect.right + 1;
+      i32 reach = w->GetDefenderRadius() + w->m_toolAA.right + 1;
       CRect rc(
           ScreenTile(w).m_x - reach,
           ScreenTile(w).m_y - reach,
@@ -79,13 +79,11 @@ at 71b593f73 plus this lane, with the change applied and taken out again.
   (`TileDistance(CGrunt*, CGrunt*)`) uses up `StepDefenderUnit`'s inline
   budget (92.34).
 - Tried and refuted: `CUserLogic::GetScreenPos` as a header inline.
-  `ScanRegion` falls from 100 to 76.32, because all four calls are expanded.
+  `UpdateBrickzGrunt` falls from 100 to 76.32, because all four calls are expanded.
 
 ## Names
 
-- `CCompConAI::ScanRegion` is `RouteToNearbyBrick`.
-- `CGruntHealthSprite::HealthUpdate` is `Update`; `CGruntToySprite::m_lastLayer`
-  is `m_toyType`.
+- `CCompConAI::UpdateBrickzGrunt` is `RouteToNearbyBrick`.
 - `PRIO` (`ScanGridMacros.h`) ranks a tool: `PICKUP_RANK`. The header scans no
   grid.
 

@@ -39,7 +39,7 @@ file yet.
   `SERIAL_READ_OBJECT_REF` and `SERIAL_WRITE_OBJECT_REF`, go to
   `SerialRefMacros.h`. The header then disappears.
 - Those two macros count, then declare their own `id`. With them
-  `CProjectile::SerializeDispatch` and `CInGameIcon::SerializeDispatch` are
+  `CProjectile::Archive` and `CInGameIcon::Archive` are
   exact. They replace `SERIALREF` (`SerialRecordMacros.h`, used by `Grunt.cpp`
   and `StatusBarMgr.cpp`) and the open-coded references in `HazardLogic.cpp`,
   `Play.cpp` and `StatusBarMgr.cpp`. Not measured there.
@@ -61,7 +61,7 @@ file yet.
   (`Boomerang.h`), as in `CSpotLight`, set through `Init`. Retail computes y
   before x and keeps it in memory. `LaunchProjectile` goes from 87.28 to 90.28.
 - `SetDrawFillReversed` (`ResolveNodeInline.h`) may not have existed.
-  `CObjectDropper::SerializeDispatch` is exact with `SetDrawFill` once the shade
+  `CObjectDropper::Archive` is exact with `SetDrawFill` once the shade
   table is passed directly. Replacing the name alone costs its three other users
   something, so each needs the direct argument too.
 - `CGruntzMgr::GetViewBounds` and `CGameObject::AddFlags` cost inline budget
@@ -80,7 +80,7 @@ file yet.
 - `CExplosion::Update` (`EffectLogic.cpp`) is exact, from 98.48, with
   `i32 event = ...Advance(g_engineFrameDelta); if (event == ...)`. So is
   `CDroppedObjectShadow::Advance` in this lane. The frame-event number there is
-  `ANIM_EVENT_COMPLETE`.
+  `ANIM_EVENT_KEY_FRAME`.
 
 ## Names and types elsewhere
 
@@ -89,9 +89,8 @@ file yet.
   `LightFxMgr.cpp`, `HazardLogic.cpp` (5 three times), `FortressLogic.cpp` and
   `BootyStateActivate.cpp` (attribute defaults 1 and 3). Tables 7 to 9 are
   purple, orange and grey and have no known name.
-- `CObjectDropper::m_scrollMode` to `m_dropScope` (`ObjectDropper.h`).
 - `InGameTextVisibility` moves from `InGameIcon.h` to `InGameText.h`.
-- `b32` with named parameters for `SerializeDispatch` in `UserLogic.h`,
+- `b32` with named parameters for `Archive` in `UserLogic.h`,
   `Boomerang.h`, `TimeBomb.h`, `ObjectDropper.h`, `InGameText.h` and `ToyPeek.h`,
   and for `LaunchProjectile` in `Boomerang.h`; the definitions already say so.
   The `SERIALIZE_*` macros of `UserLogic.h` return `false` with it.

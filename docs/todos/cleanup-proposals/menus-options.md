@@ -19,19 +19,6 @@ verbs with 65 prefixes on the free functions of the other units gave nothing.
 
 ## Renames with callers in other lanes' files
 
-- `CState::FadeSineToBuffer` is `DissolveFadeIn` (0.32%), the third of
-  `DissolveFade`, `DissolveFadeOut` and `DissolveFadeIn`, which fit their three
-  slots together with the types of `CircleFadeIn`. 19 calls: `HelpState`,
-  `MenuState`, `CreditsState`, `LevelPreview`, `BootyStateActivate`, `Multi`,
-  `Play`.
-- `CState::LoadAndPresentTitlePage` is `LoadAndDisplayScreen` (0.55%): it calls
-  `LoadScreen` and `DisplayScreen`. 11 calls: `Attract`, `HelpState`,
-  `CreditsState`, `Multi`, `SplashState`.
-- `CMultiStartDlg::EnableChatControls` is `UpdateGameSettings`: the empty
-  function at the same place in `CBattlezDlg` fits the same name.
-- `CChatMgr::AddMessage` is `int AddString(const char*, unsigned long, unsigned
-  int)`, beside `DrawString` and `DrawCenteredString`: `GruntzMgr`, `Multi`,
-  `FortressLogic`.
 - `CChatMgr::DrawCenteredString` fits with a `CString*`. `DrawCenteredPageText`
   and the three functions behind it in `Tools.cpp`, `GlyphStringDraw.h` and
   `EngStr.h` hold the text const, so it is const here.
@@ -42,11 +29,9 @@ verbs with 65 prefixes on the free functions of the other units gave nothing.
   Nobody holds `MultiStartDlg.cpp`, `BattlezDlgColors.cpp` or
   `CheckpointDlg.cpp` now: do it in one commit with `Dialogs.cpp`.
 
-Leads, one slot each, not applied: `CCheatMgr::AddCheat` as `SetCheat(const
-char*, unsigned int, unsigned long)`, `RegisterCheats` as `SetDefaultCheats`,
-`CheckCode` as `TryCheat`, `CPlayerSlot::Deactivate` as `DeactivateCompCon`,
-`CState::UnusedStateAction` as `UpdateMenu`, `SetRegBool` of
-`AdvancedOptions.cpp` (in the source, the weakest name there).
+Leads, one slot each, not applied: `CPlayerSlot::Deactivate` as
+`DeactivateCompCon`, `CState::UnusedStateAction` as `UpdateMenu`, `SetRegBool`
+of `AdvancedOptions.cpp` (in the source, the weakest name there).
 
 ## Files
 

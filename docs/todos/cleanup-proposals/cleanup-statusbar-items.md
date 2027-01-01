@@ -21,7 +21,7 @@ lanes.
   uses them now.
 - Leave `SERIAL_READ_ANIMATION` and `SERIAL_WRITE_ANIMATION` as they are: with a
   buffer of their own `CGrunt::Save`, `CGrunt::LoadStateRecord` and
-  `CWarlord::SerializeDispatch` are no longer exact.
+  `CWarlord::Archive` are no longer exact.
 - `CImage::SetShadeMode(ShadeMode)` and `CImage::SetShadeTable(CShadeTable*)` as
   inline members, declared in `CImage.h`. The bodies are the two functions of
   `include/Image/CImageShade.h` (new), which the lane had to write as free
@@ -60,8 +60,6 @@ lanes.
   the looping argument of `Init`.
 - The last argument of `NEW_STATUS_BAR_ITEM` is called `flags`; no `SetupImage`
   reads it.
-- `CStatusBarItem::GetBounds` and `SetBounds` are `GetRect` and `SetRect`: the
-  member is `m_rect`, and the class name `CSBI_RectOnly` has the word.
 - The four pointer handlers are window messages. `CPlay::OnLButtonDown`,
   `OnLButtonDblClk`, `OnLButtonUp` and `OnMouseMove` call
   `CStatusBarMgr::HandleClick`, `HandleDoubleClick`, `OnPointerRelease` and
@@ -84,8 +82,6 @@ lanes.
   names, told apart only by their parameters. The original was probably one
   overloaded name; retail cannot tell. `Setup` for all four is the smallest
   change.
-- `HealthGlyph.h` is `SmallIconFrame.h`: it holds the frames of the
-  `STATZTAB_SMALLICONZ` set and the frame for a health value.
 
 ## Rule exception
 

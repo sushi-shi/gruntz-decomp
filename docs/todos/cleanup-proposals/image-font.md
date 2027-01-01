@@ -35,19 +35,16 @@
 - `CFecMgr::CFecMgr()` in `GruntzMgr.cpp` belongs in the class header as an
   inline constructor beside the inline destructor: a library class has its
   constructor in the game's object only because that object uses it.
-- `m_openGate` is `m_initialized`, `ReadArchive` is `OpenArchive` (it formats
-  "Opened FEC File %s", and its counterpart is `CreateArchive`), `Lookup` is
-  `SeekFile`. Used by `GruntzMgr.cpp` and `DDPageMgr.cpp`.
 
 ## Surface files (DDSurface.h, DIRSURF.cpp, DDSurfaceKinds.cpp)
 
 - The two functions that create a surface from a PID are called
-  `DecodePcxData` and `DecodePcxEx`; they belong to the family
-  `CreateFromBmpData`/`CreateFromBmpFile`, `CreateFromPcxData`/
+  `InitPid` and `DecodePcxEx`; they belong to the family
+  `InitBmp`/`CreateFromBmpFile`, `InitPcx`/
   `CreateFromPcxFile`: `CreateFromPidData` and `CreateFromPidFile`.
 - All three writers write a `.BMP`. By the surviving twin `CDib::Save` and
-  `CDib::Save8`: `SaveDispatch` is `Save`, `SaveBmp` is `Save8`, `SaveRle16`
-  is `Save16` (16-bit surface, 24-bit file, no run lengths), `SaveTga` is
+  `CDib::Save8`, `SaveBmp` and its branches `SaveBmp8`, `SaveBmp16` (16-bit
+  surface, 24-bit file) and `SaveBmp24` could be `Save`, `Save8`, `Save16` and
   `Save24`. Their last parameter is `b32 append`; `SaveFile` passes it on.
 - `CFileImagePal` is `CDDPalette`: the one field it has, `PALETTEENTRY*` at
   0x0c, is `CDDPalette::m_entries`, and `CDib::Save8` takes the library's own
@@ -57,8 +54,6 @@
   `static_cast<BmpFileImage*>(data)` at their calls are no longer needed, nor
   the forward declarations of the two structs in `DDSurface.h`.
 - `COPY_RGB_PALETTE_DO` in `DirPal.h` has no user left.
-- `Bmp256Info`: fields `hdr` and `colors`, as `DIB_BMI256` in `dib.h`;
-  `DIRPAL.cpp` uses `m_bmiColors`.
 
 ## CImage
 
@@ -68,14 +63,11 @@
   m_shadeBlitter = NULL;`, which is exact (76.25 without the destructor). It is
   the only place that deletes one. Measured, then reverted: the header was the
   ddraw-core lane's, which has landed since.
-- **Inline members of `CDDSurface` for the DirectDraw surface's own calls.**
+- **Inline members of `CDirectDrawSurface` for the DirectDraw surface's own calls.**
   `CImage::Reload` is exact only when `Restore()` of the surface is an expanded
   call (99.40 for eight other spellings); the lane wrote it as the file-local
-  `RestoreSurface(CDDSurface*)`. `DDrawSurfacePair.cpp` has the same two steps
+  `RestoreSurface(CDirectDrawSurface*)`. `DDrawSurfacePair.cpp` has the same two steps
   twice (`IsLost()` and `Restore()` through a pointer of the surface).
-- `g_resourceInstallActive` is `g_imagesInSystemMemory`: see its globals row.
-  It is set in `PlayAssetLoad.cpp`, `DDrawWorkerRegistry.cpp`, `InitLevel.cpp`,
-  `MenuState.cpp`, `State.cpp` and `Play.cpp`.
 - A name for the `-1` that means "no colour key": `CImage.cpp`,
   `DDSurfaceKinds.cpp`, `DIRSURF.cpp`, `DDrawShadeBlit.cpp` and
   `DDrawSurfacePair.cpp` compare with it or pass it.
@@ -87,8 +79,8 @@
 
 - `ProjectWallQuad` draws a line of a given thickness, clipped to a rectangle:
   `DrawThickLine`, in `DDrawMgr/WallProject.h` and one call in `DIRSURF.cpp`.
-  `CDDSurface::DecodeThunk`, which only passes its arguments on, is
-  `CDDSurface::DrawLine`; its `halfWidth` is the whole width (the function
+  `CDirectDrawSurface::DrawWall`, which only passes its arguments on, is
+  `CDirectDrawSurface::DrawLine`; its `halfWidth` is the whole width (the function
   halves it).
 - `RotateRasterize` clips a textured polygon to a rectangle and draws it:
   `DrawClippedPolygon`, with one call in `DIRSURF.cpp`, where the four `-1` are

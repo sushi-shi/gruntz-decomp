@@ -11,7 +11,7 @@
   `class CMultiMgr;`; the destructor leaves `Multi.cpp`, the three virtuals
   leave `GruntzMgr.cpp`. Compiled and linked: all four stay exact, things in
   another object 105 to 102, 0 unresolved. Unedited functions of `play` move:
-  `SaveUnderAndDrawCursor` 100 to 99.98, three others up. Not made: `Multi.cpp`
+  `DrawCursor` 100 to 99.98, three others up. Not made: `Multi.cpp`
   and `Multi.h` belong to another lane.
 - **`CPlay::OnSharedAssetDirectoriesResolved` (0xd0030) is defined in
   `Play.cpp`**, empty, between `SetRezDirs` (0xcffe0) and

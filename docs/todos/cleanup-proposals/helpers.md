@@ -9,7 +9,7 @@ cl 5.0 as `gruntz walls inline-trace` prints it.
 - **`Brickz.cpp`, `BrickzLoad.cpp` and `GruntzMapMgr.cpp` are one object.** Their
   six functions stand side by side (0x810f0 to 0x82600), only the first has
   dynamic initializers, and `CWorldMgr::LookupTile`, which only
-  `BuildCellAttributes` calls among them, is kept behind `Archive`, the last.
+  `Init` calls among them, is kept behind `Archive`, the last.
   Joined as `GruntzMapMgr.cpp`, no score moves and the kept copy is in place
   (`gruntz exact marks --source` names it today). Rows to change: three in
   `units.toml`, three in `link_order.tsv`, nine in `data_compgen.tsv`.
@@ -23,7 +23,7 @@ cl 5.0 as `gruntz walls inline-trace` prints it.
   with `PtInRect` refused by the budget. With `b32 CGruntzMgr::IsInView(CDynamic*)`
   nested in `PlayVoiceInView` more than thirty functions are right, `SetExit`
   and `UpdateScrollz` among them; `SetDeath` falls to 88, and
-  `ResetIdleAnimation`, `SetUsingItem`, `SetAttack` and `SetWingz` fall too.
+  `SetIdle`, `SetUsingItem`, `SetAttack` and `SetWingz` fall too.
   Something else in those five is missing. Not applied.
 - `SetExit` is also where retail keeps `CAni::RecordAt` (0x6b270); ours is kept
   by `AniAdvanceCursor.cpp` until then.
@@ -40,8 +40,8 @@ adds one.
   both; nothing says what those two are. Until then the kept copy of
   0xcd00 comes from `BootyStateActivate.cpp`.
 - `CGruntMgr::GruntUsingItem` (0x75e90): 150 of body cost, or six inline calls
-  fewer, in front of the Gauntletz rocks. Then `SetCell` is refused at the
-  shovel and expands at the rocks, `GetTileHandle` expands in `LookupTile`, and
+  fewer, in front of the Gauntletz rocks. Then `SetValue` is refused at the
+  shovel and expands at the rocks, `GetValue` expands in `LookupTile`, and
   the kept copy of 0xd53a0 comes from `Play.cpp` as in retail.
 - `CPlay::OnKeyDown`: about 11 calls behind the last sound.
   `CPlay::ProcessGruntzCommand`: about 28 behind GAME_BADSELECT.
@@ -56,8 +56,8 @@ adds one.
 
 ## Helpers that are not there
 
-- **`CSprite::SetAni` is no inline**: retail calls it in `SetFacing`, `MovingToy`,
-  `UpdateArrival` and twelve times in `SetDeath`.
+- **`CSprite::SetAni` is no inline**: retail calls it in `SetDirection`, `MovingToy`,
+  `StartToyUseAnimation` and twelve times in `SetDeath`.
 - **`IsAnimationAct` exists**: written out, `CheckExit` goes from 100 to 73 and
   `CCompConAI::Update` from 100 to 92.7.
 - **`HideSprite(CSprite*&)`** is right in `CGrunt::ClearWingz` only. As a function
@@ -69,7 +69,7 @@ adds one.
 - One `RecycleCoordArray(CPtrArray&)` beside `RecycleCoordList` (`level-map.md`).
 - The order of the classes in `ImageSets.h` (`level-map.md`).
 - `CLightFx::CLightFx` is 94.87 at best and 0.00 in the bank: the comparison gives
-  no score although 105 of 119 instructions align. Retail expands `FindTemplate`
+  no score although 105 of 119 instructions align. Retail expands `GetLogic`
   once of three calls, ours twice.
 
 ## Done here, to be removed from the other files
@@ -84,8 +84,8 @@ adds one.
   `DinMgr2.cpp`: in the classes they are kept by the three device files, and
   retail has them in one object.
 - `gruntz-mgr.md`: `IsValid`, the accessor names, `ChangeTile`.
-- `level-map.md`: the position accessors, `AxisProbe`, `WorldMgrMove.cpp`,
-  `GetTileHandle`.
+- `level-map.md`: the position accessors, `GetTileAttribute`, `WorldMgrMove.cpp`,
+  `GetValue`.
 - `cleanup-grunt.md`, `status-bar.md`, `play-state.md`: the eleven names.
 
 ## Ledgers

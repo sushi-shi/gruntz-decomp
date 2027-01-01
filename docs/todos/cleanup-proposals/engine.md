@@ -11,7 +11,7 @@ inline-trace` prints it.
 | `CGameApp::InitDefault(HINSTANCE, char*)` | `int Init(HANDLE, LPCSTR)` | 0x80d20 | 0.22% | proven |
 | `CGruntzApp::Init(HINSTANCE, char*, char*, char*, int, int, int)` | `int Init(HANDLE, LPCSTR, LPCSTR, char*, ...)`, three numbers | 0x80930 | 0.27% | likely |
 | `CGameApp::InitInstance` | `Init`, the third overload | no jump | | inferred |
-| `CDynamicMgr::NextSpriteChild` | `CSprite* GetNextSprite()` | 0x31250 | 0.05% | likely |
+| `CDynamicMgr::GetNextSprite` | `CSprite* GetNextSprite()` | 0x31250 | 0.05% | likely |
 | `CWapObj::IsReady` | `virtual int Init()` | 0xd5da0 | 0.45% | likely |
 
 - **The application's three `Init`.** At 0x80d20 one of eight signatures fits:
@@ -91,7 +91,7 @@ runtime class names.
 
 Measured with `/Ob2` and the file as it is: `CSound::LoadFromSource` is exact with
 `b32 loaded = LoadFromWave(riff.m_rec);`. Its present body is that function
-expanded. `AddCue` in the two loaders, as the flags lane says.
+expanded. `AddSound` in the two loaders, as the flags lane says.
 
 ## Types and headers
 

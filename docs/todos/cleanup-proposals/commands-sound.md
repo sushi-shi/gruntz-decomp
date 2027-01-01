@@ -20,7 +20,7 @@ item when it is done.
 - Callers: `GruntMgr.cpp` (ten), `GruntMgrGrid.cpp` (two), `Play.cpp` (five, and
   one `EnqueuePlaceGruntAtScreenPoint`, which becomes `AddCommand`). The casts to
   `char` and `i16` in front of the arguments go.
-- `CGruntMgr::HandleTargetSelection` compiles to 90.75 now, its best stays 99.85:
+- `CGruntMgr::OnAction` compiles to 90.75 now, its best stays 99.85:
   compiler state. Five ways to write its two calls, inline and direct, give the
   same code.
 
@@ -64,11 +64,11 @@ item when it is done.
   that names it is `CStatsMgr::Init`. `int Init(struct STATS*)` fits (0.10%), one
   hit of 2500 spellings, where two or three are expected by chance.
 - `CStatsMgr::SumElapsedTimeForCurrentArea`: `int GetCompletionTimeArea()` fits
-  (0.79%). `CurrentAreaCoinRatio`: `float GetAreaCoinPercentage()` fits (0.30%).
-- `CVoiceMgr::BuildVoiceGroups()` fits as a protected member (0.92%).
+  (0.79%).
+- `CVoiceMgr::AddSetLists()` fits as a protected member (0.92%).
 - Not found: the four members of the captured flags (130 nouns with 25 verbs),
   `StopVoice`, `IsVoiceEnabled`, `SelectVoiceVariant`, `ResolveGruntVoiceGroup`,
-  `BuildVoiceGroup` and the first `PlayVoice` of `CVoiceMgr`, and
+  `AddSetList` and the first `PlayVoice` of `CVoiceMgr`, and
   `CCommandMgr::RecycleQueuedCommands`.
 
 ## Ledger

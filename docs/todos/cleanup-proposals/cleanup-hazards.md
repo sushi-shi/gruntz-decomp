@@ -40,7 +40,7 @@ to change, where, and on what evidence. Addresses are retail RVAs.
   | `CTeleporter` | 96.39 | 100 |
   | `CSecretLevelTrigger` | 97.78 | 100 |
   | `CSecretTeleporterTrigger` | 97.88 | 100 |
-  | `CVoiceTrigger` (the four `m_area` edges too) | 92.51 | 100 |
+  | `CVoiceTrigger` (the four `m_hitRect` edges too) | 92.51 | 100 |
   | `CToobSpikez` (`m_speedX = GetScreenPos().m_x >> TILE_SHIFT_PX`) | 96.50 | 100 |
   | `CSpotLight` | 98.27 | 99.89 |
   | `CRollingBall` | 92.90 | 99.06 |
@@ -85,11 +85,11 @@ to change, where, and on what evidence. Addresses are retail RVAs.
   animation hurts. Both are inside the `0x1bf40000` that
   `BrickzCell::SetTileAttributes` keeps. Three sites in `HazardLogic.cpp` and
   four in `StaticHazard.cpp` still write the numbers.
-- **`SORTKEY_ROLLING_BALL_BASE`** is the base of every sort key ordered by
+- **`SORTKEY_SCREEN_Y_BASE`** is the base of every sort key ordered by
   screen Y: the static hazard, the checkpoint and `ConvertGrunt` use 100000
   the same way. `SORTKEY_BY_SCREEN_Y` fits all of them.
 - **`EXPLOSION_HITS_AREA`** (`Explosion.h`) is the 1 that
-  `CTriggerMgr::SpawnExplosion` stores in the Score field.
+  `CTriggerMgr::MakeExplosion` stores in the Score field.
 - **`IsObjectAt(object, position)`**, a free inline in `HazardLogic.cpp`,
   could be a member of `CGameObject`. Two logics of the file call it. In the ball the
   helper with the target by reference raised the score from 96.97 to 98.25

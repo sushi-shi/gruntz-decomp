@@ -23,17 +23,6 @@ thunk-order`). Remove an item when it is done.
 
 ## `GruntzMgr.h`, when no lane edits the units that include it
 
-- **Names a reader of the header expects.** Retail keeps two accessors,
-  `GetMapMgr()` and `GetCheatMgr()`, and both fit, so the others are
-  `GetGruntMgr`, `GetVoiceMgr`, `GetChatMgr`, `GetLightMgr`, `GetStatsMgr`,
-  `GetSaveMgr`, `GetMidiMgr` and `GetRezMgr`; the members follow
-  (`m_gruntMgr` for `m_triggerMgr`, `m_mapMgr` for `m_tileGrid`). One verdict
-  for each.
-- **Ten methods with callers outside** have a name that fits: `Pause` for
-  `FinishLevel`, `Exit` for `DelayedQuit`, `DefVideoResolution` for
-  `EnsureStandardVideoMode`, `AddChatText`, `ResetGameTime`, `IsLobbyLaunch`,
-  `GetExternalWorld`, `ChangeTile`; `StartLevel` and `GetCdRomDriveLetter` are
-  leads.
 - **`RECT GetViewRect()` returns by value**: that signature fits (0.47%), the
   one with the pointer does not. Callers: `Play.cpp` (3208) and
   `VisualAndMarkerLogic.cpp` (171).
@@ -79,9 +68,9 @@ thunk-order`). Remove an item when it is done.
   `PlayStringId.h`. `GruntzMgr.cpp` does not include that header, so
   `SetupBattlez` still has 0x81ab for `IDS_TRAINING_WORLD_NAME`; in the same
   way `CreateOverlay` has 0x30000, whose flags are in `DDrawSurfacePair.h`.
-- `TINT_NONE = 17` in `ColorTint.h`: `CChatMgr::AddMessage` gets it for lines
+- `TINT_NONE = 17` in `ColorTint.h`: `CChatMgr::AddString` gets it for lines
   without a color, three times here and twice in `Multi.cpp`.
-- `b32` for `startPrimary` (`CSoundMgr::ConfigurePrimaryFromCue`), `resumeAll`
+- `b32` for `startPrimary` (`CSoundMgr::ConfigurePrimaryFromSound`), `resumeAll`
   (`CMidiMgr::ResumeCurrent`) and `raw`
   (`CImageSetRegistry::GetMemoryUsageByPrefix`).
 
@@ -91,9 +80,6 @@ thunk-order`). Remove an item when it is done.
 - `g_szMsg` for `g_msgScratch` is refuted: `NetMgr.h` declares an external one
   and this unit includes it. `g_fp` for `g_logFile` fits the narrow window
   (800 in 787 to 840), lead.
-- Leads that fit one slot, not applied: `ShowToggleState`, `DoMonolithMode`,
-  `GetResFile`, `OnVictory`, `SetDepth`, `UpdateActiveSize`. `MessageBox` and
-  `ShowMessage` both fit `ShowMessageBox`.
 - 0x2455b8, between `g_disableAudio` and `g_disableSound`, is an initialised
   flag nothing reads: retail has one definition there that we lack.
 - Retail's menus explain the order of the functions: `BrowseWeb` (0x8038),
@@ -104,7 +90,7 @@ thunk-order`). Remove an item when it is done.
 
 - `Setup` (99.17, once 100): retail keeps 0x1e0 in a register, we keep 0x280,
   with the registers behind it. Compiler state.
-- `DelayedQuit` (94.67): the same instructions with `ebx` and `edi` exchanged.
+- `Exit` (94.67): the same instructions with `ebx` and `edi` exchanged.
   Ten forms compiled.
 - `GetLevelCRC` (97.86): retail keeps the unwind state 1 in `bl`. Four forms.
 - `PlayMovie` (98.21): the inlined destructor of the play list, whose class is

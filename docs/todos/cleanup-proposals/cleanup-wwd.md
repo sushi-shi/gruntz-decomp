@@ -24,13 +24,13 @@ to change, where, and on what evidence. Addresses are retail RVAs.
   `SetAnimationByName`, delete the macro header. Check each `SetAnimation`
   call in `Grunt.cpp` afterwards: some may be calls in retail.
 - **One tile probe and one set of resolvers in `CWorldMgr`.** `PROBE_TILE`
-  (`include/Gruntz/WorldMgr.h`), `CWorldMgr::AxisProbe` (`WorldMgr.cpp`)
+  (`include/Gruntz/WorldMgr.h`), `CWorldMgr::GetTileAttribute` (`WorldMgr.cpp`)
   and the inline `BacktrackRightX`/`LeftX`/`BottomY`/`TopY`
   (`WorldMgrMove.cpp`) restate `ResolveRightX`/`LeftX`/`BottomY`/`TopY`
   (0x167a20..0x167d80, no caller). One model gives both sets of bytes: the
   resolvers are inline and call an inline probe; expanded inside `MoveStep*`
-  the probe sits at inline depth 2 and stays a call to `AxisProbe`, while the
-  retained resolver copies expand it. Make `AxisProbe` the inline that
+  the probe sits at inline depth 2 and stays a call to `GetTileAttribute`, while the
+  retained resolver copies expand it. Make `GetTileAttribute` the inline that
   `PROBE_TILE` stands for, call the `Resolve*` functions from `MoveStep*`,
   delete the `Backtrack*` copies.
 - **`CDDrawChildGroup::RectsOverlap` is its own inline.** The free function
@@ -46,35 +46,6 @@ to change, where, and on what evidence. Addresses are retail RVAs.
 
 ## Renames
 
-- **`CGameMgr::m_frameGate` is the pause flag.** Rename to `m_paused`,
-  `GetFrameGate` to `IsPaused`, `ToggleFrameGate` to `TogglePause`
-  (`include/Wap32/Wap32.h`; users in `src/Gruntz/GruntzMgr.cpp`,
-  `Play.cpp`, `StatusBarMgr.cpp`, `Multi.cpp`).
-  Evidence: `CGruntzMgr::FinishLevel(b32 pauseGame, b32 pauseMusic)` receives
-  `ToggleFrameGate()` as `pauseGame`; `CGruntzMgr` sets the member around
-  `RequestMultiplayerPause`; the tick returns early while it is set.
-- **`CGameObject` rectangles follow the editor labels.** `m_extent` to
-  `m_moveRect`, `m_area` to `m_hitRect`, `m_switchRect` to `m_attackRect`,
-  `m_strideX`/`m_strideY` to `m_moveResX`/`m_moveResY`; with them
-  `HasMovementBounds`/`HasHitBounds`/`HasAttackBounds` to
-  `HasMoveRect`/`HasHitRect`/`HasAttackRect` and `ExtentAt`/`ExtentsOverlapAt`
-  to `MoveRectAt`/`MoveRectsOverlapAt`. Evidence: the editors label the
-  object-record fields Move Rect, Hit Rect, Attack Rect, xMoveRes, yMoveRes
-  (`docs/oracles/level-editor-labels.md`), `PlaneObjectRecord` already uses
-  those words, and `CPlane::ReadObjectRecord` copies one into the other.
-- **`WwdHeader` and `WwdPlaneHeader` fields follow the editor labels.**
-  `m_levelName` to `m_name` (Name), `m_created` to `m_birth` (Birth),
-  `m_tileDirectory` to `m_imageDir` (Image Dir), `m_palette` to `m_palRez`
-  (Pal Rez), `m_imageDirectory` to `m_imageSet` (Image Set 1 to 4),
-  `m_imagePrefix` to `m_prefix` (Prefix 1 to 4);
-  `WwdPlaneHeader::m_movementXPercent`/`m_movementYPercent` to
-  `m_xPercent`/`m_yPercent` (X Percent, Y Percent). Users are in
-  `src/Gruntz/WorldMgr.cpp` and the level-plane code.
-- **The bump family has one word.** `CGameObject::m_collisionLogic` to
-  `m_bumpLogic`, `m_hitOther` to `m_bumpSource`, `m_collMask` to
-  `m_bumpTypeMask`, `NotifyCollision` to `NotifyBump`, `CollisionBits` to
-  `BumpBits`. Evidence: the record is created by `EnsureBumpLogic` and
-  `AddLogicBump`, and "LogicBump" is the name the game registers.
 - **`CGameObject::Notify` is the hit notification.** Rename to `NotifyHit`:
   it applies hit damage or dispatches `m_hitLogic` with `m_hitSource` set,
   beside `NotifyCollision` for bumps. Its one caller is
@@ -127,13 +98,13 @@ to change, where, and on what evidence. Addresses are retail RVAs.
   - `include/Gruntz/WwdGrid.h`, `WwdGridIter.h`: results of `Setup` and
     `Add`; parameters `Query(doRemove)`, `CWwdGridIter::Start`/`Init(remove)`.
   - `include/Gruntz/AniAdvanceCursor.h`: results of `Serialize`,
-    `Deserialize`, `SerializeDispatch`; parameter
+    `Deserialize`, `Archive`; parameter
     `RestartAnimation(resetElapsedTime)`.
   - `include/DDrawMgr/LogicRecord.h`: results of `Init` and `Consume`.
   - `include/Image/ImageSet.h`: results of `FindFrame` and `ReloadFrame`.
   - `include/Gruntz/WorldMgr.h`: result of `BroadPhase`.
   - Overrides of `CWapObj::IsLoaded`/`IsReady`, `CGameObject::Setup`/
-    `SerializeDispatch`, the `CGameWnd` handlers, `CGameMgr::Run`/
+    `Archive`, the `CGameWnd` handlers, `CGameMgr::Run`/
     `PerFrameTick`/`IsActive`/`HandleCommand` and `CGameApp::Init`/
     `InitInstance`/`HandleCommand` in other files still spell `i32`; the
     bases are `b32`.

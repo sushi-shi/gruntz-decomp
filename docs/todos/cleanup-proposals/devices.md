@@ -43,17 +43,6 @@ call there, which gives the following.
   `m_device` is 0x60 bytes, exactly `sizeof(DSCAPS)`, and the surviving
   DirectX 8 sound system, which took functions over from this library, keeps
   a `DSCAPS m_dscaps` of its own. Inferred: no build reads it.
-- **Names in `DirectSoundBuffer.h` that say the wrong thing.** What is called a
-  sample count and a sample rate is bytes and bytes per second: `CreateBuffer`
-  sets them from the buffer's size and from `nAvgBytesPerSec`, and the duration
-  is their quotient. `m_sampleCount` is `m_bufferBytes`, `m_sampleRate` is
-  `m_bytesPerSecond`, `m_baseSampleRate` is `m_baseBytesPerSecond`, and their
-  accessors follow. `DDrawSubMgr.cpp` reads the first as the memory a sound
-  takes.
-- **`SoundStream::InitializeDevice` and `ShutdownStreams`** are `Init` and
-  `Term`: they wrap `CDirectSoundMgr::Init` and `Term`, renamed in this lane
-  after the library's stream class, whose two Shogo quotes.
-  `DDrawSurfaceMgr.cpp` calls them.
 - **Typed times**: `u32` for `TickVolumeRamps`, `TickStreams`,
   `m_lastRampTickMs` and the duration of `RampVolumeTo`. The debug build
   compares them unsigned; the callers are in the game, so the decorated names
@@ -85,9 +74,6 @@ and most bodies are the same. Its assertions are not taken over: where it
 asserts `IsValid()`, the revision in the game returns instead, so nothing says
 which of them were left.
 
-- **`MidiSequence` is `CMidi`** (inferred: `Midi.cpp` holds it as `Dib.cpp`
-  holds `CDib`, and the two libraries are by one hand). Users outside the lane:
-  `CreditsState.cpp` (6), `GruntzMgr.cpp` (1), `Play.h` (2).
 - **`CMidiMgr::Initialize` and `Shutdown` are `Init` and `Term`** (inferred).
   The debug `Init` begins with the three assertions of `CDibMgr::Init`:
   `!IsValid()`, the instance, the window. `Init` has one caller in
@@ -145,8 +131,6 @@ score falls anywhere, and `CGruntzMgr::Setup` rises from 99.17 to 99.41.
   `HAS` go away. `GruntzMgr.cpp` passes them.
 - **Return types**, same bytes: `b32` for every `i32` result of the library's
   classes except `GetDeviceInfo` and its like; the definitions say so already.
-- **`CDirectInputMgr::ReadAll`** polls the keyboard and the mouse and clears
-  the joysticks: `PollKeyboardAndMouse`. `GruntzMgr.cpp` and `Play.cpp` call it.
 - **Two unread spans have the size of an SDK type**: `m_padc` of `CInputDevice`
   is 0x10 bytes before the device information, a `GUID`; `m_pad2b8` of
   `CMouseDevice` is 0x10 bytes, a `DIMOUSESTATE`. Leads, no build reads them.

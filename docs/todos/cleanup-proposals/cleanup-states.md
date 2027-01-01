@@ -23,25 +23,25 @@ lanes, rename files or join units. Remove an item when it is done.
   and only `GruntzMgr.cpp` uses them; confirm the owner.
 - `g_buildNumber` (0x251614, defined in `GameAssetNamespaces.cpp`) stands among
   the start-up globals: `g_pApp` 0x251600, `g_versionMajor` to
-  `g_versionMinor` 0x251608 to 0x251610, `g_appResHandle` 0x251618. `WinMain`
+  `g_versionMinor` 0x251608 to 0x251610, `g_hInstance` 0x251618. `WinMain`
   writes it. The version globals in `MenuState.cpp` have the same problem.
 
 ## Helpers
 
 - `BltToSurface` in `State.cpp` is an inline member of `CPage`
   (`PageMgr.h`), of the form
-  `void Blt(CDDSurface* source, RECT* rect = NULL)`. Three fades became exact
+  `void Blt(CDirectDrawSurface* source, RECT* rect = NULL)`. Three fades became exact
   with it. What the bytes need is a second arm that copies the same source
   through the same render surface and is dropped because its argument is
   constant; a rectangle and an x, y pair both do it, a plain wrapper, a test of
-  the source and a wrapper of `CDDSurface` do not. The untaken arm's body is a
+  the source and a wrapper of `CDirectDrawSurface` do not. The untaken arm's body is a
   guess.
 - The following inlines were compiled as file-local functions in
   `AttractState.cpp`, `CreditsState.cpp`, `HelpState.cpp` and
   `SplashState.cpp`, wherever the operation occurs, and changed no byte:
   - `CInputDeviceGroup::Poll()`: the loop over `m_items` that polls each
     device, in those four and in `MenuState.cpp`.
-  - `CDDSurface::IsLost()`: `GetDirectDrawSurface() == NULL` or its `IsLost()`
+  - `CDirectDrawSurface::IsLost()`: `GetDirectDrawSurface() == NULL` or its `IsLost()`
     not `DD_OK`, in those four, `BootyStateActivate.cpp` (twice) and
     `LevelPreview.cpp`.
   - `SoundCueRegistry::StopAllStreams()`: the guarded call on
@@ -67,7 +67,7 @@ lanes, rename files or join units. Remove an item when it is done.
   `RestoreDisplay`, `OnPaint`, `RestoreGraphics`, `EnterState`, `LeaveState`,
   the input handlers, `CompleteLevel`, `DrawStateText`, `PauseGame`,
   `ResumeGame`, `HeaderWrite`, `HeaderRead`, `LoadTitlePage`,
-  `PresentTitlePage`, `LoadAndPresentTitlePage` and the five fades. The
+  `PresentTitlePage`, `LoadAndDisplayScreen` and the five fades. The
   definitions in `Attract.cpp` and the overrides in this lane already say so.
   `m_cursorSavedSurfaceValid` is `b32[2]`.
 - `b32` results in `CreditsState.h` for `CCreditsState`; its `m_flashTimer`,
@@ -88,10 +88,10 @@ lanes, rename files or join units. Remove an item when it is done.
 
 ## Names
 
-- `CMD_SHOW_BOOTY_STATE` (0x8035) is the help command: F1 sends it
+- `CMD_HELP` (0x8035) is the help command: F1 sends it
   (`Gruntz.rc`), the main menu's HELP item sends it, and it goes to
-  `GAMESTATE_HELP`. `CMD_SHOW_HELP` (0x8021) goes to `GAMESTATE_CREDITS`.
-  `CMD_SHOW_STATE0` (0x80ab) goes to `GAMESTATE_SPLASH` and `CMD_SHOW_STATE07`
+  `GAMESTATE_HELP`. `CMD_CREDITS` (0x8021) goes to `GAMESTATE_CREDITS`.
+  `CMD_SPLASH` (0x80ab) goes to `GAMESTATE_SPLASH` and `CMD_DEMO`
   (0x8022) to `GAMESTATE_DEMO`.
 - `CGruntzMgr::SetAssetRoot(char* path)` is `ShowSplash(char* titleName)`: it
   stores the splash state's title page name and sends the splash command.

@@ -41,7 +41,7 @@ What this lane found and did not do, and why.
 
 ## Source
 
-- `CWorldMgr::AxisProbe`, the resolvers and `PROBE_TILE` are probably nested
+- `CWorldMgr::GetTileAttribute`, the resolvers and `PROBE_TILE` are probably nested
   inline members, and `~CWorldMgr` and `GetType` inline too: two functions of
   `gamelevel` are still out of place. Made inline as they are, nine functions
   fell, so it was taken back.

@@ -12,28 +12,12 @@ that an unrelated name fits the slot.
   `m_cursorSnapSprite` on the tile under the cursor. Caller: `Multi.cpp`.
 - `CPlay::OnStatusBarDockChanged` is `OnStatusBarMove(int, int)` (1.16%), so
   its two parameters are no `StatusBarDock`. Caller: `GruntzStatusBar.cpp`.
-- Leads, not verdicts, because one slot and many tries: `HandleDragMove` as
-  `UpdateDrag`, `ResetViewport` as `RestoreViewport`, `SaveUnderAndDrawCursor`
-  as a protected `DrawCursor(CVirtPage*)`, `DiscardQueuedInput` as
-  `RemoveInputMessages` (0.69%), `EnterMode` as `EnterGame`,
-  `CloseLevelOverlay` as `CloseGameMenu`, `SetDefeatCountdown` as
-  `DoCountdown`, `CanQuickSave` as `IsGameRunning`, `SetCameraPosition` as
-  `SetView`, `StepViewportResize` as `ChangeView` or `StepView`,
-  `SetTinyViewportCurse` as `DoScreenShrink`, `DrawStateMessage` as
-  `ShowPauseScreen`, `PrepareReturnToMenu` as `DoGameOver`, `DrawMessageText`
-  as `DisplayTextMessage`, `ForwardReady` as `EndChat`, `FindStartPointAt` as
-  `CanCreateGrunt`, `LoadRequiredCharacterAssets` as `CheckGruntz`.
+- A lead, not a verdict: `DrawStateMessage` as `ShowPauseScreen`. The others of
+  this list are applied or refuted.
 - Refuted: `UnloadLevel` as `TermLevel` fits one of the two overrides.
 - The curse members follow the recovered `DoBlackScreen`, `DoScreenShake` and
   `DoRandomColors`: `m_darknessCurse*` is the black screen, `m_monitorCurse*`
   the screen shake. `Multi.cpp` uses them.
-- `m_anchors` holds the tiles of the four warp stone pieces:
-  `m_warpStonePositions`. The typedef `CPlay::Anchor` goes as soon as
-  `GruntMgr.cpp` says `Coord`.
-- `m_stepCountdown` is the number of frames in which the message is drawn again,
-  one per page (`m_redrawFrames`; `LoadGameMenu.cpp` sets it), and
-  `m_scrollEdgeLock` the arrow keys that are down (`m_scrollKeysHeld`;
-  `Multi.cpp` clears it).
 
 ## Helpers, measured
 
@@ -70,10 +54,9 @@ that an unrelated name fits the slot.
 
 ## Files and ownership
 
-- `g_levelBias100` is a boolean, `g_isSecretLevel`: 100 is added to the level
-  number while it is set. Its `extern` belongs in `GruntzMgr.h`, since
-  `GruntzMgr.cpp` defines it, and `SECRET_LEVEL_OFFSET` beside it; the `0x64` in
-  `PlayAssetLoad.cpp` is that constant.
+- The `extern` of `g_isSecretLevel` belongs in `GruntzMgr.h`, since
+  `GruntzMgr.cpp` defines it, and `SECRET_LEVEL_OFFSET` beside it; the `0x64`
+  in `PlayAssetLoad.cpp` is that constant.
 - `g_colorNames` and `g_difficultyNames` belong to `GruntzPlayer.cpp`, their
   only reader, where they stand in front of their strings (units-rest says the
   same). Their declarations and those of `g_playerColorAvailable`,

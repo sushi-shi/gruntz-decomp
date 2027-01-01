@@ -7,7 +7,7 @@ What this lane found and did not do, and why.
 - **The four functions still kept from another object** (`gruntz exact marks
   --source`) wait for an inline decision, not for a unit: `GetRandomNumber()`
   (0xcd00), `CSoundMgr::GetSound` (0x5b7e0), `CAni::RecordAt` (0x6b270),
-  `CPlane::GetTileHandle` (0xd53a0). The budgets are in `helpers.md`.
+  `CPlane::GetValue` (0xd53a0). The budgets are in `helpers.md`.
 - **`DDSurfaceKinds.cpp` may be four files**, one for each surface class. Cut by
   class the replay keeps retail's order, but nothing in Claw or Get Medieval
   parts them, so it was left.
@@ -30,7 +30,7 @@ What this lane found and did not do, and why.
 - **`WorldMgr.h` may be in it.** Retail has `CWorldMgr::LookupTile` (0x82600)
   behind the last function of `GruntzMapMgr.cpp`, and only the first one needs it;
   ours writes it behind the first. Compiled with `WorldMgr.h` in
-  `Gruntz/StdAfx.h` it is in place. `CPlane::SetCell` (0x77dc0), which comes
+  `Gruntz/StdAfx.h` it is in place. `CPlane::SetValue` (0x77dc0), which comes
   with it, then leaves its place in `gruntmgr`. A precompiled body stands where
   its offset in the header's stream falls among the unit's own, so both can be
   right with more in the header. Not applied: 82 functions below their best
@@ -47,7 +47,7 @@ What this lane found and did not do, and why.
   `WorldMgr.h`, `ImageSets.h`, `TileImageSet.h`, `AniMgr.h`, `SoundMgr.h`,
   `Sound.h`, `AniAdvanceCursor.h`, `WwdGrid.h`, `CImage.h`.
 - `CVirtPage::BlitDirtyRect` (0x164650), defined in `DDrawFrontSurface.cpp`, stands
-  between two functions of `CDDrawFrontSurface` and is probably its member;
+  between two functions of `CFrontPage` and is probably its member;
   the first argument of the two `BltDirtyRegions` changes with it.
 - Files whose names do not fit the alphabetical link order, and for which no
   name was found: `GameObjectLogicTypes`, `SerialObjectFactory`, `StartUpPrompt`,
@@ -58,10 +58,10 @@ What this lane found and did not do, and why.
   `MapLogic`, the sixteen grunt steps, `GameInfo`, `GruntVoice`. The names must lie
   between those of their neighbours.
 
-## `ConfigurePrimaryFromFirstCue` (0x1584a0)
+## `ConfigurePrimaryFromFirstSound` (0x1584a0)
 
 - Exact under `/Ob1`, 0.00 under `/Ob2`, its best score held. Retail calls
-  `ConfigurePrimaryFromCue`, which costs 144 as the engine lane left it and has to
+  `ConfigurePrimaryFromSound`, which costs 144 as the engine lane left it and has to
   cost 175. `GetSoundStream()` at each site and tests against `false` give 156,
   the three results in one local 159. Both keep the callee exact.
 

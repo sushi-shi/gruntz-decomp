@@ -31,11 +31,9 @@ ready to land: 4,133 exact there against 4,140 without it.
   `??0CPoint@@QAE@HH@Z` fits its slot (0.57%); `Coord::Coord`, `Coord::Set`,
   `CCoord`, `GruntCoord` and `CGruntCoord` do not. 0x29ac0 beside it is
   likewise `CRect::CRect` of MFC.
-- **Points are returned by value.** `CUserLogic::GetScreenPos` (0x29a50),
-  `CPlane::SnapToTileCenter` (0x311e0) and `CGrunt::EntranceTileOffset`
-  (0x56f80) leave the hidden pointer in `eax`; the first two are `void f(Coord*)`
-  today. The name list has the same from the other side: `struct tagPOINT
-  CPlane::Align(int, int)` fits 0x311e0.
+- **Points are returned by value.** `CUserLogic::GetScreenPos` (0x29a50) and
+  `CGrunt::GetTileAhead` (0x56f80) leave the hidden pointer in `eax`; the first
+  is `void f(Coord*)` today. `CPlane::Align` returns its `POINT` so already.
 - **`GetScreenPos` is an inline member**, `return CPoint(m_object->GetScreenX(),
   m_object->GetScreenY())`, cost 58. With it `RerouteSwitchSeeker` goes from 51.82
   to 99.90 and `ValidateUnitPath` has all its seven calls.
@@ -46,7 +44,7 @@ ready to land: 4,133 exact there against 4,140 without it.
   members**: kept right behind their first users. Two of the tests in
   `UpdateAllGruntz` and one in `StepDefenderUnit` are `CanIssueAiOrders`, and only
   then `IsAtSavedScreenPos` is called where retail calls it.
-- What is missing: at which places the position is read directly. `ScanRegion`,
+- What is missing: at which places the position is read directly. `UpdateBrickzGrunt`,
   `UpdateDefender`, `RouteUnitToGoal` and `PursueNearbyEnemy` lose calls or gain
   them until that is settled. `git range-diff` is of no use across the renames:
   start from the commit's diff and the list above.
@@ -69,7 +67,7 @@ ready to land: 4,133 exact there against 4,140 without it.
   last sound) have the same shape. Nothing says which accessor. The kept copy of
   `GetSound` (0x5b7e0) goes to `GruntCombat.cpp` with the first.
 - `GruntUsingItem`: 77 to 95 less in the function, or about six sites more, in front
-  of the Gauntletz rocks. `CPlane::GetTileHandle` and `SetCell` are
+  of the Gauntletz rocks. `CPlane::GetValue` and `SetValue` are
   right as they are: without their local this function gains 3.5 and `Toggle` and
   `AddObjects` lose their calls. The kept copy of 0xd53a0 goes to `Play.cpp`
   with it.
@@ -95,9 +93,9 @@ ready to land: 4,133 exact there against 4,140 without it.
 
 ## Compiler state, looked at once
 
-`CSBI_MenuItem::Draw`, `CSBI_Image::Draw`, `ToggleToolTargeting`, `ApplySwitch`,
+`CSBI_MenuItem::Draw`, `CSBI_Image::Draw`, `ToggleToolTargeting`, `StepOffTile`,
 `CheckActionOptions`, `GetMemoryUsage` and the `SetTileSet*Colors` of the
 minimap go up and down when a header in front of them changes, between the same
-few values and with retail's calls each time. `HandleTargetSelection` does too
+few values and with retail's calls each time. `OnAction` does too
 (90.75 and 99.85), and there one call of `CLightFx::Init` moves with it, so its
 inline decision stands on the edge: one look at its budget may settle it.
